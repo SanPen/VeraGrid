@@ -1,4 +1,9 @@
 """Physical tower currents, phase arrangements and passive-neutral reconstruction."""
+
+from VeraGridEngine.IO.dgs.devices.dgs_circuit import DgsCircuit
+from VeraGridEngine.IO.dgs.parser.equipment.dgs_circuit_construction import apply_elmtow_tower_coupling
+
+
 from pathlib import Path
 import numpy as np
 import pytest
@@ -6,11 +11,15 @@ from scipy.sparse import csc_matrix
 import VeraGridEngine.api as vge
 from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
 from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
-from VeraGridEngine.IO.dgs.dgs_circuit import DgsCircuit
-from VeraGridEngine.IO.dgs.dgs_objects import ElmTow
-from VeraGridEngine.IO.dgs.dgs_to_veragrid import _apply_elmtow_tower_coupling
+
+import VeraGridEngine.IO.dgs.devices as dgs_dev
+import VeraGridEngine.IO.dgs.devices as dgs_dev
+
 from VeraGridEngine.Simulations.PowerFlow3ph.Formulations.pf_basic_formulation_3ph import (
     compute_ybus, passive_neutral_reduction)
+from VeraGridEngine.Simulations.ShortCircuitStudies.study_signature import short_circuit_snapshot_signature
+from VeraGridEngine.Devices.Protection.relay_device import OvercurrentRelayDevice
+from VeraGridEngine.Simulations.ProtectionCoordination.protection_coordination import evaluate_device_fault
 
 
 def tower_grid(reverse: bool = False) -> vge.MultiCircuit:
@@ -117,11 +126,11 @@ def test_dgs_phasing_preserves_catalogue(code: int, order: tuple[int, int, int])
     header: dict[str, int] = dict((name, k) for k, name in enumerate((
         'FID', 'loc_name', 'pGeo:SIZEROW', 'pGeo:0', 'plines:SIZEROW', 'plines:0', 'plines:1',
         'dphasing:SIZEROW', 'dphasing:0', 'dphasing:1', 'dpolar:SIZEROW', 'dpolar:0', 'dpolar:1')))
-    tow: ElmTow = ElmTow.parse_line(f'section;section;1;type;2;line0;line1;2;{code};0;2;0;1', header)
+    tow: dgs_dev.ElmTow = dgs_dev.ElmTow.parse_line(f'section;section;1;type;2;line0;line1;2;{code};0;2;0;1', header)
     assert tow.dphasing == [code, 0] and tow.dpolar == [0, 1]
     dgs: DgsCircuit = DgsCircuit()
     dgs.elmtows.append(tow)
-    _apply_elmtow_tower_coupling(dgs, dict((('line0', [grid.lines[0]]), ('line1', [grid.lines[1]]))),
+    apply_elmtow_tower_coupling(dgs, dict((('line0', [grid.lines[0]]), ('line1', [grid.lines[1]]))),
                                dict((('type', original),)), grid.Sbase, grid.fBase, vge.Logger(), grid)
     variant: vge.OverheadLineType = grid.lines[0].template
     permutation: np.ndarray = np.r_[order, (3, 4, 5)]
@@ -143,9 +152,17 @@ def test_tower_roundtrip_and_absent_circuit(tmp_path: Path) -> None:
     path: str = str(tmp_path / 'coupled.veragrid')
     vge.save_file(grid, path)
     restored: vge.MultiCircuit = vge.open_file(path)
+    assert short_circuit_snapshot_signature(grid) == short_circuit_snapshot_signature(restored)
     before: NumericalCircuit = compile_numerical_circuit_at(grid, fill_three_phase=True)
     after: NumericalCircuit = compile_numerical_circuit_at(restored, fill_three_phase=True)
     np.testing.assert_allclose(compute_ybus(before)[0].toarray(), compute_ybus(after)[0].toarray())
+    signature: str = short_circuit_snapshot_signature(grid)
+    tower: vge.OverheadLineType = grid.lines[0].template
+    tower.z_abc[0, 3] *= 1.05
+    assert short_circuit_snapshot_signature(grid) != signature
+    changed: NumericalCircuit = compile_numerical_circuit_at(grid, fill_three_phase=True)
+    assert not np.allclose(changed.passive_branch_data.Ycoupling3.toarray(),
+                           before.passive_branch_data.Ycoupling3.toarray())
     assert restored.lines[1].coupling_reversed
     grid.lines[1].active = False
     nc: NumericalCircuit = compile_numerical_circuit_at(grid, fill_three_phase=True)
@@ -153,6 +170,41 @@ def test_tower_roundtrip_and_absent_circuit(tmp_path: Path) -> None:
     tower: vge.OverheadLineType = grid.lines[0].template
     expected: np.ndarray = np.linalg.inv(tower.z_abc[:3, :3] * 35) * 132**2 / grid.Sbase
     np.testing.assert_allclose(nc.passive_branch_data.Yft3[1:4, 1:], -expected)
+
+
+def test_tower_matrix_edit_invalidates_protection_fault_currents() -> None:
+    """Reject old phase-fault currents when a shared tower matrix changes.
+
+    :return: None.
+    """
+    grid: vge.MultiCircuit = tower_grid()
+    for generator in grid.generators:
+        generator.R0 = generator.R1 = generator.R2 = 0.01
+        generator.X0 = generator.X1 = generator.X2 = 0.2
+    grid.add_short_circuit_event(vge.ShortCircuitEvent(device=grid.buses[1], method=vge.MethodShortCircuit.phases,
+                                                       fault_type=vge.FaultType.LG, phases=vge.PhasesShortCircuit.a,
+                                                       r_fault=0.01))
+    options: vge.PowerFlowOptions = vge.PowerFlowOptions(tolerance=1e-10, control_q=False,
+                                                         retry_with_other_methods=False)
+    flow = vge.power_flow3ph(grid, options)
+    assert flow.converged
+    fault: vge.ShortCircuitDriver = vge.ShortCircuitDriver(grid, vge.ShortCircuitOptions(), options, None, flow)
+    fault.run()
+    assert not fault.logger.has_errors(), str(fault.logger)
+    relay: OvercurrentRelayDevice = OvercurrentRelayDevice(device=grid.lines[0], phase_pickup=1.0)
+    before = evaluate_device_fault(fault, relay, 0)
+    tower: vge.OverheadLineType = grid.lines[0].template
+    tower.z_abc[0, 0] *= 1.5
+    with pytest.raises(ValueError, match='snapshot changed'):
+        evaluate_device_fault(fault, relay, 0)
+    updated_flow = vge.power_flow3ph(grid, options)
+    assert updated_flow.converged
+    updated_fault: vge.ShortCircuitDriver = vge.ShortCircuitDriver(grid, vge.ShortCircuitOptions(), options,
+                                                                   None, updated_flow)
+    updated_fault.run()
+    assert not updated_fault.logger.has_errors(), str(updated_fault.logger)
+    after = evaluate_device_fault(updated_fault, relay, 0)
+    assert not np.isclose(before.phase_current_a, after.phase_current_a, rtol=1e-4)
 
 
 @pytest.mark.parametrize('solver', (vge.SolverType.NR, vge.SolverType.LM, vge.SolverType.PowellDogLeg))

@@ -77,7 +77,7 @@ def build_st6b_template(vf: VarFactory, name: str | None = None) -> RmsModelTemp
     )
     integral_state: Var = vf.add_var('avr.IntegralChannel_' + label)
     pi_unbounded: Expr = proportional_gain * error + integral_gain * integral_state
-    integral_rate: Expr = error * sym.heaviside(pi_unbounded - regulator_minimum - Const(1e-6)) * sym.heaviside(regulator_maximum - pi_unbounded - Const(1e-6))
+    integral_rate: Expr = error * sym.heaviside(pi_unbounded - regulator_minimum) * sym.heaviside(regulator_maximum - pi_unbounded)
     control.differential(integral_state, integral_rate, integral_initial)
     pi_output: Var = control.algebraic(
         'PiOutputPu', sym.hard_sat(pi_unbounded, regulator_minimum, regulator_maximum),

@@ -3,6 +3,8 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 from __future__ import annotations
+
+from operator import attrgetter, itemgetter
 import math
 from typing import Dict, List, Optional, Set, Tuple
 
@@ -14,7 +16,7 @@ from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
 from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
 from VeraGridEngine.enumerations import ShuntControlMode, GeneratorControlMode, CandidateKind
-from VeraGridEngine.Simulations.driver_template import DriverTemplate
+from VeraGridEngine.Simulations.driver_template import SimulationDriverTemplate
 from VeraGridEngine.Simulations.PowerFlow.power_flow_driver import PowerFlowDriver
 from VeraGridEngine.Simulations.PowerFlow.power_flow_options import PowerFlowOptions
 from VeraGridEngine.Simulations.PowerFlow.power_flow_ts_driver import PowerFlowTimeSeriesDriver
@@ -28,7 +30,7 @@ from VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candid
 )
 
 
-class CandidateGenerationDriver(DriverTemplate):
+class CandidateGenerationDriver(SimulationDriverTemplate):
     """
     Candidate-investment generator for transmission expansion planning.
 
@@ -54,22 +56,25 @@ class CandidateGenerationDriver(DriverTemplate):
     hour with the most combined branch overloads and bus voltage violations, and the whole
     pipeline above then runs at that single hour instead of the grid's current snapshot values.
     """
-    __slots__ = ("options", "pf_options")
+    __slots__ = ("options", "pf_options", "scn_idx")
 
     name = 'Candidate investment generator'
 
     def __init__(self,
                  grid: MultiCircuit,
+                 scn_idx: int,
                  options: Optional[CandidateGenerationOptions] = None,
                  pf_options: Optional[PowerFlowOptions] = None):
         """
         :param grid: MultiCircuit to analyse.
         :param options: Candidate-generation options.
         :param pf_options: Power-flow options for the base case and verification.
+        :param scn_idx: Stochastic scenario column to compile.
         """
-        DriverTemplate.__init__(self, grid=grid)
+        SimulationDriverTemplate.__init__(self, grid=grid)
         self.options: CandidateGenerationOptions = options if options is not None else CandidateGenerationOptions()
         self.pf_options: PowerFlowOptions = pf_options if pf_options is not None else PowerFlowOptions()
+        self.scn_idx: int = scn_idx
         self.results: CandidateGenerationResults = CandidateGenerationResults()
 
     # ----------------------------------------------------------------------------------------------
@@ -99,13 +104,13 @@ class CandidateGenerationDriver(DriverTemplate):
         :return: (critical time index (global axis), overloaded-branch count at that hour,
                  voltage-violated-bus count at that hour, per-bus voltage violation report).
         """
-        ts_driver = PowerFlowTimeSeriesDriver(grid=self.grid, options=self.pf_options,
+        ts_driver = PowerFlowTimeSeriesDriver(grid=self.grid, scn_idx=self.scn_idx, options=self.pf_options,
                                               time_indices=time_indices)
         ts_driver.run()
 
         # Topology/limits are assumed static across the scanned window, so one structural
         # compilation is enough to get rates, monitorable branches and bus voltage limits.
-        nc = compile_numerical_circuit_at(self.grid, t_idx=int(time_indices[0]))
+        nc = compile_numerical_circuit_at(self.grid, scn_idx=self.scn_idx, t_idx=int(time_indices[0]))
         pbd = nc.passive_branch_data
         monitorable = np.array([pbd.active[i] and pbd.rates[i] > 0.0 for i in range(nc.nbr)], dtype=bool)
 
@@ -251,7 +256,7 @@ class CandidateGenerationDriver(DriverTemplate):
                                    lat2=b.latitude, lon2=b.longitude)
             dists.append((d, j))
 
-        dists.sort(key=lambda t: t[0])
+        dists.sort(key=itemgetter(0))
         return [j for _, j in dists[:k]]
 
     # ----------------------------------------------------------------------------------------------
@@ -706,7 +711,7 @@ class CandidateGenerationDriver(DriverTemplate):
         else:
             candidate.verification_converged = True
 
-        nc = compile_numerical_circuit_at(cpy, t_idx=t_idx)
+        nc = compile_numerical_circuit_at(cpy, scn_idx=self.scn_idx, t_idx=t_idx)
         if len(base_flow) != nc.nbr:
             # Cannot map flows onto branches reliably; treat as not verifiable.
             candidate.verification_converged = False
@@ -794,7 +799,7 @@ class CandidateGenerationDriver(DriverTemplate):
         # Compile once for screening + linear factors (own bus ordering == circuit.get_buses()).
         buses = self.grid.get_buses()
         bus_dict = {bus: i for i, bus in enumerate(buses)}
-        nc = compile_numerical_circuit_at(self.grid, bus_dict=bus_dict, t_idx=t_idx)
+        nc = compile_numerical_circuit_at(self.grid, scn_idx=self.scn_idx, bus_dict=bus_dict, t_idx=t_idx)
 
         if len(base_flow) != nc.nbr:
             self.logger.add_error("Branch count mismatch between power flow and compilation; aborting.",
@@ -849,7 +854,7 @@ class CandidateGenerationDriver(DriverTemplate):
         candidates += self._make_new_line_candidates(nc=nc, buses=buses,
                                                      branch_by_idtag=branch_by_idtag,
                                                      ptdf=lin.PTDF, violations=violations)
-        candidates.sort(key=lambda c: c.score, reverse=True)
+        candidates.sort(key=attrgetter("score"), reverse=True)
         results.candidates = candidates
 
         # --- Steps 3-4: injection-scale overload-relief candidates (static generator, battery) -
@@ -865,7 +870,7 @@ class CandidateGenerationDriver(DriverTemplate):
         injection_candidates += self._make_battery_candidates(nc=nc, buses=buses, ptdf=lin.PTDF,
                                                                violations=violations,
                                                                voltage_violations=voltage_violations)
-        injection_candidates.sort(key=lambda c: c.score, reverse=True)
+        injection_candidates.sort(key=attrgetter("score"), reverse=True)
         results.injection_candidates = injection_candidates
 
         # --- Steps 3-4: voltage-relief candidate generation + ranking (own track, see
@@ -873,7 +878,7 @@ class CandidateGenerationDriver(DriverTemplate):
         self.report_text("Ranking voltage-relief reinforcements...")
         voltage_candidates = self._make_shunt_reactor_candidates(nc=nc, buses=buses,
                                                                   voltage_violations=voltage_violations)
-        voltage_candidates.sort(key=lambda c: c.score, reverse=True)
+        voltage_candidates.sort(key=attrgetter("score"), reverse=True)
         results.voltage_candidates = voltage_candidates
 
         # --- Step 5: verify top-k candidates of each of the three tracks ---

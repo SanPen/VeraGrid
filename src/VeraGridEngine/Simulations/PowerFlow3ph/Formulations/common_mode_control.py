@@ -14,7 +14,7 @@ from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
 from VeraGridEngine.DataStructures.shunt_data import ShuntData
 from VeraGridEngine.enumerations import GeneratorType, ShuntConnectionType, ShuntControlMode, WindingType
 from VeraGridEngine.Simulations.PowerFlow3ph.Formulations.positive_sequence_control import PositiveSequenceControl
-from VeraGridEngine.Utils.Sparse.csc2 import CSC, mat_to_scipy, scipy_to_mat
+from VeraGridEngine.Utils.Sparse.csc2 import CscTuple, mat_to_scipy, scipy_to_mat
 
 
 def common_mode_constraints(matrix: csc_matrix, shifts: csc_matrix) -> csc_matrix:
@@ -39,11 +39,11 @@ def common_mode_constraints(matrix: csc_matrix, shifts: csc_matrix) -> csc_matri
 
 
 class CommonModeControl:
-    """Handle free/ideal U0 constraints and scale physical common-mode balances."""
+    """Handle common-mode balances and ideal sequence voltage constraints."""
 
     __slots__ = ('phases', 'real_rows', 'imag_rows', 'ideal_phases',
                  'balance', 'balance_real_rows', 'balance_imag_rows',
-                 'positive', 'slack_real_rows', 'slack_imag_rows',
+                 'source_phases', 'source_weights',
                  'constraints', 'constraint_targets', 'constraint_real_rows', 'constraint_imag_rows')
 
     def __init__(self, nc: NumericalCircuit, ybus: csc_matrix, yf: csc_matrix,
@@ -135,19 +135,12 @@ class CommonModeControl:
                     pass
         # Legacy per-phase generator powers are earth-referenced. U1 sources and induction
         # machines are invariant only when their actual connection blocks I0.
-        ideal: BoolVec = np.zeros(nc.nbus, dtype=bool)
         generators: GeneratorData
         for generators in (nc.generator_data, nc.battery_data):
             for k in range(generators.nelm):
                 if generators.active[k]:
                     regular: bool = generators is nc.generator_data and k in positive.regular_idx
                     asynchronous: bool = generators.tpe_int[k] == GeneratorType.Asynchronous.idx()
-                    if (not regular and not asynchronous
-                            and generators.conn[k] == ShuntConnectionType.GroundedStar.idx()
-                            and generators.r0[k] == 0.0 and generators.x0[k] == 0.0):
-                        ideal[generators.bus_idx[k]] = True
-                    else:
-                        pass
                     if ((regular and not asynchronous) or generators.conn[k] not in
                             (ShuntConnectionType.Delta.idx(), ShuntConnectionType.FloatingStar.idx())):
                         blocked[generators.bus_idx[k]] = True
@@ -216,9 +209,12 @@ class CommonModeControl:
             else:
                 pass
         # Fixed slack voltages have no KCL unknown to eliminate. Colocated ideal
-        # sources impose one physical condition; only their total I0 is determined.
-        ideal &= np.all(connected & has_equations, axis=1)
-        self.ideal_phases: np.ndarray = phases[ideal]
+        # sources impose one condition per sequence; only their total current is determined.
+        complete_kcl: BoolVec = np.all(connected & has_equations, axis=1)
+        ideal: BoolVec = positive.ideal_sequences[:, 0]
+        ideal_negative: BoolVec = positive.ideal_sequences[:, 1]
+        self.ideal_phases: np.ndarray = phases[ideal & complete_kcl]
+        negative_phases: np.ndarray = phases[ideal_negative & complete_kcl]
         self.phases: np.ndarray = np.vstack((phases[references[:used]], self.ideal_phases))
         # Explicit lookup also works when the legacy PQ/PV equation order is not sorted.
         p_rows: IntVec = np.full(len(lookup), -1, dtype=int)
@@ -228,10 +224,15 @@ class CommonModeControl:
         first_phase: IntVec = np.min(np.where(self.phases >= 0, self.phases, len(lookup)), axis=1)
         self.real_rows: IntVec = p_rows[first_phase]
         self.imag_rows: IntVec = q_rows[first_phase]
-        self.positive: PositiveSequenceControl = positive
-        # U0 uses phase A above; the independent complex U1 reference uses phase B.
-        self.slack_real_rows: IntVec = p_rows[positive.slack_phases[:, 1]]
-        self.slack_imag_rows: IntVec = q_rows[positive.slack_phases[:, 1]]
+        # U0 uses phase A above. The independent U1 and U2 constraints use B and C.
+        sequence_phases: np.ndarray = np.vstack((positive.slack_phases, negative_phases))
+        sequence_terminals: IntVec = np.r_[positive.slack_phases[:, 1], negative_phases[:, 2]]
+        sequence_weights: np.ndarray = np.vstack((
+            np.tile(positive.rotation, (len(positive.slack_phases), 1)),
+            np.tile(positive.rotation.conj(), (len(negative_phases), 1))))
+        self.source_phases: np.ndarray = np.vstack((self.ideal_phases, sequence_phases))
+        self.source_weights: np.ndarray = np.vstack((
+            np.ones(self.ideal_phases.shape, dtype=complex), sequence_weights))
         self.balance: csc_matrix = (vstack(balances, format='csc') if balances else
                                     csc_matrix((0, reduced_ybus.shape[1]), dtype=complex))
         self.balance_real_rows: IntVec = p_rows[balance_phases]
@@ -244,15 +245,15 @@ class CommonModeControl:
             1.0 / np.sum(present, axis=1)[:, None], self.phases.shape)
         mean: csc_matrix = csc_matrix((mean_values[present],
             (mean_rows[present], self.phases[present])), shape=(len(self.phases), reduced_ybus.shape[0]))
-        slack_rows: IntVec = np.repeat(np.arange(len(positive.slack_phases)), 3)
-        slack_values: CxVec = np.tile(positive.rotation.conj() / 3.0, len(positive.slack_phases))
-        slack: csc_matrix = csc_matrix((slack_values,
-            (slack_rows, positive.slack_phases.ravel())), shape=(len(positive.slack_phases), reduced_ybus.shape[0]))
-        self.constraints: csc_matrix = vstack((mean, slack, self.balance), format='csc')
+        sequence_rows: IntVec = np.repeat(np.arange(len(sequence_phases)), 3)
+        sequence: csc_matrix = csc_matrix((sequence_weights.conj().ravel() / 3.0,
+            (sequence_rows, sequence_phases.ravel())), shape=(len(sequence_phases), reduced_ybus.shape[0]))
+        self.constraints: csc_matrix = vstack((mean, sequence, self.balance), format='csc')
         self.constraint_targets: CxVec = np.r_[np.zeros(len(mean_rows), dtype=complex),
-                                               positive.slack_vset, np.zeros(len(balances), dtype=complex)]
-        self.constraint_real_rows: IntVec = np.r_[self.real_rows, self.slack_real_rows, self.balance_real_rows]
-        self.constraint_imag_rows: IntVec = np.r_[self.imag_rows, self.slack_imag_rows, self.balance_imag_rows]
+                                               positive.slack_vset,
+                                               np.zeros(len(negative_phases) + len(balances), dtype=complex)]
+        self.constraint_real_rows: IntVec = np.r_[self.real_rows, p_rows[sequence_terminals], self.balance_real_rows]
+        self.constraint_imag_rows: IntVec = np.r_[self.imag_rows, q_rows[sequence_terminals], self.balance_imag_rows]
 
     def remove_ideal_current(self, voltage: CxVec, mismatch: CxVec) -> None:
         """Eliminate unconstrained ideal-source currents from phase-aligned KCL.
@@ -261,13 +262,12 @@ class CommonModeControl:
         :param mismatch: Current mismatch divided by each voltage's unit phasor; updated in place.
         :return: None. apply() supplies the corresponding complex voltage references.
         """
-        rotation: np.ndarray = voltage[self.ideal_phases] / np.abs(voltage[self.ideal_phases])
-        i0: CxVec = np.mean(mismatch[self.ideal_phases] * rotation, axis=1)
-        mismatch[self.ideal_phases] -= i0[:, None] / rotation
-        phases: np.ndarray = self.positive.slack_phases
-        rotation = voltage[phases] / np.abs(voltage[phases])
-        i1: CxVec = (mismatch[phases] * rotation) @ self.positive.rotation.conj() / 3.0
-        mismatch[phases] -= i1[:, None] * self.positive.rotation / rotation
+        terminal_voltage: np.ndarray = voltage[self.source_phases]
+        rotation: np.ndarray = terminal_voltage / np.abs(terminal_voltage)
+        current: CxVec = np.sum(mismatch[self.source_phases] * rotation
+                                * self.source_weights.conj(), axis=1) / 3.0
+        # Several orthogonal sequence currents may be recovered at the same bus.
+        np.add.at(mismatch, self.source_phases, -current[:, None] * self.source_weights / rotation)
 
     def apply(self, voltage: CxVec, residual: Vec) -> None:
         """Apply references and equivalent KCL sums for groups without nonlinear I0.
@@ -280,8 +280,8 @@ class CommonModeControl:
         residual[self.constraint_real_rows] = reference.real
         residual[self.constraint_imag_rows] = reference.imag
 
-    def project_jacobian(self, jacobian: CSC, voltage: CxVec, mismatch: CxVec,
-                         lookup_p: IntVec, lookup_q: IntVec, lookup_angle: IntVec) -> CSC:
+    def project_jacobian(self, jacobian: CscTuple, voltage: CxVec, mismatch: CxVec,
+                         lookup_p: IntVec, lookup_q: IntVec, lookup_angle: IntVec) -> CscTuple:
         """Differentiate the ideal-source current projections in rotated KCL.
 
         For a constant physical projector P and E=V/abs(V), the residual is
@@ -297,15 +297,12 @@ class CommonModeControl:
         :param lookup_angle: Conductor to solver angle column.
         :return: Projected analytic Jacobian before voltage-row replacements.
         """
-        groups: int = len(self.ideal_phases) + len(self.positive.slack_phases)
+        groups: int = len(self.source_phases)
         if groups == 0:
             return jacobian
         else:
             pass
 
-        phases: np.ndarray = np.vstack((self.ideal_phases, self.positive.slack_phases))
-        weights: np.ndarray = np.vstack((np.ones(self.ideal_phases.shape, dtype=complex),
-            np.tile(self.positive.rotation, (len(self.positive.slack_phases), 1))))
         unit: CxVec = voltage / np.abs(voltage)
         # Each 3x3 complex projector has 36 real row-transform entries and
         # 18 real entries from differentiating the row/column voltage rotations.
@@ -322,8 +319,9 @@ class CommonModeControl:
         row: int
         column: int
         for group in range(groups):
-            terminals: IntVec = phases[group]
-            projector: np.ndarray = (weights[group, :, None] * weights[group, None, :].conj()
+            terminals: IntVec = self.source_phases[group]
+            weights: CxVec = self.source_weights[group]
+            projector: np.ndarray = (weights[:, None] * weights[None, :].conj()
                 * unit[terminals][None, :] / unit[terminals][:, None] / 3.0)
             removed: CxVec = projector @ mismatch[terminals]
             for row in range(3):
@@ -352,9 +350,9 @@ class CommonModeControl:
                     correction_values[correction_position:correction_position + 2] = (change.real, change.imag)
                     correction_position += 2
 
-        transform: csc_matrix = eye(jacobian.n_rows, format='csc') + csc_matrix(
-            (transform_values, (transform_rows, transform_columns)), shape=(jacobian.n_rows, jacobian.n_rows))
+        transform: csc_matrix = eye(jacobian[0], format='csc') + csc_matrix(
+            (transform_values, (transform_rows, transform_columns)), shape=(jacobian[0], jacobian[0]))
         correction: csc_matrix = csc_matrix(
-            (correction_values, (correction_rows, correction_columns)), shape=(jacobian.n_rows, jacobian.n_cols))
+            (correction_values, (correction_rows, correction_columns)), shape=(jacobian[0], jacobian[1]))
         projected: csc_matrix = (transform @ mat_to_scipy(jacobian) + correction).tocsc()
         return scipy_to_mat(projected)

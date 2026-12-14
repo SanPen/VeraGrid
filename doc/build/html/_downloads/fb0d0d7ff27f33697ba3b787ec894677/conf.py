@@ -15,12 +15,14 @@
 import os
 import sys
 
-sys.path.insert(0, os.path.abspath('../src'))
-sys.path.append("..")
+DOC_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(DOC_DIR)
+sys.path.insert(0, os.path.join(ROOT_DIR, 'src'))
+sys.path.insert(0, DOC_DIR)
 sys.setrecursionlimit(5000)
-from doc.auto_document_models import write_models_to_md
-from doc.generate_device_docs import generate_device_docs
-from doc.generate_device_graph import generate_device_graph
+from auto_document_models import write_models_to_md
+from generate_device_docs import generate_device_docs
+from generate_device_graph import generate_device_graph
 from VeraGridEngine.__version__ import __VeraGridEngine_VERSION__
 
 # -- Project information -----------------------------------------------------
@@ -67,7 +69,7 @@ myst_dmath_allow_labels = True
 imgmath_image_format = 'svg'
 
 # generate CGMES, PSSe and VeraGrid data models' rst files
-write_models_to_md(os.path.join('md_source', 'data_models.md'))
+write_models_to_md(os.path.join(DOC_DIR, 'md_source', 'data_models.md'))
 generate_device_docs()
 generate_device_graph()
 
@@ -77,7 +79,7 @@ templates_path = ['_templates']
 # The suffix(es) of source filenames.
 # You can specify multiple suffix as a list of string:
 #
-source_suffix = ['.rst', '.md']
+source_suffix = {'.rst': 'restructuredtext', '.md': 'markdown'}
 
 myst_enable_extensions = [
     "amsmath",
@@ -95,6 +97,7 @@ myst_enable_extensions = [
     "substitution",
     "tasklist",
 ]
+myst_heading_anchors = 3
 
 # The master toctree document.
 master_doc = 'index'
@@ -124,19 +127,6 @@ html_theme = 'sphinx_rtd_theme'
 # html_theme = 'sphinxawesome_theme'
 
 html_theme_options = {
-    "show_prev_next": False,
-    "show_breadcrumbs": False,
-    "breadcrumbs_separator": "·",
-    "awesome_headerlinks": False,
-    "show_scrolltop": True,
-    "show_permalinks": False,
-    "awesome_external_links": True,
-    "main_nav_links": { "GitHub": "https://github.com/SanPen/VeraGrid"},
-    "extra_header_link_icons": {
-        "Chat": {"link": "https://matrix.to/#/#veragrid:matrix.org", "icon": "<svg>...</svg>"}
-    },
-    "logo_light": "img/VeraGrid3_icon.svg",
-    "logo_dark": "img/VeraGrid3_icon.svg",
     "globaltoc_includehidden": False,
 }
 
@@ -169,9 +159,8 @@ htmlhelp_basename = 'VeraGriddoc'
 
 # -- Options for LaTeX output ------------------------------------------------
 
-fh = open('latex_preamble.tex', 'r+')
-PREAMBLE = fh.read()
-fh.close()
+with open(os.path.join(DOC_DIR, 'latex_preamble.tex'), 'r', encoding='utf-8') as fh:
+    PREAMBLE = fh.read()
 latex_engine = 'xelatex'
 latex_elements = {
     # The paper size ('letterpaper' or 'a4paper').

@@ -113,7 +113,7 @@ def build_reeca1_voltage_support_template(
             output_var_name=held.name, bool_expr=fault,
             pickup_delay_expr=Const(0.),
             drop_delay_expr=thld if selected.thld > 0 else -thld,
-            name='REECA1 reactive recovery hold ' + name,
+            name='REECA1 reactive recovery hold ' + name, output_var_uid=held.uid,
         ))
         if selected.thld > 0:
             injection_expr: Expr = fault * fault_current + (held - fault) * iqfrz

@@ -9,19 +9,28 @@ from copy import deepcopy
 from typing import Dict, List, Set
 import numpy as np
 
-import scipy.sparse as sp
-from scipy.sparse.linalg import MatrixRankWarning
-
+from VeraGridEngine.Utils.Sparse.csc_numba import (
+    Csc,
+    as_csc,
+    csc_lsqr,
+    csc_zeros,
+    dense_to_csc_numba,
+)
 from VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface import SparseLinearSolverBackendProvider
-from VeraGridEngine.Utils.Sparse.sparse_solve import SparseProviderLinearSolver, solve_sparse_system_once
-from VeraGridEngine.Utils.NumericalMethods.emt_sparse_superlu_backend import SuperLUSparseBackendProvider
+from VeraGridEngine.Utils.Sparse.sparse_solve import (
+    CluNumbaSparseBackendProvider,
+    SparseProviderLinearSolver,
+    solve_sparse_system_once,
+)
 from VeraGridEngine.Utils.Symbolic.compiled_functions import SymbolicVector, SymbolicParamsVector, SymbolicDerivative, SymbolicJacobian
 from VeraGridEngine.Utils.Symbolic.explicit_initialization_symbolic import build_explicit_init_graph
 from VeraGridEngine.Utils.Symbolic.symbolic import eval_uid as eval_expr_uid, get_expression_vars
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import Var, Const, Expr, BinOp, UnOp
+from VeraGridEngine.Utils.procedural_logic import SampledValueLogic
 from VeraGridEngine.enumerations import VarPowerFlowReferenceType, RmsInitializationMethod
 from VeraGridEngine.basic_structures import Vec
+from VeraGridEngine.Simulations.Rms.numerical.pseudo_transient import PseudoTransient, PseudoTransientOptions
 
 
 def _block_has_complete_explicit_initialization(mdl: Block,
@@ -86,7 +95,7 @@ def _block_has_complete_explicit_initialization(mdl: Block,
     return True
 
 
-def _select_rms_initialization_method(configured_method: RmsInitializationMethod,
+def select_rms_initialization_method(configured_method: RmsInitializationMethod,
                                       mdl: Block,
                                       init_guess: Dict[int, float | int | complex | None],
                                       uid2idx_vars: Dict[int, int]) -> RmsInitializationMethod:
@@ -300,7 +309,7 @@ def _infer_event_anchor_value_from_pf_equations(equations: list[Expr],
         if inferred_value is None:
             if _expression_contains_var_uid(expr=equation, var=event_var):
                 if _expression_contains_var_uid(expr=equation, var=pf_var):
-                    update_expr: Expr | None = _build_reference_update_from_residual(eq=equation, ref_var=event_var)
+                    update_expr: Expr | None = build_reference_update_from_residual(eq=equation, ref_var=event_var)
                     if update_expr is None:
                         pass
                     else:
@@ -486,7 +495,7 @@ def _split_affine_reference_expression(expr: Expr, ref_var: Var) -> tuple[Expr |
     return coefficient, remainder
 
 
-def _build_reference_update_from_residual(eq: Expr, ref_var: Var) -> Expr | None:
+def build_reference_update_from_residual(eq: Expr, ref_var: Var) -> Expr | None:
     """
     Build a reference update expression from a residual equation.
 
@@ -522,7 +531,7 @@ def _find_equilibrium_reference_update_eq(mdl: Block, ref_var: Var) -> Expr | No
     for eq in equations:
         if update_expr is None:
             if _expression_contains_var_uid(expr=eq, var=ref_var):
-                update_expr = _build_reference_update_from_residual(eq=eq, ref_var=ref_var)
+                update_expr = build_reference_update_from_residual(eq=eq, ref_var=ref_var)
             else:
                 pass
         else:
@@ -1184,7 +1193,7 @@ class PseudoTransientInitProblem:
             copy=True,
         )
 
-    def _compute_numerical_jacobian(self, x: Vec, dx: Vec, h: float) -> sp.csc_matrix:
+    def _compute_numerical_jacobian(self, x: Vec, dx: Vec, h: float) -> Csc:
         """
         Differentiate the prepared residual, including equilibrium updates.
 
@@ -1195,7 +1204,7 @@ class PseudoTransientInitProblem:
         """
         n_total: int = self._n_vars
         if n_total == 0:
-            return sp.csc_matrix((0, 0))
+            return csc_zeros(0, 0)
         else:
             pass
 
@@ -1206,7 +1215,7 @@ class PseudoTransientInitProblem:
         )
         if not active_updates and self._jacobian_fn is not None:
             try:
-                return self._jacobian_fn(x, dx, self._variable_parameters_values, self._constant_params, h).tocsc()
+                return as_csc(self._jacobian_fn(x, dx, self._variable_parameters_values, self._constant_params, h))
             except Exception:
                 # Retain the existing numerical fallback if compilation cannot
                 # evaluate this candidate; each probe still observes one point.
@@ -1230,7 +1239,8 @@ class PseudoTransientInitProblem:
             rhs_minus: Vec = self._compute_rhs_full(x_minus, dx, h)
             jacobian_dense[:, column] = (rhs_plus - rhs_minus) / (2.0 * step)
 
-        return sp.csc_matrix(jacobian_dense)
+        data, indices, indptr = dense_to_csc_numba(jacobian_dense, 0.0)
+        return Csc(row_count, n_total, indptr, indices, data)
 
     def _compute_rhs_full(self, x: Vec, dx: Vec, h: float) -> Vec:
         """
@@ -1270,7 +1280,7 @@ class PseudoTransientInitProblem:
             return np.array(self._rhs_fn(x, dx, self._variable_parameters_values, self._constant_params),
                             dtype=float, copy=True)
 
-    def get_j11(self, x: Vec, dx: Vec, h: float) -> sp.csc_matrix:
+    def get_j11(self, x: Vec, dx: Vec, h: float) -> Csc:
         """
         Jacobian of state equations w.r.t. state variables.
         :param x:
@@ -1279,11 +1289,11 @@ class PseudoTransientInitProblem:
         :return:
         """
         if self._n_states == 0:
-            return sp.csc_matrix((0, 0))
+            return csc_zeros(0, 0)
         J_full = self._compute_numerical_jacobian(x, dx, h)
         return J_full[:self._n_states, :self._n_states]
 
-    def get_j12(self, x: Vec, dx: Vec, h: float) -> sp.csc_matrix:
+    def get_j12(self, x: Vec, dx: Vec, h: float) -> Csc:
         """
         Jacobian of state equations w.r.t. algebraic variables.
         :param x:
@@ -1292,12 +1302,12 @@ class PseudoTransientInitProblem:
         :return:
         """
         if self._n_states == 0:
-            return sp.csc_matrix((0, self.get_algebraic_var_number()))
+            return csc_zeros(0, self.get_algebraic_var_number())
         J_full = self._compute_numerical_jacobian(x, dx, h)
         n_alg = self.get_algebraic_var_number()
         return J_full[:self._n_states, self._n_states:self._n_states + n_alg]
 
-    def get_j21(self, x: Vec, dx: Vec, h: float) -> sp.csc_matrix:
+    def get_j21(self, x: Vec, dx: Vec, h: float) -> Csc:
         """
         Jacobian of algebraic equations w.r.t. state variables.
         :param x:
@@ -1307,11 +1317,11 @@ class PseudoTransientInitProblem:
         """
         n_alg = self.get_algebraic_var_number()
         if self._n_states == 0 or n_alg == 0:
-            return sp.csc_matrix((n_alg, self._n_states))
+            return csc_zeros(n_alg, self._n_states)
         J_full = self._compute_numerical_jacobian(x, dx, h)
         return J_full[self._n_states:, :self._n_states]
 
-    def get_j22(self, x: Vec, dx: Vec, h: float) -> sp.csc_matrix:
+    def get_j22(self, x: Vec, dx: Vec, h: float) -> Csc:
         """
         Jacobian of algebraic equations w.r.t. algebraic variables.
         :param x:
@@ -1321,7 +1331,7 @@ class PseudoTransientInitProblem:
         """
         n_alg = self.get_algebraic_var_number()
         if n_alg == 0:
-            return sp.csc_matrix((0, 0))
+            return csc_zeros(0, 0)
         if self._n_states == 0:
             return self._compute_numerical_jacobian(x, dx, h)
         J_full = self._compute_numerical_jacobian(x, dx, h)
@@ -1329,7 +1339,146 @@ class PseudoTransientInitProblem:
 
     @property
     def uid2idx_vars(self):
+        """Return mapping from variable UID to local vector index."""
         return self._uid2idx_vars
+
+    @property
+    def uid2idx_event_params(self) -> Dict[int, int]:
+        """Return mapping from event parameter UID to variable-parameter vector index."""
+        return self._uid2idx_event_params
+
+    @property
+    def uid2idx_params(self) -> Dict[int, int]:
+        """Return mapping from constant parameter UID to constant-parameter vector index."""
+        return self._uid2idx_params
+
+    @property
+    def variable_parameters_values(self) -> Vec:
+        """Return the runtime variable parameters vector."""
+        return self._variable_parameters_values
+
+    @property
+    def constant_params(self) -> Vec | None:
+        """Return the constant parameters vector."""
+        return self._constant_params
+
+    def get_state_eqs(self) -> List[Expr]:
+        """Return the state equations list."""
+        return list(self._state_eqs)
+
+    def get_algebraic_eqs(self) -> List[Expr]:
+        """Return the algebraic equations list."""
+        return list(self._algebraic_eqs)
+
+    def get_equilibrium_reference_update_indices(self) -> List[int]:
+        """Return indices of equilibrium reference variables to freeze during Newton steps."""
+        return self._equilibrium_reference_update_indices
+
+    def compute_numerical_jacobian(self, x: Vec, dx: Vec, h: float) -> Csc:
+        """Compute the numerical Jacobian for the prepared local residual."""
+        return self._compute_numerical_jacobian(x, dx, h)
+
+
+def _apply_device_mapped_parameters(mdl: Block,
+                                    uid2idx_params: Dict[int, int],
+                                    params_array: List[Const] | None) -> None:
+    """
+    Take every block parameter from the problem's resolved global parameter values.
+
+    Templates declare device-mapped parameters (api_obj_mapping) with placeholder
+    values; the problem resolves the device value into params_array. That resolved
+    value is what explicit initialization and the simulation use, so it overrides
+    the template's own value here too.
+
+    :param mdl: Working model whose parameters are replaced in place.
+    :param uid2idx_params: Physical parameter UID-to-index mapping.
+    :param params_array: Global parameter values aligned with uid2idx_params, or None.
+    :return: None
+    """
+    if params_array is None:
+        return
+    else:
+        pass
+
+    for blk in mdl.get_all_blocks():
+        for var in list(blk.parameters.keys()):
+            if isinstance(var, Var):
+                param_idx: int | None = uid2idx_params.get(var.uid, None)
+                if param_idx is not None and 0 <= param_idx < len(params_array):
+                    mapped: Const | None = params_array[param_idx]
+                    if isinstance(mapped, Const) and mapped.value is not None:
+                        blk.parameters[var] = Const(mapped.value)
+                    else:
+                        pass
+                else:
+                    pass
+            else:
+                pass
+
+
+def _init_equation_seeds(mdl: Block,
+                         known_values: Dict[int, float]) -> Dict[int, float]:
+    """
+    Evaluate the model's explicit initialization equations as pseudo-transient seeds.
+
+    Equations are evaluated in the explicit initializer's dependency order on a
+    private copy. Self-implicit equations and any equation that cannot be
+    evaluated (missing input, domain error) are skipped. Set points (event and
+    mode parameters, e.g. Vref or Pref) are evaluated only so dependent
+    equations can use them, and are never returned: pseudo-transient must find
+    them as equilibrium references.
+
+    :param mdl: Working model with resolved parameters.
+    :param known_values: Finite values by UID (power-flow anchors, connected inputs).
+    :return: Finite seeds by UID for local variables, excluding set points and known values.
+    """
+    work: Block = deepcopy(mdl)
+    set_point_uids: set[int] = set()
+    bindings: Dict[int, float] = dict(known_values)
+    blk: Block
+    for blk in work.get_all_blocks():
+        for collection in (blk.event_dict, blk.mode_dict):
+            for var, value in collection.items():
+                if isinstance(var, Var):
+                    set_point_uids.add(var.uid)
+                    if isinstance(value, Const) and value.value is not None:
+                        bindings.setdefault(var.uid, float(np.real(value.value)))
+                    else:
+                        pass
+                else:
+                    pass
+        for var, value in blk.parameters.items():
+            if isinstance(var, Var) and isinstance(value, Const) and value.value is not None:
+                bindings.setdefault(var.uid, float(np.real(value.value)))
+            else:
+                pass
+
+    try:
+        init_vars, dependencies, topo_order, _ = build_explicit_init_graph(mdl=work)
+    except Exception:
+        return dict()
+
+    seeds: Dict[int, float] = dict()
+    for var in topo_order:
+        if var.uid in known_values or var in dependencies.get(var, list()):
+            continue
+        else:
+            pass
+        try:
+            with np.errstate(all="ignore"):
+                value: float = float(np.real(init_vars[var].eval_uid(bindings)))
+        except Exception:
+            continue
+        if np.isfinite(value):
+            bindings[var.uid] = value
+            if var.uid in set_point_uids:
+                pass
+            else:
+                seeds[var.uid] = value
+        else:
+            pass
+
+    return seeds
 
 
 def init_pseudo_transient(mdl: Block,
@@ -1352,7 +1501,8 @@ def init_pseudo_transient(mdl: Block,
                           max_iter: int = 100,
                           tol: float = 1e-6,
                           verbose: bool = False,
-                          pseudo_transient_options: object | None = None, sparse_solver_backend_provider: SparseLinearSolverBackendProvider | None = None) -> Dict[int, float | int | complex | None]:
+                          pseudo_transient_options: object | None = None, sparse_solver_backend_provider: SparseLinearSolverBackendProvider | None = None,
+                          params_array: List[Const] | None = None) -> Dict[int, float | int | complex | None]:
     """
     Initialize a private model copy from supplied seeds before random retries.
 
@@ -1383,16 +1533,17 @@ def init_pseudo_transient(mdl: Block,
     :param verbose: Enable existing solver diagnostics and optional plots.
     :param pseudo_transient_options: Existing local solver and equilibrium policies.
     :param sparse_solver_backend_provider: Resolved parent selection for private local phases.
+    :param params_array: Global constant-parameter values indexed by uid2idx_params, holding the
+        resolved device-mapped values (e.g. Sbase, generator Snom) that replace template placeholders.
     :return: Global UID lookup with solved local values and other supplied entries retained.
     :raises RuntimeError: If attempts fail the residual guard and best effort is disabled.
     """
     local_provider: SparseLinearSolverBackendProvider = (
-        SuperLUSparseBackendProvider() if sparse_solver_backend_provider is None
+        CluNumbaSparseBackendProvider() if sparse_solver_backend_provider is None
         else sparse_solver_backend_provider)
     # Newton polish cannot borrow pseudo-transient factors or another device's state.
     polish_linear_solver: SparseProviderLinearSolver = SparseProviderLinearSolver(local_provider)
     # Import here to avoid circular imports
-    from VeraGridEngine.Simulations.Rms.numerical.pseudo_transient import PseudoTransient, PseudoTransientOptions
 
     if pseudo_transient_options is None:
         pseudo_transient_options = PseudoTransientOptions(
@@ -1404,6 +1555,11 @@ def init_pseudo_transient(mdl: Block,
     # Work on a copy so initialization rewrites do not alter the original model.
     mdl_work = deepcopy(mdl)
     mdl_work.unify_blocks()
+
+    # Device-mapped parameters (api_obj_mapping) keep template placeholders in the
+    # block and are resolved only in the problem's global parameter array. Copy the
+    # resolved values into the working model, exactly as explicit initialization reads them.
+    _apply_device_mapped_parameters(mdl=mdl_work, uid2idx_params=uid2idx_params, params_array=params_array)
 
     # Initialization-only stabilization: relax hard limiter bounds to avoid
     # branch-locking/flat Jacobian regions during pseudo-transient startup.
@@ -1449,6 +1605,14 @@ def init_pseudo_transient(mdl: Block,
                 pass
         else:
             pass
+
+    # Seed local unknowns from the model's own explicit initialization equations,
+    # so the first attempt starts near equilibrium instead of at structural zero.
+    # Set points are left to the pseudo-transient (see _init_equation_seeds).
+    init_equation_seeds: Dict[int, float] = _init_equation_seeds(
+        mdl=mdl_work,
+        known_values={uid: float(x_global[uid2idx_vars[uid]]) for uid in seeded_init_uids},
+    )
 
     # Some models, notably ZIP loads, keep a nominal voltage event anchor
     # initialized from an input voltage. If init equations are deliberately
@@ -1573,6 +1737,63 @@ def init_pseudo_transient(mdl: Block,
             else:
                 pass
 
+    # A sampled value (PowerFactory ``lastvalue``) holds what its source was at the previous accepted step, and the
+    # simulation refreshes it between steps. Nothing refreshes it during initialization, so it would stay at its
+    # declared start value and cut the signal path it sits on. At a steady state the previous value equals the present
+    # one, so the sample is given its source expression here: the loop below then turns it into a local unknown with
+    # the constraint ``sample - source = 0`` and writes the solved value back as the simulation's first sample.
+    sampled_source_by_uid: Dict[int, Expr] = dict()
+    sampled_block: Block
+    for sampled_block in mdl_work.get_all_blocks():
+        for logic_entry in sampled_block.procedural_logic:
+            if isinstance(logic_entry, SampledValueLogic) and logic_entry.output_var_uid is not None:
+                if isinstance(logic_entry.source_expr, Expr):
+                    sampled_source_by_uid[logic_entry.output_var_uid] = logic_entry.source_expr
+                else:
+                    pass
+            else:
+                pass
+    if len(sampled_source_by_uid) > 0:
+        for sampled_block in mdl_work.get_all_blocks():
+            sampled_vars: List[Var] = [mode_var for mode_var in sampled_block.mode_dict.keys()
+                                       if isinstance(mode_var, Var) and mode_var.uid in sampled_source_by_uid]
+            sampled_var: Var
+            for sampled_var in sampled_vars:
+                del sampled_block.mode_dict[sampled_var]
+                sampled_block.event_dict[sampled_var] = sampled_source_by_uid[sampled_var.uid]
+    else:
+        pass
+
+    # A state whose derivative does not depend on any variable (a free-running timer, ``x. = 1``) can never reach
+    # d/dt = 0, so with it among the unknowns no equilibrium exists and the residual cannot fall below that constant.
+    # Such a state is not part of the operating point: it keeps its declared start value and leaves the unknowns.
+    timer_block: Block
+    for timer_block in mdl_work.get_all_blocks():
+        held_states: List[Var] = list()
+        if len(timer_block.state_vars) == len(timer_block.state_eqs):
+            state_position: int
+            for state_position in range(len(timer_block.state_vars) - 1, -1, -1):
+                candidate_state: Var = timer_block.state_vars[state_position]
+                candidate_eq: Expr = timer_block.state_eqs[state_position]
+                if isinstance(candidate_state, Var) and len(get_expression_vars(candidate_eq)) == 0:
+                    held_states.append(candidate_state)
+                    del timer_block.state_vars[state_position]
+                    del timer_block.state_eqs[state_position]
+                else:
+                    pass
+        else:
+            pass
+        held_state: Var
+        for held_state in held_states:
+            timer_block.diff_vars = [
+                diff_var for diff_var in timer_block.diff_vars
+                if not (isinstance(diff_var, Var) and isinstance(diff_var.base_var, Var)
+                        and diff_var.base_var.uid == held_state.uid)
+            ]
+            held_index: int | None = uid2idx_vars.get(held_state.uid, None)
+            held_value: float = float(x_global[held_index]) if held_index is not None else 0.0
+            mdl_work.update_model(held_state, Const(held_value))
+
     ordered_init_update_eqs: Dict[Var, Expr | Const] = dict()
     locked_event_parameter_uids: set[int] = set()
     for blk in mdl_work.get_all_blocks():
@@ -1688,6 +1909,10 @@ def init_pseudo_transient(mdl: Block,
     seed_variable: Var
     for seed_index, seed_variable in enumerate(local_vars):
         seed_value: float | None = init_guess.get(seed_variable.uid, None)
+        if seed_value is None or not np.isfinite(seed_value):
+            seed_value = init_equation_seeds.get(seed_variable.uid, None)
+        else:
+            pass
         if seed_value is not None and np.isfinite(seed_value):
             initial_seed[seed_index] = float(seed_value)
         else:
@@ -1787,13 +2012,7 @@ def init_pseudo_transient(mdl: Block,
             J_nr = problem._compute_numerical_jacobian(x_nr, dx_newton, h=1.0)
             use_lsqr = False
             try:
-                with warnings.catch_warnings(record=True) as w:
-                    warnings.simplefilter("always", MatrixRankWarning)
-                    delta: Vec = solve_sparse_system_once(J_nr, rhs_nr, local_provider, polish_linear_solver)
-                    if any(issubclass(wi.category, MatrixRankWarning) for wi in w):
-                        use_lsqr = True
-                    else:
-                        pass
+                delta: Vec = solve_sparse_system_once(J_nr, rhs_nr, local_provider, polish_linear_solver)
             except Exception:
                 use_lsqr = True
 
@@ -1808,19 +2027,14 @@ def init_pseudo_transient(mdl: Block,
                 pass
 
             if use_lsqr:
-                lsqr_out = sp.linalg.lsqr(
+                delta = csc_lsqr(
                     J_nr,
                     rhs_nr,
-                    atol=1e-12,
-                    btol=1e-12,
-                    iter_lim=4 * max(1, x_nr.size),
+                    tol=1e-12,
+                    max_iter=4 * max(1, x_nr.size),
                 )
-                delta = lsqr_out[0]
                 if verbose:
-                    print(
-                        "[PseudoTransientInit][Newton] spsolve fallback to lsqr: "
-                        f"istop={lsqr_out[1]} itn={lsqr_out[2]} r1norm={lsqr_out[3]:.6e}"
-                    )
+                    print("[PseudoTransientInit][Newton] spsolve fallback to lsqr")
                 else:
                     pass
             else:
@@ -1998,9 +2212,10 @@ def init_pseudo_transient(mdl: Block,
             continue
         try:
             value = float(eval_expr_uid(eq, uid_bindings))
-        except Exception:  # TODO: except what?
+        except (ValueError, ZeroDivisionError, OverflowError, TypeError):
             continue
         if np.isfinite(value):
             event_parameters_eqs[ep_idx] = Const(value)
 
     return init_guess
+

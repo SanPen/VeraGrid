@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🧪 Dynamic simulation benchmarks &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>🧪 Dynamic simulation benchmarks &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -58,9 +59,13 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -73,6 +78,7 @@
 <li class="toctree-l1"><a class="reference internal" href="reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="dynamic_simulations.html">🧲 Dynamic simulations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dynamic_simulations.html#zero-to-hero-guide-dynamic-simulations">0. Zero-to-Hero Guide: Dynamic Simulations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dynamic_simulations.html#dynamic-simulation-theory">1. Dynamic simulation theory</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="dynamic_simulations.html#benchmarking-against-other-software">2. Benchmarking against other software</a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">🧪 Dynamic simulation benchmarks</a><ul>
@@ -97,7 +103,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -155,23 +161,31 @@ and an explicit description of the comparison scope.</p>
 </tr>
 <tr class="row-odd"><td><p>ANDES</p></td>
 <td><p>RMS small signal</p></td>
-<td><p>Operating point, state matrix, eigenvalues, and participation factors</p></td>
+<td><p>State matrix, eigenvalues, and participation factors from a common operating point</p></td>
 </tr>
 <tr class="row-even"><td><p>DIgSILENT PowerFactory</p></td>
 <td><p>RMS time domain</p></td>
 <td><p>Responses of an interconnected system containing standard dynamic models</p></td>
 </tr>
 <tr class="row-odd"><td><p>STAMP</p></td>
+<td><p>RMS time domain</p></td>
+<td><p>SG1 speed response to a load-conductance step</p></td>
+</tr>
+<tr class="row-even"><td><p>STAMP</p></td>
 <td><p>RMS small signal</p></td>
 <td><p>Eigenvalues of an equivalent WSCC dynamic model</p></td>
 </tr>
-<tr class="row-even"><td><p>STAMP</p></td>
+<tr class="row-odd"><td><p>STAMP</p></td>
 <td><p>EMT Floquet</p></td>
 <td><p>Rightmost continuous-time exponents derived from Floquet multipliers</p></td>
 </tr>
+<tr class="row-even"><td><p>PowerSimulationsDynamics.jl</p></td>
+<td><p>RMS time domain</p></td>
+<td><p>Event trajectories and timing for four benchmark networks</p></td>
+</tr>
 <tr class="row-odd"><td><p>PowerSimulationsDynamics.jl</p></td>
 <td><p>RMS small signal</p></td>
-<td><p>Matched modal spectra for three benchmark networks</p></td>
+<td><p>Matched modal spectra for four benchmark networks</p></td>
 </tr>
 </tbody>
 </table>
@@ -186,6 +200,10 @@ results within the stated experiment.</p>
 <li><p><strong>Maximum absolute error</strong> is the largest absolute difference over all
 compared samples and states.</p></li>
 <li><p><strong>RMSE</strong> is the root-mean-square error over all compared samples and states.</p></li>
+<li><p><strong>Maximum per-state relative RMSE</strong> is the largest value of
+<img class="math" src="../_images/math/96a2ea04078be3834feb5ab0fb5f410c3354b5e4.svg" alt="100\,\mathrm{RMSE}(x)/\mathrm{RMS}(x_{ref})"/> among the compared states. It
+is reported as a percentage and keeps each state normalized by its own
+reference trajectory.</p></li>
 <li><p><strong>Relative state-matrix error</strong> is
 <img class="math" src="../_images/math/fd36899bd360478c23828e9ee5d134c16b9b9581.svg" alt="\lVert A_{VG}-A_{ref}\rVert_F/\lVert A_{ref}\rVert_F"/>.</p></li>
 <li><p><strong>Eigenvalue error</strong> is evaluated after matching the nearest corresponding
@@ -194,10 +212,11 @@ zero, so the absolute error and the spectrum plot must also be inspected.</p></l
 <li><p><strong>Participation-factor error</strong> is meaningful only for non-repeated modes.
 The basis of a repeated eigenspace is not unique.</p></li>
 </ul>
-<p>Timing values are single wall-clock observations from the recorded validation
-runs. They describe those runs and are not general performance guarantees.
-Software version, hardware, linear algebra libraries, compilation caches, and
-the selected solver settings can all change the result.</p>
+<p>The ANDES timing values are wall-clock measurements from ten complete
+repetitions. Tables report the arithmetic mean and sample standard deviation.
+They characterize the measured environment and are not general performance
+guarantees: software version, hardware, linear algebra libraries, compilation
+caches, background load, and solver settings can all change the result.</p>
 </section>
 <section id="andes-comparison">
 <h2>1. ANDES comparison<a class="headerlink" href="#andes-comparison" title="Link to this heading"></a></h2>
@@ -235,50 +254,19 @@ into algebraic equations. Those implementation-specific states are reported,
 but they are not incorrectly paired with unrelated VeraGrid states.</p>
 <section id="rms-small-signal-stability">
 <h3>1.1 RMS small-signal stability<a class="headerlink" href="#rms-small-signal-stability" title="Link to this heading"></a></h3>
-<p>The RMS small-signal study compares four layers of the calculation:</p>
+<p>The RMS small-signal study compares three layers of the calculation:</p>
 <ol class="arabic simple">
-<li><p>the power-flow operating point;</p></li>
 <li><p>the exported state inventory;</p></li>
 <li><p>the linearized state matrix and its eigenvalues;</p></li>
 <li><p>participation factors for non-repeated modes.</p></li>
 </ol>
+<p>The solved bus voltages are checked as a prerequisite to ensure that both
+linearizations start from the same operating point. Their differences are not
+reported as small-signal results.</p>
 <p>All exported eigenvalues are retained. In WECC179, 21 repeated modes are
 included in the eigenvalue comparison and spectrum but excluded from the
 participation-factor norm because their individual eigenvectors can rotate
 within the repeated eigenspace.</p>
-<section id="operating-point-agreement">
-<h4>Operating-point agreement<a class="headerlink" href="#operating-point-agreement" title="Link to this heading"></a></h4>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Case</p></th>
-<th class="head text-right"><p>Maximum voltage-magnitude error (pu)</p></th>
-<th class="head text-right"><p>Maximum angle error (rad)</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Kundur</p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/3ffcd3af587f78957b24dee9dc0bf1932089a42d.svg" alt="2.990\times10^{-7}"/></p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/05e4e6c575d3e1e70cdc769bc9d1b171e9815817.svg" alt="3.074\times10^{-7}"/></p></td>
-</tr>
-<tr class="row-odd"><td><p>IEEE14</p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/8061327f6ea1dab0c390892b8d7ffc825526f610.svg" alt="5.428\times10^{-9}"/></p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/85607ddf33874c619cf3ffd709d289c81a26f1c3.svg" alt="1.408\times10^{-8}"/></p></td>
-</tr>
-<tr class="row-even"><td><p>IEEE39</p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/4ec3b314b72d86180c780a65719675bf4da6b8c2.svg" alt="1.724\times10^{-7}"/></p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/5a33f24f5d7b0f634dceed0c671f46ab676ddedc.svg" alt="1.744\times10^{-7}"/></p></td>
-</tr>
-<tr class="row-odd"><td><p>NPCC140</p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/c4471a1a6966e2a8d9c15160bdaa6f5849a6edcf.svg" alt="9.992\times10^{-16}"/></p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/a70f6d4bd60cd4d2b9158e43b732ee8537d3aae6.svg" alt="5.773\times10^{-15}"/></p></td>
-</tr>
-<tr class="row-even"><td><p>WECC179</p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/1cea3e76dfc1a16108a49521b9f450ce5ac0ee31.svg" alt="1.785\times10^{-6}"/></p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/6e2cfbee40a72409c054577b73bb62aef52ea01a.svg" alt="7.764\times10^{-6}"/></p></td>
-</tr>
-</tbody>
-</table>
-</section>
 <section id="linearization-and-modal-agreement">
 <h4>Linearization and modal agreement<a class="headerlink" href="#linearization-and-modal-agreement" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
@@ -353,56 +341,98 @@ individual eigenvector bases are not unique.</p>
 </section>
 <section id="recorded-small-signal-timings">
 <h4>Recorded small-signal timings<a class="headerlink" href="#recorded-small-signal-timings" title="Link to this heading"></a></h4>
-<p>The complete measured workflow includes case loading or construction,
-power flow, dynamic preparation, numerical small-signal analysis, and result
-export. The production kernel isolates the numerical small-signal calculation.</p>
+<p>The primary timing comparison is the <strong>warm small-signal calculation</strong>: the
+second complete call after one warm-up, including state-matrix construction,
+eigensolution, participation factors, and result assembly. Both engines have
+already prepared and initialized their problems at this boundary.</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Case</p></th>
-<th class="head text-right"><p>ANDES total (s)</p></th>
-<th class="head text-right"><p>VeraGrid total (s)</p></th>
-<th class="head text-right"><p>ANDES kernel (s)</p></th>
-<th class="head text-right"><p>VeraGrid kernel (s)</p></th>
+<th class="head text-right"><p>ANDES mean ± std (s)</p></th>
+<th class="head text-right"><p>VeraGrid mean ± std (s)</p></th>
+<th class="head text-right"><p>ANDES/VG</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Kundur</p></td>
-<td class="text-right"><p>0.647732</p></td>
-<td class="text-right"><p>1.829239</p></td>
-<td class="text-right"><p>0.013852</p></td>
-<td class="text-right"><p>0.030901</p></td>
+<td class="text-right"><p>0.000893 ± 0.000191</p></td>
+<td class="text-right"><p>0.001717 ± 0.000494</p></td>
+<td class="text-right"><p>0.520</p></td>
 </tr>
 <tr class="row-odd"><td><p>IEEE14</p></td>
-<td class="text-right"><p>0.614612</p></td>
-<td class="text-right"><p>3.086192</p></td>
-<td class="text-right"><p>0.002962</p></td>
-<td class="text-right"><p>0.042896</p></td>
+<td class="text-right"><p>0.003304 ± 0.000737</p></td>
+<td class="text-right"><p>0.006844 ± 0.010778</p></td>
+<td class="text-right"><p>0.483</p></td>
 </tr>
 <tr class="row-even"><td><p>IEEE39</p></td>
-<td class="text-right"><p>0.779038</p></td>
-<td class="text-right"><p>3.437096</p></td>
-<td class="text-right"><p>0.125438</p></td>
-<td class="text-right"><p>0.055578</p></td>
+<td class="text-right"><p>0.304851 ± 0.093430</p></td>
+<td class="text-right"><p>0.016564 ± 0.000904</p></td>
+<td class="text-right"><p>18.404</p></td>
 </tr>
 <tr class="row-odd"><td><p>NPCC140</p></td>
-<td class="text-right"><p>2.544027</p></td>
-<td class="text-right"><p>5.203009</p></td>
-<td class="text-right"><p>0.342250</p></td>
-<td class="text-right"><p>0.162901</p></td>
+<td class="text-right"><p>1.043203 ± 0.399341</p></td>
+<td class="text-right"><p>0.253027 ± 0.086723</p></td>
+<td class="text-right"><p>4.123</p></td>
 </tr>
 <tr class="row-even"><td><p>WECC179</p></td>
-<td class="text-right"><p>1.927876</p></td>
-<td class="text-right"><p>6.184687</p></td>
-<td class="text-right"><p>0.376404</p></td>
-<td class="text-right"><p>0.281134</p></td>
+<td class="text-right"><p>1.174386 ± 0.449940</p></td>
+<td class="text-right"><p>0.428232 ± 0.160363</p></td>
+<td class="text-right"><p>2.742</p></td>
 </tr>
 </tbody>
 </table>
-<p>ANDES is faster for the complete recorded workflow in all five runs. VeraGrid’s
-small-signal kernel is faster for IEEE39, NPCC140, and WECC179, while its
-dynamic-model preparation and symbolic compilation dominate the complete
-workflow. These single runs identify where time was spent; they should be
-read as illustrative measurements rather than a general performance ordering.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ANDES/VG</span></code> is ANDES time divided by VeraGrid time. A value above one is the
+factor by which VeraGrid was faster; a value below one means ANDES was faster.
+On the directly comparable calculation, ANDES is faster for Kundur and IEEE14,
+whereas VeraGrid is approximately 18.4 times faster for IEEE39, 4.1 times for
+NPCC140, and 2.7 times for WECC179. The large IEEE14 VeraGrid deviation reflects
+an isolated slow observation and should be considered when interpreting its
+mean.</p>
+<p>For completeness, the next table adds each engine’s own post-power-flow
+preparation to the warm small-signal calculation. Case construction, power
+flow, warm-up, export, comparison, and figure generation remain excluded.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head text-right"><p>ANDES mean ± std (s)</p></th>
+<th class="head text-right"><p>VeraGrid mean ± std (s)</p></th>
+<th class="head text-right"><p>ANDES/VG</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Kundur</p></td>
+<td class="text-right"><p>0.044340 ± 0.009668</p></td>
+<td class="text-right"><p>0.161635 ± 0.005548</p></td>
+<td class="text-right"><p>0.274</p></td>
+</tr>
+<tr class="row-odd"><td><p>IEEE14</p></td>
+<td class="text-right"><p>0.067438 ± 0.006387</p></td>
+<td class="text-right"><p>0.593131 ± 0.129084</p></td>
+<td class="text-right"><p>0.114</p></td>
+</tr>
+<tr class="row-even"><td><p>IEEE39</p></td>
+<td class="text-right"><p>0.411049 ± 0.114728</p></td>
+<td class="text-right"><p>0.892825 ± 0.097345</p></td>
+<td class="text-right"><p>0.460</p></td>
+</tr>
+<tr class="row-odd"><td><p>NPCC140</p></td>
+<td class="text-right"><p>1.274944 ± 0.762382</p></td>
+<td class="text-right"><p>11.329419 ± 4.821830</p></td>
+<td class="text-right"><p>0.113</p></td>
+</tr>
+<tr class="row-even"><td><p>WECC179</p></td>
+<td class="text-right"><p>1.347892 ± 0.438019</p></td>
+<td class="text-right"><p>11.982219 ± 6.233291</p></td>
+<td class="text-right"><p>0.112</p></td>
+</tr>
+</tbody>
+</table>
+<p>These broader totals are architecture-dependent and are not a phase-for-phase
+preparation benchmark. ANDES reuses pregenerated numerical functions, while
+VeraGrid constructs and numerically compiles its RMS problem during the
+measured preparation stage. The table therefore describes each engine’s normal
+elapsed path from a solved power flow to a small-signal result, not equivalent
+internal work.</p>
 </section>
 </section>
 <section id="rms-time-domain-simulation">
@@ -417,52 +447,72 @@ and an additive <img class="math" src="../_images/math/2f8284280aa5d505194fe17f8
 </ul>
 <p>The event cases contain the complete requested 2,001-point time grid. No
 adaptive time-step reduction was accepted. Both programs solve the power flow
-twice: the first cold solve is a warm-up diagnostic, while the second warm solve
-initializes RMS and is included in the analyzed timing. File export is excluded.</p>
+twice: the first solve is an excluded warm-up and the second supplies the
+operating point used to initialize RMS. Power-flow and file-export time are
+excluded from the RMS timing totals.</p>
 <section id="common-state-trajectory-agreement">
 <h4>Common-state trajectory agreement<a class="headerlink" href="#common-state-trajectory-agreement" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Case</p></th>
-<th class="head text-right"><p>Base maximum error</p></th>
-<th class="head text-right"><p>Base RMSE</p></th>
-<th class="head text-right"><p>Event maximum error</p></th>
-<th class="head text-right"><p>Event RMSE</p></th>
+<th class="head text-right"><p>Base maximum absolute error</p></th>
+<th class="head text-right"><p>Base absolute RMSE</p></th>
+<th class="head text-right"><p>Base maximum relative RMSE</p></th>
+<th class="head text-right"><p>Event maximum absolute error</p></th>
+<th class="head text-right"><p>Event absolute RMSE</p></th>
+<th class="head text-right"><p>Event maximum relative RMSE</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Kundur</p></td>
 <td class="text-right"><p><img class="math" src="../_images/math/8706ab6cbf90dc791204df741f67b4656e59c37c.svg" alt="4.614090\times10^{-7}"/></p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/44d201482de79779d64895c97b27421cf76e57f1.svg" alt="1.634077\times10^{-7}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/a75b52b679427f45e3fb007b620deea2cd0bbdaf.svg" alt="1.634310\times10^{-7}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/43410db7691ec1c10e8baa8c7cbd0be0c94a9bbc.svg" alt="7.514587\times10^{-4}\%"/></p></td>
 <td class="text-right"><p><img class="math" src="../_images/math/8706ab6cbf90dc791204df741f67b4656e59c37c.svg" alt="4.614090\times10^{-7}"/></p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/5b78cd809d62f733174b7e059281f4b0bb31bbe0.svg" alt="1.622421\times10^{-7}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/e3424b10ea360b010cdc1bb250bc0bcec50a78a0.svg" alt="1.623597\times10^{-7}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/7b7b72a9c0346042c5ce739e79cbb5916d029112.svg" alt="4.696515\times10^{-4}\%"/></p></td>
 </tr>
 <tr class="row-odd"><td><p>IEEE14</p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/eb944908cc38157c815abd8ab5c44681cd8c588e.svg" alt="1.169621\times10^{-4}"/></p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/0117431990f676d885b975d9a593febb64b9cf70.svg" alt="1.189528\times10^{-5}"/></p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/eb944908cc38157c815abd8ab5c44681cd8c588e.svg" alt="1.169621\times10^{-4}"/></p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/92e101491f0293a2e614648e2df3e19ee48b2a72.svg" alt="8.522151\times10^{-6}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/4cdb48dfa38531d0b8118183b7287eb2ec6cf1df.svg" alt="1.169618\times10^{-4}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/606b34c79beb897b93e74a7a9ab80dba66c31de1.svg" alt="1.189578\times10^{-5}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/5cb6af990451db2d592decbf6067caab21577cc5.svg" alt="1.374257\times10^{-2}\%"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/4cdb48dfa38531d0b8118183b7287eb2ec6cf1df.svg" alt="1.169618\times10^{-4}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/e55a7cfe2b04468b024922bcf97e647e8d4a8fa5.svg" alt="8.522585\times10^{-6}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/3ab12c3cced5173d419932859a97c1d262012a6f.svg" alt="9.892989\times10^{-3}\%"/></p></td>
 </tr>
 <tr class="row-even"><td><p>IEEE39</p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/78b77719e5c7b05d71fd0ea68a6d5caf8ba32c84.svg" alt="5.694527\times10^{-6}"/></p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/2539801e6b4501809cce76859e434d75861e9e9f.svg" alt="7.339261\times10^{-7}"/></p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/70bd2c7bde48934f353264b8266c65b47083e927.svg" alt="5.694640\times10^{-6}"/></p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/6c644be6aa21cf734414a901ca313113586a655b.svg" alt="7.339084\times10^{-7}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/d9891bd669b31f23f13c3f3803031b512049259a.svg" alt="5.694499\times10^{-6}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/38d472e1e34a27a3471f21ec6c6d7acb96499cc0.svg" alt="7.339123\times10^{-7}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/a8d09ddecaae37737c269912d0d6db6820fc7bca.svg" alt="2.222097\times10^{-4}\%"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/e62cc99e92c416ebb91ca1ce79169facf18b2c97.svg" alt="5.694629\times10^{-6}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/0237eb2e36e4c4f31c814229195340a98cd06e49.svg" alt="7.339001\times10^{-7}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/4053bc969ace71d2a88341035faef56d56e9b6b8.svg" alt="2.230197\times10^{-4}\%"/></p></td>
 </tr>
 <tr class="row-odd"><td><p>NPCC140</p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/082412da0a6c1d4624e08050702a2f0ab23ccf06.svg" alt="4.780440\times10^{-7}"/></p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/b19da7f7f97150523dbf2110def0a45c07f157ca.svg" alt="6.554596\times10^{-8}"/></p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/082412da0a6c1d4624e08050702a2f0ab23ccf06.svg" alt="4.780440\times10^{-7}"/></p></td>
-<td class="text-right"><p><img class="math" src="../_images/math/6543eb840ffa39e7e9dac73900b249d2abde1016.svg" alt="6.554454\times10^{-8}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/081f5ee31991853f5e3887e35352cbc6cd4d9984.svg" alt="4.776740\times10^{-7}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/8a0c29c668da1ca9525a63bcc15483b04fd8d0bb.svg" alt="6.554336\times10^{-8}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/380759dbe7212d24bd16658b6b8cc885585aff0a.svg" alt="4.386829\times10^{-5}\%"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/ab3781c0cd1e4ee99b1fc9d23439b2c8591fee1b.svg" alt="4.777500\times10^{-7}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/1305f62d35f5a1f22edb0b6a8d11f43d6d665f96.svg" alt="6.554303\times10^{-8}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/a4e9540389fd557db792517681ced7f4bdc6690d.svg" alt="4.386213\times10^{-5}\%"/></p></td>
 </tr>
 <tr class="row-even"><td><p>WECC179</p></td>
 <td class="text-right"><p><img class="math" src="../_images/math/f5f5c679d7e0f2317c6235e5803ef551a52ba4db.svg" alt="1.535531\times10^{-3}"/></p></td>
 <td class="text-right"><p><img class="math" src="../_images/math/ce2efe1e5ce251db52b3e625b50891433d38207b.svg" alt="4.515396\times10^{-5}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/ad91d5c12fa876a3b6d7efb2fe993b88af53c269.svg" alt="5.201215\times10^{-1}\%"/></p></td>
 <td class="text-right"><p><img class="math" src="../_images/math/f5f5c679d7e0f2317c6235e5803ef551a52ba4db.svg" alt="1.535531\times10^{-3}"/></p></td>
 <td class="text-right"><p><img class="math" src="../_images/math/50d0a6a215f1f2faa53e56d765b6401bcc881b64.svg" alt="3.827806\times10^{-5}"/></p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/d06836763713ac8220fb1a960032166cb6cf5211.svg" alt="7.563554\times10^{-1}\%"/></p></td>
 </tr>
 </tbody>
 </table>
+<p>The maximum absolute error and absolute RMSE are raw differences after aligning
+common physical states and removing the common rotor-angle reference offset.
+They retain the native units of each state, mainly per unit with rotor angles
+in radians; because the aggregate metrics combine different state types, they
+do not have one common physical unit. The percentage column is different: each
+state is normalized separately against the RMS magnitude of its ANDES
+trajectory, and the table reports the largest relative RMSE among those states.</p>
 <p>The case-level diagnostics are important for interpreting the largest number:</p>
 <ul class="simple">
 <li><p><strong>Kundur:</strong> the remaining difference is almost entirely a sub-microradian
@@ -513,53 +563,131 @@ branches responsible for the difference.</p>
 </section>
 <section id="recorded-rms-timings">
 <h4>Recorded RMS timings<a class="headerlink" href="#recorded-rms-timings" title="Link to this heading"></a></h4>
+<p>The directly comparable calculation is <strong>RMS integration</strong>, measured after each
+engine has prepared and initialized its own problem. It includes all fixed
+Backward Euler steps and, for the event scenario, the split at <img class="math" src="../_images/math/0d9bc22091a6f8dff979cb492b83f10dbd88e010.svg" alt="t=0.2"/> s.</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Case</p></th>
-<th class="head text-right"><p>Base ANDES (s)</p></th>
-<th class="head text-right"><p>Base VeraGrid (s)</p></th>
-<th class="head text-right"><p>Event ANDES (s)</p></th>
-<th class="head text-right"><p>Event VeraGrid (s)</p></th>
+<th class="head text-right"><p>Base ANDES mean ± std (s)</p></th>
+<th class="head text-right"><p>Base VG mean ± std (s)</p></th>
+<th class="head text-right"><p>Base ANDES/VG</p></th>
+<th class="head text-right"><p>Event ANDES mean ± std (s)</p></th>
+<th class="head text-right"><p>Event VG mean ± std (s)</p></th>
+<th class="head text-right"><p>Event ANDES/VG</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Kundur</p></td>
-<td class="text-right"><p>4.535880</p></td>
-<td class="text-right"><p>5.057498</p></td>
-<td class="text-right"><p>4.870898</p></td>
-<td class="text-right"><p>5.445997</p></td>
+<td class="text-right"><p>5.414615 ± 1.856615</p></td>
+<td class="text-right"><p>3.965593 ± 1.153345</p></td>
+<td class="text-right"><p>1.365</p></td>
+<td class="text-right"><p>6.762453 ± 2.805028</p></td>
+<td class="text-right"><p>6.974620 ± 0.538050</p></td>
+<td class="text-right"><p>0.970</p></td>
 </tr>
 <tr class="row-odd"><td><p>IEEE14</p></td>
-<td class="text-right"><p>9.597229</p></td>
-<td class="text-right"><p>4.081667</p></td>
-<td class="text-right"><p>25.810310</p></td>
-<td class="text-right"><p>9.504345</p></td>
+<td class="text-right"><p>18.688004 ± 1.788384</p></td>
+<td class="text-right"><p>6.015145 ± 1.375258</p></td>
+<td class="text-right"><p>3.107</p></td>
+<td class="text-right"><p>30.499956 ± 1.724160</p></td>
+<td class="text-right"><p>10.418102 ± 0.838289</p></td>
+<td class="text-right"><p>2.928</p></td>
 </tr>
 <tr class="row-even"><td><p>IEEE39</p></td>
-<td class="text-right"><p>8.543582</p></td>
-<td class="text-right"><p>9.962002</p></td>
-<td class="text-right"><p>11.345670</p></td>
-<td class="text-right"><p>31.876980</p></td>
+<td class="text-right"><p>7.224755 ± 3.466185</p></td>
+<td class="text-right"><p>11.845605 ± 0.964343</p></td>
+<td class="text-right"><p>0.610</p></td>
+<td class="text-right"><p>15.262547 ± 1.414052</p></td>
+<td class="text-right"><p>22.604439 ± 1.445518</p></td>
+<td class="text-right"><p>0.675</p></td>
 </tr>
 <tr class="row-odd"><td><p>NPCC140</p></td>
-<td class="text-right"><p>14.851950</p></td>
-<td class="text-right"><p>31.331610</p></td>
-<td class="text-right"><p>20.462640</p></td>
-<td class="text-right"><p>61.169760</p></td>
+<td class="text-right"><p>7.142562 ± 1.037540</p></td>
+<td class="text-right"><p>30.571816 ± 13.414692</p></td>
+<td class="text-right"><p>0.234</p></td>
+<td class="text-right"><p>12.916480 ± 1.299054</p></td>
+<td class="text-right"><p>78.756701 ± 4.986353</p></td>
+<td class="text-right"><p>0.164</p></td>
 </tr>
 <tr class="row-even"><td><p>WECC179</p></td>
-<td class="text-right"><p>13.882940</p></td>
-<td class="text-right"><p>49.423460</p></td>
-<td class="text-right"><p>58.890590</p></td>
-<td class="text-right"><p>89.751240</p></td>
+<td class="text-right"><p>15.428264 ± 1.357984</p></td>
+<td class="text-right"><p>49.741284 ± 1.043232</p></td>
+<td class="text-right"><p>0.310</p></td>
+<td class="text-right"><p>64.333863 ± 15.846082</p></td>
+<td class="text-right"><p>92.207225 ± 1.309779</p></td>
+<td class="text-right"><p>0.698</p></td>
 </tr>
 </tbody>
 </table>
-<p>These analyzed totals contain model setup, the warm power flow, dynamic
-initialization and numerical preparation, and integration. The cold power flow
-and result export are excluded. The winner changes with the network and
-scenario because total DAE dimension, Jacobian sparsity and fill-in, nonlinear
-iterations, factorization reuse, and model preparation all contribute.</p>
+<p>The integration means favor VeraGrid for IEEE14, are close for Kundur once the
+observed deviations are considered, and favor ANDES for IEEE39, NPCC140, and
+WECC179. In the two largest systems, VeraGrid’s integration time is dominated
+by right-hand-side evaluation rather than Jacobian assembly or the linear
+solve.</p>
+<p>The broader post-power-flow workflow totals add engine-specific problem
+preparation and initialization to integration. Case construction, power flow,
+export, comparison, and figure generation are excluded.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head text-right"><p>Base ANDES mean ± std (s)</p></th>
+<th class="head text-right"><p>Base VG mean ± std (s)</p></th>
+<th class="head text-right"><p>Base ANDES/VG</p></th>
+<th class="head text-right"><p>Event ANDES mean ± std (s)</p></th>
+<th class="head text-right"><p>Event VG mean ± std (s)</p></th>
+<th class="head text-right"><p>Event ANDES/VG</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Kundur</p></td>
+<td class="text-right"><p>5.518729 ± 1.841457</p></td>
+<td class="text-right"><p>4.822109 ± 1.269407</p></td>
+<td class="text-right"><p>1.144</p></td>
+<td class="text-right"><p>6.827898 ± 2.838630</p></td>
+<td class="text-right"><p>7.583715 ± 0.546392</p></td>
+<td class="text-right"><p>0.900</p></td>
+</tr>
+<tr class="row-odd"><td><p>IEEE14</p></td>
+<td class="text-right"><p>18.809339 ± 1.788085</p></td>
+<td class="text-right"><p>7.739914 ± 1.383769</p></td>
+<td class="text-right"><p>2.430</p></td>
+<td class="text-right"><p>30.824915 ± 1.546609</p></td>
+<td class="text-right"><p>12.313081 ± 0.836796</p></td>
+<td class="text-right"><p>2.503</p></td>
+</tr>
+<tr class="row-even"><td><p>IEEE39</p></td>
+<td class="text-right"><p>7.313634 ± 3.501322</p></td>
+<td class="text-right"><p>15.305193 ± 1.000791</p></td>
+<td class="text-right"><p>0.478</p></td>
+<td class="text-right"><p>15.376218 ± 1.329599</p></td>
+<td class="text-right"><p>25.835393 ± 1.267568</p></td>
+<td class="text-right"><p>0.595</p></td>
+</tr>
+<tr class="row-odd"><td><p>NPCC140</p></td>
+<td class="text-right"><p>7.236551 ± 1.016468</p></td>
+<td class="text-right"><p>41.612193 ± 16.829092</p></td>
+<td class="text-right"><p>0.174</p></td>
+<td class="text-right"><p>13.073083 ± 1.560770</p></td>
+<td class="text-right"><p>91.578962 ± 5.824346</p></td>
+<td class="text-right"><p>0.143</p></td>
+</tr>
+<tr class="row-even"><td><p>WECC179</p></td>
+<td class="text-right"><p>15.526179 ± 1.354005</p></td>
+<td class="text-right"><p>66.135862 ± 1.832948</p></td>
+<td class="text-right"><p>0.235</p></td>
+<td class="text-right"><p>64.506117 ± 15.895182</p></td>
+<td class="text-right"><p>108.385250 ± 1.543091</p></td>
+<td class="text-right"><p>0.595</p></td>
+</tr>
+</tbody>
+</table>
+<p>These workflow totals are architecture-dependent. ANDES setup and
+initialization reuse pregenerated numerical functions, whereas VeraGrid builds,
+initializes, and numerically compiles <code class="docutils literal notranslate"><span class="pre">RmsProblemDae</span></code> in this phase. The totals
+therefore compare each engine’s normal elapsed workflow after power flow; they
+must not be interpreted as evidence that both programs execute the same
+preparation operation at different speeds.</p>
 </section>
 </section>
 </section>
@@ -591,14 +719,26 @@ can be transferred into VeraGrid before carrying out a study.</p>
 </section>
 <section id="stamp-comparison">
 <h2>3. STAMP comparison<a class="headerlink" href="#stamp-comparison" title="Link to this heading"></a></h2>
-<p>STAMP provides a second independent implementation for modal validation. The
-comparison covers both an RMS equilibrium and an EMT periodic orbit.</p>
+<p>STAMP provides an independent implementation for the WSCC validation. The
+comparison covers an RMS equilibrium, an EMT periodic orbit, and an RMS
+time-domain load event.</p>
+<p>The saved nonlinear WSCC model inputs, STAMP reference CSV files, and
+standalone benchmark runners are documented in
+<span class="xref myst"><code class="docutils literal notranslate"><span class="pre">benchmarks/stamp_wscc/README.md</span></code></span>.
+The modal runners load committed <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> grids and do not launch STAMP at
+run time. The time-domain workflow includes a separate MATLAB/Simulink script
+for regenerating the STAMP reference trajectory; the saved results can be
+compared without MATLAB. The EMT runner compares a fixed rightmost subset
+because its additional and strongly damped modes are not all directly
+comparable with STAMP’s RMS reference.</p>
 <section id="rms-small-signal-comparison">
 <h3>3.1 RMS small-signal comparison<a class="headerlink" href="#rms-small-signal-comparison" title="Link to this heading"></a></h3>
 <p>The RMS benchmark uses a WSCC system with equivalent components, network data,
 operating point, and dynamic equations. VeraGrid’s native grid models are
 replaced by fully dynamic models containing the states required for the STAMP
-comparison. The corresponding eigenvalue spectra coincide.</p>
+comparison. The complete 88-state spectra are matched one-to-one in the
+complex plane. The recorded maximum eigenvalue distance is
+<img class="math" src="../_images/math/7a096c2f6d02f8568dabe6d6467f6347b2b4f8cb.svg" alt="2.24427\times10^{-8}\ \mathrm{s}^{-1}"/>.</p>
 <p>This replacement is important: comparing a native algebraic network model with
 a fully dynamic network realization would mix formulation differences with
 solver differences. The benchmark instead aligns the mathematical model before
@@ -617,22 +757,67 @@ converted to continuous-time exponents using</p>
 <p><img src="../_images/math/b1ca89ba5f1530481df719c72c6bad2cd56b0d56.svg" alt="\lambda = \frac{\log(\mu)}{T},"/></p>
 </div><p>where <img class="math" src="../_images/math/e8dea8254118f111b5fb20895b03528c17566f06.svg" alt="T"/> is the periodic-orbit period. The resulting rightmost exponents are
 compared with the STAMP RMS eigenvalues.</p>
-<p>The physically important rightmost modes agree closely. Strongly damped,
-far-left EMT modes are less precise because their one-period multipliers are
-extremely small. This does not normally alter the stability conclusion. The
-full EMT model also contains additional modes associated with its three-phase
-and larger state-space representation; these have no one-to-one RMS
-counterpart and should not be forced into the matching set.</p>
-<p><img alt="VeraGrid EMT Floquet spectrum against the STAMP RMS reference" src="../_images/stamp_wscc_corrected_rms_emt_spectrum.png" /></p>
-<p><em>Complete 124-state VeraGrid EMT Floquet spectrum and zoom of the rightmost
-modes against the 88-state RMS/STAMP reference. Additional EMT-only modes are
-retained in the complete-spectrum panel.</em></p>
+<p>The saved <strong>nonlinear</strong> EMT fixture uses the synchronous generator speed as
+the converter frame reference. Its maximum distance over the 10 rightmost
+matched STAMP modes is <img class="math" src="../_images/math/592f9802ce31453b1c03d2f473ed0a5f900f44b3.svg" alt="0.00204335\ \mathrm{s}^{-1}"/>; the dominant-mode
+distance is <img class="math" src="../_images/math/c4ddcb5613bd475869a2d0891c000b955541e6d7.svg" alt="0.0001083\ \mathrm{s}^{-1}"/>. Strongly damped, far-left EMT modes
+are less precise because their one-period multipliers are extremely small.
+The full EMT model also contains three-phase modes with no one-to-one RMS
+counterpart.</p>
+<p><img alt="Corrected nonlinear VeraGrid EMT Floquet spectrum against the STAMP RMS reference" src="../_images/stamp_wscc_nonlinear_emt_spectrum.png" /></p>
+<p><em>Corrected nonlinear EMT run: 124 Floquet exponents and the 88 STAMP RMS
+reference modes. The left panel shows the visible range from <code class="docutils literal notranslate"><span class="pre">-2500</span></code> to
+<code class="docutils literal notranslate"><span class="pre">20</span> <span class="pre">s^-1</span></code>; additional far-left EMT modes are outside that range. The right
+panel zooms in on the rightmost modes.</em></p>
+</section>
+<section id="id1">
+<h3>3.3 RMS time-domain comparison<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>The time-domain benchmark applies a 1% conductance increase to Load 1 at
+<img class="math" src="../_images/math/0d8c0143ce54f5f99ea98fdee50f444ab2c789a4.svg" alt="t=0.01"/> s and simulates for <img class="math" src="../_images/math/0cf6af1c7dd0380128ae81dfc2c9500382f5238d.svg" alt="0.3"/> s with a fixed <img class="math" src="../_images/math/7b4e7f585c3645d15b2ebe5e0a9edab411e65a1e.svg" alt="10^{-5}"/> s step. The
+compared observable is the SG1 speed in per unit. STAMP uses explicit Euler
+(<code class="docutils literal notranslate"><span class="pre">ode1</span></code>), while VeraGrid uses implicit Backward Euler with a Newton tolerance
+of <img class="math" src="../_images/math/42c14d56432b4e407e0272e600d2854e58f78216.svg" alt="10^{-9}"/>, so the elapsed times describe the stated implementations rather
+than a matched-solver speed comparison.</p>
+<p>STAMP records three simulations after an untimed warm-up; VeraGrid has one
+recorded simulation. STAMP’s samples are 29.231, 13.328, and 12.576 s, giving a
+median of 13.328 s. VeraGrid’s simulation takes 128.156 s, or 9.616 times the
+STAMP median. Model generation and first Simulink compilation are excluded
+from the STAMP samples; power flow and event setup are excluded from the
+VeraGrid simulation time.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>SG1 speed comparison</p></th>
+<th class="head text-right"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RMSE</p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/c3a254215a79a8d6151f1413bc75267cd506dd43.svg" alt="7.43\times10^{-8}"/> pu</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum absolute error</p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/cad5493fdc8f244c8dfbcc019e030e32f870f51f.svg" alt="1.82\times10^{-7}"/> pu</p></td>
+</tr>
+</tbody>
+</table>
+<p>Both trajectories start at 1 pu and finish near 0.999926 pu. The numerical
+agreement is therefore strong for this event, but the timing ratio must be
+interpreted with the different integrators and unequal sample counts stated
+above.</p>
 </section>
 </section>
 <section id="powersimulationsdynamics-jl-comparison">
 <h2>4. PowerSimulationsDynamics.jl comparison<a class="headerlink" href="#powersimulationsdynamics-jl-comparison" title="Link to this heading"></a></h2>
-<p>The RMS small-signal comparison with PowerSimulationsDynamics.jl uses
-equivalent models, network data, and operating points for three systems:</p>
+<p>The PowerSimulationsDynamics.jl benchmarks use equivalent models, network
+data, operating points, and events. They cover both RMS small-signal analysis
+and RMS time-domain simulation for four systems.</p>
+<p>The committed <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> inputs, Julia reference CSVs, reproducible runner,
+package versions, and detailed comparison contract are documented in
+<span class="xref myst"><code class="docutils literal notranslate"><span class="pre">benchmarks/powersystems_julia/README.md</span></code></span>.
+The comparison runners use saved Julia results and do not require a Julia
+installation. Separate Julia and VeraGrid measurement scripts reproduce the
+timing studies.</p>
+<section id="id2">
+<h3>4.1 RMS small-signal comparison<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Case</p></th>
@@ -643,18 +828,36 @@ equivalent models, network data, and operating points for three systems:</p>
 <tbody>
 <tr class="row-even"><td><p>Two-bus single-machine infinite-bus</p></td>
 <td class="text-right"><p>2</p></td>
-<td><p>Maximum difference approximately <img class="math" src="../_images/math/e411e2c26aa323ee151adf9639a1123ecfda4e7c.svg" alt="9.1\times10^{-5}\ \mathrm{s}^{-1}"/></p></td>
+<td><p>Maximum difference approximately <img class="math" src="../_images/math/7fb9f0a55832db6960ebefd00638217bbcaf8c84.svg" alt="1.23\times10^{-10}\ \mathrm{s}^{-1}"/></p></td>
 </tr>
 <tr class="row-odd"><td><p>Three-bus system</p></td>
 <td class="text-right"><p>27</p></td>
-<td><p>Rightmost modes align; some internal modes show larger differences</p></td>
+<td><p>Rightmost difference <img class="math" src="../_images/math/1ba013338bc96ade14eb4e078ea2f95223dfe4b4.svg" alt="8.89\times10^{-8}\ \mathrm{s}^{-1}"/>; maximum difference <img class="math" src="../_images/math/da663bdc215ebf760965efb6fb9c0f46d833f691.svg" alt="5.29\times10^{-6}\ \mathrm{s}^{-1}"/></p></td>
 </tr>
 <tr class="row-even"><td><p>IEEE 9-bus system</p></td>
 <td class="text-right"><p>45</p></td>
-<td><p>Median difference approximately <img class="math" src="../_images/math/8a1315406a88f5c4ca89d00f3b365df3050789b1.svg" alt="2.4\times10^{-7}\ \mathrm{s}^{-1}"/></p></td>
+<td><p>Median difference approximately <img class="math" src="../_images/math/8a1315406a88f5c4ca89d00f3b365df3050789b1.svg" alt="2.4\times10^{-7}\ \mathrm{s}^{-1}"/>; maximum <img class="math" src="../_images/math/cc2816665443727ddd516720a3edf8a5650e9925.svg" alt="1.12\times10^{-4}\ \mathrm{s}^{-1}"/></p></td>
+</tr>
+<tr class="row-odd"><td><p>WECC 240-bus system</p></td>
+<td class="text-right"><p>234 of 1,658</p></td>
+<td><p>Right-edge window <img class="math" src="../_images/math/fb86c630948001554077d4999f836224905db140.svg" alt="\operatorname{Re}(\lambda)\geq-0.1\ \mathrm{s}^{-1}"/>; maximum <img class="math" src="../_images/math/1967b0d3c0c10f740e7eea27c300524c144bafc3.svg" alt="7.64\times10^{-4}\ \mathrm{s}^{-1}"/></p></td>
 </tr>
 </tbody>
 </table>
+<p>For WECC 240, the recorded after-first-run small-signal eigenanalysis took
+<img class="math" src="../_images/math/47c8009759ef917dbd8bc02c1cac25616ab3811b.svg" alt="3.15268\ \mathrm{s}"/> in Julia and a median of <img class="math" src="../_images/math/179b2b364724b92210720f617b24f1954935542c.svg" alt="4.5152\ \mathrm{s}"/> across 20
+VeraGrid runs on the same machine. VeraGrid therefore took <img class="math" src="../_images/math/973d775fa426fd2ac9806a9bd8c86c6d4c57da66.svg" alt="1.4321"/> times as
+long for the eigenanalysis. The Julia value is one after-first-run sample,
+whereas the VeraGrid value is the median of 20 measurements. Model
+construction, power flow, and initialization are reported separately by the
+executable benchmark.</p>
+<p>VeraGrid’s sparse SSA variant requested 100 modes and took a median of
+<img class="math" src="../_images/math/1af8f0aef1a7691b06e96e3c98a3f981ac9284c0.svg" alt="3.38921\ \mathrm{s}"/> across 20 after-first-run measurements, compared with
+<img class="math" src="../_images/math/179b2b364724b92210720f617b24f1954935542c.svg" alt="4.5152\ \mathrm{s}"/> for all 1,658 dense modes. This is a <img class="math" src="../_images/math/0b44bb03983d557586f0c2223a2ea1253fbb13e6.svg" alt="1.3323"/> times
+speedup. The sparse modes match the full Julia reference spectrum with a
+recorded maximum distance of <img class="math" src="../_images/math/776a6a6cdfd304e44bbc8c8c9c69b5636e486469.svg" alt="2.61\times10^{-6}\ \mathrm{s}^{-1}"/>. The Julia
+timing is for its dense full-spectrum analysis and is not used as a direct
+sparse timing comparison.</p>
 <p>Modes are paired by nearest distance in the complex plane. Equal finite-mode
 counts confirm that the compared state spaces have the same retained modal
 dimension, but mode count alone is not a validation. The rightmost-mode match,
@@ -662,6 +865,87 @@ individual distances, and full spectra must be inspected together.</p>
 <p><img alt="PowerSimulationsDynamics.jl and VeraGrid eigenvalue spectra" src="../_images/validated_eigenvalue_comparison.png" /></p>
 <p><em>Matched spectra for the two-bus, three-bus, and IEEE9 systems. The numerical
 matching errors are reported in the table above.</em></p>
+</section>
+<section id="id3">
+<h3>4.2 RMS time-domain comparison<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>The RMS time-domain benchmark applies one event at <img class="math" src="../_images/math/54bc8fc64ef11b1d534fb42196386386775932cf.svg" alt="t=1"/> s in each system: a
+generator reference change in the two-bus, three-bus, and IEEE9 cases, and a
+line trip in WECC 240. Each engine performs ten fresh simulations sequentially
+on the same host. The first repetition contains cold compilation and is kept in
+the raw CSV files; the table summarizes repetitions 2–10 as the median with
+the 10th and 90th percentiles.</p>
+<p>VeraGrid uses its vectorized adaptive BDF1–5 power-balance formulation;
+PowerSimulationsDynamics.jl uses adaptive Sundials IDA. Both reproduce the
+same event, but the integration ratios are descriptive because the numerical
+algorithms are different. <code class="docutils literal notranslate"><span class="pre">Julia/VG</span></code> is Julia time divided by VeraGrid time, so
+a value above one means VeraGrid was faster.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head text-right"><p>VeraGrid total (s)</p></th>
+<th class="head text-right"><p>Julia total (s)</p></th>
+<th class="head text-right"><p>Julia/VG</p></th>
+<th class="head text-right"><p>VeraGrid integration (s)</p></th>
+<th class="head text-right"><p>Julia integration (s)</p></th>
+<th class="head text-right"><p>Julia/VG</p></th>
+<th class="head text-right"><p>VeraGrid RMSE</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Two bus, 10 s</p></td>
+<td class="text-right"><p>0.232 [0.224, 0.245]</p></td>
+<td class="text-right"><p>0.0159 [0.0150, 0.0244]</p></td>
+<td class="text-right"><p>0.069</p></td>
+<td class="text-right"><p>0.175 [0.171, 0.188]</p></td>
+<td class="text-right"><p>0.00176 [0.00170, 0.00202]</p></td>
+<td class="text-right"><p>0.010</p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/24199d71d2605e234ef9523c96eb2713d1ee1e21.svg" alt="1.24\times10^{-3}"/></p></td>
+</tr>
+<tr class="row-odd"><td><p>Three bus, 10 s</p></td>
+<td class="text-right"><p>0.526 [0.509, 0.567]</p></td>
+<td class="text-right"><p>0.0199 [0.0190, 0.0233]</p></td>
+<td class="text-right"><p>0.038</p></td>
+<td class="text-right"><p>0.345 [0.326, 0.373]</p></td>
+<td class="text-right"><p>0.00442 [0.00430, 0.00468]</p></td>
+<td class="text-right"><p>0.013</p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/5d053fc882fc6b4ba3c12878e210d4d737134a34.svg" alt="1.45\times10^{-7}"/></p></td>
+</tr>
+<tr class="row-even"><td><p>IEEE9, 2 s</p></td>
+<td class="text-right"><p>0.341 [0.324, 0.353]</p></td>
+<td class="text-right"><p>0.0191 [0.0188, 0.0209]</p></td>
+<td class="text-right"><p>0.056</p></td>
+<td class="text-right"><p>0.131 [0.122, 0.134]</p></td>
+<td class="text-right"><p>0.00282 [0.00276, 0.00320]</p></td>
+<td class="text-right"><p>0.022</p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/990d96042a0ce68418a91a7bf1040da877d869a0.svg" alt="4.85\times10^{-7}"/></p></td>
+</tr>
+<tr class="row-odd"><td><p>WECC 240, 20 s</p></td>
+<td class="text-right"><p>35.1 [34.4, 36.7]</p></td>
+<td class="text-right"><p>23.8 [23.0, 28.5]</p></td>
+<td class="text-right"><p>0.678</p></td>
+<td class="text-right"><p>14.9 [14.6, 15.5]</p></td>
+<td class="text-right"><p>15.9 [15.6, 20.2]</p></td>
+<td class="text-right"><p>1.067</p></td>
+<td class="text-right"><p><img class="math" src="../_images/math/3d33c4744637c60ea267df62d6eb269b9469f170.svg" alt="1.11\times10^{-4}"/></p></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="PowerSimulationsDynamics.jl and VeraGrid RMS timings" src="../_images/powersystems_julia_rms_case_timing.png" /></p>
+<p><em>Complete workflow and integration timings for repetitions 2–10. Dots are
+individual observations and horizontal bars are medians; both axes use a
+logarithmic time scale.</em></p>
+<p>The WECC result illustrates why integration and complete workflow must remain
+separate. Over the 20 s horizon VeraGrid integration is slightly faster, while
+its complete workflow is slower because problem construction takes longer. A
+separate 5 s WECC study shows a larger integration difference: VeraGrid takes
+5.90 [5.83, 6.16] s and Julia 14.43 [12.01, 18.22] s, so VeraGrid integration
+is 2.45 times faster. The corresponding complete times are 25.56 [24.93,
+25.94] s and 23.28 [20.28, 27.99] s, respectively, and the trajectory RMSE is
+<img class="math" src="../_images/math/96491bd18345f706bd1d71e3dbd038e5f557383e.svg" alt="8.13\times10^{-5}"/> pu.</p>
+<p><img alt="Five-second WECC RMS timing comparison" src="../_images/powersystems_julia_wecc_five_second_comparison.png" /></p>
+<p><em>Warm-run medians for the focused five-second WECC 240 study. VeraGrid is
+faster during integration, while Julia has the shorter complete workflow.</em></p>
+</section>
 </section>
 </section>
 

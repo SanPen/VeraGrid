@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""POM 33.10 section 8.1.2: 12-character labels. Bus mode directives arrived in 35.2."""
+"""Version 33 uses 12-character labels; bus mode directives require version 35.2."""
 from VeraGridEngine.IO.raw.psse_auxiliary import PsseVersion, BusInputMode
 from VeraGridEngine.IO.raw.versioned.base.auxiliary import FeatureSupport
 from VeraGridEngine.IO.raw.versioned.base.sub import RawSub

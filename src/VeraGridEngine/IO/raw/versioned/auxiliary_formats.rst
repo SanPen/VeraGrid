@@ -12,43 +12,38 @@ No new dependencies are required.
 Version evidence
 ----------------
 
-Manual paths below are relative to trunk/File_formats_docs/PSSE docs.
 Update the version profile and boundary tests when new evidence changes a layout.
 
-* 33 SEQ: DOCS 33/POM.pdf (33.10), section 5.5.1.
+* 33 SEQ:
   Eight sections; generator has no REFDEG, induction has no appended
   transient/negative locked-rotor fields, switched shunts have no ID.
-* 34 SEQ: PSSe 34  DataFormats.pdf (34.1), chapter 2.
+* 34 SEQ:
   Adds system options, generator REFDEG, induction fields and legacy NCS.
-  Section 2.12 describes single-record six-point NCS curves.
-* 35.0 SEQ: PSSe35 DataFormats.pdf, chapter 3, especially section 3.12.
+  NCS curves use a single six-point record.
+* 35.0 SEQ:
   Adds switched-shunt IDs. Legacy NCS remains single-record, six-point data.
-* 35.2 SEQ: DOCS 35/DataFormats.pdf, sections 3.12 and 3.13.
+* 35.2 SEQ:
   Replaces embedded NCS curves with named, continued tables (up to 20 points,
   all-zero triplet terminator), followed by generator/table references.
   Select layout_35=Sequence35Layout.V35_0 for 35.0/35.1; default is V35_2.
   REV=35 cannot identify that minor-release difference. Field counts are not
   used to guess it. 35.1 follows the legacy format identified in 35.2 notes.
-* 36 SEQ: PSSe36 DataFormats.pdf (36.5), chapter 4.
+* 36 SEQ:
   Inherits the documented 35.2 section arrangement.
-* ROP: 33 POM sections 14.8.2 and 14.9; 34 DataFormats chapter 3;
-  35 DataFormats chapter 4; 36 DataFormats chapter 6.
+* ROP:
   Sixteen sections follow ICODE. Adjustable shunts use CTYP,STATUS in 33/34
   and STATUS,CTYP in 35/36. Reserve/interface/equation member lists have inner
   zero terminators; cost tables count NPAIRS points. BFID is a single-character
   string, DISP and PFLAG are real, equation/interface labels allow 32 characters.
   ROP validity is distinct from the numeric OPF status switch.
-* GCP: 33 POM section 11.21.1; 35 DataFormats chapter 7;
-  36 DataFormats chapter 10. The 33 format is headerless and permits an implied
+* GCP: The 33 format is headerless and permits an implied
   origin; 35/36 have IC,REV and require two explicit points.
   34 provisionally inherits 33: no 34-specific GCP specification was found in
-  the supplied manuals. Native export validation is needed. Its format_support
+  available records. Native export validation is needed. Its format_support
   is FeatureSupport.UNVERIFIED; documented profiles expose FeatureSupport.YES.
-* LOC: DOCS 33/GUI_guide.pdf (33.9), section 3.6.8;
-  DOCS 35/GUI_guide.pdf, section 3.6.8; 36 DataFormats chapter 17.
-  GUI 33 permits optional branch endpoints; 36 explicitly requires both.
-  34/35 branch layouts provisionally inherit 33. Available 35 GUI text documents
-  buses but not the complete branch grammar. Native exports must establish
+* LOC:
+  Version 33 permits optional branch endpoints; 36 explicitly requires both.
+  34/35 branch layouts provisionally inherit 33. Version 35 supports buses but the complete branch grammar is unverified. Native exports must establish
   these intervening version boundaries. Their branch_layout_support is
   FeatureSupport.UNVERIFIED; 33 and 36 expose FeatureSupport.YES.
 
@@ -164,16 +159,14 @@ from high-value gates, fixed from terminal-voltage-dependent regulator limits,
 and field-voltage, regulator-output and exciter-field-current rate feedback.
 KE=0 and VRMAX=0 select the documented frozen initialization calibrations.
 Zero supported sensing/regulator/phase lags become exact algebraic equations;
-reserved Switch fields are reviewed only at zero. The equation authorities are
-ModelLibrary 35.2 sheets and PAGV2 section 17.2.4, also checked against 33.10 layouts.
+reserved Switch fields are reviewed only at zero.
 GENROE retains six states and uses power-law resultant-flux saturation on both
 magnetic axes; it is not converted with a quadratic characteristic.
 GENSAL retains its five-state machine; GENROU uses its six-state template.
 GENTRA retains three states and direct-axis transient-flux saturation. Its AF
 constant controls source network iteration and is retained in the source record;
 it is not a physical parameter in the native simultaneous DAE solution. The
-equation and iteration distinction follows PAGV2 35.2 sections 15.4.3 and 15.4.5,
-including figure 15.5. EXST2 retains compound-source rectifier loading and field
+same distinction applies to the source iteration. EXST2 retains compound-source rectifier loading and field
 limits, with algebraic zero-time transducer/regulator stages. Its regulator
 output adds to bridge forcing; EXST2A multiplies them and ESST2A adds a high-value
 UEL gate. The layouts have thirteen CONs in both supplied 33.10/35.2 libraries;
@@ -187,7 +180,7 @@ through an implicit alias. See model_research/EXCITERS.md for equation authoriti
 SCRX uses separate live sensed and terminal voltages, independent/bus-fed source
 selection and reverse-current crowbar discharge. TE=0 removes the regulator
 state; the remaining TB phase-compensation lag must be positive. These equations
-are documented in PAGV2 section 17.5.6 and independently by OPAL-RT; see the
+are documented independently by OPAL-RT; see the
 equation-level reference ledger in PSSE_FILE_FORMATS.md.
 Machine inertia, damping, impedances, governor limits/droop and current signals
 are converted to the appropriate machine/system bases. Only the reviewed TA=0
@@ -218,7 +211,7 @@ The current detailed inventory is maintained in ../PSSE_FILE_FORMATS.md.
 
 IEEEST and IEE2ST use explicit ordered integer-header schemas (two and four
 ICONs respectively) before their 17 and 16 real constants. The 33.10 and 35.2
-model-library sheets agree on these layouts. Native templates implement the
+profiles share these layouts. Native templates implement the
 complete polynomial/summed-transducer filtering, phase compensation, reset
 variants and compensated-voltage supervision. Reviewed measurements are rotor speed
 deviation, machine-base electrical power and local/remote bus voltage. Frequency,
@@ -238,9 +231,8 @@ after phase compensation. Their layouts and diagrams were checked against both
 33.10 and 35.2; versioned parsing, native transfer functions and connected
 template/runtime equilibrium are exercised separately.
 
-GENSAE has the same twelve-constant order in the 33.10 and 35.2 model sheets.
-PAGV2 35.2 figure 15.3, printed page 131, specifies its two-axis saturation and
-single quadrature damper. The native model retains exactly five differential
+GENSAE has the same twelve-constant order in versions 33.10 and 35.2.
+Its model includes two-axis saturation and a single quadrature damper. The native model retains exactly five differential
 states; the quadrature flux equation includes the resultant-flux saturation term
 scaled by the quadrature/direct mutual-reactance ratio. It does not substitute
 direct-axis-only GENSAL or approximate a quadrature transient circuit by a small
@@ -253,7 +245,7 @@ that voltage instead of the internal exciter field-current equivalent. Positive
 TR/TB/TA/TE/TF variants are reviewed; the two feedback paths have separate complex
 frequency-response tests and connected template/runtime initialization tests.
 
-ESAC1A has nineteen constants in both supplied model-library versions. Its
+ESAC1A has nineteen constants in both reviewed versions. Its
 VAMAX/VAMIN bounds act on the amplifier state, while separate VRMAX/VRMIN bounds
 act after cascaded UEL high-value and OEL low-value gates. The native builder
 retains these independent locations. An absent limiter connects to its preceding
@@ -263,15 +255,15 @@ unused algebraic diagnostic declarations. Their catalogue initialization tests
 do not require an import adapter. No OEL-model conversion is implied by exposing
 the native OEL gate.
 
-EXAC2 uses a twenty-three-constant layout shared by the supplied 33.10 and 35.2
-sheets. Its direct KH feedback and KL/VLR current override act before KB and
+EXAC2 uses a twenty-three-constant layout shared by versions 33.10 and 35.2.
+Its direct KH feedback and KL/VLR current override act before KB and
 downstream forcing clipping. Amplifier and reference initialization use
 Vfe0*(KH+1/KB), while the rate-feedback memory remains at Vfe0. Tests separately
 check both feedback-loop transfer functions, finite-gain current limiting and
 connected saturated-host initialization. ESAC2A's different field-current stop and takeover gates have a separate
 reviewed implementation.
 
-EXAC3 has twenty-two constants in the supplied 33.10 and 35.2 sheets. Its forcing
+EXAC3 has twenty-two constants in the versions 33.10 and 35.2. Its forcing
 is KR*Efd*Va and its rate feedback filters a continuous piecewise field-voltage
 signal with slopes KF and KN. A minimum-voltage high-value gate precedes the
 amplifier. At a positive initial Efd, amplifier demand is Vfe0/(KR*Efd0); feedback
@@ -279,22 +271,21 @@ memory initializes to the nonlinear feedback signal. Native transfer-function,
 gate, nonzero-commutation and connected-host tests cover these distinctions.
 An unexcited black-start reference is not defined by this initialization.
 
-IEET1A has thirteen constants in the supplied 33.10 and 35.2 sheets. Sensed
+IEET1A has thirteen constants in versions 33.10 and 35.2. Sensed
 voltage is instantaneous, TA=0 removes the regulator state algebraically, and
 EFDMAX is both output ceiling and upper saturation sample. The field integrator
 memory precedes external voltage clipping and feeds the rate-feedback path;
 resistive/saturation losses consume the limited output. Tests distinguish this
 from a bounded field-memory state, including internal windup and recovery.
-Calibration follows PAGV2 section 17.5.1's explicit reference to 17.2.4; table
-17.1's overview list omits IEET1A. Both explicit and calibrated source records
+Both explicit and calibrated source records
 are covered by versioned parsing and connected initialization tests.
 
 IEEET4, IEEET5, IEEEX4 and IEET5A have separate native reset mechanisms.
-The supplied 33.10/35.2 sheets specify 11, 10, 11 and 13 constants respectively.
+The 33.10/35.2 records have 11, 10, 11 and 13 constants respectively.
 IEEET4 integrates a unit deadband relay divided by TRH, IEEET5 integrates
 voltage error divided by TRH, and IEEEX4 normalizes its clipped error by the
 forcing range and KV. IEEEX4 includes equality in rapid-action thresholds;
-the other sheets draw strict inequalities. Their otherwise unspecified equality
+the other models use strict inequalities. Their otherwise unspecified equality
 case retains slow forcing. IEEET4's reviewed domain is 0 < KR < KV; zero-KR
 records remain inspectable without automatic substitution.
 
@@ -303,8 +294,7 @@ Its rapid-action input is frozen initial sensed voltage minus live sensed
 voltage, independent of the biased normal reference and supplementary signals.
 Resistive and saturation losses consume raw field voltage before external
 EFDMIN/EFDMAX output clipping. These locations differ from IEET1A. All four
-models support the automatic capability/resistance calibration described by
-PAGV2 sections 17.2.4 and 17.5.4. Independent slopes, transfer functions,
+models support automatic capability/resistance calibration. Independent slopes, transfer functions,
 thresholds, reset stops, clipping, persistence and connected-host initialization
 are tested. This does not establish source-simulator numerical equivalence.
 
@@ -320,13 +310,13 @@ lower stop. Independent transfer functions, gate effects, live-current ceiling
 movement, inward recovery, native persistence and coupled host initialization
 are covered. Source-simulator trajectory comparisons remain unavailable.
 
-IEEEG3 uses the same fourteen constants in the supplied 33.10 and 35.2 sheets.
+IEEEG3 uses the same fourteen constants in the versions 33.10 and 35.2.
 Its four-state hydraulic governor separates pilot-valve velocity limits from
 gate-position stops and retains permanent/transient gate droop. The turbine
 transfer preserves a potentially negative numerator coefficient, rather than
 replacing inverse water-column response by a positive first-order lag.
 
-The deadband variant is version-specific: the 33.10 sheet documents a
+The deadband variant is version-specific: version 33.10 uses a
 USRMDL/IEEEG3DU wrapper, while 35.2 documents a direct IEEEG3D assignment with
 seventeen constants. Only the 35 schema overrides the inherited parser to
 recognize that direct layout; 36 inherits it provisionally. Profiles 33/34 keep
@@ -363,8 +353,7 @@ zero-active/reactive-power operating points where current phase is undefined.
 Validation limits
 -----------------
 
-src/tests/FileFormats/PSSe/test_psse_numeric_auxiliary.py contains manual-derived
-fixtures and malformed-input tests. These are not native PSS/E export evidence.
+src/tests/FileFormats/PSSe/test_psse_numeric_auxiliary.py contains format fixtures and malformed-input tests. These are not native PSS/E export evidence.
 No PSS/E runtime or real-world files for these four formats were available.
 Binary SAV/SNP/OUT, scripts, IEC and other file families are outside this change.
 
@@ -467,7 +456,7 @@ HYGOV2/HYGOV2D and PIDGOV/PIDGOVD use distinct physical hydraulic kernels. Their
 profile-33 HYGOV2DU/PIDGOVDU wrappers preserve exact calling/allocation contracts,
 including the PID feedback ICON. Direct deadband variants remain profile-35
 layouts with provisional 36 inheritance. Parent layouts match the supplied
-33.10/35.2 sheets and are inherited by 34. Gate/power characteristic inversion,
+33.10/35.2 records and are inherited by 34. Gate/power characteristic inversion,
 independent initial mechanical/electrical power, isochronous references, turbine
 ratings and raw-speed damping are explicit. Native PID curve extrapolation uses
 the outer linear segments and is documented; source-runtime extrapolation has
@@ -508,18 +497,18 @@ are documented in the research notes. AC3C's supplied 28-versus-22-CON contract
 conflict remains unresolved; no source binding is activated for that model.
 
 ST1C has an explicit profile-35 UEL/VOS/OEL three-ICON/eighteen-CON contract.
-ST7B's fourteen-CON/two-ICON contract agrees in supplied 33/35 sheets; ST7C has
+ST7B's fourteen-CON/two-ICON contract agrees in versions 33/35; ST7C has
 an explicit profile-35 fifteen-CON/two-ICON contract. ST7C's firing-control state
 and reference/output gate order are preserved rather than inferred as aliases.
 Source OEL-controller conversion and extreme crossed-bound runtime conventions
 remain unreviewed, as documented in the model-research notes.
 
-ESST4B's seventeen-CON contract agrees in supplied 33/35 sheets and maps to a
+ESST4B's seventeen-CON contract agrees in versions 33/35 and maps to a
 reviewed native cascaded-PI compound-source controller. Proportional-only and
 pure-integral loop variants and explicit potential-only KI=0 are supported;
 automatic rules from other transformer models are not inferred for this model.
 
-IEET1B's eighteen-CON and EXNI's ten-CON layouts agree in supplied 33/35 sheets.
+IEET1B's eighteen-CON and EXNI's ten-CON layouts agree in versions 33/35.
 Their profile-34 inheritance is layout-based; 36 is provisional. IEET1B retains
 Switch/Xe as constants and its source-specific feedback meaning. EXNI conversion
 requires the documented bidirectional R=0 configuration; nonzero reverse-current
@@ -544,7 +533,7 @@ Native conversion preserves the electronic control box, three actuator
 memories, bounded throttle and combustion transport delay. Mechanical torque
 and power are separate; the machine consumes torque. Positive delay uses the
 existing held accepted-step history, so numerical resolution depends on time
-step. Native zero delay is algebraic; imported sheets require positive TD.
+step. Native zero delay is algebraic; source records require positive TD.
 See the delayed-engine research note for equations, limitations and evidence.
 
 Filtered cascaded PI static excitation
@@ -629,7 +618,7 @@ Automatic KE calibration is declined. See CASCADED_BRUSHLESS_EXCITATION.md.
 
 AC7C has an explicit supplied-35 thirty-three-CON/six-ICON schema; earlier
 profiles remain unreviewed and 36 is provisional. The direct identifier follows
-the literal record, not the AC7CU1 sheet title. Five takeover points and both
+the literal record, not the AC7CU1 identifier. Five takeover points and both
 compound/live-field power arrangements are explicit. The ambiguous KP=0 source
 convention when rectified potential is selected remains declined. No wrapper
 header is inferred. See CASCADED_BRUSHLESS_EXCITATION.md.
@@ -637,8 +626,7 @@ header is inferred. See CASCADED_BRUSHLESS_EXCITATION.md.
 TGOV4 and TGOV5 parser contracts
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-PSS/E 33.10 Model Library sections 7.38/7.39 and 35.2 sections 7.45/7.46
-provide direct schemas for TGOV4 (three ICONs, 52 CONs) and TGOV5 (two linked-
+Version 33.10 and 35.2 use direct schemas for TGOV4 (three ICONs, 52 CONs) and TGOV5 (two linked-
 machine ICONs, 49 CONs). The parser preserves the reviewed field order in both
 profiles, including TGOV5's character machine ID. Profiles 34/36 remain
 unreviewed. These schemas do not activate import: the multivalve/boiler/fuel/

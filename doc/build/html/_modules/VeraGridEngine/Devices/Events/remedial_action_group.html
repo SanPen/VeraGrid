@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Devices.Events.remedial_action_group &mdash; VeraGrid 6.7.12 documentation</title>
+  <title>VeraGridEngine.Devices.Events.remedial_action_group &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=b2832fc1"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -55,9 +56,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -75,7 +80,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -109,11 +114,69 @@
 <span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">Tuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">Tuple</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Parents.editable_device</span><span class="w"> </span><span class="kn">import</span> <span class="n">EditableDevice</span><span class="p">,</span> <span class="n">DeviceType</span><span class="p">,</span> <span class="n">GCProp</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Parents.physical_device</span><span class="w"> </span><span class="kn">import</span> <span class="n">PhysicalDevice</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Events.contingency_group</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContingencyGroup</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">PrpCat</span><span class="p">,</span> <span class="n">RemedialActionPropertyEnum</span>
+
+
+<span class="n">__ALLOWED_PROPERTY_TYPES__</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">DeviceType</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">RemedialActionPropertyEnum</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">DeviceType</span><span class="o">.</span><span class="n">BusDevice</span><span class="p">:</span> <span class="p">(</span>
+        <span class="n">RemedialActionPropertyEnum</span><span class="o">.</span><span class="n">Vmin</span><span class="p">,</span>
+        <span class="n">RemedialActionPropertyEnum</span><span class="o">.</span><span class="n">Vmax</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">DeviceType</span><span class="o">.</span><span class="n">LineDevice</span><span class="p">:</span> <span class="p">(</span>
+        <span class="n">RemedialActionPropertyEnum</span><span class="o">.</span><span class="n">Loading</span><span class="p">,</span>
+        <span class="n">RemedialActionPropertyEnum</span><span class="o">.</span><span class="n">ContingencyLoading</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">DeviceType</span><span class="o">.</span><span class="n">Transformer2WDevice</span><span class="p">:</span> <span class="p">(</span>
+        <span class="n">RemedialActionPropertyEnum</span><span class="o">.</span><span class="n">Loading</span><span class="p">,</span>
+        <span class="n">RemedialActionPropertyEnum</span><span class="o">.</span><span class="n">ContingencyLoading</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="get_allowed_property_types_for_device">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Events.html#VeraGridEngine.Devices.Events.remedial_action_group.get_allowed_property_types_for_device">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_allowed_property_types_for_device</span><span class="p">(</span>
+        <span class="n">monitored_device</span><span class="p">:</span> <span class="n">PhysicalDevice</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">RemedialActionPropertyEnum</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return monitorable limits applicable to one physical device.</span>
+
+<span class="sd">    :param monitored_device: Physical device whose results will be monitored.</span>
+<span class="sd">    :return: Applicable result properties in enumeration order.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">monitored_device</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">__ALLOWED_PROPERTY_TYPES__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">monitored_device</span><span class="o">.</span><span class="n">device_type</span><span class="p">,</span> <span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="check_property_compatibility">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Events.html#VeraGridEngine.Devices.Events.remedial_action_group.check_property_compatibility">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_property_compatibility</span><span class="p">(</span>
+        <span class="n">monitored_device</span><span class="p">:</span> <span class="n">PhysicalDevice</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">property_type</span><span class="p">:</span> <span class="n">RemedialActionPropertyEnum</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Validate that ``property_type`` is applicable to ``monitored_device``.</span>
+
+<span class="sd">    :param monitored_device: Physical device being monitored.</span>
+<span class="sd">    :param property_type: Result property selected for the device.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">property_type</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">allowed_property_types</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">RemedialActionPropertyEnum</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">get_allowed_property_types_for_device</span><span class="p">(</span><span class="n">monitored_device</span><span class="o">=</span><span class="n">monitored_device</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">property_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">allowed_property_types</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'property_type is not applicable to monitored_device'</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
+
 
 
 <div class="viewcode-block" id="RemedialActionGroup">
@@ -207,10 +270,15 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_monitored_device</span><span class="p">:</span> <span class="n">PhysicalDevice</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_property_type</span><span class="p">:</span> <span class="n">RemedialActionPropertyEnum</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
-        <span class="c1"># self.conn_group = conn_group</span>
-        <span class="c1"># self.parent_ra = remedial_action_dependency</span>
-        <span class="c1"># self.monitored_device = monitored_device</span>
-        <span class="c1"># self.property_type = property_type</span>
+        <span class="c1"># This is like this because we want to enforce the constructor rules</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conn_group</span> <span class="o">=</span> <span class="n">conn_group</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">prev_ra</span> <span class="o">=</span> <span class="n">remedial_action_dependency</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">monitored_device</span> <span class="o">=</span> <span class="n">monitored_device</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">property_type</span> <span class="o">=</span> <span class="n">property_type</span>
+        <span class="n">check_property_compatibility</span><span class="p">(</span>
+            <span class="n">monitored_device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_monitored_device</span><span class="p">,</span>
+            <span class="n">property_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_property_type</span><span class="p">,</span>
+        <span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">conn_group</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ContingencyGroup</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -287,56 +355,38 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Set the monitored physical model element.</span>
 
+<span class="sd">        When auto-updates are enabled, an incompatible property_type is cleared.</span>
+<span class="sd">        When auto-updates are disabled (e.g. during snapshot loading), an</span>
+<span class="sd">        incompatible non-None assignment raises ValueError so the caller can</span>
+<span class="sd">        report the invalid reference.</span>
+
 <span class="sd">        :param value: Physical device, or None.</span>
 <span class="sd">        :return: None.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">PhysicalDevice</span><span class="p">):</span>
-            <span class="n">allowed_device_types</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">DeviceType</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="n">DeviceType</span><span class="o">.</span><span class="n">BusDevice</span><span class="p">,</span>
-                <span class="n">DeviceType</span><span class="o">.</span><span class="n">LineDevice</span><span class="p">,</span>
-                <span class="n">DeviceType</span><span class="o">.</span><span class="n">Transformer2WDevice</span><span class="p">,</span>
-            <span class="p">)</span>
-            <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">value</span><span class="o">.</span><span class="n">device_type</span> <span class="ow">in</span> <span class="n">allowed_device_types</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_monitored_device</span> <span class="o">=</span> <span class="n">value</span>
-                <span class="n">allowed_property_types</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">RemedialActionPropertyEnum</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_allowed_property_types</span><span class="p">()</span>
-                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_property_type</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_property_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">allowed_property_types</span><span class="p">:</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">_property_type</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">value</span><span class="o">.</span><span class="n">device_type</span> <span class="ow">in</span> <span class="n">__ALLOWED_PROPERTY_TYPES__</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">auto_update_enabled</span><span class="p">:</span>
+                    <span class="n">allowed_property_types</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">RemedialActionPropertyEnum</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                        <span class="n">get_allowed_property_types_for_device</span><span class="p">(</span><span class="n">monitored_device</span><span class="o">=</span><span class="n">value</span><span class="p">)</span>
+                    <span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_monitored_device</span> <span class="o">=</span> <span class="n">value</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_property_type</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_property_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">allowed_property_types</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_property_type</span> <span class="o">=</span> <span class="kc">None</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="k">pass</span>
+                    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">check_property_compatibility</span><span class="p">(</span>
+                            <span class="n">monitored_device</span><span class="o">=</span><span class="n">value</span><span class="p">,</span>
+                            <span class="n">property_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_property_type</span><span class="p">,</span>
+                        <span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_monitored_device</span> <span class="o">=</span> <span class="n">value</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'monitored_device must be a bus, line, or two-winding transformer'</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'monitored_device must be a PhysicalDevice or None'</span><span class="p">)</span>
-
-<div class="viewcode-block" id="RemedialActionGroup.get_allowed_property_types_for_device">
-<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Events.html#VeraGridEngine.Devices.Events.remedial_action_group.RemedialActionGroup.get_allowed_property_types_for_device">[docs]</a>
-    <span class="nd">@staticmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_allowed_property_types_for_device</span><span class="p">(</span>
-            <span class="n">monitored_device</span><span class="p">:</span> <span class="n">PhysicalDevice</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">RemedialActionPropertyEnum</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return monitorable limits applicable to one physical device.</span>
-
-<span class="sd">        :param monitored_device: Physical device whose results will be monitored.</span>
-<span class="sd">        :return: Applicable result properties in enumeration order.</span>
-<span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">monitored_device</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">property_types</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">RemedialActionPropertyEnum</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">device_type</span><span class="p">:</span> <span class="n">DeviceType</span> <span class="o">=</span> <span class="n">monitored_device</span><span class="o">.</span><span class="n">device_type</span>
-            <span class="k">if</span> <span class="n">device_type</span> <span class="o">==</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">BusDevice</span><span class="p">:</span>
-                <span class="n">property_types</span> <span class="o">=</span> <span class="p">[</span>
-                    <span class="n">RemedialActionPropertyEnum</span><span class="o">.</span><span class="n">Vmin</span><span class="p">,</span>
-                    <span class="n">RemedialActionPropertyEnum</span><span class="o">.</span><span class="n">Vmax</span><span class="p">,</span>
-                <span class="p">]</span>
-            <span class="k">elif</span> <span class="n">device_type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">LineDevice</span><span class="p">,</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">Transformer2WDevice</span><span class="p">):</span>
-                <span class="n">property_types</span> <span class="o">=</span> <span class="p">[</span>
-                    <span class="n">RemedialActionPropertyEnum</span><span class="o">.</span><span class="n">Loading</span><span class="p">,</span>
-                    <span class="n">RemedialActionPropertyEnum</span><span class="o">.</span><span class="n">ContingencyLoading</span><span class="p">,</span>
-                <span class="p">]</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">property_types</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">property_types</span></div>
-
 
 <div class="viewcode-block" id="RemedialActionGroup.get_allowed_property_types">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Events.html#VeraGridEngine.Devices.Events.remedial_action_group.RemedialActionGroup.get_allowed_property_types">[docs]</a>
@@ -346,10 +396,7 @@
 
 <span class="sd">        :return: Applicable result properties in enumeration order.</span>
 <span class="sd">        """</span>
-        <span class="n">property_types</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">RemedialActionPropertyEnum</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_allowed_property_types_for_device</span><span class="p">(</span>
-            <span class="n">monitored_device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">monitored_device</span><span class="p">,</span>
-        <span class="p">)</span>
-        <span class="k">return</span> <span class="n">property_types</span></div>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">get_allowed_property_types_for_device</span><span class="p">(</span><span class="n">monitored_device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">monitored_device</span><span class="p">))</span></div>
 
 
     <span class="nd">@property</span>
@@ -357,7 +404,7 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the monitored result property.</span>
 
-<span class="sd">        :return: Selected monitored limit.</span>
+<span class="sd">        :return: Selected limit.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_property_type</span>
 
@@ -372,11 +419,14 @@
         <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_property_type</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">RemedialActionPropertyEnum</span><span class="p">):</span>
-            <span class="n">allowed_property_types</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">RemedialActionPropertyEnum</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_allowed_property_types</span><span class="p">()</span>
-            <span class="k">if</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">allowed_property_types</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_property_type</span> <span class="o">=</span> <span class="n">value</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">auto_update_enabled</span><span class="p">:</span>
+                <span class="n">check_property_compatibility</span><span class="p">(</span>
+                    <span class="n">monitored_device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_monitored_device</span><span class="p">,</span>
+                    <span class="n">property_type</span><span class="o">=</span><span class="n">value</span><span class="p">,</span>
+                <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'property_type is not applicable to monitored_device'</span><span class="p">)</span>
+                <span class="k">pass</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_property_type</span> <span class="o">=</span> <span class="n">value</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'property_type must be a RemedialActionPropertyEnum member or None'</span><span class="p">)</span>
 

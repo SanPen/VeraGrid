@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import SiennaOperationalFlowLimit
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import parse_sienna_operational_flow_limit
+from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import sienna_operational_flow_limit_to_json
 
 class SiennaTModelHVDCLine(SiennaSchemaModel):
     """Expose every declared TModelHVDCLine property through fixed slots."""
@@ -44,7 +46,6 @@ def parse_sienna_t_model_hvdc_line(data: dict[str, Any]) -> SiennaTModelHVDCLine
     :return: Typed TModelHVDCLine object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import parse_sienna_operational_flow_limit
     return SiennaTModelHVDCLine(id=get_required_value(data, 'id', 'TModelHVDCLine'), name=get_required_value(data, 'name', 'TModelHVDCLine'), available=get_required_value(data, 'available', 'TModelHVDCLine'), active_power_flow=get_required_value(data, 'active_power_flow', 'TModelHVDCLine'), arc=get_required_value(data, 'arc', 'TModelHVDCLine'), base_current=get_required_value(data, 'base_current', 'TModelHVDCLine'), r=get_required_value(data, 'r', 'TModelHVDCLine'), l=get_required_value(data, 'l', 'TModelHVDCLine'), c=get_required_value(data, 'c', 'TModelHVDCLine'), operational_flow_limit=None if data.get('operational_flow_limit', None) is None else parse_sienna_operational_flow_limit(data.get('operational_flow_limit', None)))
 
 def sienna_t_model_hvdc_line_to_json(value: SiennaTModelHVDCLine) -> dict[str, Any]:
@@ -53,5 +54,4 @@ def sienna_t_model_hvdc_line_to_json(value: SiennaTModelHVDCLine) -> dict[str, A
     :param value: Typed TModelHVDCLine object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import sienna_operational_flow_limit_to_json
     return {'id': value.id, 'name': value.name, 'available': value.available, 'active_power_flow': value.active_power_flow, 'arc': value.arc, 'base_current': value.base_current, 'r': value.r, 'l': value.l, 'c': value.c, 'operational_flow_limit': None if value.operational_flow_limit is None else sienna_operational_flow_limit_to_json(value.operational_flow_limit)}

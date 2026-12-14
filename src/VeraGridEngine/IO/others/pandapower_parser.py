@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import math
+from contextlib import closing
 from typing import Dict
 import sqlite3
 import json
@@ -37,7 +38,7 @@ try:
 
     from pandapower import from_pickle, from_sqlite, from_json, from_excel, create_empty_network
     from pandapower.auxiliary import pandapowerNet
-    from pandapower.io_utils import PPJSONDecoder
+    from pandapower.io_utils import PPJSONDecoder, from_dict_of_dfs
 
     PANDAPOWER_AVAILABLE = True
     PANDAPOWER_UNAVAILABLE_REASON: str = ""
@@ -107,7 +108,7 @@ def is_pandapower_sqlite(file_path):
     """
     if PANDAPOWER_AVAILABLE:
         try:
-            with sqlite3.connect(file_path) as conn:
+            with closing(sqlite3.connect(file_path)) as conn, conn:
                 cursor = conn.cursor()
                 cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
                 tables = {row[0] for row in cursor.fetchall()}
@@ -118,6 +119,26 @@ def is_pandapower_sqlite(file_path):
         return False
 
 
+def pandapower_from_tables_without_geo_decoder(tables: dict[str, pd.DataFrame]) -> pandapowerNet:
+    """Restore pandapower tables when its GeoJSON decoder is incompatible.
+
+    :param tables: Tables read from a pandapower workbook or database.
+    :return: Pandapower network with original geographic data retained.
+    """
+    geo_columns: dict[str, pd.Series] = dict()
+    for table_name in ("bus", "line"):
+        table: pd.DataFrame | None = tables.get(table_name, None)
+        if table is not None and "geo" in table.columns:
+            geo_columns[table_name] = table["geo"].copy()
+            tables[table_name] = table.drop(columns=["geo"])
+        else:
+            pass
+    network: pandapowerNet = from_dict_of_dfs(tables)
+    for table_name, geo_column in geo_columns.items():
+        network[table_name]["geo"] = geo_column
+    return network
+
+
 def tolerant_from_pandapower_sqlite(file_path: str):
     """
     Load a pandapower SQLite file while tolerating tables that the installed
@@ -125,8 +146,8 @@ def tolerant_from_pandapower_sqlite(file_path: str):
     """
     try:
         return from_sqlite(file_path)
-    except KeyError:
-        with sqlite3.connect(file_path) as conn:
+    except (KeyError, TypeError):
+        with closing(sqlite3.connect(file_path)) as conn, conn:
             cursor = conn.cursor()
             cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
             dodfs = dict()
@@ -135,6 +156,10 @@ def tolerant_from_pandapower_sqlite(file_path: str):
                 table.index.name = None
                 dodfs[table_name] = table
 
+        try:
+            return pandapower_from_tables_without_geo_decoder(dodfs)
+        except KeyError:
+            pass
         net = create_empty_network()
 
         for item, table in dodfs.items():
@@ -225,8 +250,29 @@ class Panda2VeraGrid:
                     self.panda_net: pandapowerNet = tolerant_from_pandapower_sqlite(file_or_net)
                 elif file_or_net.endswith(".json"):
                     self.panda_net: pandapowerNet = from_json(file_or_net)
+                    if isinstance(self.panda_net.bus, dict):
+                        # Pandas 3 writes DataFrame signatures as "pandas"; older pandapower expects this module.
+                        with open(file_or_net, "r", encoding="utf-8") as file_pointer:
+                            json_data: dict = json.load(file_pointer)
+                        network_data: dict = json_data.get("_object", dict())
+                        for table_data in network_data.values():
+                            if (isinstance(table_data, dict)
+                                    and table_data.get("_module", None) == "pandas"
+                                    and table_data.get("_class", None) == "DataFrame"):
+                                table_data["_module"] = "pandas.core.frame"
+                            else:
+                                pass
+                        self.panda_net = json.loads(json.dumps(json_data), cls=PPJSONDecoder)
+                    else:
+                        pass
                 elif file_or_net.endswith(".xlsx"):
-                    self.panda_net: pandapowerNet = from_excel(file_or_net)
+                    try:
+                        self.panda_net: pandapowerNet = from_excel(file_or_net)
+                    except KeyError:
+                        excel_tables: dict[str, pd.DataFrame] = pd.read_excel(
+                            file_or_net, sheet_name=None, index_col=0, engine="openpyxl",
+                        )
+                        self.panda_net = pandapower_from_tables_without_geo_decoder(excel_tables)
                 else:
                     raise Exception("Don't know what to do with this PandaPower file :/")
 
@@ -626,7 +672,11 @@ class Panda2VeraGrid:
         dV = 0.0
         asymmetry_angle = 0.0
         tc_type = TapChangerTypes.NoRegulation
-        if tap_changer_type is not None and pd.notna(row["tap_neutral"]):
+        if (tap_changer_type is not None and pd.notna(tap_changer_type)
+                and pd.notna(row.get("tap_neutral", None))
+                and pd.notna(row.get("tap_min", None))
+                and pd.notna(row.get("tap_max", None))
+                and pd.notna(row.get("tap_pos", None))):
             if tap_changer_type == "Ratio":
                 # Longitudinal regulator
                 dV = row['tap_step_percent'] / 100.0
@@ -672,6 +722,10 @@ class Panda2VeraGrid:
                 tc_type=tc_type
             )
         else:
+            if tap_changer_type is not None and pd.notna(tap_changer_type):
+                self.logger.add_warning("Pandapower tap changer has incomplete position data", device=str(row.name))
+            else:
+                pass
             return None
 
     def parse_transformers3W(self, grid: dev.MultiCircuit, bus_dictionary: Dict[str, dev.Bus]):
@@ -894,7 +948,7 @@ class Panda2VeraGrid:
                                 name=name)
                             )
                         elif m_tpe == 'i':
-                            vnom = api_object.Vnom if hasattr(api_object, 'Vnom') else 1.0
+                            vnom = api_object.Vnom if isinstance(api_object, dev.Bus) else 1.0
                             ibase = grid.Sbase / (vnom * math.sqrt(3))
                             value = val / ibase  # Convert kA to pu
                             grid.add_if_measurement(
@@ -935,7 +989,7 @@ class Panda2VeraGrid:
                                 name=name)
                             )
                         elif m_tpe == 'i':
-                            vnom = api_object.bus.Vnom if hasattr(api_object.bus, 'Vnom') else 1.0
+                            vnom = api_object.bus.Vnom if api_object.bus is not None else 1.0
                             ibase = grid.Sbase / (vnom * math.sqrt(3))
                             value = val / ibase  # Convert kA to pu
                             grid.add_if_measurement(
@@ -1030,7 +1084,7 @@ class Panda2VeraGrid:
                         elif m_tpe == "i":
                             if elm_tpe == 'trafo':
                                 if side == 1 or side == "hv" or side == 'from':
-                                    vnom = api_object.bus_from.Vnom if hasattr(api_object.bus_from, 'Vnom') else 1.0
+                                    vnom = api_object.bus_from.Vnom if api_object.bus_from is not None else 1.0
                                     ibase = grid.Sbase / (vnom * math.sqrt(3))
                                     value = val / ibase  # Convert kA to pu
                                     grid.add_if_measurement(
@@ -1041,7 +1095,7 @@ class Panda2VeraGrid:
                                             name=name
                                         ))
                                 if side == 2 or side == "lv" or side == 'to':
-                                    vnom = api_object.bus_to.Vnom if hasattr(api_object.bus_to, 'Vnom') else 1.0
+                                    vnom = api_object.bus_to.Vnom if api_object.bus_to is not None else 1.0
                                     ibase = grid.Sbase / (vnom * math.sqrt(3))
                                     value = val / ibase  # Convert kA to pu
                                     grid.add_it_measurement(
@@ -1053,7 +1107,7 @@ class Panda2VeraGrid:
                                         ))
                             elif elm_tpe == 'trafo3w':
                                 if side == 1 or side == "hv":
-                                    vnom = api_object.bus1.Vnom if hasattr(api_object.bus1, 'Vnom') else 1.0
+                                    vnom = api_object.bus1.Vnom if api_object.bus1 is not None else 1.0
                                     ibase = grid.Sbase / (vnom * math.sqrt(3))
                                     value = val / ibase  # Convert kA to pu
                                     grid.add_if_measurement(
@@ -1064,7 +1118,7 @@ class Panda2VeraGrid:
                                             name=name
                                         ))
                                 if side == 2 or side == "mv":
-                                    vnom = api_object.bus2.Vnom if hasattr(api_object.bus2, 'Vnom') else 1.0
+                                    vnom = api_object.bus2.Vnom if api_object.bus2 is not None else 1.0
                                     ibase = grid.Sbase / (vnom * math.sqrt(3))
                                     value = val / ibase  # Convert kA to pu
                                     grid.add_it_measurement(
@@ -1075,7 +1129,7 @@ class Panda2VeraGrid:
                                             name=name
                                         ))
                                 if side == 3 or side == "lv":
-                                    vnom = api_object.bus3.Vnom if hasattr(api_object.bus3, 'Vnom') else 1.0
+                                    vnom = api_object.bus3.Vnom if api_object.bus3 is not None else 1.0
                                     ibase = grid.Sbase / (vnom * math.sqrt(3))
                                     value = val / ibase  # Convert kA to pu
                                     grid.add_it_measurement(
@@ -1087,7 +1141,7 @@ class Panda2VeraGrid:
                                         ))
                             else:
                                 if side == 1 or side == 'from':
-                                    vnom = api_object.bus_from.Vnom if hasattr(api_object.bus_from, 'Vnom') else 1.0
+                                    vnom = api_object.bus_from.Vnom if api_object.bus_from is not None else 1.0
                                     ibase = grid.Sbase / (vnom * math.sqrt(3))
                                     value = val / ibase  # Convert kA to pu
                                     grid.add_if_measurement(
@@ -1098,7 +1152,7 @@ class Panda2VeraGrid:
                                             name=name
                                         ))
                                 if side == 2 or side == "to":
-                                    vnom = api_object.bus_from.Vnom if hasattr(api_object.bus_to, 'Vnom') else 1.0
+                                    vnom = api_object.bus_to.Vnom if api_object.bus_to is not None else 1.0
                                     ibase = grid.Sbase / (vnom * math.sqrt(3))
                                     value = val / ibase  # Convert kA to pu
                                     grid.add_it_measurement(

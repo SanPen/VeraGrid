@@ -135,19 +135,23 @@ class PythonTranslationMessageCollector(ast.NodeVisitor):
                 context_name = _get_literal_string(node=node.args[0])
                 source_text = _get_literal_string(node=node.args[1])
             else:
-                if function_node.attr == "tr" and len(node.args) >= 1:
+                if function_node.attr in ("tr", "QT_TR_NOOP") and len(node.args) >= 1:
                     context_name = self._get_current_tr_context()
                     source_text = _get_literal_string(node=node.args[0])
                 else:
                     pass
         else:
             if isinstance(function_node, ast.Name) and len(node.args) >= 1:
-                helper_context = self.helper_contexts.get(function_node.id, None)
-                if helper_context is None:
-                    pass
-                else:
-                    context_name = helper_context
+                if function_node.id == "QT_TR_NOOP":
+                    context_name = self._get_current_tr_context()
                     source_text = _get_literal_string(node=node.args[0])
+                else:
+                    helper_context = self.helper_contexts.get(function_node.id, None)
+                    if helper_context is None:
+                        pass
+                    else:
+                        context_name = helper_context
+                        source_text = _get_literal_string(node=node.args[0])
             else:
                 pass
 
@@ -533,16 +537,68 @@ def _get_diagram_library_translation_messages() -> dict[str, set[str]]:
     # The library models use translated display strings but DeviceType values
     # for drag/drop identity. These labels are runtime-built and must be kept
     # in every catalog even when Qt's source scanner misses them.
+    schematic_messages.add("Nodes")
+    schematic_messages.add("Branches")
+    schematic_messages.add("Injections")
+    schematic_messages.add("Fluid injections")
     schematic_messages.add("Bus")
+    schematic_messages.add("DC bus")
     schematic_messages.add("Connectivity bus")
+    schematic_messages.add("Line")
+    schematic_messages.add("DC line")
+    schematic_messages.add("2W-Transformer")
+    schematic_messages.add("HVDC line")
+    schematic_messages.add("Series reactance")
+    schematic_messages.add("Switch")
+    schematic_messages.add("UPFC")
+    schematic_messages.add("TCSC")
+    schematic_messages.add("SSSC")
+    schematic_messages.add("IPFC")
+    schematic_messages.add("Fluid path")
     schematic_messages.add("3W-Transformer")
     schematic_messages.add("NW-Transformer")
     schematic_messages.add("Fluid-node")
     schematic_messages.add("VSC")
+    schematic_messages.add("LCC")
+    schematic_messages.add("VSC (bipolar)")
+    schematic_messages.add("LCC (bipolar)")
+    schematic_messages.add("VSC (monopole)")
+    schematic_messages.add("LCC (monopole)")
+    schematic_messages.add("Load")
+    schematic_messages.add("Current injection")
+    schematic_messages.add("Shunt")
+    schematic_messages.add("Controllable shunt")
+    schematic_messages.add("STATCOM")
+    schematic_messages.add("SVC")
+    schematic_messages.add("Synchronous compensator")
+    schematic_messages.add("Generator")
+    schematic_messages.add("Static generator")
+    schematic_messages.add("Battery")
+    schematic_messages.add("External grid")
+    schematic_messages.add("Turbine")
+    schematic_messages.add("Pump")
+    schematic_messages.add("P2X")
     schematic_messages.add("Drag & drop {name} into the schematic")
+    schematic_messages.add("Drag & drop {name} onto a bus")
+    schematic_messages.add("Drag & drop {name} onto a bus, then click a second bus")
+    schematic_messages.add("Drag & drop {name} onto a fluid node")
+    schematic_messages.add("Search components...")
 
+    map_messages.add("Nodes")
+    map_messages.add("Branches")
+    map_messages.add("Injections")
     map_messages.add("Substation")
+    map_messages.add("Line")
+    map_messages.add("DC line")
+    map_messages.add("HVDC line")
+    map_messages.add("Load")
+    map_messages.add("Generator")
+    map_messages.add("Static generator")
+    map_messages.add("Battery")
+    map_messages.add("External grid")
     map_messages.add("Drag & drop {name} into the schematic")
+    map_messages.add("Drag & drop {name} onto a substation")
+    map_messages.add("Drag & drop {name} onto a substation, then click a second substation")
 
     messages["SchematicLibraryModel"] = schematic_messages
     messages["MapLibraryModel"] = map_messages

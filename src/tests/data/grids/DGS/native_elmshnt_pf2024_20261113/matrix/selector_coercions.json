@@ -1,0 +1,20 @@
+[
+  {
+    "file": "shnt_062_type0.dgs",
+    "mismatches": {
+      "ignd": {
+        "requested": 2,
+        "exported": "0"
+      }
+    }
+  },
+  {
+    "file": "shnt_064_type0.dgs",
+    "mismatches": {
+      "ignd": {
+        "requested": 0,
+        "exported": "2"
+      }
+    }
+  }
+]

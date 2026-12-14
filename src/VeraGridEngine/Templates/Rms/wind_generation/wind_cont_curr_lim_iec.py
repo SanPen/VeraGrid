@@ -10,9 +10,7 @@ from typing import Sequence
 
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
-from VeraGridEngine.Templates.template_catalogue import (
-    _build_clipped_lookup_expression,
-)
+from VeraGridEngine.Templates.basic_block_runtime import build_clipped_lookup_expression
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
@@ -176,10 +174,10 @@ def build_wind_cont_curr_lim_i_e_c_template(
         'FilteredUwtPu', terminal_voltage, voltage_filter_time, tufiltcl,
         Const(initial_voltage),
     )
-    active_lookup: Expr = _build_clipped_lookup_expression(
+    active_lookup: Expr = build_clipped_lookup_expression(
         terminal_voltage, active_curve_x, active_curve_y,
     )
-    reactive_lookup: Expr = _build_clipped_lookup_expression(
+    reactive_lookup: Expr = build_clipped_lookup_expression(
         terminal_voltage, reactive_curve_x, reactive_curve_y,
     )
 

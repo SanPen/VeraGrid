@@ -1,0 +1,480 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Simulations.Harmonics3phase.harmonic_network &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Simulations.Harmonics3phase.harmonic_network</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Simulations.Harmonics3phase.harmonic_network</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">csc_matrix</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">splu</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.DataStructures.numerical_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumericalCircuit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.DataStructures.passive_branch_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PassiveBranchData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.multi_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiCircuit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Branches.line</span><span class="w"> </span><span class="kn">import</span> <span class="n">Line</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">BusMode</span><span class="p">,</span> <span class="n">GeneratorType</span><span class="p">,</span> <span class="n">ShuntConnectionType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.NumericalMethods.common</span><span class="w"> </span><span class="kn">import</span> <span class="n">fortescue_012_to_abc</span>
+
+
+<div class="viewcode-block" id="line_series_admittance_at_frequency">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.Harmonics3phase.html#VeraGridEngine.Simulations.Harmonics3phase.harmonic_network.line_series_admittance_at_frequency">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">line_series_admittance_at_frequency</span><span class="p">(</span><span class="n">base_admittance</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                        <span class="n">conductors</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                        <span class="n">frequency_ratio</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                        <span class="n">earth_return_r</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+                                        <span class="n">earth_return_x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+                                        <span class="n">earth_resistivity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">100.0</span><span class="p">,</span>
+                                        <span class="n">base_frequency</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">50.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rebuild a line series admittance with constant R and frequency-scaled X.</span>
+
+<span class="sd">    The conductor impedance is scaled before inversion so mutual impedances are</span>
+<span class="sd">    retained. Optional earth-return data applies the OpenDSS frequency correction.</span>
+
+<span class="sd">    :param base_admittance: Fundamental-frequency conductor admittance matrix.</span>
+<span class="sd">    :param conductors: Boolean mask identifying the active conductors.</span>
+<span class="sd">    :param frequency_ratio: Frequency divided by the impedance base frequency.</span>
+<span class="sd">    :param earth_return_r: Total base-frequency earth-return resistance in p.u.</span>
+<span class="sd">    :param earth_return_x: Total base-frequency earth-return reactance in p.u.</span>
+<span class="sd">    :param earth_resistivity: Earth resistivity in ohm metres.</span>
+<span class="sd">    :param base_frequency: Network base frequency in Hz.</span>
+<span class="sd">    :return: Series admittance at the requested frequency.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">base_admittance</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">base_admittance</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">count</span><span class="p">)</span> <span class="ow">or</span> <span class="n">conductors</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">count</span><span class="p">,)</span> <span class="ow">or</span> <span class="n">conductors</span><span class="o">.</span><span class="n">dtype</span> <span class="o">!=</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Line conductor dimensions do not match.&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">frequency_ratio</span><span class="p">)</span> <span class="ow">or</span> <span class="n">frequency_ratio</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">base_admittance</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Line frequency and admittance must be finite and frequency must be positive.&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># Work on connected conductors only; unused matrix rows are structurally zero.</span>
+    <span class="n">indices</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">conductors</span><span class="p">)</span>
+    <span class="n">result</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">count</span><span class="p">,</span> <span class="n">count</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">indices</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">identity</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">indices</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+        <span class="n">impedance</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">base_admittance</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="n">indices</span><span class="p">)],</span> <span class="n">identity</span><span class="p">)</span>
+        <span class="n">impedance_at_frequency</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">impedance</span><span class="o">.</span><span class="n">real</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">frequency_ratio</span> <span class="o">*</span> <span class="n">impedance</span><span class="o">.</span><span class="n">imag</span>
+        <span class="k">if</span> <span class="n">earth_return_r</span> <span class="o">!=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">earth_return_x</span> <span class="o">!=</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">((</span><span class="n">earth_return_r</span><span class="p">,</span> <span class="n">earth_return_x</span><span class="p">,</span> <span class="n">earth_resistivity</span><span class="p">,</span> <span class="n">base_frequency</span><span class="p">)))</span> <span class="ow">or</span> <span class="n">earth_resistivity</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">base_frequency</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Earth-return parameters must be finite with positive resistivity and frequency.&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">denominator</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">658.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">earth_resistivity</span> <span class="o">/</span> <span class="n">base_frequency</span><span class="p">))</span>
+                <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">denominator</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-12</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Earth-return parameters give a singular correction.&#39;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="n">correction</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">earth_return_r</span> <span class="o">*</span> <span class="p">(</span><span class="n">frequency_ratio</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">),</span>
+                    <span class="o">-</span><span class="n">frequency_ratio</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">earth_return_x</span> <span class="o">/</span> <span class="n">denominator</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">frequency_ratio</span><span class="p">))</span>
+                <span class="n">phases</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">indices</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
+                <span class="n">impedance_at_frequency</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">phases</span><span class="p">,</span> <span class="n">phases</span><span class="p">)]</span> <span class="o">+=</span> <span class="n">correction</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">result</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="n">indices</span><span class="p">)]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">impedance_at_frequency</span><span class="p">,</span> <span class="n">identity</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<div class="viewcode-block" id="update_line_stamps_at_frequency">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.Harmonics3phase.html#VeraGridEngine.Simulations.Harmonics3phase.harmonic_network.update_line_stamps_at_frequency">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">update_line_stamps_at_frequency</span><span class="p">(</span><span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span><span class="p">,</span> <span class="n">line_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">frequency_ratio</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                    <span class="n">coupled</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">lines</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Line</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                                    <span class="n">base_frequency</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">50.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rebuild compiled NABC line stamps for a harmonic frequency.</span>
+
+<span class="sd">    :param nc: Freshly compiled fundamental-frequency circuit, modified in place.</span>
+<span class="sd">    :param line_count: Number of line branches at the start of the compiled data.</span>
+<span class="sd">    :param frequency_ratio: Frequency divided by the network base frequency.</span>
+<span class="sd">    :param coupled: Mask of lines rebuilt together as coupled tower sections.</span>
+<span class="sd">    :param lines: Original line data containing optional earth-return parameters.</span>
+<span class="sd">    :param base_frequency: Network base frequency in Hz.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">data</span><span class="p">:</span> <span class="n">PassiveBranchData</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span>
+    <span class="k">if</span> <span class="n">line_count</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">line_count</span> <span class="o">&gt;</span> <span class="n">data</span><span class="o">.</span><span class="n">nelm</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Invalid compiled line count.&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">frequency_ratio</span><span class="p">)</span> <span class="ow">or</span> <span class="n">frequency_ratio</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Line frequency ratio must be finite and positive.&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">coupled</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="n">coupled</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">line_count</span><span class="p">,)</span> <span class="ow">or</span> <span class="n">coupled</span><span class="o">.</span><span class="n">dtype</span> <span class="o">!=</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Coupled line mask does not match the line count.&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">lines</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">!=</span> <span class="n">line_count</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Line data does not match the line count.&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">data</span><span class="o">.</span><span class="n">Ycoupling3</span><span class="o">.</span><span class="n">nnz</span> <span class="ow">and</span> <span class="n">coupled</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Coupled lines must be rebuilt together at the requested frequency.&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># Undo the virtual taps to recover the physical line series and shunt terms.</span>
+    <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">line_count</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">active</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">data</span><span class="o">.</span><span class="n">reducible</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="ow">and</span> <span class="p">(</span><span class="n">coupled</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">coupled</span><span class="p">[</span><span class="n">index</span><span class="p">]):</span>
+            <span class="n">rows</span><span class="p">:</span> <span class="nb">slice</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">index</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">index</span> <span class="o">+</span> <span class="mi">4</span><span class="p">)</span>
+            <span class="n">tap_f</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">virtual_tap_f</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+            <span class="n">tap_t</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">virtual_tap_t</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+            <span class="n">mask</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">data</span><span class="o">.</span><span class="n">phN</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">data</span><span class="o">.</span><span class="n">phA</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">data</span><span class="o">.</span><span class="n">phB</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">data</span><span class="o">.</span><span class="n">phC</span><span class="p">[</span><span class="n">index</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+            <span class="n">series</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="o">-</span><span class="n">data</span><span class="o">.</span><span class="n">Yft3</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:]</span> <span class="o">*</span> <span class="n">tap_f</span> <span class="o">*</span> <span class="n">tap_t</span>
+            <span class="n">shunt</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">Yff3</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:]</span> <span class="o">*</span> <span class="n">tap_f</span> <span class="o">*</span> <span class="n">tap_f</span> <span class="o">-</span> <span class="n">series</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">lines</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">scaled_series</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">line_series_admittance_at_frequency</span><span class="p">(</span><span class="n">series</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span> <span class="n">frequency_ratio</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">line</span><span class="p">:</span> <span class="n">Line</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+                <span class="n">scaled_series</span> <span class="o">=</span> <span class="n">line_series_admittance_at_frequency</span><span class="p">(</span><span class="n">series</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span> <span class="n">frequency_ratio</span><span class="p">,</span>
+                    <span class="n">line</span><span class="o">.</span><span class="n">earth_return_r</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">earth_return_x</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">earth_resistivity</span><span class="p">,</span> <span class="n">base_frequency</span><span class="p">)</span>
+            <span class="n">scaled_shunt</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">shunt</span><span class="o">.</span><span class="n">real</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">frequency_ratio</span> <span class="o">*</span> <span class="n">shunt</span><span class="o">.</span><span class="n">imag</span>
+            <span class="n">data</span><span class="o">.</span><span class="n">Yff3</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="p">(</span><span class="n">scaled_series</span> <span class="o">+</span> <span class="n">scaled_shunt</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">tap_f</span> <span class="o">*</span> <span class="n">tap_f</span><span class="p">)</span>
+            <span class="n">data</span><span class="o">.</span><span class="n">Yft3</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="o">-</span><span class="n">scaled_series</span> <span class="o">/</span> <span class="p">(</span><span class="n">tap_f</span> <span class="o">*</span> <span class="n">tap_t</span><span class="p">)</span>
+            <span class="n">data</span><span class="o">.</span><span class="n">Ytf3</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="o">-</span><span class="n">scaled_series</span> <span class="o">/</span> <span class="p">(</span><span class="n">tap_f</span> <span class="o">*</span> <span class="n">tap_t</span><span class="p">)</span>
+            <span class="n">data</span><span class="o">.</span><span class="n">Ytt3</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="p">(</span><span class="n">scaled_series</span> <span class="o">+</span> <span class="n">scaled_shunt</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">tap_t</span> <span class="o">*</span> <span class="n">tap_t</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="update_transformer_stamps_at_frequency">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.Harmonics3phase.html#VeraGridEngine.Simulations.Harmonics3phase.harmonic_network.update_transformer_stamps_at_frequency">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">update_transformer_stamps_at_frequency</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span><span class="p">,</span>
+                                           <span class="n">frequency_ratio</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rebuild transformer and winding stamps using their phase connections.</span>
+
+<span class="sd">    :param grid: Grid owning the transformers in compiler order.</span>
+<span class="sd">    :param nc: Freshly compiled fundamental-frequency circuit, modified in place.</span>
+<span class="sd">    :param frequency_ratio: Frequency divided by the impedance base frequency.</span>
+<span class="sd">    :param logger: Device-model diagnostics.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Preserve the actual connection matrices and per-terminal voltage bases.</span>
+    <span class="n">data</span><span class="p">:</span> <span class="n">PassiveBranchData</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span>
+    <span class="n">branch</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">lines</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">dc_lines</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">transformer_list</span> <span class="ow">in</span> <span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">transformers2w</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">windings</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">transformer</span> <span class="ow">in</span> <span class="n">transformer_list</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">transformer</span><span class="o">.</span><span class="n">bus_from</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">transformer</span><span class="o">.</span><span class="n">bus_to</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">active</span><span class="p">[</span><span class="n">branch</span><span class="p">]</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">data</span><span class="o">.</span><span class="n">reducible</span><span class="p">[</span><span class="n">branch</span><span class="p">]:</span>
+                    <span class="n">rows</span><span class="p">:</span> <span class="nb">slice</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">branch</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">branch</span> <span class="o">+</span> <span class="mi">4</span><span class="p">)</span>
+                    <span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">Yff3</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:],</span> <span class="n">data</span><span class="o">.</span><span class="n">Yft3</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:],</span>
+                     <span class="n">data</span><span class="o">.</span><span class="n">Ytf3</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:],</span> <span class="n">data</span><span class="o">.</span><span class="n">Ytt3</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:])</span> <span class="o">=</span> <span class="n">transformer</span><span class="o">.</span><span class="n">transformer_admittance</span><span class="p">(</span>
+                        <span class="n">vtap_f</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">virtual_tap_f</span><span class="p">[</span><span class="n">branch</span><span class="p">],</span> <span class="n">vtap_t</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">virtual_tap_t</span><span class="p">[</span><span class="n">branch</span><span class="p">],</span>
+                        <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span> <span class="n">frequency_ratio</span><span class="o">=</span><span class="n">frequency_ratio</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="n">branch</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="update_series_stamps_at_frequency">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.Harmonics3phase.html#VeraGridEngine.Simulations.Harmonics3phase.harmonic_network.update_series_stamps_at_frequency">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">update_series_stamps_at_frequency</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span><span class="p">,</span> <span class="n">frequency_ratio</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rebuild series reactor and non-reduced switch stamps at a frequency.</span>
+
+<span class="sd">    :param grid: Circuit owning the devices in compiler order.</span>
+<span class="sd">    :param nc: Freshly compiled circuit, modified in place.</span>
+<span class="sd">    :param frequency_ratio: Frequency divided by the stored impedance base frequency.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">frequency_ratio</span><span class="p">)</span> <span class="ow">or</span> <span class="n">frequency_ratio</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Series frequency ratio must be finite and positive.&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">data</span><span class="p">:</span> <span class="n">PassiveBranchData</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span>
+    <span class="n">winding_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">winding</span> <span class="ow">in</span> <span class="n">grid</span><span class="o">.</span><span class="n">windings</span> <span class="k">if</span> <span class="n">winding</span><span class="o">.</span><span class="n">bus_from</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">winding</span><span class="o">.</span><span class="n">bus_to</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">first</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">lines</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">dc_lines</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">transformers2w</span><span class="p">)</span> <span class="o">+</span> <span class="n">winding_count</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">upfc_devices</span><span class="p">)</span>
+    <span class="n">last</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">first</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">series_reactances</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">switch_devices</span><span class="p">)</span>
+    <span class="c1"># Reconstruct the full series impedance so phase and pole coupling is retained.</span>
+    <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">last</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">active</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">data</span><span class="o">.</span><span class="n">reducible</span><span class="p">[</span><span class="n">index</span><span class="p">]:</span>
+            <span class="n">z0</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">R0</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">data</span><span class="o">.</span><span class="n">X0</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+            <span class="n">z2</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">R2</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">data</span><span class="o">.</span><span class="n">X2</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+            <span class="k">if</span> <span class="p">((</span><span class="nb">abs</span><span class="p">(</span><span class="n">z0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-10</span> <span class="ow">and</span> <span class="n">data</span><span class="o">.</span><span class="n">X</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="n">z0</span><span class="o">.</span><span class="n">imag</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">)</span>
+                    <span class="ow">or</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">z2</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-10</span> <span class="ow">and</span> <span class="n">data</span><span class="o">.</span><span class="n">X</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="n">z2</span><span class="o">.</span><span class="n">imag</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">)):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Series devices with mixed inductive and capacitive sequences need frequency-specific data.&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">rows</span><span class="p">:</span> <span class="nb">slice</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">index</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">index</span> <span class="o">+</span> <span class="mi">4</span><span class="p">)</span>
+            <span class="n">tap_f</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">virtual_tap_f</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+            <span class="n">tap_t</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">virtual_tap_t</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+            <span class="n">mask</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">data</span><span class="o">.</span><span class="n">phN</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">data</span><span class="o">.</span><span class="n">phA</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">data</span><span class="o">.</span><span class="n">phB</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">data</span><span class="o">.</span><span class="n">phC</span><span class="p">[</span><span class="n">index</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+            <span class="n">series</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="o">-</span><span class="n">data</span><span class="o">.</span><span class="n">Yft3</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:]</span> <span class="o">*</span> <span class="n">tap_f</span> <span class="o">*</span> <span class="n">tap_t</span>
+            <span class="c1"># A negative series reactance models a capacitor and falls as 1/f.</span>
+            <span class="n">ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">frequency_ratio</span> <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">X</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="n">frequency_ratio</span>
+            <span class="n">scaled</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">line_series_admittance_at_frequency</span><span class="p">(</span><span class="n">series</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span> <span class="n">ratio</span><span class="p">)</span>
+            <span class="n">data</span><span class="o">.</span><span class="n">Yff3</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">scaled</span> <span class="o">/</span> <span class="p">(</span><span class="n">tap_f</span> <span class="o">*</span> <span class="n">tap_f</span><span class="p">)</span>
+            <span class="n">data</span><span class="o">.</span><span class="n">Yft3</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="o">-</span><span class="n">scaled</span> <span class="o">/</span> <span class="p">(</span><span class="n">tap_f</span> <span class="o">*</span> <span class="n">tap_t</span><span class="p">)</span>
+            <span class="n">data</span><span class="o">.</span><span class="n">Ytf3</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="o">-</span><span class="n">scaled</span> <span class="o">/</span> <span class="p">(</span><span class="n">tap_f</span> <span class="o">*</span> <span class="n">tap_t</span><span class="p">)</span>
+            <span class="n">data</span><span class="o">.</span><span class="n">Ytt3</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">scaled</span> <span class="o">/</span> <span class="p">(</span><span class="n">tap_t</span> <span class="o">*</span> <span class="n">tap_t</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="update_shunt_stamps_at_frequency">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.Harmonics3phase.html#VeraGridEngine.Simulations.Harmonics3phase.harmonic_network.update_shunt_stamps_at_frequency">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">update_shunt_stamps_at_frequency</span><span class="p">(</span><span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span><span class="p">,</span> <span class="n">frequency_ratio</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Scale compiled passive shunts as capacitive or inductive elements.</span>
+
+<span class="sd">    :param nc: Compiled circuit whose shunt stamps are modified in place.</span>
+<span class="sd">    :param frequency_ratio: Frequency relative to the stored base frequency.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">frequency_ratio</span><span class="p">)</span> <span class="ow">or</span> <span class="n">frequency_ratio</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Shunt frequency ratio must be finite and positive.&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">for</span> <span class="n">device_data</span> <span class="ow">in</span> <span class="p">(</span><span class="n">nc</span><span class="o">.</span><span class="n">shunt_data</span><span class="p">,</span> <span class="n">nc</span><span class="o">.</span><span class="n">load_data</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">device_data</span><span class="o">.</span><span class="n">nelm</span><span class="p">):</span>
+            <span class="n">rows</span><span class="p">:</span> <span class="nb">slice</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">index</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">index</span> <span class="o">+</span> <span class="mi">4</span><span class="p">)</span>
+            <span class="n">stamp</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">device_data</span><span class="o">.</span><span class="n">Y3_star</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:]</span>
+            <span class="n">diagonal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">stamp</span><span class="p">)</span><span class="o">.</span><span class="n">imag</span>
+            <span class="n">positive</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">diagonal</span> <span class="o">&gt;</span> <span class="mf">1e-14</span><span class="p">))</span>
+            <span class="n">negative</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">diagonal</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">1e-14</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">positive</span> <span class="ow">and</span> <span class="n">negative</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;A shunt with mixed capacitive and inductive phases needs a frequency-specific model.&#39;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">positive</span><span class="p">:</span>
+                <span class="n">device_data</span><span class="o">.</span><span class="n">Y3_star</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">stamp</span><span class="o">.</span><span class="n">real</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">frequency_ratio</span> <span class="o">*</span> <span class="n">stamp</span><span class="o">.</span><span class="n">imag</span>
+            <span class="k">elif</span> <span class="n">negative</span><span class="p">:</span>
+                <span class="n">device_data</span><span class="o">.</span><span class="n">Y3_star</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">stamp</span><span class="o">.</span><span class="n">real</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">stamp</span><span class="o">.</span><span class="n">imag</span> <span class="o">/</span> <span class="n">frequency_ratio</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="add_generator_admittances">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.Harmonics3phase.html#VeraGridEngine.Simulations.Harmonics3phase.harmonic_network.add_generator_admittances">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_generator_admittances</span><span class="p">(</span><span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span><span class="p">,</span> <span class="n">ybus</span><span class="p">:</span> <span class="n">csc_matrix</span><span class="p">,</span> <span class="n">lookup</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                              <span class="n">frequency_ratio</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">csc_matrix</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Add non-slack synchronous-machine sequence impedances to a harmonic network.</span>
+
+<span class="sd">    :param nc: Single island of the frequency-specific numerical circuit.</span>
+<span class="sd">    :param ybus: Island admittance in retained-conductor order.</span>
+<span class="sd">    :param lookup: Full NABC conductor to retained-conductor index map.</span>
+<span class="sd">    :param frequency_ratio: Frequency relative to the impedance base frequency.</span>
+<span class="sd">    :return: CSC matrix including machine terminal impedances.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">frequency_ratio</span><span class="p">)</span> <span class="ow">or</span> <span class="n">frequency_ratio</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Generator frequency ratio must be finite and positive.&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span>
+    <span class="n">matrix</span><span class="p">:</span> <span class="n">csc_matrix</span> <span class="o">=</span> <span class="n">ybus</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">nelm</span><span class="p">):</span>
+        <span class="n">bus</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">bus_idx</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">active</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="ow">and</span> <span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span><span class="o">.</span><span class="n">bus_types</span><span class="p">[</span><span class="n">bus</span><span class="p">]</span> <span class="o">!=</span> <span class="n">BusMode</span><span class="o">.</span><span class="n">Slack_tpe</span><span class="o">.</span><span class="n">value</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">tpe_int</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">!=</span> <span class="n">GeneratorType</span><span class="o">.</span><span class="n">Synchronous</span><span class="o">.</span><span class="n">idx</span><span class="p">():</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Asynchronous generator </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="si">}</span><span class="s1"> needs a frequency-dependent model.&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">z1</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">r1</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">frequency_ratio</span> <span class="o">*</span> <span class="n">data</span><span class="o">.</span><span class="n">x1</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+            <span class="n">z2</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">r2</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">frequency_ratio</span> <span class="o">*</span> <span class="n">data</span><span class="o">.</span><span class="n">x2</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+            <span class="n">z0</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">r0</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">frequency_ratio</span> <span class="o">*</span> <span class="n">data</span><span class="o">.</span><span class="n">x0</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">z1</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">z2</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">z1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-12</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">z2</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-12</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Generator </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="si">}</span><span class="s1"> requires finite nonzero positive and negative sequence impedances.&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">conn</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">GroundedStar</span><span class="o">.</span><span class="n">idx</span><span class="p">():</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">z0</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">z0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-12</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Grounded generator </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="si">}</span><span class="s1"> requires a finite nonzero zero sequence impedance.&#39;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">y0</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">z0</span>
+            <span class="k">elif</span> <span class="n">data</span><span class="o">.</span><span class="n">conn</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">Delta</span><span class="o">.</span><span class="n">idx</span><span class="p">(),</span> <span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">FloatingStar</span><span class="o">.</span><span class="n">idx</span><span class="p">()):</span>
+                <span class="n">y0</span> <span class="o">=</span> <span class="mf">0.0</span><span class="n">j</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Generator </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="si">}</span><span class="s1"> has an unsupported neutral connection.&#39;</span><span class="p">)</span>
+            <span class="n">indices</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">lookup</span><span class="p">[</span><span class="mi">4</span> <span class="o">*</span> <span class="n">bus</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])]</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">indices</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Generator </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="si">}</span><span class="s1"> requires all three phase conductors.&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">block</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">fortescue_012_to_abc</span><span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">z1</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">z2</span><span class="p">)</span>
+            <span class="n">rows</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+            <span class="n">columns</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+            <span class="n">matrix</span> <span class="o">+=</span> <span class="n">csc_matrix</span><span class="p">((</span><span class="n">block</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="n">ybus</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">matrix</span></div>
+
+
+
+<div class="viewcode-block" id="solve_harmonic_network">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.Harmonics3phase.html#VeraGridEngine.Simulations.Harmonics3phase.harmonic_network.solve_harmonic_network">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">solve_harmonic_network</span><span class="p">(</span><span class="n">ybus</span><span class="p">:</span> <span class="n">csc_matrix</span><span class="p">,</span> <span class="n">injections</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                           <span class="n">fixed</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">fixed_voltage</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Solve one phase-domain harmonic network with prescribed conductor voltages.</span>
+
+<span class="sd">    The current at a prescribed-voltage conductor is supplied by the boundary;</span>
+<span class="sd">    the equations for all remaining conductors include that voltage contribution.</span>
+
+<span class="sd">    :param ybus: Nodal admittance in CSC format.</span>
+<span class="sd">    :param injections: Complex injected currents in conductor order.</span>
+<span class="sd">    :param fixed: Indices of prescribed-voltage conductors.</span>
+<span class="sd">    :param fixed_voltage: Complex voltage at each prescribed conductor.</span>
+<span class="sd">    :return: Complex voltage at every conductor.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">ybus</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">ybus</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">count</span> <span class="ow">or</span> <span class="n">injections</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">count</span><span class="p">,)</span> <span class="ow">or</span> <span class="n">fixed</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">fixed_voltage</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Harmonic network dimensions do not match.&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">fixed</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">)</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">fixed</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">fixed</span> <span class="o">&gt;=</span> <span class="n">count</span><span class="p">)</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">fixed</span><span class="p">)</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">fixed</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Invalid prescribed conductor indices.&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">ybus</span><span class="o">.</span><span class="n">data</span><span class="p">))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">injections</span><span class="p">))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">fixed_voltage</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Harmonic network inputs must be finite.&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># Partition the KCL equations so the source boundary remains explicit.</span>
+    <span class="n">unknown_mask</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">unknown_mask</span><span class="p">[</span><span class="n">fixed</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">unknown</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">unknown_mask</span><span class="p">)</span>
+    <span class="n">voltage</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+    <span class="n">voltage</span><span class="p">[</span><span class="n">fixed</span><span class="p">]</span> <span class="o">=</span> <span class="n">fixed_voltage</span>
+    <span class="k">if</span> <span class="n">unknown</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">reduced</span><span class="p">:</span> <span class="n">csc_matrix</span> <span class="o">=</span> <span class="n">ybus</span><span class="p">[</span><span class="n">unknown</span><span class="p">,</span> <span class="p">:][:,</span> <span class="n">unknown</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">complex</span><span class="p">)</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+        <span class="n">rhs</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">injections</span><span class="p">[</span><span class="n">unknown</span><span class="p">]</span> <span class="o">-</span> <span class="n">ybus</span><span class="p">[</span><span class="n">unknown</span><span class="p">,</span> <span class="p">:][:,</span> <span class="n">fixed</span><span class="p">]</span> <span class="o">@</span> <span class="n">fixed_voltage</span>
+        <span class="n">voltage</span><span class="p">[</span><span class="n">unknown</span><span class="p">]</span> <span class="o">=</span> <span class="n">splu</span><span class="p">(</span><span class="n">reduced</span><span class="p">)</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">rhs</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">voltage</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

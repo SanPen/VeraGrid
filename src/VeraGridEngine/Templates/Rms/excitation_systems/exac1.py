@@ -21,7 +21,7 @@ from VeraGridEngine.Utils.Symbolic.symbolic import Var
 from VeraGridEngine.Utils.Symbolic.symbolic import Expr
 from VeraGridEngine.Utils.Symbolic.symbolic import Const
 from VeraGridEngine.Utils.Symbolic.symbolic import BinOp
-from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _esst3a_fex, _anti_windup_state_derivative
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import esst3a_fex, anti_windup_state_derivative
 
 def build_exac1_template(vf: VarFactory, name: str | None = None) -> RmsModelTemplate:
     """Build the shared five-state brushless alternator and diode-bridge equations.
@@ -229,13 +229,13 @@ def build_exac1_template(vf: VarFactory, name: str | None = None) -> RmsModelTem
     state_variables.append(avr_leadLag_x_scaled_1)
     state_variables.append(avr_firstOrder_y)
     algebraic_equations: list[Expr] = list()
-    algebraic_equations.append((avr_limitedFirstOrder_y - ((sym.heaviside(((avr_limitedFirstOrder_I_y - avr_limitedFirstOrder_lim_uMax) - sym.Const(1e-06))) * avr_limitedFirstOrder_lim_uMax) + ((sym.Const(1.0) - sym.heaviside(((avr_limitedFirstOrder_I_y - avr_limitedFirstOrder_lim_uMax) - sym.Const(1e-06)))) * ((sym.heaviside(((avr_limitedFirstOrder_lim_uMin - avr_limitedFirstOrder_I_y) - sym.Const(1e-06))) * avr_limitedFirstOrder_lim_uMin) + ((sym.Const(1.0) - sym.heaviside(((avr_limitedFirstOrder_lim_uMin - avr_limitedFirstOrder_I_y) - sym.Const(1e-06)))) * avr_limitedFirstOrder_I_y))))))
+    algebraic_equations.append((avr_limitedFirstOrder_y - ((sym.heaviside(avr_limitedFirstOrder_I_y - avr_limitedFirstOrder_lim_uMax) * avr_limitedFirstOrder_lim_uMax) + ((sym.Const(1.0) - sym.heaviside(avr_limitedFirstOrder_I_y - avr_limitedFirstOrder_lim_uMax)) * ((sym.heaviside(avr_limitedFirstOrder_lim_uMin - avr_limitedFirstOrder_I_y) * avr_limitedFirstOrder_lim_uMin) + ((sym.Const(1.0) - sym.heaviside(avr_limitedFirstOrder_lim_uMin - avr_limitedFirstOrder_I_y)) * avr_limitedFirstOrder_I_y))))))
     algebraic_equations.append((avr_sum1_y - (((((avr_sum1_k_1 * avr_UOelPu) + (avr_sum1_k_2 * avr_UPssPu)) + (avr_sum1_k_3 * avr_UUelPu)) + (avr_sum1_k_4 * avr_UsRefPu)) + (avr_sum1_k_5 * avr_firstOrder_y))))
-    algebraic_equations.append((avr_limiter_y - ((sym.heaviside(((avr_integrator_y - avr_limiter_uMax) - sym.Const(1e-06))) * avr_limiter_uMax) + ((sym.Const(1.0) - sym.heaviside(((avr_integrator_y - avr_limiter_uMax) - sym.Const(1e-06)))) * ((sym.heaviside(((avr_limiter_uMin - avr_integrator_y) - sym.Const(1e-06))) * avr_limiter_uMin) + ((sym.Const(1.0) - sym.heaviside(((avr_limiter_uMin - avr_integrator_y) - sym.Const(1e-06)))) * avr_integrator_y))))))
+    algebraic_equations.append((avr_limiter_y - ((sym.heaviside(avr_integrator_y - avr_limiter_uMax) * avr_limiter_uMax) + ((sym.Const(1.0) - sym.heaviside(avr_integrator_y - avr_limiter_uMax)) * ((sym.heaviside(avr_limiter_uMin - avr_integrator_y) * avr_limiter_uMin) + ((sym.Const(1.0) - sym.heaviside(avr_limiter_uMin - avr_integrator_y)) * avr_integrator_y))))))
     algebraic_equations.append((avr_max1_y - ((avr_limiter_y * sym.heaviside((avr_limiter_y - avr_const_k))) + (avr_const_k * (sym.Const(1) - sym.heaviside((avr_limiter_y - avr_const_k)))))))
-    algebraic_equations.append((avr_satChar_y - ((sym.heaviside(((avr_limiter_y - avr_satChar_Asq) - sym.Const(1e-06))) * (avr_satChar_Bsq * ((avr_limiter_y - avr_satChar_Asq) ** sym.Const(2.0)))) + ((sym.Const(1.0) - sym.heaviside(((avr_limiter_y - avr_satChar_Asq) - sym.Const(1e-06)))) * sym.Const(0.0)))))
+    algebraic_equations.append((avr_satChar_y - ((sym.heaviside(avr_limiter_y - avr_satChar_Asq) * (avr_satChar_Bsq * ((avr_limiter_y - avr_satChar_Asq) ** sym.Const(2.0)))) + ((sym.Const(1.0) - sym.heaviside(avr_limiter_y - avr_satChar_Asq)) * sym.Const(0.0)))))
     algebraic_equations.append(avr_division_y-avr_Kc*avr_IrPu/avr_max1_y)
-    algebraic_equations.append(avr_rectifierRegulationCharacteristic_y-_esst3a_fex(
+    algebraic_equations.append(avr_rectifierRegulationCharacteristic_y-esst3a_fex(
         avr_division_y, avr_rectifierRegulationCharacteristic_ULow,
         avr_rectifierRegulationCharacteristic_UHigh,
         avr_rectifierRegulationCharacteristic_A1, avr_rectifierRegulationCharacteristic_A2))
@@ -250,7 +250,7 @@ def build_exac1_template(vf: VarFactory, name: str | None = None) -> RmsModelTem
     algebraic_equations.append((avr_limitedFirstOrder_feedback_y - (avr_limitedFirstOrder_Gk_y - avr_limitedFirstOrder_y)))
     algebraic_equations.append((avr_limitedFirstOrder_G_y - (avr_limitedFirstOrder_G_k * avr_limitedFirstOrder_feedback_y)))
     # A directional stop includes equality at the bound and releases inward.
-    algebraic_equations.append(avr_limitedFirstOrder_I_u-_anti_windup_state_derivative(
+    algebraic_equations.append(avr_limitedFirstOrder_I_u-anti_windup_state_derivative(
         avr_limitedFirstOrder_I_y, avr_limitedFirstOrder_G_y,
         avr_limitedFirstOrder_lim_uMin, avr_limitedFirstOrder_lim_uMax))
     algebraic_variables: list[Var] = list()
@@ -305,7 +305,7 @@ def build_exac1_template(vf: VarFactory, name: str | None = None) -> RmsModelTem
     event_parameters: dict[Var, Expr | Const] = dict()
     event_parameters[avr_A1] = ((sym.Const(1.0) - sym.sqrt((avr_UHigh - (avr_ULow ** sym.Const(2.0))))) / avr_ULow)
     event_parameters[avr_A2] = sym.sqrt((avr_UHigh / (sym.Const(1.0) - avr_UHigh)))
-    event_parameters[avr_Bsq] = ((sym.heaviside(((avr_VExcHighPu - avr_VExcThresholdPu) - sym.Const(1e-06))) * ((avr_VExcHighPu * avr_VExcSatHighPu) / ((avr_VExcHighPu - avr_VExcThresholdPu) ** sym.Const(2.0)))) + ((sym.Const(1.0) - sym.heaviside(((avr_VExcHighPu - avr_VExcThresholdPu) - sym.Const(1e-06)))) * sym.Const(0.0)))
+    event_parameters[avr_Bsq] = ((sym.heaviside(avr_VExcHighPu - avr_VExcThresholdPu) * ((avr_VExcHighPu * avr_VExcSatHighPu) / ((avr_VExcHighPu - avr_VExcThresholdPu) ** sym.Const(2.0)))) + ((sym.Const(1.0) - sym.heaviside(avr_VExcHighPu - avr_VExcThresholdPu)) * sym.Const(0.0)))
     event_parameters[avr_Efd0Pu] = vf.add_const(1.0, name='')
     event_parameters[avr_Ir0Pu] = vf.add_const(1.0, name='')
     event_parameters[avr_Ka] = vf.add_const(200.0, name='')
@@ -313,7 +313,7 @@ def build_exac1_template(vf: VarFactory, name: str | None = None) -> RmsModelTem
     event_parameters[avr_Kd] = vf.add_const(0.0, name='')
     event_parameters[avr_Ke] = vf.add_const(1.0, name='')
     event_parameters[avr_Kf] = vf.add_const(0.05, name='')
-    event_parameters[avr_Sq] = (((sym.heaviside(((avr_VExcHighPu - sym.Const(0.0)) - sym.Const(1e-06))) * sym.heaviside(((avr_VExcSatHighPu - sym.Const(0.0)) - sym.Const(1e-06)))) * sym.sqrt(((avr_VExcLowPu * avr_VExcSatLowPu) / (avr_VExcHighPu * avr_VExcSatHighPu)))) + ((sym.Const(1.0) - (sym.heaviside(((avr_VExcHighPu - sym.Const(0.0)) - sym.Const(1e-06))) * sym.heaviside(((avr_VExcSatHighPu - sym.Const(0.0)) - sym.Const(1e-06))))) * sym.Const(0.0)))
+    event_parameters[avr_Sq] = (((sym.heaviside(avr_VExcHighPu - sym.Const(0.0)) * sym.heaviside(avr_VExcSatHighPu - sym.Const(0.0))) * sym.sqrt(((avr_VExcLowPu * avr_VExcSatLowPu) / (avr_VExcHighPu * avr_VExcSatHighPu)))) + ((sym.Const(1.0) - (sym.heaviside(avr_VExcHighPu - sym.Const(0.0)) * sym.heaviside(avr_VExcSatHighPu - sym.Const(0.0)))) * sym.Const(0.0)))
     event_parameters[avr_UHigh] = vf.add_const(0.75, name='')
     event_parameters[avr_ULow] = vf.add_const(0.433, name='')
     event_parameters[avr_Ua0] = (avr_Kc / (sym.Const(1.0) + (avr_A1 * avr_Kc)))
@@ -327,10 +327,10 @@ def build_exac1_template(vf: VarFactory, name: str | None = None) -> RmsModelTem
     event_parameters[avr_VExcSatHighPu] = vf.add_const(0.33, name='')
     event_parameters[avr_VExcSatLowPu] = vf.add_const(0.1, name='')
     event_parameters[avr_VExcThresholdPu] = ((avr_VExcLowPu - (avr_VExcHighPu * avr_Sq)) / (sym.Const(1.0) - avr_Sq))
-    event_parameters[avr_Vr0Pu] = (((sym.heaviside(((avr_VExc0Pu - avr_VExcThresholdPu) - sym.Const(1e-06))) * (avr_Bsq * ((avr_VExc0Pu - avr_VExcThresholdPu) ** sym.Const(2.0)))) + ((sym.Const(1.0) - sym.heaviside(((avr_VExc0Pu - avr_VExcThresholdPu) - sym.Const(1e-06)))) * sym.Const(0.0))) + ((avr_Ke * avr_VExc0Pu) + (avr_Kd * avr_Ir0Pu)))
+    event_parameters[avr_Vr0Pu] = (((sym.heaviside(avr_VExc0Pu - avr_VExcThresholdPu) * (avr_Bsq * ((avr_VExc0Pu - avr_VExcThresholdPu) ** sym.Const(2.0)))) + ((sym.Const(1.0) - sym.heaviside(avr_VExc0Pu - avr_VExcThresholdPu)) * sym.Const(0.0))) + ((avr_Ke * avr_VExc0Pu) + (avr_Kd * avr_Ir0Pu)))
     event_parameters[avr_VrMaxPu] = vf.add_const(5.0, name='')
     event_parameters[avr_VrMinPu] = vf.add_const(-5.0, name='')
-    event_parameters[avr_Y0] = ((sym.heaviside(((sym.Const(0.0) - avr_Ua0) + sym.Const(1e-06))) * sym.Const(1.0)) + ((sym.Const(1.0) - sym.heaviside(((sym.Const(0.0) - avr_Ua0) + sym.Const(1e-06)))) * ((sym.heaviside(((avr_ULow - avr_Ua0) + sym.Const(1e-06))) * (sym.Const(1.0) - (avr_A1 * avr_Ua0))) + ((sym.Const(1.0) - sym.heaviside(((avr_ULow - avr_Ua0) + sym.Const(1e-06)))) * ((sym.heaviside(((avr_Uc0 - sym.Const(1.0)) + sym.Const(1e-06))) * sym.Const(0.0)) + ((sym.Const(1.0) - sym.heaviside(((avr_Uc0 - sym.Const(1.0)) + sym.Const(1e-06)))) * ((sym.heaviside(((avr_Uc0 - avr_UHigh) + sym.Const(1e-06))) * (avr_A2 * (sym.Const(1.0) - avr_Uc0))) + ((sym.Const(1.0) - sym.heaviside(((avr_Uc0 - avr_UHigh) + sym.Const(1e-06)))) * sym.sqrt((avr_UHigh - (avr_Ub0 ** sym.Const(2.0))))))))))))
+    event_parameters[avr_Y0] = (((1.0 - sym.heaviside(avr_Ua0 - sym.Const(0.0))) * sym.Const(1.0)) + ((sym.Const(1.0) - (1.0 - sym.heaviside(avr_Ua0 - sym.Const(0.0)))) * (((1.0 - sym.heaviside(avr_Ua0 - avr_ULow)) * (sym.Const(1.0) - (avr_A1 * avr_Ua0))) + ((sym.Const(1.0) - (1.0 - sym.heaviside(avr_Ua0 - avr_ULow))) * (((1.0 - sym.heaviside(sym.Const(1.0) - avr_Uc0)) * sym.Const(0.0)) + ((sym.Const(1.0) - (1.0 - sym.heaviside(sym.Const(1.0) - avr_Uc0))) * (((1.0 - sym.heaviside(avr_UHigh - avr_Uc0)) * (avr_A2 * (sym.Const(1.0) - avr_Uc0))) + ((sym.Const(1.0) - (1.0 - sym.heaviside(avr_UHigh - avr_Uc0))) * sym.sqrt((avr_UHigh - (avr_Ub0 ** sym.Const(2.0))))))))))))
     event_parameters[avr_add3_k1] = vf.add_const(1.0, name='')
     event_parameters[avr_add3_k2] = avr_Ke
     event_parameters[avr_add3_k3] = avr_Kd
@@ -347,7 +347,7 @@ def build_exac1_template(vf: VarFactory, name: str | None = None) -> RmsModelTem
     event_parameters[avr_integrator_y_start] = avr_VExc0Pu
     event_parameters[avr_leadLag_a_1] = avr_tB
     event_parameters[avr_leadLag_a_2] = vf.add_const(1.0, name='')
-    event_parameters[avr_leadLag_a_end] = ((sym.heaviside(((avr_leadLag_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((avr_leadLag_a_1 ** sym.Const(2.0)) + (avr_leadLag_a_2 ** sym.Const(2.0)))))) - sym.Const(1e-06))) * avr_leadLag_a_2) + ((sym.Const(1.0) - sym.heaviside(((avr_leadLag_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((avr_leadLag_a_1 ** sym.Const(2.0)) + (avr_leadLag_a_2 ** sym.Const(2.0)))))) - sym.Const(1e-06)))) * sym.Const(1.0)))
+    event_parameters[avr_leadLag_a_end] = ((sym.heaviside(avr_leadLag_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((avr_leadLag_a_1 ** sym.Const(2.0)) + (avr_leadLag_a_2 ** sym.Const(2.0)))))) * avr_leadLag_a_2) + ((sym.Const(1.0) - sym.heaviside(avr_leadLag_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((avr_leadLag_a_1 ** sym.Const(2.0)) + (avr_leadLag_a_2 ** sym.Const(2.0))))))) * sym.Const(1.0)))
     event_parameters[avr_leadLag_b_1] = avr_tC
     event_parameters[avr_leadLag_b_2] = vf.add_const(1.0, name='')
     event_parameters[avr_leadLag_bb_1] = avr_leadLag_b_1
@@ -400,7 +400,7 @@ def build_exac1_template(vf: VarFactory, name: str | None = None) -> RmsModelTem
     event_parameters[avr_limitedFirstOrder_lim_homotopyType] = vf.add_const(1.0, name='')
     event_parameters[avr_limiter_homotopyType] = vf.add_const(1.0, name='')
     event_parameters[avr_sum1_nin] = vf.add_const(5.0, name='')
-    event_parameters[avr_derivative_zeroGain] = sym.heaviside(((sym.Const(2.220446049250313e-16) - sym.abs(avr_derivative_k)) - sym.Const(1e-06)))
+    event_parameters[avr_derivative_zeroGain] = sym.heaviside(sym.Const(2.220446049250313e-16) - sym.abs(avr_derivative_k))
     event_parameters[avr_integrator_use_reset] = vf.add_const(0.0, name='')
     event_parameters[avr_integrator_use_set] = vf.add_const(0.0, name='')
     event_parameters[avr_limitedFirstOrder_I_use_reset] = vf.add_const(0.0, name='')

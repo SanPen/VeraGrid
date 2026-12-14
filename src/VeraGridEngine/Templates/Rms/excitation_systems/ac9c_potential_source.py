@@ -42,7 +42,7 @@ def build_ac9c_potential_source_template(
         name: str = 'AC9C potential source',
         settings: Ac9cPotentialSourceSettings | None = None,
 ) -> RmsModelTemplate:
-    """Build the two source magnitudes in PSS/E 35.2 Model Library §6.14.
+    """Build the two source magnitudes for the AC9C model.
 
     The first channel is ``|Kp*Vt + j*(KI1 + Kp*XL)*It|`` with
     ``Kp = KP*exp(j*theta_p)``. The second channel is ``|KI2*It|``.

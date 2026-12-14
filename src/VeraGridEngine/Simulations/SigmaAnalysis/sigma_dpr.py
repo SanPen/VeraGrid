@@ -18,6 +18,7 @@ segments are discarded when a control restart changes the fixed algebraic model.
 
 import time
 
+import numba as nb
 import numpy as np
 
 import VeraGridEngine.Simulations.PowerFlow.NumericalMethods.common_functions as cf
@@ -25,7 +26,8 @@ from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls import (DiscreteShuntControlState,
                                                                                      QvDroopControlState,
                                                                                      compute_slack_distribution,
-                                                                                     control_q_inside_method)
+                                                                                     control_q_inside_method,
+                                                                                     get_reactive_power_control_contributions)
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.helm_dpr import (DprAdmittanceControlView,
                                                                             DprCoefficientPath,
                                                                             DprSegmentResult,
@@ -33,6 +35,72 @@ from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.helm_dpr import (DprA
                                                                             helm_coefficients_dpr_path)
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.helm_power_flow import sigma_function
 from VeraGridEngine.basic_structures import CscMat, CxVec, IntVec, Logger, Vec
+
+
+@nb.jit(cache=True, nopython=True)
+def sigma_distance(sigma_real, sigma_imag) -> Vec:
+    """
+    Distance to the collapse in the sigma space
+
+    The boundary curve is given by y = sqrt(1/4 + x)
+
+    the distance is d = sqrt((x-a)^2 + (sqrt(1/4+ x) - b)^2)
+
+    the derivative of this is d'=(2 (-a + x) + (-b + sqrt(1/4 + x))/sqrt(1/4 + x))/(2 sqrt((-a + x)^2 + (-b + sqrt(1/4 + x))^2))
+
+    Making d'=0, and solving for x, we obtain:
+
+    x1 = 1/12 (-64 a^3 + 48 a^2
+               + 12 sqrt(3) sqrt(-64 a^3 b^2 + 48 a^2 b^2 - 12 a b^2 + 108 b^4 + b^2)
+               - 12 a + 216 b^2 + 1)^(1/3) - (-256 a^2 + 128 a - 16)/
+         (192 (-64 a^3 + 48 a^2
+               + 12 sqrt(3) sqrt(-64 a^3 b^2 + 48 a^2 b^2 - 12 a b^2 + 108 b^4 + b^2)
+               - 12 a + 216 b^2 + 1)^(1/3)) + 1/12 (8 a - 5)
+
+    x2 = 1/12 (-64 a^3 + 48 a^2
+               + 12 sqrt(3) sqrt(-64 a^3 b^2 + 48 a^2 b^2 - 12 a b^2 + 108 b^4 + b^2)
+               - 12 a + 216 b^2 + 1)^(1/3) - (-256 a^2 + 128 a - 16) /
+         (192 (-64 a^3 + 48 a^2
+               + 12 sqrt(3) sqrt(-64 a^3 b^2 + 48 a^2 b^2 - 12 a b^2 + 108 b^4 + b^2)
+               - 12 a + 216 b^2 + 1)^(1/3)) + 1/12 (8 a - 5)
+    :param sigma_real: Sigma real array
+    :param sigma_imag: Sigma imag array
+    :return: distance of the sigma point to the curve sqrt(0.25 + x)
+    """
+    n = len(sigma_real)
+    x1 = np.zeros(n)
+
+    i = 0
+    sq3 = np.sqrt(3)
+
+    for a, b in zip(sigma_real, sigma_imag):
+
+        t0 = -64 * a ** 3 * b ** 2 \
+             + 48 * a ** 2 * b ** 2 \
+             - 12 * a * b ** 2 \
+             + 108 * b ** 4 + b ** 2
+
+        if t0 > 0:
+
+            t1 = (-64 * a ** 3
+                  + 48 * a ** 2
+                  + 12 * sq3 * np.sqrt(t0)
+                  - 12 * a + 216 * b ** 2 + 1) ** (1 / 3)
+
+            # the value is within limits
+            x1[i] = 1 / 12 * t1 - (-256 * a ** 2 + 128 * a - 16) / (192 * t1) + 1 / 12 * (8 * a - 5)
+        else:
+            t1 = (-64 * a ** 3
+                  + 48 * a ** 2
+                  + 12 * sq3 * np.sqrt(-t0)
+                  - 12 * a + 216 * b ** 2 + 1) ** (1 / 3)
+
+            # here I set the value negative to indicate that it is off-limits
+            x1[i] = -(1 / 12 * t1 - (-256 * a ** 2 + 128 * a - 16) / (192 * t1) + 1 / 12 * (8 * a - 5))
+
+        i += 1
+
+    return x1
 
 
 class DprSigmaPath:
@@ -129,7 +197,6 @@ def dpr_sigma_distance(sigma_re: Vec, sigma_im: Vec) -> Vec:
     :return: Distance of each sigma point to the collapse curve.
     """
 
-    from VeraGridEngine.Simulations.SigmaAnalysis.sigma_analysis_driver import sigma_distance
 
     return sigma_distance(sigma_re, sigma_im)
 
@@ -387,6 +454,12 @@ def sigma_dpr(nc: NumericalCircuit,
         if norm_f < controls_tol:
             if control_q and Qmin is not None and Qmax is not None and (len(active_pv) + len(active_p)) > 0:
                 Scalc_pu: CxVec = cf.compute_power(active_Ybus, path.V)
+                fixed_q: Vec
+                voltage_q: Vec
+                zero_injection: CxVec = np.zeros(nc.nbus, dtype=complex)
+                fixed_q, voltage_q = get_reactive_power_control_contributions(
+                    nc, np.abs(path.V), zero_injection, zero_injection, np.zeros(nc.nbus, dtype=float))
+                fixed_q += active_S0.imag - S0.imag
                 changed, active_pv, active_pq, active_pqv, active_p = control_q_inside_method(
                     Scalc=Scalc_pu,
                     S0=active_S0,
@@ -395,7 +468,10 @@ def sigma_dpr(nc: NumericalCircuit,
                     pqv=active_pqv,
                     p=active_p,
                     Qmin=Qmin,
-                    Qmax=Qmax
+                    Qmax=Qmax,
+                    Qfixed=fixed_q,
+                    Qvoltage=voltage_q,
+                    voltage_control_bus=nc.get_voltage_control_bus_indices()
                 )
                 controls_pending = len(changed) > 0
             else:

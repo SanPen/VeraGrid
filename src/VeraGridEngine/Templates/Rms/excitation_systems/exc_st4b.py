@@ -12,7 +12,7 @@ from VeraGridEngine.Templates.Rms.excitation_systems.exc_ieee_st4b import (
     ExcIEEEST4BParameters,
 )
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
-from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _esst3a_fex
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import esst3a_fex
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
@@ -109,7 +109,7 @@ def build_exc_s_t4_b_template(
     )
     loading: Expr = sym.safe_divide(commutation_gain * field_current, potential, 1.0)
     supply_expression: Expr = sym.min(
-        supply_maximum, potential * _esst3a_fex(loading)
+        supply_maximum, potential * esst3a_fex(loading)
     )
     supply: Var = realization.algebraic('SupplyPu', supply_expression, supply_expression)
     field_loop_initial: Expr = sym.safe_divide(field_initial, supply, 1.0)

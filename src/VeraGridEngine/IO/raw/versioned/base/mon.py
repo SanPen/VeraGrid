@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""Typed MON operations (POM 33 section 8.1.3; CheatSheets 35 section 1.3)."""
+"""Typed MON operations."""
 from __future__ import annotations
 
 from enum import Enum

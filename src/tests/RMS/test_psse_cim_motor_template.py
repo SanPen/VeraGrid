@@ -14,9 +14,9 @@ from VeraGridEngine.Templates.Rms.induction_machines.psse_cim_motor import (
     PsseCimMotorModel,
     PsseCimMotorParameters,
     PsseCimMotorType,
-    build_psse_cim_motor_template,
+    build_cim_motor_template,
     calculate_cimw_c0,
-    solve_psse_cim_motor_operating_point,
+    solve_cim_motor_operating_point,
 )
 from VeraGridEngine.enumerations import DeviceType, VarPowerFlowReferenceType
 
@@ -83,7 +83,7 @@ def test_build_psse_cim_motor_templates(
     :param motor_type: Type A or B cage circuit under test.
     :return: None.
     """
-    template: RmsModelTemplate = build_psse_cim_motor_template(
+    template: RmsModelTemplate = build_cim_motor_template(
         vf=VarFactory(),
         model=model,
         motor_type=motor_type,
@@ -105,7 +105,7 @@ def test_single_cage_and_disabled_voltage_relay() -> None:
 
     :return: None.
     """
-    template: RmsModelTemplate = build_psse_cim_motor_template(
+    template: RmsModelTemplate = build_cim_motor_template(
         vf=VarFactory(),
         model=PsseCimMotorModel.CIM5,
         motor_type=PsseCimMotorType.TYPE_A,
@@ -141,7 +141,7 @@ def test_invalid_single_cage_record_rejects_partial_second_cage() -> None:
     parameters.r2 = 0.03
 
     with pytest.raises(ValueError, match='cage impedances'):
-        build_psse_cim_motor_template(
+        build_cim_motor_template(
             vf=VarFactory(),
             model=PsseCimMotorModel.CIM5,
             motor_type=PsseCimMotorType.TYPE_A,
@@ -156,7 +156,7 @@ def test_operating_point_seeds_states_torque_and_reactive_correction() -> None:
     """
     parameters: PsseCimMotorParameters = _motor_parameters()
     operating_point: tuple[float, float, float, float, float, float, float, float, float] | None = (
-        solve_psse_cim_motor_operating_point(
+        solve_cim_motor_operating_point(
             model=PsseCimMotorModel.CIM6,
             motor_type=PsseCimMotorType.TYPE_A,
             parameters=parameters,
@@ -170,7 +170,7 @@ def test_operating_point_seeds_states_torque_and_reactive_correction() -> None:
 
     assert operating_point is not None
     parameters.operating_point = operating_point
-    template: RmsModelTemplate = build_psse_cim_motor_template(
+    template: RmsModelTemplate = build_cim_motor_template(
         vf=VarFactory(),
         model=PsseCimMotorModel.CIM6,
         motor_type=PsseCimMotorType.TYPE_A,

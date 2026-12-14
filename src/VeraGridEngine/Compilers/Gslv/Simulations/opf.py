@@ -87,11 +87,13 @@ def get_gslv_opf_options(opt: OptimalPowerFlowOptions,
     cg_dict = {elm.get_idtag(): elm for elm in gslv_circuit.contingency_groups}
 
     contingency_groups_used = [cg_dict[cg.idtag] for cg in opt.contingency_groups_used]
-    if opt.acopf_pf_converged:
-        acopf_v0 = None if opt.acopf_v0 is None else np.asarray(opt.acopf_v0, dtype=np.complex128)
-        acopf_s0 = None if opt.acopf_S0 is None else np.asarray(opt.acopf_S0, dtype=np.complex128)
+    if (opt.acopf_v0 is not None and opt.acopf_S0 is not None
+            and np.all(np.isfinite(opt.acopf_v0)) and np.all(np.isfinite(opt.acopf_S0))):
+        # Preserve a finite primal guess even after PF non-convergence. The
+        # convergence flag independently controls native multiplier seeding.
+        acopf_v0: np.ndarray | None = np.asarray(opt.acopf_v0, dtype=np.complex128)
+        acopf_s0: np.ndarray | None = np.asarray(opt.acopf_S0, dtype=np.complex128)
     else:
-        # Do not inject a failed PF state into GSLV's nonlinear OPF bootstrap.
         acopf_v0 = None
         acopf_s0 = None
 
@@ -101,6 +103,8 @@ def get_gslv_opf_options(opt: OptimalPowerFlowOptions,
         zonal_grouping=zonal_grouping_dict[opt.zonal_grouping],
         time_grouping=time_grouping_dict[opt.time_grouping],
         skip_generation_limits=opt.skip_generation_limits,
+        consider_tap_module=True,
+        consider_branch_angle_limits=opt.consider_branch_angle_limits,
         consider_contingencies=opt.consider_contingencies,
         contingency_groups_used=contingency_groups_used,
         ramp_constraints=opt.consider_ramps,
@@ -129,6 +133,7 @@ def get_gslv_opf_options(opt: OptimalPowerFlowOptions,
 
 def gslv_opf(circuit: MultiCircuit,
              opf_options: OptimalPowerFlowOptions,
+             scn_idx: int,
              time_series: bool = False,
              time_indices: Union[IntVec, None] = None,
              logger: Logger = Logger()) -> "pg.OptimalPowerFlowResults":
@@ -139,43 +144,47 @@ def gslv_opf(circuit: MultiCircuit,
     :param opf_options: Power Flow Options
     :param time_series: Compile with VeraGrid time series?
     :param time_indices: Array of time indices
+    :param scn_idx: Stochastic scenario column selected for profile export.
     :return: GSLV Power flow results object
     """
     gslv_grid, _ = to_gslv(circuit,
                            use_time_series=time_series,
-                           time_indices=None,
+                           time_indices=time_indices,
                            override_branch_controls=False,
-                           opf_results=None)
+                           opf_results=None,
+                           scn_idx=scn_idx)
 
-    run_nonlinear: bool = opf_options.solver == SolverType.NONLINEAR_OPF and not time_series
-    opf_options = get_gslv_opf_options(opf_options, circuit, gslv_grid)
+    run_nonlinear: bool = opf_options.solver == SolverType.NONLINEAR_OPF
+    native_options: pg.OptimalPowerFlowOptions = get_gslv_opf_options(opf_options, circuit, gslv_grid)
+    gslv_time_indices: list[int]
 
     if time_series:
-        # Keep the GSLV grid at the circuit time resolution and ask the solver
-        # for the requested global time indices explicitly.
+        # Profile export compacts requested source instants, so the native solver
+        # must address the resulting local timeline rather than source indices.
         if time_indices is None:
-            time_indices = [i for i in range(circuit.get_time_number())]
+            gslv_time_indices = [i for i in range(circuit.get_time_number())]
         else:
-            time_indices = list(time_indices)
+            gslv_time_indices = [i for i in range(len(time_indices))]
         n_threads = 0  # max threads
     else:
-        time_indices = [0]
+        gslv_time_indices = [0]
         n_threads = 1
 
     t0 = time.time()
 
     if run_nonlinear:
-        opf_res = pg.nonlinear_optimal_power_flow(
-            grid=gslv_grid,
-            options=opf_options,
-            t_idx=0,
-        )
+        if time_series:
+            opf_res = pg.nonlinear_optimal_power_flow_ts(
+                grid=gslv_grid, options=native_options, time_indices=gslv_time_indices)
+        else:
+            opf_res = pg.nonlinear_optimal_power_flow(
+                grid=gslv_grid, options=native_options, t_idx=0)
     else:
         opf_res = pg.optimal_power_flow(
             grid=gslv_grid,
-            options=opf_options,
+            options=native_options,
             n_threads=n_threads,
-            time_indices=time_indices,
+            time_indices=gslv_time_indices,
         )
 
     logger.add_info("gslv time", value=f"{(time.time() - t0)} s")

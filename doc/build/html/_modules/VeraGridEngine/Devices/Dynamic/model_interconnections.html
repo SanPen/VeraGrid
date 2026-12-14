@@ -1,0 +1,492 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Devices.Dynamic.model_interconnections &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Devices.Dynamic.model_interconnections</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Devices.Dynamic.model_interconnections</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Create interconnection ports using the existing VarFactory connection graph.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Diagrams.block_diagram</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlockDiagramNode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Parents.dynamic_parent</span><span class="w"> </span><span class="kn">import</span> <span class="n">DynamicDevice</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic_io</span><span class="w"> </span><span class="kn">import</span> <span class="n">duplicate_var_uid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlockType</span><span class="p">,</span> <span class="n">DynamicSimulationMode</span>
+
+
+<div class="viewcode-block" id="get_device_model">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.model_interconnections.get_device_model">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_device_model</span><span class="p">(</span><span class="n">device</span><span class="p">:</span> <span class="n">DynamicDevice</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="n">DynamicSimulationMode</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Block</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the saved model of one device in the requested dynamic domain.</span>
+
+<span class="sd">    Interconnections never cross domains: an RMS model only receives signals</span>
+<span class="sd">    published by RMS models and an EMT model only those published by EMT</span>
+<span class="sd">    models, because each simulation runs the models of one domain only.</span>
+
+<span class="sd">    :param device: Device owning one model per domain.</span>
+<span class="sd">    :param mode: Dynamic domain whose model is returned.</span>
+<span class="sd">    :return: The device&#39;s RMS or EMT model.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">DynamicSimulationMode</span><span class="o">.</span><span class="n">EMT</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">device</span><span class="o">.</span><span class="n">emt_model</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">device</span><span class="o">.</span><span class="n">rms_model</span></div>
+
+
+
+<div class="viewcode-block" id="get_interconnection_input_blocks">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.model_interconnections.get_interconnection_input_blocks">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_interconnection_input_blocks</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Block</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Block</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Collect publisher blocks identified by their persisted diagram type.</span>
+
+<span class="sd">    The normal ``Block`` class deliberately has no GUI-specific subtype. The</span>
+<span class="sd">    owning diagram therefore remains the authoritative place where an ordinary</span>
+<span class="sd">    symbolic child is identified as an interconnection input.</span>
+
+<span class="sd">    :param root: RMS or EMT model hierarchy to inspect.</span>
+<span class="sd">    :return: Unique interconnection input blocks in hierarchy and diagram order.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">all_blocks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Block</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">())</span>
+    <span class="n">blocks_by_uid</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Block</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">all_blocks</span><span class="p">:</span>
+        <span class="n">blocks_by_uid</span><span class="p">[</span><span class="n">block</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">block</span>
+
+    <span class="n">publishers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Block</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">publisher_uids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">owner</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">node</span><span class="p">:</span> <span class="n">BlockDiagramNode</span>
+    <span class="k">for</span> <span class="n">owner</span> <span class="ow">in</span> <span class="n">all_blocks</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">owner</span><span class="o">.</span><span class="n">diagram</span><span class="o">.</span><span class="n">node_data</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">tpe</span> <span class="o">==</span> <span class="n">BlockType</span><span class="o">.</span><span class="n">INTERCONNECTION_IN</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
+                <span class="n">publisher</span><span class="p">:</span> <span class="n">Block</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">blocks_by_uid</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">device_uid</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">publisher</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">publisher</span><span class="o">.</span><span class="n">uid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">publisher_uids</span><span class="p">:</span>
+                    <span class="n">publishers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">publisher</span><span class="p">)</span>
+                    <span class="n">publisher_uids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">publisher</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">publishers</span></div>
+
+
+
+<div class="viewcode-block" id="get_interconnection_variables">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.model_interconnections.get_interconnection_variables">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_interconnection_variables</span><span class="p">(</span><span class="n">device</span><span class="p">:</span> <span class="n">DynamicDevice</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="n">DynamicSimulationMode</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Collect outputs published by interconnection inputs of one device model.</span>
+
+<span class="sd">    :param device: Static device supplying its dynamic variables.</span>
+<span class="sd">    :param mode: Dynamic domain whose model publishes the variables.</span>
+<span class="sd">    :return: Unique published variables in block and port order.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">seen</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">publisher</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">variable</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="k">for</span> <span class="n">publisher</span> <span class="ow">in</span> <span class="n">get_interconnection_input_blocks</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="n">get_device_model</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">)):</span>
+        <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">publisher</span><span class="o">.</span><span class="n">out_vars</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">non_mutable_uid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+                <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">non_mutable_uid</span><span class="p">)</span>
+                <span class="n">variables</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">variable</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">variables</span></div>
+
+
+
+<div class="viewcode-block" id="get_published_output_names">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.model_interconnections.get_published_output_names">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_published_output_names</span><span class="p">(</span><span class="n">input_variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Name every published output after its paired input.</span>
+
+<span class="sd">    The ``_out`` suffix keeps the signal recognizable wherever the output is</span>
+<span class="sd">    shown or reused, while the two variables of one pair never share a name.</span>
+
+<span class="sd">    :param input_variables: Inputs of one interconnection input block, in port order.</span>
+<span class="sd">    :return: Output name for each input, in the same order.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">input_variable</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="k">for</span> <span class="n">input_variable</span> <span class="ow">in</span> <span class="n">input_variables</span><span class="p">:</span>
+        <span class="n">names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">input_variable</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_out&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">names</span></div>
+
+
+
+<div class="viewcode-block" id="build_interconnection_input_block">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.model_interconnections.build_interconnection_input_block">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_interconnection_input_block</span><span class="p">(</span><span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span> <span class="n">input_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Block</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build an ordinary algebraic block that publishes local input signals.</span>
+
+<span class="sd">    Every input owns one algebraic output and one residual equation</span>
+<span class="sd">    ``0 = input - output``. The outputs remain part of the symbolic block so</span>
+<span class="sd">    another device can reference them, while the graphics layer hides their</span>
+<span class="sd">    local ports. Outputs are named by :func:`get_published_output_names`; the</span>
+<span class="sd">    editor keeps those names in step when an input is wired or renamed.</span>
+
+<span class="sd">    :param var_factory: Factory receiving the generated variables.</span>
+<span class="sd">    :param input_count: Requested number of published signal pairs.</span>
+<span class="sd">    :return: Non-decomposable interconnection input block with at least one pair.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">resolved_input_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">input_count</span><span class="p">)</span>
+    <span class="n">inputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">outputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">equations</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">port_index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">port_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">resolved_input_count</span><span class="p">):</span>
+        <span class="n">inputs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;inter_in_</span><span class="si">{</span><span class="n">port_index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">))</span>
+
+    <span class="c1"># Each output is created after its input so it can take the input&#39;s name.</span>
+    <span class="n">output_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">port_index</span><span class="p">,</span> <span class="n">output_name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">get_published_output_names</span><span class="p">(</span><span class="n">inputs</span><span class="p">)):</span>
+        <span class="n">output_variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">output_name</span><span class="p">)</span>
+        <span class="n">outputs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">output_variable</span><span class="p">)</span>
+        <span class="n">equations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">inputs</span><span class="p">[</span><span class="n">port_index</span><span class="p">]</span> <span class="o">-</span> <span class="n">output_variable</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">Block</span><span class="p">(</span>
+        <span class="n">algebraic_vars</span><span class="o">=</span><span class="n">outputs</span><span class="p">,</span>
+        <span class="n">algebraic_eqs</span><span class="o">=</span><span class="n">equations</span><span class="p">,</span>
+        <span class="n">in_vars</span><span class="o">=</span><span class="n">inputs</span><span class="p">,</span>
+        <span class="n">out_vars</span><span class="o">=</span><span class="n">outputs</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Interconnection in&quot;</span><span class="p">,</span>
+        <span class="n">is_decomposable</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="add_interconnection_block">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.model_interconnections.add_interconnection_block">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_interconnection_block</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="n">DynamicDevice</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                              <span class="n">variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">],</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Block</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create a measurement-like output block and its diagram node without Qt.</span>
+
+<span class="sd">    Outputs reuse the source UIDs through ordinary factory connections. They</span>
+<span class="sd">    introduce no equations or states and need no runtime resolution phase.</span>
+
+<span class="sd">    :param root: Receiving model container.</span>
+<span class="sd">    :param var_factory: Factory owning the receiver&#39;s working variables.</span>
+<span class="sd">    :param device: Source device, absent for an unconfigured library item.</span>
+<span class="sd">    :param variables: Selected variables from the source model.</span>
+<span class="sd">    :param x: Initial diagram x coordinate.</span>
+<span class="sd">    :param y: Initial diagram y coordinate.</span>
+<span class="sd">    :return: Child block registered in the model and its diagram.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># The source device is shown inside the block by the editor, so the name</span>
+    <span class="c1"># only identifies the block kind.</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Interconnection out&quot;</span><span class="p">,</span> <span class="n">is_decomposable</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">known_variables</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">var_factory</span><span class="o">.</span><span class="n">get_vars_dict</span><span class="p">())</span>
+    <span class="n">known_variables</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">var_factory</span><span class="o">.</span><span class="n">get_diff_var_dict</span><span class="p">())</span>
+    <span class="n">source</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">variables</span><span class="p">:</span>
+        <span class="c1"># Register an isolated source copy when working in the editor factory.</span>
+        <span class="c1"># Keeping its stable identity lets the existing connection graph survive</span>
+        <span class="c1"># editor acceptance and ordinary template materialization.</span>
+        <span class="n">incoming</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">duplicate_var_uid</span><span class="p">(</span><span class="n">var_factory</span><span class="p">,</span> <span class="n">known_variables</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">incoming</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Interconnection source cannot be empty&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">output</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">source</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">source</span><span class="o">.</span><span class="n">ref</span><span class="p">)</span>
+        <span class="n">var_factory</span><span class="o">.</span><span class="n">add_network_connection</span><span class="p">(</span><span class="n">var_to_subs</span><span class="o">=</span><span class="n">output</span><span class="p">,</span> <span class="n">incoming_var</span><span class="o">=</span><span class="n">incoming</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">out_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+    <span class="n">root</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+    <span class="n">root</span><span class="o">.</span><span class="n">diagram</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">block</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="n">BlockType</span><span class="o">.</span><span class="n">INTERCONNECTION</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                          <span class="n">device_uid</span><span class="o">=</span><span class="n">block</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="n">api_object_name</span><span class="o">=</span><span class="s2">&quot;&quot;</span> <span class="k">if</span> <span class="n">device</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">device</span><span class="o">.</span><span class="n">idtag</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">block</span></div>
+
+
+
+<div class="viewcode-block" id="InterconnectionUsage">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.model_interconnections.InterconnectionUsage">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">InterconnectionUsage</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;One published interconnection variable and one device receiving it.</span>
+
+<span class="sd">    A published variable that no other device receives is represented by one</span>
+<span class="sd">    usage whose device fields are empty, so the user still sees it listed.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;_published_name&quot;</span><span class="p">,</span> <span class="s2">&quot;_device_name&quot;</span><span class="p">,</span> <span class="s2">&quot;_device_idtag&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">published_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">device_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">device_idtag</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create one read-only usage record.</span>
+
+<span class="sd">        :param published_name: Name of the output published by the interconnection input.</span>
+<span class="sd">        :param device_name: Name of the receiving device, empty when nobody receives it.</span>
+<span class="sd">        :param device_idtag: Identifier tag of the receiving device, empty when nobody receives it.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_published_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">published_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_device_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">device_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_device_idtag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">device_idtag</span>
+
+<div class="viewcode-block" id="InterconnectionUsage.get_published_name">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.model_interconnections.InterconnectionUsage.get_published_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_published_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the published output.</span>
+
+<span class="sd">        :return: Published variable name.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_published_name</span></div>
+
+
+<div class="viewcode-block" id="InterconnectionUsage.get_device_name">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.model_interconnections.InterconnectionUsage.get_device_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_device_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the receiving device name.</span>
+
+<span class="sd">        :return: Device name, or an empty string when the variable is unused.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_device_name</span></div>
+
+
+<div class="viewcode-block" id="InterconnectionUsage.is_used">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.model_interconnections.InterconnectionUsage.is_used">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_used</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether some device receives this published variable.</span>
+
+<span class="sd">        :return: Whether the usage names a receiving device.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_device_idtag</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="get_interconnection_receivers">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.model_interconnections.get_interconnection_receivers">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_interconnection_receivers</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="n">source_idtag</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Block</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Collect the interconnection output blocks of one model that read one source device.</span>
+
+<span class="sd">    Interconnection outputs are ordinary children identified by their owner&#39;s</span>
+<span class="sd">    diagram node, which also stores the source device idtag.</span>
+
+<span class="sd">    :param root: Receiving RMS or EMT model hierarchy to inspect.</span>
+<span class="sd">    :param source_idtag: Identifier tag of the publishing device.</span>
+<span class="sd">    :return: Interconnection output blocks reading ``source_idtag``, in hierarchy order.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">receivers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Block</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">owner</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">node</span><span class="p">:</span> <span class="n">BlockDiagramNode</span>
+    <span class="n">child</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="k">for</span> <span class="n">owner</span> <span class="ow">in</span> <span class="n">root</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">owner</span><span class="o">.</span><span class="n">diagram</span><span class="o">.</span><span class="n">node_data</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="c1"># Nodes persist the BlockType member name; compare the enum, not the text.</span>
+            <span class="n">node_type</span><span class="p">:</span> <span class="n">BlockType</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">BlockType</span><span class="o">.</span><span class="n">__members__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">tpe</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">node_type</span> <span class="o">==</span> <span class="n">BlockType</span><span class="o">.</span><span class="n">INTERCONNECTION</span> <span class="ow">and</span> <span class="n">node</span><span class="o">.</span><span class="n">api_object_name</span> <span class="o">==</span> <span class="n">source_idtag</span><span class="p">:</span>
+                <span class="c1"># The node only stores the child uid, so the child is resolved</span>
+                <span class="c1"># among the owner&#39;s direct children.</span>
+                <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">owner</span><span class="o">.</span><span class="n">children</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">child</span><span class="o">.</span><span class="n">uid</span> <span class="o">==</span> <span class="n">node</span><span class="o">.</span><span class="n">device_uid</span><span class="p">:</span>
+                        <span class="n">receivers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">receivers</span></div>
+
+
+
+<div class="viewcode-block" id="get_interconnection_usages">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.model_interconnections.get_interconnection_usages">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_interconnection_usages</span><span class="p">(</span><span class="n">publisher</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span>
+                               <span class="n">publisher_device</span><span class="p">:</span> <span class="n">DynamicDevice</span><span class="p">,</span>
+                               <span class="n">devices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DynamicDevice</span><span class="p">],</span>
+                               <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+                               <span class="n">mode</span><span class="p">:</span> <span class="n">DynamicSimulationMode</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">InterconnectionUsage</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;List which devices receive each output published by one interconnection input.</span>
+
+<span class="sd">    :func:`add_interconnection_block` records a network connection from each</span>
+<span class="sd">    published variable to its received copy. That record is the identity used</span>
+<span class="sd">    here, keyed by ``non_mutable_uid``. The ``uid`` cannot be used: wiring the</span>
+<span class="sd">    received copy to a network port of the receiving device (for example its</span>
+<span class="sd">    ``P`` output) gives the copy the identity of that port.</span>
+
+<span class="sd">    :param publisher: Interconnection input block whose outputs are inspected.</span>
+<span class="sd">    :param publisher_device: Device owning ``publisher``; it is not scanned as a receiver.</span>
+<span class="sd">    :param devices: Candidate receiving devices, typically every dynamic device of the circuit.</span>
+<span class="sd">    :param var_factory: Persistent circuit factory holding the receivers&#39; connection records.</span>
+<span class="sd">    :param mode: Dynamic domain of the publisher; receivers are read from the same domain.</span>
+<span class="sd">    :return: One usage per (published variable, receiving device), plus one empty usage per unused variable.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Received copies of this publisher, grouped by the published stable identity.</span>
+    <span class="n">received_by_source</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">InterconnectionUsage</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">published_names</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">published_variable</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="k">for</span> <span class="n">published_variable</span> <span class="ow">in</span> <span class="n">publisher</span><span class="o">.</span><span class="n">out_vars</span><span class="p">:</span>
+        <span class="n">received_by_source</span><span class="p">[</span><span class="n">published_variable</span><span class="o">.</span><span class="n">non_mutable_uid</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">published_names</span><span class="p">[</span><span class="n">published_variable</span><span class="o">.</span><span class="n">non_mutable_uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">published_variable</span><span class="o">.</span><span class="n">name</span>
+
+    <span class="n">device</span><span class="p">:</span> <span class="n">DynamicDevice</span>
+    <span class="n">receiver</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">received_variable</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="n">edge</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">device</span> <span class="ow">in</span> <span class="n">devices</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">device</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">publisher_device</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">receiver</span> <span class="ow">in</span> <span class="n">get_interconnection_receivers</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="n">get_device_model</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">),</span>
+                                                          <span class="n">source_idtag</span><span class="o">=</span><span class="n">publisher_device</span><span class="o">.</span><span class="n">idtag</span><span class="p">):</span>
+                <span class="k">for</span> <span class="n">received_variable</span> <span class="ow">in</span> <span class="n">receiver</span><span class="o">.</span><span class="n">out_vars</span><span class="p">:</span>
+                    <span class="c1"># A received copy may also be wired to other variables, so</span>
+                    <span class="c1"># every registered source is checked against the publisher.</span>
+                    <span class="n">substituted_vars</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+                    <span class="n">substituted_vars</span><span class="p">[</span><span class="n">received_variable</span><span class="o">.</span><span class="n">non_mutable_uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">received_variable</span>
+                    <span class="n">incoming_edges</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">get_incoming_connections</span><span class="p">(</span>
+                        <span class="n">substituted_vars</span><span class="o">=</span><span class="n">substituted_vars</span>
+                    <span class="p">)</span>
+                    <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">incoming_edges</span><span class="p">:</span>
+                        <span class="n">matches</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">InterconnectionUsage</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">received_by_source</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="kc">None</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">matches</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="n">matches</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">InterconnectionUsage</span><span class="p">(</span><span class="n">published_name</span><span class="o">=</span><span class="n">published_names</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span>
+                                                                <span class="n">device_name</span><span class="o">=</span><span class="n">device</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                                                <span class="n">device_idtag</span><span class="o">=</span><span class="n">device</span><span class="o">.</span><span class="n">idtag</span><span class="p">))</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># Emit in the publisher&#39;s port order, keeping unused outputs visible.</span>
+    <span class="n">usages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">InterconnectionUsage</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">published_variable</span> <span class="ow">in</span> <span class="n">publisher</span><span class="o">.</span><span class="n">out_vars</span><span class="p">:</span>
+        <span class="n">found</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">InterconnectionUsage</span><span class="p">]</span> <span class="o">=</span> <span class="n">received_by_source</span><span class="p">[</span><span class="n">published_variable</span><span class="o">.</span><span class="n">non_mutable_uid</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">found</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">usages</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">InterconnectionUsage</span><span class="p">(</span><span class="n">published_name</span><span class="o">=</span><span class="n">published_variable</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                               <span class="n">device_name</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">device_idtag</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">usages</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">found</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">usages</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

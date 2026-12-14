@@ -1,0 +1,40 @@
+{
+  "native_job_id": "e03b745d26a54023859c7f96521328e0",
+  "control_mode": "P",
+  "automatic_control_validated": false,
+  "manual_sweep": [
+    {
+      "position": -2,
+      "code": 0,
+      "measured": "40.608705178871816"
+    },
+    {
+      "position": -1,
+      "code": 0,
+      "measured": "32.840991131749135"
+    },
+    {
+      "position": 0,
+      "code": 0,
+      "measured": "25.067432459068492"
+    },
+    {
+      "position": 1,
+      "code": 0,
+      "measured": "17.294650880596265"
+    },
+    {
+      "position": 2,
+      "code": 0,
+      "measured": "9.529269274846865"
+    }
+  ],
+  "phase_type": {
+    "dutap": 1.0,
+    "phitr": 90.0,
+    "dphitap": 0.0,
+    "ntpmn": -3,
+    "ntpmx": 3
+  },
+  "initial_lf_code": 0
+}

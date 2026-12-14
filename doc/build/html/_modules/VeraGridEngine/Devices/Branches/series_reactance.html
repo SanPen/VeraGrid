@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Devices.Branches.series_reactance &mdash; VeraGrid 6.4.4 documentation</title>
+  <title>VeraGridEngine.Devices.Branches.series_reactance &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=f2c0b4ab"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -44,9 +44,11 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -54,11 +56,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -68,15 +75,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/rms_simulations.html">📝 RMS simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/small_signal_stability.html">Small-Signal Stability Analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/emt_simulations.html">🔬 EMT simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -109,13 +113,26 @@
 <span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
 <span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Tuple</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Substation.bus</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bus</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">BuildStatus</span><span class="p">,</span> <span class="n">DeviceType</span><span class="p">,</span> <span class="n">PrpCat</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">BuildStatus</span><span class="p">,</span> <span class="n">DeviceType</span><span class="p">,</span> <span class="n">PrpCat</span><span class="p">,</span> <span class="n">SeriesLayout</span><span class="p">,</span> <span class="n">SeriesLayoutInput</span><span class="p">,</span>
+                                         <span class="n">EmtImpedanceEquivalent</span><span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Parents.branch_parent</span><span class="w"> </span><span class="kn">import</span> <span class="n">BranchParent</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Parents.editable_device</span><span class="w"> </span><span class="kn">import</span> <span class="n">GCProp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+
+<span class="c1"># Sequence impedances at or below this magnitude are not explicit data, so a</span>
+<span class="c1"># layout gives them its positive-sequence value (the PF3 compiler uses the same</span>
+<span class="c1"># threshold to let Z0/Z2 inherit Z1).</span>
+<span class="n">EXPLICIT_SEQUENCE_IMPEDANCE</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-10</span>
+
+<span class="c1"># Names of the stored impedances that a layout governs, saved and copied as</span>
+<span class="c1"># stored data rather than through their layout-aware getters.</span>
+<span class="n">STORED_IMPEDANCE_NAMES</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;R&#39;</span><span class="p">,</span> <span class="s1">&#39;X&#39;</span><span class="p">,</span> <span class="s1">&#39;R0&#39;</span><span class="p">,</span> <span class="s1">&#39;X0&#39;</span><span class="p">,</span> <span class="s1">&#39;R2&#39;</span><span class="p">,</span> <span class="s1">&#39;X2&#39;</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="SeriesReactance">
@@ -132,6 +149,21 @@
         <span class="s1">&#39;_X0&#39;</span><span class="p">,</span>
         <span class="s1">&#39;_R2&#39;</span><span class="p">,</span>
         <span class="s1">&#39;_X2&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_layout&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_layout_input&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_layout_R_ohm&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_layout_L_mH&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_layout_C_uF&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_rated_Sn&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_rated_uk&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_rated_Pcu&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_rated_Q&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_rated_Ur&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_layout_R&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_layout_X&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_layout_XC&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_emt_equivalent&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_emt_equivalent_model&#39;</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="n">LOCAL_PROPERTY_DECLARATIONS</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">GCProp</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
@@ -185,6 +217,56 @@
                                  <span class="s1">&#39;for transformers0</span><span class="si">% f</span><span class="s1">or lines.&#39;</span><span class="p">,</span>
             <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">],</span>
         <span class="p">),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;layout&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="n">SeriesLayout</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Series element layout, like PowerFactory ElmSind (R-L) and ElmScap (C). None uses &#39;</span>
+                          <span class="s1">&#39;R/X; any other layout materializes R/X at the grid fBase and Sbase on the from-bus &#39;</span>
+                          <span class="s1">&#39;Vnom base.&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;layout_input&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="n">SeriesLayoutInput</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Layout sizing: Physical (R, L, C) or Rated (reactor Sn, uk, Pcu; capacitor Q at Ur).&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;layout_R_ohm&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;Ohm&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Physical: series resistance of the reactor. A negative value is taken as zero.&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;layout_L_mH&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;mH&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Physical: series inductance. A non-positive value means no inductor.&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;layout_C_uF&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;uF&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Physical: series capacitance. A non-positive value means no capacitor.&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;rated_Sn&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;MVA&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Rated: reactor rated power (ElmSind Sn). A non-positive value means no reactor.&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;rated_uk&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;%&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Rated: reactor short-circuit voltage (ElmSind uk). A non-positive value means no &#39;</span>
+                          <span class="s1">&#39;reactor.&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;rated_Pcu&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;kW&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Rated: reactor copper losses at rated current (ElmSind Pcu).&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;rated_Q&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;MVAr&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Rated: capacitor reactive power at Ur (ElmScap Qcap). A non-positive value means no &#39;</span>
+                          <span class="s1">&#39;capacitor.&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;rated_Ur&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;kV&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Rated: rated voltage of the reactor and capacitor ratings.&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;layout_R&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;p.u.&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">editable</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Total resistance materialized from the layout on Sbase and the from-bus Vnom.&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;layout_X&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;p.u.&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">editable</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Total reactance at fBase materialized from the layout on Sbase and the from-bus &#39;</span>
+                          <span class="s1">&#39;Vnom.&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;layout_XC&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;p.u.&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">editable</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Capacitor reactance at fBase materialized with layout_X; the inductor reactance is &#39;</span>
+                          <span class="s1">&#39;layout_X + layout_XC. EMT splits L and C with it.&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;emt_equivalent&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="n">EmtImpedanceEquivalent</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;EMT model source. Template uses the assigned EMT template. Constant Z derives the &#39;</span>
+                          <span class="s1">&#39;per-phase series network from the layout, or R-L (X&gt;0) / R-C (X&lt;0) from R/X without &#39;</span>
+                          <span class="s1">&#39;layout, at every EMT run.&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
     <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
@@ -292,6 +374,375 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">R2</span> <span class="o">=</span> <span class="n">r2</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">X2</span> <span class="o">=</span> <span class="n">x2</span>
 
+        <span class="c1"># Series element layout: None keeps the directly entered R/X above.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layout</span><span class="p">:</span> <span class="n">SeriesLayout</span> <span class="o">=</span> <span class="n">SeriesLayout</span><span class="o">.</span><span class="n">NoLayout</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layout_input</span><span class="p">:</span> <span class="n">SeriesLayoutInput</span> <span class="o">=</span> <span class="n">SeriesLayoutInput</span><span class="o">.</span><span class="n">Physical</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layout_R_ohm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layout_L_mH</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layout_C_uF</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rated_Sn</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rated_uk</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rated_Pcu</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rated_Q</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rated_Ur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+        <span class="c1"># Totals materialized by apply_layout. None means not materialized (never</span>
+        <span class="c1"># applied, invalidated by a layout input edit, or an invalid layout): the</span>
+        <span class="c1"># R/X getters then fall back to the stored values, never to a zero branch.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layout_R</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layout_X</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layout_XC</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># EMT model source and the constant-impedance model derived by an EMT problem.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_emt_equivalent</span><span class="p">:</span> <span class="n">EmtImpedanceEquivalent</span> <span class="o">=</span> <span class="n">EmtImpedanceEquivalent</span><span class="o">.</span><span class="n">Template</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_emt_equivalent_model</span><span class="p">:</span> <span class="n">Block</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="SeriesReactance.invalidate_layout">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.series_reactance.SeriesReactance.invalidate_layout">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">invalidate_layout</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Discard the materialized layout totals after a layout input changed.</span>
+
+<span class="sd">        Until ``apply_layout`` runs again the R/X getters return the stored</span>
+<span class="sd">        values, so a pending edit never leaves a zero-impedance branch.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layout_R</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layout_X</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layout_XC</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="SeriesReactance.is_layout_applied">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.series_reactance.SeriesReactance.is_layout_applied">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_layout_applied</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return whether a layout is set and its totals are materialized.</span>
+
+<span class="sd">        :return: True when every R/X consumer reads the materialized layout totals.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_layout</span> <span class="o">!=</span> <span class="n">SeriesLayout</span><span class="o">.</span><span class="n">NoLayout</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_R</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_X</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_XC</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SeriesReactance.is_sequence_balanced">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.series_reactance.SeriesReactance.is_sequence_balanced">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_sequence_balanced</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return whether the effective Z0 and Z2 equal Z1, as the PF3 compiler stamps them.</span>
+
+<span class="sd">        The PF3 compiler lets a sequence impedance at or below</span>
+<span class="sd">        ``EXPLICIT_SEQUENCE_IMPEDANCE`` inherit Z1 and stamps the phase</span>
+<span class="sd">        admittance from Z0, Z1 and Z2 through Fortescue. Only when both</span>
+<span class="sd">        effective Z0 and Z2 equal Z1 is that matrix diagonal, so a per-phase</span>
+<span class="sd">        series network reproduces it.</span>
+
+<span class="sd">        :return: True when the effective Z0 and Z2 equal Z1.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">positive</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">R</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">X</span><span class="p">)</span>
+        <span class="n">zero</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">R0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">X0</span><span class="p">)</span>
+        <span class="n">negative</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">R2</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">X2</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">zero</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">EXPLICIT_SEQUENCE_IMPEDANCE</span><span class="p">:</span>
+            <span class="n">zero</span> <span class="o">=</span> <span class="n">positive</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">negative</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">EXPLICIT_SEQUENCE_IMPEDANCE</span><span class="p">:</span>
+            <span class="n">negative</span> <span class="o">=</span> <span class="n">positive</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">return</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">zero</span> <span class="o">-</span> <span class="n">positive</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">EXPLICIT_SEQUENCE_IMPEDANCE</span>
+                <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">negative</span> <span class="o">-</span> <span class="n">positive</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">EXPLICIT_SEQUENCE_IMPEDANCE</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SeriesReactance.get_layout_elements">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.series_reactance.SeriesReactance.get_layout_elements">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_layout_elements</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fbase</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the series elements of the layout in ohm at one frequency.</span>
+
+<span class="sd">        Physical data gives ``R``, ``X_L = w L`` and ``X_C = 1/(w C)``. Rated</span>
+<span class="sd">        data follows PowerFactory ElmSind for the reactor,</span>
+<span class="sd">        ``Zk = uk/100 Ur^2/Sn``, ``R = Pcu/1000 Ur^2/Sn^2`` and</span>
+<span class="sd">        ``X_L = sqrt(Zk^2 - R^2)``, and ElmScap for the capacitor,</span>
+<span class="sd">        ``X_C = Ur^2/Q``. A non-positive L, C, Sn, uk or Q means that element</span>
+<span class="sd">        is absent (bypassed); a negative R is taken as zero. Elements that the</span>
+<span class="sd">        layout does not contain are returned as zero. A rated reactor whose</span>
+<span class="sd">        copper losses give ``R &gt; Zk`` keeps only ``R``, with a warning.</span>
+
+<span class="sd">        :param fbase: Frequency in Hz at which the reactances are evaluated.</span>
+<span class="sd">        :param logger: Logger receiving the rated-reactor clamp warning.</span>
+<span class="sd">        :return: ``(R, X_L, X_C)`` in ohm.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">resistance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">inductive</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">capacitive</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">has_reactor</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span> <span class="ow">in</span> <span class="p">(</span><span class="n">SeriesLayout</span><span class="o">.</span><span class="n">RL</span><span class="p">,</span> <span class="n">SeriesLayout</span><span class="o">.</span><span class="n">RLC</span><span class="p">)</span>
+        <span class="n">has_capacitor</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span> <span class="ow">in</span> <span class="p">(</span><span class="n">SeriesLayout</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">SeriesLayout</span><span class="o">.</span><span class="n">RLC</span><span class="p">)</span>
+        <span class="n">omega</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">fbase</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout_input</span> <span class="o">==</span> <span class="n">SeriesLayoutInput</span><span class="o">.</span><span class="n">Physical</span><span class="p">:</span>
+            <span class="c1"># Direct elements: the layout selects which exist.</span>
+            <span class="k">if</span> <span class="n">has_reactor</span><span class="p">:</span>
+                <span class="n">resistance</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layout_R_ohm</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout_L_mH</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="n">inductive</span> <span class="o">=</span> <span class="n">omega</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout_L_mH</span> <span class="o">*</span> <span class="mf">1.0e-3</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="n">has_capacitor</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout_C_uF</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">omega</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">capacitive</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">omega</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout_C_uF</span> <span class="o">*</span> <span class="mf">1.0e-6</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Rated data at the rated voltage Ur, which fixes the ohmic values.</span>
+            <span class="n">voltage_squared</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rated_Ur</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">rated_Ur</span>
+            <span class="k">if</span> <span class="n">has_reactor</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">rated_Sn</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">rated_uk</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">short_circuit</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rated_uk</span> <span class="o">/</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="n">voltage_squared</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">rated_Sn</span>
+                <span class="n">resistance</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rated_Pcu</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1000.0</span> <span class="o">*</span> <span class="n">voltage_squared</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rated_Sn</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">rated_Sn</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">resistance</span> <span class="o">&gt;</span> <span class="n">short_circuit</span><span class="p">:</span>
+                    <span class="c1"># Losses above the short-circuit impedance: no reactance is left.</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;Series reactor Pcu gives R above Zk; the reactor reactance is clamped to zero&quot;</span><span class="p">,</span>
+                                       <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">resistance</span><span class="p">,</span> <span class="n">short_circuit</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="n">inductive</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">short_circuit</span> <span class="o">*</span> <span class="n">short_circuit</span> <span class="o">-</span> <span class="n">resistance</span> <span class="o">*</span> <span class="n">resistance</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="n">has_capacitor</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">rated_Q</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">capacitive</span> <span class="o">=</span> <span class="n">voltage_squared</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">rated_Q</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">resistance</span><span class="p">,</span> <span class="n">inductive</span><span class="p">,</span> <span class="n">capacitive</span></div>
+
+
+<div class="viewcode-block" id="SeriesReactance.apply_layout">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.series_reactance.SeriesReactance.apply_layout">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">apply_layout</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">Sbase</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">fbase</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Materialize the layout into the total R/X, like ``Line.apply_template``.</span>
+
+<span class="sd">        The layout ohms are evaluated at the grid base frequency and put in pu</span>
+<span class="sd">        on ``Zbase = Vnom_from^2 / Sbase``. The stored R/X are not touched, so</span>
+<span class="sd">        they come back when the layout returns to None. Without a layout this</span>
+<span class="sd">        does nothing. Missing bases or a layout without any element leave the</span>
+<span class="sd">        layout not materialized, with a warning, so R/X keep the stored values.</span>
+
+<span class="sd">        :param Sbase: System base power in MVA.</span>
+<span class="sd">        :param fbase: System base frequency in Hz.</span>
+<span class="sd">        :param logger: Logger receiving the invalid-input warnings.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span> <span class="o">==</span> <span class="n">SeriesLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">bus_from</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">Sbase</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="c1"># Without a voltage base the ohms cannot be put in pu.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">invalidate_layout</span><span class="p">()</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;Series reactance layout needs a from-bus Vnom and Sbase; R/X keep the stored values&quot;</span><span class="p">,</span>
+                               <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">Sbase</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">resistance</span><span class="p">:</span> <span class="nb">float</span>
+            <span class="n">inductive</span><span class="p">:</span> <span class="nb">float</span>
+            <span class="n">capacitive</span><span class="p">:</span> <span class="nb">float</span>
+            <span class="n">resistance</span><span class="p">,</span> <span class="n">inductive</span><span class="p">,</span> <span class="n">capacitive</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_layout_elements</span><span class="p">(</span><span class="n">fbase</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">resistance</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">inductive</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">capacitive</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="c1"># Every element bypassed: a zero-impedance branch would be singular.</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">invalidate_layout</span><span class="p">()</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;Series reactance layout has no series element; R/X keep the stored values&quot;</span><span class="p">,</span>
+                                   <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">impedance_base</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">/</span> <span class="n">Sbase</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_layout_R</span> <span class="o">=</span> <span class="n">resistance</span> <span class="o">/</span> <span class="n">impedance_base</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_layout_X</span> <span class="o">=</span> <span class="p">(</span><span class="n">inductive</span> <span class="o">-</span> <span class="n">capacitive</span><span class="p">)</span> <span class="o">/</span> <span class="n">impedance_base</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_layout_XC</span> <span class="o">=</span> <span class="n">capacitive</span> <span class="o">/</span> <span class="n">impedance_base</span></div>
+
+
+<div class="viewcode-block" id="SeriesReactance.is_property_editable">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.series_reactance.SeriesReactance.is_property_editable">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_property_editable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="p">:</span> <span class="n">GCProp</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return whether one property is an active input of this series reactance.</span>
+
+<span class="sd">        R/X are derived while a layout is set. The physical or rated data is</span>
+<span class="sd">        editable only for the elements of the selected layout and input, and</span>
+<span class="sd">        the materialized R/X never.</span>
+
+<span class="sd">        :param prop: Registered property.</span>
+<span class="sd">        :return: Editability in the GUI.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">has_layout</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span> <span class="o">!=</span> <span class="n">SeriesLayout</span><span class="o">.</span><span class="n">NoLayout</span>
+        <span class="n">has_reactor</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span> <span class="ow">in</span> <span class="p">(</span><span class="n">SeriesLayout</span><span class="o">.</span><span class="n">RL</span><span class="p">,</span> <span class="n">SeriesLayout</span><span class="o">.</span><span class="n">RLC</span><span class="p">)</span>
+        <span class="n">has_capacitor</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span> <span class="ow">in</span> <span class="p">(</span><span class="n">SeriesLayout</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">SeriesLayout</span><span class="o">.</span><span class="n">RLC</span><span class="p">)</span>
+        <span class="n">is_physical</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout_input</span> <span class="o">==</span> <span class="n">SeriesLayoutInput</span><span class="o">.</span><span class="n">Physical</span>
+        <span class="k">if</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;R&#39;</span><span class="p">,</span> <span class="s1">&#39;X&#39;</span><span class="p">):</span>
+            <span class="k">return</span> <span class="ow">not</span> <span class="n">has_layout</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;layout_R_ohm&#39;</span><span class="p">,</span> <span class="s1">&#39;layout_L_mH&#39;</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">has_reactor</span> <span class="ow">and</span> <span class="n">is_physical</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;layout_C_uF&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">has_capacitor</span> <span class="ow">and</span> <span class="n">is_physical</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;rated_Sn&#39;</span><span class="p">,</span> <span class="s1">&#39;rated_uk&#39;</span><span class="p">,</span> <span class="s1">&#39;rated_Pcu&#39;</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">has_reactor</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">is_physical</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;rated_Q&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">has_capacitor</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">is_physical</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;rated_Ur&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">has_layout</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">is_physical</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;layout_R&#39;</span><span class="p">,</span> <span class="s1">&#39;layout_X&#39;</span><span class="p">,</span> <span class="s1">&#39;layout_XC&#39;</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">BranchParent</span><span class="o">.</span><span class="n">is_property_editable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SeriesReactance.set_value">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.series_reactance.SeriesReactance.set_value">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="p">:</span> <span class="n">GCProp</span><span class="p">,</span> <span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Apply an interactive edit, rejecting a property that is not an active input.</span>
+
+<span class="sd">        Snapshot setters used by file loading bypass this check, so the stored</span>
+<span class="sd">        values are restored independently of the property order.</span>
+
+<span class="sd">        :param prop: Registered property.</span>
+<span class="sd">        :param t_idx: Time index, or ``None`` for the snapshot.</span>
+<span class="sd">        :param scn_idx: Scenario index.</span>
+<span class="sd">        :param value: New value.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        :raises ValueError: If the property is derived from the layout or not used by it.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">is_materialized</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;layout_R&#39;</span><span class="p">,</span> <span class="s1">&#39;layout_X&#39;</span><span class="p">,</span> <span class="s1">&#39;layout_XC&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">prop</span><span class="o">.</span><span class="n">editable</span> <span class="ow">or</span> <span class="n">is_materialized</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_property_editable</span><span class="p">(</span><span class="n">prop</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">prop</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1"> is not an active input&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">BranchParent</span><span class="o">.</span><span class="n">set_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="p">,</span> <span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SeriesReactance.get_snapshot_value">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.series_reactance.SeriesReactance.get_snapshot_value">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_snapshot_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="p">:</span> <span class="n">GCProp</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the stored value of one registered property for persistence.</span>
+
+<span class="sd">        The stored R/X and sequence impedances are saved, not the values that a</span>
+<span class="sd">        layout governs: the layout fields and the materialized ``layout_R`` /</span>
+<span class="sd">        ``layout_X`` carry the layout. The persisted EMT model is the template</span>
+<span class="sd">        or user model, never the derived constant-impedance block.</span>
+
+<span class="sd">        :param prop: Registered property.</span>
+<span class="sd">        :return: Stored value.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;R&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_R</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;X&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_X</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;R0&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_R0</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;X0&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_X0</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;R2&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_R2</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;X2&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_X2</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;emt_model&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_model</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">BranchParent</span><span class="o">.</span><span class="n">get_snapshot_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SeriesReactance.copy">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.series_reactance.SeriesReactance.copy">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">forced_new_idtag</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SeriesReactance</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Copy this series reactance, keeping the stored R/X rather than the layout ones.</span>
+
+<span class="sd">        The generic copy reads every property through its getter, which returns</span>
+<span class="sd">        the layout values and the derived EMT model; the stored values are</span>
+<span class="sd">        restored on the copy through the persistence snapshot.</span>
+
+<span class="sd">        :param forced_new_idtag: Give the copy a new idtag.</span>
+<span class="sd">        :return: Copied series reactance.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">new_obj</span><span class="p">:</span> <span class="n">SeriesReactance</span> <span class="o">=</span> <span class="n">BranchParent</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">forced_new_idtag</span><span class="o">=</span><span class="n">forced_new_idtag</span><span class="p">)</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">STORED_IMPEDANCE_NAMES</span><span class="p">:</span>
+            <span class="n">new_obj</span><span class="o">.</span><span class="n">set_snapshot_value</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_snapshot_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">registered_properties</span><span class="p">[</span><span class="n">name</span><span class="p">]))</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_equivalent_model</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># The generic copy took the derived block: copy the template or user model instead.</span>
+            <span class="n">new_obj</span><span class="o">.</span><span class="n">emt_model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_model</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">new_obj</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">emt_equivalent</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EmtImpedanceEquivalent</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the EMT model source of this series reactance.</span>
+
+<span class="sd">        :return: Selected EMT equivalent.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_equivalent</span>
+
+    <span class="nd">@emt_equivalent</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">emt_equivalent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="n">EmtImpedanceEquivalent</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Select the EMT model source of this series reactance.</span>
+
+<span class="sd">        Returning to ``Template`` discards the derived model, so the template</span>
+<span class="sd">        or user model becomes the EMT model again.</span>
+
+<span class="sd">        :param val: EMT equivalent selection.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">EmtImpedanceEquivalent</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_emt_equivalent</span> <span class="o">=</span> <span class="n">val</span>
+            <span class="k">if</span> <span class="n">val</span> <span class="o">==</span> <span class="n">EmtImpedanceEquivalent</span><span class="o">.</span><span class="n">Template</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_emt_equivalent_model</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;EMT equivalent cannot accept </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">emt_model</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Block</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the EMT model used by simulations.</span>
+
+<span class="sd">        While a constant-impedance equivalent is selected and an EMT problem</span>
+<span class="sd">        has derived it, that derived model is returned; otherwise the template</span>
+<span class="sd">        or user model.</span>
+
+<span class="sd">        :return: EMT symbolic block.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_equivalent</span> <span class="o">!=</span> <span class="n">EmtImpedanceEquivalent</span><span class="o">.</span><span class="n">Template</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_equivalent_model</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_equivalent_model</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_model</span>
+
+    <span class="nd">@emt_model</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">emt_model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="n">Block</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Store the template or user EMT model, invalidating any derived equivalent.</span>
+
+<span class="sd">        :param val: EMT symbolic block.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">Block</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_emt_model</span> <span class="o">=</span> <span class="n">val</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_emt_equivalent_model</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;EMT model cannot accept </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<div class="viewcode-block" id="SeriesReactance.set_emt_equivalent_model">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.series_reactance.SeriesReactance.set_emt_equivalent_model">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_emt_equivalent_model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="n">Block</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Store the constant-impedance EMT model derived by an EMT problem.</span>
+
+<span class="sd">        :param model: Derived EMT block, or ``None`` when the problem keeps the</span>
+<span class="sd">            template or user model.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_emt_equivalent_model</span> <span class="o">=</span> <span class="n">model</span></div>
+
+
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">R_corrected</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
@@ -312,8 +763,17 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">b</span> <span class="o">=</span> <span class="n">Sbase_new</span> <span class="o">/</span> <span class="n">Sbase_old</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">R</span> <span class="o">*=</span> <span class="n">b</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">X</span> <span class="o">*=</span> <span class="n">b</span></div>
+        <span class="c1"># Scale the stored and the materialized values alike: pu impedances are</span>
+        <span class="c1"># proportional to Sbase, so this equals reapplying the layout. Totals</span>
+        <span class="c1"># not materialized stay pending for the next apply.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_R</span> <span class="o">*=</span> <span class="n">b</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_X</span> <span class="o">*=</span> <span class="n">b</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_layout_applied</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_layout_R</span> <span class="o">*=</span> <span class="n">b</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_layout_X</span> <span class="o">*=</span> <span class="n">b</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_layout_XC</span> <span class="o">*=</span> <span class="n">b</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
 
 
 <div class="viewcode-block" id="SeriesReactance.get_weight">
@@ -372,11 +832,14 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">R</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Get ``R``.</span>
+<span class="sd">        Get ``R``: the materialized layout resistance while a layout is applied, else the stored one.</span>
 
 <span class="sd">        :return: float</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_R</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_layout_applied</span><span class="p">():</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_R</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_R</span>
 
     <span class="nd">@R</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">R</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -391,11 +854,14 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">X</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Get ``X``.</span>
+<span class="sd">        Get ``X``: the materialized layout reactance while a layout is applied, else the stored one.</span>
 
 <span class="sd">        :return: float</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_X</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_layout_applied</span><span class="p">():</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_X</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_X</span>
 
     <span class="nd">@X</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">X</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -408,13 +874,290 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_X</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
 
     <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layout_R</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the total resistance materialized from the layout.</span>
+
+<span class="sd">        :return: Resistance in pu, or None when not materialized.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_R</span>
+
+    <span class="nd">@layout_R</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layout_R</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Restore the materialized layout resistance (file loading and copies).</span>
+
+<span class="sd">        :param val: Resistance in pu, or None when not materialized.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">val</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_layout_R</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_layout_R</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layout_X</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the total reactance materialized from the layout.</span>
+
+<span class="sd">        :return: Reactance in pu, or None when not materialized.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_X</span>
+
+    <span class="nd">@layout_X</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layout_X</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Restore the materialized layout reactance (file loading and copies).</span>
+
+<span class="sd">        :param val: Reactance in pu, or None when not materialized.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">val</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_layout_X</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_layout_X</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layout_XC</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the capacitor reactance materialized with ``layout_X``.</span>
+
+<span class="sd">        :return: Capacitor reactance in pu at fBase, or None when not materialized.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_XC</span>
+
+    <span class="nd">@layout_XC</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layout_XC</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Restore the materialized capacitor reactance (file loading and copies).</span>
+
+<span class="sd">        :param val: Capacitor reactance in pu, or None when not materialized.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">val</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_layout_XC</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_layout_XC</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+
+    <span class="c1"># Layout inputs: every assignment invalidates the materialized totals.</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layout</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SeriesLayout</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the series element layout.</span>
+
+<span class="sd">        :return: Series layout.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout</span>
+
+    <span class="nd">@layout</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layout</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="n">SeriesLayout</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the series element layout and invalidate the materialized totals.</span>
+
+<span class="sd">        :param val: Series layout.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">SeriesLayout</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_layout</span> <span class="o">=</span> <span class="n">val</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">invalidate_layout</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Series layout cannot accept </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layout_input</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SeriesLayoutInput</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the layout sizing mode.</span>
+
+<span class="sd">        :return: Layout input mode.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_input</span>
+
+    <span class="nd">@layout_input</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layout_input</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="n">SeriesLayoutInput</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the layout sizing mode and invalidate the materialized totals.</span>
+
+<span class="sd">        :param val: Layout input mode.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">SeriesLayoutInput</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_layout_input</span> <span class="o">=</span> <span class="n">val</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">invalidate_layout</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Series layout input cannot accept </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layout_R_ohm</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the physical reactor resistance.</span>
+
+<span class="sd">        :return: Resistance in ohm.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_R_ohm</span>
+
+    <span class="nd">@layout_R_ohm</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layout_R_ohm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the physical reactor resistance and invalidate the materialized totals.</span>
+
+<span class="sd">        :param val: Resistance in ohm.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layout_R_ohm</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">invalidate_layout</span><span class="p">()</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layout_L_mH</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the physical series inductance.</span>
+
+<span class="sd">        :return: Inductance in mH.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_L_mH</span>
+
+    <span class="nd">@layout_L_mH</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layout_L_mH</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the physical series inductance and invalidate the materialized totals.</span>
+
+<span class="sd">        :param val: Inductance in mH.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layout_L_mH</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">invalidate_layout</span><span class="p">()</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layout_C_uF</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the physical series capacitance.</span>
+
+<span class="sd">        :return: Capacitance in uF.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_C_uF</span>
+
+    <span class="nd">@layout_C_uF</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layout_C_uF</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the physical series capacitance and invalidate the materialized totals.</span>
+
+<span class="sd">        :param val: Capacitance in uF.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layout_C_uF</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">invalidate_layout</span><span class="p">()</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rated_Sn</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the reactor rated power.</span>
+
+<span class="sd">        :return: Rated power in MVA.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rated_Sn</span>
+
+    <span class="nd">@rated_Sn</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rated_Sn</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the reactor rated power and invalidate the materialized totals.</span>
+
+<span class="sd">        :param val: Rated power in MVA.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rated_Sn</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">invalidate_layout</span><span class="p">()</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rated_uk</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the reactor short-circuit voltage.</span>
+
+<span class="sd">        :return: Short-circuit voltage in %.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rated_uk</span>
+
+    <span class="nd">@rated_uk</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rated_uk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the reactor short-circuit voltage and invalidate the materialized totals.</span>
+
+<span class="sd">        :param val: Short-circuit voltage in %.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rated_uk</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">invalidate_layout</span><span class="p">()</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rated_Pcu</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the reactor copper losses.</span>
+
+<span class="sd">        :return: Copper losses in kW.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rated_Pcu</span>
+
+    <span class="nd">@rated_Pcu</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rated_Pcu</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the reactor copper losses and invalidate the materialized totals.</span>
+
+<span class="sd">        :param val: Copper losses in kW.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rated_Pcu</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">invalidate_layout</span><span class="p">()</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rated_Q</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the capacitor reactive power at the rated voltage.</span>
+
+<span class="sd">        :return: Reactive power in Mvar.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rated_Q</span>
+
+    <span class="nd">@rated_Q</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rated_Q</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the capacitor reactive power and invalidate the materialized totals.</span>
+
+<span class="sd">        :param val: Reactive power in Mvar.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rated_Q</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">invalidate_layout</span><span class="p">()</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rated_Ur</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the rated voltage of the reactor and capacitor ratings.</span>
+
+<span class="sd">        :return: Rated voltage in kV.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rated_Ur</span>
+
+    <span class="nd">@rated_Ur</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rated_Ur</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the rated voltage and invalidate the materialized totals.</span>
+
+<span class="sd">        :param val: Rated voltage in kV.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rated_Ur</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">invalidate_layout</span><span class="p">()</span>
+
+    <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">R0</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Get ``R0``.</span>
+<span class="sd">        Get ``R0``: with an applied layout, the layout ``R`` unless Z0 was entered explicitly.</span>
 
 <span class="sd">        :return: float</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_R0</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_layout_applied</span><span class="p">()</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">complex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_R0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_X0</span><span class="p">))</span> <span class="o">&gt;</span> <span class="n">EXPLICIT_SEQUENCE_IMPEDANCE</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_R0</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_R</span>
 
     <span class="nd">@R0</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">R0</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -429,11 +1172,14 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">X0</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Get ``X0``.</span>
+<span class="sd">        Get ``X0``: with an applied layout, the layout ``X`` unless Z0 was entered explicitly.</span>
 
 <span class="sd">        :return: float</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_X0</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_layout_applied</span><span class="p">()</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">complex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_R0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_X0</span><span class="p">))</span> <span class="o">&gt;</span> <span class="n">EXPLICIT_SEQUENCE_IMPEDANCE</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_X0</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_X</span>
 
     <span class="nd">@X0</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">X0</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -448,11 +1194,14 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">R2</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Get ``R2``.</span>
+<span class="sd">        Get ``R2``: with an applied layout, the layout ``R`` unless Z2 was entered explicitly.</span>
 
 <span class="sd">        :return: float</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_R2</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_layout_applied</span><span class="p">()</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">complex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_R2</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_X2</span><span class="p">))</span> <span class="o">&gt;</span> <span class="n">EXPLICIT_SEQUENCE_IMPEDANCE</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_R2</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_R</span>
 
     <span class="nd">@R2</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">R2</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -467,11 +1216,14 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">X2</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Get ``X2``.</span>
+<span class="sd">        Get ``X2``: with an applied layout, the layout ``X`` unless Z2 was entered explicitly.</span>
 
 <span class="sd">        :return: float</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_X2</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_layout_applied</span><span class="p">()</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">complex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_R2</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_X2</span><span class="p">))</span> <span class="o">&gt;</span> <span class="n">EXPLICIT_SEQUENCE_IMPEDANCE</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_X2</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_X</span>
 
     <span class="nd">@X2</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">X2</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>

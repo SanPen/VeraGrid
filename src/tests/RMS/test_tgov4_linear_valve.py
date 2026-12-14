@@ -32,7 +32,6 @@ from tests.symbolic_block_roundtrip import roundtrip_block
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 from VeraGridEngine.Utils.procedural_logic import (
     PickupDropoffLogic,
-    ProceduralLogicCodec,
     build_boundary_updater_from_block,
 )
 
@@ -212,7 +211,7 @@ def test_tgov4_plu_timer_cancels_on_dropout_and_latches_until_unbalance_clears()
         block.in_vars.remove(port)
         block.init_eqs.pop(port, None)
         block.event_dict[port] = factory.add_const(.5)
-    parsed: Block = roundtrip_block(block, ProceduralLogicCodec())
+    parsed: Block = roundtrip_block(block)
     problem: EmtProblemTemplate = EmtProblemTemplate(
         sys_block=parsed, glob_time=factory.add_var('tgov4_continuous_timer_time'),
         static_parameter_values_mapping=dict(),
@@ -661,7 +660,7 @@ def test_tgov4_fast_close_waits_at_zero_then_releases_the_valve() -> None:
     block.in_vars.remove(input_signal)
     block.init_eqs.pop(input_signal, None)
     block.event_dict[input_signal] = factory.add_const(1.0)
-    parsed: Block = roundtrip_block(block, ProceduralLogicCodec())
+    parsed: Block = roundtrip_block(block)
     problem: EmtProblemTemplate = EmtProblemTemplate(
         sys_block=parsed, glob_time=factory.add_var('tgov4_fast_close_time'),
         static_parameter_values_mapping=dict(),

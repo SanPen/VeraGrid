@@ -1,0 +1,30 @@
+{
+  "purpose": "Native ElmSym saturation export, manifest and fault trace so src/tests never reads trunk/.",
+  "source": "trunk/power_factory_validation/dynamic_parity_20261113/native_standard_exponential",
+  "source_commit": "65923ff1c3 (PabloDJ, 2026-11-13, Correct native DGS machine contracts and validate dynamic trajectories)",
+  "read_by": [
+    "FileFormats/PowerFactory/test_dgs_synchronous_saturation_trajectories.py"
+  ],
+  "native_bytes_unmodified": true,
+  "excluded": "Files not read by these tests stay in trunk/; no IP-restricted data.",
+  "files": [
+    {
+      "file": "manifest.json",
+      "source": "trunk/power_factory_validation/dynamic_parity_20261113/native_standard_exponential/manifest.json",
+      "bytes": 34666,
+      "sha256": "8438d519653ad0639ce222661d1ce29091a97a5fe8d9d477480d8768dec7814b"
+    },
+    {
+      "file": "syn_standard_exponential.dgs",
+      "source": "trunk/power_factory_validation/dynamic_parity_20261113/native_standard_exponential/syn_standard_exponential.dgs",
+      "bytes": 16807,
+      "sha256": "3d7a513051c15346865633ef6f53da6a9f7d64747b03b88368e7ab3d7ed4564f"
+    },
+    {
+      "file": "syn_standard_exponential_fault_powerfactory.csv",
+      "source": "trunk/power_factory_validation/dynamic_parity_20261113/native_standard_exponential/syn_standard_exponential_fault_powerfactory.csv",
+      "bytes": 486021,
+      "sha256": "b2dba80bee0788a274344a16f1bbefd9119853656777a1b65d4c9fd421c9281a"
+    }
+  ]
+}

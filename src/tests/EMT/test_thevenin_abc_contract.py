@@ -5,7 +5,6 @@
 # SPDX-License-Identifier: MPL-2.0
 """Independent phase-matrix and native lifecycle checks of the passive source."""
 
-
 import copy
 from pathlib import Path
 
@@ -31,7 +30,8 @@ from VeraGridEngine.Simulations.PowerFlow3ph.power_flow_driver_3ph import PowerF
 from VeraGridEngine.Templates.Emt.load_characteristics.load_RLC_emt_template import get_shunt_r_emt_template
 from VeraGridEngine.Templates.Emt.load_characteristics.load_zip_emt_template import get_load_ZIP_emt_template
 from VeraGridEngine.Templates.Emt.line.pi_line_emt_template import get_pi_line_emt_template
-from VeraGridEngine.Templates.Emt.synchronous_machines.thevenin_equivalent_emt_generator_template import get_generator_thevenin_rl_emt_template_with_ref
+from VeraGridEngine.Templates.Emt.synchronous_machines.thevenin_equivalent_emt_generator_template import \
+    get_generator_thevenin_rl_emt_template_with_ref
 from VeraGridEngine.Utils.Symbolic.block import (
     Block, DynamicModelContract,
     dynamic_model_contract_from_data
@@ -188,7 +188,7 @@ def _build_source_case(
         line.R = 0.01
         line.X = 0.1
     generator: gce.Generator = gce.Generator(name="Source", vset=1.02, Snom=200.0,
-        r1=0.01, x1=0.25, r0=0.04, x0=0.6, r2=0.01, x2=0.25)
+                                             r1=0.01, x1=0.25, r0=0.04, x0=0.6, r2=0.01, x2=0.25)
     p: tuple[float, float, float] = (12.0, 8.0, 5.0) if three_phase else (10.0, 10.0, 10.0)
     load: gce.Load = gce.Load(name="Load", P=sum(p), P1=p[0], P2=p[1], P3=p[2])
     grid.add_line(line)
@@ -204,10 +204,12 @@ def _build_source_case(
     set_emt_model(load, get_shunt_r_emt_template(grid.var_factory, phA=True, phB=True, phC=True).block,
                   grid.var_factory)
     pf_options: gce.PowerFlowOptions = gce.PowerFlowOptions(tolerance=1e-10, max_iter=50, control_q=False,
-        retry_with_other_methods=False, solver_type=gce.SolverType.NR)
+                                                            retry_with_other_methods=False,
+                                                            solver_type=gce.SolverType.NR)
     options: EmtOptions = EmtOptions(time_step=5e-6, simulation_time=2e-5, tolerance=1e-7,
-        solver_type=EmtSolverTypes.Symbolic, integration_method=DynamicIntegrationMethod.DaeTrapezoidal,
-        initialization_method=EmtInitializationMethod.Explicit)
+                                     solver_type=EmtSolverTypes.Symbolic,
+                                     integration_method=DynamicIntegrationMethod.DaeTrapezoidal,
+                                     initialization_method=EmtInitializationMethod.Explicit)
     problem: EmtProblemDae
     if three_phase:
         pf3: PowerFlowDriver3Ph = PowerFlowDriver3Ph(grid, pf_options)
@@ -240,7 +242,8 @@ def test_source_abc_law_matches_reciprocal_matrix(mode: TheveninSourceVoltageMod
     else:
         pass
     current: np.ndarray = np.linalg.solve(impedance, emf - voltage)
-    block: Block = get_generator_thevenin_rl_emt_template_with_ref(VarFactory(), source_voltage_mode=mode).block.children[0]
+    block: Block = \
+        get_generator_thevenin_rl_emt_template_with_ref(VarFactory(), source_voltage_mode=mode).block.children[0]
     time: float
     for time in np.arange(32) / (32.0 * 50.0):
         actual: np.ndarray
@@ -332,8 +335,9 @@ def test_source_native_balanced_startup(mode: TheveninSourceVoltageMode) -> None
     assert problem.initialization_report is not None
     assert problem.initialization_report.status == EmtInitializationStatus.RESOLVED
     solver: JitSymbolicSolver = JitSymbolicSolver(problem=problem, t0=0.0, t_end=2e-5, h=5e-6,
-        method=DynamicIntegrationMethod.DaeTrapezoidal, pred_method=DynamicIntegrationMethod.OdeEuler,
-        dense_threshold=0, verbose=False)
+                                                  method=DynamicIntegrationMethod.DaeTrapezoidal,
+                                                  pred_method=DynamicIntegrationMethod.OdeEuler,
+                                                  dense_threshold=0, verbose=False)
     values: np.ndarray
     derivatives: np.ndarray
     well_initialized: bool
@@ -359,8 +363,9 @@ def test_source_native_pf3_startup() -> None:
     assert problem.initialization_report is not None
     assert problem.initialization_report.status == EmtInitializationStatus.RESOLVED
     solver: JitSymbolicSolver = JitSymbolicSolver(problem=problem, t0=0.0, t_end=2e-5, h=5e-6,
-        method=DynamicIntegrationMethod.DaeTrapezoidal, pred_method=DynamicIntegrationMethod.OdeEuler,
-        dense_threshold=0, verbose=False)
+                                                  method=DynamicIntegrationMethod.DaeTrapezoidal,
+                                                  pred_method=DynamicIntegrationMethod.OdeEuler,
+                                                  dense_threshold=0, verbose=False)
     values: np.ndarray
     derivatives: np.ndarray
     well_initialized: bool
@@ -380,11 +385,13 @@ def test_source_runtime_event_controls(mode: TheveninSourceVoltageMode) -> None:
     rotation: np.ndarray = np.exp(-2j * np.pi * np.arange(3) / 3.0)
     voltage: np.ndarray = rotation
     current: np.ndarray = (0.3 - 0.1j) * rotation
-    block: Block = get_generator_thevenin_rl_emt_template_with_ref(VarFactory(), source_voltage_mode=mode).block.children[0]
+    block: Block = \
+        get_generator_thevenin_rl_emt_template_with_ref(VarFactory(), source_voltage_mode=mode).block.children[0]
     result: np.ndarray
     bindings: dict[int, float]
     result, bindings = _evaluate_source_contract(block, voltage, current, time=0.001,
-        events=(("E_scale", 0.8), ("theta_deviation_param", 0.2), ("f_scale", 1.1)))
+                                                 events=(("E_scale", 0.8), ("theta_deviation_param", 0.2),
+                                                         ("f_scale", 1.1)))
     emf: np.ndarray = voltage + (0.02 + 0.2j) * current
     expected: np.ndarray = 0.8 * np.sqrt(2.0) * (emf * np.exp(1j * (0.2 + 2.0 * np.pi * 50.0 * 1.1 * 0.001))).imag
     np.testing.assert_allclose(result[0], expected, rtol=0.0, atol=1e-12)
@@ -407,11 +414,11 @@ def test_source_native_colocated_pv_initialization(method: EmtInitializationMeth
     pv_bus: gce.Bus = grid.add_bus(gce.Bus(name="Balanced PV", Vnom=10.0))
     load_bus: gce.Bus = grid.add_bus(gce.Bus(name="Unequal load", Vnom=10.0))
     reference: gce.Generator = gce.Generator(name="Reference", vset=1.0, Snom=0.75,
-        r1=0.001, x1=1.7, r2=0.001, x2=1.7, r0=0.004, x0=0.6)
+                                             r1=0.001, x1=1.7, r2=0.001, x2=1.7, r0=0.004, x0=0.6)
     first: gce.Generator = gce.Generator(name="PV1", P=0.1, vset=1.01, Snom=1.25,
-        Qmin=-0.4, Qmax=0.8, r1=0.02, x1=0.4, r2=0.02, x2=0.4, r0=0.03, x0=0.15)
+                                         Qmin=-0.4, Qmax=0.8, r1=0.02, x1=0.4, r2=0.02, x2=0.4, r0=0.03, x0=0.15)
     second: gce.Generator = gce.Generator(name="PV2", P=0.08, vset=1.01, Snom=0.75,
-        Qmin=-0.8, Qmax=0.6, r1=0.03, x1=0.7, r2=0.03, x2=0.7, r0=0.04, x0=0.25)
+                                          Qmin=-0.8, Qmax=0.6, r1=0.03, x1=0.7, r2=0.03, x2=0.7, r0=0.04, x0=0.25)
     grid.add_generator(reference_bus, reference)
     grid.add_generator(pv_bus, first)
     grid.add_generator(pv_bus, second)
@@ -423,7 +430,7 @@ def test_source_native_colocated_pv_initialization(method: EmtInitializationMeth
     bus_to: gce.Bus
     for bus_from, bus_to in ((reference_bus, pv_bus), (pv_bus, load_bus)):
         line: gce.Line = gce.Line(name=bus_from.name + "-" + bus_to.name,
-            bus_from=bus_from, bus_to=bus_to, r=0.02, x=0.15)
+                                  bus_from=bus_from, bus_to=bus_to, r=0.02, x=0.15)
         line.fill_3_phase_from_sequence()
         line.disable_auto_updates()
         line.ys.values[:] = 0.0
@@ -443,20 +450,30 @@ def test_source_native_colocated_pv_initialization(method: EmtInitializationMeth
     # Establish bus voltage identity before setters bind the branch terminals.
     for line in grid.lines:
         template: EmtModelTemplate = get_pi_line_emt_template(grid.var_factory,
-            phN=False, phA=True, phB=True, phC=True)
+                                                              phN=False, phA=True, phB=True, phC=True)
         template.block.set_parameter_in_model(var_name="G_damp", new_value=0.0)
         set_emt_model(line, template.block, grid.var_factory)
     set_emt_model(load, get_load_ZIP_emt_template(grid.var_factory, phA=True, phB=True, phC=True).block,
                   grid.var_factory)
     pf: PowerFlowDriver3Ph = PowerFlowDriver3Ph(grid, gce.PowerFlowOptions(solver_type=gce.SolverType.NR,
-        tolerance=1e-9, max_iter=100, control_q=False, retry_with_other_methods=False))
+                                                                           tolerance=1e-9, max_iter=100,
+                                                                           control_q=False,
+                                                                           retry_with_other_methods=False))
     pf.run()
     assert bool(pf.results.converged)
-    problem: EmtProblemDae = EmtProblemDae(grid=grid, options=EmtOptions(
-        initialization_method=method, tolerance=1e-6), pf_results_3ph=pf.results)
+    problem: EmtProblemDae = EmtProblemDae(
+        grid=grid,
+        options=EmtOptions(
+            initialization_method=method,
+            tolerance=1e-6,
+            init_fix_pf_bus_voltages=True
+        ),
+        pf_results_3ph=pf.results
+    )
     solver: JitSymbolicSolver = JitSymbolicSolver(problem=problem, t0=0.0, t_end=0.0, h=5e-6,
-        method=DynamicIntegrationMethod.DaeTrapezoidal, pred_method=DynamicIntegrationMethod.OdeEuler,
-        dense_threshold=0, verbose=False)
+                                                  method=DynamicIntegrationMethod.DaeTrapezoidal,
+                                                  pred_method=DynamicIntegrationMethod.OdeEuler,
+                                                  dense_threshold=0, verbose=False)
     times: np.ndarray
     samples: np.ndarray
     derivatives: np.ndarray
@@ -511,9 +528,12 @@ def test_source_native_colocated_pv_initialization(method: EmtInitializationMeth
         power: complex = complex(np.mean(voltage * current.conj()) * grid.Sbase)
         np.testing.assert_allclose(power, complex(generator.P, expected_q), rtol=0.0, atol=1e-6)
         np.testing.assert_allclose(np.mean(current), -v0 / complex(generator.R0, generator.X0), rtol=0.0, atol=1e-6)
-        np.testing.assert_allclose(np.mean(current * rotation), -v2 / complex(generator.R1, generator.X1), rtol=0.0, atol=1e-6)
+        np.testing.assert_allclose(np.mean(current * rotation), -v2 / complex(generator.R1, generator.X1), rtol=0.0,
+                                   atol=1e-6)
     np.testing.assert_allclose(group_current, 3.0 * np.conj(np.array((pf.results.Sbus_A[1],
-        pf.results.Sbus_B[1], pf.results.Sbus_C[1])) / grid.Sbase / voltage), rtol=0.0, atol=1e-6)
+                                                                      pf.results.Sbus_B[1],
+                                                                      pf.results.Sbus_C[1])) / grid.Sbase / voltage),
+                               rtol=0.0, atol=1e-6)
 
     # Normal construction above proves identical-UID source wrappers work.
     # Probe whole-group rejection independently, without replaying any seed into
@@ -521,7 +541,7 @@ def test_source_native_colocated_pv_initialization(method: EmtInitializationMeth
     injections: list[InjectionParent] = list(grid.get_injection_devices_iter())
     source_indices: np.ndarray = np.array((injections.index(first), injections.index(second)), dtype=np.int64)
     residual: np.ndarray = np.array((pf.results.Sbus_N[1], pf.results.Sbus_A[1],
-        pf.results.Sbus_B[1], pf.results.Sbus_C[1])) / grid.Sbase
+                                     pf.results.Sbus_B[1], pf.results.Sbus_C[1])) / grid.Sbase
     mapping: dict[Var, Const] = dict()
     for generator in (first, second):
         assign_static_api_object_mapping_for_device(grid, generator, generator.emt_model, mapping, Logger())
@@ -530,40 +550,40 @@ def test_source_native_colocated_pv_initialization(method: EmtInitializationMeth
     # Both unsupported unit/capability flags must reject every member atomically.
     second.use_reactive_power_curve = True
     assert not problem._try_seed_colocated_balanced_pv_sources(grid, 1, injections, source_indices, residual,
-        grid.Sbase, mapping, scratch)
+                                                               grid.Sbase, mapping, scratch)
     second.use_reactive_power_curve = False
     second.use_kw = True
     assert not problem._try_seed_colocated_balanced_pv_sources(grid, 1, injections, source_indices, residual,
-        grid.Sbase, mapping, scratch)
+                                                               grid.Sbase, mapping, scratch)
     second.use_kw = False
     for index in range(len(injections)):
         np.testing.assert_array_equal(scratch[index], sentinel[index])
     # Preserve legacy allocation for every unsupported complete-group shape.
     second.active = False
     assert not problem._try_seed_colocated_balanced_pv_sources(grid, 1, injections, source_indices, residual,
-        grid.Sbase, mapping, scratch)
+                                                               grid.Sbase, mapping, scratch)
     second.active = True
     second.control_mode = GeneratorControlMode.Q
     assert not problem._try_seed_colocated_balanced_pv_sources(grid, 1, injections, source_indices, residual,
-        grid.Sbase, mapping, scratch)
+                                                               grid.Sbase, mapping, scratch)
     second.control_mode = GeneratorControlMode.V
     second.control_bus = reference_bus
     assert not problem._try_seed_colocated_balanced_pv_sources(grid, 1, injections, source_indices, residual,
-        grid.Sbase, mapping, scratch)
+                                                               grid.Sbase, mapping, scratch)
     second.control_bus = None
     pv_bus.is_slack = True
     assert not problem._try_seed_colocated_balanced_pv_sources(grid, 1, injections, source_indices, residual,
-        grid.Sbase, mapping, scratch)
+                                                               grid.Sbase, mapping, scratch)
     pv_bus.is_slack = False
     pv_bus.is_dc = True
     assert not problem._try_seed_colocated_balanced_pv_sources(grid, 1, injections, source_indices, residual,
-        grid.Sbase, mapping, scratch)
+                                                               grid.Sbase, mapping, scratch)
     pv_bus.is_dc = False
     assert not problem._try_seed_colocated_balanced_pv_sources(grid, 1, injections, source_indices[:1], residual,
-        grid.Sbase, mapping, scratch)
+                                                               grid.Sbase, mapping, scratch)
     load.bus = pv_bus
     assert not problem._try_seed_colocated_balanced_pv_sources(grid, 1, injections, source_indices, residual,
-        grid.Sbase, mapping, scratch)
+                                                               grid.Sbase, mapping, scratch)
     load.bus = load_bus
     source: Block
     for source in first.emt_model.get_all_blocks():
@@ -573,14 +593,15 @@ def test_source_native_colocated_pv_initialization(method: EmtInitializationMeth
         else:
             del source.external_mapping[VarPowerFlowReferenceType.MODE_MARKER]
             assert not problem._try_seed_colocated_balanced_pv_sources(grid, 1, injections, source_indices, residual,
-                grid.Sbase, mapping, scratch)
+                                                                       grid.Sbase, mapping, scratch)
             source.external_mapping[VarPowerFlowReferenceType.MODE_MARKER] = mode_parameter
             parameter: Var
             for parameter in source.parameters:
                 if parameter.uid == mode_parameter.uid:
                     mapping[parameter] = Const(1)
-                    assert not problem._try_seed_colocated_balanced_pv_sources(grid, 1, injections, source_indices, residual,
-                        grid.Sbase, mapping, scratch)
+                    assert not problem._try_seed_colocated_balanced_pv_sources(grid, 1, injections, source_indices,
+                                                                               residual,
+                                                                               grid.Sbase, mapping, scratch)
                     del mapping[parameter]
                 else:
                     pass
@@ -592,11 +613,12 @@ def test_source_native_colocated_pv_initialization(method: EmtInitializationMeth
         original_ref: Var = first.emt_model.external_mapping[ref]
         first.emt_model.external_mapping[ref] = grid.var_factory.add_var("Unrelated wrapper reference")
         assert not problem._try_seed_colocated_balanced_pv_sources(grid, 1, injections, source_indices, residual,
-            grid.Sbase, mapping, scratch)
+                                                                   grid.Sbase, mapping, scratch)
         first.emt_model.external_mapping[ref] = original_ref
-    first.emt_model.external_mapping[VarPowerFlowReferenceType.i_N] = first.emt_model.external_mapping[VarPowerFlowReferenceType.i_A]
+    first.emt_model.external_mapping[VarPowerFlowReferenceType.i_N] = first.emt_model.external_mapping[
+        VarPowerFlowReferenceType.i_A]
     assert not problem._try_seed_colocated_balanced_pv_sources(grid, 1, injections, source_indices, residual,
-        grid.Sbase, mapping, scratch)
+                                                               grid.Sbase, mapping, scratch)
     del first.emt_model.external_mapping[VarPowerFlowReferenceType.i_N]
     # Legacy differential residuals belong to an additional equation owner even
     # when that wrapper has no declared derivative variables.
@@ -604,7 +626,7 @@ def test_source_native_colocated_pv_initialization(method: EmtInitializationMeth
     legacy_equations: list[Expr] = first.emt_model.differential_eqs
     first.emt_model.differential_eqs = list((Const(1.0),))
     assert not problem._try_seed_colocated_balanced_pv_sources(grid, 1, injections, source_indices, residual,
-        grid.Sbase, mapping, scratch)
+                                                               grid.Sbase, mapping, scratch)
     first.emt_model.differential_eqs = legacy_equations
     for index in range(len(injections)):
         np.testing.assert_array_equal(scratch[index], sentinel[index])
@@ -616,13 +638,14 @@ def test_source_native_colocated_pv_initialization(method: EmtInitializationMeth
         first.Vset = np.nextafter(abs(v1) + voltage_offset, abs(v1)) if accepted else abs(v1) + voltage_offset
         second.Vset = first.Vset
         assert problem._try_seed_colocated_balanced_pv_sources(grid, 1, injections, source_indices, residual,
-            grid.Sbase, mapping, scratch) == accepted
+                                                               grid.Sbase, mapping, scratch) == accepted
     first.Vset = abs(v1)
     setpoint_offset: float
     for setpoint_offset, accepted in ((np.nextafter(1e-8, 0.0), True), (1.000001e-8, False)):
-        second.Vset = np.nextafter(first.Vset + setpoint_offset, first.Vset) if accepted else first.Vset + setpoint_offset
+        second.Vset = np.nextafter(first.Vset + setpoint_offset,
+                                   first.Vset) if accepted else first.Vset + setpoint_offset
         assert problem._try_seed_colocated_balanced_pv_sources(grid, 1, injections, source_indices, residual,
-            grid.Sbase, mapping, scratch) == accepted
+                                                               grid.Sbase, mapping, scratch) == accepted
 
 
 def test_source_default_impedance_fallback_is_runtime_only() -> None:
@@ -644,13 +667,13 @@ def test_source_default_impedance_fallback_is_runtime_only() -> None:
 
 
 @pytest.mark.parametrize("r1,x1,r0,x0,r2,x2,connection", (
-    (-0.01, 0.2, 0.04, 0.6, 0.02, 0.2, ShuntConnectionType.GroundedStar),
-    (0.02, 0.0, 0.04, 0.6, 0.02, 0.2, ShuntConnectionType.GroundedStar),
-    (0.02, 0.2, 0.04, 0.0, 0.02, 0.2, ShuntConnectionType.GroundedStar),
-    (0.02, 0.2, -0.04, 0.6, 0.02, 0.2, ShuntConnectionType.GroundedStar),
-    (0.02, 0.2, 0.04, 0.6, 0.03, 0.35, ShuntConnectionType.GroundedStar),
-    (0.02, 0.2, 0.04, 0.6, 1e-20, 0.2, ShuntConnectionType.GroundedStar),
-    (0.02, 0.2, 0.04, 0.6, 0.02, 0.2, ShuntConnectionType.Delta),
+        (-0.01, 0.2, 0.04, 0.6, 0.02, 0.2, ShuntConnectionType.GroundedStar),
+        (0.02, 0.0, 0.04, 0.6, 0.02, 0.2, ShuntConnectionType.GroundedStar),
+        (0.02, 0.2, 0.04, 0.0, 0.02, 0.2, ShuntConnectionType.GroundedStar),
+        (0.02, 0.2, -0.04, 0.6, 0.02, 0.2, ShuntConnectionType.GroundedStar),
+        (0.02, 0.2, 0.04, 0.6, 0.03, 0.35, ShuntConnectionType.GroundedStar),
+        (0.02, 0.2, 0.04, 0.6, 1e-20, 0.2, ShuntConnectionType.GroundedStar),
+        (0.02, 0.2, 0.04, 0.6, 0.02, 0.2, ShuntConnectionType.Delta),
 ))
 def test_source_rejects_known_incompatible_family(
         r1: float, x1: float, r0: float, x0: float, r2: float, x2: float,
@@ -772,7 +795,8 @@ def test_source_project_roundtrip_and_instance_lifecycle(tmp_path: Path, mode: T
     loaded.add_emt_model(replacement)
     loaded.generators[0].emt_template = replacement
     replacement_mode: Var = _find_source_var(loaded.generators[0].emt_model, "source_voltage_mode")
-    assert loaded.generators[0].emt_model.children[0].external_mapping[VarPowerFlowReferenceType.MODE_MARKER] is replacement_mode
+    assert loaded.generators[0].emt_model.children[0].external_mapping[
+               VarPowerFlowReferenceType.MODE_MARKER] is replacement_mode
     retained_model: Block = loaded.generators[1].emt_model
     assert loaded.generators[1].emt_template is loaded.emt_models[0]
     loaded.delete_emt_model(replacement)
@@ -781,11 +805,10 @@ def test_source_project_roundtrip_and_instance_lifecycle(tmp_path: Path, mode: T
     assert loaded.generators[1].emt_model is retained_model
 
 
-
-
 @pytest.mark.parametrize("version, has_modal_fields", (
-    (1, False), (2, False), (3, False), (4, False), (5, False), (6, False),
-    (7, False), (7, True), (8, True), (9, True), (10, True), (11, True), (12, True), (13, True), (14, True), (15, True),
+        (1, False), (2, False), (3, False), (4, False), (5, False), (6, False),
+        (7, False), (7, True), (8, True), (9, True), (10, True), (11, True), (12, True), (13, True), (14, True),
+        (15, True),
 ))
 def test_source_capability_legacy_contract_versions(version: int, has_modal_fields: bool) -> None:
     """Read old contracts without inferred capability and enforce the new schema.
@@ -915,7 +938,8 @@ def test_source_capability_copy_identity(mode: TheveninSourceVoltageMode) -> Non
     original: Block = get_generator_thevenin_rl_emt_template_with_ref(factory, source_voltage_mode=mode).block
     original_marker: Var = _find_source_var(original, "source_voltage_mode")
     instance: Block = duplicate_block(block=original, var_factory=factory)
-    editor: Block = duplicate_block_vars_uid(block=original, source_var_factory=factory, target_var_factory=VarFactory())
+    editor: Block = duplicate_block_vars_uid(block=original, source_var_factory=factory,
+                                             target_var_factory=VarFactory())
     deep: Block = copy.deepcopy(original)
     # Copying editor state retains its actual variable objects and owning tree.
     committed: Block = Block(name="Persistent editor root")
@@ -930,7 +954,8 @@ def test_source_capability_copy_identity(mode: TheveninSourceVoltageMode) -> Non
             assert candidate_marker.uid != original_marker.uid
         else:
             assert candidate_marker.uid == original_marker.uid
-        assert candidate.children[0].parameters[candidate_marker].value == original.children[0].parameters[original_marker].value
+        assert candidate.children[0].parameters[candidate_marker].value == original.children[0].parameters[
+            original_marker].value
     else:
         pass
     assert committed.children[0] is editor.children[0]
@@ -1064,7 +1089,8 @@ def test_legacy_source_uid_migrates_to_owned_reference(
     instance: Block = duplicate_block(restored, VarFactory())
     candidate: Block
     for candidate in (resaved, instance):
-        candidate_marker: Var | None = candidate.children[0].external_mapping.get(VarPowerFlowReferenceType.MODE_MARKER, None)
+        candidate_marker: Var | None = candidate.children[0].external_mapping.get(VarPowerFlowReferenceType.MODE_MARKER,
+                                                                                  None)
         assert candidate_marker is not None
         assert candidate_marker in candidate.children[0].parameters
         assert "emt_finite_reciprocal_source_mode_var_uid" not in candidate.children[0].dynamic_model_contract.to_data()

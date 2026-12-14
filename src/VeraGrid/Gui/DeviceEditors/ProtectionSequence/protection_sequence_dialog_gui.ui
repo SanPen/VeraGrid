@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>ProtectionSequenceForm</class>
+  <widget class="QDialog" name="ProtectionSequenceForm">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>520</width>
+        <height>360</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>Protection operation sequence</string>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout">
+      <item>
+        <widget class="QLabel" name="fault_label">
+          <property name="text">
+            <string>Fault</string>
+          </property>
+          <property name="wordWrap">
+            <bool>true</bool>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QComboBox" name="faults" />
+      </item>
+      <item>
+        <layout class="QHBoxLayout" name="clearing">
+          <item>
+            <widget class="QCheckBox" name="temporary_fault">
+              <property name="text">
+                <string>Fault disappears at</string>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QDoubleSpinBox" name="clearing_time">
+              <property name="decimals">
+                <number>3</number>
+              </property>
+              <property name="maximum">
+                <double>86400.000000000000000</double>
+              </property>
+              <property name="value">
+                <double>1.000000000000000</double>
+              </property>
+              <property name="suffix">
+                <string> s</string>
+              </property>
+              <property name="enabled">
+                <bool>false</bool>
+              </property>
+            </widget>
+          </item>
+        </layout>
+      </item>
+      <item>
+        <widget class="QListWidget" name="devices">
+          <property name="toolTip"><string>Select relays, reclosers, or fuses to simulate</string></property>
+          <property name="selectionMode">
+            <enum>QAbstractItemView::MultiSelection</enum>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QLabel" name="message">
+          <property name="text">
+            <string />
+          </property>
+          <property name="wordWrap">
+            <bool>true</bool>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <layout class="QHBoxLayout" name="accept_layout">
+          <item><spacer name="accept_spacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+          <item><widget class="QPushButton" name="acceptButton"><property name="toolTip"><string>Run protection operation sequence</string></property><property name="text"><string/></property><property name="icon"><iconset resource="../../Icons/icons.qrc"><normaloff>:/Icons/icons/accept.png</normaloff></iconset></property></widget></item>
+        </layout>
+      </item>
+    </layout>
+    <property name="windowIcon">
+      <iconset resource="../../Icons/icons.qrc">
+        <normaloff>:/Icons/icons/protection_sequence.png</normaloff>
+      </iconset>
+    </property>
+  </widget>
+  <resources>
+    <include location="../../Icons/icons.qrc" />
+  </resources>
+  <connections />
+</ui>

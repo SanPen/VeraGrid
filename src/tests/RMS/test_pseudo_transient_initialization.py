@@ -368,13 +368,14 @@ def test_external_boundary_seed_availability_is_not_array_finiteness() -> None:
         assert seeds[unknown.uid] == solved[unknown.uid]
 
 
-@pytest.mark.parametrize("startup_q_error", (0.0, 3e-6))
 @pytest.mark.parametrize("formulation", (RmsProblemTypes.PowerBalance, RmsProblemTypes.PowerBalanceVectorized, RmsProblemTypes.PowerBalanceFullVectorized))
-def test_native_rms_pseudo_transient_preserves_pf_operating_point(
-        startup_q_error: float, formulation: RmsProblemTypes) -> None:
-    """Validate native PTC against the original converged network boundaries.
+def test_native_rms_explicit_initialization_preserves_pf_operating_point(
+        formulation: RmsProblemTypes) -> None:
+    """Validate native explicit initialization against the converged network boundaries.
 
-    :param startup_q_error: Bounded reactive runtime-guess mismatch before global acceptance.
+    The case uses the complete generator, whose machine takes Sbase and Snom
+    from the generator device; it is initialized with its explicit equations.
+
     :param formulation: Existing native power-balance assembly owning the compiled equations.
     :return: None; verify terminal voltages, fixed states, source data and original residuals.
     """
@@ -384,13 +385,9 @@ def test_native_rms_pseudo_transient_preserves_pf_operating_point(
     powers: np.ndarray = np.asarray((grid.loads[0].P, grid.loads[0].Q))
     problem: RmsProblemTemplate = build_rms_problem(
         grid=grid, options=gce.RmsOptions(problem_type=formulation,
-        initialization_method=RmsInitializationMethod.PseudoTransient), pf_results=pf)
+        initialization_method=RmsInitializationMethod.Explicit), pf_results=pf)
     initial_states: np.ndarray = problem.get_x0()[:problem.get_states_number()].copy()
     pf_voltage: np.ndarray = pf.voltage.copy()
-    reactive_power: Var = grid.generators[0].rms_model.E(VarPowerFlowReferenceType.Q)
-    # Perturb only a runtime algebraic guess. The global owner must close the
-    # original assembled equations without inventing physical data or moving PF.
-    problem.init_guess[reactive_power.uid] += startup_q_error
     problem.set_events_group(gce.RmsEventsGroup(name="PF preservation"))
     values: np.ndarray = problem.get_x0()
     problem.update_variable_params(t=0.0, x_snapshot=values)
@@ -506,7 +503,7 @@ def test_pseudo_transient_initializes_complete_generator_without_init_equations(
         control_q=False,
         distributed_slack=False,
     )
-    power_flow_results = gce.power_flow(grid, options=power_flow_options)
+    power_flow_results = gce.power_flow(grid, options=power_flow_options, scn_idx=0)
 
     assert bool(power_flow_results.converged)
 

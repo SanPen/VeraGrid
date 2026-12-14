@@ -304,7 +304,7 @@ def test_relicap_grids_load_and_run_power_flow() -> None:
         if grid is None:
             assert False, f"{case_name}: FileOpen returned None"
         else:
-            power_flow_results = gce.power_flow(grid, power_flow_options)
+            power_flow_results = gce.power_flow(grid, power_flow_options, scn_idx=0)
 
             if power_flow_results is None:
                 assert False, f"{case_name}: power_flow returned None"

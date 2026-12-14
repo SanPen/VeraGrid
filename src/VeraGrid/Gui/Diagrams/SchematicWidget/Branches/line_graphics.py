@@ -114,16 +114,19 @@ class LineGraphicItem(LineGraphicTemplateItem):
         """
         if self.api_object is not None:
             menu = QMenu()
+
             menu.addSection(translate_context_menu_text("Line"))
 
             add_menu_entry(menu=menu,
                            text=translate_context_menu_text("Active"),
+                           icon_path=":/Icons/icons/schematic_active.png",
                            function_ptr=self.enable_disable_toggle,
                            checkeable=True,
                            checked_value=self.api_object.active)
 
             add_menu_entry(menu=menu,
                            text=translate_context_menu_text("Draw labels"),
+                           icon_path=":/Icons/icons/schematic_labels.png",
                            function_ptr=self.enable_disable_label_drawing,
                            checkeable=True,
                            checked_value=self.draw_labels)
@@ -207,9 +210,29 @@ class LineGraphicItem(LineGraphicTemplateItem):
                            icon_path=":/Icons/icons/to_vsc.png")
 
             add_menu_entry(menu=menu,
+                           text=translate_context_menu_text("LCC"),
+                           function_ptr=self.to_lcc,
+                           icon_path=":/Icons/icons/to_vsc.png")
+
+            add_menu_entry(menu=menu,
                            text=translate_context_menu_text("UPFC"),
                            function_ptr=self.to_upfc,
                            icon_path=":/Icons/icons/to_upfc.png")
+
+            add_menu_entry(menu=menu,
+                           text=translate_context_menu_text("TCSC"),
+                           function_ptr=self.to_tcsc,
+                           icon_path=":/Icons/icons/tcsc.png")
+
+            add_menu_entry(menu=menu,
+                           text=translate_context_menu_text("SSSC"),
+                           function_ptr=self.to_sssc,
+                           icon_path=":/Icons/icons/sssc.png")
+
+            add_menu_entry(menu=menu,
+                           text=translate_context_menu_text("IPFC"),
+                           function_ptr=self.to_ipfc,
+                           icon_path=":/Icons/icons/ipfc.png")
 
             add_menu_entry(menu=menu,
                            text=translate_context_menu_text("Series reactance"),
@@ -220,6 +243,8 @@ class LineGraphicItem(LineGraphicTemplateItem):
                            text=translate_context_menu_text("Switch"),
                            function_ptr=self.to_switch,
                            icon_path=":/Icons/icons/switch.png")
+
+            self.add_protection_menu(menu)
 
             menu.exec(event.screenPos())
         else:
@@ -326,6 +351,20 @@ class LineGraphicItem(LineGraphicTemplateItem):
         else:
             warning_msg(self.tr('Unable to convert to VSC. One of the buses must be DC and the other AC.'))
 
+    def to_lcc(self) -> None:
+        """Convert an AC/DC line to an LCC after confirming the new parameters.
+
+        :return: None.
+        """
+        if self.api_object.convertible_to_vsc():
+            if yes_no_question(self.tr('Convert this line to an LCC? The LCC will use default bridge parameters; '
+                                       'line impedance is not transferred.'), self.tr('Convert line')):
+                self.editor.convert_line_to_lcc(line=self.api_object, line_graphic=self)
+            else:
+                pass
+        else:
+            warning_msg(self.tr('Unable to convert to LCC. One bus must be DC and the other AC.'))
+
     def to_upfc(self):
         """
         Convert this object to UPFC
@@ -335,6 +374,33 @@ class LineGraphicItem(LineGraphicTemplateItem):
                              self.tr('Convert line'))
         if ok:
             self.editor.convert_line_to_upfc(line=self.api_object, line_graphic=self)
+
+    def to_tcsc(self):
+        """
+        Convert this object to TCSC.
+        """
+        ok = yes_no_question(self.tr('Are you sure that you want to convert this line into a TCSC device?'),
+                             self.tr('Convert line'))
+        if ok:
+            self.editor.convert_line_to_tcsc(line=self.api_object, line_graphic=self)
+
+    def to_sssc(self):
+        """
+        Convert this object to SSSC.
+        """
+        ok = yes_no_question(self.tr('Are you sure that you want to convert this line into an SSSC device?'),
+                             self.tr('Convert line'))
+        if ok:
+            self.editor.convert_line_to_sssc(line=self.api_object, line_graphic=self)
+
+    def to_ipfc(self):
+        """
+        Convert this object to IPFC.
+        """
+        ok = yes_no_question(self.tr('Are you sure that you want to convert this line into an IPFC device?'),
+                             self.tr('Convert line'))
+        if ok:
+            self.editor.convert_line_to_ipfc(line=self.api_object, line_graphic=self)
 
     def to_series_reactance(self):
         """

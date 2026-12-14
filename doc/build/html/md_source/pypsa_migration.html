@@ -1,0 +1,1035 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moving a PyPSA case into VeraGrid without lying to yourself &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Moving a PyPSA case into VeraGrid without lying to yourself</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/md_source/pypsa_migration.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="moving-a-pypsa-case-into-veragrid-without-lying-to-yourself">
+<h1>Moving a PyPSA case into VeraGrid without lying to yourself<a class="headerlink" href="#moving-a-pypsa-case-into-veragrid-without-lying-to-yourself" title="Link to this heading"></a></h1>
+<p>This is the PyPSA-to-VeraGrid migration manual. It says what we import, what we
+turn into a proper physical VeraGrid topology, what we preserve only as a useful
+approximation, and what we refuse to invent.</p>
+<p>That last bit matters. PyPSA has a small set of generic components that can mean
+several different physical things. VeraGrid has actual devices and actual
+topology. Treating a source table as if it were automatically a circuit diagram
+is how you get a file that opens, an OPF that runs, and numbers that mean fuck
+all. We do not do that here.</p>
+<p>The importer reads PyPSA NetCDF (<code class="docutils literal notranslate"><span class="pre">.nc</span></code>) and HDF5 through PyPSA, builds a
+VeraGrid <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code>, and lets you save the result as <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code>. It is a
+conversion of model meaning, not a ritual format conversion.</p>
+<section id="the-rule-topology-first-cleverness-second">
+<h2>The rule: topology first, cleverness second<a class="headerlink" href="#the-rule-topology-first-cleverness-second" title="Link to this heading"></a></h2>
+<p>The topology processing is the best example of how this importer thinks.</p>
+<p>Take <code class="docutils literal notranslate"><span class="pre">Line.num_parallel</span></code>. PyPSA-Eur uses it as a multiplier. It might be <code class="docutils literal notranslate"><span class="pre">3</span></code>,
+it might be <code class="docutils literal notranslate"><span class="pre">0.67</span></code>, and it might be <code class="docutils literal notranslate"><span class="pre">0</span></code>. A lazy importer does this:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">number_of_lines</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">num_parallel</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>That turns <code class="docutils literal notranslate"><span class="pre">0.67</span></code> into zero, then usually panics and makes one random full line.
+Congratulations: the file loads, the electrical model is wrong, and the user
+gets thousands of useless warnings.</p>
+<p>VeraGrid does it properly:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">3</span></code> means three actual parallel Line objects. They are named <code class="docutils literal notranslate"><span class="pre">line-1</span></code>,
+<code class="docutils literal notranslate"><span class="pre">line-2</span></code>, <code class="docutils literal notranslate"><span class="pre">line-3</span></code>, and live in a BranchGroup because they are three physical
+circuits, not one magic branch with a number taped to it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">0.67</span></code> means one exact electrical equivalent. Series impedance is divided by
+<code class="docutils literal notranslate"><span class="pre">0.67</span></code>, shunt susceptance and thermal capability are multiplied by <code class="docutils literal notranslate"><span class="pre">0.67</span></code>.
+That is what an aggregated fractional circuit means.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">0</span></code> means there is no conductor. We skip it. We do not conjure copper out of
+a zero just because a GUI likes every table row to become an object.</p></li>
+</ul>
+<p>Every mapping in this document follows the same rule. If VeraGrid has the
+physical topology to represent the thing, we create it. If it has an exact
+equivalent, we use it and say so. If neither is true, we log a warning rather
+than smuggling a modelling assumption into a different device.</p>
+</section>
+<section id="before-you-start-touching-things">
+<h2>Before you start touching things<a class="headerlink" href="#before-you-start-touching-things" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Install the optional <code class="docutils literal notranslate"><span class="pre">pypsa</span></code> dependency in the Python environment that runs
+VeraGrid.</p></li>
+<li><p>Keep the source <code class="docutils literal notranslate"><span class="pre">.nc</span></code> file. A <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> export is the converted model, not
+a replacement source format.</p></li>
+<li><p>Read importer messages. Information messages say what was deliberately built;
+warnings are not decorative: they are the bits where you must decide whether
+the source model means what you think it means.</p></li>
+<li><p>Run at least one power flow or OPF after conversion. Import success means the
+source was readable, not that a new optimisation has the same policy rules.</p></li>
+</ul>
+<p>Programmatic import is available through the parser entry points:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.others.pypsa_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_pypsa_netcdf</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span>
+<span class="n">circuit</span> <span class="o">=</span> <span class="n">parse_pypsa_netcdf</span><span class="p">(</span><span class="s2">"case.nc"</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">logger</span><span class="o">.</span><span class="n">entries</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Use VeraGrid’s normal save API or the GUI to write the returned circuit as
+<code class="docutils literal notranslate"><span class="pre">.veragrid</span></code>.</p>
+</section>
+<section id="the-mental-model">
+<h2>The mental model<a class="headerlink" href="#the-mental-model" title="Link to this heading"></a></h2>
+<p>PyPSA is built around generic components and a single optimisation model.
+VeraGrid keeps an explicit electrical topology, physical storage topology, and
+device relationships. The conversion therefore follows physical meaning rather
+than source class names:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>PyPSA meaning</p></th>
+<th class="head"><p>VeraGrid representation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AC/DC electrical bus</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Bus</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>country, substation, nominal-voltage grouping</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Country</span></code>, <code class="docutils literal notranslate"><span class="pre">Substation</span></code>, <code class="docutils literal notranslate"><span class="pre">VoltageLevel</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>AC branch</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Line</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>integer parallel AC circuits</p></td>
+<td><p>separate <code class="docutils literal notranslate"><span class="pre">Line</span></code> objects plus <code class="docutils literal notranslate"><span class="pre">BranchGroup</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>DC/HVDC Link</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HvdcLine</span></code> or an HVDC star</p></td>
+</tr>
+<tr class="row-odd"><td><p>producer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Generator</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>consumer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Load</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>carrier taxonomy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Technology</span></code> plus device association</p></td>
+</tr>
+<tr class="row-even"><td><p>carrier CO2 intensity</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EmissionGas</span></code> plus generator association</p></td>
+</tr>
+<tr class="row-odd"><td><p>extendable capacity</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Investment</span></code> in an <code class="docutils literal notranslate"><span class="pre">InvestmentsGroup</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>energy state</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FluidNode</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>conversion out of an energy state</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FluidTurbine</span></code> plus Generator</p></td>
+</tr>
+<tr class="row-even"><td><p>conversion into an energy state</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FluidPump</span></code> plus negative-P Generator</p></td>
+</tr>
+<tr class="row-odd"><td><p>non-electric carrier transport</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FluidPath</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>snapshot-indexed source fields</p></td>
+<td><p>native VeraGrid property profiles</p></td>
+</tr>
+<tr class="row-odd"><td><p>solved source dispatch/results</p></td>
+<td><p>source evidence only; rerun a VeraGrid study</p></td>
+</tr>
+</tbody>
+</table>
+<p>This is especially important for storage. A PyPSA <code class="docutils literal notranslate"><span class="pre">StorageUnit</span></code> is <strong>not</strong>
+shoved into a VeraGrid Battery because both happen to store energy. It becomes a
+native fluid-energy system, so its state, inflow, losses, charge/discharge
+efficiency and energy targets live in one honest balance equation.</p>
+<section id="the-objects-people-usually-forget">
+<h3>The objects people usually forget<a class="headerlink" href="#the-objects-people-usually-forget" title="Link to this heading"></a></h3>
+<p>The electrical drawing is not the entire model. The importer also builds the
+stuff that makes the model usable in a real VeraGrid workflow:</p>
+<ul class="simple">
+<li><p><strong>Time series are first-class.</strong> A static source number goes to the static
+native property; a source column indexed by snapshots goes to the matching
+native profile. We do not convert a profile into a pile of unrelated device
+copies or silently take its first value.</p></li>
+<li><p><strong>Technologies are associations, not decoration.</strong> A PyPSA carrier becomes a
+VeraGrid Technology and is associated with generators, loads, and the
+electrical conversion machines created for storage. This is what lets native
+technology reporting work after migration.</p></li>
+<li><p><strong>Fuel is not guessed from a carrier.</strong> PyPSA’s generic carrier label can
+mean fuel, technology, service, medium, or accounting category. The importer
+maps it to Technology. It does not manufacture a <code class="docutils literal notranslate"><span class="pre">Fuel</span></code> association called
+<code class="docutils literal notranslate"><span class="pre">gas</span></code>, <code class="docutils literal notranslate"><span class="pre">battery</span></code>, or <code class="docutils literal notranslate"><span class="pre">hydrogen</span></code> unless the source actually supplies separate
+fuel semantics.</p></li>
+<li><p><strong>CO2 is not a fuel either.</strong> <code class="docutils literal notranslate"><span class="pre">carriers.co2_emissions</span></code> becomes an
+<code class="docutils literal notranslate"><span class="pre">EmissionGas</span></code> rate. A CO2 cap is a different thing and remains a global
+policy constraint to recreate explicitly.</p></li>
+<li><p><strong>Investments are records.</strong> PyPSA extendability becomes a native Investment
+attached to the device property that actually changes. Investment groups are
+split by component type and discount rate, because mixing a 3% and 7% asset
+in one group is nonsense.</p></li>
+<li><p><strong>Contingencies are not invented.</strong> PyPSA’s core network tables do not carry
+a VeraGrid-style contingency catalogue. The importer therefore creates no
+<code class="docutils literal notranslate"><span class="pre">Contingency</span></code> or <code class="docutils literal notranslate"><span class="pre">ContingencyGroup</span></code> from a vague outage-looking field. Build
+those explicitly in VeraGrid after import when that is the study you want.</p></li>
+<li><p><strong>Source results are not a study session.</strong> PyPSA <code class="docutils literal notranslate"><span class="pre">p</span></code>, <code class="docutils literal notranslate"><span class="pre">q</span></code>, dual, marginal
+price and solved-state tables are evidence for validation. They are not
+inserted as if VeraGrid had run the corresponding driver.</p></li>
+</ul>
+</section>
+</section>
+<section id="time-axis-and-profiles">
+<h2>Time axis and profiles<a class="headerlink" href="#time-axis-and-profiles" title="Link to this heading"></a></h2>
+<p>VeraGrid keeps the PyPSA snapshot index as the circuit profile index. A regular
+<code class="docutils literal notranslate"><span class="pre">DatetimeIndex</span></code> is retained. A PyPSA multi-index is flattened to its timestamp
+level and produces a warning because an investment-period index cannot be kept
+as an independent native profile axis.</p>
+<p>Every imported time series must have exactly one value per snapshot. Missing or
+misaligned columns are ignored with a warning. PyPSA uses <code class="docutils literal notranslate"><span class="pre">NaN</span></code> in several
+constraint/setpoint series to mean “not fixed”; the importer preserves that
+meaning rather than replacing it with zero.</p>
+<p>PyPSA snapshot objective weights are currently reported when non-uniform. They
+are not yet persisted as a VeraGrid sampling/probability object, so weighted
+objective comparisons require manual treatment.</p>
+</section>
+<section id="component-mapping">
+<h2>Component mapping<a class="headerlink" href="#component-mapping" title="Link to this heading"></a></h2>
+<p>Read this as the contract. “Profile” means one native snapshot-aligned profile;
+“review” means the importer tells you it did not silently fake an equivalent.</p>
+<section id="device-mapping-matrix">
+<h3>Device mapping matrix<a class="headerlink" href="#device-mapping-matrix" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>PyPSA component</p></th>
+<th class="head"><p>VeraGrid object(s)</p></th>
+<th class="head"><p>Main static mapping</p></th>
+<th class="head"><p>Main profile mapping</p></th>
+<th class="head"><p>What is deliberately not faked</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Bus</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Bus</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v_nom</span></code>, V limits, slack/DC state, coordinates</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v_mag_pu_set</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Vm0_prof</span></code></p></td>
+<td><p>independent investment-period axis</p></td>
+</tr>
+<tr class="row-odd"><td><p>bus country/substation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Country</span></code>, <code class="docutils literal notranslate"><span class="pre">Substation</span></code>, <code class="docutils literal notranslate"><span class="pre">VoltageLevel</span></code></p></td>
+<td><p>country, substation label, nominal voltage</p></td>
+<td><p>—</p></td>
+<td><p>source GIS semantics beyond coordinates</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Carrier</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Technology</span></code></p></td>
+<td><p>name, nice name, colour, reference cost</p></td>
+<td><p>—</p></td>
+<td><p>Fuel association from a vague carrier name</p></td>
+</tr>
+<tr class="row-odd"><td><p>carrier <code class="docutils literal notranslate"><span class="pre">co2_emissions</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EmissionGas</span></code> + generator association</p></td>
+<td><p>CO2 rate</p></td>
+<td><p>—</p></td>
+<td><p>global CO2 policy cap</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Generator</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Generator</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p_nom</span></code>, P/Q setpoints and bounds, costs, ramps, UC fields</p></td>
+<td><p>P/Q setpoints, P limits, cost, status, maintenance</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">e_sum_min/max</span></code> cumulative-energy constraint</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Load</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Load</span></code></p></td>
+<td><p>P/Q setpoint, active state</p></td>
+<td><p>P/Q setpoint</p></td>
+<td><p>source solved demand result as a VeraGrid session</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LineType</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SequenceLineType</span></code></p></td>
+<td><p>electrical type data</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Line</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Line</span></code>, possibly <code class="docutils literal notranslate"><span class="pre">BranchGroup</span></code></p></td>
+<td><p>impedance/type, length, rating, active state</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">s_max_pu</span></code> -&gt; rating profile</p></td>
+<td><p>a fake full circuit for zero <code class="docutils literal notranslate"><span class="pre">num_parallel</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TransformerType</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TransformerType</span></code></p></td>
+<td><p>nameplate and no-load data</p></td>
+<td><p>—</p></td>
+<td><p>controller policy inferred from type alone</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Transformer</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Transformer2W</span></code></p></td>
+<td><p>impedance, tap, phase shift, rating</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">s_max_pu</span></code>, <code class="docutils literal notranslate"><span class="pre">phase_shift</span></code></p></td>
+<td><p>undocumented tap controller logic</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ShuntImpedance</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Shunt</span></code></p></td>
+<td><p>Siemens converted at nominal voltage</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>electrical <code class="docutils literal notranslate"><span class="pre">Link</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HvdcLine</span></code>, possibly HVDC star</p></td>
+<td><p>P rating, P setpoint, cost, active state</p></td>
+<td><p>P setpoint, P limits, cost, status</p></td>
+<td><p>Link efficiency as cable resistance; exact multi-output ratio in a fresh OPF</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">StorageUnit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FluidNode</span></code> + Pump + Turbine + two Generators</p></td>
+<td><p>energy state, power rating, efficiencies, inflow, loss</p></td>
+<td><p>limits, efficiencies, inflow, loss, schedules, targets, spill cost</p></td>
+<td><p>Battery shortcut that loses storage physics</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Store</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FluidNode</span></code> + Pump + Turbine + two Generators</p></td>
+<td><p>energy state, bounds, loss</p></td>
+<td><p>energy bounds, loss, P schedule, energy target</p></td>
+<td><p>a physical converter rating where PyPSA gives none</p></td>
+</tr>
+<tr class="row-even"><td><p>non-electric fluid-to-fluid <code class="docutils literal notranslate"><span class="pre">Link</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FluidPath</span></code></p></td>
+<td><p>flow bounds, transfer loss</p></td>
+<td><p>flow bounds, loss</p></td>
+<td><p>electrical conversion at a carrier boundary</p></td>
+</tr>
+<tr class="row-odd"><td><p>electricity -&gt; fluid <code class="docutils literal notranslate"><span class="pre">Link</span></code></p></td>
+<td><p>review / future <code class="docutils literal notranslate"><span class="pre">FluidP2X</span></code> path</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+<td><p>pretending a pipe consumes electricity</p></td>
+</tr>
+<tr class="row-even"><td><p>fluid -&gt; electricity <code class="docutils literal notranslate"><span class="pre">Link</span></code></p></td>
+<td><p>review / future <code class="docutils literal notranslate"><span class="pre">FluidTurbine</span></code> path</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+<td><p>pretending a pipe injects electricity</p></td>
+</tr>
+<tr class="row-odd"><td><p>extendable component</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Investment</span></code>, <code class="docutils literal notranslate"><span class="pre">InvestmentsGroup</span></code></p></td>
+<td><p>nominal/optimal capacity, CAPEX, discount rate</p></td>
+<td><p>—</p></td>
+<td><p>modular/discrete expansion semantics</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GlobalConstraint</span></code></p></td>
+<td><p>warning / manual planning setup</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+<td><p>policy object invented from a string</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="field-level-tables">
+<h3>Field-level tables<a class="headerlink" href="#field-level-tables" title="Link to this heading"></a></h3>
+</section>
+<section id="buses-geography-and-hierarchy">
+<h3>Buses, geography and hierarchy<a class="headerlink" href="#buses-geography-and-hierarchy" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>PyPSA field</p></th>
+<th class="head"><p>VeraGrid target</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Bus.name</span></code></p></td>
+<td><p>source identity retained</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">v_nom</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Bus.Vnom</span></code></p></td>
+<td><p>nominal kV</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">v_mag_pu_min</span></code>, <code class="docutils literal notranslate"><span class="pre">v_mag_pu_max</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Bus.Vmin</span></code>, <code class="docutils literal notranslate"><span class="pre">Bus.Vmax</span></code></p></td>
+<td><p>per-unit bounds</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">v_mag_pu_set</span></code>, <code class="docutils literal notranslate"><span class="pre">v_mag_pu_set[t]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Vm0</span></code>, <code class="docutils literal notranslate"><span class="pre">Vm0_prof</span></code></p></td>
+<td><p>voltage target/initial guess</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">control</span> <span class="pre">==</span> <span class="pre">Slack</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">is_slack</span></code></p></td>
+<td><p>source slack bus</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">carrier</span> <span class="pre">==</span> <span class="pre">DC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">is_dc</span></code></p></td>
+<td><p>DC-network flag</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, CRS</p></td>
+<td><p>map position, longitude, latitude</p></td>
+<td><p>transformed through source CRS</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">country</span></code>, <code class="docutils literal notranslate"><span class="pre">substation</span></code></p></td>
+<td><p>Country/Substation/VoltageLevel links</p></td>
+<td><p>hierarchy objects reused by name</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">Bus</span></code> maps to <code class="docutils literal notranslate"><span class="pre">Bus</span></code>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">v_nom</span></code>, <code class="docutils literal notranslate"><span class="pre">v_mag_pu_min</span></code>, <code class="docutils literal notranslate"><span class="pre">v_mag_pu_max</span></code>, <code class="docutils literal notranslate"><span class="pre">v_mag_pu_set</span></code>, <code class="docutils literal notranslate"><span class="pre">control</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">carrier</span> <span class="pre">==</span> <span class="pre">&quot;DC&quot;</span></code> map to nominal voltage, voltage limits/setpoint, slack
+state, and DC flag.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">buses_t.v_mag_pu_set</span></code> maps to <code class="docutils literal notranslate"><span class="pre">Vm0_prof</span></code>.</p></li>
+<li><p>bus <code class="docutils literal notranslate"><span class="pre">x</span></code>/<code class="docutils literal notranslate"><span class="pre">y</span></code> are transformed using the source CRS for map position; longitude
+and latitude are retained where available.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">country</span></code>, <code class="docutils literal notranslate"><span class="pre">substation</span></code>, and nominal voltage create/reuse <code class="docutils literal notranslate"><span class="pre">Country</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Substation</span></code>, and <code class="docutils literal notranslate"><span class="pre">VoltageLevel</span></code> objects.</p></li>
+</ul>
+<p>Review source coordinate-reference-system metadata before trusting a map view.</p>
+</section>
+<section id="carriers-technologies-and-emissions">
+<h3>Carriers, technologies and emissions<a class="headerlink" href="#carriers-technologies-and-emissions" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>PyPSA field/table</p></th>
+<th class="head"><p>VeraGrid field/object</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">carriers.index</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Technology.name</span></code></p></td>
+<td><p>created once and reused</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">carriers.nice_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Technology.name2</span></code></p></td>
+<td><p>when non-empty</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">carriers.color</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Technology.color</span></code></p></td>
+<td><p>source colour retained</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">carriers.marginal_cost</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Technology.reference_cost</span></code></p></td>
+<td><p>reference metadata, not a device cost override</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">carriers.co2_emissions</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EmissionGas(&quot;CO2&quot;)</span></code> association value</p></td>
+<td><p>rate on generating machines</p></td>
+</tr>
+</tbody>
+</table>
+<p>Each non-empty PyPSA carrier becomes a VeraGrid <code class="docutils literal notranslate"><span class="pre">Technology</span></code> when first used.</p>
+<ul class="simple">
+<li><p>carrier name -&gt; Technology name;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nice_name</span></code> -&gt; Technology alternate name;</p></li>
+<li><p>carrier <code class="docutils literal notranslate"><span class="pre">color</span></code> -&gt; Technology colour;</p></li>
+<li><p>carrier <code class="docutils literal notranslate"><span class="pre">marginal_cost</span></code> -&gt; Technology reference cost.</p></li>
+</ul>
+<p>Generators, loads, and both electrical conversion generators created for fluid
+storage receive the Technology association. FluidNode, FluidPath, Pump and
+Turbine do not own a technology-association container; assigning the association
+to the electrical machines keeps reporting and optimisation associations in the
+native place.</p>
+<p>Carrier <code class="docutils literal notranslate"><span class="pre">co2_emissions</span></code> creates/reuses an <code class="docutils literal notranslate"><span class="pre">EmissionGas</span></code> named <code class="docutils literal notranslate"><span class="pre">CO2</span></code> and is
+associated with generating machines. This imports an emissions <strong>rate</strong>, not a
+system-wide emission cap.</p>
+</section>
+<section id="generators">
+<h3>Generators<a class="headerlink" href="#generators" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>PyPSA field</p></th>
+<th class="head"><p>VeraGrid field/profile</p></th>
+<th class="head"><p>Conversion</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">p_nom</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Snom</span></code></p></td>
+<td><p>MW/MVA source nameplate convention retained</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">p_nom</span> <span class="pre">*</span> <span class="pre">p_min_pu</span></code>, <code class="docutils literal notranslate"><span class="pre">p_nom</span> <span class="pre">*</span> <span class="pre">p_max_pu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Pmin</span></code>, <code class="docutils literal notranslate"><span class="pre">Pmax</span></code></p></td>
+<td><p>MW dispatch interval</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">p_set</span></code>, <code class="docutils literal notranslate"><span class="pre">q_set</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P</span></code>, <code class="docutils literal notranslate"><span class="pre">Q</span></code>, <code class="docutils literal notranslate"><span class="pre">P_prof</span></code>, <code class="docutils literal notranslate"><span class="pre">Q_prof</span></code></p></td>
+<td><p>finite P schedule disables dispatch at that snapshot</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">p_min_pu[t]</span></code>, <code class="docutils literal notranslate"><span class="pre">p_max_pu[t]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Pmin_prof</span></code>, <code class="docutils literal notranslate"><span class="pre">Pmax_prof</span></code></p></td>
+<td><p>multiplied by <code class="docutils literal notranslate"><span class="pre">p_nom</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">marginal_cost[t]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Cost</span></code>, <code class="docutils literal notranslate"><span class="pre">Cost_prof</span></code></p></td>
+<td><p>operating cost</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">status[t]</span></code>, <code class="docutils literal notranslate"><span class="pre">maintenance[t]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">active_prof</span></code></p></td>
+<td><p>maintenance forces inactive</p></td>
+</tr>
+<tr class="row-even"><td><p>ramp/start-up/min-time fields</p></td>
+<td><p>Generator UC/ramp fields</p></td>
+<td><p>active when the corresponding VeraGrid OPF mode is used</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">p_nom_extendable</span></code>, costs, discount rate</p></td>
+<td><p>Investment/InvestmentsGroup</p></td>
+<td><p>planning record</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">Generator</span></code> maps to <code class="docutils literal notranslate"><span class="pre">Generator</span></code>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">p_nom</span> <span class="pre">*</span> <span class="pre">p_min_pu</span></code> and <code class="docutils literal notranslate"><span class="pre">p_nom</span> <span class="pre">*</span> <span class="pre">p_max_pu</span></code> -&gt; MW dispatch limits;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">p_set</span></code>, <code class="docutils literal notranslate"><span class="pre">q_set</span></code>, <code class="docutils literal notranslate"><span class="pre">p_min_pu</span></code>, <code class="docutils literal notranslate"><span class="pre">p_max_pu</span></code>, and <code class="docutils literal notranslate"><span class="pre">marginal_cost</span></code> time series -&gt;
+corresponding VeraGrid profiles;</p></li>
+<li><p>finite <code class="docutils literal notranslate"><span class="pre">p_set[t]</span></code> fixes dispatch at that snapshot; <code class="docutils literal notranslate"><span class="pre">NaN</span></code> leaves it available
+to OPF;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">status</span></code> -&gt; availability profile; <code class="docutils literal notranslate"><span class="pre">maintenance</span></code> disables availability;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">marginal_cost_quadratic</span></code>, start/shutdown cost, min-up/down, and ramp fields
+map to Generator operating fields;</p></li>
+<li><p>extendable <code class="docutils literal notranslate"><span class="pre">p_nom</span></code> imports a native Investment record.</p></li>
+</ul>
+<p>PyPSA <code class="docutils literal notranslate"><span class="pre">e_sum_min/e_sum_max</span></code> cumulative-energy constraints are not yet native
+constraints. <code class="docutils literal notranslate"><span class="pre">committable</span></code> is not treated as a mere “dispatchable” flag; the
+normal VeraGrid unit-commitment formulation must be selected to use commitment
+fields.</p>
+</section>
+<section id="loads">
+<h3>Loads<a class="headerlink" href="#loads" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>PyPSA field</p></th>
+<th class="head"><p>VeraGrid field/profile</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">p_set</span></code>, <code class="docutils literal notranslate"><span class="pre">q_set</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P</span></code>, <code class="docutils literal notranslate"><span class="pre">Q</span></code>, <code class="docutils literal notranslate"><span class="pre">P_prof</span></code>, <code class="docutils literal notranslate"><span class="pre">Q_prof</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">carrier</span></code></p></td>
+<td><p>Technology association</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">active</span></code> / construction state</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">active</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">Load</span></code> maps to <code class="docutils literal notranslate"><span class="pre">Load</span></code>.</p>
+<ul class="simple">
+<li><p>static and time-series <code class="docutils literal notranslate"><span class="pre">p_set</span></code>/<code class="docutils literal notranslate"><span class="pre">q_set</span></code> map directly;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">carrier</span></code> maps to Technology;</p></li>
+<li><p>active state is retained.</p></li>
+</ul>
+</section>
+<section id="lines-and-line-types">
+<h3>Lines and line types<a class="headerlink" href="#lines-and-line-types" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>PyPSA field</p></th>
+<th class="head"><p>VeraGrid field/object</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LineType</span></code> electrical data</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SequenceLineType</span></code></p></td>
+<td><p>reusable line template</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code>, <code class="docutils literal notranslate"><span class="pre">length</span></code></p></td>
+<td><p>Line template application</p></td>
+<td><p>or explicit R/X/B route</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">r</span></code>, <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">g</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Line</span></code> electrical design data</p></td>
+<td><p>when no type is supplied</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">s_nom</span> <span class="pre">*</span> <span class="pre">s_max_pu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rate</span></code></p></td>
+<td><p>operating limit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">s_max_pu[t]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rate_prof</span></code></p></td>
+<td><p>snapshot operating limit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_parallel</span></code></p></td>
+<td><p>Lines and BranchGroup</p></td>
+<td><p>integer copies or fractional equivalent</p></td>
+</tr>
+</tbody>
+</table>
+<p>PyPSA <code class="docutils literal notranslate"><span class="pre">LineType</span></code> maps to <code class="docutils literal notranslate"><span class="pre">SequenceLineType</span></code>. A <code class="docutils literal notranslate"><span class="pre">Line</span></code> maps to native <code class="docutils literal notranslate"><span class="pre">Line</span></code>,
+using its type where present or its explicit impedance/shunt data otherwise.
+<code class="docutils literal notranslate"><span class="pre">s_max_pu</span></code> maps to the operating thermal rating and profile.</p>
+<p><code class="docutils literal notranslate"><span class="pre">num_parallel</span></code> is handled physically:</p>
+<ul class="simple">
+<li><p>integer <code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">&gt;</span> <span class="pre">1</span></code>: VeraGrid creates <code class="docutils literal notranslate"><span class="pre">N</span></code> separate, identical Lines, named
+<code class="docutils literal notranslate"><span class="pre">name-1</span></code>, <code class="docutils literal notranslate"><span class="pre">name-2</span></code>, …, in a shared <code class="docutils literal notranslate"><span class="pre">BranchGroup</span></code>;</p></li>
+<li><p>fractional positive values: VeraGrid creates one exact electrical equivalent
+(<code class="docutils literal notranslate"><span class="pre">R</span></code>/<code class="docutils literal notranslate"><span class="pre">X</span></code> divided by multiplier, shunt <code class="docutils literal notranslate"><span class="pre">B</span></code> multiplied by multiplier, rating
+scaled accordingly);</p></li>
+<li><p>zero: the source row is skipped as a no-conductor placeholder, rather than
+becoming a fabricated conducting line.</p></li>
+</ul>
+<p>Line capacity expansion imports an Investment record. PyPSA topology/subnetwork
+metadata is not a separate native object.</p>
+</section>
+<section id="transformers">
+<h3>Transformers<a class="headerlink" href="#transformers" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>PyPSA field</p></th>
+<th class="head"><p>VeraGrid target</p></th>
+<th class="head"><p>Conversion</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>transformer type data</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TransformerType</span></code></p></td>
+<td><p>nameplate/impedance information</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">r</span></code>, <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">g</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Transformer2W</span></code></p></td>
+<td><p>explicit electrical data</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tap_ratio</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tap_module</span></code></p></td>
+<td><p>per unit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">phase_shift</span></code>, <code class="docutils literal notranslate"><span class="pre">phase_shift[t]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tap_phase</span></code>, <code class="docutils literal notranslate"><span class="pre">tap_phase_prof</span></code></p></td>
+<td><p>degrees -&gt; radians</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">s_nom</span> <span class="pre">*</span> <span class="pre">s_max_pu</span></code>, <code class="docutils literal notranslate"><span class="pre">s_max_pu[t]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rate</span></code>, <code class="docutils literal notranslate"><span class="pre">rate_prof</span></code></p></td>
+<td><p>MVA operating limit</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">TransformerType</span></code> maps to <code class="docutils literal notranslate"><span class="pre">TransformerType</span></code>; two-winding <code class="docutils literal notranslate"><span class="pre">Transformer</span></code> maps to
+<code class="docutils literal notranslate"><span class="pre">Transformer2W</span></code>.</p>
+<ul class="simple">
+<li><p>impedance, shunt, rating and parallel circuits map;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">s_max_pu[t]</span></code> maps to <code class="docutils literal notranslate"><span class="pre">rate_prof</span></code>;</p></li>
+<li><p>static and time-series <code class="docutils literal notranslate"><span class="pre">phase_shift</span></code> are converted from degrees to radians
+and map to controllable phase taps;</p></li>
+<li><p>capacity expansion imports Investment data.</p></li>
+</ul>
+<p>PyPSA transformer phase shifting is supported. Review unusual tap-position or
+control policies after import if their behaviour depends on a PyPSA-specific
+controller rather than an explicit phase-shift value.</p>
+</section>
+<section id="shunt-impedances">
+<h3>Shunt impedances<a class="headerlink" href="#shunt-impedances" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>PyPSA field</p></th>
+<th class="head"><p>VeraGrid target</p></th>
+<th class="head"><p>Conversion</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">g</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code> in Siemens</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Shunt.G</span></code>, <code class="docutils literal notranslate"><span class="pre">Shunt.B</span></code></p></td>
+<td><p>converted at bus nominal voltage</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">ShuntImpedance</span></code> maps to <code class="docutils literal notranslate"><span class="pre">Shunt</span></code>. PyPSA Siemens are converted at bus nominal
+voltage into VeraGrid MW/MVAr conductance and susceptance quantities.</p>
+</section>
+<section id="electrical-links-and-hvdc-do-not-call-every-link-a-cable">
+<h3>Electrical Links and HVDC: do not call every Link a cable<a class="headerlink" href="#electrical-links-and-hvdc-do-not-call-every-link-a-cable" title="Link to this heading"></a></h3>
+<p>PyPSA <code class="docutils literal notranslate"><span class="pre">Link</span></code> is generic process plumbing. It is not automatically an HVDC cable,
+a VSC, a pipe, an electrolyser, or a turbine. We classify it by carrier and by
+what exists at each endpoint before creating anything.</p>
+<p><strong>DC/HVDC electrical Links</strong> (<code class="docutils literal notranslate"><span class="pre">carrier</span></code> empty, <code class="docutils literal notranslate"><span class="pre">dc</span></code>, or <code class="docutils literal notranslate"><span class="pre">hvdc</span></code>) map to
+<code class="docutils literal notranslate"><span class="pre">HvdcLine</span></code>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>PyPSA Link field</p></th>
+<th class="head"><p>VeraGrid target</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bus0</span></code>, <code class="docutils literal notranslate"><span class="pre">bus1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HvdcLine.bus_from</span></code>, <code class="docutils literal notranslate"><span class="pre">bus_to</span></code></p></td>
+<td><p>electrical endpoints</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">p_nom</span></code>, <code class="docutils literal notranslate"><span class="pre">p_min_pu</span></code>, <code class="docutils literal notranslate"><span class="pre">p_max_pu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rate</span></code></p></td>
+<td><p>symmetric envelope uses largest absolute bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">p_set</span></code>, <code class="docutils literal notranslate"><span class="pre">p_set[t]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Pset</span></code>, <code class="docutils literal notranslate"><span class="pre">Pset_prof</span></code></p></td>
+<td><p>schedule</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">p_min_pu[t]</span></code>, <code class="docutils literal notranslate"><span class="pre">p_max_pu[t]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rate_prof</span></code></p></td>
+<td><p>snapshot rating</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">marginal_cost[t]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Cost</span></code>, <code class="docutils literal notranslate"><span class="pre">Cost_prof</span></code></p></td>
+<td><p>operating cost</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">status[t]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">active_prof</span></code></p></td>
+<td><p>availability</p></td>
+</tr>
+<tr class="row-even"><td><p>expansion fields</p></td>
+<td><p>Investment</p></td>
+<td><p>capacity planning record</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">p_nom</span></code>, <code class="docutils literal notranslate"><span class="pre">p_min_pu</span></code>, <code class="docutils literal notranslate"><span class="pre">p_max_pu</span></code> -&gt; symmetric native rating envelope;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">p_set</span></code>, marginal cost, status, and limit profiles map;</p></li>
+<li><p>extendable capacity imports Investment data.</p></li>
+</ul>
+<p>PyPSA Link efficiency is deliberately <strong>not</strong> converted to cable resistance.
+It is a process/terminal efficiency, not an ohmic cable parameter. Turning one
+into the other would be numerology, not modelling.</p>
+<p>Multi-terminal electrical Links become an HVDC star: an artificial DC hub plus
+one input and one output branch per output bus. Output ratings and schedules
+are efficiency-scaled. This preserves a usable electrical topology, but a fresh
+VeraGrid OPF cannot enforce PyPSA’s exact one-variable fixed output ratios.</p>
+</section>
+<section id="storageunit-and-store-the-energy-state-gets-a-real-topology">
+<h3>StorageUnit and Store: the energy state gets a real topology<a class="headerlink" href="#storageunit-and-store-the-energy-state-gets-a-real-topology" title="Link to this heading"></a></h3>
+<p>Both PyPSA <code class="docutils literal notranslate"><span class="pre">StorageUnit</span></code> and <code class="docutils literal notranslate"><span class="pre">Store</span></code> map to a virtual-fluid topology. The
+canonical basis is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1 MWh stored energy = 1 hm3 virtual fluid = 1,000,000 m3
+</pre></div>
+</div>
+<p>The units are virtual. Nobody is claiming that a battery is a lake. We use the
+fluid subsystem because it already has the exact ingredients an energy state
+needs: a level, inflow, loss, a charging machine, a discharging machine, and
+proper time-series bounds.</p>
+<p>For every imported storage element, VeraGrid creates:</p>
+<ol class="arabic simple">
+<li><p>a <code class="docutils literal notranslate"><span class="pre">FluidNode</span></code> for the energy state;</p></li>
+<li><p>a positive-P Generator and <code class="docutils literal notranslate"><span class="pre">FluidTurbine</span></code> for discharge;</p></li>
+<li><p>a negative-P Generator and <code class="docutils literal notranslate"><span class="pre">FluidPump</span></code> for charge.</p></li>
+</ol>
+<p>Mapping details:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>PyPSA field</p></th>
+<th class="head"><p>VeraGrid target</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">p_nom</span> <span class="pre">*</span> <span class="pre">max_hours</span></code> / <code class="docutils literal notranslate"><span class="pre">e_nom</span></code></p></td>
+<td><p>FluidNode nominal level</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">state_of_charge_initial</span></code> / <code class="docutils literal notranslate"><span class="pre">e_initial</span></code></p></td>
+<td><p>FluidNode initial level</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">p_min_pu</span></code>, <code class="docutils literal notranslate"><span class="pre">p_max_pu</span></code></p></td>
+<td><p>pump/turbine power and flow limits</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">efficiency_store</span></code>, <code class="docutils literal notranslate"><span class="pre">efficiency_dispatch</span></code></p></td>
+<td><p>pump/turbine efficiency</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inflow[t]</span></code></p></td>
+<td><p>FluidNode inflow profile</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">standing_loss[t]</span></code></p></td>
+<td><p>FluidNode <code class="docutils literal notranslate"><span class="pre">loss_factor_prof</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">state_of_charge_set[t]</span></code>, <code class="docutils literal notranslate"><span class="pre">e_set[t]</span></code></p></td>
+<td><p>equal FluidNode min/max SoC bounds</p></td>
+</tr>
+<tr class="row-odd"><td><p>Store <code class="docutils literal notranslate"><span class="pre">e_min_pu[t]</span></code>, <code class="docutils literal notranslate"><span class="pre">e_max_pu[t]</span></code></p></td>
+<td><p>FluidNode SoC profiles</p></td>
+</tr>
+<tr class="row-even"><td><p>StorageUnit <code class="docutils literal notranslate"><span class="pre">spill_cost[t]</span></code></p></td>
+<td><p>FluidNode spillage-cost profile</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">p_dispatch_set[t]</span></code>, <code class="docutils literal notranslate"><span class="pre">p_store_set[t]</span></code></p></td>
+<td><p>separate discharge/charge schedules</p></td>
+</tr>
+</tbody>
+</table>
+<p>The storage recurrence is therefore:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>level[t] = (1 - loss_factor[t]) ** elapsed_hours * level[t-1]
+           + inflow + pump_flow - turbine_flow - spillage
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">loss_factor</span> <span class="pre">=</span> <span class="pre">0</span></code> means no standing loss; <code class="docutils literal notranslate"><span class="pre">0.05</span></code> means 5% of stored level is
+lost per hour. It maps directly from PyPSA <code class="docutils literal notranslate"><span class="pre">standing_loss</span></code>.</p>
+<p>PyPSA <code class="docutils literal notranslate"><span class="pre">Store</span></code> has energy capacity but no converter nameplate. When no schedule
+reveals a useful power envelope, the importer uses a broad virtual conversion
+rating. Review and set a physical converter rating before relying on a new OPF.</p>
+</section>
+<section id="non-electric-links-and-fluidpath-a-pipe-is-a-pipe">
+<h3>Non-electric Links and FluidPath: a pipe is a pipe<a class="headerlink" href="#non-electric-links-and-fluidpath-a-pipe-is-a-pipe" title="Link to this heading"></a></h3>
+<p>A Link between two <strong>non-electric</strong> buses which each resolve uniquely to an
+imported virtual FluidNode maps to <code class="docutils literal notranslate"><span class="pre">FluidPath</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>PyPSA Link field</p></th>
+<th class="head"><p>FluidPath field/profile</p></th>
+<th class="head"><p>Conversion</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bus0</span></code>, <code class="docutils literal notranslate"><span class="pre">bus1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">source</span></code>, <code class="docutils literal notranslate"><span class="pre">target</span></code></p></td>
+<td><p>resolved virtual FluidNodes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">p_nom</span> <span class="pre">*</span> <span class="pre">p_min_pu</span></code>, <code class="docutils literal notranslate"><span class="pre">p_nom</span> <span class="pre">*</span> <span class="pre">p_max_pu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">min_flow</span></code>, <code class="docutils literal notranslate"><span class="pre">max_flow</span></code></p></td>
+<td><p>MW -&gt; virtual m3/s</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">p_min_pu[t]</span></code>, <code class="docutils literal notranslate"><span class="pre">p_max_pu[t]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">min_flow_prof</span></code>, <code class="docutils literal notranslate"><span class="pre">max_flow_prof</span></code></p></td>
+<td><p>MW -&gt; virtual m3/s</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">efficiency</span></code>, <code class="docutils literal notranslate"><span class="pre">efficiency[t]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">loss_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">loss_factor_prof</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">efficiency</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">p_nom</span></code>, <code class="docutils literal notranslate"><span class="pre">p_min_pu</span></code>, <code class="docutils literal notranslate"><span class="pre">p_max_pu</span></code> -&gt; path flow limits;</p></li>
+<li><p>dynamic <code class="docutils literal notranslate"><span class="pre">p_min_pu</span></code>/<code class="docutils literal notranslate"><span class="pre">p_max_pu</span></code> -&gt; flow-limit profiles;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">efficiency</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">loss_factor</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">efficiency</span></code> (per transfer, not per hour);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">efficiency[t]</span></code> -&gt; FluidPath loss-factor profile.</p></li>
+</ul>
+<p>The imported path follows PyPSA’s oriented terminal equation, not an invented
+physical pipe law. For its signed path flow <code class="docutils literal notranslate"><span class="pre">f</span></code>, the source terminal carries
+<code class="docutils literal notranslate"><span class="pre">f</span></code> and the target terminal carries <code class="docutils literal notranslate"><span class="pre">(1-loss_factor)*f</span></code>. This is one affine
+constraint even when <code class="docutils literal notranslate"><span class="pre">f</span></code> becomes negative; therefore the importer adds no
+direction binary and keeps the PyPSA LP behaviour. It also means a reversed
+flow uses the same orientation-defined efficiency, exactly as PyPSA Link does.</p>
+<p>If the intended asset is a physically symmetric bidirectional pipe, that is a
+different model: the receiving end changes with the sign of the flow. That
+requires a direction disjunction (binary variables) or a deliberately relaxed
+loss model. Do not silently call that PyPSA-compatible behaviour.</p>
+<p>An electricity-to-fluid Link is <strong>not</strong> a FluidPath: it needs a <code class="docutils literal notranslate"><span class="pre">FluidP2X</span></code> to
+consume electrical power. A fluid-to-electric Link needs a <code class="docutils literal notranslate"><span class="pre">FluidTurbine</span></code> to
+inject electrical power. A path alone cannot make power disappear from an AC
+bus or appear at one. Those boundary conversions are reported for review rather
+than dressed up as carrier-only transport.</p>
+</section>
+</section>
+<section id="investments">
+<h2>Investments<a class="headerlink" href="#investments" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>PyPSA field</p></th>
+<th class="head"><p>VeraGrid target</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">*_extendable</span></code></p></td>
+<td><p>Investment existence</p></td>
+<td><p>only when extension is enabled</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">*_nom</span></code>, <code class="docutils literal notranslate"><span class="pre">*_nom_opt</span></code></p></td>
+<td><p>Investment value</p></td>
+<td><p>target device property depends on component</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">capital_cost</span></code></p></td>
+<td><p>Investment <code class="docutils literal notranslate"><span class="pre">CAPEX</span></code></p></td>
+<td><p>scaled for parallel circuits when required</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">discount_rate</span></code></p></td>
+<td><p>InvestmentsGroup discount rate</p></td>
+<td><p>p.u. -&gt; percent</p></td>
+</tr>
+<tr class="row-even"><td><p>component type + discount rate</p></td>
+<td><p>InvestmentsGroup key</p></td>
+<td><p>avoids mixing economics</p></td>
+</tr>
+</tbody>
+</table>
+<p>Extendable Generator, StorageUnit, Store, Line, Link and Transformer capacity
+creates VeraGrid Investment records. PyPSA discount rates are converted from
+per-unit to percent and investment groups are separated by component type and
+discount rate, so assets with different economic assumptions are not merged.</p>
+<p>Discrete <code class="docutils literal notranslate"><span class="pre">p_nom_mod</span></code>, piecewise investment costs, build-year/lifetime planning,
+and full multi-investment-period optimisation remain planning-model work rather
+than one-to-one operational imports.</p>
+</section>
+<section id="global-constraints-and-results">
+<h2>Global constraints and results<a class="headerlink" href="#global-constraints-and-results" title="Link to this heading"></a></h2>
+<p>PyPSA global constraints are logged but not imported as native policy objects.
+This includes CO2 caps, primary-energy constraints and technology-expansion
+limits. Emission rates are retained, but a system-wide cap must currently be
+recreated in a VeraGrid planning workflow.</p>
+<p>PyPSA solved dispatch, branch flows, dual values and other result tables are
+not treated as a native VeraGrid result session. Import the network and rerun
+the desired VeraGrid study; use source result tables separately for comparison.</p>
+</section>
+<section id="migration-checklist">
+<h2>Migration checklist<a class="headerlink" href="#migration-checklist" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Open/import the <code class="docutils literal notranslate"><span class="pre">.nc</span></code> and inspect every warning.</p></li>
+<li><p>Check bus count, AC-line count, HVDC count, generators, FluidNodes, Pumps,
+Turbines and FluidPaths against the source component tables.</p></li>
+<li><p>Review every source Link: electrical HVDC, carrier transport, and
+electricity-to-fluid conversions have different native representations.</p></li>
+<li><p>Set physical Store converter ratings where PyPSA supplied no power limit.</p></li>
+<li><p>Recreate global policy constraints and snapshot weighting if they matter.</p></li>
+<li><p>Run a power flow first, then a time-series OPF.</p></li>
+<li><p>Compare bus injections, line loading, storage state trajectories, and total
+generation cost over matching snapshots.</p></li>
+<li><p>Save the reviewed circuit as <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code>; retain the source <code class="docutils literal notranslate"><span class="pre">.nc</span></code> and the
+import log as provenance.</p></li>
+</ol>
+</section>
+<section id="conversion-limitations">
+<h2>Conversion limitations<a class="headerlink" href="#conversion-limitations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Exact fixed output ratios for multi-terminal electrical Links are not imposed
+in a fresh VeraGrid OPF;</p></li>
+<li><p>lectricity-to-fluid and fluid-to-electric PyPSA Links need explicit P2X or
+Turbine conversion support/review;</p></li>
+<li><p>Cyclic end-of-horizon storage state has no automatic native terminal
+constraint yet;</p></li>
+<li><p>Global constraints, cumulative generator energy budgets, snapshot objective
+weighting, and full multi-period planning semantics require manual/native
+planning setup;</p></li>
+<li><p>A lossy imported FluidPath remains an LP because it preserves PyPSA’s
+orientation-defined affine Link equation. A future symmetric physical pipe
+model would require direction logic when its loss is non-zero.</p></li>
+</ul>
+<p>These are not hidden. The importer reports them where it can. Do not “fix” a
+warning by deleting source data or setting everything to one; decide what the
+physical model is first, then make the native topology say that.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

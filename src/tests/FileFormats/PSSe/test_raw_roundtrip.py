@@ -47,10 +47,10 @@ def run_import_export_test(import_path: str, export_fname: str, version=33):
 
     # RAW model import to MultiCircuit
     circuit_1 = gc.FileOpen(file_name=import_path, options=FileOpenOptions()).open()
-    nc_1 = gc.compile_numerical_circuit_at(circuit_1)
+    nc_1 = gc.compile_numerical_circuit_at(circuit_1, scn_idx=0)
 
     # pf_options = PowerFlowOptions()
-    pf_results = gc.power_flow(circuit_1)
+    pf_results = gc.power_flow(circuit_1, scn_idx=0)
 
     pf_session_data = DriverToSave(name="powerflow results",
                                    tpe=SimulationTypes.PowerFlow_run,
@@ -65,7 +65,7 @@ def run_import_export_test(import_path: str, export_fname: str, version=33):
     else:
         raise ValueError(f"Unsupported PSSE export suffix: {export_suffix}")
 
-    options = FileSavingOptions(file_type=export_file_type)
+    options = FileSavingOptions(file_type=export_file_type, scn_idx=0)
     options.raw_version = version
     options.sessions_data.append(pf_session_data)
 
@@ -75,7 +75,7 @@ def run_import_export_test(import_path: str, export_fname: str, version=33):
     raw_export.save()
 
     circuit_2 = gc.FileOpen(file_name=export_fname, options=FileOpenOptions()).open()
-    nc_2 = gc.compile_numerical_circuit_at(circuit_2)
+    nc_2 = gc.compile_numerical_circuit_at(circuit_2, scn_idx=0)
 
     ok, logger = circuit_1.compare_circuits(circuit_2)
 

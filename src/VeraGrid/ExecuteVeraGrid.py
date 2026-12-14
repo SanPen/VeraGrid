@@ -5,6 +5,7 @@
 import os
 import sys
 import ctypes
+import ctypes.util
 import platform
 import threading
 
@@ -21,7 +22,7 @@ from VeraGrid.Gui.Main.VeraGridMain import runVeraGrid
 # set the app name
 APP_NAME = "veragrid"
 
-if platform.system() == 'Windows' or os.name == 'nt':
+if sys.platform == "win32":
     # this makes the icon display properly under windows
     myappid = u'mycompany.myproduct.subproduct.version'  # arbitrary string
     ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(myappid)

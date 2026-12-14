@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Devices.Diagrams.schematic_diagram &mdash; VeraGrid 6.7.12 documentation</title>
+  <title>VeraGridEngine.Devices.Diagrams.schematic_diagram &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=b2832fc1"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -55,9 +56,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -75,7 +80,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -108,9 +113,13 @@
 <span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
 <span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Tuple</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Diagrams.base_diagram</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseDiagram</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Diagrams.diagram_group</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiagramGroup</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Diagrams.diagram_virtual_node</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiagramVirtualNode</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Diagrams.graphic_location</span><span class="w"> </span><span class="kn">import</span> <span class="n">GraphicLocation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Diagrams.schematic_layout</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">build_default_branch_route</span><span class="p">,</span>
                                                               <span class="n">build_explicit_attachment_slot_key</span><span class="p">,</span>
                                                               <span class="n">copy_layout_metadata</span><span class="p">,</span> <span class="n">get_attachment</span><span class="p">,</span>
@@ -141,18 +150,38 @@
                                          <span class="n">SchematicRouteKind</span><span class="p">)</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.multi_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiCircuit</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Substation.bus</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bus</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ALL_DEV_TYPES</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Parents.branch_parent</span><span class="w"> </span><span class="kn">import</span> <span class="n">BranchParent</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Fluid.fluid_path</span><span class="w"> </span><span class="kn">import</span> <span class="n">FluidPath</span>
+
+<span class="n">BRANCH_PARENT_DEVICE_TYPES</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="n">DeviceType</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span>
+    <span class="n">DeviceType</span><span class="o">.</span><span class="n">LineDevice</span><span class="p">,</span>
+    <span class="n">DeviceType</span><span class="o">.</span><span class="n">DCLineDevice</span><span class="p">,</span>
+    <span class="n">DeviceType</span><span class="o">.</span><span class="n">Transformer2WDevice</span><span class="p">,</span>
+    <span class="n">DeviceType</span><span class="o">.</span><span class="n">WindingDevice</span><span class="p">,</span>
+    <span class="n">DeviceType</span><span class="o">.</span><span class="n">SwitchDevice</span><span class="p">,</span>
+    <span class="n">DeviceType</span><span class="o">.</span><span class="n">SeriesReactanceDevice</span><span class="p">,</span>
+    <span class="n">DeviceType</span><span class="o">.</span><span class="n">HVDCLineDevice</span><span class="p">,</span>
+    <span class="n">DeviceType</span><span class="o">.</span><span class="n">VscDevice</span><span class="p">,</span>
+    <span class="n">DeviceType</span><span class="o">.</span><span class="n">LccDevice</span><span class="p">,</span>
+    <span class="n">DeviceType</span><span class="o">.</span><span class="n">UpfcDevice</span><span class="p">,</span>
+    <span class="n">DeviceType</span><span class="o">.</span><span class="n">TcscDevice</span><span class="p">,</span>
+    <span class="n">DeviceType</span><span class="o">.</span><span class="n">SsscDevice</span><span class="p">,</span>
+    <span class="n">DeviceType</span><span class="o">.</span><span class="n">IpfcDevice</span><span class="p">,</span>
+<span class="p">})</span>
 
 
 <div class="viewcode-block" id="get_attachment_owner_kind">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.get_attachment_owner_kind">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_attachment_owner_kind</span><span class="p">(</span><span class="n">owner_device</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SchematicAttachmentOwnerKind</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Map node device types to persisted attachment slot prefixes.</span>
 
 <span class="sd">    :param owner_device: Endpoint owner device.</span>
 <span class="sd">    :return: Typed slot prefix such as ``BUS`` or ``FLUID``.</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">owner_device</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">None</span>
     <span class="k">elif</span> <span class="n">owner_device</span><span class="o">.</span><span class="n">device_type</span> <span class="o">==</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">BusDevice</span><span class="p">:</span>
@@ -170,13 +199,13 @@
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.get_default_attachment_side">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_default_attachment_side</span><span class="p">(</span><span class="n">owner_kind</span><span class="p">:</span> <span class="n">SchematicAttachmentOwnerKind</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
                                 <span class="n">endpoint</span><span class="p">:</span> <span class="n">SchematicBranchEndpoint</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SchematicAttachmentSide</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Choose the compatibility default side for one endpoint.</span>
 
 <span class="sd">    :param owner_kind: Typed owner kind.</span>
 <span class="sd">    :param endpoint: Typed branch endpoint.</span>
 <span class="sd">    :return: Typed compatibility side.</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">owner_kind</span> <span class="o">==</span> <span class="n">SchematicAttachmentOwnerKind</span><span class="o">.</span><span class="n">BUS</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">SchematicAttachmentSide</span><span class="o">.</span><span class="n">BOTTOM</span>
     <span class="k">elif</span> <span class="n">endpoint</span> <span class="o">==</span> <span class="n">SchematicBranchEndpoint</span><span class="o">.</span><span class="n">FROM</span><span class="p">:</span>
@@ -193,12 +222,12 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">get_side_from_slot_tuple</span><span class="p">(</span>
         <span class="n">slot_tuple</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">SchematicAttachmentOwnerKind</span><span class="p">,</span> <span class="n">SchematicAttachmentSide</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SchematicAttachmentSide</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Convert one explicit slot tuple into a typed compatibility side.</span>
 
 <span class="sd">    :param slot_tuple: Parsed explicit slot tuple.</span>
 <span class="sd">    :return: Typed side when the tuple is present and valid.</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">slot_tuple</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">None</span>
     <span class="k">else</span><span class="p">:</span>
@@ -211,14 +240,14 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">build_explicit_attachment_slot</span><span class="p">(</span><span class="n">owner_kind</span><span class="p">:</span> <span class="n">SchematicAttachmentOwnerKind</span><span class="p">,</span>
                                    <span class="n">side</span><span class="p">:</span> <span class="n">SchematicAttachmentSide</span><span class="p">,</span>
                                    <span class="n">order</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SchematicExplicitAttachmentSlot</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Build one typed explicit attachment slot for runtime use.</span>
 
 <span class="sd">    :param owner_kind: Typed owner kind.</span>
 <span class="sd">    :param side: Typed attachment side.</span>
 <span class="sd">    :param order: One-based slot order.</span>
 <span class="sd">    :return: Typed explicit attachment slot.</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">SchematicExplicitAttachmentSlot</span><span class="p">(</span><span class="n">owner_kind</span><span class="o">=</span><span class="n">owner_kind</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="n">side</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="n">order</span><span class="p">)</span></div>
 
 
@@ -226,33 +255,527 @@
 <div class="viewcode-block" id="SchematicDiagram">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SchematicDiagram</span><span class="p">(</span><span class="n">BaseDiagram</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Diagram</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;_groups&#39;</span><span class="p">,</span> <span class="s1">&#39;_grouped_overview&#39;</span><span class="p">,</span> <span class="s1">&#39;_virtual_nodes&#39;</span><span class="p">,</span> <span class="s1">&#39;orthogonal_grid_enabled&#39;</span><span class="p">,</span> <span class="s1">&#39;orthogonal_grid_spacing&#39;</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idtag</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">''</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idtag</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 
 <span class="sd">        :param name: Diagram name</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">BaseDiagram</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span>
             <span class="n">idtag</span><span class="o">=</span><span class="n">idtag</span><span class="p">,</span>
             <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
             <span class="n">diagram_type</span><span class="o">=</span><span class="n">DiagramType</span><span class="o">.</span><span class="n">Schematic</span>
         <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">DiagramGroup</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_virtual_nodes</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">DiagramVirtualNode</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_grouped_overview</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">orthogonal_grid_enabled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">orthogonal_grid_spacing</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">20.0</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">grouped_overview</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether collapsed groups are rendered without their member graphics.</span>
+
+<span class="sd">        :return: Whether this schematic uses a grouped overview.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_grouped_overview</span>
+
+    <span class="nd">@grouped_overview</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">grouped_overview</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set whether the schematic uses a grouped overview.</span>
+
+<span class="sd">        :param value: Whether to render collapsed groups directly.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_grouped_overview</span> <span class="o">=</span> <span class="n">value</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">groups</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">DiagramGroup</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the group collection without exposing its mutable container.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">virtual_nodes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">DiagramVirtualNode</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the diagram-owned external endpoint records.</span>
+
+<span class="sd">        :return: Virtual nodes in this schematic.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_virtual_nodes</span><span class="p">)</span>
+
+<div class="viewcode-block" id="SchematicDiagram.add_virtual_node">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.add_virtual_node">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_virtual_node</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">:</span> <span class="n">DiagramVirtualNode</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add an external endpoint if its buses are not already represented.</span>
+
+<span class="sd">        :param node: Virtual endpoint to add.</span>
+<span class="sd">        :return: Whether the node was added.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">ids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="o">.</span><span class="n">idtag</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_virtual_nodes</span><span class="p">}</span>
+        <span class="n">assigned</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">bus_id</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_virtual_nodes</span> <span class="k">for</span> <span class="n">bus_id</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">}</span>
+        <span class="n">buses</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ids</span> <span class="ow">and</span> <span class="n">buses</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">buses</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">buses</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">assigned</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_virtual_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span></div>
+
+
+<div class="viewcode-block" id="SchematicDiagram.remove_virtual_node">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.remove_virtual_node">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">remove_virtual_node</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">:</span> <span class="n">DiagramVirtualNode</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Remove a diagram endpoint after its represented buses become visible.</span>
+
+<span class="sd">        :param node: Virtual endpoint to remove.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">node</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_virtual_nodes</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_virtual_nodes</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
+
+
+<div class="viewcode-block" id="SchematicDiagram.add_virtual_nodes">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.add_virtual_nodes">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_virtual_nodes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodes</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">DiagramVirtualNode</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">DiagramVirtualNode</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add valid virtual endpoints using one membership lookup.</span>
+
+<span class="sd">        :param nodes: Endpoints to add.</span>
+<span class="sd">        :return: Endpoints accepted into this schematic.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">ids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="o">.</span><span class="n">idtag</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_virtual_nodes</span><span class="p">}</span>
+        <span class="n">assigned</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">bus_id</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_virtual_nodes</span> <span class="k">for</span> <span class="n">bus_id</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">}</span>
+        <span class="n">accepted</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">DiagramVirtualNode</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">:</span>
+            <span class="n">buses</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ids</span> <span class="ow">and</span> <span class="n">buses</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">buses</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">buses</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">assigned</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_virtual_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+                <span class="n">accepted</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+                <span class="n">ids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">idtag</span><span class="p">)</span>
+                <span class="n">assigned</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">buses</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">accepted</span></div>
+
+
+<div class="viewcode-block" id="SchematicDiagram.add_boundary_branches">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.add_boundary_branches">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_boundary_branches</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Include circuit branches that cross the boundary of a partial schematic.</span>
+
+<span class="sd">        :param circuit: Circuit containing their electrical connections.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># Only add crossings: unrelated branches and deliberately absent buses remain absent.</span>
+        <span class="k">for</span> <span class="n">branch_list</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">get_branch_lists</span><span class="p">(</span><span class="n">add_vsc</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">add_hvdc</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">add_switch</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">branch</span> <span class="ow">in</span> <span class="n">branch_list</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">branch</span><span class="o">.</span><span class="n">bus_from</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">branch</span><span class="o">.</span><span class="n">bus_to</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">buses</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Bus</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">branch</span><span class="o">.</span><span class="n">bus_from</span><span class="p">,</span> <span class="n">branch</span><span class="o">.</span><span class="n">bus_to</span><span class="p">]</span>
+                    <span class="k">if</span> <span class="n">branch</span><span class="o">.</span><span class="n">device_type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">VscDevice</span><span class="p">,</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">LccDevice</span><span class="p">)</span> <span class="ow">and</span> <span class="n">branch</span><span class="o">.</span><span class="n">bus_dc_n</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">buses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">branch</span><span class="o">.</span><span class="n">bus_dc_n</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="n">present</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">query_point</span><span class="p">(</span><span class="n">bus</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">bus</span> <span class="ow">in</span> <span class="n">buses</span><span class="p">]</span>
+                    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">present</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">present</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">query_point</span><span class="p">(</span><span class="n">branch</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">set_point</span><span class="p">(</span><span class="n">branch</span><span class="p">,</span> <span class="n">GraphicLocation</span><span class="p">(</span><span class="n">api_object</span><span class="o">=</span><span class="n">branch</span><span class="p">))</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+        <span class="c1"># Multi-winding transformers need their symbol and all winding records to show a boundary.</span>
+        <span class="k">for</span> <span class="n">transformers</span> <span class="ow">in</span> <span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">get_transformers3w</span><span class="p">(),</span> <span class="n">circuit</span><span class="o">.</span><span class="n">get_transformers_nw</span><span class="p">()):</span>
+            <span class="k">for</span> <span class="n">transformer</span> <span class="ow">in</span> <span class="n">transformers</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">transformer</span><span class="o">.</span><span class="n">device_type</span> <span class="o">==</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">Transformer3WDevice</span><span class="p">:</span>
+                    <span class="n">terminals</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Bus</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">transformer</span><span class="o">.</span><span class="n">bus1</span><span class="p">,</span> <span class="n">transformer</span><span class="o">.</span><span class="n">bus2</span><span class="p">,</span> <span class="n">transformer</span><span class="o">.</span><span class="n">bus3</span><span class="p">]</span>
+                    <span class="n">windings</span> <span class="o">=</span> <span class="p">[</span><span class="n">transformer</span><span class="o">.</span><span class="n">winding1</span><span class="p">,</span> <span class="n">transformer</span><span class="o">.</span><span class="n">winding2</span><span class="p">,</span> <span class="n">transformer</span><span class="o">.</span><span class="n">winding3</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">terminals</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">buses</span><span class="p">)</span>
+                    <span class="n">windings</span> <span class="o">=</span> <span class="n">transformer</span><span class="o">.</span><span class="n">windings</span>
+                <span class="n">present</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">query_point</span><span class="p">(</span><span class="n">bus</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">bus</span> <span class="ow">in</span> <span class="n">terminals</span><span class="p">]</span>
+                <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">present</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">present</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">query_point</span><span class="p">(</span><span class="n">transformer</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">anchor</span><span class="p">:</span> <span class="n">GraphicLocation</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+                        <span class="k">for</span> <span class="n">bus</span> <span class="ow">in</span> <span class="n">terminals</span><span class="p">:</span>
+                            <span class="k">if</span> <span class="n">bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                                <span class="n">location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">query_point</span><span class="p">(</span><span class="n">bus</span><span class="p">)</span>
+                                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">location</span><span class="p">,</span> <span class="n">GraphicLocation</span><span class="p">):</span>
+                                    <span class="n">anchor</span> <span class="o">=</span> <span class="n">location</span>
+                                <span class="k">else</span><span class="p">:</span>
+                                    <span class="k">pass</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="k">pass</span>
+                        <span class="k">if</span> <span class="n">anchor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">set_point</span><span class="p">(</span><span class="n">transformer</span><span class="p">,</span> <span class="n">GraphicLocation</span><span class="p">(</span><span class="n">api_object</span><span class="o">=</span><span class="n">transformer</span><span class="p">,</span>
+                                                                           <span class="n">x</span><span class="o">=</span><span class="n">anchor</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="mf">200.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">anchor</span><span class="o">.</span><span class="n">y</span><span class="p">))</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="k">for</span> <span class="n">winding</span> <span class="ow">in</span> <span class="n">windings</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">query_point</span><span class="p">(</span><span class="n">winding</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">set_point</span><span class="p">(</span><span class="n">winding</span><span class="p">,</span> <span class="n">GraphicLocation</span><span class="p">(</span><span class="n">api_object</span><span class="o">=</span><span class="n">winding</span><span class="p">))</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="SchematicDiagram.ensure_virtual_nodes">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.ensure_virtual_nodes">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ensure_virtual_nodes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Represent missing bus endpoints of branches already present in a schematic.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">represented</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">bus_id</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">virtual_nodes</span> <span class="k">for</span> <span class="n">bus_id</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">}</span>
+        <span class="n">next_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">pending</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DiagramVirtualNode</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="c1"># Missing terminals of a displayed multi-winding transformer share its visible anchor.</span>
+        <span class="k">for</span> <span class="n">points</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">location</span> <span class="ow">in</span> <span class="n">points</span><span class="o">.</span><span class="n">locations</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+                <span class="n">transformer</span> <span class="o">=</span> <span class="n">location</span><span class="o">.</span><span class="n">api_object</span>
+                <span class="k">if</span> <span class="n">transformer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">transformer</span><span class="o">.</span><span class="n">device_type</span> <span class="o">==</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">Transformer3WDevice</span><span class="p">:</span>
+                    <span class="n">terminals</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Bus</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">transformer</span><span class="o">.</span><span class="n">bus1</span><span class="p">,</span> <span class="n">transformer</span><span class="o">.</span><span class="n">bus2</span><span class="p">,</span> <span class="n">transformer</span><span class="o">.</span><span class="n">bus3</span><span class="p">]</span>
+                <span class="k">elif</span> <span class="n">transformer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">transformer</span><span class="o">.</span><span class="n">device_type</span> <span class="o">==</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">TransformerNwDevice</span><span class="p">:</span>
+                    <span class="n">terminals</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">buses</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">terminals</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">location</span><span class="p">,</span> <span class="n">GraphicLocation</span><span class="p">):</span>
+                    <span class="k">for</span> <span class="n">bus</span> <span class="ow">in</span> <span class="n">terminals</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="p">(</span><span class="n">bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">query_point</span><span class="p">(</span><span class="n">bus</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">bus</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">represented</span><span class="p">):</span>
+                            <span class="n">pending</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">DiagramVirtualNode</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">bus</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">bus_ids</span><span class="o">=</span><span class="p">[</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span><span class="p">],</span>
+                                                              <span class="n">x</span><span class="o">=</span><span class="n">location</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="mf">300.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">next_offset</span> <span class="o">*</span> <span class="mf">2.4</span><span class="p">),</span>
+                                                              <span class="n">y</span><span class="o">=</span><span class="n">location</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="mf">300.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">next_offset</span> <span class="o">*</span> <span class="mf">2.4</span><span class="p">)))</span>
+                            <span class="n">represented</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span><span class="p">)</span>
+                            <span class="n">next_offset</span> <span class="o">+=</span> <span class="mi">1</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+        <span class="c1"># Branch locations determine which external connections are intended to appear.</span>
+        <span class="k">for</span> <span class="n">points</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">location</span> <span class="ow">in</span> <span class="n">points</span><span class="o">.</span><span class="n">locations</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+                <span class="n">branch</span> <span class="o">=</span> <span class="n">location</span><span class="o">.</span><span class="n">api_object</span>
+                <span class="k">if</span> <span class="n">branch</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">branch</span><span class="o">.</span><span class="n">device_type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">BranchDevice</span><span class="p">,</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">LineDevice</span><span class="p">,</span>
+                                                              <span class="n">DeviceType</span><span class="o">.</span><span class="n">DCLineDevice</span><span class="p">,</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">Transformer2WDevice</span><span class="p">,</span>
+                                                              <span class="n">DeviceType</span><span class="o">.</span><span class="n">WindingDevice</span><span class="p">,</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">HVDCLineDevice</span><span class="p">,</span>
+                                                              <span class="n">DeviceType</span><span class="o">.</span><span class="n">VscDevice</span><span class="p">,</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">LccDevice</span><span class="p">,</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">UpfcDevice</span><span class="p">,</span>
+                                                              <span class="n">DeviceType</span><span class="o">.</span><span class="n">SeriesReactanceDevice</span><span class="p">,</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">SwitchDevice</span><span class="p">):</span>
+                    <span class="n">buses</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Bus</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">branch</span><span class="o">.</span><span class="n">bus_from</span><span class="p">,</span> <span class="n">branch</span><span class="o">.</span><span class="n">bus_to</span><span class="p">]</span>
+                    <span class="k">if</span> <span class="n">branch</span><span class="o">.</span><span class="n">device_type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">VscDevice</span><span class="p">,</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">LccDevice</span><span class="p">)</span> <span class="ow">and</span> <span class="n">branch</span><span class="o">.</span><span class="n">is_3term</span><span class="p">():</span>
+                        <span class="n">buses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">branch</span><span class="o">.</span><span class="n">bus_dc_n</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="n">anchor</span><span class="p">:</span> <span class="n">GraphicLocation</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+                    <span class="k">for</span> <span class="n">bus</span> <span class="ow">in</span> <span class="n">buses</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="n">bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="n">candidate</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">query_point</span><span class="p">(</span><span class="n">bus</span><span class="p">)</span>
+                            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">GraphicLocation</span><span class="p">):</span>
+                                <span class="n">anchor</span> <span class="o">=</span> <span class="n">candidate</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="k">pass</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                    <span class="k">if</span> <span class="n">anchor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="k">for</span> <span class="n">bus</span> <span class="ow">in</span> <span class="n">buses</span><span class="p">:</span>
+                            <span class="k">if</span> <span class="p">(</span><span class="n">bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">bus</span><span class="o">.</span><span class="n">internal</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">query_point</span><span class="p">(</span><span class="n">bus</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+                                    <span class="ow">and</span> <span class="n">bus</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">represented</span><span class="p">):</span>
+                                <span class="n">node</span><span class="p">:</span> <span class="n">DiagramVirtualNode</span> <span class="o">=</span> <span class="n">DiagramVirtualNode</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">bus</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">bus_ids</span><span class="o">=</span><span class="p">[</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span><span class="p">],</span>
+                                                                               <span class="n">x</span><span class="o">=</span><span class="n">anchor</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="mf">300.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">next_offset</span> <span class="o">*</span> <span class="mf">2.4</span><span class="p">),</span>
+                                                                               <span class="n">y</span><span class="o">=</span><span class="n">anchor</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="mf">300.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">next_offset</span> <span class="o">*</span> <span class="mf">2.4</span><span class="p">))</span>
+                                <span class="n">pending</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+                                <span class="n">represented</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span><span class="p">)</span>
+                                <span class="n">next_offset</span> <span class="o">+=</span> <span class="mi">1</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_virtual_nodes</span><span class="p">(</span><span class="n">pending</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SchematicDiagram.add_group">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.add_group">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="n">DiagramGroup</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Add a group to this diagram.</span>
+
+<span class="sd">        :param group: Group to add.</span>
+<span class="sd">        :return: Whether the group was added.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">ids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="o">.</span><span class="n">idtag</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">}</span>
+        <span class="n">assigned</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">child_id</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span> <span class="k">for</span> <span class="n">child_id</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">child_group_ids</span><span class="p">}</span>
+        <span class="n">existing_buses</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">bus_id</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span> <span class="k">for</span> <span class="n">bus_id</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">}</span>
+        <span class="n">children</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">child_group_ids</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ids</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">children</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">child_group_ids</span><span class="p">)</span>
+                <span class="ow">and</span> <span class="n">children</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">children</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">assigned</span><span class="p">)</span>
+                <span class="ow">and</span> <span class="ow">not</span> <span class="n">existing_buses</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">))</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">)):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span></div>
+
+
+<div class="viewcode-block" id="SchematicDiagram.add_groups">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.add_groups">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_groups</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">groups</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">DiagramGroup</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">DiagramGroup</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add valid groups while building membership lookups only once.</span>
+
+<span class="sd">        :param groups: Groups in child-before-parent order.</span>
+<span class="sd">        :return: Groups accepted into the diagram.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># Maintain the same uniqueness and parent rules as individual additions.</span>
+        <span class="n">ids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="o">.</span><span class="n">idtag</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">}</span>
+        <span class="n">assigned</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">child_id</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span> <span class="k">for</span> <span class="n">child_id</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">child_group_ids</span><span class="p">}</span>
+        <span class="n">existing_buses</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">bus_id</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span> <span class="k">for</span> <span class="n">bus_id</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">}</span>
+        <span class="n">accepted</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">DiagramGroup</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">:</span>
+            <span class="n">children</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">child_group_ids</span><span class="p">)</span>
+            <span class="n">buses</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ids</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">children</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">child_group_ids</span><span class="p">)</span>
+                    <span class="ow">and</span> <span class="n">children</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">children</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">assigned</span><span class="p">)</span>
+                    <span class="ow">and</span> <span class="ow">not</span> <span class="n">existing_buses</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">buses</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">buses</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">)):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+                <span class="n">accepted</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+                <span class="n">ids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">idtag</span><span class="p">)</span>
+                <span class="n">assigned</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">children</span><span class="p">)</span>
+                <span class="n">existing_buses</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">buses</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">accepted</span></div>
+
+
+<div class="viewcode-block" id="SchematicDiagram.get_group_bus_ids">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.get_group_bus_ids">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_group_bus_ids</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="n">DiagramGroup</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Resolve the buses in a group and all of its descendants.</span>
+
+<span class="sd">        :param group: Root group.</span>
+<span class="sd">        :return: Bus identifiers belonging to its subtree.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">by_id</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">DiagramGroup</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="o">.</span><span class="n">idtag</span><span class="p">:</span> <span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">}</span>
+        <span class="n">pending</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">DiagramGroup</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">group</span><span class="p">]</span>
+        <span class="n">visited</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">buses</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">while</span> <span class="n">pending</span><span class="p">:</span>
+            <span class="n">current</span><span class="p">:</span> <span class="n">DiagramGroup</span> <span class="o">=</span> <span class="n">pending</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">current</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">visited</span><span class="p">:</span>
+                <span class="n">visited</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">idtag</span><span class="p">)</span>
+                <span class="n">buses</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">child_id</span> <span class="ow">in</span> <span class="n">current</span><span class="o">.</span><span class="n">child_group_ids</span><span class="p">:</span>
+                    <span class="n">child</span><span class="p">:</span> <span class="n">DiagramGroup</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">by_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">child_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">child</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">pending</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">buses</span></div>
+
+
+<div class="viewcode-block" id="SchematicDiagram.remove_group">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.remove_group">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">remove_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="n">DiagramGroup</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Remove a group from this diagram if it is present.</span>
+
+<span class="sd">        :param group: Group to remove.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">group</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">:</span>
+            <span class="c1"># Ungrouping an inner group promotes its immediate contents to its parent.</span>
+            <span class="k">for</span> <span class="n">parent</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">group</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">parent</span><span class="o">.</span><span class="n">child_group_ids</span><span class="p">:</span>
+                    <span class="n">parent</span><span class="o">.</span><span class="n">child_group_ids</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">idtag</span><span class="p">)</span>
+                    <span class="n">parent</span><span class="o">.</span><span class="n">child_group_ids</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">child_group_ids</span><span class="p">)</span>
+                    <span class="n">parent</span><span class="o">.</span><span class="n">bus_ids</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
+
+
+<div class="viewcode-block" id="SchematicDiagram.copy">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.copy">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj_dict</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ALL_DEV_TYPES</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;SchematicDiagram&quot;</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Copy the diagram and its independent group records.</span>
+
+<span class="sd">        :param obj_dict: Optional device lookup for the copied diagram.</span>
+<span class="sd">        :return: Diagram copy.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">copied</span><span class="p">:</span> <span class="n">SchematicDiagram</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">obj_dict</span><span class="o">=</span><span class="n">obj_dict</span><span class="p">)</span>
+        <span class="n">copied</span><span class="o">.</span><span class="n">_groups</span> <span class="o">=</span> <span class="p">[</span><span class="n">group</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span> <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">]</span>
+        <span class="n">copied</span><span class="o">.</span><span class="n">_virtual_nodes</span> <span class="o">=</span> <span class="p">[</span><span class="n">node</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_virtual_nodes</span><span class="p">]</span>
+        <span class="n">copied</span><span class="o">.</span><span class="n">_grouped_overview</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_grouped_overview</span>
+        <span class="n">copied</span><span class="o">.</span><span class="n">orthogonal_grid_enabled</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">orthogonal_grid_enabled</span>
+        <span class="n">copied</span><span class="o">.</span><span class="n">orthogonal_grid_spacing</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">orthogonal_grid_spacing</span>
+        <span class="k">return</span> <span class="n">copied</span></div>
+
+
+<div class="viewcode-block" id="SchematicDiagram.get_data_dict">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.get_data_dict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_data_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the diagram and its group records for serialization.&quot;&quot;&quot;</span>
+        <span class="n">data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_data_dict</span><span class="p">()</span>
+        <span class="n">data</span><span class="p">[</span><span class="s1">&#39;groups&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">group</span><span class="o">.</span><span class="n">get_data_dict</span><span class="p">()</span> <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">groups</span><span class="p">]</span>
+        <span class="n">data</span><span class="p">[</span><span class="s1">&#39;virtual_nodes&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">node</span><span class="o">.</span><span class="n">get_data_dict</span><span class="p">()</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">virtual_nodes</span><span class="p">]</span>
+        <span class="n">data</span><span class="p">[</span><span class="s1">&#39;grouped_overview&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_grouped_overview</span>
+        <span class="n">data</span><span class="p">[</span><span class="s1">&#39;orthogonal_grid_enabled&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">orthogonal_grid_enabled</span>
+        <span class="n">data</span><span class="p">[</span><span class="s1">&#39;orthogonal_grid_spacing&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">orthogonal_grid_spacing</span>
+        <span class="k">return</span> <span class="n">data</span></div>
+
+
+<div class="viewcode-block" id="SchematicDiagram.delete_device">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.delete_device">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">delete_device</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Remove a bus from groups when its diagram location is deleted.</span>
+
+<span class="sd">        :param device: Device being removed from this diagram.</span>
+<span class="sd">        :return: Result of the underlying location removal.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">device</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">device</span><span class="o">.</span><span class="n">device_type</span> <span class="o">==</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">BusDevice</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">groups</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">device</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">:</span>
+                    <span class="n">group</span><span class="o">.</span><span class="n">bus_ids</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">idtag</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">child_group_ids</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+                        <span class="c1"># A diagram can be edited without an open widget, so materialize</span>
+                        <span class="c1"># the remaining member&#39;s displacement before discarding its group.</span>
+                        <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">group</span><span class="o">.</span><span class="n">anchor_x</span> <span class="k">if</span> <span class="n">group</span><span class="o">.</span><span class="n">collapsed</span> <span class="k">else</span> <span class="mf">0.0</span>
+                        <span class="n">dy</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">group</span><span class="o">.</span><span class="n">anchor_y</span> <span class="k">if</span> <span class="n">group</span><span class="o">.</span><span class="n">collapsed</span> <span class="k">else</span> <span class="mf">0.0</span>
+                        <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">:</span>
+                            <span class="k">if</span> <span class="n">child</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">child_group_ids</span><span class="p">:</span>
+                                <span class="n">child</span><span class="o">.</span><span class="n">x</span> <span class="o">+=</span> <span class="n">dx</span>
+                                <span class="n">child</span><span class="o">.</span><span class="n">y</span> <span class="o">+=</span> <span class="n">dy</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="k">pass</span>
+                        <span class="k">for</span> <span class="n">category</span><span class="p">,</span> <span class="n">points_group</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                            <span class="k">for</span> <span class="n">idtag</span><span class="p">,</span> <span class="n">location</span> <span class="ow">in</span> <span class="n">points_group</span><span class="o">.</span><span class="n">locations</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">location</span><span class="p">,</span> <span class="n">GraphicLocation</span><span class="p">):</span>
+                                    <span class="k">if</span> <span class="n">category</span> <span class="o">==</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">BusDevice</span><span class="o">.</span><span class="n">value</span> <span class="ow">and</span> <span class="n">idtag</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">:</span>
+                                        <span class="n">location</span><span class="o">.</span><span class="n">x</span> <span class="o">+=</span> <span class="n">dx</span>
+                                        <span class="n">location</span><span class="o">.</span><span class="n">y</span> <span class="o">+=</span> <span class="n">dy</span>
+                                    <span class="k">elif</span> <span class="s1">&#39;dock&#39;</span> <span class="ow">in</span> <span class="n">location</span><span class="o">.</span><span class="n">layout_metadata</span><span class="p">:</span>
+                                        <span class="n">dock</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_dock</span><span class="p">(</span><span class="n">location</span><span class="p">)</span>
+                                        <span class="k">if</span> <span class="n">dock</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;owner_device_id&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">:</span>
+                                            <span class="n">location</span><span class="o">.</span><span class="n">x</span> <span class="o">+=</span> <span class="n">dx</span>
+                                            <span class="n">location</span><span class="o">.</span><span class="n">y</span> <span class="o">+=</span> <span class="n">dy</span>
+                                            <span class="n">nexus_points</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">dock</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;nexus_route_points&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                                            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">nexus_points</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+                                                <span class="n">dock</span><span class="p">[</span><span class="s1">&#39;nexus_route_points&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[(</span><span class="n">point</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">dx</span><span class="p">,</span> <span class="n">point</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">dy</span><span class="p">)</span>
+                                                                              <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">nexus_points</span><span class="p">]</span>
+                                                <span class="n">set_dock</span><span class="p">(</span><span class="n">location</span><span class="p">,</span> <span class="n">dock</span><span class="p">)</span>
+                                            <span class="k">else</span><span class="p">:</span>
+                                                <span class="k">pass</span>
+                                        <span class="k">else</span><span class="p">:</span>
+                                            <span class="k">pass</span>
+                                    <span class="k">else</span><span class="p">:</span>
+                                        <span class="k">pass</span>
+                                <span class="k">else</span><span class="p">:</span>
+                                    <span class="k">pass</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">remove_group</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">delete_device</span><span class="p">(</span><span class="n">device</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SchematicDiagram.parse_data">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.parse_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">obj_dict</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ALL_DEV_TYPES</span><span class="p">]],</span>
+                   <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Restore groups after the ordinary device locations have been resolved.</span>
+
+<span class="sd">        :param data: Serialized diagram.</span>
+<span class="sd">        :param obj_dict: Circuit objects indexed by device type and identifier.</span>
+<span class="sd">        :param logger: Destination for missing member warnings.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">parse_data</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span> <span class="n">obj_dict</span><span class="o">=</span><span class="n">obj_dict</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_grouped_overview</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;grouped_overview&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="n">enabled</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;orthogonal_grid_enabled&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="n">spacing</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;orthogonal_grid_spacing&#39;</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">orthogonal_grid_enabled</span> <span class="o">=</span> <span class="n">enabled</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">enabled</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="k">else</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spacing</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spacing</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">and</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">spacing</span><span class="p">)</span> <span class="ow">and</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">spacing</span> <span class="o">&lt;=</span> <span class="mi">1000</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">orthogonal_grid_spacing</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">spacing</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">orthogonal_grid_spacing</span> <span class="o">=</span> <span class="mf">20.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_virtual_nodes</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">buses</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ALL_DEV_TYPES</span><span class="p">]</span> <span class="o">=</span> <span class="n">obj_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">BusDevice</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="nb">dict</span><span class="p">())</span>
+        <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;virtual_nodes&#39;</span><span class="p">,</span> <span class="nb">list</span><span class="p">()):</span>
+            <span class="n">node</span><span class="p">:</span> <span class="n">DiagramVirtualNode</span> <span class="o">=</span> <span class="n">DiagramVirtualNode</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">],</span> <span class="n">bus_ids</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s1">&#39;bus_ids&#39;</span><span class="p">],</span>
+                                                          <span class="n">x</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">y</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">],</span> <span class="n">idtag</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s1">&#39;idtag&#39;</span><span class="p">],</span>
+                                                          <span class="n">target_diagram_id</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;target_diagram_id&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+                                                          <span class="n">target_group_id</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;target_group_id&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_virtual_node</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+                <span class="k">for</span> <span class="n">bus_id</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">buses</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">bus_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">&#39;Virtual node could not find bus&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">bus_id</span><span class="p">,</span> <span class="n">comment</span><span class="o">=</span><span class="n">node</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">&#39;Invalid virtual node&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">node</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span> <span class="n">comment</span><span class="o">=</span><span class="n">node</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;groups&#39;</span><span class="p">,</span> <span class="nb">list</span><span class="p">()):</span>
+            <span class="n">group</span><span class="p">:</span> <span class="n">DiagramGroup</span> <span class="o">=</span> <span class="n">DiagramGroup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">],</span> <span class="n">bus_ids</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s1">&#39;bus_ids&#39;</span><span class="p">],</span>
+                                               <span class="n">x</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">y</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">],</span>
+                                               <span class="n">diameter</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;diameter&#39;</span><span class="p">,</span> <span class="mf">120.0</span><span class="p">),</span>
+                                               <span class="n">collapsed</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;collapsed&#39;</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+                                               <span class="n">idtag</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s1">&#39;idtag&#39;</span><span class="p">],</span>
+                                               <span class="n">anchor_x</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;anchor_x&#39;</span><span class="p">,</span> <span class="n">record</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]),</span>
+                                               <span class="n">anchor_y</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;anchor_y&#39;</span><span class="p">,</span> <span class="n">record</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]),</span>
+                                               <span class="n">color</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;color&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+                                               <span class="n">child_group_ids</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;child_group_ids&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">bus_id</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">bus_ids</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">buses</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">bus_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">&#39;Diagram group could not find bus&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">bus_id</span><span class="p">,</span>
+                                       <span class="n">device_class</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">BusDevice</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">comment</span><span class="o">=</span><span class="n">group</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+
+        <span class="c1"># Validate links after all records are loaded, regardless of file order.</span>
+        <span class="n">groups_by_id</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">DiagramGroup</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">group</span><span class="o">.</span><span class="n">idtag</span><span class="p">:</span> <span class="n">group</span> <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">}</span>
+        <span class="n">parents</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">:</span>
+            <span class="n">valid_children</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">child_id</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">child_group_ids</span><span class="p">:</span>
+                <span class="n">child</span><span class="p">:</span> <span class="n">DiagramGroup</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">groups_by_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">child_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="n">ancestor</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">idtag</span>
+                <span class="n">seen</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+                <span class="k">while</span> <span class="n">ancestor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">ancestor</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span> <span class="ow">and</span> <span class="n">ancestor</span> <span class="o">!=</span> <span class="n">child_id</span><span class="p">:</span>
+                    <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ancestor</span><span class="p">)</span>
+                    <span class="n">ancestor</span> <span class="o">=</span> <span class="n">parents</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ancestor</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">child</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">child_id</span> <span class="ow">in</span> <span class="n">parents</span> <span class="ow">or</span> <span class="n">ancestor</span> <span class="o">==</span> <span class="n">child_id</span><span class="p">:</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">&#39;Invalid diagram group child&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">child_id</span><span class="p">,</span> <span class="n">comment</span><span class="o">=</span><span class="n">group</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">parents</span><span class="p">[</span><span class="n">child_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">idtag</span>
+                    <span class="n">valid_children</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child_id</span><span class="p">)</span>
+            <span class="n">group</span><span class="o">.</span><span class="n">child_group_ids</span> <span class="o">=</span> <span class="n">valid_children</span></div>
+
 
 <div class="viewcode-block" id="SchematicDiagram.update_xy">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.update_xy">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">update_xy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Update the element xy position</span>
 <span class="sd">        :param api_object: Any DB object</span>
 <span class="sd">        :param x: x position in px</span>
 <span class="sd">        :param y: y position in px</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">query_point</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">location</span><span class="p">:</span>
             <span class="n">location</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">x</span>
@@ -269,9 +792,9 @@
                                 <span class="n">h</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
                                 <span class="n">r</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
                                 <span class="n">draw_labels</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GraphicLocation</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Update basic schematic geometry while preserving any route and attachment metadata already persisted.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_create_graphic_location</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
         <span class="n">location</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">x</span>
         <span class="n">location</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">y</span>
@@ -289,9 +812,9 @@
                           <span class="n">source_api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">,</span>
                           <span class="n">target_api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">,</span>
                           <span class="n">include_geometry</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GraphicLocation</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Copy persisted schematic route and attachment state from one device to another.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">source_location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">query_point</span><span class="p">(</span><span class="n">source_api_object</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">source_location</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -312,9 +835,9 @@
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_or_create_graphic_location</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GraphicLocation</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Return an existing schematic location or create a placeholder entry for compatibility-layer updates.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span><span class="p">:</span> <span class="n">GraphicLocation</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">query_point</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">location</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -326,9 +849,9 @@
 <div class="viewcode-block" id="SchematicDiagram.get_layout_metadata">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.get_layout_metadata">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_layout_metadata</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Return a defensive copy of the persisted schematic layout metadata for this device.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_create_graphic_location</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">copy_layout_metadata</span><span class="p">(</span><span class="n">location</span><span class="p">)</span></div>
 
@@ -336,9 +859,9 @@
 <div class="viewcode-block" id="SchematicDiagram.get_branch_route_points">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.get_branch_route_points">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_branch_route_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Return route points using the compatibility layer that understands both legacy and structured storage.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_create_graphic_location</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">get_branch_route_points</span><span class="p">(</span><span class="n">location</span><span class="p">)</span></div>
 
@@ -346,12 +869,12 @@
 <div class="viewcode-block" id="SchematicDiagram.should_preserve_branch_route_shape">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.should_preserve_branch_route_shape">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">should_preserve_branch_route_shape</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Determine whether a branch should keep its persisted interior route elbows.</span>
 
 <span class="sd">        :param api_object: Branch API object.</span>
 <span class="sd">        :return: ``True`` when persisted route elbows should be preserved.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_create_graphic_location</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
         <span class="n">route_record</span><span class="p">:</span> <span class="n">SchematicRouteRecord</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">get_branch_route_record</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="n">location</span><span class="p">)</span>
 
@@ -359,9 +882,9 @@
             <span class="k">return</span> <span class="kc">False</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">route_payload</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">"points"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">route_record</span><span class="o">.</span><span class="n">points</span><span class="p">),</span>
-                <span class="s2">"kind"</span><span class="p">:</span> <span class="n">route_record</span><span class="o">.</span><span class="n">kind</span><span class="o">.</span><span class="n">value</span> <span class="k">if</span> <span class="n">route_record</span><span class="o">.</span><span class="n">kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">""</span><span class="p">,</span>
-                <span class="s2">"locked"</span><span class="p">:</span> <span class="n">route_record</span><span class="o">.</span><span class="n">locked</span><span class="p">,</span>
+                <span class="s2">&quot;points&quot;</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">route_record</span><span class="o">.</span><span class="n">points</span><span class="p">),</span>
+                <span class="s2">&quot;kind&quot;</span><span class="p">:</span> <span class="n">route_record</span><span class="o">.</span><span class="n">kind</span><span class="o">.</span><span class="n">value</span> <span class="k">if</span> <span class="n">route_record</span><span class="o">.</span><span class="n">kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;locked&quot;</span><span class="p">:</span> <span class="n">route_record</span><span class="o">.</span><span class="n">locked</span><span class="p">,</span>
             <span class="p">}</span>
             <span class="k">return</span> <span class="n">should_preserve_route_shape</span><span class="p">(</span><span class="n">route</span><span class="o">=</span><span class="n">route_payload</span><span class="p">)</span></div>
 
@@ -374,7 +897,7 @@
                                 <span class="n">kind</span><span class="p">:</span> <span class="n">SchematicRouteKind</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">SchematicRouteKind</span><span class="o">.</span><span class="n">AUTO_POLYLINE</span><span class="p">,</span>
                                 <span class="n">locked</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
                                 <span class="n">route_style</span><span class="p">:</span> <span class="n">SchematicAutoRouteStyle</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Persist route points through the compatibility layer while keeping legacy polyline storage in sync.</span>
 
 <span class="sd">        :param api_object: Branch API object.</span>
@@ -383,7 +906,7 @@
 <span class="sd">        :param locked: Locked-state flag.</span>
 <span class="sd">        :param route_style: Automatic route-style enum.</span>
 <span class="sd">        :return: Updated layout metadata.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_create_graphic_location</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">set_branch_route_points</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="n">location</span><span class="p">,</span>
                                        <span class="n">points</span><span class="o">=</span><span class="n">points</span><span class="p">,</span>
@@ -397,9 +920,9 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">sync_branch_route_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
                                  <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">,</span>
                                  <span class="n">points</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Update route points while preserving existing route kind and lock state.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_create_graphic_location</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">set_branch_route_points</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="n">location</span><span class="p">,</span>
                                        <span class="n">points</span><span class="o">=</span><span class="n">points</span><span class="p">,</span>
@@ -411,12 +934,12 @@
 <div class="viewcode-block" id="SchematicDiagram.get_branch_route_record">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.get_branch_route_record">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_branch_route_record</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SchematicRouteRecord</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Return the typed route record for one branch.</span>
 
 <span class="sd">        :param api_object: Branch API object.</span>
 <span class="sd">        :return: Typed route record or ``None`` when no structured route has been stored.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span><span class="p">:</span> <span class="n">GraphicLocation</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_create_graphic_location</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">get_branch_route_record</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="n">location</span><span class="p">)</span></div>
 
@@ -424,12 +947,12 @@
 <div class="viewcode-block" id="SchematicDiagram.get_branch_auto_route_style">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.get_branch_auto_route_style">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_branch_auto_route_style</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SchematicAutoRouteStyle</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Return the persisted automatic route style for one branch.</span>
 
 <span class="sd">        :param api_object: Branch API object.</span>
 <span class="sd">        :return: Branch-specific automatic route-style enum.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">route_record</span><span class="p">:</span> <span class="n">SchematicRouteRecord</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_branch_route_record</span><span class="p">(</span><span class="n">api_object</span><span class="o">=</span><span class="n">api_object</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">route_record</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -445,13 +968,13 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">set_branch_auto_route_style</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
                                     <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">,</span>
                                     <span class="n">route_style</span><span class="p">:</span> <span class="n">SchematicAutoRouteStyle</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SchematicAutoRouteStyle</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Persist the automatic route style for one branch.</span>
 
 <span class="sd">        :param api_object: Branch API object.</span>
 <span class="sd">        :param route_style: Requested route-style enum.</span>
 <span class="sd">        :return: Effective branch-specific route-style enum.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span><span class="p">:</span> <span class="n">GraphicLocation</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_create_graphic_location</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
         <span class="n">route_record</span><span class="p">:</span> <span class="n">SchematicRouteRecord</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">get_branch_route_record</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="n">location</span><span class="p">)</span>
 
@@ -477,9 +1000,9 @@
                                      <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">,</span>
                                      <span class="n">start</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
                                      <span class="n">end</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Fill missing structured branch layout metadata for legacy diagrams.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_create_graphic_location</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
         <span class="n">attachment_records</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">SchematicBranchEndpoint</span><span class="p">,</span> <span class="n">SchematicAttachmentRecord</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">sync_branch_attachment_records</span><span class="p">(</span><span class="n">api_object</span><span class="o">=</span><span class="n">api_object</span><span class="p">)</span>
@@ -527,13 +1050,13 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">get_attachment_record</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
                               <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">,</span>
                               <span class="n">endpoint</span><span class="p">:</span> <span class="n">SchematicBranchEndpoint</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SchematicAttachmentRecord</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Return one typed attachment record for runtime logic.</span>
 
 <span class="sd">        :param api_object: Branch API object.</span>
 <span class="sd">        :param endpoint: Runtime endpoint enum or persisted string.</span>
 <span class="sd">        :return: Typed attachment record.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_create_graphic_location</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">get_attachment_record</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="n">location</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="n">endpoint</span><span class="p">)</span></div>
 
@@ -544,14 +1067,14 @@
                               <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">,</span>
                               <span class="n">endpoint</span><span class="p">:</span> <span class="n">SchematicBranchEndpoint</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span>
                               <span class="n">attachment_record</span><span class="p">:</span> <span class="n">SchematicAttachmentRecord</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Persist one typed attachment record through the compatibility layer.</span>
 
 <span class="sd">        :param api_object: Branch API object.</span>
 <span class="sd">        :param endpoint: Runtime endpoint enum or persisted string.</span>
 <span class="sd">        :param attachment_record: Typed attachment record.</span>
 <span class="sd">        :return: Updated layout metadata.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_create_graphic_location</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">set_attachment_record</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="n">location</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="n">endpoint</span><span class="p">,</span> <span class="n">attachment_record</span><span class="o">=</span><span class="n">attachment_record</span><span class="p">)</span></div>
 
@@ -559,9 +1082,9 @@
 <div class="viewcode-block" id="SchematicDiagram.get_attachment">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.get_attachment">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_attachment</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Return persisted attachment metadata for a branch endpoint or dockable child.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_create_graphic_location</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">get_attachment</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="n">location</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="n">endpoint</span><span class="p">)</span></div>
 
@@ -569,9 +1092,9 @@
 <div class="viewcode-block" id="SchematicDiagram.set_attachment">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.set_attachment">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">set_attachment</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">attachment</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Persist attachment metadata through the compatibility layer.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_create_graphic_location</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">set_attachment</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="n">location</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="n">endpoint</span><span class="p">,</span> <span class="n">attachment</span><span class="o">=</span><span class="n">attachment</span><span class="p">)</span></div>
 
@@ -579,12 +1102,12 @@
 <div class="viewcode-block" id="SchematicDiagram.get_dock_record">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.get_dock_record">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_dock_record</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SchematicDockRecord</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Return one typed dock record for runtime logic.</span>
 
 <span class="sd">        :param api_object: Injection API object.</span>
 <span class="sd">        :return: Typed dock record.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_create_graphic_location</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">get_dock_record</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="n">location</span><span class="p">)</span></div>
 
@@ -592,13 +1115,13 @@
 <div class="viewcode-block" id="SchematicDiagram.set_dock_record">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.set_dock_record">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">set_dock_record</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">,</span> <span class="n">dock_record</span><span class="p">:</span> <span class="n">SchematicDockRecord</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Persist one typed dock record through the compatibility layer.</span>
 
 <span class="sd">        :param api_object: Injection API object.</span>
 <span class="sd">        :param dock_record: Typed dock record.</span>
 <span class="sd">        :return: Updated layout metadata.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_create_graphic_location</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">set_dock_record</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="n">location</span><span class="p">,</span> <span class="n">dock_record</span><span class="o">=</span><span class="n">dock_record</span><span class="p">)</span></div>
 
@@ -606,9 +1129,9 @@
 <div class="viewcode-block" id="SchematicDiagram.get_dock">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.get_dock">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_dock</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Return persisted dock metadata for a bus-connected child device.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_create_graphic_location</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">get_dock</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="n">location</span><span class="p">)</span></div>
 
@@ -616,9 +1139,9 @@
 <div class="viewcode-block" id="SchematicDiagram.set_dock">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.set_dock">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">set_dock</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">,</span> <span class="n">dock</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Persist dock metadata through the compatibility layer.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">location</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_create_graphic_location</span><span class="p">(</span><span class="n">api_object</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">set_dock</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="n">location</span><span class="p">,</span> <span class="n">dock</span><span class="o">=</span><span class="n">dock</span><span class="p">)</span></div>
 
@@ -629,9 +1152,9 @@
                         <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">,</span>
                         <span class="n">endpoint</span><span class="p">:</span> <span class="n">SchematicBranchEndpoint</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span>
                         <span class="n">owner_device</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Update endpoint ownership metadata while preserving any future slot-routing fields already stored.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">endpoint_value</span><span class="p">:</span> <span class="n">SchematicBranchEndpoint</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">parse_schematic_branch_endpoint</span><span class="p">(</span><span class="n">endpoint</span><span class="o">=</span><span class="n">endpoint</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">endpoint_value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -650,25 +1173,24 @@
                                <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">,</span>
                                <span class="n">endpoint</span><span class="p">:</span> <span class="n">SchematicBranchEndpoint</span><span class="p">,</span>
                                <span class="n">owner_device</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SchematicAttachmentRecord</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Update one typed endpoint attachment record for runtime logic.</span>
 
 <span class="sd">        :param api_object: Branch API object.</span>
 <span class="sd">        :param endpoint: Typed branch endpoint.</span>
 <span class="sd">        :param owner_device: Endpoint owner device.</span>
 <span class="sd">        :return: Typed attachment record.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="c1"># Import branch base lazily to keep the diagram layer light and avoid circular imports</span>
         <span class="c1"># during module initialization. The check is only needed when attachment metadata is updated.</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Parents.branch_parent</span><span class="w"> </span><span class="kn">import</span> <span class="n">BranchParent</span>
 
         <span class="n">attachment_record</span><span class="p">:</span> <span class="n">SchematicAttachmentRecord</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_attachment_record</span><span class="p">(</span><span class="n">api_object</span><span class="o">=</span><span class="n">api_object</span><span class="p">,</span>
                                                                                   <span class="n">endpoint</span><span class="o">=</span><span class="n">endpoint</span><span class="p">)</span>
 
         <span class="c1"># Synchronize owner metadata first so the attachment always follows the connected device.</span>
         <span class="k">if</span> <span class="n">owner_device</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">attachment_record</span><span class="o">.</span><span class="n">owner_device_id</span> <span class="o">=</span> <span class="s2">""</span>
-            <span class="n">attachment_record</span><span class="o">.</span><span class="n">owner_device_type</span> <span class="o">=</span> <span class="s2">""</span>
+            <span class="n">attachment_record</span><span class="o">.</span><span class="n">owner_device_id</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+            <span class="n">attachment_record</span><span class="o">.</span><span class="n">owner_device_type</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">attachment_record</span><span class="o">.</span><span class="n">owner_device_id</span> <span class="o">=</span> <span class="n">owner_device</span><span class="o">.</span><span class="n">idtag</span>
             <span class="n">attachment_record</span><span class="o">.</span><span class="n">owner_device_type</span> <span class="o">=</span> <span class="n">owner_device</span><span class="o">.</span><span class="n">device_type</span><span class="o">.</span><span class="n">value</span>
@@ -703,7 +1225,7 @@
         <span class="k">if</span> <span class="n">attachment_record</span><span class="o">.</span><span class="n">order</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">attachment_record</span><span class="o">.</span><span class="n">order</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">attachment_record</span><span class="o">.</span><span class="n">order</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">api_object</span><span class="p">,</span> <span class="n">BranchParent</span><span class="p">)</span> <span class="ow">and</span> <span class="n">owner_device</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">api_object</span><span class="o">.</span><span class="n">device_type</span> <span class="ow">in</span> <span class="n">BRANCH_PARENT_DEVICE_TYPES</span> <span class="ow">and</span> <span class="n">owner_device</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">inferred_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">get_bus_pos</span><span class="p">(</span><span class="n">owner_device</span><span class="p">)</span>
 
                 <span class="k">if</span> <span class="n">inferred_order</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
@@ -824,9 +1346,9 @@
 <div class="viewcode-block" id="SchematicDiagram.sync_branch_attachments">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Diagrams.html#VeraGridEngine.Devices.Diagrams.schematic_diagram.SchematicDiagram.sync_branch_attachments">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">sync_branch_attachments</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Synchronize the standard 'from' and 'to' attachment ownership records for branch-like devices.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Synchronize the standard &#39;from&#39; and &#39;to&#39; attachment ownership records for branch-like devices.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">attachment_records</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">SchematicBranchEndpoint</span><span class="p">,</span> <span class="n">SchematicAttachmentRecord</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">sync_branch_attachment_records</span><span class="p">(</span><span class="n">api_object</span><span class="o">=</span><span class="n">api_object</span><span class="p">)</span>
         <span class="p">)</span>
@@ -845,18 +1367,16 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">sync_branch_attachment_records</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
                                        <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="n">SchematicBranchEndpoint</span><span class="p">,</span>
     <span class="n">SchematicAttachmentRecord</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Synchronize the standard typed attachment records for branch-like devices.</span>
 
 <span class="sd">        :param api_object: Branch API object.</span>
 <span class="sd">        :return: Typed endpoint attachment records.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="c1"># Import concrete branch families lazily so diagram persistence does not force eager initialization</span>
         <span class="c1"># of the full engine graph while tests import isolated schematic modules.</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Fluid.fluid_path</span><span class="w"> </span><span class="kn">import</span> <span class="n">FluidPath</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Parents.branch_parent</span><span class="w"> </span><span class="kn">import</span> <span class="n">BranchParent</span>
 
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">api_object</span><span class="p">,</span> <span class="p">(</span><span class="n">BranchParent</span><span class="p">,</span> <span class="n">FluidPath</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="n">api_object</span><span class="o">.</span><span class="n">device_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">BRANCH_PARENT_DEVICE_TYPES</span> <span class="ow">and</span> <span class="n">api_object</span><span class="o">.</span><span class="n">device_type</span> <span class="o">!=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">FluidPathDevice</span><span class="p">:</span>
             <span class="k">return</span> <span class="nb">dict</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">obj_from</span><span class="p">,</span> <span class="n">obj_to</span><span class="p">,</span> <span class="n">ok</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">get_from_and_to_objects</span><span class="p">()</span>
@@ -880,9 +1400,9 @@
                             <span class="n">api_object</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">,</span>
                             <span class="n">owner_device</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
                             <span class="n">side</span><span class="p">:</span> <span class="n">SchematicAttachmentSide</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">SchematicAttachmentSide</span><span class="o">.</span><span class="n">BOTTOM</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Synchronize dock metadata for a bus-connected child while preserving future docking fields.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">sync_injection_dock_record</span><span class="p">(</span><span class="n">api_object</span><span class="o">=</span><span class="n">api_object</span><span class="p">,</span>
                                         <span class="n">owner_device</span><span class="o">=</span><span class="n">owner_device</span><span class="p">,</span>
                                         <span class="n">side</span><span class="o">=</span><span class="n">side</span><span class="p">)</span>
@@ -896,14 +1416,14 @@
                                    <span class="n">owner_device</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
                                    <span class="n">side</span><span class="p">:</span> <span class="n">SchematicAttachmentSide</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">SchematicAttachmentSide</span><span class="o">.</span><span class="n">BOTTOM</span>
                                    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SchematicDockRecord</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Synchronize one typed dock record for runtime logic.</span>
 
 <span class="sd">        :param api_object: Injection API object.</span>
 <span class="sd">        :param owner_device: Owning bus or fluid node.</span>
 <span class="sd">        :param side: Typed default side.</span>
 <span class="sd">        :return: Typed dock record.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">dock_record</span><span class="p">:</span> <span class="n">SchematicDockRecord</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_dock_record</span><span class="p">(</span><span class="n">api_object</span><span class="o">=</span><span class="n">api_object</span><span class="p">)</span>
         <span class="n">default_side</span><span class="p">:</span> <span class="n">SchematicAttachmentSide</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">parse_schematic_attachment_side</span><span class="p">(</span><span class="n">side</span><span class="o">=</span><span class="n">side</span><span class="p">)</span>
 
@@ -913,8 +1433,8 @@
             <span class="k">pass</span>
 
         <span class="k">if</span> <span class="n">owner_device</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">dock_record</span><span class="o">.</span><span class="n">owner_device_id</span> <span class="o">=</span> <span class="s2">""</span>
-            <span class="n">dock_record</span><span class="o">.</span><span class="n">owner_device_type</span> <span class="o">=</span> <span class="s2">""</span>
+            <span class="n">dock_record</span><span class="o">.</span><span class="n">owner_device_id</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+            <span class="n">dock_record</span><span class="o">.</span><span class="n">owner_device_type</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">dock_record</span><span class="o">.</span><span class="n">owner_device_id</span> <span class="o">=</span> <span class="n">owner_device</span><span class="o">.</span><span class="n">idtag</span>
             <span class="n">dock_record</span><span class="o">.</span><span class="n">owner_device_type</span> <span class="o">=</span> <span class="n">owner_device</span><span class="o">.</span><span class="n">device_type</span><span class="o">.</span><span class="n">value</span>

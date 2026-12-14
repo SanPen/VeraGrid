@@ -231,8 +231,8 @@ class TransformerEditor(QtWidgets.QDialog):
 
 if __name__ == "__main__":
     qt_app = QtWidgets.QApplication(sys.argv)
-    bus_from_demo = Bus(name="HV bus", Vnom=132.0)
-    bus_to_demo = Bus(name="MV bus", Vnom=33.0)
+    bus_from_demo = Bus(name="HV bus", Vnom=132)
+    bus_to_demo = Bus(name="MV bus", Vnom=33)
     transformer_demo = Transformer2W(
         bus_from=bus_from_demo,
         bus_to=bus_to_demo,

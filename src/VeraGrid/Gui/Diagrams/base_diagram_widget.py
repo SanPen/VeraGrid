@@ -9,12 +9,19 @@ import numpy as np
 import cv2
 
 from PySide6 import QtCore
-from PySide6.QtGui import QIcon, QImage
-from PySide6.QtWidgets import (QListView, QTableView, QVBoxLayout, QHBoxLayout, QFrame, QSplitter, QAbstractItemView,
-                               QGraphicsItem, QToolBox, QComboBox, QDialog, QLabel, QGraphicsView)
+from PySide6.QtCore import Qt, QSize
+from PySide6.QtGui import QColor, QFont, QIcon, QImage, QPainter, QPixmap
+from PySide6.QtWidgets import (QListView, QTreeView, QTableView, QVBoxLayout, QFrame, QSplitter, QAbstractItemView,
+                               QGraphicsItem, QToolBox, QComboBox, QDialog, QLabel, QGraphicsView, QMenu,
+                               QSlider, QPushButton, QWidget, QStyledItemDelegate, QStyleOptionViewItem,
+                               QStyleOptionComboBox, QStyle, QHeaderView)
 
 from VeraGrid.Gui.Diagrams.generic_graphics import GenericDiagramWidget
+from VeraGrid.Gui.Diagrams.diagram_colouring import DiagramColouring
 from VeraGridEngine.Devices.types import ALL_DEV_TYPES
+import VeraGridEngine.Devices as dev
+from VeraGridEngine.Devices.Parents.branch_parent import BranchParent
+from VeraGridEngine.Devices.Parents.injection_parent import InjectionParent
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Devices.Branches.line import Line
 from VeraGridEngine.Devices.Branches.dc_line import DcLine
@@ -30,13 +37,17 @@ from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.enumerations import DeviceType, SimulationTypes, ResultTypes, PrpCat
 import VeraGridEngine.Devices.Diagrams.palettes as palettes
 
+from VeraGrid.Gui.Diagrams.MapWidget.ui_grid_map_widget import Ui_GridMapWidget
+from VeraGrid.Gui.Diagrams.SchematicWidget.ui_schematic_widget import Ui_SchematicWidget
 from VeraGrid.Gui.Diagrams.graphics_manager import GraphicsManager, ALL_GRAPHICS
 from VeraGrid.Gui.Diagrams.SchematicWidget.Injections.injections_template_graphics import InjectionNexusPathItem
 from VeraGrid.Gui.DeviceEditors.device_editor_factory import build_device_editor_dialog
-from VeraGrid.Gui.dialog_lifecycle import exec_dialog_safely
+from VeraGrid.Gui.dialog_lifecycle import exec_dialog_safely, is_dialog_available, delete_qt_object_later
 from VeraGrid.Gui.general_dialogues import DeleteDialogue
-from VeraGrid.Gui.messages import yes_no_question, info_msg
+from VeraGrid.Gui.messages import yes_no_question, info_msg, warning_msg
 from VeraGrid.Gui.object_model import ObjectsModel
+from VeraGrid.Gui.Diagrams.PictureSettings.picture_settings_window import PictureSettingsWindow
+from VeraGrid.Gui.Diagrams.VideoSettings.video_settings_window import VideoSettingsWindow
 from VeraGrid.Gui.PlotDialogue.plot_dialogue import PlotDialogue
 from VeraGrid.Gui.PlotDialogue.result_table_data import get_result_table_series
 from VeraGrid.Gui.PlotDialogue.qt_chart_widget import GraphsWidget
@@ -48,7 +59,8 @@ from VeraGridEngine.Simulations.results_template import ResultsTemplate
 if TYPE_CHECKING:
     from VeraGrid.Gui.Diagrams.MapWidget.grid_map_widget import MapLibraryModel
     from VeraGrid.Gui.Diagrams.SchematicWidget.schematic_widget import SchematicLibraryModel
-    from VeraGrid.Gui.Main.SubClasses.Model.diagrams import DiagramsMain
+    from VeraGrid.Gui.Diagrams.SchematicWidget.schematic_palette import SchematicPaletteWidget
+    from VeraGrid.Gui.Diagrams.diagrams_tab import DiagramsTabWidget
     from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
 
 
@@ -73,7 +85,7 @@ def qimage_tocv2_by_disk(qimage: QImage, logger: Logger, file_path):
     :return:
     """
     # Convert QImage to PNG format and save
-    if not qimage.save(file_path, "PNG"):
+    if not qimage.save(file_path, b"PNG"):
         logger.add_error(msg=f"Error: Could not save QImage to {file_path}")
         return None
 
@@ -86,7 +98,7 @@ def qimage_tocv2_by_disk(qimage: QImage, logger: Logger, file_path):
     return opencv_image
 
 
-def qimage_to_cv(qimage: QImage, logger: Logger, force_disk=False) -> np.ndarray:
+def qimage_to_cv(qimage: QImage, logger: Logger, force_disk=False) -> np.ndarray | None:
     """
     Convert a image from Qt to an OpenCV image
     :param qimage: Qimage
@@ -141,52 +153,152 @@ def qimage_to_cv(qimage: QImage, logger: Logger, force_disk=False) -> np.ndarray
                 return opencv_image
 
 
-class BaseDiagramWidget(QSplitter):
+def _build_colormap_icon(cmap: palettes.Colormaps, size: QSize) -> QIcon:
+    """Create a compact color-strip icon representing a colormap's palette.
+
+    :param cmap: Colormap enum value.
+    :param size: Target icon size.
+    :return: QIcon showing four representative color bands.
+    """
+    width: int = max(12, size.width())
+    height: int = max(12, size.height())
+    samples: tuple[float, ...] = (0.05, 0.38, 0.72, 1.0)
+    colors: list[QColor] = list()
+
+    if cmap == palettes.Colormaps.Heatmap:
+        for val in samples:
+            r, g, b = palettes.heatmap_palette_rgb(val)
+            colors.append(QColor(int(r), int(g), int(b)))
+    elif cmap == palettes.Colormaps.Blues:
+        for val in samples:
+            r, g, b = palettes.blues_palette_rgb(val)
+            colors.append(QColor(int(r), int(g), int(b)))
+    elif cmap == palettes.Colormaps.Greens:
+        for val in samples:
+            r, g, b = palettes.greens_palette_rgb(val)
+            colors.append(QColor(int(r), int(g), int(b)))
+    elif cmap == palettes.Colormaps.Blue2Gray:
+        for val in samples:
+            r, g, b = palettes.blues_to_gray_rgb(val)
+            colors.append(QColor(int(r), int(g), int(b)))
+    elif cmap == palettes.Colormaps.Green2Red:
+        for val in samples:
+            r, g, b = palettes.green_to_red_rgb(val)
+            colors.append(QColor(int(r), int(g), int(b)))
+    elif cmap == palettes.Colormaps.Red2Blue:
+        for val in samples:
+            r, g, b = palettes.red_to_blue_rgb(val)
+            colors.append(QColor(int(r), int(g), int(b)))
+    elif cmap == palettes.Colormaps.TSO:
+        for val in (0.1, 0.5, 0.9, 1.15):
+            b, g, r = palettes.tso_line_palette_bgr(220.0, val)
+            colors.append(QColor(int(r), int(g), int(b)))
+    elif cmap == palettes.Colormaps.TSO2:
+        for val in (0.1, 0.5, 0.9, 1.15):
+            b, g, r = palettes.tso2_line_palette_bgr(val)
+            colors.append(QColor(int(r), int(g), int(b)))
+    elif cmap == palettes.Colormaps.SCADA:
+        colors = [QColor('#00bcd4'), QColor('#4caf50'), QColor('#ffeb3b'), QColor('#f44336')]
+    else:
+        colors = [QColor('#2ca02c'), QColor('#ffd700'), QColor('#ff7f0e'), QColor('#d62728')]
+
+    pixmap: QPixmap = QPixmap(width, height)
+    pixmap.fill(Qt.GlobalColor.transparent)
+    painter: QPainter = QPainter(pixmap)
+    band_width: float = float(width) / float(len(colors))
+    for idx, color in enumerate(colors):
+        x0: int = int(round(idx * band_width))
+        x1: int = int(round((idx + 1) * band_width))
+        painter.fillRect(x0, 1, max(1, x1 - x0), height - 2, color)
+    painter.setPen(QColor(128, 128, 128, 160))
+    painter.drawRect(0, 1, width - 1, height - 3)
+    painter.end()
+    return QIcon(pixmap)
+
+
+class ResultsIconDelegate(QStyledItemDelegate):
+    """Hide the current label while leaving popup entries unchanged."""
+
+    __slots__ = ()
+
+    def initStyleOption(self, option: QStyleOptionViewItem, index: QtCore.QModelIndex) -> None:
+        """Prepare the selected icon or a complete dropdown entry.
+
+        :param option: Drawing options identifying the combo or popup.
+        :param index: Selected model item.
+        :return: None.
+        """
+        QStyledItemDelegate.initStyleOption(self, option, index)
+        # Only the closed combo uses itself as the delegate's drawing widget.
+        if option.widget is self.parent():
+            option.text = ''
+        else:
+            pass
+
+
+class BaseDiagramWidget(QSplitter, DiagramColouring):
     """
     Common diagram widget to host common functions
     for the schematic and the map
     """
 
+    study_changed = QtCore.Signal(object)
+    colour_requested = QtCore.Signal()
+
     LIBRARY_TRANSLATION_CONTEXT: str = "BlockEditorWindow"
     PROPERTIES_TRANSLATION_CONTEXT: str = "TemplateDeviceEditorDialog"
 
     def __init__(self,
-                 gui: VeraGridMainGUI | DiagramsMain,
+                 gui: VeraGridMainGUI,
                  diagram: Union[SchematicDiagram, MapDiagram],
                  library_model: Union[MapLibraryModel, SchematicLibraryModel],
-                 time_index: Union[None, int] = None):
+                 time_index: Union[None, int] = None,
+                 ui: Ui_GridMapWidget | Ui_SchematicWidget | None = None):
         """
         Constructor
         :param gui:
         :param diagram:
         :param library_model:
+        :param ui: Designer-generated view for this diagram type.
         :param time_index:
         """
         QSplitter.__init__(self)
+        if ui is None:
+            ui = Ui_GridMapWidget() if isinstance(diagram, MapDiagram) else Ui_SchematicWidget()
+        else:
+            pass
+        self.ui: Ui_GridMapWidget | Ui_SchematicWidget = ui
+        self.ui.setupUi(self)
 
         self.gui = gui
 
         # --------------------------------------------------------------------------------------------------------------
         # Widget creation
         # --------------------------------------------------------------------------------------------------------------
-        # Widget layout and child widgets:
-        self.horizontal_layout = QHBoxLayout(self)
-
-        # Table to display object's properties
-        self.object_editor_table = QTableView(self)
+        # The Designer view owns the shared library and property controls.
+        self.object_editor_table: QTableView = self.ui.object_editor_table
         self.object_editor_table.setContextMenuPolicy(QtCore.Qt.ContextMenuPolicy.CustomContextMenu)
         self.object_editor_table.customContextMenuRequested.connect(self.show_object_editor_table_context_menu)
-        # change_font_size(self.object_editor_table, 9)
-        # change_font_size(self.object_editor_table.verticalHeader(), 9)
-        # change_font_size(self.object_editor_table.horizontalHeader(), 9)
-
-        self.filter_combo = QComboBox()
+        v_header: QHeaderView = self.object_editor_table.verticalHeader()
+        v_header.setTextElideMode(Qt.TextElideMode.ElideRight)
+        v_header.setMaximumWidth(145)
+        v_header_font: QFont = v_header.font()
+        if v_header_font.pointSizeF() > 0.0:
+            v_header_font.setPointSizeF(max(7.0, v_header_font.pointSizeF() - 1.5))
+            v_header.setFont(v_header_font)
+        else:
+            pass
+        h_header: QHeaderView = self.object_editor_table.horizontalHeader()
+        h_header.setStretchLastSection(True)
+        h_header.setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.filter_combo: QComboBox = self.ui.filter_combo
         prop_filter_mdl = gf.ComboModel(
             icon_enum_values=[
                 (PrpCat.All,":/Icons/icons/edit.png"),
                 (PrpCat.TP,":/Icons/icons/automatic_layout.png"),
                 (PrpCat.PF,":/Icons/icons/pf.png"),
                 (PrpCat.PF3,":/Icons/icons/pf3.png"),
+                (PrpCat.Harmonics,":/Icons/icons/harmonics_3ph.png"),
                 (PrpCat.SC,":/Icons/icons/short_circuit.png"),
                 (PrpCat.OPF,":/Icons/icons/dcopf.png"),
                 (PrpCat.CON,":/Icons/icons/otdf.png"),
@@ -200,50 +312,29 @@ class BaseDiagramWidget(QSplitter):
         )
         self.filter_combo.setModel(prop_filter_mdl)
 
-        # Actual libraryView object
-        self.library_view = QListView(self)
-        self.library_view.setViewMode(self.library_view.ViewMode.ListMode)
-        self.library_view.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
-        # change_font_size(self.library_view, 9)
-
-        # library model
+        self.library_view: Union[QListView, QTreeView, SchematicPaletteWidget] = self.ui.library_view
+        if isinstance(self.library_view, QListView):
+            self.library_view.setViewMode(self.library_view.ViewMode.ListMode)
+        elif isinstance(self.library_view, QTreeView):
+            self.library_view.setHeaderHidden(True)
+            self.library_view.setDragEnabled(True)
+        else:
+            pass
+        self.library_view.setDragDropMode(QAbstractItemView.DragDropMode.DragOnly)
+        self.library_view.setDefaultDropAction(Qt.DropAction.CopyAction)
         self.library_model = library_model
         self.library_view.setModel(self.library_model)
-
-        # create library frame
-        self.frame1 = QFrame()
-        self.frame1_layout = QVBoxLayout()
-        self.frame1_layout.setContentsMargins(0, 0, 0, 0)
-
-        self.frame1_layout.addWidget(self.library_view)
-        self.frame1.setLayout(self.frame1_layout)
-
-        # create properties frame
-        self.frame2 = QFrame()
-        self.frame2_layout = QVBoxLayout()
-        self.frame2_layout.setContentsMargins(0, 0, 0, 0)
-
-        self.frame2.setLayout(self.frame2_layout)
-        self.frame2_layout.addWidget(self.filter_combo)
-        self.frame2_layout.addWidget(self.object_editor_table)
-
-        # Add the library and properties views as toolbox pages.
-        self.left_panel_toolbox: QToolBox = QToolBox(self)
-        self.left_panel_toolbox.addItem(
-            self.frame1,
-            QIcon(":/Icons/icons/Catalogue.png"),
-            self._translate_library_label(),
-        )
-        self.left_panel_toolbox.addItem(
-            self.frame2,
-            QIcon(":/Icons/icons/data.png"),
-            self._translate_properties_label(),
-        )
-        self.addWidget(self.left_panel_toolbox)
-        # self.addWidget(self.editor_graphics_view)
-
-        # self.setStretchFactor(0, 0)
-        # self.setStretchFactor(1, 2000)
+        if isinstance(self.library_view, QTreeView):
+            self.library_view.expandAll()
+        else:
+            pass
+        self.frame1 = self.ui.frame1
+        self.frame1_layout: QVBoxLayout = self.ui.frame1_layout
+        self.frame2 = self.ui.frame2
+        self.frame2_layout: QVBoxLayout = self.ui.frame2_layout
+        self.left_panel_toolbox: QToolBox = self.ui.left_panel_toolbox
+        self.left_panel_toolbox.setItemText(0, self._translate_library_label())
+        self.left_panel_toolbox.setItemText(1, self._translate_properties_label())
 
         self.api_object: ALL_DEV_TYPES | None = None
         # --------------------------------------------------------------------------------------------------------------
@@ -260,6 +351,61 @@ class BaseDiagramWidget(QSplitter):
         # current time index from the GUI (None or 0, 1, 2, ..., n-1)
         self._time_index: Union[None, int] = time_index
 
+        # The same results controls are laid out in each editable diagram form.
+        self.time_frame: QFrame = self.ui.time_frame
+        self.colour_button: QPushButton = self.ui.colour_button
+        compact_height: int = 22
+        compact_combo_qss: str = "QComboBox { padding: 0px 2px; min-height: 0px; }"
+        self.colour_button.setFixedHeight(compact_height)
+        results_font: QFont = self.time_frame.font()
+        results_font.setPointSizeF(max(1.0, results_font.pointSizeF() - 2.0))
+
+        self.results_combo: QComboBox = self.ui.results_combo
+        self.results_combo.setItemDelegate(ResultsIconDelegate(self.results_combo))
+        self.results_combo.setLabelDrawingMode(QComboBox.LabelDrawingMode.UseDelegate)
+        self.results_combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.results_combo.setStyleSheet(compact_combo_qss)
+        combo_option: QStyleOptionComboBox = QStyleOptionComboBox()
+        self.results_combo.initStyleOption(combo_option)
+        icon_size: QSize = self.results_combo.iconSize()
+        combo_size: QSize = self.results_combo.style().sizeFromContents(
+            QStyle.ContentsType.CT_ComboBox, combo_option, QSize(icon_size.width(), icon_size.height()),
+            self.results_combo)
+        combo_width: int = int(round(combo_size.width() * 1.4))
+        self.results_combo.setFixedWidth(combo_width)
+        self.results_combo.setFixedHeight(compact_height)
+        self.results_combo.setFont(results_font)
+
+        self.palette_comboBox: QComboBox = self.ui.palette_comboBox
+        self.palette_comboBox.setModel(gf.ComboModel(enum_values=list(palettes.Colormaps)))
+        for idx in range(self.palette_comboBox.count()):
+            cmap_val: palettes.Colormaps | None = self.palette_comboBox.itemData(idx)
+            if cmap_val is not None:
+                self.palette_comboBox.setItemIcon(idx, _build_colormap_icon(cmap_val, icon_size))
+            else:
+                pass
+        palette_idx: int = self.palette_comboBox.findData(self.diagram.palette)
+        if palette_idx >= 0:
+            self.palette_comboBox.setCurrentIndex(palette_idx)
+        else:
+            pass
+        self.palette_comboBox.setItemDelegate(ResultsIconDelegate(self.palette_comboBox))
+        self.palette_comboBox.setLabelDrawingMode(QComboBox.LabelDrawingMode.UseDelegate)
+        self.palette_comboBox.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.palette_comboBox.setStyleSheet(compact_combo_qss)
+        self.palette_comboBox.setFixedWidth(combo_width)
+        self.palette_comboBox.setFixedHeight(compact_height)
+        self.palette_comboBox.setFont(results_font)
+        self.time_label: QLabel = self.ui.time_label
+        self.time_slider: QSlider = self.ui.time_slider
+        last_time: int = self.gui.circuit.get_time_number() - 1 if self.gui.circuit.has_time_series else -1
+        self.time_slider.setRange(-1, last_time)
+        self.time_slider.setValue(time_index if time_index is not None else -1)
+        self.palette_comboBox.currentIndexChanged.connect(self._palette_selection_changed)
+        self.results_combo.currentIndexChanged.connect(self._study_selection_changed)
+        self.colour_button.clicked.connect(self._request_colour)
+        self.time_slider.valueChanged.connect(self._time_slider_changed)
+
         # logger
         self.logger: Logger = Logger()
 
@@ -271,6 +417,59 @@ class BaseDiagramWidget(QSplitter):
         self._video_time_label: QLabel | None = None
         self._video_time_label_view: QGraphicsView | None = None
         self._video_time_label_position: QtCore.Qt.AlignmentFlag = QtCore.Qt.AlignmentFlag.AlignBottom | QtCore.Qt.AlignmentFlag.AlignRight
+        self._picture_settings_window: PictureSettingsWindow | None = None
+        self._video_settings_window: VideoSettingsWindow | None = None
+        self._settings_window: QDialog | None = None
+        self._time_slider_changed(self.time_slider.value())
+
+    def _palette_selection_changed(self, index: int) -> None:
+        """Apply the selected color palette to the diagram and refresh colouring.
+
+        :param index: Selected combo index.
+        :return: None.
+        """
+        palette: palettes.Colormaps | None = self.palette_comboBox.itemData(index)
+        if palette is not None:
+            self.diagram.palette = palette
+            if self.results_combo.currentIndex() >= 0:
+                self.colour_diagram(allow_popups=False)
+            else:
+                pass
+        else:
+            pass
+
+    def _study_selection_changed(self, index: int) -> None:
+        """Notify the owner that this diagram selected a study.
+
+        :param index: Selected combo index.
+        :return: None.
+        """
+        self.study_changed.emit(self)
+
+    def _request_colour(self) -> None:
+        """Request colouring of this diagram.
+
+        :return: None.
+        """
+        self.colour_requested.emit()
+
+    def _time_slider_changed(self, index: int, recolour: bool = True) -> None:
+        """Apply this diagram's selected time and update its label.
+
+        :param index: Time index, or -1 for snapshot.
+        :param recolour: Whether to request a redraw.
+        :return: None.
+        """
+        if index >= 0 and self.gui.circuit.time_profile is not None and index < len(self.gui.circuit.time_profile):
+            self.time_label.setText(f"[{index}] {self.gui.circuit.time_profile[index]}")
+            self.set_time_index(index)
+        else:
+            self.time_label.setText(f"Snapshot [{self.gui.circuit.get_snapshot_time_str()}]")
+            self.set_time_index(None)
+        if recolour:
+            self.colour_requested.emit()
+        else:
+            pass
 
     def register_video_time_label_canvas(self, view: QGraphicsView) -> None:
         """
@@ -498,7 +697,7 @@ class BaseDiagramWidget(QSplitter):
 
     def remove_element(self,
                        device: ALL_DEV_TYPES,
-                       graphic_object: GenericDiagramWidget | QGraphicsItem | None = None,
+                       graphic_object: ALL_GRAPHICS | None = None,
                        delete_from_db: bool = False) -> bool:
         """
         Remove device from the diagram and the database.
@@ -508,32 +707,37 @@ class BaseDiagramWidget(QSplitter):
         :param delete_from_db: Delete the element also from the database?
         :return: True if managed to delete_with_dialogue the object
         """
+        if delete_from_db and device is not None:
+            blockers: List[ALL_DEV_TYPES] = self.circuit.get_element_deletion_blockers(device)
+            if blockers:
+                warning_msg(self.tr('The element is still referenced by: {names}').format(
+                    names=', '.join(blocker.name for blocker in blockers)), self.tr('Element in use'))
+                return False
+            else:
+                pass
+        else:
+            pass
         if graphic_object is not None and device is not None:
 
             # Unregister this object from other objects that have references of it
             # i.e. unregister a line from the 2 buses that host connections to it
             # i.e. unregister a load from the bus that points to it
-            graphic_object.delete_from_associations()
+            if isinstance(graphic_object, GenericDiagramWidget):
+                graphic_object.delete_from_associations()
+            else:
+                pass
 
             if delete_from_db:
                 self.circuit.delete_element(obj=device)
 
-            # # For any other associated, graphic, delete too
-            # for child_graphic in graphic_object.get_associated_widgets():
-            #
-            #     if delete_from_db:
-            #         self.circuit.delete_element(obj=child_graphic.api_object)
-            #
-            #     # Warning: recursive call for devices that may have further sub-graphics (i.e. the nexus)
-            #     self.remove_element(device=child_graphic.api_object,
-            #                         graphic_object=child_graphic,
-            #                         delete_from_db=delete_from_db)
-
             # Delete any other QWidget that is associated to this, and that we don't know about explicitly
             # i.e. the nexus of the loads, generators, etc...
-            for child_graphic in graphic_object.get_extra_graphics():
-                # simpler graphics associated, simply delete_with_dialogue
-                self._remove_from_scene(graphic_object=child_graphic)
+            if isinstance(graphic_object, GenericDiagramWidget):
+                for child_graphic in graphic_object.get_extra_graphics():
+                    # simpler graphics associated, simply delete_with_dialogue
+                    self._remove_from_scene(graphic_object=child_graphic)
+            else:
+                pass
 
             # NOTE: This function already deleted from the database and other diagrams
             self.delete_element_utility_function(device=device, propagate=delete_from_db)
@@ -570,16 +774,23 @@ class BaseDiagramWidget(QSplitter):
         self.diagram.delete_device(device=device)
 
         if graphic_object is None:
-            graphic_object: QGraphicsItem = self.graphics_manager.delete_device(device=device)
+            resolved_graphic = self.graphics_manager.delete_device(device=device)
+        else:
+            resolved_graphic = graphic_object
 
-        if graphic_object is not None:
-            self._remove_from_scene(graphic_object)
+        if resolved_graphic is not None:
+            self._remove_from_scene(resolved_graphic)
 
-            for extra_grph in graphic_object.get_extra_graphics():
-                self._remove_from_scene(extra_grph)
+            if isinstance(resolved_graphic, GenericDiagramWidget):
+                for extra_grph in resolved_graphic.get_extra_graphics():
+                    self._remove_from_scene(extra_grph)
+            else:
+                pass
+        else:
+            pass
 
         if propagate:
-            self.gui.call_delete_db_element(caller=self, api_obj=device)
+            self.gui.diagrams_tab.call_delete_db_element(caller=self, api_obj=device)
 
     def delete_with_dialogue(self, selected: List[GenericDiagramWidget], delete_from_db: bool) -> Tuple[bool, bool]:
         """
@@ -636,19 +847,39 @@ class BaseDiagramWidget(QSplitter):
             exec_dialog_safely(dialog=dlg)
 
             if dlg.is_accepted:
+                blocked: List[ALL_DEV_TYPES] = list()
+                if dlg.delete_from_db:
+                    for device in extended_lst:
+                        for blocker in self.circuit.get_element_deletion_blockers(device):
+                            if blocker not in blocked:
+                                blocked.append(blocker)
+                            else:
+                                pass
+                else:
+                    pass
+                if blocked:
+                    warning_msg(self.tr('The element is still referenced by: {names}').format(
+                        names=', '.join(blocker.name for blocker in blocked)), self.tr('Element in use'))
+                    return False, False
+                else:
+                    pass
+                removed: bool = False
                 for device in extended_lst:
-                    self.remove_element(device=device,
-                                        graphic_object=self.graphics_manager.query(elm=device),
-                                        delete_from_db=dlg.delete_from_db)
+                    if self.remove_element(device=device,
+                                           graphic_object=self.graphics_manager.query(elm=device),
+                                           delete_from_db=dlg.delete_from_db):
+                        removed = True
+                    else:
+                        pass
 
-                return True, dlg.delete_from_db
+                return removed, dlg.delete_from_db if removed else False
             else:
                 return False, False
         else:
             self.gui.show_warning_toast("Choose some elements to delete_with_dialogue")
             return False, False
 
-    def _get_delete_owner_graphic(self, graphic_obj: QGraphicsItem) -> GenericDiagramWidget | None:
+    def _get_delete_owner_graphic(self, graphic_obj: QGraphicsItem | GenericDiagramWidget) -> GenericDiagramWidget | None:
         """
         Resolve one selected graphics item to the diagram widget that owns the device.
 
@@ -679,21 +910,18 @@ class BaseDiagramWidget(QSplitter):
         self.delete_with_dialogue(selected=self.get_selected(),
                                   delete_from_db=delete_from_db)
 
-    def delete_diagram_elements(self, elements: List[ALL_DEV_TYPES]):
+    def delete_diagram_elements(self, elements: List[ALL_DEV_TYPES]) -> None:
         """
-        Delete device from the diagram registry
-        :param elements: list of elements to delete
+        Remove devices from this diagram without deleting them from the circuit.
+        :param elements: Devices whose diagram representations are removed.
+        :return: None.
         """
         for elm in elements:
-            graphic_object: QGraphicsItem = self.graphics_manager.delete_device(device=elm)
-
-            # this calls internally to delete_element_utility_function
-            self.remove_element(
-                device=elm,
-                graphic_object=graphic_object
-            )
-
-            self.delete_element_utility_function(elm, graphic_object=graphic_object)
+            graphic_object: ALL_GRAPHICS | None = self.graphics_manager.query(elm=elm)
+            if graphic_object is not None:
+                self.remove_element(device=elm, graphic_object=graphic_object, delete_from_db=False)
+            else:
+                self.delete_element_utility_function(device=elm, propagate=False)
 
     def set_time_index(self, time_index: Union[int, None]):
         """
@@ -729,10 +957,13 @@ class BaseDiagramWidget(QSplitter):
         :return: None.
         """
         # Use the diagram circuit so selectors and specialized editor tabs have the same model context.
-        dialog: QDialog = build_device_editor_dialog(api_object=hosted_device,
-                                                     circuit=self.circuit,
-                                                     main_gui=self.gui)
-        exec_dialog_safely(dialog=dialog)
+        if isinstance(hosted_device, ALL_DEV_TYPES):
+            dialog: QDialog = build_device_editor_dialog(api_object=hosted_device,
+                                                         circuit=self.circuit,
+                                                         main_gui=self.gui)
+            exec_dialog_safely(dialog=dialog)
+        else:
+            pass
 
     def show_object_editor_table_context_menu(self, position: QtCore.QPoint) -> None:
         """
@@ -758,6 +989,76 @@ class BaseDiagramWidget(QSplitter):
         else:
             pass
 
+    def populate_diagram_context_menu(self, menu: QMenu) -> None:
+        """
+        Add commands shared by every diagram canvas to a context menu.
+
+        :param menu: Context menu owned by the requesting diagram widget.
+        :return: None.
+        """
+        pass
+
+    def show_picture_settings(self) -> None:
+        """Open picture-export settings for this diagram.
+
+        :return: None.
+        """
+        if self._picture_settings_window is None or not is_dialog_available(self._picture_settings_window):
+            self._picture_settings_window = PictureSettingsWindow(editor=self)
+        else:
+            pass
+        if self._picture_settings_window is not None:
+            self._picture_settings_window.show()
+            self._picture_settings_window.raise_()
+            self._picture_settings_window.activateWindow()
+        else:
+            pass
+
+    def show_video_settings(self) -> None:
+        """Open video-export settings for this diagram.
+
+        :return: None.
+        """
+        if self._video_settings_window is None or not is_dialog_available(self._video_settings_window):
+            self._video_settings_window = VideoSettingsWindow(editor=self)
+        else:
+            pass
+        if self._video_settings_window is not None:
+            self._video_settings_window.show()
+            self._video_settings_window.raise_()
+            self._video_settings_window.activateWindow()
+        else:
+            pass
+
+    def get_video_settings_window(self) -> VideoSettingsWindow:
+        """Return the persistent video-export settings window for this diagram.
+
+        :return: Diagram-owned video-export settings window.
+        """
+        if self._video_settings_window is None or not is_dialog_available(self._video_settings_window):
+            self._video_settings_window = VideoSettingsWindow(editor=self)
+        else:
+            pass
+        assert self._video_settings_window is not None
+        return self._video_settings_window
+
+    def show_diagram_context_menu(self, global_position: QtCore.QPoint) -> None:
+        """
+        Display the context menu for an empty area of this diagram canvas.
+
+        :param global_position: Screen position at which to display the menu.
+        :return: None.
+        """
+        # The menu is built per invocation because the actions' enabled states may change with the active diagram.
+        menu: QMenu = QMenu(self)
+        self.populate_diagram_context_menu(menu=menu)
+        menu.exec(global_position)
+        delete_qt_object_later(menu)
+
+    def delete_selected_from_context(self) -> None:
+        """Delete the selected graphics from this diagram without deleting database devices."""
+        self.delete_selected_from_widget(delete_from_db=False)
+
     def set_editor_model(self, api_object: ALL_DEV_TYPES):
         """
         Set an api object to appear in the editable table view of the editor
@@ -772,6 +1073,7 @@ class BaseDiagramWidget(QSplitter):
             objects=[api_object],
             property_list=list(api_object.property_list),
             time_index=self.get_time_index(),
+            scn_idx=self.gui.database_tab.get_time_series_scn_idx(),
             parent=self.object_editor_table,
             editable=True,
             transposed=True,
@@ -780,7 +1082,12 @@ class BaseDiagramWidget(QSplitter):
             error_msg_ptr=self.gui.show_error_toast
         )
 
+        previous_model: QtCore.QAbstractItemModel | None = self.object_editor_table.model()
         self.object_editor_table.setModel(mdl)
+        if previous_model is not None and previous_model.parent() is self.object_editor_table:
+            delete_qt_object_later(previous_model)
+        else:
+            pass
 
     def set_results_to_plot(self, all_threads: List[DRIVER_OBJECTS]):
         """
@@ -928,11 +1235,16 @@ class BaseDiagramWidget(QSplitter):
             if isinstance(results, ResultsTemplate):
                 result_type: ResultTypes
                 for result_type in results.get_results_type_dict().values():
-                    table: ResultsTable = results.mdl(result_type=result_type)
+                    table = results.mdl(result_type=result_type)
                     if (isinstance(table, ResultsTable) and table.idx_device_type == DeviceType.TimeDevice
                                 and table.cols_device_type != DeviceType.NoDevice):
-                        device_list: list[EditableDevice] = self.circuit.get_elements_by_type(
+                        raw_device_list = self.circuit.get_elements_by_type(
                             device_type=table.cols_device_type,
+                        )
+                        device_list: list[EditableDevice] = (
+                            [item for item in raw_device_list if isinstance(item, EditableDevice)]
+                            if isinstance(raw_device_list, list)
+                            else list()
                         )
                         if api_object in device_list:
                             device_index: int = device_list.index(api_object)
@@ -940,11 +1252,7 @@ class BaseDiagramWidget(QSplitter):
                                 table=table,
                                 selected_col_idx=np.array((device_index,), dtype=np.int64),
                             )
-                            has_finite_values: bool = (
-                                finite_data is not None
-                                and bool(np.any(np.isfinite(finite_data[2][0])))
-                            )
-                            if has_finite_values:
+                            if finite_data is not None and bool(np.any(np.isfinite(finite_data[2][0]))):
                                 unit: str = str(table.units).strip().strip("()")
                                 if unit == "":
                                     unit = str(table.y_label).strip().strip("()")
@@ -1007,7 +1315,7 @@ class BaseDiagramWidget(QSplitter):
 
         :param api_object:
         """
-        if api_object is not None:
+        if isinstance(api_object, BranchParent):
             if api_object.rate_prof.size():
                 quit_msg = (f"{api_object.name}\nAre you sure that you want to overwrite the "
                             f"rates profile with the snapshot value?")
@@ -1019,6 +1327,12 @@ class BaseDiagramWidget(QSplitter):
 
                 if ok:
                     api_object.rate_prof.fill(api_object.rate)
+                else:
+                    pass
+            else:
+                pass
+        else:
+            pass
 
     @staticmethod
     def set_active_status_to_profile(api_object: ALL_DEV_TYPES, override_question=False):
@@ -1028,7 +1342,10 @@ class BaseDiagramWidget(QSplitter):
         :param override_question:
         :return:
         """
-        if api_object is not None:
+        if isinstance(
+            api_object,
+            (BranchParent, InjectionParent, dev.Bus, dev.Transformer3W, dev.TransformerNW),
+        ):
             if api_object.active_prof.size():
                 if not override_question:
                     quit_msg = (f"{api_object.name}\nAre you sure that you want to overwrite the "
@@ -1046,6 +1363,12 @@ class BaseDiagramWidget(QSplitter):
                         api_object.active_prof.fill(True)
                     else:
                         api_object.active_prof.fill(False)
+                else:
+                    pass
+            else:
+                pass
+        else:
+            pass
 
     def draw(self) -> None:
         """
@@ -1080,7 +1403,7 @@ class BaseDiagramWidget(QSplitter):
             self._video.release()
             self._video = None
 
-    def set_data(self, diagram: SchematicDiagram):
+    def set_data(self, diagram: SchematicDiagram | MapDiagram):
         """
         Set the diagram layout and redraw.
         The circuit is always taken from self.gui.circuit (the active scenario).
@@ -1097,46 +1420,47 @@ class BaseDiagramWidget(QSplitter):
                        St: CxVec,
                        voltages: CxVec,
                        loadings: CxVec,
-                       types: IntVec = None,
-                       losses: CxVec = None,
-                       br_active: IntVec = None,
-                       hvdc_Pf: Vec = None,
-                       hvdc_Pt: Vec = None,
-                       hvdc_losses: Vec = None,
-                       hvdc_loading: Vec = None,
-                       hvdc_active: IntVec = None,
+                       types: IntVec | None = None,
+                       losses: CxVec | None = None,
+                       br_active: IntVec | None = None,
+                       hvdc_Pf: Vec | None = None,
+                       hvdc_Pt: Vec | None = None,
+                       hvdc_losses: Vec | None = None,
+                       hvdc_loading: Vec | None = None,
+                       hvdc_active: IntVec | None = None,
                        loading_label: str = 'loading',
-                       vsc_Pf: Vec = None,
-                       vsc_Pt: Vec = None,
-                       vsc_Qt: Vec = None,
-                       vsc_losses: Vec = None,
-                       vsc_loading: Vec = None,
-                       vsc_active: IntVec = None,
-                       ma: Vec = None,
-                       tau: Vec = None,
-                       gen_p: Vec = None,
-                       gen_q: Vec = None,
+                       vsc_Pf: Vec | None = None,
+                       vsc_Pt: Vec | None = None,
+                       vsc_Qt: Vec | None = None,
+                       vsc_losses: Vec | None = None,
+                       vsc_loading: Vec | None = None,
+                       vsc_active: IntVec | None = None,
+                       ma: Vec | None = None,
+                       tau: Vec | None = None,
+                       gen_p: Vec | None = None,
+                       gen_q: Vec | None = None,
                        gen_names: np.ndarray | list[str] | None = None,
-                       battery_p: Vec = None,
-                       battery_q: Vec = None,
+                       battery_p: Vec | None = None,
+                       battery_q: Vec | None = None,
                        battery_names: np.ndarray | list[str] | None = None,
-                       shunt_q: Vec = None,
+                       shunt_q: Vec | None = None,
                        shunt_names: np.ndarray | list[str] | None = None,
-                       fluid_node_p2x_flow: Vec = None,
-                       fluid_node_current_level: Vec = None,
-                       fluid_node_spillage: Vec = None,
-                       fluid_node_flow_in: Vec = None,
-                       fluid_node_flow_out: Vec = None,
-                       fluid_path_flow: Vec = None,
-                       fluid_injection_flow: Vec = None,
+                       fluid_node_p2x_flow: Vec | None = None,
+                       fluid_node_current_level: Vec | None = None,
+                       fluid_node_spillage: Vec | None = None,
+                       fluid_node_flow_in: Vec | None = None,
+                       fluid_node_flow_out: Vec | None = None,
+                       fluid_path_flow: Vec | None = None,
+                       fluid_injection_flow: Vec | None = None,
                        t_idx: int | None = None,
                        use_flow_based_width: bool = False,
                        min_branch_width: int = 5,
                        max_branch_width=5,
                        min_bus_width=20,
                        max_bus_width=20,
-                       cmap: palettes.Colormaps = None,
-                       is_three_phase: bool = False):
+                       cmap: palettes.Colormaps | None = None,
+                       is_three_phase: bool = False,
+                       vsc_Pfn: Vec | None = None):
         """
 
         :param Sbus:
@@ -1237,7 +1561,7 @@ class BaseDiagramWidget(QSplitter):
                            max_branch_width=5,
                            min_bus_width=20,
                            max_bus_width=20,
-                           cmap: palettes.Colormaps = None,
+                           cmap: palettes.Colormaps | None = None,
                            t_idx: int | None = None):
         pass
 
@@ -1247,7 +1571,10 @@ class BaseDiagramWidget(QSplitter):
         """
         for device_tpe, type_dict in self.graphics_manager.graphic_dict.items():
             for key, widget in type_dict.items():
-                widget.disable_label_drawing()
+                if isinstance(widget, GenericDiagramWidget):
+                    widget.disable_label_drawing()
+                else:
+                    pass
 
     def enable_all_results_tags(self):
         """
@@ -1255,7 +1582,10 @@ class BaseDiagramWidget(QSplitter):
         """
         for device_tpe, type_dict in self.graphics_manager.graphic_dict.items():
             for key, widget in type_dict.items():
-                widget.enable_label_drawing()
+                if isinstance(widget, GenericDiagramWidget):
+                    widget.enable_label_drawing()
+                else:
+                    pass
 
     def get_picture_width(self) -> int:
         """
@@ -1277,7 +1607,7 @@ class BaseDiagramWidget(QSplitter):
         :param transparent: Set a transparent background
         :return: QImage, width, height
         """
-        pass
+        return QImage()
 
     def take_picture(self, filename: str):
         """
@@ -1305,12 +1635,12 @@ class BaseDiagramWidget(QSplitter):
 
         if fname.endswith('.mp4'):
             self._video = cv2.VideoWriter(filename=fname,
-                                          fourcc=cv2.VideoWriter_fourcc(*'mp4v'),
+                                          fourcc=cv2.VideoWriter.fourcc(*'mp4v'),
                                           fps=fps,
                                           frameSize=(w, h))
         elif fname.endswith('.avi'):
             self._video = cv2.VideoWriter(filename=fname + '.avi',
-                                          fourcc=cv2.VideoWriter_fourcc(*'XVID'),
+                                          fourcc=cv2.VideoWriter.fourcc(*'XVID'),
                                           fps=fps,
                                           frameSize=(w, h))
         else:
@@ -1334,7 +1664,7 @@ class BaseDiagramWidget(QSplitter):
 
         cv2_image = qimage_to_cv(image, logger)
 
-        if cv2_image is not None:
+        if cv2_image is not None and self._video is not None:
             self._video.write(cv2_image)
         else:
             pass
@@ -1367,7 +1697,7 @@ class BaseDiagramWidget(QSplitter):
         capture_end_time: float = perf_counter()
 
         write_start_time: float = capture_end_time
-        if cv2_image is not None:
+        if cv2_image is not None and self._video is not None:
             self._video.write(cv2_image)
         else:
             pass
@@ -1381,7 +1711,10 @@ class BaseDiagramWidget(QSplitter):
         """
         Finalize video recording
         """
-        self._video.release()
+        if self._video is not None:
+            self._video.release()
+        else:
+            pass
         print("Video released")
 
     def update_label_drwaing_status(self, device: ALL_DEV_TYPES, draw_labels: bool) -> None:

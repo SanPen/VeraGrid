@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.value_curve import SiennaValueCurve
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.value_curve import parse_sienna_value_curve
+from VeraGridEngine.IO.sienna.devices.core.common.value_curve import sienna_value_curve_to_json
 
 class SiennaStorageCapitalCost(SiennaSchemaModel):
     """Expose every declared StorageCapitalCost property through fixed slots."""
@@ -38,7 +40,6 @@ def parse_sienna_storage_capital_cost(data: dict[str, Any]) -> SiennaStorageCapi
     :return: Typed StorageCapitalCost object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.value_curve import parse_sienna_value_curve
     return SiennaStorageCapitalCost(charge_capital_cost=parse_sienna_value_curve(get_required_value(data, 'charge_capital_cost', 'StorageCapitalCost')), discharge_capital_cost=parse_sienna_value_curve(get_required_value(data, 'discharge_capital_cost', 'StorageCapitalCost')), energy_capital_cost=parse_sienna_value_curve(get_required_value(data, 'energy_capital_cost', 'StorageCapitalCost')), interconnection_cost=get_required_value(data, 'interconnection_cost', 'StorageCapitalCost'))
 
 def sienna_storage_capital_cost_to_json(value: SiennaStorageCapitalCost) -> dict[str, Any]:
@@ -47,5 +48,4 @@ def sienna_storage_capital_cost_to_json(value: SiennaStorageCapitalCost) -> dict
     :param value: Typed StorageCapitalCost object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.value_curve import sienna_value_curve_to_json
     return {'charge_capital_cost': sienna_value_curve_to_json(value.charge_capital_cost), 'discharge_capital_cost': sienna_value_curve_to_json(value.discharge_capital_cost), 'energy_capital_cost': sienna_value_curve_to_json(value.energy_capital_cost), 'interconnection_cost': value.interconnection_cost}

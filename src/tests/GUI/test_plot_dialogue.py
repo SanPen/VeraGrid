@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from PySide6 import QtCore, QtWidgets
 
-from VeraGrid.Gui.Main.SubClasses.Results.results import ResultsMain
+from VeraGrid.Gui.Results.results_tab import ResultsTabWidget
 from VeraGrid.Gui.PlotDialogue.plot_dialogue import PlotDialogue
 from VeraGrid.Gui.PlotDialogue.qt_chart_widget import ChartContentType, GraphsWidget, PolarAngleUnit
 from VeraGrid.Gui.results_model import ResultsModel
@@ -20,7 +20,7 @@ from VeraGridEngine.Simulations.results_table import ResultsTable
 class ResultsPlotOwner(QtWidgets.QWidget):
     """Minimal Qt owner for exercising the Results plotting method."""
 
-    __slots__ = ("_open_plot_dialogs",)
+    __slots__ = ("_open_plot_dialogs", "main_gui")
 
     def __init__(self) -> None:
         """Create the dialog owner and its retained plot list.
@@ -29,6 +29,7 @@ class ResultsPlotOwner(QtWidgets.QWidget):
         """
         super().__init__()
         self._open_plot_dialogs: list[PlotDialogue] = list()
+        self.main_gui: ResultsPlotOwner = self
 
     def register_open_plot_dialog(self, dialog: QtWidgets.QDialog) -> None:
         """
@@ -357,7 +358,7 @@ def test_results_wide_time_series_stays_on_qpainter(
     model: ResultsModel = ResultsModel(table=table)
     owner: ResultsPlotOwner = ResultsPlotOwner()
 
-    ResultsMain.open_native_results_series_plot(
+    ResultsTabWidget.open_native_results_series_plot(
         owner,
         mdl=model,
         selected_columns=None,
@@ -564,7 +565,7 @@ def test_results_bar_view_keeps_selected_row_labels(qt_app: QtWidgets.QApplicati
         title='Flows', cols_device_type=DeviceType.NoDevice, idx_device_type=DeviceType.NoDevice,
         xlabel='Bus', ylabel='MW')
     owner: ResultsPlotOwner = ResultsPlotOwner()
-    ResultsMain.open_native_results_series_plot(
+    ResultsTabWidget.open_native_results_series_plot(
         owner, mdl=ResultsModel(table), selected_columns=None,
         selected_rows=np.array([2, 0]), stacked=True)
     dialog: PlotDialogue = owner._open_plot_dialogs[0]

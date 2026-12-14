@@ -12,6 +12,7 @@ import datetime
 if TYPE_CHECKING:
 	from VeraGridEngine.IO.cim.cgmes.cgmes_v2_4_15.devices.sv_shunt_compensator_sections import \
 		SvShuntCompensatorSections
+import datetime
 
 class ShuntCompensator(RegulatingCondEq):
 	LOCAL_CGMES_PROPERTIES: tuple[CgmesProperty, ...] = (
@@ -36,7 +37,6 @@ class ShuntCompensator(RegulatingCondEq):
 		self.nomU: float = None
 		self.normalSections: int = None
 		self.switchOnCount: int = None
-		import datetime
 		self.switchOnDate: datetime.datetime | None = None
 		self.voltageSensitivity: float = None
 		self.SvShuntCompensatorSections: SvShuntCompensatorSections | None = None

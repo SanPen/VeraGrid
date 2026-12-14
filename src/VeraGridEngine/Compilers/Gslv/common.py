@@ -74,13 +74,15 @@ def fill_profile(gslv_profile: "pg.Profiledouble|pg.Profilebool|pg.Profileint|pg
                  gc_profile: AnyProfile,
                  use_time_series: bool,
                  time_indices: Union[IntVec, None],
-                 n_time: int = 1,
-                 default_val: int | float | bool | TapPhaseControl | TapModuleControl | BatteryDispatchMode = 0
+                 n_time: int,
+                 default_val: int | float | bool | TapPhaseControl | TapModuleControl | BatteryDispatchMode,
+                 scn_idx: int,
                  ) -> "pg.Profiledouble|pg.Profilebool|pg.Profileint|pg.Profileuint|pg.ProfileBatteryDispatchMode":
     """
     Generates a default time series
     :param gslv_profile: Profile from gslv to fill in
     :param gc_profile: Profile from veragrid to convert
+    :param scn_idx: Stochastic scenario column to export.
     :param use_time_series: use time series?
     :param time_indices: time series indices if any (optional)
     :param n_time: number of time steps
@@ -88,21 +90,34 @@ def fill_profile(gslv_profile: "pg.Profiledouble|pg.Profilebool|pg.Profileint|pg
     :return: Filled GSLV profile.
     """
 
+    if scn_idx < 0 or scn_idx >= gc_profile.n_cols:
+        raise IndexError("Scenario index out of bounds")
+    elif gc_profile.is_sparse:
+        selected_sparse_array = gc_profile.sparse_arrays[scn_idx]
+        selected_dense_array = None
+    else:
+        dense_values = gc_profile.toarray()
+        selected_sparse_array = None
+        if gc_profile.n_cols == 1:
+            selected_dense_array = dense_values
+        else:
+            selected_dense_array = dense_values[:, scn_idx]
+
     if use_time_series:
         if gc_profile.is_sparse:
             if time_indices is None:
 
-                default_val = gc_profile.sparse_array.default_value
+                default_val = selected_sparse_array.default_value
 
                 if isinstance(default_val, TapPhaseControl):
-                    data = convert_tap_phase_control_mode_dict(data=gc_profile.sparse_array.get_map())
+                    data = convert_tap_phase_control_mode_dict(data=selected_sparse_array.get_map())
 
                     # we pick all the profile
                     gslv_profile.init_sparse(default_value=tap_phase_control_mode_dict[gc_profile.default_value],
                                              data=data)
 
                 elif isinstance(default_val, TapModuleControl):
-                    data = convert_tap_module_control_mode_dict(data=gc_profile.sparse_array.get_map())
+                    data = convert_tap_module_control_mode_dict(data=selected_sparse_array.get_map())
 
                     # we pick all the profile
                     gslv_profile.init_sparse(default_value=tap_module_control_mode_dict[gc_profile.default_value],
@@ -110,17 +125,17 @@ def fill_profile(gslv_profile: "pg.Profiledouble|pg.Profilebool|pg.Profileint|pg
 
                 elif isinstance(default_val, BatteryDispatchMode):
                     data = {i: battery_dispatch_mode_dict[value]
-                            for i, value in gc_profile.sparse_array.get_map().items()}
+                            for i, value in selected_sparse_array.get_map().items()}
                     gslv_profile.init_sparse(
                         default_value=battery_dispatch_mode_dict[gc_profile.default_value], data=data)
 
                 elif isinstance(default_val, GeneratorControlMode):
                     data = {i: generator_control_mode_dict[value]
-                            for i, value in gc_profile.sparse_array.get_map().items()}
+                            for i, value in selected_sparse_array.get_map().items()}
                     gslv_profile.init_sparse(default_value=generator_control_mode_dict[gc_profile.default_value],
                                              data=data)
                 else:
-                    data = gc_profile.sparse_array.get_map()
+                    data = selected_sparse_array.get_map()
 
                     # we pick all the profile
                     gslv_profile.init_sparse(default_value=gc_profile.default_value, data=data)
@@ -129,7 +144,7 @@ def fill_profile(gslv_profile: "pg.Profiledouble|pg.Profilebool|pg.Profileint|pg
                 assert len(time_indices) == n_time
 
                 # we need a sliced version
-                sp_arr2 = gc_profile.sparse_array.slice(time_indices)
+                sp_arr2 = selected_sparse_array.slice(time_indices)
 
                 if isinstance(default_val, TapPhaseControl):
                     data = convert_tap_phase_control_mode_dict(data=sp_arr2.get_map())
@@ -161,15 +176,15 @@ def fill_profile(gslv_profile: "pg.Profiledouble|pg.Profilebool|pg.Profileint|pg
                 # we pick all the profile
 
                 if isinstance(default_val, TapPhaseControl):
-                    data = convert_tap_phase_control_mode_lst(data=gc_profile.dense_array)
+                    data = convert_tap_phase_control_mode_lst(data=selected_dense_array)
                 elif isinstance(default_val, TapModuleControl):
-                    data = convert_tap_module_control_mode_dict(data=gc_profile.dense_array)
+                    data = convert_tap_module_control_mode_dict(data=selected_dense_array)
                 elif isinstance(default_val, BatteryDispatchMode):
-                    data = [battery_dispatch_mode_dict[value] for value in gc_profile.dense_array]
+                    data = [battery_dispatch_mode_dict[value] for value in selected_dense_array]
                 elif isinstance(default_val, GeneratorControlMode):
-                    data = [generator_control_mode_dict[value] for value in gc_profile.dense_array]
+                    data = [generator_control_mode_dict[value] for value in selected_dense_array]
                 else:
-                    data = gc_profile.dense_array
+                    data = selected_dense_array
 
                 gslv_profile.init_dense(data)
 
@@ -177,16 +192,16 @@ def fill_profile(gslv_profile: "pg.Profiledouble|pg.Profilebool|pg.Profileint|pg
                 assert len(time_indices) == n_time
                 # we need a sliced version
                 if isinstance(default_val, TapPhaseControl):
-                    data = convert_tap_phase_control_mode_lst(data=gc_profile.dense_array[time_indices])
+                    data = convert_tap_phase_control_mode_lst(data=selected_dense_array[time_indices])
                 elif isinstance(default_val, TapModuleControl):
-                    data = convert_tap_module_control_mode_dict(data=gc_profile.dense_array[time_indices])
+                    data = convert_tap_module_control_mode_dict(data=selected_dense_array[time_indices])
                 elif isinstance(default_val, BatteryDispatchMode):
                     data = [battery_dispatch_mode_dict[value]
-                            for value in gc_profile.dense_array[time_indices]]
+                            for value in selected_dense_array[time_indices]]
                 elif isinstance(default_val, GeneratorControlMode):
-                    data = [generator_control_mode_dict[value] for value in gc_profile.dense_array[time_indices]]
+                    data = [generator_control_mode_dict[value] for value in selected_dense_array[time_indices]]
                 else:
-                    data = gc_profile.dense_array[time_indices]
+                    data = selected_dense_array[time_indices]
 
                 gslv_profile.init_dense(data)
 
@@ -332,13 +347,17 @@ def get_single_three_phase_snapshot_index(
     else:
         return None
 
-def apply_three_phase_load_data(gslv_load: "pg.Load", elm: Load, time_index: int | None) -> None:
+def apply_three_phase_load_data(gslv_load: "pg.Load",
+                                elm: Load,
+                                time_index: int | None,
+                                scn_idx: int) -> None:
     """
     Copy explicit three-phase load data into one GSLV load object.
 
     :param gslv_load: Target GSLV load.
     :param elm: Source VeraGrid load.
     :param time_index: Source time index when exporting one time slice.
+    :param scn_idx: Source stochastic scenario column.
     :return: None.
     """
     pa: float
@@ -382,24 +401,24 @@ def apply_three_phase_load_data(gslv_load: "pg.Load", elm: Load, time_index: int
         ii2 = float(elm.Ii2)
         ii3 = float(elm.Ii3)
     else:
-        pa = float(elm.get_Pa_at(time_index))
-        pb = float(elm.get_Pb_at(time_index))
-        pc = float(elm.get_Pc_at(time_index))
-        qa = float(elm.get_Qa_at(time_index))
-        qb = float(elm.get_Qb_at(time_index))
-        qc = float(elm.get_Qc_at(time_index))
-        g1 = float(elm.get_G1_at(time_index))
-        g2 = float(elm.get_G2_at(time_index))
-        g3 = float(elm.get_G3_at(time_index))
-        b1 = float(elm.get_B1_at(time_index))
-        b2 = float(elm.get_B2_at(time_index))
-        b3 = float(elm.get_B3_at(time_index))
-        ir1 = float(elm.get_Ir1_at(time_index))
-        ir2 = float(elm.get_Ir2_at(time_index))
-        ir3 = float(elm.get_Ir3_at(time_index))
-        ii1 = float(elm.get_Ii1_at(time_index))
-        ii2 = float(elm.get_Ii2_at(time_index))
-        ii3 = float(elm.get_Ii3_at(time_index))
+        pa = float(elm.get_Pa_at(time_index, scn_idx))
+        pb = float(elm.get_Pb_at(time_index, scn_idx))
+        pc = float(elm.get_Pc_at(time_index, scn_idx))
+        qa = float(elm.get_Qa_at(time_index, scn_idx))
+        qb = float(elm.get_Qb_at(time_index, scn_idx))
+        qc = float(elm.get_Qc_at(time_index, scn_idx))
+        g1 = float(elm.get_G1_at(time_index, scn_idx))
+        g2 = float(elm.get_G2_at(time_index, scn_idx))
+        g3 = float(elm.get_G3_at(time_index, scn_idx))
+        b1 = float(elm.get_B1_at(time_index, scn_idx))
+        b2 = float(elm.get_B2_at(time_index, scn_idx))
+        b3 = float(elm.get_B3_at(time_index, scn_idx))
+        ir1 = float(elm.get_Ir1_at(time_index, scn_idx))
+        ir2 = float(elm.get_Ir2_at(time_index, scn_idx))
+        ir3 = float(elm.get_Ir3_at(time_index, scn_idx))
+        ii1 = float(elm.get_Ii1_at(time_index, scn_idx))
+        ii2 = float(elm.get_Ii2_at(time_index, scn_idx))
+        ii3 = float(elm.get_Ii3_at(time_index, scn_idx))
 
     # The connection enum changes how the solver maps the phase injections.
     gslv_load.conn = shunt_connection_type_dict[elm.conn]
@@ -422,16 +441,70 @@ def apply_three_phase_load_data(gslv_load: "pg.Load", elm: Load, time_index: int
     gslv_load.set_Ii2_val(ii2)
     gslv_load.set_Ii3_val(ii3)
 
+
+def apply_three_phase_load_profiles(gslv_load: "pg.Load", elm: Load, time_indices: IntVec | None,
+                                    n_time: int, scn_idx: int) -> None:
+    """Export selected phase profiles in the compact native time order.
+
+    :param gslv_load: Target GSLV load.
+    :param elm: Source load with phase profiles.
+    :param time_indices: Selected source times, or all times.
+    :param n_time: Number of exported time steps.
+    :param scn_idx: Selected source scenario.
+    :return: None.
+    """
+    profiles: tuple[tuple["pg.Profiledouble", AnyProfile, float], ...] = (
+        (gslv_load.P1, elm.Pa_prof, elm.Pa), (gslv_load.P2, elm.Pb_prof, elm.Pb),
+        (gslv_load.P3, elm.Pc_prof, elm.Pc), (gslv_load.Q1, elm.Qa_prof, elm.Qa),
+        (gslv_load.Q2, elm.Qb_prof, elm.Qb), (gslv_load.Q3, elm.Qc_prof, elm.Qc),
+        (gslv_load.G1, elm.G1_prof, elm.G1), (gslv_load.G2, elm.G2_prof, elm.G2),
+        (gslv_load.G3, elm.G3_prof, elm.G3), (gslv_load.B1, elm.B1_prof, elm.B1),
+        (gslv_load.B2, elm.B2_prof, elm.B2), (gslv_load.B3, elm.B3_prof, elm.B3),
+        (gslv_load.Ir1, elm.Ir1_prof, elm.Ir1), (gslv_load.Ir2, elm.Ir2_prof, elm.Ir2),
+        (gslv_load.Ir3, elm.Ir3_prof, elm.Ir3), (gslv_load.Ii1, elm.Ii1_prof, elm.Ii1),
+        (gslv_load.Ii2, elm.Ii2_prof, elm.Ii2), (gslv_load.Ii3, elm.Ii3_prof, elm.Ii3),
+    )
+    target: "pg.Profiledouble"
+    source: AnyProfile
+    nominal: float
+    for target, source, nominal in profiles:
+        fill_profile(target, source, True, time_indices, n_time, nominal, scn_idx=scn_idx)
+
+
+def apply_three_phase_shunt_profiles(gslv_shunt: "pg.Shunt | pg.ControllableShunt", elm: ShuntParent,
+                                     time_indices: IntVec | None, n_time: int, scn_idx: int) -> None:
+    """Export selected per-phase shunt profiles in compact native time order.
+
+    :param gslv_shunt: Target GSLV shunt.
+    :param elm: Source shunt with phase profiles.
+    :param time_indices: Selected source times, or all times.
+    :param n_time: Number of exported time steps.
+    :param scn_idx: Selected source scenario.
+    :return: None.
+    """
+    profiles: tuple[tuple["pg.Profiledouble", AnyProfile, float], ...] = (
+        (gslv_shunt.Ga, elm.Ga_prof, elm.Ga), (gslv_shunt.Gb, elm.Gb_prof, elm.Gb),
+        (gslv_shunt.Gc, elm.Gc_prof, elm.Gc), (gslv_shunt.Ba, elm.Ba_prof, elm.Ba),
+        (gslv_shunt.Bb, elm.Bb_prof, elm.Bb), (gslv_shunt.Bc, elm.Bc_prof, elm.Bc),
+    )
+    target: "pg.Profiledouble"
+    source: AnyProfile
+    nominal: float
+    for target, source, nominal in profiles:
+        fill_profile(target, source, True, time_indices, n_time, nominal, scn_idx=scn_idx)
+
 def apply_three_phase_shunt_data(
         gslv_shunt: "pg.Shunt | pg.ControllableShunt",
         elm: ShuntParent,
-        time_index: int | None) -> None:
+        time_index: int | None,
+        scn_idx: int) -> None:
     """
     Copy explicit three-phase shunt data into one GSLV shunt-like object.
 
     :param gslv_shunt: Target GSLV shunt-like object.
     :param elm: Source VeraGrid shunt-like object.
     :param time_index: Source time index when exporting one time slice.
+    :param scn_idx: Source stochastic scenario column.
     :return: None.
     """
     ga: float
@@ -450,12 +523,12 @@ def apply_three_phase_shunt_data(
         bb = float(elm.Bb)
         bc = float(elm.Bc)
     else:
-        ga = float(elm.get_Ga_at(time_index))
-        gb = float(elm.get_Gb_at(time_index))
-        gc = float(elm.get_Gc_at(time_index))
-        ba = float(elm.get_Ba_at(time_index))
-        bb = float(elm.get_Bb_at(time_index))
-        bc = float(elm.get_Bc_at(time_index))
+        ga = float(elm.get_Ga_at(time_index, scn_idx))
+        gb = float(elm.get_Gb_at(time_index, scn_idx))
+        gc = float(elm.get_Gc_at(time_index, scn_idx))
+        ba = float(elm.get_Ba_at(time_index, scn_idx))
+        bb = float(elm.get_Bb_at(time_index, scn_idx))
+        bc = float(elm.get_Bc_at(time_index, scn_idx))
 
     gslv_shunt.conn = shunt_connection_type_dict[elm.conn]
     gslv_shunt.set_Ga_val(ga)

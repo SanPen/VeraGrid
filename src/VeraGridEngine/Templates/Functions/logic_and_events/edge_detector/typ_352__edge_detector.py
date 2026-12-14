@@ -91,8 +91,8 @@ def build_typ_352__edge_detector_template(vf: VarFactory, name: str | None = Non
     initial_equations[yo] = vf.add_const(0.0, name='')
     differential_initial_equations: dict[Var, Expr | Const] = dict()
     procedural_logic_entries: list[object] = list()
-    procedural_logic_entries.append(reset(Edge_detector_internal_variable, (Edge_detector_yi1 * sym.heaviside(((Edge_detector_ACTIVATE_ON_RISE - 0.5) - 1e-06))), 1.0))
-    procedural_logic_entries.append(reset(Edge_detector_internal_variable, (Edge_detector_yi2 * sym.heaviside(((Edge_detector_ACTIVATE_ON_FALL - 0.5) - 1e-06))), 1.0))
+    procedural_logic_entries.append(reset(Edge_detector_internal_variable, (Edge_detector_yi1 * sym.heaviside(Edge_detector_ACTIVATE_ON_RISE - 0.5)), 1.0))
+    procedural_logic_entries.append(reset(Edge_detector_internal_variable, (Edge_detector_yi2 * sym.heaviside(Edge_detector_ACTIVATE_ON_FALL - 0.5)), 1.0))
     procedural_logic_entries.append(lastvalue(Edge_detector_internal_variable, output=Edge_detector_proc_lastvalue_0))
     procedural_logic_entries.append(reset(Edge_detector_internal_variable, Edge_detector_proc_lastvalue_0, 0.0))
 

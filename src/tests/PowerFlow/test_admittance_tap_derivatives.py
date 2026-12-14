@@ -47,7 +47,7 @@ def example_3bus_acopf():
                             tap_module=1.05, tap_phase=-0.02, r=0.001, x=0.05)
     grid.add_transformer2w(tr2)
 
-    nc = compile_numerical_circuit_at(circuit=grid)
+    nc = compile_numerical_circuit_at(circuit=grid, scn_idx=0)
 
     A, B, C, D, E, F = compute_analytic_admittances(nc)
 
@@ -67,6 +67,7 @@ def example_3bus_acopf():
 
     run_nonlinear_opf(grid=grid,
                       opf_options=opf_options,
+                      scn_idx=0,
                       plot_error=True)
 
 
@@ -320,7 +321,7 @@ def case_3bus() -> NumericalCircuit:
                             r=0.001, x=0.05)
     grid.add_transformer2w(tr2)
 
-    nc = compile_numerical_circuit_at(circuit=grid)
+    nc = compile_numerical_circuit_at(circuit=grid, scn_idx=0)
 
     return nc
 
@@ -389,7 +390,7 @@ def case_5bus() -> NumericalCircuit:
     # grid.add_line(gce.Line(bus3, bus4, 'line 3-4', r=0.06, x=0.13, b=0.03, rate=1000))
     # grid.add_line(gce.Line(bus4, bus5, 'line 4-5', r=0.04, x=0.09, b=0.02, rate=1000))
 
-    nc = gce.compile_numerical_circuit_at(grid)
+    nc = gce.compile_numerical_circuit_at(grid, scn_idx=0)
 
     return nc
 
@@ -406,7 +407,7 @@ def case9() -> NumericalCircuit:
     file_path = os.path.join('data', 'grids', 'Matpower', 'case9.matpower')
 
     grid = gce.FileOpen(file_path).open()
-    nc = gce.compile_numerical_circuit_at(grid)
+    nc = gce.compile_numerical_circuit_at(grid, scn_idx=0)
 
     return nc
 
@@ -426,7 +427,7 @@ def case14() -> NumericalCircuit:
     for l in grid.get_transformers2w():
         l.set_tap_controls(TapPhaseControl.Pt, TapModuleControl.Qt)
 
-    nc = gce.compile_numerical_circuit_at(grid)
+    nc = gce.compile_numerical_circuit_at(grid, scn_idx=0)
 
     return nc
 
@@ -447,7 +448,7 @@ def case_pegase89() -> NumericalCircuit:
     grid.get_transformers2w()[21].set_tap_controls(TapPhaseControl.Pt, TapModuleControl.Qt)
     grid.get_transformers2w()[36].set_tap_controls(TapPhaseControl.Pf, TapModuleControl.fixed)
 
-    nc = gce.compile_numerical_circuit_at(grid)
+    nc = gce.compile_numerical_circuit_at(grid, scn_idx=0)
 
     return nc
 

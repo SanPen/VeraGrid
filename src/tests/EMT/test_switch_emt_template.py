@@ -27,7 +27,7 @@ def _get_default_emt_options() -> EmtOptions:
         simulation_time=1.0e-3,
         tolerance=1e-6,
         solver_type=EmtSolverTypes.Symbolic,
-        initialization_method=EmtInitializationMethod.Auto,
+        initialization_method=EmtInitializationMethod.Explicit,
         integration_method=DynamicIntegrationMethod.DaeTrapezoidal,
         verbose=0,
     )
@@ -176,6 +176,7 @@ def test_emt_problem_tolerates_missing_optional_neutral_load_mapping() -> None:
     set_emt_model(device=switch, model=switch_mdl, var_factory=grid.var_factory)
     set_emt_model(device=load, model=load_mdl, var_factory=grid.var_factory)
 
-    problem = EmtProblemDae(grid=grid, options=_get_default_emt_options(), pf_results=None, pf_results_3ph=pf_res_3ph)
+    problem = EmtProblemDae(grid=grid, options=_get_default_emt_options(), pf_results=None,
+                            pf_results_3ph=pf_res_3ph)
 
     assert problem is not None

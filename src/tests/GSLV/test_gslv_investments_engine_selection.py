@@ -147,15 +147,17 @@ def test_gslv_investments_driver_dispatch_uses_gslv(monkeypatch) -> None:
         options=options,
         problem=problem,
         engine=EngineType.GSLV,
+        scn_idx=0,
     )
 
-    def fake_gslv_investments_evaluation(circuit, options, logger):
+    def fake_gslv_investments_evaluation(circuit, options, logger, *, scn_idx):
         """
         Record the GSLV dispatch and return translated-style results.
 
         :param circuit: Circuit.
         :param options: Investments options.
         :param logger: Logger.
+        :param scn_idx: Scenario selected by the driver.
         :return: VeraGrid investments results.
         """
         state["called"] = True
@@ -193,6 +195,7 @@ def test_gslv_investments_driver_falls_back_for_unsupported_objective(monkeypatc
         options=options,
         problem=problem,
         engine=EngineType.GSLV,
+        scn_idx=0,
     )
 
     def fake_randomized_evaluation(self) -> None:

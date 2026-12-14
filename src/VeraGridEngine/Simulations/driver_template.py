@@ -6,7 +6,7 @@
 from __future__ import annotations
 import time
 import numpy as np
-from typing import Union, TYPE_CHECKING
+from typing import Any, Protocol, Union, TYPE_CHECKING
 from VeraGridEngine.basic_structures import IntVec, Vec
 from VeraGridEngine.basic_structures import Logger, Mat
 from VeraGridEngine.enumerations import EngineType, SimulationTypes
@@ -15,6 +15,21 @@ from VeraGridEngine.Simulations.results_template import ResultsTemplate
 
 if TYPE_CHECKING:
     from VeraGridEngine.Simulations.Clustering.clustering_results import ClusteringResults
+
+
+class _SignalLike(Protocol):
+    """
+    Protocol for Qt signals and engine DummySignal placeholders.
+    """
+
+    def emit(self, val: Union[str, float] = '', /) -> None:
+        """
+        Emit a progress value or text message.
+
+        :param val: Progress percentage or status message.
+        :return: None.
+        """
+        ...
 
 
 class DummySignal:
@@ -26,7 +41,7 @@ class DummySignal:
     def __init__(self, tpe: type = str) -> None:
         self.tpe = tpe
 
-    def emit(self, val: Union[str, float] = '') -> None:
+    def emit(self, val: Union[str, float] = '', /) -> None:
         pass
 
     def connect(self, val):
@@ -66,6 +81,65 @@ class DriverToSave:
         self.logger: Logger = logger
 
 
+class _BoundLockedRun:
+    """
+    Bound callable that executes a driver's run() inside a read-only grid scope.
+    """
+    __slots__ = ("_fn", "_driver")
+
+    def __init__(self, fn: Any, driver: DriverTemplate) -> None:
+        """
+        Bind a driver's run function to a driver instance.
+
+        :param fn: Unbound run method.
+        :param driver: DriverTemplate instance.
+        :return: None.
+        """
+        self._fn: Any = fn
+        self._driver: DriverTemplate = driver
+
+    def __call__(self) -> Any:
+        """
+        Execute the wrapped driver method while locking its grid.
+
+        :return: Return value of the wrapped run method.
+        """
+        if isinstance(self._driver.grid, MultiCircuit):
+            with self._driver.grid.read_only_scope():
+                return self._fn(self._driver)
+        else:
+            return self._fn(self._driver)
+
+
+class _LockedRunDescriptor:
+    """
+    Descriptor that wraps DriverTemplate subclass run() methods with grid locking.
+    """
+    __slots__ = ("_fn",)
+
+    def __init__(self, fn: Any) -> None:
+        """
+        Store the original run function.
+
+        :param fn: Unbound run method defined on a DriverTemplate subclass.
+        :return: None.
+        """
+        self._fn: Any = fn
+
+    def __get__(self, instance: DriverTemplate | None, owner: type) -> Any:
+        """
+        Return the descriptor on class access or a bound locked runner on instance access.
+
+        :param instance: Driver instance or None.
+        :param owner: Owning driver class.
+        :return: Descriptor or _BoundLockedRun.
+        """
+        if instance is None:
+            return self
+        else:
+            return _BoundLockedRun(self._fn, instance)
+
+
 class DriverTemplate:
     """
     Base driver template
@@ -79,6 +153,7 @@ class DriverTemplate:
         "elapsed",
         "logger",
         "__cancel__",
+        "__start",
         "_is_running",
         "_DriverTemplate__start",
     )
@@ -94,8 +169,8 @@ class DriverTemplate:
         :param grid: MultiCircuit instance
         :param engine: EngineType
         """
-        self.progress_signal = DummySignal()
-        self.progress_text = DummySignal(str)
+        self.progress_signal: _SignalLike = DummySignal()
+        self.progress_text: _SignalLike = DummySignal(str)
 
         self.grid: MultiCircuit = grid
 
@@ -105,7 +180,7 @@ class DriverTemplate:
 
         self.elapsed = 0
 
-        self.logger = Logger()
+        self.logger: Logger = Logger()
 
         self.__cancel__ = False
 
@@ -218,7 +293,27 @@ class DriverTemplate:
                             logger=self.logger)
 
 
-class TimeSeriesDriverTemplate(DriverTemplate):
+class SimulationDriverTemplate(DriverTemplate):
+    """
+    Base template for read-only simulation drivers that lock MultiCircuit during run().
+    """
+    __slots__ = ()
+
+    def __init_subclass__(cls) -> None:
+        """
+        Wrap subclass run() methods so every simulation driver locks its grid during execution.
+
+        :return: None.
+        """
+        super().__init_subclass__()
+        run_fn: Any = cls.__dict__.get("run", None)
+        if run_fn is not None and not isinstance(run_fn, _LockedRunDescriptor):
+            cls.run = _LockedRunDescriptor(run_fn)
+        else:
+            pass
+
+
+class TimeSeriesDriverTemplate(SimulationDriverTemplate):
     """
     Time series driver template
     """
@@ -246,7 +341,7 @@ class TimeSeriesDriverTemplate(DriverTemplate):
         if not grid.has_time_series and check_time_series:
             raise Exception(self.name + " can only run in grids with time series data :(")
 
-        DriverTemplate.__init__(self, grid=grid, engine=engine)
+        SimulationDriverTemplate.__init__(self, grid=grid, engine=engine)
 
         self.clustering_results: Union[ClusteringResults, None] = clustering_results
 

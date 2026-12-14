@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🧩 Plugins &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>🧩 Plugins &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -58,9 +59,13 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -76,12 +81,29 @@
 <li class="toctree-l1"><a class="reference internal" href="fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="development.html">💻 Development</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">🧩 Plugins</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-writing-installing-plugins">0. Zero-to-Hero Guide: Writing &amp; Installing Plugins</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#conceptual-technical-foundations">0.1 Conceptual &amp; Technical Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-why-plugins-extending-veragrid-without-modifying-core">Level 1 — Why Plugins? (Extending VeraGrid Without Modifying Core)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-core-architecture-the-3-file-plugin-bundle">Level 2 — Core Architecture: The 3-File Plugin Bundle</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-veragrid-execution-lifecycle-maingui-investmentsevaluationdriver">Level 3 — VeraGrid Execution &amp; Lifecycle (<code class="docutils literal notranslate"><span class="pre">MainGUI</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">InvestmentsEvaluationDriver</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-pitfalls-best-practices">Level 4 — Pitfalls &amp; Best Practices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#prerequisites-checklist">Prerequisites Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#path-a-installing-running-a-packaged-plugin-vgplugin-gui">Path A: Installing &amp; Running a Packaged Plugin (<code class="docutils literal notranslate"><span class="pre">.vgplugin</span></code> / GUI)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#path-b-writing-a-custom-plugin-from-scratch-json-python">Path B: Writing a Custom Plugin from Scratch (JSON + Python)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#verification-next-steps">Verification &amp; Next Steps</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#installation-of-a-plugin">Installation of a plugin</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -112,6 +134,146 @@
 <h1>🧩 Plugins<a class="headerlink" href="#plugins" title="Link to this heading"></a></h1>
 <p>You can write your own Plugin for VeraGrid, and it will create an entry in the plugins menu with
 your custom icon if you desire so.</p>
+<section id="zero-to-hero-guide-writing-installing-plugins">
+<h2>0. Zero-to-Hero Guide: Writing &amp; Installing Plugins<a class="headerlink" href="#zero-to-hero-guide-writing-installing-plugins" title="Link to this heading"></a></h2>
+<p>This guide explains how VeraGrid’s plugin system works and walks you through installing <code class="docutils literal notranslate"><span class="pre">.vgplugin</span></code> packages or building your own custom plugin from scratch.</p>
+<section id="conceptual-technical-foundations">
+<h3>0.1 Conceptual &amp; Technical Foundations<a class="headerlink" href="#conceptual-technical-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-why-plugins-extending-veragrid-without-modifying-core">
+<h4>Level 1 — Why Plugins? (Extending VeraGrid Without Modifying Core)<a class="headerlink" href="#level-1-why-plugins-extending-veragrid-without-modifying-core" title="Link to this heading"></a></h4>
+<p>Plugins allow you to add custom menu actions, grid inspections, circuit modifications, or custom investment logic directly into VeraGrid’s <strong>plugins</strong> drop-down menu—complete with your own icon—without forking or modifying VeraGrid’s core source code.</p>
+</section>
+<section id="level-2-core-architecture-the-3-file-plugin-bundle">
+<h4>Level 2 — Core Architecture: The 3-File Plugin Bundle<a class="headerlink" href="#level-2-core-architecture-the-3-file-plugin-bundle" title="Link to this heading"></a></h4>
+<p>Every unpacked plugin lives inside <code class="docutils literal notranslate"><span class="pre">.VeraGrid/plugins</span></code> (within your VeraGrid user folder) and consists of three files:</p>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">plugins.plugin.json</span></code></strong>: The declarative JSON manifest specifying:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code>: Plugin identifier displayed and referred to by VeraGrid.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">path</span></code>: Path to the Python module relative to <code class="docutils literal notranslate"><span class="pre">.VeraGrid/plugins</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">plugin1.py</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">icon_path</span></code>: Path to an <code class="docutils literal notranslate"><span class="pre">.svg</span></code> icon (leave blank to use VeraGrid’s internal icon).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">main_fcn</span></code>: Object with <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">alias</span></code> declaring the entry-point function exposed in the <code class="docutils literal notranslate"><span class="pre">plugins</span></code> menu.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">investments_fcn</span></code> <em>(optional)</em>: Object with <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">alias</span></code> declaring a custom investments hook.</p></li>
+</ul>
+</li>
+<li><p><strong>Python module</strong> (e.g., <code class="docutils literal notranslate"><span class="pre">plugin1.py</span></code>): Implements <code class="docutils literal notranslate"><span class="pre">main_fcn</span></code> (and optionally <code class="docutils literal notranslate"><span class="pre">investments_fcn</span></code>).</p></li>
+<li><p><strong>SVG icon</strong> (e.g., <code class="docutils literal notranslate"><span class="pre">icon1.svg</span></code>, optional): Custom vector icon (e.g., created with InkScape) shown in the <code class="docutils literal notranslate"><span class="pre">plugins</span></code> drop-down menu.</p></li>
+</ol>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>File / Field</p></th>
+<th class="head text-left"><p>Required</p></th>
+<th class="head text-left"><p>Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">plugins.plugin.json</span></code></p></td>
+<td class="text-left"><p>Yes</p></td>
+<td class="text-left"><p>Manifest registering <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">path</span></code>, <code class="docutils literal notranslate"><span class="pre">icon_path</span></code>, <code class="docutils literal notranslate"><span class="pre">main_fcn</span></code>, and optional <code class="docutils literal notranslate"><span class="pre">investments_fcn</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">plugin1.py</span></code> (or custom <code class="docutils literal notranslate"><span class="pre">.py</span></code>)</p></td>
+<td class="text-left"><p>Yes</p></td>
+<td class="text-left"><p>Python module implementing <code class="docutils literal notranslate"><span class="pre">main(gui_instance:</span> <span class="pre">MainGUI)</span></code> and optional <code class="docutils literal notranslate"><span class="pre">investments(...)</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">icon1.svg</span></code></p></td>
+<td class="text-left"><p>No</p></td>
+<td class="text-left"><p>Vector icon displayed in the <code class="docutils literal notranslate"><span class="pre">plugins</span></code> drop-down menu (internal icon used if blank)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">.vgplugin</span></code> archive</p></td>
+<td class="text-left"><p>For distribution</p></td>
+<td class="text-left"><p>Packaged plugin installed by dragging &amp; dropping onto the VeraGrid UI</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="level-3-veragrid-execution-lifecycle-maingui-investmentsevaluationdriver">
+<h4>Level 3 — VeraGrid Execution &amp; Lifecycle (<code class="docutils literal notranslate"><span class="pre">MainGUI</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">InvestmentsEvaluationDriver</span></code>)<a class="headerlink" href="#level-3-veragrid-execution-lifecycle-maingui-investmentsevaluationdriver" title="Link to this heading"></a></h4>
+<p>When you select a plugin entry from the <strong>plugins</strong> menu in the UI, VeraGrid loads the module declared in <code class="docutils literal notranslate"><span class="pre">plugins.plugin.json</span></code> and calls your <code class="docutils literal notranslate"><span class="pre">main_fcn</span></code> with <strong>exactly one argument</strong>: the live <code class="docutils literal notranslate"><span class="pre">MainGUI</span></code> instance (<code class="docutils literal notranslate"><span class="pre">gui_instance:</span> <span class="pre">MainGUI</span></code>). Because <code class="docutils literal notranslate"><span class="pre">MainGUI</span></code> gives your code direct access to <code class="docutils literal notranslate"><span class="pre">gui_instance.circuit</span></code> (the active <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code>) and the rest of the GUI, your plugin has full control over the open grid and interface. When <code class="docutils literal notranslate"><span class="pre">investments_fcn</span></code> is declared and invoked, VeraGrid passes the <code class="docutils literal notranslate"><span class="pre">InvestmentsEvaluationDriver</span></code> instance (<code class="docutils literal notranslate"><span class="pre">driver:</span> <span class="pre">InvestmentsEvaluationDriver</span></code>) to that function.</p>
+</section>
+<section id="level-4-pitfalls-best-practices">
+<h4>Level 4 — Pitfalls &amp; Best Practices<a class="headerlink" href="#level-4-pitfalls-best-practices" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Exact <code class="docutils literal notranslate"><span class="pre">main_fcn</span></code> signature</strong>: The function referenced by <code class="docutils literal notranslate"><span class="pre">main_fcn</span></code> must accept only one argument of type <code class="docutils literal notranslate"><span class="pre">MainGUI</span></code>. Extra required parameters will cause invocation to fail.</p></li>
+<li><p><strong>Relative <code class="docutils literal notranslate"><span class="pre">path</span></code> in <code class="docutils literal notranslate"><span class="pre">plugins.plugin.json</span></code></strong>: Ensure <code class="docutils literal notranslate"><span class="pre">path</span></code> is relative to <code class="docutils literal notranslate"><span class="pre">.VeraGrid/plugins</span></code> and matches the Python filename.</p></li>
+<li><p><strong>Icon fallback</strong>: If you do not have an SVG icon ready, leave <code class="docutils literal notranslate"><span class="pre">icon_path</span></code> blank so VeraGrid falls back to its built-in icon instead of failing on a missing file.</p></li>
+<li><p><strong>Handle <code class="docutils literal notranslate"><span class="pre">MainGUI</span></code> with care</strong>: Because <code class="docutils literal notranslate"><span class="pre">gui_instance</span></code> grants full access to the live circuit and UI (“with great power comes great responsibility”), test destructive grid edits on a backup <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> file first.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="prerequisites-checklist">
+<h4>Prerequisites Checklist<a class="headerlink" href="#prerequisites-checklist" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>A working VeraGrid desktop installation.</p></li>
+<li><p>Your VeraGrid user folder path—found by running <code class="docutils literal notranslate"><span class="pre">user_folder()</span></code> in VeraGrid’s scripting console (typically <code class="docutils literal notranslate"><span class="pre">.VeraGrid</span></code> in your home directory, containing <code class="docutils literal notranslate"><span class="pre">plugins/</span></code>).</p></li>
+<li><p><em>(Optional)</em> An SVG editor such as InkScape if you want a custom menu icon.</p></li>
+</ol>
+</section>
+<section id="path-a-installing-running-a-packaged-plugin-vgplugin-gui">
+<h4>Path A: Installing &amp; Running a Packaged Plugin (<code class="docutils literal notranslate"><span class="pre">.vgplugin</span></code> / GUI)<a class="headerlink" href="#path-a-installing-running-a-packaged-plugin-vgplugin-gui" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Install a <code class="docutils literal notranslate"><span class="pre">.vgplugin</span></code> file</strong>: Drag and drop the <code class="docutils literal notranslate"><span class="pre">.vgplugin</span></code> archive directly onto the VeraGrid user interface.</p></li>
+<li><p><strong>Verify registration</strong>: Open the <strong>plugins</strong> drop-down menu in the UI and confirm your plugin’s alias and icon appear.</p></li>
+<li><p><strong>Run</strong>: Click the menu entry to execute <code class="docutils literal notranslate"><span class="pre">main_fcn</span></code> against the currently open grid.</p></li>
+</ol>
+</section>
+<section id="path-b-writing-a-custom-plugin-from-scratch-json-python">
+<h4>Path B: Writing a Custom Plugin from Scratch (JSON + Python)<a class="headerlink" href="#path-b-writing-a-custom-plugin-from-scratch-json-python" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p><strong>Locate <code class="docutils literal notranslate"><span class="pre">.VeraGrid/plugins</span></code></strong>: Run <code class="docutils literal notranslate"><span class="pre">user_folder()</span></code> in VeraGrid’s scripting console and open the <code class="docutils literal notranslate"><span class="pre">plugins</span></code> subdirectory.</p></li>
+<li><p><strong>Create <code class="docutils literal notranslate"><span class="pre">plugins.plugin.json</span></code></strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my_plugin1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"plugin1.py"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"icon_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"icon1.svg"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"main_fcn"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"main"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"alias"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my function 1"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"investments_fcn"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"investments"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"alias"</span><span class="p">:</span><span class="w"> </span><span class="s2">"investments function 1"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Create <code class="docutils literal notranslate"><span class="pre">plugin1.py</span></code></strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">VeraGrid.Gui.Main.VeraGridMain</span><span class="w"> </span><span class="kn">import</span> <span class="n">MainGUI</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">InvestmentsEvaluationDriver</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">gui_instance</span><span class="p">:</span> <span class="n">MainGUI</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Initial plugin function.</span>
+<span class="sd">    :param gui_instance: Instance of the VeraGrid GUI object</span>
+<span class="sd">    """</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Hello from plugin1!"</span><span class="p">)</span>
+    <span class="n">grid</span> <span class="o">=</span> <span class="n">gui_instance</span><span class="o">.</span><span class="n">circuit</span>
+    <span class="k">for</span> <span class="n">bus</span> <span class="ow">in</span> <span class="n">grid</span><span class="o">.</span><span class="n">buses</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">bus</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">investments</span><span class="p">(</span><span class="n">driver</span><span class="p">:</span> <span class="n">InvestmentsEvaluationDriver</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Implement the logic that launches for my custom investment.</span>
+<span class="sd">    """</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Investments driver name: "</span> <span class="o">+</span> <span class="n">driver</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Add <code class="docutils literal notranslate"><span class="pre">icon1.svg</span></code> (optional)</strong>: Place your SVG file in <code class="docutils literal notranslate"><span class="pre">.VeraGrid/plugins</span></code> or leave <code class="docutils literal notranslate"><span class="pre">&quot;icon_path&quot;:</span> <span class="pre">&quot;&quot;</span></code> to use the internal icon.</p></li>
+</ol>
+</section>
+<section id="verification-next-steps">
+<h4>Verification &amp; Next Steps<a class="headerlink" href="#verification-next-steps" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Load a grid in VeraGrid, click <strong>my function 1</strong> in the <strong>plugins</strong> drop-down menu, and confirm the bus names print in the console.</p></li>
+<li><p>Package your tested plugin files as a <code class="docutils literal notranslate"><span class="pre">.vgplugin</span></code> archive so others can install it via drag-and-drop onto the VeraGrid UI.</p></li>
+</ul>
+<hr class="docutils" />
 <p>First navigate to the VeraGrid user folder. If you don’t know where that is, type <code class="docutils literal notranslate"><span class="pre">user_folder()</span></code>
 on VeraGrid’s scripting console. Usually it is located in a folder called <code class="docutils literal notranslate"><span class="pre">.VeraGrid</span></code> on your user folder.</p>
 <p>Inside the <code class="docutils literal notranslate"><span class="pre">.VeraGrid</span></code> folder you will find a folder called <code class="docutils literal notranslate"><span class="pre">plugins</span></code>.
@@ -124,16 +286,16 @@ The files are:</p>
 </ul>
 <p>The content of <code class="docutils literal notranslate"><span class="pre">plugins.plugin.json</span></code> is:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;my_plugin1&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;plugin1.py&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;icon_path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;icon1.svg&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;main_fcn&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                        </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;main&quot;</span><span class="p">,</span>
-<span class="w">                        </span><span class="nt">&quot;alias&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;my function 1&quot;</span>
+<span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my_plugin1"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"plugin1.py"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"icon_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"icon1.svg"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"main_fcn"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"main"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"alias"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my function 1"</span>
 <span class="w">                    </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">&quot;investments_fcn&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                        </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;investments&quot;</span><span class="p">,</span>
-<span class="w">                        </span><span class="nt">&quot;alias&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;investments function 1&quot;</span>
+<span class="w">        </span><span class="nt">"investments_fcn"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"investments"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"alias"</span><span class="p">:</span><span class="w"> </span><span class="s2">"investments function 1"</span>
 <span class="w">                    </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 </pre></div>
@@ -152,11 +314,11 @@ The files are:</p>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">gui_instance</span><span class="p">:</span> <span class="n">MainGUI</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Initial plugin function</span>
 <span class="sd">    :param gui_instance: Instance of the VeraGrid GUI object</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello from plugin1!&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Hello from plugin1!"</span><span class="p">)</span>
 
     <span class="n">grid</span> <span class="o">=</span> <span class="n">gui_instance</span><span class="o">.</span><span class="n">circuit</span>
 
@@ -165,10 +327,10 @@ The files are:</p>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">investments</span><span class="p">(</span><span class="n">driver</span><span class="p">:</span> <span class="n">InvestmentsEvaluationDriver</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Implement the logic that launches for my custom investment</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Investments driver name: &quot;</span> <span class="o">+</span> <span class="n">driver</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Investments driver name: "</span> <span class="o">+</span> <span class="n">driver</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>This is a very simple example. However, the function that you set as the starting
@@ -176,6 +338,9 @@ point of your plugin must accept only one argument of type <code class="docutils
 See the function <code class="docutils literal notranslate"><span class="pre">main</span></code> in the code above. This is because VeraGrid will pass “itself”
 into the plugin so that you can acquire total control and access to do whatever
 you want to do from the plugin. Of course, with great power comes great responsibility.</p>
+</section>
+</section>
+</section>
 <section id="installation-of-a-plugin">
 <h2>Installation of a plugin<a class="headerlink" href="#installation-of-a-plugin" title="Link to this heading"></a></h2>
 <p>A VeraGrid plugin ends with <code class="docutils literal notranslate"><span class="pre">.vgplugin</span></code>.

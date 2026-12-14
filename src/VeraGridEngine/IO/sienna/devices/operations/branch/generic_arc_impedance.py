@@ -16,6 +16,12 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.unit_system import SiennaUnitSystem
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.impedance_unit_basis import parse_sienna_impedance_unit_basis
+from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import parse_sienna_operational_flow_limit
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
+from VeraGridEngine.IO.sienna.devices.core.common.impedance_unit_basis import sienna_impedance_unit_basis_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import sienna_operational_flow_limit_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
 
 class SiennaGenericArcImpedance(SiennaSchemaModel):
     """Expose every declared GenericArcImpedance property through fixed slots."""
@@ -48,9 +54,6 @@ def parse_sienna_generic_arc_impedance(data: dict[str, Any]) -> SiennaGenericArc
     :return: Typed GenericArcImpedance object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.impedance_unit_basis import parse_sienna_impedance_unit_basis
-    from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import parse_sienna_operational_flow_limit
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
     return SiennaGenericArcImpedance(id=get_required_value(data, 'id', 'GenericArcImpedance'), name=get_required_value(data, 'name', 'GenericArcImpedance'), available=get_required_value(data, 'available', 'GenericArcImpedance'), active_power_flow=get_required_value(data, 'active_power_flow', 'GenericArcImpedance'), reactive_power_flow=get_required_value(data, 'reactive_power_flow', 'GenericArcImpedance'), operational_flow_limit=None if data.get('operational_flow_limit', None) is None else parse_sienna_operational_flow_limit(data.get('operational_flow_limit', None)), arc=get_required_value(data, 'arc', 'GenericArcImpedance'), base_power=get_required_value(data, 'base_power', 'GenericArcImpedance'), power_units=parse_sienna_unit_system(get_required_value(data, 'power_units', 'GenericArcImpedance')), parameter_units=None if data.get('parameter_units', None) is None else parse_sienna_impedance_unit_basis(data.get('parameter_units', None)), r=get_required_value(data, 'r', 'GenericArcImpedance'), x=get_required_value(data, 'x', 'GenericArcImpedance'))
 
 def sienna_generic_arc_impedance_to_json(value: SiennaGenericArcImpedance) -> dict[str, Any]:
@@ -59,7 +62,4 @@ def sienna_generic_arc_impedance_to_json(value: SiennaGenericArcImpedance) -> di
     :param value: Typed GenericArcImpedance object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.impedance_unit_basis import sienna_impedance_unit_basis_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import sienna_operational_flow_limit_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
     return {'id': value.id, 'name': value.name, 'available': value.available, 'active_power_flow': value.active_power_flow, 'reactive_power_flow': value.reactive_power_flow, 'operational_flow_limit': None if value.operational_flow_limit is None else sienna_operational_flow_limit_to_json(value.operational_flow_limit), 'arc': value.arc, 'base_power': value.base_power, 'power_units': sienna_unit_system_to_json(value.power_units), 'parameter_units': None if value.parameter_units is None else sienna_impedance_unit_basis_to_json(value.parameter_units), 'r': value.r, 'x': value.x}

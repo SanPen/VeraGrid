@@ -19,7 +19,7 @@ from VeraGridEngine.IO.file_system import plugins_path
 from VeraGrid.__version__ import __VeraGrid_VERSION__
 
 if TYPE_CHECKING:
-    from VeraGrid.Gui.Main.SubClasses.Settings.configuration import ConfigurationMain
+    from VeraGrid.Gui.Settings.configuration import ConfigurationMain
 
 
 class PluginFunction:
@@ -34,7 +34,7 @@ class PluginFunction:
         self.call_gui = False
         self.function_ptr = None
 
-    def get_pointer_lambda(self, gui_instance: ConfigurationMain) -> Callable:
+    def get_pointer_lambda(self, gui_instance: object) -> Callable:
         """
         Really hard core magic to avoid lambdas shadow each other due to late binding
 
@@ -47,9 +47,9 @@ class PluginFunction:
             during the iteration and not after the loop since lambdas in a loop are lazy evaluated
         - func(self) is then what I wanted to lambda in the first place
         """
-        return lambda e=True, func=self.function_ptr: func(gui_instance)
+        return lambda e=True, func=self.function_ptr: func(gui_instance) if func is not None else None
 
-    def to_dict(self) -> Dict[str, str]:
+    def to_dict(self) -> Dict[str, str | bool]:
         """
         To dict
         :return: string, string dictionary to save in json format
@@ -60,14 +60,14 @@ class PluginFunction:
             "call_gui": self.call_gui,
         }
 
-    def parse(self, data: Dict[str, str]) -> None:
+    def parse(self, data: Dict[str, str | bool]) -> None:
         """
         Parse data
         :param data: Data like the one saved
         """
-        self.name = data.get('name', '').strip()
-        self.alias = data.get('alias', '').strip()
-        self.call_gui = data.get('call_gui', False)
+        self.name = str(data.get('name', '')).strip()
+        self.alias = str(data.get('alias', '')).strip()
+        self.call_gui = bool(data.get('call_gui', False))
 
     def read_plugin(self, plugin_path: str) -> None:
         """
@@ -131,7 +131,7 @@ class PluginInfo:
     def __str__(self) -> str:
         return self.name
 
-    def to_dict(self) -> Dict[str, str | Dict[str, str]]:
+    def to_dict(self) -> Dict[str, str | Dict[str, str | bool]]:
         """
         To dict
         :return: string, string dictionary to save in json format
@@ -146,22 +146,28 @@ class PluginInfo:
             "investments_fcn": self.investments_fcn.to_dict(),
         }
 
-    def parse(self, data: Dict[str, str | Dict[str, str]]) -> None:
+    def parse(self, data: Dict[str, str | Dict[str, str | bool]]) -> None:
         """
         Parse data
         :param data: Data like the one saved
         """
-        self.name = data.get('name', '')
-        self.version = data.get('version', '0.0.0')
-        self.veragrid_version = data.get('veragrid_version', '5.2.0')
-        self.code_file_path = data.get('path', '')
-        self.icon_path = data.get('icon_path', '')
+        self.name = str(data.get('name', ''))
+        self.version = str(data.get('version', '0.0.0'))
+        self.veragrid_version = str(data.get('veragrid_version', '5.2.0'))
+        self.code_file_path = str(data.get('path', ''))
+        self.icon_path = str(data.get('icon_path', ''))
 
-        if 'main_fcn' in data.keys():
-            self.main_fcn.parse(data['main_fcn'])
+        main_fcn_data = data.get('main_fcn', None)
+        if isinstance(main_fcn_data, dict):
+            self.main_fcn.parse(main_fcn_data)
+        else:
+            pass
 
-        if 'investments_fcn' in data.keys():
-            self.investments_fcn.parse(data['investments_fcn'])
+        investments_fcn_data = data.get('investments_fcn', None)
+        if isinstance(investments_fcn_data, dict):
+            self.investments_fcn.parse(investments_fcn_data)
+        else:
+            pass
 
     def read_plugin(self) -> None:
         """
@@ -236,7 +242,7 @@ class PluginsInfo:
         self.plugins: Dict[str, PluginInfo] = dict()
         self.read()
 
-    def to_data(self) -> List[Dict[str, str]]:
+    def to_data(self) -> List[Dict[str, str | Dict[str, str | bool]]]:
         """
         Get dictionary of plugin data
         :return:
@@ -289,13 +295,11 @@ def load_function_from_file_path(file_path: str, function_name: str):
 
     # Create a module specification from the file location
     spec = importlib.util.spec_from_file_location(module_name, absolute_path)
-    if spec is None:
+    if spec is None or spec.loader is None:
         raise ImportError(f"Cannot create a module spec for '{file_path}'")
 
     # Create a new module based on the spec
     module = importlib.util.module_from_spec(spec)
-
-    spec.loader.exec_module(module)
 
     try:
         # Execute the module to populate its namespace

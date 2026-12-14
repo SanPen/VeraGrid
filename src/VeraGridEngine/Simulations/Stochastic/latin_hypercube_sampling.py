@@ -185,59 +185,69 @@ def _lhscentered(n: int, samples: int) -> Mat:
 
 ################################################################################
 
-def _lhsmaximin(n, samples, iterations, lhstype) -> Mat:
+def _lhsmaximin(n: int, samples: int, iterations: int, lhstype: str) -> Mat:
     """
+    Generate a Latin Hypercube sample maximizing the minimum pairwise distance.
 
-    :param n:
-    :param samples:
-    :param iterations:
-    :param lhstype:
-    :return:
+    :param n: Number of factors.
+    :param samples: Number of samples.
+    :param iterations: Number of candidate iterations to evaluate.
+    :param lhstype: Sampling mode ('maximin' or centered).
+    :return: Best Latin Hypercube sample matrix.
     """
-    maxdist = 0
+    maxdist: float = 0.0
+    best_h: Mat | None = None
 
-    # Maximize the minimum distance between points
-    for i in range(iterations):
+    # Evaluate all requested candidate designs and keep the one with largest minimum distance.
+    for _ in range(iterations):
         if lhstype == 'maximin':
-            Hcandidate = _lhsclassic(n, samples)
+            candidate: Mat = _lhsclassic(n, samples)
         else:
-            Hcandidate = _lhscentered(n, samples)
+            candidate = _lhscentered(n, samples)
 
-        d = _pdist(Hcandidate)
-        if maxdist < np.min(d):
-            maxdist = np.min(d)
-            H = Hcandidate.copy()
-
-            return H
+        d: Vec = _pdist(candidate)
+        min_d: float = float(np.min(d))
+        if maxdist < min_d:
+            maxdist = min_d
+            best_h = candidate.copy()
         else:
-            raise Exception("Cannot compute H")
+            pass
+
+    if best_h is None:
+        raise RuntimeError("Cannot compute H")
+    else:
+        return best_h
 
 
 ################################################################################
 
 def _lhscorrelate(n: int, samples: int, iterations: int) -> Mat:
     """
+    Generate a Latin Hypercube sample minimizing maximum off-diagonal correlation.
 
-    :param n:
-    :param samples:
-    :param iterations:
-    :return:
+    :param n: Number of factors.
+    :param samples: Number of samples.
+    :param iterations: Number of candidate iterations to evaluate.
+    :return: Best Latin Hypercube sample matrix.
     """
-    mincorr = np.inf
+    mincorr: float = float(np.inf)
+    best_h: Mat | None = None
 
-    # Minimize the components correlation coefficients
-    for i in range(iterations):
-        # Generate a random LHS
-        Hcandidate = _lhsclassic(n, samples)
-        R = np.corrcoef(Hcandidate)
-        if np.max(np.abs(R[R != 1])) < mincorr:
-            mincorr = np.max(np.abs(R - np.eye(R.shape[0])))
-            print('new candidate solution found with max,abs corrcoef = {}'.format(mincorr))
-            H = Hcandidate.copy()
+    # Evaluate all requested candidate designs and keep the one with lowest off-diagonal correlation.
+    for _ in range(iterations):
+        candidate: Mat = _lhsclassic(n, samples)
+        corr: Mat = np.corrcoef(candidate)
+        off_diag_max: float = float(np.max(np.abs(corr - np.eye(corr.shape[0]))))
+        if off_diag_max < mincorr:
+            mincorr = off_diag_max
+            best_h = candidate.copy()
+        else:
+            pass
 
-            return H
-
-    raise Exception("Could not compute H")
+    if best_h is None:
+        raise RuntimeError("Could not compute H")
+    else:
+        return best_h
 
 
 ################################################################################

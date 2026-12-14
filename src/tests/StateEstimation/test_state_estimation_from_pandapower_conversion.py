@@ -40,7 +40,7 @@ def test_state_estimation_pandapower():
 
         # vg.save_file(grid, os.path.join("data", "grids", "state-estimation", "finalized.veragrid"))
 
-        pf_res = power_flow(grid)
+        pf_res = power_flow(grid, scn_idx=0)
         print(pf_res.get_bus_df())
         print(pf_res.get_branch_df())
 
@@ -89,7 +89,7 @@ def test_network_objects_consistency():
         # pandapower.to_pickle(net_wns, "small_grid_gb_hv_estimate_raw_expected.p")
         file_handler = FileOpen(fname)
         circuit_cim = file_handler.open()
-        pf_res_cim = power_flow(circuit_cim)
+        pf_res_cim = power_flow(circuit_cim, scn_idx=0)
 
         g = Panda2VeraGrid(net_wns)
         grid = g.get_multicircuit()
@@ -104,7 +104,7 @@ def test_network_objects_consistency():
         # assert ok
         # gce.save_file(grid, 'small_grid_gb_hv_estimate_raw_expected.gridcal')
 
-        pf_res = power_flow(grid)
+        pf_res = power_flow(grid, scn_idx=0)
         print(pf_res.get_bus_df())
         print(pf_res.get_branch_df())
 
@@ -121,7 +121,7 @@ def test_network_objects_consistency():
 
         se.logger.print("SE Logger:")
 
-        pf_res_cim = power_flow(circuit_cim)
+        pf_res_cim = power_flow(circuit_cim, scn_idx=0)
         print(pf_res_cim.get_bus_df())
         print(pf_res_cim.get_branch_df())
 

@@ -29,7 +29,7 @@ def test_3ph_underground_cables() -> None:
     )
     grid: gce.MultiCircuit = gce.open_file(filename=str(dgs_path))
     options: gce.PowerFlowOptions = gce.PowerFlowOptions(tolerance=1.0e-10, max_iter=1000)
-    results: PowerFlowResults3Ph = gce.power_flow3ph(grid=grid, options=options)
+    results: PowerFlowResults3Ph = gce.power_flow3ph(grid=grid, options=options, scn_idx=0)
     assert results.converged, 'The underground-cable three-phase power flow did not converge'
 
     # Store PF values independently of VeraGrid results, retaining full precision.

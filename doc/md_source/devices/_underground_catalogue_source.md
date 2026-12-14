@@ -130,7 +130,7 @@ The GUI and Python API use the same construction objects. Editing a catalogue co
 
 ## UndergroundLineType
 
-![img.png](img.png)An `UndergroundLineType` is a reusable underground line template. It can be defined either from positioned [cable constructions](modelling.md#undergroundcabletype), or directly from per-kilometre sequence parameters. Both AC `Line` and DC `DcLine` use this common **Cable System** catalogue. The branch supplies its buses and length; an AC line selects a circuit, and a DC line selects a conductor.
+An `UndergroundLineType` is a reusable underground line template. It can be defined either from positioned [cable constructions](modelling.md#undergroundcabletype), or directly from per-kilometre sequence parameters. Both AC `Line` and DC `DcLine` use this common **Cable System** catalogue. The branch supplies its buses and length; an AC line selects a circuit, and a DC line selects a conductor.
 
 ### System identification, environment and rating
 

@@ -24,6 +24,7 @@ class PythonLineNumberArea(QtWidgets.QWidget):
         :return: None.
         """
         super().__init__(editor)
+        self.setObjectName("pythonLineNumberArea")
         self._editor: BasePythonCodeEditor = editor
 
     def sizeHint(self) -> QtCore.QSize:
@@ -65,6 +66,7 @@ class BasePythonCodeEditor(QtWidgets.QPlainTextEdit):
         :return: None.
         """
         super().__init__(parent)
+        self.viewport().setObjectName("pythonCodeEditorViewport")
         self._tab_text: str = "    "
         self._show_line_numbers: bool = show_line_numbers
         self._line_number_area: PythonLineNumberArea | None = None
@@ -97,10 +99,11 @@ class BasePythonCodeEditor(QtWidgets.QPlainTextEdit):
             pass
         self.update_line_number_area_width(0)
 
-    def apply_editor_theme(self, dark_theme: bool) -> None:
-        """Apply explicit editor and gutter colors.
+    def apply_editor_theme(self, dark_theme: bool, read_only: bool = False) -> None:
+        """Apply explicit editor and gutter colors for one interaction state.
 
         :param dark_theme: Whether to use dark editor colors.
+        :param read_only: Whether to present the editor as an inspection surface.
         :return: None.
         """
         if self._applying_editor_palette:
@@ -111,16 +114,35 @@ class BasePythonCodeEditor(QtWidgets.QPlainTextEdit):
         self._applying_editor_palette = True
         editor_palette: QtGui.QPalette = QtGui.QPalette(self.palette())
 
+        base_color: QtGui.QColor
+        gutter_color: QtGui.QColor
+        text_color: QtGui.QColor
+        gutter_text_color: QtGui.QColor
         if dark_theme:
-            base_color: QtGui.QColor = QtGui.QColor(30, 30, 30)
-            gutter_color: QtGui.QColor = QtGui.QColor(37, 37, 38)
-            text_color: QtGui.QColor = QtGui.QColor(245, 245, 245)
-            gutter_text_color: QtGui.QColor = QtGui.QColor(160, 165, 175)
+            if read_only:
+                # A lighter neutral surface and muted foreground reproduce the
+                # visual hierarchy of Qt's disabled dark palette without
+                # disabling selection, scrolling, or copy operations.
+                base_color = QtGui.QColor(50, 50, 50)
+                gutter_color = QtGui.QColor(57, 57, 57)
+                text_color = QtGui.QColor(175, 175, 175)
+                gutter_text_color = QtGui.QColor(125, 125, 125)
+            else:
+                base_color = QtGui.QColor(30, 30, 30)
+                gutter_color = QtGui.QColor(37, 37, 38)
+                text_color = QtGui.QColor(245, 245, 245)
+                gutter_text_color = QtGui.QColor(160, 165, 175)
         else:
-            base_color = QtGui.QColor(255, 255, 255)
-            gutter_color = QtGui.QColor(240, 242, 245)
-            text_color = QtGui.QColor(20, 20, 20)
-            gutter_text_color = QtGui.QColor(95, 100, 110)
+            if read_only:
+                base_color = QtGui.QColor(232, 232, 232)
+                gutter_color = QtGui.QColor(220, 220, 220)
+                text_color = QtGui.QColor(105, 105, 105)
+                gutter_text_color = QtGui.QColor(135, 135, 135)
+            else:
+                base_color = QtGui.QColor(255, 255, 255)
+                gutter_color = QtGui.QColor(240, 242, 245)
+                text_color = QtGui.QColor(20, 20, 20)
+                gutter_text_color = QtGui.QColor(95, 100, 110)
 
         self._line_number_gutter_color = QtGui.QColor(gutter_color)
         self._line_number_text_color = QtGui.QColor(gutter_text_color)
@@ -143,14 +165,24 @@ class BasePythonCodeEditor(QtWidgets.QPlainTextEdit):
         self.viewport().setBackgroundRole(QtGui.QPalette.ColorRole.Base)
         self.viewport().setPalette(editor_palette)
         self.setStyleSheet(
+            "QPlainTextEdit {"
             f"background-color: {base_color.name()};"
             f"color: {text_color.name()};"
+            "}"
         )
-        self.viewport().setStyleSheet(f"background-color: {base_color.name()};")
+        self.viewport().setStyleSheet(
+            "QWidget#pythonCodeEditorViewport {"
+            f"background-color: {base_color.name()};"
+            "}"
+        )
 
         if self._line_number_area is not None:
             self._line_number_area.setPalette(editor_palette)
-            self._line_number_area.setStyleSheet(f"background-color: {gutter_color.name()};")
+            self._line_number_area.setStyleSheet(
+                "QWidget#pythonLineNumberArea {"
+                f"background-color: {gutter_color.name()};"
+                "}"
+            )
             self._line_number_area.update()
         else:
             pass
@@ -176,7 +208,12 @@ class BasePythonCodeEditor(QtWidgets.QPlainTextEdit):
         :param event: Incoming keyboard event.
         :return: None.
         """
-        if event.key() == QtCore.Qt.Key.Key_Tab:
+        if self.isReadOnly():
+            # Qt preserves navigation and copy shortcuts while rejecting text
+            # mutations. Delegate before the custom Tab insertion can bypass
+            # that read-only contract through a programmatic text cursor.
+            QtWidgets.QPlainTextEdit.keyPressEvent(self, event)
+        elif event.key() == QtCore.Qt.Key.Key_Tab:
             text_cursor: QtGui.QTextCursor = self.textCursor()
             text_cursor.insertText(self._tab_text)
             self.setTextCursor(text_cursor)

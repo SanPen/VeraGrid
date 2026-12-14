@@ -1,0 +1,25 @@
+case,case_id,fault,event,time_s,action,protection_device,switch
+A10 three-phase permanent,24a4a4ce8cfe46ab9ae3c7b9f77e9679,A10 three-phase,1,0.12,fuse phase A open,Lateral A fuse,Lateral A fuse switch
+A10 three-phase permanent,24a4a4ce8cfe46ab9ae3c7b9f77e9679,A10 three-phase,2,0.12,fuse phase B open,Lateral A fuse,Lateral A fuse switch
+A10 three-phase permanent,24a4a4ce8cfe46ab9ae3c7b9f77e9679,A10 three-phase,3,0.12,fuse phase C open,Lateral A fuse,Lateral A fuse switch
+B10 phase A-ground permanent,d8e2733e1926404f95edd811768e0831,B10 phase A-ground,1,0.1,trip,Mid recloser,Mid recloser switch
+B10 phase A-ground permanent,d8e2733e1926404f95edd811768e0831,B10 phase A-ground,2,0.15,open,Mid recloser,Mid recloser switch
+B10 phase A-ground permanent,d8e2733e1926404f95edd811768e0831,B10 phase A-ground,3,0.65,close,Mid recloser,Mid recloser switch
+B10 phase A-ground permanent,d8e2733e1926404f95edd811768e0831,B10 phase A-ground,4,0.9,fuse phase A open,Lateral B fuse,Lateral B fuse switch
+B10 phase A-ground permanent,d8e2733e1926404f95edd811768e0831,B10 phase A-ground,5,15.9,reset,Mid recloser,Mid recloser switch
+C10 phase A-ground permanent,27804be5450a43b5b75dda39c7f68130,C10 phase A-ground,1,0.1,trip,Mid recloser,Mid recloser switch
+C10 phase A-ground permanent,27804be5450a43b5b75dda39c7f68130,C10 phase A-ground,2,0.12,fuse phase A open,Lateral C fuse,Lateral C fuse switch
+C10 phase A-ground permanent,27804be5450a43b5b75dda39c7f68130,C10 phase A-ground,3,0.15,open,Mid recloser,Mid recloser switch
+C10 phase A-ground permanent,27804be5450a43b5b75dda39c7f68130,C10 phase A-ground,4,0.65,close,Mid recloser,Mid recloser switch
+C10 phase A-ground permanent,27804be5450a43b5b75dda39c7f68130,C10 phase A-ground,5,15.65,reset,Mid recloser,Mid recloser switch
+T29 three-phase permanent,cbe455ac176a40d799d255e55dba2b94,T29 three-phase,1,0.1,trip,Mid recloser,Mid recloser switch
+T29 three-phase permanent,cbe455ac176a40d799d255e55dba2b94,T29 three-phase,2,0.15,trip,Downstream relay,Downstream breaker
+T29 three-phase permanent,cbe455ac176a40d799d255e55dba2b94,T29 three-phase,3,0.15,open,Mid recloser,Mid recloser switch
+T29 three-phase permanent,cbe455ac176a40d799d255e55dba2b94,T29 three-phase,4,0.2,open,Downstream relay,Downstream breaker
+T29 three-phase permanent,cbe455ac176a40d799d255e55dba2b94,T29 three-phase,5,0.65,close,Mid recloser,Mid recloser switch
+T29 three-phase permanent,cbe455ac176a40d799d255e55dba2b94,T29 three-phase,6,15.65,reset,Mid recloser,Mid recloser switch
+"B10 temporary, clears at 0.30 s",80e04eeccb254d02a2655ac93e5b6979,B10 phase A-ground,1,0.1,trip,Mid recloser,Mid recloser switch
+"B10 temporary, clears at 0.30 s",80e04eeccb254d02a2655ac93e5b6979,B10 phase A-ground,2,0.15,open,Mid recloser,Mid recloser switch
+"B10 temporary, clears at 0.30 s",80e04eeccb254d02a2655ac93e5b6979,B10 phase A-ground,3,0.3,fault clears,,
+"B10 temporary, clears at 0.30 s",80e04eeccb254d02a2655ac93e5b6979,B10 phase A-ground,4,0.65,close,Mid recloser,Mid recloser switch
+"B10 temporary, clears at 0.30 s",80e04eeccb254d02a2655ac93e5b6979,B10 phase A-ground,5,15.65,reset,Mid recloser,Mid recloser switch

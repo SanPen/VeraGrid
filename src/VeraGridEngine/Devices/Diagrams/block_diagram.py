@@ -83,6 +83,114 @@ class BlockDiagramProjectionNode:
         )
 
 
+class BlockDiagramSignalPair:
+    """Persist one graphical From/To routing family in a block diagram.
+
+    Signal-pair ownership is structural diagram information. It is deliberately
+    independent from symbolic-variable identities because connecting a signal
+    may change or share the variable UID without changing which From and To
+    blocks belong to the same graphical family.
+    """
+
+    __slots__ = (
+        "_signal_pair_uid",
+        "_from_block_uid",
+        "_to_block_uids",
+    )
+
+    def __init__(
+            self,
+            signal_pair_uid: int,
+            from_block_uid: int,
+            to_block_uids: Sequence[int],
+    ) -> None:
+        """Initialize one persistent signal-pair relation.
+
+        :param signal_pair_uid: Stable identity of the signal-pair family.
+        :param from_block_uid: UID of the unique From block which owns the family.
+        :param to_block_uids: UIDs of every To block supplied by the From block.
+        :return: None.
+        """
+        self._signal_pair_uid: int = int(signal_pair_uid)
+        self._from_block_uid: int = int(from_block_uid)
+        self._to_block_uids: list[int] = list()
+
+        # Preserve declaration order while preventing one To block from being
+        # stored more than once in the same family.
+        to_block_uid: int
+        for to_block_uid in to_block_uids:
+            self.add_to_block_uid(to_block_uid=int(to_block_uid))
+
+    def get_signal_pair_uid(self) -> int:
+        """Return the stable identity of this signal-pair family.
+
+        :return: Signal-pair family UID.
+        """
+        return self._signal_pair_uid
+
+    def get_from_block_uid(self) -> int:
+        """Return the UID of the From block which owns the family.
+
+        :return: From block UID.
+        """
+        return self._from_block_uid
+
+    def get_to_block_uids(self) -> tuple[int, ...]:
+        """Return an immutable view of the associated To block UIDs.
+
+        :return: Ordered To block UIDs.
+        """
+        return tuple(self._to_block_uids)
+
+    def add_to_block_uid(self, to_block_uid: int) -> bool:
+        """Add one To block to the family when it is not already registered.
+
+        :param to_block_uid: UID of the To block to register.
+        :return: Whether a new UID was added.
+        """
+        if to_block_uid in self._to_block_uids:
+            added: bool = False
+        else:
+            self._to_block_uids.append(to_block_uid)
+            added = True
+        return added
+
+    def remove_to_block_uid(self, to_block_uid: int) -> bool:
+        """Remove one To block UID while retaining the rest of the family.
+
+        :param to_block_uid: UID of the To block to remove.
+        :return: Whether the UID was present and removed.
+        """
+        if to_block_uid in self._to_block_uids:
+            self._to_block_uids.remove(to_block_uid)
+            removed: bool = True
+        else:
+            removed = False
+        return removed
+
+    def get_signal_pair_dict(self) -> Dict[str, int | list[int]]:
+        """Return the declarative persistence record for this family.
+
+        :return: JSON-compatible signal-pair relation.
+        """
+        return dict(
+            signal_pair_uid=self._signal_pair_uid,
+            from_block_uid=self._from_block_uid,
+            to_block_uids=list(self._to_block_uids),
+        )
+
+    def copy(self) -> "BlockDiagramSignalPair":
+        """Return an independent copy of this signal-pair relation.
+
+        :return: Copied signal-pair relation.
+        """
+        return BlockDiagramSignalPair(
+            signal_pair_uid=self._signal_pair_uid,
+            from_block_uid=self._from_block_uid,
+            to_block_uids=self._to_block_uids,
+        )
+
+
 @dataclass(slots=True)
 class BlockDiagramNode:
     """
@@ -124,6 +232,7 @@ class BlockDiagramNode:
                 "nodes": self.sub_diagram.get_node_data_dict(),
                 "connections": self.sub_diagram.get_con_data_dict(),
                 "projection_nodes": self.sub_diagram.get_projection_node_data_dict(),
+                "signal_pairs": self.sub_diagram.get_signal_pair_data_dict(),
             }
         return data
 
@@ -210,6 +319,8 @@ class BlockDiagram:
         'node_data',
         'con_data',
         'projection_node_data',
+        'signal_pair_data',
+        'grid_enabled',
     )
 
     # Todo: add parse and to_dict functions
@@ -222,10 +333,17 @@ class BlockDiagram:
         self.node_data: Dict[int, BlockDiagramNode] = dict()
         self.con_data: Dict[int, BlockDiagramConnection] = dict()
         self.projection_node_data: Dict[int, BlockDiagramProjectionNode] = dict()
+        self.signal_pair_data: Dict[int, BlockDiagramSignalPair] = dict()
+        # Editor grid: when enabled it is drawn and blocks, ports and wire
+        # elbows snap to it. Its spacing follows the port layout of the editor.
+        self.grid_enabled: bool = False
 
 
     def empty(self) -> bool:
-        return not self.node_data and not self.con_data and not self.projection_node_data
+        return (not self.node_data
+                and not self.con_data
+                and not self.projection_node_data
+                and not self.signal_pair_data)
 
     def copy(self):
         """
@@ -235,12 +353,16 @@ class BlockDiagram:
         diag = BlockDiagram()
 
         diag.status = self.status
+        diag.grid_enabled = self.grid_enabled
         # diag.block_counters = self.block_counters
 
         diag.node_data = {key: val.copy() for key, val in self.node_data.items()}
         diag.con_data = {key: val.copy() for key, val in self.con_data.items()}
         diag.projection_node_data = {
             key: val.copy() for key, val in self.projection_node_data.items()
+        }
+        diag.signal_pair_data = {
+            key: val.copy() for key, val in self.signal_pair_data.items()
         }
 
         return diag
@@ -345,6 +467,118 @@ class BlockDiagram:
             graph_info[layout_uid] = projection_node.get_projection_node_dict()
         return graph_info
 
+    def get_signal_pair_data_dict(self) -> Dict[int, Dict[str, int | list[int]]]:
+        """Return every persistent signal-pair relation in the diagram.
+
+        :return: Signal-pair records keyed by their stable family UID.
+        """
+        signal_pair_records: Dict[int, Dict[str, int | list[int]]] = dict()
+        signal_pair_uid: int
+        signal_pair: BlockDiagramSignalPair
+        for signal_pair_uid, signal_pair in self.signal_pair_data.items():
+            signal_pair_records[signal_pair_uid] = signal_pair.get_signal_pair_dict()
+        return signal_pair_records
+
+    def add_signal_pair(
+            self,
+            signal_pair_uid: int,
+            from_block_uid: int,
+            to_block_uid: int,
+    ) -> bool:
+        """Create a signal-pair family or append one To block to its owner.
+
+        A repeated family UID is accepted only when it refers to the same From
+        owner. This prevents malformed data from merging two unrelated signal
+        families.
+
+        :param signal_pair_uid: Stable family identity.
+        :param from_block_uid: UID of the unique From owner.
+        :param to_block_uid: UID of the To block to register.
+        :return: Whether the relation is valid after the operation.
+        """
+        signal_pair: BlockDiagramSignalPair | None = self.signal_pair_data.get(
+            signal_pair_uid,
+            None,
+        )
+        if signal_pair_uid != from_block_uid:
+            valid_relation: bool = False
+        elif signal_pair is None:
+            self.signal_pair_data[signal_pair_uid] = BlockDiagramSignalPair(
+                signal_pair_uid=signal_pair_uid,
+                from_block_uid=from_block_uid,
+                to_block_uids=list((to_block_uid,)),
+            )
+            valid_relation: bool = True
+        elif signal_pair.get_from_block_uid() == from_block_uid:
+            signal_pair.add_to_block_uid(to_block_uid=to_block_uid)
+            valid_relation = True
+        else:
+            valid_relation = False
+        return valid_relation
+
+    def get_signal_pair(self, signal_pair_uid: int) -> BlockDiagramSignalPair | None:
+        """Return one signal-pair relation by its stable family UID.
+
+        :param signal_pair_uid: Stable family identity.
+        :return: Matching relation, or ``None`` when it is not registered.
+        """
+        return self.signal_pair_data.get(signal_pair_uid, None)
+
+    def get_signal_pair_by_to_block_uid(
+            self,
+            to_block_uid: int,
+    ) -> BlockDiagramSignalPair | None:
+        """Return the unique signal-pair relation containing one To block.
+
+        A malformed diagram may list the same To block under several From
+        owners. Such data is deliberately treated as ambiguous instead of
+        selecting a family according to dictionary iteration order.
+
+        :param to_block_uid: UID of the To block being resolved.
+        :return: Unique owning relation, or ``None`` when absent or ambiguous.
+        """
+        matching_signal_pair: BlockDiagramSignalPair | None = None
+        signal_pair: BlockDiagramSignalPair
+        for signal_pair in self.signal_pair_data.values():
+            if to_block_uid in signal_pair.get_to_block_uids():
+                if matching_signal_pair is None:
+                    matching_signal_pair = signal_pair
+                else:
+                    return None
+            else:
+                pass
+        return matching_signal_pair
+
+    def remove_signal_pair(self, signal_pair_uid: int) -> bool:
+        """Remove one complete signal-pair relation from the diagram.
+
+        :param signal_pair_uid: Stable family identity to remove.
+        :return: Whether the relation existed and was removed.
+        """
+        if signal_pair_uid in self.signal_pair_data:
+            del self.signal_pair_data[signal_pair_uid]
+            removed: bool = True
+        else:
+            removed = False
+        return removed
+
+    def remove_signal_pair_output(self, signal_pair_uid: int, to_block_uid: int) -> bool:
+        """Remove one To block from a persistent signal-pair relation.
+
+        :param signal_pair_uid: Stable family identity.
+        :param to_block_uid: UID of the To block to remove.
+        :return: Whether the requested To block was removed.
+        """
+        signal_pair: BlockDiagramSignalPair | None = self.signal_pair_data.get(
+            signal_pair_uid,
+            None,
+        )
+        if signal_pair is None:
+            removed: bool = False
+        else:
+            removed = signal_pair.remove_to_block_uid(to_block_uid=to_block_uid)
+        return removed
+
     def set_projection_node_position(
             self,
             layout_uid: int,
@@ -391,6 +625,8 @@ class BlockDiagram:
             "nodes_data": self.get_node_data_dict(),
             "cons_data": self.get_con_data_dict(),
             "projection_nodes_data": self.get_projection_node_data_dict(),
+            "signal_pairs_data": self.get_signal_pair_data_dict(),
+            "grid_enabled": self.grid_enabled,
         }
 
 
@@ -403,6 +639,7 @@ class BlockDiagram:
         nodes_data: Dict[str, Any]
         cons_data: Dict[str, Any]
         projection_nodes_data: Dict[int | str, Dict[str, float | int]]
+        signal_pairs_data: Dict[int | str, Dict[str, Any]]
 
         # Legacy dynamic block diagrams can omit editor-only sections. Treat
         # those omissions as an empty diagram so project loading remains
@@ -411,16 +648,24 @@ class BlockDiagram:
             nodes_data = dict()
             cons_data = dict()
             projection_nodes_data = dict()
+            signal_pairs_data = dict()
             self.status = None
         else:
             nodes_data = data.get("nodes_data", dict())
             cons_data = data.get("cons_data", dict())
             projection_nodes_data = data.get("projection_nodes_data", dict())
+            signal_pairs_data = data.get("signal_pairs_data", dict())
             self.status = data.get("status", None)
+
+            # Files saved before the grid existed omit the switch; an invalid
+            # value falls back to the default instead of failing the load.
+            grid_enabled: object = data.get("grid_enabled", False)
+            self.grid_enabled = grid_enabled if isinstance(grid_enabled, bool) else False
 
         self.parse_nodes(nodes_data)
         self.parse_branches(cons_data)
         self.parse_projection_nodes(projection_nodes_data)
+        self.parse_signal_pairs(signal_pairs_data)
 
 
     def parse_nodes(self, nodes_data) -> None:
@@ -436,6 +681,9 @@ class BlockDiagram:
                 subdiagram.parse_branches(node["sub_diagram"].get("connections", dict()))
                 subdiagram.parse_projection_nodes(
                     node["sub_diagram"].get("projection_nodes", dict())
+                )
+                subdiagram.parse_signal_pairs(
+                    node["sub_diagram"].get("signal_pairs", dict())
                 )
             else:
                 pass
@@ -474,6 +722,72 @@ class BlockDiagram:
                 x=float(node_data.get("x", 0.0)),
                 y=float(node_data.get("y", 0.0)),
             )
+
+    def parse_signal_pairs(
+            self,
+            signal_pairs_data: Dict[int | str, Dict[str, Any]],
+    ) -> None:
+        """Parse persistent signal-pair relations without inferring missing data.
+
+        Older diagrams do not contain this section. They intentionally produce
+        an empty relation registry here and are migrated later by the Dynamic
+        Editor, where the historical From/To objects are available.
+
+        :param signal_pairs_data: Declarative signal-pair records.
+        :return: None.
+        """
+        self.signal_pair_data = dict()
+        persisted_uid: int | str
+        relation_data: Dict[str, Any]
+        for persisted_uid, relation_data in signal_pairs_data.items():
+            if isinstance(relation_data, dict):
+                raw_signal_pair_uid: Any = relation_data.get("signal_pair_uid", persisted_uid)
+                raw_from_block_uid: Any = relation_data.get("from_block_uid", None)
+                raw_to_block_uids: Any = relation_data.get("to_block_uids", list())
+            else:
+                raw_signal_pair_uid = None
+                raw_from_block_uid = None
+                raw_to_block_uids = list()
+
+            signal_pair_uid: int | None
+            from_block_uid: int | None
+            if isinstance(raw_signal_pair_uid, int) and not isinstance(raw_signal_pair_uid, bool):
+                signal_pair_uid = raw_signal_pair_uid
+            elif isinstance(raw_signal_pair_uid, str) and raw_signal_pair_uid.isdecimal():
+                signal_pair_uid = int(raw_signal_pair_uid)
+            else:
+                signal_pair_uid = None
+
+            if isinstance(raw_from_block_uid, int) and not isinstance(raw_from_block_uid, bool):
+                from_block_uid = raw_from_block_uid
+            elif isinstance(raw_from_block_uid, str) and raw_from_block_uid.isdecimal():
+                from_block_uid = int(raw_from_block_uid)
+            else:
+                from_block_uid = None
+
+            to_block_uids: list[int] = list()
+            if isinstance(raw_to_block_uids, list):
+                raw_to_block_uid: Any
+                for raw_to_block_uid in raw_to_block_uids:
+                    if isinstance(raw_to_block_uid, int) and not isinstance(raw_to_block_uid, bool):
+                        to_block_uids.append(raw_to_block_uid)
+                    elif isinstance(raw_to_block_uid, str) and raw_to_block_uid.isdecimal():
+                        to_block_uids.append(int(raw_to_block_uid))
+                    else:
+                        pass
+            else:
+                pass
+
+            if (signal_pair_uid is not None
+                    and from_block_uid is not None
+                    and signal_pair_uid == from_block_uid):
+                self.signal_pair_data[signal_pair_uid] = BlockDiagramSignalPair(
+                    signal_pair_uid=signal_pair_uid,
+                    from_block_uid=from_block_uid,
+                    to_block_uids=to_block_uids,
+                )
+            else:
+                pass
 
     def parse_branches(self, con_data) -> None:
         """

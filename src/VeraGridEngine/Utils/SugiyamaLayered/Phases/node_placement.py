@@ -5,13 +5,19 @@
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
+import numpy as np
+
+from VeraGridEngine.Utils.SugiyamaLayered.network_simplex import solve_network_simplex
+from VeraGridEngine.Utils.SugiyamaLayered.Phases.geometry import EdgeEndpointGeometry, component_bands
 from VeraGridEngine.Utils.SugiyamaLayered.Phases.long_edges import VirtualNode
 from VeraGridEngine.Utils.SugiyamaLayered.model import SugiyamaNode, SugiyamaPort
 from VeraGridEngine.Utils.SugiyamaLayered.options import (
     FixedAlignment,
     LayoutDirection,
+    NodePlacementStrategy,
     PortAlignment,
     PortConstraint,
     PortSide,
@@ -326,9 +332,16 @@ def _assign_port_positions(context: LayoutContext) -> None:
                             norm: float = (port_index + 1) / (count + 1) if count else 0.5
                             norm = _align_norm(norm, alignment, count)
 
+                            # A measured offset is the drawn geometry and wins over the even spread.
+                            explicit_offset: Any = port.get_property("offset_y", None)
+                            side_offset: float = norm * node.height
+                            if isinstance(explicit_offset, (int, float)) and not isinstance(explicit_offset, bool):
+                                side_offset = float(explicit_offset)
+                            else:
+                                side_offset = norm * node.height
                             if side is PortSide.WEST:
                                 port.x = node.x - port.width / 2.0
-                                port.y = node.y + norm * node.height - port.height / 2.0
+                                port.y = node.y + side_offset - port.height / 2.0
                             else:
                                 if side is PortSide.NORTH:
                                     port.x = node.x + norm * node.width - port.width / 2.0
@@ -339,7 +352,7 @@ def _assign_port_positions(context: LayoutContext) -> None:
                                         port.y = node.y + node.height - port.height / 2.0
                                     else:
                                         port.x = node.x + node.width - port.width / 2.0
-                                        port.y = node.y + norm * node.height - port.height / 2.0
+                                        port.y = node.y + side_offset - port.height / 2.0
                 else:
                     grouped_ports = grouped_ports
         else:
@@ -383,8 +396,7 @@ def _assign_node_coordinates(
     ordered_layers: dict[int, list[str]],
     expanded_nodes: dict[str, VirtualNode],
     node_by_id: dict[str, SugiyamaNode],
-    spacing_x: float,
-    spacing_y: float,
+    layer_gaps: dict[int, float],
     y_of_node: dict[str, float],
 ) -> tuple[dict[str, tuple[float, float]], dict[int, float]]:
     """Assign primary-axis coordinates to nodes once orthogonal positions are known.
@@ -393,8 +405,7 @@ def _assign_node_coordinates(
     :param ordered_layers: Ordered nodes per layer.
     :param expanded_nodes: Expanded-node lookup.
     :param node_by_id: Original graph node lookup.
-    :param spacing_x: Horizontal spacing between layers.
-    :param spacing_y: Vertical spacing between layers.
+    :param layer_gaps: Gap after every layer along the flow direction.
     :param y_of_node: Orthogonal coordinate per node.
     :returns: Virtual positions and primary-axis layer coordinates.
     """
@@ -412,10 +423,7 @@ def _assign_node_coordinates(
     for layer_id, node_ids in sorted(ordered_layers.items()):
         layer_positions[layer_id] = current_position
         layer_extent: float = _layer_extent(node_ids, expanded_nodes, node_by_id, vertical_flow)
-        if vertical_flow:
-            current_position += layer_extent + spacing_y
-        else:
-            current_position += layer_extent + spacing_x
+        current_position += layer_extent + layer_gaps.get(layer_id, 0.0)
 
     max_layer_position: float = max(layer_positions.values(), default=0.0)
 
@@ -1463,6 +1471,433 @@ def _build_layer_of(ordered_layers: dict[int, list[str]]) -> dict[str, int]:
     return layer_of
 
 
+def _node_placement_strategy(context: LayoutContext) -> NodePlacementStrategy:
+    """Return the configured node-placement strategy.
+
+    :param context: Shared pipeline context.
+    :return: Configured strategy.
+    """
+    options: dict[str, Any] = context.option_resolver.resolve_for_element(context.graph.layout_options)
+    value: Any = options.get("org.vera.sugiyama.layered.nodePlacement.strategy", NodePlacementStrategy.BRANDES_KOEPF)
+    strategy: NodePlacementStrategy = NodePlacementStrategy.BRANDES_KOEPF
+    if isinstance(value, NodePlacementStrategy):
+        strategy = value
+    else:
+        strategy = NodePlacementStrategy.BRANDES_KOEPF
+    return strategy
+
+
+class _PlacementSpacing:
+    """Clearances of the orthogonal placement, in layout units."""
+
+    __slots__ = ("node_node", "edge_node", "edge_edge", "component")
+
+    def __init__(self, node_node: float, edge_node: float, edge_edge: float, component: float) -> None:
+        """Store the clearances.
+
+        :param node_node: Gap between two blocks of one layer.
+        :param edge_node: Gap between a block and a wire passing its layer.
+        :param edge_edge: Gap between two wires passing one layer.
+        :param component: Gap between two connected-component bands.
+        :return: None.
+        """
+        self.node_node: float = node_node
+        self.edge_node: float = edge_node
+        self.edge_edge: float = edge_edge
+        self.component: float = component
+
+
+# Coordinates are solved in quarter units so measured half-unit port offsets
+# survive the integer optimization exactly.
+_PLACEMENT_SCALE: float = 4.0
+
+
+def _orthogonal_extent(node_id: str, expanded_nodes: dict[str, VirtualNode],
+                       node_by_id: dict[str, SugiyamaNode]) -> float:
+    """Return the height a node occupies in its layer.
+
+    A dummy node is the point where a wire crosses a layer, so it has no extent.
+
+    :param node_id: Real or dummy node.
+    :param expanded_nodes: Expanded-node lookup.
+    :param node_by_id: Original graph node lookup.
+    :return: Occupied height.
+    """
+    extent: float = 0.0
+    node_info: VirtualNode | None = expanded_nodes.get(node_id, None)
+    if node_info is not None and node_info.is_dummy:
+        extent = 0.0
+    else:
+        extent = _node_height(node_id, expanded_nodes, node_by_id)
+    return extent
+
+
+def _is_dummy(node_id: str, expanded_nodes: dict[str, VirtualNode]) -> bool:
+    """Return whether an expanded node is a long-edge dummy.
+
+    :param node_id: Expanded node identifier.
+    :param expanded_nodes: Expanded-node lookup.
+    :return: Whether the node is a dummy.
+    """
+    node_info: VirtualNode | None = expanded_nodes.get(node_id, None)
+    return node_info is not None and node_info.is_dummy
+
+
+def _separation(upper: str, lower: str, expanded_nodes: dict[str, VirtualNode],
+                node_by_id: dict[str, SugiyamaNode], spacing: _PlacementSpacing) -> float:
+    """Return the minimum distance between the tops of two consecutive nodes of a layer.
+
+    :param upper: Node placed first.
+    :param lower: Node placed right after it.
+    :param expanded_nodes: Expanded-node lookup.
+    :param node_by_id: Original graph node lookup.
+    :param spacing: Placement clearances.
+    :return: Minimum top-to-top distance.
+    """
+    upper_dummy: bool = _is_dummy(upper, expanded_nodes)
+    lower_dummy: bool = _is_dummy(lower, expanded_nodes)
+    gap: float
+    if upper_dummy and lower_dummy:
+        gap = spacing.edge_edge
+    elif upper_dummy or lower_dummy:
+        gap = spacing.edge_node
+    else:
+        gap = spacing.node_node
+    return _orthogonal_extent(upper, expanded_nodes, node_by_id) + gap
+
+
+def _segment_weight(source_id: str, target_id: str, expanded_nodes: dict[str, VirtualNode],
+                    out_degree: dict[str, int], in_degree: dict[str, int]) -> int:
+    """Return how strongly one segment should be straight.
+
+    Gansner's weights, doubled: a wire between two blocks weighs 2, a segment
+    touching one long-wire dummy 4 and an inner long-wire segment 16, so long
+    wires run straight across the layers they pass. A wire that is the only
+    one leaving its source or entering its target gets one extra unit per end:
+    such chains can always be drawn straight, which is what a person draws
+    when moving a block would only trade one bend for another.
+
+    :param source_id: Segment source.
+    :param target_id: Segment target.
+    :param expanded_nodes: Expanded-node lookup.
+    :param out_degree: Number of segments leaving every node.
+    :param in_degree: Number of segments entering every node.
+    :return: Straightness weight.
+    """
+    dummy_count: int = int(_is_dummy(source_id, expanded_nodes)) + int(_is_dummy(target_id, expanded_nodes))
+    weight: int = 2
+    if dummy_count == 2:
+        weight = 16
+    elif dummy_count == 1:
+        weight = 4
+    else:
+        weight = 2
+    if out_degree.get(source_id, 0) == 1:
+        weight += 1
+    else:
+        pass
+    if in_degree.get(target_id, 0) == 1:
+        weight += 1
+    else:
+        pass
+    return weight
+
+
+class _AuxiliaryGraphBuilder:
+    """Difference-constraint edges of the orthogonal placement problem, collected before solving."""
+
+    __slots__ = ("tails", "heads", "minlens", "weights", "node_count")
+
+    def __init__(self, node_count: int) -> None:
+        """Start an empty edge set over the given variables.
+
+        :param node_count: Number of variables known so far.
+        :return: None.
+        """
+        self.tails: list[int] = list()
+        self.heads: list[int] = list()
+        self.minlens: list[int] = list()
+        self.weights: list[int] = list()
+        self.node_count: int = node_count
+
+    def new_variable(self) -> int:
+        """Create one auxiliary variable.
+
+        :return: Index of the new variable.
+        """
+        self.node_count += 1
+        return self.node_count - 1
+
+    def add(self, tail: int, head: int, minimum: float, weight: int) -> None:
+        """Require ``y(head) - y(tail) >= minimum`` and pay ``weight`` per unit of difference.
+
+        :param tail: Tail variable.
+        :param head: Head variable.
+        :param minimum: Minimum difference in layout units.
+        :param weight: Cost per unit of difference.
+        :return: None.
+        """
+        self.tails.append(tail)
+        self.heads.append(head)
+        self.minlens.append(int(math.ceil(minimum * _PLACEMENT_SCALE - 1e-9)))
+        self.weights.append(weight)
+
+
+def _network_simplex_vertical_coordinates(
+    context: LayoutContext,
+    ordered_layers: dict[int, list[str]],
+    expanded_nodes: dict[str, VirtualNode],
+    node_by_id: dict[str, SugiyamaNode],
+    spacing: _PlacementSpacing,
+) -> dict[str, float] | None:
+    """Place nodes vertically so connected ports line up, as in a block diagram.
+
+    Gansner's auxiliary graph, made port-aware: for every segment between a
+    port at offset ``a`` on node ``u`` and a port at offset ``b`` on node ``v``
+    a variable ``n`` is bounded by ``y(n) <= y(u) + a`` and ``y(n) <= y(v) + b``
+    and both differences are paid. At the optimum the cost of the segment is
+    its weight times the vertical gap between its ports, so straight wires are
+    preferred. Consecutive nodes of a layer keep their clearance and every
+    connected component stays in its own horizontal band.
+
+    :param context: Shared pipeline context.
+    :param ordered_layers: Ordered nodes per layer.
+    :param expanded_nodes: Expanded-node lookup.
+    :param node_by_id: Original graph node lookup.
+    :param spacing: Placement clearances.
+    :return: Top coordinate of every expanded node, or ``None`` when the solver could not run.
+    """
+    index_of: dict[str, int] = dict()
+    layer_id: int
+    nodes: list[str]
+    node_id: str
+    for layer_id in sorted(ordered_layers):
+        for node_id in ordered_layers[layer_id]:
+            index_of[node_id] = len(index_of)
+    builder: _AuxiliaryGraphBuilder = _AuxiliaryGraphBuilder(len(index_of))
+    root: int = builder.new_variable()
+    wired: set[str] = set()
+    source_id: str
+    target_id: str
+    for _, source_id, target_id, _ in context.phase_state.expanded_edges:
+        if source_id != target_id:
+            wired.add(source_id)
+            wired.add(target_id)
+        else:
+            pass
+
+    # Layer clearances, plus a weightless root edge that connects the problem.
+    # A node without wires has nothing pulling it, so its clearance edge pays
+    # a unit per length and the node packs against its layer neighbour.
+    for layer_id in sorted(ordered_layers):
+        nodes = ordered_layers[layer_id]
+        if len(nodes) > 0:
+            builder.add(root, index_of[nodes[0]], 0.0, 0)
+        else:
+            pass
+        position: int
+        for position in range(len(nodes) - 1):
+            packing_weight: int = 0 if nodes[position] in wired and nodes[position + 1] in wired else 1
+            builder.add(index_of[nodes[position]], index_of[nodes[position + 1]],
+                        _separation(nodes[position], nodes[position + 1], expanded_nodes, node_by_id, spacing),
+                        packing_weight)
+
+    # Straightness terms, one auxiliary variable per segment.
+    geometry: EdgeEndpointGeometry = EdgeEndpointGeometry(context.graph, context.phase_state.flat_edges)
+    out_degree: dict[str, int] = dict()
+    in_degree: dict[str, int] = dict()
+    edge_id: str
+    for _, source_id, target_id, _ in context.phase_state.expanded_edges:
+        out_degree[source_id] = out_degree.get(source_id, 0) + 1
+        in_degree[target_id] = in_degree.get(target_id, 0) + 1
+    for edge_id, source_id, target_id, _ in context.phase_state.expanded_edges:
+        if source_id == target_id or source_id not in index_of or target_id not in index_of:
+            pass
+        else:
+            source_offset: float = geometry.offset(edge_id, source_id,
+                                                   _orthogonal_extent(source_id, expanded_nodes, node_by_id))
+            target_offset: float = geometry.offset(edge_id, target_id,
+                                                   _orthogonal_extent(target_id, expanded_nodes, node_by_id))
+            weight: int = _segment_weight(source_id, target_id, expanded_nodes, out_degree, in_degree)
+            meeting: int = builder.new_variable()
+            builder.add(meeting, index_of[source_id], -source_offset, weight)
+            builder.add(meeting, index_of[target_id], -target_offset, weight)
+
+    # Component bands: every node of a band lies below every node of the band above.
+    bands: dict[str, int] = component_bands(context)
+    members: dict[int, list[str]] = dict()
+    for node_id in index_of:
+        band: int = bands.get(node_id, 0)
+        if band in members:
+            members[band].append(node_id)
+        else:
+            members[band] = list((node_id,))
+    band_ids: list[int] = sorted(members)
+    band_position: int
+    for band_position in range(len(band_ids) - 1):
+        divider: int = builder.new_variable()
+        upper_id: str
+        for upper_id in members[band_ids[band_position]]:
+            builder.add(index_of[upper_id], divider,
+                        _orthogonal_extent(upper_id, expanded_nodes, node_by_id) + spacing.component, 0)
+        lower_id: str
+        for lower_id in members[band_ids[band_position + 1]]:
+            builder.add(divider, index_of[lower_id], 0.0, 0)
+
+    edge_count: int = len(builder.tails)
+    ranks: np.ndarray
+    solved: bool
+    ranks, solved = solve_network_simplex(builder.node_count,
+                                          np.array(builder.tails, dtype=np.int64),
+                                          np.array(builder.heads, dtype=np.int64),
+                                          np.array(builder.minlens, dtype=np.int64),
+                                          np.array(builder.weights, dtype=np.int64),
+                                          50 * edge_count + 100)
+    y_of_node: dict[str, float] | None = None
+    if solved:
+        y_of_node = dict()
+        for node_id, index in index_of.items():
+            y_of_node[node_id] = float(ranks[index]) / _PLACEMENT_SCALE
+    else:
+        y_of_node = None
+    return y_of_node
+
+
+def _layer_gaps(ordered_layers: dict[int, list[str]], y_of_node: dict[str, float], context: LayoutContext,
+                expanded_nodes: dict[str, VirtualNode], node_by_id: dict[str, SugiyamaNode],
+                base_gap: float, track_gap: float) -> dict[int, float]:
+    """Widen the gap after a layer by one routing track per bent wire crossing it.
+
+    A straight wire needs no vertical track; every other wire between two
+    layers runs one vertical segment there, and those segments must not overlap.
+
+    :param ordered_layers: Ordered nodes per layer.
+    :param y_of_node: Top coordinate of every node.
+    :param context: Shared pipeline context.
+    :param expanded_nodes: Expanded-node lookup.
+    :param node_by_id: Original graph node lookup.
+    :param base_gap: Gap between layers without bent wires.
+    :param track_gap: Width of one routing track.
+    :return: Gap after every layer.
+    """
+    layer_of: dict[str, int] = _build_layer_of(ordered_layers)
+    geometry: EdgeEndpointGeometry = EdgeEndpointGeometry(context.graph, context.phase_state.flat_edges)
+    bent: dict[int, int] = dict()
+    layer_id: int
+    for layer_id in ordered_layers:
+        bent[layer_id] = 0
+    edge_id: str
+    source_id: str
+    target_id: str
+    for edge_id, source_id, target_id, _ in context.phase_state.expanded_edges:
+        if source_id in layer_of and target_id in layer_of and source_id != target_id:
+            source_y: float = y_of_node.get(source_id, 0.0) + geometry.offset(
+                edge_id, source_id, _orthogonal_extent(source_id, expanded_nodes, node_by_id))
+            target_y: float = y_of_node.get(target_id, 0.0) + geometry.offset(
+                edge_id, target_id, _orthogonal_extent(target_id, expanded_nodes, node_by_id))
+            if abs(source_y - target_y) > 0.5:
+                gap_layer: int = min(layer_of[source_id], layer_of[target_id])
+                bent[gap_layer] = bent[gap_layer] + 1
+            else:
+                pass
+        else:
+            pass
+    gaps: dict[int, float] = dict()
+    for layer_id in ordered_layers:
+        gaps[layer_id] = base_gap + track_gap * max(0, bent[layer_id] - 1)
+    return gaps
+
+
+def _brandes_koepf_positions(
+        context: LayoutContext,
+        ordered_layers: dict[int, list[str]],
+        expanded_nodes: dict[str, VirtualNode],
+        node_by_id: dict[str, SugiyamaNode],
+) -> tuple[dict[str, float], dict[str, tuple[float, float]], dict[int, float]]:
+    """Place nodes with the Brandes-Koepf strategy.
+
+    :param context: Shared pipeline context.
+    :param ordered_layers: Ordered nodes per layer.
+    :param expanded_nodes: Expanded-node lookup.
+    :param node_by_id: Original graph node lookup.
+    :return: Orthogonal coordinates, node positions and layer positions.
+    """
+    graph_options: dict[str, Any] = context.option_resolver.resolve_for_element(context.graph.layout_options)
+    spacing_x: float = float(graph_options["org.vera.sugiyama.layered.spacing.nodeNodeBetweenLayers"])
+    spacing_y: float = float(graph_options["org.vera.sugiyama.spacing.nodeNode"])
+    spacing_components: float = float(graph_options["org.vera.sugiyama.spacing.componentComponent"])
+    direction: LayoutDirection = _layout_direction(context)
+    fixed_alignment: FixedAlignment = _fixed_alignment(context)
+    edge_paths: dict[str, list[str]] = context.phase_state.edge_paths
+    predecessors: dict[str, set[str]] = context.phase_state.expanded_predecessors
+    successors: dict[str, set[str]] = context.phase_state.expanded_successors
+    components: list[list[str]] = context.phase_state.components
+    layer_of: dict[str, int] = _build_layer_of(ordered_layers)
+    order_in_layer: dict[str, int] = context.phase_state.order_in_layer
+
+    # The phase first computes orthogonal coordinates from aligned blocks, then
+    # projects them onto the primary flow axis and finally derives port positions.
+    y_of_node: dict[str, float] = _compute_vertical_coordinates(
+        ordered_layers,
+        layer_of,
+        order_in_layer,
+        predecessors,
+        successors,
+        expanded_nodes,
+        node_by_id,
+        spacing_y,
+        fixed_alignment,
+    )
+
+    _straighten_dummy_chains(
+        edge_paths,
+        y_of_node,
+        expanded_nodes,
+        node_by_id,
+        ordered_layers,
+        spacing_y,
+    )
+
+    node_ids: list[str]
+    for _, node_ids in sorted(ordered_layers.items()):
+        _stack_layer(node_ids, y_of_node, spacing_y, expanded_nodes, node_by_id)
+
+    constant_gaps: dict[int, float] = dict()
+    layer_id: int
+    for layer_id in ordered_layers:
+        if direction in {LayoutDirection.DOWN, LayoutDirection.UP}:
+            constant_gaps[layer_id] = spacing_y
+        else:
+            constant_gaps[layer_id] = spacing_x
+    virtual_positions: dict[str, tuple[float, float]]
+    layer_positions: dict[int, float]
+    virtual_positions, layer_positions = _assign_node_coordinates(
+        context,
+        ordered_layers,
+        expanded_nodes,
+        node_by_id,
+        constant_gaps,
+        y_of_node,
+    )
+
+    _tile_components(
+        virtual_positions,
+        expanded_nodes,
+        components,
+        edge_paths,
+        spacing_components,
+        direction,
+    )
+    _resolve_node_overlaps(
+        virtual_positions,
+        expanded_nodes,
+        spacing_x,
+        spacing_y,
+        direction,
+    )
+    return y_of_node, virtual_positions, layer_positions
+
+
 class NodePlacementPhase(LayoutPhaseBase):
     """Assign node and port coordinates for the layered layout."""
 
@@ -1480,71 +1915,39 @@ class NodePlacementPhase(LayoutPhaseBase):
         spacing_y: float = float(graph_options["org.vera.sugiyama.spacing.nodeNode"])
         spacing_components: float = float(graph_options["org.vera.sugiyama.spacing.componentComponent"])
         direction: LayoutDirection = _layout_direction(context)
-        fixed_alignment: FixedAlignment = _fixed_alignment(context)
         ordered_layers: dict[int, list[str]] = context.phase_state.ordered_layers
         expanded_nodes: dict[str, VirtualNode] = context.phase_state.expanded_nodes
-        edge_paths: dict[str, list[str]] = context.phase_state.edge_paths
-        predecessors: dict[str, set[str]] = context.phase_state.expanded_predecessors
-        successors: dict[str, set[str]] = context.phase_state.expanded_successors
-        components: list[list[str]] = context.phase_state.components
-        layer_of: dict[str, int] = _build_layer_of(ordered_layers)
-        order_in_layer: dict[str, int] = context.phase_state.order_in_layer
         node_by_id: dict[str, SugiyamaNode] = context.graph.node_by_id()
-
-        # The phase first computes orthogonal coordinates from aligned blocks, then
-        # projects them onto the primary flow axis and finally derives port positions.
-        y_of_node: dict[str, float] = _compute_vertical_coordinates(
-            ordered_layers,
-            layer_of,
-            order_in_layer,
-            predecessors,
-            successors,
-            expanded_nodes,
-            node_by_id,
-            spacing_y,
-            fixed_alignment,
+        spacing: _PlacementSpacing = _PlacementSpacing(
+            node_node=spacing_y,
+            edge_node=float(graph_options["org.vera.sugiyama.spacing.edgeNode"]),
+            edge_edge=float(graph_options["org.vera.sugiyama.spacing.edgeEdge"]),
+            component=spacing_components,
         )
-
-        _straighten_dummy_chains(
-            edge_paths,
-            y_of_node,
-            expanded_nodes,
-            node_by_id,
-            ordered_layers,
-            spacing_y,
-        )
-
-        node_ids: list[str]
-        for _, node_ids in sorted(ordered_layers.items()):
-            _stack_layer(node_ids, y_of_node, spacing_y, expanded_nodes, node_by_id)
-
+        vertical_flow: bool = direction in {LayoutDirection.DOWN, LayoutDirection.UP}
         virtual_positions: dict[str, tuple[float, float]]
         layer_positions: dict[int, float]
-        virtual_positions, layer_positions = _assign_node_coordinates(
-            context,
-            ordered_layers,
-            expanded_nodes,
-            node_by_id,
-            spacing_x,
-            spacing_y,
-            y_of_node,
-        )
 
-        _tile_components(
-            virtual_positions,
-            expanded_nodes,
-            components,
-            edge_paths,
-            spacing_components,
-            direction,
-        )
-        _resolve_node_overlaps(
-            virtual_positions,
-            expanded_nodes,
-            spacing_x,
-            spacing_y,
-            direction,
-        )
+        y_of_node: dict[str, float] | None = None
+        if _node_placement_strategy(context) is NodePlacementStrategy.NETWORK_SIMPLEX:
+            y_of_node = _network_simplex_vertical_coordinates(context, ordered_layers, expanded_nodes, node_by_id,
+                                                              spacing)
+        else:
+            y_of_node = None
+
+        if y_of_node is not None:
+            # The optimization already separates nodes and component bands, so
+            # only the flow axis is left: layers widen by one track per bent wire.
+            layer_gaps: dict[int, float] = _layer_gaps(ordered_layers, y_of_node, context, expanded_nodes,
+                                                       node_by_id, spacing_y if vertical_flow else spacing_x,
+                                                       spacing.edge_edge)
+            virtual_positions, layer_positions = _assign_node_coordinates(
+                context, ordered_layers, expanded_nodes, node_by_id, layer_gaps, y_of_node)
+            placement_note: str = "Node placement uses port-aware network simplex straightening."
+        else:
+            y_of_node, virtual_positions, layer_positions = _brandes_koepf_positions(
+                context, ordered_layers, expanded_nodes, node_by_id)
+            placement_note = "Node placement uses a Brandes-Koepf-style multi-pass vertical alignment."
 
         node_id: str
         coordinates: tuple[float, float]
@@ -1564,6 +1967,4 @@ class NodePlacementPhase(LayoutPhaseBase):
         context.phase_state.layer_x.update(layer_positions)
         context.phase_state.y_of_node.clear()
         context.phase_state.y_of_node.update(y_of_node)
-        context.report.add_note(
-            "Node placement uses a Brandes-Koepf-style multi-pass vertical alignment.",
-        )
+        context.report.add_note(placement_note)

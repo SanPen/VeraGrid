@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: MPL-2.0
 from __future__ import annotations
 
-from typing import List, Union, Tuple
+from typing import List, Union, Tuple, TYPE_CHECKING
 from VeraGridEngine.enumerations import (SolverType, MIPSolvers, ZonalGrouping, TimeGrouping, AcOpfMode, DeviceType,
                                          SubObjectType, MIPFramework, OpfDispatchMode)
 from VeraGridEngine.Simulations.PowerFlow.power_flow_options import PowerFlowOptions
@@ -13,6 +13,9 @@ from VeraGridEngine.Devices.Aggregation.inter_aggregation_info import InterAggre
 from VeraGridEngine.Simulations.options_template import OptionsTemplate
 from VeraGridEngine.basic_structures import Vec, CxVec
 from VeraGridEngine.Devices.Parents.editable_device import GCProp
+
+if TYPE_CHECKING:
+    from VeraGridEngine.Simulations.Sddp.sddp_cut import SddpCut
 
 
 class OptimalPowerFlowOptions(OptionsTemplate):
@@ -24,6 +27,7 @@ class OptimalPowerFlowOptions(OptionsTemplate):
         "verbose",
         "solver",
         "time_grouping",
+        "use_numerical_circuit_update",
         "zonal_grouping",
         "mip_solver",
         "power_flow_options",
@@ -39,6 +43,8 @@ class OptimalPowerFlowOptions(OptionsTemplate):
         "quadratic_costs",
         "use_glsk_as_cost",
         "add_losses_approximation",
+        "consider_branch_angle_limits",
+        "consider_ancillary_services",
         "max_va",
         "max_vm",
         "report_formulation",
@@ -55,12 +61,15 @@ class OptimalPowerFlowOptions(OptionsTemplate):
         "acopf_v0",
         "acopf_S0",
         "acopf_pf_converged",
+        "sddp_cuts",
+        "sddp_discount_factor",
     )
 
     LOCAL_PROPERTY_DECLARATIONS: Tuple[GCProp, ...] = (
         GCProp(key="verbose", tpe=int),
         GCProp(key="solver", tpe=SolverType),
         GCProp(key="time_grouping", tpe=TimeGrouping),
+        GCProp(key="use_numerical_circuit_update", tpe=bool),
         GCProp(key="zonal_grouping", tpe=ZonalGrouping),
         GCProp(key="mip_solver", tpe=MIPSolvers),
         GCProp(key="dispatch_mode", tpe=OpfDispatchMode),
@@ -70,6 +79,8 @@ class OptimalPowerFlowOptions(OptionsTemplate):
         GCProp(key="contingency_groups_used", tpe=SubObjectType.Array),
         GCProp(key="lodf_tolerance", tpe=float),
         GCProp(key="add_losses_approximation", tpe=bool),
+        GCProp(key="consider_branch_angle_limits", tpe=bool),
+        GCProp(key="consider_ancillary_services", tpe=bool),
         GCProp(key="use_glsk_as_cost", tpe=bool),
         GCProp(key="inter_aggregation_info", tpe=DeviceType.InterAggregationInfo),
         GCProp(key="consider_ramps", tpe=bool),
@@ -110,6 +121,8 @@ class OptimalPowerFlowOptions(OptionsTemplate):
                  quadratic_costs: bool = False,
                  use_glsk_as_cost: bool = False,
                  add_losses_approximation: bool = False,
+                 consider_branch_angle_limits: bool = False,
+                 consider_ancillary_services: bool = False,
                  report_formulation: bool = False,
                  generate_report=False,
                  ips_method: SolverType = SolverType.NR,
@@ -123,12 +136,16 @@ class OptimalPowerFlowOptions(OptionsTemplate):
                  acopf_S0: CxVec | None = None,
                  acopf_pf_converged: bool = True,
                  robust: bool = False,
-                 mip_framework: MIPFramework = MIPFramework.PuLP):
+                 mip_framework: MIPFramework = MIPFramework.PuLP,
+                 sddp_cuts: List[SddpCut] | None = None,
+                 sddp_discount_factor: float = 1.0,
+                 use_numerical_circuit_update: bool = True):
         """
         Optimal power flow options
         :param verbose:
         :param solver:
         :param time_grouping:
+        :param use_numerical_circuit_update: Reuse numerical data between time steps when possible.
         :param zonal_grouping:
         :param mip_solver:
         :param power_flow_options:
@@ -142,6 +159,9 @@ class OptimalPowerFlowOptions(OptionsTemplate):
         :param area_spinning_reserve:
         :param quadratic_costs:
         :param use_glsk_as_cost: if true, the GLSK values are used instead of the traditional costs
+        :param add_losses_approximation: if true, add linear branch loss approximation
+        :param consider_branch_angle_limits: if true, enforce branch angle difference limits (min <= theta_i - theta_j + phi_k <= max)
+        :param consider_ancillary_services: if true, co-optimize AncillaryService reserve products
         :param report_formulation:
         :param generate_report:
         :param ips_method:
@@ -153,7 +173,8 @@ class OptimalPowerFlowOptions(OptionsTemplate):
         :param acopf_mode:
         :param acopf_S0: Sbus initial solution
         :param acopf_v0: Voltage initial solution
-        :param acopf_pf_converged: Whether the PF state used as ACOPF seed actually converged
+        :param acopf_pf_converged: Whether the PF seed converged; finite failed-PF guesses may initialize
+            bounded primal variables, but only a converged PF enables the AC/DC multiplier bootstrap.
         """
         OptionsTemplate.__init__(self, name="Optimal power flow options")
 
@@ -162,6 +183,8 @@ class OptimalPowerFlowOptions(OptionsTemplate):
         self.solver = solver
 
         self.time_grouping = time_grouping
+
+        self.use_numerical_circuit_update: bool = use_numerical_circuit_update
 
         self.zonal_grouping = zonal_grouping
 
@@ -195,6 +218,10 @@ class OptimalPowerFlowOptions(OptionsTemplate):
 
         self.add_losses_approximation = add_losses_approximation
 
+        self.consider_branch_angle_limits: bool = consider_branch_angle_limits
+
+        self.consider_ancillary_services: bool = consider_ancillary_services
+
         self.max_va = 6.28
 
         self.max_vm = 1.0
@@ -220,3 +247,5 @@ class OptimalPowerFlowOptions(OptionsTemplate):
         self.acopf_v0 = acopf_v0
         self.acopf_S0 = acopf_S0
         self.acopf_pf_converged = acopf_pf_converged
+        self.sddp_cuts: List[SddpCut] | None = sddp_cuts
+        self.sddp_discount_factor: float = float(sddp_discount_factor)

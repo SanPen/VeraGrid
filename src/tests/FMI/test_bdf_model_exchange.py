@@ -81,6 +81,14 @@ class Problem:
         self.options = RmsOptions(integration_method=DynamicIntegrationMethod.DaeAdaptiveBdf15)
         self.logger = Mock()
 
+    @property
+    def variable_parameters_values(self): return self._variable_parameters_values
+    def set_variable_parameters_values(self, values): self._variable_parameters_values[:] = values
+    @property
+    def fmu_me_adapters(self): return self._fmu_me_adapters
+    @property
+    def fmu_cs_adapters(self): return self._fmu_cs_adapters
+
     def get_forced_event_times(self): return []
 
     def get_all_vars_number(self): return 2

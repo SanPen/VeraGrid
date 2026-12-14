@@ -5,7 +5,7 @@
 """Statically typed Sienna ValueCurve schema object."""
 
 from __future__ import annotations
-from VeraGridEngine.IO.sienna.devices.schema_object import SiennaSchemaModel
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind, SiennaSchemaModel
 
 from enum import Enum
 from typing import TYPE_CHECKING, Any
@@ -19,7 +19,31 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.time_series_input_output_curve import SiennaTimeSeriesInputOutputCurve
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
-from VeraGridEngine.IO.sienna.devices.schema_object import (SiennaObjectKind, parse_sienna_schema_union)
+from VeraGridEngine.IO.sienna.devices.core.common.average_rate_curve import (
+    parse_sienna_average_rate_curve,
+    sienna_average_rate_curve_to_json,
+)
+from VeraGridEngine.IO.sienna.devices.core.common.incremental_curve import (
+    parse_sienna_incremental_curve,
+    sienna_incremental_curve_to_json,
+)
+from VeraGridEngine.IO.sienna.devices.core.common.input_output_curve import (
+    parse_sienna_input_output_curve,
+    sienna_input_output_curve_to_json,
+)
+from VeraGridEngine.IO.sienna.devices.core.common.time_series_average_rate_curve import (
+    parse_sienna_time_series_average_rate_curve,
+    sienna_time_series_average_rate_curve_to_json,
+)
+from VeraGridEngine.IO.sienna.devices.core.common.time_series_incremental_curve import (
+    parse_sienna_time_series_incremental_curve,
+    sienna_time_series_incremental_curve_to_json,
+)
+from VeraGridEngine.IO.sienna.devices.core.common.time_series_input_output_curve import (
+    parse_sienna_time_series_input_output_curve,
+    sienna_time_series_input_output_curve_to_json,
+)
+from VeraGridEngine.IO.sienna.devices.schema_object import try_write_sienna_union
 
 class SiennaValueCurve(SiennaSchemaModel):
     """Expose every declared ValueCurve property through fixed slots."""
@@ -42,18 +66,20 @@ def parse_sienna_value_curve(data: dict[str, Any]) -> SiennaValueCurve:
     """
     nested_value: dict[str, Any] = get_required_value(data, "value", "ValueCurve")
     curve_type: str = str(get_required_value(nested_value, "curve_type", "ValueCurve value"))
-    kind_by_curve_type: dict[str, SiennaObjectKind] = {
-        "INPUT_OUTPUT": SiennaObjectKind.InputOutputCurve,
-        "INCREMENTAL": SiennaObjectKind.IncrementalCurve,
-        "AVERAGE_RATE": SiennaObjectKind.AverageRateCurve,
-        "TIME_SERIES_INPUT_OUTPUT": SiennaObjectKind.TimeSeriesInputOutputCurve,
-        "TIME_SERIES_INCREMENTAL": SiennaObjectKind.TimeSeriesIncrementalCurve,
-        "TIME_SERIES_AVERAGE_RATE": SiennaObjectKind.TimeSeriesAverageRateCurve}
-    kind: SiennaObjectKind | None = kind_by_curve_type.get(curve_type, None)
-    if kind is None:
-        raise ValueError(f"Unsupported ValueCurve curve_type '{curve_type}'")
+    if curve_type == "INPUT_OUTPUT":
+        value: object = parse_sienna_input_output_curve(nested_value)
+    elif curve_type == "INCREMENTAL":
+        value = parse_sienna_incremental_curve(nested_value)
+    elif curve_type == "AVERAGE_RATE":
+        value = parse_sienna_average_rate_curve(nested_value)
+    elif curve_type == "TIME_SERIES_INPUT_OUTPUT":
+        value = parse_sienna_time_series_input_output_curve(nested_value)
+    elif curve_type == "TIME_SERIES_INCREMENTAL":
+        value = parse_sienna_time_series_incremental_curve(nested_value)
+    elif curve_type == "TIME_SERIES_AVERAGE_RATE":
+        value = parse_sienna_time_series_average_rate_curve(nested_value)
     else:
-        value: object = parse_sienna_schema_union(kinds=(kind,), data=nested_value)
+        raise ValueError(f"Unsupported ValueCurve curve_type '{curve_type}'")
     return SiennaValueCurve(value=value)
 
 
@@ -63,9 +89,13 @@ def sienna_value_curve_to_json(value: SiennaValueCurve) -> dict[str, Any]:
     :param value: Typed ValueCurve object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.writer_registry import write_sienna_schema_union
-    return {'value': write_sienna_schema_union(
-        kinds=(SiennaObjectKind.InputOutputCurve, SiennaObjectKind.IncrementalCurve,
-               SiennaObjectKind.AverageRateCurve, SiennaObjectKind.TimeSeriesInputOutputCurve,
-               SiennaObjectKind.TimeSeriesIncrementalCurve, SiennaObjectKind.TimeSeriesAverageRateCurve),
+    return {'value': try_write_sienna_union(
+        writers=(
+            sienna_input_output_curve_to_json,
+            sienna_incremental_curve_to_json,
+            sienna_average_rate_curve_to_json,
+            sienna_time_series_input_output_curve_to_json,
+            sienna_time_series_incremental_curve_to_json,
+            sienna_time_series_average_rate_curve_to_json,
+        ),
         value=value.value)}

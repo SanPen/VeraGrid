@@ -10,6 +10,7 @@ import VeraGridEngine.api as vg
 from VeraGridEngine.Simulations.PowerFlow3ph.power_flow_results_3ph import PowerFlowResults3Ph
 from VeraGridEngine.Simulations.PowerFlow3ph.power_flow_ts_driver_3ph import PowerFlowTimeSeriesDriver3Ph
 from VeraGridEngine.Simulations.PowerFlow3ph.power_flow_ts_results_3ph import PowerFlowTimeSeriesResults3Ph
+from VeraGridEngine.Simulations.PowerFlow.power_flow_results import NumericPowerFlowResults
 
 
 class _SyntheticConvergenceReport:
@@ -192,8 +193,28 @@ def test_power_flow_3ph_time_series_driver_initializes_results_shell() -> None:
     grid.add_bus(bus_2)
     grid.add_line(vg.Line(name="Line 1", bus_from=bus_1, bus_to=bus_2, r=0.01, x=0.05, b=0.0, rate=100.0))
 
-    driver: PowerFlowTimeSeriesDriver3Ph = PowerFlowTimeSeriesDriver3Ph(grid=grid)
+    driver: PowerFlowTimeSeriesDriver3Ph = PowerFlowTimeSeriesDriver3Ph(grid=grid, scn_idx=0)
 
     assert driver.results is not None
     assert len(driver.results.time_array) == 2
     assert driver.results.voltage_A.shape[0] == 2
+
+
+def test_three_phase_result_scattering_keeps_converter_phase_c() -> None:
+    """Scatter distinct converter phases without copying phase A into phase C."""
+    results: PowerFlowResults3Ph = _build_snapshot_results()
+    bus: np.ndarray = np.zeros(8, dtype=complex)
+    branch: np.ndarray = np.zeros(4, dtype=complex)
+    converter: np.ndarray = np.array([0.0, 1.0 + 1.0j, 2.0 + 2.0j, 3.0 + 3.0j])
+    current: np.ndarray = np.array([0.0, 4.0 + 1.0j, 5.0 + 2.0j, 6.0 + 3.0j])
+    link: np.ndarray = np.array([0.0, 7.0, 8.0, 9.0], dtype=complex)
+    numeric: NumericPowerFlowResults = NumericPowerFlowResults(
+        V=bus, Scalc=bus, m=np.ones(4), tau=np.zeros(4), Sf=branch, St=branch, If=branch, It=branch,
+        loading=branch, losses=branch, Pfp_vsc=np.array([1.0]), Pfn_vsc=np.array([0.0]),
+        St_vsc=converter, If_vsc=np.array([2.0]), It_vsc=current, losses_vsc=np.array([0.1]),
+        loading_vsc=np.array([0.2]), Sf_hvdc=link, St_hvdc=-link, losses_hvdc=np.array([0.3]),
+        loading_hvdc=np.array([0.4]), norm_f=0.0, converged=True, iterations=1, elapsed=0.0)
+    results.apply_from_island(numeric, np.array([0, 1]), np.array([0]), np.array([0]), np.array([0]))
+    np.testing.assert_array_equal(results.St_vsc_C, [3.0 + 3.0j])
+    np.testing.assert_array_equal(results.It_vsc_C, [6.0 + 3.0j])
+    np.testing.assert_array_equal(results.Pf_hvdc_C, [9.0])

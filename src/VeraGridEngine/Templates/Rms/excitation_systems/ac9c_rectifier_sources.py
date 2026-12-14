@@ -20,7 +20,7 @@ from VeraGridEngine.Templates.Rms.excitation_systems.ac9c_power_exciter import (
 )
 from VeraGridEngine.Templates.Rms.excitation_systems.ac9c_rectifier_supply import (
     Ac9cRectifierSupplySettings,
-    _ac9c_fex_value,
+    ac9c_fex_value,
     build_ac9c_rectifier_supply_template,
 )
 from VeraGridEngine.Utils.Symbolic.block import Block
@@ -35,7 +35,7 @@ class Ac9cPotentialSourceSelection(Enum):
     INDEPENDENT = 2
 
 
-def ac9c_potential_source_selection_from_psse(sw1: int) -> Ac9cPotentialSourceSelection:
+def ac9c_potential_source_selection_from_code(sw1: int) -> Ac9cPotentialSourceSelection:
     """Translate the documented PSS/E SW1 positions to the native selector.
 
     :param sw1: PSS/E ICON value, where 1 is position A and 2 is position B.
@@ -60,7 +60,7 @@ def build_ac9c_rectifier_sources_template(
 ) -> RmsModelTemplate:
     """Build both source channels and multiply their limited outputs into VCT.
 
-    PSS/E 35.2 Model Library §6.14 selects ``y`` or ``KP`` through SW1, forms
+    The AC9C model selects ``y`` or ``KP`` through SW1, forms
     the independent current source from ``KI2*|IT|`` with a 0.001 pu floor,
     applies each channel's own ``KC*``/``VB*MAX`` characteristic, and defines
     ``VCT=VB1*VB2``.
@@ -124,14 +124,14 @@ def build_ac9c_rectifier_sources_template(
     )
     initial_channel1_voltage: float = min(
         selected_channel1.vbmax,
-        channel1_initial_source * _ac9c_fex_value(initial_channel1_loading),
+        channel1_initial_source * ac9c_fex_value(initial_channel1_loading),
     )
     initial_channel2_loading: float = (
         selected_channel2.kc * selected_channel2.source0 / selected_channel2.ve0
     )
     initial_channel2_voltage: float = min(
         selected_channel2.vbmax,
-        selected_channel2.source0*_ac9c_fex_value(initial_channel2_loading),
+        selected_channel2.source0*ac9c_fex_value(initial_channel2_loading),
     )
     combiner: ControlRealization = ControlRealization(vf, name + ' VCT product')
     channel1_input: Var = combiner.input('VB1Pu', Const(initial_channel1_voltage))

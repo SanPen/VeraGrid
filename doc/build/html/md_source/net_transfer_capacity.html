@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🚢 Net transfer capacity optimization &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>🚢 Net transfer capacity optimization &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -58,9 +59,13 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -69,6 +74,23 @@
 <li class="toctree-l1"><a class="reference internal" href="investment_optimization.html">🏦 Investment optimization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cascading.html">🎢 Cascading</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">🚢 Net transfer capacity optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-net-transfer-capacity-ntc-optimization-in-veragrid">0. Zero-to-Hero Guide: Net Transfer Capacity (NTC) Optimization in VeraGrid</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#academic-physical-foundations">0.1 Academic &amp; Physical Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-intuition-why-net-transfer-capacity-matters">Level 1 — Intuition: Why Net Transfer Capacity Matters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-linearized-lossless-transfer-formulation">Level 2 — Linearized Lossless Transfer Formulation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-veragrid-implementation-solver-options">Level 3 — VeraGrid Implementation &amp; Solver Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-interpretation-common-pitfalls">Level 4 — Interpretation &amp; Common Pitfalls</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-required-inputs-checklist">Step 1 — Required Inputs Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-path-a-gui-workflow">Step 2 — Path A: GUI Workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-path-b-python-api-snippet">Step 3 — Path B: Python API Snippet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-result-interpretation-diagnostics">Step 4 — Result Interpretation &amp; Diagnostics</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#registered-result-properties">Registered Result Properties</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#optimalnettransfercapacityresults-registered-properties"><code class="docutils literal notranslate"><span class="pre">OptimalNetTransferCapacityResults</span></code> registered properties</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#optimalnettransfercapacitytimeseriesresults-registered-properties"><code class="docutils literal notranslate"><span class="pre">OptimalNetTransferCapacityTimeSeriesResults</span></code> registered properties</a></li>
@@ -98,7 +120,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -131,7 +153,146 @@
 tries to move as much power between two given areas as possible.
 This optimization is done using linear programming.</p>
 <p><img alt="" src="../_images/settings-ntc.png" /></p>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-net-transfer-capacity-ntc-optimization-in-veragrid">
+<h2>0. Zero-to-Hero Guide: Net Transfer Capacity (NTC) Optimization in VeraGrid<a class="headerlink" href="#zero-to-hero-guide-net-transfer-capacity-ntc-optimization-in-veragrid" title="Link to this heading"></a></h2>
+<p>This guide connects the linearized inter-area transfer LP formulation to VeraGrid’s snapshot and time-series Net Transfer Capacity (NTC) optimization drivers.</p>
+<section id="academic-physical-foundations">
+<h3>0.1 Academic &amp; Physical Foundations<a class="headerlink" href="#academic-physical-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-intuition-why-net-transfer-capacity-matters">
+<h4>Level 1 — Intuition: Why Net Transfer Capacity Matters<a class="headerlink" href="#level-1-intuition-why-net-transfer-capacity-matters" title="Link to this heading"></a></h4>
+<p>System operators and market planners must determine the maximum active power that can be safely transferred from a sending area <img class="math" src="../_images/math/8d534ec86995afa74c2a0e0f4a9cecd5019a0e27.svg" alt="A_{\text{send}}"/> to a receiving area <img class="math" src="../_images/math/e89af85a973c13b2e5fb511c4884c307a8c08681.svg" alt="A_{\text{receive}}"/> without violating thermal branch ratings, HVDC/VSC limits, or <img class="math" src="../_images/math/f91e7f01955f0d20f5986c6d91696e7f446f669b.svg" alt="N-1"/> contingency constraints.</p>
+</section>
+<section id="level-2-linearized-lossless-transfer-formulation">
+<h4>Level 2 — Linearized Lossless Transfer Formulation<a class="headerlink" href="#level-2-linearized-lossless-transfer-formulation" title="Link to this heading"></a></h4>
+<p>VeraGrid formulates NTC as a Linear Program (LP) that maximizes the inter-area power increment <img class="math" src="../_images/math/5748fc9430480a93cb9e42f219f46773df264b59.svg" alt="\Delta P_{\text{Send}} = \Delta P_{\text{Receive}}"/>. Nodal increments are distributed across sending and receiving buses via participation shares (<img class="math" src="../_images/math/58b2615c34b186a34fb86a18457d5ae7633b205a.svg" alt="\text{share}_i"/>, akin to GLSKs):</p>
+<div class="math">
+<p><img src="../_images/math/f0a9e16f9a1832ee352e8f32cdaa349c944a291d.svg" alt="\Delta P_i = \text{share}_i \cdot \Delta P_{\text{Send}} \quad \forall i \in A_{\text{send}}, \qquad \Delta P_i = \text{share}_i \cdot \Delta P_{\text{Receive}} \quad \forall i \in A_{\text{receive}}, \qquad P_{\text{balance}, i} = P_{\text{base}, i} + \Delta P_i"/></p>
+</div><p>Branch flows and phase-shifter angles <img class="math" src="../_images/math/9d4aabae661f947351159a27bdb9078780dc8a49.svg" alt="\tau_k"/> follow the DC network equations with slack reference <img class="math" src="../_images/math/c1b17a051a2514136daec2ea18896baa657e41ce.svg" alt="\theta_{\text{slack}} = 0"/>, subject to thermal ratings and Bucherot’s nodal balance:</p>
+<div class="math">
+<p><img src="../_images/math/f288ac03c0d6d4a5bef09d82b1480cdcec17639b.svg" alt="f_k = \frac{\theta_f - \theta_t + \tau_k}{x_k}, \qquad -\text{rate}_k \le f_k \le \text{rate}_k, \qquad \sum_i P_{\text{balance}, i} = 0"/></p>
+</div><p>Because the formulation is strictly lossless, the base-case injections must satisfy <img class="math" src="../_images/math/4717f576c829d2cbd27f97c4c7a0c4df481f5f5e.svg" alt="\sum_i P_{\text{base}, i} = 0"/> to numerical precision. HVDC lines operate either in power-control mode (<img class="math" src="../_images/math/7b8adf2ab2dbb460e9260a4f6ce64d071a667348.svg" alt="-\text{rate}_k \le f_k \le \text{rate}_k"/>) or in piecewise-linear angle-droop mode (AC emulation via Big-M binary selectors <img class="math" src="../_images/math/3a5dad35301a5dec1ef9964a3328a95aaa6d5a2b.svg" alt="z_{\text{neg}} + z_{\text{mid}} + z_{\text{pos}} = 1"/>).</p>
+</section>
+<section id="level-3-veragrid-implementation-solver-options">
+<h4>Level 3 — VeraGrid Implementation &amp; Solver Options<a class="headerlink" href="#level-3-veragrid-implementation-solver-options" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Area Extraction</strong>: <code class="docutils literal notranslate"><span class="pre">grid.get_inter_aggregation_info(objects_from=[...],</span> <span class="pre">objects_to=[...])</span></code> resolves <code class="docutils literal notranslate"><span class="pre">idx_bus_from</span></code> and <code class="docutils literal notranslate"><span class="pre">idx_bus_to</span></code>.</p></li>
+<li><p><strong>Options (<code class="docutils literal notranslate"><span class="pre">OptimalNetTransferCapacityOptions</span></code>)</strong>: Configures <code class="docutils literal notranslate"><span class="pre">transfer_method</span></code> (<code class="docutils literal notranslate"><span class="pre">AvailableTransferMode</span></code>, e.g., <code class="docutils literal notranslate"><span class="pre">AvailableTransferMode.InstalledPower</span></code>), <code class="docutils literal notranslate"><span class="pre">transmission_reliability_margin</span></code>, <code class="docutils literal notranslate"><span class="pre">branch_exchange_sensitivity</span></code>, <code class="docutils literal notranslate"><span class="pre">use_branch_exchange_sensitivity</span></code>, <code class="docutils literal notranslate"><span class="pre">branch_rating_contribution</span></code>, <code class="docutils literal notranslate"><span class="pre">monitor_only_ntc_load_rule_branches</span></code>, <code class="docutils literal notranslate"><span class="pre">skip_generation_limits</span></code>, <code class="docutils literal notranslate"><span class="pre">consider_contingencies</span></code>, and <code class="docutils literal notranslate"><span class="pre">consider_slacks</span></code>, together with <code class="docutils literal notranslate"><span class="pre">OptimalPowerFlowOptions</span></code> and <code class="docutils literal notranslate"><span class="pre">LinearAnalysisOptions</span></code>.</p></li>
+<li><p><strong>Drivers &amp; Results</strong>: <code class="docutils literal notranslate"><span class="pre">OptimalNetTransferCapacityDriver</span></code> solves snapshots into <code class="docutils literal notranslate"><span class="pre">OptimalNetTransferCapacityResults</span></code>; <code class="docutils literal notranslate"><span class="pre">OptimalNetTransferCapacityTimeSeriesDriver</span></code> solves <code class="docutils literal notranslate"><span class="pre">time_indices</span></code> into <code class="docutils literal notranslate"><span class="pre">OptimalNetTransferCapacityTimeSeriesResults</span></code>. Key outputs include <code class="docutils literal notranslate"><span class="pre">inter_area_flows</span></code>, <code class="docutils literal notranslate"><span class="pre">structural_inter_area_flows</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code> (flow sensitivity to transfer), <code class="docutils literal notranslate"><span class="pre">bus_shadow_prices</span></code>, <code class="docutils literal notranslate"><span class="pre">overloads</span></code>, <code class="docutils literal notranslate"><span class="pre">load_shedding</span></code>, and <code class="docutils literal notranslate"><span class="pre">converged</span></code>.</p></li>
+</ul>
+</section>
+<section id="level-4-interpretation-common-pitfalls">
+<h4>Level 4 — Interpretation &amp; Common Pitfalls<a class="headerlink" href="#level-4-interpretation-common-pitfalls" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Base-Case Balance Requirement</strong>: If <img class="math" src="../_images/math/cc79d2829d67dc26f111fc51d361c92a0bd33f85.svg" alt="\sum P_{\text{base}, i} \neq 0"/> (e.g., due to uncompensated AC losses), the lossless LP cannot close Bucherot’s balance without slack adjustments—always verify <code class="docutils literal notranslate"><span class="pre">abs(res.nodal_balance.sum())</span> <span class="pre">&lt;</span> <span class="pre">1e-6</span></code>.</p></li>
+<li><p><strong>Structural vs. Constrained NTC</strong>: <code class="docutils literal notranslate"><span class="pre">inter_area_flows</span></code> should be bounded by <code class="docutils literal notranslate"><span class="pre">structural_inter_area_flows</span></code> once network thermal/contingency limits are active.</p></li>
+<li><p><strong>Hard Limits vs. Slacks</strong>: Setting <code class="docutils literal notranslate"><span class="pre">consider_slacks=True</span></code> prevents infeasibility on congested cases by exposing <code class="docutils literal notranslate"><span class="pre">overloads</span></code> and <code class="docutils literal notranslate"><span class="pre">load_shedding</span></code>, whereas <code class="docutils literal notranslate"><span class="pre">consider_slacks=False</span></code> enforces hard limits.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="step-1-required-inputs-checklist">
+<h4>Step 1 — Required Inputs Checklist<a class="headerlink" href="#step-1-required-inputs-checklist" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Zonal/Area Assignments</strong>: Buses assigned to <code class="docutils literal notranslate"><span class="pre">grid.areas</span></code> (or zones) so sending and receiving regions can be queried.</p></li>
+<li><p><strong>Balanced Lossless Base Case</strong>: Generation and load balanced to numerical precision (<img class="math" src="../_images/math/45b193f118e83101f7b4c93f481b55db6eb0de01.svg" alt="\sum P_{\text{base}, i} = 0"/>) with branch thermal ratings defined.</p></li>
+<li><p><strong>Contingency Groups (Optional)</strong>: <code class="docutils literal notranslate"><span class="pre">grid.contingency_groups</span></code> populated if <code class="docutils literal notranslate"><span class="pre">consider_contingencies=True</span></code>.</p></li>
+</ol>
+</section>
+<section id="step-2-path-a-gui-workflow">
+<h4>Step 2 — Path A: GUI Workflow<a class="headerlink" href="#step-2-path-a-gui-workflow" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Assign Areas</strong>: Ensure sending and receiving buses belong to distinct areas in the grid.</p></li>
+<li><p><strong>Configure NTC Settings</strong>: Open the NTC settings panel (shown above) to select sending/receiving areas, <code class="docutils literal notranslate"><span class="pre">transfer_method</span></code>, <code class="docutils literal notranslate"><span class="pre">transmission_reliability_margin</span></code>, <code class="docutils literal notranslate"><span class="pre">branch_exchange_sensitivity</span></code>, and contingency/slack flags.</p></li>
+<li><p><strong>Run &amp; Inspect</strong>: Execute the NTC optimization and inspect <code class="docutils literal notranslate"><span class="pre">inter_area_flows</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code> sensitivities, <code class="docutils literal notranslate"><span class="pre">loading</span></code>, and limiting branches.</p></li>
+</ol>
+</section>
+<section id="step-3-path-b-python-api-snippet">
+<h4>Step 3 — Path B: Python API Snippet<a class="headerlink" href="#step-3-path-b-python-api-snippet" title="Link to this heading"></a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
+
+<span class="c1"># 1. Load grid and extract sending/receiving bus indices</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"test/data/grids/ACTIVSg2000.veragrid"</span><span class="p">)</span>
+<span class="n">info</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_inter_aggregation_info</span><span class="p">(</span>
+    <span class="n">objects_from</span><span class="o">=</span><span class="p">[</span><span class="n">grid</span><span class="o">.</span><span class="n">areas</span><span class="p">[</span><span class="mi">6</span><span class="p">]],</span>
+    <span class="n">objects_to</span><span class="o">=</span><span class="p">[</span><span class="n">grid</span><span class="o">.</span><span class="n">areas</span><span class="p">[</span><span class="mi">7</span><span class="p">]],</span>
+<span class="p">)</span>
+
+<span class="c1"># 2. Configure OPF, linear analysis, and NTC options</span>
+<span class="n">opf_options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">OptimalPowerFlowOptions</span><span class="p">(</span>
+    <span class="n">consider_contingencies</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">contingency_groups_used</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">contingency_groups</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">lin_options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">LinearAnalysisOptions</span><span class="p">()</span>
+<span class="n">ntc_options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">OptimalNetTransferCapacityOptions</span><span class="p">(</span>
+    <span class="n">sending_bus_idx</span><span class="o">=</span><span class="n">info</span><span class="o">.</span><span class="n">idx_bus_from</span><span class="p">,</span>
+    <span class="n">receiving_bus_idx</span><span class="o">=</span><span class="n">info</span><span class="o">.</span><span class="n">idx_bus_to</span><span class="p">,</span>
+    <span class="n">transfer_method</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">AvailableTransferMode</span><span class="o">.</span><span class="n">InstalledPower</span><span class="p">,</span>
+    <span class="n">loading_threshold_to_report</span><span class="o">=</span><span class="mf">98.0</span><span class="p">,</span>
+    <span class="n">skip_generation_limits</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">transmission_reliability_margin</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+    <span class="n">branch_exchange_sensitivity</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+    <span class="n">use_branch_exchange_sensitivity</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">branch_rating_contribution</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">monitor_only_ntc_load_rule_branches</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">consider_contingencies</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">consider_slacks</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">opf_options</span><span class="o">=</span><span class="n">opf_options</span><span class="p">,</span>
+    <span class="n">lin_options</span><span class="o">=</span><span class="n">lin_options</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># 3. Run snapshot and time-series NTC drivers</span>
+<span class="n">drv</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">OptimalNetTransferCapacityDriver</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">ntc_options</span><span class="p">)</span>
+<span class="n">drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">nodal_balance</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="o">&lt;</span> <span class="mf">1e-6</span>
+<span class="k">assert</span> <span class="n">res</span><span class="o">.</span><span class="n">converged</span>
+<span class="k">assert</span> <span class="n">res</span><span class="o">.</span><span class="n">inter_area_flows</span> <span class="o">&lt;</span> <span class="n">res</span><span class="o">.</span><span class="n">structural_inter_area_flows</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Snapshot NTC:"</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">inter_area_flows</span><span class="p">,</span> <span class="s2">"Structural:"</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">structural_inter_area_flows</span><span class="p">)</span>
+
+<span class="n">ts_drv</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">OptimalNetTransferCapacityTimeSeriesDriver</span><span class="p">(</span>
+    <span class="n">grid</span><span class="p">,</span> <span class="n">ntc_options</span><span class="p">,</span> <span class="n">time_indices</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">get_all_time_indices</span><span class="p">()</span>
+<span class="p">)</span>
+<span class="n">ts_drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">ts_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="step-4-result-interpretation-diagnostics">
+<h4>Step 4 — Result Interpretation &amp; Diagnostics<a class="headerlink" href="#step-4-result-interpretation-diagnostics" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Observation</p></th>
+<th class="head text-left"><p>Likely Cause</p></th>
+<th class="head text-left"><p>Recommended Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">converged</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code></strong></p></td>
+<td class="text-left"><p>Infeasible hard limits (<code class="docutils literal notranslate"><span class="pre">consider_slacks=False</span></code>) or unbalanced base case</p></td>
+<td class="text-left"><p>Enable <code class="docutils literal notranslate"><span class="pre">consider_slacks=True</span></code> and check <code class="docutils literal notranslate"><span class="pre">overloads</span></code> / <code class="docutils literal notranslate"><span class="pre">load_shedding</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">abs(res.nodal_balance.sum())</span> <span class="pre">&gt;</span> <span class="pre">1e-6</span></code></strong></p></td>
+<td class="text-left"><p>Base injections do not sum to zero</p></td>
+<td class="text-left"><p>Verify lossless base dispatch balance before running NTC.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Very high or unbounded NTC</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">skip_generation_limits=True</span></code> with no binding monitored corridors</p></td>
+<td class="text-left"><p>Check <code class="docutils literal notranslate"><span class="pre">use_branch_exchange_sensitivity</span></code> threshold and branch ratings.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Zero NTC with <code class="docutils literal notranslate"><span class="pre">consider_slacks=True</span></code></strong></p></td>
+<td class="text-left"><p>Base case already overloaded before any transfer increment</p></td>
+<td class="text-left"><p>Inspect <code class="docutils literal notranslate"><span class="pre">overloads</span></code> and <code class="docutils literal notranslate"><span class="pre">contingency_flows_list</span></code> at <img class="math" src="../_images/math/9c714455bc42e38e8cb826ecd0ef155fd3038fd3.svg" alt="\Delta P = 0"/>.</p></td>
+</tr>
+</tbody>
+</table>
+<hr class="docutils" />
 <!-- BEGIN RESULTS REGISTERED PROPERTIES -->
+</section>
+</section>
+</section>
 <section id="registered-result-properties">
 <h2>Registered Result Properties<a class="headerlink" href="#registered-result-properties" title="Link to this heading"></a></h2>
 <section id="optimalnettransfercapacityresults-registered-properties">
@@ -462,7 +623,7 @@ This optimization is done using linear programming.</p>
 <h2>API<a class="headerlink" href="#api" title="Link to this heading"></a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;test&#39;</span><span class="p">,</span> <span class="s1">&#39;data&#39;</span><span class="p">,</span> <span class="s1">&#39;grids&#39;</span><span class="p">,</span> <span class="s1">&#39;ACTIVSg2000.veragrid&#39;</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'test'</span><span class="p">,</span> <span class="s1">'data'</span><span class="p">,</span> <span class="s1">'grids'</span><span class="p">,</span> <span class="s1">'ACTIVSg2000.veragrid'</span><span class="p">)</span>
 <span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
 
 <span class="n">info</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_inter_aggregation_info</span><span class="p">(</span>
@@ -492,7 +653,7 @@ This optimization is done using linear programming.</p>
     <span class="n">branch_rating_contribution</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
     <span class="n">monitor_only_ntc_load_rule_branches</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">consider_contingencies</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-    <span class="n">strict_formulation</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">consider_slacks</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># False enforces hard limits; robust solver recovery remains available</span>
     <span class="n">opf_options</span><span class="o">=</span><span class="n">opf_options</span><span class="p">,</span>
     <span class="n">lin_options</span><span class="o">=</span><span class="n">lin_options</span>
 <span class="p">)</span>

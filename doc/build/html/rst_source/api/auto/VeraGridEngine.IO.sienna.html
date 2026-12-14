@@ -1,0 +1,816 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.sienna package &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.IO.sienna.devices package" href="VeraGridEngine.IO.sienna.devices.html" />
+    <link rel="prev" title="VeraGridEngine.IO.raw.versioned.v36 package" href="VeraGridEngine.IO.raw.versioned.v36.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#veragridengine-setup-module">VeraGridEngine.setup module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.sienna package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.IO.sienna.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-io-sienna-package">
+<h1>VeraGridEngine.IO.sienna package<a class="headerlink" href="#veragridengine-io-sienna-package" title="Link to this heading"></a></h1>
+<section id="subpackages">
+<h2>Subpackages<a class="headerlink" href="#subpackages" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html">VeraGridEngine.IO.sienna.devices package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.html">VeraGridEngine.IO.sienna.devices.core package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.html#module-VeraGridEngine.IO.sienna.devices.core">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.html">VeraGridEngine.IO.sienna.devices.dynamics package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.html#module-VeraGridEngine.IO.sienna.devices.dynamics">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.investments.html">VeraGridEngine.IO.sienna.devices.investments package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.investments.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.investments.html#module-VeraGridEngine.IO.sienna.devices.investments">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.operations.html">VeraGridEngine.IO.sienna.devices.operations package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.operations.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.operations.html#module-VeraGridEngine.IO.sienna.devices.operations">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.time_series.html">VeraGridEngine.IO.sienna.devices.time_series package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.time_series.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.time_series.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.time_series.html#module-VeraGridEngine.IO.sienna.devices.time_series.deterministic">VeraGridEngine.IO.sienna.devices.time_series.deterministic module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.time_series.html#module-VeraGridEngine.IO.sienna.devices.time_series.deterministic_single_time_series">VeraGridEngine.IO.sienna.devices.time_series.deterministic_single_time_series module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.time_series.html#module-VeraGridEngine.IO.sienna.devices.time_series.non_sequential_time_series">VeraGridEngine.IO.sienna.devices.time_series.non_sequential_time_series module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.time_series.html#module-VeraGridEngine.IO.sienna.devices.time_series.probabilistic">VeraGridEngine.IO.sienna.devices.time_series.probabilistic module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.time_series.html#module-VeraGridEngine.IO.sienna.devices.time_series.scenarios">VeraGridEngine.IO.sienna.devices.time_series.scenarios module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.time_series.html#module-VeraGridEngine.IO.sienna.devices.time_series.single_time_series">VeraGridEngine.IO.sienna.devices.time_series.single_time_series module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.time_series.html#module-VeraGridEngine.IO.sienna.devices.time_series.time_series_association">VeraGridEngine.IO.sienna.devices.time_series.time_series_association module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.time_series.html#module-VeraGridEngine.IO.sienna.devices.time_series">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#module-VeraGridEngine.IO.sienna.devices.common">VeraGridEngine.IO.sienna.devices.common module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.common.get_required_value"><code class="docutils literal notranslate"><span class="pre">get_required_value()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#module-VeraGridEngine.IO.sienna.devices.enums">VeraGridEngine.IO.sienna.devices.enums module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.enums.SiennaImpedanceUnitBasis"><code class="docutils literal notranslate"><span class="pre">SiennaImpedanceUnitBasis</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.enums.SiennaImpedanceUnitBasis.COMPONENT_BASE"><code class="docutils literal notranslate"><span class="pre">SiennaImpedanceUnitBasis.COMPONENT_BASE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.enums.SiennaImpedanceUnitBasis.NATURAL_UNITS"><code class="docutils literal notranslate"><span class="pre">SiennaImpedanceUnitBasis.NATURAL_UNITS</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.enums.SiennaSchemaVersion"><code class="docutils literal notranslate"><span class="pre">SiennaSchemaVersion</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.enums.SiennaSchemaVersion.V0_4_0"><code class="docutils literal notranslate"><span class="pre">SiennaSchemaVersion.V0_4_0</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.enums.SiennaUnitSystem"><code class="docutils literal notranslate"><span class="pre">SiennaUnitSystem</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.enums.SiennaUnitSystem.COMPONENT_BASE"><code class="docutils literal notranslate"><span class="pre">SiennaUnitSystem.COMPONENT_BASE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.enums.SiennaUnitSystem.NATURAL_UNITS"><code class="docutils literal notranslate"><span class="pre">SiennaUnitSystem.NATURAL_UNITS</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#module-VeraGridEngine.IO.sienna.devices.format_version">VeraGridEngine.IO.sienna.devices.format_version module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.format_version.SiennaFormatProfile"><code class="docutils literal notranslate"><span class="pre">SiennaFormatProfile</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.format_version.SiennaFormatProfile.schema_checkout_tag"><code class="docutils literal notranslate"><span class="pre">SiennaFormatProfile.schema_checkout_tag</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.format_version.SiennaFormatProfile.version"><code class="docutils literal notranslate"><span class="pre">SiennaFormatProfile.version</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.format_version.SiennaFormatVersion"><code class="docutils literal notranslate"><span class="pre">SiennaFormatVersion</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.format_version.SiennaFormatVersion.V0_4_0"><code class="docutils literal notranslate"><span class="pre">SiennaFormatVersion.V0_4_0</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.format_version.resolve_sienna_format_version"><code class="docutils literal notranslate"><span class="pre">resolve_sienna_format_version()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#module-VeraGridEngine.IO.sienna.devices.schema_object">VeraGridEngine.IO.sienna.devices.schema_object module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ACBus"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ACBus</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ACBusType"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ACBusType</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.AGC"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.AGC</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.AVRFixed"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.AVRFixed</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.AVRSimple"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.AVRSimple</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.AVRTypeI"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.AVRTypeI</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.AVRTypeII"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.AVRTypeII</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ActivePowerDroop"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ActivePowerDroop</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ActivePowerPI"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ActivePowerPI</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ActiveRenewableControllerAB"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ActiveRenewableControllerAB</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ActiveVirtualOscillator"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ActiveVirtualOscillator</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.AdmittanceUnitBasis"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.AdmittanceUnitBasis</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.AggregateTransportTechnology"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.AggregateTransportTechnology</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.AndersonFouadMachine"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.AndersonFouadMachine</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.Arc"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.Arc</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.Area"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.Area</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.AreaInterchange"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.AreaInterchange</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.AverageConverter"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.AverageConverter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.AverageRateCurve"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.AverageRateCurve</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.BaseMachine"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.BaseMachine</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.BilateralConfirmation"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.BilateralConfirmation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.BilateralProduct"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.BilateralProduct</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.BilateralTransaction"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.BilateralTransaction</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.CapacityReserveMargin"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.CapacityReserveMargin</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.CapitalCost"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.CapitalCost</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.CarbonCaps"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.CarbonCaps</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.CarbonTax"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.CarbonTax</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ChargeDischarge"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ChargeDischarge</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ColocatedSupplyStorageTechnology"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ColocatedSupplyStorageTechnology</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.CombinedCycleAssociation"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.CombinedCycleAssociation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.CombinedCycleBlock"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.CombinedCycleBlock</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.CombinedCycleConfiguration"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.CombinedCycleConfiguration</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.CombinedCycleFractional"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.CombinedCycleFractional</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.CommitmentModes"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.CommitmentModes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ComplexNumber"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ComplexNumber</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.CostCurve"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.CostCurve</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.CurrentLossCurve"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.CurrentLossCurve</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.CurrentModeControl"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.CurrentModeControl</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.CurveMultiStep"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.CurveMultiStep</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.CurveStyles"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.CurveStyles</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.DCBus"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.DCBus</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.DEGOV"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.DEGOV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.DEGOV1"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.DEGOV1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.DataSource"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.DataSource</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.DbdPnts"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.DbdPnts</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.DemandRequirement"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.DemandRequirement</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.DemandSideTechnology"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.DemandSideTechnology</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.Deterministic"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.Deterministic</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.DeterministicSingleTimeSeries"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.DeterministicSingleTimeSeries</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.DiscreteControlledACBranch"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.DiscreteControlledACBranch</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ESAC1A"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ESAC1A</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ESAC6A"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ESAC6A</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ESAC8B"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ESAC8B</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ESDC1A"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ESDC1A</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ESDC2A"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ESDC2A</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ESST1A"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ESST1A</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ESST4B"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ESST4B</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.EX4VSA"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.EX4VSA</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.EXAC1"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.EXAC1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.EXAC1A"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.EXAC1A</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.EXAC2"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.EXAC2</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.EXPIC1"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.EXPIC1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.EXST1"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.EXST1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ElementType"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ElementType</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.EmissionBasis"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.EmissionBasis</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.EmissionsData"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.EmissionsData</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.EnergyReservoirStorage"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.EnergyReservoirStorage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.EnergyShareRequirements"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.EnergyShareRequirements</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.EnergyUnit"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.EnergyUnit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.EnergyUnitBasis"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.EnergyUnitBasis</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ExistingDevices"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ExistingDevices</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ExponentialLoad"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ExponentialLoad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.FACTSControlDevice"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.FACTSControlDevice</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.FACTSControlDeviceControlMode"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.FACTSControlDeviceControlMode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.FdbdPnts"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.FdbdPnts</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.FiveMassShaft"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.FiveMassShaft</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.FixedAdmittance"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.FixedAdmittance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.FixedDCSource"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.FixedDCSource</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.FixedForcedOutage"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.FixedForcedOutage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.FixedFrequency"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.FixedFrequency</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.FromTo"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.FromTo</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.FromTo_ToFrom"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.FromTo_ToFrom</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.FuelCurve"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.FuelCurve</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.FuelUnit"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.FuelUnit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.FullMachine"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.FullMachine</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.FunctionData"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.FunctionData</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.GasTG"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.GasTG</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.GeneralGovModel"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.GeneralGovModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.GenericArcImpedance"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.GenericArcImpedance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.GenericOperationCost"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.GenericOperationCost</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.GeographicInfo"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.GeographicInfo</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.GeometricDistributionForcedOutage"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.GeometricDistributionForcedOutage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.GroupReserve"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.GroupReserve</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.HourlyMatching"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.HourlyMatching</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.HybridOutputCurrentLimiter"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.HybridOutputCurrentLimiter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.HybridSystem"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.HybridSystem</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.HydroDispatch"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.HydroDispatch</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.HydroGenerationCost"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.HydroGenerationCost</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.HydroPowerPlant"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.HydroPowerPlant</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.HydroPumpTurbine"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.HydroPumpTurbine</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.HydroReservoir"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.HydroReservoir</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.HydroReservoirCost"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.HydroReservoirCost</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.HydroStorageGenerationCost"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.HydroStorageGenerationCost</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.HydroTurbine"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.HydroTurbine</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.HydroTurbineGov"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.HydroTurbineGov</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.IEEEST"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.IEEEST</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.IEEET1"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.IEEET1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.IEEETurbineGov1"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.IEEETurbineGov1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ImpedanceCorrectionData"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ImpedanceCorrectionData</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ImpedanceUnitBasis"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ImpedanceUnitBasis</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ImportExportCost"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ImportExportCost</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ImportExportTimeSeriesCost"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ImportExportTimeSeriesCost</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.InOut"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.InOut</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.IncrementalCurve"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.IncrementalCurve</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.InputOutputCurve"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.InputOutputCurve</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.InstantaneousOutputCurrentLimiter"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.InstantaneousOutputCurrentLimiter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.InterconnectingConverter"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.InterconnectingConverter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.InterruptiblePowerLoad"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.InterruptiblePowerLoad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.InterruptibleStandardLoad"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.InterruptibleStandardLoad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.IntervalAlignment"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.IntervalAlignment</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.KauraPLL"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.KauraPLL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.LCCControlMode"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.LCCControlMode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.LCFilter"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.LCFilter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.LCLFilter"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.LCLFilter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.Line"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.Line</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.LinearFunctionData"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.LinearFunctionData</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.LoadConformity"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.LoadConformity</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.LoadCost"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.LoadCost</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.LoadZone"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.LoadZone</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.LossCurve"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.LossCurve</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.LossValueCurve"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.LossValueCurve</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.MagnitudeOutputCurrentLimiter"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.MagnitudeOutputCurrentLimiter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.MarconatoMachine"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.MarconatoMachine</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.MarketBidCost"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.MarketBidCost</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.MarketBidTimeSeriesCost"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.MarketBidTimeSeriesCost</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.MarketStage"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.MarketStage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.MassUnit"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.MassUnit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.MaximumCapacityRequirements"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.MaximumCapacityRequirements</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.MinMax"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.MinMax</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.MinMaxByKey"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.MinMaxByKey</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.MinimumCapacityRequirements"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.MinimumCapacityRequirements</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.MotorLoad"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.MotorLoad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.NodalACTransportTechnology"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.NodalACTransportTechnology</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.NodalHVDCTransportTechnology"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.NodalHVDCTransportTechnology</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.NonSequentialTimeSeries"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.NonSequentialTimeSeries</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.OfflineReserve"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.OfflineReserve</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.OneDOneQMachine"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.OneDOneQMachine</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.OnlineReserve"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.OnlineReserve</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.OperationalFlowLimit"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.OperationalFlowLimit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.OperationalStates"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.OperationalStates</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.OutageFactors"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.OutageFactors</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.OwnerCategory"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.OwnerCategory</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.PIDGOV"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.PIDGOV</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.PSS2A"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.PSS2A</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.PSS2B"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.PSS2B</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.PSS2C"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.PSS2C</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.PSSFixed"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.PSSFixed</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.PSSSimple"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.PSSSimple</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.Period"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.Period</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.PiecewiseLinearData"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.PiecewiseLinearData</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.PiecewiseStepData"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.PiecewiseStepData</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.PlannedOutage"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.PlannedOutage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.PlantAssociation"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.PlantAssociation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.PointToPointBid"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.PointToPointBid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.PollutantType"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.PollutantType</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.PortfolioFinancialData"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.PortfolioFinancialData</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.PowerLoad"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.PowerLoad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.PrimeMovers"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.PrimeMovers</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.PriorityOutputCurrentLimiter"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.PriorityOutputCurrentLimiter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.Probabilistic"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.Probabilistic</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ProductionVariableCostCurve"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ProductionVariableCostCurve</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.QuadraticFunctionData"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.QuadraticFunctionData</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.RECurrentControlB"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.RECurrentControlB</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.RLFilter"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.RLFilter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ReactivePowerDroop"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ReactivePowerDroop</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ReactivePowerPI"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ReactivePowerPI</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ReactivePowerSharing"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ReactivePowerSharing</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ReactiveRenewableControllerAB"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ReactiveRenewableControllerAB</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ReactiveVirtualOscillator"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ReactiveVirtualOscillator</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ReducedOrderPLL"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ReducedOrderPLL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.RenewableDispatch"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.RenewableDispatch</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.RenewableEnergyConverterTypeA"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.RenewableEnergyConverterTypeA</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.RenewableEnergyVoltageConverterTypeA"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.RenewableEnergyVoltageConverterTypeA</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.RenewableGenerationCost"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.RenewableGenerationCost</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.RenewableNonDispatch"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.RenewableNonDispatch</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.RenewablePowerPlant"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.RenewablePowerPlant</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.RequirementAssociation"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.RequirementAssociation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ReserveDirection"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ReserveDirection</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ReservoirLocation"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ReservoirLocation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.RetirementPotential"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.RetirementPotential</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.RetrofitPotential"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.RetrofitPotential</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.RoundRotorExponential"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.RoundRotorExponential</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.RoundRotorMachine"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.RoundRotorMachine</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.RoundRotorQuadratic"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.RoundRotorQuadratic</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SCRX"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SCRX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SEXS"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SEXS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ST6B"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ST6B</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ST8C"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ST8C</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.STAB1"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.STAB1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SalientPoleExponential"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SalientPoleExponential</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SalientPoleMachine"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SalientPoleMachine</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SalientPoleQuadratic"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SalientPoleQuadratic</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SaturationOutputCurrentLimiter"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SaturationOutputCurrentLimiter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SauerPaiMachine"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SauerPaiMachine</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.Scenarios"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.Scenarios</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SeriesCompensator"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SeriesCompensator</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SeriesCompensatorControlMode"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SeriesCompensatorControlMode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ServiceAssociation"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ServiceAssociation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ShiftablePowerLoad"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ShiftablePowerLoad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ShuntAdmittanceUnitBasis"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ShuntAdmittanceUnitBasis</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SimpleAFMachine"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SimpleAFMachine</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SimpleFullMachine"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SimpleFullMachine</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SimpleMarconatoMachine"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SimpleMarconatoMachine</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SingleMass"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SingleMass</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SingleTimeSeries"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SingleTimeSeries</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.Source"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.Source</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.StandardLoad"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.StandardLoad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.StartUpShutDown"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.StartUpShutDown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.StartUpStages"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.StartUpStages</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SteamTurbineGov1"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SteamTurbineGov1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.StorageCapitalCost"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.StorageCapitalCost</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.StorageCost"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.StorageCost</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.StorageTech"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.StorageTech</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.StorageTechnology"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.StorageTechnology</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.Substation"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.Substation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SupplementalAttributeAssociation"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SupplementalAttributeAssociation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SupplyTechnology"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SupplyTechnology</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SwitchedAdmittance"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SwitchedAdmittance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SwitchedAdmittanceControlMode"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SwitchedAdmittanceControlMode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.SynchronousCondenser"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.SynchronousCondenser</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TGFixed"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TGFixed</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TGSimple"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TGSimple</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TGTypeI"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TGTypeI</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TGTypeII"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TGTypeII</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TModelHVDCLine"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TModelHVDCLine</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TechnologyFinancialData"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TechnologyFinancialData</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ThermalFuels"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ThermalFuels</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ThermalGenerationCost"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ThermalGenerationCost</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ThermalMultiStart"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ThermalMultiStart</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ThermalPowerPlant"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ThermalPowerPlant</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ThermalStandard"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ThermalStandard</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ThreeWindingTransformer"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ThreeWindingTransformer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ThreeWindingTransformerShuntLocation"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ThreeWindingTransformerShuntLocation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TimeReference"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TimeReference</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TimeSeriesAssociation"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TimeSeriesAssociation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TimeSeriesAverageRateCurve"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TimeSeriesAverageRateCurve</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TimeSeriesFeatureValue"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TimeSeriesFeatureValue</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TimeSeriesFeatures"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TimeSeriesFeatures</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TimeSeriesIncrementalCurve"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TimeSeriesIncrementalCurve</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TimeSeriesInputOutputCurve"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TimeSeriesInputOutputCurve</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TimeSeriesLinearFunctionData"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TimeSeriesLinearFunctionData</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TimeSeriesPiecewiseLinearData"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TimeSeriesPiecewiseLinearData</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TimeSeriesPiecewiseStepData"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TimeSeriesPiecewiseStepData</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TimeSeriesQuadraticFunctionData"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TimeSeriesQuadraticFunctionData</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TradingHub"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TradingHub</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TradingHubAssociation"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TradingHubAssociation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TransformerCircuit"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TransformerCircuit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TransformerControlObjective"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TransformerControlObjective</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TransmissionInterface"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TransmissionInterface</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TurbinePump"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TurbinePump</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TwoDimensionalFunctionPoint"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TwoDimensionalFunctionPoint</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TwoTerminalGenericHVDCLine"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TwoTerminalGenericHVDCLine</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TwoTerminalLCCLine"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TwoTerminalLCCLine</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TwoTerminalVSCLine"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TwoTerminalVSCLine</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TwoWindingTransformer"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TwoWindingTransformer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.TwoWindingTransformerShuntLocation"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.TwoWindingTransformerShuntLocation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.UnitSystem"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.UnitSystem</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.UpDown"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.UpDown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.VSCACControlModes"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.VSCACControlModes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.VSCDCControlModes"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.VSCDCControlModes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ValueCurve"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ValueCurve</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.VirtualInertia"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.VirtualInertia</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.VirtualParticipant"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.VirtualParticipant</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.VoltageControlAssociation"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.VoltageControlAssociation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.VoltageControlTerminal"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.VoltageControlTerminal</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.VoltageDroopControl"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.VoltageDroopControl</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.VoltageModeControl"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.VoltageModeControl</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.VoltageUnitBasis"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.VoltageUnitBasis</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.WPIDHY"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.WPIDHY</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind.ZeroOrderBESS"><code class="docutils literal notranslate"><span class="pre">SiennaObjectKind.ZeroOrderBESS</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.parse_sienna_schema_object"><code class="docutils literal notranslate"><span class="pre">parse_sienna_schema_object()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.parse_sienna_schema_union"><code class="docutils literal notranslate"><span class="pre">parse_sienna_schema_union()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#module-VeraGridEngine.IO.sienna.devices.schema_registry">VeraGridEngine.IO.sienna.devices.schema_registry module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_registry.get_sienna_object_parser"><code class="docutils literal notranslate"><span class="pre">get_sienna_object_parser()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_registry.get_sienna_object_parsers"><code class="docutils literal notranslate"><span class="pre">get_sienna_object_parsers()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#module-VeraGridEngine.IO.sienna.devices.system_document">VeraGridEngine.IO.sienna.devices.system_document module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.arcs"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.arcs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.areas"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.areas</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.buses"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.buses</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.combined_cycle_associations"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.combined_cycle_associations</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.components"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.components</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.dc_buses"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.dc_buses</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.description"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.description</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.ext"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.ext</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.fixed_admittances"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.fixed_admittances</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.frequency"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.frequency</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.lines"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.lines</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.load_zones"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.load_zones</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.name"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.plant_associations"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.plant_associations</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.power_loads"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.power_loads</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.schema_version"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.schema_version</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.service_associations"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.service_associations</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.supplemental_attribute_associations"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.supplemental_attribute_associations</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.supplemental_attributes"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.supplemental_attributes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.time_series_associations"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.time_series_associations</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.time_series_storage_file"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.time_series_storage_file</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.trading_hub_associations"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.trading_hub_associations</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.unmapped_components"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.unmapped_components</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument.voltage_control_associations"><code class="docutils literal notranslate"><span class="pre">SiennaSystemDocument.voltage_control_associations</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.create_empty_document_components"><code class="docutils literal notranslate"><span class="pre">create_empty_document_components()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.sienna_system_document_to_json"><code class="docutils literal notranslate"><span class="pre">sienna_system_document_to_json()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#module-VeraGridEngine.IO.sienna.devices.writer_registry">VeraGridEngine.IO.sienna.devices.writer_registry module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.writer_registry.get_sienna_object_writers"><code class="docutils literal notranslate"><span class="pre">get_sienna_object_writers()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.writer_registry.write_sienna_schema_object"><code class="docutils literal notranslate"><span class="pre">write_sienna_schema_object()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.writer_registry.write_sienna_schema_union"><code class="docutils literal notranslate"><span class="pre">write_sienna_schema_union()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#module-VeraGridEngine.IO.sienna.devices">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.IO.sienna.mapping_inventory">
+<span id="veragridengine-io-sienna-mapping-inventory-module"></span><h2>VeraGridEngine.IO.sienna.mapping_inventory module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.mapping_inventory" title="Link to this heading"></a></h2>
+<p>Explicit Sienna v0.4 static-adapter mapping decisions.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingDecision">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.mapping_inventory.</span></span><span class="sig-name descname"><span class="pre">SiennaMappingDecision</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind"><span class="pre">SiennaObjectKind</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_module</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingStatus" title="VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingStatus"><span class="pre">SiennaMappingStatus</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">reason</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/mapping_inventory.html#SiennaMappingDecision"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingDecision" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Store one audit decision without using a dynamic mapping payload.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingDecision.kind">
+<span class="sig-name descname"><span class="pre">kind</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaObjectKind"><span class="pre">SiennaObjectKind</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingDecision.kind" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingDecision.reason">
+<span class="sig-name descname"><span class="pre">reason</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingDecision.reason" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingDecision.source_module">
+<span class="sig-name descname"><span class="pre">source_module</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingDecision.source_module" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingDecision.status">
+<span class="sig-name descname"><span class="pre">status</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingStatus" title="VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingStatus"><span class="pre">SiennaMappingStatus</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingDecision.status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingDecision.target">
+<span class="sig-name descname"><span class="pre">target</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingDecision.target" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingStatus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.mapping_inventory.</span></span><span class="sig-name descname"><span class="pre">SiennaMappingStatus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/mapping_inventory.html#SiennaMappingStatus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingStatus" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Describe the static VeraGrid conversion outcome for one schema kind.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingStatus.CONVERTED">
+<span class="sig-name descname"><span class="pre">CONVERTED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'converted'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingStatus.CONVERTED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingStatus.DYNAMIC_DEFERRED">
+<span class="sig-name descname"><span class="pre">DYNAMIC_DEFERRED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'dynamic_deferred'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingStatus.DYNAMIC_DEFERRED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingStatus.NESTED_VALUE">
+<span class="sig-name descname"><span class="pre">NESTED_VALUE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'nested_value'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingStatus.NESTED_VALUE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingStatus.NO_STATIC_EQUIVALENT">
+<span class="sig-name descname"><span class="pre">NO_STATIC_EQUIVALENT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'no_static_equivalent'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingStatus.NO_STATIC_EQUIVALENT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.mapping_inventory.get_non_dynamic_mapping_decisions">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.mapping_inventory.</span></span><span class="sig-name descname"><span class="pre">get_non_dynamic_mapping_decisions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingDecision" title="VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingDecision"><span class="pre">SiennaMappingDecision</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/mapping_inventory.html#get_non_dynamic_mapping_decisions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.mapping_inventory.get_non_dynamic_mapping_decisions" title="Link to this definition"></a></dt>
+<dd><p>Return the static-adapter decisions requested for the current scope.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Decisions excluding dynamic schema kinds.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.mapping_inventory.get_sienna_mapping_inventory">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.mapping_inventory.</span></span><span class="sig-name descname"><span class="pre">get_sienna_mapping_inventory</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingDecision" title="VeraGridEngine.IO.sienna.mapping_inventory.SiennaMappingDecision"><span class="pre">SiennaMappingDecision</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/mapping_inventory.html#get_sienna_mapping_inventory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.mapping_inventory.get_sienna_mapping_inventory" title="Link to this definition"></a></dt>
+<dd><p>Return one explicit decision for every registered Sienna v0.4 kind.</p>
+<p>Dynamic kinds are deliberately marked deferred.  Every remaining kind is
+either converted, used only by a parent schema record, or rejected because
+the static VeraGrid circuit has no ownership-preserving equivalent.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Immutable ordered decisions in <code class="docutils literal notranslate"><span class="pre">SiennaObjectKind</span></code> order.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.sienna_json_validator">
+<span id="veragridengine-io-sienna-sienna-json-validator-module"></span><h2>VeraGridEngine.IO.sienna.sienna_json_validator module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.sienna_json_validator" title="Link to this heading"></a></h2>
+<p>Standard-library validation for the supported Sienna v0.4 interchange subset.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.sienna_json_validator.SiennaJsonValidator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.sienna_json_validator.</span></span><span class="sig-name descname"><span class="pre">SiennaJsonValidator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">schema_directory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/sienna_json_validator.html#SiennaJsonValidator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.sienna_json_validator.SiennaJsonValidator" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Validate the Sienna records this adapter can convert without external packages.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.sienna_json_validator.SiennaJsonValidator.schema_directory">
+<span class="sig-name descname"><span class="pre">schema_directory</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Path</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.sienna_json_validator.SiennaJsonValidator.schema_directory" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.sienna_json_validator.SiennaJsonValidator.validate">
+<span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">document</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/sienna_json_validator.html#SiennaJsonValidator.validate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.sienna_json_validator.SiennaJsonValidator.validate" title="Link to this definition"></a></dt>
+<dd><p>Validate every document field the first adapter reads or writes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>document</strong> – Parsed Sienna SystemDocument object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – When the document is outside the supported subset.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.sienna_to_veragrid">
+<span id="veragridengine-io-sienna-sienna-to-veragrid-module"></span><h2>VeraGridEngine.IO.sienna.sienna_to_veragrid module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.sienna_to_veragrid" title="Link to this heading"></a></h2>
+<p>Convert the supported Sienna v0.4 static-network subset into VeraGrid.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.sienna_to_veragrid.load_sienna_document">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.sienna_to_veragrid.</span></span><span class="sig-name descname"><span class="pre">load_sienna_document</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">schema_directory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument" title="VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument"><span class="pre">SiennaSystemDocument</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/sienna_to_veragrid.html#load_sienna_document"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.sienna_to_veragrid.load_sienna_document" title="Link to this definition"></a></dt>
+<dd><p>Load, validate and parse one pinned-version Sienna SystemDocument JSON file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file_name</strong> – SystemDocument JSON file name.</p></li>
+<li><p><strong>schema_directory</strong> – Root directory of the pinned SiennaSchemas checkout.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Parsed supported Sienna SystemDocument.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – When the document is invalid or outside the supported subset.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.sienna_to_veragrid.parse_sienna_document">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.sienna_to_veragrid.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_document</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument" title="VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument"><span class="pre">SiennaSystemDocument</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/sienna_to_veragrid.html#parse_sienna_document"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.sienna_to_veragrid.parse_sienna_document" title="Link to this definition"></a></dt>
+<dd><p>Create Sienna device objects from a schema-validated document.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated Sienna SystemDocument data.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Parsed Sienna SystemDocument.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – When required conversion metadata is absent or unsupported.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.sienna_to_veragrid.sienna_to_veragrid">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.sienna_to_veragrid.</span></span><span class="sig-name descname"><span class="pre">sienna_to_veragrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">document</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument" title="VeraGridEngine.IO.sienna.devices.system_document.SiennaSystemDocument"><span class="pre">SiennaSystemDocument</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.html#VeraGridEngine.Devices.multi_circuit.MultiCircuit" title="VeraGridEngine.Devices.multi_circuit.MultiCircuit"><span class="pre">MultiCircuit</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/sienna_to_veragrid.html#sienna_to_veragrid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.sienna_to_veragrid.sienna_to_veragrid" title="Link to this definition"></a></dt>
+<dd><p>Convert a parsed Sienna document into a VeraGrid MultiCircuit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>document</strong> – Parsed and validated Sienna SystemDocument.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>VeraGrid circuit with the supported static network.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – When cross-reference or base-power constraints are invalid.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.veragrid_to_sienna">
+<span id="veragridengine-io-sienna-veragrid-to-sienna-module"></span><h2>VeraGridEngine.IO.sienna.veragrid_to_sienna module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.veragrid_to_sienna" title="Link to this heading"></a></h2>
+<p>Convert the supported VeraGrid static-network subset into Sienna v0.4 JSON.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.veragrid_to_sienna.save_veragrid_to_sienna">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.veragrid_to_sienna.</span></span><span class="sig-name descname"><span class="pre">save_veragrid_to_sienna</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">circuit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.html#VeraGridEngine.Devices.multi_circuit.MultiCircuit" title="VeraGridEngine.Devices.multi_circuit.MultiCircuit"><span class="pre">MultiCircuit</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">schema_directory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/veragrid_to_sienna.html#save_veragrid_to_sienna"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.veragrid_to_sienna.save_veragrid_to_sienna" title="Link to this definition"></a></dt>
+<dd><p>Convert, validate and write one Sienna SystemDocument JSON file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>circuit</strong> – VeraGrid circuit to export.</p></li>
+<li><p><strong>file_name</strong> – Destination JSON file name.</p></li>
+<li><p><strong>schema_directory</strong> – Root directory of the pinned SiennaSchemas checkout.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – When the circuit uses unsupported elements or lacks integer codes.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.veragrid_to_sienna.veragrid_to_sienna_document">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.veragrid_to_sienna.</span></span><span class="sig-name descname"><span class="pre">veragrid_to_sienna_document</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">circuit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.html#VeraGridEngine.Devices.multi_circuit.MultiCircuit" title="VeraGridEngine.Devices.multi_circuit.MultiCircuit"><span class="pre">MultiCircuit</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/veragrid_to_sienna.html#veragrid_to_sienna_document"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.veragrid_to_sienna.veragrid_to_sienna_document" title="Link to this definition"></a></dt>
+<dd><p>Build a Sienna v0.4 SystemDocument from supported VeraGrid devices.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>circuit</strong> – VeraGrid circuit to export.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Sienna SystemDocument JSON data.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – When the circuit has devices this first adapter cannot preserve.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.IO.sienna" title="Link to this heading"></a></h2>
+<p>Dependency-light SiennaSchemas v0.4 static-network adapter.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.IO.raw.versioned.v36.html" class="btn btn-neutral float-left" title="VeraGridEngine.IO.raw.versioned.v36 package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.IO.sienna.devices.html" class="btn btn-neutral float-right" title="VeraGridEngine.IO.sienna.devices package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

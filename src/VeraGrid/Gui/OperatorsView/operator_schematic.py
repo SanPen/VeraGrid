@@ -9,11 +9,13 @@ from __future__ import annotations
 
 import cmath
 import math
-from typing import TYPE_CHECKING
+import numpy as np
+from typing import TYPE_CHECKING, Sequence
 
 from PySide6 import QtCore, QtGui, QtWidgets
 
 import VeraGridEngine.Devices as dev
+from VeraGridEngine.basic_structures import CxVec, Vec
 from VeraGrid.Gui.Diagrams.SchematicWidget.schematic_auto_layout import (
     apply_initial_auto_layout_to_diagram,
     should_auto_layout_before_first_draw,
@@ -28,12 +30,15 @@ from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.transformer3w_graphics impor
 from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.transformerNw_graphics import TransformerNWGraphicItem
 from VeraGrid.Gui.Diagrams.generic_graphics import ACTIVE, DraggableLabelItem
 from VeraGrid.Gui.gui_functions import add_menu_entry, translate_context_menu_text
+from VeraGridEngine.Devices.Diagrams.graphic_location import GraphicLocation
 from VeraGridEngine.Devices.Diagrams.schematic_diagram import SchematicDiagram
 from VeraGridEngine.Devices.Parents.branch_parent import BranchParent
 from VeraGridEngine.Devices.Parents.injection_parent import InjectionParent
 from VeraGridEngine.Devices.Substation.bus import Bus
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
-from VeraGridEngine.Devices.types import ALL_DEV_TYPES
+from VeraGridEngine.Devices.types import ALL_DEV_TYPES, INJECTION_DEVICE_TYPES
+from VeraGridEngine.Simulations.results_template import ResultsTemplate
+from VeraGridEngine.Simulations.types import RESULTS_OBJECTS
 from VeraGridEngine.Simulations.OPF.opf_results import OptimalPowerFlowResults
 from VeraGridEngine.Simulations.PowerFlow.power_flow_results import PowerFlowResults
 from VeraGridEngine.Simulations.ShortCircuitStudies.short_circuit_results import ShortCircuitResults
@@ -92,7 +97,8 @@ def make_operator_diagram(circuit: MultiCircuit, focal_buses: list[Bus]) -> Sche
     if len(focal_buses) > 0:
         (buses, lines, dc_lines, transformers2w, transformers3w, transformers_nw,
          windings, hvdc_lines, vsc_converters, upfc_devices, series_reactances,
-         switches, fluid_nodes, fluid_paths) = get_devices_to_expand(
+         switches, fluid_nodes, fluid_paths,
+         tcsc_devices, sssc_devices, ipfc_devices) = get_devices_to_expand(
             circuit=circuit,
             buses_set=focal_buses,
             max_level=1,
@@ -108,6 +114,9 @@ def make_operator_diagram(circuit: MultiCircuit, focal_buses: list[Bus]) -> Sche
             hvdc_lines=hvdc_lines,
             vsc_devices=vsc_converters,
             upfc_devices=upfc_devices,
+            tcsc_devices=tcsc_devices,
+            sssc_devices=sssc_devices,
+            ipfc_devices=ipfc_devices,
             series_reactances=series_reactances,
             switches=switches,
             fluid_nodes=fluid_nodes,
@@ -151,7 +160,10 @@ class OperatorBusGraphicItem(BusGraphicItem):
         :return: None.
         """
         if bool(event.modifiers() & QtCore.Qt.KeyboardModifier.ControlModifier):
-            self.editor.center_on_bus(self.api_object)
+            if isinstance(self.editor, OperatorSchematic):
+                self.editor.center_on_bus(self.api_object)
+            else:
+                pass
             event.accept()
         else:
             QtWidgets.QGraphicsRectItem.mousePressEvent(self, event)
@@ -183,7 +195,10 @@ class OperatorBusGraphicItem(BusGraphicItem):
         """
         result: object = QtWidgets.QGraphicsRectItem.itemChange(self, change, value)
         if change == QtWidgets.QGraphicsItem.GraphicsItemChange.ItemPositionHasChanged:
-            self.editor.refresh_branches_for_bus(bus=self.api_object)
+            if isinstance(self.editor, OperatorSchematic):
+                self.editor.refresh_branches_for_bus(bus=self.api_object)
+            else:
+                pass
         else:
             pass
         return result
@@ -363,14 +378,6 @@ class OperatorTransformerNWGraphicItem(TransformerNWGraphicItem):
         QtWidgets.QGraphicsRectItem.mousePressEvent(self, event)
 
     def mouseDoubleClickEvent(self, event: QtWidgets.QGraphicsSceneMouseEvent) -> None:
-        """Disable device-editor opening in the operator canvas.
-
-        :param event: Qt graphics mouse double-click event.
-        :return: None.
-        """
-        event.ignore()
-
-    def mouseDoubleClickEvent(self, event: QtWidgets.QGraphicsSceneMouseEvent) -> None:
         """Prevent device-editor opening from the operator canvas.
 
         :param event: Qt graphics mouse double-click event.
@@ -438,6 +445,11 @@ class OperatorSchematic(QtWidgets.QGraphicsView):
         :return: Operator diagram while the view is alive.
         """
         return self._diagram
+
+    @property
+    def circuit(self) -> MultiCircuit | None:
+        """Expose the source circuit to reused schematic graphics."""
+        return self._circuit
 
     def is_loading_diagram(self) -> bool:
         """Disable all native editor persistence for copied bus graphics.
@@ -550,7 +562,7 @@ class OperatorSchematic(QtWidgets.QGraphicsView):
         transformer: dev.Transformer3W
         for transformer in circuit.transformers3w:
             location = diagram.query_point(device=transformer)
-            if location is not None:
+            if isinstance(location, GraphicLocation):
                 graphic: OperatorTransformer3WGraphicItem = OperatorTransformer3WGraphicItem(
                     editor=self,
                     elm=transformer,
@@ -564,7 +576,7 @@ class OperatorSchematic(QtWidgets.QGraphicsView):
         transformer_nw: dev.TransformerNW
         for transformer_nw in circuit.transformers_nw:
             location = diagram.query_point(device=transformer_nw)
-            if location is not None:
+            if isinstance(location, GraphicLocation):
                 graphic_nw: OperatorTransformerNWGraphicItem = OperatorTransformerNWGraphicItem(
                     editor=self,
                     elm=transformer_nw,
@@ -604,7 +616,9 @@ class OperatorSchematic(QtWidgets.QGraphicsView):
                     branch_to_bus: Bus = bus_to if from_graphic is not None else bus_from
                     branch_from_graphic: OperatorBusGraphicItem | None = self._bus_graphics.get(branch_from_bus, None)
                     branch_to_graphic: OperatorBusGraphicItem | None = self._bus_graphics.get(branch_to_bus, None)
-                    if branch_from_graphic is not None:
+                    if (branch_from_graphic is not None
+                            and isinstance(branch, (dev.Line, dev.Transformer2W, dev.VSC, dev.UPFC,
+                                                    dev.HvdcLine, dev.DcLine, dev.FluidPath))):
                         line: OperatorBranchGraphicItem = OperatorBranchGraphicItem(
                             from_port=branch_from_graphic.get_terminal(),
                             to_port=branch_to_graphic.get_terminal() if branch_to_graphic is not None else None,
@@ -701,7 +715,7 @@ class OperatorSchematic(QtWidgets.QGraphicsView):
         :return: None.
         """
         location = diagram.query_point(device=bus)
-        if location is not None:
+        if isinstance(location, GraphicLocation):
             bus_graphic: OperatorBusGraphicItem = OperatorBusGraphicItem(
                 editor=self,
                 bus=bus,
@@ -739,11 +753,11 @@ class OperatorSchematic(QtWidgets.QGraphicsView):
         """
         if circuit is not None and bus in self._focal_buses:
             grouped_devices = circuit.get_injection_devices_grouped_by_bus().get(bus, dict())
-            devices: list[ALL_DEV_TYPES] = list()
-            device_group: list[ALL_DEV_TYPES]
+            devices: list[INJECTION_DEVICE_TYPES] = list()
+            device_group: list[INJECTION_DEVICE_TYPES]
             for device_group in grouped_devices.values():
                 devices.extend(device_group)
-            device: ALL_DEV_TYPES
+            device: INJECTION_DEVICE_TYPES
             for device in devices:
                 if isinstance(device, dev.Load):
                     bus_graphic.add_load(api_obj=device)
@@ -761,6 +775,10 @@ class OperatorSchematic(QtWidgets.QGraphicsView):
                     bus_graphic.add_current_injection(api_obj=device)
                 elif isinstance(device, dev.ControllableShunt):
                     bus_graphic.add_controllable_shunt(api_obj=device)
+                elif isinstance(device, dev.STATCOM):
+                    bus_graphic.add_statcom(api_obj=device)
+                elif isinstance(device, dev.SynchronousCompensator):
+                    bus_graphic.add_synchronous_compensator(api_obj=device)
                 else:
                     pass
             injection_graphic: QtWidgets.QGraphicsItem
@@ -781,7 +799,7 @@ class OperatorSchematic(QtWidgets.QGraphicsView):
         :return: None.
         """
         location = diagram.query_point(device=bus)
-        if location is not None:
+        if isinstance(location, GraphicLocation):
             node: OperatorContextNodeItem = OperatorContextNodeItem(
                 editor=self,
                 bus=bus,
@@ -851,7 +869,7 @@ class OperatorSchematic(QtWidgets.QGraphicsView):
         else:
             pass
 
-    def set_results(self, results: object) -> None:
+    def set_results(self, results: RESULTS_OBJECTS) -> None:
         """Colour supported snapshot results without creating editor graphics.
 
         :param results: Selected simulation result object.
@@ -867,11 +885,11 @@ class OperatorSchematic(QtWidgets.QGraphicsView):
             )
         elif isinstance(results, ShortCircuitResults):
             self._colour_network(
-                voltages=results.voltage1[:, 0],
-                bus_powers=results.Sbus1[:, 0],
-                branch_powers_from=results.Sf1[:, 0],
-                branch_powers_to=results.St1[:, 0],
-                loadings=results.loading1[:, 0],
+                voltages=np.asarray(results.voltage1[:, 0], dtype=np.complex128),
+                bus_powers=np.asarray(results.Sbus1[:, 0], dtype=np.complex128),
+                branch_powers_from=np.asarray(results.Sf1[:, 0], dtype=np.complex128),
+                branch_powers_to=np.asarray(results.St1[:, 0], dtype=np.complex128),
+                loadings=np.asarray(results.loading1[:, 0], dtype=np.complex128),
             )
         else:
             pass
@@ -899,7 +917,7 @@ class OperatorSchematic(QtWidgets.QGraphicsView):
         else:
             pass
 
-    def get_summary_rows(self, results: object | None) -> list[list[str]]:
+    def get_summary_rows(self, results: RESULTS_OBJECTS | None) -> list[list[str]]:
         """Build visible bus and branch values for the Operator View table.
 
         :param results: Selected simulation result object, if any.
@@ -914,7 +932,7 @@ class OperatorSchematic(QtWidgets.QGraphicsView):
             rows.append(self._get_branch_summary_row(branch=branch, results=results))
         return rows
 
-    def _get_bus_summary_row(self, bus: Bus, results: object | None) -> list[str]:
+    def _get_bus_summary_row(self, bus: Bus, results: RESULTS_OBJECTS | None) -> list[str]:
         """Build one visible-bus summary row.
 
         :param bus: Bus displayed in the reduced schematic.
@@ -948,7 +966,7 @@ class OperatorSchematic(QtWidgets.QGraphicsView):
             pass
         return ["Bus", bus.name, voltage, angle, power, reactive_power, ""]
 
-    def _get_branch_summary_row(self, branch: BranchParent, results: object | None) -> list[str]:
+    def _get_branch_summary_row(self, branch: BranchParent, results: RESULTS_OBJECTS | None) -> list[str]:
         """Build one direct-branch summary row.
 
         :param branch: Branch displayed in the reduced schematic.
@@ -972,11 +990,11 @@ class OperatorSchematic(QtWidgets.QGraphicsView):
         return ["Branch", branch.name, "", "", power, reactive_power, loading]
 
     def _colour_network(self,
-                        voltages: object,
-                        bus_powers: object,
-                        branch_powers_from: object,
-                        branch_powers_to: object,
-                        loadings: object) -> None:
+                        voltages: CxVec,
+                        bus_powers: CxVec,
+                        branch_powers_from: CxVec,
+                        branch_powers_to: CxVec,
+                        loadings: Vec | CxVec) -> None:
         """Apply voltage and loading colours to the reduced graphics items.
 
         :param voltages: Per-bus complex voltage vector.
@@ -1006,7 +1024,7 @@ class OperatorSchematic(QtWidgets.QGraphicsView):
                                 Va=math.degrees(cmath.phase(complex_voltage)),
                                 P=bus_powers[bus_index].real,
                                 Q=bus_powers[bus_index].imag,
-                                tpe=None,
+                                tpe="",
                             )
                         else:
                             pass
@@ -1058,7 +1076,7 @@ class OperatorSchematic(QtWidgets.QGraphicsView):
         """
         return buses.index(bus) if bus in buses else -1
 
-    def _get_branch_index(self, branch: object) -> int:
+    def _get_branch_index(self, branch: BranchParent) -> int:
         """Find one branch index in the snapshot result ordering.
 
         :param branch: Branch represented by the graphics path.
@@ -1066,12 +1084,19 @@ class OperatorSchematic(QtWidgets.QGraphicsView):
         """
         circuit: MultiCircuit | None = self._circuit
         if circuit is not None:
-            branches: list[BranchParent] = circuit.get_branches(
+            branches: Sequence[BranchParent] = circuit.get_branches(
                 add_vsc=False,
                 add_hvdc=False,
                 add_switch=True,
             )
-            return branches.index(branch) if branch in branches else -1
+            idx: int
+            cand: BranchParent
+            for idx, cand in enumerate(branches):
+                if cand is branch:
+                    return idx
+                else:
+                    pass
+            return -1
         else:
             return -1
 

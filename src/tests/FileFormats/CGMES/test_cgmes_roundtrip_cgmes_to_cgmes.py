@@ -20,7 +20,7 @@ from VeraGridEngine.enumerations import CGMESVersions, SimulationTypes, SolverTy
 
 def create_file_save_options(boundary_zip_path: str) -> FileSavingOptions:
     """Create CGMES export options that include the standard EQ/OP/TP/SV/SSH profiles."""
-    options = FileSavingOptions(file_type=FileType.CGMES)
+    options = FileSavingOptions(file_type=FileType.CGMES, scn_idx=0)
     options.cgmes_one_file_per_profile = False
     options.cgmes_profiles = [
         CgmesProfileType.EQ,
@@ -71,10 +71,10 @@ def run_import_export_test(import_path: str | list[str],
     circuit_1 = gc.FileOpen(file_name=initial_import_files, options=create_file_open_options()).open()
     assert circuit_1 is not None
     circuit_1.buses.sort(key=lambda obj: obj.name)
-    numerical_circuit_1 = gc.compile_numerical_circuit_at(circuit_1)
+    numerical_circuit_1 = gc.compile_numerical_circuit_at(circuit_1, scn_idx=0)
 
     power_flow_options = get_power_flow_options()
-    power_flow_results = gc.power_flow(circuit_1, power_flow_options)
+    power_flow_results = gc.power_flow(circuit_1, power_flow_options, scn_idx=0)
 
     pf_session_data = DriverToSave(name="powerflow results",
                                    tpe=SimulationTypes.PowerFlow_run,
@@ -94,7 +94,7 @@ def run_import_export_test(import_path: str | list[str],
     circuit_2.buses.sort(key=lambda obj: obj.name)
     if circuit_1.buses[0].name != circuit_2.buses[0].name:
         circuit_2.buses.append(circuit_2.buses.pop(0))
-    numerical_circuit_2 = gc.compile_numerical_circuit_at(circuit_2)
+    numerical_circuit_2 = gc.compile_numerical_circuit_at(circuit_2, scn_idx=0)
 
     circuits_match, circuit_logger = circuit_1.compare_circuits(circuit_2)
     if circuits_match:

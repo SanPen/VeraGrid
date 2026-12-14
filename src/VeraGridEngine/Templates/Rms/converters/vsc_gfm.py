@@ -15,6 +15,67 @@ from VeraGridEngine.Utils.Symbolic.block_helpers import tf_to_block
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
 
+def _hidden_filter_voltage_from_terminals(
+    vfactory: VarFactory,
+    Lf,
+    Lc,
+    Rf,
+    Rc,
+    Rcap,
+    Cf,
+    vd_c,
+    vq_c,
+    vd_g,
+    vq_g,
+):
+    """Recover the removed LCL midpoint from terminal voltages."""
+    xf = Lf
+    xc = Lc
+    den_f = Rf ** 2 + xf ** 2 + vfactory.add_const(1e-12)
+    den_c = Rc ** 2 + xc ** 2 + vfactory.add_const(1e-12)
+    g_f = Rf / den_f
+    b_f = -xf / den_f
+    g_c = Rc / den_c
+    b_c = -xc / den_c
+    g_sh = vfactory.add_const(1.0) / Rcap
+    b_sh = Cf
+
+    g_sum = g_f + g_c + g_sh
+    b_sum = b_f + b_c + b_sh
+    den_sum = g_sum ** 2 + b_sum ** 2 + vfactory.add_const(1e-12)
+
+    num_q = g_f * vq_c - b_f * vd_c + g_c * vq_g - b_c * vd_g
+    num_d = g_f * vd_c + b_f * vq_c + g_c * vd_g + b_c * vq_g
+
+    vq_mid = (num_q * g_sum + num_d * b_sum) / den_sum
+    vd_mid = (num_d * g_sum - num_q * b_sum) / den_sum
+    return vd_mid, vq_mid
+
+
+def _line_endpoint_powers(vfactory: VarFactory, vd_from, vq_from, vd_to, vq_to, r, x):
+    """Compute sending and receiving active/reactive powers across an RL branch."""
+    den = r ** 2 + x ** 2 + vfactory.add_const(1e-12)
+    g = r / den
+    b = -x / den
+    vm_from2 = vd_from ** 2 + vq_from ** 2
+    vm_to2 = vd_to ** 2 + vq_to ** 2
+    dot = vq_from * vq_to + vd_from * vd_to
+    sin_from_to = vd_from * vq_to - vq_from * vd_to
+
+    p_from = g * vm_from2 - g * dot - b * sin_from_to
+    q_from = -b * vm_from2 - g * sin_from_to + b * dot
+    p_to = g * vm_to2 - g * dot + b * sin_from_to
+    q_to = -b * vm_to2 + g * sin_from_to + b * dot
+    return p_from, q_from, p_to, q_to
+
+
+def _current_from_power(p, q, vd, vq, den, k):
+    """Compute dq current components from power and dq voltage."""
+    id_ = ((q / k) * vq + (p / k) * vd) / den
+    iq_ = ((p / k) * vq - (q / k) * vd) / den
+    return id_, iq_
+
+
 def build_gfm_converter_model(vfactory: VarFactory, inputs: List[Var],
                               multilinear: bool = False,
                               voltage_inputs: List[Var] | None = None,
@@ -58,11 +119,11 @@ def build_gfm_converter_model(vfactory: VarFactory, inputs: List[Var],
     Rf = vfactory.add_var('Rf')  # Resistance filter
     Lf = vfactory.add_var('Lf')  # Inductance filter
     Cf = vfactory.add_var('Cf')  # Capacitance filter
-    
+
     Rc = vfactory.add_var('Rc')  # Grid Filter
     Lc = vfactory.add_var('Lc')  # Grid Filter
     Rcap = vfactory.add_var('Rcap')  # Grid Filter
-    
+
     # Droop gains and references
     Kdp = vfactory.add_var('Kdp')
     Kdq = vfactory.add_var('Kdq')
@@ -117,35 +178,6 @@ def build_gfm_converter_model(vfactory: VarFactory, inputs: List[Var],
     vd_c = vfactory.add_var('vd_c')
     vq_c = vfactory.add_var('vq_c')
 
-    def hidden_filter_voltage_from_terminals():
-        """Recover the removed LCL midpoint from terminal voltages.
-
-        The RMS dq convention used here represents a phasor as vq + j*vd.
-        The reduced pi branch preserves terminal currents, but not this hidden
-        midpoint, so reconstruct it from the original T-network admittances.
-        """
-        xf = Lf
-        xc = Lc
-        den_f = Rf ** 2 + xf ** 2 + vfactory.add_const(1e-12)
-        den_c = Rc ** 2 + xc ** 2 + vfactory.add_const(1e-12)
-        g_f = Rf / den_f
-        b_f = -xf / den_f
-        g_c = Rc / den_c
-        b_c = -xc / den_c
-        g_sh = vfactory.add_const(1.0) / Rcap
-        b_sh = Cf
-
-        g_sum = g_f + g_c + g_sh
-        b_sum = b_f + b_c + b_sh
-        den_sum = g_sum ** 2 + b_sum ** 2 + vfactory.add_const(1e-12)
-
-        num_q = g_f * vq_c - b_f * vd_c + g_c * vq_g - b_c * vd_g
-        num_d = g_f * vd_c + b_f * vq_c + g_c * vd_g + b_c * vq_g
-
-        vq_mid = (num_q * g_sum + num_d * b_sum) / den_sum
-        vd_mid = (num_d * g_sum - num_q * b_sum) / den_sum
-        return vd_mid, vq_mid
-
     id_c = vfactory.add_var('id_c')
     iq_c = vfactory.add_var('iq_c')
     vd_f = vfactory.add_var('vd_f')
@@ -166,7 +198,19 @@ def build_gfm_converter_model(vfactory: VarFactory, inputs: List[Var],
         algebraic_eqs.append(vd_c - Vm_c * sym.sin(Va_c - theta))
         algebraic_eqs.append(vq_c - Vm_c * sym.cos(Va_c - theta))
         if reconstruct_filter_voltage:
-            vd_mid, vq_mid = hidden_filter_voltage_from_terminals()
+            vd_mid, vq_mid = _hidden_filter_voltage_from_terminals(
+                vfactory=vfactory,
+                Lf=Lf,
+                Lc=Lc,
+                Rf=Rf,
+                Rc=Rc,
+                Rcap=Rcap,
+                Cf=Cf,
+                vd_c=vd_c,
+                vq_c=vq_c,
+                vd_g=vd_g,
+                vq_g=vq_g,
+            )
             algebraic_eqs.append(vd_f - vd_mid)
             algebraic_eqs.append(vq_f - vq_mid)
         else:
@@ -186,26 +230,6 @@ def build_gfm_converter_model(vfactory: VarFactory, inputs: List[Var],
     den_g = vd_g ** 2 + vq_g ** 2 + vfactory.add_const(1e-12)
     den_c = vd_c ** 2 + vq_c ** 2 + vfactory.add_const(1e-12)
 
-    def line_endpoint_powers(vd_from, vq_from, vd_to, vq_to, r, x):
-        den = r ** 2 + x ** 2 + vfactory.add_const(1e-12)
-        g = r / den
-        b = -x / den
-        vm_from2 = vd_from ** 2 + vq_from ** 2
-        vm_to2 = vd_to ** 2 + vq_to ** 2
-        dot = vq_from * vq_to + vd_from * vd_to
-        sin_from_to = vd_from * vq_to - vq_from * vd_to
-
-        p_from = g * vm_from2 - g * dot - b * sin_from_to
-        q_from = -b * vm_from2 - g * sin_from_to + b * dot
-        p_to = g * vm_to2 - g * dot + b * sin_from_to
-        q_to = -b * vm_to2 + g * sin_from_to + b * dot
-        return p_from, q_from, p_to, q_to
-
-    def current_from_power(p, q, vd, vq, den):
-        id_ = ((q / k) * vq + (p / k) * vd) / den
-        iq_ = ((p / k) * vq - (q / k) * vd) / den
-        return id_, iq_
-
     dt_vd_f = None
     dt_vq_f = None
     if current_power_inputs is None:
@@ -221,8 +245,8 @@ def build_gfm_converter_model(vfactory: VarFactory, inputs: List[Var],
             algebraic_eqs.append(iq_c - iq_g - Cf * omega * vd_f - vq_f / Rcap)
     else:
         if reconstruct_filter_voltage:
-            P_c, Q_c, _, _ = line_endpoint_powers(vd_c, vq_c, vd_f, vq_f, Rf, Lf)
-            _, _, P_t_grid, Q_t_grid = line_endpoint_powers(vd_f, vq_f, vd_g, vq_g, Rc, Lc)
+            P_c, Q_c, _, _ = _line_endpoint_powers(vfactory, vd_c, vq_c, vd_f, vq_f, Rf, Lf)
+            _, _, P_t_grid, Q_t_grid = _line_endpoint_powers(vfactory, vd_f, vq_f, vd_g, vq_g, Rc, Lc)
             P_g = -P_t_grid
             Q_g = -Q_t_grid
         else:
@@ -230,8 +254,8 @@ def build_gfm_converter_model(vfactory: VarFactory, inputs: List[Var],
             Q_c = current_power_inputs[1]
             P_g = current_power_inputs[2]
             Q_g = current_power_inputs[3]
-        id_c_expr, iq_c_expr = current_from_power(P_c, Q_c, vd_c, vq_c, den_c)
-        id_g_expr, iq_g_expr = current_from_power(P_g, Q_g, vd_g, vq_g, den_g)
+        id_c_expr, iq_c_expr = _current_from_power(P_c, Q_c, vd_c, vq_c, den_c, k)
+        id_g_expr, iq_g_expr = _current_from_power(P_g, Q_g, vd_g, vq_g, den_g, k)
         algebraic_eqs.append(id_c - id_c_expr)
         algebraic_eqs.append(iq_c - iq_c_expr)
         algebraic_eqs.append(id_g - id_g_expr)
@@ -345,7 +369,19 @@ def build_gfm_converter_model(vfactory: VarFactory, inputs: List[Var],
           i_d_ref_aw, i_q_ref_aw, i_d_ref_sat_var, i_q_ref_sat_var, aw_d_in, aw_q_in])
 
     if reconstruct_filter_voltage:
-        vd_f_init, vq_f_init = hidden_filter_voltage_from_terminals()
+        vd_f_init, vq_f_init = _hidden_filter_voltage_from_terminals(
+            vfactory=vfactory,
+            Lf=Lf,
+            Lc=Lc,
+            Rf=Rf,
+            Rc=Rc,
+            Rcap=Rcap,
+            Cf=Cf,
+            vd_c=vd_c,
+            vq_c=vq_c,
+            vd_g=vd_g,
+            vq_g=vq_g,
+        )
     else:
         vd_f_init = Vm_f * sym.sin(Va_f - theta) if voltage_inputs is not None else vd_g + (Rc*id_g - omega*Lc*iq_g)
         vq_f_init = Vm_f * sym.cos(Va_f - theta) if voltage_inputs is not None else vq_g + (Rc*iq_g + omega*Lc*id_g)
@@ -359,8 +395,8 @@ def build_gfm_converter_model(vfactory: VarFactory, inputs: List[Var],
         iq_c_init = iq_g + Cf * omega * vd_f + vq_f / Rcap
     else:
         if reconstruct_filter_voltage:
-            p_c_init, q_c_init, _, _ = line_endpoint_powers(vd_c, vq_c, vd_f_init, vq_f_init, Rf, Lf)
-            _, _, p_t_grid_init, q_t_grid_init = line_endpoint_powers(vd_f_init, vq_f_init, vd_g, vq_g, Rc, Lc)
+            p_c_init, q_c_init, _, _ = _line_endpoint_powers(vfactory, vd_c, vq_c, vd_f_init, vq_f_init, Rf, Lf)
+            _, _, p_t_grid_init, q_t_grid_init = _line_endpoint_powers(vfactory, vd_f_init, vq_f_init, vd_g, vq_g, Rc, Lc)
             p_init = -p_t_grid_init
             q_init = -q_t_grid_init
         else:
@@ -368,8 +404,8 @@ def build_gfm_converter_model(vfactory: VarFactory, inputs: List[Var],
             q_init = current_power_inputs[3]
             p_c_init = current_power_inputs[0]
             q_c_init = current_power_inputs[1]
-        id_g_init, iq_g_init = current_from_power(p_init, q_init, vd_g, vq_g, den_g)
-        id_c_init, iq_c_init = current_from_power(p_c_init, q_c_init, vd_c, vq_c, den_c)
+        id_g_init, iq_g_init = _current_from_power(p_init, q_init, vd_g, vq_g, den_g, k)
+        id_c_init, iq_c_init = _current_from_power(p_c_init, q_c_init, vd_c, vq_c, den_c, k)
 
     diff_vars = [dt_theta]
     diff_init_eqs = {
@@ -424,7 +460,7 @@ def build_gfm_converter_model(vfactory: VarFactory, inputs: List[Var],
             # Capacitor currents (Rcap is large, so damping terms are negligible)
             id_c: id_c_init,
             iq_c: iq_c_init,
-            
+
             # Current references match currents (PI input = 0)
             id_c_ref: id_c,
             iq_c_ref: iq_c,

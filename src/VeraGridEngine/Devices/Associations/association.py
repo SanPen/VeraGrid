@@ -79,7 +79,7 @@ class Association:
 
         :param objects_by_idtag: idtag -> target object lookup
         """
-        if self.api_object is not None and hasattr(self.api_object, "idtag"):
+        if self.api_object is not None:
             pointed = objects_by_idtag.get(self.api_object.idtag, None)
             if pointed is not None:
                 self.api_object = pointed
@@ -262,7 +262,7 @@ class Associations:
         for key, val in self._data.items():
             val.rebind_device_references(objects_by_idtag=objects_by_idtag)
 
-            if val.api_object is not None and hasattr(val.api_object, "idtag"):
+            if val.api_object is not None:
                 data[val.api_object.idtag] = val
             else:
                 data[key] = val

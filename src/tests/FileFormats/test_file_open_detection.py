@@ -7,7 +7,7 @@ from pathlib import Path
 from VeraGridEngine.IO.file_open import determine_file_type
 from VeraGridEngine.IO.others.pandapower_parser import PANDAPOWER_AVAILABLE
 from VeraGridEngine.enumerations import FileType
-from VeraGrid.Gui.Main.SubClasses.io import IoMain
+from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
 
 
 def test_determine_file_type_accepts_dotted_grid_names() -> None:
@@ -34,7 +34,7 @@ def test_determine_file_type_detects_anarede_pwf() -> None:
 
 def test_gui_accepts_pwf_extension_without_case_sensitivity() -> None:
     """Drag-and-drop must accept both common PWF filename casings."""
-    io_main = IoMain.__new__(IoMain)
+    io_main = VeraGridMainGUI.__new__(VeraGridMainGUI)
     io_main.accepted_extensions = [".pwf"]
 
     assert io_main.check_extension("case.pwf")

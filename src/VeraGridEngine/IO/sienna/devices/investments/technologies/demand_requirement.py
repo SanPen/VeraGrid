@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.value_curve import SiennaValueCurve
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.value_curve import parse_sienna_value_curve
+from VeraGridEngine.IO.sienna.devices.core.common.value_curve import sienna_value_curve_to_json
 
 class SiennaDemandRequirement(SiennaSchemaModel):
     """Expose every declared DemandRequirement property through fixed slots."""
@@ -45,7 +47,6 @@ def parse_sienna_demand_requirement(data: dict[str, Any]) -> SiennaDemandRequire
     :return: Typed DemandRequirement object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.value_curve import parse_sienna_value_curve
     return SiennaDemandRequirement(id=get_required_value(data, 'id', 'DemandRequirement'), name=get_required_value(data, 'name', 'DemandRequirement'), available=data.get('available', None), power_systems_type=get_required_value(data, 'power_systems_type', 'DemandRequirement'), conformity=data.get('conformity', None), growth_rate=data.get('growth_rate', None), new_demand_mw=data.get('new_demand_mw', None), new_construction_year=data.get('new_construction_year', None), region=data.get('region', None), value_of_lost_load=data.get('value_of_lost_load', None), unserved_demand_curve=None if data.get('unserved_demand_curve', None) is None else parse_sienna_value_curve(data.get('unserved_demand_curve', None)))
 
 def sienna_demand_requirement_to_json(value: SiennaDemandRequirement) -> dict[str, Any]:
@@ -54,5 +55,4 @@ def sienna_demand_requirement_to_json(value: SiennaDemandRequirement) -> dict[st
     :param value: Typed DemandRequirement object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.value_curve import sienna_value_curve_to_json
     return {'id': value.id, 'name': value.name, 'available': value.available, 'power_systems_type': value.power_systems_type, 'conformity': value.conformity, 'growth_rate': value.growth_rate, 'new_demand_mw': value.new_demand_mw, 'new_construction_year': value.new_construction_year, 'region': value.region, 'value_of_lost_load': value.value_of_lost_load, 'unserved_demand_curve': None if value.unserved_demand_curve is None else sienna_value_curve_to_json(value.unserved_demand_curve)}

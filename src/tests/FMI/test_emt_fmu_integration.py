@@ -521,10 +521,12 @@ def test_emt_driver_preserves_partial_event_group_results(solver_tpe: EmtSolverT
     assert results.well_initialized.tolist() == list((True, True, False))
     assert results.values.shape[0] == results.diff_values.shape[0] == 7
     np.testing.assert_allclose(np.asarray(results.time_array, dtype=np.int64) * 1e-9, np.arange(7) * 5e-6, rtol=0, atol=1e-12)
-    assert np.all(np.isfinite(results.values[:3, :, 0]))
-    assert np.all(np.isfinite(results.diff_values[:3, :, 0]))
-    assert np.all(np.isnan(results.values[3:, :, 0]))
-    assert np.all(np.isnan(results.diff_values[3:, :, 0]))
+    # The event at 1.5e-5 governs from t_e+: the sample at t_e (index 3) is the
+    # pre-event left limit, and the failing value acts in the step (1.5e-5, 2e-5].
+    assert np.all(np.isfinite(results.values[:4, :, 0]))
+    assert np.all(np.isfinite(results.diff_values[:4, :, 0]))
+    assert np.all(np.isnan(results.values[4:, :, 0]))
+    assert np.all(np.isnan(results.diff_values[4:, :, 0]))
     assert np.all(np.isfinite(results.values[:, :, 1]))
     assert np.all(np.isfinite(results.diff_values[:, :, 1]))
     assert driver.problem is not None
@@ -538,20 +540,20 @@ def test_emt_driver_preserves_partial_event_group_results(solver_tpe: EmtSolverT
     assert probe_var is not None
     probe_index: int = driver.problem.uid2idx_vars[probe_var.uid]
     assert results.variables[probe_index].uid == probe_var.uid
-    np.testing.assert_allclose(results.values[:3, probe_index, 0], 1.0, rtol=0, atol=1e-12)
+    np.testing.assert_allclose(results.values[:4, probe_index, 0], 1.0, rtol=0, atol=1e-12)
     np.testing.assert_allclose(results.values[:, probe_index, 1], 1.0, rtol=0, atol=1e-12)
 
 
 @pytest.mark.parametrize("build_tpe", (SmallSignalEmtBuildTypes.Arnoldi, SmallSignalEmtBuildTypes.HybridArnoldi))
-@pytest.mark.parametrize("failed,short_period,nonfinite_seed", ((True, False, False), (False, True, False), (False, False, True), (False, False, False)))
+@pytest.mark.parametrize("failed,period_steps,nonfinite_seed", ((True, 4, False), (False, 10, False), (False, 7, False), (False, 4, True), (False, 4, False)))
 @pytest.mark.parametrize("prefer_ak", (False, True))
 def test_floquet_rejects_invalid_emt_capture(build_tpe: SmallSignalEmtBuildTypes, failed: bool,
-                                          short_period: bool, nonfinite_seed: bool, prefer_ak: bool) -> None:
+                                          period_steps: int, nonfinite_seed: bool, prefer_ak: bool) -> None:
     """Guard both Floquet consumers while preserving the successful period slice.
 
     :param build_tpe: Existing Floquet algorithm selection.
     :param failed: Whether the real EMT event causes Newton rejection.
-    :param short_period: Whether the requested period exceeds the history.
+    :param period_steps: Requested integration steps; seven requires one more sample than the available history.
     :param nonfinite_seed: Whether the captured initial algebraic state is NaN.
     :param prefer_ak: Whether the hybrid consumer requests its A-k operator.
     :return: None.
@@ -587,7 +589,7 @@ def test_floquet_rejects_invalid_emt_capture(build_tpe: SmallSignalEmtBuildTypes
     pf.run()
     assert pf.results.converged
     options: SmallSignalStabilityEmtOptions = SmallSignalStabilityEmtOptions(
-        k=1, ss_assessment_time=3e-5, target_period=5e-5 if short_period else 2e-5, verbose=0, build_type=build_tpe, prefer_ak_operator=prefer_ak)
+        k=1, ss_assessment_time=3e-5, target_period=period_steps * 5e-6, verbose=0, build_type=build_tpe, prefer_ak_operator=prefer_ak)
     driver: SmallSignalStabilityEmtDriver = SmallSignalStabilityEmtDriver(grid=grid, emt_options=EmtOptions(
         time_step=5e-6, simulation_time=3e-5, solver_type=EmtSolverTypes.StructuralAD,
         integration_method=DynamicIntegrationMethod.DaeBackEuler,
@@ -601,8 +603,8 @@ def test_floquet_rejects_invalid_emt_capture(build_tpe: SmallSignalEmtBuildTypes
     event_count: int = capture[4]
     assert trajectory.dtype == times.dtype == static_params.dtype == np.float64
     assert event_count == driver.problem.get_variable_parameter_number()
-    assert int(options.target_period / 5e-6) == (10 if short_period else 4)
-    if failed or short_period or nonfinite_seed:
+    assert int(options.target_period / 5e-6) == period_steps
+    if failed or period_steps > 6 or nonfinite_seed:
         assert trajectory.shape == (0, driver.problem.get_all_vars_number())
         assert times.shape == (0,)
         assert capture[2] is None
@@ -615,8 +617,10 @@ def test_floquet_rejects_invalid_emt_capture(build_tpe: SmallSignalEmtBuildTypes
         assert driver.results is None
         assert driver.logger.error_count() == 2
     else:
-        assert trajectory.shape == (4, driver.problem.get_all_vars_number())
-        np.testing.assert_allclose(times, np.arange(3, 7) * 5e-6, rtol=0, atol=1e-12)
+        # Four integration steps require five samples, including both endpoints.
+        assert trajectory.shape == (5, driver.problem.get_all_vars_number())
+        np.testing.assert_allclose(times, np.arange(2, 7) * 5e-6, rtol=0, atol=1e-12)
+        assert times[-1] - times[0] == pytest.approx(options.target_period, abs=1e-12)
         assert capture[2] is not None
         assert np.all(np.isfinite(trajectory))
         assert driver.logger.error_count() == 0

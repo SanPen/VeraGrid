@@ -222,8 +222,6 @@ def copy_block_state(source_block: Block, target_block: Block) -> None:
     target_block.procedural_logic = source_block.procedural_logic
     target_block.connection_intents = source_block.connection_intents
     target_block.dynamic_model_contract = source_block.dynamic_model_contract
-    target_block._jmarti_fit_bundle = source_block._jmarti_fit_bundle
-    target_block._jmarti_runtime_data = source_block._jmarti_runtime_data
     target_block.diagram = source_block.diagram
 
 
@@ -298,8 +296,11 @@ def initialize_connected_bus_models_for_editor_assignment(api_object: ALL_DEV_TY
         else:
             pass
     elif isinstance(api_object, BranchParent):
-        buses.append(api_object.bus_from)
-        if api_object.bus_to is not api_object.bus_from:
+        if api_object.bus_from is not None:
+            buses.append(api_object.bus_from)
+        else:
+            pass
+        if api_object.bus_to is not None and api_object.bus_to is not api_object.bus_from:
             buses.append(api_object.bus_to)
         else:
             pass

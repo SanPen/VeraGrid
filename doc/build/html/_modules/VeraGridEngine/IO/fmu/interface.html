@@ -1,0 +1,695 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.fmu.interface &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.fmu.interface</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.fmu.interface</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Public FMI model-to-FMU interface.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">concurrent.futures</span><span class="w"> </span><span class="kn">import</span> <span class="n">CancelledError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">multiprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_context</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">multiprocessing.context</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseContext</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">multiprocessing.process</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseProcess</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">mkdtemp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">threading</span><span class="w"> </span><span class="kn">import</span> <span class="n">Event</span><span class="p">,</span> <span class="n">RLock</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">BinaryIO</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fmpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">extract</span><span class="p">,</span> <span class="n">read_model_description</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fmpy.fmi1</span><span class="w"> </span><span class="kn">import</span> <span class="n">FMU1Model</span><span class="p">,</span> <span class="n">FMU1Slave</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fmpy.fmi2</span><span class="w"> </span><span class="kn">import</span> <span class="n">FMU2Model</span><span class="p">,</span> <span class="n">FMU2Slave</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fmpy.fmi3</span><span class="w"> </span><span class="kn">import</span> <span class="n">FMU3Model</span><span class="p">,</span> <span class="n">FMU3Slave</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fmpy.model_description</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelDescription</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.archive</span><span class="w"> </span><span class="kn">import</span> <span class="n">package_fmu</span><span class="p">,</span> <span class="n">prepare_fmu_staging_dir</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExportConfig</span><span class="p">,</span> <span class="n">InterfaceType</span><span class="p">,</span> <span class="n">parse_declared_fmi_version</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.compiler</span><span class="w"> </span><span class="kn">import</span> <span class="n">Compiler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">binary_directory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.CosimulationInterface.build</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_shared_library</span> <span class="k">as</span> <span class="n">build_co_simulation_library</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.CosimulationInterface.build</span><span class="w"> </span><span class="kn">import</span> <span class="n">emit_c_sources</span> <span class="k">as</span> <span class="n">emit_co_simulation_sources</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.CosimulationInterface.build</span><span class="w"> </span><span class="kn">import</span> <span class="n">ensure_build_layout</span> <span class="k">as</span> <span class="n">ensure_co_simulation_layout</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.CosimulationInterface.build</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_debug_resources</span> <span class="k">as</span> <span class="n">write_co_simulation_resources</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.CosimulationInterface.export_ir</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_export_model</span> <span class="k">as</span> <span class="n">build_co_simulation_model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">flatten_model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.logic</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_co_simulation_logic_entries</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_model_snapshot</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.CosimulationInterface.validate</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_export_model</span> <span class="k">as</span> <span class="n">validate_co_simulation_model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.CosimulationInterface.xml_writer</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_model_description</span> <span class="k">as</span> <span class="n">write_co_simulation_description</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.ExportInterface.build</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_shared_library</span> <span class="k">as</span> <span class="n">build_model_exchange_library</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.ExportInterface.build</span><span class="w"> </span><span class="kn">import</span> <span class="n">emit_c_sources</span> <span class="k">as</span> <span class="n">emit_model_exchange_sources</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.ExportInterface.build</span><span class="w"> </span><span class="kn">import</span> <span class="n">ensure_build_layout</span> <span class="k">as</span> <span class="n">ensure_model_exchange_layout</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.ExportInterface.build</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_debug_resources</span> <span class="k">as</span> <span class="n">write_model_exchange_resources</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.ExportInterface.export_ir</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_export_model</span> <span class="k">as</span> <span class="n">build_model_exchange_model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.ExportInterface.normalize</span><span class="w"> </span><span class="kn">import</span> <span class="n">prepare_flat_block_for_me</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.logic</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_model_exchange_logic_entries</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.ExportInterface.validate</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_export_model</span> <span class="k">as</span> <span class="n">validate_model_exchange_model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.ExportInterface.xml_writer</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_model_description</span> <span class="k">as</span> <span class="n">write_model_exchange_description</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">FmiVersion</span>
+
+
+<div class="viewcode-block" id="FmuValidationPhase">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.interface.FmuValidationPhase">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FmuValidationPhase</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Describe observed export progress without inferring native liveness.&quot;&quot;&quot;</span>
+
+    <span class="n">NOT_STARTED</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">PREPARING</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">LOADING</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">UNLOADING</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="n">VALIDATED</span> <span class="o">=</span> <span class="mi">4</span>
+    <span class="n">COMPLETED</span> <span class="o">=</span> <span class="mi">5</span>
+    <span class="n">CANCELLED</span> <span class="o">=</span> <span class="mi">6</span>
+    <span class="n">FAILED</span> <span class="o">=</span> <span class="mi">7</span></div>
+
+
+
+<div class="viewcode-block" id="FmuValidationControl">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.interface.FmuValidationControl">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FmuValidationControl</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Own cancellation and the publication boundary of one export attempt.</span>
+
+<span class="sd">    The control is single-use and belongs to the calling process. A separate</span>
+<span class="sd">    caller thread may request cancellation or inspect the observed phase.</span>
+<span class="sd">    Native children never acquire its locks. Cancellation does not preempt</span>
+<span class="sd">    synchronous source generation or compilation; it is checked before native</span>
+<span class="sd">    validation and final publication.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;_cancel_requested&quot;</span><span class="p">,</span> <span class="s2">&quot;_lock&quot;</span><span class="p">,</span> <span class="s2">&quot;_phase&quot;</span><span class="p">,</span> <span class="s2">&quot;_shutdown_timeout_seconds&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="n">FmuValidationControl</span><span class="p">,</span> <span class="n">shutdown_timeout_seconds</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">5.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create an unused control with a bounded forced-shutdown wait.</span>
+
+<span class="sd">        :param shutdown_timeout_seconds: Finite positive wait after terminate</span>
+<span class="sd">            and after kill. This never limits validation or native startup.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">shutdown_timeout_seconds</span><span class="p">)</span> <span class="ow">and</span> <span class="n">shutdown_timeout_seconds</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Shutdown wait must be finite and positive&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_shutdown_timeout_seconds</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">shutdown_timeout_seconds</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_cancel_requested</span><span class="p">:</span> <span class="n">Event</span> <span class="o">=</span> <span class="n">Event</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_lock</span><span class="p">:</span> <span class="n">RLock</span> <span class="o">=</span> <span class="n">RLock</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_phase</span><span class="p">:</span> <span class="n">FmuValidationPhase</span> <span class="o">=</span> <span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">NOT_STARTED</span>
+
+<div class="viewcode-block" id="FmuValidationControl.cancel">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.interface.FmuValidationControl.cancel">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cancel</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="n">FmuValidationControl</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Request cancellation unless publication or another terminal state won.</span>
+
+<span class="sd">        :return: True when the request is retained, including before start;</span>
+<span class="sd">            False when the operation has already completed, failed or cancelled.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># Sharing the publication lock makes the return value meaningful even</span>
+        <span class="c1"># when cancellation arrives concurrently with the final atomic rename.</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lock</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_phase</span> <span class="ow">in</span> <span class="p">(</span><span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">COMPLETED</span><span class="p">,</span> <span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">FAILED</span><span class="p">,</span> <span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">CANCELLED</span><span class="p">):</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_cancel_requested</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+                <span class="k">return</span> <span class="kc">True</span></div>
+
+
+<div class="viewcode-block" id="FmuValidationControl.get_phase">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.interface.FmuValidationControl.get_phase">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_phase</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="n">FmuValidationControl</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmuValidationPhase</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the last observed phase without claiming progress inside a call.</span>
+
+<span class="sd">        :return: Current phase; LOADING or UNLOADING may remain indefinitely</span>
+<span class="sd">            until the native call returns or cancellation is requested.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lock</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_phase</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_begin</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="n">FmuValidationControl</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Claim this control before any export-owned mutation.</span>
+
+<span class="sd">        :return: None; reused controls raise ValueError without changing the</span>
+<span class="sd">            original operation. Pre-start cancellation raises CancelledError.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lock</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_phase</span> <span class="o">!=</span> <span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">NOT_STARTED</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU validation control is single-use&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_phase</span> <span class="o">=</span> <span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">PREPARING</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cancel_requested</span><span class="o">.</span><span class="n">is_set</span><span class="p">():</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_phase</span> <span class="o">=</span> <span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">CANCELLED</span>
+                <span class="k">raise</span> <span class="n">CancelledError</span><span class="p">(</span><span class="s2">&quot;FMU export cancelled before preparation&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_set_phase</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="n">FmuValidationControl</span><span class="p">,</span> <span class="n">phase</span><span class="p">:</span> <span class="n">FmuValidationPhase</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Record an observed transition in the parent-owned operation.</span>
+
+<span class="sd">        :param phase: State established by the export lifecycle owner.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lock</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_phase</span> <span class="o">=</span> <span class="n">phase</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_publish</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="n">FmuValidationControl</span><span class="p">,</span> <span class="n">candidate</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">output_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Commit validated bytes while serializing cancellation with publication.</span>
+
+<span class="sd">        :param candidate: Exact archive whose isolated validation completed.</span>
+<span class="sd">        :param output_path: Final sibling destination to replace atomically.</span>
+<span class="sd">        :return: Final path. Cancellation before the rename preserves it.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lock</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_phase</span> <span class="o">!=</span> <span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">VALIDATED</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU publication requires completed validation&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cancel_requested</span><span class="o">.</span><span class="n">is_set</span><span class="p">():</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_phase</span> <span class="o">=</span> <span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">CANCELLED</span>
+                <span class="k">raise</span> <span class="n">CancelledError</span><span class="p">(</span><span class="s2">&quot;FMU export cancelled before publication&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># The caller owns both paths on the same filesystem. Never</span>
+                <span class="c1"># unlink the previous final output before this atomic commit.</span>
+                <span class="n">candidate</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_phase</span> <span class="o">=</span> <span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">COMPLETED</span>
+                <span class="k">return</span> <span class="n">output_path</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_run_exported_fmu_validation</span><span class="p">(</span>
+    <span class="n">extraction_directory</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">fmi_version</span><span class="p">:</span> <span class="n">FmiVersion</span><span class="p">,</span>
+    <span class="n">interface_type</span><span class="p">:</span> <span class="n">InterfaceType</span><span class="p">,</span>
+    <span class="n">completion_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">diagnostic_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">loading_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">unloading_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolve the packaged FMI API exclusively inside a disposable child.</span>
+
+<span class="sd">    :param extraction_directory: Parent-owned extraction of the candidate FMU.</span>
+<span class="sd">    :param fmi_version: FMI family required by the export request.</span>
+<span class="sd">    :param interface_type: Required CS or ME interface.</span>
+<span class="sd">    :param completion_path: Parent-owned receipt written after successful unload.</span>
+<span class="sd">    :param diagnostic_path: Parent-owned file receiving bounded error details.</span>
+<span class="sd">    :param loading_path: Empty marker written before native API resolution.</span>
+<span class="sd">    :param unloading_path: Empty marker written before native unload.</span>
+<span class="sd">    :return: None. Absence of the completion receipt always means rejection.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="c1"># Normal FMPy constructors load the binary and resolve its API without</span>
+        <span class="c1"># instantiating or simulating a model. Process exit also releases a</span>
+        <span class="c1"># partially constructed runtime after a missing-function error.</span>
+        <span class="n">description</span><span class="p">:</span> <span class="n">ModelDescription</span> <span class="o">=</span> <span class="n">read_model_description</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">extraction_directory</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">parse_declared_fmi_version</span><span class="p">(</span><span class="n">description</span><span class="o">.</span><span class="n">fmiVersion</span><span class="p">)</span> <span class="o">==</span> <span class="n">fmi_version</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Packaged FMI version differs from the export request&quot;</span><span class="p">)</span>
+        <span class="n">model_identifier</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="n">runtime</span><span class="p">:</span> <span class="n">FMU1Slave</span> <span class="o">|</span> <span class="n">FMU2Slave</span> <span class="o">|</span> <span class="n">FMU3Slave</span> <span class="o">|</span> <span class="n">FMU1Model</span> <span class="o">|</span> <span class="n">FMU2Model</span> <span class="o">|</span> <span class="n">FMU3Model</span>
+        <span class="k">if</span> <span class="n">interface_type</span> <span class="o">==</span> <span class="n">InterfaceType</span><span class="o">.</span><span class="n">CO_SIMULATION</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">description</span><span class="o">.</span><span class="n">coSimulation</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">model_identifier</span> <span class="o">=</span> <span class="n">description</span><span class="o">.</span><span class="n">coSimulation</span><span class="o">.</span><span class="n">modelIdentifier</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Packaged FMU lacks the requested Co-Simulation interface&quot;</span><span class="p">)</span>
+            <span class="n">loading_path</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">fmi_version</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_1_0</span><span class="p">:</span>
+                <span class="n">runtime</span> <span class="o">=</span> <span class="n">FMU1Slave</span><span class="p">(</span><span class="n">guid</span><span class="o">=</span><span class="n">description</span><span class="o">.</span><span class="n">guid</span><span class="p">,</span> <span class="n">modelIdentifier</span><span class="o">=</span><span class="n">model_identifier</span><span class="p">,</span> <span class="n">unzipDirectory</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">extraction_directory</span><span class="p">),</span> <span class="n">requireFunctions</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">fmi_version</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_2_0</span><span class="p">:</span>
+                <span class="n">runtime</span> <span class="o">=</span> <span class="n">FMU2Slave</span><span class="p">(</span><span class="n">guid</span><span class="o">=</span><span class="n">description</span><span class="o">.</span><span class="n">guid</span><span class="p">,</span> <span class="n">modelIdentifier</span><span class="o">=</span><span class="n">model_identifier</span><span class="p">,</span> <span class="n">unzipDirectory</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">extraction_directory</span><span class="p">),</span> <span class="n">requireFunctions</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">runtime</span> <span class="o">=</span> <span class="n">FMU3Slave</span><span class="p">(</span><span class="n">guid</span><span class="o">=</span><span class="n">description</span><span class="o">.</span><span class="n">guid</span><span class="p">,</span> <span class="n">modelIdentifier</span><span class="o">=</span><span class="n">model_identifier</span><span class="p">,</span> <span class="n">unzipDirectory</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">extraction_directory</span><span class="p">),</span> <span class="n">requireFunctions</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">interface_type</span> <span class="o">==</span> <span class="n">InterfaceType</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">description</span><span class="o">.</span><span class="n">modelExchange</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">model_identifier</span> <span class="o">=</span> <span class="n">description</span><span class="o">.</span><span class="n">modelExchange</span><span class="o">.</span><span class="n">modelIdentifier</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Packaged FMU lacks the requested Model Exchange interface&quot;</span><span class="p">)</span>
+            <span class="n">loading_path</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">fmi_version</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_1_0</span><span class="p">:</span>
+                <span class="n">runtime</span> <span class="o">=</span> <span class="n">FMU1Model</span><span class="p">(</span><span class="n">guid</span><span class="o">=</span><span class="n">description</span><span class="o">.</span><span class="n">guid</span><span class="p">,</span> <span class="n">modelIdentifier</span><span class="o">=</span><span class="n">model_identifier</span><span class="p">,</span> <span class="n">unzipDirectory</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">extraction_directory</span><span class="p">),</span> <span class="n">requireFunctions</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">fmi_version</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_2_0</span><span class="p">:</span>
+                <span class="n">runtime</span> <span class="o">=</span> <span class="n">FMU2Model</span><span class="p">(</span><span class="n">guid</span><span class="o">=</span><span class="n">description</span><span class="o">.</span><span class="n">guid</span><span class="p">,</span> <span class="n">modelIdentifier</span><span class="o">=</span><span class="n">model_identifier</span><span class="p">,</span> <span class="n">unzipDirectory</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">extraction_directory</span><span class="p">),</span> <span class="n">requireFunctions</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">runtime</span> <span class="o">=</span> <span class="n">FMU3Model</span><span class="p">(</span><span class="n">guid</span><span class="o">=</span><span class="n">description</span><span class="o">.</span><span class="n">guid</span><span class="p">,</span> <span class="n">modelIdentifier</span><span class="o">=</span><span class="n">model_identifier</span><span class="p">,</span> <span class="n">unzipDirectory</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">extraction_directory</span><span class="p">),</span> <span class="n">requireFunctions</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Unsupported FMI export interface&quot;</span><span class="p">)</span>
+        <span class="n">unloading_path</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="n">runtime</span><span class="o">.</span><span class="n">freeLibrary</span><span class="p">()</span>
+        <span class="c1"># A clean exit alone is insufficient: native initialization can call</span>
+        <span class="c1"># exit(0). Only reaching this point certifies function resolution.</span>
+        <span class="n">completion_path</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="n">diagnostic_path</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)[:</span><span class="mi">8192</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_exported_fmu</span><span class="p">(</span>
+    <span class="n">output_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">ExportConfig</span><span class="p">,</span>
+    <span class="n">validation_control</span><span class="p">:</span> <span class="n">FmuValidationControl</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Supervise the packaged library without an execution deadline.</span>
+
+<span class="sd">    :param output_path: Complete candidate archive, never the final output.</span>
+<span class="sd">    :param config: Expected FMI version and interface.</span>
+<span class="sd">    :param validation_control: Already claimed internal control, or None for</span>
+<span class="sd">        a standalone private validation that creates its own control.</span>
+<span class="sd">    :return: None after successful child exit and cleanup. Cancellation raises</span>
+<span class="sd">        CancelledError; native failures raise RuntimeError with diagnostics.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">control</span><span class="p">:</span> <span class="n">FmuValidationControl</span> <span class="o">=</span> <span class="n">validation_control</span> <span class="k">if</span> <span class="n">validation_control</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">FmuValidationControl</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">validation_control</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">_begin</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">context</span><span class="p">:</span> <span class="n">BaseContext</span> <span class="o">=</span> <span class="n">get_context</span><span class="p">(</span><span class="s2">&quot;spawn&quot;</span><span class="p">)</span>
+    <span class="c1"># Keep this export&#39;s native files beside its destination so concurrent</span>
+    <span class="c1"># exports never share an observable validation sandbox namespace.</span>
+    <span class="n">validation_directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">output_path</span><span class="o">.</span><span class="n">parent</span>
+    <span class="n">validation_directory</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">extraction_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;veragrid_fmu_validation_&quot;</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">validation_directory</span><span class="p">)))</span>
+    <span class="n">extraction_directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">extraction_root</span> <span class="o">/</span> <span class="s2">&quot;fmu&quot;</span>
+    <span class="n">completion_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">extraction_root</span> <span class="o">/</span> <span class="s2">&quot;complete&quot;</span>
+    <span class="n">diagnostic_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">extraction_root</span> <span class="o">/</span> <span class="s2">&quot;diagnostic&quot;</span>
+    <span class="n">loading_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">extraction_root</span> <span class="o">/</span> <span class="s2">&quot;loading&quot;</span>
+    <span class="n">unloading_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">extraction_root</span> <span class="o">/</span> <span class="s2">&quot;unloading&quot;</span>
+    <span class="n">process</span><span class="p">:</span> <span class="n">BaseProcess</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">process_start_attempted</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">control</span><span class="o">.</span><span class="n">_cancel_requested</span><span class="o">.</span><span class="n">is_set</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="n">CancelledError</span><span class="p">(</span><span class="s2">&quot;FMU validation cancelled before native startup&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">process</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">Process</span><span class="p">(</span>
+            <span class="n">target</span><span class="o">=</span><span class="n">_run_exported_fmu_validation</span><span class="p">,</span>
+            <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">extraction_directory</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">fmi_version</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">interface_type</span><span class="p">,</span> <span class="n">completion_path</span><span class="p">,</span> <span class="n">diagnostic_path</span><span class="p">,</span> <span class="n">loading_path</span><span class="p">,</span> <span class="n">unloading_path</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">extract</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">output_path</span><span class="o">.</span><span class="n">resolve</span><span class="p">()),</span> <span class="n">unzipdir</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">extraction_directory</span><span class="p">))</span>
+        <span class="n">process_start_attempted</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">process</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+        <span class="c1"># The join interval only makes cancellation observable. It never</span>
+        <span class="c1"># rejects slow interpreter startup, native loading or native unloading.</span>
+        <span class="k">while</span> <span class="n">process</span><span class="o">.</span><span class="n">is_alive</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">control</span><span class="o">.</span><span class="n">_cancel_requested</span><span class="o">.</span><span class="n">is_set</span><span class="p">():</span>
+                <span class="k">raise</span> <span class="n">CancelledError</span><span class="p">(</span><span class="s2">&quot;FMU native validation cancelled; validity is unverified&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="n">unloading_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+                <span class="n">control</span><span class="o">.</span><span class="n">_set_phase</span><span class="p">(</span><span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">UNLOADING</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">loading_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+                <span class="n">control</span><span class="o">.</span><span class="n">_set_phase</span><span class="p">(</span><span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">LOADING</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">process</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">control</span><span class="o">.</span><span class="n">_cancel_requested</span><span class="o">.</span><span class="n">is_set</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="n">CancelledError</span><span class="p">(</span><span class="s2">&quot;FMU validation cancelled before completion&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="c1"># Native initialization can call exit(0). A clean exit is insufficient</span>
+        <span class="c1"># unless function resolution AND unload reached the completion receipt.</span>
+        <span class="k">if</span> <span class="n">process</span><span class="o">.</span><span class="n">exitcode</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">completion_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">and</span> <span class="n">completion_path</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">diagnostic_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">diagnostic</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;No successful validation receipt&quot;</span>
+            <span class="k">if</span> <span class="n">diagnostic_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+                <span class="n">diagnostic_stream</span><span class="p">:</span> <span class="n">BinaryIO</span>
+                <span class="k">with</span> <span class="n">diagnostic_path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">diagnostic_stream</span><span class="p">:</span>
+                    <span class="n">diagnostic</span> <span class="o">=</span> <span class="n">diagnostic_stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">8193</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;replace&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU native validation failed (child exit </span><span class="si">{</span><span class="n">process</span><span class="o">.</span><span class="n">exitcode</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">diagnostic</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">_release_export_validation</span><span class="p">(</span><span class="n">process</span><span class="p">,</span> <span class="n">process_start_attempted</span><span class="p">,</span> <span class="n">extraction_root</span><span class="p">,</span> <span class="n">control</span><span class="o">.</span><span class="n">_shutdown_timeout_seconds</span><span class="p">)</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">_set_phase</span><span class="p">(</span><span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">VALIDATED</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_release_export_validation</span><span class="p">(</span>
+    <span class="n">process</span><span class="p">:</span> <span class="n">BaseProcess</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">process_start_attempted</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+    <span class="n">extraction_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">shutdown_timeout_seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Release extraction only after the owned child&#39;s death is established.</span>
+
+<span class="sd">    :param process: Validation child, including a partially started process.</span>
+<span class="sd">    :param process_start_attempted: Whether start was entered before failure.</span>
+<span class="sd">    :param extraction_root: Exact temporary extraction root owned by this call.</span>
+<span class="sd">    :param shutdown_timeout_seconds: Wait after terminate and after kill.</span>
+<span class="sd">    :return: None after cleanup. Unproven death raises with the retained path.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Native termination bypasses child finally blocks. No parent control lock</span>
+    <span class="c1"># is shared with the child, so forced termination cannot strand that lock.</span>
+    <span class="k">if</span> <span class="n">process</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">process</span><span class="o">.</span><span class="n">pid</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">process</span><span class="o">.</span><span class="n">is_alive</span><span class="p">():</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">process</span><span class="o">.</span><span class="n">terminate</span><span class="p">()</span>
+            <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">process</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="n">shutdown_timeout_seconds</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">process</span><span class="o">.</span><span class="n">is_alive</span><span class="p">():</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">process</span><span class="o">.</span><span class="n">kill</span><span class="p">()</span>
+            <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">process</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="n">shutdown_timeout_seconds</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">process_stopped</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">process</span><span class="o">.</span><span class="n">is_alive</span><span class="p">()</span> <span class="ow">and</span> <span class="n">process</span><span class="o">.</span><span class="n">exitcode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Interrupted start without a PID leaves ownership unknown. Keep the</span>
+        <span class="c1"># extraction instead of assuming no child acquired its native files.</span>
+        <span class="n">process_stopped</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">process_start_attempted</span>
+    <span class="k">if</span> <span class="n">process_stopped</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">process</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">process</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">extraction_root</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not stop FMU validation child; extraction retained at </span><span class="si">{</span><span class="n">extraction_root</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="package_validated_fmu">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.interface.package_validated_fmu">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">package_validated_fmu</span><span class="p">(</span>
+    <span class="n">staging_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">ExportConfig</span><span class="p">,</span>
+    <span class="n">validation_control</span><span class="p">:</span> <span class="n">FmuValidationControl</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Claim an operation and publish only its validated packaged library.</span>
+
+<span class="sd">    :param staging_dir: Complete intended members, excluding build evidence.</span>
+<span class="sd">    :param config: Expected FMI version/interface and final destination.</span>
+<span class="sd">    :param validation_control: Optional single-use caller cancellation control.</span>
+<span class="sd">    :return: Final path after atomic publication; pre-commit failures preserve it.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">control</span><span class="p">:</span> <span class="n">FmuValidationControl</span> <span class="o">=</span> <span class="n">validation_control</span> <span class="k">if</span> <span class="n">validation_control</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">FmuValidationControl</span><span class="p">()</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">_begin</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_package_validated_fmu</span><span class="p">(</span><span class="n">staging_dir</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">control</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">BaseException</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">control</span><span class="o">.</span><span class="n">get_phase</span><span class="p">()</span> <span class="o">!=</span> <span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">COMPLETED</span><span class="p">:</span>
+            <span class="n">control</span><span class="o">.</span><span class="n">_set_phase</span><span class="p">(</span><span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">CANCELLED</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">error</span><span class="p">,</span> <span class="p">(</span><span class="n">CancelledError</span><span class="p">,</span> <span class="ne">KeyboardInterrupt</span><span class="p">))</span> <span class="k">else</span> <span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">FAILED</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">raise</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_package_validated_fmu</span><span class="p">(</span><span class="n">staging_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">ExportConfig</span><span class="p">,</span> <span class="n">control</span><span class="p">:</span> <span class="n">FmuValidationControl</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Share publication between already claimed export and package operations.</span>
+
+<span class="sd">    :param staging_dir: Intended archive tree owned by the caller.</span>
+<span class="sd">    :param config: Expected FMI version/interface and final destination.</span>
+<span class="sd">    :param control: Claimed operation; internal calls never reclaim it.</span>
+<span class="sd">    :return: Final path after exact candidate validation and atomic replacement.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">control</span><span class="o">.</span><span class="n">_cancel_requested</span><span class="o">.</span><span class="n">is_set</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">CancelledError</span><span class="p">(</span><span class="s2">&quot;FMU export cancelled before packaging&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">output_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">output_path</span>
+    <span class="n">output_path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">candidate_directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;.veragrid_fmu_candidate_&quot;</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">output_path</span><span class="o">.</span><span class="n">parent</span><span class="p">)))</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">candidate</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">package_fmu</span><span class="p">(</span><span class="n">staging_dir</span><span class="p">,</span> <span class="n">candidate_directory</span> <span class="o">/</span> <span class="n">output_path</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">_validate_exported_fmu</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">control</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">control</span><span class="o">.</span><span class="n">_publish</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">output_path</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">candidate_directory</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">control</span><span class="o">.</span><span class="n">get_phase</span><span class="p">()</span> <span class="o">==</span> <span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">COMPLETED</span><span class="p">:</span>
+                <span class="c1"># Committed valid bytes remain published. Cleanup trouble is</span>
+                <span class="c1"># diagnostic, never evidence that their FMI validation failed.</span>
+                <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU published; candidate cleanup failed at </span><span class="si">{</span><span class="n">candidate_directory</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="ne">RuntimeWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span>
+
+
+<div class="viewcode-block" id="export_model_as_fmu">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.interface.export_model_as_fmu">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">export_model_as_fmu</span><span class="p">(</span>
+    <span class="n">model</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
+    <span class="n">cfg</span><span class="p">:</span> <span class="n">ExportConfig</span><span class="p">,</span>
+    <span class="n">compiler</span><span class="p">:</span> <span class="n">Compiler</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">validation_control</span><span class="p">:</span> <span class="n">FmuValidationControl</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Export through the selected FMI interface with optional cancellation.</span>
+
+<span class="sd">    :param model: VeraGrid symbolic model to export.</span>
+<span class="sd">    :param cfg: Shared FMI export configuration.</span>
+<span class="sd">    :param compiler: Optional caller-owned compiler session.</span>
+<span class="sd">    :param validation_control: Single-use control; another caller thread may</span>
+<span class="sd">        cancel or inspect it. Compilation is synchronous and not preempted.</span>
+<span class="sd">    :return: Packaged FMU path after validation and atomic publication.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">control</span><span class="p">:</span> <span class="n">FmuValidationControl</span> <span class="o">=</span> <span class="n">validation_control</span> <span class="k">if</span> <span class="n">validation_control</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">FmuValidationControl</span><span class="p">()</span>
+    <span class="c1"># Claim before compilation or staging so rejected reuse cannot touch an</span>
+    <span class="c1"># earlier operation, including one still running with this same control.</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">_begin</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">cfg</span><span class="o">.</span><span class="n">interface_type</span> <span class="o">==</span> <span class="n">InterfaceType</span><span class="o">.</span><span class="n">CO_SIMULATION</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">_export_co_simulation</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">cfg</span><span class="p">,</span> <span class="n">compiler</span><span class="p">,</span> <span class="n">control</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">cfg</span><span class="o">.</span><span class="n">interface_type</span> <span class="o">==</span> <span class="n">InterfaceType</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">_export_model_exchange</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">cfg</span><span class="p">,</span> <span class="n">compiler</span><span class="p">,</span> <span class="n">control</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Unsupported FMI interface type&quot;</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">BaseException</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">control</span><span class="o">.</span><span class="n">get_phase</span><span class="p">()</span> <span class="o">!=</span> <span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">COMPLETED</span><span class="p">:</span>
+            <span class="n">control</span><span class="o">.</span><span class="n">_set_phase</span><span class="p">(</span><span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">CANCELLED</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">error</span><span class="p">,</span> <span class="p">(</span><span class="n">CancelledError</span><span class="p">,</span> <span class="ne">KeyboardInterrupt</span><span class="p">))</span> <span class="k">else</span> <span class="n">FmuValidationPhase</span><span class="o">.</span><span class="n">FAILED</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">raise</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_export_co_simulation</span><span class="p">(</span>
+    <span class="n">model</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">ExportConfig</span><span class="p">,</span>
+    <span class="n">compiler</span><span class="p">:</span> <span class="n">Compiler</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">control</span><span class="p">:</span> <span class="n">FmuValidationControl</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build and package one Co-Simulation FMU.</span>
+
+<span class="sd">    :param model: VeraGrid symbolic model to export.</span>
+<span class="sd">    :param config: Co-Simulation export settings.</span>
+<span class="sd">    :param compiler: Optional caller-owned compiler session.</span>
+<span class="sd">    :param control: Operation claimed before build preparation.</span>
+<span class="sd">    :return: Packaged FMU path.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">config</span><span class="o">.</span><span class="n">compile_binary</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Source-only FMU packaging is not implemented&quot;</span><span class="p">)</span>
+    <span class="n">snapshot</span> <span class="o">=</span> <span class="n">build_model_snapshot</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="n">flat_block</span> <span class="o">=</span> <span class="n">flatten_model</span><span class="p">(</span><span class="n">snapshot</span><span class="p">)</span>
+    <span class="n">logic_entries</span> <span class="o">=</span> <span class="n">build_co_simulation_logic_entries</span><span class="p">(</span><span class="n">flat_block</span><span class="p">)</span>
+    <span class="n">export_model</span> <span class="o">=</span> <span class="n">build_co_simulation_model</span><span class="p">(</span><span class="n">flat_block</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">snapshot</span><span class="p">,</span> <span class="n">logic_entries</span><span class="p">)</span>
+    <span class="n">validate_co_simulation_model</span><span class="p">(</span><span class="n">export_model</span><span class="p">)</span>
+    <span class="n">source_dir</span><span class="p">,</span> <span class="n">build_dir</span><span class="p">,</span> <span class="n">staging_dir</span> <span class="o">=</span> <span class="n">ensure_co_simulation_layout</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+    <span class="n">automatic_build_root</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">build_dir</span> <span class="ow">is</span> <span class="kc">None</span>
+    <span class="n">build_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">source_dir</span><span class="o">.</span><span class="n">parent</span>
+    <span class="n">export_completed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">source_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">staging_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">prepare_fmu_staging_dir</span><span class="p">(</span><span class="n">staging_dir</span><span class="p">)</span>
+        <span class="n">emit_co_simulation_sources</span><span class="p">(</span><span class="n">export_model</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">source_dir</span><span class="p">)</span>
+        <span class="n">write_co_simulation_description</span><span class="p">(</span><span class="n">export_model</span><span class="p">,</span> <span class="n">staging_root</span> <span class="o">/</span> <span class="s2">&quot;modelDescription.xml&quot;</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">fmi_version</span><span class="p">)</span>
+        <span class="n">write_co_simulation_resources</span><span class="p">(</span><span class="n">export_model</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">staging_root</span> <span class="o">/</span> <span class="s2">&quot;resources&quot;</span><span class="p">)</span>
+        <span class="n">library_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">build_co_simulation_library</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">source_dir</span><span class="p">,</span> <span class="n">build_dir</span><span class="p">,</span> <span class="n">compiler</span><span class="p">)</span>
+        <span class="n">binaries_dir</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">staging_root</span> <span class="o">/</span> <span class="s2">&quot;binaries&quot;</span> <span class="o">/</span> <span class="n">binary_directory</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">target_platform</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">fmi_version</span><span class="p">)</span>
+        <span class="n">binaries_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">copy2</span><span class="p">(</span><span class="n">library_path</span><span class="p">,</span> <span class="n">binaries_dir</span> <span class="o">/</span> <span class="n">config</span><span class="o">.</span><span class="n">library_name</span><span class="p">)</span>
+        <span class="n">output_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">_package_validated_fmu</span><span class="p">(</span><span class="n">staging_root</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">control</span><span class="p">)</span>
+        <span class="n">export_completed</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">return</span> <span class="n">output_path</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">automatic_build_root</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">config</span><span class="o">.</span><span class="n">keep_build_dir</span><span class="p">:</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">build_root</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="ow">not</span> <span class="n">export_completed</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_export_model_exchange</span><span class="p">(</span>
+    <span class="n">model</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">ExportConfig</span><span class="p">,</span>
+    <span class="n">compiler</span><span class="p">:</span> <span class="n">Compiler</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">control</span><span class="p">:</span> <span class="n">FmuValidationControl</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build and package one Model Exchange FMU.</span>
+
+<span class="sd">    :param model: VeraGrid symbolic model to export.</span>
+<span class="sd">    :param config: Model Exchange export settings.</span>
+<span class="sd">    :param compiler: Optional caller-owned compiler session.</span>
+<span class="sd">    :param control: Operation claimed before build preparation.</span>
+<span class="sd">    :return: Packaged FMU path.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">config</span><span class="o">.</span><span class="n">compile_binary</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Source-only FMU packaging is not implemented&quot;</span><span class="p">)</span>
+    <span class="n">snapshot</span> <span class="o">=</span> <span class="n">build_model_snapshot</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="n">flat_block</span> <span class="o">=</span> <span class="n">prepare_flat_block_for_me</span><span class="p">(</span><span class="n">snapshot</span><span class="p">)</span>
+    <span class="n">logic_entries</span> <span class="o">=</span> <span class="n">build_model_exchange_logic_entries</span><span class="p">(</span><span class="n">flat_block</span><span class="p">)</span>
+    <span class="n">export_model</span> <span class="o">=</span> <span class="n">build_model_exchange_model</span><span class="p">(</span><span class="n">flat_block</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">snapshot</span><span class="p">,</span> <span class="n">logic_entries</span><span class="p">)</span>
+    <span class="n">validate_model_exchange_model</span><span class="p">(</span><span class="n">export_model</span><span class="p">)</span>
+    <span class="n">source_dir</span><span class="p">,</span> <span class="n">build_dir</span><span class="p">,</span> <span class="n">staging_dir</span> <span class="o">=</span> <span class="n">ensure_model_exchange_layout</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+    <span class="n">automatic_build_root</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">build_dir</span> <span class="ow">is</span> <span class="kc">None</span>
+    <span class="n">build_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">source_dir</span><span class="o">.</span><span class="n">parent</span>
+    <span class="n">export_completed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">source_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">staging_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">prepare_fmu_staging_dir</span><span class="p">(</span><span class="n">staging_dir</span><span class="p">)</span>
+        <span class="n">emit_model_exchange_sources</span><span class="p">(</span><span class="n">export_model</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">source_dir</span><span class="p">)</span>
+        <span class="n">write_model_exchange_description</span><span class="p">(</span><span class="n">export_model</span><span class="p">,</span> <span class="n">staging_root</span> <span class="o">/</span> <span class="s2">&quot;modelDescription.xml&quot;</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">fmi_version</span><span class="p">)</span>
+        <span class="n">write_model_exchange_resources</span><span class="p">(</span><span class="n">export_model</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">staging_root</span> <span class="o">/</span> <span class="s2">&quot;resources&quot;</span><span class="p">)</span>
+        <span class="n">library_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">build_model_exchange_library</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">source_dir</span><span class="p">,</span> <span class="n">build_dir</span><span class="p">,</span> <span class="n">compiler</span><span class="p">)</span>
+        <span class="n">binaries_dir</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">staging_root</span> <span class="o">/</span> <span class="s2">&quot;binaries&quot;</span> <span class="o">/</span> <span class="n">binary_directory</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">target_platform</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">fmi_version</span><span class="p">)</span>
+        <span class="n">binaries_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">copy2</span><span class="p">(</span><span class="n">library_path</span><span class="p">,</span> <span class="n">binaries_dir</span> <span class="o">/</span> <span class="n">config</span><span class="o">.</span><span class="n">library_name</span><span class="p">)</span>
+        <span class="n">output_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">_package_validated_fmu</span><span class="p">(</span><span class="n">staging_root</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">control</span><span class="p">)</span>
+        <span class="n">export_completed</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">return</span> <span class="n">output_path</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">automatic_build_root</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">config</span><span class="o">.</span><span class="n">keep_build_dir</span><span class="p">:</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">build_root</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="ow">not</span> <span class="n">export_completed</span><span class="p">)</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

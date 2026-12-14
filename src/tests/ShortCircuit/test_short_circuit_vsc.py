@@ -18,7 +18,7 @@ def solve_with_autodiff(grid, pf_options):
     Solve the AC/DC power flow forcing the finite-difference Jacobian.
     """
     logger = vge.Logger()
-    nc = vge.compile_numerical_circuit_at(grid, t_idx=None,
+    nc = vge.compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None,
                                           use_stored_guess=pf_options.use_stored_guess,
                                           control_taps_modules=pf_options.control_taps_modules,
                                           control_taps_phase=pf_options.control_taps_phase,
@@ -162,7 +162,7 @@ def test_short_circuit_vsc_3buses():
     pf_options = PowerFlowOptions(solver_type=SolverType.NR,
                                   retry_with_other_methods=False,
                                   limit_i_vsc=False)
-    res_pf = vge.power_flow(grid=grid, options=pf_options)
+    res_pf = vge.power_flow(grid=grid, options=pf_options, scn_idx=0)
 
     # ------------------------------------------------------------------------------------------------------------------
     #   AC/DC Short-Circuit with converter's current limitation
@@ -201,7 +201,7 @@ def test_short_circuit_vsc_14buses():
     pf_options_1 = PowerFlowOptions(solver_type=SolverType.NR,
                                     retry_with_other_methods=False,
                                     limit_i_vsc=False)
-    res_pf = vge.power_flow(grid=grid, options=pf_options_1)
+    res_pf = vge.power_flow(grid=grid, options=pf_options_1, scn_idx=0)
 
     # ------------------------------------------------------------------------------------------------------------------
     #   AC/DC Short-Circuit with converter's current limitation
@@ -255,7 +255,7 @@ def test_short_circuit_vsc_14buses_disconnection():
                                     retry_with_other_methods=False,
                                     limit_i_vsc=False,
                                     verbose=1)
-    res_pf = vge.power_flow(grid=grid, options=pf_options_1)
+    res_pf = vge.power_flow(grid=grid, options=pf_options_1, scn_idx=0)
 
     # ------------------------------------------------------------------------------------------------------------------
     #   AC/DC Short-Circuit with converter's current limitation
@@ -297,7 +297,7 @@ def test_ieee14_droop_vsc():
     # ------------------------------------------------------------------------------------------------------------------
     pf_options_1 = PowerFlowOptions(solver_type=SolverType.NR,
                                     retry_with_other_methods=False)
-    res_pf = vge.power_flow(grid=grid, options=pf_options_1)
+    res_pf = vge.power_flow(grid=grid, options=pf_options_1, scn_idx=0)
 
     power_factory = np.array([
         1.000000, 0.956300, 0.902994, 0.929376, 0.940030, 0.925800, 0.916305, 0.903538, 0.906176, 0.911815, 0.931089, 0.920778, 0.908115,
@@ -327,7 +327,7 @@ def test_dgs_parse_droop_vsc():
     pf_options = PowerFlowOptions(solver_type=SolverType.NR,
                                   retry_with_other_methods=False,
                                   limit_i_vsc=False)
-    res_pf = vge.power_flow(grid=grid, options=pf_options)
+    res_pf = vge.power_flow(grid=grid, options=pf_options, scn_idx=0)
 
     # ------------------------------------------------------------------------------------------------------------------
     #   AC/DC Short-Circuit with converter's current limitation
@@ -372,7 +372,7 @@ def test_dgs_parse_external_grid_sc():
     pf_options = PowerFlowOptions(solver_type=SolverType.NR,
                                   retry_with_other_methods=False,
                                   limit_i_vsc=False)
-    res_pf = vge.power_flow(grid=grid, options=pf_options)
+    res_pf = vge.power_flow(grid=grid, options=pf_options, scn_idx=0)
 
     # ------------------------------------------------------------------------------------------------------------------
     #   AC/DC Short-Circuit with converter's current limitation
@@ -442,7 +442,7 @@ def test_dgs_parse_series_reactance_common_impedance():
     pf_options = PowerFlowOptions(solver_type=SolverType.NR,
                                   retry_with_other_methods=False,
                                   limit_i_vsc=False)
-    res_pf = vge.power_flow(grid=grid, options=pf_options)
+    res_pf = vge.power_flow(grid=grid, options=pf_options, scn_idx=0)
 
     power_factory = np.array([1.0, 0.952213, 0.984982])
 
@@ -466,7 +466,7 @@ def test_dgs_parse_ward_and_asynchronous():
     pf_options = PowerFlowOptions(solver_type=SolverType.NR,
                                   retry_with_other_methods=False,
                                   limit_i_vsc=False)
-    res_pf = vge.power_flow(grid=grid, options=pf_options)
+    res_pf = vge.power_flow(grid=grid, options=pf_options, scn_idx=0)
 
     power_factory = np.array([1.000000, 0.957572, 0.900533, 0.924925, 0.935334, 0.901947, 0.894802, 0.871036, 0.879566,
                               0.895132, 0.905419, 0.893265, 0.857225,

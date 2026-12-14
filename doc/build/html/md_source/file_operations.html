@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>💾 File loading and saving &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>💾 File loading and saving &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -51,9 +51,28 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">💾 File loading and saving</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-importing-exporting-serving-grid-files">0. Zero-to-Hero Guide: Importing, Exporting &amp; Serving Grid Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#conceptual-architectural-foundations">0.1 Conceptual &amp; Architectural Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-why-power-system-file-exchange-is-challenging">Level 1 — Why Power-System File Exchange Is Challenging</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-core-architecture-hub-and-spoke-conversion-via-multicircuit">Level 2 — Core Architecture: Hub-and-Spoke Conversion via <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-how-veragrid-implements-file-i-o-cgmes-result-export">Level 3 — How VeraGrid Implements File I/O, CGMES &amp; Result Export</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-common-pitfalls-best-practices">Level 4 — Common Pitfalls &amp; Best Practices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-prerequisites-checklist">Step 1 — Prerequisites Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-path-a-loading-exporting-in-the-veragrid-gui">Step 2 — Path A: Loading &amp; Exporting in the VeraGrid GUI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-path-b-python-file-i-o-cgmes-export-result-packaging">Step 3 — Path B: Python File I/O, CGMES Export &amp; Result Packaging</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-verification-next-steps">Step 4 — Verification &amp; Next Steps</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#api">API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#preserving-remedial-action-conditions">Preserving remedial action conditions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#loading-a-grid">Loading a grid</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#save-a-grid">Save a grid</a></li>
 </ul>
@@ -106,9 +125,13 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -126,7 +149,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -313,33 +336,187 @@ From there you may further edit or export in any of the supported formats.</p>
 <p>Some additional file settings are found at the Settings&gt;File tab:</p>
 <p><img alt="img" src="../_images/settings-file.png" /></p>
 <p>These are specially relevant for CGMES and raw/rawx formats.</p>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-importing-exporting-serving-grid-files">
+<h2>0. Zero-to-Hero Guide: Importing, Exporting &amp; Serving Grid Files<a class="headerlink" href="#zero-to-hero-guide-importing-exporting-serving-grid-files" title="Link to this heading"></a></h2>
+<p>This section walks you through VeraGrid’s multi-format import/export architecture—from loading PSS/e, Matpower, PowerFactory, UCTE, or CGMES files into <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> to exporting results and communicating with <code class="docutils literal notranslate"><span class="pre">VeraGridServer</span></code>.</p>
+<section id="conceptual-architectural-foundations">
+<h3>0.1 Conceptual &amp; Architectural Foundations<a class="headerlink" href="#conceptual-architectural-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-why-power-system-file-exchange-is-challenging">
+<h4>Level 1 — Why Power-System File Exchange Is Challenging<a class="headerlink" href="#level-1-why-power-system-file-exchange-is-challenging" title="Link to this heading"></a></h4>
+<p>Real-world grid models arrive in dozens of incompatible formats—PSS/e <code class="docutils literal notranslate"><span class="pre">.raw</span></code>/<code class="docutils literal notranslate"><span class="pre">.rawx</span></code> (versions 29–35), Matpower <code class="docutils literal notranslate"><span class="pre">.m</span></code>, PowerFactory <code class="docutils literal notranslate"><span class="pre">.dgs</span></code>, UCTE, PSLF <code class="docutils literal notranslate"><span class="pre">.epc</span></code>, ANAREDE <code class="docutils literal notranslate"><span class="pre">.pwf</span></code>, Eurostag <code class="docutils literal notranslate"><span class="pre">.ech</span></code>/<code class="docutils literal notranslate"><span class="pre">.dta</span></code>, IIDM, Excel, and multi-file CIM 16 / CGMES 2.4.15 &amp; 3.0 XML/ZIP archives—each with different conventions for per-unit bases, shunts, transformers, and time-series profiles.</p>
+</section>
+<section id="level-2-core-architecture-hub-and-spoke-conversion-via-multicircuit">
+<h4>Level 2 — Core Architecture: Hub-and-Spoke Conversion via <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code><a class="headerlink" href="#level-2-core-architecture-hub-and-spoke-conversion-via-multicircuit" title="Link to this heading"></a></h4>
+<p>VeraGrid uses a <strong>hub-and-spoke</strong> conversion model centered on its native <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> representation:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Format Family</p></th>
+<th class="head text-left"><p>Examples</p></th>
+<th class="head text-left"><p>Import / Export Behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Native VeraGrid</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">.veragrid</span></code>, SQLite, HDF5, JSON, Excel, scenario, delta</p></td>
+<td class="text-left"><p>Lossless native persistence of <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> and profiles (delta is read-only).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Standard Power-System</strong></p></td>
+<td class="text-left"><p>PSS/e <code class="docutils literal notranslate"><span class="pre">raw</span></code>/<code class="docutils literal notranslate"><span class="pre">rawx</span></code> (v29–35), Matpower <code class="docutils literal notranslate"><span class="pre">.m</span></code>, UCTE, PowerFactory <code class="docutils literal notranslate"><span class="pre">.dgs</span></code>, PSLF <code class="docutils literal notranslate"><span class="pre">.epc</span></code>, ANAREDE <code class="docutils literal notranslate"><span class="pre">.pwf</span></code></p></td>
+<td class="text-left"><p>Parsed into <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code>; <code class="docutils literal notranslate"><span class="pre">.dgs</span></code> and <code class="docutils literal notranslate"><span class="pre">.epc</span></code> exports/imports are not fully lossless.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>CIM / CGMES</strong></p></td>
+<td class="text-left"><p>CIM 16, CGMES 2.4.15 &amp; 3.0 (<code class="docutils literal notranslate"><span class="pre">.xml</span></code> lists or <code class="docutils literal notranslate"><span class="pre">.zip</span></code>)</p></td>
+<td class="text-left"><p>Multi-file XML/ZIP parsing; export uses <code class="docutils literal notranslate"><span class="pre">save_cgmes_file(...)</span></code> with a boundary set.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Optional Python Libraries</strong></p></td>
+<td class="text-left"><p>PandaPower (<code class="docutils literal notranslate"><span class="pre">.p</span></code>), PyPSA (<code class="docutils literal notranslate"><span class="pre">.nc</span></code>, <code class="docutils literal notranslate"><span class="pre">.hdf5</span></code>)</p></td>
+<td class="text-left"><p>Read-only (<code class="docutils literal notranslate"><span class="pre">.p</span></code>) or read/write (PyPSA) when <code class="docutils literal notranslate"><span class="pre">pandapower</span></code> / <code class="docutils literal notranslate"><span class="pre">pypsa</span></code> is installed.</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p><strong>Profile-aware export rule</strong>: Formats supporting time-series exports follow a uniform convention: <code class="docutils literal notranslate"><span class="pre">t_idx=None</span></code> exports snapshot values, <code class="docutils literal notranslate"><span class="pre">t_idx=0,</span> <span class="pre">1,</span> <span class="pre">...</span></code> exports a single time step, and <code class="docutils literal notranslate"><span class="pre">BatchZip</span></code> exports one independent file per time step inside a ZIP archive.</p></li>
+</ul>
+</section>
+<section id="level-3-how-veragrid-implements-file-i-o-cgmes-result-export">
+<h4>Level 3 — How VeraGrid Implements File I/O, CGMES &amp; Result Export<a class="headerlink" href="#level-3-how-veragrid-implements-file-i-o-cgmes-result-export" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Unified Python entry points</strong>: <code class="docutils literal notranslate"><span class="pre">gce.open_file(...)</span></code> accepts a single file path, a list of CGMES XML files, or a CGMES <code class="docutils literal notranslate"><span class="pre">.zip</span></code> archive; <code class="docutils literal notranslate"><span class="pre">gce.save_file(grid,</span> <span class="pre">path)</span></code> saves native and standard formats.</p></li>
+<li><p><strong>CGMES-specific tooling</strong>: For CGMES 2.4.15 / 3.0, <code class="docutils literal notranslate"><span class="pre">gce.save_cgmes_file(...)</span></code> takes a <code class="docutils literal notranslate"><span class="pre">cgmes_boundary_set_path</span></code>, <code class="docutils literal notranslate"><span class="pre">cgmes_version</span></code>, and optional <code class="docutils literal notranslate"><span class="pre">pf_results</span></code> (to populate the State Variables <code class="docutils literal notranslate"><span class="pre">SV</span></code> profile). For low-level inspection before conversion, <code class="docutils literal notranslate"><span class="pre">CgmesDataParser</span></code>, <code class="docutils literal notranslate"><span class="pre">CgmesCircuit</span></code>, and <code class="docutils literal notranslate"><span class="pre">Logger</span></code> expose raw assets such as <code class="docutils literal notranslate"><span class="pre">ACLineSegment_list</span></code>.</p></li>
+<li><p><strong>Result archiving &amp; remote server</strong>: <code class="docutils literal notranslate"><span class="pre">gce.export_drivers(...)</span></code> and <code class="docutils literal notranslate"><span class="pre">gce.export_results(...)</span></code> package simulation outputs into a ZIP of CSV files, while <code class="docutils literal notranslate"><span class="pre">VeraGridServer</span></code> (<code class="docutils literal notranslate"><span class="pre">veragridserver</span></code> on <code class="docutils literal notranslate"><span class="pre">https://localhost:8000</span></code>) accepts JSON payloads via <code class="docutils literal notranslate"><span class="pre">gather_model_as_jsons_for_communication(...)</span></code> and <code class="docutils literal notranslate"><span class="pre">send_json_data(...)</span></code>.</p></li>
+</ul>
+</section>
+<section id="level-4-common-pitfalls-best-practices">
+<h4>Level 4 — Common Pitfalls &amp; Best Practices<a class="headerlink" href="#level-4-common-pitfalls-best-practices" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Optional dependencies for <code class="docutils literal notranslate"><span class="pre">.p</span></code> and <code class="docutils literal notranslate"><span class="pre">.nc</span></code>/PyPSA <code class="docutils literal notranslate"><span class="pre">.hdf5</span></code></strong>: All formats except PandaPower (<code class="docutils literal notranslate"><span class="pre">.p</span></code>) and PyPSA (<code class="docutils literal notranslate"><span class="pre">.nc</span></code>, <code class="docutils literal notranslate"><span class="pre">.hdf5</span></code>) are handled natively; install <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pandapower</span></code> or <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pypsa</span></code> if you need those readers.</p></li>
+<li><p><strong>Non-lossless external conversions</strong>: Formats such as PowerFactory <code class="docutils literal notranslate"><span class="pre">.dgs</span></code> and PSLF <code class="docutils literal notranslate"><span class="pre">.epc</span></code> are not fully lossless—always review the conversion logs dialog (or <code class="docutils literal notranslate"><span class="pre">logger.print()</span></code>) after import.</p></li>
+<li><p><strong>CGMES boundary sets &amp; <code class="docutils literal notranslate"><span class="pre">Settings</span> <span class="pre">&gt;</span> <span class="pre">File</span></code></strong>: When importing or exporting CGMES or <code class="docutils literal notranslate"><span class="pre">raw</span></code>/<code class="docutils literal notranslate"><span class="pre">rawx</span></code>, check <strong>Settings</strong> <img class="math" src="../_images/math/8c8a765a28b30e31a1ab27a5df8aed228f8b57fb.svg" alt="\rightarrow"/> <strong>File</strong> in the GUI (and supply a valid boundary set for CGMES export).</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="step-1-prerequisites-checklist">
+<h4>Step 1 — Prerequisites Checklist<a class="headerlink" href="#step-1-prerequisites-checklist" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Verify your input format in the compatibility table above (and install <code class="docutils literal notranslate"><span class="pre">pandapower</span></code> or <code class="docutils literal notranslate"><span class="pre">pypsa</span></code> only if loading <code class="docutils literal notranslate"><span class="pre">.p</span></code> or <code class="docutils literal notranslate"><span class="pre">.nc</span></code>/PyPSA <code class="docutils literal notranslate"><span class="pre">.hdf5</span></code> files).</p></li>
+<li><p>For <strong>CGMES</strong> exports, locate your CGMES boundary set archive (<code class="docutils literal notranslate"><span class="pre">boundary.zip</span></code>).</p></li>
+<li><p>For <strong>client-server</strong> workflows, install <code class="docutils literal notranslate"><span class="pre">VeraGridServer</span></code> and start <code class="docutils literal notranslate"><span class="pre">veragridserver</span></code> (serves <code class="docutils literal notranslate"><span class="pre">https://localhost:8000</span></code>).</p></li>
+</ol>
+</section>
+<section id="step-2-path-a-loading-exporting-in-the-veragrid-gui">
+<h4>Step 2 — Path A: Loading &amp; Exporting in the VeraGrid GUI<a class="headerlink" href="#step-2-path-a-loading-exporting-in-the-veragrid-gui" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Load a grid</strong>: Drag and drop the grid file (or multiple CGMES XML/ZIP files) directly onto the VeraGrid window, or use the <strong>Open</strong> dialog.</p></li>
+<li><p><strong>Review conversion feedback</strong>: Inspect the logs dialog (and the dedicated CGMES information window when loading CGMES). Adjust format-specific options in <strong>Settings</strong> <img class="math" src="../_images/math/8c8a765a28b30e31a1ab27a5df8aed228f8b57fb.svg" alt="\rightarrow"/> <strong>File</strong> if needed.</p></li>
+<li><p><strong>Save or export</strong>: Save the converted model as a native <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> file for lossless future reloads, or export to any supported target format.</p></li>
+</ol>
+</section>
+<section id="step-3-path-b-python-file-i-o-cgmes-export-result-packaging">
+<h4>Step 3 — Path B: Python File I/O, CGMES Export &amp; Result Packaging<a class="headerlink" href="#step-3-path-b-python-file-i-o-cgmes-export-result-packaging" title="Link to this heading"></a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
+
+<span class="c1"># 1. Load a grid (single file, or list of CGMES XMLs / ZIP)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"path/to/grid.raw"</span><span class="p">)</span>
+<span class="c1"># cgmes_grid = gce.open_file(["grid_EQ.xml", "grid_TP.xml", "grid_SV.xml", "boundary.zip"])</span>
+
+<span class="c1"># 2. Save in native VeraGrid format</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">save_file</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="s2">"converted_grid.veragrid"</span><span class="p">)</span>
+
+<span class="c1"># 3. Run power flow and export to CGMES 2.4.15 (including SV profile)</span>
+<span class="n">pf_results</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">power_flow</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">save_cgmes_file</span><span class="p">(</span>
+    <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+    <span class="n">filename</span><span class="o">=</span><span class="s2">"exported_cgmes.zip"</span><span class="p">,</span>
+    <span class="n">cgmes_boundary_set_path</span><span class="o">=</span><span class="s2">"path/to/boundary_set.zip"</span><span class="p">,</span>
+    <span class="n">cgmes_version</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">CGMESVersions</span><span class="o">.</span><span class="n">v2_4_15</span><span class="p">,</span>
+    <span class="n">pf_results</span><span class="o">=</span><span class="n">pf_results</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># 4. Package simulation results into a ZIP of CSV files</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">export_results</span><span class="p">(</span><span class="n">results_list</span><span class="o">=</span><span class="p">[</span><span class="n">pf_results</span><span class="p">],</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">"pf_results.zip"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="step-4-verification-next-steps">
+<h4>Step 4 — Verification &amp; Next Steps<a class="headerlink" href="#step-4-verification-next-steps" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Check / Goal</p></th>
+<th class="head text-left"><p>Action</p></th>
+<th class="head text-left"><p>Expected Outcome</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Inspect conversion warnings</strong></p></td>
+<td class="text-left"><p>Review GUI logs dialog or <code class="docutils literal notranslate"><span class="pre">logger.print()</span></code> (for <code class="docutils literal notranslate"><span class="pre">CgmesCircuit</span></code>)</p></td>
+<td class="text-left"><p>Identifies any mapped/assumed parameters after import.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Verify round-trip integrity</strong></p></td>
+<td class="text-left"><p>Re-open <code class="docutils literal notranslate"><span class="pre">converted_grid.veragrid</span></code> with <code class="docutils literal notranslate"><span class="pre">gce.open_file(...)</span></code></p></td>
+<td class="text-left"><p>Bus/branch counts and power-flow results match the imported state.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Explore raw CGMES assets</strong></p></td>
+<td class="text-left"><p>Use <code class="docutils literal notranslate"><span class="pre">CgmesDataParser()</span></code> + <code class="docutils literal notranslate"><span class="pre">CgmesCircuit(...)</span></code></p></td>
+<td class="text-left"><p>Lets you inspect <code class="docutils literal notranslate"><span class="pre">ACLineSegment_list</span></code> before converting to <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
 <section id="api">
 <h2>API<a class="headerlink" href="#api" title="Link to this heading"></a></h2>
+<section id="preserving-remedial-action-conditions">
+<h3>Preserving remedial action conditions<a class="headerlink" href="#preserving-remedial-action-conditions" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">MultiCircuit.copy()</span></code> copies the complete circuit asset graph, including remedial
+action groups and actions. Copied conditions and actions reference the equipment,
+contingency groups and predecessor groups in the copied circuit. Diagram locations
+are also rebound to the copied equipment; edits to the copy remain independent
+from the source. Multiverse checkouts use the same copy operation.</p>
+<p><code class="docutils literal notranslate"><span class="pre">RemedialActionGroup</span></code> accepts <code class="docutils literal notranslate"><span class="pre">monitored_device</span></code>, <code class="docutils literal notranslate"><span class="pre">property_type</span></code>, <code class="docutils literal notranslate"><span class="pre">conn_group</span></code> and
+<code class="docutils literal notranslate"><span class="pre">remedial_action_dependency</span></code> in its constructor. The monitored equipment is assigned
+before its limit is validated. Incompatible device/limit combinations raise the
+same validation errors as assigning those properties explicitly.</p>
+<p>During native JSON or legacy DataFrame loading, <code class="docutils literal notranslate"><span class="pre">RemedialActionGroup</span></code> can receive
+a limit through <code class="docutils literal notranslate"><span class="pre">set_snapshot_value()</span></code> before its equipment reference resolves.
+The class keeps that limit pending and validates it when the monitored equipment
+is assigned; the generic reader does not need special handling for this class.
+An unresolved limit remains visible and cannot be evaluated as an unconditional
+group. Explicit assignments through <code class="docutils literal notranslate"><span class="pre">property_type</span></code> still validate immediately.
+Group rows and DataFrame columns do not need to be arranged in dependency order.
+These rules preserve serialized conditions; they do not reconstruct metadata
+that was already missing from an input file.</p>
+</section>
 <section id="loading-a-grid">
 <h3>Loading a grid<a class="headerlink" href="#loading-a-grid" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
 <span class="c1"># load a grid (.veragrid, .m (Matpower), .raw (PSS/e), .rawx (PSS/e), .epc (PSLF), .dgs (PowerFactory), .pwf (ANAREDE))</span>
-<span class="n">my_grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;my_file.veragrid&quot;</span><span class="p">)</span>
+<span class="n">my_grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_file.veragrid"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>In the case of CIM/CGMES, you may need to pass a list of files or a single zip file:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
 <span class="c1"># load a grid from many xml files</span>
-<span class="n">my_grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">([</span><span class="s2">&quot;grid_EQ.xml&quot;</span><span class="p">,</span> <span class="s2">&quot;grid_TP.xml&quot;</span><span class="p">,</span> <span class="s2">&quot;grid_SV.xml&quot;</span><span class="p">,</span> <span class="p">])</span>
+<span class="n">my_grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">([</span><span class="s2">"grid_EQ.xml"</span><span class="p">,</span> <span class="s2">"grid_TP.xml"</span><span class="p">,</span> <span class="s2">"grid_SV.xml"</span><span class="p">,</span> <span class="p">])</span>
 
 <span class="c1"># or from a single zip assumed to contain CGMES files</span>
-<span class="n">my_grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;my_cgmes_set_of_files.zip&quot;</span><span class="p">)</span>
+<span class="n">my_grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_cgmes_set_of_files.zip"</span><span class="p">)</span>
 
 <span class="c1"># or load a grid from a combination of xml and zip files assumed to be CGMES</span>
-<span class="n">my_grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">([</span><span class="s2">&quot;grid_EQ.xml&quot;</span><span class="p">,</span> <span class="s2">&quot;grid_TP.xml&quot;</span><span class="p">,</span> <span class="s2">&quot;grid_SV.xml&quot;</span><span class="p">,</span> <span class="s2">&quot;boundary.zip&quot;</span><span class="p">])</span>
+<span class="n">my_grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">([</span><span class="s2">"grid_EQ.xml"</span><span class="p">,</span> <span class="s2">"grid_TP.xml"</span><span class="p">,</span> <span class="s2">"grid_SV.xml"</span><span class="p">,</span> <span class="s2">"boundary.zip"</span><span class="p">])</span>
 </pre></div>
 </div>
 <p>If you need to explore the CGMEs assets before conversion, you’ll need to dive deeper in the API:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">fname</span> <span class="o">=</span> <span class="s2">&quot;tests/data/grids/CGMES_2_4_15/IEEE 118 Bus v2.zip&quot;</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="s2">"tests/data/grids/CGMES_2_4_15/IEEE 118 Bus v2.zip"</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Logger</span><span class="p">()</span>
 <span class="n">data_parser</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">CgmesDataParser</span><span class="p">()</span>
@@ -373,10 +550,10 @@ From there you may further edit or export in any of the supported formats.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
 <span class="c1"># load a grid</span>
-<span class="n">my_grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;my_file.veragrid&quot;</span><span class="p">)</span>
+<span class="n">my_grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_file.veragrid"</span><span class="p">)</span>
 
 <span class="c1"># save</span>
-<span class="n">gce</span><span class="o">.</span><span class="n">save_file</span><span class="p">(</span><span class="n">my_grid</span><span class="p">,</span> <span class="s2">&quot;my_file_2.veragrid&quot;</span><span class="p">)</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">save_file</span><span class="p">(</span><span class="n">my_grid</span><span class="p">,</span> <span class="s2">"my_file_2.veragrid"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>In the case of saving a model in CGMES mode, we need to specify some extra parameters.
@@ -384,15 +561,15 @@ To simplify we can use the API function <code class="docutils literal notranslat
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
 <span class="c1"># load a grid</span>
-<span class="n">my_grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;my_file.veragrid&quot;</span><span class="p">)</span>
+<span class="n">my_grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_file.veragrid"</span><span class="p">)</span>
 
 <span class="c1"># run power flow (this is optional and it is used to generate the SV profile)</span>
 <span class="n">pf_results</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">power_flow</span><span class="p">(</span><span class="n">my_grid</span><span class="p">)</span>
 
 <span class="c1"># save the grid in CGMES mode</span>
 <span class="n">gce</span><span class="o">.</span><span class="n">save_cgmes_file</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">my_grid</span><span class="p">,</span>
-                    <span class="n">filename</span><span class="o">=</span><span class="s2">&quot;My_cgmes_model.zip&quot;</span><span class="p">,</span>
-                    <span class="n">cgmes_boundary_set_path</span><span class="o">=</span><span class="s2">&quot;path_to_the_boundary_set.zip&quot;</span><span class="p">,</span>
+                    <span class="n">filename</span><span class="o">=</span><span class="s2">"My_cgmes_model.zip"</span><span class="p">,</span>
+                    <span class="n">cgmes_boundary_set_path</span><span class="o">=</span><span class="s2">"path_to_the_boundary_set.zip"</span><span class="p">,</span>
                     <span class="n">cgmes_version</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">CGMESVersions</span><span class="o">.</span><span class="n">v2_4_15</span><span class="p">,</span>
                     <span class="n">pf_results</span><span class="o">=</span><span class="n">pf_results</span><span class="p">)</span>
 
@@ -455,35 +632,35 @@ bus-branch steady-state case and you want to preserve most of the transmission-m
 <p>Loading:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;network.raw&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"network.raw"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Saving one selected time point:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;network.veragrid&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"network.veragrid"</span><span class="p">)</span>
 
 <span class="n">options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">FileSavingOptions</span><span class="p">(</span>
     <span class="n">file_type</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">FileType</span><span class="o">.</span><span class="n">PSSE_raw</span><span class="p">,</span>
-    <span class="n">raw_version</span><span class="o">=</span><span class="s2">&quot;35&quot;</span><span class="p">,</span>
+    <span class="n">raw_version</span><span class="o">=</span><span class="s2">"35"</span><span class="p">,</span>
     <span class="n">t_idx</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;network_t3.raw&quot;</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">"network_t3.raw"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>Saving the full profile as a zip package:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;network.veragrid&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"network.veragrid"</span><span class="p">)</span>
 
 <span class="n">batch_options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">FileSavingOptions</span><span class="p">(</span>
     <span class="n">file_type</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">FileType</span><span class="o">.</span><span class="n">PSSE_rawx</span><span class="p">,</span>
-    <span class="n">raw_version</span><span class="o">=</span><span class="s2">&quot;35&quot;</span><span class="p">,</span>
+    <span class="n">raw_version</span><span class="o">=</span><span class="s2">"35"</span><span class="p">,</span>
     <span class="n">psse_export_mode</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">PsseExportMode</span><span class="o">.</span><span class="n">BatchZip</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;network_profiles.zip&quot;</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">batch_options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">"network_profiles.zip"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">batch_options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 </pre></div>
 </div>
 </section>
@@ -513,7 +690,7 @@ patterns.</p>
 <h4>Example<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;network.pwf&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"network.pwf"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -533,15 +710,45 @@ This is useful, but it is not a lossless import of the full PowerFactory project
 </ul>
 <p>So DGS import is best understood as “bring the electrical model into VeraGrid”, not “reproduce the full
 PowerFactory project database exactly”.</p>
+<p>For balanced AC/DC power flow, native <code class="docutils literal notranslate"><span class="pre">ElmVsc</span></code> converters retain their AC,
+positive DC and negative DC terminals. DC voltage targets are converted from
+the converter’s pole-to-pole voltage base to the connected bus base. Two-level
+converters do not use stored MMC arm parameters. A supported remote Q reference
+uses the existing converter control and the measured passive-branch flow;
+solved PowerFactory powers are not substituted for configured targets.
+The current native <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> loader does not restore VSC control references
+to transformers. For these remote Q cases, import the DGS again before solving;
+reopening a saved native file loses the measurement reference. At an empty
+two-branch boundary, a closed ideal AC switch’s terminal powers and currents
+are recovered by KCL after topology reduction.</p>
+<p>Three-phase <code class="docutils literal notranslate"><span class="pre">ElmVac</span></code> voltage sources use an <code class="docutils literal notranslate"><span class="pre">ExternalGrid</span></code> reference at the source.
+When the export declares series impedance, it is retained between the source
+and its terminal. Two-terminal <code class="docutils literal notranslate"><span class="pre">ElmDcibi</span></code> sources with zero internal conductance and
+capacitance become paired fixed-axis <code class="docutils literal notranslate"><span class="pre">CurrentInjection</span></code> devices. Their currents
+retain their signs on negative DC poles. Explicit DC <code class="docutils literal notranslate"><span class="pre">ElmSind</span></code> resistance data
+are converted from ohms to the existing <code class="docutils literal notranslate"><span class="pre">DcLine</span></code> representation. Blocked IGBT
+valves with no leakage or antiparallel conduction become open switches; DC
+capacitors with zero conductance also remain open in steady state. These static
+equivalents do not represent semiconductor switching or capacitor dynamics.</p>
+<p>An isolated floating DC pole pair receives a mathematical voltage reference
+when its current balance and absence of earth connections permit it. This does
+not change the buses’ physical grounding. Unreferenced disconnected chopper
+nodes do not have uniquely determined absolute potentials.</p>
+<p>Scalar line records declaring <code class="docutils literal notranslate"><span class="pre">ElmLne.i_dist=1</span></code> are converted to their exact
+distributed-parameter equivalent pi circuit at the exported length. The existing
+line R/X/G/B parameters carry that equivalent; <code class="docutils literal notranslate"><span class="pre">i_dist=0</span></code> retains the ordinary
+pi circuit.</p>
 <p>Without explicit VSC import, voltage-droop <code class="docutils literal notranslate"><span class="pre">ElmSvs</span></code> elements (<code class="docutils literal notranslate"><span class="pre">i_ctrl=1</span></code>, <code class="docutils literal notranslate"><span class="pre">i_droop!=0</span></code>)
-become <span class="xref myst">StaticGenerator</span> devices in Q-V droop mode.
-<code class="docutils literal notranslate"><span class="pre">Srated</span></code>, <code class="docutils literal notranslate"><span class="pre">ddroop</span></code> and <code class="docutils literal notranslate"><span class="pre">usetp</span></code> retain the existing VSC curve’s rating, percentage
-and local voltage reference; P/Q references remain zero. Positive-sequence and
-ABC power flow evaluate this curve inside the nonlinear solve; ABC uses <code class="docutils literal notranslate"><span class="pre">abs(U1)</span></code>
-and positive-sequence current. Other SVC modes and the explicit VSC import route
-keep their existing mappings. The voltage clamps are 0.9 and 1.1 pu by default;
-the VSC curve currently does not clip reactive power. Native <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> files
-retain these settings; DGS export does not yet represent this static-generator control.</p>
+become <span class="xref myst">ControllableShunt</span> devices in Q-V droop mode.
+<code class="docutils literal notranslate"><span class="pre">Srated</span></code> and <code class="docutils literal notranslate"><span class="pre">ddroop</span></code> set <code class="docutils literal notranslate"><span class="pre">Qdroop</span> <span class="pre">=</span> <span class="pre">100</span> <span class="pre">*</span> <span class="pre">Srated</span> <span class="pre">/</span> <span class="pre">ddroop</span></code>. The capacitor and
+reactor bank define the susceptance limits. The DGS control node and voltage target
+set the reference. Positive-sequence power flow supports remote voltage measurement.
+ABC power flow uses local <code class="docutils literal notranslate"><span class="pre">abs(U1)</span></code> and adjusts one physical AB/BC/CA susceptance,
+which retains I2 and blocks terminal I0. The explicit VSC import route uses its
+converter droop settings. Native <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> files retain the shunt settings.
+The reverse DGS exporter does not yet represent this shunt droop control.
+Reimport the original DGS to replace older SVC equivalents saved as static generators;
+generic static generators and batteries with droop keep their existing current-source model.</p>
 <p>Voltage-controlled <code class="docutils literal notranslate"><span class="pre">ElmSvs</span></code> without droop remains a
 <span class="xref myst">ControllableShunt</span>, with its physical AB/BC/CA connection.
 Continuous ABC shunts now regulate <code class="docutils literal notranslate"><span class="pre">abs(U1)</span></code> by adjusting a common susceptance, so phase
@@ -549,6 +756,10 @@ voltage magnitudes can differ. The bank’s available capacitor/reactor data det
 the nominal susceptance limits using the same range as the existing VSC import route;
 native <code class="docutils literal notranslate"><span class="pre">qmin</span></code> alone is a single capacitor step. Reimport the DGS to refresh those limits
 and the connection. The control uses existing solvers and Jacobian routines.</p>
+<p>Discrete controllable shunts use their actual cumulative step admittance in ABC;
+step zero contributes exactly zero. Each device occupies its own NABC block.
+Locked shunts retain explicit phase admittances when supplied, otherwise they use
+the scalar G/B value and their connection.</p>
 <p>Without explicit VSC import, <code class="docutils literal notranslate"><span class="pre">ElmGenstat</span></code> elements with <code class="docutils literal notranslate"><span class="pre">av_mode=constv</span></code>, including wind units,
 use the existing PV generator model and retain their active-power and voltage setpoints.
 All PV generators in three-phase power flow regulate <code class="docutils literal notranslate"><span class="pre">abs(U1)</span></code> to <code class="docutils literal notranslate"><span class="pre">Vset</span></code>, where
@@ -567,20 +778,28 @@ capability. Remote U1 control and missing phases are rejected explicitly.</p>
 <p>U1 generators automatically use <code class="docutils literal notranslate"><span class="pre">R2</span> <span class="pre">+</span> <span class="pre">j*X2</span></code>. The existing <code class="docutils literal notranslate"><span class="pre">conn</span></code> property determines
 the homopolar response: <strong>Yg</strong> uses <code class="docutils literal notranslate"><span class="pre">R0</span> <span class="pre">+</span> <span class="pre">j*X0</span></code>, whereas <strong>Y</strong> and <strong>D</strong> block terminal
 zero-sequence current. There are no separate switches for using the impedances. All
-required impedances are in system-base pu and must be finite and nonzero; missing data
-and legacy near-zero short-circuit placeholders are rejected before the U1 calculation.
+required impedances are finite and in system-base pu. Impedance magnitudes below
+1e-12 pu are treated as ideal. An ideal Z0 imposes U0 = 0 for Yg, and an ideal Z2
+imposes U2 = 0 for any supported connection. Terminal KCL determines the ideal
+source currents. Nonfinite required impedances are rejected before the U1 calculation.
 Supply physical sequence data for three-phase voltage-controlled generators. The explicit
 neutral connection <strong>Yn</strong> is not supported by this U1 controller and is rejected rather
 than interpreted as a direct earth connection. Connection and impedance data persist
 in native VeraGrid files. Balanced positive-sequence power flow and the ideal ABC slack
 retain their existing equations.</p>
 <p>The ABC solver reuses the Fortescue transformation to form the passive admittance
-<code class="docutils literal notranslate"><span class="pre">Yabc</span> <span class="pre">=</span> <span class="pre">T</span> <span class="pre">*</span> <span class="pre">diag(Y0,</span> <span class="pre">0,</span> <span class="pre">Y2)</span> <span class="pre">*</span> <span class="pre">inverse(T)</span></code>, with <code class="docutils literal notranslate"><span class="pre">Y2</span> <span class="pre">=</span> <span class="pre">1/Z2</span></code> and <code class="docutils literal notranslate"><span class="pre">Y0</span> <span class="pre">=</span> <span class="pre">1/Z0</span></code> for Yg,
-or <code class="docutils literal notranslate"><span class="pre">Y0</span> <span class="pre">=</span> <span class="pre">0</span></code> for Y/D. It adds <code class="docutils literal notranslate"><span class="pre">-Yabc</span> <span class="pre">*</span> <span class="pre">Uabc</span></code> to the controlled positive-sequence
+<code class="docutils literal notranslate"><span class="pre">Yabc</span> <span class="pre">=</span> <span class="pre">T</span> <span class="pre">*</span> <span class="pre">diag(Y0,</span> <span class="pre">0,</span> <span class="pre">Y2)</span> <span class="pre">*</span> <span class="pre">inverse(T)</span></code>. It uses <code class="docutils literal notranslate"><span class="pre">Y2</span> <span class="pre">=</span> <span class="pre">1/Z2</span></code> and, for Yg,
+<code class="docutils literal notranslate"><span class="pre">Y0</span> <span class="pre">=</span> <span class="pre">1/Z0</span></code> when the corresponding impedance magnitude is at least 1e-12 pu.
+It adds <code class="docutils literal notranslate"><span class="pre">-Yabc</span> <span class="pre">*</span> <span class="pre">Uabc</span></code> to the controlled positive-sequence
 current. The positive-sequence source compensates the powers absorbed by these passive
 responses so that the specified P and solved/limited Q remain <strong>total terminal powers</strong>.
 The positive-sequence PV source is not replaced by a passive <code class="docutils literal notranslate"><span class="pre">1/Z1</span></code> shunt. A blocked
-zero-sequence path means <code class="docutils literal notranslate"><span class="pre">Y0</span> <span class="pre">=</span> <span class="pre">0</span></code>, not <code class="docutils literal notranslate"><span class="pre">Z0</span> <span class="pre">=</span> <span class="pre">0</span></code>.</p>
+zero-sequence path means <code class="docutils literal notranslate"><span class="pre">Y0</span> <span class="pre">=</span> <span class="pre">0</span></code> with no U0 constraint. For an ideal impedance the ABC
+formulation eliminates the unknown sequence current from KCL and sets the
+corresponding sequence voltage to zero. This is a physical source condition, distinct
+from choosing a reference for a floating voltage mode. Colocated ideal sources share
+one condition per sequence, and KCL determines their total current in that sequence.
+The ideal current contributes no terminal power because its sequence voltage is zero.</p>
 <p>Fixed-PQ <code class="docutils literal notranslate"><span class="pre">ElmGenstat</span></code> devices imported as <code class="docutils literal notranslate"><span class="pre">StaticGenerator</span></code> use the same connection
 and impedance conversion. Without explicit phase powers, ABC injects positive-sequence
 current from P1/Q1 and adds passive I2 and connection-dependent I0. This matches the
@@ -595,9 +814,10 @@ Their connection and sequence impedances use the same conversion as other
 I0/I2 response, following the fixed-PQ convention above. Positive P discharges into
 the network; negative P charges. Manually created voltage-controlled batteries
 reuse the generator U1 controller and its total-terminal-power convention, including
-Q limits and colocated generators/shunts. Supply finite, nonzero Z2 and, for Yg, Z0
-for both battery modes. The storage identity, energy parameters and profiles remain
-available; this snapshot electrical model does not simulate state-of-charge evolution.</p>
+Q limits and colocated generators/shunts. Both battery modes use the same finite
+impedance and ideal U0/U2 rules for their connection. The storage identity, energy
+parameters and profiles remain available; this snapshot electrical model does not
+simulate state-of-charge evolution.</p>
 <p>Storage records with <code class="docutils literal notranslate"><span class="pre">av_mode=vdroop</span></code> instead become <code class="docutils literal notranslate"><span class="pre">StaticGenerator</span></code> devices with
 the existing Q-V droop control by default. They retain P/Q, <code class="docutils literal notranslate"><span class="pre">sgn</span></code>, <code class="docutils literal notranslate"><span class="pre">usetp</span></code>, <code class="docutils literal notranslate"><span class="pre">ddroop</span></code>,
 the <code class="docutils literal notranslate"><span class="pre">usp_min</span></code>/<code class="docutils literal notranslate"><span class="pre">usp_max</span></code> voltage clamps, connection and sequence impedances.
@@ -614,17 +834,48 @@ for each parallel machine. <code class="docutils literal notranslate"><span clas
 equivalent, and retains <code class="docutils literal notranslate"><span class="pre">I0=0</span></code> even when Z0 data exist. <code class="docutils literal notranslate"><span class="pre">3PH-E</span></code> (<code class="docutils literal notranslate"><span class="pre">phtech=1</span></code>) with
 <code class="docutils literal notranslate"><span class="pre">nneutral=0</span></code> maps to <strong>Yg</strong>. Explicit terminal/separate neutral connections map to <strong>Yn</strong>
 with an import warning and are rejected by the U1 calculation. Missing connection data
-or missing/invalid impedance data also produce import warnings; required impedances
-must be completed before running U1 power flow. Other phase technologies and externally
+or missing/invalid impedance data also produce import warnings. In the generator
+and battery models, any impedance left at a finite near-zero default receives the
+ideal treatment described above. Supply verified impedances to reproduce the
+physical sequence response. Other phase technologies and externally
 controlled negative-sequence currents are outside this passive three-phase model.</p>
+<p>For synchronous machines (<code class="docutils literal notranslate"><span class="pre">ElmSym</span></code> / <code class="docutils literal notranslate"><span class="pre">TypSym</span></code>), export <code class="docutils literal notranslate"><span class="pre">nslty</span></code>, <code class="docutils literal notranslate"><span class="pre">r0sy</span></code>, <code class="docutils literal notranslate"><span class="pre">x0sy</span></code>,
+<code class="docutils literal notranslate"><span class="pre">r2sy</span></code> and <code class="docutils literal notranslate"><span class="pre">x2sy</span></code> from the type, and <code class="docutils literal notranslate"><span class="pre">cgnd</span></code>, <code class="docutils literal notranslate"><span class="pre">iintgnd</span></code>, <code class="docutils literal notranslate"><span class="pre">resy</span></code>, <code class="docutils literal notranslate"><span class="pre">xesy</span></code> and <code class="docutils literal notranslate"><span class="pre">bus1n</span></code>
+from the element. The element variable identifiers are <code class="docutils literal notranslate"><span class="pre">e:cgnd</span></code>, <code class="docutils literal notranslate"><span class="pre">e:iintgnd</span></code>,
+<code class="docutils literal notranslate"><span class="pre">e:resy</span></code>, <code class="docutils literal notranslate"><span class="pre">e:xesy</span></code> and <code class="docutils literal notranslate"><span class="pre">e:bus1n</span></code>. All sequence impedances are converted using
+<code class="docutils literal notranslate"><span class="pre">Z_system</span> <span class="pre">=</span> <span class="pre">Z_machine</span> <span class="pre">*</span> <span class="pre">Sbase/sgn</span> <span class="pre">*</span> <span class="pre">(ugn/Vnom_bus)^2</span></code>.
+For a grounded YN machine without an explicit neutral conductor, the importer adds
+<code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">*</span> <span class="pre">(resy</span> <span class="pre">+</span> <span class="pre">j*xesy)</span> <span class="pre">/</span> <span class="pre">Zbase_bus</span></code> to Z0; <code class="docutils literal notranslate"><span class="pre">resy</span></code> and <code class="docutils literal notranslate"><span class="pre">xesy</span></code> are in ohms.
+D and isolated Y block terminal I0. An explicit neutral remains unsupported by the
+U1 controller. Older exports with missing connection/grounding fields retain the
+legacy grounded assumption with a warning. An exported zero impedance is preserved
+as zero, distinct from an absent field; it is not replaced with an assumed value.</p>
+<p>In ABC power flow, synchronous PQ machines use the same sequence response as PV
+machines. For impedance magnitudes at least 1e-12 pu, <code class="docutils literal notranslate"><span class="pre">I2</span> <span class="pre">=</span> <span class="pre">-U2/Z2</span></code> and, for Yg,
+<code class="docutils literal notranslate"><span class="pre">I0</span> <span class="pre">=</span> <span class="pre">-U0/Z0_effective</span></code>. An ideal impedance sets the corresponding sequence voltage
+to zero according to the connection rules above.
+The positive-sequence current preserves <strong>total terminal P/Q</strong>: in system pu,
+<code class="docutils literal notranslate"><span class="pre">S1</span> <span class="pre">=</span> <span class="pre">(P</span> <span class="pre">+</span> <span class="pre">j*Q)/Sbase</span> <span class="pre">-</span> <span class="pre">U0*conj(I0)</span> <span class="pre">-</span> <span class="pre">U2*conj(I2)</span></code> and <code class="docutils literal notranslate"><span class="pre">I1</span> <span class="pre">=</span> <span class="pre">conj(S1/U1)</span></code>.
+PQ fixes P and Q; PV instead solves Q to meet the U1 setpoint. This differs from
+the positive-sequence power convention of fixed-Q <code class="docutils literal notranslate"><span class="pre">ElmGenstat</span></code>/storage equivalents.
+Both synchronous modes require valid passive sequence impedances for the actual
+connection; selecting PQ does not bypass those checks or create an earth path.</p>
 <p>An older DGS without these optional columns cannot reproduce the corresponding sequence
-response; re-export the required fields or supply verified data manually. Missing or
-invalid required impedances produce a diagnostic identifying
-<strong>Z0 or Z2</strong>, the affected generator and the resistance/reactance fields to check.
+response. Re-export the required fields or supply verified data manually. The
+importer warns about missing or invalid data. The three-phase solver identifies
+<strong>Z0 or Z2</strong>, the affected generator and the resistance/reactance fields to check
+when a required impedance is nonfinite.
 The three-phase GUI displays the simulation error log instead of suggesting a missing
-slack when the engine has reported such an error. DGS reactive-limit import behaviour
-is unchanged; inspect the imported generator’s Q limits
-before enabling them. These additions do not establish complete PowerFactory equivalence
+slack when the engine has reported such an error.</p>
+<p>Synchronous fixed reactive limits <code class="docutils literal notranslate"><span class="pre">q_min/q_max</span></code> are in pu on the machine’s nominal
+<code class="docutils literal notranslate"><span class="pre">sgn</span></code> (MVA), so the importer multiplies them by <code class="docutils literal notranslate"><span class="pre">sgn</span></code>, independently of <code class="docutils literal notranslate"><span class="pre">qgini</span></code>
+and the system base. <code class="docutils literal notranslate"><span class="pre">iqtype=1</span></code> selects the type limits; otherwise the element
+limits apply. Explicit zero limits remain zero. Parallel machines retain these
+per-machine limits. Export <code class="docutils literal notranslate"><span class="pre">ElmSym.iqtype</span></code> and <code class="docutils literal notranslate"><span class="pre">q_min/q_max</span></code> from both <code class="docutils literal notranslate"><span class="pre">ElmSym</span></code>
+and <code class="docutils literal notranslate"><span class="pre">TypSym</span></code> to preserve that selection. If the type is missing, the importer warns and retains the
+raw limits, which must be checked before enabling Q-limit control. This conversion
+does not add support for capability curves or enable limits that were disabled
+in the load-flow settings. These additions do not establish complete PowerFactory equivalence
 for other equipment or control functions.</p>
 <p>Lines defined by <code class="docutils literal notranslate"><span class="pre">TypLne</span></code> sequence parameters use the line length, connected-bus voltage base
 and system power base for both scalar parameters and ABC matrices. Capacitance inputs use
@@ -669,24 +920,37 @@ Validate machine reactive power as well as bus voltages: a colocated voltage reg
 can hide an incorrect machine Q. The general ABC device-Q result partition remains
 unimplemented; its zero-filled per-generator tables are not machine Q measurements.</p>
 <p>For three-phase two-winding transformers, <code class="docutils literal notranslate"><span class="pre">TypTr2.nt2ag</span></code> is imported as
-<code class="docutils literal notranslate"><span class="pre">vector_group_number</span></code> (0 to 11). In ABC power flow it specifies the <strong>total</strong>
+<code class="docutils literal notranslate"><span class="pre">vector_group_number</span></code> (0 to 11). In ABC and positive-sequence power flow it specifies the <strong>total</strong>
 positive-sequence HV-to-LV lag in steps of 30 degrees, rather than an additional
 shift on top of the winding connection. Clock 0 therefore gives no structural
 shift, including for Y-D and D-Y connections; clock 1 gives a 30-degree lag and
-clock 11 a 30-degree lead. The negative sequence rotates in the opposite direction.
-The existing zero-sequence connection and neutral paths are preserved. The clock
+clock 11 a 30-degree lead. In ABC the negative sequence rotates in the opposite direction,
+preserving the zero-sequence connection and neutral paths. The clock
 direction is reversed when LV is the from terminal, and the existing <code class="docutils literal notranslate"><span class="pre">tap_phase</span></code>
 remains separate. Applying a transformer catalogue template also copies its clock.
-This corrects the previous ABC behaviour, which ignored the clock and imposed an
-implicit winding shift. Single-phase transformer primitives and the balanced
-power-flow equations are unchanged.</p>
+The shared <code class="docutils literal notranslate"><span class="pre">get_clock_phase()</span></code> derives the oriented angle from this existing field.
+Positive-sequence compilation stores that derived fixed angle in passive branch data;
+the electrical tap angle is its sum with the existing changer angle. Changer profiles,
+limits, discrete positions, OPF results supplied to a power flow and reported changer angles retain their own
+reference. The full control formulation reuses this same sum for admittances and
+derivative inputs, including branches with fixed changer settings. Single-phase
+transformer primitives retain their existing winding representation.
+The current Linear AC (<code class="docutils literal notranslate"><span class="pre">LACPF</span></code>) approximation does not represent fixed clock
+displacements and rejects active transformers with a nonzero clock explicitly;
+use Newton-Raphson or Linear (DC) power flow for these models.</p>
+<p>On a fresh ABC solve, the solver propagates initial angles from the slack buses
+using the positive-sequence projections of the existing NABC terminal admittance
+blocks. This accounts for transformer clocks and taps, including the 3W arms.
+It supplies only an initial guess: network equations and Jacobians are unchanged.
+Explicit voltage guesses and <code class="docutils literal notranslate"><span class="pre">use_stored_guess=True</span></code> bypass this initialization.</p>
 <p>Three-winding transformers use their existing internal bus and three <code class="docutils literal notranslate"><span class="pre">Winding</span></code>
 branches in ABC power flow. Export <code class="docutils literal notranslate"><span class="pre">TypTr3.uk0hm</span></code>, <code class="docutils literal notranslate"><span class="pre">uk0ml</span></code>, <code class="docutils literal notranslate"><span class="pre">uk0hl</span></code> and
 <code class="docutils literal notranslate"><span class="pre">ur0hm</span></code>, <code class="docutils literal notranslate"><span class="pre">ur0ml</span></code>, <code class="docutils literal notranslate"><span class="pre">ur0hl</span></code> to preserve the separate zero-sequence leakage data.
 The pairwise percentages are converted on the smaller rating of each pair before
 forming the star equivalent. Negative-sequence leakage uses <code class="docutils literal notranslate"><span class="pre">Z2</span> <span class="pre">=</span> <span class="pre">Z1</span></code> for this
 passive PF model. Each winding clock is its terminal lag relative to the common
-internal reference, so terminal-to-terminal shifts are clock differences.
+internal reference, so terminal-to-terminal shifts are clock differences in both
+ABC and positive-sequence power flow.
 The existing winding fields retain these values when saving a native model;
 DGS export reconstructs the zero-sequence pairwise tests and connections.
 See <span class="xref myst">Transformer3W</span> for supported connections and limits.</p>
@@ -735,13 +999,13 @@ DGS export from VeraGrid does not currently reconstruct these <code class="docut
 <p>Loading:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;network.dgs&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"network.dgs"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Saving one selected time point:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;network.veragrid&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"network.veragrid"</span><span class="p">)</span>
 
 <span class="n">single_options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">FileSavingOptions</span><span class="p">(</span>
     <span class="n">file_type</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">FileType</span><span class="o">.</span><span class="n">DGS</span><span class="p">,</span>
@@ -749,20 +1013,20 @@ DGS export from VeraGrid does not currently reconstruct these <code class="docut
     <span class="n">t_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;network_t0.dgs&quot;</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">single_options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">"network_t0.dgs"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">single_options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>Saving the full profile:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;network.veragrid&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"network.veragrid"</span><span class="p">)</span>
 
 <span class="n">batch_options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">FileSavingOptions</span><span class="p">(</span>
     <span class="n">file_type</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">FileType</span><span class="o">.</span><span class="n">DGS</span><span class="p">,</span>
     <span class="n">dgs_export_mode</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">DgsExportMode</span><span class="o">.</span><span class="n">BatchZip</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;network_profiles.zip&quot;</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">batch_options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">"network_profiles.zip"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">batch_options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 </pre></div>
 </div>
 </section>
@@ -813,13 +1077,13 @@ non-canonical real-world variants.</p>
 <p>Loading:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;network.uct&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"network.uct"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Saving one snapshot:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;network.veragrid&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"network.veragrid"</span><span class="p">)</span>
 
 <span class="n">single_options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">FileSavingOptions</span><span class="p">(</span>
     <span class="n">file_type</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">FileType</span><span class="o">.</span><span class="n">UCTE</span><span class="p">,</span>
@@ -827,20 +1091,20 @@ non-canonical real-world variants.</p>
     <span class="n">t_idx</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;network_snapshot.uct&quot;</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">single_options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">"network_snapshot.uct"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">single_options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>Saving the whole profile:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;network.veragrid&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"network.veragrid"</span><span class="p">)</span>
 
 <span class="n">batch_options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">FileSavingOptions</span><span class="p">(</span>
     <span class="n">file_type</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">FileType</span><span class="o">.</span><span class="n">UCTE</span><span class="p">,</span>
     <span class="n">ucte_export_mode</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">UcteExportMode</span><span class="o">.</span><span class="n">BatchZip</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;network_profiles.zip&quot;</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">batch_options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">"network_profiles.zip"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">batch_options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 </pre></div>
 </div>
 </section>
@@ -885,13 +1149,13 @@ MATLAB-side modeling pattern surrounding them.</p>
 <p>Loading:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;case14.matpower&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"case14.matpower"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Saving one selected time point:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;network.veragrid&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"network.veragrid"</span><span class="p">)</span>
 
 <span class="n">single_options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">FileSavingOptions</span><span class="p">(</span>
     <span class="n">file_type</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">FileType</span><span class="o">.</span><span class="n">Matpower</span><span class="p">,</span>
@@ -899,20 +1163,20 @@ MATLAB-side modeling pattern surrounding them.</p>
     <span class="n">t_idx</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;network_t5.m&quot;</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">single_options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">"network_t5.m"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">single_options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>Saving the whole profile:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;network.veragrid&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"network.veragrid"</span><span class="p">)</span>
 
 <span class="n">batch_options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">FileSavingOptions</span><span class="p">(</span>
     <span class="n">file_type</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">FileType</span><span class="o">.</span><span class="n">Matpower</span><span class="p">,</span>
     <span class="n">matpower_export_mode</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">MatpowerExportMode</span><span class="o">.</span><span class="n">BatchZip</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;network_profiles.zip&quot;</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">batch_options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">"network_profiles.zip"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">batch_options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 </pre></div>
 </div>
 </section>
@@ -1078,18 +1342,18 @@ The exporter exposes the following profile registries today.</p>
 <p>Loading a CGMES package:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;cgmes_model.zip&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"cgmes_model.zip"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Saving one selected time point with SV:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;network.veragrid&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"network.veragrid"</span><span class="p">)</span>
 <span class="n">pf_results</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">power_flow</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
 
 <span class="n">single_options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">FileSavingOptions</span><span class="p">(</span>
     <span class="n">file_type</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">FileType</span><span class="o">.</span><span class="n">CGMES</span><span class="p">,</span>
-    <span class="n">cgmes_boundary_set</span><span class="o">=</span><span class="s2">&quot;boundary_set.zip&quot;</span><span class="p">,</span>
+    <span class="n">cgmes_boundary_set</span><span class="o">=</span><span class="s2">"boundary_set.zip"</span><span class="p">,</span>
     <span class="n">cgmes_version</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">CGMESVersions</span><span class="o">.</span><span class="n">v3_0_0</span><span class="p">,</span>
     <span class="n">cgmes_profiles</span><span class="o">=</span><span class="p">[</span>
         <span class="n">gce</span><span class="o">.</span><span class="n">CgmesProfileType</span><span class="o">.</span><span class="n">EQ</span><span class="p">,</span>
@@ -1100,24 +1364,24 @@ The exporter exposes the following profile registries today.</p>
     <span class="n">t_idx</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
     <span class="n">sessions_data</span><span class="o">=</span><span class="p">[</span>
         <span class="n">gce</span><span class="o">.</span><span class="n">DriverToSave</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;powerflow results&quot;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"powerflow results"</span><span class="p">,</span>
             <span class="n">tpe</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">SimulationTypes</span><span class="o">.</span><span class="n">PowerFlow_run</span><span class="p">,</span>
             <span class="n">results</span><span class="o">=</span><span class="n">pf_results</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="p">],</span>
 <span class="p">)</span>
 
-<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;network_t2.zip&quot;</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">single_options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">"network_t2.zip"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">single_options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>Saving the full profile as repeated CGMES packages:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;network.veragrid&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"network.veragrid"</span><span class="p">)</span>
 
 <span class="n">batch_options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">FileSavingOptions</span><span class="p">(</span>
     <span class="n">file_type</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">FileType</span><span class="o">.</span><span class="n">CGMES</span><span class="p">,</span>
-    <span class="n">cgmes_boundary_set</span><span class="o">=</span><span class="s2">&quot;boundary_set.zip&quot;</span><span class="p">,</span>
+    <span class="n">cgmes_boundary_set</span><span class="o">=</span><span class="s2">"boundary_set.zip"</span><span class="p">,</span>
     <span class="n">cgmes_version</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">CGMESVersions</span><span class="o">.</span><span class="n">v3_0_0</span><span class="p">,</span>
     <span class="n">cgmes_profiles</span><span class="o">=</span><span class="p">[</span>
         <span class="n">gce</span><span class="o">.</span><span class="n">CgmesProfileType</span><span class="o">.</span><span class="n">EQ</span><span class="p">,</span>
@@ -1127,7 +1391,7 @@ The exporter exposes the following profile registries today.</p>
     <span class="n">cgmes_export_mode</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">CgmesExportMode</span><span class="o">.</span><span class="n">BatchZip</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;network_profiles.zip&quot;</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">batch_options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">"network_profiles.zip"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">batch_options</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 </pre></div>
 </div>
 </section>
@@ -1138,7 +1402,7 @@ The exporter exposes the following profile registries today.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;data&quot;</span><span class="p">,</span> <span class="s2">&quot;grids&quot;</span><span class="p">,</span> <span class="s2">&quot;IEEE39_1W.veragrid&quot;</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="s2">"grids"</span><span class="p">,</span> <span class="s2">"IEEE39_1W.veragrid"</span><span class="p">)</span>
 <span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
 
 <span class="c1"># create the driver</span>
@@ -1149,7 +1413,7 @@ The exporter exposes the following profile registries today.</p>
 <span class="n">pf_driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
 <span class="c1"># Save the driver results in a zip file with CSV files inside</span>
-<span class="n">gce</span><span class="o">.</span><span class="n">export_drivers</span><span class="p">(</span><span class="n">drivers_list</span><span class="o">=</span><span class="p">[</span><span class="n">pf_driver</span><span class="p">],</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;IEEE39_1W_results.zip&quot;</span><span class="p">)</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">export_drivers</span><span class="p">(</span><span class="n">drivers_list</span><span class="o">=</span><span class="p">[</span><span class="n">pf_driver</span><span class="p">],</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">"IEEE39_1W_results.zip"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>You could save many drivers in the same zip file passing then into the list <code class="docutils literal notranslate"><span class="pre">drivers_list</span></code>.</p>
@@ -1157,7 +1421,7 @@ The exporter exposes the following profile registries today.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;data&quot;</span><span class="p">,</span> <span class="s2">&quot;grids&quot;</span><span class="p">,</span> <span class="s2">&quot;IEEE39_1W.veragrid&quot;</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="s2">"grids"</span><span class="p">,</span> <span class="s2">"IEEE39_1W.veragrid"</span><span class="p">)</span>
 <span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
 
 <span class="c1"># run with the API shortcut functions</span>
@@ -1165,7 +1429,7 @@ The exporter exposes the following profile registries today.</p>
 <span class="n">pf_ts_results</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">power_flow_ts</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
 
 <span class="c1"># Save the driver results in a zip file with CSV files inside</span>
-<span class="n">gce</span><span class="o">.</span><span class="n">export_results</span><span class="p">(</span><span class="n">results_list</span><span class="o">=</span><span class="p">[</span><span class="n">pf_results</span><span class="p">,</span> <span class="n">pf_ts_results</span><span class="p">],</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;IEEE39_1W_results.zip&quot;</span><span class="p">)</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">export_results</span><span class="p">(</span><span class="n">results_list</span><span class="o">=</span><span class="p">[</span><span class="n">pf_results</span><span class="p">,</span> <span class="n">pf_ts_results</span><span class="p">],</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">"IEEE39_1W_results.zip"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -1181,7 +1445,7 @@ on port 8000. This is <code class="docutils literal notranslate"><span class="pr
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
 <span class="c1"># path to your file</span>
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;Grids_and_profiles&#39;</span><span class="p">,</span> <span class="s1">&#39;grids&#39;</span><span class="p">,</span> <span class="s2">&quot;IEEE57.veragrid&quot;</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'..'</span><span class="p">,</span> <span class="s1">'..'</span><span class="p">,</span> <span class="s1">'..'</span><span class="p">,</span> <span class="s1">'Grids_and_profiles'</span><span class="p">,</span> <span class="s1">'grids'</span><span class="p">,</span> <span class="s2">"IEEE57.veragrid"</span><span class="p">)</span>
 
 <span class="c1"># read veragrid file</span>
 <span class="n">grid_</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
@@ -1193,14 +1457,14 @@ on port 8000. This is <code class="docutils literal notranslate"><span class="pr
 <span class="n">model_data</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">gather_model_as_jsons_for_communication</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid_</span><span class="p">,</span> <span class="n">instruction</span><span class="o">=</span><span class="n">instruction</span><span class="p">)</span>
 
 <span class="c1"># get the sever certificate</span>
-<span class="n">gce</span><span class="o">.</span><span class="n">get_certificate</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://localhost:8000&quot;</span><span class="p">,</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">get_certificate</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s2">"https://localhost:8000"</span><span class="p">,</span>
                     <span class="n">certificate_path</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">get_certificate_path</span><span class="p">(),</span>
-                    <span class="n">pwd</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+                    <span class="n">pwd</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
 
 <span class="c1"># send json</span>
 <span class="n">reply_from_server</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_event_loop</span><span class="p">()</span><span class="o">.</span><span class="n">run_until_complete</span><span class="p">(</span>
     <span class="n">gce</span><span class="o">.</span><span class="n">send_json_data</span><span class="p">(</span><span class="n">json_data</span><span class="o">=</span><span class="n">model_data</span><span class="p">,</span>
-                       <span class="n">endpoint_url</span><span class="o">=</span><span class="s2">&quot;https://localhost:8000/upload&quot;</span><span class="p">,</span>
+                       <span class="n">endpoint_url</span><span class="o">=</span><span class="s2">"https://localhost:8000/upload"</span><span class="p">,</span>
                        <span class="n">certificate</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">get_certificate_path</span><span class="p">())</span>
 <span class="p">)</span>
 

@@ -21,11 +21,13 @@ class ProfileInt:
     __slots__ = (
         "_is_sparse",
         "_sparse_array",
+        "_sparse_arrays",
         "_dense_array",
         "_sparsity_threshold",
         "_dtype",
         "_initialized",
         "_default_value",
+        "_n_cols",
     )
 
     def __init__(
@@ -45,11 +47,13 @@ class ProfileInt:
         """
         self._is_sparse: bool = is_sparse
         self._sparse_array: SparseArrayInt | None = None
+        self._sparse_arrays: list[SparseArrayInt] = list()
         self._dense_array: np.ndarray | None = None
         self._sparsity_threshold: float = sparsity_threshold
         self._dtype: type[int] = int
         self._initialized: bool = False
         self._default_value: int = int(default_value)
+        self._n_cols: int = 1
 
         if arr is not None:
             self.set(arr=arr)
@@ -64,6 +68,7 @@ class ProfileInt:
         """
         self._is_sparse = False
         self._sparse_array = None
+        self._sparse_arrays = list()
         self._dense_array = None
         self._initialized = False
 
@@ -161,6 +166,164 @@ class ProfileInt:
         self._initialized = True
 
     @property
+    def n_cols(self) -> int:
+        """Get the scenario column count.
+
+        :return: Scenario count.
+        """
+        return self._n_cols
+
+    @property
+    def n_rows(self) -> int:
+        """Get the number of time rows.
+
+        :return: Time-row count.
+        """
+        return self.size()
+
+    @property
+    def shape(self) -> tuple[int, int]:
+        """Get the ``(time, scenario)`` shape.
+
+        :return: Profile shape.
+        """
+        return self.n_rows, self._n_cols
+
+    def at(self, time_index: int, scn_idx: int) -> int:
+        """Get an integer value by time and scenario.
+
+        :param time_index: Time row.
+        :param scn_idx: Scenario column.
+        :return: Integer value.
+        """
+        if time_index < 0 or time_index >= self.size() or scn_idx < 0 or scn_idx >= self._n_cols:
+            raise IndexError("Profile index out of bounds")
+        elif self._n_cols == 1:
+            return self[time_index]
+        elif self._is_sparse and len(self._sparse_arrays) == self._n_cols:
+            return self._sparse_arrays[scn_idx][time_index]
+        elif self._dense_array is None:
+            raise AssertionError("Multi-scenario profile not initialized")
+        else:
+            return int(self._dense_array[time_index, scn_idx])
+
+    def set_at(self, time_index: int, scn_idx: int, value: int) -> None:
+        """Set an integer value by time and scenario.
+
+        :param time_index: Time row.
+        :param scn_idx: Scenario column.
+        :param value: Integer value.
+        :return: ``None``.
+        """
+        if time_index < 0 or time_index >= self.size() or scn_idx < 0 or scn_idx >= self._n_cols:
+            raise IndexError("Profile index out of bounds")
+        elif self._n_cols == 1:
+            self[time_index] = value
+        elif self._is_sparse and len(self._sparse_arrays) == self._n_cols:
+            self._sparse_arrays[scn_idx][time_index] = int(value)
+        elif self._dense_array is None:
+            raise AssertionError("Multi-scenario profile not initialized")
+        else:
+            self._dense_array[time_index, scn_idx] = int(value)
+
+    def set_n_cols(self, n_cols: int) -> None:
+        """Resize scenario columns while preserving integer values.
+
+        :param n_cols: Positive target count.
+        :return: ``None``.
+        """
+        if n_cols < 1:
+            raise ValueError("Scenario count must be positive")
+        elif n_cols != self._n_cols:
+            time_count: int = self.size()
+            previous_count: int = self._n_cols
+            was_sparse: bool = self._is_sparse
+            source: np.ndarray = self.toarray()
+            if was_sparse and time_count > 0:
+                self._n_cols = n_cols
+                self.create_sparse(size=time_count, default_value=self.default_value)
+                if previous_count == 1:
+                    for time_index in range(time_count):
+                        if source[time_index] != self.default_value:
+                            for scn_idx in range(n_cols):
+                                self.set_at(time_index=time_index, scn_idx=scn_idx,
+                                            value=source[time_index])
+                else:
+                    preserved_count: int = min(previous_count, n_cols)
+                    for time_index in range(time_count):
+                        for scn_idx in range(preserved_count):
+                            if source[time_index, scn_idx] != self.default_value:
+                                self.set_at(time_index=time_index, scn_idx=scn_idx,
+                                            value=source[time_index, scn_idx])
+                        for scn_idx in range(previous_count, n_cols):
+                            if source[time_index, 0] != self.default_value:
+                                self.set_at(time_index=time_index, scn_idx=scn_idx,
+                                            value=source[time_index, 0])
+                return
+            else:
+                self._n_cols = n_cols
+            if time_count == 0:
+                self._dense_array = None
+                self._sparse_array = None
+                self._is_sparse = False
+            elif n_cols == 1:
+                if previous_count == 1:
+                    dense_array: np.ndarray = source.reshape(time_count).copy()
+                else:
+                    dense_array = source[:, 0].copy()
+                self._dense_array = dense_array
+                self._sparse_array = None
+                self._is_sparse = False
+                self._initialized = True
+            else:
+                matrix: np.ndarray = np.full((time_count, n_cols), self.default_value, dtype=int)
+                if previous_count == 1:
+                    matrix[:, :] = source.reshape(time_count, 1)
+                else:
+                    preserved_count: int = min(previous_count, n_cols)
+                    matrix[:, :preserved_count] = source[:, :preserved_count]
+                    if n_cols > previous_count:
+                        matrix[:, previous_count:n_cols] = source[:, 0].reshape(time_count, 1)
+                    else:
+                        pass
+                self._dense_array = matrix
+                self._sparse_array = None
+                self._is_sparse = False
+                self._initialized = True
+        else:
+            pass
+
+    def remove_scenario(self, scn_idx: int) -> None:
+        """Remove one integer scenario column.
+
+        :param scn_idx: Scenario column.
+        :return: ``None``.
+        """
+        if self._n_cols == 1:
+            raise ValueError("A profile must retain one deterministic scenario")
+        elif scn_idx < 0 or scn_idx >= self._n_cols:
+            raise IndexError("Scenario index out of bounds")
+        else:
+            source: np.ndarray = self.toarray()
+            time_count: int = self.size()
+            remaining_count: int = self._n_cols - 1
+            self._n_cols = remaining_count
+            if time_count == 0:
+                self._dense_array = None
+                self._sparse_array = None
+                self._is_sparse = False
+            else:
+                retained: np.ndarray = np.delete(source, scn_idx, axis=1)
+                if remaining_count == 1:
+                    dense_array: np.ndarray = retained[:, 0].copy()
+                else:
+                    dense_array = retained
+                self._dense_array = dense_array
+                self._sparse_array = None
+                self._is_sparse = False
+                self._initialized = True
+
+    @property
     def sparse_array(self) -> SparseArrayInt | None:
         """
         Get the sparse backing array.
@@ -168,6 +331,14 @@ class ProfileInt:
         :return: Sparse array or ``None``.
         """
         return self._sparse_array
+
+    @property
+    def sparse_arrays(self) -> list[SparseArrayInt]:
+        """Get the typed sparse arrays, one per profile column.
+
+        :return: Sparse column arrays.
+        """
+        return self._sparse_arrays.copy()
 
     @property
     def dense_array(self) -> np.ndarray | None:
@@ -189,15 +360,20 @@ class ProfileInt:
         """
         self._is_sparse = True
         self._default_value = int(default_value)
-        self._sparse_array = SparseArrayInt(default_value=self._default_value)
-
-        if map_data is None:
-            self._sparse_array.create(size=size, default_value=self._default_value)
+        self._sparse_arrays = list()
+        if self._n_cols > 1 and map_data is not None:
+            raise ValueError("Multi-scenario sparse maps must be assigned with set_at()")
         else:
-            self._sparse_array.create_from_dict(default_value=self._default_value, size=size, map_data=map_data)
-
-        self._dense_array = None
-        self._initialized = True
+            for scn_idx in range(self._n_cols):
+                scenario_sparse_array: SparseArrayInt = SparseArrayInt(default_value=self._default_value)
+                if self._n_cols == 1 and map_data is not None:
+                    scenario_sparse_array.create_from_dict(default_value=self._default_value, size=size, map_data=map_data)
+                else:
+                    scenario_sparse_array.create(size=size, default_value=self._default_value)
+                self._sparse_arrays.append(scenario_sparse_array)
+            self._sparse_array = self._sparse_arrays[0]
+            self._dense_array = None
+            self._initialized = True
 
     def create_dense(self, size: int, default_value: int) -> None:
         """
@@ -209,7 +385,10 @@ class ProfileInt:
         """
         self._is_sparse = False
         self._default_value = int(default_value)
-        self._dense_array = np.full(size, self._default_value, dtype=int)
+        if self._n_cols == 1:
+            self._dense_array = np.full(size, self._default_value, dtype=int)
+        else:
+            self._dense_array = np.full((size, self._n_cols), self._default_value, dtype=int)
         self._sparse_array = None
         self._initialized = True
 
@@ -236,9 +415,11 @@ class ProfileInt:
             print("You can only set numpy arrays")
             return False
         else:
-            if arr.ndim != 1:
-                print("You can only set 1D numpy arrays")
+            if arr.ndim not in (1, 2):
+                print("You can only set 1D or 2D numpy arrays")
                 return False
+            elif arr.ndim == 1 and self._n_cols > 1:
+                raise ValueError("A multi-scenario profile requires a two-dimensional array")
             else:
                 if len(arr) == 0:
                     return False
@@ -249,7 +430,21 @@ class ProfileInt:
                         print("Cannot set dense array because the type cast failed")
                         return False
 
-                    if self.size() > 0:
+                    if arr_mod.ndim == 2:
+                        if len(arr_mod) == 0 or arr_mod.shape[1] == 0:
+                            return False
+                        elif self.size() > 0 and arr_mod.shape != self.shape:
+                            raise ValueError("The array must have the same shape as the profile")
+                        else:
+                            self._n_cols = int(arr_mod.shape[1])
+                            self._is_sparse = False
+                            self._dense_array = arr_mod.copy()
+                            self._sparse_array = None
+                            self._sparse_arrays = list()
+                            self._default_value = int(arr_mod[0, 0])
+                            self._initialized = True
+                            return True
+                    elif self.size() > 0:
                         if len(arr_mod) != self.size():
                             raise ValueError("The array must have the same size as the profile")
                         else:
@@ -277,11 +472,13 @@ class ProfileInt:
                         self._default_value = base_value
                         self._sparse_array = SparseArrayInt(default_value=base_value)
                         self._sparse_array.create(size=len(arr_mod), default_value=base_value, data=data_map)
+                        self._sparse_arrays = [self._sparse_array]
                         self._dense_array = None
                     else:
                         self._is_sparse = False
                         self._dense_array = arr_mod
                         self._sparse_array = None
+                        self._sparse_arrays = list()
                         self._default_value = int(arr_mod[0])
 
                     self._initialized = True
@@ -326,14 +523,18 @@ class ProfileInt:
         """
         return not self.__eq__(other)
 
-    def __getitem__(self, key: int) -> int:
+    def __getitem__(self, key: int | tuple[int, int]) -> int:
         """
         Get a value by index.
 
         :param key: Position to read.
         :return: Value at ``key``.
         """
-        if self._is_sparse:
+        if isinstance(key, tuple):
+            return int(self.at(time_index=key[0], scn_idx=key[1]))
+        elif self._n_cols > 1:
+            raise ValueError("Use at(time_index, scn_idx) for multi-scenario profiles")
+        elif self._is_sparse:
             if self._sparse_array is not None:
                 return self._sparse_array[key]
             else:
@@ -347,7 +548,7 @@ class ProfileInt:
             else:
                 return int(self._dense_array[key])
 
-    def __setitem__(self, key: int, value: int) -> None:
+    def __setitem__(self, key: int | tuple[int, int], value: int) -> None:
         """
         Set a value by index.
 
@@ -355,7 +556,11 @@ class ProfileInt:
         :param value: Value to store.
         :return: ``None``.
         """
-        if isinstance(key, int):
+        if isinstance(key, tuple):
+            self.set_at(time_index=key[0], scn_idx=key[1], value=value)
+        elif self._n_cols > 1:
+            raise ValueError("Use set_at(time_index, scn_idx, value) for multi-scenario profiles")
+        elif isinstance(key, int):
             coerced_value: int = int(value)
 
             if self._is_sparse:
@@ -397,8 +602,12 @@ class ProfileInt:
         :return: ``None``.
         """
         if self._is_sparse and self._sparse_array is not None:
-            self._dense_array = self._sparse_array.toarray()
+            if self._n_cols == 1:
+                self._dense_array = self._sparse_array.toarray()
+            else:
+                self._dense_array = np.column_stack([array.toarray() for array in self._sparse_arrays])
             self._sparse_array = None
+            self._sparse_arrays = list()
             self._is_sparse = False
         else:
             self._is_sparse = self._is_sparse
@@ -414,12 +623,17 @@ class ProfileInt:
             if self._initialized:
                 if self._is_sparse:
                     if self._sparse_array is not None:
-                        self._sparse_array.resize(n=n)
+                        for scenario_sparse_array in self._sparse_arrays:
+                            scenario_sparse_array.resize(n=n)
                     else:
                         raise AssertionError("Sparse profile not initialized")
                 else:
                     if self._dense_array is not None:
-                        new_array: np.ndarray = np.full(n, self.default_value, dtype=int)
+                        new_array: np.ndarray
+                        if self._n_cols == 1:
+                            new_array = np.full(n, self.default_value, dtype=int)
+                        else:
+                            new_array = np.full((n, self._n_cols), self.default_value, dtype=int)
                         copy_size: int = min(len(self._dense_array), n)
                         new_array[:copy_size] = self._dense_array[:copy_size]
                         self._dense_array = new_array
@@ -440,7 +654,8 @@ class ProfileInt:
         """
         if self._is_sparse:
             if self._sparse_array is not None:
-                self._sparse_array.resample(indices=indices)
+                for scenario_sparse_array in self._sparse_arrays:
+                    scenario_sparse_array.resample(indices=indices)
             else:
                 raise AssertionError("Sparse profile not initialized")
         else:
@@ -457,15 +672,15 @@ class ProfileInt:
         :return: ``None``.
         """
         coerced_value: int = int(value)
+        time_count: int = self.size()
         self.default_value = coerced_value
         self._is_sparse = True
-
-        if self._sparse_array is None:
-            self._sparse_array = SparseArrayInt(default_value=coerced_value)
-        else:
-            self._sparse_array = self._sparse_array
-
-        self._sparse_array.fill(coerced_value)
+        self._sparse_arrays = list()
+        for scn_idx in range(self._n_cols):
+            scenario_sparse_array: SparseArrayInt = SparseArrayInt(default_value=coerced_value)
+            scenario_sparse_array.create(size=time_count, default_value=coerced_value)
+            self._sparse_arrays.append(scenario_sparse_array)
+        self._sparse_array = self._sparse_arrays[0]
         self._dense_array = None
         self._initialized = True
 
@@ -531,7 +746,10 @@ class ProfileInt:
         if self.size() > 0:
             if self._is_sparse:
                 if self._sparse_array is not None:
-                    return self._sparse_array.toarray()
+                    if self._n_cols == 1:
+                        return self._sparse_array.toarray()
+                    else:
+                        return np.column_stack([array.toarray() for array in self._sparse_arrays])
                 else:
                     return np.zeros(0, dtype=int)
             else:
@@ -609,6 +827,7 @@ class ProfileInt:
             copied_profile._sparse_array = self._sparse_array.copy()
         else:
             copied_profile._sparse_array = None
+        copied_profile._sparse_arrays = [array.copy() for array in self._sparse_arrays]
 
         if self._dense_array is not None:
             copied_profile._dense_array = self._dense_array.copy()
@@ -617,5 +836,6 @@ class ProfileInt:
 
         copied_profile._default_value = self.default_value
         copied_profile._initialized = self.is_initialized
+        copied_profile._n_cols = self._n_cols
 
         return copied_profile

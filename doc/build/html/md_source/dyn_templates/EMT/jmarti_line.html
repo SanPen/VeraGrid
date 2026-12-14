@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>J. Martí frequency-dependent EMT line &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>J. Martí frequency-dependent EMT line &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../topology.html">🌵 Topology</a></li>
@@ -58,9 +59,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -73,6 +78,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../dynamic_simulations.html">🧲 Dynamic simulations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#zero-to-hero-guide-dynamic-simulations">0. Zero-to-Hero Guide: Dynamic Simulations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#dynamic-simulation-theory">1. Dynamic simulation theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#benchmarking-against-other-software">2. Benchmarking against other software</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#dynamic-editor-and-model-construction">3. Dynamic editor and model construction</a></li>
@@ -94,7 +100,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -148,19 +154,273 @@ or underground-cable template, or import compatible samples from an NPZ
 file.</p></li>
 <li><p>Transform the phase-domain samples to modal coordinates.</p></li>
 <li><p>Fit the characteristic admittance and propagation terms with vector fitting.</p></li>
-<li><p>Apply optional passivity checks and correction settings.</p></li>
-<li><p>Store the resulting runtime bundle on the symbolic line block.</p></li>
+<li><p>Enforce scalar passivity on the physical real-model fits (<code class="docutils literal notranslate"><span class="pre">|Hres|</span> <span class="pre">&lt;=</span> <span class="pre">1</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Re</span> <span class="pre">Yc</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code> at every frequency, see below), then evaluate sampled
+passivity-like checks as diagnostics. Neither is a multiport certificate.</p></li>
+<li><p>Pass the continuous fit to the EMT study, or provide discrete coefficients
+explicitly. The physical line does not store either representation.</p></li>
 </ol>
+</section>
+<section id="real-physical-realization">
+<h2>Real physical realization<a class="headerlink" href="#real-physical-realization" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">build_jmarti_fit_bundle_from_frequency_samples(...,</span> <span class="pre">real_model=True)</span></code> selects
+one real constant modal basis and real-system rational functions by default.
+The reference frequency, sampling window and reciprocal relation
+<code class="docutils literal notranslate"><span class="pre">Ti</span> <span class="pre">=</span> <span class="pre">Tv**(-T)</span></code> are retained. The current-transform columns are normalized and
+rotated so that modal capacitance has zero imaginary diagonal (no artificial
+modal conductance when phase conductance is zero); their real parts define
+<code class="docutils literal notranslate"><span class="pre">Ti</span></code>, and <code class="docutils literal notranslate"><span class="pre">Tv</span></code> is derived from its inverse transpose. If modal capacitance is
+zero, that rotation condition is vacuous and minimum-imaginary rotation is used.
+This is still a constant-modal approximation, not a frequency-dependent phase
+model or ULM.</p>
+<p>The scalar Loewner pencil incorporates conjugate-mirrored interpolation data
+and is expressed in real coordinates. Vector fitting uses real unknowns for
+real poles and conjugate pole/residue pairs; direct and proportional terms are
+real. Mirroring samples does not double the selected pole count: forced orders,
+including odd orders, remain subject to the existing order/sample limits. A
+rank-deficient real pencil or nonfinite extracted poles use stable real
+frequency-grid starting poles with the same selected cardinality; a supplied
+logger reports that initialization fallback. This does not promise recovery
+from a nonfinite pencil before its SVD. Nonnegative grids retain their DC sample
+in the data and pencil; only logarithmic starting poles use positive endpoints. This is an initial guess, not repair of source data,
+passivity enforcement or modification of an already-declared model.</p>
+<section id="physical-hres-construction-default">
+<h3>Physical <code class="docutils literal notranslate"><span class="pre">Hres</span></code> construction (default)<a class="headerlink" href="#physical-hres-construction-default" title="Link to this heading"></a></h3>
+<p>The physical coordinator builds <code class="docutils literal notranslate"><span class="pre">Hres</span></code> the way Marti and Gustavsen do:</p>
+<ol class="arabic simple">
+<li><p>Vector Fitting with relocated real/conjugate poles and a <strong>strictly
+proper</strong> response (<code class="docutils literal notranslate"><span class="pre">strictly_proper=True</span></code>: no constant or proportional
+term), so <code class="docutils literal notranslate"><span class="pre">Hres</span></code> vanishes at infinite frequency instead of keeping an
+out-of-band feedthrough. An earlier real fit with a feedthrough near 18 was
+accurate in band but amplified near the digital Nyquist frequency.</p></li>
+<li><p>Passivity enforcement by residue perturbation (Gustavsen and Semlyen
+2001). <code class="docutils literal notranslate"><span class="pre">find_jmarti_unit_gain_crossings_hz</span></code> finds every frequency where
+<code class="docutils literal notranslate"><span class="pre">|Hres(jw)|</span></code> reaches a given level from the purely imaginary eigenvalues of
+the bounded-real Hamiltonian matrix of the real state-space realization, so
+the check covers all frequencies, outside the fitted band too.
+<code class="docutils literal notranslate"><span class="pre">enforce_jmarti_hres_passivity</span></code> keeps the poles, linearizes the gain at the
+peak of every band above <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">passivity_maximum_hres_gain_tolerance</span></code>, and
+finds the smallest change of the response over the fitted samples with a
+quadratic program solved exactly through its nonnegative dual. It iterates
+until no band remains, raises <code class="docutils literal notranslate"><span class="pre">&quot;JMARTI</span> <span class="pre">passivity</span> <span class="pre">enforcement</span> <span class="pre">did</span> <span class="pre">not</span> <span class="pre">converge;</span> <span class="pre">widen</span> <span class="pre">the</span> <span class="pre">fitting</span> <span class="pre">band</span> <span class="pre">(for</span> <span class="pre">example</span> <span class="pre">0.1</span> <span class="pre">Hz</span> <span class="pre">to</span> <span class="pre">100</span> <span class="pre">MHz)&quot;</span></code> otherwise, and rejects a fit with a proportional term or
+<code class="docutils literal notranslate"><span class="pre">|D|</span> <span class="pre">&gt;=</span> <span class="pre">1</span></code> with <code class="docutils literal notranslate"><span class="pre">&quot;JMARTI</span> <span class="pre">passivity</span> <span class="pre">enforcement</span> <span class="pre">requires</span> <span class="pre">a</span> <span class="pre">proper</span> <span class="pre">fit</span> <span class="pre">with</span> <span class="pre">|D|</span> <span class="pre">&lt;</span> <span class="pre">1&quot;</span></code>.</p></li>
+</ol>
+<p>Because the trapezoidal (bilinear) discretization maps the imaginary axis onto
+the unit circle, <code class="docutils literal notranslate"><span class="pre">|Hres(jw)|</span> <span class="pre">&lt;=</span> <span class="pre">1</span></code> for all <code class="docutils literal notranslate"><span class="pre">w</span></code> also bounds the digital
+response. This scalar bound is not a full-network stability theorem; terminal and temporal reference validation
+remain necessary. For unbalanced or untransposed lines a constant modal
+transformation leaves a residual error; EMTP and PSCAD use a phase-domain
+(ULM) model in that case.</p>
+<p><strong>Fitting range.</strong> The fitting band must extend well beyond the frequencies of
+interest, as ATP (9 decades by default) and Gustavsen recommend: above the last
+sample the rational fit is unconstrained. On the open 100 km reference, samples
+stopping at 1 MHz let relocated poles at 2-5 MHz produce out-of-band gains of
+2-6, which no small residue correction can remove. Extending the same physical
+samples to 100 MHz gave bounded fits without any correction. Against both
+reference resolutions, on the three development grids, the maximum terminal
+error fell from 10.3-15.0% to 3.14%, the median from 1.34-1.47% to
+0.90-1.15% and the 95th percentile from 5.0-5.5% to 3.11-3.12%. In the 4 ms
+transient the RMS error fell in every phase; the maximum error fell at 1 us
+but rose slightly for phase B at 0.5 us (0.0094 V against 0.0085 V). If
+correction still fails for a mode (for example with a narrow stored sweep), the
+fit stops with “JMARTI passivity enforcement did not converge; widen the fitting
+band (for example 0.1 Hz to 100 MHz)” instead of returning a degraded model.
+The sweep defaults live in <code class="docutils literal notranslate"><span class="pre">JMartiFitOptions</span></code> (<code class="docutils literal notranslate"><span class="pre">sweep_low_hz</span></code>, <code class="docutils literal notranslate"><span class="pre">sweep_high_hz</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sweep_sample_count</span></code>) and are read by the template and the GUI dialog. The automatic sweep therefore defaults to 0.1 Hz to
+100 MHz with 181 logarithmic samples (20 per decade). Existing templates keep
+their stored sweep values; a stored narrow sweep (such as the former 10 Hz to
+10 kHz default) can now stop with the error above and must be widened before
+refitting. The remaining ~3.1% maximum at low frequency matches
+the constant modal transformation discrepancy of this untransposed line.</p>
+<p>The physical coordinator compares its nonnegative affine-delay proposal with a
+nonnegative sampled phase-limit proposal by the same relative-L2 fitting
+objective. The chosen delay’s affine-intercept phase RMS is recomputed on the
+existing effective delay window. Neither proposal certifies the exact physical
+wavefront. A nonnegative delay preserves the scalar bound in exact arithmetic;
+so does bilinear composition. This is <strong>not</strong> a finite-precision runtime proof, full-terminal passivity or
+full-network stability theorem. Terminal and temporal reference validation remain necessary.</p>
+<p>The generic mathematical builders <code class="docutils literal notranslate"><span class="pre">build_jmarti_modal_samples</span></code>,
+<code class="docutils literal notranslate"><span class="pre">build_jmarti_mode_loewner_seed</span></code> and <code class="docutils literal notranslate"><span class="pre">build_jmarti_mode_vector_fit</span></code> retain
+<code class="docutils literal notranslate"><span class="pre">real_model=False</span></code> defaults. Opt into the real branch explicitly when composing
+those steps manually. The physical coordinator propagates its selection to all
+three stages and requests the strictly proper, passivity-enforced construction
+only for physical <code class="docutils literal notranslate"><span class="pre">Hres</span></code>. At the scalar builder, <code class="docutils literal notranslate"><span class="pre">strictly_proper=True</span></code> is an
+explicit option that defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>. <code class="docutils literal notranslate"><span class="pre">real_model=False</span></code> at the
+coordinator explicitly requests the unchanged unconstrained complex workflow. Source-category metadata never selects an
+algorithm. The runtime accepts complex fit bundles and explicitly supplied discrete
+coefficients. Opening a circuit does not fit a JMARTI model.</p>
+<p>A small positive-frequency error from an unconstrained complex fit does not
+necessarily describe the real-output system: its negative-frequency response
+can differ from the conjugate of its positive-frequency response. Compare the
+realized phase-port response, not just scalar fit residuals. Conversely, real
+coefficients and a real basis establish conjugate consistency, <strong>not</strong> physical
+accuracy, broadband passivity or closed-loop stability.</p>
+<p>The constant-real-transform construction follows the documented FD-model
+approach in EMTP’s <a class="reference external" href="https://emtp.com/documents/EMTP-Documentation/doc/line-const/model.pdf">Line Model function</a>
+and <a class="reference external" href="https://emtp.com/documents/EMTP-Documentation/doc/line-const/transformation-matrices-and-qerror.pdf">Transformation matrices and Q-error indicators</a>.
+These references describe the method; no EMTP installation or numerical
+comparison is implied.</p>
+</section>
+</section>
+<section id="fit-diagnostics-and-validity">
+<h2>Fit diagnostics and validity<a class="headerlink" href="#fit-diagnostics-and-validity" title="Link to this heading"></a></h2>
+<p>Pass a caller-owned <code class="docutils literal notranslate"><span class="pre">Logger</span></code> to <code class="docutils literal notranslate"><span class="pre">build_jmarti_fit_bundle_from_frequency_samples</span></code>
+to collect preparation and fit diagnostics without changing the fit:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_workflow</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">build_jmarti_fit_bundle_from_frequency_samples</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span>
+<span class="n">fit_bundle</span> <span class="o">=</span> <span class="n">build_jmarti_fit_bundle_from_frequency_samples</span><span class="p">(</span>
+    <span class="n">samples</span><span class="o">=</span><span class="n">samples</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="c1"># Inspect logger.entries and fit_bundle before passing the fit to the EMT study.</span>
+</pre></div>
+</div>
+<p>Adding or omitting a logger does not change the selected numerical policy;
+there is no implicit console output, scientific acceptance threshold or repair
+of declared coefficients. The lower-level
+<code class="docutils literal notranslate"><span class="pre">build_jmarti_fit_bundle</span></code> and <code class="docutils literal notranslate"><span class="pre">estimate_jmarti_mode_delays</span></code> also accept the optional
+logger. The log is not a second persisted model: the numerical diagnostics
+remain in their existing fit-bundle records.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Diagnostic</p></th>
+<th class="head"><p>Interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Fitted band and modal reference</p></td>
+<td><p>Distinguishes the requested modal reference from its nearest actual frequency sample. Results outside the fitted band are not validated by the fit.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Modal decoupling</p></td>
+<td><p>Reports the maximum residual coupling of Z and Y over the sampled band. Exceeding the existing configured warning tolerance (default <code class="docutils literal notranslate"><span class="pre">1e-2</span></code>) warns; it does not reject or change the model.</p></td>
+</tr>
+<tr class="row-even"><td><p>Rational fit</p></td>
+<td><p>Reports relative RMS/maximum error, iterations, convergence and pole stability for each target and mode. No universal fit-error acceptance tolerance is assumed. A stable fit can still be inaccurate.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Delay window</p></td>
+<td><p>If fewer than two samples fall inside the requested window, the existing estimator uses the full fitted band and records the fallback.</p></td>
+</tr>
+<tr class="row-even"><td><p>Sampled passivity-like checks</p></td>
+<td><p>Reports the check band, sample count, configured workflow tolerances, extrema and failed checks. An absent report is explicitly marked not evaluated.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The modal basis is constant across the fitted band. Residual off-diagonal terms
+are an approximation, not evidence of exact decoupling at every frequency.
+Non-convergence, unstable poles and failed sampled checks are warnings for the
+caller to assess, not silent changes to the declared fit. Passing a finite set
+of scalar checks does <strong>not</strong> prove broadband multiport passivity, physical
+accuracy of the source data, or correctness outside the sampled band. The
+corrections applied are the scalar <code class="docutils literal notranslate"><span class="pre">Hres</span></code> gain enforcement described in
+“Physical <code class="docutils literal notranslate"><span class="pre">Hres</span></code> construction” and the scalar <code class="docutils literal notranslate"><span class="pre">Yc</span></code> positive-real enforcement
+(<code class="docutils literal notranslate"><span class="pre">find_jmarti_real_part_crossings_hz</span></code>, <code class="docutils literal notranslate"><span class="pre">enforce_jmarti_yc_passivity</span></code>: the
+positive-real Hamiltonian locates every band with <code class="docutils literal notranslate"><span class="pre">Re</span> <span class="pre">Yc(jw)</span> <span class="pre">&lt;</span> <span class="pre">0</span></code>, and the
+smallest residue change restores <code class="docutils literal notranslate"><span class="pre">Re</span> <span class="pre">Yc</span> <span class="pre">&gt;=</span> <span class="pre">2*tolerance</span></code> (checked against 0;
+<code class="docutils literal notranslate"><span class="pre">|Hres|</span></code> likewise targets <code class="docutils literal notranslate"><span class="pre">1-2*tolerance</span></code> against a <code class="docutils literal notranslate"><span class="pre">1-tolerance</span></code> check) with
+poles and <code class="docutils literal notranslate"><span class="pre">Yc(inf)</span></code>
+fixed). Full multiport terminal passivity is not enforced.</p>
+<p>For independent comparison, match physical matrices, units, terminal-current
+orientation, excitation, initial conditions and numerical resolution first.
+Compare the physical frequency-domain response, rational approximation and
+time-domain discretization separately. Open-source tools are the current
+comparison target; no EMTP/PSCAD numerical comparison or external certification
+has been completed.</p>
+</section>
+<section id="sample-source-provenance">
+<h2>Sample-source provenance<a class="headerlink" href="#sample-source-provenance" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">get_sample_source()</span></code> on frequency samples, modal samples and the fit bundle
+identifies the acquisition route actually used. Frequency subsetting and fitting
+preserve this enum value without retaining another copy of the source model.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">JMartiSampleSource</span></code></p></th>
+<th class="head"><p>What is known</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Unspecified</span></code></p></td>
+<td><p>Direct/manual samples without source metadata. Do not infer a physical source from fitted numbers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OverheadGeometrySweep</span></code></p></td>
+<td><p>Nonempty overhead conductor geometry was evaluated at each frequency using the existing Z/Y calculators. This does not certify that every high-frequency effect is represented.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NominalPhaseRlgc</span></code></p></td>
+<td><p>A phase-matrix template without conductor geometry was extrapolated as constant RLGC from nominal data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SequenceRlgc</span></code></p></td>
+<td><p>Nominal sequence parameters were extrapolated into an ABC RLGC sweep.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UndergroundSequenceRlgc</span></code></p></td>
+<td><p>Underground nominal sequence parameters were extrapolated; this is not a geometric broadband cable or sheath/grounding calculation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ImportedFrequencyMatrices</span></code></p></td>
+<td><p>Matrices were imported through the NPZ loader. Their underlying electromagnetic model is not known from the file’s matrices alone.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The enum is defined with the canonical records in
+<code class="docutils literal notranslate"><span class="pre">VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_model_data</span></code>. It records an acquisition
+category, not a reproducibility recipe, input-data certificate or validation
+status. In particular, a 60 Hz cable reference does not establish broadband
+validity. Keep the original source assumptions and comparison evidence separate.</p>
+</section>
+<section id="ownership-and-emt-study-inputs">
+<h2>Ownership and EMT study inputs<a class="headerlink" href="#ownership-and-emt-study-inputs" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> and <code class="docutils literal notranslate"><span class="pre">Line</span></code> own physical network data. They do not own JMARTI
+fits, discrete coefficients, or convolution history. The EMT study selects the
+model, and the problem and its branch runtimes own the prepared calculation.
+Preparing or running it must not write calculation data back into the circuit,
+its devices, or its symbolic templates. Changing the method or time step does
+not change the physical circuit.</p>
+<p>Pass one continuous <code class="docutils literal notranslate"><span class="pre">JMartiFitBundle</span></code> or one explicit <code class="docutils literal notranslate"><span class="pre">JMartiRuntimeData</span></code> per
+JMARTI line, keyed by its physical <code class="docutils literal notranslate"><span class="pre">idtag</span></code>. For example, after preparing a fit
+and assigning the JMARTI symbolic template:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">problem</span> <span class="o">=</span> <span class="n">build_emt_problem</span><span class="p">(</span>
+    <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+    <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">,</span>
+    <span class="n">pf_results_3ph</span><span class="o">=</span><span class="n">power_flow</span><span class="o">.</span><span class="n">results</span><span class="p">,</span>
+    <span class="n">jmarti_models</span><span class="o">=</span><span class="p">{</span><span class="n">line</span><span class="o">.</span><span class="n">idtag</span><span class="p">:</span> <span class="n">fit_bundle</span><span class="p">},</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">EmtSimulationDriver</span></code> and <code class="docutils literal notranslate"><span class="pre">EmtProblemDae</span></code> accept the same keyword argument.
+The runtime prepares coefficients for its step without replacing the supplied
+model. A JMARTI branch missing an explicit fit or coefficients fails with a
+message naming the branch. Inputs for branches not assembled as JMARTI are
+rejected. Native <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> files save the physical circuit
+and its declared templates, not the prepared numerical model. After reopening
+one, prepare or provide the JMARTI model again for the study.</p>
 </section>
 <section id="characteristic-relations">
 <h2>Characteristic relations<a class="headerlink" href="#characteristic-relations" title="Link to this heading"></a></h2>
-<p>In the frequency domain, terminal currents are related to terminal voltages by
-the fitted characteristic admittance <code class="docutils literal notranslate"><span class="pre">Y_c(s)</span></code> and propagation operator <code class="docutils literal notranslate"><span class="pre">H(s)</span></code>:</p>
+<p>JMARTI freezes the voltage basis <img class="math" src="../../../_images/math/3938260baab9ce1f1d1fddeee9c0a7ec5479c17a.svg" alt="T_v"/> from the right eigenvectors of <img class="math" src="../../../_images/math/c611919f343bf85937c5c1826b46f33ebecaae7b.svg" alt="ZY"/> at
+one reference frequency. The reciprocal current basis is <img class="math" src="../../../_images/math/dea85d250dd116c1c67cdbca0167044f238aa11d.svg" alt="T_i=T_v^{-T}"/>
+(ordinary transpose, not conjugate transpose). Thus <img class="math" src="../../../_images/math/975362490022b1c921e136188a346fc26243bf68.svg" alt="V=T_v V_m"/>,
+<img class="math" src="../../../_images/math/c61e7832da73f7963051224cfce386a7678cf2d3.svg" alt="I=T_i I_m"/>, and <img class="math" src="../../../_images/math/5014fcb510f9e4a693157f09a964b733d0454b01.svg" alt="V^T I=V_m^T I_m"/>. The phase impedance and admittance
+samples are projected as <img class="math" src="../../../_images/math/5d5c6c76786fbcfc1474e472a9e31b6499c42bb6.svg" alt="Z_m=T_v^{-1}ZT_i"/> and <img class="math" src="../../../_images/math/12c10669d940ebb290b68e2d0128c3ece04a74ee.svg" alt="Y_m=T_v^T YT_v"/>.</p>
+<p>For each nondegenerate mode, the forward propagation constant is the
+principal root <img class="math" src="../../../_images/math/c975d608cced88dce1da751bd6dc1e5c5c0d432a.svg" alt="\gamma=\sqrt{Z_mY_m}"/>. The sign of the characteristic
+admittance <img class="math" src="../../../_images/math/e981df0fdccf7ad8e914ef1f0e99692513a72cbd.svg" alt="Y_c=\pm\sqrt{Y_m/Z_m}"/> is chosen so that <img class="math" src="../../../_images/math/c1a427cdbbaa58d6259d4079015330a8af7d40e1.svg" alt="Z_mY_c=\gamma"/>;
+independent principal roots need not satisfy this identity in a complex basis.</p>
+<p>In each mode, with both terminal currents oriented into the line, the
+outgoing voltage waves <img class="math" src="../../../_images/math/acd46411c95aba7aa1beb7a0cafd487f241c52db.svg" alt="a_f,a_t"/> satisfy</p>
 <div class="math">
-<p><img src="../../../_images/math/be7f2aa219acf272de705933bba14a6730edc60a.svg" alt="I_f(s) = Y_c(s)V_f(s) - H(s)I_t(s)"/></p>
+<p><img src="../../../_images/math/71056de865b382e12251f3bfff8a4f7c1e788009.svg" alt="V_{m,f}=a_f+H a_t,\qquad V_{m,t}=a_t+H a_f,"/></p>
 </div><div class="math">
-<p><img src="../../../_images/math/57e3a5c2603ec556cd3fd505106de54be18912c0.svg" alt="I_t(s) = Y_c(s)V_t(s) - H(s)I_f(s)"/></p>
-</div></section>
+<p><img src="../../../_images/math/2c3d4f31ca9afd9aafa1e8b67add31fb3d773d9c.svg" alt="I_{m,f}=Y_c(a_f-H a_t),\qquad I_{m,t}=Y_c(a_t-H a_f)."/></p>
+</div><p>Here <img class="math" src="../../../_images/math/cb5de54f699cf4b3c7c1a3e87313d11d536c0d88.svg" alt="H"/> includes the modal propagation delay. In the phase-domain runtime,
+voltage-wave propagation uses <img class="math" src="../../../_images/math/2cf9c9a0344a742ee376db0be264c2e50c3c745a.svg" alt="T_v\operatorname{diag}(H)T_v^{-1}"/>, whereas
+characteristic admittance uses <img class="math" src="../../../_images/math/d7af3786cd7d82d6c5ff4e33f25af0d2e4c250c5.svg" alt="T_i\operatorname{diag}(Y_c)T_v^{-1}"/>.
+For an orthonormal real basis <img class="math" src="../../../_images/math/8684a0a783bb0a6e7c672162ed2b949633b31a2a.svg" alt="T_i=T_v"/>; in general, the two bases differ.
+With <code class="docutils literal notranslate"><span class="pre">real_model=True</span></code>, reference eigenvalues of <img class="math" src="../../../_images/math/c611919f343bf85937c5c1826b46f33ebecaae7b.svg" alt="ZY"/> that are equal within
+<img class="math" src="../../../_images/math/2b83122a9fc8b1755eb263eaf0c7de52a1107f48.svg" alt="10^{-6}\max|\lambda|"/> get an orthonormal real basis for their shared subspace,
+as Clarke’s transform does, so transposed or balanced lines decouple exactly
+(otherwise an arbitrary non-orthogonal basis leaves aerial-mode coupling). The
+complex mathematical path keeps the basis returned by the eigensolver.</p>
+</section>
 <section id="special-settings">
 <h2>Special settings<a class="headerlink" href="#special-settings" title="Link to this heading"></a></h2>
 <p>The Special settings tab contains the complete former creation-dialogue

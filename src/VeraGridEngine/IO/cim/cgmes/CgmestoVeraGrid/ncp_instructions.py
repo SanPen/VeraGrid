@@ -540,7 +540,8 @@ def set_device_property_at_time(target_device: object,
         target_device.set_property_value(
             prop=registered_property,
             value=property_value,
-            t_idx=time_index
+            t_idx=time_index,
+            scn_idx=0
         )
         return True
 

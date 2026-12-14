@@ -5,12 +5,17 @@
 
 from __future__ import annotations
 
+from PySide6.QtCore import QPointF
 from PySide6.QtGui import QPainterPath
 from PySide6.QtWidgets import QGraphicsScene
 
+from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.automatic_route_builder import AutomaticRouteBuilder
+from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_bend_bounds import RoutingBendBounds
+from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_bend_bounds import build_route_bend_bounds
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.route_builder import RouteBuilder
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_editor import RoutingEditor
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_elements import RoutingNode
+from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_elements import RoutingPoint
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_elements import RoutingSegment
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_graph import RoutingGraph
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_scene_geometry import RoutingConnectionGeometry
@@ -42,6 +47,7 @@ class QtRoutingSession:
         "_drag_failed_connection_uids",
         "_drag_scene_geometry_snapshot",
         "_drag_finalization_prepared",
+        "_planned_routes_by_connection_uid",
     )
 
     def __init__(self) -> None:
@@ -59,6 +65,29 @@ class QtRoutingSession:
         self._drag_failed_connection_uids: set[int] = set()
         self._drag_scene_geometry_snapshot: RoutingSceneGeometrySnapshot | None = None
         self._drag_finalization_prepared: bool = False
+        self._planned_routes_by_connection_uid: dict[int, list[RoutingPoint]] = dict()
+
+    def plan_connection_route(self, connection_uid: int, route_points: list[RoutingPoint]) -> None:
+        """
+        Propose the bend points of a connection whose graph is not created yet.
+
+        The automatic layout knows the channel track of every wire. The plan is
+        used once, when the graph of the connection is built, and only if the
+        builder validates it; otherwise the default route is built.
+
+        :param connection_uid: Connection about to be created.
+        :param route_points: Bend points between the two port continuations.
+        :return: None.
+        """
+        self._planned_routes_by_connection_uid[int(connection_uid)] = list(route_points)
+
+    def clear_planned_routes(self) -> None:
+        """
+        Forget every proposed route that was not used.
+
+        :return: None.
+        """
+        self._planned_routes_by_connection_uid.clear()
 
     def begin_drag_transaction(self, connection_uids: list[int]) -> None:
         """Capture every committed graph affected by one block drag.
@@ -317,13 +346,15 @@ class QtRoutingSession:
             destination_port=destination_port,
         )
         # The session only translates Qt ports into immutable routing inputs.
-        # The builder remains the sole component that creates new topology.
+        # The builder remains the sole component that creates new topology; a
+        # route planned by the automatic layout is only a proposal to it.
         route_builder: RouteBuilder = RouteBuilder(
             source_position=source_snapshot.get_position(),
             destination_position=destination_snapshot.get_position(),
             source_port_side=source_snapshot.get_port_side(),
             destination_port_side=destination_snapshot.get_port_side(),
             connection_geometry=connection_geometry,
+            planned_route=self._planned_routes_by_connection_uid.pop(int(connection_uid), None),
         )
         routing_graph: RoutingGraph = route_builder.build()
         self._graphs_by_connection_uid[int(connection_uid)] = routing_graph
@@ -450,6 +481,18 @@ class QtRoutingSession:
                 source_snapshot=source_snapshot,
                 destination_snapshot=destination_snapshot,
         ):
+            if source_position_changed or destination_position_changed:
+                # Incremental port updates keep every existing elbow, so a
+                # detour survives after its cause has gone. Compare with the
+                # route a new connection would get and keep the simpler one.
+                self._adopt_simpler_new_route(
+                    routing_graph=routing_graph,
+                    source_snapshot=source_snapshot,
+                    destination_snapshot=destination_snapshot,
+                    connection_geometry=connection_geometry,
+                )
+            else:
+                pass
             return routing_graph
         else:
             routing_graph._restore_from(graph_snapshot)
@@ -459,6 +502,76 @@ class QtRoutingSession:
                 destination_snapshot=destination_snapshot,
                 connection_geometry=connection_geometry,
             )
+
+    def _adopt_simpler_new_route(
+            self,
+            routing_graph: RoutingGraph,
+            source_snapshot: QtRoutingPortSnapshot,
+            destination_snapshot: QtRoutingPortSnapshot,
+            connection_geometry: RoutingConnectionGeometry,
+    ) -> bool:
+        """
+        Replace one updated route by a newly built one when the new one is simpler.
+
+        The candidate comes from the same builder used to create connections,
+        so a moved block ends with the route the user would get by drawing the
+        connection again whenever that route has fewer bends.
+
+        :param routing_graph: Registered graph already synchronized with the ports.
+        :param source_snapshot: Current source port snapshot.
+        :param destination_snapshot: Current destination port snapshot.
+        :param connection_geometry: Current block and connection obstacles.
+        :return: ``True`` when the simpler route replaced the current one.
+        """
+        route_builder: RouteBuilder = RouteBuilder(
+            source_position=source_snapshot.get_position(),
+            destination_position=destination_snapshot.get_position(),
+            source_port_side=source_snapshot.get_port_side(),
+            destination_port_side=destination_snapshot.get_port_side(),
+            connection_geometry=connection_geometry,
+        )
+
+        # A new route replaces the current one only with fewer bends, and
+        # obstacles only remove routes: no route bends less than the best one
+        # of an empty diagram. When no route with fewer bends than the current
+        # one can exist, the obstacle-aware build is skipped.
+        current_bend_count: int = routing_graph.count_bends()
+        bend_bounds: RoutingBendBounds = build_route_bend_bounds(
+            source_position=source_snapshot.get_position(),
+            source_port_side=source_snapshot.get_port_side(),
+            destination_position=destination_snapshot.get_position(),
+            destination_port_side=destination_snapshot.get_port_side(),
+            grid_spacing=connection_geometry.get_grid_spacing(),
+        )
+        if current_bend_count <= bend_bounds.get_minimum_bends():
+            return False
+        elif (bend_bounds.get_minimum_bends() == 0
+              and current_bend_count <= bend_bounds.get_minimum_bends_with_turn()
+              and not route_builder.is_default_route_unblocked()):
+            # Aligned ports: the straight line is the only route with fewer
+            # bends, it is the default route, and a block or the route's own
+            # geometry rejects it whatever crossings are allowed.
+            return False
+        else:
+            pass
+
+        try:
+            new_graph: RoutingGraph = route_builder.build()
+        except ValueError:
+            # No new route exists: the synchronized route stays as it is.
+            return False
+        else:
+            pass
+
+        comparison_builder: AutomaticRouteBuilder = AutomaticRouteBuilder(
+            graph=routing_graph,
+            connection_geometry=connection_geometry,
+        )
+        if comparison_builder.is_simpler_route(candidate_graph=new_graph):
+            routing_graph._restore_from(new_graph)
+            return True
+        else:
+            return False
 
     def _rebuild_connection_graph_for_ports(
             self,
@@ -594,17 +707,20 @@ class QtRoutingSession:
             connection_uid: int,
             segment_id: int,
             coordinate_offset: float,
-            source_port: PortItem,
-            destination_port: PortItem,
+            alignment_distance: float,
     ) -> bool:
         """
-        Move one segment in one registered graph.
+        Move one segment in one registered graph exactly where the user drags it.
+
+        The user decides where a segment goes: it may cross other wires or run
+        through blocks. Only the route's own geometry limits the move (no
+        diagonal or collapsed segment, no overlap with itself), so no obstacle
+        is captured and the route is never rebuilt automatically.
 
         :param connection_uid: Stable connection identifier.
         :param segment_id: Segment identifier.
         :param coordinate_offset: Offset along the allowed drag axis.
-        :param source_port: Live source endpoint used to capture current block geometry.
-        :param destination_port: Live destination endpoint used to capture current block geometry.
+        :param alignment_distance: Largest distance at which the segment snaps onto a parallel neighbour.
         :return: ``True`` when the segment moved.
         """
         routing_graph: RoutingGraph | None = self.get_graph(connection_uid)
@@ -613,18 +729,14 @@ class QtRoutingSession:
         else:
             pass
 
-        connection_geometry: RoutingConnectionGeometry = self._capture_connection_geometry(
-            connection_uid=connection_uid,
-            source_port=source_port,
-            destination_port=destination_port,
-        )
         routing_editor: RoutingEditor = RoutingEditor(
             graph=routing_graph,
-            connection_geometry=connection_geometry,
+            connection_geometry=None,
         )
         moved: bool = routing_editor.move_segment(
             segment_id=segment_id,
             coordinate_offset=coordinate_offset,
+            alignment_distance=alignment_distance,
         )
         return moved
 
@@ -760,7 +872,7 @@ class QtRoutingSession:
             painter_path: QPainterPath = self._adapter.build_path(routing_graph)
             return painter_path
 
-    def get_segment_path_points(self, connection_uid: int, segment_id: int) -> tuple[object, object] | None:
+    def get_segment_path_points(self, connection_uid: int, segment_id: int) -> tuple[QPointF, QPointF] | None:
         """
         Return the Qt endpoints of one segment in one registered graph.
 

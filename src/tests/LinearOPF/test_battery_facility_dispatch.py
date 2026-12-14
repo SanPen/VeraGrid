@@ -28,7 +28,7 @@ import pytest
 import VeraGridEngine.api as vg
 from VeraGridEngine.enumerations import BatteryDispatchMode, OpfDispatchMode, DeviceType
 from VeraGridEngine.Devices.multi_circuit import FacilityDispatchGroup
-from VeraGridEngine.Simulations.OPF.Formulations.linear_opf_ts import run_linear_opf_ts
+from VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_ts import run_linear_opf_ts
 
 
 def make_facility_grid(mode: BatteryDispatchMode, charging: bool, count: int = 1) -> vg.MultiCircuit:
@@ -110,7 +110,7 @@ def test_facility_battery_modes(mode: BatteryDispatchMode, charging: bool, dispa
     :return: None.
     """
     grid: vg.MultiCircuit = make_facility_grid(mode=mode, charging=charging)
-    result, _model = run_linear_opf_ts(grid=grid, time_indices=np.array((0,), dtype=int), dispatch_mode=dispatch)
+    result, _model = run_linear_opf_ts(grid=grid, time_indices=np.array((0,), dtype=int), dispatch_mode=dispatch, scn_idx=0)
     expected: float = -10.0 if charging else 10.0
     if charging and mode != BatteryDispatchMode.Grid:
         expected = -3.0
@@ -145,7 +145,7 @@ def test_facility_budget_is_shared(charging: bool) -> None:
     """
     grid: vg.MultiCircuit = make_facility_grid(BatteryDispatchMode.PlantChargeAndDisCharge,
                                               charging=charging, count=2)
-    result, _model = run_linear_opf_ts(grid=grid, time_indices=np.array((0,), dtype=int))
+    result, _model = run_linear_opf_ts(grid=grid, time_indices=np.array((0,), dtype=int), scn_idx=0)
     assert result.acceptable_solution
     assert np.isclose(np.sum(result.batt_vars.p[0]), -3.0 if charging else 4.0)
 
@@ -176,7 +176,7 @@ def test_missing_facility_opts_out(charging: bool, mode: BatteryDispatchMode) ->
                                               charging=charging)
     grid.get_batteries()[0].facility = None
     logger: vg.Logger = vg.Logger()
-    result, _model = run_linear_opf_ts(grid=grid, time_indices=np.array((0,), dtype=int), logger=logger)
+    result, _model = run_linear_opf_ts(grid=grid, time_indices=np.array((0,), dtype=int), logger=logger, scn_idx=0)
     assert result.acceptable_solution
     assert np.isclose(result.batt_vars.p[0, 0], -10.0 if charging else 10.0)
     assert not any(entry.msg == "Plant battery dispatch requires a facility" for entry in logger.entries)
@@ -206,7 +206,7 @@ def test_facility_dispatch_uses_global_profile_index(selected: bool) -> None:
     grid.get_batteries()[0].dispatch_mode_prof = np.array(
         (BatteryDispatchMode.Grid, BatteryDispatchMode.PlantChargeGridDischarge), dtype=object)
     indices: np.ndarray = np.array((1,) if selected else (0, 1), dtype=int)
-    result, _model = run_linear_opf_ts(grid=grid, time_indices=indices)
+    result, _model = run_linear_opf_ts(grid=grid, time_indices=indices, scn_idx=0)
     assert result.acceptable_solution
     assert np.allclose(result.batt_vars.p[:, 0], (-3.0,) if selected else (-10.0, -3.0))
 
@@ -245,7 +245,7 @@ def test_facility_uses_dispatched_generator_power(reversible: bool, charging: bo
     generator: vg.Generator = grid.add_generator(bus=grid.buses[0], api_obj=vg.Generator(
         Pmin=-3.0 if reversible else 0.0, Pmax=10.0, Cost=200.0))
     generator.facility = grid.get_batteries()[0].facility
-    result, _model = run_linear_opf_ts(grid=grid, time_indices=np.array((0,), dtype=int))
+    result, _model = run_linear_opf_ts(grid=grid, time_indices=np.array((0,), dtype=int), scn_idx=0)
     expected: float = 0.0 if charging else (7.0 if reversible else 4.0)
     assert result.acceptable_solution
     assert np.isclose(result.batt_vars.p[0, 0], expected)
@@ -273,7 +273,7 @@ def test_grid_discharge_remains_allowed_without_facility() -> None:
     grid: vg.MultiCircuit = make_facility_grid(BatteryDispatchMode.PlantChargeGridDischarge,
                                               charging=False)
     grid.get_batteries()[0].facility = None
-    result, _model = run_linear_opf_ts(grid=grid, time_indices=None)
+    result, _model = run_linear_opf_ts(grid=grid, time_indices=None, scn_idx=0)
     assert result.acceptable_solution
     assert np.isclose(result.batt_vars.p[0, 0], 10.0)
 
@@ -301,7 +301,7 @@ def test_facilities_do_not_share_budgets() -> None:
     second: vg.Facility = vg.Facility(name="Second plant")
     grid.add_facility(second)
     grid.get_batteries()[1].facility = second
-    result, _model = run_linear_opf_ts(grid=grid, time_indices=np.array((0,), dtype=int))
+    result, _model = run_linear_opf_ts(grid=grid, time_indices=np.array((0,), dtype=int), scn_idx=0)
     assert result.acceptable_solution
     assert np.allclose(result.batt_vars.p[0], (-3.0, 0.0))
 
@@ -334,7 +334,7 @@ def test_fixed_power_battery_obeys_facility_budget(charging: bool) -> None:
     battery.enabled_dispatch_prof = np.zeros(2, dtype=bool)
     battery.P = -10.0 if charging else 10.0
     battery.P_prof = np.full(2, battery.P)
-    result, _model = run_linear_opf_ts(grid=grid, time_indices=np.array((0,), dtype=int))
+    result, _model = run_linear_opf_ts(grid=grid, time_indices=np.array((0,), dtype=int), scn_idx=0)
     assert result.acceptable_solution
     assert np.isclose(result.batt_vars.p[0, 0], -3.0 if charging else 4.0)
     assert np.isclose(result.batt_vars.shedding[0, 0], 7.0 if charging else 6.0)
@@ -362,7 +362,7 @@ def test_shed_demand_cannot_fund_battery_discharge() -> None:
                                               charging=False)
     grid.get_loads()[0].Cost = -1000.0
     grid.get_loads()[0].Cost_prof = np.full(2, -1000.0)
-    result, _model = run_linear_opf_ts(grid=grid, time_indices=np.array((0,), dtype=int))
+    result, _model = run_linear_opf_ts(grid=grid, time_indices=np.array((0,), dtype=int), scn_idx=0)
     assert result.acceptable_solution
     assert np.isclose(result.load_vars.shedding[0, 0], 4.0)
     assert np.isclose(result.batt_vars.p[0, 0], 0.0)
@@ -560,7 +560,7 @@ def test_two_plants_with_mixed_battery_modes(charging: bool, dispatch: OpfDispat
     :return: None.
     """
     grid: vg.MultiCircuit = make_two_plant_grid(charging)
-    result, _model = run_linear_opf_ts(grid, np.array((0,), dtype=int), dispatch_mode=dispatch)
+    result, _model = run_linear_opf_ts(grid, np.array((0,), dtype=int), dispatch_mode=dispatch, scn_idx=0)
     power: np.ndarray = result.batt_vars.p[0]
     assert result.acceptable_solution
     assert np.allclose(result.load_vars.shedding, 0.0)
@@ -611,7 +611,7 @@ def test_network_limits_still_apply_to_plant_dispatch(charging: bool) -> None:
     # Overloads are soft constraints: make violations more expensive than arbitrage.
     grid.get_lines()[1].Cost = 10000.0
     grid.get_lines()[1].Cost_prof = np.full(3, 10000.0)
-    result, _model = run_linear_opf_ts(grid, np.array((0,), dtype=int))
+    result, _model = run_linear_opf_ts(grid, np.array((0,), dtype=int), scn_idx=0)
     assert result.acceptable_solution
     assert np.allclose(result.load_vars.shedding, 0.0)
     assert np.isclose(result.batt_vars.p[0, 1] + result.batt_vars.p[0, 3], -5.0 if charging else 3.0)
@@ -667,7 +667,7 @@ def test_two_plant_profiles_update_every_step(charging: bool, selected: bool) ->
         BatteryDispatchMode.PlantChargeAndDisCharge,
     ), dtype=object)
     indices: np.ndarray = np.array((1, 2) if selected else (0, 1, 2), dtype=int)
-    result, _model = run_linear_opf_ts(grid, indices)
+    result, _model = run_linear_opf_ts(grid, indices, scn_idx=0)
     power: np.ndarray = result.batt_vars.p
     expected_a: np.ndarray = np.array((-5.0, -10.0, -2.0) if charging else (14.0, 11.0, 0.0))
     expected_b: np.ndarray = np.array((-7.0, 0.0, 0.0) if charging else (6.0, 0.0, 0.0))
@@ -734,7 +734,7 @@ def test_opted_out_and_inactive_devices_do_not_fund_plant_batteries(
     else:
         device.active = False
         device.active_prof = np.zeros(3, dtype=bool)
-    result, _model = run_linear_opf_ts(grid, np.array((0,), dtype=int))
+    result, _model = run_linear_opf_ts(grid, np.array((0,), dtype=int), scn_idx=0)
     assert result.acceptable_solution
     assert np.allclose(result.load_vars.shedding, 0.0)
     assert np.isclose(result.batt_vars.p[0, 0] + result.batt_vars.p[0, 2],
@@ -770,7 +770,7 @@ def test_assigned_battery_without_plant_resources(mode: BatteryDispatchMode, cha
     grid: vg.MultiCircuit = make_facility_grid(mode, charging)
     grid.get_static_generators()[0].facility = None
     grid.get_loads()[0].facility = None
-    result, _model = run_linear_opf_ts(grid, np.array((0,), dtype=int))
+    result, _model = run_linear_opf_ts(grid, np.array((0,), dtype=int), scn_idx=0)
     expected: float = 0.0
     if mode == BatteryDispatchMode.Grid:
         expected = -10.0 if charging else 10.0
@@ -821,7 +821,7 @@ def test_plant_limits_preserve_soc_and_efficiencies(charging: bool) -> None:
     battery.enabled_dispatch_prof = np.zeros(2, dtype=bool)
     battery.P = -10.0 if charging else 10.0
     battery.P_prof = np.full(2, battery.P)
-    result, _model = run_linear_opf_ts(grid, np.array((0,), dtype=int))
+    result, _model = run_linear_opf_ts(grid, np.array((0,), dtype=int), scn_idx=0)
     assert result.acceptable_solution
     assert np.isclose(result.batt_vars.p[0, 0], -2.5 if charging else 1.8)
     assert np.isclose(result.batt_vars.e[0, 0], 100.0 if charging else 0.0)

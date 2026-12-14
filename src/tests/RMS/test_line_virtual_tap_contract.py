@@ -78,7 +78,14 @@ def test_polar_line_virtual_tap_terminal_powers(from_ratio: float, to_ratio: flo
     bindings[model.E(VarPowerFlowReferenceType.Vaf).uid] = float(np.angle(voltage_f))
     bindings[model.E(VarPowerFlowReferenceType.Vmt).uid] = abs(voltage_t)
     bindings[model.E(VarPowerFlowReferenceType.Vat).uid] = float(np.angle(voltage_t))
-    observed: np.ndarray = np.array(tuple(-float(eq.eval_uid(bindings)) for eq in child.algebraic_eqs))
+    # The solver retains its legacy Pf, Pt, Qf, Qt state-vector order.
+    # Compare it with the physical terminal convention Pf, Qf, Pt, Qt.
+    observed: np.ndarray = np.array((
+        -float(child.algebraic_eqs[0].eval_uid(bindings)),
+        -float(child.algebraic_eqs[2].eval_uid(bindings)),
+        -float(child.algebraic_eqs[1].eval_uid(bindings)),
+        -float(child.algebraic_eqs[3].eval_uid(bindings)),
+    ), dtype=float)
     np.testing.assert_allclose(observed, status * np.array((sf.real, sf.imag, st.real, st.imag)), rtol=1e-10, atol=1e-12)
 
 
@@ -141,7 +148,7 @@ def test_polar_line_virtual_tap_pf_initialization(from_ratio: float, to_ratio: f
     grid, ignored_pf = build_supported_vectorized_ac_load_case(physical_conductance=conductance)
     grid.buses[0].Vnom *= from_ratio
     grid.buses[1].Vnom *= to_ratio
-    pf: PowerFlowResults = power_flow(grid=grid)
+    pf: PowerFlowResults = power_flow(grid=grid, scn_idx=0)
     assert pf.converged
     line: Line = grid.lines[0]
     child: Block = line.rms_model.children[0]

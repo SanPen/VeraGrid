@@ -9,7 +9,7 @@ from math import comb
 import numpy as np
 
 
-from VeraGridEngine.Simulations.driver_template import DriverTemplate
+from VeraGridEngine.Simulations.driver_template import SimulationDriverTemplate
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Utils.NumericalMethods.MVRSM_mo_pareto import MVRSM_mo_pareto
 from VeraGridEngine.Simulations.InvestmentsEvaluation.investments_evaluation_results import InvestmentsEvaluationResults
@@ -27,10 +27,11 @@ from VeraGridEngine.basic_structures import IntVec, IntMat, Vec, Mat
 from VeraGridEngine.Compilers.Gslv.activation import GSLV_AVAILABLE, GSLV_UNAVAILABLE_REASON
 from VeraGridEngine.Compilers.Gslv.Simulations.investments import gslv_investments_evaluation
 
-class InvestmentsEvaluationDriver(DriverTemplate):
+class InvestmentsEvaluationDriver(SimulationDriverTemplate):
     __slots__ = (
         "options",
         "problem",
+        "scn_idx",
     )
 
     name = 'Investments evaluation'
@@ -40,19 +41,22 @@ class InvestmentsEvaluationDriver(DriverTemplate):
                  grid: MultiCircuit,
                  options: InvestmentsEvaluationOptions,
                  problem: BlackBoxProblemTemplate,
-                 engine: EngineType = EngineType.VeraGrid):
+                 engine: EngineType,
+                 scn_idx: int):
         """
         InputsAnalysisDriver class constructor
         :param grid: MultiCircuit instance
         :param options: InvestmentsEvaluationOptions
         :param problem: BlackBoxProblemTemplate
         :param engine: EngineType
+        :param scn_idx: Stochastic scenario selected for profile-backed simulations.
         """
 
         super().__init__(grid=grid, engine=engine)
 
         # options object
         self.options = options
+        self.scn_idx: int = scn_idx
 
         # problem definition
         self.problem: BlackBoxProblemTemplate = problem
@@ -430,6 +434,7 @@ class InvestmentsEvaluationDriver(DriverTemplate):
                 circuit=self.grid,
                 options=self.options,
                 logger=self.logger,
+                scn_idx=self.scn_idx,
             )
 
         elif self.options.solver == InvestmentEvaluationMethod.CBA_PINT_TOOT:
@@ -483,4 +488,4 @@ class InvestmentsEvaluationDriver(DriverTemplate):
 
         :return: None.
         """
-        DriverTemplate.cancel(self)
+        SimulationDriverTemplate.cancel(self)

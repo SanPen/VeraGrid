@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Topology.Procedural.procedural_grid_engine &mdash; VeraGrid 6.7.12 documentation</title>
+  <title>VeraGridEngine.Topology.Procedural.procedural_grid_engine &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=b2832fc1"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -55,9 +56,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -75,7 +80,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -113,7 +118,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dev</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProceduralGridMethods</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mat</span><span class="p">,</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">Logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mat</span><span class="p">,</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">BoolVec</span><span class="p">,</span> <span class="n">Logger</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.spatial.distance</span><span class="w"> </span><span class="kn">import</span> <span class="n">cdist</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse.csgraph</span><span class="w"> </span><span class="kn">import</span> <span class="n">minimum_spanning_tree</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.special</span><span class="w"> </span><span class="kn">import</span> <span class="n">gammaincinv</span>
@@ -123,6 +128,8 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Topology.Procedural.procedural_grid_debugger</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProceduralGridDebugger</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.PowerFlow.power_flow_options</span><span class="w"> </span><span class="kn">import</span> <span class="n">PowerFlowOptions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.PowerFlow.power_flow_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">PowerFlowDriver</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.NumericalMethods.non_dominated_sorting</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_non_dominated_fronts</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.CatalogueOptimization.catalogue_optimization_driver</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">CatalogueOptimizationDriver</span><span class="p">,</span>
     <span class="n">CatalogueOptimizationOptions</span><span class="p">,</span>
@@ -138,7 +145,7 @@
 <div class="viewcode-block" id="coord_calc">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.coord_calc">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">coord_calc</span><span class="p">(</span><span class="n">current_bus_lon</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">current_bus_lat</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">length</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">coord_out</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vec</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Calculate the coordinates of the next bus based on the current bus,</span>
 <span class="sd">    the length to be covered (in km), and the output coordinates (in degrees).</span>
 
@@ -152,7 +159,7 @@
 <span class="sd">    :param length: Distance to advance toward ``coord_out`` in km.</span>
 <span class="sd">    :param coord_out: Target coordinates as ``[longitude, latitude]`` in degrees.</span>
 <span class="sd">    :return: New coordinates as ``[longitude, latitude]`` in degrees.</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">km_per_deg_lat</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">111.0</span>
     <span class="n">km_per_deg_lon</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">111.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">current_bus_lat</span><span class="p">))</span>
 
@@ -177,20 +184,37 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">instantiate_branch_from_template</span><span class="p">(</span><span class="n">template_branch</span><span class="p">,</span>
                                      <span class="n">current_bus</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">,</span>
                                      <span class="n">next_bus</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">,</span>
-                                     <span class="n">length</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""</span>
+                                     <span class="n">length</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                     <span class="n">scale_impedance_with_length</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Create a new branch object using an existing branch as template.</span>
-<span class="sd">    """</span>
+
+<span class="sd">    :param template_branch: existing branch whose electrical parameters are copied.</span>
+<span class="sd">    :param current_bus: bus from.</span>
+<span class="sd">    :param next_bus: bus to.</span>
+<span class="sd">    :param length: length of the new branch (km).</span>
+<span class="sd">    :param scale_impedance_with_length: if True, the template line R, X and B (which are totals for the</span>
+<span class="sd">        template length) are scaled by ``length / template.length`` so the new segment has the impedance</span>
+<span class="sd">        of its own length. If False, the template totals are copied as they are (legacy behaviour).</span>
+<span class="sd">    :return: new Line or Transformer2W, or None if the template type is not supported.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template_branch</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">Line</span><span class="p">):</span>
+
+        <span class="c1"># Impedance scaling factor: only meaningful when both lengths are known and positive</span>
+        <span class="k">if</span> <span class="n">scale_impedance_with_length</span> <span class="ow">and</span> <span class="n">template_branch</span><span class="o">.</span><span class="n">length</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">length</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="n">factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">length</span> <span class="o">/</span> <span class="n">template_branch</span><span class="o">.</span><span class="n">length</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">factor</span> <span class="o">=</span> <span class="mf">1.0</span>
+
         <span class="n">new_branch</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"AC_Line_</span><span class="si">{</span><span class="n">current_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">next_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;AC_Line_</span><span class="si">{</span><span class="n">current_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">next_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
             <span class="n">bus_from</span><span class="o">=</span><span class="n">current_bus</span><span class="p">,</span>
             <span class="n">bus_to</span><span class="o">=</span><span class="n">next_bus</span><span class="p">,</span>
             <span class="n">length</span><span class="o">=</span><span class="n">length</span><span class="p">,</span>
-            <span class="n">r</span><span class="o">=</span><span class="n">template_branch</span><span class="o">.</span><span class="n">R</span><span class="p">,</span>
-            <span class="n">x</span><span class="o">=</span><span class="n">template_branch</span><span class="o">.</span><span class="n">X</span><span class="p">,</span>
-            <span class="n">b</span><span class="o">=</span><span class="n">template_branch</span><span class="o">.</span><span class="n">B</span><span class="p">,</span>
+            <span class="n">r</span><span class="o">=</span><span class="n">template_branch</span><span class="o">.</span><span class="n">R</span> <span class="o">*</span> <span class="n">factor</span><span class="p">,</span>
+            <span class="n">x</span><span class="o">=</span><span class="n">template_branch</span><span class="o">.</span><span class="n">X</span> <span class="o">*</span> <span class="n">factor</span><span class="p">,</span>
+            <span class="n">b</span><span class="o">=</span><span class="n">template_branch</span><span class="o">.</span><span class="n">B</span> <span class="o">*</span> <span class="n">factor</span><span class="p">,</span>
             <span class="n">rate</span><span class="o">=</span><span class="n">template_branch</span><span class="o">.</span><span class="n">rate</span><span class="p">,</span>
             <span class="n">capex</span><span class="o">=</span><span class="n">template_branch</span><span class="o">.</span><span class="n">capex</span><span class="p">,</span>
             <span class="n">opex</span><span class="o">=</span><span class="n">template_branch</span><span class="o">.</span><span class="n">opex</span>
@@ -199,7 +223,7 @@
 
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template_branch</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">):</span>
         <span class="n">new_branch</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"TR_</span><span class="si">{</span><span class="n">current_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">next_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;TR_</span><span class="si">{</span><span class="n">current_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">next_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
             <span class="n">bus_from</span><span class="o">=</span><span class="n">current_bus</span><span class="p">,</span>
             <span class="n">bus_to</span><span class="o">=</span><span class="n">next_bus</span><span class="p">,</span>
             <span class="n">HV</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">current_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">,</span> <span class="n">next_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">),</span>
@@ -223,10 +247,10 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">TransitionMatrix</span><span class="p">:</span>
 
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="s1">'voltages_sorted'</span><span class="p">,</span>
-        <span class="s1">'voltages_dict'</span><span class="p">,</span>
-        <span class="s1">'transition_matrix'</span><span class="p">,</span>
-        <span class="s1">'template_dict'</span><span class="p">,</span>
+        <span class="s1">&#39;voltages_sorted&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;voltages_dict&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;transition_matrix&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;template_dict&#39;</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">):</span>
@@ -261,12 +285,12 @@
 <div class="viewcode-block" id="TransitionMatrix.at">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.TransitionMatrix.at">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">V1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">V2</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get probability associated to V1, transitioning to V2</span>
 <span class="sd">        :param V1: Voltage Source</span>
 <span class="sd">        :param V2: Voltage target</span>
 <span class="sd">        :return: Probability of transition</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="n">i1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">voltages_dict</span><span class="p">[</span><span class="n">V1</span><span class="p">]</span>
         <span class="n">i2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">voltages_dict</span><span class="p">[</span><span class="n">V2</span><span class="p">]</span>
@@ -277,7 +301,7 @@
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.TransitionMatrix.template_dictionary">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">template_dictionary</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Build a nested dictionary of branch templates grouped by voltage transition.</span>
 
 <span class="sd">        The outer key is the lower voltage (kV) and the inner key is the higher voltage</span>
@@ -289,7 +313,7 @@
 
 <span class="sd">        :param grid: MultiCircuit instance</span>
 <span class="sd">        :return: Nested dict {v_lo: {v_hi: [(branch_object, probability), ...]}}</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">grouped_elements</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">object</span><span class="p">]]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
 
         <span class="k">for</span> <span class="n">branch</span> <span class="ow">in</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_branches</span><span class="p">(</span><span class="n">add_vsc</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">add_hvdc</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">add_switch</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
@@ -327,11 +351,11 @@
 <div class="viewcode-block" id="TransitionMatrix.get_most_likely_transition_voltage">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.TransitionMatrix.get_most_likely_transition_voltage">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_most_likely_transition_voltage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">V</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get the most likely voltage to transition to, given a voltage</span>
 <span class="sd">        :param V: Some voltage source</span>
 <span class="sd">        :return: The most likely voltage target</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">i1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">voltages_dict</span><span class="p">[</span><span class="n">V</span><span class="p">]</span>
         <span class="n">i2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">transition_matrix</span><span class="p">[</span><span class="n">i1</span><span class="p">,</span> <span class="p">:])</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">voltages_sorted</span><span class="p">[</span><span class="n">i2</span><span class="p">]</span></div>
@@ -343,21 +367,21 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">ProceduralGridGraph</span><span class="p">:</span>
 
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="s1">'target_buses'</span><span class="p">,</span>
-        <span class="s1">'candidate_buses'</span><span class="p">,</span>
-        <span class="s1">'max_iterations'</span><span class="p">,</span>
-        <span class="s1">'logger'</span><span class="p">,</span>
-        <span class="s1">'n_target'</span><span class="p">,</span>
-        <span class="s1">'n_candidate'</span><span class="p">,</span>
-        <span class="s1">'n_steiner'</span><span class="p">,</span>
-        <span class="s1">'coord_candidate'</span><span class="p">,</span>
-        <span class="s1">'coord_target'</span><span class="p">,</span>
-        <span class="s1">'min_lon'</span><span class="p">,</span>
-        <span class="s1">'min_lat'</span><span class="p">,</span>
-        <span class="s1">'max_lon'</span><span class="p">,</span>
-        <span class="s1">'max_lat'</span><span class="p">,</span>
-        <span class="s1">'base_coords'</span><span class="p">,</span>
-        <span class="s1">'base_voltages'</span><span class="p">,</span>
+        <span class="s1">&#39;target_buses&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;candidate_buses&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;max_iterations&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;logger&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;n_target&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;n_candidate&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;n_steiner&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;coord_candidate&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;coord_target&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;min_lon&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;min_lat&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;max_lon&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;max_lat&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;base_coords&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;base_voltages&#39;</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
@@ -365,12 +389,12 @@
                  <span class="n">candidate_buses</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">],</span>
                  <span class="n">max_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span>
                  <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 
 <span class="sd">        :param target_buses:</span>
 <span class="sd">        :param candidate_buses:</span>
 <span class="sd">        :param max_iterations: Maximum number of iterations</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">target_buses</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]</span> <span class="o">=</span> <span class="n">target_buses</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">candidate_buses</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]</span> <span class="o">=</span> <span class="n">candidate_buses</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">max_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">max_iterations</span>
@@ -418,11 +442,11 @@
 <div class="viewcode-block" id="ProceduralGridGraph.calculate_fitness">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridGraph.calculate_fitness">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate_fitness</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mu_lon</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">mu_lat</span><span class="p">:</span> <span class="n">Vec</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        VSA Fitness: MST Length + Degree Penalty.</span>
 <span class="sd">        :param mu_lat: steiner points latitudes</span>
 <span class="sd">        :param mu_lon: steiner points longitudes</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">steiner_coords</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">mu_lon</span><span class="p">,</span> <span class="n">mu_lat</span><span class="p">]</span>
         <span class="n">all_coords</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">base_coords</span><span class="p">,</span> <span class="n">steiner_coords</span><span class="p">]</span>
 
@@ -448,10 +472,10 @@
 <div class="viewcode-block" id="ProceduralGridGraph.run_vsa">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridGraph.run_vsa">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">run_vsa</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 
 <span class="sd">        :return: best_solution (dim, (lat, lon))</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">dim</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_steiner</span>
 
         <span class="n">mu_lon</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">min_lon</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_lon</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
@@ -492,10 +516,10 @@
 <div class="viewcode-block" id="ProceduralGridGraph.prune_redundant_nodes">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridGraph.prune_redundant_nodes">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">prune_redundant_nodes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">steiner_coords</span><span class="p">:</span> <span class="n">Mat</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Iteratively removes Steiner points with Degree &lt;= 2.</span>
 <span class="sd">        :param steiner_coords: steiner points coordinates (dim, (lon, lat))</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">current_steiner</span> <span class="o">=</span> <span class="n">steiner_coords</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
         <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
@@ -505,7 +529,7 @@
             <span class="c1"># 1. Build MST with current set</span>
             <span class="n">all_coords</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">base_coords</span><span class="p">,</span> <span class="n">current_steiner</span><span class="p">]</span>
 
-            <span class="n">dist_matrix</span> <span class="o">=</span> <span class="n">cdist</span><span class="p">(</span><span class="n">all_coords</span><span class="p">,</span> <span class="n">all_coords</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s1">'euclidean'</span><span class="p">)</span>
+            <span class="n">dist_matrix</span> <span class="o">=</span> <span class="n">cdist</span><span class="p">(</span><span class="n">all_coords</span><span class="p">,</span> <span class="n">all_coords</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s1">&#39;euclidean&#39;</span><span class="p">)</span>
             <span class="n">mst_array</span> <span class="o">=</span> <span class="n">minimum_spanning_tree</span><span class="p">(</span><span class="n">dist_matrix</span><span class="p">)</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
             <span class="c1"># cost = np.sum(mst_array)</span>
 
@@ -523,7 +547,7 @@
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">useful_indices</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">current_steiner</span><span class="p">):</span>
                 <span class="k">break</span>
 
-            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Pruning... Removed </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">current_steiner</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">useful_indices</span><span class="p">)</span><span class="si">}</span><span class="s2"> nodes."</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Pruning... Removed </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">current_steiner</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">useful_indices</span><span class="p">)</span><span class="si">}</span><span class="s2"> nodes.&quot;</span><span class="p">)</span>
             <span class="n">current_steiner</span> <span class="o">=</span> <span class="n">current_steiner</span><span class="p">[</span><span class="n">useful_indices</span><span class="p">,</span> <span class="p">:]</span>
 
         <span class="k">return</span> <span class="n">current_steiner</span></div>
@@ -537,7 +561,7 @@
             <span class="n">existing_connections</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]],</span>
             <span class="n">n_fixed</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Remove MST edges that already exist in the incumbent grid.</span>
 
 <span class="sd">        This method is graph-only: it does not know anything about VeraGrid objects.</span>
@@ -553,7 +577,7 @@
 <span class="sd">        :param existing_connections: Set of existing graph edges as index pairs</span>
 <span class="sd">        :param n_fixed: Number of fixed nodes at the beginning of the node ordering</span>
 <span class="sd">        :return: Filtered MST adjacency matrix</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">cleaned_mst</span> <span class="o">=</span> <span class="n">mst_matrix</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
         <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">cleaned_mst</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
@@ -575,21 +599,22 @@
 <div class="viewcode-block" id="Topology">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.Topology">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Topology</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Represents the physical layout using domain objects.</span>
 <span class="sd">    Contains a Graph instance via composition.</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="s1">'all_buses'</span><span class="p">,</span>
-        <span class="s1">'discretization'</span><span class="p">,</span>
-        <span class="s1">'edges'</span><span class="p">,</span>
-        <span class="s1">'grid'</span><span class="p">,</span>
-        <span class="s1">'intermediate_buses'</span><span class="p">,</span>
-        <span class="s1">'logger'</span><span class="p">,</span>
-        <span class="s1">'new_lines'</span><span class="p">,</span>
-        <span class="s1">'new_transformers'</span><span class="p">,</span>
-        <span class="s1">'transition_matrix'</span><span class="p">,</span>
+        <span class="s1">&#39;all_buses&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;discretization&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;edges&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;grid&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;intermediate_buses&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;logger&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;new_lines&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;new_transformers&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;scale_impedance_with_length&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;transition_matrix&#39;</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
@@ -598,7 +623,8 @@
                  <span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
                  <span class="n">transition_matrix</span><span class="p">:</span> <span class="n">TransitionMatrix</span><span class="p">,</span>
                  <span class="n">discretization</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">25.0</span><span class="p">,</span>
-                 <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+                 <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">scale_impedance_with_length</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">edges</span> <span class="o">=</span> <span class="n">edges</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">all_buses</span> <span class="o">=</span> <span class="n">all_buses</span>
@@ -607,6 +633,9 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">discretization</span> <span class="o">=</span> <span class="n">discretization</span>  <span class="c1"># km between buses</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span> <span class="k">if</span> <span class="n">logger</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">logger</span>
 
+        <span class="c1"># scale the copied template impedances with the new segment length (used by the Pareto method)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">scale_impedance_with_length</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">scale_impedance_with_length</span>
+
         <span class="bp">self</span><span class="o">.</span><span class="n">intermediate_buses</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>  <span class="c1"># buses generated in the markov process</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">new_lines</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Line</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>  <span class="c1"># lines created during topology generation</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">new_transformers</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>  <span class="c1"># transformers created during topology generation</span>
@@ -614,9 +643,9 @@
 <div class="viewcode-block" id="Topology.generate_markov">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.Topology.generate_markov">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">generate_markov</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Generates combinations that are valid by construction.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">edges</span><span class="p">:</span>
 
@@ -672,9 +701,9 @@
                         <span class="c1"># line covers the geographic distance and the transformer is placed</span>
                         <span class="c1"># at the endpoint, regardless of whether a direct template exists.</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span>
-                            <span class="n">msg</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Voltage change from </span><span class="si">{</span><span class="n">current_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="si">}</span><span class="s2">kV to </span><span class="si">{</span><span class="n">next_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="si">}</span><span class="s2">kV. "</span>
-                                <span class="sa">f</span><span class="s2">"Creating voltage bridge near the output bus."</span><span class="p">,</span>
-                            <span class="n">device</span><span class="o">=</span><span class="sa">f</span><span class="s2">"edge </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">"</span>
+                            <span class="n">msg</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Voltage change from </span><span class="si">{</span><span class="n">current_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="si">}</span><span class="s2">kV to </span><span class="si">{</span><span class="n">next_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="si">}</span><span class="s2">kV. &quot;</span>
+                                <span class="sa">f</span><span class="s2">&quot;Creating voltage bridge near the output bus.&quot;</span><span class="p">,</span>
+                            <span class="n">device</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;edge </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">&quot;</span>
                         <span class="p">)</span>
 
                         <span class="n">next_bus</span><span class="p">,</span> <span class="n">intermediate_bus_counter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">last_bus_fix</span><span class="p">(</span>
@@ -702,7 +731,7 @@
                     <span class="p">)</span>
 
                     <span class="n">next_bus</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span>
-                        <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Intermediate_</span><span class="si">{</span><span class="n">input_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">output_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">intermediate_bus_counter</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                        <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Intermediate_</span><span class="si">{</span><span class="n">input_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">output_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">intermediate_bus_counter</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
                         <span class="n">Vnom</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">next_bus_vnom</span><span class="p">),</span>
                         <span class="n">is_dc</span><span class="o">=</span><span class="n">current_bus</span><span class="o">.</span><span class="n">is_dc</span><span class="p">,</span>
                         <span class="n">longitude</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">next_coord</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
@@ -723,8 +752,8 @@
 
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">template_options</span><span class="p">:</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
-                        <span class="n">msg</span><span class="o">=</span><span class="sa">f</span><span class="s2">"No template branches for transition </span><span class="si">{</span><span class="n">v_lo</span><span class="si">}</span><span class="s2">kV-</span><span class="si">{</span><span class="n">v_hi</span><span class="si">}</span><span class="s2">kV. Skipping edge </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span>
-                        <span class="n">device</span><span class="o">=</span><span class="sa">f</span><span class="s2">"edge </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">"</span>
+                        <span class="n">msg</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;No template branches for transition </span><span class="si">{</span><span class="n">v_lo</span><span class="si">}</span><span class="s2">kV-</span><span class="si">{</span><span class="n">v_hi</span><span class="si">}</span><span class="s2">kV. Skipping edge </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">,</span>
+                        <span class="n">device</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;edge </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">&quot;</span>
                     <span class="p">)</span>
                     <span class="k">break</span>
 
@@ -737,19 +766,20 @@
                     <span class="n">current_bus</span><span class="o">=</span><span class="n">current_bus</span><span class="p">,</span>
                     <span class="n">next_bus</span><span class="o">=</span><span class="n">next_bus</span><span class="p">,</span>
                     <span class="n">length</span><span class="o">=</span><span class="n">lengths</span><span class="p">[</span><span class="n">conn_counter</span><span class="p">],</span>
+                    <span class="n">scale_impedance_with_length</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">scale_impedance_with_length</span><span class="p">,</span>
                 <span class="p">)</span>
 
                 <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span>
-                    <span class="n">msg</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Branch type=</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">new_branch</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">, "</span>
-                        <span class="sa">f</span><span class="s2">"accumulated_length=</span><span class="si">{</span><span class="n">accumulated_length</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, distance=</span><span class="si">{</span><span class="n">distance</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, "</span>
-                        <span class="sa">f</span><span class="s2">"conn_counter=</span><span class="si">{</span><span class="n">conn_counter</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-                    <span class="n">device</span><span class="o">=</span><span class="sa">f</span><span class="s2">"edge </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">"</span>
+                    <span class="n">msg</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Branch type=</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">new_branch</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">, &quot;</span>
+                        <span class="sa">f</span><span class="s2">&quot;accumulated_length=</span><span class="si">{</span><span class="n">accumulated_length</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, distance=</span><span class="si">{</span><span class="n">distance</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, &quot;</span>
+                        <span class="sa">f</span><span class="s2">&quot;conn_counter=</span><span class="si">{</span><span class="n">conn_counter</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                    <span class="n">device</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;edge </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">&quot;</span>
                 <span class="p">)</span>
 
                 <span class="k">if</span> <span class="n">new_branch</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
-                        <span class="n">msg</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Could not instantiate branch for transition </span><span class="si">{</span><span class="n">v_lo</span><span class="si">}</span><span class="s2">kV-</span><span class="si">{</span><span class="n">v_hi</span><span class="si">}</span><span class="s2">kV. Skipping edge </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span>
-                        <span class="n">device</span><span class="o">=</span><span class="sa">f</span><span class="s2">"edge </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">"</span>
+                        <span class="n">msg</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Could not instantiate branch for transition </span><span class="si">{</span><span class="n">v_lo</span><span class="si">}</span><span class="s2">kV-</span><span class="si">{</span><span class="n">v_hi</span><span class="si">}</span><span class="s2">kV. Skipping edge </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">,</span>
+                        <span class="n">device</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;edge </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">&quot;</span>
                     <span class="p">)</span>
                     <span class="k">break</span>
 
@@ -768,9 +798,9 @@
 <div class="viewcode-block" id="Topology.add_branch_to_grid">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.Topology.add_branch_to_grid">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">add_branch_to_grid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">branch</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Add a branch object to the correct container of the expansion grid.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">branch</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">Line</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">branch</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">new_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">branch</span><span class="p">)</span>
@@ -787,14 +817,14 @@
 <div class="viewcode-block" id="Topology.find_voltage_path">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.Topology.find_voltage_path">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">find_voltage_path</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start_v</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">end_v</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Find a voltage path between start_v and end_v using the transitions</span>
 <span class="sd">        available in template_dict.</span>
 
 <span class="sd">        :param start_v: Initial voltage</span>
 <span class="sd">        :param end_v: Final voltage</span>
 <span class="sd">        :return: List of voltages [start_v, ..., end_v] or None if no path exists</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">start_v</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">start_v</span><span class="p">)</span>
         <span class="n">end_v</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">end_v</span><span class="p">)</span>
 
@@ -855,7 +885,7 @@
             <span class="n">edge</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span>
             <span class="n">intermediate_bus_counter</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Create a voltage bridge near the output bus so that the last geographical</span>
 <span class="sd">        segment can still be connected and the final output voltage can be reached.</span>
 
@@ -872,7 +902,7 @@
 <span class="sd">        :param edge: Edge being processed</span>
 <span class="sd">        :param intermediate_bus_counter: Counter for naming intermediate buses</span>
 <span class="sd">        :return: (first_bridge_bus, updated_intermediate_bus_counter)</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">voltage_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">find_voltage_path</span><span class="p">(</span>
             <span class="n">start_v</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">current_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">),</span>
             <span class="n">end_v</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">output_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">),</span>
@@ -880,17 +910,17 @@
 
         <span class="k">if</span> <span class="n">voltage_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"No voltage path exists from </span><span class="si">{</span><span class="n">current_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="si">}</span><span class="s2"> kV to </span><span class="si">{</span><span class="n">output_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="si">}</span><span class="s2"> kV."</span>
+                <span class="sa">f</span><span class="s2">&quot;No voltage path exists from </span><span class="si">{</span><span class="n">current_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="si">}</span><span class="s2"> kV to </span><span class="si">{</span><span class="n">output_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="si">}</span><span class="s2"> kV.&quot;</span>
             <span class="p">)</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">voltage_path</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"Invalid voltage path from </span><span class="si">{</span><span class="n">current_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="si">}</span><span class="s2"> kV to </span><span class="si">{</span><span class="n">output_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="si">}</span><span class="s2"> kV: </span><span class="si">{</span><span class="n">voltage_path</span><span class="si">}</span><span class="s2">"</span>
+                <span class="sa">f</span><span class="s2">&quot;Invalid voltage path from </span><span class="si">{</span><span class="n">current_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="si">}</span><span class="s2"> kV to </span><span class="si">{</span><span class="n">output_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="si">}</span><span class="s2"> kV: </span><span class="si">{</span><span class="n">voltage_path</span><span class="si">}</span><span class="s2">&quot;</span>
             <span class="p">)</span>
 
         <span class="c1"># First bridge bus: same voltage as current_bus, but placed at output coordinates.</span>
         <span class="n">first_bridge_bus</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Intermediate_</span><span class="si">{</span><span class="n">current_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">output_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">intermediate_bus_counter</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Intermediate_</span><span class="si">{</span><span class="n">current_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">output_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">intermediate_bus_counter</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
             <span class="n">Vnom</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">current_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">),</span>
             <span class="n">is_dc</span><span class="o">=</span><span class="n">current_bus</span><span class="o">.</span><span class="n">is_dc</span><span class="p">,</span>
             <span class="n">longitude</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">output_bus</span><span class="o">.</span><span class="n">longitude</span><span class="p">),</span>
@@ -914,7 +944,7 @@
                 <span class="n">next_bus</span> <span class="o">=</span> <span class="n">output_bus</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">next_bus</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span>
-                    <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Intermediate_</span><span class="si">{</span><span class="n">current_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">output_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">intermediate_bus_counter</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Intermediate_</span><span class="si">{</span><span class="n">current_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">output_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">intermediate_bus_counter</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
                     <span class="n">Vnom</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">next_voltage</span><span class="p">),</span>
                     <span class="n">is_dc</span><span class="o">=</span><span class="n">current_bus</span><span class="o">.</span><span class="n">is_dc</span><span class="p">,</span>
                     <span class="n">longitude</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">output_bus</span><span class="o">.</span><span class="n">longitude</span><span class="p">),</span>
@@ -934,8 +964,8 @@
             <span class="n">template_options</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">transition_matrix</span><span class="o">.</span><span class="n">template_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">v_lo</span><span class="p">,</span> <span class="nb">dict</span><span class="p">())</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">v_hi</span><span class="p">,</span> <span class="nb">list</span><span class="p">())</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">template_options</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">"No template branches available for transition </span><span class="si">{</span><span class="n">v_lo</span><span class="si">}</span><span class="s2">kV-</span><span class="si">{</span><span class="n">v_hi</span><span class="si">}</span><span class="s2">kV "</span>
-                    <span class="sa">f</span><span class="s2">"while fixing edge </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">."</span>
+                    <span class="sa">f</span><span class="s2">&quot;No template branches available for transition </span><span class="si">{</span><span class="n">v_lo</span><span class="si">}</span><span class="s2">kV-</span><span class="si">{</span><span class="n">v_hi</span><span class="si">}</span><span class="s2">kV &quot;</span>
+                    <span class="sa">f</span><span class="s2">&quot;while fixing edge </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">.&quot;</span>
                 <span class="p">)</span>
 
             <span class="n">template_branches</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">template_options</span><span class="p">]</span>
@@ -947,12 +977,13 @@
                 <span class="n">current_bus</span><span class="o">=</span><span class="n">previous_bus</span><span class="p">,</span>
                 <span class="n">next_bus</span><span class="o">=</span><span class="n">next_bus</span><span class="p">,</span>
                 <span class="n">length</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                <span class="n">scale_impedance_with_length</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">scale_impedance_with_length</span><span class="p">,</span>
             <span class="p">)</span>
 
             <span class="k">if</span> <span class="n">new_branch</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">"Could not instantiate branch for transition </span><span class="si">{</span><span class="n">v_lo</span><span class="si">}</span><span class="s2">kV-</span><span class="si">{</span><span class="n">v_hi</span><span class="si">}</span><span class="s2">kV "</span>
-                    <span class="sa">f</span><span class="s2">"while fixing edge </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">."</span>
+                    <span class="sa">f</span><span class="s2">&quot;Could not instantiate branch for transition </span><span class="si">{</span><span class="n">v_lo</span><span class="si">}</span><span class="s2">kV-</span><span class="si">{</span><span class="n">v_hi</span><span class="si">}</span><span class="s2">kV &quot;</span>
+                    <span class="sa">f</span><span class="s2">&quot;while fixing edge </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">.&quot;</span>
                 <span class="p">)</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">add_branch_to_grid</span><span class="p">(</span><span class="n">branch</span><span class="o">=</span><span class="n">new_branch</span><span class="p">)</span>
@@ -963,27 +994,322 @@
 
 
 
+<div class="viewcode-block" id="procedural_branch_capex">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.procedural_branch_capex">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">procedural_branch_capex</span><span class="p">(</span><span class="n">branch</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Line</span> <span class="o">|</span> <span class="n">dev</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">,</span>
+                            <span class="n">line_cost_per_km</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0e6</span><span class="p">,</span>
+                            <span class="n">line_cost_per_km_mva</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">500.0</span><span class="p">,</span>
+                            <span class="n">transformer_cost</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0e6</span><span class="p">,</span>
+                            <span class="n">transformer_cost_per_mva</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0e4</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Total capital cost (EUR) of a branch created by the procedural expansion.</span>
+
+<span class="sd">    The cost grows linearly with the line length and with the rated power:</span>
+<span class="sd">        line:        length_km * (line_cost_per_km + line_cost_per_km_mva * rate_MVA)</span>
+<span class="sd">        transformer: transformer_cost + transformer_cost_per_mva * rate_MVA</span>
+<span class="sd">    With the defaults a 2000 MVA 400 kV overhead line costs 2 MEUR/km, in line with typical</span>
+<span class="sd">    double-circuit 400 kV OHL figures.</span>
+
+<span class="sd">    :param branch: Line or Transformer2W.</span>
+<span class="sd">    :param line_cost_per_km: length-proportional line cost (EUR/km).</span>
+<span class="sd">    :param line_cost_per_km_mva: length and rating proportional line cost (EUR/km/MVA).</span>
+<span class="sd">    :param transformer_cost: fixed transformer cost (EUR).</span>
+<span class="sd">    :param transformer_cost_per_mva: rating proportional transformer cost (EUR/MVA).</span>
+<span class="sd">    :return: total capital cost in EUR.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">branch</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">Line</span><span class="p">):</span>
+        <span class="n">cost</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">branch</span><span class="o">.</span><span class="n">length</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">line_cost_per_km</span> <span class="o">+</span> <span class="n">line_cost_per_km_mva</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">branch</span><span class="o">.</span><span class="n">rate</span><span class="p">))</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">branch</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">):</span>
+        <span class="n">cost</span> <span class="o">=</span> <span class="n">transformer_cost</span> <span class="o">+</span> <span class="n">transformer_cost_per_mva</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">branch</span><span class="o">.</span><span class="n">rate</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">cost</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">return</span> <span class="n">cost</span></div>
+
+
+
+<div class="viewcode-block" id="ProceduralGridAlternative">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ProceduralGridAlternative</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    One topology alternative produced by the Pareto method: the elements it adds to the grid</span>
+<span class="sd">    (kept detached from the grid while it is not displayed) and its evaluated objectives.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s1">&#39;_index&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_n_candidates&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_seed&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_connected_buses&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_new_buses&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_new_lines&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_new_transformers&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_substations&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_length_km&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_capex&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_losses_mw&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_max_loading&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_converged&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_is_pareto&#39;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">n_candidates</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">connected_buses</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">],</span>
+                 <span class="n">new_buses</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">],</span>
+                 <span class="n">new_lines</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Line</span><span class="p">],</span>
+                 <span class="n">new_transformers</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">]):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        :param index: position of the alternative in the generated list.</span>
+<span class="sd">        :param n_candidates: number of (nearest) candidate substations connected.</span>
+<span class="sd">        :param seed: random seed used for the Steiner/Markov generation.</span>
+<span class="sd">        :param connected_buses: existing buses that the alternative connects (targets + used candidates).</span>
+<span class="sd">        :param new_buses: buses created by the alternative (Steiner + intermediate buses).</span>
+<span class="sd">        :param new_lines: lines created by the alternative.</span>
+<span class="sd">        :param new_transformers: transformers created by the alternative.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">index</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_n_candidates</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">n_candidates</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">seed</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_connected_buses</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]</span> <span class="o">=</span> <span class="n">connected_buses</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_new_buses</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_buses</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_new_lines</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Line</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_lines</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_new_transformers</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_transformers</span>
+
+        <span class="c1"># substations for the new buses, created when the alternative is first displayed on a map</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_substations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Substation</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+        <span class="c1"># objectives (filled by the engine evaluation)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_length_km</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">length</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">new_lines</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_capex</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_losses_mw</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_max_loading</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_converged</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_is_pareto</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+
+<div class="viewcode-block" id="ProceduralGridAlternative.get_index">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative.get_index">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_index</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;:return: position of the alternative in the generated list.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_index</span></div>
+
+
+<div class="viewcode-block" id="ProceduralGridAlternative.get_n_candidates">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative.get_n_candidates">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_n_candidates</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;:return: number of candidate substations connected.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n_candidates</span></div>
+
+
+<div class="viewcode-block" id="ProceduralGridAlternative.get_seed">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative.get_seed">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_seed</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;:return: random seed used for the generation.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_seed</span></div>
+
+
+<div class="viewcode-block" id="ProceduralGridAlternative.get_connected_buses">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative.get_connected_buses">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_connected_buses</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;:return: existing buses connected by the alternative (targets + used candidates).&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_connected_buses</span></div>
+
+
+<div class="viewcode-block" id="ProceduralGridAlternative.get_new_buses">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative.get_new_buses">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_new_buses</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;:return: buses created by the alternative.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_new_buses</span></div>
+
+
+<div class="viewcode-block" id="ProceduralGridAlternative.get_new_lines">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative.get_new_lines">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_new_lines</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Line</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;:return: lines created by the alternative.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_new_lines</span></div>
+
+
+<div class="viewcode-block" id="ProceduralGridAlternative.get_new_transformers">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative.get_new_transformers">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_new_transformers</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;:return: transformers created by the alternative.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_new_transformers</span></div>
+
+
+<div class="viewcode-block" id="ProceduralGridAlternative.get_buses">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative.get_buses">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_buses</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;:return: all the buses involved in the alternative (connected + new).&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_connected_buses</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_new_buses</span></div>
+
+
+<div class="viewcode-block" id="ProceduralGridAlternative.get_substations">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative.get_substations">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_substations</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Substation</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;:return: substations created for the new buses.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_substations</span></div>
+
+
+<div class="viewcode-block" id="ProceduralGridAlternative.set_substations">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative.set_substations">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_substations</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">substations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Substation</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;:param substations: substations created for the new buses.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_substations</span> <span class="o">=</span> <span class="n">substations</span></div>
+
+
+<div class="viewcode-block" id="ProceduralGridAlternative.get_length_km">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative.get_length_km">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_length_km</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;:return: total length of the new lines (km).&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_length_km</span></div>
+
+
+<div class="viewcode-block" id="ProceduralGridAlternative.get_capex">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative.get_capex">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_capex</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;:return: total CAPEX of the new branches (EUR).&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_capex</span></div>
+
+
+<div class="viewcode-block" id="ProceduralGridAlternative.get_losses_mw">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative.get_losses_mw">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_losses_mw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;:return: total grid active power losses with the alternative connected (MW).&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_losses_mw</span></div>
+
+
+<div class="viewcode-block" id="ProceduralGridAlternative.get_max_loading">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative.get_max_loading">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_max_loading</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;:return: maximum branch loading of the grid with the alternative connected (p.u.).&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_max_loading</span></div>
+
+
+<div class="viewcode-block" id="ProceduralGridAlternative.get_converged">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative.get_converged">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_converged</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;:return: did the evaluation power flow converge?&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_converged</span></div>
+
+
+<div class="viewcode-block" id="ProceduralGridAlternative.get_is_pareto">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative.get_is_pareto">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_is_pareto</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;:return: is the alternative on the Pareto front?&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_pareto</span></div>
+
+
+<div class="viewcode-block" id="ProceduralGridAlternative.set_objectives">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative.set_objectives">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_objectives</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">capex</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">losses_mw</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">max_loading</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">converged</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Store the evaluated objectives</span>
+<span class="sd">        :param capex: total CAPEX (EUR)</span>
+<span class="sd">        :param losses_mw: total losses (MW)</span>
+<span class="sd">        :param max_loading: maximum branch loading (p.u.)</span>
+<span class="sd">        :param converged: power flow convergence flag</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_capex</span> <span class="o">=</span> <span class="n">capex</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_losses_mw</span> <span class="o">=</span> <span class="n">losses_mw</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_max_loading</span> <span class="o">=</span> <span class="n">max_loading</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_converged</span> <span class="o">=</span> <span class="n">converged</span></div>
+
+
+<div class="viewcode-block" id="ProceduralGridAlternative.set_is_pareto">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridAlternative.set_is_pareto">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_is_pareto</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;:param value: is the alternative on the Pareto front?&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_is_pareto</span> <span class="o">=</span> <span class="n">value</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="attach_alternative">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.attach_alternative">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">attach_alternative</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">alternative</span><span class="p">:</span> <span class="n">ProceduralGridAlternative</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Add the elements of an alternative to the grid (buses first, so the branches have their buses).</span>
+<span class="sd">    :param grid: MultiCircuit</span>
+<span class="sd">    :param alternative: ProceduralGridAlternative</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">substation</span> <span class="ow">in</span> <span class="n">alternative</span><span class="o">.</span><span class="n">get_substations</span><span class="p">():</span>
+        <span class="n">grid</span><span class="o">.</span><span class="n">add_substation</span><span class="p">(</span><span class="n">substation</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">bus</span> <span class="ow">in</span> <span class="n">alternative</span><span class="o">.</span><span class="n">get_new_buses</span><span class="p">():</span>
+        <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">alternative</span><span class="o">.</span><span class="n">get_new_lines</span><span class="p">():</span>
+        <span class="n">grid</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">line</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">transformer</span> <span class="ow">in</span> <span class="n">alternative</span><span class="o">.</span><span class="n">get_new_transformers</span><span class="p">():</span>
+        <span class="n">grid</span><span class="o">.</span><span class="n">add_transformer2w</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">transformer</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="detach_alternative">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.detach_alternative">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">detach_alternative</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">alternative</span><span class="p">:</span> <span class="n">ProceduralGridAlternative</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Remove the elements of an alternative from the grid, keeping the objects intact so the</span>
+<span class="sd">    alternative can be attached again later.</span>
+<span class="sd">    Branches go first: deleting a bus that still has branches would disconnect those branches.</span>
+<span class="sd">    :param grid: MultiCircuit</span>
+<span class="sd">    :param alternative: ProceduralGridAlternative</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">alternative</span><span class="o">.</span><span class="n">get_new_lines</span><span class="p">():</span>
+        <span class="n">grid</span><span class="o">.</span><span class="n">delete_line</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">line</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">transformer</span> <span class="ow">in</span> <span class="n">alternative</span><span class="o">.</span><span class="n">get_new_transformers</span><span class="p">():</span>
+        <span class="n">grid</span><span class="o">.</span><span class="n">delete_transformer2w</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">transformer</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">bus</span> <span class="ow">in</span> <span class="n">alternative</span><span class="o">.</span><span class="n">get_new_buses</span><span class="p">():</span>
+        <span class="n">grid</span><span class="o">.</span><span class="n">delete_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus</span><span class="p">,</span> <span class="n">delete_associated</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="c1"># delete_substation clears bus.substation only for buses still in the grid; the detached</span>
+    <span class="c1"># buses keep their substation pointer so the alternative can be re-attached as it was</span>
+    <span class="k">for</span> <span class="n">substation</span> <span class="ow">in</span> <span class="n">alternative</span><span class="o">.</span><span class="n">get_substations</span><span class="p">():</span>
+        <span class="n">grid</span><span class="o">.</span><span class="n">delete_substation</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">substation</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="get_pareto_mask">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.get_pareto_mask">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_pareto_mask</span><span class="p">(</span><span class="n">objectives</span><span class="p">:</span> <span class="n">Mat</span><span class="p">,</span> <span class="n">valid</span><span class="p">:</span> <span class="n">BoolVec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BoolVec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Flag the non-dominated points (minimisation of every column) among the valid ones.</span>
+<span class="sd">    :param objectives: matrix (n points, n objectives)</span>
+<span class="sd">    :param valid: points allowed to be on the front (e.g. converged evaluations)</span>
+<span class="sd">    :return: boolean vector, True for the Pareto front members</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">mask</span><span class="p">:</span> <span class="n">BoolVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">objectives</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">valid_idx</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">valid</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">valid_idx</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">fronts</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="n">get_non_dominated_fronts</span><span class="p">(</span><span class="n">objectives</span><span class="p">[</span><span class="n">valid_idx</span><span class="p">,</span> <span class="p">:])</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">fronts</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+            <span class="n">mask</span><span class="p">[</span><span class="n">valid_idx</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">mask</span></div>
+
+
+
 <div class="viewcode-block" id="ProceduralGridComputationEngine">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridComputationEngine">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ProceduralGridComputationEngine</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Core engine for procedural grid expansion calculations.</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="s1">'candidate_buses'</span><span class="p">,</span>
-        <span class="s1">'candidates_substations'</span><span class="p">,</span>
-        <span class="s1">'debugger'</span><span class="p">,</span>
-        <span class="s1">'grid'</span><span class="p">,</span>
-        <span class="s1">'intermediate_buses'</span><span class="p">,</span>
-        <span class="s1">'logger'</span><span class="p">,</span>
-        <span class="s1">'method'</span><span class="p">,</span>
-        <span class="s1">'new_lines'</span><span class="p">,</span>
-        <span class="s1">'new_transformers'</span><span class="p">,</span>
-        <span class="s1">'steiner_buses'</span><span class="p">,</span>
-        <span class="s1">'target_buses'</span><span class="p">,</span>
-        <span class="s1">'targets_substations'</span><span class="p">,</span>
-        <span class="s1">'transition_matrix'</span><span class="p">,</span>
+        <span class="s1">&#39;candidate_buses&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;candidates_substations&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;debugger&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;grid&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;intermediate_buses&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;logger&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;method&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;new_lines&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;new_transformers&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;steiner_buses&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;target_buses&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;targets_substations&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;transition_matrix&#39;</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
@@ -992,13 +1318,13 @@
                  <span class="n">targets</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Substation</span><span class="p">],</span>
                  <span class="n">candidates</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Substation</span><span class="p">],</span>
                  <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 
 <span class="sd">        :param grid: MultiCircuit instance</span>
 <span class="sd">        :param method: Method to use</span>
 <span class="sd">        :param targets: List of substations to connect</span>
 <span class="sd">        :param candidates: List of Substation that we may want to connect</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">grid</span> <span class="o">=</span> <span class="n">grid</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">method</span> <span class="o">=</span> <span class="n">method</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">targets_substations</span> <span class="o">=</span> <span class="n">targets</span>
@@ -1053,54 +1379,67 @@
 <div class="viewcode-block" id="ProceduralGridComputationEngine.get_buses">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridComputationEngine.get_buses">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_buses</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get list of all the incumbent buses in the calculation</span>
 <span class="sd">        :return:</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">target_buses</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">candidate_buses</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">steiner_buses</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">intermediate_buses</span></div>
 
 
 <div class="viewcode-block" id="ProceduralGridComputationEngine.get_new_buses">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridComputationEngine.get_new_buses">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_new_buses</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get only the newly created buses (Steiner points + Markov intermediate buses).</span>
 <span class="sd">        These have no substation assigned and need one for map rendering.</span>
 <span class="sd">        :return:</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">steiner_buses</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">intermediate_buses</span></div>
 
 
 <div class="viewcode-block" id="ProceduralGridComputationEngine.get_new_lines">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridComputationEngine.get_new_lines">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_new_lines</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Line</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get only the newly created Line objects added during topology generation.</span>
 <span class="sd">        :return:</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">new_lines</span></div>
 
 
 <div class="viewcode-block" id="ProceduralGridComputationEngine.get_new_transformers">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridComputationEngine.get_new_transformers">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_new_transformers</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get only the newly created Transformer2W objects added during topology generation.</span>
 <span class="sd">        :return:</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">new_transformers</span></div>
 
 
 <div class="viewcode-block" id="ProceduralGridComputationEngine.run_steiner_alone">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridComputationEngine.run_steiner_alone">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">run_steiner_alone</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run_steiner_alone</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                          <span class="n">candidate_buses</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                          <span class="n">name_prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                          <span class="n">scale_impedance_with_length</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Executes the Steiner Tree algorithm without further optimization.</span>
-<span class="sd">        """</span>
+
+<span class="sd">        :param candidate_buses: subset of candidate buses to connect; None uses all the engine candidates.</span>
+<span class="sd">        :param name_prefix: prefix for the names of the created Steiner buses (keeps names unique when</span>
+<span class="sd">            several alternatives are generated).</span>
+<span class="sd">        :param scale_impedance_with_length: scale the copied template impedances with the segment length.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># Resolve the candidate set: the default is the full candidate list (legacy behaviour)</span>
+        <span class="k">if</span> <span class="n">candidate_buses</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">candidates</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">candidate_buses</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">candidates</span> <span class="o">=</span> <span class="n">candidate_buses</span>
 
         <span class="c1"># 2A. Run VSA: Create an initial radial topology with a Steiner tree approach</span>
         <span class="n">network</span> <span class="o">=</span> <span class="n">ProceduralGridGraph</span><span class="p">(</span><span class="n">target_buses</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">target_buses</span><span class="p">,</span>
-                                      <span class="n">candidate_buses</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">candidate_buses</span><span class="p">,</span>
+                                      <span class="n">candidate_buses</span><span class="o">=</span><span class="n">candidates</span><span class="p">,</span>
                                       <span class="n">max_iterations</span><span class="o">=</span><span class="mi">15000</span><span class="p">,</span>
                                       <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">)</span>
 
@@ -1109,11 +1448,11 @@
         <span class="n">final_steiner_pts</span> <span class="o">=</span> <span class="n">network</span><span class="o">.</span><span class="n">prune_redundant_nodes</span><span class="p">(</span><span class="n">initial_steiner_points</span><span class="p">)</span>
         <span class="c1"># 2C. Get edges of the final network</span>
         <span class="n">coords_final_network</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">network</span><span class="o">.</span><span class="n">base_coords</span><span class="p">,</span> <span class="n">final_steiner_pts</span><span class="p">]</span>
-        <span class="n">dist_matrix</span> <span class="o">=</span> <span class="n">cdist</span><span class="p">(</span><span class="n">coords_final_network</span><span class="p">,</span> <span class="n">coords_final_network</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s1">'euclidean'</span><span class="p">)</span>
+        <span class="n">dist_matrix</span> <span class="o">=</span> <span class="n">cdist</span><span class="p">(</span><span class="n">coords_final_network</span><span class="p">,</span> <span class="n">coords_final_network</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s1">&#39;euclidean&#39;</span><span class="p">)</span>
         <span class="n">final_mst</span> <span class="o">=</span> <span class="n">minimum_spanning_tree</span><span class="p">(</span><span class="n">dist_matrix</span><span class="p">)</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
 
-        <span class="n">existing_connections</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_existing_fixed_bus_connections</span><span class="p">()</span>
-        <span class="n">n_fixed</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">candidate_buses</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">target_buses</span><span class="p">)</span>
+        <span class="n">existing_connections</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_existing_fixed_bus_connections</span><span class="p">(</span><span class="n">candidate_buses</span><span class="o">=</span><span class="n">candidates</span><span class="p">)</span>
+        <span class="n">n_fixed</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">target_buses</span><span class="p">)</span>
 
         <span class="n">final_mst</span> <span class="o">=</span> <span class="n">network</span><span class="o">.</span><span class="n">remove_existing_edges</span><span class="p">(</span>
             <span class="n">mst_matrix</span><span class="o">=</span><span class="n">final_mst</span><span class="p">,</span>
@@ -1145,7 +1484,7 @@
         <span class="c1"># 2F. Create Node buses (M, N, S)</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">final_steiner_pts</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
             <span class="n">sp_bus</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span>
-                <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Intermediate_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name_prefix</span><span class="si">}</span><span class="s2">Intermediate_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
                 <span class="n">Vnom</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">closest_voltage</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
                 <span class="n">longitude</span><span class="o">=</span><span class="n">final_steiner_pts</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
                 <span class="n">latitude</span><span class="o">=</span><span class="n">final_steiner_pts</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
@@ -1154,7 +1493,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">steiner_buses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sp_bus</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">sp_bus</span><span class="p">)</span>
 
-        <span class="n">all_buses</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">candidate_buses</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">target_buses</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">steiner_buses</span>
+        <span class="n">all_buses</span> <span class="o">=</span> <span class="n">candidates</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">target_buses</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">steiner_buses</span>
 
         <span class="c1"># 3. Create Topology from Graph</span>
 
@@ -1170,13 +1509,18 @@
                             <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
                             <span class="n">transition_matrix</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">transition_matrix</span><span class="p">,</span>
                             <span class="n">discretization</span><span class="o">=</span><span class="mf">25.0</span><span class="p">,</span>
-                            <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">)</span>
+                            <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">,</span>
+                            <span class="n">scale_impedance_with_length</span><span class="o">=</span><span class="n">scale_impedance_with_length</span><span class="p">)</span>
 
         <span class="n">before_names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">debugger</span><span class="o">.</span><span class="n">snapshot_grid_element_names</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">intermediate_buses</span> <span class="o">=</span> <span class="n">topology</span><span class="o">.</span><span class="n">generate_markov</span><span class="p">()</span>
+        <span class="c1"># Bind the result lists before generating so that, if the Markov step raises half-way,</span>
+        <span class="c1"># the engine still knows every element that was already added to the grid (and can remove it)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">intermediate_buses</span> <span class="o">=</span> <span class="n">topology</span><span class="o">.</span><span class="n">intermediate_buses</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">new_lines</span> <span class="o">=</span> <span class="n">topology</span><span class="o">.</span><span class="n">new_lines</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">new_transformers</span> <span class="o">=</span> <span class="n">topology</span><span class="o">.</span><span class="n">new_transformers</span>
+
+        <span class="n">topology</span><span class="o">.</span><span class="n">generate_markov</span><span class="p">()</span>
 
         <span class="n">added_names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">debugger</span><span class="o">.</span><span class="n">get_added_element_names</span><span class="p">(</span>
             <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
@@ -1184,15 +1528,16 @@
         <span class="p">)</span>
 
         <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">added_names</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="s2">"Added element"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="s2">&quot;Added element&quot;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span></div>
 
 
 <div class="viewcode-block" id="ProceduralGridComputationEngine.get_existing_fixed_bus_connections">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridComputationEngine.get_existing_fixed_bus_connections">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_existing_fixed_bus_connections</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">"""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_existing_fixed_bus_connections</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                                           <span class="n">candidate_buses</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Build the set of existing direct connections between fixed buses</span>
 <span class="sd">        (candidate + target) in graph-index form.</span>
 
@@ -1200,9 +1545,14 @@
 <span class="sd">        ProceduralGridGraph.base_coords:</span>
 <span class="sd">            [candidate_buses..., target_buses...]</span>
 
+<span class="sd">        :param candidate_buses: candidate subset used to build the graph; None uses all the engine candidates.</span>
 <span class="sd">        :return: Set of existing fixed-bus connections as index pairs</span>
-<span class="sd">        """</span>
-        <span class="n">fixed_buses</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">candidate_buses</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">target_buses</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">candidate_buses</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">candidates</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">candidate_buses</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">candidates</span> <span class="o">=</span> <span class="n">candidate_buses</span>
+        <span class="n">fixed_buses</span> <span class="o">=</span> <span class="n">candidates</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">target_buses</span>
         <span class="n">bus_index_by_id</span> <span class="o">=</span> <span class="p">{</span><span class="nb">id</span><span class="p">(</span><span class="n">bus</span><span class="p">):</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">bus</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">fixed_buses</span><span class="p">)}</span>
 
         <span class="n">existing_connections</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
@@ -1224,8 +1574,8 @@
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridComputationEngine.run_steiner_tree_and_optimization">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">run_steiner_tree_and_optimization</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
                                           <span class="n">pf_options</span><span class="p">:</span> <span class="n">PowerFlowOptions</span><span class="p">,</span>
-                                          <span class="n">max_eval_per_var</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"MultiCircuit"</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+                                          <span class="n">max_eval_per_var</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;MultiCircuit&quot;</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Execute the Steiner tree topology generation first, then run an NSGA-3</span>
 <span class="sd">        catalogue-template optimization over the newly created branches.</span>
 
@@ -1234,8 +1584,8 @@
 <span class="sd">        ``self.new_lines`` and ``self.new_transformers``; then a synchronous</span>
 <span class="sd">        catalogue optimization tunes the per-branch templates of those new</span>
 <span class="sd">        branches only (existing infrastructure is left untouched). On</span>
-<span class="sd">        completion the grid is left at the best Pareto member's templates so</span>
-<span class="sd">        the caller observes the optimizer's top recommendation.</span>
+<span class="sd">        completion the grid is left at the best Pareto member&#39;s templates so</span>
+<span class="sd">        the caller observes the optimizer&#39;s top recommendation.</span>
 
 <span class="sd">        :param pf_options: power flow options used by the inner PF evaluations</span>
 <span class="sd">            performed by the catalogue problem.</span>
@@ -1243,7 +1593,7 @@
 <span class="sd">            actual NSGA-3 evaluation cap becomes</span>
 <span class="sd">            ``max_eval_per_var * problem.n_vars()``.</span>
 <span class="sd">        :return: the (in-place mutated) :class:`MultiCircuit` reference.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="c1"># 1. Build the topology. Mutates self.grid and populates</span>
         <span class="c1">#    self.new_lines / self.new_transformers, which are the candidates</span>
         <span class="c1">#    for catalogue optimisation in step 2.</span>
@@ -1257,8 +1607,8 @@
         <span class="c1">#     to optimise. Surface a warning to the logger and exit early.</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">selected_branches</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
-                <span class="n">msg</span><span class="o">=</span><span class="s2">"No new branches were created by the Steiner step; "</span>
-                    <span class="s2">"catalogue optimization skipped."</span>
+                <span class="n">msg</span><span class="o">=</span><span class="s2">&quot;No new branches were created by the Steiner step; &quot;</span>
+                    <span class="s2">&quot;catalogue optimization skipped.&quot;</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span>
         <span class="k">else</span><span class="p">:</span>
@@ -1273,11 +1623,12 @@
                 <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
                 <span class="n">pf_options</span><span class="o">=</span><span class="n">pf_options</span><span class="p">,</span>
                 <span class="n">selected_branches</span><span class="o">=</span><span class="n">selected_branches</span><span class="p">,</span>
+                <span class="n">scn_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
                 <span class="n">voltage_tolerance</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
             <span class="p">)</span>
         <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
-                <span class="n">msg</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Catalogue optimization skipped: </span><span class="si">{</span><span class="n">ex</span><span class="si">}</span><span class="s2">"</span>
+                <span class="n">msg</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Catalogue optimization skipped: </span><span class="si">{</span><span class="n">ex</span><span class="si">}</span><span class="s2">&quot;</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span>
 
@@ -1300,26 +1651,173 @@
         <span class="p">)</span>
         <span class="n">driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
-        <span class="c1"># 6. Merge the driver's logger into the engine logger so its messages</span>
+        <span class="c1"># 6. Merge the driver&#39;s logger into the engine logger so its messages</span>
         <span class="c1">#    reach the GUI LogsDialogue together with the topology-phase logs.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">logger</span> <span class="o">+=</span> <span class="n">driver</span><span class="o">.</span><span class="n">logger</span>
 
-        <span class="c1"># 7. Apply the best Pareto member's templates so the returned grid</span>
-        <span class="c1">#    reflects the optimizer's top recommendation. The driver leaves</span>
-        <span class="c1">#    the grid at baseline after each evaluation (per the problem's</span>
+        <span class="c1"># 7. Apply the best Pareto member&#39;s templates so the returned grid</span>
+        <span class="c1">#    reflects the optimizer&#39;s top recommendation. The driver leaves</span>
+        <span class="c1">#    the grid at baseline after each evaluation (per the problem&#39;s</span>
         <span class="c1">#    snapshot/restore convention), so we restore-then-apply to land</span>
         <span class="c1">#    on a deterministic, optimiser-chosen state.</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">sorting_indices</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">best_x</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="n">driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">sorting_indices</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">:]</span>
-            <span class="n">driver</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">_restore_baseline</span><span class="p">()</span>
-            <span class="n">driver</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">_apply_combination</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">best_x</span><span class="p">)</span>
+            <span class="n">driver</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">restore_baseline</span><span class="p">()</span>
+            <span class="n">driver</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">apply_combination</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">best_x</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># No Pareto results available (e.g. budget too small) - leave the</span>
             <span class="c1"># grid at baseline templates.</span>
             <span class="k">pass</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span></div>
-</div>
+
+
+<div class="viewcode-block" id="ProceduralGridComputationEngine.run_pareto">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Topology.Procedural.html#VeraGridEngine.Topology.Procedural.procedural_grid_engine.ProceduralGridComputationEngine.run_pareto">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run_pareto</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                   <span class="n">pf_options</span><span class="p">:</span> <span class="n">PowerFlowOptions</span><span class="p">,</span>
+                   <span class="n">n_seeds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">ProceduralGridAlternative</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Generate a set of topology alternatives and flag their Pareto front on (CAPEX, losses).</span>
+
+<span class="sd">        Alternatives are built by connecting the targets to the k nearest candidates</span>
+<span class="sd">        (k = 1..number of candidates) with a Steiner tree + Markov topology, for several random seeds.</span>
+<span class="sd">        Each alternative is temporarily added to the grid to populate the CAPEX of its new branches</span>
+<span class="sd">        and to run an AC power flow (losses and loading), and is then removed again, so the grid is</span>
+<span class="sd">        left exactly as it was. The returned alternatives hold their (detached) elements.</span>
+
+<span class="sd">        :param pf_options: power flow options used to evaluate each alternative.</span>
+<span class="sd">        :param n_seeds: number of random seeds per candidate subset.</span>
+<span class="sd">        :return: list of alternatives (use get_is_pareto() to know the front members).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">alternatives</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ProceduralGridAlternative</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">candidate_buses</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="s2">&quot;The Pareto method needs at least one candidate substation &quot;</span>
+                                        <span class="s2">&quot;to connect the targets to the existing grid.&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># candidates are given nearest-first by the GUI, so the first k are the k nearest</span>
+            <span class="n">seen_signatures</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">candidate_buses</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+                <span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_seeds</span><span class="p">):</span>
+                    <span class="n">alternative</span><span class="p">:</span> <span class="n">ProceduralGridAlternative</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_generate_alternative</span><span class="p">(</span>
+                        <span class="n">index</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">alternatives</span><span class="p">),</span>
+                        <span class="n">n_candidates</span><span class="o">=</span><span class="n">k</span><span class="p">,</span>
+                        <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+                    <span class="p">)</span>
+
+                    <span class="k">if</span> <span class="n">alternative</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="c1"># skip duplicated topologies (same subset, same rounded length and branch count)</span>
+                        <span class="n">n_branches</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">alternative</span><span class="o">.</span><span class="n">get_new_lines</span><span class="p">())</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">alternative</span><span class="o">.</span><span class="n">get_new_transformers</span><span class="p">())</span>
+                        <span class="n">signature</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">alternative</span><span class="o">.</span><span class="n">get_length_km</span><span class="p">())),</span> <span class="n">n_branches</span><span class="p">)</span>
+
+                        <span class="k">if</span> <span class="n">signature</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen_signatures</span> <span class="ow">and</span> <span class="n">n_branches</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                            <span class="n">seen_signatures</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">signature</span><span class="p">)</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">_evaluate_alternative</span><span class="p">(</span><span class="n">alternative</span><span class="o">=</span><span class="n">alternative</span><span class="p">,</span> <span class="n">pf_options</span><span class="o">=</span><span class="n">pf_options</span><span class="p">)</span>
+                            <span class="n">alternatives</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">alternative</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+
+                        <span class="c1"># leave the grid as it was before this alternative</span>
+                        <span class="n">detach_alternative</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="n">alternative</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+
+            <span class="c1"># Pareto front on (CAPEX, losses) among the converged alternatives</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">alternatives</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">objectives</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">a</span><span class="o">.</span><span class="n">get_capex</span><span class="p">(),</span> <span class="n">a</span><span class="o">.</span><span class="n">get_losses_mw</span><span class="p">()]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">alternatives</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+                <span class="n">valid</span><span class="p">:</span> <span class="n">BoolVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">a</span><span class="o">.</span><span class="n">get_converged</span><span class="p">()</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">alternatives</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+                <span class="n">mask</span><span class="p">:</span> <span class="n">BoolVec</span> <span class="o">=</span> <span class="n">get_pareto_mask</span><span class="p">(</span><span class="n">objectives</span><span class="o">=</span><span class="n">objectives</span><span class="p">,</span> <span class="n">valid</span><span class="o">=</span><span class="n">valid</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">alternative</span><span class="p">,</span> <span class="n">flag</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">alternatives</span><span class="p">,</span> <span class="n">mask</span><span class="p">):</span>
+                    <span class="n">alternative</span><span class="o">.</span><span class="n">set_is_pareto</span><span class="p">(</span><span class="nb">bool</span><span class="p">(</span><span class="n">flag</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+        <span class="k">return</span> <span class="n">alternatives</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_generate_alternative</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                              <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                              <span class="n">n_candidates</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                              <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ProceduralGridAlternative</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Build one alternative (Steiner + Markov) connecting the targets to the n nearest candidates.</span>
+<span class="sd">        The created elements are left attached to the grid. If the generation fails, the partial</span>
+<span class="sd">        elements are removed from the grid and None is returned.</span>
+<span class="sd">        :param index: index of the alternative (used for naming).</span>
+<span class="sd">        :param n_candidates: number of nearest candidates to connect.</span>
+<span class="sd">        :param seed: random seed.</span>
+<span class="sd">        :return: ProceduralGridAlternative or None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># reproducible generation of this (subset, seed) combination</span>
+        <span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">1000</span> <span class="o">*</span> <span class="n">n_candidates</span> <span class="o">+</span> <span class="n">seed</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">1000</span> <span class="o">*</span> <span class="n">n_candidates</span> <span class="o">+</span> <span class="n">seed</span><span class="p">)</span>
+
+        <span class="c1"># fresh result lists, so each alternative keeps only its own elements</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">steiner_buses</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">intermediate_buses</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">new_lines</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">new_transformers</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+        <span class="n">candidates</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">candidate_buses</span><span class="p">[:</span><span class="n">n_candidates</span><span class="p">]</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">run_steiner_alone</span><span class="p">(</span><span class="n">candidate_buses</span><span class="o">=</span><span class="n">candidates</span><span class="p">,</span>
+                                   <span class="n">name_prefix</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Alt</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">_&quot;</span><span class="p">,</span>
+                                   <span class="n">scale_impedance_with_length</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">ok</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">except</span> <span class="ne">RuntimeError</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Alternative with </span><span class="si">{</span><span class="n">n_candidates</span><span class="si">}</span><span class="s2"> candidate(s), seed </span><span class="si">{</span><span class="n">seed</span><span class="si">}</span><span class="s2"> skipped: </span><span class="si">{</span><span class="n">ex</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">ok</span> <span class="o">=</span> <span class="kc">False</span>
+
+        <span class="n">alternative</span> <span class="o">=</span> <span class="n">ProceduralGridAlternative</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">,</span>
+                                                <span class="n">n_candidates</span><span class="o">=</span><span class="n">n_candidates</span><span class="p">,</span>
+                                                <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+                                                <span class="n">connected_buses</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">target_buses</span> <span class="o">+</span> <span class="n">candidates</span><span class="p">,</span>
+                                                <span class="n">new_buses</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">steiner_buses</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">intermediate_buses</span><span class="p">,</span>
+                                                <span class="n">new_lines</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">new_lines</span><span class="p">,</span>
+                                                <span class="n">new_transformers</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">new_transformers</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ok</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">alternative</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># remove whatever was added before the failure</span>
+            <span class="n">detach_alternative</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="n">alternative</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_evaluate_alternative</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                              <span class="n">alternative</span><span class="p">:</span> <span class="n">ProceduralGridAlternative</span><span class="p">,</span>
+                              <span class="n">pf_options</span><span class="p">:</span> <span class="n">PowerFlowOptions</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Populate the CAPEX of the new branches and evaluate the alternative with an AC power flow.</span>
+<span class="sd">        The alternative elements must be attached to the grid.</span>
+<span class="sd">        :param alternative: ProceduralGridAlternative</span>
+<span class="sd">        :param pf_options: power flow options</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># CAPEX: the total cost grows with length and rating. The branch field is declared in e/MW,</span>
+        <span class="c1"># so it is stored per MW of rating (capex * rate gives back the total branch cost)</span>
+        <span class="n">total_capex</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">for</span> <span class="n">branch_list</span> <span class="ow">in</span> <span class="p">(</span><span class="n">alternative</span><span class="o">.</span><span class="n">get_new_lines</span><span class="p">(),</span> <span class="n">alternative</span><span class="o">.</span><span class="n">get_new_transformers</span><span class="p">()):</span>
+            <span class="k">for</span> <span class="n">branch</span> <span class="ow">in</span> <span class="n">branch_list</span><span class="p">:</span>
+                <span class="n">cost</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">procedural_branch_capex</span><span class="p">(</span><span class="n">branch</span><span class="o">=</span><span class="n">branch</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">branch</span><span class="o">.</span><span class="n">rate</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="n">branch</span><span class="o">.</span><span class="n">capex</span> <span class="o">=</span> <span class="n">cost</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">branch</span><span class="o">.</span><span class="n">rate</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">branch</span><span class="o">.</span><span class="n">capex</span> <span class="o">=</span> <span class="n">cost</span>
+                <span class="n">total_capex</span> <span class="o">+=</span> <span class="n">cost</span>
+
+        <span class="c1"># AC power flow of the whole grid with the alternative connected</span>
+        <span class="n">driver</span> <span class="o">=</span> <span class="n">PowerFlowDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">pf_options</span><span class="p">)</span>
+        <span class="n">driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+        <span class="n">converged</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">))</span>
+        <span class="n">losses_mw</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">losses</span><span class="o">.</span><span class="n">real</span><span class="p">))</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">loading</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">max_loading</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">loading</span><span class="p">)))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">max_loading</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+        <span class="n">alternative</span><span class="o">.</span><span class="n">set_objectives</span><span class="p">(</span><span class="n">capex</span><span class="o">=</span><span class="n">total_capex</span><span class="p">,</span>
+                                   <span class="n">losses_mw</span><span class="o">=</span><span class="n">losses_mw</span><span class="p">,</span>
+                                   <span class="n">max_loading</span><span class="o">=</span><span class="n">max_loading</span><span class="p">,</span>
+                                   <span class="n">converged</span><span class="o">=</span><span class="n">converged</span><span class="p">)</span></div>
 
 </pre></div>
 

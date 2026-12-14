@@ -14,14 +14,14 @@ from VeraGridEngine.enumerations import (
 )
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
-from VeraGridEngine.Templates.template_catalogue import TemplateDefinition, TemplateProp
+from VeraGridEngine.Templates.template_types import TemplateDefinition, TemplateProp
 from VeraGridEngine.Templates.Emt.load_characteristics.load_RLC_emt_template import get_grounding_link_emt_template
-from VeraGridEngine.Templates.Emt.transformers.transformer_emt_template import _attach_transformer_editor_diagram
+from VeraGridEngine.Templates.Emt.transformers.transformer_emt_template import attach_transformer_editor_diagram
 from VeraGridEngine.Utils.Symbolic.block import Block, Var, Expr
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
 
-def _project_currents(
+def project_currents(
     coeffs: list[list[Expr]],
     currents: list[Expr],
     c0: Expr,
@@ -665,15 +665,15 @@ def get_xfmr_emt_template(
     # ------------------------------------------------------------------
     # Projection of winding-frame currents to terminal-frame currents.
     # ------------------------------------------------------------------
-    i_series_from: list[Expr] = _project_currents(c_f_expr, i_leak, c0)
-    i_series_to: list[Expr] = _project_currents(c_t_expr, i_leak, c0)
+    i_series_from: list[Expr] = project_currents(c_f_expr, i_leak, c0)
+    i_series_to: list[Expr] = project_currents(c_t_expr, i_leak, c0)
 
     # Core branch referred only to the from side.
     i_core_from_w: list[Expr] = [i_mag[k] + i_loss_leg[k] for k in range(3)]
     i_core_to_w: list[Expr] = [c0, c0, c0]
 
-    i_core_from_term: list[Expr] = _project_currents(c_f_expr, i_core_from_w, c0)
-    i_core_to_term: list[Expr] = _project_currents(c_t_expr, i_core_to_w, c0)
+    i_core_from_term: list[Expr] = project_currents(c_f_expr, i_core_from_w, c0)
+    i_core_to_term: list[Expr] = project_currents(c_t_expr, i_core_to_w, c0)
 
     # ------------------------------------------------------------------
     # Algebraic equations.
@@ -1028,7 +1028,7 @@ def get_xfmr_emt_template(
     else:
         pass
 
-    _attach_transformer_editor_diagram(
+    attach_transformer_editor_diagram(
         root_block=block,
         input_vars=input_vars,
         output_vars=output_vars,

@@ -13,7 +13,7 @@ from VeraGridEngine.Templates.Rms.excitation_systems.ac9c_potential_source impor
 )
 from VeraGridEngine.Templates.Rms.excitation_systems.ac9c_rectifier_sources import (
     Ac9cPotentialSourceSelection,
-    ac9c_potential_source_selection_from_psse,
+    ac9c_potential_source_selection_from_code,
     build_ac9c_rectifier_sources_template,
 )
 from VeraGridEngine.Templates.Rms.excitation_systems.ac9c_rectifier_supply import (
@@ -99,10 +99,10 @@ def test_psse_sw1_maps_to_the_documented_source_position(
         expected: Ac9cPotentialSourceSelection,
 ) -> None:
     """Map PSS/E positions A/B without reversing source meaning."""
-    assert ac9c_potential_source_selection_from_psse(sw1) is expected
+    assert ac9c_potential_source_selection_from_code(sw1) is expected
 
 
 def test_psse_sw1_rejects_undocumented_positions() -> None:
     """Reject SW1 values outside the two documented settings."""
     with pytest.raises(ValueError, match='position 1 or 2'):
-        ac9c_potential_source_selection_from_psse(3)
+        ac9c_potential_source_selection_from_code(3)

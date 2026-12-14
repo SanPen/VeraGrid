@@ -7,27 +7,84 @@ from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Utils.Symbolic.block import (Block, VarPowerFlowReferenceType)
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Utils.Symbolic import symbolic as sym
+from VeraGridEngine.enumerations import DeviceType, ParamPowerFlowReferenceType
+
+
+def build_dc_constant_current_rms_template(vfactory: VarFactory,
+                                          commanded_current_base_pu: float | None = None) -> RmsModelTemplate:
+    """Build the algebraic RMS model for one terminal of an ideal DC current source.
+
+    :param vfactory: Variable factory for the model and terminal variables.
+    :param commanded_current_base_pu: Signed terminal current base for a connected i0dc port.
+    :return: Current injection template exposing DC voltage and active power.
+    """
+    # Bind the terminal voltage and power to the DC network interface.
+    name: str = "DC constant-current injection"
+    vdc: sym.Var = vfactory.add_var("Vdc", reference=VarPowerFlowReferenceType.Vdc)
+    power: sym.Var = vfactory.add_var("P", reference=VarPowerFlowReferenceType.P)
+    inputs: list[sym.Var] = list((vdc,))
+    parameters: dict[sym.Var, sym.Const] = dict()
+    api_mapping: dict[ParamPowerFlowReferenceType, sym.Var] = dict()
+    current: sym.Expr
+    if commanded_current_base_pu is None:
+        ir_pu: sym.Var = vfactory.add_var("Ir_pu")
+        parameters[ir_pu] = vfactory.add_const(None)
+        api_mapping[ParamPowerFlowReferenceType.current_injection_ir_pu] = ir_pu
+        current = ir_pu
+    else:
+        # The exported command is on the equipment current base, independent of isetp.
+        name = "DC controlled-current injection"
+        command: sym.Var = vfactory.add_var("i0dc")
+        inputs.append(command)
+        current = commanded_current_base_pu * command
+
+    # The static current uses the consumption sign convention. Convert it
+    # to generation-positive power using the instantaneous DC voltage.
+    equations: Block = Block(
+        name=name,
+        in_vars=inputs.copy(),
+        out_vars=list((power,)),
+        algebraic_vars=list((power,)),
+        algebraic_eqs=list((power + vdc * current,)),
+        parameters=parameters,
+        api_obj_mapping=api_mapping,
+    )
+
+    # Expose only the electrical signals used by the network coupling.
+    template: RmsModelTemplate = RmsModelTemplate(name=name)
+    template.tpe = DeviceType.CurrentInjectionDevice
+    template.block = Block(
+        name=name,
+        children=list((equations,)),
+        in_vars=inputs,
+        out_vars=list((power,)),
+        external_mapping=dict((
+            (VarPowerFlowReferenceType.Vdc, vdc),
+            (VarPowerFlowReferenceType.P, power),
+        )),
+    )
+    return template
 
 
 def DCVoltageSource(vfactory: VarFactory, Vdc: sym.Var,
                     name: str = "DC voltage source RMS template") -> RmsModelTemplate:
     """
     Builds an RMS model template for a DC voltage source with capacitive filtering.
-    
+
     Models a DC voltage source (e.g., photovoltaic array, battery) connected through
     a DC-link capacitor and series resistance. The model captures the DC-side dynamics
     and power injection into the AC grid.
-    
+
     The circuit consists of:
     - DC voltage source (Vpv) with internal resistance (Rpv)
     - DC-link capacitor (C) for energy storage and ripple filtering
     - DC current (Idc) and power (Pdc) output to the converter
-    
+
     The differential-algebraic equations governing the system:
         - Algebraic: Pdc = Idc * Vdc (power balance)
         - Algebraic: Vpv = Vpv0 (source voltage)
         - Differential: C*dVdc/dt + Idc = (Vpv - Vdc)/Rpv (capacitor dynamics)
-    
+
     :param vfactory: Factory that owns the symbolic variables in the model.
     :param Vdc: DC-link voltage state variable in per unit.
     :param name: Name assigned to the generated RMS model template.
@@ -85,17 +142,17 @@ def DCCurrentSource(vfactory: VarFactory, Vdc: sym.Var,
     Models a DC current source (e.g., fuel cell, grid-connected inverter) connected through
     a DC-link capacitor and series resistance. The model captures the DC-side dynamics
     and power injection into the AC grid.
-    
+
     The circuit consists of:
     - DC voltage source (Vpv) with internal resistance (Rpv)
     - DC-link capacitor (C) for energy storage and ripple filtering
     - DC current (Idc) and power (Pdc) output to the converter
-    
+
     The differential-algebraic equations governing the system:
         - Algebraic: Pdc = Idc * Vdc (power balance)
         - Algebraic: Vpv = Vpv0 (source voltage)
         - Differential: C*dVdc/dt + Idc = (Vpv - Vdc)/Rpv (capacitor dynamics)
-    
+
     :param vfactory: Factory that owns the symbolic variables in the model.
     :param Vdc: DC-link voltage state variable in per unit.
     :param name: Name assigned to the generated RMS model template.

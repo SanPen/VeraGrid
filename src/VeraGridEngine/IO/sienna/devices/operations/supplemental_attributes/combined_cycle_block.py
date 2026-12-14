@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration import SiennaCombinedCycleConfiguration
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration import parse_sienna_combined_cycle_configuration
+from VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration import sienna_combined_cycle_configuration_to_json
 
 class SiennaCombinedCycleBlock(SiennaSchemaModel):
     """Expose every declared CombinedCycleBlock property through fixed slots."""
@@ -38,7 +40,6 @@ def parse_sienna_combined_cycle_block(data: dict[str, Any]) -> SiennaCombinedCyc
     :return: Typed CombinedCycleBlock object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration import parse_sienna_combined_cycle_configuration
     return SiennaCombinedCycleBlock(id=get_required_value(data, 'id', 'CombinedCycleBlock'), name=get_required_value(data, 'name', 'CombinedCycleBlock'), configuration=parse_sienna_combined_cycle_configuration(get_required_value(data, 'configuration', 'CombinedCycleBlock')), heat_recovery_to_steam_factor=data.get('heat_recovery_to_steam_factor', None))
 
 def sienna_combined_cycle_block_to_json(value: SiennaCombinedCycleBlock) -> dict[str, Any]:
@@ -47,5 +48,4 @@ def sienna_combined_cycle_block_to_json(value: SiennaCombinedCycleBlock) -> dict
     :param value: Typed CombinedCycleBlock object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration import sienna_combined_cycle_configuration_to_json
     return {'id': value.id, 'name': value.name, 'configuration': sienna_combined_cycle_configuration_to_json(value.configuration), 'heat_recovery_to_steam_factor': value.heat_recovery_to_steam_factor}

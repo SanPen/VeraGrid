@@ -76,6 +76,14 @@ VeraGridEngine.Devices.Aggregation.market\_unit module
    :show-inheritance:
    :undoc-members:
 
+VeraGridEngine.Devices.Aggregation.market\_units\_group module
+--------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Devices.Aggregation.market_units_group
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.Devices.Aggregation.modelling\_authority module
 --------------------------------------------------------------
 

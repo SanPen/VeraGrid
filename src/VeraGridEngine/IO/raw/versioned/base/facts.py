@@ -54,8 +54,8 @@ class RawFACTS(RawObject):
         PsseProperty(property_name='LINX', rawx_key='linx', class_type=float, description='Reactance of the series element used during power flow solutions', unit=Unit.get_pu()),
         PsseProperty(property_name='RMPCT', rawx_key='rmpct', class_type=float, description='Percentage of the total Mvar required to hold the voltage at the bus controlled by the shunt element', min_value=0.0, max_value=100.0, unit=Unit.get_percent()),
         PsseProperty(property_name='OWNER', rawx_key='owner', class_type=int, description='Owner number', min_value=0, max_value=999999),
-        PsseProperty(property_name='SET1', rawx_key='set1', class_type=float, description='Set value 1 (see manual)'),
-        PsseProperty(property_name='SET2', rawx_key='set2', class_type=float, description='Set value  (see manual)'),
+        PsseProperty(property_name='SET1', rawx_key='set1', class_type=float, description='Set value 1'),
+        PsseProperty(property_name='SET2', rawx_key='set2', class_type=float, description='Set value '),
         PsseProperty(property_name='VSREF', rawx_key='vsref', class_type=int, description='Series voltage reference code', min_value=0, max_value=1),
         PsseProperty(property_name='FCREG', rawx_key='fcreg', class_type=int, description='Bus number, or extended bus name enclosed in single quotes', min_value=0, max_value=1),
         PsseProperty(property_name='NREG', rawx_key='nreg', class_type=int, description='A node number of bus FCREG', min_value=0, max_value=1),
@@ -105,8 +105,8 @@ class RawFACTS(RawObject):
         """
         return "{0}_{1}_1".format(self.I, self.J)
 
-    def is_connected(self):
-        return self.I > 0 and self.J > 0
+    def is_connected(self) -> bool:
+        return self.I > 0
 
     @property
     def NAME(self) -> str:

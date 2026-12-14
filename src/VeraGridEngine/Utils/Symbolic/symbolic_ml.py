@@ -592,6 +592,40 @@ def mti_three_phase_carrier_pwm_internal_carrier_params(
     return block, gate_a, gate_b, gate_c, ref_a, ref_b, ref_c, omega_sw, carrier, b_carrier_rise
 
 
+def _mti_pwm_cross_time(
+        ref: Expr,
+        interval_start: Expr,
+        half_period: Expr,
+        b_carrier_rise: Expr,
+) -> Expr:
+    """
+    Compute the symbolic PWM carrier-crossing time expression for one phase.
+
+    :param ref: Reference signal expression.
+    :param interval_start: Start time of the current half-period.
+    :param half_period: Carrier half-period expression.
+    :param b_carrier_rise: Binary guard selecting rising vs falling carrier slope.
+    :return: Symbolic crossing time expression.
+    """
+    c_one = Const(1.0)
+    c_half = Const(0.5)
+    rising_cross = interval_start + c_half * (ref + c_one) * half_period
+    falling_cross = interval_start + c_half * (c_one - ref) * half_period
+    return b_carrier_rise * rising_cross + (c_one - b_carrier_rise) * falling_cross
+
+
+def _mti_pwm_gate_expr(q_after: Expr, b_carrier_rise: Expr) -> Expr:
+    """
+    Compute the symbolic PWM gate expression from post-crossing state.
+
+    :param q_after: Post-crossing binary state expression.
+    :param b_carrier_rise: Binary guard selecting rising vs falling carrier slope.
+    :return: Symbolic gate expression.
+    """
+    c_one = Const(1.0)
+    return (c_one - q_after) * b_carrier_rise + q_after * (c_one - b_carrier_rise)
+
+
 def mti_three_phase_carrier_pwm_scheduled_params(
     vf: VarFactory,
     time: Expr,
@@ -630,16 +664,7 @@ def mti_three_phase_carrier_pwm_scheduled_params(
     gate_c = vf.add_var("gate_pwm_c_" + name)
 
     c_one = Const(1.0)
-    c_half = Const(0.5)
     eps_expr = Const(float(transition_eps)) if isinstance(transition_eps, (float, int)) else transition_eps
-
-    def cross_time(ref: Expr) -> Expr:
-        rising_cross = interval_start + c_half * (ref + c_one) * half_period
-        falling_cross = interval_start + c_half * (c_one - ref) * half_period
-        return b_carrier_rise * rising_cross + (c_one - b_carrier_rise) * falling_cross
-
-    def gate_expr(q_after: Expr) -> Expr:
-        return (c_one - q_after) * b_carrier_rise + q_after * (c_one - b_carrier_rise)
 
     tau_a = time - t_cross_a + eps_expr
     tau_b = time - t_cross_b + eps_expr
@@ -648,12 +673,12 @@ def mti_three_phase_carrier_pwm_scheduled_params(
     block = Block(
         algebraic_vars=[t_cross_a, t_cross_b, t_cross_c, gate_a, gate_b, gate_c],
         algebraic_eqs=[
-            t_cross_a - cross_time(ref_a),
-            t_cross_b - cross_time(ref_b),
-            t_cross_c - cross_time(ref_c),
-            gate_a - gate_expr(q_a),
-            gate_b - gate_expr(q_b),
-            gate_c - gate_expr(q_c),
+            t_cross_a - _mti_pwm_cross_time(ref_a, interval_start, half_period, b_carrier_rise),
+            t_cross_b - _mti_pwm_cross_time(ref_b, interval_start, half_period, b_carrier_rise),
+            t_cross_c - _mti_pwm_cross_time(ref_c, interval_start, half_period, b_carrier_rise),
+            gate_a - _mti_pwm_gate_expr(q_a, b_carrier_rise),
+            gate_b - _mti_pwm_gate_expr(q_b, b_carrier_rise),
+            gate_c - _mti_pwm_gate_expr(q_c, b_carrier_rise),
         ],
         inequalities=[
             -(Const(2.0) * q_a - c_one) * tau_a,
@@ -668,12 +693,12 @@ def mti_three_phase_carrier_pwm_scheduled_params(
             half_period: Const(float(half_period0)),
         },
         init_eqs={
-            t_cross_a: cross_time(ref_a),
-            t_cross_b: cross_time(ref_b),
-            t_cross_c: cross_time(ref_c),
-            gate_a: gate_expr(q_a),
-            gate_b: gate_expr(q_b),
-            gate_c: gate_expr(q_c),
+            t_cross_a: _mti_pwm_cross_time(ref_a, interval_start, half_period, b_carrier_rise),
+            t_cross_b: _mti_pwm_cross_time(ref_b, interval_start, half_period, b_carrier_rise),
+            t_cross_c: _mti_pwm_cross_time(ref_c, interval_start, half_period, b_carrier_rise),
+            gate_a: _mti_pwm_gate_expr(q_a, b_carrier_rise),
+            gate_b: _mti_pwm_gate_expr(q_b, b_carrier_rise),
+            gate_c: _mti_pwm_gate_expr(q_c, b_carrier_rise),
         },
         boolean_guards={
             q_a: sym.heaviside(tau_a),

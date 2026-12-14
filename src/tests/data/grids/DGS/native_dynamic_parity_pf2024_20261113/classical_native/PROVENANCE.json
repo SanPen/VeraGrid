@@ -1,0 +1,30 @@
+{
+  "purpose": "Native classical ElmSym export, manifest and fault trace so src/tests never reads trunk/.",
+  "source": "trunk/power_factory_validation/dynamic_parity_20261113/classical_native",
+  "source_commit": "65923ff1c3 (PabloDJ, 2026-11-13, Correct native DGS machine contracts and validate dynamic trajectories)",
+  "read_by": [
+    "FileFormats/PowerFactory/test_dgs_classical_native_trajectory.py"
+  ],
+  "native_bytes_unmodified": true,
+  "excluded": "Files not read by these tests stay in trunk/; no IP-restricted data.",
+  "files": [
+    {
+      "file": "manifest.json",
+      "source": "trunk/power_factory_validation/dynamic_parity_20261113/classical_native/manifest.json",
+      "bytes": 34686,
+      "sha256": "d47fa5776d1715f57100e6e130d435cd5331826e0afdc8e56d87a874ca258823"
+    },
+    {
+      "file": "syn_classical_contract.dgs",
+      "source": "trunk/power_factory_validation/dynamic_parity_20261113/classical_native/syn_classical_contract.dgs",
+      "bytes": 16807,
+      "sha256": "dcf32db9827bece1f99a62d48efbe97aaf514ffa7ffc52a018e6d3d9103f8fdc"
+    },
+    {
+      "file": "syn_classical_contract_fault_powerfactory.csv",
+      "source": "trunk/power_factory_validation/dynamic_parity_20261113/classical_native/syn_classical_contract_fault_powerfactory.csv",
+      "bytes": 30591,
+      "sha256": "fe0c83378619e5649b2315e74db230a94e339c67675bdd396660b3231b3d96fb"
+    }
+  ]
+}

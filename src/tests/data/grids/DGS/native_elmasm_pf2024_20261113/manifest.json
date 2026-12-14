@@ -1,0 +1,421 @@
+{
+  "files": [
+    {
+      "file": "elmasm_generator.dgs",
+      "label": "generator",
+      "i_mot": 0,
+      "ngnum": 1,
+      "pmode": 0,
+      "native_load_flow_code": 0,
+      "native_initialization_code": 0,
+      "native_messages": [
+        "info - Element 'Voltage source' is local reference in separated area of 'Grid bus'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Newton-Raphson converged with 2 iterations.",
+        "info - Load flow calculation successful.",
+        "info - Element 'Voltage source' is local reference in separated area of 'Grid bus'",
+        "info - Element 'Voltage source' is reference in 50.0 Hz-system",
+        "info - (t=000:000 ms) Initial conditions calculated."
+      ],
+      "export_code": 0,
+      "export_messages": [
+        "info - DGS-Export started...",
+        "warn - Attribute 'TypSym:q_min' specified multiple times. Only first one is considered.",
+        "warn - Attribute 'TypSym:q_max' specified multiple times. Only first one is considered.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Native asynchronous machine.ElmAsm is empty.",
+        "warn - The identifier attribute 'e:for_name' of Network Model\\Network Data\\Bench.ElmNet is empty.",
+        "warn - Could not found the attribute 'c:R1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:X1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:B1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:R0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:X0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:B0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:G1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:G0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Line.ElmLne is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus.ElmTerm is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus.ElmTerm is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Voltage source.ElmVac is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\Load cubicle.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\Machine cubicle.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\generator.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\line.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\Voltage source cubicle.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\grid.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\line.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Equipment Type Library\\Native asynchronous type.TypAsmo is empty.",
+        "warn - The identifier attribute 'e:for_name' of Equipment Type Library\\Bench line.TypLne is empty.",
+        "info - Writing tables...",
+        "info - Done. Data has been successfully exported to 'C:\\ProgramData\\eRoots\\ComputeGateway\\jobs\\10144f4a58d44b53af799bc521a07b5e\\output\\elmasm_generator.dgs'."
+      ],
+      "sha256": "7ea05d08428eaeabeb2b144b6cfe75f3b6b7c7ad19f5e2dd3308f2365b6f46c0"
+    },
+    {
+      "file": "elmasm_motor.dgs",
+      "label": "motor",
+      "i_mot": 1,
+      "ngnum": 1,
+      "pmode": 0,
+      "native_load_flow_code": 0,
+      "native_initialization_code": 0,
+      "native_messages": [
+        "info - Element 'Voltage source' is local reference in separated area of 'Grid bus'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Newton-Raphson converged with 2 iterations.",
+        "info - Load flow calculation successful.",
+        "info - Element 'Voltage source' is local reference in separated area of 'Grid bus'",
+        "info - Element 'Voltage source' is reference in 50.0 Hz-system",
+        "info - (t=000:000 ms) Initial conditions calculated."
+      ],
+      "export_code": 0,
+      "export_messages": [
+        "info - DGS-Export started...",
+        "warn - Attribute 'TypSym:q_min' specified multiple times. Only first one is considered.",
+        "warn - Attribute 'TypSym:q_max' specified multiple times. Only first one is considered.",
+        "warn - The identifier attribute 'e:for_name' of Equipment Type Library\\Native asynchronous type.TypAsmo is empty.",
+        "warn - The identifier attribute 'e:for_name' of Equipment Type Library\\Bench line.TypLne is empty.",
+        "warn - The identifier attribute 'e:for_name' of Network Model\\Network Data\\Bench.ElmNet is empty.",
+        "warn - Could not found the attribute 'c:R1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:X1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:B1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:R0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:X0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:B0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:G1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:G0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Line.ElmLne is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Native asynchronous machine.ElmAsm is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus.ElmTerm is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus.ElmTerm is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\Load cubicle.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\Machine cubicle.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\generator.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\line.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\Voltage source cubicle.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\grid.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\line.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Voltage source.ElmVac is empty.",
+        "info - Writing tables...",
+        "info - Done. Data has been successfully exported to 'C:\\ProgramData\\eRoots\\ComputeGateway\\jobs\\10144f4a58d44b53af799bc521a07b5e\\output\\elmasm_motor.dgs'."
+      ],
+      "sha256": "66ec856e141b8318a98abd201c66d9e5f2749ea6d9087afdc852a5db65789c6c"
+    },
+    {
+      "file": "elmasm_parallel_generator.dgs",
+      "label": "parallel_generator",
+      "i_mot": 0,
+      "ngnum": 2,
+      "pmode": 0,
+      "native_load_flow_code": 0,
+      "native_initialization_code": 0,
+      "native_messages": [
+        "info - Element 'Voltage source' is local reference in separated area of 'Grid bus'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Newton-Raphson converged with 2 iterations.",
+        "info - Load flow calculation successful.",
+        "info - Element 'Voltage source' is local reference in separated area of 'Grid bus'",
+        "info - Element 'Voltage source' is reference in 50.0 Hz-system",
+        "info - (t=000:000 ms) Initial conditions calculated."
+      ],
+      "export_code": 0,
+      "export_messages": [
+        "info - DGS-Export started...",
+        "warn - Attribute 'TypSym:q_min' specified multiple times. Only first one is considered.",
+        "warn - Attribute 'TypSym:q_max' specified multiple times. Only first one is considered.",
+        "warn - The identifier attribute 'e:for_name' of Equipment Type Library\\Native asynchronous type.TypAsmo is empty.",
+        "warn - The identifier attribute 'e:for_name' of Equipment Type Library\\Bench line.TypLne is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\Load cubicle.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\Machine cubicle.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\generator.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\line.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\Voltage source cubicle.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\grid.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\line.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Voltage source.ElmVac is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus.ElmTerm is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus.ElmTerm is empty.",
+        "warn - Could not found the attribute 'c:R1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:X1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:B1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:R0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:X0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:B0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:G1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:G0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Line.ElmLne is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Native asynchronous machine.ElmAsm is empty.",
+        "warn - The identifier attribute 'e:for_name' of Network Model\\Network Data\\Bench.ElmNet is empty.",
+        "info - Writing tables...",
+        "info - Done. Data has been successfully exported to 'C:\\ProgramData\\eRoots\\ComputeGateway\\jobs\\10144f4a58d44b53af799bc521a07b5e\\output\\elmasm_parallel_generator.dgs'."
+      ],
+      "sha256": "141e3a702e641cea1898f120f335afad34e1cff1a09fa9d0b21f1437a79a95e2"
+    },
+    {
+      "file": "elmasm_mechanical_power.dgs",
+      "label": "mechanical_power",
+      "i_mot": 0,
+      "ngnum": 1,
+      "pmode": 1,
+      "native_load_flow_code": 0,
+      "native_initialization_code": 0,
+      "native_messages": [
+        "info - Element 'Voltage source' is local reference in separated area of 'Grid bus'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Newton-Raphson converged with 2 iterations.",
+        "info - Load flow calculation successful.",
+        "info - Element 'Voltage source' is local reference in separated area of 'Grid bus'",
+        "info - Element 'Voltage source' is reference in 50.0 Hz-system",
+        "info - (t=000:000 ms) Initial conditions calculated."
+      ],
+      "export_code": 0,
+      "export_messages": [
+        "info - DGS-Export started...",
+        "warn - Attribute 'TypSym:q_min' specified multiple times. Only first one is considered.",
+        "warn - Attribute 'TypSym:q_max' specified multiple times. Only first one is considered.",
+        "warn - The identifier attribute 'e:for_name' of Equipment Type Library\\Native asynchronous type.TypAsmo is empty.",
+        "warn - The identifier attribute 'e:for_name' of Equipment Type Library\\Bench line.TypLne is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus.ElmTerm is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus.ElmTerm is empty.",
+        "warn - The identifier attribute 'e:for_name' of Network Model\\Network Data\\Bench.ElmNet is empty.",
+        "warn - Could not found the attribute 'c:R1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:X1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:B1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:R0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:X0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:B0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:G1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - Could not found the attribute 'c:G0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Line.ElmLne is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\Load cubicle.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\Machine cubicle.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\generator.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\line.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\Voltage source cubicle.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\grid.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\line.StaCubic is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Voltage source.ElmVac is empty.",
+        "warn - The identifier attribute 'e:for_name' of Bench\\Native asynchronous machine.ElmAsm is empty.",
+        "info - Writing tables...",
+        "info - Done. Data has been successfully exported to 'C:\\ProgramData\\eRoots\\ComputeGateway\\jobs\\10144f4a58d44b53af799bc521a07b5e\\output\\elmasm_mechanical_power.dgs'."
+      ],
+      "sha256": "633c70cc20f3256bda952e4f37ec3de423f37241f2103cd29af9fab35914d69d"
+    }
+  ],
+  "powerfactory_version": "24.0.2.0",
+  "rating_unit": "kVA",
+  "rated_mechanical_power": {
+    "value": 20000.0,
+    "unit": "kW"
+  },
+  "rated_apparent_power": {
+    "value": 23565.5859375,
+    "unit": "kVA"
+  },
+  "source_project": "VeraGrid Native ElmAsm 20261113",
+  "attributes": {
+    "ElmAsm": {
+      "loc_name": {
+        "value": "Native asynchronous machine",
+        "unit": " ",
+        "description": "Name"
+      },
+      "fold_id": {
+        "value": "<l3>\\PC.IntUser\\VeraGrid Native ElmAsm 20261113.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Bench.ElmNet</l3>",
+        "unit": " ",
+        "description": "In Folder"
+      },
+      "typ_id": {
+        "value": "<l3>\\PC.IntUser\\VeraGrid Native ElmAsm 20261113.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder\\Native asynchronous type.TypAsmo</l3>",
+        "unit": "TypAsm*,TypAsmo*,TypAsm1*",
+        "description": "Type"
+      },
+      "ngnum": {
+        "value": 1,
+        "unit": " ",
+        "description": "Number of: parallel machines"
+      },
+      "i_mot": {
+        "value": 0,
+        "unit": " ",
+        "description": "Generator/Motor"
+      },
+      "outserv": {
+        "value": 0,
+        "unit": " ",
+        "description": "Out of Service"
+      },
+      "pgini": {
+        "value": 5.0,
+        "unit": "MW",
+        "description": "Dispatch: Active power"
+      },
+      "qgini": {
+        "value": 0.0,
+        "unit": "Mvar",
+        "description": "Dispatch: Reactive power"
+      },
+      "chr_name": {
+        "value": "",
+        "unit": " ",
+        "description": "Characteristic Name"
+      },
+      "idfig": {
+        "value": 0,
+        "unit": " ",
+        "description": "Machine type"
+      },
+      "bustp": {
+        "value": "AS",
+        "unit": " ",
+        "description": "Bus type:AS:PQ"
+      },
+      "cCategory": {
+        "value": "Others",
+        "unit": " ",
+        "description": "Plant Category"
+      },
+      "pmode": {
+        "value": 0,
+        "unit": " ",
+        "description": "Input mode:Electrical power:Mechanical power:Mechanical torque"
+      }
+    },
+    "TypAsmo": {
+      "loc_name": {
+        "value": "Native asynchronous type",
+        "unit": " ",
+        "description": "Name"
+      },
+      "fold_id": {
+        "value": "<l3>\\PC.IntUser\\VeraGrid Native ElmAsm 20261113.IntPrj\\Library.IntPrjfolder\\Equipment Type Library.IntPrjfolder</l3>",
+        "unit": " ",
+        "description": "In Folder"
+      },
+      "i_mode": {
+        "value": 1,
+        "unit": " ",
+        "description": "Input mode"
+      },
+      "aiazn": {
+        "value": 5.025629997253418,
+        "unit": "p.u.",
+        "description": "Consider transient parameter: Locked rotor current (Ilr/In)"
+      },
+      "amazn": {
+        "value": 0.5465195178985596,
+        "unit": "T/Tn",
+        "description": "Locked rotor torque"
+      },
+      "amkzn": {
+        "value": 2.6210758686065674,
+        "unit": "T/Tn",
+        "description": "Torque at stalling point"
+      },
+      "anend": {
+        "value": 2941.48486328125,
+        "unit": "rpm",
+        "description": "Rated speed"
+      },
+      "cosn": {
+        "value": 0.8755782246589661,
+        "unit": " ",
+        "description": "Rated power factor"
+      },
+      "effic": {
+        "value": 96.9296875,
+        "unit": "%",
+        "description": "Efficiency at rated operation"
+      },
+      "frequ": {
+        "value": 50.0,
+        "unit": "Hz",
+        "description": "Nominal frequency"
+      },
+      "i_cage": {
+        "value": 0,
+        "unit": " ",
+        "description": "Rotor"
+      },
+      "nppol": {
+        "value": 1,
+        "unit": " ",
+        "description": "No of pole pairs"
+      },
+      "pgn": {
+        "value": 20000.0,
+        "unit": "kW",
+        "description": "Power rating: Rated mechanical power"
+      },
+      "sgn": {
+        "value": 23565.5859375,
+        "unit": "kVA",
+        "description": "Power rating: Rated apparent power"
+      },
+      "nslty": {
+        "value": 0,
+        "unit": " ",
+        "description": "Connection:D:Y:YN"
+      },
+      "rstr": {
+        "value": 0.009999999776482582,
+        "unit": "p.u.",
+        "description": "Stator resistance Rs"
+      },
+      "xm": {
+        "value": 3.0,
+        "unit": "p.u.",
+        "description": "Mag. reactance Xm"
+      },
+      "ugn": {
+        "value": 110.0,
+        "unit": "kV",
+        "description": "Rated voltage"
+      },
+      "xmrtr": {
+        "value": 0.0,
+        "unit": "p.u.",
+        "description": "Rotor leakage reac. Xrm"
+      },
+      "xstr": {
+        "value": 0.10000000149011612,
+        "unit": "p.u.",
+        "description": "Stator reactance Xs"
+      },
+      "rrtrA": {
+        "value": 0.019999999552965164,
+        "unit": "p.u.",
+        "description": "Operating cage/Rotor data: Rotor resistance RrA"
+      },
+      "xrtrA": {
+        "value": 0.10000000149011612,
+        "unit": "p.u.",
+        "description": "Operating cage/Rotor data: Rotor reactance XrA"
+      },
+      "i_sat": {
+        "value": 0,
+        "unit": " ",
+        "description": "Main flux saturation:&0&No saturation:&1&Quadratic (SG10/SG12):&2&Exponential (SG10/SG12):&3&Tabular input"
+      }
+    }
+  }
+}

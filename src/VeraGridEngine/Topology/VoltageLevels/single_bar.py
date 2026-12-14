@@ -653,6 +653,8 @@ def create_single_bar_with_splitter_with_disconnectors(
     for i in range(n_bays):
 
         if i < n_bays_bar_1:
+            x_offset: float = 0.0
+            y_offset: float = 0.0
 
             if bar_by_segments:
                 bar = dev.Bus(name=f"{name} bar1 ({i + 1})",
@@ -671,10 +673,11 @@ def create_single_bar_with_splitter_with_disconnectors(
                 bar1_buses.append(bar)
             else:
                 bar = bar1
-                x_offset = 0
-                y_offset = 0
 
         else:
+            x_offset = bar_2_x_offset + 2 * bus_width
+            y_offset = bar_2_y_offset
+
             if bar_by_segments:
                 bar = dev.Bus(name=f"{name} bar2 ({i + 1})",
                               substation=substation,
@@ -692,8 +695,6 @@ def create_single_bar_with_splitter_with_disconnectors(
                 bar2_buses.append(bar)
             else:
                 bar = bar2
-                x_offset = bar_2_x_offset + 2 * bus_width
-                y_offset = bar_2_y_offset
 
         bus1 = dev.Bus(f"{name}_bay_conn_{i}",
                        substation=substation,

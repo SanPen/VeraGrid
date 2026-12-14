@@ -1,0 +1,55 @@
+{
+  "source_project": "VeraGrid DGS Fixtures nine_bus 20261109",
+  "native_job_id": "28b308cfbd27434d9637127fc126d282",
+  "powerfactory_version": "2024",
+  "case": {
+    "label": "tap_q",
+    "mode": "Q",
+    "initial_lf_code": 0,
+    "measured_field": "m:Q:bushv",
+    "initial_measured": -23.922805407133747,
+    "manual_sweep": [
+      {
+        "position": -2,
+        "code": 0,
+        "measured": "-15.235986784319362"
+      },
+      {
+        "position": -1,
+        "code": 0,
+        "measured": "-19.565265377779447"
+      },
+      {
+        "position": 0,
+        "code": 0,
+        "measured": "-23.922805407133747"
+      },
+      {
+        "position": 1,
+        "code": 0,
+        "measured": "-28.306469848247897"
+      },
+      {
+        "position": 2,
+        "code": 0,
+        "measured": "-32.714158365345426"
+      }
+    ],
+    "target_delta": 4.383664441114149,
+    "controlled_lf_code": 0,
+    "tap_type": {
+      "dutap": 1.0,
+      "phitr": 0.0,
+      "dphitap": 0.0,
+      "ntpmn": -3,
+      "ntpmx": 3
+    },
+    "controlled_tap": 0,
+    "solved_tap": "1.0",
+    "controlled_measured": "-28.306469852248362",
+    "inc_code": 0,
+    "sim_code": 0,
+    "samples": 1202,
+    "export_code": 0
+  }
+}

@@ -8,6 +8,8 @@ from VeraGridEngine.IO.sienna.devices.schema_object import SiennaSchemaModel
 from typing import Any
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
 
 
 class SiennaDCBus(SiennaSchemaModel):
@@ -50,7 +52,6 @@ def parse_sienna_dc_bus(data: dict[str, Any]) -> SiennaDCBus:
     :return: Typed DCBus object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
     return SiennaDCBus(area=data.get('area', None), available=get_required_value(data, 'available', 'DCBus'), base_voltage=data.get('base_voltage', 0.0), identifier=get_required_value(data, 'id', 'DCBus'), load_zone=data.get('load_zone', None), magnitude=data.get('magnitude', 1.0), name=get_required_value(data, 'name', 'DCBus'), number=get_required_value(data, 'number', 'DCBus'), voltage_limits=None if data.get('voltage_limits', None) is None else parse_sienna_min_max(data.get('voltage_limits', None)))
 
 def sienna_dc_bus_to_json(value: SiennaDCBus) -> dict[str, Any]:
@@ -59,5 +60,4 @@ def sienna_dc_bus_to_json(value: SiennaDCBus) -> dict[str, Any]:
     :param value: Typed DCBus object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
     return {'area': value.area, 'available': value.available, 'base_voltage': value.base_voltage, 'id': value.identifier, 'load_zone': value.load_zone, 'magnitude': value.magnitude, 'name': value.name, 'number': value.number, 'voltage_limits': None if value.voltage_limits is None else sienna_min_max_to_json(value.voltage_limits)}

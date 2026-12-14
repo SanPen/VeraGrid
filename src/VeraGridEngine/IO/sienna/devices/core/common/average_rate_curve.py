@@ -5,7 +5,7 @@
 """Statically typed Sienna AverageRateCurve schema object."""
 
 from __future__ import annotations
-from VeraGridEngine.IO.sienna.devices.schema_object import SiennaSchemaModel
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind, SiennaSchemaModel
 
 from enum import Enum
 from typing import TYPE_CHECKING, Any
@@ -21,6 +21,13 @@ from VeraGridEngine.IO.sienna.devices.core.common.linear_function_data import (S
 from VeraGridEngine.IO.sienna.devices.core.common.piecewise_step_data import (SiennaPiecewiseStepData,
                                                                                parse_sienna_piecewise_step_data,
                                                                                sienna_piecewise_step_data_to_json)
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind
+from VeraGridEngine.IO.sienna.devices.core.common.linear_function_data import parse_sienna_linear_function_data
+from VeraGridEngine.IO.sienna.devices.core.common.linear_function_data import sienna_linear_function_data_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.piecewise_step_data import parse_sienna_piecewise_step_data
+from VeraGridEngine.IO.sienna.devices.core.common.piecewise_step_data import sienna_piecewise_step_data_to_json
+from VeraGridEngine.IO.sienna.devices.schema_object import try_parse_sienna_union, try_write_sienna_union
 
 class SiennaAverageRateCurve(SiennaSchemaModel):
     """Expose every declared AverageRateCurve property through fixed slots."""
@@ -45,9 +52,7 @@ def parse_sienna_average_rate_curve(data: dict[str, Any]) -> SiennaAverageRateCu
     :return: Typed AverageRateCurve object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.schema_object import (SiennaObjectKind,
-                                                                parse_sienna_schema_union)
-    return SiennaAverageRateCurve(curve_type=get_required_value(data, 'curve_type', 'AverageRateCurve'), function_data=parse_sienna_schema_union((SiennaObjectKind.LinearFunctionData, SiennaObjectKind.PiecewiseStepData), get_required_value(data, 'function_data', 'AverageRateCurve')), initial_input=data.get('initial_input', None), input_at_zero=data.get('input_at_zero', None))
+    return SiennaAverageRateCurve(curve_type=get_required_value(data, 'curve_type', 'AverageRateCurve'), function_data=try_parse_sienna_union((parse_sienna_linear_function_data, parse_sienna_piecewise_step_data), get_required_value(data, 'function_data', 'AverageRateCurve')), initial_input=data.get('initial_input', None), input_at_zero=data.get('input_at_zero', None))
 
 def sienna_average_rate_curve_to_json(value: SiennaAverageRateCurve) -> dict[str, Any]:
     """Write every AverageRateCurve slot to explicit schema property names.
@@ -55,6 +60,4 @@ def sienna_average_rate_curve_to_json(value: SiennaAverageRateCurve) -> dict[str
     :param value: Typed AverageRateCurve object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind
-    from VeraGridEngine.IO.sienna.devices.writer_registry import write_sienna_schema_union
-    return {'curve_type': value.curve_type, 'function_data': write_sienna_schema_union((SiennaObjectKind.LinearFunctionData, SiennaObjectKind.PiecewiseStepData), value.function_data), 'initial_input': value.initial_input, 'input_at_zero': value.input_at_zero}
+    return {'curve_type': value.curve_type, 'function_data': try_write_sienna_union((sienna_linear_function_data_to_json, sienna_piecewise_step_data_to_json), value.function_data), 'initial_input': value.initial_input, 'input_at_zero': value.input_at_zero}

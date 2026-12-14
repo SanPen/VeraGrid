@@ -8,11 +8,11 @@ from __future__ import annotations
 from PySide6 import QtCore, QtGui, QtWidgets
 
 import VeraGrid.Gui.gui_functions as gf
-from VeraGrid.Gui.Icons.icon_associations import device_type_icons
+from VeraGrid.Gui.Icons.icon_associations import DEV_ICONS_DICT
 from VeraGrid.Gui.DynamicModelEditor.Workspace.dynamic_editor_entries import DynamicEditorEntry
 from VeraGrid.Gui.DynamicModelEditor.Workspace.dynamic_editor_entries import iter_dynamic_editor_entries
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
-from VeraGridEngine.enumerations import DynamicEditorContentType, DynamicSimulationMode
+from VeraGridEngine.enumerations import DeviceType, DynamicEditorContentType, DynamicSimulationMode
 
 
 def build_dynamic_device_entry_sort_key(entry: DynamicEditorEntry) -> tuple[str, str]:
@@ -103,7 +103,7 @@ class DynamicDeviceTreeWidget(QtWidgets.QWidget):
         # The view owns indexes from the proxy while the proxy owns indexes
         # from the source model. Detach in visible-to-source order.
         self.tree_view.setModel(None)
-        self._proxy.setSourceModel(None)
+        self._proxy.setSourceModel(QtGui.QStandardItemModel())
         self._model.clear()
         self._circuit = None
 
@@ -139,21 +139,20 @@ class DynamicDeviceTreeWidget(QtWidgets.QWidget):
         else:
             pass
 
-        group_labels: list[str] = list()
+        group_types: list[DeviceType] = list()
         group_items: list[QtGui.QStandardItem] = list()
         entries: list[DynamicEditorEntry] = sorted(
             iter_dynamic_editor_entries(self._circuit),
             key=build_dynamic_device_entry_sort_key,
         )
 
-        # Reuse one group item for every equal type label without storing a
-        # string-keyed dictionary; group counts are small and stable here.
+        # Group by device identity while keeping the existing display labels.
         entry: DynamicEditorEntry
         for entry in entries:
             group_item: QtGui.QStandardItem | None = None
             group_index: int
-            for group_index in range(len(group_labels)):
-                if group_labels[group_index] == entry.type_label:
+            for group_index in range(len(group_types)):
+                if group_types[group_index] == entry.api_object.device_type:
                     group_item = group_items[group_index]
                     break
                 else:
@@ -162,8 +161,8 @@ class DynamicDeviceTreeWidget(QtWidgets.QWidget):
             if group_item is None:
                 group_item = QtGui.QStandardItem(entry.type_label)
                 group_item.setEditable(False)
-                self._set_item_icon(group_item, entry.type_label)
-                group_labels.append(entry.type_label)
+                self._set_item_icon(group_item, entry.api_object.device_type)
+                group_types.append(entry.api_object.device_type)
                 group_items.append(group_item)
                 root_item.appendRow(group_item)
             else:
@@ -173,19 +172,19 @@ class DynamicDeviceTreeWidget(QtWidgets.QWidget):
             device_item.setEditable(False)
             device_item.setData(entry, QtCore.Qt.ItemDataRole.UserRole)
             device_item.setToolTip(entry.display_name)
-            self._set_item_icon(device_item, entry.type_label)
+            self._set_item_icon(device_item, entry.api_object.device_type)
             group_item.appendRow(device_item)
 
         self.apply_filter(self.search_line_edit.text())
 
-    def _set_item_icon(self, item: QtGui.QStandardItem, icon_key: str) -> None:
+    def _set_item_icon(self, item: QtGui.QStandardItem, device_type: DeviceType) -> None:
         """Set the associated device icon on one tree item when available.
 
         :param item: Tree item receiving the icon.
-        :param icon_key: Device-type key used by the icon association table.
+        :param device_type: Device type used by the icon association table.
         :return: None.
         """
-        icon_path: str | None = device_type_icons.get(icon_key, None)
+        icon_path: str | None = DEV_ICONS_DICT.get(device_type, None)
         if icon_path is None:
             return
         else:
@@ -351,7 +350,8 @@ class DynamicDeviceTreeWidget(QtWidgets.QWidget):
             pass
         data: object = action.data()
         if isinstance(data, QtCore.QPersistentModelIndex) and data.isValid():
-            index: QtCore.QModelIndex = QtCore.QModelIndex(data)
+            model = data.model()
+            index: QtCore.QModelIndex = model.index(data.row(), data.column(), data.parent()) if model is not None else QtCore.QModelIndex()
             entry: DynamicEditorEntry | None = self.entry_from_index(index)
         else:
             entry = None

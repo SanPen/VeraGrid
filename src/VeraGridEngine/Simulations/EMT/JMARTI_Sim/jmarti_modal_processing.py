@@ -9,6 +9,8 @@ from __future__ import annotations
 import numpy as np
 import scipy.linalg as la
 
+from VeraGridEngine.basic_structures import Logger
+from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_model_data import JMartiModeDelayEstimate, JMartiSampleSource
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_options import JMartiFitOptions
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_frequency_samples import JMartiFrequencySamples
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_frequency_samples import build_jmarti_frequency_subset
@@ -38,6 +40,7 @@ class JMartiModalSamples:
         '_decoupling_error_z',
         '_decoupling_error_y',
         '_reference_frequency_hz',
+        '_sample_source',
     )
 
     def __init__(self,
@@ -54,7 +57,8 @@ class JMartiModalSamples:
                  yc_modal: np.ndarray,
                  decoupling_error_z: np.ndarray,
                  decoupling_error_y: np.ndarray,
-                 reference_frequency_hz: float) -> None:
+                 reference_frequency_hz: float,
+                 sample_source: JMartiSampleSource = JMartiSampleSource.Unspecified) -> None:
         """
         Store one modalized JMARTI sample set.
 
@@ -72,6 +76,7 @@ class JMartiModalSamples:
         :param decoupling_error_z: Off-diagonal Z decoupling errors.
         :param decoupling_error_y: Off-diagonal Y decoupling errors.
         :param reference_frequency_hz: Frequency used to freeze the modal basis.
+        :param sample_source: Acquisition route of the input samples, not their validation status.
         :return: None.
         """
         self._frequency_hz: np.ndarray = np.asarray(frequency_hz, dtype=np.float64)
@@ -88,6 +93,14 @@ class JMartiModalSamples:
         self._decoupling_error_z: np.ndarray = np.asarray(decoupling_error_z, dtype=np.float64)
         self._decoupling_error_y: np.ndarray = np.asarray(decoupling_error_y, dtype=np.float64)
         self._reference_frequency_hz: float = float(reference_frequency_hz)
+        self._sample_source: JMartiSampleSource = sample_source
+
+    def get_sample_source(self) -> JMartiSampleSource:
+        """Return the acquisition route retained from the selected frequency samples.
+
+        :return: Effective sample-source category.
+        """
+        return self._sample_source
 
     def get_frequency_hz(self) -> np.ndarray:
         """
@@ -123,7 +136,7 @@ class JMartiModalSamples:
 
     def get_modal_transform(self) -> np.ndarray:
         """
-        Return the common modal transform.
+        Return Tv, the map from modal to phase voltages.
 
         :return: Complex modal transform.
         """
@@ -131,7 +144,7 @@ class JMartiModalSamples:
 
     def get_modal_transform_inv(self) -> np.ndarray:
         """
-        Return the inverse common modal transform.
+        Return Tv^-1; its transpose maps modal currents to phase currents.
 
         :return: Inverse modal transform.
         """
@@ -218,55 +231,6 @@ class JMartiModalSamples:
         return int(self._modal_transform.shape[0])
 
 
-class JMartiModeDelayEstimate:
-    """
-    Delay estimate of one modal propagation channel.
-    """
-
-    __slots__ = (
-        '_mode_index',
-        '_tau_s',
-        '_rms_phase_error_rad',
-    )
-
-    def __init__(self, mode_index: int, tau_s: float, rms_phase_error_rad: float) -> None:
-        """
-        Store one modal delay estimate.
-
-        :param mode_index: Modal channel index.
-        :param tau_s: Estimated pure delay in seconds.
-        :param rms_phase_error_rad: RMS residual of the affine phase fit.
-        :return: None.
-        """
-        self._mode_index: int = int(mode_index)
-        self._tau_s: float = float(tau_s)
-        self._rms_phase_error_rad: float = float(rms_phase_error_rad)
-
-    def get_mode_index(self) -> int:
-        """
-        Return the modal channel index.
-
-        :return: Modal channel index.
-        """
-        return self._mode_index
-
-    def get_tau_s(self) -> float:
-        """
-        Return the estimated delay in seconds.
-
-        :return: Delay in seconds.
-        """
-        return self._tau_s
-
-    def get_rms_phase_error_rad(self) -> float:
-        """
-        Return the RMS residual of the affine phase fit.
-
-        :return: RMS residual in radians.
-        """
-        return self._rms_phase_error_rad
-
-
 def _resolve_reference_frequency_hz(frequency_hz: np.ndarray, options: JMartiFitOptions) -> float:
     """
     Resolve the reference frequency used to freeze the modal basis.
@@ -296,14 +260,16 @@ def _build_reference_frequency_index(frequency_hz: np.ndarray, reference_frequen
 
 
 def _build_reference_modal_transform(z_per_length_at_reference: np.ndarray,
-                                     y_per_length_at_reference: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+                                     y_per_length_at_reference: np.ndarray,
+                                     real_model: bool = False) -> tuple[np.ndarray, np.ndarray]:
     """
     Build the constant modal transform used by the first JMARTI version.
 
     :param z_per_length_at_reference: Series impedance matrix at the reference frequency.
     :param y_per_length_at_reference: Shunt admittance matrix at the reference frequency.
-    :return: Tuple ``(T0, T0_inv)``.
-    :raises ValueError: If the modal transform is singular.
+    :param real_model: Rotate and retain real current modes for the physical time-domain model.
+    :return: Tuple ``(Tv, Tv_inv)``; complex mathematical modes remain the default.
+    :raises ValueError: If the selected modal transform is singular.
     """
     product_matrix: np.ndarray = z_per_length_at_reference @ y_per_length_at_reference
     eigenvalues: np.ndarray
@@ -325,6 +291,54 @@ def _build_reference_modal_transform(z_per_length_at_reference: np.ndarray,
         modal_transform_inv = la.inv(modal_transform)
     except la.LinAlgError as exc:
         raise ValueError("JMARTI modal transform is singular at the reference frequency") from exc
+
+    if real_model:
+        # FD time-domain models require one real current basis. Rotate the
+        # complex current columns so Cmodal is real: this avoids artificial
+        # modal conductance when phase G is zero (EMTP FD rotation criterion).
+        current_transform: np.ndarray = modal_transform_inv.T.copy()
+        current_transform /= np.linalg.norm(current_transform, axis=0)
+        voltage_transform: np.ndarray = la.inv(current_transform.T)
+        modal_capacitance: np.ndarray = np.diag(
+            voltage_transform.T @ y_per_length_at_reference.imag @ voltage_transform)
+        mode_index: int
+        rotation: float
+        for mode_index in range(current_transform.shape[1]):
+            if modal_capacitance[mode_index] != 0.0:
+                rotation = 0.5 * float(np.angle(modal_capacitance[mode_index]))
+            else:
+                # With Cmodal=0 the conductance criterion is vacuous. The
+                # Euclidean minimum-imaginary rotation fixes that free phase.
+                rotation = -0.5 * float(np.angle(np.sum(current_transform[:, mode_index] ** 2)))
+            current_transform[:, mode_index] *= np.exp(1j * rotation)
+        try:
+            modal_transform = la.inv(current_transform.real.T)
+            # Keep the established unit-column voltage-map convention; real
+            # column scaling does not change the reciprocal phase-port model.
+            modal_transform /= np.linalg.norm(modal_transform, axis=0)
+            # Equal eigenvalues (transposed/balanced lines) leave their eigenvectors
+            # free inside the degenerate subspace. Any orthonormal basis of it
+            # decouples the line exactly (as Clarke's transform does), while an
+            # arbitrary non-orthogonal one does not; orthonormalize each cluster.
+            sorted_eigenvalues: np.ndarray = eigenvalues[order_index]
+            scale: float = float(np.max(np.abs(sorted_eigenvalues)))
+            start: int = 0
+            stop: int
+            while start < sorted_eigenvalues.size:
+                stop = start + 1
+                while (stop < sorted_eigenvalues.size and
+                       abs(sorted_eigenvalues[stop] - sorted_eigenvalues[start]) <= 1.0e-6 * scale):
+                    stop += 1
+                if stop - start > 1:
+                    modal_transform[:, start:stop] = la.qr(modal_transform[:, start:stop], mode='economic')[0]
+                else:
+                    pass
+                start = stop
+            modal_transform_inv = la.inv(modal_transform)
+        except la.LinAlgError as exc:
+            raise ValueError("JMARTI real modal transform is singular at the reference frequency") from exc
+    else:
+        pass
 
     return modal_transform, modal_transform_inv
 
@@ -370,7 +384,8 @@ def _apply_jmarti_frequency_window(samples: JMartiFrequencySamples,
 
 
 def build_jmarti_modal_samples(samples: JMartiFrequencySamples,
-                               options: JMartiFitOptions | None = None) -> JMartiModalSamples:
+                               options: JMartiFitOptions | None = None,
+                               real_model: bool = False) -> JMartiModalSamples:
     """
     Build modal JMARTI samples from one frequency-domain line dataset.
 
@@ -381,6 +396,7 @@ def build_jmarti_modal_samples(samples: JMartiFrequencySamples,
 
     :param samples: Frequency-domain line dataset.
     :param options: Optional user-configurable JMARTI fitting options.
+    :param real_model: Use real constant current modes; False preserves complex mathematical preprocessing.
     :return: Modalized sample set.
     """
     resolved_options: JMartiFitOptions = JMartiFitOptions() if options is None else options
@@ -408,20 +424,22 @@ def build_jmarti_modal_samples(samples: JMartiFrequencySamples,
     modal_transform, modal_transform_inv = _build_reference_modal_transform(
         z_per_length_at_reference=z_per_length[reference_index, :, :],
         y_per_length_at_reference=y_per_length[reference_index, :, :],
+        real_model=real_model,
     )
 
-    # Stage 1: project every frequency sample into the frozen modal basis using
-    # tensor contractions so the whole band is transformed with one vectorized pass.
+    # ZY eigenvectors map modal voltages to phase voltages (Tv). Preserving
+    # the reciprocal voltage/current pairing gives Ti = Tv^-T, so the two
+    # projections use ordinary transposes, not common similarity or adjoints.
     z_modal: np.ndarray = np.einsum(
         'ij,fjk,kl->fil',
         modal_transform_inv,
         z_per_length,
-        modal_transform,
+        modal_transform_inv.T,
         optimize=True,
     )
     y_modal: np.ndarray = np.einsum(
         'ij,fjk,kl->fil',
-        modal_transform_inv,
+        modal_transform.T,
         y_per_length,
         modal_transform,
         optimize=True,
@@ -429,10 +447,21 @@ def build_jmarti_modal_samples(samples: JMartiFrequencySamples,
     z_modal_diag: np.ndarray = np.diagonal(z_modal, axis1=1, axis2=2).copy()
     y_modal_diag: np.ndarray = np.diagonal(y_modal, axis1=1, axis2=2).copy()
 
-    # Stage 2: derive the scalar modal quantities that the canonical JMARTI
-    # formulation fits independently per mode.
+    # Stage 2: retain the forward propagation root. For a finite nonzero
+    # mode, Zm*Yc is either gamma or -gamma. Align their phases without
+    # forming another potentially unrepresentable product or quotient.
     gamma_modal: np.ndarray = np.sqrt(z_modal_diag * y_modal_diag)
     yc_modal: np.ndarray = np.sqrt(y_modal_diag / z_modal_diag)
+    # Zero or undefined roots have no branch to align; retain their existing
+    # values and diagnostics rather than fabricating a characteristic admittance.
+    regular: np.ndarray = (np.isfinite(z_modal_diag) & (z_modal_diag != 0.0)
+                          & np.isfinite(gamma_modal) & (gamma_modal != 0.0)
+                          & np.isfinite(yc_modal) & (yc_modal != 0.0))
+    phase_difference: np.ndarray = (np.angle(z_modal_diag[regular]) + np.angle(yc_modal[regular])
+                                    - np.angle(gamma_modal[regular]))
+    opposite_branch: np.ndarray = regular.copy()
+    opposite_branch[regular] = np.cos(phase_difference) < 0.0
+    yc_modal[opposite_branch] = -yc_modal[opposite_branch]
 
     # Stage 3: quantify how far the common modal basis is from exact diagonalization.
     decoupling_error_z: np.ndarray = _compute_modal_decoupling_errors(z_modal)
@@ -453,11 +482,13 @@ def build_jmarti_modal_samples(samples: JMartiFrequencySamples,
         decoupling_error_z=decoupling_error_z,
         decoupling_error_y=decoupling_error_y,
         reference_frequency_hz=reference_frequency_hz,
+        sample_source=working_samples.get_sample_source(),
     )
 
 
 def estimate_jmarti_mode_delays(modal_samples: JMartiModalSamples,
-                                options: JMartiFitOptions | None = None) -> list[JMartiModeDelayEstimate]:
+                                options: JMartiFitOptions | None = None,
+                                logger: Logger | None = None) -> list[JMartiModeDelayEstimate]:
     """
     Estimate one pure propagation delay for each JMARTI mode.
 
@@ -468,6 +499,7 @@ def estimate_jmarti_mode_delays(modal_samples: JMartiModalSamples,
 
     :param modal_samples: Modalized JMARTI sample set.
     :param options: Optional user-configurable JMARTI fitting options.
+    :param logger: Optional caller-owned log for the existing full-band fallback.
     :return: Delay estimates for every modal channel.
     """
     resolved_options: JMartiFitOptions = JMartiFitOptions() if options is None else options
@@ -497,9 +529,22 @@ def estimate_jmarti_mode_delays(modal_samples: JMartiModalSamples,
 
     # Stage 2: fall back to the whole band if the requested window is too small
     # to sustain a meaningful slope estimate.
-    if int(np.count_nonzero(selected_mask)) >= 2:
+    selected_count: int = int(np.count_nonzero(selected_mask))
+    if selected_count >= 2:
         pass
     else:
+        # Report the change of fitting band without replacing the established fallback.
+        if logger is not None:
+            logger.add_warning(
+                "JMARTI delay-fit window contains fewer than two samples; using full fitted band",
+                device_class="JMARTI fitting", device_property="delay_window",
+                value=(f"requested_low_hz={resolved_options.get_delay_fit_low_hz()}; "
+                       f"requested_high_hz={resolved_options.get_delay_fit_high_hz()}; selected_count={selected_count}"),
+                expected_value=(f"effective_low_hz={float(frequency_hz[0])}; "
+                                f"effective_high_hz={float(frequency_hz[-1])}; sample_count={frequency_hz.size}"),
+            )
+        else:
+            pass
         selected_mask = np.ones(frequency_hz.size, dtype=bool)
 
     mode_index = 0

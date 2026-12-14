@@ -32,13 +32,13 @@ def test_gslv_power_flow_slices():
     driver1 = vg.PowerFlowTimeSeriesDriver(grid=grid_gc,
                                            time_indices=time_indices,
                                            options=options,
-                                           engine=vg.EngineType.VeraGrid)
+                                           engine=vg.EngineType.VeraGrid, scn_idx=0)
     driver1.run()
 
     driver2 = vg.PowerFlowTimeSeriesDriver(grid=grid_gc,
                                            time_indices=time_indices,
                                            options=options,
-                                           engine=vg.EngineType.GSLV)
+                                           engine=vg.EngineType.GSLV, scn_idx=0)
     driver2.run()
 
     ok_v = np.allclose(driver1.results.voltage, driver2.results.voltage)

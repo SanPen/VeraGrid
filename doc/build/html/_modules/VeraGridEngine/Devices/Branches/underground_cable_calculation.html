@@ -1,0 +1,803 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Devices.Branches.underground_cable_calculation &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Devices.Branches.underground_cable_calculation</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Devices.Branches.underground_cable_calculation</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.special</span><span class="w"> </span><span class="kn">import</span> <span class="n">iv</span><span class="p">,</span> <span class="n">kv</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">CxMat</span><span class="p">,</span> <span class="n">Mat</span>
+
+
+<div class="viewcode-block" id="build_layer_radii">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.underground_cable_calculation.build_layer_radii">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_layer_radii</span><span class="p">(</span><span class="n">dia_con</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                      <span class="n">dia_tube</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                      <span class="n">th_ins</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                      <span class="n">th_sht</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                      <span class="n">dia_cab</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build the radii of one PowerFactory single-core cable.</span>
+
+<span class="sd">    :param dia_con: Core outer diameter in millimetres.</span>
+<span class="sd">    :param dia_tube: Core inner diameter in millimetres.</span>
+<span class="sd">    :param th_ins: Core-to-sheath insulation thickness in millimetres.</span>
+<span class="sd">    :param th_sht: Sheath thickness in millimetres.</span>
+<span class="sd">    :param dia_cab: Overall cable diameter in millimetres.</span>
+<span class="sd">    :return: Core, sheath and cable radii in metres.</span>
+<span class="sd">    """</span>
+    <span class="c1"># PowerFactory stores these cable fields as float32. The additions are</span>
+    <span class="c1"># therefore performed in that precision before the SI conversion.</span>
+    <span class="n">dia_con_pf</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">dia_con</span><span class="p">)</span>
+    <span class="n">dia_tube_pf</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">dia_tube</span><span class="p">)</span>
+    <span class="n">th_sht_pf</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">th_sht</span><span class="p">)</span>
+    <span class="n">dia_cab_pf</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">dia_cab</span><span class="p">)</span>
+    <span class="n">th_ins_pf</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">th_ins</span><span class="p">)</span>
+
+    <span class="n">core_inner_radius_mm</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">dia_tube_pf</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="mf">2.0</span><span class="p">))</span>
+    <span class="n">core_outer_radius_mm</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">dia_con_pf</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="mf">2.0</span><span class="p">))</span>
+    <span class="n">sheath_inner_radius_mm</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">core_outer_radius_mm</span> <span class="o">+</span> <span class="n">th_ins_pf</span><span class="p">)</span>
+    <span class="n">sheath_outer_radius_mm</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">sheath_inner_radius_mm</span> <span class="o">+</span> <span class="n">th_sht_pf</span><span class="p">)</span>
+    <span class="n">cable_outer_radius_mm</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">dia_cab_pf</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="mf">2.0</span><span class="p">))</span>
+
+    <span class="n">radii_m</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+        <span class="p">(</span>
+            <span class="n">core_inner_radius_mm</span><span class="p">,</span>
+            <span class="n">core_outer_radius_mm</span><span class="p">,</span>
+            <span class="n">sheath_inner_radius_mm</span><span class="p">,</span>
+            <span class="n">sheath_outer_radius_mm</span><span class="p">,</span>
+            <span class="n">cable_outer_radius_mm</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">*</span> <span class="mf">1.0e-3</span>
+    <span class="k">return</span> <span class="n">radii_m</span></div>
+
+
+
+<div class="viewcode-block" id="calculate_solid_surface_impedance">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.underground_cable_calculation.calculate_solid_surface_impedance">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_solid_surface_impedance</span><span class="p">(</span><span class="n">resistivity_uohm_cm</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                      <span class="n">filling_factor_percent</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                      <span class="n">relative_permeability</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                      <span class="n">skin_effect_factor</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                      <span class="n">radius_m</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                      <span class="n">frequency_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">complex</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Calculate the surface impedance of a solid cable core.</span>
+
+<span class="sd">    :param resistivity_uohm_cm: Material resistivity in micro-ohm centimetres.</span>
+<span class="sd">    :param filling_factor_percent: Conducting filling factor in percent.</span>
+<span class="sd">    :param relative_permeability: Relative magnetic permeability.</span>
+<span class="sd">    :param skin_effect_factor: Core skin-effect correction factor.</span>
+<span class="sd">    :param radius_m: Core outer radius in metres.</span>
+<span class="sd">    :param frequency_hz: Calculation frequency in hertz.</span>
+<span class="sd">    :return: Core surface impedance in ohms per kilometre.</span>
+<span class="sd">    """</span>
+    <span class="c1"># The filling factor converts material resistivity into the effective</span>
+    <span class="c1"># resistivity of the complete conducting cross-section.</span>
+    <span class="n">resistivity_ohm_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">resistivity_uohm_cm</span><span class="p">))</span> <span class="o">*</span> <span class="mf">1.0e-8</span>
+    <span class="n">resistivity_ohm_m</span> <span class="o">/=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">filling_factor_percent</span><span class="p">))</span> <span class="o">/</span> <span class="mf">100.0</span>
+    <span class="n">angular_frequency_rad_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">frequency_hz</span><span class="p">))</span>
+    <span class="n">permeability_h_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">4.0e-7</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">relative_permeability</span><span class="p">))</span>
+
+    <span class="c1"># The PowerFactory skin-effect factor changes the core propagation constant.</span>
+    <span class="n">propagation_constant_per_m</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>
+        <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">angular_frequency_rad_s</span> <span class="o">*</span> <span class="n">permeability_h_m</span> <span class="o">/</span> <span class="n">resistivity_ohm_m</span>
+    <span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">skin_effect_factor</span><span class="p">)))</span>
+    <span class="n">radius_argument</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="n">propagation_constant_per_m</span> <span class="o">*</span> <span class="n">radius_m</span>
+    <span class="n">impedance_ohm_m</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">resistivity_ohm_m</span>
+        <span class="o">*</span> <span class="n">propagation_constant_per_m</span>
+        <span class="o">*</span> <span class="n">iv</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">radius_argument</span><span class="p">)</span>
+        <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">radius_m</span> <span class="o">*</span> <span class="n">iv</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">radius_argument</span><span class="p">))</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="nb">complex</span><span class="p">(</span><span class="mf">1000.0</span> <span class="o">*</span> <span class="n">impedance_ohm_m</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="calculate_tube_surface_impedances">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.underground_cable_calculation.calculate_tube_surface_impedances">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_tube_surface_impedances</span><span class="p">(</span><span class="n">resistivity_uohm_cm</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                      <span class="n">filling_factor_percent</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                      <span class="n">relative_permeability</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                      <span class="n">inner_radius_m</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                      <span class="n">outer_radius_m</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                      <span class="n">frequency_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">complex</span><span class="p">,</span> <span class="nb">complex</span><span class="p">,</span> <span class="nb">complex</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Calculate the inner, outer and mutual impedances of a sheath tube.</span>
+
+<span class="sd">    :param resistivity_uohm_cm: Material resistivity in micro-ohm centimetres.</span>
+<span class="sd">    :param filling_factor_percent: Conducting filling factor in percent.</span>
+<span class="sd">    :param relative_permeability: Relative magnetic permeability.</span>
+<span class="sd">    :param inner_radius_m: Sheath inner radius in metres.</span>
+<span class="sd">    :param outer_radius_m: Sheath outer radius in metres.</span>
+<span class="sd">    :param frequency_hz: Calculation frequency in hertz.</span>
+<span class="sd">    :return: Inner, outer and mutual sheath impedances in ohms per kilometre.</span>
+<span class="sd">    """</span>
+    <span class="c1"># The tubular layer uses the same electromagnetic diffusion equation as the core.</span>
+    <span class="n">resistivity_ohm_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">resistivity_uohm_cm</span><span class="p">))</span> <span class="o">*</span> <span class="mf">1.0e-8</span>
+    <span class="n">resistivity_ohm_m</span> <span class="o">/=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">filling_factor_percent</span><span class="p">))</span> <span class="o">/</span> <span class="mf">100.0</span>
+    <span class="n">angular_frequency_rad_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">frequency_hz</span><span class="p">))</span>
+    <span class="n">permeability_h_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">4.0e-7</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">relative_permeability</span><span class="p">))</span>
+    <span class="n">propagation_constant_per_m</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>
+        <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">angular_frequency_rad_s</span> <span class="o">*</span> <span class="n">permeability_h_m</span> <span class="o">/</span> <span class="n">resistivity_ohm_m</span>
+    <span class="p">)</span>
+    <span class="n">inner_argument</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="n">propagation_constant_per_m</span> <span class="o">*</span> <span class="n">inner_radius_m</span>
+    <span class="n">outer_argument</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="n">propagation_constant_per_m</span> <span class="o">*</span> <span class="n">outer_radius_m</span>
+
+    <span class="c1"># The common Bessel denominator couples both surfaces of the tubular sheath.</span>
+    <span class="n">denominator</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">iv</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">outer_argument</span><span class="p">)</span> <span class="o">*</span> <span class="n">kv</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">inner_argument</span><span class="p">)</span>
+        <span class="o">-</span> <span class="n">iv</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">inner_argument</span><span class="p">)</span> <span class="o">*</span> <span class="n">kv</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">outer_argument</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">inner_impedance_ohm_m</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">resistivity_ohm_m</span>
+        <span class="o">*</span> <span class="n">propagation_constant_per_m</span>
+        <span class="o">*</span> <span class="p">(</span>
+            <span class="n">iv</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">inner_argument</span><span class="p">)</span> <span class="o">*</span> <span class="n">kv</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">outer_argument</span><span class="p">)</span>
+            <span class="o">+</span> <span class="n">kv</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">inner_argument</span><span class="p">)</span> <span class="o">*</span> <span class="n">iv</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">outer_argument</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">inner_radius_m</span> <span class="o">*</span> <span class="n">denominator</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">outer_impedance_ohm_m</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">resistivity_ohm_m</span>
+        <span class="o">*</span> <span class="n">propagation_constant_per_m</span>
+        <span class="o">*</span> <span class="p">(</span>
+            <span class="n">iv</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">outer_argument</span><span class="p">)</span> <span class="o">*</span> <span class="n">kv</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">inner_argument</span><span class="p">)</span>
+            <span class="o">+</span> <span class="n">kv</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">outer_argument</span><span class="p">)</span> <span class="o">*</span> <span class="n">iv</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">inner_argument</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">outer_radius_m</span> <span class="o">*</span> <span class="n">denominator</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">mutual_impedance_ohm_m</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="n">resistivity_ohm_m</span> <span class="o">/</span> <span class="p">(</span>
+        <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">inner_radius_m</span> <span class="o">*</span> <span class="n">outer_radius_m</span> <span class="o">*</span> <span class="n">denominator</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="nb">complex</span><span class="p">(</span><span class="mf">1000.0</span> <span class="o">*</span> <span class="n">inner_impedance_ohm_m</span><span class="p">),</span>
+        <span class="nb">complex</span><span class="p">(</span><span class="mf">1000.0</span> <span class="o">*</span> <span class="n">outer_impedance_ohm_m</span><span class="p">),</span>
+        <span class="nb">complex</span><span class="p">(</span><span class="mf">1000.0</span> <span class="o">*</span> <span class="n">mutual_impedance_ohm_m</span><span class="p">),</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="calculate_insulation_impedance">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.underground_cable_calculation.calculate_insulation_impedance">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_insulation_impedance</span><span class="p">(</span><span class="n">inner_radius_m</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                   <span class="n">outer_radius_m</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                   <span class="n">frequency_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">complex</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Calculate the longitudinal magnetic-field impedance of an insulation.</span>
+
+<span class="sd">    :param inner_radius_m: Insulation inner radius in metres.</span>
+<span class="sd">    :param outer_radius_m: Insulation outer radius in metres.</span>
+<span class="sd">    :param frequency_hz: Calculation frequency in hertz.</span>
+<span class="sd">    :return: Insulation impedance in ohms per kilometre.</span>
+<span class="sd">    """</span>
+    <span class="n">angular_frequency_rad_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">frequency_hz</span><span class="p">))</span>
+    <span class="n">vacuum_permeability_h_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">4.0e-7</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span>
+    <span class="n">impedance_ohm_km</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span>
+        <span class="mi">1</span><span class="n">j</span>
+        <span class="o">*</span> <span class="n">angular_frequency_rad_s</span>
+        <span class="o">*</span> <span class="n">vacuum_permeability_h_m</span>
+        <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">outer_radius_m</span> <span class="o">/</span> <span class="n">inner_radius_m</span><span class="p">)</span>
+        <span class="o">*</span> <span class="mf">1000.0</span>
+        <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">impedance_ohm_km</span></div>
+
+
+
+<div class="viewcode-block" id="build_internal_impedance_matrix">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.underground_cable_calculation.build_internal_impedance_matrix">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_internal_impedance_matrix</span><span class="p">(</span><span class="n">resistivity_uohm_cm</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                    <span class="n">filling_factor_percent</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                    <span class="n">relative_permeability</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                    <span class="n">skin_effect_factor</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                    <span class="n">radii_m</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                    <span class="n">frequency_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CxMat</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build the two-by-two core-sheath internal impedance matrix.</span>
+
+<span class="sd">    :param resistivity_uohm_cm: Conducting-layer resistivities.</span>
+<span class="sd">    :param filling_factor_percent: Conducting-layer filling factors.</span>
+<span class="sd">    :param relative_permeability: Conducting-layer relative permeabilities.</span>
+<span class="sd">    :param skin_effect_factor: Core skin-effect correction factor.</span>
+<span class="sd">    :param radii_m: Cable layer radii in metres.</span>
+<span class="sd">    :param frequency_hz: Calculation frequency in hertz.</span>
+<span class="sd">    :return: Internal impedance matrix in ohms per kilometre.</span>
+<span class="sd">    """</span>
+    <span class="n">core_outer_radius_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">radii_m</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">sheath_inner_radius_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">radii_m</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+    <span class="n">sheath_outer_radius_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">radii_m</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+    <span class="n">cable_outer_radius_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">radii_m</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span>
+
+    <span class="n">core_outer_impedance</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="n">calculate_solid_surface_impedance</span><span class="p">(</span>
+        <span class="n">resistivity_uohm_cm</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">resistivity_uohm_cm</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+        <span class="n">filling_factor_percent</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">filling_factor_percent</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+        <span class="n">relative_permeability</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">relative_permeability</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+        <span class="n">skin_effect_factor</span><span class="o">=</span><span class="n">skin_effect_factor</span><span class="p">,</span>
+        <span class="n">radius_m</span><span class="o">=</span><span class="n">core_outer_radius_m</span><span class="p">,</span>
+        <span class="n">frequency_hz</span><span class="o">=</span><span class="n">frequency_hz</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">sheath_inner_impedance</span><span class="p">:</span> <span class="nb">complex</span>
+    <span class="n">sheath_outer_impedance</span><span class="p">:</span> <span class="nb">complex</span>
+    <span class="n">sheath_mutual_impedance</span><span class="p">:</span> <span class="nb">complex</span>
+    <span class="n">sheath_inner_impedance</span><span class="p">,</span> <span class="n">sheath_outer_impedance</span><span class="p">,</span> <span class="n">sheath_mutual_impedance</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">calculate_tube_surface_impedances</span><span class="p">(</span>
+            <span class="n">resistivity_uohm_cm</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">resistivity_uohm_cm</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
+            <span class="n">filling_factor_percent</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">filling_factor_percent</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
+            <span class="n">relative_permeability</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">relative_permeability</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
+            <span class="n">inner_radius_m</span><span class="o">=</span><span class="n">sheath_inner_radius_m</span><span class="p">,</span>
+            <span class="n">outer_radius_m</span><span class="o">=</span><span class="n">sheath_outer_radius_m</span><span class="p">,</span>
+            <span class="n">frequency_hz</span><span class="o">=</span><span class="n">frequency_hz</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">main_insulation_impedance</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="n">calculate_insulation_impedance</span><span class="p">(</span>
+        <span class="n">inner_radius_m</span><span class="o">=</span><span class="n">core_outer_radius_m</span><span class="p">,</span>
+        <span class="n">outer_radius_m</span><span class="o">=</span><span class="n">sheath_inner_radius_m</span><span class="p">,</span>
+        <span class="n">frequency_hz</span><span class="o">=</span><span class="n">frequency_hz</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">outer_insulation_impedance</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="n">calculate_insulation_impedance</span><span class="p">(</span>
+        <span class="n">inner_radius_m</span><span class="o">=</span><span class="n">sheath_outer_radius_m</span><span class="p">,</span>
+        <span class="n">outer_radius_m</span><span class="o">=</span><span class="n">cable_outer_radius_m</span><span class="p">,</span>
+        <span class="n">frequency_hz</span><span class="o">=</span><span class="n">frequency_hz</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># The two coaxial loop equations are transformed to core/sheath nodal form.</span>
+    <span class="n">loop_11</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="n">core_outer_impedance</span> <span class="o">+</span> <span class="n">main_insulation_impedance</span> <span class="o">+</span> <span class="n">sheath_inner_impedance</span>
+    <span class="n">loop_22</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="n">sheath_outer_impedance</span> <span class="o">+</span> <span class="n">outer_insulation_impedance</span>
+    <span class="n">loop_12</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="o">-</span><span class="n">sheath_mutual_impedance</span>
+    <span class="n">internal_matrix</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+        <span class="p">(</span>
+            <span class="p">(</span><span class="n">loop_11</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">loop_12</span> <span class="o">+</span> <span class="n">loop_22</span><span class="p">,</span> <span class="n">loop_12</span> <span class="o">+</span> <span class="n">loop_22</span><span class="p">),</span>
+            <span class="p">(</span><span class="n">loop_12</span> <span class="o">+</span> <span class="n">loop_22</span><span class="p">,</span> <span class="n">loop_22</span><span class="p">),</span>
+        <span class="p">),</span>
+        <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">internal_matrix</span></div>
+
+
+
+<div class="viewcode-block" id="calculate_carson_coefficients">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.underground_cable_calculation.calculate_carson_coefficients">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_carson_coefficients</span><span class="p">(</span><span class="n">carson_argument</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                  <span class="n">image_angle_rad</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Evaluate the Carson series used by PowerFactory for arguments below five.</span>
+
+<span class="sd">    :param carson_argument: Dimensionless Carson argument.</span>
+<span class="sd">    :param image_angle_rad: Angle to the image conductor in radians.</span>
+<span class="sd">    :return: Carson coefficients P and Q.</span>
+<span class="sd">    """</span>
+    <span class="c1"># These explicit terms follow the PowerFactory technical reference and</span>
+    <span class="c1"># avoid a convergence loop for the range used by buried distribution cables.</span>
+    <span class="n">b1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span> <span class="o">/</span> <span class="mf">6.0</span>
+    <span class="n">b2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="mf">16.0</span>
+    <span class="n">b3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">b1</span> <span class="o">/</span> <span class="p">(</span><span class="mf">3.0</span> <span class="o">*</span> <span class="mf">5.0</span><span class="p">)</span>
+    <span class="n">b4</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">b2</span> <span class="o">/</span> <span class="p">(</span><span class="mf">4.0</span> <span class="o">*</span> <span class="mf">6.0</span><span class="p">)</span>
+    <span class="n">b5</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">b3</span> <span class="o">/</span> <span class="p">(</span><span class="mf">5.0</span> <span class="o">*</span> <span class="mf">7.0</span><span class="p">)</span>
+    <span class="n">b6</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">b4</span> <span class="o">/</span> <span class="p">(</span><span class="mf">6.0</span> <span class="o">*</span> <span class="mf">8.0</span><span class="p">)</span>
+    <span class="n">b7</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">b5</span> <span class="o">/</span> <span class="p">(</span><span class="mf">7.0</span> <span class="o">*</span> <span class="mf">9.0</span><span class="p">)</span>
+    <span class="n">b8</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">b6</span> <span class="o">/</span> <span class="p">(</span><span class="mf">8.0</span> <span class="o">*</span> <span class="mf">10.0</span><span class="p">)</span>
+    <span class="n">c2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.3659315</span>
+    <span class="n">c4</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">c2</span> <span class="o">+</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="mf">4.0</span> <span class="o">+</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="mf">6.0</span>
+    <span class="n">c6</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">c4</span> <span class="o">+</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="mf">6.0</span> <span class="o">+</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="mf">8.0</span>
+    <span class="n">c8</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">c6</span> <span class="o">+</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="mf">8.0</span> <span class="o">+</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="mf">10.0</span>
+    <span class="n">d2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">b2</span> <span class="o">/</span> <span class="mf">4.0</span>
+    <span class="n">d4</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">b4</span> <span class="o">/</span> <span class="mf">4.0</span>
+    <span class="n">d6</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">b6</span> <span class="o">/</span> <span class="mf">4.0</span>
+    <span class="n">d8</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">b8</span> <span class="o">/</span> <span class="mf">4.0</span>
+    <span class="n">euler_constant</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.577215</span>
+    <span class="n">k</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">euler_constant</span>
+    <span class="n">logarithm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">carson_argument</span><span class="p">)</span>
+    <span class="n">x2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">carson_argument</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="n">x3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">carson_argument</span> <span class="o">**</span> <span class="mi">3</span>
+    <span class="n">x4</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">carson_argument</span> <span class="o">**</span> <span class="mi">4</span>
+    <span class="n">x5</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">carson_argument</span> <span class="o">**</span> <span class="mi">5</span>
+    <span class="n">x6</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">carson_argument</span> <span class="o">**</span> <span class="mi">6</span>
+    <span class="n">x7</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">carson_argument</span> <span class="o">**</span> <span class="mi">7</span>
+    <span class="n">x8</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">carson_argument</span> <span class="o">**</span> <span class="mi">8</span>
+
+    <span class="n">coefficient_p</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">8.0</span>
+        <span class="o">-</span> <span class="n">b1</span> <span class="o">*</span> <span class="n">carson_argument</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">image_angle_rad</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">b2</span> <span class="o">*</span> <span class="p">((</span><span class="n">c2</span> <span class="o">-</span> <span class="n">logarithm</span><span class="p">)</span> <span class="o">*</span> <span class="n">x2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">image_angle_rad</span><span class="p">)</span>
+                <span class="o">+</span> <span class="n">x2</span> <span class="o">*</span> <span class="n">image_angle_rad</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">image_angle_rad</span><span class="p">))</span>
+        <span class="o">+</span> <span class="n">b3</span> <span class="o">*</span> <span class="n">x3</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">3.0</span> <span class="o">*</span> <span class="n">image_angle_rad</span><span class="p">)</span>
+        <span class="o">-</span> <span class="n">d4</span> <span class="o">*</span> <span class="n">x4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">4.0</span> <span class="o">*</span> <span class="n">image_angle_rad</span><span class="p">)</span>
+        <span class="o">-</span> <span class="n">b5</span> <span class="o">*</span> <span class="n">x5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">5.0</span> <span class="o">*</span> <span class="n">image_angle_rad</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">b6</span> <span class="o">*</span> <span class="p">((</span><span class="n">c6</span> <span class="o">-</span> <span class="n">logarithm</span><span class="p">)</span> <span class="o">*</span> <span class="n">x6</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">6.0</span> <span class="o">*</span> <span class="n">image_angle_rad</span><span class="p">)</span>
+                <span class="o">+</span> <span class="n">x6</span> <span class="o">*</span> <span class="n">image_angle_rad</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mf">6.0</span> <span class="o">*</span> <span class="n">image_angle_rad</span><span class="p">))</span>
+        <span class="o">+</span> <span class="n">b7</span> <span class="o">*</span> <span class="n">x7</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">7.0</span> <span class="o">*</span> <span class="n">image_angle_rad</span><span class="p">)</span>
+        <span class="o">-</span> <span class="n">d8</span> <span class="o">*</span> <span class="n">x8</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">8.0</span> <span class="o">*</span> <span class="n">image_angle_rad</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">coefficient_q</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">k</span> <span class="o">-</span> <span class="n">logarithm</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">b1</span> <span class="o">*</span> <span class="n">carson_argument</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">image_angle_rad</span><span class="p">)</span>
+        <span class="o">-</span> <span class="n">d2</span> <span class="o">*</span> <span class="n">x2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">image_angle_rad</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">b3</span> <span class="o">*</span> <span class="n">x3</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">3.0</span> <span class="o">*</span> <span class="n">image_angle_rad</span><span class="p">)</span>
+        <span class="o">-</span> <span class="n">b4</span> <span class="o">*</span> <span class="p">((</span><span class="n">c4</span> <span class="o">-</span> <span class="n">logarithm</span><span class="p">)</span> <span class="o">*</span> <span class="n">x4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">4.0</span> <span class="o">*</span> <span class="n">image_angle_rad</span><span class="p">)</span>
+                <span class="o">+</span> <span class="n">x4</span> <span class="o">*</span> <span class="n">image_angle_rad</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mf">4.0</span> <span class="o">*</span> <span class="n">image_angle_rad</span><span class="p">))</span>
+        <span class="o">+</span> <span class="n">b5</span> <span class="o">*</span> <span class="n">x5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">5.0</span> <span class="o">*</span> <span class="n">image_angle_rad</span><span class="p">)</span>
+        <span class="o">-</span> <span class="n">d6</span> <span class="o">*</span> <span class="n">x6</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">6.0</span> <span class="o">*</span> <span class="n">image_angle_rad</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">b7</span> <span class="o">*</span> <span class="n">x7</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">7.0</span> <span class="o">*</span> <span class="n">image_angle_rad</span><span class="p">)</span>
+        <span class="o">-</span> <span class="n">b8</span> <span class="o">*</span> <span class="p">((</span><span class="n">c8</span> <span class="o">-</span> <span class="n">logarithm</span><span class="p">)</span> <span class="o">*</span> <span class="n">x8</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">8.0</span> <span class="o">*</span> <span class="n">image_angle_rad</span><span class="p">)</span>
+                <span class="o">+</span> <span class="n">x8</span> <span class="o">*</span> <span class="n">image_angle_rad</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mf">8.0</span> <span class="o">*</span> <span class="n">image_angle_rad</span><span class="p">))</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">coefficient_p</span><span class="p">,</span> <span class="n">coefficient_q</span></div>
+
+
+
+<div class="viewcode-block" id="calculate_earth_return_impedance">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.underground_cable_calculation.calculate_earth_return_impedance">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_earth_return_impedance</span><span class="p">(</span><span class="n">conductor_distance_m</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                     <span class="n">image_distance_m</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                     <span class="n">image_angle_rad</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                     <span class="n">frequency_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                     <span class="n">earth_conductivity_us_cm</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">complex</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Calculate one self or mutual earth-return impedance.</span>
+
+<span class="sd">    :param conductor_distance_m: Physical self radius or mutual distance.</span>
+<span class="sd">    :param image_distance_m: Distance to the image conductor in metres.</span>
+<span class="sd">    :param image_angle_rad: Angle to the image conductor in radians.</span>
+<span class="sd">    :param frequency_hz: Calculation frequency in hertz.</span>
+<span class="sd">    :param earth_conductivity_us_cm: Ground conductivity in micro-siemens per centimetre.</span>
+<span class="sd">    :return: Earth-return impedance in ohms per kilometre.</span>
+<span class="sd">    """</span>
+    <span class="n">angular_frequency_rad_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">frequency_hz</span><span class="p">))</span>
+    <span class="n">vacuum_permeability_h_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">4.0e-7</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span>
+    <span class="n">ground_conductivity_s_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">earth_conductivity_us_cm</span><span class="p">))</span> <span class="o">*</span> <span class="mf">1.0e-4</span>
+    <span class="n">propagation_constant_per_m</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>
+        <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">angular_frequency_rad_s</span> <span class="o">*</span> <span class="n">vacuum_permeability_h_m</span> <span class="o">*</span> <span class="n">ground_conductivity_s_m</span>
+    <span class="p">)</span>
+    <span class="n">carson_argument</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">image_distance_m</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>
+        <span class="n">vacuum_permeability_h_m</span> <span class="o">*</span> <span class="n">ground_conductivity_s_m</span> <span class="o">*</span> <span class="n">angular_frequency_rad_s</span>
+    <span class="p">)</span>
+    <span class="n">coefficient_p</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">coefficient_q</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">coefficient_p</span><span class="p">,</span> <span class="n">coefficient_q</span> <span class="o">=</span> <span class="n">calculate_carson_coefficients</span><span class="p">(</span>
+        <span class="n">carson_argument</span><span class="o">=</span><span class="n">carson_argument</span><span class="p">,</span>
+        <span class="n">image_angle_rad</span><span class="o">=</span><span class="n">image_angle_rad</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">bessel_term_ohm_m</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="mi">1</span><span class="n">j</span>
+        <span class="o">*</span> <span class="n">angular_frequency_rad_s</span>
+        <span class="o">*</span> <span class="n">vacuum_permeability_h_m</span>
+        <span class="o">*</span> <span class="p">(</span><span class="n">kv</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">propagation_constant_per_m</span> <span class="o">*</span> <span class="n">conductor_distance_m</span><span class="p">)</span>
+           <span class="o">-</span> <span class="n">kv</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">propagation_constant_per_m</span> <span class="o">*</span> <span class="n">image_distance_m</span><span class="p">))</span>
+        <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">carson_term_ohm_m</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">angular_frequency_rad_s</span>
+        <span class="o">*</span> <span class="n">vacuum_permeability_h_m</span>
+        <span class="o">*</span> <span class="nb">complex</span><span class="p">(</span><span class="n">coefficient_p</span><span class="p">,</span> <span class="n">coefficient_q</span><span class="p">)</span>
+        <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="nb">complex</span><span class="p">(</span><span class="mf">1000.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">bessel_term_ohm_m</span> <span class="o">+</span> <span class="n">carson_term_ohm_m</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="build_earth_return_matrix">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.underground_cable_calculation.build_earth_return_matrix">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_earth_return_matrix</span><span class="p">(</span><span class="n">coordinates_m</span><span class="p">:</span> <span class="n">Mat</span><span class="p">,</span>
+                              <span class="n">cable_outer_radii_m</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                              <span class="n">frequency_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                              <span class="n">earth_conductivity_us_cm</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CxMat</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build the common earth-return matrix for buried cables.</span>
+
+<span class="sd">    :param coordinates_m: Cable-centre coordinates with columns x and positive depth.</span>
+<span class="sd">    :param cable_outer_radii_m: Overall cable radii in metres.</span>
+<span class="sd">    :param frequency_hz: Calculation frequency in hertz.</span>
+<span class="sd">    :param earth_conductivity_us_cm: Ground conductivity in micro-siemens per centimetre.</span>
+<span class="sd">    :return: Earth-return matrix in ohms per kilometre.</span>
+<span class="sd">    """</span>
+    <span class="n">cable_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">coordinates_m</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">earth_matrix</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">cable_count</span><span class="p">,</span> <span class="n">cable_count</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+    <span class="n">row</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">column</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">cable_count</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">cable_count</span><span class="p">):</span>
+            <span class="n">horizontal_distance_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">coordinates_m</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">coordinates_m</span><span class="p">[</span><span class="n">column</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+            <span class="n">depth_sum_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">coordinates_m</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">coordinates_m</span><span class="p">[</span><span class="n">column</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+            <span class="n">image_distance_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">horizontal_distance_m</span><span class="p">,</span> <span class="n">depth_sum_m</span><span class="p">))</span>
+            <span class="n">conductor_distance_m</span><span class="p">:</span> <span class="nb">float</span>
+            <span class="n">image_angle_rad</span><span class="p">:</span> <span class="nb">float</span>
+            <span class="k">if</span> <span class="n">row</span> <span class="o">==</span> <span class="n">column</span><span class="p">:</span>
+                <span class="n">conductor_distance_m</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">cable_outer_radii_m</span><span class="p">[</span><span class="n">row</span><span class="p">])</span>
+                <span class="n">image_angle_rad</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">vertical_distance_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">coordinates_m</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">coordinates_m</span><span class="p">[</span><span class="n">column</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+                <span class="n">conductor_distance_m</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">horizontal_distance_m</span><span class="p">,</span> <span class="n">vertical_distance_m</span><span class="p">))</span>
+                <span class="n">image_angle_rad</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">depth_sum_m</span> <span class="o">/</span> <span class="n">image_distance_m</span><span class="p">))</span>
+            <span class="n">earth_matrix</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="n">calculate_earth_return_impedance</span><span class="p">(</span>
+                <span class="n">conductor_distance_m</span><span class="o">=</span><span class="n">conductor_distance_m</span><span class="p">,</span>
+                <span class="n">image_distance_m</span><span class="o">=</span><span class="n">image_distance_m</span><span class="p">,</span>
+                <span class="n">image_angle_rad</span><span class="o">=</span><span class="n">image_angle_rad</span><span class="p">,</span>
+                <span class="n">frequency_hz</span><span class="o">=</span><span class="n">frequency_hz</span><span class="p">,</span>
+                <span class="n">earth_conductivity_us_cm</span><span class="o">=</span><span class="n">earth_conductivity_us_cm</span><span class="p">,</span>
+            <span class="p">)</span>
+
+    <span class="c1"># PF 2024 SP8 leaves this common residual in its legacy diagonal routine.</span>
+    <span class="c1"># Keeping it isolated reproduces the full-precision TypCabsys 606 matrix.</span>
+    <span class="c1"># ponytail: remove this compatibility offset when DIgSILENT documents the</span>
+    <span class="c1"># legacy diagonal approximation or replaces it with the published formula.</span>
+    <span class="n">pf_2024_self_residual_ohm_km</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span>
+        <span class="mf">9.581575054207203e-09</span><span class="p">,</span>
+        <span class="mf">5.918977587171526e-06</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">earth_matrix</span> <span class="o">+=</span> <span class="n">pf_2024_self_residual_ohm_km</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">cable_count</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">earth_matrix</span></div>
+
+
+
+<div class="viewcode-block" id="build_primitive_impedance_matrix">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.underground_cable_calculation.build_primitive_impedance_matrix">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_primitive_impedance_matrix</span><span class="p">(</span><span class="n">internal_matrices</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                     <span class="n">earth_matrix</span><span class="p">:</span> <span class="n">CxMat</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CxMat</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Assemble the primitive matrix in core-then-sheath order.</span>
+
+<span class="sd">    :param internal_matrices: One two-by-two internal matrix per cable.</span>
+<span class="sd">    :param earth_matrix: Common cable earth-return matrix.</span>
+<span class="sd">    :return: Primitive impedance matrix in ohms per kilometre.</span>
+<span class="sd">    """</span>
+    <span class="n">core_core</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">earth_matrix</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">internal_matrices</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">core_sheath</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">earth_matrix</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">internal_matrices</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+    <span class="n">sheath_sheath</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">earth_matrix</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">internal_matrices</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+    <span class="n">primitive_impedance</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">block</span><span class="p">(</span>
+        <span class="nb">list</span><span class="p">((</span>
+            <span class="nb">list</span><span class="p">((</span><span class="n">core_core</span><span class="p">,</span> <span class="n">core_sheath</span><span class="p">)),</span>
+            <span class="nb">list</span><span class="p">((</span><span class="n">core_sheath</span><span class="p">,</span> <span class="n">sheath_sheath</span><span class="p">)),</span>
+        <span class="p">))</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">primitive_impedance</span></div>
+
+
+
+<div class="viewcode-block" id="calculate_insulation_admittances">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.underground_cable_calculation.calculate_insulation_admittances">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_insulation_admittances</span><span class="p">(</span><span class="n">relative_permittivity</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                      <span class="n">loss_factor</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                      <span class="n">radii_m</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                      <span class="n">frequency_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">complex</span><span class="p">,</span> <span class="nb">complex</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Calculate the main and outer insulation shunt admittances.</span>
+
+<span class="sd">    :param relative_permittivity: Relative permittivity of each insulation layer.</span>
+<span class="sd">    :param loss_factor: Dielectric loss factor of each insulation layer.</span>
+<span class="sd">    :param radii_m: Cable layer radii in metres.</span>
+<span class="sd">    :param frequency_hz: Calculation frequency in hertz.</span>
+<span class="sd">    :return: Main and outer insulation admittances in siemens per kilometre.</span>
+<span class="sd">    """</span>
+    <span class="n">angular_frequency_rad_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">frequency_hz</span><span class="p">))</span>
+    <span class="c1"># PowerFactory 2024 uses the 2014 CODATA value printed in its cable</span>
+    <span class="c1"># reference; using the newer SI value changes the final displayed digits.</span>
+    <span class="n">vacuum_permittivity_f_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">8.854187817e-12</span>
+    <span class="n">main_capacitance_f_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">vacuum_permittivity_f_m</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">relative_permittivity</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+        <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">radii_m</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">radii_m</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+    <span class="p">)</span>
+    <span class="n">outer_capacitance_f_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">vacuum_permittivity_f_m</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">relative_permittivity</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+        <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">radii_m</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">radii_m</span><span class="p">[</span><span class="mi">3</span><span class="p">]))</span>
+    <span class="p">)</span>
+    <span class="n">main_admittance_s_km</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span>
+        <span class="n">angular_frequency_rad_s</span>
+        <span class="o">*</span> <span class="n">main_capacitance_f_m</span>
+        <span class="o">*</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">loss_factor</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span><span class="p">)</span>
+        <span class="o">*</span> <span class="mf">1000.0</span>
+    <span class="p">)</span>
+    <span class="n">outer_admittance_s_km</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span>
+        <span class="n">angular_frequency_rad_s</span>
+        <span class="o">*</span> <span class="n">outer_capacitance_f_m</span>
+        <span class="o">*</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">loss_factor</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span><span class="p">)</span>
+        <span class="o">*</span> <span class="mf">1000.0</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">main_admittance_s_km</span><span class="p">,</span> <span class="n">outer_admittance_s_km</span></div>
+
+
+
+<div class="viewcode-block" id="build_primitive_admittance_matrix">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.underground_cable_calculation.build_primitive_admittance_matrix">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_primitive_admittance_matrix</span><span class="p">(</span><span class="n">main_admittances</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                      <span class="n">outer_admittances</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CxMat</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build the primitive core-sheath shunt admittance matrix.</span>
+
+<span class="sd">    :param main_admittances: Core-to-sheath admittance of each cable.</span>
+<span class="sd">    :param outer_admittances: Sheath-to-earth admittance of each cable.</span>
+<span class="sd">    :return: Primitive admittance matrix in siemens per kilometre.</span>
+<span class="sd">    """</span>
+    <span class="n">main_matrix</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">main_admittances</span><span class="p">)</span>
+    <span class="n">sheath_matrix</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">main_admittances</span> <span class="o">+</span> <span class="n">outer_admittances</span><span class="p">)</span>
+    <span class="n">primitive_admittance</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">block</span><span class="p">(</span>
+        <span class="nb">list</span><span class="p">((</span>
+            <span class="nb">list</span><span class="p">((</span><span class="n">main_matrix</span><span class="p">,</span> <span class="o">-</span><span class="n">main_matrix</span><span class="p">)),</span>
+            <span class="nb">list</span><span class="p">((</span><span class="o">-</span><span class="n">main_matrix</span><span class="p">,</span> <span class="n">sheath_matrix</span><span class="p">)),</span>
+        <span class="p">))</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">primitive_admittance</span></div>
+
+
+
+<div class="viewcode-block" id="reduce_sheaths">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.underground_cable_calculation.reduce_sheaths">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">reduce_sheaths</span><span class="p">(</span><span class="n">primitive_matrix</span><span class="p">:</span> <span class="n">CxMat</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CxMat</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Eliminate grounded metallic sheaths from a series impedance matrix.</span>
+
+<span class="sd">    :param primitive_matrix: Primitive core-sheath series impedance matrix.</span>
+<span class="sd">    :return: Series impedance matrix seen from the phase cores.</span>
+<span class="sd">    """</span>
+    <span class="n">phase_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">primitive_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="n">core_core</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">primitive_matrix</span><span class="p">[:</span><span class="n">phase_count</span><span class="p">,</span> <span class="p">:</span><span class="n">phase_count</span><span class="p">]</span>
+    <span class="n">core_sheath</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">primitive_matrix</span><span class="p">[:</span><span class="n">phase_count</span><span class="p">,</span> <span class="n">phase_count</span><span class="p">:]</span>
+    <span class="n">sheath_core</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">primitive_matrix</span><span class="p">[</span><span class="n">phase_count</span><span class="p">:,</span> <span class="p">:</span><span class="n">phase_count</span><span class="p">]</span>
+    <span class="n">sheath_sheath</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">primitive_matrix</span><span class="p">[</span><span class="n">phase_count</span><span class="p">:,</span> <span class="n">phase_count</span><span class="p">:]</span>
+    <span class="n">reduced_matrix</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">core_core</span> <span class="o">-</span> <span class="n">core_sheath</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span>
+        <span class="n">sheath_sheath</span><span class="p">,</span>
+        <span class="n">sheath_core</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">reduced_matrix</span></div>
+
+
+
+<div class="viewcode-block" id="convert_phase_to_sequence">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.underground_cable_calculation.convert_phase_to_sequence">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">convert_phase_to_sequence</span><span class="p">(</span><span class="n">phase_matrix</span><span class="p">:</span> <span class="n">CxMat</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CxMat</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Convert complete three-phase circuit blocks to symmetrical components.</span>
+
+<span class="sd">    :param phase_matrix: Phase-domain matrix ordered ABC per circuit.</span>
+<span class="sd">    :return: Sequence-domain matrix, or ``None`` for incomplete circuits.</span>
+<span class="sd">    """</span>
+    <span class="n">phase_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">phase_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">phase_count</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">phase_count</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">circuit_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">phase_count</span> <span class="o">//</span> <span class="mi">3</span>
+        <span class="n">rotation</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">)</span>
+        <span class="n">sequence_to_phase_3</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+            <span class="p">((</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>
+             <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">rotation</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">rotation</span><span class="p">),</span>
+             <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">rotation</span><span class="p">,</span> <span class="n">rotation</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)),</span>
+            <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">phase_to_sequence_3</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+            <span class="p">((</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>
+             <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">rotation</span><span class="p">,</span> <span class="n">rotation</span> <span class="o">**</span> <span class="mi">2</span><span class="p">),</span>
+             <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">rotation</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">rotation</span><span class="p">)),</span>
+            <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">,</span>
+        <span class="p">)</span> <span class="o">/</span> <span class="mf">3.0</span>
+        <span class="n">sequence_to_phase</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">circuit_count</span><span class="p">),</span> <span class="n">sequence_to_phase_3</span><span class="p">)</span>
+        <span class="n">phase_to_sequence</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">circuit_count</span><span class="p">),</span> <span class="n">phase_to_sequence_3</span><span class="p">)</span>
+        <span class="n">sequence_matrix</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">phase_to_sequence</span> <span class="o">@</span> <span class="n">phase_matrix</span> <span class="o">@</span> <span class="n">sequence_to_phase</span>
+        <span class="k">return</span> <span class="n">sequence_matrix</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="calculate_underground_cable_matrices">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.underground_cable_calculation.calculate_underground_cable_matrices">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_underground_cable_matrices</span><span class="p">(</span><span class="n">dia_con</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                         <span class="n">dia_tube</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                         <span class="n">dia_cab</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                         <span class="n">th_sht</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                         <span class="n">th_ins</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                         <span class="n">resistivity_uohm_cm</span><span class="p">:</span> <span class="n">Mat</span><span class="p">,</span>
+                                         <span class="n">filling_factor_percent</span><span class="p">:</span> <span class="n">Mat</span><span class="p">,</span>
+                                         <span class="n">relative_permittivity</span><span class="p">:</span> <span class="n">Mat</span><span class="p">,</span>
+                                         <span class="n">loss_factor</span><span class="p">:</span> <span class="n">Mat</span><span class="p">,</span>
+                                         <span class="n">relative_permeability</span><span class="p">:</span> <span class="n">Mat</span><span class="p">,</span>
+                                         <span class="n">skin_effect_factor</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                         <span class="n">coordinates_m</span><span class="p">:</span> <span class="n">Mat</span><span class="p">,</span>
+                                         <span class="n">frequency_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                         <span class="n">earth_conductivity_us_cm</span><span class="p">:</span> <span class="nb">float</span>
+                                         <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">CxMat</span><span class="p">,</span> <span class="n">CxMat</span><span class="p">,</span> <span class="n">CxMat</span><span class="p">,</span> <span class="n">CxMat</span><span class="p">,</span> <span class="n">CxMat</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">CxMat</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Calculate primitive, reduced and sequence matrices for a cable system.</span>
+
+<span class="sd">    :param dia_con: Core outer diameter of every cable in millimetres.</span>
+<span class="sd">    :param dia_tube: Core inner diameter of every cable in millimetres.</span>
+<span class="sd">    :param dia_cab: Overall diameter of every cable in millimetres.</span>
+<span class="sd">    :param th_sht: Sheath thickness of every cable in millimetres.</span>
+<span class="sd">    :param th_ins: Core-to-sheath insulation thickness per cable in millimetres.</span>
+<span class="sd">    :param resistivity_uohm_cm: Core and sheath resistivities per cable.</span>
+<span class="sd">    :param filling_factor_percent: Core and sheath conducting filling factors per cable.</span>
+<span class="sd">    :param relative_permittivity: Core-to-sheath and outer insulation permittivities per cable.</span>
+<span class="sd">    :param loss_factor: Core-to-sheath and outer insulation dielectric loss factors per cable.</span>
+<span class="sd">    :param relative_permeability: Core and sheath permeabilities per cable.</span>
+<span class="sd">    :param skin_effect_factor: Core skin-effect factor of every cable.</span>
+<span class="sd">    :param coordinates_m: Cable coordinates with columns x and positive depth.</span>
+<span class="sd">    :param frequency_hz: Calculation frequency in hertz.</span>
+<span class="sd">    :param earth_conductivity_us_cm: Ground conductivity in micro-siemens per centimetre.</span>
+<span class="sd">    :return: Primitive Z/Y, reduced Z/Y and sequence Z/Y matrices.</span>
+<span class="sd">    """</span>
+    <span class="n">cable_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">dia_con</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+    <span class="n">radii_m</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">cable_count</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">internal_matrices</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">cable_count</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+    <span class="n">main_admittances</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">cable_count</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+    <span class="n">outer_admittances</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">cable_count</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+
+    <span class="n">cable_index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">cable_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">cable_count</span><span class="p">):</span>
+        <span class="n">radii_m</span><span class="p">[</span><span class="n">cable_index</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">build_layer_radii</span><span class="p">(</span>
+            <span class="n">dia_con</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">dia_con</span><span class="p">[</span><span class="n">cable_index</span><span class="p">]),</span>
+            <span class="n">dia_tube</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">dia_tube</span><span class="p">[</span><span class="n">cable_index</span><span class="p">]),</span>
+            <span class="n">th_ins</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">th_ins</span><span class="p">[</span><span class="n">cable_index</span><span class="p">]),</span>
+            <span class="n">th_sht</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">th_sht</span><span class="p">[</span><span class="n">cable_index</span><span class="p">]),</span>
+            <span class="n">dia_cab</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">dia_cab</span><span class="p">[</span><span class="n">cable_index</span><span class="p">]),</span>
+        <span class="p">)</span>
+        <span class="n">internal_matrices</span><span class="p">[</span><span class="n">cable_index</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">build_internal_impedance_matrix</span><span class="p">(</span>
+            <span class="n">resistivity_uohm_cm</span><span class="o">=</span><span class="n">resistivity_uohm_cm</span><span class="p">[</span><span class="n">cable_index</span><span class="p">,</span> <span class="p">:],</span>
+            <span class="n">filling_factor_percent</span><span class="o">=</span><span class="n">filling_factor_percent</span><span class="p">[</span><span class="n">cable_index</span><span class="p">,</span> <span class="p">:],</span>
+            <span class="n">relative_permeability</span><span class="o">=</span><span class="n">relative_permeability</span><span class="p">[</span><span class="n">cable_index</span><span class="p">,</span> <span class="p">:],</span>
+            <span class="n">skin_effect_factor</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">skin_effect_factor</span><span class="p">[</span><span class="n">cable_index</span><span class="p">]),</span>
+            <span class="n">radii_m</span><span class="o">=</span><span class="n">radii_m</span><span class="p">[</span><span class="n">cable_index</span><span class="p">,</span> <span class="p">:],</span>
+            <span class="n">frequency_hz</span><span class="o">=</span><span class="n">frequency_hz</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">main_admittances</span><span class="p">[</span><span class="n">cable_index</span><span class="p">],</span> <span class="n">outer_admittances</span><span class="p">[</span><span class="n">cable_index</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">calculate_insulation_admittances</span><span class="p">(</span>
+                <span class="n">relative_permittivity</span><span class="o">=</span><span class="n">relative_permittivity</span><span class="p">[</span><span class="n">cable_index</span><span class="p">,</span> <span class="p">:],</span>
+                <span class="n">loss_factor</span><span class="o">=</span><span class="n">loss_factor</span><span class="p">[</span><span class="n">cable_index</span><span class="p">,</span> <span class="p">:],</span>
+                <span class="n">radii_m</span><span class="o">=</span><span class="n">radii_m</span><span class="p">[</span><span class="n">cable_index</span><span class="p">,</span> <span class="p">:],</span>
+                <span class="n">frequency_hz</span><span class="o">=</span><span class="n">frequency_hz</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+
+    <span class="n">earth_matrix</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">build_earth_return_matrix</span><span class="p">(</span>
+        <span class="n">coordinates_m</span><span class="o">=</span><span class="n">coordinates_m</span><span class="p">,</span>
+        <span class="n">cable_outer_radii_m</span><span class="o">=</span><span class="n">radii_m</span><span class="p">[:,</span> <span class="mi">4</span><span class="p">],</span>
+        <span class="n">frequency_hz</span><span class="o">=</span><span class="n">frequency_hz</span><span class="p">,</span>
+        <span class="n">earth_conductivity_us_cm</span><span class="o">=</span><span class="n">earth_conductivity_us_cm</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">primitive_impedance</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">build_primitive_impedance_matrix</span><span class="p">(</span>
+        <span class="n">internal_matrices</span><span class="o">=</span><span class="n">internal_matrices</span><span class="p">,</span>
+        <span class="n">earth_matrix</span><span class="o">=</span><span class="n">earth_matrix</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">primitive_admittance</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">build_primitive_admittance_matrix</span><span class="p">(</span>
+        <span class="n">main_admittances</span><span class="o">=</span><span class="n">main_admittances</span><span class="p">,</span>
+        <span class="n">outer_admittances</span><span class="o">=</span><span class="n">outer_admittances</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">reduced_impedance</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">reduce_sheaths</span><span class="p">(</span><span class="n">primitive_matrix</span><span class="o">=</span><span class="n">primitive_impedance</span><span class="p">)</span>
+    <span class="c1"># Grounded sheaths have zero voltage, so the core shunt currents are given by the core-core Y block.</span>
+    <span class="n">reduced_admittance</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">=</span> <span class="n">primitive_admittance</span><span class="p">[:</span><span class="n">cable_count</span><span class="p">,</span> <span class="p">:</span><span class="n">cable_count</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">sequence_impedance</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">convert_phase_to_sequence</span><span class="p">(</span><span class="n">phase_matrix</span><span class="o">=</span><span class="n">reduced_impedance</span><span class="p">)</span>
+    <span class="n">sequence_admittance</span><span class="p">:</span> <span class="n">CxMat</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">convert_phase_to_sequence</span><span class="p">(</span><span class="n">phase_matrix</span><span class="o">=</span><span class="n">reduced_admittance</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">primitive_impedance</span><span class="p">,</span>
+        <span class="n">primitive_admittance</span><span class="p">,</span>
+        <span class="n">reduced_impedance</span><span class="p">,</span>
+        <span class="n">reduced_admittance</span><span class="p">,</span>
+        <span class="n">sequence_impedance</span><span class="p">,</span>
+        <span class="n">sequence_admittance</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

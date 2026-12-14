@@ -328,7 +328,7 @@ def di_shi_reduction(grid: MultiCircuit,
     """
     logger = Logger()
 
-    nc = compile_numerical_circuit_at(grid, t_idx=None)
+    nc = compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None)
 
     # Step 1 – First Ward reduction ------------------------------------------------------------------------------------
 
@@ -399,7 +399,7 @@ def di_shi_reduction(grid: MultiCircuit,
     # This will provide us with a vector of new loads that we need
     # to add at the corresponding reduced grid buses in order to have a final equivalent.
 
-    nc2 = compile_numerical_circuit_at(grid, t_idx=None)
+    nc2 = compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None)
     adm2 = nc2.get_admittance_matrices()
 
     red_bus_idx = np.sort(np.r_[i_buses, b_buses])

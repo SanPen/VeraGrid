@@ -31,13 +31,13 @@ def test_gslv_contingencies_snapshot_pf():
     # Native engine
     driver1 = vg.ContingencyAnalysisDriver(grid=grid_gc,
                                            options=opts,
-                                           engine=vg.EngineType.VeraGrid)
+                                           engine=vg.EngineType.VeraGrid, scn_idx=0)
     driver1.run()
     Pf1 = driver1.results.Sf.real
 
     driver2 = vg.ContingencyAnalysisDriver(grid=grid_gc,
                                            options=opts,
-                                           engine=vg.EngineType.GSLV)
+                                           engine=vg.EngineType.GSLV, scn_idx=0)
     driver2.run()
     Pf2 = driver2.results.Sf.real
 
@@ -69,13 +69,13 @@ def test_gslv_contingencies_snapshot_liner():
     # Native engine
     driver1 = vg.ContingencyAnalysisDriver(grid=grid_gc,
                                            options=opts,
-                                           engine=vg.EngineType.VeraGrid)
+                                           engine=vg.EngineType.VeraGrid, scn_idx=0)
     driver1.run()
     Pf1 = driver1.results.Sf.real
 
     driver2 = vg.ContingencyAnalysisDriver(grid=grid_gc,
                                            options=opts,
-                                           engine=vg.EngineType.GSLV)
+                                           engine=vg.EngineType.GSLV, scn_idx=0)
     driver2.run()
     Pf2 = driver2.results.Sf.real
 
@@ -107,13 +107,13 @@ def test_gslv_contingencies_ts_pf():
     # Native engine
     driver1 = vg.ContingencyAnalysisTimeSeriesDriver(grid=grid_gc,
                                                      options=opts,
-                                                     engine=vg.EngineType.VeraGrid)
+                                                     engine=vg.EngineType.VeraGrid, scn_idx=0)
     driver1.run()
     Pf1 = driver1.results.max_flows.real
 
     driver2 = vg.ContingencyAnalysisTimeSeriesDriver(grid=grid_gc,
                                                      options=opts,
-                                                     engine=vg.EngineType.GSLV)
+                                                     engine=vg.EngineType.GSLV, scn_idx=0)
     driver2.run()
     Pf2 = driver2.results.max_flows.real
 
@@ -145,13 +145,13 @@ def test_gslv_contingencies_ts_linear():
     # Native engine
     driver1 = vg.ContingencyAnalysisTimeSeriesDriver(grid=grid_gc,
                                                      options=opts,
-                                                     engine=vg.EngineType.VeraGrid)
+                                                     engine=vg.EngineType.VeraGrid, scn_idx=0)
     driver1.run()
     Pf1 = driver1.results.max_flows.real
 
     driver2 = vg.ContingencyAnalysisTimeSeriesDriver(grid=grid_gc,
                                                      options=opts,
-                                                     engine=vg.EngineType.GSLV)
+                                                     engine=vg.EngineType.GSLV, scn_idx=0)
     driver2.run()
     Pf2 = driver2.results.max_flows.real
 

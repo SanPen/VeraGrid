@@ -1,0 +1,77 @@
+﻿********************************************************************************
+*
+* DIgSILENT (R) DGS Export V1.8.4
+* Copyright (C) DIgSILENT GmbH 2026. All rights reserved.
+*
+* DIgSILENT (C) PowerFactory V24.0.2.0
+*
+* Date:     11/13/2026 08:02
+* Project:  VeraGrid ASM Controlled 20261113(2) (Study Case: Genstat protection)
+*
+********************************************************************************
+
+
+$$General;FID(a:40);Descr(a:40);Val(a:255)
+  1;Version;7.0
+
+
+$$BlkDef;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);isMacro(i);level(i);sUpLimPar:SIZEROW(i);sUpLimInp:SIZEROW(i);sLowLimPar:SIZEROW(i);sLowLimInp:SIZEROW(i);sOutput:SIZEROW(i);sOutput:0(a);sInput:SIZEROW(i);sInput:0(a);sStates:SIZEROW(i);sParams:SIZEROW(i);sParams:0(a);sIntern:SIZEROW(i);sIntern:0(a);sAddEquat:SIZEROW(i);sAddEquat:0(a);sAddEquat:1(a);sAddEquat:2(a);sAddInter:SIZEROW(i);sAddParam:SIZEROW(i);cOutput:SIZEROW(i);cOutput:0(a);cInput:SIZEROW(i);cInput:0(a);cStates:SIZEROW(i);cParams:SIZEROW(i);cParams:0(a);cIntern:SIZEROW(i);cIntern:0(a)
+  2;C;VG ASM control frame;;0;7;0;0;0;0;0;;0;;0;0;;1;pt,xspeed;0;;;;0;0;0;;0;;0;0;;1;pt,xspeed
+  3;C;VG power droop equations;;0;7;0;0;0;0;1;pt;1;speed;0;1;p0,dp,K,w0;0;;3;pt=p0+dp-K*(speed-w0);inc(pt)=p0;inc(speed)=w0;0;0;1;pt;1;speed;0;1;p0,dp,K,w0;0;
+
+
+$$BlkSig;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);inodfrom(i);iconfrom(i);inodto(i);iconto(i);pnodfrom(p);pnodto(p)
+  4;C;pt;2;0;2;0;1;7;6
+  5;C;xspeed;2;0;2;0;1;6;7
+
+
+$$BlkSlot;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);sUpLimInp:SIZEROW(i);sLowLimInp:SIZEROW(i);sOutput:SIZEROW(i);sOutput:0(a);sInput:SIZEROW(i);sInput:0(a);element(p);filtmod(a:80)
+  6;C;Induction machine;2;0;0;1;xspeed;1;pt;;ElmAsm*
+  7;C;Power droop;2;0;0;1;pt;1;speed;;ElmDsl*
+
+
+$$ElmAsm;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);typ_id(p);ngnum(i);i_mot(i);outserv(i);pgini(r);qgini(r);chr_name(a:40);idfig(i);bustp(a:4);cCategory(a);pmode(i);iAstabint(i);iconfed(i);iopt_slip(i);iUseStart(i);iStartMethod(i);Jme(r);gratio(r);mdmex(r);mdmlp(r);c_pmod(p)
+  8;C;Native asynchronous machine;12;23;1;0;0;5;0;;0;AS;Others;0;0;0;0;0;0;0;1;2;1;9
+
+
+$$ElmComp;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);outserv(i);typ_id(p);contents:SIZEROW(i);dat_src(a:6);pblk:SIZEROW(i);pblk:0(p);pblk:1(p);pelm:SIZEROW(i);pelm:0(p);pelm:1(p)
+  9;C;Controlled native ASM;12;0;2;0;MAN;2;6;7;2;8;10
+
+
+$$ElmDsl;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);typ_id(p);outserv(i);params:SIZEROW(i);params:0(r);params:1(r);params:2(r);params:3(r);pelm:SIZEROW(i);pelm:0(p);pelm:1(p);signal:SIZEROW(i);parameterNames:SIZEROW(i);parameterNames:0(a);oarrmat:SIZEROW(i);iAstabint(i)
+  10;C;Power droop;9;3;0;4;0.25303428847281;0;1;1.00489865705556;2;;;0;1;p0,dp,K,w0;0;0
+
+
+$$ElmLne;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);typ_id(p);dline(r);fline(r);GPScoords:MATRIX(a);nlnum(i);inAir(i);outserv(i);i_dist(i);chr_name(a:40);pStoch(p);for_name(a:100);GPScoords:SIZEROW:SIZEROW(i);GPScoords:SIZECOL:SIZEROW(i)
+  11;C;Line;12;24;10;1;;1;0;0;0;;;;0;0
+
+
+$$ElmNet;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);frnom(r);pDiagram(p);for_name(a:100)
+  12;C;Bench;;50;;
+
+
+$$ElmTerm;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);typ_id(p);systype(i);iUsage(i);uknom(r);unknom(r);iminus(i);outserv(i);GPSlat(r);GPSlon(r);vtarget(r);cpZone(p);cpSubstat(p);ivpriority(i);dvmin(r);dvmax(r);chr_name(a:40);cpArea(p);cpGrid(p);cpSite(p);phtech(i);for_name(a:100)
+  13;C;Generator bus;12;;0;0;110;63.50853;0;0;0;0;1;;;-1;-5;5;;;12;;0;
+  14;C;Grid bus;12;;0;0;110;63.50853;0;0;0;0;1;;;-1;-5;5;;;12;;0;
+
+
+$$ElmVac;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);outserv(i);itype(i);Unom(r);usetp(r);phisetp(r);R1(r);X1(r)
+  15;C;Voltage source;12;0;0;110;0.97;0;0;0
+
+
+$$StaCubic;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);obj_bus(i);obj_id(p);it2p1(i);it2p2(i);it2p3(i);cPhInfo(a);chr_name(a:40);for_name(a:100)
+  16;C;Load cubicle;13;0;;0;1;2;abc;;
+  17;C;Machine cubicle;13;0;8;0;1;2;abc;;
+  18;C;generator;13;0;;0;1;2;abc;;
+  19;C;line;13;1;11;0;1;2;abc;;
+  20;C;Voltage source cubicle;14;0;15;0;1;2;abc;;
+  21;C;grid;14;0;;0;1;2;abc;;
+  22;C;line;14;0;11;0;1;2;abc;;
+
+
+$$TypAsmo;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);i_mode(i);aiazn(r);amazn(r);amkzn(r);anend(r);cosn(r);effic(r);frequ(r);i_cage(i);nppol(i);pgn(r);sgn(r);nslty(i);rstr(r);xm(r);ugn(r);xmrtr(r);xstr(r);rrtrA(r);xrtrA(r);i_sat(i);rrtrB(r);xrtrB(r);rrtrA0(r);xrtrA0(r);sg10(r);sg12(r);nphase(i);satV:SIZEROW(i);satIm:SIZEROW(i);satSmoothFac(r);i_1pModel(i);i_cdisp(i);i_freqVar(i);i_trans(i);i_optpn(i);puSI(i);n_cdisp(i);J(r);tag(r);r0(r);r1(r);x0(r);x1(r)
+  23;C;Native asynchronous type;;1;5.02563;0.546519;2.621076;2941.485;0.875578;96.92969;50;0;1;20000;23565.59;0;0.01;3;110;0;0.1;0.02;0.1;0;0.1;0.1;0;0;0;0;3;0;0;10;0;0;1;0;1;0;2;8.2;0.039676;0.1;0.1;0.1;0.1
+
+
+$$TypLne;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);uline(r);sline(r);InomAir(r);cohl_(i);rline(r);xline(r);rline0(r);xline0(r);Ithr(r);tmax(r);rtemp(r);systp(i);nlnph(i);nneutral(i);frnom(r);mlei(a:4);bline(r);bline0(r);c:rline(r);c:xline(r);c:bline(r);gline(r);gline0(r);aohl_(a:6);cline(r);cline0(r);chr_name(a:40);for_name(a:100)
+  24;C;Bench line;;110;1;1;0;0.1;1;0;0;0;80;80;0;3;0;50;Cu;0;0;0.1;1;0;0;0;cab;0;0;;

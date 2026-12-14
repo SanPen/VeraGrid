@@ -324,8 +324,6 @@ class AboutDialogueGuiGUI(QtWidgets.QDialog):
         add_lib(rows=rows, name="power-grid-model", package_name="power-grid-model")
         add_lib(rows=rows, name="pandapower", package_name="pandapower")
         add_lib(rows=rows, name="pypsa", package_name="pypsa")
-        add_lib(rows=rows, name="pypowsybl", package_name="pypowsybl")
-        add_lib(rows=rows, name="opendssdirect", package_name="opendssdirect")
         add_lib(rows=rows, name="msgspec", package_name="msgspec")
 
         self.ui.librariesTableWidget.setColumnCount(6)
@@ -508,8 +506,9 @@ class AboutDialogueGuiGUI(QtWidgets.QDialog):
         lines = []
         # Header
         header = "\t".join(
-            self.ui.allLibsTableWidget.horizontalHeaderItem(c).text()
+            (hdr.text() if hdr is not None else "")
             for c in range(cols)
+            for hdr in (self.ui.allLibsTableWidget.horizontalHeaderItem(c),)
         )
         lines.append(header)
 

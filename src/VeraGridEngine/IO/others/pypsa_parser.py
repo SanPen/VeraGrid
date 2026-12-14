@@ -542,10 +542,16 @@ class PyPSAParser:
             x2 = self._finite_float(x2, 0.0)
             y2 = self._finite_float(y2, 0.0)
 
+            vmin: float = self._finite_float(data['v_mag_pu_min'], 0.9)
+            vmax: float = self._finite_float(data['v_mag_pu_max'], 1.1)
+            if not np.isfinite(data['v_mag_pu_min']) or not np.isfinite(data['v_mag_pu_max']):
+                self.logger.add_warning("PyPSA bus has an unbounded voltage limit; using VeraGrid defaults", device=str(ix))
+            else:
+                pass
             bus = Bus(name=ix,
                       Vnom=data['v_nom'],
-                      vmin=data['v_mag_pu_min'],
-                      vmax=data['v_mag_pu_max'],
+                      vmin=vmin,
+                      vmax=vmax,
                       xpos=x2,
                       ypos=y2,
                       longitude=lon,
@@ -1883,7 +1889,7 @@ def pypsa2veragrid(network: 'pypsa.Network', logger: Logger) -> MultiCircuit:
     return parser.parse()
 
 
-def parse_pypsa_netcdf(file_path: str, logger: Logger) -> MultiCircuit:
+def parse_pypsa_netcdf(file_path: str, logger: Logger) -> MultiCircuit | None:
     """
     Parses the netCDF file using the PyPSA library.
     :param file_path: the file path
@@ -1892,7 +1898,7 @@ def parse_pypsa_netcdf(file_path: str, logger: Logger) -> MultiCircuit:
     """
     if not PYPSA_AVAILABLE:
         logger.add_error(f"PyPSA unavailable: {PYPSA_UNAVAILABLE_REASON}")
-        return MultiCircuit('')
+        return None
     else:
         network = Network()
         # Reader methods and their optional dependencies vary independently of the Network export.
@@ -1900,12 +1906,12 @@ def parse_pypsa_netcdf(file_path: str, logger: Logger) -> MultiCircuit:
             network.import_from_netcdf(file_path)
         except (ImportError, AttributeError) as error:
             logger.add_error(optional_dependency_failure("pypsa", error))
-            return MultiCircuit('')
+            return None
         else:
             return pypsa2veragrid(network, logger)
 
 
-def parse_pypsa_hdf5(file_path: str, logger: Logger) -> MultiCircuit:
+def parse_pypsa_hdf5(file_path: str, logger: Logger) -> MultiCircuit | None:
     """
     Parses the HDF5 store file using the PyPSA library.
     :param file_path: the file path
@@ -1914,7 +1920,7 @@ def parse_pypsa_hdf5(file_path: str, logger: Logger) -> MultiCircuit:
     """
     if not PYPSA_AVAILABLE:
         logger.add_error(f"PyPSA unavailable: {PYPSA_UNAVAILABLE_REASON}")
-        return MultiCircuit('')
+        return None
     else:
         network = Network()
         # Reader methods and their optional dependencies vary independently of the Network export.
@@ -1922,6 +1928,6 @@ def parse_pypsa_hdf5(file_path: str, logger: Logger) -> MultiCircuit:
             network.import_from_hdf5(file_path)
         except (ImportError, AttributeError) as error:
             logger.add_error(optional_dependency_failure("pypsa", error))
-            return MultiCircuit('')
+            return None
         else:
             return pypsa2veragrid(network, logger)

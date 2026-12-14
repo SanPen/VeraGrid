@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AiConnectionSettingsWidget</class>
+ <widget class="QWidget" name="AiConnectionSettingsWidget">
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item><layout class="QHBoxLayout" name="headerLayout">
+    <item><widget class="QLabel" name="header_icon">
+     <property name="minimumSize"><size><width>24</width><height>24</height></size></property>
+     <property name="maximumSize"><size><width>24</width><height>24</height></size></property>
+     <property name="text"><string/></property>
+     <property name="pixmap"><pixmap resource="../Icons/icons.qrc">:/Icons/icons/message.png</pixmap></property>
+    </widget></item>
+    <item><widget class="QLabel" name="header_title"><property name="font"><font><pointsize>14</pointsize><bold>true</bold></font></property><property name="text"><string>AI connection</string></property></widget></item>
+    <item><spacer name="headerSpacer"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+   </layout></item>
+   <item><widget class="QGroupBox" name="connection_group"><property name="styleSheet"><string notr="true">QGroupBox { border: none; }</string></property><property name="title"><string>Local agent access</string></property>
+    <layout class="QVBoxLayout" name="connectionLayout">
+     <item><widget class="QLabel" name="description_label"><property name="text"><string>Connect a trusted coding agent to this open VeraGrid window. The agent can run Python with your permissions and change the project and files.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+     <item><widget class="QLabel" name="status_label"><property name="text"><string>Disconnected</string></property></widget></item>
+     <item><layout class="QHBoxLayout" name="buttonsLayout">
+      <item><widget class="QPushButton" name="connect_button"><property name="toolTip"><string>Enable AI agent connection</string></property><property name="accessibleName"><string>Enable AI agent connection</string></property><property name="text"><string/></property><property name="icon"><iconset resource="../Icons/icons.qrc"><normaloff>:/Icons/icons/run_cascade_step.png</normaloff>:/Icons/icons/run_cascade_step.png</iconset></property></widget></item>
+      <item><widget class="QPushButton" name="copy_button"><property name="enabled"><bool>false</bool></property><property name="toolTip"><string>Copy connection instructions</string></property><property name="accessibleName"><string>Copy connection instructions</string></property><property name="text"><string/></property><property name="icon"><iconset resource="../Icons/icons.qrc"><normaloff>:/Icons/icons/copy.png</normaloff>:/Icons/icons/copy.png</iconset></property></widget></item>
+      <item><widget class="QPushButton" name="disconnect_button"><property name="enabled"><bool>false</bool></property><property name="toolTip"><string>Disconnect AI agent</string></property><property name="accessibleName"><string>Disconnect AI agent</string></property><property name="text"><string/></property><property name="icon"><iconset resource="../Icons/icons.qrc"><normaloff>:/Icons/icons/uncheck_all.png</normaloff>:/Icons/icons/uncheck_all.png</iconset></property></widget></item>
+      <item><spacer name="buttonsSpacer"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+     </layout></item>
+     <item><widget class="QPlainTextEdit" name="instructions_edit"><property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property><property name="readOnly"><bool>true</bool></property><property name="placeholderText"><string>Enable the connection to see instructions for your agent.</string></property></widget></item>
+    </layout>
+   </widget></item>
+   <item><spacer name="verticalSpacer"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+  </layout>
+ </widget>
+ <resources><include location="../Icons/icons.qrc"/></resources>
+ <connections/>
+</ui>

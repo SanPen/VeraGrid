@@ -428,9 +428,10 @@ def build_dae_code_diagnostics(code: str,
                 pass
             elif known_function and function_arity is not None:
                 argument_word: str = "argument" if function_arity == 1 else "arguments"
+                end_col_offset: int = ast_node.end_col_offset if ast_node.end_col_offset is not None else int(ast_node.col_offset)
                 call_length: int = max(
                     1,
-                    int(ast_node.end_col_offset) - int(ast_node.col_offset),
+                    int(end_col_offset) - int(ast_node.col_offset),
                 )
                 result.append(
                     DaeCodeDiagnostic(
@@ -460,9 +461,10 @@ def build_dae_code_diagnostics(code: str,
                 # Adjacent parenthesized entries are parsed as a call. Mark the
                 # called expression as the likely location of a missing comma.
                 called_argument: ast.AST = ast_node.args[0]
+                arg_end_col_offset: int = called_argument.end_col_offset if called_argument.end_col_offset is not None else int(called_argument.col_offset)
                 argument_length: int = max(
                     1,
-                    int(called_argument.end_col_offset) - int(called_argument.col_offset),
+                    int(arg_end_col_offset) - int(called_argument.col_offset),
                 )
                 result.append(
                     DaeCodeDiagnostic(

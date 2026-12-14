@@ -72,7 +72,7 @@ def build_cimtr2_template(
 ) -> RmsModelTemplate:
     """Build the unsaturated two-cage CIMTR2 motor component.
 
-    The PSS/E 35.2 sheet specifies the five rotor-flux states and mechanical
+    The PSS/E 35.2 model specifies five rotor-flux states and mechanical
     speed-dependent torque. This native component uses the shared induction-machine equations
     with the motor sign convention and exposes its mechanical load-torque input.
     Saturation and the documented single-cage reduction remain unsupported.

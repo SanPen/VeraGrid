@@ -100,8 +100,8 @@ def build_typ_294__1_stb_1_sta_p_template(vf: VarFactory, name: str | None = Non
     differential_initial_equations: dict[Var, Expr | Const] = dict()
     procedural_logic_entries: list[object] = list()
     procedural_logic_entries.append(selfix(sym.Comparison(lhs=v_1_sTb_1_sTa_p_Ta, op=sym.CmpOp.GT, rhs=0.0), output=v_1_sTb_1_sTa_p_proc_selfix_const_0))
-    procedural_logic_entries.append(selfix((sym.heaviside(((v_1_sTb_1_sTa_p_Ta - 0.0) - 1e-06)) * (1.0 - (sym.heaviside(((v_1_sTb_1_sTa_p_Ta - v_1_sTb_1_sTa_p_Tb) + 1e-06)) * sym.heaviside(((v_1_sTb_1_sTa_p_Tb - v_1_sTb_1_sTa_p_Ta) + 1e-06))))), output=v_1_sTb_1_sTa_p_proc_selfix_1))
-    procedural_logic_entries.append(selfix((sym.heaviside(((v_1_sTb_1_sTa_p_Ta - 0.0) - 1e-06)) * (1.0 - (sym.heaviside(((v_1_sTb_1_sTa_p_Ta - v_1_sTb_1_sTa_p_Tb) + 1e-06)) * sym.heaviside(((v_1_sTb_1_sTa_p_Tb - v_1_sTb_1_sTa_p_Ta) + 1e-06))))), output=v_1_sTb_1_sTa_p_proc_selfix_2))
+    procedural_logic_entries.append(selfix((sym.heaviside(v_1_sTb_1_sTa_p_Ta - 0.0) * (1.0 - (sym.heaviside(((v_1_sTb_1_sTa_p_Ta - v_1_sTb_1_sTa_p_Tb) + 1e-06)) * sym.heaviside(((v_1_sTb_1_sTa_p_Tb - v_1_sTb_1_sTa_p_Ta) + 1e-06))))), output=v_1_sTb_1_sTa_p_proc_selfix_1))
+    procedural_logic_entries.append(selfix((sym.heaviside(v_1_sTb_1_sTa_p_Ta - 0.0) * (1.0 - (sym.heaviside(((v_1_sTb_1_sTa_p_Ta - v_1_sTb_1_sTa_p_Tb) + 1e-06)) * sym.heaviside(((v_1_sTb_1_sTa_p_Tb - v_1_sTb_1_sTa_p_Ta) + 1e-06))))), output=v_1_sTb_1_sTa_p_proc_selfix_2))
 
     # Assemble the final block from the explicit typed collections above.
     template.block = Block(

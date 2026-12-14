@@ -6,7 +6,6 @@
 # SPDX-License-Identifier: MPL-2.0
 from __future__ import annotations
 from typing import TYPE_CHECKING, Union
-from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import QMenu
 from VeraGrid.Gui.DeviceEditors.TemplateDeviceEditor.template_device_editor import TemplateDeviceEditor
 from VeraGrid.Gui.gui_functions import add_menu_entry, translate_context_menu_text
@@ -76,13 +75,14 @@ class WindingGraphicItem(LineGraphicTemplateItem):
             menu = QMenu()
             menu.addSection(translate_context_menu_text("Winding"))
 
-            pe = menu.addAction(translate_context_menu_text("Active"))
+            pe = add_menu_entry(menu=menu, text=translate_context_menu_text("Active"), icon_path=":/Icons/icons/schematic_active.png")
             pe.setCheckable(True)
             pe.setChecked(self.api_object.active)
             pe.triggered.connect(self.enable_disable_toggle)
 
             add_menu_entry(menu=menu,
                            text=translate_context_menu_text("Draw labels"),
+                           icon_path=":/Icons/icons/schematic_labels.png",
                            function_ptr=self.enable_disable_label_drawing,
                            checkeable=True,
                            checked_value=self.draw_labels)
@@ -104,33 +104,23 @@ class WindingGraphicItem(LineGraphicTemplateItem):
 
             # menu.addSeparator()
 
-            ra6 = menu.addAction(translate_context_menu_text("Plot profiles"))
-            plot_icon = QIcon()
-            plot_icon.addPixmap(QPixmap(":/Icons/icons/plot.png"))
-            ra6.setIcon(plot_icon)
-            ra6.triggered.connect(self.plot_profiles)
+            add_menu_entry(menu=menu, text=translate_context_menu_text("Plot profiles"),
+                           icon_path=":/Icons/icons/plot.png", function_ptr=self.plot_profiles)
 
-            ra4 = menu.addAction(translate_context_menu_text("Assign rate to profile"))
-            ra4_icon = QIcon()
-            ra4_icon.addPixmap(QPixmap(":/Icons/icons/assign_to_profile.png"))
-            ra4.setIcon(ra4_icon)
-            ra4.triggered.connect(self.assign_rate_to_profile)
+            add_menu_entry(menu=menu, text=translate_context_menu_text("Assign rate to profile"),
+                           icon_path=":/Icons/icons/assign_to_profile.png", function_ptr=self.assign_rate_to_profile)
 
-            ra5 = menu.addAction(translate_context_menu_text("Assign active state to profile"))
-            ra5_icon = QIcon()
-            ra5_icon.addPixmap(QPixmap(":/Icons/icons/assign_to_profile.png"))
-            ra5.setIcon(ra5_icon)
-            ra5.triggered.connect(self.assign_status_to_profile)
+            add_menu_entry(menu=menu, text=translate_context_menu_text("Assign active state to profile"),
+                           icon_path=":/Icons/icons/assign_to_profile.png", function_ptr=self.assign_status_to_profile)
 
             menu.addSeparator()
             self.add_auto_route_style_menu(menu=menu)
             menu.addSeparator()
 
-            ra2 = menu.addAction(translate_context_menu_text("Delete"))
-            del_icon = QIcon()
-            del_icon.addPixmap(QPixmap(":/Icons/icons/delete3.png"))
-            ra2.setIcon(del_icon)
-            ra2.triggered.connect(self.delete)
+            add_menu_entry(menu=menu, text=translate_context_menu_text("Delete"),
+                           icon_path=":/Icons/icons/delete3.png", function_ptr=self.delete)
+
+            self.add_protection_menu(menu)
 
             menu.exec_(event.screenPos())
         else:

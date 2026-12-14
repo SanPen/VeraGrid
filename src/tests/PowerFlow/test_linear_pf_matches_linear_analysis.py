@@ -23,7 +23,7 @@ def test_linear_pf_matches_linear_analysis_with_tap_control() -> None:
     # a controlled phase shifter is what routes the solve to the AC/DC linear formulation
     grid.transformers2w[6].tap_phase_control_mode = TapPhaseControl.Pf
 
-    nc = compile_numerical_circuit_at(grid, t_idx=None)
+    nc = compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None)
     assert bool(nc.active_branch_data.any_pf_control), "the fixture must have tap controls"
     assert np.any(np.abs(nc.bus_data.Vbus) != 1.0), "the fixture must have non flat seed voltages"
 

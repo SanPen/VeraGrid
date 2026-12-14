@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.min_max import SiennaMinMax
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
 
 class SiennaSCRX(SiennaSchemaModel):
     """Expose every declared SCRX property through fixed slots."""
@@ -43,7 +45,6 @@ def parse_sienna_scrx(data: dict[str, Any]) -> SiennaSCRX:
     :return: Typed SCRX object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
     return SiennaSCRX(id=get_required_value(data, 'id', 'SCRX'), Ta_Tb=get_required_value(data, 'Ta_Tb', 'SCRX'), Tb=get_required_value(data, 'Tb', 'SCRX'), K=get_required_value(data, 'K', 'SCRX'), Te=get_required_value(data, 'Te', 'SCRX'), Efd_lim=parse_sienna_min_max(get_required_value(data, 'Efd_lim', 'SCRX')), switch=get_required_value(data, 'switch', 'SCRX'), rc_rfd=get_required_value(data, 'rc_rfd', 'SCRX'), V_ref=data.get('V_ref', None))
 
 def sienna_scrx_to_json(value: SiennaSCRX) -> dict[str, Any]:
@@ -52,5 +53,4 @@ def sienna_scrx_to_json(value: SiennaSCRX) -> dict[str, Any]:
     :param value: Typed SCRX object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
     return {'id': value.id, 'Ta_Tb': value.Ta_Tb, 'Tb': value.Tb, 'K': value.K, 'Te': value.Te, 'Efd_lim': sienna_min_max_to_json(value.Efd_lim), 'switch': value.switch, 'rc_rfd': value.rc_rfd, 'V_ref': value.V_ref}

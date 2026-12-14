@@ -10,21 +10,25 @@ from VeraGridEngine.Simulations.PowerFlow.power_flow_options import PowerFlowOpt
 from VeraGridEngine.Simulations.PowerFlow.power_flow_worker import multi_island_pf
 from VeraGridEngine.Simulations.PowerFlow.power_flow_results import PowerFlowResults
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
-from VeraGridEngine.Simulations.driver_template import DriverTemplate
+from VeraGridEngine.Simulations.driver_template import SimulationDriverTemplate
 from VeraGridEngine.Compilers.Gslv.activation import GSLV_AVAILABLE, GSLV_UNAVAILABLE_REASON
 from VeraGridEngine.Compilers.Gslv.Simulations.power_flow import gslv_pf, translate_gslv_pf_results
 from VeraGridEngine.Compilers.circuit_to_pgm import PGM_AVAILABLE, PGM_UNAVAILABLE_REASON, pgm_pf
+from VeraGridEngine.Simulations.ShortCircuitStudies.study_signature import short_circuit_snapshot_signature
 from VeraGridEngine.enumerations import EngineType, SimulationTypes
 
 if TYPE_CHECKING:  # Only imports the below statements during type checking
-    from VeraGridEngine.Simulations.OPF.opf_results import OptimalPowerFlowResults
+    from VeraGridEngine.Compilers.circuit_to_data import VALID_OPF_RESULTS
+    from VeraGridEngine.DataStructures.investments_modifiers import InvestmentsModifiers
 
 
-class PowerFlowDriver(DriverTemplate):
+class PowerFlowDriver(SimulationDriverTemplate):
     __slots__ = (
         "options",
         "opf_results",
         "t_idx",
+        "apply_snapshot_reference_policy",
+        "investments_modifiers",
         "convergence_reports",
     )
 
@@ -37,39 +41,46 @@ class PowerFlowDriver(DriverTemplate):
 
     def __init__(self, grid: MultiCircuit,
                  options: Union[PowerFlowOptions, None] = None,
-                 opf_results: Union[OptimalPowerFlowResults, None] = None,
+                 opf_results: VALID_OPF_RESULTS | None = None,
                  t_idx: int | None = None,
-                 engine: EngineType = EngineType.VeraGrid):
+                 engine: EngineType = EngineType.VeraGrid, apply_snapshot_reference_policy: bool = False,
+                 investments_modifiers: InvestmentsModifiers | None = None) -> None:
         """
         PowerFlowDriver class constructor
         :param grid: MultiCircuit instance
         :param options: PowerFlowOptions instance (optional)
         :param opf_results: OptimalPowerFlowResults instance (optional)
+        :param t_idx: Time-series step, or ``None`` for a snapshot.
         :param engine: EngineType (i.e., EngineType.VeraGrid) (optional)
+        :param apply_snapshot_reference_policy: Use the declared-reference policy for a standalone VeraGrid snapshot.
         """
 
-        DriverTemplate.__init__(self, grid=grid, engine=engine)
+        SimulationDriverTemplate.__init__(self, grid=grid, engine=engine)
 
         # Options to use
         self.options: PowerFlowOptions = PowerFlowOptions() if options is None else options
 
-        self.opf_results: Union[OptimalPowerFlowResults, None] = opf_results
+        self.opf_results: VALID_OPF_RESULTS | None = opf_results
 
         self.t_idx: int | None = t_idx
+        self.apply_snapshot_reference_policy: bool = apply_snapshot_reference_policy
+        self.investments_modifiers: InvestmentsModifiers | None = investments_modifiers
 
         self.results: PowerFlowResults = PowerFlowResults(
             n=self.grid.get_bus_number(),
             m=self.grid.get_branch_number(add_hvdc=False, add_vsc=False, add_switch=True),
             n_hvdc=self.grid.get_hvdc_number(),
-            n_vsc=self.grid.get_vsc_number(),
-            n_gen=self.grid.get_generation_like_number(),
+            n_vsc=self.grid.get_converter_number(),
+            n_gen=self.grid.get_generators_number(),
             n_batt=self.grid.get_batteries_number(),
             n_sh=self.grid.get_shunt_like_device_number(),
             bus_names=self.grid.get_bus_names(),
             branch_names=self.grid.get_branch_names(add_hvdc=False, add_vsc=False, add_switch=True),
             hvdc_names=self.grid.get_hvdc_names(),
-            vsc_names=self.grid.get_vsc_names(),
-            gen_names=self.grid.get_generation_like_names(),
+            vsc_names=self.grid.get_converter_names(),
+            converter_is_lcc=np.concatenate((np.zeros(self.grid.get_vsc_number(), dtype=int),
+                                             np.ones(self.grid.get_lcc_number(), dtype=int))),
+            gen_names=self.grid.get_generator_names(),
             batt_names=self.grid.get_battery_names(),
             sh_names=self.grid.get_shunt_like_devices_names(),
             bus_types=np.ones(self.grid.get_bus_number())
@@ -133,6 +144,10 @@ class PowerFlowDriver(DriverTemplate):
         """
         self.tic()
         self.report_text("Compiling and configuring...")
+        if self.t_idx is None and self.opf_results is None:
+            snapshot_signature: str = short_circuit_snapshot_signature(self.grid, include_faults=False)
+        else:
+            snapshot_signature = ''
         if self.engine == EngineType.GSLV and not GSLV_AVAILABLE:
             self.engine = EngineType.VeraGrid
             self.logger.add_warning(f'GSLV unavailable: {GSLV_UNAVAILABLE_REASON}; falling back to VeraGrid')
@@ -145,9 +160,12 @@ class PowerFlowDriver(DriverTemplate):
 
             self.results = multi_island_pf(multi_circuit=self.grid,
                                            t=self.t_idx,
+                                           scn_idx=0,
                                            options=self.options,
                                            opf_results=self.opf_results,
-                                           logger=self.logger)
+                                           logger=self.logger,
+                                           investments_modifiers=self.investments_modifiers,
+                                           apply_snapshot_reference_policy=self.apply_snapshot_reference_policy)
             self.convergence_reports = self.results.convergence_reports
 
         elif self.engine == EngineType.GSLV:
@@ -155,7 +173,8 @@ class PowerFlowDriver(DriverTemplate):
             res = gslv_pf(circuit=self.grid,
                           pf_opt=self.options,
                           time_series=False,
-                          logger=self.logger)
+                          logger=self.logger,
+                          scn_idx=0)
 
             self.results = translate_gslv_pf_results(self.grid, res=res)
             self.results.area_names = [a.name for a in self.grid.areas]
@@ -163,7 +182,7 @@ class PowerFlowDriver(DriverTemplate):
 
         elif self.engine == EngineType.PGM:
 
-            self.results = pgm_pf(self.grid, self.options, logger=self.logger)
+            self.results = pgm_pf(self.grid, self.options, logger=self.logger, scn_idx=0)
             self.results.area_names = [a.name for a in self.grid.areas]
 
         else:
@@ -171,6 +190,10 @@ class PowerFlowDriver(DriverTemplate):
 
         # fill F, T, Areas, etc...
         self.results.fill_circuit_info(self.grid)
+        if self.results.converged and len(self.results.convergence_reports) > 0 and not self.logger.has_errors():
+            self.results.snapshot_signature = np.array([snapshot_signature], dtype=object)
+        else:
+            self.results.snapshot_signature = np.array([''], dtype=object)
 
         self.toc()
 

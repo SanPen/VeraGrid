@@ -38,9 +38,9 @@ def test_external_voltage_source_compilation_copy_and_slice(three_phase: bool) -
         assert data.fixed_voltage is copied.fixed_voltage is sliced.fixed_voltage is None
         return
     assert {name: bool(data.fixed_voltage[i]) for name, i in by_name.items()} == {
-        'Ordinary load': False, 'VD': True, 'PV': False, 'PQ': False, 'Offline VD': True}
+        'Ordinary load': False, 'VD': True, 'PV': False, 'PQ': False, 'Offline VD': False}
     np.testing.assert_array_equal(copied.fixed_voltage, data.fixed_voltage)
-    np.testing.assert_array_equal(sliced.fixed_voltage, (True, True, False))
+    np.testing.assert_array_equal(sliced.fixed_voltage, (False, True, False))
     assert list(data.names[data.active & data.fixed_voltage]) == ['VD']
     copied.fixed_voltage[by_name['VD']] = False
     sliced.fixed_voltage[1] = False

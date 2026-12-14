@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Devices.Parents.dynamic_parent &mdash; VeraGrid 6.7.12 documentation</title>
+  <title>VeraGridEngine.Devices.Parents.dynamic_parent &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=b2832fc1"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -55,9 +56,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -75,7 +80,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -127,101 +132,101 @@
 <div class="viewcode-block" id="DynamicDevice">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_parent.DynamicDevice">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DynamicDevice</span><span class="p">(</span><span class="n">PhysicalDevice</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Parent class for devices with dynamic models</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="s1">'_var_factory'</span><span class="p">,</span>
-        <span class="s1">'_rms_model'</span><span class="p">,</span>
-        <span class="s1">'_emt_model'</span><span class="p">,</span>
-        <span class="s1">'_rms_template'</span><span class="p">,</span>
-        <span class="s1">'_emt_template'</span><span class="p">,</span>
-        <span class="s1">'_rms_fmu_template'</span><span class="p">,</span>
-        <span class="s1">'_emt_fmu_template'</span><span class="p">,</span>
-        <span class="s1">'_rms_fmu_import_config'</span><span class="p">,</span>
-        <span class="s1">'_emt_fmu_import_config'</span><span class="p">,</span>
-        <span class="s1">'_rms_fmu_me_import_config'</span><span class="p">,</span>
-        <span class="s1">'_emt_fmu_me_import_config'</span><span class="p">,</span>
+        <span class="s1">&#39;_var_factory&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_rms_model&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_emt_model&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_rms_template&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_emt_template&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_rms_fmu_template&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_emt_fmu_template&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_rms_fmu_import_config&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_emt_fmu_import_config&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_rms_fmu_me_import_config&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_emt_fmu_me_import_config&#39;</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="n">LOCAL_PROPERTY_DECLARATIONS</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">GCProp</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">GCProp</span><span class="p">(</span>
-            <span class="n">prop_name</span><span class="o">=</span><span class="s1">'rms_model'</span><span class="p">,</span>
-            <span class="n">units</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span>
+            <span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;rms_model&#39;</span><span class="p">,</span>
+            <span class="n">units</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
             <span class="n">tpe</span><span class="o">=</span><span class="n">SubObjectType</span><span class="o">.</span><span class="n">DaeBlockType</span><span class="p">,</span>
-            <span class="n">definition</span><span class="o">=</span><span class="s1">'RMS dynamic model'</span><span class="p">,</span>
+            <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;RMS dynamic model&#39;</span><span class="p">,</span>
             <span class="n">display</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">],</span>
         <span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span>
-            <span class="n">prop_name</span><span class="o">=</span><span class="s1">'emt_model'</span><span class="p">,</span>
-            <span class="n">units</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span>
+            <span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;emt_model&#39;</span><span class="p">,</span>
+            <span class="n">units</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
             <span class="n">tpe</span><span class="o">=</span><span class="n">SubObjectType</span><span class="o">.</span><span class="n">DaeBlockType</span><span class="p">,</span>
-            <span class="n">definition</span><span class="o">=</span><span class="s1">'EMT dynamic model'</span><span class="p">,</span>
+            <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;EMT dynamic model&#39;</span><span class="p">,</span>
             <span class="n">display</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">],</span>
         <span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span>
-            <span class="n">prop_name</span><span class="o">=</span><span class="s1">'rms_template'</span><span class="p">,</span>
-            <span class="n">units</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span>
+            <span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;rms_template&#39;</span><span class="p">,</span>
+            <span class="n">units</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
             <span class="n">tpe</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">RmsModelTemplateDevice</span><span class="p">,</span>
-            <span class="n">definition</span><span class="o">=</span><span class="s1">'Native RMS template used. Assigning it clears rms_fmu_template.'</span><span class="p">,</span>
+            <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Native RMS template used. Assigning it clears rms_fmu_template.&#39;</span><span class="p">,</span>
             <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
             <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">],</span>
         <span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span>
-            <span class="n">prop_name</span><span class="o">=</span><span class="s1">'emt_template'</span><span class="p">,</span>
-            <span class="n">units</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span>
+            <span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;emt_template&#39;</span><span class="p">,</span>
+            <span class="n">units</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
             <span class="n">tpe</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">EmtModelTemplateDevice</span><span class="p">,</span>
-            <span class="n">definition</span><span class="o">=</span><span class="s1">'Native EMT template used. Assigning it clears emt_fmu_template.'</span><span class="p">,</span>
+            <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Native EMT template used. Assigning it clears emt_fmu_template.&#39;</span><span class="p">,</span>
             <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
             <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">],</span>
         <span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span>
-            <span class="n">prop_name</span><span class="o">=</span><span class="s1">'rms_fmu_template'</span><span class="p">,</span>
-            <span class="n">units</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span>
+            <span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;rms_fmu_template&#39;</span><span class="p">,</span>
+            <span class="n">units</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
             <span class="n">tpe</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">FmuTemplateDevice</span><span class="p">,</span>
-            <span class="n">definition</span><span class="o">=</span><span class="s1">'RMS FMU template used only by RMS simulations. Assigning it clears rms_template.'</span><span class="p">,</span>
+            <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;RMS FMU template used only by RMS simulations. Assigning it clears rms_template.&#39;</span><span class="p">,</span>
             <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
             <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">],</span>
         <span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span>
-            <span class="n">prop_name</span><span class="o">=</span><span class="s1">'emt_fmu_template'</span><span class="p">,</span>
-            <span class="n">units</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span>
+            <span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;emt_fmu_template&#39;</span><span class="p">,</span>
+            <span class="n">units</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
             <span class="n">tpe</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">FmuTemplateDevice</span><span class="p">,</span>
-            <span class="n">definition</span><span class="o">=</span><span class="s1">'EMT FMU template used only by EMT simulations. Assigning it clears emt_template.'</span><span class="p">,</span>
+            <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;EMT FMU template used only by EMT simulations. Assigning it clears emt_template.&#39;</span><span class="p">,</span>
             <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
             <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">],</span>
         <span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span>
-            <span class="n">prop_name</span><span class="o">=</span><span class="s1">'rms_fmu_import_config'</span><span class="p">,</span>
-            <span class="n">units</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span>
+            <span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;rms_fmu_import_config&#39;</span><span class="p">,</span>
+            <span class="n">units</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
             <span class="n">tpe</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span>
-            <span class="n">definition</span><span class="o">=</span><span class="s1">'Serialized FMU Co-Simulation RMS configuration'</span><span class="p">,</span>
+            <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Serialized FMU Co-Simulation RMS configuration&#39;</span><span class="p">,</span>
             <span class="n">display</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">],</span>
         <span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span>
-            <span class="n">prop_name</span><span class="o">=</span><span class="s1">'emt_fmu_import_config'</span><span class="p">,</span>
-            <span class="n">units</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span>
+            <span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;emt_fmu_import_config&#39;</span><span class="p">,</span>
+            <span class="n">units</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
             <span class="n">tpe</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span>
-            <span class="n">definition</span><span class="o">=</span><span class="s1">'Serialized FMU Co-Simulation EMT configuration'</span><span class="p">,</span>
+            <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Serialized FMU Co-Simulation EMT configuration&#39;</span><span class="p">,</span>
             <span class="n">display</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">],</span>
         <span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span>
-            <span class="n">prop_name</span><span class="o">=</span><span class="s1">'rms_fmu_me_import_config'</span><span class="p">,</span>
-            <span class="n">units</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span>
+            <span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;rms_fmu_me_import_config&#39;</span><span class="p">,</span>
+            <span class="n">units</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
             <span class="n">tpe</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span>
-            <span class="n">definition</span><span class="o">=</span><span class="s1">'Serialized FMU Model Exchange RMS configuration'</span><span class="p">,</span>
+            <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Serialized FMU Model Exchange RMS configuration&#39;</span><span class="p">,</span>
             <span class="n">display</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">],</span>
         <span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span>
-            <span class="n">prop_name</span><span class="o">=</span><span class="s1">'emt_fmu_me_import_config'</span><span class="p">,</span>
-            <span class="n">units</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span>
+            <span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;emt_fmu_me_import_config&#39;</span><span class="p">,</span>
+            <span class="n">units</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
             <span class="n">tpe</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span>
-            <span class="n">definition</span><span class="o">=</span><span class="s1">'Serialized FMU Model Exchange EMT configuration'</span><span class="p">,</span>
+            <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Serialized FMU Model Exchange EMT configuration&#39;</span><span class="p">,</span>
             <span class="n">display</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">],</span>
         <span class="p">),</span>
@@ -233,7 +238,7 @@
                  <span class="n">code</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
                  <span class="n">device_type</span><span class="p">:</span> <span class="n">DeviceType</span><span class="p">,</span>
                  <span class="n">build_status</span><span class="p">:</span> <span class="n">BuildStatus</span> <span class="o">=</span> <span class="n">BuildStatus</span><span class="o">.</span><span class="n">Commissioned</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Build one dynamic-capable device shell.</span>
 
 <span class="sd">        :param name: Device display name.</span>
@@ -242,7 +247,7 @@
 <span class="sd">        :param device_type: Concrete device type.</span>
 <span class="sd">        :param build_status: Build lifecycle state.</span>
 <span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="c1"># The physical-device parent owns the common metadata required by every</span>
         <span class="c1"># network element, so it must be initialized before any dynamic state is</span>
@@ -263,58 +268,63 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_rms_model</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_rms_template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_template</span><span class="p">:</span> <span class="n">FmuTemplate</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_import_config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_me_import_config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_import_config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_me_import_config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
 
         <span class="c1"># EMT state mirrors the RMS structure so both domains can be managed</span>
         <span class="c1"># independently while exposing the same lifecycle to callers.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_emt_model</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_emt_template</span><span class="p">:</span> <span class="n">EmtModelTemplate</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_template</span><span class="p">:</span> <span class="n">FmuTemplate</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_import_config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_me_import_config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_import_config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_me_import_config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_clear_rms_fmu_config</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Clear all serialized RMS FMU runtime configurations.</span>
 
 <span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="c1"># Clearing both serialized forms prevents stale runtime settings from</span>
         <span class="c1"># surviving after the assigned FMU source changes.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_import_config</span> <span class="o">=</span> <span class="s2">""</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_me_import_config</span> <span class="o">=</span> <span class="s2">""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_import_config</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_me_import_config</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_clear_emt_fmu_config</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Clear all serialized EMT FMU runtime configurations.</span>
 
 <span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="c1"># Clearing both serialized forms prevents stale runtime settings from</span>
         <span class="c1"># surviving after the assigned FMU source changes.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_import_config</span> <span class="o">=</span> <span class="s2">""</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_me_import_config</span> <span class="o">=</span> <span class="s2">""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_import_config</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_me_import_config</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_apply_rms_fmu_template</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">template</span><span class="p">:</span> <span class="n">FmuTemplate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Copy the symbolic RMS shell and serialized FMU configuration from a reusable template.</span>
 
 <span class="sd">        :param template: Reusable FMU template.</span>
 <span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="c1"># Native templates and FMU templates are mutually exclusive sources for</span>
         <span class="c1"># the runtime model, so assigning one must clear the other.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_rms_template</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_clear_rms_fmu_config</span><span class="p">()</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">auto_update_enabled</span><span class="p">:</span>
-            <span class="c1"># The template block is normalized before duplication so the device</span>
-            <span class="c1"># receives a self-contained shell with consistent symbolic wiring.</span>
-            <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">unify_blocks</span><span class="p">()</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">rms_model</span> <span class="o">=</span> <span class="n">duplicate_block</span><span class="p">(</span><span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_factory</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_factory</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="c1"># A standalone device retains the reusable source until its</span>
+                <span class="c1"># owning circuit injects the shared symbolic namespace.</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># The template block is normalized before duplication so the device</span>
+                <span class="c1"># receives a self-contained shell with consistent symbolic wiring.</span>
+                <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">unify_blocks</span><span class="p">()</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">rms_model</span> <span class="o">=</span> <span class="n">duplicate_block</span><span class="p">(</span><span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_factory</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">pass</span>
 
@@ -326,25 +336,31 @@
             <span class="k">if</span> <span class="n">template</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">FmuTemplateMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_me_import_config</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">serialized_config</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported FMU template mode </span><span class="si">{</span><span class="n">template</span><span class="o">.</span><span class="n">mode</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported FMU template mode </span><span class="si">{</span><span class="n">template</span><span class="o">.</span><span class="n">mode</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_apply_emt_fmu_template</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">template</span><span class="p">:</span> <span class="n">FmuTemplate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Copy the symbolic EMT shell and serialized FMU configuration from a reusable template.</span>
 
 <span class="sd">        :param template: Reusable FMU template.</span>
 <span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="c1"># Native templates and FMU templates are mutually exclusive sources for</span>
         <span class="c1"># the runtime model, so assigning one must clear the other.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_emt_template</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_clear_emt_fmu_config</span><span class="p">()</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">auto_update_enabled</span><span class="p">:</span>
-            <span class="c1"># The template block is normalized before duplication so the device</span>
-            <span class="c1"># receives a self-contained shell with consistent symbolic wiring.</span>
-            <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">unify_blocks</span><span class="p">()</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">emt_model</span> <span class="o">=</span> <span class="n">duplicate_block</span><span class="p">(</span><span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_factory</span><span class="p">)</span>
+            <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_factory</span>
+            <span class="k">if</span> <span class="n">var_factory</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="c1"># A standalone device retains the reusable source until its</span>
+                <span class="c1"># owning circuit injects the shared symbolic namespace.</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># The template block is normalized before duplication so the device</span>
+                <span class="c1"># receives a self-contained shell with consistent symbolic wiring.</span>
+                <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">unify_blocks</span><span class="p">()</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">emt_model</span> <span class="o">=</span> <span class="n">duplicate_block</span><span class="p">(</span><span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="p">,</span> <span class="n">var_factory</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">pass</span>
 
@@ -356,81 +372,124 @@
             <span class="k">if</span> <span class="n">template</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">FmuTemplateMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_me_import_config</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">serialized_config</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported FMU template mode </span><span class="si">{</span><span class="n">template</span><span class="o">.</span><span class="n">mode</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported FMU template mode </span><span class="si">{</span><span class="n">template</span><span class="o">.</span><span class="n">mode</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
 <div class="viewcode-block" id="DynamicDevice.set_var_factory">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_parent.DynamicDevice.set_var_factory">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">set_var_factory</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Store the shared variable factory used by RMS and EMT symbolic blocks.</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Attach the shared factory and complete standalone template assignments.</span>
 
 <span class="sd">        :param val: Shared variable factory.</span>
 <span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">VarFactory</span><span class="p">):</span>
+            <span class="c1"># Only the first circuit attachment can complete a template assignment</span>
+            <span class="c1"># deferred while the device was standalone. Later rebinding operations</span>
+            <span class="c1"># must preserve the already materialized or persisted runtime blocks.</span>
+            <span class="n">materialize_templates</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_factory</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">auto_update_enabled</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_var_factory</span> <span class="o">=</span> <span class="n">val</span>
+
+            <span class="k">if</span> <span class="n">materialize_templates</span><span class="p">:</span>
+                <span class="c1"># Copies and loaded devices may already own a valid executable</span>
+                <span class="c1"># block even though their factory pointer is attached afterward.</span>
+                <span class="c1"># Only an empty shell identifies a deferred template assignment.</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rms_model</span><span class="o">.</span><span class="n">empty</span><span class="p">():</span>
+                    <span class="n">rms_template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rms_template</span>
+                    <span class="n">rms_fmu_template</span><span class="p">:</span> <span class="n">FmuTemplate</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_template</span>
+                    <span class="k">if</span> <span class="n">rms_template</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">rms_template</span> <span class="o">=</span> <span class="n">rms_template</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="n">rms_fmu_template</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">rms_fmu_template</span> <span class="o">=</span> <span class="n">rms_fmu_template</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_model</span><span class="o">.</span><span class="n">empty</span><span class="p">():</span>
+                    <span class="n">emt_template</span><span class="p">:</span> <span class="n">EmtModelTemplate</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_template</span>
+                    <span class="n">emt_fmu_template</span><span class="p">:</span> <span class="n">FmuTemplate</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_template</span>
+                    <span class="k">if</span> <span class="n">emt_template</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">emt_template</span> <span class="o">=</span> <span class="n">emt_template</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="n">emt_fmu_template</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">emt_fmu_template</span> <span class="o">=</span> <span class="n">emt_fmu_template</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"VarFactory cannot accept </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;VarFactory cannot accept </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
 
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rms_model</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Block</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Return the RMS symbolic model.</span>
 
 <span class="sd">        :return: RMS symbolic block.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rms_model</span>
 
     <span class="nd">@rms_model</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rms_model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="n">Block</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Store the RMS symbolic model.</span>
 
 <span class="sd">        :param val: RMS symbolic block.</span>
 <span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">Block</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_rms_model</span> <span class="o">=</span> <span class="n">val</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"RMS model cannot accept </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;RMS model cannot accept </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">emt_model</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Block</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Return the EMT symbolic model.</span>
 
 <span class="sd">        :return: EMT symbolic block.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_model</span>
 
     <span class="nd">@emt_model</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">emt_model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="n">Block</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Store the EMT symbolic model.</span>
 
 <span class="sd">        :param val: EMT symbolic block.</span>
 <span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">Block</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_emt_model</span> <span class="o">=</span> <span class="n">val</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"EMT model cannot accept </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;EMT model cannot accept </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rms_template</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Return the assigned native RMS template.</span>
 
 <span class="sd">        :return: RMS template or ``None``.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rms_template</span>
 
     <span class="nd">@rms_template</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rms_template</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Assign the template and instantiate the RMS model on network devices.</span>
+
+<span class="sd">        Cable Systems retain the template for their connected branches.</span>
+
+<span class="sd">        :param val: Reusable template, or None to clear its assignment.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">RmsModelTemplate</span><span class="p">):</span>
             <span class="c1"># Native template assignment clears any FMU assignment because the</span>
             <span class="c1"># device must derive its RMS model from exactly one template source.</span>
@@ -438,13 +497,25 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_template</span> <span class="o">=</span> <span class="kc">None</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_clear_rms_fmu_config</span><span class="p">()</span>
 
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">auto_update_enabled</span><span class="p">:</span>
-                <span class="c1"># Duplicating the template avoids mutating shared library blocks,</span>
-                <span class="c1"># and bus variables are rebound to this specific device instance.</span>
-                <span class="n">rms_mdl</span> <span class="o">=</span> <span class="n">duplicate_block</span><span class="p">(</span><span class="n">val</span><span class="o">.</span><span class="n">block</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_factory</span><span class="p">)</span>
-                <span class="n">rms_mdl</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">val</span><span class="o">.</span><span class="n">name</span>
-                <span class="n">connect_bus_variables_rms</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rms_mdl</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_factory</span><span class="p">)</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">rms_model</span> <span class="o">=</span> <span class="n">rms_mdl</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">auto_update_enabled</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">device_type</span> <span class="o">!=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">UnderGroundLineDevice</span><span class="p">:</span>
+                <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_factory</span>
+                <span class="k">if</span> <span class="n">var_factory</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="c1"># Materialization is deferred until the device joins a circuit.</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="c1"># Duplicating the template avoids mutating shared library blocks,</span>
+                    <span class="c1"># and bus variables are rebound to this specific device instance.</span>
+                    <span class="n">rms_mdl</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">duplicate_block</span><span class="p">(</span>
+                        <span class="n">block</span><span class="o">=</span><span class="n">val</span><span class="o">.</span><span class="n">block</span><span class="p">,</span>
+                        <span class="n">var_factory</span><span class="o">=</span><span class="n">var_factory</span><span class="p">,</span>
+                        <span class="n">preserve_external_network_connections</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                        <span class="n">copy_diagram</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="p">)</span>
+                    <span class="n">rms_mdl</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">val</span><span class="o">.</span><span class="n">name</span>
+                    <span class="n">connect_bus_variables_rms</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rms_mdl</span><span class="p">,</span> <span class="n">var_factory</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">rms_model</span> <span class="o">=</span> <span class="n">rms_mdl</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
 
         <span class="k">elif</span> <span class="n">val</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># Clearing the native template removes the editor-facing assignment</span>
@@ -452,19 +523,26 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">_rms_template</span> <span class="o">=</span> <span class="kc">None</span>
             <span class="c1"># self.rms_model = Block()</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"RMS template cannot accept </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;RMS template cannot accept </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">emt_template</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EmtModelTemplate</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Return the assigned native EMT template.</span>
 
 <span class="sd">        :return: EMT template or ``None``.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_template</span>
 
     <span class="nd">@emt_template</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">emt_template</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="n">EmtModelTemplate</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Assign the template and instantiate the EMT model on network devices.</span>
+
+<span class="sd">        Cable Systems retain the template for their connected branches.</span>
+
+<span class="sd">        :param val: Reusable template, or None to clear its assignment.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">EmtModelTemplate</span><span class="p">):</span>
             <span class="c1"># Native template assignment clears any FMU assignment because the</span>
             <span class="c1"># device must derive its EMT model from exactly one template source.</span>
@@ -472,19 +550,30 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_template</span> <span class="o">=</span> <span class="kc">None</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_clear_emt_fmu_config</span><span class="p">()</span>
 
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">auto_update_enabled</span><span class="p">:</span>
-                <span class="c1"># Duplicating the template avoids mutating shared library blocks,</span>
-                <span class="c1"># and bus variables are rebound to this specific device instance.</span>
-                <span class="c1"># The attachment normalizers read ``self.emt_model`` while they</span>
-                <span class="c1"># rebuild the saved root contract, so publish the new block</span>
-                <span class="c1"># before attaching it to the buses.</span>
-                <span class="n">emt_mdl</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">duplicate_block</span><span class="p">(</span><span class="n">val</span><span class="o">.</span><span class="n">block</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_factory</span><span class="p">)</span>
-                <span class="n">emt_mdl</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">val</span><span class="o">.</span><span class="n">name</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">emt_model</span> <span class="o">=</span> <span class="n">emt_mdl</span>
-                <span class="n">connect_bus_variables_emt</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
-                                          <span class="n">emt_mdl</span><span class="p">,</span>
-                                          <span class="bp">self</span><span class="o">.</span><span class="n">_var_factory</span><span class="p">,</span>
-                                          <span class="n">allow_deferred_connection</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">auto_update_enabled</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">device_type</span> <span class="o">!=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">UnderGroundLineDevice</span><span class="p">:</span>
+                <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_factory</span>
+                <span class="k">if</span> <span class="n">var_factory</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="c1"># Materialization is deferred until the device joins a circuit.</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="c1"># Duplicating the template avoids mutating shared library blocks,</span>
+                    <span class="c1"># and bus variables are rebound to this specific device instance.</span>
+                    <span class="c1"># The attachment normalizers read ``self.emt_model`` while they</span>
+                    <span class="c1"># rebuild the saved root contract, so publish the new block</span>
+                    <span class="c1"># before attaching it to the buses.</span>
+                    <span class="n">emt_mdl</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">duplicate_block</span><span class="p">(</span>
+                        <span class="n">block</span><span class="o">=</span><span class="n">val</span><span class="o">.</span><span class="n">block</span><span class="p">,</span>
+                        <span class="n">var_factory</span><span class="o">=</span><span class="n">var_factory</span><span class="p">,</span>
+                        <span class="n">copy_diagram</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="p">)</span>
+                    <span class="n">emt_mdl</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">val</span><span class="o">.</span><span class="n">name</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">emt_model</span> <span class="o">=</span> <span class="n">emt_mdl</span>
+                    <span class="n">connect_bus_variables_emt</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                                              <span class="n">emt_mdl</span><span class="p">,</span>
+                                              <span class="n">var_factory</span><span class="p">,</span>
+                                              <span class="n">allow_deferred_connection</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
         <span class="k">elif</span> <span class="n">val</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># Clearing the template makes any previously registered bus endpoint</span>
             <span class="c1"># stale because the device no longer guarantees that its current EMT</span>
@@ -492,153 +581,153 @@
             <span class="c1"># unregister_connected_emt_model_from_attached_buses(device=self)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_emt_template</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"EMT template cannot accept </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;EMT template cannot accept </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rms_fmu_template</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmuTemplate</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get the reusable FMU template assigned to the RMS domain.</span>
 
 <span class="sd">        :return: RMS FMU template when available.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_template</span>
 
     <span class="nd">@rms_fmu_template</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rms_fmu_template</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="n">FmuTemplate</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Set the reusable FMU template assigned to the RMS domain.</span>
 
 <span class="sd">        :param val: RMS FMU template or ``None``.</span>
 <span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">FmuTemplate</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">val</span><span class="o">.</span><span class="n">domain</span> <span class="o">==</span> <span class="n">FmuTemplateDomain</span><span class="o">.</span><span class="n">RMS</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_template</span> <span class="o">=</span> <span class="n">val</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_apply_rms_fmu_template</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"RMS FMU template must declare the RMS domain, got </span><span class="si">{</span><span class="n">val</span><span class="o">.</span><span class="n">domain</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;RMS FMU template must declare the RMS domain, got </span><span class="si">{</span><span class="n">val</span><span class="o">.</span><span class="n">domain</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">val</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_template</span> <span class="o">=</span> <span class="kc">None</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_clear_rms_fmu_config</span><span class="p">()</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"RMS FMU template cannot accept </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;RMS FMU template cannot accept </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">emt_fmu_template</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmuTemplate</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get the reusable FMU template assigned to the EMT domain.</span>
 
 <span class="sd">        :return: EMT FMU template when available.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_template</span>
 
     <span class="nd">@emt_fmu_template</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">emt_fmu_template</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="n">FmuTemplate</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Set the reusable FMU template assigned to the EMT domain.</span>
 
 <span class="sd">        :param val: EMT FMU template or ``None``.</span>
 <span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">FmuTemplate</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">val</span><span class="o">.</span><span class="n">domain</span> <span class="o">==</span> <span class="n">FmuTemplateDomain</span><span class="o">.</span><span class="n">EMT</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_template</span> <span class="o">=</span> <span class="n">val</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_apply_emt_fmu_template</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"EMT FMU template must declare the EMT domain, got </span><span class="si">{</span><span class="n">val</span><span class="o">.</span><span class="n">domain</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;EMT FMU template must declare the EMT domain, got </span><span class="si">{</span><span class="n">val</span><span class="o">.</span><span class="n">domain</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">val</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_template</span> <span class="o">=</span> <span class="kc">None</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_clear_emt_fmu_config</span><span class="p">()</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"EMT FMU template cannot accept </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;EMT FMU template cannot accept </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rms_fmu_import_config</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get the serialized RMS FMU Co-Simulation configuration.</span>
 
 <span class="sd">        :return: Serialized configuration text.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_import_config</span>
 
     <span class="nd">@rms_fmu_import_config</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rms_fmu_import_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Store the serialized RMS FMU Co-Simulation configuration.</span>
 
 <span class="sd">        :param val: Serialized configuration text.</span>
 <span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_import_config</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">emt_fmu_import_config</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get the serialized EMT FMU Co-Simulation configuration.</span>
 
 <span class="sd">        :return: Serialized configuration text.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_import_config</span>
 
     <span class="nd">@emt_fmu_import_config</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">emt_fmu_import_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Store the serialized EMT FMU Co-Simulation configuration.</span>
 
 <span class="sd">        :param val: Serialized configuration text.</span>
 <span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_import_config</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rms_fmu_me_import_config</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get the serialized RMS FMU Model Exchange configuration.</span>
 
 <span class="sd">        :return: Serialized configuration text.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_me_import_config</span>
 
     <span class="nd">@rms_fmu_me_import_config</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rms_fmu_me_import_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Store the serialized RMS FMU Model Exchange configuration.</span>
 
 <span class="sd">        :param val: Serialized configuration text.</span>
 <span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_rms_fmu_me_import_config</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">emt_fmu_me_import_config</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get the serialized EMT FMU Model Exchange configuration.</span>
 
 <span class="sd">        :return: Serialized configuration text.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_me_import_config</span>
 
     <span class="nd">@emt_fmu_me_import_config</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">emt_fmu_me_import_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Store the serialized EMT FMU Model Exchange configuration.</span>
 
 <span class="sd">        :param val: Serialized configuration text.</span>
 <span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_emt_fmu_me_import_config</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">val</span><span class="p">)</span></div>
 

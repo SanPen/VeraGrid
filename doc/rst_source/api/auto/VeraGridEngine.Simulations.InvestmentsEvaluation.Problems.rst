@@ -28,6 +28,14 @@ VeraGridEngine.Simulations.InvestmentsEvaluation.Problems.linear\_opf\_ts\_probl
    :show-inheritance:
    :undoc-members:
 
+VeraGridEngine.Simulations.InvestmentsEvaluation.Problems.opf\_then\_power\_flow\_ts\_problem module
+----------------------------------------------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Simulations.InvestmentsEvaluation.Problems.opf_then_power_flow_ts_problem
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.Simulations.InvestmentsEvaluation.Problems.power\_flow\_problem module
 -------------------------------------------------------------------------------------
 

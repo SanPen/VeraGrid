@@ -29,20 +29,20 @@ def run_cgmes_to_raw(import_path: str | list[str], export_fname: str) -> None:
     )
 
     circuit = gce.FileOpen(file_name=import_path, options=file_open_options).open()
-    numerical_circuit_1 = gce.compile_numerical_circuit_at(circuit)
+    numerical_circuit_1 = gce.compile_numerical_circuit_at(circuit, scn_idx=0)
 
     for index, bus in enumerate(circuit.buses):
         bus.code = f"{index + 1}"
 
     power_flow_options = PowerFlowOptions()
-    power_flow_results_1 = gce.power_flow(circuit, power_flow_options)
+    power_flow_results_1 = gce.power_flow(circuit, power_flow_options, scn_idx=0)
 
     pf_session_data = DriverToSave(name="powerflow results",
                                    tpe=SimulationTypes.PowerFlow_run,
                                    results=power_flow_results_1,
                                    logger=logger)
 
-    save_options = FileSavingOptions(file_type=FileType.PSSE_raw)
+    save_options = FileSavingOptions(file_type=FileType.PSSE_raw, scn_idx=0)
     save_options.sessions_data.append(pf_session_data)
 
     raw_export = FileSave(circuit=circuit,
@@ -54,8 +54,8 @@ def run_cgmes_to_raw(import_path: str | list[str], export_fname: str) -> None:
         file_name=export_fname,
         options=FileOpenOptions(file_type=FileType.PSSE_raw),
     ).open()
-    numerical_circuit_2 = gce.compile_numerical_circuit_at(circuit_2)
-    power_flow_results_2 = gce.power_flow(circuit_2, power_flow_options)
+    numerical_circuit_2 = gce.compile_numerical_circuit_at(circuit_2, scn_idx=0)
+    power_flow_results_2 = gce.power_flow(circuit_2, power_flow_options, scn_idx=0)
 
     circuits_match, circuit_logger = circuit.compare_circuits(circuit_2)
     if not circuits_match:

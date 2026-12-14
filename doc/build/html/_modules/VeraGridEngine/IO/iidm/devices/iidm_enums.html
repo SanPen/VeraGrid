@@ -1,0 +1,273 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.iidm.devices.iidm_enums &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.iidm.devices.iidm_enums</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.iidm.devices.iidm_enums</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+
+
+<div class="viewcode-block" id="TopologyKind">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_enums.TopologyKind">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">TopologyKind</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;IIDM voltage level topology kind.&quot;&quot;&quot;</span>
+    <span class="n">BUS_BREAKER</span> <span class="o">=</span> <span class="s2">&quot;BUS_BREAKER&quot;</span>
+    <span class="n">NODE_BREAKER</span> <span class="o">=</span> <span class="s2">&quot;NODE_BREAKER&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="SwitchKind">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_enums.SwitchKind">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SwitchKind</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;IIDM switch kind.&quot;&quot;&quot;</span>
+    <span class="n">BREAKER</span> <span class="o">=</span> <span class="s2">&quot;BREAKER&quot;</span>
+    <span class="n">DISCONNECTOR</span> <span class="o">=</span> <span class="s2">&quot;DISCONNECTOR&quot;</span>
+    <span class="n">LOAD_BREAK_SWITCH</span> <span class="o">=</span> <span class="s2">&quot;LOAD_BREAK_SWITCH&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="EnergySource">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_enums.EnergySource">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EnergySource</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;IIDM generator energy source.&quot;&quot;&quot;</span>
+    <span class="n">HYDRO</span> <span class="o">=</span> <span class="s2">&quot;HYDRO&quot;</span>
+    <span class="n">NUCLEAR</span> <span class="o">=</span> <span class="s2">&quot;NUCLEAR&quot;</span>
+    <span class="n">WIND</span> <span class="o">=</span> <span class="s2">&quot;WIND&quot;</span>
+    <span class="n">THERMAL</span> <span class="o">=</span> <span class="s2">&quot;THERMAL&quot;</span>
+    <span class="n">SOLAR</span> <span class="o">=</span> <span class="s2">&quot;SOLAR&quot;</span>
+    <span class="n">OTHER</span> <span class="o">=</span> <span class="s2">&quot;OTHER&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="LoadType">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_enums.LoadType">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LoadType</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;IIDM load type.&quot;&quot;&quot;</span>
+    <span class="n">UNDEFINED</span> <span class="o">=</span> <span class="s2">&quot;UNDEFINED&quot;</span>
+    <span class="n">AUXILIARY</span> <span class="o">=</span> <span class="s2">&quot;AUXILIARY&quot;</span>
+    <span class="n">FICTITIOUS</span> <span class="o">=</span> <span class="s2">&quot;FICTITIOUS&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="RatioRegulationMode">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_enums.RatioRegulationMode">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RatioRegulationMode</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;IIDM ratio tap changer regulation mode.&quot;&quot;&quot;</span>
+    <span class="n">VOLTAGE</span> <span class="o">=</span> <span class="s2">&quot;VOLTAGE&quot;</span>
+    <span class="n">REACTIVE_POWER</span> <span class="o">=</span> <span class="s2">&quot;REACTIVE_POWER&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="PhaseRegulationMode">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_enums.PhaseRegulationMode">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PhaseRegulationMode</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;IIDM phase tap changer regulation mode.&quot;&quot;&quot;</span>
+    <span class="n">CURRENT_LIMITER</span> <span class="o">=</span> <span class="s2">&quot;CURRENT_LIMITER&quot;</span>
+    <span class="n">ACTIVE_POWER_CONTROL</span> <span class="o">=</span> <span class="s2">&quot;ACTIVE_POWER_CONTROL&quot;</span>
+    <span class="n">FIXED_TAP</span> <span class="o">=</span> <span class="s2">&quot;FIXED_TAP&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="StaticVarCompensatorRegulationMode">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_enums.StaticVarCompensatorRegulationMode">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">StaticVarCompensatorRegulationMode</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;IIDM SVC regulation mode.&quot;&quot;&quot;</span>
+    <span class="n">VOLTAGE</span> <span class="o">=</span> <span class="s2">&quot;VOLTAGE&quot;</span>
+    <span class="n">REACTIVE_POWER</span> <span class="o">=</span> <span class="s2">&quot;REACTIVE_POWER&quot;</span>
+    <span class="n">OFF</span> <span class="o">=</span> <span class="s2">&quot;OFF&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="ConvertersMode">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_enums.ConvertersMode">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ConvertersMode</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;IIDM HVDC line converters operating mode.&quot;&quot;&quot;</span>
+    <span class="n">SIDE_1_RECTIFIER_SIDE_2_INVERTER</span> <span class="o">=</span> <span class="s2">&quot;SIDE_1_RECTIFIER_SIDE_2_INVERTER&quot;</span>
+    <span class="n">SIDE_1_INVERTER_SIDE_2_RECTIFIER</span> <span class="o">=</span> <span class="s2">&quot;SIDE_1_INVERTER_SIDE_2_RECTIFIER&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="Side">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_enums.Side">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Side</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;IIDM terminal side.&quot;&quot;&quot;</span>
+    <span class="n">ONE</span> <span class="o">=</span> <span class="s2">&quot;ONE&quot;</span>
+    <span class="n">TWO</span> <span class="o">=</span> <span class="s2">&quot;TWO&quot;</span>
+    <span class="n">THREE</span> <span class="o">=</span> <span class="s2">&quot;THREE&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="ShuntModelType">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_enums.ShuntModelType">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ShuntModelType</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;IIDM shunt compensator model type.&quot;&quot;&quot;</span>
+    <span class="n">LINEAR</span> <span class="o">=</span> <span class="s2">&quot;LINEAR&quot;</span>
+    <span class="n">NON_LINEAR</span> <span class="o">=</span> <span class="s2">&quot;NON_LINEAR&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="AcDcConverterControlMode">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_enums.AcDcConverterControlMode">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AcDcConverterControlMode</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;IIDM detailed AC/DC converter control mode.&quot;&quot;&quot;</span>
+    <span class="n">P_PCC</span> <span class="o">=</span> <span class="s2">&quot;P_PCC&quot;</span>
+    <span class="n">V_DC</span> <span class="o">=</span> <span class="s2">&quot;V_DC&quot;</span>
+    <span class="n">P_PCC_DROOP</span> <span class="o">=</span> <span class="s2">&quot;P_PCC_DROOP&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="LineCommutatedConverterReactiveModel">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_enums.LineCommutatedConverterReactiveModel">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LineCommutatedConverterReactiveModel</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;IIDM detailed LCC converter reactive model.&quot;&quot;&quot;</span>
+    <span class="n">FIXED_POWER_FACTOR</span> <span class="o">=</span> <span class="s2">&quot;FIXED_POWER_FACTOR&quot;</span>
+    <span class="n">CALCULATED_POWER_FACTOR</span> <span class="o">=</span> <span class="s2">&quot;CALCULATED_POWER_FACTOR&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="LimitType">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_enums.LimitType">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LimitType</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;IIDM operational limit type.&quot;&quot;&quot;</span>
+    <span class="n">CURRENT</span> <span class="o">=</span> <span class="s2">&quot;CURRENT&quot;</span>
+    <span class="n">ACTIVE_POWER</span> <span class="o">=</span> <span class="s2">&quot;ACTIVE_POWER&quot;</span>
+    <span class="n">APPARENT_POWER</span> <span class="o">=</span> <span class="s2">&quot;APPARENT_POWER&quot;</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

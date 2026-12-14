@@ -1,0 +1,799 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Utils.Symbolic.rms_measurements_functions &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Utils.Symbolic.rms_measurements_functions</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Utils.Symbolic.rms_measurements_functions</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.001--.0-</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Tuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlockType</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ALL_DEV_TYPES</span>
+
+<span class="n">measurement_vars_dict_rms</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"dc_bus"</span><span class="p">:</span> <span class="p">{</span><span class="n">BlockType</span><span class="o">.</span><span class="n">MEASUREMENTS_VOLTAGE_FROM_DC</span><span class="p">:</span> <span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UR</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">U</span><span class="p">,</span>
+                                                                                 <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URf</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Uf</span><span class="p">,</span>
+                                                                                 <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URt</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Ut</span><span class="p">],</span>
+                                        <span class="n">BlockType</span><span class="o">.</span><span class="n">MEASUREMENTS_CURRENT_FROM_DC</span><span class="p">:</span> <span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">I_DC</span><span class="p">,</span>
+                                                                            <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">If_dc</span><span class="p">,</span>
+                                                                            <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">It_dc</span><span class="p">],</span>
+                                        <span class="n">BlockType</span><span class="o">.</span><span class="n">MEASUREMENTS_VOLTAGE_ANGLE</span><span class="p">:</span> <span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vdc</span><span class="p">,</span>
+                                                                          <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vf_dc</span><span class="p">,</span>
+                                                                          <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vt_dc</span><span class="p">],</span>
+                                        <span class="n">BlockType</span><span class="o">.</span><span class="n">MEASUREMENTS_P_Q</span><span class="p">:</span> <span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">,</span>
+                                                                 <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Pf</span><span class="p">,</span>
+                                                                 <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Pt</span><span class="p">]</span>
+
+                                        <span class="p">},</span>
+
+                             <span class="s2">"a_c_bus"</span><span class="p">:</span> <span class="p">{</span><span class="n">BlockType</span><span class="o">.</span><span class="n">MEASUREMENTS_VOLTAGE_FROM_POLAR</span><span class="p">:</span> <span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">U</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Uf</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Ut</span><span class="p">,</span>
+                                                                             <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UR</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UI</span><span class="p">,</span>
+                                                                             <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URf</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UIf</span><span class="p">,</span>
+                                                                             <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URt</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UIt</span><span class="p">,</span>
+                                                                             <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UR_A</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UR_B</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UR_C</span><span class="p">,</span>
+                                                                             <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UI_A</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UI_B</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UI_C</span><span class="p">,</span>
+                                                                             <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URf_A</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URf_B</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URf_C</span><span class="p">,</span>
+                                                                             <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UIf_A</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UIf_B</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UIf_C</span><span class="p">,</span>
+                                                                             <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URt_A</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URt_B</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URt_C</span><span class="p">,</span>
+                                                                             <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UIt_A</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UIt_B</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UIt_C</span><span class="p">],</span>
+                                      <span class="n">BlockType</span><span class="o">.</span><span class="n">MEASUREMENTS_PLL</span><span class="p">:</span> <span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">COSPHI</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">SINPHI</span><span class="p">,</span>
+                                                                   <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">COSPHIf</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">SINPHIf</span><span class="p">,</span>
+                                                                   <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">COSPHIt</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">SINPHIt</span><span class="p">],</span>
+                                      <span class="n">BlockType</span><span class="o">.</span><span class="n">MEASUREMENTS_CURRENT_FROM_PQ</span><span class="p">:</span> <span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">IR</span><span class="p">,</span>
+                                                                               <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">II</span><span class="p">,</span>
+                                                                               <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">IR_B</span><span class="p">,</span>
+                                                                               <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">IR_C</span><span class="p">,</span>
+                                                                               <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">II_B</span><span class="p">,</span>
+                                                                               <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">II_C</span><span class="p">],</span>
+                                     <span class="n">BlockType</span><span class="o">.</span><span class="n">MEASUREMENTS_VOLTAGE_ANGLE</span><span class="p">:</span> <span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vm</span><span class="p">,</span>
+                                                                            <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Va</span><span class="p">,</span>
+                                                                            <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vmf</span><span class="p">,</span>
+                                                                            <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vaf</span><span class="p">,</span>
+                                                                            <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vmt</span><span class="p">,</span>
+                                                                            <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vat</span><span class="p">],</span>
+
+                                     <span class="n">BlockType</span><span class="o">.</span><span class="n">MEASUREMENTS_P_Q</span><span class="p">:</span> <span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">,</span>
+                                                                  <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Q</span><span class="p">,</span>
+                                                                  <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Pf</span><span class="p">,</span>
+                                                                  <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Qf</span><span class="p">,</span>
+                                                                  <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Pt</span><span class="p">,</span>
+                                                                  <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Qt</span><span class="p">]</span>
+                                     <span class="p">}}</span>
+
+<span class="n">measurement_vars_dict_emt</span><span class="o">=</span> <span class="p">{</span><span class="s2">"dc_bus"</span><span class="p">:</span> <span class="p">{},</span>
+                             <span class="s2">"a_c_bus"</span><span class="p">:</span> <span class="p">{</span><span class="n">BlockType</span><span class="o">.</span><span class="n">MEASUREMENTS_VOLTAGE_ANGLE</span><span class="p">:</span> <span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vm</span><span class="p">,</span>
+                                                                            <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Va</span><span class="p">,</span>
+                                                                            <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vmf</span><span class="p">,</span>
+                                                                            <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vaf</span><span class="p">,</span>
+                                                                            <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vmt</span><span class="p">,</span>
+                                                                            <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vat</span><span class="p">],}}</span>
+
+<div class="viewcode-block" id="find_measurements_for_inputs_group">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.rms_measurements_functions.find_measurements_for_inputs_group">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">find_measurements_for_inputs_group</span><span class="p">(</span><span class="n">bus</span><span class="p">:</span> <span class="n">ALL_DEV_TYPES</span><span class="p">,</span> <span class="n">inputs</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">BlockType</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    returns the types of measurements blocks needed and input variables sorted by type</span>
+<span class="sd">    :param self:</span>
+<span class="sd">    :type self:</span>
+<span class="sd">    :PARAM bus:</span>
+<span class="sd">    :param inputs:</span>
+<span class="sd">    :type inputs:</span>
+<span class="sd">    :return:</span>
+<span class="sd">    :rtype:</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">bus</span><span class="o">.</span><span class="n">is_dc</span><span class="p">:</span>
+        <span class="n">needed_measurements_type</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">BlockType</span><span class="p">]</span> <span class="o">=</span> <span class="n">allocate_vars_in_corresponding_measurements_type</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">measurement_vars_dict_rms</span><span class="p">[</span><span class="s1">'dc_bus'</span><span class="p">])</span>
+
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">needed_measurements_type</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">BlockType</span><span class="p">]</span> <span class="o">=</span> <span class="n">allocate_vars_in_corresponding_measurements_type</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">measurement_vars_dict_rms</span><span class="p">[</span><span class="s1">'a_c_bus'</span><span class="p">])</span>
+
+    <span class="k">return</span> <span class="n">needed_measurements_type</span></div>
+
+
+<div class="viewcode-block" id="allocate_vars_in_corresponding_measurements_type">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.rms_measurements_functions.allocate_vars_in_corresponding_measurements_type">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">allocate_vars_in_corresponding_measurements_type</span><span class="p">(</span><span class="n">inputs</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">],</span> <span class="n">measurements_dict</span><span class="p">:</span><span class="n">Dict</span><span class="p">[</span><span class="n">BlockType</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">BlockType</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    relates vars with the corresponding measurements block type</span>
+<span class="sd">    :param inputs:</span>
+<span class="sd">    :type inputs:</span>
+<span class="sd">    :param measurements_dict:</span>
+<span class="sd">    :type measurements_dict:</span>
+<span class="sd">    :return:</span>
+<span class="sd">    :rtype:</span>
+<span class="sd">    """</span>
+    <span class="n">needed_measurements_type</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">BlockType</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">vars_list</span> <span class="o">=</span> <span class="n">inputs</span>
+    <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">vars_list</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">measurements_type</span><span class="p">,</span> <span class="n">var_power_flow_type_list</span> <span class="ow">in</span> <span class="n">measurements_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">var</span><span class="o">.</span><span class="n">ref</span> <span class="ow">in</span> <span class="n">var_power_flow_type_list</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">measurements_type</span> <span class="ow">in</span> <span class="n">needed_measurements_type</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">needed_measurements_type</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">measurements_type</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">needed_measurements_type</span></div>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_rotate_complex_components</span><span class="p">(</span><span class="n">real_part</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">imag_part</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">angle_rad</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Expr</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Rotate one complex quantity by one fixed phase angle.</span>
+
+<span class="sd">    :param real_part: Real component.</span>
+<span class="sd">    :param imag_part: Imaginary component.</span>
+<span class="sd">    :param angle_rad: Rotation angle in radians.</span>
+<span class="sd">    :return: Rotated ``(real, imag)`` pair.</span>
+<span class="sd">    """</span>
+    <span class="n">cos_a</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle_rad</span><span class="p">))</span>
+    <span class="n">sin_a</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle_rad</span><span class="p">))</span>
+    <span class="n">rotated_real</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">real_part</span> <span class="o">*</span> <span class="n">cos_a</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">imag_part</span> <span class="o">*</span> <span class="n">sin_a</span><span class="p">)</span>
+    <span class="n">rotated_imag</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">real_part</span> <span class="o">*</span> <span class="n">sin_a</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">imag_part</span> <span class="o">*</span> <span class="n">cos_a</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">rotated_real</span><span class="p">,</span> <span class="n">rotated_imag</span>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_build_rms_pll_measurements</span><span class="p">(</span>
+        <span class="n">va</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+        <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">cos_reference</span><span class="p">:</span> <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="n">sin_reference</span><span class="p">:</span> <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Build one PLL measurement with an explicit terminal contract.</span>
+
+<span class="sd">    :param va: Physical terminal voltage angle in radians.</span>
+<span class="sd">    :param var_factory: Factory owning the generated output variables.</span>
+<span class="sd">    :param cos_reference: Reference assigned to the cosine output.</span>
+<span class="sd">    :param sin_reference: Reference assigned to the sine output.</span>
+<span class="sd">    :return: Measurement block and ordered output variables.</span>
+<span class="sd">    """</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">()</span>
+    <span class="n">cosphi</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"cosphi"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">cos_reference</span><span class="p">)</span>
+    <span class="n">sinphi</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"sinphi"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">sin_reference</span><span class="p">)</span>
+    <span class="n">variables</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">cosphi</span><span class="p">,</span> <span class="n">sinphi</span><span class="p">))</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span> <span class="o">=</span> <span class="n">variables</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span>
+        <span class="n">cosphi</span> <span class="o">-</span> <span class="n">sym</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">va</span><span class="p">),</span>
+        <span class="n">sinphi</span> <span class="o">-</span> <span class="n">sym</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">va</span><span class="p">),</span>
+    <span class="p">))</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">in_vars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">va</span><span class="p">,))</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">out_vars</span> <span class="o">=</span> <span class="n">variables</span>
+    <span class="k">return</span> <span class="n">block</span><span class="p">,</span> <span class="n">variables</span>
+
+
+<div class="viewcode-block" id="build_rms_pll_measurements">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.rms_measurements_functions.build_rms_pll_measurements">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_pll_measurements</span><span class="p">(</span><span class="n">va</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                               <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span>
+                               <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">       Build the VeraGrid RMS output set of one PLL meter.</span>
+
+<span class="sd">       :param va:</span>
+<span class="sd">       :param var_factory:</span>
+<span class="sd">       """</span>
+
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">variables</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span>
+    <span class="n">block</span><span class="p">,</span> <span class="n">variables</span> <span class="o">=</span> <span class="n">_build_rms_pll_measurements</span><span class="p">(</span>
+        <span class="n">va</span><span class="o">=</span><span class="n">va</span><span class="p">,</span>
+        <span class="n">var_factory</span><span class="o">=</span><span class="n">var_factory</span><span class="p">,</span>
+        <span class="n">cos_reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">COSPHI</span><span class="p">,</span>
+        <span class="n">sin_reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">SINPHI</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">block</span><span class="p">,</span> <span class="n">variables</span></div>
+
+
+
+<div class="viewcode-block" id="build_rms_pll_measurements_from">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.rms_measurements_functions.build_rms_pll_measurements_from">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_pll_measurements_from</span><span class="p">(</span>
+        <span class="n">va</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+        <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Build a from-terminal algebraic PLL measurement.</span>
+
+<span class="sd">    :param va: From-terminal voltage angle in radians.</span>
+<span class="sd">    :param var_factory: Factory owning the generated output variables.</span>
+<span class="sd">    :return: Measurement block and ordered output variables.</span>
+<span class="sd">    """</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">variables</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span>
+    <span class="n">block</span><span class="p">,</span> <span class="n">variables</span> <span class="o">=</span> <span class="n">_build_rms_pll_measurements</span><span class="p">(</span>
+        <span class="n">va</span><span class="o">=</span><span class="n">va</span><span class="p">,</span>
+        <span class="n">var_factory</span><span class="o">=</span><span class="n">var_factory</span><span class="p">,</span>
+        <span class="n">cos_reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">COSPHIf</span><span class="p">,</span>
+        <span class="n">sin_reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">SINPHIf</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">block</span><span class="p">,</span> <span class="n">variables</span></div>
+
+
+
+<div class="viewcode-block" id="build_rms_pll_measurements_to">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.rms_measurements_functions.build_rms_pll_measurements_to">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_pll_measurements_to</span><span class="p">(</span>
+        <span class="n">va</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+        <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Build a to-terminal algebraic PLL measurement.</span>
+
+<span class="sd">    :param va: To-terminal voltage angle in radians.</span>
+<span class="sd">    :param var_factory: Factory owning the generated output variables.</span>
+<span class="sd">    :return: Measurement block and ordered output variables.</span>
+<span class="sd">    """</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">variables</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span>
+    <span class="n">block</span><span class="p">,</span> <span class="n">variables</span> <span class="o">=</span> <span class="n">_build_rms_pll_measurements</span><span class="p">(</span>
+        <span class="n">va</span><span class="o">=</span><span class="n">va</span><span class="p">,</span>
+        <span class="n">var_factory</span><span class="o">=</span><span class="n">var_factory</span><span class="p">,</span>
+        <span class="n">cos_reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">COSPHIt</span><span class="p">,</span>
+        <span class="n">sin_reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">SINPHIt</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">block</span><span class="p">,</span> <span class="n">variables</span></div>
+
+
+<div class="viewcode-block" id="build_rms_voltage_meter_outputs_from_polar">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.rms_measurements_functions.build_rms_voltage_meter_outputs_from_polar">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_voltage_meter_outputs_from_polar</span><span class="p">(</span><span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+                                               <span class="n">vm</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+                                               <span class="n">va</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+                                               <span class="n">measured_frequency_hz</span><span class="p">:</span> <span class="n">Const</span><span class="p">,</span>
+                                               <span class="n">nominal_frequency_hz</span><span class="p">:</span> <span class="n">Const</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the VeraGrid RMS output set of one AC voltage meter.</span>
+
+<span class="sd">    :param var_factory: Var factory.</span>
+<span class="sd">    :param vm: Voltage magnitude.</span>
+<span class="sd">    :param va: Voltage angle in radians.</span>
+<span class="sd">    :param measured_frequency_hz: Measured frequency in Hz.</span>
+<span class="sd">    :param nominal_frequency_hz: Nominal frequency in Hz.</span>
+<span class="sd">    :return: Signal-name to expression mapping.</span>
+<span class="sd">    """</span>
+    <span class="c1"># create block</span>
+    <span class="n">block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">()</span>
+
+    <span class="c1">#create_variables</span>
+
+    <span class="n">u</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"u"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">U</span><span class="p">)</span>
+    <span class="n">ur</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ur"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UR</span><span class="p">)</span>
+    <span class="n">ui</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ui"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UI</span><span class="p">)</span>
+    <span class="n">ur_a</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"ur_a"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UR_A</span><span class="p">)</span>
+    <span class="n">ui_a</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ui_a"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UI_A</span><span class="p">)</span>
+    <span class="n">ur_b</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ur_b"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UR_B</span><span class="p">)</span>
+    <span class="n">ui_b</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ui_b"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UI_B</span><span class="p">)</span>
+    <span class="n">ur_c</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ur_c"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UR_C</span><span class="p">)</span>
+    <span class="n">ui_c</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ui_c"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UI_C</span><span class="p">)</span>
+
+    <span class="n">variables</span> <span class="o">=</span> <span class="p">[</span><span class="n">u</span><span class="p">,</span> <span class="n">ur</span><span class="p">,</span> <span class="n">ui</span><span class="p">,</span> <span class="n">ur_a</span><span class="p">,</span> <span class="n">ui_a</span><span class="p">,</span> <span class="n">ur_b</span><span class="p">,</span> <span class="n">ui_b</span><span class="p">,</span> <span class="n">ur_c</span><span class="p">,</span> <span class="n">ui_c</span><span class="p">]</span>
+
+
+    <span class="c1"># create rotation equations</span>
+    <span class="n">rotated_real_ur_b</span><span class="p">,</span> <span class="n">rotated_imag_ui_b</span> <span class="o">=</span> <span class="n">_rotate_complex_components</span><span class="p">(</span><span class="n">ur_a</span><span class="p">,</span> <span class="n">ui_a</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">)</span>
+    <span class="n">rotated_real_ur_c</span><span class="p">,</span> <span class="n">rotated_imag_ui_c</span> <span class="o">=</span> <span class="n">_rotate_complex_components</span><span class="p">(</span><span class="n">ur_a</span><span class="p">,</span> <span class="n">ui_a</span><span class="p">,</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">)</span>
+
+    <span class="c1"># fill block</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span> <span class="o">=</span> <span class="n">variables</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span> <span class="o">=</span> <span class="p">[</span><span class="n">ur_a</span> <span class="o">-</span> <span class="n">vm</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">va</span><span class="p">),</span> <span class="n">ui_a</span> <span class="o">-</span> <span class="n">vm</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">va</span><span class="p">),</span>
+                           <span class="n">ur</span> <span class="o">-</span> <span class="n">ur_a</span><span class="p">,</span> <span class="n">ui</span> <span class="o">-</span> <span class="n">ui_a</span><span class="p">,</span> <span class="n">ur_b</span> <span class="o">-</span> <span class="n">rotated_real_ur_b</span><span class="p">,</span>
+                           <span class="n">ui_b</span> <span class="o">-</span> <span class="n">rotated_imag_ui_b</span><span class="p">,</span> <span class="n">ur_c</span> <span class="o">-</span> <span class="n">rotated_real_ur_c</span><span class="p">,</span> <span class="n">ui_c</span> <span class="o">-</span> <span class="n">rotated_imag_ui_c</span><span class="p">,</span>
+                           <span class="n">u</span> <span class="o">-</span> <span class="n">vm</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">block</span><span class="p">,</span> <span class="n">variables</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_build_rms_terminal_voltage_meter_outputs_from_polar</span><span class="p">(</span>
+        <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">vm</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+        <span class="n">va</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+        <span class="n">output_references</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span>
+            <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+            <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+            <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+            <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+            <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+            <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+            <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+            <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+            <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Build one terminal-specific polar-voltage measurement block.</span>
+
+<span class="sd">    :param var_factory: Factory owning the generated output variables.</span>
+<span class="sd">    :param vm: Physical terminal voltage magnitude.</span>
+<span class="sd">    :param va: Physical terminal voltage angle in radians.</span>
+<span class="sd">    :param output_references: Ordered U, real-phase and imaginary-phase refs.</span>
+<span class="sd">    :return: Measurement block and ordered output variables.</span>
+<span class="sd">    """</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">()</span>
+    <span class="n">u</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"u"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">output_references</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">ur</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ur"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">output_references</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">ui</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ui"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">output_references</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+    <span class="n">ur_a</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ur_a"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">output_references</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+    <span class="n">ui_a</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ui_a"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">output_references</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span>
+    <span class="n">ur_b</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ur_b"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">output_references</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span>
+    <span class="n">ui_b</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ui_b"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">output_references</span><span class="p">[</span><span class="mi">6</span><span class="p">])</span>
+    <span class="n">ur_c</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ur_c"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">output_references</span><span class="p">[</span><span class="mi">7</span><span class="p">])</span>
+    <span class="n">ui_c</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ui_c"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">output_references</span><span class="p">[</span><span class="mi">8</span><span class="p">])</span>
+    <span class="n">variables</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">u</span><span class="p">,</span> <span class="n">ur</span><span class="p">,</span> <span class="n">ui</span><span class="p">,</span> <span class="n">ur_a</span><span class="p">,</span> <span class="n">ui_a</span><span class="p">,</span> <span class="n">ur_b</span><span class="p">,</span> <span class="n">ui_b</span><span class="p">,</span> <span class="n">ur_c</span><span class="p">,</span> <span class="n">ui_c</span><span class="p">))</span>
+    <span class="n">rotated_real_ur_b</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">rotated_imag_ui_b</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">rotated_real_ur_c</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">rotated_imag_ui_c</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">rotated_real_ur_b</span><span class="p">,</span> <span class="n">rotated_imag_ui_b</span> <span class="o">=</span> <span class="n">_rotate_complex_components</span><span class="p">(</span>
+        <span class="n">ur_a</span><span class="p">,</span>
+        <span class="n">ui_a</span><span class="p">,</span>
+        <span class="o">-</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">rotated_real_ur_c</span><span class="p">,</span> <span class="n">rotated_imag_ui_c</span> <span class="o">=</span> <span class="n">_rotate_complex_components</span><span class="p">(</span>
+        <span class="n">ur_a</span><span class="p">,</span>
+        <span class="n">ui_a</span><span class="p">,</span>
+        <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span> <span class="o">=</span> <span class="n">variables</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span>
+        <span class="n">ur_a</span> <span class="o">-</span> <span class="n">vm</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">va</span><span class="p">),</span>
+        <span class="n">ui_a</span> <span class="o">-</span> <span class="n">vm</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">va</span><span class="p">),</span>
+        <span class="n">ur</span> <span class="o">-</span> <span class="n">ur_a</span><span class="p">,</span>
+        <span class="n">ui</span> <span class="o">-</span> <span class="n">ui_a</span><span class="p">,</span>
+        <span class="n">ur_b</span> <span class="o">-</span> <span class="n">rotated_real_ur_b</span><span class="p">,</span>
+        <span class="n">ui_b</span> <span class="o">-</span> <span class="n">rotated_imag_ui_b</span><span class="p">,</span>
+        <span class="n">ur_c</span> <span class="o">-</span> <span class="n">rotated_real_ur_c</span><span class="p">,</span>
+        <span class="n">ui_c</span> <span class="o">-</span> <span class="n">rotated_imag_ui_c</span><span class="p">,</span>
+        <span class="n">u</span> <span class="o">-</span> <span class="n">vm</span><span class="p">,</span>
+    <span class="p">))</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">in_vars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">vm</span><span class="p">,</span> <span class="n">va</span><span class="p">))</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">out_vars</span> <span class="o">=</span> <span class="n">variables</span>
+    <span class="k">return</span> <span class="n">block</span><span class="p">,</span> <span class="n">variables</span>
+
+
+<div class="viewcode-block" id="build_rms_voltage_meter_outputs_from_polar_from">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.rms_measurements_functions.build_rms_voltage_meter_outputs_from_polar_from">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_voltage_meter_outputs_from_polar_from</span><span class="p">(</span>
+        <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">vm</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+        <span class="n">va</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Build a from-terminal polar-voltage measurement.</span>
+
+<span class="sd">    :param var_factory: Factory owning the generated output variables.</span>
+<span class="sd">    :param vm: From-terminal voltage magnitude.</span>
+<span class="sd">    :param va: From-terminal voltage angle in radians.</span>
+<span class="sd">    :return: Measurement block and ordered output variables.</span>
+<span class="sd">    """</span>
+    <span class="n">output_references</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+    <span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Uf</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URf</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UIf</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URf_A</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UIf_A</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URf_B</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UIf_B</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URf_C</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UIf_C</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">variables</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span>
+    <span class="n">block</span><span class="p">,</span> <span class="n">variables</span> <span class="o">=</span> <span class="n">_build_rms_terminal_voltage_meter_outputs_from_polar</span><span class="p">(</span>
+        <span class="n">var_factory</span><span class="o">=</span><span class="n">var_factory</span><span class="p">,</span>
+        <span class="n">vm</span><span class="o">=</span><span class="n">vm</span><span class="p">,</span>
+        <span class="n">va</span><span class="o">=</span><span class="n">va</span><span class="p">,</span>
+        <span class="n">output_references</span><span class="o">=</span><span class="n">output_references</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">block</span><span class="p">,</span> <span class="n">variables</span></div>
+
+
+
+<div class="viewcode-block" id="build_rms_voltage_meter_outputs_from_polar_to">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.rms_measurements_functions.build_rms_voltage_meter_outputs_from_polar_to">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_voltage_meter_outputs_from_polar_to</span><span class="p">(</span>
+        <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">vm</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+        <span class="n">va</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Build a to-terminal polar-voltage measurement.</span>
+
+<span class="sd">    :param var_factory: Factory owning the generated output variables.</span>
+<span class="sd">    :param vm: To-terminal voltage magnitude.</span>
+<span class="sd">    :param va: To-terminal voltage angle in radians.</span>
+<span class="sd">    :return: Measurement block and ordered output variables.</span>
+<span class="sd">    """</span>
+    <span class="n">output_references</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+    <span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Ut</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URt</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UIt</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URt_A</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UIt_A</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URt_B</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UIt_B</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URt_C</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UIt_C</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">variables</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span>
+    <span class="n">block</span><span class="p">,</span> <span class="n">variables</span> <span class="o">=</span> <span class="n">_build_rms_terminal_voltage_meter_outputs_from_polar</span><span class="p">(</span>
+        <span class="n">var_factory</span><span class="o">=</span><span class="n">var_factory</span><span class="p">,</span>
+        <span class="n">vm</span><span class="o">=</span><span class="n">vm</span><span class="p">,</span>
+        <span class="n">va</span><span class="o">=</span><span class="n">va</span><span class="p">,</span>
+        <span class="n">output_references</span><span class="o">=</span><span class="n">output_references</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">block</span><span class="p">,</span> <span class="n">variables</span></div>
+
+
+
+<div class="viewcode-block" id="build_rms_voltage_meter_outputs_from_dc">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.rms_measurements_functions.build_rms_voltage_meter_outputs_from_dc">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_voltage_meter_outputs_from_dc</span><span class="p">(</span><span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+                                            <span class="n">vdc</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+                                            <span class="n">nominal_frequency_hz</span><span class="p">:</span> <span class="n">Expr</span><span class="p">)</span>  <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the VeraGrid RMS output set of one DC voltage meter.</span>
+
+<span class="sd">    :param var_factory: Var factory.</span>
+<span class="sd">    :param vdc: DC voltage magnitude.</span>
+<span class="sd">    :param nominal_frequency_hz: Nominal frequency in Hz.</span>
+<span class="sd">    :return: Signal-name to expression mapping.</span>
+<span class="sd">    """</span>
+    <span class="c1"># zero: Const = Const(0.0)</span>
+
+    <span class="c1"># create block</span>
+    <span class="n">block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">()</span>
+
+    <span class="c1"># create_variables</span>
+
+    <span class="n">u</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"u"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">U</span><span class="p">)</span>
+    <span class="n">ur</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ur"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UR</span><span class="p">)</span>
+
+    <span class="n">variables</span> <span class="o">=</span> <span class="p">[</span><span class="n">u</span><span class="p">,</span> <span class="n">ur</span><span class="p">]</span>
+
+    <span class="c1"># fill block</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span> <span class="o">=</span> <span class="n">variables</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span> <span class="o">=</span> <span class="p">[</span><span class="n">ur</span> <span class="o">-</span> <span class="n">vdc</span><span class="p">,</span>
+                           <span class="n">u</span> <span class="o">-</span> <span class="n">vdc</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">block</span><span class="p">,</span> <span class="n">variables</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_build_rms_terminal_voltage_meter_outputs_from_dc</span><span class="p">(</span>
+        <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">vdc</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+        <span class="n">magnitude_reference</span><span class="p">:</span> <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+        <span class="n">real_reference</span><span class="p">:</span> <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Build one terminal-specific DC voltage measurement.</span>
+
+<span class="sd">    :param var_factory: Factory owning the generated output variables.</span>
+<span class="sd">    :param vdc: Physical terminal DC voltage.</span>
+<span class="sd">    :param magnitude_reference: Reference assigned to output magnitude.</span>
+<span class="sd">    :param real_reference: Reference assigned to output real component.</span>
+<span class="sd">    :return: Measurement block and ordered output variables.</span>
+<span class="sd">    """</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">()</span>
+    <span class="n">u</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"u"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">magnitude_reference</span><span class="p">)</span>
+    <span class="n">ur</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ur"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">real_reference</span><span class="p">)</span>
+    <span class="n">variables</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">u</span><span class="p">,</span> <span class="n">ur</span><span class="p">))</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span> <span class="o">=</span> <span class="n">variables</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">ur</span> <span class="o">-</span> <span class="n">vdc</span><span class="p">,</span> <span class="n">u</span> <span class="o">-</span> <span class="n">vdc</span><span class="p">))</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">in_vars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">vdc</span><span class="p">,))</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">out_vars</span> <span class="o">=</span> <span class="n">variables</span>
+    <span class="k">return</span> <span class="n">block</span><span class="p">,</span> <span class="n">variables</span>
+
+
+<div class="viewcode-block" id="build_rms_voltage_meter_outputs_from_dc_from">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.rms_measurements_functions.build_rms_voltage_meter_outputs_from_dc_from">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_voltage_meter_outputs_from_dc_from</span><span class="p">(</span>
+        <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">vdc</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Build a from-terminal DC voltage measurement.</span>
+
+<span class="sd">    :param var_factory: Factory owning the generated output variables.</span>
+<span class="sd">    :param vdc: From-terminal physical DC voltage.</span>
+<span class="sd">    :return: Measurement block and ordered output variables.</span>
+<span class="sd">    """</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">variables</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span>
+    <span class="n">block</span><span class="p">,</span> <span class="n">variables</span> <span class="o">=</span> <span class="n">_build_rms_terminal_voltage_meter_outputs_from_dc</span><span class="p">(</span>
+        <span class="n">var_factory</span><span class="o">=</span><span class="n">var_factory</span><span class="p">,</span>
+        <span class="n">vdc</span><span class="o">=</span><span class="n">vdc</span><span class="p">,</span>
+        <span class="n">magnitude_reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Uf</span><span class="p">,</span>
+        <span class="n">real_reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URf</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">block</span><span class="p">,</span> <span class="n">variables</span></div>
+
+
+
+<div class="viewcode-block" id="build_rms_voltage_meter_outputs_from_dc_to">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.rms_measurements_functions.build_rms_voltage_meter_outputs_from_dc_to">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_voltage_meter_outputs_from_dc_to</span><span class="p">(</span>
+        <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">vdc</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Build a to-terminal DC voltage measurement.</span>
+
+<span class="sd">    :param var_factory: Factory owning the generated output variables.</span>
+<span class="sd">    :param vdc: To-terminal physical DC voltage.</span>
+<span class="sd">    :return: Measurement block and ordered output variables.</span>
+<span class="sd">    """</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">variables</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span>
+    <span class="n">block</span><span class="p">,</span> <span class="n">variables</span> <span class="o">=</span> <span class="n">_build_rms_terminal_voltage_meter_outputs_from_dc</span><span class="p">(</span>
+        <span class="n">var_factory</span><span class="o">=</span><span class="n">var_factory</span><span class="p">,</span>
+        <span class="n">vdc</span><span class="o">=</span><span class="n">vdc</span><span class="p">,</span>
+        <span class="n">magnitude_reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Ut</span><span class="p">,</span>
+        <span class="n">real_reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">URt</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">block</span><span class="p">,</span> <span class="n">variables</span></div>
+
+
+<div class="viewcode-block" id="build_rms_current_meter_outputs_from_pq">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.rms_measurements_functions.build_rms_current_meter_outputs_from_pq">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_current_meter_outputs_from_pq</span><span class="p">(</span><span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+                                            <span class="n">vm</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+                                            <span class="n">va</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+                                            <span class="n">p</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+                                            <span class="n">q</span><span class="p">:</span> <span class="n">Var</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the VeraGrid RMS current outputs from ``P/Q`` and ``V``.</span>
+
+<span class="sd">    :param var_factory: Var factory.</span>
+<span class="sd">    :param vm: Voltage magnitude.</span>
+<span class="sd">    :param va: Voltage angle in radians.</span>
+<span class="sd">    :param p: Active power.</span>
+<span class="sd">    :param q: Reactive power.</span>
+<span class="sd">    :return: Signal-name to expression mapping.</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># create block</span>
+    <span class="n">block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">()</span>
+
+    <span class="c1"># create_variables</span>
+
+    <span class="n">ur</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ur"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UR</span><span class="p">)</span>
+    <span class="n">ui</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ui"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">UI</span><span class="p">)</span>
+    <span class="n">ir</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ir"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">IR</span><span class="p">)</span>
+    <span class="n">ii</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ii"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">II</span><span class="p">)</span>
+    <span class="n">ir_b</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ir_b"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">IR_B</span><span class="p">)</span>
+    <span class="n">ii_b</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ii_b"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">II_B</span><span class="p">)</span>
+    <span class="n">ir_c</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ir_c"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">IR_C</span><span class="p">)</span>
+    <span class="n">ii_c</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ii_c"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">II_C</span><span class="p">)</span>
+
+
+    <span class="n">variables</span> <span class="o">=</span> <span class="p">[</span><span class="n">ur</span><span class="p">,</span> <span class="n">ui</span><span class="p">,</span> <span class="n">ir</span><span class="p">,</span> <span class="n">ii</span><span class="p">,</span> <span class="n">ir_b</span><span class="p">,</span> <span class="n">ii_b</span><span class="p">,</span> <span class="n">ir_c</span><span class="p">,</span> <span class="n">ii_c</span><span class="p">]</span>
+
+    <span class="n">ir_b_expr</span><span class="p">,</span> <span class="n">ii_b_expr</span> <span class="o">=</span> <span class="n">_rotate_complex_components</span><span class="p">(</span><span class="n">ir</span><span class="p">,</span> <span class="n">ii</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">)</span>
+    <span class="n">ir_c_expr</span><span class="p">,</span> <span class="n">ii_c_expr</span> <span class="o">=</span> <span class="n">_rotate_complex_components</span><span class="p">(</span><span class="n">ir</span><span class="p">,</span> <span class="n">ii</span><span class="p">,</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">)</span>
+
+    <span class="c1"># fill block</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span> <span class="o">=</span> <span class="n">variables</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span> <span class="o">=</span> <span class="p">[</span><span class="n">ur</span> <span class="o">-</span> <span class="n">vm</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">va</span><span class="p">),</span>
+                           <span class="n">ui</span> <span class="o">-</span>  <span class="n">vm</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">va</span><span class="p">),</span>
+                           <span class="n">ir</span> <span class="o">-</span> <span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">ur</span> <span class="o">+</span> <span class="n">q</span> <span class="o">*</span> <span class="n">ui</span><span class="p">)</span> <span class="o">/</span><span class="p">(</span><span class="n">vm</span> <span class="o">*</span> <span class="n">vm</span><span class="p">)</span> <span class="o">+</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1e-9</span><span class="p">),</span>
+                           <span class="n">ii</span> <span class="o">-</span> <span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">ui</span> <span class="o">-</span> <span class="n">q</span> <span class="o">*</span> <span class="n">ur</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">vm</span> <span class="o">*</span> <span class="n">vm</span><span class="p">)</span> <span class="o">+</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1e-9</span><span class="p">),</span>
+                           <span class="n">ir_b</span> <span class="o">-</span> <span class="n">ir_b_expr</span><span class="p">,</span>
+                           <span class="n">ii_b</span> <span class="o">-</span> <span class="n">ii_b_expr</span><span class="p">,</span>
+                           <span class="n">ir_c</span> <span class="o">-</span> <span class="n">ir_c_expr</span><span class="p">,</span>
+                           <span class="n">ii_c</span> <span class="o">-</span> <span class="n">ii_c_expr</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">block</span><span class="p">,</span> <span class="n">variables</span></div>
+
+
+<div class="viewcode-block" id="build_rms_current_meter_outputs_from_dc">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.rms_measurements_functions.build_rms_current_meter_outputs_from_dc">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_current_meter_outputs_from_dc</span><span class="p">(</span>
+        <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">vdc</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+        <span class="n">p</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Build the RMS-editor current channels of one DC terminal.</span>
+
+<span class="sd">    DC terminal power follows ``P = Vdc * Idc``.  The regularized quotient</span>
+<span class="sd">    keeps the generated symbolic model finite while a bus is de-energized and</span>
+<span class="sd">    uses the real current channel shared by the balanced meter interface.</span>
+
+<span class="sd">    :param var_factory: Var factory.</span>
+<span class="sd">    :param vdc: DC terminal voltage.</span>
+<span class="sd">    :param p: Signed active power at the same terminal.</span>
+<span class="sd">    :return: Single signed ``Idc`` current expression.</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># create block</span>
+    <span class="n">block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">()</span>
+
+    <span class="c1"># create_variables</span>
+    <span class="n">idc</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"idc"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">I_DC</span><span class="p">)</span>
+
+    <span class="n">variables</span> <span class="o">=</span> <span class="p">[</span><span class="n">idc</span><span class="p">]</span>
+
+    <span class="c1"># fill block</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span> <span class="o">=</span> <span class="n">variables</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span> <span class="o">=</span> <span class="p">[</span><span class="n">idc</span> <span class="o">-</span> <span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">vdc</span><span class="p">)</span> <span class="o">/</span> <span class="p">((</span><span class="n">vdc</span> <span class="o">*</span> <span class="n">vdc</span><span class="p">)</span> <span class="o">+</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1e-9</span><span class="p">))]</span>
+
+    <span class="k">return</span> <span class="n">block</span><span class="p">,</span> <span class="n">variables</span></div>
+
+
+<div class="viewcode-block" id="build_rms_power_meter_outputs_from_pq">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.rms_measurements_functions.build_rms_power_meter_outputs_from_pq">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_power_meter_outputs_from_pq</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">q</span><span class="p">:</span> <span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the VeraGrid RMS active/reactive power outputs.</span>
+
+<span class="sd">    :param p: Active power.</span>
+<span class="sd">    :param q: Reactive power.</span>
+<span class="sd">    :return: Signal-name to expression mapping.</span>
+<span class="sd">    """</span>
+    <span class="n">zero</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"p"</span><span class="p">:</span> <span class="n">p</span><span class="p">,</span>
+        <span class="s2">"q"</span><span class="p">:</span> <span class="n">q</span><span class="p">,</span>
+        <span class="s2">"p2"</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">"q2"</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">"p0"</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">"q0"</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+    <span class="p">}</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

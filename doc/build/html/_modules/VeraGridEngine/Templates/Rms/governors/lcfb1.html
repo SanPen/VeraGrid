@@ -1,0 +1,261 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.governors.lcfb1 &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.governors.lcfb1</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.governors.lcfb1</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Outer-loop measured-power regulation and frequency bias for a turbine-governor reference.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="TurbineLoadControllerParameters">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.lcfb1.TurbineLoadControllerParameters">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">TurbineLoadControllerParameters</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Power measurement, error shaping and bounded PI correction settings.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;frequency_bias&#39;</span><span class="p">,</span> <span class="s1">&#39;power_time&#39;</span><span class="p">,</span> <span class="s1">&#39;deadband&#39;</span><span class="p">,</span> <span class="s1">&#39;error_limit&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;proportional_gain&#39;</span><span class="p">,</span> <span class="s1">&#39;integral_gain&#39;</span><span class="p">,</span> <span class="s1">&#39;correction_limit&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frequency_bias</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">power_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span>
+                 <span class="n">deadband</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">error_limit</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.1</span><span class="p">,</span>
+                 <span class="n">proportional_gain</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">integral_gain</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.05</span><span class="p">,</span>
+                 <span class="n">correction_limit</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.05</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store one enabled measured-power controller&#39;s physical coefficients.</span>
+
+<span class="sd">        :param frequency_bias: Nonnegative speed-deviation bias gain; zero disables frequency bias.</span>
+<span class="sd">        :param power_time: Nonnegative electrical-power transducer time in seconds.</span>
+<span class="sd">        :param deadband: Nonnegative continuous error deadband width.</span>
+<span class="sd">        :param error_limit: Positive magnitude bound on deadband-adjusted error.</span>
+<span class="sd">        :param proportional_gain: Nonnegative proportional gain to governor-reference units.</span>
+<span class="sd">        :param integral_gain: Nonnegative integral gain to reference units per second.</span>
+<span class="sd">        :param correction_limit: Positive magnitude bound for integral memory and total correction.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">frequency_bias</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">frequency_bias</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">power_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">power_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">deadband</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">deadband</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">error_limit</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">error_limit</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">proportional_gain</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">proportional_gain</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">integral_gain</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">integral_gain</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">correction_limit</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">correction_limit</span></div>
+
+
+
+<div class="viewcode-block" id="build_lcfb1_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.lcfb1.build_lcfb1_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_lcfb1_template</span><span class="p">(</span><span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                         <span class="n">parameters</span><span class="p">:</span> <span class="n">TurbineLoadControllerParameters</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build an enabled outer power controller that adjusts a governor reference.</span>
+
+<span class="sd">    A first-order transducer measures electrical power. The error is power</span>
+<span class="sd">    setpoint minus measured power minus frequency bias times speed deviation.</span>
+<span class="sd">    A continuous deadband subtracts its directional threshold outside the band;</span>
+<span class="sd">    a separate symmetric limiter bounds the resulting error. Proportional and</span>
+<span class="sd">    integral paths then add. Integral memory has directional non-windup stops,</span>
+<span class="sd">    while an independent output limiter bounds their combined correction.</span>
+<span class="sd">    Adding the frozen initial governor reference gives the live governor command.</span>
+
+<span class="sd">    There are two states: measured power and integral memory. Zero transducer</span>
+<span class="sd">    time removes the measurement state exactly. Zero deadband removes its</span>
+<span class="sd">    switching expression, preserving the equilibrium error Jacobian. Zero</span>
+<span class="sd">    integral gain retains a constant initialized memory rather than inventing</span>
+<span class="sd">    an inverse-time coefficient. Electrical power and its setpoint use the same</span>
+<span class="sd">    declared power base; gains convert their error to the governor&#39;s reference</span>
+<span class="sd">    units. Time constants are seconds and shaft speed is per unit.</span>
+
+<span class="sd">    Inputs are absolute shaft speed, electrical power, initial governor reference</span>
+<span class="sd">    and power setpoint. Outputs are corrected reference and the bounded additive</span>
+<span class="sd">    correction. At nominal speed, power setpoint equals initial electrical power,</span>
+<span class="sd">    the measurement stores that power, and integral memory/correction start at</span>
+<span class="sd">    zero. The reference offset is distinct from the power setpoint, allowing</span>
+<span class="sd">    initial mechanical losses and valve-to-power gain to remain represented.</span>
+<span class="sd">    The host owns these initial values and the governor connection.</span>
+
+<span class="sd">    :param vf: Shared native symbolic factory.</span>
+<span class="sd">    :param name: Optional instance label.</span>
+<span class="sd">    :param parameters: Physical power-feedback and reference-correction settings.</span>
+<span class="sd">    :return: Native outer load controller with four open inputs.</span>
+<span class="sd">    :raises ValueError: Invalid or nonfinite physical settings.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">p</span><span class="p">:</span> <span class="n">TurbineLoadControllerParameters</span> <span class="o">=</span> <span class="n">TurbineLoadControllerParameters</span><span class="p">()</span> <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">parameters</span>
+    <span class="n">values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">frequency_bias</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">power_time</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">deadband</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">error_limit</span><span class="p">,</span>
+                               <span class="n">p</span><span class="o">.</span><span class="n">proportional_gain</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">integral_gain</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">correction_limit</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Turbine load-control coefficients must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">frequency_bias</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">power_time</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">deadband</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">proportional_gain</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">integral_gain</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">error_limit</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">correction_limit</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Turbine load-control times/gains must be nonnegative and limits positive&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">control</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vf</span><span class="p">,</span> <span class="s1">&#39;LCFB1&#39;</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">bias</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;FB&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">frequency_bias</span><span class="p">)</span>
+    <span class="n">time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TPELEC&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">power_time</span><span class="p">)</span>
+    <span class="n">deadband</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DB&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">deadband</span><span class="p">)</span>
+    <span class="n">error_max</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;EMAX&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">error_limit</span><span class="p">)</span>
+    <span class="n">kp</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KP&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">proportional_gain</span><span class="p">)</span>
+    <span class="n">ki</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KI&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">integral_gain</span><span class="p">)</span>
+    <span class="n">limit</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;LRMAX&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">correction_limit</span><span class="p">)</span>
+    <span class="n">omega</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;OmegaPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+    <span class="n">power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;ElectricalPowerPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">.5</span><span class="p">))</span>
+    <span class="n">reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;InitialReferencePu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">.5</span><span class="p">))</span>
+    <span class="n">setpoint</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;PowerSetpointPu&#39;</span><span class="p">,</span> <span class="n">power</span><span class="p">)</span>
+    <span class="n">measured</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="s1">&#39;MeasuredPowerPu&#39;</span><span class="p">,</span> <span class="n">power</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">power_time</span><span class="p">,</span> <span class="n">power</span><span class="p">)</span>
+    <span class="n">error</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;PowerErrorPu&#39;</span><span class="p">,</span> <span class="n">setpoint</span><span class="o">-</span><span class="n">measured</span><span class="o">-</span><span class="n">bias</span><span class="o">*</span><span class="p">(</span><span class="n">omega</span><span class="o">-</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">shaped</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">deadband</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">shaped</span> <span class="o">=</span> <span class="n">error</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">shaped</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">error</span><span class="o">-</span><span class="n">deadband</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span><span class="o">+</span><span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">error</span><span class="o">+</span><span class="n">deadband</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">bounded</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;LimitedErrorPu&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">shaped</span><span class="p">,</span> <span class="o">-</span><span class="n">error_max</span><span class="p">,</span> <span class="n">error_max</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">memory</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;IntegralMemoryPu_&#39;</span><span class="o">+</span><span class="n">control</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">memory</span><span class="p">,</span> <span class="n">ki</span><span class="o">*</span><span class="n">bounded</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span> <span class="o">-</span><span class="n">limit</span><span class="p">,</span> <span class="n">limit</span><span class="p">)</span>
+    <span class="n">correction</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;ReferenceCorrectionPu&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">kp</span><span class="o">*</span><span class="n">bounded</span><span class="o">+</span><span class="n">memory</span><span class="p">,</span> <span class="o">-</span><span class="n">limit</span><span class="p">,</span> <span class="n">limit</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">command</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;ReferencePu&#39;</span><span class="p">,</span> <span class="n">reference</span><span class="o">+</span><span class="n">correction</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">control</span><span class="o">.</span><span class="n">finish</span><span class="p">((</span><span class="n">command</span><span class="p">,</span> <span class="n">correction</span><span class="p">),</span> <span class="s1">&#39;Measured-power outer controller with optional frequency bias and bounded reference correction&#39;</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

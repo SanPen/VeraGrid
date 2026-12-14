@@ -6,6 +6,116 @@ This optimization is done using linear programming.
 
 ![](figures/settings-ntc.png)
 
+---
+
+## 0. Zero-to-Hero Guide: Net Transfer Capacity (NTC) Optimization in VeraGrid
+
+This guide connects the linearized inter-area transfer LP formulation to VeraGrid's snapshot and time-series Net Transfer Capacity (NTC) optimization drivers.
+
+### 0.1 Academic & Physical Foundations
+
+#### Level 1 — Intuition: Why Net Transfer Capacity Matters
+System operators and market planners must determine the maximum active power that can be safely transferred from a sending area $A_{\text{send}}$ to a receiving area $A_{\text{receive}}$ without violating thermal branch ratings, HVDC/VSC limits, or $N-1$ contingency constraints.
+
+#### Level 2 — Linearized Lossless Transfer Formulation
+VeraGrid formulates NTC as a Linear Program (LP) that maximizes the inter-area power increment $\Delta P_{\text{Send}} = \Delta P_{\text{Receive}}$. Nodal increments are distributed across sending and receiving buses via participation shares ($\text{share}_i$, akin to GLSKs):
+
+$$
+\Delta P_i = \text{share}_i \cdot \Delta P_{\text{Send}} \quad \forall i \in A_{\text{send}}, \qquad \Delta P_i = \text{share}_i \cdot \Delta P_{\text{Receive}} \quad \forall i \in A_{\text{receive}}, \qquad P_{\text{balance}, i} = P_{\text{base}, i} + \Delta P_i
+$$
+
+Branch flows and phase-shifter angles $\tau_k$ follow the DC network equations with slack reference $\theta_{\text{slack}} = 0$, subject to thermal ratings and Bucherot's nodal balance:
+
+$$
+f_k = \frac{\theta_f - \theta_t + \tau_k}{x_k}, \qquad -\text{rate}_k \le f_k \le \text{rate}_k, \qquad \sum_i P_{\text{balance}, i} = 0
+$$
+
+Because the formulation is strictly lossless, the base-case injections must satisfy $\sum_i P_{\text{base}, i} = 0$ to numerical precision. HVDC lines operate either in power-control mode ($-\text{rate}_k \le f_k \le \text{rate}_k$) or in piecewise-linear angle-droop mode (AC emulation via Big-M binary selectors $z_{\text{neg}} + z_{\text{mid}} + z_{\text{pos}} = 1$).
+
+#### Level 3 — VeraGrid Implementation & Solver Options
+- **Area Extraction**: `grid.get_inter_aggregation_info(objects_from=[...], objects_to=[...])` resolves `idx_bus_from` and `idx_bus_to`.
+- **Options (`OptimalNetTransferCapacityOptions`)**: Configures `transfer_method` (`AvailableTransferMode`, e.g., `AvailableTransferMode.InstalledPower`), `transmission_reliability_margin`, `branch_exchange_sensitivity`, `use_branch_exchange_sensitivity`, `branch_rating_contribution`, `monitor_only_ntc_load_rule_branches`, `skip_generation_limits`, `consider_contingencies`, and `consider_slacks`, together with `OptimalPowerFlowOptions` and `LinearAnalysisOptions`.
+- **Drivers & Results**: `OptimalNetTransferCapacityDriver` solves snapshots into `OptimalNetTransferCapacityResults`; `OptimalNetTransferCapacityTimeSeriesDriver` solves `time_indices` into `OptimalNetTransferCapacityTimeSeriesResults`. Key outputs include `inter_area_flows`, `structural_inter_area_flows`, `alpha` (flow sensitivity to transfer), `bus_shadow_prices`, `overloads`, `load_shedding`, and `converged`.
+
+#### Level 4 — Interpretation & Common Pitfalls
+- **Base-Case Balance Requirement**: If $\sum P_{\text{base}, i} \neq 0$ (e.g., due to uncompensated AC losses), the lossless LP cannot close Bucherot's balance without slack adjustments—always verify `abs(res.nodal_balance.sum()) < 1e-6`.
+- **Structural vs. Constrained NTC**: `inter_area_flows` should be bounded by `structural_inter_area_flows` once network thermal/contingency limits are active.
+- **Hard Limits vs. Slacks**: Setting `consider_slacks=True` prevents infeasibility on congested cases by exposing `overloads` and `load_shedding`, whereas `consider_slacks=False` enforces hard limits.
+
+---
+
+### 0.2 Step-by-Step Practical Guide
+
+#### Step 1 — Required Inputs Checklist
+1. **Zonal/Area Assignments**: Buses assigned to `grid.areas` (or zones) so sending and receiving regions can be queried.
+2. **Balanced Lossless Base Case**: Generation and load balanced to numerical precision ($\sum P_{\text{base}, i} = 0$) with branch thermal ratings defined.
+3. **Contingency Groups (Optional)**: `grid.contingency_groups` populated if `consider_contingencies=True`.
+
+#### Step 2 — Path A: GUI Workflow
+1. **Assign Areas**: Ensure sending and receiving buses belong to distinct areas in the grid.
+2. **Configure NTC Settings**: Open the NTC settings panel (shown above) to select sending/receiving areas, `transfer_method`, `transmission_reliability_margin`, `branch_exchange_sensitivity`, and contingency/slack flags.
+3. **Run & Inspect**: Execute the NTC optimization and inspect `inter_area_flows`, `alpha` sensitivities, `loading`, and limiting branches.
+
+#### Step 3 — Path B: Python API Snippet
+```python
+import VeraGridEngine as gce
+
+# 1. Load grid and extract sending/receiving bus indices
+grid = gce.open_file("test/data/grids/ACTIVSg2000.veragrid")
+info = grid.get_inter_aggregation_info(
+    objects_from=[grid.areas[6]],
+    objects_to=[grid.areas[7]],
+)
+
+# 2. Configure OPF, linear analysis, and NTC options
+opf_options = gce.OptimalPowerFlowOptions(
+    consider_contingencies=True,
+    contingency_groups_used=grid.contingency_groups,
+)
+lin_options = gce.LinearAnalysisOptions()
+ntc_options = gce.OptimalNetTransferCapacityOptions(
+    sending_bus_idx=info.idx_bus_from,
+    receiving_bus_idx=info.idx_bus_to,
+    transfer_method=gce.AvailableTransferMode.InstalledPower,
+    loading_threshold_to_report=98.0,
+    skip_generation_limits=True,
+    transmission_reliability_margin=0.1,
+    branch_exchange_sensitivity=0.05,
+    use_branch_exchange_sensitivity=True,
+    branch_rating_contribution=1.0,
+    monitor_only_ntc_load_rule_branches=False,
+    consider_contingencies=False,
+    consider_slacks=True,
+    opf_options=opf_options,
+    lin_options=lin_options,
+)
+
+# 3. Run snapshot and time-series NTC drivers
+drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+drv.run()
+res = drv.results
+assert abs(res.nodal_balance.sum()) < 1e-6
+assert res.converged
+assert res.inter_area_flows < res.structural_inter_area_flows
+print("Snapshot NTC:", res.inter_area_flows, "Structural:", res.structural_inter_area_flows)
+
+ts_drv = gce.OptimalNetTransferCapacityTimeSeriesDriver(
+    grid, ntc_options, time_indices=grid.get_all_time_indices()
+)
+ts_drv.run()
+assert ts_drv.results.converged.all()
+```
+
+#### Step 4 — Result Interpretation & Diagnostics
+| Observation | Likely Cause | Recommended Action |
+| :--- | :--- | :--- |
+| **`converged` is `False`** | Infeasible hard limits (`consider_slacks=False`) or unbalanced base case | Enable `consider_slacks=True` and check `overloads` / `load_shedding`. |
+| **`abs(res.nodal_balance.sum()) > 1e-6`** | Base injections do not sum to zero | Verify lossless base dispatch balance before running NTC. |
+| **Very high or unbounded NTC** | `skip_generation_limits=True` with no binding monitored corridors | Check `use_branch_exchange_sensitivity` threshold and branch ratings. |
+| **Zero NTC with `consider_slacks=True`** | Base case already overloaded before any transfer increment | Inspect `overloads` and `contingency_flows_list` at $\Delta P = 0$. |
+
+---
+
 <!-- BEGIN RESULTS REGISTERED PROPERTIES -->
 
 ## Registered Result Properties

@@ -3,20 +3,25 @@
 ################################################################################
 ## Form generated from reading UI file 'procedural_grid_ui.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.9.2
+## Created by: Qt User Interface Compiler version 6.11.0
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
 
-from PySide6.QtCore import (QCoreApplication, QMetaObject, QSize, Qt)
-from PySide6.QtGui import (QIcon)
-from PySide6.QtWidgets import (QComboBox, QFrame,
-                               QGridLayout, QHBoxLayout, QLabel, QListView,
-                               QPushButton, QSizePolicy, QSpacerItem, QSpinBox,
-                               QSplitter, QVBoxLayout)
+from PySide6.QtCore import (QCoreApplication, QDate, QDateTime, QLocale,
+    QMetaObject, QObject, QPoint, QRect,
+    QSize, QTime, QUrl, Qt)
+from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
+    QFont, QFontDatabase, QGradient, QIcon,
+    QImage, QKeySequence, QLinearGradient, QPainter,
+    QPalette, QPixmap, QRadialGradient, QTransform)
+from PySide6.QtWidgets import (QApplication, QComboBox, QDialog, QFrame,
+    QGridLayout, QHBoxLayout, QLabel, QListView,
+    QPushButton, QSizePolicy, QSpacerItem, QSpinBox,
+    QSplitter, QVBoxLayout, QWidget)
 
 from VeraGrid.Gui.PlotDialogue.qt_chart_widget import GraphsWidget
-
+from VeraGrid.Gui.Icons.icons_rc import *
 
 class Ui_Dialog(object):
     def setupUi(self, Dialog):
@@ -28,6 +33,7 @@ class Ui_Dialog(object):
         Dialog.setWindowIcon(icon)
         self.verticalLayout = QVBoxLayout(Dialog)
         self.verticalLayout.setObjectName(u"verticalLayout")
+        self.verticalLayout.setContentsMargins(6, 6, 6, 6)
         self.splitter = QSplitter(Dialog)
         self.splitter.setObjectName(u"splitter")
         self.splitter.setOrientation(Qt.Orientation.Horizontal)
@@ -36,35 +42,46 @@ class Ui_Dialog(object):
         self.leftFrame.setMaximumSize(QSize(400, 16777215))
         self.leftFrame.setFrameShape(QFrame.Shape.NoFrame)
         self.leftFrame.setFrameShadow(QFrame.Shadow.Raised)
-        self.leftVerticalLayout = QVBoxLayout(self.leftFrame)
-        self.leftVerticalLayout.setObjectName(u"leftVerticalLayout")
-        self.leftVerticalLayout.setContentsMargins(-1, 0, -1, -1)
-        self.parametersFrame = QFrame(self.leftFrame)
+        self.verticalLayout_2 = QVBoxLayout(self.leftFrame)
+        self.verticalLayout_2.setObjectName(u"verticalLayout_2")
+        self.verticalLayout_2.setContentsMargins(0, 0, 0, 0)
+        self.splitter_2 = QSplitter(self.leftFrame)
+        self.splitter_2.setObjectName(u"splitter_2")
+        self.splitter_2.setOrientation(Qt.Orientation.Vertical)
+        self.frame = QFrame(self.splitter_2)
+        self.frame.setObjectName(u"frame")
+        self.frame.setFrameShape(QFrame.Shape.NoFrame)
+        self.frame.setFrameShadow(QFrame.Shadow.Raised)
+        self.gridLayout_3 = QGridLayout(self.frame)
+        self.gridLayout_3.setObjectName(u"gridLayout_3")
+        self.methodComboBox = QComboBox(self.frame)
+        self.methodComboBox.setObjectName(u"methodComboBox")
+
+        self.gridLayout_3.addWidget(self.methodComboBox, 0, 1, 1, 1)
+
+        self.label = QLabel(self.frame)
+        self.label.setObjectName(u"label")
+
+        self.gridLayout_3.addWidget(self.label, 0, 0, 1, 1)
+
+        self.targetSubstationListView = QListView(self.frame)
+        self.targetSubstationListView.setObjectName(u"targetSubstationListView")
+        self.targetSubstationListView.setFrameShape(QFrame.Shape.NoFrame)
+
+        self.gridLayout_3.addWidget(self.targetSubstationListView, 2, 0, 1, 2)
+
+        self.label_3 = QLabel(self.frame)
+        self.label_3.setObjectName(u"label_3")
+
+        self.gridLayout_3.addWidget(self.label_3, 1, 0, 1, 2)
+
+        self.splitter_2.addWidget(self.frame)
+        self.parametersFrame = QFrame(self.splitter_2)
         self.parametersFrame.setObjectName(u"parametersFrame")
         self.parametersFrame.setFrameShape(QFrame.Shape.NoFrame)
         self.parametersFrame.setFrameShadow(QFrame.Shadow.Raised)
         self.gridLayout = QGridLayout(self.parametersFrame)
         self.gridLayout.setObjectName(u"gridLayout")
-        self.label = QLabel(self.parametersFrame)
-        self.label.setObjectName(u"label")
-
-        self.gridLayout.addWidget(self.label, 0, 0, 1, 1)
-
-        self.methodComboBox = QComboBox(self.parametersFrame)
-        self.methodComboBox.setObjectName(u"methodComboBox")
-
-        self.gridLayout.addWidget(self.methodComboBox, 0, 1, 1, 1)
-
-        self.label_3 = QLabel(self.parametersFrame)
-        self.label_3.setObjectName(u"label_3")
-
-        self.gridLayout.addWidget(self.label_3, 1, 0, 1, 2)
-
-        self.targetSubstationListView = QListView(self.parametersFrame)
-        self.targetSubstationListView.setObjectName(u"targetSubstationListView")
-
-        self.gridLayout.addWidget(self.targetSubstationListView, 2, 0, 1, 2)
-
         self.topClosestSpinBox = QSpinBox(self.parametersFrame)
         self.topClosestSpinBox.setObjectName(u"topClosestSpinBox")
         self.topClosestSpinBox.setMinimum(1)
@@ -85,11 +102,13 @@ class Ui_Dialog(object):
 
         self.candidateSubstationListView = QListView(self.parametersFrame)
         self.candidateSubstationListView.setObjectName(u"candidateSubstationListView")
+        self.candidateSubstationListView.setFrameShape(QFrame.Shape.NoFrame)
 
         self.gridLayout.addWidget(self.candidateSubstationListView, 5, 0, 1, 2)
 
+        self.splitter_2.addWidget(self.parametersFrame)
 
-        self.leftVerticalLayout.addWidget(self.parametersFrame)
+        self.verticalLayout_2.addWidget(self.splitter_2)
 
         self.splitter.addWidget(self.leftFrame)
         self.plotFrame = QFrame(self.splitter)
@@ -181,3 +200,4 @@ class Ui_Dialog(object):
 #endif // QT_CONFIG(tooltip)
         self.acceptButton.setText(QCoreApplication.translate("Dialog", u"Accept", None))
     # retranslateUi
+

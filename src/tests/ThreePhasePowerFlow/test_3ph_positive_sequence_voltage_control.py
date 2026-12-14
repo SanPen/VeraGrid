@@ -28,7 +28,7 @@ def make_grid(unbalanced: bool = True, sbase: float = 100.0) -> vge.MultiCircuit
     source: vge.Bus = grid.add_bus(vge.Bus(name='Slack', Vnom=20.0, is_slack=True))
     target: vge.Bus = grid.add_bus(vge.Bus(name='PV', Vnom=20.0))
     grid.add_generator(bus=source, api_obj=vge.Generator(r0=0.01, x0=0.08, r2=0.02, x2=0.10))
-    # U1 control needs physical sequence data, not Generator's legacy SC placeholders.
+    # Finite impedances let tests check the passive sequence current independently.
     grid.add_generator(bus=target, api_obj=vge.Generator(
         P=12.0, vset=1.01, r0=0.01, x0=0.08, r2=0.02, x2=0.10))
     grid.add_line(vge.Line(bus_from=source, bus_to=target, r=0.02, x=0.08, r0=0.04, x0=0.16))
@@ -268,7 +268,8 @@ def test_u1_residual_paths_and_jacobian_agree() -> None:
     np.testing.assert_allclose(problem.var2x(), trial)
     assert problem.size() == len(trial) == len(reference)
     assert len(problem.get_x_names()) == len(problem.get_fx_names()) == len(trial)
-    assert problem.Jacobian(autodiff=False).shape == (len(trial), len(trial))
+    J = problem.Jacobian(autodiff=False)
+    assert (J[0], J[1]) == (len(trial), len(trial))
 
 
 @pytest.mark.parametrize('connection', (ShuntConnectionType.GroundedStar,
@@ -369,38 +370,21 @@ def test_sequence_impedances_survive_save_copy_and_parallel_groups(
 
 
 @pytest.mark.parametrize('sequence', (0, 2))
-@pytest.mark.parametrize('impedance', (0j, 1e-20 + 1e-20j,
-                                     complex(float('nan'), 0.1), complex(0, float('inf'))))
-def test_invalid_sequence_impedance_is_rejected(sequence: int, impedance: complex) -> None:
-    """Do not convert a missing/invalid impedance into an enormous generator shunt.
+@pytest.mark.parametrize('impedance', (complex(float('nan'), 0.1), complex(0, float('inf'))))
+def test_nonfinite_sequence_impedance_is_rejected(sequence: int, impedance: complex) -> None:
+    """Reject nonfinite impedance components when assigning generator properties.
 
     :param sequence: Homopolar or negative sequence to invalidate.
     :param impedance: Invalid impedance to reject before solving.
     :return: None.
     """
     grid: vge.MultiCircuit = make_grid()
-    if sequence == 0 and impedance == 0j:
-        # Exact zero is an ideal physical constraint, not a small impedance stamp.
-        grid.generators[1].R0, grid.generators[1].X0 = 0.0, 0.0
-        numerical: NumericalCircuit = compile_numerical_circuit_at(circuit=grid, fill_three_phase=True)
-        control: PositiveSequenceControl = PositiveSequenceControl(numerical, compute_ybus(numerical)[5])
-        np.testing.assert_allclose(control.yabc[0] @ np.ones(3), 0, atol=1e-12)
-    else:
-        # Devel rejects non-finite property values before physical compilation.
-        # Finite but invalid impedances must still reach the sequence model.
-        message: str = 'finite and nonzero'
-        if not np.isfinite(impedance):
-            component: str = 'R' if not np.isfinite(impedance.real) else 'X'
-            message = rf'Non-finite value rejected for Generator\.{component}{sequence}'
+    component: str = 'R' if not np.isfinite(impedance.real) else 'X'
+    with pytest.raises(ValueError, match=rf'Non-finite value rejected for Generator\.{component}{sequence}'):
+        if sequence == 0:
+            grid.generators[1].R0, grid.generators[1].X0 = impedance.real, impedance.imag
         else:
-            pass
-        with pytest.raises(ValueError, match=message):
-            if sequence == 0:
-                grid.generators[1].R0, grid.generators[1].X0 = impedance.real, impedance.imag
-            else:
-                grid.generators[1].R2, grid.generators[1].X2 = impedance.real, impedance.imag
-            numerical = compile_numerical_circuit_at(circuit=grid, fill_three_phase=True)
-            PositiveSequenceControl(numerical, compute_ybus(numerical)[5])
+            grid.generators[1].R2, grid.generators[1].X2 = impedance.real, impedance.imag
 
 
 @pytest.mark.parametrize('connection', (ShuntConnectionType.FloatingStar, ShuntConnectionType.Delta))

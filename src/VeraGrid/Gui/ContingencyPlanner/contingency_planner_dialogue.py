@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 import sys
-from PySide6 import QtWidgets
+from PySide6 import QtGui, QtWidgets
 from typing import List
 
 from VeraGrid.Gui.ContingencyPlanner.contingency_planner_gui import Ui_MainWindow
@@ -20,7 +20,7 @@ class ContingencyPlannerGUI(QtWidgets.QDialog):
     ContingencyPlannerGUI
     """
 
-    def __init__(self, parent=None, grid: MultiCircuit = None):
+    def __init__(self, parent=None, grid: MultiCircuit | None = None):
         """
 
         :param parent:
@@ -30,7 +30,7 @@ class ContingencyPlannerGUI(QtWidgets.QDialog):
         self.ui.setupUi(self)
         self.setWindowTitle(self.tr('Contingency planner'))
 
-        self.circuit = grid
+        self.circuit: MultiCircuit = grid if grid is not None else MultiCircuit()
 
         self.contingency_branch_types = [DeviceType.LineDevice,
                                          DeviceType.DCLineDevice,
@@ -42,11 +42,13 @@ class ContingencyPlannerGUI(QtWidgets.QDialog):
         self.contingency_injection_types = [DeviceType.GeneratorDevice,
                                             DeviceType.BatteryDevice]
 
-        self.ui.contingencyBranchTypesListView.setModel(gf.get_list_model(self.contingency_branch_types,
-                                                                          checks=True, check_value=True))
+        self.ui.contingencyBranchTypesListView.setModel(
+            gf.get_list_model([t.value for t in self.contingency_branch_types], checks=True, check_value=True)
+        )
 
-        self.ui.contingenctyInjectionsListView.setModel(gf.get_list_model(self.contingency_injection_types,
-                                                                          checks=True, check_value=True))
+        self.ui.contingenctyInjectionsListView.setModel(
+            gf.get_list_model([t.value for t in self.contingency_injection_types], checks=True, check_value=True)
+        )
 
         # contingencies
         self.contingencies: List[dev.Contingency] = list()
@@ -78,8 +80,10 @@ class ContingencyPlannerGUI(QtWidgets.QDialog):
         """
 
         # filters
-        branch_indices = gf.get_checked_indices(self.ui.contingencyBranchTypesListView.model())
-        injection_indices = gf.get_checked_indices(self.ui.contingenctyInjectionsListView.model())
+        branch_mdl = self.ui.contingencyBranchTypesListView.model()
+        branch_indices: list[int] = list(gf.get_checked_indices(branch_mdl)) if isinstance(branch_mdl, QtGui.QStandardItemModel) else list()
+        injection_mdl = self.ui.contingenctyInjectionsListView.model()
+        injection_indices: list[int] = list(gf.get_checked_indices(injection_mdl)) if isinstance(injection_mdl, QtGui.QStandardItemModel) else list()
 
         branch_types = [self.contingency_branch_types[i] for i in branch_indices]
         injection_types = [self.contingency_injection_types[i] for i in injection_indices]
@@ -96,8 +100,8 @@ class ContingencyPlannerGUI(QtWidgets.QDialog):
             consider_injections=self.ui.addInjectionsToContingencyCheckBox.isChecked(),
             filter_injections_by_power=self.ui.contingencyFilterInjectionsByPowerCheckBox.isChecked(),
             contingency_perc=self.ui.contingencyInjectionPowerReductionSpinBox.value(),
-            pmin=self.ui.contingencyFilterInjectionsByPowerMinSpinBox.value(),
-            pmax=self.ui.contingencyFilterInjectionsByPowerMaxSpinBox.value(),
+            pmin=int(self.ui.contingencyFilterInjectionsByPowerMinSpinBox.value()),
+            pmax=int(self.ui.contingencyFilterInjectionsByPowerMaxSpinBox.value()),
             injection_types=injection_types
         )
 

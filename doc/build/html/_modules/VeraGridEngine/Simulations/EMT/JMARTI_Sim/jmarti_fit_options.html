@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_options &mdash; VeraGrid 6.5.26 documentation</title>
+  <title>VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_options &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=c62e3d9e"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -55,9 +56,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -70,11 +75,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -102,7 +108,11 @@
            <div itemprop="articleBody">
              
   <h1>Source code for VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_options</h1><div class="highlight"><pre>
-<span></span><span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -129,6 +139,9 @@
         <span class="s1">&#39;_use_frequency_exploration_window&#39;</span><span class="p">,</span>
         <span class="s1">&#39;_exploration_low_hz&#39;</span><span class="p">,</span>
         <span class="s1">&#39;_exploration_high_hz&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_sweep_low_hz&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_sweep_high_hz&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;_sweep_sample_count&#39;</span><span class="p">,</span>
         <span class="s1">&#39;_use_delay_fit_window&#39;</span><span class="p">,</span>
         <span class="s1">&#39;_delay_fit_low_hz&#39;</span><span class="p">,</span>
         <span class="s1">&#39;_delay_fit_high_hz&#39;</span><span class="p">,</span>
@@ -154,6 +167,9 @@
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s1">&#39;use_frequency_exploration_window&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">bool</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s1">&#39;exploration_low_hz&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s1">&#39;exploration_high_hz&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s1">&#39;sweep_low_hz&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s1">&#39;sweep_high_hz&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s1">&#39;sweep_sample_count&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s1">&#39;use_delay_fit_window&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">bool</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s1">&#39;delay_fit_low_hz&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s1">&#39;delay_fit_high_hz&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
@@ -179,6 +195,9 @@
                  <span class="n">use_frequency_exploration_window</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
                  <span class="n">exploration_low_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
                  <span class="n">exploration_high_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+                 <span class="n">sweep_low_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+                 <span class="n">sweep_high_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0e8</span><span class="p">,</span>
+                 <span class="n">sweep_sample_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">181</span><span class="p">,</span>
                  <span class="n">use_delay_fit_window</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
                  <span class="n">delay_fit_low_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
                  <span class="n">delay_fit_high_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
@@ -204,6 +223,11 @@
 <span class="sd">        :param use_frequency_exploration_window: Whether to restrict the fitting band.</span>
 <span class="sd">        :param exploration_low_hz: Lower edge of the fitting band in Hz.</span>
 <span class="sd">        :param exploration_high_hz: Upper edge of the fitting band in Hz.</span>
+<span class="sd">        :param sweep_low_hz: Default lower frequency of automatic line sweeps in Hz.</span>
+<span class="sd">        :param sweep_high_hz: Default upper frequency of automatic line sweeps in Hz. The</span>
+<span class="sd">            0.1 Hz-100 MHz default spans 9 decades as in ATP, so the rational fit is</span>
+<span class="sd">            constrained well beyond the frequencies of interest.</span>
+<span class="sd">        :param sweep_sample_count: Default number of logarithmic sweep samples (20 per decade).</span>
 <span class="sd">        :param use_delay_fit_window: Whether to restrict the delay-fit band.</span>
 <span class="sd">        :param delay_fit_low_hz: Lower delay-fit frequency in Hz.</span>
 <span class="sd">        :param delay_fit_high_hz: Upper delay-fit frequency in Hz.</span>
@@ -219,8 +243,11 @@
 <span class="sd">        :param vf_include_constant_term: Whether the rational fit includes one constant term.</span>
 <span class="sd">        :param vf_include_proportional_term: Whether the rational fit includes one proportional ``s`` term.</span>
 <span class="sd">        :param passivity_frequency_sample_count: Number of dense frequency samples used for passivity checks.</span>
-<span class="sd">        :param passivity_minimum_real_yc_tolerance: Maximum allowed negativity margin for ``Re(Yc(jw))``.</span>
-<span class="sd">        :param passivity_maximum_hres_gain_tolerance: Maximum allowed gain slack above unity for ``|Hres(jw)|``.</span>
+<span class="sd">        :param passivity_minimum_real_yc_tolerance: Allowed negativity slack of the sampled ``Re(Yc(jw))``</span>
+<span class="sd">            check; physical fitting also keeps ``Re Yc &gt;= 2 * tolerance`` as its enforcement margin.</span>
+<span class="sd">        :param passivity_maximum_hres_gain_tolerance: Allowed gain slack above unity of the sampled</span>
+<span class="sd">            ``|Hres(jw)|`` check; physical fitting also uses it as its enforcement margin below unity</span>
+<span class="sd">            (checked at ``1 - tolerance``, targeted at ``1 - 2 * tolerance``).</span>
 <span class="sd">        :return: None.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">OptionsTemplate</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;JMartiFitOptions&#39;</span><span class="p">)</span>
@@ -229,6 +256,9 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_use_frequency_exploration_window</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_exploration_low_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_exploration_high_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_sweep_low_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_sweep_high_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0e8</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_sweep_sample_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">181</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_use_delay_fit_window</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_delay_fit_low_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_delay_fit_high_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
@@ -252,6 +282,9 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">set_use_frequency_exploration_window</span><span class="p">(</span><span class="n">use_frequency_exploration_window</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">set_exploration_low_hz</span><span class="p">(</span><span class="n">exploration_low_hz</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">set_exploration_high_hz</span><span class="p">(</span><span class="n">exploration_high_hz</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_sweep_low_hz</span><span class="p">(</span><span class="n">sweep_low_hz</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_sweep_high_hz</span><span class="p">(</span><span class="n">sweep_high_hz</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_sweep_sample_count</span><span class="p">(</span><span class="n">sweep_sample_count</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">set_use_delay_fit_window</span><span class="p">(</span><span class="n">use_delay_fit_window</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">set_delay_fit_low_hz</span><span class="p">(</span><span class="n">delay_fit_low_hz</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">set_delay_fit_high_hz</span><span class="p">(</span><span class="n">delay_fit_high_hz</span><span class="p">)</span>
@@ -453,6 +486,144 @@
 <span class="sd">        :return: None.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">set_exploration_high_hz</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+<div class="viewcode-block" id="JMartiFitOptions.get_sweep_low_hz">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.JMARTI_Sim.html#VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_options.JMartiFitOptions.get_sweep_low_hz">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_sweep_low_hz</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the default lower frequency of automatic line sweeps.</span>
+
+<span class="sd">        :return: Lower sweep frequency in Hz.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sweep_low_hz</span></div>
+
+
+<div class="viewcode-block" id="JMartiFitOptions.set_sweep_low_hz">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.JMARTI_Sim.html#VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_options.JMartiFitOptions.set_sweep_low_hz">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_sweep_low_hz</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the default lower frequency of automatic line sweeps.</span>
+
+<span class="sd">        :param value: Requested lower frequency in Hz; negative values become 0.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">sanitized_value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">sanitized_value</span> <span class="o">&gt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_sweep_low_hz</span> <span class="o">=</span> <span class="n">sanitized_value</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_sweep_low_hz</span> <span class="o">=</span> <span class="mf">0.0</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sweep_low_hz</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Property wrapper for the default lower sweep frequency.</span>
+
+<span class="sd">        :return: Lower sweep frequency in Hz.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_sweep_low_hz</span><span class="p">()</span>
+
+    <span class="nd">@sweep_low_hz</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sweep_low_hz</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Property wrapper for the default lower sweep frequency.</span>
+
+<span class="sd">        :param value: Requested lower frequency in Hz.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_sweep_low_hz</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+<div class="viewcode-block" id="JMartiFitOptions.get_sweep_high_hz">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.JMARTI_Sim.html#VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_options.JMartiFitOptions.get_sweep_high_hz">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_sweep_high_hz</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the default upper frequency of automatic line sweeps.</span>
+
+<span class="sd">        :return: Upper sweep frequency in Hz.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sweep_high_hz</span></div>
+
+
+<div class="viewcode-block" id="JMartiFitOptions.set_sweep_high_hz">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.JMARTI_Sim.html#VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_options.JMartiFitOptions.set_sweep_high_hz">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_sweep_high_hz</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the default upper frequency of automatic line sweeps.</span>
+
+<span class="sd">        :param value: Requested upper frequency in Hz; negative values become 0.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">sanitized_value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">sanitized_value</span> <span class="o">&gt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_sweep_high_hz</span> <span class="o">=</span> <span class="n">sanitized_value</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_sweep_high_hz</span> <span class="o">=</span> <span class="mf">0.0</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sweep_high_hz</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Property wrapper for the default upper sweep frequency.</span>
+
+<span class="sd">        :return: Upper sweep frequency in Hz.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_sweep_high_hz</span><span class="p">()</span>
+
+    <span class="nd">@sweep_high_hz</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sweep_high_hz</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Property wrapper for the default upper sweep frequency.</span>
+
+<span class="sd">        :param value: Requested upper frequency in Hz.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_sweep_high_hz</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+<div class="viewcode-block" id="JMartiFitOptions.get_sweep_sample_count">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.JMARTI_Sim.html#VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_options.JMartiFitOptions.get_sweep_sample_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_sweep_sample_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the default number of automatic sweep samples.</span>
+
+<span class="sd">        :return: Sample count.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sweep_sample_count</span></div>
+
+
+<div class="viewcode-block" id="JMartiFitOptions.set_sweep_sample_count">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.JMARTI_Sim.html#VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_options.JMartiFitOptions.set_sweep_sample_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_sweep_sample_count</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the default number of automatic sweep samples.</span>
+
+<span class="sd">        :param value: Requested count; values below 2 become 2.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">sanitized_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">sanitized_value</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_sweep_sample_count</span> <span class="o">=</span> <span class="n">sanitized_value</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_sweep_sample_count</span> <span class="o">=</span> <span class="mi">2</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sweep_sample_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Property wrapper for the default automatic sweep sample count.</span>
+
+<span class="sd">        :return: Sample count.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_sweep_sample_count</span><span class="p">()</span>
+
+    <span class="nd">@sweep_sample_count</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sweep_sample_count</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Property wrapper for the default automatic sweep sample count.</span>
+
+<span class="sd">        :param value: Requested count.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_sweep_sample_count</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
 
 <div class="viewcode-block" id="JMartiFitOptions.get_use_delay_fit_window">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.JMARTI_Sim.html#VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_options.JMartiFitOptions.get_use_delay_fit_window">[docs]</a>

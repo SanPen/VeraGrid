@@ -601,6 +601,7 @@ def write_sienna_schema_union(kinds: tuple[SiennaObjectKind, ...], value: object
     :raises ValueError: When no declared writer accepts the object.
     """
     errors: list[str] = list()
+    kind: SiennaObjectKind
     for kind in kinds:
         try:
             return write_sienna_schema_object(kind=kind, value=value)

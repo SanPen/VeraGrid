@@ -13,7 +13,7 @@ from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.enumerations import (
     VarPowerFlowReferenceType, DeviceType, ParamPowerFlowReferenceType, TheveninSourceVoltageMode,
 )
-from VeraGridEngine.Templates.template_catalogue import TemplateDefinition, TemplateProp
+from VeraGridEngine.Templates.template_types import TemplateDefinition, TemplateProp
 
 
 def get_thevenin_internal_shared_references() -> tuple[str, str, str, str]:

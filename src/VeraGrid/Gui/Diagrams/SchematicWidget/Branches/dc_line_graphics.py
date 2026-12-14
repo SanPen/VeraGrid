@@ -5,7 +5,6 @@
 
 from __future__ import annotations
 from typing import TYPE_CHECKING, Union
-from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import QMenu
 from VeraGrid.Gui.gui_functions import add_menu_entry, translate_context_menu_text
 from VeraGrid.Gui.Diagrams.SchematicWidget.terminal_item import BarTerminalItem, RoundTerminalItem
@@ -72,23 +71,20 @@ class DcLineGraphicItem(LineGraphicTemplateItem):
             menu = QMenu()
             menu.addSection(translate_context_menu_text("Line"))
 
-            pe = menu.addAction(translate_context_menu_text("Active"))
+            pe = add_menu_entry(menu=menu, text=translate_context_menu_text("Active"), icon_path=":/Icons/icons/schematic_active.png")
             pe.setCheckable(True)
             pe.setChecked(self.api_object.active)
             pe.triggered.connect(self.enable_disable_toggle)
 
             add_menu_entry(menu=menu,
                            text=translate_context_menu_text("Draw labels"),
-                           icon_path="",
+                           icon_path=":/Icons/icons/schematic_labels.png",
                            function_ptr=self.enable_disable_label_drawing,
                            checkeable=True,
                            checked_value=self.draw_labels)
 
-            ra3 = menu.addAction(translate_context_menu_text("Editor"))
-            edit_icon = QIcon()
-            edit_icon.addPixmap(QPixmap(":/Icons/icons/edit.png"))
-            ra3.setIcon(edit_icon)
-            ra3.triggered.connect(self.edit)
+            add_menu_entry(menu=menu, text=translate_context_menu_text("Editor"),
+                           icon_path=":/Icons/icons/edit.png", function_ptr=self.edit)
 
             add_menu_entry(menu=menu,
                            text=translate_context_menu_text("RMS Editor"),
@@ -100,41 +96,26 @@ class DcLineGraphicItem(LineGraphicTemplateItem):
                            function_ptr=self.edit_dynamic_emt,
                            icon_path=":/Icons/icons/dyn_emt_edit.png")
 
-            rabf = menu.addAction(translate_context_menu_text("Change bus"))
-            move_bus_icon = QIcon()
-            move_bus_icon.addPixmap(QPixmap(":/Icons/icons/move_bus.png"))
-            rabf.setIcon(move_bus_icon)
-            rabf.triggered.connect(self.change_bus)
+            add_menu_entry(menu=menu, text=translate_context_menu_text("Change bus"),
+                           icon_path=":/Icons/icons/move_bus.png", function_ptr=self.change_bus)
 
             menu.addSeparator()
 
-            ra6 = menu.addAction(translate_context_menu_text("Plot profiles"))
-            plot_icon = QIcon()
-            plot_icon.addPixmap(QPixmap(":/Icons/icons/plot.png"))
-            ra6.setIcon(plot_icon)
-            ra6.triggered.connect(self.plot_profiles)
+            add_menu_entry(menu=menu, text=translate_context_menu_text("Plot profiles"),
+                           icon_path=":/Icons/icons/plot.png", function_ptr=self.plot_profiles)
 
-            ra4 = menu.addAction(translate_context_menu_text("Assign rate to profile"))
-            ra4_icon = QIcon()
-            ra4_icon.addPixmap(QPixmap(":/Icons/icons/assign_to_profile.png"))
-            ra4.setIcon(ra4_icon)
-            ra4.triggered.connect(self.assign_rate_to_profile)
+            add_menu_entry(menu=menu, text=translate_context_menu_text("Assign rate to profile"),
+                           icon_path=":/Icons/icons/assign_to_profile.png", function_ptr=self.assign_rate_to_profile)
 
-            ra5 = menu.addAction(translate_context_menu_text("Assign active state to profile"))
-            ra5_icon = QIcon()
-            ra5_icon.addPixmap(QPixmap(":/Icons/icons/assign_to_profile.png"))
-            ra5.setIcon(ra5_icon)
-            ra5.triggered.connect(self.assign_status_to_profile)
+            add_menu_entry(menu=menu, text=translate_context_menu_text("Assign active state to profile"),
+                           icon_path=":/Icons/icons/assign_to_profile.png", function_ptr=self.assign_status_to_profile)
 
             menu.addSeparator()
             self.add_auto_route_style_menu(menu=menu)
             menu.addSeparator()
 
-            ra2 = menu.addAction(translate_context_menu_text("Delete"))
-            del_icon = QIcon()
-            del_icon.addPixmap(QPixmap(":/Icons/icons/delete3.png"))
-            ra2.setIcon(del_icon)
-            ra2.triggered.connect(self.delete)
+            add_menu_entry(menu=menu, text=translate_context_menu_text("Delete"),
+                           icon_path=":/Icons/icons/delete3.png", function_ptr=self.delete)
 
             menu.exec_(event.screenPos())
         else:

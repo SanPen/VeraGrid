@@ -83,10 +83,10 @@ class ProceduralGrid:
             # for every connected brnach...
             for branch in br_list:
 
-                if branch.bus_from not in used_buses:
+                if branch.bus_from is not None and branch.bus_from not in used_buses:
                     pool.append(branch.bus_from)
 
-                if branch.bus_to not in used_buses:
+                if branch.bus_to is not None and branch.bus_to not in used_buses:
                     pool.append(branch.bus_to)
 
                 # get the device type column in the states matrix
@@ -97,7 +97,7 @@ class ProceduralGrid:
                 self.transition_probabilities[col, row] += 1
 
         # normalize
-        for i in len(self.states):
+        for i in range(len(self.states)):
             s = np.sum(self.transition_probabilities[i, :])
             self.transition_probabilities[i, :] /= s
 

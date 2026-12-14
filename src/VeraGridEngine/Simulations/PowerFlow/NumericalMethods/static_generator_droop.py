@@ -10,7 +10,7 @@ from VeraGridEngine.DataStructures.generator_data import GeneratorData
 from VeraGridEngine.basic_structures import CxVec, IntVec, Vec
 from VeraGridEngine.enumerations import GeneratorControlMode, BusMode, ShuntControlMode
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.common_functions import voltage_q_droop, generator_qv_droop
-from VeraGridEngine.Utils.Sparse.csc2 import CSC, scipy_to_mat
+from VeraGridEngine.Utils.Sparse.csc2 import CscTuple, scipy_to_mat
 
 
 class StaticGeneratorDroop:
@@ -111,7 +111,7 @@ class StaticGeneratorDroop:
                     values[position] = -gain / self.sbase
         return values
 
-    def dq_dvm(self, voltage: CxVec) -> CSC:
+    def dq_dvm(self, voltage: CxVec) -> CscTuple:
         """Return the injected droop Q derivative by bus voltage magnitude.
 
         :param voltage: Bus voltages in pu.

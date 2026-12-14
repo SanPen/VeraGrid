@@ -471,6 +471,12 @@ class Transformer2W(ControllableBranchParent):
         else:
             self.LV = LV
 
+    def get_vector_group_phase_shift(self) -> float:
+        """Return the fixed positive-sequence clock shift in branch direction."""
+        clock = (self.vector_group_number + 6) % 12 - 6
+        _, _, hv_at_from = self.get_from_to_nominal_voltages()
+        return float(np.deg2rad(30.0 * clock) * (1.0 if hv_at_from else -1.0))
+
     def get_from_to_nominal_voltages(self) -> Tuple[float, float, bool]:
         """
 
@@ -777,7 +783,8 @@ class Transformer2W(ControllableBranchParent):
                                logger: Logger,
                                conn_f: WindingType | None = None,
                                conn_t: WindingType | None = None,
-                               clock_phase: float | None = None) -> Tuple[Mat, Mat, Mat, Mat]:
+                               clock_phase: float | None = None,
+                               frequency_ratio: float = 1.0) -> Tuple[Mat, Mat, Mat, Mat]:
         """
         Get the transformer 3-phase primitives
         :param vtap_f: virtual tap from
@@ -786,6 +793,7 @@ class Transformer2W(ControllableBranchParent):
         :param conn_f: Optional connection used by a multi-winding equivalent.
         :param conn_t: Optional connection used by a multi-winding equivalent.
         :param clock_phase: Optional from-to clock angle in radians.
+        :param frequency_ratio: Frequency relative to the stored impedance base frequency.
         :param logger: Logger
         :return: NABC primitive matrices -> Yff, Yft, Ytf, Ytt
         """
@@ -805,8 +813,13 @@ class Transformer2W(ControllableBranchParent):
         conn_y_from = conn_f == WindingType.NeutralStar or conn_f == WindingType.GroundedStar
         conn_y_to = conn_t == WindingType.NeutralStar or conn_t == WindingType.GroundedStar
 
-        ys = 1.0 / (self.R + 1j * self.X + 1e-20)
-        ysh = self.G + 1j * self.B
+        if not np.isfinite(frequency_ratio) or frequency_ratio <= 0.0:
+            raise ValueError('Transformer frequency ratio must be finite and positive.')
+        else:
+            pass
+        # Leakage is inductive; the magnetizing shunt is modeled as a parallel inductance.
+        ys = 1.0 / (self.R + 1j * self.X * frequency_ratio + 1e-20)
+        ysh = self.G + 1j * self.B / frequency_ratio
 
         yff = (ys + ysh / 2) / (self.tap_module * self.tap_module * vtap_f * vtap_f)
         yft = -ys / (self.tap_module * np.exp(-1.0j * self.tap_phase) * vtap_f * vtap_t)

@@ -9,7 +9,24 @@ from VeraGridEngine.enumerations import ParamPowerFlowReferenceType
 from VeraGridEngine.enumerations import DeviceType, VarPowerFlowReferenceType
 from VeraGridEngine.Utils.Symbolic.block import Block
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
+from VeraGridEngine.Utils.procedural_logic import sampled_value
 import numpy as np
+from VeraGridEngine.Utils.procedural_logic import sampled_value
+from VeraGridEngine.Utils.procedural_logic import flipflop, bool_and, bool_or, sampled_value
+
+
+def _register_sampled(
+    vfactory: VarFactory,
+    mode_dict: dict,
+    procedural_logic: list,
+    name_suffix: str,
+    expr,
+):
+    """Register one sampled runtime variable into mode_dict and procedural_logic."""
+    rt_var = vfactory.add_var(name_suffix)
+    mode_dict[rt_var] = expr
+    procedural_logic.append(sampled_value(output=rt_var, source=expr, name=f"sample_{name_suffix}"))
+    return rt_var
 
 
 def get_pvd1_rms_template(vfactory: VarFactory, name: str = "PVD1 RMS template") -> RmsModelTemplate:
@@ -27,7 +44,6 @@ def get_pvd1_rms_template(vfactory: VarFactory, name: str = "PVD1 RMS template")
     templ = RmsModelTemplate(name=name)
     templ.tpe = DeviceType.GeneratorDevice
 
-    from VeraGridEngine.Utils.procedural_logic import sampled_value
 
     vm = vfactory.add_var("Vm", VarPowerFlowReferenceType.Vm)
     va = vfactory.add_var("Va", VarPowerFlowReferenceType.Va)
@@ -113,21 +129,16 @@ def get_pvd1_rms_template(vfactory: VarFactory, name: str = "PVD1 RMS template")
     mode_dict = dict()
     procedural_logic = list()
 
-    def register_sampled(name_suffix: str, expr):
-        rt_var = vfactory.add_var(name_suffix)
-        mode_dict[rt_var] = expr
-        procedural_logic.append(sampled_value(output=rt_var, source=expr, name=f"sample_{name_suffix}"))
-        return rt_var
 
-    q_droop_rt = register_sampled("q_droop_rt", q_droop_expr)
-    p_sum_rt = register_sampled("p_sum_rt", p_sum_expr)
-    q_sum_rt = register_sampled("q_sum_rt", q_sum_expr)
-    ip_max_rt = register_sampled("ip_max_rt", ip_max_expr)
-    iq_max_rt = register_sampled("iq_max_rt", iq_max_expr)
-    f_trip_rt = register_sampled("f_trip_rt", f_trip_expr)
-    v_trip_rt = register_sampled("v_trip_rt", v_trip_expr)
-    ip_cmd_rt = register_sampled("ip_cmd_rt", ip_cmd_expr)
-    iq_cmd_rt = register_sampled("iq_cmd_rt", iq_cmd_expr)
+    q_droop_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "q_droop_rt", q_droop_expr)
+    p_sum_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "p_sum_rt", p_sum_expr)
+    q_sum_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "q_sum_rt", q_sum_expr)
+    ip_max_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "ip_max_rt", ip_max_expr)
+    iq_max_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "iq_max_rt", iq_max_expr)
+    f_trip_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "f_trip_rt", f_trip_expr)
+    v_trip_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "v_trip_rt", v_trip_expr)
+    ip_cmd_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "ip_cmd_rt", ip_cmd_expr)
+    iq_cmd_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "iq_cmd_rt", iq_cmd_expr)
 
     block = Block(
         algebraic_eqs=[
@@ -228,7 +239,6 @@ def get_pvd1_complete_rms_template(vfactory: VarFactory, name: str = "PVD1 compl
     templ.tpe = DeviceType.GeneratorDevice
 
     # Local import avoids a package import cycle at module load time.
-    from VeraGridEngine.Utils.procedural_logic import flipflop, bool_and, bool_or, sampled_value
 
     vm = vfactory.add_var("Vm", VarPowerFlowReferenceType.Vm)
     va = vfactory.add_var("Va", VarPowerFlowReferenceType.Va)
@@ -392,24 +402,19 @@ def get_pvd1_complete_rms_template(vfactory: VarFactory, name: str = "PVD1 compl
         flipflop(boolset=v_trip_set, boolreset=v_trip_reset, output=v_trip_latched, name="v_trip_latch"),
     ]
 
-    def register_sampled(name_suffix: str, expr):
-        rt_var = vfactory.add_var(name_suffix)
-        mode_dict[rt_var] = expr
-        procedural_logic.append(sampled_value(output=rt_var, source=expr, name=f"sample_{name_suffix}"))
-        return rt_var
 
-    db_y_rt = register_sampled("db_y_rt", db_y_expr)
-    q_droop_rt = register_sampled("q_droop_rt", q_droop_expr)
-    p_sum_rt = register_sampled("p_sum_rt", p_sum_expr)
-    q_sum_rt = register_sampled("q_sum_rt", q_sum_expr)
-    ip_unlimited_rt = register_sampled("ip_unlimited_rt", ip_unlimited)
-    iq_unlimited_rt = register_sampled("iq_unlimited_rt", iq_unlimited)
-    ip_max_rt = register_sampled("ip_max_rt", ip_max_expr)
-    iq_max_rt = register_sampled("iq_max_rt", iq_max_expr)
-    f_trip_rt = register_sampled("f_trip_rt", f_trip_expr)
-    v_trip_rt = register_sampled("v_trip_rt", v_trip_expr)
-    ip_cmd_rt = register_sampled("ip_cmd_rt", ip_cmd_expr)
-    iq_cmd_rt = register_sampled("iq_cmd_rt", iq_cmd_expr)
+    db_y_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "db_y_rt", db_y_expr)
+    q_droop_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "q_droop_rt", q_droop_expr)
+    p_sum_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "p_sum_rt", p_sum_expr)
+    q_sum_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "q_sum_rt", q_sum_expr)
+    ip_unlimited_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "ip_unlimited_rt", ip_unlimited)
+    iq_unlimited_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "iq_unlimited_rt", iq_unlimited)
+    ip_max_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "ip_max_rt", ip_max_expr)
+    iq_max_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "iq_max_rt", iq_max_expr)
+    f_trip_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "f_trip_rt", f_trip_expr)
+    v_trip_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "v_trip_rt", v_trip_expr)
+    ip_cmd_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "ip_cmd_rt", ip_cmd_expr)
+    iq_cmd_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "iq_cmd_rt", iq_cmd_expr)
 
     block = Block(
         algebraic_eqs=[
@@ -579,7 +584,6 @@ def get_pvd1_dc_mppt_rms_template(vfactory: VarFactory, name: str = "PVD1 DC-MPP
     templ = RmsModelTemplate(name=name)
     templ.tpe = DeviceType.GeneratorDevice
 
-    from VeraGridEngine.Utils.procedural_logic import sampled_value
 
     vm = vfactory.add_var("Vm", VarPowerFlowReferenceType.Vm)
     va = vfactory.add_var("Va", VarPowerFlowReferenceType.Va)
@@ -680,22 +684,17 @@ def get_pvd1_dc_mppt_rms_template(vfactory: VarFactory, name: str = "PVD1 DC-MPP
     mode_dict = dict()
     procedural_logic = list()
 
-    def register_sampled(name_suffix: str, expr):
-        rt_var = vfactory.add_var(name_suffix)
-        mode_dict[rt_var] = expr
-        procedural_logic.append(sampled_value(output=rt_var, source=expr, name=f"sample_{name_suffix}"))
-        return rt_var
 
-    q_droop_rt = register_sampled("q_droop_rt", q_droop_expr)
-    pavail_rt = register_sampled("pavail_rt", pavail_expr)
-    p_sum_rt = register_sampled("p_sum_rt", p_sum_expr)
-    q_sum_rt = register_sampled("q_sum_rt", q_sum_expr)
-    ip_max_rt = register_sampled("ip_max_rt", ip_max_expr)
-    iq_max_rt = register_sampled("iq_max_rt", iq_max_expr)
-    f_trip_rt = register_sampled("f_trip_rt", f_trip_expr)
-    v_trip_rt = register_sampled("v_trip_rt", v_trip_expr)
-    ip_cmd_rt = register_sampled("ip_cmd_rt", ip_cmd_expr)
-    iq_cmd_rt = register_sampled("iq_cmd_rt", iq_cmd_expr)
+    q_droop_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "q_droop_rt", q_droop_expr)
+    pavail_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "pavail_rt", pavail_expr)
+    p_sum_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "p_sum_rt", p_sum_expr)
+    q_sum_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "q_sum_rt", q_sum_expr)
+    ip_max_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "ip_max_rt", ip_max_expr)
+    iq_max_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "iq_max_rt", iq_max_expr)
+    f_trip_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "f_trip_rt", f_trip_expr)
+    v_trip_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "v_trip_rt", v_trip_expr)
+    ip_cmd_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "ip_cmd_rt", ip_cmd_expr)
+    iq_cmd_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "iq_cmd_rt", iq_cmd_expr)
 
     block = Block(
         algebraic_eqs=[
@@ -796,7 +795,6 @@ def get_pvd1_dc_link_mppt_rms_template(vfactory: VarFactory, name: str = "PVD1 D
     templ = RmsModelTemplate(name=name)
     templ.tpe = DeviceType.GeneratorDevice
 
-    from VeraGridEngine.Utils.procedural_logic import sampled_value
 
     vm = vfactory.add_var("Vm", VarPowerFlowReferenceType.Vm)
     va = vfactory.add_var("Va", VarPowerFlowReferenceType.Va)
@@ -938,27 +936,22 @@ def get_pvd1_dc_link_mppt_rms_template(vfactory: VarFactory, name: str = "PVD1 D
     mode_dict = dict()
     procedural_logic = list()
 
-    def register_sampled(name_suffix: str, expr):
-        rt_var = vfactory.add_var(name_suffix)
-        mode_dict[rt_var] = expr
-        procedural_logic.append(sampled_value(output=rt_var, source=expr, name=f"sample_{name_suffix}"))
-        return rt_var
 
-    q_droop_rt = register_sampled("q_droop_rt", q_droop_expr)
-    vmp_rt = register_sampled("vmp_rt", vmp_expr)
-    imp_rt = register_sampled("imp_rt", imp_expr)
-    pavail_rt = register_sampled("pavail_rt", pavail_expr)
-    duty_ref_rt = register_sampled("duty_ref_rt", duty_ref)
-    vpv_rt = register_sampled("vpv_rt", vpv_expr)
-    psrc_rt = register_sampled("psrc_rt", psrc_expr)
-    p_sum_rt = register_sampled("p_sum_rt", p_sum_expr)
-    q_sum_rt = register_sampled("q_sum_rt", q_sum_expr)
-    ip_max_rt = register_sampled("ip_max_rt", ip_max_expr)
-    iq_max_rt = register_sampled("iq_max_rt", iq_max_expr)
-    f_trip_rt = register_sampled("f_trip_rt", f_trip_expr)
-    v_trip_rt = register_sampled("v_trip_rt", v_trip_expr)
-    ip_cmd_rt = register_sampled("ip_cmd_rt", ip_cmd_expr)
-    iq_cmd_rt = register_sampled("iq_cmd_rt", iq_cmd_expr)
+    q_droop_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "q_droop_rt", q_droop_expr)
+    vmp_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "vmp_rt", vmp_expr)
+    imp_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "imp_rt", imp_expr)
+    pavail_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "pavail_rt", pavail_expr)
+    duty_ref_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "duty_ref_rt", duty_ref)
+    vpv_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "vpv_rt", vpv_expr)
+    psrc_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "psrc_rt", psrc_expr)
+    p_sum_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "p_sum_rt", p_sum_expr)
+    q_sum_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "q_sum_rt", q_sum_expr)
+    ip_max_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "ip_max_rt", ip_max_expr)
+    iq_max_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "iq_max_rt", iq_max_expr)
+    f_trip_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "f_trip_rt", f_trip_expr)
+    v_trip_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "v_trip_rt", v_trip_expr)
+    ip_cmd_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "ip_cmd_rt", ip_cmd_expr)
+    iq_cmd_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "iq_cmd_rt", iq_cmd_expr)
 
     block = Block(
         algebraic_eqs=[
@@ -1110,7 +1103,6 @@ def get_pvd1_dc_link_bess_rms_template(vfactory: VarFactory, name: str = "PVD1 D
     templ = RmsModelTemplate(name=name)
     templ.tpe = DeviceType.BatteryDevice
 
-    from VeraGridEngine.Utils.procedural_logic import sampled_value
 
     vm = vfactory.add_var("Vm", VarPowerFlowReferenceType.Vm)
     va = vfactory.add_var("Va", VarPowerFlowReferenceType.Va)
@@ -1226,26 +1218,21 @@ def get_pvd1_dc_link_bess_rms_template(vfactory: VarFactory, name: str = "PVD1 D
     mode_dict = dict()
     procedural_logic = list()
 
-    def register_sampled(name_suffix: str, expr):
-        rt_var = vfactory.add_var(name_suffix)
-        mode_dict[rt_var] = expr
-        procedural_logic.append(sampled_value(output=rt_var, source=expr, name=f"sample_{name_suffix}"))
-        return rt_var
 
-    q_droop_rt = register_sampled("q_droop_rt", q_droop_expr)
-    p_dis_cap_rt = register_sampled("p_dis_cap_rt", p_dis_cap_expr)
-    p_ch_cap_rt = register_sampled("p_ch_cap_rt", p_ch_cap_expr)
-    p_sum_rt = register_sampled("p_sum_rt", p_sum_expr)
-    q_sum_rt = register_sampled("q_sum_rt", q_sum_expr)
-    ip_max_rt = register_sampled("ip_max_rt", ip_max_expr)
-    iq_max_rt = register_sampled("iq_max_rt", iq_max_expr)
-    f_trip_rt = register_sampled("f_trip_rt", f_trip_expr)
-    v_trip_rt = register_sampled("v_trip_rt", v_trip_expr)
-    ip_cmd_rt = register_sampled("ip_cmd_rt", ip_cmd_expr)
-    iq_cmd_rt = register_sampled("iq_cmd_rt", iq_cmd_expr)
-    pbat_dis_cap_rt = register_sampled("pbat_dis_cap_rt", pbat_dis_cap_expr)
-    pbat_ch_cap_rt = register_sampled("pbat_ch_cap_rt", pbat_ch_cap_expr)
-    pbat_rt = register_sampled("pbat_rt", pbat_expr)
+    q_droop_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "q_droop_rt", q_droop_expr)
+    p_dis_cap_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "p_dis_cap_rt", p_dis_cap_expr)
+    p_ch_cap_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "p_ch_cap_rt", p_ch_cap_expr)
+    p_sum_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "p_sum_rt", p_sum_expr)
+    q_sum_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "q_sum_rt", q_sum_expr)
+    ip_max_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "ip_max_rt", ip_max_expr)
+    iq_max_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "iq_max_rt", iq_max_expr)
+    f_trip_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "f_trip_rt", f_trip_expr)
+    v_trip_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "v_trip_rt", v_trip_expr)
+    ip_cmd_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "ip_cmd_rt", ip_cmd_expr)
+    iq_cmd_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "iq_cmd_rt", iq_cmd_expr)
+    pbat_dis_cap_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "pbat_dis_cap_rt", pbat_dis_cap_expr)
+    pbat_ch_cap_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "pbat_ch_cap_rt", pbat_ch_cap_expr)
+    pbat_rt = _register_sampled(vfactory, mode_dict, procedural_logic, "pbat_rt", pbat_expr)
 
     block = Block(
         algebraic_eqs=[

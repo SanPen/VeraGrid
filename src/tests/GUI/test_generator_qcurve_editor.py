@@ -361,6 +361,7 @@ def test_sigma_resimulation_reuses_the_existing_chart_series(qt_app: QtWidgets.Q
     dialog: SigmaAnalysisGUI = SigmaAnalysisGUI(
         results=build_sigma_results(offset=0.0, converged=True),
         bus_names=bus_names,
+        scn_idx=0,
     )
     dialog.show()
     qt_app.processEvents()
@@ -398,6 +399,7 @@ def test_sigma_rerun_action_keeps_its_chart_series(qt_app: QtWidgets.QApplicatio
     dialog: SigmaAnalysisGUI = SigmaAnalysisGUI(
         grid=build_sigma_circuit(),
         options=PowerFlowOptions(),
+        scn_idx=0,
         classical_sigma=True,
     )
     dialog.show()

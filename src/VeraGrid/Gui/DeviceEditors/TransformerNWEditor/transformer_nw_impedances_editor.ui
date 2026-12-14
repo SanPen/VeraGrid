@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>TransformerNWImpedancesWidget</class>
+ <widget class="QWidget" name="TransformerNWImpedancesWidget">
+  <layout class="QVBoxLayout" name="impedance_triplets_layout">
+   <item>
+    <widget class="QLabel" name="description_label">
+     <property name="text">
+      <string>Each row defines the impedance between winding indices i and j in p.u.</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTableWidget" name="impedance_triplets_table">
+     <property name="selectionBehavior">
+      <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+     </property>
+     <property name="selectionMode">
+      <enum>QAbstractItemView::SelectionMode::SingleSelection</enum>
+     </property>
+     <column>
+      <property name="text">
+       <string>i</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>j</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>R (p.u.)</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>X (p.u.)</string>
+      </property>
+     </column>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="impedance_triplets_buttons">
+     <item>
+      <widget class="QPushButton" name="add_impedance_triplet_button">
+       <property name="text">
+        <string>Add row</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="remove_impedance_triplet_button">
+       <property name="text">
+        <string>Remove row</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontal_spacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="apply_impedance_triplets_button">
+       <property name="text">
+        <string>Apply</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

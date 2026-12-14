@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Line &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>Line &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../topology.html">🌵 Topology</a></li>
@@ -58,9 +59,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -73,6 +78,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../dynamic_simulations.html">🧲 Dynamic simulations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#zero-to-hero-guide-dynamic-simulations">0. Zero-to-Hero Guide: Dynamic Simulations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#dynamic-simulation-theory">1. Dynamic simulation theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#benchmarking-against-other-software">2. Benchmarking against other software</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#dynamic-editor-and-model-construction">3. Dynamic editor and model construction</a></li>
@@ -94,7 +100,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -145,7 +151,8 @@
 <ul class="simple">
 <li><p>Uses from-side and to-side terminal voltage magnitudes and angles as inputs.</p></li>
 <li><p>Computes active and reactive power at both ends of the line.</p></li>
-<li><p>Includes series conductance, series susceptance, and shunt susceptance.</p></li>
+<li><p>Includes series admittance and the physical total shunt conductance and susceptance.</p></li>
+<li><p>Converts each terminal magnitude to the line’s common from-terminal reference using the mapped virtual taps.</p></li>
 <li><p>Uses the event variable <code class="docutils literal notranslate"><span class="pre">u</span></code> to enable or disable the branch contribution.</p></li>
 </ul>
 </section>
@@ -161,14 +168,14 @@
 </section>
 <section id="how-it-works">
 <h2>How it works<a class="headerlink" href="#how-it-works" title="Link to this heading"></a></h2>
-<p>The template evaluates the standard positive-sequence branch power expressions using the terminal voltages at both ends of the line and the branch admittance parameters. When <code class="docutils literal notranslate"><span class="pre">u</span> <span class="pre">=</span> <span class="pre">0</span></code>, the line contribution is suppressed; when <code class="docutils literal notranslate"><span class="pre">u</span> <span class="pre">=</span> <span class="pre">1</span></code>, the full branch equations are applied.</p>
+<p>The template evaluates the positive-sequence PI powers using common-reference magnitudes <img class="math" src="../../../_images/math/d3a943bfb8ffe272fee20ca5d9b03f7ddac6247d.svg" alt="U_f=V_{mf}/t_f"/> and <img class="math" src="../../../_images/math/614d07b7f91786d5f726c6fc43de5a461bd8b774.svg" alt="U_t=V_{mt}/t_t"/>. The line’s existing virtual-tap owner supplies <img class="math" src="../../../_images/math/8f0808cc75d3be3e12c87ad8cc8f36d6c01d64bc.svg" alt="t_f=1"/> and <img class="math" src="../../../_images/math/32f8ac51f759981551f05994dd2087b46c7e6884.svg" alt="t_t=V_{nom,f}/V_{nom,t}"/>. Both default to one when unassigned. Each end receives half the physical shunt. When <code class="docutils literal notranslate"><span class="pre">u</span> <span class="pre">=</span> <span class="pre">0</span></code>, all four powers, including the shunt contributions, are suppressed.</p>
 </section>
 <section id="characteristic-equations">
 <h2>Characteristic equations<a class="headerlink" href="#characteristic-equations" title="Link to this heading"></a></h2>
 <div class="math">
-<p><img src="../../../_images/math/57a9600430698847e3d00ad03bfbc54c27755ab5.svg" alt="P_f = V_{mf}^2 g - g V_{mf} V_{mt} \cos(\theta_f - \theta_t) + b V_{mf} V_{mt} \cos\left(\theta_f - \theta_t + \frac{\pi}{2}\right)"/></p>
+<p><img src="../../../_images/math/209e1971bdcb9bed523512315742cc4f3cc28094.svg" alt="P_f = u\left[U_f^2\left(g+\frac{g_{sh}}{2}\right) - g U_f U_t \cos(\theta_f - \theta_t) + b U_f U_t \cos\left(\theta_f - \theta_t + \frac{\pi}{2}\right)\right]"/></p>
 </div><div class="math">
-<p><img src="../../../_images/math/cbd737bba915ec07e58270e22750e9eac97f3ee5.svg" alt="Q_f = V_{mf}^2\left(-\frac{b_{sh}}{2} - b\right) - g V_{mf} V_{mt} \sin(\theta_f - \theta_t) + b V_{mf} V_{mt} \sin\left(\theta_f - \theta_t + \frac{\pi}{2}\right)"/></p>
+<p><img src="../../../_images/math/5f6ccb62d47367dde6fa5239511135aff692b475.svg" alt="Q_f = u\left[U_f^2\left(-\frac{b_{sh}}{2} - b\right) - g U_f U_t \sin(\theta_f - \theta_t) + b U_f U_t \sin\left(\theta_f - \theta_t + \frac{\pi}{2}\right)\right]"/></p>
 </div><p>Equivalent expressions are used for <code class="docutils literal notranslate"><span class="pre">P_t</span></code> and <code class="docutils literal notranslate"><span class="pre">Q_t</span></code> at the receiving end.</p>
 </section>
 <section id="interface-table">
@@ -262,8 +269,19 @@
 <td><p>Total shunt susceptance term used by the line model</p></td>
 <td><p>pu</p></td>
 </tr>
+<tr class="row-even"><td><p>Parameter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gsh</span></code></p></td>
+<td><p>Total physical shunt conductance, split equally between ends</p></td>
+<td><p>pu</p></td>
+</tr>
+<tr class="row-odd"><td><p>Parameter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vtap_f</span></code>, <code class="docutils literal notranslate"><span class="pre">vtap_t</span></code></p></td>
+<td><p>Terminal-to-common-reference voltage ratios; structural defaults are one</p></td>
+<td><p>pu</p></td>
+</tr>
 </tbody>
 </table>
+<p>Saved Blocks retain their recorded equations. Loading or copying an older no-tap template does not regenerate it; explicit template reassignment selects the current equations. Direct per-unit data with an unknown historical voltage reference are preserved without inferring original SI equipment.</p>
 </section>
 <section id="how-to-use-it">
 <h2>How to use it<a class="headerlink" href="#how-to-use-it" title="Link to this heading"></a></h2>

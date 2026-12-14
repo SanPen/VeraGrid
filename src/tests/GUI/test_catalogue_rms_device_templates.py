@@ -26,6 +26,8 @@ from VeraGrid.Gui.DynamicModelEditor.Editor.DynamicLibrary.dynamic_editor_librar
     LibraryDeviceTemplateSpec,
     get_dynamic_library_device_specs,
 )
+from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
+from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Templates.Rms.converters.hvdc_vsc_gfl_rms_template_v2 import HvdcVscGflRmsTemplate
 from VeraGridEngine.Utils.Symbolic.block import Block
@@ -170,6 +172,71 @@ def test_emt_catalogue_matches_library_devices(qt_app: QtWidgets.QApplication) -
     assert load_action is not None
     load_action.execute(circuit=circuit)
     assert circuit.emt_models[-1].code == ""
+
+    dialog.close()
+    application.processEvents()
+
+
+def test_user_templates_do_not_reserve_default_catalogue_keys(
+        qt_app: QtWidgets.QApplication,
+) -> None:
+    """Allow official catalogue entries to coexist with equally named user imports.
+
+    :param qt_app: Shared Qt application required to construct the dialog.
+    :return: None.
+    """
+    application: QtWidgets.QApplication = qt_app
+    circuit: MultiCircuit = MultiCircuit()
+
+    # User templates intentionally share the circuit collections with catalogue
+    # templates, but their provenance must keep them outside catalogue deduplication.
+    rms_user_template: RmsModelTemplate = RmsModelTemplate(name="Line")
+    rms_user_template.is_user_defined = True
+    circuit.add_rms_model(obj=rms_user_template)
+    emt_user_template: EmtModelTemplate = EmtModelTemplate(name="DC load")
+    emt_user_template.is_user_defined = True
+    circuit.add_emt_model(obj=emt_user_template)
+
+    dialog: CatalogueElementsSelectionDialogue = CatalogueElementsSelectionDialogue(
+        parent=None,
+        circuit=circuit,
+    )
+    existing_keys: dict[str, bool] = dialog.get_existing_keys()
+
+    assert "RMS model templates|Line" not in existing_keys
+    assert "EMT model templates|DC load" not in existing_keys
+
+    # The corresponding canonical actions can consequently add their official
+    # templates without replacing or reclassifying the imported user models.
+    rms_line_action: CatalogueAction | None = None
+    rms_action: CatalogueAction
+    for rms_action in dialog.build_rms_actions():
+        if rms_action.name == "Line":
+            rms_line_action = rms_action
+        else:
+            pass
+
+    emt_load_action: CatalogueAction | None = None
+    emt_action: CatalogueAction
+    for emt_action in dialog.build_emt_actions():
+        if emt_action.name == "DC load":
+            emt_load_action = emt_action
+        else:
+            pass
+
+    assert rms_line_action is not None
+    assert emt_load_action is not None
+    rms_line_action.execute(circuit=circuit)
+    emt_load_action.execute(circuit=circuit)
+    assert len(circuit.rms_models) == 2
+    assert len(circuit.emt_models) == 2
+    assert circuit.rms_models[0] is rms_user_template
+    assert circuit.emt_models[0] is emt_user_template
+    assert not circuit.rms_models[1].is_user_defined
+    assert not circuit.emt_models[1].is_user_defined
+    updated_existing_keys: dict[str, bool] = dialog.get_existing_keys()
+    assert "RMS model templates|Line" in updated_existing_keys
+    assert "EMT model templates|DC load" in updated_existing_keys
 
     dialog.close()
     application.processEvents()

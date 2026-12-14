@@ -1,0 +1,251 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.excitation_systems.exac3 &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.excitation_systems.exac3</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.excitation_systems.exac3</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Self-excited brushless alternator excitation with nonlinear field-voltage stabilization.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.brushless_exciter</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_brushless_exciter_base</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="build_exac3_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_systems.html#VeraGridEngine.Templates.Rms.excitation_systems.exac3.build_exac3_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_exac3_template</span><span class="p">(</span><span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build self-excited rotating excitation with field-voltage-dependent regulator power.</span>
+
+<span class="sd">    Sensed-voltage error, additive stabilizing signals and nonlinear rate feedback</span>
+<span class="sd">    pass through phase compensation. A high-value gate compares the compensated</span>
+<span class="sd">    error with ``KLV*(VLV-Efd)`` before the bounded amplifier. Regulator forcing</span>
+<span class="sd">    is ``KR*Efd*Va``: power is derived from the rectified exciter output, so the</span>
+<span class="sd">    forward path retains the multiplicative self-excitation nonlinearity.</span>
+
+<span class="sd">    The rotating exciter includes field resistance, saturation, generator-current</span>
+<span class="sd">    demagnetization and a diode-bridge commutation characteristic. Its field</span>
+<span class="sd">    memory has a zero lower stop. Stabilization filters the continuous piecewise</span>
+<span class="sd">    signal ``Vn=KF*Efd+(KN-KF)*max(Efd-EFDN,0)`` through ``s/(1+s*TF)``.</span>
+<span class="sd">    The incremental rate-feedback slope is KF below the field-voltage knee and</span>
+<span class="sd">    KN above it; the two line segments meet without an output discontinuity.</span>
+
+<span class="sd">    Five states store sensed voltage, phase memory, amplifier output, exciter</span>
+<span class="sd">    field voltage and feedback memory. At a positive initial field voltage,</span>
+<span class="sd">    amplifier output is ``Vfe0/(KR*Efd0)``. Reference and phase memory initialize</span>
+<span class="sd">    from that amplifier demand, while feedback memory stores Vn(Efd0). The lower</span>
+<span class="sd">    excitation gate must permit the operating demand. The unexcited black-start</span>
+<span class="sd">    point does not determine this reference and is outside this initialization.</span>
+
+<span class="sd">    Inputs are generator field current, additive overexcitation voltage,</span>
+<span class="sd">    stabilizing voltage, sensed voltage, reference voltage and additive minimum-</span>
+<span class="sd">    excitation voltage. The output is generator field voltage. Signals use their</span>
+<span class="sd">    connected per-unit field bases and all times are seconds. Positive sensing,</span>
+<span class="sd">    phase, amplifier, field and feedback times select this realization; KR and</span>
+<span class="sd">    the field-voltage knee are positive.</span>
+
+<span class="sd">    :param vf: Shared native symbolic factory.</span>
+<span class="sd">    :param name: Optional instance label.</span>
+<span class="sd">    :return: Native five-state self-excited brushless controller.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;EXAC3&#39;</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span>
+    <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_brushless_exciter_base</span><span class="p">(</span><span class="n">vf</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">block</span>
+    <span class="n">variables</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">((</span><span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">variable</span><span class="p">)</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">get_all_vars</span><span class="p">())</span>
+    <span class="n">variables</span><span class="o">.</span><span class="n">update</span><span class="p">((</span><span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">variable</span><span class="p">)</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)</span>
+    <span class="n">kr</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;KR_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">)</span>
+    <span class="n">klv</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;KLV_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">)</span>
+    <span class="n">lower_reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;VLV_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">)</span>
+    <span class="n">knee</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;EFDN_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">)</span>
+    <span class="n">upper_slope</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;KN_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">)</span>
+    <span class="n">initial_amplifier</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;Amplifier0Pu_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">)</span>
+    <span class="n">forcing</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;FieldForcingPu_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">kr</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">klv</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">.1</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">lower_reference</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">.5</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">knee</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">upper_slope</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">.2</span><span class="p">)</span>
+    <span class="n">field_initial</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.Efd0Pu_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">initial_amplifier</span><span class="p">]</span> <span class="o">=</span> <span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.Vr0Pu_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]</span><span class="o">/</span><span class="p">(</span><span class="n">kr</span><span class="o">*</span><span class="n">field_initial</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.limitedFirstOrder.Y0_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]]</span> <span class="o">=</span> <span class="n">initial_amplifier</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.leadLag.x_start[1]_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]]</span> <span class="o">=</span> <span class="n">initial_amplifier</span><span class="o">/</span><span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.Ka_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.leadLag.y_start_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]]</span> <span class="o">=</span> <span class="n">initial_amplifier</span><span class="o">/</span><span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.Ka_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.UsRef0Pu_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]]</span> <span class="o">=</span> <span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.Us0Pu_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]</span><span class="o">+</span><span class="n">initial_amplifier</span><span class="o">/</span><span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.Ka_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]</span>
+    <span class="n">field</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">low_slope</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.Kf_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]</span>
+    <span class="n">nonlinear</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">low_slope</span><span class="o">*</span><span class="n">field</span><span class="o">+</span><span class="p">(</span><span class="n">upper_slope</span><span class="o">-</span><span class="n">low_slope</span><span class="p">)</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">field</span><span class="o">-</span><span class="n">knee</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">nonlinear_initial</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">low_slope</span><span class="o">*</span><span class="n">field_initial</span><span class="o">+</span><span class="p">(</span><span class="n">upper_slope</span><span class="o">-</span><span class="n">low_slope</span><span class="p">)</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">field_initial</span><span class="o">-</span><span class="n">knee</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.derivative.k_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.derivative.x_start_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]]</span> <span class="o">=</span> <span class="n">nonlinear_initial</span>
+    <span class="n">current_equivalent</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.add3.y_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]</span>
+    <span class="n">feedback_substitution</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(((</span><span class="n">current_equivalent</span><span class="p">,</span> <span class="n">nonlinear</span><span class="p">),))</span>
+    <span class="n">memory</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.derivative.x_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">variable</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">variable</span> <span class="o">==</span> <span class="n">memory</span><span class="p">:</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">feedback_substitution</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">amplifier</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.limitedFirstOrder.y_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">forcing</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">forcing</span><span class="o">-</span><span class="n">kr</span><span class="o">*</span><span class="n">field</span><span class="o">*</span><span class="n">amplifier</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">forcing</span><span class="p">]</span> <span class="o">=</span> <span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.Vr0Pu_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]</span>
+    <span class="n">field_balance</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.feedback1.y_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]</span>
+    <span class="n">feedback</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.derivative.y_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]</span>
+    <span class="n">amplifier_drive</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.limitedFirstOrder.Gk.y_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">variable</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">variable</span> <span class="o">==</span> <span class="n">field_balance</span><span class="p">:</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="nb">dict</span><span class="p">(((</span><span class="n">amplifier</span><span class="p">,</span> <span class="n">forcing</span><span class="p">),)))</span>
+        <span class="k">elif</span> <span class="n">variable</span> <span class="o">==</span> <span class="n">feedback</span><span class="p">:</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">feedback_substitution</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">variable</span> <span class="o">==</span> <span class="n">amplifier_drive</span><span class="p">:</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">amplifier_drive</span><span class="o">-</span><span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.Ka_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">]</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span>
+                <span class="n">variables</span><span class="p">[</span><span class="s1">&#39;avr.leadLag.y_&#39;</span><span class="o">+</span><span class="n">label</span><span class="p">],</span><span class="n">klv</span><span class="o">*</span><span class="p">(</span><span class="n">lower_reference</span><span class="o">-</span><span class="n">field</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="s1">&#39;Self-excited brushless excitation with nonlinear field-voltage rate feedback&#39;</span>
+    <span class="k">return</span> <span class="n">template</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

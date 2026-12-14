@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>ProtectionCurveForm</class>
+  <widget class="QDialog" name="ProtectionCurveForm">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>850</width>
+        <height>600</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>Protection time-current curves</string>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout">
+      <item>
+        <widget class="QComboBox" name="fault_filter"><property name="toolTip"><string>Currents are referred using nominal voltages. Phase, ground, and negative-sequence curves use their own measured current; markers show operating stages for solved faults, using the first recloser shot. Use Plot voltage for voltage elements.</string></property></widget>
+      </item>
+      <item>
+        <layout class="QVBoxLayout" name="content_layout" />
+      </item>
+    </layout>
+    <property name="windowIcon">
+      <iconset resource="../../Icons/icons.qrc">
+        <normaloff>:/Icons/icons/protection_current_curve.png</normaloff>
+      </iconset>
+    </property>
+  </widget>
+  <resources>
+    <include location="../../Icons/icons.qrc" />
+  </resources>
+  <connections />
+</ui>

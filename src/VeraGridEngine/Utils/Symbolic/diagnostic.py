@@ -10,6 +10,7 @@ import warnings
 from typing import Any, Callable, Optional
 
 import numpy as np
+import pandas as pd
 
 try:
     import scipy.sparse as sp
@@ -202,9 +203,126 @@ def _format_ctx(ctx: NewtonSolveContext) -> str:
         f"phase={ctx.phase}, method={ctx.method}, solver={ctx.solver}"
     )
 
+class _NewtonDiagnosticsSolverWrapper:
+    """
+    Callable wrapper that decorates a linear solver with conditioning diagnostics and fallback.
+    """
+    __slots__ = (
+        "_primary_solve",
+        "_fallback_solve",
+        "_collector",
+        "_cfg",
+        "_log",
+        "_solver_name",
+        "_matrix_getter",
+    )
+
+    def __init__(
+        self,
+        primary_solve: Callable[[Any, Array1D], Array1D],
+        fallback_solve: Optional[Callable[[Any, Array1D], Array1D]],
+        collector: Optional["NewtonTraceCollector"],
+        cfg: NewtonDiagnosticsConfig,
+        log: logging.Logger,
+        solver_name: str,
+        matrix_getter: Optional[Callable[[Any], Any]],
+    ) -> None:
+        self._primary_solve = primary_solve
+        self._fallback_solve = fallback_solve
+        self._collector = collector
+        self._cfg = cfg
+        self._log = log
+        self._solver_name = solver_name
+        self._matrix_getter = matrix_getter
+
+    def __call__(self, A: Any, b: Array1D, ctx: NewtonSolveContext) -> Array1D:
+        ctx.solver = self._solver_name or ctx.solver
+        diag_matrix: Any = self._matrix_getter(A) if self._matrix_getter is not None else A
+
+        if self._cfg.compute_dense_cond and isinstance(diag_matrix, np.ndarray):
+            n = diag_matrix.shape[0]
+            if n <= self._cfg.dense_cond_max_n:
+                try:
+                    cond = float(np.linalg.cond(diag_matrix))
+                    ctx.cond_est = cond
+                    if cond > self._cfg.dense_cond_warn:
+                        _emit(
+                            self._log,
+                            self._cfg.log_level,
+                            f"[NewtonDiag] Ill-conditioned dense Jacobian (cond={cond:.3e}). {_format_ctx(ctx)}",
+                        )
+                except Exception as e:
+                    _emit(
+                        self._log,
+                        self._cfg.log_level,
+                        f"[NewtonDiag] cond(A) failed ({type(e).__name__}: {e}). {_format_ctx(ctx)}",
+                    )
+
+        ctx.used_fallback = False
+        ctx.failure_msg = None
+
+        try:
+            if sp is not None and spla is not None and sp.issparse(diag_matrix):
+                with warnings.catch_warnings():
+                    warnings.simplefilter("error", MatrixRankWarning)
+                    x = self._primary_solve(A, b)
+            else:
+                x = self._primary_solve(A, b)
+
+            if not np.all(np.isfinite(x)):
+                raise FloatingPointError("Primary solve returned NaN/Inf.")
+        except Exception as e:
+            ctx.failure_msg = f"{type(e).__name__}: {e}"
+            _emit(
+                self._log,
+                self._cfg.log_level,
+                f"[NewtonDiag] Linear solve failed -> {ctx.failure_msg}. {_format_ctx(ctx)}",
+            )
+
+            if not self._cfg.enable_fallback:
+                raise
+
+            fb = self._fallback_solve
+            if fb is None:
+                raise
+
+            ctx.used_fallback = True
+            _emit(
+                self._log,
+                self._cfg.log_level,
+                f"[NewtonDiag] Attempting least-squares fallback. {_format_ctx(ctx)}",
+            )
+            x = fb(A, b)
+
+            if not np.all(np.isfinite(x)):
+                raise FloatingPointError("Fallback solve returned NaN/Inf.")
+
+        n2 = float(np.linalg.norm(x))
+        ninf = float(np.linalg.norm(x, np.inf))
+        ctx.step_norm2 = n2
+        ctx.step_norm_inf = ninf
+
+        if n2 > self._cfg.step_norm_explode:
+            _emit(
+                self._log,
+                self._cfg.log_level,
+                f"[NewtonDiag] Exploding Newton step (||dx||2={n2:.3e}, ||dx||inf={ninf:.3e}). {_format_ctx(ctx)}",
+            )
+
+        if self._collector is not None:
+            self._collector.record(
+                ctx=ctx,
+                res_norm=ctx.res_norm_inf,
+                dx=x,
+                cond=ctx.cond_est,
+                fallback=ctx.used_fallback,
+            )
+
+        return x
+
+
 def with_newton_diagnostics(
     primary_solve: Callable[[Any, Array1D], Array1D],
-    *,
     fallback_solve: Optional[Callable[[Any, Array1D], Array1D]] = None,
     collector: Optional["NewtonTraceCollector"] = None,
     config: Optional[NewtonDiagnosticsConfig] = None,
@@ -229,106 +347,20 @@ def with_newton_diagnostics(
     """
     cfg = config or NewtonDiagnosticsConfig()
     log = logger or logging.getLogger(__name__)
-
-    def wrapped(A: Any, b: Array1D, ctx: NewtonSolveContext) -> Array1D:
-        ctx.solver = solver_name or ctx.solver
-        diag_matrix: Any = matrix_getter(A) if matrix_getter is not None else A
-
-        # ---- Optional dense conditioning estimate ----
-        # Only do this for dense ndarray matrices to avoid sparse->dense blowups.
-        if cfg.compute_dense_cond and isinstance(diag_matrix, np.ndarray):
-            n = diag_matrix.shape[0]
-            if n <= cfg.dense_cond_max_n:
-                try:
-                    cond = float(np.linalg.cond(diag_matrix))
-                    ctx.cond_est = cond
-                    if cond > cfg.dense_cond_warn:
-                        _emit(
-                            log,
-                            cfg.log_level,
-                            f"[NewtonDiag] Ill-conditioned dense Jacobian (cond={cond:.3e}). {_format_ctx(ctx)}",
-                        )
-                except Exception as e:
-                    _emit(
-                        log,
-                        cfg.log_level,
-                        f"[NewtonDiag] cond(A) failed ({type(e).__name__}: {e}). {_format_ctx(ctx)}",
-                    )
-
-        # ---- Primary solve (with rank-warning promotion for sparse) ----
-        ctx.used_fallback = False
-        ctx.failure_msg = None
-
-        try:
-            if sp is not None and spla is not None and sp.issparse(diag_matrix):
-                # SciPy may emit MatrixRankWarning instead of raising; promote it to exception.
-                with warnings.catch_warnings():
-                    warnings.simplefilter("error", MatrixRankWarning)
-                    x = primary_solve(A, b)
-            else:
-                x = primary_solve(A, b)
-
-            if not np.all(np.isfinite(x)):
-                raise FloatingPointError("Primary solve returned NaN/Inf.")
-        except Exception as e:
-            ctx.failure_msg = f"{type(e).__name__}: {e}"
-            _emit(
-                log,
-                cfg.log_level,
-                f"[NewtonDiag] Linear solve failed -> {ctx.failure_msg}. {_format_ctx(ctx)}",
-            )
-
-            if not cfg.enable_fallback:
-                raise
-
-            fb = fallback_solve
-            if fb is None:
-                raise  # No fallback provided.
-
-            ctx.used_fallback = True
-            _emit(
-                log,
-                cfg.log_level,
-                f"[NewtonDiag] Attempting least-squares fallback. {_format_ctx(ctx)}",
-            )
-            x = fb(A, b)
-
-            if not np.all(np.isfinite(x)):
-                raise FloatingPointError("Fallback solve returned NaN/Inf.")
-
-        # ---- Step norm monitoring ----
-        n2 = float(np.linalg.norm(x))
-        ninf = float(np.linalg.norm(x, np.inf))
-        ctx.step_norm2 = n2
-        ctx.step_norm_inf = ninf
-
-        if n2 > cfg.step_norm_explode:
-            _emit(
-                log,
-                cfg.log_level,
-                f"[NewtonDiag] Exploding Newton step (||dx||2={n2:.3e}, ||dx||inf={ninf:.3e}). {_format_ctx(ctx)}",
-            )
-
-        # ---- Trace collection (optional)----
-        if collector is not None:
-            collector.record(
-                ctx=ctx,
-                res_norm=ctx.res_norm_inf,
-                dx=x,
-                cond=ctx.cond_est,
-                fallback=ctx.used_fallback,
-            )
-
-
-        return x
-
-    return wrapped
+    return _NewtonDiagnosticsSolverWrapper(
+        primary_solve=primary_solve,
+        fallback_solve=fallback_solve,
+        collector=collector,
+        cfg=cfg,
+        log=log,
+        solver_name=solver_name,
+        matrix_getter=matrix_getter,
+    )
 
 
 def maybe_check_index1(
     jacobian: Any,
     n_state: int,
-    *,
     ctx: Optional[NewtonSolveContext] = None,
     config: Optional[NewtonDiagnosticsConfig] = None,
     logger: Optional[logging.Logger] = None,
@@ -437,7 +469,6 @@ def maybe_apply_backtracking(
     res_norm: float,
     trial_x: Array1D,
     trial_res: Array1D,
-    *,
     evaluate_residual: Callable[[Array1D, Array1D], float],
     config: Optional[NewtonDiagnosticsConfig] = None,
 ) -> None:
@@ -536,7 +567,6 @@ class NewtonTraceCollector:
 
     def record(
         self,
-        *,
         ctx: NewtonSolveContext,
         res_norm: Optional[float] = None,
         dx: Optional[Array1D] = None,
@@ -568,18 +598,16 @@ class NewtonTraceCollector:
             "used_fallback": fallback,
         })
 
-    def to_dataframe(self):
+    def to_dataframe(self) -> pd.DataFrame:
         """
         Convert the collected records into a pandas DataFrame.
 
         :return: DataFrame with Newton diagnostics records.
         """
-        import pandas as pd
         return pd.DataFrame(self.records)
 
     def record_residual_vector(
         self,
-        *,
         ctx: NewtonSolveContext,
         residual: Array1D,
         top_k: int = 5,

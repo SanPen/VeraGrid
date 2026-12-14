@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from PySide6 import QtCore, QtGui, QtWidgets
 
-from VeraGrid.Gui.Icons.icon_associations import device_type_icons
+from VeraGrid.Gui.Icons.icon_associations import DEV_ICONS_DICT, CATEGORY_ICONS_DICT
 from VeraGrid.Gui.DynamicModelEditor.Events.dynamic_events_support import create_dynamic_events_group_with_dialog
 from VeraGrid.Gui.dialog_lifecycle import exec_dialog_safely, is_dialog_available
 from VeraGrid.Gui.PlotDialogue.plot_dialogue import PlotDialogue
@@ -919,7 +919,7 @@ def _escape_tree_key_part(part: str) -> str:
     return escaped_part
 
 
-def _build_tree_state_key(node_kind: TreeStateNodeKind, parts: Sequence[str]) -> str:
+def build_tree_state_key(node_kind: TreeStateNodeKind, parts: Sequence[str]) -> str:
     """
     Build one stable semantic tree-node key.
 
@@ -1090,13 +1090,13 @@ def _build_parameter_candidate_chain_key(device_tpe: DeviceType,
     parameter names across different devices, which makes double-click and drag
     operations select the wrong device parameter.
     """
-    return _build_tree_state_key(
+    return build_tree_state_key(
         node_kind=TreeStateNodeKind.PARAMETER,
         parts=[str(device_tpe.value), str(device_state_id), str(parameter_canonical_name)],
     )
 
 
-def _capture_tree_view_state(view: QtWidgets.QTreeView, model: QtGui.QStandardItemModel, key_role: int) -> TreeStateSnapshot:
+def capture_tree_view_state(view: QtWidgets.QTreeView, model: QtGui.QStandardItemModel, key_role: int) -> TreeStateSnapshot:
     """
     Capture expansion and current-item state from one tree view.
 
@@ -1181,7 +1181,7 @@ def _capture_tree_view_state_recursive(view: QtWidgets.QTreeView,
         pass
 
 
-def _restore_tree_view_state(view: QtWidgets.QTreeView,
+def restore_tree_view_state(view: QtWidgets.QTreeView,
                              model: QtGui.QStandardItemModel,
                              key_role: int,
                              snapshot: TreeStateSnapshot) -> None:
@@ -1481,7 +1481,7 @@ def _append_unique_variables(target: List[Var], seen_uids: Set[int], variables: 
             seen_uids.add(variable.uid)
 
 
-def _build_relative_time_axis(time_array: np.ndarray | pd.DatetimeIndex) -> np.ndarray:
+def _build_relative_time_axis(time_array: np.ndarray | pd.DatetimeIndex | None) -> np.ndarray:
     """
     Build a relative floating-point time axis that starts at zero.
 
@@ -1494,6 +1494,10 @@ def _build_relative_time_axis(time_array: np.ndarray | pd.DatetimeIndex) -> np.n
     day boundary. The plotting code only needs elapsed simulation time, so this
     helper converts every sample into seconds relative to the first sample.
     """
+    if time_array is None:
+        return np.empty(0, dtype=float)
+    else:
+        pass
     # The plotting path requires a NumPy array so downstream code can pass the
     # x-axis directly to the native chart without additional conversions.
     resolved_time_array: np.ndarray = np.asarray(time_array)
@@ -1885,7 +1889,7 @@ def _apply_ramp_event_to_parameter_series(time_axis: np.ndarray,
         pass
 
 
-def _build_parameter_plot_data_from_events(circuit: MultiCircuit,
+def build_parameter_plot_data_from_events(circuit: MultiCircuit,
                                            entry: DynamicPlotEntry,
                                            time_axis: np.ndarray,
                                            base_value: float) -> tuple[np.ndarray, np.ndarray] | None:
@@ -2067,7 +2071,7 @@ def build_pre_simulation_dynamic_tree_data(circuit: MultiCircuit,
     return tree_data
 
 
-def _get_pre_simulation_block(device: DynamicDevice | DynamicBusDevice,
+def _get_pre_simulation_block(device: ALL_DEV_TYPES | DynamicDevice | DynamicBusDevice,
                               simulation_type: PlotSimulationType) -> Block:
     """
     Get the declarative block that should feed the pre-simulation variable tree.
@@ -2088,6 +2092,8 @@ def _get_pre_simulation_block(device: DynamicDevice | DynamicBusDevice,
                 return device.emt_model
             else:
                 raise ValueError("Unsupported pre-simulation plot family")
+    elif not isinstance(device, DynamicDevice):
+        return Block()
     else:
         pass
 
@@ -2208,16 +2214,16 @@ def _get_runtime_parameter_scalar_from_block(model: Block,
 
 
 
-def _set_item_icon(item: QtGui.QStandardItem, icon_key: str) -> None:
+def _set_item_icon(item: QtGui.QStandardItem, device_type: DeviceType) -> None:
     """
     Set the item icon from the shared device-type icon dictionary.
 
     :param item: Tree item that should receive the icon.
-    :param icon_key: Key used to search in ``device_type_icons``.
+    :param device_type: Device type used by the shared icon mapping.
     :return: Nothing.
     """
     # The icon mapping is shared with the rest of the GUI so tree categories stay visually consistent.
-    icon_path: str | None = device_type_icons.get(icon_key, None)
+    icon_path: str | None = DEV_ICONS_DICT.get(device_type, None)
     if icon_path is not None:
         icon: QtGui.QIcon = QtGui.QIcon()
         icon.addPixmap(QtGui.QPixmap(icon_path))
@@ -2632,7 +2638,7 @@ class DynamicsPlotsTreeModel(QtGui.QStandardItemModel):
             return True
         else:
             if data.hasFormat(self._handler.get_drag_mime_type()):
-                payload: bytes = bytes(data.data(self._handler.get_drag_mime_type()))
+                payload: bytes = bytes(data.data(self._handler.get_drag_mime_type()).data())
                 payload_text: str = payload.decode("utf-8").strip()
                 series_key: DynamicResultSeriesKey | None = DynamicResultSeriesKey.from_payload(payload_text)
                 if isinstance(self._handler, DynamicsResultsHandler):
@@ -2724,11 +2730,11 @@ def build_dynamics_tree_model(tree_data: Dict[DeviceType, Dict[ALL_DEV_TYPES, Dy
         # The first level groups all devices by their type so the tree remains navigable.
         device_type_item: QtGui.QStandardItem = _build_tree_item(text=_get_device_type_label(device_tpe=device_tpe))
         device_type_item.setData(
-            _build_tree_state_key(node_kind=TreeStateNodeKind.DEVICE_TYPE,
+            build_tree_state_key(node_kind=TreeStateNodeKind.DEVICE_TYPE,
                                   parts=[str(device_tpe.value)]),
             state_key_role,
         )
-        _set_item_icon(item=device_type_item, icon_key=_get_device_type_label(device_tpe=device_tpe))
+        _set_item_icon(item=device_type_item, device_type=device_tpe)
         root_item.appendRow(device_type_item)
 
         device: ALL_DEV_TYPES
@@ -2738,7 +2744,7 @@ def build_dynamics_tree_model(tree_data: Dict[DeviceType, Dict[ALL_DEV_TYPES, Dy
             device_item: QtGui.QStandardItem = _build_tree_item(text=_get_device_label(device=device))
             device_state_id: str = _get_device_state_id(device=device)
             device_item.setData(
-                _build_tree_state_key(node_kind=TreeStateNodeKind.DEVICE,
+                build_tree_state_key(node_kind=TreeStateNodeKind.DEVICE,
                                       parts=[str(device_tpe.value), device_state_id]),
                 state_key_role,
             )
@@ -2747,12 +2753,12 @@ def build_dynamics_tree_model(tree_data: Dict[DeviceType, Dict[ALL_DEV_TYPES, Dy
             variables_section_item: QtGui.QStandardItem = _build_tree_item(text=DynamicEntrySection.VARIABLES)
             parameters_section_item: QtGui.QStandardItem = _build_tree_item(text=DynamicEntrySection.PARAMETERS)
             variables_section_item.setData(
-                _build_tree_state_key(node_kind=TreeStateNodeKind.SECTION,
+                build_tree_state_key(node_kind=TreeStateNodeKind.SECTION,
                                       parts=[str(device_tpe.value), device_state_id, DynamicEntrySection.VARIABLES]),
                 state_key_role,
             )
             parameters_section_item.setData(
-                _build_tree_state_key(node_kind=TreeStateNodeKind.SECTION,
+                build_tree_state_key(node_kind=TreeStateNodeKind.SECTION,
                                       parts=[str(device_tpe.value), device_state_id, DynamicEntrySection.PARAMETERS]),
                 state_key_role,
             )
@@ -2763,7 +2769,7 @@ def build_dynamics_tree_model(tree_data: Dict[DeviceType, Dict[ALL_DEV_TYPES, Dy
             for variable in entry_collection.get_variables():
                 variable_item: QtGui.QStandardItem = _build_tree_item(text=_get_var_label(variable=variable))
                 variable_item.setData(
-                    _build_tree_state_key(node_kind=TreeStateNodeKind.VARIABLE,
+                    build_tree_state_key(node_kind=TreeStateNodeKind.VARIABLE,
                                           parts=[str(device_tpe.value), device_state_id, variable.name]),
                     state_key_role,
                 )
@@ -2777,7 +2783,7 @@ def build_dynamics_tree_model(tree_data: Dict[DeviceType, Dict[ALL_DEV_TYPES, Dy
                             text=series.get_tree_leaf_label(has_multiple_sources=True)
                         )
                         source_item.setData(
-                            _build_tree_state_key(node_kind=TreeStateNodeKind.SOURCE,
+                            build_tree_state_key(node_kind=TreeStateNodeKind.SOURCE,
                                                   parts=[str(device_tpe.value),
                                                          device_state_id,
                                                          variable.name,
@@ -2795,7 +2801,7 @@ def build_dynamics_tree_model(tree_data: Dict[DeviceType, Dict[ALL_DEV_TYPES, Dy
             for parameter in entry_collection.get_parameters():
                 parameter_item: QtGui.QStandardItem = _build_tree_item(text=parameter.get_display_name())
                 parameter_item.setData(
-                    _build_tree_state_key(node_kind=TreeStateNodeKind.PARAMETER,
+                    build_tree_state_key(node_kind=TreeStateNodeKind.PARAMETER,
                                           parts=[str(device_tpe.value), device_state_id, parameter.get_canonical_name()]),
                     state_key_role,
                 )
@@ -2812,7 +2818,7 @@ def build_dynamics_tree_model(tree_data: Dict[DeviceType, Dict[ALL_DEV_TYPES, Dy
                         for parameter_candidate in parameter_candidate_list:
                             source_item = _build_tree_item(text=parameter_candidate.get_tree_leaf_label(has_multiple_sources=True))
                             source_item.setData(
-                                _build_tree_state_key(node_kind=TreeStateNodeKind.SOURCE,
+                                build_tree_state_key(node_kind=TreeStateNodeKind.SOURCE,
                                                       parts=[str(device_tpe.value),
                                                              device_state_id,
                                                              parameter.get_canonical_name(),
@@ -2846,7 +2852,8 @@ class DynamicsResultsHandler:
     __slots__ = ("results", "circuit", "dialog_parent", "plot_simulation_type",
                   "pre_simulation_mode", "tree_data", "tree_model", "proxy_model", "plots_model", "group_idx",
                   "var_role", "group_name_role", "tree_state_role", "drag_mime_type", "drop_target_role", "entry_role_role", "plot_groups", "series_by_key",
-                  "series_by_var_uid", "candidates_by_parameter_key", "source_labels", "_open_plot_dialogues")
+                  "series_by_var_uid", "candidates_by_parameter_key", "source_labels", "_open_plot_dialogues",
+                  "__weakref__")
 
     def __init__(self,
                  results: RmsResults | EmtResults | None,
@@ -2897,7 +2904,10 @@ class DynamicsResultsHandler:
 
         # The proxy model owns the reversible filtering state used by the device tree view.
         self.proxy_model: QtCore.QSortFilterProxyModel = QtCore.QSortFilterProxyModel()
-        self.proxy_model.setSourceModel(self.tree_model)
+        if self.tree_model is not None:
+            self.proxy_model.setSourceModel(self.tree_model)
+        else:
+            pass
         self.proxy_model.setRecursiveFilteringEnabled(True)
         self.proxy_model.setFilterCaseSensitivity(QtCore.Qt.CaseSensitivity.CaseInsensitive)
         self.proxy_model.setFilterKeyColumn(0)
@@ -3033,7 +3043,7 @@ class DynamicsResultsHandler:
         :return: Captured tree state, or ``None``.
         """
         if view is not None:
-            return _capture_tree_view_state(view=view, model=self.plots_model, key_role=self.tree_state_role)
+            return capture_tree_view_state(view=view, model=self.plots_model, key_role=self.tree_state_role)
         else:
             return None
 
@@ -3049,7 +3059,7 @@ class DynamicsResultsHandler:
         """
         if view is not None:
             if snapshot is not None:
-                _restore_tree_view_state(view=view,
+                restore_tree_view_state(view=view,
                                          model=self.plots_model,
                                          key_role=self.tree_state_role,
                                          snapshot=snapshot)
@@ -3250,35 +3260,38 @@ class DynamicsResultsHandler:
         """
         series_by_signature: Dict[tuple[str, str, str, str, str, str], List[DynamicResultSeries]] = dict()
 
-        series_list: List[DynamicResultSeries]
+        series_list: List[DynamicResultSeries | DynamicPlotCandidate]
         for series_list in self.series_by_var_uid.values():
-            series: DynamicResultSeries
+            series: DynamicResultSeries | DynamicPlotCandidate
             for series in series_list:
-                signature: tuple[str, str, str, str, str, str] = self._build_series_binding_signature(series=series)
-                candidates: List[DynamicResultSeries] = series_by_signature.get(signature, list())
-                candidates.append(series)
-                series_by_signature[signature] = candidates
+                if isinstance(series, DynamicResultSeries):
+                    signature: tuple[str, str, str, str, str, str] = self._build_series_binding_signature(series=series)
+                    candidates: List[DynamicResultSeries] = series_by_signature.get(signature, list())
+                    candidates.append(series)
+                    series_by_signature[signature] = candidates
 
-                # Pre-simulation persistent entries are keyed by the symbolic
-                # variable name stored in the asset, while runtime rebinding may
-                # only have the current results label available. Keeping both
-                # names in the semantic index lets old and new assets rebind
-                # without guessing or depending on runtime payload availability.
-                runtime_variable_name: str = series.get_var().name
-                if runtime_variable_name != series.get_variable_label():
-                    alternate_signature: tuple[str, str, str, str, str, str] = (
-                        self._build_runtime_series_binding_signature_from_parts(
-                            simulation_type=self.plot_simulation_type,
-                            event_group_identity=signature[1],
-                            device_type=series.get_key()._device_type,
-                            device_idtag=series.get_key()._device_idtag,
-                            variable_name=runtime_variable_name,
-                            result_path_kind=str(series.get_key()._result_path.split(":", 1)[0]),
+                    # Pre-simulation persistent entries are keyed by the symbolic
+                    # variable name stored in the asset, while runtime rebinding may
+                    # only have the current results label available. Keeping both
+                    # names in the semantic index lets old and new assets rebind
+                    # without guessing or depending on runtime payload availability.
+                    runtime_variable_name: str = series.get_var().name
+                    if runtime_variable_name != series.get_variable_label():
+                        alternate_signature: tuple[str, str, str, str, str, str] = (
+                            self._build_runtime_series_binding_signature_from_parts(
+                                simulation_type=self.plot_simulation_type,
+                                event_group_identity=signature[1],
+                                device_type=series.get_key()._device_type,
+                                device_idtag=series.get_key()._device_idtag,
+                                variable_name=runtime_variable_name,
+                                result_path_kind=str(series.get_key()._result_path.split(":", 1)[0]),
+                            )
                         )
-                    )
-                    alternate_candidates: List[DynamicResultSeries] = series_by_signature.get(alternate_signature, list())
-                    alternate_candidates.append(series)
-                    series_by_signature[alternate_signature] = alternate_candidates
+                        alternate_candidates: List[DynamicResultSeries] = series_by_signature.get(alternate_signature, list())
+                        alternate_candidates.append(series)
+                        series_by_signature[alternate_signature] = alternate_candidates
+                    else:
+                        pass
                 else:
                     pass
 
@@ -3672,14 +3685,17 @@ class DynamicsResultsHandler:
         """
         series_by_payload: Dict[str, List[DynamicResultSeries]] = dict()
 
-        series_list: List[DynamicResultSeries]
+        series_list: List[DynamicResultSeries | DynamicPlotCandidate]
         for series_list in self.series_by_var_uid.values():
-            series: DynamicResultSeries
+            series: DynamicResultSeries | DynamicPlotCandidate
             for series in series_list:
-                payload: str = series.get_key().to_payload()
-                candidates: List[DynamicResultSeries] = series_by_payload.get(payload, list())
-                candidates.append(series)
-                series_by_payload[payload] = candidates
+                if isinstance(series, DynamicResultSeries):
+                    payload: str = series.get_key().to_payload()
+                    candidates: List[DynamicResultSeries] = series_by_payload.get(payload, list())
+                    candidates.append(series)
+                    series_by_payload[payload] = candidates
+                else:
+                    pass
 
         return series_by_payload
 
@@ -3766,27 +3782,30 @@ class DynamicsResultsHandler:
             else:
                 pass
 
-            series_list: List[DynamicResultSeries]
+            series_list: List[DynamicResultSeries | DynamicPlotCandidate]
             for series_list in self.series_by_var_uid.values():
-                series: DynamicResultSeries
+                series: DynamicResultSeries | DynamicPlotCandidate
                 for series in series_list:
-                    key: DynamicResultSeriesKey = series.get_key()
-                    series_event_group_identity: str = self._get_series_event_group_identity(series=series)
-                    same_family: bool = self.plot_simulation_type.value == key._simulation_type.value
-                    same_group: bool = event_group_identity == series_event_group_identity
-                    same_device_type: bool = entry.curve_device_type == key._device_type
-                    same_device_idtag: bool = entry.device_idtag == key._device_idtag
-                    same_result_path: bool = entry.result_path_kind == str(key._result_path.split(":", 1)[0])
-                    same_variable_name: bool = entry.variable_name == series.get_variable_label()
+                    if isinstance(series, DynamicResultSeries):
+                        key: DynamicResultSeriesKey = series.get_key()
+                        series_event_group_identity: str = self._get_series_event_group_identity(series=series)
+                        same_family: bool = self.plot_simulation_type.value == key._simulation_type.value
+                        same_group: bool = event_group_identity == series_event_group_identity
+                        same_device_type: bool = entry.curve_device_type == key._device_type
+                        same_device_idtag: bool = entry.device_idtag == key._device_idtag
+                        same_result_path: bool = entry.result_path_kind == str(key._result_path.split(":", 1)[0])
+                        same_variable_name: bool = entry.variable_name == series.get_variable_label()
 
-                    if same_family and same_group and same_device_type and same_device_idtag and same_result_path and same_variable_name:
-                        candidates.append(series)
-                    else:
-                        runtime_var_name: str = series.get_var().name
-                        if same_family and same_group and same_device_type and same_device_idtag and same_result_path and entry.variable_name == runtime_var_name:
+                        if same_family and same_group and same_device_type and same_device_idtag and same_result_path and same_variable_name:
                             candidates.append(series)
                         else:
-                            pass
+                            runtime_var_name: str = series.get_var().name
+                            if same_family and same_group and same_device_type and same_device_idtag and same_result_path and entry.variable_name == runtime_var_name:
+                                candidates.append(series)
+                            else:
+                                pass
+                    else:
+                        pass
         else:
             pass
 
@@ -4089,7 +4108,7 @@ class DynamicsResultsHandler:
         :param index: Source-model index coming from the dynamics device tree.
         :return: Series stored in the clicked leaf node, or ``None`` for non-leaf nodes.
         """
-        if index.isValid():
+        if index.isValid() and self.tree_model is not None:
             item: QtGui.QStandardItem | None = self.tree_model.itemFromIndex(index)
             if item is not None:
                 item_data: object = item.data(self.var_role)
@@ -4109,7 +4128,7 @@ class DynamicsResultsHandler:
         :param index: Source-model index coming from the dynamics device tree.
         :return: Candidate stored in the clicked leaf node, or ``None``.
         """
-        if index.isValid():
+        if index.isValid() and self.tree_model is not None:
             item: QtGui.QStandardItem | None = self.tree_model.itemFromIndex(index)
             if item is not None:
                 item_data: object = item.data(self.var_role)
@@ -4446,10 +4465,14 @@ class DynamicsResultsHandler:
             group_item.setData(group.get_name(), self.group_name_role)
             group_item.setData(DynamicPlotDropTargetKind.GROUP, self.drop_target_role)
             group_item.setData(
-                _build_tree_state_key(node_kind=TreeStateNodeKind.PLOT_GROUP, parts=[group.get_name()]),
+                build_tree_state_key(node_kind=TreeStateNodeKind.PLOT_GROUP, parts=[group.get_name()]),
                 self.tree_state_role,
             )
-            _set_item_icon(item=group_item, icon_key="Dynamic")
+            icon_path: str | None = CATEGORY_ICONS_DICT.get('Dynamic', None)
+            if icon_path is not None:
+                group_item.setIcon(QtGui.QIcon(icon_path))
+            else:
+                pass
             root_item.appendRow(group_item)
 
             if group.get_mode() == DynamicPlotMode.XY:
@@ -4710,7 +4733,7 @@ class DynamicsResultsHandler:
             else:
                 key_fragment = "legacy-var:" + str(entry.uid)
         variable_item.setData(
-            _build_tree_state_key(node_kind=TreeStateNodeKind.PLOT_ENTRY,
+            build_tree_state_key(node_kind=TreeStateNodeKind.PLOT_ENTRY,
                                   parts=[group.get_name(), key_fragment]),
             self.tree_state_role,
         )
@@ -4767,7 +4790,7 @@ class DynamicsResultsHandler:
         else:
             pass
         slot_item.setData(
-            _build_tree_state_key(node_kind=TreeStateNodeKind.PLOT_ENTRY,
+            build_tree_state_key(node_kind=TreeStateNodeKind.PLOT_ENTRY,
                                   parts=[group.get_name(), slot_key]),
             self.tree_state_role,
         )
@@ -5189,8 +5212,8 @@ class DynamicsResultsHandler:
         :param var_uid: Variable uid kept for compatibility with older callers.
         :return: ``True`` when the variable was inserted.
         """
-        series_list: List[DynamicResultSeries] = self.series_by_var_uid.get(var_uid, list())
-        if len(series_list) == 1:
+        series_list: List[DynamicResultSeries | DynamicPlotCandidate] = self.series_by_var_uid.get(var_uid, list())
+        if len(series_list) == 1 and isinstance(series_list[0], DynamicResultSeries):
             return self.add_series_to_group(group_name=group_name, series_key=series_list[0].get_key())
         else:
             return False
@@ -5218,8 +5241,8 @@ class DynamicsResultsHandler:
         :param var_uid: Variable uid.
         :return: ``True`` when the variable was removed.
         """
-        series_list: List[DynamicResultSeries] = self.series_by_var_uid.get(var_uid, list())
-        if len(series_list) == 1:
+        series_list: List[DynamicResultSeries | DynamicPlotCandidate] = self.series_by_var_uid.get(var_uid, list())
+        if len(series_list) == 1 and isinstance(series_list[0], DynamicResultSeries):
             return self.remove_series_from_group(group_name=group_name, series_key=series_list[0].get_key())
         else:
             return False
@@ -5510,8 +5533,8 @@ class DynamicsResultsHandler:
                     return None, None, None, None, None
             else:
                 if isinstance(entry, Var):
-                    compatible_series: List[DynamicResultSeries] = self.series_by_var_uid.get(entry.uid, list())
-                    if len(compatible_series) == 1:
+                    compatible_series: List[DynamicResultSeries | DynamicPlotCandidate] = self.series_by_var_uid.get(entry.uid, list())
+                    if len(compatible_series) == 1 and isinstance(compatible_series[0], DynamicResultSeries):
                         return self._resolve_entry_signal(entry=compatible_series[0])
                     else:
                         return None, None, None, None, None
@@ -5662,7 +5685,11 @@ class DynamicsResultsHandler:
         if plot_group_name is not None:
 
             plot_group: DynamicsPlotGroup | None = self.plot_groups.get_group(name=plot_group_name)
-            variables: List[DynamicResultSeries | Var] = plot_group.get_series()
+            if plot_group is None:
+                return None
+            else:
+                pass
+            variables: List[DynamicResultSeries | DynamicPlotEntry | Var] = plot_group.get_series()
             if len(variables) > 0:
                 compatible_series: List[DynamicResultSeries] = list()
                 compatible_parameter_entries: List[DynamicPlotEntry] = list()
@@ -5676,8 +5703,8 @@ class DynamicsResultsHandler:
                         else:
                             pass
                     else:
-                        series_list: List[DynamicResultSeries] = self.series_by_var_uid.get(variable.uid, list())
-                        if len(series_list) == 1:
+                        series_list: List[DynamicResultSeries | DynamicPlotCandidate] = self.series_by_var_uid.get(variable.uid, list())
+                        if len(series_list) == 1 and isinstance(series_list[0], DynamicResultSeries):
                             compatible_series.append(series_list[0])
                         else:
                             pass
@@ -5685,6 +5712,10 @@ class DynamicsResultsHandler:
                 if len(compatible_series) == 0 and len(compatible_parameter_entries) == 0:
                     return None
 
+                if self.results is None:
+                    return None
+                else:
+                    pass
                 # The table index must reuse the same elapsed-seconds axis as the
                 # plot so the numeric view and the rendered chart stay aligned.
                 first_time: np.ndarray = _build_relative_time_axis(time_array=self.results.time_array)
@@ -5744,31 +5775,35 @@ class DynamicsResultsHandler:
         else:
             return None
 
-    def _get_group_names(self, results: RmsResults | EmtResults) -> Sequence[str]:
+    def _get_group_names(self, results: RmsResults | EmtResults | None) -> Sequence[str]:
         """
         Get the ordered event-group labels for the current results object.
 
         :param results: Current RMS or EMT results object.
         :return: Ordered event-group labels as exposed by the results object.
         """
-        if type(results) == RmsResults:
+        if results is None:
+            return list()
+        elif isinstance(results, RmsResults):
             return [str(gr) for gr in results.rms_events_group_names]
-        elif type(results) == EmtResults:
+        elif isinstance(results, EmtResults):
             return [str(gr) for gr in results.emt_events_group_names]
         else:
             raise Exception("Unsupported dynamics results type")
 
-    def _get_group_idtags(self, results: RmsResults | EmtResults) -> Sequence[str]:
+    def _get_group_idtags(self, results: RmsResults | EmtResults | None) -> Sequence[str]:
         """
         Get the ordered event-group idtags for the current results object.
 
         :param results: Current RMS or EMT results object.
         :return: Ordered event-group idtags as exposed by the results object.
         """
-        if type(results) == RmsResults:
+        if results is None:
+            return list()
+        elif isinstance(results, RmsResults):
             return [str(gr) for gr in results.rms_events_group_idtags]
         else:
-            if type(results) == EmtResults:
+            if isinstance(results, EmtResults):
                 return [str(gr) for gr in results.emt_events_group_idtags]
             else:
                 raise Exception("Unsupported dynamics results type")
@@ -5844,6 +5879,10 @@ class DynamicsResultsHandler:
 
         :return: Filtered device tree grouped by device type and device.
         """
+        if self.results is None:
+            return dict()
+        else:
+            pass
         raw_tree_data: Dict[DeviceType, Dict[ALL_DEV_TYPES, List[Var]]] = self.results.get_devices_dict_tree()
         filtered_tree_data: Dict[DeviceType, Dict[ALL_DEV_TYPES, DynamicDeviceEntryCollection]] = dict()
 
@@ -6061,7 +6100,7 @@ class DynamicsResultsHandler:
         :param entry: Persistent parameter plot entry.
         :return: Plot arrays, or ``None`` when the parameter cannot be resolved.
         """
-        if self.results is not None and self.circuit is not None:
+        if self.results is not None and self.circuit is not None and self.results.time_array is not None:
             # Parameter plotting is meaningful only after a simulation produced a
             # time axis. Without that axis the GUI must keep the entry pending
             # instead of fabricating a zero-valued or unit-length trace.
@@ -6118,7 +6157,7 @@ class DynamicsResultsHandler:
                     else:
                         pass
 
-                    event_plot_data = _build_parameter_plot_data_from_events(
+                    event_plot_data = build_parameter_plot_data_from_events(
                         circuit=self.circuit,
                         entry=entry,
                         time_axis=x_values,
@@ -6280,6 +6319,10 @@ class DynamicsResultsHandler:
         """
         # The x-axis is normalized to elapsed seconds so the chart shows the
         # simulation progression instead of absolute timestamp formatting.
+        if self.results is None:
+            return np.empty(0, dtype=float), np.empty(0, dtype=float)
+        else:
+            pass
         x_values: np.ndarray = _build_relative_time_axis(time_array=self.results.time_array)
         key: DynamicResultSeriesKey = series.get_key()
         group_idx: int = series.get_group_idx()
@@ -6343,7 +6386,7 @@ class DynamicsResultsHandler:
         for group in self.plot_groups.get_groups():
             var_signatures: List[DynamicResultSeriesKey | tuple[str, str, str]] = list()
 
-            variable: DynamicResultSeries | Var
+            variable: DynamicResultSeries | DynamicPlotEntry | Var
             for variable in group.get_series():
                 if isinstance(variable, DynamicResultSeries):
                     var_signatures.append(variable.get_key())
@@ -6564,7 +6607,11 @@ class DynamicsResultsHandler:
                 for variable in variables:
                     signature: tuple[str, str, str] = (device_idtag, device_name, variable.name)
                     current_entries: List[DynamicResultSeries] = variable_by_signature.get(signature, list())
-                    current_entries.extend(self.series_by_var_uid.get(variable.uid, list()))
+                    for item in self.series_by_var_uid.get(variable.uid, list()):
+                        if isinstance(item, DynamicResultSeries):
+                            current_entries.append(item)
+                        else:
+                            pass
                     variable_by_signature[signature] = current_entries
 
         return variable_by_signature

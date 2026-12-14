@@ -13,7 +13,7 @@ from PySide6.QtWidgets import QAbstractItemView, QMainWindow, QWidget
 
 import VeraGrid.Gui.gui_functions as gf
 from VeraGrid.Gui.gui_functions import ComboModel
-from VeraGrid.Gui.Icons.icon_associations import device_type_icons
+from VeraGrid.Gui.Icons.icon_associations import DEV_ICONS_DICT, SIMULATION_ICONS_DICT
 from VeraGrid.Gui.OperatorsView.operator_schematic import OperatorSchematic, get_operator_focal_buses
 from VeraGrid.Gui.OperatorsView.operator_view_ui import Ui_OperatorView
 from VeraGrid.Gui.object_model import ObjectsModel
@@ -21,7 +21,8 @@ from VeraGrid.Session.session import SimulationSession
 import VeraGridEngine.Devices as dev
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Devices.types import ALL_DEV_TYPES
-from VeraGridEngine.enumerations import DeviceType
+from VeraGridEngine.enumerations import DeviceType, SimulationTypes
+from VeraGridEngine.Simulations.types import RESULTS_OBJECTS
 
 if TYPE_CHECKING:
     from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
@@ -67,7 +68,7 @@ class OperatorView(QMainWindow):
         device_icons: list[tuple[DeviceType, str]] = list()
         device_type: DeviceType
         for device_type in self._device_types:
-            icon_path: str | None = device_type_icons.get(device_type.value, None)
+            icon_path: str | None = DEV_ICONS_DICT.get(device_type, None)
             if icon_path is not None:
                 device_icons.append((device_type, icon_path))
             else:
@@ -150,6 +151,7 @@ class OperatorView(QMainWindow):
                     objects=devices,
                     property_list=list(devices[0].property_list),
                     time_index=None,
+                    scn_idx=0,
                     parent=self.ui.devicesTableView,
                     editable=False,
                 )
@@ -244,12 +246,12 @@ class OperatorView(QMainWindow):
         current_type: object = self.ui.simulationResultsComboBox.currentData()
         self.ui.simulationResultsComboBox.blockSignals(True)
         result_items: list[tuple[str, object, str]] = list()
-        simulation_icons: dict = gf.get_simulation_tree_icons()
+
         if isinstance(self._session, SimulationSession):
             driver: object
             for driver in self._session.get_available_drivers():
                 if driver.results is not None:
-                    icon_path: str | None = simulation_icons.get(driver.tpe, None)
+                    icon_path: str | None = SIMULATION_ICONS_DICT.get(driver.tpe, None)
                     if icon_path is not None:
                         result_items.append((str(driver.tpe.value), driver.tpe, icon_path))
                     else:
@@ -279,10 +281,10 @@ class OperatorView(QMainWindow):
         :param combo_index: Current result-combo row supplied by Qt.
         :return: None.
         """
-        simulation_type: object = self.ui.simulationResultsComboBox.itemData(combo_index)
+        simulation_type = self.ui.simulationResultsComboBox.itemData(combo_index)
         if self._schematic_widget is not None:
-            if isinstance(self._session, SimulationSession):
-                results: object | None = self._session.get_results(driver_type=simulation_type)
+            if isinstance(self._session, SimulationSession) and isinstance(simulation_type, SimulationTypes):
+                results: RESULTS_OBJECTS | None = self._session.get_results(driver_type=simulation_type)
                 if results is not None:
                     self._schematic_widget.set_results(results=results)
                     self._set_diagram_summary(results=results)
@@ -295,7 +297,7 @@ class OperatorView(QMainWindow):
         else:
             pass
 
-    def _set_diagram_summary(self, results: object | None) -> None:
+    def _set_diagram_summary(self, results: RESULTS_OBJECTS | None) -> None:
         """Show flow and voltage values for every element in the active diagram.
 
         :param results: Selected completed simulation result object, if any.

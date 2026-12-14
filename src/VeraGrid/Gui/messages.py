@@ -11,10 +11,10 @@ from VeraGrid.Gui.dialog_lifecycle import exec_dialog_safely
 # ponytail: keep these stock message-box titles visible to lupdate so the
 # compiled catalog always contains the "messages" context used at runtime.
 MESSAGE_TRANSLATION_KEYS: tuple[str, str, str, str] = (
-    QT_TRANSLATE_NOOP("messages", "Information"),
-    QT_TRANSLATE_NOOP("messages", "Warning"),
-    QT_TRANSLATE_NOOP("messages", "Error"),
-    QT_TRANSLATE_NOOP("messages", "Question"),
+    str(QT_TRANSLATE_NOOP("messages", "Information")),
+    str(QT_TRANSLATE_NOOP("messages", "Warning")),
+    str(QT_TRANSLATE_NOOP("messages", "Error")),
+    str(QT_TRANSLATE_NOOP("messages", "Question")),
 )
 
 
@@ -24,8 +24,9 @@ class CenteredMessageBox(QtWidgets.QMessageBox):
 
     def showEvent(self, event):
         super().showEvent(event)
-        if self.parent():
-            parent_geo = self.parent().geometry()
+        parent_widget = self.parent()
+        if isinstance(parent_widget, QtWidgets.QWidget):
+            parent_geo = parent_widget.geometry()
             self.move(
                 parent_geo.center().x() - self.width() // 2,
                 parent_geo.center().y() - self.height() // 2

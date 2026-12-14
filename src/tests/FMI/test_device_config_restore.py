@@ -111,6 +111,14 @@ class FakeProblem:
             fmi_me_max_continuous_states=128,
         )
 
+    @property
+    def fmu_me_adapters(self):
+        return self._fmu_me_adapters
+
+    @property
+    def fmu_cs_adapters(self):
+        return self._fmu_cs_adapters
+
 
 def test_fmi_three_configuration_declarations_validate_public_values() -> None:
     """Reject invalid declarations and revalidate mutable data before dumping.

@@ -205,6 +205,32 @@ def test_regca1_reactive_recovery_uses_initial_power_sign() -> None:
     assert block.state_eqs[1].eval_uid(bindings) == pytest.approx(-.4)
 
 
+def test_regca1_zero_reactive_recovery_rates() -> None:
+    """Keep zero recovery rates as explicit limits on the reactive current.
+
+    :return: None.
+    """
+    settings: Regca1LowVoltageSettings = Regca1LowVoltageSettings(tg=.1, iqrmax=0., iqrmin=0.)
+    block: Block = build_regca1_low_voltage_template(vf=VarFactory(), name='zero recovery', settings=settings).block
+    bindings: dict[int, float] = dict()
+    for parameter, value in block.event_dict.items():
+        if isinstance(value, Const):
+            bindings[parameter.uid] = float(value.value)
+        else:
+            pass
+    order: Var = list(block.event_dict)[1]
+    initial_q: Var = list(block.event_dict)[2]
+    reactive_state: Var = block.state_vars[1]
+    bindings[initial_q.uid] = .2
+    bindings[order.uid] = .8
+    bindings[reactive_state.uid] = .2
+    assert block.state_eqs[1].eval_uid(bindings) == pytest.approx(0.)
+    bindings[initial_q.uid] = -.2
+    bindings[order.uid] = -.8
+    bindings[reactive_state.uid] = -.2
+    assert block.state_eqs[1].eval_uid(bindings) == pytest.approx(0.)
+
+
 def test_regca1_active_recovery_limit_follows_current_direction() -> None:
     """Apply the source ramp bound when active current reverses.
 

@@ -7,12 +7,10 @@
 This module only frames records and preserves source context. Typed grammar
 and version capabilities belong to versioned/base and versioned/v33-v36.
 Arguments retain their spelling and quoting so model/device identifiers are not
-confused with numbers. DataFormats chapter 12 defines the base command language.
+confused with numbers.
 
-Version references: POM 33.10 sections 8.1.1-8.1.4; CheatSheets 35.2
-SUB/MON/CON; ReleaseNotes 35.2 pages 9-11; DataFormats 36.5 chapter 12.
-Version 34 shares the legacy grammar; its local DataFormats manual covers RAW
-and SEQ, not auxiliary commands. Only documented feature boundaries are checked.
+Version 34 shares the legacy grammar; expanded auxiliary command support
+remains unverified. Only established feature boundaries are checked.
 Major version 35 includes the 35.2 additions; minor releases are not selected.
 
 PsseCircuit owns complete versioned documents in registered *_files collections.
@@ -323,6 +321,20 @@ def parse_command_file(text: str, tpe: AuxiliaryFormat, source: str,
             tokens, slash, balanced = (), False, True
         else:
             tokens, slash, balanced = tokenize_psse(stripped)
+        if not balanced and tpe == AuxiliaryFormat.CON:
+            parts: list[str] = stripped.split(maxsplit=1)
+            if (len(parts) == 2 and parts[0].upper() == 'CONTINGENCY' and
+                    len(parts[1]) >= 3 and parts[1][0] == "'" and parts[1][-1] == "'" and
+                    not any(character.isspace() for character in parts[1]) and '/' not in parts[1]):
+                # Some source exports leave apostrophes inside a quoted label
+                # unescaped. The final delimiter is unambiguous in this form.
+                tokens = (PsseToken(parts[0]), PsseToken(parts[1][1:-1].replace("''", "'"), quoted=True))
+                balanced = True
+                result.logger.add_warning('Unescaped apostrophe in contingency label', device=source, value=line_number)
+            else:
+                pass
+        else:
+            pass
         if not balanced:
             result.logger.add_error('Unterminated quoted field', device=source, value=line_number)
         else:

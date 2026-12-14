@@ -18,6 +18,13 @@ from VeraGridEngine.Devices.Fluid import *
 from VeraGridEngine.Devices.Dynamic import *
 from VeraGridEngine.Devices.Substation.control_pc import ControlPc
 from VeraGridEngine.Devices.Events import *
+from VeraGridEngine.Devices.Protection.relay_device import OvercurrentRelayDevice
+from VeraGridEngine.Devices.Protection.fuse import FuseDevice
+from VeraGridEngine.Devices.Protection.recloser import RecloserDevice
+from VeraGridEngine.Devices.Protection.coordination_pair import ProtectionCoordinationPair
+from VeraGridEngine.Devices.Protection.sequence_case import ProtectionSequenceCase, ProtectionDeviceGroup, ProtectionGroupMember
+from VeraGridEngine.Devices.harmonic_spectrum import HarmonicSpectrum
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Devices.admittance_matrix import AdmittanceMatrix
 from VeraGridEngine.Devices.multiverse import MultiVerse, ScenarioNode
+from VeraGridEngine.Devices.Profiles.scenario import StochasticScenario

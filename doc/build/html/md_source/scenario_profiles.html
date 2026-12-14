@@ -1,0 +1,232 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scenario-aware profiles &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Scenario-aware profiles</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/md_source/scenario_profiles.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="scenario-aware-profiles">
+<h1>Scenario-aware profiles<a class="headerlink" href="#scenario-aware-profiles" title="Link to this heading"></a></h1>
+<section id="purpose">
+<h2>Purpose<a class="headerlink" href="#purpose" title="Link to this heading"></a></h2>
+<p>VeraGrid profiles represent values indexed by time.  Stochastic studies need
+one value trajectory per scenario, so the logical profile shape is
+<code class="docutils literal notranslate"><span class="pre">(time,</span> <span class="pre">scenario)</span></code>.</p>
+</section>
+<section id="ownership-and-invariants">
+<h2>Ownership and invariants<a class="headerlink" href="#ownership-and-invariants" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> owns the ordered scenario collection.  A <code class="docutils literal notranslate"><span class="pre">StochasticScenario</span></code> supplies
+metadata such as an identifier, name, probability and, in a later tree-aware
+extension, its parent.  It does not own profile data.</p>
+<p>Adding or removing a scenario is exclusively a <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> operation.
+<code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> walks its complete asset collection and delegates the data
+change to <code class="docutils literal notranslate"><span class="pre">EditableDevice</span></code>, which applies it to every profile owned by that
+device.  Removing a scenario removes the matching column, including a middle
+column; it is not a resize/truncation operation.  A circuit always retains one
+deterministic scenario.</p>
+<p>Every profile in a circuit must have the same scenario count as the circuit,
+and every initialized profile must have the same time count as the circuit
+time index.  Circuit-level operations must validate these dimensions before
+changing any profile; a profile is never allowed to grow a private scenario
+axis.</p>
+<p>The deterministic circuit is the normal case with exactly one scenario.  Its
+existing one-dimensional public array representation is retained for file
+format and caller compatibility.  A profile with more than one scenario
+exports a two-dimensional array whose rows are time steps and columns are
+scenarios.</p>
+</section>
+<section id="profile-api">
+<h2>Profile API<a class="headerlink" href="#profile-api" title="Link to this heading"></a></h2>
+<p>The profile layer exposes explicit scenario operations:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>n_cols        number of scenario columns
+shape                 (time_count, n_cols)
+at(t, s)              read one value
+set_at(t, s, value)   write one value
+set_n_cols(n) synchronize the scenario dimension
+</pre></div>
+</div>
+<p>An integer-only profile index remains valid only for the deterministic
+one-scenario state.  Multi-scenario callers must use <code class="docutils literal notranslate"><span class="pre">at()</span></code> and <code class="docutils literal notranslate"><span class="pre">set_at()</span></code>;
+selecting scenario zero implicitly would hide stochastic-study defects.</p>
+<p>Changing a deterministic profile from one scenario to several replicates its
+sole trajectory.  This preserves the deterministic meaning until scenario
+data is explicitly replaced.  New columns added to an already
+multi-scenario profile use the profile default value.</p>
+</section>
+<section id="storage">
+<h2>Storage<a class="headerlink" href="#storage" title="Link to this heading"></a></h2>
+<p>Every concrete profile type keeps its scenario logic locally and remains
+strongly typed. Dense data uses a NumPy matrix with shape <code class="docutils literal notranslate"><span class="pre">(time,</span> <span class="pre">scenario)</span></code>.
+Sparse data uses one existing typed sparse array per scenario column; it does
+not flatten scenario and time into an untyped index. This makes a scenario
+resize, deletion, device-reference rebind and sparse lookup explicit.</p>
+<p>The file codec has two intentionally distinct compatibility paths. Legacy
+one-scenario profiles retain their one-dimensional dense or sparse payload.
+Current multi-scenario profiles persist with <code class="docutils literal notranslate"><span class="pre">size</span></code> time rows and <code class="docutils literal notranslate"><span class="pre">cols</span></code>
+scenario columns as a complete two-dimensional matrix,
+including profiles whose in-memory storage is sparse, so no sparse scenario
+column can be omitted on save/load.</p>
+</section>
+<section id="integration-order">
+<h2>Integration order<a class="headerlink" href="#integration-order" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Establish and test the profile contract, preserving deterministic use.</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">StochasticScenario</span></code> and circuit-level transactional synchronization.</p></li>
+<li><p>Pass <code class="docutils literal notranslate"><span class="pre">scenario_idx</span></code> explicitly through device accessors and
+<code class="docutils literal notranslate"><span class="pre">compile_numerical_circuit_at</span></code>.</p></li>
+<li><p>Upgrade stochastic power flow and its IO path as the first end-to-end
+consumer.</p></li>
+<li><p>Extend other simulations, results, editors and formats.</p></li>
+</ol>
+</section>
+<section id="compiler-and-exporter-contract">
+<h2>Compiler and exporter contract<a class="headerlink" href="#compiler-and-exporter-contract" title="Link to this heading"></a></h2>
+<p>Every compiler or exporter that reads a profile must receive an explicit
+integer <code class="docutils literal notranslate"><span class="pre">scenario_index</span></code> from its public entry point through every builder
+that reads profile data. A numerical snapshot uses <code class="docutils literal notranslate"><span class="pre">t_idx=None</span></code> and hence
+returns the static device value before a scenario column is read; it still
+receives an integer so callers do not have two incompatible APIs.</p>
+<p>Time-series exporters select one column, never a whole two-dimensional
+profile. In particular, GSLV conversion must pass the selected scenario into
+each device converter and its profile writer. The writer keeps the legacy
+one-column dense/sparse procedure intact and has a separate multi-scenario
+procedure that exports only the requested dense column or typed sparse map.
+There is no circuit-wide active scenario, profile mutation, or implicit
+column-zero fallback.</p>
+<p>No mutable active-scenario state is permitted on the circuit.  Explicit
+scenario indices keep nested, parallel and GUI-driven studies deterministic.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

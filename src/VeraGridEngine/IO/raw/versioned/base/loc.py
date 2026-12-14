@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""Diagram locations: GUI Guide 33 §3.6.8; DataFormats 36 chapter 17.
+"""Diagram locations.
 
 LOC needs its own scanner: an apostrophe in a DMS coordinate is a unit marker,
 not an unterminated quoted equipment identifier. No projection is performed.

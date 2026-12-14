@@ -4,11 +4,12 @@
 # SPDX-License-Identifier: MPL-2.0
 
 import math
-from VeraGridEngine.Templates.template_catalogue import TemplateDefinition, TemplateProp
+from VeraGridEngine.Templates.template_types import TemplateDefinition, TemplateProp
 from VeraGridEngine.enumerations import DeviceType, VarPowerFlowReferenceType, ParamPowerFlowReferenceType
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Utils.Symbolic.block import Block
+from VeraGridEngine.Utils.Symbolic.symbolic import Var
 
 
 class ShuntTemplate(TemplateDefinition):
@@ -93,12 +94,15 @@ def ShuntPhasorBuild(vfactory: VarFactory, name: str = "Shunt phasor RMS templat
     templ.name = name
     res_block = Block()
     # Inputs:
-    inputs = [
-        vfactory.add_var('Vr_' + name, VarPowerFlowReferenceType.Vr),
-        vfactory.add_var('Vi_' + name, VarPowerFlowReferenceType.Vi),
-    ]
-    Vr = inputs[0]
-    Vi = inputs[1]
+    # Symbol names are Python identifiers because Block Properties serializes
+    # the equations as editable Python code. The human-readable template name
+    # remains independent and may therefore contain spaces or punctuation.
+    inputs: list[Var] = list((
+        vfactory.add_var('Vr_shunt', VarPowerFlowReferenceType.Vr),
+        vfactory.add_var('Vi_shunt', VarPowerFlowReferenceType.Vi),
+    ))
+    Vr: Var = inputs[0]
+    Vi: Var = inputs[1]
 
     # Variables:
     Ir = vfactory.add_var('Ir_shunt')
@@ -158,3 +162,20 @@ def get_shunt_template(
         return ShuntPhasorBuild(vfactory, name)
     else:
         return ShuntLoadBuild(vfactory, name)
+
+
+def get_dc_shunt_template(vfactory: VarFactory, name: str = "DC shunt RMS template") -> RmsModelTemplate:
+    """Build a grounded DC conductance without fictitious reactive power."""
+    voltage = vfactory.add_var('Vdc', VarPowerFlowReferenceType.Vdc)
+    power = vfactory.add_var('P', VarPowerFlowReferenceType.P)
+    conductance = vfactory.add_var('g')
+    template = RmsModelTemplate(name=name)
+    template.tpe = DeviceType.ShuntDevice
+    template.block = Block(
+        name=name, in_vars=[voltage], out_vars=[power], algebraic_vars=[power],
+        algebraic_eqs=[power + conductance * voltage ** 2],
+        init_eqs={power: -conductance * voltage ** 2},
+        event_dict={conductance: vfactory.add_const(0.0)},
+        api_obj_mapping={ParamPowerFlowReferenceType.g: conductance},
+        external_mapping={VarPowerFlowReferenceType.Vdc: voltage, VarPowerFlowReferenceType.P: power})
+    return template

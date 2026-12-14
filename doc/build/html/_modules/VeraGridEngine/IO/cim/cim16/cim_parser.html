@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.cim.cim16.cim_parser &mdash; VeraGrid 6.0.20 documentation</title>
+  <title>VeraGridEngine.IO.cim.cim16.cim_parser &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=f001e538"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -44,9 +44,11 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/small_signal_stability.html">🔍 Small-Signal stability analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -54,11 +56,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -67,12 +74,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -111,6 +119,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.veragrid.zip_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_xml_from_zip</span><span class="p">,</span> <span class="n">get_xml_content</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.multi_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiCircuit</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gcdev</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeviceType</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.cim.cim16.cim_devices</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cimdev</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.cim.cim16.cim_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">CIMCircuit</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.data_logger</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataLogger</span>
@@ -258,6 +267,11 @@
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMExport">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CIMExport</span><span class="p">:</span>
 
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;circuit&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;logger&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">):</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span> <span class="o">=</span> <span class="n">circuit</span>
@@ -279,7 +293,15 @@
         <span class="c1"># header</span>
         <span class="n">text_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
         <span class="n">text_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;&lt;rdf:RDF xmlns:rdf=&quot;http://www.w3.org/1999/02/22-rdf-syntax-ns#&quot; &#39;</span>
-                        <span class="s1">&#39;xmlns:cim=&quot;http://iec.ch/TC57/2009/CIM-schema-cim14#&quot;&gt;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+                        <span class="s1">&#39;xmlns:cim=&quot;http://iec.ch/TC57/CIM100#&quot;&gt;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+
+        <span class="n">cim_version</span> <span class="o">=</span> <span class="n">cimdev</span><span class="o">.</span><span class="n">IdentifiedObject</span><span class="p">(</span>
+            <span class="n">rdfid</span><span class="o">=</span><span class="s1">&#39;00000000-0000-0000-0000-000000000100&#39;</span><span class="p">,</span>
+            <span class="n">tpe</span><span class="o">=</span><span class="s1">&#39;IEC61970CIMVersion&#39;</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">cim_version</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;version&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;IEC61970CIM100&#39;</span>
+        <span class="n">cim_version</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;2019-04-01&#39;</span>
+        <span class="n">text_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">cim_version</span><span class="o">.</span><span class="n">get_xml</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 
         <span class="c1"># Model</span>
         <span class="n">model</span> <span class="o">=</span> <span class="n">cimdev</span><span class="o">.</span><span class="n">IdentifiedObject</span><span class="p">(</span><span class="n">rdfid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">circuit</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="s1">&#39;Model&#39;</span><span class="p">)</span>
@@ -291,6 +313,10 @@
         <span class="n">bus_id_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
         <span class="n">base_voltages</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
         <span class="n">base_voltages_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="n">default_substation</span> <span class="o">=</span> <span class="n">gcdev</span><span class="o">.</span><span class="n">Substation</span><span class="p">(</span>
+            <span class="n">name</span><span class="o">=</span><span class="s1">&#39;DefaultSubstation&#39;</span><span class="p">,</span>
+            <span class="n">idtag</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">circuit</span><span class="o">.</span><span class="n">idtag</span><span class="si">}</span><span class="s1">_DefaultSubstation&#39;</span><span class="p">,</span>
+        <span class="p">)</span>
 
         <span class="c1"># dictionary of Substation given a bus</span>
         <span class="n">substation_bus</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
@@ -303,15 +329,17 @@
             <span class="c1"># add the nominal voltage to the set of bus_voltages</span>
             <span class="n">base_voltages</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Vnom</span><span class="p">)</span>
 
-            <span class="c1"># if the Substation was not accounted for, create the list of voltage levels</span>
-            <span class="k">if</span> <span class="n">bus</span><span class="o">.</span><span class="n">substation</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">substation_bus</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
-                <span class="n">substation_bus</span><span class="p">[</span><span class="n">bus</span><span class="o">.</span><span class="n">substation</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+            <span class="n">substation</span> <span class="o">=</span> <span class="n">bus</span><span class="o">.</span><span class="n">substation</span> <span class="k">if</span> <span class="n">bus</span><span class="o">.</span><span class="n">substation</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">default_substation</span>
 
-            <span class="k">if</span> <span class="n">Vnom</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">substation_bus</span><span class="p">[</span><span class="n">bus</span><span class="o">.</span><span class="n">substation</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
-                <span class="n">substation_bus</span><span class="p">[</span><span class="n">bus</span><span class="o">.</span><span class="n">substation</span><span class="p">][</span><span class="n">Vnom</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="c1"># if the Substation was not accounted for, create the list of voltage levels</span>
+            <span class="k">if</span> <span class="n">substation</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">substation_bus</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+                <span class="n">substation_bus</span><span class="p">[</span><span class="n">substation</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+
+            <span class="k">if</span> <span class="n">Vnom</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">substation_bus</span><span class="p">[</span><span class="n">substation</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+                <span class="n">substation_bus</span><span class="p">[</span><span class="n">substation</span><span class="p">][</span><span class="n">Vnom</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
 
             <span class="c1"># add bus to the categorization</span>
-            <span class="n">substation_bus</span><span class="p">[</span><span class="n">bus</span><span class="o">.</span><span class="n">substation</span><span class="p">][</span><span class="n">Vnom</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bus</span><span class="p">)</span>
+            <span class="n">substation_bus</span><span class="p">[</span><span class="n">substation</span><span class="p">][</span><span class="n">Vnom</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bus</span><span class="p">)</span>
 
         <span class="c1"># generate Base voltages</span>
         <span class="k">for</span> <span class="n">V</span> <span class="ow">in</span> <span class="n">base_voltages</span><span class="p">:</span>
@@ -648,8 +676,8 @@
             <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;ratedU&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">branch</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span>
             <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;rground&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
             <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;xground&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
-            <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;connectionType&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;http://iec.ch/TC57/2009/CIM-schema-cim14#WindingConnection.Y&quot;</span>
-            <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;windingType&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;http://iec.ch/TC57/2009/CIM-schema-cim14#WindingType.primary&quot;</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;connectionType&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;http://iec.ch/TC57/CIM100#WindingConnection.Y&quot;</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;windingType&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;http://iec.ch/TC57/CIM100#WindingType.primary&quot;</span>
             <span class="n">text_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">get_xml</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 
             <span class="c1"># W2 (To)</span>
@@ -675,8 +703,8 @@
             <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;ratedU&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">branch</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">Vnom</span>
             <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;rground&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
             <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;xground&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
-            <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;connectionType&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;http://iec.ch/TC57/2009/CIM-schema-cim14#WindingConnection.Y&quot;</span>
-            <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;windingType&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;http://iec.ch/TC57/2009/CIM-schema-cim14#WindingType.secondary&quot;</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;connectionType&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;http://iec.ch/TC57/CIM100#WindingConnection.Y&quot;</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;windingType&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;http://iec.ch/TC57/CIM100#WindingType.secondary&quot;</span>
             <span class="n">text_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">get_xml</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 
             <span class="c1"># add tap changer at the &quot;to&quot; winding</span>
@@ -723,8 +751,9 @@
             <span class="n">text_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">get_xml</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">branch</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">circuit</span><span class="o">.</span><span class="n">lines</span><span class="p">):</span>
+            <span class="n">branch_type</span> <span class="o">=</span> <span class="n">branch</span><span class="o">.</span><span class="n">device_type</span>
 
-            <span class="k">if</span> <span class="n">branch</span><span class="o">.</span><span class="n">branch_type</span> <span class="o">==</span> <span class="n">gcdev</span><span class="o">.</span><span class="n">BranchType</span><span class="o">.</span><span class="n">Line</span> <span class="ow">or</span> <span class="n">branch</span><span class="o">.</span><span class="n">branch_type</span> <span class="o">==</span> <span class="n">gcdev</span><span class="o">.</span><span class="n">BranchType</span><span class="o">.</span><span class="n">Branch</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">branch_type</span> <span class="o">==</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">LineDevice</span><span class="p">:</span>
 
                 <span class="n">z_base</span> <span class="o">=</span> <span class="p">(</span><span class="n">branch</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span><span class="o">.</span><span class="n">Sbase</span>
 
@@ -755,7 +784,7 @@
                 <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">branch</span><span class="o">.</span><span class="n">rate</span> <span class="o">/</span> <span class="p">(</span><span class="n">branch</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">*</span> <span class="n">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>  <span class="c1"># kA</span>
                 <span class="n">text_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">get_xml</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 
-            <span class="k">elif</span> <span class="n">branch</span><span class="o">.</span><span class="n">branch_type</span> <span class="o">==</span> <span class="n">gcdev</span><span class="o">.</span><span class="n">BranchType</span><span class="o">.</span><span class="n">Switch</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="n">branch_type</span> <span class="o">==</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">SwitchDevice</span><span class="p">:</span>
 
                 <span class="n">model</span> <span class="o">=</span> <span class="n">cimdev</span><span class="o">.</span><span class="n">IdentifiedObject</span><span class="p">(</span><span class="n">rdfid</span><span class="o">=</span><span class="n">branch</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="s1">&#39;Switch&#39;</span><span class="p">,</span> <span class="n">resources</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;BaseVoltage&#39;</span><span class="p">])</span>
                 <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">branch</span><span class="o">.</span><span class="n">name</span>
@@ -765,7 +794,7 @@
                 <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;open&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">branch</span><span class="o">.</span><span class="n">active</span>
                 <span class="n">text_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">get_xml</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 
-            <span class="k">elif</span> <span class="n">branch</span><span class="o">.</span><span class="n">branch_type</span> <span class="o">==</span> <span class="n">gcdev</span><span class="o">.</span><span class="n">BranchType</span><span class="o">.</span><span class="n">Reactance</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="n">branch_type</span> <span class="o">==</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">SeriesReactanceDevice</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">&#39;Reactance CIM export not implemented yet, exported as a branch&#39;</span><span class="p">,</span> <span class="n">branch</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 
                 <span class="n">conn_node_id</span> <span class="o">=</span> <span class="s1">&#39;Reactance_&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
@@ -797,7 +826,7 @@
                                             <span class="n">class_replacements</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;IdentifiedObject&#39;</span><span class="p">,</span>
                                                                 <span class="s1">&#39;aliasName&#39;</span><span class="p">:</span> <span class="s1">&#39;IdentifiedObject&#39;</span><span class="p">}</span>
                                             <span class="p">)</span>
-            <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">bus</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39;_&#39;</span> <span class="o">+</span> <span class="n">branch</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39;_T1&#39;</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">branch</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39;_&#39;</span> <span class="o">+</span> <span class="n">branch</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39;_T1&#39;</span>
             <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;TopologicalNode&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">bus_id_dict</span><span class="p">[</span><span class="n">branch</span><span class="o">.</span><span class="n">bus_from</span><span class="p">]</span>
             <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;ConductingEquipment&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">branch</span><span class="o">.</span><span class="n">idtag</span>
             <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;connected&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;true&#39;</span>
@@ -810,7 +839,7 @@
                                             <span class="n">class_replacements</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;IdentifiedObject&#39;</span><span class="p">,</span>
                                                                 <span class="s1">&#39;aliasName&#39;</span><span class="p">:</span> <span class="s1">&#39;IdentifiedObject&#39;</span><span class="p">}</span>
                                             <span class="p">)</span>
-            <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">bus</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39;_&#39;</span> <span class="o">+</span> <span class="n">branch</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39;_T2&#39;</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">branch</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39;_&#39;</span> <span class="o">+</span> <span class="n">branch</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39;_T2&#39;</span>
             <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;TopologicalNode&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">bus_id_dict</span><span class="p">[</span><span class="n">branch</span><span class="o">.</span><span class="n">bus_to</span><span class="p">]</span>
             <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;ConductingEquipment&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">branch</span><span class="o">.</span><span class="n">idtag</span>
             <span class="n">model</span><span class="o">.</span><span class="n">parsed_properties</span><span class="p">[</span><span class="s1">&#39;connected&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;true&#39;</span>
@@ -825,9 +854,40 @@
 
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_add_cim_bus</span><span class="p">(</span><span class="n">elm</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">fallback_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">busbar_dict</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Create a VeraGrid Bus from a CIM16 anchor element and register it in busbar_dict.</span>
+
+<span class="sd">    :param elm: CIM16 BusbarSection, TopologicalNode, or ConnectivityNode element</span>
+<span class="sd">    :param fallback_name: Fallback bus name when the CIM element has no name</span>
+<span class="sd">    :param circuit: Target MultiCircuit</span>
+<span class="sd">    :param busbar_dict: Mapping from CIM16 element to created Bus</span>
+<span class="sd">    :return: None</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">voltage</span> <span class="o">=</span> <span class="n">elm</span><span class="o">.</span><span class="n">get_voltage</span><span class="p">()</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">elm</span><span class="p">,</span> <span class="s1">&#39;get_voltage&#39;</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">obj</span> <span class="o">=</span> <span class="n">gcdev</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">elm</span><span class="p">,</span> <span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span> <span class="k">else</span> <span class="n">fallback_name</span><span class="p">,</span>
+        <span class="n">idtag</span><span class="o">=</span><span class="n">elm</span><span class="o">.</span><span class="n">uuid</span><span class="p">,</span>
+        <span class="n">Vnom</span><span class="o">=</span><span class="n">voltage</span> <span class="k">if</span> <span class="n">voltage</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">else</span> <span class="mi">10</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">circuit</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+    <span class="n">busbar_dict</span><span class="p">[</span><span class="n">elm</span><span class="p">]</span> <span class="o">=</span> <span class="n">obj</span>
+
+
 <div class="viewcode-block" id="CIMImport">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CIMImport</span><span class="p">:</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;logger&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cim&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;node_terminal&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;terminal_node&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;text_func&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;progress_func&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;needs_compiling&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;topology&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text_func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">progress_func</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 
@@ -894,14 +954,28 @@
 
         <span class="k">if</span> <span class="s1">&#39;BusbarSection&#39;</span> <span class="ow">in</span> <span class="n">cim</span><span class="o">.</span><span class="n">elements_by_type</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
             <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span> <span class="n">cim</span><span class="o">.</span><span class="n">elements_by_type</span><span class="p">[</span><span class="s1">&#39;BusbarSection&#39;</span><span class="p">]:</span>
-                <span class="n">obj</span> <span class="o">=</span> <span class="n">gcdev</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">name</span><span class="p">),</span>
-                                <span class="n">idtag</span><span class="o">=</span><span class="n">elm</span><span class="o">.</span><span class="n">uuid</span><span class="p">)</span>
+                <span class="n">_add_cim_bus</span><span class="p">(</span><span class="n">elm</span><span class="p">,</span> <span class="n">fallback_name</span><span class="o">=</span><span class="n">elm</span><span class="o">.</span><span class="n">rdfid</span><span class="p">,</span> <span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span> <span class="n">busbar_dict</span><span class="o">=</span><span class="n">busbar_dict</span><span class="p">)</span>
 
-                <span class="n">circuit</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">busbar_dict</span>
 
-                <span class="n">busbar_dict</span><span class="p">[</span><span class="n">elm</span><span class="p">]</span> <span class="o">=</span> <span class="n">obj</span>
+        <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span> <span class="n">cim</span><span class="o">.</span><span class="n">elements_by_type</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;TopologicalNode&#39;</span><span class="p">,</span> <span class="p">[]):</span>
+            <span class="n">_add_cim_bus</span><span class="p">(</span><span class="n">elm</span><span class="p">,</span> <span class="n">fallback_name</span><span class="o">=</span><span class="n">elm</span><span class="o">.</span><span class="n">rdfid</span><span class="p">,</span> <span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span> <span class="n">busbar_dict</span><span class="o">=</span><span class="n">busbar_dict</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">busbar_dict</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
+                <span class="s2">&quot;No BusbarSections found, used TopologicalNode objects as bus anchors&quot;</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="n">busbar_dict</span>
+
+        <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span> <span class="n">cim</span><span class="o">.</span><span class="n">elements_by_type</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;ConnectivityNode&#39;</span><span class="p">,</span> <span class="p">[]):</span>
+            <span class="n">_add_cim_bus</span><span class="p">(</span><span class="n">elm</span><span class="p">,</span> <span class="n">fallback_name</span><span class="o">=</span><span class="n">elm</span><span class="o">.</span><span class="n">rdfid</span><span class="p">,</span> <span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span> <span class="n">busbar_dict</span><span class="o">=</span><span class="n">busbar_dict</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">busbar_dict</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
+                <span class="s2">&quot;No BusbarSections or TopologicalNodes found, used ConnectivityNode objects as bus anchors&quot;</span>
+            <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s2">&quot;No BusbarSections: There is no chance to reduce the grid&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s2">&quot;No BusbarSections, TopologicalNodes, or ConnectivityNodes found&quot;</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">busbar_dict</span></div>
 
@@ -946,6 +1020,31 @@
                     <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Bus not found&#39;</span><span class="p">,</span> <span class="n">elm</span><span class="o">.</span><span class="n">rdfid</span><span class="p">)</span></div>
 
 
+<div class="viewcode-block" id="CIMImport.parse_slack_sources">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.parse_slack_sources">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_slack_sources</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cim</span><span class="p">:</span> <span class="n">CIMCircuit</span><span class="p">,</span> <span class="n">busbar_dict</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Restore slack buses from imported equivalent source objects.</span>
+
+<span class="sd">        VeraGrid&#39;s plain-CIM export represents slack buses through</span>
+<span class="sd">        ``EquivalentNetwork`` terminals. Some external files instead use</span>
+<span class="sd">        ``EquivalentInjection``. For power-flow roundtrips we only need to mark</span>
+<span class="sd">        the attached bus as slack again.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">source_types</span> <span class="o">=</span> <span class="p">(</span><span class="n">cimdev</span><span class="o">.</span><span class="n">EquivalentNetwork</span><span class="p">,</span> <span class="n">cimdev</span><span class="o">.</span><span class="n">EquivalentInjection</span><span class="p">,</span> <span class="n">cimdev</span><span class="o">.</span><span class="n">EnergySource</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">cim</span><span class="o">.</span><span class="n">elements_by_type</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;Terminal&#39;</span><span class="p">,</span> <span class="nb">list</span><span class="p">()):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">term</span><span class="o">.</span><span class="n">ConductingEquipment</span><span class="p">,</span> <span class="n">source_types</span><span class="p">):</span>
+                <span class="k">continue</span>
+
+            <span class="n">node</span> <span class="o">=</span> <span class="n">cimdev</span><span class="o">.</span><span class="n">resolve_terminal_bus_node</span><span class="p">(</span><span class="n">term</span><span class="p">)</span>
+            <span class="n">bus</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">get_bus</span><span class="p">()</span> <span class="k">if</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="n">vg_bus</span> <span class="o">=</span> <span class="n">try_bus</span><span class="p">(</span><span class="n">bus</span><span class="p">,</span> <span class="n">busbar_dict</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">vg_bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">vg_bus</span><span class="o">.</span><span class="n">is_slack</span> <span class="o">=</span> <span class="kc">True</span></div>
+
+
 <div class="viewcode-block" id="CIMImport.parse_power_transformer">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.parse_power_transformer">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">parse_power_transformer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cim</span><span class="p">:</span> <span class="n">CIMCircuit</span><span class="p">,</span> <span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">busbar_dict</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">DataLogger</span><span class="p">):</span>
@@ -962,7 +1061,7 @@
                 <span class="n">B1</span><span class="p">,</span> <span class="n">B2</span> <span class="o">=</span> <span class="n">try_buses</span><span class="p">(</span><span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">busbar_dict</span><span class="p">)</span>
 
                 <span class="k">if</span> <span class="n">B1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">B2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="n">R</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="n">elm</span><span class="o">.</span><span class="n">get_pu_values</span><span class="p">()</span>
+                    <span class="n">R</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="o">=</span> <span class="n">elm</span><span class="o">.</span><span class="n">get_pu_values</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">Sbase</span><span class="p">)</span>
                     <span class="n">rate</span> <span class="o">=</span> <span class="n">elm</span><span class="o">.</span><span class="n">get_rate</span><span class="p">()</span>
 
                     <span class="n">voltages</span> <span class="o">=</span> <span class="n">elm</span><span class="o">.</span><span class="n">get_voltages</span><span class="p">(</span><span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
@@ -1072,14 +1171,15 @@
 <span class="sd">        :param busbar_dict:</span>
 <span class="sd">        :return:</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="s1">&#39;ShuntCompensator&#39;</span> <span class="ow">in</span> <span class="n">cim</span><span class="o">.</span><span class="n">elements_by_type</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
-            <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span> <span class="n">cim</span><span class="o">.</span><span class="n">elements_by_type</span><span class="p">[</span><span class="s1">&#39;ShuntCompensator&#39;</span><span class="p">]:</span>
+        <span class="n">shunt_types</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;ShuntCompensator&#39;</span><span class="p">,</span> <span class="s1">&#39;LinearShuntCompensator&#39;</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">shunt_type</span> <span class="ow">in</span> <span class="n">shunt_types</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span> <span class="n">cim</span><span class="o">.</span><span class="n">elements_by_type</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">shunt_type</span><span class="p">,</span> <span class="nb">list</span><span class="p">()):</span>
                 <span class="n">b1</span> <span class="o">=</span> <span class="n">elm</span><span class="o">.</span><span class="n">get_bus</span><span class="p">()</span>
                 <span class="n">B1</span> <span class="o">=</span> <span class="n">try_bus</span><span class="p">(</span><span class="n">b1</span><span class="p">,</span> <span class="n">busbar_dict</span><span class="p">)</span>
 
                 <span class="k">if</span> <span class="n">B1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="n">g</span> <span class="o">=</span> <span class="mi">0</span>
-                    <span class="n">b</span> <span class="o">=</span> <span class="mi">0</span>
+                    <span class="n">g</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">elm</span><span class="o">.</span><span class="n">get_gb</span><span class="p">()</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">elm</span><span class="p">,</span> <span class="s1">&#39;get_gb&#39;</span><span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
                     <span class="n">sh</span> <span class="o">=</span> <span class="n">gcdev</span><span class="o">.</span><span class="n">Shunt</span><span class="p">(</span><span class="n">idtag</span><span class="o">=</span><span class="n">elm</span><span class="o">.</span><span class="n">uuid</span><span class="p">,</span>
                                      <span class="n">name</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">name</span><span class="p">),</span>
                                      <span class="n">G</span><span class="o">=</span><span class="n">g</span><span class="p">,</span>
@@ -1106,9 +1206,11 @@
 
                 <span class="k">if</span> <span class="n">B1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
 
+                    <span class="n">p</span><span class="p">,</span> <span class="n">_q</span> <span class="o">=</span> <span class="n">elm</span><span class="o">.</span><span class="n">get_pq</span><span class="p">()</span>
+
                     <span class="n">gen</span> <span class="o">=</span> <span class="n">gcdev</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">idtag</span><span class="o">=</span><span class="n">elm</span><span class="o">.</span><span class="n">uuid</span><span class="p">,</span>
                                           <span class="n">name</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">name</span><span class="p">),</span>
-                                          <span class="n">P</span><span class="o">=-</span><span class="n">elm</span><span class="o">.</span><span class="n">p</span><span class="p">,</span>
+                                          <span class="n">P</span><span class="o">=-</span><span class="n">p</span><span class="p">,</span>
                                           <span class="c1"># CGMES defines the generator P as negative to indicate a positive injection</span>
                                           <span class="n">vset</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
                     <span class="n">circuit</span><span class="o">.</span><span class="n">add_generator</span><span class="p">(</span><span class="n">B1</span><span class="p">,</span> <span class="n">gen</span><span class="p">)</span>
@@ -1150,7 +1252,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">emit_text</span><span class="p">(</span><span class="s1">&#39;Converting CIM to VeraGrid...&#39;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">parse_model</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cim</span><span class="p">,</span> <span class="n">circuit</span><span class="p">)</span>
         <span class="n">busbar_dict</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parse_bus_bars</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cim</span><span class="p">,</span> <span class="n">circuit</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">parse_ac_line_segment</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cim</span><span class="p">,</span> <span class="n">circuit</span><span class="p">,</span> <span class="n">busbar_dict</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parse_slack_sources</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cim</span><span class="p">,</span> <span class="n">busbar_dict</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">parse_ac_line_segment</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cim</span><span class="p">,</span> <span class="n">circuit</span><span class="p">,</span> <span class="n">busbar_dict</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">parse_power_transformer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cim</span><span class="p">,</span> <span class="n">circuit</span><span class="p">,</span> <span class="n">busbar_dict</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">parse_switches</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cim</span><span class="p">,</span> <span class="n">circuit</span><span class="p">,</span> <span class="n">busbar_dict</span><span class="p">)</span>

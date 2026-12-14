@@ -32,10 +32,11 @@ from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.IO.veragrid.generic_io_functions import parse_config_df, CustomJSONizer
 from VeraGridEngine.Simulations.driver_template import DriverToSave
 from VeraGridEngine.IO.veragrid.pack_unpack import gather_model_as_data_frames, gather_model_as_jsons
+from VeraGridEngine.IO.veragrid.symbolic_block_store import read_symbolic_block_store, write_symbolic_block_table
 import VeraGridEngine.Devices as dev
 
 
-def _validate_manufacturer_native_member_name(variant: dev.ManufacturerNativeBinaryVariant) -> None:
+def validate_manufacturer_native_member_name(variant: dev.ManufacturerNativeBinaryVariant) -> None:
     """Validate one content-addressed native archive member.
 
     :param variant: Persistent platform variant whose member is checked.
@@ -82,7 +83,7 @@ def _stream_manufacturer_native_member(f_zip_ptr: zipfile.ZipFile,
     :param source: Nonpersistent file or source-archive locator.
     :return: None.
     """
-    _validate_manufacturer_native_member_name(variant)
+    validate_manufacturer_native_member_name(variant)
     if source.platform != variant.platform:
         raise ValueError("Manufacturer native source platform does not match its variant")
     else:
@@ -240,6 +241,34 @@ def _split_session_entry_path(path: List[str], active_grid_idtag: str | None) ->
         return None
 
 
+def _write_model_member(f_zip_ptr: zipfile.ZipFile,
+                        filename: str,
+                        data_key: str,
+                        object_type_name: str,
+                        object_data: Any) -> None:
+    """Write one ``.model`` or ``.symbolic`` member.
+
+    Symbolic members hold the bulk of a dynamic archive, so they are written
+    without indentation: on large dynamic grids it made ``blocks.symbolic`` 3.7
+    times larger. The block table is written one record per line so it can be
+    streamed on open. Model members are small and keep their readable
+    indentation.
+
+    :param f_zip_ptr: Archive open for writing.
+    :param filename: Member name.
+    :param data_key: Package the member belongs to ("model_data" or "symbolic_data").
+    :param object_type_name: Member stem, such as "blocks" or "bus".
+    :param object_data: JSON-serializable member content.
+    :return: None.
+    """
+    if data_key == "symbolic_data" and object_type_name == "blocks":
+        write_symbolic_block_table(f_zip_ptr=f_zip_ptr, filename=filename, blocks=object_data)
+    elif data_key == "symbolic_data":
+        f_zip_ptr.writestr(filename, json.dumps(object_data, separators=(",", ":"), cls=CustomJSONizer))
+    else:
+        f_zip_ptr.writestr(filename, json.dumps(object_data, indent=4, cls=CustomJSONizer))
+
+
 def load_json_from_file_pointer(file_pointer) -> list | dict:
     """
     Load JSON from a file pointer using orjson if available, falling back to json.
@@ -376,7 +405,8 @@ def save_multiverse_data_to_zip(f_zip_ptr: zipfile.ZipFile,
             for object_type_name, object_data in data.items():
                 filename = f"{base_path}/{sub_folder}/{object_type_name + ext}"
                 try:
-                    f_zip_ptr.writestr(filename, json.dumps(object_data, indent=4, cls=CustomJSONizer))
+                    _write_model_member(f_zip_ptr=f_zip_ptr, filename=filename, data_key=key,
+                                        object_type_name=object_type_name, object_data=object_data)
                 except TypeError as e:
                     logger.add_error(msg=str(e), device_class=object_type_name)
                     warn(f"{object_type_name}: {e}")
@@ -393,7 +423,7 @@ def save_multiverse_data_to_zip(f_zip_ptr: zipfile.ZipFile,
             filename = f"{base_path}/diagrams/{diagram.idtag}.diagram"
             f_zip_ptr.writestr(filename, json.dumps(diagram.get_data_dict(), indent=4))
 
-        if hasattr(diff_grid.diagrams, 'get_data_dict'):
+        if isinstance(diff_grid.diagrams, dev.DiagramTree):
             tree_filename = f"{base_path}/diagrams/tree.json"
             f_zip_ptr.writestr(tree_filename, json.dumps(diff_grid.diagrams.get_data_dict(), indent=4))
 
@@ -421,7 +451,8 @@ def save_single_circuit_data_to_zip(f_zip_ptr: zipfile.ZipFile,
         for object_type_name, object_data in data.items():
             filename = key + "/" + object_type_name + ext
             try:
-                f_zip_ptr.writestr(filename, json.dumps(object_data, indent=4, cls=CustomJSONizer))
+                _write_model_member(f_zip_ptr=f_zip_ptr, filename=filename, data_key=key,
+                                    object_type_name=object_type_name, object_data=object_data)
             except TypeError as e:
                 logger.add_error(msg=str(e), device_class=object_type_name)
                 warn(f"{object_type_name}: {e}")
@@ -430,7 +461,7 @@ def save_single_circuit_data_to_zip(f_zip_ptr: zipfile.ZipFile,
         filename = f"diagrams/{diagram.idtag}.diagram"
         f_zip_ptr.writestr(filename, json.dumps(diagram.get_data_dict(), indent=4))
 
-    if hasattr(circuit.diagrams, 'get_data_dict'):
+    if isinstance(circuit.diagrams, dev.DiagramTree):
         tree_filename = "diagrams/tree.json"
         f_zip_ptr.writestr(tree_filename, json.dumps(circuit.diagrams.get_data_dict(), indent=4))
 
@@ -687,6 +718,7 @@ def save_results_only(filename_zip: str,
         # Save the results into the zip file
         save_results_in_zip(f_zip_ptr=f_zip_ptr,
                             filename_zip=filename_zip,
+                            folder="sessions",
                             sessions_data=sessions_data,
                             text_func=text_func,
                             progress_func=progress_func)
@@ -709,19 +741,14 @@ def read_data_frame_from_zip(file_pointer,
 
         elif extension == '.npy':
             try:
-                return np.load(file_pointer)
-            except ValueError:
-                return np.load(file_pointer, allow_pickle=True)
-
-        elif extension == '.pkl':
-            try:
-                return pd.read_pickle(file_pointer)
+                return np.load(file_pointer, allow_pickle=False)
             except ValueError as e:
                 logger.add_error(str(e), device=file_pointer.name)
                 return None
-            except AttributeError as e:
-                logger.add_error(str(e) + ' Upgrading pandas might help.', device=file_pointer.name)
-                return None
+
+        elif extension == '.pkl':
+            logger.add_error('Pickled members are not loaded because they are unsafe', device=file_pointer.name)
+            return None
 
         elif extension == '.parquet':
             try:
@@ -785,7 +812,6 @@ def get_frames_from_zip(file_name_zip: str,
             'model_data': dict(),
             'symbolic_data': dict()
         }
-        zip_file_pointer.close()
         return data, json_files, has_multiverse_data
 
     names = zip_file_pointer.namelist()
@@ -847,25 +873,22 @@ def get_frames_from_zip(file_name_zip: str,
                         data['multiverse'][model_idtag]['model_data'][name] = load_json_from_file_pointer(file_pointer)
 
                     elif extension == '.symbolic':
-                        data['multiverse'][model_idtag]['symbolic_data'][name] = load_json_from_file_pointer(file_pointer)
+                        if name == "blocks":
+                            data['multiverse'][model_idtag]['symbolic_data'][name] = read_symbolic_block_store(file_pointer)
+                        else:
+                            data['multiverse'][model_idtag]['symbolic_data'][name] = load_json_from_file_pointer(file_pointer)
 
                     elif extension == '.csv':
                         data['multiverse'][model_idtag][name] = pd.read_csv(file_pointer, index_col=None)
 
                     elif extension == '.npy':
                         try:
-                            df = np.load(file_pointer)
-                        except ValueError:
-                            df = np.load(file_pointer, allow_pickle=True)
-                        data['multiverse'][model_idtag][name] = df
-
-                    elif extension == '.pkl':
-                        try:
-                            data['multiverse'][model_idtag][name] = pd.read_pickle(file_pointer)
+                            data['multiverse'][model_idtag][name] = np.load(file_pointer, allow_pickle=False)
                         except ValueError as e:
                             logger.add_error(str(e), device=file_pointer.name)
-                        except AttributeError as e:
-                            logger.add_error(str(e) + ' Upgrading pandas might help.', device=file_pointer.name)
+
+                    elif extension == '.pkl':
+                        logger.add_error('Pickled members are not loaded because they are unsafe', device=file_pointer.name)
 
                     elif extension == '.parquet':
                         try:
@@ -945,25 +968,22 @@ def get_frames_from_zip(file_name_zip: str,
 
                 elif extension == '.symbolic':
                     folder, object_name = name.split("/")
-                    data['symbolic_data'][object_name] = load_json_from_file_pointer(file_pointer)
+                    if object_name == "blocks":
+                        data['symbolic_data'][object_name] = read_symbolic_block_store(file_pointer)
+                    else:
+                        data['symbolic_data'][object_name] = load_json_from_file_pointer(file_pointer)
 
                 elif extension == '.csv':
                     data[name] = pd.read_csv(file_pointer, index_col=None)
 
                 elif extension == '.npy':
                     try:
-                        df = np.load(file_pointer)
-                    except ValueError:
-                        df = np.load(file_pointer, allow_pickle=True)
-                    data[name] = df
-
-                elif extension == '.pkl':
-                    try:
-                        data[name] = pd.read_pickle(file_pointer)
+                        data[name] = np.load(file_pointer, allow_pickle=False)
                     except ValueError as e:
                         logger.add_error(str(e), device=file_pointer.name)
-                    except AttributeError as e:
-                        logger.add_error(str(e) + ' Upgrading pandas might help.', device=file_pointer.name)
+
+                elif extension == '.pkl':
+                    logger.add_error('Pickled members are not loaded because they are unsafe', device=file_pointer.name)
 
                 elif extension == '.parquet':
                     try:

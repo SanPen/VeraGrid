@@ -193,11 +193,14 @@ class DynamicEditorBreadcrumb(QtWidgets.QWidget):
         self._click_handlers.clear()
         while self._container_layout.count() > 0:
             item = self._container_layout.takeAt(0)
-            widget = item.widget()
-            if widget is not None:
-                # Detach each button explicitly so Qt does not keep parent-child
-                # ownership alive longer than the breadcrumb path that created it.
-                widget.setParent(None)
-                widget.deleteLater()
+            if item is not None:
+                widget = item.widget()
+                if widget is not None:
+                    # Detach each button explicitly so Qt does not keep parent-child
+                    # ownership alive longer than the breadcrumb path that created it.
+                    widget.setParent(None)
+                    widget.deleteLater()
+                else:
+                    pass
             else:
                 pass

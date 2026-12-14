@@ -79,7 +79,7 @@ def test_editors_can_update_and_reopen_a_manually_closed_plot(
     editor.close()
 
 
-@pytest.mark.parametrize('invalid', (np.array(1.0), np.ones((3, 1)), np.ones((3, 1, 1))))
+@pytest.mark.parametrize('invalid', (np.array(1.0), np.ones((3, 2)), np.ones((3, 1, 1))))
 def test_invalid_buffer_dimensions_preserve_current_chart(
         qt_app: QtWidgets.QApplication, invalid: np.ndarray) -> None:
     """Reject malformed coordinates and values in each public plotting path.

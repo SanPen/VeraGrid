@@ -5,7 +5,6 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
-import os
 import json
 from typing import List
 from VeraGridEngine.Devices.Events.contingency import Contingency, ContingencyOperationTypes
@@ -32,8 +31,8 @@ def parse_contingencies(data):
 
         for elem in jentry['elements']:
             cnt = Contingency(
-                idtag=elem['key'] if 'name' in elem.keys() else None,
-                device=elem.get('device_idtag', None),
+                idtag=elem.get('key', None),
+                device=None,
                 name=str(elem.get('name', "")),
                 code=str(elem.get('code', "")),
                 prop=ContingencyOperationTypes(str(elem['property'])) if 'property' in elem.keys() else ContingencyOperationTypes.Active,
@@ -41,28 +40,33 @@ def parse_contingencies(data):
                 group=group
             )
 
+            device_idtag: str = str(elem.get('device_idtag', ''))
+            if device_idtag:
+                cnt.device_idtag = device_idtag
+            else:
+                pass
             contingencies.append(cnt)
 
     return contingencies
 
 
-def import_contingencies_from_json(file_name:str):
+def import_contingencies_from_json(file_name: str) -> List[Contingency]:
+    """Read a supported contingency exchange file.
+
+    :param file_name: Path to the JSON file.
+    :return: Parsed contingencies.
+    :raises ValueError: If the file is not a supported contingency exchange.
     """
+    with open(file_name, encoding="utf-8") as file:
+        data = json.load(file)
 
-    :param file_name:
-    :return:
-    """
-    if os.path.exists(file_name):
-
-        # read json file
-        data = json.load(open(file_name))
-
-        if data['type'] == 'Contingency Exchange Json File':
-            version = float(data['version'])
-            if version == 0.0:
-                return parse_contingencies(data=data["contingencies"])
-
-    return []
+    if (not isinstance(data, dict)
+            or data.get('file_type', data.get('type', '')) != 'Contingency Exchange Json File'
+            or float(data.get('version', -1)) != 0.0
+            or not isinstance(data.get('contingencies'), dict)):
+        raise ValueError("Not a supported contingency exchange file")
+    else:
+        return parse_contingencies(data=data["contingencies"])
 
 
 def get_contingencies_dict(circuit: MultiCircuit):
@@ -79,7 +83,8 @@ def get_contingencies_dict(circuit: MultiCircuit):
             "key": contingency.idtag,
             "name": contingency.name,
             "code": contingency.code,
-            "property": contingency.prop,
+            "device_idtag": contingency.device_idtag,
+            "property": contingency.prop.value,
             "value": contingency.value,
         }
 

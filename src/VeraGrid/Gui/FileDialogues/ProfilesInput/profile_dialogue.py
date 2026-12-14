@@ -63,7 +63,7 @@ def try_parse_dates(date_series: pd.Series, formats: Optional[List[str]] = None)
             print(f"Succeeded with format {fmt}")
             return parsed, f"Succeeded with format {fmt}", True
         except (ValueError, TypeError):
-            continue
+            pass
 
     # Try letting pandas infer if none of the formats matched
     try:
@@ -238,7 +238,7 @@ class ProfileAssociations(QtCore.QAbstractTableModel):
         self.__values[idx].multiplier = 1
         self.update()
 
-    def rowCount(self, parent: QtCore.QModelIndex = None) -> int:
+    def rowCount(self, parent: QtCore.QModelIndex = QtCore.QModelIndex()) -> int:
         """
 
         :param parent:
@@ -398,7 +398,7 @@ class ProfileInputGUI(QtWidgets.QDialog):
         self.ui.setupUi(self)
 
         self.toast_manager = ToastManager(parent=self, position_top=False)
-        self._open_plot_dialogs: List[QtWidgets.QDialog] = list()
+        self._open_plot_dialogs: List[PlotDialogue] = list()
 
         self.project_directory: str | None = None
 
@@ -525,10 +525,6 @@ class ProfileInputGUI(QtWidgets.QDialog):
                         # try to assign
                         self.assign_origin_df(df=df)
 
-                except ValueError as e:
-                    error_msg(text=str(e), title=self.tr("Value error loading CSV file"))
-                    return
-
                 except UnicodeDecodeError:
                     try:
                         df = pd.read_csv(filename, index_col=0, encoding='windows-1252')
@@ -539,6 +535,10 @@ class ProfileInputGUI(QtWidgets.QDialog):
                     except Exception as e:
                         error_msg(str(e), title=self.tr("Error"))
                         return
+
+                except ValueError as e:
+                    error_msg(text=str(e), title=self.tr("Value error loading CSV file"))
+                    return
 
             elif file_extension in ['.xlsx', '.xls']:
 
@@ -565,35 +565,39 @@ class ProfileInputGUI(QtWidgets.QDialog):
                 )
                 return
 
-    def try_format_the_source_data(self, df: pd.DataFrame = None) -> Tuple[pd.DataFrame, bool, Logger]:
+    def try_format_the_source_data(self, df: pd.DataFrame | None = None) -> Tuple[pd.DataFrame | None, bool, Logger]:
         """
         This function heavily checks the data imported for invalid stuff
         :return: corrected DataFrame if possible, all_ok?, logger
         """
         logger = Logger()
+        if df is None:
+            return None, False, logger
+        else:
+            pass
         all_ok = True
         len_prof = df.shape[0]
         if self.circuit.has_time_series:
             if len_prof != len(self.circuit.time_profile) and len(self.circuit.time_profile) > 0:
                 logger.add_error(msg="Profile length does not match",
-                                 value=len_prof,
-                                 expected_value=self.circuit.get_time_number())
+                                 value=str(len_prof),
+                                 expected_value=str(self.circuit.get_time_number()))
                 all_ok = False
             else:
                 # things match, we pick the circuit time
                 self.time = self.circuit.time_profile
         else:
             # try to recognize the time
-            time_array, msg, ok = try_parse_dates(df.index)
+            time_array, msg, ok = try_parse_dates(pd.Series(df.index))
 
             if not ok:
                 logger.add_error(msg="Imported dates are garbage. "
                                      "Use a proper format like day/month/year hour:minute:second",
-                                 value=len_prof,
-                                 expected_value=self.circuit.get_time_number())
+                                 value=str(len_prof),
+                                 expected_value=str(self.circuit.get_time_number()))
                 all_ok = False
             else:
-                self.time = time_array
+                self.time = pd.DatetimeIndex(time_array)
 
         if all_ok:
 
@@ -683,16 +687,19 @@ class ProfileInputGUI(QtWidgets.QDialog):
         Try to assign the loaded data
         :param df: DataFrame
         """
-        df, all_ok, logger = self.try_format_the_source_data(df=df)
+        formatted_df: pd.DataFrame | None
+        all_ok: bool
+        logger: Logger
+        formatted_df, all_ok, logger = self.try_format_the_source_data(df=df)
 
-        if all_ok:
-            self.original_data_frame = df
+        if all_ok and formatted_df is not None:
+            self.original_data_frame = formatted_df
 
             # set the profile names list
-            self.profile_names = np.array([str(e).strip() for e in self.original_data_frame.columns.values],
-                                          dtype=object)
+            profile_name_list: List[str] = [str(e).strip() for e in self.original_data_frame.columns.values]
+            self.profile_names = np.array(profile_name_list, dtype=object)
 
-            self.ui.sources_list.setModel(get_list_model(self.profile_names))
+            self.ui.sources_list.setModel(get_list_model(profile_name_list))
 
             self.toast_manager.show_info_toast("Profiles loaded for assigning...")
 
@@ -943,7 +950,7 @@ class ProfileInputGUI(QtWidgets.QDialog):
         n_obj = len(self.objects)
         rows_o, cols_o = np.shape(self.original_data_frame)
 
-        profiles = [None] * n_obj
+        profiles: List[np.ndarray] = [np.zeros(rows_o)] * n_obj
         zeroed = np.zeros(n_obj, dtype=bool)  # array to know which profiles are only zeros
 
         for i_obj in range(n_obj):
@@ -954,10 +961,11 @@ class ProfileInputGUI(QtWidgets.QDialog):
 
             if profile_name != '':
                 # active power
+                col_values: np.ndarray = self.original_data_frame[profile_name].to_numpy(dtype=float)
                 if self.also_reactive_power:
-                    vals = self.original_data_frame[profile_name].values * scale * mult + 0j
+                    vals = col_values * scale * mult + 0j
                 else:
-                    vals = self.original_data_frame[profile_name].values * scale * mult
+                    vals = col_values * scale * mult
 
             else:
                 vals = np.zeros(rows_o)
@@ -1051,24 +1059,27 @@ class ProfileInputGUI(QtWidgets.QDialog):
                     self.circuit.format_profiles(self.time)
 
             # Assign profiles
-            for i, elm in enumerate(self.objects):
-                if not zeroed[i]:
+            if self.data is not None and zeroed is not None:
+                for i, elm in enumerate(self.objects):
+                    if not zeroed[i]:
 
-                    if normalized:
-                        arr = self.data[:, i].copy()
-                        mx = arr.max()
-                        if mx != 0.0:
-                            arr /= mx  # divide each series by the maximum of itself
+                        if normalized:
+                            arr = self.data[:, i].copy()
+                            mx = arr.max()
+                            if mx != 0.0:
+                                arr /= mx  # divide each series by the maximum of itself
 
-                        base_value = elm.get_snapshot_value_by_name(self.magnitude)
-                        data = arr * base_value
+                            base_value = elm.get_snapshot_value_by_name(self.magnitude)
+                            data = arr * base_value
+                        else:
+                            data = self.data[:, i]
+
+                        # assign the profile to the object
+                        elm.set_profile_array(magnitude=self.magnitude, arr=data)
                     else:
-                        data = self.data[:, i]
-
-                    # assign the profile to the object
-                    elm.set_profile_array(magnitude=self.magnitude, arr=data)
-                else:
-                    pass
+                        pass
+            else:
+                pass
 
             self.was_accepted = True
             self.close()

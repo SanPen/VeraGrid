@@ -41,7 +41,7 @@ class OpenAndDiffThread(QThread):
     def __init__(self,
                  file_name: Union[str, List[str]],
                  current_grid: MultiCircuit,
-                 options: FileOpenOptions = None):
+                 options: Union[FileOpenOptions, None] = None):
         """
         Constructor
         :param file_name: file name (s)
@@ -74,7 +74,7 @@ class OpenAndDiffThread(QThread):
         self.all_elms_base_dict = dict()
         self.diff: MultiCircuit = MultiCircuit()
 
-    def get_session_tree(self) -> Dict[str, Union[SimulationSession]]:
+    def get_session_tree(self) -> Dict[str, SimulationSession]:
         """
         Get the session tree structure from a VeraGrid file
         :return:
@@ -325,8 +325,8 @@ class GridDiffDialogue(QtWidgets.QDialog):
         self.ui.addButton.setText("Open base")
         self.ui.acceptButton.setText("Save diff")
 
-        self.open_file_thread_object: OpenAndDiffThread = None
-        self.save_file_thread_object: DiffSaveThread = None
+        self.open_file_thread_object: OpenAndDiffThread | None = None
+        self.save_file_thread_object: DiffSaveThread | None = None
 
         self.ui.progressFrame.setVisible(False)
 
@@ -422,11 +422,14 @@ class GridDiffDialogue(QtWidgets.QDialog):
         """
         Build the display tree
         """
-        all_no_action = populate_tree(tree_widget=self.ui.treeWidget,
-                                      base=self._current_grid,
-                                      diff=self._diff,
-                                      all_elms_base_dict=self.all_elms_base_dict,
-                                      diff_creation=True)
+        if self._diff is not None:
+            all_no_action = populate_tree(tree_widget=self.ui.treeWidget,
+                                          base=self._current_grid,
+                                          diff=self._diff,
+                                          all_elms_base_dict=self.all_elms_base_dict,
+                                          diff_creation=True)
+        else:
+            pass
 
     def handle_item_changed(self, item: QtWidgets.QTreeWidgetItem, column: int):
         """
@@ -497,7 +500,8 @@ class GridDiffDialogue(QtWidgets.QDialog):
                     circuit=self._diff,
                     file_name=filename,
                     options=FileSavingOptions(
-                        file_type=FileType.VeraGrid_delta
+                        file_type=FileType.VeraGrid_delta,
+                        scn_idx=0,
                     )
                 )
 

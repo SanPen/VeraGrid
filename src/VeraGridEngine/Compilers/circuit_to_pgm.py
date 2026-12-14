@@ -8,6 +8,7 @@ import numpy as np
 from typing import Tuple, Dict, Any
 import json
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
+from VeraGridEngine.Devices.Profiles import AnyProfile
 from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.enumerations import SolverType
 from VeraGridEngine.Simulations.PowerFlow.power_flow_options import PowerFlowOptions
@@ -19,6 +20,21 @@ from VeraGridEngine.Utils.optional_dependencies import optional_dependency_failu
 PGM_RECOMMENDED_VERSION = "0.0.1"
 PGM_VERSION = ''
 PGM_AVAILABLE = False
+
+
+def get_pgm_profile_column(profile: AnyProfile, scn_idx: int) -> np.ndarray:
+    """Get the one-dimensional time series exported to Power Grid Model.
+
+    :param profile: VeraGrid profile providing time-series values.
+    :param scn_idx: Explicit selected scenario column.
+    :return: One-dimensional exported time series.
+    """
+    if profile.n_cols == 1:
+        # Preserve the legacy one-dimensional export exactly.
+        return profile.toarray()
+    else:
+        # PGM accepts one time axis, therefore select its requested scenario.
+        return profile.toarray()[:, scn_idx]
 # An installed PGM may lack the API used below; enable it only after every required import succeeds.
 try:
     import power_grid_model as pgm
@@ -89,7 +105,7 @@ def get_pgm_buses(circuit: MultiCircuit, idx0):
     return node, bus_dict, idx
 
 
-def get_pgm_loads(circuit: MultiCircuit, bus_dict, idx0, n_time=None):
+def get_pgm_loads(circuit: MultiCircuit, bus_dict, idx0, scn_idx: int, n_time=None):
     """
     Generate load data
     :param circuit: VeraGrid circuit
@@ -124,8 +140,8 @@ def get_pgm_loads(circuit: MultiCircuit, bus_dict, idx0, n_time=None):
         sym_load['q_specified'][k1] = elm.Q * 1e6
 
         if n_time:
-            P[:, k1] = elm.P_prof * 1e6
-            Q[:, k1] = elm.Q_prof * 1e6
+            P[:, k1] = get_pgm_profile_column(elm.P_prof, scn_idx) * 1e6
+            Q[:, k1] = get_pgm_profile_column(elm.Q_prof, scn_idx) * 1e6
 
         idx += 1
 
@@ -137,8 +153,8 @@ def get_pgm_loads(circuit: MultiCircuit, bus_dict, idx0, n_time=None):
         sym_load['q_specified'][k2] = elm.Ii * 1e6
 
         if n_time:
-            P[:, k2] = elm.Ir_prof * 1e6
-            Q[:, k2] = elm.Ii_prof * 1e6
+            P[:, k2] = get_pgm_profile_column(elm.Ir_prof, scn_idx) * 1e6
+            Q[:, k2] = get_pgm_profile_column(elm.Ii_prof, scn_idx) * 1e6
 
         idx += 1
 
@@ -150,8 +166,8 @@ def get_pgm_loads(circuit: MultiCircuit, bus_dict, idx0, n_time=None):
         sym_load['q_specified'][k3] = elm.B * 1e6
 
         if n_time:
-            P[:, k3] = elm.G_prof * 1e6
-            Q[:, k3] = elm.B_prof * 1e6
+            P[:, k3] = get_pgm_profile_column(elm.G_prof, scn_idx) * 1e6
+            Q[:, k3] = get_pgm_profile_column(elm.B_prof, scn_idx) * 1e6
 
         idx += 1
 
@@ -219,7 +235,7 @@ def get_pgm_shunts(circuit: MultiCircuit, bus_dict, idx0):
     return shunt, idx
 
 
-def get_pgm_generators(circuit: MultiCircuit, bus_dict, idx0, n_time=None):
+def get_pgm_generators(circuit: MultiCircuit, bus_dict, idx0, scn_idx: int, n_time=None):
     """
 
     :param circuit: VeraGrid circuit
@@ -249,7 +265,7 @@ def get_pgm_generators(circuit: MultiCircuit, bus_dict, idx0, n_time=None):
         sym_gen['q_specified'][k1] = 0
 
         if n_time:
-            P[:, k1] = elm.P_prof * 1e6
+            P[:, k1] = get_pgm_profile_column(elm.P_prof, scn_idx) * 1e6
 
         idx += 1
 
@@ -263,8 +279,8 @@ def get_pgm_generators(circuit: MultiCircuit, bus_dict, idx0, n_time=None):
         sym_gen['q_specified'][k2] = elm.Q * 1e6
 
         if n_time:
-            P[:, k2] = elm.P_prof * 1e6
-            Q[:, k2] = elm.Q_prof * 1e6
+            P[:, k2] = get_pgm_profile_column(elm.P_prof, scn_idx) * 1e6
+            Q[:, k2] = get_pgm_profile_column(elm.Q_prof, scn_idx) * 1e6
 
         idx += 1
         k2 += 1
@@ -494,7 +510,7 @@ def get_pgm_hvdc_data(circuit: MultiCircuit, bus_dict, idx0):
     return hvdc, idx
 
 
-def get_pgm_input_data(circuit: MultiCircuit, logger: Logger = Logger(),
+def get_pgm_input_data(circuit: MultiCircuit, logger: Logger, scn_idx: int,
                        time_series: bool = False) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """Build PGM arrays only when the required third-party API is available.
 
@@ -503,6 +519,12 @@ def get_pgm_input_data(circuit: MultiCircuit, logger: Logger = Logger(),
     :param time_series: Whether to include profile updates.
     :return: Input arrays and profile updates.
     """
+    # The PGM export does not represent LCC bridges.
+    if circuit.get_lcc_number() > 0:
+        raise NotImplementedError("Power Grid Model conversion does not support LCC converters")
+    else:
+        pass
+
     # Direct conversion and export calls can bypass the simulation driver availability checks.
     if PGM_AVAILABLE:
         pass
@@ -517,10 +539,10 @@ def get_pgm_input_data(circuit: MultiCircuit, logger: Logger = Logger(),
     idx0 = 0
     node, bus_dict, idx0 = get_pgm_buses(circuit, idx0)
 
-    sym_load, idx0, load_profile = get_pgm_loads(circuit, bus_dict, idx0, n_time)
+    sym_load, idx0, load_profile = get_pgm_loads(circuit, bus_dict, idx0, scn_idx, n_time)
 
     shunt, idx0 = get_pgm_shunts(circuit, bus_dict, idx0)
-    sym_gen, idx0, gen_profile = get_pgm_generators(circuit, bus_dict, idx0, n_time)
+    sym_gen, idx0, gen_profile = get_pgm_generators(circuit, bus_dict, idx0, scn_idx, n_time)
     source, idx0 = get_pgm_source(circuit, bus_dict, idx0)
     line, idx0 = get_pgm_line(circuit, bus_dict, idx0, logger)
     transformer, idx0 = get_pgm_transformer_data(circuit, bus_dict, idx0)
@@ -550,7 +572,8 @@ def get_pgm_input_data(circuit: MultiCircuit, logger: Logger = Logger(),
     return input_data, time_series_mutation
 
 
-def to_pgm(circuit: MultiCircuit, logger: Logger = Logger(), time_series=False) -> Tuple["pgm.PowerGridModel", Dict]:
+def to_pgm(circuit: MultiCircuit, logger: Logger, scn_idx: int,
+           time_series: bool = False) -> Tuple["pgm.PowerGridModel", Dict]:
     """
     Convert VeraGrid circuit to LFE'sPGM model
     See https://github.com/alliander-opensource/power-grid-model/blob/main/docs/graph-data-model.md
@@ -560,7 +583,11 @@ def to_pgm(circuit: MultiCircuit, logger: Logger = Logger(), time_series=False) 
     :return: pgm.PowerGridModel instance
     """
 
-    input_data, time_series_mutation = get_pgm_input_data(circuit=circuit, logger=logger, time_series=time_series)
+    input_data, time_series_mutation = get_pgm_input_data(
+        circuit=circuit,
+        logger=logger,
+        scn_idx=scn_idx,
+        time_series=time_series)
 
     try:
         # this asserts the validity for batches if time_series_mutation is not empty, otherwise this
@@ -582,7 +609,8 @@ def to_pgm(circuit: MultiCircuit, logger: Logger = Logger(), time_series=False) 
     return model, time_series_mutation
 
 
-def pgm_pf(circuit: MultiCircuit, opt: PowerFlowOptions, logger: Logger, symmetric=True, time_series=False):
+def pgm_pf(circuit: MultiCircuit, opt: PowerFlowOptions, logger: Logger,
+           scn_idx: int, symmetric: bool = True, time_series: bool = False):
     """
     LFE'sPGM power flow
     :param circuit: MultiCircuit instance
@@ -592,7 +620,11 @@ def pgm_pf(circuit: MultiCircuit, opt: PowerFlowOptions, logger: Logger, symmetr
     :param time_series: Time_series?
     :return: LFE's PGM Power flow results object
     """
-    model, time_series_mutation = to_pgm(circuit, logger=logger, time_series=time_series)
+    model, time_series_mutation = to_pgm(
+        circuit=circuit,
+        logger=logger,
+        scn_idx=scn_idx,
+        time_series=time_series)
 
     calculation_method_dict = {SolverType.NR: CalculationMethod.newton_raphson,
                                SolverType.BFS: CalculationMethod.iterative_current,
@@ -616,7 +648,7 @@ def pgm_pf(circuit: MultiCircuit, opt: PowerFlowOptions, logger: Logger, symmetr
             logger.add_error('Power flow failed\n' + str(e))
             pf_res = None
 
-        gc_res = translate_pgm_pf_results2d(circuit, pf_res)
+        gc_res = translate_pgm_pf_results2d(circuit, pf_res, scn_idx=scn_idx)
 
     else:
         # 1D
@@ -628,7 +660,7 @@ def pgm_pf(circuit: MultiCircuit, opt: PowerFlowOptions, logger: Logger, symmetr
             logger.add_error('Power flow failed\n' + str(e))
             pf_res = None
 
-        gc_res = translate_pgm_results(circuit, pf_res)
+        gc_res = translate_pgm_results(circuit, pf_res, scn_idx=scn_idx)
 
     return gc_res
 
@@ -652,7 +684,8 @@ class NumpyEncoder(json.JSONEncoder):
             return json.JSONEncoder.default(self, obj)
 
 
-def save_pgm(filename: str, circuit: MultiCircuit, logger: Logger = Logger(), time_series=False):
+def save_pgm(filename: str, circuit: MultiCircuit, logger: Logger,
+             scn_idx: int, time_series: bool = False) -> None:
     """
     Save to Power Grid Model format
     :param filename:
@@ -661,7 +694,11 @@ def save_pgm(filename: str, circuit: MultiCircuit, logger: Logger = Logger(), ti
     :param time_series:
     :return:
     """
-    input_data, time_series_mutation = get_pgm_input_data(circuit=circuit, logger=logger, time_series=time_series)
+    input_data, time_series_mutation = get_pgm_input_data(
+        circuit=circuit,
+        logger=logger,
+        scn_idx=scn_idx,
+        time_series=time_series)
 
     data = {'input_data': input_data,
             'mutation': time_series_mutation}
@@ -675,7 +712,7 @@ def save_pgm(filename: str, circuit: MultiCircuit, logger: Logger = Logger(), ti
     # export_json_data(Path(filename), input_data)
 
 
-def translate_pgm_results(grid: MultiCircuit, pf_res) -> PowerFlowResults:
+def translate_pgm_results(grid: MultiCircuit, pf_res, scn_idx: int) -> PowerFlowResults:
     """
     Translate the PGM results to SnapShot power flow results
     :param grid:
@@ -683,23 +720,23 @@ def translate_pgm_results(grid: MultiCircuit, pf_res) -> PowerFlowResults:
     :return: PowerFlowResults
     """
 
-    nc = compile_numerical_circuit_at(grid)
+    nc = compile_numerical_circuit_at(grid, scn_idx=scn_idx)
 
     results = PowerFlowResults(n=nc.nbus,
                                m=nc.nbr,
                                n_hvdc=nc.nhvdc,
-                               n_vsc=nc.nvsc,
+                               n_vsc=nc.nconv,
                                n_gen=nc.ngen,
                                n_batt=nc.nbatt,
                                n_sh=nc.nshunt,
-                               bus_names=nc.bus_names,
-                               branch_names=nc.branch_names,
-                               hvdc_names=nc.hvdc_names,
-                               vsc_names=nc.vsc_data.names,
-                               gen_names=nc.generator_names,
-                               batt_names=nc.battery_names,
-                               sh_names=nc.shunt_names,
-                               bus_types=nc.bus_types)
+                               bus_names=nc.bus_data.names,
+                               branch_names=nc.passive_branch_data.names,
+                               hvdc_names=nc.hvdc_data.names,
+                               vsc_names=nc.converter_data.names,
+                               gen_names=nc.generator_data.names,
+                               batt_names=nc.battery_data.names,
+                               sh_names=nc.shunt_data.names,
+                               bus_types=nc.bus_data.bus_types)
 
     if pf_res is None:
         return results
@@ -723,7 +760,7 @@ def translate_pgm_results(grid: MultiCircuit, pf_res) -> PowerFlowResults:
     # results.Sbus = res.S[0, :]
     results.Sf = Pf + 1j * Qf
     results.St = Pt + 1j * Qt
-    results.loading = Pf / (nc.branch_rates + 1e-20)
+    results.loading = Pf / (nc.passive_branch_data.rates + 1e-20)
     results.losses = losses
     # results.Vbranch = res.Vbranch[0, :]
     # results.If = res.If[0, :]
@@ -746,7 +783,7 @@ def translate_pgm_results(grid: MultiCircuit, pf_res) -> PowerFlowResults:
     return results
 
 
-def translate_pgm_pf_results2d(grid: MultiCircuit, pf_res) -> PowerFlowTimeSeriesResults:
+def translate_pgm_pf_results2d(grid: MultiCircuit, pf_res, scn_idx: int) -> PowerFlowTimeSeriesResults:
     """
     Translate the time series power flow results
     :param grid:
@@ -754,19 +791,19 @@ def translate_pgm_pf_results2d(grid: MultiCircuit, pf_res) -> PowerFlowTimeSerie
     :return: TimeSeriesResults
     """
 
-    nc = compile_numerical_circuit_at(grid)
+    nc = compile_numerical_circuit_at(grid, scn_idx=scn_idx)
 
     results = PowerFlowTimeSeriesResults(n=nc.nbus,
                                          m=nc.nbr,
                                          n_hvdc=nc.nhvdc,
-                                         n_vsc=nc.nvsc,
+                                         n_vsc=nc.nconv,
                                          n_gen=nc.ngen,
                                          n_batt=nc.nbatt,
                                          n_sh=nc.nshunt,
                                          bus_names=nc.bus_data.names,
                                          branch_names=nc.passive_branch_data.names,
                                          hvdc_names=nc.hvdc_data.names,
-                                         vsc_names=nc.vsc_data.names,
+                                         vsc_names=nc.converter_data.names,
                                          gen_names=nc.generator_data.names,
                                          batt_names=nc.battery_data.names,
                                          sh_names=nc.shunt_data.names,
@@ -798,7 +835,7 @@ def translate_pgm_pf_results2d(grid: MultiCircuit, pf_res) -> PowerFlowTimeSerie
     results.Sbus = P + 1j * Q
     results.Sf = Pf + 1j * Qf
     results.St = Pt + 1j * Qt
-    results.loading = Pf / (nc.branch_rates + 1e-20)
+    results.loading = Pf / (nc.passive_branch_data.rates + 1e-20)
     results.losses = losses
     # results.Vbranch = res.Vbranch[0, :]
     # results.If = res.If[0, :]

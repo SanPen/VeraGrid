@@ -1,0 +1,348 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.native_compiler.compiler_interface &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.native_compiler.compiler_interface</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.native_compiler.compiler_interface</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">platform</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">NativeCompilerFramework</span>
+
+
+<div class="viewcode-block" id="NativeCompilerSelection">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.native_compiler.html#VeraGridEngine.IO.native_compiler.compiler_interface.NativeCompilerSelection">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NativeCompilerSelection</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Explicit provider choice and provider-owned filesystem roots.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;framework&quot;</span><span class="p">,</span> <span class="s2">&quot;binary_root&quot;</span><span class="p">,</span> <span class="s2">&quot;support_root&quot;</span><span class="p">,</span> <span class="s2">&quot;sdk_root&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">framework</span><span class="p">:</span> <span class="n">NativeCompilerFramework</span><span class="p">,</span>
+        <span class="n">binary_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">support_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">sdk_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create one immutable-shape compiler selection.</span>
+
+<span class="sd">        :param framework: Explicit native compiler provider.</span>
+<span class="sd">        :param binary_root: Provider binary directory, required by local LLVM.</span>
+<span class="sd">        :param support_root: Provider support/sysroot directory when required.</span>
+<span class="sd">        :param sdk_root: Native SDK directory when required by the host.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">framework</span><span class="p">:</span> <span class="n">NativeCompilerFramework</span> <span class="o">=</span> <span class="n">framework</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">binary_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">binary_root</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">support_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">support_root</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sdk_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">sdk_root</span></div>
+
+
+
+<div class="viewcode-block" id="NativeCompilerToolset">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.native_compiler.html#VeraGridEngine.IO.native_compiler.compiler_interface.NativeCompilerToolset">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NativeCompilerToolset</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Authenticated native compiler tools and their complete host contract.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;framework&quot;</span><span class="p">,</span> <span class="s2">&quot;provider_version&quot;</span><span class="p">,</span> <span class="s2">&quot;binary_root&quot;</span><span class="p">,</span> <span class="s2">&quot;support_root&quot;</span><span class="p">,</span> <span class="s2">&quot;sdk_root&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;compiler_path&quot;</span><span class="p">,</span> <span class="s2">&quot;linker_path&quot;</span><span class="p">,</span> <span class="s2">&quot;package_platform&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;package_arch&quot;</span><span class="p">,</span> <span class="s2">&quot;target_triple&quot;</span><span class="p">,</span> <span class="s2">&quot;library_suffix&quot;</span><span class="p">,</span> <span class="s2">&quot;compiler_prefix_arguments&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;tool_hashes&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">framework</span><span class="p">:</span> <span class="n">NativeCompilerFramework</span><span class="p">,</span>
+        <span class="n">provider_version</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">binary_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+        <span class="n">support_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">sdk_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">compiler_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+        <span class="n">linker_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+        <span class="n">package_platform</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">package_arch</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">target_triple</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">library_suffix</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">compiler_prefix_arguments</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">tool_hashes</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store one resolved provider contract.</span>
+
+<span class="sd">        :param framework: Provider that resolved this toolset.</span>
+<span class="sd">        :param provider_version: Provider-owned version or content identity.</span>
+<span class="sd">        :param binary_root: Canonical directory containing all executable tools.</span>
+<span class="sd">        :param support_root: Canonical support/sysroot directory when required.</span>
+<span class="sd">        :param sdk_root: Canonical SDK directory when required.</span>
+<span class="sd">        :param compiler_path: Canonical Clang executable.</span>
+<span class="sd">        :param linker_path: Canonical LLD executable.</span>
+<span class="sd">        :param package_platform: Reviewed platform identifier.</span>
+<span class="sd">        :param package_arch: Reviewed architecture identifier.</span>
+<span class="sd">        :param target_triple: Exact native target triple.</span>
+<span class="sd">        :param library_suffix: Native shared-library suffix.</span>
+<span class="sd">        :param compiler_prefix_arguments: Provider-owned compiler arguments.</span>
+<span class="sd">        :param tool_hashes: Ordered SHA-256 values for the compiler and linker.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">framework</span><span class="p">:</span> <span class="n">NativeCompilerFramework</span> <span class="o">=</span> <span class="n">framework</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">provider_version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">provider_version</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">binary_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">binary_root</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">support_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">support_root</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sdk_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">sdk_root</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">compiler_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">compiler_path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">linker_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">linker_path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">package_platform</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">package_platform</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">package_arch</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">package_arch</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">target_triple</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">target_triple</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">library_suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">library_suffix</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">compiler_prefix_arguments</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">compiler_prefix_arguments</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tool_hashes</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">tool_hashes</span>
+
+<div class="viewcode-block" id="NativeCompilerToolset.assert_unchanged">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.native_compiler.html#VeraGridEngine.IO.native_compiler.compiler_interface.NativeCompilerToolset.assert_unchanged">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">assert_unchanged</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Reauthenticate every executable against its selection-time digest.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">tool_paths</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">compiler_path</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">linker_path</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">tool_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="n">tool_path</span><span class="p">:</span> <span class="n">Path</span>
+        <span class="k">for</span> <span class="n">tool_index</span><span class="p">,</span> <span class="n">tool_path</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">tool_paths</span><span class="p">):</span>
+            <span class="n">canonical_tool</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">tool_path</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">trusted_path</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span>
+                <span class="ow">not</span> <span class="n">tool_path</span><span class="o">.</span><span class="n">is_symlink</span><span class="p">()</span>
+                <span class="ow">and</span> <span class="n">tool_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span>
+                <span class="ow">and</span> <span class="n">canonical_tool</span><span class="o">.</span><span class="n">is_relative_to</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">binary_root</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">trusted_path</span><span class="p">:</span>
+                <span class="k">with</span> <span class="n">canonical_tool</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">tool_stream</span><span class="p">:</span>
+                    <span class="n">actual_hash</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">file_digest</span><span class="p">(</span><span class="n">tool_stream</span><span class="p">,</span> <span class="s2">&quot;sha256&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">actual_hash</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">tool_hashes</span><span class="p">[</span><span class="n">tool_index</span><span class="p">]:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;A native compiler tool changed after authentication&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;A native compiler tool path is no longer trusted&quot;</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="native_host_contract">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.native_compiler.html#VeraGridEngine.IO.native_compiler.compiler_interface.native_host_contract">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">native_host_contract</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolve the reviewed native host row without discovering any tools.</span>
+
+<span class="sd">    :return: Platform, architecture, target triple, library suffix and linker name.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">system_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">platform</span><span class="o">.</span><span class="n">system</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="n">machine_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">platform</span><span class="o">.</span><span class="n">machine</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">system_name</span> <span class="o">==</span> <span class="s2">&quot;windows&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">machine_name</span> <span class="o">==</span> <span class="s2">&quot;amd64&quot;</span> <span class="ow">or</span> <span class="n">machine_name</span> <span class="o">==</span> <span class="s2">&quot;x86_64&quot;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">&quot;win&quot;</span><span class="p">,</span> <span class="s2">&quot;x86_64&quot;</span><span class="p">,</span> <span class="s2">&quot;x86_64-w64-windows-gnu&quot;</span><span class="p">,</span> <span class="s2">&quot;.dll&quot;</span><span class="p">,</span> <span class="s2">&quot;ld.lld.exe&quot;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Native compilation supports only AMD64 Windows hosts&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">system_name</span> <span class="o">==</span> <span class="s2">&quot;linux&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">machine_name</span> <span class="o">==</span> <span class="s2">&quot;x86_64&quot;</span> <span class="ow">or</span> <span class="n">machine_name</span> <span class="o">==</span> <span class="s2">&quot;amd64&quot;</span><span class="p">:</span>
+                <span class="k">return</span> <span class="s2">&quot;linux&quot;</span><span class="p">,</span> <span class="s2">&quot;x86_64&quot;</span><span class="p">,</span> <span class="s2">&quot;x86_64-unknown-linux-gnu&quot;</span><span class="p">,</span> <span class="s2">&quot;.so&quot;</span><span class="p">,</span> <span class="s2">&quot;ld.lld&quot;</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Native compilation supports only x86_64 Linux hosts&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">system_name</span> <span class="o">==</span> <span class="s2">&quot;darwin&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">machine_name</span> <span class="o">==</span> <span class="s2">&quot;x86_64&quot;</span> <span class="ow">or</span> <span class="n">machine_name</span> <span class="o">==</span> <span class="s2">&quot;amd64&quot;</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="s2">&quot;darwin&quot;</span><span class="p">,</span> <span class="s2">&quot;x86_64&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;.dylib&quot;</span><span class="p">,</span> <span class="s2">&quot;ld64.lld&quot;</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">machine_name</span> <span class="o">==</span> <span class="s2">&quot;arm64&quot;</span> <span class="ow">or</span> <span class="n">machine_name</span> <span class="o">==</span> <span class="s2">&quot;aarch64&quot;</span><span class="p">:</span>
+                        <span class="k">return</span> <span class="s2">&quot;darwin&quot;</span><span class="p">,</span> <span class="s2">&quot;arm64&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;.dylib&quot;</span><span class="p">,</span> <span class="s2">&quot;ld64.lld&quot;</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Native compilation supports only x86_64 or arm64 macOS hosts&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Native compilation does not support this operating system&quot;</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="trusted_tool_paths">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.native_compiler.html#VeraGridEngine.IO.native_compiler.compiler_interface.trusted_tool_paths">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">trusted_tool_paths</span><span class="p">(</span>
+    <span class="n">binary_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">tool_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolve and hash a complete executable set inside one explicit root.</span>
+
+<span class="sd">    :param binary_root: Absolute directory that must own every tool.</span>
+<span class="sd">    :param tool_names: Ordered platform-specific executable names.</span>
+<span class="sd">    :return: Canonical paths and matching SHA-256 values.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">binary_root</span><span class="o">.</span><span class="n">is_absolute</span><span class="p">()</span> <span class="ow">and</span> <span class="n">binary_root</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">binary_root</span><span class="o">.</span><span class="n">is_symlink</span><span class="p">():</span>
+        <span class="n">canonical_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">binary_root</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;The native compiler binary root must be an absolute regular directory&quot;</span><span class="p">)</span>
+    <span class="n">resolved_tools</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">tool_hashes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">tool_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">tool_name</span> <span class="ow">in</span> <span class="n">tool_names</span><span class="p">:</span>
+        <span class="n">candidate_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">canonical_root</span> <span class="o">/</span> <span class="n">tool_name</span>
+        <span class="k">if</span> <span class="n">candidate_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">candidate_path</span><span class="o">.</span><span class="n">is_symlink</span><span class="p">():</span>
+            <span class="n">canonical_tool</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">candidate_path</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">trusted_tool</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">canonical_tool</span><span class="o">.</span><span class="n">is_relative_to</span><span class="p">(</span><span class="n">canonical_root</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">canonical_tool</span> <span class="o">=</span> <span class="n">candidate_path</span>
+            <span class="n">trusted_tool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="n">trusted_tool</span><span class="p">:</span>
+            <span class="n">resolved_tools</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">canonical_tool</span><span class="p">)</span>
+            <span class="k">with</span> <span class="n">canonical_tool</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">tool_stream</span><span class="p">:</span>
+                <span class="n">tool_hashes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">hashlib</span><span class="o">.</span><span class="n">file_digest</span><span class="p">(</span><span class="n">tool_stream</span><span class="p">,</span> <span class="s2">&quot;sha256&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">())</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="s2">&quot;A required native compiler tool is missing or untrusted: &quot;</span> <span class="o">+</span> <span class="n">tool_name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">resolved_tools</span><span class="p">),</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">tool_hashes</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

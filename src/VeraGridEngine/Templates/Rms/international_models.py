@@ -5,6 +5,7 @@
 
 """Standalone equation blocks for CGMES dynamic models."""
 
+from VeraGridEngine.enumerations import InternationalStandardModel
 from VeraGridEngine.Templates.Rms.induction_machines.asynchronous_machine_time_constant_reactance import build_asynchronous_machine_time_constant_reactance_template
 from VeraGridEngine.Templates.Rms.excitation_limiters.disc_exc_cont_ieee_dec1_a import build_disc_exc_cont_i_e_e_e_d_e_c1_a_template
 from VeraGridEngine.Templates.Rms.excitation_limiters.disc_exc_cont_ieee_dec2_a import build_disc_exc_cont_i_e_e_e_d_e_c2_a_template
@@ -207,6 +208,12 @@ from VeraGridEngine.Templates.Rms.wind_generation.wind_plant_reactive_control_ie
 )
 from VeraGridEngine.Templates.Rms.wind_generation.wind_protection_iec import build_wind_protection_i_e_c_template
 from VeraGridEngine.Templates.Rms.wind_generation.wind_ref_frame_rot_iec import build_wind_ref_frame_rot_i_e_c_template
+from VeraGridEngine.Templates.Rms.wind_generation.wt3g1 import build_wt3g1_template
+from VeraGridEngine.Templates.Rms.wind_generation.wt3e1 import build_wt3e1_template
+from VeraGridEngine.Templates.Rms.wind_generation.wt3p1 import build_wt3p1_template
+from VeraGridEngine.Templates.Rms.wind_generation.wt4g1 import build_wt4g1_template
+from VeraGridEngine.Templates.Rms.wind_generation.wt4e1 import build_wt4e1_template
+from VeraGridEngine.Templates.Rms.openipsl_models import get_model_builders
 
 def get_international_model_builders() -> dict[str, object]:
     """Return the canonical international RMS builder registry.
@@ -214,6 +221,11 @@ def get_international_model_builders() -> dict[str, object]:
     :return: Canonical model names mapped to their statically imported builders.
     """
     builders: dict[str, object] = dict(
+        WT3G1=build_wt3g1_template,
+        WT3E1=build_wt3e1_template,
+        WT3P1=build_wt3p1_template,
+        WT4G1=build_wt4g1_template,
+        WT4E1=build_wt4e1_template,
         AsynchronousMachineTimeConstantReactance=build_asynchronous_machine_time_constant_reactance_template,
         DiscExcContIEEEDEC1A=build_disc_exc_cont_i_e_e_e_d_e_c1_a_template,
         DiscExcContIEEEDEC2A=build_disc_exc_cont_i_e_e_e_d_e_c2_a_template,
@@ -373,4 +385,9 @@ def get_international_model_builders() -> dict[str, object]:
         WindProtectionIEC=build_wind_protection_i_e_c_template,
         WindRefFrameRotIEC=build_wind_ref_frame_rot_i_e_c_template,
     )
+    openipsl_builders: dict[InternationalStandardModel, object] = get_model_builders()
+    model: InternationalStandardModel
+    builder: object
+    for model, builder in openipsl_builders.items():
+        builders[model.name] = builder
     return builders

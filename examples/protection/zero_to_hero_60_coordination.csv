@@ -1,0 +1,21 @@
+fault,pair,fault_id,pair_id,primary_clear_s,primary_available,backup_operate_s,backup_available,margin_s,required_s,determined,coordinated
+A10 three-phase,A fuse / head,d1bd30dcfcba4e7e9ddc38496e19edbd,34774adb0e294bd4916cda36e3f38424,0.12,1,0.6,1,0.48,0.3,1,1
+B10 phase A-ground,A fuse / head,0a3b0ad60e7d491ea2cad71b0b467a70,34774adb0e294bd4916cda36e3f38424,0,0,0.6,1,0,0.3,0,0
+C10 phase A-ground,A fuse / head,720d8eea283a4d7b8d9ac4f2455dd7fa,34774adb0e294bd4916cda36e3f38424,0,0,0.6,1,0,0.3,0,0
+T29 three-phase,A fuse / head,ed3ad05dd8a648c89e63ef7eee490f6e,34774adb0e294bd4916cda36e3f38424,0,0,0.6,1,0,0.3,0,0
+A10 three-phase,B fuse / recloser,d1bd30dcfcba4e7e9ddc38496e19edbd,555a15e8e0cf4cab8923641cfc23d0d3,0,0,0,0,0,0.3,0,0
+B10 phase A-ground,B fuse / recloser,0a3b0ad60e7d491ea2cad71b0b467a70,555a15e8e0cf4cab8923641cfc23d0d3,0.25,1,0.1,1,-0.15,0.3,1,0
+C10 phase A-ground,B fuse / recloser,720d8eea283a4d7b8d9ac4f2455dd7fa,555a15e8e0cf4cab8923641cfc23d0d3,0,0,0.1,1,0,0.3,0,0
+T29 three-phase,B fuse / recloser,ed3ad05dd8a648c89e63ef7eee490f6e,555a15e8e0cf4cab8923641cfc23d0d3,0,0,0.1,1,0,0.3,0,0
+A10 three-phase,C fuse / downstream,d1bd30dcfcba4e7e9ddc38496e19edbd,c98d3afcd790424bbca1d3ec1f753c85,0,0,0,0,0,0.3,0,0
+B10 phase A-ground,C fuse / downstream,0a3b0ad60e7d491ea2cad71b0b467a70,c98d3afcd790424bbca1d3ec1f753c85,0,0,3.37997,1,0,0.3,0,0
+C10 phase A-ground,C fuse / downstream,720d8eea283a4d7b8d9ac4f2455dd7fa,c98d3afcd790424bbca1d3ec1f753c85,0.12,1,0.15,1,0.03,0.3,1,0
+T29 three-phase,C fuse / downstream,ed3ad05dd8a648c89e63ef7eee490f6e,c98d3afcd790424bbca1d3ec1f753c85,0,0,0.15,1,0,0.3,0,0
+A10 three-phase,Downstream / recloser,d1bd30dcfcba4e7e9ddc38496e19edbd,cdc236fffc6540a98b7aaf5c616ba843,0,0,0,0,0,0.3,0,0
+B10 phase A-ground,Downstream / recloser,0a3b0ad60e7d491ea2cad71b0b467a70,cdc236fffc6540a98b7aaf5c616ba843,3.42997,1,0.1,1,-3.32997,0.3,1,0
+C10 phase A-ground,Downstream / recloser,720d8eea283a4d7b8d9ac4f2455dd7fa,cdc236fffc6540a98b7aaf5c616ba843,0.2,1,0.1,1,-0.1,0.3,1,0
+T29 three-phase,Downstream / recloser,ed3ad05dd8a648c89e63ef7eee490f6e,cdc236fffc6540a98b7aaf5c616ba843,0.2,1,0.1,1,-0.1,0.3,1,0
+A10 three-phase,Recloser / head,d1bd30dcfcba4e7e9ddc38496e19edbd,72c0fbdd683d4419b7f7d38bffbe08f9,0,0,0.6,1,0,0.3,0,0
+B10 phase A-ground,Recloser / head,0a3b0ad60e7d491ea2cad71b0b467a70,72c0fbdd683d4419b7f7d38bffbe08f9,0.15,1,0.6,1,0.45,0.3,1,1
+C10 phase A-ground,Recloser / head,720d8eea283a4d7b8d9ac4f2455dd7fa,72c0fbdd683d4419b7f7d38bffbe08f9,0.15,1,0.6,1,0.45,0.3,1,1
+T29 three-phase,Recloser / head,ed3ad05dd8a648c89e63ef7eee490f6e,72c0fbdd683d4419b7f7d38bffbe08f9,0.15,1,0.6,1,0.45,0.3,1,1

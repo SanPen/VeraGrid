@@ -7,7 +7,8 @@ from typing import Dict, List
 import time
 import numpy as np
 import pandas as pd
-import scipy.sparse as sp
+
+from VeraGridEngine.Utils.Sparse.csc_numba import Csc, as_csc, csc_from_coo, csc_stack_2x2
 
 from VeraGridEngine.enumerations import DynamicEventTransitionType, DynamicSimulationMode, ParamPowerFlowReferenceType
 from VeraGridEngine.Devices import MultiCircuit
@@ -24,7 +25,7 @@ from VeraGridEngine.enumerations import VarPowerFlowReferenceType, RmsInitializa
 from VeraGridEngine.basic_structures import Vec, ObjVec, BoolVec, Logger
 from VeraGridEngine.Simulations.PowerFlow.power_flow_driver import PowerFlowResults
 from VeraGridEngine.Simulations.Rms.rms_options import RmsOptions
-from VeraGridEngine.Simulations.Rms.initialization import init_pseudo_transient, _select_rms_initialization_method
+from VeraGridEngine.Simulations.Rms.initialization import init_pseudo_transient, select_rms_initialization_method
 from VeraGridEngine.Simulations.Rms.initialization_rms import (
     project_initial_algebraic_state, run_rms_consistent_initialization,
 )
@@ -33,9 +34,9 @@ from VeraGridEngine.Utils.Symbolic.explicit_initialization_symbolic import (
     init_explicit_common,
 )
 from VeraGridEngine.Simulations.Rms.problems.rms_problem_template import RmsProblemTemplate
-from VeraGridEngine.Simulations.Rms.problems.rms_problem_dae import (
-    _build_runtime_expression_from_single_rms_event,
-    _evaluate_rms_runtime_parameter_value_from_events,
+from VeraGridEngine.Simulations.Rms.problems.rms_problem_template import (
+    build_runtime_expression_from_single_rms_event,
+    evaluate_rms_runtime_parameter_value_from_events,
 )
 from VeraGridEngine.Simulations.Rms.problems.rms_terminal_power_assembly import (
     assemble_rms_mapped_power_references,
@@ -45,7 +46,7 @@ from VeraGridEngine.Devices.Events.rms_events_group import RmsEventsGroup
 from VeraGridEngine.Devices.Events.rms_event import RmsEvent
 from VeraGridEngine.Devices.types import ALL_DEV_TYPES
 from VeraGridEngine.Devices.Substation.bus import Bus
-from VeraGridEngine.Utils.Symbolic.jit_compiler import RMSCompiler
+from VeraGridEngine.Utils.Symbolic.jit_compiler import BindingNameScanCache, RMSCompiler
 from VeraGridEngine.Devices.Branches.line import Line
 from VeraGridEngine.Devices.Branches.transformer import Transformer2W
 from VeraGridEngine.Devices.Injections.load import Load
@@ -66,7 +67,7 @@ from VeraGridEngine.IO.fmu.model_exchange import (
     close_rms_fmu_me_devices,
     get_next_rms_fmu_me_event_time,
     initialize_rms_fmu_me_devices,
-    _prepare_rms_fmu_me_state_event_retry,
+    prepare_rms_fmu_me_state_event_retry,
     register_rms_fmu_me_device,
     resolve_rms_fmu_me_devices,
 )
@@ -125,6 +126,18 @@ def setIi(Ii: ObjVec, Ii_used: BoolVec, k: int, val: object):
         Ii[k] += val
 
 
+def _s_to_i_components(S: complex, V: complex) -> tuple[float, float]:
+    """Convert complex power S and bus voltage V into real and imaginary current components."""
+    v2 = np.abs(V) ** 2
+    if v2 > 0:
+        ir_val = (S.real * V.real + S.imag * V.imag) / v2
+        ii_val = (S.real * V.imag - S.imag * V.real) / v2
+    else:
+        ir_val = 0.0
+        ii_val = 0.0
+    return ir_val, ii_val
+
+
 class RmsProblemPhasor(RmsProblemTemplate):
     """
     Phasor-based DAE (Differential-Algebraic Equation) class.
@@ -173,6 +186,7 @@ class RmsProblemPhasor(RmsProblemTemplate):
         "_uid2idx_t",
         "_vars_glob_name2uid",
         "_compiler_names_dict",
+        "_binding_scan_cache",
         "_alias_names_dict",
         "_n_state",
         "_n_alg",
@@ -209,7 +223,9 @@ class RmsProblemPhasor(RmsProblemTemplate):
                  options: RmsOptions,
                  pf_results: PowerFlowResults | None,
                  progress_signal: DummySignal | None = None,
-                 logger: Logger | None = None) -> None:
+                 logger: Logger | None = None,
+                 t_idx: int | None = None,
+                 scn_idx: int = 0) -> None:
         """Assemble the phasor RMS problem and retain the caller's diagnostics.
 
         :param grid: Physical network whose assigned RMS Blocks are assembled.
@@ -218,13 +234,20 @@ class RmsProblemPhasor(RmsProblemTemplate):
             assembly requires a populated result despite its legacy optional type.
         :param progress_signal: Optional caller-owned numeric progress signal.
         :param logger: Caller-owned diagnostics; when absent, create a local Logger.
+        :param t_idx: Profile row matching the power-flow result, or None for the snapshot.
+        :param scn_idx: Scenario column matching the power-flow result.
         :return: None; initialize the existing phasor problem instance.
         """
         super().__init__(progress_signal=progress_signal,
-                         sparse_solver=options.sparse_solver, logger=logger)
+                         sparse_solver=options.sparse_solver,
+                         logger=logger,
+                         use_block_string_cache=options.use_block_string_cache,
+                         block_string_cache_path=options.block_string_cache_path,
+                         t_idx=t_idx, scn_idx=scn_idx)
 
         # Keep constructor diagnostics in the logger already owned by the driver.
         self.logger: Logger = logger if logger is not None else Logger()
+        self._circular_init_report.rebind_logger(self.logger)
         self.progress_signal = progress_signal
         self.grid: MultiCircuit = grid
         self.power_flow_results: PowerFlowResults = pf_results
@@ -270,6 +293,8 @@ class RmsProblemPhasor(RmsProblemTemplate):
         # dictionaries for compilation names
         self._compiler_names_dict: Dict[int, str] = dict()
         self._alias_names_dict: Dict[int, str] = dict()
+        # Incremental cache of identifier names read by compiler bindings, shared across this build
+        self._binding_scan_cache: BindingNameScanCache = BindingNameScanCache()
 
         # dictionaries for variable position in the variables arrays
         self._uid2idx_vars: Dict[int, int] = dict()
@@ -342,7 +367,10 @@ class RmsProblemPhasor(RmsProblemTemplate):
         for branch_num, elm in enumerate(self.grid.get_branches_iter(add_vsc=False, add_hvdc=False, add_switch=True)):
             # Todo: missing default initialization for the model
             # flatten model
-            if elm.rms_model.empty():
+            if not self.branch_takes_part(elm):
+                # A branch inside a de-energised island has no operating point (see branch_takes_part).
+                pass
+            elif elm.rms_model.empty():
                 self.logger.add_error("No RMS model",
                                       device_class=elm.device_type.value,
                                       device=elm.name)
@@ -350,7 +378,7 @@ class RmsProblemPhasor(RmsProblemTemplate):
                 elm.rms_model.unify_blocks()
 
                 # if not isinstance(elm, Transformer2W):
-                active_factor = 1.0 if elm.active else 0.0
+                active_factor = 1.0 if elm.get_active_at(self.t_idx, scn_idx=self.scn_idx) else 0.0
                 z2 = elm.R ** 2 + elm.X ** 2
                 g_val = active_factor * float(elm.R / z2)
                 b_val = active_factor * float(-elm.X / z2)
@@ -387,13 +415,13 @@ class RmsProblemPhasor(RmsProblemTemplate):
                     if ParamPowerFlowReferenceType.tap_module in elm.rms_model.api_obj_mapping:
                         elm.rms_model.parameters[
                             elm.rms_model.api_obj_mapping[ParamPowerFlowReferenceType.tap_module]
-                        ] = Const(float(elm.tap_module))
+                        ] = Const(float(elm.get_tap_module_at(self.t_idx, scn_idx=self.scn_idx)))
                     else:
                         pass
                     if ParamPowerFlowReferenceType.tap_phase in elm.rms_model.api_obj_mapping:
                         elm.rms_model.parameters[
                             elm.rms_model.api_obj_mapping[ParamPowerFlowReferenceType.tap_phase]
-                        ] = Const(float(elm.tap_phase))
+                        ] = Const(float(elm.get_tap_phase_at(self.t_idx, scn_idx=self.scn_idx)))
                     else:
                         pass
                     if ParamPowerFlowReferenceType.vtap_f in elm.rms_model.api_obj_mapping:
@@ -459,11 +487,12 @@ class RmsProblemPhasor(RmsProblemTemplate):
                 # Run explicit initialization for branches to solve algebraic equations
                 if isinstance(elm, Transformer2W):
 
-                    initialization_method: RmsInitializationMethod = _select_rms_initialization_method(
+                    initialization_method: RmsInitializationMethod = select_rms_initialization_method(
                         configured_method=self.options.initialization_method, mdl=elm.rms_model,
                         init_guess=self.init_guess, uid2idx_vars=self._uid2idx_vars)
                     if initialization_method in (RmsInitializationMethod.Explicit, RmsInitializationMethod.ConsistentNewton):
-                        diff_init_guess = self._run_explicit_initialization(mdl=elm.rms_model, derivative_guess=diff_init_guess)
+                        diff_init_guess = self._run_explicit_initialization(mdl=elm.rms_model, derivative_guess=diff_init_guess,
+                                                                     device_name=elm.name)
 
                     elif initialization_method == RmsInitializationMethod.PseudoTransient:
                         self.init_guess = init_pseudo_transient(
@@ -475,6 +504,7 @@ class RmsProblemPhasor(RmsProblemTemplate):
                             init_guess=self.init_guess,
                             uid2idx_vars=self._uid2idx_vars,
                             uid2idx_params=self._uid2idx_params,
+                            params_array=self._parameters_values,
                             uid2idx_event_params=self._uid2idx_event_params,
                             compiler_names_dict=self._compiler_names_dict,
                             alias_names_dict=self._alias_names_dict,
@@ -515,7 +545,11 @@ class RmsProblemPhasor(RmsProblemTemplate):
 
         # Populating VSCs init guess
         for i, elm in enumerate(self.grid.get_vsc()):
-            if elm.rms_model.empty():
+            if not elm.active:
+                # Load flow excluded this converter, so its RMS model must
+                # not contribute equations or initial power.
+                pass
+            elif elm.rms_model.empty():
                 self.logger.add_error("No RMS model",
                                       device_class=elm.device_type.value,
                                       device=elm.name)
@@ -601,7 +635,10 @@ class RmsProblemPhasor(RmsProblemTemplate):
 
         for elm in grid.get_vsc():
 
-            if elm.rms_model.empty():
+            if not elm.active:
+                # The first converter pass did not register this device.
+                pass
+            elif elm.rms_model.empty():
                 self.logger.add_error("No RMS model",
                                       device_class=elm.device_type.value,
                                       device=elm.name)
@@ -611,11 +648,12 @@ class RmsProblemPhasor(RmsProblemTemplate):
                 elm.rms_model.unify_blocks()
 
                 # find init values for the variables of this model
-                initialization_method: RmsInitializationMethod = _select_rms_initialization_method(
+                initialization_method: RmsInitializationMethod = select_rms_initialization_method(
                     configured_method=self.options.initialization_method, mdl=elm.rms_model,
                     init_guess=self.init_guess, uid2idx_vars=self._uid2idx_vars)
                 if initialization_method in (RmsInitializationMethod.Explicit, RmsInitializationMethod.ConsistentNewton):
-                    diff_init_guess = self._run_explicit_initialization(mdl=elm.rms_model, derivative_guess=diff_init_guess)
+                    diff_init_guess = self._run_explicit_initialization(mdl=elm.rms_model, derivative_guess=diff_init_guess,
+                                                                     device_name=elm.name)
                 elif initialization_method == RmsInitializationMethod.PseudoTransient:
                     self.init_guess = init_pseudo_transient(
                         mdl=elm.rms_model,
@@ -626,6 +664,7 @@ class RmsProblemPhasor(RmsProblemTemplate):
                         init_guess=self.init_guess,
                         uid2idx_vars=self._uid2idx_vars,
                         uid2idx_params=self._uid2idx_params,
+                        params_array=self._parameters_values,
                         uid2idx_event_params=self._uid2idx_event_params,
                         compiler_names_dict=self._compiler_names_dict,
                         alias_names_dict=self._alias_names_dict,
@@ -642,16 +681,7 @@ class RmsProblemPhasor(RmsProblemTemplate):
                 # Initialization must not add a second procedural owner.
 
         injection_init_data = self.get_injection_init_data(bus_dict=bus_dict)
-
-        def _s_to_i(S: complex, V: complex) -> tuple[float, float]:
-            v2 = np.abs(V) ** 2
-            if v2 > 0:
-                ir_val = (S.real * V.real + S.imag * V.imag) / v2
-                ii_val = (S.real * V.imag - S.imag * V.real) / v2
-            else:
-                ir_val = 0.0
-                ii_val = 0.0
-            return ir_val, ii_val
+        _s_to_i = _s_to_i_components
 
         # Build per-bus residual current budget for load-current devices (Ir0/Ii0 templates)
         n_bus = len(self.grid.buses)
@@ -715,7 +745,7 @@ class RmsProblemPhasor(RmsProblemTemplate):
                     mapped_load_values: Dict[Var, Const] = dict()
                     assign_static_api_object_mapping_for_device(
                         grid=grid, device=elm, mdl=elm.rms_model,
-                        problem_mapping=mapped_load_values, logger=self.logger)
+                        problem_mapping=mapped_load_values, logger=self.logger, t_idx=self.t_idx, scn_idx=self.scn_idx)
                     owner_block: Block
                     for owner_block in elm.rms_model.get_all_blocks():
                         power_reference: ParamPowerFlowReferenceType
@@ -743,6 +773,8 @@ class RmsProblemPhasor(RmsProblemTemplate):
                         grid=grid, device=elm, mdl=elm.rms_model,
                         problem_mapping=self._static_parameters_values_mapping,
                         logger=self.logger,
+                        t_idx=self.t_idx,
+                        scn_idx=self.scn_idx,
                     )
                 elm.rms_model.unify_blocks()
                 self.add_variables_to_compilation_dicts(elm, elm.rms_model)
@@ -827,11 +859,12 @@ class RmsProblemPhasor(RmsProblemTemplate):
                 else:
                     pass
 
-                initialization_method: RmsInitializationMethod = _select_rms_initialization_method(
+                initialization_method: RmsInitializationMethod = select_rms_initialization_method(
                     configured_method=self.options.initialization_method, mdl=elm.rms_model,
                     init_guess=self.init_guess, uid2idx_vars=self._uid2idx_vars)
                 if initialization_method in (RmsInitializationMethod.Explicit, RmsInitializationMethod.ConsistentNewton):
-                    diff_init_guess = self._run_explicit_initialization(mdl=elm.rms_model, derivative_guess=diff_init_guess)
+                    diff_init_guess = self._run_explicit_initialization(mdl=elm.rms_model, derivative_guess=diff_init_guess,
+                                                                     device_name=elm.name)
 
                 elif initialization_method == RmsInitializationMethod.PseudoTransient:
                     self.init_guess = init_pseudo_transient(
@@ -843,6 +876,7 @@ class RmsProblemPhasor(RmsProblemTemplate):
                         init_guess=self.init_guess,
                         uid2idx_vars=self._uid2idx_vars,
                         uid2idx_params=self._uid2idx_params,
+                        params_array=self._parameters_values,
                         uid2idx_event_params=self._uid2idx_event_params,
                         compiler_names_dict=self._compiler_names_dict,
                         alias_names_dict=self._alias_names_dict,
@@ -934,14 +968,28 @@ class RmsProblemPhasor(RmsProblemTemplate):
         self._uid2idx_diff: Dict[int, int] = dict()
         self._uid2idx_t: Dict[int, int] = dict()
 
-        #We put algebraic_vars that are actually states first
-        self._algebraic_vars.sort(key=lambda obj: obj.diff_var is None)
-        diff_vars_from_states    = [var.diff_var for var in self._state_vars]
-        for i, var in enumerate(diff_vars_from_states):
-            state_var = self._state_vars[i]
-            if var is None:
-                diff_vars_from_states[i] = self.grid.var_factory.add_diff_var(name = 'aux', base_var=state_var)
-        diff_vars_from_algebraic = [var.diff_var for var in self._algebraic_vars if var.diff_var is not None]
+        # We put algebraic_vars that are actually states first
+        self._algebraic_vars = (
+            [var for var in self._algebraic_vars if var.diff_var is not None]
+            + [var for var in self._algebraic_vars if var.diff_var is None]
+        )
+        # Each state needs a derivative at the same position in dx, so that the first
+        # n_state rows of dx follow the order of the states. A state whose model declares
+        # no derivative gets one that belongs only to this problem: the link goes from the
+        # auxiliary to the state and never back (the Var constructor with base_var would
+        # write state_var.diff_var), so the grid's Var objects and its var_factory are not
+        # modified by building the simulation problem.
+        diff_vars_from_states: List[Var] = list()
+        state_var: Var
+        for state_var in self._state_vars:
+            if state_var.diff_var is None:
+                aux_diff_var: Var = Var(name="d" + state_var.name + "_aux")
+                aux_diff_var.base_var = state_var
+                diff_vars_from_states.append(aux_diff_var)
+            else:
+                diff_vars_from_states.append(state_var.diff_var)
+        diff_vars_from_algebraic: List[Var] = [var.diff_var for var in self._algebraic_vars
+                                               if var.diff_var is not None]
         self._diff_vars = diff_vars_from_states + diff_vars_from_algebraic
 
         i = 0
@@ -998,7 +1046,8 @@ class RmsProblemPhasor(RmsProblemTemplate):
             diff_vars=self._diff_vars,
             v_params=self._variable_parameters,
             c_params=self._constant_parameters,
-            compiler_names_dict=self._compiler_names_dict
+            compiler_names_dict=self._compiler_names_dict,
+            binding_scan_cache=self._binding_scan_cache,
         )
         timings["Compiler Setup"] = _toc(t0)
 
@@ -1271,34 +1320,51 @@ class RmsProblemPhasor(RmsProblemTemplate):
         cp = self._constant_params
 
         n_vars = self._n_vars
-        E_value = sp.lil_matrix((n_vars, n_vars), dtype=np.float64)
-        E_partial = E_call(x, dx, vp, cp, h=0).tocsc()
-
+        E_partial = as_csc(E_call(x, dx, vp, cp, h=0))
 
         # Map each d(eq)/d(diff_var_j) column to the column of the diff_var base
         # variable in the global [state_vars + algebraic_vars] ordering.
+        deriv_rows: List[int] = list()
+        var_cols: List[int] = list()
         for j, dvar in enumerate(xdot):
             base_var = dvar.base_var
             col_idx = self._uid2idx_vars.get(base_var.uid, None)
             if col_idx is not None:
-                E_value[:, col_idx] += E_partial[:, j]
+                deriv_rows.append(j)
+                var_cols.append(col_idx)
             else:
                 pass
-        E_value[:n_states, :n_states] -= sp.eye(n_states, dtype=E_value.dtype, format="lil")
 
-        return E_value.tocsc()
+        projection = csc_from_coo(
+            len(xdot),
+            n_vars,
+            np.asarray(deriv_rows, dtype=np.int32),
+            np.asarray(var_cols, dtype=np.int32),
+            np.ones(len(deriv_rows), dtype=np.float64),
+            dtype=np.float64,
+        )
+        state_indices = np.arange(n_states, dtype=np.int32)
+        state_identity = csc_from_coo(
+            n_vars,
+            n_vars,
+            state_indices,
+            state_indices,
+            np.ones(n_states, dtype=np.float64),
+            dtype=np.float64,
+        )
+        return E_partial @ projection - state_identity
 
-    def get_static_state_matrix(self, x:Vec, dx:Vec):
+    def get_static_state_matrix(self, x: Vec, dx: Vec):
         nx = self.get_states_number()
 
         if nx == 0:
-            return self.get_j22(x, dx, 1e15).tocsc()
+            return as_csc(self.get_j22(x, dx, 1e15))
 
-        fx = self.get_j11(x, dx, 1e10).tocsc()
-        fy = self.get_j12(x, dx, 1e10).tocsc()
-        gx = self.get_j21(x, dx, 1e10).tocsc()
-        gy = self.get_j22(x, dx, 1e15).tocsc()
-        return sp.bmat([[fx, fy], [gx, gy]], format="csc")
+        fx = as_csc(self.get_j11(x, dx, 1e10))
+        fy = as_csc(self.get_j12(x, dx, 1e10))
+        gx = as_csc(self.get_j21(x, dx, 1e10))
+        gy = as_csc(self.get_j22(x, dx, 1e15))
+        return csc_stack_2x2(fx, fy, gx, gy)
 
     def get_device_vars_dict(self) -> Dict[ALL_DEV_TYPES, List[Var]]:
         """Get dictionary of device variables."""
@@ -1512,12 +1578,13 @@ class RmsProblemPhasor(RmsProblemTemplate):
                 return min(fmu_time, procedural_time)
 
     def _run_explicit_initialization(
-            self, mdl: Block, derivative_guess: Dict[int, float | int | complex | None],
+            self, mdl: Block, derivative_guess: Dict[int, float | int | complex | None], device_name: str,
     ) -> Dict[int, float | int | complex | None]:
         """Seed one phasor model through the shared symbolic initializer.
 
         :param mdl: Model whose explicit initialization equations are evaluated.
         :param derivative_guess: Derivative values accumulated from earlier models.
+        :param device_name: Device owning ``mdl``, named in circular-initialization warnings.
         :return: Updated derivative values in their existing UID ordering.
         """
         sys_diff_vars: Dict[int, Var] = {
@@ -1529,6 +1596,7 @@ class RmsProblemPhasor(RmsProblemTemplate):
             v_params=self._variable_parameters,
             c_params=self._constant_parameters,
             compiler_names_dict=self._compiler_names_dict,
+            binding_scan_cache=self._binding_scan_cache,
         )
         self.init_guess, derivative_guess = init_explicit_common(
             mdl=mdl,
@@ -1549,6 +1617,8 @@ class RmsProblemPhasor(RmsProblemTemplate):
                 rms_compiler=rms_compiler_init,
             ),
             verbose=bool(self.options.verbose > 0),
+            circular_init_report=self._circular_init_report,
+            device_name=device_name,
         )
 
         return derivative_guess
@@ -1607,7 +1677,7 @@ class RmsProblemPhasor(RmsProblemTemplate):
                 eligible: bool = isinstance(baseline, Const) and isinstance(baseline.value, (int, float))
                 if has_ramp and eligible:
                     if event_count == 1:
-                        self._event_parameters_eqs[parameter_index] = _build_runtime_expression_from_single_rms_event(
+                        self._event_parameters_eqs[parameter_index] = build_runtime_expression_from_single_rms_event(
                             time_var=self._glob_time, base_expression=baseline,
                             event_item=events[int(positions[0])])
                     else:
@@ -1648,7 +1718,7 @@ class RmsProblemPhasor(RmsProblemTemplate):
         parameter_index: int
         events: list[RmsEvent]
         for parameter_index, events in self._continuous_runtime_events.items():
-            self._variable_parameters_values[parameter_index] = _evaluate_rms_runtime_parameter_value_from_events(
+            self._variable_parameters_values[parameter_index] = evaluate_rms_runtime_parameter_value_from_events(
                 base_value=float(self._variable_parameters_values[parameter_index]),
                 event_list=events, t_curr=t)
         if self._procedural_logic_updater is not None and x_snapshot is not None:
@@ -1785,7 +1855,7 @@ class RmsProblemPhasor(RmsProblemTemplate):
         """
 
         if len(self._fmu_me_adapters) > 0:
-            return _prepare_rms_fmu_me_state_event_retry(
+            return prepare_rms_fmu_me_state_event_retry(
                 problem=self,
                 state_event_time_tolerance=self.options.fmi_state_event_time_tolerance,
                 state_event_max_iterations=self.options.fmi_state_event_max_iterations,
@@ -1862,7 +1932,8 @@ class RmsProblemPhasor(RmsProblemTemplate):
             diff_vars=self._diff_vars,
             v_params=self._variable_parameters,
             c_params=self._constant_parameters,
-            compiler_names_dict=self._compiler_names_dict
+            compiler_names_dict=self._compiler_names_dict,
+            binding_scan_cache=self._binding_scan_cache,
         )
         self._event_params_fn = rms_compiler.compile_event_params_fn(
             eqs=self._event_parameters_eqs,

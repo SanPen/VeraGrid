@@ -37,6 +37,7 @@ from VeraGridEngine.IO.raw.versioned.base.rop_records import (
 from VeraGridEngine.IO.raw.versioned.base.loc import CoordinateSystem, LocationKind, BranchLocationLayout, LocationPoint
 from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.enumerations import ContingencyOperationTypes, WindingType
+from VeraGridEngine.IO.raw.dyr_to_veragrid import convert_dynamics
 
 
 class PsseAuxiliaryConverter:
@@ -674,7 +675,10 @@ class PsseAuxiliaryConverter:
         :param event: Parsed contingency event.
         :return: Complete target set, or None for unsupported event semantics.
         """
-        if event.status != RecordStatus.VALID or event.action not in (EventAction.OPEN, EventAction.CLOSE):
+        if event.status != RecordStatus.VALID or not (
+                event.action in (EventAction.OPEN, EventAction.CLOSE)
+                or (event.action == EventAction.REMOVE and event.equipment in
+                    (EquipmentKind.MACHINE, EquipmentKind.SHUNT, EquipmentKind.SWSHUNT))):
             return None
         elif event.branch is not None:
             target: EditableDevice | None = self.branch(event.branch)
@@ -686,6 +690,19 @@ class PsseAuxiliaryConverter:
             elif event.equipment == EquipmentKind.MACHINE:
                 generator: dev.Generator | None = self.generators.get((number, (event.device_id or '1').strip()), None)
                 return [generator] if generator is not None else None
+            elif event.equipment in (EquipmentKind.SHUNT, EquipmentKind.SWSHUNT):
+                code: str = str(number) + '_' + (event.device_id or '1').strip()
+                candidates: list[EditableDevice] = []
+                if event.equipment == EquipmentKind.SHUNT:
+                    candidates.extend(shunt for shunt in self.grid.shunts if shunt.code == code)
+                else:
+                    if self.source.REV < 35 and (event.device_id or '1').strip() == '1':
+                        # Legacy RAW has one switched shunt per bus and no ID field.
+                        code = str(number) + '_'
+                    else:
+                        pass
+                    candidates.extend(shunt for shunt in self.grid.controllable_shunts if shunt.code == code)
+                return candidates if len(candidates) == 1 else None
             elif event.equipment == EquipmentKind.BUS:
                 targets: list[EditableDevice] = list()
                 for key, branches in self.branches.items():
@@ -723,7 +740,7 @@ class PsseAuxiliaryConverter:
                             valid = False
                         else:
                             for target in targets:
-                                actions.append((target, 0.0 if event.action == EventAction.OPEN else 1.0))
+                                actions.append((target, 1.0 if event.action == EventAction.CLOSE else 0.0))
                     if valid and actions:
                         group: dev.ContingencyGroup = dev.ContingencyGroup(name=operation.label, category=', '.join(operation.categories))
                         self.grid.add_contingency_group(group)
@@ -734,8 +751,10 @@ class PsseAuxiliaryConverter:
                         self.record(document.source, operation.record.line_number, PsseFileType.CON, status,
                                     tuple(target for target, _ in actions), 'Created atomic native contingency group; source reliability metadata retained')
                     else:
+                        reason: str = ('Contingency not installed: no events were supplied' if not operation.events
+                                       else 'Contingency not installed: at least one event has no complete native equivalent')
                         self.record(document.source, operation.record.line_number, PsseFileType.CON,
-                                    PsseConversionStatus.UNSUPPORTED, (), 'Contingency not installed: at least one event has no complete native equivalent')
+                                    PsseConversionStatus.UNSUPPORTED, (), reason)
                 elif isinstance(operation, ContingencyCategory):
                     categories = operation.values
                     self.record(document.source,operation.record.line_number,PsseFileType.CON,PsseConversionStatus.CONVERTED,(), 'Applied default contingency categories')
@@ -906,7 +925,6 @@ class PsseAuxiliaryConverter:
         self.convert_opf()
         self.convert_locations()
         if self.source.dyr_files:
-            from VeraGridEngine.IO.raw.dyr_to_veragrid import convert_dynamics
             convert_dynamics(self)
         else:
             pass

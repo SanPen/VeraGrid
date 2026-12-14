@@ -31,11 +31,21 @@ pattern. Compatibility transforms also accept a complete Backward Euler matrix.
 from __future__ import annotations
 
 import numpy as np
-import scipy.sparse as sp
 from numba import njit
-from scipy.sparse import csc_matrix, spmatrix
 
-from VeraGridEngine.Utils.Sparse.csc import pack_4_by_4_scipy
+from VeraGridEngine.basic_structures import CscMat
+from VeraGridEngine.Utils.Sparse.csc_numba import (
+    Csc,
+    as_csc,
+    csc_diags_numba,
+    csc_from_coo,
+    csc_stack_2x2,
+)
+
+
+def _is_csc_float64(mat: Csc) -> bool:
+    """Return True if ``mat`` is a float64 CSC matrix (``Csc`` or SciPy CSC)."""
+    return isinstance(mat, (Csc, CscMat)) and mat.dtype == np.float64
 
 
 @njit(cache=True, fastmath=False)
@@ -163,33 +173,31 @@ def _fill_projected_block(direct: np.ndarray, direct_destinations: np.ndarray,
             * chain_values[chain_positions[entry]])
 
 
-def _assemble_half_step_from_newton(n_states: int, newton: csc_matrix,
-                                    scale_algebraic: bool) -> csc_matrix:
+def _assemble_half_step_from_newton(n_states: int, newton: Csc,
+                                    scale_algebraic: bool) -> Csc:
     """Derive a midpoint or trapezoidal Newton matrix from the full BE matrix."""
-    if not sp.isspmatrix_csc(newton):
-        newton = newton.tocsc()
-    if n_states < 0 or n_states > min(newton.shape):
+    newton_csc: Csc = as_csc(newton)
+    if n_states < 0 or n_states > min(newton_csc.shape):
         raise ValueError("Invalid state count for the Newton matrix")
-    if (newton.dtype == np.float64 and
-            _csc_storage_is_consistent(newton.indptr, newton.indices, newton.data, newton.shape) and
-            _csc_pattern_is_canonical(newton.indptr, newton.indices, newton.shape[0])):
-        data = np.empty_like(newton.data)
-        if _half_step_newton_data(newton.data, newton.indices, newton.indptr,
+    if (newton_csc.dtype == np.float64 and
+            _csc_storage_is_consistent(newton_csc.indptr, newton_csc.indices, newton_csc.data, newton_csc.shape) and
+            _csc_pattern_is_canonical(newton_csc.indptr, newton_csc.indices, newton_csc.shape[0])):
+        data = np.empty_like(newton_csc.data)
+        if _half_step_newton_data(newton_csc.data, newton_csc.indices, newton_csc.indptr,
                                   n_states, scale_algebraic, data):
-            return csc_matrix((data, newton.indices.copy(), newton.indptr.copy()), shape=newton.shape)
+            return Csc(newton_csc.shape[0], newton_csc.shape[1], newton_csc.indptr.copy(), newton_csc.indices.copy(), data)
 
     # Missing identity positions or irregular CSC storage need sparse addition.
-    result = newton.copy()
+    result = newton_csc.copy()
     if scale_algebraic:
         result.data *= 0.5
     else:
         result.data[result.indices < n_states] *= 0.5
     if n_states:
-        result += sp.diags(
-            np.r_[np.full(n_states, 0.5), np.zeros(result.shape[0] - n_states)],
-            format="csc",
+        result = result + csc_diags_numba(
+            np.r_[np.full(n_states, 0.5), np.zeros(result.shape[0] - n_states)]
         )
-    return result.tocsc()
+    return result
 
 
 def _csc_storage_is_consistent(indptr: np.ndarray, indices: np.ndarray, data: np.ndarray, shape: tuple[int, int]) -> bool:
@@ -324,7 +332,7 @@ class JacobianAssembler:
         self._projection_fills = 0
 
     def assemble_jacobian_implicit_raw(self, n_states: int, h: float,
-                                       raw: csc_matrix, *, fixed_pattern: bool = False) -> csc_matrix:
+                                       raw: Csc, fixed_pattern: bool = False) -> Csc:
         """Discretize raw derivatives on cached CSC storage.
 
         With fixed_pattern, callers guarantee immutable structure for each
@@ -342,54 +350,52 @@ class JacobianAssembler:
                                    self._raw_implicit_matrix.data)
             self._fast_assemblies += 1
             return self._raw_implicit_matrix
-        if not sp.isspmatrix_csc(raw):
-            raw = raw.tocsc()
-        if not 0 <= n_states <= min(raw.shape):
+        raw_csc: Csc = as_csc(raw)
+        if not 0 <= n_states <= min(raw_csc.shape):
             raise ValueError("Invalid state count for the raw equation Jacobian")
-        if not raw.has_canonical_format:
-            raw = raw.copy()
-            raw.sum_duplicates()
-            raw.sort_indices()
         cached = self._raw_implicit_pattern
-        if (cached is None or cached.shape != raw.shape or
+        if (cached is None or cached.shape != raw_csc.shape or
                 self._raw_implicit_states != n_states or
                 self._raw_implicit_matrix is None or
-                not np.array_equal(raw.indices, self._raw_implicit_indices) or
-                not np.array_equal(raw.indptr, self._raw_implicit_indptr)):
-            pattern = raw.copy()
+                not np.array_equal(raw_csc.indices, self._raw_implicit_indices) or
+                not np.array_equal(raw_csc.indptr, self._raw_implicit_indptr)):
+            pattern = raw_csc.copy()
             pattern.data[:] = 1.0
             if n_states:
-                positions = np.arange(n_states)
-                identity = csc_matrix((np.ones(n_states), (positions, positions)),
-                                      shape=raw.shape)
-                pattern = (pattern + identity).tocsc()
+                positions = np.arange(n_states, dtype=np.int32)
+                identity = csc_from_coo(
+                    raw_csc.shape[0], raw_csc.shape[1],
+                    positions, positions, np.ones(n_states, dtype=np.float64),
+                    dtype=np.float64,
+                )
+                pattern = pattern + identity
             pattern.data[:] = 0.0
-            destinations = np.empty(raw.nnz, dtype=np.int64)
-            for column in range(raw.shape[1]):
+            destinations = np.empty(raw_csc.nnz, dtype=np.int64)
+            for column in range(raw_csc.shape[1]):
                 start, stop = pattern.indptr[column:column + 2]
                 rows = pattern.indices[start:stop]
-                for entry in range(raw.indptr[column], raw.indptr[column + 1]):
-                    destinations[entry] = start + np.searchsorted(rows, raw.indices[entry])
+                for entry in range(raw_csc.indptr[column], raw_csc.indptr[column + 1]):
+                    destinations[entry] = start + np.searchsorted(rows, raw_csc.indices[entry])
             diagonal = np.empty(n_states, dtype=np.int64)
             for column in range(n_states):
                 start, stop = pattern.indptr[column:column + 2]
                 diagonal[column] = start + np.searchsorted(pattern.indices[start:stop], column)
-            self._raw_implicit_pattern = raw
-            self._raw_implicit_indices = raw.indices.copy()
-            self._raw_implicit_indptr = raw.indptr.copy()
+            self._raw_implicit_pattern = raw_csc
+            self._raw_implicit_indices = raw_csc.indices.copy()
+            self._raw_implicit_indptr = raw_csc.indptr.copy()
             self._raw_implicit_matrix = pattern
             self._raw_implicit_destinations = destinations
             self._raw_implicit_diagonal = diagonal
             self._raw_implicit_states = n_states
-            self._raw_implicit_direct = pattern.nnz == raw.nnz
+            self._raw_implicit_direct = pattern.nnz == raw_csc.nnz
             self._pattern_builds += 1
-        self._raw_implicit_pattern = raw
+        self._raw_implicit_pattern = raw if fixed_pattern and isinstance(raw, Csc) else raw_csc
         self._raw_implicit_fixed = fixed_pattern
         if self._raw_implicit_direct:
-            _fill_implicit_raw_direct(raw.data, raw.indices, self._raw_implicit_diagonal,
+            _fill_implicit_raw_direct(raw_csc.data, raw_csc.indices, self._raw_implicit_diagonal,
                                       h, n_states, self._raw_implicit_matrix.data)
         else:
-            _fill_implicit_raw(raw.data, raw.indices, self._raw_implicit_destinations,
+            _fill_implicit_raw(raw_csc.data, raw_csc.indices, self._raw_implicit_destinations,
                                self._raw_implicit_diagonal, h, n_states,
                                self._raw_implicit_matrix.data)
         self._fast_assemblies += 1
@@ -428,30 +434,30 @@ class JacobianAssembler:
         return self._fallback_assemblies
 
     @staticmethod
-    def assemble_jacobian_midpoint(n_states: int, newton: csc_matrix) -> csc_matrix:
+    def assemble_jacobian_midpoint(n_states: int, newton: Csc) -> Csc:
         """Return the midpoint matrix from a complete Backward Euler Newton matrix."""
         return _assemble_half_step_from_newton(n_states, newton, scale_algebraic=True)
 
     @staticmethod
-    def assemble_jacobian_trapezoidal(n_states: int, newton: csc_matrix) -> csc_matrix:
+    def assemble_jacobian_trapezoidal(n_states: int, newton: Csc) -> Csc:
         """Return the trapezoidal matrix, retaining the endpoint algebraic rows."""
         return _assemble_half_step_from_newton(n_states, newton, scale_algebraic=False)
 
-    def assemble_jacobian_midpoint_blocks(self, ns: int, h: float, j11: spmatrix,
-                                          j12: spmatrix, j21: spmatrix,
-                                          j22: spmatrix) -> csc_matrix:
+    def assemble_jacobian_midpoint_blocks(self, ns: int, h: float, j11: Csc,
+                                          j12: Csc, j21: Csc,
+                                          j22: Csc) -> Csc:
         """Assemble midpoint directly from equation blocks on the cached pattern."""
         return self._assemble_half_step_blocks(ns, h, j11, j12, j21, j22, midpoint=True)
 
-    def assemble_jacobian_trapezoidal_blocks(self, ns: int, h: float, j11: spmatrix,
-                                             j12: spmatrix, j21: spmatrix,
-                                             j22: spmatrix) -> csc_matrix:
+    def assemble_jacobian_trapezoidal_blocks(self, ns: int, h: float, j11: Csc,
+                                             j12: Csc, j21: Csc,
+                                             j22: Csc) -> Csc:
         """Assemble the trapezoidal endpoint matrix on the cached pattern."""
         return self._assemble_half_step_blocks(ns, h, j11, j12, j21, j22, midpoint=False)
 
-    def _assemble_half_step_blocks(self, ns: int, h: float, j11: spmatrix,
-                                   j12: spmatrix, j21: spmatrix, j22: spmatrix,
-                                   midpoint: bool) -> csc_matrix:
+    def _assemble_half_step_blocks(self, ns: int, h: float, j11: Csc,
+                                   j12: Csc, j21: Csc, j22: Csc,
+                                   midpoint: bool) -> Csc:
         """Use one native fill on the cached pattern, with a sparse fallback."""
         if self._blocks_are_eligible(ns, j11, j12, j21, j22):
             ready = self._pattern_matches(j11, j12, j21, j22)
@@ -464,24 +470,20 @@ class JacobianAssembler:
                      j11.data, j12.data, j21.data, j22.data)
                 if not bool(np.any(self._values[self._region] == 0.0)):
                     self._fast_assemblies += 1
-                    return csc_matrix((self._values.copy(), self._indices.copy(),
-                                       self._indptr.copy()), shape=self._shape)
+                    return Csc(self._shape[0], self._shape[1],
+                               self._indptr.copy(), self._indices.copy(), self._values.copy())
         self._fallback_assemblies += 1
-        identity = sp.eye(ns, format="csc")
+        identity = csc_diags_numba(np.ones(ns, dtype=np.float64))
         half_h = 0.5 * h
+        j11_c, j12_c, j21_c, j22_c = as_csc(j11), as_csc(j12), as_csc(j21), as_csc(j22)
         if midpoint:
-            return pack_4_by_4_scipy((identity - half_h * j11).tocsc(),
-                                      -half_h * j12, 0.5 * j21, 0.5 * j22)
-        return pack_4_by_4_scipy((identity - half_h * j11).tocsc(),
-                                  -half_h * j12, j21, j22)
+            return csc_stack_2x2(identity - half_h * j11_c, -half_h * j12_c, 0.5 * j21_c, 0.5 * j22_c)
+        return csc_stack_2x2(identity - half_h * j11_c, -half_h * j12_c, j21_c, j22_c)
 
-    def assemble_jacobian_implicit(self, ns: int, h: float, j11: spmatrix, j12: spmatrix,
-                                   j21: spmatrix, j22: spmatrix) -> csc_matrix:
+    def assemble_jacobian_implicit(self, ns: int, h: float, j11: Csc, j12: Csc,
+                                   j21: Csc, j22: Csc) -> Csc:
         """
         Assemble [[I - h*J11, -h*J12], [J21, J22]].
-
-        The result is identical to pack_4_by_4_scipy((sp.eye(ns) - h*J11).tocsc(), -h*J12, J21, J22):
-        same canonical pattern, int32 index arrays and the same bits in every value.
 
         :param ns: Number of states, which is the size of the square J11 block.
         :param h: Integration step.
@@ -491,7 +493,7 @@ class JacobianAssembler:
         :param j22: Algebraic-equation Jacobian with respect to the algebraic variables.
         :return: New CSC matrix owning its data, indices and indptr.
         """
-        result: csc_matrix
+        result: Csc
         if self._blocks_are_eligible(ns, j11, j12, j21, j22):
             # Reuse the stored pattern when every block still has it; otherwise verify the
             # blocks from their arrays and build a new pattern for them.
@@ -509,9 +511,9 @@ class JacobianAssembler:
         return result
 
     def assemble_jacobian_implicit_partials(
-            self, ns: int, h: float, j11: spmatrix, j12: spmatrix,
-            j13: spmatrix, j21: spmatrix, j22: spmatrix,
-            j23: spmatrix, derivative_chain: spmatrix) -> csc_matrix:
+            self, ns: int, h: float, j11: Csc, j12: Csc,
+            j13: Csc, j21: Csc, j22: Csc,
+            j23: Csc, derivative_chain: Csc) -> Csc:
         """Project independent derivative columns, then assemble Backward Euler.
 
         ``derivative_chain`` holds d(dx)/d(x_next), including each derivative's
@@ -525,10 +527,10 @@ class JacobianAssembler:
         return self.assemble_jacobian_implicit(ns, h, j11, j12, j21, j22)
 
     def project_derivative_partials(
-            self, ns: int, j11: spmatrix, j12: spmatrix, j13: spmatrix,
-            j21: spmatrix, j22: spmatrix, j23: spmatrix,
-            derivative_chain: spmatrix, derivative_scale: float = 1.0
-    ) -> tuple[csc_matrix, csc_matrix, csc_matrix, csc_matrix]:
+            self, ns: int, j11: Csc, j12: Csc, j13: Csc,
+            j21: Csc, j22: Csc, j23: Csc,
+            derivative_chain: Csc, derivative_scale: float = 1.0
+    ) -> tuple[Csc, Csc, Csc, Csc]:
         """Project raw partials using cached CSC positions when patterns are stable.
 
         Cached results are borrowed matrices; a later projection overwrites their
@@ -545,7 +547,7 @@ class JacobianAssembler:
         for matrix in inputs:
             if not valid:
                 break
-            valid = (sp.isspmatrix_csc(matrix) and matrix.dtype == np.float64
+            valid = (_is_csc_float64(matrix)
                      and _csc_storage_is_consistent(matrix.indptr, matrix.indices,
                                                     matrix.data, matrix.shape)
                      and _csc_pattern_is_canonical(matrix.indptr, matrix.indices,
@@ -572,15 +574,17 @@ class JacobianAssembler:
                     derivative_scale, projected.data)
             self._projection_fills += 1
             return self._projection_matrices
-        scaled_chain = derivative_scale * derivative_chain
-        state_chain = (j13 @ scaled_chain).tocsc()
-        algebraic_chain = (j23 @ scaled_chain).tocsc()
-        return ((j11 + state_chain[:, :ns]).tocsc(),
-                (j12 + state_chain[:, ns:]).tocsc(),
-                (j21 + algebraic_chain[:, :ns]).tocsc(),
-                (j22 + algebraic_chain[:, ns:]).tocsc())
+        j11_c, j12_c, j13_c = as_csc(j11), as_csc(j12), as_csc(j13)
+        j21_c, j22_c, j23_c = as_csc(j21), as_csc(j22), as_csc(j23)
+        scaled_chain = derivative_scale * as_csc(derivative_chain)
+        state_chain = j13_c @ scaled_chain
+        algebraic_chain = j23_c @ scaled_chain
+        return (j11_c + state_chain[:, :ns],
+                j12_c + state_chain[:, ns:],
+                j21_c + algebraic_chain[:, :ns],
+                j22_c + algebraic_chain[:, ns:])
 
-    def _build_derivative_projection(self, ns: int, inputs: tuple[spmatrix, ...]) -> None:
+    def _build_derivative_projection(self, ns: int, inputs: tuple[Csc, ...]) -> None:
         """Build maps from six raw CSC blocks to four projected CSC blocks."""
         j11, j12, j13, j21, j22, j23, chain = inputs
         targets = [[] for _ in range(chain.shape[0])]
@@ -615,8 +619,8 @@ class JacobianAssembler:
             if n_rows:
                 indptr[1:] = np.cumsum(np.bincount(keys // n_rows,
                                                   minlength=n_columns)).astype(np.int32)
-            matrices.append(csc_matrix((np.zeros(keys.size), indices, indptr),
-                                       shape=direct.shape))
+            matrices.append(Csc(direct.shape[0], direct.shape[1],
+                                indptr, indices, np.zeros(keys.size, dtype=np.float64)))
             specs.append((np.searchsorted(keys, direct_keys),
                           np.asarray(derivative_sources, dtype=np.int64),
                           np.searchsorted(keys, derivative_keys),
@@ -629,20 +633,20 @@ class JacobianAssembler:
         self._projection_builds += 1
 
     def assemble_jacobian_midpoint_partials(
-            self, ns: int, h: float, j11: spmatrix, j12: spmatrix,
-            j13: spmatrix, j21: spmatrix, j22: spmatrix, j23: spmatrix,
-            derivative_chain: spmatrix) -> csc_matrix:
+            self, ns: int, h: float, j11: Csc, j12: Csc,
+            j13: Csc, j21: Csc, j22: Csc, j23: Csc,
+            derivative_chain: Csc) -> Csc:
         """Midpoint halves direct state dependence but not derivative input dependence."""
         blocks = self.project_derivative_partials(
             ns, j11, j12, j13, j21, j22, j23, derivative_chain, 2.0)
         if ns == 0:
-            return (0.5 * blocks[3]).tocsc()
+            return 0.5 * blocks[3]
         return self.assemble_jacobian_midpoint_blocks(ns, h, *blocks)
 
     def assemble_jacobian_trapezoidal_partials(
-            self, ns: int, h: float, j11: spmatrix, j12: spmatrix,
-            j13: spmatrix, j21: spmatrix, j22: spmatrix, j23: spmatrix,
-            derivative_chain: spmatrix) -> csc_matrix:
+            self, ns: int, h: float, j11: Csc, j12: Csc,
+            j13: Csc, j21: Csc, j22: Csc, j23: Csc,
+            derivative_chain: Csc) -> Csc:
         """Project endpoint derivative inputs before trapezoidal assembly."""
         blocks = self.project_derivative_partials(
             ns, j11, j12, j13, j21, j22, j23, derivative_chain)
@@ -651,9 +655,9 @@ class JacobianAssembler:
         return self.assemble_jacobian_trapezoidal_blocks(ns, h, *blocks)
 
     def assemble_jacobian_bdf_partials(
-            self, ns: int, alpha: float, j11: spmatrix, j12: spmatrix,
-            j13: spmatrix, j21: spmatrix, j22: spmatrix, j23: spmatrix,
-            derivative_chain: spmatrix) -> csc_matrix:
+            self, ns: int, alpha: float, j11: Csc, j12: Csc,
+            j13: Csc, j21: Csc, j22: Csc, j23: Csc,
+            derivative_chain: Csc) -> Csc:
         """Project BDF derivative inputs using the current trial coefficient."""
         blocks = self.project_derivative_partials(
             ns, j11, j12, j13, j21, j22, j23, derivative_chain, alpha)
@@ -661,8 +665,8 @@ class JacobianAssembler:
             return blocks[3]
         return self.assemble_jacobian_bdf(ns, alpha, *blocks)
 
-    def assemble_jacobian_bdf(self, ns: int, c: float, j11: spmatrix, j12: spmatrix,
-                              j21: spmatrix, j22: spmatrix) -> csc_matrix:
+    def assemble_jacobian_bdf(self, ns: int, c: float, j11: Csc, j12: Csc,
+                              j21: Csc, j22: Csc) -> Csc:
         """Assemble the semi-explicit DAE Newton matrix for a BDF step.
 
         The blocks are ``[[c*I - J11, -J12], [J21, J22]]``. ``c`` is the
@@ -680,15 +684,16 @@ class JacobianAssembler:
                                     self._map_j22, j11.data, j12.data,
                                     j21.data, j22.data):
                     self._fast_assemblies += 1
-                    return csc_matrix((values.copy(), self._indices.copy(),
-                                       self._indptr.copy()), shape=self._shape)
+                    return Csc(self._shape[0], self._shape[1],
+                               self._indptr.copy(), self._indices.copy(), values.copy())
         self._fallback_assemblies += 1
-        return pack_4_by_4_scipy(
-            (c * sp.eye(ns, format="csc") - j11).tocsc(),
-            -j12, j21, j22,
+        j11_c, j12_c, j21_c, j22_c = as_csc(j11), as_csc(j12), as_csc(j21), as_csc(j22)
+        return csc_stack_2x2(
+            csc_diags_numba(np.full(ns, c, dtype=np.float64)) - j11_c,
+            -j12_c, j21_c, j22_c,
         )
 
-    def _blocks_are_eligible(self, ns: int, j11: spmatrix, j12: spmatrix, j21: spmatrix, j22: spmatrix) -> bool:
+    def _blocks_are_eligible(self, ns: int, j11: Csc, j12: Csc, j21: Csc, j22: Csc) -> bool:
         """
         Check the formats, value types, shapes and storage consistency required by the fast path.
 
@@ -700,21 +705,20 @@ class JacobianAssembler:
         :return: True when the four blocks can be read as CSC arrays of the expected shapes.
         """
         eligible: bool = ns >= 1
-        block: spmatrix
         for block in (j11, j12, j21, j22):
-            if eligible and sp.isspmatrix_csc(block) and block.dtype == np.float64:
+            if eligible and _is_csc_float64(block):
                 eligible = _csc_storage_is_consistent(block.indptr, block.indices, block.data, block.shape)
             else:
                 eligible = False
         if eligible:
-            # The blocks must tile the packed matrix exactly, as pack_4_by_4_scipy requires.
+            # The blocks must tile the packed matrix exactly.
             eligible = (j11.shape == (ns, ns) and j12.shape[0] == ns and j21.shape[1] == ns
                         and j22.shape == (j21.shape[0], j12.shape[1]))
         else:
             pass
         return eligible
 
-    def _pattern_matches(self, j11: csc_matrix, j12: csc_matrix, j21: csc_matrix, j22: csc_matrix) -> bool:
+    def _pattern_matches(self, j11: Csc, j12: Csc, j21: Csc, j22: Csc) -> bool:
         """
         Compare the current block patterns element-wise with the verified stored copies.
 
@@ -726,7 +730,6 @@ class JacobianAssembler:
         """
         matches: bool = self._has_pattern
         position: int
-        block: csc_matrix
         for position, block in enumerate((j11, j12, j21, j22)):
             if matches:
                 matches = (block.shape == self._block_shapes[position]
@@ -736,7 +739,7 @@ class JacobianAssembler:
                 pass
         return matches
 
-    def _build_pattern(self, ns: int, j11: csc_matrix, j12: csc_matrix, j21: csc_matrix, j22: csc_matrix) -> bool:
+    def _build_pattern(self, ns: int, j11: Csc, j12: Csc, j21: Csc, j22: Csc) -> bool:
         """
         Build the packed canonical pattern and the scatter maps of the four blocks.
 
@@ -747,9 +750,9 @@ class JacobianAssembler:
         :param j22: Algebraic/algebraic block.
         :return: True when the blocks are canonical and the pattern was built; False to use the SciPy expression.
         """
-        blocks: tuple[csc_matrix, csc_matrix, csc_matrix, csc_matrix] = (j11, j12, j21, j22)
+        blocks: tuple[Csc, Csc, Csc, Csc] = (j11, j12, j21, j22)
         canonical: bool = True
-        block: csc_matrix
+        block: Csc
         for block in blocks:
             if canonical:
                 canonical = _csc_pattern_is_canonical(block.indptr, block.indices, int(block.shape[0]))
@@ -805,10 +808,10 @@ class JacobianAssembler:
             built = False
         return built
 
-    def _assemble_on_pattern(self, ns: int, h: float, j11: csc_matrix, j12: csc_matrix,
-                             j21: csc_matrix, j22: csc_matrix) -> csc_matrix:
+    def _assemble_on_pattern(self, ns: int, h: float, j11: Csc, j12: Csc,
+                             j21: Csc, j22: Csc) -> Csc:
         """
-        Write the values on the stored pattern, or use the SciPy expression if it would drop a zero.
+        Write the values on the stored pattern, or use the fallback expression if it would drop a zero.
 
         :param ns: Number of states.
         :param h: Integration step.
@@ -820,7 +823,7 @@ class JacobianAssembler:
         """
         values: np.ndarray = self._values
 
-        # I - h*J11 with SciPy's operations: 1.0 - h*a on the diagonal, 0.0 - h*a elsewhere,
+        # I - h*J11: 1.0 - h*a on the diagonal, 0.0 - h*a elsewhere,
         # and 1.0 on diagonal positions without a J11 entry.
         values[self._region] = self._base[self._region]
         values[self._map_j11] = self._base[self._map_j11] - h * j11.data
@@ -830,19 +833,20 @@ class JacobianAssembler:
         values[self._map_j21] = j21.data
         values[self._map_j22] = j22.data
 
-        result: csc_matrix
+        result: Csc
         if bool(np.any(values[self._region] == 0.0)):
-            # SciPy would drop this exact zero from the I - h*J11 block, changing the pattern.
+            # Fallback assembly if an exact zero cancels a diagonal entry.
             result = self._assemble_with_scipy(ns, h, j11, j12, j21, j22)
         else:
-            result = csc_matrix((values.copy(), self._indices.copy(), self._indptr.copy()), shape=self._shape)
+            result = Csc(self._shape[0], self._shape[1],
+                         self._indptr.copy(), self._indices.copy(), values.copy())
             self._fast_assemblies += 1
         return result
 
-    def _assemble_with_scipy(self, ns: int, h: float, j11: spmatrix, j12: spmatrix,
-                             j21: spmatrix, j22: spmatrix) -> csc_matrix:
+    def _assemble_with_scipy(self, ns: int, h: float, j11: Csc, j12: Csc,
+                             j21: Csc, j22: Csc) -> Csc:
         """
-        Evaluate the original SciPy expression unchanged.
+        Fallback 2x2 block assembly using pure-Numba CSC operations.
 
         :param ns: Number of states.
         :param h: Integration step.
@@ -850,8 +854,9 @@ class JacobianAssembler:
         :param j12: State/algebraic block.
         :param j21: Algebraic/state block.
         :param j22: Algebraic/algebraic block.
-        :return: Assembled matrix, or the exception the expression raises.
+        :return: Assembled ``Csc`` matrix.
         """
         self._fallback_assemblies += 1
-        identity: sp.dia_matrix = sp.eye(m=ns, n=ns)
-        return pack_4_by_4_scipy((identity - h * j11).tocsc(), - h * j12, j21, j22)
+        identity: Csc = csc_diags_numba(np.ones(ns, dtype=np.float64))
+        j11_c, j12_c, j21_c, j22_c = as_csc(j11), as_csc(j12), as_csc(j21), as_csc(j22)
+        return csc_stack_2x2(identity - h * j11_c, -h * j12_c, j21_c, j22_c)

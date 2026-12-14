@@ -1,0 +1,47 @@
+{
+  "counts": {
+    "tr3": 2,
+    "vsc": 2,
+    "tr2": 15
+  },
+  "names": {
+    "tr3": [
+      "A1B1",
+      "A2B2"
+    ],
+    "vsc": [
+      "Conv_Offshore",
+      "Conv_Onshore"
+    ]
+  },
+  "export_code": 0,
+  "lf_code": 0,
+  "signals": [
+    "tr3_0_hv_v_pu",
+    "tr3_0_hv_p_mw",
+    "tr3_0_hv_q_mvar",
+    "tr3_0_mv_v_pu",
+    "tr3_0_mv_p_mw",
+    "tr3_0_mv_q_mvar",
+    "tr3_0_lv_v_pu",
+    "tr3_0_lv_p_mw",
+    "tr3_0_lv_q_mvar",
+    "tr3_1_hv_v_pu",
+    "tr3_1_hv_p_mw",
+    "tr3_1_hv_q_mvar",
+    "tr3_1_mv_v_pu",
+    "tr3_1_mv_p_mw",
+    "tr3_1_mv_q_mvar",
+    "tr3_1_lv_v_pu",
+    "tr3_1_lv_p_mw",
+    "tr3_1_lv_q_mvar",
+    "vsc_0_m_P_busac",
+    "vsc_0_m_Q_busac",
+    "vsc_0_m_P_busdc",
+    "vsc_1_m_P_busac",
+    "vsc_1_m_Q_busac",
+    "vsc_1_m_P_busdc"
+  ],
+  "error": "'DataObject' object has no attribute 'm:P:busdc'",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\ProgramData\\eRoots\\ComputeGateway\\jobs\\6306e9c054e24bd2a8c09cecd9671e20\\input\\data\\export.py\", line 41, in <module>\n    report['initial']={name:str(obj.GetAttribute(field)) for name,obj,field in signals if obj is not None}\n                                ^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'DataObject' object has no attribute 'm:P:busdc'\n"
+}

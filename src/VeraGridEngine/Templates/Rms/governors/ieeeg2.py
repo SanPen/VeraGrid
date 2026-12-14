@@ -144,7 +144,7 @@ def build_ieeeg2_template(vf: VarFactory, name: str | None = None) -> RmsModelTe
     algebraic_equations.append((gov_transferFunction1_x_1 - (gov_transferFunction1_x_scaled_1 / gov_transferFunction1_a_end)))
     algebraic_equations.append((gov_transferFunction1_y - (((gov_transferFunction1_bb_2 - (gov_transferFunction1_d * gov_transferFunction1_a_2)) * gov_transferFunction1_x_1) + (gov_transferFunction1_d * gov_firstOrder_y))))
     algebraic_equations.append((gov_add1_y - ((gov_add1_k1 * gov_PmRefPu) + (gov_add1_k2 * gov_transferFunction1_y))))
-    algebraic_equations.append((gov_limiter_y - ((sym.heaviside(((gov_add1_y - gov_limiter_uMax) - sym.Const(1e-06))) * gov_limiter_uMax) + ((sym.Const(1.0) - sym.heaviside(((gov_add1_y - gov_limiter_uMax) - sym.Const(1e-06)))) * ((sym.heaviside(((gov_limiter_uMin - gov_add1_y) - sym.Const(1e-06))) * gov_limiter_uMin) + ((sym.Const(1.0) - sym.heaviside(((gov_limiter_uMin - gov_add1_y) - sym.Const(1e-06)))) * gov_add1_y))))))
+    algebraic_equations.append((gov_limiter_y - ((sym.heaviside(gov_add1_y - gov_limiter_uMax) * gov_limiter_uMax) + ((sym.Const(1.0) - sym.heaviside(gov_add1_y - gov_limiter_uMax)) * ((sym.heaviside(gov_limiter_uMin - gov_add1_y) * gov_limiter_uMin) + ((sym.Const(1.0) - sym.heaviside(gov_limiter_uMin - gov_add1_y)) * gov_add1_y))))))
     algebraic_equations.append((gov_PmPu - (((gov_transferFunction_bb_2 - (gov_transferFunction_d * gov_transferFunction_a_2)) * gov_transferFunction_x_1) + (gov_transferFunction_d * gov_limiter_y))))
     algebraic_variables: list[Var] = list()
     algebraic_variables.append(gov_transferFunction_x_1)
@@ -192,7 +192,7 @@ def build_ieeeg2_template(vf: VarFactory, name: str | None = None) -> RmsModelTe
     event_parameters[gov_t4] = vf.add_const(0.5, name='')
     event_parameters[gov_transferFunction_a_1] = (sym.Const(0.5) * gov_t4)
     event_parameters[gov_transferFunction_a_2] = vf.add_const(1.0, name='')
-    event_parameters[gov_transferFunction_a_end] = ((sym.heaviside(((gov_transferFunction_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((gov_transferFunction_a_1 ** sym.Const(2.0)) + (gov_transferFunction_a_2 ** sym.Const(2.0)))))) - sym.Const(1e-06))) * gov_transferFunction_a_2) + ((sym.Const(1.0) - sym.heaviside(((gov_transferFunction_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((gov_transferFunction_a_1 ** sym.Const(2.0)) + (gov_transferFunction_a_2 ** sym.Const(2.0)))))) - sym.Const(1e-06)))) * sym.Const(1.0)))
+    event_parameters[gov_transferFunction_a_end] = ((sym.heaviside(gov_transferFunction_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((gov_transferFunction_a_1 ** sym.Const(2.0)) + (gov_transferFunction_a_2 ** sym.Const(2.0)))))) * gov_transferFunction_a_2) + ((sym.Const(1.0) - sym.heaviside(gov_transferFunction_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((gov_transferFunction_a_1 ** sym.Const(2.0)) + (gov_transferFunction_a_2 ** sym.Const(2.0))))))) * sym.Const(1.0)))
     event_parameters[gov_transferFunction_b_1] = (-gov_t4)
     event_parameters[gov_transferFunction_b_2] = vf.add_const(1.0, name='')
     event_parameters[gov_transferFunction_bb_1] = gov_transferFunction_b_1
@@ -202,7 +202,7 @@ def build_ieeeg2_template(vf: VarFactory, name: str | None = None) -> RmsModelTe
     event_parameters[gov_transferFunction_y_start] = gov_Pm0Pu
     event_parameters[gov_transferFunction1_a_1] = gov_t3
     event_parameters[gov_transferFunction1_a_2] = vf.add_const(1.0, name='')
-    event_parameters[gov_transferFunction1_a_end] = ((sym.heaviside(((gov_transferFunction1_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((gov_transferFunction1_a_1 ** sym.Const(2.0)) + (gov_transferFunction1_a_2 ** sym.Const(2.0)))))) - sym.Const(1e-06))) * gov_transferFunction1_a_2) + ((sym.Const(1.0) - sym.heaviside(((gov_transferFunction1_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((gov_transferFunction1_a_1 ** sym.Const(2.0)) + (gov_transferFunction1_a_2 ** sym.Const(2.0)))))) - sym.Const(1e-06)))) * sym.Const(1.0)))
+    event_parameters[gov_transferFunction1_a_end] = ((sym.heaviside(gov_transferFunction1_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((gov_transferFunction1_a_1 ** sym.Const(2.0)) + (gov_transferFunction1_a_2 ** sym.Const(2.0)))))) * gov_transferFunction1_a_2) + ((sym.Const(1.0) - sym.heaviside(gov_transferFunction1_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((gov_transferFunction1_a_1 ** sym.Const(2.0)) + (gov_transferFunction1_a_2 ** sym.Const(2.0))))))) * sym.Const(1.0)))
     event_parameters[gov_transferFunction1_b_1] = gov_t2
     event_parameters[gov_transferFunction1_b_2] = vf.add_const(1.0, name='')
     event_parameters[gov_transferFunction1_bb_1] = gov_transferFunction1_b_1

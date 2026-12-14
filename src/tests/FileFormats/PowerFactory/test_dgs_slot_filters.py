@@ -4,10 +4,14 @@
 # SPDX-License-Identifier: MPL-2.0
 """Check that native slot filters retain their DGS class restrictions."""
 
+from VeraGridEngine.IO.dgs.parser.blocks.dgs_to_blocks import ElmCompInstanceEntry
+
+
+
 import pytest
 
-from VeraGridEngine.IO.dgs.dgs_objects import BlkSlot
-from VeraGridEngine.IO.dgs.dgs_to_blocks import ElmCompInstanceEntry
+import VeraGridEngine.IO.dgs.devices as dgs_dev
+
 
 
 @pytest.mark.parametrize("filter_text", ("*", "ElmVsc*", "ElmVsc", ""))
@@ -18,12 +22,12 @@ def test_slot_filter_survives_read_and_write(filter_text: str) -> None:
     :return: None.
     """
     header: dict[str, int] = dict(FID=0, OP=1, loc_name=2, element=3, filtmod=4)
-    slot: BlkSlot = BlkSlot.parse_line(f'1;C;Converter;*;{filter_text}', header)
+    slot: dgs_dev.BlkSlot = dgs_dev.BlkSlot.parse_line(f'1;C;Converter;*;{filter_text}', header)
     assert slot.filtmod == filter_text
     # The exception applies only to the filter, not to the reference column.
     assert slot.element is None
-    columns: dict[str, int] = dict((prop.name, index) for index, prop in enumerate(BlkSlot.properties_list))
-    reloaded: BlkSlot = BlkSlot.parse_line(slot.to_dgs_line(), columns)
+    columns: dict[str, int] = dict((prop.name, index) for index, prop in enumerate(dgs_dev.BlkSlot.properties_list))
+    reloaded: dgs_dev.BlkSlot = dgs_dev.BlkSlot.parse_line(slot.to_dgs_line(), columns)
     assert reloaded.filtmod == filter_text
 
 

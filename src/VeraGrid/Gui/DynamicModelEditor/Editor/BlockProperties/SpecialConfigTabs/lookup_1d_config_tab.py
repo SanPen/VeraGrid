@@ -152,7 +152,7 @@ class Lookup1DTableModel(QtCore.QAbstractTableModel):
             and 0 <= index.row() < len(points)
             and 0 <= index.column() < 2
         )
-        if role == int(QtCore.Qt.ItemDataRole.EditRole) and valid_index and not self._read_only:
+        if role == int(QtCore.Qt.ItemDataRole.EditRole) and valid_index and not self._read_only and isinstance(value, (int, float, str)):
             try:
                 numeric_value: float = float(value)
                 if index.column() == 0:

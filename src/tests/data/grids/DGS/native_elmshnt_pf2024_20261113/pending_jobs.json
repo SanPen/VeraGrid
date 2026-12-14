@@ -1,0 +1,14 @@
+{
+  "status": "PowerFactory startup failed before fixture code executed",
+  "native_error": "powerfactory.ExitError: Exit with error code 4002",
+  "api_jobs": [
+    "7f557e0e59db421194c07819addfe593",
+    "b4a0ef56624b48fdb6d1c65d4c3f6da2"
+  ],
+  "pending_scope": [
+    "phase selection",
+    "neutral connection",
+    "grounding configuration",
+    "installed technical reference lookup"
+  ]
+}

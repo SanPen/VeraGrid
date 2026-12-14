@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""Typed SUB grammar: POM 33 section 8.1.2; CheatSheets 35 and DataFormats 36.
+"""Typed SUB grammar.
 
 Union, intersection, exclusion and participation remain ordered operations.
 Evaluation against a network case is intentionally outside this file.

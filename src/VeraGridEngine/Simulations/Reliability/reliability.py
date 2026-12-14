@@ -337,14 +337,14 @@ def reliability_grid_simulation(nc,
                 if value > 0:
 
                     opf_options = vge.OptimalPowerFlowOptions(ips_tolerance=tol)
-                    opf_driver = vge.OptimalPowerFlowTimeSeriesDriver(grid=grid, options=opf_options, time_indices=k)
+                    opf_driver = vge.OptimalPowerFlowTimeSeriesDriver(grid=grid, options=opf_options, time_indices=k, scn_idx=0)
                     opf_driver.run()
 
                     branch_loading = opf_driver.results.loading
 
                     if np.any(branch_loading > 1.1):
                         n_hours_not_supplied += 1
-                        power_not_supplied += sum(grid.loads.P for load in grid.loads if load.active)
+                        power_not_supplied += sum(load.P for load in grid.loads if load.active)
 
                     lole_arr[sim_idx] = np.sum(power_not_supplied)
 

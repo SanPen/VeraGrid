@@ -4,12 +4,12 @@
 # SPDX-License-Identifier: MPL-2.0
 
 import os
+from pathlib import Path
 from sphinx.cmd.build import build_main
 
-# Replace 'path/to/your/source' and 'path/to/your/build' with your actual paths
-# source_dir = os.path.join('.', 'rst_source')
-build_dir = './build'
-confdir = '.'
+doc_dir = Path(__file__).resolve().parent
+build_dir = doc_dir / 'build'
+confdir = str(doc_dir)
 # doctreedir = os.path.abspath('../src/VeraGrid')
 builder = 'html'
 
@@ -17,9 +17,11 @@ builder = 'html'
 status = build_main(
     [
         '-b', builder,  # Specify the builder
-        '-d', os.path.join(build_dir, builder, 'doctrees'),  # Directory for doctrees (you can change this)
-        confdir,  # Path to your Sphinx project's conf.py
-        os.path.join(build_dir, builder),  # Output directory for generated documentation
+        '-E',  # Rebuild the Sphinx environment after API stub regeneration.
+        '-d', str(build_dir / builder / 'doctrees'),  # Directory for doctrees (you can change this)
+        confdir,
+        str(build_dir / builder),  # Output directory for generated documentation
+        confdir,
     ]
 )
 

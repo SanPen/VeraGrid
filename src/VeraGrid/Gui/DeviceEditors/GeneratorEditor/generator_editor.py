@@ -4,10 +4,12 @@
 # SPDX-License-Identifier: MPL-2.0
 from __future__ import annotations
 
+from datetime import datetime
 import sys
-from typing import Callable, Sequence
+from typing import Callable, Sequence, Union
 
 import numpy as np
+import pandas as pd
 from PySide6 import QtCore, QtGui, QtWidgets
 
 from VeraGrid.Gui.DeviceEditors.GeneratorEditor.generator_editor_gui import Ui_GeneratorQCurveEditorDialog
@@ -21,7 +23,7 @@ from VeraGridEngine.Devices.Injections.generator import Generator
 from VeraGridEngine.Devices.Injections.generator_q_curve import GeneratorQCurve
 from VeraGridEngine.Devices.Substation.bus import Bus
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
-from VeraGridEngine.basic_structures import Mat, Vec
+from VeraGridEngine.basic_structures import IntVec, Mat, Vec
 from VeraGridEngine.enumerations import GeneratorControlMode
 
 
@@ -251,7 +253,7 @@ class GeneratorQCurveEditorTableModel(QtCore.QAbstractTableModel):
         Sort rows by active power column.
         """
         if self._data.shape[0] > 0:
-            sorted_indices: Vec = np.argsort(self._data[:, 0], kind="stable")
+            sorted_indices: IntVec = np.argsort(self._data[:, 0], kind="stable")
             self._data = self._data[sorted_indices]
             self.layoutChanged.emit()
         else:
@@ -439,7 +441,7 @@ class EmbeddedSolarPvEditorWidget(SolarPvWizard):
     generation_finished = QtCore.Signal(bool)
 
     def __init__(self,
-                 time_array: Sequence[object],
+                 time_array: pd.DatetimeIndex | Sequence[Union[str, datetime, pd.Timestamp]],
                  peak_power: float,
                  latitude: float,
                  longitude: float,
@@ -499,7 +501,7 @@ class EmbeddedWindFarmEditorWidget(WindFarmWizard):
     generation_finished = QtCore.Signal(bool)
 
     def __init__(self,
-                 time_array: Sequence[object],
+                 time_array: pd.DatetimeIndex | Sequence[Union[str, datetime, pd.Timestamp]],
                  peak_power: float,
                  latitude: float,
                  longitude: float,
@@ -556,7 +558,7 @@ class GeneratorEditor(TemplateDeviceEditor):
     Generator editor that extends ``TemplateDeviceEditor`` with specialized tabs.
     """
 
-    def __init__(self, api_object: Generator, circuit: MultiCircuit | None = None) -> None:
+    def __init__(self, api_object: Generator, circuit: MultiCircuit) -> None:
         """
         Build the generator editor.
 
@@ -605,7 +607,7 @@ class GeneratorEditor(TemplateDeviceEditor):
 
         bus: Bus | None = self._get_generator_bus()
         if self.circuit is not None and self.circuit.has_time_series and bus is not None:
-            self.solar_editor_widget: EmbeddedSolarPvEditorWidget = EmbeddedSolarPvEditorWidget(
+            self.solar_editor_widget = EmbeddedSolarPvEditorWidget(
                 time_array=self.circuit.time_profile,
                 peak_power=self.api_object.Pmax,
                 latitude=bus.latitude,
@@ -646,7 +648,7 @@ class GeneratorEditor(TemplateDeviceEditor):
 
         bus: Bus | None = self._get_generator_bus()
         if self.circuit is not None and self.circuit.has_time_series and bus is not None:
-            self.wind_editor_widget: EmbeddedWindFarmEditorWidget = EmbeddedWindFarmEditorWidget(
+            self.wind_editor_widget = EmbeddedWindFarmEditorWidget(
                 time_array=self.circuit.time_profile,
                 peak_power=self.api_object.Pmax,
                 latitude=bus.latitude,
@@ -814,7 +816,7 @@ if __name__ == "__main__":
     circuit_demo: MultiCircuit = MultiCircuit(name="Generator editor demo", Sbase=100.0, fbase=50.0)
     circuit_demo.create_profiles(steps=24, step_length=1, step_unit="h")
 
-    bus_demo: Bus = Bus(name="Bus demo", Vnom=132.0)
+    bus_demo: Bus = Bus(name="Bus demo", Vnom=132)
     circuit_demo.add_bus(obj=bus_demo)
 
     generator_demo: Generator = Generator(

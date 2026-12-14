@@ -20,7 +20,6 @@ from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 from VeraGridEngine.Utils.procedural_logic import (
     BlockProceduralLogicUpdater,
     DelayedThresholdLatchLogic,
-    ProceduralLogicCodec,
     ResetOnRisingEdgeLogic,
     build_boundary_updater_from_block,
 )
@@ -60,7 +59,7 @@ def _build_runtime(
         mode_dict=block.mode_dict,
         procedural_logic=block.procedural_logic,
     )
-    restored: Block = roundtrip_block(runtime_block, ProceduralLogicCodec())
+    restored: Block = roundtrip_block(runtime_block)
     problem: Dera1ProtectionProblem = Dera1ProtectionProblem(
         sys_block=restored,
         glob_time=factory.add_var('Dera1ProtectionTime'),

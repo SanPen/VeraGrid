@@ -1,0 +1,1031 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.fmu.ExportInterface package &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.IO.iidm package" href="VeraGridEngine.IO.iidm.html" />
+    <link rel="prev" title="VeraGridEngine.IO.fmu.Elements package" href="VeraGridEngine.IO.fmu.Elements.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#veragridengine-setup-module">VeraGridEngine.setup module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.fmu.html">VeraGridEngine.IO.fmu package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.fmu.ExportInterface package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.IO.fmu.ExportInterface.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-io-fmu-exportinterface-package">
+<h1>VeraGridEngine.IO.fmu.ExportInterface package<a class="headerlink" href="#veragridengine-io-fmu-exportinterface-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.IO.fmu.ExportInterface.build">
+<span id="veragridengine-io-fmu-exportinterface-build-module"></span><h2>VeraGridEngine.IO.fmu.ExportInterface.build module<a class="headerlink" href="#module-VeraGridEngine.IO.fmu.ExportInterface.build" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.build.build_shared_library">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.build.</span></span><span class="sig-name descname"><span class="pre">build_shared_library</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cfg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.config.ExportConfig" title="VeraGridEngine.IO.fmu.config.ExportConfig"><span class="pre">ExportConfig</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">build_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compiler</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Compiler.html#VeraGridEngine.Utils.Compiler.interface.Compiler" title="VeraGridEngine.Utils.Compiler.interface.Compiler"><span class="pre">Compiler</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Path</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/build.html#build_shared_library"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.build.build_shared_library" title="Link to this definition"></a></dt>
+<dd><p>Build the shared library for the selected FMI generation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cfg</strong> – Export configuration.</p></li>
+<li><p><strong>source_dir</strong> – Generated C source directory.</p></li>
+<li><p><strong>build_dir</strong> – Binary output directory.</p></li>
+<li><p><strong>compiler</strong> – Optional caller-owned sequential compiler session.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Built shared-library path.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.build.emit_c_sources">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.build.</span></span><span class="sig-name descname"><span class="pre">emit_c_sources</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">export_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel"><span class="pre">ExportModel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.config.ExportConfig" title="VeraGridEngine.IO.fmu.config.ExportConfig"><span class="pre">ExportConfig</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/build.html#emit_c_sources"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.build.emit_c_sources" title="Link to this definition"></a></dt>
+<dd><p>Emit generated model sources beside the selected static runtime.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>export_model</strong> – Validated neutral export representation.</p></li>
+<li><p><strong>cfg</strong> – Export configuration selecting the FMI adapter.</p></li>
+<li><p><strong>source_root</strong> – Build-scoped source root.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.build.ensure_build_layout">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.build.</span></span><span class="sig-name descname"><span class="pre">ensure_build_layout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cfg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.config.ExportConfig" title="VeraGridEngine.IO.fmu.config.ExportConfig"><span class="pre">ExportConfig</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Path</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Path</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Path</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/build.html#ensure_build_layout"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.build.ensure_build_layout" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>ensure_build_layout</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cfg</strong> – Function input.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.build.render_generated_metadata_h">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.build.</span></span><span class="sig-name descname"><span class="pre">render_generated_metadata_h</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">export_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel"><span class="pre">ExportModel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.config.ExportConfig" title="VeraGridEngine.IO.fmu.config.ExportConfig"><span class="pre">ExportConfig</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/build.html#render_generated_metadata_h"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.build.render_generated_metadata_h" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>render_generated_metadata_h</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>export_model</strong> – Function input.</p></li>
+<li><p><strong>cfg</strong> – Function input.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.build.render_generated_model_c">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.build.</span></span><span class="sig-name descname"><span class="pre">render_generated_model_c</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">export_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel"><span class="pre">ExportModel</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/build.html#render_generated_model_c"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.build.render_generated_model_c" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>render_generated_model_c</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>export_model</strong> – Function input.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.build.render_generated_model_h">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.build.</span></span><span class="sig-name descname"><span class="pre">render_generated_model_h</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/build.html#render_generated_model_h"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.build.render_generated_model_h" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>render_generated_model_h</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.build.write_debug_resources">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.build.</span></span><span class="sig-name descname"><span class="pre">write_debug_resources</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">export_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel"><span class="pre">ExportModel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.config.ExportConfig" title="VeraGridEngine.IO.fmu.config.ExportConfig"><span class="pre">ExportConfig</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">resources_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/build.html#write_debug_resources"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.build.write_debug_resources" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>write_debug_resources</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>export_model</strong> – Function input.</p></li>
+<li><p><strong>cfg</strong> – Function input.</p></li>
+<li><p><strong>resources_dir</strong> – Function input.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.fmu.ExportInterface.export_ir">
+<span id="veragridengine-io-fmu-exportinterface-export-ir-module"></span><h2>VeraGridEngine.IO.fmu.ExportInterface.export_ir module<a class="headerlink" href="#module-VeraGridEngine.IO.fmu.ExportInterface.export_ir" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEquation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.export_ir.</span></span><span class="sig-name descname"><span class="pre">ExportEquation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.EquationGroup" title="VeraGridEngine.enumerations.EquationGroup"><span class="pre">EquationGroup</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_uid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/export_ir.html#ExportEquation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEquation" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One equation in the Model Exchange export IR.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEquation.expression">
+<span class="sig-name descname"><span class="pre">expression</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEquation.expression" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEquation.group">
+<span class="sig-name descname"><span class="pre">group</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEquation.group" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEquation.index">
+<span class="sig-name descname"><span class="pre">index</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEquation.index" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEquation.target_name">
+<span class="sig-name descname"><span class="pre">target_name</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEquation.target_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEquation.target_uid">
+<span class="sig-name descname"><span class="pre">target_uid</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEquation.target_uid" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEventIndicator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.export_ir.</span></span><span class="sig-name descname"><span class="pre">ExportEventIndicator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_logic_index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expr_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/export_ir.html#ExportEventIndicator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEventIndicator" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One FMI event indicator.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEventIndicator.expr_data">
+<span class="sig-name descname"><span class="pre">expr_data</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEventIndicator.expr_data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEventIndicator.index">
+<span class="sig-name descname"><span class="pre">index</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEventIndicator.index" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEventIndicator.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEventIndicator.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEventIndicator.source_logic_index">
+<span class="sig-name descname"><span class="pre">source_logic_index</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEventIndicator.source_logic_index" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportLogicEntry">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.export_ir.</span></span><span class="sig-name descname"><span class="pre">ExportLogicEntry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logic_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/export_ir.html#ExportLogicEntry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportLogicEntry" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One runtime logic entry in the Model Exchange export IR.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportLogicEntry.data">
+<span class="sig-name descname"><span class="pre">data</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportLogicEntry.data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportLogicEntry.index">
+<span class="sig-name descname"><span class="pre">index</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportLogicEntry.index" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportLogicEntry.logic_type">
+<span class="sig-name descname"><span class="pre">logic_type</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportLogicEntry.logic_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportLogicEntry.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportLogicEntry.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.export_ir.</span></span><span class="sig-name descname"><span class="pre">ExportModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">schema_version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_identifier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">guid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relative_tolerance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_step_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variables</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable"><span class="pre">ExportVariable</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">equations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEquation" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEquation"><span class="pre">ExportEquation</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logic_entries</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportLogicEntry" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportLogicEntry"><span class="pre">ExportLogicEntry</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">event_indicators</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEventIndicator" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportEventIndicator"><span class="pre">ExportEventIndicator</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_snapshot</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.model.FmuModelSnapshot" title="VeraGridEngine.IO.fmu.model.FmuModelSnapshot"><span class="pre">FmuModelSnapshot</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">counts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/export_ir.html#ExportModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Complete Model Exchange export intermediate representation.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.counts">
+<span class="sig-name descname"><span class="pre">counts</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.counts" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.default_step_size">
+<span class="sig-name descname"><span class="pre">default_step_size</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.default_step_size" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.derivative_variables">
+<span class="sig-name descname"><span class="pre">derivative_variables</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable"><span class="pre">ExportVariable</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/export_ir.html#ExportModel.derivative_variables"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.derivative_variables" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>derivative_variables</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.equations">
+<span class="sig-name descname"><span class="pre">equations</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.equations" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.event_indicators">
+<span class="sig-name descname"><span class="pre">event_indicators</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.event_indicators" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.guid">
+<span class="sig-name descname"><span class="pre">guid</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.guid" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.initial_unknown_variables">
+<span class="sig-name descname"><span class="pre">initial_unknown_variables</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable"><span class="pre">ExportVariable</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/export_ir.html#ExportModel.initial_unknown_variables"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.initial_unknown_variables" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>initial_unknown_variables</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.logic_entries">
+<span class="sig-name descname"><span class="pre">logic_entries</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.logic_entries" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.model_identifier">
+<span class="sig-name descname"><span class="pre">model_identifier</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.model_identifier" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.model_name">
+<span class="sig-name descname"><span class="pre">model_name</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.model_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.needs_completed_integrator_step">
+<span class="sig-name descname"><span class="pre">needs_completed_integrator_step</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/export_ir.html#ExportModel.needs_completed_integrator_step"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.needs_completed_integrator_step" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>needs_completed_integrator_step</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.output_variables">
+<span class="sig-name descname"><span class="pre">output_variables</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable"><span class="pre">ExportVariable</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/export_ir.html#ExportModel.output_variables"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.output_variables" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>output_variables</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.relative_tolerance">
+<span class="sig-name descname"><span class="pre">relative_tolerance</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.relative_tolerance" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.schema_version">
+<span class="sig-name descname"><span class="pre">schema_version</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.schema_version" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.source_snapshot">
+<span class="sig-name descname"><span class="pre">source_snapshot</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.source_snapshot" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.state_variables">
+<span class="sig-name descname"><span class="pre">state_variables</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable"><span class="pre">ExportVariable</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/export_ir.html#ExportModel.state_variables"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.state_variables" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>state_variables</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.to_dict">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/export_ir.html#ExportModel.to_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.to_dict" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>to_dict</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.variable_by_uid">
+<span class="sig-name descname"><span class="pre">variable_by_uid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable"><span class="pre">ExportVariable</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/export_ir.html#ExportModel.variable_by_uid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.variable_by_uid" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>variable_by_uid</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uid</strong> – Function input.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.variables">
+<span class="sig-name descname"><span class="pre">variables</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.variables" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.xml_variables">
+<span class="sig-name descname"><span class="pre">xml_variables</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable"><span class="pre">ExportVariable</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/export_ir.html#ExportModel.xml_variables"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel.xml_variables" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>xml_variables</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.export_ir.</span></span><span class="sig-name descname"><span class="pre">ExportVariable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">category</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.VariableCategory" title="VeraGridEngine.enumerations.VariableCategory"><span class="pre">VariableCategory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">storage_segment</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.StorageSegment" title="VeraGridEngine.enumerations.StorageSegment"><span class="pre">StorageSegment</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">storage_index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmi_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">causality</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variability</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nominal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_reference</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derivative_of_uid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">runtime_group</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.RuntimeGroup" title="VeraGridEngine.enumerations.RuntimeGroup"><span class="pre">RuntimeGroup</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/export_ir.html#ExportVariable"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One Model Exchange variable in the export IR.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.category">
+<span class="sig-name descname"><span class="pre">category</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.category" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.causality">
+<span class="sig-name descname"><span class="pre">causality</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.causality" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.derivative_of_uid">
+<span class="sig-name descname"><span class="pre">derivative_of_uid</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.derivative_of_uid" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.fmi_type">
+<span class="sig-name descname"><span class="pre">fmi_type</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.fmi_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.initial">
+<span class="sig-name descname"><span class="pre">initial</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.initial" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.nominal">
+<span class="sig-name descname"><span class="pre">nominal</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.nominal" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.runtime_group">
+<span class="sig-name descname"><span class="pre">runtime_group</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.runtime_group" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.start">
+<span class="sig-name descname"><span class="pre">start</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.start" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.storage_index">
+<span class="sig-name descname"><span class="pre">storage_index</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.storage_index" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.storage_segment">
+<span class="sig-name descname"><span class="pre">storage_segment</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.storage_segment" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.uid">
+<span class="sig-name descname"><span class="pre">uid</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.uid" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.value_reference">
+<span class="sig-name descname"><span class="pre">value_reference</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.value_reference" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.variability">
+<span class="sig-name descname"><span class="pre">variability</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportVariable.variability" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.export_ir.build_export_model">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.export_ir.</span></span><span class="sig-name descname"><span class="pre">build_export_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">flat_block</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.config.ExportConfig" title="VeraGridEngine.IO.fmu.config.ExportConfig"><span class="pre">ExportConfig</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">snapshot</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.model.FmuModelSnapshot" title="VeraGridEngine.IO.fmu.model.FmuModelSnapshot"><span class="pre">FmuModelSnapshot</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">logic_entries</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportLogicEntry" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportLogicEntry"><span class="pre">ExportLogicEntry</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel"><span class="pre">ExportModel</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/export_ir.html#build_export_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.build_export_model" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>build_export_model</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>flat_block</strong> – Function input.</p></li>
+<li><p><strong>cfg</strong> – Function input.</p></li>
+<li><p><strong>snapshot</strong> – Function input.</p></li>
+<li><p><strong>logic_entries</strong> – Function input.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.fmu.ExportInterface.normalize">
+<span id="veragridengine-io-fmu-exportinterface-normalize-module"></span><h2>VeraGridEngine.IO.fmu.ExportInterface.normalize module<a class="headerlink" href="#module-VeraGridEngine.IO.fmu.ExportInterface.normalize" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.normalize.</span></span><span class="sig-name descname"><span class="pre">FlatTransferMatch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_expr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_chain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_chain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">main_equation_index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_assignment_index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">export_in_vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">den_coeffs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_coeffs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/normalize.html#FlatTransferMatch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Flattened transfer-block match.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.den_coeffs">
+<span class="sig-name descname"><span class="pre">den_coeffs</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.den_coeffs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.export_in_vars">
+<span class="sig-name descname"><span class="pre">export_in_vars</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.export_in_vars" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.input_assignment_index">
+<span class="sig-name descname"><span class="pre">input_assignment_index</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.input_assignment_index" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.input_chain">
+<span class="sig-name descname"><span class="pre">input_chain</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.input_chain" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.input_expr">
+<span class="sig-name descname"><span class="pre">input_expr</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.input_expr" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.input_var">
+<span class="sig-name descname"><span class="pre">input_var</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.input_var" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.main_equation_index">
+<span class="sig-name descname"><span class="pre">main_equation_index</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.main_equation_index" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.num_coeffs">
+<span class="sig-name descname"><span class="pre">num_coeffs</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.num_coeffs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.output_chain">
+<span class="sig-name descname"><span class="pre">output_chain</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.output_chain" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.output_var">
+<span class="sig-name descname"><span class="pre">output_var</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.FlatTransferMatch.output_var" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.TransferBlockData">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.normalize.</span></span><span class="sig-name descname"><span class="pre">TransferBlockData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_expr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">export_in_vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remaining_algebraic_vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remaining_algebraic_eqs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">den_coeffs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_coeffs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/normalize.html#TransferBlockData"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.TransferBlockData" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Normalized transfer-block data.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.TransferBlockData.den_coeffs">
+<span class="sig-name descname"><span class="pre">den_coeffs</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.TransferBlockData.den_coeffs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.TransferBlockData.export_in_vars">
+<span class="sig-name descname"><span class="pre">export_in_vars</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.TransferBlockData.export_in_vars" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.TransferBlockData.input_expr">
+<span class="sig-name descname"><span class="pre">input_expr</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.TransferBlockData.input_expr" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.TransferBlockData.input_var">
+<span class="sig-name descname"><span class="pre">input_var</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.TransferBlockData.input_var" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.TransferBlockData.num_coeffs">
+<span class="sig-name descname"><span class="pre">num_coeffs</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.TransferBlockData.num_coeffs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.TransferBlockData.output_var">
+<span class="sig-name descname"><span class="pre">output_var</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.TransferBlockData.output_var" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.TransferBlockData.remaining_algebraic_eqs">
+<span class="sig-name descname"><span class="pre">remaining_algebraic_eqs</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.TransferBlockData.remaining_algebraic_eqs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.TransferBlockData.remaining_algebraic_vars">
+<span class="sig-name descname"><span class="pre">remaining_algebraic_vars</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.TransferBlockData.remaining_algebraic_vars" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.normalize.prepare_flat_block_for_me">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.normalize.</span></span><span class="sig-name descname"><span class="pre">prepare_flat_block_for_me</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">snapshot</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.model.FmuModelSnapshot" title="VeraGridEngine.IO.fmu.model.FmuModelSnapshot"><span class="pre">FmuModelSnapshot</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/normalize.html#prepare_flat_block_for_me"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.normalize.prepare_flat_block_for_me" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>prepare_flat_block_for_me</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>snapshot</strong> – Function input.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.fmu.ExportInterface.procedural_to_c">
+<span id="veragridengine-io-fmu-exportinterface-procedural-to-c-module"></span><h2>VeraGridEngine.IO.fmu.ExportInterface.procedural_to_c module<a class="headerlink" href="#module-VeraGridEngine.IO.fmu.ExportInterface.procedural_to_c" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.procedural_to_c.render_procedural_c">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.procedural_to_c.</span></span><span class="sig-name descname"><span class="pre">render_procedural_c</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">export_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel"><span class="pre">ExportModel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.variable_map.CVariableResolver" title="VeraGridEngine.IO.fmu.ExportInterface.variable_map.CVariableResolver"><span class="pre">CVariableResolver</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/procedural_to_c.html#render_procedural_c"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.procedural_to_c.render_procedural_c" title="Link to this definition"></a></dt>
+<dd><p>Render procedural behavior and its statically known time-event schedule.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>export_model</strong> – Neutral model containing serialized procedural logic.</p></li>
+<li><p><strong>resolver</strong> – Typed mapping from symbolic variables to C storage.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Complete generated C translation unit.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.fmu.ExportInterface.profile">
+<span id="veragridengine-io-fmu-exportinterface-profile-module"></span><h2>VeraGridEngine.IO.fmu.ExportInterface.profile module<a class="headerlink" href="#module-VeraGridEngine.IO.fmu.ExportInterface.profile" title="Link to this heading"></a></h2>
+<p>Static capability analysis for Model Exchange export.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.profile.BlockMEProfile">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.profile.</span></span><span class="sig-name descname"><span class="pre">BlockMEProfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">supported</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reasons</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/profile.html#BlockMEProfile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.profile.BlockMEProfile" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Describe whether one flattened symbolic block is ME-compatible.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.profile.BlockMEProfile.kind">
+<span class="sig-name descname"><span class="pre">kind</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.profile.BlockMEProfile.kind" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.profile.BlockMEProfile.reasons">
+<span class="sig-name descname"><span class="pre">reasons</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.profile.BlockMEProfile.reasons" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.profile.BlockMEProfile.supported">
+<span class="sig-name descname"><span class="pre">supported</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.profile.BlockMEProfile.supported" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.profile.analyze_flat_block_for_me">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.profile.</span></span><span class="sig-name descname"><span class="pre">analyze_flat_block_for_me</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">flat_block</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.profile.BlockMEProfile" title="VeraGridEngine.IO.fmu.ExportInterface.profile.BlockMEProfile"><span class="pre">BlockMEProfile</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/profile.html#analyze_flat_block_for_me"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.profile.analyze_flat_block_for_me" title="Link to this definition"></a></dt>
+<dd><p>Classify one flattened block against the supported ME profile.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>flat_block</strong> – Normalized symbolic block.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed capability result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.profile.assert_block_supported_for_me">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.profile.</span></span><span class="sig-name descname"><span class="pre">assert_block_supported_for_me</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">flat_block</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.profile.BlockMEProfile" title="VeraGridEngine.IO.fmu.ExportInterface.profile.BlockMEProfile"><span class="pre">BlockMEProfile</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/profile.html#assert_block_supported_for_me"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.profile.assert_block_supported_for_me" title="Link to this definition"></a></dt>
+<dd><p>Reject unsupported block shapes and return the capability result.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>flat_block</strong> – Normalized symbolic block.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Validated capability result.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If the block is outside the supported ME profile.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.fmu.ExportInterface.validate">
+<span id="veragridengine-io-fmu-exportinterface-validate-module"></span><h2>VeraGridEngine.IO.fmu.ExportInterface.validate module<a class="headerlink" href="#module-VeraGridEngine.IO.fmu.ExportInterface.validate" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.validate.prepare_fmu_for_fmpy">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.validate.</span></span><span class="sig-name descname"><span class="pre">prepare_fmu_for_fmpy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fmu_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">extraction_root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/validate.html#prepare_fmu_for_fmpy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.validate.prepare_fmu_for_fmpy" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>prepare_fmu_for_fmpy</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fmu_path</strong> – Function input.</p></li>
+<li><p><strong>extraction_root</strong> – Function input.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.validate.simulate_fmu_with_fmpy">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.validate.</span></span><span class="sig-name descname"><span class="pre">simulate_fmu_with_fmpy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fmu_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_signal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extraction_root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/validate.html#simulate_fmu_with_fmpy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.validate.simulate_fmu_with_fmpy" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>simulate_fmu_with_fmpy</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fmu_path</strong> – Function input.</p></li>
+<li><p><strong>stop_time</strong> – Function input.</p></li>
+<li><p><strong>output</strong> – Function input.</p></li>
+<li><p><strong>start_values</strong> – Function input.</p></li>
+<li><p><strong>input_signal</strong> – Function input.</p></li>
+<li><p><strong>extraction_root</strong> – Function input.</p></li>
+<li><p><strong>step_size</strong> – Function input.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.validate.validate_export_model">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.validate.</span></span><span class="sig-name descname"><span class="pre">validate_export_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">export_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel"><span class="pre">ExportModel</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/validate.html#validate_export_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.validate.validate_export_model" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>validate_export_model</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>export_model</strong> – Function input.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.validate.validate_fmu_with_fmpy">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.validate.</span></span><span class="sig-name descname"><span class="pre">validate_fmu_with_fmpy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fmu_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">extraction_root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/validate.html#validate_fmu_with_fmpy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.validate.validate_fmu_with_fmpy" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>validate_fmu_with_fmpy</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fmu_path</strong> – Function input.</p></li>
+<li><p><strong>extraction_root</strong> – Function input.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.fmu.ExportInterface.variable_map">
+<span id="veragridengine-io-fmu-exportinterface-variable-map-module"></span><h2>VeraGridEngine.IO.fmu.ExportInterface.variable_map module<a class="headerlink" href="#module-VeraGridEngine.IO.fmu.ExportInterface.variable_map" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.variable_map.CVariableResolver">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.variable_map.</span></span><span class="sig-name descname"><span class="pre">CVariableResolver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">export_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel"><span class="pre">ExportModel</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/variable_map.html#CVariableResolver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.variable_map.CVariableResolver" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.variable_map.CVariableResolver.by_name">
+<span class="sig-name descname"><span class="pre">by_name</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.variable_map.CVariableResolver.by_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.variable_map.CVariableResolver.by_uid">
+<span class="sig-name descname"><span class="pre">by_uid</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.variable_map.CVariableResolver.by_uid" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.variable_map.CVariableResolver.export_model">
+<span class="sig-name descname"><span class="pre">export_model</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.variable_map.CVariableResolver.export_model" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.variable_map.CVariableResolver.resolve_special">
+<span class="sig-name descname"><span class="pre">resolve_special</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/variable_map.html#CVariableResolver.resolve_special"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.variable_map.CVariableResolver.resolve_special" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>resolve_special</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> – Function input.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.variable_map.CVariableResolver.resolve_target">
+<span class="sig-name descname"><span class="pre">resolve_target</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/variable_map.html#CVariableResolver.resolve_target"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.variable_map.CVariableResolver.resolve_target" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>resolve_target</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uid</strong> – Function input.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.variable_map.CVariableResolver.resolve_var">
+<span class="sig-name descname"><span class="pre">resolve_var</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/variable_map.html#CVariableResolver.resolve_var"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.variable_map.CVariableResolver.resolve_var" title="Link to this definition"></a></dt>
+<dd><p>Execute the <cite>resolve_var</cite> operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uid</strong> – Function input.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Function result.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.variable_map.ResolvedStorage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.variable_map.</span></span><span class="sig-name descname"><span class="pre">ResolvedStorage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">segment</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.StorageSegment" title="VeraGridEngine.enumerations.StorageSegment"><span class="pre">StorageSegment</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/variable_map.html#ResolvedStorage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.variable_map.ResolvedStorage" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Storage location of one exported variable.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.variable_map.ResolvedStorage.index">
+<span class="sig-name descname"><span class="pre">index</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.variable_map.ResolvedStorage.index" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.variable_map.ResolvedStorage.segment">
+<span class="sig-name descname"><span class="pre">segment</span></span><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.variable_map.ResolvedStorage.segment" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.fmu.ExportInterface.xml_writer">
+<span id="veragridengine-io-fmu-exportinterface-xml-writer-module"></span><h2>VeraGridEngine.IO.fmu.ExportInterface.xml_writer module<a class="headerlink" href="#module-VeraGridEngine.IO.fmu.ExportInterface.xml_writer" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.xml_writer.emit_model_description">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.xml_writer.</span></span><span class="sig-name descname"><span class="pre">emit_model_description</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">export_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel"><span class="pre">ExportModel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmi_version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.FmiVersion" title="VeraGridEngine.enumerations.FmiVersion"><span class="pre">FmiVersion</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/xml_writer.html#emit_model_description"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.xml_writer.emit_model_description" title="Link to this definition"></a></dt>
+<dd><p>Serialize a validated model-exchange model using the selected FMI schema.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>export_model</strong> – Neutral export representation to serialize.</p></li>
+<li><p><strong>fmi_version</strong> – FMI schema generation written to the document.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>UTF-8 XML text containing the complete model description.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.ExportInterface.xml_writer.write_model_description">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.ExportInterface.xml_writer.</span></span><span class="sig-name descname"><span class="pre">write_model_description</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">export_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel" title="VeraGridEngine.IO.fmu.ExportInterface.export_ir.ExportModel"><span class="pre">ExportModel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmi_version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.FmiVersion" title="VeraGridEngine.enumerations.FmiVersion"><span class="pre">FmiVersion</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Path</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/ExportInterface/xml_writer.html#write_model_description"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.ExportInterface.xml_writer.write_model_description" title="Link to this definition"></a></dt>
+<dd><p>Write one model-exchange model description to disk.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>export_model</strong> – Neutral export representation to serialize.</p></li>
+<li><p><strong>path</strong> – Destination XML path.</p></li>
+<li><p><strong>fmi_version</strong> – FMI schema generation written to the document.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Written destination path.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.fmu.ExportInterface">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.IO.fmu.ExportInterface" title="Link to this heading"></a></h2>
+<p>Internal Model Exchange implementation during FMI interface migration.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.IO.fmu.Elements.html" class="btn btn-neutral float-left" title="VeraGridEngine.IO.fmu.Elements package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.IO.iidm.html" class="btn btn-neutral float-right" title="VeraGridEngine.IO.iidm package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -16,6 +16,7 @@ class TimeSeriesResultsAnalysis:
     __slots__ = (
         'grid',
         'res',
+        'scn_idx',
         'branch_overload_frequency',
         'bus_under_voltage_frequency',
         'bus_over_voltage_frequency',
@@ -26,15 +27,20 @@ class TimeSeriesResultsAnalysis:
         'branches_selected_for_reactance_compensation',
     )
 
-    def __init__(self, grid: MultiCircuit, results: PowerFlowTimeSeriesResults):
+    def __init__(self,
+                 grid: MultiCircuit,
+                 results: PowerFlowTimeSeriesResults,
+                 scn_idx: int):
         """
         Constructor
         :param grid: MultiCircuit instance
         :param results: TimeSeriesResults instance
+        :param scn_idx: Stochastic scenario column used to generate results.
         """
         self.grid = grid
 
         self.res = results
+        self.scn_idx: int = scn_idx
 
         m = results.Sf.shape[1]
         n = results.S.shape[1]
@@ -81,7 +87,7 @@ class TimeSeriesResultsAnalysis:
 
         F, T = self.grid.get_branch_FT(add_vsc=False, add_hvdc=False, add_switch=True)
 
-        rates = self.grid.get_branch_rates_prof()
+        rates = self.grid.get_branch_rates_prof(scn_idx=self.scn_idx)
 
         for t in range(nt):
             bus_voltage = np.abs(self.res.voltage[t])

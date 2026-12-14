@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""Named SEQ fields from POM 33 §5.5.1 and DataFormats 34/35/36.
+"""Named SEQ fields for versions 33 through 36.
 
 Omitted optional values remain None, including values whose defaults depend on
 RAW data. Version layout differences are explicit constructor parameters fixed

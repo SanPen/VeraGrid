@@ -76,12 +76,14 @@ class TransformerGraphicItem(LineGraphicTemplateItem):
 
             add_menu_entry(menu=menu,
                            text=translate_context_menu_text("Active"),
+                           icon_path=":/Icons/icons/schematic_active.png",
                            function_ptr=self.enable_disable_toggle,
                            checkeable=True,
                            checked_value=self.api_object.active)
 
             add_menu_entry(menu=menu,
                            text=translate_context_menu_text("Draw labels"),
+                           icon_path=":/Icons/icons/schematic_labels.png",
                            function_ptr=self.enable_disable_label_drawing,
                            checkeable=True,
                            checked_value=self.draw_labels)
@@ -166,6 +168,8 @@ class TransformerGraphicItem(LineGraphicTemplateItem):
                            text=translate_context_menu_text("Change bus"),
                            function_ptr=self.change_bus,
                            icon_path=":/Icons/icons/move_bus.png")
+
+            self.add_protection_menu(menu)
 
             menu.exec_(event.screenPos())
 

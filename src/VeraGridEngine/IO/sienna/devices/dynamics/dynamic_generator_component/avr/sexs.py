@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.min_max import SiennaMinMax
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
 
 class SiennaSEXS(SiennaSchemaModel):
     """Expose every declared SEXS property through fixed slots."""
@@ -41,7 +43,6 @@ def parse_sienna_sexs(data: dict[str, Any]) -> SiennaSEXS:
     :return: Typed SEXS object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
     return SiennaSEXS(id=get_required_value(data, 'id', 'SEXS'), Ta_Tb=get_required_value(data, 'Ta_Tb', 'SEXS'), Tb=get_required_value(data, 'Tb', 'SEXS'), K=get_required_value(data, 'K', 'SEXS'), Te=get_required_value(data, 'Te', 'SEXS'), V_lim=parse_sienna_min_max(get_required_value(data, 'V_lim', 'SEXS')), V_ref=data.get('V_ref', None))
 
 def sienna_sexs_to_json(value: SiennaSEXS) -> dict[str, Any]:
@@ -50,5 +51,4 @@ def sienna_sexs_to_json(value: SiennaSEXS) -> dict[str, Any]:
     :param value: Typed SEXS object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
     return {'id': value.id, 'Ta_Tb': value.Ta_Tb, 'Tb': value.Tb, 'K': value.K, 'Te': value.Te, 'V_lim': sienna_min_max_to_json(value.V_lim), 'V_ref': value.V_ref}

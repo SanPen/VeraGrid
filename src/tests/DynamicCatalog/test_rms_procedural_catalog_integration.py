@@ -257,7 +257,7 @@ def test_rms_catalog_procedural_logic_changes_load_output_during_real_simulation
         initialize_angles=False,
         generate_report=False,
     )
-    pf_results = gce.power_flow(grid, options=options)
+    pf_results = gce.power_flow(grid, options=options, scn_idx=0)
 
     rms_options = RmsOptions(
         time_step=0.001,

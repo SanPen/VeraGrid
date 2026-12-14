@@ -16,7 +16,7 @@ def create_ring_with_disconnectors(
         n_bays: int,
         v_nom: float,
         substation: dev.Substation,
-        country: dev.Country = None,
+        country: dev.Country | None = None,
         offset_x=0,
         offset_y=0,
         vl0: dev.VoltageLevel | None = None
@@ -49,6 +49,8 @@ def create_ring_with_disconnectors(
     l_y_pos: List[float] = list()
     conn_buses: List[dev.Bus] = list()
     all_buses: List[dev.Bus] = list()
+    first_bus: dev.Bus | None = None
+    prev_bus: dev.Bus | None = None
     n_positions = max(n_bays, 3)
 
     radius = x_dist / (2 * math.sin(math.pi / n_positions))
@@ -89,19 +91,27 @@ def create_ring_with_disconnectors(
         if n == 0:
             first_bus = bus1
         elif n + 1 == n_positions:
-            dis2 = dev.Switch(name=f"CB_{n}.2", bus_from=bus3, bus_to=first_bus,
-                              graphic_type=SwitchGraphicType.Disconnector)
+            if first_bus is not None:
+                dis2 = dev.Switch(name=f"CB_{n}.2", bus_from=bus3, bus_to=first_bus,
+                                  graphic_type=SwitchGraphicType.Disconnector)
+                grid.add_switch(dis2)
+            else:
+                pass
 
-            grid.add_switch(dis2)
-
-            dis2 = dev.Switch(name=f"dis_{n - 1}.2", bus_from=prev_bus, bus_to=bus1,
-                              graphic_type=SwitchGraphicType.Disconnector)
-            grid.add_switch(dis2)
+            if prev_bus is not None:
+                dis2 = dev.Switch(name=f"dis_{n - 1}.2", bus_from=prev_bus, bus_to=bus1,
+                                  graphic_type=SwitchGraphicType.Disconnector)
+                grid.add_switch(dis2)
+            else:
+                pass
 
         else:
-            dis2 = dev.Switch(name=f"dis_{n}12", bus_from=prev_bus, bus_to=bus1,
-                              graphic_type=SwitchGraphicType.Disconnector)
-            grid.add_switch(dis2)
+            if prev_bus is not None:
+                dis2 = dev.Switch(name=f"dis_{n}12", bus_from=prev_bus, bus_to=bus1,
+                                  graphic_type=SwitchGraphicType.Disconnector)
+                grid.add_switch(dis2)
+            else:
+                pass
 
         grid.add_bus(bus1)
         all_buses.append(bus1)
@@ -137,7 +147,7 @@ def create_ring(
         n_bays: int,
         v_nom: float,
         substation: dev.Substation,
-        country: dev.Country = None,
+        country: dev.Country | None = None,
         offset_x=0,
         offset_y=0,
         vl0: dev.VoltageLevel | None = None
@@ -170,6 +180,8 @@ def create_ring(
     l_y_pos = []
     conn_buses: List[dev.Bus] = list()
     all_buses: List[dev.Bus] = list()
+    first_bus: dev.Bus | None = None
+    prev_bus: dev.Bus | None = None
 
     n_positions = max(n_bays, 3)
 
@@ -189,17 +201,26 @@ def create_ring(
         if n == 0:
             first_bus = bus
         elif n + 1 == n_positions:
-            cb = dev.Switch(name=f"CB_{n}", bus_from=bus, bus_to=first_bus,
-                            graphic_type=SwitchGraphicType.CircuitBreaker)
-            grid.add_switch(cb)
+            if first_bus is not None:
+                cb = dev.Switch(name=f"CB_{n}", bus_from=bus, bus_to=first_bus,
+                                graphic_type=SwitchGraphicType.CircuitBreaker)
+                grid.add_switch(cb)
+            else:
+                pass
 
-            cb = dev.Switch(name=f"CB_{n - 1}", bus_from=prev_bus, bus_to=bus,
-                            graphic_type=SwitchGraphicType.CircuitBreaker)
-            grid.add_switch(cb)
+            if prev_bus is not None:
+                cb = dev.Switch(name=f"CB_{n - 1}", bus_from=prev_bus, bus_to=bus,
+                                graphic_type=SwitchGraphicType.CircuitBreaker)
+                grid.add_switch(cb)
+            else:
+                pass
         else:
-            cb = dev.Switch(name=f"CB_{n}", bus_from=prev_bus, bus_to=bus,
-                            graphic_type=SwitchGraphicType.CircuitBreaker)
-            grid.add_switch(cb)
+            if prev_bus is not None:
+                cb = dev.Switch(name=f"CB_{n}", bus_from=prev_bus, bus_to=bus,
+                                graphic_type=SwitchGraphicType.CircuitBreaker)
+                grid.add_switch(cb)
+            else:
+                pass
 
         grid.add_bus(bus)
         all_buses.append(bus)

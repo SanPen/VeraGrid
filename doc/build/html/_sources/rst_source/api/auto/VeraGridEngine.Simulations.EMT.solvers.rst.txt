@@ -28,6 +28,14 @@ VeraGridEngine.Simulations.EMT.solvers.solver\_AD module
    :show-inheritance:
    :undoc-members:
 
+VeraGridEngine.Simulations.EMT.solvers.structural\_ad\_tape module
+------------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Simulations.EMT.solvers.structural_ad_tape
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.Simulations.EMT.solvers.structural\_compiled\_solver module
 --------------------------------------------------------------------------
 

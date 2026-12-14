@@ -40,7 +40,7 @@ For KCL connection:
 - mapped current references supply terminal and conductor semantics
 """
 
-def _converter_control_type_code(control: ConverterControlType | None) -> int:
+def converter_control_type_code(control: ConverterControlType | None) -> int:
     code_dict: Dict[ConverterControlType | None, int] = {
         None: 0,
         ConverterControlType.Vm_dc: 1,
@@ -56,10 +56,10 @@ def _converter_control_type_code(control: ConverterControlType | None) -> int:
 
 
 def _converter_control_match_expr(control_var: Var, control_type: ConverterControlType | None) -> sym.Expr:
-    return (control_var == _converter_control_type_code(control_type)).to_expression()
+    return (control_var == converter_control_type_code(control_type)).to_expression()
 
 
-def _resolve_converter_control_reference_exprs(
+def resolve_converter_control_reference_exprs(
     control1: Var,
     control2: Var,
     control1_val: Var,
@@ -201,7 +201,7 @@ def get_emt_ideal_converter(
     # PARAMETERS
     # =================================================================
 
-    p_ref_expr, q_ref_expr, vdc_ref_expr, regulate_vdc, regulate_q, _ = _resolve_converter_control_reference_exprs(
+    p_ref_expr, q_ref_expr, vdc_ref_expr, regulate_vdc, regulate_q, _ = resolve_converter_control_reference_exprs(
         control1=control1,
         control2=control2,
         control1_val=control1_val,
@@ -220,8 +220,8 @@ def get_emt_ideal_converter(
     event_dict = {
         P_loss: vf.add_const(0.0),
         P0: vf.add_const(0.0),
-        control1: vf.add_const(float(_converter_control_type_code(None))),
-        control2: vf.add_const(float(_converter_control_type_code(None))),
+        control1: vf.add_const(float(converter_control_type_code(None))),
+        control2: vf.add_const(float(converter_control_type_code(None))),
         control1_val: vf.add_const(0.0),
         control2_val: vf.add_const(0.0),
         phi_v: vf.add_const(0.0),
@@ -363,7 +363,7 @@ def get_emt_ideal_converter(
 ############################################################################
 
 
-def _build_pseudo_emt_converter_vsc_block(
+def build_pseudo_emt_converter_vsc_block(
     vf: VarFactory,
     name: str,
 ) -> Block:
@@ -424,7 +424,7 @@ def _build_pseudo_emt_converter_vsc_block(
     regulate_q_mode = vf.add_var(name=f"regulate_q_mode", shared_reference="regulate_q_reference")
     regulate_active_mode = vf.add_var(name=f"regulate_active_mode", shared_reference="regulate_active_reference")
 
-    p_ref_expr, q_ref_expr, vdc_ref_expr, regulate_vdc, regulate_q, regulate_active = _resolve_converter_control_reference_exprs(
+    p_ref_expr, q_ref_expr, vdc_ref_expr, regulate_vdc, regulate_q, regulate_active = resolve_converter_control_reference_exprs(
         control1=control1,
         control2=control2,
         control1_val=control1_val,
@@ -521,8 +521,8 @@ def _build_pseudo_emt_converter_vsc_block(
         ],
         algebraic_vars=[P_ref, Q_ref, Vdc_ref, i_dc, P, Q, i_mag, P_loss, i_dc_conv, regulate_vdc_mode, regulate_q_mode, regulate_active_mode],
         event_dict={
-            control1: vf.add_const(float(_converter_control_type_code(ConverterControlType.Vm_dc))),
-            control2: vf.add_const(float(_converter_control_type_code(ConverterControlType.Qac))),
+            control1: vf.add_const(float(converter_control_type_code(ConverterControlType.Vm_dc))),
+            control2: vf.add_const(float(converter_control_type_code(ConverterControlType.Qac))),
             control1_val: vf.add_const(1.0),
             control2_val: vf.add_const(0.0),
             P0_sched: vf.add_const(0.0),
@@ -600,7 +600,7 @@ def _build_pseudo_emt_converter_vsc_block(
         ParamPowerFlowReferenceType.converter_control_target_2: control2_val,
     }
     return block
-def _build_pseudo_emt_converter_pll_block(vf: VarFactory, name: str) -> Block:
+def build_pseudo_emt_converter_pll_block(vf: VarFactory, name: str) -> Block:
     """SRF-PLL aligned with the q-axis voltage error convention used by the converter."""
     v_q = vf.add_var(name=f"v_q_pll_in", shared_reference="v_q_pll_reference")
     omega_base = vf.add_var(name=f"omega_base_pll_in", shared_reference="omega_base_reference")
@@ -638,7 +638,7 @@ def _build_pseudo_emt_converter_pll_block(vf: VarFactory, name: str) -> Block:
     )
 
 
-def _build_pseudo_emt_converter_outer_loop_block(vf: VarFactory, name: str) -> Block:
+def build_pseudo_emt_converter_outer_loop_block(vf: VarFactory, name: str) -> Block:
     """Outer control hierarchy: measurements, DC-voltage loop, Q loop, and current limits."""
     v_d = vf.add_var(name=f"v_d_outer_in", shared_reference="v_d_reference")
     v_q = vf.add_var(name=f"v_q_outer_in", shared_reference="v_q_reference")
@@ -776,7 +776,7 @@ def _build_pseudo_emt_converter_outer_loop_block(vf: VarFactory, name: str) -> B
     )
 
 
-def _build_pseudo_emt_converter_inner_loop_block(vf: VarFactory, name: str) -> Block:
+def build_pseudo_emt_converter_inner_loop_block(vf: VarFactory, name: str) -> Block:
     """Inner dq0 current controller and modulation-limited voltage command generation."""
     v_d = vf.add_var(name=f"v_d_inner_in", shared_reference="v_d_reference")
     v_q = vf.add_var(name=f"v_q_inner_in", shared_reference="v_q_reference")
@@ -906,7 +906,7 @@ def _build_pseudo_emt_converter_inner_loop_block(vf: VarFactory, name: str) -> B
     )
 
 
-def _build_pseudo_emt_converter_transformer_block(vf: VarFactory, name: str) -> Block:
+def build_pseudo_emt_converter_transformer_block(vf: VarFactory, name: str) -> Block:
     """AC-side interface branch with dq0 current dynamics and abc coupling."""
     v_A = vf.add_var(name=f"v_A_in_tr")
     v_B = vf.add_var(name=f"v_B_in_tr")
@@ -1000,7 +1000,7 @@ def get_full_pseudo_emt_converter(
     v_B = vf.add_var(name=f"v_B", reference=VarPowerFlowReferenceType.v_B)
     v_C = vf.add_var(name=f"v_C", reference=VarPowerFlowReferenceType.v_C)
     # AC/DC physical converter block: parameters, DC link, power, losses, and DC terminal relation.
-    vsc_block = _build_pseudo_emt_converter_vsc_block(
+    vsc_block = build_pseudo_emt_converter_vsc_block(
         vf=vf,
         name=name,
     )
@@ -1010,12 +1010,12 @@ def get_full_pseudo_emt_converter(
     v_dc_bus = vsc_block.in_vars[6]
 
     # Control hierarchy blocks.
-    pll_block = _build_pseudo_emt_converter_pll_block(vf=vf, name=name)
-    outer_loop_block = _build_pseudo_emt_converter_outer_loop_block(vf=vf, name=name)
-    inner_loop_block = _build_pseudo_emt_converter_inner_loop_block(vf=vf, name=name)
+    pll_block = build_pseudo_emt_converter_pll_block(vf=vf, name=name)
+    outer_loop_block = build_pseudo_emt_converter_outer_loop_block(vf=vf, name=name)
+    inner_loop_block = build_pseudo_emt_converter_inner_loop_block(vf=vf, name=name)
 
     # AC-side transformer/interface block with dq0 current dynamics.
-    transformer_block = _build_pseudo_emt_converter_transformer_block(vf=vf, name=name)
+    transformer_block = build_pseudo_emt_converter_transformer_block(vf=vf, name=name)
 
     # Direct network wiring: the terminal pass-through block is intentionally removed.
     vf.add_connections(transformer_block.in_vars[0:3], [v_A, v_B, v_C])

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Simulations.OPF.Formulations.linear_opf_ts &mdash; VeraGrid 6.7.12 documentation</title>
+  <title>VeraGridEngine.Simulations.OPF.Formulations.linear_opf_ts &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=b2832fc1"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -116,11 +116,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Callable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Callable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">csc_matrix</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.file_system</span><span class="w"> </span><span class="kn">import</span> <span class="n">opf_file_path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.multi_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiCircuit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.multi_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">FacilityDispatchGroup</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Aggregation.facility</span><span class="w"> </span><span class="kn">import</span> <span class="n">Facility</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Aggregation.inter_aggregation_info</span><span class="w"> </span><span class="kn">import</span> <span class="n">InterAggregationInfo</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Events.contingency_group</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContingencyGroup</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Compilers.circuit_to_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">compile_numerical_circuit_at</span>
@@ -141,7 +142,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span><span class="p">,</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">DateVec</span><span class="p">,</span> <span class="n">Mat</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.MIP.selected_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">LpExp</span><span class="p">,</span> <span class="n">LpVar</span><span class="p">,</span> <span class="n">LpModel</span><span class="p">,</span> <span class="n">lpDot</span><span class="p">,</span> <span class="n">join</span><span class="p">,</span> <span class="n">get_model_instance</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">HvdcControlType</span><span class="p">,</span> <span class="n">ZonalGrouping</span><span class="p">,</span> <span class="n">MIPSolvers</span><span class="p">,</span> <span class="n">TapPhaseControl</span><span class="p">,</span>
-                                         <span class="n">ConverterControlType</span><span class="p">,</span> <span class="n">MIPFramework</span><span class="p">,</span> <span class="n">OpfDispatchMode</span><span class="p">)</span>
+                                         <span class="n">ConverterControlType</span><span class="p">,</span> <span class="n">MIPFramework</span><span class="p">,</span> <span class="n">OpfDispatchMode</span><span class="p">,</span> <span class="n">BatteryDispatchMode</span><span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.LinearFactors.linear_analysis</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">LinearAnalysis</span><span class="p">,</span> <span class="n">LinearMultiContingency</span><span class="p">,</span>
                                                                       <span class="n">LinearMultiContingencies</span><span class="p">)</span>
 
@@ -444,6 +445,8 @@
 
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
         <span class="s1">'e'</span><span class="p">,</span>
+        <span class="s1">'charge'</span><span class="p">,</span>
+        <span class="s1">'discharge'</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nt</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n_elm</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
@@ -454,6 +457,8 @@
 <span class="sd">        """</span>
         <span class="n">GenerationVars</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nt</span><span class="o">=</span><span class="n">nt</span><span class="p">,</span> <span class="n">n_elm</span><span class="o">=</span><span class="n">n_elm</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">e</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nt</span><span class="p">,</span> <span class="n">n_elm</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">charge</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nt</span><span class="p">,</span> <span class="n">n_elm</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">discharge</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nt</span><span class="p">,</span> <span class="n">n_elm</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
 
 <div class="viewcode-block" id="BatteryVars.get_values">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.OPF.Formulations.html#VeraGridEngine.Simulations.OPF.Formulations.linear_opf_ts.BatteryVars.get_values">[docs]</a>
@@ -472,6 +477,8 @@
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_elm</span><span class="p">):</span>
                 <span class="n">data</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">i</span><span class="p">])</span> <span class="o">*</span> <span class="n">Sbase</span>
                 <span class="n">data</span><span class="o">.</span><span class="n">e</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">e</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">i</span><span class="p">])</span> <span class="o">*</span> <span class="n">Sbase</span>
+                <span class="n">data</span><span class="o">.</span><span class="n">charge</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">charge</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">i</span><span class="p">])</span> <span class="o">*</span> <span class="n">Sbase</span>
+                <span class="n">data</span><span class="o">.</span><span class="n">discharge</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">discharge</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">i</span><span class="p">])</span> <span class="o">*</span> <span class="n">Sbase</span>
                 <span class="n">data</span><span class="o">.</span><span class="n">shedding</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shedding</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">i</span><span class="p">])</span> <span class="o">*</span> <span class="n">Sbase</span>
                 <span class="n">data</span><span class="o">.</span><span class="n">producing</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">producing</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">i</span><span class="p">])</span>
                 <span class="n">data</span><span class="o">.</span><span class="n">starting_up</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">starting_up</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">i</span><span class="p">])</span>
@@ -482,6 +489,8 @@
             <span class="c1"># format the arrays appropriately</span>
             <span class="n">data</span><span class="o">.</span><span class="n">p</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="n">data</span><span class="o">.</span><span class="n">e</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">e</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">data</span><span class="o">.</span><span class="n">charge</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">charge</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">data</span><span class="o">.</span><span class="n">discharge</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">discharge</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="n">data</span><span class="o">.</span><span class="n">shedding</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">shedding</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="n">data</span><span class="o">.</span><span class="n">producing</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">producing</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="n">data</span><span class="o">.</span><span class="n">starting_up</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">starting_up</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -1295,12 +1304,14 @@
 <div class="viewcode-block" id="build_area_spinning_reserve_requirement_matrix">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.OPF.Formulations.html#VeraGridEngine.Simulations.OPF.Formulations.linear_opf_ts.build_area_spinning_reserve_requirement_matrix">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">build_area_spinning_reserve_requirement_matrix</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
-                                                   <span class="n">time_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Mat</span><span class="p">:</span>
+                                                   <span class="n">time_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span>
+                                                   <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mat</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Build the time-area spinning reserve requirement matrix in MW.</span>
 
 <span class="sd">    :param grid: MultiCircuit instance.</span>
 <span class="sd">    :param time_indices: Global time indices, or ``None`` for snapshot runs.</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column to read.</span>
 <span class="sd">    :return: Dense matrix with shape ``(nt, n_areas)`` in MW.</span>
 <span class="sd">    """</span>
     <span class="n">nt</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">time_indices</span><span class="p">)</span>
@@ -1309,7 +1320,8 @@
 
     <span class="k">for</span> <span class="n">local_t_idx</span><span class="p">,</span> <span class="n">global_t_idx</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">time_indices</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">area_idx</span><span class="p">,</span> <span class="n">area</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">areas</span><span class="p">):</span>
-            <span class="n">matrix</span><span class="p">[</span><span class="n">local_t_idx</span><span class="p">,</span> <span class="n">area_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">area</span><span class="o">.</span><span class="n">get_spinning_reserve_requirement_at</span><span class="p">(</span><span class="n">global_t_idx</span><span class="p">)</span>
+            <span class="n">matrix</span><span class="p">[</span><span class="n">local_t_idx</span><span class="p">,</span> <span class="n">area_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">area</span><span class="o">.</span><span class="n">get_spinning_reserve_requirement_at</span><span class="p">(</span>
+                <span class="n">global_t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">matrix</span></div>
 
@@ -2227,6 +2239,8 @@
             <span class="n">p_pos</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1e20</span><span class="p">,</span> <span class="n">join</span><span class="p">(</span><span class="s2">"batt_ppos_"</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">],</span> <span class="s2">"_"</span><span class="p">))</span>
             <span class="n">p_neg</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1e20</span><span class="p">,</span> <span class="n">join</span><span class="p">(</span><span class="s2">"batt_pneg_"</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">],</span> <span class="s2">"_"</span><span class="p">))</span>
             <span class="n">batt_vars</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">p_pos</span> <span class="o">-</span> <span class="n">p_neg</span>
+            <span class="n">batt_vars</span><span class="o">.</span><span class="n">charge</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">p_neg</span>
+            <span class="n">batt_vars</span><span class="o">.</span><span class="n">discharge</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">p_pos</span>
 
             <span class="c1"># The battery energy recurrence is shared by both dispatchable and fixed-power</span>
             <span class="c1"># operation modes, so compute the modeled interval once before the dispatchability</span>
@@ -2411,6 +2425,109 @@
             <span class="n">batt_vars</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
 
     <span class="k">return</span> <span class="n">f_obj</span></div>
+
+
+
+<div class="viewcode-block" id="add_facility_battery_constraints">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.OPF.Formulations.html#VeraGridEngine.Simulations.OPF.Formulations.linear_opf_ts.add_facility_battery_constraints">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_facility_battery_constraints</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                                     <span class="n">global_t</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                                     <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                                     <span class="n">facility_groups</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Facility</span><span class="p">,</span> <span class="n">FacilityDispatchGroup</span><span class="p">],</span>
+                                     <span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span><span class="p">,</span>
+                                     <span class="n">mip_vars</span><span class="p">:</span> <span class="n">OpfVars</span><span class="p">,</span>
+                                     <span class="n">prob</span><span class="p">:</span> <span class="n">LpModel</span><span class="p">,</span>
+                                     <span class="n">skip_generation_limits</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Limit restricted battery flows to their facility's actual production and demand.</span>
+
+<span class="sd">    Budgets use gross generation and served demand, without prioritizing local</span>
+<span class="sd">    consumption over charging. Grid-mode batteries do not consume these budgets.</span>
+
+<span class="sd">    :param t: Local optimization time index.</span>
+<span class="sd">    :param global_t: Profile time index, or None for snapshot values.</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column selected for the optimization.</span>
+<span class="sd">    :param facility_groups: Precomputed device references and compiled indices per facility.</span>
+<span class="sd">    :param nc: Compiled circuit at the profile time index.</span>
+<span class="sd">    :param mip_vars: Optimization variables, in per unit.</span>
+<span class="sd">    :param prob: Optimization model.</span>
+<span class="sd">    :param skip_generation_limits: Whether generator power bounds are disabled.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Devices without a facility opt out and do not appear in these groups.</span>
+    <span class="k">for</span> <span class="n">facility</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">facility_groups</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">facility</span><span class="o">.</span><span class="n">idtag</span>
+        <span class="n">charge</span><span class="p">:</span> <span class="n">LpExp</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">discharge</span><span class="p">:</span> <span class="n">LpExp</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">generation</span><span class="p">:</span> <span class="n">LpExp</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">demand</span><span class="p">:</span> <span class="n">LpExp</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">restricted</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">local_discharge</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">for</span> <span class="n">battery</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">batteries</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">mode</span><span class="p">:</span> <span class="n">BatteryDispatchMode</span> <span class="o">=</span> <span class="n">battery</span><span class="o">.</span><span class="n">get_dispatch_mode_prof_at</span><span class="p">(</span><span class="n">global_t</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">nc</span><span class="o">.</span><span class="n">battery_data</span><span class="o">.</span><span class="n">active</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="ow">and</span> <span class="n">nc</span><span class="o">.</span><span class="n">battery_data</span><span class="o">.</span><span class="n">bus_idx</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span>
+                    <span class="ow">and</span> <span class="n">mode</span> <span class="o">!=</span> <span class="n">BatteryDispatchMode</span><span class="o">.</span><span class="n">Grid</span><span class="p">):</span>
+                <span class="n">restricted</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="n">charge</span> <span class="o">+=</span> <span class="n">mip_vars</span><span class="o">.</span><span class="n">batt_vars</span><span class="o">.</span><span class="n">charge</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">BatteryDispatchMode</span><span class="o">.</span><span class="n">PlantChargeAndDisCharge</span><span class="p">:</span>
+                    <span class="n">discharge</span> <span class="o">+=</span> <span class="n">mip_vars</span><span class="o">.</span><span class="n">batt_vars</span><span class="o">.</span><span class="n">discharge</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span>
+                    <span class="n">local_discharge</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+        <span class="c1"># Skip resource devices entirely when this facility has no restricted batteries.</span>
+        <span class="k">if</span> <span class="n">restricted</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">generator</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="o">.</span><span class="n">active</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="ow">and</span> <span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="o">.</span><span class="n">bus_idx</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">p</span><span class="p">:</span> <span class="n">LpExp</span> <span class="o">|</span> <span class="n">LpVar</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">mip_vars</span><span class="o">.</span><span class="n">gen_vars</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span>
+                    <span class="n">lower</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="o">/</span> <span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span>
+                    <span class="n">upper</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="o">/</span> <span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span>
+                    <span class="k">if</span> <span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="o">.</span><span class="n">dispatchable</span><span class="p">[</span><span class="n">k</span><span class="p">]:</span>
+                        <span class="n">lower</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="o">.</span><span class="n">pmin</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="o">/</span> <span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span>
+                        <span class="n">upper</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="o">.</span><span class="n">pmax</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="o">/</span> <span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span>
+                        <span class="k">if</span> <span class="n">skip_generation_limits</span><span class="p">:</span>
+                            <span class="n">lower</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1e20</span>
+                            <span class="n">upper</span> <span class="o">=</span> <span class="mf">1e20</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="k">if</span> <span class="n">lower</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="o">&lt;</span> <span class="n">upper</span><span class="p">:</span>
+                        <span class="c1"># Reversible generators must not invent production while consuming power.</span>
+                        <span class="n">producing</span><span class="p">:</span> <span class="n">LpVar</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_int</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"facility_gen_direction_</span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                        <span class="n">positive</span><span class="p">:</span> <span class="n">LpVar</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">upper</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"facility_gen_supply_</span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                        <span class="n">negative</span><span class="p">:</span> <span class="n">LpVar</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">lower</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"facility_gen_demand_</span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                        <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">positive</span> <span class="o">-</span> <span class="n">negative</span> <span class="o">==</span> <span class="n">p</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"facility_gen_split_</span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                        <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">positive</span> <span class="o">&lt;=</span> <span class="n">upper</span> <span class="o">*</span> <span class="n">producing</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"facility_gen_positive_</span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                        <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">negative</span> <span class="o">&lt;=</span> <span class="o">-</span><span class="n">lower</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">producing</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"facility_gen_negative_</span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                        <span class="n">generation</span> <span class="o">+=</span> <span class="n">positive</span>
+                        <span class="n">demand</span> <span class="o">+=</span> <span class="n">negative</span>
+                    <span class="k">elif</span> <span class="n">upper</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                        <span class="n">generation</span> <span class="o">+=</span> <span class="n">p</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">demand</span> <span class="o">-=</span> <span class="n">p</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+
+            <span class="c1"># Static generation is negative load; shedding reduces served demand.</span>
+            <span class="k">for</span> <span class="n">device</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">loads</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">nc</span><span class="o">.</span><span class="n">load_data</span><span class="o">.</span><span class="n">active</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="ow">and</span> <span class="n">nc</span><span class="o">.</span><span class="n">load_data</span><span class="o">.</span><span class="n">bus_idx</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">nc</span><span class="o">.</span><span class="n">load_data</span><span class="o">.</span><span class="n">S</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">real</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                        <span class="n">generation</span> <span class="o">-=</span> <span class="n">mip_vars</span><span class="o">.</span><span class="n">load_vars</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">demand</span> <span class="o">+=</span> <span class="n">mip_vars</span><span class="o">.</span><span class="n">load_vars</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+
+            <span class="c1"># Each facility spends its generation and demand allowances only once.</span>
+            <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">charge</span> <span class="o">&lt;=</span> <span class="n">generation</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"facility_battery_charge_</span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">local_discharge</span><span class="p">:</span>
+                <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">discharge</span> <span class="o">&lt;=</span> <span class="n">demand</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"facility_battery_discharge_</span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
 
 
 
@@ -3117,8 +3234,15 @@
         <span class="c1"># inflow: fluid flow entering the target node in m3/s</span>
         <span class="c1"># outflow: fluid flow leaving the source node in m3/s</span>
         <span class="c1"># flow: amount of fluid flowing through the river in m3/s</span>
-        <span class="n">node_vars</span><span class="o">.</span><span class="n">flow_in</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">path_data</span><span class="o">.</span><span class="n">target_idx</span><span class="p">[</span><span class="n">m</span><span class="p">]]</span> <span class="o">+=</span> <span class="n">path_vars</span><span class="o">.</span><span class="n">flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+        <span class="n">loss_factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">path_data</span><span class="o">.</span><span class="n">loss_factor</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+        <span class="n">remaining_factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">loss_factor</span><span class="p">)</span>
+        <span class="c1"># PyPSA Link uses an oriented linear terminal equation: p1 is always</span>
+        <span class="c1"># efficiency times p0 with the opposite terminal sign. Retain that</span>
+        <span class="c1"># exact affine convention even when p0 may become negative. A physical</span>
+        <span class="c1"># symmetric bidirectional pipe is a different model and needs a binary</span>
+        <span class="c1"># direction choice; PyPSA does not impose that disjunction.</span>
         <span class="n">node_vars</span><span class="o">.</span><span class="n">flow_out</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">path_data</span><span class="o">.</span><span class="n">source_idx</span><span class="p">[</span><span class="n">m</span><span class="p">]]</span> <span class="o">+=</span> <span class="n">path_vars</span><span class="o">.</span><span class="n">flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+        <span class="n">node_vars</span><span class="o">.</span><span class="n">flow_in</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">path_data</span><span class="o">.</span><span class="n">target_idx</span><span class="p">[</span><span class="n">m</span><span class="p">]]</span> <span class="o">+=</span> <span class="n">remaining_factor</span> <span class="o">*</span> <span class="n">path_vars</span><span class="o">.</span><span class="n">flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
 
     <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">turbine_data</span><span class="o">.</span><span class="n">nelm</span><span class="p">):</span>
         <span class="n">gen_idx</span> <span class="o">=</span> <span class="n">turbine_data</span><span class="o">.</span><span class="n">generator_idx</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
@@ -3205,10 +3329,11 @@
         <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">node_data</span><span class="o">.</span><span class="n">nelm</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">t</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="n">dt</span> <span class="o">=</span> <span class="n">get_time_increment_seconds</span><span class="p">(</span><span class="n">time_array</span><span class="o">=</span><span class="n">time_array</span><span class="p">,</span> <span class="n">idx</span><span class="o">=</span><span class="n">time_global_tidx</span><span class="p">)</span>
+                <span class="n">remaining_factor</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">node_data</span><span class="o">.</span><span class="n">loss_factor</span><span class="p">[</span><span class="n">m</span><span class="p">])</span> <span class="o">**</span> <span class="p">(</span><span class="n">dt</span> <span class="o">/</span> <span class="mf">3600.0</span><span class="p">)</span>
 
                 <span class="c1"># Initialize level at fluid_level_0</span>
                 <span class="n">node_vars</span><span class="o">.</span><span class="n">water_balance</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">cst</span><span class="o">=</span><span class="p">(</span><span class="n">node_vars</span><span class="o">.</span><span class="n">current_level</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">==</span>
-                                                                   <span class="n">fluid_level_0</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+                                                                   <span class="n">remaining_factor</span> <span class="o">*</span> <span class="n">fluid_level_0</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
                                                                    <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">node_data</span><span class="o">.</span><span class="n">inflow</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
                                                                    <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">node_vars</span><span class="o">.</span><span class="n">flow_in</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
                                                                    <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">node_vars</span><span class="o">.</span><span class="n">p2x_flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
@@ -3218,9 +3343,10 @@
             <span class="k">else</span><span class="p">:</span>
                 <span class="c1"># Update the level according to the in and out flows as time passes</span>
                 <span class="n">dt</span> <span class="o">=</span> <span class="n">get_time_increment_seconds</span><span class="p">(</span><span class="n">time_array</span><span class="o">=</span><span class="n">time_array</span><span class="p">,</span> <span class="n">idx</span><span class="o">=</span><span class="n">time_global_tidx</span><span class="p">)</span>
+                <span class="n">remaining_factor</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">node_data</span><span class="o">.</span><span class="n">loss_factor</span><span class="p">[</span><span class="n">m</span><span class="p">])</span> <span class="o">**</span> <span class="p">(</span><span class="n">dt</span> <span class="o">/</span> <span class="mf">3600.0</span><span class="p">)</span>
 
                 <span class="n">node_vars</span><span class="o">.</span><span class="n">water_balance</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">cst</span><span class="o">=</span><span class="p">(</span><span class="n">node_vars</span><span class="o">.</span><span class="n">current_level</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">==</span>
-                                                                   <span class="n">node_vars</span><span class="o">.</span><span class="n">current_level</span><span class="p">[</span><span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+                                                                   <span class="n">remaining_factor</span> <span class="o">*</span> <span class="n">node_vars</span><span class="o">.</span><span class="n">current_level</span><span class="p">[</span><span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
                                                                    <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">node_data</span><span class="o">.</span><span class="n">inflow</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
                                                                    <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">node_vars</span><span class="o">.</span><span class="n">flow_in</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
                                                                    <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">node_vars</span><span class="o">.</span><span class="n">p2x_flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
@@ -3258,10 +3384,13 @@
                       <span class="n">progress_func</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="kc">None</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                       <span class="n">verbose</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
                       <span class="n">robust</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-                      <span class="n">mip_framework</span><span class="p">:</span> <span class="n">MIPFramework</span> <span class="o">=</span> <span class="n">MIPFramework</span><span class="o">.</span><span class="n">PuLP</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">OpfVars</span><span class="p">,</span> <span class="n">LpModel</span><span class="p">]:</span>
+                      <span class="n">mip_framework</span><span class="p">:</span> <span class="n">MIPFramework</span> <span class="o">=</span> <span class="n">MIPFramework</span><span class="o">.</span><span class="n">PuLP</span><span class="p">,</span>
+                      <span class="o">*</span><span class="p">,</span>
+                      <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">OpfVars</span><span class="p">,</span> <span class="n">LpModel</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Formulate linear optimal power flow</span>
 <span class="sd">    :param grid: MultiCircuit instance</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column to compile</span>
 <span class="sd">    :param time_indices: Time indices (in the general scheme)</span>
 <span class="sd">    :param dispatch_mode: OpfDispatchMode</span>
 <span class="sd">    :param solver_type: MIP solver to use</span>
@@ -3328,7 +3457,8 @@
     <span class="n">batt_tech_shares_matrix</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_batt_technology_connectivity_matrix</span><span class="p">()</span>
     <span class="n">bus_area_indices</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_bus_area_indices</span><span class="p">()</span>
     <span class="n">area_spinning_reserve_requirements</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">build_area_spinning_reserve_requirement_matrix</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">time_indices</span><span class="o">=</span><span class="n">time_indices</span><span class="p">)</span>
+        <span class="n">build_area_spinning_reserve_requirement_matrix</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">time_indices</span><span class="o">=</span><span class="n">time_indices</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">area_spinning_reserve</span> <span class="k">else</span> <span class="kc">None</span>
     <span class="p">)</span>
 
@@ -3352,6 +3482,9 @@
     <span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"MIP Framework"</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">lp_model</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
     <span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"MIP Solver"</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">solver_type</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
 
+    <span class="c1"># Facility membership is static across all modeled time steps.</span>
+    <span class="n">facility_groups</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Facility</span><span class="p">,</span> <span class="n">FacilityDispatchGroup</span><span class="p">]</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">build_facility_dispatch_groups</span><span class="p">()</span>
+
     <span class="c1"># objective function</span>
     <span class="n">f_obj</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">LpExp</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
 
@@ -3369,6 +3502,7 @@
         <span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span> <span class="o">=</span> <span class="n">compile_numerical_circuit_at</span><span class="p">(</span>
             <span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
             <span class="n">t_idx</span><span class="o">=</span><span class="n">global_t_idx</span><span class="p">,</span>  <span class="c1"># yes, this is not a bug</span>
+            <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span>
             <span class="n">bus_dict</span><span class="o">=</span><span class="n">bus_dict</span><span class="p">,</span>
             <span class="n">areas_dict</span><span class="o">=</span><span class="n">areas_dict</span><span class="p">,</span>
             <span class="n">fill_gep</span><span class="o">=</span><span class="n">dispatch_mode</span> <span class="o">==</span> <span class="n">OpfDispatchMode</span><span class="o">.</span><span class="n">GenerationExpansionPlanning</span><span class="p">,</span>
@@ -3629,6 +3763,15 @@
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"dispatch mode not supported </span><span class="si">{</span><span class="n">dispatch_mode</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="n">add_facility_battery_constraints</span><span class="p">(</span><span class="n">t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                                         <span class="n">global_t</span><span class="o">=</span><span class="n">global_t_idx</span><span class="p">,</span>
+                                         <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span>
+                                         <span class="n">facility_groups</span><span class="o">=</span><span class="n">facility_groups</span><span class="p">,</span>
+                                         <span class="n">nc</span><span class="o">=</span><span class="n">nc</span><span class="p">,</span>
+                                         <span class="n">mip_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="p">,</span>
+                                         <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                                         <span class="n">skip_generation_limits</span><span class="o">=</span><span class="n">skip_generation_limits</span><span class="p">)</span>
 
         <span class="c1"># formulate nodal capacity -------------------------------------------------------------------------------------</span>
         <span class="k">if</span> <span class="n">dispatch_mode</span> <span class="o">==</span> <span class="n">OpfDispatchMode</span><span class="o">.</span><span class="n">NodalCapacity</span><span class="p">:</span>

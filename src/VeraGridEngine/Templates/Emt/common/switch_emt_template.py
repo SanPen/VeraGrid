@@ -10,7 +10,7 @@ from typing import Dict, List
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.enumerations import DeviceType, ParamPowerFlowReferenceType, VarPowerFlowReferenceType
-from VeraGridEngine.Templates.template_catalogue import TemplateDefinition, TemplateProp
+from VeraGridEngine.Templates.template_types import TemplateDefinition, TemplateProp
 from VeraGridEngine.Utils.procedural_logic import bool_and, bool_or, flipflop, sampled_value
 from VeraGridEngine.Utils.Symbolic.symbolic import abs as symbolic_abs
 from VeraGridEngine.Utils.Symbolic.symbolic import CmpOp, Comparison, Const, Expr, Var

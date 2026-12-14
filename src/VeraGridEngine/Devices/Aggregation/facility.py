@@ -95,9 +95,10 @@ class Facility(GenericAreaGroup):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Vset_prof')
 
-    def get_Vset_at(self, t: int | None) -> float:
+    def get_Vset_at(self, t: int | None, scn_idx: int) -> float:
         """
+        :param scn_idx:
         :param t:
         :return:
         """
-        return get_at(self.Vset, self.Vset_prof, t)
+        return get_at(self.Vset, self.Vset_prof, t, scn_idx)

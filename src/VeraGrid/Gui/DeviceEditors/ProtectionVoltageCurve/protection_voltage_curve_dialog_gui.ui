@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>ProtectionVoltageCurveForm</class>
+  <widget class="QDialog" name="ProtectionVoltageCurveForm">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>850</width>
+        <height>600</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>Protection voltage-time curves</string>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout">
+      <item>
+        <widget class="QComboBox" name="fault_filter"><property name="toolTip"><string>Undervoltage uses the lowest phase voltage; overvoltage uses the highest. The 47 tab uses negative-sequence voltage. Primary curves include breaker time. Each device is shown on its own voltage base.</string></property></widget>
+      </item>
+      <item>
+        <layout class="QVBoxLayout" name="content_layout" />
+      </item>
+    </layout>
+    <property name="windowIcon">
+      <iconset resource="../../Icons/icons.qrc">
+        <normaloff>:/Icons/icons/protection_voltage_curve.png</normaloff>
+      </iconset>
+    </property>
+  </widget>
+  <resources>
+    <include location="../../Icons/icons.qrc" />
+  </resources>
+  <connections />
+</ui>

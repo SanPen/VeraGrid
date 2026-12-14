@@ -106,6 +106,7 @@ package_data: Dict[str, List[str]] = {
 }
 
 dependencies: List[str] = ["numpy>=2.2.0,<3",
+                "mcp>=2.2.0,<3",
                 "PySide6>=6.10.0",  # Qt 6.10 provides the current proxy-filter APIs used by the GUI
                 "requests>=2.33.0",
                 "urllib3>=2.7.0",
@@ -134,17 +135,20 @@ setup(
     author='Santiago Peñate Vera et. Al.',  # Optional
     author_email='spenate@eroots.tech',  # Optional
     classifiers=[
-        'Programming Language :: Python :: 3.8',
+        'Programming Language :: Python :: 3.10',
     ],
     keywords='power systems planning',  # Optional
     packages=package_names,  # Required
     package_dir={'VeraGrid': '.'},
     include_package_data=True,
-    python_requires='>=3.8',
+    python_requires='>=3.10',
     install_requires=dependencies,
     extras_require=extras_require,
     package_data=package_data,
     entry_points={
+        'console_scripts': [
+            'veragridmcp = VeraGrid.AI.mcp_cli:main',
+        ],
         'gui_scripts': [
             'veragrid = VeraGrid.ExecuteVeraGrid:runVeraGrid',
             'VeraGrid = VeraGrid.ExecuteVeraGrid:runVeraGrid',

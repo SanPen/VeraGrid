@@ -1,0 +1,759 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.sienna.devices.writer_registry &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.sienna.devices.writer_registry</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.sienna.devices.writer_registry</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Explicit writer registry for the Sienna v0.4 fixed-slot models.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Callable</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.schema_object</span><span class="w"> </span><span class="kn">import</span> <span class="n">SiennaObjectKind</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.topology.ac_bus</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_ac_bus_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.ac_bus_type</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_ac_bus_type_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.service.agc</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_agc_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.avr_fixed</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_avr_fixed_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.avr_simple</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_avr_simple_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.avr_type_i</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_avr_type_i_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.avr_type_ii</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_avr_type_ii_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_active_power_droop_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_active_power_pi_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_active_renewable_controller_ab_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_active_virtual_oscillator_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.admittance_unit_basis</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_admittance_unit_basis_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_aggregate_transport_technology_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.anderson_fouad_machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_anderson_fouad_machine_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.topology.arc</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_arc_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.topology.area</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_area_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.branch.area_interchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_area_interchange_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.converter.average_converter</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_average_converter_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.average_rate_curve</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_average_rate_curve_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.base_machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_base_machine_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_bilateral_confirmation_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_bilateral_product_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.market.bilateral_transaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_bilateral_transaction_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.requirements.capacity_reserve_margin</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_capacity_reserve_margin_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.capital_cost</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_capital_cost_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.requirements.carbon_caps</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_carbon_caps_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.requirements.carbon_tax</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_carbon_tax_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.charge_discharge</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_charge_discharge_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_colocated_supply_storage_technology_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.associations.combined_cycle_association</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_combined_cycle_association_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.supplemental_attributes.combined_cycle_block</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_combined_cycle_block_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_combined_cycle_configuration_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.supplemental_attributes.combined_cycle_fractional</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_combined_cycle_fractional_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_commitment_modes_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.complex_number</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_complex_number_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.cost_curve</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_cost_curve_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.current_loss_curve</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_current_loss_curve_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control.current_mode_control</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_current_mode_control_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.curve_multi_step</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_curve_multi_step_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.curve_styles</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_curve_styles_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.topology.dc_bus</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_dc_bus_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.degov</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_degov_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.degov1</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_degov1_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_data_source_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.dbd_pnts</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_dbd_pnts_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_demand_requirement_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_demand_side_technology_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.time_series.deterministic</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_deterministic_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.time_series.deterministic_single_time_series</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_deterministic_single_time_series_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.branch.discrete_controlled_ac_branch</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_discrete_controlled_ac_branch_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esac1_a</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_esac1_a_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esac6_a</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_esac6_a_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esac8_b</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_esac8_b_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esdc1_a</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_esdc1_a_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esdc2_a</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_esdc2_a_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esst1_a</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_esst1_a_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esst4_b</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_esst4_b_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.ex4_vsa</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_ex4_vsa_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.exac1</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_exac1_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.exac1_a</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_exac1_a_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.exac2</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_exac2_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.expic1</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_expic1_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.exst1</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_exst1_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.time_series.common.element_type</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_element_type_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.emission_basis</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_emission_basis_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_emissions_data_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.energy_reservoir_storage</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_energy_reservoir_storage_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.requirements.energy_share_requirements</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_energy_share_requirements_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.energy_unit</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_energy_unit_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.energy_unit_basis</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_energy_unit_basis_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.supplemental_attributes.existing_devices</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_existing_devices_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.exponential_load</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_exponential_load_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.facts_control_device</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_facts_control_device_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_facts_control_device_control_mode_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.fdbd_pnts</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_fdbd_pnts_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.shaft.five_mass_shaft</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_five_mass_shaft_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.fixed_admittance</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_fixed_admittance_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.dc_source.fixed_dc_source</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_fixed_dc_source_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.supplemental_attributes.fixed_forced_outage</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_fixed_forced_outage_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.frequency_estimator.fixed_frequency</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_fixed_frequency_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.from_to</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_from_to_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.from_to_to_from</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_from_to_to_from_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.fuel_curve</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_fuel_curve_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.fuel_unit</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_fuel_unit_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.full_machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_full_machine_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.function_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_function_data_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.gas_tg</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_gas_tg_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.general_gov_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_general_gov_model_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.branch.generic_arc_impedance</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_generic_arc_impedance_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.generic_operation_cost</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_generic_operation_cost_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_geographic_info_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.supplemental_attributes.geometric_distribution_forced_outage</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_geometric_distribution_forced_outage_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.service.group_reserve</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_group_reserve_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.requirements.hourly_matching</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_hourly_matching_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.hybrid_output_current_limiter</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_hybrid_output_current_limiter_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.hybrid_system</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_hybrid_system_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.hydro_dispatch</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_hydro_dispatch_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.hydro_generation_cost</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_hydro_generation_cost_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.supplemental_attributes.hydro_power_plant</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_hydro_power_plant_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.hydro_pump_turbine</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_hydro_pump_turbine_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.hydro_reservoir</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_hydro_reservoir_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.hydro_reservoir_cost</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_hydro_reservoir_cost_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.hydro_storage_generation_cost</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_hydro_storage_generation_cost_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.hydro_turbine</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_hydro_turbine_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.hydro_turbine_gov</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_hydro_turbine_gov_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.ieeest</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_ieeest_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.ieeet1</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_ieeet1_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.ieee_turbine_gov1</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_ieee_turbine_gov1_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.supplemental_attributes.impedance_correction_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_impedance_correction_data_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.impedance_unit_basis</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_impedance_unit_basis_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.import_export_cost</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_import_export_cost_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.import_export_time_series_cost</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_import_export_time_series_cost_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.in_out</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_in_out_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.incremental_curve</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_incremental_curve_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.input_output_curve</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_input_output_curve_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.instantaneous_output_current_limiter</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_instantaneous_output_current_limiter_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.interconnecting_converter</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_interconnecting_converter_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.interruptible_power_load</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_interruptible_power_load_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.interruptible_standard_load</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_interruptible_standard_load_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.time_series.common.interval_alignment</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_interval_alignment_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.frequency_estimator.kaura_pll</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_kaura_pll_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_lcc_control_mode_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.filter.lc_filter</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_lc_filter_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.filter.lcl_filter</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_lcl_filter_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.branch.line</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_line_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.linear_function_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_linear_function_data_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.load_conformity</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_load_conformity_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.load_cost</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_load_cost_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.topology.load_zone</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_load_zone_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.loss_curve</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_loss_curve_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.loss_value_curve</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_loss_value_curve_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.magnitude_output_current_limiter</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_magnitude_output_current_limiter_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.marconato_machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_marconato_machine_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.market_bid_cost</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_market_bid_cost_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.market_bid_time_series_cost</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_market_bid_time_series_cost_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.market_stage</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_market_stage_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.mass_unit</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_mass_unit_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.requirements.maximum_capacity_requirements</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_maximum_capacity_requirements_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.min_max</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_min_max_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.min_max_by_key</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_min_max_by_key_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.requirements.minimum_capacity_requirements</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_minimum_capacity_requirements_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.motor_load</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_motor_load_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_nodal_ac_transport_technology_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_nodal_hvdc_transport_technology_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.time_series.non_sequential_time_series</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_non_sequential_time_series_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.service.offline_reserve</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_offline_reserve_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.one_d_one_q_machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_one_d_one_q_machine_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.service.online_reserve</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_online_reserve_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_operational_flow_limit_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.operational_states</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_operational_states_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.outage_factors</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_outage_factors_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.time_series.common.owner_category</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_owner_category_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.pidgov</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_pidgov_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.pss2_a</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_pss2_a_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.pss2_b</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_pss2_b_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.pss2_c</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_pss2_c_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.pss_fixed</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_pss_fixed_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.pss_simple</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_pss_simple_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.time_series.common.period</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_period_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.piecewise_linear_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_piecewise_linear_data_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.piecewise_step_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_piecewise_step_data_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.supplemental_attributes.planned_outage</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_planned_outage_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.associations.plant_association</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_plant_association_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.market.point_to_point_bid</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_point_to_point_bid_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.pollutant_type</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_pollutant_type_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.financials.portfolio_financial_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_portfolio_financial_data_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.power_load</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_power_load_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.prime_movers</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_prime_movers_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.priority_output_current_limiter</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_priority_output_current_limiter_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.time_series.probabilistic</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_probabilistic_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.production_variable_cost_curve</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_production_variable_cost_curve_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.quadratic_function_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_quadratic_function_data_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control.re_current_control_b</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_re_current_control_b_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.filter.rl_filter</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_rl_filter_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_reactive_power_droop_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_reactive_power_pi_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.supplemental_attributes.reactive_power_sharing</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_reactive_power_sharing_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_reactive_renewable_controller_ab_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_reactive_virtual_oscillator_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.frequency_estimator.reduced_order_pll</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_reduced_order_pll_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.renewable_dispatch</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_renewable_dispatch_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.converter.renewable_energy_converter_type_a</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_renewable_energy_converter_type_a_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.converter.renewable_energy_voltage_converter_type_a</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_renewable_energy_voltage_converter_type_a_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.renewable_generation_cost</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_renewable_generation_cost_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.renewable_non_dispatch</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_renewable_non_dispatch_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.supplemental_attributes.renewable_power_plant</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_renewable_power_plant_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.associations.requirement_association</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_requirement_association_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_reserve_direction_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.reservoir_location</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_reservoir_location_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.supplemental_attributes.retirement_potential</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_retirement_potential_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.supplemental_attributes.retrofit_potential</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_retrofit_potential_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.round_rotor_exponential</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_round_rotor_exponential_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.round_rotor_machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_round_rotor_machine_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.round_rotor_quadratic</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_round_rotor_quadratic_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.scrx</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_scrx_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.sexs</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_sexs_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.st6_b</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_st6_b_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.st8_c</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_st8_c_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.stab1</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_stab1_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.salient_pole_exponential</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_salient_pole_exponential_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.salient_pole_machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_salient_pole_machine_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.salient_pole_quadratic</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_salient_pole_quadratic_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.saturation_output_current_limiter</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_saturation_output_current_limiter_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.sauer_pai_machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_sauer_pai_machine_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.time_series.scenarios</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_scenarios_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.branch.series_compensator</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_series_compensator_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_series_compensator_control_mode_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.associations.service_association</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_service_association_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.shiftable_power_load</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_shiftable_power_load_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.shunt_admittance_unit_basis</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_shunt_admittance_unit_basis_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.simple_af_machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_simple_af_machine_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.simple_full_machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_simple_full_machine_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.simple_marconato_machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_simple_marconato_machine_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.shaft.single_mass</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_single_mass_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.time_series.single_time_series</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_single_time_series_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.source</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_source_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.standard_load</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_standard_load_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.start_up_shut_down</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_start_up_shut_down_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.start_up_stages</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_start_up_stages_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.steam_turbine_gov1</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_steam_turbine_gov1_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.storage_capital_cost</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_storage_capital_cost_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.storage_cost</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_storage_cost_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.storage_tech</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_storage_tech_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_storage_technology_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.supplemental_attributes.substation</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_substation_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.associations.supplemental_attribute_association</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_supplemental_attribute_association_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_supply_technology_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.switched_admittance</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_switched_admittance_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_switched_admittance_control_mode_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.synchronous_condenser</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_synchronous_condenser_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.tg_fixed</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_tg_fixed_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.tg_simple</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_tg_simple_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.tg_type_i</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_tg_type_i_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.tg_type_ii</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_tg_type_ii_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.branch.t_model_hvdc_line</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_t_model_hvdc_line_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_technology_financial_data_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.thermal_fuels</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_thermal_fuels_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.thermal_generation_cost</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_thermal_generation_cost_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.thermal_multi_start</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_thermal_multi_start_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.supplemental_attributes.thermal_power_plant</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_thermal_power_plant_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.static_injection.thermal_standard</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_thermal_standard_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.branch.three_winding_transformer</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_three_winding_transformer_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_three_winding_transformer_shunt_location_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.time_series.common.time_reference</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_time_reference_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.time_series.time_series_association</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_time_series_association_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.time_series_average_rate_curve</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_time_series_average_rate_curve_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.time_series.common.time_series_feature_value</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_time_series_feature_value_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.time_series.common.time_series_features</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_time_series_features_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.time_series_incremental_curve</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_time_series_incremental_curve_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.time_series_input_output_curve</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_time_series_input_output_curve_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.time_series_linear_function_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_time_series_linear_function_data_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.time_series_piecewise_linear_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_time_series_piecewise_linear_data_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.time_series_piecewise_step_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_time_series_piecewise_step_data_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.time_series_quadratic_function_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_time_series_quadratic_function_data_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.market.trading_hub</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_trading_hub_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.associations.trading_hub_association</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_trading_hub_association_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.branch.transformer_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_transformer_circuit_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_transformer_control_objective_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.service.transmission_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_transmission_interface_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.turbine_pump</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_turbine_pump_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.two_dimensional_function_point</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_two_dimensional_function_point_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.branch.two_terminal_generic_hvdc_line</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_two_terminal_generic_hvdc_line_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.branch.two_terminal_lcc_line</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_two_terminal_lcc_line_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.branch.two_terminal_vsc_line</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_two_terminal_vsc_line_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.branch.two_winding_transformer</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_two_winding_transformer_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_two_winding_transformer_shunt_location_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.unit_system</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_unit_system_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.up_down</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_up_down_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_vscac_control_modes_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_vscdc_control_modes_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.core.common.value_curve</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_value_curve_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_virtual_inertia_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.market.virtual_participant</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_virtual_participant_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.associations.voltage_control_association</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_voltage_control_association_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_voltage_control_terminal_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.supplemental_attributes.voltage_droop_control</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_voltage_droop_control_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control.voltage_mode_control</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_voltage_mode_control_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_voltage_unit_basis_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.wpidhy</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_wpidhy_to_json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.dc_source.zero_order_bess</span><span class="w"> </span><span class="kn">import</span> <span class="n">sienna_zero_order_bess_to_json</span>
+
+
+<div class="viewcode-block" id="get_sienna_object_writers">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.writer_registry.get_sienna_object_writers">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_sienna_object_writers</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">SiennaObjectKind</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">object</span><span class="p">],</span> <span class="nb">object</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return explicit JSON writers indexed by Sienna schema kind.</span>
+
+<span class="sd">    :return: Statically registered object writers.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ACBus</span><span class="p">:</span> <span class="n">sienna_ac_bus_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ACBusType</span><span class="p">:</span> <span class="n">sienna_ac_bus_type_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">AGC</span><span class="p">:</span> <span class="n">sienna_agc_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">AVRFixed</span><span class="p">:</span> <span class="n">sienna_avr_fixed_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">AVRSimple</span><span class="p">:</span> <span class="n">sienna_avr_simple_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">AVRTypeI</span><span class="p">:</span> <span class="n">sienna_avr_type_i_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">AVRTypeII</span><span class="p">:</span> <span class="n">sienna_avr_type_ii_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ActivePowerDroop</span><span class="p">:</span> <span class="n">sienna_active_power_droop_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ActivePowerPI</span><span class="p">:</span> <span class="n">sienna_active_power_pi_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ActiveRenewableControllerAB</span><span class="p">:</span> <span class="n">sienna_active_renewable_controller_ab_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ActiveVirtualOscillator</span><span class="p">:</span> <span class="n">sienna_active_virtual_oscillator_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">AdmittanceUnitBasis</span><span class="p">:</span> <span class="n">sienna_admittance_unit_basis_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">AggregateTransportTechnology</span><span class="p">:</span> <span class="n">sienna_aggregate_transport_technology_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">AndersonFouadMachine</span><span class="p">:</span> <span class="n">sienna_anderson_fouad_machine_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">Arc</span><span class="p">:</span> <span class="n">sienna_arc_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">Area</span><span class="p">:</span> <span class="n">sienna_area_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">AreaInterchange</span><span class="p">:</span> <span class="n">sienna_area_interchange_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">AverageConverter</span><span class="p">:</span> <span class="n">sienna_average_converter_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">AverageRateCurve</span><span class="p">:</span> <span class="n">sienna_average_rate_curve_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">BaseMachine</span><span class="p">:</span> <span class="n">sienna_base_machine_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">BilateralConfirmation</span><span class="p">:</span> <span class="n">sienna_bilateral_confirmation_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">BilateralProduct</span><span class="p">:</span> <span class="n">sienna_bilateral_product_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">BilateralTransaction</span><span class="p">:</span> <span class="n">sienna_bilateral_transaction_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">CapacityReserveMargin</span><span class="p">:</span> <span class="n">sienna_capacity_reserve_margin_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">CapitalCost</span><span class="p">:</span> <span class="n">sienna_capital_cost_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">CarbonCaps</span><span class="p">:</span> <span class="n">sienna_carbon_caps_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">CarbonTax</span><span class="p">:</span> <span class="n">sienna_carbon_tax_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ChargeDischarge</span><span class="p">:</span> <span class="n">sienna_charge_discharge_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ColocatedSupplyStorageTechnology</span><span class="p">:</span> <span class="n">sienna_colocated_supply_storage_technology_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">CombinedCycleAssociation</span><span class="p">:</span> <span class="n">sienna_combined_cycle_association_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">CombinedCycleBlock</span><span class="p">:</span> <span class="n">sienna_combined_cycle_block_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">CombinedCycleConfiguration</span><span class="p">:</span> <span class="n">sienna_combined_cycle_configuration_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">CombinedCycleFractional</span><span class="p">:</span> <span class="n">sienna_combined_cycle_fractional_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">CommitmentModes</span><span class="p">:</span> <span class="n">sienna_commitment_modes_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ComplexNumber</span><span class="p">:</span> <span class="n">sienna_complex_number_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">CostCurve</span><span class="p">:</span> <span class="n">sienna_cost_curve_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">CurrentLossCurve</span><span class="p">:</span> <span class="n">sienna_current_loss_curve_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">CurrentModeControl</span><span class="p">:</span> <span class="n">sienna_current_mode_control_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">CurveMultiStep</span><span class="p">:</span> <span class="n">sienna_curve_multi_step_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">CurveStyles</span><span class="p">:</span> <span class="n">sienna_curve_styles_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">DCBus</span><span class="p">:</span> <span class="n">sienna_dc_bus_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">DEGOV</span><span class="p">:</span> <span class="n">sienna_degov_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">DEGOV1</span><span class="p">:</span> <span class="n">sienna_degov1_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">DataSource</span><span class="p">:</span> <span class="n">sienna_data_source_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">DbdPnts</span><span class="p">:</span> <span class="n">sienna_dbd_pnts_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">DemandRequirement</span><span class="p">:</span> <span class="n">sienna_demand_requirement_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">DemandSideTechnology</span><span class="p">:</span> <span class="n">sienna_demand_side_technology_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">Deterministic</span><span class="p">:</span> <span class="n">sienna_deterministic_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">DeterministicSingleTimeSeries</span><span class="p">:</span> <span class="n">sienna_deterministic_single_time_series_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">DiscreteControlledACBranch</span><span class="p">:</span> <span class="n">sienna_discrete_controlled_ac_branch_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ESAC1A</span><span class="p">:</span> <span class="n">sienna_esac1_a_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ESAC6A</span><span class="p">:</span> <span class="n">sienna_esac6_a_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ESAC8B</span><span class="p">:</span> <span class="n">sienna_esac8_b_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ESDC1A</span><span class="p">:</span> <span class="n">sienna_esdc1_a_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ESDC2A</span><span class="p">:</span> <span class="n">sienna_esdc2_a_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ESST1A</span><span class="p">:</span> <span class="n">sienna_esst1_a_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ESST4B</span><span class="p">:</span> <span class="n">sienna_esst4_b_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">EX4VSA</span><span class="p">:</span> <span class="n">sienna_ex4_vsa_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">EXAC1</span><span class="p">:</span> <span class="n">sienna_exac1_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">EXAC1A</span><span class="p">:</span> <span class="n">sienna_exac1_a_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">EXAC2</span><span class="p">:</span> <span class="n">sienna_exac2_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">EXPIC1</span><span class="p">:</span> <span class="n">sienna_expic1_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">EXST1</span><span class="p">:</span> <span class="n">sienna_exst1_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ElementType</span><span class="p">:</span> <span class="n">sienna_element_type_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">EmissionBasis</span><span class="p">:</span> <span class="n">sienna_emission_basis_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">EmissionsData</span><span class="p">:</span> <span class="n">sienna_emissions_data_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">EnergyReservoirStorage</span><span class="p">:</span> <span class="n">sienna_energy_reservoir_storage_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">EnergyShareRequirements</span><span class="p">:</span> <span class="n">sienna_energy_share_requirements_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">EnergyUnit</span><span class="p">:</span> <span class="n">sienna_energy_unit_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">EnergyUnitBasis</span><span class="p">:</span> <span class="n">sienna_energy_unit_basis_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ExistingDevices</span><span class="p">:</span> <span class="n">sienna_existing_devices_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ExponentialLoad</span><span class="p">:</span> <span class="n">sienna_exponential_load_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">FACTSControlDevice</span><span class="p">:</span> <span class="n">sienna_facts_control_device_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">FACTSControlDeviceControlMode</span><span class="p">:</span> <span class="n">sienna_facts_control_device_control_mode_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">FdbdPnts</span><span class="p">:</span> <span class="n">sienna_fdbd_pnts_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">FiveMassShaft</span><span class="p">:</span> <span class="n">sienna_five_mass_shaft_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">FixedAdmittance</span><span class="p">:</span> <span class="n">sienna_fixed_admittance_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">FixedDCSource</span><span class="p">:</span> <span class="n">sienna_fixed_dc_source_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">FixedForcedOutage</span><span class="p">:</span> <span class="n">sienna_fixed_forced_outage_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">FixedFrequency</span><span class="p">:</span> <span class="n">sienna_fixed_frequency_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">FromTo</span><span class="p">:</span> <span class="n">sienna_from_to_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">FromTo_ToFrom</span><span class="p">:</span> <span class="n">sienna_from_to_to_from_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">FuelCurve</span><span class="p">:</span> <span class="n">sienna_fuel_curve_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">FuelUnit</span><span class="p">:</span> <span class="n">sienna_fuel_unit_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">FullMachine</span><span class="p">:</span> <span class="n">sienna_full_machine_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">FunctionData</span><span class="p">:</span> <span class="n">sienna_function_data_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">GasTG</span><span class="p">:</span> <span class="n">sienna_gas_tg_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">GeneralGovModel</span><span class="p">:</span> <span class="n">sienna_general_gov_model_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">GenericArcImpedance</span><span class="p">:</span> <span class="n">sienna_generic_arc_impedance_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">GenericOperationCost</span><span class="p">:</span> <span class="n">sienna_generic_operation_cost_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">GeographicInfo</span><span class="p">:</span> <span class="n">sienna_geographic_info_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">GeometricDistributionForcedOutage</span><span class="p">:</span> <span class="n">sienna_geometric_distribution_forced_outage_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">GroupReserve</span><span class="p">:</span> <span class="n">sienna_group_reserve_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">HourlyMatching</span><span class="p">:</span> <span class="n">sienna_hourly_matching_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">HybridOutputCurrentLimiter</span><span class="p">:</span> <span class="n">sienna_hybrid_output_current_limiter_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">HybridSystem</span><span class="p">:</span> <span class="n">sienna_hybrid_system_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">HydroDispatch</span><span class="p">:</span> <span class="n">sienna_hydro_dispatch_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">HydroGenerationCost</span><span class="p">:</span> <span class="n">sienna_hydro_generation_cost_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">HydroPowerPlant</span><span class="p">:</span> <span class="n">sienna_hydro_power_plant_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">HydroPumpTurbine</span><span class="p">:</span> <span class="n">sienna_hydro_pump_turbine_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">HydroReservoir</span><span class="p">:</span> <span class="n">sienna_hydro_reservoir_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">HydroReservoirCost</span><span class="p">:</span> <span class="n">sienna_hydro_reservoir_cost_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">HydroStorageGenerationCost</span><span class="p">:</span> <span class="n">sienna_hydro_storage_generation_cost_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">HydroTurbine</span><span class="p">:</span> <span class="n">sienna_hydro_turbine_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">HydroTurbineGov</span><span class="p">:</span> <span class="n">sienna_hydro_turbine_gov_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">IEEEST</span><span class="p">:</span> <span class="n">sienna_ieeest_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">IEEET1</span><span class="p">:</span> <span class="n">sienna_ieeet1_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">IEEETurbineGov1</span><span class="p">:</span> <span class="n">sienna_ieee_turbine_gov1_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ImpedanceCorrectionData</span><span class="p">:</span> <span class="n">sienna_impedance_correction_data_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ImpedanceUnitBasis</span><span class="p">:</span> <span class="n">sienna_impedance_unit_basis_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ImportExportCost</span><span class="p">:</span> <span class="n">sienna_import_export_cost_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ImportExportTimeSeriesCost</span><span class="p">:</span> <span class="n">sienna_import_export_time_series_cost_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">InOut</span><span class="p">:</span> <span class="n">sienna_in_out_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">IncrementalCurve</span><span class="p">:</span> <span class="n">sienna_incremental_curve_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">InputOutputCurve</span><span class="p">:</span> <span class="n">sienna_input_output_curve_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">InstantaneousOutputCurrentLimiter</span><span class="p">:</span> <span class="n">sienna_instantaneous_output_current_limiter_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">InterconnectingConverter</span><span class="p">:</span> <span class="n">sienna_interconnecting_converter_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">InterruptiblePowerLoad</span><span class="p">:</span> <span class="n">sienna_interruptible_power_load_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">InterruptibleStandardLoad</span><span class="p">:</span> <span class="n">sienna_interruptible_standard_load_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">IntervalAlignment</span><span class="p">:</span> <span class="n">sienna_interval_alignment_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">KauraPLL</span><span class="p">:</span> <span class="n">sienna_kaura_pll_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">LCCControlMode</span><span class="p">:</span> <span class="n">sienna_lcc_control_mode_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">LCFilter</span><span class="p">:</span> <span class="n">sienna_lc_filter_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">LCLFilter</span><span class="p">:</span> <span class="n">sienna_lcl_filter_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">Line</span><span class="p">:</span> <span class="n">sienna_line_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">LinearFunctionData</span><span class="p">:</span> <span class="n">sienna_linear_function_data_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">LoadConformity</span><span class="p">:</span> <span class="n">sienna_load_conformity_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">LoadCost</span><span class="p">:</span> <span class="n">sienna_load_cost_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">LoadZone</span><span class="p">:</span> <span class="n">sienna_load_zone_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">LossCurve</span><span class="p">:</span> <span class="n">sienna_loss_curve_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">LossValueCurve</span><span class="p">:</span> <span class="n">sienna_loss_value_curve_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">MagnitudeOutputCurrentLimiter</span><span class="p">:</span> <span class="n">sienna_magnitude_output_current_limiter_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">MarconatoMachine</span><span class="p">:</span> <span class="n">sienna_marconato_machine_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">MarketBidCost</span><span class="p">:</span> <span class="n">sienna_market_bid_cost_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">MarketBidTimeSeriesCost</span><span class="p">:</span> <span class="n">sienna_market_bid_time_series_cost_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">MarketStage</span><span class="p">:</span> <span class="n">sienna_market_stage_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">MassUnit</span><span class="p">:</span> <span class="n">sienna_mass_unit_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">MaximumCapacityRequirements</span><span class="p">:</span> <span class="n">sienna_maximum_capacity_requirements_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">MinMax</span><span class="p">:</span> <span class="n">sienna_min_max_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">MinMaxByKey</span><span class="p">:</span> <span class="n">sienna_min_max_by_key_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">MinimumCapacityRequirements</span><span class="p">:</span> <span class="n">sienna_minimum_capacity_requirements_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">MotorLoad</span><span class="p">:</span> <span class="n">sienna_motor_load_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">NodalACTransportTechnology</span><span class="p">:</span> <span class="n">sienna_nodal_ac_transport_technology_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">NodalHVDCTransportTechnology</span><span class="p">:</span> <span class="n">sienna_nodal_hvdc_transport_technology_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">NonSequentialTimeSeries</span><span class="p">:</span> <span class="n">sienna_non_sequential_time_series_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">OfflineReserve</span><span class="p">:</span> <span class="n">sienna_offline_reserve_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">OneDOneQMachine</span><span class="p">:</span> <span class="n">sienna_one_d_one_q_machine_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">OnlineReserve</span><span class="p">:</span> <span class="n">sienna_online_reserve_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">OperationalFlowLimit</span><span class="p">:</span> <span class="n">sienna_operational_flow_limit_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">OperationalStates</span><span class="p">:</span> <span class="n">sienna_operational_states_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">OutageFactors</span><span class="p">:</span> <span class="n">sienna_outage_factors_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">OwnerCategory</span><span class="p">:</span> <span class="n">sienna_owner_category_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">PIDGOV</span><span class="p">:</span> <span class="n">sienna_pidgov_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">PSS2A</span><span class="p">:</span> <span class="n">sienna_pss2_a_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">PSS2B</span><span class="p">:</span> <span class="n">sienna_pss2_b_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">PSS2C</span><span class="p">:</span> <span class="n">sienna_pss2_c_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">PSSFixed</span><span class="p">:</span> <span class="n">sienna_pss_fixed_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">PSSSimple</span><span class="p">:</span> <span class="n">sienna_pss_simple_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">Period</span><span class="p">:</span> <span class="n">sienna_period_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">PiecewiseLinearData</span><span class="p">:</span> <span class="n">sienna_piecewise_linear_data_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">PiecewiseStepData</span><span class="p">:</span> <span class="n">sienna_piecewise_step_data_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">PlannedOutage</span><span class="p">:</span> <span class="n">sienna_planned_outage_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">PlantAssociation</span><span class="p">:</span> <span class="n">sienna_plant_association_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">PointToPointBid</span><span class="p">:</span> <span class="n">sienna_point_to_point_bid_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">PollutantType</span><span class="p">:</span> <span class="n">sienna_pollutant_type_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">PortfolioFinancialData</span><span class="p">:</span> <span class="n">sienna_portfolio_financial_data_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">PowerLoad</span><span class="p">:</span> <span class="n">sienna_power_load_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">PrimeMovers</span><span class="p">:</span> <span class="n">sienna_prime_movers_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">PriorityOutputCurrentLimiter</span><span class="p">:</span> <span class="n">sienna_priority_output_current_limiter_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">Probabilistic</span><span class="p">:</span> <span class="n">sienna_probabilistic_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ProductionVariableCostCurve</span><span class="p">:</span> <span class="n">sienna_production_variable_cost_curve_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">QuadraticFunctionData</span><span class="p">:</span> <span class="n">sienna_quadratic_function_data_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">RECurrentControlB</span><span class="p">:</span> <span class="n">sienna_re_current_control_b_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">RLFilter</span><span class="p">:</span> <span class="n">sienna_rl_filter_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ReactivePowerDroop</span><span class="p">:</span> <span class="n">sienna_reactive_power_droop_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ReactivePowerPI</span><span class="p">:</span> <span class="n">sienna_reactive_power_pi_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ReactivePowerSharing</span><span class="p">:</span> <span class="n">sienna_reactive_power_sharing_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ReactiveRenewableControllerAB</span><span class="p">:</span> <span class="n">sienna_reactive_renewable_controller_ab_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ReactiveVirtualOscillator</span><span class="p">:</span> <span class="n">sienna_reactive_virtual_oscillator_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ReducedOrderPLL</span><span class="p">:</span> <span class="n">sienna_reduced_order_pll_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">RenewableDispatch</span><span class="p">:</span> <span class="n">sienna_renewable_dispatch_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">RenewableEnergyConverterTypeA</span><span class="p">:</span> <span class="n">sienna_renewable_energy_converter_type_a_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">RenewableEnergyVoltageConverterTypeA</span><span class="p">:</span> <span class="n">sienna_renewable_energy_voltage_converter_type_a_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">RenewableGenerationCost</span><span class="p">:</span> <span class="n">sienna_renewable_generation_cost_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">RenewableNonDispatch</span><span class="p">:</span> <span class="n">sienna_renewable_non_dispatch_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">RenewablePowerPlant</span><span class="p">:</span> <span class="n">sienna_renewable_power_plant_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">RequirementAssociation</span><span class="p">:</span> <span class="n">sienna_requirement_association_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ReserveDirection</span><span class="p">:</span> <span class="n">sienna_reserve_direction_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ReservoirLocation</span><span class="p">:</span> <span class="n">sienna_reservoir_location_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">RetirementPotential</span><span class="p">:</span> <span class="n">sienna_retirement_potential_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">RetrofitPotential</span><span class="p">:</span> <span class="n">sienna_retrofit_potential_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">RoundRotorExponential</span><span class="p">:</span> <span class="n">sienna_round_rotor_exponential_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">RoundRotorMachine</span><span class="p">:</span> <span class="n">sienna_round_rotor_machine_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">RoundRotorQuadratic</span><span class="p">:</span> <span class="n">sienna_round_rotor_quadratic_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SCRX</span><span class="p">:</span> <span class="n">sienna_scrx_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SEXS</span><span class="p">:</span> <span class="n">sienna_sexs_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ST6B</span><span class="p">:</span> <span class="n">sienna_st6_b_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ST8C</span><span class="p">:</span> <span class="n">sienna_st8_c_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">STAB1</span><span class="p">:</span> <span class="n">sienna_stab1_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SalientPoleExponential</span><span class="p">:</span> <span class="n">sienna_salient_pole_exponential_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SalientPoleMachine</span><span class="p">:</span> <span class="n">sienna_salient_pole_machine_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SalientPoleQuadratic</span><span class="p">:</span> <span class="n">sienna_salient_pole_quadratic_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SaturationOutputCurrentLimiter</span><span class="p">:</span> <span class="n">sienna_saturation_output_current_limiter_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SauerPaiMachine</span><span class="p">:</span> <span class="n">sienna_sauer_pai_machine_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">Scenarios</span><span class="p">:</span> <span class="n">sienna_scenarios_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SeriesCompensator</span><span class="p">:</span> <span class="n">sienna_series_compensator_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SeriesCompensatorControlMode</span><span class="p">:</span> <span class="n">sienna_series_compensator_control_mode_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ServiceAssociation</span><span class="p">:</span> <span class="n">sienna_service_association_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ShiftablePowerLoad</span><span class="p">:</span> <span class="n">sienna_shiftable_power_load_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ShuntAdmittanceUnitBasis</span><span class="p">:</span> <span class="n">sienna_shunt_admittance_unit_basis_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SimpleAFMachine</span><span class="p">:</span> <span class="n">sienna_simple_af_machine_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SimpleFullMachine</span><span class="p">:</span> <span class="n">sienna_simple_full_machine_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SimpleMarconatoMachine</span><span class="p">:</span> <span class="n">sienna_simple_marconato_machine_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SingleMass</span><span class="p">:</span> <span class="n">sienna_single_mass_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SingleTimeSeries</span><span class="p">:</span> <span class="n">sienna_single_time_series_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">Source</span><span class="p">:</span> <span class="n">sienna_source_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">StandardLoad</span><span class="p">:</span> <span class="n">sienna_standard_load_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">StartUpShutDown</span><span class="p">:</span> <span class="n">sienna_start_up_shut_down_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">StartUpStages</span><span class="p">:</span> <span class="n">sienna_start_up_stages_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SteamTurbineGov1</span><span class="p">:</span> <span class="n">sienna_steam_turbine_gov1_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">StorageCapitalCost</span><span class="p">:</span> <span class="n">sienna_storage_capital_cost_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">StorageCost</span><span class="p">:</span> <span class="n">sienna_storage_cost_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">StorageTech</span><span class="p">:</span> <span class="n">sienna_storage_tech_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">StorageTechnology</span><span class="p">:</span> <span class="n">sienna_storage_technology_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">Substation</span><span class="p">:</span> <span class="n">sienna_substation_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SupplementalAttributeAssociation</span><span class="p">:</span> <span class="n">sienna_supplemental_attribute_association_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SupplyTechnology</span><span class="p">:</span> <span class="n">sienna_supply_technology_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SwitchedAdmittance</span><span class="p">:</span> <span class="n">sienna_switched_admittance_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SwitchedAdmittanceControlMode</span><span class="p">:</span> <span class="n">sienna_switched_admittance_control_mode_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">SynchronousCondenser</span><span class="p">:</span> <span class="n">sienna_synchronous_condenser_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TGFixed</span><span class="p">:</span> <span class="n">sienna_tg_fixed_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TGSimple</span><span class="p">:</span> <span class="n">sienna_tg_simple_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TGTypeI</span><span class="p">:</span> <span class="n">sienna_tg_type_i_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TGTypeII</span><span class="p">:</span> <span class="n">sienna_tg_type_ii_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TModelHVDCLine</span><span class="p">:</span> <span class="n">sienna_t_model_hvdc_line_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TechnologyFinancialData</span><span class="p">:</span> <span class="n">sienna_technology_financial_data_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ThermalFuels</span><span class="p">:</span> <span class="n">sienna_thermal_fuels_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ThermalGenerationCost</span><span class="p">:</span> <span class="n">sienna_thermal_generation_cost_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ThermalMultiStart</span><span class="p">:</span> <span class="n">sienna_thermal_multi_start_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ThermalPowerPlant</span><span class="p">:</span> <span class="n">sienna_thermal_power_plant_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ThermalStandard</span><span class="p">:</span> <span class="n">sienna_thermal_standard_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ThreeWindingTransformer</span><span class="p">:</span> <span class="n">sienna_three_winding_transformer_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ThreeWindingTransformerShuntLocation</span><span class="p">:</span> <span class="n">sienna_three_winding_transformer_shunt_location_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TimeReference</span><span class="p">:</span> <span class="n">sienna_time_reference_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TimeSeriesAssociation</span><span class="p">:</span> <span class="n">sienna_time_series_association_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TimeSeriesAverageRateCurve</span><span class="p">:</span> <span class="n">sienna_time_series_average_rate_curve_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TimeSeriesFeatureValue</span><span class="p">:</span> <span class="n">sienna_time_series_feature_value_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TimeSeriesFeatures</span><span class="p">:</span> <span class="n">sienna_time_series_features_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TimeSeriesIncrementalCurve</span><span class="p">:</span> <span class="n">sienna_time_series_incremental_curve_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TimeSeriesInputOutputCurve</span><span class="p">:</span> <span class="n">sienna_time_series_input_output_curve_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TimeSeriesLinearFunctionData</span><span class="p">:</span> <span class="n">sienna_time_series_linear_function_data_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TimeSeriesPiecewiseLinearData</span><span class="p">:</span> <span class="n">sienna_time_series_piecewise_linear_data_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TimeSeriesPiecewiseStepData</span><span class="p">:</span> <span class="n">sienna_time_series_piecewise_step_data_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TimeSeriesQuadraticFunctionData</span><span class="p">:</span> <span class="n">sienna_time_series_quadratic_function_data_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TradingHub</span><span class="p">:</span> <span class="n">sienna_trading_hub_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TradingHubAssociation</span><span class="p">:</span> <span class="n">sienna_trading_hub_association_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TransformerCircuit</span><span class="p">:</span> <span class="n">sienna_transformer_circuit_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TransformerControlObjective</span><span class="p">:</span> <span class="n">sienna_transformer_control_objective_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TransmissionInterface</span><span class="p">:</span> <span class="n">sienna_transmission_interface_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TurbinePump</span><span class="p">:</span> <span class="n">sienna_turbine_pump_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TwoDimensionalFunctionPoint</span><span class="p">:</span> <span class="n">sienna_two_dimensional_function_point_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TwoTerminalGenericHVDCLine</span><span class="p">:</span> <span class="n">sienna_two_terminal_generic_hvdc_line_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TwoTerminalLCCLine</span><span class="p">:</span> <span class="n">sienna_two_terminal_lcc_line_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TwoTerminalVSCLine</span><span class="p">:</span> <span class="n">sienna_two_terminal_vsc_line_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TwoWindingTransformer</span><span class="p">:</span> <span class="n">sienna_two_winding_transformer_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">TwoWindingTransformerShuntLocation</span><span class="p">:</span> <span class="n">sienna_two_winding_transformer_shunt_location_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">UnitSystem</span><span class="p">:</span> <span class="n">sienna_unit_system_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">UpDown</span><span class="p">:</span> <span class="n">sienna_up_down_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">VSCACControlModes</span><span class="p">:</span> <span class="n">sienna_vscac_control_modes_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">VSCDCControlModes</span><span class="p">:</span> <span class="n">sienna_vscdc_control_modes_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ValueCurve</span><span class="p">:</span> <span class="n">sienna_value_curve_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">VirtualInertia</span><span class="p">:</span> <span class="n">sienna_virtual_inertia_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">VirtualParticipant</span><span class="p">:</span> <span class="n">sienna_virtual_participant_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">VoltageControlAssociation</span><span class="p">:</span> <span class="n">sienna_voltage_control_association_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">VoltageControlTerminal</span><span class="p">:</span> <span class="n">sienna_voltage_control_terminal_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">VoltageDroopControl</span><span class="p">:</span> <span class="n">sienna_voltage_droop_control_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">VoltageModeControl</span><span class="p">:</span> <span class="n">sienna_voltage_mode_control_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">VoltageUnitBasis</span><span class="p">:</span> <span class="n">sienna_voltage_unit_basis_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">WPIDHY</span><span class="p">:</span> <span class="n">sienna_wpidhy_to_json</span><span class="p">,</span>
+        <span class="n">SiennaObjectKind</span><span class="o">.</span><span class="n">ZeroOrderBESS</span><span class="p">:</span> <span class="n">sienna_zero_order_bess_to_json</span><span class="p">,</span>
+    <span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="write_sienna_schema_object">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.writer_registry.write_sienna_schema_object">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_sienna_schema_object</span><span class="p">(</span><span class="n">kind</span><span class="p">:</span> <span class="n">SiennaObjectKind</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Write one fixed-slot object with its declared schema writer.</span>
+
+<span class="sd">    :param kind: Expected Sienna schema kind.</span>
+<span class="sd">    :param value: Fixed-slot model for that kind.</span>
+<span class="sd">    :return: JSON-compatible wire value.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">writer</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">object</span><span class="p">],</span> <span class="nb">object</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">get_sienna_object_writers</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">writer</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No Sienna writer is registered for </span><span class="si">{</span><span class="n">kind</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">writer</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="write_sienna_schema_union">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.writer_registry.write_sienna_schema_union">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_sienna_schema_union</span><span class="p">(</span><span class="n">kinds</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">SiennaObjectKind</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">value</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Write one nested union through the matching declared schema writer.</span>
+
+<span class="sd">    :param kinds: Schema kinds permitted by the enclosing ``oneOf`` field.</span>
+<span class="sd">    :param value: Typed nested object.</span>
+<span class="sd">    :return: JSON-compatible nested value.</span>
+<span class="sd">    :raises ValueError: When no declared writer accepts the object.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">errors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="n">SiennaObjectKind</span>
+    <span class="k">for</span> <span class="n">kind</span> <span class="ow">in</span> <span class="n">kinds</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">write_sienna_schema_object</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">AttributeError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">))</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Nested Sienna union has no matching writer for </span><span class="si">{</span><span class="n">kinds</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">errors</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

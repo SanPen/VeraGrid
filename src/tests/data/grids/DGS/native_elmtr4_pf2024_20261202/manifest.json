@@ -1,0 +1,667 @@
+{
+  "project": "VeraGrid Native ElmTr4 20261202",
+  "cases": [
+    {
+      "label": "neutral",
+      "taps": {
+        "h0": 0,
+        "l1": 0,
+        "l2": 0,
+        "l3": 0
+      },
+      "lf_code": 0,
+      "load_flow": {
+        "h0": {
+          "voltage_pu": 1.0,
+          "angle_deg": 0.0,
+          "p_mw": 10.073550599794682,
+          "q_mvar": 5.150328854537562
+        },
+        "l1": {
+          "voltage_pu": 0.9439320476615396,
+          "angle_deg": -6.618353593587488,
+          "p_mw": -6.000000009761714,
+          "q_mvar": -1.999999999944063
+        },
+        "l2": {
+          "voltage_pu": 0.9179301637824153,
+          "angle_deg": -10.325183938967832,
+          "p_mw": -3.000000009220418,
+          "q_mvar": -0.9999999998104103
+        },
+        "l3": {
+          "voltage_pu": 0.8832141848217554,
+          "angle_deg": -16.97910907760644,
+          "p_mw": -1.0000000086352796,
+          "q_mvar": -0.30000001138375065
+        }
+      },
+      "export_code": 0,
+      "runs": [
+        {
+          "disturbed": false,
+          "lf_code": 0,
+          "inc_code": 0,
+          "sim_code": 0,
+          "indices": [
+            9,
+            11,
+            0,
+            10,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "samples": 501
+        },
+        {
+          "disturbed": true,
+          "lf_code": 0,
+          "inc_code": 0,
+          "sim_code": 0,
+          "indices": [
+            9,
+            11,
+            0,
+            10,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "samples": 503
+        }
+      ],
+      "messages": [
+        "info - Writing tables...",
+        "info - Done. Data has been successfully exported to 'C:\\ProgramData\\eRoots\\ComputeGateway\\jobs\\bebb07d4b78a4bdc9a107eb3b6a3548a\\output\\neutral.dgs'.",
+        "info - '\\PC.IntUser\\VeraGrid Native ElmTr4 20261202.IntPrj\\Study Cases.IntPrjfolder\\Study Case.IntCase\\Results.ElmRes': Data deleted",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Load flow iteration: 4",
+        "info - Newton-Raphson converged with 4 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Element 'External Grid' is reference in 50.0 Hz-system",
+        "info - (t=000:000 ms) Initial conditions calculated.",
+        "info - (t=500:000 ms) Simulation successfully executed.",
+        "info - '\\PC.IntUser\\VeraGrid Native ElmTr4 20261202.IntPrj\\Study Cases.IntPrjfolder\\Study Case.IntCase\\Results.ElmRes': Data deleted",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Load flow iteration: 4",
+        "info - Newton-Raphson converged with 4 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Element 'External Grid' is reference in 50.0 Hz-system",
+        "info - (t=000:000 ms) Initial conditions calculated.",
+        "evt  - (t=100:000 ms) Grid\\MV Bus.ElmTerm:\n                      Short-circuit with Fault Impedance Rf = 0.000000 Ohm Xf = 100.000000 Ohm",
+        "evt  - (t=300:000 ms) Grid\\MV Bus.ElmTerm:\n                      Clear Short-Circuit. ",
+        "info - (t=500:000 ms) Simulation successfully executed."
+      ]
+    },
+    {
+      "label": "tap_h0",
+      "taps": {
+        "h0": 1,
+        "l1": 0,
+        "l2": 0,
+        "l3": 0
+      },
+      "lf_code": 0,
+      "load_flow": {
+        "h0": {
+          "voltage_pu": 1.0,
+          "angle_deg": 0.0,
+          "p_mw": 10.07535316850099,
+          "q_mvar": 5.195619679356522
+        },
+        "l1": {
+          "voltage_pu": 0.9330652552630873,
+          "angle_deg": -6.7622430962465225,
+          "p_mw": -6.000000009522747,
+          "q_mvar": -1.9999999999008726
+        },
+        "l2": {
+          "voltage_pu": 0.9066596880389911,
+          "angle_deg": -10.558391427315689,
+          "p_mw": -3.0000000089832466,
+          "q_mvar": -0.9999999996864717
+        },
+        "l3": {
+          "voltage_pu": 0.871591804604477,
+          "angle_deg": -17.3832580986149,
+          "p_mw": -1.0000000084172915,
+          "q_mvar": -0.3000000110929861
+        }
+      },
+      "export_code": 0,
+      "runs": [
+        {
+          "disturbed": false,
+          "lf_code": 0,
+          "inc_code": 0,
+          "sim_code": 0,
+          "indices": [
+            9,
+            11,
+            0,
+            10,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "samples": 501
+        },
+        {
+          "disturbed": true,
+          "lf_code": 0,
+          "inc_code": 0,
+          "sim_code": 0,
+          "indices": [
+            9,
+            11,
+            0,
+            10,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "samples": 503
+        }
+      ],
+      "messages": [
+        "info - Writing tables...",
+        "info - Done. Data has been successfully exported to 'C:\\ProgramData\\eRoots\\ComputeGateway\\jobs\\bebb07d4b78a4bdc9a107eb3b6a3548a\\output\\tap_h0.dgs'.",
+        "info - '\\PC.IntUser\\VeraGrid Native ElmTr4 20261202.IntPrj\\Study Cases.IntPrjfolder\\Study Case.IntCase\\Results.ElmRes': Data deleted",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Load flow iteration: 4",
+        "info - Newton-Raphson converged with 4 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Element 'External Grid' is reference in 50.0 Hz-system",
+        "info - (t=000:000 ms) Initial conditions calculated.",
+        "info - (t=500:000 ms) Simulation successfully executed.",
+        "info - '\\PC.IntUser\\VeraGrid Native ElmTr4 20261202.IntPrj\\Study Cases.IntPrjfolder\\Study Case.IntCase\\Results.ElmRes': Data deleted",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Load flow iteration: 4",
+        "info - Newton-Raphson converged with 4 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Element 'External Grid' is reference in 50.0 Hz-system",
+        "info - (t=000:000 ms) Initial conditions calculated.",
+        "evt  - (t=100:000 ms) Grid\\MV Bus.ElmTerm:\n                      Short-circuit with Fault Impedance Rf = 0.000000 Ohm Xf = 100.000000 Ohm",
+        "evt  - (t=300:000 ms) Grid\\MV Bus.ElmTerm:\n                      Clear Short-Circuit. ",
+        "info - (t=500:000 ms) Simulation successfully executed."
+      ]
+    },
+    {
+      "label": "tap_l1",
+      "taps": {
+        "h0": 0,
+        "l1": 1,
+        "l2": 0,
+        "l3": 0
+      },
+      "lf_code": 0,
+      "load_flow": {
+        "h0": {
+          "voltage_pu": 1.0,
+          "angle_deg": 0.0,
+          "p_mw": 10.073550599982676,
+          "q_mvar": 5.15032885430678
+        },
+        "l1": {
+          "voltage_pu": 0.9533713681421158,
+          "angle_deg": -6.618353593712065,
+          "p_mw": -6.000000009935463,
+          "q_mvar": -1.9999999999392704
+        },
+        "l2": {
+          "voltage_pu": 0.9179301637896692,
+          "angle_deg": -10.325183939087127,
+          "p_mw": -3.000000009208141,
+          "q_mvar": -0.9999999997579552
+        },
+        "l3": {
+          "voltage_pu": 0.883214184837741,
+          "angle_deg": -16.9791090777653,
+          "p_mw": -1.0000000086609513,
+          "q_mvar": -0.3000000112090829
+        }
+      },
+      "export_code": 0,
+      "runs": [
+        {
+          "disturbed": false,
+          "lf_code": 0,
+          "inc_code": 0,
+          "sim_code": 0,
+          "indices": [
+            9,
+            11,
+            0,
+            10,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "samples": 501
+        },
+        {
+          "disturbed": true,
+          "lf_code": 0,
+          "inc_code": 0,
+          "sim_code": 0,
+          "indices": [
+            9,
+            11,
+            0,
+            10,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "samples": 503
+        }
+      ],
+      "messages": [
+        "info - Writing tables...",
+        "info - Done. Data has been successfully exported to 'C:\\ProgramData\\eRoots\\ComputeGateway\\jobs\\bebb07d4b78a4bdc9a107eb3b6a3548a\\output\\tap_l1.dgs'.",
+        "info - '\\PC.IntUser\\VeraGrid Native ElmTr4 20261202.IntPrj\\Study Cases.IntPrjfolder\\Study Case.IntCase\\Results.ElmRes': Data deleted",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Load flow iteration: 4",
+        "info - Newton-Raphson converged with 4 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Element 'External Grid' is reference in 50.0 Hz-system",
+        "info - (t=000:000 ms) Initial conditions calculated.",
+        "info - (t=500:000 ms) Simulation successfully executed.",
+        "info - '\\PC.IntUser\\VeraGrid Native ElmTr4 20261202.IntPrj\\Study Cases.IntPrjfolder\\Study Case.IntCase\\Results.ElmRes': Data deleted",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Load flow iteration: 4",
+        "info - Newton-Raphson converged with 4 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Element 'External Grid' is reference in 50.0 Hz-system",
+        "info - (t=000:000 ms) Initial conditions calculated.",
+        "evt  - (t=100:000 ms) Grid\\MV Bus.ElmTerm:\n                      Short-circuit with Fault Impedance Rf = 0.000000 Ohm Xf = 100.000000 Ohm",
+        "evt  - (t=300:000 ms) Grid\\MV Bus.ElmTerm:\n                      Clear Short-Circuit. ",
+        "info - (t=500:000 ms) Simulation successfully executed."
+      ]
+    },
+    {
+      "label": "tap_l2",
+      "taps": {
+        "h0": 0,
+        "l1": 0,
+        "l2": 1,
+        "l3": 0
+      },
+      "lf_code": 0,
+      "load_flow": {
+        "h0": {
+          "voltage_pu": 1.0,
+          "angle_deg": 0.0,
+          "p_mw": 10.073550599983179,
+          "q_mvar": 5.150328854588236
+        },
+        "l1": {
+          "voltage_pu": 0.9439320476614049,
+          "angle_deg": -6.618353593732993,
+          "p_mw": -6.000000009760757,
+          "q_mvar": -1.9999999999447349
+        },
+        "l2": {
+          "voltage_pu": 0.927109465420066,
+          "angle_deg": -10.32518393927661,
+          "p_mw": -3.000000009371661,
+          "q_mvar": -0.9999999998251742
+        },
+        "l3": {
+          "voltage_pu": 0.8832141848236644,
+          "angle_deg": -16.9791090780768,
+          "p_mw": -1.0000000086699325,
+          "q_mvar": -0.3000000113370663
+        }
+      },
+      "export_code": 0,
+      "runs": [
+        {
+          "disturbed": false,
+          "lf_code": 0,
+          "inc_code": 0,
+          "sim_code": 0,
+          "indices": [
+            9,
+            11,
+            0,
+            10,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "samples": 501
+        },
+        {
+          "disturbed": true,
+          "lf_code": 0,
+          "inc_code": 0,
+          "sim_code": 0,
+          "indices": [
+            9,
+            11,
+            0,
+            10,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "samples": 503
+        }
+      ],
+      "messages": [
+        "info - Writing tables...",
+        "info - Done. Data has been successfully exported to 'C:\\ProgramData\\eRoots\\ComputeGateway\\jobs\\bebb07d4b78a4bdc9a107eb3b6a3548a\\output\\tap_l2.dgs'.",
+        "info - '\\PC.IntUser\\VeraGrid Native ElmTr4 20261202.IntPrj\\Study Cases.IntPrjfolder\\Study Case.IntCase\\Results.ElmRes': Data deleted",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Load flow iteration: 4",
+        "info - Newton-Raphson converged with 4 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Element 'External Grid' is reference in 50.0 Hz-system",
+        "info - (t=000:000 ms) Initial conditions calculated.",
+        "info - (t=500:000 ms) Simulation successfully executed.",
+        "info - '\\PC.IntUser\\VeraGrid Native ElmTr4 20261202.IntPrj\\Study Cases.IntPrjfolder\\Study Case.IntCase\\Results.ElmRes': Data deleted",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Load flow iteration: 4",
+        "info - Newton-Raphson converged with 4 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Element 'External Grid' is reference in 50.0 Hz-system",
+        "info - (t=000:000 ms) Initial conditions calculated.",
+        "evt  - (t=100:000 ms) Grid\\MV Bus.ElmTerm:\n                      Short-circuit with Fault Impedance Rf = 0.000000 Ohm Xf = 100.000000 Ohm",
+        "evt  - (t=300:000 ms) Grid\\MV Bus.ElmTerm:\n                      Clear Short-Circuit. ",
+        "info - (t=500:000 ms) Simulation successfully executed."
+      ]
+    },
+    {
+      "label": "tap_l3",
+      "taps": {
+        "h0": 0,
+        "l1": 0,
+        "l2": 0,
+        "l3": 1
+      },
+      "lf_code": 0,
+      "load_flow": {
+        "h0": {
+          "voltage_pu": 1.0,
+          "angle_deg": 0.0,
+          "p_mw": 10.073550599977649,
+          "q_mvar": 5.150328854787066
+        },
+        "l1": {
+          "voltage_pu": 0.9439320476580307,
+          "angle_deg": -6.618353593775472,
+          "p_mw": -6.000000009770925,
+          "q_mvar": -1.9999999999478542
+        },
+        "l2": {
+          "voltage_pu": 0.9179301637767551,
+          "angle_deg": -10.325183939319666,
+          "p_mw": -3.0000000092460226,
+          "q_mvar": -0.9999999998269957
+        },
+        "l3": {
+          "voltage_pu": 0.8920463266594494,
+          "angle_deg": -16.97910907847241,
+          "p_mw": -1.0000000087773662,
+          "q_mvar": -0.30000001146768945
+        }
+      },
+      "export_code": 0,
+      "runs": [
+        {
+          "disturbed": false,
+          "lf_code": 0,
+          "inc_code": 0,
+          "sim_code": 0,
+          "indices": [
+            9,
+            11,
+            0,
+            10,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "samples": 501
+        },
+        {
+          "disturbed": true,
+          "lf_code": 0,
+          "inc_code": 0,
+          "sim_code": 0,
+          "indices": [
+            9,
+            11,
+            0,
+            10,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "samples": 503
+        }
+      ],
+      "messages": [
+        "info - Writing tables...",
+        "info - Done. Data has been successfully exported to 'C:\\ProgramData\\eRoots\\ComputeGateway\\jobs\\bebb07d4b78a4bdc9a107eb3b6a3548a\\output\\tap_l3.dgs'.",
+        "info - '\\PC.IntUser\\VeraGrid Native ElmTr4 20261202.IntPrj\\Study Cases.IntPrjfolder\\Study Case.IntCase\\Results.ElmRes': Data deleted",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Load flow iteration: 4",
+        "info - Newton-Raphson converged with 4 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Element 'External Grid' is reference in 50.0 Hz-system",
+        "info - (t=000:000 ms) Initial conditions calculated.",
+        "info - (t=500:000 ms) Simulation successfully executed.",
+        "info - '\\PC.IntUser\\VeraGrid Native ElmTr4 20261202.IntPrj\\Study Cases.IntPrjfolder\\Study Case.IntCase\\Results.ElmRes': Data deleted",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Load flow iteration: 4",
+        "info - Newton-Raphson converged with 4 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Element 'External Grid' is reference in 50.0 Hz-system",
+        "info - (t=000:000 ms) Initial conditions calculated.",
+        "evt  - (t=100:000 ms) Grid\\MV Bus.ElmTerm:\n                      Short-circuit with Fault Impedance Rf = 0.000000 Ohm Xf = 100.000000 Ohm",
+        "evt  - (t=300:000 ms) Grid\\MV Bus.ElmTerm:\n                      Clear Short-Circuit. ",
+        "info - (t=500:000 ms) Simulation successfully executed."
+      ]
+    }
+  ],
+  "rejected_attributes": [],
+  "terminals": {
+    "h0": "HV Bus",
+    "l1": "MV Bus",
+    "l2": "10kV Bus",
+    "l3": "LV Bus"
+  },
+  "type_values": {
+    "sn_h0": 20.0,
+    "un_h0": 110.0,
+    "ntapmin_h0": -2,
+    "ntapmax_h0": 2,
+    "dutap_h0": 1.0,
+    "sn_l1": 10.0,
+    "un_l1": 33.0,
+    "ntapmin_l1": -2,
+    "ntapmax_l1": 2,
+    "dutap_l1": 1.0,
+    "sn_l2": 5.0,
+    "un_l2": 10.0,
+    "ntapmin_l2": -2,
+    "ntapmax_l2": 2,
+    "dutap_l2": 1.0,
+    "sn_l3": 2.0,
+    "un_l3": 0.4000000059604645,
+    "ntapmin_l3": -2,
+    "ntapmax_l3": 2,
+    "dutap_l3": 1.0,
+    "uk_h0l1": 10.0,
+    "pcu_h0l1": 40.0,
+    "uk_h0l2": 12.0,
+    "pcu_h0l2": 25.0,
+    "uk_h0l3": 14.0,
+    "pcu_h0l3": 12.0,
+    "uk_l1l2": 6.0,
+    "pcu_l1l2": 15.0,
+    "uk_l1l3": 9.0,
+    "pcu_l1l3": 8.0,
+    "uk_l2l3": 7.0,
+    "pcu_l2l3": 6.0
+  },
+  "definition_monitors": {
+    "ElmTr4": "created",
+    "ElmTr4_vars": 310,
+    "TypTr4": "created",
+    "TypTr4_vars": 463
+  }
+}

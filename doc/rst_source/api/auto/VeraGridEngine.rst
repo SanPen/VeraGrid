@@ -15,6 +15,7 @@ Subpackages
    VeraGridEngine.Templates
    VeraGridEngine.Topology
    VeraGridEngine.Utils
+   VeraGridEngine.data
 
 Submodules
 ----------
@@ -47,14 +48,6 @@ VeraGridEngine.enumerations module
 ----------------------------------
 
 .. automodule:: VeraGridEngine.enumerations
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
-VeraGridEngine.setup module
----------------------------
-
-.. automodule:: VeraGridEngine.setup
    :members:
    :show-inheritance:
    :undoc-members:

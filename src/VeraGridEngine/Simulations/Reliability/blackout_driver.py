@@ -13,7 +13,7 @@ from VeraGridEngine.Simulations.Stochastic.stochastic_power_flow_driver import S
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at, NumericalCircuit
 from VeraGridEngine.enumerations import SimulationTypes, CascadeType
-from VeraGridEngine.Simulations.driver_template import DriverTemplate
+from VeraGridEngine.Simulations.driver_template import SimulationDriverTemplate
 
 
 class CascadingReportElement:
@@ -84,9 +84,10 @@ class CascadingResults:
         pass
 
 
-class CascadingDriver(DriverTemplate):
+class CascadingDriver(SimulationDriverTemplate):
     __slots__ = (
         "options",
+        "scn_idx",
         "triggering_idx",
         "current_step",
         "max_additional_islands",
@@ -99,22 +100,26 @@ class CascadingDriver(DriverTemplate):
 
     # TODO: re-make this simulation class
 
-    def __init__(self, grid: MultiCircuit, options: PowerFlowOptions, triggering_idx=None, max_additional_islands=1,
+    def __init__(self, grid: MultiCircuit, options: PowerFlowOptions, scn_idx: int,
+                 triggering_idx=None, max_additional_islands=1,
                  cascade_type_: CascadeType = CascadeType.LatinHypercube, n_lhs_samples_=1000):
         """
         Constructor
         Args:
             grid: MultiCircuit instance to cascade
             options: Power flow Options
+            scn_idx: int,
             triggering_idx: branch indices to trigger first
             max_additional_islands: number of islands that shall be formed to consider a blackout
             cascade_type_: Cascade simulation kind
             n_lhs_samples_: number of latin hypercube samples if using LHS cascade
+            scn_idx: Stochastic scenario column to simulate
         """
 
-        DriverTemplate.__init__(self, grid=grid)
+        SimulationDriverTemplate.__init__(self, grid=grid)
 
         self.options = options
+        self.scn_idx: int = scn_idx
 
         self.triggering_idx = triggering_idx
 
@@ -210,15 +215,20 @@ class CascadingDriver(DriverTemplate):
 
         # initialize the simulator
         if self.cascade_type is CascadeType.PowerFlow:
-            model_simulator = PowerFlowDriver(self.grid, self.options)
+            model_simulator = PowerFlowDriver(grid=self.grid,
+                                              options=self.options,
+)
 
         elif self.cascade_type is CascadeType.LatinHypercube:
-            model_simulator = StochasticPowerFlowDriver(self.grid,
-                                                        self.options,
-                                                        sampling_points=self.n_lhs_samples)
+            model_simulator = StochasticPowerFlowDriver(grid=self.grid,
+                                                        options=self.options,
+                                                        sampling_points=self.n_lhs_samples,
+                                                        scn_idx=self.scn_idx)
 
         else:
-            model_simulator = PowerFlowDriver(self.grid, self.options)
+            model_simulator = PowerFlowDriver(grid=self.grid,
+                                              options=self.options,
+)
 
         # For every circuit, run a power flow
         # for c in self.grid.circuits:
@@ -255,22 +265,30 @@ class CascadingDriver(DriverTemplate):
 
         # compile
         # print('Compiling...', end='')
-        nc = compile_numerical_circuit_at(self.grid, t_idx=None, logger=self.logger)
+        nc = compile_numerical_circuit_at(self.grid,
+                                          scn_idx=self.scn_idx,
+                                          t_idx=None,
+                                          logger=self.logger)
         calculation_inputs = nc.split_into_islands(ignore_single_node_islands=self.options.ignore_single_node_islands)
 
         self.results = CascadingResults(self.cascade_type)
 
         # initialize the simulator
         if self.cascade_type is CascadeType.PowerFlow:
-            model_simulator = PowerFlowDriver(self.grid, self.options)
+            model_simulator = PowerFlowDriver(grid=self.grid,
+                                              options=self.options,
+)
 
         elif self.cascade_type is CascadeType.LatinHypercube:
-            model_simulator = StochasticPowerFlowDriver(self.grid,
-                                                        self.options,
-                                                        sampling_points=self.n_lhs_samples)
+            model_simulator = StochasticPowerFlowDriver(grid=self.grid,
+                                                        options=self.options,
+                                                        sampling_points=self.n_lhs_samples,
+                                                        scn_idx=self.scn_idx)
 
         else:
-            model_simulator = PowerFlowDriver(self.grid, self.options)
+            model_simulator = PowerFlowDriver(grid=self.grid,
+                                              options=self.options,
+)
 
         self.report_progress(0.0)
         self.report_text('Running cascading failure...')

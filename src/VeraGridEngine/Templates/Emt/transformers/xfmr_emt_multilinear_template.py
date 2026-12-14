@@ -10,7 +10,7 @@ from typing import Dict
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
-from VeraGridEngine.Templates.Emt.transformers.xfmr_emt_template import _project_currents
+from VeraGridEngine.Templates.Emt.transformers.xfmr_emt_template import project_currents
 from VeraGridEngine.Utils.Symbolic.block import Expr, Var
 from VeraGridEngine.enumerations import DeviceType, ParamPowerFlowReferenceType, VarPowerFlowReferenceType
 
@@ -376,15 +376,15 @@ def get_xfmr_emt_template_multilinear(
     # ------------------------------------------------------------------
     # Projection of winding-frame currents to terminal-frame currents.
     # ------------------------------------------------------------------
-    i_series_from: list[Expr] = _project_currents(c_f_expr, i_leak, c0)
-    i_series_to: list[Expr] = _project_currents(c_t_expr, i_leak, c0)
+    i_series_from: list[Expr] = project_currents(c_f_expr, i_leak, c0)
+    i_series_to: list[Expr] = project_currents(c_t_expr, i_leak, c0)
 
     # Core branch referred only to the from side.
     i_core_from_w: list[Expr] = [i_mag[k] + i_loss_leg[k] for k in range(3)]
     i_core_to_w: list[Expr] = [c0, c0, c0]
 
-    i_core_from_term: list[Expr] = _project_currents(c_f_expr, i_core_from_w, c0)
-    i_core_to_term: list[Expr] = _project_currents(c_t_expr, i_core_to_w, c0)
+    i_core_from_term: list[Expr] = project_currents(c_f_expr, i_core_from_w, c0)
+    i_core_to_term: list[Expr] = project_currents(c_t_expr, i_core_to_w, c0)
 
     # ------------------------------------------------------------------
     # Algebraic equations.

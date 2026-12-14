@@ -1,5 +1,5 @@
-VeraGrid
-========
+VeraGridEngine
+==============
 
 .. toctree::
    :maxdepth: 4

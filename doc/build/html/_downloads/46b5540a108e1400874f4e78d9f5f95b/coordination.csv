@@ -1,0 +1,4 @@
+quantity,opendss_seconds,veragrid_seconds,difference_seconds
+primary clearing,0.21,0.2,-0.009999999999999981
+backup clearing,0.61,0.6,-0.010000000000000009
+coordination margin,0.4,0.39999999999999997,-5.551115123125783e-17

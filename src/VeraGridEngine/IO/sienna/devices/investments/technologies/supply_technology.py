@@ -20,6 +20,20 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data import SiennaTechnologyFinancialData
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.capital_cost import parse_sienna_capital_cost
+from VeraGridEngine.IO.sienna.devices.core.common.generic_operation_cost import parse_sienna_generic_operation_cost
+from VeraGridEngine.IO.sienna.devices.core.common.outage_factors import parse_sienna_outage_factors
+from VeraGridEngine.IO.sienna.devices.core.common.prime_movers import parse_sienna_prime_movers
+from VeraGridEngine.IO.sienna.devices.core.common.thermal_fuels import parse_sienna_thermal_fuels
+from VeraGridEngine.IO.sienna.devices.core.common.up_down import parse_sienna_up_down
+from VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data import parse_sienna_technology_financial_data
+from VeraGridEngine.IO.sienna.devices.core.common.capital_cost import sienna_capital_cost_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.generic_operation_cost import sienna_generic_operation_cost_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.outage_factors import sienna_outage_factors_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.prime_movers import sienna_prime_movers_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.thermal_fuels import sienna_thermal_fuels_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.up_down import sienna_up_down_to_json
+from VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data import sienna_technology_financial_data_to_json
 
 class SiennaSupplyTechnology(SiennaSchemaModel):
     """Expose every declared SupplyTechnology property through fixed slots."""
@@ -60,13 +74,6 @@ def parse_sienna_supply_technology(data: dict[str, Any]) -> SiennaSupplyTechnolo
     :return: Typed SupplyTechnology object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.capital_cost import parse_sienna_capital_cost
-    from VeraGridEngine.IO.sienna.devices.core.common.generic_operation_cost import parse_sienna_generic_operation_cost
-    from VeraGridEngine.IO.sienna.devices.core.common.outage_factors import parse_sienna_outage_factors
-    from VeraGridEngine.IO.sienna.devices.core.common.prime_movers import parse_sienna_prime_movers
-    from VeraGridEngine.IO.sienna.devices.core.common.thermal_fuels import parse_sienna_thermal_fuels
-    from VeraGridEngine.IO.sienna.devices.core.common.up_down import parse_sienna_up_down
-    from VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data import parse_sienna_technology_financial_data
     return SiennaSupplyTechnology(id=get_required_value(data, 'id', 'SupplyTechnology'), name=get_required_value(data, 'name', 'SupplyTechnology'), available=data.get('available', None), power_systems_type=get_required_value(data, 'power_systems_type', 'SupplyTechnology'), region=data.get('region', None), prime_mover_type=None if data.get('prime_mover_type', None) is None else parse_sienna_prime_movers(data.get('prime_mover_type', None)), fuel=None if data.get('fuel', None) is None else [parse_sienna_thermal_fuels(item) for item in data.get('fuel', None)], cofire_start_limits=data.get('cofire_start_limits', None), cofire_level_limits=data.get('cofire_level_limits', None), capital_costs=None if data.get('capital_costs', None) is None else parse_sienna_capital_cost(data.get('capital_costs', None)), operation_costs=None if data.get('operation_costs', None) is None else parse_sienna_generic_operation_cost(data.get('operation_costs', None)), unit_size=data.get('unit_size', None), capacity_limits=data.get('capacity_limits', None), outage_factor=None if data.get('outage_factor', None) is None else parse_sienna_outage_factors(data.get('outage_factor', None)), min_generation_fraction=data.get('min_generation_fraction', None), ramp_limits=None if data.get('ramp_limits', None) is None else parse_sienna_up_down(data.get('ramp_limits', None)), time_limits=None if data.get('time_limits', None) is None else parse_sienna_up_down(data.get('time_limits', None)), start_fuel_mmbtu_per_mw=data.get('start_fuel_mmbtu_per_mw', None), lifetime=data.get('lifetime', None), financial_data=parse_sienna_technology_financial_data(get_required_value(data, 'financial_data', 'SupplyTechnology')))
 
 def sienna_supply_technology_to_json(value: SiennaSupplyTechnology) -> dict[str, Any]:
@@ -75,11 +82,4 @@ def sienna_supply_technology_to_json(value: SiennaSupplyTechnology) -> dict[str,
     :param value: Typed SupplyTechnology object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.capital_cost import sienna_capital_cost_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.generic_operation_cost import sienna_generic_operation_cost_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.outage_factors import sienna_outage_factors_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.prime_movers import sienna_prime_movers_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.thermal_fuels import sienna_thermal_fuels_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.up_down import sienna_up_down_to_json
-    from VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data import sienna_technology_financial_data_to_json
     return {'id': value.id, 'name': value.name, 'available': value.available, 'power_systems_type': value.power_systems_type, 'region': value.region, 'prime_mover_type': None if value.prime_mover_type is None else sienna_prime_movers_to_json(value.prime_mover_type), 'fuel': None if value.fuel is None else [sienna_thermal_fuels_to_json(item) for item in value.fuel], 'cofire_start_limits': value.cofire_start_limits, 'cofire_level_limits': value.cofire_level_limits, 'capital_costs': None if value.capital_costs is None else sienna_capital_cost_to_json(value.capital_costs), 'operation_costs': None if value.operation_costs is None else sienna_generic_operation_cost_to_json(value.operation_costs), 'unit_size': value.unit_size, 'capacity_limits': value.capacity_limits, 'outage_factor': None if value.outage_factor is None else sienna_outage_factors_to_json(value.outage_factor), 'min_generation_fraction': value.min_generation_fraction, 'ramp_limits': None if value.ramp_limits is None else sienna_up_down_to_json(value.ramp_limits), 'time_limits': None if value.time_limits is None else sienna_up_down_to_json(value.time_limits), 'start_fuel_mmbtu_per_mw': value.start_fuel_mmbtu_per_mw, 'lifetime': value.lifetime, 'financial_data': sienna_technology_financial_data_to_json(value.financial_data)}

@@ -36,6 +36,9 @@ The following table relates which power flow controls are available in each solv
 | Local and <br/>remote <br/>AC and DC <br/>voltage control <br/>using a <br/>converter.  | ✅                  | ✅                  | ✅                       |         |                     |                   |                            |                                          |                                       |
 | Local <br/>AC and DC <br/>active power<br/> control using <br/>a converter.             | ✅                  | ✅                  | ✅                       |         |                     |                   |                            |                                          |                                       |
 | Local AC <br/>reactive power <br/>control using <br/>a converter.                       | ✅                  | ✅                  | ✅                       |         |                     |                   |                            |                                          |                                       |
+| Shunt voltage <br/>control using a <br/>STATCOM or <br/>Synchronous Compensator.        | ✅                  | ✅                  | ✅                       | ✅      | ✅                  | ✅                | ✅                         | ✅                                       | ✅                                    |
+| Shunt voltage / <br/>Q–V droop control <br/>using an SVC <br/>(Bmin/Bmax limits).       | ✅                  | ✅                  | ✅                       |         |                     |                   |                            |                                          |                                       |
+| Series active power / <br/>reactance / voltage <br/>control (UPFC, TCSC, <br/>SSSC, IPFC). | ✅              | ✅                  | ✅                       |         |                     |                   |                            | ✅                                       | ✅                                    |
 | 3-phase <br/>unbalanced.                                                                | ✅                  | ✅                  | ✅                       |         |                     |                   |                            |                                          |                                       |
 
 
@@ -66,7 +69,8 @@ specify the initial voltage guess. If selected those values are used to initiali
   Batteries participate using fixed positive-sequence P/Q or the same local U1 voltage
   control as generators, including enabled Q limits. Their connection determines the
   passive zero-sequence path, and their Z2 determines the negative-sequence response.
-  Required sequence impedances must be finite and nonzero (Z0 only for Yg).
+  Z2 and the Z0 of Yg sources must be finite. Magnitudes below 1e-12 pu
+  impose the corresponding ideal constraint U2 = 0 or U0 = 0.
   See the [DGS modelling notes](file_operations.md) for import fields and power conventions.
 - **Distributed slack**: If selected, the slack power is distributed simply among the existing generators.
 - **Control Q limits**: This is the mode of reactive power control for the generators that are set in PV mode. 
@@ -84,8 +88,116 @@ For Holomorphic embedding this is not necessary.
 - **Apply impedance tolerances**:
 - **Add report**: Inspect the results looking for violations to report in the power flow logger.
 
+---
 
+## 0. Zero-to-Hero Guide: Power Flow
 
+This section takes you from the physical intuition of steady-state AC power balance and the Newton-Raphson Jacobian to configuring controls, running single-phase or three-phase power flows, and diagnosing convergence in VeraGrid.
+
+### 0.1 Academic & Physical Foundations
+
+#### Level 1 — Why Power Flow Is Needed (Steady-State Operating Point)
+Power flow (load flow) determines the steady-state AC operating point of an electrical grid—every bus voltage magnitude $|V_i|$ and phase angle $\theta_i$, plus branch power flows, currents, and losses—given fixed load demands and generator active-power/voltage schedules. Unlike a linear circuit with fixed current sources, power-grid loads and generators specify **complex power** $S = P + jQ$, making the nodal equations inherently **non-linear**. Solving them answers whether voltages stay within statutory bounds, whether lines/transformers exceed thermal ratings, and how much active and reactive power the slack bus(es) must supply to cover network losses.
+
+#### Level 2 — Core AC Network Formulation & Bus Classification
+Using the nodal admittance matrix $Y_{\text{bus}} = G + jB \in \mathbb{C}^{n \times n}$ and complex bus voltages $V_i = |V_i| e^{j\theta_i}$, the complex current injection at bus $i$ is $I_i = \sum_{k=1}^n Y_{ik} V_k$, and the net complex power injection is $S_i = V_i I_i^* = P_i + jQ_i$:
+
+$$
+P_i(V, \theta) = |V_i| \sum_{k=1}^{n} |V_k| \left( G_{ik} \cos\theta_{ik} + B_{ik} \sin\theta_{ik} \right), \qquad Q_i(V, \theta) = |V_i| \sum_{k=1}^{n} |V_k| \left( G_{ik} \sin\theta_{ik} + B_{ik} \cos\theta_{ik} \right)
+$$
+
+where $\theta_{ik} = \theta_i - \theta_k$. Every bus in the numerical model is classified into one of three types (determining which two quantities are known and which two are solved):
+- **PQ (Load bus):** $P_i^{\text{spec}}, Q_i^{\text{spec}}$ are fixed; $|V_i|, \theta_i$ are unknown.
+- **PV (Generator/Voltage-controlled bus):** $P_i^{\text{spec}}, |V_i|^{\text{spec}}$ are fixed; $\theta_i, Q_i$ are unknown (unless $Q_i$ hits $Q_{\min}$ or $Q_{\max}$ when **Control Q limits** is enabled, converting the bus to PQ).
+- **Slack / VD (Reference bus):** $|V_i|^{\text{spec}}, \theta_i^{\text{spec}}$ are fixed; $P_i, Q_i$ are solved to absorb system losses and any generation-load mismatch.
+
+#### Level 3 — Newton-Raphson & Solver Mechanics in VeraGrid
+In polar coordinates, the power mismatch vector $\Delta F(x) = [\Delta P_{\text{pvpq}}, \, \Delta Q_{\text{pq}}]^\top = 0$ is solved iteratively by linearizing around the current iterate $x^{(k)} = [\theta_{\text{pvpq}}, |V|_{\text{pq}}]^\top$ using the AC Jacobian $J = \partial F / \partial x$:
+
+$$
+\begin{bmatrix} \Delta P \\ \Delta Q \end{bmatrix}^{(k)} = \begin{bmatrix} J_{11} & J_{12} \\ J_{21} & J_{22} \end{bmatrix}^{(k)} \begin{bmatrix} \Delta \theta \\ \Delta |V| / |V| \end{bmatrix}^{(k)}, \qquad x^{(k+1)} = x^{(k)} + \alpha^{(k)} \Delta x^{(k)}
+$$
+
+VeraGrid provides multiple solvers tailored to different grid conditioning and modeling needs:
+- **Newton-Raphson (`SolverType.NR`) & variants:** Quadratic convergence near the solution. Includes Newton-Raphson in power, in current, **Iwamoto** (optimal step multiplier $\alpha^{(k)}$ for ill-conditioned grids), **Powell Dog-leg**, and **Levenberg-Marquardt** (damped trust-region steps controlled by **Trust radius**).
+- **Holomorphic Embedding & Fast-Decoupled / Gauss-Seidel:** Non-iterative analytical continuation (Holomorphic Embedding, no angle initialization needed) or decoupled $P\text{-}\theta / Q\text{-}V$ iterations for fast screening.
+- **Linear "AC" & "DC" Approximations:** Non-iterative linearizations (with or without voltage magnitudes) for rapid screening—note that linear solvers do not enforce generator $Q$ limits, tap changers, or converter controls.
+- **3-Phase Unbalanced (`3-phase` flag):** Solves full $abc$ phase-domain equations (including neutral wire $N$, Yg/ungrounded connections, and generator $Z_2, Z_0$ sequence impedances) for unbalanced distribution networks.
+
+#### Level 4 — Time-Series, Three-Phase Unbalanced & Outer Controls
+Real grids include discrete and continuous outer controls—**Control Q limits** (node-level PV-to-PQ switching), **Control tap module** / **Control tap phase** (transformer tap changers), **Control remote voltages**, **Distributed slack**, and **Orthogonalize controls** (snapping taps and non-linear shunts to discrete steps). Enabling **Initialize angles** seeds $\theta$ from a linear power flow, while **Retry with other methods is failed** automatically falls back across solvers if Newton-Raphson diverges.
+
+For multi-period studies, VeraGrid sweeps time steps into `PowerFlowTimeSeriesResults` (2D matrices `S`, `voltage`, `Sf`, `loading`, `losses` indexed by `time_array`). For unbalanced distribution feeders, enabling **3-phase** produces `PowerFlowResults3Ph` with phase-resolved `A/B/C/N` arrays—where batteries participate with fixed positive-sequence $P/Q$ or local $U_1$ voltage control (requiring finite nonzero $Z_2$, plus $Z_0$ for `Yg` sources).
+
+#### Level 5 — Convergence & Common Pitfalls
+
+| Pitfall / Symptom | Root Cause | Fix in VeraGrid |
+| :--- | :--- | :--- |
+| **Divergence on heavily loaded or radial grids** | Flat start ($1\angle 0^\circ$) outside NR basin of attraction | Enable **Initialize angles**, **Retry with other methods is failed**, or use Iwamoto / Levenberg-Marquardt / Holomorphic Embedding. |
+| **Generator $Q$ limits violated despite `Control Q limits`** | Multiple PV generators sharing the same bus | Node-level Q control repartitions per bus; use **AC-OPF** for exact multi-generator Q dispatch. |
+| **Oscillating tap changers or shunts** | Continuous vs. discrete step hunting | Enable **Orthogonalize controls** or check tap step bounds and deadbands. |
+| **Residual stalls at `1e-3` on micro/low-MW grids** | Fixed p.u. tolerance vs. tiny power injections | Enable **Automatic precision (find)** or adjust the **Tolerance** exponent. |
+
+---
+
+### 0.2 Step-by-Step Practical Guide
+
+#### Step 1 — Checklist of Required Grid Elements
+Before running a power flow, verify your `MultiCircuit` contains:
+1. **Connected Island(s) with Slack Reference**: At least one **Slack (VD)** bus per active island (or enable **Ignore single island nodes** to treat isolated 1-bus islands as blacked out).
+2. **Buses**: Valid nominal voltages (`Vnom > 0`); optionally set `Vm0` and `Va0` if using **Use initial guess**.
+3. **Loads & Generators**: Active/reactive loads ($P, Q$) and generators ($P$, $V_{\text{set}}$, and $Q_{\min} \le Q_{\max}$).
+4. **Branches & Controls**: Lines/transformers with valid series impedance ($R, X$), shunt susceptance ($B$), thermal ratings, and any active tap/converter control setpoints.
+
+#### Step 2 — Path A: Running Power Flow via the VeraGrid GUI
+1. **Open Power Flow Settings**: Navigate to the **Power flow** settings page (`Settings` $\rightarrow$ `Power flow`).
+2. **Select Solver & Numerical Settings**:
+   - Choose **Solver** (default: **Newton-Raphson in power**).
+   - Set **Tolerance** exponent (e.g., `4` for `1e-4` p.u. or enable **Automatic precision (find)**), **Max. Iterations**, and **Trust radius**.
+3. **Configure Control Flags**:
+   - Enable **Control Q limits**, **Control tap module**, **Control tap phase**, **Control remote voltages**, or **Distributed slack** as required by your study.
+   - Enable **Initialize angles** and **Retry with other methods is failed** for robust convergence; enable **Add report** to log limit violations.
+   - Check **3-phase** only when running unbalanced $abc$ distribution studies.
+4. **Run & Inspect**: Click the **Power Flow** button in the main toolbar, then inspect bus voltages (`Vm`, `Va`), branch `loading` and `losses`, and any logged violations.
+
+#### Step 3 — Path B: Complete Python API Workflow
+```python
+import VeraGridEngine as vg
+
+# 1. Load a grid file
+grid = vg.open_file("path/to/IEEE14_from_raw.veragrid")
+
+# 2. Quick one-liner with default Newton-Raphson options
+quick_res = vg.power_flow(grid)
+print("Quick PF Converged:", quick_res.converged, "Error:", quick_res.error)
+
+# 3. Explicit configuration with PowerFlowOptions + PowerFlowDriver
+options = vg.PowerFlowOptions(
+    solver_type=vg.SolverType.NR,
+    tolerance=1e-6,
+    max_iter=25,
+    control_q=True,
+    retry_with_other_methods=True,
+    verbose=False,
+)
+driver = vg.PowerFlowDriver(grid, options)
+driver.run()
+
+# 4. Inspect Bus and Branch DataFrames + raw result arrays
+res = driver.results
+print("Converged:", res.converged, "Error:", res.error)
+print(res.get_bus_df())
+print(res.get_branch_df())
+print("Max branch loading (%):", abs(res.loading).max() * 100.0)
+```
+
+#### Step 4 — Interpreting `PowerFlowResults`
+- **`res.converged` & `res.error`**: Always check `converged == True` and `error` below your tolerance before trusting bus/branch values.
+- **`res.voltage` & `res.Sbus`**: Complex bus voltages (in p.u., converted to `Vm` and `Va` degrees in `get_bus_df()`) and net bus complex power injections (in MVA).
+- **`res.Sf`, `res.St`, `res.loading`, `res.losses`**: From/to complex branch flows, per-unit branch loading against thermal ratings, and complex $I^2 Z$ losses (`Ploss`, `Qloss` in `get_branch_df()`).
+- **3-Phase & Time-Series Variants**: For time-series runs (`PowerFlowTimeSeriesResults`), arrays gain a time dimension (`voltage`, `Sf`, `loading` as `CxMat`); for 3-phase runs (`PowerFlowResults3Ph`), inspect phase-resolved fields (`voltage_A`, `voltage_B`, `voltage_C`, `voltage_N`, `loading_A/B/C`).
+
+---
 
 <!-- BEGIN RESULTS REGISTERED PROPERTIES -->
 
@@ -599,21 +711,51 @@ At least one slack bus is required in order to solve the power flow problem.
 | PQ    | Computed | Computed | Set      | Set      |
 | PV    | Set      | Computed | Set      | Computed |
 
-Passive neutral nodes with zero injected current are eliminated algebraically
-before iteration. Partitioning the existing admittance matrix into retained
-conductors $a$ and passive neutrals $n$ gives
+Passive neutral and ABC nodes with zero injected current are eliminated
+algebraically before iteration. This includes internal three-winding transformer
+nodes without requiring their identifiers. Partitioning the
+existing admittance matrix into retained conductors $a$ and passive conductors $n$ gives
 
 $$
 Y_{\mathrm{red}} = Y_{aa} - Y_{an}Y_{nn}^{-1}Y_{na},
 \qquad V_n = -Y_{nn}^{-1}Y_{na}V_a.
 $$
 
-The same power-flow solvers operate on this reduced system. Neutral voltages
-are reconstructed before calculating branch currents and powers. Neutrals used
+The same power-flow solvers operate on this reduced system. Eliminated voltages
+are reconstructed before calculating branch currents and powers. Compensated
+summation of the existing reconstruction coefficients reduces roundoff when large
+admittances amplify small voltage errors. These same reconstructed voltages are
+used to check the original current-balance equations against the unchanged
+convergence tolerance. Neutrals used
 by explicit star constant-power or constant-current loads remain in the nonlinear
-system; singular neutral blocks also remain explicit. This reduction introduces
+system. ABC nodes with active injection devices, controls or fixed voltages are
+retained even if their scheduled net power is zero. Selection uses the existing
+compiled data only inside the three-phase solver. Both local blocks and the
+combined elimination are checked: if the combined block is singular to numerical
+precision, the solver retries the original neutral-only reduction and leaves the
+phase variables explicit for the existing common-mode handling. Only connected
+boundary columns require dense solve workspace. No extra metadata is needed in
+positive-sequence studies. This reduction introduces
 no grounding and does not constrain the common-mode voltage of floating ABC buses.
 It is separate from the physical earth-wire reduction of overhead tower templates.
+If every unknown is eliminated, the reconstructed solution is checked directly
+without Newton iterations.
+
+A synchronous slack with physical sequence impedances fixes the **complex U1
+phasor**, rather than the three phase voltages separately. Its I1 supplies the
+network balance, while I2 = -U2/Z2 and the winding connection determines I0.
+For Yg, I0 = -U0/Z0. For either impedance below 1e-12 pu in magnitude, the
+corresponding sequence voltage is set to zero and the current follows from KCL.
+Delta and floating-star connections block I0. This reuses
+the existing generator sequence response and ideal-source current elimination;
+the original numerical solvers and differentiation routine remain in use.
+Slack terminal powers are recovered from the resulting network currents.
+
+External grids in fixed-voltage mode, bare slack buses and legacy ideal
+generators with negligible Z0 and Z2 retain their fixed ABC boundary. A fixed
+external source also takes precedence when sharing a bus with a synchronous
+machine. Its identity is retained only during ABC compilation, without allocating
+an extra device vector in positive-sequence studies.
 
 Floating common voltage modes are handled separately in the ABC formulation.
 The calculation checks the compiled branch terminal matrices, each shunt, the
@@ -621,6 +763,10 @@ assembled nodal matrix, and the connections of nonlinear injections and controls
 A candidate displacement moves all present NABC conductors at each bus together.
 Connected groups are checked for an independent null direction; a delta connection
 or a small singular value of the assembled matrix alone is not sufficient.
+Constraint rows are scaled by the original phase-coefficient magnitudes, before
+cancellation in their common-mode response. This keeps summation roundoff from
+being amplified into an apparent independent constraint. The rank tolerance and
+the separate checks for physical earth paths remain unchanged.
 
 For a confirmed free group, one redundant complex current-balance equation is
 replaced by $U_0=(U_a+U_b+U_c)/3=0$ at one representative bus. This selects a
@@ -629,12 +775,26 @@ All original current-balance and control equations remain in the convergence
 check, including the replaced equation. The existing numerical solvers and their
 numerical differentiation routine are reused.
 
+For a three-wire group with a finite earth response and no nonlinear I0 injection, the solver instead
+replaces one complex KCL equation with the normalized sum of the group's ABC
+current balances. It sums the admittance coefficients **before** multiplying by
+the voltages, avoiding cancellation of large internal currents during iteration.
+All other KCL equations remain, so this is an equivalent row transformation,
+not a new voltage reference: the actual line capacitances still determine $U_0$.
+The existing group detection and original-equation convergence checks are reused;
+the transformed balance rows have analytical derivatives. Delta loads and floating-star or positive-sequence
+sources whose phase currents sum to zero can use this balance, even when active.
+Grounded nonlinear injections, grounded generator responses, grounded shunts and
+explicit neutrals remain excluded. Sums below the assembly-roundoff bound are not
+amplified. This processing is local to the three-phase solver and does not impose
+U0 = 0 when a real earth path determines that voltage.
+
 The detection uses local summation-roundoff bounds, independently of the power-flow
 tolerance. Static-generator zero-sequence earth paths are detected from the response
 of their stored ABC admittance to a common voltage displacement, without a separate
 indicator. A contribution lost to roundoff when assembling this matrix cannot be
 distinguished from zero. Explicit branch shunts and the existing connection checks
-are retained. Slack buses and earth-referenced injections prevent
+are retained. Fixed-ABC slack buses and earth-referenced injections prevent
 a group from receiving a free reference; unsupported or ambiguous groups retain
 their original equations. Detection is rebuilt with each formulation, so a newly
 compiled phase-to-earth fault can remove a previously free reference. This does
@@ -669,6 +829,17 @@ to be solved, it can be noted that it may be expressed as $\vec{S}_i = f(\vec{U}
 Therefore, it can be solved using the Newton-Raphson method.
 
 ### Solving the Three-phase Unbalanced Power Flow Problem
+
+The three-phase formulation uses the analytical current-balance Jacobian by
+default. Its source derivatives include synchronous PQ machines, the complex
+U1 slack, continuous shunts and the supported voltage-droop controls. Ideal
+sequence-current projections and common-mode voltage or balance constraints
+apply the same transformations to the residual and its derivatives. The
+passive-conductor reduction retains its original-network KCL check.
+
+The explicit `Jacobian(autodiff=True)` comparison path uses finite differences.
+Production NR, LM and DogLeg calculations use the analytical path, including
+the signed magnitude coordinates of explicit neutrals.
 
 From the previous consideration, the solution of the function $\vec{S_i} = f(\vec{U_i})$ can be written in the form of 
 the expression above, the fundamental Newton-Raphson expression for the solution of the power flow problem,
@@ -1258,3 +1429,46 @@ Voltage angle:
     title="Phase C Voltage Angle"
     width="75%"/>
 </div>
+
+## UPFC Series-Shunt Power Flow Model
+
+A **Unified Power Flow Controller (UPFC)** connected between sending bus $f$ (`bus_from`) and receiving bus $t$ (`bus_to`) couples a **shunt converter** at bus $f$ and a **series converter** (with series impedance $Z_s = R + j X$) between $f$ and $t$ through a common DC link.
+
+### Nonlinear AC/DC Power Flow (`PfAcDcWithNegativePoles`)
+
+Active UPFC branches are excluded from the passive `Ybus` admittance matrix and modeled via a precomputed-index, vectorized Power Injection Model:
+
+1. **Shunt converter at `bus_from` ($f$)**:
+   - When `Vsh > 0` and bus $f$ is not already voltage-controlled (e.g., not a Slack or PV bus), the shunt converter regulates $|V_f| = V_{\text{sh}}$ (`is_vm_controlled[f] = True`, `is_q_controlled[f] = False`).
+   - When `control_q` is enabled and the shunt reactive injection $Q_{\text{sh}}$ violates $[Q_{\text{sh,min}}, Q_{\text{sh,max}}]$, $Q_{\text{sh}}$ is clamped to the violated limit and bus $f$ is released back to PQ control.
+
+2. **Series converter between `bus_from` ($f$) and `bus_to` ($t$)**:
+   - Enforces the receiving-end active and reactive power flow setpoints $P_{\text{fset}}, Q_{\text{fset}}$:
+     $$S_t = -(P_{\text{fset}} + j Q_{\text{fset}})$$
+   - The series branch current is $\bar{I}_s = \left(\frac{P_{\text{fset}} + j Q_{\text{fset}}}{\bar{V}_t}\right)^*$, giving series resistive losses $P_{\text{loss,se}} = |\bar{I}_s|^2 R$.
+   - By DC-link active power balance (with lossless shunt converter), the active power drawn from `bus_from` is:
+     $$P_f = P_{\text{fset}} + |\bar{I}_s|^2 R = P_{\text{fset}} + \frac{P_{\text{fset}}^2 + Q_{\text{fset}}^2}{V_{m,t}^2} R$$
+     with analytic Jacobian sensitivity $\frac{\partial P_f}{\partial V_{m,t}} = -2 R \frac{P_{\text{fset}}^2 + Q_{\text{fset}}^2}{V_{m,t}^3}$.
+   - After convergence, if `Vcr_max < 9999.0`, the required series voltage magnitude $|\bar{V}_{cr}| = |\bar{V}_t - \bar{V}_f + (R + j X)\bar{I}_s|$ is checked against `Vcr_max`.
+
+### Linear Power Flow, PTDF, Linear OPF, and PSS/E Mapping
+
+- **Linear (DC) power flow (`acdc_lin_pf`)**: Active UPFCs are excluded from the passive $1/X$ susceptances, inject $\pm P_{\text{fset}}$ at $f$ and $t$, and report $P_f = P_{\text{fset}}$.
+- **Linear Analysis (PTDF)**: Islands with active UPFCs use `make_acdc_ptdf` with zero `Af` sensitivity on UPFC branches.
+- **Linear OPF / NTC**: Active UPFCs are modeled as dispatchable branch flow variables bounded by $[-\text{rate}, +\text{rate}]$.
+- **Time-series profiles**: `Vsh_prof`, `Pfset_prof`, and `Qfset_prof` are supported via `get_vset_at`, `get_Pset_at`, and `get_Qset_at`.
+- **PSS/E `.raw` FACTS**: `VSET` maps to `Vsh`, `PDES`/`QDES` map to `Pfset`/`Qfset`, `IMX` maps to `rate`, `SHMX` maps to `Qsh_max`/`Qsh_min`, and `VSMX` maps to `Vcr_max`.
+
+---
+
+## Other FACTS Devices in Power Flow
+
+In addition to `UPFC`, `PfAcDcWithNegativePoles` and the linear/OPF solvers support:
+
+- **`STATCOM`**: Regulates bus voltage $|V_i| = V_{\text{set}}$ with $P = 0$ and reactive limits $[Q_{\min}, Q_{\max}]$ (clamping to PQ on limit violation), or injects fixed $Q_{\text{set}}$ when uncontrolled.
+- **`SVC`**: Regulates bus voltage $|V_i| = V_{\text{set}}$ or Q–V droop $B = B_{\text{set}} + \text{droop}\,(V_{\text{set}} - |V_i|)$ within $[B_{\min}, B_{\max}]$ (clamping to fixed admittance $j B_{\lim} |V_i|^2$ when limits are reached).
+- **`SynchronousCompensator`**: Same steady-state PV/PQ reactive control as `STATCOM` ($P = 0$, $Q \in [Q_{\min}, Q_{\max}]$), plus sequence impedances ($Z_1, Z_2, Z_0$) and inertia $H$ for short-circuit and dynamic studies.
+- **`TCSC`**: Adjusts series reactance $X_{\text{eff}} \in [X_{\min}, X_{\max}]$ to regulate $P_f = P_{\text{fset}}$ (`ActivePower` mode), or operates at fixed $R + jX$ (`Reactance` mode).
+- **`SSSC`**: Injects lossless series quadrature voltage $\bar{V}_{cr} \perp \bar{I}$ ($|\bar{V}_{cr}| \le V_{cr,\max}$) to regulate $P_f = P_{\text{fset}}$ (`ActivePower` mode), or fixes $\bar{V}_{cr} = V_{cr,\text{mag}}\angle V_{cr,\text{angle}}$ (`SeriesVoltage` mode).
+- **`IPFC`**: Couples multiple series VSCs on a shared DC link ($\sum P_{\text{inj},k} = 0$): the master converter regulates $(P_{f,\text{set}}, Q_{f,\text{set}})$ while slave converters regulate $P_{f,\text{set}}$ and balance the DC link (`PowerFlow` mode), or each injects fixed $\bar{V}_{cr}$ (`SeriesVoltage` mode).
+

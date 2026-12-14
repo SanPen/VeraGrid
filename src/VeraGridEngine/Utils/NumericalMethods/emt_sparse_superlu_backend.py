@@ -47,7 +47,7 @@ def _build_scatter_permuted_solution_signature() -> Any:
 
 
 @nb.jit(_build_permute_csc_signature(), cache=True, fastmath=True)
-def _permute_csc_data_by_columns(
+def permute_csc_data_by_columns(
         source_data: Vec,
         source_indptr: np.ndarray,
         column_perm: np.ndarray,
@@ -87,7 +87,7 @@ def _permute_csc_data_by_columns(
 
 
 @nb.jit(_build_scatter_permuted_solution_signature(), cache=True, fastmath=True)
-def _scatter_permuted_solution_to_original_order(
+def scatter_permuted_solution_to_original_order(
         permuted_solution: Vec,
         inverse_column_perm: np.ndarray,
         out_solution: Vec,
@@ -162,7 +162,7 @@ class SuperLUFactorizationHandle(SparseLinearFactorizationHandle):
         raw_solution: Vec = np.asarray(self._lu_obj.solve(rhs), dtype=np.float64)
 
         if self._ordered_bundle_active and self._has_persistent_ordering:
-            _scatter_permuted_solution_to_original_order(raw_solution, self._inverse_column_perm, out_solution)
+            scatter_permuted_solution_to_original_order(raw_solution, self._inverse_column_perm, out_solution)
         else:
             out_solution[:] = raw_solution
 
@@ -322,7 +322,7 @@ class SuperLUSparseBackend(SparseLinearSolverBackend):
         lu_obj: SuperLU
 
         if self._has_persistent_ordering and self._ordered_matrix is not None and self._ordered_data is not None and self._ordered_indptr_i32 is not None:
-            _permute_csc_data_by_columns(
+            permute_csc_data_by_columns(
                 self._base_data,
                 self._base_indptr_i32,
                 self._column_perm,

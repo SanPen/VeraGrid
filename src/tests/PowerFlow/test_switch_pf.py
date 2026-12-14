@@ -46,7 +46,7 @@ def find_switch(grid):
 
 def run_ts_pf_and_get_sf(grid):
     """Runs the time series power flow and returns the Sf results."""
-    pf_ts_driver = gce.PowerFlowTimeSeriesDriver(grid)
+    pf_ts_driver = gce.PowerFlowTimeSeriesDriver(grid, scn_idx=0)
     pf_ts_driver.run()
     # Order: [Line 1, Line 2, Switch]
     return pf_ts_driver.results.Sf

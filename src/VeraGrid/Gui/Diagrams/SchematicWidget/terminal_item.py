@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 from __future__ import annotations
-from typing import List, Union, Any, TYPE_CHECKING, Callable, Dict
+from typing import List, Tuple, Union, Any, TYPE_CHECKING, Callable, Dict
 from PySide6.QtCore import Qt, QPointF, QRectF, QRect
 from PySide6.QtGui import QPen, QCursor
 from PySide6.QtWidgets import (QGraphicsRectItem, QGraphicsItem, QGraphicsEllipseItem, QGraphicsSceneMouseEvent,
@@ -14,6 +14,7 @@ from VeraGrid.Gui.Diagrams.generic_graphics import ACTIVE
 
 if TYPE_CHECKING:  # Only imports the below statements during type checking
     from VeraGrid.Gui.Diagrams.SchematicWidget.schematic_widget import SchematicWidget
+    from VeraGrid.Gui.OperatorsView.operator_schematic import OperatorSchematic
     from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.line_graphics_template import LineGraphicTemplateItem
     from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.transformer3w_graphics import Transformer3WGraphicItem
     from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.transformerNw_graphics import TransformerNWGraphicItem
@@ -29,7 +30,7 @@ class BaseTerminal:
 
     def __init__(self,
                  name: str,
-                 editor: SchematicWidget,
+                 editor: SchematicWidget | OperatorSchematic,
                  parent: Union[None, BusGraphicItem, Transformer3WGraphicItem, TransformerNWGraphicItem,
                                FluidNodeGraphicItem] = None,
                  terminal_type: TerminalType = TerminalType.OTHER):
@@ -173,7 +174,7 @@ class BarTerminalItem(BaseTerminal, QGraphicsRectItem):
 
     def __init__(self,
                  name: str,
-                 editor: SchematicWidget,
+                 editor: SchematicWidget | OperatorSchematic,
                  parent: Union[
                      None, BusGraphicItem, Transformer3WGraphicItem, TransformerNWGraphicItem,
                      FluidNodeGraphicItem] = None,
@@ -277,21 +278,25 @@ class BarTerminalItem(BaseTerminal, QGraphicsRectItem):
         n = len(self._hosting_connections)
         dx = w / (n + 1)
 
-        # Sort connections by the x position  to avoid crossing lines
-        def get_other_end_x(connection: "LineGraphicTemplateItem") -> float:
-            """Get the x position of the other end of the line"""
-            if connection.get_terminal_to() is self:
-                # This terminal is the 'to' port, so use the 'from' position
-                return connection.pos1.x() if connection.pos1 else 0.0
-            else:
-                # This terminal is the 'from' port, so use the 'to' position
-                return connection.pos2.x() if connection.pos2 else 0.0
-
-        sorted_connections = sorted(self._hosting_connections.items(), key=lambda item: get_other_end_x(item[0]))
+        # Sort connections by the x position to avoid crossing lines
+        sorted_connections = sorted(self._hosting_connections.items(), key=self._sort_connection_by_other_end_x)
 
         for i, (connection, call_back) in enumerate(sorted_connections):
             if call_back is not None:
                 call_back(value + QPointF(float(i + 1) * dx, h2))
+
+    def _sort_connection_by_other_end_x(self, item: Tuple["LineGraphicTemplateItem", Any]) -> float:
+        """
+        Return the x coordinate of the opposite end of one hosted connection.
+
+        :param item: Hosted ``(connection, callback)`` pair.
+        :return: X coordinate of the opposite endpoint.
+        """
+        connection: LineGraphicTemplateItem = item[0]
+        if connection.get_terminal_to() is self:
+            return connection.pos1.x() if connection.pos1 else 0.0
+        else:
+            return connection.pos2.x() if connection.pos2 else 0.0
 
     def itemChange(self, change: QGraphicsItem.GraphicsItemChange, value: Any) -> Any:
         """
@@ -321,7 +326,7 @@ class RoundTerminalItem(BaseTerminal, QGraphicsEllipseItem):
 
     def __init__(self,
                  name: str,
-                 editor: SchematicWidget,
+                 editor: SchematicWidget | OperatorSchematic,
                  parent: Union[Transformer3WGraphicItem, TransformerNWGraphicItem, VscGraphicItem3Term,
                                BusGraphicItem],
                  terminal_type: TerminalType = TerminalType.OTHER,
@@ -474,6 +479,13 @@ class HandleItem(QGraphicsEllipseItem):
         @return:
         """
         if change == self.GraphicsItemChange.ItemPositionChange:
+            parent_item: QGraphicsItem | None = self.parentItem()
+            if (self.scene() is not None and self.scene().mouseGrabberItem() is self
+                    and isinstance(parent_item, BarTerminalItem)):
+                snapped: QPointF = parent_item.editor.snap_scene_position(parent_item.mapToScene(value))
+                value = parent_item.mapFromScene(snapped)
+            else:
+                pass
             x, y = value.x(), value.y()
 
             # This cannot be a signal because this is not a QObject

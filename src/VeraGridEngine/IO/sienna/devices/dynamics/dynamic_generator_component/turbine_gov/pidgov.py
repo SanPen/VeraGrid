@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.min_max import SiennaMinMax
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
 
 class SiennaPIDGOV(SiennaSchemaModel):
     """Expose every declared PIDGOV property through fixed slots."""
@@ -51,7 +53,6 @@ def parse_sienna_pidgov(data: dict[str, Any]) -> SiennaPIDGOV:
     :return: Typed PIDGOV object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
     return SiennaPIDGOV(id=get_required_value(data, 'id', 'PIDGOV'), feedback_flag=get_required_value(data, 'feedback_flag', 'PIDGOV'), Rperm=get_required_value(data, 'Rperm', 'PIDGOV'), T_reg=get_required_value(data, 'T_reg', 'PIDGOV'), Kp=get_required_value(data, 'Kp', 'PIDGOV'), Ki=get_required_value(data, 'Ki', 'PIDGOV'), Kd=get_required_value(data, 'Kd', 'PIDGOV'), Ta=get_required_value(data, 'Ta', 'PIDGOV'), Tb=get_required_value(data, 'Tb', 'PIDGOV'), D_turb=get_required_value(data, 'D_turb', 'PIDGOV'), gate_openings=get_required_value(data, 'gate_openings', 'PIDGOV'), power_gate_openings=get_required_value(data, 'power_gate_openings', 'PIDGOV'), G_lim=parse_sienna_min_max(get_required_value(data, 'G_lim', 'PIDGOV')), A_tw=get_required_value(data, 'A_tw', 'PIDGOV'), Tw=get_required_value(data, 'Tw', 'PIDGOV'), V_lim=parse_sienna_min_max(get_required_value(data, 'V_lim', 'PIDGOV')), P_ref=data.get('P_ref', None))
 
 def sienna_pidgov_to_json(value: SiennaPIDGOV) -> dict[str, Any]:
@@ -60,5 +61,4 @@ def sienna_pidgov_to_json(value: SiennaPIDGOV) -> dict[str, Any]:
     :param value: Typed PIDGOV object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
     return {'id': value.id, 'feedback_flag': value.feedback_flag, 'Rperm': value.Rperm, 'T_reg': value.T_reg, 'Kp': value.Kp, 'Ki': value.Ki, 'Kd': value.Kd, 'Ta': value.Ta, 'Tb': value.Tb, 'D_turb': value.D_turb, 'gate_openings': value.gate_openings, 'power_gate_openings': value.power_gate_openings, 'G_lim': sienna_min_max_to_json(value.G_lim), 'A_tw': value.A_tw, 'Tw': value.Tw, 'V_lim': sienna_min_max_to_json(value.V_lim), 'P_ref': value.P_ref}

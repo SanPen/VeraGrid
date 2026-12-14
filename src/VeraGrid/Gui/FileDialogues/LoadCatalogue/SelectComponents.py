@@ -3,7 +3,7 @@
 ################################################################################
 ## Form generated from reading UI file 'SelectComponents.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.9.2
+## Created by: Qt User Interface Compiler version 6.11.0
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -18,8 +18,6 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
 from PySide6.QtWidgets import (QAbstractButton, QApplication, QCheckBox, QDialog,
     QDialogButtonBox, QFrame, QGridLayout, QLabel,
     QSizePolicy, QVBoxLayout, QWidget)
-from VeraGrid.Gui.Icons.icons_rc import *
-from VeraGrid.Gui.Icons.icons_rc import *
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
@@ -28,52 +26,60 @@ class Ui_MainWindow(object):
         MainWindow.resize(527, 368)
         self.verticalLayout = QVBoxLayout(MainWindow)
         self.verticalLayout.setObjectName(u"verticalLayout")
-        self.verticalLayout_2 = QVBoxLayout()
+        self.verticalLayout_2_frame = QFrame(MainWindow)
+        self.verticalLayout_2_frame.setObjectName(u"verticalLayout_2_frame")
+        self.verticalLayout_2_frame.setFrameShape(QFrame.Shape.NoFrame)
+        self.verticalLayout_2 = QVBoxLayout(self.verticalLayout_2_frame)
         self.verticalLayout_2.setObjectName(u"verticalLayout_2")
-        self.frame = QFrame(MainWindow)
+        self.verticalLayout_2.setContentsMargins(0, 0, 0, 0)
+        self.frame = QFrame(self.verticalLayout_2_frame)
         self.frame.setObjectName(u"frame")
         self.frame.setFrameShape(QFrame.StyledPanel)
         self.frame.setFrameShadow(QFrame.Raised)
         self.verticalLayout_3 = QVBoxLayout(self.frame)
         self.verticalLayout_3.setObjectName(u"verticalLayout_3")
-        self.gridLayout = QGridLayout()
+        self.gridLayout_frame = QFrame(self.frame)
+        self.gridLayout_frame.setObjectName(u"gridLayout_frame")
+        self.gridLayout_frame.setFrameShape(QFrame.Shape.NoFrame)
+        self.gridLayout = QGridLayout(self.gridLayout_frame)
         self.gridLayout.setObjectName(u"gridLayout")
-        self.checkBox = QCheckBox(self.frame)
+        self.gridLayout.setContentsMargins(0, 0, 0, 0)
+        self.checkBox = QCheckBox(self.gridLayout_frame)
         self.checkBox.setObjectName(u"checkBox")
         self.checkBox.setAutoExclusive(True)
 
         self.gridLayout.addWidget(self.checkBox, 3, 1, 1, 1)
 
-        self.checkBox_3 = QCheckBox(self.frame)
+        self.checkBox_3 = QCheckBox(self.gridLayout_frame)
         self.checkBox_3.setObjectName(u"checkBox_3")
         self.checkBox_3.setAutoExclusive(True)
 
         self.gridLayout.addWidget(self.checkBox_3, 5, 1, 1, 1)
 
-        self.checkBox_7 = QCheckBox(self.frame)
+        self.checkBox_7 = QCheckBox(self.gridLayout_frame)
         self.checkBox_7.setObjectName(u"checkBox_7")
         self.checkBox_7.setAutoExclusive(True)
 
         self.gridLayout.addWidget(self.checkBox_7, 9, 1, 1, 1)
 
-        self.checkBox_2 = QCheckBox(self.frame)
+        self.checkBox_2 = QCheckBox(self.gridLayout_frame)
         self.checkBox_2.setObjectName(u"checkBox_2")
         self.checkBox_2.setAutoExclusive(True)
 
         self.gridLayout.addWidget(self.checkBox_2, 4, 1, 1, 1)
 
-        self.checkBox_4 = QCheckBox(self.frame)
+        self.checkBox_4 = QCheckBox(self.gridLayout_frame)
         self.checkBox_4.setObjectName(u"checkBox_4")
         self.checkBox_4.setAutoExclusive(True)
 
         self.gridLayout.addWidget(self.checkBox_4, 6, 1, 1, 1)
 
-        self.label_2 = QLabel(self.frame)
+        self.label_2 = QLabel(self.gridLayout_frame)
         self.label_2.setObjectName(u"label_2")
 
         self.gridLayout.addWidget(self.label_2, 10, 1, 1, 1)
 
-        self.label = QLabel(self.frame)
+        self.label = QLabel(self.gridLayout_frame)
         self.label.setObjectName(u"label")
         font = QFont()
         font.setPointSize(16)
@@ -81,25 +87,25 @@ class Ui_MainWindow(object):
 
         self.gridLayout.addWidget(self.label, 1, 1, 1, 1)
 
-        self.checkBox_5 = QCheckBox(self.frame)
+        self.checkBox_5 = QCheckBox(self.gridLayout_frame)
         self.checkBox_5.setObjectName(u"checkBox_5")
         self.checkBox_5.setAutoExclusive(True)
 
         self.gridLayout.addWidget(self.checkBox_5, 7, 1, 1, 1)
 
-        self.checkBox_6 = QCheckBox(self.frame)
+        self.checkBox_6 = QCheckBox(self.gridLayout_frame)
         self.checkBox_6.setObjectName(u"checkBox_6")
         self.checkBox_6.setAutoExclusive(True)
 
         self.gridLayout.addWidget(self.checkBox_6, 8, 1, 1, 1)
 
-        self.label_3 = QLabel(self.frame)
+        self.label_3 = QLabel(self.gridLayout_frame)
         self.label_3.setObjectName(u"label_3")
 
         self.gridLayout.addWidget(self.label_3, 2, 1, 1, 1)
 
 
-        self.verticalLayout_3.addLayout(self.gridLayout)
+        self.verticalLayout_3.addWidget(self.gridLayout_frame)
 
         self.buttonBox = QDialogButtonBox(self.frame)
         self.buttonBox.setObjectName(u"buttonBox")
@@ -111,7 +117,7 @@ class Ui_MainWindow(object):
         self.verticalLayout_2.addWidget(self.frame)
 
 
-        self.verticalLayout.addLayout(self.verticalLayout_2)
+        self.verticalLayout.addWidget(self.verticalLayout_2_frame)
 
 
         self.retranslateUi(MainWindow)
@@ -120,7 +126,7 @@ class Ui_MainWindow(object):
     # setupUi
 
     def retranslateUi(self, MainWindow):
-        MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"Dialog", None))
+        MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"Custom Catalogue", None))
         self.checkBox.setText(QCoreApplication.translate("MainWindow", u"Transformer", None))
         self.checkBox_3.setText(QCoreApplication.translate("MainWindow", u"Line", None))
         self.checkBox_7.setText(QCoreApplication.translate("MainWindow", u"Substation", None))
@@ -132,4 +138,3 @@ class Ui_MainWindow(object):
         self.checkBox_6.setText(QCoreApplication.translate("MainWindow", u"Switchgear", None))
         self.label_3.setText(QCoreApplication.translate("MainWindow", u"Please select the component data to add to the catalogue:", None))
     # retranslateUi
-

@@ -23,6 +23,15 @@ class DecayDae:
         self._manufacturer_native_runtime_session = None
         self.logger = None
         self.scale = algebraic_scale
+    @property
+    def variable_parameters_values(self): return self._variable_parameters_values
+    def set_variable_parameters_values(self, values): self._variable_parameters_values[:] = values
+    @property
+    def constant_params(self): return None
+    @property
+    def fmu_me_adapters(self): return self._fmu_me_adapters
+    @property
+    def fmu_cs_adapters(self): return self._fmu_cs_adapters
     def get_sparse_solver_backend_provider(self): return None
     def get_all_vars_number(self): return 2
     def get_states_number(self): return 1
@@ -106,14 +115,17 @@ def test_vectorized_rms_derivative_variables_use_the_bdf_coefficient():
         assert j23.shape == (solver.network_count - solver.state_count,
                              problem.get_diff_var_number())
         assert j23.nnz > 0
+        from VeraGridEngine.Utils.Sparse.csc_numba import as_csc, csc_stack_2x2, csc_vstack_numba
+
         derivative_map = solver._derivative_to_variable
-        reconstructed = sparse.bmat(
-            [[j11, j12], [j21, j22]], format="csc") + alpha * sparse.vstack(
-            [j13, j23], format="csc") @ derivative_map
+        reconstructed = (
+            csc_stack_2x2(as_csc(j11), as_csc(j12), as_csc(j21), as_csc(j22))
+            + alpha * csc_vstack_numba([as_csc(j13), as_csc(j23)]) @ derivative_map
+        )
         c11, c12, c21, c22 = problem.evaluate_jacobian_blocks(
             initial, solver._dx_work, 1.0 / alpha)
-        chained = sparse.bmat([[c11, c12], [c21, c22]], format="csc")
-        raw = sparse.bmat([[j11, j12], [j21, j22]], format="csc")
+        chained = csc_stack_2x2(as_csc(c11), as_csc(c12), as_csc(c21), as_csc(c22))
+        raw = csc_stack_2x2(as_csc(j11), as_csc(j12), as_csc(j21), as_csc(j22))
         np.testing.assert_allclose(raw.toarray(), chained.toarray(),
                                    rtol=1e-8, atol=1e-8)
         jacobian = solver._jacobian(initial, alpha)

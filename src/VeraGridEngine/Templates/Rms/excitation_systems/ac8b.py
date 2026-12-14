@@ -13,8 +13,8 @@ from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
 from VeraGridEngine.Templates.Rms.excitation_systems.compound_excitation_supply import CompoundSupplyParameters, build_compound_supply
-from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _esst3a_fex
-from VeraGridEngine.Templates.Rms.excitation_systems.ieeex1_ieeest_rms_template import _quadratic_saturation_coefficients
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import esst3a_fex
+from VeraGridEngine.Templates.Rms.excitation_systems.ieeex1_ieeest_rms_template import quadratic_saturation_coefficients
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
@@ -270,7 +270,7 @@ def build_pid_brushless_exciter(vf: VarFactory, name: str | None = None,
     else:
         threshold: Expr
         coefficient: Expr
-        threshold,coefficient = _quadratic_saturation_coefficients(e1,se1,e2,se2)
+        threshold,coefficient = quadratic_saturation_coefficients(e1,se1,e2,se2)
         loss = coefficient*sym.max(winding-threshold,Const(0.))**2
         initial_loss = coefficient*sym.max(winding0-threshold,Const(0.))**2
     forcing0: Expr = ke*winding0+initial_loss+kd*current0
@@ -334,7 +334,7 @@ def build_pid_brushless_exciter(vf: VarFactory, name: str | None = None,
     # This positive-resistance bound is exactly the VFE ceiling without dividing by VE or saturation.
     upper: Expr = (vfemax-kd*current-loss)/ke
     c.differential(winding,(regulator*supply-equivalent)/te,winding0,vemin,upper)
-    delivered: Expr = winding*_esst3a_fex(sym.safe_divide(kc*current,winding,1.))
+    delivered: Expr = winding*esst3a_fex(sym.safe_divide(kc*current,winding,1.))
     field: Var = c.algebraic('EfdPu',delivered,field0)
     outputs: tuple[Var,...] = (field,equivalent,pid) if circuit is None else (field,pre_minimum,pre_maximum,pid,pre_maximum_output)
     return c.finish(outputs,'Bounded PID excitation with saturated rotating field and loaded diode rectification')

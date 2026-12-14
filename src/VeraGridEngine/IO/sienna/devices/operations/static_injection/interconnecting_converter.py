@@ -18,6 +18,16 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes import SiennaVSCDCControlModes
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.current_loss_curve import parse_sienna_current_loss_curve
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
+from VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes import parse_sienna_vscac_control_modes
+from VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes import parse_sienna_vscdc_control_modes
+from VeraGridEngine.IO.sienna.devices.core.common.current_loss_curve import sienna_current_loss_curve_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
+from VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes import sienna_vscac_control_modes_to_json
+from VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes import sienna_vscdc_control_modes_to_json
 
 class SiennaInterconnectingConverter(SiennaSchemaModel):
     """Expose every declared InterconnectingConverter property through fixed slots."""
@@ -65,11 +75,6 @@ def parse_sienna_interconnecting_converter(data: dict[str, Any]) -> SiennaInterc
     :return: Typed InterconnectingConverter object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.current_loss_curve import parse_sienna_current_loss_curve
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
-    from VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes import parse_sienna_vscac_control_modes
-    from VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes import parse_sienna_vscdc_control_modes
     return SiennaInterconnectingConverter(id=get_required_value(data, 'id', 'InterconnectingConverter'), name=get_required_value(data, 'name', 'InterconnectingConverter'), available=get_required_value(data, 'available', 'InterconnectingConverter'), bus=get_required_value(data, 'bus', 'InterconnectingConverter'), dc_bus=get_required_value(data, 'dc_bus', 'InterconnectingConverter'), active_power=get_required_value(data, 'active_power', 'InterconnectingConverter'), rating=get_required_value(data, 'rating', 'InterconnectingConverter'), active_power_limits=parse_sienna_min_max(get_required_value(data, 'active_power_limits', 'InterconnectingConverter')), base_power=get_required_value(data, 'base_power', 'InterconnectingConverter'), power_units=parse_sienna_unit_system(get_required_value(data, 'power_units', 'InterconnectingConverter')), reactive_power_limits=None if data.get('reactive_power_limits', None) is None else parse_sienna_min_max(data.get('reactive_power_limits', None)), dc_current=data.get('dc_current', None), max_dc_current=data.get('max_dc_current', None), loss_function=None if data.get('loss_function', None) is None else parse_sienna_current_loss_curve(data.get('loss_function', None)), dc_control=None if data.get('dc_control', None) is None else parse_sienna_vscdc_control_modes(data.get('dc_control', None)), ac_control=None if data.get('ac_control', None) is None else parse_sienna_vscac_control_modes(data.get('ac_control', None)), dc_power_setpoint=data.get('dc_power_setpoint', None), dc_voltage_setpoint=data.get('dc_voltage_setpoint', None), rated_dc_voltage=data.get('rated_dc_voltage', None), power_factor_setpoint=data.get('power_factor_setpoint', None), ac_voltage_setpoint=data.get('ac_voltage_setpoint', None), rated_ac_voltage=data.get('rated_ac_voltage', None), dc_voltage_droop=data.get('dc_voltage_droop', None), remote_bus_control=data.get('remote_bus_control', None), power_factor_weighting_fraction=data.get('power_factor_weighting_fraction', None), voltage_limits=None if data.get('voltage_limits', None) is None else parse_sienna_min_max(data.get('voltage_limits', None)), dynamic_injector=data.get('dynamic_injector', None))
 
 def sienna_interconnecting_converter_to_json(value: SiennaInterconnectingConverter) -> dict[str, Any]:
@@ -78,9 +83,4 @@ def sienna_interconnecting_converter_to_json(value: SiennaInterconnectingConvert
     :param value: Typed InterconnectingConverter object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.current_loss_curve import sienna_current_loss_curve_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
-    from VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes import sienna_vscac_control_modes_to_json
-    from VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes import sienna_vscdc_control_modes_to_json
     return {'id': value.id, 'name': value.name, 'available': value.available, 'bus': value.bus, 'dc_bus': value.dc_bus, 'active_power': value.active_power, 'rating': value.rating, 'active_power_limits': sienna_min_max_to_json(value.active_power_limits), 'base_power': value.base_power, 'power_units': sienna_unit_system_to_json(value.power_units), 'reactive_power_limits': None if value.reactive_power_limits is None else sienna_min_max_to_json(value.reactive_power_limits), 'dc_current': value.dc_current, 'max_dc_current': value.max_dc_current, 'loss_function': None if value.loss_function is None else sienna_current_loss_curve_to_json(value.loss_function), 'dc_control': None if value.dc_control is None else sienna_vscdc_control_modes_to_json(value.dc_control), 'ac_control': None if value.ac_control is None else sienna_vscac_control_modes_to_json(value.ac_control), 'dc_power_setpoint': value.dc_power_setpoint, 'dc_voltage_setpoint': value.dc_voltage_setpoint, 'rated_dc_voltage': value.rated_dc_voltage, 'power_factor_setpoint': value.power_factor_setpoint, 'ac_voltage_setpoint': value.ac_voltage_setpoint, 'rated_ac_voltage': value.rated_ac_voltage, 'dc_voltage_droop': value.dc_voltage_droop, 'remote_bus_control': value.remote_bus_control, 'power_factor_weighting_fraction': value.power_factor_weighting_fraction, 'voltage_limits': None if value.voltage_limits is None else sienna_min_max_to_json(value.voltage_limits), 'dynamic_injector': value.dynamic_injector}

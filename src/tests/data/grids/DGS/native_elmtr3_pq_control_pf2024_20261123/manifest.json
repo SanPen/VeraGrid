@@ -1,0 +1,67 @@
+{
+  "attribute_probe": {
+    "imldc": "V",
+    "psetp": "0.0",
+    "qsetp": "0.0",
+    "psp_low": "0.0",
+    "psp_up": "0.0",
+    "qsp_low": "0.0",
+    "qsp_up": "0.0",
+    "iIntTapCtrl": "0",
+    "Tctrl": "0.5",
+    "ntrcn": "0",
+    "ictrlside": "0"
+  },
+  "cases": [
+    {
+      "label": "p_control",
+      "mode": "P",
+      "accepted_mode": "P",
+      "lf_code": 0,
+      "export_code": 0,
+      "tap": "0",
+      "messages": [
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Newton-Raphson converged with 3 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - DGS-Export started...",
+        "warn - Attribute 'TypSym:q_min' specified multiple times. Only first one is considered.",
+        "warn - Attribute 'TypSym:q_max' specified multiple times. Only first one is considered.",
+        "warn - The identifier attribute 'e:for_name' of Diagrams\\Grid\\Layers is empty.",
+        "warn - The identifier attribute 'e:for_name' of Diagrams\\Grid\\Settings is empty.",
+        "info - Writing tables...",
+        "info - Done. Data has been successfully exported to 'C:\\ProgramData\\eRoots\\ComputeGateway\\jobs\\90705777f66b4be896a3badfe5561d58\\output\\p_control.dgs'."
+      ]
+    },
+    {
+      "label": "q_control",
+      "mode": "Q",
+      "accepted_mode": "Q",
+      "lf_code": 0,
+      "export_code": 0,
+      "tap": "0",
+      "messages": [
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Newton-Raphson converged with 3 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - DGS-Export started...",
+        "warn - Attribute 'TypSym:q_min' specified multiple times. Only first one is considered.",
+        "warn - Attribute 'TypSym:q_max' specified multiple times. Only first one is considered.",
+        "warn - The identifier attribute 'e:for_name' of Diagrams\\Grid\\Layers is empty.",
+        "warn - The identifier attribute 'e:for_name' of Diagrams\\Grid\\Settings is empty.",
+        "info - Writing tables...",
+        "info - Done. Data has been successfully exported to 'C:\\ProgramData\\eRoots\\ComputeGateway\\jobs\\90705777f66b4be896a3badfe5561d58\\output\\q_control.dgs'."
+      ]
+    }
+  ]
+}

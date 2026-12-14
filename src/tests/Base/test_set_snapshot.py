@@ -19,7 +19,7 @@ def test_set_snapshot():
     for t_idx in range(main_circuit.get_time_number()):
 
         # set the snapshot value
-        main_circuit.set_state(t=t_idx)
+        main_circuit.set_state(t=t_idx, scn_idx=0)
 
         # check that indeed the snapshot values match the profile at t_idx
         for elm in main_circuit.items():

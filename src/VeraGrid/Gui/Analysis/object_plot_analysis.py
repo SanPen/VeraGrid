@@ -5,7 +5,7 @@
 
 import numpy as np
 import pandas as pd
-from typing import List, Union, Any
+from typing import List, Union, Any, Sequence
 import math
 from PySide6 import QtGui
 
@@ -13,6 +13,8 @@ from VeraGridEngine.basic_structures import LogSeverity
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Devices.Branches.line import Line
 from VeraGridEngine.Devices.Branches.transformer import Transformer2W
+from VeraGridEngine.Devices.Branches.winding import Winding
+from VeraGridEngine.Devices.Profiles import ProfileFloat, ProfileInt
 from VeraGridEngine.Devices.Substation.bus import Bus
 from VeraGridEngine.Devices.Injections.generator import Generator
 from VeraGridEngine.Devices.Injections.battery import Battery
@@ -104,7 +106,7 @@ class GridErrorLog:
                      propty=l.device_property,
                      message=l.msg,
                      val=l.value,
-                     lower=l.expected_object_value,
+                     lower=l.expected_object_value if l.expected_object_value is not None else "",
                      upper=l.expected_value)
 
     def get_model(self) -> "QtGui.QStandardItemModel":
@@ -206,30 +208,38 @@ class FixableErrorOutOfRange:
                 property_name=self.property_name,
                 value=sign * self.lower_limit if self.keep_sign else self.lower_limit
             )
-            logger.add_info("Fixed " + self.property_name, device=self.grid_element.idtag, value=self.value)
+            logger.add_info("Fixed " + self.property_name, device=self.grid_element.idtag, value=str(self.value))
 
         elif self.value > self.upper_limit:
             self.grid_element.set_snapshot_value(
                 property_name=self.property_name,
                 value=sign * self.upper_limit if self.keep_sign else self.upper_limit
             )
-            logger.add_info("Fixed " + self.property_name, device=self.grid_element.idtag, value=self.value)
+            logger.add_info("Fixed " + self.property_name, device=self.grid_element.idtag, value=str(self.value))
 
         # fix the associated time series
         gc_prop = self.grid_element.registered_properties.get(self.property_name, None)
         if gc_prop is not None:
             if fix_ts and gc_prop.has_profile():
                 profile = self.grid_element.get_profile_by_prop(prop=gc_prop)
-                if profile is not None:
+                if isinstance(profile, ProfileFloat):
                     for i in range(profile.size()):
                         value = profile[i]
                         if value < self.lower_limit:
                             profile[i] = self.lower_limit
-                            logger.add_info("Fixed " + self.property_name, device=self.grid_element.idtag, value=value)
-
+                            logger.add_info("Fixed " + self.property_name, device=self.grid_element.idtag, value=str(value))
                         elif value > self.upper_limit:
                             profile[i] = self.upper_limit
-                            logger.add_info("Fixed " + self.property_name, device=self.grid_element.idtag, value=value)
+                            logger.add_info("Fixed " + self.property_name, device=self.grid_element.idtag, value=str(value))
+                elif isinstance(profile, ProfileInt):
+                    for i in range(profile.size()):
+                        value_int: int = profile[i]
+                        if value_int < self.lower_limit:
+                            profile[i] = int(self.lower_limit)
+                            logger.add_info("Fixed " + self.property_name, device=self.grid_element.idtag, value=str(value_int))
+                        elif value_int > self.upper_limit:
+                            profile[i] = int(self.upper_limit)
+                            logger.add_info("Fixed " + self.property_name, device=self.grid_element.idtag, value=str(value_int))
 
 
 class FixableErrorRangeFlip:
@@ -539,7 +549,7 @@ def analyze_lines(elements: List[Line],
                                                          upper_limit=1e20))
 
 
-def analyze_transformers(elements: List[Transformer2W],
+def analyze_transformers(elements: Sequence[Transformer2W | Winding],
                          object_type: DeviceType,
                          transformer_virtual_tap_tolerance: float,
                          eps_min: float,
@@ -710,36 +720,39 @@ def analyze_transformers(elements: List[Transformer2W],
                                                          lower_limit=tap_min,
                                                          upper_limit=tap_max))
 
-        # check virtual taps
-        tap_f, tap_t = elm.get_virtual_taps()
+        # Missing terminals are already logged above and cannot yield meaningful virtual taps.
+        if elm.bus_from is not None and elm.bus_to is not None:
+            tap_f, tap_t = elm.get_virtual_taps()
 
-        if (1.0 - transformer_virtual_tap_tolerance) > tap_f or tap_f > (
-                1.0 + transformer_virtual_tap_tolerance):
-            logger.add(object_type=object_type.value,
-                       element_name=elm.name,
-                       element_index=i,
-                       severity=LogSeverity.Error,
-                       propty='HV or LV',
-                       message='Large nominal voltage mismatch at the "from" bus',
-                       lower=str(1.0 - transformer_virtual_tap_tolerance),
-                       val=str(tap_f),
-                       upper=str(1.0 + transformer_virtual_tap_tolerance))
-            fixable_errors.append(FixableTransformerVtaps(grid_element=elm,
-                                                          maximum_difference=transformer_virtual_tap_tolerance))
+            if (1.0 - transformer_virtual_tap_tolerance) > tap_f or tap_f > (
+                    1.0 + transformer_virtual_tap_tolerance):
+                logger.add(object_type=object_type.value,
+                           element_name=elm.name,
+                           element_index=i,
+                           severity=LogSeverity.Error,
+                           propty='HV or LV',
+                           message='Large nominal voltage mismatch at the "from" bus',
+                           lower=str(1.0 - transformer_virtual_tap_tolerance),
+                           val=str(tap_f),
+                           upper=str(1.0 + transformer_virtual_tap_tolerance))
+                fixable_errors.append(FixableTransformerVtaps(grid_element=elm,
+                                                              maximum_difference=transformer_virtual_tap_tolerance))
 
-        if (1.0 - transformer_virtual_tap_tolerance) > tap_t or tap_t > (
-                1.0 + transformer_virtual_tap_tolerance):
-            logger.add(object_type=object_type.value,
-                       element_name=elm.name,
-                       element_index=i,
-                       severity=LogSeverity.Error,
-                       propty='HV or LV',
-                       message='Large nominal voltage mismatch at the "to" bus',
-                       lower=str(1.0 - transformer_virtual_tap_tolerance),
-                       val=str(tap_t),
-                       upper=str(1.0 + transformer_virtual_tap_tolerance))
-            fixable_errors.append(FixableTransformerVtaps(grid_element=elm,
-                                                          maximum_difference=transformer_virtual_tap_tolerance))
+            if (1.0 - transformer_virtual_tap_tolerance) > tap_t or tap_t > (
+                    1.0 + transformer_virtual_tap_tolerance):
+                logger.add(object_type=object_type.value,
+                           element_name=elm.name,
+                           element_index=i,
+                           severity=LogSeverity.Error,
+                           propty='HV or LV',
+                           message='Large nominal voltage mismatch at the "to" bus',
+                           lower=str(1.0 - transformer_virtual_tap_tolerance),
+                           val=str(tap_t),
+                           upper=str(1.0 + transformer_virtual_tap_tolerance))
+                fixable_errors.append(FixableTransformerVtaps(grid_element=elm,
+                                                              maximum_difference=transformer_virtual_tap_tolerance))
+        else:
+            pass
 
         # check VCC
         vcc = elm.get_vcc(Sbase=Sbase)
@@ -1280,6 +1293,8 @@ def run_snapshot_solver_checks(circuit: MultiCircuit,
     else:
         pf_options = power_flow_options
 
+    # This dashboard check is always a snapshot solve, so profile access ignores
+    # the explicit deterministic scenario column.
     pf_driver = PowerFlowDriver(grid=circuit, options=pf_options)
 
     # The nonlinear AC power flow is the primary truth source for the snapshot state.
@@ -1296,7 +1311,10 @@ def run_snapshot_solver_checks(circuit: MultiCircuit,
         pass
     else:
         # The linear solver is only a fallback structural check after the AC solve fails.
-        linear_driver = LinearAnalysisDriver(grid=circuit, options=LinearAnalysisOptions())
+        linear_driver = LinearAnalysisDriver(
+            grid=circuit,
+            options=LinearAnalysisOptions(),
+)
 
         try:
             linear_driver.run()
@@ -1582,7 +1600,8 @@ def grid_analysis(circuit: MultiCircuit,
 
 def object_histogram_analysis(circuit: MultiCircuit,
                               object_type: str,
-                              t_idx: Union[None, int]) -> tuple[list[str], list[np.ndarray]] | None:
+                              t_idx: Union[None, int],
+                              scn_idx: int) -> tuple[list[str], list[np.ndarray]] | None:
     """Collect numeric object properties for the native histogram renderer.
 
     :param circuit: Circuit providing objects and property values.
@@ -1591,42 +1610,47 @@ def object_histogram_analysis(circuit: MultiCircuit,
     :return: Property names and copied numeric vectors, or ``None`` when unsupported.
     """
 
-    if object_type == DeviceType.LineDevice.value:
+    try:
+        device_type: DeviceType = DeviceType(object_type)
+    except ValueError:
+        return None
+
+    if device_type == DeviceType.LineDevice:
         properties = ['R', 'X', 'B', 'rate']
         log_scale = [False, False, False, False, False]
         objects = circuit.lines
 
-    elif object_type == DeviceType.Transformer2WDevice.value:
+    elif device_type == DeviceType.Transformer2WDevice:
         properties = ['R', 'X', 'G', 'B', 'tap_module', 'tap_phase', 'rate']
         log_scale = [False, False, False, False, False, False, False]
         objects = circuit.transformers2w
 
-    elif object_type == DeviceType.BusDevice.value:
+    elif device_type == DeviceType.BusDevice:
         properties = ['Vnom']
         log_scale = [False]
         objects = circuit.get_buses()
 
-    elif object_type == DeviceType.GeneratorDevice.value:
+    elif device_type == DeviceType.GeneratorDevice:
         properties = ['Vset', 'P', 'Qmin', 'Qmax']
         log_scale = [False, False, False, False]
         objects = circuit.get_generators()
 
-    elif object_type == DeviceType.BatteryDevice.value:
+    elif device_type == DeviceType.BatteryDevice:
         properties = ['Vset', 'P', 'Qmin', 'Qmax']
         log_scale = [False, False, False, False]
         objects = circuit.get_batteries()
 
-    elif object_type == DeviceType.StaticGeneratorDevice.value:
+    elif device_type == DeviceType.StaticGeneratorDevice:
         properties = ['P', 'Q']
         log_scale = [False, False]
         objects = circuit.get_static_generators()
 
-    elif object_type == DeviceType.ShuntDevice.value:
+    elif device_type == DeviceType.ShuntDevice:
         properties = ['G', 'B']
         log_scale = [False, False]
         objects = circuit.get_shunts()
 
-    elif object_type == DeviceType.LoadDevice.value:
+    elif device_type == DeviceType.LoadDevice:
         properties = ['P', 'Q', 'Ir', 'Ii', 'G', 'B']
         log_scale = [False, False, False, False, False, False]
         objects = circuit.get_loads()
@@ -1645,6 +1669,7 @@ def object_histogram_analysis(circuit: MultiCircuit,
                 values[object_index] = float(objects[object_index].get_property_value(
                     prop=property_definition,
                     t_idx=t_idx,
+                    scn_idx=scn_idx,
                 ))
             values_by_property.append(values)
         return properties, values_by_property

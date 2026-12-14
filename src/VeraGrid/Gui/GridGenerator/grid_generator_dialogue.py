@@ -215,6 +215,6 @@ class GridGeneratorGUI(QtWidgets.QDialog):
 if __name__ == "__main__":
     app = QtWidgets.QApplication(sys.argv)
     window = GridGeneratorGUI()
-    window.resize(1.61 * 700.0, 600.0)  # golden ratio
+    window.resize(int(1.61 * 700.0), 600)  # golden ratio
     window.show()
     sys.exit(app.exec())

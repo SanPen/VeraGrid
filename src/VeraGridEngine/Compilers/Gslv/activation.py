@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 from __future__ import annotations
-from typing import Tuple
+from typing import TYPE_CHECKING, Tuple
 import os.path
 import shutil
 import packaging.version as pkg
@@ -24,8 +24,10 @@ from VeraGridEngine.enumerations import (
     GeneratorControlMode,
     BatteryDispatchMode,
     RemedialActionPropertyEnum,
+    ShuntFilterLayout,
+    ShuntFilterInput,
 )
-GSLV_MINIMUM_VERSION: str = "1.0.0"
+GSLV_MINIMUM_VERSION: str = "2.0.0"
 GSLV_RECOMMENDED_VERSION: str = GSLV_MINIMUM_VERSION
 GSLV_VERSION: str = ''
 GSLV_AVAILABLE: bool = False
@@ -39,6 +41,11 @@ GSLV_UNAVAILABLE_REASON: str = ""
 #     import highspy as _highspy_loaded_before_pygslv
 # except ImportError:
 #     _highspy_loaded_before_pygslv = None
+
+if TYPE_CHECKING:
+    import pygslv as pg
+else:
+    pg = None  # initialized below when pygslv is installed and licensed
 
 try:
     import pygslv as pg
@@ -158,6 +165,19 @@ try:
                 WindingType.GroundedZigZag: pg.WindingType.GroundedZigZag,
             }
 
+            shunt_filter_layout_dict = {
+                ShuntFilterLayout.NoLayout: pg.ShuntFilterLayout.NoLayout,
+                ShuntFilterLayout.RL: pg.ShuntFilterLayout.RL,
+                ShuntFilterLayout.C: pg.ShuntFilterLayout.C,
+                ShuntFilterLayout.RLC: pg.ShuntFilterLayout.RLC,
+                ShuntFilterLayout.RLCRp: pg.ShuntFilterLayout.RLCRp,
+            }
+
+            shunt_filter_input_dict = {
+                ShuntFilterInput.Design: pg.ShuntFilterInput.Design,
+                ShuntFilterInput.Layout: pg.ShuntFilterInput.Layout,
+            }
+
             GSLV_AVAILABLE = True
         else:
             GSLV_UNAVAILABLE_REASON = "pygslv has no valid license"
@@ -170,7 +190,7 @@ except ModuleNotFoundError as error:
 except (ImportError, AttributeError, OSError, RuntimeError, pkg.InvalidVersion) as error:
     GSLV_UNAVAILABLE_REASON = f"pygslv {GSLV_VERSION or 'unknown version'} could not initialize: {error}"
 
-if not GSLV_AVAILABLE:
+if not GSLV_AVAILABLE and not TYPE_CHECKING:
     # Clear partially built mappings as well as the module to prevent accidental dispatch.
     pg = None
     build_status_dict = dict()
@@ -187,6 +207,8 @@ if not GSLV_AVAILABLE:
     bus_type_dict = dict()
     shunt_connection_type_dict = dict()
     winding_type_dict = dict()
+    shunt_filter_layout_dict = dict()
+    shunt_filter_input_dict = dict()
 
     if GSLV_UNAVAILABLE_REASON != "pygslv is not installed":
         warnings.warn(f"GSLV disabled: {GSLV_UNAVAILABLE_REASON}", stacklevel=2)

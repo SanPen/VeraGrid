@@ -1,0 +1,204 @@
+{
+  "purpose": "Native ElmLod exports and fault traces so src/tests never reads trunk/.",
+  "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native",
+  "source_commit": "65923ff1c3 (PabloDJ, 2026-11-13, Correct native DGS machine contracts and validate dynamic trajectories)",
+  "read_by": [
+    "FileFormats/PowerFactory/test_dgs_load_native_trajectories.py"
+  ],
+  "native_bytes_unmodified": true,
+  "excluded": "Files not read by these tests stay in trunk/; no IP-restricted data.",
+  "files": [
+    {
+      "file": "load_constant_power.dgs",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_constant_power.dgs",
+      "bytes": 2715,
+      "sha256": "fd7a133129570e6d85fe587d01601072715ad0751899689136ec5477e18ebe61"
+    },
+    {
+      "file": "load_constant_power.csv",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_constant_power.csv",
+      "bytes": 20798,
+      "sha256": "f576eb17ff8f02a1b7532b5c9588d6a3f381ab777a98e420aa9b837b72016880"
+    },
+    {
+      "file": "load_nonlinear_delay.dgs",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_nonlinear_delay.dgs",
+      "bytes": 2722,
+      "sha256": "34e527a47f8fc4de0b7d16dd99feac23ffee92f6bd8b992c8116cfd1e47152d9"
+    },
+    {
+      "file": "load_nonlinear_delay.csv",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_nonlinear_delay.csv",
+      "bytes": 30418,
+      "sha256": "f4f37a954f52341c63a713de19cc92c77f185136e37d078923edcfe0ab7d2869"
+    },
+    {
+      "file": "load_regulated.dgs",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_regulated.dgs",
+      "bytes": 2717,
+      "sha256": "7dffdc7e8082d2cb9e425754c7ff8218dce9bce478933e06798445f03424be75"
+    },
+    {
+      "file": "load_regulated.csv",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_regulated.csv",
+      "bytes": 30632,
+      "sha256": "b3e29406556f7c46a509d297babd4d2cd1c4c8e0992babeabb350e56a3c72f83"
+    },
+    {
+      "file": "load_low_voltage.csv",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_low_voltage.csv",
+      "bytes": 23598,
+      "sha256": "f825fb297c57e59765c448d5b8eb52969de8abfe8b0b268bf23f21a5ee96fbdb"
+    },
+    {
+      "file": "load_low_voltage.dgs",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_low_voltage.dgs",
+      "bytes": 2716,
+      "sha256": "c89d131bf8436f19985b93416a186c7a97089954d17bb8b4b4977416096aba57"
+    },
+    {
+      "file": "load_static_typed.csv",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_static_typed.csv",
+      "bytes": 30642,
+      "sha256": "583a1a0fd72f84b00593080dcda3b435b80b03d900430a5bdf4d1e2df99b89d3"
+    },
+    {
+      "file": "load_static_typed.dgs",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_static_typed.dgs",
+      "bytes": 2715,
+      "sha256": "57c98672069f23a129357e94ac7a041094b1e5152f4a07c71934bd6807953bba"
+    },
+    {
+      "file": "load_mixed_static_dynamic.csv",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_mixed_static_dynamic.csv",
+      "bytes": 30181,
+      "sha256": "01cb6acd6f979b98a80360b5ff875eedd998ab0a28b1c37b8b034491fc166c94"
+    },
+    {
+      "file": "load_mixed_static_dynamic.dgs",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_mixed_static_dynamic.dgs",
+      "bytes": 2715,
+      "sha256": "4f21dac4504cf0a702525ca373f832fcc5e80a7da67246c7804258cdc23ed6a3"
+    },
+    {
+      "file": "load_constant_current.csv",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_constant_current.csv",
+      "bytes": 30292,
+      "sha256": "b279a3d42a2db73c3c228be41013eac6b0da43f0a4ae4dd2231fe54cdd3b87a2"
+    },
+    {
+      "file": "load_constant_current.dgs",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_constant_current.dgs",
+      "bytes": 2715,
+      "sha256": "8a155d8d6697e1784cc4868bc8fdff0f1d25881c69908c6305de811d8ddf5d01"
+    },
+    {
+      "file": "load_split_pq.csv",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_split_pq.csv",
+      "bytes": 30552,
+      "sha256": "e0866d93e355230a502db316b70462db630c755f62bc93400db4dfdee1629990"
+    },
+    {
+      "file": "load_split_pq.dgs",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_split_pq.dgs",
+      "bytes": 2719,
+      "sha256": "e4a9cc7af850aca3b90059c7fda5505992dec7b270cdccfe432d5f92aad8d9e7"
+    },
+    {
+      "file": "load_typeless.csv",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_typeless.csv",
+      "bytes": 30642,
+      "sha256": "583a1a0fd72f84b00593080dcda3b435b80b03d900430a5bdf4d1e2df99b89d3"
+    },
+    {
+      "file": "load_typeless.dgs",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_typeless.dgs",
+      "bytes": 2437,
+      "sha256": "9038206e988cdacbe8c3bc7628a19051926accea23ff8ca42685393168387e0f"
+    },
+    {
+      "file": "load_linear.csv",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_linear.csv",
+      "bytes": 30637,
+      "sha256": "2e534ff42342858072b11c36a06c7d4eddbf5633b0b8c666a3cdae19357ef8ed"
+    },
+    {
+      "file": "load_linear.dgs",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_linear.dgs",
+      "bytes": 2719,
+      "sha256": "74ee04f36bc49c28e335b592c3bad4af63dc1a76adfd59044d3b76ee486daec3"
+    },
+    {
+      "file": "load_nonlinear_lead_lag.csv",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_nonlinear_lead_lag.csv",
+      "bytes": 30408,
+      "sha256": "fcf94937f338be4e33a58aa5dcfd1f783e1eeba87262bb35bf55a8f8e54d65bd"
+    },
+    {
+      "file": "load_nonlinear_lead_lag.dgs",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_nonlinear_lead_lag.dgs",
+      "bytes": 2728,
+      "sha256": "e11ef9534174fc747f2ebd407c2db6e32983a994cec120a53ac85ac641c56236"
+    },
+    {
+      "file": "load_linear_lead_lag.csv",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_linear_lead_lag.csv",
+      "bytes": 30402,
+      "sha256": "f7dfe936f48cdf2e5bf9403b76c903f90fb7205b5a5b7664022e07719b1e8402"
+    },
+    {
+      "file": "load_linear_lead_lag.dgs",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_linear_lead_lag.dgs",
+      "bytes": 2728,
+      "sha256": "fe3746d22a31a661dd8d944e534f312598589d06a90b045614d1c6ac0f0bfd9c"
+    },
+    {
+      "file": "load_constant_impedance.csv",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_constant_impedance.csv",
+      "bytes": 30548,
+      "sha256": "c91c99fbfc5d7648b82ef1e5329c70f72660f979df406d047b881c7d48642e7c"
+    },
+    {
+      "file": "load_constant_impedance.dgs",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_constant_impedance.dgs",
+      "bytes": 2715,
+      "sha256": "c2c71c6d01a64b313952d744c19792d1e4b952d717ce07c009685bb3095561c5"
+    },
+    {
+      "file": "load_nonlinear_frequency.csv",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_nonlinear_frequency.csv",
+      "bytes": 30404,
+      "sha256": "686ed89860c715541c19bcd5a7f43c0e4468083688db215efeeddcf521f70680"
+    },
+    {
+      "file": "load_nonlinear_frequency.dgs",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_nonlinear_frequency.dgs",
+      "bytes": 2733,
+      "sha256": "9c72fc0889c76b35dcacd729adf89761189cefa06f8cad2de403af65b8b4db40"
+    },
+    {
+      "file": "load_linear_delay.csv",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_linear_delay.csv",
+      "bytes": 30462,
+      "sha256": "18049fafcf8f9e765ab98de1ad2f5c9c15e845bbc348d8dc0c06031e5974f869"
+    },
+    {
+      "file": "load_linear_delay.dgs",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_linear_delay.dgs",
+      "bytes": 2722,
+      "sha256": "d9d2e2f8b912c41bb7594a67b442be90424eb5f2fdb9d2a6cfab060a5aea7317"
+    },
+    {
+      "file": "load_mixed_zip.csv",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_mixed_zip.csv",
+      "bytes": 30250,
+      "sha256": "26f8077fdeafeed1b8fef33a1e7383522400db11ed44a1f2745dc51cdb6b0c26"
+    },
+    {
+      "file": "load_mixed_zip.dgs",
+      "source": "trunk/power_factory_validation/native_contract_validation_20261113/elmlod_native/load_mixed_zip.dgs",
+      "bytes": 2723,
+      "sha256": "730a233efc313bca123d54a93c4e7ac411bcbb0de6fe40b719df05c2b58ea06a"
+    }
+  ]
+}

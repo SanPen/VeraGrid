@@ -63,9 +63,17 @@ async def start_simulation(session_id: str, request: Request) -> Dict[str, Any]:
     raw_body = await request.json() if (request.headers.get("content-type", "").startswith("application/json")) else dict()
     sim_type_str = raw_body.get("simulation_type", "PowerFlow_run") if isinstance(raw_body, dict) else "PowerFlow_run"
     driver_tpe: SimulationTypes = parse_simulation_type(type_string=str(sim_type_str))
+    scn_idx_value: object = raw_body.get("scn_idx", 0) if isinstance(raw_body, dict) else 0
+    if isinstance(scn_idx_value, int) and not isinstance(scn_idx_value, bool):
+        scn_idx: int = scn_idx_value
+    else:
+        raise HTTPException(status_code=422, detail="scn_idx must be an integer")
 
     try:
-        worker: WebSimulationWorker = session.run_simulation(driver_tpe=driver_tpe)
+        worker: WebSimulationWorker = session.run_simulation(
+            driver_tpe=driver_tpe,
+            scn_idx=scn_idx,
+        )
     except RuntimeError as r_err:
         raise HTTPException(status_code=409, detail=str(r_err))
     except Exception as exc:

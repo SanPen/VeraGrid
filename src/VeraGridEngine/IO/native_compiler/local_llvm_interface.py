@@ -13,8 +13,8 @@ from VeraGridEngine.enumerations import NativeCompilerFramework
 from VeraGridEngine.IO.native_compiler.compiler_interface import (
     NativeCompilerSelection,
     NativeCompilerToolset,
-    _native_host_contract,
-    _trusted_tool_paths,
+    native_host_contract,
+    trusted_tool_paths,
 )
 
 
@@ -33,12 +33,12 @@ def resolve_local_llvm_toolset(selection: NativeCompilerSelection) -> NativeComp
         binary_root: Path = selection.binary_root
     else:
         raise ValueError("LOCAL_LLVM requires an explicit absolute binary root")
-    package_platform, package_arch, target_triple, library_suffix, linker_name = _native_host_contract()
+    package_platform, package_arch, target_triple, library_suffix, linker_name = native_host_contract()
     if package_platform == "win":
         tool_names: tuple[str, ...] = ("clang.exe", linker_name)
     else:
         tool_names = ("clang", linker_name)
-    tools, tool_hashes = _trusted_tool_paths(binary_root, tool_names)
+    tools, tool_hashes = trusted_tool_paths(binary_root, tool_names)
     if package_platform == "win":
         if selection.support_root is not None:
             support_root: Path | None = selection.support_root

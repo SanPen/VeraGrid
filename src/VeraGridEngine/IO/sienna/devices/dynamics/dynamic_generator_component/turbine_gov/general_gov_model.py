@@ -15,6 +15,10 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.up_down import SiennaUpDown
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.up_down import parse_sienna_up_down
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.up_down import sienna_up_down_to_json
 
 class SiennaGeneralGovModel(SiennaSchemaModel):
     """Expose every declared GeneralGovModel property through fixed slots."""
@@ -69,8 +73,6 @@ def parse_sienna_general_gov_model(data: dict[str, Any]) -> SiennaGeneralGovMode
     :return: Typed GeneralGovModel object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
-    from VeraGridEngine.IO.sienna.devices.core.common.up_down import parse_sienna_up_down
     return SiennaGeneralGovModel(id=get_required_value(data, 'id', 'GeneralGovModel'), Rselect=get_required_value(data, 'Rselect', 'GeneralGovModel'), fuel_flag=get_required_value(data, 'fuel_flag', 'GeneralGovModel'), R=data.get('R', None), Tpelec=get_required_value(data, 'Tpelec', 'GeneralGovModel'), speed_error_signal=parse_sienna_min_max(get_required_value(data, 'speed_error_signal', 'GeneralGovModel')), Kp_gov=get_required_value(data, 'Kp_gov', 'GeneralGovModel'), Ki_gov=get_required_value(data, 'Ki_gov', 'GeneralGovModel'), Kd_gov=get_required_value(data, 'Kd_gov', 'GeneralGovModel'), Td_gov=get_required_value(data, 'Td_gov', 'GeneralGovModel'), valve_position_limits=parse_sienna_min_max(get_required_value(data, 'valve_position_limits', 'GeneralGovModel')), T_act=get_required_value(data, 'T_act', 'GeneralGovModel'), K_turb=get_required_value(data, 'K_turb', 'GeneralGovModel'), Wf_nl=get_required_value(data, 'Wf_nl', 'GeneralGovModel'), Tb=get_required_value(data, 'Tb', 'GeneralGovModel'), Tc=get_required_value(data, 'Tc', 'GeneralGovModel'), T_eng=get_required_value(data, 'T_eng', 'GeneralGovModel'), Tf_load=get_required_value(data, 'Tf_load', 'GeneralGovModel'), Kp_load=get_required_value(data, 'Kp_load', 'GeneralGovModel'), Ki_load=get_required_value(data, 'Ki_load', 'GeneralGovModel'), Ld_ref=get_required_value(data, 'Ld_ref', 'GeneralGovModel'), Dm=get_required_value(data, 'Dm', 'GeneralGovModel'), R_open=get_required_value(data, 'R_open', 'GeneralGovModel'), R_close=get_required_value(data, 'R_close', 'GeneralGovModel'), Ki_mw=get_required_value(data, 'Ki_mw', 'GeneralGovModel'), A_set=get_required_value(data, 'A_set', 'GeneralGovModel'), Ka=get_required_value(data, 'Ka', 'GeneralGovModel'), Ta=get_required_value(data, 'Ta', 'GeneralGovModel'), T_rate=get_required_value(data, 'T_rate', 'GeneralGovModel'), db=get_required_value(data, 'db', 'GeneralGovModel'), Tsa=get_required_value(data, 'Tsa', 'GeneralGovModel'), Tsb=get_required_value(data, 'Tsb', 'GeneralGovModel'), R_lim=parse_sienna_up_down(get_required_value(data, 'R_lim', 'GeneralGovModel')), P_ref=data.get('P_ref', None))
 
 def sienna_general_gov_model_to_json(value: SiennaGeneralGovModel) -> dict[str, Any]:
@@ -79,6 +81,4 @@ def sienna_general_gov_model_to_json(value: SiennaGeneralGovModel) -> dict[str, 
     :param value: Typed GeneralGovModel object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.up_down import sienna_up_down_to_json
     return {'id': value.id, 'Rselect': value.Rselect, 'fuel_flag': value.fuel_flag, 'R': value.R, 'Tpelec': value.Tpelec, 'speed_error_signal': sienna_min_max_to_json(value.speed_error_signal), 'Kp_gov': value.Kp_gov, 'Ki_gov': value.Ki_gov, 'Kd_gov': value.Kd_gov, 'Td_gov': value.Td_gov, 'valve_position_limits': sienna_min_max_to_json(value.valve_position_limits), 'T_act': value.T_act, 'K_turb': value.K_turb, 'Wf_nl': value.Wf_nl, 'Tb': value.Tb, 'Tc': value.Tc, 'T_eng': value.T_eng, 'Tf_load': value.Tf_load, 'Kp_load': value.Kp_load, 'Ki_load': value.Ki_load, 'Ld_ref': value.Ld_ref, 'Dm': value.Dm, 'R_open': value.R_open, 'R_close': value.R_close, 'Ki_mw': value.Ki_mw, 'A_set': value.A_set, 'Ka': value.Ka, 'Ta': value.Ta, 'T_rate': value.T_rate, 'db': value.db, 'Tsa': value.Tsa, 'Tsb': value.Tsb, 'R_lim': sienna_up_down_to_json(value.R_lim), 'P_ref': value.P_ref}

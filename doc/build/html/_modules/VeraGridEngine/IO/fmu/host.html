@@ -1,0 +1,1375 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.fmu.host &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.fmu.host</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.fmu.host</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">ctypes</span><span class="w"> </span><span class="kn">import</span> <span class="n">c_double</span><span class="p">,</span> <span class="n">c_uint</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">fmpy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">fmpy.fmi1</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">fmpy.fmi2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.Elements.bindings</span><span class="w"> </span><span class="kn">import</span> <span class="n">FmuImportConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.model_description</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FmuInterfaceMode</span><span class="p">,</span>
+    <span class="n">FmuModelDescription</span><span class="p">,</span>
+    <span class="n">FmuVariableDescription</span><span class="p">,</span>
+    <span class="n">read_fmu_model_description</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.native_binary</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_native_binary</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.staging</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FmuStagingArea</span><span class="p">,</span>
+    <span class="n">revalidate_fmu_staging_area</span><span class="p">,</span>
+    <span class="n">stage_fmu_source</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">FmiVersion</span><span class="p">,</span> <span class="n">FmuVariableType</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_construct_fmi_one_runtime</span><span class="p">(</span>
+    <span class="n">runtime_tpe</span><span class="p">:</span> <span class="nb">type</span><span class="p">,</span>
+    <span class="n">guid</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">model_identifier</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">extracted_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">instance_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Construct an FMPy FMI 1 runtime while retaining native ownership.</span>
+
+<span class="sd">    FMPy loads the shared library before resolving every prefixed symbol. The</span>
+<span class="sd">    caller-visible object is therefore allocated first so a partial constructor</span>
+<span class="sd">    failure can still unload the library deterministically on Windows.</span>
+
+<span class="sd">    :param runtime_tpe: FMPy FMI 1 runtime class for the selected interface.</span>
+<span class="sd">    :param guid: FMI 1 GUID from inspected metadata.</span>
+<span class="sd">    :param model_identifier: Prefix and native-library identifier.</span>
+<span class="sd">    :param extracted_dir: Private staged FMU directory.</span>
+<span class="sd">    :param instance_name: FMI instance name.</span>
+<span class="sd">    :return: Fully constructed FMPy FMI 1 runtime object.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">runtime</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">runtime_tpe</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="n">runtime_tpe</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">runtime_tpe</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">runtime</span><span class="p">,</span>
+            <span class="n">guid</span><span class="o">=</span><span class="n">guid</span><span class="p">,</span>
+            <span class="n">modelIdentifier</span><span class="o">=</span><span class="n">model_identifier</span><span class="p">,</span>
+            <span class="n">unzipDirectory</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">extracted_dir</span><span class="p">),</span>
+            <span class="n">instanceName</span><span class="o">=</span><span class="n">instance_name</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">runtime</span><span class="o">.</span><span class="n">freeLibrary</span><span class="p">()</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">AttributeError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">raise</span>
+    <span class="k">return</span> <span class="n">runtime</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_construct_fmi_two_runtime</span><span class="p">(</span>
+    <span class="n">runtime_tpe</span><span class="p">:</span> <span class="nb">type</span><span class="p">,</span>
+    <span class="n">guid</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">model_identifier</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">extracted_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">instance_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Construct an FMPy FMI 2 runtime while retaining partial native ownership.</span>
+
+<span class="sd">    FMPy loads the shared library before resolving its FMI symbols. Allocating</span>
+<span class="sd">    the Python object first preserves access to that library when ``__init__``</span>
+<span class="sd">    fails during symbol resolution, which is required for deterministic cleanup</span>
+<span class="sd">    on Windows.</span>
+
+<span class="sd">    :param runtime_tpe: FMPy FMI 2 runtime class selected for the interface mode.</span>
+<span class="sd">    :param guid: FMI model GUID read from the staged model description.</span>
+<span class="sd">    :param model_identifier: Native model identifier selected for the interface.</span>
+<span class="sd">    :param extracted_dir: Private staged FMU directory containing the binary.</span>
+<span class="sd">    :param instance_name: FMI instance name used by the runtime wrapper.</span>
+<span class="sd">    :return: Fully constructed FMPy FMI 2 runtime object.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># Retain the object before FMPy starts loading native state. A normal class</span>
+    <span class="c1"># call assigns no caller-visible reference when ``__init__`` raises.</span>
+    <span class="n">runtime</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">runtime_tpe</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="n">runtime_tpe</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">runtime_tpe</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">runtime</span><span class="p">,</span>
+            <span class="n">guid</span><span class="o">=</span><span class="n">guid</span><span class="p">,</span>
+            <span class="n">modelIdentifier</span><span class="o">=</span><span class="n">model_identifier</span><span class="p">,</span>
+            <span class="n">unzipDirectory</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">extracted_dir</span><span class="p">),</span>
+            <span class="n">instanceName</span><span class="o">=</span><span class="n">instance_name</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="c1"># The DLL attribute exists only after LoadLibrary succeeds. Direct</span>
+        <span class="c1"># access is intentional: AttributeError means that no library was</span>
+        <span class="c1"># acquired, while any native cleanup error must not hide the load error.</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">runtime</span><span class="o">.</span><span class="n">freeLibrary</span><span class="p">()</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">AttributeError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">raise</span>
+    <span class="k">return</span> <span class="n">runtime</span>
+
+
+<div class="viewcode-block" id="FmiOneEventUpdate">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmiOneEventUpdate">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FmiOneEventUpdate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Store one complete FMI 1 initialization or event-update result.</span>
+
+<span class="sd">    :param iteration_converged: Whether event iteration has converged.</span>
+<span class="sd">    :param state_value_references_changed: Whether state identities changed.</span>
+<span class="sd">    :param state_values_changed: Whether continuous-state values changed.</span>
+<span class="sd">    :param terminate_simulation: Whether the FMU requested termination.</span>
+<span class="sd">    :param next_event_time: Raw next event time when an upcoming event exists.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;iteration_converged&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;state_value_references_changed&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;state_values_changed&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;terminate_simulation&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;next_event_time&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">iteration_converged</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">state_value_references_changed</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">state_values_changed</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">terminate_simulation</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">next_event_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Normalize all lifecycle-relevant FMI 1 event information.</span>
+
+<span class="sd">        :param iteration_converged: Native iteration-converged flag.</span>
+<span class="sd">        :param state_value_references_changed: Native reference-change flag.</span>
+<span class="sd">        :param state_values_changed: Native state-value-change flag.</span>
+<span class="sd">        :param terminate_simulation: Native termination flag.</span>
+<span class="sd">        :param next_event_time: Native next time event, or ``None``.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">iteration_converged</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">iteration_converged</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state_value_references_changed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span>
+            <span class="n">state_value_references_changed</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state_values_changed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">state_values_changed</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">terminate_simulation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">terminate_simulation</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">next_event_time</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">next_event_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">next_event_time</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">next_event_time</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="FmiTwoEventUpdate">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmiTwoEventUpdate">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FmiTwoEventUpdate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Store one typed FMI 2 Event Mode iteration result.</span>
+
+<span class="sd">    :param discrete_states_need_update: Whether another event iteration is required.</span>
+<span class="sd">    :param terminate_simulation: Whether the FMU requested termination.</span>
+<span class="sd">    :param nominals_changed: Whether continuous-state nominals changed.</span>
+<span class="sd">    :param states_changed: Whether continuous state values changed.</span>
+<span class="sd">    :param next_event_time: Validated raw next event time when defined.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;discrete_states_need_update&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;terminate_simulation&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;nominals_changed&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;states_changed&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;next_event_time&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">discrete_states_need_update</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">terminate_simulation</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">nominals_changed</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">states_changed</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">next_event_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store one normalized FMI 2 event update.</span>
+
+<span class="sd">        :param discrete_states_need_update: Native newDiscreteStatesNeeded flag.</span>
+<span class="sd">        :param terminate_simulation: Native terminateSimulation flag.</span>
+<span class="sd">        :param nominals_changed: Native nominalsOfContinuousStatesChanged flag.</span>
+<span class="sd">        :param states_changed: Native valuesOfContinuousStatesChanged flag.</span>
+<span class="sd">        :param next_event_time: Raw nextEventTime when its defined flag is true.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">discrete_states_need_update</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span>
+            <span class="n">discrete_states_need_update</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">terminate_simulation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">terminate_simulation</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nominals_changed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">nominals_changed</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">states_changed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">states_changed</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">next_event_time</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">next_event_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">next_event_time</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">next_event_time</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="FmuRuntimeHost">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FmuRuntimeHost</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Wrap one instantiated FMI 2.0 runtime object hosted through FMPy.</span>
+
+<span class="sd">    :param config: FMU runtime configuration.</span>
+<span class="sd">    :param metadata: Parsed FMU metadata.</span>
+<span class="sd">    :param mode: Selected FMI execution mode.</span>
+<span class="sd">    :param extracted_dir: Runtime extraction directory.</span>
+<span class="sd">    :param owns_extracted_dir: Whether the host must delete the extraction directory.</span>
+<span class="sd">    :param model_description: FMPy model-description object.</span>
+<span class="sd">    :param runtime: FMPy FMU runtime object.</span>
+<span class="sd">    :param staging_area: Optional private staging owner used by the runtime factory.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;config&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;metadata&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;mode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;extracted_dir&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;owns_extracted_dir&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;model_description&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;runtime&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;initialized&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;terminated&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;staging_area&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;runtime_released&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;closed&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="n">FmuImportConfig</span><span class="p">,</span>
+        <span class="n">metadata</span><span class="p">:</span> <span class="n">FmuModelDescription</span><span class="p">,</span>
+        <span class="n">mode</span><span class="p">:</span> <span class="n">FmuInterfaceMode</span><span class="p">,</span>
+        <span class="n">extracted_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+        <span class="n">owns_extracted_dir</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">model_description</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+        <span class="n">runtime</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+        <span class="n">staging_area</span><span class="p">:</span> <span class="n">FmuStagingArea</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store the instantiated FMU runtime wrapper.</span>
+
+<span class="sd">        :param config: FMU runtime configuration.</span>
+<span class="sd">        :param metadata: Metadata parsed from the original FMU source.</span>
+<span class="sd">        :param mode: Selected FMI execution mode.</span>
+<span class="sd">        :param extracted_dir: Private directory consumed by FMPy.</span>
+<span class="sd">        :param owns_extracted_dir: Legacy ownership flag for direct construction.</span>
+<span class="sd">        :param model_description: FMPy model-description object.</span>
+<span class="sd">        :param runtime: Instantiated FMPy runtime object.</span>
+<span class="sd">        :param staging_area: Private staging owner or ``None`` for legacy callers.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">:</span> <span class="n">FmuImportConfig</span> <span class="o">=</span> <span class="n">config</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="p">:</span> <span class="n">FmuModelDescription</span> <span class="o">=</span> <span class="n">metadata</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mode</span><span class="p">:</span> <span class="n">FmuInterfaceMode</span> <span class="o">=</span> <span class="n">mode</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extracted_dir</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">extracted_dir</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">owns_extracted_dir</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">owns_extracted_dir</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_description</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">model_description</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">runtime</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">initialized</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">terminated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">staging_area</span><span class="p">:</span> <span class="n">FmuStagingArea</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">staging_area</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">runtime_released</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+
+<div class="viewcode-block" id="FmuRuntimeHost.initialize">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.initialize">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">start_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">stop_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">start_values</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">integer_start_variable_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(),</span>
+        <span class="n">integer_start_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(),</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmiOneEventUpdate</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the FMI runtime after instantiation.</span>
+
+<span class="sd">        :param start_time: FMU start time.</span>
+<span class="sd">        :param stop_time: Optional FMU stop time.</span>
+<span class="sd">        :param start_values: Optional scalar-variable start values.</span>
+<span class="sd">        :param integer_start_variable_names: Ordered FMI 1/2 Integer variables to</span>
+<span class="sd">            initialize.</span>
+<span class="sd">        :param integer_start_values: Ordered signed Int32 values paired with</span>
+<span class="sd">            ``integer_start_variable_names``.</span>
+<span class="sd">        :return: FMI 1 ME initialization event information, otherwise ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">relative_tolerance</span>
+        <span class="n">integer_value_references</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">validated_integer_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">integer_value_references</span><span class="p">,</span> <span class="n">validated_integer_values</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_integer_initialization</span><span class="p">(</span>
+                <span class="n">variable_names</span><span class="o">=</span><span class="n">integer_start_variable_names</span><span class="p">,</span>
+                <span class="n">values</span><span class="o">=</span><span class="n">integer_start_values</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="n">initialization_update</span><span class="p">:</span> <span class="n">FmiOneEventUpdate</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="c1"># FMI 1 and FMI 2 use different initialization state machines. Values</span>
+        <span class="c1"># are still applied through the shared typed scalar accessors.</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_1_0</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">setTime</span><span class="p">(</span><span class="n">start_time</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">if</span> <span class="n">start_values</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">start_values</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">set_real</span><span class="p">(</span><span class="n">start_values</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">integer_value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">setInteger</span><span class="p">(</span>
+                        <span class="nb">list</span><span class="p">(</span><span class="n">integer_value_references</span><span class="p">),</span>
+                        <span class="nb">list</span><span class="p">(</span><span class="n">validated_integer_values</span><span class="p">),</span>
+                    <span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">tStart</span><span class="o">=</span><span class="n">start_time</span><span class="p">,</span> <span class="n">stopTime</span><span class="o">=</span><span class="n">stop_time</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">event_info</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span>
+                            <span class="n">toleranceControlled</span><span class="o">=</span><span class="n">tolerance</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span>
+                            <span class="n">relativeTolerance</span><span class="o">=</span><span class="mf">0.0</span> <span class="k">if</span> <span class="n">tolerance</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">tolerance</span><span class="p">,</span>
+                        <span class="p">)</span>
+                    <span class="p">)</span>
+                    <span class="n">initialization_update</span> <span class="o">=</span> <span class="n">FmiOneEventUpdate</span><span class="p">(</span>
+                        <span class="n">iteration_converged</span><span class="o">=</span><span class="n">event_info</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                        <span class="n">state_value_references_changed</span><span class="o">=</span><span class="n">event_info</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+                        <span class="n">state_values_changed</span><span class="o">=</span><span class="n">event_info</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+                        <span class="n">terminate_simulation</span><span class="o">=</span><span class="n">event_info</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span>
+                        <span class="n">next_event_time</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">event_info</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span> <span class="k">if</span> <span class="n">event_info</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">setupExperiment</span><span class="p">(</span>
+                    <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span>
+                    <span class="n">startTime</span><span class="o">=</span><span class="n">start_time</span><span class="p">,</span>
+                    <span class="n">stopTime</span><span class="o">=</span><span class="n">stop_time</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">enterInitializationMode</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">start_values</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">start_values</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">set_real</span><span class="p">(</span><span class="n">start_values</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">integer_value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">setInteger</span><span class="p">(</span>
+                        <span class="nb">list</span><span class="p">(</span><span class="n">integer_value_references</span><span class="p">),</span>
+                        <span class="nb">list</span><span class="p">(</span><span class="n">validated_integer_values</span><span class="p">),</span>
+                    <span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">exitInitializationMode</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">initialized</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">return</span> <span class="n">initialization_update</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="c1"># A partially initialized native instance cannot be reused safely.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+            <span class="k">raise</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_resolve_integer_initialization</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">variable_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Validate and resolve one complete FMI 2 Integer initialization batch.</span>
+
+<span class="sd">        Validation is completed before ``setupExperiment`` so malformed input</span>
+<span class="sd">        cannot leave the native lifecycle partially advanced.</span>
+
+<span class="sd">        :param variable_names: Ordered FMI 2 Integer variable names.</span>
+<span class="sd">        :param values: Ordered signed Int32 values.</span>
+<span class="sd">        :return: Ordered value references and normalized integer values.</span>
+<span class="sd">        :raises ValueError: If cardinality, uniqueness, or value typing is invalid.</span>
+<span class="sd">        :raises RuntimeError: If metadata does not permit initialization writes.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">variable_names</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 2 Integer initialization names and values must align&quot;</span>
+            <span class="p">)</span>
+        <span class="n">value_references</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">variable_names</span><span class="p">)</span>
+        <span class="n">normalized_values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+        <span class="n">names_seen</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">variable_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">variable_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">variable_names</span><span class="p">)):</span>
+            <span class="n">variable_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">variable_names</span><span class="p">[</span><span class="n">variable_index</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">variable_name</span> <span class="ow">in</span> <span class="n">names_seen</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;Duplicate FMI 2 Integer variable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2">&quot;</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">names_seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">variable_name</span><span class="p">)</span>
+            <span class="n">value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">values</span><span class="p">[</span><span class="n">variable_index</span><span class="p">]</span>
+            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">int</span><span class="p">:</span>
+                <span class="k">if</span> <span class="o">-</span><span class="mi">2147483648</span> <span class="o">&lt;=</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">2147483647</span><span class="p">:</span>
+                    <span class="n">normalized_values</span><span class="p">[</span><span class="n">variable_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMI 2 Integer value is outside signed Int32&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMI 2 Integer values must be Python int values&quot;</span><span class="p">)</span>
+            <span class="n">variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get_variable</span><span class="p">(</span>
+                <span class="n">variable_name</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">variable_type</span> <span class="o">==</span> <span class="n">FmuVariableType</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;FMI 2 variable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2"> is not Integer&quot;</span>
+                <span class="p">)</span>
+            <span class="n">initialization_writable</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">variable</span><span class="o">.</span><span class="n">causality</span> <span class="o">==</span> <span class="s2">&quot;input&quot;</span>
+                <span class="ow">or</span> <span class="p">(</span>
+                    <span class="n">variable</span><span class="o">.</span><span class="n">causality</span> <span class="o">==</span> <span class="s2">&quot;parameter&quot;</span>
+                    <span class="ow">and</span> <span class="n">variable</span><span class="o">.</span><span class="n">variability</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;fixed&quot;</span><span class="p">,</span> <span class="s2">&quot;tunable&quot;</span><span class="p">)</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">initialization_writable</span><span class="p">:</span>
+                <span class="n">value_references</span><span class="p">[</span><span class="n">variable_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">variable</span><span class="o">.</span><span class="n">value_reference</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;FMI 2 Integer variable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2"> is not writable &quot;</span>
+                    <span class="s2">&quot;during Initialization Mode&quot;</span>
+                <span class="p">)</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">value_references</span><span class="p">),</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">normalized_values</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_value_references</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Resolve the FMI value references for the requested variable names.</span>
+
+<span class="sd">        :param names: Ordered FMI variable names.</span>
+<span class="sd">        :return: Matching FMI value references.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">value_references</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+            <span class="n">variable</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get_variable</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">value_references</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">value_reference</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">value_references</span>
+
+<div class="viewcode-block" id="FmuRuntimeHost.set_real">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.set_real">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_real</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set one or more FMI real variables.</span>
+
+<span class="sd">        :param values: Mapping from variable name to numeric value.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">variable_names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+            <span class="n">value_references</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_value_references</span><span class="p">(</span><span class="n">variable_names</span><span class="p">)</span>
+            <span class="n">numeric_values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="n">variable_name</span><span class="p">:</span> <span class="nb">str</span>
+            <span class="k">for</span> <span class="n">variable_name</span> <span class="ow">in</span> <span class="n">variable_names</span><span class="p">:</span>
+                <span class="n">numeric_values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="n">variable_name</span><span class="p">]))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">setReal</span><span class="p">(</span><span class="n">value_references</span><span class="p">,</span> <span class="n">numeric_values</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
+
+
+<div class="viewcode-block" id="FmuRuntimeHost.get_real">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.get_real">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_real</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read one or more FMI real variables.</span>
+
+<span class="sd">        :param names: Ordered FMI variable names.</span>
+<span class="sd">        :return: Mapping from variable name to numeric value.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">value_references</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_value_references</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+        <span class="n">runtime_values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">getReal</span><span class="p">(</span><span class="n">value_references</span><span class="p">)</span>
+        <span class="n">result</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">variable_name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+            <span class="n">result</span><span class="p">[</span><span class="n">variable_name</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">runtime_values</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">result</span></div>
+
+
+<div class="viewcode-block" id="FmuRuntimeHost.set_integer">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.set_integer">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_integer</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">variable_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Write one ordered FMI 2 Integer batch during runtime execution.</span>
+
+<span class="sd">        :param variable_names: Ordered input or tunable-parameter names.</span>
+<span class="sd">        :param values: Ordered signed Int32 values.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        :raises RuntimeError: If lifecycle or metadata forbids the write.</span>
+<span class="sd">        :raises ValueError: If the batch is malformed.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">access_is_live</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">initialized</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">terminated</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">runtime_released</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">closed</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">access_is_live</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;FMI 2 Integer write requires a live initialized runtime&quot;</span><span class="p">)</span>
+        <span class="c1"># Runtime execution has a narrower write matrix than Initialization</span>
+        <span class="c1"># Mode. Check that matrix first so a rejected output or fixed parameter</span>
+        <span class="c1"># is reported against the phase the caller is actually using.</span>
+        <span class="n">variable_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">variable_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">variable_names</span><span class="p">)):</span>
+            <span class="n">variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get_variable</span><span class="p">(</span>
+                <span class="n">variable_names</span><span class="p">[</span><span class="n">variable_index</span><span class="p">]</span>
+            <span class="p">)</span>
+            <span class="n">operationally_writable</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">variable</span><span class="o">.</span><span class="n">causality</span> <span class="o">==</span> <span class="s2">&quot;input&quot;</span>
+                <span class="ow">or</span> <span class="p">(</span>
+                    <span class="n">variable</span><span class="o">.</span><span class="n">causality</span> <span class="o">==</span> <span class="s2">&quot;parameter&quot;</span>
+                    <span class="ow">and</span> <span class="n">variable</span><span class="o">.</span><span class="n">variability</span> <span class="o">==</span> <span class="s2">&quot;tunable&quot;</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">operationally_writable</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;FMI 2 Integer variable </span><span class="si">{</span><span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is not writable &quot;</span>
+                    <span class="s2">&quot;during runtime execution&quot;</span>
+                <span class="p">)</span>
+        <span class="n">value_references</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">normalized_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">value_references</span><span class="p">,</span> <span class="n">normalized_values</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_integer_initialization</span><span class="p">(</span>
+            <span class="n">variable_names</span><span class="o">=</span><span class="n">variable_names</span><span class="p">,</span>
+            <span class="n">values</span><span class="o">=</span><span class="n">values</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">setInteger</span><span class="p">(</span>
+                    <span class="nb">list</span><span class="p">(</span><span class="n">value_references</span><span class="p">),</span>
+                    <span class="nb">list</span><span class="p">(</span><span class="n">normalized_values</span><span class="p">),</span>
+                <span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+                <span class="k">raise</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
+
+
+<div class="viewcode-block" id="FmuRuntimeHost.get_integer">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.get_integer">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_integer</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">variable_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read one ordered FMI 2 Integer batch from a live runtime.</span>
+
+<span class="sd">        :param variable_names: Ordered FMI 2 Integer variable names.</span>
+<span class="sd">        :return: Integer values in the same order as ``variable_names``.</span>
+<span class="sd">        :raises RuntimeError: If lifecycle or metadata forbids the read.</span>
+<span class="sd">        :raises ValueError: If a variable name is duplicated.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">access_is_live</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">initialized</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">terminated</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">runtime_released</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">closed</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">access_is_live</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;FMI 2 Integer read requires a live initialized runtime&quot;</span><span class="p">)</span>
+        <span class="n">value_references</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">variable_names</span><span class="p">)</span>
+        <span class="n">names_seen</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">variable_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">variable_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">variable_names</span><span class="p">)):</span>
+            <span class="n">variable_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">variable_names</span><span class="p">[</span><span class="n">variable_index</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">variable_name</span> <span class="ow">in</span> <span class="n">names_seen</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;Duplicate FMI 2 Integer variable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2">&quot;</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">names_seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">variable_name</span><span class="p">)</span>
+            <span class="n">variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get_variable</span><span class="p">(</span>
+                <span class="n">variable_name</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">variable_type</span> <span class="o">==</span> <span class="n">FmuVariableType</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">:</span>
+                <span class="n">value_references</span><span class="p">[</span><span class="n">variable_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">variable</span><span class="o">.</span><span class="n">value_reference</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;FMI 2 variable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2"> is not Integer&quot;</span>
+                <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">runtime_values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">getInteger</span><span class="p">(</span>
+                    <span class="n">value_references</span>
+                <span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+                <span class="k">raise</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">runtime_values</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">value_references</span><span class="p">):</span>
+                <span class="n">normalized_values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">runtime_values</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">variable_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">runtime_values</span><span class="p">)):</span>
+                    <span class="n">normalized_values</span><span class="p">[</span><span class="n">variable_index</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span>
+                        <span class="n">runtime_values</span><span class="p">[</span><span class="n">variable_index</span><span class="p">]</span>
+                    <span class="p">)</span>
+                <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">normalized_values</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="s2">&quot;FMI 2 Integer runtime returned an invalid cardinality&quot;</span>
+                <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">tuple</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="FmuRuntimeHost.do_step">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.do_step">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">do_step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">current_time</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">step_size</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Advance a Co-Simulation FMU by one communication step.</span>
+
+<span class="sd">        :param current_time: Current communication time.</span>
+<span class="sd">        :param step_size: Requested communication step.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">current_time</span><span class="p">)</span> <span class="ow">and</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">step_size</span><span class="p">)</span> <span class="ow">and</span> <span class="n">step_size</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="s2">&quot;FMI Co-Simulation steps require finite time and positive finite size&quot;</span>
+                <span class="p">)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">raw_status</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">doStep</span><span class="p">(</span>
+                    <span class="n">currentCommunicationPoint</span><span class="o">=</span><span class="n">current_time</span><span class="p">,</span>
+                    <span class="n">communicationStepSize</span><span class="o">=</span><span class="n">step_size</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="n">raw_status</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">status</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">raw_status</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+                        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                            <span class="s2">&quot;FMI 1 synchronous doStep returned terminal status &quot;</span>
+                            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">status</span><span class="si">}</span><span class="s2">; retry and pending completion are not supported&quot;</span>
+                        <span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+                <span class="k">raise</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;do_step() is only valid for Co-Simulation FMUs&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuRuntimeHost.set_time">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.set_time">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_time</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set the current time of a Model Exchange FMU.</span>
+
+<span class="sd">        :param time_value: Time value seen by the FMI runtime.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">setTime</span><span class="p">(</span><span class="n">time_value</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;set_time() is only valid for Model Exchange FMUs&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuRuntimeHost.set_continuous_states">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.set_continuous_states">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_continuous_states</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set the continuous states of a Model Exchange FMU.</span>
+
+<span class="sd">        :param values: Ordered state values.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="n">state_buffer</span> <span class="o">=</span> <span class="p">(</span><span class="n">c_double</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">))(</span><span class="o">*</span><span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">setContinuousStates</span><span class="p">(</span><span class="n">state_buffer</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;set_continuous_states() is only valid for Model Exchange FMUs&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuRuntimeHost.get_continuous_state_count">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.get_continuous_state_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_continuous_state_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the number of continuous states declared by the FMU.</span>
+
+<span class="sd">        :return: Number of continuous states.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">number_of_continuous_states</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;get_continuous_state_count() is only valid for Model Exchange FMUs&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuRuntimeHost.get_continuous_states">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.get_continuous_states">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_continuous_states</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the continuous-state vector of a Model Exchange FMU.</span>
+
+<span class="sd">        :return: Ordered continuous-state vector.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="n">number_of_states</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">number_of_continuous_states</span>
+            <span class="k">if</span> <span class="n">number_of_states</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">state_buffer</span> <span class="o">=</span> <span class="p">(</span><span class="n">c_double</span> <span class="o">*</span> <span class="n">number_of_states</span><span class="p">)()</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">getContinuousStates</span><span class="p">(</span><span class="n">state_buffer</span><span class="p">,</span> <span class="n">number_of_states</span><span class="p">)</span>
+                <span class="n">values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+                <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">number_of_states</span><span class="p">):</span>
+                    <span class="n">values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">state_buffer</span><span class="p">[</span><span class="n">index</span><span class="p">]))</span>
+                <span class="k">return</span> <span class="n">values</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">return</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;get_continuous_states() is only valid for Model Exchange FMUs&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuRuntimeHost.get_derivatives">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.get_derivatives">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_derivatives</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the continuous derivatives of a Model Exchange FMU.</span>
+
+<span class="sd">        :return: Ordered derivative vector.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="n">number_of_states</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">number_of_continuous_states</span>
+            <span class="k">if</span> <span class="n">number_of_states</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">derivative_buffer</span> <span class="o">=</span> <span class="p">(</span><span class="n">c_double</span> <span class="o">*</span> <span class="n">number_of_states</span><span class="p">)()</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">getDerivatives</span><span class="p">(</span><span class="n">derivative_buffer</span><span class="p">,</span> <span class="n">number_of_states</span><span class="p">)</span>
+                <span class="n">values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+                <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">number_of_states</span><span class="p">):</span>
+                    <span class="n">values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">derivative_buffer</span><span class="p">[</span><span class="n">index</span><span class="p">]))</span>
+                <span class="k">return</span> <span class="n">values</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">return</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;get_derivatives() is only valid for Model Exchange FMUs&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuRuntimeHost.get_event_indicators">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.get_event_indicators">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_event_indicators</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the complete finite FMI 2 event-indicator vector.</span>
+
+<span class="sd">        :return: Indicators in model-description order.</span>
+<span class="sd">        :raises RuntimeError: If cardinality or finiteness is invalid.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="n">number_of_indicators</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">number_of_event_indicators</span>
+            <span class="k">if</span> <span class="n">number_of_indicators</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">indicator_buffer</span> <span class="o">=</span> <span class="p">(</span><span class="n">c_double</span> <span class="o">*</span> <span class="n">number_of_indicators</span><span class="p">)()</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">getEventIndicators</span><span class="p">(</span>
+                    <span class="n">indicator_buffer</span><span class="p">,</span>
+                    <span class="n">number_of_indicators</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="n">indicator_values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="n">number_of_indicators</span>
+                <span class="n">indicator_index</span><span class="p">:</span> <span class="nb">int</span>
+                <span class="k">for</span> <span class="n">indicator_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">number_of_indicators</span><span class="p">):</span>
+                    <span class="n">indicator_value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
+                        <span class="n">indicator_buffer</span><span class="p">[</span><span class="n">indicator_index</span><span class="p">]</span>
+                    <span class="p">)</span>
+                    <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">indicator_value</span><span class="p">):</span>
+                        <span class="n">indicator_values</span><span class="p">[</span><span class="n">indicator_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">indicator_value</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                            <span class="s2">&quot;FMI 1/2 event indicators must be finite&quot;</span>
+                        <span class="p">)</span>
+                <span class="k">return</span> <span class="n">indicator_values</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">return</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;get_event_indicators() is only valid for Model Exchange FMUs&quot;</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuRuntimeHost.needs_completed_integrator_step">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.needs_completed_integrator_step">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">needs_completed_integrator_step</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether the FMI 1/2 model requires completed-step notification.</span>
+
+<span class="sd">        :return: Inverse of completedIntegratorStepNotNeeded.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_1_0</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">True</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">completed_step_not_needed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">model_description</span><span class="o">.</span><span class="n">modelExchange</span><span class="o">.</span><span class="n">completedIntegratorStepNotNeeded</span>
+                <span class="p">)</span>
+                <span class="k">return</span> <span class="ow">not</span> <span class="n">completed_step_not_needed</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;needs_completed_integrator_step() is only valid for Model Exchange FMUs&quot;</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuRuntimeHost.completed_integrator_step">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.completed_integrator_step">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">completed_integrator_step</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Notify a Model Exchange FMU that one host integrator step completed.</span>
+
+<span class="sd">        :return: Pair with `(enter_event_mode, terminate)` flags.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_1_0</span><span class="p">:</span>
+                <span class="n">call_event_update</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">completedIntegratorStep</span><span class="p">())</span>
+                <span class="k">return</span> <span class="n">call_event_update</span><span class="p">,</span> <span class="kc">False</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">enter_event_mode</span><span class="p">:</span> <span class="nb">bool</span>
+                <span class="n">terminate_simulation</span><span class="p">:</span> <span class="nb">bool</span>
+                <span class="n">enter_event_mode</span><span class="p">,</span> <span class="n">terminate_simulation</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">completedIntegratorStep</span><span class="p">()</span>
+                <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">enter_event_mode</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">terminate_simulation</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;completed_integrator_step() is only valid for Model Exchange FMUs&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuRuntimeHost.event_update_fmi_one">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.event_update_fmi_one">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">event_update_fmi_one</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmiOneEventUpdate</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Perform one FMI 1 event iteration and detach its event information.</span>
+
+<span class="sd">        :return: Complete typed FMI 1 event-update result.</span>
+<span class="sd">        :raises RuntimeError: If the host is not an FMI 1 Model Exchange runtime.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_1_0</span>
+        <span class="p">):</span>
+            <span class="n">event_info</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">eventUpdate</span><span class="p">(</span><span class="n">intermediateResults</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="n">FmiOneEventUpdate</span><span class="p">(</span>
+                <span class="n">iteration_converged</span><span class="o">=</span><span class="n">event_info</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                <span class="n">state_value_references_changed</span><span class="o">=</span><span class="n">event_info</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+                <span class="n">state_values_changed</span><span class="o">=</span><span class="n">event_info</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+                <span class="n">terminate_simulation</span><span class="o">=</span><span class="n">event_info</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span>
+                <span class="n">next_event_time</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">event_info</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span> <span class="k">if</span> <span class="n">event_info</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;event_update_fmi_one() requires an FMI 1 Model Exchange runtime&quot;</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuRuntimeHost.get_state_value_references">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.get_state_value_references">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_state_value_references</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read and validate the FMI 1 continuous-state value references.</span>
+
+<span class="sd">        :return: Ordered distinct UInt32 state value references.</span>
+<span class="sd">        :raises RuntimeError: If the host is not FMI 1 ME or references are invalid.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_1_0</span>
+        <span class="p">):</span>
+            <span class="n">state_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">number_of_continuous_states</span>
+            <span class="k">if</span> <span class="n">state_count</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">reference_buffer</span> <span class="o">=</span> <span class="p">(</span><span class="n">c_uint</span> <span class="o">*</span> <span class="n">state_count</span><span class="p">)()</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">getStateValueReferences</span><span class="p">(</span><span class="n">reference_buffer</span><span class="p">,</span> <span class="n">state_count</span><span class="p">)</span>
+                <span class="n">references</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">state_count</span>
+                <span class="n">reference_index</span><span class="p">:</span> <span class="nb">int</span>
+                <span class="k">for</span> <span class="n">reference_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">state_count</span><span class="p">):</span>
+                    <span class="n">references</span><span class="p">[</span><span class="n">reference_index</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">reference_buffer</span><span class="p">[</span><span class="n">reference_index</span><span class="p">])</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">references</span><span class="p">))</span> <span class="o">==</span> <span class="n">state_count</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">references</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                        <span class="s2">&quot;FMI 1 state value references must remain distinct&quot;</span>
+                    <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">return</span> <span class="nb">tuple</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;get_state_value_references() requires an FMI 1 Model Exchange runtime&quot;</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuRuntimeHost.enter_event_mode">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.enter_event_mode">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">enter_event_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Enter FMI Event Mode for a Model Exchange FMU.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_2_0</span>
+        <span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">enterEventMode</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;enter_event_mode() is only valid for Model Exchange FMUs&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuRuntimeHost.new_discrete_states">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.new_discrete_states">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">new_discrete_states</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmiTwoEventUpdate</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Advance the discrete-event iteration of a Model Exchange FMU.</span>
+
+<span class="sd">        :return: Typed event information detached from the FMPy structure.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_2_0</span>
+        <span class="p">):</span>
+            <span class="n">event_info</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">newDiscreteStates</span><span class="p">()</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">event_info</span><span class="p">[</span><span class="mi">4</span><span class="p">]:</span>
+                <span class="n">next_event_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">event_info</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">next_event_time</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">return</span> <span class="n">FmiTwoEventUpdate</span><span class="p">(</span>
+                <span class="n">discrete_states_need_update</span><span class="o">=</span><span class="n">event_info</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                <span class="n">terminate_simulation</span><span class="o">=</span><span class="n">event_info</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+                <span class="n">nominals_changed</span><span class="o">=</span><span class="n">event_info</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+                <span class="n">states_changed</span><span class="o">=</span><span class="n">event_info</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span>
+                <span class="n">next_event_time</span><span class="o">=</span><span class="n">next_event_time</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;new_discrete_states() is only valid for Model Exchange FMUs&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuRuntimeHost.enter_continuous_time_mode">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.enter_continuous_time_mode">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">enter_continuous_time_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return a Model Exchange FMU to continuous-time mode.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_2_0</span>
+        <span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">enterContinuousTimeMode</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;enter_continuous_time_mode() is only valid for Model Exchange FMUs&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuRuntimeHost.close">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.FmuRuntimeHost.close">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Release the FMI runtime and its private staging area exactly once.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Native resources are released once, before any DLL-containing</span>
+            <span class="c1"># staging tree is removed. Uninitialized instances must not receive</span>
+            <span class="c1"># the FMI terminate transition.</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">runtime_released</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">initialized</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">terminated</span><span class="p">:</span>
+                    <span class="k">try</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">terminate</span><span class="p">()</span>
+                    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">terminated</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">runtime</span><span class="o">.</span><span class="n">freeInstance</span><span class="p">()</span>
+                <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">runtime_released</span> <span class="o">=</span> <span class="kc">True</span>
+
+            <span class="c1"># The staging owner is authoritative for factory-created hosts. The</span>
+            <span class="c1"># legacy boolean path remains only for compatible direct construction.</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">staging_area</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">owns_extracted_dir</span><span class="p">:</span>
+                    <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">extracted_dir</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">staging_area</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">closed</span> <span class="o">=</span> <span class="kc">True</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;FmuRuntimeHost&quot;</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the runtime host for context-manager use.</span>
+
+<span class="sd">        :return: The runtime host itself.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__exit__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exc_tpe</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">exc_value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">traceback_value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Release the runtime when exiting a context-manager scope.</span>
+
+<span class="sd">        :param exc_tpe: Exception type.</span>
+<span class="sd">        :param exc_value: Exception value.</span>
+<span class="sd">        :param traceback_value: Exception traceback.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="open_fmu_runtime_host">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.host.open_fmu_runtime_host">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">open_fmu_runtime_host</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="n">FmuImportConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmuRuntimeHost</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Instantiate an FMI 1/2 runtime from a content-bound private snapshot.</span>
+
+<span class="sd">    :param config: Runtime configuration for the FMU host.</span>
+<span class="sd">    :return: Open runtime host.</span>
+<span class="sd">    :raises RuntimeError: If the FMU is outside the in-process FMI 1/2 profile.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">metadata</span><span class="p">:</span> <span class="n">FmuModelDescription</span> <span class="o">=</span> <span class="n">read_fmu_model_description</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">fmu_path</span><span class="p">)</span>
+    <span class="c1"># This in-process FMPy owner is intentionally limited to FMI 1/2. FMI 3 is</span>
+    <span class="c1"># executed only through the bounded worker session, so reject it before</span>
+    <span class="c1"># dependency checks, native validation, or private staging side effects.</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="n">metadata</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_1_0</span>
+        <span class="ow">or</span> <span class="n">metadata</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_2_0</span>
+    <span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;FmuRuntimeHost supports FMI 1/2 execution only, got FMI </span><span class="si">{</span><span class="n">metadata</span><span class="o">.</span><span class="n">fmi_version</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="n">mode</span><span class="p">:</span> <span class="n">FmuInterfaceMode</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">resolve_execution_mode</span><span class="p">(</span><span class="n">metadata</span><span class="p">)</span>
+    <span class="n">fmpy_module</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">fmpy</span>
+    <span class="k">if</span> <span class="n">metadata</span><span class="o">.</span><span class="n">inspection_receipt</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU runtime metadata does not include an inspection receipt&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">model_identifier</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">get_model_identifier</span><span class="p">(</span><span class="n">mode</span><span class="p">)</span>
+
+    <span class="c1"># Reject an incompatible or misplaced native library before allocating a</span>
+    <span class="c1"># private staging tree. Inspection remains the authority for source paths.</span>
+    <span class="n">validate_native_binary</span><span class="p">(</span>
+        <span class="n">receipt</span><span class="o">=</span><span class="n">metadata</span><span class="o">.</span><span class="n">inspection_receipt</span><span class="p">,</span>
+        <span class="n">fmi_version_family</span><span class="o">=</span><span class="n">metadata</span><span class="o">.</span><span class="n">fmi_version_family</span><span class="p">,</span>
+        <span class="n">model_identifier</span><span class="o">=</span><span class="n">model_identifier</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">staging_area</span><span class="p">:</span> <span class="n">FmuStagingArea</span> <span class="o">=</span> <span class="n">stage_fmu_source</span><span class="p">(</span>
+        <span class="n">metadata</span><span class="o">.</span><span class="n">path</span><span class="p">,</span>
+        <span class="n">metadata</span><span class="o">.</span><span class="n">inspection_receipt</span><span class="p">,</span>
+        <span class="n">staging_parent</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">extraction_root</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">extracted_dir</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">staging_area</span><span class="o">.</span><span class="n">get_fmu_directory</span><span class="p">()</span>
+    <span class="n">runtime</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">runtime_instantiated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">working_directory_before_load</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">model_description</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">fmpy_module</span><span class="o">.</span><span class="n">read_model_description</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">extracted_dir</span><span class="p">))</span>
+
+        <span class="c1"># FMPy parses the staged XML independently. Both parsers must agree</span>
+        <span class="c1"># before the native library selected by that metadata can be loaded.</span>
+        <span class="n">common_metadata_matches</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">model_description</span><span class="o">.</span><span class="n">fmiVersion</span> <span class="o">==</span> <span class="n">metadata</span><span class="o">.</span><span class="n">fmi_version</span>
+            <span class="ow">and</span> <span class="n">model_description</span><span class="o">.</span><span class="n">modelName</span> <span class="o">==</span> <span class="n">metadata</span><span class="o">.</span><span class="n">model_name</span>
+            <span class="ow">and</span> <span class="n">model_description</span><span class="o">.</span><span class="n">guid</span> <span class="o">==</span> <span class="n">metadata</span><span class="o">.</span><span class="n">guid</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">common_metadata_matches</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMPy metadata differs from the inspected FMU metadata&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="nb">int</span><span class="p">(</span><span class="n">model_description</span><span class="o">.</span><span class="n">numberOfContinuousStates</span><span class="p">)</span>
+                <span class="o">==</span> <span class="n">metadata</span><span class="o">.</span><span class="n">number_of_continuous_states</span>
+            <span class="p">):</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">&quot;FMPy continuous-state count differs from inspected FMU metadata&quot;</span>
+                <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">model_description</span><span class="o">.</span><span class="n">coSimulation</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="ow">and</span> <span class="n">model_description</span><span class="o">.</span><span class="n">coSimulation</span><span class="o">.</span><span class="n">modelIdentifier</span> <span class="o">==</span> <span class="n">model_identifier</span>
+            <span class="p">):</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMPy Co-Simulation metadata differs from the inspected FMU&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+                <span class="k">if</span> <span class="p">(</span>
+                    <span class="n">model_description</span><span class="o">.</span><span class="n">modelExchange</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                    <span class="ow">and</span> <span class="n">model_description</span><span class="o">.</span><span class="n">modelExchange</span><span class="o">.</span><span class="n">modelIdentifier</span> <span class="o">==</span> <span class="n">model_identifier</span>
+                <span class="p">):</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMPy Model Exchange metadata differs from the inspected FMU&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported FMI mode </span><span class="si">{</span><span class="n">mode</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+        <span class="c1"># The staged tree is revalidated after XML parsing and immediately</span>
+        <span class="c1"># before the FMPy constructor can load its native library.</span>
+        <span class="n">revalidate_fmu_staging_area</span><span class="p">(</span><span class="n">staging_area</span><span class="p">)</span>
+
+        <span class="c1"># The FMI runtime implementation depends on both family and interface.</span>
+        <span class="k">if</span> <span class="n">metadata</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_1_0</span><span class="p">:</span>
+            <span class="n">fmi1_module</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">fmpy_module</span><span class="o">.</span><span class="n">fmi1</span>
+            <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span><span class="p">:</span>
+                <span class="n">runtime</span> <span class="o">=</span> <span class="n">_construct_fmi_one_runtime</span><span class="p">(</span>
+                    <span class="n">runtime_tpe</span><span class="o">=</span><span class="n">fmi1_module</span><span class="o">.</span><span class="n">FMU1Slave</span><span class="p">,</span>
+                    <span class="n">guid</span><span class="o">=</span><span class="n">model_description</span><span class="o">.</span><span class="n">guid</span><span class="p">,</span>
+                    <span class="n">model_identifier</span><span class="o">=</span><span class="n">model_identifier</span><span class="p">,</span>
+                    <span class="n">extracted_dir</span><span class="o">=</span><span class="n">extracted_dir</span><span class="p">,</span>
+                    <span class="n">instance_name</span><span class="o">=</span><span class="n">model_description</span><span class="o">.</span><span class="n">modelName</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+                    <span class="n">runtime</span> <span class="o">=</span> <span class="n">_construct_fmi_one_runtime</span><span class="p">(</span>
+                        <span class="n">runtime_tpe</span><span class="o">=</span><span class="n">fmi1_module</span><span class="o">.</span><span class="n">FMU1Model</span><span class="p">,</span>
+                        <span class="n">guid</span><span class="o">=</span><span class="n">model_description</span><span class="o">.</span><span class="n">guid</span><span class="p">,</span>
+                        <span class="n">model_identifier</span><span class="o">=</span><span class="n">model_identifier</span><span class="p">,</span>
+                        <span class="n">extracted_dir</span><span class="o">=</span><span class="n">extracted_dir</span><span class="p">,</span>
+                        <span class="n">instance_name</span><span class="o">=</span><span class="n">model_description</span><span class="o">.</span><span class="n">modelName</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported FMI mode </span><span class="si">{</span><span class="n">mode</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">fmi2_module</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">fmpy_module</span><span class="o">.</span><span class="n">fmi2</span>
+            <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span><span class="p">:</span>
+                <span class="n">runtime</span> <span class="o">=</span> <span class="n">_construct_fmi_two_runtime</span><span class="p">(</span>
+                    <span class="n">runtime_tpe</span><span class="o">=</span><span class="n">fmi2_module</span><span class="o">.</span><span class="n">FMU2Slave</span><span class="p">,</span>
+                    <span class="n">guid</span><span class="o">=</span><span class="n">model_description</span><span class="o">.</span><span class="n">guid</span><span class="p">,</span>
+                    <span class="n">model_identifier</span><span class="o">=</span><span class="n">model_identifier</span><span class="p">,</span>
+                    <span class="n">extracted_dir</span><span class="o">=</span><span class="n">extracted_dir</span><span class="p">,</span>
+                    <span class="n">instance_name</span><span class="o">=</span><span class="n">model_description</span><span class="o">.</span><span class="n">modelName</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+                    <span class="n">runtime</span> <span class="o">=</span> <span class="n">_construct_fmi_two_runtime</span><span class="p">(</span>
+                        <span class="n">runtime_tpe</span><span class="o">=</span><span class="n">fmi2_module</span><span class="o">.</span><span class="n">FMU2Model</span><span class="p">,</span>
+                        <span class="n">guid</span><span class="o">=</span><span class="n">model_description</span><span class="o">.</span><span class="n">guid</span><span class="p">,</span>
+                        <span class="n">model_identifier</span><span class="o">=</span><span class="n">model_identifier</span><span class="p">,</span>
+                        <span class="n">extracted_dir</span><span class="o">=</span><span class="n">extracted_dir</span><span class="p">,</span>
+                        <span class="n">instance_name</span><span class="o">=</span><span class="n">model_description</span><span class="o">.</span><span class="n">modelName</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported FMI mode </span><span class="si">{</span><span class="n">mode</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+        <span class="c1"># The FMU instance is created immediately so callers always receive a ready-to-init host.</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">metadata</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_1_0</span>
+            <span class="ow">and</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span>
+        <span class="p">):</span>
+            <span class="n">runtime</span><span class="o">.</span><span class="n">instantiate</span><span class="p">(</span><span class="n">loggingOn</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">debug_logging</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">runtime</span><span class="o">.</span><span class="n">instantiate</span><span class="p">(</span><span class="n">visible</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">visible</span><span class="p">,</span> <span class="n">loggingOn</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">debug_logging</span><span class="p">)</span>
+        <span class="n">runtime_instantiated</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">return</span> <span class="n">FmuRuntimeHost</span><span class="p">(</span>
+            <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
+            <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span>
+            <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span>
+            <span class="n">extracted_dir</span><span class="o">=</span><span class="n">extracted_dir</span><span class="p">,</span>
+            <span class="n">owns_extracted_dir</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">model_description</span><span class="o">=</span><span class="n">model_description</span><span class="p">,</span>
+            <span class="n">runtime</span><span class="o">=</span><span class="n">runtime</span><span class="p">,</span>
+            <span class="n">staging_area</span><span class="o">=</span><span class="n">staging_area</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="c1"># FMPy changes the process working directory while loading a DLL and</span>
+        <span class="c1"># does not restore it when LoadLibrary raises. Restore that process</span>
+        <span class="c1"># state before Windows cleanup attempts to remove the binary folder.</span>
+        <span class="n">current_working_directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">current_working_directory</span> <span class="o">==</span> <span class="n">working_directory_before_load</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">working_directory_before_load</span><span class="p">)</span>
+        <span class="c1"># A constructor can load the DLL before FMI instantiation. Release the</span>
+        <span class="c1"># strongest state known, then remove the private staging child.</span>
+        <span class="k">if</span> <span class="n">runtime</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">runtime_instantiated</span><span class="p">:</span>
+                    <span class="n">runtime</span><span class="o">.</span><span class="n">freeInstance</span><span class="p">()</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">runtime</span><span class="o">.</span><span class="n">freeLibrary</span><span class="p">()</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="n">staging_area</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="k">raise</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -6,6 +6,8 @@
 """Physical generator boundary for the assembled PSS/E DERA1 controller."""
 from __future__ import annotations
 
+import VeraGridEngine.Utils.Symbolic.symbolic as sym
+
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.renewable_controls.current_source_host import (
@@ -51,6 +53,7 @@ def build_dera1_generator_template(
         imax: float = 1.0,
         active_current_priority: bool = False,
         generator: bool = True,
+        frequency_control: bool = True,
         problem_type: RmsProblemTypes = RmsProblemTypes.PowerBalanceVectorized,
 ) -> RmsModelTemplate:
     """Build a network-connected DERA1 generator and current-control chain.
@@ -69,6 +72,7 @@ def build_dera1_generator_template(
     :param imax: Maximum converter current in pu.
     :param active_current_priority: True selects P priority.
     :param generator: True clips active power to generation.
+    :param frequency_control: Enable the active-frequency control path.
     :param problem_type: RMS network formulation.
     :return: Generator-device template with physical P/Q and Id/Iq boundaries.
     """
@@ -150,10 +154,12 @@ def build_dera1_generator_template(
         imax=imax,
         active_current_priority=active_current_priority,
         generator=generator,
+        frequency_control=frequency_control,
     )
     controller: Block = controller_template.block
     block.state_vars.extend(controller.state_vars)
     block.diff_vars.extend(controller.diff_vars)
+    block.algebraic_vars.extend(controller.algebraic_vars)
     controller_mapping: dict[Var, Var] = dict((
         (controller.in_vars[0], voltage),
         (controller.in_vars[1], frequency_deviation_pu),
@@ -161,6 +167,8 @@ def build_dera1_generator_template(
         (controller.in_vars[3], active_reference),
         (controller.in_vars[4], reactive_reference),
     ))
+    block.state_limits.update({state: tuple(expr.subs(controller_mapping) for expr in limits)
+                               for state, limits in controller.state_limits.items()})
     controller_equation: Expr
     for controller_equation in controller.state_eqs:
         block.state_eqs.append(controller_equation.subs(controller_mapping))
@@ -175,9 +183,50 @@ def build_dera1_generator_template(
             block.init_eqs[controller_signal] = controller_initial.subs(controller_mapping)
         else:
             pass
+    # Derive the controller operating-point states from solved network values.
+    # The source record's P/Q are only an import-time snapshot and need not
+    # equal the allocation found by a later PV power flow.
+    if reactive_settings is not None:
+        initial_ip: Expr = active_reference / sym.max(voltage, Const(0.01))
+        initial_iq: Expr = reactive_reference / sym.max(voltage, Const(0.01))
+        for controller_signal in controller.state_vars + controller.algebraic_vars:
+            if controller_signal.name.startswith('FilteredTerminalVoltagePu_'):
+                block.init_eqs[controller_signal] = voltage
+            elif controller_signal.name.startswith(('FilteredPowerOrderPu_', 'FrequencyPowerIntegral_',
+                                                     'RateLimitedPowerCommandPu_', 'ActivePowerOrderPu_')):
+                block.init_eqs[controller_signal] = active_reference
+            elif controller_signal.name.startswith(('ReactivePowerCurrentPu_', 'ReactiveCurrentCommandPu_',
+                                                     'LimitedReactiveCurrentPu_', 'ReactiveCurrentPu_')):
+                block.init_eqs[controller_signal] = initial_iq
+            elif controller_signal.name.startswith(('LimitedActiveCurrentPu_', 'TripGatedActiveCurrentTargetPu_',
+                                                     'ActiveCurrentPu_')):
+                block.init_eqs[controller_signal] = initial_ip
+            elif controller_signal.name.startswith('NegativeFilteredVoltagePu_'):
+                block.init_eqs[controller_signal] = -voltage
+            else:
+                pass
+    else:
+        pass
     block.event_dict.pop(active_current_order)
     block.event_dict.pop(reactive_current_order)
     block.event_dict.update(controller.event_dict)
+    if reactive_settings is not None:
+        for parameter in controller.event_dict:
+            if parameter.name.startswith('PowerFactorTangent_') and reactive_settings.pf_control:
+                block.event_dict[parameter] = sym.tan(sym.atan2(reactive_reference, active_reference))
+            elif parameter.name.startswith('VREF0_') and reactive_settings.kqv > 0.:
+                supplied_reference: float = reactive_settings.vref0
+                if supplied_reference <= 0.:
+                    block.event_dict[parameter] = voltage
+                else:
+                    error: Expr = Const(supplied_reference) - voltage
+                    within: Expr = ((error >= Const(reactive_settings.dbd1)).to_expression()
+                                    * (error <= Const(reactive_settings.dbd2)).to_expression())
+                    block.event_dict[parameter] = within * Const(supplied_reference) + (Const(1.) - within) * voltage
+            else:
+                pass
+    else:
+        pass
     block.mode_dict.update(controller.mode_dict)
     for logic in controller.procedural_logic:
         block.procedural_logic.append(logic.remap(controller_mapping))

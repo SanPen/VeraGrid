@@ -10145,7 +10145,6 @@ DY_CLASS_DICT: Dict[str, type[Base]] = {
     'WindTurbineType4IEC': WindTurbineType4IEC,
     'EnergyConsumer': EnergyConsumer,
     'SynchronousMachineEquivalentCircuit': SynchronousMachineEquivalentCircuit,
-    'SynchronousMachineTimeConstantReactance': SynchronousMachineTimeConstantReactance,
     'WindTurbineType4aIEC': WindTurbineType4aIEC,
     'WindTurbineType4bIEC': WindTurbineType4bIEC,
     'PowerElectronicsConnection': PowerElectronicsConnection,

@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import List
 
-from PySide6 import QtCore, QtWidgets
+from PySide6 import QtCore, QtGui, QtWidgets
 
 from VeraGrid.Gui.DynamicModelEditor.Events.dynamic_events_handler import DynamicEventParameterCandidate
 from VeraGrid.Gui.DynamicModelEditor.Events.dynamic_events_handler import DynamicEventsHandler
@@ -40,6 +40,7 @@ class DynamicEventsPage(QtWidgets.QWidget):
         "events_delegate",
         "_prepared_to_delete",
         "_event_column_widths",
+        "_initial_column_width_timer",
         "_toolbar_leading_spacer",
     )
 
@@ -108,7 +109,10 @@ class DynamicEventsPage(QtWidgets.QWidget):
         self.ui.eventsSplitter.setStretchFactor(0, 0)
         self.ui.eventsSplitter.setStretchFactor(1, 1)
         self.ui.eventsSplitter.setSizes([180, 820])
-        QtCore.QTimer.singleShot(0, self._set_initial_event_column_widths)
+        self._initial_column_width_timer: QtCore.QTimer = QtCore.QTimer(self)
+        self._initial_column_width_timer.setSingleShot(True)
+        self._initial_column_width_timer.timeout.connect(self._set_initial_event_column_widths)
+        self._initial_column_width_timer.start(0)
         self.ui.parametersTreeView.collapseAll()
         self.ui.eventsTreeView.expandAll()
         self._apply_group_row_spans()
@@ -580,6 +584,7 @@ class DynamicEventsPage(QtWidgets.QWidget):
         else:
             pass
         self._prepared_to_delete = True
+        self._initial_column_width_timer.stop()
         self._toolbar_leading_spacer.deleteLater()
         selection_model: QtCore.QItemSelectionModel | None = self.ui.eventsTreeView.selectionModel()
         if selection_model is not None:
@@ -591,5 +596,5 @@ class DynamicEventsPage(QtWidgets.QWidget):
             pass
         self.ui.parametersTreeView.setModel(None)
         self.ui.eventsTreeView.setModel(None)
-        self.handler.parameters_proxy.setSourceModel(None)
-        self.handler.events_proxy.setSourceModel(None)
+        self.handler.parameters_proxy.setSourceModel(QtGui.QStandardItemModel())
+        self.handler.events_proxy.setSourceModel(QtGui.QStandardItemModel())

@@ -16,7 +16,6 @@ from VeraGridEngine.Utils.Symbolic.block import Block
 from tests.symbolic_block_roundtrip import roundtrip_block
 from VeraGridEngine.Utils.procedural_logic import (
     DelayedThresholdLatchLogic,
-    ProceduralLogicCodec,
     ResetOnRisingEdgeLogic,
 )
 
@@ -53,7 +52,7 @@ def test_dera1_controller_procedural_logic_roundtrips_with_host_remaps() -> None
             initial_voltage=1.0, initial_frequency_hz=60.0,
         ),
     )
-    restored: Block = roundtrip_block(template.block, ProceduralLogicCodec())
+    restored: Block = roundtrip_block(template.block)
     assert len(restored.procedural_logic) == 8
     assert sum(isinstance(logic, DelayedThresholdLatchLogic)
                for logic in restored.procedural_logic) == 6

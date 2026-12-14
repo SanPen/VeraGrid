@@ -5,8 +5,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """Typed dynamic assignments and explicit model schemas.
 
-Sources: POM 33 section 15.1.1; POM 35 section 16.1.1; ModelLibrary 35
-GENCLS, GENROU and GENSAL data sheets. User-model payloads are NI ICONs then
+User-model payloads are NI ICONs then
 NC CONs, not NS states or NV variables. Unknown models remain inspectable and
 are explicitly unsupported until a reviewed schema is supplied.
 """
@@ -22,7 +21,7 @@ from VeraGridEngine.IO.raw.versioned.base.dyr_standard_schemas import standard_d
 
 
 class UserModelType(IntEnum):
-    """IC calling-sequence codes from POM 33/35; unknown codes stay explicit."""
+    """IC calling-sequence codes; unknown codes stay explicit."""
 
     CONET = 0
     GENERATOR = 1
@@ -82,14 +81,14 @@ class UserModelType(IntEnum):
 
 
 class DynamicParameter:
-    """A named model constant, defined by a reviewed model data sheet."""
+    """A named model constant, defined by a reviewed source schema."""
 
     __slots__ = ('name', 'value')
 
     def __init__(self, name: str, value: float) -> None:
         """Store a named constant.
 
-        :param name: Model data-sheet parameter name.
+        :param name: Model parameter name.
         :param value: Parsed numeric value.
         """
         self.name: str = name
@@ -109,7 +108,7 @@ class DynamicModelSchema:
         """Declare a machine or controller's ordered header and constant schema.
 
         :param name: PSS/E model name.
-        :param parameters: Data-sheet constant names, in file order.
+        :param parameters: Constant names, in file order.
         :param icon_names: Ordered header fields preceding the constants; integers unless explicitly character fields.
         :param character_icon_names: Header fields preserving equipment identifiers, including leading zeros.
         :param signed_icon_names: Explicit integer fields permitting negative selector codes.
@@ -310,6 +309,14 @@ class RawDyr:
             IEE2ST=DynamicModelSchema('IEE2ST',
                 ('K1', 'K2', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8',
                  'T9', 'T10', 'LSMAX', 'LSMIN', 'VCU', 'VCL'), ('IC1', 'IB1', 'IC2', 'IB2')),
+            ST2CUT=DynamicModelSchema('ST2CUT',
+                ('K1', 'K2', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8',
+                 'T9', 'T10', 'LSMAX', 'LSMIN', 'VCU', 'VCL'), ('MODE', 'BUSR', 'MODE2', 'BUSR2')),
+            REECB1=DynamicModelSchema('REECB1',
+                ('VDIP', 'VUP', 'TRV', 'DBD1', 'DBD2', 'KQV', 'IQH1', 'IQL1', 'VREF0',
+                 'TP', 'QMAX', 'QMIN', 'VMAX', 'VMIN', 'KQP', 'KQI', 'KVP', 'KVI',
+                 'TIQ', 'DPMAX', 'DPMIN', 'PMAX', 'PMIN', 'IMAX', 'TPORD'),
+                ('BUSR', 'PFFLAG', 'VFLAG', 'QFLAG', 'PQFLAG')),
             IEEEST=DynamicModelSchema('IEEEST',
                 ('A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'T1', 'T2', 'T3', 'T4',
                  'T5', 'T6', 'KS', 'LSMAX', 'LSMIN', 'VCU', 'VCL'), ('IC', 'IB')),
@@ -409,7 +416,12 @@ class RawDyr:
                 (len(schema.parameters),) + schema.alternative_parameter_counts
             )
             if constant_count not in accepted_constant_counts:
-                self.fail(record, 'Incorrect field count for ' + schema.name)
+                if constant_count < 0:
+                    self.fail(record, 'Incomplete equipment ID or selector fields for ' + schema.name)
+                else:
+                    self.fail(record, 'Incorrect field count for ' + schema.name
+                              + ': expected ' + ' or '.join(str(count) for count in accepted_constant_counts)
+                              + ' constants, got ' + str(constant_count))
             else:
                 record.equipment_id = tokens[2].text
                 # Integer signal selectors are not real-valued controller constants.
@@ -424,7 +436,7 @@ class RawDyr:
                         constants.append(value)
                         parameters.append(DynamicParameter(name, value))
                     else:
-                        self.fail(record, 'Model constants must be finite numbers')
+                        self.fail(record, 'Model constant ' + name + ' must be a finite number; got ' + token.text)
                 record.constants = tuple(constants)
                 record.parameters = tuple(parameters)
                 if record.status != RecordStatus.INVALID:
@@ -585,7 +597,7 @@ class RawDyr:
         else:
             pass
         if legacy_omitted_icon_count:
-            # These 33.10 governor sheets omit NI because their wrappers have no ICONs.
+            # These 33.10 governor wrappers omit NI because their wrappers have no ICONs.
             counts.insert(2, 0)
         else:
             pass

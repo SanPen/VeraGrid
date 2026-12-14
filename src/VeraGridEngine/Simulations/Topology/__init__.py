@@ -3,6 +3,5 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 
-from VeraGridEngine.Simulations.Topology.topology_reduction_driver import TopologyReduction, TopologyReductionOptions, DeleteAndReduce
 from VeraGridEngine.Simulations.Topology.node_groups_driver import NodeGroupsDriver
 from VeraGridEngine.Simulations.Topology.node_groups_results import NodeGroupsResults

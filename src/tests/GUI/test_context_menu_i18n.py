@@ -47,7 +47,7 @@ def test_database_context_menu_is_parented_to_database_table() -> None:
     :return: Nothing.
     """
     gui_root: Path = Path(__file__).resolve().parents[2] / "VeraGrid" / "Gui"
-    data_base_file: Path = gui_root / "Main" / "SubClasses" / "Model" / "data_base.py"
+    data_base_file: Path = gui_root / "DataBase" / "database_tab.py"
     text: str = data_base_file.read_text(encoding="utf-8")
     match: re.Match[str] | None = re.search(
         r"def show_objects_context_menu\(self, pos: QtCore\.QPoint\):(.*?)def add_substation_with_wizard",
@@ -67,7 +67,12 @@ def test_context_menu_sources_use_explicit_translation_calls() -> None:
     gui_root = Path(__file__).resolve().parents[2] / "VeraGrid" / "Gui"
     roots = [
         gui_root / "Diagrams",
-        gui_root / "Main" / "SubClasses",
+        gui_root / "Main",
+        gui_root / "DataBase",
+        gui_root / "Results",
+        gui_root / "Server",
+        gui_root / "Settings",
+        gui_root / "CompiledArraysWindow",
         gui_root / "FileDialogues" / "RosetaExplorer",
     ]
     literal_patterns = [

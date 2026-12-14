@@ -123,6 +123,11 @@ from VeraGridEngine.Templates.Rms.wind_generation.wt4acurrentsource2020 import b
 from VeraGridEngine.Templates.Rms.wind_generation.wt4bcurrentsource2020 import build_wt4bcurrentsource2020_template
 from VeraGridEngine.Templates.Rms.wind_generation.wt4bcurrentsource import build_wt4bcurrentsource_template
 from VeraGridEngine.Templates.Rms.wind_generation.wt4injector import build_wt4injector_template
+from VeraGridEngine.Templates.Rms.wind_generation.wt3g1 import build_wt3g1_template
+from VeraGridEngine.Templates.Rms.wind_generation.wt3e1 import build_wt3e1_template
+from VeraGridEngine.Templates.Rms.wind_generation.wt3p1 import build_wt3p1_template
+from VeraGridEngine.Templates.Rms.wind_generation.wt4g1 import build_wt4g1_template
+from VeraGridEngine.Templates.Rms.wind_generation.wt4e1 import build_wt4e1_template
 from VeraGridEngine.Templates.Rms.wind_generation.wtg4acurrentsource import build_wtg4acurrentsource_template
 from VeraGridEngine.Templates.Rms.wind_generation.wtg4bcurrentsource import build_wtg4bcurrentsource_template
 from VeraGridEngine.Templates.Rms.excitation_systems.ieeevc_1981 import build_ieeevc_1981_template
@@ -301,7 +306,7 @@ from VeraGridEngine.Templates.Rms.induction_machines.psse_cim_motor import (
     PsseCimMotorModel,
     PsseCimMotorParameters,
     PsseCimMotorType,
-    build_psse_cim_motor_template,
+    build_cim_motor_template,
     calculate_cimw_c0,
 )
 from VeraGridEngine.Templates.Rms.synchronous_machines.gensal import build_gensal_template
@@ -344,6 +349,13 @@ from VeraGridEngine.Templates.Rms.excitation_limiters.mnlex3 import build_mnlex3
 from VeraGridEngine.Templates.Rms.excitation_systems.exst2 import build_exst2_template
 from VeraGridEngine.Templates.Rms.excitation_systems.exst2a import build_exst2a_template
 from VeraGridEngine.Templates.Rms.excitation_systems.esst2a import build_esst2a_template
+from VeraGridEngine.Templates.Rms.international_models import (
+get_international_model_builders as get_builders,
+)
+from VeraGridEngine.Templates.Rms.international_models import (
+get_international_model_builders,
+)
+from VeraGridEngine.Templates.Rms.openipsl_models import get_model_builders
 
 
 def _build_python_identifier(source_name: str) -> str:
@@ -378,14 +390,11 @@ def get_international_model_builders() -> dict[str, object]:
 
     :return: International model names mapped to their template builders.
     """
-    from VeraGridEngine.Templates.Rms.international_models import (
-        get_international_model_builders as get_builders,
-    )
 
     return get_builders()
 
 
-def _normalize_imported_variable_names(
+def normalize_imported_variable_names(
         vf: VarFactory,
         existing_variable_uids: set[int],
 ) -> None:
@@ -400,35 +409,28 @@ def _normalize_imported_variable_names(
     :param existing_variable_uids: Stable identities present before import.
     :return: None.
     """
-    all_variables: list[Var] = list()
     new_variables: list[Var] = list()
-    seen_variable_uids: set[int] = set()
     occupied_names: set[str] = set()
     variable_uid: int
     variable: Var
 
-    # Differential variables can live in their own factory registry. Merge
-    # both registries once while retaining their stable insertion order.
-    for variable_uid, variable in vf.get_vars_dict().items():
-        if variable_uid not in seen_variable_uids:
-            all_variables.append(variable)
-            seen_variable_uids.add(variable_uid)
-        else:
-            pass
-
-    for variable_uid, variable in vf.get_diff_var_dict().items():
-        if variable_uid not in seen_variable_uids:
-            all_variables.append(variable)
-            seen_variable_uids.add(variable_uid)
-        else:
-            pass
-
-    # Reserve the spellings owned by the editor before this model was added.
-    for variable in all_variables:
+    # Reserve existing names and collect new variables in registry order.
+    # Main-registry keys are already unique; use that registry to skip
+    # derivative entries that also appear there without building another set.
+    main_registry: dict[int, Var] = vf.get_vars_dict()
+    for variable in main_registry.values():
         if variable.non_mutable_uid in existing_variable_uids:
             occupied_names.add(variable.name)
         else:
             new_variables.append(variable)
+    for variable_uid, variable in vf.get_diff_var_dict().items():
+        if variable_uid not in main_registry:
+            if variable.non_mutable_uid in existing_variable_uids:
+                occupied_names.add(variable.name)
+            else:
+                new_variables.append(variable)
+        else:
+            pass
 
     # Rename the imported surface without changing any symbolic UID links.
     for variable in new_variables:
@@ -824,6 +826,16 @@ def build_international_standard_template(
         template = build_wt12t1_drive_train_template(
             vf=vf, name='WT12T1 drive train' if name is None else name,
         )
+    elif model == InternationalStandardModel.WT3G1:
+        template = build_wt3g1_template(vf=vf, name=name)
+    elif model == InternationalStandardModel.WT3E1:
+        template = build_wt3e1_template(vf=vf, name=name)
+    elif model == InternationalStandardModel.WT3P1:
+        template = build_wt3p1_template(vf=vf, name=name)
+    elif model == InternationalStandardModel.WT4G1:
+        template = build_wt4g1_template(vf=vf, name=name)
+    elif model == InternationalStandardModel.WT4E1:
+        template = build_wt4e1_template(vf=vf, name=name)
     elif model == InternationalStandardModel.REMCMP:
         template = build_remcmp_template(vf=vf, name=name)
     elif model == InternationalStandardModel.MNLEX1:
@@ -838,10 +850,10 @@ def build_international_standard_template(
         template = build_esst2a_template(vf=vf, name=name)
     elif model == InternationalStandardModel.EXST2:
         template = build_exst2_template(vf=vf, name=name)
+    elif model in get_model_builders():
+        openipsl_builders: dict[InternationalStandardModel, object] = get_model_builders()
+        template = openipsl_builders[model](vf=vf, name=name)
     else:
-        from VeraGridEngine.Templates.Rms.international_models import (
-            get_international_model_builders,
-        )
 
         international_model_builders: dict[str, object] = get_international_model_builders()
         builder: object | None = international_model_builders.get(model.name, None)
@@ -852,7 +864,7 @@ def build_international_standard_template(
 
     # Imported Modelica names contain hierarchy and index punctuation that is
     # not valid in the editor's Python equation representation.
-    _normalize_imported_variable_names(
+    normalize_imported_variable_names(
         vf=vf,
         existing_variable_uids=existing_variable_uids,
     )

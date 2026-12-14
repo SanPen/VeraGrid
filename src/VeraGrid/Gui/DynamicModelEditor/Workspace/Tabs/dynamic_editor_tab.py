@@ -12,6 +12,7 @@ from PySide6.QtCore import Signal
 
 from VeraGridEngine.Devices.types import ALL_DEV_TYPES
 from VeraGrid.Gui.DynamicModelEditor.Editor.dynamic_block_preparation import prepare_block_for_editing
+from VeraGrid.Gui.messages import yes_no_question
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
 from VeraGridEngine.Devices.Dynamic.fmu_template import FmuTemplate
@@ -244,6 +245,7 @@ class DynamicEditorTab(QtWidgets.QWidget):
 
     dirtyStateChanged = Signal(bool)
     dynamicPlotDefinitionsChanged = Signal(object, object)
+    dynamicTemplateCatalogueChanged = Signal(MultiCircuit)
 
     def __init__(
             self,
@@ -420,8 +422,9 @@ class DynamicEditorTab(QtWidgets.QWidget):
 
     def navigate_to_block(self, block: Block) -> None:
         """
-        Navigate into a child block: prepare it in-place, update state,
-        recreate the editor, and refresh the breadcrumb.
+        Navigate into a child block: confirm any required DAE decomposition,
+        prepare it in-place, update state, recreate the editor, and refresh the
+        breadcrumb.
 
         No new copy is created; the block already lives in the working tree.
 
@@ -436,6 +439,35 @@ class DynamicEditorTab(QtWidgets.QWidget):
             return
         else:
             pass
+
+        # Existing child structures are already-defined navigation levels and
+        # can be opened without intervention. Only an atomic DAE leaf triggers
+        # the destructive in-place equation decomposition performed below.
+        requires_equation_decomposition: bool = (
+            len(content_block.children) == 0
+            and not content_block.empty()
+            and content_block.is_eq_decomposable()
+        )
+        if requires_equation_decomposition:
+            confirmation_text: str = self.tr(
+                "No internal block structure exists for this block. VeraGrid must decompose its DAE equations "
+                "into an automatically generated network of operation blocks before opening it. The model "
+                "behavior will remain unchanged, but the original equation organization and formatting will be "
+                "lost. This action cannot be undone within the current editing session.\n\n"
+                "Do you want to continue?"
+            )
+            confirmed: bool = yes_no_question(
+                text=confirmation_text,
+                title=self.tr("Generate internal block diagram?"),
+                parent=self,
+            )
+            if confirmed:
+                pass
+            else:
+                return
+        else:
+            pass
+
         content_block, self._block2blocktype = prepare_block_for_editing(
             content_block,
             self._navigation.document.working_var_factory,
@@ -556,6 +588,9 @@ class DynamicEditorTab(QtWidgets.QWidget):
             self._editor.dynamicPlotDefinitionsChanged.connect(
                 self._forward_dynamic_plot_definitions_changed
             )
+            self._editor.dynamicTemplateCatalogueChanged.connect(
+                self.dynamicTemplateCatalogueChanged
+            )
             self._layout.addWidget(self._editor)
             self._refresh_breadcrumb()
         else:
@@ -591,6 +626,12 @@ class DynamicEditorTab(QtWidgets.QWidget):
             )
         except (RuntimeError, TypeError):
             pass
+        try:
+            editor.dynamicTemplateCatalogueChanged.disconnect(
+                self.dynamicTemplateCatalogueChanged
+            )
+        except (RuntimeError, TypeError):
+            pass
         editor.prepare_to_delete()
         self._layout.removeWidget(editor)
         editor.setParent(None)
@@ -617,7 +658,10 @@ class DynamicEditorTab(QtWidgets.QWidget):
         :return: None.
         """
         path: List[Block] = self._navigation.breadcrumb_path()
-        self._breadcrumb.set_path(path)
+        if self._breadcrumb is not None:
+            self._breadcrumb.set_path(path)
+        else:
+            pass
 
     def _on_breadcrumb_clicked(self, block: Block) -> None:
         """Navigate to the ancestor selected in the breadcrumb.

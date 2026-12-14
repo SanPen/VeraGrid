@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🌀 State estimation &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>🌀 State estimation &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -58,9 +59,13 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -72,6 +77,24 @@
 <li class="toctree-l1"><a class="reference internal" href="nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">🌀 State estimation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-state-estimation">0. Zero-to-Hero Guide: State Estimation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#academic-physical-foundations">0.1 Academic &amp; Physical Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-intuition-why-telemetry-requires-statistical-estimation">Level 1 — Intuition &amp; Why Telemetry Requires Statistical Estimation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-core-mathematical-formulation-weighted-least-squares-observability">Level 2 — Core Mathematical Formulation (Weighted Least Squares &amp; Observability)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-veragrid-algorithm-solver-mechanics">Level 3 — VeraGrid Algorithm &amp; Solver Mechanics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-interpretation-common-pitfalls">Level 4 — Interpretation &amp; Common Pitfalls</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-checklist-of-required-inputs">Step 1 — Checklist of Required Inputs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-path-a-running-via-the-veragrid-gui">Step 2 — Path A: Running via the VeraGrid GUI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-path-b-end-to-end-python-api-workflow">Step 3 — Path B: End-to-End Python API Workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-result-interpretation-diagnostics">Step 4 — Result Interpretation &amp; Diagnostics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#key-stateestimationoptions-reference">Key <code class="docutils literal notranslate"><span class="pre">StateEstimationOptions</span></code> Reference</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#what-the-study-evaluates">What The Study Evaluates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#supported-measurements">Supported Measurements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#observability">Observability</a></li>
@@ -94,7 +117,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -130,6 +153,173 @@ measurements.</p>
 <p>This is the standard study to use when the network model is known but the real-time operating point is only partially
 observed through telemetry.</p>
 <p><img alt="se_settings.png" src="../_images/se_settings.png" /></p>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-state-estimation">
+<h2>0. Zero-to-Hero Guide: State Estimation<a class="headerlink" href="#zero-to-hero-guide-state-estimation" title="Link to this heading"></a></h2>
+<p>This guide connects Weighted Least Squares (WLS) state-estimation theory with VeraGrid’s observability analysis, pseudo-measurement injection, bad-data handling, and solver options.</p>
+<section id="academic-physical-foundations">
+<h3>0.1 Academic &amp; Physical Foundations<a class="headerlink" href="#academic-physical-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-intuition-why-telemetry-requires-statistical-estimation">
+<h4>Level 1 — Intuition &amp; Why Telemetry Requires Statistical Estimation<a class="headerlink" href="#level-1-intuition-why-telemetry-requires-statistical-estimation" title="Link to this heading"></a></h4>
+<p>In real-time grid operations, SCADA/PMU telemetry is noisy, incomplete, and occasionally corrupted by faulty meters. Unlike a power flow—which assumes exact, deterministic bus injections—<strong>state estimation</strong> infers the most likely complex bus voltages across the network from redundant measurements weighted by their confidence (inverse variance).</p>
+</section>
+<section id="level-2-core-mathematical-formulation-weighted-least-squares-observability">
+<h4>Level 2 — Core Mathematical Formulation (Weighted Least Squares &amp; Observability)<a class="headerlink" href="#level-2-core-mathematical-formulation-weighted-least-squares-observability" title="Link to this heading"></a></h4>
+<p>Let <img class="math" src="../_images/math/53b5cfdd5977ef647694216d2f2ed3ddd285ed2b.svg" alt="x = [V_m, V_a]^\top"/> be the unknown bus voltage magnitude and angle state vector, and let <img class="math" src="../_images/math/c0d0f97cd9bb4e6571e2689163f9f2989b304f55.svg" alt="z_i"/> be the <img class="math" src="../_images/math/5aa339d4daf45a810dda332e3c80a0698e526e04.svg" alt="i"/>-th measurement with standard deviation <img class="math" src="../_images/math/e08876b8d4da4e902c0c1f892d0cd3181c9cf25e.svg" alt="\sigma_i"/> and nonlinear measurement model <img class="math" src="../_images/math/5a934ffb950481cd1544948b65618eca70d0a25c.svg" alt="h_i(x)"/> (<img class="math" src="../_images/math/20bac0155fa425593d219d7336c32d7722134bbc.svg" alt="i = 1, \dots, m"/>). The WLS estimator minimizes the sum of squared normalized residuals:</p>
+<div class="math">
+<p><img src="../_images/math/6f714d824bd9929122c0b4cc7b652fb25be12edd.svg" alt="\min_{x} \; J(x) = \sum_{i=1}^{m} \left( \frac{z_i - h_i(x)}{\sigma_i} \right)^2 = \big(\mathbf{z} - \mathbf{h}(x)\big)^\top \mathbf{W} \big(\mathbf{z} - \mathbf{h}(x)\big)"/></p>
+</div><p>where <img class="math" src="../_images/math/297449a35de3843d893ed44e1c9f6ec29b2429ee.svg" alt="\mathbf{W} = \text{diag}(\sigma_1^{-2}, \dots, \sigma_m^{-2})"/>. At each iteration, the normal equations linearize around the Jacobian <img class="math" src="../_images/math/d4a99ace8bc30ce0226765c27ab1f62c3ff2dfdc.svg" alt="\mathbf{H}(x) = \partial \mathbf{h} / \partial x"/>:</p>
+<div class="math">
+<p><img src="../_images/math/af7894f6ca9fe4f58a408cc3e462fcfc64faaa90.svg" alt="\big(\mathbf{H}^\top \mathbf{W} \mathbf{H}\big) \Delta x = \mathbf{H}^\top \mathbf{W} \big(\mathbf{z} - \mathbf{h}(x)\big)"/></p>
+</div><p>If <img class="math" src="../_images/math/501dc81ae1746b01a31617b3e54c2112cea8a0c8.svg" alt="\mathbf{H}(x)"/> lacks full column rank, the system is <strong>unobservable</strong>: infinitely many voltage profiles fit the telemetry, requiring either additional measurements or high-uncertainty pseudo-measurements.</p>
+</section>
+<section id="level-3-veragrid-algorithm-solver-mechanics">
+<h4>Level 3 — VeraGrid Algorithm &amp; Solver Mechanics<a class="headerlink" href="#level-3-veragrid-algorithm-solver-mechanics" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">StateEstimationDriver</span></code> collects all attached device measurements (<code class="docutils literal notranslate"><span class="pre">PfMeasurement</span></code>, <code class="docutils literal notranslate"><span class="pre">QfMeasurement</span></code>, <code class="docutils literal notranslate"><span class="pre">PiMeasurement</span></code>, <code class="docutils literal notranslate"><span class="pre">QiMeasurement</span></code>, <code class="docutils literal notranslate"><span class="pre">VmMeasurement</span></code>, generator active/reactive power, bus voltage angle, branch to-side flows, and branch current magnitudes) and solves each electrical island independently according to <code class="docutils literal notranslate"><span class="pre">StateEstimationOptions</span></code>:</p>
+<ul class="simple">
+<li><p><strong>Numerical Solvers</strong>: <code class="docutils literal notranslate"><span class="pre">SolverType.NR</span></code> (Newton-Raphson, default robust choice), <code class="docutils literal notranslate"><span class="pre">SolverType.LM</span></code> (Levenberg-Marquardt damped), <code class="docutils literal notranslate"><span class="pre">SolverType.GN</span></code> (classical Gauss-Newton), and <code class="docutils literal notranslate"><span class="pre">SolverType.Decoupled_LU</span></code> (fast decoupled state estimation).</p></li>
+<li><p><strong>Observability &amp; Pseudo-Measurements</strong>: When <code class="docutils literal notranslate"><span class="pre">run_observability_analyis=True</span></code>, VeraGrid detects unobservable buses before solving; enabling <code class="docutils literal notranslate"><span class="pre">add_pseudo_measurements=True</span></code> injects synthetic measurements with uncertainty <code class="docutils literal notranslate"><span class="pre">pseudo_meas_std</span></code> to restore rank, <code class="docutils literal notranslate"><span class="pre">include_line_measurements_on_both_ends</span></code> controls line-end handling during observability checks, and <code class="docutils literal notranslate"><span class="pre">run_measurement_profiling=True</span></code> profiles measurement contributions.</p></li>
+<li><p><strong>Bad-Data &amp; Slack Logic</strong>: Controlled via <code class="docutils literal notranslate"><span class="pre">prefer_correct</span></code> (correction vs. deletion), <code class="docutils literal notranslate"><span class="pre">c_threshold</span></code> (confidence threshold), and <code class="docutils literal notranslate"><span class="pre">fixed_slack</span></code> (whether slack-bus measurements are omitted), populating <code class="docutils literal notranslate"><span class="pre">bad_data_detected</span></code> and per-island <code class="docutils literal notranslate"><span class="pre">convergence_reports</span></code>.</p></li>
+<li><p><strong>Result Object (<code class="docutils literal notranslate"><span class="pre">StateEstimationResults</span></code>)</strong>: Exposes <code class="docutils literal notranslate"><span class="pre">voltage</span></code>, <code class="docutils literal notranslate"><span class="pre">Sbus</span></code>, <code class="docutils literal notranslate"><span class="pre">Sf</span></code>, <code class="docutils literal notranslate"><span class="pre">St</span></code>, <code class="docutils literal notranslate"><span class="pre">If</span></code>, <code class="docutils literal notranslate"><span class="pre">It</span></code>, <code class="docutils literal notranslate"><span class="pre">loading</span></code>, <code class="docutils literal notranslate"><span class="pre">losses</span></code>, DataFrame helpers (<code class="docutils literal notranslate"><span class="pre">get_bus_df()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_branch_df()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_report_dataframe(island_idx=0)</span></code>), and GUI result tables via <code class="docutils literal notranslate"><span class="pre">mdl(ResultTypes.*)</span></code>.</p></li>
+</ul>
+</section>
+<section id="level-4-interpretation-common-pitfalls">
+<h4>Level 4 — Interpretation &amp; Common Pitfalls<a class="headerlink" href="#level-4-interpretation-common-pitfalls" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Convergence <img class="math" src="../_images/math/95361cfc80c3886383d0631c589581588fc181fb.svg" alt="\ne"/> Good Estimate</strong>: Always inspect <code class="docutils literal notranslate"><span class="pre">get_report_dataframe()</span></code> and <code class="docutils literal notranslate"><span class="pre">convergence_reports</span></code>; a converged run that relied heavily on <code class="docutils literal notranslate"><span class="pre">pseudo_meas_std</span></code> or flagged <code class="docutils literal notranslate"><span class="pre">bad_data_detected</span></code> is less grounded in real telemetry.</p></li>
+<li><p><strong>Arbitrary Standard Deviations</strong>: Setting unrealistic <img class="math" src="../_images/math/e08876b8d4da4e902c0c1f892d0cd3181c9cf25e.svg" alt="\sigma_i"/> values distorts the weighting <img class="math" src="../_images/math/a2e331d4d03aaed9125c103edf6a40e16b95daaf.svg" alt="\mathbf{W}"/> and can force the estimator to fit noisy meters at the expense of accurate ones.</p></li>
+<li><p><strong>Islanded Networks</strong>: If the grid splits into disconnected islands, each island is solved separately and receives its own entry in <code class="docutils literal notranslate"><span class="pre">convergence_reports</span></code>.</p></li>
+<li><p><strong>Device &amp; Sign Verification</strong>: Strange estimates often stem from swapped measurement signs (from vs. to side) or mis-assigned device references rather than solver tolerances.</p></li>
+</ul>
+</section>
+</section>
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="step-1-checklist-of-required-inputs">
+<h4>Step 1 — Checklist of Required Inputs<a class="headerlink" href="#step-1-checklist-of-required-inputs" title="Link to this heading"></a></h4>
+<p>Before running State Estimation, ensure your <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> contains:</p>
+<ol class="arabic simple">
+<li><p><strong>Connected Network Topology</strong>: Buses (with at least one <code class="docutils literal notranslate"><span class="pre">is_slack=True</span></code> per island) and branches (<code class="docutils literal notranslate"><span class="pre">Line</span></code>, transformers, etc.).</p></li>
+<li><p><strong>Attached Measurements</strong>: Sufficient measurements (<code class="docutils literal notranslate"><span class="pre">PfMeasurement</span></code>, <code class="docutils literal notranslate"><span class="pre">QfMeasurement</span></code>, <code class="docutils literal notranslate"><span class="pre">PiMeasurement</span></code>, <code class="docutils literal notranslate"><span class="pre">QiMeasurement</span></code>, <code class="docutils literal notranslate"><span class="pre">VmMeasurement</span></code>, etc.) with realistic <code class="docutils literal notranslate"><span class="pre">(value,</span> <span class="pre">std)</span></code> pairs to make the system observable (or enable <code class="docutils literal notranslate"><span class="pre">add_pseudo_measurements=True</span></code>).</p></li>
+<li><p><strong>Configured <code class="docutils literal notranslate"><span class="pre">StateEstimationOptions</span></code></strong>: Solver type, <code class="docutils literal notranslate"><span class="pre">tol</span></code>, <code class="docutils literal notranslate"><span class="pre">max_iter</span></code>, and observability/bad-data flags.</p></li>
+</ol>
+</section>
+<section id="step-2-path-a-running-via-the-veragrid-gui">
+<h4>Step 2 — Path A: Running via the VeraGrid GUI<a class="headerlink" href="#step-2-path-a-running-via-the-veragrid-gui" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Attach Measurements</strong>: Add bus (<code class="docutils literal notranslate"><span class="pre">PiMeasurement</span></code>, <code class="docutils literal notranslate"><span class="pre">QiMeasurement</span></code>, <code class="docutils literal notranslate"><span class="pre">VmMeasurement</span></code>, voltage angle) and branch (<code class="docutils literal notranslate"><span class="pre">PfMeasurement</span></code>, <code class="docutils literal notranslate"><span class="pre">QfMeasurement</span></code>, to-side flows, current magnitudes) measurements with their measured values and standard deviations to your network model.</p></li>
+<li><p><strong>Configure Settings</strong>: Open the <strong>State Estimation</strong> settings panel (<code class="docutils literal notranslate"><span class="pre">se_settings.png</span></code>):</p>
+<ul class="simple">
+<li><p>Select <code class="docutils literal notranslate"><span class="pre">solver</span></code> (<code class="docutils literal notranslate"><span class="pre">NR</span></code>, <code class="docutils literal notranslate"><span class="pre">LM</span></code>, <code class="docutils literal notranslate"><span class="pre">GN</span></code>, or <code class="docutils literal notranslate"><span class="pre">Decoupled_LU</span></code>), <code class="docutils literal notranslate"><span class="pre">tol</span></code>, and <code class="docutils literal notranslate"><span class="pre">max_iter</span></code>.</p></li>
+<li><p>Enable <code class="docutils literal notranslate"><span class="pre">run_observability_analyis</span></code>, <code class="docutils literal notranslate"><span class="pre">add_pseudo_measurements</span></code> (with <code class="docutils literal notranslate"><span class="pre">pseudo_meas_std</span></code>), and <code class="docutils literal notranslate"><span class="pre">run_measurement_profiling</span></code> to diagnose and bridge telemetry gaps.</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">prefer_correct</span></code>, <code class="docutils literal notranslate"><span class="pre">c_threshold</span></code>, <code class="docutils literal notranslate"><span class="pre">fixed_slack</span></code>, and <code class="docutils literal notranslate"><span class="pre">include_line_measurements_on_both_ends</span></code> as needed.</p></li>
+</ul>
+</li>
+<li><p><strong>Run &amp; Inspect</strong>: Execute State Estimation and review the estimated bus voltages (<code class="docutils literal notranslate"><span class="pre">voltage</span></code>, <code class="docutils literal notranslate"><span class="pre">Sbus</span></code>), branch flows/loading (<code class="docutils literal notranslate"><span class="pre">Sf</span></code>, <code class="docutils literal notranslate"><span class="pre">St</span></code>, <code class="docutils literal notranslate"><span class="pre">loading</span></code>, <code class="docutils literal notranslate"><span class="pre">losses</span></code>), <code class="docutils literal notranslate"><span class="pre">bad_data_detected</span></code>, and per-island <code class="docutils literal notranslate"><span class="pre">convergence_reports</span></code>.</p></li>
+</ol>
+</section>
+<section id="step-3-path-b-end-to-end-python-api-workflow">
+<h4>Step 3 — Path B: End-to-End Python API Workflow<a class="headerlink" href="#step-3-path-b-end-to-end-python-api-workflow" title="Link to this heading"></a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResultTypes</span>
+
+<span class="c1"># Assuming `m_circuit` is a MultiCircuit with buses, lines, and attached measurements</span>
+<span class="n">options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">StateEstimationOptions</span><span class="p">(</span>
+    <span class="n">solver</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">SolverType</span><span class="o">.</span><span class="n">NR</span><span class="p">,</span>
+    <span class="n">tol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span>
+    <span class="n">max_iter</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+    <span class="n">run_observability_analyis</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">add_pseudo_measurements</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">run_measurement_profiling</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">pseudo_meas_std</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">drv</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">StateEstimationDriver</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">m_circuit</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span>
+<span class="n">drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="c1"># Inspect state tables and per-island observability / bad-data reports</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Converged:"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s2">"Error:"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_branch_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_report_dataframe</span><span class="p">(</span><span class="n">island_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+
+<span class="n">report</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">convergence_reports</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Bad data detected:"</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_bad_data_detected</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Unobservable buses:"</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_unobservable_buses</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Pseudo measurements:"</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_pseudo_measurements</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Measurement profile:"</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_measurement_profile</span><span class="p">())</span>
+
+<span class="c1"># Access GUI-compatible result tables</span>
+<span class="n">bus_vm_table</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">BusVoltageModule</span><span class="p">)</span>
+<span class="n">branch_loading_table</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">BranchLoading</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="step-4-result-interpretation-diagnostics">
+<h4>Step 4 — Result Interpretation &amp; Diagnostics<a class="headerlink" href="#step-4-result-interpretation-diagnostics" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Observation</p></th>
+<th class="head text-left"><p>Meaning</p></th>
+<th class="head text-left"><p>Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Unobservable buses reported</strong></p></td>
+<td class="text-left"><p>Telemetry lacks coverage in part of the grid</p></td>
+<td class="text-left"><p>Add real measurements at those buses/branches or enable <code class="docutils literal notranslate"><span class="pre">add_pseudo_measurements=True</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">bad_data_detected</span> <span class="pre">==</span> <span class="pre">True</span></code></strong></p></td>
+<td class="text-left"><p>One or more measurements strongly contradict network physics</p></td>
+<td class="text-left"><p>Check <code class="docutils literal notranslate"><span class="pre">convergence_reports</span></code>, verify device associations, and tune <code class="docutils literal notranslate"><span class="pre">prefer_correct</span></code> / <code class="docutils literal notranslate"><span class="pre">c_threshold</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>NR fails to converge</strong></p></td>
+<td class="text-left"><p>Poor initial point or ill-conditioned measurement weights</p></td>
+<td class="text-left"><p>Try <code class="docutils literal notranslate"><span class="pre">SolverType.LM</span></code> (damped) and verify measurement values and <img class="math" src="../_images/math/e08876b8d4da4e902c0c1f892d0cd3181c9cf25e.svg" alt="\sigma_i"/></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Large residuals despite observability</strong></p></td>
+<td class="text-left"><p>Incorrect branch parameters or swapped measurement signs</p></td>
+<td class="text-left"><p>Verify measurement signs (from vs. to side) and branch impedances</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="key-stateestimationoptions-reference">
+<h4>Key <code class="docutils literal notranslate"><span class="pre">StateEstimationOptions</span></code> Reference<a class="headerlink" href="#key-stateestimationoptions-reference" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Option</p></th>
+<th class="head text-left"><p>Role</p></th>
+<th class="head text-left"><p>Guidance</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">solver</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">SolverType.NR</span></code>, <code class="docutils literal notranslate"><span class="pre">LM</span></code>, <code class="docutils literal notranslate"><span class="pre">GN</span></code>, or <code class="docutils literal notranslate"><span class="pre">Decoupled_LU</span></code></p></td>
+<td class="text-left"><p>Start with <code class="docutils literal notranslate"><span class="pre">NR</span></code>; switch to <code class="docutils literal notranslate"><span class="pre">LM</span></code> if damping is needed</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">run_observability_analyis</span></code></p></td>
+<td class="text-left"><p>Checks rank/observability before estimation</p></td>
+<td class="text-left"><p>Keep <code class="docutils literal notranslate"><span class="pre">True</span></code> when validating new telemetry sets</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">add_pseudo_measurements</span></code></p></td>
+<td class="text-left"><p>Injects synthetic measurements at unobservable buses</p></td>
+<td class="text-left"><p>Pair with realistic <code class="docutils literal notranslate"><span class="pre">pseudo_meas_std</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">1.0</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">prefer_correct</span></code> / <code class="docutils literal notranslate"><span class="pre">c_threshold</span></code></p></td>
+<td class="text-left"><p>Bad-data correction vs. deletion and confidence threshold</p></td>
+<td class="text-left"><p>Inspect <code class="docutils literal notranslate"><span class="pre">report.get_bad_data_detected()</span></code> after solving</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">fixed_slack</span></code></p></td>
+<td class="text-left"><p>Omits slack-bus measurements from the formulation</p></td>
+<td class="text-left"><p>Set according to whether slack telemetry is modeled</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
 <section id="what-the-study-evaluates">
 <h2>What The Study Evaluates<a class="headerlink" href="#what-the-study-evaluates" title="Link to this heading"></a></h2>
 <p>The state estimation study combines:</p>
@@ -471,13 +661,13 @@ bad-data information as well.</p></li>
 
 <span class="n">m_circuit</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">MultiCircuit</span><span class="p">()</span>
 
-<span class="n">b1</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s1">&#39;B1&#39;</span><span class="p">,</span> <span class="n">is_slack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">b2</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s1">&#39;B2&#39;</span><span class="p">)</span>
-<span class="n">b3</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s1">&#39;B3&#39;</span><span class="p">)</span>
+<span class="n">b1</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s1">'B1'</span><span class="p">,</span> <span class="n">is_slack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">b2</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s1">'B2'</span><span class="p">)</span>
+<span class="n">b3</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s1">'B3'</span><span class="p">)</span>
 
-<span class="n">br1</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;Br1&#39;</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
-<span class="n">br2</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">b1</span><span class="p">,</span> <span class="n">b3</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;Br2&#39;</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
-<span class="n">br3</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">b2</span><span class="p">,</span> <span class="n">b3</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;Br3&#39;</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.08</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
+<span class="n">br1</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'Br1'</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
+<span class="n">br2</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">b1</span><span class="p">,</span> <span class="n">b3</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'Br2'</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
+<span class="n">br3</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">b2</span><span class="p">,</span> <span class="n">b3</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'Br3'</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.08</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
 
 <span class="c1"># add measurements</span>
 <span class="n">m_circuit</span><span class="o">.</span><span class="n">add_pf_measurement</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">PfMeasurement</span><span class="p">(</span><span class="mf">0.888</span><span class="p">,</span> <span class="mf">0.008</span><span class="p">,</span> <span class="n">br1</span><span class="p">))</span>
@@ -535,18 +725,18 @@ Br3  38.591163 22.775597  -37.956374 -21.082828  38.591163 0.634789 1.692770
 <span class="n">drv</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">StateEstimationDriver</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">m_circuit</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span>
 <span class="n">drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Converged:&quot;</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Error:&quot;</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Converged:"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Error:"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_report_dataframe</span><span class="p">())</span>
 </pre></div>
 </div>
 <p>Inspecting the convergence and observability report:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">report</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">convergence_reports</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bad data detected:&quot;</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_bad_data_detected</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Unobservable buses:&quot;</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_unobservable_buses</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Pseudo measurements:&quot;</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_pseudo_measurements</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Measurement profile:&quot;</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_measurement_profile</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Bad data detected:"</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_bad_data_detected</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Unobservable buses:"</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_unobservable_buses</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Pseudo measurements:"</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_pseudo_measurements</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Measurement profile:"</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_measurement_profile</span><span class="p">())</span>
 </pre></div>
 </div>
 <p>Accessing result tables:</p>

@@ -510,9 +510,9 @@ class ContingencyResultsReport:
                      "Time this line is monitored by any contingency (pu)", "Overload average for clusters(pu)",
                      "Standard deviation for clusters(pu)"]
 
-        df_summary[cols_1dec] = df_summary[cols_1dec].map(lambda x: f'{x:.1f}')
-        df_summary[cols_2dec] = df_summary[cols_2dec].map(lambda x: f'{x:.2f}')
-        df_summary[cols_4dec] = df_summary[cols_4dec].map(lambda x: f'{x:.4f}')
+        df_summary[cols_1dec] = df_summary[cols_1dec].map('{:.1f}'.format)
+        df_summary[cols_2dec] = df_summary[cols_2dec].map('{:.2f}'.format)
+        df_summary[cols_4dec] = df_summary[cols_4dec].map('{:.4f}'.format)
 
         return df_summary
 

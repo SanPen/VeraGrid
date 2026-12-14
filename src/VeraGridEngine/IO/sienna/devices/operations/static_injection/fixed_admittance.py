@@ -5,11 +5,16 @@
 """Sienna ``FixedAdmittance`` device object."""
 
 from __future__ import annotations
+from VeraGridEngine.IO.sienna.devices.core.common.complex_number import SiennaComplexNumber
 from VeraGridEngine.IO.sienna.devices.schema_object import SiennaSchemaModel
 
 from typing import Any
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.complex_number import parse_sienna_complex_number
+from VeraGridEngine.IO.sienna.devices.core.common.shunt_admittance_unit_basis import parse_sienna_shunt_admittance_unit_basis
+from VeraGridEngine.IO.sienna.devices.core.common.complex_number import sienna_complex_number_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.shunt_admittance_unit_basis import sienna_shunt_admittance_unit_basis_to_json
 
 
 class SiennaFixedAdmittance(SiennaSchemaModel):
@@ -51,8 +56,6 @@ def parse_sienna_fixed_admittance(data: dict[str, Any]) -> SiennaFixedAdmittance
     :return: Typed FixedAdmittance object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.complex_number import parse_sienna_complex_number
-    from VeraGridEngine.IO.sienna.devices.core.common.shunt_admittance_unit_basis import parse_sienna_shunt_admittance_unit_basis
     admittance: SiennaComplexNumber = parse_sienna_complex_number(get_required_value(data, 'Y', 'FixedAdmittance'))
     return SiennaFixedAdmittance(identifier=get_required_value(data, 'id', 'FixedAdmittance'), name=get_required_value(data, 'name', 'FixedAdmittance'), available=get_required_value(data, 'available', 'FixedAdmittance'), bus=get_required_value(data, 'bus', 'FixedAdmittance'), conductance=admittance.real, susceptance=admittance.imag, base_power=get_required_value(data, 'base_power', 'FixedAdmittance'), admittance_units=None if data.get('admittance_units', None) is None else parse_sienna_shunt_admittance_unit_basis(data.get('admittance_units', None)), dynamic_injector=data.get('dynamic_injector', None))
 
@@ -62,6 +65,4 @@ def sienna_fixed_admittance_to_json(value: SiennaFixedAdmittance) -> dict[str, A
     :param value: Typed FixedAdmittance object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.complex_number import sienna_complex_number_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.shunt_admittance_unit_basis import sienna_shunt_admittance_unit_basis_to_json
     return {'id': value.identifier, 'name': value.name, 'available': value.available, 'bus': value.bus, 'admittance_units': None if value.admittance_units is None else sienna_shunt_admittance_unit_basis_to_json(value.admittance_units), 'Y': {'real': value.Y.real, 'imag': value.Y.imag}, 'base_power': value.base_power, 'dynamic_injector': value.dynamic_injector}

@@ -1,0 +1,4 @@
+quantity,opendss_seconds
+primary clearing,0.21
+backup clearing,0.61
+coordination margin,0.4

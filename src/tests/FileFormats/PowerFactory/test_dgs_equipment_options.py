@@ -4,6 +4,12 @@
 # SPDX-License-Identifier: MPL-2.0
 """Native single-option exports reveal equipment-mode coverage and import gaps."""
 
+from VeraGridEngine.IO.dgs.devices.dgs_circuit import DgsCircuit
+from VeraGridEngine.IO.dgs.parser.blocks.dgs_to_blocks import parse_dgs_block_definitions_from_circuit
+from VeraGridEngine.IO.dgs.parser.dynamics.dgs_rms_preparation import build_dgs_elmgenstat_fallback, build_dgs_elmgenstat_rms_template, resolve_dgs_elmgenstat_source
+
+
+
 from pathlib import Path
 import csv
 import hashlib
@@ -12,15 +18,12 @@ import json
 import pytest
 
 from VeraGridEngine.Devices.Injections.static_generator import StaticGenerator
+from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
-from VeraGridEngine.IO.dgs.dgs_circuit import DgsCircuit
-from VeraGridEngine.IO.dgs.dgs_objects import BlkDef, ElmGenstat
-from VeraGridEngine.IO.dgs.dgs_rms_preparation import (
-    _build_dgs_elmgenstat_rms_template,
-    build_dgs_elmgenstat_fallback,
-    resolve_dgs_elmgenstat_source,
-)
-from VeraGridEngine.IO.dgs.dgs_to_blocks import parse_dgs_block_definitions_from_circuit
+
+import VeraGridEngine.IO.dgs.devices as dgs_dev
+
+
 from VeraGridEngine.IO.dgs.dgs_to_veragrid import dgs_to_circuit
 from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.enumerations import DeviceType, VarPowerFlowReferenceType, DynamicSimulationMode
@@ -107,7 +110,7 @@ def test_native_equipment_network_rms_import_completes(filename):
 @pytest.mark.parametrize('model,exponent', [(1, 1), (3, 2), (4, 0)])
 def test_genstat_source_law_voltage_response(model, exponent):
 
-    block = _build_dgs_elmgenstat_rms_template(
+    block = build_dgs_elmgenstat_rms_template(
         MultiCircuit(), DeviceType.StaticGeneratorDevice, model).block
     p = block.external_mapping[VarPowerFlowReferenceType.P]
     q = block.external_mapping[VarPowerFlowReferenceType.Q]
@@ -125,21 +128,26 @@ def test_genstat_source_law_voltage_response(model, exponent):
 def test_parallel_native_genstat_units_keep_selected_source_law(filename, label):
     grid = dgs_to_circuit(str(DATA / filename), use_dynamic_information=True,
                           dynamic_simulation_mode=DynamicSimulationMode.RMS)
-    assert len(grid.static_generators) == 37
+    assert len(grid.static_generators) == 1
     assert all(device.rms_template is not None and label in device.rms_template.name
                for device in grid.static_generators)
 
 
 @pytest.mark.parametrize('filename', ['genstat_model_0.dgs', 'genstat_model_2.dgs',
                                     'genstat_reference_machine.dgs'])
-def test_unsupported_genstat_selection_has_no_wrong_fallback(filename):
-    logger = Logger()
-    grid = dgs_to_circuit(str(DATA / filename), use_dynamic_information=True,
+def test_unsupported_genstat_selection_has_no_wrong_fallback(filename: str) -> None:
+    """Report unsupported dynamics without removing the electrical injection.
+
+    :param filename: Native export with unsupported or incomplete RMS settings.
+    :return: None.
+    """
+    logger: Logger = Logger()
+    grid: MultiCircuit = dgs_to_circuit(str(DATA / filename), use_dynamic_information=True,
                           dynamic_simulation_mode=DynamicSimulationMode.RMS, logger_=logger)
-    assert len(grid.static_generators) == 37
-    assert all(not device.active and device.rms_template is None for device in grid.static_generators)
-    assert sum(entry.msg == 'DGS ElmGenstat RMS model unsupported; device kept inactive'
-               for entry in logger.entries) == 37
+    assert len(grid.static_generators) == 1
+    assert all(device.active and device.rms_template is None for device in grid.static_generators)
+    assert sum(entry.msg == 'DGS ElmGenstat RMS model unsupported; electrical status preserved'
+               for entry in logger.entries) == 1
 
 
 @pytest.mark.parametrize('state,input_value,output,derivative', [
@@ -147,7 +155,7 @@ def test_unsupported_genstat_selection_has_no_wrong_fallback(filename):
     (-2., .5, -1., 0.), (.5, .5, 1., 1.), (-.5, -.5, -1., -1.),
 ])
 def test_powerfactory_pi_output_and_integrator_freeze(state, input_value, output, derivative):
-    definition = BlkDef()
+    definition = dgs_dev.BlkDef()
     definition.ID = 'PI'
     definition.loc_name = 'PI'
     definition.inputs = ['u']
@@ -177,7 +185,7 @@ def test_native_vsc_pi_definition_is_supported():
 
 
 def test_pi_constant_bounds_reject_signal_dependent_limits():
-    definition = BlkDef()
+    definition = dgs_dev.BlkDef()
     definition.ID = 'invalidPI'
     definition.inputs = ['u', 'limit']
     definition.states = ['x']
@@ -192,19 +200,49 @@ def test_pi_constant_bounds_reject_signal_dependent_limits():
 @pytest.mark.parametrize('delay,threshold,model,supported', [
     (1, None, 1, False), (None, .5, 1, False), (None, .5, 3, True),
 ])
-def test_genstat_fallback_rejects_incomplete_protection_and_unsupported_delay(delay, threshold, model, supported):
-    source = ElmGenstat()
+@pytest.mark.parametrize('active', (False, True))
+def test_genstat_fallback_rejects_incomplete_protection_and_unsupported_delay(
+        delay: int | None, threshold: float | None, model: int,
+        supported: bool, active: bool) -> None:
+    """Keep source status independent from dynamic-model support.
+
+    :param delay: Exported delay selector.
+    :param threshold: Exported protection threshold.
+    :param model: Native source-law selector.
+    :param supported: Whether an executable fallback is available.
+    :param active: Original electrical status, preserved by preparation.
+    :return: None.
+    """
+    source: dgs_dev.ElmGenstat = dgs_dev.ElmGenstat()
     source.iSimModel, source.iDelay, source.umin = model, delay, threshold
-    device = StaticGenerator()
+    device: StaticGenerator = StaticGenerator()
+    device.active = active
     result = build_dgs_elmgenstat_fallback(MultiCircuit(), device, source, Logger())
     assert (result is not None) is supported
-    assert device.active is supported
+    assert device.active is active
+
+
+@pytest.mark.parametrize('enabled', (False, True))
+def test_automatic_genstat_uses_resolved_controller_status(enabled: bool) -> None:
+    """A pointer to a disabled composite must not suppress the native source law.
+
+    :param enabled: Whether the source has an active unresolved controller.
+    :return: None.
+    """
+    source: dgs_dev.ElmGenstat = dgs_dev.ElmGenstat()
+    source.iSimModel = 0
+    source.c_pmod = 'retained_composite'
+    device: StaticGenerator = StaticGenerator()
+    template: RmsModelTemplate | None = build_dgs_elmgenstat_fallback(
+        MultiCircuit(), device, source, Logger(), has_controller=enabled)
+    assert (template is None) is enabled
+    assert device.active
 
 
 def test_parallel_genstat_resolution_uses_exact_ids_and_declared_unit_count():
-    source = ElmGenstat()
+    source = dgs_dev.ElmGenstat()
     source.ID, source.ngnum = 'native', 37
-    exact = ElmGenstat()
+    exact = dgs_dev.ElmGenstat()
     exact.ID = 'native:1'
     assert resolve_dgs_elmgenstat_source('native:1', [source, exact]) is exact
     assert resolve_dgs_elmgenstat_source('native:37', [source]) is source

@@ -19,12 +19,12 @@ def test_linear_time_series_with_time_simplification():
 
     # first run a linear power flow time series to compare to
     opts = vg.PowerFlowOptions(solver_type=vg.SolverType.Linear)
-    pf_ts = vg.PowerFlowTimeSeriesDriver(grid=grid, options=opts)
+    pf_ts = vg.PowerFlowTimeSeriesDriver(grid=grid, options=opts, scn_idx=0)
     pf_ts.run()
     Pf_true = pf_ts.results.Sf.real
 
-    lin_ts = vg.LinearAnalysisTs(grid=grid, distributed_slack=False, correct_values=False)
-    P = grid.get_Pbus_prof()
+    lin_ts = vg.LinearAnalysisTs(grid=grid, distributed_slack=False, correct_values=False, scn_idx=0)
+    P = grid.get_Pbus_prof(scn_idx=0)
     Pf = lin_ts.get_flows_ts(P=P)
 
     assert np.allclose(Pf, Pf_true)
@@ -51,12 +51,12 @@ def test_linear_time_series_with_time_simplification_randomized():
 
     # first run a linear power flow time series to compare to
     opts = vg.PowerFlowOptions(solver_type=vg.SolverType.Linear)
-    pf_ts = vg.PowerFlowTimeSeriesDriver(grid=grid, options=opts)
+    pf_ts = vg.PowerFlowTimeSeriesDriver(grid=grid, options=opts, scn_idx=0)
     pf_ts.run()
     Pf_true = pf_ts.results.Sf.real
 
-    lin_ts = vg.LinearAnalysisTs(grid=grid, distributed_slack=False, correct_values=False)
-    P = grid.get_Pbus_prof()
+    lin_ts = vg.LinearAnalysisTs(grid=grid, distributed_slack=False, correct_values=False, scn_idx=0)
+    P = grid.get_Pbus_prof(scn_idx=0)
     Pf = lin_ts.get_flows_ts(P=P)
 
     assert np.allclose(Pf, Pf_true)
@@ -69,13 +69,13 @@ def test_simple_grid_kirchhoff_bug():
     opt = vg.LinearAnalysisOptions(distribute_slack=False, correct_values=False)
 
     lin_ts_1 = vg.LinearAnalysisTimeSeriesDriver(grid=grid, options=opt,
-                                                 simplified_compilation=False)
+                                                 simplified_compilation=False, scn_idx=0)
     lin_ts_1.run()
     P_1 = lin_ts_1.results.S.real
     Pf_1 = lin_ts_1.results.Sf.real
 
     lin_ts_2 = vg.LinearAnalysisTimeSeriesDriver(grid=grid, options=opt,
-                                                 simplified_compilation=True)
+                                                 simplified_compilation=True, scn_idx=0)
     lin_ts_2.run()
     P_2 = lin_ts_2.results.S.real
     Pf_2 = lin_ts_2.results.Sf.real

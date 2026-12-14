@@ -1,0 +1,859 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.branches.elmlne</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmLne</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.branches.elmlnesec</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmLnesec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.branches.staswitch</span><span class="w"> </span><span class="kn">import</span> <span class="n">StaSwitch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.substations.stacubic</span><span class="w"> </span><span class="kn">import</span> <span class="n">StaCubic</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.types.typtr2</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypTr2</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Set</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">TypeVar</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dev</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">TapChangerTypes</span>
+
+<span class="n">TDgsObject</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">&quot;TDgsObject&quot;</span><span class="p">)</span>
+
+<span class="n">PhaseMap</span> <span class="o">=</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="nb">int</span><span class="p">]</span>
+
+<span class="n">_PHASE_NAME_PATTERN</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;SP1|SP2|DP1|DP2|SP|[ABCN]&quot;</span><span class="p">)</span>
+<span class="n">LOCAL_PHASE_INDEX</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;A&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">&quot;B&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="s2">&quot;C&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="s2">&quot;N&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="s2">&quot;SP&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">&quot;SP1&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">&quot;SP2&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="s2">&quot;DP1&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">&quot;DP2&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="n">GLOBAL_PHASE_INDEX</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;N&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">&quot;A&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="s2">&quot;B&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="s2">&quot;C&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="is_element_closed_by_cubicle_switches">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.is_element_closed_by_cubicle_switches">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_element_closed_by_cubicle_switches</span><span class="p">(</span>
+        <span class="n">element_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">cubics_by_objid</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">StaCubic</span><span class="p">]],</span>
+        <span class="n">switch_by_cubic_id</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">StaSwitch</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Is element closed by cubicle switches.</span>
+
+<span class="sd">    :param element_id: element_id parameter.</span>
+<span class="sd">    :param cubics_by_objid: cubics_by_objid parameter.</span>
+<span class="sd">    :param switch_by_cubic_id: switch_by_cubic_id parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">cbs</span> <span class="o">=</span> <span class="n">cubics_by_objid</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ref_id</span><span class="p">(</span><span class="n">element_id</span><span class="p">),</span> <span class="p">[])</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">cbs</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>  <span class="c1"># no cubicles found -&gt; keep legacy behavior</span>
+    <span class="n">found_switch</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">for</span> <span class="n">cb</span> <span class="ow">in</span> <span class="n">cbs</span><span class="p">:</span>
+        <span class="n">cb_id</span> <span class="o">=</span> <span class="n">ref_id</span><span class="p">(</span><span class="n">cb</span><span class="o">.</span><span class="n">ID</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">cb_id</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">sw</span> <span class="o">=</span> <span class="n">switch_by_cubic_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">cb_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">sw</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">found_switch</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">sw</span><span class="o">.</span><span class="n">on_off</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+    <span class="c1"># if no StaSwitch rows for those cubicles, keep backward-compatible behavior</span>
+    <span class="k">return</span> <span class="kc">True</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">found_switch</span> <span class="k">else</span> <span class="kc">True</span></div>
+
+
+<div class="viewcode-block" id="apply_cubicle_switch_state">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.apply_cubicle_switch_state">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_cubicle_switch_state</span><span class="p">(</span><span class="n">device</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">DynamicDevice</span><span class="p">,</span>
+                                <span class="n">element_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                                <span class="n">cubics_by_objid</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">StaCubic</span><span class="p">]],</span>
+                                <span class="n">switch_by_cubic_id</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">StaSwitch</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Take an injection out of service when an open breaker sits in its cubicle, as for branches.</span>
+
+<span class="sd">    :param device: Imported device of the source element.</span>
+<span class="sd">    :param element_id: Source element identifier.</span>
+<span class="sd">    :param cubics_by_objid: Cubicles by connected object identifier.</span>
+<span class="sd">    :param switch_by_cubic_id: Cubicle switches by cubicle identifier, None when not available.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">switch_by_cubic_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">elif</span> <span class="n">is_element_closed_by_cubicle_switches</span><span class="p">(</span><span class="n">element_id</span><span class="o">=</span><span class="n">element_id</span><span class="p">,</span>
+                                                <span class="n">cubics_by_objid</span><span class="o">=</span><span class="n">cubics_by_objid</span><span class="p">,</span>
+                                                <span class="n">switch_by_cubic_id</span><span class="o">=</span><span class="n">switch_by_cubic_id</span><span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">device</span><span class="o">.</span><span class="n">active</span> <span class="o">=</span> <span class="kc">False</span></div>
+
+
+<div class="viewcode-block" id="get_tr3_winding_closed_states">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.get_tr3_winding_closed_states">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_tr3_winding_closed_states</span><span class="p">(</span>
+        <span class="n">tr3_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">cubics_by_objid</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">StaCubic</span><span class="p">]],</span>
+        <span class="n">switch_by_cubic_id</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">StaSwitch</span><span class="p">],</span>
+        <span class="n">bus_by_term_id</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">],</span>
+        <span class="n">bus_hv</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">,</span>
+        <span class="n">bus_mv</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">,</span>
+        <span class="n">bus_lv</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Get tr3 winding closed states.</span>
+
+<span class="sd">    :param tr3_id: tr3_id parameter.</span>
+<span class="sd">    :param cubics_by_objid: cubics_by_objid parameter.</span>
+<span class="sd">    :param switch_by_cubic_id: switch_by_cubic_id parameter.</span>
+<span class="sd">    :param bus_by_term_id: bus_by_term_id parameter.</span>
+<span class="sd">    :param bus_hv: bus_hv parameter.</span>
+<span class="sd">    :param bus_mv: bus_mv parameter.</span>
+<span class="sd">    :param bus_lv: bus_lv parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">hv_closed</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">mv_closed</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">lv_closed</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">for</span> <span class="n">cb</span> <span class="ow">in</span> <span class="n">cubics_by_objid</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ref_id</span><span class="p">(</span><span class="n">tr3_id</span><span class="p">),</span> <span class="p">[]):</span>
+        <span class="n">cb_id</span> <span class="o">=</span> <span class="n">ref_id</span><span class="p">(</span><span class="n">cb</span><span class="o">.</span><span class="n">ID</span><span class="p">)</span>
+        <span class="n">term_id</span> <span class="o">=</span> <span class="n">ref_id</span><span class="p">(</span><span class="n">cb</span><span class="o">.</span><span class="n">fold_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">cb_id</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">term_id</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">sw</span> <span class="o">=</span> <span class="n">switch_by_cubic_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">cb_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">sw</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">continue</span>  <span class="c1"># no StaSwitch =&gt; keep default True</span>
+        <span class="n">is_closed</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">sw</span><span class="o">.</span><span class="n">on_off</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span>
+        <span class="n">bus</span> <span class="o">=</span> <span class="n">bus_by_term_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">term_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">bus</span> <span class="ow">is</span> <span class="n">bus_hv</span><span class="p">:</span>
+            <span class="n">hv_closed</span> <span class="o">=</span> <span class="n">hv_closed</span> <span class="ow">and</span> <span class="n">is_closed</span>
+        <span class="k">elif</span> <span class="n">bus</span> <span class="ow">is</span> <span class="n">bus_mv</span><span class="p">:</span>
+            <span class="n">mv_closed</span> <span class="o">=</span> <span class="n">mv_closed</span> <span class="ow">and</span> <span class="n">is_closed</span>
+        <span class="k">elif</span> <span class="n">bus</span> <span class="ow">is</span> <span class="n">bus_lv</span><span class="p">:</span>
+            <span class="n">lv_closed</span> <span class="o">=</span> <span class="n">lv_closed</span> <span class="ow">and</span> <span class="n">is_closed</span>
+    <span class="k">return</span> <span class="n">hv_closed</span><span class="p">,</span> <span class="n">mv_closed</span><span class="p">,</span> <span class="n">lv_closed</span></div>
+
+
+<div class="viewcode-block" id="ref_id">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.ref_id">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ref_id</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Ref id.</span>
+
+<span class="sd">    :param x: x parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">x</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">&quot;</span><span class="se">\\</span><span class="s2">&quot;</span> <span class="ow">in</span> <span class="n">s</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">s</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">s</span></div>
+
+
+<div class="viewcode-block" id="get_cubic_phase_names">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.get_cubic_phase_names">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_cubic_phase_names</span><span class="p">(</span><span class="n">cubic</span><span class="p">:</span> <span class="n">StaCubic</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Parse the local phase names stored in ``StaCubic.cPhInfo``.</span>
+
+<span class="sd">    Examples: ``aN`` becomes ``[A, N]`` and ``SPN`` becomes ``[SP, N]``.</span>
+
+<span class="sd">    :param cubic: PowerFactory cubicle.</span>
+<span class="sd">    :return: Local phase names in their displayed order.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">_PHASE_NAME_PATTERN</span><span class="o">.</span><span class="n">findall</span><span class="p">((</span><span class="n">cubic</span><span class="o">.</span><span class="n">cPhInfo</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span></div>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_cubic_active_phase_indices</span><span class="p">(</span><span class="n">cubic</span><span class="p">:</span> <span class="n">StaCubic</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Set</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Return the local conductor indices that are connected in a cubicle.</span>
+
+<span class="sd">    The ``it2p`` fields may contain default values for disconnected conductors,</span>
+<span class="sd">    so ``cPhInfo`` is used to determine which values are meaningful.</span>
+
+<span class="sd">    :param cubic: PowerFactory cubicle.</span>
+<span class="sd">    :return: Connected local conductor indices.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">LOCAL_PHASE_INDEX</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">get_cubic_phase_names</span><span class="p">(</span><span class="n">cubic</span><span class="p">)}</span>
+
+<div class="viewcode-block" id="get_cubic_phases">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.get_cubic_phases">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_cubic_phases</span><span class="p">(</span><span class="n">cubic</span><span class="p">:</span> <span class="n">StaCubic</span><span class="p">,</span> <span class="n">phase_map</span><span class="p">:</span> <span class="n">PhaseMap</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Return the resolved N/A/B/C phases used by a cubicle.</span>
+
+<span class="sd">    The returned order follows the element phase order ``it2p1``, ``it2p2``</span>
+<span class="sd">    and ``it2p3``. Active conductors without an ``it2p`` slot, normally the</span>
+<span class="sd">    neutral of an ABCN cubicle, are appended. Unresolved conductors are omitted.</span>
+
+<span class="sd">    :param cubic: PowerFactory cubicle.</span>
+<span class="sd">    :param phase_map: Resolved terminal-conductor phase map.</span>
+<span class="sd">    :return: Global phase indices (0=N, 1=A, 2=B, 3=C).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">terminal_id</span> <span class="o">=</span> <span class="n">ref_id</span><span class="p">(</span><span class="n">cubic</span><span class="o">.</span><span class="n">fold_id</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">terminal_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[]</span>
+
+    <span class="n">active_indices</span> <span class="o">=</span> <span class="n">_get_cubic_active_phase_indices</span><span class="p">(</span><span class="n">cubic</span><span class="p">)</span>
+    <span class="n">used_indices</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">phases</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">local_index</span> <span class="ow">in</span> <span class="p">(</span><span class="n">cubic</span><span class="o">.</span><span class="n">it2p1</span><span class="p">,</span> <span class="n">cubic</span><span class="o">.</span><span class="n">it2p2</span><span class="p">,</span> <span class="n">cubic</span><span class="o">.</span><span class="n">it2p3</span><span class="p">):</span>
+        <span class="n">local_index</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">local_index</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">local_index</span> <span class="ow">in</span> <span class="n">active_indices</span> <span class="ow">and</span> <span class="n">local_index</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">used_indices</span><span class="p">:</span>
+            <span class="n">used_indices</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">local_index</span><span class="p">)</span>
+            <span class="n">phase</span> <span class="o">=</span> <span class="n">phase_map</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">terminal_id</span><span class="p">,</span> <span class="n">local_index</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">phase</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">phases</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">phase</span><span class="p">)</span>
+
+    <span class="c1"># StaCubic has only three it2p fields. In a four-wire ABCN cubicle the</span>
+    <span class="c1"># neutral is present in cPhInfo but has no explicit it2p slot.</span>
+    <span class="k">for</span> <span class="n">local_index</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">active_indices</span> <span class="o">-</span> <span class="n">used_indices</span><span class="p">):</span>
+        <span class="n">phase</span> <span class="o">=</span> <span class="n">phase_map</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">terminal_id</span><span class="p">,</span> <span class="n">local_index</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">phase</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">phases</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">phase</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">phases</span></div>
+
+
+<div class="viewcode-block" id="get_element_phases">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.get_element_phases">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_element_phases</span><span class="p">(</span><span class="n">element_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                        <span class="n">cubics_by_objid</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">StaCubic</span><span class="p">]],</span>
+                        <span class="n">phase_map</span><span class="p">:</span> <span class="n">PhaseMap</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Return all resolved phases connected to an element.</span>
+
+<span class="sd">    :param element_id: DGS element identifier.</span>
+<span class="sd">    :param cubics_by_objid: Cubicles grouped by connected element.</span>
+<span class="sd">    :param phase_map: Resolved terminal-conductor phase map.</span>
+<span class="sd">    :return: Sorted unique global phase indices.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">phases</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">cubic</span> <span class="ow">in</span> <span class="n">cubics_by_objid</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ref_id</span><span class="p">(</span><span class="n">element_id</span><span class="p">),</span> <span class="p">[]):</span>
+        <span class="n">phases</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">get_cubic_phases</span><span class="p">(</span><span class="n">cubic</span><span class="o">=</span><span class="n">cubic</span><span class="p">,</span> <span class="n">phase_map</span><span class="o">=</span><span class="n">phase_map</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">phases</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="stacubic_obj_bus_sort_key">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.stacubic_obj_bus_sort_key">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">stacubic_obj_bus_sort_key</span><span class="p">(</span><span class="n">cubic</span><span class="p">:</span> <span class="n">StaCubic</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Stacubic obj bus sort key.</span>
+
+<span class="sd">    :param cubic: cubic parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">cubic</span><span class="o">.</span><span class="n">obj_bus</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="bus_vnom_sort_key">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.bus_vnom_sort_key">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">bus_vnom_sort_key</span><span class="p">(</span><span class="n">bus</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Bus vnom sort key.</span>
+
+<span class="sd">    :param bus: bus parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="resolve_pointer_dict_value">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.resolve_pointer_dict_value">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_pointer_dict_value</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">mapping</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">TDgsObject</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">TDgsObject</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Resolve pointer dict value.</span>
+
+<span class="sd">    :param key: key parameter.</span>
+<span class="sd">    :param mapping: mapping parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">key</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="n">mapping</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">value</span>
+    <span class="n">normalized_key</span> <span class="o">=</span> <span class="n">ref_id</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">normalized_key</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">mapping</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">normalized_key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="get_non_empty_name">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.get_non_empty_name">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_non_empty_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">default_value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Get non empty name.</span>
+
+<span class="sd">    :param name: name parameter.</span>
+<span class="sd">    :param default_value: default_value parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">default_value</span></div>
+
+
+<div class="viewcode-block" id="get_parallel_device_count">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.get_parallel_device_count">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_parallel_device_count</span><span class="p">(</span><span class="n">count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Get parallel device count.</span>
+
+<span class="sd">    :param count: count parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">1</span></div>
+
+
+<div class="viewcode-block" id="get_parallel_device_name">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.get_parallel_device_name">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_parallel_device_name</span><span class="p">(</span><span class="n">base_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">parallel_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">parallel_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Get parallel device name.</span>
+
+<span class="sd">    :param base_name: base_name parameter.</span>
+<span class="sd">    :param parallel_index: parallel_index parameter.</span>
+<span class="sd">    :param parallel_count: parallel_count parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">parallel_count</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">base_name</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base_name</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">parallel_index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">)&quot;</span></div>
+
+
+<div class="viewcode-block" id="get_parallel_device_idtag">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.get_parallel_device_idtag">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_parallel_device_idtag</span><span class="p">(</span><span class="n">base_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">parallel_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">parallel_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Get parallel device idtag.</span>
+
+<span class="sd">    :param base_id: base_id parameter.</span>
+<span class="sd">    :param parallel_index: parallel_index parameter.</span>
+<span class="sd">    :param parallel_count: parallel_count parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">base_id</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">base_id</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">parallel_count</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">base_id</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base_id</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">parallel_index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span></div>
+
+
+<div class="viewcode-block" id="get_transformer_tap_changer_type">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.get_transformer_tap_changer_type">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_transformer_tap_changer_type</span><span class="p">(</span><span class="n">typtr2</span><span class="p">:</span> <span class="n">TypTr2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TapChangerTypes</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Get transformer tap changer type.</span>
+
+<span class="sd">    :param typtr2: typtr2 parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">typtr2</span><span class="o">.</span><span class="n">itapch</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">TapChangerTypes</span><span class="o">.</span><span class="n">NoRegulation</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">phase_deg</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">typtr2</span><span class="o">.</span><span class="n">phitr</span><span class="p">)</span>
+    <span class="n">phase_mod</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">fmod</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">phase_deg</span><span class="p">),</span> <span class="mf">180.0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">phase_mod</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-9</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">TapChangerTypes</span><span class="o">.</span><span class="n">VoltageRegulation</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">phase_mod</span> <span class="o">-</span> <span class="mf">90.0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-6</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">TapChangerTypes</span><span class="o">.</span><span class="n">Asymmetrical</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">TapChangerTypes</span><span class="o">.</span><span class="n">Symmetrical</span></div>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_safe_tap_value</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">fallback_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Get safe tap value.</span>
+
+<span class="sd">    :param value: value parameter.</span>
+<span class="sd">    :param fallback_value: fallback_value parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">minimum_positive_value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-6</span>
+    <span class="n">fallback</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">fallback_value</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">fallback</span><span class="p">)</span> <span class="ow">or</span> <span class="n">fallback</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">fallback</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">candidate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">candidate</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">fallback</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">if</span> <span class="n">candidate</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">fallback</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">if</span> <span class="n">candidate</span> <span class="o">&lt;</span> <span class="n">minimum_positive_value</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">minimum_positive_value</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">candidate</span>
+
+<div class="viewcode-block" id="sanitize_tap_window">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.sanitize_tap_window">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sanitize_tap_window</span><span class="p">(</span>
+        <span class="n">tap_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">tap_min_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">tap_max_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">fallback_tap_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">fallback_tap_min_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">fallback_tap_max_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Sanitize tap window.</span>
+
+<span class="sd">    :param tap_value: tap_value parameter.</span>
+<span class="sd">    :param tap_min_value: tap_min_value parameter.</span>
+<span class="sd">    :param tap_max_value: tap_max_value parameter.</span>
+<span class="sd">    :param fallback_tap_value: fallback_tap_value parameter.</span>
+<span class="sd">    :param fallback_tap_min_value: fallback_tap_min_value parameter.</span>
+<span class="sd">    :param fallback_tap_max_value: fallback_tap_max_value parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">safe_tap_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_get_safe_tap_value</span><span class="p">(</span><span class="n">tap_min_value</span><span class="p">,</span> <span class="n">fallback_tap_min_value</span><span class="p">)</span>
+    <span class="n">safe_tap_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_get_safe_tap_value</span><span class="p">(</span><span class="n">tap_max_value</span><span class="p">,</span> <span class="n">fallback_tap_max_value</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">safe_tap_min</span> <span class="o">&gt;</span> <span class="n">safe_tap_max</span><span class="p">:</span>
+        <span class="n">original_minimum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">safe_tap_min</span>
+        <span class="n">safe_tap_min</span> <span class="o">=</span> <span class="n">safe_tap_max</span>
+        <span class="n">safe_tap_max</span> <span class="o">=</span> <span class="n">original_minimum</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">safe_tap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_get_safe_tap_value</span><span class="p">(</span><span class="n">tap_value</span><span class="p">,</span> <span class="n">fallback_tap_value</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">safe_tap</span> <span class="o">&lt;</span> <span class="n">safe_tap_min</span><span class="p">:</span>
+        <span class="n">safe_tap</span> <span class="o">=</span> <span class="n">safe_tap_min</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">if</span> <span class="n">safe_tap</span> <span class="o">&gt;</span> <span class="n">safe_tap_max</span><span class="p">:</span>
+        <span class="n">safe_tap</span> <span class="o">=</span> <span class="n">safe_tap_max</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">return</span> <span class="n">safe_tap</span><span class="p">,</span> <span class="n">safe_tap_min</span><span class="p">,</span> <span class="n">safe_tap_max</span></div>
+
+
+<div class="viewcode-block" id="apply_branch_tap_state">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.apply_branch_tap_state">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_branch_tap_state</span><span class="p">(</span>
+        <span class="n">branch</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">,</span>
+        <span class="n">tap_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">tap_phase</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">tap_min_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">tap_max_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">tap_phase_min</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">tap_phase_max</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Apply branch tap state.</span>
+
+<span class="sd">    :param branch: branch parameter.</span>
+<span class="sd">    :param tap_value: tap_value parameter.</span>
+<span class="sd">    :param tap_phase: tap_phase parameter.</span>
+<span class="sd">    :param tap_min_value: tap_min_value parameter.</span>
+<span class="sd">    :param tap_max_value: tap_max_value parameter.</span>
+<span class="sd">    :param tap_phase_min: tap_phase_min parameter.</span>
+<span class="sd">    :param tap_phase_max: tap_phase_max parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">branch</span><span class="o">.</span><span class="n">tap_module</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tap_value</span><span class="p">)</span>
+    <span class="n">branch</span><span class="o">.</span><span class="n">tap_phase</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tap_phase</span><span class="p">)</span>
+    <span class="n">branch</span><span class="o">.</span><span class="n">tap_module_min</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tap_min_value</span><span class="p">)</span>
+    <span class="n">branch</span><span class="o">.</span><span class="n">tap_module_max</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tap_max_value</span><span class="p">)</span>
+    <span class="n">branch</span><span class="o">.</span><span class="n">tap_phase_min</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tap_phase_min</span><span class="p">)</span>
+    <span class="n">branch</span><span class="o">.</span><span class="n">tap_phase_max</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tap_phase_max</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="get_switch_impedance_in_pu">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.get_switch_impedance_in_pu">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_switch_impedance_in_pu</span><span class="p">(</span><span class="n">r_ohm</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">x_ohm</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">vnom_kv</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">sbase_mva</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Get switch impedance in pu.</span>
+
+<span class="sd">    :param r_ohm: r_ohm parameter.</span>
+<span class="sd">    :param x_ohm: x_ohm parameter.</span>
+<span class="sd">    :param vnom_kv: vnom_kv parameter.</span>
+<span class="sd">    :param sbase_mva: sbase_mva parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">vnom_kv</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">sbase_mva</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">1e-20</span><span class="p">,</span> <span class="mf">1e-20</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">zbase_ohm</span> <span class="o">=</span> <span class="p">(</span><span class="n">vnom_kv</span> <span class="o">*</span> <span class="n">vnom_kv</span><span class="p">)</span> <span class="o">/</span> <span class="n">sbase_mva</span>
+    <span class="k">if</span> <span class="n">zbase_ohm</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">1e-20</span><span class="p">,</span> <span class="mf">1e-20</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">r_pu</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">r_ohm</span><span class="p">)</span> <span class="o">/</span> <span class="n">zbase_ohm</span>
+    <span class="n">x_pu</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">x_ohm</span><span class="p">)</span> <span class="o">/</span> <span class="n">zbase_ohm</span>
+
+    <span class="k">return</span> <span class="n">r_pu</span><span class="p">,</span> <span class="n">x_pu</span></div>
+
+
+<div class="viewcode-block" id="line_section_index_sort_key">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.line_section_index_sort_key">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">line_section_index_sort_key</span><span class="p">(</span><span class="n">section</span><span class="p">:</span> <span class="n">ElmLnesec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Line section index sort key.</span>
+
+<span class="sd">    :param section: section parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">section</span><span class="o">.</span><span class="n">index</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="get_unique_name_mapping">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.get_unique_name_mapping">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_unique_name_mapping</span><span class="p">(</span><span class="n">lines</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ElmLne</span><span class="p">],</span> <span class="n">use_characteristic_name</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Get unique name mapping.</span>
+
+<span class="sd">    :param lines: lines parameter.</span>
+<span class="sd">    :param use_characteristic_name: use_characteristic_name parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">counts</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">values</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">use_characteristic_name</span><span class="p">:</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">chr_name</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">loc_name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">counts</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">values</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">ref_id</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">ID</span><span class="p">)</span> <span class="ow">or</span> <span class="n">line</span><span class="o">.</span><span class="n">ID</span>
+
+    <span class="n">mapping</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">counts</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">count</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">mapping</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">values</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">mapping</span></div>
+
+
+<div class="viewcode-block" id="resolve_line_section_owner_id">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.resolve_line_section_owner_id">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_line_section_owner_id</span><span class="p">(</span><span class="n">section</span><span class="p">:</span> <span class="n">ElmLnesec</span><span class="p">,</span>
+                                   <span class="n">line_ids</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+                                   <span class="n">folder_parent</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
+                                   <span class="n">line_id_by_loc_name</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
+                                   <span class="n">line_id_by_chr_name</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Resolve line section owner id.</span>
+
+<span class="sd">    :param section: section parameter.</span>
+<span class="sd">    :param line_ids: line_ids parameter.</span>
+<span class="sd">    :param folder_parent: folder_parent parameter.</span>
+<span class="sd">    :param line_id_by_loc_name: line_id_by_loc_name parameter.</span>
+<span class="sd">    :param line_id_by_chr_name: line_id_by_chr_name parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">current</span> <span class="o">=</span> <span class="n">ref_id</span><span class="p">(</span><span class="n">section</span><span class="o">.</span><span class="n">fold_id</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">str</span><span class="p">(</span><span class="n">section</span><span class="o">.</span><span class="n">fold_id</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">current</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">25</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">current</span> <span class="ow">in</span> <span class="n">line_ids</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">current</span>
+            <span class="n">parent_ptr</span> <span class="o">=</span> <span class="n">folder_parent</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">current</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">parent_ptr</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">ref_id</span><span class="p">(</span><span class="n">parent_ptr</span><span class="p">)</span> <span class="ow">or</span> <span class="n">parent_ptr</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">if</span> <span class="n">section</span><span class="o">.</span><span class="n">loc_name</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+        <span class="n">owner_line_id</span> <span class="o">=</span> <span class="n">line_id_by_loc_name</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">section</span><span class="o">.</span><span class="n">loc_name</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">owner_line_id</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">owner_line_id</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">if</span> <span class="n">section</span><span class="o">.</span><span class="n">chr_name</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">line_id_by_chr_name</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">section</span><span class="o">.</span><span class="n">chr_name</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;&quot;</span></div>
+
+
+<div class="viewcode-block" id="get_terminal_ids">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.get_terminal_ids">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_terminal_ids</span><span class="p">(</span><span class="n">element_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">cubics_by_objid</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">StaCubic</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Get terminal ids.</span>
+
+<span class="sd">    :param element_id: element_id parameter.</span>
+<span class="sd">    :param cubics_by_objid: cubics_by_objid parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">cbs</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">StaCubic</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">cbs_raw</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">StaCubic</span><span class="p">]</span> <span class="o">=</span> <span class="n">cubics_by_objid</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ref_id</span><span class="p">(</span><span class="n">element_id</span><span class="p">),</span> <span class="nb">list</span><span class="p">())</span>
+    <span class="k">for</span> <span class="n">cubic</span> <span class="ow">in</span> <span class="n">cbs_raw</span><span class="p">:</span>
+        <span class="n">fold_id</span> <span class="o">=</span> <span class="n">ref_id</span><span class="p">(</span><span class="n">cubic</span><span class="o">.</span><span class="n">fold_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">fold_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">fold_id</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="n">cbs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cubic</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cbs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">cbs</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">cbs</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">stacubic_obj_bus_sort_key</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">terminal_ids</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">cubic</span> <span class="ow">in</span> <span class="n">cbs</span><span class="p">:</span>
+        <span class="n">fold_id</span> <span class="o">=</span> <span class="n">ref_id</span><span class="p">(</span><span class="n">cubic</span><span class="o">.</span><span class="n">fold_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">fold_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">fold_id</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="n">terminal_ids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">fold_id</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="k">return</span> <span class="n">terminal_ids</span></div>
+
+
+<div class="viewcode-block" id="get_branch_buses">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.get_branch_buses">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_branch_buses</span><span class="p">(</span><span class="n">elm_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                     <span class="n">stacubic_dict</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span>
+                     <span class="n">buses</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">],</span>
+                     <span class="n">cubics_by_objid</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">StaCubic</span><span class="p">]],</span>
+                     <span class="n">bus_by_term_id</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Get branch buses.</span>
+
+<span class="sd">    :param elm_id: elm_id parameter.</span>
+<span class="sd">    :param stacubic_dict: stacubic_dict parameter.</span>
+<span class="sd">    :param buses: buses parameter.</span>
+<span class="sd">    :param cubics_by_objid: cubics_by_objid parameter.</span>
+<span class="sd">    :param bus_by_term_id: bus_by_term_id parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Prefer robust mapping using StaCubic.fold_id -&gt; ElmTerm.ID -&gt; Bus</span>
+    <span class="n">term_ids</span> <span class="o">=</span> <span class="n">get_terminal_ids</span><span class="p">(</span><span class="n">element_id</span><span class="o">=</span><span class="n">elm_id</span><span class="p">,</span> <span class="n">cubics_by_objid</span><span class="o">=</span><span class="n">cubics_by_objid</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">term_ids</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">bus_by_term_id</span><span class="p">[</span><span class="n">term_ids</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="n">bus_by_term_id</span><span class="p">[</span><span class="n">term_ids</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+
+    <span class="c1"># Legacy fallback (index-based), kept for backward compatibility</span>
+    <span class="n">elm_id_ref</span> <span class="o">=</span> <span class="n">ref_id</span><span class="p">(</span><span class="n">elm_id</span><span class="p">)</span>
+    <span class="n">bus_ids</span> <span class="o">=</span> <span class="n">stacubic_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">elm_id_ref</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">bus_ids</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No buses for the line </span><span class="si">{</span><span class="n">elm_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">bus_ids</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Not exactly 2 buses for the line </span><span class="si">{</span><span class="n">elm_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">bus_from</span> <span class="o">=</span> <span class="n">buses</span><span class="p">[</span><span class="n">bus_ids</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+    <span class="n">bus_to</span> <span class="o">=</span> <span class="n">buses</span><span class="p">[</span><span class="n">bus_ids</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+
+    <span class="k">return</span> <span class="n">bus_from</span><span class="p">,</span> <span class="n">bus_to</span></div>
+
+
+<div class="viewcode-block" id="get_injection_bus">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_conversion_common.get_injection_bus">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_injection_bus</span><span class="p">(</span><span class="n">elm_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                      <span class="n">stacubic_dict</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span>
+                      <span class="n">buses</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">],</span>
+                      <span class="n">cubics_by_objid</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">StaCubic</span><span class="p">]],</span>
+                      <span class="n">bus_by_term_id</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Get injection bus.</span>
+
+<span class="sd">    :param elm_id: elm_id parameter.</span>
+<span class="sd">    :param stacubic_dict: stacubic_dict parameter.</span>
+<span class="sd">    :param buses: buses parameter.</span>
+<span class="sd">    :param cubics_by_objid: cubics_by_objid parameter.</span>
+<span class="sd">    :param bus_by_term_id: bus_by_term_id parameter.</span>
+<span class="sd">    :return: Function result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Prefer robust mapping using StaCubic.fold_id -&gt; ElmTerm.ID -&gt; Bus</span>
+    <span class="n">term_ids</span> <span class="o">=</span> <span class="n">get_terminal_ids</span><span class="p">(</span><span class="n">element_id</span><span class="o">=</span><span class="n">elm_id</span><span class="p">,</span> <span class="n">cubics_by_objid</span><span class="o">=</span><span class="n">cubics_by_objid</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">term_ids</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">bus_by_term_id</span><span class="p">[</span><span class="n">term_ids</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+
+    <span class="c1"># Legacy fallback (index-based), kept for backward compatibility</span>
+    <span class="n">elm_id_ref</span> <span class="o">=</span> <span class="n">ref_id</span><span class="p">(</span><span class="n">elm_id</span><span class="p">)</span>
+    <span class="n">bus_ids</span> <span class="o">=</span> <span class="n">stacubic_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">elm_id_ref</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">bus_ids</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">bus_ids</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No buses for the element </span><span class="si">{</span><span class="n">elm_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">bus_ids</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Not exactly 1 bus for the element </span><span class="si">{</span><span class="n">elm_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">buses</span><span class="p">[</span><span class="n">bus_ids</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -218,9 +218,10 @@ def tf_to_block_with_states(
         aux_vars.append(u)
         x = u
 
-    # Normalize
-    den = [c / den[-1] for c in den]
-    num = [c / den[-1] for c in num]
+    # Normalize by the original leading denominator coefficient before overwriting den.
+    den_lead = den[-1]
+    den = [c / den_lead for c in den]
+    num = [c / den_lead for c in num]
 
     # States
     x_states = [x]
@@ -289,9 +290,10 @@ def tf_to_block2(
         aux_vars.append(u)
         x = u
 
-    # Normalize
-    den = [c / den[-1] for c in den]
-    num = [c / den[-1] for c in num]
+    # Normalize by the original leading denominator coefficient before overwriting den.
+    den_lead = den[-1]
+    den = [c / den_lead for c in den]
+    num = [c / den_lead for c in num]
 
     order = len(den)  # system order
     x_states: List[Var] = [x]  # x0
@@ -316,13 +318,13 @@ def tf_to_block2(
     )
 
     aux_eqs.append(last_eq)
+    aux_vars.append(y_states[0])
 
     block = Block(
         state_eqs=state_eqs,
         state_vars=state_vars,
         algebraic_eqs=aux_eqs,
-        # TODO: this is highly suspicious (better add vars to aux_vars)
-        algebraic_vars=x_states[0] + y_states[0] + aux_vars,
+        algebraic_vars=aux_vars,
     )
     return block, y_states[0]
 
@@ -347,7 +349,7 @@ def to_implicit(block: Block, vfactory: VarFactory) -> Block:
         state_eq = block.state_eqs[i]
 
         # Create a new algebraic variable for the derivative
-        if state_var.diff_var == None:
+        if state_var.diff_var is None:
             dt_var = vfactory.add_diff_var(f"dt_{state_var.name}", base_var=state_var)
             block.diff_vars.append(dt_var)
         else:

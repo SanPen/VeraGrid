@@ -14,21 +14,59 @@ from __future__ import annotations
 
 from itertools import product
 from enum import Enum
+import platform
 from typing import Callable, Iterator, Protocol, cast
 import numpy as np
 import networkx as nx
+from pulp import HiGHS
 from scipy.sparse import coo_matrix, csc_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.sparse.linalg import SuperLU, splu
 
-from VeraGridEngine.enumerations import ConverterControlType as Control, HvdcControlType
+from VeraGridEngine.enumerations import ConverterControlType as Control, HvdcControlType, LccControlType, MIPSolvers
 from VeraGridEngine.basic_structures import BoolVec, IntVec, Mat, ObjMat, ObjVec, Vec, Logger
 from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
 from VeraGridEngine.DataStructures.passive_branch_data import PassiveBranchData
-from VeraGridEngine.DataStructures.vsc_data import VscData
+from VeraGridEngine.DataStructures.converter_data import ConverterData
 from VeraGridEngine.DataStructures.hvdc_data import HvdcData
-from VeraGridEngine.Simulations.LinearFactors.linear_analysis import LinearMultiContingencies, LinearMultiContingency
+from VeraGridEngine.Simulations.NTC.linear_analysis_for_ntc import NtcLinearMultiContingencies, NtcLinearMultiContingency
+from VeraGridEngine.Utils.MIP.pulp_interface import PulpLpModel, normalize_solve_status
 from VeraGridEngine.Utils.MIP.selected_interface import LpModel, LpExp, LpVar
+
+
+def ntc_solve_lp_model(prob: LpModel,
+                       robust: bool = False,
+                       show_logs: bool = False,
+                       progress_text: Callable[[str], None] | None = None) -> int:
+    """Solve an NTC LP/MIP model and retry degenerate HiGHS MIPs without presolve.
+
+    :param prob: LP/MIP model instance.
+    :param robust: Whether to relax infeasible constraints with slacks.
+    :param show_logs: Whether to print solver logs.
+    :param progress_text: Optional progress callback.
+    :return: Normalized solver status code.
+    """
+    status: int = prob.solve(robust=robust, show_logs=show_logs, progress_text=progress_text)
+    if (status != prob.OPTIMAL
+            and isinstance(prob, PulpLpModel)
+            and prob.solver_type == MIPSolvers.HIGHS
+            and prob.model.isMIP()):
+        # Retry degenerate NTC MIPs with presolve disabled while keeping macOS-safe settings.
+        if platform.system() == "Darwin":
+            solver_no_presolve: HiGHS = HiGHS(
+                mip=True,
+                msg=show_logs,
+                threads=1,
+                solver="simplex",
+                parallel="off",
+                presolve="off",
+            )
+        else:
+            solver_no_presolve = HiGHS(mip=True, msg=show_logs, presolve="off")
+        status = normalize_solve_status(prob.model.solve(solver=solver_no_presolve))
+    else:
+        pass
+    return status
 
 class BusVariables(Protocol):
     """Describe the bus arrays supplied by the NTC formulation."""
@@ -330,10 +368,10 @@ class PassiveResponse:
         else:
             self.lu = None
         # Converter transactions share the same factorization for every outage.
-        converter_incidence: Mat = np.zeros((n, nc.nvsc + nc.nhvdc))
-        self.converter_f: IntVec = np.r_[nc.vsc_data.F, nc.hvdc_data.F]
-        self.converter_t: IntVec = np.r_[nc.vsc_data.T, nc.hvdc_data.T]
-        converter_indices: IntVec = np.arange(nc.nvsc + nc.nhvdc)
+        converter_incidence: Mat = np.zeros((n, nc.nconv + nc.nhvdc))
+        self.converter_f: IntVec = np.r_[nc.converter_data.F, nc.hvdc_data.F]
+        self.converter_t: IntVec = np.r_[nc.converter_data.T, nc.hvdc_data.T]
+        converter_indices: IntVec = np.arange(nc.nconv + nc.nhvdc)
         converter_incidence[self.converter_f, converter_indices] -= 1.
         converter_incidence[self.converter_t, converter_indices] += 1.
         self.Zc: Mat = self.solve(converter_incidence)
@@ -496,7 +534,7 @@ class CompactState:
         self.index: int = index
         nc: NumericalCircuit = owner.nc
         net: PassiveResponse = owner.net
-        event: LinearMultiContingency = owner.contingencies.multi_contingencies[index]
+        event: NtcLinearMultiContingency = owner.contingencies.multi_contingencies[index]
         self.out: IntVec = np.unique(event.branch_indices[nc.passive_branch_data.active[event.branch_indices].astype(bool)])
         self.out_mask: BoolVec = np.zeros(nc.nbr, dtype=bool)
         self.out_mask[self.out] = True
@@ -513,7 +551,7 @@ class CompactState:
         rhs: Mat = np.zeros((nc.nbus, len(self.inj_bus)))
         rhs[self.inj_bus, np.arange(len(self.inj_bus))] = self.inj_factor
         self.Zi: Mat = net.solve(rhs)
-        self.qn: int = nc.nvsc + nc.nhvdc
+        self.qn: int = nc.nconv + nc.nhvdc
         self.on: int = len(self.out)
         self.n: int = self.qn + self.on + len(net.refs)
         self.converters: ObjVec = owner.converter_data(self.out, event.vsc_indices, event.hvdc_indices)
@@ -1041,7 +1079,7 @@ class CompactContingencies:
     def __init__(self: CompactContingencies,
                  nc: NumericalCircuit,
                  base_vars: BaseVariables,
-                 multi_contingencies: LinearMultiContingencies,
+                 multi_contingencies: NtcLinearMultiContingencies,
                  prob: LpModel,
                  logger: Logger,
                  consider_slacks: bool = True,
@@ -1068,7 +1106,7 @@ class CompactContingencies:
         self.absorb_islands: bool = absorb_islands
         self.nc: NumericalCircuit = nc
         self.base_vars: BaseVariables = base_vars
-        self.contingencies: LinearMultiContingencies = multi_contingencies
+        self.contingencies: NtcLinearMultiContingencies = multi_contingencies
         self.prob: LpModel = prob
         self.logger: Logger = logger
         self.consider_slacks: bool = consider_slacks
@@ -1107,7 +1145,7 @@ class CompactContingencies:
         k: int
         nc: NumericalCircuit = self.nc
         bd: PassiveBranchData = nc.passive_branch_data
-        vd: VscData = nc.vsc_data
+        vd: ConverterData = nc.converter_data
         hd: HvdcData = nc.hvdc_data
         # A surviving converter is limited by the remaining incident DC capacity.
         active_dc: BoolVec = bd.active.astype(bool) & bd.dc.astype(bool)
@@ -1115,42 +1153,63 @@ class CompactContingencies:
         dc_rate: Vec = np.zeros(nc.nbus)
         np.add.at(dc_rate, bd.F[active_dc], bd.contingency_rates[active_dc])
         np.add.at(dc_rate, bd.T[active_dc], bd.contingency_rates[active_dc])
-        result: ObjVec = np.empty(nc.nvsc + nc.nhvdc, dtype=object)
-        for k in range(nc.nvsc):
+        result: ObjVec = np.empty(nc.nconv + nc.nhvdc, dtype=object)
+        for k in range(nc.nconv):
             active: bool = bool(vd.active[k] and k not in vsc_out)
             item: Converter = Converter(active=active, rate=vd.rates[k] / nc.Sbase)
             if active:
-                c1: Control | None = self.vsc_control_lookup.get(int(vd.control1_int[k]), None)
-                c2: Control | None = self.vsc_control_lookup.get(int(vd.control2_int[k]), None)
-                if c1 == Control.Pdc_angle_droop and c2 == Control.Pac:
-                    if dc_rate[vd.F[k]] > 0:
-                        item.rate = min(item.rate, dc_rate[vd.F[k]] / nc.Sbase)
+                if int(vd.lcc_mode[k]) != 0:
+                    lcc_ctrl: int = int(vd.lcc_control[k])
+                    if lcc_ctrl == LccControlType.DcPowerAngleDroop.idx():
+                        if dc_rate[vd.F[k]] > 0:
+                            item.rate = min(item.rate, dc_rate[vd.F[k]] / nc.Sbase)
+                        else:
+                            pass
+                        if vd.control1_bus_idx[k] < 0:
+                            item.fixed = vd.lcc_setpoint[k] / nc.Sbase
+                        else:
+                            item.droop = (int(vd.control1_bus_idx[k]), int(vd.T[k]),
+                                          vd.lcc_setpoint[k] / nc.Sbase, vd.control1_val[k] * 57.295779513 / nc.Sbase)
+                    elif lcc_ctrl == LccControlType.DcVoltage.idx():
+                        lcc_v: float = float(vd.lcc_setpoint[k])
+                        if lcc_v != 0.0:
+                            item.voltage = (int(vd.F[k]), lcc_v)
+                        else:
+                            item.voltage = (int(vd.F[k]), 1.0)
                     else:
-                        pass  # Without a live incident DC rating, retain the converter rating.
-                    if vd.control1_bus_idx[k] < 0:
-                        item.fixed = vd.control2_val[k] / nc.Sbase
-                    else:
-                        item.droop = (int(vd.control1_bus_idx[k]), int(vd.T[k]),
-                                      vd.control2_val[k] / nc.Sbase, vd.control1_val[k] * 57.295779513 / nc.Sbase)
-                elif c1 == Control.Vm_dc or c2 == Control.Vm_dc:
-                    if c1 == Control.Vm_dc:
-                        value: float = vd.control1_val[k]
-                    else:
-                        value = vd.control2_val[k]
-
-                    if value != 0:
-                        item.voltage = (int(vd.F[k]), value)
-                    else:
-                        item.voltage = (int(vd.F[k]), 1.)
-
-                    if c2 == Control.Vm_ac:
-                        item.fixed = 0.
-                    else:
-                        pass  # The remaining active power follows the network balance.
-                elif c1 == Control.Pdc and c2 == Control.Vm_ac:
-                    item.fixed = float(np.clip(vd.control1_val[k] / nc.Sbase, -item.rate, item.rate))
+                        pass
                 else:
-                    pass  # The remaining control combination leaves active power dispatchable.
+                    c1: Control | None = self.vsc_control_lookup.get(int(vd.control1_int[k]), None)
+                    c2: Control | None = self.vsc_control_lookup.get(int(vd.control2_int[k]), None)
+                    if c1 == Control.Pdc_angle_droop and c2 == Control.Pac:
+                        if dc_rate[vd.F[k]] > 0:
+                            item.rate = min(item.rate, dc_rate[vd.F[k]] / nc.Sbase)
+                        else:
+                            pass  # Without a live incident DC rating, retain the converter rating.
+                        if vd.control1_bus_idx[k] < 0:
+                            item.fixed = vd.control2_val[k] / nc.Sbase
+                        else:
+                            item.droop = (int(vd.control1_bus_idx[k]), int(vd.T[k]),
+                                          vd.control2_val[k] / nc.Sbase, vd.control1_val[k] * 57.295779513 / nc.Sbase)
+                    elif c1 == Control.Vm_dc or c2 == Control.Vm_dc:
+                        if c1 == Control.Vm_dc:
+                            value: float = vd.control1_val[k]
+                        else:
+                            value = vd.control2_val[k]
+
+                        if value != 0:
+                            item.voltage = (int(vd.F[k]), value)
+                        else:
+                            item.voltage = (int(vd.F[k]), 1.)
+
+                        if c2 == Control.Vm_ac:
+                            item.fixed = 0.
+                        else:
+                            pass  # The remaining active power follows the network balance.
+                    elif c1 == Control.Pdc and c2 == Control.Vm_ac:
+                        item.fixed = float(np.clip(vd.control1_val[k] / nc.Sbase, -item.rate, item.rate))
+                    else:
+                        pass  # The remaining control combination leaves active power dispatchable.
             else:
                 pass  # An outaged converter is fixed to zero by the balance equations.
             result[k] = item
@@ -1167,7 +1226,7 @@ class CompactContingencies:
                     pass  # A dispatchable Pmode1 HVDC retains corrective power freedom.
             else:
                 pass  # An outaged HVDC is fixed to zero by the balance equations.
-            result[nc.nvsc + k] = item
+            result[nc.nconv + k] = item
         return result
 
     def solve(self: CompactContingencies,
@@ -1285,7 +1344,7 @@ class CompactContingencies:
                             progress.report('Solving compact corrective NTC constraints...')
                         else:
                             pass  # The numerical solve also supports headless callers.
-                        status = self.prob.solve(robust=robust, show_logs=show_logs)
+                        status = ntc_solve_lp_model(self.prob, robust=robust, show_logs=show_logs)
 
         if status == self.prob.OPTIMAL and not self.complete:
             # Even an exhausted safety bound cannot accept an unchecked solution.
@@ -1315,5 +1374,5 @@ class CompactContingencies:
             self.logger.add_error('Requested contingency has no certified physical state', device=str(c))
             potential = np.full(self.nc.nbus, np.nan, dtype=float)
             flow = np.full(self.nc.nbr, np.nan, dtype=float)
-            powers: Vec = np.full(self.nc.nvsc + self.nc.nhvdc, np.nan, dtype=float)
+            powers: Vec = np.full(self.nc.nconv + self.nc.nhvdc, np.nan, dtype=float)
             return potential, flow, powers

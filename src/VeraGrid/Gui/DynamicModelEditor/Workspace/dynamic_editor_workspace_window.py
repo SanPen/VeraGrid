@@ -25,6 +25,12 @@ from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Devices.types import ALL_DEV_TYPES
 
 
+class _WorkspaceWindowUi(Ui_DynamicEditorWorkspaceWindow):
+    """Typed UI container exposing dynamically attached workspace tabs."""
+
+    editorTabs: DetachableEditorTabWidget
+
+
 class DynamicEditorWorkspaceWindow(QtWidgets.QMainWindow):
     """
     Tabbed workspace hosting one or more dynamic editor pages.
@@ -34,6 +40,7 @@ class DynamicEditorWorkspaceWindow(QtWidgets.QMainWindow):
         "__session",
         "_accepts_new_pages",
         "_current_circuit",
+        "_persistent_tab",
         "_prepared_to_delete",
         "device_tree_widget",
         "ui",
@@ -44,20 +51,24 @@ class DynamicEditorWorkspaceWindow(QtWidgets.QMainWindow):
             self,
             session: DynamicEditorWorkspaceSession,
             parent: QtWidgets.QWidget | None = None,
+            persistent_tab: bool = False,
     ) -> None:
         """
         Initialize one dynamic-editor workspace window.
 
         :param session: Shared workspace session.
         :param parent: Optional Qt parent widget.
+        :param persistent_tab: When True, keep the workspace alive across project replacements
+            and main-tab detach/reattach cycles instead of deleting on close.
         :return: None.
         """
         super().__init__(parent)
         self.__session: DynamicEditorWorkspaceSession = session
         self._accepts_new_pages: bool = True
         self._current_circuit: MultiCircuit | None = None
+        self._persistent_tab: bool = persistent_tab
         self._prepared_to_delete: bool = False
-        self.ui: Ui_DynamicEditorWorkspaceWindow = Ui_DynamicEditorWorkspaceWindow()
+        self.ui: _WorkspaceWindowUi = _WorkspaceWindowUi()
         self.ui.setupUi(self)
 
         # Replace the workspace-owned search/tree pair with the shared dynamic
@@ -89,7 +100,7 @@ class DynamicEditorWorkspaceWindow(QtWidgets.QMainWindow):
         self.editor_tabs.tabDragStarted.connect(self._on_tab_drag_started)
         self.editor_tabs.detachRequested.connect(self._on_tab_detach_requested)
         self.editor_tabs.reattachRequested.connect(self._on_tab_reattach_requested)
-        self.setAttribute(QtCore.Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.setAttribute(QtCore.Qt.WidgetAttribute.WA_DeleteOnClose, not self._persistent_tab)
         self.session.register_workspace(self)
         self._refresh_window_title()
 
@@ -111,6 +122,24 @@ class DynamicEditorWorkspaceWindow(QtWidgets.QMainWindow):
 
         self.device_tree_widget.entryPageRequested.connect(self._open_device_tree_entry)
 
+    def retranslate_ui(self) -> None:
+        """
+        Reapply Qt translations to the workspace window and its open editor pages.
+
+        :return: None.
+        """
+        self.ui.retranslateUi(self)
+        self.refresh_runtime_translations()
+        page: DynamicBlockEditorGUI | DynamicEditorTab | DynamicEventsPage | DynamicPlotsPage | DynamicModelComparisonPage
+        for page in self.pages_iter():
+            if isinstance(page, DynamicBlockEditorGUI):
+                page.ui.retranslateUi(page)
+                page.refresh_runtime_translations()
+            elif isinstance(page, (DynamicEventsPage, DynamicPlotsPage, DynamicModelComparisonPage)):
+                page.ui.retranslateUi(page)
+            else:
+                pass
+
     def changeEvent(self, event: QtCore.QEvent) -> None:
         """
         Refresh runtime-owned workspace strings after a Qt language change.
@@ -121,8 +150,7 @@ class DynamicEditorWorkspaceWindow(QtWidgets.QMainWindow):
         QtWidgets.QMainWindow.changeEvent(self, event)
 
         if event.type() == QtCore.QEvent.Type.LanguageChange:
-            self.ui.retranslateUi(self)
-            self.refresh_runtime_translations()
+            self.retranslate_ui()
         else:
             pass
 
@@ -411,7 +439,7 @@ class DynamicEditorWorkspaceWindow(QtWidgets.QMainWindow):
             pass
         return entry.available_modes
 
-    def _open_tree_entry(self, index: QtCore.QModelIndex, mode: DynamicSimulationMode) -> DynamicBlockEditorGUI | None:
+    def _open_tree_entry(self, index: QtCore.QModelIndex, mode: DynamicSimulationMode) -> DynamicEditorTab | None:
         """
         Open one tree entry in the requested dynamic mode.
 
@@ -460,12 +488,12 @@ class DynamicEditorWorkspaceWindow(QtWidgets.QMainWindow):
         :param content_type: Model or events content selected by the user.
         :return: None.
         """
-        valid_request: bool = (
+        if (
             isinstance(entry, DynamicEditorEntry)
             and isinstance(mode, DynamicSimulationMode)
             and isinstance(content_type, DynamicEditorContentType)
-        )
-        if valid_request and content_type == DynamicEditorContentType.MODEL:
+            and content_type == DynamicEditorContentType.MODEL
+        ):
             self.open_entry(entry, preferred_mode=mode, target_workspace=self)
         else:
             pass
@@ -632,7 +660,7 @@ class DynamicEditorWorkspaceWindow(QtWidgets.QMainWindow):
         new_workspace.raise_()
         new_workspace.activateWindow()
         new_workspace.add_editor_page(page, self.session.build_page_tab_title(page), activate=True)
-        if source_workspace.editor_tabs.count() == 0:
+        if source_workspace.editor_tabs.count() == 0 and not source_workspace._persistent_tab:
             source_workspace.close()
         else:
             pass
@@ -664,7 +692,7 @@ class DynamicEditorWorkspaceWindow(QtWidgets.QMainWindow):
             pass
         source_workspace.remove_page(page)
         self.add_editor_page(page, self.session.build_page_tab_title(page), activate=True, insert_index=target_index)
-        if source_workspace.editor_tabs.count() == 0:
+        if source_workspace.editor_tabs.count() == 0 and not source_workspace._persistent_tab:
             source_workspace.close()
         else:
             pass
@@ -835,7 +863,7 @@ class DynamicEditorWorkspaceWindow(QtWidgets.QMainWindow):
         page.setParent(None)
         page.deleteLater()
 
-        if self.editor_tabs.count() == 0:
+        if self.editor_tabs.count() == 0 and not self._persistent_tab:
             self.close()
         else:
             pass
@@ -962,6 +990,21 @@ class DynamicEditorWorkspaceWindow(QtWidgets.QMainWindow):
 
         :return: None.
         """
+        if self._persistent_tab:
+            self._dispose_all_pages()
+            self._current_circuit = None
+            self.device_tree_widget.set_circuit(None)
+            self.ui.actionRMS_Events.setEnabled(False)
+            self.ui.actionEMT_Events.setEnabled(False)
+            self.ui.actionRMS_Plots.setEnabled(False)
+            self.ui.actionEMT_Plots.setEnabled(False)
+            self.ui.actionRMS_Compare.setEnabled(False)
+            self.ui.actionEMT_Compare.setEnabled(False)
+            self._refresh_window_title()
+            return
+        else:
+            pass
+
         self.prepare_to_delete()
 
         # With no pages left, the regular close event can unregister and delete
@@ -975,6 +1018,23 @@ class DynamicEditorWorkspaceWindow(QtWidgets.QMainWindow):
         :param event: Qt close event.
         :return: None.
         """
+        if self._persistent_tab:
+            if not self._prepared_to_delete:
+                pages_to_close_tab: list[DynamicBlockEditorGUI | DynamicEditorTab | DynamicEventsPage | DynamicPlotsPage | DynamicModelComparisonPage] = list(self.pages_iter())
+                if not self.session.can_close_pages(pages=pages_to_close_tab, parent=self):
+                    event.ignore()
+                    return
+                else:
+                    pass
+                self.prepare_to_delete()
+            else:
+                pass
+            self.session.unregister_workspace(self)
+            event.accept()
+            return
+        else:
+            pass
+
         if self._prepared_to_delete:
             pass
         else:

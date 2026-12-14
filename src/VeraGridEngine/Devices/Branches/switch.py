@@ -23,6 +23,9 @@ class Switch(BranchParent):
         '_retained',
         '_normal_open',
         '_rated_current',
+        '_phase_a_closed',
+        '_phase_b_closed',
+        '_phase_c_closed',
         'graphic_type',
     )
 
@@ -69,6 +72,9 @@ class Switch(BranchParent):
             definition='Graphic to use in the schematic.',
             cat=[PrpCat.All],
         ),
+        GCProp(prop_name='phase_a_closed', tpe=bool, definition='Phase A pole closed', cat=[PrpCat.PF]),
+        GCProp(prop_name='phase_b_closed', tpe=bool, definition='Phase B pole closed', cat=[PrpCat.PF]),
+        GCProp(prop_name='phase_c_closed', tpe=bool, definition='Phase C pole closed', cat=[PrpCat.PF]),
     )
 
     def __init__(self,
@@ -87,7 +93,10 @@ class Switch(BranchParent):
                  retained=False,
                  normal_open=False,
                  rated_current=0.0,
-                 graphic_type: SwitchGraphicType = SwitchGraphicType.CircuitBreaker):
+                 graphic_type: SwitchGraphicType = SwitchGraphicType.CircuitBreaker,
+                 phase_a_closed: bool = True,
+                 phase_b_closed: bool = True,
+                 phase_c_closed: bool = True):
         """
         Switch device
         :param bus_from: Bus from
@@ -102,6 +111,9 @@ class Switch(BranchParent):
         :param active: is it active?
         :param contingency_factor: Rating factor in case of contingency
         :param graphic_type: SwitchGraphicType to represent the switch in the schematic
+        :param phase_a_closed: Whether phase A is closed when the switch is active.
+        :param phase_b_closed: Whether phase B is closed when the switch is active.
+        :param phase_c_closed: Whether phase C is closed when the switch is active.
         """
         BranchParent.__init__(self,
                               name=name,
@@ -139,6 +151,69 @@ class Switch(BranchParent):
         self.rated_current = float(rated_current)
 
         self.graphic_type: SwitchGraphicType = graphic_type
+        self.phase_a_closed = phase_a_closed
+        self.phase_b_closed = phase_b_closed
+        self.phase_c_closed = phase_c_closed
+
+    @property
+    def phase_a_closed(self) -> bool:
+        """Return the phase A pole state.
+
+        :return: True if the pole is closed.
+        """
+        return self._phase_a_closed
+
+    @phase_a_closed.setter
+    def phase_a_closed(self, value: bool) -> None:
+        """Set the phase A pole state.
+
+        :param value: True if the pole is closed.
+        :return: None.
+        """
+        if isinstance(value, bool):
+            self._phase_a_closed = value
+        else:
+            raise ValueError('Phase A pole state must be a boolean')
+
+    @property
+    def phase_b_closed(self) -> bool:
+        """Return the phase B pole state.
+
+        :return: True if the pole is closed.
+        """
+        return self._phase_b_closed
+
+    @phase_b_closed.setter
+    def phase_b_closed(self, value: bool) -> None:
+        """Set the phase B pole state.
+
+        :param value: True if the pole is closed.
+        :return: None.
+        """
+        if isinstance(value, bool):
+            self._phase_b_closed = value
+        else:
+            raise ValueError('Phase B pole state must be a boolean')
+
+    @property
+    def phase_c_closed(self) -> bool:
+        """Return the phase C pole state.
+
+        :return: True if the pole is closed.
+        """
+        return self._phase_c_closed
+
+    @phase_c_closed.setter
+    def phase_c_closed(self, value: bool) -> None:
+        """Set the phase C pole state.
+
+        :param value: True if the pole is closed.
+        :return: None.
+        """
+        if isinstance(value, bool):
+            self._phase_c_closed = value
+        else:
+            raise ValueError('Phase C pole state must be a boolean')
 
     @property
     def R(self) -> float:

@@ -374,8 +374,8 @@ def get_gfl_converter_line_rms_block(vfactory: VarFactory, name: str = "gfl_conv
     vfactory.add_shared_ref_to_var(block.in_vars[3], "Va_g_reference")
 
     vfactory.add_shared_ref_to_var(block.out_vars[0], "Pf_line_reference")
-    vfactory.add_shared_ref_to_var(block.out_vars[1], "Pt_line_reference")
-    vfactory.add_shared_ref_to_var(block.out_vars[2], "Qf_line_reference")
+    vfactory.add_shared_ref_to_var(block.out_vars[1], "Qf_line_reference")
+    vfactory.add_shared_ref_to_var(block.out_vars[2], "Pt_line_reference")
     vfactory.add_shared_ref_to_var(block.out_vars[3], "Qt_line_reference")
 
     block.name = name

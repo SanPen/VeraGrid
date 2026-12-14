@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""Shared legacy SUB grammar. The local 34.1 DataFormats manual has no SUB chapter; label expansion is not asserted."""
+"""Shared legacy SUB grammar; version-34 label expansion remains unverified."""
 from VeraGridEngine.IO.raw.psse_auxiliary import PsseVersion, BusInputMode
 from VeraGridEngine.IO.raw.versioned.v33.sub import RawSubV33
 

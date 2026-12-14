@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Utils.SugiyamaLayered.Phases.layering &mdash; VeraGrid 6.5.26 documentation</title>
+  <title>VeraGridEngine.Utils.SugiyamaLayered.Phases.layering &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=c62e3d9e"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -55,9 +56,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -70,11 +75,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -107,142 +113,26 @@
 <span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
 <span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
 
+<span class="sd">&quot;&quot;&quot;Layer assignment phase for the Sugiyama layered pipeline.</span>
+
+<span class="sd">The network-simplex strategy assigns the layers that minimize the total</span>
+<span class="sd">weighted edge length, so blocks sit next to the blocks they exchange signals</span>
+<span class="sd">with. Nodes pinned to the ``FIRST`` or ``LAST`` layer (the inputs and outputs</span>
+<span class="sd">of a block diagram) get exclusive outer columns, enforced as constraints of</span>
+<span class="sd">the same optimization so their neighbours still move next to them.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.SugiyamaLayered.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">SugiyamaNode</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.SugiyamaLayered.options</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConsiderModelOrderStrategy</span><span class="p">,</span> <span class="n">LayeringStrategy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.SugiyamaLayered.network_simplex</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_network_simplex</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.SugiyamaLayered.options</span><span class="w"> </span><span class="kn">import</span> <span class="n">LayerConstraint</span><span class="p">,</span> <span class="n">LayeringStrategy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.SugiyamaLayered.Phases.node_roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">node_layer_constraint</span><span class="p">,</span> <span class="n">node_model_order</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.SugiyamaLayered.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">LayoutContext</span><span class="p">,</span> <span class="n">LayoutPhaseBase</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_read_integer_candidate</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse an optional integer candidate.</span>
-
-<span class="sd">    :param value: Raw value coming from properties or layout options.</span>
-<span class="sd">    :returns: Parsed integer when conversion is valid, otherwise ``None``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">parsed_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-
-    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="n">parsed_value</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
-        <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
-            <span class="n">parsed_value</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">parsed_value</span> <span class="o">=</span> <span class="kc">None</span>
-
-    <span class="k">return</span> <span class="n">parsed_value</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_node_model_order</span><span class="p">(</span><span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">fallback</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SugiyamaNode</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the model-order hint used to stabilize ordering.</span>
-
-<span class="sd">    :param node_id: Identifier of the node to inspect.</span>
-<span class="sd">    :param fallback: Stable fallback index when no explicit value exists.</span>
-<span class="sd">    :param node_by_id: Node lookup table.</span>
-<span class="sd">    :returns: Numeric ordering hint for the node.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">node</span><span class="p">:</span> <span class="n">SugiyamaNode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">node_by_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="n">resolved_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">fallback</span>
-
-    <span class="k">if</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">candidates</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">node</span><span class="o">.</span><span class="n">get_property</span><span class="p">(</span><span class="s2">&quot;modelOrder&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-            <span class="n">node</span><span class="o">.</span><span class="n">get_property</span><span class="p">(</span><span class="s2">&quot;model_order&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-            <span class="n">node</span><span class="o">.</span><span class="n">get_layout_option</span><span class="p">(</span>
-                <span class="s2">&quot;org.vera.sugiyama.layered.considerModelOrder.groupModelOrder.layeringId&quot;</span><span class="p">,</span>
-                <span class="kc">None</span><span class="p">,</span>
-            <span class="p">),</span>
-            <span class="n">node</span><span class="o">.</span><span class="n">get_layout_option</span><span class="p">(</span>
-                <span class="s2">&quot;org.vera.sugiyama.layered.considerModelOrder.groupModelOrder.cycleBreakingId&quot;</span><span class="p">,</span>
-                <span class="kc">None</span><span class="p">,</span>
-            <span class="p">),</span>
-        <span class="p">)</span>
-        <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">:</span>
-            <span class="n">parsed_candidate</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">_read_integer_candidate</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">parsed_candidate</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">resolved_order</span> <span class="o">=</span> <span class="n">parsed_candidate</span>
-                <span class="k">break</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">resolved_order</span> <span class="o">=</span> <span class="n">resolved_order</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">resolved_order</span> <span class="o">=</span> <span class="n">fallback</span>
-
-    <span class="k">return</span> <span class="n">resolved_order</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_sort_key_for_node</span><span class="p">(</span>
-    <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">node_order</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span>
-    <span class="n">node_by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SugiyamaNode</span><span class="p">],</span>
-    <span class="n">prefer_model_order</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the stable sorting key used by layering.</span>
-
-<span class="sd">    :param node_id: Identifier of the node being ranked.</span>
-<span class="sd">    :param node_order: Original order of nodes in the graph.</span>
-<span class="sd">    :param node_by_id: Node lookup table.</span>
-<span class="sd">    :param prefer_model_order: Whether model-order hints must override insertion order.</span>
-<span class="sd">    :returns: Tuple used for deterministic ordering.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">fallback_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">node_order</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-    <span class="n">primary_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">fallback_order</span>
-
-    <span class="k">if</span> <span class="n">prefer_model_order</span><span class="p">:</span>
-        <span class="n">primary_order</span> <span class="o">=</span> <span class="n">_node_model_order</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="n">fallback_order</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">primary_order</span> <span class="o">=</span> <span class="n">fallback_order</span>
-
-    <span class="k">return</span> <span class="n">primary_order</span><span class="p">,</span> <span class="n">node_id</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_sorted_node_ids</span><span class="p">(</span>
-    <span class="n">node_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
-    <span class="n">node_order</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span>
-    <span class="n">node_by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SugiyamaNode</span><span class="p">],</span>
-    <span class="n">prefer_model_order</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Sort node identifiers with the deterministic strategy of this phase.</span>
-
-<span class="sd">    :param node_ids: Node identifiers to sort.</span>
-<span class="sd">    :param node_order: Original order of nodes in the graph.</span>
-<span class="sd">    :param node_by_id: Node lookup table.</span>
-<span class="sd">    :param prefer_model_order: Whether model-order hints should be preferred.</span>
-<span class="sd">    :returns: Sorted node identifiers.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">decorated_items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
-    <span class="n">sorted_items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
-    <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span>
-
-    <span class="c1"># The layering algorithm repeatedly needs deterministic node order; precomputing</span>
-    <span class="c1"># the key list makes the queue logic explicit and avoids inline lambdas.</span>
-    <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">node_ids</span><span class="p">:</span>
-        <span class="n">key</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">_sort_key_for_node</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="n">node_order</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">,</span> <span class="n">prefer_model_order</span><span class="p">)</span>
-        <span class="n">decorated_items</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">key</span><span class="p">,</span> <span class="n">node_id</span><span class="p">))</span>
-
-    <span class="n">decorated_items</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
-
-    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">resolved_node_id</span> <span class="ow">in</span> <span class="n">decorated_items</span><span class="p">:</span>
-        <span class="n">sorted_items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">resolved_node_id</span><span class="p">)</span>
-
-    <span class="k">return</span> <span class="n">sorted_items</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_consider_model_order_enabled</span><span class="p">(</span><span class="n">context</span><span class="p">:</span> <span class="n">LayoutContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return whether model-order hints must affect layering.</span>
-
-<span class="sd">    :param context: Pipeline execution context.</span>
-<span class="sd">    :returns: ``True`` when model-order hints are enabled.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">option_resolver</span><span class="o">.</span><span class="n">resolve_for_element</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">layout_options</span><span class="p">)</span>
-    <span class="n">strategy_value</span><span class="p">:</span> <span class="n">ConsiderModelOrderStrategy</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-        <span class="s2">&quot;org.vera.sugiyama.layered.considerModelOrder.strategy&quot;</span><span class="p">,</span>
-        <span class="n">ConsiderModelOrderStrategy</span><span class="o">.</span><span class="n">NONE</span><span class="p">,</span>
-    <span class="p">)</span>
-    <span class="n">is_enabled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">strategy_value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">ConsiderModelOrderStrategy</span><span class="o">.</span><span class="n">NONE</span>
-    <span class="k">return</span> <span class="n">is_enabled</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_layering_strategy</span><span class="p">(</span><span class="n">context</span><span class="p">:</span> <span class="n">LayoutContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LayeringStrategy</span><span class="p">:</span>
@@ -251,487 +141,366 @@
 <span class="sd">    :param context: Pipeline execution context.</span>
 <span class="sd">    :returns: Configured strategy.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">option_resolver</span><span class="o">.</span><span class="n">resolve_for_element</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">layout_options</span><span class="p">)</span>
-    <span class="n">strategy_value</span><span class="p">:</span> <span class="n">LayeringStrategy</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-        <span class="s2">&quot;org.vera.sugiyama.layered.layering.strategy&quot;</span><span class="p">,</span>
-        <span class="n">LayeringStrategy</span><span class="o">.</span><span class="n">NETWORK_SIMPLEX</span><span class="p">,</span>
-    <span class="p">)</span>
-    <span class="k">return</span> <span class="n">strategy_value</span>
+    <span class="n">options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">option_resolver</span><span class="o">.</span><span class="n">resolve_for_element</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">layout_options</span><span class="p">)</span>
+    <span class="n">strategy_value</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;org.vera.sugiyama.layered.layering.strategy&quot;</span><span class="p">,</span>
+                                         <span class="n">LayeringStrategy</span><span class="o">.</span><span class="n">NETWORK_SIMPLEX</span><span class="p">)</span>
+    <span class="n">strategy</span><span class="p">:</span> <span class="n">LayeringStrategy</span> <span class="o">=</span> <span class="n">LayeringStrategy</span><span class="o">.</span><span class="n">NETWORK_SIMPLEX</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">strategy_value</span><span class="p">,</span> <span class="n">LayeringStrategy</span><span class="p">):</span>
+        <span class="n">strategy</span> <span class="o">=</span> <span class="n">strategy_value</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">strategy</span> <span class="o">=</span> <span class="n">LayeringStrategy</span><span class="o">.</span><span class="n">NETWORK_SIMPLEX</span>
+    <span class="k">return</span> <span class="n">strategy</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_topological_order</span><span class="p">(</span>
-    <span class="n">node_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
-    <span class="n">successors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
-    <span class="n">predecessors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
-    <span class="n">node_by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SugiyamaNode</span><span class="p">],</span>
-    <span class="n">prefer_model_order</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute a deterministic topological order for the DAG.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_topological_order</span><span class="p">(</span><span class="n">node_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">successors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
+                       <span class="n">predecessors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="n">node_by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SugiyamaNode</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute a deterministic topological order of the acyclic graph.</span>
 
-<span class="sd">    :param node_ids: Node identifiers present in the graph.</span>
-<span class="sd">    :param successors: Successor adjacency table.</span>
-<span class="sd">    :param predecessors: Predecessor adjacency table.</span>
-<span class="sd">    :param node_by_id: Node lookup table.</span>
-<span class="sd">    :param prefer_model_order: Whether model-order hints should affect queue ordering.</span>
-<span class="sd">    :returns: Ordered node identifiers.</span>
+<span class="sd">    Ready nodes are emitted by model order and then insertion order, so the</span>
+<span class="sd">    later phases start from an order that follows the model.</span>
+
+<span class="sd">    :param node_ids: Node identifiers in insertion order.</span>
+<span class="sd">    :param successors: Successors of every node.</span>
+<span class="sd">    :param predecessors: Predecessors of every node.</span>
+<span class="sd">    :param node_by_id: Node lookup.</span>
+<span class="sd">    :returns: Ordered node identifiers; nodes left on a cycle are appended last.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">position</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
     <span class="n">indegree</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-    <span class="n">node_order</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-    <span class="n">zero_indegree_nodes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
-    <span class="n">queue</span><span class="p">:</span> <span class="n">deque</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
-    <span class="n">order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">node_ids</span><span class="p">):</span>
+        <span class="n">position</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">index</span>
+        <span class="n">indegree</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">predecessors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="nb">set</span><span class="p">()))</span>
 
-    <span class="c1"># The phase first measures DAG indegrees because Kahn&#39;s algorithm requires the</span>
-    <span class="c1"># count of unresolved predecessors before a node can be emitted.</span>
-    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">resolved_node_id</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">node_ids</span><span class="p">):</span>
-        <span class="n">node_order</span><span class="p">[</span><span class="n">resolved_node_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">index</span>
-        <span class="n">indegree</span><span class="p">[</span><span class="n">resolved_node_id</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">predecessors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">resolved_node_id</span><span class="p">,</span> <span class="nb">set</span><span class="p">()))</span>
-
-    <span class="k">for</span> <span class="n">resolved_node_id</span> <span class="ow">in</span> <span class="n">node_ids</span><span class="p">:</span>
-        <span class="n">degree</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">indegree</span><span class="p">[</span><span class="n">resolved_node_id</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">degree</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">zero_indegree_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">resolved_node_id</span><span class="p">)</span>
+    <span class="n">ready</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">node_ids</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">indegree</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">ready</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">node_model_order</span><span class="p">(</span><span class="n">node_by_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">position</span><span class="p">[</span><span class="n">node_id</span><span class="p">]),</span>
+                          <span class="n">position</span><span class="p">[</span><span class="n">node_id</span><span class="p">],</span> <span class="n">node_id</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">zero_indegree_nodes</span> <span class="o">=</span> <span class="n">zero_indegree_nodes</span>
+            <span class="k">pass</span>
+    <span class="n">ready</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+    <span class="n">queue</span><span class="p">:</span> <span class="n">deque</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">deque</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">ready</span><span class="p">)</span>
+    <span class="n">order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">emitted</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
 
-    <span class="n">zero_indegree_nodes</span> <span class="o">=</span> <span class="n">_sorted_node_ids</span><span class="p">(</span>
-        <span class="n">zero_indegree_nodes</span><span class="p">,</span>
-        <span class="n">node_order</span><span class="p">,</span>
-        <span class="n">node_by_id</span><span class="p">,</span>
-        <span class="n">prefer_model_order</span><span class="p">,</span>
-    <span class="p">)</span>
-    <span class="n">queue</span> <span class="o">=</span> <span class="n">deque</span><span class="p">(</span><span class="n">zero_indegree_nodes</span><span class="p">)</span>
-
-    <span class="c1"># The queue emits nodes whose predecessors are already fixed, producing the base</span>
-    <span class="c1"># order for longest-path layering and all following compaction steps.</span>
-    <span class="k">while</span> <span class="n">queue</span><span class="p">:</span>
-        <span class="n">current_node_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">queue</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
-        <span class="n">order</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current_node_id</span><span class="p">)</span>
-
-        <span class="n">successor_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">_sorted_node_ids</span><span class="p">(</span>
-            <span class="nb">list</span><span class="p">(</span><span class="n">successors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">current_node_id</span><span class="p">,</span> <span class="nb">set</span><span class="p">())),</span>
-            <span class="n">node_order</span><span class="p">,</span>
-            <span class="n">node_by_id</span><span class="p">,</span>
-            <span class="n">prefer_model_order</span><span class="p">,</span>
-        <span class="p">)</span>
-        <span class="k">for</span> <span class="n">successor_id</span> <span class="ow">in</span> <span class="n">successor_ids</span><span class="p">:</span>
-            <span class="n">remaining_indegree</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">indegree</span><span class="p">[</span><span class="n">successor_id</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span>
-            <span class="n">indegree</span><span class="p">[</span><span class="n">successor_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">remaining_indegree</span>
-            <span class="k">if</span> <span class="n">remaining_indegree</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="n">queue</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">successor_id</span><span class="p">)</span>
+    <span class="c1"># Kahn&#39;s algorithm: a node is emitted once all of its predecessors are.</span>
+    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">queue</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">current_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">queue</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+        <span class="n">order</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current_id</span><span class="p">)</span>
+        <span class="n">emitted</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">current_id</span><span class="p">)</span>
+        <span class="n">released</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">successor_id</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">for</span> <span class="n">successor_id</span> <span class="ow">in</span> <span class="n">successors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">current_id</span><span class="p">,</span> <span class="nb">set</span><span class="p">()):</span>
+            <span class="n">indegree</span><span class="p">[</span><span class="n">successor_id</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">indegree</span><span class="p">[</span><span class="n">successor_id</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">released</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">position</span><span class="p">[</span><span class="n">successor_id</span><span class="p">],</span> <span class="n">successor_id</span><span class="p">))</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">queue</span> <span class="o">=</span> <span class="n">queue</span>
+                <span class="k">pass</span>
+        <span class="n">released</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">successor_id</span> <span class="ow">in</span> <span class="n">released</span><span class="p">:</span>
+            <span class="n">queue</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">successor_id</span><span class="p">)</span>
 
-    <span class="c1"># If the DAG data is incomplete we still emit all nodes so that later phases can</span>
-    <span class="c1"># work with a total order instead of failing on missing entries.</span>
-    <span class="n">sorted_all_nodes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">_sorted_node_ids</span><span class="p">(</span><span class="n">node_ids</span><span class="p">,</span> <span class="n">node_order</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">,</span> <span class="n">prefer_model_order</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">resolved_node_id</span> <span class="ow">in</span> <span class="n">sorted_all_nodes</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">resolved_node_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">order</span><span class="p">:</span>
-            <span class="n">order</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">resolved_node_id</span><span class="p">)</span>
+    <span class="c1"># Incomplete acyclic data must not drop nodes from the later phases.</span>
+    <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">node_ids</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">emitted</span><span class="p">:</span>
+            <span class="k">pass</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">order</span> <span class="o">=</span> <span class="n">order</span>
-
+            <span class="n">order</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node_id</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">order</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_longest_path_layers</span><span class="p">(</span><span class="n">order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">predecessors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Assign initial layers using longest-path distances from sources.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Assign every node the length of the longest path reaching it.</span>
 
-<span class="sd">    :param order: Topological order of nodes.</span>
-<span class="sd">    :param predecessors: Predecessor adjacency table.</span>
-<span class="sd">    :returns: Mapping from node identifier to layer index.</span>
+<span class="sd">    :param order: Topological order of the nodes.</span>
+<span class="sd">    :param predecessors: Predecessors of every node.</span>
+<span class="sd">    :returns: Layer of every node.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
     <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span>
-
-    <span class="c1"># Every node starts at layer zero; predecessors then push the node down until all</span>
-    <span class="c1"># edge directions respect the DAG orientation.</span>
     <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">order</span><span class="p">:</span>
-        <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
-
-    <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">order</span><span class="p">:</span>
-        <span class="n">predecessor_ids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">predecessors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span>
-        <span class="k">if</span> <span class="n">predecessor_ids</span><span class="p">:</span>
-            <span class="n">max_predecessor_layer</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">layer_of</span><span class="p">[</span><span class="n">predecessor_id</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">predecessor_id</span> <span class="ow">in</span> <span class="n">predecessor_ids</span><span class="p">)</span>
-            <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">max_predecessor_layer</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span>
-
+        <span class="n">layer</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">predecessor_id</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">for</span> <span class="n">predecessor_id</span> <span class="ow">in</span> <span class="n">predecessors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="nb">set</span><span class="p">()):</span>
+            <span class="n">candidate</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">layer_of</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">predecessor_id</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">candidate</span> <span class="o">&gt;</span> <span class="n">layer</span><span class="p">:</span>
+                <span class="n">layer</span> <span class="o">=</span> <span class="n">candidate</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">layer</span>
     <span class="k">return</span> <span class="n">layer_of</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_compact_to_sinks</span><span class="p">(</span>
-    <span class="n">order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
-    <span class="n">layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span>
-    <span class="n">successors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Push nodes towards their successors without breaking edge directions.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_PinnedNodes</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Nodes pinned to the exclusive first and last layers.</span>
 
-<span class="sd">    :param order: Topological order of nodes.</span>
-<span class="sd">    :param layer_of: Mutable layer assignment.</span>
-<span class="sd">    :param successors: Successor adjacency table.</span>
-<span class="sd">    :returns: ``None``.</span>
+<span class="sd">    A pin is only honoured when it agrees with the edge directions: a node</span>
+<span class="sd">    pinned first must have no predecessor and a node pinned last no</span>
+<span class="sd">    successor, otherwise the pin is ignored.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">changed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
 
-    <span class="c1"># Reverse sweeps pull nodes closer to their sinks, reducing edge span while</span>
-    <span class="c1"># keeping the acyclic constraints established by the longest-path layering.</span>
-    <span class="k">while</span> <span class="n">changed</span><span class="p">:</span>
-        <span class="n">changed</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
-            <span class="n">successor_ids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">successors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span>
-            <span class="k">if</span> <span class="n">successor_ids</span><span class="p">:</span>
-                <span class="n">upper_bound</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">layer_of</span><span class="p">[</span><span class="n">successor_id</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">successor_id</span> <span class="ow">in</span> <span class="n">successor_ids</span><span class="p">)</span>
-                <span class="k">if</span> <span class="n">upper_bound</span> <span class="o">&gt;</span> <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]:</span>
-                    <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">upper_bound</span>
-                    <span class="n">changed</span> <span class="o">=</span> <span class="kc">True</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="n">changed</span> <span class="o">=</span> <span class="n">changed</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">changed</span> <span class="o">=</span> <span class="n">changed</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;_first&quot;</span><span class="p">,</span> <span class="s2">&quot;_last&quot;</span><span class="p">)</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">node_by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SugiyamaNode</span><span class="p">],</span>
+                 <span class="n">successors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="n">predecessors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Collect the honoured pins.</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_layer_bounds</span><span class="p">(</span>
-    <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span>
-    <span class="n">predecessors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
-    <span class="n">successors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the feasible layer interval for a node.</span>
-
-<span class="sd">    :param node_id: Identifier of the node being relocated.</span>
-<span class="sd">    :param layer_of: Current layer assignment.</span>
-<span class="sd">    :param predecessors: Predecessor adjacency table.</span>
-<span class="sd">    :param successors: Successor adjacency table.</span>
-<span class="sd">    :returns: Inclusive lower and upper bounds.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">lower_bound</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="n">upper_bound</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">layer_of</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-    <span class="n">predecessor_ids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">predecessors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span>
-    <span class="n">successor_ids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">successors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span>
-
-    <span class="k">if</span> <span class="n">predecessor_ids</span><span class="p">:</span>
-        <span class="n">lower_bound</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">layer_of</span><span class="p">[</span><span class="n">predecessor_id</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">predecessor_id</span> <span class="ow">in</span> <span class="n">predecessor_ids</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">lower_bound</span> <span class="o">=</span> <span class="n">lower_bound</span>
-
-    <span class="k">if</span> <span class="n">successor_ids</span><span class="p">:</span>
-        <span class="n">upper_bound</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">layer_of</span><span class="p">[</span><span class="n">successor_id</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">successor_id</span> <span class="ow">in</span> <span class="n">successor_ids</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">upper_bound</span> <span class="o">=</span> <span class="n">upper_bound</span>
-
-    <span class="k">if</span> <span class="n">upper_bound</span> <span class="o">&lt;</span> <span class="n">lower_bound</span><span class="p">:</span>
-        <span class="n">upper_bound</span> <span class="o">=</span> <span class="n">lower_bound</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">upper_bound</span> <span class="o">=</span> <span class="n">upper_bound</span>
-
-    <span class="k">return</span> <span class="n">lower_bound</span><span class="p">,</span> <span class="n">upper_bound</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_node_span_cost</span><span class="p">(</span>
-    <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">candidate_layer</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-    <span class="n">layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span>
-    <span class="n">predecessors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
-    <span class="n">successors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Measure the total edge span induced by a candidate layer.</span>
-
-<span class="sd">    :param node_id: Identifier of the node being evaluated.</span>
-<span class="sd">    :param candidate_layer: Candidate layer for the node.</span>
-<span class="sd">    :param layer_of: Current layer assignment.</span>
-<span class="sd">    :param predecessors: Predecessor adjacency table.</span>
-<span class="sd">    :param successors: Successor adjacency table.</span>
-<span class="sd">    :returns: Sum of predecessor and successor spans.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">cost</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="n">predecessor_id</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">successor_id</span><span class="p">:</span> <span class="nb">str</span>
-
-    <span class="c1"># The promotion heuristic minimizes local edge lengths to reduce the amount of</span>
-    <span class="c1"># dummy nodes that later phases need to insert for long edges.</span>
-    <span class="k">for</span> <span class="n">predecessor_id</span> <span class="ow">in</span> <span class="n">predecessors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="nb">set</span><span class="p">()):</span>
-        <span class="n">cost</span> <span class="o">+=</span> <span class="n">candidate_layer</span> <span class="o">-</span> <span class="n">layer_of</span><span class="p">[</span><span class="n">predecessor_id</span><span class="p">]</span>
-
-    <span class="k">for</span> <span class="n">successor_id</span> <span class="ow">in</span> <span class="n">successors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="nb">set</span><span class="p">()):</span>
-        <span class="n">cost</span> <span class="o">+=</span> <span class="n">layer_of</span><span class="p">[</span><span class="n">successor_id</span><span class="p">]</span> <span class="o">-</span> <span class="n">candidate_layer</span>
-
-    <span class="k">return</span> <span class="n">cost</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_promote_nodes</span><span class="p">(</span>
-    <span class="n">order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
-    <span class="n">layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span>
-    <span class="n">predecessors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
-    <span class="n">successors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Relocate nodes within feasible bounds to reduce local span cost.</span>
-
-<span class="sd">    :param order: Topological order of nodes.</span>
-<span class="sd">    :param layer_of: Mutable layer assignment.</span>
-<span class="sd">    :param predecessors: Predecessor adjacency table.</span>
-<span class="sd">    :param successors: Successor adjacency table.</span>
-<span class="sd">    :returns: ``None``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">max_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span>
-
-    <span class="c1"># A bounded number of local passes is enough here because the heuristic is only a</span>
-    <span class="c1"># refinement stage after longest-path layering and sink compaction.</span>
-    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_iterations</span><span class="p">):</span>
-        <span class="n">moved</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="sd">        :param node_ids: Node identifiers.</span>
+<span class="sd">        :param node_by_id: Node lookup.</span>
+<span class="sd">        :param successors: Successors of every node in the acyclic graph.</span>
+<span class="sd">        :param predecessors: Predecessors of every node in the acyclic graph.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_first</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_last</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
         <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span>
-
-        <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">order</span><span class="p">:</span>
-            <span class="n">lower_bound</span><span class="p">:</span> <span class="nb">int</span>
-            <span class="n">upper_bound</span><span class="p">:</span> <span class="nb">int</span>
-            <span class="n">lower_bound</span><span class="p">,</span> <span class="n">upper_bound</span> <span class="o">=</span> <span class="n">_layer_bounds</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="n">layer_of</span><span class="p">,</span> <span class="n">predecessors</span><span class="p">,</span> <span class="n">successors</span><span class="p">)</span>
-            <span class="n">current_layer</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span>
-            <span class="n">best_layer</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">current_layer</span>
-            <span class="n">best_cost</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_node_span_cost</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="n">current_layer</span><span class="p">,</span> <span class="n">layer_of</span><span class="p">,</span> <span class="n">predecessors</span><span class="p">,</span> <span class="n">successors</span><span class="p">)</span>
-
-            <span class="n">candidate_layer</span><span class="p">:</span> <span class="nb">int</span>
-            <span class="k">for</span> <span class="n">candidate_layer</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">lower_bound</span><span class="p">,</span> <span class="n">upper_bound</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
-                <span class="n">candidate_cost</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_node_span_cost</span><span class="p">(</span>
-                    <span class="n">node_id</span><span class="p">,</span>
-                    <span class="n">candidate_layer</span><span class="p">,</span>
-                    <span class="n">layer_of</span><span class="p">,</span>
-                    <span class="n">predecessors</span><span class="p">,</span>
-                    <span class="n">successors</span><span class="p">,</span>
-                <span class="p">)</span>
-                <span class="k">if</span> <span class="n">candidate_cost</span> <span class="o">&lt;</span> <span class="n">best_cost</span><span class="p">:</span>
-                    <span class="n">best_cost</span> <span class="o">=</span> <span class="n">candidate_cost</span>
-                    <span class="n">best_layer</span> <span class="o">=</span> <span class="n">candidate_layer</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="n">best_cost</span> <span class="o">=</span> <span class="n">best_cost</span>
-
-            <span class="k">if</span> <span class="n">best_layer</span> <span class="o">!=</span> <span class="n">current_layer</span><span class="p">:</span>
-                <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">best_layer</span>
-                <span class="n">moved</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">node_ids</span><span class="p">:</span>
+            <span class="n">constraint</span><span class="p">:</span> <span class="n">LayerConstraint</span> <span class="o">=</span> <span class="n">node_layer_constraint</span><span class="p">(</span><span class="n">node_by_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">constraint</span> <span class="ow">is</span> <span class="n">LayerConstraint</span><span class="o">.</span><span class="n">FIRST</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">predecessors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="nb">set</span><span class="p">()))</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_first</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">node_id</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">constraint</span> <span class="ow">is</span> <span class="n">LayerConstraint</span><span class="o">.</span><span class="n">LAST</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">successors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="nb">set</span><span class="p">()))</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_last</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">node_id</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">moved</span> <span class="o">=</span> <span class="n">moved</span>
+                <span class="k">pass</span>
 
-        <span class="n">_compact_to_sinks</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">layer_of</span><span class="p">,</span> <span class="n">successors</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_first</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether a node is pinned to the first layer.</span>
 
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">moved</span><span class="p">:</span>
-            <span class="k">break</span>
+<span class="sd">        :param node_id: Node identifier.</span>
+<span class="sd">        :return: Whether the node is pinned first.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_first</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_last</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether a node is pinned to the last layer.</span>
+
+<span class="sd">        :param node_id: Node identifier.</span>
+<span class="sd">        :return: Whether the node is pinned last.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_last</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">has_first</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether any node is pinned to the first layer.</span>
+
+<span class="sd">        :return: Whether a first layer exists.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_first</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">has_last</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether any node is pinned to the last layer.</span>
+
+<span class="sd">        :return: Whether a last layer exists.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_last</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_edge_multiplicity</span><span class="p">(</span><span class="n">context</span><span class="p">:</span> <span class="n">LayoutContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Count the oriented edges between every ordered node pair.</span>
+
+<span class="sd">    Parallel wires between two blocks are each drawn, so each one weighs in</span>
+<span class="sd">    the edge-length objective.</span>
+
+<span class="sd">    :param context: Pipeline execution context.</span>
+<span class="sd">    :returns: Number of edges per (source, target) pair, self loops excluded.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">multiplicity</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">entry</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">oriented_edges</span><span class="p">:</span>
+        <span class="n">source_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">&quot;source&quot;</span><span class="p">])</span>
+        <span class="n">target_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">&quot;target&quot;</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">source_id</span> <span class="o">==</span> <span class="n">target_id</span><span class="p">:</span>
+            <span class="k">pass</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">moved</span> <span class="o">=</span> <span class="n">moved</span>
+            <span class="n">key</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">source_id</span><span class="p">,</span> <span class="n">target_id</span><span class="p">)</span>
+            <span class="n">multiplicity</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">multiplicity</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">multiplicity</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_node_layer_constraint</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">SugiyamaNode</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the normalized layer constraint of a node.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_network_simplex_layers</span><span class="p">(</span><span class="n">node_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">multiplicity</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">int</span><span class="p">],</span>
+                            <span class="n">pinned</span><span class="p">:</span> <span class="n">_PinnedNodes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Assign layers minimizing the weighted total edge length.</span>
 
-<span class="sd">    :param node: Node to inspect.</span>
-<span class="sd">    :returns: Constraint name or the empty string.</span>
+<span class="sd">    A virtual source node ``S`` and, when needed, a virtual sink ``T`` make the</span>
+<span class="sd">    problem connected and express the exclusive outer layers:</span>
+
+<span class="sd">    * ``S -&gt; v`` with length 1 keeps every unpinned node right of the first</span>
+<span class="sd">      layer; pinned-first nodes get length 0 and a dominant weight that pulls</span>
+<span class="sd">      them onto ``S``&#39;s layer.</span>
+<span class="sd">    * ``v -&gt; T`` with length 1 keeps every unpinned node left of the last</span>
+<span class="sd">      layer; pinned-last nodes get length 0 and a dominant weight.</span>
+
+<span class="sd">    :param node_ids: Node identifiers.</span>
+<span class="sd">    :param multiplicity: Number of edges per ordered node pair.</span>
+<span class="sd">    :param pinned: Nodes pinned to the outer layers.</span>
+<span class="sd">    :returns: Layer of every node, or ``None`` when the solver could not run.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">constraint</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
-
-    <span class="k">if</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">value</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">node</span><span class="o">.</span><span class="n">get_property</span><span class="p">(</span><span class="s2">&quot;layer_constraint&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-            <span class="ow">or</span> <span class="n">node</span><span class="o">.</span><span class="n">get_property</span><span class="p">(</span><span class="s2">&quot;layerConstraint&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-            <span class="ow">or</span> <span class="n">node</span><span class="o">.</span><span class="n">get_layout_option</span><span class="p">(</span><span class="s2">&quot;org.vera.sugiyama.layered.layering.layerConstraint&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-            <span class="ow">or</span> <span class="s2">&quot;&quot;</span>
-        <span class="p">)</span>
-        <span class="n">constraint</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">constraint</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
-
-    <span class="k">return</span> <span class="n">constraint</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_node_layer_id</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">SugiyamaNode</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the explicit layer id requested by a node.</span>
-
-<span class="sd">    :param node: Node to inspect.</span>
-<span class="sd">    :returns: Non-negative layer id or ``None``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">parsed_layer</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-
-    <span class="k">if</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">value</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">node</span><span class="o">.</span><span class="n">get_property</span><span class="p">(</span><span class="s2">&quot;layer_id&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-            <span class="ow">or</span> <span class="n">node</span><span class="o">.</span><span class="n">get_property</span><span class="p">(</span><span class="s2">&quot;layerId&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-            <span class="ow">or</span> <span class="n">node</span><span class="o">.</span><span class="n">get_layout_option</span><span class="p">(</span><span class="s2">&quot;org.vera.sugiyama.layered.layering.layerId&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="p">)</span>
-        <span class="n">candidate_layer</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">_read_integer_candidate</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">candidate_layer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">candidate_layer</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">parsed_layer</span> <span class="o">=</span> <span class="n">candidate_layer</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">parsed_layer</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">parsed_layer</span> <span class="o">=</span> <span class="kc">None</span>
-
-    <span class="k">return</span> <span class="n">parsed_layer</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_apply_first_constraints</span><span class="p">(</span>
-    <span class="n">first_nodes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
-    <span class="n">order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
-    <span class="n">layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span>
-    <span class="n">predecessors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Apply FIRST constraints and re-propagate predecessor feasibility.</span>
-
-<span class="sd">    :param first_nodes: Nodes constrained to the first layer.</span>
-<span class="sd">    :param order: Topological order.</span>
-<span class="sd">    :param layer_of: Mutable layer assignment.</span>
-<span class="sd">    :param predecessors: Predecessor adjacency table.</span>
-<span class="sd">    :returns: ``None``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">index_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">changed</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">node_ids</span><span class="p">):</span>
+        <span class="n">index_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">index</span>
+    <span class="n">source_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">node_ids</span><span class="p">)</span>
+    <span class="n">sink_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">node_ids</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">node_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">node_ids</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">2</span> <span class="k">if</span> <span class="n">pinned</span><span class="o">.</span><span class="n">has_last</span><span class="p">()</span> <span class="k">else</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">edge_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">multiplicity</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">node_ids</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">node_ids</span><span class="p">)</span> <span class="k">if</span> <span class="n">pinned</span><span class="o">.</span><span class="n">has_last</span><span class="p">()</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">tails</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">edge_count</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">heads</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">edge_count</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">minlens</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">edge_count</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">weights</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">edge_count</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">dominant_weight</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">multiplicity</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">edge</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
 
-    <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">first_nodes</span><span class="p">:</span>
-        <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="c1"># Real edges: one layer apart at least, weighted by how many wires they hold.</span>
+    <span class="n">pair</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
+    <span class="n">count</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">pair</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">multiplicity</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">tails</span><span class="p">[</span><span class="n">edge</span><span class="p">]</span> <span class="o">=</span> <span class="n">index_of</span><span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+        <span class="n">heads</span><span class="p">[</span><span class="n">edge</span><span class="p">]</span> <span class="o">=</span> <span class="n">index_of</span><span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+        <span class="n">minlens</span><span class="p">[</span><span class="n">edge</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">weights</span><span class="p">[</span><span class="n">edge</span><span class="p">]</span> <span class="o">=</span> <span class="n">count</span>
+        <span class="n">edge</span> <span class="o">+=</span> <span class="mi">1</span>
 
-    <span class="n">changed</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="k">while</span> <span class="n">changed</span><span class="p">:</span>
-        <span class="n">changed</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">order</span><span class="p">:</span>
-            <span class="n">predecessor_ids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">predecessors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span>
-            <span class="k">if</span> <span class="n">predecessor_ids</span><span class="p">:</span>
-                <span class="n">required_layer</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">layer_of</span><span class="p">[</span><span class="n">predecessor_id</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">predecessor_id</span> <span class="ow">in</span> <span class="n">predecessor_ids</span><span class="p">)</span>
-                <span class="k">if</span> <span class="n">required_layer</span> <span class="o">&gt;</span> <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]:</span>
-                    <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">required_layer</span>
-                    <span class="n">changed</span> <span class="o">=</span> <span class="kc">True</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="n">changed</span> <span class="o">=</span> <span class="n">changed</span>
+    <span class="c1"># Virtual source edges: the first layer and the connectivity of the problem.</span>
+    <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">node_ids</span><span class="p">:</span>
+        <span class="n">tails</span><span class="p">[</span><span class="n">edge</span><span class="p">]</span> <span class="o">=</span> <span class="n">source_index</span>
+        <span class="n">heads</span><span class="p">[</span><span class="n">edge</span><span class="p">]</span> <span class="o">=</span> <span class="n">index_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">pinned</span><span class="o">.</span><span class="n">is_first</span><span class="p">(</span><span class="n">node_id</span><span class="p">):</span>
+            <span class="n">minlens</span><span class="p">[</span><span class="n">edge</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">weights</span><span class="p">[</span><span class="n">edge</span><span class="p">]</span> <span class="o">=</span> <span class="n">dominant_weight</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">minlens</span><span class="p">[</span><span class="n">edge</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">pinned</span><span class="o">.</span><span class="n">has_first</span><span class="p">()</span> <span class="k">else</span> <span class="mi">0</span>
+            <span class="n">weights</span><span class="p">[</span><span class="n">edge</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">edge</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="c1"># Virtual sink edges: the exclusive last layer.</span>
+    <span class="k">if</span> <span class="n">pinned</span><span class="o">.</span><span class="n">has_last</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">node_ids</span><span class="p">:</span>
+            <span class="n">tails</span><span class="p">[</span><span class="n">edge</span><span class="p">]</span> <span class="o">=</span> <span class="n">index_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span>
+            <span class="n">heads</span><span class="p">[</span><span class="n">edge</span><span class="p">]</span> <span class="o">=</span> <span class="n">sink_index</span>
+            <span class="k">if</span> <span class="n">pinned</span><span class="o">.</span><span class="n">is_last</span><span class="p">(</span><span class="n">node_id</span><span class="p">):</span>
+                <span class="n">minlens</span><span class="p">[</span><span class="n">edge</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+                <span class="n">weights</span><span class="p">[</span><span class="n">edge</span><span class="p">]</span> <span class="o">=</span> <span class="n">dominant_weight</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">changed</span> <span class="o">=</span> <span class="n">changed</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_apply_last_constraints</span><span class="p">(</span><span class="n">last_nodes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Push LAST-constrained nodes behind the unconstrained suffix.</span>
-
-<span class="sd">    :param last_nodes: Nodes constrained to the last layer.</span>
-<span class="sd">    :param layer_of: Mutable layer assignment.</span>
-<span class="sd">    :returns: ``None``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">excluded_nodes</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">last_nodes</span><span class="p">)</span>
-    <span class="n">max_other_layer</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span>
-        <span class="p">(</span><span class="n">layer</span> <span class="k">for</span> <span class="n">node_id</span><span class="p">,</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">layer_of</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">node_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">excluded_nodes</span><span class="p">),</span>
-        <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-    <span class="p">)</span>
-    <span class="n">target_last_layer</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">max_other_layer</span> <span class="o">+</span> <span class="mi">1</span>
-    <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span>
-
-    <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">last_nodes</span><span class="p">:</span>
-        <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">],</span> <span class="n">target_last_layer</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_apply_exact_constraints</span><span class="p">(</span><span class="n">exact_nodes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">node_by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SugiyamaNode</span><span class="p">],</span> <span class="n">layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Apply explicit numeric layer ids.</span>
-
-<span class="sd">    :param exact_nodes: Nodes with an explicit layer id.</span>
-<span class="sd">    :param node_by_id: Node lookup table.</span>
-<span class="sd">    :param layer_of: Mutable layer assignment.</span>
-<span class="sd">    :returns: ``None``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span>
-
-    <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">exact_nodes</span><span class="p">:</span>
-        <span class="n">exact_layer</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">_node_layer_id</span><span class="p">(</span><span class="n">node_by_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
-        <span class="k">if</span> <span class="n">exact_layer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">],</span> <span class="n">exact_layer</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_apply_constraints</span><span class="p">(</span>
-    <span class="n">node_by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SugiyamaNode</span><span class="p">],</span>
-    <span class="n">layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span>
-    <span class="n">order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
-    <span class="n">predecessors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Apply supported layer constraints on top of the heuristic layering.</span>
-
-<span class="sd">    :param node_by_id: Node lookup table.</span>
-<span class="sd">    :param layer_of: Mutable layer assignment.</span>
-<span class="sd">    :param order: Topological order.</span>
-<span class="sd">    :param predecessors: Predecessor adjacency table.</span>
-<span class="sd">    :returns: ``None``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">first_nodes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
-    <span class="n">last_nodes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
-    <span class="n">exact_nodes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
-    <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span>
-
-    <span class="c1"># Constraints are extracted first so the mutation phase is explicit and later</span>
-    <span class="c1"># changes can apply the groups in a deterministic order.</span>
-    <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">order</span><span class="p">:</span>
-        <span class="n">node</span><span class="p">:</span> <span class="n">SugiyamaNode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">node_by_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="n">constraint</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_node_layer_constraint</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
-        <span class="n">layer_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">_node_layer_id</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="n">constraint</span> <span class="o">==</span> <span class="s2">&quot;FIRST&quot;</span><span class="p">:</span>
-            <span class="n">first_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node_id</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">first_nodes</span> <span class="o">=</span> <span class="n">first_nodes</span>
-
-        <span class="k">if</span> <span class="n">constraint</span> <span class="o">==</span> <span class="s2">&quot;LAST&quot;</span><span class="p">:</span>
-            <span class="n">last_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node_id</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">last_nodes</span> <span class="o">=</span> <span class="n">last_nodes</span>
-
-        <span class="k">if</span> <span class="n">layer_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">exact_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node_id</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">exact_nodes</span> <span class="o">=</span> <span class="n">exact_nodes</span>
-
-    <span class="k">if</span> <span class="n">first_nodes</span><span class="p">:</span>
-        <span class="n">_apply_first_constraints</span><span class="p">(</span><span class="n">first_nodes</span><span class="p">,</span> <span class="n">order</span><span class="p">,</span> <span class="n">layer_of</span><span class="p">,</span> <span class="n">predecessors</span><span class="p">)</span>
+                <span class="n">minlens</span><span class="p">[</span><span class="n">edge</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+                <span class="n">weights</span><span class="p">[</span><span class="n">edge</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">edge</span> <span class="o">+=</span> <span class="mi">1</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">first_nodes</span> <span class="o">=</span> <span class="n">first_nodes</span>
+        <span class="k">pass</span>
 
-    <span class="k">if</span> <span class="n">last_nodes</span><span class="p">:</span>
-        <span class="n">_apply_last_constraints</span><span class="p">(</span><span class="n">last_nodes</span><span class="p">,</span> <span class="n">layer_of</span><span class="p">)</span>
+    <span class="n">ranks</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">solved</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="n">ranks</span><span class="p">,</span> <span class="n">solved</span> <span class="o">=</span> <span class="n">solve_network_simplex</span><span class="p">(</span><span class="n">node_count</span><span class="p">,</span> <span class="n">tails</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">minlens</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="mi">50</span> <span class="o">*</span> <span class="n">edge_count</span> <span class="o">+</span> <span class="mi">100</span><span class="p">)</span>
+    <span class="n">layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">solved</span><span class="p">:</span>
+        <span class="n">layer_of</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">node_ids</span><span class="p">:</span>
+            <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ranks</span><span class="p">[</span><span class="n">index_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]]</span> <span class="o">-</span> <span class="n">ranks</span><span class="p">[</span><span class="n">source_index</span><span class="p">])</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">last_nodes</span> <span class="o">=</span> <span class="n">last_nodes</span>
+        <span class="n">layer_of</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">layer_of</span>
 
-    <span class="k">if</span> <span class="n">exact_nodes</span><span class="p">:</span>
-        <span class="n">_apply_exact_constraints</span><span class="p">(</span><span class="n">exact_nodes</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">,</span> <span class="n">layer_of</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">exact_nodes</span> <span class="o">=</span> <span class="n">exact_nodes</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_pin_outer_layers</span><span class="p">(</span><span class="n">layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">pinned</span><span class="p">:</span> <span class="n">_PinnedNodes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Place pinned nodes exactly on the exclusive outer layers.</span>
+
+<span class="sd">    The optimization already favours these layers; this step makes them</span>
+<span class="sd">    exact for every strategy. Pinned-first nodes have no predecessor and</span>
+<span class="sd">    pinned-last nodes no successor, so no edge changes direction.</span>
+
+<span class="sd">    :param layer_of: Layer of every node, modified in place.</span>
+<span class="sd">    :param pinned: Nodes pinned to the outer layers.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">shift</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">pinned</span><span class="o">.</span><span class="n">has_first</span><span class="p">()</span> <span class="k">else</span> <span class="mi">0</span>
+    <span class="n">inner_minimum</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">node_id</span><span class="p">,</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">layer_of</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">pinned</span><span class="o">.</span><span class="n">is_first</span><span class="p">(</span><span class="n">node_id</span><span class="p">)</span> <span class="ow">or</span> <span class="n">pinned</span><span class="o">.</span><span class="n">is_last</span><span class="p">(</span><span class="n">node_id</span><span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">elif</span> <span class="n">inner_minimum</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">layer</span> <span class="o">&lt;</span> <span class="n">inner_minimum</span><span class="p">:</span>
+            <span class="n">inner_minimum</span> <span class="o">=</span> <span class="n">layer</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">inner_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">inner_minimum</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">inner_minimum</span>
+
+    <span class="c1"># Unpinned nodes start right after the first layer.</span>
+    <span class="n">inner_maximum</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">shift</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">layer_of</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">pinned</span><span class="o">.</span><span class="n">is_first</span><span class="p">(</span><span class="n">node_id</span><span class="p">)</span> <span class="ow">or</span> <span class="n">pinned</span><span class="o">.</span><span class="n">is_last</span><span class="p">(</span><span class="n">node_id</span><span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">-</span> <span class="n">inner_offset</span> <span class="o">+</span> <span class="n">shift</span>
+            <span class="k">if</span> <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">inner_maximum</span><span class="p">:</span>
+                <span class="n">inner_maximum</span> <span class="o">=</span> <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+    <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">layer_of</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">pinned</span><span class="o">.</span><span class="n">is_first</span><span class="p">(</span><span class="n">node_id</span><span class="p">):</span>
+            <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">elif</span> <span class="n">pinned</span><span class="o">.</span><span class="n">is_last</span><span class="p">(</span><span class="n">node_id</span><span class="p">):</span>
+            <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">inner_maximum</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_place_isolated_nodes</span><span class="p">(</span><span class="n">layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">successors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
+                          <span class="n">predecessors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="n">pinned</span><span class="p">:</span> <span class="n">_PinnedNodes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Put unconnected unpinned nodes on the first inner layer.</span>
+
+<span class="sd">    Nothing constrains their layer, so they are kept at the left, where the</span>
+<span class="sd">    reader starts, instead of wherever the optimization left them.</span>
+
+<span class="sd">    :param layer_of: Layer of every node, modified in place.</span>
+<span class="sd">    :param successors: Successors of every node.</span>
+<span class="sd">    :param predecessors: Predecessors of every node.</span>
+<span class="sd">    :param pinned: Nodes pinned to the outer layers.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">first_inner_layer</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">pinned</span><span class="o">.</span><span class="n">has_first</span><span class="p">()</span> <span class="k">else</span> <span class="mi">0</span>
+    <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">layer_of</span><span class="p">):</span>
+        <span class="n">isolated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">successors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="nb">set</span><span class="p">()))</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">predecessors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="nb">set</span><span class="p">()))</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="n">isolated</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">pinned</span><span class="o">.</span><span class="n">is_first</span><span class="p">(</span><span class="n">node_id</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">pinned</span><span class="o">.</span><span class="n">is_last</span><span class="p">(</span><span class="n">node_id</span><span class="p">):</span>
+            <span class="n">layer_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">first_inner_layer</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_normalize_layers</span><span class="p">(</span><span class="n">layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compact sparse layer ids into a dense zero-based range.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compact the used layer ids into a dense zero-based range.</span>
 
 <span class="sd">    :param layer_of: Layer assignment to normalize.</span>
-<span class="sd">    :returns: New dense layer assignment.</span>
+<span class="sd">    :returns: Dense layer assignment.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">used_layers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">layer_of</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
     <span class="n">remap</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-    <span class="n">normalized_layers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
     <span class="n">layer_index</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">layer_value</span><span class="p">:</span> <span class="nb">int</span>
-
-    <span class="c1"># Dense layer ids simplify the subsequent phases because they can use the index</span>
-    <span class="c1"># directly when creating per-layer arrays and routing structures.</span>
     <span class="k">for</span> <span class="n">layer_index</span><span class="p">,</span> <span class="n">layer_value</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">used_layers</span><span class="p">):</span>
         <span class="n">remap</span><span class="p">[</span><span class="n">layer_value</span><span class="p">]</span> <span class="o">=</span> <span class="n">layer_index</span>
-
+    <span class="n">normalized_layers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">original_layer</span><span class="p">:</span> <span class="nb">int</span>
     <span class="k">for</span> <span class="n">node_id</span><span class="p">,</span> <span class="n">original_layer</span> <span class="ow">in</span> <span class="n">layer_of</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="n">normalized_layers</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">remap</span><span class="p">[</span><span class="n">original_layer</span><span class="p">]</span>
-
     <span class="k">return</span> <span class="n">normalized_layers</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_build_default_adjacency</span><span class="p">(</span><span class="n">node_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create an empty adjacency table for all nodes.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_ensure_adjacency</span><span class="p">(</span><span class="n">node_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">adjacency</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return an adjacency table holding an entry for every node.</span>
 
 <span class="sd">    :param node_ids: Node identifiers present in the graph.</span>
-<span class="sd">    :returns: Empty adjacency mapping with one set per node.</span>
+<span class="sd">    :param adjacency: Adjacency produced by the cycle-breaking phase, possibly empty.</span>
+<span class="sd">    :returns: Adjacency with one set per node.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">adjacency</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">complete</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
     <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span>
-
     <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">node_ids</span><span class="p">:</span>
-        <span class="n">adjacency</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
-
-    <span class="k">return</span> <span class="n">adjacency</span>
+        <span class="n">complete</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">adjacency</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">complete</span>
 
 
 <div class="viewcode-block" id="LayeringPhase">
@@ -750,57 +519,47 @@
 <span class="sd">        :param context: Pipeline execution context.</span>
 <span class="sd">        :returns: ``None``.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">node_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">node</span><span class="o">.</span><span class="n">identifier</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">context</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">children</span><span class="p">]</span>
-        <span class="n">node_by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SugiyamaNode</span><span class="p">]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">node_by_id</span><span class="p">()</span>
-        <span class="n">prefer_model_order</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">_consider_model_order_enabled</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
-        <span class="n">strategy</span><span class="p">:</span> <span class="n">LayeringStrategy</span> <span class="o">=</span> <span class="n">_layering_strategy</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
-        <span class="n">successors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">dag_successors</span>
-        <span class="n">predecessors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">dag_predecessors</span>
-
-        <span class="c1"># The layering phase requires a complete DAG view; when previous phases did not</span>
-        <span class="c1"># populate adjacency we still create empty tables so all downstream code sees a</span>
-        <span class="c1"># uniform structure.</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">successors</span><span class="p">:</span>
-            <span class="n">successors</span> <span class="o">=</span> <span class="n">_build_default_adjacency</span><span class="p">(</span><span class="n">node_ids</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">successors</span> <span class="o">=</span> <span class="n">successors</span>
-
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">predecessors</span><span class="p">:</span>
-            <span class="n">predecessors</span> <span class="o">=</span> <span class="n">_build_default_adjacency</span><span class="p">(</span><span class="n">node_ids</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">predecessors</span> <span class="o">=</span> <span class="n">predecessors</span>
-
-        <span class="c1"># The final layering combines deterministic topological order, longest-path</span>
-        <span class="c1"># placement and optional refinement depending on the configured strategy.</span>
-        <span class="n">order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">_topological_order</span><span class="p">(</span>
-            <span class="n">node_ids</span><span class="p">,</span>
-            <span class="n">successors</span><span class="p">,</span>
-            <span class="n">predecessors</span><span class="p">,</span>
-            <span class="n">node_by_id</span><span class="p">,</span>
-            <span class="n">prefer_model_order</span><span class="p">,</span>
-        <span class="p">)</span>
-        <span class="n">layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">_longest_path_layers</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">predecessors</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="n">strategy</span> <span class="ow">in</span> <span class="p">{</span><span class="n">LayeringStrategy</span><span class="o">.</span><span class="n">NETWORK_SIMPLEX</span><span class="p">,</span> <span class="n">LayeringStrategy</span><span class="o">.</span><span class="n">INTERACTIVE</span><span class="p">}:</span>
-            <span class="n">_compact_to_sinks</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">layer_of</span><span class="p">,</span> <span class="n">successors</span><span class="p">)</span>
-            <span class="n">_promote_nodes</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">layer_of</span><span class="p">,</span> <span class="n">predecessors</span><span class="p">,</span> <span class="n">successors</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">strategy</span> <span class="ow">in</span> <span class="p">{</span><span class="n">LayeringStrategy</span><span class="o">.</span><span class="n">LONGEST_PATH</span><span class="p">,</span> <span class="n">LayeringStrategy</span><span class="o">.</span><span class="n">LONGEST_PATH_SOURCE</span><span class="p">}:</span>
-                <span class="n">strategy</span> <span class="o">=</span> <span class="n">strategy</span>
+        <span class="n">node_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">seen</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">node</span><span class="p">:</span> <span class="n">SugiyamaNode</span>
+        <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">context</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">children</span><span class="p">:</span>
+            <span class="c1"># Identifiers are the node keys of every phase; a repeated one is</span>
+            <span class="c1"># the same node and is laid out once.</span>
+            <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">identifier</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+                <span class="k">pass</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">_compact_to_sinks</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">layer_of</span><span class="p">,</span> <span class="n">successors</span><span class="p">)</span>
+                <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">identifier</span><span class="p">)</span>
+                <span class="n">node_ids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">identifier</span><span class="p">)</span>
+        <span class="n">node_by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SugiyamaNode</span><span class="p">]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">node_by_id</span><span class="p">()</span>
+        <span class="n">strategy</span><span class="p">:</span> <span class="n">LayeringStrategy</span> <span class="o">=</span> <span class="n">_layering_strategy</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+        <span class="n">successors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">_ensure_adjacency</span><span class="p">(</span><span class="n">node_ids</span><span class="p">,</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">dag_successors</span><span class="p">)</span>
+        <span class="n">predecessors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">_ensure_adjacency</span><span class="p">(</span><span class="n">node_ids</span><span class="p">,</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">dag_predecessors</span><span class="p">)</span>
+        <span class="n">order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">_topological_order</span><span class="p">(</span><span class="n">node_ids</span><span class="p">,</span> <span class="n">successors</span><span class="p">,</span> <span class="n">predecessors</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">)</span>
+        <span class="n">pinned</span><span class="p">:</span> <span class="n">_PinnedNodes</span> <span class="o">=</span> <span class="n">_PinnedNodes</span><span class="p">(</span><span class="n">node_ids</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">,</span> <span class="n">successors</span><span class="p">,</span> <span class="n">predecessors</span><span class="p">)</span>
 
-        <span class="n">_apply_constraints</span><span class="p">(</span><span class="n">node_by_id</span><span class="p">,</span> <span class="n">layer_of</span><span class="p">,</span> <span class="n">order</span><span class="p">,</span> <span class="n">predecessors</span><span class="p">)</span>
+        <span class="n">layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">strategy</span> <span class="ow">in</span> <span class="p">(</span><span class="n">LayeringStrategy</span><span class="o">.</span><span class="n">NETWORK_SIMPLEX</span><span class="p">,</span> <span class="n">LayeringStrategy</span><span class="o">.</span><span class="n">INTERACTIVE</span><span class="p">):</span>
+            <span class="n">layer_of</span> <span class="o">=</span> <span class="n">_network_simplex_layers</span><span class="p">(</span><span class="n">node_ids</span><span class="p">,</span> <span class="n">_edge_multiplicity</span><span class="p">(</span><span class="n">context</span><span class="p">),</span> <span class="n">pinned</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">layer_of</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="k">if</span> <span class="n">layer_of</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># Longest path is the requested strategy, or the fallback when the</span>
+            <span class="c1"># acyclic data is incomplete.</span>
+            <span class="n">layer_of</span> <span class="o">=</span> <span class="n">_longest_path_layers</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">predecessors</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="n">_pin_outer_layers</span><span class="p">(</span><span class="n">layer_of</span><span class="p">,</span> <span class="n">pinned</span><span class="p">)</span>
+        <span class="n">_place_isolated_nodes</span><span class="p">(</span><span class="n">layer_of</span><span class="p">,</span> <span class="n">successors</span><span class="p">,</span> <span class="n">predecessors</span><span class="p">,</span> <span class="n">pinned</span><span class="p">)</span>
         <span class="n">normalized_layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">_normalize_layers</span><span class="p">(</span><span class="n">layer_of</span><span class="p">)</span>
 
         <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">topological_order</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
         <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">topological_order</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">order</span><span class="p">)</span>
         <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">layer_of</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
         <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">layer_of</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">normalized_layer_of</span><span class="p">)</span>
-        <span class="n">context</span><span class="o">.</span><span class="n">report</span><span class="o">.</span><span class="n">add_note</span><span class="p">(</span>
-            <span class="s2">&quot;Layering uses longest-path assignment, sink compaction, local node promotion, &quot;</span>
-            <span class="s2">&quot;basic layer constraints and layer normalization.&quot;</span><span class="p">,</span>
-        <span class="p">)</span></div>
+        <span class="n">context</span><span class="o">.</span><span class="n">report</span><span class="o">.</span><span class="n">add_note</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Layering (</span><span class="si">{</span><span class="n">strategy</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">) assigned </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">normalized_layer_of</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span><span class="si">}</span><span class="s2"> &quot;</span>
+                                <span class="sa">f</span><span class="s2">&quot;layer(s) to </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">node_ids</span><span class="p">)</span><span class="si">}</span><span class="s2"> node(s).&quot;</span><span class="p">)</span></div>
 </div>
 
 </pre></div>

@@ -21,6 +21,7 @@ from VeraGridEngine.Devices.Branches.wire import Wire
 from VeraGridEngine.Devices.Injections.generator import Generator
 from VeraGridEngine.Devices.Injections.load import Load
 from VeraGridEngine.Devices.Substation.bus import Bus
+from VeraGridEngine.Devices.Diagrams.block_diagram import BlockDiagramSignalPair
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Simulations.EMT.emt_driver import EmtSimulationDriver
 from VeraGridEngine.Simulations.EMT.emt_options import EmtOptions
@@ -284,8 +285,8 @@ def _run_rms_driver(grid: MultiCircuit) -> Tuple[RmsResults, RmsProblemDae]:
     :return: RMS results and built problem.
     :rtype: Tuple[RmsResults, RmsProblemDae]
     """
-    pf_results: Any = MultiCircuit.power_flow(grid, options=_build_pf_options()) if False else None
-    pf_results = __import__("VeraGridEngine.api", fromlist=["power_flow"]).power_flow(grid, options=_build_pf_options())
+    pf_results: Any = MultiCircuit.power_flow(grid, options=_build_pf_options(), scn_idx=0) if False else None
+    pf_results = __import__("VeraGridEngine.api", fromlist=["power_flow"]).power_flow(grid, options=_build_pf_options(), scn_idx=0)
     driver: RmsSimulationDriver = RmsSimulationDriver(grid=grid, options=_build_rms_options(), pf_results=pf_results)
     driver.run()
     if driver.results is None:
@@ -1038,8 +1039,8 @@ def test_empty_generic_nested_editor_contains_only_boundary_ports(
     try:
         node_types: List[str] = [node.tpe for node in editor.diagram.node_data.values()]
         assert len(node_types) == 4
-        assert node_types.count(BlockType.INPUT_CONN.name) == 3
-        assert node_types.count(BlockType.OUTPUT_CONN.name) == 1
+        assert node_types.count(BlockType.BLOCK_INPUT.name) == 3
+        assert node_types.count(BlockType.BLOCK_OUTPUT.name) == 1
         assert BlockType.GENERIC.name not in node_types
         assert all(node.device_uid != generic_block.uid for node in editor.diagram.node_data.values())
     finally:
@@ -1197,7 +1198,10 @@ def test_canvas_copy_paste_duplicates_signal_pair_output_without_arrows(
         assert connection_count_before_copy == 1
 
         # The To tag is the duplicable half of a signal pair. It must be
-        # copyable without selecting its associated From tag.
+        # copyable without selecting its associated From tag or consulting the
+        # runtime paired-items cache.
+        signal_input_item.paired_items = None
+        signal_output_item.paired_items = None
         editor.scene.clearSelection()
         signal_output_item.setSelected(True)
         editor.copy_selected_blocks()
@@ -1224,6 +1228,16 @@ def test_canvas_copy_paste_duplicates_signal_pair_output_without_arrows(
         assert pasted_output_item.pos() == source_position + QtCore.QPointF(30.0, 30.0)
         assert pasted_output_item.outputs[0].connections is None
         assert len(editor.diagram.con_data) == connection_count_before_copy
+
+        persisted_pair: BlockDiagramSignalPair | None = editor.diagram.get_signal_pair(
+            signal_pair_uid=input_block_uid,
+        )
+        assert persisted_pair is not None
+        assert persisted_pair.get_from_block_uid() == input_block_uid
+        assert persisted_pair.get_to_block_uids() == (
+            output_block_uid,
+            pasted_output_item.subsys.uid,
+        )
     finally:
         editor.prepare_to_delete()
         editor.close()

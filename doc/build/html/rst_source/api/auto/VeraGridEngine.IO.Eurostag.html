@@ -1,0 +1,850 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.Eurostag package &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.IO.Eurostag.Devices package" href="VeraGridEngine.IO.Eurostag.Devices.html" />
+    <link rel="prev" title="VeraGridEngine.IO package" href="VeraGridEngine.IO.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#veragridengine-setup-module">VeraGridEngine.setup module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.Eurostag package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.IO.Eurostag.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-io-eurostag-package">
+<h1>VeraGridEngine.IO.Eurostag package<a class="headerlink" href="#veragridengine-io-eurostag-package" title="Link to this heading"></a></h1>
+<section id="subpackages">
+<h2>Subpackages<a class="headerlink" href="#subpackages" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html">VeraGridEngine.IO.Eurostag.Devices package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#module-VeraGridEngine.IO.Eurostag.Devices.branch">VeraGridEngine.IO.Eurostag.Devices.branch module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagCouplingDevice"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagCouplingDevice.OPENING_CODE"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.OPENING_CODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagCouplingDevice.PARALLEL_INDEX"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.PARALLEL_INDEX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagCouplingDevice.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagCouplingDevice.RECEIVING_NODE"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.RECEIVING_NODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagCouplingDevice.SENDING_NODE"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.SENDING_NODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagCouplingDevice.code"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.code</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagCouplingDevice.name"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagCouplingDevice.opening_code"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.opening_code</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagCouplingDevice.parallel_index"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.parallel_index</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagCouplingDevice.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.parse_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagCouplingDevice.receiving_node"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.receiving_node</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagCouplingDevice.sending_node"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.sending_node</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine"><code class="docutils literal notranslate"><span class="pre">EurostagLine</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.OPENING_CODE"><code class="docutils literal notranslate"><span class="pre">EurostagLine.OPENING_CODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.PARALLEL_INDEX"><code class="docutils literal notranslate"><span class="pre">EurostagLine.PARALLEL_INDEX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagLine.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.RATED_APPARENT_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagLine.RATED_APPARENT_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.REACTANCE"><code class="docutils literal notranslate"><span class="pre">EurostagLine.REACTANCE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.RECEIVING_NODE"><code class="docutils literal notranslate"><span class="pre">EurostagLine.RECEIVING_NODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.RESISTANCE"><code class="docutils literal notranslate"><span class="pre">EurostagLine.RESISTANCE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.SEMI_SHUNT_CONDUCTANCE"><code class="docutils literal notranslate"><span class="pre">EurostagLine.SEMI_SHUNT_CONDUCTANCE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.SEMI_SHUNT_SUSCEPTANCE"><code class="docutils literal notranslate"><span class="pre">EurostagLine.SEMI_SHUNT_SUSCEPTANCE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.SENDING_NODE"><code class="docutils literal notranslate"><span class="pre">EurostagLine.SENDING_NODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.code"><code class="docutils literal notranslate"><span class="pre">EurostagLine.code</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.name"><code class="docutils literal notranslate"><span class="pre">EurostagLine.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.opening_code"><code class="docutils literal notranslate"><span class="pre">EurostagLine.opening_code</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.parallel_index"><code class="docutils literal notranslate"><span class="pre">EurostagLine.parallel_index</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagLine.parse_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.rated_apparent_power"><code class="docutils literal notranslate"><span class="pre">EurostagLine.rated_apparent_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.reactance"><code class="docutils literal notranslate"><span class="pre">EurostagLine.reactance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.receiving_node"><code class="docutils literal notranslate"><span class="pre">EurostagLine.receiving_node</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.resistance"><code class="docutils literal notranslate"><span class="pre">EurostagLine.resistance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.semi_shunt_conductance"><code class="docutils literal notranslate"><span class="pre">EurostagLine.semi_shunt_conductance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.semi_shunt_susceptance"><code class="docutils literal notranslate"><span class="pre">EurostagLine.semi_shunt_susceptance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine.sending_node"><code class="docutils literal notranslate"><span class="pre">EurostagLine.sending_node</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#module-VeraGridEngine.IO.Eurostag.Devices.eurostag_base">VeraGridEngine.IO.Eurostag.Devices.eurostag_base module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_base.clean_text"><code class="docutils literal notranslate"><span class="pre">clean_text()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_base.is_closed"><code class="docutils literal notranslate"><span class="pre">is_closed()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_base.read_text_with_fallback"><code class="docutils literal notranslate"><span class="pre">read_text_with_fallback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_base.slice_float"><code class="docutils literal notranslate"><span class="pre">slice_float()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_base.slice_int"><code class="docutils literal notranslate"><span class="pre">slice_int()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_base.slice_text"><code class="docutils literal notranslate"><span class="pre">slice_text()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#module-VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit">VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit.Sbase"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.Sbase</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit.capacitor_banks"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.capacitor_banks</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit.check_file_extension"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.check_file_extension()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit.coupling_devices"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.coupling_devices</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit.dta_file_name"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.dta_file_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit.dynamic_generators"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.dynamic_generators</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit.ech_file_name"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.ech_file_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit.general_parameters"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.general_parameters</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit.generators"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.generators</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit.lines"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.lines</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit.loads"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.loads</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit.logger"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.logger</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit.name"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit.nodes"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.nodes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit.read_files"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.read_files()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit.slack_buses"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.slack_buses</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit.type1_transformers"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.type1_transformers</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit.type8_transformers"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.type8_transformers</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#module-VeraGridEngine.IO.Eurostag.Devices.general_parameters">VeraGridEngine.IO.Eurostag.Devices.general_parameters module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.general_parameters.EurostagGeneralParameters"><code class="docutils literal notranslate"><span class="pre">EurostagGeneralParameters</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.general_parameters.EurostagGeneralParameters.BASE_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagGeneralParameters.BASE_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.general_parameters.EurostagGeneralParameters.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagGeneralParameters.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.general_parameters.EurostagGeneralParameters.base_power"><code class="docutils literal notranslate"><span class="pre">EurostagGeneralParameters.base_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.general_parameters.EurostagGeneralParameters.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagGeneralParameters.parse_line()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#module-VeraGridEngine.IO.Eurostag.Devices.generator">VeraGridEngine.IO.Eurostag.Devices.generator module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagDynamicGenerator"><code class="docutils literal notranslate"><span class="pre">EurostagDynamicGenerator</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagDynamicGenerator.NAME"><code class="docutils literal notranslate"><span class="pre">EurostagDynamicGenerator.NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagDynamicGenerator.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagDynamicGenerator.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagDynamicGenerator.RATED_APPARENT_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagDynamicGenerator.RATED_APPARENT_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagDynamicGenerator.ROW_COUNT"><code class="docutils literal notranslate"><span class="pre">EurostagDynamicGenerator.ROW_COUNT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagDynamicGenerator.from_lines"><code class="docutils literal notranslate"><span class="pre">EurostagDynamicGenerator.from_lines()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagDynamicGenerator.name"><code class="docutils literal notranslate"><span class="pre">EurostagDynamicGenerator.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagDynamicGenerator.rated_apparent_power"><code class="docutils literal notranslate"><span class="pre">EurostagDynamicGenerator.rated_apparent_power</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.ACTIVE_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.ACTIVE_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.BUS_NAME"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.BUS_NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.MAX_ACTIVE_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.MAX_ACTIVE_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.MAX_REACTIVE_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.MAX_REACTIVE_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.MIN_ACTIVE_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.MIN_ACTIVE_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.MIN_REACTIVE_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.MIN_REACTIVE_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.NAME"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.REACTIVE_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.REACTIVE_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.REACTIVE_SHARING_COEFFICIENT"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.REACTIVE_SHARING_COEFFICIENT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.REGULATED_NODE_NAME"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.REGULATED_NODE_NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.REGULATING_MODE"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.REGULATING_MODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.STATE"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.STATE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.TARGET_VOLTAGE"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.TARGET_VOLTAGE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.active_power"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.active_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.bus_name"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.bus_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.max_active_power"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.max_active_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.max_reactive_power"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.max_reactive_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.min_active_power"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.min_active_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.min_reactive_power"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.min_reactive_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.name"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.parse_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.reactive_power"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.reactive_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.reactive_sharing_coefficient"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.reactive_sharing_coefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.regulated_node_name"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.regulated_node_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.regulating_mode"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.regulating_mode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.state"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.state</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator.target_voltage"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.target_voltage</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#module-VeraGridEngine.IO.Eurostag.Devices.load">VeraGridEngine.IO.Eurostag.Devices.load module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagCapacitorBank"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagCapacitorBank.ACTIVE_LOSS_ON_STEP"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.ACTIVE_LOSS_ON_STEP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagCapacitorBank.BUS_NAME"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.BUS_NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagCapacitorBank.NAME"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagCapacitorBank.NUMBER_ACTIVE_STEPS"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.NUMBER_ACTIVE_STEPS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagCapacitorBank.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagCapacitorBank.REACTIVE_POWER_ON_STEP"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.REACTIVE_POWER_ON_STEP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagCapacitorBank.active_loss_on_step"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.active_loss_on_step</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagCapacitorBank.bus_name"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.bus_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagCapacitorBank.name"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagCapacitorBank.number_active_steps"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.number_active_steps</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagCapacitorBank.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.parse_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagCapacitorBank.reactive_power_on_step"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.reactive_power_on_step</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagLoad"><code class="docutils literal notranslate"><span class="pre">EurostagLoad</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagLoad.ACTIVE_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.ACTIVE_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagLoad.BUS_NAME"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.BUS_NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagLoad.NAME"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagLoad.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagLoad.REACTIVE_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.REACTIVE_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagLoad.STATE"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.STATE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagLoad.active_power"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.active_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagLoad.bus_name"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.bus_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagLoad.name"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagLoad.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.parse_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagLoad.reactive_power"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.reactive_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagLoad.state"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.state</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#module-VeraGridEngine.IO.Eurostag.Devices.node">VeraGridEngine.IO.Eurostag.Devices.node module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.node.EurostagNode"><code class="docutils literal notranslate"><span class="pre">EurostagNode</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.node.EurostagNode.AREA"><code class="docutils literal notranslate"><span class="pre">EurostagNode.AREA</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.node.EurostagNode.BASE_VOLTAGE"><code class="docutils literal notranslate"><span class="pre">EurostagNode.BASE_VOLTAGE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.node.EurostagNode.INITIAL_ANGLE"><code class="docutils literal notranslate"><span class="pre">EurostagNode.INITIAL_ANGLE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.node.EurostagNode.INITIAL_VOLTAGE"><code class="docutils literal notranslate"><span class="pre">EurostagNode.INITIAL_VOLTAGE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.node.EurostagNode.NAME"><code class="docutils literal notranslate"><span class="pre">EurostagNode.NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.node.EurostagNode.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagNode.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.node.EurostagNode.area"><code class="docutils literal notranslate"><span class="pre">EurostagNode.area</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.node.EurostagNode.base_voltage"><code class="docutils literal notranslate"><span class="pre">EurostagNode.base_voltage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.node.EurostagNode.initial_angle"><code class="docutils literal notranslate"><span class="pre">EurostagNode.initial_angle</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.node.EurostagNode.initial_voltage"><code class="docutils literal notranslate"><span class="pre">EurostagNode.initial_voltage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.node.EurostagNode.is_slack"><code class="docutils literal notranslate"><span class="pre">EurostagNode.is_slack</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.node.EurostagNode.name"><code class="docutils literal notranslate"><span class="pre">EurostagNode.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.node.EurostagNode.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagNode.parse_line()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#module-VeraGridEngine.IO.Eurostag.Devices.slack_bus">VeraGridEngine.IO.Eurostag.Devices.slack_bus module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.slack_bus.EurostagSlackBus"><code class="docutils literal notranslate"><span class="pre">EurostagSlackBus</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.slack_bus.EurostagSlackBus.NAME"><code class="docutils literal notranslate"><span class="pre">EurostagSlackBus.NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.slack_bus.EurostagSlackBus.PHASE_ANGLE"><code class="docutils literal notranslate"><span class="pre">EurostagSlackBus.PHASE_ANGLE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.slack_bus.EurostagSlackBus.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagSlackBus.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.slack_bus.EurostagSlackBus.name"><code class="docutils literal notranslate"><span class="pre">EurostagSlackBus.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.slack_bus.EurostagSlackBus.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagSlackBus.parse_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.slack_bus.EurostagSlackBus.phase_angle"><code class="docutils literal notranslate"><span class="pre">EurostagSlackBus.phase_angle</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#module-VeraGridEngine.IO.Eurostag.Devices.transformer">VeraGridEngine.IO.Eurostag.Devices.transformer module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.OPENING_CODE"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.OPENING_CODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.PARALLEL_INDEX"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.PARALLEL_INDEX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.RATED_APPARENT_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.RATED_APPARENT_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.REACTANCE"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.REACTANCE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.RECEIVING_NODE"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.RECEIVING_NODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.RESISTANCE"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.RESISTANCE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.SENDING_NODE"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.SENDING_NODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.TRANSFORMATION_RATIO"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.TRANSFORMATION_RATIO</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.code"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.code</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.name"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.opening_code"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.opening_code</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.parallel_index"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.parallel_index</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.parse_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.rated_apparent_power"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.rated_apparent_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.reactance"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.reactance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.receiving_node"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.receiving_node</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.resistance"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.resistance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.sending_node"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.sending_node</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer.transformation_ratio"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.transformation_ratio</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Tap"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Tap.LEAKAGE_IMPEDANCE"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.LEAKAGE_IMPEDANCE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Tap.PHASE_SHIFT_ANGLE"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.PHASE_SHIFT_ANGLE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Tap.RECEIVING_SIDE_VOLTAGE"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.RECEIVING_SIDE_VOLTAGE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Tap.SENDING_SIDE_VOLTAGE"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.SENDING_SIDE_VOLTAGE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Tap.TAP_NUMBER"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.TAP_NUMBER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Tap.leakage_impedance"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.leakage_impedance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Tap.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.parse_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Tap.phase_shift_angle"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.phase_shift_angle</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Tap.receiving_side_voltage"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.receiving_side_voltage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Tap.sending_side_voltage"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.sending_side_voltage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Tap.tap_number"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.tap_number</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.ACTIVE_FLUX_MAX"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.ACTIVE_FLUX_MAX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.ACTIVE_FLUX_MIN"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.ACTIVE_FLUX_MIN</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.COPPER_LOSSES"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.COPPER_LOSSES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.FIRST_MIN_LEN"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.FIRST_MIN_LEN</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.INITIAL_TAP_POSITION"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.INITIAL_TAP_POSITION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.IRON_LOSSES"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.IRON_LOSSES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.NOMINAL_TAP_NUMBER"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.NOMINAL_TAP_NUMBER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.NO_LOAD_CURRENT"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.NO_LOAD_CURRENT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.OPENING_CODE"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.OPENING_CODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.PARALLEL_INDEX"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.PARALLEL_INDEX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.RATED_APPARENT_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.RATED_APPARENT_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.RECEIVING_NODE"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.RECEIVING_NODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.REGULATED_NODE_NAME"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.REGULATED_NODE_NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.REGULATING_MODE"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.REGULATING_MODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.SATURATION_EXPONENT"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.SATURATION_EXPONENT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.SECOND_LEN"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.SECOND_LEN</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.SENDING_NODE"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.SENDING_NODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.TAP_LEN"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.TAP_LEN</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.VOLTAGE_TARGET"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.VOLTAGE_TARGET</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.active_flux_max"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.active_flux_max</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.active_flux_min"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.active_flux_min</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.add_tap"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.add_tap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.code"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.code</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.copper_losses"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.copper_losses</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.from_lines"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.from_lines()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.get_current_leakage_impedance"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.get_current_leakage_impedance()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.get_current_tap"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.get_current_tap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.get_nominal_tap"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.get_nominal_tap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.initial_tap_position"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.initial_tap_position</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.iron_losses"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.iron_losses</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.name"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.no_load_current"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.no_load_current</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.nominal_tap_number"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.nominal_tap_number</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.opening_code"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.opening_code</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.parallel_index"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.parallel_index</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.parse_first_line"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.parse_first_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.parse_second_line"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.parse_second_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.rated_apparent_power"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.rated_apparent_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.receiving_node"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.receiving_node</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.regulated_node_name"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.regulated_node_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.regulating_mode"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.regulating_mode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.saturation_exponent"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.saturation_exponent</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.sending_node"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.sending_node</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.taps"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.taps</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer.voltage_target"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.voltage_target</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#module-VeraGridEngine.IO.Eurostag.Devices">Module contents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCapacitorBank"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCapacitorBank.ACTIVE_LOSS_ON_STEP"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.ACTIVE_LOSS_ON_STEP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCapacitorBank.BUS_NAME"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.BUS_NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCapacitorBank.NAME"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCapacitorBank.NUMBER_ACTIVE_STEPS"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.NUMBER_ACTIVE_STEPS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCapacitorBank.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCapacitorBank.REACTIVE_POWER_ON_STEP"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.REACTIVE_POWER_ON_STEP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCapacitorBank.active_loss_on_step"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.active_loss_on_step</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCapacitorBank.bus_name"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.bus_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCapacitorBank.name"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCapacitorBank.number_active_steps"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.number_active_steps</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCapacitorBank.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.parse_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCapacitorBank.reactive_power_on_step"><code class="docutils literal notranslate"><span class="pre">EurostagCapacitorBank.reactive_power_on_step</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit.Sbase"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.Sbase</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit.capacitor_banks"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.capacitor_banks</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit.check_file_extension"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.check_file_extension()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit.coupling_devices"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.coupling_devices</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit.dta_file_name"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.dta_file_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit.dynamic_generators"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.dynamic_generators</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit.ech_file_name"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.ech_file_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit.general_parameters"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.general_parameters</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit.generators"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.generators</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit.lines"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.lines</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit.loads"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.loads</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit.logger"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.logger</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit.name"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit.nodes"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.nodes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit.read_files"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.read_files()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit.slack_buses"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.slack_buses</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit.type1_transformers"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.type1_transformers</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCircuit.type8_transformers"><code class="docutils literal notranslate"><span class="pre">EurostagCircuit.type8_transformers</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCouplingDevice"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCouplingDevice.OPENING_CODE"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.OPENING_CODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCouplingDevice.PARALLEL_INDEX"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.PARALLEL_INDEX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCouplingDevice.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCouplingDevice.RECEIVING_NODE"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.RECEIVING_NODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCouplingDevice.SENDING_NODE"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.SENDING_NODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCouplingDevice.code"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.code</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCouplingDevice.name"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCouplingDevice.opening_code"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.opening_code</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCouplingDevice.parallel_index"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.parallel_index</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCouplingDevice.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.parse_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCouplingDevice.receiving_node"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.receiving_node</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagCouplingDevice.sending_node"><code class="docutils literal notranslate"><span class="pre">EurostagCouplingDevice.sending_node</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagDynamicGenerator"><code class="docutils literal notranslate"><span class="pre">EurostagDynamicGenerator</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagDynamicGenerator.NAME"><code class="docutils literal notranslate"><span class="pre">EurostagDynamicGenerator.NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagDynamicGenerator.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagDynamicGenerator.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagDynamicGenerator.RATED_APPARENT_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagDynamicGenerator.RATED_APPARENT_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagDynamicGenerator.ROW_COUNT"><code class="docutils literal notranslate"><span class="pre">EurostagDynamicGenerator.ROW_COUNT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagDynamicGenerator.from_lines"><code class="docutils literal notranslate"><span class="pre">EurostagDynamicGenerator.from_lines()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagDynamicGenerator.name"><code class="docutils literal notranslate"><span class="pre">EurostagDynamicGenerator.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagDynamicGenerator.rated_apparent_power"><code class="docutils literal notranslate"><span class="pre">EurostagDynamicGenerator.rated_apparent_power</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGeneralParameters"><code class="docutils literal notranslate"><span class="pre">EurostagGeneralParameters</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGeneralParameters.BASE_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagGeneralParameters.BASE_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGeneralParameters.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagGeneralParameters.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGeneralParameters.base_power"><code class="docutils literal notranslate"><span class="pre">EurostagGeneralParameters.base_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGeneralParameters.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagGeneralParameters.parse_line()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.ACTIVE_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.ACTIVE_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.BUS_NAME"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.BUS_NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.MAX_ACTIVE_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.MAX_ACTIVE_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.MAX_REACTIVE_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.MAX_REACTIVE_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.MIN_ACTIVE_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.MIN_ACTIVE_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.MIN_REACTIVE_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.MIN_REACTIVE_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.NAME"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.REACTIVE_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.REACTIVE_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.REACTIVE_SHARING_COEFFICIENT"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.REACTIVE_SHARING_COEFFICIENT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.REGULATED_NODE_NAME"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.REGULATED_NODE_NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.REGULATING_MODE"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.REGULATING_MODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.STATE"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.STATE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.TARGET_VOLTAGE"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.TARGET_VOLTAGE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.active_power"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.active_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.bus_name"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.bus_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.max_active_power"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.max_active_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.max_reactive_power"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.max_reactive_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.min_active_power"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.min_active_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.min_reactive_power"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.min_reactive_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.name"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.parse_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.reactive_power"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.reactive_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.reactive_sharing_coefficient"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.reactive_sharing_coefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.regulated_node_name"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.regulated_node_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.regulating_mode"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.regulating_mode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.state"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.state</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagGenerator.target_voltage"><code class="docutils literal notranslate"><span class="pre">EurostagGenerator.target_voltage</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine"><code class="docutils literal notranslate"><span class="pre">EurostagLine</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.OPENING_CODE"><code class="docutils literal notranslate"><span class="pre">EurostagLine.OPENING_CODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.PARALLEL_INDEX"><code class="docutils literal notranslate"><span class="pre">EurostagLine.PARALLEL_INDEX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagLine.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.RATED_APPARENT_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagLine.RATED_APPARENT_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.REACTANCE"><code class="docutils literal notranslate"><span class="pre">EurostagLine.REACTANCE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.RECEIVING_NODE"><code class="docutils literal notranslate"><span class="pre">EurostagLine.RECEIVING_NODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.RESISTANCE"><code class="docutils literal notranslate"><span class="pre">EurostagLine.RESISTANCE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.SEMI_SHUNT_CONDUCTANCE"><code class="docutils literal notranslate"><span class="pre">EurostagLine.SEMI_SHUNT_CONDUCTANCE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.SEMI_SHUNT_SUSCEPTANCE"><code class="docutils literal notranslate"><span class="pre">EurostagLine.SEMI_SHUNT_SUSCEPTANCE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.SENDING_NODE"><code class="docutils literal notranslate"><span class="pre">EurostagLine.SENDING_NODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.code"><code class="docutils literal notranslate"><span class="pre">EurostagLine.code</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.name"><code class="docutils literal notranslate"><span class="pre">EurostagLine.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.opening_code"><code class="docutils literal notranslate"><span class="pre">EurostagLine.opening_code</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.parallel_index"><code class="docutils literal notranslate"><span class="pre">EurostagLine.parallel_index</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagLine.parse_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.rated_apparent_power"><code class="docutils literal notranslate"><span class="pre">EurostagLine.rated_apparent_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.reactance"><code class="docutils literal notranslate"><span class="pre">EurostagLine.reactance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.receiving_node"><code class="docutils literal notranslate"><span class="pre">EurostagLine.receiving_node</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.resistance"><code class="docutils literal notranslate"><span class="pre">EurostagLine.resistance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.semi_shunt_conductance"><code class="docutils literal notranslate"><span class="pre">EurostagLine.semi_shunt_conductance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.semi_shunt_susceptance"><code class="docutils literal notranslate"><span class="pre">EurostagLine.semi_shunt_susceptance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLine.sending_node"><code class="docutils literal notranslate"><span class="pre">EurostagLine.sending_node</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLoad"><code class="docutils literal notranslate"><span class="pre">EurostagLoad</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLoad.ACTIVE_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.ACTIVE_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLoad.BUS_NAME"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.BUS_NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLoad.NAME"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLoad.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLoad.REACTIVE_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.REACTIVE_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLoad.STATE"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.STATE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLoad.active_power"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.active_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLoad.bus_name"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.bus_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLoad.name"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLoad.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.parse_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLoad.reactive_power"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.reactive_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagLoad.state"><code class="docutils literal notranslate"><span class="pre">EurostagLoad.state</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagNode"><code class="docutils literal notranslate"><span class="pre">EurostagNode</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagNode.AREA"><code class="docutils literal notranslate"><span class="pre">EurostagNode.AREA</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagNode.BASE_VOLTAGE"><code class="docutils literal notranslate"><span class="pre">EurostagNode.BASE_VOLTAGE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagNode.INITIAL_ANGLE"><code class="docutils literal notranslate"><span class="pre">EurostagNode.INITIAL_ANGLE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagNode.INITIAL_VOLTAGE"><code class="docutils literal notranslate"><span class="pre">EurostagNode.INITIAL_VOLTAGE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagNode.NAME"><code class="docutils literal notranslate"><span class="pre">EurostagNode.NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagNode.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagNode.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagNode.area"><code class="docutils literal notranslate"><span class="pre">EurostagNode.area</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagNode.base_voltage"><code class="docutils literal notranslate"><span class="pre">EurostagNode.base_voltage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagNode.initial_angle"><code class="docutils literal notranslate"><span class="pre">EurostagNode.initial_angle</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagNode.initial_voltage"><code class="docutils literal notranslate"><span class="pre">EurostagNode.initial_voltage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagNode.is_slack"><code class="docutils literal notranslate"><span class="pre">EurostagNode.is_slack</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagNode.name"><code class="docutils literal notranslate"><span class="pre">EurostagNode.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagNode.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagNode.parse_line()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagSlackBus"><code class="docutils literal notranslate"><span class="pre">EurostagSlackBus</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagSlackBus.NAME"><code class="docutils literal notranslate"><span class="pre">EurostagSlackBus.NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagSlackBus.PHASE_ANGLE"><code class="docutils literal notranslate"><span class="pre">EurostagSlackBus.PHASE_ANGLE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagSlackBus.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagSlackBus.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagSlackBus.name"><code class="docutils literal notranslate"><span class="pre">EurostagSlackBus.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagSlackBus.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagSlackBus.parse_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagSlackBus.phase_angle"><code class="docutils literal notranslate"><span class="pre">EurostagSlackBus.phase_angle</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.OPENING_CODE"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.OPENING_CODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.PARALLEL_INDEX"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.PARALLEL_INDEX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.RATED_APPARENT_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.RATED_APPARENT_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.REACTANCE"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.REACTANCE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.RECEIVING_NODE"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.RECEIVING_NODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.RESISTANCE"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.RESISTANCE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.SENDING_NODE"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.SENDING_NODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.TRANSFORMATION_RATIO"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.TRANSFORMATION_RATIO</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.code"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.code</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.name"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.opening_code"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.opening_code</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.parallel_index"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.parallel_index</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.parse_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.rated_apparent_power"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.rated_apparent_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.reactance"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.reactance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.receiving_node"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.receiving_node</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.resistance"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.resistance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.sending_node"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.sending_node</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType1Transformer.transformation_ratio"><code class="docutils literal notranslate"><span class="pre">EurostagType1Transformer.transformation_ratio</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Tap"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Tap.LEAKAGE_IMPEDANCE"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.LEAKAGE_IMPEDANCE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Tap.PHASE_SHIFT_ANGLE"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.PHASE_SHIFT_ANGLE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Tap.RECEIVING_SIDE_VOLTAGE"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.RECEIVING_SIDE_VOLTAGE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Tap.SENDING_SIDE_VOLTAGE"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.SENDING_SIDE_VOLTAGE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Tap.TAP_NUMBER"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.TAP_NUMBER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Tap.leakage_impedance"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.leakage_impedance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Tap.parse_line"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.parse_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Tap.phase_shift_angle"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.phase_shift_angle</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Tap.receiving_side_voltage"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.receiving_side_voltage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Tap.sending_side_voltage"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.sending_side_voltage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Tap.tap_number"><code class="docutils literal notranslate"><span class="pre">EurostagType8Tap.tap_number</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.ACTIVE_FLUX_MAX"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.ACTIVE_FLUX_MAX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.ACTIVE_FLUX_MIN"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.ACTIVE_FLUX_MIN</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.COPPER_LOSSES"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.COPPER_LOSSES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.FIRST_MIN_LEN"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.FIRST_MIN_LEN</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.INITIAL_TAP_POSITION"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.INITIAL_TAP_POSITION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.IRON_LOSSES"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.IRON_LOSSES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.NOMINAL_TAP_NUMBER"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.NOMINAL_TAP_NUMBER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.NO_LOAD_CURRENT"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.NO_LOAD_CURRENT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.OPENING_CODE"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.OPENING_CODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.PARALLEL_INDEX"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.PARALLEL_INDEX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.PREFIX"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.PREFIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.RATED_APPARENT_POWER"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.RATED_APPARENT_POWER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.RECEIVING_NODE"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.RECEIVING_NODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.REGULATED_NODE_NAME"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.REGULATED_NODE_NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.REGULATING_MODE"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.REGULATING_MODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.SATURATION_EXPONENT"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.SATURATION_EXPONENT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.SECOND_LEN"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.SECOND_LEN</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.SENDING_NODE"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.SENDING_NODE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.TAP_LEN"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.TAP_LEN</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.VOLTAGE_TARGET"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.VOLTAGE_TARGET</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.active_flux_max"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.active_flux_max</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.active_flux_min"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.active_flux_min</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.add_tap"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.add_tap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.code"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.code</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.copper_losses"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.copper_losses</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.from_lines"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.from_lines()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.get_current_leakage_impedance"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.get_current_leakage_impedance()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.get_current_tap"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.get_current_tap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.get_nominal_tap"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.get_nominal_tap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.initial_tap_position"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.initial_tap_position</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.iron_losses"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.iron_losses</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.name"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.no_load_current"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.no_load_current</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.nominal_tap_number"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.nominal_tap_number</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.opening_code"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.opening_code</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.parallel_index"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.parallel_index</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.parse_first_line"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.parse_first_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.parse_second_line"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.parse_second_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.rated_apparent_power"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.rated_apparent_power</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.receiving_node"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.receiving_node</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.regulated_node_name"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.regulated_node_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.regulating_mode"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.regulating_mode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.saturation_exponent"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.saturation_exponent</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.sending_node"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.sending_node</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.taps"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.taps</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.EurostagType8Transformer.voltage_target"><code class="docutils literal notranslate"><span class="pre">EurostagType8Transformer.voltage_target</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.IO.Eurostag.eurostag_parser">
+<span id="veragridengine-io-eurostag-eurostag-parser-module"></span><h2>VeraGridEngine.IO.Eurostag.eurostag_parser module<a class="headerlink" href="#module-VeraGridEngine.IO.Eurostag.eurostag_parser" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.eurostag_parser.open_eurostag">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.Eurostag.eurostag_parser.</span></span><span class="sig-name descname"><span class="pre">open_eurostag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">files:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">~typing.Iterable[str],</span> <span class="pre">logger:</span> <span class="pre">~VeraGridEngine.basic_structures.Logger</span> <span class="pre">=</span> <span class="pre">&lt;VeraGridEngine.basic_structures.Logger</span> <span class="pre">object&gt;</span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/Eurostag/eurostag_parser.html#open_eurostag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.eurostag_parser.open_eurostag" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.eurostag_parser.resolve_eurostag_files">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.Eurostag.eurostag_parser.</span></span><span class="sig-name descname"><span class="pre">resolve_eurostag_files</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">files</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Path</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Path</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/Eurostag/eurostag_parser.html#resolve_eurostag_files"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.eurostag_parser.resolve_eurostag_files" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.Eurostag.eurostag_to_veragrid">
+<span id="veragridengine-io-eurostag-eurostag-to-veragrid-module"></span><h2>VeraGridEngine.IO.Eurostag.eurostag_to_veragrid module<a class="headerlink" href="#module-VeraGridEngine.IO.Eurostag.eurostag_to_veragrid" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.eurostag_to_veragrid.eurostag_to_veragrid">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.Eurostag.eurostag_to_veragrid.</span></span><span class="sig-name descname"><span class="pre">eurostag_to_veragrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eurostag_grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit" title="VeraGridEngine.IO.Eurostag.Devices.eurostag_circuit.EurostagCircuit"><span class="pre">EurostagCircuit</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;VeraGridEngine.basic_structures.Logger</span> <span class="pre">object&gt;</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.html#VeraGridEngine.Devices.multi_circuit.MultiCircuit" title="VeraGridEngine.Devices.multi_circuit.MultiCircuit"><span class="pre">MultiCircuit</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/Eurostag/eurostag_to_veragrid.html#eurostag_to_veragrid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.eurostag_to_veragrid.eurostag_to_veragrid" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.Eurostag">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.IO.Eurostag" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.Eurostag.</span></span><span class="sig-name descname"><span class="pre">EurostagCircuit</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/Eurostag/Devices/eurostag_circuit.html#EurostagCircuit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Eurostag circuit container class.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit.Sbase">
+<span class="sig-name descname"><span class="pre">Sbase</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit.Sbase" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit.capacitor_banks">
+<span class="sig-name descname"><span class="pre">capacitor_banks</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagCapacitorBank" title="VeraGridEngine.IO.Eurostag.Devices.load.EurostagCapacitorBank"><span class="pre">EurostagCapacitorBank</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit.capacitor_banks" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit.check_file_extension">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">check_file_extension</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/Eurostag/Devices/eurostag_circuit.html#EurostagCircuit.check_file_extension"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit.check_file_extension" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit.coupling_devices">
+<span class="sig-name descname"><span class="pre">coupling_devices</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagCouplingDevice" title="VeraGridEngine.IO.Eurostag.Devices.branch.EurostagCouplingDevice"><span class="pre">EurostagCouplingDevice</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit.coupling_devices" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit.dta_file_name">
+<span class="sig-name descname"><span class="pre">dta_file_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit.dta_file_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit.dynamic_generators">
+<span class="sig-name descname"><span class="pre">dynamic_generators</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagDynamicGenerator" title="VeraGridEngine.IO.Eurostag.Devices.generator.EurostagDynamicGenerator"><span class="pre">EurostagDynamicGenerator</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit.dynamic_generators" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit.ech_file_name">
+<span class="sig-name descname"><span class="pre">ech_file_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit.ech_file_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit.general_parameters">
+<span class="sig-name descname"><span class="pre">general_parameters</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.general_parameters.EurostagGeneralParameters" title="VeraGridEngine.IO.Eurostag.Devices.general_parameters.EurostagGeneralParameters"><span class="pre">EurostagGeneralParameters</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit.general_parameters" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit.generators">
+<span class="sig-name descname"><span class="pre">generators</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator" title="VeraGridEngine.IO.Eurostag.Devices.generator.EurostagGenerator"><span class="pre">EurostagGenerator</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit.generators" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit.lines">
+<span class="sig-name descname"><span class="pre">lines</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine" title="VeraGridEngine.IO.Eurostag.Devices.branch.EurostagLine"><span class="pre">EurostagLine</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit.lines" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit.loads">
+<span class="sig-name descname"><span class="pre">loads</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.load.EurostagLoad" title="VeraGridEngine.IO.Eurostag.Devices.load.EurostagLoad"><span class="pre">EurostagLoad</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit.loads" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit.logger">
+<span class="sig-name descname"><span class="pre">logger</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit.logger" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit.nodes">
+<span class="sig-name descname"><span class="pre">nodes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.node.EurostagNode" title="VeraGridEngine.IO.Eurostag.Devices.node.EurostagNode"><span class="pre">EurostagNode</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit.nodes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit.read_files">
+<span class="sig-name descname"><span class="pre">read_files</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ech_file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dta_file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/Eurostag/Devices/eurostag_circuit.html#EurostagCircuit.read_files"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit.read_files" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit.slack_buses">
+<span class="sig-name descname"><span class="pre">slack_buses</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.slack_bus.EurostagSlackBus" title="VeraGridEngine.IO.Eurostag.Devices.slack_bus.EurostagSlackBus"><span class="pre">EurostagSlackBus</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit.slack_buses" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit.type1_transformers">
+<span class="sig-name descname"><span class="pre">type1_transformers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer" title="VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType1Transformer"><span class="pre">EurostagType1Transformer</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit.type1_transformers" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.EurostagCircuit.type8_transformers">
+<span class="sig-name descname"><span class="pre">type8_transformers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.Eurostag.Devices.html#VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer" title="VeraGridEngine.IO.Eurostag.Devices.transformer.EurostagType8Transformer"><span class="pre">EurostagType8Transformer</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.EurostagCircuit.type8_transformers" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.Eurostag.open_eurostag">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.Eurostag.</span></span><span class="sig-name descname"><span class="pre">open_eurostag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">files:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">~typing.Iterable[str],</span> <span class="pre">logger:</span> <span class="pre">~VeraGridEngine.basic_structures.Logger</span> <span class="pre">=</span> <span class="pre">&lt;VeraGridEngine.basic_structures.Logger</span> <span class="pre">object&gt;</span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/Eurostag/eurostag_parser.html#open_eurostag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.Eurostag.open_eurostag" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.IO.html" class="btn btn-neutral float-left" title="VeraGridEngine.IO package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.IO.Eurostag.Devices.html" class="btn btn-neutral float-right" title="VeraGridEngine.IO.Eurostag.Devices package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

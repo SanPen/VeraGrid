@@ -1,0 +1,348 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.sienna.devices.dynamics package &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component package" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.html" />
+    <link rel="prev" title="VeraGridEngine.IO.sienna.devices.core.topology package" href="VeraGridEngine.IO.sienna.devices.core.topology.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#veragridengine-setup-module">VeraGridEngine.setup module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.sienna.html">VeraGridEngine.IO.sienna package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.sienna.devices.html">VeraGridEngine.IO.sienna.devices package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.sienna.devices.dynamics package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.IO.sienna.devices.dynamics.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-io-sienna-devices-dynamics-package">
+<h1>VeraGridEngine.IO.sienna.devices.dynamics package<a class="headerlink" href="#veragridengine-io-sienna-devices-dynamics-package" title="Link to this heading"></a></h1>
+<section id="subpackages">
+<h2>Subpackages<a class="headerlink" href="#subpackages" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.html">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.avr_fixed">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.avr_fixed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.avr_simple">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.avr_simple module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.avr_type_i">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.avr_type_i module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.avr_type_ii">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.avr_type_ii module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esac1_a">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esac1_a module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esac6_a">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esac6_a module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esac8_b">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esac8_b module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esdc1_a">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esdc1_a module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esdc2_a">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esdc2_a module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esst1_a">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esst1_a module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esst4_b">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.esst4_b module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.ex4_vsa">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.ex4_vsa module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.exac1">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.exac1 module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.exac1_a">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.exac1_a module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.exac2">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.exac2 module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.expic1">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.expic1 module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.exst1">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.exst1 module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.ieeet1">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.ieeet1 module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.scrx">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.scrx module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.sexs">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.sexs module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.st6_b">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.st6_b module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.st8_c">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.st8_c module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.avr">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.html">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.anderson_fouad_machine">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.anderson_fouad_machine module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.base_machine">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.base_machine module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.full_machine">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.full_machine module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.marconato_machine">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.marconato_machine module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.one_d_one_q_machine">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.one_d_one_q_machine module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.round_rotor_exponential">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.round_rotor_exponential module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.round_rotor_machine">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.round_rotor_machine module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.round_rotor_quadratic">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.round_rotor_quadratic module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.salient_pole_exponential">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.salient_pole_exponential module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.salient_pole_machine">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.salient_pole_machine module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.salient_pole_quadratic">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.salient_pole_quadratic module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.sauer_pai_machine">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.sauer_pai_machine module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.simple_af_machine">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.simple_af_machine module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.simple_full_machine">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.simple_full_machine module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.simple_marconato_machine">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.simple_marconato_machine module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.machine">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.html">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.ieeest">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.ieeest module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.pss2_a">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.pss2_a module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.pss2_b">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.pss2_b module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.pss2_c">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.pss2_c module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.pss_fixed">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.pss_fixed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.pss_simple">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.pss_simple module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.stab1">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.stab1 module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.pss">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.shaft.html">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.shaft package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.shaft.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.shaft.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.shaft.five_mass_shaft">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.shaft.five_mass_shaft module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.shaft.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.shaft.single_mass">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.shaft.single_mass module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.shaft.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.shaft">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.html">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.degov">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.degov module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.degov1">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.degov1 module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.gas_tg">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.gas_tg module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.general_gov_model">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.general_gov_model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.hydro_turbine_gov">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.hydro_turbine_gov module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.ieee_turbine_gov1">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.ieee_turbine_gov1 module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.pidgov">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.pidgov module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.steam_turbine_gov1">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.steam_turbine_gov1 module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.tg_fixed">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.tg_fixed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.tg_simple">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.tg_simple module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.tg_type_i">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.tg_type_i module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.tg_type_ii">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.tg_type_ii module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.wpidhy">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.wpidhy module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.turbine_gov">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.html">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.converter.html">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.converter package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.converter.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.converter.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.converter.average_converter">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.converter.average_converter module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.converter.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.converter.renewable_energy_converter_type_a">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.converter.renewable_energy_converter_type_a module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.converter.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.converter.renewable_energy_voltage_converter_type_a">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.converter.renewable_energy_voltage_converter_type_a module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.converter.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.converter">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.dc_source.html">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.dc_source package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.dc_source.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.dc_source.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.dc_source.fixed_dc_source">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.dc_source.fixed_dc_source module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.dc_source.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.dc_source.zero_order_bess">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.dc_source.zero_order_bess module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.dc_source.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.dc_source">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.filter.html">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.filter package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.filter.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.filter.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.filter.lc_filter">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.filter.lc_filter module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.filter.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.filter.lcl_filter">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.filter.lcl_filter module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.filter.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.filter.rl_filter">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.filter.rl_filter module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.filter.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.filter">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.frequency_estimator.html">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.frequency_estimator package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.frequency_estimator.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.frequency_estimator.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.frequency_estimator.fixed_frequency">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.frequency_estimator.fixed_frequency module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.frequency_estimator.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.frequency_estimator.kaura_pll">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.frequency_estimator.kaura_pll module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.frequency_estimator.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.frequency_estimator.reduced_order_pll">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.frequency_estimator.reduced_order_pll module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.frequency_estimator.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.frequency_estimator">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control.html">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control.current_mode_control">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control.current_mode_control module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control.re_current_control_b">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control.re_current_control_b module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control.voltage_mode_control">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control.voltage_mode_control module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.html">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.html">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.hybrid_output_current_limiter">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.hybrid_output_current_limiter module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.instantaneous_output_current_limiter">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.instantaneous_output_current_limiter module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.magnitude_output_current_limiter">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.magnitude_output_current_limiter module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.priority_output_current_limiter">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.priority_output_current_limiter module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.saturation_output_current_limiter">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.saturation_output_current_limiter module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.html#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.dynamics">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.dynamics" title="Link to this heading"></a></h2>
+<p>Sienna Dynamics schema objects.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.IO.sienna.devices.core.topology.html" class="btn btn-neutral float-left" title="VeraGridEngine.IO.sienna.devices.core.topology package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component.html" class="btn btn-neutral float-right" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_generator_component package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

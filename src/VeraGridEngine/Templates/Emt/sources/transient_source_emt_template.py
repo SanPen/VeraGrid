@@ -9,12 +9,12 @@ from typing import Dict, List
 
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
-from VeraGridEngine.Templates.Emt.sources.source_emt_template import _build_external_mapping
-from VeraGridEngine.Templates.Emt.sources.source_emt_template import _build_source_template_name
-from VeraGridEngine.Templates.Emt.sources.source_emt_template import _get_active_nabc_labels
-from VeraGridEngine.Templates.Emt.sources.source_emt_template import _get_current_reference
-from VeraGridEngine.Templates.Emt.sources.source_emt_template import _get_voltage_reference
-from VeraGridEngine.Templates.template_catalogue import TemplateDefinition, TemplateProp
+from VeraGridEngine.Templates.Emt.sources.source_emt_template import build_external_mapping
+from VeraGridEngine.Templates.Emt.sources.source_emt_template import build_source_template_name
+from VeraGridEngine.Templates.Emt.sources.source_emt_template import get_active_nabc_labels
+from VeraGridEngine.Templates.Emt.sources.source_emt_template import get_current_reference
+from VeraGridEngine.Templates.Emt.sources.source_emt_template import get_voltage_reference
+from VeraGridEngine.Templates.template_types import TemplateDefinition, TemplateProp
 from VeraGridEngine.Utils.Symbolic.block import Expr, Var
 from VeraGridEngine.Utils.Symbolic import symbolic as sym
 from VeraGridEngine.Utils.Symbolic.symbolic import CmpOp, Comparison
@@ -190,8 +190,8 @@ def _build_current_source_template_from_waveform(vf: VarFactory,
     :param name: Symbolic block name.
     :return: Configured EMT template.
     """
-    active_labels: List[str] = _get_active_nabc_labels(phN=phN, phA=phA, phB=phB, phC=phC)
-    resolved_name: str = _build_source_template_name(name, phN, phA, phB, phC, name)
+    active_labels: List[str] = get_active_nabc_labels(phN=phN, phA=phA, phB=phB, phC=phC)
+    resolved_name: str = build_source_template_name(name, phN, phA, phB, phC, name)
     template: EmtModelTemplate = EmtModelTemplate()
     template.tpe = DeviceType.GeneratorDevice
     template.name = resolved_name
@@ -206,8 +206,8 @@ def _build_current_source_template_from_waveform(vf: VarFactory,
     phase_label: str
 
     for phase_label in active_labels:
-        voltage_var: Var = vf.add_var(name=f"v_{phase_label}", reference=_get_voltage_reference(phase_label))
-        current_var: Var = vf.add_var(name=f"i_{phase_label}", reference=_get_current_reference(phase_label))
+        voltage_var: Var = vf.add_var(name=f"v_{phase_label}", reference=get_voltage_reference(phase_label))
+        current_var: Var = vf.add_var(name=f"i_{phase_label}", reference=get_current_reference(phase_label))
         voltage_vars[phase_label] = voltage_var
         current_vars[phase_label] = current_var
         in_vars.append(voltage_var)
@@ -220,7 +220,7 @@ def _build_current_source_template_from_waveform(vf: VarFactory,
     template.block.algebraic_vars = algebraic_vars
     template.block.algebraic_eqs = algebraic_eqs
     template.block.out_vars = out_vars
-    template.block.external_mapping = _build_external_mapping(voltage_vars, current_vars)
+    template.block.external_mapping = build_external_mapping(voltage_vars, current_vars)
     return template
 
 
@@ -245,8 +245,8 @@ def _build_voltage_source_template_from_waveform(vf: VarFactory,
     :param name: Symbolic block name.
     :return: Configured EMT template.
     """
-    active_labels: List[str] = _get_active_nabc_labels(phN=phN, phA=phA, phB=phB, phC=phC)
-    resolved_name: str = _build_source_template_name(name, phN, phA, phB, phC, name)
+    active_labels: List[str] = get_active_nabc_labels(phN=phN, phA=phA, phB=phB, phC=phC)
+    resolved_name: str = build_source_template_name(name, phN, phA, phB, phC, name)
     template: EmtModelTemplate = EmtModelTemplate()
     template.tpe = DeviceType.GeneratorDevice
     template.name = resolved_name
@@ -261,8 +261,8 @@ def _build_voltage_source_template_from_waveform(vf: VarFactory,
     phase_label: str
 
     for phase_label in active_labels:
-        voltage_var: Var = vf.add_var(name=f"v_{phase_label}", reference=_get_voltage_reference(phase_label))
-        current_var: Var = vf.add_var(name=f"i_{phase_label}", reference=_get_current_reference(phase_label))
+        voltage_var: Var = vf.add_var(name=f"v_{phase_label}", reference=get_voltage_reference(phase_label))
+        current_var: Var = vf.add_var(name=f"i_{phase_label}", reference=get_current_reference(phase_label))
         voltage_vars[phase_label] = voltage_var
         current_vars[phase_label] = current_var
         in_vars.append(voltage_var)
@@ -275,7 +275,7 @@ def _build_voltage_source_template_from_waveform(vf: VarFactory,
     template.block.algebraic_vars = algebraic_vars
     template.block.algebraic_eqs = algebraic_eqs
     template.block.out_vars = out_vars
-    template.block.external_mapping = _build_external_mapping(voltage_vars, current_vars)
+    template.block.external_mapping = build_external_mapping(voltage_vars, current_vars)
     return template
 
 
@@ -335,7 +335,7 @@ def get_step_current_source_emt_template(vf: VarFactory,
     :param name: Optional symbolic block name.
     :return: Configured EMT template.
     """
-    resolved_name: str = _build_source_template_name("step_current_source_emt", phN, phA, phB, phC, name)
+    resolved_name: str = build_source_template_name("step_current_source_emt", phN, phA, phB, phC, name)
     template = EmtModelTemplate()
     template.tpe = DeviceType.GeneratorDevice
     template.name = resolved_name
@@ -420,7 +420,7 @@ def get_step_voltage_source_emt_template(vf: VarFactory,
     :param name: Optional symbolic block name.
     :return: Configured EMT template.
     """
-    resolved_name: str = _build_source_template_name("step_voltage_source_emt", phN, phA, phB, phC, name)
+    resolved_name: str = build_source_template_name("step_voltage_source_emt", phN, phA, phB, phC, name)
     template = EmtModelTemplate()
     template.tpe = DeviceType.GeneratorDevice
     template.name = resolved_name
@@ -495,7 +495,7 @@ def get_ramp_current_source_emt_template(vf: VarFactory,
     """
     Build one phase-selective EMT ramp current source.
     """
-    resolved_name: str = _build_source_template_name("ramp_current_source_emt", phN, phA, phB, phC, name)
+    resolved_name: str = build_source_template_name("ramp_current_source_emt", phN, phA, phB, phC, name)
     template = EmtModelTemplate()
     template.tpe = DeviceType.GeneratorDevice
     template.name = resolved_name
@@ -573,7 +573,7 @@ def get_ramp_voltage_source_emt_template(vf: VarFactory,
     """
     Build one phase-selective EMT ramp voltage source.
     """
-    resolved_name: str = _build_source_template_name("ramp_voltage_source_emt", phN, phA, phB, phC, name)
+    resolved_name: str = build_source_template_name("ramp_voltage_source_emt", phN, phA, phB, phC, name)
     template = EmtModelTemplate()
     template.tpe = DeviceType.GeneratorDevice
     template.name = resolved_name
@@ -650,7 +650,7 @@ def get_double_exponential_current_source_emt_template(vf: VarFactory,
     """
     Build one phase-selective EMT double-exponential current source.
     """
-    resolved_name: str = _build_source_template_name("double_exponential_current_source_emt", phN, phA, phB, phC, name)
+    resolved_name: str = build_source_template_name("double_exponential_current_source_emt", phN, phA, phB, phC, name)
     template = EmtModelTemplate()
     template.tpe = DeviceType.GeneratorDevice
     template.name = resolved_name
@@ -728,7 +728,7 @@ def get_heidler_current_source_emt_template(vf: VarFactory,
     """
     Build one phase-selective EMT Heidler current source.
     """
-    resolved_name: str = _build_source_template_name("heidler_current_source_emt", phN, phA, phB, phC, name)
+    resolved_name: str = build_source_template_name("heidler_current_source_emt", phN, phA, phB, phC, name)
     template = EmtModelTemplate()
     template.tpe = DeviceType.GeneratorDevice
     template.name = resolved_name
@@ -820,7 +820,7 @@ def get_cigre_surge_current_source_emt_template(vf: VarFactory,
     """
     Build one phase-selective EMT CIGRE surge current source.
     """
-    resolved_name: str = _build_source_template_name("cigre_surge_current_source_emt", phN, phA, phB, phC, name)
+    resolved_name: str = build_source_template_name("cigre_surge_current_source_emt", phN, phA, phB, phC, name)
     template = EmtModelTemplate()
     template.tpe = DeviceType.GeneratorDevice
     template.name = resolved_name

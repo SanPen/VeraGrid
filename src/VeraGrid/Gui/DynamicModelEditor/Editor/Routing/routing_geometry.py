@@ -5,7 +5,10 @@
 
 from __future__ import annotations
 
+import math
+
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_elements import RoutingPoint
+from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_policy import RoutingGridRounding
 from VeraGridEngine.enumerations import RoutingPortSide
 from VeraGridEngine.enumerations import RoutingAxis
 
@@ -39,6 +42,14 @@ class RoutingGeometry:
         self._numerical_epsilon: float = 1.0e-9
         self._visual_alignment_threshold: float = 3.0
         self._port_stub_length: float = 8.0
+
+    def get_numerical_epsilon(self) -> float:
+        """
+        Return the tolerance below which two coordinates are the same number.
+
+        :return: Numerical epsilon.
+        """
+        return self._numerical_epsilon
 
     def get_visual_alignment_threshold(self) -> float:
         """
@@ -89,22 +100,59 @@ class RoutingGeometry:
             self,
             stub_position: RoutingPoint,
             port_side: RoutingPortSide,
+            grid_spacing: float | None = None,
     ) -> RoutingPoint:
         """
         Build the default straight continuation beyond one fixed port stub.
 
         The continuation uses the same direction and construction length as
         the stub. It provides movable route geometry without requiring the
-        fixed PORT -> STUB attachment itself to stretch.
+        fixed PORT -> STUB attachment itself to stretch. With a grid, the
+        continuation is pushed outwards to the next grid line: it is where the
+        route may first turn, so every route built from it starts on the grid.
 
         :param stub_position: Fixed endpoint of the port stub.
         :param port_side: Physical side defining the outward direction.
+        :param grid_spacing: Diagram grid spacing, or ``None`` without a grid.
         :return: Default continuation endpoint.
         """
-        return self.build_port_stub_point(
+        continuation_point: RoutingPoint = self.build_port_stub_point(
             port_position=stub_position,
             port_side=port_side,
         )
+        if port_side == RoutingPortSide.LEFT:
+            continuation_point.set_x(self.snap_to_grid(value=continuation_point.get_x(), grid_spacing=grid_spacing,
+                                                       rounding=RoutingGridRounding.DOWN))
+        elif port_side == RoutingPortSide.RIGHT:
+            continuation_point.set_x(self.snap_to_grid(value=continuation_point.get_x(), grid_spacing=grid_spacing,
+                                                       rounding=RoutingGridRounding.UP))
+        elif port_side == RoutingPortSide.TOP:
+            continuation_point.set_y(self.snap_to_grid(value=continuation_point.get_y(), grid_spacing=grid_spacing,
+                                                       rounding=RoutingGridRounding.DOWN))
+        else:
+            continuation_point.set_y(self.snap_to_grid(value=continuation_point.get_y(), grid_spacing=grid_spacing,
+                                                       rounding=RoutingGridRounding.UP))
+        return continuation_point
+
+    def snap_to_grid(self, value: float, grid_spacing: float | None, rounding: RoutingGridRounding) -> float:
+        """
+        Move one coordinate onto the diagram grid.
+
+        :param value: Coordinate to snap.
+        :param grid_spacing: Diagram grid spacing, or ``None`` without a grid.
+        :param rounding: Grid line to choose relative to the coordinate.
+        :return: Snapped coordinate, or the original one without a grid.
+        """
+        if grid_spacing is None:
+            return value
+        elif rounding == RoutingGridRounding.DOWN:
+            # The epsilon keeps a coordinate already on a grid line, up to
+            # floating-point noise, on that same line.
+            return math.floor(value / grid_spacing + self._numerical_epsilon) * grid_spacing
+        elif rounding == RoutingGridRounding.UP:
+            return math.ceil(value / grid_spacing - self._numerical_epsilon) * grid_spacing
+        else:
+            return round(value / grid_spacing) * grid_spacing
 
     def are_x_aligned_values(self, first_x: float, second_x: float) -> bool:
         """

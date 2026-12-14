@@ -3,7 +3,7 @@
 ################################################################################
 ## Form generated from reading UI file 'roseta_explorer.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.10.2
+## Created by: Qt User Interface Compiler version 6.11.0
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -32,7 +32,7 @@ class Ui_RosetaExplorer(object):
         RosetaExplorer.setBaseSize(QSize(0, 0))
         RosetaExplorer.setAcceptDrops(True)
         icon = QIcon()
-        icon.addFile(u":/Icons/icons/roseta.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        icon.addFile(u":/Icons/icons/cim.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
         RosetaExplorer.setWindowIcon(icon)
         RosetaExplorer.setAutoFillBackground(False)
         RosetaExplorer.setIconSize(QSize(48, 48))
@@ -209,10 +209,14 @@ class Ui_RosetaExplorer(object):
         self.tab.setObjectName(u"tab")
         self.horizontalLayout_4 = QHBoxLayout(self.tab)
         self.horizontalLayout_4.setObjectName(u"horizontalLayout_4")
-        self.consoleLayout = QVBoxLayout()
+        self.consoleLayout_frame = QFrame(self.tab)
+        self.consoleLayout_frame.setObjectName(u"consoleLayout_frame")
+        self.consoleLayout_frame.setFrameShape(QFrame.Shape.NoFrame)
+        self.consoleLayout = QVBoxLayout(self.consoleLayout_frame)
         self.consoleLayout.setObjectName(u"consoleLayout")
+        self.consoleLayout.setContentsMargins(0, 0, 0, 0)
 
-        self.horizontalLayout_4.addLayout(self.consoleLayout)
+        self.horizontalLayout_4.addWidget(self.consoleLayout_frame)
 
         icon4 = QIcon()
         icon4.addFile(u":/Icons/icons/console.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
@@ -325,4 +329,3 @@ class Ui_RosetaExplorer(object):
         self.progressLabel.setText("")
         self.menuFile.setTitle(QCoreApplication.translate("RosetaExplorer", u"File", None))
     # retranslateUi
-

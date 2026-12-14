@@ -66,8 +66,7 @@ class SeriesReactanceGraphicItem(LineGraphicTemplateItem):
         """
         if self.api_object is not None:
             menu = QMenu()
-
-            pe = menu.addAction(translate_context_menu_text("Enable/Disable"))
+            pe = add_menu_entry(menu=menu, text=translate_context_menu_text("Enable/Disable"), icon_path=":/Icons/icons/schematic_active.png")
             pe_icon = QIcon()
             if self.api_object.active:
                 pe_icon.addPixmap(QPixmap(":/Icons/icons/uncheck_all.png"))
@@ -91,43 +90,30 @@ class SeriesReactanceGraphicItem(LineGraphicTemplateItem):
                            function_ptr=self.edit_dynamic_emt,
                            icon_path=":/Icons/icons/dyn_emt_edit.png")
 
-            rabf = menu.addAction(translate_context_menu_text("Change bus"))
-            move_bus_icon = QIcon()
-            move_bus_icon.addPixmap(QPixmap(":/Icons/icons/move_bus.png"))
-            rabf.setIcon(move_bus_icon)
-            rabf.triggered.connect(self.change_bus)
+            add_menu_entry(menu=menu, text=translate_context_menu_text("Change bus"),
+                           icon_path=":/Icons/icons/move_bus.png", function_ptr=self.change_bus)
 
             menu.addSeparator()
 
-            ra2 = menu.addAction(translate_context_menu_text("Delete"))
-            del_icon = QIcon()
-            del_icon.addPixmap(QPixmap(":/Icons/icons/delete3.png"))
-            ra2.setIcon(del_icon)
-            ra2.triggered.connect(self.delete)
+            add_menu_entry(menu=menu, text=translate_context_menu_text("Delete"),
+                           icon_path=":/Icons/icons/delete3.png", function_ptr=self.delete)
 
             menu.addSeparator()
 
-            ra6 = menu.addAction(translate_context_menu_text("Plot profiles"))
-            plot_icon = QIcon()
-            plot_icon.addPixmap(QPixmap(":/Icons/icons/plot.png"))
-            ra6.setIcon(plot_icon)
-            ra6.triggered.connect(self.plot_profiles)
+            add_menu_entry(menu=menu, text=translate_context_menu_text("Plot profiles"),
+                           icon_path=":/Icons/icons/plot.png", function_ptr=self.plot_profiles)
 
-            ra4 = menu.addAction(translate_context_menu_text("Assign rate to profile"))
-            ra4_icon = QIcon()
-            ra4_icon.addPixmap(QPixmap(":/Icons/icons/assign_to_profile.png"))
-            ra4.setIcon(ra4_icon)
-            ra4.triggered.connect(self.assign_rate_to_profile)
+            add_menu_entry(menu=menu, text=translate_context_menu_text("Assign rate to profile"),
+                           icon_path=":/Icons/icons/assign_to_profile.png", function_ptr=self.assign_rate_to_profile)
 
-            ra5 = menu.addAction(translate_context_menu_text("Assign active state to profile"))
-            ra5_icon = QIcon()
-            ra5_icon.addPixmap(QPixmap(":/Icons/icons/assign_to_profile.png"))
-            ra5.setIcon(ra5_icon)
-            ra5.triggered.connect(self.assign_status_to_profile)
+            add_menu_entry(menu=menu, text=translate_context_menu_text("Assign active state to profile"),
+                           icon_path=":/Icons/icons/assign_to_profile.png", function_ptr=self.assign_status_to_profile)
 
             menu.addSeparator()
             self.add_auto_route_style_menu(menu=menu)
 
+
+            self.add_protection_menu(menu)
 
             menu.exec_(event.screenPos())
         else:

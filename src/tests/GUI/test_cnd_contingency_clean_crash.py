@@ -119,9 +119,9 @@ def run_cnd_contingency_gui_flow(message_queue: Any) -> None:
         assert gui.circuit.get_bus_number() > 0
         assert len(gui.circuit.contingency_groups) > 0
 
-        engine_index: int = gui.ui.engineComboBox.findData(EngineType.VeraGrid)
+        engine_index: int = gui.settings_window.general_ui.engineComboBox.findData(EngineType.VeraGrid)
         assert engine_index >= 0
-        gui.ui.engineComboBox.setCurrentIndex(engine_index)
+        gui.settings_window.general_ui.engineComboBox.setCurrentIndex(engine_index)
         app.processEvents()
 
         message_queue.put("running OPF")

@@ -1,0 +1,352 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.power_system_stabilizers.ramp_tracking_stabilizer &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.power_system_stabilizers.ramp_tracking_stabilizer</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.power_system_stabilizers.ramp_tracking_stabilizer</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Dual-input oscillation damping with an explicitly ordered ramp-tracking filter.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="RampStabilizerKind">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.power_system_stabilizers.html#VeraGridEngine.Templates.Rms.power_system_stabilizers.ramp_tracking_stabilizer.RampStabilizerKind">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RampStabilizerKind</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Two-phase stabilization or input-limited three-phase stabilization.&quot;&quot;&quot;</span>
+
+    <span class="n">TWO_PHASE</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">LIMITED_THREE_PHASE</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">LIMITED_FOUR_PHASE</span> <span class="o">=</span> <span class="mi">3</span></div>
+
+
+
+<div class="viewcode-block" id="StabilizerInterface">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.power_system_stabilizers.html#VeraGridEngine.Templates.Rms.power_system_stabilizers.ramp_tracking_stabilizer.StabilizerInterface">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">StabilizerInterface</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Host-owned selected measurements or the established shaft-speed/power interface.&quot;&quot;&quot;</span>
+
+    <span class="n">SELECTED_SIGNALS</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">SHAFT_SPEED_POWER</span> <span class="o">=</span> <span class="mi">2</span></div>
+
+
+
+<div class="viewcode-block" id="RampStabilizerParameters">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.power_system_stabilizers.html#VeraGridEngine.Templates.Rms.power_system_stabilizers.ramp_tracking_stabilizer.RampStabilizerParameters">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RampStabilizerParameters</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Physical washout, transducer, ramp-tracking, phase and limiter settings.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;washout_times&#39;</span><span class="p">,</span> <span class="s1">&#39;transducer_times&#39;</span><span class="p">,</span> <span class="s1">&#39;ks1&#39;</span><span class="p">,</span> <span class="s1">&#39;ks2&#39;</span><span class="p">,</span> <span class="s1">&#39;ks3&#39;</span><span class="p">,</span> <span class="s1">&#39;t8&#39;</span><span class="p">,</span> <span class="s1">&#39;t9&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;ramp_m&#39;</span><span class="p">,</span> <span class="s1">&#39;ramp_n&#39;</span><span class="p">,</span> <span class="s1">&#39;phase_times&#39;</span><span class="p">,</span> <span class="s1">&#39;upper&#39;</span><span class="p">,</span> <span class="s1">&#39;lower&#39;</span><span class="p">,</span> <span class="s1">&#39;input_limits&#39;</span><span class="p">,</span> <span class="s1">&#39;fourth_phase&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">washout_times</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">),</span>
+                 <span class="n">transducer_times</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">.02</span><span class="p">,</span> <span class="mf">.02</span><span class="p">),</span> <span class="n">ks1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+                 <span class="n">ks2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">ks3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">t8</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.1</span><span class="p">,</span> <span class="n">t9</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.2</span><span class="p">,</span>
+                 <span class="n">ramp_m</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">ramp_n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                 <span class="n">phase_times</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span>
+                 <span class="p">((</span><span class="mf">.2</span><span class="p">,</span> <span class="mf">.05</span><span class="p">),</span> <span class="p">(</span><span class="mf">.2</span><span class="p">,</span> <span class="mf">.05</span><span class="p">),</span> <span class="p">(</span><span class="mf">.1</span><span class="p">,</span> <span class="mf">.05</span><span class="p">)),</span> <span class="n">upper</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.1</span><span class="p">,</span> <span class="n">lower</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">.1</span><span class="p">,</span>
+                 <span class="n">input_limits</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">((</span><span class="o">-</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">)),</span>
+                 <span class="n">fourth_phase</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.05</span><span class="p">))</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store one dual-input damping controller&#39;s construction settings.</span>
+
+<span class="sd">        :param washout_times: First/second washout times on each path, in seconds; zero second times bypass.</span>
+<span class="sd">        :param transducer_times: Nonnegative first/second measurement lag times, in seconds.</span>
+<span class="sd">        :param ks1: Supplementary output gain.</span>
+<span class="sd">        :param ks2: Gain of the second measurement before the mixing/difference paths.</span>
+<span class="sd">        :param ks3: Second-path gain entering the ramp-tracking summation.</span>
+<span class="sd">        :param t8: Nonnegative ramp numerator time, in seconds.</span>
+<span class="sd">        :param t9: Positive ramp denominator time, in seconds.</span>
+<span class="sd">        :param ramp_m: Nonnegative denominator order per repeated ramp stage.</span>
+<span class="sd">        :param ramp_n: Nonnegative number of repeated stages; M*N must not exceed eight.</span>
+<span class="sd">        :param phase_times: Three lead/lag pairs, in seconds; only the first two apply to two-phase control.</span>
+<span class="sd">        :param upper: Supplementary-voltage upper bound.</span>
+<span class="sd">        :param lower: Supplementary-voltage lower bound.</span>
+<span class="sd">        :param input_limits: Lower/upper bounds on both raw selected measurements in the limited variant.</span>
+<span class="sd">        :param fourth_phase: Additional lead/lag pair for the four-phase structure.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">washout_times</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">washout_times</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">transducer_times</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">transducer_times</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ks1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ks1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ks2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ks2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ks3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ks3</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">t8</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">t8</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">t9</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">t9</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ramp_m</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">ramp_m</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ramp_n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">ramp_n</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">phase_times</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="n">phase_times</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">upper</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">upper</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lower</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">lower</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">input_limits</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="n">input_limits</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fourth_phase</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">fourth_phase</span></div>
+
+
+
+<div class="viewcode-block" id="build_ramp_tracking_stabilizer">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.power_system_stabilizers.html#VeraGridEngine.Templates.Rms.power_system_stabilizers.ramp_tracking_stabilizer.build_ramp_tracking_stabilizer">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_ramp_tracking_stabilizer</span><span class="p">(</span><span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="n">RampStabilizerKind</span><span class="p">,</span>
+                                    <span class="n">parameters</span><span class="p">:</span> <span class="n">RampStabilizerParameters</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                                    <span class="n">interface</span><span class="p">:</span> <span class="n">StabilizerInterface</span> <span class="o">=</span> <span class="n">StabilizerInterface</span><span class="o">.</span><span class="n">SELECTED_SIGNALS</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Realize both measured paths and the requested ramp-filter order explicitly.</span>
+
+<span class="sd">    Each measurement passes through one required washout, an optional second</span>
+<span class="sd">    washout and an optional transducer. The second path includes KS2. If their</span>
+<span class="sd">    outputs are A and B, the signal before output gain is R*(A+KS3*B)-B, where</span>
+<span class="sd">    R=[(1+s*T8)/(1+s*T9)^M]^N. Each repeated section has one numerator lead</span>
+<span class="sd">    and M denominator memories; no unrequested padded states are constructed.</span>
+<span class="sd">    M=0 forces a bypass, as does N=0. Output gain precedes two, three or four phase</span>
+<span class="sd">    compensators and supplementary-voltage clipping. The input-limited variants</span>
+<span class="sd">    also clip each raw selected measurement before its washouts.</span>
+
+<span class="sd">    Zero second-washout times, zero transducer times and zero phase pairs are</span>
+<span class="sd">    exact bypasses. First washout times are positive except in the four-phase</span>
+<span class="sd">    structure, where zero is an exact bypass. The ramp denominator time is</span>
+<span class="sd">    positive. Each washout memory initializes from its steady input; subsequent</span>
+<span class="sd">    memories and the output initialize to zero, including for nonzero power or</span>
+<span class="sd">    voltage measurements. Limits do not freeze the washout/filter memories.</span>
+
+<span class="sd">    Selected-signal inputs are two host-scaled per-unit measurements. The shaft</span>
+<span class="sd">    interface exposes absolute speed, speed reference and per-unit electrical</span>
+<span class="sd">    power; its first internal measurement is speed minus reference. Output is</span>
+<span class="sd">    per-unit supplementary excitation voltage. Time constants are seconds,</span>
+<span class="sd">    gains are dimensionless, and the host owns signal selection and power bases.</span>
+
+<span class="sd">    :param vf: Shared native symbolic factory.</span>
+<span class="sd">    :param name: Unique instance label.</span>
+<span class="sd">    :param kind: Explicit phase-count and input-limiter structure.</span>
+<span class="sd">    :param parameters: Physical coefficients or None for construction defaults.</span>
+<span class="sd">    :param interface: Selected measurements or the established shaft/power ports.</span>
+<span class="sd">    :return: Native initialized dual-input stabilizer with one voltage output.</span>
+<span class="sd">    :raises ValueError: Invalid time constants, filter order, limits or nonfinite coefficients.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">p</span><span class="p">:</span> <span class="n">RampStabilizerParameters</span> <span class="o">=</span> <span class="n">RampStabilizerParameters</span><span class="p">()</span> <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">parameters</span>
+    <span class="n">groups</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">transducer_times</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">ks1</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">ks2</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">ks3</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t8</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t9</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">upper</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">lower</span><span class="p">),</span> <span class="n">p</span><span class="o">.</span><span class="n">phase_times</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">phase_times</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">p</span><span class="o">.</span><span class="n">phase_times</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">p</span><span class="o">.</span><span class="n">input_limits</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">p</span><span class="o">.</span><span class="n">input_limits</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">p</span><span class="o">.</span><span class="n">fourth_phase</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">groups</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">group</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Ramp-tracking stabilizer coefficients must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="p">(</span><span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">ramp_m</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">ramp_n</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span>
+          <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">ramp_m</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">ramp_n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">ramp_m</span><span class="o">*</span><span class="n">p</span><span class="o">.</span><span class="n">ramp_n</span> <span class="o">&gt;</span> <span class="mi">8</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Ramp-tracking orders must be nonnegative integers with M*N &lt;= 8&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span>
+          <span class="p">(</span><span class="n">kind</span> <span class="o">!=</span> <span class="n">RampStabilizerKind</span><span class="o">.</span><span class="n">LIMITED_FOUR_PHASE</span> <span class="ow">and</span>
+           <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span>
+          <span class="n">p</span><span class="o">.</span><span class="n">t9</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">p</span><span class="o">.</span><span class="n">t8</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;First washout/ramp denominator times must be positive; optional times must be nonnegative&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">transducer_times</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">lower</span> <span class="o">&gt;=</span> <span class="n">p</span><span class="o">.</span><span class="n">upper</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Transducer times or output limits are invalid&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="o">!=</span> <span class="n">RampStabilizerKind</span><span class="o">.</span><span class="n">TWO_PHASE</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">low</span> <span class="o">&gt;=</span> <span class="n">high</span> <span class="k">for</span> <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="ow">in</span> <span class="n">p</span><span class="o">.</span><span class="n">input_limits</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Each stabilizer input upper bound must exceed its lower bound&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">control</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">washouts</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TW&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">index</span><span class="o">+</span><span class="mi">1</span><span class="p">),</span> <span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">))</span>
+    <span class="n">transducers</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;T&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">index</span><span class="o">+</span><span class="mi">6</span><span class="p">),</span> <span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">transducer_times</span><span class="p">))</span>
+    <span class="n">ks1</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KS1&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">ks1</span><span class="p">)</span>
+    <span class="n">ks2</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KS2&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">ks2</span><span class="p">)</span>
+    <span class="n">ks3</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KS3&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">ks3</span><span class="p">)</span>
+    <span class="n">t8</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;T8&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t8</span><span class="p">)</span>
+    <span class="n">t9</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;T9&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t9</span><span class="p">)</span>
+    <span class="n">maximum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VSTMAX&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">upper</span><span class="p">)</span>
+    <span class="n">minimum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VSTMIN&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">lower</span><span class="p">)</span>
+    <span class="n">signal1</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="n">signal2</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="k">if</span> <span class="n">interface</span> <span class="o">==</span> <span class="n">StabilizerInterface</span><span class="o">.</span><span class="n">SHAFT_SPEED_POWER</span><span class="p">:</span>
+        <span class="n">omega</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;OmegaPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+        <span class="n">reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;OmegaRefPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+        <span class="n">signal2</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;ElectricalPowerPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+        <span class="n">signal1</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;Signal1Pu&#39;</span><span class="p">,</span> <span class="n">omega</span><span class="o">-</span><span class="n">reference</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">signal1</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;Signal1Pu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+        <span class="n">signal2</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;Signal2Pu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">paths</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">signal</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">signal</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">((</span><span class="n">signal1</span><span class="p">,</span> <span class="n">signal2</span><span class="p">)):</span>
+        <span class="n">measured</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">signal</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">!=</span> <span class="n">RampStabilizerKind</span><span class="o">.</span><span class="n">TWO_PHASE</span><span class="p">:</span>
+            <span class="n">low</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VS&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">index</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;MIN&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">input_limits</span><span class="p">[</span><span class="n">index</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">high</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VS&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">index</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;MAX&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">input_limits</span><span class="p">[</span><span class="n">index</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>
+            <span class="n">measured</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;ClippedSignal&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">index</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;Pu&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">),</span>
+                <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="n">index</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">first</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">washout</span><span class="p">(</span><span class="s1">&#39;Washout&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">index</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;Pu&#39;</span><span class="p">,</span> <span class="n">measured</span><span class="p">,</span> <span class="n">washouts</span><span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="n">index</span><span class="p">],</span>
+                                        <span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="n">index</span><span class="p">],</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span> <span class="n">measured</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">first</span> <span class="o">=</span> <span class="n">measured</span>
+        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="n">index</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">second</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">washout</span><span class="p">(</span><span class="s1">&#39;Washout&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">index</span><span class="o">+</span><span class="mi">2</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;Pu&#39;</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">washouts</span><span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="n">index</span><span class="o">+</span><span class="mi">1</span><span class="p">],</span>
+                                         <span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="n">index</span><span class="o">+</span><span class="mi">1</span><span class="p">],</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">second</span> <span class="o">=</span> <span class="n">first</span>
+        <span class="n">gain</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">ks2</span> <span class="k">if</span> <span class="n">index</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+        <span class="n">paths</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">control</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="s1">&#39;Transducer&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">index</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;Pu&#39;</span><span class="p">,</span> <span class="n">gain</span><span class="o">*</span><span class="n">second</span><span class="p">,</span> <span class="n">transducers</span><span class="p">[</span><span class="n">index</span><span class="p">],</span>
+                                 <span class="n">p</span><span class="o">.</span><span class="n">transducer_times</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)))</span>
+    <span class="n">tracked</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;CombinedPu&#39;</span><span class="p">,</span> <span class="n">paths</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">ks3</span><span class="o">*</span><span class="n">paths</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">repeat</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">order</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">repeat</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">ramp_m</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">p</span><span class="o">.</span><span class="n">ramp_n</span><span class="p">):</span>
+        <span class="n">tracked</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lead_lag</span><span class="p">(</span><span class="s1">&#39;Ramp&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">repeat</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;LeadPu&#39;</span><span class="p">,</span> <span class="n">tracked</span><span class="p">,</span> <span class="n">t8</span><span class="p">,</span> <span class="n">t9</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t8</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t9</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">ramp_m</span><span class="p">):</span>
+            <span class="n">tracked</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="s1">&#39;Ramp&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">repeat</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;Lag&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">order</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;Pu&#39;</span><span class="p">,</span> <span class="n">tracked</span><span class="p">,</span> <span class="n">t9</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t9</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">phase</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;DampingDemandPu&#39;</span><span class="p">,</span> <span class="n">ks1</span><span class="o">*</span><span class="p">(</span><span class="n">tracked</span><span class="o">-</span><span class="n">paths</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">phase_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">RampStabilizerKind</span><span class="o">.</span><span class="n">LIMITED_FOUR_PHASE</span> <span class="k">else</span> <span class="p">(</span><span class="mi">3</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">RampStabilizerKind</span><span class="o">.</span><span class="n">LIMITED_THREE_PHASE</span> <span class="k">else</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">phase_count</span><span class="p">):</span>
+        <span class="n">lead_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;T1&#39;</span><span class="p">,</span> <span class="s1">&#39;T3&#39;</span><span class="p">,</span> <span class="s1">&#39;T10&#39;</span><span class="p">,</span> <span class="s1">&#39;T12&#39;</span><span class="p">)[</span><span class="n">index</span><span class="p">]</span>
+        <span class="n">lag_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;T2&#39;</span><span class="p">,</span> <span class="s1">&#39;T4&#39;</span><span class="p">,</span> <span class="s1">&#39;T11&#39;</span><span class="p">,</span> <span class="s1">&#39;T13&#39;</span><span class="p">)[</span><span class="n">index</span><span class="p">]</span>
+        <span class="n">phase_pair</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">phase_times</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="k">if</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="mi">3</span> <span class="k">else</span> <span class="n">p</span><span class="o">.</span><span class="n">fourth_phase</span>
+        <span class="n">lead</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="n">lead_name</span><span class="p">,</span> <span class="n">phase_pair</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">lag</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="n">lag_name</span><span class="p">,</span> <span class="n">phase_pair</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">phase</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lead_lag</span><span class="p">(</span><span class="s1">&#39;Phase&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">index</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;Pu&#39;</span><span class="p">,</span> <span class="n">phase</span><span class="p">,</span> <span class="n">lead</span><span class="p">,</span> <span class="n">lag</span><span class="p">,</span>
+                                <span class="n">phase_pair</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">phase_pair</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">output</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;VsPu&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">phase</span><span class="p">,</span> <span class="n">minimum</span><span class="p">,</span> <span class="n">maximum</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">control</span><span class="o">.</span><span class="n">finish</span><span class="p">((</span><span class="n">output</span><span class="p">,),</span> <span class="s1">&#39;Dual-input stabilizer with explicitly ordered ramp tracking&#39;</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

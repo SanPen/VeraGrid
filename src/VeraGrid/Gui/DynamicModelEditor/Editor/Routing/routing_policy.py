@@ -18,3 +18,21 @@ class AutomaticRoutingPolicy(Enum):
 
     STRICT = auto()
     ALLOW_WIRE_CROSSINGS = auto()
+    # A planned route may cross other wires at right angles, inside both
+    # segments, but never overlap them or touch them, which reads as a joint.
+    ALLOW_PROPER_CROSSINGS = auto()
+
+
+class RoutingGridRounding(Enum):
+    """
+    Define how a coordinate is moved onto the diagram grid.
+
+    Clearance lines round away from their obstacle so snapping never reduces
+    the clearance; free coordinates round to the nearest grid line.
+
+    :return: None.
+    """
+
+    NEAREST = auto()
+    DOWN = auto()
+    UP = auto()

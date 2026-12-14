@@ -17,6 +17,31 @@ from VeraGridEngine.Utils.procedural_logic import startup_handover
 from VeraGridEngine.enumerations import ConverterControlType, DeviceType, ParamPowerFlowReferenceType
 
 
+def _find_plant_var(plant_lookup: Dict[str, Var], var_name: str) -> Var | None:
+    """
+    Return one plant variable by exact name or by soft-bridge suffix.
+
+    :param plant_lookup: Mapping of plant variable names to Var objects.
+    :param var_name: Unsuffixed production plant variable name.
+    :return: Matching variable or ``None``.
+    """
+    variable: Var | None = plant_lookup.get(var_name, None)
+    if variable is not None:
+        return variable
+    else:
+        pass
+
+    candidate_name: str
+    candidate_var: Var
+    for candidate_name, candidate_var in plant_lookup.items():
+        if candidate_name.startswith(f"{var_name}_"):
+            return candidate_var
+        else:
+            pass
+
+    return None
+
+
 def _converter_control_type_code(control: ConverterControlType | None) -> int:
     """
     Return the integer code used by EMT converter control-mode parameters.
@@ -797,51 +822,27 @@ def get_soft_switched_emt_converter(vf: VarFactory, name: str = "switched_conver
     data_omega_sw: Var | None = data_lookup.get(f"omega_sw", None)
     data_carrier_phase: Var | None = data_lookup.get(f"carrier_phase", None)
 
-    def plant_var(var_name: str) -> Var | None:
-        """
-        Return one plant variable by exact name or by soft-bridge suffix.
-
-        :param var_name: Unsuffixed production plant variable name.
-        :return: Matching variable or ``None``.
-        """
-        variable: Var | None = plant_lookup.get(var_name, None)
-        candidate_name: str
-        candidate_var: Var
-
-        if variable is not None:
-            return variable
-        else:
-            pass
-
-        for candidate_name, candidate_var in plant_lookup.items():
-            if candidate_name.startswith(f"{var_name}_"):
-                return candidate_var
-            else:
-                pass
-
-        return None
-
-    plant_i_A: Var | None = plant_var("i_A")
-    plant_i_B: Var | None = plant_var("i_B")
-    plant_i_C: Var | None = plant_var("i_C")
-    plant_i_d: Var | None = plant_var("i_d")
-    plant_i_q: Var | None = plant_var("i_q")
-    plant_i_0: Var | None = plant_var("i_0")
-    plant_v_d: Var | None = plant_var("v_d")
-    plant_v_q: Var | None = plant_var("v_q")
-    plant_v_0: Var | None = plant_var("v_0")
-    plant_gate_a: Var | None = plant_var("gate_a")
-    plant_gate_b: Var | None = plant_var("gate_b")
-    plant_gate_c: Var | None = plant_var("gate_c")
-    plant_v_ref_a: Var | None = plant_var("v_ref_a")
-    plant_v_ref_b: Var | None = plant_var("v_ref_b")
-    plant_v_ref_c: Var | None = plant_var("v_ref_c")
-    plant_v_conv_a: Var | None = plant_var("v_conv_a")
-    plant_v_conv_b: Var | None = plant_var("v_conv_b")
-    plant_v_conv_c: Var | None = plant_var("v_conv_c")
-    plant_v_conv_d: Var | None = plant_var("v_conv_d")
-    plant_v_conv_q: Var | None = plant_var("v_conv_q")
-    plant_v_conv_0: Var | None = plant_var("v_conv_0")
+    plant_i_A: Var | None = _find_plant_var(plant_lookup, "i_A")
+    plant_i_B: Var | None = _find_plant_var(plant_lookup, "i_B")
+    plant_i_C: Var | None = _find_plant_var(plant_lookup, "i_C")
+    plant_i_d: Var | None = _find_plant_var(plant_lookup, "i_d")
+    plant_i_q: Var | None = _find_plant_var(plant_lookup, "i_q")
+    plant_i_0: Var | None = _find_plant_var(plant_lookup, "i_0")
+    plant_v_d: Var | None = _find_plant_var(plant_lookup, "v_d")
+    plant_v_q: Var | None = _find_plant_var(plant_lookup, "v_q")
+    plant_v_0: Var | None = _find_plant_var(plant_lookup, "v_0")
+    plant_gate_a: Var | None = _find_plant_var(plant_lookup, "gate_a")
+    plant_gate_b: Var | None = _find_plant_var(plant_lookup, "gate_b")
+    plant_gate_c: Var | None = _find_plant_var(plant_lookup, "gate_c")
+    plant_v_ref_a: Var | None = _find_plant_var(plant_lookup, "v_ref_a")
+    plant_v_ref_b: Var | None = _find_plant_var(plant_lookup, "v_ref_b")
+    plant_v_ref_c: Var | None = _find_plant_var(plant_lookup, "v_ref_c")
+    plant_v_conv_a: Var | None = _find_plant_var(plant_lookup, "v_conv_a")
+    plant_v_conv_b: Var | None = _find_plant_var(plant_lookup, "v_conv_b")
+    plant_v_conv_c: Var | None = _find_plant_var(plant_lookup, "v_conv_c")
+    plant_v_conv_d: Var | None = _find_plant_var(plant_lookup, "v_conv_d")
+    plant_v_conv_q: Var | None = _find_plant_var(plant_lookup, "v_conv_q")
+    plant_v_conv_0: Var | None = _find_plant_var(plant_lookup, "v_conv_0")
     plant_v_d_meas_f: Var | None = plant_lookup.get(f"v_d_meas_f", None)
     plant_v_q_meas_f: Var | None = plant_lookup.get(f"v_q_meas_f", None)
     plant_i_d_meas_f: Var | None = plant_lookup.get(f"i_d_meas_f", None)

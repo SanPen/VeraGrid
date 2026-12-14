@@ -50,6 +50,19 @@ class ShuntData:
         "step",
         "g_steps",
         "b_steps",
+        "is_statcom",
+        "is_svc",
+        "is_synchronous_compensator",
+        "is_controlled",
+        "qset",
+        "snom",
+        "r1",
+        "x1",
+        "r0",
+        "x0",
+        "r2",
+        "x2",
+        "h",
     )
 
     def __init__(self, nelm: int, nbus: int):
@@ -70,6 +83,10 @@ class ShuntData:
 
         self.control_mode_int: IntVec = np.zeros(self.nelm, dtype=int)
 
+        # TODO: Expose solved continuous-control susceptance/reactive output
+        # through power-flow shunt_q; Y currently holds the compiled input.
+        # TODO: Support constant-Q shunt targets with voltage-dependent B limits
+        # here and in compilation; DGS currently uses a static-generator host.
         self.Y: CxVec = np.zeros(nelm, dtype=complex)
 
         # self.Y3_delta = np.zeros(self.nelm * 3, dtype=complex)
@@ -106,6 +123,20 @@ class ShuntData:
         self.step = np.zeros(nelm, dtype=int)
         self.g_steps = SparseObjectArray(n=self.nelm)
         self.b_steps = SparseObjectArray(n=self.nelm)
+
+        self.is_statcom: BoolVec = np.zeros(nelm, dtype=bool)
+        self.is_svc: BoolVec = np.zeros(nelm, dtype=bool)
+        self.is_synchronous_compensator: BoolVec = np.zeros(nelm, dtype=bool)
+        self.is_controlled: BoolVec = np.zeros(nelm, dtype=bool)
+        self.qset: Vec = np.zeros(nelm, dtype=float)
+        self.snom: Vec = np.ones(nelm, dtype=float)
+        self.r1: Vec = np.zeros(nelm, dtype=float)
+        self.x1: Vec = np.full(nelm, 0.2, dtype=float)
+        self.r0: Vec = np.zeros(nelm, dtype=float)
+        self.x0: Vec = np.full(nelm, 0.1, dtype=float)
+        self.r2: Vec = np.zeros(nelm, dtype=float)
+        self.x2: Vec = np.full(nelm, 0.2, dtype=float)
+        self.h: Vec = np.full(nelm, 1.5, dtype=float)
 
     def size(self) -> int:
         """
@@ -180,6 +211,20 @@ class ShuntData:
         data.g_steps = self.g_steps.slice(elm_idx)
         data.b_steps = self.b_steps.slice(elm_idx)
 
+        data.is_statcom = self.is_statcom[elm_idx]
+        data.is_svc = self.is_svc[elm_idx]
+        data.is_synchronous_compensator = self.is_synchronous_compensator[elm_idx]
+        data.is_controlled = self.is_controlled[elm_idx]
+        data.qset = self.qset[elm_idx]
+        data.snom = self.snom[elm_idx]
+        data.r1 = self.r1[elm_idx]
+        data.x1 = self.x1[elm_idx]
+        data.r0 = self.r0[elm_idx]
+        data.x0 = self.x0[elm_idx]
+        data.r2 = self.r2[elm_idx]
+        data.x2 = self.x2[elm_idx]
+        data.h = self.h[elm_idx]
+
         return data
 
     def remap(self, bus_map_arr: IntVec):
@@ -243,6 +288,20 @@ class ShuntData:
         data.g_steps = self.g_steps.copy()
         data.b_steps = self.b_steps.copy()
 
+        data.is_statcom = self.is_statcom.copy()
+        data.is_svc = self.is_svc.copy()
+        data.is_synchronous_compensator = self.is_synchronous_compensator.copy()
+        data.is_controlled = self.is_controlled.copy()
+        data.qset = self.qset.copy()
+        data.snom = self.snom.copy()
+        data.r1 = self.r1.copy()
+        data.x1 = self.x1.copy()
+        data.r0 = self.r0.copy()
+        data.x0 = self.x0.copy()
+        data.r2 = self.r2.copy()
+        data.x2 = self.x2.copy()
+        data.h = self.h.copy()
+
         return data
 
     def get_array_per_bus(self, arr: Vec) -> Vec:
@@ -302,6 +361,30 @@ class ShuntData:
         :return: array with the bus indices
         """
         return self.bus_idx
+
+    def get_sync_comp_Yshunt(self, seq: int = 1) -> CxVec:
+        """
+        Obtain the sequence shunt admittance vector per bus for active synchronous compensators.
+        :param seq: sequence (0, 1 or 2)
+        :return: Complex admittance vector per bus
+        """
+        out: CxVec = np.zeros(self.nbus, dtype=complex)
+        mask: BoolVec = self.active & self.is_synchronous_compensator & (self.bus_idx >= 0)
+        if not np.any(mask):
+            return out
+        if seq == 0:
+            z = self.r0[mask] + 1j * self.x0[mask]
+        elif seq == 1:
+            z = self.r1[mask] + 1j * self.x1[mask]
+        elif seq == 2:
+            z = self.r2[mask] + 1j * self.x2[mask]
+        else:
+            raise ValueError("Sequence must be 0, 1, 2")
+
+        valid: BoolVec = np.isfinite(z) & (np.abs(z) > 1e-12)
+        if np.any(valid):
+            np.add.at(out, self.bus_idx[mask][valid], 1.0 / z[valid])
+        return out
 
     def get_controllable_and_not_controllable_indices(self) -> Tuple[IntVec, IntVec]:
         """

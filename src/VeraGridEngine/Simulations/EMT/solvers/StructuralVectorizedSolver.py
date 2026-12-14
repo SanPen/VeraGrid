@@ -30,18 +30,19 @@ from VeraGridEngine.Simulations.EMT.problems.emt_problem_template import (
     EmtProblemTemplate,
     get_solver_forced_event_time,
     resolve_solver_boundary_step,
+    prepare_solver_boundary_interval,
     resolve_solver_boundary_updater,
 )
 from VeraGridEngine.Utils.emt_boundary_update_wrapper import BoundaryUpdateWrapper
 from VeraGridEngine.Utils.Symbolic.jit_compiler import (
     EagerEquationCompiler, EquationCompiler, MatrixVectorizedCompiler,
-    _compile_to_file, _fingerprint_codegen_expr, _StructuralExpressionContext,
+    compile_to_file, fingerprint_codegen_expr, StructuralExpressionContext,
 )
 from VeraGridEngine.Simulations.EMT.solvers.structural_compiled_solver import (
     StructuralCompiledSparseFactorizationManager,
-    _all_finite,
-    _reject_states_without_trapezoidal_history,
-    _sparse_factor_manager_fallback,
+    all_finite,
+    reject_states_without_trapezoidal_history,
+    sparse_factor_manager_fallback,
 )
 from VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse import (
     get_adaptive_recompute_threshold,
@@ -54,6 +55,7 @@ from VeraGridEngine.Simulations.driver_template import DummySignal
 from VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface import SparseLinearSolverBackendProvider
 from VeraGridEngine.enumerations import DynamicIntegrationMethod
 from VeraGridEngine.basic_structures import IntVec, Vec, Mat
+from VeraGridEngine.Simulations.EMT.solvers.structural_ad_tape import build_structural_ad_tape
 
 
 DenseFactorization = Tuple[Any, Any]
@@ -322,8 +324,8 @@ def canonicalize_expression(
     """
     # Bind structural roles only for this expression. The existing compiler walk
     # preserves exact constants; its code-generation maps are unused in this context.
-    context: _StructuralExpressionContext = _StructuralExpressionContext(runtime_uids, param_uids)
-    signature: str = _fingerprint_codegen_expr(expr, dict(), dict(), "", None, None, context)
+    context: StructuralExpressionContext = StructuralExpressionContext(runtime_uids, param_uids)
+    signature: str = fingerprint_codegen_expr(expr, dict(), dict(), "", None, None, context)
     return signature, context.runtime_variables
 
 
@@ -869,7 +871,7 @@ class SparseADJacobian:
         'verbose', 'equations', 'variables', 'parameters', 'method', 'dtype',
         'n_rows', 'n_cols', 'var_map', 'col_rows', 'J', 'colors', 'n_colors',
         'color_groups', 'color_ptr', 'color_cols', 'col_ptr', 'row_idx', 'data_idx',
-        '_compiler', '_ad_kernel', '_master_dispatcher', '_seed_matrix', '_jvp_work_buffer', '_data_buffer'
+        '_compiler', '_ad_kernel', '_master_dispatcher', '_seed_matrix', '_jvp_work_buffer', '_data_buffer', '_tape'
     ]
     def __init__(
             self,
@@ -880,7 +882,21 @@ class SparseADJacobian:
             use_cse: bool = True,
             dtype: Any = np.float64,
             verbose: bool = False,
+            ad_chunk_rows: int = 0,
     ) -> None:
+        """Build the sparse AD Jacobian evaluator.
+
+        :param equations: Residual equations, one per row.
+        :param variables: Ordered unknowns, one per column.
+        :param parameters: Runtime parameters read by the equations.
+        :param method: Integration method that defines the residual history.
+        :param use_cse: Apply common subexpression elimination in generated AD.
+        :param dtype: Numeric type of the Jacobian data.
+        :param verbose: Print compilation details.
+        :param ad_chunk_rows: Rows per generated AD kernel; 0 selects the
+            automatic compact tape for large systems and one kernel otherwise.
+        :return: None.
+        """
         self.verbose = verbose
         self.equations = equations
         self.variables = variables
@@ -991,17 +1007,54 @@ class SparseADJacobian:
         self.color_ptr, self.color_cols = color_ptr, np.asarray(color_cols, dtype=np.int32)
         self.col_ptr, self.row_idx, self.data_idx = col_ptr, row_idx, data_idx
 
+        # Large generated AD functions compile slowly and their Python fallback
+        # repeats the entire expression graph for each color. A compact tape
+        # shares one compiled interpreter across models and evaluates all colors
+        # together. Keep explicitly requested chunked compilation available.
+        chunk_rows: int = int(ad_chunk_rows)
+        self._tape = (build_structural_ad_tape(
+            equations, variables, parameters, self.colors, self.J, method)
+            if self.n_rows >= 20 and chunk_rows == 0 else None)
+        if self._tape is not None:
+            self._compiler = self._ad_kernel = self._master_dispatcher = None
+            self._seed_matrix = np.empty((0, 0), dtype=self.dtype)
+            self._jvp_work_buffer = np.empty((0, 0), dtype=self.dtype)
+            self._data_buffer = self.J.data
+            return
+
         # Compile the generic eager AD kernel once and reuse it across graph colors.
+        # Splitting the generated function is opt-in so a large DAE can trade a
+        # few Python dispatches per color for much smaller Numba compilations.
         self._compiler: EagerEquationCompiler = EagerEquationCompiler(
             variables=variables, parameters=parameters, method=method)
-        k_name = f"advec_step_generic_{method.name}_{self.n_rows}_{self.n_cols}"
-        py_ad, signature_tpe = self._compiler.compile_ad_kernel(
-            equations,
-            func_name=k_name,
-            use_cse=use_cse,
-            active_indices=None,
-        )
-        self._ad_kernel = _safe_njit(py_ad, cache=True, fastmath=True, signature=signature_tpe)
+        if chunk_rows > 0 and chunk_rows < self.n_rows:
+            chunks = []
+            for start in range(0, self.n_rows, chunk_rows):
+                stop = min(start + chunk_rows, self.n_rows)
+                py_ad, signature_tpe = self._compiler.compile_ad_kernel(
+                    equations[start:stop],
+                    func_name=f"advec_{method.name}_{start}_{stop}",
+                    use_cse=use_cse,
+                    active_indices=None,
+                )
+                chunks.append((start, stop, _safe_njit(
+                    py_ad, cache=True, fastmath=True, signature=signature_tpe)))
+
+            def chunked_ad(states, seeds, params, history, d_history, h, data_out, history2):
+                for start, stop, kernel in chunks:
+                    kernel(states, seeds, params, history, d_history, h,
+                           data_out[start:stop], history2)
+
+            self._ad_kernel = chunked_ad
+        else:
+            k_name = f"advec_step_generic_{method.name}_{self.n_rows}_{self.n_cols}"
+            py_ad, signature_tpe = self._compiler.compile_ad_kernel(
+                equations,
+                func_name=k_name,
+                use_cse=use_cse,
+                active_indices=None,
+            )
+            self._ad_kernel = _safe_njit(py_ad, cache=True, fastmath=True, signature=signature_tpe)
 
         self._seed_matrix = np.zeros((self.n_colors, self.n_cols), dtype=self.dtype)
         for c in range(self.n_colors):
@@ -1063,6 +1116,9 @@ class SparseADJacobian:
         if history2 is None:
             history2 = history
 
+        if self._tape is not None:
+            return self._tape.jacobian(states, params, history, d_history, h, history2)
+
         self._master_dispatcher(
             states,
             self._seed_matrix,
@@ -1113,7 +1169,7 @@ class StructuralVectorizedSolver:
         '_predictor', '_runtime_param_count', '_static_parameter_buffer', '_full_parameter_buffer', '_residual_buffer',
         '_trial_state_buffer', '_trial_residual_buffer', '_trial_residual_evaluator',
         '_backend_build_stats', '_last_runtime_stats', '_sparse_solver_backend_provider', '_sparse_factorization_manager', '_cancel_checker', '_progress_signal',
-        '_diff_base_var_indices', '_use_compiled_runtime_parameters',
+        '_diff_base_var_indices', '_use_compiled_runtime_parameters', '_ad_chunk_rows',
         '_last_factorization_parameter_snapshot', '_has_factorization_parameter_snapshot', '_last_macro_newton_iterations',
         '_confirming_base_state', '_last_factorization_step'
     ]
@@ -1134,7 +1190,8 @@ class StructuralVectorizedSolver:
                  progress_signal: DummySignal | None = None,
                  cancel_checker: Callable[[], bool] | None = None,
                  newton_tolerance: float = 1.0e-6,
-                 use_compiled_runtime_parameters: bool = True)-> None:
+                 use_compiled_runtime_parameters: bool = True,
+                 ad_chunk_rows: int = 0)-> None:
         """
         :param problem: The DAE problem definition.
         :param t0: Initial time.
@@ -1153,9 +1210,11 @@ class StructuralVectorizedSolver:
         :type progress_signal: DummySignal | None
         :param use_compiled_runtime_parameters: Activate the compiled runtime-parameter evaluator at
             the start of simulate; False keeps the interpreted evaluator on a problem not enabled before.
+        :param ad_chunk_rows: Rows per generated AD Jacobian kernel; 0 keeps the automatic backend.
         """
         self.problem = problem
         self._use_compiled_runtime_parameters: bool = bool(use_compiled_runtime_parameters)
+        self._ad_chunk_rows: int = int(ad_chunk_rows)
         self.t0 = t0
         self.t_end = t_end
         self.h = h
@@ -1195,7 +1254,7 @@ class StructuralVectorizedSolver:
 
         self.uid2idx_vars = {v.uid: i for i, v in enumerate(self.sorted_vars)}
         self._diff_base_var_indices: IntVec = self.problem.get_diff_base_var_indices()
-        _reject_states_without_trapezoidal_history(self.method, self._state_vars, self._diff_base_var_indices)
+        reject_states_without_trapezoidal_history(self.method, self._state_vars, self._diff_base_var_indices)
 
         self._event_parameters = self.problem.get_variable_parameters()
         self._parameters = self.problem.get_constant_parameters()
@@ -1205,12 +1264,7 @@ class StructuralVectorizedSolver:
         self.vectorized_ready = False
         self._last_sim_loop_time = 0.0
         self._vectorized_warmup_done = False
-        algebraic_predictor_derivatives = problem.algebraic_predictor_derivatives if hasattr(problem, "algebraic_predictor_derivatives") else {}
-        algebraic_derivative_by_index: Dict[int, float] = {}
-        for var_uid, derivative in algebraic_predictor_derivatives.items():
-            var_idx = self.uid2idx_vars.get(var_uid, None)
-            if var_idx is not None and var_idx >= self._n_state:
-                algebraic_derivative_by_index[var_idx] = float(derivative)
+        algebraic_derivative_by_index: Dict[int, float] = dict()
         self._predictor = Predictor(
             n_states=self._n_state,
             algebraic_derivative_by_index=algebraic_derivative_by_index,
@@ -1359,7 +1413,19 @@ class StructuralVectorizedSolver:
 
         residual_compile_t0: float = time.perf_counter()
 
-        if use_direct_residual:
+        jacobian_build_t0 = time.perf_counter()
+        if method not in self.jit_jacobians_ad:
+            self.jit_jacobians_ad[method] = SparseADJacobian(
+                full_eq_list, self.sorted_vars, all_params, method, verbose=self.verbose,
+                ad_chunk_rows=self._ad_chunk_rows
+            )
+        self.vec_jacobian = self.jit_jacobians_ad[method]
+        jacobian_build_s = time.perf_counter() - jacobian_build_t0
+
+        if self.vec_jacobian._tape is not None:
+            self.fused_residual = DirectResidualDispatcher(self.vec_jacobian._tape.residual)
+            self.vec_kernels = list()
+        elif use_direct_residual:
             direct_name: str = f"structural_vectorized_residual_{backend_cache_token}"
             py_func: Callable[..., Any]
             signature_tpe: Any
@@ -1398,7 +1464,7 @@ class StructuralVectorizedSolver:
 
             self.fused_residual = FusedResidualDispatcher(self.vec_kernels)
 
-        residual_compile_s: float = time.perf_counter() - residual_compile_t0
+        residual_compile_s: float = time.perf_counter() - residual_compile_t0 - jacobian_build_s
 
         # -----------------------------
         # PHASE 4: DISPATCHER SETUP
@@ -1413,14 +1479,6 @@ class StructuralVectorizedSolver:
         # -----------------------------
         # PHASE 5: JACOBIAN SETUP
         # -----------------------------
-        jacobian_build_t0: float = time.perf_counter()
-
-        if method not in self.jit_jacobians_ad:
-            self.jit_jacobians_ad[method] = SparseADJacobian(
-                full_eq_list, self.sorted_vars, all_params, method, verbose=self.verbose
-            )
-
-        self.vec_jacobian = self.jit_jacobians_ad[method]
         self._sparse_factorization_manager = StructuralCompiledSparseFactorizationManager(
             self.vec_jacobian.get_matrix(),
             self.vec_jacobian.get_data_buffer(),
@@ -1428,7 +1486,6 @@ class StructuralVectorizedSolver:
         )
         self._has_factorization_parameter_snapshot = False
         self.vectorized_ready = True
-        jacobian_build_s: float = time.perf_counter() - jacobian_build_t0
 
         self._backend_build_stats = dict(
             grouping_s=grouping_s,
@@ -1514,7 +1571,7 @@ class StructuralVectorizedSolver:
         :return: Completed time/state/derivative prefixes and solver status flags.
         """
         # The public method may have changed since construction; check it again before the backend is built.
-        _reject_states_without_trapezoidal_history(method, self._state_vars, self._diff_base_var_indices)
+        reject_states_without_trapezoidal_history(method, self._state_vars, self._diff_base_var_indices)
         bdf2_startup_pending: bool = method == DynamicIntegrationMethod.DaeBDF2
         prepared_method: DynamicIntegrationMethod = (
             DynamicIntegrationMethod.DaeBackEuler if bdf2_startup_pending else method
@@ -1603,7 +1660,7 @@ class StructuralVectorizedSolver:
             )
             sparse_solve = with_newton_diagnostics(
                 _sparse_factor_manager_solve,
-                fallback_solve=_sparse_factor_manager_fallback,
+                fallback_solve=sparse_factor_manager_fallback,
                 collector=trace_collector,
                 config=diag_cfg,
                 solver_name="emt_sparse_backend",
@@ -1730,7 +1787,11 @@ class StructuralVectorizedSolver:
 
                 if boundary_updater is not None:
                     state_event_retry_time: float | None = (
-                        boundary_updater.update(t_curr, x_prev, full_params)
+                        prepare_solver_boundary_interval(
+                            boundary_updater, t_curr, x_prev, full_params,
+                            one_sided=effective_method == DynamicIntegrationMethod.DaeBackEuler,
+                            capabilities=boundary_capabilities,
+                        )
                     )
                 else:
                     state_event_retry_time = None
@@ -1795,7 +1856,7 @@ class StructuralVectorizedSolver:
                     k: int
                     for k in range(newton_iteration_count):
                         # Check outside fastmath before assembling a candidate.
-                        if not _all_finite(x_iter):
+                        if not all_finite(x_iter):
                             if confirming_correction_pending:
                                 # A non-finite confirming correction is discarded; the passing iterate is kept.
                                 x_iter[:] = self._confirming_base_state
@@ -1820,7 +1881,7 @@ class StructuralVectorizedSolver:
                         )
 
                         # The compiled norm may hide NaN entries; inspect the full buffer.
-                        if not _all_finite(res_global):
+                        if not all_finite(res_global):
                             if confirming_correction_pending:
                                 x_iter[:] = self._confirming_base_state
                                 confirming_corrections_discarded += 1

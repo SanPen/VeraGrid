@@ -15,24 +15,24 @@ from VeraGridEngine.Utils.Symbolic.symbolic import Var
 def get_line_complex_rms_template(vfactory: VarFactory, name="Line_complex_rms_template") -> RmsModelTemplate:
     """
     Get the complex phasor-based RMS template model of the Line with TRULY MULTILINEAR equations.
-    
+
     This template uses complex phasor representation where:
     - V = Vr + j*Vi is the complex voltage
     - I = Y * (Vf - Vt) is the complex current (LINEAR in V!)
     - Y = g + j*b is the complex admittance
-    
+
     The key innovation is that current equations are LINEAR in voltage variables:
     I = (g + j*b) * ((Vrf + j*Vif) - (Vrt + j*Vit))
-    
+
     When expanded:
     Ir = g*(Vrf - Vrt) - b*(Vif - Vit)  [Linear!]
     Ii = g*(Vif - Vit) + b*(Vrf - Vrt)  [Linear!]
-    
+
     This is truly multilinear because there are no products of voltage variables,
     unlike power equations S = V * conj(I) which are bilinear.
-    
+
     The current balance at each node: ΣI = 0 is linear in all voltage variables.
-    
+
     :param vfactory: Variable factory for creating variables
     :param name: Name of the template
     :return: RmsModelTemplate with complex multilinear line equations
@@ -53,7 +53,7 @@ def get_line_complex_rms_template(vfactory: VarFactory, name="Line_complex_rms_t
     # These are calculated using LINEAR equations
     If_complex = vfactory.add_var("If_complex")  # Complex current at from bus
     It_complex = vfactory.add_var("It_complex")  # Complex current at to bus
-    
+
     # Real/imaginary components of current (for compilation)
     Ir_f = vfactory.add_var("Ir_f")  # Real current from
     Ii_f = vfactory.add_var("Ii_f")  # Imag current from
@@ -84,12 +84,12 @@ def get_line_complex_rms_template(vfactory: VarFactory, name="Line_complex_rms_t
     Vif = inputs[1]
     Vrt = inputs[2]
     Vit = inputs[3]
-    
+
     # ============================================================================
     # MULTILINEAR CURRENT EQUATIONS
     # ============================================================================
     # Complex current: I = Y * (Vf - Vt) where Y = g + j*b
-    # 
+    #
     # Expanding: I = (g + j*b) * ((Vrf + j*Vif) - (Vrt + j*Vit))
     #           I = (g + j*b) * ((Vrf - Vrt) + j*(Vif - Vit))
     #
@@ -98,12 +98,12 @@ def get_line_complex_rms_template(vfactory: VarFactory, name="Line_complex_rms_t
     #
     # These are TRULY LINEAR in voltage variables! No products, no squares!
     # ============================================================================
-    
+
     # Current at from bus: If = Y * (Vf - Vt) + j*(bsh/2)*Vf
     # (includes half shunt at from bus)
     Ir_f_eq = g * (Vrf - Vrt) - b * (Vif - Vit) - (bsh / 2) * Vif
     Ii_f_eq = g * (Vif - Vit) + b * (Vrf - Vrt) + (bsh / 2) * Vrf
-    
+
     # Current at to bus: It = Y * (Vt - Vf) + j*(bsh/2)*Vt
     # (includes half shunt at to bus)
     Ir_t_eq = g * (Vrt - Vrf) - b * (Vit - Vif) - (bsh / 2) * Vit
@@ -120,7 +120,7 @@ def get_line_complex_rms_template(vfactory: VarFactory, name="Line_complex_rms_t
     # these become quadratic in V. However, we keep them for power balance.
     # For truly linear equations, use current balance instead!
     # ============================================================================
-    
+
     Pf_eq = Vrf * Ir_f + Vif * Ii_f
     Qf_eq = Vif * Ir_f - Vrf * Ii_f
     Pt_eq = Vrt * Ir_t + Vit * Ii_t
@@ -170,13 +170,13 @@ def get_line_complex_rms_template(vfactory: VarFactory, name="Line_complex_rms_t
     return templ
 
 
-def get_line_complex_current_equations(Vrf: Var, Vif: Var, Vrt: Var, Vit: Var, 
+def get_line_complex_current_equations(Vrf: Var, Vif: Var, Vrt: Var, Vit: Var,
                                        g: Var, b: Var, bsh: Var) -> tuple:
     """
     Calculate complex current using MULTILINEAR equations.
-    
+
     This is the core innovation: current is linear in voltage!
-    
+
     :param Vrf: From bus voltage real part
     :param Vif: From bus voltage imaginary part
     :param Vrt: To bus voltage real part
@@ -189,22 +189,22 @@ def get_line_complex_current_equations(Vrf: Var, Vif: Var, Vrt: Var, Vit: Var,
     # From bus current: If = Y*(Vf-Vt) + j*(bsh/2)*Vf
     Ir_f = g * (Vrf - Vrt) - b * (Vif - Vit) - (bsh / 2) * Vif
     Ii_f = g * (Vif - Vit) + b * (Vrf - Vrt) + (bsh / 2) * Vrf
-    
+
     # To bus current: It = Y*(Vt-Vf) + j*(bsh/2)*Vt
     Ir_t = g * (Vrt - Vrf) - b * (Vit - Vif) - (bsh / 2) * Vit
     Ii_t = g * (Vit - Vif) + b * (Vrt - Vrf) + (bsh / 2) * Vrt
-    
+
     return Ir_f, Ii_f, Ir_t, Ii_t
 
 
 def calculate_complex_power(Vr: Var, Vi: Var, Ir: Var, Ii: Var) -> tuple:
     """
     Calculate complex power from voltage and current.
-    
+
     S = V * conj(I) = (Vr + j*Vi)*(Ir - j*Ii)
     P = Vr*Ir + Vi*Ii
     Q = Vi*Ir - Vr*Ii
-    
+
     :param Vr: Voltage real part
     :param Vi: Voltage imaginary part
     :param Ir: Current real part

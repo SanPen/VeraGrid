@@ -17,7 +17,7 @@ import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
 
 class Pss4bParameters:
-    """Ordered PSS/E PSS4B constants from the 33.10 and 35.2 sheets."""
+    """Ordered PSS/E PSS4B constants from the 33.10 and 35.2 records."""
 
     __slots__ = ('coefficients',)
 

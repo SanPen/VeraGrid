@@ -30,7 +30,7 @@ else:
 from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.enumerations import NativeCompilerFramework
 from VeraGridEngine.Utils.Compiler.interface import CompilerInterface, ensure_output_directory
-from VeraGridEngine.IO.native_compiler.compiler_interface import _native_host_contract
+from VeraGridEngine.IO.native_compiler.compiler_interface import native_host_contract
 
 
 class PygslvCompilerHandler(CompilerInterface):
@@ -85,7 +85,7 @@ class PygslvCompilerHandler(CompilerInterface):
             pass
         else:
             return ""
-        host: tuple[str, str, str, str, str] = _native_host_contract()
+        host: tuple[str, str, str, str, str] = native_host_contract()
         output: Path = Path(output_dir).resolve() / (lib_name or ("liboutput" + host[3]))
         roots: list[str] = include_directories if include_directories is not None else list()
         header_groups: list[tuple[Path, ...]] = [tuple()] * len(roots)

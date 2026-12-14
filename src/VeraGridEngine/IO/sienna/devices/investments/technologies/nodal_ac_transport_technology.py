@@ -16,6 +16,12 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data import SiennaTechnologyFinancialData
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.capital_cost import parse_sienna_capital_cost
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data import parse_sienna_technology_financial_data
+from VeraGridEngine.IO.sienna.devices.core.common.capital_cost import sienna_capital_cost_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
+from VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data import sienna_technology_financial_data_to_json
 
 class SiennaNodalACTransportTechnology(SiennaSchemaModel):
     """Expose every declared NodalACTransportTechnology property through fixed slots."""
@@ -49,9 +55,6 @@ def parse_sienna_nodal_ac_transport_technology(data: dict[str, Any]) -> SiennaNo
     :return: Typed NodalACTransportTechnology object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.capital_cost import parse_sienna_capital_cost
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
-    from VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data import parse_sienna_technology_financial_data
     return SiennaNodalACTransportTechnology(id=get_required_value(data, 'id', 'NodalACTransportTechnology'), name=get_required_value(data, 'name', 'NodalACTransportTechnology'), available=get_required_value(data, 'available', 'NodalACTransportTechnology'), power_systems_type=get_required_value(data, 'power_systems_type', 'NodalACTransportTechnology'), start_node=get_required_value(data, 'start_node', 'NodalACTransportTechnology'), end_node=get_required_value(data, 'end_node', 'NodalACTransportTechnology'), capacity_limits=None if data.get('capacity_limits', None) is None else parse_sienna_min_max(data.get('capacity_limits', None)), capital_costs=None if data.get('capital_costs', None) is None else parse_sienna_capital_cost(data.get('capital_costs', None)), resistance=data.get('resistance', None), voltage=data.get('voltage', None), unit_size=data.get('unit_size', None), reactance=data.get('reactance', None), financial_data=parse_sienna_technology_financial_data(get_required_value(data, 'financial_data', 'NodalACTransportTechnology')))
 
 def sienna_nodal_ac_transport_technology_to_json(value: SiennaNodalACTransportTechnology) -> dict[str, Any]:
@@ -60,7 +63,4 @@ def sienna_nodal_ac_transport_technology_to_json(value: SiennaNodalACTransportTe
     :param value: Typed NodalACTransportTechnology object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.capital_cost import sienna_capital_cost_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
-    from VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data import sienna_technology_financial_data_to_json
     return {'id': value.id, 'name': value.name, 'available': value.available, 'power_systems_type': value.power_systems_type, 'start_node': value.start_node, 'end_node': value.end_node, 'capacity_limits': None if value.capacity_limits is None else sienna_min_max_to_json(value.capacity_limits), 'capital_costs': None if value.capital_costs is None else sienna_capital_cost_to_json(value.capital_costs), 'resistance': value.resistance, 'voltage': value.voltage, 'unit_size': value.unit_size, 'reactance': value.reactance, 'financial_data': sienna_technology_financial_data_to_json(value.financial_data)}

@@ -40,6 +40,7 @@ class PowerFlowOptions(OptionsTemplate):
         'initialize_angles',
         'use_autodiff_jacobian',
         'generate_report',
+        'use_numerical_circuit_update',
     )
 
     LOCAL_PROPERTY_DECLARATIONS: Tuple[GCProp, ...] = (
@@ -66,6 +67,7 @@ class PowerFlowOptions(OptionsTemplate):
         GCProp(key="initialize_angles", tpe=bool),
         GCProp(key="use_autodiff_jacobian", tpe=bool),
         GCProp(key="generate_report", tpe=bool),
+        GCProp(key="use_numerical_circuit_update", tpe=bool),
     )
 
     def __init__(self,
@@ -91,7 +93,8 @@ class PowerFlowOptions(OptionsTemplate):
                  initialize_angles: bool = False,
                  use_autodiff_jacobian: bool = False,
                  generate_report: bool = False,
-                 controls_start_tolerance: float = 1e-2):
+                 controls_start_tolerance: float = 1e-2,
+                 use_numerical_circuit_update: bool = True):
         """
         Power flow options class
         :param solver_type: Solver type
@@ -112,6 +115,7 @@ class PowerFlowOptions(OptionsTemplate):
         :param use_autodiff_jacobian: Use finite-difference Jacobian in the full AC/DC formulation
         :param generate_report: Generate the power flow report after the solution?
         :param controls_start_tolerance: Residual threshold from which the iterative solvers start applying control updates
+        :param use_numerical_circuit_update: Reuse numerical data between VeraGrid time-series steps when possible.
         """
         OptionsTemplate.__init__(self, name='PowerFlowOptions')
 
@@ -160,3 +164,5 @@ class PowerFlowOptions(OptionsTemplate):
         self.use_autodiff_jacobian = use_autodiff_jacobian
 
         self.generate_report = generate_report
+
+        self.use_numerical_circuit_update: bool = use_numerical_circuit_update

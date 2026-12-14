@@ -1,0 +1,562 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="sd">"""</span>
+<span class="sd">Sparse LU backends driven by an installed native LU runtime module.</span>
+
+<span class="sd">Native LU runtime contract. A runtime is a Python module</span>
+<span class="sd">object located only by import name, exposing:</span>
+
+<span class="sd">- ``analyze(indptr, indices, n) -&gt; symbolic``</span>
+<span class="sd">- ``factorize(indptr, indices, data, symbolic) -&gt; numeric``</span>
+<span class="sd">- ``refactor(indptr, indices, data, symbolic, numeric) -&gt; numeric``: reuses the pivot</span>
+<span class="sd">  sequence of ``numeric`` and may update it in place; after a failed refactor the</span>
+<span class="sd">  previous numeric object must not be used again.</span>
+<span class="sd">- ``solve_into(numeric, rhs, out) -&gt; None``</span>
+
+<span class="sd">Arrays are a canonical CSC pattern (sorted indices, no duplicates) with int32</span>
+<span class="sd">``indptr`` of length n + 1 and int32 ``indices``, float64 ``data``, and 1-D float64</span>
+<span class="sd">C-contiguous vectors. Failures raise ``RuntimeError``. A numeric object may depend on</span>
+<span class="sd">its symbolic object, so callers keep both alive together. Handles are used by one</span>
+<span class="sd">thread at a time. KLU is provided by ``cvxoptklu._klu_native`` (distribution</span>
+<span class="sd">``veragrid-cvxoptklu``).</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModuleType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Tuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">SparseLinearFactorizationHandle</span><span class="p">,</span>
+    <span class="n">SparseLinearSolverBackend</span><span class="p">,</span>
+    <span class="n">SparseLinearSolverBackendProvider</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.optional_dependencies</span><span class="w"> </span><span class="kn">import</span> <span class="n">optional_dependency_failure</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">CscMat</span><span class="p">,</span> <span class="n">Vec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseSolver</span>
+
+<div class="viewcode-block" id="NativeLuRuntimeFactorizationHandle">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeFactorizationHandle">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NativeLuRuntimeFactorizationHandle</span><span class="p">(</span><span class="n">SparseLinearFactorizationHandle</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Numeric factorization owned by a native LU runtime module, kept together with its symbolic analysis.</span>
+<span class="sd">    """</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"_runtime"</span><span class="p">,</span> <span class="s2">"_symbolic"</span><span class="p">,</span> <span class="s2">"_numeric"</span><span class="p">,</span> <span class="s2">"_active_matrix"</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">:</span> <span class="n">ModuleType</span><span class="p">,</span> <span class="n">symbolic</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">numeric</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">active_matrix</span><span class="p">:</span> <span class="n">CscMat</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Wrap one native numeric factorization.</span>
+
+<span class="sd">        :param runtime: Native LU runtime module.</span>
+<span class="sd">        :param symbolic: Symbolic analysis the numeric factorization depends on.</span>
+<span class="sd">        :param numeric: Opaque numeric factorization returned by the runtime.</span>
+<span class="sd">        :param active_matrix: Matrix whose values were factorised.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span><span class="p">:</span> <span class="n">ModuleType</span> <span class="o">=</span> <span class="n">runtime</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_symbolic</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">symbolic</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_numeric</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">numeric</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_active_matrix</span><span class="p">:</span> <span class="n">CscMat</span> <span class="o">=</span> <span class="n">active_matrix</span>
+
+<div class="viewcode-block" id="NativeLuRuntimeFactorizationHandle.get_symbolic">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeFactorizationHandle.get_symbolic">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_symbolic</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the symbolic analysis kept alive by this handle.</span>
+
+<span class="sd">        :return: Runtime symbolic handle.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_symbolic</span></div>
+
+
+<div class="viewcode-block" id="NativeLuRuntimeFactorizationHandle.get_numeric">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeFactorizationHandle.get_numeric">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_numeric</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the opaque numeric factorization.</span>
+
+<span class="sd">        :return: Runtime numeric handle.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_numeric</span></div>
+
+
+<div class="viewcode-block" id="NativeLuRuntimeFactorizationHandle.solve_into">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeFactorizationHandle.solve_into">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">solve_into</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rhs</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">out_solution</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Solve with the native factorization into a caller-owned buffer.</span>
+
+<span class="sd">        :param rhs: Right-hand side vector.</span>
+<span class="sd">        :param out_solution: Caller-owned float64 output buffer.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span><span class="o">.</span><span class="n">solve_into</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_numeric</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">out_solution</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="NativeLuRuntimeFactorizationHandle.get_active_matrix">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeFactorizationHandle.get_active_matrix">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_active_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CscMat</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the matrix associated with this factorization.</span>
+
+<span class="sd">        :return: Active sparse matrix in original order.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_active_matrix</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="NativeLuRuntimeBackend">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NativeLuRuntimeBackend</span><span class="p">(</span><span class="n">SparseLinearSolverBackend</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Sparse backend delegating analysis, factorization, refactorization and solves to a native LU runtime module.</span>
+<span class="sd">    """</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"_runtime"</span><span class="p">,</span> <span class="s2">"_name"</span><span class="p">,</span> <span class="s2">"_solver_type"</span><span class="p">,</span> <span class="s2">"_base_matrix"</span><span class="p">,</span> <span class="s2">"_base_data"</span><span class="p">,</span> <span class="s2">"_indptr"</span><span class="p">,</span> <span class="s2">"_indices"</span><span class="p">,</span> <span class="s2">"_stats"</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">:</span> <span class="n">ModuleType</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">solver_type</span><span class="p">:</span> <span class="n">SparseSolver</span><span class="p">,</span> <span class="n">base_matrix</span><span class="p">:</span> <span class="n">CscMat</span><span class="p">,</span> <span class="n">base_data</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Bind the backend to one persistent canonical CSC shell.</span>
+
+<span class="sd">        :param runtime: Native LU runtime module.</span>
+<span class="sd">        :param name: Backend name.</span>
+<span class="sd">        :param solver_type: Sparse solver identity.</span>
+<span class="sd">        :param base_matrix: Persistent square CSC shell in solver order.</span>
+<span class="sd">        :param base_data: Live float64 values of ``base_matrix``.</span>
+<span class="sd">        """</span>
+        <span class="n">n_rows</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">base_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">n_rows</span> <span class="o">!=</span> <span class="nb">int</span><span class="p">(</span><span class="n">base_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The native LU runtime requires a square matrix"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="ow">not</span> <span class="n">base_matrix</span><span class="o">.</span><span class="n">has_canonical_format</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The native LU runtime requires a canonical CSC pattern (sorted indices, no duplicates)"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">base_data</span><span class="o">.</span><span class="n">dtype</span> <span class="o">!=</span> <span class="n">np</span><span class="o">.</span><span class="n">float64</span> <span class="ow">or</span> <span class="n">base_data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">base_matrix</span><span class="o">.</span><span class="n">nnz</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The native LU runtime requires float64 values matching the CSC pattern"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">base_data</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">shares_memory</span><span class="p">(</span><span class="n">base_data</span><span class="p">,</span> <span class="n">base_matrix</span><span class="o">.</span><span class="n">data</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The native LU runtime requires base_data to be the live values of base_matrix"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span><span class="p">:</span> <span class="n">ModuleType</span> <span class="o">=</span> <span class="n">runtime</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_solver_type</span><span class="p">:</span> <span class="n">SparseSolver</span> <span class="o">=</span> <span class="n">solver_type</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_base_matrix</span><span class="p">:</span> <span class="n">CscMat</span> <span class="o">=</span> <span class="n">base_matrix</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_base_data</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">base_data</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_indptr</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">base_matrix</span><span class="o">.</span><span class="n">indptr</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_indices</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">base_matrix</span><span class="o">.</span><span class="n">indices</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_stats</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">analyses</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">numeric_factorizations</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">numeric_refactorizations</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+
+<div class="viewcode-block" id="NativeLuRuntimeBackend.get_name">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.get_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the backend name.</span>
+
+<span class="sd">        :return: Backend name.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name</span></div>
+
+
+<div class="viewcode-block" id="NativeLuRuntimeBackend.get_solver_type">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.get_solver_type">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_solver_type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SparseSolver</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the sparse solver identity.</span>
+
+<span class="sd">        :return: Sparse solver type.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_solver_type</span></div>
+
+
+<div class="viewcode-block" id="NativeLuRuntimeBackend.is_available">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.is_available">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_available</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return whether the backend can be used.</span>
+
+<span class="sd">        :return: True, since the runtime module is already loaded.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="kc">True</span></div>
+
+
+<div class="viewcode-block" id="NativeLuRuntimeBackend.supports_symbolic_analysis_reuse">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.supports_symbolic_analysis_reuse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">supports_symbolic_analysis_reuse</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return whether the symbolic analysis is reused across factorizations.</span>
+
+<span class="sd">        :return: True.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="kc">True</span></div>
+
+
+<div class="viewcode-block" id="NativeLuRuntimeBackend.supports_numeric_refactorization">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.supports_numeric_refactorization">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">supports_numeric_refactorization</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return whether numeric refactorization with the previous pivot sequence is supported.</span>
+
+<span class="sd">        :return: True.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="kc">True</span></div>
+
+
+<div class="viewcode-block" id="NativeLuRuntimeBackend.analyze">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.analyze">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">analyze</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">matrix</span><span class="p">:</span> <span class="n">CscMat</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Analyse the persistent sparsity pattern.</span>
+
+<span class="sd">        :param matrix: Unused; the backend is bound to its persistent shell.</span>
+<span class="sd">        :return: Opaque symbolic analysis.</span>
+<span class="sd">        """</span>
+        <span class="n">_unused_matrix</span><span class="p">:</span> <span class="n">CscMat</span> <span class="o">=</span> <span class="n">matrix</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_stats</span><span class="p">[</span><span class="s2">"analyses"</span><span class="p">]</span> <span class="o">+=</span> <span class="mf">1.0</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_indptr</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_indices</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_base_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span></div>
+
+
+<div class="viewcode-block" id="NativeLuRuntimeBackend.factorize">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.factorize">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">factorize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">matrix</span><span class="p">:</span> <span class="n">CscMat</span><span class="p">,</span> <span class="n">analysis_handle</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SparseLinearFactorizationHandle</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Factorize the current values of the persistent shell.</span>
+
+<span class="sd">        :param matrix: Unused; the backend is bound to its persistent shell.</span>
+<span class="sd">        :param analysis_handle: Symbolic analysis, or None to analyse first.</span>
+<span class="sd">        :return: Native factorization handle owning its symbolic analysis.</span>
+<span class="sd">        """</span>
+        <span class="n">_unused_matrix</span><span class="p">:</span> <span class="n">CscMat</span> <span class="o">=</span> <span class="n">matrix</span>
+        <span class="k">if</span> <span class="n">analysis_handle</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">symbolic</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_base_matrix</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">symbolic</span> <span class="o">=</span> <span class="n">analysis_handle</span>
+        <span class="n">numeric</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span><span class="o">.</span><span class="n">factorize</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_indptr</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_indices</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_base_data</span><span class="p">,</span> <span class="n">symbolic</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_stats</span><span class="p">[</span><span class="s2">"numeric_factorizations"</span><span class="p">]</span> <span class="o">+=</span> <span class="mf">1.0</span>
+        <span class="k">return</span> <span class="n">NativeLuRuntimeFactorizationHandle</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span><span class="p">,</span> <span class="n">symbolic</span><span class="p">,</span> <span class="n">numeric</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_base_matrix</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="NativeLuRuntimeBackend.refactor_numeric">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.refactor_numeric">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">refactor_numeric</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">matrix</span><span class="p">:</span> <span class="n">CscMat</span><span class="p">,</span> <span class="n">analysis_handle</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                         <span class="n">previous</span><span class="p">:</span> <span class="n">SparseLinearFactorizationHandle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SparseLinearFactorizationHandle</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Refactorize the current values reusing the previous pivot sequence.</span>
+
+<span class="sd">        The runtime may update the previous numeric object in place; when this raises,</span>
+<span class="sd">        the caller must discard ``previous``.</span>
+
+<span class="sd">        :param matrix: Unused; the backend is bound to its persistent shell.</span>
+<span class="sd">        :param analysis_handle: Unused; the symbolic analysis of ``previous`` is reused.</span>
+<span class="sd">        :param previous: Previous factorization of this backend.</span>
+<span class="sd">        :return: Refactorized handle, or None when ``previous`` is not a native handle.</span>
+<span class="sd">        """</span>
+        <span class="n">_unused_matrix</span><span class="p">:</span> <span class="n">CscMat</span> <span class="o">=</span> <span class="n">matrix</span>
+        <span class="n">_unused_analysis</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">analysis_handle</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">previous</span><span class="p">,</span> <span class="n">NativeLuRuntimeFactorizationHandle</span><span class="p">):</span>
+            <span class="n">numeric</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span><span class="o">.</span><span class="n">refactor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_indptr</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_indices</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_base_data</span><span class="p">,</span> <span class="n">previous</span><span class="o">.</span><span class="n">get_symbolic</span><span class="p">(),</span> <span class="n">previous</span><span class="o">.</span><span class="n">get_numeric</span><span class="p">())</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_stats</span><span class="p">[</span><span class="s2">"numeric_refactorizations"</span><span class="p">]</span> <span class="o">+=</span> <span class="mf">1.0</span>
+            <span class="n">result</span><span class="p">:</span> <span class="n">SparseLinearFactorizationHandle</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">NativeLuRuntimeFactorizationHandle</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span><span class="p">,</span> <span class="n">previous</span><span class="o">.</span><span class="n">get_symbolic</span><span class="p">(),</span> <span class="n">numeric</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_base_matrix</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">result</span></div>
+
+
+<div class="viewcode-block" id="NativeLuRuntimeBackend.get_backend_stats">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.get_backend_stats">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_backend_stats</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return backend statistics.</span>
+
+<span class="sd">        :return: Statistics dictionary.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_stats</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="NativeLuRuntimeBackendProvider">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackendProvider">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NativeLuRuntimeBackendProvider</span><span class="p">(</span><span class="n">SparseLinearSolverBackendProvider</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Provider of native LU runtime backends for one sparse solver identity.</span>
+<span class="sd">    """</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"_name"</span><span class="p">,</span> <span class="s2">"_solver_type"</span><span class="p">,</span> <span class="s2">"_runtime"</span><span class="p">,</span> <span class="s2">"_unavailable_reason"</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">solver_type</span><span class="p">:</span> <span class="n">SparseSolver</span><span class="p">,</span> <span class="n">runtime</span><span class="p">:</span> <span class="n">ModuleType</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">unavailable_reason</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Create the provider.</span>
+
+<span class="sd">        :param name: Provider name.</span>
+<span class="sd">        :param solver_type: Sparse solver identity.</span>
+<span class="sd">        :param runtime: Loaded native LU runtime module, or None when unavailable.</span>
+<span class="sd">        :param unavailable_reason: Why the runtime is unavailable; empty when available.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_solver_type</span><span class="p">:</span> <span class="n">SparseSolver</span> <span class="o">=</span> <span class="n">solver_type</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span><span class="p">:</span> <span class="n">ModuleType</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">runtime</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_unavailable_reason</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">unavailable_reason</span>
+
+<div class="viewcode-block" id="NativeLuRuntimeBackendProvider.get_name">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackendProvider.get_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the provider name.</span>
+
+<span class="sd">        :return: Provider name.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name</span></div>
+
+
+<div class="viewcode-block" id="NativeLuRuntimeBackendProvider.get_solver_type">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackendProvider.get_solver_type">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_solver_type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SparseSolver</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the sparse solver identity.</span>
+
+<span class="sd">        :return: Sparse solver type.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_solver_type</span></div>
+
+
+<div class="viewcode-block" id="NativeLuRuntimeBackendProvider.is_available">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackendProvider.is_available">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_available</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return whether the runtime module is loaded.</span>
+
+<span class="sd">        :return: True when backends can be created.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="NativeLuRuntimeBackendProvider.get_unavailable_reason">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackendProvider.get_unavailable_reason">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_unavailable_reason</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return why the provider is unavailable.</span>
+
+<span class="sd">        :return: Reason, or an empty string when available.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unavailable_reason</span></div>
+
+
+<div class="viewcode-block" id="NativeLuRuntimeBackendProvider.create_backend">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackendProvider.create_backend">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_backend</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base_matrix</span><span class="p">:</span> <span class="n">CscMat</span><span class="p">,</span> <span class="n">base_data</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SparseLinearSolverBackend</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Create a backend bound to one persistent CSC shell.</span>
+
+<span class="sd">        :param base_matrix: Persistent canonical square CSC shell.</span>
+<span class="sd">        :param base_data: Live float64 values of ``base_matrix``.</span>
+<span class="sd">        :return: Native LU runtime backend.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sparse LU solver </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_solver_type</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2"> is unavailable: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_unavailable_reason</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">NativeLuRuntimeBackend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_solver_type</span><span class="p">,</span> <span class="n">base_matrix</span><span class="p">,</span> <span class="n">base_data</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="validate_native_lu_runtime">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.validate_native_lu_runtime">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_native_lu_runtime</span><span class="p">(</span><span class="n">runtime</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Check that an object exposes the native LU runtime contract.</span>
+
+<span class="sd">    :param runtime: Candidate runtime object.</span>
+<span class="sd">    :return: Empty string when complete, otherwise a description of the missing part.</span>
+<span class="sd">    """</span>
+    <span class="n">problem</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">complete</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span><span class="nb">callable</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">analyze</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">callable</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">factorize</span><span class="p">)</span>
+                          <span class="ow">and</span> <span class="nb">callable</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">refactor</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">callable</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">solve_into</span><span class="p">))</span>
+    <span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="n">problem</span> <span class="o">=</span> <span class="s2">"does not implement the native LU contract ("</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)</span> <span class="o">+</span> <span class="s2">")"</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">complete</span><span class="p">:</span>
+            <span class="n">problem</span> <span class="o">=</span> <span class="s2">""</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">problem</span> <span class="o">=</span> <span class="s2">"exposes non-callable native LU contract members"</span>
+    <span class="k">return</span> <span class="n">problem</span></div>
+
+
+
+<div class="viewcode-block" id="load_native_lu_runtime">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.load_native_lu_runtime">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_native_lu_runtime</span><span class="p">(</span><span class="n">module_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">top_level_module</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">distribution_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ModuleType</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Import a native LU runtime module by name and validate its contract.</span>
+
+<span class="sd">    Never raises for third-party failures: a missing package, a broken installation or</span>
+<span class="sd">    an incomplete contract is returned as the unavailability reason.</span>
+
+<span class="sd">    :param module_name: Import name of the runtime module.</span>
+<span class="sd">    :param top_level_module: Top-level import name whose absence means "not installed".</span>
+<span class="sd">    :param distribution_name: Distribution to name in diagnostics and to read the installed version from.</span>
+<span class="sd">    :return: Loaded module (or None) and the unavailability reason (empty when loaded).</span>
+<span class="sd">    """</span>
+    <span class="n">result</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ModuleType</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">runtime</span><span class="p">:</span> <span class="n">ModuleType</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">module_name</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ModuleNotFoundError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">error</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">top_level_module</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">distribution_name</span><span class="si">}</span><span class="s2"> is not installed; install it in this Python environment and restart VeraGrid"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">optional_dependency_failure</span><span class="p">(</span><span class="n">distribution_name</span><span class="p">,</span> <span class="n">error</span><span class="p">))</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">ImportError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">SystemError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">optional_dependency_failure</span><span class="p">(</span><span class="n">distribution_name</span><span class="p">,</span> <span class="n">error</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">problem</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">validate_native_lu_runtime</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="p">(</span><span class="n">runtime</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">module_name</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">problem</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

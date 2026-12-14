@@ -20,6 +20,8 @@ def test_balanced_zip_power_seed(voltage, three_phase):
     context = SimpleNamespace(
         grid=SimpleNamespace(Sbase=100.),
         power_flow_results_3ph=object() if three_phase else None,
+        t_idx=None,
+        scn_idx=0,
         _get_bus_voltage_vector=lambda index: np.array([0., voltage, voltage, voltage]),
     )
     seed = EmtProblemDae._get_load_fixed_power_vector(context, load, 0)
@@ -32,6 +34,7 @@ def test_three_phase_zip_power_seed():
                 Ir1=3., Ir2=6., Ir3=9., Ii1=-1., Ii2=-2., Ii3=-3.,
                 G1=5., G2=10., G3=15., B1=1., B2=2., B3=3.)
     context = SimpleNamespace(grid=SimpleNamespace(Sbase=100.), power_flow_results_3ph=object(),
+                              t_idx=None, scn_idx=0,
                               _get_bus_voltage_vector=lambda index: np.array([0., .8, 1., 1.1]))
     seed = EmtProblemDae._get_load_fixed_power_vector(context, load, 0)
     expected = [0., -(10. + 2j + (3. + 1j) * .8 + (5. - 1j) * .8 ** 2) / 100.,
@@ -51,6 +54,8 @@ def test_shunt_power_seed_preserves_pf_data_and_signs(three_phase, explicit_phas
     context = SimpleNamespace(
         grid=SimpleNamespace(Sbase=100.),
         power_flow_results_3ph=object() if three_phase else None,
+        t_idx=None,
+        scn_idx=0,
         _get_bus_voltage_vector=lambda index: voltages,
     )
     power = EmtProblemDae._get_shunt_fixed_power_vector(context, shunt, 0)

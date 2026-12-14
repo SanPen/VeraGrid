@@ -8,10 +8,10 @@ Subpackages
    :maxdepth: 4
 
    VeraGridEngine.IO.cim.cgmes.CgmestoVeraGrid
-   VeraGridEngine.IO.cim.cgmes.VeraGridtoCgmes
    VeraGridEngine.IO.cim.cgmes.cgmes_assets
    VeraGridEngine.IO.cim.cgmes.cgmes_v2_4_15
    VeraGridEngine.IO.cim.cgmes.cgmes_v3_0_0
+   VeraGridEngine.IO.cim.cgmes.dynamics
    VeraGridEngine.IO.cim.cgmes.ncp
 
 Submodules
@@ -109,6 +109,14 @@ VeraGridEngine.IO.cim.cgmes.cgmes\_writer module
 ------------------------------------------------
 
 .. automodule:: VeraGridEngine.IO.cim.cgmes.cgmes_writer
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.IO.cim.cgmes.model\_mapping module
+-------------------------------------------------
+
+.. automodule:: VeraGridEngine.IO.cim.cgmes.model_mapping
    :members:
    :show-inheritance:
    :undoc-members:

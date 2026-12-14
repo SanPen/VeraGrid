@@ -7,7 +7,7 @@ import copy
 import sys
 import uuid
 import networkx as nx
-from typing import Any, Dict, Union, List, Optional, Tuple, TYPE_CHECKING
+from typing import Any, Dict, Union, List, Optional, Tuple, TYPE_CHECKING, TypeGuard
 
 from VeraGridEngine.Devices.Diagrams.graphic_location import GraphicLocation
 from VeraGridEngine.Devices.Diagrams.map_location import MapLocation
@@ -23,6 +23,42 @@ if TYPE_CHECKING:
     from VeraGridEngine.Devices.Fluid.fluid_path import FluidPath
     from VeraGridEngine.Devices.Branches.transformer3w import Transformer3W
     from VeraGridEngine.Devices.Branches.transformerNw import TransformerNW
+    from VeraGridEngine.Devices.Parents.branch_parent import BranchParent
+
+
+def _is_fluid_node(obj: ALL_DEV_TYPES | None) -> TypeGuard[FluidNode]:
+    """Narrow an API object to ``FluidNode`` without creating a runtime import cycle."""
+    return obj is not None and obj.device_type == DeviceType.FluidNodeDevice
+
+
+def _is_transformer_3w(obj: ALL_DEV_TYPES | None) -> TypeGuard[Transformer3W]:
+    """Narrow an API object to ``Transformer3W`` without creating a runtime import cycle."""
+    return obj is not None and obj.device_type == DeviceType.Transformer3WDevice
+
+
+def _is_transformer_nw(obj: ALL_DEV_TYPES | None) -> TypeGuard[TransformerNW]:
+    """Narrow an API object to ``TransformerNW`` without creating a runtime import cycle."""
+    return obj is not None and obj.device_type == DeviceType.TransformerNwDevice
+
+
+def _is_bus(obj: ALL_DEV_TYPES | None) -> TypeGuard[Bus]:
+    """Narrow an API object to ``Bus`` without creating a runtime import cycle."""
+    return obj is not None and obj.device_type == DeviceType.BusDevice
+
+
+def _is_bus_bar(obj: ALL_DEV_TYPES | None) -> TypeGuard[BusBar]:
+    """Narrow an API object to ``BusBar`` without creating a runtime import cycle."""
+    return obj is not None and obj.device_type == DeviceType.BusBarDevice
+
+
+def _is_fluid_path(obj: ALL_DEV_TYPES | None) -> TypeGuard[FluidPath]:
+    """Narrow an API object to ``FluidPath`` without creating a runtime import cycle."""
+    return obj is not None and obj.device_type == DeviceType.FluidPathDevice
+
+
+def _is_electrical_branch(obj: ALL_DEV_TYPES | None) -> TypeGuard[BranchParent]:
+    """Narrow a non-fluid branch API object to ``BranchParent`` without a runtime import cycle."""
+    return obj is not None and obj.device_type != DeviceType.FluidPathDevice
 
 
 def get_layout_anchor(api_object: ALL_DEV_TYPES) -> ALL_DEV_TYPES:
@@ -35,19 +71,19 @@ def get_layout_anchor(api_object: ALL_DEV_TYPES) -> ALL_DEV_TYPES:
     anchor: ALL_DEV_TYPES = api_object
 
     # Fluid nodes are placed using the electrical bus they are attached to.
-    if api_object.device_type == DeviceType.FluidNodeDevice:
+    if _is_fluid_node(api_object):
         if api_object.bus is not None:
             anchor = api_object.bus
         else:
             anchor = api_object
 
     # Multi-winding transformers are placed using their internal anchor bus.
-    elif api_object.device_type == DeviceType.Transformer3WDevice:
+    elif _is_transformer_3w(api_object):
         if api_object.bus0 is not None:
             anchor = api_object.bus0
         else:
             anchor = api_object
-    elif api_object.device_type == DeviceType.TransformerNwDevice:
+    elif _is_transformer_nw(api_object):
         if api_object.bus0 is not None:
             anchor = api_object.bus0
         else:
@@ -71,11 +107,11 @@ def get_layout_voltage_kv(api_object: ALL_DEV_TYPES) -> float:
     voltage_kv: float = 0.0
 
     # Buses already expose the nominal voltage directly.
-    if anchor.device_type == DeviceType.BusDevice:
+    if _is_bus(anchor):
         voltage_kv = float(anchor.Vnom)
 
     # Bus bars obtain the voltage from their voltage level when that data exists.
-    elif anchor.device_type == DeviceType.BusBarDevice:
+    elif _is_bus_bar(anchor):
         if anchor.voltage_level is not None:
             voltage_kv = float(anchor.voltage_level.Vnom)
         else:
@@ -98,7 +134,7 @@ def get_layout_is_slack(api_object: ALL_DEV_TYPES) -> bool:
     anchor: ALL_DEV_TYPES = get_layout_anchor(api_object=api_object)
     is_slack: bool = False
 
-    if anchor.device_type == DeviceType.BusDevice:
+    if _is_bus(anchor):
         is_slack = bool(anchor.is_slack)
     else:
         is_slack = False
@@ -116,7 +152,7 @@ def get_layout_is_dc(api_object: ALL_DEV_TYPES) -> bool:
     anchor: ALL_DEV_TYPES = get_layout_anchor(api_object=api_object)
     is_dc: bool = False
 
-    if anchor.device_type == DeviceType.BusDevice:
+    if _is_bus(anchor):
         is_dc = bool(anchor.is_dc)
     else:
         is_dc = False
@@ -134,12 +170,12 @@ def get_layout_substation_name(api_object: ALL_DEV_TYPES) -> str:
     anchor: ALL_DEV_TYPES = get_layout_anchor(api_object=api_object)
     substation_name: str = ""
 
-    if anchor.device_type == DeviceType.BusDevice:
+    if _is_bus(anchor):
         if anchor.substation is not None:
             substation_name = anchor.substation.name
         else:
             substation_name = ""
-    elif anchor.device_type == DeviceType.BusBarDevice:
+    elif _is_bus_bar(anchor):
         if anchor.voltage_level is not None and anchor.voltage_level.substation is not None:
             substation_name = anchor.voltage_level.substation.name
         else:
@@ -188,14 +224,28 @@ def get_branch_endpoint_voltages(branch: ALL_DEV_TYPES) -> Tuple[float, float]:
     target_voltage_kv: float = 0.0
 
     # Fluid links use fluid nodes as endpoints, which in turn derive the voltage from their bus.
-    if branch.device_type == DeviceType.FluidPathDevice:
-        source_voltage_kv = get_layout_voltage_kv(api_object=branch.source)
-        target_voltage_kv = get_layout_voltage_kv(api_object=branch.target)
+    if _is_fluid_path(branch):
+        if branch.source is not None:
+            source_voltage_kv = get_layout_voltage_kv(api_object=branch.source)
+        else:
+            source_voltage_kv = 0.0
+        if branch.target is not None:
+            target_voltage_kv = get_layout_voltage_kv(api_object=branch.target)
+        else:
+            target_voltage_kv = 0.0
 
     # Electrical branches expose bus_from and bus_to directly.
+    elif _is_electrical_branch(branch):
+        if branch.bus_from is not None:
+            source_voltage_kv = get_layout_voltage_kv(api_object=branch.bus_from)
+        else:
+            source_voltage_kv = 0.0
+        if branch.bus_to is not None:
+            target_voltage_kv = get_layout_voltage_kv(api_object=branch.bus_to)
+        else:
+            target_voltage_kv = 0.0
     else:
-        source_voltage_kv = get_layout_voltage_kv(api_object=branch.bus_from)
-        target_voltage_kv = get_layout_voltage_kv(api_object=branch.bus_to)
+        pass
 
     return source_voltage_kv, target_voltage_kv
 
@@ -250,7 +300,7 @@ class PointsGroup:
 
         :param name: Diagram name
         """
-        self.name = name
+        self.name: str = name
 
         # device_type: {device uuid: {x, y, h, w, r}}
         self.locations: Dict[str, Union[GraphicLocation, MapLocation]] = dict()
@@ -363,6 +413,8 @@ class PointsGroup:
                                                         longitude=location['longitude'],
                                                         altitude=location['altitude'],
                                                         draw_labels=location.get('draw_labels', True),
+                                                        label_offset_x=location.get('label_offset_x', 0.0),
+                                                        label_offset_y=location.get('label_offset_y', 0.0),
                                                         api_object=api_object)
 
 
@@ -420,7 +472,7 @@ class BaseDiagram:
         else:
             self.idtag = idtag.replace('_', '').replace('-', '')
 
-        self.name = name
+        self.name: str = name
 
         # device_type: {device uuid: {x, y, h, w, r}}
         self.data: Dict[str, PointsGroup] = dict()
@@ -711,7 +763,7 @@ class BaseDiagram:
         if 'idtag' in data and data['idtag']:
             self.idtag = str(data['idtag']).replace('_', '').replace('-', '')
 
-        self.name = data['name']
+        self.name = str(data['name'])
 
         self.use_flow_based_width: bool = data.get("use_flow_based_width", False)
         self.min_branch_width: float = data.get("min_branch_width", 1)
@@ -801,7 +853,7 @@ class BaseDiagram:
                 add_node_layout_data(graph=graph, node_index=node_count, api_object=location.api_object)
                 graph_node_dictionary[idtag] = node_count
 
-                if location.api_object.bus0 is not None:
+                if _is_transformer_3w(location.api_object) and location.api_object.bus0 is not None:
                     # the electrical bus location is the same
                     graph_node_dictionary[location.api_object.bus0.idtag] = node_count
 
@@ -815,7 +867,7 @@ class BaseDiagram:
                 add_node_layout_data(graph=graph, node_index=node_count, api_object=location.api_object)
                 graph_node_dictionary[idtag] = node_count
 
-                if location.api_object.bus0 is not None:
+                if _is_transformer_nw(location.api_object) and location.api_object.bus0 is not None:
                     # the electrical bus location is the same
                     graph_node_dictionary[location.api_object.bus0.idtag] = node_count
 
@@ -826,6 +878,7 @@ class BaseDiagram:
         for dev_type in [DeviceType.LineDevice,
                          DeviceType.Transformer2WDevice,
                          DeviceType.WindingDevice,
+                         DeviceType.SeriesReactanceDevice,
                          DeviceType.UpfcDevice]:
 
             groups = self.data.get(dev_type.value, None)
@@ -833,7 +886,7 @@ class BaseDiagram:
             if groups:
                 for i, (idtag, location) in enumerate(groups.locations.items()):
                     branch = location.api_object
-                    if branch is not None:
+                    if _is_electrical_branch(branch):
                         if branch.bus_from is not None and branch.bus_to is not None:
                             f = graph_node_dictionary.get(branch.bus_from.idtag, None)
                             t = graph_node_dictionary.get(branch.bus_to.idtag, None)
@@ -862,16 +915,17 @@ class BaseDiagram:
             if groups:
                 for i, (idtag, location) in enumerate(groups.locations.items()):
                     branch = location.api_object
-                    f = graph_node_dictionary.get(branch.bus_from.idtag, None)
-                    t = graph_node_dictionary.get(branch.bus_to.idtag, None)
+                    if _is_electrical_branch(branch) and branch.bus_from is not None and branch.bus_to is not None:
+                        f = graph_node_dictionary.get(branch.bus_from.idtag, None)
+                        t = graph_node_dictionary.get(branch.bus_to.idtag, None)
 
-                    if f is not None and t is not None:
-                        add_branch_layout_edge(graph=graph,
-                                               from_idx=f,
-                                               to_idx=t,
-                                               branch=branch,
-                                               dev_tpe=dev_type,
-                                               raw_impedance=branch.get_weight())
+                        if f is not None and t is not None:
+                            add_branch_layout_edge(graph=graph,
+                                                   from_idx=f,
+                                                   to_idx=t,
+                                                   branch=branch,
+                                                   dev_tpe=dev_type,
+                                                   raw_impedance=branch.get_weight())
 
         for dev_type in [DeviceType.HVDCLineDevice]:
 
@@ -880,34 +934,36 @@ class BaseDiagram:
             if groups:
                 for i, (idtag, location) in enumerate(groups.locations.items()):
                     branch = location.api_object
-                    f = graph_node_dictionary.get(branch.bus_from.idtag, None)
-                    t = graph_node_dictionary.get(branch.bus_to.idtag, None)
+                    if _is_electrical_branch(branch) and branch.bus_from is not None and branch.bus_to is not None:
+                        f = graph_node_dictionary.get(branch.bus_from.idtag, None)
+                        t = graph_node_dictionary.get(branch.bus_to.idtag, None)
 
-                    if f is not None and t is not None:
-                        add_branch_layout_edge(graph=graph,
-                                               from_idx=f,
-                                               to_idx=t,
-                                               branch=branch,
-                                               dev_tpe=dev_type,
-                                               raw_impedance=max(branch.get_weight(), 0.01))
+                        if f is not None and t is not None:
+                            add_branch_layout_edge(graph=graph,
+                                                   from_idx=f,
+                                                   to_idx=t,
+                                                   branch=branch,
+                                                   dev_tpe=dev_type,
+                                                   raw_impedance=max(branch.get_weight(), 0.01))
 
-        for dev_type in [DeviceType.VscDevice]:
+        for dev_type in (DeviceType.VscDevice, DeviceType.LccDevice):
 
             groups = self.data.get(dev_type.value, None)
 
             if groups:
                 for i, (idtag, location) in enumerate(groups.locations.items()):
                     branch = location.api_object
-                    f = graph_node_dictionary.get(branch.bus_from.idtag, None)
-                    t = graph_node_dictionary.get(branch.bus_to.idtag, None)
+                    if _is_electrical_branch(branch) and branch.bus_from is not None and branch.bus_to is not None:
+                        f = graph_node_dictionary.get(branch.bus_from.idtag, None)
+                        t = graph_node_dictionary.get(branch.bus_to.idtag, None)
 
-                    if f is not None and t is not None:
-                        add_branch_layout_edge(graph=graph,
-                                               from_idx=f,
-                                               to_idx=t,
-                                               branch=branch,
-                                               dev_tpe=dev_type,
-                                               raw_impedance=max(branch.get_weight(), 0.01))
+                        if f is not None and t is not None:
+                            add_branch_layout_edge(graph=graph,
+                                                   from_idx=f,
+                                                   to_idx=t,
+                                                   branch=branch,
+                                                   dev_tpe=dev_type,
+                                                   raw_impedance=max(branch.get_weight(), 0.01))
 
         for dev_type in [DeviceType.SwitchDevice]:
 
@@ -916,16 +972,17 @@ class BaseDiagram:
             if groups:
                 for i, (idtag, location) in enumerate(groups.locations.items()):
                     branch = location.api_object
-                    f = graph_node_dictionary.get(branch.bus_from.idtag, None)
-                    t = graph_node_dictionary.get(branch.bus_to.idtag, None)
+                    if _is_electrical_branch(branch) and branch.bus_from is not None and branch.bus_to is not None:
+                        f = graph_node_dictionary.get(branch.bus_from.idtag, None)
+                        t = graph_node_dictionary.get(branch.bus_to.idtag, None)
 
-                    if f is not None and t is not None:
-                        add_branch_layout_edge(graph=graph,
-                                               from_idx=f,
-                                               to_idx=t,
-                                               branch=branch,
-                                               dev_tpe=dev_type,
-                                               raw_impedance=max(branch.get_weight(), 0.001))
+                        if f is not None and t is not None:
+                            add_branch_layout_edge(graph=graph,
+                                                   from_idx=f,
+                                                   to_idx=t,
+                                                   branch=branch,
+                                                   dev_tpe=dev_type,
+                                                   raw_impedance=max(branch.get_weight(), 0.001))
 
         # Add fluid branches -------------------------------------------------------------------------------------------
         for dev_type in [DeviceType.FluidPathDevice]:
@@ -935,8 +992,9 @@ class BaseDiagram:
             if groups:
                 for i, (idtag, location) in enumerate(groups.locations.items()):
                     branch = location.api_object
-                    f = graph_node_dictionary.get(branch.source.idtag, None)
-                    t = graph_node_dictionary.get(branch.target.idtag, None)
+                    if _is_fluid_path(branch) and branch.source is not None and branch.target is not None:
+                        f = graph_node_dictionary.get(branch.source.idtag, None)
+                        t = graph_node_dictionary.get(branch.target.idtag, None)
 
                     if f is not None and t is not None:
                         add_branch_layout_edge(graph=graph,
@@ -1003,9 +1061,7 @@ def copy_diagrams(diagrams: Any,
     :param obj_dict: Optional target circuit object dictionary used to rebind pointers.
     :return: Copied diagrams or DiagramTree.
     """
-    if hasattr(diagrams, "copy") and callable(diagrams.copy) and hasattr(diagrams, "folders"):
+    if not isinstance(diagrams, list):
         return diagrams.copy(obj_dict=obj_dict)
-    elif isinstance(diagrams, list):
-        return [diagram.copy(obj_dict=obj_dict) for diagram in diagrams]
     else:
         return [diagram.copy(obj_dict=obj_dict) for diagram in diagrams]

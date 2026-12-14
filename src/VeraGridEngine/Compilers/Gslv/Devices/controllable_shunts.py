@@ -11,6 +11,7 @@ import numpy as np
 from VeraGridEngine.Compilers.Gslv.activation import build_status_dict, pg
 from VeraGridEngine.Compilers.Gslv.common import (
     apply_three_phase_shunt_data,
+    apply_three_phase_shunt_profiles,
     fill_profile,
     get_single_three_phase_snapshot_index,
     set_injection_associations,
@@ -30,6 +31,7 @@ def convert_controllable_shunt(elm: ControllableShunt,
                                n_time: int,
                                use_time_series: bool,
                                shunt_control_mode_dict: Dict[ShuntControlMode, "pg.ShuntControlMode"],
+                               scn_idx: int,
                                time_indices: IntVec | None = None,
                                add_three_phase_data: bool = False) -> "pg.ControllableShunt":
     """
@@ -97,6 +99,10 @@ def convert_controllable_shunt(elm: ControllableShunt,
         B=elm.B,
         G0=elm.G0,
         B0=elm.B0,
+        gmin=elm.Gmin,
+        gmax=elm.Gmax,
+        bmin=elm.Bmin,
+        bmax=elm.Bmax,
         vset=elm.Vset,
         vmin=elm.Vmin,
         vmax=elm.Vmax,
@@ -124,15 +130,25 @@ def convert_controllable_shunt(elm: ControllableShunt,
             time_indices=time_indices,
             n_time=n_time,
         )
-        apply_three_phase_shunt_data(gslv_shunt=sh, elm=elm, time_index=snapshot_time_index)
+        apply_three_phase_shunt_data(
+            gslv_shunt=sh,
+            elm=elm,
+            time_index=snapshot_time_index,
+            scn_idx=scn_idx,
+        )
+        if use_time_series and (n_time != 1 or time_indices is None):
+            apply_three_phase_shunt_profiles(sh, elm, time_indices, n_time, scn_idx)
+        else:
+            pass
     else:
         pass
 
-    fill_profile(sh.active, elm.active_prof, use_time_series, time_indices, n_time, elm.active)
-    fill_profile(sh.G, elm.G_prof, use_time_series, time_indices, n_time, elm.G)
-    fill_profile(sh.B, elm.B_prof, use_time_series, time_indices, n_time, elm.B)
-    fill_profile(sh.cost, elm.Cost_prof, use_time_series, time_indices, n_time, elm.Cost)
-    fill_profile(sh.Vset, elm.Vset_prof, use_time_series, time_indices, n_time, elm.Vset)
+    fill_profile(sh.active, elm.active_prof, use_time_series, time_indices, n_time, elm.active, scn_idx=scn_idx)
+    fill_profile(sh.G, elm.G_prof, use_time_series, time_indices, n_time, elm.G, scn_idx=scn_idx)
+    fill_profile(sh.B, elm.B_prof, use_time_series, time_indices, n_time, elm.B, scn_idx=scn_idx)
+    fill_profile(sh.cost, elm.Cost_prof, use_time_series, time_indices, n_time, elm.Cost, scn_idx=scn_idx)
+    fill_profile(sh.Vset, elm.Vset_prof, use_time_series, time_indices, n_time, elm.Vset, scn_idx=scn_idx)
+    sh.active_steps = np.asarray(elm.active_steps, dtype=int).tolist()
 
     return sh
 
@@ -143,6 +159,7 @@ def add_controllable_shunts(circuit: MultiCircuit,
                             facility_dict: Dict[Facility, "pg.Facility"],
                             technology_dict: Dict[Technology, "pg.Technology"],
                             time_series: bool,
+                            scn_idx: int,
                             n_time: int = 1,
                             time_indices: IntVec | None = None,
                             add_three_phase_data: bool = False) -> None:
@@ -178,5 +195,5 @@ def add_controllable_shunts(circuit: MultiCircuit,
             time_indices=time_indices,
             shunt_control_mode_dict=shunt_control_mode_dict,
             add_three_phase_data=add_three_phase_data,
-        )
+            scn_idx=scn_idx)
         gslv_grid.add_controllable_shunt(sh)

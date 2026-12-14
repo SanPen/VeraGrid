@@ -4,4 +4,4 @@
 # SPDX-License-Identifier: MPL-2.0
 
 
-from VeraGridEngine.Utils.Sparse.csc import CscMat, pack_4_by_4, csc_stack_2d_ff, sp_slice, sp_slice_rows
+from VeraGridEngine.Utils.Sparse.csc2 import pack_4_by_4, csc_stack_2d_ff, sp_slice, sp_slice_rows

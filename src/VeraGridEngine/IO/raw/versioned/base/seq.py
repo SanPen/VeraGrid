@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""Sequence data framing (POM 33 §5.5.1; DataFormats 34–36 sequence chapters).
+"""Sequence data framing.
 
 Version 35 defaults to the documented 35.2 layout; Sequence35Layout selects
 35.0/35.1 explicitly because REV=35 alone cannot identify the NCS layout.
@@ -353,7 +353,7 @@ class RawSeq(RawDataFile):
                 reader.fail('At most six characteristic points per physical row')
             else:
                 pass
-            # DataFormats 34 §2.12 and 35.0 §3.12 define one six-point row.
+            # Versions 34 and 35.0 use one six-point row.
             # Only the named tables introduced in 35.2 have continuation/sentinels.
             if legacy:
                 terminated = True

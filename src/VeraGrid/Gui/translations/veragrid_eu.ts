@@ -468,54 +468,44 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>AiChatDialog</name>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="14"/>
         <source>AI dialogue</source>
-        <translation>AI dialogue</translation>
+        <translation type="vanished">AI dialogue</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="36"/>
         <source>Dialogue</source>
-        <translation>Dialogue</translation>
+        <translation type="vanished">Dialogue</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="135"/>
         <source>Ask about the active VeraGrid project, the selected study or the current network model.</source>
-        <translation>Galdetu VeraGrid proiektu aktiboaz, hautatutako azterketaz edo egungo sare-ereduaz.</translation>
+        <translation type="vanished">Galdetu VeraGrid proiektu aktiboaz, hautatutako azterketaz edo egungo sare-ereduaz.</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="167"/>
         <source>Clear chat</source>
-        <translation>Clear chat</translation>
+        <translation type="vanished">Clear chat</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="180"/>
         <source>Ready.</source>
-        <translation>Prest.</translation>
+        <translation type="vanished">Prest.</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="190"/>
         <source>Send</source>
-        <translation>Bidali</translation>
+        <translation type="vanished">Bidali</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="201"/>
         <source>Settings</source>
-        <translation>Ezarpenak</translation>
+        <translation type="vanished">Ezarpenak</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="213"/>
         <source>Ollama</source>
-        <translation>Ollama</translation>
+        <translation type="vanished">Ollama</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="219"/>
         <source>Status</source>
-        <translation>Status</translation>
+        <translation type="vanished">Status</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="226"/>
         <source>Checked automatically when the chat opens.</source>
-        <translation>Egaituta dago otomatikoki bate-hazta irekitzen denean.</translation>
+        <translation type="vanished">Egaituta dago otomatikoki bate-hazta irekitzen denean.</translation>
     </message>
     <message>
         <source>Local AI</source>
@@ -542,9 +532,8 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation type="vanished">Model path</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="274"/>
         <source>Timeout [s]</source>
-        <translation>Timeout [s]</translation>
+        <translation type="vanished">Timeout [s]</translation>
     </message>
     <message>
         <source>Context tokens</source>
@@ -599,35 +588,31 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation type="vanished">API hornitzailea</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="250"/>
         <source>Model</source>
-        <translation>Eredua</translation>
+        <translation type="vanished">Eredua</translation>
     </message>
     <message>
         <source>API AI settings</source>
         <translation type="vanished">API AI ezarpenak</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="236"/>
         <source>Base URL</source>
-        <translation>Oinarrizko URLa</translation>
+        <translation type="vanished">Oinarrizko URLa</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="243"/>
         <source>http://localhost:11434/v1</source>
-        <translation>http://localhost:11434/v1</translation>
+        <translation type="vanished">http://localhost:11434/v1</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="267"/>
         <source>Refresh</source>
-        <translation>Freskatu</translation>
+        <translation type="vanished">Freskatu</translation>
     </message>
 </context>
 <context>
     <name>AiChatDialogue</name>
     <message>
         <source>VeraGrid AI dialogue</source>
-        <translation>VeraGrid AI dialogue</translation>
+        <translation type="vanished">VeraGrid AI dialogue</translation>
     </message>
     <message>
         <source>Pick or type a GGUF file name</source>
@@ -639,7 +624,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
     <message>
         <source>VeraGrid AI</source>
-        <translation>VeraGrid AI</translation>
+        <translation type="vanished">VeraGrid AI</translation>
     </message>
     <message>
         <source>Scan the configured path for GGUF files.</source>
@@ -659,167 +644,210 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
     <message>
         <source>Type a message before sending.</source>
-        <translation>Idatzi mezu bat bidali aurretik.</translation>
+        <translation type="vanished">Idatzi mezu bat bidali aurretik.</translation>
     </message>
     <message>
         <source>Resolve the pending tool approval or clear the chat first.</source>
-        <translation>Ebatzi zain dagoen tresnaren onarpena edo garbitu txata lehenik.</translation>
+        <translation type="vanished">Ebatzi zain dagoen tresnaren onarpena edo garbitu txata lehenik.</translation>
     </message>
     <message>
         <source>Stopping AI turn...</source>
-        <translation>AI txanda gelditzen...</translation>
+        <translation type="vanished">AI txanda gelditzen...</translation>
     </message>
     <message>
         <source>There is no running AI turn to stop.</source>
-        <translation>Ez dago martxan gelditzeko AI txandarik.</translation>
+        <translation type="vanished">Ez dago martxan gelditzeko AI txandarik.</translation>
     </message>
     <message>
         <source>Running simulation and analyzing the results...</source>
-        <translation>Simulazioa martxan jarri eta emaitzak aztertzen...</translation>
+        <translation type="vanished">Simulazioa martxan jarri eta emaitzak aztertzen...</translation>
     </message>
     <message>
         <source>There is no pending tool call to approve.</source>
-        <translation>Ez dago tresna-deialdirik onartzeko.</translation>
+        <translation type="vanished">Ez dago tresna-deialdirik onartzeko.</translation>
     </message>
     <message>
         <source>Wait for the current AI turn to finish.</source>
-        <translation>Itxaron oraingo AI txanda amaitu arte.</translation>
+        <translation type="vanished">Itxaron oraingo AI txanda amaitu arte.</translation>
     </message>
     <message>
         <source>Running AI turn...</source>
-        <translation>AI txanda martxan...</translation>
+        <translation type="vanished">AI txanda martxan...</translation>
     </message>
     <message>
         <source>Generating response</source>
-        <translation>Erantzuna sortzea</translation>
+        <translation type="vanished">Erantzuna sortzea</translation>
     </message>
     <message>
         <source>Running AI turn</source>
-        <translation>AI txanda martxan</translation>
+        <translation type="vanished">AI txanda martxan</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation>Gelditu</translation>
+        <translation type="vanished">Gelditu</translation>
     </message>
     <message>
         <source>Send</source>
-        <translation>Bidali</translation>
+        <translation type="vanished">Bidali</translation>
     </message>
     <message>
         <source>You</source>
-        <translation>Zuk</translation>
+        <translation type="vanished">Zuk</translation>
     </message>
     <message>
         <source>Tool</source>
-        <translation>Tresna</translation>
+        <translation type="vanished">Tresna</translation>
     </message>
     <message>
         <source>AI turn failed: {error_message}</source>
-        <translation>AI-aren burutzea askortuta: {error_message}</translation>
+        <translation type="vanished">AI-aren burutzea askortuta: {error_message}</translation>
     </message>
     <message>
         <source>Checking automatically when the chat opens.</source>
-        <translation>Egasteko da otomatikoki bate-hazta irekitzen denean.</translation>
+        <translation type="vanished">Egasteko da otomatikoki bate-hazta irekitzen denean.</translation>
     </message>
     <message>
         <source>Could not refresh models: {error_message}</source>
-        <translation>Modeloak eguneratzea egiaztu daiteke: {error_message}</translation>
+        <translation type="vanished">Modeloak eguneratzea egiaztu daiteke: {error_message}</translation>
     </message>
     <message>
         <source>Loaded {model_count} models from the backend.</source>
-        <translation>Modelo {model_count} dago backend-etik.</translation>
+        <translation type="vanished">Modelo {model_count} dago backend-etik.</translation>
     </message>
     <message>
         <source>Not ready. {error_message}</source>
-        <translation>Prestatu ez dago. {error_message}</translation>
+        <translation type="vanished">Prestatu ez dago. {error_message}</translation>
     </message>
     <message>
         <source>Ollama base URL</source>
-        <translation>Ollama base URL</translation>
+        <translation type="vanished">Ollama base URL</translation>
     </message>
     <message>
         <source>Ollama did not report models: {error_message}</source>
-        <translation>Ollama-k modeloak ez dituzkoiz: {error_message}</translation>
+        <translation type="vanished">Ollama-k modeloak ez dituzkoiz: {error_message}</translation>
     </message>
     <message>
         <source>Ollama is ready.</source>
-        <translation>Ollama prest dago.</translation>
+        <translation type="vanished">Ollama prest dago.</translation>
     </message>
     <message>
         <source>Ollama is running, but it reported no installed models.</source>
-        <translation>Ollama-k funtzionatzen da, baina ez du instalatu modelak ziurtatu.</translation>
+        <translation type="vanished">Ollama-k funtzionatzen da, baina ez du instalatu modelak ziurtatu.</translation>
     </message>
     <message>
         <source>Ollama is running. Loaded {model_count} models.</source>
-        <translation>Ollama-k funtzionatzen da. {model_count} modelo dago dagoela.</translation>
+        <translation type="vanished">Ollama-k funtzionatzen da. {model_count} modelo dago dagoela.</translation>
     </message>
     <message>
         <source>Ollama model</source>
-        <translation>Ollama modeloa</translation>
+        <translation type="vanished">Ollama modeloa</translation>
     </message>
     <message>
         <source>Ollama reports installed models automatically</source>
-        <translation>Ollama-k instalatu modelak otomatikoki ziurtatzen ditu</translation>
+        <translation type="vanished">Ollama-k instalatu modelak otomatikoki ziurtatzen ditu</translation>
     </message>
     <message>
         <source>Ollama will be detected and checked automatically when the chat opens.</source>
-        <translation>Ollama-k itzultuko eta egialdi utziko otomatikoki bate-hazta irekitzen denean.</translation>
+        <translation type="vanished">Ollama-k itzultuko eta egialdi utziko otomatikoki bate-hazta irekitzen denean.</translation>
     </message>
     <message>
         <source>Pick or type an Ollama model</source>
-        <translation>Ollama modelo bat aukeratu edo idatzi</translation>
+        <translation type="vanished">Ollama modelo bat aukeratu edo idatzi</translation>
     </message>
     <message>
         <source>Query Ollama for models.</source>
-        <translation>Sorgu Ollama-an modeloak.</translation>
+        <translation type="vanished">Sorgu Ollama-an modeloak.</translation>
     </message>
     <message>
         <source>Refreshing models from Ollama...</source>
-        <translation>Ollama-tik modeloak eguneratzen ari da...</translation>
+        <translation type="vanished">Ollama-tik modeloak eguneratzen ari da...</translation>
     </message>
     <message>
         <source>Refreshing models from the configured backend...</source>
-        <translation>Modeloak eguneratzen ari da konfiguratu backend-etik...</translation>
+        <translation type="vanished">Modeloak eguneratzen ari da konfiguratu backend-etik...</translation>
     </message>
     <message>
         <source>Reply with one short greeting sentence. Say that VeraGrid AI is ready and Ollama is working with model {model_name}. Do not ask a question.</source>
-        <translation>Hitzaldi onena labur batekin erantzut. Eratu VeraGrid AI prest dagoela eta Ollama-k {model_name} modeloarekin lan egiten ari dela. Ez egin galdetako hitzaldia.</translation>
+        <translation type="vanished">Hitzaldi onena labur batekin erantzut. Eratu VeraGrid AI prest dagoela eta Ollama-k {model_name} modeloarekin lan egiten ari dela. Ez egin galdetako hitzaldia.</translation>
     </message>
     <message>
         <source>Running, but no installed models were reported.</source>
-        <translation>Funtzionatzen ari da, baina ez du instalatu modelak ziurtatu.</translation>
+        <translation type="vanished">Funtzionatzen ari da, baina ez du instalatu modelak ziurtatu.</translation>
     </message>
     <message>
         <source>Running. Using {model_name}.</source>
-        <translation>Funtzionatzen ari da. {model_name} erabiltzen ari da.</translation>
+        <translation type="vanished">Funtzionatzen ari da. {model_name} erabiltzen ari da.</translation>
     </message>
     <message>
         <source>Running. {model_count} installed models reported.</source>
-        <translation>Funtzionatzen ari da. {model_count} instalatu modelo ziurtatu.</translation>
+        <translation type="vanished">Funtzionatzen ari da. {model_count} instalatu modelo ziurtatu.</translation>
     </message>
     <message>
         <source>The Ollama base URL field is empty.</source>
-        <translation>Ollama base URL lehiak joan dago.</translation>
+        <translation type="vanished">Ollama base URL lehiak joan dago.</translation>
     </message>
     <message>
         <source>The base URL field is empty.</source>
-        <translation>Base URL lehiak joan dago.</translation>
+        <translation type="vanished">Base URL lehiak joan dago.</translation>
     </message>
     <message>
         <source>The model field is empty.</source>
-        <translation>Modelo lehiak joan dago.</translation>
+        <translation type="vanished">Modelo lehiak joan dago.</translation>
     </message>
     <message>
         <source>Turn completed.</source>
-        <translation>Burutzea amaitu.</translation>
+        <translation type="vanished">Burutzea amaitu.</translation>
     </message>
     <message>
         <source>VeraGrid checks Ollama automatically and uses the model reported by the local server.</source>
-        <translation>VeraGrid-ek Ollama-k egialdi utzi eta lokal server-ek ziurtatutako modeloa erabiltzen du otomatikoki.</translation>
+        <translation type="vanished">VeraGrid-ek Ollama-k egialdi utzi eta lokal server-ek ziurtatutako modeloa erabiltzen du otomatikoki.</translation>
     </message>
     <message>
         <source>http://localhost:11434/v1</source>
-        <translation>http://localhost:11434/v1</translation>
+        <translation type="vanished">http://localhost:11434/v1</translation>
+    </message>
+</context>
+<context>
+    <name>AiConnectionSettingsWidget</name>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="13"/>
+        <source>AI connection</source>
+        <translation>AI connection</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="16"/>
+        <source>Local agent access</source>
+        <translation>Local agent access</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="18"/>
+        <source>Connect a trusted coding agent to this open VeraGrid window. The agent can run Python with your permissions and change the project and files.</source>
+        <translation>Connect a trusted coding agent to this open VeraGrid window. The agent can run Python with your permissions and change the project and files.</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="19"/>
+        <source>Disconnected</source>
+        <translation>Disconnected</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="21"/>
+        <source>Enable AI agent connection</source>
+        <translation>Enable AI agent connection</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="22"/>
+        <source>Copy connection instructions</source>
+        <translation>Copy connection instructions</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="23"/>
+        <source>Disconnect AI agent</source>
+        <translation>Disconnect AI agent</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="26"/>
+        <source>Enable the connection to see instructions for your agent.</source>
+        <translation>Enable the connection to see instructions for your agent.</translation>
     </message>
 </context>
 <context>
@@ -875,16 +903,60 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <source>{device_name} plot</source>
         <translation>{device_name} plotak</translation>
     </message>
+    <message>
+        <source>Center view</source>
+        <translation type="vanished">Ikuspegi zentroa</translation>
+    </message>
+    <message>
+        <source>Consolidate coordinates</source>
+        <translation type="vanished">Koordenatuak finkatu</translation>
+    </message>
+    <message>
+        <source>Delete selected</source>
+        <translation type="vanished">Ezabatu hautatutakoa</translation>
+    </message>
+    <message>
+        <source>Record video</source>
+        <translation type="vanished">Grabatu bideoa</translation>
+    </message>
+    <message>
+        <source>Take picture</source>
+        <translation type="vanished">Atera argazkia</translation>
+    </message>
+    <message>
+        <source>Zoom in</source>
+        <translation type="vanished">Handitu</translation>
+    </message>
+    <message>
+        <source>Zoom out</source>
+        <translation type="vanished">Txikiagotu</translation>
+    </message>
+    <message>
+        <source>Element in use</source>
+        <translation>Elementu erabiltzen ari da</translation>
+    </message>
+    <message>
+        <source>The element is still referenced by: {names}</source>
+        <translation>Elementua oraindik referentziatzen dute: {names}</translation>
+    </message>
 </context>
 <context>
     <name>BaseMainGui</name>
     <message>
         <source>Are you sure that you want to cancel the simulation?</source>
-        <translation>Zure simulazioa kitatu nahi duzun ziurtatu zara?</translation>
+        <translation type="vanished">Zure simulazioa kitatu nahi duzun ziurtatu zara?</translation>
     </message>
     <message>
         <source>Unlocking the UI may cause crash depending on the conditions. Are you sure?</source>
-        <translation>UI-a irekitzeko buruzko zailtasunak kausatu dezake. Ziurtatu zara?</translation>
+        <translation type="vanished">UI-a irekitzeko buruzko zailtasunak kausatu dezake. Ziurtatu zara?</translation>
+    </message>
+    <message>
+        <source>Could not convert referenced lines: {names}</source>
+        <translation type="vanished">Referentziatutako zutabeak konbertitzeko ezin da: {names}</translation>
+    </message>
+    <message>
+        <source>Harmonics 3ph</source>
+        <translation type="vanished">Harmonikoak 3ph</translation>
     </message>
 </context>
 <context>
@@ -910,54 +982,77 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>toolBar</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="237"/>
         <source>CheckModel</source>
-        <translation>CheckModel</translation>
+        <translation type="vanished">CheckModel</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="240"/>
         <source>Inspect model</source>
-        <translation>Ikuskatu eredua</translation>
+        <translation type="vanished">Ikuskatu eredua</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="252"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="238"/>
         <source>Center</source>
         <translation>Zentroa</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="264"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="250"/>
         <source>Zoom in</source>
         <translation>Handitu</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="276"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="262"/>
         <source>Zoom out</source>
         <translation>Txikiagotu</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="291"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="277"/>
+        <source>Grid and snapping</source>
+        <translation>Zareko eta hiztira</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="292"/>
         <source>Delete all</source>
         <translation>Ezabatu guztiak</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="294"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="295"/>
         <source>Delete all blocks to start from scratch.</source>
         <translation>Ezabatu bloke guztiak hutsetik hasteko.</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="306"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="307"/>
         <source>Validate</source>
         <translation>Baliozkotu</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="318"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="310"/>
+        <source>Validate and inspect the model</source>
+        <translation>Modeloa egiaztatu eta ikusko</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="322"/>
         <source>Save</source>
         <translation>Gorde</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="321"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="325"/>
+        <source>Accept and save the model changes</source>
+        <translation>Modeloaren gaiak onartu eta jartzi</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="328"/>
         <source>Ctrl+S</source>
         <translation>Ktrl+S</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="340"/>
+        <source>Export selected models</source>
+        <translation>Erakutsi modeloak aukeratutakoak</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="343"/>
+        <source>Export the selected block models as a user symbolic VeraGrid archive.</source>
+        <translation>Erakutsi aukeratutako bloke modeloak erabiltzaile sinboliko VeraGrid arkiva gisa.</translation>
     </message>
     <message>
         <source>Variables</source>
@@ -1061,6 +1156,29 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
 </context>
 <context>
+    <name>BranchRatingSettingsWidget</name>
+    <message>
+        <location filename="../Settings/branch_rating_settings_ui.ui" line="100"/>
+        <source>Branch rating</source>
+        <translation>Adarraren balorazioa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/branch_rating_settings_ui.ui" line="172"/>
+        <source>Branch rating factor</source>
+        <translation>Adarren balorazio-faktorea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/branch_rating_settings_ui.ui" line="179"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Factor to aply to the branch calculated power to use as rating&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kalkulazio gisa erabiltzeko kalkulatutako potentziari aplikatu beharreko faktorea&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/branch_rating_settings_ui.ui" line="198"/>
+        <source>override values</source>
+        <translation>balioak gainidatzi</translation>
+    </message>
+</context>
+<context>
     <name>BusGraphicItem</name>
     <message>
         <source>Do you want to update the time series active status accordingly?</source>
@@ -1068,7 +1186,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
     <message>
         <source>The api object is none :(</source>
-        <translation>The api object is none :(</translation>
+        <translation type="vanished">The api object is none :(</translation>
     </message>
     <message>
         <source>Update time series active status</source>
@@ -1087,26 +1205,69 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
 </context>
 <context>
+    <name>CascadingSettingsWidget</name>
+    <message>
+        <location filename="../Settings/cascading_settings_ui.ui" line="9"/>
+        <source>Number of islands produced until the analysis stops</source>
+        <translation>Azterketa gelditu arte sortutako uharte kopurua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cascading_settings_ui.ui" line="67"/>
+        <source>Cascading</source>
+        <translation>Kaskakada</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cascading_settings_ui.ui" line="77"/>
+        <source>Aditional islands until stop</source>
+        <translation>Uharte gehigarriak gelditu arte</translation>
+    </message>
+</context>
+<context>
     <name>CatalogueElementsDialog</name>
     <message>
-        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="6"/>
+        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="14"/>
         <source>Add catalogue elements</source>
         <translation>Gehitu katalogoko elementuak</translation>
     </message>
     <message>
-        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="18"/>
+        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="32"/>
         <source>Select the catalogue elements to add</source>
         <translation>Hautatu gehitu beharreko katalogoko elementuak</translation>
     </message>
     <message>
-        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="46"/>
+        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="60"/>
         <source>Select all</source>
         <translation>Hautatu guztiak</translation>
     </message>
     <message>
-        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="53"/>
+        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="74"/>
         <source>Select none</source>
         <translation>Hautatu bat ere ez</translation>
+    </message>
+    <message>
+        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="101"/>
+        <source>Import selected models</source>
+        <translation>Importar modeloak aukeratutakoak</translation>
+    </message>
+    <message>
+        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="104"/>
+        <source>Import models</source>
+        <translation>Importar modeloak</translation>
+    </message>
+</context>
+<context>
+    <name>CatalogueExportDialogue</name>
+    <message>
+        <source>Custom Catalogue Export</source>
+        <translation>Katalogo Kustomiko Exportazioa</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Esportatu</translation>
+    </message>
+    <message>
+        <source>Save the circuit equipment catalogue to a reusable custom catalogue file.</source>
+        <translation>Zigkloaren ekipamendu katalogoa erabiltzeko katalogo kustomiko adierazteko. arau</translation>
     </message>
 </context>
 <context>
@@ -1208,7 +1369,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_export_gui.ui" line="283"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_export_gui.ui" line="296"/>
         <source>Export</source>
         <translation>Esportatu</translation>
     </message>
@@ -1228,41 +1389,57 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <name>CgmesImportDialog</name>
     <message>
         <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="14"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="45"/>
         <source>CGMES Import</source>
         <translation>CGMES Inportazioa</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="26"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="70"/>
+        <source>Select CGMES files...</source>
+        <translation>CGMES fitxak aukeratu...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="81"/>
+        <source>Add files...</source>
+        <translation>Fitxak gehitu...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="92"/>
+        <source>Clear</source>
+        <translation>Garbi</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="108"/>
         <source>CGMES Version</source>
         <translation>CGMES bertsioa</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="36"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="118"/>
         <source>Topology Mode</source>
         <translation>Topologia modua</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="46"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="128"/>
         <source>Recovery Mode</source>
         <translation>Berreskuratzeko modua</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="56"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="138"/>
         <source>Map areas like RAW (Region→Area, SubRegion→Zone)</source>
         <translation>Mapa eremuak RAW bezalakoak (Eskualdea → Eremua, SubRegion → Zona)</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="63"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="145"/>
         <source>Try mapping DC network to HVDC line devices</source>
         <translation>Saiatu DC sarea HVDC lineako gailuetara mapatzen</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="70"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="152"/>
         <source>Create one busbar section per connectivity node</source>
         <translation>Sortu busbar atal bat konektibitate-nodo bakoitzeko</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="90"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="194"/>
         <source>Import</source>
         <translation>Inportatu</translation>
     </message>
@@ -1272,6 +1449,26 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <message>
         <source>CGMES import</source>
         <translation>CGMES importaketa</translation>
+    </message>
+    <message>
+        <source>1. Import Options</source>
+        <translation>1. Importazio Aukeraketaak</translation>
+    </message>
+    <message>
+        <source>2. CGMES Explorer</source>
+        <translation>2. CGMES Erarlana</translation>
+    </message>
+    <message>
+        <source>CGMES files (*.zip *.xml *.rdf);;All files (*)</source>
+        <translation>CGMES fitxak (*.zip *.xml *.rdf);;Fitxak guztiek (*)</translation>
+    </message>
+    <message>
+        <source>Select CGMES files</source>
+        <translation>CGMES fitxak aukeratu</translation>
+    </message>
+    <message>
+        <source>Select CGMES files first.</source>
+        <translation>Lehenik CGMES fitxak aukeratu.</translation>
     </message>
 </context>
 <context>
@@ -1290,54 +1487,221 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
 </context>
 <context>
+    <name>CimExportDialogue</name>
+    <message>
+        <source>CIM (*.xml)</source>
+        <translation>CIM (*.xml)</translation>
+    </message>
+    <message>
+        <source>CIM Export</source>
+        <translation>CIM Exportazioa</translation>
+    </message>
+    <message>
+        <source>Export the active circuit to a CIM XML file (.xml).</source>
+        <translation>Zigklo aktiboa CIM XML adierazteko (.xml).</translation>
+    </message>
+</context>
+<context>
+    <name>CimImportDialogue</name>
+    <message>
+        <source>CIM (*.xml *.zip)</source>
+        <translation>CIM (*.xml *.zip)</translation>
+    </message>
+    <message>
+        <source>CIM Import</source>
+        <translation>CIM Importazioa</translation>
+    </message>
+    <message>
+        <source>CIM XML files must have different names, even when selected from different folders.</source>
+        <translation>CIM XML adierazkiak izen ezberdinak izan behar dute, gauek ezberdinetako dosierretatik aukeratzen dituzte.</translation>
+    </message>
+    <message>
+        <source>CIM ZIP archives must use the lowercase .xml extension for every XML file.</source>
+        <translation>CIM ZIP arkiboeak itxurpen txikiaren .xml auzketa erabiltela behar dute XML adierazki guztienetarako.</translation>
+    </message>
+    <message>
+        <source>Import CIM XML files (.xml) or ZIP archives (.zip) into VeraGrid.</source>
+        <translation>Importatu CIM XML adierazkiak (.xml) edo ZIP arkiboeak (.zip) VeraGrid-era.</translation>
+    </message>
+    <message>
+        <source>No CIM XML files found in {file_name}.</source>
+        <translation>CIM XML adierazkiak ez dira aurkitako {file_name}-ean.</translation>
+    </message>
+    <message>
+        <source>Select CIM files first.</source>
+        <translation>Aukeratu CIM adierazkiak lehenago.</translation>
+    </message>
+    <message>
+        <source>Selected CIM files contain XML entries with the same path. Choose files with distinct XML paths.</source>
+        <translation>Aukertutako CIM adierazkiak botoi berriak izaten dituzte isunak. Aukeratu XML isunak ezberdinak dituzten adierazkiak.</translation>
+    </message>
+</context>
+<context>
+    <name>ClusteringSettingsWidget</name>
+    <message>
+        <location filename="../Settings/clustering_settings_ui.ui" line="122"/>
+        <source>Clustering</source>
+        <translation>Clustering</translation>
+    </message>
+    <message>
+        <location filename="../Settings/clustering_settings_ui.ui" line="135"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of clusters, this affects all the simulations that deal with clustering&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kluster kopurua, horrek clustering-a lantzen duten simulazio guztietan eragiten du&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/clustering_settings_ui.ui" line="138"/>
+        <source> Clusters</source>
+        <translation> Klusterrak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/clustering_settings_ui.ui" line="154"/>
+        <source>Number of clusters</source>
+        <translation>Kluster kopurua</translation>
+    </message>
+</context>
+<context>
     <name>CompiledArraysMain</name>
     <message>
         <source>Array plot</source>
-        <translation>Arrain plota</translation>
+        <translation type="vanished">Arrain plota</translation>
     </message>
     <message>
         <source>Array sparsity pattern</source>
-        <translation>Matriza-zure-aldaranga-paterna</translation>
+        <translation type="vanished">Matriza-zure-aldaranga-paterna</translation>
     </message>
     <message>
         <source>Array values</source>
-        <translation>Matriza-baloreak</translation>
+        <translation type="vanished">Matriza-baloreak</translation>
     </message>
     <message>
         <source>Column index</source>
-        <translation>Kolumna-indeksa</translation>
+        <translation type="vanished">Kolumna-indeksa</translation>
     </message>
     <message>
         <source>Complex array values</source>
-        <translation>Matriza-baloreak komplekseak</translation>
+        <translation type="vanished">Matriza-baloreak komplekseak</translation>
     </message>
     <message>
         <source>Imaginary</source>
-        <translation>Imaginarra</translation>
+        <translation type="vanished">Imaginarra</translation>
     </message>
     <message>
         <source>Nonzero entries</source>
-        <translation>Zero-ez-dan-baloreak</translation>
+        <translation type="vanished">Zero-ez-dan-baloreak</translation>
     </message>
     <message>
         <source>Position</source>
-        <translation>Pozizioa</translation>
+        <translation type="vanished">Pozizioa</translation>
     </message>
     <message>
         <source>Real</source>
-        <translation>Realra</translation>
+        <translation type="vanished">Realra</translation>
     </message>
     <message>
         <source>Row index</source>
-        <translation>Hile-indeksa</translation>
+        <translation type="vanished">Hile-indeksa</translation>
     </message>
     <message>
         <source>The selected array has no nonzero entries to plot.</source>
-        <translation>Matriza hautatua zero-ez-dan-baloreak plotatzeko ez du.</translation>
+        <translation type="vanished">Matriza hautatua zero-ez-dan-baloreak plotatzeko ez du.</translation>
     </message>
     <message>
         <source>Value</source>
-        <translation>Balioa</translation>
+        <translation type="vanished">Balioa</translation>
+    </message>
+</context>
+<context>
+    <name>CompiledArraysWindow</name>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="14"/>
+        <source>Compiled arrays</source>
+        <translation>Konpilatutako arrayak</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="59"/>
+        <source>Export simulation data</source>
+        <translation>Esportatu simulazio-datuak</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="82"/>
+        <source>Update the islands dispayed</source>
+        <translation>Eguneratu uharteak</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="101"/>
+        <source>Snapshot</source>
+        <translation>Argazkia</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="108"/>
+        <source>Time slider</source>
+        <translation>Eguzki-aldarraldearen deslizadorra</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="146"/>
+        <source>Copy to data frame to clipboard in array format</source>
+        <translation>Kopiatu datu-markoan arbelera array formatuan</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="166"/>
+        <source>Copy array to clipboard</source>
+        <translation>Kopiatu array arbelean</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="189"/>
+        <source>Plot values</source>
+        <translation>Marraztu balioak</translation>
+    </message>
+    <message>
+        <source>Array plot</source>
+        <translation>Array plota</translation>
+    </message>
+    <message>
+        <source>Array values</source>
+        <translation>Arrayaren balioak</translation>
+    </message>
+    <message>
+        <source>Done!</source>
+        <translation>Garra!</translation>
+    </message>
+    <message>
+        <source>Excel file (*.xlsx)</source>
+        <translation>Excel fitxategia (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Save file</source>
+        <translation>Gorde fitxategia</translation>
+    </message>
+</context>
+<context>
+    <name>ComponentCatalogueImportDialogue</name>
+    <message>
+        <source>Catalogue (*.xlsx)</source>
+        <translation>Katalogo (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Component Catalogue Import</source>
+        <translation>Komponente Katalogo Importazioa</translation>
+    </message>
+    <message>
+        <source>Could not import catalogue: {error}</source>
+        <translation>Katalogoa importatu nahi ez da: {error}</translation>
+    </message>
+    <message>
+        <source>Import a custom component catalogue from an Excel workbook.</source>
+        <translation>Importatu komponente katalogo kustomiko bat Excel liburuatik.</translation>
+    </message>
+    <message>
+        <source>Select a catalogue workbook first.</source>
+        <translation>Aukeratu katalogo liburu bat lehenago.</translation>
+    </message>
+    <message>
+        <source>Select component catalogue</source>
+        <translation>Aukeratu komponente katalogoa</translation>
+    </message>
+    <message>
+        <source>The catalogue file does not exist.</source>
+        <translation>Katalogo adierazkia ez dago.</translation>
     </message>
 </context>
 <context>
@@ -1934,6 +2298,168 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
 </context>
 <context>
+    <name>ContingenciesExportDialogue</name>
+    <message>
+        <source>Contingencies Export</source>
+        <translation>Kontingentziak Exportazioa</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Esportatu</translation>
+    </message>
+    <message>
+        <source>Export the circuit contingencies and contingency groups to a JSON file (.json).</source>
+        <translation>Exportatu zigkloaren kontingentziak eta kontingentzia grupoak JSON adierazteko (.json).</translation>
+    </message>
+</context>
+<context>
+    <name>ContingenciesImportDialogue</name>
+    <message>
+        <source>Contingencies Import</source>
+        <translation>Kontingentziak Importazioa</translation>
+    </message>
+    <message>
+        <source>Import contingencies and contingency groups from a JSON file.</source>
+        <translation>Importatu kontingentziak eta kontingentzia grupoak JSON adierazteko.</translation>
+    </message>
+    <message>
+        <source>JSON (*.json)</source>
+        <translation>JSON (*.json)</translation>
+    </message>
+    <message>
+        <source>Select a contingencies file first.</source>
+        <translation>Aukeratu kontingentzia adierazki bat lehenago.</translation>
+    </message>
+    <message>
+        <source>Select contingencies</source>
+        <translation>Aukeratu kontingentziak</translation>
+    </message>
+</context>
+<context>
+    <name>ContingenciesSettingsWidget</name>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="14"/>
+        <source>Contingencies settings</source>
+        <translation>Kontingentziaren ezarpenak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="207"/>
+        <source>Contingencies</source>
+        <translation>Kontingentziak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="229"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Amount of contingency loading with respect to the base situation loading that triggers the report of the contingency. This is specially useful when we want to avoig reporting contingencies that are not significant with respect to the base situation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kontingentzia-kargaren zenbatekoa kontingentziaren txostena abiarazten duen oinarrizko egoera-kargaren aldean. Hau bereziki erabilgarria da oinarrizko egoerari dagokionez esanguratsuak ez diren kontingentziak salatzea saihestu nahi dugunean.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="232"/>
+        <source>Contingency dead band</source>
+        <translation>Kontingentzia banda hila</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="239"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dead band over the SRAP rating.&lt;/p&gt;&lt;p&gt;If greater than zero, the SRAP is investigated for values over the branch protections rating until the specified value.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SRAP baloraziotik gorako banda hila.&lt;/p&gt;&lt;p&gt;Zero baino handiagoa bada, SRAP-a adar babesen baloraziotik gorako balioak ikertzen dira zehaztutako baliora arte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="242"/>
+        <source>SRAP dead band</source>
+        <translation>SRAP banda hila</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="249"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked the SRAP objective solution is the branch nominal rate. Otherwise, the objective rating is the contingency rating.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Egiaztatuta SRAP objektiboa irtenbide adar-tasa nominala da. Bestela, balorazio objektiboa kontingentziaren kalifikazioa da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="252"/>
+        <source>Revert to nominal rating</source>
+        <translation>Itzuli balorazio nominalera</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="265"/>
+        <source>Base power flow</source>
+        <translation>Bate potentziaren urak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="295"/>
+        <source>Contingency power flow</source>
+        <translation>Kontingentzia potentziaren urak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="302"/>
+        <source>Contingency engine</source>
+        <translation>Kontingentzia motorra</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="309"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, a massive posibly intractable report is generated.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Egiaztatuz gero, litekeena da konponezina den txosten masiboa sortzen da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="312"/>
+        <source>Detailed report</source>
+        <translation>Txosten xehatua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="319"/>
+        <source>SRAP limit</source>
+        <translation>SRAP muga</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="326"/>
+        <source>Maximum number of generation nodes to participate in the SRAP</source>
+        <translation>SRAP-en parte hartzeko gehieneko belaunaldi-nodo kopurua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="329"/>
+        <source>SRAP top N</source>
+        <translation>SRAP goiko N</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="349"/>
+        <source>Filter contingencies by</source>
+        <translation>Kontingentziaak filtrodatu</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="359"/>
+        <source>Distributed slack</source>
+        <translation>Banatutako slack</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="366"/>
+        <source>Maximum overload power that is solvable using the SRAP technique.</source>
+        <translation>SRAP teknika erabiliz konpon daitekeen gainkarga-potentzia maximoa.</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="369"/>
+        <source> MW</source>
+        <translation> MW</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="385"/>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="398"/>
+        <source> %</source>
+        <translation> %</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="414"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Activate SRAP (Sistema de reducción automática de potencia)&lt;/p&gt;&lt;p&gt;It is a mechanism that helps avoiding considering a contingency if it would be eventually resolved by nearby generation shifting.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aktibatu SRAP (potentzia automatikoaren murrizketa sistema)&lt;/p&gt;&lt;p&gt;Kontingentzia bat kontuan hartzea saihesten laguntzen duen mekanismoa da, azkenean hurbileko belaunaldien aldaketarekin konponduko balitz.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="417"/>
+        <source>Use SRAP</source>
+        <translation>Erabili SRAP</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="430"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Filter contingencies&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This option allows you to only consider the contingencies that fall in ceratain groupings such as Area, Zone or Country. The filtering is performed based on the information stored in the Buses.&lt;/p&gt;&lt;p&gt;This is highly discouraged. We trully advise you to not to filter the contingencies and select All Contingencies. Use this feature at your own risk.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Iragazi kontingentziak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Aukera honek Eremua, Zona edo Herrialdea bezalako zeratain taldeetan sartzen diren kontingentziak soilik kontuan hartzeko aukera ematen du. Iragazkia Autobusetan gordetako informazioaren arabera egiten da.&lt;/p&gt;&lt;p&gt;Hau oso gomendagarria da. Benetan gomendatzen dizugu kontingentziak ez iragaztea eta Kontingentzia guztiak aukeratzea. Erabili funtzio hau zure ardurapean.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
     <name>ContingencyPlannerGUI</name>
     <message>
         <source>Contingency planner</source>
@@ -1999,6 +2525,30 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <source>The file type {file_extension} is not accepted :(</source>
         <translation>{file_extension} fitxategi mota ez da onartzen :(</translation>
     </message>
+    <message>
+        <source>Could not read coordinates: {error}</source>
+        <translation>Koordinatuak irakurri nahi ez da: {error}</translation>
+    </message>
+    <message>
+        <source>Invalid coordinate for {name}. Enter finite numbers in the selected columns.</source>
+        <translation>{name}ren koordinatua buruzko erri. Aukeratutako zelpek finitateko gutxiak sartu.</translation>
+    </message>
+    <message>
+        <source>No grid objects match the selected names or codes.</source>
+        <translation>Zareko objektu gehi bat da aukeratutako izen edo kodeekin lotuta.</translation>
+    </message>
+    <message>
+        <source>Select a CSV or Excel coordinates file.</source>
+        <translation>CSV edo Excel koordinataren fitxak aukeratu.</translation>
+    </message>
+    <message>
+        <source>Select a coordinates file first.</source>
+        <translation>Lehenik koordinataren fitxak aukeratu.</translation>
+    </message>
+    <message>
+        <source>Select at least one coordinate field to import.</source>
+        <translation>Importatzeko azkenik koordinataren zelpa bat aukeratu.</translation>
+    </message>
 </context>
 <context>
     <name>CorrectInconsistenciesDialogue</name>
@@ -2024,7 +2574,260 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
 </context>
 <context>
-    <name>DataBaseTableMain</name>
+    <name>CpfSettingsWidget</name>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="6"/>
+        <source>Continuation power flow settings</source>
+        <translation>Jarraipen-potentzia-fluxuaren ezarpenak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="37"/>
+        <source>Stop at</source>
+        <translation>Gelditu</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="44"/>
+        <source>Refer to the NTC areas (Linear tab)</source>
+        <translation>Ikusi NTC eremuak (Fitxa lineala)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="124"/>
+        <source>Now</source>
+        <translation>Orain</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="131"/>
+        <source>Use departure and target points from time series</source>
+        <translation>Erabili denbora serieetako irteera eta helburu puntuak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="141"/>
+        <source>Available transfer capacity</source>
+        <translation>Eskuragarri dagoen transferentzia-ahalmena</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="155"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lambda factor&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lambda faktorea&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="162"/>
+        <source>Max. Iterations</source>
+        <translation>Max. Iterazioak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="169"/>
+        <source>Target</source>
+        <translation>Helburua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="271"/>
+        <source>Continuation power flow</source>
+        <translation>Jarraipen-potentzia-fluxua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="289"/>
+        <source>Simulation mode</source>
+        <translation>Simulazio modua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="296"/>
+        <source>Increase system loading</source>
+        <translation>Sistemaren karga handitu</translation>
+    </message>
+</context>
+<context>
+    <name>DataBaseTabWidget</name>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="70"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type anything to search the device. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hitz edo beste zerbait idazgiak gailurari bilatu. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="73"/>
+        <source>Search device type</source>
+        <translation>Aparatu mota bilatu</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="138"/>
+        <source>Objects</source>
+        <translation>Objects</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="189"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type anything to search on the name property. &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;For more advanced searches you can compose a filter expression:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Subjects:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj and idxobj allow accessing the objects that may be represented at the index or the columns. With these you can access their internal properties for filtering.&lt;/p&gt;&lt;p&gt;If none is specified idxobj is taken&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Operators:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;gt;, &amp;lt;, &amp;gt;=, &amp;lt;=, !=, =, like, notlike, starts, ends&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Examples:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Filter all object names that are similar to &apos;alba&apos; and their Vnom property &amp;gt; 200&lt;/p&gt;&lt;p&gt;-&amp;gt; idx&lt;span style=&quot; font-style:italic;&quot;&gt;obj.name like alba and idxobj.Vnom &amp;gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Equivalently:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;-&amp;gt; name like alba and Vnom &amp;gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;[Enter] to search &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Idatzi ezer izenaren jabetzan bilatzeko. &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Bilaketa aurreratuagoetarako iragazki-esamolde bat idatz dezakezu:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Subjects:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj eta idxobj indizean edo zutabeetan irudika daitezkeen objektuetara sartzeko aukera ematen dute. Hauekin beren barneko propietateetara sar zaitezke iragazteko.&lt;/p&gt;&lt;p&gt;Inor zehazten ez bada idxobj hartzen da&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Operators:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&gt;, &lt;, &gt;=, &lt;=, !=, =, atsegin, ez gustatzen, hasten, amaitzen&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Examples:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Iragazi &apos;alba&apos;-ren eta haien Vnom propietatearen antzekoak diren objektu-izen guztiak &gt; 200&lt;/p&gt;&lt;p&gt;-&gt; idx&lt;span style=&quot; font-style:italic;&quot;&gt;obj.izena alba eta idxobj.Vnom &gt; 200 bezala&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Equivalently:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;-&gt; alba eta Vnom bezalako izena &gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;[Enter] to search &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="192"/>
+        <source>Device smart search</source>
+        <translation>Aparatuaren bilaketaak inteligenteak</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="199"/>
+        <source>Smart filter</source>
+        <translation>Smart filter</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="232"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Histogram&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run the histogram analysis of the selected data structure&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Histograma&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Exekutatu hautatutako datu-egituraren histograma-analisia&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="282"/>
+        <source>Select the time series point to search</source>
+        <translation>Hautatu bilatu nahi duzun denbora serieko puntua</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="289"/>
+        <source>Search and navigate to the selected time series point</source>
+        <translation>Bilatu eta nabigatu hautatutako denbora serieko puntura</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="306"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Snapshot&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Assign the values of the selected time step into the snapshot&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Argazkia&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Esleitu hautatutako denbora-urratsaren balioak argazkian&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="323"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Time slider&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Move this time slider to select the appropriate time slot to view.&lt;/p&gt;&lt;p&gt;The first position sets the snapshot values, the rest attend to the time series values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Time slider&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Mugitu denbora graduatzailea ikusteko denbora-tarte egokia hautatzeko.&lt;/p&gt;&lt;p&gt;Lehenengo posizioak argazki-balioak ezartzen ditu, gainerakoek denbora-serieen balioak hartzen dituzte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="339"/>
+        <source>Snapshot</source>
+        <translation>Argazkia</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="362"/>
+        <source>Add new object</source>
+        <translation>Gehitu objektu berria</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="379"/>
+        <source>Delete selection</source>
+        <translation>Ezabatu hautapena</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="404"/>
+        <source>Associations</source>
+        <translation>Elkarteak</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="459"/>
+        <source>...</source>
+        <translation>...</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="514"/>
+        <source>Time series</source>
+        <translation>Denbora seriea</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="559"/>
+        <source>Scenario selection</source>
+        <translation>Senarioak aukeratzea</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="572"/>
+        <source>Magnitude with profile</source>
+        <translation>Magnitudea profilarekin</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="579"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Create profiles&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This will create all the object&apos;s profiles&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Profilak sortu&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Honek objektuaren profil guztiak sortuko ditu&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="596"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Delete profiles&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This will delete all the profiles and leave the snapshot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Ezabatu profilak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Honek profil guztiak ezabatuko ditu eta argazkia utziko du.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="613"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Import profiles&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Import from data in CSV or Excel files&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Inportatu profilak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;CSV edo Excel fitxategietako datuetatik inportatu&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="630"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Import profiles from grid models. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;This is, load many individual grids in any of the supported VeraGrid formats and take the operational data from them, aplying them to all the profiles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Inportatu profilak sare-ereduetatik. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;Hau da, sare indibidual asko kargatu onartzen diren VeraGrid formatuetako edozeinetan eta haietatik atera datu operatiboak, profil guztietan aplikatuz.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="647"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Time series  crop to the selected time interval&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Denbora-seriea moztu hautatutako denbora tartera&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="664"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Time series crop to the clusteres time indices.&lt;/p&gt;&lt;p&gt;For that you need cluster simulation in memory&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Denbora-serieak klusterren denbora-indizeetara moztu.&lt;/p&gt;&lt;p&gt;Horretarako memorian kluster simulazioa behar duzu&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="694"/>
+        <source>Plot the selected object&apos;s profile</source>
+        <translation>Marraztu hautatutako objektuaren profila</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="748"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Copy data&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Copy displayed profile&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Kopiatu datuak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Kopiatu bistaratutako profila&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="768"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Paste data&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Paste clipboard into the displayed profile&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Itsatsi datuak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Itsatsi arbela bistaratutako profilean&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="785"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Copy profile&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Copy the current profile into the profile selected by the drop-down selector&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Kopiatu profila&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Kopiatu uneko profila goitibeherako hautatzaileak hautatutako profilean&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="808"/>
+        <source>Profile where to copy the current profile</source>
+        <translation>Profila non kopiatu uneko profila</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="828"/>
+        <source>Add value to the profile</source>
+        <translation>Gehitu balioa profilari</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="845"/>
+        <source>Subtract value from the profile</source>
+        <translation>Profilari balioa kendu</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="862"/>
+        <source>Multiply the profile by a value</source>
+        <translation>Biderkatu profila balio batekin</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="879"/>
+        <source>Divide the profile by a value</source>
+        <translation>Zatitu profila balio batekin</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="896"/>
+        <source>Set the value to all or to the selection</source>
+        <translation>Ezarri balioa guztiak edo hautapenari</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="934"/>
+        <source>Comments</source>
+        <translation>Iruzkinak</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="940"/>
+        <source>Write here some comments about the grid</source>
+        <translation>Idatzi hemen sareari buruzko iruzkin batzuk</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="943"/>
+        <source>Type here your comments about the model</source>
+        <translation>Aurrera zure komentarioak modeloari buruz idatzi</translation>
+    </message>
     <message>
         <source>Add</source>
         <translation>Gehitu</translation>
@@ -2058,12 +2861,32 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>Ezabatu</translation>
     </message>
     <message>
+        <source>Delete inconsistencies</source>
+        <translation>Ezabatu inkoherentziak</translation>
+    </message>
+    <message>
+        <source>Detect facilities</source>
+        <translation>Instalazioak detektatu</translation>
+    </message>
+    <message>
+        <source>Detect substations</source>
+        <translation>Azpiestazioak detektatu</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Bikoiztu</translation>
+    </message>
+    <message>
         <source>Duplicate object</source>
         <translation>Objektu bikoiztua</translation>
     </message>
     <message>
         <source>Edit</source>
         <translation>Editatu</translation>
+    </message>
+    <message>
+        <source>Element in use</source>
+        <translation>Elementu erabiltzen ari da</translation>
     </message>
     <message>
         <source>Grid reduction</source>
@@ -2078,8 +2901,16 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>Nabarmendu bus-hautapena</translation>
     </message>
     <message>
+        <source>Match</source>
+        <translation>Partidua</translation>
+    </message>
+    <message>
         <source>Merge</source>
         <translation>Batu</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Mezua</translation>
     </message>
     <message>
         <source>New diagram from selection</source>
@@ -2094,16 +2925,410 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>Inguruko diagrama berria</translation>
     </message>
     <message>
+        <source>Restore investments</source>
+        <translation>Inbertsioak berreskuratu</translation>
+    </message>
+    <message>
         <source>Set value to column</source>
         <translation>Ezarri balioa zutabean</translation>
     </message>
     <message>
-        <source>Type the object name or a smart filter expression ...</source>
-        <translation>Objetoaren izenare edo smart filter adierazpen batean oinarriatu...</translation>
+        <source>The element is still referenced by: {names}</source>
+        <translation>Elementua oraindik referentziatzen dute: {names}</translation>
+    </message>
+    <message>
+        <source>The grid has no fluid nodes to generate inflow scenarios</source>
+        <translation>Sareak fluid nodes ez ditu inguruko senarioak sortzeko</translation>
+    </message>
+    <message>
+        <source>The grid has no time series to fit PAR(p) scenarios</source>
+        <translation>Sareak PAR(p) senarioak egokitzeko eguzki-serie ez du</translation>
+    </message>
+    <message>
+        <source>The number of clusters in the stored results is different from the specified :(
+Run another clustering analysis.</source>
+        <translation>The number of clusters in the stored results is different from the specified :(
+Run another clustering analysis.</translation>
+    </message>
+    <message>
+        <source>A circuit must retain at least one deterministic scenario.</source>
+        <translation>Zirkuitu batek azkenik determinatiboa senario bat mantendu behar du.</translation>
     </message>
     <message>
         <source>Add selected DB objects to current diagram</source>
-        <translation>Add selected DB objects to current diagram</translation>
+        <translation>Aukeratutako DB objektuak idiazuralari gehitu</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to crop the profiles to the clustered results?
+This cannot be undone.
+Also, the clustering will be removed after this.</source>
+        <translation>¿Zureko ziurt dago oinarrizko perfilak grupoak sortutako emaitzetara zikatzeko? 
+Hor hau egin nahi ez da. 
+Gainera, grupoak sortzea honek ondoren beteko da.</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to delete the selected elements?</source>
+        <translation>¿Zureko ziurt dago aukeratutako elementuak bete nahi duzuu?</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to duplicate the selected elements?</source>
+        <translation>¿Zureko ziurt dago aukeratutako elementuak doblatzeko nahi duzuu?</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to merge the selected substations?</source>
+        <translation>¿Zureko ziurt dago aukeratutako alt-estatsioak konporatzeko nahi duzuu?</translation>
+    </message>
+    <message>
+        <source>Cannot crop buses referenced by protection devices: {names}</source>
+        <translation>Babarratzeko pertsonak adierazten dituzten busak zikatu nahi ez dira: {names}</translation>
+    </message>
+    <message>
+        <source>Choose an element from the table</source>
+        <translation>Tabulatik elementu bat aukeratu</translation>
+    </message>
+    <message>
+        <source>Converters need one AC bus, one DC bus, and an optional DC bus.</source>
+        <translation>Konvertitoreek AC bus bat, DC bus bat eta DC bus opzionala behar dute.</translation>
+    </message>
+    <message>
+        <source>Copy profile to clipboard</source>
+        <translation>Perfila clipboardera kopiatu</translation>
+    </message>
+    <message>
+        <source>Count</source>
+        <translation>Kontua</translation>
+    </message>
+    <message>
+        <source>Create new diagram</source>
+        <translation>Idiazural berri sortu</translation>
+    </message>
+    <message>
+        <source>Crop model to buses selection?</source>
+        <translation>¿Modeloa bus aukeraketaarengana zikatu?</translation>
+    </message>
+    <message>
+        <source>DB clean</source>
+        <translation>DB garbia</translation>
+    </message>
+    <message>
+        <source>DB clean logger</source>
+        <translation>DB garbia loggera</translation>
+    </message>
+    <message>
+        <source>Delete profiles</source>
+        <translation>Perfilak bete</translation>
+    </message>
+    <message>
+        <source>Do you want to correct the loads active profile based on the active power profile?</source>
+        <translation>¿Zureko ziurt dago karga aktiboaren perfila aktibo potentziaren perfilaren bidez zuzentzeko?</translation>
+    </message>
+    <message>
+        <source>Do you want to try to detect facilities in the grid model?</source>
+        <translation>¿Zureko ziurt dago zareko modeloan fasilitasak besteakerazi nahi duzuu?</translation>
+    </message>
+    <message>
+        <source>Do you want to try to detect substations and voltage levels in the grid model?</source>
+        <translation>¿Zureko ziurt dago zareko modeloan alt-estatsioak eta alterratutasun mailak besteakerazi nahi duzuu?</translation>
+    </message>
+    <message>
+        <source>Edit coordination pairs and plots</source>
+        <translation>Koordinazio parreak eta trazatuak editatu</translation>
+    </message>
+    <message>
+        <source>Generate PAR(p) inflow scenarios</source>
+        <translation>PAR(p) sarrera senarioak sortu</translation>
+    </message>
+    <message>
+        <source>Generate PAR(p) scenarios</source>
+        <translation>PAR(p) senarioak sortu</translation>
+    </message>
+    <message>
+        <source>Generated {} PAR(1) hydro inflow scenarios</source>
+        <translation>PAR(1) hidro sarrera senarioak {} sortu</translation>
+    </message>
+    <message>
+        <source>Highlight</source>
+        <translation>Biburtu</translation>
+    </message>
+    <message>
+        <source>How do you want to represent the merged grid?</source>
+        <translation>¿Nola nahi duzu zareko konporatua adieraztea?</translation>
+    </message>
+    <message>
+        <source>Index column width</source>
+        <translation>Zelpa indeksearen altuera</translation>
+    </message>
+    <message>
+        <source>Island connections and repairs</source>
+        <translation>Isla koneksioak eta berritzak</translation>
+    </message>
+    <message>
+        <source>New substation</source>
+        <translation>Alt-estatsio berria</translation>
+    </message>
+    <message>
+        <source>No editor available.
+The values can be changed from the table or via context menus in the graphical interface.</source>
+        <translation>Editore berri dago.
+Balioak tabulatik edo interfaze grafikoan dagoen kontekstu menuk jotzen dira.</translation>
+    </message>
+    <message>
+        <source>No object found :(</source>
+        <translation>Objektu bat ez da itxuratua :(</translation>
+    </message>
+    <message>
+        <source>Nothing to paste</source>
+        <translation>Kopiatzeko kichu bat</translation>
+    </message>
+    <message>
+        <source>Number of scenarios. Existing scenarios, transitions and scenario profiles will be replaced.</source>
+        <translation>Senarioen kopurua. Senarioak, tranzizioak eta senario perfilak hasiera utzi nahi izaatak itzultuko dira.</translation>
+    </message>
+    <message>
+        <source>Paste column</source>
+        <translation>Zelpa kopiatu</translation>
+    </message>
+    <message>
+        <source>Paste data</source>
+        <translation>Datuak kopiatu</translation>
+    </message>
+    <message>
+        <source>Paste profile to clipboard</source>
+        <translation>Kopian profilak kokapatu</translation>
+    </message>
+    <message>
+        <source>Pasted!</source>
+        <translation>Kopiatuta!</translation>
+    </message>
+    <message>
+        <source>Profiles plot</source>
+        <translation>Profilak plotak</translation>
+    </message>
+    <message>
+        <source>Select a catalogue element and then a catalogue object</source>
+        <translation>Katalogo elementu bat eta gero katalogo objektu bat aukeratu</translation>
+    </message>
+    <message>
+        <source>Select a cell or a column first</source>
+        <translation>Lehen, selula edo kolumna bat aukeratu</translation>
+    </message>
+    <message>
+        <source>Select a data structure</source>
+        <translation>Datu-arkitektura bat aukeratu</translation>
+    </message>
+    <message>
+        <source>Select a time series step to copy to the snapshot</source>
+        <translation>Snapshotera kopiatzeko eonekko-serieko urrats bat aukeratu</translation>
+    </message>
+    <message>
+        <source>Select some element to serve as source to copy</source>
+        <translation>Kopiatzeko urratzia izateko elementu bat aukeratu</translation>
+    </message>
+    <message>
+        <source>Select some elements to highlight</source>
+        <translation>Biburtuatzeko elementu batzuk aukeratu</translation>
+    </message>
+    <message>
+        <source>Selected profile values are not numeric</source>
+        <translation>Aukeratu profilak ez dira numerikoak</translation>
+    </message>
+    <message>
+        <source>Selected profiles cannot be charted</source>
+        <translation>Aukeratu profilak diagramatzen ez dira</translation>
+    </message>
+    <message>
+        <source>Series reactance layout</source>
+        <translation>Serieko reaktantziaren diseinuak</translation>
+    </message>
+    <message>
+        <source>Set index width</source>
+        <translation>Indeksexko altuera eginez</translation>
+    </message>
+    <message>
+        <source>Set snapshot</source>
+        <translation>Snapshot eginez</translation>
+    </message>
+    <message>
+        <source>Setting the database buses x,y position from their latitude and longitude values will change the buses values but not the current diagrams. New diagrams will use the new values</source>
+        <translation>Bakoaren latitudina eta longitudina batekin databaseko busuak x,y pozizioa eginez, busuen balioak aldatuko dira, baina diagramak ez. Diagramak berriak balio berriak erabiltuko dituzte.</translation>
+    </message>
+    <message>
+        <source>The import of profiles from many grid models can only be done if the grid has not profiles :/</source>
+        <translation>Profilak sare modelo askotako importazioa ezin da egitea, sareak profilak ez baditu :/</translation>
+    </message>
+    <message>
+        <source>The maximum value is 0, so the coloring cannot be applied</source>
+        <translation>Balio altuena 0 da, beraz koloreak laguntzen ez da</translation>
+    </message>
+    <message>
+        <source>The proprty {property_name} cannot be found :(</source>
+        <translation>The proprty {property_name} cannot be found :(</translation>
+    </message>
+    <message>
+        <source>The selected property must be of a numeric type</source>
+        <translation>Aukeratu proprertia numeriko tipoko izan behar du</translation>
+    </message>
+    <message>
+        <source>There are no branches to monitor.</source>
+        <translation>Monitoratuko errendimenduak ez dira.</translation>
+    </message>
+    <message>
+        <source>There are no buses to connect this device.</source>
+        <translation>Hauko konektatzeko busuak ez dira.</translation>
+    </message>
+    <message>
+        <source>There are no devices to target.</source>
+        <translation>Zotatzeko gaiak ez dira.</translation>
+    </message>
+    <message>
+        <source>There are no objects to which to assign a profile. 
+You need to load or create a grid!</source>
+        <translation>Profilak asignaratzeko objektuak ez dira. Sare bat kargatu edo sortu behar duzu!</translation>
+    </message>
+    <message>
+        <source>There are no profiles</source>
+        <translation>Profilak ez dira</translation>
+    </message>
+    <message>
+        <source>There are no supported devices to target.</source>
+        <translation>Zotatzeko gaiak adieritako gaiak ez dira.</translation>
+    </message>
+    <message>
+        <source>There is no data displayed, please display one</source>
+        <translation>Datu ez da gaijotuta, mesedez bat gaijotu</translation>
+    </message>
+    <message>
+        <source>There is no profile displayed, please display one</source>
+        <translation>Profil ez da gaijotuta, mesedez bat gaijotu</translation>
+    </message>
+    <message>
+        <source>This action may delete_with_dialogue unused objects and references, 
+Are you sure?</source>
+        <translation>Hauko ekaketa kritikoak objektu eta referentzia ez erabiltakoak bete dezake, 
+Zure ziurtasunez dagozu?</translation>
+    </message>
+    <message>
+        <source>This action removes all disconnected devices with no active profile and delete all small islands</source>
+        <translation>Hauko ekaketa kritikoak profil aktibo ez lotutako gai guztiak bete dezake eta isla txikiak guztiak bete dezake</translation>
+    </message>
+    <message>
+        <source>This action will restore the circuit to the state before the last investment modification. Do you want to proceed?</source>
+        <translation>Hauko ekaketa kritikoak kuitzera azken inbertsioaren modifikazioek ostatu zuen egoeraera berritabatu dezake. Jarri nahi duzu?</translation>
+    </message>
+    <message>
+        <source>This device type has no numeric histogram data.</source>
+        <translation>Gai mota honek numeriko histograma datu ez du.</translation>
+    </message>
+    <message>
+        <source>This object does not support table-like addition.
+Use the schematic instead.</source>
+        <translation>Objektu honek esku-tabulako gehitzea ez du babestuta.
+Bai, esquematikoa erabili.</translation>
+    </message>
+    <message>
+        <source>This will delete all buses and their connected elements that were not selected.This cannot be undone and it is dangerous if you don&apos;t knowwhat you are doing. 
+Are you sure?</source>
+        <translation>Hauko ekaketa kritikoak busuak eta haien lotutako elementu guztiak bete dezake, aukeratutakoak ez direnak. Hau ezin da berritzeko eta arriskatuz da, zure egiteko zer den ez uste. 
+Zure ziurtasunez dagozu?</translation>
+    </message>
+    <message>
+        <source>Type the object name or a smart filter expression ...</source>
+        <translation>Objektuaren izena edo smart filter adierazpena motu...</translation>
+    </message>
+    <message>
+        <source>Width in pixels</source>
+        <translation>Altuera pikselean</translation>
+    </message>
+    <message>
+        <source>{device_type} distributions</source>
+        <translation>{device_type} taratuenak</translation>
+    </message>
+    <message>
+        <source>{device_type} {property_name} distribution</source>
+        <translation>{device_type} {property_name} taratua</translation>
+    </message>
+</context>
+<context>
+    <name>DataBaseTableMain</name>
+    <message>
+        <source>Add</source>
+        <translation type="vanished">Gehitu</translation>
+    </message>
+    <message>
+        <source>Add to current diagram</source>
+        <translation type="vanished">Gehitu uneko diagramari</translation>
+    </message>
+    <message>
+        <source>Assign to profile</source>
+        <translation type="vanished">Esleitu profilari</translation>
+    </message>
+    <message>
+        <source>Colour branches like this</source>
+        <translation type="vanished">Koloreztatu honelako adarrak</translation>
+    </message>
+    <message>
+        <source>Copy idtag</source>
+        <translation type="vanished">Kopiatu idtag</translation>
+    </message>
+    <message>
+        <source>Copy table</source>
+        <translation type="vanished">Kopiatu taula</translation>
+    </message>
+    <message>
+        <source>Crop model to buses selection</source>
+        <translation type="vanished">Moztu eredua bus-hautapenera</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation type="vanished">Ezabatu</translation>
+    </message>
+    <message>
+        <source>Duplicate object</source>
+        <translation type="vanished">Objektu bikoiztua</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation type="vanished">Editatu</translation>
+    </message>
+    <message>
+        <source>Grid reduction</source>
+        <translation type="vanished">Sarearen murrizketa</translation>
+    </message>
+    <message>
+        <source>Highlight based on property</source>
+        <translation type="vanished">Nabarmendu jabetzan oinarrituta</translation>
+    </message>
+    <message>
+        <source>Highlight buses selection</source>
+        <translation type="vanished">Nabarmendu bus-hautapena</translation>
+    </message>
+    <message>
+        <source>Merge</source>
+        <translation type="vanished">Batu</translation>
+    </message>
+    <message>
+        <source>New diagram from selection</source>
+        <translation type="vanished">Hautaketaren diagrama berria</translation>
+    </message>
+    <message>
+        <source>New map from selection</source>
+        <translation type="vanished">Hautapenetik mapa berria</translation>
+    </message>
+    <message>
+        <source>New vicinity diagram</source>
+        <translation type="vanished">Inguruko diagrama berria</translation>
+    </message>
+    <message>
+        <source>Set value to column</source>
+        <translation type="vanished">Ezarri balioa zutabean</translation>
+    </message>
+    <message>
+        <source>Type the object name or a smart filter expression ...</source>
+        <translation type="vanished">Objetoaren izenare edo smart filter adierazpen batean oinarriatu...</translation>
+    </message>
+    <message>
+        <source>Add selected DB objects to current diagram</source>
+        <translation type="vanished">Add selected DB objects to current diagram</translation>
     </message>
     <message>
         <source>Are you sure that you want to delete_with_dialogue the selected elements?</source>
@@ -2111,155 +3336,155 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
     <message>
         <source>Are you sure that you want to duplicate the selected elements?</source>
-        <translation>Are you sure that you want to duplicate the selected elements?</translation>
+        <translation type="vanished">Are you sure that you want to duplicate the selected elements?</translation>
     </message>
     <message>
         <source>Are you sure that you want to merge the selected substations?</source>
-        <translation>Are you sure that you want to merge the selected substations?</translation>
+        <translation type="vanished">Are you sure that you want to merge the selected substations?</translation>
     </message>
     <message>
         <source>Choose an element from the table</source>
-        <translation>Choose an element from the table</translation>
+        <translation type="vanished">Choose an element from the table</translation>
     </message>
     <message>
         <source>Copy profile to clipboard</source>
-        <translation>Kopiatu profila arbelean</translation>
+        <translation type="vanished">Kopiatu profila arbelean</translation>
     </message>
     <message>
         <source>Create new diagram</source>
-        <translation>Sortu diagrama berria</translation>
+        <translation type="vanished">Sortu diagrama berria</translation>
     </message>
     <message>
         <source>Crop model to buses selection?</source>
-        <translation>Crop model to buses selection?</translation>
+        <translation type="vanished">Crop model to buses selection?</translation>
     </message>
     <message>
         <source>DB clean</source>
-        <translation>DB clean</translation>
+        <translation type="vanished">DB clean</translation>
     </message>
     <message>
         <source>DB clean logger</source>
-        <translation>DB clean logger</translation>
+        <translation type="vanished">DB clean logger</translation>
     </message>
     <message>
         <source>Delete inconsistencies</source>
-        <translation>Ezabatu inkoherentziak</translation>
+        <translation type="vanished">Ezabatu inkoherentziak</translation>
     </message>
     <message>
         <source>Detect facilities</source>
-        <translation>Instalazioak detektatu</translation>
+        <translation type="vanished">Instalazioak detektatu</translation>
     </message>
     <message>
         <source>Detect substations</source>
-        <translation>Azpiestazioak detektatu</translation>
+        <translation type="vanished">Azpiestazioak detektatu</translation>
     </message>
     <message>
         <source>Do you want to try to detect facilities in the grid model?</source>
-        <translation>Do you want to try to detect facilities in the grid model?</translation>
+        <translation type="vanished">Do you want to try to detect facilities in the grid model?</translation>
     </message>
     <message>
         <source>Do you want to try to detect substations and voltage levels in the grid model?</source>
-        <translation>Do you want to try to detect substations and voltage levels in the grid model?</translation>
+        <translation type="vanished">Do you want to try to detect substations and voltage levels in the grid model?</translation>
     </message>
     <message>
         <source>Duplicate</source>
-        <translation>Bikoiztu</translation>
+        <translation type="vanished">Bikoiztu</translation>
     </message>
     <message>
         <source>Highlight</source>
-        <translation>Highlight</translation>
+        <translation type="vanished">Highlight</translation>
     </message>
     <message>
         <source>How do you want to represent the merged grid?</source>
-        <translation>Nola irudikatu nahi duzu sare bateratua?</translation>
+        <translation type="vanished">Nola irudikatu nahi duzu sare bateratua?</translation>
     </message>
     <message>
         <source>New substation</source>
-        <translation>New substation</translation>
+        <translation type="vanished">New substation</translation>
     </message>
     <message>
         <source>No editor available.
 The values can be changed from the table or via context menus in the graphical interface.</source>
-        <translation>No editor available.
+        <translation type="vanished">No editor available.
 The values can be changed from the table or via context menus in the graphical interface.</translation>
     </message>
     <message>
         <source>No object found :(</source>
-        <translation>No object found :(</translation>
+        <translation type="vanished">No object found :(</translation>
     </message>
     <message>
         <source>Restore investments</source>
-        <translation>Inbertsioak berreskuratu</translation>
+        <translation type="vanished">Inbertsioak berreskuratu</translation>
     </message>
     <message>
         <source>Select a catalogue element and then a catalogue object</source>
-        <translation>Select a catalogue element and then a catalogue object</translation>
+        <translation type="vanished">Select a catalogue element and then a catalogue object</translation>
     </message>
     <message>
         <source>Select a cell or a column first</source>
-        <translation>Select a cell or a column first</translation>
+        <translation type="vanished">Select a cell or a column first</translation>
     </message>
     <message>
         <source>Select a data structure</source>
-        <translation>Select a data structure</translation>
+        <translation type="vanished">Select a data structure</translation>
     </message>
     <message>
         <source>Select some element to serve as source to copy</source>
-        <translation>Select some element to serve as source to copy</translation>
+        <translation type="vanished">Select some element to serve as source to copy</translation>
     </message>
     <message>
         <source>Select some elements to highlight</source>
-        <translation>Select some elements to highlight</translation>
+        <translation type="vanished">Select some elements to highlight</translation>
     </message>
     <message>
         <source>Setting the database buses x,y position from their latitude and longitude values will change the buses values but not the current diagrams. New diagrams will use the new values</source>
-        <translation>Setting the database buses x,y position from their latitude and longitude values will change the buses values but not the current diagrams. New diagrams will use the new values</translation>
+        <translation type="vanished">Setting the database buses x,y position from their latitude and longitude values will change the buses values but not the current diagrams. New diagrams will use the new values</translation>
     </message>
     <message>
         <source>The maximum value is 0, so the coloring cannot be applied</source>
-        <translation>The maximum value is 0, so the coloring cannot be applied</translation>
+        <translation type="vanished">The maximum value is 0, so the coloring cannot be applied</translation>
     </message>
     <message>
         <source>The selected property must be of a numeric type</source>
-        <translation>The selected property must be of a numeric type</translation>
+        <translation type="vanished">The selected property must be of a numeric type</translation>
     </message>
     <message>
         <source>There is no data displayed, please display one</source>
-        <translation>There is no data displayed, please display one</translation>
+        <translation type="vanished">There is no data displayed, please display one</translation>
     </message>
     <message>
         <source>This action may delete_with_dialogue unused objects and references, 
 Are you sure?</source>
-        <translation>This action may delete_with_dialogue unused objects and references, 
+        <translation type="vanished">This action may delete_with_dialogue unused objects and references, 
 Are you sure?</translation>
     </message>
     <message>
         <source>This action removes all disconnected devices with no active profile and delete all small islands</source>
-        <translation>This action removes all disconnected devices with no active profile and delete all small islands</translation>
+        <translation type="vanished">This action removes all disconnected devices with no active profile and delete all small islands</translation>
     </message>
     <message>
         <source>This action will restore the circuit to the state before the last investment modification. Do you want to proceed?</source>
-        <translation>This action will restore the circuit to the state before the last investment modification. Do you want to proceed?</translation>
+        <translation type="vanished">This action will restore the circuit to the state before the last investment modification. Do you want to proceed?</translation>
     </message>
     <message>
         <source>This object does not support table-like addition.
 Use the schematic instead.</source>
-        <translation>This object does not support table-like addition.
+        <translation type="vanished">This object does not support table-like addition.
 Use the schematic instead.</translation>
     </message>
     <message>
         <source>This will delete all buses and their connected elements that were not selected.This cannot be undone and it is dangerous if you don&apos;t knowwhat you are doing. 
 Are you sure?</source>
-        <translation>This will delete all buses and their connected elements that were not selected.This cannot be undone and it is dangerous if you don&apos;t knowwhat you are doing. 
+        <translation type="vanished">This will delete all buses and their connected elements that were not selected.This cannot be undone and it is dangerous if you don&apos;t knowwhat you are doing. 
 Are you sure?</translation>
     </message>
     <message>
         <source>The proprty {property_name} cannot be found :(</source>
-        <translation>The proprty {property_name} cannot be found :(</translation>
+        <translation type="vanished">The proprty {property_name} cannot be found :(</translation>
     </message>
     <message>
         <source>There are no buses to connect this device.</source>
-        <translation>There are no buses to connect this device.</translation>
+        <translation type="vanished">There are no buses to connect this device.</translation>
     </message>
     <message>
         <source>VSC devices need one AC bus and two DC buses.</source>
@@ -2267,19 +3492,19 @@ Are you sure?</translation>
     </message>
     <message>
         <source>There are no devices to target.</source>
-        <translation>Ez dago azingeru moduaz inguratu behar.</translation>
+        <translation type="vanished">Ez dago azingeru moduaz inguratu behar.</translation>
     </message>
     <message>
         <source>There are no supported devices to target.</source>
-        <translation>Ez dago babestutako azingeru moduaz inguratu behar.</translation>
+        <translation type="vanished">Ez dago babestutako azingeru moduaz inguratu behar.</translation>
     </message>
     <message>
         <source>VSC devices need one AC bus, one DC bus, and an optional DC bus.</source>
-        <translation>VSC azingeru moduaz batezko AC bus batek, DC bus batek eta DC bus opzionalt bat behar ditu.</translation>
+        <translation type="vanished">VSC azingeru moduaz batezko AC bus batek, DC bus batek eta DC bus opzionalt bat behar ditu.</translation>
     </message>
     <message>
         <source>Nothing to paste</source>
-        <translation>Paste bat ez dago</translation>
+        <translation type="vanished">Paste bat ez dago</translation>
     </message>
     <message>
         <source>Paste</source>
@@ -2287,27 +3512,27 @@ Are you sure?</translation>
     </message>
     <message>
         <source>Paste data</source>
-        <translation>Datuak kokatu</translation>
+        <translation type="vanished">Datuak kokatu</translation>
     </message>
     <message>
         <source>Pasted!</source>
-        <translation>Kokatu da!</translation>
+        <translation type="vanished">Kokatu da!</translation>
     </message>
     <message>
         <source>Paste column</source>
-        <translation>Kộtaba kokapatu</translation>
+        <translation type="vanished">Kộtaba kokapatu</translation>
     </message>
     <message>
         <source>Index column width</source>
-        <translation>Kolumna indezin altuera</translation>
+        <translation type="vanished">Kolumna indezin altuera</translation>
     </message>
     <message>
         <source>Set index width</source>
-        <translation>Itxiko altuera eginez</translation>
+        <translation type="vanished">Itxiko altuera eginez</translation>
     </message>
     <message>
         <source>Width in pixels</source>
-        <translation>Altuera pikselean</translation>
+        <translation type="vanished">Altuera pikselean</translation>
     </message>
     <message>
         <source>Object histogram</source>
@@ -2315,31 +3540,75 @@ Are you sure?</translation>
     </message>
     <message>
         <source>Count</source>
-        <translation>Kontua</translation>
+        <translation type="vanished">Kontua</translation>
     </message>
     <message>
         <source>This device type has no numeric histogram data.</source>
-        <translation>Baiak ez du numeriko histograma-data honek.</translation>
+        <translation type="vanished">Baiak ez du numeriko histograma-data honek.</translation>
     </message>
     <message>
         <source>{device_type} distributions</source>
-        <translation>{device_type} tarteak</translation>
+        <translation type="vanished">{device_type} tarteak</translation>
     </message>
     <message>
         <source>{device_type} {property_name} distribution</source>
-        <translation>{device_type} {property_name} tarteak</translation>
+        <translation type="vanished">{device_type} {property_name} tarteak</translation>
     </message>
     <message>
         <source>Are you sure that you want to delete the selected elements?</source>
-        <translation>Zureak aukeratutako elementuak silbatzeko ziurtatu zara?</translation>
+        <translation type="vanished">Zureak aukeratutako elementuak silbatzeko ziurtatu zara?</translation>
     </message>
     <message>
         <source>Element in use</source>
-        <translation>Elementu erabiltzen ari da</translation>
+        <translation type="vanished">Elementu erabiltzen ari da</translation>
     </message>
     <message>
         <source>The element is still referenced by: {names}</source>
-        <translation>Elementua oraindik referentziatzen dute: {names}</translation>
+        <translation type="vanished">Elementua oraindik referentziatzen dute: {names}</translation>
+    </message>
+    <message>
+        <source>Generate PAR(p) inflow scenarios</source>
+        <translation type="vanished">Surgaraztea PAR(p) sirkulazio-eremuak</translation>
+    </message>
+    <message>
+        <source>Generate PAR(p) scenarios</source>
+        <translation type="vanished">Surgaraztea PAR(p) senarioak</translation>
+    </message>
+    <message>
+        <source>Generated {} PAR(1) hydro inflow scenarios</source>
+        <translation type="vanished">Surgarritako {} PAR(1) hidro sirkulazio-eremuak</translation>
+    </message>
+    <message>
+        <source>Number of scenarios. Existing scenarios, transitions and scenario profiles will be replaced.</source>
+        <translation type="vanished">Senarioen kopurua. Beste senarioak, tranzizioak eta senario-profilak itzultuko dira.</translation>
+    </message>
+    <message>
+        <source>The grid has no fluid nodes to generate inflow scenarios</source>
+        <translation type="vanished">Sareak fluid nodes ez ditu inguruko senarioak sortzeko</translation>
+    </message>
+    <message>
+        <source>The grid has no time series to fit PAR(p) scenarios</source>
+        <translation type="vanished">Sareak PAR(p) senarioak egokitzeko eguzki-serie ez du</translation>
+    </message>
+    <message>
+        <source>Cannot crop buses referenced by protection devices: {names}</source>
+        <translation type="vanished">Protektazio cihazuek referentziatutako busak zaporeatu nahi ez dira: {names}</translation>
+    </message>
+    <message>
+        <source>Edit coordination pairs and plots</source>
+        <translation type="vanished">Koordinazio pares eta diagramak editatu</translation>
+    </message>
+    <message>
+        <source>There are no branches to monitor.</source>
+        <translation type="vanished">Monitoratuko den zutabeak ez dira.</translation>
+    </message>
+    <message>
+        <source>A circuit must retain at least one deterministic scenario.</source>
+        <translation type="vanished">Zirkuit batek al menos deterministik senario bat mantendu behar dio.</translation>
+    </message>
+    <message>
+        <source>Converters need one AC bus, one DC bus, and an optional DC bus.</source>
+        <translation type="vanished">Konverterrak AC bus bate, DC bus bate eta DC bus aukeratu bat behar ditu.</translation>
     </message>
 </context>
 <context>
@@ -2395,6 +3664,10 @@ Are you sure?</translation>
         <source>Use Cable System</source>
         <translation>Kable Sistema Erabili</translation>
     </message>
+    <message>
+        <source>No template selected</source>
+        <translation>Template ez dago aukeratuta</translation>
+    </message>
 </context>
 <context>
     <name>DcLineEditorDialog</name>
@@ -2432,6 +3705,25 @@ Are you sure?</translation>
         <location filename="../DeviceEditors/DcLineEditor/dc_line_editor_gui.ui" line="98"/>
         <source>Accept</source>
         <translation>Onartu</translation>
+    </message>
+</context>
+<context>
+    <name>DeltaImportDialogue</name>
+    <message>
+        <source>Select a differential file first.</source>
+        <translation>Aukeratu diferentzial adierazki bat lehenago.</translation>
+    </message>
+    <message>
+        <source>Select changes to merge into the current base circuit.</source>
+        <translation>Aukeratu aldatutakoak egutzeko euskadiko zigklo bazen kontuan.</translation>
+    </message>
+    <message>
+        <source>VeraGrid Differential Import</source>
+        <translation>VeraGrid Diferentzial Importazioa</translation>
+    </message>
+    <message>
+        <source>VeraGrid differential (*.dveragrid *.DVERAGRID *.dgridcal *.DGRIDCAL)</source>
+        <translation>VeraGrid diferentzial (*.dveragrid *.DVERAGRID *.dgridcal *.DGRIDCAL)</translation>
     </message>
 </context>
 <context>
@@ -2507,22 +3799,37 @@ Are you sure?</translation>
         <translation>DGS Inportazioa</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="26"/>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="39"/>
+        <source>PowerFactory DGS Import</source>
+        <translation>PowerFactory DGS Importazioa</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="64"/>
+        <source>Select a DGS file...</source>
+        <translation>DGS fitxategi bat aukeratu...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="75"/>
+        <source>Select file...</source>
+        <translation>Fitxategi aukeratu...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="91"/>
         <source>Use VSC model for controllable injections</source>
         <translation>Erabili VSC eredua injekzio kontrolagarrietarako</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="33"/>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="98"/>
         <source>Use dynamic information (when available)</source>
         <translation>Erabili informazio dinamikoa (eskuragarri dagoenean)</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="40"/>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="105"/>
         <source>Dynamic simulation mode</source>
         <translation>Mode de simulazio dinamikoa</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="63"/>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="150"/>
         <source>Import</source>
         <translation>Inportatu</translation>
     </message>
@@ -2541,6 +3848,18 @@ Are you sure?</translation>
         <source>RMS</source>
         <translation>RMS</translation>
     </message>
+    <message>
+        <source>PowerFactory DGS (*.dgs *.DGS)</source>
+        <translation>PowerFactory DGS (*.dgs *.DGS)</translation>
+    </message>
+    <message>
+        <source>Select DGS file</source>
+        <translation>DGS fitxategi aukeratu</translation>
+    </message>
+    <message>
+        <source>Select a DGS file first.</source>
+        <translation>Lehen, DGS fitxategi bat aukeratu.</translation>
+    </message>
 </context>
 <context>
     <name>DiagramBusSelectorDialogue</name>
@@ -2551,6 +3870,104 @@ Are you sure?</translation>
     <message>
         <source>Select</source>
         <translation>Hautatu</translation>
+    </message>
+</context>
+<context>
+    <name>DiagramColouring</name>
+    <message>
+        <source> only has values for the snapshot</source>
+        <translation>snapshot-eko balorrak ditu</translation>
+    </message>
+    <message>
+        <source>Final switch state: A {0}, B {1}, C {2}</source>
+        <translation>Altzazko altzazko egoera: A {0}, B {1}, C {2}</translation>
+    </message>
+    <message>
+        <source>No NTC time series values to show :/</source>
+        <translation>NTC-ren serie temporalaren balioak ecurri dauden :/</translation>
+    </message>
+    <message>
+        <source>No OPF time series values to show :/</source>
+        <translation>OPF-ren serie temporalaren balioak ecurri dauden :/</translation>
+    </message>
+    <message>
+        <source>No contingencies to show :/</source>
+        <translation>Kontingentziaak ecurri dauden :/</translation>
+    </message>
+    <message>
+        <source>No contingency time series values to show :/</source>
+        <translation>Kontingentziaren serie temporalaren balioak ecurri dauden :/</translation>
+    </message>
+    <message>
+        <source>No continuation power flow values to show :/</source>
+        <translation>Potentzia kudeaketa jarraitzeko balioak ecurri dauden :/</translation>
+    </message>
+    <message>
+        <source>No linear analysis time series values to show :/</source>
+        <translation>Analisi linealaren serie temporalaren balioak ecurri dauden :/</translation>
+    </message>
+    <message>
+        <source>No nodal capacity time series values to show :/</source>
+        <translation>Nodoaren kapasitatearen serie temporalaren balioak ecurri dauden :/</translation>
+    </message>
+    <message>
+        <source>No stochastic power flow values to show :/</source>
+        <translation>Potentzia kudeaketa stokastikoak ecurri dauden :/</translation>
+    </message>
+    <message>
+        <source>No time series values to show :/</source>
+        <translation>Serie temporalaren balioak ecurri dauden :/</translation>
+    </message>
+    <message>
+        <source>closed</source>
+        <translation>itxita</translation>
+    </message>
+    <message>
+        <source>does not have values for the snapshot</source>
+        <translation>balioak ez ditu *snapshot*-etarako</translation>
+    </message>
+    <message>
+        <source>only has values for the snapshot</source>
+        <translation>balioak ditu *snapshot*-etarako</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>irekia</translation>
+    </message>
+</context>
+<context>
+    <name>DiagramGroupGraphic</name>
+    <message>
+        <source>Change colour</source>
+        <translation>Koloreak aldatu</translation>
+    </message>
+    <message>
+        <source>Group colour</source>
+        <translation>Grupo koloreak</translation>
+    </message>
+    <message>
+        <source>Group name:</source>
+        <translation>Grupoen izena:</translation>
+    </message>
+    <message>
+        <source>New diagram from group</source>
+        <translation>Grupoetik sortutako diagrama berria</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Izena daida</translation>
+    </message>
+    <message>
+        <source>Rename group</source>
+        <translation>Aldatu taldeari</translation>
+    </message>
+    <message>
+        <source>Ungroup</source>
+        <translation>Desgrupoatu</translation>
+    </message>
+    <message>
+        <source>Use theme colour</source>
+        <translation>Tema koloreak erabili</translation>
     </message>
 </context>
 <context>
@@ -2599,84 +4016,127 @@ Are you sure?</translation>
         <source>Add to plot...</source>
         <translation>Plotan gehitu...</translation>
     </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopiatu</translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation>Kopiatu</translation>
+    </message>
+</context>
+<context>
+    <name>DiagramSettingsWindow</name>
+    <message>
+        <location filename="../Diagrams/DiagramSettings/diagram_settings.ui" line="2"/>
+        <source>Schematic settings</source>
+        <translation>Ezarpen eskematikoak</translation>
+    </message>
+    <message>
+        <source>Palette</source>
+        <translation type="vanished">Palette</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/DiagramSettings/diagram_settings.ui" line="2"/>
+        <source>Default bus voltage (kV)</source>
+        <translation>Tentsa-bida modu lehentasunean (kV)</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/DiagramSettings/diagram_settings.ui" line="2"/>
+        <source>Expansion factor</source>
+        <translation>Irekusi faktorea</translation>
+    </message>
+    <message>
+        <source>Use the objects&apos; color</source>
+        <translation type="vanished">Erabili objektuen kolorea</translation>
+    </message>
+    <message>
+        <source>Orthogonal grid and snapping</source>
+        <translation type="vanished">Grid ortogonala eta snap-ing</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/DiagramSettings/diagram_settings.ui" line="2"/>
+        <source>Grid spacing</source>
+        <translation>Gridaketaa</translation>
+    </message>
 </context>
 <context>
     <name>DiagramsMain</name>
     <message>
         <source>Are you sure that you want to try an automatic layout?</source>
-        <translation>¿Zureko automatic layout bat salatu nahi duzun ziurtatu zara?</translation>
+        <translation type="vanished">¿Zureko automatic layout bat salatu nahi duzun ziurtatu zara?</translation>
     </message>
     <message>
         <source>Duplicate</source>
-        <translation>Bikoiztu</translation>
+        <translation type="vanished">Bikoiztu</translation>
     </message>
     <message>
         <source>Message</source>
-        <translation>Mezua</translation>
+        <translation type="vanished">Mezua</translation>
     </message>
     <message>
         <source>New map</source>
-        <translation>Mapa berria</translation>
+        <translation type="vanished">Mapa berria</translation>
     </message>
     <message>
         <source>New schematic</source>
-        <translation>Eskema berria</translation>
+        <translation type="vanished">Eskema berria</translation>
     </message>
     <message>
         <source>New schematic from selection</source>
-        <translation>Hautaketaren eskema berria</translation>
+        <translation type="vanished">Hautaketaren eskema berria</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation>Kendu</translation>
+        <translation type="vanished">Kendu</translation>
     </message>
     <message>
         <source>Save image file</source>
-        <translation>Sailgaia irudi-fitxategia</translation>
+        <translation type="vanished">Sailgaia irudi-fitxategia</translation>
     </message>
     <message>
         <source>Save video file</source>
-        <translation>Sailgaia bideo-fitxategia</translation>
+        <translation type="vanished">Sailgaia bideo-fitxategia</translation>
     </message>
     <message>
         <source>Type to search in the current diagram</source>
-        <translation>Diagrama kopuruan bilatu ejo</translation>
+        <translation type="vanished">Diagrama kopuruan bilatu ejo</translation>
     </message>
     <message>
         <source>Add selected to contingency</source>
-        <translation>Add selected to contingency</translation>
+        <translation type="vanished">Add selected to contingency</translation>
     </message>
     <message>
         <source>Add selected to investment</source>
-        <translation>Add selected to investment</translation>
+        <translation type="vanished">Add selected to investment</translation>
     </message>
     <message>
         <source>Add selected to remedial action</source>
-        <translation>Add selected to remedial action</translation>
+        <translation type="vanished">Add selected to remedial action</translation>
     </message>
     <message>
         <source>All buses will be positioned to a 2D plane projection of their latitude and longitude. This updates the current diagram and the stored bus x, y, so diagrams created afterwards use the new positions. Are you sure of this?</source>
-        <translation>All buses will be positioned to a 2D plane projection of their latitude and longitude. This updates the current diagram and the stored bus x, y, so diagrams created afterwards use the new positions. Are you sure of this?</translation>
+        <translation type="vanished">All buses will be positioned to a 2D plane projection of their latitude and longitude. This updates the current diagram and the stored bus x, y, so diagrams created afterwards use the new positions. Are you sure of this?</translation>
     </message>
     <message>
         <source>Choose some elements from the schematic</source>
-        <translation>Choose some elements from the schematic</translation>
+        <translation type="vanished">Choose some elements from the schematic</translation>
     </message>
     <message>
         <source>Consolidate diagram coordinates into the DB</source>
-        <translation>Consolidate diagram coordinates into the DB</translation>
+        <translation type="vanished">Consolidate diagram coordinates into the DB</translation>
     </message>
     <message>
         <source>Duplicate diagram</source>
-        <translation>Duplicate diagram</translation>
+        <translation type="vanished">Duplicate diagram</translation>
     </message>
     <message>
         <source>Fix buses locations</source>
-        <translation>Fix buses locations</translation>
+        <translation type="vanished">Fix buses locations</translation>
     </message>
     <message>
         <source>New schematic from substation</source>
-        <translation>New schematic from substation</translation>
+        <translation type="vanished">New schematic from substation</translation>
     </message>
     <message>
         <source>No EMT Events Group</source>
@@ -2696,143 +4156,543 @@ Are you sure?</translation>
     </message>
     <message>
         <source>No substations selected. Please select some substations</source>
-        <translation>No substations selected. Please select some substations</translation>
+        <translation type="vanished">No substations selected. Please select some substations</translation>
     </message>
     <message>
         <source>Remove diagram</source>
-        <translation>Remove diagram</translation>
+        <translation type="vanished">Remove diagram</translation>
     </message>
     <message>
         <source>Reset diagram coordinates using the DB</source>
-        <translation>Reset diagram coordinates using the DB</translation>
+        <translation type="vanished">Reset diagram coordinates using the DB</translation>
+    </message>
+    <message>
+        <source>Rotate diagram</source>
+        <translation type="vanished">Rotate diagram</translation>
+    </message>
+    <message>
+        <source>Select a valid diagram</source>
+        <translation type="vanished">Select a valid diagram</translation>
+    </message>
+    <message>
+        <source>Select some cells</source>
+        <translation type="vanished">Select some cells</translation>
+    </message>
+    <message>
+        <source>Select some elements in the schematic first</source>
+        <translation type="vanished">Select some elements in the schematic first</translation>
+    </message>
+    <message>
+        <source>Select the expansion level</source>
+        <translation type="vanished">Select the expansion level</translation>
+    </message>
+    <message>
+        <source>Substations schematic</source>
+        <translation type="vanished">Substations schematic</translation>
+    </message>
+    <message>
+        <source>The current diagram cannot be automatically layed out</source>
+        <translation type="vanished">The current diagram cannot be automatically layed out</translation>
+    </message>
+    <message>
+        <source>The diagram coordinates will be reset to its database values. Do you want to do this?</source>
+        <translation type="vanished">The diagram coordinates will be reset to its database values. Do you want to do this?</translation>
+    </message>
+    <message>
+        <source>The diagram coordinates will be saved into the corresponding properties of the database, overwriting the existing ones. Do you want to do this?</source>
+        <translation type="vanished">The diagram coordinates will be saved into the corresponding properties of the database, overwriting the existing ones. Do you want to do this?</translation>
+    </message>
+    <message>
+        <source>Vicinity diagram</source>
+        <translation type="vanished">Vicinity diagram</translation>
+    </message>
+    <message>
+        <source>No buses were found associated with the substation {substation_name}</source>
+        <translation type="vanished">No buses were found associated with the substation {substation_name}</translation>
+    </message>
+    <message>
+        <source>No buses were found associated with the substations</source>
+        <translation type="vanished">No buses were found associated with the substations</translation>
+    </message>
+    <message>
+        <source>Rotation angle (degrees)</source>
+        <translation type="vanished">Rotation angle (degrees)</translation>
+    </message>
+    <message>
+        <source>Set the expansion level from {bus_name}</source>
+        <translation type="vanished">Set the expansion level from {bus_name}</translation>
+    </message>
+    <message>
+        <source>Unrecognized option {option_name}</source>
+        <translation type="vanished">Unrecognized option {option_name}</translation>
+    </message>
+    <message>
+        <source> only has values for the snapshot</source>
+        <translation type="vanished">snapshot-eko balioak만 ditu</translation>
+    </message>
+    <message>
+        <source>No NTC time series values to show :/</source>
+        <translation type="vanished">Goi NTC-ko eboluzio-serieko balioak erakusteko :/</translation>
+    </message>
+    <message>
+        <source>No OPF time series values to show :/</source>
+        <translation type="vanished">Goi OPF-ko eboluzio-serieko balioak erakusteko :/</translation>
+    </message>
+    <message>
+        <source>No contingencies to show :/</source>
+        <translation type="vanished">Goi ekitazioak erakusteko :/</translation>
+    </message>
+    <message>
+        <source>No contingency time series values to show :/</source>
+        <translation type="vanished">Goi ekitazio-serieko balioak erakusteko :/</translation>
+    </message>
+    <message>
+        <source>No continuation power flow values to show :/</source>
+        <translation type="vanished">Goi jarraitzeko potentzia-errosko balioak erakusteko :/</translation>
+    </message>
+    <message>
+        <source>No linear analysis time series values to show :/</source>
+        <translation type="vanished">Goi lineako eboluzio-serieko balioak erakusteko :/</translation>
+    </message>
+    <message>
+        <source>No nodal capacity time series values to show :/</source>
+        <translation type="vanished">Goi nodalak kapasitate-serieko balioak erakusteko :/</translation>
+    </message>
+    <message>
+        <source>No stochastic power flow values to show :/</source>
+        <translation type="vanished">Goi stokastiko potentzia-errosko balioak erakusteko :/</translation>
+    </message>
+    <message>
+        <source>No time series values to show :/</source>
+        <translation type="vanished">Goi eboluzio-serieko balioak erakusteko :/</translation>
+    </message>
+    <message>
+        <source>does not have values for the snapshot</source>
+        <translation type="vanished">snapshot-eko balioak ez ditu</translation>
+    </message>
+    <message>
+        <source>only has values for the snapshot</source>
+        <translation type="vanished">snapshot-eko balioak만 ditu</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to delete folder &apos;{0}&apos; and all its contents?</source>
+        <translation type="vanished">Zure dosierrak &apos;{0}&apos; eta guztiac konpainatzeko ziurtatu zara?</translation>
+    </message>
+    <message>
+        <source>Folder name:</source>
+        <translation type="vanished">Dosieraren izena:</translation>
+    </message>
+    <message>
+        <source>New Folder</source>
+        <translation type="vanished">Dosierra Berrea</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation type="vanished">Dosierra berria</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation type="vanished">Izena daida</translation>
+    </message>
+    <message>
+        <source>Select a time series simulation to record a video.</source>
+        <translation type="vanished">Bideoarekin erregistroatzeko eonekko-serie simulazio bat aukeratu.</translation>
+    </message>
+    <message>
+        <source>There are no time series.</source>
+        <translation type="vanished">Ardura ez da.</translation>
+    </message>
+    <message>
+        <source>Voltage-level colouring is available for schematic diagrams.</source>
+        <translation type="vanished">Tentsa-mailako koloreak diagrama esematikoetarako erabil da.</translation>
+    </message>
+    <message>
+        <source>Final switch state: A {0}, B {1}, C {2}</source>
+        <translation type="vanished">Zigurutuzko altarnaren egoera: A {0}, B {1}, C {2}</translation>
+    </message>
+    <message>
+        <source>closed</source>
+        <translation type="vanished">itxita</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation type="vanished">aitxita</translation>
+    </message>
+    <message>
+        <source>Cannot group: no buses have the selected association.</source>
+        <translation type="vanished">Txantzaraz nahi ez da: busak aukeratutako loturaari ez dute.</translation>
+    </message>
+    <message>
+        <source>Cannot group: the selected category has no database entries.</source>
+        <translation type="vanished">Txantzaraz nahi ez da: aukeratutako kategoriaak base deitateko erregistroak ez dituzte.</translation>
+    </message>
+    <message>
+        <source>Group buses by:</source>
+        <translation type="vanished">Busak txantzaraz:</translation>
+    </message>
+    <message>
+        <source>Grouped schematic</source>
+        <translation type="vanished">Schematic txantzaratua</translation>
+    </message>
+    <message>
+        <source>No buses have the selected grouping association.</source>
+        <translation type="vanished">Busak aukeratutako txantzarazko loturaari ez dute.</translation>
+    </message>
+    <message>
+        <source>No grouping</source>
+        <translation type="vanished">Txantzarazaldi ez</translation>
+    </message>
+</context>
+<context>
+    <name>DiagramsTabWidget</name>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="140"/>
+        <source>Diagrams settings and control</source>
+        <translation>Diagramen ezarpenak eta kontrola</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="147"/>
+        <source>Diagrams</source>
+        <translation>Diagramak</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="195"/>
+        <source>Search diagram by name</source>
+        <translation>Diagrama izenarekin bilatu</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="219"/>
+        <source>Tree of available diagrams and categories</source>
+        <translation>Diagramak eta kategoriak dauden arrautak</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="274"/>
+        <source>Scenarios selection and control</source>
+        <translation>Eszenatokiak hautatzea eta kontrolatzea</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="281"/>
+        <source>Multiverse</source>
+        <translation>Multiversu</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="340"/>
+        <source>...</source>
+        <translation>...</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="359"/>
+        <source>Results variations control</source>
+        <translation>Emaitzen aldaketen kontrola</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="366"/>
+        <source>Results variations</source>
+        <translation>Egutabeak</translation>
+    </message>
+    <message>
+        <source>Add child scenario</source>
+        <translation>Gehitu haur eszenatokia</translation>
+    </message>
+    <message>
+        <source>All buses will be positioned to a 2D plane projection of their latitude and longitude. This updates the current diagram and the stored bus x, y, so diagrams created afterwards use the new positions. Are you sure of this?</source>
+        <translation>All buses will be positioned to a 2D plane projection of their latitude and longitude. This updates the current diagram and the stored bus x, y, so diagrams created afterwards use the new positions. Are you sure of this?</translation>
+    </message>
+    <message>
+        <source>Choose some elements from the schematic</source>
+        <translation>Choose some elements from the schematic</translation>
+    </message>
+    <message>
+        <source>Commit scenario</source>
+        <translation>Konprometitu eszenatokia</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Bikoiztu</translation>
+    </message>
+    <message>
+        <source>Fix buses locations</source>
+        <translation>Fix buses locations</translation>
+    </message>
+    <message>
+        <source>Merge children into scenario</source>
+        <translation>Batu haurrak eszenatokian</translation>
+    </message>
+    <message>
+        <source>New map</source>
+        <translation>Mapa berria</translation>
+    </message>
+    <message>
+        <source>New schematic</source>
+        <translation>Eskema berria</translation>
+    </message>
+    <message>
+        <source>New schematic from selection</source>
+        <translation>Hautaketaren eskema berria</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kendu</translation>
+    </message>
+    <message>
+        <source>Remove scenario</source>
+        <translation>Kendu eszenatokia</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Izena daida</translation>
+    </message>
+    <message>
+        <source>Rename scenario</source>
+        <translation>Agertokiaren izena aldatu</translation>
     </message>
     <message>
         <source>Rotate diagram</source>
         <translation>Rotate diagram</translation>
     </message>
     <message>
-        <source>Select a valid diagram</source>
-        <translation>Select a valid diagram</translation>
-    </message>
-    <message>
-        <source>Select some cells</source>
-        <translation>Select some cells</translation>
-    </message>
-    <message>
-        <source>Select some elements in the schematic first</source>
-        <translation>Select some elements in the schematic first</translation>
-    </message>
-    <message>
-        <source>Select the expansion level</source>
-        <translation>Select the expansion level</translation>
-    </message>
-    <message>
-        <source>Substations schematic</source>
-        <translation>Substations schematic</translation>
-    </message>
-    <message>
-        <source>The current diagram cannot be automatically layed out</source>
-        <translation>The current diagram cannot be automatically layed out</translation>
-    </message>
-    <message>
-        <source>The diagram coordinates will be reset to its database values. Do you want to do this?</source>
-        <translation>The diagram coordinates will be reset to its database values. Do you want to do this?</translation>
-    </message>
-    <message>
-        <source>The diagram coordinates will be saved into the corresponding properties of the database, overwriting the existing ones. Do you want to do this?</source>
-        <translation>The diagram coordinates will be saved into the corresponding properties of the database, overwriting the existing ones. Do you want to do this?</translation>
-    </message>
-    <message>
-        <source>Vicinity diagram</source>
-        <translation>Vicinity diagram</translation>
-    </message>
-    <message>
-        <source>No buses were found associated with the substation {substation_name}</source>
-        <translation>No buses were found associated with the substation {substation_name}</translation>
-    </message>
-    <message>
-        <source>No buses were found associated with the substations</source>
-        <translation>No buses were found associated with the substations</translation>
-    </message>
-    <message>
         <source>Rotation angle (degrees)</source>
         <translation>Rotation angle (degrees)</translation>
     </message>
     <message>
-        <source>Set the expansion level from {bus_name}</source>
-        <translation>Set the expansion level from {bus_name}</translation>
+        <source>Set as current scenario</source>
+        <translation>Ezarri uneko eszenatoki gisa</translation>
     </message>
     <message>
-        <source>Unrecognized option {option_name}</source>
-        <translation>Unrecognized option {option_name}</translation>
+        <source>There are no time series.</source>
+        <translation>Ardura ez da.</translation>
     </message>
     <message>
-        <source> only has values for the snapshot</source>
-        <translation>snapshot-eko balioak만 ditu</translation>
+        <source>Add Child Scenario</source>
+        <translation>Senario Aldakakoa Batu</translation>
     </message>
     <message>
-        <source>No NTC time series values to show :/</source>
-        <translation>Goi NTC-ko eboluzio-serieko balioak erakusteko :/</translation>
+        <source>Add selected to contingency</source>
+        <translation>Aukeratu kontingentziaari gehitu</translation>
     </message>
     <message>
-        <source>No OPF time series values to show :/</source>
-        <translation>Goi OPF-ko eboluzio-serieko balioak erakusteko :/</translation>
+        <source>Add selected to investment</source>
+        <translation>Aukeratu inbertsioari gehitu</translation>
     </message>
     <message>
-        <source>No contingencies to show :/</source>
-        <translation>Goi ekitazioak erakusteko :/</translation>
-    </message>
-    <message>
-        <source>No contingency time series values to show :/</source>
-        <translation>Goi ekitazio-serieko balioak erakusteko :/</translation>
-    </message>
-    <message>
-        <source>No continuation power flow values to show :/</source>
-        <translation>Goi jarraitzeko potentzia-errosko balioak erakusteko :/</translation>
-    </message>
-    <message>
-        <source>No linear analysis time series values to show :/</source>
-        <translation>Goi lineako eboluzio-serieko balioak erakusteko :/</translation>
-    </message>
-    <message>
-        <source>No nodal capacity time series values to show :/</source>
-        <translation>Goi nodalak kapasitate-serieko balioak erakusteko :/</translation>
-    </message>
-    <message>
-        <source>No stochastic power flow values to show :/</source>
-        <translation>Goi stokastiko potentzia-errosko balioak erakusteko :/</translation>
-    </message>
-    <message>
-        <source>No time series values to show :/</source>
-        <translation>Goi eboluzio-serieko balioak erakusteko :/</translation>
-    </message>
-    <message>
-        <source>does not have values for the snapshot</source>
-        <translation>snapshot-eko balioak ez ditu</translation>
-    </message>
-    <message>
-        <source>only has values for the snapshot</source>
-        <translation>snapshot-eko balioak만 ditu</translation>
+        <source>Add selected to remedial action</source>
+        <translation>Aukeratu eragile ekakariari gehitu</translation>
     </message>
     <message>
         <source>Are you sure that you want to delete folder &apos;{0}&apos; and all its contents?</source>
-        <translation>Zure dosierrak &apos;{0}&apos; eta guztiac konpainatzeko ziurtatu zara?</translation>
+        <translation>Zure ziurtasunez dagozu &apos;{0}&apos; dosiera eta baten dena bete nahi duzu?</translation>
+    </message>
+    <message>
+        <source>Cannot group: no buses have the selected association.</source>
+        <translation>Txantzaratu nahi ez da: busak ez dute lotura aukeratua.</translation>
+    </message>
+    <message>
+        <source>Cannot group: the selected category has no database entries.</source>
+        <translation>Txantzar nahi ez da: kategoria hautatua ez du databaseko erregistroak.</translation>
+    </message>
+    <message>
+        <source>Commit Scenario</source>
+        <translation>Zigilatzen Senarioa</translation>
+    </message>
+    <message>
+        <source>Consolidate diagram coordinates into the DB</source>
+        <translation>Koordinatako diagrama konsolidatzea DB-an</translation>
+    </message>
+    <message>
+        <source>Duplicate diagram</source>
+        <translation>Diagramaak doblatzea</translation>
+    </message>
+    <message>
+        <source>Enter scenario name:</source>
+        <translation>Szenarioaren izena sartu:</translation>
+    </message>
+    <message>
+        <source>Failed to merge child scenarios</source>
+        <translation>Huli senarioak konbiratzeko saioa</translation>
+    </message>
+    <message>
+        <source>Failed to remove scenario</source>
+        <translation>Senario bat bete nahi izana</translation>
     </message>
     <message>
         <source>Folder name:</source>
         <translation>Dosieraren izena:</translation>
     </message>
     <message>
+        <source>Group buses by:</source>
+        <translation>Busak txantzaraz:</translation>
+    </message>
+    <message>
+        <source>Grouped schematic</source>
+        <translation>Esquema txantzaratua</translation>
+    </message>
+    <message>
+        <source>Invalid parent scenario selected</source>
+        <translation>Senario ama egokia hautatua</translation>
+    </message>
+    <message>
+        <source>Invalid scenario selected</source>
+        <translation>Senario egokia hautatua</translation>
+    </message>
+    <message>
+        <source>Merge Children</source>
+        <translation>Huliak konbiratu</translation>
+    </message>
+    <message>
+        <source>Merge {child_count} child scenario(s) into &apos;{scenario_name}&apos;?
+
+This will remove the direct child scenarios after their changes are applied.</source>
+        <translation>Konbiratu {child_count} senario huli &apos;{scenario_name}&apos;an?
+
+Horrek ez duantzat senario huli zuzenak bete honek aplikatuta.</translation>
+    </message>
+    <message>
         <source>New Folder</source>
-        <translation>Dosierra Berrea</translation>
+        <translation>Dosier berria</translation>
     </message>
     <message>
         <source>New folder</source>
-        <translation>Dosierra berria</translation>
+        <translation>Dosier berria</translation>
     </message>
     <message>
-        <source>Rename</source>
-        <translation>Izena daida</translation>
+        <source>New schematic from substation</source>
+        <translation>Subestazioatik sortutako esquema berria</translation>
+    </message>
+    <message>
+        <source>No buses have the selected grouping association.</source>
+        <translation>Hautatutako txantzarazko lotura ez zaio busak.</translation>
+    </message>
+    <message>
+        <source>No buses were found associated with the substation {substation_name}</source>
+        <translation>Subestazio {substation_name}arekin lotutako busak ez dira aurkitu.</translation>
+    </message>
+    <message>
+        <source>No buses were found associated with the substations</source>
+        <translation>Subestazioekin lotutako busak ez dira aurkitu.</translation>
+    </message>
+    <message>
+        <source>No grouping</source>
+        <translation>Txantzarazko lotura ez</translation>
+    </message>
+    <message>
+        <source>No substations selected. Please select some substations</source>
+        <translation>Subestazio ez dira hautatu. Mesedidasu subestazio batzuk hautatu.</translation>
+    </message>
+    <message>
+        <source>Only the current scenario can be committed. Activate it first.</source>
+        <translation>Orokar senarioa soilik zigilatzea posible da. Lehenaktua aktibatu.</translation>
+    </message>
+    <message>
+        <source>Please select a parent scenario first</source>
+        <translation>Mesedidasu lehen senario ama bat hautatu</translation>
+    </message>
+    <message>
+        <source>Please select a scenario to commit</source>
+        <translation>Mesedidasu zigilatzeko senario bat hautatu</translation>
+    </message>
+    <message>
+        <source>Please select a scenario to merge into</source>
+        <translation>Mesedidasu konbiratzeko senario bat hautatu</translation>
+    </message>
+    <message>
+        <source>Please select a scenario to remove</source>
+        <translation>Mesedidasu bete nahi izana senario bat hautatu</translation>
+    </message>
+    <message>
+        <source>Please select a scenario to rename</source>
+        <translation>Mesedidasu izena aldatzeko senario bat hautatu</translation>
+    </message>
+    <message>
+        <source>Please select a scenario to set as current</source>
+        <translation>Mesedidasu orokarra izateko senario bat hautatu</translation>
+    </message>
+    <message>
+        <source>Remove Scenario</source>
+        <translation>Senario bat bete nahi izana</translation>
+    </message>
+    <message>
+        <source>Remove diagram</source>
+        <translation>Diagrama bat bete nahi izana</translation>
+    </message>
+    <message>
+        <source>Rename Scenario</source>
+        <translation>Senarioaren izena aldatzea</translation>
+    </message>
+    <message>
+        <source>Reset diagram coordinates using the DB</source>
+        <translation>Diagramako koordinatak DB-an erabiliz berresetzea</translation>
+    </message>
+    <message>
+        <source>Save image file</source>
+        <translation>Imago arreta egitura</translation>
+    </message>
+    <message>
+        <source>Save video file</source>
+        <translation>Bideo arreta egitura</translation>
+    </message>
+    <message>
+        <source>Scenario name cannot be empty</source>
+        <translation>Senarioaren izena ez da joan</translation>
+    </message>
+    <message>
+        <source>Select a time series simulation to record a video.</source>
+        <translation>Bideoarekin erregistroatzeko eonek serieko simulazio bat hautatu.</translation>
+    </message>
+    <message>
+        <source>Select a valid diagram</source>
+        <translation>Diagrama egokia hautatu</translation>
+    </message>
+    <message>
+        <source>Select some cells</source>
+        <translation>Selula batzuk hautatu</translation>
+    </message>
+    <message>
+        <source>Select some elements in the schematic first</source>
+        <translation>Lehenik esquemaan elementu batzuk hautatu</translation>
+    </message>
+    <message>
+        <source>Select the expansion level</source>
+        <translation>Ireki-maila hautatu</translation>
+    </message>
+    <message>
+        <source>Set Current Scenario</source>
+        <translation>Orokar Senarioa ezarri</translation>
+    </message>
+    <message>
+        <source>Set the expansion level from {bus_name}</source>
+        <translation>Ireki-maila {bus_name}etik ezarri</translation>
+    </message>
+    <message>
+        <source>Substations schematic</source>
+        <translation>Subestazioen esquemaak</translation>
+    </message>
+    <message>
+        <source>The current diagram cannot be automatically layed out</source>
+        <translation>Diagrama orokarra otomatikoki egitura ez da ezingo.</translation>
+    </message>
+    <message>
+        <source>The diagram coordinates will be reset to its database values. Do you want to do this?</source>
+        <translation>Diagramako koordinatak bere databaseko baloreetara berresetuko dira. Funtsionatu hau?</translation>
+    </message>
+    <message>
+        <source>The diagram coordinates will be saved into the corresponding properties of the database, overwriting the existing ones. Do you want to do this?</source>
+        <translation>Diagramako koordinatak databasearen eigidun buruzko baloreetan itxurti utzi, egoera dagoen baloreak itxurti utzi. Funtsionatu hau?</translation>
+    </message>
+    <message>
+        <source>Type to search in the current diagram</source>
+        <translation>Eskateko egiteko diagrama orokarran</translation>
+    </message>
+    <message>
+        <source>Unrecognized option {option_name}</source>
+        <translation>Opzio ez egokia: {option_name}</translation>
+    </message>
+    <message>
+        <source>Vicinity diagram</source>
+        <translation>Diagrama proksimitatekoa</translation>
+    </message>
+    <message>
+        <source>Wait until the running operations finish before changing scenario.</source>
+        <translation>Itxarotela neurriak amaitu arte, senarioa aldatu baino leugena.</translation>
     </message>
 </context>
 <context>
@@ -2888,97 +4748,105 @@ Are you sure?</translation>
         <translation>Datu puntuen araberako definizioa</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="131"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="166"/>
         <source>Bus longitude</source>
         <translation>Autobusaren longitudea</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="206"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="245"/>
         <source>Load file</source>
         <translation>Kargatu fitxategia</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="115"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="150"/>
         <location filename="../SubstationDesigner/substation_designer_gui.ui" line="133"/>
         <source>Name</source>
         <translation>Izena</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="165"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="200"/>
         <source>Bus y position</source>
         <translation>Autobusa eta posizioa</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="98"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="133"/>
         <location filename="../SubstationDesigner/substation_designer_gui.ui" line="40"/>
         <source>Code</source>
         <translation>Kodea</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="70"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="39"/>
+        <source>Bus Coordinates Import</source>
+        <translation>Koordinatibako Importazioa</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="105"/>
         <source>Buses</source>
         <translation>Busak</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="75"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="110"/>
         <source>Substations</source>
         <translation>Subestantsioak</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="80"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="115"/>
         <source>Injections</source>
         <translation>Injekzioak</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="108"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="143"/>
         <source>Target</source>
         <translation>Helburua</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="141"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="176"/>
         <source>Also update associated buses latitude and longitude</source>
         <translation>Bus erakundetako latitudea eta longitudea ere eguneratu</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="155"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="190"/>
         <source>Match method:</source>
         <translation>Urateko metodoa:</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="179"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="214"/>
         <source>Bus latitude</source>
         <translation>Autobusaren latitudea</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="186"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="221"/>
         <source>Bus x position</source>
         <translation>Bus x posizioa</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="367"/>
+        <source>Import</source>
+        <translation>Inportatu</translation>
     </message>
     <message>
         <source>Match mathod:</source>
         <translation type="vanished">Lotura matematikoa:</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="172"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="207"/>
         <source>Assigning magnitudes</source>
         <translation>Magnitudeak esleitzea</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="282"/>
         <location filename="../FileDialogues/ProfilesInput/profiles_from_data_gui.ui" line="390"/>
         <source>Do it!</source>
         <translation>Egin ezazu!</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="288"/>
         <location filename="../FileDialogues/ProfilesInput/profiles_from_data_gui.ui" line="396"/>
         <location filename="../FileDialogues/ProfilesInput/profiles_from_models_gui.ui" line="180"/>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="233"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="276"/>
         <source>Accept</source>
         <translation>Onartu</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="299"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="317"/>
         <source>Match</source>
         <translation>Partidua</translation>
     </message>
@@ -3150,48 +5018,48 @@ Are you sure?</translation>
         <translation>Sarearen hedapen prozedurala</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="55"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="83"/>
         <source>Procedural grid method</source>
         <translation>Sarearen metodo prozedurazkoa</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="65"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="97"/>
         <source>Substation to connect</source>
         <translation>Konektatzeko azpiestazioa</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="75"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="114"/>
         <source> Substations</source>
         <translation> Azpiestazioak</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="91"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="130"/>
         <source>Compute the N closest candiate substations</source>
         <translation>Kalkulatu hurbilen dauden N azpiestazioak</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="94"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="133"/>
         <source>Get candiates</source>
         <translation>Lortu hautagaiak</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="101"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="140"/>
         <source>Connection substation candidates</source>
         <translation>Konexio-azpiestazio hautagaiak</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="108"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="147"/>
         <source>List of subations that can be connected to the selected substations</source>
         <translation>Hautatutako azpiestazioetara konektatu daitezkeen azpiestazioen zerrenda</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="197"/>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="200"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="240"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="243"/>
         <source>Preview</source>
         <translation>Aurrebista</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="230"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="273"/>
         <source>Create Grid</source>
         <translation>Sortu sareta</translation>
     </message>
@@ -3291,6 +5159,25 @@ Are you sure?</translation>
         <location filename="../SystemScaler/system_scaler_ui.ui" line="174"/>
         <source>Plot the proposed scaling</source>
         <translation>Marraztu proposatutako eskalatzea</translation>
+    </message>
+</context>
+<context>
+    <name>DpxImportDialogue</name>
+    <message>
+        <source>DPX (*.dpx *.DPX)</source>
+        <translation>DPX (*.dpx *.DPX)</translation>
+    </message>
+    <message>
+        <source>DPX Import</source>
+        <translation>DPX Importazioa</translation>
+    </message>
+    <message>
+        <source>Import a DPX file into VeraGrid.</source>
+        <translation>Importatu DPX adierazki bat VeraGrid-era.</translation>
+    </message>
+    <message>
+        <source>Select a DPX file first.</source>
+        <translation>Aukeratu DPX adierazki bat lehenago.</translation>
     </message>
 </context>
 <context>
@@ -3503,6 +5390,46 @@ Referentzia: {status}</translation>
         <source>variables: {variable_names}</source>
         <translation>bariabeak: {variable_names}</translation>
     </message>
+    <message>
+        <source>Export user symbolic block models</source>
+        <translation>Erakutsi erabiltzaile sinboliko bloke modeloak</translation>
+    </message>
+    <message>
+        <source>Exported one user symbolic model containing {count} block(s).</source>
+        <translation>Erakutsi zituen erabiltzaile sinboliko modelo bat, {count} bloke barne.</translation>
+    </message>
+    <message>
+        <source>Select at least one reusable block to export.</source>
+        <translation>Erakutzeko azken azken bloke bat aukeratu.</translation>
+    </message>
+    <message>
+        <source>The selected models could not be exported: {message}</source>
+        <translation>Modeloak aukeratutakoak erakutsi nahi ez dituzte: {message}</translation>
+    </message>
+    <message>
+        <source>User symbolic templates require an RMS or EMT editor.</source>
+        <translation>Erabiltzaile sinboliko plantillaak RMS edo EMT editore bat eskatzen dute.</translation>
+    </message>
+    <message>
+        <source>VeraGrid user block archives (*.vgblock)</source>
+        <translation>VeraGrid erabiltzaile bloke arkiva (*.vgblock)</translation>
+    </message>
+    <message>
+        <source>The selected measurement cannot be built from the available bus and power variables.</source>
+        <translation>Neurritutako neurmesketaa disponibide bus eta potentza variabileetatik ez da ezinteko.</translation>
+    </message>
+    <message>
+        <source>Input and output ports can only be added inside a block</source>
+        <translation>Ingizko eta itxotako portaak bloke batean doa irekatu da.</translation>
+    </message>
+    <message>
+        <source>The ports of this block are defined by its network terminals</source>
+        <translation>Blokeen portaak bere terminal-retearekin definituak dira</translation>
+    </message>
+    <message>
+        <source>{port_name} is used by the equations of this block. Remove it from the equations first.</source>
+        <translation>{port_name} erabiltzen da bloke honek eginezko ekuazioetan. Lehenago ezabatu ekuazioetatik.</translation>
+    </message>
 </context>
 <context>
     <name>DynamicBlockPropertiesDialog</name>
@@ -3659,7 +5586,17 @@ Referentzia: {status}</translation>
         <translation>LaTeX iturria</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="529"/>
+        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="455"/>
+        <source>Interconnections</source>
+        <translation>Interkonexioak</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="461"/>
+        <source>Devices whose Interconnection out blocks receive the variables published by this block. Read from the models stored in the grid.</source>
+        <translation>Interkonexioak izaten dituzten blokeak, bloke honek itxotako zenbatek jasotzen dituzte. Sarendiki dagoen modeloetatik irakurri.</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="572"/>
         <source>Accept changes</source>
         <translation>Aldaketak onartu</translation>
     </message>
@@ -3841,7 +5778,7 @@ Referentzia: {status}</translation>
         <translation type="vanished">Online bloke dokumentazioa sistema-browserrean ireki daiteko.</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="457"/>
+        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="500"/>
         <source>These settings contain structured data used to regenerate the block. Edit sequences with valid Python tuple/list syntax.</source>
         <translation>Ezaugarri hauek blokea berriro sortzeko erabiltzen den egoera datuak dituzte. Sekuentziak Python tuple/list sintaxis legearekin editatu.</translation>
     </message>
@@ -3916,7 +5853,7 @@ Referentzia: {status}</translation>
         <translation type="vanished">Python kodea eta LaTeX renderatzeko tresna erakustea edo isgauztu</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="451"/>
+        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="494"/>
         <source>Special configuration</source>
         <translation>Konfigurazio zehatza</translation>
     </message>
@@ -3929,7 +5866,7 @@ Referentzia: {status}</translation>
         <translation>Aukeratu dagoen iruzainaren Python-kode buffer batek ez dago.</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="502"/>
+        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="545"/>
         <source>Validate model</source>
         <translation>Modeloa baliatu</translation>
     </message>
@@ -3976,6 +5913,22 @@ Referentzia: {status}</translation>
     <message>
         <source>Manufacturer model bindings are read-only in Block Properties.</source>
         <translation>Modelo fabrikako burutak Blokaren Eigimietan irakurri-oa da.</translation>
+    </message>
+    <message>
+        <source>This block has predefined behavior. Its DAE equations can be inspected but not edited because changing them would alter the meaning of the block.</source>
+        <translation>Hiruak honek kirolak aurre-nehdatuak ditu. Bere DAE ekuazioak ikus dezake, baina ez da ezingo, roloveraguneak aldatzea blokearen esanahiak aldatuko baitio.</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Laguntzailea</translation>
+    </message>
+    <message>
+        <source>Not received by any device</source>
+        <translation>Ez du ezuruan jasotako</translation>
+    </message>
+    <message>
+        <source>Published variable</source>
+        <translation>Itxotako zenbatea</translation>
     </message>
 </context>
 <context>
@@ -4056,6 +6009,21 @@ Referentzia: {status}</translation>
     <message>
         <source>Type</source>
         <translation>Tipoa</translation>
+    </message>
+</context>
+<context>
+    <name>DynamicEditorTab</name>
+    <message>
+        <source>Generate internal block diagram?</source>
+        <translation>Sinergiaren bloke diagrama artean sortu?</translation>
+    </message>
+    <message>
+        <source>No internal block structure exists for this block. VeraGrid must decompose its DAE equations into an automatically generated network of operation blocks before opening it. The model behavior will remain unchanged, but the original equation organization and formatting will be lost. This action cannot be undone within the current editing session.
+
+Do you want to continue?</source>
+        <translation>Hitzak blokean bloke artean ezin dago. VeraGrid-ek, irekitu baino lehen, bere DAE mailak funtzionamendu blokeen rete otomatikoki sortu batean desagertu behar ditu. Modeloaren kirolak ez dira aldatu, baina mailak originalak eta formatak galdoha. Honeko ekaketa ez da ezinbesteko editazio sesioan.
+
+Jarri nahi duzu?</translation>
     </message>
 </context>
 <context>
@@ -5076,6 +7044,181 @@ Referentzia: {status}</translation>
     </message>
 </context>
 <context>
+    <name>EmtSettingsWidget</name>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="122"/>
+        <source>EMT</source>
+        <translation>EMT</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="169"/>
+        <location filename="../Settings/emt_settings_ui.ui" line="303"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Simulaziorako hasierako denbora. &lt;/p&gt;&lt;p&gt;Praktikan, irtenbide arazoak moteltzeko erabiltzen da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="172"/>
+        <location filename="../Settings/emt_settings_ui.ui" line="306"/>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="194"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Metodoaren errore-tolerantzia&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="197"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="213"/>
+        <source>Problem</source>
+        <translation>Problema</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="220"/>
+        <source>Tolerance</source>
+        <translation>Tolerantzia</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="236"/>
+        <location filename="../Settings/emt_settings_ui.ui" line="240"/>
+        <source>trapezoid</source>
+        <translation>trapezioa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="245"/>
+        <source>implicit euler</source>
+        <translation>euler inplizitua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="250"/>
+        <source>bdf2</source>
+        <translation>bdf2</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="261"/>
+        <source>Solver</source>
+        <translation>Ebazlea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="268"/>
+        <source>Integration</source>
+        <translation>Integrazioa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="275"/>
+        <source>Simulation time</source>
+        <translation>Simulazio denbora</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="282"/>
+        <source>Time step</source>
+        <translation>Denbora pausoa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="290"/>
+        <source>standard</source>
+        <translation>standard</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="295"/>
+        <source>vectorized</source>
+        <translation>vetoreatua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="328"/>
+        <source>Initialization</source>
+        <translation>Hasieratzea</translation>
+    </message>
+</context>
+<context>
+    <name>EmtSmallSignalSettingsWidget</name>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="97"/>
+        <source>EMT Small-Signal</source>
+        <translation>EMT Seinale Txikia</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="172"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Subspace build type. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Subespazioaren egoera. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="175"/>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="179"/>
+        <source>Arnoldi</source>
+        <translation>Arnoldi</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="184"/>
+        <source>Hybrid Arnoldi</source>
+        <translation>Hybrid Arnoldi</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="192"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Simulaziorako hasierako denbora. &lt;/p&gt;&lt;p&gt;Praktikan, irtenbide arazoak moteltzeko erabiltzen da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="195"/>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="258"/>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="217"/>
+        <source>Build type</source>
+        <translation>Egoera</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="224"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of modes.&lt;br/&gt;If zero, all modes are included and the calculation is done using dense matrices.&lt;br/&gt;If a number of modes greater than zero is given the calculation is sparse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Modu kopurua.&lt;br/&gt;Zero bada, modu guztiak sartzen dira eta kalkulua matrize trinkoak erabiliz egiten da.&lt;br/&gt;Zero baino modu kopuru handiagoa ematen bada kalkulua eskasa da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="234"/>
+        <source>Target period</source>
+        <translation>Periodo iraunkorra</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="241"/>
+        <source>Assessment time</source>
+        <translation>Ebaluazio denbora</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="248"/>
+        <source>Modes</source>
+        <translation>Moduak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="255"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Period of the periodic orbit. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Periodo orbitako periodikoa. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>EpcImportDialogue</name>
+    <message>
+        <source>GE PSLF EPC (*.epc *.EPC)</source>
+        <translation>GE PSLF EPC (*.epc *.EPC)</translation>
+    </message>
+    <message>
+        <source>GE PSLF EPC Import</source>
+        <translation>GE PSLF EPC Importazioa</translation>
+    </message>
+    <message>
+        <source>Import a General Electric PSLF EPC file into VeraGrid.</source>
+        <translation>Importatu General Electric PSLF EPC adierazki bat VeraGrid-era.</translation>
+    </message>
+    <message>
+        <source>Select a GE PSLF EPC file first.</source>
+        <translation>Aurrituz GE PSLF EPC arreta bat aukeratu.</translation>
+    </message>
+</context>
+<context>
     <name>EquationLatexModel</name>
     <message>
         <source>Equation</source>
@@ -5087,11 +7230,84 @@ Referentzia: {status}</translation>
     </message>
 </context>
 <context>
+    <name>EurostagImportDialogue</name>
+    <message>
+        <source>Eurostag Import</source>
+        <translation>Eurostag Importazioa</translation>
+    </message>
+    <message>
+        <source>Eurostag dynamic data (*.dta *.DTA)</source>
+        <translation>Eurostag dinamikoak (*.dta *.DTA)</translation>
+    </message>
+    <message>
+        <source>Eurostag network (*.ech *.ECH)</source>
+        <translation>Eurostag reteak (*.ech *.ECH)</translation>
+    </message>
+    <message>
+        <source>Select Eurostag dynamic data</source>
+        <translation>Eurostag dinamikoak aukeratu</translation>
+    </message>
+    <message>
+        <source>Select Eurostag network</source>
+        <translation>Eurostag retea aukeratu</translation>
+    </message>
+    <message>
+        <source>Select one .ech file and one .dta file.</source>
+        <translation>Aukeratu .ech arreta bat eta .dta arreta bat.</translation>
+    </message>
+    <message>
+        <source>Select the Eurostag network (.ech) and dynamic (.dta) files.</source>
+        <translation>Aukeratu Eurostag retea (.ech) eta dinamikoak (.dta) arretaak.</translation>
+    </message>
+</context>
+<context>
+    <name>ExcelExportDialogue</name>
+    <message>
+        <source>Excel (*.xlsx)</source>
+        <translation>Excel (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Export the active circuit to a VeraGrid Excel workbook (.xlsx).</source>
+        <translation>Ekportatu arreta aktiboa VeraGrid Excel liburketara (.xlsx).</translation>
+    </message>
+    <message>
+        <source>Microsoft Excel Export</source>
+        <translation>Microsoft Excel Ekportazioa</translation>
+    </message>
+</context>
+<context>
+    <name>ExcelImportDialogue</name>
+    <message>
+        <source>Excel (*.xlsx *.xls)</source>
+        <translation>Excel (*.xlsx *.xls)</translation>
+    </message>
+    <message>
+        <source>Import a VeraGrid Excel workbook (.xlsx, .xls) into VeraGrid.</source>
+        <translation>Importatu VeraGrid Excel liburketara (.xlsx, .xls) VeraGrid-an.</translation>
+    </message>
+    <message>
+        <source>Microsoft Excel Import</source>
+        <translation>Microsoft Excel Importazioa</translation>
+    </message>
+    <message>
+        <source>Select an Excel file first.</source>
+        <translation>Aukeratu Excel arreta bat lehenago.</translation>
+    </message>
+</context>
+<context>
     <name>ExcelSelectionDialog</name>
     <message>
         <location filename="../FileDialogues/ProfilesInput/excel_sheet_selection.ui" line="20"/>
         <source>Excel sheet selection</source>
         <translation>Excel orrien hautaketa</translation>
+    </message>
+</context>
+<context>
+    <name>ExportShell</name>
+    <message>
+        <location filename="../FileDialogues/export_shell_ui.ui" line="14"/>
+        <source>Export</source>
+        <translation>Esportatu</translation>
     </message>
 </context>
 <context>
@@ -5149,6 +7365,85 @@ prozesatzeko formatu espero denak aukeratu</translation>
     <message>
         <source>Convert fluid path</source>
         <translation>Fluid path konvertiatu</translation>
+    </message>
+</context>
+<context>
+    <name>FmuImportDialogue</name>
+    <message>
+        <source>Could not import {file}: {error}</source>
+        <translation>Importatu nahi ez da {file}: {error}</translation>
+    </message>
+    <message>
+        <source>Could not inspect FMU: {error}</source>
+        <translation>FMU-a ikusko nahi ez da: {error}</translation>
+    </message>
+    <message>
+        <source>FMU Model Import</source>
+        <translation>FMU Modelo Importazioa</translation>
+    </message>
+    <message>
+        <source>FMUs and libraries (*.fmu *.FMU *.so *.SO *.dll *.DLL *.dylib *.DYLIB)</source>
+        <translation>FMUak eta bibliotekak (*.fmu *.FMU *.so *.SO *.dll *.DLL *.dylib *.DYLIB)</translation>
+    </message>
+    <message>
+        <source>More than one library matches the same FMU platform.</source>
+        <translation>Biblioteka gehiago bat dago istron FMU plataformaarekin.</translation>
+    </message>
+    <message>
+        <source>Select FMU archives and optional matching libraries (.so, .dll, .dylib). Paired archives are stored in VeraGrid&apos;s data folder and referenced by the project.</source>
+        <translation>Aukeratu FMU arkivoak eta bibliotekak aukeratuak lotutakoak (.so, .dll, .dylib). Arkivo biak lotutakoak VeraGrid-aren data maizkanan dago eta proiektuan referentziatzen dira.</translation>
+    </message>
+    <message>
+        <source>Select FMUs and libraries</source>
+        <translation>Aukeratu FMUak eta bibliotekak</translation>
+    </message>
+    <message>
+        <source>Select an FMU file first.</source>
+        <translation>Aukeratu FMU arreta bat lehenago.</translation>
+    </message>
+    <message>
+        <source>Select an FMU for each library.</source>
+        <translation>Aukeratu FMU bat biblioteka bakoitzako.</translation>
+    </message>
+    <message>
+        <source>The FMU model identifier is invalid.</source>
+        <translation>FMU modelo identifikadorea ez da balioa.</translation>
+    </message>
+    <message>
+        <source>The library name must identify one FMU interface.</source>
+        <translation>Bibliotekaren izena FMU interfaze bat identifikatu behar du.</translation>
+    </message>
+    <message>
+        <source>The selected Linux library is not a valid ELF file.</source>
+        <translation>Aukertutako Linux biblioteka ELF arreta balioa ez da.</translation>
+    </message>
+    <message>
+        <source>The selected macOS library has an invalid Mach-O header.</source>
+        <translation>Aukertutako macOS bibliotekak Mach-O header ez balioa du.</translation>
+    </message>
+    <message>
+        <source>The universal macOS library has an invalid architecture table.</source>
+        <translation>macOS biblioteka unibertsala berriarkitektura taula ez balioa du.</translation>
+    </message>
+    <message>
+        <source>Unsupported Linux library architecture.</source>
+        <translation>Linux biblioteka berriarkitektura ez babestuta.</translation>
+    </message>
+    <message>
+        <source>Unsupported Windows library architecture.</source>
+        <translation>Windows biblioteka berriarkitektura ez babestuta.</translation>
+    </message>
+    <message>
+        <source>Unsupported library type.</source>
+        <translation>Biblioteka mota ez babestuta.</translation>
+    </message>
+    <message>
+        <source>Unsupported macOS library architecture.</source>
+        <translation>macOS biblioteka berriarkitektura ez babestuta.</translation>
+    </message>
+    <message>
+        <source>{file} must match exactly one FMU name or model identifier.</source>
+        <translation>{file} izena edo modelo identifikadorea FMU batarekin eginez lotu behar da.</translation>
     </message>
 </context>
 <context>
@@ -5265,6 +7560,328 @@ prozesatzeko formatu espero denak aukeratu</translation>
     <message>
         <source>Initial numeric value</source>
         <translation type="vanished">Balio numeriko inguruko</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CimDialogue/cim_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/ComponentCatalogueImportDialogue/component_catalogue_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/ContingenciesImportDialogue/contingencies_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/DeltaDialogue/delta_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/DpxDialogue/dpx_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/EpcDialogue/epc_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/EurostagDialogue/eurostag_import_gui.ui" line="96"/>
+        <location filename="../FileDialogues/EurostagDialogue/eurostag_import_gui.ui" line="123"/>
+        <location filename="../FileDialogues/ExcelDialogue/excel_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/ExcelDialogue/excel_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/H5Dialogue/h5_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/H5Dialogue/h5_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/IidmDialogue/iidm_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/JsonDialogue/json_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/JsonDialogue/json_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/MatpowerDialogue/matpower_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/OpenDssDialogue/opendss_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/PandapowerDialogue/pandapower_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/PgmDialogue/pgm_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="96"/>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="123"/>
+        <location filename="../FileDialogues/PwfDialogue/pwf_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/PypsaDialogue/pypsa_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/ScenarioDialogue/scenario_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/SqliteDialogue/sqlite_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/SqliteDialogue/sqlite_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/UcteDialogue/ucte_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/VeraGridDialogue/veragrid_import_gui.ui" line="92"/>
+        <source>Browse...</source>
+        <translation>Arakatu...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CimDialogue/cim_export_gui.ui" line="93"/>
+        <location filename="../FileDialogues/ExcelDialogue/excel_export_gui.ui" line="93"/>
+        <location filename="../FileDialogues/H5Dialogue/h5_export_gui.ui" line="93"/>
+        <location filename="../FileDialogues/JsonDialogue/json_export_gui.ui" line="93"/>
+        <location filename="../FileDialogues/PgmDialogue/pgm_export_gui.ui" line="93"/>
+        <location filename="../FileDialogues/ScenarioDialogue/scenario_export_gui.ui" line="93"/>
+        <location filename="../FileDialogues/SqliteDialogue/sqlite_export_gui.ui" line="93"/>
+        <source>Export</source>
+        <translation>Esportatu</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CimDialogue/cim_import_gui.ui" line="96"/>
+        <location filename="../FileDialogues/FmuImportDialogue/fmu_import_gui.ui" line="96"/>
+        <location filename="../FileDialogues/NativeDllImportDialogue/native_dll_import_gui.ui" line="96"/>
+        <location filename="../FileDialogues/SymbolicBlocksImportDialogue/symbolic_blocks_import_gui.ui" line="96"/>
+        <source>Add files...</source>
+        <translation>Fitxak gehitu...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CimDialogue/cim_import_gui.ui" line="107"/>
+        <location filename="../FileDialogues/FmuImportDialogue/fmu_import_gui.ui" line="107"/>
+        <location filename="../FileDialogues/NativeDllImportDialogue/native_dll_import_gui.ui" line="107"/>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="137"/>
+        <location filename="../FileDialogues/SymbolicBlocksImportDialogue/symbolic_blocks_import_gui.ui" line="107"/>
+        <source>Clear</source>
+        <translation>Garbi</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CimDialogue/cim_import_gui.ui" line="117"/>
+        <location filename="../FileDialogues/ComponentCatalogueImportDialogue/component_catalogue_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/ContingenciesImportDialogue/contingencies_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/DeltaDialogue/delta_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/DpxDialogue/dpx_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/EpcDialogue/epc_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/EurostagDialogue/eurostag_import_gui.ui" line="133"/>
+        <location filename="../FileDialogues/ExcelDialogue/excel_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/FmuImportDialogue/fmu_import_gui.ui" line="117"/>
+        <location filename="../FileDialogues/H5Dialogue/h5_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/IidmDialogue/iidm_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/JsonDialogue/json_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/MatpowerDialogue/matpower_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/NativeDllImportDialogue/native_dll_import_gui.ui" line="117"/>
+        <location filename="../FileDialogues/OpenDssDialogue/opendss_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/PandapowerDialogue/pandapower_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="117"/>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="147"/>
+        <location filename="../FileDialogues/PwfDialogue/pwf_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/PypsaDialogue/pypsa_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/SqliteDialogue/sqlite_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/SymbolicBlocksImportDialogue/symbolic_blocks_import_gui.ui" line="117"/>
+        <location filename="../FileDialogues/UcteDialogue/ucte_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/VeraGridDialogue/veragrid_import_gui.ui" line="102"/>
+        <source>Merge into current circuit instead of replacing it</source>
+        <translation>Aldatzea baino, herri-sirkuituan hartzera</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CimDialogue/cim_import_gui.ui" line="156"/>
+        <location filename="../FileDialogues/ComponentCatalogueImportDialogue/component_catalogue_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/ContingenciesImportDialogue/contingencies_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/DeltaDialogue/delta_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/DpxDialogue/dpx_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/EpcDialogue/epc_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/EurostagDialogue/eurostag_import_gui.ui" line="172"/>
+        <location filename="../FileDialogues/ExcelDialogue/excel_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/FmuImportDialogue/fmu_import_gui.ui" line="156"/>
+        <location filename="../FileDialogues/H5Dialogue/h5_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/IidmDialogue/iidm_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/JsonDialogue/json_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/MatpowerDialogue/matpower_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/NativeDllImportDialogue/native_dll_import_gui.ui" line="156"/>
+        <location filename="../FileDialogues/OpenDssDialogue/opendss_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/PandapowerDialogue/pandapower_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="156"/>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="186"/>
+        <location filename="../FileDialogues/PwfDialogue/pwf_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/PypsaDialogue/pypsa_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/SqliteDialogue/sqlite_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/SymbolicBlocksImportDialogue/symbolic_blocks_import_gui.ui" line="156"/>
+        <location filename="../FileDialogues/UcteDialogue/ucte_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/VeraGridDialogue/veragrid_import_gui.ui" line="141"/>
+        <source>Import</source>
+        <translation>Inportatu</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/EurostagDialogue/eurostag_import_gui.ui" line="85"/>
+        <source>Network file (.ech)</source>
+        <translation>Sare-fitxategia (.ech)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/EurostagDialogue/eurostag_import_gui.ui" line="112"/>
+        <source>Dynamic file (.dta)</source>
+        <translation>Dinamiko fitxategia (.dta)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="103"/>
+        <source>Base power (MVA)</source>
+        <translation>Potentzia-basea (MVA)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="105"/>
+        <source>Frequency (Hz)</source>
+        <translation>Frekuentzia (Hz)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="107"/>
+        <source>Profile start time</source>
+        <translation>Profilaren hasierako denbora</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="108"/>
+        <source>yyyy-MM-dd HH:mm:ss</source>
+        <translation>yyyy-MM-dd HH:mm:ss</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="109"/>
+        <source>Profile interval (minutes)</source>
+        <translation>Profilaren arteko intervalua (min)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="85"/>
+        <source>PLEXOS project (.xml, .zip, .xlsx)</source>
+        <translation>PLEXOS proiektua (.xml, .zip, .xlsx)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="112"/>
+        <source>PLEXOS results folder (optional)</source>
+        <translation>PLEXOS emaitzetako dosiera (ops.)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="130"/>
+        <source>Remove the optional results folder</source>
+        <translation>Ezabatu aukerlei emaitzetako dosiera</translation>
+    </message>
+</context>
+<context>
+    <name>FuseDeviceEditor</name>
+    <message>
+        <source>Choose a preset.</source>
+        <translation>Aurreko egoera bat aukeratu.</translation>
+    </message>
+    <message>
+        <source>Time-current curves</source>
+        <translation>Egurdiko-errendimendu kurkumeak</translation>
+    </message>
+</context>
+<context>
+    <name>FuseDeviceEditorForm</name>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="14"/>
+        <source>Protection curves</source>
+        <translation>Protektazio kurbakak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="20"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter increasing rated-current multiples and positive operating times in seconds. &lt;/p&gt;&lt;p&gt;Enter minimum melting and optional total clearing curves. &lt;/p&gt;&lt;p&gt;The total clearing curve must cover the melting curve and cannot be faster. &lt;/p&gt;&lt;p&gt;After melting, the sequence uses the difference between the curves at that current as the clearing interval. &lt;/p&gt;&lt;p&gt;Presets are editable reference curves.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sarrera emango dituzue rated-current multiple izotzak eta goizaneko ekarri-eguneak segundoetan. &lt;/p&gt;&lt;p&gt;Sarrera emango dituzue minimum melting eta total clearing kurbak opzionaleak. &lt;/p&gt;&lt;p&gt;Total clearing kurbakak melting kurbakak ezkutatu behar ditu eta azkarago ez izan daiteke. &lt;/p&gt;&lt;p&gt;Meltingaren ondoren, sekuenziaren erabiltzen du kurbakak arteko diferentzia horren erresputzatzeko arteko intervalarekin. &lt;/p&gt;&lt;p&gt;Presetsak kurbak referentziak editatu daitezke.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="27"/>
+        <source>Minimum melting</source>
+        <translation>Minimum melting</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="32"/>
+        <source>Total clearing</source>
+        <translation>Total clearing</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="44"/>
+        <source>Replace selected curve with preset</source>
+        <translation>Kurbakak aukeratutako presetekin ordezko</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="78"/>
+        <source>Add point</source>
+        <translation>Gehitu puntua</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="85"/>
+        <source>Remove selected</source>
+        <translation>Hau daurreko bete</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="105"/>
+        <source>Apply curves</source>
+        <translation>Kurbakak aplikatu</translation>
+    </message>
+</context>
+<context>
+    <name>GeneralSettingsWidget</name>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="123"/>
+        <source>General settings</source>
+        <translation>General settings</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="213"/>
+        <source>Snapshot time</source>
+        <translation>Argazkiaren denbora</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="227"/>
+        <source>Base power</source>
+        <translation>Oinarrizko potentzia</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="234"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;System frequency&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This only has an effect in the program when computing lines&apos; per-unit impedance from ohm values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Sistemaren maiztasuna&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This only has an effect in the program when computing lines&apos; per-unit impedance from ohm values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="237"/>
+        <source> Hz</source>
+        <translation> Hz</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="256"/>
+        <source>Engine</source>
+        <translation>Motorra</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="263"/>
+        <source>Name of the grid model</source>
+        <translation>Sare-ereduaren izena</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="266"/>
+        <source>Name of the grid</source>
+        <translation>Sarearen izena</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="273"/>
+        <source>Language</source>
+        <translation>Hizkuntza</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="304"/>
+        <source>Frequency</source>
+        <translation>Maiztasuna</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="311"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Base power&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Despite all the bibliography, changing this number to anything other than 100 MVA, might change the meaning of what sensible per-unit voltage are.&lt;/p&gt;&lt;p&gt;So, don&apos;t touch it. To have power in kW, use the option at the loads, geneerators, etc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Oinarrizko potentzia&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Bibliografia guztia izan arren, zenbaki hau 100 MVA ez den beste ezer batera aldatzeak unitateko tentsio zentzudunaren esanahia alda dezake.&lt;/p&gt;&lt;p&gt;Beraz, ez ukitu. To have power in kW, use the option at the loads, geneerators, etc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="314"/>
+        <source> MVA</source>
+        <translation>MVA</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="340"/>
+        <source>Engine to be used when available</source>
+        <translation>Eskuragarri dagoenean erabiltzeko motorra</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="350"/>
+        <source>Grid name</source>
+        <translation>Sarearen izena</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="357"/>
+        <source>Dark mode</source>
+        <translation>Modu iluna</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="364"/>
+        <source>If checked, the results are stored inside the VeraGrid file in a compressed format.</source>
+        <translation>Hautatzen bada, emaitzak VeraGrid fitxategiaren barruan gordetzen dira formatu konprimitu batean.</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="367"/>
+        <source>Save results in .veragrid files</source>
+        <translation>Gorde emaitzak .veragrid fitxategietan</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="374"/>
+        <source>File path</source>
+        <translation>Fitxategiaren bidea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="381"/>
+        <location filename="../Settings/general_settings_ui.ui" line="394"/>
+        <location filename="../Settings/general_settings_ui.ui" line="401"/>
+        <location filename="../Settings/general_settings_ui.ui" line="408"/>
+        <source>...</source>
+        <translation>...</translation>
     </message>
 </context>
 <context>
@@ -5660,6 +8277,222 @@ MAIKOA: Honek altibildaritza eta linea pozizioen bakoitzako mugimenduari kontu d
         <source>Voltage</source>
         <translation>Tentsioa</translation>
     </message>
+    <message>
+        <source>Color substations by...</source>
+        <translation type="vanished">Subestazioak koloreatzeko...</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="130"/>
+        <source>Map settings</source>
+        <translation>Maparen ezarpenak</translation>
+    </message>
+    <message>
+        <source>New schematic from selection</source>
+        <translation>Hautaketaren eskema berria</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="280"/>
+        <source>Reset diagram coordinates to database values</source>
+        <translation>Diagramaren koordenatuak erestableko erregistroko balioak</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="237"/>
+        <source>Center view</source>
+        <translation>Bihar-ikusitza</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="250"/>
+        <source>Color map by association or voltage...</source>
+        <translation>Koloreatu mapa lotura edo talti batez...</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="260"/>
+        <source>Color lines by voltage level</source>
+        <translation>Koloreatu lortak talti altzunean</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="270"/>
+        <source>Consolidate coordinates</source>
+        <translation>Koordenatuak finkatu</translation>
+    </message>
+    <message>
+        <source>Delete selected</source>
+        <translation>Ezabatu hautatutakoa</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="300"/>
+        <source>Record video</source>
+        <translation>Grabatu bideoa</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="290"/>
+        <source>Take picture</source>
+        <translation>Atera argazkia</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="31"/>
+        <source>Library</source>
+        <translation>Liburutegia</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="65"/>
+        <source>Properties</source>
+        <translation>Propietateak</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="211"/>
+        <source>Zoom in</source>
+        <translation>Handitu</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="224"/>
+        <source>Zoom out</source>
+        <translation>Txikiagotu</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="373"/>
+        <source>Color palette</source>
+        <translation>Kolore-paleta</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="380"/>
+        <source>Available results</source>
+        <translation>Available results</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="387"/>
+        <source>Color the grid with the selected study</source>
+        <translation>Margotu sareta hautatutako azterketarekin</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="408"/>
+        <source>Snapshot</source>
+        <translation>Argazkia</translation>
+    </message>
+    <message>
+        <source>Element in use</source>
+        <translation>Elementu erabiltzen ari da</translation>
+    </message>
+    <message>
+        <source>The element is still referenced by: {names}</source>
+        <translation>Elementua oraindik referentziatzen dute: {names}</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="185"/>
+        <source>Automatically scale grid elements</source>
+        <translation>Grid elementuak automatikoki iraunkatzeko</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="240"/>
+        <source>Center view (Ctrl+E)</source>
+        <translation>Isekzioa osoa (Ctrl+E)</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="145"/>
+        <source>Country scale</source>
+        <translation>Herriaren iraunkaketaa</translation>
+    </message>
+    <message>
+        <source>Map actions</source>
+        <translation type="vanished">Mapa ekaketeak</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="135"/>
+        <source>Map tile provider</source>
+        <translation>Mapa tile emaketailea</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="165"/>
+        <source>Municipality scale</source>
+        <translation>Muntutzako iraunkaketaa</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="155"/>
+        <source>Region scale</source>
+        <translation>Komunitateko iraunkaketaa</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="198"/>
+        <source>Show substation names</source>
+        <translation>Subestazioen izenak erakustea</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="175"/>
+        <source>Street scale</source>
+        <translation>Kalearen iraunkaketaa</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="214"/>
+        <source>Zoom in (Ctrl++)</source>
+        <translation>Zoomera (Ctrl++)</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="227"/>
+        <source>Zoom out (Ctrl+-)</source>
+        <translation>Zoom out (Ctrl+-)</translation>
+    </message>
+    <message>
+        <source>An OSM power import is already running.</source>
+        <translation>OSM potentza import bat dago ekin.</translation>
+    </message>
+    <message>
+        <source>Drag on the map to select an area; press Escape to cancel.</source>
+        <translation>Area bat aukeratzeko mapa batean arrastru; taldea ezartzeko Escape tekin saiatu.</translation>
+    </message>
+    <message>
+        <source>Import OSM power infrastructure</source>
+        <translation>Importatu OSM potentza infrastruktura</translation>
+    </message>
+    <message>
+        <source>Importing OSM power infrastructure…</source>
+        <translation>Importatzen ari da OSM potentza infrastruktura…</translation>
+    </message>
+    <message>
+        <source>Island connections and repairs</source>
+        <translation type="vanished">Isla konektakzioak eta bilerak</translation>
+    </message>
+    <message>
+        <source>No mapped devices have a known nominal voltage.</source>
+        <translation>Ez dago ekarri dauden altzune nominal bat jakinarritako azpieentzak.</translation>
+    </message>
+    <message>
+        <source>No mapped lines have a known nominal voltage.</source>
+        <translation>Ez dago ekarri dauden altzune nominal bat jakinarritako lortak.</translation>
+    </message>
+    <message>
+        <source>No power infrastructure was found in the visible area.</source>
+        <translation>Ez da potentza infrastruktura bat aurkitu gaindipuso areaan.</translation>
+    </message>
+    <message>
+        <source>OSM import and repairs</source>
+        <translation type="vanished">OSM importu eta bilerak</translation>
+    </message>
+    <message>
+        <source>OSM power import failed: </source>
+        <translation>OSM potentza importua ezin izan zen:</translation>
+    </message>
+    <message>
+        <source>OSM power import log</source>
+        <translation>OSM potentza importuaren erregistroa</translation>
+    </message>
+    <message>
+        <source>OSM power imported. Equipment is inactive; see the map&apos;s OSM import log for details.</source>
+        <translation>OSM potentza importatu. Ekipamendua inaktibo dago; detalak mapaaren OSM importuaren erregistroan begiratu.</translation>
+    </message>
+    <message>
+        <source>Show OSM import log</source>
+        <translation>Esei OSM importuaren erregistroa</translation>
+    </message>
+    <message>
+        <source>The circuit changed while the OSM import was running.</source>
+        <translation>Zirkuituak aldatu ziren OSM importua ekin bitatu.</translation>
+    </message>
+    <message>
+        <source>West: {0:.4f}  South: {1:.4f}
+East: {2:.4f}  North: {3:.4f}</source>
+        <translation>West: {0:.4f}  South: {1:.4f}
+East: {2:.4f}  North: {3:.4f}</translation>
+    </message>
 </context>
 <context>
     <name>GridMergeDialogue</name>
@@ -5700,6 +8533,180 @@ MAIKOA: Honek altibildaritza eta linea pozizioen bakoitzako mugimenduari kontu d
     </message>
 </context>
 <context>
+    <name>GridReductionSettingsWidget</name>
+    <message>
+        <location filename="../Settings/grid_reduction_settings_ui.ui" line="100"/>
+        <source>Grid reduction</source>
+        <translation>Sarearen murrizketa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/grid_reduction_settings_ui.ui" line="163"/>
+        <source>Select branch types to reduce</source>
+        <translation>Hautatu murrizteko adar motak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/grid_reduction_settings_ui.ui" line="173"/>
+        <source>Filter by r+x under threshold</source>
+        <translation>Iragazi r+x atalasearen azpian</translation>
+    </message>
+    <message>
+        <location filename="../Settings/grid_reduction_settings_ui.ui" line="183"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Exponent of the threshold to use.&lt;/p&gt;&lt;p&gt;threshold = 1x10^-factor&lt;/p&gt;&lt;p&gt;i.e.&lt;/p&gt;&lt;p&gt;factor=3&lt;/p&gt;&lt;p&gt;threshold = 1e-3&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erabili beharreko atalasearen adierazlea.&lt;/p&gt;&lt;p&gt;atalasea = 1x10^-faktorea&lt;/p&gt;&lt;p&gt;hau da.&lt;/p&gt;&lt;p&gt;faktorea=3&lt;/p&gt;&lt;p&gt;atalasea = 1e-3&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/grid_reduction_settings_ui.ui" line="186"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+</context>
+<context>
+    <name>GroupResizeHandle</name>
+    <message>
+        <source>Drag to resize</source>
+        <translation>Bigarazteko arrastru</translation>
+    </message>
+</context>
+<context>
+    <name>GroupingDistanceDialog</name>
+    <message>
+        <source>Automatically group buses</source>
+        <translation>Busak otomatikoki grupoatu</translation>
+    </message>
+    <message>
+        <source>Neighbour distance (schematic units):</source>
+        <translation>Hurbilko alturak (sirkuitikoak):</translation>
+    </message>
+</context>
+<context>
+    <name>H5ExportDialogue</name>
+    <message>
+        <source>Export the active circuit to a VeraGrid HDF5 file (.gch5).</source>
+        <translation>Ekportatu arreta aktiboa VeraGrid HDF5 arreta batara (.gch5).</translation>
+    </message>
+    <message>
+        <source>HDF5 Export</source>
+        <translation>HDF5 Ekportazioa</translation>
+    </message>
+    <message>
+        <source>VeraGrid HDF5 (*.gch5)</source>
+        <translation>VeraGrid HDF5 (*.gch5)</translation>
+    </message>
+</context>
+<context>
+    <name>H5ImportDialogue</name>
+    <message>
+        <source>HDF5 Import</source>
+        <translation>HDF5 Importazioa</translation>
+    </message>
+    <message>
+        <source>Import a VeraGrid HDF5 file (.gch5, .h5) into VeraGrid. Requires PyTables.</source>
+        <translation>Importatu VeraGrid HDF5 arreta bat (.gch5, .h5) VeraGrid-an. PyTables beharrezko da.</translation>
+    </message>
+    <message>
+        <source>Select a VeraGrid HDF5 file first.</source>
+        <translation>Aukeratu VeraGrid HDF5 arreta bat lehenago.</translation>
+    </message>
+    <message>
+        <source>VeraGrid HDF5 (*.gch5 *.GCH5 *.h5 *.H5)</source>
+        <translation>VeraGrid HDF5 (*.gch5 *.GCH5 *.h5 *.H5)</translation>
+    </message>
+</context>
+<context>
+    <name>HarmonicSpectrumEditor</name>
+    <message>
+        <source>Harmonic order</source>
+        <translation>Harmoniaren iraunpena</translation>
+    </message>
+    <message>
+        <source>Harmonic spectrum: </source>
+        <translation>Harmoniaren spektroa:</translation>
+    </message>
+    <message>
+        <source>Invalid spectrum</source>
+        <translation>Spektro ez da balio</translation>
+    </message>
+    <message>
+        <source>Magnitude (pu)</source>
+        <translation>Magnitudea (pu)</translation>
+    </message>
+    <message>
+        <source>Spectrum</source>
+        <translation>Spektroa</translation>
+    </message>
+</context>
+<context>
+    <name>HarmonicSpectrumEditorDialog</name>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="14"/>
+        <source>Harmonic spectrum</source>
+        <translation>Harmonikoen spektroak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="21"/>
+        <source>Order</source>
+        <translation>Ordena</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="26"/>
+        <source>Magnitude (pu)</source>
+        <translation>Magnitudea (pu)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="31"/>
+        <source>Angle (degrees)</source>
+        <translation>Zenbakia (graduak)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="44"/>
+        <source>Add row</source>
+        <translation>Hilabetakoa gehitu</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="58"/>
+        <source>Remove selected rows</source>
+        <translation>Tildatu hilabetzak bete</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="85"/>
+        <source>OK</source>
+        <translation>Ados</translation>
+    </message>
+</context>
+<context>
+    <name>HarmonicsSettingsWidget</name>
+    <message>
+        <location filename="../Settings/harmonics_settings_ui.ui" line="96"/>
+        <source>Harmonics</source>
+        <translation>Harmonics</translation>
+    </message>
+    <message>
+        <location filename="../Settings/harmonics_settings_ui.ui" line="156"/>
+        <source>If selected the harmonic orders will be taken from the harmonic spectra objects assigned to the devices</source>
+        <translation>Selektatuta bada, harmoniko ordenak ezuruan arreta eginako objektuilardan hartuko dira</translation>
+    </message>
+    <message>
+        <location filename="../Settings/harmonics_settings_ui.ui" line="159"/>
+        <source>Use orders from device spectra</source>
+        <translation>Devizko spektroetako ardileak erabili</translation>
+    </message>
+    <message>
+        <location filename="../Settings/harmonics_settings_ui.ui" line="187"/>
+        <source>Harmonic orders to simulate</source>
+        <translation>Simulatzeko altzazko ardileak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/harmonics_settings_ui.ui" line="238"/>
+        <source>Add</source>
+        <translation>Gehitu</translation>
+    </message>
+    <message>
+        <location filename="../Settings/harmonics_settings_ui.ui" line="252"/>
+        <source>Remove selected</source>
+        <translation>Hau daurreko bete</translation>
+    </message>
+</context>
+<context>
     <name>HvdcGraphicItem</name>
     <message>
         <source>Change by a VSC system</source>
@@ -5708,6 +8715,33 @@ MAIKOA: Honek altibildaritza eta linea pozizioen bakoitzako mugimenduari kontu d
     <message>
         <source>Do you want to change the HvdcLine by 2 VSC converters + 1 DC Line?</source>
         <translation>Do you want to change the HvdcLine by 2 VSC converters + 1 DC Line?</translation>
+    </message>
+</context>
+<context>
+    <name>IidmImportDialogue</name>
+    <message>
+        <source>IIDM (*.xiidm *.xiidm.bz2 *.iidm *.xml)</source>
+        <translation>IIDM (*.xiidm *.xiidm.bz2 *.iidm *.xml)</translation>
+    </message>
+    <message>
+        <source>IIDM Import</source>
+        <translation>IIDM Importazioa</translation>
+    </message>
+    <message>
+        <source>Import a PowSyBl grid file (.xiidm, .xiidm.bz2, .iidm, .xml) into VeraGrid.</source>
+        <translation>Importatu PowSyBl rete arreta bat (.xiidm, .xiidm.bz2, .iidm, .xml) VeraGrid-an.</translation>
+    </message>
+    <message>
+        <source>Select an IIDM file first.</source>
+        <translation>Aukeratu IIDM arreta bat lehenago.</translation>
+    </message>
+</context>
+<context>
+    <name>ImportShell</name>
+    <message>
+        <location filename="../FileDialogues/import_shell_ui.ui" line="14"/>
+        <source>Import</source>
+        <translation>Inportatu</translation>
     </message>
 </context>
 <context>
@@ -5737,106 +8771,159 @@ MAIKOA: Honek altibildaritza eta linea pozizioen bakoitzako mugimenduari kontu d
     </message>
 </context>
 <context>
+    <name>InvestmentsSettingsWidget</name>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="29"/>
+        <source>Method</source>
+        <translation>Metodoa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="39"/>
+        <source>Select the investment evaluation method</source>
+        <translation>Aukeratu inbertsioa ebaluatzeko metodoa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="46"/>
+        <source>In adequecy and simple dispatch indicated the minimum share of total firm capacity of the system to be in desirable, less is penalized</source>
+        <translation>Egoki eta bidalketa sinplean sistemaren guztizko ahalmen sendoaren gutxieneko zatia desiragarria den adierazi da, zigorra txikiagoa da.</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="49"/>
+        <source> %</source>
+        <translation> %</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="65"/>
+        <source>Minimum form capacity</source>
+        <translation>Inprimakiaren gutxieneko edukiera</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="72"/>
+        <source>Number of maximum evaluations for the optimization methods</source>
+        <translation>Optimizazio-metodoen gehienezko ebaluazio-kopurua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="75"/>
+        <source> x number of investments</source>
+        <translation> x inbertsio kopurua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="154"/>
+        <source>Maximum evaluations</source>
+        <translation>Gehienezko ebaluazioak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="161"/>
+        <source>Objective function</source>
+        <translation>Funtzio objektiboa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="223"/>
+        <source>Investment evaluation</source>
+        <translation>Inbertsioen ebaluazioa</translation>
+    </message>
+</context>
+<context>
     <name>IoMain</name>
     <message>
         <source>The file type {file_extension} is not accepted :(</source>
-        <translation>{file_extension} fitxategi mota ez da onartzen :(</translation>
+        <translation type="vanished">{file_extension} fitxategi mota ez da onartzen :(</translation>
     </message>
     <message>
         <source>Message</source>
-        <translation>Mezua</translation>
+        <translation type="vanished">Mezua</translation>
     </message>
     <message>
         <source>Are you sure that you want to quit the current grid and open a new one?
  If the process is cancelled the grid will remain.</source>
-        <translation>Ziur uneko saretik irten eta berri bat ireki nahi duzula?
+        <translation type="vanished">Ziur uneko saretik irten eta berri bat ireki nahi duzula?
  Prozesua bertan behera uzten bada sareta mantenduko da.</translation>
     </message>
     <message>
         <source>Are you sure that you want to quit the current grid and create a new one?</source>
-        <translation>Ziur uneko saretik irten eta berri bat sortu nahi duzula?</translation>
+        <translation type="vanished">Ziur uneko saretik irten eta berri bat sortu nahi duzula?</translation>
     </message>
     <message>
         <source>There is a file being processed now.</source>
-        <translation>Fitxategi bat prozesatzen ari da.</translation>
+        <translation type="vanished">Fitxategi bat prozesatzen ari da.</translation>
     </message>
     <message>
         <source>Formats ({files_types})</source>
-        <translation>Formatuak ({files_types})</translation>
+        <translation type="vanished">Formatuak ({files_types})</translation>
     </message>
     <message>
         <source>The file does not exist :( 
  {file_name}</source>
-        <translation>Fitxategia ez da existitzen :( 
+        <translation type="vanished">Fitxategia ez da existitzen :( 
  {file_name}</translation>
     </message>
     <message>
         <source>File opening</source>
-        <translation>Fitxategia irekitzea</translation>
+        <translation type="vanished">Fitxategia irekitzea</translation>
     </message>
     <message>
         <source>No grid to load :(</source>
-        <translation>Ez dago sarerik kargatzeko :(</translation>
+        <translation type="vanished">Ez dago sarerik kargatzeko :(</translation>
     </message>
     <message>
         <source>Current: {circuit_name}</source>
-        <translation>Oraingoa: {circuit_name}</translation>
+        <translation type="vanished">Oraingoa: {circuit_name}</translation>
     </message>
     <message>
         <source>The grid is quite big, no diagram is automatically created</source>
-        <translation>Sarea nahiko handia da, ez da automatikoki diagramarik sortzen</translation>
+        <translation type="vanished">Sarea nahiko handia da, ez da automatikoki diagramarik sortzen</translation>
     </message>
     <message>
         <source>Sessions</source>
-        <translation>Saioak</translation>
+        <translation type="vanished">Saioak</translation>
     </message>
     <message>
         <source>Show Rosetta</source>
-        <translation>Erakutsi Rosetta</translation>
+        <translation type="vanished">Erakutsi Rosetta</translation>
     </message>
     <message>
         <source>Do you want to open the Rosetta CGMES browser?</source>
-        <translation>Rosetta CGMES arakatzailea ireki nahi duzu?</translation>
+        <translation type="vanished">Rosetta CGMES arakatzailea ireki nahi duzu?</translation>
     </message>
     <message>
         <source>Open CGMES file logger</source>
-        <translation>Ireki CGMES fitxategien erregistratzailea</translation>
+        <translation type="vanished">Ireki CGMES fitxategien erregistratzailea</translation>
     </message>
     <message>
         <source>Open file logger</source>
-        <translation>Ireki fitxategien erregistratzailea</translation>
+        <translation type="vanished">Ireki fitxategien erregistratzailea</translation>
     </message>
     <message>
         <source>Error while loading the file(s)</source>
-        <translation>Errore bat gertatu da fitxategia(k) kargatzean</translation>
+        <translation type="vanished">Errore bat gertatu da fitxategia(k) kargatzean</translation>
     </message>
     <message>
         <source>{name} {version} requires VeraGrid {veragrid_version}</source>
-        <translation>{name} {version} behar du VeraGrid {veragrid_version}</translation>
+        <translation type="vanished">{name} {version} behar du VeraGrid {veragrid_version}</translation>
     </message>
     <message>
         <source>Plugin install</source>
-        <translation>Plugin instalatzea</translation>
+        <translation type="vanished">Plugin instalatzea</translation>
     </message>
     <message>
         <source>There is already a plugin: {plugin_name} {plugin_version}. The new plugin is {new_version}. Install?</source>
-        <translation>Dagoeneko plugin bat dago: {plugin_name} {plugin_version}. Plugin berria {new_version} da. Instalatu?</translation>
+        <translation type="vanished">Dagoeneko plugin bat dago: {plugin_name} {plugin_version}. Plugin berria {new_version} da. Instalatu?</translation>
     </message>
     <message>
         <source>{name} {version} installed!</source>
-        <translation>{name} {version} instalatuta!</translation>
+        <translation type="vanished">{name} {version} instalatuta!</translation>
     </message>
     <message>
         <source>There is no manifest :(</source>
-        <translation>Ez dago manifesturik :(</translation>
+        <translation type="vanished">Ez dago manifesturik :(</translation>
     </message>
     <message>
         <source>Does not seem to be a plugin :/</source>
-        <translation>Ez dirudi plugin bat denik :/</translation>
+        <translation type="vanished">Ez dirudi plugin bat denik :/</translation>
     </message>
     <message>
         <source>CSV (*.csv)</source>
-        <translation>CSV (*.csv)</translation>
+        <translation type="vanished">CSV (*.csv)</translation>
     </message>
     <message>
         <source>Open CSV file</source>
@@ -5844,31 +8931,31 @@ MAIKOA: Honek altibildaritza eta linea pozizioen bakoitzako mugimenduari kontu d
     </message>
     <message>
         <source>Grid merge</source>
-        <translation>Sare-konbinazioa</translation>
+        <translation type="vanished">Sare-konbinazioa</translation>
     </message>
     <message>
         <source>How do you want to represent the merged grid?</source>
-        <translation>Nola irudikatu nahi duzu sare bateratua?</translation>
+        <translation type="vanished">Nola irudikatu nahi duzu sare bateratua?</translation>
     </message>
     <message>
         <source>Create new diagram</source>
-        <translation>Sortu diagrama berria</translation>
+        <translation type="vanished">Sortu diagrama berria</translation>
     </message>
     <message>
         <source>Add to current diagram</source>
-        <translation>Gehitu uneko diagramari</translation>
+        <translation type="vanished">Gehitu uneko diagramari</translation>
     </message>
     <message>
         <source>No schematic diagram was selected...</source>
-        <translation>Ez da diagrama eskematikorik hautatu...</translation>
+        <translation type="vanished">Ez da diagrama eskematikorik hautatu...</translation>
     </message>
     <message>
         <source>Save file</source>
-        <translation>Gorde fitxategia</translation>
+        <translation type="vanished">Gorde fitxategia</translation>
     </message>
     <message>
         <source>VeraGrid zip (*.veragrid)</source>
-        <translation>VeraGrid zip (*.veragrid)</translation>
+        <translation type="vanished">VeraGrid zip (*.veragrid)</translation>
     </message>
     <message>
         <source>There is a saving procedure running.
@@ -5878,155 +8965,155 @@ Utzi eta berriro saiatu?</translation>
     </message>
     <message>
         <source>There is a file being processed..</source>
-        <translation>Fitxategi bat prozesatzen ari da..</translation>
+        <translation type="vanished">Fitxategi bat prozesatzen ari da..</translation>
     </message>
     <message>
         <source>Save file logger</source>
-        <translation>Gorde fitxategia erregistratzailea</translation>
+        <translation type="vanished">Gorde fitxategia erregistratzailea</translation>
     </message>
     <message>
         <source>Are you sure that you want to delete the current grid and replace it?</source>
-        <translation>Ziur uneko sarea ezabatu eta ordeztu nahi duzula?</translation>
+        <translation type="vanished">Ziur uneko sarea ezabatu eta ordeztu nahi duzula?</translation>
     </message>
     <message>
         <source>Model v. {model_version}</source>
-        <translation>Eredua v. {model_version}</translation>
+        <translation type="vanished">Eredua v. {model_version}</translation>
     </message>
     <message>
         <source>idtag. {idtag}</source>
-        <translation>idtag. {idtag}</translation>
+        <translation type="vanished">idtag. {idtag}</translation>
     </message>
     <message>
         <source>Random grid {bus_count} buses</source>
-        <translation>Ausazko sareta {bus_count} autobusak</translation>
+        <translation type="vanished">Ausazko sareta {bus_count} autobusak</translation>
     </message>
     <message>
         <source>Grid generated randomly using the RPGM algorithm.</source>
-        <translation>RPGM algoritmoa erabiliz ausaz sortutako sareta.</translation>
+        <translation type="vanished">RPGM algoritmoa erabiliz ausaz sortutako sareta.</translation>
     </message>
     <message>
         <source>Excel file (*.xlsx)</source>
-        <translation>Excel fitxategia (*.xlsx)</translation>
+        <translation type="vanished">Excel fitxategia (*.xlsx)</translation>
     </message>
     <message>
         <source>profiles of </source>
-        <translation>ren profilak </translation>
+        <translation type="vanished">ren profilak </translation>
     </message>
     <message>
         <source>There are no profiles!</source>
-        <translation>Ez dago profilik!</translation>
+        <translation type="vanished">Ez dago profilik!</translation>
     </message>
     <message>
         <source>Export object profiles</source>
-        <translation>Esportatu objektuen profilak</translation>
+        <translation type="vanished">Esportatu objektuen profilak</translation>
     </message>
     <message>
         <source>Zip file (*.zip)</source>
-        <translation>Zip fitxategia (*.zip)</translation>
+        <translation type="vanished">Zip fitxategia (*.zip)</translation>
     </message>
     <message>
         <source>Results of </source>
-        <translation>-ren emaitzak </translation>
+        <translation type="vanished">-ren emaitzak </translation>
     </message>
     <message>
         <source>There are no results available :/</source>
-        <translation>Ez dago emaitzarik eskuragarri :/</translation>
+        <translation type="vanished">Ez dago emaitzarik eskuragarri :/</translation>
     </message>
     <message>
         <source>Export all</source>
-        <translation>Esportatu guztiak</translation>
+        <translation type="vanished">Esportatu guztiak</translation>
     </message>
     <message>
         <source>Done!</source>
-        <translation>Eginda!</translation>
+        <translation type="vanished">Eginda!</translation>
     </message>
     <message>
         <source>Results parsing</source>
-        <translation>Emaitzen analisia</translation>
+        <translation type="vanished">Emaitzen analisia</translation>
     </message>
     <message>
         <source>Loaded &apos;{study_name}&apos; results from disk</source>
-        <translation>Diskotik &apos;{study_name}&apos; emaitzak kargatu dira</translation>
+        <translation type="vanished">Diskotik &apos;{study_name}&apos; emaitzak kargatu dira</translation>
     </message>
     <message>
         <source>No file driver declared :/</source>
-        <translation>Ez da fitxategi kontrolatzailerik deklaratu :/</translation>
+        <translation type="vanished">Ez da fitxategi kontrolatzailerik deklaratu :/</translation>
     </message>
     <message>
         <source>Select a driver inside a session</source>
-        <translation>Hautatu gidari bat saio baten barruan</translation>
+        <translation type="vanished">Hautatu gidari bat saio baten barruan</translation>
     </message>
     <message>
         <source>Driver load from disk</source>
-        <translation>Diskotik kontrolatzailea kargatzea</translation>
+        <translation type="vanished">Diskotik kontrolatzailea kargatzea</translation>
     </message>
     <message>
         <source>Load results from disk</source>
-        <translation>Kargatu emaitzak diskotik</translation>
+        <translation type="vanished">Kargatu emaitzak diskotik</translation>
     </message>
     <message>
         <source>Formats (*.json)</source>
-        <translation>Formatuak (*.json)</translation>
+        <translation type="vanished">Formatuak (*.json)</translation>
     </message>
     <message>
         <source>Open file</source>
-        <translation>Ireki fitxategia</translation>
+        <translation type="vanished">Ireki fitxategia</translation>
     </message>
     <message>
         <source>Contingencies import</source>
-        <translation>Kontingentziak inportatzea</translation>
+        <translation type="vanished">Kontingentziak inportatzea</translation>
     </message>
     <message>
         <source>JSON file (*.json)</source>
-        <translation>JSON fitxategia (*.json)</translation>
+        <translation type="vanished">JSON fitxategia (*.json)</translation>
     </message>
     <message>
         <source>Catalogue added!</source>
-        <translation>Katalogoa gehitu da!</translation>
+        <translation type="vanished">Katalogoa gehitu da!</translation>
     </message>
     <message>
         <source>Load catalogue</source>
-        <translation>Kargatu katalogoa</translation>
+        <translation type="vanished">Kargatu katalogoa</translation>
     </message>
     <message>
         <source>Open catalogue logger</source>
-        <translation>Ireki katalogoaren erregistratzailea</translation>
+        <translation type="vanished">Ireki katalogoaren erregistratzailea</translation>
     </message>
     <message>
         <source>Catalogue loaded!</source>
-        <translation>Katalogoa kargatuta!</translation>
+        <translation type="vanished">Katalogoa kargatuta!</translation>
     </message>
     <message>
         <source>Catalogue file (*.xlsx)</source>
-        <translation>Katalogoko fitxategia (*.xlsx)</translation>
+        <translation type="vanished">Katalogoko fitxategia (*.xlsx)</translation>
     </message>
     <message>
         <source>Catalogue Excel file (*.xlsx)</source>
-        <translation>Katalogoko Excel fitxategia (*.xlsx)</translation>
+        <translation type="vanished">Katalogoko Excel fitxategia (*.xlsx)</translation>
     </message>
     <message>
         <source>Save catalogue</source>
-        <translation>Gorde katalogoa</translation>
+        <translation type="vanished">Gorde katalogoa</translation>
     </message>
     <message>
         <source>Catalogue saved!</source>
-        <translation>Katalogoa gorde da!</translation>
+        <translation type="vanished">Katalogoa gorde da!</translation>
     </message>
     <message>
         <source>CIM (*.xml)</source>
-        <translation>CIM (*.xml)</translation>
+        <translation type="vanished">CIM (*.xml)</translation>
     </message>
     <message>
         <source>Export to CIM</source>
-        <translation>Esportatu CIMra</translation>
+        <translation type="vanished">Esportatu CIMra</translation>
     </message>
     <message>
         <source>Power Grid Models (*.pgm)</source>
-        <translation>Sare elektrikoaren ereduak (*.pgm)</translation>
+        <translation type="vanished">Sare elektrikoaren ereduak (*.pgm)</translation>
     </message>
     <message>
         <source>Export to Power Grid Models</source>
-        <translation>Esportatu sare elektrikoaren ereduetara</translation>
+        <translation type="vanished">Esportatu sare elektrikoaren ereduetara</translation>
     </message>
     <message>
         <source>Power Grid Models not installed :/</source>
@@ -6034,75 +9121,248 @@ Utzi eta berriro saiatu?</translation>
     </message>
     <message>
         <source>Electrical Json V3 (*.ejson3)</source>
-        <translation>Json V3 elektrikoa (*.ejson3)</translation>
+        <translation type="vanished">Json V3 elektrikoa (*.ejson3)</translation>
     </message>
     <message>
         <source>Export to JSON</source>
-        <translation>Esportatu JSONra</translation>
+        <translation type="vanished">Esportatu JSONra</translation>
     </message>
     <message>
         <source>VeraGrid HDF5 (*.gch5)</source>
-        <translation>VeraGrid HDF5 (*.gch5)</translation>
+        <translation type="vanished">VeraGrid HDF5 (*.gch5)</translation>
     </message>
     <message>
         <source>Export to VeraGrid HDF5</source>
-        <translation>Esportatu VeraGrid HDF5ra</translation>
+        <translation type="vanished">Esportatu VeraGrid HDF5ra</translation>
     </message>
     <message>
         <source>Excel (*.xlsx)</source>
-        <translation>Excel (*.xlsx)</translation>
+        <translation type="vanished">Excel (*.xlsx)</translation>
     </message>
     <message>
         <source>Export to Microsoft Excel</source>
-        <translation>Esportatu Microsoft Excel-era</translation>
+        <translation type="vanished">Esportatu Microsoft Excel-era</translation>
     </message>
     <message>
         <source>Sqlite (*.sqlite)</source>
-        <translation>Sqlite (*.sqlite)</translation>
+        <translation type="vanished">Sqlite (*.sqlite)</translation>
     </message>
     <message>
         <source>Export to Sqlite</source>
-        <translation>Esportatu Sqlite-ra</translation>
+        <translation type="vanished">Esportatu Sqlite-ra</translation>
     </message>
     <message>
         <source>VeraGrid (*.veragrid)</source>
-        <translation>VeraGrid (*.veragrid)</translation>
+        <translation type="vanished">VeraGrid (*.veragrid)</translation>
     </message>
     <message>
         <source>Export VeraGrid scenario</source>
-        <translation>Esportatu VeraGrid eszenatokia</translation>
+        <translation type="vanished">Esportatu VeraGrid eszenatokia</translation>
     </message>
     <message>
         <source>Server file deleted.</source>
-        <translation>Arkibo servera ezabatu da.</translation>
+        <translation type="vanished">Arkibo servera ezabatu da.</translation>
     </message>
     <message>
         <source>Server file saved.</source>
-        <translation>Arkibo servera itxurkari da.</translation>
+        <translation type="vanished">Arkibo servera itxurkari da.</translation>
     </message>
     <message>
         <source>Server model deleted.</source>
-        <translation>Modelo servera ezabatu da.</translation>
+        <translation type="vanished">Modelo servera ezabatu da.</translation>
     </message>
     <message>
         <source>Server save cancelled.</source>
-        <translation>Servera itxurkarizkoa kitatu da.</translation>
+        <translation type="vanished">Servera itxurkarizkoa kitatu da.</translation>
     </message>
     <message>
         <source>The file was loaded but the current project was kept because closing a dynamic editor was cancelled.</source>
-        <translation>Arkiboa sakatu da, baina proiektu kopuratu zen, roisko dinamiko editorea itxurkarizkoa kitatu zela.</translation>
+        <translation type="vanished">Arkiboa sakatu da, baina proiektu kopuratu zen, roisko dinamiko editorea itxurkarizkoa kitatu zela.</translation>
     </message>
     <message>
         <source>Some operations are still stopping. Try again after they finish.</source>
-        <translation>Jelantza batzuk ordezkarizko daude. Amaitzera gero berriro saiatu.</translation>
+        <translation type="vanished">Jelantza batzuk ordezkarizko daude. Amaitzera gero berriro saiatu.</translation>
     </message>
     <message>
         <source>The current save is still finishing. Please retry when it is done.</source>
-        <translation>Jarduera inguruko jartzea ordezkarizko da. Meseduren, amaituta dagoenean berriro saiatu.</translation>
+        <translation type="vanished">Jarduera inguruko jartzea ordezkarizko da. Meseduren, amaituta dagoenean berriro saiatu.</translation>
     </message>
     <message>
         <source>Power Grid Model unavailable: {reason}</source>
-        <translation>Modelo ingurukiak ez dago eskuragarri: {reason}</translation>
+        <translation type="vanished">Modelo ingurukiak ez dago eskuragarri: {reason}</translation>
+    </message>
+    <message>
+        <source>A file is already being opened. Wait until it finishes.</source>
+        <translation type="vanished">Ardatza bat dago ekin gutxi. Itzultzeko itzultu.</translation>
+    </message>
+    <message>
+        <source>A results export is already running.</source>
+        <translation type="vanished">Egutabearen erakutsiak dago ekin gutxi.</translation>
+    </message>
+    <message>
+        <source>The file was loaded but the current project was kept.</source>
+        <translation type="vanished">Ardatzaa kargatu zen, baina proiektu kopuratu zen.</translation>
+    </message>
+    <message>
+        <source>Wait until file operations finish before replacing the project.</source>
+        <translation type="vanished">Proiektuaren ordezkoak egiteko, ardatza ekaketeak amaitu utzi.</translation>
+    </message>
+    <message>
+        <source>Wait until the AI operation finishes before replacing the project.</source>
+        <translation type="vanished">Proiektuaren ordezkoak egiteko, AI ekaketeak amaitu utzi.</translation>
+    </message>
+</context>
+<context>
+    <name>IpfcDeviceEditor</name>
+    <message>
+        <source>IPFC editor</source>
+        <translation>IPFC editorea</translation>
+    </message>
+</context>
+<context>
+    <name>IpfcEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="8"/>
+        <source>IPFC Control</source>
+        <translation>IPFC Kontrolak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="12"/>
+        <source>IPFC Parameters &amp; Limits</source>
+        <translation>IPFC Parametrak eta Mugiketaak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="14"/>
+        <source>Converter role</source>
+        <translation>Konvertitzailearen papelak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="15"/>
+        <source>Master converter</source>
+        <translation>Master konvertitzailea</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="16"/>
+        <source>Pfset (MW)</source>
+        <translation>Pfset (MW)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="18"/>
+        <source>Qfset (MVAr)</source>
+        <translation>Qfset (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="20"/>
+        <source>Vcr_max (p.u.)</source>
+        <translation>Vcr_max (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="22"/>
+        <source>R (p.u.)</source>
+        <translation>R (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="24"/>
+        <source>X (p.u.)</source>
+        <translation>X (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="33"/>
+        <source>Apply</source>
+        <translation>Aplikatu</translation>
+    </message>
+</context>
+<context>
+    <name>IslandRepairDialog</name>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="26"/>
+        <source>Connect geographic islands</source>
+        <translation>Geografikoen islaak konexioa egin</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="50"/>
+        <source>Repair snapshot data, merge nearby fragments, and optionally remove unmerged small garbage islands while keeping compact independent systems.</source>
+        <translation>Snapshot datuak berritzeko, fragmentuak hartzera, eta aukerlei ezabatu gutxiak, herri-sistema independente kompaktoak mantentzen dituzte.</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="60"/>
+        <source>Maximum connection distance:</source>
+        <translation>Harremanatzeko furmuzki gehiena:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="70"/>
+        <source> km</source>
+        <translation> km</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="89"/>
+        <source>Line / cable template:</source>
+        <translation>Línea / kabeleko plantilla:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="99"/>
+        <source>Only candidates compatible with the selected catalogue template can use it.</source>
+        <translation>Hau, hautspondarta katalogo plantillaarekin kompatibilak diren kandidatuak bakarrak erabil dezakete.</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="106"/>
+        <source>After merging nearby fragments, delete remaining tiny disconnected fragments while keeping compact independent power systems and the largest grid.</source>
+        <translation>Proxi fragmentuak hartzera egin ondoren, geratu dagoen fragmentu txikienak ezabatu, herri-sistema independente kompaktoak eta sare handiena mantentzen dituzte.</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="109"/>
+        <source>Remove remaining small islands (OSM garbage)</source>
+        <translation>Ezabatu geratu dagoen isla txikiak (OSM basura)</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="119"/>
+        <source>Minimum buses to keep an island:</source>
+        <translation>Isla bat mantentzeko minimo busak:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="129"/>
+        <source>Disconnected components with fewer buses than this threshold are removed when pruning is enabled.</source>
+        <translation>Bus txostea baino gutxiago bus dituzten neurriak ezabatu dira, pruneak aktibo dagoenean.</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="145"/>
+        <source>Prevent separate power systems with at least the minimum bus count from being merged with each other.</source>
+        <translation>Bus txostea baino gutxiago bus dituzten sareak ez hartzera egitera sahatzeko.</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="148"/>
+        <source>Keep compact power systems independent</source>
+        <translation>Mantentzea kompaktoak sare independenteak</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="158"/>
+        <source>Useful for OSM imports, whose equipment is initially inactive.</source>
+        <translation>OSM importuakren eguna, materialak hasieran inaktiboak direneentzat erabilgarria.</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="161"/>
+        <source>Include inactive lines and substations</source>
+        <translation>Sare eta substationak inaktiboak barne hartu</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="171"/>
+        <source>Clear this to keep separate AC synchronous islands distinct across HVDC and VSC links.</source>
+        <translation>Hau garbitu, HVDC eta VSC linketarako izula AC sinkronoak lotura osagarriak mantentzeko.</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="174"/>
+        <source>Treat controllable links as connected</source>
+        <translation>Harri-bide kontrolagarriak konexionatuta hartu</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="184"/>
+        <source>New lines and transformers remain inactive until reviewed.</source>
+        <translation>Lortu eta transformadore berriak aztertu arte inaktiboak izaten dira.</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="207"/>
+        <source>Accept</source>
+        <translation>Onartu</translation>
     </message>
 </context>
 <context>
@@ -6150,6 +9410,63 @@ Utzi eta berriro saiatu?</translation>
     <message>
         <source>The {window_name} window must stay inside the configured sweep band.</source>
         <translation type="vanished">The {window_name} window must stay inside the configured sweep band.</translation>
+    </message>
+</context>
+<context>
+    <name>JsonExportDialogue</name>
+    <message>
+        <source>Electrical Json V3 (*.ejson3)</source>
+        <translation>Json Elektriko V3 (*.ejson3)</translation>
+    </message>
+    <message>
+        <source>Export the active circuit to an Electrical Json V3 file (.ejson3).</source>
+        <translation>Ekportatu arreta aktiboa Electrical Json V3 arreta batara (.ejson3).</translation>
+    </message>
+    <message>
+        <source>JSON Export</source>
+        <translation>JSON Ekportazioa</translation>
+    </message>
+</context>
+<context>
+    <name>JsonImportDialogue</name>
+    <message>
+        <source>Electrical Json (*.ejson3 *.json)</source>
+        <translation>Electrical Json (*.ejson3 *.json)</translation>
+    </message>
+    <message>
+        <source>Import an Electrical JSON v3 (.ejson3) or legacy JSON (.json) file.</source>
+        <translation>Importatu Electrical JSON v3 arreta bat (.ejson3) edo JSON leganeko arreta bat (.json).</translation>
+    </message>
+    <message>
+        <source>JSON Import</source>
+        <translation>JSON Importazioa</translation>
+    </message>
+    <message>
+        <source>Select a JSON file first.</source>
+        <translation>Aukeratu JSON arreta bat lehenago.</translation>
+    </message>
+</context>
+<context>
+    <name>LayoutSettingsWindow</name>
+    <message>
+        <location filename="../Diagrams/LayoutSettings/layout_settings.ui" line="1"/>
+        <source>Automatic layout</source>
+        <translation>Diseinu automatikoa</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/LayoutSettings/layout_settings.ui" line="1"/>
+        <source>Layout algorithm</source>
+        <translation>Diseinu algoritmoa</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/LayoutSettings/layout_settings.ui" line="1"/>
+        <source>Apply</source>
+        <translation>Aplikatu</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/LayoutSettings/layout_settings.ui" line="1"/>
+        <source>Close</source>
+        <translation>Itxi</translation>
     </message>
 </context>
 <context>
@@ -6333,6 +9650,26 @@ Please correct the data and try again.</translation>
         <source>Unable to convert to VSC. One of the buses must be DC and the other AC.</source>
         <translation>Unable to convert to VSC. One of the buses must be DC and the other AC.</translation>
     </message>
+    <message>
+        <source>Are you sure that you want to convert this line into a TCSC device?</source>
+        <translation>Zure egurrezko linea hau TCSC gailurako konvertitzeko ziur na zara?</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to convert this line into an IPFC device?</source>
+        <translation>Zure egurrezko linea hau IPFC gailurako konvertitzeko ziur na zara?</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to convert this line into an SSSC device?</source>
+        <translation>Zure egurrezko linea hau SSSC gailurako konvertitzeko ziur na zara?</translation>
+    </message>
+    <message>
+        <source>Convert this line to an LCC? The LCC will use default bridge parameters; line impedance is not transferred.</source>
+        <translation>¿Konvertitziko hau LCC batekalada? LCC-ek default parametroak erabiliko; egurrezko impedanzia transferitzen ez da.</translation>
+    </message>
+    <message>
+        <source>Unable to convert to LCC. One bus must be DC and the other AC.</source>
+        <translation>LCC-ra konvertitzeko ezin da. Bus batek DC eta besteak AC izan behar ditu.</translation>
+    </message>
 </context>
 <context>
     <name>LineGraphicTemplateItem</name>
@@ -6343,6 +9680,107 @@ Please correct the data and try again.</translation>
     <message>
         <source>Update time series active status</source>
         <translation>Update time series active status</translation>
+    </message>
+    <message>
+        <source>
+Inactive</source>
+        <translation>Inaktibo</translation>
+    </message>
+    <message>
+        <source>Add fuse</source>
+        <translation>Fus-rak gehitu</translation>
+    </message>
+    <message>
+        <source>Add overcurrent relay</source>
+        <translation>Overcurrent relay-ak gehitu</translation>
+    </message>
+    <message>
+        <source>Add recloser</source>
+        <translation>Recloser-rak gehitu</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Ezabatu</translation>
+    </message>
+    <message>
+        <source>Delete protection device</source>
+        <translation>Protektazio cihazua bete</translation>
+    </message>
+    <message>
+        <source>Delete {name}?</source>
+        <translation>{name} bete?</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Laguntzailea</translation>
+    </message>
+    <message>
+        <source>Device: {name}
+Monitors: {branch} ({terminal})
+Controlled switch: {breaker}{inactive}</source>
+        <translation>Cihazua: {name}
+Monitoratzen ditu: {branch} ({terminal})
+Zigurutuzko altarnarra: {breaker}{inactive}</translation>
+    </message>
+    <message>
+        <source>Edit fuse</source>
+        <translation>Fus-rak editatu</translation>
+    </message>
+    <message>
+        <source>Edit overcurrent relay</source>
+        <translation>Overcurrent relay-ak editatu</translation>
+    </message>
+    <message>
+        <source>Edit recloser</source>
+        <translation>Recloser-rak editatu</translation>
+    </message>
+    <message>
+        <source>Element in use</source>
+        <translation>Elementu erabiltzen ari da</translation>
+    </message>
+    <message>
+        <source>Fuse</source>
+        <translation>Fus</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>Asignatuta ez dago</translation>
+    </message>
+    <message>
+        <source>Recloser</source>
+        <translation>Recloser</translation>
+    </message>
+    <message>
+        <source>Relay</source>
+        <translation>Relay</translation>
+    </message>
+    <message>
+        <source>Select fuse</source>
+        <translation>Fuseak aukeratu</translation>
+    </message>
+    <message>
+        <source>Select protection device</source>
+        <translation>Babesakaupen gailua aukeratu</translation>
+    </message>
+    <message>
+        <source>Select recloser</source>
+        <translation>Recloser aukeratu</translation>
+    </message>
+    <message>
+        <source>Select relay</source>
+        <translation>Relay aukeratu</translation>
+    </message>
+    <message>
+        <source>The element is still referenced by: {names}</source>
+        <translation>Elementua oraindik referentziatzen dute: {names}</translation>
+    </message>
+    <message>
+        <source>from</source>
+        <translation>-etik</translation>
+    </message>
+    <message>
+        <source>to</source>
+        <translation>-ra</translation>
     </message>
 </context>
 <context>
@@ -6407,6 +9845,64 @@ Please correct the data and try again.</translation>
     <message>
         <source>Locations</source>
         <translation>Pozizioak</translation>
+    </message>
+</context>
+<context>
+    <name>LinearSettingsWidget</name>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="97"/>
+        <source>Linear / PTDF</source>
+        <translation>Lineal / PTDF</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="173"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Theoretically PTDF and LODF values should be in the range (-1, 1)&lt;br/&gt;However, this is not true in general for any grid due to the existence of antennas.&lt;br/&gt;With this option the values are truncated to the range (-1, 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Teorian PTDF eta LODF balioak tartean egon behar dira (-1, 1)&lt;br/&gt;Hala ere, hori ez da orokorrean egia edozein sarerako antenen existentzia dela eta.&lt;br/&gt;Aukera honekin balioak barrutian mozten dira (-1, 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="176"/>
+        <source>Correct nonsense values</source>
+        <translation>Zuzendu zentzugabeko balioak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="186"/>
+        <source>Threshold under which sensitivities are ignored when the PTDF is converted to sparse</source>
+        <translation>PTDF urri bihurtzen denean sentikortasunak alde batera uzten diren atalasea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="229"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;With this option, the PTDF is computed such that the slack effects are distributed&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aukera honekin, PTDF kalkulatzen da slack efektuak banatzen direla&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="232"/>
+        <source>Distributed slack</source>
+        <translation>Banatutako slack</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="242"/>
+        <source>Threshold under which sensitivities are ignored when the LODF is converted to sparse</source>
+        <translation>Atalasea zeinaren azpian dagoen sentsibilitateak alde batera uzten diren LODF eskasa bihurtzen denean</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="261"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, the PTDF will be computed using the Jacobian matricex instead of the Susceptance matrices, hence taking into account the initial voltage&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Markatuta baditu, PTDF-a Susceptance matricetarako ordez Jacobian matricex-a erabiliz kalkulatuko da, beraz inguruko talti altzaria kontuan hartuz.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="264"/>
+        <source>Use Jacobian based PTDF</source>
+        <translation>Jacobian-ean oinarritutako PTDF-a erabili</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="274"/>
+        <source>PTDF threshold</source>
+        <translation>PTDF atalasea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="281"/>
+        <source>LODF threshold</source>
+        <translation>LODF atalasea</translation>
     </message>
 </context>
 <context>
@@ -8259,6 +11755,58 @@ EMT templateak sortu: {emt}</translation>
         <source>Substation</source>
         <translation>Azpiestazioa</translation>
     </message>
+    <message>
+        <source>Battery</source>
+        <translation>Bateria</translation>
+    </message>
+    <message>
+        <source>Branches</source>
+        <translation>Zuzponak</translation>
+    </message>
+    <message>
+        <source>DC line</source>
+        <translation>DC lineta</translation>
+    </message>
+    <message>
+        <source>Drag &amp; drop {name} onto a substation</source>
+        <translation>{name} dragatu eta substation batean posizionatu</translation>
+    </message>
+    <message>
+        <source>Drag &amp; drop {name} onto a substation, then click a second substation</source>
+        <translation>{name} dragatu eta substation batean posizionatu, gero bigarren substation batean klikatu</translation>
+    </message>
+    <message>
+        <source>External grid</source>
+        <translation>Kanpoko sarea</translation>
+    </message>
+    <message>
+        <source>Generator</source>
+        <translation>Sorgailua</translation>
+    </message>
+    <message>
+        <source>HVDC line</source>
+        <translation>HVDC lerroa</translation>
+    </message>
+    <message>
+        <source>Injections</source>
+        <translation>Injekzioak</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Lerroa</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>Kargatu</translation>
+    </message>
+    <message>
+        <source>Nodes</source>
+        <translation>Noduak</translation>
+    </message>
+    <message>
+        <source>Static generator</source>
+        <translation>Sorgailu estatikoa</translation>
+    </message>
 </context>
 <context>
     <name>MapLineContainer</name>
@@ -8288,6 +11836,118 @@ EMT templateak sortu: {emt}</translation>
     <message>
         <source>Update time series active status</source>
         <translation>Update time series active status</translation>
+    </message>
+</context>
+<context>
+    <name>MapSettingsWindow</name>
+    <message>
+        <location filename="../Diagrams/MapSettings/map_settings.ui" line="5"/>
+        <source>Map settings</source>
+        <translation>Maparen ezarpenak</translation>
+    </message>
+    <message>
+        <source>Palette</source>
+        <translation type="vanished">Palette</translation>
+    </message>
+    <message>
+        <source>Map tile provider</source>
+        <translation type="vanished">Maparen fitxa hornitzailea</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapSettings/map_settings.ui" line="7"/>
+        <source>Redraw</source>
+        <translation>Marraztu berriro</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation type="vanished">Aurrez ezarritakoa</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapSettings/map_settings.ui" line="8"/>
+        <source>Node size</source>
+        <translation>Nodoaren tamaina</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapSettings/map_settings.ui" line="10"/>
+        <source>Branch size</source>
+        <translation>Adarren tamaina</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapSettings/map_settings.ui" line="13"/>
+        <source>Width based on flow</source>
+        <translation>Emariaren araberako zabalera</translation>
+    </message>
+    <message>
+        <source>Automatically scale grid elements</source>
+        <translation type="vanished">Grid elementuak automatikoki iraunkatzeko</translation>
+    </message>
+    <message>
+        <source>Borders</source>
+        <translation>Limiak</translation>
+    </message>
+    <message>
+        <source>Buildings</source>
+        <translation>Bilerak</translation>
+    </message>
+    <message>
+        <source>Labels</source>
+        <translation>Etiketak</translation>
+    </message>
+    <message>
+        <source>Land cover</source>
+        <translation>Lantaketa</translation>
+    </message>
+    <message>
+        <source>Layer selection is unavailable for raster maps.</source>
+        <translation>Katmaila aukeraketaa raster mapaetarako ez dago eskuragarri.</translation>
+    </message>
+    <message>
+        <source>Map layers</source>
+        <translation>Mapa katmailak</translation>
+    </message>
+    <message>
+        <source>Maritime routes and borders</source>
+        <translation>Bida-boteak eta limiak maritimeak</translation>
+    </message>
+    <message>
+        <source>Roads</source>
+        <translation>Bidea</translation>
+    </message>
+    <message>
+        <source>This layer is not drawn in the selected map style.</source>
+        <translation>Katmaila hau aukeratutako mapa stiloan ez da se([...])</translation>
+    </message>
+    <message>
+        <source>Water</source>
+        <translation>Ura</translation>
+    </message>
+    <message>
+        <source>Oil and gas infrastructure</source>
+        <translation>Sudu eta gasinako infrastruktura</translation>
+    </message>
+    <message>
+        <source>Other pipelines</source>
+        <translation>Beste kanalak</translation>
+    </message>
+    <message>
+        <source>Power lines and towers</source>
+        <translation>Egurrezko eta tornalak</translation>
+    </message>
+    <message>
+        <source>Railways</source>
+        <translation>Bihotrak</translation>
+    </message>
+    <message>
+        <source>Substations and power plants</source>
+        <translation>Substationak eta energia-plantak</translation>
+    </message>
+    <message>
+        <source>Telecommunications infrastructure</source>
+        <translation>Telekomunikazio infrastruktura</translation>
+    </message>
+    <message>
+        <source>Water infrastructure</source>
+        <translation>Uraren infrastruktura</translation>
     </message>
 </context>
 <context>
@@ -8341,6 +12001,25 @@ EMT templateak sortu: {emt}</translation>
     <message>
         <source>MATPOWER export</source>
         <translation>MATPOWER eksportaketa</translation>
+    </message>
+</context>
+<context>
+    <name>MatpowerImportDialogue</name>
+    <message>
+        <source>Import a MATPOWER case file (.m) into VeraGrid.</source>
+        <translation>Importatu MATPOWER kasu arreta bat (.m) VeraGrid-an.</translation>
+    </message>
+    <message>
+        <source>MATPOWER (*.m *.M *.matpower *.MATPOWER)</source>
+        <translation>MATPOWER (*.m *.M *.matpower *.MATPOWER)</translation>
+    </message>
+    <message>
+        <source>MATPOWER Import</source>
+        <translation>MATPOWER Importazioa</translation>
+    </message>
+    <message>
+        <source>Select a MATPOWER file first.</source>
+        <translation>MATPOWER fitxotile bat aukeratu lehenago.</translation>
     </message>
 </context>
 <context>
@@ -8407,6 +12086,29 @@ Tixatu eta ingurukoak xijutatu?</translation>
     </message>
 </context>
 <context>
+    <name>NativeDllImportDialogue</name>
+    <message>
+        <source>IEEE / CIGRE DLL Import</source>
+        <translation>IEEE / CIGRE DLL Importazioa</translation>
+    </message>
+    <message>
+        <source>Import manufacturer dynamic models for Windows (.dll) or Linux (.so).</source>
+        <translation>Importatu etxeak dagokuneko dinamiko modeloak Windows-eko (.dll) edo Linux-eko (.so) sistemako.</translation>
+    </message>
+    <message>
+        <source>Native libraries (*.dll *.DLL *.so *.SO)</source>
+        <translation>Native bibliotekak (*.dll *.DLL *.so *.SO)</translation>
+    </message>
+    <message>
+        <source>Select a native library first.</source>
+        <translation>Native biblioteka bat aukeratu lehenago.</translation>
+    </message>
+    <message>
+        <source>Select manufacturer library</source>
+        <translation>Fabrika-liburutegia hautatu</translation>
+    </message>
+</context>
+<context>
     <name>NewConnectedDeviceDialogue</name>
     <message>
         <source>Name</source>
@@ -8452,6 +12154,232 @@ Tixatu eta ingurukoak xijutatu?</translation>
     </message>
 </context>
 <context>
+    <name>NodalCapacitySettingsWidget</name>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="6"/>
+        <source>Nodal capacity hosting options</source>
+        <translation>Ahalmen nodalaren hosting aukerak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="25"/>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="43"/>
+        <source>If the sense is positive, the algorithm will assess the maximum generation capacity in the selected nodes. If it is negative it will asses the maximum loading capacity in the selected nodes.</source>
+        <translation>Zentzua positiboa bada, algoritmoak aukeratutako nodoetan gehienezko sorkuntza ahalmena ebaluatuko du. Negatiboa bada, hautatutako nodoetan gehienezko karga-ahalmena ebaluatuko du.</translation>
+    </message>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="31"/>
+        <source>Sense</source>
+        <translation>Zentzua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="64"/>
+        <source>Method</source>
+        <translation>Metodoa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="76"/>
+        <source>Optimization method to use</source>
+        <translation>Erabili beharreko optimizazio metodoa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="244"/>
+        <source>Select the solver in the OPF tab and the areas in the areas tab</source>
+        <translation>Hautatu ebatzailea OPF fitxan eta eremuak eremuak fitxan</translation>
+    </message>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="247"/>
+        <source>Nodal hosting capacity</source>
+        <translation>Ostalaritza-gaitasun nodala</translation>
+    </message>
+</context>
+<context>
+    <name>NodeGroupingSettingsWidget</name>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="29"/>
+        <source>Minimum size of the group</source>
+        <translation>Taldearen gutxieneko tamaina</translation>
+    </message>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="35"/>
+        <source> elements</source>
+        <translation> elementuak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="51"/>
+        <source>Máximum standard deviation to determine the groups</source>
+        <translation>Taldeak zehazteko gehieneko desbideratze estandarra</translation>
+    </message>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="54"/>
+        <source> σ</source>
+        <translation> σ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="70"/>
+        <source>Nodal distances</source>
+        <translation>Distantzia nodalak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="126"/>
+        <source>Node grouping</source>
+        <translation>Nodoen taldekatzea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="237"/>
+        <source>Min. group size</source>
+        <translation>Min. taldearen tamaina</translation>
+    </message>
+</context>
+<context>
+    <name>NtcLinearSettingsWidget</name>
+    <message>
+        <location filename="../Settings/ntc_linear_settings_ui.ui" line="97"/>
+        <source>Linear NTC</source>
+        <translation>Lineal NTC</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_linear_settings_ui.ui" line="179"/>
+        <source>Transfer sensitivity threshold</source>
+        <translation>Transferitu sentikortasun-atalasea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_linear_settings_ui.ui" line="191"/>
+        <source>n-1 sensibility consideration</source>
+        <translation>n-1 sentsibilitatea kontuan hartzea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_linear_settings_ui.ui" line="219"/>
+        <source>Threshold used to discard insensitive branches</source>
+        <translation>Adarrak ez-sentsigarriak baztertzeko erabiltzen den atalasea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_linear_settings_ui.ui" line="243"/>
+        <source>Use existing power flow values for the contingency initialization in the net transfer capacity and contingency simulations</source>
+        <translation>Erabili lehendik dauden potentzia-fluxuaren balioak kontingentziaren hasierarako transferentzia-ahalmen garbian eta kontingentzia-simulazioetan</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_linear_settings_ui.ui" line="246"/>
+        <source>Use power flow values for initialization</source>
+        <translation>Erabili potentzia-fluxuaren balioak hasieratzeko</translation>
+    </message>
+</context>
+<context>
+    <name>NtcOptimizationSettingsWidget</name>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="130"/>
+        <source>NTC Optimization</source>
+        <translation>NTC Optimizazioa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="242"/>
+        <source>Loading threshold to report</source>
+        <translation>Salatzeko atalasea kargatzen</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="254"/>
+        <source>Transfer method</source>
+        <translation>Transferentzia metodoa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="266"/>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="269"/>
+        <source>Transmission reliability margin (TRM)</source>
+        <translation>Transmisioaren fidagarritasun-marjina (TRM)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="281"/>
+        <source>Include HVDC/VSC converter flows in the exchange sensitivity (α) calculation (union with AC-only α). Unchecked uses converters as fixed setpoints (validated default).</source>
+        <translation>HVDC/VSC konbertitorearen urak alkarbiaren zorrotza (α) kalkuluan jatera (AC-only α-reagunea). Aukeratuta ez dagoenean, konbertitoreak setpoint fiksatuak erabiltzen ditu (aukeratu default).</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="284"/>
+        <source>Include HVDC/VSC in exchange sensitivity (α)</source>
+        <translation>HVDC/VSC-ak alkarbiaren zorrotza (α) honetan</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="299"/>
+        <source>Minimum exchange contribution (Alpha)</source>
+        <translation>Gutxieneko truke-ekarpena (Alpha)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="302"/>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="378"/>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="414"/>
+        <source>%</source>
+        <translation>%</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="320"/>
+        <source> MW</source>
+        <translation> MW</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="348"/>
+        <source>Branch monitoring selection criteria</source>
+        <translation>Sukurtsalen jarraipenaren hautaketa-irizpideak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="360"/>
+        <source>If activated, the generation limits are not considered</source>
+        <translation>Aktibatzen bada, sorkuntza-mugak ez dira kontuan hartzen</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="363"/>
+        <source>Skip generation limits</source>
+        <translation>Saltatu belaunaldien mugak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="396"/>
+        <source>If checked, the NTC optimization will use the system declared contingencies</source>
+        <translation>Hautatzen bada, NTC optimizazioak sistemaren deklaratutako kontingentziak erabiliko ditu</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="399"/>
+        <source>Consider contingencies</source>
+        <translation>Kontingentziaak kontuan hartu</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="432"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A branch is monitored solely based on its contribution to the inter-area excahge sensitivity. Therefore a branch is selected if it&apos;s alpha value is greater than the set alpha %&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sukurtsal bat eremuen arteko truke-sentsibilitateari egindako ekarpenaren arabera soilik kontrolatzen da. Beraz, adar bat hautatzen da bere alfa balioa ezarritako alfa % baino handiagoa bada&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="435"/>
+        <source>Branch exchange sensitivity (α)</source>
+        <translation>Adarren truke-sentsibilitatea (α)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="450"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This criteria springs from the ACER (Agency for the Cooperation for Energy Regulators).&lt;/p&gt;&lt;p&gt;It determines that a branch is only relevant to be considered in a NTC calculation if the flow due to the exchange is over a percentage (70%) &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;A branch is monitored only if:&lt;/p&gt;&lt;p&gt;(branch_rate * 70%) / branch_alpha &amp;lt;= total exchange rating&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Irizpide hori ACERren (Energia Arautzaileen Lankidetzarako Agentzia) sortzen da.&lt;/p&gt;&lt;p&gt;Zehazten du adar bat garrantzitsua dela NTC kalkulu batean kontuan hartzeko, trukearen ondoriozko fluxua ehuneko bat (% 70) baino gehiagokoa bada. &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Sukurtsal bat kontrolatzen da soilik:&lt;/p&gt;&lt;p&gt;(branch_tasa * % 70 / branch_alpha &lt;= truke-balorazio osoa&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="453"/>
+        <source>Branch rating contribution (ACER)</source>
+        <translation>Sukurtsalaren balorazio-ekarpena (ACER)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="465"/>
+        <source>More strict NTC Formulation: No slacks of any type and specific monitoring criteria</source>
+        <translation>NTC formulazio zorrotzagoa: ez dago inolako galtzarik eta jarraipen irizpide zehatzik</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="468"/>
+        <source>Strict formulation</source>
+        <translation>Formulazio zorrotza</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="483"/>
+        <source>Allow corrective post-contingency re-dispatch of VSC/HVDC converters in N-1. Unchecked enforces preventive N-1 security (validated default).</source>
+        <translation>N-1-ko post-kontingentziareko berri-dispatzera ematerako aukera VSC/HVDC konbertitoreetan. Aukeratuta ez dagoenean, N-1 segurtasuna eragiten (aukeratu default).</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="486"/>
+        <source>Corrective contingencies (post-contingency HVDC/VSC redispatch)</source>
+        <translation>Kontingentzia korektiboak (post-kontingentziako HVDC/VSC berri-dispatzera)</translation>
+    </message>
+</context>
+<context>
     <name>ObjectColumnFilterDialog</name>
     <message>
         <source>Apply</source>
@@ -8484,6 +12412,551 @@ Tixatu eta ingurukoak xijutatu?</translation>
     <message>
         <source>Sort Z to A</source>
         <translation>Zetik Adera iraunatu</translation>
+    </message>
+</context>
+<context>
+    <name>OpenDssImportDialogue</name>
+    <message>
+        <source>Import an OpenDSS master file into VeraGrid. Requires OpenDSSDirect.py.</source>
+        <translation>Importatu OpenDSS master fitxotile bat VeraGrid-era. OpenDSSDirect.py beharrezko da.</translation>
+    </message>
+    <message>
+        <source>OpenDSS (*.dss)</source>
+        <translation>OpenDSS (*.dss)</translation>
+    </message>
+    <message>
+        <source>OpenDSS Import</source>
+        <translation>OpenDSS Importazioa</translation>
+    </message>
+    <message>
+        <source>Select an OpenDSS master file first.</source>
+        <translation>OpenDSS master fitxotile bat aukeratu lehenago.</translation>
+    </message>
+</context>
+<context>
+    <name>OperatorView</name>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="14"/>
+        <source>Operator View</source>
+        <translation>Operatzailearen Ikuspegiak</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="75"/>
+        <source>Search devices</source>
+        <translation>Laguntzaileak bilatu</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="108"/>
+        <source>Operator diagrams</source>
+        <translation>Operatzailearen diagramak</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="150"/>
+        <source>Selection information</source>
+        <translation>Aukeraketa informazioa</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="170"/>
+        <source>toolBar</source>
+        <translation>toolBar</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="189"/>
+        <source>Power Flow</source>
+        <translation>Potentzia Fluxua</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="192"/>
+        <source>Run a power flow analysis</source>
+        <translation>Ingengarri-errosko analizatu</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="201"/>
+        <source>Short Circuit</source>
+        <translation>Zirkuitu Laburra</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="204"/>
+        <source>Run a short circuit study over the snapshot data</source>
+        <translation>Kortu-errosko ikerketa egin snapshot-data gainean</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="213"/>
+        <source>Dynamic RMS Simulation</source>
+        <translation>RMS Simulazio dinamikoa</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="216"/>
+        <source>Run a dynamic RMS simulation</source>
+        <translation>Simulazio dinamiko RMS bat egin</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="225"/>
+        <source>Optimal Power Flow</source>
+        <translation>Potentzia-fluxu optimoa</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="228"/>
+        <source>Run an optimal power flow analysis</source>
+        <translation>Ingengarri-errosko optimala analizatu</translation>
+    </message>
+    <message>
+        <source>Angle</source>
+        <translation>Zigurrena</translation>
+    </message>
+    <message>
+        <source>Available simulation results to show on the operator diagram</source>
+        <translation>Operatzailearen diagraman erakusteko simulazio rezultatuak</translation>
+    </message>
+    <message>
+        <source>Element</source>
+        <translation>Elementua</translation>
+    </message>
+    <message>
+        <source>Loading</source>
+        <translation>Karga</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Izena</translation>
+    </message>
+    <message>
+        <source>No results</source>
+        <translation>Ez dago rezultatu</translation>
+    </message>
+    <message>
+        <source>Operator diagram: {0}</source>
+        <translation>Operatzailearen diagrama: {0}</translation>
+    </message>
+    <message>
+        <source>P</source>
+        <translation>P</translation>
+    </message>
+    <message>
+        <source>Q</source>
+        <translation>Q</translation>
+    </message>
+    <message>
+        <source>Voltage</source>
+        <translation>Tentsioa</translation>
+    </message>
+</context>
+<context>
+    <name>OpfGeneralSettingsWidget</name>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="97"/>
+        <source>OPF General</source>
+        <translation>OPF Orokorra</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="181"/>
+        <source>Verbosity level</source>
+        <translation>Hitzezkotasun maila</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="194"/>
+        <source>Skip generation limits</source>
+        <translation>Saltatu belaunaldien mugak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="207"/>
+        <source>Verbose</source>
+        <translation>Hitzezkoa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="227"/>
+        <source>Choose the optimal power flow method</source>
+        <translation>Aukeratu potentzia-fluxuaren metodo optimoa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="240"/>
+        <source>Method</source>
+        <translation>Metodoa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="253"/>
+        <source>Add a results report in the logs</source>
+        <translation>Gehitu emaitzen txostena erregistroetan</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="256"/>
+        <source>Add report</source>
+        <translation>Gehitu txostena</translation>
+    </message>
+</context>
+<context>
+    <name>OpfLinearSettingsWidget</name>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="117"/>
+        <source>OPF Linear</source>
+        <translation>OPF Lineal</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="231"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the zonal grouping.&lt;br/&gt;When All (Copper plate) is selected, the branch restrictions are ignored&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aukeratu zonakako taldekatzea.&lt;br/&gt;Guztiak (Kobrezko plaka) hautatzen denean, adar-murrizketak ez dira aintzat hartzen&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="244"/>
+        <source>Time grouping</source>
+        <translation>Denbora taldekatzea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="291"/>
+        <source>Consider per-area generation spinning reserve</source>
+        <translation>Demagun eremu bakoitzeko belaunaldiko spinning-erreserba</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="294"/>
+        <source>Spinning reserve</source>
+        <translation>Spinning erreserba</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="307"/>
+        <source>Consider generation minimum up/down time</source>
+        <translation>Kontuan hartu belaunaldiaren gutxieneko gora-behera denbora</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="310"/>
+        <source>Consider min up/down time</source>
+        <translation>Kontuan hartu gora/behera denbora minimoa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="323"/>
+        <source>Consider the contingencies when dispatching</source>
+        <translation>Kontuan izan kontingentziak bidaltzean</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="326"/>
+        <source>Compute contingencies</source>
+        <translation>Kontingentziak kalkulatu</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="339"/>
+        <source>LODF matrix tolerance choosing contingencies</source>
+        <translation>LODF matrizearen tolerantzia kontingentziak aukeratzerakoan</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="361"/>
+        <source>Consider generation ramps</source>
+        <translation>Kontuan izan belaunaldi-arrapalak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="364"/>
+        <source>Consider ramps</source>
+        <translation>Demagun arrapalak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="377"/>
+        <source>Contingency tolerance</source>
+        <translation>Kontingentzia-tolerantzia</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="393"/>
+        <source>MIP framework</source>
+        <translation>MIP esparrua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="406"/>
+        <source>When checked, co-optimize AncillaryService reserve products in Linear OPF</source>
+        <translation>Aukeratuta, AncillaryService-ren reserve produkzioak Linear OPF-an ko-optimizatu</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="409"/>
+        <source>Consider ancillary services</source>
+        <translation>Altzazko zerbitzuak kontuan hartu</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="422"/>
+        <source>Zone grouping</source>
+        <translation>Zona taldekatzea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="435"/>
+        <source>Fix infeasible problems and rey with the relaxed problem. Applies to OPF and NTC</source>
+        <translation>Arazo bideraezinak konpondu eta arazo lasaiarekin rey. OPF eta NTC-i aplikatzen zaie</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="438"/>
+        <source>Fix infeasibilities and retry</source>
+        <translation>Konpondu bideraezintasunak eta saiatu berriro</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="451"/>
+        <source>Choose the external mixed integer framework</source>
+        <translation>Aukeratu kanpoko zenbaki oso mistoen esparrua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="464"/>
+        <source>Dispatch mode</source>
+        <translation>Bidalketa modua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="477"/>
+        <source>Instead of using the generation, loads cost for dispatching, use the GLSK (Generation, Load Shift Keys)</source>
+        <translation>Sorkuntza erabili beharrean, kargak bidaltzeko kostua, erabili GLSK (Generation, Load Shift Keys)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="480"/>
+        <source>Use GSLK as costs</source>
+        <translation>Erabili GSLK kostu gisa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="493"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the time grouping to possibly shorten the solution time.&lt;/p&gt;&lt;p&gt;This splits the time series by week, month, etc. and the subproblems are solved sequentially.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aukeratu denbora-taldekatzea irtenbide-denbora agian laburtzeko.&lt;/p&gt;&lt;p&gt;Honek denbora-seriea aste, hilabete eta abarren arabera banatzen du eta azpiarazoak sekuentzialki ebazten dira.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="506"/>
+        <source>When checked, the branch losses will be aproximated by a factor r * rate / (V^2)</source>
+        <translation>Egiaztatuta, adar-galerak r * tasa / (V^2) faktore baten bidez hurbilduko dira.</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="509"/>
+        <source>Approximate losses</source>
+        <translation>Gutxi gorabeherako galerak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="522"/>
+        <source>Choose the external mixed integer programming solver</source>
+        <translation>Aukeratu kanpoko zenbaki oso mistoen programazio-ebazlea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="535"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select how the generation dispatch should behave&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hautatu belaunaldien bidalketak nola jokatu behar duen&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="548"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The program will save the MIP formulation and be displayed in the text tab of the results&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Programak MIP formulazioa gordeko du eta emaitzen testu fitxan bistaratuko da&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="551"/>
+        <source>Report MIP formulation</source>
+        <translation>MIP formulazioa txostena</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="564"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked, the generation costs will use the quadratic coefficients cost, which will trigger a more complex formulation to approximate the quadratic thermal generation curve. Otherwise a linear model is used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aukeratuta badago, sorkuntza-kostuek koefiziente kuadratikoen kostua erabiliko dute, eta horrek formulazio konplexuago bat aktibatuko du sorkuntza termikoaren kurba kuadratikoa hurbiltzeko. Bestela, eredu lineal bat erabiliko da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="567"/>
+        <source>Use quadratic costs</source>
+        <translation>Erabili kostu kuadratikoak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="580"/>
+        <source>When checked, enforce branch phase angle difference limits (angle_min &lt;= theta_i - theta_j + phi_k &lt;= angle_max)</source>
+        <translation>Aukeratuta, altzazko faseko zenituak ezaratu (angle_min &lt;= theta_i - theta_j + phi_k &lt;= angle_max)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="583"/>
+        <source>Consider branch angle limits</source>
+        <translation>Altzazko zenituak kontuan hartu</translation>
+    </message>
+    <message>
+        <source>Include fixed transformer tap magnitudes in linear OPF power flows. This does not optimize tap positions.</source>
+        <translation type="vanished">Sarrera altzazko transformadoreko tapak linear OPF potentziaren urak. Honek tap pozizioak optimizatzen ez ditu.</translation>
+    </message>
+    <message>
+        <source>Consider tap magnitude</source>
+        <translation type="vanished">Tap altzazkoa kontuan hartu</translation>
+    </message>
+</context>
+<context>
+    <name>OpfNonlinearSettingsWidget</name>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="97"/>
+        <source>OPF Nonlinear</source>
+        <translation>OPF Linealizatu</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="194"/>
+        <source>Interior point solver maximum number of iterations</source>
+        <translation>Barruko puntu ebatzailea gehienezko iterazio-kopurua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="197"/>
+        <source>Iterations</source>
+        <translation>Iterazioak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="210"/>
+        <source>Initialize the interior point OPF with the power flow solution</source>
+        <translation>Hasieratu barruko puntua OPF potentzia-fluxuaren soluzioarekin</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="213"/>
+        <source>Initialize with power flow</source>
+        <translation>Hasieratu potentzia-fluxuarekin</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="236"/>
+        <source>Number of iterations of the method</source>
+        <translation>Metodoaren iterazio kopurua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="265"/>
+        <source>Interior point solver tolerance</source>
+        <translation>Barruko puntu ebazteko tolerantzia</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="268"/>
+        <source>Tolerance</source>
+        <translation>Tolerantzia</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="281"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Metodoaren errore-tolerantzia&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="284"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="306"/>
+        <source>Interior point solver method</source>
+        <translation>Barruko puntuak ebazteko metodoa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="309"/>
+        <source>IPS method</source>
+        <translation>IPS metodoa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="322"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Factor that multiplies each increment solution. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gehitze-soluzio bakoitza biderkatzen duen faktorea. &lt;/p&gt;&lt;p&gt;Praktikan, irtenbide arazoak moteltzeko erabiltzen da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="344"/>
+        <source>Interior point trust radius</source>
+        <translation>Barne-puntuaren konfiantza-erradioa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="347"/>
+        <source>Trust radius</source>
+        <translation>Konfiantza-erradioa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="360"/>
+        <source>General switch for reactive power limits control in the nonlinear optimal power flow</source>
+        <translation>Potentzia erreaktiboaren mugak kontrolatzeko etengailu orokorra potentzia-fluxu optimo ez-linealean</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="363"/>
+        <source>Control Q limits</source>
+        <translation>Kontrolatu Q mugak</translation>
+    </message>
+</context>
+<context>
+    <name>PandapowerImportDialogue</name>
+    <message>
+        <source>Import a pandapower network file (.json, .p, .sqlite, .xlsx) into VeraGrid.</source>
+        <translation>Importatu pandapower rete fitxotile bat VeraGrid-era (.json, .p, .sqlite, .xlsx).</translation>
+    </message>
+    <message>
+        <source>Pandapower (*.json *.p *.sqlite *.xlsx)</source>
+        <translation>Pandapower (*.json *.p *.sqlite *.xlsx)</translation>
+    </message>
+    <message>
+        <source>Pandapower Import</source>
+        <translation>Pandapower Importazioa</translation>
+    </message>
+    <message>
+        <source>Select a pandapower file first.</source>
+        <translation>pandapower fitxotile bat aukeratu lehenago.</translation>
+    </message>
+</context>
+<context>
+    <name>PgmExportDialogue</name>
+    <message>
+        <source>Export the active circuit to a Power Grid Model file (.pgm).</source>
+        <translation>Ekportatu kuitz aktiboa Power Grid Model fitxotile batera (.pgm).</translation>
+    </message>
+    <message>
+        <source>Power Grid Model unavailable: {reason}</source>
+        <translation>Modelo potentza-sareak eskuragarri ez dago: {reason}</translation>
+    </message>
+    <message>
+        <source>Power Grid Models (*.pgm)</source>
+        <translation>Modelo potentza-sareak (*.pgm)</translation>
+    </message>
+    <message>
+        <source>Power Grid Models Export</source>
+        <translation>Power Grid Modelak Ekportazioa</translation>
+    </message>
+</context>
+<context>
+    <name>PgmImportDialogue</name>
+    <message>
+        <source>Import a VeraGrid-exported Power Grid Model file (.pgm). The file does not contain base power, frequency or profile timestamps; enter those values below.</source>
+        <translation>Importatu VeraGrid-ek ekportatu Power Grid Model fitxotile bat (.pgm). Fitxotilek ez dute potentzia nagusi, frekuentzia edo profilaren timestampak barneet; sairaatu hauek zehar.</translation>
+    </message>
+    <message>
+        <source>Power Grid Models (*.pgm *.PGM)</source>
+        <translation>Power Grid Modelak (*.pgm *.PGM)</translation>
+    </message>
+    <message>
+        <source>Power Grid Models Import</source>
+        <translation>Power Grid Modelak Importazioa</translation>
+    </message>
+    <message>
+        <source>Select a Power Grid Model file first.</source>
+        <translation>Power Grid Model fitxotile bat aukeratu lehenago.</translation>
+    </message>
+</context>
+<context>
+    <name>PictureSettingsWindow</name>
+    <message>
+        <location filename="../Diagrams/PictureSettings/picture_settings.ui" line="1"/>
+        <source>Take picture</source>
+        <translation>Atera argazkia</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PictureSettings/picture_settings.ui" line="1"/>
+        <source>Export resolution</source>
+        <translation>Export resolution</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PictureSettings/picture_settings.ui" line="1"/>
+        <source>Colour results</source>
+        <translation>Koloreatu rezultatuak</translation>
+    </message>
+</context>
+<context>
+    <name>PlexosImportDialogue</name>
+    <message>
+        <source>PLEXOS Import</source>
+        <translation>PLEXOS Importazioa</translation>
+    </message>
+    <message>
+        <source>PLEXOS project (*.xml *.zip *.xlsx)</source>
+        <translation>PLEXOS proiektua (*.xml *.zip *.xlsx)</translation>
+    </message>
+    <message>
+        <source>Select PLEXOS project</source>
+        <translation>PLEXOS proiektua aukeratu</translation>
+    </message>
+    <message>
+        <source>Select PLEXOS results folder</source>
+        <translation>PLEXOS emaitzak lekuak aukeratu</translation>
+    </message>
+    <message>
+        <source>Select a PLEXOS project. An exported results folder is optional; if provided, it must contain interval generation and node-load CSV files.</source>
+        <translation>PLEXOS proiektua bat aukeratu. Emaitzak ekportatu lekuak aukeratu da; ematen bada, interval generation eta node-load CSV fitxotileak barneet behar ditu.</translation>
+    </message>
+    <message>
+        <source>Select an existing PLEXOS project file.</source>
+        <translation>PLEXOS proiektu fitxotile beste dagoen bat aukeratu.</translation>
+    </message>
+    <message>
+        <source>The results folder must contain the generation and node-load CSV files.</source>
+        <translation>Emaitzak lekuak generation eta node-load CSV fitxotileak barneet behar ditu.</translation>
     </message>
 </context>
 <context>
@@ -8697,6 +13170,394 @@ Tixatu eta ingurukoak xijutatu?</translation>
     </message>
 </context>
 <context>
+    <name>PowerFlowSettingsWidget</name>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="76"/>
+        <source>Power flow</source>
+        <translation>Potentzia-fluxua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="145"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum numberof iterations to use.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Tipical values: &lt;/p&gt;&lt;p&gt;Newton Raphson: 5&lt;/p&gt;&lt;p&gt;Levenberg-Marquards: 20&lt;/p&gt;&lt;p&gt;Fast decoupled: 10&lt;/p&gt;&lt;p&gt;Others: 20&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erabili beharreko gehieneko iterazio kopurua.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Balio tipikoak: &lt;/p&gt;&lt;p&gt;Newton Raphson: 5&lt;/p&gt;&lt;p&gt;Levenberg-Marquards: 20&lt;/p&gt;&lt;p&gt;Desakoplatu azkarra: 10&lt;/p&gt;&lt;p&gt;Beste batzuk: 20&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="148"/>
+        <source> iterations</source>
+        <translation> errepikapenak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="170"/>
+        <source>Find the tolerance that best represents the load values for power flow</source>
+        <translation>Bilatu potentzia-fluxuaren karga-balioak hobekien adierazten dituen perdoitasuna</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="200"/>
+        <source>Max. iterations</source>
+        <translation>Max. errepikapenak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="216"/>
+        <source>General switch for generators remote voltage control</source>
+        <translation>Sorgailuentzako etengailu orokorra urrutiko tentsioaren kontrola</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="219"/>
+        <source>Control remote voltage</source>
+        <translation>Kontrolatu urruneko tentsioa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="226"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If the selected method does not converge, try a list of methods that may help&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hautatutako metodoak bat egiten ez badu, saiatu lagungarri izan daitezkeen metodoen zerrenda bat&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="229"/>
+        <source>Retry with other methods</source>
+        <translation>Saiatu berriro beste metodo batzuekin</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="239"/>
+        <source>General switch for branches tap module control</source>
+        <translation>Adarren txorrota moduluaren kontrola etengailu orokorra</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="242"/>
+        <source>Control tap module</source>
+        <translation>Kontrolatu tap modulua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="249"/>
+        <source>Apply impedance tolerances</source>
+        <translation>Aplikatu inpedantzia-perdoiak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="256"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If active, the slack power is distributed among the generators according to their installed power &amp;quot;Snom&amp;quot;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aktibatuta badago, potentzia galga sorgailuen artean banatzen da instalatutako &quot;Snom&quot; potentziaren arabera.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="259"/>
+        <source>Distributed slack</source>
+        <translation>Banatutako slack</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="266"/>
+        <source>If checked, the power flow solution is initialized with a linear (so called DC) power flow first</source>
+        <translation>Hautatzen bada, potentzia-fluxuaren soluzioa lehenik potentzia-fluxu lineal batekin (DC deitzen dena) hasieratzen da.</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="269"/>
+        <source>Initialize angles</source>
+        <translation>Hasierako angeluak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="276"/>
+        <source>If active, the islands of a single node are ignored.</source>
+        <translation>Aktibo badago, nodo bakarreko uharteak ez dira aintzat hartzen.</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="279"/>
+        <source>Ignore single node islands</source>
+        <translation>Ez ikusi nodo bakarreko uharteei</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="289"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If active, the Vm0 and Va0 properties of the bus objects are used to initialize the power flow simulation.&lt;/p&gt;&lt;p&gt;If you need this it is a sign of grid ill conditioning by something else like incorrect impedances of too much loading, specially reactive power that cannot be transported.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aktibo badago, bus-objektuen Vm0 eta Va0 propietateak erabiltzen dira potentzia-fluxuaren simulazioa abiarazteko.&lt;/p&gt;&lt;p&gt;Hau behar baduzu, sarearen baldintzatze txarraren seinale da, adibidez, karga gehiegiko inpedantzia okerrak, garraiatu ezin den potentzia erreaktiboa bereziki.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="292"/>
+        <source>Use voltage guess</source>
+        <translation>Erabili tentsioa asmatzea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="299"/>
+        <source>Add a results report in the logs</source>
+        <translation>Gehitu emaitzen txostena erregistroetan</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="302"/>
+        <source>Add report</source>
+        <translation>Gehitu txostena</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="309"/>
+        <source>General switch for reactive power limits control</source>
+        <translation>Potentzia erreaktiboaren mugak kontrolatzeko etengailu orokorra</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="312"/>
+        <source>Control Q limits</source>
+        <translation>Kontrolatu Q mugak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="319"/>
+        <source>General switch for branches tap phase control</source>
+        <translation>Adarretarako etengailu orokorra</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="322"/>
+        <source>Control tap phase</source>
+        <translation>Kontrolatu tap fasea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="329"/>
+        <source>If checked, the controls are adjusted to their closest tap</source>
+        <translation>Hautatuta, kontrolak hurbilen dagoen kolpera doitzen dira</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="332"/>
+        <source>Orthogonalize controls</source>
+        <translation>Kontrolak ortogonalizatu</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="339"/>
+        <source>Correct the branches resistance using the temperature</source>
+        <translation>Zuzendu adarren erresistentzia tenperatura erabiliz</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="342"/>
+        <source>Apply temperature correction</source>
+        <translation>Aplikatu tenperatura zuzenketa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="364"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Factor that multiplies each increment solution. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gehitze-soluzio bakoitza biderkatzen duen faktorea. &lt;/p&gt;&lt;p&gt;Praktikan, irtenbide arazoak moteltzeko erabiltzen da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="367"/>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="416"/>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="469"/>
+        <source> p.u.</source>
+        <translation> p.u.</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="389"/>
+        <source>Level of console information. 0: None, 1: some information, 2: all the information</source>
+        <translation>Kontsolaren informazio maila. 0: bat ere ez, 1: informazio batzuk, 2: informazio guztia</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="399"/>
+        <source>Solver</source>
+        <translation>Ebazlea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="406"/>
+        <source>Trust radius</source>
+        <translation>Konfiantza-erradioa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="413"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Metodoaren errore-tolerantzia&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="419"/>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="472"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="445"/>
+        <source>Verbosity</source>
+        <translation>Hitzezkotasuna</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="452"/>
+        <source>Tolerance</source>
+        <translation>Tolerantzia</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="459"/>
+        <source>Controls apply after</source>
+        <translation>Kontrolak ondoren aplikatzen dira</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="466"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;VeraGrid does not have an &amp;quot;outer loop&amp;quot;&lt;br/&gt;Instead, in iterative numerical methods (Newton-Raphson, Levenberg-Marquardt, Powell Dog Leg) the controls apply after a certain error threshold has been reached.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;VeraGrid ez du &quot;kanpoko begizta&quot;rik&lt;br/&gt;Horren ordez, zenbakizko metodo iteratiboetan (Newton-Raphson, Levenberg-Marquardt, Powell Dog Leg) kontrolak errore-atalase jakin bat lortu ondoren aplikatzen dira.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>PowerImportDialog</name>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="26"/>
+        <source>Import OSM power infrastructure</source>
+        <translation>Importatu OSM potentza infrastruktura</translation>
+    </message>
+    <message>
+        <source>Import power infrastructure into the current circuit. The initial area is the visible map.</source>
+        <translation type="vanished">Egurrezko infrastruktura saioan importatu. Area lehenatakoa da mapa ikusgarria.</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="60"/>
+        <source>Selected map area</source>
+        <translation>Areaa hautspondarta</translation>
+    </message>
+    <message>
+        <source>Edit area</source>
+        <translation type="vanished">Areaa editatu</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="50"/>
+        <source>Import OSM power infrastructure into the current circuit.</source>
+        <translation>OSM potentzia-infrarakurak sirkuitu aktua artean importatzea.</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="70"/>
+        <source>Select the import area on the map.</source>
+        <translation>Haitarako areaa mapaan hautatu.</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="73"/>
+        <source>Select area</source>
+        <translation>Areaa aukeratu</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="84"/>
+        <source>Vector tile zoom:</source>
+        <translation>Zoom vektore tile-an:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="94"/>
+        <source>Higher zoom levels include more detail and may require more tiles.</source>
+        <translation>Zoom gehiagoak detaldi gehiago lortzen dituzte eta tile gehiagoak behar direzki.</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="104"/>
+        <source>Skip intermediate waypoints:</source>
+        <translation>Bideaak arteko waypointak atalatu:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="114"/>
+        <source> %</source>
+        <translation> %</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="124"/>
+        <source>Connection aggressiveness:</source>
+        <translation>Harreman agresibitatea:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="134"/>
+        <source>Matching OSM lines: connect fragments sharing an ID. Conservative: also connect to a unique compatible substation. Nearest: connect to the nearest compatible station or line endpoint. Exact mapped connections are always kept.</source>
+        <translation>OSM lortutako lortuak: ID batean partekatzen diren fragmentuak harremanatu. Konservatiboa: substation kompatibil batearekin ere harremanatu. Urrainena: eta kompatibilarekin edo lortuaren amaiera urrainenarekin harremanatu. Harreman zehatzak betiko mantentzen dira.</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="141"/>
+        <source>Matching OSM lines only</source>
+        <translation>OSM lortuak bakarrik</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="146"/>
+        <source>Conservative</source>
+        <translation>Konservatiboa</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="151"/>
+        <source>Nearest compatible endpoints</source>
+        <translation>Amaierak kompatibilenak urrainenak</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="159"/>
+        <source>Maximum endpoint connection distance:</source>
+        <translation>Amaierak harremanatzeko furmuzki gehiena:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="169"/>
+        <source>Maximum distance for the selected connection policy. Set to zero to disable proximity matching.</source>
+        <translation>Harreman politika hautspondartako furmuzki gehiena. Zeroan egiteko urraiestasunean lortutako harremanak desaktatu.</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="172"/>
+        <source> m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="198"/>
+        <source>Accept</source>
+        <translation>Onartu</translation>
+    </message>
+    <message>
+        <source>Maximum connection distance:</source>
+        <translation type="vanished">Harremanatzeko furmuzki gehiena:</translation>
+    </message>
+    <message>
+        <source> km</source>
+        <translation type="vanished"> km</translation>
+    </message>
+    <message>
+        <source>Line or cable template:</source>
+        <translation type="vanished">Lortu edo kabeleko plantilla:</translation>
+    </message>
+    <message>
+        <source>Only candidates compatible with the selected catalogue template can use it.</source>
+        <translation type="vanished">Hau, hautspondarta katalogo plantillaarekin kompatibilak diren kandidatuak bakarrak erabil dezakete.</translation>
+    </message>
+    <message>
+        <source>Include inactive equipment when identifying islands</source>
+        <translation type="vanished">Izulaak identifikatzeko inaktiboakak aguztatu</translation>
+    </message>
+    <message>
+        <source>Useful for OSM imports, whose equipment is initially inactive.</source>
+        <translation type="vanished">OSM importuakren eguna, materialak hasieran inaktiboak direneentzat erabilgarria.</translation>
+    </message>
+    <message>
+        <source>Treat HVDC and converter links as connections</source>
+        <translation type="vanished">HVDC eta konbertitzaile linkak harremanak gisa tratatu</translation>
+    </message>
+    <message>
+        <source>Clear this to keep separate AC synchronous islands distinct across HVDC and VSC links.</source>
+        <translation type="vanished">Hau garbitu, HVDC eta VSC linketarako izula AC sinkronoak lotura osagarriak mantentzeko.</translation>
+    </message>
+    <message>
+        <source>Connect islands and repair data after import</source>
+        <translation type="vanished">Izulaak harremanatu eta datosak berritzeko importuaren ondoren</translation>
+    </message>
+    <message>
+        <source>Repairs apply to the current circuit; inferred equipment is inactive until reviewed.</source>
+        <translation type="vanished">Berritzak herkuntza aktuari aplikatzen dira; materialak inaktiboak dira aztertu arte.</translation>
+    </message>
+    <message>
+        <source>Connect and repair current circuit</source>
+        <translation type="vanished">Herkuntza aktuari harremanatu eta berritzeko</translation>
+    </message>
+    <message>
+        <source>New lines and transformers remain inactive until reviewed.</source>
+        <translation type="vanished">Lortu eta transformadore berriak aztertu arte inaktiboak izaten dira.</translation>
+    </message>
+    <message>
+        <source>Also connect to a unique nearby compatible substation.</source>
+        <translation>Substation kompatibil batearekin ere harremanatu urrain batean.</translation>
+    </message>
+    <message>
+        <source>Connect nearby fragments only when they share an OSM line ID.</source>
+        <translation>Urraineko fragmentuak OSM lortu ID batean partekatzen dituztenean bakarrik harremanatu.</translation>
+    </message>
+    <message>
+        <source>Connect to the nearest compatible substation or line endpoint, even for different OSM lines.</source>
+        <translation>Substation kompatibil batearekin edo lortuaren amaiera urrainenarekin harremanatu, OSM lortu ezberdierako ere.</translation>
+    </message>
+    <message>
+        <source>No template (unparameterised line)</source>
+        <translation type="vanished">Plantilla ez (lortu parametrizatu gabe)</translation>
+    </message>
+    <message>
+        <source>Overhead line</source>
+        <translation type="vanished">Lortu airean</translation>
+    </message>
+    <message>
+        <source>Sequence line</source>
+        <translation type="vanished">Sekuentziako linia</translation>
+    </message>
+    <message>
+        <source>Underground cable</source>
+        <translation type="vanished">Kabele harahi</translation>
+    </message>
+</context>
+<context>
     <name>ProceduralGridWindow</name>
     <message>
         <source>Procedural grid expansion</source>
@@ -8725,6 +13586,38 @@ Tixatu eta ingurukoak xijutatu?</translation>
     <message>
         <source>Procedural grid preview</source>
         <translation>Sareko ikusaldi prozedurala</translation>
+    </message>
+    <message>
+        <source>CAPEX (M€)</source>
+        <translation>CAPEX (M€)</translation>
+    </message>
+    <message>
+        <source>Dominated</source>
+        <translation>Dominatuta</translation>
+    </message>
+    <message>
+        <source>Generate</source>
+        <translation>Sortu</translation>
+    </message>
+    <message>
+        <source>Losses (MW)</source>
+        <translation>Galderaak (MW)</translation>
+    </message>
+    <message>
+        <source>No alternative could be generated.</source>
+        <translation>Alternatiba bat sortu nahi ez da.</translation>
+    </message>
+    <message>
+        <source>Pareto front</source>
+        <translation>Pareto aurreko</translation>
+    </message>
+    <message>
+        <source>Pareto set</source>
+        <translation>Pareto taldea</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>Aurrebista</translation>
     </message>
 </context>
 <context>
@@ -8778,6 +13671,521 @@ Ezaretatu balio datuaren urratzaile bat.</translation>
     <message>
         <source>Profile data cannot be charted</source>
         <translation>Profilaren datosak ez dira grafikoizkia</translation>
+    </message>
+</context>
+<context>
+    <name>ProfilesExportDialogue</name>
+    <message>
+        <source>Device Profiles Export</source>
+        <translation>Device Profileak Ekportazioa</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Esportatu</translation>
+    </message>
+    <message>
+        <source>Export all device time-series profiles to an Excel workbook (.xlsx).</source>
+        <translation>Ekportatu gaien time-series profileak guztie Excel liburketan (.xlsx).</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionCoordinationDialog</name>
+    <message>
+        <source>Add at least one pair.</source>
+        <translation>Birakoordina bat baino gehiago gehitu.</translation>
+    </message>
+    <message>
+        <source>Choose different primary and backup relays.</source>
+        <translation>Birakoordina nagusi eta respaldoak aukeratu.</translation>
+    </message>
+    <message>
+        <source>Select a pair to plot.</source>
+        <translation>Zurbilatzeko birakoordina bat aukeratu.</translation>
+    </message>
+    <message>
+        <source>Select a pair to update.</source>
+        <translation>Uragraitzeko birakoordina bat aukeratu.</translation>
+    </message>
+    <message>
+        <source>Select two active protection devices.</source>
+        <translation>Babes-ezkerrak aktibo biak aukeratu.</translation>
+    </message>
+    <message>
+        <source>This pair is already in the study.</source>
+        <translation>Birakoordina hau egoeraan dagoelako.</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionCoordinationForm</name>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="14"/>
+        <source>Protection coordination</source>
+        <translation>Babesakaupen koordinazioa</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="26"/>
+        <source>Primary</source>
+        <translation>Primarioa</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="39"/>
+        <source>Backup</source>
+        <translation>Backup</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="52"/>
+        <source>Minimum margin</source>
+        <translation>Minimum margea</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="62"/>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="80"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Static grading assumes unchanged fault currents. &lt;/p&gt;&lt;p&gt;Fuse pairs at the same terminal are graded by phase; &lt;/p&gt;&lt;p&gt;other pairs use the most conservative clearing and operating times. &lt;/p&gt;&lt;p&gt;Use an operation sequence to study current changes after switching.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Graduazio statikoa kudeakusten duen zorrotzaren orrurrentzak ez aldatu. &lt;/p&gt;&lt;p&gt;Terminal bateko fuse-paireak fasek graduatzen dira; &lt;/p&gt;&lt;p&gt;zure paireak errazpen eta funtzionamendun egokia erabiltzen dute. &lt;/p&gt;&lt;p&gt;Zorrotzaren altzera aldatu ondorenko orrurrentzako paguetsa ikusteko eragiltza sekizi batean erabili.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="89"/>
+        <source>Add pair</source>
+        <translation>Pair berri bat gehitu</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="103"/>
+        <source>Update selected</source>
+        <translation>Aukeratua eguneratu</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="117"/>
+        <source>Remove selected</source>
+        <translation>Hau daurreko bete</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="154"/>
+        <source>Plot current</source>
+        <translation>Orrurrenta plotatu</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="168"/>
+        <source>Plot voltage</source>
+        <translation>Toldoitura plotatu</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="182"/>
+        <source>Plot directional</source>
+        <translation>Direzionala plotatu</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="196"/>
+        <source>Plot distance</source>
+        <translation>Distancia plotatu</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="223"/>
+        <source>Run protection coordination</source>
+        <translation>Babesakaupen koordinazioa egiteko</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionCurveDialog</name>
+    <message>
+        <source>All fault markers</source>
+        <translation>Kudeaketa-markadoreak guztientelako</translation>
+    </message>
+    <message>
+        <source>Current referred to {voltage:g} kV (A)</source>
+        <translation>Korrientea {voltage:g} kV-ra (A) referatuta</translation>
+    </message>
+    <message>
+        <source>Primary clearing and backup trip</source>
+        <translation>Birakoordina nagusi eta respaldoko tripaketa</translation>
+    </message>
+    <message>
+        <source>Time (s)</source>
+        <translation>Egurdika (s)</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionCurveForm</name>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCurve/protection_curve_dialog_gui.ui" line="14"/>
+        <source>Protection time-current curves</source>
+        <translation>Babesakaupen iraun-orrurrenta kurbakak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCurve/protection_curve_dialog_gui.ui" line="18"/>
+        <source>Currents are referred using nominal voltages. Phase, ground, and negative-sequence curves use their own measured current; markers show operating stages for solved faults, using the first recloser shot. Use Plot voltage for voltage elements.</source>
+        <translation>Orrurrentak nominatiboa altzera erabiltzen dira. Fase, lurra eta negatibo-sekiziak kurbakak beren orrurrenta neurritakoak erabiltzen dute; markereduak zorrotzaren altzera argitaratako etapeak erakusten ditu, lehen recloser tiroa erabiltuz. Altzera elementuetarako Toldoitura plotatu erabili.</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionDirectionalDialog</name>
+    <message>
+        <source>All fault markers</source>
+        <translation>Kudeaketa-markadoreak guztientelako</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>Backup</translation>
+    </message>
+    <message>
+        <source>Current in phase with voltage (A)</source>
+        <translation>Korrientea altzariarekin sinkronizatuta (A)</translation>
+    </message>
+    <message>
+        <source>High trip line</source>
+        <translation>Tripa altoko linia</translation>
+    </message>
+    <message>
+        <source>Low trip line</source>
+        <translation>Tripa txikoko linia</translation>
+    </message>
+    <message>
+        <source>Magnitude boundary</source>
+        <translation>Magnitudearen grenika</translation>
+    </message>
+    <message>
+        <source>P1 blocking disabled</source>
+        <translation>P1 blokeak desaktatuta</translation>
+    </message>
+    <message>
+        <source>P1 blocking enabled</source>
+        <translation>P1 blokeak aktiboa</translation>
+    </message>
+    <message>
+        <source>Primary</source>
+        <translation>Primarioa</translation>
+    </message>
+    <message>
+        <source>Quadrature current (A)</source>
+        <translation>Korrientea kuadraturako (A)</translation>
+    </message>
+    <message>
+        <source>backup</source>
+        <translation>respaldo</translation>
+    </message>
+    <message>
+        <source>no trip</source>
+        <translation>tripaketa ez</translation>
+    </message>
+    <message>
+        <source>primary</source>
+        <translation>nagusi</translation>
+    </message>
+    <message>
+        <source>trip {time:g} s</source>
+        <translation>tripaketa {time:g} s</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionDirectionalForm</name>
+    <message>
+        <location filename="../DeviceEditors/ProtectionDirectional/protection_directional_dialog_gui.ui" line="14"/>
+        <source>Directional overcurrent characteristics</source>
+        <translation>Zorrotzaren orrurrenta direzionalaren ekarriak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionDirectional/protection_directional_dialog_gui.ui" line="18"/>
+        <source>Currents are rotated to each phase-voltage reference. The low line is the pickup boundary; the high line and circle separate timing regions. Pickup is left of a vertical low line or below a tilted low line. Markers show the first recloser shot. Forward positive-sequence power can block operation; a collapsed phase voltage cannot polarize it.</source>
+        <translation>Orrurrentak fase-altzera referentza bakoitzara itxurti egiten dira. Line baxua &apos;pickup&apos; erronka da; linea altua eta zirkuluak iraun-aldeak banatzen dituzte. Pickup-a line baxu vertikal batearen lehoan edo line baxu inklinatua batearen azpian dago. Markereduak lehen recloser tiroa erakusten dute. Indarre positibo-sekiziak funtzionamendua blokea daiteke; fase altzera kolapsatuta dagoenak polarizatu nahi ez dute.</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionDistanceDialog</name>
+    <message>
+        <source>All fault markers</source>
+        <translation>Kudeaketa-markadoreak guztientelako</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>Backup</translation>
+    </message>
+    <message>
+        <source>Ground</source>
+        <translation>Lurra</translation>
+    </message>
+    <message>
+        <source>Phase</source>
+        <translation>Fasea</translation>
+    </message>
+    <message>
+        <source>Primary</source>
+        <translation>Primarioa</translation>
+    </message>
+    <message>
+        <source>Reactance (Ω)</source>
+        <translation>Reaktantzia (Ω)</translation>
+    </message>
+    <message>
+        <source>Resistance (Ω)</source>
+        <translation>Eriktasuna (Ω)</translation>
+    </message>
+    <message>
+        <source>Zone {zone} {label} reach</source>
+        <translation>Zona {zone} {label} eradi</translation>
+    </message>
+    <message>
+        <source>Z{zone}: {time:g} s</source>
+        <translation>Z{zone}: {time:g} s</translation>
+    </message>
+    <message>
+        <source>backup</source>
+        <translation>respaldo</translation>
+    </message>
+    <message>
+        <source>forward</source>
+        <translation>aurrera</translation>
+    </message>
+    <message>
+        <source>no trip</source>
+        <translation>tripaketa ez</translation>
+    </message>
+    <message>
+        <source>primary</source>
+        <translation>nagusi</translation>
+    </message>
+    <message>
+        <source>reverse</source>
+        <translation>arrengo</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionDistanceForm</name>
+    <message>
+        <location filename="../DeviceEditors/ProtectionDistance/protection_distance_dialog_gui.ui" line="14"/>
+        <source>Distance protection characteristics</source>
+        <translation>Distancia babesakaupenaren ekarriak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionDistance/protection_distance_dialog_gui.ui" line="18"/>
+        <source>Ground loops include zero-sequence compensation. Points are shown in primary ohms at each relay terminal; reverse direction reverses the measured current. Markers show trip time before breaker delay. Reversed zones appear on the opposite side of the zone 1 reference.</source>
+        <translation>Ground loops include zero-sequence compensation. Points are shown in primary ohms at each relay terminal; reverse direction reverses the measured current. Markers show trip time before breaker delay. Reversed zones appear on the opposite side of the zone 1 reference.</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionMarkerItem</name>
+    <message>
+        <source>Delete protection device</source>
+        <translation>Protektazio cihazua bete</translation>
+    </message>
+    <message>
+        <source>Edit protection device</source>
+        <translation>Babes-ezkerrako editaketa</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionResultsPlot</name>
+    <message>
+        <source> · no saved operating points</source>
+        <translation>· egoera funtzionatzeko puntuak ez dagoen</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>Backup</translation>
+    </message>
+    <message>
+        <source>Current referred to {voltage:g} kV (A)</source>
+        <translation>Korrientea {voltage:g} kV-ra (A) referatuta</translation>
+    </message>
+    <message>
+        <source>Device identifiers were not saved; rerun this study</source>
+        <translation>Ezkerraren identifikadoreak ez dira egoitza; egoera hau berriro egina</translation>
+    </message>
+    <message>
+        <source>Fault</source>
+        <translation>Fault</translation>
+    </message>
+    <message>
+        <source>Fault inception
+0 s</source>
+        <translation>Kudeaketaaren hasiera
+0 s</translation>
+    </message>
+    <message>
+        <source>No events recorded for this case</source>
+        <translation>Erekinak ez dira egoitza kasu honeko</translation>
+    </message>
+    <message>
+        <source>No positive current and time values to plot</source>
+        <translation>Zurbilatzeko korriente eta egurdiko balore positiboak ez dira</translation>
+    </message>
+    <message>
+        <source>No unique successful result for this case; rerun the study</source>
+        <translation>Erekin bakarra eta arrakastatsua ez dago kasu honeko; egoera hau berriro egina</translation>
+    </message>
+    <message>
+        <source>Primary</source>
+        <translation>Primarioa</translation>
+    </message>
+    <message>
+        <source>Protection operation sequence</source>
+        <translation>Protection operation sequence</translation>
+    </message>
+    <message>
+        <source>Select a protection case</source>
+        <translation>Babes-kasu bat aukeratu</translation>
+    </message>
+    <message>
+        <source>Study curves were not saved and a device is no longer available</source>
+        <translation>Egoera kurkumeak ez dira egoitza eta ezkerra bat dagoen ez da</translation>
+    </message>
+    <message>
+        <source>Time (s)</source>
+        <translation>Egurdika (s)</translation>
+    </message>
+    <message>
+        <source>Time from fault inception (s)</source>
+        <translation>Kudeaketaaren hasieratik egurdikoa (s)</translation>
+    </message>
+    <message>
+        <source>Time-current coordination · {margin} · {source}</source>
+        <translation>Egurdiko-errendimendu koordinazioa · {margin} · {source}</translation>
+    </message>
+    <message>
+        <source>Unknown device</source>
+        <translation>Ez da zertan ezkerra</translation>
+    </message>
+    <message>
+        <source>current device settings; study curves unavailable</source>
+        <translation>ezkerraren egoera funtzionatzeko ingurunea; egoera kurkumeak ez da erabilgarriak</translation>
+    </message>
+    <message>
+        <source>fault inception</source>
+        <translation>kudeaketaaren hasiera</translation>
+    </message>
+    <message>
+        <source>margin not determined</source>
+        <translation>margina ez dago determinatuta</translation>
+    </message>
+    <message>
+        <source>margin {actual:.3g} s; required {required:.3g} s</source>
+        <translation>margin {actual:.3g} s; required {required:.3g} s</translation>
+    </message>
+    <message>
+        <source>saved study curves</source>
+        <translation>kurreak sagarrakoak</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionSequenceDialog</name>
+    <message>
+        <source>All faults in a sequence must use the same calculation method.</source>
+        <translation>Sekuentziako saña guztiek berari kalkulatzeko metodo baten erabiltzea behar dute.</translation>
+    </message>
+    <message>
+        <source>Each controlled switch needs finite impedance.</source>
+        <translation>Bako kontrolatutako altzari batek impedantzia finitate bat behar dio.</translation>
+    </message>
+    <message>
+        <source>Each fuse switch needs nonzero impedance and Reducible disabled.</source>
+        <translation>Bako fusio altzari batek impedantzia zero ez bat behar du eta Reducible desaktatuta dagoela.</translation>
+    </message>
+    <message>
+        <source>Every selected device needs a controlled breaker.</source>
+        <translation>Sailkapen bakoak altzari kontrolatuta bat behar du.</translation>
+    </message>
+    <message>
+        <source>Fuse pole operation requires a phase-domain fault study.</source>
+        <translation>Fusio polearen funtzionamenduak fase-domainoko saña-estudio bat eskatzen du.</translation>
+    </message>
+    <message>
+        <source>Select a fault.</source>
+        <translation>Saña bat aukeratu.</translation>
+    </message>
+    <message>
+        <source>Select at least one protection device.</source>
+        <translation>Babarragarri pertsonak bat aukeratu.</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionSequenceForm</name>
+    <message>
+        <location filename="../DeviceEditors/ProtectionSequence/protection_sequence_dialog_gui.ui" line="14"/>
+        <source>Protection operation sequence</source>
+        <translation>Protection operation sequence</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionSequence/protection_sequence_dialog_gui.ui" line="20"/>
+        <source>Fault</source>
+        <translation>Fault</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionSequence/protection_sequence_dialog_gui.ui" line="35"/>
+        <source>Fault disappears at</source>
+        <translation>Fault disappears at</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionSequence/protection_sequence_dialog_gui.ui" line="51"/>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionSequence/protection_sequence_dialog_gui.ui" line="62"/>
+        <source>Select relays, reclosers, or fuses to simulate</source>
+        <translation>Select relays, reclosers, or fuses to simulate</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionSequence/protection_sequence_dialog_gui.ui" line="81"/>
+        <source>Run protection operation sequence</source>
+        <translation>Run protection operation sequence</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionVoltageCurveDialog</name>
+    <message>
+        <source>All fault markers</source>
+        <translation>Kudeaketa-markadoreak guztientelako</translation>
+    </message>
+    <message>
+        <source>Negative-sequence voltage</source>
+        <translation>Toldoaldak negatibo-sekuentzia</translation>
+    </message>
+    <message>
+        <source>Negative-sequence voltage (p.u.)</source>
+        <translation>Toldoaldak negatibo-sekuentzia (p.u.)</translation>
+    </message>
+    <message>
+        <source>Negative-sequence voltage: primary clearing and backup trip</source>
+        <translation>Toldoaldak negatibo-sekuentzia: garbitze legezkoa eta zigilerako garbitzea</translation>
+    </message>
+    <message>
+        <source>Phase voltage</source>
+        <translation>Toldoaldak fasea</translation>
+    </message>
+    <message>
+        <source>Phase voltage (p.u.)</source>
+        <translation>Toldoaldak fasea (p.u.)</translation>
+    </message>
+    <message>
+        <source>Primary clearing and backup trip</source>
+        <translation>Birakoordina nagusi eta respaldoko tripaketa</translation>
+    </message>
+    <message>
+        <source>Time (s)</source>
+        <translation>Egurdika (s)</translation>
+    </message>
+    <message>
+        <source>backup trip</source>
+        <translation>Zigilerako garbitzea</translation>
+    </message>
+    <message>
+        <source>primary clearing</source>
+        <translation>Garbitze legezkoa</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionVoltageCurveForm</name>
+    <message>
+        <location filename="../DeviceEditors/ProtectionVoltageCurve/protection_voltage_curve_dialog_gui.ui" line="14"/>
+        <source>Protection voltage-time curves</source>
+        <translation>Protection voltage-time curves</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionVoltageCurve/protection_voltage_curve_dialog_gui.ui" line="18"/>
+        <source>Undervoltage uses the lowest phase voltage; overvoltage uses the highest. The 47 tab uses negative-sequence voltage. Primary curves include breaker time. Each device is shown on its own voltage base.</source>
+        <translation>Undervoltage uses the lowest phase voltage; overvoltage uses the highest. The 47 tab uses negative-sequence voltage. Primary curves include breaker time. Each device is shown on its own voltage base.</translation>
     </message>
 </context>
 <context>
@@ -8843,41 +14251,52 @@ Ezaretatu balio datuaren urratzaile bat.</translation>
     <name>PsseImportDialog</name>
     <message>
         <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="14"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="39"/>
         <source>PSS/e Import</source>
         <translation>PSS/e Inportazioa</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="35"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="64"/>
+        <source>Select a RAW or RAWX file...</source>
+        <translation>RAW edo RAWX fitxategia aukeratu...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="75"/>
+        <source>Select file...</source>
+        <translation>Fitxategi aukeratu...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="100"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use &amp;quot;I_J_ckt&amp;quot; insetad of &lt;/p&gt;&lt;p&gt;&amp;quot;I_Iname_VI_J_Jname_VJ_ckt&amp;quot;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erabili &quot;I_J_ckt&quot; sartuta &lt;/p&gt;&lt;p&gt;&quot;I_Iname_VI_J_Jname_VJ_ckt&quot;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="38"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="103"/>
         <source>Use short branch names</source>
         <translation>Erabili adar-izen laburrak</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="45"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="110"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PSS/e taps might not come adjusted &lt;/p&gt;&lt;p&gt;to the specified tap positions, &lt;/p&gt;&lt;p&gt;Do you want to adjust them?&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Baliteke PSS/e txorrotak ez etortzea egokituta &lt;/p&gt;&lt;p&gt;zehaztutako kolpe posizioetara, &lt;/p&gt;&lt;p&gt;Egokitu nahi dituzu?&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="48"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="113"/>
         <source>Adjust taps to integer positions</source>
         <translation>Egokitu ukituak osoko posizioetara</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="55"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="165"/>
         <source>Import</source>
         <translation>Inportatu</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="75"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="120"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PSS/e does not handle the difference of nominal &lt;/p&gt;&lt;p&gt;voltage between the bus and the transformer (the vitual tap) &lt;/p&gt;&lt;p&gt;If checked, this will make the transformer nominal voltages &lt;/p&gt;&lt;p&gt;equal to the buses nominal voltage to behave like PSS/e&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PSS/e ez du kudeatzen nominalaren aldea &lt;/p&gt;&lt;p&gt;busaren eta transformadorearen arteko tentsioa (vitual txorrota) &lt;/p&gt;&lt;p&gt;Egiaztatuz gero, transformadorearen tentsio nominalak izango dira &lt;/p&gt;&lt;p&gt;autobusen tentsio nominalaren berdina PSS/e bezala jokatzeko&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="78"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="123"/>
         <source>Flatten virtual taps</source>
         <translation>Bidatuzko txorrotak berdindu</translation>
     </message>
@@ -8887,6 +14306,56 @@ Ezaretatu balio datuaren urratzaile bat.</translation>
     <message>
         <source>PSS/e import</source>
         <translation>PSS/e ingizketa</translation>
+    </message>
+    <message>
+        <source>PSS/e files (*.raw *.RAW *.rawx *.RAWX)</source>
+        <translation>PSS/e fitxategiak (*.raw *.RAW *.rawx *.RAWX)</translation>
+    </message>
+    <message>
+        <source>Select PSS/e file</source>
+        <translation>PSS/e fitxategia aukeratu</translation>
+    </message>
+    <message>
+        <source>Select a PSS/e file first.</source>
+        <translation>Lehenago PSS/e fitxategia aukeratu.</translation>
+    </message>
+</context>
+<context>
+    <name>PwfImportDialogue</name>
+    <message>
+        <source>ANAREDE PWF (*.pwf *.PWF)</source>
+        <translation>ANAREDE PWF (*.pwf *.PWF)</translation>
+    </message>
+    <message>
+        <source>ANAREDE PWF Import</source>
+        <translation>ANAREDE PWF Importazioa</translation>
+    </message>
+    <message>
+        <source>Import a ANAREDE PWF file into VeraGrid.</source>
+        <translation>Importatu ANAREDE PWF fitxotile bat VeraGrid-era.</translation>
+    </message>
+    <message>
+        <source>Select an ANAREDE PWF file first.</source>
+        <translation>ANAREDE PWF fitxotile bat aukeratu lehenago.</translation>
+    </message>
+</context>
+<context>
+    <name>PypsaImportDialogue</name>
+    <message>
+        <source>Import a PyPSA NetCDF or HDF5 network. HDF5 requires PyTables.</source>
+        <translation>Importatu PyPSA NetCDF edo HDF5 rete bat. HDF5-ek PyTables behar ditu.</translation>
+    </message>
+    <message>
+        <source>PyPSA Import</source>
+        <translation>PyPSA Importazioa</translation>
+    </message>
+    <message>
+        <source>PyPSA networks (*.nc *.NC *.hdf5 *.HDF5 *.h5 *.H5 *.hdf *.HDF)</source>
+        <translation>PyPSA reteak (*.nc *.NC *.hdf5 *.HDF5 *.h5 *.H5 *.hdf *.HDF)</translation>
+    </message>
+    <message>
+        <source>Select a PyPSA NetCDF or HDF5 file.</source>
+        <translation>PyPSA NetCDF edo HDF5 fitxotile bat aukeratu.</translation>
     </message>
 </context>
 <context>
@@ -8930,10 +14399,657 @@ Ezaretatu balio datuaren urratzaile bat.</translation>
     </message>
 </context>
 <context>
+    <name>RelayDeviceEditor</name>
+    <message>
+        <source>Choose a curve</source>
+        <translation>Kurre bat aukeratu</translation>
+    </message>
+    <message>
+        <source>Choose a curve.</source>
+        <translation>Kurre bat aukeratu.</translation>
+    </message>
+    <message>
+        <source>Choose a preset.</source>
+        <translation>Aurreko egoera bat aukeratu.</translation>
+    </message>
+    <message>
+        <source>Current / pickup</source>
+        <translation>Corriente / aukeraketa</translation>
+    </message>
+    <message>
+        <source>Current presets cannot be applied to voltage curves.</source>
+        <translation>Corrientearen presetakoldoaldak kurreetan ez dira aplikatu proposatu.</translation>
+    </message>
+    <message>
+        <source>Delayed curve tables are unavailable.</source>
+        <translation>Kurre taula geratzekoak ez dira eskuragarriak.</translation>
+    </message>
+    <message>
+        <source>Directional inner</source>
+        <translation>Indirektzioal goiko</translation>
+    </message>
+    <message>
+        <source>Enter valid curve points to preview</source>
+        <translation>Auragarri saoiteko kurre puntuak sartu.</translation>
+    </message>
+    <message>
+        <source>Ground</source>
+        <translation>Lurra</translation>
+    </message>
+    <message>
+        <source>Ground delayed</source>
+        <translation>Lantur geratzeko</translation>
+    </message>
+    <message>
+        <source>Ground fast</source>
+        <translation>Lantur azkarra</translation>
+    </message>
+    <message>
+        <source>Ground reset</source>
+        <translation>Lantur berresetzea</translation>
+    </message>
+    <message>
+        <source>No curve points</source>
+        <translation>Kurre puntuak ez</translation>
+    </message>
+    <message>
+        <source>Operating presets cannot be applied to reset curves.</source>
+        <translation>Presetak funtzionamendakoak berresetzeko kurreetan ez dira aplikatu proposatu.</translation>
+    </message>
+    <message>
+        <source>Overvoltage</source>
+        <translation>Toldoaldak altu</translation>
+    </message>
+    <message>
+        <source>Phase</source>
+        <translation>Fasea</translation>
+    </message>
+    <message>
+        <source>Phase delayed</source>
+        <translation>Fase geratzeko</translation>
+    </message>
+    <message>
+        <source>Phase fast</source>
+        <translation>Fase azkarra</translation>
+    </message>
+    <message>
+        <source>Phase reset</source>
+        <translation>Fase berresetzea</translation>
+    </message>
+    <message>
+        <source>Preview of the selected table, including unapplied edits. Analytical timing modes are not shown.</source>
+        <translation>Taula aukeratutakoaren auragarria, ez aplikatuako egiturak barne hartuta. Modele analytikoak ez dira erakusten.</translation>
+    </message>
+    <message>
+        <source>Protection curves</source>
+        <translation>Protektazio kurbakak</translation>
+    </message>
+    <message>
+        <source>Tabulated characteristic</source>
+        <translation>Karakteristika taulakakoa</translation>
+    </message>
+    <message>
+        <source>Time (s)</source>
+        <translation>Egurdika (s)</translation>
+    </message>
+    <message>
+        <source>Undervoltage</source>
+        <translation>Toldoaldak baxu</translation>
+    </message>
+    <message>
+        <source>Voltage (p.u.)</source>
+        <translation>Toldoaldak (p.u.)</translation>
+    </message>
+</context>
+<context>
+    <name>RelayDeviceEditorForm</name>
+    <message>
+        <location filename="../DeviceEditors/RelayDeviceEditor/relay_device_editor_gui.ui" line="14"/>
+        <source>Protection curves</source>
+        <translation>Protektazio kurbakak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/RelayDeviceEditor/relay_device_editor_gui.ui" line="54"/>
+        <source>Enter increasing pickup multiples and positive operating times in seconds. Presets are editable reference curves; check them against equipment data and apply after loading. Select inverse timing to use current tables, or an IEC/IEEE mode for analytical curves. Reset tables use current multiples below 1 and full-travel times; outside the table, the nearest endpoint is held until pickup. An empty table uses the zero-current reset time or the IEC/IEEE default. Voltage curves use stepped thresholds and override the voltage pickup and delay when populated.</source>
+        <translation>Enter increasing pickup multiples and positive operating times in seconds. Presets are editable reference curves; check them against equipment data and apply after loading. Select inverse timing to use current tables, or an IEC/IEEE mode for analytical curves. Reset tables use current multiples below 1 and full-travel times; outside the table, the nearest endpoint is held until pickup. An empty table uses the zero-current reset time or the IEC/IEEE default. Voltage curves use stepped thresholds and override the voltage pickup and delay when populated.</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/RelayDeviceEditor/relay_device_editor_gui.ui" line="76"/>
+        <source>Add point</source>
+        <translation>Gehitu puntua</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/RelayDeviceEditor/relay_device_editor_gui.ui" line="90"/>
+        <source>Remove selected</source>
+        <translation>Hau daurreko bete</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/RelayDeviceEditor/relay_device_editor_gui.ui" line="107"/>
+        <source>Replace selected curve with preset</source>
+        <translation>Kurbakak aukeratutako presetekin ordezko</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/RelayDeviceEditor/relay_device_editor_gui.ui" line="144"/>
+        <source>Apply curves</source>
+        <translation>Kurbakak aplikatu</translation>
+    </message>
+</context>
+<context>
+    <name>ReliabilitySettingsWidget</name>
+    <message>
+        <location filename="../Settings/reliability_settings_ui.ui" line="9"/>
+        <source>Reliability evaluation method</source>
+        <translation>Fidagarritasuna ebaluatzeko metodoa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/reliability_settings_ui.ui" line="58"/>
+        <source>Reliability</source>
+        <translation>Fidagarritasuna</translation>
+    </message>
+    <message>
+        <location filename="../Settings/reliability_settings_ui.ui" line="68"/>
+        <source>Samples</source>
+        <translation>Laginak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/reliability_settings_ui.ui" line="150"/>
+        <source>Maximum number of Monte Carlo samples</source>
+        <translation>Monte Carlo laginen gehienezko kopurua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/reliability_settings_ui.ui" line="166"/>
+        <source>Method</source>
+        <translation>Metodoa</translation>
+    </message>
+</context>
+<context>
+    <name>ResultsExportDialogue</name>
+    <message>
+        <source>Export</source>
+        <translation>Esportatu</translation>
+    </message>
+    <message>
+        <source>Export all available simulation results into a single ZIP archive (.zip).</source>
+        <translation>Ekportatu simulazio emaitzak guztie ZIP arkiva batean (.zip).</translation>
+    </message>
+    <message>
+        <source>Simulation Results Export</source>
+        <translation>Simulazio Emaitzak Ekportazioa</translation>
+    </message>
+</context>
+<context>
     <name>ResultsMain</name>
     <message>
         <source>Delete driver</source>
-        <translation>Ezabatu gidaria</translation>
+        <translation type="vanished">Ezabatu gidaria</translation>
+    </message>
+    <message>
+        <source>Rename group</source>
+        <translation type="vanished">Aldatu taldeari</translation>
+    </message>
+    <message>
+        <source>Rename variable</source>
+        <translation type="vanished">Aldatu aldagaia</translation>
+    </message>
+    <message>
+        <source>Rename dynamic plot</source>
+        <translation type="vanished">Aldatu izena lursail dinamikoa</translation>
+    </message>
+    <message>
+        <source>Plot name</source>
+        <translation type="vanished">Lursailaren izena</translation>
+    </message>
+    <message>
+        <source>The plot group name is empty or already exists.</source>
+        <translation type="vanished">Lursail-taldearen izena hutsik dago edo dagoeneko badago.</translation>
+    </message>
+    <message>
+        <source>Select a plot group first.</source>
+        <translation type="vanished">Hautatu lursail-talde bat lehenik.</translation>
+    </message>
+    <message>
+        <source>There are no RMS dynamics results loaded.</source>
+        <translation type="vanished">Ez dago RMS dinamikaren emaitzarik kargatu.</translation>
+    </message>
+    <message>
+        <source>Rename dynamic variable</source>
+        <translation type="vanished">Aldatu aldagai dinamikoa</translation>
+    </message>
+    <message>
+        <source>Variable name</source>
+        <translation type="vanished">Aldagaiaren izena</translation>
+    </message>
+    <message>
+        <source>The variable name is empty or could not be changed.</source>
+        <translation type="vanished">Aldagaiaren izena hutsik dago edo ezin izan da aldatu.</translation>
+    </message>
+    <message>
+        <source>New dynamic plot</source>
+        <translation type="vanished">Lursail dinamiko berria</translation>
+    </message>
+    <message>
+        <source>Plot mode</source>
+        <translation type="vanished">Plot modua</translation>
+    </message>
+    <message>
+        <source>Time Series (Y vs Time)</source>
+        <translation type="vanished">Denbora-seriea (Y vs Denbora)</translation>
+    </message>
+    <message>
+        <source>X-Y Plot (Y vs X)</source>
+        <translation type="vanished">X-Y grafikoa (Y vs X)</translation>
+    </message>
+    <message>
+        <source>The selected dynamic plot entry could not be deleted.</source>
+        <translation type="vanished">Ezin izan da hautatutako grafiko dinamikoko sarrera ezabatu.</translation>
+    </message>
+    <message>
+        <source>Select a plot group or variable first.</source>
+        <translation type="vanished">Hautatu lursail-talde edo aldagai bat lehenik.</translation>
+    </message>
+    <message>
+        <source>The selected dynamic plot entry could not be plotted.</source>
+        <translation type="vanished">Hautatutako grafiko dinamikoaren sarrera ezin izan da marraztu.</translation>
+    </message>
+    <message>
+        <source>There are {columns} columns, the plot might take a lot to render.
+Are you ok with potentially waiting a lot?</source>
+        <translation type="vanished">{columns} zutabeak daude, baliteke grafikoa errendatzeko asko behar izatea.
+Ondo al zaude potentzialki asko itxarotea?</translation>
+    </message>
+    <message>
+        <source>Plot</source>
+        <translation type="vanished">Lursaila</translation>
+    </message>
+    <message>
+        <source>Export results</source>
+        <translation type="vanished">Esportatu emaitzak</translation>
+    </message>
+    <message>
+        <source>CSV (*.csv);;Excel files (*.xlsx)</source>
+        <translation type="vanished">CSV (*.csv);;Excel fitxategiak (*.xlsx)</translation>
+    </message>
+    <message>
+        <source> is not valid :(</source>
+        <translation type="vanished"> ez du balio :(</translation>
+    </message>
+    <message>
+        <source>There is no profile displayed, please display one</source>
+        <translation type="vanished">Ez dago profilik bistaratzen, mesedez bistaratu bat</translation>
+    </message>
+    <message>
+        <source>Copy profile to clipboard</source>
+        <translation type="vanished">Kopiatu profila arbelean</translation>
+    </message>
+    <message>
+        <source>Copied!</source>
+        <translation type="vanished">Kopiatu!</translation>
+    </message>
+    <message>
+        <source>Filter parse</source>
+        <translation type="vanished">Iragazki analisia</translation>
+    </message>
+    <message>
+        <source>Do you want to delete the results driver {study_name}?</source>
+        <translation type="vanished">{study_name} emaitzen kontrolatzailea ezabatu nahi duzu?</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation type="vanished">Mezua</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to overwrite the generation, batteries and load snapshot values with the OPF results?</source>
+        <translation type="vanished">Ziur OPF emaitzekin sorrera, bateriak eta argazkien karga-balioak gainidatzi nahi dituzula?</translation>
+    </message>
+    <message>
+        <source>Overwrite profiles with OPF results</source>
+        <translation type="vanished">Gainidatzi profilak OPF emaitzekin</translation>
+    </message>
+    <message>
+        <source>P snapshot set from the OPF results</source>
+        <translation type="vanished">P argazki multzoa OPF emaitzetatik abiatuta</translation>
+    </message>
+    <message>
+        <source>The OPF time series has no results :(</source>
+        <translation type="vanished">OPF denbora serieak ez du emaitzarik :(</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to overwrite the generation, batteries and load profiles with the OPF time series results?</source>
+        <translation type="vanished">Ziur sorkuntza, bateriak eta karga-profilak gainidatzi nahi dituzula OPF denbora serieko emaitzekin?</translation>
+    </message>
+    <message>
+        <source>P profiles set from the OPF results</source>
+        <translation type="vanished">P profilak OPF emaitzetatik ezarrita</translation>
+    </message>
+    <message>
+        <source>Export logs</source>
+        <translation type="vanished">Esportatu erregistroak</translation>
+    </message>
+    <message>
+        <source>Plot results</source>
+        <translation type="vanished">Bilaketaak irauki</translation>
+    </message>
+    <message>
+        <source>Select a variable first.</source>
+        <translation type="vanished">Lehenik zenbatek aukeratu.</translation>
+    </message>
+    <message>
+        <source>There are no results available to plot.</source>
+        <translation type="vanished">Iraukorra lehentabeak da.</translation>
+    </message>
+    <message>
+        <source>{file_name} is not valid :(</source>
+        <translation type="vanished">{file_name} is not valid :(</translation>
+    </message>
+    <message>
+        <source>Results plot</source>
+        <translation type="vanished">Egutzak plota</translation>
+    </message>
+    <message>
+        <source>Components</source>
+        <translation type="vanished">Bastumeak</translation>
+    </message>
+    <message>
+        <source>Dynamic parameter unavailable</source>
+        <translation type="vanished">Parametru dinamikoa ez dago eskuragarri</translation>
+    </message>
+    <message>
+        <source>Imaginary</source>
+        <translation type="vanished">Imaginarra</translation>
+    </message>
+    <message>
+        <source>Modes</source>
+        <translation type="vanished">Moduak</translation>
+    </message>
+    <message>
+        <source>Plotting error</source>
+        <translation type="vanished">Grafikatzeko egoera txarra</translation>
+    </message>
+    <message>
+        <source>Real</source>
+        <translation type="vanished">Realra</translation>
+    </message>
+    <message>
+        <source>Select at least one valid mode column and state row.</source>
+        <translation type="vanished">Modu validu bat eta egoera hilabete bat aukeratu beharko da.</translation>
+    </message>
+    <message>
+        <source>Select at least one valid result row and column.</source>
+        <translation type="vanished">Egutabe validu bat eta hilabete bat aukeratu beharko da.</translation>
+    </message>
+    <message>
+        <source>Select the Real column and one configured Imaginary column.</source>
+        <translation type="vanished">Real hilabetea eta Imaginary hilabete konfiguratu bat aukeratu beharko da.</translation>
+    </message>
+    <message>
+        <source>Select valid mode rows to plot.</source>
+        <translation type="vanished">Grafikoizko modu validu hilabeteak aukeratu beharko da.</translation>
+    </message>
+    <message>
+        <source>Select valid rows and a complete magnitude-angle table.</source>
+        <translation type="vanished">Hilabete validuak eta magnitude-ángulo zigorra osoa aukeratu beharko da.</translation>
+    </message>
+    <message>
+        <source>The selected modes have no finite complex coordinates.</source>
+        <translation type="vanished">Aukeratu moduek koordinatuak kompleksak finitateak ez dute.</translation>
+    </message>
+    <message>
+        <source>The selected parameter has no numerical value in these dynamic results.</source>
+        <translation type="vanished">Aukeratu parametruak ez dute balore numeriko bat honek dinamikoetan.</translation>
+    </message>
+    <message>
+        <source>The selected polar values cannot be plotted.</source>
+        <translation type="vanished">Aukeratu balore polarrak ez dira grafikoizkia.</translation>
+    </message>
+    <message>
+        <source>The selected results no longer contain a complex coordinate pair.</source>
+        <translation type="vanished">Aukeratu emaitzak ez dute berriro koordinatuak kompleksak par bat.</translation>
+    </message>
+    <message>
+        <source>The selected values cannot be plotted.</source>
+        <translation type="vanished">Aukeratu baloreak ez dira grafikoizkia.</translation>
+    </message>
+    <message>
+        <source>This results table has no supported native plot mode.</source>
+        <translation type="vanished">Egutabe honek ez du modu natibo grafikoizko adatorria.</translation>
+    </message>
+    <message>
+        <source>Unit circle</source>
+        <translation type="vanished">Bidaiareko zirkulua</translation>
+    </message>
+    <message>
+        <source>5% damping ratio</source>
+        <translation type="vanished">5% amortizazio kopurua</translation>
+    </message>
+    <message>
+        <source>Select at least one valid X and Y column.</source>
+        <translation type="vanished">X eta Y kolumna legezko bat izendatu.</translation>
+    </message>
+    <message>
+        <source>Unstable modes</source>
+        <translation type="vanished">Moduak laburrak</translation>
+    </message>
+    <message>
+        <source>Could not save the protection plot.</source>
+        <translation type="vanished">Could not save the protection plot.</translation>
+    </message>
+    <message>
+        <source>PNG image (*.png);;SVG image (*.svg)</source>
+        <translation type="vanished">PNG image (*.png);;SVG image (*.svg)</translation>
+    </message>
+    <message>
+        <source>Save protection plot</source>
+        <translation type="vanished">Save protection plot</translation>
+    </message>
+</context>
+<context>
+    <name>ResultsModel</name>
+    <message>
+        <source>Plotting error</source>
+        <translation type="vanished">Plotatzeko arazioa</translation>
+    </message>
+</context>
+<context>
+    <name>ResultsTabWidget</name>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="68"/>
+        <source>Results</source>
+        <translation>Emaitzak</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="124"/>
+        <source>Saved results in this file</source>
+        <translation>Fitxategi honetan gordetako emaitzak</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="180"/>
+        <source>Tables</source>
+        <translation>Taulak</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="276"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Subjects:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj and idxobj allow accessing the objects that may be represented at the index or the columns. With these you can access their internal properties for filtering.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Operators:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;gt;, &amp;lt;, &amp;gt;=, &amp;lt;=, !=, =, like, notlike, starts, ends&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Examples:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The columns should not be column1 or column2, the values should be &amp;gt; 5 and the index be like ab of mn&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&amp;gt; &lt;span style=&quot; font-style:italic;&quot;&gt;col != [column1, column2] and val &amp;gt; 5 or idx like [ab, mn]&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Filter the table values that are between 0.5 and 20&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&amp;gt; &lt;span style=&quot; font-style:italic;&quot;&gt;val &amp;gt; 0.5 and val &amp;lt; 20.0&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Gaiak:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj eta idxobj indizean edo zutabeetan irudika daitezkeen objektuetara sartzeko aukera ematen dute. Hauekin beren barneko propietateetara sar zaitezke iragazteko.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Eragileak:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&gt;, &lt;, &gt;=, &lt;=, !=, =, atsegin, ez gustatzen, hasten, amaitzen&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Adibideak:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Zutabeek ez dute zutabe1 edo zutabe2 izan behar, balioek &gt; 5 izan behar dute eta indizeak mn-ren ab bezalakoa izan behar dute.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&gt; &lt;span style=&quot; font-style:italic;&quot;&gt;col != [zutabea1, zutabea2] eta val &gt; 5 edo idx bezala [ab, mn]&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Iragazi 0,5 eta 20 artean dauden taulako balioak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&gt; &lt;span style=&quot; font-style:italic;&quot;&gt;val &gt; 0,5 eta val &lt; 20,0&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="279"/>
+        <source>Results smart query</source>
+        <translation>Bilaketaak inteligenteak erantzunak</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="298"/>
+        <location filename="../Results/results_tab_ui.ui" line="727"/>
+        <source>Smart search</source>
+        <translation>Bilaketa adimentsua</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="328"/>
+        <source>...</source>
+        <translation>...</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="335"/>
+        <source>Transpose the results</source>
+        <translation>Transposatu emaitzak</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="349"/>
+        <source>Results as cummulative density functions</source>
+        <translation>Emaitzak dentsitate-funtzio metagarri gisa</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="366"/>
+        <source>Results as absolute values</source>
+        <translation>Emaitzak balio absolutu gisa</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="383"/>
+        <source>Stacked plot</source>
+        <translation>Lursail pilatua</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="400"/>
+        <source>Copy to data frame to clipboard</source>
+        <translation>Kopiatu datu-markoan arbelean</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="417"/>
+        <source>Copy data in numpy format to clipboard</source>
+        <translation>Kopiatu datuak numpy formatuan arbelean</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="434"/>
+        <source>Export data</source>
+        <translation>Esportatu datuak</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="451"/>
+        <source>Plot the data in a separated window</source>
+        <translation>Marraztu datuak bereizitako leiho batean</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="492"/>
+        <source>Protections</source>
+        <translation>Babearazpenak</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="502"/>
+        <source>Select a case or report to inspect its results</source>
+        <translation>Kasua edo raportera izulkartzeko aukeratu</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="534"/>
+        <source>Save plot as PNG or SVG</source>
+        <translation>Zurbilak PNG edo SVG-dik jartzeko</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="545"/>
+        <source>Zoom in</source>
+        <translation>Handitu</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="556"/>
+        <source>Zoom out</source>
+        <translation>Txikiagotu</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="567"/>
+        <source>Reset zoom and show the full plot</source>
+        <translation>Zoom-a beresanitu eta zurbil osoa erakustea</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="634"/>
+        <source>Details of the selected protection result</source>
+        <translation>Aukeratu babes-errendimenduaren ayrıntakuak</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="654"/>
+        <source>Dynamics</source>
+        <translation>Dinamika</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="708"/>
+        <source>Type the search term</source>
+        <translation>Idatzi bilaketa-terminoa</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="757"/>
+        <source>Add new plot</source>
+        <translation>Gehitu lursail berria</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="774"/>
+        <source>Remove selected plot</source>
+        <translation>Kendu hautatutako lursaila</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="791"/>
+        <source>Display selected plot</source>
+        <translation>Bistaratu hautatutako lursaila</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="839"/>
+        <source>Drag and drop the Var to the desired plot. Double click to plot directly.</source>
+        <translation>Arrastatu eta jaregin Var nahi duzun lursailera. Egin klik bikoitza zuzenean marrazteko.</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="921"/>
+        <source>Logs</source>
+        <translation>Erregistroak</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="964"/>
+        <source>Save the logs to a file</source>
+        <translation>Gorde erregistroak fitxategi batean</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="996"/>
+        <source>Report</source>
+        <translation>Txostena</translation>
+    </message>
+    <message>
+        <source>CSV (*.csv);;Excel files (*.xlsx)</source>
+        <translation>CSV (*.csv);;Excel fitxategiak (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Export logs</source>
+        <translation>Esportatu erregistroak</translation>
+    </message>
+    <message>
+        <source>Export results</source>
+        <translation>Esportatu emaitzak</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Mezua</translation>
+    </message>
+    <message>
+        <source>Modes</source>
+        <translation>Moduak</translation>
+    </message>
+    <message>
+        <source>New dynamic plot</source>
+        <translation>Lursail dinamiko berria</translation>
+    </message>
+    <message>
+        <source>Plot</source>
+        <translation>Lursaila</translation>
+    </message>
+    <message>
+        <source>Plot mode</source>
+        <translation>Plot modua</translation>
+    </message>
+    <message>
+        <source>Plot name</source>
+        <translation>Lursailaren izena</translation>
+    </message>
+    <message>
+        <source>Rename dynamic plot</source>
+        <translation>Aldatu izena lursail dinamikoa</translation>
+    </message>
+    <message>
+        <source>Rename dynamic variable</source>
+        <translation>Aldatu aldagai dinamikoa</translation>
     </message>
     <message>
         <source>Rename group</source>
@@ -8944,249 +15060,206 @@ Ezaretatu balio datuaren urratzaile bat.</translation>
         <translation>Aldatu aldagaia</translation>
     </message>
     <message>
-        <source>Rename dynamic plot</source>
-        <translation>Aldatu izena lursail dinamikoa</translation>
-    </message>
-    <message>
-        <source>Plot name</source>
-        <translation>Lursailaren izena</translation>
-    </message>
-    <message>
-        <source>The plot group name is empty or already exists.</source>
-        <translation>Lursail-taldearen izena hutsik dago edo dagoeneko badago.</translation>
-    </message>
-    <message>
         <source>Select a plot group first.</source>
         <translation>Hautatu lursail-talde bat lehenik.</translation>
-    </message>
-    <message>
-        <source>There are no RMS dynamics results loaded.</source>
-        <translation>Ez dago RMS dinamikaren emaitzarik kargatu.</translation>
-    </message>
-    <message>
-        <source>Rename dynamic variable</source>
-        <translation>Aldatu aldagai dinamikoa</translation>
-    </message>
-    <message>
-        <source>Variable name</source>
-        <translation>Aldagaiaren izena</translation>
-    </message>
-    <message>
-        <source>The variable name is empty or could not be changed.</source>
-        <translation>Aldagaiaren izena hutsik dago edo ezin izan da aldatu.</translation>
-    </message>
-    <message>
-        <source>New dynamic plot</source>
-        <translation>Lursail dinamiko berria</translation>
-    </message>
-    <message>
-        <source>Plot mode</source>
-        <translation>Plot modua</translation>
-    </message>
-    <message>
-        <source>Time Series (Y vs Time)</source>
-        <translation>Denbora-seriea (Y vs Denbora)</translation>
-    </message>
-    <message>
-        <source>X-Y Plot (Y vs X)</source>
-        <translation>X-Y grafikoa (Y vs X)</translation>
-    </message>
-    <message>
-        <source>The selected dynamic plot entry could not be deleted.</source>
-        <translation>Ezin izan da hautatutako grafiko dinamikoko sarrera ezabatu.</translation>
     </message>
     <message>
         <source>Select a plot group or variable first.</source>
         <translation>Hautatu lursail-talde edo aldagai bat lehenik.</translation>
     </message>
     <message>
-        <source>The selected dynamic plot entry could not be plotted.</source>
-        <translation>Hautatutako grafiko dinamikoaren sarrera ezin izan da marraztu.</translation>
-    </message>
-    <message>
-        <source>There are {columns} columns, the plot might take a lot to render.
-Are you ok with potentially waiting a lot?</source>
-        <translation>{columns} zutabeak daude, baliteke grafikoa errendatzeko asko behar izatea.
-Ondo al zaude potentzialki asko itxarotea?</translation>
-    </message>
-    <message>
-        <source>Plot</source>
-        <translation>Lursaila</translation>
-    </message>
-    <message>
-        <source>Export results</source>
-        <translation>Esportatu emaitzak</translation>
-    </message>
-    <message>
-        <source>CSV (*.csv);;Excel files (*.xlsx)</source>
-        <translation>CSV (*.csv);;Excel fitxategiak (*.xlsx)</translation>
-    </message>
-    <message>
-        <source> is not valid :(</source>
-        <translation type="vanished"> ez du balio :(</translation>
-    </message>
-    <message>
-        <source>There is no profile displayed, please display one</source>
-        <translation>Ez dago profilik bistaratzen, mesedez bistaratu bat</translation>
-    </message>
-    <message>
-        <source>Copy profile to clipboard</source>
-        <translation>Kopiatu profila arbelean</translation>
-    </message>
-    <message>
-        <source>Copied!</source>
-        <translation>Kopiatu!</translation>
-    </message>
-    <message>
-        <source>Filter parse</source>
-        <translation>Iragazki analisia</translation>
-    </message>
-    <message>
-        <source>Do you want to delete the results driver {study_name}?</source>
-        <translation>{study_name} emaitzen kontrolatzailea ezabatu nahi duzu?</translation>
-    </message>
-    <message>
-        <source>Message</source>
-        <translation>Mezua</translation>
-    </message>
-    <message>
-        <source>Are you sure that you want to overwrite the generation, batteries and load snapshot values with the OPF results?</source>
-        <translation>Ziur OPF emaitzekin sorrera, bateriak eta argazkien karga-balioak gainidatzi nahi dituzula?</translation>
-    </message>
-    <message>
-        <source>Overwrite profiles with OPF results</source>
-        <translation>Gainidatzi profilak OPF emaitzekin</translation>
-    </message>
-    <message>
-        <source>P snapshot set from the OPF results</source>
-        <translation>P argazki multzoa OPF emaitzetatik abiatuta</translation>
-    </message>
-    <message>
-        <source>The OPF time series has no results :(</source>
-        <translation>OPF denbora serieak ez du emaitzarik :(</translation>
-    </message>
-    <message>
-        <source>Are you sure that you want to overwrite the generation, batteries and load profiles with the OPF time series results?</source>
-        <translation>Ziur sorkuntza, bateriak eta karga-profilak gainidatzi nahi dituzula OPF denbora serieko emaitzekin?</translation>
-    </message>
-    <message>
-        <source>P profiles set from the OPF results</source>
-        <translation>P profilak OPF emaitzetatik ezarrita</translation>
-    </message>
-    <message>
-        <source>Export logs</source>
-        <translation>Esportatu erregistroak</translation>
-    </message>
-    <message>
-        <source>Plot results</source>
-        <translation>Bilaketaak irauki</translation>
-    </message>
-    <message>
         <source>Select a variable first.</source>
         <translation>Lehenik zenbatek aukeratu.</translation>
     </message>
     <message>
-        <source>There are no results available to plot.</source>
-        <translation>Iraukorra lehentabeak da.</translation>
+        <source>The plot group name is empty or already exists.</source>
+        <translation>Lursail-taldearen izena hutsik dago edo dagoeneko badago.</translation>
+    </message>
+    <message>
+        <source>The selected dynamic plot entry could not be deleted.</source>
+        <translation>Ezin izan da hautatutako grafiko dinamikoko sarrera ezabatu.</translation>
+    </message>
+    <message>
+        <source>The variable name is empty or could not be changed.</source>
+        <translation>Aldagaiaren izena hutsik dago edo ezin izan da aldatu.</translation>
+    </message>
+    <message>
+        <source>Time Series (Y vs Time)</source>
+        <translation>Denbora-seriea (Y vs Denbora)</translation>
+    </message>
+    <message>
+        <source>Variable name</source>
+        <translation>Aldagaiaren izena</translation>
+    </message>
+    <message>
+        <source>X-Y Plot (Y vs X)</source>
+        <translation>X-Y grafikoa (Y vs X)</translation>
     </message>
     <message>
         <source>{file_name} is not valid :(</source>
         <translation>{file_name} is not valid :(</translation>
     </message>
     <message>
-        <source>Results plot</source>
-        <translation>Egutzak plota</translation>
+        <source>5% damping ratio</source>
+        <translation>5% amortizazio-razioa</translation>
     </message>
     <message>
-        <source>Components</source>
-        <translation type="vanished">Bastumeak</translation>
+        <source>Are you sure that you want to overwrite the generation, batteries and load profiles with the OPF time series results?</source>
+        <translation>¿Zureko generoazio, bateriak eta carga-profilak OPF-eko denbora-sri emaitzekin itxotzea nahi duzu ziurtatu?</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to overwrite the generation, batteries and load snapshot values with the OPF results?</source>
+        <translation>¿Zureko generoazio, bateriak eta carga-snapshot balioak OPF emaitzekin itxotzea nahi duzu ziurtatu?</translation>
+    </message>
+    <message>
+        <source>Copied!</source>
+        <translation>Kopiatua!</translation>
+    </message>
+    <message>
+        <source>Copy profile to clipboard</source>
+        <translation>Perfila clipboardera kopiatu</translation>
+    </message>
+    <message>
+        <source>Could not save the protection plot.</source>
+        <translation>Protektazio-grafikoa ezin da itxotura.</translation>
+    </message>
+    <message>
+        <source>Delete driver</source>
+        <translation>Driveru ezabatu</translation>
+    </message>
+    <message>
+        <source>Do you want to delete the results driver {study_name}?</source>
+        <translation>Do you want to delete the results driver {study_name}?</translation>
     </message>
     <message>
         <source>Dynamic parameter unavailable</source>
         <translation>Parametru dinamikoa ez dago eskuragarri</translation>
     </message>
     <message>
+        <source>Filter parse</source>
+        <translation>Filtratzeko parsea</translation>
+    </message>
+    <message>
         <source>Imaginary</source>
         <translation>Imaginarra</translation>
     </message>
     <message>
-        <source>Modes</source>
-        <translation>Moduak</translation>
+        <source>Overwrite profiles with OPF results</source>
+        <translation>Profilak OPF emaitzarekin itzultzea</translation>
+    </message>
+    <message>
+        <source>P profiles set from the OPF results</source>
+        <translation>P profilik OPF emaitzetatik ezarritakoak</translation>
+    </message>
+    <message>
+        <source>P snapshot set from the OPF results</source>
+        <translation>P irudiak OPF emaitzetatik ezarritakoak</translation>
+    </message>
+    <message>
+        <source>PNG image (*.png);;SVG image (*.svg)</source>
+        <translation>PNG irudiak (*.png);;SVG irudiak (*.svg)</translation>
+    </message>
+    <message>
+        <source>Plot results</source>
+        <translation>Emaitzak plotatu</translation>
     </message>
     <message>
         <source>Plotting error</source>
-        <translation>Grafikatzeko egoera txarra</translation>
+        <translation>Plotatzeko egoera</translation>
     </message>
     <message>
         <source>Real</source>
         <translation>Realra</translation>
     </message>
     <message>
-        <source>Select at least one valid mode column and state row.</source>
-        <translation>Modu validu bat eta egoera hilabete bat aukeratu beharko da.</translation>
+        <source>Results plot</source>
+        <translation>Emaitzak plotatu</translation>
     </message>
     <message>
-        <source>Select at least one valid result row and column.</source>
-        <translation>Egutabe validu bat eta hilabete bat aukeratu beharko da.</translation>
-    </message>
-    <message>
-        <source>Select the Real column and one configured Imaginary column.</source>
-        <translation>Real hilabetea eta Imaginary hilabete konfiguratu bat aukeratu beharko da.</translation>
-    </message>
-    <message>
-        <source>Select valid mode rows to plot.</source>
-        <translation>Grafikoizko modu validu hilabeteak aukeratu beharko da.</translation>
-    </message>
-    <message>
-        <source>Select valid rows and a complete magnitude-angle table.</source>
-        <translation>Hilabete validuak eta magnitude-ángulo zigorra osoa aukeratu beharko da.</translation>
-    </message>
-    <message>
-        <source>The selected modes have no finite complex coordinates.</source>
-        <translation>Aukeratu moduek koordinatuak kompleksak finitateak ez dute.</translation>
-    </message>
-    <message>
-        <source>The selected parameter has no numerical value in these dynamic results.</source>
-        <translation>Aukeratu parametruak ez dute balore numeriko bat honek dinamikoetan.</translation>
-    </message>
-    <message>
-        <source>The selected polar values cannot be plotted.</source>
-        <translation>Aukeratu balore polarrak ez dira grafikoizkia.</translation>
-    </message>
-    <message>
-        <source>The selected results no longer contain a complex coordinate pair.</source>
-        <translation>Aukeratu emaitzak ez dute berriro koordinatuak kompleksak par bat.</translation>
-    </message>
-    <message>
-        <source>The selected values cannot be plotted.</source>
-        <translation>Aukeratu baloreak ez dira grafikoizkia.</translation>
-    </message>
-    <message>
-        <source>This results table has no supported native plot mode.</source>
-        <translation>Egutabe honek ez du modu natibo grafikoizko adatorria.</translation>
-    </message>
-    <message>
-        <source>Unit circle</source>
-        <translation>Bidaiareko zirkulua</translation>
-    </message>
-    <message>
-        <source>5% damping ratio</source>
-        <translation>5% amortizazio kopurua</translation>
+        <source>Save protection plot</source>
+        <translation>Babesmo plota jartzea</translation>
     </message>
     <message>
         <source>Select at least one valid X and Y column.</source>
-        <translation>X eta Y kolumna legezko bat izendatu.</translation>
+        <translation>X eta Y kolumna legezko bat izatea aukeratu.</translation>
+    </message>
+    <message>
+        <source>Select at least one valid mode column and state row.</source>
+        <translation>Modu kolumna legezko bat eta egoera hilabetako bat aukeratu.</translation>
+    </message>
+    <message>
+        <source>Select at least one valid result row and column.</source>
+        <translation>Emaitzak hilabetako legezko bat eta kolumna bat aukeratu.</translation>
+    </message>
+    <message>
+        <source>Select the Real column and one configured Imaginary column.</source>
+        <translation>Real kolumna eta Imaginarra konfiguratu dagoen kolumna bat aukeratu.</translation>
+    </message>
+    <message>
+        <source>Select valid mode rows to plot.</source>
+        <translation>Plotatzeko modu hilabetako legezkoak aukeratu.</translation>
+    </message>
+    <message>
+        <source>Select valid rows and a complete magnitude-angle table.</source>
+        <translation>Hilabetako legezkoak eta magnitude-ángulo taula osoa aukeratu.</translation>
+    </message>
+    <message>
+        <source>The OPF time series has no results :(</source>
+        <translation>OPF ardurako emaitzak ez dira :(</translation>
+    </message>
+    <message>
+        <source>The selected dynamic plot entry could not be plotted.</source>
+        <translation>Aukeratu dinamiko plotko erregistroa plotatu nahi ez da.</translation>
+    </message>
+    <message>
+        <source>The selected modes have no finite complex coordinates.</source>
+        <translation>Aukeratu moduek koordinata kompleksak finitateak ez dute.</translation>
+    </message>
+    <message>
+        <source>The selected parameter has no numerical value in these dynamic results.</source>
+        <translation>Aukeratu parametruak dinamiko emaitzetan honeetan balore numeriko bat ez du.</translation>
+    </message>
+    <message>
+        <source>The selected polar values cannot be plotted.</source>
+        <translation>Aukeratu polar baloreak plotatu nahi ez dira.</translation>
+    </message>
+    <message>
+        <source>The selected results no longer contain a complex coordinate pair.</source>
+        <translation>Aukeratu emaitzak koordinata kompleksak par bat ez dute barneko.</translation>
+    </message>
+    <message>
+        <source>The selected values cannot be plotted.</source>
+        <translation>Aukeratu baloreak plotatu nahi ez dira.</translation>
+    </message>
+    <message>
+        <source>There are no RMS dynamics results loaded.</source>
+        <translation>RMS dinamika emaitzak ez dira dagoeneko.</translation>
+    </message>
+    <message>
+        <source>There are no results available to plot.</source>
+        <translation>Plotatu ko dagoen emaitzak ez dira.</translation>
+    </message>
+    <message>
+        <source>There are {columns} columns, the plot might take a lot to render.
+Are you ok with potentially waiting a lot?</source>
+        <translation>{columns} kolumnaak daude, plotak asko euskartzea izan daiteke.
+Zuzendaratuz asko itxurak itxuratzeko prest dagozu?</translation>
+    </message>
+    <message>
+        <source>There is no profile displayed, please display one</source>
+        <translation>Profil ez da gaijotuta, mesedez bat gaijotu</translation>
+    </message>
+    <message>
+        <source>This results table has no supported native plot mode.</source>
+        <translation>Emaitzak taula honek plot modu natibo adierazten ez du.</translation>
+    </message>
+    <message>
+        <source>Unit circle</source>
+        <translation>Birtsak</translation>
     </message>
     <message>
         <source>Unstable modes</source>
-        <translation>Moduak laburrak</translation>
-    </message>
-</context>
-<context>
-    <name>ResultsModel</name>
-    <message>
-        <source>Plotting error</source>
-        <translation type="vanished">Plotatzeko arazioa</translation>
+        <translation>Modu laburrak</translation>
     </message>
 </context>
 <context>
@@ -9241,6 +15314,134 @@ Ondo al zaude potentzialki asko itxarotea?</translation>
     <message>
         <source>RMS variables</source>
         <translation>RMS baziereak</translation>
+    </message>
+</context>
+<context>
+    <name>RmsSettingsWidget</name>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="122"/>
+        <source>RMS</source>
+        <translation>RMS</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="179"/>
+        <source>implicit euler</source>
+        <translation>euler inplizitua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="184"/>
+        <source>trapezoid</source>
+        <translation>trapezioa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="189"/>
+        <source>bdf2</source>
+        <translation>bdf2</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="194"/>
+        <source>euler</source>
+        <translation>euler</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="199"/>
+        <source>adaptive bdf1-5</source>
+        <translation>adaptive bdf1-5</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="207"/>
+        <source>Initialization</source>
+        <translation>Hasieratzea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="214"/>
+        <source>Integration</source>
+        <translation>Integrazioa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="222"/>
+        <source>standard</source>
+        <translation>standard</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="227"/>
+        <source>vectorized</source>
+        <translation>vetoreatua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="235"/>
+        <location filename="../Settings/rms_settings_ui.ui" line="279"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Simulaziorako hasierako denbora. &lt;/p&gt;&lt;p&gt;Praktikan, irtenbide arazoak moteltzeko erabiltzen da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="238"/>
+        <location filename="../Settings/rms_settings_ui.ui" line="282"/>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="260"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Metodoaren errore-tolerantzia&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="263"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="307"/>
+        <source>Simulation time</source>
+        <translation>Simulazio denbora</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="314"/>
+        <source>Tolerance</source>
+        <translation>Tolerantzia</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="321"/>
+        <source>Time step</source>
+        <translation>Denbora pausoa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="328"/>
+        <source>Problem</source>
+        <translation>Problema</translation>
+    </message>
+</context>
+<context>
+    <name>RmsSmallSignalSettingsWidget</name>
+    <message>
+        <location filename="../Settings/rms_small_signal_settings_ui.ui" line="97"/>
+        <source>RMS Small-Signal</source>
+        <translation>RMS Seinale Txikia</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_small_signal_settings_ui.ui" line="166"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Simulaziorako hasierako denbora. &lt;/p&gt;&lt;p&gt;Praktikan, irtenbide arazoak moteltzeko erabiltzen da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_small_signal_settings_ui.ui" line="169"/>
+        <source>s</source>
+        <translation>s</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_small_signal_settings_ui.ui" line="191"/>
+        <source>Modes</source>
+        <translation>Moduak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_small_signal_settings_ui.ui" line="198"/>
+        <source>Assessment time</source>
+        <translation>Ebaluazio denbora</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_small_signal_settings_ui.ui" line="205"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of modes.&lt;br/&gt;If zero, all modes are included and the calculation is done using dense matrices.&lt;br/&gt;If a number of modes greater than zero is given the calculation is sparse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Modu kopurua.&lt;br/&gt;Zero bada, modu guztiak sartzen dira eta kalkulua matrize trinkoak erabiliz egiten da.&lt;br/&gt;Zero baino modu kopuru handiagoa ematen bada kalkulua eskasa da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -9437,118 +15638,133 @@ Ondo al zaude potentzialki asko itxarotea?</translation>
     </message>
 </context>
 <context>
+    <name>ScenarioExportDialogue</name>
+    <message>
+        <source>Export the selected stochastic scenario to a standalone .veragrid file.</source>
+        <translation>Ekportatu senario stokastiko aukeratua .veragrid fitxotile nahian.</translation>
+    </message>
+    <message>
+        <source>VeraGrid (*.veragrid)</source>
+        <translation>VeraGrid (*.veragrid)</translation>
+    </message>
+    <message>
+        <source>VeraGrid Scenario Export</source>
+        <translation>VeraGrid Senario Ekportazioa</translation>
+    </message>
+</context>
+<context>
     <name>ScenariosMain</name>
     <message>
         <source>Add child scenario</source>
-        <translation>Gehitu haur eszenatokia</translation>
+        <translation type="vanished">Gehitu haur eszenatokia</translation>
     </message>
     <message>
         <source>Commit scenario</source>
-        <translation>Konprometitu eszenatokia</translation>
+        <translation type="vanished">Konprometitu eszenatokia</translation>
     </message>
     <message>
         <source>Merge children into scenario</source>
-        <translation>Batu haurrak eszenatokian</translation>
+        <translation type="vanished">Batu haurrak eszenatokian</translation>
     </message>
     <message>
         <source>Remove scenario</source>
-        <translation>Kendu eszenatokia</translation>
+        <translation type="vanished">Kendu eszenatokia</translation>
     </message>
     <message>
         <source>Rename scenario</source>
-        <translation>Agertokiaren izena aldatu</translation>
+        <translation type="vanished">Agertokiaren izena aldatu</translation>
     </message>
     <message>
         <source>Set as current scenario</source>
-        <translation>Ezarri uneko eszenatoki gisa</translation>
+        <translation type="vanished">Ezarri uneko eszenatoki gisa</translation>
     </message>
     <message>
         <source>Add Child Scenario</source>
-        <translation>Senario Aldakariak gehitu</translation>
+        <translation type="vanished">Senario Aldakariak gehitu</translation>
     </message>
     <message>
         <source>Commit Scenario</source>
-        <translation>Senarioa Taldeatu</translation>
+        <translation type="vanished">Senarioa Taldeatu</translation>
     </message>
     <message>
         <source>Enter scenario name:</source>
-        <translation>Senarioaren izenare sartu:</translation>
+        <translation type="vanished">Senarioaren izenare sartu:</translation>
     </message>
     <message>
         <source>Failed to merge child scenarios</source>
-        <translation>Senario aldakariak sinerratzeko eusta</translation>
+        <translation type="vanished">Senario aldakariak sinerratzeko eusta</translation>
     </message>
     <message>
         <source>Failed to remove scenario</source>
-        <translation>Senario bete nahi duten eusta</translation>
+        <translation type="vanished">Senario bete nahi duten eusta</translation>
     </message>
     <message>
         <source>Invalid parent scenario selected</source>
-        <translation>Senario ama egokia aukeratuta</translation>
+        <translation type="vanished">Senario ama egokia aukeratuta</translation>
     </message>
     <message>
         <source>Invalid scenario selected</source>
-        <translation>Senario egokia aukeratuta</translation>
+        <translation type="vanished">Senario egokia aukeratuta</translation>
     </message>
     <message>
         <source>Merge Children</source>
-        <translation>Aldakariak sinerratu</translation>
+        <translation type="vanished">Aldakariak sinerratu</translation>
     </message>
     <message>
         <source>Only the current scenario can be committed. Activate it first.</source>
-        <translation>Orokarri senarioa만 taldeatu daiteke. Lehenaktarri aktibatu behar du.</translation>
+        <translation type="vanished">Orokarri senarioa만 taldeatu daiteke. Lehenaktarri aktibatu behar du.</translation>
     </message>
     <message>
         <source>Please select a parent scenario first</source>
-        <translation>Meseduren, senario ama bat aukeratu lehen</translation>
+        <translation type="vanished">Meseduren, senario ama bat aukeratu lehen</translation>
     </message>
     <message>
         <source>Please select a scenario to commit</source>
-        <translation>Meseduren, taldeatu kooperatu senario bat aukeratu</translation>
+        <translation type="vanished">Meseduren, taldeatu kooperatu senario bat aukeratu</translation>
     </message>
     <message>
         <source>Please select a scenario to merge into</source>
-        <translation>Meseduren, sinerratu kooperatu senario bat aukeratu</translation>
+        <translation type="vanished">Meseduren, sinerratu kooperatu senario bat aukeratu</translation>
     </message>
     <message>
         <source>Please select a scenario to remove</source>
-        <translation>Meseduren, bete nahi duten senario bat aukeratu</translation>
+        <translation type="vanished">Meseduren, bete nahi duten senario bat aukeratu</translation>
     </message>
     <message>
         <source>Please select a scenario to rename</source>
-        <translation>Meseduren, izena daiteke senario bat aukeratu</translation>
+        <translation type="vanished">Meseduren, izena daiteke senario bat aukeratu</translation>
     </message>
     <message>
         <source>Please select a scenario to set as current</source>
-        <translation>Please select a scenario to set as current</translation>
+        <translation type="vanished">Please select a scenario to set as current</translation>
     </message>
     <message>
         <source>Remove Scenario</source>
-        <translation>Remove Scenario</translation>
+        <translation type="vanished">Remove Scenario</translation>
     </message>
     <message>
         <source>Rename Scenario</source>
-        <translation>Rename Scenario</translation>
+        <translation type="vanished">Rename Scenario</translation>
     </message>
     <message>
         <source>Scenario name cannot be empty</source>
-        <translation>Scenario name cannot be empty</translation>
+        <translation type="vanished">Scenario name cannot be empty</translation>
     </message>
     <message>
         <source>Set Current Scenario</source>
-        <translation>Set Current Scenario</translation>
+        <translation type="vanished">Set Current Scenario</translation>
     </message>
     <message>
         <source>Merge {child_count} child scenario(s) into &apos;{scenario_name}&apos;?
 
 This will remove the direct child scenarios after their changes are applied.</source>
-        <translation>Merge {child_count} child scenario(s) into &apos;{scenario_name}&apos;?
+        <translation type="vanished">Merge {child_count} child scenario(s) into &apos;{scenario_name}&apos;?
 
 This will remove the direct child scenarios after their changes are applied.</translation>
     </message>
     <message>
         <source>Wait until the running operations finish before changing scenario.</source>
-        <translation>Senarioa aldatu baino lehen, ordezkarizko jarduerak amaitzera itxoteko.</translation>
+        <translation type="vanished">Senarioa aldatu baino lehen, ordezkarizko jarduerak amaitzera itxoteko.</translation>
     </message>
 </context>
 <context>
@@ -9580,6 +15796,162 @@ This will remove the direct child scenarios after their changes are applied.</tr
     <message>
         <source>VSC</source>
         <translation>VSC</translation>
+    </message>
+    <message>
+        <source>2W-Transformer</source>
+        <translation>2W-Transformadore</translation>
+    </message>
+    <message>
+        <source>Battery</source>
+        <translation>Bateria</translation>
+    </message>
+    <message>
+        <source>Branches</source>
+        <translation>Zuzponak</translation>
+    </message>
+    <message>
+        <source>Controllable shunt</source>
+        <translation>Shunt kontrolagarria</translation>
+    </message>
+    <message>
+        <source>Current injection</source>
+        <translation>Uneko injekzioa</translation>
+    </message>
+    <message>
+        <source>DC bus</source>
+        <translation>DC bus</translation>
+    </message>
+    <message>
+        <source>DC line</source>
+        <translation>DC lineta</translation>
+    </message>
+    <message>
+        <source>Drag &amp; drop {name} onto a bus</source>
+        <translation>Drag &amp; drop {name} bus batean</translation>
+    </message>
+    <message>
+        <source>Drag &amp; drop {name} onto a bus, then click a second bus</source>
+        <translation>Drag &amp; drop {name} bus batean, gero bus bat bigortu</translation>
+    </message>
+    <message>
+        <source>Drag &amp; drop {name} onto a fluid node</source>
+        <translation>Drag &amp; drop {name} fluid node batean</translation>
+    </message>
+    <message>
+        <source>External grid</source>
+        <translation>Kanpoko sarea</translation>
+    </message>
+    <message>
+        <source>Fluid injections</source>
+        <translation>Fluido Injekzioak</translation>
+    </message>
+    <message>
+        <source>Fluid path</source>
+        <translation>Fluido Bidea</translation>
+    </message>
+    <message>
+        <source>Generator</source>
+        <translation>Sorgailua</translation>
+    </message>
+    <message>
+        <source>HVDC line</source>
+        <translation>HVDC lerroa</translation>
+    </message>
+    <message>
+        <source>IPFC</source>
+        <translation>IPFC</translation>
+    </message>
+    <message>
+        <source>Injections</source>
+        <translation>Injekzioak</translation>
+    </message>
+    <message>
+        <source>LCC</source>
+        <translation>LCC</translation>
+    </message>
+    <message>
+        <source>LCC (bipolar)</source>
+        <translation>LCC (bipolar)</translation>
+    </message>
+    <message>
+        <source>LCC (monopole)</source>
+        <translation>LCC (monopole)</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Lerroa</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>Kargatu</translation>
+    </message>
+    <message>
+        <source>Nodes</source>
+        <translation>Noduak</translation>
+    </message>
+    <message>
+        <source>P2X</source>
+        <translation>P2X</translation>
+    </message>
+    <message>
+        <source>Pump</source>
+        <translation>Ponpa</translation>
+    </message>
+    <message>
+        <source>SSSC</source>
+        <translation>SSSC</translation>
+    </message>
+    <message>
+        <source>STATCOM</source>
+        <translation>STATCOM</translation>
+    </message>
+    <message>
+        <source>SVC</source>
+        <translation>SVC</translation>
+    </message>
+    <message>
+        <source>Search components...</source>
+        <translation>Komponentziak (...) bilatu...</translation>
+    </message>
+    <message>
+        <source>Series reactance</source>
+        <translation>Serie erreaktantzia</translation>
+    </message>
+    <message>
+        <source>Shunt</source>
+        <translation>Shunt</translation>
+    </message>
+    <message>
+        <source>Static generator</source>
+        <translation>Sorgailu estatikoa</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Etengailua</translation>
+    </message>
+    <message>
+        <source>Synchronous compensator</source>
+        <translation>Kompensadore sinkronoak</translation>
+    </message>
+    <message>
+        <source>TCSC</source>
+        <translation>TCSC</translation>
+    </message>
+    <message>
+        <source>Turbine</source>
+        <translation>Turbina</translation>
+    </message>
+    <message>
+        <source>UPFC</source>
+        <translation>UPFC</translation>
+    </message>
+    <message>
+        <source>VSC (bipolar)</source>
+        <translation>VSC (bipolar)</translation>
+    </message>
+    <message>
+        <source>VSC (monopole)</source>
+        <translation>VSC (monopole)</translation>
     </message>
 </context>
 <context>
@@ -9717,6 +16089,301 @@ Zutabeak (devices) askoagoak geratu zituen? Bai, simulazioa berriro jarri.</tran
     <message>
         <source>There are no finite time-series values to plot.</source>
         <translation>Ez dago ebaluazio eguzkoaren zenbaki finak diagramatzen.</translation>
+    </message>
+    <message>
+        <source>All buses will be positioned to a 2D plane projection of their latitude and longitude. This updates the current diagram and the stored bus x, y, so diagrams created afterwards use the new positions. Are you sure of this?</source>
+        <translation>All buses will be positioned to a 2D plane projection of their latitude and longitude. This updates the current diagram and the stored bus x, y, so diagrams created afterwards use the new positions. Are you sure of this?</translation>
+    </message>
+    <message>
+        <source>Branches drawing style</source>
+        <translation type="vanished">Zuzponak marranteko estiloa</translation>
+    </message>
+    <message>
+        <source>Choose some elements from the schematic</source>
+        <translation>Choose some elements from the schematic</translation>
+    </message>
+    <message>
+        <source>Fix buses locations</source>
+        <translation>Fix buses locations</translation>
+    </message>
+    <message>
+        <source>Rotate diagram</source>
+        <translation>Rotate diagram</translation>
+    </message>
+    <message>
+        <source>Rotation angle (degrees)</source>
+        <translation>Rotation angle (degrees)</translation>
+    </message>
+    <message>
+        <source>The circuit is not valid for simulation.</source>
+        <translation>Sirkuitua simulazioari ez da egokia.</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="216"/>
+        <source>Automatic grid layout</source>
+        <translation>Sarearen antolamendu automatikoa</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="333"/>
+        <source>Clear highlights</source>
+        <translation>Garrakiak kentzea</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="306"/>
+        <source>Color buses by...</source>
+        <translation>Busuak koloreatzeko...</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="315"/>
+        <source>Color lines by...</source>
+        <translation>Liniak koloreatzeko...</translation>
+    </message>
+    <message>
+        <source>Correct buses location</source>
+        <translation>Busuen kokapena zuzentzea</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="297"/>
+        <source>Disable all results tags</source>
+        <translation>Testuinguru guztien errendimenduak desaktatzea</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="288"/>
+        <source>Enable all results tags</source>
+        <translation>Testuinguru guztien errendimenduak aktibatzea</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="198"/>
+        <source>Expand</source>
+        <translation>Eraitz</translation>
+    </message>
+    <message>
+        <source>New schematic from selection</source>
+        <translation>Hautaketaren eskema berria</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="243"/>
+        <source>Repair diagram</source>
+        <translation>Diagrama togaiztatu</translation>
+    </message>
+    <message>
+        <source>Reticular</source>
+        <translation type="vanished">Erretikularrak</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="225"/>
+        <source>Rotate</source>
+        <translation>Goirotatu</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="129"/>
+        <source>Schematic settings</source>
+        <translation>Ezarpen eskematikoak</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="324"/>
+        <source>Select buses by...</source>
+        <translation>Busuak aukeratzeko...</translation>
+    </message>
+    <message>
+        <source>Set schematic (x,y) from (lat,lon)</source>
+        <translation type="vanished">Esquema elektronikoa (x,y) (lat,lon)etik eginez</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="207"/>
+        <source>Shrink</source>
+        <translation>Kontraitz</translation>
+    </message>
+    <message>
+        <source>Straight</source>
+        <translation type="vanished">Zuzena</translation>
+    </message>
+    <message>
+        <source>A bus can only belong to one diagram group.</source>
+        <translation>Bus batek diagrama-grupo batean만 izatea da posible.</translation>
+    </message>
+    <message>
+        <source>At least two ungrouped buses are needed.</source>
+        <translation>Beste bus biak edo gehiago behar dira.</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="252"/>
+        <source>Automatically group buses</source>
+        <translation>Busak otomatikoki grupoatu</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="186"/>
+        <source>Center view</source>
+        <translation>Bihar-ikusitza</translation>
+    </message>
+    <message>
+        <source>Consolidate coordinates</source>
+        <translation>Koordenatuak finkatu</translation>
+    </message>
+    <message>
+        <source>Could not create the group because its members are already grouped.</source>
+        <translation>Grupoa sortzea egialduta ez da, euskaritza onartu baitago.</translation>
+    </message>
+    <message>
+        <source>Delete selected</source>
+        <translation>Ezabatu hautatutakoa</translation>
+    </message>
+    <message>
+        <source>Group buses</source>
+        <translation>Busak grupoatu</translation>
+    </message>
+    <message>
+        <source>Group name:</source>
+        <translation>Grupoen izena:</translation>
+    </message>
+    <message>
+        <source>Group selected buses</source>
+        <translation>Busak hautakizkoak grupoatu</translation>
+    </message>
+    <message>
+        <source>Group {number}</source>
+        <translation>{number} busak grupoatu</translation>
+    </message>
+    <message>
+        <source>No ungrouped buses are close enough to form a group.</source>
+        <translation>Grupo sortzeko gertatutako busak nahikoa gertu ez dira.</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="351"/>
+        <source>Record video</source>
+        <translation>Grabatu bideoa</translation>
+    </message>
+    <message>
+        <source>Select at least two buses or groups to create a group.</source>
+        <translation>Grupo sortzeko bus biak edo gehiago edo grupoak hautakitu.</translation>
+    </message>
+    <message>
+        <source>Select buses belonging to one expanded group.</source>
+        <translation>Grupo irekitu batean baterako busak hautakitu.</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="342"/>
+        <source>Take picture</source>
+        <translation>Atera argazkia</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="261"/>
+        <source>Ungroup all groups</source>
+        <translation>Grupo guztiak desgrupoatu</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="31"/>
+        <source>Library</source>
+        <translation>Liburutegia</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="65"/>
+        <source>Properties</source>
+        <translation>Propietateak</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="162"/>
+        <source>Zoom in</source>
+        <translation>Handitu</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="174"/>
+        <source>Zoom out</source>
+        <translation>Txikiagotu</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="433"/>
+        <source>Color palette</source>
+        <translation>Kolore-paleta</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="440"/>
+        <source>Available results</source>
+        <translation>Available results</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="447"/>
+        <source>Color the grid with the selected study</source>
+        <translation>Margotu sareta hautatutako azterketarekin</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="468"/>
+        <source>Snapshot</source>
+        <translation>Argazkia</translation>
+    </message>
+    <message>
+        <source>Cannot convert line</source>
+        <translation>Cannot convert line</translation>
+    </message>
+    <message>
+        <source>Element in use</source>
+        <translation>Elementu erabiltzen ari da</translation>
+    </message>
+    <message>
+        <source>The line is no longer in the circuit.</source>
+        <translation>The line is no longer in the circuit.</translation>
+    </message>
+    <message>
+        <source>The line is still referenced by: {names}</source>
+        <translation>The line is still referenced by: {names}</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="189"/>
+        <source>Center view (Ctrl+E)</source>
+        <translation>Isekzioa osoa (Ctrl+E)</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="141"/>
+        <source>Orthogonal grid and snapping</source>
+        <translation>Grid ortogonala eta snap-ing</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="270"/>
+        <source>Reticular branches</source>
+        <translation>Zuzinak txantzaratutakoak</translation>
+    </message>
+    <message>
+        <source>Schematic actions</source>
+        <translation type="vanished">Schematic ekaketeak</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="234"/>
+        <source>Set schematic coordinates from geography</source>
+        <translation>Geografiaetik schematic koordenatuak ezarri</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="279"/>
+        <source>Straight branches</source>
+        <translation>Zuzinak</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="153"/>
+        <source>Use object colors</source>
+        <translation>Objektu koloreak erabili</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="165"/>
+        <source>Zoom in (Ctrl++)</source>
+        <translation>Zoomera (Ctrl++)</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="177"/>
+        <source>Zoom out (Ctrl+-)</source>
+        <translation>Zoom out (Ctrl+-)</translation>
+    </message>
+    <message>
+        <source>Cannot convert converter</source>
+        <translation>Konbertitzaile konbertitzeko ezin da</translation>
+    </message>
+    <message>
+        <source>Converter results length differs from the number of converters. 
+Did you change the number of devices? If so, re-run the simulation.</source>
+        <translation>Konbertitzailearen emaitzek konbertitzaileakoei egindako zenbilerarekin ez da izena. 
+Ez utzi zenbilerako cihazteak? Bai, simulazioa berriro jarri.</translation>
+    </message>
+    <message>
+        <source>The converter is no longer in the circuit or is referenced by other objects.</source>
+        <translation>Konbertitzailea ez dago herkuntan edo objektu besteak adierazten dute.</translation>
     </message>
 </context>
 <context>
@@ -10013,39 +16680,321 @@ Monte Carloko potentzia-fluxuaren emaitzak:</translation>
     </message>
     <message>
         <source>Open script</source>
-        <translation>Open script</translation>
+        <translation type="vanished">Open script</translation>
     </message>
     <message>
         <source>Are you sure you want to clear source code?</source>
-        <translation>Are you sure you want to clear source code?</translation>
+        <translation type="vanished">Are you sure you want to clear source code?</translation>
     </message>
     <message>
         <source>Clear source code</source>
-        <translation>Clear source code</translation>
+        <translation type="vanished">Clear source code</translation>
     </message>
     <message>
         <source>Please enter a name for the script</source>
-        <translation>Please enter a name for the script</translation>
+        <translation type="vanished">Please enter a name for the script</translation>
     </message>
     <message>
         <source>Save script</source>
-        <translation>Save script</translation>
+        <translation type="vanished">Save script</translation>
     </message>
     <message>
         <source>Do you want to delete {path}?</source>
-        <translation>Do you want to delete {path}?</translation>
+        <translation type="vanished">Do you want to delete {path}?</translation>
     </message>
     <message>
         <source>Delete source code file</source>
-        <translation>Delete source code file</translation>
+        <translation type="vanished">Delete source code file</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation type="vanished">Ezabatu</translation>
+    </message>
+    <message>
+        <source>{path} does not exist :/</source>
+        <translation type="vanished">{path} does not exist :/</translation>
+    </message>
+</context>
+<context>
+    <name>ScriptingWindow</name>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="6"/>
+        <source>Scripting</source>
+        <translation>Gidoia</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="90"/>
+        <source>New script, will delete the existing code.</source>
+        <translation>Script berria, lehendik dagoen kodea ezabatuko du.</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="107"/>
+        <source>Save the current source code</source>
+        <translation>Gorde uneko iturburu-kodea</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="131"/>
+        <source>Name of the source code file</source>
+        <translation>Iturburu-kode fitxategiaren izena</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="145"/>
+        <source>Run the source code in the console</source>
+        <translation>Exekutatu iturburu kodea kontsolan</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="214"/>
+        <source>Python console</source>
+        <translation>Python kontsola</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="274"/>
+        <source>Reset console</source>
+        <translation>Berrezarri kontsola</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="304"/>
+        <source>Clear the console</source>
+        <translation>Garbitu kontsola</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="335"/>
+        <source>Source code</source>
+        <translation>Iturburu kodea</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to clear source code?</source>
+        <translation>Zure kodearen urratzia nahi duzun ziurtatu zara?</translation>
+    </message>
+    <message>
+        <source>Clear source code</source>
+        <translation>Borronatu kódigoak</translation>
     </message>
     <message>
         <source>Delete</source>
         <translation>Ezabatu</translation>
     </message>
     <message>
+        <source>Delete source code file</source>
+        <translation>Ezurkari kódigoak itxurkari</translation>
+    </message>
+    <message>
+        <source>Do you want to delete {path}?</source>
+        <translation>¿Zer dagoen {path} itxurtzeko?</translation>
+    </message>
+    <message>
+        <source>Open script</source>
+        <translation>Ireki euskriptea</translation>
+    </message>
+    <message>
+        <source>Please enter a name for the script</source>
+        <translation>Mesedidas, emango euskripteari izen bat</translation>
+    </message>
+    <message>
+        <source>Save script</source>
+        <translation>Taugarri euskriptea</translation>
+    </message>
+    <message>
         <source>{path} does not exist :/</source>
-        <translation>{path} does not exist :/</translation>
+        <translation>{path} ez dago :/</translation>
+    </message>
+</context>
+<context>
+    <name>SddpSettingsWidget</name>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="97"/>
+        <source>SDDP</source>
+        <translation>SDDP</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="181"/>
+        <source>Convergence tol.</source>
+        <translation>Tol. konvergencia</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="194"/>
+        <source>Relative convergence tolerance on lower bound stabilization</source>
+        <translation>Baterriaren balioaren stabilizazioanako konvergencia toleranzia relatii</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="197"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="219"/>
+        <source>Stage length (0=Auto)</source>
+        <translation>Etapeko iraunkorra (0=Auto)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="245"/>
+        <source>Maximum number of forward-backward SDDP iterations</source>
+        <translation>SDDP iterazio aurrera-atarikoko handiena</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="267"/>
+        <source>Time grouping</source>
+        <translation>Denbora taldekatzea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="280"/>
+        <source>Select how the generation dispatch should behave inside each SDDP stage</source>
+        <translation>Autokatalerak jokatu behar duen moduak aukeratu SDDP etape bakoitzean</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="293"/>
+        <source>Fixed number of time steps per stage (0 uses Time grouping above)</source>
+        <translation>Etapeko eginkako orduko neurri zeharko kopurua (0=Ingurunea gaineko Iraulak erabiltzen ditu)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="296"/>
+        <source> steps</source>
+        <translation>orduak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="318"/>
+        <source>Max iterations</source>
+        <translation>Iterazio handiena</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="331"/>
+        <source>Discount factor (γ)</source>
+        <translation>Faktoreko dezakartza (γ)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="344"/>
+        <source>Number of Monte Carlo scenario paths sampled per forward pass</source>
+        <translation>Aurrerako pasu bakoitzeko Monte Carlo senario-bidezko amostrak sortutako kopurua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="366"/>
+        <source>Calendar stage grouping (Daily, Weekly, Monthly, Hourly, or NoGrouping)</source>
+        <translation>Etapeko bilerak dendogragatzeko (Eguzko, Asteartea, Hiruarka, Orduko, edo Dendogragatzea Ez)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="379"/>
+        <source>Zone grouping</source>
+        <translation>Zona taldekatzea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="392"/>
+        <source>Dispatch mode</source>
+        <translation>Bidalketa modua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="405"/>
+        <source>Forward samples</source>
+        <translation>Aurrerako amostrak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="418"/>
+        <source>Network nodal/zonal representation for stage subproblems</source>
+        <translation>Etapeko azken-problemaetako reteko nodalo/zonaren araberaegoak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="431"/>
+        <source>Inject learned SDDP Benders cuts into the terminal step of OPF Time Series runs</source>
+        <translation>SDDP Benders zutak azternatuak OPF Iraulko Seriearen aurretako etapean arteko</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="434"/>
+        <source>Use SDDP cuts in OPF TS</source>
+        <translation>SDDP zutak erabiltzea OPF TS-an</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="447"/>
+        <source>Per-stage discount factor γ in (0, 1]</source>
+        <translation>Etapeko faktoreko dezakartza γ (0, 1] artean</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="475"/>
+        <source>Random seed</source>
+        <translation>Zure seeda</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="488"/>
+        <source>Random number generator seed for reproducible Monte Carlo sampling</source>
+        <translation>Monte Carlo amostrak reproduktiboak sortzeko zenbaterraren generoatzailearen seeda</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="564"/>
+        <source>Risk aversion (λ)</source>
+        <translation>Arriskuaren ez-desehunak (λ)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="577"/>
+        <source>Weight λ in [0, 1] blending Risk-Neutral expectation (0) and CVaR_α (1)</source>
+        <translation>Arrisku-Neutral esperoak (0) eta CVaR_α (1) zendaratzen duen λ pisua [0, 1] artean</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="605"/>
+        <source>CVaR quantile (α)</source>
+        <translation>CVaR kantila (α)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="618"/>
+        <source>Tail probability quantile α in (0, 1] for Conditional Value-at-Risk</source>
+        <translation>Tail probability kantila α (0, 1] artean Kondizionante Balio-Arriskuaren (CVaR)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="646"/>
+        <source>Terminal water value</source>
+        <translation>Ureko balio terminala</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="659"/>
+        <source>Marginal terminal water value slope appended after the final stage</source>
+        <translation>Etape azkenaren ondoren gehitutako ureko balio terminalaren zehpatak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="662"/>
+        <source> LP/m3</source>
+        <translation>LP/m3</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="690"/>
+        <source>Terminal battery value</source>
+        <translation>Baltea terminaleko altzaria</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="703"/>
+        <source>Marginal terminal battery energy value slope appended after the final stage</source>
+        <translation>Baltea terminaleko energia altzariaren balorrak, azpian dagoen altzaria</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="706"/>
+        <source> curr/MWh</source>
+        <translation>curr/MWh</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="734"/>
+        <source>Max cuts/stage (0=All)</source>
+        <translation>Max cuts/etapa (0=Bako)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="747"/>
+        <source>Maximum number of Benders cuts retained per stage after pruning (0 keeps all non-dominated cuts)</source>
+        <translation>Pruning-etik dagoen etapa bakoitzako Benders cuts kopurua handiena (0-ak dominatuta ez dagoen bakoa mantentzen du)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="769"/>
+        <source>Wrap Stage-0 storage subgradients around to the final stage to prevent end-of-horizon storage depletion</source>
+        <translation>Etapa-0-ko gordeleko subgradientak azpian dagoen etapara eramangoak, orizzontzaren amaierako gordeleko morrena eragozera</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="772"/>
+        <source>Cyclic horizon</source>
+        <translation>Orizontza ziklotikoa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="785"/>
+        <source>Periodically prune dominated Benders cuts across visited trial states</source>
+        <translation>Benders cuts dominatuta dagoenak, ikusitako egoeraak guztietan periodikoki zurginatzea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="788"/>
+        <source>Prune dominated cuts</source>
+        <translation>Zurginatzea dominatuta dagoen cutsak</translation>
     </message>
 </context>
 <context>
@@ -10315,6 +17264,219 @@ Monte Carloko potentzia-fluxuaren emaitzak:</translation>
     <message>
         <source>Could not connect to the server: {error}</source>
         <translation>Serverarera konektatu nahi ez da: {error}</translation>
+    </message>
+</context>
+<context>
+    <name>ServerWindow</name>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="14"/>
+        <source>Server</source>
+        <translation>Zerbitzaria</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="25"/>
+        <source>Server jobs currently on cue</source>
+        <translation>Momentu honetan zerbitzari-lanak dira</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="53"/>
+        <source>Url</source>
+        <translation>Url</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="60"/>
+        <source>Type here the VeraGrid server URL (ask your IT team)</source>
+        <translation>Idatzi hemen VeraGrid zerbitzariaren URLa (galdetu zure IT taldeari)</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="67"/>
+        <source>Port</source>
+        <translation>Portua</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="74"/>
+        <source>Type here the VeraGrid server Port (ask your IT team)</source>
+        <translation>Idatzi hemen VeraGrid zerbitzariaren ataka (galdetu zure IT taldeari)</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="87"/>
+        <source>Password</source>
+        <translation>Pasahitza</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="94"/>
+        <source>Type here the VeraGrid server password (ask your IT team)</source>
+        <translation>Idatzi hemen VeraGrid zerbitzariaren pasahitza (galdetu zure IT taldeari)</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="104"/>
+        <source>Secure</source>
+        <translation>Segurua</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="124"/>
+        <source>...</source>
+        <translation>...</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsWindow</name>
+    <message>
+        <location filename="../Settings/settings_window_ui.ui" line="14"/>
+        <source>Settings</source>
+        <translation>Ezarpenak</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Hizkuntza</translation>
+    </message>
+    <message>
+        <source>The &quot;from&quot; aggregation has no buses!</source>
+        <translation>The &quot;from&quot; aggregation has no buses!</translation>
+    </message>
+    <message>
+        <source>The area &quot;from&quot; has no buses!</source>
+        <translation>The area &quot;from&quot; has no buses!</translation>
+    </message>
+    <message>
+        <source>The area &quot;to&quot; has no buses!</source>
+        <translation>The area &quot;to&quot; has no buses!</translation>
+    </message>
+    <message>
+        <source>There are no compatible areas</source>
+        <translation>There are no compatible areas</translation>
+    </message>
+    <message>
+        <source>There are no inter-area Branches!</source>
+        <translation>There are no inter-area Branches!</translation>
+    </message>
+    <message>
+        <source>Cascading</source>
+        <translation>Kaskakada</translation>
+    </message>
+    <message>
+        <source>Clustering</source>
+        <translation>Clustering</translation>
+    </message>
+    <message>
+        <source>Contingencies</source>
+        <translation>Kontingentziak</translation>
+    </message>
+    <message>
+        <source>Dynamics</source>
+        <translation>Dinamika</translation>
+    </message>
+    <message>
+        <source>EMT Small-Signal</source>
+        <translation>EMT Seinale Txikia</translation>
+    </message>
+    <message>
+        <source>Harmonics</source>
+        <translation>Harmonics</translation>
+    </message>
+    <message>
+        <source>Investments</source>
+        <translation>Inbertsioak</translation>
+    </message>
+    <message>
+        <source>Optimal Power Flow</source>
+        <translation>Potentzia-fluxu optimoa</translation>
+    </message>
+    <message>
+        <source>Power Flow</source>
+        <translation>Potentzia Fluxua</translation>
+    </message>
+    <message>
+        <source>RMS Small-Signal</source>
+        <translation>RMS Seinale Txikia</translation>
+    </message>
+    <message>
+        <source>Reliability</source>
+        <translation>Fidagarritasuna</translation>
+    </message>
+    <message>
+        <source>Area / Zone Transfer</source>
+        <translation>Area / Zona Transferentzia</translation>
+    </message>
+    <message>
+        <source>Branch Rating</source>
+        <translation>Zuzonduren Kataloketa</translation>
+    </message>
+    <message>
+        <source>Continuation PF</source>
+        <translation>PF Kontinuazioa</translation>
+    </message>
+    <message>
+        <source>EMT Dynamics</source>
+        <translation>EMT Dinamikak</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>Oinarrizkoa</translation>
+    </message>
+    <message>
+        <source>Grid Reduction</source>
+        <translation>Grid Redukzioa</translation>
+    </message>
+    <message>
+        <source>Linear</source>
+        <translation>Linealra</translation>
+    </message>
+    <message>
+        <source>Linear / PTDF</source>
+        <translation>Lineal / PTDF</translation>
+    </message>
+    <message>
+        <source>Net Transfer Capacity</source>
+        <translation>Transferentzia Nettoko Kapazitatea</translation>
+    </message>
+    <message>
+        <source>Nodal Hosting Capacity</source>
+        <translation>Nodal Kapazitatea</translation>
+    </message>
+    <message>
+        <source>Node Grouping</source>
+        <translation>Nodak Txikitatzea</translation>
+    </message>
+    <message>
+        <source>Nonlinear</source>
+        <translation>Nonlinealra</translation>
+    </message>
+    <message>
+        <source>Optimization</source>
+        <translation>Optimizazioa</translation>
+    </message>
+    <message>
+        <source>RMS Dynamics</source>
+        <translation>RMS Dinamikak</translation>
+    </message>
+    <message>
+        <source>SDDP</source>
+        <translation>SDDP</translation>
+    </message>
+    <message>
+        <source>State Estimation</source>
+        <translation>Egoera Estimazioa</translation>
+    </message>
+    <message>
+        <source>Stochastic PF</source>
+        <translation>PF Stokastikoa</translation>
+    </message>
+    <message>
+        <source>Topology</source>
+        <translation>Topologia</translation>
+    </message>
+    <message>
+        <source>AI connection</source>
+        <translation>AI connection</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Connected</translation>
+    </message>
+    <message>
+        <source>Disconnected</source>
+        <translation>Disconnected</translation>
     </message>
 </context>
 <context>
@@ -11235,6 +18397,146 @@ Modifikatzi klasterrak ML ingurukoan.</translation>
         <source>There are no OPF or NTC results, therefore this operation will not use optimization information.</source>
         <translation>OPF edo NTC emaitzak ez daude, beraz honek optimizazio informazioa ez da erabiliko.</translation>
     </message>
+    <message>
+        <source>Another SDDP simulation is running already...</source>
+        <translation>SDDP simulazio bat dago egarriko...</translation>
+    </message>
+    <message>
+        <source>Compiling SDDP stages...</source>
+        <translation>SDDP etapeak erakinatzen dira...</translation>
+    </message>
+    <message>
+        <source>Export SDDP Benders Cuts</source>
+        <translation>SDDP Benders Cuts-a exportatu</translation>
+    </message>
+    <message>
+        <source>Exported SDDP Benders cuts to JSON</source>
+        <translation>SDDP Benders cuts-a JSON-era exportatu</translation>
+    </message>
+    <message>
+        <source>Import SDDP Benders Cuts</source>
+        <translation>SDDP Benders Cuts importatu</translation>
+    </message>
+    <message>
+        <source>Imported SDDP Benders cuts from JSON</source>
+        <translation>SDDP Benders cuts-a JSON-etik importatu</translation>
+    </message>
+    <message>
+        <source>JSON Files (*.json)</source>
+        <translation>JSON Ataletako (*.json)</translation>
+    </message>
+    <message>
+        <source>No SDDP Benders cuts available to export</source>
+        <translation>Exportatzeko SDDP Benders cuts ez da dagoen</translation>
+    </message>
+    <message>
+        <source>Running SDDP with only one time step in range</source>
+        <translation>SDDP-a eguzki-etapak batekin funtsean jarri</translation>
+    </message>
+    <message>
+        <source>SDDP completed :)</source>
+        <translation>SDDPak amaitu :)</translation>
+    </message>
+    <message>
+        <source>SDDP converged :)</source>
+        <translation>SDDPak konvergitatu :)</translation>
+    </message>
+    <message>
+        <source>SDDP failed to start</source>
+        <translation>SDDPak hasieran ezkunketa</translation>
+    </message>
+    <message>
+        <source>SDDP logs</source>
+        <translation>SDDP egitureak</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no SDDP results.</source>
+        <translation>Zerbait salatu, SDDP errendimenduak ez dira dagoen.</translation>
+    </message>
+    <message>
+        <source>The grid has no fluid nodes to generate inflow scenarios</source>
+        <translation>Sareak fluid nodes ez ditu inguruko senarioak sortzeko</translation>
+    </message>
+    <message>
+        <source>The grid has no time series to fit PAR(p) scenarios</source>
+        <translation>Sareak PAR(p) senarioak egokitzeko eguzki-serie ez du</translation>
+    </message>
+    <message>
+        <source>A protection coordination study is already running.</source>
+        <translation>A protection coordination study is already running.</translation>
+    </message>
+    <message>
+        <source>A protection sequence is already running.</source>
+        <translation>A protection sequence is already running.</translation>
+    </message>
+    <message>
+        <source>Add at least one active protection coordination pair in the database.</source>
+        <translation>Add at least one active protection coordination pair in the database.</translation>
+    </message>
+    <message>
+        <source>Add at least one active protection sequence case in the database.</source>
+        <translation>Add at least one active protection sequence case in the database.</translation>
+    </message>
+    <message>
+        <source>Add at least one short-circuit event in the database.</source>
+        <translation>Add at least one short-circuit event in the database.</translation>
+    </message>
+    <message>
+        <source>All cases</source>
+        <translation>All cases</translation>
+    </message>
+    <message>
+        <source>Protection coordination</source>
+        <translation>Babesakaupen koordinazioa</translation>
+    </message>
+    <message>
+        <source>Protection coordination failed. Check the simulation log.</source>
+        <translation>Protection coordination failed. Check the simulation log.</translation>
+    </message>
+    <message>
+        <source>Protection operation sequence</source>
+        <translation>Protection operation sequence</translation>
+    </message>
+    <message>
+        <source>Protection sequence cases</source>
+        <translation>Protection sequence cases</translation>
+    </message>
+    <message>
+        <source>Protection sequence failed. Check the simulation log.</source>
+        <translation>Protection sequence failed. Check the simulation log.</translation>
+    </message>
+    <message>
+        <source>Protection sequence failed: </source>
+        <translation>Protection sequence failed: </translation>
+    </message>
+    <message>
+        <source>Some coordination cases could not be evaluated. Check the case report and simulation log.</source>
+        <translation>Koordinazio kasu batzuk ez dira aztertuko. Erabili kasu-raportua eta simulazioaren erregistroa.</translation>
+    </message>
+    <message>
+        <source>Some protection sequence cases failed. Check the case report and simulation log.</source>
+        <translation>Babearazpen-sekuenzoa kasu batzuk ezkundu. Erabili kasu-raportua eta simulazioaren erregistroa.</translation>
+    </message>
+    <message>
+        <source>Another harmonics study is running.</source>
+        <translation>Harmonikoak berri eta lan egiten ari da.</translation>
+    </message>
+    <message>
+        <source>Harmonics 3ph failed</source>
+        <translation>Harmonikoak 3ph-an askortatu da</translation>
+    </message>
+    <message>
+        <source>No harmonic results are available.</source>
+        <translation>Harmonikoak emaitza ez da dagoen.</translation>
+    </message>
+    <message>
+        <source>Select at least one harmonic order.</source>
+        <translation>Harmoniko orde bat edo gehiago aukeratu.</translation>
+    </message>
+    <message>
+        <source>The spectrum on a slack generator was ignored.</source>
+        <translation>Slack generoatoreako spektroak ez da kontuan hartu.</translation>
+    </message>
 </context>
 <context>
     <name>SolarPvWizard</name>
@@ -11249,6 +18551,273 @@ Modifikatzi klasterrak ML ingurukoan.</translation>
     <message>
         <source>Power (MW)</source>
         <translation>Potentzia (MW)</translation>
+    </message>
+</context>
+<context>
+    <name>SpecialConfigTabs</name>
+    <message>
+        <source>Core saturation</source>
+        <translation>Kernu saturazioa</translation>
+    </message>
+    <message>
+        <source>JMarti line configuration</source>
+        <translation>JMarti linetako konfigurazioa</translation>
+    </message>
+    <message>
+        <source>Special configuration</source>
+        <translation>Konfigurazio zehatza</translation>
+    </message>
+    <message>
+        <source>Table configuration</source>
+        <translation>Tabularen konfigurazioa</translation>
+    </message>
+    <message>
+        <source>V-I curve</source>
+        <translation>V-I kurkuma</translation>
+    </message>
+    <message>
+        <source>Waveform configuration</source>
+        <translation>Ondotza konfigurazioa</translation>
+    </message>
+</context>
+<context>
+    <name>SqliteExportDialogue</name>
+    <message>
+        <source>Export the active circuit to a VeraGrid SQLite database (.sqlite).</source>
+        <translation>Ekportatu kuitz aktiboa VeraGrid SQLite base deitate batera (.sqlite).</translation>
+    </message>
+    <message>
+        <source>SQLite Export</source>
+        <translation>SQLite Ekportazioa</translation>
+    </message>
+    <message>
+        <source>Sqlite (*.sqlite)</source>
+        <translation>Sqlite (*.sqlite)</translation>
+    </message>
+</context>
+<context>
+    <name>SqliteImportDialogue</name>
+    <message>
+        <source>Import a VeraGrid SQLite database (.sqlite) into VeraGrid.</source>
+        <translation>Importatu VeraGrid SQLite base deitate bat VeraGrid-era (.sqlite).</translation>
+    </message>
+    <message>
+        <source>SQLite Import</source>
+        <translation>SQLite Importazioa</translation>
+    </message>
+    <message>
+        <source>Select a VeraGrid SQLite file first.</source>
+        <translation>VeraGrid SQLite fitxotile bat aukeratu lehenago.</translation>
+    </message>
+    <message>
+        <source>Sqlite (*.sqlite)</source>
+        <translation>Sqlite (*.sqlite)</translation>
+    </message>
+</context>
+<context>
+    <name>SsscDeviceEditor</name>
+    <message>
+        <source>SSSC editor</source>
+        <translation>SSSC editorea</translation>
+    </message>
+</context>
+<context>
+    <name>SsscEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="8"/>
+        <source>SSSC Control</source>
+        <translation>SSSC Kontrolak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="12"/>
+        <source>SSSC Parameters &amp; Limits</source>
+        <translation>SSSC Parametrak eta Mugaetak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="14"/>
+        <source>Pfset (MW)</source>
+        <translation>Pfset (MW)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="16"/>
+        <source>Vcr_max (p.u.)</source>
+        <translation>Vcr_max (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="18"/>
+        <source>R (p.u.)</source>
+        <translation>R (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="20"/>
+        <source>X (p.u.)</source>
+        <translation>X (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="29"/>
+        <source>Apply</source>
+        <translation>Aplikatu</translation>
+    </message>
+</context>
+<context>
+    <name>StatcomDeviceEditor</name>
+    <message>
+        <source>STATCOM editor</source>
+        <translation>STATCOM editorea</translation>
+    </message>
+</context>
+<context>
+    <name>StatcomEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="8"/>
+        <source>STATCOM Control</source>
+        <translation>STATCOM Kontrolak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="12"/>
+        <source>STATCOM Control &amp; Ratings</source>
+        <translation>STATCOM Kontrolak eta Katalogeak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="14"/>
+        <source>Voltage control</source>
+        <translation>Toldoaldiko kontrola</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="15"/>
+        <source>Regulate Vset</source>
+        <translation>Regulatu Vset</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="16"/>
+        <source>Vset (p.u.)</source>
+        <translation>Vset (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="18"/>
+        <source>Qset (MVAr)</source>
+        <translation>Qset (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="20"/>
+        <source>Qmin (MVAr)</source>
+        <translation>Qmin (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="22"/>
+        <source>Qmax (MVAr)</source>
+        <translation>Qmax (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="24"/>
+        <source>Snom (MVA)</source>
+        <translation>Snom (MVA)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="33"/>
+        <source>Apply</source>
+        <translation>Aplikatu</translation>
+    </message>
+</context>
+<context>
+    <name>StateEstimationSettingsWidget</name>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="21"/>
+        <source>Max. Iterations</source>
+        <translation>Max. Iterazioak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="31"/>
+        <source>Observability analysis</source>
+        <translation>Behagarritasunaren azterketa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="101"/>
+        <source>Fixed slack</source>
+        <translation>Altxaketa konpondua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="108"/>
+        <source>Solver</source>
+        <translation>Ebazlea</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="203"/>
+        <source>State estimation</source>
+        <translation>Estatuaren estimazioa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="216"/>
+        <source>Tolerance</source>
+        <translation>Tolerantzia</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="236"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Metodoaren errore-tolerantzia&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="239"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="255"/>
+        <source>Prefer correct</source>
+        <translation>Nahiago zuzena</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="262"/>
+        <source>Add pseudo measurements</source>
+        <translation>Gehitu sasi-neurriak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="269"/>
+        <source>Measurements profiling</source>
+        <translation>Neurketen profila</translation>
+    </message>
+</context>
+<context>
+    <name>StochasticSettingsWidget</name>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="34"/>
+        <source>Maximum number of samples</source>
+        <translation>Gehienezko lagin kopurua</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="149"/>
+        <source>Stochastic power flow</source>
+        <translation>Potentzia estokastikoa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="159"/>
+        <source>Voltage variance</source>
+        <translation>Tentsio bariantza</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="166"/>
+        <source>Samples</source>
+        <translation>Laginak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="173"/>
+        <source>Stochastic power flow method</source>
+        <translation>Potentzia-fluxu estokastikoaren metodoa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="180"/>
+        <source>Monte Carlo variance until stop</source>
+        <translation>Monte Carloko bariantza gelditu arte</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="183"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="199"/>
+        <source>Method</source>
+        <translation>Metodoa</translation>
     </message>
 </context>
 <context>
@@ -11303,6 +18872,73 @@ Modifikatzi klasterrak ML ingurukoan.</translation>
     <message>
         <source>Remove substation {substation_name} from the schematic only? It will remain in the database.</source>
         <translation>Remove substation {substation_name} from the schematic only? It will remain in the database.</translation>
+    </message>
+    <message>
+        <source>Missing nominal voltage</source>
+        <translation>Toldoaldiko tensión falta</translation>
+    </message>
+    <message>
+        <source>Nominal voltage for bus {0}:</source>
+        <translation>Toldoaldiko tensióna bus {0}ra:</translation>
+    </message>
+    <message>
+        <source>Nominal voltage for voltage level {0} at {1} (also updates its buses):</source>
+        <translation>Toldoaldiko tensióna {0}oldoaldiko mailako {1}an (beren busak ere eguneratzen ditu):</translation>
+    </message>
+</context>
+<context>
+    <name>SvcDeviceEditor</name>
+    <message>
+        <source>SVC editor</source>
+        <translation>SVC editorea</translation>
+    </message>
+</context>
+<context>
+    <name>SvcEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="8"/>
+        <source>SVC Control</source>
+        <translation>SVC Kontrolak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="12"/>
+        <source>SVC Control &amp; Susceptance Limits</source>
+        <translation>SVC Kontrolak eta Susceptance Mugaetak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="14"/>
+        <source>Voltage control</source>
+        <translation>Toldoaldiko kontrola</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="15"/>
+        <source>Regulate Vset</source>
+        <translation>Regulatu Vset</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="16"/>
+        <source>Vset (p.u.)</source>
+        <translation>Vset (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="18"/>
+        <source>Bset (MVAr @ 1 p.u.)</source>
+        <translation>Bset (MVAr @ 1 p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="20"/>
+        <source>Bmin (MVAr @ 1 p.u.)</source>
+        <translation>Bmin (MVAr @ 1 p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="22"/>
+        <source>Bmax (MVAr @ 1 p.u.)</source>
+        <translation>Bmax (MVAr @ 1 p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="31"/>
+        <source>Apply</source>
+        <translation>Aplikatu</translation>
     </message>
 </context>
 <context>
@@ -11365,10 +19001,305 @@ Modifikatzi klasterrak ML ingurukoan.</translation>
     </message>
 </context>
 <context>
+    <name>SymbolicBlockTemplateEditor</name>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="14"/>
+        <source>Symbolic Block Template Editor</source>
+        <translation>Erabiltzaile Bloke Plantilla Editorea</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="26"/>
+        <source>Import source</source>
+        <translation>Itzakatu itzura</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="32"/>
+        <source>File</source>
+        <translation>Fitxategia</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="46"/>
+        <source>Browse...</source>
+        <translation>Arakatu...</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="53"/>
+        <source>Source type</source>
+        <translation>Itzuren mota</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="60"/>
+        <source>No file selected</source>
+        <translation>Ez dago fitxategi hutsikari</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="83"/>
+        <source>Domain</source>
+        <translation>Domeinua</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="88"/>
+        <source>Name</source>
+        <translation>Izena</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="93"/>
+        <source>Device type</source>
+        <translation>Gailu mota</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="98"/>
+        <source>Comment</source>
+        <translation>Komentario</translation>
+    </message>
+</context>
+<context>
+    <name>SymbolicBlockTemplateEditorDialog</name>
+    <message>
+        <source>EMT</source>
+        <translation>EMT</translation>
+    </message>
+    <message>
+        <source>Every symbolic template requires a name.</source>
+        <translation>Txartel simboliko bakoitzak izen bateat eskatzen du.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Inportatu</translation>
+    </message>
+    <message>
+        <source>Import symbolic block templates</source>
+        <translation>Importatu bloko simbolikoaren txartelak</translation>
+    </message>
+    <message>
+        <source>No file selected</source>
+        <translation>Ez dago fitxategi hutsikari</translation>
+    </message>
+    <message>
+        <source>No symbolic templates were imported.</source>
+        <translation>Txartel simboliko hutsak importatu.</translation>
+    </message>
+    <message>
+        <source>Non-device</source>
+        <translation>Ez-gailu</translation>
+    </message>
+    <message>
+        <source>Non-device templates remain available from the dynamic library. A device type also makes the template available to compatible device template selectors.</source>
+        <translation>Txartelak ez-gailuak dinamikoak librariatik izteko izaten dira. Gailu mota batek ere txartela hori egothun gailu txartelak aukeratzen die.</translation>
+    </message>
+    <message>
+        <source>RMS</source>
+        <translation>RMS</translation>
+    </message>
+    <message>
+        <source>Select a .vgblock or .veragrid file.</source>
+        <translation>Autokatuko .vgblock edo .veragrid fitxategi bat aukeratu.</translation>
+    </message>
+    <message>
+        <source>Select a symbolic source before importing.</source>
+        <translation>Importatu baino lehen, urratzi-uzki bat aukeratu.</translation>
+    </message>
+    <message>
+        <source>Select a valid domain and device type for every template.</source>
+        <translation>Txartel bakoitzako domainu eta gailu mota egokia aukeratu.</translation>
+    </message>
+    <message>
+        <source>Symbolic block archive</source>
+        <translation>Arkiibo bloko simbolikoak</translation>
+    </message>
+    <message>
+        <source>Symbolic template import</source>
+        <translation>Importazio txartel simbolikoak</translation>
+    </message>
+    <message>
+        <source>The VeraGrid project could not be loaded: {message}</source>
+        <translation>VeraGrid proiektua nahasten ez da: {message}</translation>
+    </message>
+    <message>
+        <source>The graphical importer requires one packaged root block per .vgblock file.</source>
+        <translation type="vanished">Importatzaile grafikoak .vgblock fitxategi bakoitzakko bloko nagusi pakete bat eskatzen du.</translation>
+    </message>
+    <message>
+        <source>The selected VeraGrid project contains no RMS or EMT templates.</source>
+        <translation>VeraGrid proiektua aukeratua ez du RMS edo EMT txartel hutsak.</translation>
+    </message>
+    <message>
+        <source>The symbolic template table contains an invalid row.</source>
+        <translation>Txartel simbolikoaren taula bateko hilabete ez-eragile bat ditu.</translation>
+    </message>
+    <message>
+        <source>The symbolic template table is inconsistent with its source.</source>
+        <translation>Txartel simbolikoaren taula bere urratzi-uzkiarekin desegokorra da.</translation>
+    </message>
+    <message>
+        <source>Unsupported symbolic source</source>
+        <translation>Urratzi-uzki simboliko ez-menduki</translation>
+    </message>
+    <message>
+        <source>VeraGrid project templates</source>
+        <translation>VeraGrid proiektuaren txartelak</translation>
+    </message>
+    <message>
+        <source>VeraGrid symbolic sources (*.vgblock *.veragrid)</source>
+        <translation>VeraGrid urratzi-uzki simbolikoak (*.vgblock *.veragrid)</translation>
+    </message>
+    <message>
+        <source>VeraGrid symbolic template archive</source>
+        <translation>VeraGrid txartel simbolikoen arkiiboak</translation>
+    </message>
+    <message>
+        <source>VeraGrid symbolic templates</source>
+        <translation>VeraGrid txartel simbolikoak</translation>
+    </message>
+    <message>
+        <source>{rms_count} RMS templates and {emt_count} EMT templates will be imported.</source>
+        <translation>{rms_count} RMS txartel eta {emt_count} EMT txartel importatuko dira.</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to change the Template domain?</source>
+        <translation>¿Zureko Template dominioa aldatu nahi duzu ziurtatu?</translation>
+    </message>
+    <message>
+        <source>This action changes the template classification from {source_domain} to {target_domain} without adapting its mathematical model or network interface.
+
+RMS phasor connections are not equivalent to EMT instantaneous three-phase ABC connections. This conversion is intended only for domain-independent blocks, such as controllers.
+
+Continue with the conversion?</source>
+        <translation>Harekuntza honek template klasifikazioa {source_domain}etik {target_domain}ra aldatzen du, baina ez du egokitzetzen bere modelo matematikoari edo bilerako interfazeari.
+
+RMS phasor koneksioak EMT instantaneous three-phase ABC koneksioak ez dira ekibalentek. Konbertsio hau dominio-independentziaren blokeetarako, kontroladoreak bezalakoak, intendatuta da.
+
+Konbertsioarekin jarraitu?</translation>
+    </message>
+</context>
+<context>
+    <name>SymbolicBlocksImportDialogue</name>
+    <message>
+        <source>Import symbolic templates from .vgblock or .veragrid files.</source>
+        <translation>Importatu symbolic templateak .vgblock edo .veragrid fitxotilektik.</translation>
+    </message>
+    <message>
+        <source>Select a symbolic source first.</source>
+        <translation>Symbolic zure urura aukeratu lehenago.</translation>
+    </message>
+    <message>
+        <source>Select symbolic templates</source>
+        <translation>Symbolic templateak aukeratu</translation>
+    </message>
+    <message>
+        <source>Symbolic Blocks Import</source>
+        <translation>Importazio Zigilaratzak</translation>
+    </message>
+    <message>
+        <source>Symbolic sources (*.vgblock *.VGBLOCK *.veragrid *.VERAGRID)</source>
+        <translation>Zigilaratzaku iturrak (*.vgblock *.VGBLOCK *.veragrid *.VERAGRID)</translation>
+    </message>
+</context>
+<context>
     <name>SyncDialogueWindow</name>
     <message>
         <source>Sync conflicts</source>
         <translation>Sinkronizazio arazoak</translation>
+    </message>
+</context>
+<context>
+    <name>SynchronousCompensatorDeviceEditor</name>
+    <message>
+        <source>Synchronous compensator editor</source>
+        <translation>Kompensadore sinkronoko editorea</translation>
+    </message>
+</context>
+<context>
+    <name>SynchronousCompensatorEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="8"/>
+        <source>Synchronous Compensator</source>
+        <translation>Kompensadore Sinkronikoa</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="12"/>
+        <source>Control &amp; Ratings</source>
+        <translation>Kontrolak eta Katalogeak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="14"/>
+        <source>Voltage control</source>
+        <translation>Toldoaldiko kontrola</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="15"/>
+        <source>Regulate Vset</source>
+        <translation>Regulatu Vset</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="16"/>
+        <source>Vset (p.u.)</source>
+        <translation>Vset (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="18"/>
+        <source>Qset (MVAr)</source>
+        <translation>Qset (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="20"/>
+        <source>Qmin (MVAr)</source>
+        <translation>Qmin (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="22"/>
+        <source>Qmax (MVAr)</source>
+        <translation>Qmax (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="24"/>
+        <source>Snom (MVA)</source>
+        <translation>Snom (MVA)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="26"/>
+        <source>Inertia H (s)</source>
+        <translation>Inertzia H (s)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="33"/>
+        <source>Sequence Impedances (p.u. on Snom)</source>
+        <translation>Impedantzia Sekuentziakoak (p.u. Snom-an)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="35"/>
+        <source>R1</source>
+        <translation>R1</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="37"/>
+        <source>X1</source>
+        <translation>X1</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="39"/>
+        <source>R0</source>
+        <translation>R0</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="41"/>
+        <source>X0</source>
+        <translation>X0</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="43"/>
+        <source>R2</source>
+        <translation>R2</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="45"/>
+        <source>X2</source>
+        <translation>X2</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="54"/>
+        <source>Apply</source>
+        <translation>Aplikatu</translation>
     </message>
 </context>
 <context>
@@ -11445,6 +19376,61 @@ Ziguratuz dagozu?</translation>
     </message>
 </context>
 <context>
+    <name>TcscDeviceEditor</name>
+    <message>
+        <source>TCSC editor</source>
+        <translation>TCSC editorea</translation>
+    </message>
+</context>
+<context>
+    <name>TcscEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="8"/>
+        <source>TCSC Control</source>
+        <translation>TCSC Kontrolak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="12"/>
+        <source>TCSC Parameters &amp; Limits</source>
+        <translation>TCSC Parametrak eta Mugaetak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="14"/>
+        <source>Control mode</source>
+        <translation>Kontrol modua</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="16"/>
+        <source>Pfset (MW)</source>
+        <translation>Pfset (MW)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="18"/>
+        <source>R (p.u.)</source>
+        <translation>R (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="20"/>
+        <source>X (p.u.)</source>
+        <translation>X (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="22"/>
+        <source>X_min (p.u.)</source>
+        <translation>X_min (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="24"/>
+        <source>X_max (p.u.)</source>
+        <translation>X_max (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="33"/>
+        <source>Apply</source>
+        <translation>Aplikatu</translation>
+    </message>
+</context>
+<context>
     <name>TemplateDeviceEditor</name>
     <message>
         <source>Device editor</source>
@@ -11488,17 +19474,17 @@ Ziguratuz dagozu?</translation>
         <translation>Profilak</translation>
     </message>
     <message>
-        <location filename="../DeviceEditors/TemplateDeviceEditor/template_device_editor_gui.ui" line="208"/>
+        <location filename="../DeviceEditors/TemplateDeviceEditor/template_device_editor_gui.ui" line="218"/>
         <source>Associations</source>
         <translation>Elkarteak</translation>
     </message>
     <message>
-        <location filename="../DeviceEditors/TemplateDeviceEditor/template_device_editor_gui.ui" line="223"/>
+        <location filename="../DeviceEditors/TemplateDeviceEditor/template_device_editor_gui.ui" line="233"/>
         <source>Association</source>
         <translation>Elkartea</translation>
     </message>
     <message>
-        <location filename="../DeviceEditors/TemplateDeviceEditor/template_device_editor_gui.ui" line="240"/>
+        <location filename="../DeviceEditors/TemplateDeviceEditor/template_device_editor_gui.ui" line="250"/>
         <source>Units</source>
         <translation>Unitateak</translation>
     </message>
@@ -11509,77 +19495,77 @@ Ziguratuz dagozu?</translation>
         <source>Are you sure that you want to crop the profiles to the clustered results?
 This cannot be undone.
 Also, the clustering will be removed after this.</source>
-        <translation>¿Zureko profilak klasterizatutako emaitzetarako zikpatu nahi duzun ziurtatu zara?
+        <translation type="vanished">¿Zureko profilak klasterizatutako emaitzetarako zikpatu nahi duzun ziurtatu zara?
 Horrek ebaldi nahi ez da.
 Gainera, klasterizazioa honek ondoren bete da.</translation>
     </message>
     <message>
         <source>Copy profile to clipboard</source>
-        <translation>Kopiatu profila arbelean</translation>
+        <translation type="vanished">Kopiatu profila arbelean</translation>
     </message>
     <message>
         <source>Delete profiles</source>
-        <translation>Profilak bete</translation>
+        <translation type="vanished">Profilak bete</translation>
     </message>
     <message>
         <source>Do you want to correct the loads active profile based on the active power profile?</source>
-        <translation>¿Zureko karga aktiboaren profilak aktibo potentziaren profilaren bidez zuzenatu nahi duzu?</translation>
+        <translation type="vanished">¿Zureko karga aktiboaren profilak aktibo potentziaren profilaren bidez zuzenatu nahi duzu?</translation>
     </message>
     <message>
         <source>Match</source>
-        <translation>Partidua</translation>
+        <translation type="vanished">Partidua</translation>
     </message>
     <message>
         <source>Message</source>
-        <translation>Mezua</translation>
+        <translation type="vanished">Mezua</translation>
     </message>
     <message>
         <source>Paste profile to clipboard</source>
-        <translation>Profila klipboardera kokapatu</translation>
+        <translation type="vanished">Profila klipboardera kokapatu</translation>
     </message>
     <message>
         <source>Select a time series step to copy to the snapshot</source>
-        <translation>Emaitzapena kopiatzeko ekarri-serieko urrats bat aukeratu</translation>
+        <translation type="vanished">Emaitzapena kopiatzeko ekarri-serieko urrats bat aukeratu</translation>
     </message>
     <message>
         <source>Set snapshot</source>
-        <translation>Emaitzapena ezarri</translation>
+        <translation type="vanished">Emaitzapena ezarri</translation>
     </message>
     <message>
         <source>The import of profiles from many grid models can only be done if the grid has not profiles :/</source>
-        <translation>Profilak erakunde modelo askotako importazioa ekarri-erakundeak profilak ez dituela kasuan만 egin da :/</translation>
+        <translation type="vanished">Profilak erakunde modelo askotako importazioa ekarri-erakundeak profilak ez dituela kasuan만 egin da :/</translation>
     </message>
     <message>
         <source>The number of clusters in the stored results is different from the specified :(
 Run another clustering analysis.</source>
-        <translation>The number of clusters in the stored results is different from the specified :(
+        <translation type="vanished">The number of clusters in the stored results is different from the specified :(
 Run another clustering analysis.</translation>
     </message>
     <message>
         <source>There are no objects to which to assign a profile. 
 You need to load or create a grid!</source>
-        <translation>Profila asignarako objektuak ez dira. 
+        <translation type="vanished">Profila asignarako objektuak ez dira. 
 Ekarri edo sortu ekarri-erakunde bat!</translation>
     </message>
     <message>
         <source>There are no profiles</source>
-        <translation>Profilak ez dira</translation>
+        <translation type="vanished">Profilak ez dira</translation>
     </message>
     <message>
         <source>There is no profile displayed, please display one</source>
-        <translation>Ez dago profilik bistaratzen, mesedez bistaratu bat</translation>
+        <translation type="vanished">Ez dago profilik bistaratzen, mesedez bistaratu bat</translation>
     </message>
     <message>
         <source>Profiles plot</source>
-        <translation>Profila-plota</translation>
+        <translation type="vanished">Profila-plota</translation>
     </message>
     <message>
         <source>Selected profile values are not numeric</source>
-        <translation>Aukeratu profilaren baloreak numerikoak ez dira</translation>
+        <translation type="vanished">Aukeratu profilaren baloreak numerikoak ez dira</translation>
     </message>
     <message>
         <source>Selected profiles cannot be charted</source>
-        <translation>Aukeratu profilak ez dira grafikoizkia</translation>
+        <translation type="vanished">Aukeratu profilak ez dira grafikoizkia</translation>
     </message>
 </context>
 <context>
@@ -11713,6 +19699,29 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
     <message>
         <source>Wire positions</source>
         <translation>Zutabearen posizioak</translation>
+    </message>
+</context>
+<context>
+    <name>TransferSettingsWidget</name>
+    <message>
+        <location filename="../Settings/transfer_settings_ui.ui" line="6"/>
+        <source>Area transfer settings</source>
+        <translation>Eremu transferentziaren ezarpenak</translation>
+    </message>
+    <message>
+        <location filename="../Settings/transfer_settings_ui.ui" line="113"/>
+        <source>Transfer configuration</source>
+        <translation>Transferitu konfigurazioa</translation>
+    </message>
+    <message>
+        <location filename="../Settings/transfer_settings_ui.ui" line="158"/>
+        <source>From</source>
+        <translation>Bertatik</translation>
+    </message>
+    <message>
+        <location filename="../Settings/transfer_settings_ui.ui" line="193"/>
+        <source>To</source>
+        <translation>To</translation>
     </message>
 </context>
 <context>
@@ -11962,6 +19971,33 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
     </message>
 </context>
 <context>
+    <name>TransformerNWDeviceEditor</name>
+    <message>
+        <source>Complete every impedance row before applying it.</source>
+        <translation>Aplikatu baino lehen, impedantzia hilabete guztietak bete.</translation>
+    </message>
+    <message>
+        <source>Impedance rows require integer indices and numeric R and X values.</source>
+        <translation>Impedantzia hilabeteak indekse enteak eta R eta X balore numerikoak eskatzen ditu.</translation>
+    </message>
+    <message>
+        <source>Internal impedances</source>
+        <translation>Impedantzia berriak</translation>
+    </message>
+    <message>
+        <source>Internal impedances applied.</source>
+        <translation>Impedantzia berriak aplikatuak.</translation>
+    </message>
+    <message>
+        <source>Select an impedance row to remove.</source>
+        <translation>Talarteko impedantzia hilabete bat aukeratu.</translation>
+    </message>
+    <message>
+        <source>Transformer NW editor</source>
+        <translation>Transformer NW editorea</translation>
+    </message>
+</context>
+<context>
     <name>TransformerNWGraphicItem</name>
     <message>
         <source>Do you want to update the time series active status accordingly?</source>
@@ -11970,6 +20006,49 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
     <message>
         <source>Update time series active status</source>
         <translation>Update time series active status</translation>
+    </message>
+</context>
+<context>
+    <name>TransformerNWImpedancesWidget</name>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="9"/>
+        <source>Each row defines the impedance between winding indices i and j in p.u.</source>
+        <translation>Bako hilabetakoa definitzen du impedantzia i eta j urdatzera p.u. batean.</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="26"/>
+        <source>i</source>
+        <translation>i</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="31"/>
+        <source>j</source>
+        <translation>j</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="36"/>
+        <source>R (p.u.)</source>
+        <translation>R (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="41"/>
+        <source>X (p.u.)</source>
+        <translation>X (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="51"/>
+        <source>Add row</source>
+        <translation>Hilabetakoa gehitu</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="58"/>
+        <source>Remove row</source>
+        <translation>Hilabetakoa bete</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="78"/>
+        <source>Apply</source>
+        <translation>Aplikatu</translation>
     </message>
 </context>
 <context>
@@ -12009,6 +20088,25 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
     <message>
         <source>UCTE export</source>
         <translation>UCTE eksportazioa</translation>
+    </message>
+</context>
+<context>
+    <name>UcteImportDialogue</name>
+    <message>
+        <source>Import a UCTE grid exchange file (.uct) into VeraGrid.</source>
+        <translation>UCTE zaste-alola alola (*.uct) VeraGrid-era importatzea.</translation>
+    </message>
+    <message>
+        <source>Select a UCTE file first.</source>
+        <translation>Lehenago UCTE arreta izatea.</translation>
+    </message>
+    <message>
+        <source>UCTE (*.uct *.UCT *.ucte *.UCTE)</source>
+        <translation>UCTE (*.uct *.UCT *.ucte *.UCTE)</translation>
+    </message>
+    <message>
+        <source>UCTE Import</source>
+        <translation>UCTE Importazioa</translation>
     </message>
 </context>
 <context>
@@ -12160,45 +20258,169 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
     </message>
 </context>
 <context>
+    <name>UpfcDeviceEditor</name>
+    <message>
+        <source>UPFC editor</source>
+        <translation>UPFC editorea</translation>
+    </message>
+</context>
+<context>
+    <name>UpfcEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="8"/>
+        <source>UPFC Control</source>
+        <translation>UPFC Kontrolak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="12"/>
+        <source>UPFC Control &amp; Limits</source>
+        <translation>UPFC Kontrolak eta Mugaetak</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="14"/>
+        <source>Control mode</source>
+        <translation>Kontrol modua</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="16"/>
+        <source>Vsh (p.u.)</source>
+        <translation>Vsh (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="18"/>
+        <source>Pfset (MW)</source>
+        <translation>Pfset (MW)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="20"/>
+        <source>Qfset (MVAr)</source>
+        <translation>Qfset (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="22"/>
+        <source>Qsh_min (MVAr)</source>
+        <translation>Qsh_min (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="24"/>
+        <source>Qsh_max (MVAr)</source>
+        <translation>Qsh_max (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="26"/>
+        <source>Vcr_max (p.u.)</source>
+        <translation>Vcr_max (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="28"/>
+        <source>Vcr_mag (p.u.)</source>
+        <translation>Vcr_mag (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="30"/>
+        <source>Vcr_angle (deg)</source>
+        <translation>Vcr_angle (deg)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="39"/>
+        <source>Apply</source>
+        <translation>Aplikatu</translation>
+    </message>
+</context>
+<context>
+    <name>UserSymbolicTemplateExportDialog</name>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/user_symbolic_template_export_dialog.ui" line="14"/>
+        <source>Export Symbolic Template</source>
+        <translation>Eksportatu Txartel Simbolikoa</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/user_symbolic_template_export_dialog.ui" line="22"/>
+        <source>Device type</source>
+        <translation>Gailu mota</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/user_symbolic_template_export_dialog.ui" line="29"/>
+        <source>Non-device templates remain available from the dynamic library. A device type also makes the template available to compatible device template selectors.</source>
+        <translation>Txartelak ez-gailuak dinamikoak librariatik izteko izaten dira. Gailu mota batek ere txartela hori egothun gailu txartelak aukeratzen die.</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/user_symbolic_template_export_dialog.ui" line="36"/>
+        <source>Comment</source>
+        <translation>Komentario</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/user_symbolic_template_export_dialog.ui" line="43"/>
+        <source>Optional description of the symbolic template</source>
+        <translation>Txartel simbolikoaren deskribapena aukeratu</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Esportatu</translation>
+    </message>
+    <message>
+        <source>Non-device</source>
+        <translation>Ez-gailu</translation>
+    </message>
+    <message>
+        <source>This symbolic block has no physical-device boundary and will remain available from the dynamic library.</source>
+        <translation>Bloko simboliko hau ez du gailu-fizikoaren kontuan eta dinamikoak librariatik izteko izangakoa izango da.</translation>
+    </message>
+</context>
+<context>
     <name>ValidationSectionDialog</name>
     <message>
         <source>Issues found in this section</source>
         <translation type="vanished">Hauko seksioan aurkitako arazoak</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="20"/>
         <source>Model Consistency Validation</source>
-        <translation>Modeloaren Koherenteitatearen Egialdeadara</translation>
+        <translation type="vanished">Modeloaren Koherenteitatearen Egialdeadara</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="31"/>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="20"/>
+        <source>Model Validation and Inspection</source>
+        <translation>Modeloaren Egialdeadura eta Ikustalpena</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="32"/>
+        <source>Validate</source>
+        <translation>Baliozkotu</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="42"/>
         <source>Check the edited model&apos;s equation counts, variable names, parameter mappings, and variable initialization. This report is informational and does not block saving the model.</source>
         <translation>Kontsulta modeloan eginikoak: ekuazioen kontua, variabileren izenak, parametroen mapaketa eta variabileren inicializazioa. Raportu hau informaziokoa da eta modeloa itxermekarekin ez da lotuta.</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="53"/>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="64"/>
         <source>Show:</source>
         <translation>Esei:</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="60"/>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="71"/>
         <source>Filter validation results by check</source>
         <translation>Validazio emaitzak kontsulta per biltzeko</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="85"/>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="96"/>
         <source>No validation results match this filter.</source>
         <translation>Validazio emaitzak ez dira honek filtrazioa lotzenak.</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="95"/>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="106"/>
         <source>Show issues in the model</source>
         <translation>Modeloan dagoen egiaztatzeko zailtasunak erakustu</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="96"/>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="107"/>
         <source>Show Issues</source>
         <translation>Egiaztatzeko zailtasunak</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="121"/>
+        <source>Inspect model</source>
+        <translation>Ikuskatu eredua</translation>
     </message>
     <message>
         <source>Run an informational validation of the edited model structure, mappings, initialization, and port connectivity. This check reports issues but does not block saving the model.</source>
@@ -12254,6 +20476,25 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
     </message>
 </context>
 <context>
+    <name>VeraGridImportDialogue</name>
+    <message>
+        <source>Import a VeraGrid or legacy GridCal project.</source>
+        <translation>VeraGrid edo GridCal alturako proiektu bat importatzea.</translation>
+    </message>
+    <message>
+        <source>Select a VeraGrid project first.</source>
+        <translation>Lehenago VeraGrid proiektu bat izatea.</translation>
+    </message>
+    <message>
+        <source>VeraGrid Project Import</source>
+        <translation>VeraGrid Proiektu Importazioa</translation>
+    </message>
+    <message>
+        <source>VeraGrid projects (*.veragrid *.VERAGRID *.gridcal *.GRIDCAL)</source>
+        <translation>VeraGrid proiektuak (*.veragrid *.VERAGRID *.gridcal *.GRIDCAL)</translation>
+    </message>
+</context>
+<context>
     <name>VeraGridMainGUI</name>
     <message>
         <source>VeraGrid {version}</source>
@@ -12282,6 +20523,1113 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
     <message>
         <source>Some operations are still stopping. Try again after they finish.</source>
         <translation>Jelantza batzuk ordezkarizko daude. Amaitzera gero berriro saiatu.</translation>
+    </message>
+    <message>
+        <source>A protection coordination study is already running.</source>
+        <translation>A protection coordination study is already running.</translation>
+    </message>
+    <message>
+        <source>A protection sequence is already running.</source>
+        <translation>A protection sequence is already running.</translation>
+    </message>
+    <message>
+        <source>Add at least one active protection coordination pair in the database.</source>
+        <translation>Add at least one active protection coordination pair in the database.</translation>
+    </message>
+    <message>
+        <source>Add at least one active protection sequence case in the database.</source>
+        <translation>Add at least one active protection sequence case in the database.</translation>
+    </message>
+    <message>
+        <source>Add at least one short-circuit event in the database.</source>
+        <translation>Add at least one short-circuit event in the database.</translation>
+    </message>
+    <message>
+        <source>Add to current diagram</source>
+        <translation>Gehitu uneko diagramari</translation>
+    </message>
+    <message>
+        <source>Adequacy studies need time data...</source>
+        <translation>Adequacy studies need time data...</translation>
+    </message>
+    <message>
+        <source>All cases</source>
+        <translation>All cases</translation>
+    </message>
+    <message>
+        <source>An EMT simulation cannot run without an EMT Events Group. Go to Events -&gt; Add EMT event and add a group, even if it contains no events.</source>
+        <translation>EMT simulazio batek EMT Events Group batearekin ez dago zurekaraz. Events -&gt; EMT event gehitu eta grupo bat gehitu, gabe ere gabe ekitateak dituela.</translation>
+    </message>
+    <message>
+        <source>An RMS simulation cannot run without an RMS Events Group. Go to Events -&gt; Add RMS event and add a group, even if it contains no events.</source>
+        <translation>RMS simulazio batek RMS Events Group batearekin ez dago zurekaraz. Events -&gt; RMS event gehitu eta grupo bat gehitu, gabe ere gabe ekitateak dituela.</translation>
+    </message>
+    <message>
+        <source>Another ATC time series is being executed now...</source>
+        <translation>Another ATC time series is being executed now...</translation>
+    </message>
+    <message>
+        <source>Another EMT simulation is running already...</source>
+        <translation>Another EMT simulation is running already...</translation>
+    </message>
+    <message>
+        <source>Another LODF is being executed now...</source>
+        <translation>Another LODF is being executed now...</translation>
+    </message>
+    <message>
+        <source>Another Monte Carlo simulation is running...</source>
+        <translation>Another Monte Carlo simulation is running...</translation>
+    </message>
+    <message>
+        <source>Another OPF is being run...</source>
+        <translation>Another OPF is being run...</translation>
+    </message>
+    <message>
+        <source>Another OPF time series is running already...</source>
+        <translation>Another OPF time series is running already...</translation>
+    </message>
+    <message>
+        <source>Another Optimal NCT time series is being run...</source>
+        <translation>Another Optimal NCT time series is being run...</translation>
+    </message>
+    <message>
+        <source>Another PTDF is being executed now...</source>
+        <translation>Another PTDF is being executed now...</translation>
+    </message>
+    <message>
+        <source>Another PTDF time series is being executed now...</source>
+        <translation>Another PTDF time series is being executed now...</translation>
+    </message>
+    <message>
+        <source>Another SDDP simulation is running already...</source>
+        <translation>SDDP simulazio bat dago egarriko...</translation>
+    </message>
+    <message>
+        <source>Another Small-Signal stability analysis EMT simulation is running already...</source>
+        <translation>Another Small-Signal stability analysis EMT simulation is running already...</translation>
+    </message>
+    <message>
+        <source>Another Small-Signal stability analysis simulation is running already...</source>
+        <translation>Another Small-Signal stability analysis simulation is running already...</translation>
+    </message>
+    <message>
+        <source>Another catalogue optimization is already running...</source>
+        <translation>Another catalogue optimization is already running...</translation>
+    </message>
+    <message>
+        <source>Another clustering is being executed now...</source>
+        <translation>Another clustering is being executed now...</translation>
+    </message>
+    <message>
+        <source>Another contingency analysis is being executed now...</source>
+        <translation>Another contingency analysis is being executed now...</translation>
+    </message>
+    <message>
+        <source>Another harmonics study is running.</source>
+        <translation>Harmonikoak berri eta lan egiten ari da.</translation>
+    </message>
+    <message>
+        <source>Another inputs analysis is being run...</source>
+        <translation>Another inputs analysis is being run...</translation>
+    </message>
+    <message>
+        <source>Another nodal capacity study is being run...</source>
+        <translation>Another nodal capacity study is being run...</translation>
+    </message>
+    <message>
+        <source>Another reliability study is running already...</source>
+        <translation>Another reliability study is running already...</translation>
+    </message>
+    <message>
+        <source>Another rms simulation is running already...</source>
+        <translation>Another rms simulation is running already...</translation>
+    </message>
+    <message>
+        <source>Another short circuit is being executed now...</source>
+        <translation>Another short circuit is being executed now...</translation>
+    </message>
+    <message>
+        <source>Another simulation of the same type is running...</source>
+        <translation>Another simulation of the same type is running...</translation>
+    </message>
+    <message>
+        <source>Another three-phase time series power flow is being executed now...</source>
+        <translation>Another three-phase time series power flow is being executed now...</translation>
+    </message>
+    <message>
+        <source>Another time series power flow is being executed now...</source>
+        <translation>Another time series power flow is being executed now...</translation>
+    </message>
+    <message>
+        <source>Another voltage collapse simulation is running...</source>
+        <translation>Another voltage collapse simulation is running...</translation>
+    </message>
+    <message>
+        <source>Cannot colour because the PTDF results have zero time steps :/</source>
+        <translation>Cannot colour because the PTDF results have zero time steps :/</translation>
+    </message>
+    <message>
+        <source>Catalogue optimization</source>
+        <translation>Katalogoaren optimizazioa</translation>
+    </message>
+    <message>
+        <source>Catalogue optimization requires an active schematic diagram with a selection.</source>
+        <translation>Catalogue optimization requires an active schematic diagram with a selection.</translation>
+    </message>
+    <message>
+        <source>Check the selected start and finnish time series indices.</source>
+        <translation>Check the selected start and finnish time series indices.</translation>
+    </message>
+    <message>
+        <source>Clustering</source>
+        <translation>Clustering</translation>
+    </message>
+    <message>
+        <source>Compiling the grid...</source>
+        <translation>Erakundeak konpilatzen...</translation>
+    </message>
+    <message>
+        <source>Continuation Power Flow</source>
+        <translation>Continuation Power Flow</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation>Datuak</translation>
+    </message>
+    <message>
+        <source>Emt simulation</source>
+        <translation>Emt simulation</translation>
+    </message>
+    <message>
+        <source>Excel (*.xlsx)</source>
+        <translation>Excel (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Excel file (*.xlsx)</source>
+        <translation>Excel fitxategia (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Fluid nodes are ignored for nonlinear OPF</source>
+        <translation>Fluid noduak OPF nonlinearraren kasuan ez dira kontuan.</translation>
+    </message>
+    <message>
+        <source>Fluid nodes are ignored for this simulation</source>
+        <translation>Fluid noduak honek simulazioaren kasuan ez dira kontuan.</translation>
+    </message>
+    <message>
+        <source>For this simulation, you need to select some buses from the interface</source>
+        <translation>For this simulation, you need to select some buses from the interface</translation>
+    </message>
+    <message>
+        <source>Fuse devices</source>
+        <translation>Fusible gailuak</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Sarea</translation>
+    </message>
+    <message>
+        <source>Harmonics 3ph</source>
+        <translation>Harmonikoak 3ph</translation>
+    </message>
+    <message>
+        <source>Harmonics 3ph failed</source>
+        <translation>Harmonikoak 3ph-an askortatu da</translation>
+    </message>
+    <message>
+        <source>Investments evaluation failed. Check the logs for details.</source>
+        <translation>Inbertsioen batezordeak ezin izan. Detaldetak logekin egiaztatu.</translation>
+    </message>
+    <message>
+        <source>Investments evaluation finished without results.</source>
+        <translation>Inbertsioen batezordeak emaitzutxuloan amaitu.</translation>
+    </message>
+    <message>
+        <source>Linear OPF and power flow investment studies need time data...</source>
+        <translation>OPF lineal eta energia-sirkulazioaren gai-estudiak energia-egaitza osagarriak behar dituzte...</translation>
+    </message>
+    <message>
+        <source>Linear OPF investment studies need time data...</source>
+        <translation>Linear OPF investment studies need time data...</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Mezua</translation>
+    </message>
+    <message>
+        <source>Model v. {model_version}</source>
+        <translation>Eredua v. {model_version}</translation>
+    </message>
+    <message>
+        <source>No from areas!</source>
+        <translation>No from areas!</translation>
+    </message>
+    <message>
+        <source>No harmonic results are available.</source>
+        <translation>Harmonikoak emaitza ez da dagoen.</translation>
+    </message>
+    <message>
+        <source>No problems were detected, therefore no storage is suggested</source>
+        <translation>No problems were detected, therefore no storage is suggested</translation>
+    </message>
+    <message>
+        <source>No results for the three-phase time series simulation.</source>
+        <translation>No results for the three-phase time series simulation.</translation>
+    </message>
+    <message>
+        <source>No results for the time series simulation.</source>
+        <translation>No results for the time series simulation.</translation>
+    </message>
+    <message>
+        <source>No to areas!</source>
+        <translation>No to areas!</translation>
+    </message>
+    <message>
+        <source>Nodal capacity failed to start</source>
+        <translation>Nodal kapasitatea hasizko da</translation>
+    </message>
+    <message>
+        <source>Nodal capacity logs</source>
+        <translation>Nodal kapasitatearen logak</translation>
+    </message>
+    <message>
+        <source>Nodal capacity time series failed to start</source>
+        <translation>Nodal kapasitatearen eboluzio-seriea hasizko da</translation>
+    </message>
+    <message>
+        <source>Nodal capacity time series logs</source>
+        <translation>Nodal kapasitatearen eboluzio-seriearen logak</translation>
+    </message>
+    <message>
+        <source>Nodal hosting capacity</source>
+        <translation>Ostalaritza-gaitasun nodala</translation>
+    </message>
+    <message>
+        <source>Nothing to simulate...</source>
+        <translation>Nothing to simulate...</translation>
+    </message>
+    <message>
+        <source>OPF results to power flow</source>
+        <translation>OPF emaitzak ingurukiak irettu</translation>
+    </message>
+    <message>
+        <source>OPF time series failed to start</source>
+        <translation>OPF eboluzio-seriea hasizko da</translation>
+    </message>
+    <message>
+        <source>OPF time series logs</source>
+        <translation>OPF eboluzio-seriearen logak</translation>
+    </message>
+    <message>
+        <source>Objective not supported yet :/</source>
+        <translation>Objective not supported yet :/</translation>
+    </message>
+    <message>
+        <source>Open file</source>
+        <translation>Ireki fitxategia</translation>
+    </message>
+    <message>
+        <source>Optimal power flow converged :)</source>
+        <translation>Optimal power flow converged :)</translation>
+    </message>
+    <message>
+        <source>Optimal power flow failed to start</source>
+        <translation>Potentzia bestalde optimala hasizko da</translation>
+    </message>
+    <message>
+        <source>Optimal power flow logs</source>
+        <translation>Potentzia bestalde optimalaren logak</translation>
+    </message>
+    <message>
+        <source>Optimal power flow not converged :/
+Check that all Branches have rating and 
+that the generator bounds are ok.
+You may also use the diagnostic tool (F8)</source>
+        <translation>Optimal power flow not converged :/
+Check that all Branches have rating and 
+that the generator bounds are ok.
+You may also use the diagnostic tool (F8)</translation>
+    </message>
+    <message>
+        <source>Power flow</source>
+        <translation>Potentzia-fluxua</translation>
+    </message>
+    <message>
+        <source>Power flow 3ph converged :)</source>
+        <translation>Power flow 3ph converged :)</translation>
+    </message>
+    <message>
+        <source>Power flow 3ph failed</source>
+        <translation>Agian-korrientearen sirkulazioa 3ph-an ezin izan zen</translation>
+    </message>
+    <message>
+        <source>Power flow 3ph not converged :/</source>
+        <translation>Power flow 3ph not converged :/</translation>
+    </message>
+    <message>
+        <source>Power flow converged :)</source>
+        <translation>Power flow converged :)</translation>
+    </message>
+    <message>
+        <source>Power flow not converged :/</source>
+        <translation>Power flow not converged :/</translation>
+    </message>
+    <message>
+        <source>Protection coordination</source>
+        <translation>Babesakaupen koordinazioa</translation>
+    </message>
+    <message>
+        <source>Protection coordination failed. Check the simulation log.</source>
+        <translation>Protection coordination failed. Check the simulation log.</translation>
+    </message>
+    <message>
+        <source>Protection operation sequence</source>
+        <translation>Protection operation sequence</translation>
+    </message>
+    <message>
+        <source>Protection sequence cases</source>
+        <translation>Protection sequence cases</translation>
+    </message>
+    <message>
+        <source>Protection sequence failed. Check the simulation log.</source>
+        <translation>Protection sequence failed. Check the simulation log.</translation>
+    </message>
+    <message>
+        <source>Protection sequence failed: </source>
+        <translation>Protection sequence failed: </translation>
+    </message>
+    <message>
+        <source>RMS pre simulation check</source>
+        <translation>RMS pre simulation check</translation>
+    </message>
+    <message>
+        <source>Reliability studies need time data...</source>
+        <translation>Reliability studies need time data...</translation>
+    </message>
+    <message>
+        <source>Remote results received!</source>
+        <translation>Remote results received!</translation>
+    </message>
+    <message>
+        <source>Results</source>
+        <translation>Emaitzak</translation>
+    </message>
+    <message>
+        <source>Results to set into the power flow:</source>
+        <translation>Ingurukiak irekako emaitzak:</translation>
+    </message>
+    <message>
+        <source>Rms simulation</source>
+        <translation>Rms simulation</translation>
+    </message>
+    <message>
+        <source>Run a linear analysis to enable filter contingencies by sensitivity</source>
+        <translation>Run a linear analysis to enable filter contingencies by sensitivity</translation>
+    </message>
+    <message>
+        <source>Run a power flow simulation first.
+The results are needed to initialize this simulation.</source>
+        <translation>Run a power flow simulation first.
+The results are needed to initialize this simulation.</translation>
+    </message>
+    <message>
+        <source>Running OPF time series with only one time step in range</source>
+        <translation>OPF eboluzio-seriea eboluzio-egune batekin funtsean jarri da</translation>
+    </message>
+    <message>
+        <source>Running SDDP with only one time step in range</source>
+        <translation>SDDP-a eguzki-etapak batekin funtsean jarri</translation>
+    </message>
+    <message>
+        <source>SDDP completed :)</source>
+        <translation>SDDPak amaitu :)</translation>
+    </message>
+    <message>
+        <source>SDDP converged :)</source>
+        <translation>SDDPak konvergitatu :)</translation>
+    </message>
+    <message>
+        <source>SDDP failed to start</source>
+        <translation>SDDPak hasieran ezkunketa</translation>
+    </message>
+    <message>
+        <source>SDDP logs</source>
+        <translation>SDDP egitureak</translation>
+    </message>
+    <message>
+        <source>Save file</source>
+        <translation>Gorde fitxategia</translation>
+    </message>
+    <message>
+        <source>Scripting</source>
+        <translation>Gidoia</translation>
+    </message>
+    <message>
+        <source>Select at least one AC line or two-winding transformer in the schematic before running the catalogue optimization.</source>
+        <translation>Select at least one AC line or two-winding transformer in the schematic before running the catalogue optimization.</translation>
+    </message>
+    <message>
+        <source>Select at least one harmonic order.</source>
+        <translation>Harmoniko orde bat edo gehiago aukeratu.</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Ezarpenak</translation>
+    </message>
+    <message>
+        <source>Short circuit failed:
+</source>
+        <translation>Kortu-birtsaketa egitera:</translation>
+    </message>
+    <message>
+        <source>Simulation converged for all active simulation groups :)</source>
+        <translation>Simulation converged for all active simulation groups :)</translation>
+    </message>
+    <message>
+        <source>Simulation well initialized for all active simulation groups :)</source>
+        <translation>Simulation well initialized for all active simulation groups :)</translation>
+    </message>
+    <message>
+        <source>Small-Signal Stability analysis EMT</source>
+        <translation>Small-Signal Stability analysis EMT</translation>
+    </message>
+    <message>
+        <source>Small-Signal Stability analysis RMS</source>
+        <translation>Small-Signal Stability analysis RMS</translation>
+    </message>
+    <message>
+        <source>Small-Signal stability analysis EMT has finished correctly!</source>
+        <translation>Small-Signal stability analysis EMT has finished correctly!</translation>
+    </message>
+    <message>
+        <source>Small-signal stability EMT pre simulation check</source>
+        <translation>Small-signal stability EMT pre simulation check</translation>
+    </message>
+    <message>
+        <source>Small-signal stability RMS pre simulation check</source>
+        <translation>Small-signal stability RMS pre simulation check</translation>
+    </message>
+    <message>
+        <source>Small-signal stability analysis RMS has finished correctly!</source>
+        <translation>Small-signal stability analysis RMS has finished correctly!</translation>
+    </message>
+    <message>
+        <source>Some coordination cases could not be evaluated. Check the case report and simulation log.</source>
+        <translation>Koordinazio kasu batzuk ez dira aztertuko. Erabili kasu-raportua eta simulazioaren erregistroa.</translation>
+    </message>
+    <message>
+        <source>Some protection sequence cases failed. Check the case report and simulation log.</source>
+        <translation>Babearazpen-sekuenzoa kasu batzuk ezkundu. Erabili kasu-raportua eta simulazioaren erregistroa.</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no ATC results.</source>
+        <translation>Something went wrong, There are no ATC results.</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no ATC time series results.</source>
+        <translation>Something went wrong, There are no ATC time series results.</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no PTDF Time series results.</source>
+        <translation>Something went wrong, There are no PTDF Time series results.</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no PTDF results.</source>
+        <translation>Something went wrong, There are no PTDF results.</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no contingency analysis results.</source>
+        <translation>Surtserak sortu da, kontingentzia analizatzeko emaitzak ez dira.</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no contingency time series results.</source>
+        <translation>Surtserak sortu da, kontingentzia ardurakako eboluzio-aldaketak ez dira.</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no voltage stability results.</source>
+        <translation>Surtserak sortu da, altzorduntasun-aldakordegi emaitzak ez dira.</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no OPF results.</source>
+        <translation>Zerbait saihestu da, OPF emaitzak ez dira.</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no OPF time series results.</source>
+        <translation>Zerbait saihestu da, OPF eboluzio-seriearen emaitzak ez dira.</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no SDDP results.</source>
+        <translation>Zerbait salatu, SDDP errendimenduak ez dira dagoen.</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no clustering results.</source>
+        <translation>Sakatak salatu, klasterizazio emaitzak ez dira.</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no nodal capacity results.</source>
+        <translation>Zerbait saihestu da, nodal kapasitatearen emaitzak ez dira.</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no nodal capacity time series results.</source>
+        <translation>Zerbait saihestu da, nodal kapasitatearen eboluzio-seriearen emaitzak ez dira.</translation>
+    </message>
+    <message>
+        <source>State estimation</source>
+        <translation>Estatuaren estimazioa</translation>
+    </message>
+    <message>
+        <source>State estimation converged :)</source>
+        <translation>Estatistika-estimazioa konvergatu da :)</translation>
+    </message>
+    <message>
+        <source>State estimation not converged :/</source>
+        <translation>Estatistika-estimazioa konvergatuarrariz :/</translation>
+    </message>
+    <message>
+        <source>Stochastic power flow needs at least one time-series sample.</source>
+        <translation>Potentzia-erroskoak azkenikko ardurakako amostra bat behar du.</translation>
+    </message>
+    <message>
+        <source>Storage location</source>
+        <translation>Storage location</translation>
+    </message>
+    <message>
+        <source>The area &quot;from&quot; has no buses!</source>
+        <translation>The area &quot;from&quot; has no buses!</translation>
+    </message>
+    <message>
+        <source>The area &quot;to&quot; has no buses!</source>
+        <translation>The area &quot;to&quot; has no buses!</translation>
+    </message>
+    <message>
+        <source>The file type {file_extension} is not accepted :(</source>
+        <translation>{file_extension} fitxategi mota ez da onartzen :(</translation>
+    </message>
+    <message>
+        <source>The grid doesn&apos;t have time series :/</source>
+        <translation>Sareak ardurak ez ditu :/</translation>
+    </message>
+    <message>
+        <source>The number of clusters in the stored results is different from the specified :(
+Run another clustering analysis.</source>
+        <translation>The number of clusters in the stored results is different from the specified :(
+Run another clustering analysis.</translation>
+    </message>
+    <message>
+        <source>The power flow did not converge.
+Resolve the operating point before running this RMS simulation.</source>
+        <translation>Potentzia-erroskoak ez da konvergitatu.
+Bai erreakardatzaile puntua erabiltu baino lehen, RMS simulazio hau aurkako.</translation>
+    </message>
+    <message>
+        <source>The short-circuit worker finished without results.</source>
+        <translation>Kortu-birtsaketa lanilariak emaitzari gabe amaitu da.</translation>
+    </message>
+    <message>
+        <source>The simulation time is 0. Change it to a proper time in settings.</source>
+        <translation>The simulation time is 0. Change it to a proper time in settings.</translation>
+    </message>
+    <message>
+        <source>The spectrum on a slack generator was ignored.</source>
+        <translation>Slack generoatoreako spektroak ez da kontuan hartu.</translation>
+    </message>
+    <message>
+        <source>The voltage stability did not converge.
+Is this case already at the collapse limit?</source>
+        <translation>Altzorduntasun-aldakordegia konvergatuarrariz.
+¿Adikoa dago koha-aldakordegi limitean?</translation>
+    </message>
+    <message>
+        <source>There are no OPF or NTC results, therefore this operation will not use optimization information.</source>
+        <translation>OPF edo NTC emaitzak ez daude, beraz honek optimizazio informazioa ez da erabiliko.</translation>
+    </message>
+    <message>
+        <source>There are no PTDF results :/</source>
+        <translation>PTDF emaitzak ez dira :/</translation>
+    </message>
+    <message>
+        <source>There are no Small-Signal Stability analysis EMT results.</source>
+        <translation>There are no Small-Signal Stability analysis EMT results.</translation>
+    </message>
+    <message>
+        <source>There are no Small-Signal Stability analysis RMS results.</source>
+        <translation>There are no Small-Signal Stability analysis RMS results.</translation>
+    </message>
+    <message>
+        <source>There are no active RMS event groups to report.</source>
+        <translation>Raportatzeko RMS gidoak aktiboak ez dira.</translation>
+    </message>
+    <message>
+        <source>There are no contingency groups declared...</source>
+        <translation>Kontingentzia grupoak deklaratuak ez dira...</translation>
+    </message>
+    <message>
+        <source>There are no emt simulation results.</source>
+        <translation>There are no emt simulation results.</translation>
+    </message>
+    <message>
+        <source>There are no inter-area Branches!</source>
+        <translation>There are no inter-area Branches!</translation>
+    </message>
+    <message>
+        <source>There are no investment groups, you need to create some so that VeraGrid can evaluate them ;)</source>
+        <translation>There are no investment groups, you need to create some so that VeraGrid can evaluate them ;)</translation>
+    </message>
+    <message>
+        <source>There are no power flow results.
+Is there any slack bus or generator?</source>
+        <translation>There are no power flow results.
+Is there any slack bus or generator?</translation>
+    </message>
+    <message>
+        <source>There are no rms simulation results.</source>
+        <translation>There are no rms simulation results.</translation>
+    </message>
+    <message>
+        <source>There are no state estimation results.
+Is there any slack bus or generator?</source>
+        <translation>There are no state estimation results.
+Is there any slack bus or generator?</translation>
+    </message>
+    <message>
+        <source>There are no time series!</source>
+        <translation>Ardura ez da!</translation>
+    </message>
+    <message>
+        <source>There are no time series.</source>
+        <translation>Ardura ez da.</translation>
+    </message>
+    <message>
+        <source>There are no time series...</source>
+        <translation>Ardura ez da...</translation>
+    </message>
+    <message>
+        <source>There is no time series simulation.
+ It is needed for this functionality.</source>
+        <translation>There is no time series simulation.
+ It is needed for this functionality.</translation>
+    </message>
+    <message>
+        <source>There were no power flow values available. Linear flows will be used.</source>
+        <translation>There were no power flow values available. Linear flows will be used.</translation>
+    </message>
+    <message>
+        <source>This action will fuse all the devices per node and per category. Are you sure?</source>
+        <translation>This action will fuse all the devices per node and per category. Are you sure?</translation>
+    </message>
+    <message>
+        <source>Voltage stability failed to start</source>
+        <translation>Toldo-estabilitatea hasizko da</translation>
+    </message>
+    <message>
+        <source>Voltage stability logs</source>
+        <translation>Toldo-estabilitatearen logak</translation>
+    </message>
+    <message>
+        <source>Wait until the running simulations finish before clearing results.</source>
+        <translation>Egutzak borrotzeko, simulazioak amaitzera itxoteko.</translation>
+    </message>
+    <message>
+        <source>You cannot find {0} clusters for {1} time steps.
+Modify the number of clusters in the ML settings.</source>
+        <translation>{0} klasterrak {1} ardura-egukean aurkitu nahi ez da.
+Modifikatzi klasterrak ML ingurukoan.</translation>
+    </message>
+    <message>
+        <source>You have selected a group of buses with no power injection.
+this will result in an infinite continuation, since the loading variation of buses with zero injection will be infinite.</source>
+        <translation>You have selected a group of buses with no power injection.
+this will result in an infinite continuation, since the loading variation of buses with zero injection will be infinite.</translation>
+    </message>
+    <message>
+        <source>You need to define short circuits in the Database.
+Add them by right click on a bus and selecting on the context menu.</source>
+        <translation>You need to define short circuits in the Database.
+Add them by right click on a bus and selecting on the context menu.</translation>
+    </message>
+    <message>
+        <source>idtag. {idtag}</source>
+        <translation>idtag. {idtag}</translation>
+    </message>
+    <message>
+        <source>{missing_results}
+The results are needed to initialize this simulation.</source>
+        <translation>{missing_results}
+The results are needed to initialize this simulation.</translation>
+    </message>
+    <message>
+        <source>A file is already being opened. Wait until it finishes.</source>
+        <translation>Fitxategia bat dago egitura. Itzi eta amaituko arte itxot.</translation>
+    </message>
+    <message>
+        <source>A results export is already running.</source>
+        <translation>Egutzeko emaitzak dago egitura.</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to cancel the simulation?</source>
+        <translation>Ziguratuz dago zure simulazioa kitxotdu nahi duzu?</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to delete the current grid and replace it?</source>
+        <translation>Ziguratuz dago zure egitura kopurua bete eta aurreratu nahi duzu?</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to quit the current grid and create a new one?</source>
+        <translation>Ziguratuz dago zure egitura kopurua itxotdu eta berri bat sortu nahi duzu?</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to quit the current grid and open a new one?
+ If the process is cancelled the grid will remain.</source>
+        <translation>Ziguratuz dago zure egitura kopurua itxotdu eta berri bat ireki nahi duzu?
+ Prozesua kitxotzen bada, egitura kopurua geratu egingo.</translation>
+    </message>
+    <message>
+        <source>CGMES import logger</source>
+        <translation>CGMES import loggera</translation>
+    </message>
+    <message>
+        <source>CIM (*.xml)</source>
+        <translation>CIM (*.xml)</translation>
+    </message>
+    <message>
+        <source>CSV (*.csv)</source>
+        <translation>CSV (*.csv)</translation>
+    </message>
+    <message>
+        <source>Catalogue Excel file (*.xlsx)</source>
+        <translation>Katalogo Excel fitxategia (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Catalogue added!</source>
+        <translation>Katalogoa egozte!</translation>
+    </message>
+    <message>
+        <source>Catalogue file (*.xlsx)</source>
+        <translation>Katalogo fitxategia (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Catalogue loaded!</source>
+        <translation>Katalogoa kargatu!</translation>
+    </message>
+    <message>
+        <source>Catalogue saved!</source>
+        <translation>Katalogoa taldeatu!</translation>
+    </message>
+    <message>
+        <source>Contingencies import</source>
+        <translation>Kontingentziak importatzea</translation>
+    </message>
+    <message>
+        <source>Contingencies imported.</source>
+        <translation>Kontingentziak importatu.</translation>
+    </message>
+    <message>
+        <source>Could not convert referenced lines: {names}</source>
+        <translation>Ez da konvertiatu da erreferentziatutako lortak: {names}</translation>
+    </message>
+    <message>
+        <source>Could not import contingencies: {error}</source>
+        <translation>Kontingentziak importatu nahi ez da: {error}</translation>
+    </message>
+    <message>
+        <source>Create new diagram</source>
+        <translation>Idiazural berri sortu</translation>
+    </message>
+    <message>
+        <source>Current: {circuit_name}</source>
+        <translation>Egutura: {circuit_name}</translation>
+    </message>
+    <message>
+        <source>Do you want to open the Rosetta CGMES browser?</source>
+        <translation>¿Rosetta CGMES browsera ireki nahi duzu?</translation>
+    </message>
+    <message>
+        <source>Does not seem to be a plugin :/</source>
+        <translation>Plugin ez da itxot :/</translation>
+    </message>
+    <message>
+        <source>Driver load from disk</source>
+        <translation>Drivera disketik kargatzea</translation>
+    </message>
+    <message>
+        <source>Dynamic Editor</source>
+        <translation>Editore Dinamikoa</translation>
+    </message>
+    <message>
+        <source>Electrical Json V3 (*.ejson3)</source>
+        <translation>Json Elektriko V3 (*.ejson3)</translation>
+    </message>
+    <message>
+        <source>Error while loading the file(s)</source>
+        <translation>Fitxategia(ak) kargatzen ari haserreko errore</translation>
+    </message>
+    <message>
+        <source>Export VeraGrid scenario</source>
+        <translation>VeraGrid senarioa exportatzea</translation>
+    </message>
+    <message>
+        <source>Export all</source>
+        <translation>Bizi guztia exportatzea</translation>
+    </message>
+    <message>
+        <source>Export object profiles</source>
+        <translation>Objektu profilarrak exportatzea</translation>
+    </message>
+    <message>
+        <source>Export to CIM</source>
+        <translation>CIM-era exportatzea</translation>
+    </message>
+    <message>
+        <source>Export to JSON</source>
+        <translation>JSON-era exportatzea</translation>
+    </message>
+    <message>
+        <source>Export to Microsoft Excel</source>
+        <translation>Microsoft Excel-era exportatzea</translation>
+    </message>
+    <message>
+        <source>Export to Power Grid Models</source>
+        <translation>Egitura Elektriko Modeloetarako exportatzea</translation>
+    </message>
+    <message>
+        <source>Export to Sqlite</source>
+        <translation>Sqlite-ra exportatzea</translation>
+    </message>
+    <message>
+        <source>Export to VeraGrid HDF5</source>
+        <translation>VeraGrid HDF5-ra exportatzea</translation>
+    </message>
+    <message>
+        <source>File import cancelled.</source>
+        <translation>Fitxategi importazioa kitxotatu.</translation>
+    </message>
+    <message>
+        <source>Formats (*.json)</source>
+        <translation>Formatuak (*.json)</translation>
+    </message>
+    <message>
+        <source>Formats ({files_types})</source>
+        <translation>Formatuak ({files_types})</translation>
+    </message>
+    <message>
+        <source>Grid generated randomly using the RPGM algorithm.</source>
+        <translation>Egitura kopurua RPGM algoritramen bidez aleatorrean sortu.</translation>
+    </message>
+    <message>
+        <source>Grid imported.</source>
+        <translation>Egitura kopurua importatu.</translation>
+    </message>
+    <message>
+        <source>Grid merge</source>
+        <translation>Egitura kopurua konbirtzea</translation>
+    </message>
+    <message>
+        <source>How do you want to represent the merged grid?</source>
+        <translation>¿Nola nahi duzu zareko konporatua adieraztea?</translation>
+    </message>
+    <message>
+        <source>JSON file (*.json)</source>
+        <translation>Fitxategi JSON (*.json)</translation>
+    </message>
+    <message>
+        <source>Load catalogue</source>
+        <translation>Katalogoa kargatzea</translation>
+    </message>
+    <message>
+        <source>Load results from disk</source>
+        <translation>Emaitzak disketik kargatzea</translation>
+    </message>
+    <message>
+        <source>Loaded &apos;{study_name}&apos; results from disk</source>
+        <translation>Emaitzak disketik kargatu ziren &apos;{study_name}&apos;</translation>
+    </message>
+    <message>
+        <source>No file driver declared :/</source>
+        <translation>Fitxategi driver ez dago hasieratu :/</translation>
+    </message>
+    <message>
+        <source>No grid to load :(</source>
+        <translation>Egitura kopurua kargatu nahi ez da :(</translation>
+    </message>
+    <message>
+        <source>No schematic diagram was selected...</source>
+        <translation>Diagrama esematiko ez dago hautatu...</translation>
+    </message>
+    <message>
+        <source>Open catalogue logger</source>
+        <translation>Katalogo loggera irekitzeko</translation>
+    </message>
+    <message>
+        <source>Open file logger</source>
+        <translation>Fitxategi loggera irekitzeko</translation>
+    </message>
+    <message>
+        <source>Plugin install</source>
+        <translation>Zigkalto instalatu</translation>
+    </message>
+    <message>
+        <source>Power Grid Model unavailable: {reason}</source>
+        <translation>Modelo potentza-sareak eskuragarri ez dago: {reason}</translation>
+    </message>
+    <message>
+        <source>Power Grid Models (*.pgm)</source>
+        <translation>Modelo potentza-sareak (*.pgm)</translation>
+    </message>
+    <message>
+        <source>Random grid {bus_count} buses</source>
+        <translation>Sare rasterratu {bus_count} busak</translation>
+    </message>
+    <message>
+        <source>Results of </source>
+        <translation>Txostenak</translation>
+    </message>
+    <message>
+        <source>Results parsing</source>
+        <translation>Txostenak parseatzea</translation>
+    </message>
+    <message>
+        <source>Save catalogue</source>
+        <translation>Katalogoa taldeatu</translation>
+    </message>
+    <message>
+        <source>Save file logger</source>
+        <translation>Logger arreta taldeatu</translation>
+    </message>
+    <message>
+        <source>Select a driver inside a session</source>
+        <translation>Sesio batean sakarre bat aukeratu</translation>
+    </message>
+    <message>
+        <source>Server file deleted.</source>
+        <translation>Server arreta ezabatu.</translation>
+    </message>
+    <message>
+        <source>Server file saved.</source>
+        <translation>Server arreta taldeatu.</translation>
+    </message>
+    <message>
+        <source>Server model deleted.</source>
+        <translation>Server modelo ezabatu.</translation>
+    </message>
+    <message>
+        <source>Server save cancelled.</source>
+        <translation>Server taldeatzea kitatu.</translation>
+    </message>
+    <message>
+        <source>Sessions</source>
+        <translation>Sesioak</translation>
+    </message>
+    <message>
+        <source>Show Rosetta</source>
+        <translation>Rosetta erakusten</translation>
+    </message>
+    <message>
+        <source>Sqlite (*.sqlite)</source>
+        <translation>Sqlite (*.sqlite)</translation>
+    </message>
+    <message>
+        <source>The current save is still finishing. Please retry when it is done.</source>
+        <translation>Taldeatzea lehenaino amaitzen ari da. Meseduren, geratzen olduğokara berriro saiatu.</translation>
+    </message>
+    <message>
+        <source>The file does not exist: {file_name}</source>
+        <translation>Arreta ez dago: {file_name}</translation>
+    </message>
+    <message>
+        <source>The file was loaded but the current project was kept.</source>
+        <translation>Arreta kargatu zen, baina proiektu kopuratu zen.</translation>
+    </message>
+    <message>
+        <source>The grid is quite big, no diagram is automatically created</source>
+        <translation>Sareak nahiko handia da, diagrama automatikoki ez da sortzen</translation>
+    </message>
+    <message>
+        <source>There are no profiles!</source>
+        <translation>Profilak ez dira!</translation>
+    </message>
+    <message>
+        <source>There are no results available :/</source>
+        <translation>Txostenak ez dira eskuragarriak :/</translation>
+    </message>
+    <message>
+        <source>There is a file being processed now.</source>
+        <translation>Arreta bat prosesatzen ari da orain.</translation>
+    </message>
+    <message>
+        <source>There is a file being processed..</source>
+        <translation>Arreta bat prosesatzen ari da..</translation>
+    </message>
+    <message>
+        <source>There is already a plugin: {plugin_name} {plugin_version}. The new plugin is {new_version}. Install?</source>
+        <translation>Zigkaltatu dago ere: {plugin_name} {plugin_version}. Zigkaltatu berria da {new_version}. Instalatu?</translation>
+    </message>
+    <message>
+        <source>There is no manifest :(</source>
+        <translation>Manifesta ez dago :(</translation>
+    </message>
+    <message>
+        <source>Unlocking the UI may cause crash depending on the conditions. Are you sure?</source>
+        <translation>UI-a irekitzeko saioa maaaring hasarri eragortu, kondizioen arabera. Zure ziurtasunak da?</translation>
+    </message>
+    <message>
+        <source>VeraGrid (*.veragrid)</source>
+        <translation>VeraGrid (*.veragrid)</translation>
+    </message>
+    <message>
+        <source>VeraGrid HDF5 (*.gch5)</source>
+        <translation>VeraGrid HDF5 (*.gch5)</translation>
+    </message>
+    <message>
+        <source>VeraGrid zip (*.veragrid)</source>
+        <translation>VeraGrid zip (*.veragrid)</translation>
+    </message>
+    <message>
+        <source>VeraGrid {version} - {file_name}</source>
+        <translation>VeraGrid {version} - {file_name}</translation>
+    </message>
+    <message>
+        <source>Wait until file operations finish before replacing the project.</source>
+        <translation>Proiektuaren ordezkoak egitea aurretik arreta operazioak amaituko da itxarot.</translation>
+    </message>
+    <message>
+        <source>Wait until the AI operation finishes before replacing the project.</source>
+        <translation type="vanished">Proiektuaren ordezkoak egitea aurretik AI operazioa amaituko da itxarot.</translation>
+    </message>
+    <message>
+        <source>Zip file (*.zip)</source>
+        <translation>Zip arreta (*.zip)</translation>
+    </message>
+    <message>
+        <source>profiles of </source>
+        <translation>profilak</translation>
+    </message>
+    <message>
+        <source>{name} {version} installed!</source>
+        <translation>{name} {version} instalatua!</translation>
+    </message>
+    <message>
+        <source>{name} {version} requires VeraGrid {veragrid_version}</source>
+        <translation>{name} {version} VeraGrid {veragrid_version} behar du</translation>
+    </message>
+    <message>
+        <source>AI connection</source>
+        <translation>AI connection</translation>
+    </message>
+    <message>
+        <source>Allow a local AI agent to run Python in this VeraGrid session? It will have your user permissions and can change the open project and files.</source>
+        <translation>Allow a local AI agent to run Python in this VeraGrid session? It will have your user permissions and can change the open project and files.</translation>
+    </message>
+    <message>
+        <source>Connect AI agent</source>
+        <translation>Connect AI agent</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Connected</translation>
+    </message>
+    <message>
+        <source>Disconnected</source>
+        <translation>Disconnected</translation>
     </message>
 </context>
 <context>
@@ -14526,12 +23874,644 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
         <source>Manufacturer native model</source>
         <translation>Modelo natibo fabrikakoa</translation>
     </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Senarioa</translation>
+    </message>
+    <message>
+        <source>Scenarios</source>
+        <translation>Scenarios</translation>
+    </message>
+    <message>
+        <source>VABC: Voltage module ABC</source>
+        <translation>VABC: Tentsa-modulu ABC</translation>
+    </message>
+    <message>
+        <source>Battery energy value</source>
+        <translation>Bateriaren energia balioa</translation>
+    </message>
+    <message>
+        <source>SDDP Benders cuts</source>
+        <translation>Zutak Benders SDDP</translation>
+    </message>
+    <message>
+        <source>SDDP bid curves</source>
+        <translation>Kurreko bid SDDP</translation>
+    </message>
+    <message>
+        <source>SDDP convergence</source>
+        <translation>Konvergencia SDDP</translation>
+    </message>
+    <message>
+        <source>SDDP scenario battery energy fan (P10/P50/P90)</source>
+        <translation>Energia batereko fan SDDP senarioa (P10/P50/P90)</translation>
+    </message>
+    <message>
+        <source>SDDP scenario fluid level fan (P10/P50/P90)</source>
+        <translation>Fluidoko neurriaren fan SDDP senarioa (P10/P50/P90)</translation>
+    </message>
+    <message>
+        <source>SDDP scenario water value fan (P10/P50/P90)</source>
+        <translation>Ureko balioaren fan SDDP senarioa (P10/P50/P90)</translation>
+    </message>
+    <message>
+        <source>SDDP stage battery value</source>
+        <translation>Baterioko balioa SDDP etapean</translation>
+    </message>
+    <message>
+        <source>SDDP stage water value</source>
+        <translation>Ureko balioa SDDP etapean</translation>
+    </message>
+    <message>
+        <source>Sddp</source>
+        <translation>Sddp</translation>
+    </message>
+    <message>
+        <source>Stochastic Dual Dynamic Programming</source>
+        <translation>Programazio Dinamiko Zahkarazko Zahkarazko Duala Stokastiko</translation>
+    </message>
+    <message>
+        <source>Directional overcurrent protection</source>
+        <translation>Overrientea direzionala babearazpena</translation>
+    </message>
+    <message>
+        <source>Distance protection</source>
+        <translation>Distancia babearazpena</translation>
+    </message>
+    <message>
+        <source>Distance zone operation</source>
+        <translation>Distancia zonaren funtzionamendua</translation>
+    </message>
+    <message>
+        <source>Fuse</source>
+        <translation>Fus</translation>
+    </message>
+    <message>
+        <source>Fuse phase predictions (unchanged fault)</source>
+        <translation>Fusibleko fase-predikzioak (kasu ez aldatua)</translation>
+    </message>
+    <message>
+        <source>Fuse-pair phase coordination</source>
+        <translation>Fusible-zuzpairako fase-koordinazioa</translation>
+    </message>
+    <message>
+        <source>Negative-sequence protection</source>
+        <translation>Negatiboa-sekuenzoa babearazpena</translation>
+    </message>
+    <message>
+        <source>Negative-sequence voltage protection</source>
+        <translation>Negatiboa-sekuenzoa talti babearazpena</translation>
+    </message>
+    <message>
+        <source>Overcurrent relay</source>
+        <translation>Overrientea relaiak</translation>
+    </message>
+    <message>
+        <source>Protection</source>
+        <translation>Babearazpena</translation>
+    </message>
+    <message>
+        <source>Protection coordination</source>
+        <translation>Babesakaupen koordinazioa</translation>
+    </message>
+    <message>
+        <source>Protection coordination cases</source>
+        <translation>Babearazpen-koordinazio kasuak</translation>
+    </message>
+    <message>
+        <source>Protection coordination pair</source>
+        <translation>Babearazpen-koordinazio uzpiliak</translation>
+    </message>
+    <message>
+        <source>Protection coordination report</source>
+        <translation>Babearazpen-koordinazio raportua</translation>
+    </message>
+    <message>
+        <source>Protection device group</source>
+        <translation>Babearazpen-gadin txokoa</translation>
+    </message>
+    <message>
+        <source>Protection group member</source>
+        <translation>Babearazpen-txoko antzokia</translation>
+    </message>
+    <message>
+        <source>Protection operation sequence</source>
+        <translation>Protection operation sequence</translation>
+    </message>
+    <message>
+        <source>Protection pickup assessment</source>
+        <translation>Babearazpen-aktibazio-azterketa</translation>
+    </message>
+    <message>
+        <source>Protection sequence case</source>
+        <translation>Babearazpen-sekuenzoa kasua</translation>
+    </message>
+    <message>
+        <source>Protection sequence cases</source>
+        <translation>Protection sequence cases</translation>
+    </message>
+    <message>
+        <source>Protection sequence final fault state</source>
+        <translation>Babearazpen-sekuenzoa azken kasu-egoera</translation>
+    </message>
+    <message>
+        <source>Protection sequence final switch states</source>
+        <translation>Babearazpen-sekuenzoa azken altzari-egoera</translation>
+    </message>
+    <message>
+        <source>ProtectionCoordination</source>
+        <translation>ProtectionCoordination</translation>
+    </message>
+    <message>
+        <source>ProtectionSequence</source>
+        <translation>ProtectionSequence</translation>
+    </message>
+    <message>
+        <source>Recloser</source>
+        <translation>Recloser</translation>
+    </message>
+    <message>
+        <source>Reverse power protection</source>
+        <translation>Potentzia inversio babearazpena</translation>
+    </message>
+    <message>
+        <source>Voltage protection</source>
+        <translation>Talti babearazpena</translation>
+    </message>
+    <message>
+        <source>Ancillary service</source>
+        <translation>Zerbitzu auxiliarra</translation>
+    </message>
+    <message>
+        <source>Ancillary service allocation</source>
+        <translation>Zerbitzu auxiliarraren edarraztapena</translation>
+    </message>
+    <message>
+        <source>Ancillary service offer</source>
+        <translation>Zerbitzu auxiliarraren edon</translation>
+    </message>
+    <message>
+        <source>Ancillary service prices</source>
+        <translation>Zerbitzu auxiliarraren prezioak</translation>
+    </message>
+    <message>
+        <source>Ancillary service shortage</source>
+        <translation>Zerbitzu auxiliarraren kekurangan</translation>
+    </message>
+    <message>
+        <source>Bidding zone</source>
+        <translation>Zerbitzu edonko zonaa</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD from</source>
+        <translation>Harmoniko zutabearen orrabaiareko THD desde</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD from (A)</source>
+        <translation>Harmoniko zutabearen orrabaiareko THD desde (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD from (B)</source>
+        <translation>Harmoniko zutabearen orrabaiareko THD desde (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD from (C)</source>
+        <translation>Harmoniko zutabearen orrabaiareko THD desde (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD from (N)</source>
+        <translation>Harmoniko zutabearen orrabaiareko THD desde (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD to</source>
+        <translation>Harmoniko zutabearen orrabaiareko THDora</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD to (A)</source>
+        <translation>Harmoniko zutabearen orrabaiareko THDora (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD to (B)</source>
+        <translation>Harmoniko zutabearen orrabaiareko THDora (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD to (C)</source>
+        <translation>Harmoniko zutabearen orrabaiareko THDora (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD to (N)</source>
+        <translation>Harmoniko zutabearen orrabaiareko THDora (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle from</source>
+        <translation>Harmoniko zutabearen orrabaiareko azubi desde</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle from (A)</source>
+        <translation>Harmoniko zutabearen orrabaiareko azubi desde (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle from (B)</source>
+        <translation>Harmoniko zutabearen orrabaiareko azubi desde (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle from (C)</source>
+        <translation>Harmoniko zutabearen orrabaiareko azubi desde (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle from (N)</source>
+        <translation>Harmoniko zutabearen orrabaiareko azubi desde (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle to</source>
+        <translation>Harmoniko zutabearen orrabaiareko azubiora</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle to (A)</source>
+        <translation>Harmoniko zutabearen orrabaiareko azubiora (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle to (B)</source>
+        <translation>Harmoniko zutabearen orrabaiareko azubiora (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle to (C)</source>
+        <translation>Harmoniko zutabearen orrabaiareko azubiora (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle to (N)</source>
+        <translation>Harmoniko zutabearen orrabaiareko azubiora (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current from</source>
+        <translation>Harmoniko zutabearen orrabaiareko desde</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current from (A)</source>
+        <translation>Harmoniko zutabearen orrabaiareko desde (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current from (B)</source>
+        <translation>Harmoniko zutabearen orrabaiareko desde (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current from (C)</source>
+        <translation>Harmoniko zutabearen orrabaiareko desde (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current from (N)</source>
+        <translation>Harmoniko zutabearen orrabaiareko desde (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current to</source>
+        <translation>Harmoniko zutabearen orrabaiarekoora</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current to (A)</source>
+        <translation>Harmoniko zutabearen orrabaiarekoora (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current to (B)</source>
+        <translation>Harmoniko zutabearen orrabaiarekoora (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current to (C)</source>
+        <translation>Harmoniko zutabearen orrabaiarekoora (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current to (N)</source>
+        <translation>Harmoniko zutabearen orrabaiarekoora (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic spectrum</source>
+        <translation>Harmonikoen spektroak</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage THD</source>
+        <translation>Harmoniko tentsioaren THD</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage THD (A)</source>
+        <translation>Harmoniko tentsioaren THD (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage THD (B)</source>
+        <translation>Harmoniko tentsioaren THD (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage THD (C)</source>
+        <translation>Harmoniko tentsioaren THD (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage angle</source>
+        <translation>Harmoniko tentsioaren azubia</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage angle (A)</source>
+        <translation>Harmoniko tentsioaren azubia (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage angle (B)</source>
+        <translation>Harmoniko tentsioaren azubia (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage angle (C)</source>
+        <translation>Harmoniko tentsioaren azubia (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage angle (N)</source>
+        <translation>Harmoniko tentsioaren azubia (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage magnitude</source>
+        <translation>Magnitudo zeinu altzazko</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage magnitude (A)</source>
+        <translation>Magnitudo zeinu altzazko (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage magnitude (B)</source>
+        <translation>Magnitudo zeinu altzazko (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage magnitude (C)</source>
+        <translation>Magnitudo zeinu altzazko (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage magnitude (N)</source>
+        <translation>Magnitudo zeinu altzazko (N)</translation>
+    </message>
+    <message>
+        <source>Harmonics 3ph</source>
+        <translation>Harmonikoak 3ph</translation>
+    </message>
+    <message>
+        <source>Harmonics3phase</source>
+        <translation>Harmonics3phase</translation>
+    </message>
+    <message>
+        <source>IPFC</source>
+        <translation>IPFC</translation>
+    </message>
+    <message>
+        <source>Inter-Spatial grouping exchange</source>
+        <translation>Inter-Espazialik nhómakaltzako alkarbia</translation>
+    </message>
+    <message>
+        <source>LCC</source>
+        <translation>LCC</translation>
+    </message>
+    <message>
+        <source>LCC Pdc</source>
+        <translation>LCC Pdc</translation>
+    </message>
+    <message>
+        <source>LCC Vdc</source>
+        <translation>LCC Vdc</translation>
+    </message>
+    <message>
+        <source>LCC extinction angle</source>
+        <translation>LCC ekstinkzioko zenituak</translation>
+    </message>
+    <message>
+        <source>LCC firing angle</source>
+        <translation>LCC ardilatzeko zenituak</translation>
+    </message>
+    <message>
+        <source>LCC loading</source>
+        <translation>LCC karga</translation>
+    </message>
+    <message>
+        <source>LCC losses</source>
+        <translation>LCC galdera</translation>
+    </message>
+    <message>
+        <source>LCC overlap angle</source>
+        <translation>LCC altzazko zenituak</translation>
+    </message>
+    <message>
+        <source>LCC power &quot;from&quot; negative pole</source>
+        <translation>LCC potentzia &quot;negatiboa&quot; poleetik</translation>
+    </message>
+    <message>
+        <source>LCC power &quot;from&quot; positive pole</source>
+        <translation>LCC potentzia &quot;positiboa&quot; poleetik</translation>
+    </message>
+    <message>
+        <source>LCC power &quot;to&quot;</source>
+        <translation>LCC potentzia &quot;era&quot;</translation>
+    </message>
+    <message>
+        <source>LCC transformer tap</source>
+        <translation>LCC transformadoreko tapak</translation>
+    </message>
+    <message>
+        <source>SDDP scenario battery energy Mean</source>
+        <translation>SDDP senario bateriaren energia Meatea</translation>
+    </message>
+    <message>
+        <source>SDDP scenario battery energy P10</source>
+        <translation>SDDP senario bateriaren energia P10</translation>
+    </message>
+    <message>
+        <source>SDDP scenario battery energy P50</source>
+        <translation>SDDP senario bateriaren energia P50</translation>
+    </message>
+    <message>
+        <source>SDDP scenario battery energy P90</source>
+        <translation>SDDP senario bateriaren energia P90</translation>
+    </message>
+    <message>
+        <source>SDDP scenario fluid level Mean</source>
+        <translation>SDDP senario likidoaren gehienezkoa</translation>
+    </message>
+    <message>
+        <source>SDDP scenario fluid level P10</source>
+        <translation>SDDP senario likidoaren gehienezkoa P10</translation>
+    </message>
+    <message>
+        <source>SDDP scenario fluid level P50</source>
+        <translation>SDDP senario likidoaren gehienezkoa P50</translation>
+    </message>
+    <message>
+        <source>SDDP scenario fluid level P90</source>
+        <translation>SDDP senario likidoaren gehienezkoa P90</translation>
+    </message>
+    <message>
+        <source>SDDP scenario water value Mean</source>
+        <translation>SDDP senario uraren baloraren Meatea</translation>
+    </message>
+    <message>
+        <source>SDDP scenario water value P10</source>
+        <translation>SDDP senario uraren baloraren P10</translation>
+    </message>
+    <message>
+        <source>SDDP scenario water value P50</source>
+        <translation>SDDP senario uraren baloraren P50</translation>
+    </message>
+    <message>
+        <source>SDDP scenario water value P90</source>
+        <translation>SDDP senario uraren baloraren P90</translation>
+    </message>
+    <message>
+        <source>SSSC</source>
+        <translation>SSSC</translation>
+    </message>
+    <message>
+        <source>STATCOM</source>
+        <translation>STATCOM</translation>
+    </message>
+    <message>
+        <source>SVC</source>
+        <translation>SVC</translation>
+    </message>
+    <message>
+        <source>Synchronous compensator</source>
+        <translation>Kompensadore sinkronoak</translation>
+    </message>
+    <message>
+        <source>TCSC</source>
+        <translation>TCSC</translation>
+    </message>
+    <message>
+        <source>Branch current angle &quot;from&quot; (0)</source>
+        <translation>Ardatzaren orrattu azulegiak &quot;etik&quot; (0)</translation>
+    </message>
+    <message>
+        <source>Branch current angle &quot;from&quot; (1)</source>
+        <translation>Ardatzaren orrattu azulegiak &quot;etik&quot; (1)</translation>
+    </message>
+    <message>
+        <source>Branch current angle &quot;from&quot; (2)</source>
+        <translation>Ardatzaren orrattu azulegiak &quot;etik&quot; (2)</translation>
+    </message>
+    <message>
+        <source>Branch current module &quot;from&quot; (0)</source>
+        <translation>Ardatzaren orrattu moduloak &quot;etik&quot; (0)</translation>
+    </message>
+    <message>
+        <source>Branch current module &quot;from&quot; (1)</source>
+        <translation>Ardatzaren orrattu moduloak &quot;etik&quot; (1)</translation>
+    </message>
+    <message>
+        <source>Branch current module &quot;from&quot; (2)</source>
+        <translation>Ardatzaren orrattu moduloak &quot;etik&quot; (2)</translation>
+    </message>
+    <message>
+        <source>Imf: Current module &quot;from&quot;</source>
+        <translation>Imf: Orrattu moduloak &quot;etik&quot;</translation>
+    </message>
+    <message>
+        <source>Imf: Current module &quot;from&quot; A</source>
+        <translation>Imf: Orrattu moduloak &quot;etik&quot; A</translation>
+    </message>
+    <message>
+        <source>Imf: Current module &quot;from&quot; B</source>
+        <translation>Imf: Orrattu moduloak &quot;etik&quot; B</translation>
+    </message>
+    <message>
+        <source>Imf: Current module &quot;from&quot; C</source>
+        <translation>Imf: Orrattu moduloak &quot;etik&quot; C</translation>
+    </message>
+    <message>
+        <source>Imt: Current module &quot;to&quot;</source>
+        <translation>Imt: Orrattu moduloak &quot;ora&quot;</translation>
+    </message>
+    <message>
+        <source>Short circuit current angle</source>
+        <translation>Azulegiak azulegiak</translation>
+    </message>
+    <message>
+        <source>Short circuit current angle A</source>
+        <translation>Azulegiak azulegiak A</translation>
+    </message>
+    <message>
+        <source>Short circuit current angle B</source>
+        <translation>Errientean kontsignatiboa B-ko ánguloa</translation>
+    </message>
+    <message>
+        <source>Short circuit current angle C</source>
+        <translation>Errientean kontsignatiboa C-ko ánguloa</translation>
+    </message>
+    <message>
+        <source>Short circuit current module</source>
+        <translation>Errientean kontsignatiboa moduala</translation>
+    </message>
+    <message>
+        <source>Short circuit current module A</source>
+        <translation>Errientean kontsignatiboa moduala A</translation>
+    </message>
+    <message>
+        <source>Short circuit current module B</source>
+        <translation>Errientean kontsignatiboa moduala B</translation>
+    </message>
+    <message>
+        <source>Short circuit current module C</source>
+        <translation>Errientean kontsignatiboa moduala C</translation>
+    </message>
+    <message>
+        <source>θIf: Current angle &quot;from&quot;</source>
+        <translation>θIf: Errientearen ánguloa &quot;etik&quot;</translation>
+    </message>
+    <message>
+        <source>θIf: Current angle &quot;from&quot; A</source>
+        <translation>θIf: Errientearen ánguloa &quot;etik&quot; A</translation>
+    </message>
+    <message>
+        <source>θIf: Current angle &quot;from&quot; B</source>
+        <translation>θIf: Errientearen ánguloa &quot;etik&quot; B</translation>
+    </message>
+    <message>
+        <source>θIf: Current angle &quot;from&quot; C</source>
+        <translation>θIf: Errientearen ánguloa &quot;etik&quot; C</translation>
+    </message>
+    <message>
+        <source>θIt: Current angle &quot;to&quot;</source>
+        <translation>θIt: Errientearen ánguloa &quot;ora&quot;</translation>
+    </message>
 </context>
 <context>
     <name>VerticalHeaderWidthResizer</name>
     <message>
         <source>Resize index column</source>
         <translation>Indekse kolumnaa biruztu</translation>
+    </message>
+</context>
+<context>
+    <name>VideoSettingsWindow</name>
+    <message>
+        <location filename="../Diagrams/VideoSettings/video_settings.ui" line="1"/>
+        <source>Record video</source>
+        <translation>Grabatu bideoa</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/VideoSettings/video_settings.ui" line="1"/>
+        <source>Video FPS</source>
+        <translation>Video FPS</translation>
+    </message>
+</context>
+<context>
+    <name>VirtualNodeGraphic</name>
+    <message>
+        <source>Expand schematic</source>
+        <translation>Zabaldu eskema</translation>
+    </message>
+    <message>
+        <source>New diagram from here</source>
+        <translation>Diagrama berri hauetik</translation>
+    </message>
+    <message>
+        <source>Open source diagram</source>
+        <translation>Diagrama urratzi-uzkiak irekitz</translation>
+    </message>
+    <message>
+        <source>The represented bus is no longer available.</source>
+        <translation>Bus arabiaraztutakoa ez dago izteko.</translation>
+    </message>
+    <message>
+        <source>The source diagram is no longer available.</source>
+        <translation>Diagrama urratzi-uzkiak ez dago izteko.</translation>
     </message>
 </context>
 <context>
@@ -14618,6 +24598,13 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
 </context>
 <context>
     <name>VscDeviceEditor</name>
+    <message>
+        <source>VSC editor</source>
+        <translation type="vanished">VSC editorea</translation>
+    </message>
+</context>
+<context>
+    <name>VscDeviceEditorDialog</name>
     <message>
         <source>VSC editor</source>
         <translation>VSC editorea</translation>
@@ -14730,6 +24717,13 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
     </message>
 </context>
 <context>
+    <name>WindowManager</name>
+    <message>
+        <source>Detach tab</source>
+        <translation>Tab-a desatu</translation>
+    </message>
+</context>
+<context>
     <name>mainWindow</name>
     <message>
         <location filename="../Main/MainWindow.ui" line="31"/>
@@ -14737,235 +24731,183 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
         <translation>VeraGrid</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="86"/>
-        <location filename="../Main/MainWindow.ui" line="11255"/>
+        <location filename="../Main/MainWindow.ui" line="286"/>
         <source>Model</source>
         <translation>Eredua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="127"/>
-        <location filename="../Main/MainWindow.ui" line="257"/>
-        <location filename="../Main/MainWindow.ui" line="294"/>
         <source>Diagrams</source>
-        <translation>Diagramak</translation>
+        <translation type="vanished">Diagramak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="260"/>
         <source>Diagrams settings and control</source>
-        <translation>Diagramen ezarpenak eta kontrola</translation>
+        <translation type="vanished">Diagramen ezarpenak eta kontrola</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="330"/>
         <source>Search diagram by name</source>
-        <translation>Diagrama izenarekin bilatu</translation>
+        <translation type="vanished">Diagrama izenarekin bilatu</translation>
     </message>
     <message>
         <source>List of available diagrams</source>
         <translation type="vanished">Eskuragarri dauden diagramen zerrenda</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="389"/>
         <source>Map settings</source>
-        <translation>Maparen ezarpenak</translation>
+        <translation type="vanished">Maparen ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="416"/>
         <source>Map tile provider</source>
-        <translation>Maparen fitxa hornitzailea</translation>
+        <translation type="vanished">Maparen fitxa hornitzailea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="423"/>
         <source>Map tile provides (map background)</source>
-        <translation>Maparen lauza eskaintzen du (mapen atzeko planoa)</translation>
+        <translation type="vanished">Maparen lauza eskaintzen du (mapen atzeko planoa)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="436"/>
         <source>Preset</source>
-        <translation>Aurrez ezarritakoa</translation>
+        <translation type="vanished">Aurrez ezarritakoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="464"/>
         <source>Apply country meaningful sizes</source>
-        <translation>Aplikatu herrialdeko tamaina esanguratsuak</translation>
+        <translation type="vanished">Aplikatu herrialdeko tamaina esanguratsuak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="478"/>
         <source>Apply region meaningful sizes</source>
-        <translation>Aplikatu eskualdeko tamaina esanguratsuak</translation>
+        <translation type="vanished">Aplikatu eskualdeko tamaina esanguratsuak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="492"/>
         <source>Apply municipality meaningful sizes</source>
-        <translation>Aplikatu udalerrien tamaina esanguratsuak</translation>
+        <translation type="vanished">Aplikatu udalerrien tamaina esanguratsuak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="506"/>
         <source>Apply street meaningful sizes</source>
-        <translation>Aplikatu kaleko tamaina esanguratsuak</translation>
+        <translation type="vanished">Aplikatu kaleko tamaina esanguratsuak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="529"/>
         <source>Node size</source>
-        <translation>Nodoaren tamaina</translation>
+        <translation type="vanished">Nodoaren tamaina</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="557"/>
         <source>Maximum node / substation sizes</source>
-        <translation>Nodo/azpiestazioen gehienezko tamaina</translation>
+        <translation type="vanished">Nodo/azpiestazioen gehienezko tamaina</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="560"/>
-        <location filename="../Main/MainWindow.ui" line="585"/>
-        <location filename="../Main/MainWindow.ui" line="647"/>
-        <location filename="../Main/MainWindow.ui" line="672"/>
-        <location filename="../Main/MainWindow.ui" line="713"/>
         <source> px</source>
-        <translation> px</translation>
+        <translation type="vanished"> px</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="582"/>
         <source>Minimum node / substation sizes</source>
-        <translation>Nodo/azpiestazioen gutxieneko tamainak</translation>
+        <translation type="vanished">Nodo/azpiestazioen gutxieneko tamainak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="616"/>
         <source>Branch size</source>
-        <translation>Adarren tamaina</translation>
+        <translation type="vanished">Adarren tamaina</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="644"/>
         <source>Minimum branch sizes</source>
-        <translation>Gutxieneko adar-tamainak</translation>
+        <translation type="vanished">Gutxieneko adar-tamainak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="669"/>
         <source>Maximum branch sizes</source>
-        <translation>Gehienezko adar-tamainak</translation>
+        <translation type="vanished">Gehienezko adar-tamainak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="703"/>
         <source>Arrow size</source>
-        <translation>Geziaren tamaina</translation>
+        <translation type="vanished">Geziaren tamaina</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="710"/>
         <source>Branch arrow sizes</source>
-        <translation>Adarren gezi-tamainak</translation>
+        <translation type="vanished">Adarren gezi-tamainak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="735"/>
         <source>Width based on flow</source>
-        <translation>Emariaren araberako zabalera</translation>
+        <translation type="vanished">Emariaren araberako zabalera</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="745"/>
         <source>Redraw the map or schematic with the new parameters</source>
-        <translation>Marraztu berriro mapa edo eskema parametro berriekin</translation>
+        <translation type="vanished">Marraztu berriro mapa edo eskema parametro berriekin</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="748"/>
         <source>Redraw</source>
-        <translation>Marraztu berriro</translation>
+        <translation type="vanished">Marraztu berriro</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="784"/>
         <source>Schematic settings</source>
-        <translation>Ezarpen eskematikoak</translation>
+        <translation type="vanished">Ezarpen eskematikoak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="811"/>
         <source>Default voltage</source>
-        <translation>Tentsio lehenetsia</translation>
+        <translation type="vanished">Tentsio lehenetsia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="818"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Bus default voltage&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This is the voltage that drag&amp;amp;drop buses have when they are created from the schematic.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Bus lehenetsitako tentsioa&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Hau da arrastatu eta jaregin autobusek eskematikotik sortzen direnean duten tentsioa.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Bus lehenetsitako tentsioa&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Hau da arrastatu eta jaregin autobusek eskematikotik sortzen direnean duten tentsioa.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="821"/>
         <source> kV</source>
-        <translation> kV</translation>
+        <translation type="vanished"> kV</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="837"/>
         <source>Node expansion factor</source>
-        <translation>Nodoen hedapen-faktorea</translation>
+        <translation type="vanished">Nodoen hedapen-faktorea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="844"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When expanding or contracting the distances between nodes, this is the factor that applies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nodoen arteko distantziak zabaltzean edo uzkurtzean, hau da aplikatzen den faktorea.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nodoen arteko distantziak zabaltzean edo uzkurtzean, hau da aplikatzen den faktorea.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="866"/>
-        <location filename="../Main/MainWindow.ui" line="890"/>
         <source>Ask before running the automatic grid layout. This is because you might have a layout already and ruin it accidentally.</source>
-        <translation>Galdetu sarearen diseinu automatikoa exekutatu aurretik. Hau da, baliteke diseinu bat dagoeneko izatea eta ustekabean hondatzea.</translation>
+        <translation type="vanished">Galdetu sarearen diseinu automatikoa exekutatu aurretik. Hau da, baliteke diseinu bat dagoeneko izatea eta ustekabean hondatzea.</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="869"/>
         <source>Layout algorithm 
 (mark to ask)</source>
-        <translation>Diseinu-algoritmoa 
+        <translation type="vanished">Diseinu-algoritmoa 
 (markatu galdetzeko)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="883"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Algorithm to use for the automatic &lt;/p&gt;&lt;p&gt;layout of the grid nodes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Automatikorako erabili beharreko algoritmoa &lt;/p&gt;&lt;p&gt;sareta-nodoen diseinua&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Automatikorako erabili beharreko algoritmoa &lt;/p&gt;&lt;p&gt;sareta-nodoen diseinua&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="893"/>
         <source>Use the objects&apos; color</source>
-        <translation>Erabili objektuen kolorea</translation>
+        <translation type="vanished">Erabili objektuen kolorea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="935"/>
-        <location filename="../Main/MainWindow.ui" line="3694"/>
-        <location filename="../Main/MainWindow.ui" line="5989"/>
         <source>General settings</source>
-        <translation>General settings</translation>
+        <translation type="vanished">General settings</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="968"/>
         <source>Palette</source>
-        <translation>Palette</translation>
+        <translation type="vanished">Palette</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="975"/>
         <source>Select the colour palette</source>
-        <translation>Hautatu kolore-paleta</translation>
+        <translation type="vanished">Hautatu kolore-paleta</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="982"/>
         <source>Export resolution</source>
-        <translation>Export resolution</translation>
+        <translation type="vanished">Export resolution</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="989"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Resolution factor.&lt;/p&gt;&lt;p&gt;1K = 1920 x 1080 pixels&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Resolution factor.&lt;/p&gt;&lt;p&gt;1K = 1920 x 1080 pixels&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Resolution factor.&lt;/p&gt;&lt;p&gt;1K = 1920 x 1080 pixels&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="992"/>
         <source> K</source>
-        <translation> K</translation>
+        <translation type="vanished"> K</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1008"/>
         <source>Video FPS</source>
-        <translation>Video FPS</translation>
+        <translation type="vanished">Video FPS</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1015"/>
         <source>Video frames per second</source>
-        <translation>Video frames per second</translation>
+        <translation type="vanished">Video frames per second</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1018"/>
         <source> FPS</source>
-        <translation> FPS</translation>
+        <translation type="vanished"> FPS</translation>
     </message>
     <message>
         <source>Plotting style</source>
@@ -14976,395 +24918,391 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
         <translation type="vanished">MatPlotlib grafiko-estiloak aukeran</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1081"/>
         <source>Available results</source>
-        <translation>Available results</translation>
+        <translation type="vanished">Available results</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1094"/>
         <source>Color the grid with the selected study</source>
-        <translation>Margotu sareta hautatutako azterketarekin</translation>
+        <translation type="vanished">Margotu sareta hautatutako azterketarekin</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1135"/>
-        <location filename="../Main/MainWindow.ui" line="1588"/>
-        <location filename="../Main/MainWindow.ui" line="2278"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Time slider&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Move this time slider to select the appropriate time slot to view.&lt;/p&gt;&lt;p&gt;The first position sets the snapshot values, the rest attend to the time series values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Time slider&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Mugitu denbora graduatzailea ikusteko denbora-tarte egokia hautatzeko.&lt;/p&gt;&lt;p&gt;Lehenengo posizioak argazki-balioak ezartzen ditu, gainerakoek denbora-serieen balioak hartzen dituzte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Time slider&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Mugitu denbora graduatzailea ikusteko denbora-tarte egokia hautatzeko.&lt;/p&gt;&lt;p&gt;Lehenengo posizioak argazki-balioak ezartzen ditu, gainerakoek denbora-serieen balioak hartzen dituzte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1150"/>
-        <location filename="../Main/MainWindow.ui" line="1604"/>
-        <location filename="../Main/MainWindow.ui" line="2347"/>
         <source>Snapshot</source>
-        <translation>Argazkia</translation>
+        <translation type="vanished">Argazkia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1171"/>
         <source>Scenarios</source>
-        <translation>Scenarios</translation>
+        <translation type="vanished">Scenarios</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1174"/>
         <source>Scenarios selection and control</source>
-        <translation>Eszenatokiak hautatzea eta kontrolatzea</translation>
+        <translation type="vanished">Eszenatokiak hautatzea eta kontrolatzea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1221"/>
-        <location filename="../Main/MainWindow.ui" line="1718"/>
-        <location filename="../Main/MainWindow.ui" line="2716"/>
-        <location filename="../Main/MainWindow.ui" line="10698"/>
-        <location filename="../Main/MainWindow.ui" line="10712"/>
-        <location filename="../Main/MainWindow.ui" line="10719"/>
-        <location filename="../Main/MainWindow.ui" line="10782"/>
-        <location filename="../Main/MainWindow.ui" line="10984"/>
         <source>...</source>
-        <translation>...</translation>
+        <translation type="vanished">...</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1236"/>
         <source>Variations</source>
-        <translation>Aldaerak</translation>
+        <translation type="vanished">Aldaerak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1239"/>
         <source>Results variations control</source>
-        <translation>Emaitzen aldaketen kontrola</translation>
+        <translation type="vanished">Emaitzen aldaketen kontrola</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1280"/>
         <source>Database</source>
-        <translation>Datu-basea</translation>
+        <translation type="vanished">Datu-basea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1347"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type anything to search the device. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hitz edo beste zerbait idazgiak gailurari bilatu. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hitz edo beste zerbait idazgiak gailurari bilatu. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1350"/>
         <source>Search device type</source>
-        <translation>Aparatu mota bilatu</translation>
+        <translation type="vanished">Aparatu mota bilatu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1415"/>
         <source>Objects</source>
-        <translation>Objects</translation>
+        <translation type="vanished">Objects</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1466"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type anything to search on the name property. &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;For more advanced searches you can compose a filter expression:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Subjects:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj and idxobj allow accessing the objects that may be represented at the index or the columns. With these you can access their internal properties for filtering.&lt;/p&gt;&lt;p&gt;If none is specified idxobj is taken&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Operators:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;gt;, &amp;lt;, &amp;gt;=, &amp;lt;=, !=, =, like, notlike, starts, ends&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Examples:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Filter all object names that are similar to &apos;alba&apos; and their Vnom property &amp;gt; 200&lt;/p&gt;&lt;p&gt;-&amp;gt; idx&lt;span style=&quot; font-style:italic;&quot;&gt;obj.name like alba and idxobj.Vnom &amp;gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Equivalently:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;-&amp;gt; name like alba and Vnom &amp;gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;[Enter] to search &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Idatzi ezer izenaren jabetzan bilatzeko. &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Bilaketa aurreratuagoetarako iragazki-esamolde bat idatz dezakezu:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Subjects:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj eta idxobj indizean edo zutabeetan irudika daitezkeen objektuetara sartzeko aukera ematen dute. Hauekin beren barneko propietateetara sar zaitezke iragazteko.&lt;/p&gt;&lt;p&gt;Inor zehazten ez bada idxobj hartzen da&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Operators:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&gt;, &lt;, &gt;=, &lt;=, !=, =, atsegin, ez gustatzen, hasten, amaitzen&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Examples:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Iragazi &apos;alba&apos;-ren eta haien Vnom propietatearen antzekoak diren objektu-izen guztiak &gt; 200&lt;/p&gt;&lt;p&gt;-&gt; idx&lt;span style=&quot; font-style:italic;&quot;&gt;obj.izena alba eta idxobj.Vnom &gt; 200 bezala&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Equivalently:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;-&gt; alba eta Vnom bezalako izena &gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;[Enter] to search &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Idatzi ezer izenaren jabetzan bilatzeko. &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Bilaketa aurreratuagoetarako iragazki-esamolde bat idatz dezakezu:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Subjects:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj eta idxobj indizean edo zutabeetan irudika daitezkeen objektuetara sartzeko aukera ematen dute. Hauekin beren barneko propietateetara sar zaitezke iragazteko.&lt;/p&gt;&lt;p&gt;Inor zehazten ez bada idxobj hartzen da&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Operators:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&gt;, &lt;, &gt;=, &lt;=, !=, =, atsegin, ez gustatzen, hasten, amaitzen&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Examples:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Iragazi &apos;alba&apos;-ren eta haien Vnom propietatearen antzekoak diren objektu-izen guztiak &gt; 200&lt;/p&gt;&lt;p&gt;-&gt; idx&lt;span style=&quot; font-style:italic;&quot;&gt;obj.izena alba eta idxobj.Vnom &gt; 200 bezala&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Equivalently:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;-&gt; alba eta Vnom bezalako izena &gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;[Enter] to search &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1469"/>
         <source>Device smart search</source>
-        <translation>Aparatuaren bilaketaak inteligenteak</translation>
+        <translation type="vanished">Aparatuaren bilaketaak inteligenteak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1476"/>
         <source>Smart filter</source>
-        <translation>Smart filter</translation>
+        <translation type="vanished">Smart filter</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1506"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Histogram&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run the histogram analysis of the selected data structure&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Histograma&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Exekutatu hautatutako datu-egituraren histograma-analisia&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Histograma&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Exekutatu hautatutako datu-egituraren histograma-analisia&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1553"/>
         <source>Select the time series point to search</source>
-        <translation>Hautatu bilatu nahi duzun denbora serieko puntua</translation>
+        <translation type="vanished">Hautatu bilatu nahi duzun denbora serieko puntua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1560"/>
         <source>Search and navigate to the selected time series point</source>
-        <translation>Bilatu eta nabigatu hautatutako denbora serieko puntura</translation>
+        <translation type="vanished">Bilatu eta nabigatu hautatutako denbora serieko puntura</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1574"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Snapshot&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Assign the values of the selected time step into the snapshot&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Argazkia&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Esleitu hautatutako denbora-urratsaren balioak argazkian&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Argazkia&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Esleitu hautatutako denbora-urratsaren balioak argazkian&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1627"/>
         <source>Add new object</source>
-        <translation>Gehitu objektu berria</translation>
+        <translation type="vanished">Gehitu objektu berria</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1641"/>
         <source>Delete selection</source>
-        <translation>Ezabatu hautapena</translation>
+        <translation type="vanished">Ezabatu hautapena</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1663"/>
         <source>Associations</source>
-        <translation>Elkarteak</translation>
+        <translation type="vanished">Elkarteak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1773"/>
         <source>Time series</source>
-        <translation>Denbora seriea</translation>
+        <translation type="vanished">Denbora seriea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1818"/>
         <source>Magnitude with profile</source>
-        <translation>Magnitudea profilarekin</translation>
+        <translation type="vanished">Magnitudea profilarekin</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1825"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Create profiles&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This will create all the object&apos;s profiles&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Profilak sortu&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Honek objektuaren profil guztiak sortuko ditu&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Profilak sortu&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Honek objektuaren profil guztiak sortuko ditu&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1839"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Delete profiles&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This will delete all the profiles and leave the snapshot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Ezabatu profilak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Honek profil guztiak ezabatuko ditu eta argazkia utziko du.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Ezabatu profilak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Honek profil guztiak ezabatuko ditu eta argazkia utziko du.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1853"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Import profiles&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Import from data in CSV or Excel files&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Inportatu profilak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;CSV edo Excel fitxategietako datuetatik inportatu&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Inportatu profilak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;CSV edo Excel fitxategietako datuetatik inportatu&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1870"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Import profiles from grid models. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;This is, load many individual grids in any of the supported VeraGrid formats and take the operational data from them, aplying them to all the profiles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Inportatu profilak sare-ereduetatik. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;Hau da, sare indibidual asko kargatu onartzen diren VeraGrid formatuetako edozeinetan eta haietatik atera datu operatiboak, profil guztietan aplikatuz.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Inportatu profilak sare-ereduetatik. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;Hau da, sare indibidual asko kargatu onartzen diren VeraGrid formatuetako edozeinetan eta haietatik atera datu operatiboak, profil guztietan aplikatuz.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1887"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Time series  crop to the selected time interval&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Denbora-seriea moztu hautatutako denbora tartera&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Denbora-seriea moztu hautatutako denbora tartera&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1904"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Time series crop to the clusteres time indices.&lt;/p&gt;&lt;p&gt;For that you need cluster simulation in memory&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Denbora-serieak klusterren denbora-indizeetara moztu.&lt;/p&gt;&lt;p&gt;Horretarako memorian kluster simulazioa behar duzu&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Denbora-serieak klusterren denbora-indizeetara moztu.&lt;/p&gt;&lt;p&gt;Horretarako memorian kluster simulazioa behar duzu&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1934"/>
         <source>Plot the selected object&apos;s profile</source>
-        <translation>Marraztu hautatutako objektuaren profila</translation>
+        <translation type="vanished">Marraztu hautatutako objektuaren profila</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1985"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Copy data&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Copy displayed profile&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Kopiatu datuak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Kopiatu bistaratutako profila&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Kopiatu datuak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Kopiatu bistaratutako profila&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2002"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Paste data&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Paste clipboard into the displayed profile&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Itsatsi datuak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Itsatsi arbela bistaratutako profilean&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Itsatsi datuak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Itsatsi arbela bistaratutako profilean&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2016"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Copy profile&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Copy the current profile into the profile selected by the drop-down selector&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Kopiatu profila&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Kopiatu uneko profila goitibeherako hautatzaileak hautatutako profilean&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Kopiatu profila&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Kopiatu uneko profila goitibeherako hautatzaileak hautatutako profilean&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2036"/>
         <source>Profile where to copy the current profile</source>
-        <translation>Profila non kopiatu uneko profila</translation>
+        <translation type="vanished">Profila non kopiatu uneko profila</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2056"/>
         <source>Add value to the profile</source>
-        <translation>Gehitu balioa profilari</translation>
+        <translation type="vanished">Gehitu balioa profilari</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2070"/>
         <source>Subtract value from the profile</source>
-        <translation>Profilari balioa kendu</translation>
+        <translation type="vanished">Profilari balioa kendu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2084"/>
         <source>Multiply the profile by a value</source>
-        <translation>Biderkatu profila balio batekin</translation>
+        <translation type="vanished">Biderkatu profila balio batekin</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2098"/>
         <source>Divide the profile by a value</source>
-        <translation>Zatitu profila balio batekin</translation>
+        <translation type="vanished">Zatitu profila balio batekin</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2112"/>
         <source>Set the value to all or to the selection</source>
-        <translation>Ezarri balioa guztiak edo hautapenari</translation>
+        <translation type="vanished">Ezarri balioa guztiak edo hautapenari</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2155"/>
+        <source>Use orders from device spectra</source>
+        <translation type="vanished">Devizko spektroetako ardileak erabili</translation>
+    </message>
+    <message>
+        <source>Harmonic orders to simulate</source>
+        <translation type="vanished">Simulatzeko altzazko ardileak</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation type="vanished">Gehitu</translation>
+    </message>
+    <message>
+        <source>Remove selected</source>
+        <translation type="vanished">Hau daurreko bete</translation>
+    </message>
+    <message>
+        <source>Harmonics</source>
+        <translation type="vanished">Harmonics</translation>
+    </message>
+    <message>
+        <source>When checked, enforce branch phase angle difference limits (angle_min &lt;= theta_i - theta_j + phi_k &lt;= angle_max)</source>
+        <translation type="vanished">Aukeratuta, altzazko faseko zenituak ezaratu (angle_min &lt;= theta_i - theta_j + phi_k &lt;= angle_max)</translation>
+    </message>
+    <message>
+        <source>Consider branch angle limits</source>
+        <translation type="vanished">Altzazko zenituak kontuan hartu</translation>
+    </message>
+    <message>
+        <source>When checked, co-optimize AncillaryService reserve products in Linear OPF</source>
+        <translation type="vanished">Aukeratuta, AncillaryService-ren reserve produkzioak Linear OPF-an ko-optimizatu</translation>
+    </message>
+    <message>
+        <source>Consider ancillary services</source>
+        <translation type="vanished">Altzazko zerbitzuak kontuan hartu</translation>
+    </message>
+    <message>
+        <source>Include fixed transformer tap magnitudes in linear OPF power flows. This does not optimize tap positions.</source>
+        <translation type="vanished">Sarrera altzazko transformadoreko tapak linear OPF potentziaren urak. Honek tap pozizioak optimizatzen ez ditu.</translation>
+    </message>
+    <message>
+        <source>Consider tap magnitude</source>
+        <translation type="vanished">Tap altzazkoa kontuan hartu</translation>
+    </message>
+    <message>
+        <source>Consider contingencies</source>
+        <translation type="vanished">Kontingentziaak kontuan hartu</translation>
+    </message>
+    <message>
+        <source>Allow corrective post-contingency re-dispatch of VSC/HVDC converters in N-1. Unchecked enforces preventive N-1 security (validated default).</source>
+        <translation type="vanished">N-1-ko post-kontingentziareko berri-dispatzera ematerako aukera VSC/HVDC konbertitoreetan. Aukeratuta ez dagoenean, N-1 segurtasuna eragiten (aukeratu default).</translation>
+    </message>
+    <message>
+        <source>Corrective contingencies (post-contingency HVDC/VSC redispatch)</source>
+        <translation type="vanished">Kontingentzia korektiboak (post-kontingentziako HVDC/VSC berri-dispatzera)</translation>
+    </message>
+    <message>
+        <source>Include HVDC/VSC converter flows in the exchange sensitivity (α) calculation (union with AC-only α). Unchecked uses converters as fixed setpoints (validated default).</source>
+        <translation type="vanished">HVDC/VSC konbertitorearen urak alkarbiaren zorrotza (α) kalkuluan jatera (AC-only α-reagunea). Aukeratuta ez dagoenean, konbertitoreak setpoint fiksatuak erabiltzen ditu (aukeratu default).</translation>
+    </message>
+    <message>
+        <source>Include HVDC/VSC in exchange sensitivity (α)</source>
+        <translation type="vanished">HVDC/VSC-ak alkarbiaren zorrotza (α) honetan</translation>
+    </message>
+    <message>
+        <source>Open scripting window</source>
+        <translation type="vanished">Scripting biderkuak irekatu</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="673"/>
         <source>Compiled arrays</source>
         <translation>Konpilatutako arrayak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2204"/>
         <source>Export simulation data</source>
-        <translation>Esportatu simulazio-datuak</translation>
+        <translation type="vanished">Esportatu simulazio-datuak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2224"/>
         <source>Update the islands dispayed</source>
-        <translation>Eguneratu uharteak</translation>
+        <translation type="vanished">Eguneratu uharteak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2264"/>
         <source>Copy to data frame to clipboard in array format</source>
-        <translation>Kopiatu datu-markoan arbelera array formatuan</translation>
+        <translation type="vanished">Kopiatu datu-markoan arbelera array formatuan</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2307"/>
         <source>Plot values</source>
-        <translation>Marraztu balioak</translation>
+        <translation type="vanished">Marraztu balioak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2330"/>
         <source>Copy array to clipboard</source>
-        <translation>Kopiatu array arbelean</translation>
+        <translation type="vanished">Kopiatu array arbelean</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2366"/>
         <source>Comments</source>
-        <translation>Iruzkinak</translation>
+        <translation type="vanished">Iruzkinak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2372"/>
         <source>Write here some comments about the grid</source>
-        <translation>Idatzi hemen sareari buruzko iruzkin batzuk</translation>
+        <translation type="vanished">Idatzi hemen sareari buruzko iruzkin batzuk</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2375"/>
         <source>Type here your comments about the model</source>
-        <translation>Aurrera zure komentarioak modeloari buruz idatzi</translation>
+        <translation type="vanished">Aurrera zure komentarioak modeloari buruz idatzi</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2391"/>
-        <location filename="../Main/MainWindow.ui" line="2456"/>
-        <location filename="../Main/MainWindow.ui" line="13051"/>
+        <location filename="../Main/MainWindow.ui" line="1666"/>
         <source>Results</source>
         <translation>Emaitzak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2512"/>
         <source>Saved results in this file</source>
-        <translation>Fitxategi honetan gordetako emaitzak</translation>
+        <translation type="vanished">Fitxategi honetan gordetako emaitzak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2568"/>
         <source>Tables</source>
-        <translation>Taulak</translation>
+        <translation type="vanished">Taulak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2664"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Subjects:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj and idxobj allow accessing the objects that may be represented at the index or the columns. With these you can access their internal properties for filtering.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Operators:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;gt;, &amp;lt;, &amp;gt;=, &amp;lt;=, !=, =, like, notlike, starts, ends&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Examples:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The columns should not be column1 or column2, the values should be &amp;gt; 5 and the index be like ab of mn&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&amp;gt; &lt;span style=&quot; font-style:italic;&quot;&gt;col != [column1, column2] and val &amp;gt; 5 or idx like [ab, mn]&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Filter the table values that are between 0.5 and 20&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&amp;gt; &lt;span style=&quot; font-style:italic;&quot;&gt;val &amp;gt; 0.5 and val &amp;lt; 20.0&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Gaiak:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj eta idxobj indizean edo zutabeetan irudika daitezkeen objektuetara sartzeko aukera ematen dute. Hauekin beren barneko propietateetara sar zaitezke iragazteko.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Eragileak:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&gt;, &lt;, &gt;=, &lt;=, !=, =, atsegin, ez gustatzen, hasten, amaitzen&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Adibideak:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Zutabeek ez dute zutabe1 edo zutabe2 izan behar, balioek &gt; 5 izan behar dute eta indizeak mn-ren ab bezalakoa izan behar dute.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&gt; &lt;span style=&quot; font-style:italic;&quot;&gt;col != [zutabea1, zutabea2] eta val &gt; 5 edo idx bezala [ab, mn]&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Iragazi 0,5 eta 20 artean dauden taulako balioak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&gt; &lt;span style=&quot; font-style:italic;&quot;&gt;val &gt; 0,5 eta val &lt; 20,0&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Gaiak:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj eta idxobj indizean edo zutabeetan irudika daitezkeen objektuetara sartzeko aukera ematen dute. Hauekin beren barneko propietateetara sar zaitezke iragazteko.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Eragileak:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&gt;, &lt;, &gt;=, &lt;=, !=, =, atsegin, ez gustatzen, hasten, amaitzen&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Adibideak:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Zutabeek ez dute zutabe1 edo zutabe2 izan behar, balioek &gt; 5 izan behar dute eta indizeak mn-ren ab bezalakoa izan behar dute.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&gt; &lt;span style=&quot; font-style:italic;&quot;&gt;col != [zutabea1, zutabea2] eta val &gt; 5 edo idx bezala [ab, mn]&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Iragazi 0,5 eta 20 artean dauden taulako balioak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&gt; &lt;span style=&quot; font-style:italic;&quot;&gt;val &gt; 0,5 eta val &lt; 20,0&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2667"/>
         <source>Results smart query</source>
-        <translation>Bilaketaak inteligenteak erantzunak</translation>
+        <translation type="vanished">Bilaketaak inteligenteak erantzunak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2686"/>
-        <location filename="../Main/MainWindow.ui" line="2941"/>
         <source>Smart search</source>
-        <translation>Bilaketa adimentsua</translation>
+        <translation type="vanished">Bilaketa adimentsua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2723"/>
         <source>Transpose the results</source>
-        <translation>Transposatu emaitzak</translation>
+        <translation type="vanished">Transposatu emaitzak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2737"/>
         <source>Results as cummulative density functions</source>
-        <translation>Emaitzak dentsitate-funtzio metagarri gisa</translation>
+        <translation type="vanished">Emaitzak dentsitate-funtzio metagarri gisa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2754"/>
         <source>Results as absolute values</source>
-        <translation>Emaitzak balio absolutu gisa</translation>
+        <translation type="vanished">Emaitzak balio absolutu gisa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2771"/>
         <source>Stacked plot</source>
-        <translation>Lursail pilatua</translation>
+        <translation type="vanished">Lursail pilatua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2788"/>
         <source>Copy to data frame to clipboard</source>
-        <translation>Kopiatu datu-markoan arbelean</translation>
+        <translation type="vanished">Kopiatu datu-markoan arbelean</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2802"/>
         <source>Copy data in numpy format to clipboard</source>
-        <translation>Kopiatu datuak numpy formatuan arbelean</translation>
+        <translation type="vanished">Kopiatu datuak numpy formatuan arbelean</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2816"/>
-        <location filename="../Main/MainWindow.ui" line="11154"/>
         <source>Export data</source>
-        <translation>Esportatu datuak</translation>
+        <translation type="vanished">Esportatu datuak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2830"/>
         <source>Plot the data in a separated window</source>
-        <translation>Marraztu datuak bereizitako leiho batean</translation>
+        <translation type="vanished">Marraztu datuak bereizitako leiho batean</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2868"/>
         <source>Dynamics</source>
-        <translation>Dinamika</translation>
+        <translation type="vanished">Dinamika</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2922"/>
         <source>Type the search term</source>
-        <translation>Idatzi bilaketa-terminoa</translation>
+        <translation type="vanished">Idatzi bilaketa-terminoa</translation>
     </message>
     <message>
         <source>Open the RMS pre-simulation dynamic plot editor</source>
         <translation type="vanished">Ireki RMS simulazio aurreko grafiko dinamikoaren editorea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3880"/>
         <source>Name of the grid</source>
-        <translation>Sarearen izena</translation>
+        <translation type="vanished">Sarearen izena</translation>
     </message>
     <message>
         <source>Unlock the Interface</source>
         <translation type="vanished">Interfeisia zabaltzea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12877"/>
+        <location filename="../Main/MainWindow.ui" line="1585"/>
         <source>Add RMS event</source>
         <translation>RMS event gehitu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12880"/>
+        <location filename="../Main/MainWindow.ui" line="1588"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Add RMS event&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Open the Dynamic events editor preferring RMS events&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;RMS event gehitu&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ireki editorea dinamikoak, RMS eventak preferitzen dituela&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13102"/>
+        <location filename="../Main/MainWindow.ui" line="1717"/>
         <source>Candidate investment generator</source>
         <translation>Inbertsio kandidatu sortzailea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13105"/>
+        <location filename="../Main/MainWindow.ui" line="1720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Candidate investment generator&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Generate candidate reinforcements (new lines and upgrades) for N-1 violations via LODF/PTDF screening&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Inbertsio kandidatu sortzailea&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Sortu indartzeko kandidatuak (lineak berriak eta eguneratzak) N-1 eragtalak LODF/PTDF skreeningaren bidez&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13208"/>
+        <source>AI Chat</source>
+        <translation type="vanished">AI Chat</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1798"/>
         <source>Add EMT event</source>
         <translation>EMT event gehitu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13211"/>
+        <location filename="../Main/MainWindow.ui" line="1801"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Add EMT event&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Open the Dynamic events editor preferring EMT events&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;EMT event gehitu&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ireki editorea dinamikoak, EMT eventak preferitzen dituela&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13283"/>
+        <source>Dynamic models editor</source>
+        <translation type="vanished">Modelo dinamikoak editore</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1840"/>
         <source>Community chat</source>
         <translation>Chat komunitateko</translation>
     </message>
@@ -15381,2086 +25319,2002 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
         <translation type="vanished">EMT lursailak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2971"/>
         <source>Add new plot</source>
-        <translation>Gehitu lursail berria</translation>
+        <translation type="vanished">Gehitu lursail berria</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2985"/>
         <source>Remove selected plot</source>
-        <translation>Kendu hautatutako lursaila</translation>
+        <translation type="vanished">Kendu hautatutako lursaila</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2999"/>
         <source>Display selected plot</source>
-        <translation>Bistaratu hautatutako lursaila</translation>
+        <translation type="vanished">Bistaratu hautatutako lursaila</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3044"/>
         <source>Drag and drop the Var to the desired plot. Double click to plot directly.</source>
-        <translation>Arrastatu eta jaregin Var nahi duzun lursailera. Egin klik bikoitza zuzenean marrazteko.</translation>
+        <translation type="vanished">Arrastatu eta jaregin Var nahi duzun lursailera. Egin klik bikoitza zuzenean marrazteko.</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3115"/>
         <source>Logs</source>
-        <translation>Erregistroak</translation>
+        <translation type="vanished">Erregistroak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3158"/>
         <source>Save the logs to a file</source>
-        <translation>Gorde erregistroak fitxategi batean</translation>
+        <translation type="vanished">Gorde erregistroak fitxategi batean</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3187"/>
         <source>Report</source>
-        <translation>Txostena</translation>
+        <translation type="vanished">Txostena</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3212"/>
         <source>Scripting</source>
-        <translation>Gidoia</translation>
+        <translation type="vanished">Gidoia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3297"/>
         <source>New script, will delete the existing code.</source>
-        <translation>Script berria, lehendik dagoen kodea ezabatuko du.</translation>
+        <translation type="vanished">Script berria, lehendik dagoen kodea ezabatuko du.</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3311"/>
         <source>Save the current source code</source>
-        <translation>Gorde uneko iturburu-kodea</translation>
+        <translation type="vanished">Gorde uneko iturburu-kodea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3332"/>
         <source>Name of the source code file</source>
-        <translation>Iturburu-kode fitxategiaren izena</translation>
+        <translation type="vanished">Iturburu-kode fitxategiaren izena</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3346"/>
         <source>Run the source code in the console</source>
-        <translation>Exekutatu iturburu kodea kontsolan</translation>
+        <translation type="vanished">Exekutatu iturburu kodea kontsolan</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3412"/>
         <source>Python console</source>
-        <translation>Python kontsola</translation>
+        <translation type="vanished">Python kontsola</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3485"/>
         <source>Clear the console</source>
-        <translation>Garbitu kontsola</translation>
+        <translation type="vanished">Garbitu kontsola</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3513"/>
         <source>Source code</source>
-        <translation>Iturburu kodea</translation>
+        <translation type="vanished">Iturburu kodea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3555"/>
         <source>Settings</source>
-        <translation>Ezarpenak</translation>
+        <translation type="vanished">Ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3894"/>
         <source>Frequency</source>
-        <translation>Maiztasuna</translation>
+        <translation type="vanished">Maiztasuna</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3784"/>
         <source>Snapshot time</source>
-        <translation>Argazkiaren denbora</translation>
+        <translation type="vanished">Argazkiaren denbora</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;System frequency&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This only has an effect in the program when computing lines&apos; per-unit impedance from ohm values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Sistemaren maiztasuna&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This only has an effect in the program when computing lines&apos; per-unit impedance from ohm values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Sistemaren maiztasuna&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This only has an effect in the program when computing lines&apos; per-unit impedance from ohm values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3844"/>
         <source> Hz</source>
-        <translation> Hz</translation>
+        <translation type="vanished"> Hz</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3812"/>
         <source>Base power</source>
-        <translation>Oinarrizko potentzia</translation>
+        <translation type="vanished">Oinarrizko potentzia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3877"/>
         <source>Name of the grid model</source>
-        <translation>Sare-ereduaren izena</translation>
+        <translation type="vanished">Sare-ereduaren izena</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3798"/>
         <source>Grid name</source>
-        <translation>Sarearen izena</translation>
+        <translation type="vanished">Sarearen izena</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3819"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Base power&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Despite all the bibliography, changing this number to anything other than 100 MVA, might change the meaning of what sensible per-unit voltage are.&lt;/p&gt;&lt;p&gt;So, don&apos;t touch it. To have power in kW, use the option at the loads, geneerators, etc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Oinarrizko potentzia&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Bibliografia guztia izan arren, zenbaki hau 100 MVA ez den beste ezer batera aldatzeak unitateko tentsio zentzudunaren esanahia alda dezake.&lt;/p&gt;&lt;p&gt;Beraz, ez ukitu. To have power in kW, use the option at the loads, geneerators, etc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Oinarrizko potentzia&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Bibliografia guztia izan arren, zenbaki hau 100 MVA ez den beste ezer batera aldatzeak unitateko tentsio zentzudunaren esanahia alda dezake.&lt;/p&gt;&lt;p&gt;Beraz, ez ukitu. To have power in kW, use the option at the loads, geneerators, etc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3822"/>
         <source> MVA</source>
-        <translation>MVA</translation>
+        <translation type="vanished">MVA</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3928"/>
         <source>Engine to be used when available</source>
-        <translation>Eskuragarri dagoenean erabiltzeko motorra</translation>
+        <translation type="vanished">Eskuragarri dagoenean erabiltzeko motorra</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3863"/>
         <source>Engine</source>
-        <translation>Motorra</translation>
+        <translation type="vanished">Motorra</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3887"/>
         <source>Language</source>
-        <translation>Hizkuntza</translation>
+        <translation type="vanished">Hizkuntza</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3870"/>
         <source>Dark mode</source>
-        <translation>Modu iluna</translation>
+        <translation type="vanished">Modu iluna</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3957"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Settings for state estimation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Egoera kalkulatzeko ezarpenak.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Egoera kalkulatzeko ezarpenak.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3994"/>
-        <location filename="../Main/MainWindow.ui" line="4004"/>
         <source>Power flow settings</source>
-        <translation>Potentzia-fluxuaren ezarpenak</translation>
+        <translation type="vanished">Potentzia-fluxuaren ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4001"/>
         <source>Pf</source>
-        <translation>Pf</translation>
+        <translation type="vanished">Pf</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4077"/>
         <source>Power flow</source>
-        <translation>Potentzia-fluxua</translation>
+        <translation type="vanished">Potentzia-fluxua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4217"/>
         <source>PTDF / LODF</source>
-        <translation>PTDF / LODF</translation>
+        <translation type="vanished">PTDF / LODF</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4289"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Theoretically PTDF and LODF values should be in the range (-1, 1)&lt;br/&gt;However, this is not true in general for any grid due to the existence of antennas.&lt;br/&gt;With this option the values are truncated to the range (-1, 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Teorian PTDF eta LODF balioak tartean egon behar dira (-1, 1)&lt;br/&gt;Hala ere, hori ez da orokorrean egia edozein sarerako antenen existentzia dela eta.&lt;br/&gt;Aukera honekin balioak barrutian mozten dira (-1, 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Teorian PTDF eta LODF balioak tartean egon behar dira (-1, 1)&lt;br/&gt;Hala ere, hori ez da orokorrean egia edozein sarerako antenen existentzia dela eta.&lt;br/&gt;Aukera honekin balioak barrutian mozten dira (-1, 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4292"/>
         <source>Correct nonsense values</source>
-        <translation>Zuzendu zentzugabeko balioak</translation>
+        <translation type="vanished">Zuzendu zentzugabeko balioak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4302"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;With this option, the PTDF is computed such that the slack effects are distributed&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aukera honekin, PTDF kalkulatzen da slack efektuak banatzen direla&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aukera honekin, PTDF kalkulatzen da slack efektuak banatzen direla&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4305"/>
-        <location filename="../Main/MainWindow.ui" line="4547"/>
         <source>Distributed slack</source>
-        <translation>Banatutako slack</translation>
+        <translation type="vanished">Banatutako slack</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4315"/>
         <source>Threshold under which sensitivities are ignored when the PTDF is converted to sparse</source>
-        <translation>PTDF urri bihurtzen denean sentikortasunak alde batera uzten diren atalasea</translation>
+        <translation type="vanished">PTDF urri bihurtzen denean sentikortasunak alde batera uzten diren atalasea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4334"/>
         <source>LODF threshold</source>
-        <translation>LODF atalasea</translation>
+        <translation type="vanished">LODF atalasea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4378"/>
         <source>Threshold under which sensitivities are ignored when the LODF is converted to sparse</source>
-        <translation>Atalasea zeinaren azpian dagoen sentsibilitateak alde batera uzten diren LODF eskasa bihurtzen denean</translation>
+        <translation type="vanished">Atalasea zeinaren azpian dagoen sentsibilitateak alde batera uzten diren LODF eskasa bihurtzen denean</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4397"/>
         <source>PTDF threshold</source>
-        <translation>PTDF atalasea</translation>
+        <translation type="vanished">PTDF atalasea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4436"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum numberof iterations to use.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Tipical values: &lt;/p&gt;&lt;p&gt;Newton Raphson: 5&lt;/p&gt;&lt;p&gt;Levenberg-Marquards: 20&lt;/p&gt;&lt;p&gt;Fast decoupled: 10&lt;/p&gt;&lt;p&gt;Others: 20&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erabili beharreko gehieneko iterazio kopurua.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Balio tipikoak: &lt;/p&gt;&lt;p&gt;Newton Raphson: 5&lt;/p&gt;&lt;p&gt;Levenberg-Marquards: 20&lt;/p&gt;&lt;p&gt;Desakoplatu azkarra: 10&lt;/p&gt;&lt;p&gt;Beste batzuk: 20&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erabili beharreko gehieneko iterazio kopurua.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Balio tipikoak: &lt;/p&gt;&lt;p&gt;Newton Raphson: 5&lt;/p&gt;&lt;p&gt;Levenberg-Marquards: 20&lt;/p&gt;&lt;p&gt;Desakoplatu azkarra: 10&lt;/p&gt;&lt;p&gt;Beste batzuk: 20&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4439"/>
         <source> iterations</source>
-        <translation> errepikapenak</translation>
+        <translation type="vanished"> errepikapenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4461"/>
         <source>Find the tolerance that best represents the load values for power flow</source>
-        <translation>Bilatu potentzia-fluxuaren karga-balioak hobekien adierazten dituen perdoitasuna</translation>
+        <translation type="vanished">Bilatu potentzia-fluxuaren karga-balioak hobekien adierazten dituen perdoitasuna</translation>
     </message>
     <message>
         <source>Find</source>
         <translation type="vanished">Aurkitu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4488"/>
         <source>Max. iterations</source>
-        <translation>Max. errepikapenak</translation>
+        <translation type="vanished">Max. errepikapenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4504"/>
         <source>General switch for generators remote voltage control</source>
-        <translation>Sorgailuentzako etengailu orokorra urrutiko tentsioaren kontrola</translation>
+        <translation type="vanished">Sorgailuentzako etengailu orokorra urrutiko tentsioaren kontrola</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4507"/>
         <source>Control remote voltage</source>
-        <translation>Kontrolatu urruneko tentsioa</translation>
+        <translation type="vanished">Kontrolatu urruneko tentsioa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4514"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If the selected method does not converge, try a list of methods that may help&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hautatutako metodoak bat egiten ez badu, saiatu lagungarri izan daitezkeen metodoen zerrenda bat&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hautatutako metodoak bat egiten ez badu, saiatu lagungarri izan daitezkeen metodoen zerrenda bat&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4517"/>
         <source>Retry with other methods</source>
-        <translation>Saiatu berriro beste metodo batzuekin</translation>
+        <translation type="vanished">Saiatu berriro beste metodo batzuekin</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4527"/>
         <source>General switch for branches tap module control</source>
-        <translation>Adarren txorrota moduluaren kontrola etengailu orokorra</translation>
+        <translation type="vanished">Adarren txorrota moduluaren kontrola etengailu orokorra</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4530"/>
         <source>Control tap module</source>
-        <translation>Kontrolatu tap modulua</translation>
+        <translation type="vanished">Kontrolatu tap modulua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4537"/>
         <source>Apply impedance tolerances</source>
-        <translation>Aplikatu inpedantzia-perdoiak</translation>
+        <translation type="vanished">Aplikatu inpedantzia-perdoiak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4544"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If active, the slack power is distributed among the generators according to their installed power &amp;quot;Snom&amp;quot;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aktibatuta badago, potentzia galga sorgailuen artean banatzen da instalatutako &quot;Snom&quot; potentziaren arabera.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aktibatuta badago, potentzia galga sorgailuen artean banatzen da instalatutako &quot;Snom&quot; potentziaren arabera.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4554"/>
         <source>If checked, the power flow solution is initialized with a linear (so called DC) power flow first</source>
-        <translation>Hautatzen bada, potentzia-fluxuaren soluzioa lehenik potentzia-fluxu lineal batekin (DC deitzen dena) hasieratzen da.</translation>
+        <translation type="vanished">Hautatzen bada, potentzia-fluxuaren soluzioa lehenik potentzia-fluxu lineal batekin (DC deitzen dena) hasieratzen da.</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4557"/>
         <source>Initialize angles</source>
-        <translation>Hasierako angeluak</translation>
+        <translation type="vanished">Hasierako angeluak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4564"/>
         <source>If active, the islands of a single node are ignored.</source>
-        <translation>Aktibo badago, nodo bakarreko uharteak ez dira aintzat hartzen.</translation>
+        <translation type="vanished">Aktibo badago, nodo bakarreko uharteak ez dira aintzat hartzen.</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4567"/>
         <source>Ignore single node islands</source>
-        <translation>Ez ikusi nodo bakarreko uharteei</translation>
+        <translation type="vanished">Ez ikusi nodo bakarreko uharteei</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4577"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If active, the Vm0 and Va0 properties of the bus objects are used to initialize the power flow simulation.&lt;/p&gt;&lt;p&gt;If you need this it is a sign of grid ill conditioning by something else like incorrect impedances of too much loading, specially reactive power that cannot be transported.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aktibo badago, bus-objektuen Vm0 eta Va0 propietateak erabiltzen dira potentzia-fluxuaren simulazioa abiarazteko.&lt;/p&gt;&lt;p&gt;Hau behar baduzu, sarearen baldintzatze txarraren seinale da, adibidez, karga gehiegiko inpedantzia okerrak, garraiatu ezin den potentzia erreaktiboa bereziki.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aktibo badago, bus-objektuen Vm0 eta Va0 propietateak erabiltzen dira potentzia-fluxuaren simulazioa abiarazteko.&lt;/p&gt;&lt;p&gt;Hau behar baduzu, sarearen baldintzatze txarraren seinale da, adibidez, karga gehiegiko inpedantzia okerrak, garraiatu ezin den potentzia erreaktiboa bereziki.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4580"/>
         <source>Use voltage guess</source>
-        <translation>Erabili tentsioa asmatzea</translation>
+        <translation type="vanished">Erabili tentsioa asmatzea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4587"/>
-        <location filename="../Main/MainWindow.ui" line="6073"/>
         <source>Add a results report in the logs</source>
-        <translation>Gehitu emaitzen txostena erregistroetan</translation>
+        <translation type="vanished">Gehitu emaitzen txostena erregistroetan</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4590"/>
-        <location filename="../Main/MainWindow.ui" line="6076"/>
         <source>Add report</source>
-        <translation>Gehitu txostena</translation>
+        <translation type="vanished">Gehitu txostena</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4597"/>
         <source>General switch for reactive power limits control</source>
-        <translation>Potentzia erreaktiboaren mugak kontrolatzeko etengailu orokorra</translation>
+        <translation type="vanished">Potentzia erreaktiboaren mugak kontrolatzeko etengailu orokorra</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4600"/>
-        <location filename="../Main/MainWindow.ui" line="5973"/>
         <source>Control Q limits</source>
-        <translation>Kontrolatu Q mugak</translation>
+        <translation type="vanished">Kontrolatu Q mugak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4607"/>
         <source>General switch for branches tap phase control</source>
-        <translation>Adarretarako etengailu orokorra</translation>
+        <translation type="vanished">Adarretarako etengailu orokorra</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4610"/>
         <source>Control tap phase</source>
-        <translation>Kontrolatu tap fasea</translation>
+        <translation type="vanished">Kontrolatu tap fasea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4617"/>
         <source>If checked, the controls are adjusted to their closest tap</source>
-        <translation>Hautatuta, kontrolak hurbilen dagoen kolpera doitzen dira</translation>
+        <translation type="vanished">Hautatuta, kontrolak hurbilen dagoen kolpera doitzen dira</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4620"/>
         <source>Orthogonalize controls</source>
-        <translation>Kontrolak ortogonalizatu</translation>
+        <translation type="vanished">Kontrolak ortogonalizatu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4627"/>
         <source>Correct the branches resistance using the temperature</source>
-        <translation>Zuzendu adarren erresistentzia tenperatura erabiliz</translation>
+        <translation type="vanished">Zuzendu adarren erresistentzia tenperatura erabiliz</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4630"/>
         <source>Apply temperature correction</source>
-        <translation>Aplikatu tenperatura zuzenketa</translation>
+        <translation type="vanished">Aplikatu tenperatura zuzenketa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4640"/>
-        <location filename="../Main/MainWindow.ui" line="5932"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Factor that multiplies each increment solution. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gehitze-soluzio bakoitza biderkatzen duen faktorea. &lt;/p&gt;&lt;p&gt;Praktikan, irtenbide arazoak moteltzeko erabiltzen da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gehitze-soluzio bakoitza biderkatzen duen faktorea. &lt;/p&gt;&lt;p&gt;Praktikan, irtenbide arazoak moteltzeko erabiltzen da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4643"/>
-        <location filename="../Main/MainWindow.ui" line="4692"/>
-        <location filename="../Main/MainWindow.ui" line="4745"/>
         <source> p.u.</source>
-        <translation> p.u.</translation>
+        <translation type="vanished"> p.u.</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4665"/>
         <source>Level of console information. 0: None, 1: some information, 2: all the information</source>
-        <translation>Kontsolaren informazio maila. 0: bat ere ez, 1: informazio batzuk, 2: informazio guztia</translation>
+        <translation type="vanished">Kontsolaren informazio maila. 0: bat ere ez, 1: informazio batzuk, 2: informazio guztia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4675"/>
-        <location filename="../Main/MainWindow.ui" line="5217"/>
-        <location filename="../Main/MainWindow.ui" line="8681"/>
         <source>Solver</source>
-        <translation>Ebazlea</translation>
+        <translation type="vanished">Ebazlea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4682"/>
-        <location filename="../Main/MainWindow.ui" line="5957"/>
         <source>Trust radius</source>
-        <translation>Konfiantza-erradioa</translation>
+        <translation type="vanished">Konfiantza-erradioa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4689"/>
-        <location filename="../Main/MainWindow.ui" line="5345"/>
-        <location filename="../Main/MainWindow.ui" line="5891"/>
-        <location filename="../Main/MainWindow.ui" line="8160"/>
-        <location filename="../Main/MainWindow.ui" line="8584"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Metodoaren errore-tolerantzia&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Metodoaren errore-tolerantzia&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4695"/>
-        <location filename="../Main/MainWindow.ui" line="4748"/>
-        <location filename="../Main/MainWindow.ui" line="5348"/>
-        <location filename="../Main/MainWindow.ui" line="5894"/>
-        <location filename="../Main/MainWindow.ui" line="8163"/>
-        <location filename="../Main/MainWindow.ui" line="8587"/>
-        <location filename="../Main/MainWindow.ui" line="10119"/>
-        <location filename="../Main/MainWindow.ui" line="10381"/>
         <source>1e-</source>
-        <translation>1e-</translation>
+        <translation type="vanished">1e-</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4721"/>
         <source>Verbosity</source>
-        <translation>Hitzezkotasuna</translation>
+        <translation type="vanished">Hitzezkotasuna</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4728"/>
-        <location filename="../Main/MainWindow.ui" line="5325"/>
-        <location filename="../Main/MainWindow.ui" line="5878"/>
-        <location filename="../Main/MainWindow.ui" line="8240"/>
-        <location filename="../Main/MainWindow.ui" line="8623"/>
         <source>Tolerance</source>
-        <translation>Tolerantzia</translation>
+        <translation type="vanished">Tolerantzia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4735"/>
         <source>Controls apply after</source>
-        <translation>Kontrolak ondoren aplikatzen dira</translation>
+        <translation type="vanished">Kontrolak ondoren aplikatzen dira</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4742"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;VeraGrid does not have an &amp;quot;outer loop&amp;quot;&lt;br/&gt;Instead, in iterative numerical methods (Newton-Raphson, Levenberg-Marquardt, Powell Dog Leg) the controls apply after a certain error threshold has been reached.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;VeraGrid ez du &quot;kanpoko begizta&quot;rik&lt;br/&gt;Horren ordez, zenbakizko metodo iteratiboetan (Newton-Raphson, Levenberg-Marquardt, Powell Dog Leg) kontrolak errore-atalase jakin bat lortu ondoren aplikatzen dira.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;VeraGrid ez du &quot;kanpoko begizta&quot;rik&lt;br/&gt;Horren ordez, zenbakizko metodo iteratiboetan (Newton-Raphson, Levenberg-Marquardt, Powell Dog Leg) kontrolak errore-atalase jakin bat lortu ondoren aplikatzen dira.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4768"/>
+        <source>Filter contingencies by</source>
+        <translation type="vanished">Kontingentziaak filtrodatu</translation>
+    </message>
+    <message>
+        <source>Contingency power flow</source>
+        <translation type="vanished">Kontingentzia potentziaren urak</translation>
+    </message>
+    <message>
+        <source>Base power flow</source>
+        <translation type="vanished">Bate potentziaren urak</translation>
+    </message>
+    <message>
         <source>Continuation power flow settings</source>
-        <translation>Jarraipen-potentzia-fluxuaren ezarpenak</translation>
+        <translation type="vanished">Jarraipen-potentzia-fluxuaren ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4775"/>
         <source>Cpf</source>
-        <translation>Cpf</translation>
+        <translation type="vanished">Cpf</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4778"/>
         <source>Continuation power flow related settings</source>
-        <translation>Jarraitzeko potentzia-fluxuaren inguruko ezarpenak</translation>
+        <translation type="vanished">Jarraitzeko potentzia-fluxuaren inguruko ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4809"/>
         <source>Stop at</source>
-        <translation>Gelditu</translation>
+        <translation type="vanished">Gelditu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4816"/>
         <source>Refer to the NTC areas (Linear tab)</source>
-        <translation>Ikusi NTC eremuak (Fitxa lineala)</translation>
+        <translation type="vanished">Ikusi NTC eremuak (Fitxa lineala)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4896"/>
         <source>Now</source>
-        <translation>Orain</translation>
+        <translation type="vanished">Orain</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4903"/>
         <source>Use departure and target points from time series</source>
-        <translation>Erabili denbora serieetako irteera eta helburu puntuak</translation>
+        <translation type="vanished">Erabili denbora serieetako irteera eta helburu puntuak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4913"/>
         <source>Available transfer capacity</source>
-        <translation>Eskuragarri dagoen transferentzia-ahalmena</translation>
+        <translation type="vanished">Eskuragarri dagoen transferentzia-ahalmena</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4927"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lambda factor&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lambda faktorea&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lambda faktorea&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4934"/>
-        <location filename="../Main/MainWindow.ui" line="5130"/>
         <source>Max. Iterations</source>
-        <translation>Max. Iterazioak</translation>
+        <translation type="vanished">Max. Iterazioak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4941"/>
         <source>Target</source>
-        <translation>Helburua</translation>
+        <translation type="vanished">Helburua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5043"/>
-        <location filename="../Main/MainWindow.ui" line="11569"/>
+        <location filename="../Main/MainWindow.ui" line="511"/>
         <source>Continuation power flow</source>
         <translation>Jarraipen-potentzia-fluxua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5061"/>
         <source>Simulation mode</source>
-        <translation>Simulazio modua</translation>
+        <translation type="vanished">Simulazio modua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5068"/>
         <source>Increase system loading</source>
-        <translation>Sistemaren karga handitu</translation>
+        <translation type="vanished">Sistemaren karga handitu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5112"/>
         <source>SE</source>
-        <translation>SE</translation>
+        <translation type="vanished">SE</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5140"/>
         <source>Observability analysis</source>
-        <translation>Behagarritasunaren azterketa</translation>
+        <translation type="vanished">Behagarritasunaren azterketa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5210"/>
         <source>Fixed slack</source>
-        <translation>Altxaketa konpondua</translation>
+        <translation type="vanished">Altxaketa konpondua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5312"/>
-        <location filename="../Main/MainWindow.ui" line="12907"/>
+        <location filename="../Main/MainWindow.ui" line="1603"/>
         <source>State estimation</source>
         <translation>Estatuaren estimazioa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5364"/>
         <source>Prefer correct</source>
-        <translation>Nahiago zuzena</translation>
+        <translation type="vanished">Nahiago zuzena</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5371"/>
         <source>Add pseudo measurements</source>
-        <translation>Gehitu sasi-neurriak</translation>
+        <translation type="vanished">Gehitu sasi-neurriak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5378"/>
         <source>Measurements profiling</source>
-        <translation>Neurketen profila</translation>
+        <translation type="vanished">Neurketen profila</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5402"/>
-        <location filename="../Main/MainWindow.ui" line="5412"/>
         <source>Optimal power flow settings</source>
-        <translation>Potentzia-fluxuaren ezarpen optimoak</translation>
+        <translation type="vanished">Potentzia-fluxuaren ezarpen optimoak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5409"/>
         <source>Opf</source>
-        <translation>Opf</translation>
+        <translation type="vanished">Opf</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5424"/>
         <source>Linear settings</source>
-        <translation>Ezarpen linealak</translation>
+        <translation type="vanished">Ezarpen linealak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5560"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the time grouping to possibly shorten the solution time.&lt;/p&gt;&lt;p&gt;This splits the time series by week, month, etc. and the subproblems are solved sequentially.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aukeratu denbora-taldekatzea irtenbide-denbora agian laburtzeko.&lt;/p&gt;&lt;p&gt;Honek denbora-seriea aste, hilabete eta abarren arabera banatzen du eta azpiarazoak sekuentzialki ebazten dira.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aukeratu denbora-taldekatzea irtenbide-denbora agian laburtzeko.&lt;/p&gt;&lt;p&gt;Honek denbora-seriea aste, hilabete eta abarren arabera banatzen du eta azpiarazoak sekuentzialki ebazten dira.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5594"/>
         <source>Consider per-area generation spinning reserve</source>
-        <translation>Demagun eremu bakoitzeko belaunaldiko spinning-erreserba</translation>
+        <translation type="vanished">Demagun eremu bakoitzeko belaunaldiko spinning-erreserba</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5597"/>
         <source>Spinning reserve</source>
-        <translation>Spinning erreserba</translation>
+        <translation type="vanished">Spinning erreserba</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5709"/>
         <source>Instead of using the generation, loads cost for dispatching, use the GLSK (Generation, Load Shift Keys)</source>
-        <translation>Sorkuntza erabili beharrean, kargak bidaltzeko kostua, erabili GLSK (Generation, Load Shift Keys)</translation>
+        <translation type="vanished">Sorkuntza erabili beharrean, kargak bidaltzeko kostua, erabili GLSK (Generation, Load Shift Keys)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5712"/>
         <source>Use GSLK as costs</source>
-        <translation>Erabili GSLK kostu gisa</translation>
+        <translation type="vanished">Erabili GSLK kostu gisa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5475"/>
         <source>MIP framework</source>
-        <translation>MIP esparrua</translation>
+        <translation type="vanished">MIP esparrua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5693"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked, the generation costs will use the quadratic coefficients cost, which will trigger a more complex formulation to approximate the quadratic thermal generation curve. Otherwise a linear model is used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aukeratuta badago, sorkuntza-kostuek koefiziente kuadratikoen kostua erabiliko dute, eta horrek formulazio konplexuago bat aktibatuko du sorkuntza termikoaren kurba kuadratikoa hurbiltzeko. Bestela, eredu lineal bat erabiliko da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aukeratuta badago, sorkuntza-kostuek koefiziente kuadratikoen kostua erabiliko dute, eta horrek formulazio konplexuago bat aktibatuko du sorkuntza termikoaren kurba kuadratikoa hurbiltzeko. Bestela, eredu lineal bat erabiliko da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5696"/>
         <source>Use quadratic costs</source>
-        <translation>Erabili kostu kuadratikoak</translation>
+        <translation type="vanished">Erabili kostu kuadratikoak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5521"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the zonal grouping.&lt;br/&gt;When All (Copper plate) is selected, the branch restrictions are ignored&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aukeratu zonakako taldekatzea.&lt;br/&gt;Guztiak (Kobrezko plaka) hautatzen denean, adar-murrizketak ez dira aintzat hartzen&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aukeratu zonakako taldekatzea.&lt;br/&gt;Guztiak (Kobrezko plaka) hautatzen denean, adar-murrizketak ez dira aintzat hartzen&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5534"/>
         <source>Choose the external mixed integer framework</source>
-        <translation>Aukeratu kanpoko zenbaki oso mistoen esparrua</translation>
+        <translation type="vanished">Aukeratu kanpoko zenbaki oso mistoen esparrua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5501"/>
         <source>Time grouping</source>
-        <translation>Denbora taldekatzea</translation>
+        <translation type="vanished">Denbora taldekatzea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5610"/>
         <source>Consider generation minimum up/down time</source>
-        <translation>Kontuan hartu belaunaldiaren gutxieneko gora-behera denbora</translation>
+        <translation type="vanished">Kontuan hartu belaunaldiaren gutxieneko gora-behera denbora</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5613"/>
         <source>Consider min up/down time</source>
-        <translation>Kontuan hartu gora/behera denbora minimoa</translation>
+        <translation type="vanished">Kontuan hartu gora/behera denbora minimoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5725"/>
         <source>When checked, the branch losses will be aproximated by a factor r * rate / (V^2)</source>
-        <translation>Egiaztatuta, adar-galerak r * tasa / (V^2) faktore baten bidez hurbilduko dira.</translation>
+        <translation type="vanished">Egiaztatuta, adar-galerak r * tasa / (V^2) faktore baten bidez hurbilduko dira.</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5728"/>
         <source>Approximate losses</source>
-        <translation>Gutxi gorabeherako galerak</translation>
+        <translation type="vanished">Gutxi gorabeherako galerak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5449"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select how the generation dispatch should behave&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hautatu belaunaldien bidalketak nola jokatu behar duen&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hautatu belaunaldien bidalketak nola jokatu behar duen&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5680"/>
         <source>Contingency tolerance</source>
-        <translation>Kontingentzia-tolerantzia</translation>
+        <translation type="vanished">Kontingentzia-tolerantzia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5642"/>
         <source>LODF matrix tolerance choosing contingencies</source>
-        <translation>LODF matrizearen tolerantzia kontingentziak aukeratzerakoan</translation>
+        <translation type="vanished">LODF matrizearen tolerantzia kontingentziak aukeratzerakoan</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5626"/>
         <source>Consider the contingencies when dispatching</source>
-        <translation>Kontuan izan kontingentziak bidaltzean</translation>
+        <translation type="vanished">Kontuan izan kontingentziak bidaltzean</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5629"/>
         <source>Compute contingencies</source>
-        <translation>Kontingentziak kalkulatu</translation>
+        <translation type="vanished">Kontingentziak kalkulatu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5757"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The program will save the MIP formulation and be displayed in the text tab of the results&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Programak MIP formulazioa gordeko du eta emaitzen testu fitxan bistaratuko da&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Programak MIP formulazioa gordeko du eta emaitzen testu fitxan bistaratuko da&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5760"/>
         <source>Report MIP formulation</source>
-        <translation>MIP formulazioa txostena</translation>
+        <translation type="vanished">MIP formulazioa txostena</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5741"/>
         <source>Fix infeasible problems and rey with the relaxed problem. Applies to OPF and NTC</source>
-        <translation>Arazo bideraezinak konpondu eta arazo lasaiarekin rey. OPF eta NTC-i aplikatzen zaie</translation>
+        <translation type="vanished">Arazo bideraezinak konpondu eta arazo lasaiarekin rey. OPF eta NTC-i aplikatzen zaie</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5744"/>
         <source>Fix infeasibilities and retry</source>
-        <translation>Konpondu bideraezintasunak eta saiatu berriro</translation>
+        <translation type="vanished">Konpondu bideraezintasunak eta saiatu berriro</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5664"/>
         <source>Consider generation ramps</source>
-        <translation>Kontuan izan belaunaldi-arrapalak</translation>
+        <translation type="vanished">Kontuan izan belaunaldi-arrapalak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5667"/>
         <source>Consider ramps</source>
-        <translation>Demagun arrapalak</translation>
+        <translation type="vanished">Demagun arrapalak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5462"/>
         <source>Dispatch mode</source>
-        <translation>Bidalketa modua</translation>
+        <translation type="vanished">Bidalketa modua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5488"/>
         <source>Choose the external mixed integer programming solver</source>
-        <translation>Aukeratu kanpoko zenbaki oso mistoen programazio-ebazlea</translation>
+        <translation type="vanished">Aukeratu kanpoko zenbaki oso mistoen programazio-ebazlea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5436"/>
         <source>Zone grouping</source>
-        <translation>Zona taldekatzea</translation>
+        <translation type="vanished">Zona taldekatzea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="354"/>
         <source>Tree of available diagrams and categories</source>
-        <translation>Diagramak eta kategoriak dauden arrautak</translation>
+        <translation type="vanished">Diagramak eta kategoriak dauden arrautak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4411"/>
+        <source>Scenario selection</source>
+        <translation type="vanished">Senarioak aukeratzea</translation>
+    </message>
+    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, the PTDF will be computed using the Jacobian matricex instead of the Susceptance matrices, hence taking into account the initial voltage&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Markatuta baditu, PTDF-a Susceptance matricetarako ordez Jacobian matricex-a erabiliz kalkulatuko da, beraz inguruko talti altzaria kontuan hartuz.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Markatuta baditu, PTDF-a Susceptance matricetarako ordez Jacobian matricex-a erabiliz kalkulatuko da, beraz inguruko talti altzaria kontuan hartuz.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4414"/>
         <source>Use Jacobian based PTDF</source>
-        <translation>Jacobian-ean oinarritutako PTDF-a erabili</translation>
+        <translation type="vanished">Jacobian-ean oinarritutako PTDF-a erabili</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5779"/>
         <source>Nonlinear settings</source>
-        <translation>Ezarpen ez-linealak</translation>
+        <translation type="vanished">Ezarpen ez-linealak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5804"/>
         <source>Interior point solver maximum number of iterations</source>
-        <translation>Barruko puntu ebatzailea gehienezko iterazio-kopurua</translation>
+        <translation type="vanished">Barruko puntu ebatzailea gehienezko iterazio-kopurua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5807"/>
         <source>Iterations</source>
-        <translation>Iterazioak</translation>
+        <translation type="vanished">Iterazioak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5820"/>
         <source>Initialize the interior point OPF with the power flow solution</source>
-        <translation>Hasieratu barruko puntua OPF potentzia-fluxuaren soluzioarekin</translation>
+        <translation type="vanished">Hasieratu barruko puntua OPF potentzia-fluxuaren soluzioarekin</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5823"/>
         <source>Initialize with power flow</source>
-        <translation>Hasieratu potentzia-fluxuarekin</translation>
+        <translation type="vanished">Hasieratu potentzia-fluxuarekin</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5846"/>
         <source>Number of iterations of the method</source>
-        <translation>Metodoaren iterazio kopurua</translation>
+        <translation type="vanished">Metodoaren iterazio kopurua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5875"/>
         <source>Interior point solver tolerance</source>
-        <translation>Barruko puntu ebazteko tolerantzia</translation>
+        <translation type="vanished">Barruko puntu ebazteko tolerantzia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5916"/>
         <source>Interior point solver method</source>
-        <translation>Barruko puntuak ebazteko metodoa</translation>
+        <translation type="vanished">Barruko puntuak ebazteko metodoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5919"/>
         <source>IPS method</source>
-        <translation>IPS metodoa</translation>
+        <translation type="vanished">IPS metodoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5954"/>
         <source>Interior point trust radius</source>
-        <translation>Barne-puntuaren konfiantza-erradioa</translation>
+        <translation type="vanished">Barne-puntuaren konfiantza-erradioa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5970"/>
         <source>General switch for reactive power limits control in the nonlinear optimal power flow</source>
-        <translation>Potentzia erreaktiboaren mugak kontrolatzeko etengailu orokorra potentzia-fluxu optimo ez-linealean</translation>
+        <translation type="vanished">Potentzia erreaktiboaren mugak kontrolatzeko etengailu orokorra potentzia-fluxu optimo ez-linealean</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6001"/>
         <source>Verbosity level</source>
-        <translation>Hitzezkotasun maila</translation>
+        <translation type="vanished">Hitzezkotasun maila</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6014"/>
-        <location filename="../Main/MainWindow.ui" line="6290"/>
         <source>Skip generation limits</source>
-        <translation>Saltatu belaunaldien mugak</translation>
+        <translation type="vanished">Saltatu belaunaldien mugak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6027"/>
         <source>Verbose</source>
-        <translation>Hitzezkoa</translation>
+        <translation type="vanished">Hitzezkoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6047"/>
         <source>Choose the optimal power flow method</source>
-        <translation>Aukeratu potentzia-fluxuaren metodo optimoa</translation>
+        <translation type="vanished">Aukeratu potentzia-fluxuaren metodo optimoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6060"/>
-        <location filename="../Main/MainWindow.ui" line="6947"/>
-        <location filename="../Main/MainWindow.ui" line="9172"/>
-        <location filename="../Main/MainWindow.ui" line="10077"/>
-        <location filename="../Main/MainWindow.ui" line="10142"/>
         <source>Method</source>
-        <translation>Metodoa</translation>
+        <translation type="vanished">Metodoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6229"/>
         <source>Optimal Power Flow</source>
-        <translation>Potentzia-fluxu optimoa</translation>
+        <translation type="vanished">Potentzia-fluxu optimoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6240"/>
+        <source>Stochastic Dual Dynamic Programming settings</source>
+        <translation type="vanished">Programazio Dinamiko Zahkarazko Zahkarazko Duala Stokastiko ingurunea</translation>
+    </message>
+    <message>
+        <source>Sddp</source>
+        <translation type="vanished">Sddp</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1867"/>
+        <source>Stochastic Dual Dynamic Programming (SDDP)</source>
+        <translation>Programazio Dinamiko Zahkarazko Zahkarazko Duala Stokastiko (SDDP)</translation>
+    </message>
+    <message>
+        <source>Stage and solver settings</source>
+        <translation type="vanished">Etape eta erresolutzaile ingurunea</translation>
+    </message>
+    <message>
+        <source>Calendar stage grouping (Daily, Weekly, Monthly, Hourly, or NoGrouping)</source>
+        <translation type="vanished">Etapeko bilerak dendogragatzeko (Eguzko, Asteartea, Hiruarka, Orduko, edo Dendogragatzea Ez)</translation>
+    </message>
+    <message>
+        <source>Stage length (0=Auto)</source>
+        <translation type="vanished">Etapeko iraunkorra (0=Auto)</translation>
+    </message>
+    <message>
+        <source>Fixed number of time steps per stage (0 uses Time grouping above)</source>
+        <translation type="vanished">Etapeko eginkako orduko neurri zeharko kopurua (0=Ingurunea gaineko Iraulak erabiltzen ditu)</translation>
+    </message>
+    <message>
+        <source> steps</source>
+        <translation type="vanished">orduak</translation>
+    </message>
+    <message>
+        <source>Network nodal/zonal representation for stage subproblems</source>
+        <translation type="vanished">Etapeko azken-problemaetako reteko nodalo/zonaren araberaegoak</translation>
+    </message>
+    <message>
+        <source>Select how the generation dispatch should behave inside each SDDP stage</source>
+        <translation type="vanished">Autokatalerak jokatu behar duen moduak aukeratu SDDP etape bakoitzean</translation>
+    </message>
+    <message>
+        <source>Inject learned SDDP Benders cuts into the terminal step of OPF Time Series runs</source>
+        <translation type="vanished">SDDP Benders zutak azternatuak OPF Iraulko Seriearen aurretako etapean arteko</translation>
+    </message>
+    <message>
+        <source>Use SDDP cuts in OPF TS</source>
+        <translation type="vanished">SDDP zutak erabiltzea OPF TS-an</translation>
+    </message>
+    <message>
+        <source>OPF cut stage</source>
+        <translation type="vanished">Etapeko zutak OPF</translation>
+    </message>
+    <message>
+        <source>Stage index whose learned Benders cuts are injected into OPF Time Series</source>
+        <translation type="vanished">Etapeko indizea, Benders zutak azternatuak OPF Iraulko Seriearen arteko</translation>
+    </message>
+    <message>
+        <source>Export learned SDDP Benders cuts to a JSON file</source>
+        <translation type="vanished">Azternatutako SDDP Benders zutak JSON arreta batean exportatu</translation>
+    </message>
+    <message>
+        <source>Export cuts...</source>
+        <translation type="vanished">Zutak exportatu...</translation>
+    </message>
+    <message>
+        <source>Import SDDP Benders cuts from a JSON file for warm-starting SDDP or OPF TS</source>
+        <translation type="vanished">SDDP edo OPF TS-an azternatzeko SDDP Benders zutak JSON arreta batean importatu</translation>
+    </message>
+    <message>
+        <source>Import cuts...</source>
+        <translation type="vanished">Zutak importatu...</translation>
+    </message>
+    <message>
+        <source>PAR(p) scenarios</source>
+        <translation type="vanished">Senarioak PAR(p)</translation>
+    </message>
+    <message>
+        <source>Number of hydrological inflow regimes to generate with the PAR(p) generator</source>
+        <translation type="vanished">PAR(p) generoatzailearekin sortzeko hidrologiko inguruneen kopurua</translation>
+    </message>
+    <message>
+        <source>Fit a Periodic Autoregressive PAR(p) model to reservoir inflows and generate stochastic scenarios</source>
+        <translation type="vanished">Modelo Periodiko Autoregresibo PAR(p) batekin egokitu eta senario stokastikoak sortu</translation>
+    </message>
+    <message>
+        <source>Generate PAR(p) inflow scenarios</source>
+        <translation type="vanished">PAR(p) ingurune senarioak sortu</translation>
+    </message>
+    <message>
+        <source>Algorithm and convergence</source>
+        <translation type="vanished">Algoritmoa eta konvergencia</translation>
+    </message>
+    <message>
+        <source>Max iterations</source>
+        <translation type="vanished">Iterazio handiena</translation>
+    </message>
+    <message>
+        <source>Maximum number of forward-backward SDDP iterations</source>
+        <translation type="vanished">SDDP iterazio aurrera-atarikoko handiena</translation>
+    </message>
+    <message>
+        <source>Forward samples</source>
+        <translation type="vanished">Aurrerako amostrak</translation>
+    </message>
+    <message>
+        <source>Number of Monte Carlo scenario paths sampled per forward pass</source>
+        <translation type="vanished">Aurrerako pasu bakoitzeko Monte Carlo senario-bidezko amostrak sortutako kopurua</translation>
+    </message>
+    <message>
+        <source>Convergence tol.</source>
+        <translation type="vanished">Tol. konvergencia</translation>
+    </message>
+    <message>
+        <source>Relative convergence tolerance on lower bound stabilization</source>
+        <translation type="vanished">Baterriaren balioaren stabilizazioanako konvergencia toleranzia relatii</translation>
+    </message>
+    <message>
+        <source>Discount factor (γ)</source>
+        <translation type="vanished">Faktoreko dezakartza (γ)</translation>
+    </message>
+    <message>
+        <source>Per-stage discount factor γ in (0, 1]</source>
+        <translation type="vanished">Etapeko faktoreko dezakartza γ (0, 1] artean</translation>
+    </message>
+    <message>
+        <source>Random seed</source>
+        <translation type="vanished">Zure seeda</translation>
+    </message>
+    <message>
+        <source>Random number generator seed for reproducible Monte Carlo sampling</source>
+        <translation type="vanished">Monte Carlo amostrak reproduktiboak sortzeko zenbaterraren generoatzailearen seeda</translation>
+    </message>
+    <message>
+        <source>Risk, boundary and cut pruning</source>
+        <translation type="vanished">Arrisku, frontera eta zutak zutzea</translation>
+    </message>
+    <message>
+        <source>Multiverse</source>
+        <translation type="vanished">Multiversu</translation>
+    </message>
+    <message>
+        <source>Results variations</source>
+        <translation type="vanished">Egutabeak</translation>
+    </message>
+    <message>
+        <source>Protections</source>
+        <translation type="vanished">Babearazpenak</translation>
+    </message>
+    <message>
+        <source>Select a case or report to inspect its results</source>
+        <translation type="vanished">Kasua edo raportera izulkartzeko aukeratu</translation>
+    </message>
+    <message>
+        <source>Save plot as PNG or SVG</source>
+        <translation type="vanished">Zurbilak PNG edo SVG-dik jartzeko</translation>
+    </message>
+    <message>
+        <source>Reset zoom and show the full plot</source>
+        <translation type="vanished">Zoom-a beresanitu eta zurbil osoa erakustea</translation>
+    </message>
+    <message>
+        <source>Details of the selected protection result</source>
+        <translation type="vanished">Aukeratu babes-errendimenduaren ayrıntakuak</translation>
+    </message>
+    <message>
+        <source>Risk aversion (λ)</source>
+        <translation type="vanished">Arriskuaren ez-desehunak (λ)</translation>
+    </message>
+    <message>
+        <source>Weight λ in [0, 1] blending Risk-Neutral expectation (0) and CVaR_α (1)</source>
+        <translation type="vanished">Arrisku-Neutral esperoak (0) eta CVaR_α (1) zendaratzen duen λ pisua [0, 1] artean</translation>
+    </message>
+    <message>
+        <source>CVaR quantile (α)</source>
+        <translation type="vanished">CVaR kantila (α)</translation>
+    </message>
+    <message>
+        <source>Tail probability quantile α in (0, 1] for Conditional Value-at-Risk</source>
+        <translation type="vanished">Tail probability kantila α (0, 1] artean Kondizionante Balio-Arriskuaren (CVaR)</translation>
+    </message>
+    <message>
+        <source>Terminal water value</source>
+        <translation type="vanished">Ureko balio terminala</translation>
+    </message>
+    <message>
+        <source>Marginal terminal water value slope appended after the final stage</source>
+        <translation type="vanished">Etape azkenaren ondoren gehitutako ureko balio terminalaren zehpatak</translation>
+    </message>
+    <message>
+        <source> LP/m3</source>
+        <translation type="vanished">LP/m3</translation>
+    </message>
+    <message>
+        <source>Terminal battery value</source>
+        <translation type="vanished">Baltea terminaleko altzaria</translation>
+    </message>
+    <message>
+        <source>Marginal terminal battery energy value slope appended after the final stage</source>
+        <translation type="vanished">Baltea terminaleko energia altzariaren balorrak, azpian dagoen altzaria</translation>
+    </message>
+    <message>
+        <source> curr/MWh</source>
+        <translation type="vanished">curr/MWh</translation>
+    </message>
+    <message>
+        <source>Max cuts/stage (0=All)</source>
+        <translation type="vanished">Max cuts/etapa (0=Bako)</translation>
+    </message>
+    <message>
+        <source>Maximum number of Benders cuts retained per stage after pruning (0 keeps all non-dominated cuts)</source>
+        <translation type="vanished">Pruning-etik dagoen etapa bakoitzako Benders cuts kopurua handiena (0-ak dominatuta ez dagoen bakoa mantentzen du)</translation>
+    </message>
+    <message>
+        <source>Wrap Stage-0 storage subgradients around to the final stage to prevent end-of-horizon storage depletion</source>
+        <translation type="vanished">Etapa-0-ko gordeleko subgradientak azpian dagoen etapara eramangoak, orizzontzaren amaierako gordeleko morrena eragozera</translation>
+    </message>
+    <message>
+        <source>Cyclic horizon</source>
+        <translation type="vanished">Orizontza ziklotikoa</translation>
+    </message>
+    <message>
+        <source>Periodically prune dominated Benders cuts across visited trial states</source>
+        <translation type="vanished">Benders cuts dominatuta dagoenak, ikusitako egoeraak guztietan periodikoki zurginatzea</translation>
+    </message>
+    <message>
+        <source>Prune dominated cuts</source>
+        <translation type="vanished">Zurginatzea dominatuta dagoen cutsak</translation>
+    </message>
+    <message>
         <source>Net transfer capacity settings</source>
-        <translation>Transferentzia garbiaren ahalmenaren ezarpenak</translation>
+        <translation type="vanished">Transferentzia garbiaren ahalmenaren ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6247"/>
         <source>Ntc</source>
-        <translation>Ntc</translation>
+        <translation type="vanished">Ntc</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6250"/>
         <source>Network transfer capacity related settings</source>
-        <translation>Sarearen transferentzia-ahalmena erlazionatutako ezarpenak</translation>
+        <translation type="vanished">Sarearen transferentzia-ahalmena erlazionatutako ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6261"/>
         <source>Optimization</source>
-        <translation>Optimizazioa</translation>
+        <translation type="vanished">Optimizazioa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6272"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This criteria springs from the ACER (Agency for the Cooperation for Energy Regulators).&lt;/p&gt;&lt;p&gt;It determines that a branch is only relevant to be considered in a NTC calculation if the flow due to the exchange is over a percentage (70%) &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;A branch is monitored only if:&lt;/p&gt;&lt;p&gt;(branch_rate * 70%) / branch_alpha &amp;lt;= total exchange rating&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Irizpide hori ACERren (Energia Arautzaileen Lankidetzarako Agentzia) sortzen da.&lt;/p&gt;&lt;p&gt;Zehazten du adar bat garrantzitsua dela NTC kalkulu batean kontuan hartzeko, trukearen ondoriozko fluxua ehuneko bat (% 70) baino gehiagokoa bada. &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Sukurtsal bat kontrolatzen da soilik:&lt;/p&gt;&lt;p&gt;(branch_tasa * % 70 / branch_alpha &lt;= truke-balorazio osoa&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Irizpide hori ACERren (Energia Arautzaileen Lankidetzarako Agentzia) sortzen da.&lt;/p&gt;&lt;p&gt;Zehazten du adar bat garrantzitsua dela NTC kalkulu batean kontuan hartzeko, trukearen ondoriozko fluxua ehuneko bat (% 70) baino gehiagokoa bada. &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Sukurtsal bat kontrolatzen da soilik:&lt;/p&gt;&lt;p&gt;(branch_tasa * % 70 / branch_alpha &lt;= truke-balorazio osoa&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6275"/>
         <source>Branch rating contribution (ACER)</source>
-        <translation>Sukurtsalaren balorazio-ekarpena (ACER)</translation>
+        <translation type="vanished">Sukurtsalaren balorazio-ekarpena (ACER)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6287"/>
         <source>If activated, the generation limits are not considered</source>
-        <translation>Aktibatzen bada, sorkuntza-mugak ez dira kontuan hartzen</translation>
+        <translation type="vanished">Aktibatzen bada, sorkuntza-mugak ez dira kontuan hartzen</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6305"/>
-        <location filename="../Main/MainWindow.ui" line="7645"/>
         <source> MW</source>
-        <translation> MW</translation>
+        <translation type="vanished"> MW</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6329"/>
         <source>If checked, the NTC optimization will use the system declared contingencies</source>
-        <translation>Hautatzen bada, NTC optimizazioak sistemaren deklaratutako kontingentziak erabiliko ditu</translation>
+        <translation type="vanished">Hautatzen bada, NTC optimizazioak sistemaren deklaratutako kontingentziak erabiliko ditu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6332"/>
         <source>Consider constingencies</source>
-        <translation>Kontuan izan kontingentziak</translation>
+        <translation type="vanished">Kontuan izan kontingentziak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6344"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A branch is monitored solely based on its contribution to the inter-area excahge sensitivity. Therefore a branch is selected if it&apos;s alpha value is greater than the set alpha %&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sukurtsal bat eremuen arteko truke-sentsibilitateari egindako ekarpenaren arabera soilik kontrolatzen da. Beraz, adar bat hautatzen da bere alfa balioa ezarritako alfa % baino handiagoa bada&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sukurtsal bat eremuen arteko truke-sentsibilitateari egindako ekarpenaren arabera soilik kontrolatzen da. Beraz, adar bat hautatzen da bere alfa balioa ezarritako alfa % baino handiagoa bada&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6347"/>
         <source>Branch exchange sensitivity (α)</source>
-        <translation>Adarren truke-sentsibilitatea (α)</translation>
+        <translation type="vanished">Adarren truke-sentsibilitatea (α)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6362"/>
-        <location filename="../Main/MainWindow.ui" line="6512"/>
-        <location filename="../Main/MainWindow.ui" line="6611"/>
         <source>%</source>
-        <translation>%</translation>
+        <translation type="vanished">%</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6445"/>
         <source>Determine the branches that enter the optimization</source>
-        <translation>Optimizazioan sartzen diren adarrak zehaztu</translation>
+        <translation type="vanished">Optimizazioan sartzen diren adarrak zehaztu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6448"/>
         <source>Branch monitoring selection criteria</source>
-        <translation>Sukurtsalen jarraipenaren hautaketa-irizpideak</translation>
+        <translation type="vanished">Sukurtsalen jarraipenaren hautaketa-irizpideak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6497"/>
-        <location filename="../Main/MainWindow.ui" line="7566"/>
-        <location filename="../Main/MainWindow.ui" line="13042"/>
-        <location filename="../Main/MainWindow.ui" line="13069"/>
+        <location filename="../Main/MainWindow.ui" line="1657"/>
+        <location filename="../Main/MainWindow.ui" line="1684"/>
         <source>Contingencies</source>
         <translation>Kontingentziak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6509"/>
         <source>Minimum exchange contribution (Alpha)</source>
-        <translation>Gutxieneko truke-ekarpena (Alpha)</translation>
+        <translation type="vanished">Gutxieneko truke-ekarpena (Alpha)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6530"/>
-        <location filename="../Main/MainWindow.ui" line="6533"/>
         <source>Transmission reliability margin (TRM)</source>
-        <translation>Transmisioaren fidagarritasun-marjina (TRM)</translation>
+        <translation type="vanished">Transmisioaren fidagarritasun-marjina (TRM)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6545"/>
         <source>More strict NTC Formulation: No slacks of any type and specific monitoring criteria</source>
-        <translation>NTC formulazio zorrotzagoa: ez dago inolako galtzarik eta jarraipen irizpide zehatzik</translation>
+        <translation type="vanished">NTC formulazio zorrotzagoa: ez dago inolako galtzarik eta jarraipen irizpide zehatzik</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6548"/>
         <source>Strict formulation</source>
-        <translation>Formulazio zorrotza</translation>
+        <translation type="vanished">Formulazio zorrotza</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6563"/>
-        <location filename="../Main/MainWindow.ui" line="6897"/>
         <source>General</source>
-        <translation>Orokorra</translation>
+        <translation type="vanished">Orokorra</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6587"/>
         <source>Loading threshold to report</source>
-        <translation>Salatzeko atalasea kargatzen</translation>
+        <translation type="vanished">Salatzeko atalasea kargatzen</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6599"/>
         <source>Transfer method</source>
-        <translation>Transferentzia metodoa</translation>
+        <translation type="vanished">Transferentzia metodoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6729"/>
         <source>Linear</source>
-        <translation>Lineala</translation>
+        <translation type="vanished">Lineala</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6746"/>
         <source>Transfer sensitivity threshold</source>
-        <translation>Transferitu sentikortasun-atalasea</translation>
+        <translation type="vanished">Transferitu sentikortasun-atalasea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6758"/>
         <source>n-1 sensibility consideration</source>
-        <translation>n-1 sentsibilitatea kontuan hartzea</translation>
+        <translation type="vanished">n-1 sentsibilitatea kontuan hartzea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6786"/>
         <source>Threshold used to discard insensitive branches</source>
-        <translation>Adarrak ez-sentsigarriak baztertzeko erabiltzen den atalasea</translation>
+        <translation type="vanished">Adarrak ez-sentsigarriak baztertzeko erabiltzen den atalasea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6810"/>
         <source>Use existing power flow values for the contingency initialization in the net transfer capacity and contingency simulations</source>
-        <translation>Erabili lehendik dauden potentzia-fluxuaren balioak kontingentziaren hasierarako transferentzia-ahalmen garbian eta kontingentzia-simulazioetan</translation>
+        <translation type="vanished">Erabili lehendik dauden potentzia-fluxuaren balioak kontingentziaren hasierarako transferentzia-ahalmen garbian eta kontingentzia-simulazioetan</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6813"/>
         <source>Use power flow values for initialization</source>
-        <translation>Erabili potentzia-fluxuaren balioak hasieratzeko</translation>
+        <translation type="vanished">Erabili potentzia-fluxuaren balioak hasieratzeko</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6865"/>
-        <location filename="../Main/MainWindow.ui" line="7109"/>
         <source>Select the solver in the OPF tab and the areas in the areas tab</source>
-        <translation>Hautatu ebatzailea OPF fitxan eta eremuak eremuak fitxan</translation>
+        <translation type="vanished">Hautatu ebatzailea OPF fitxan eta eremuak eremuak fitxan</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6868"/>
         <source>Net transfer capacity</source>
-        <translation>Transferentzia ahalmen garbia</translation>
+        <translation type="vanished">Transferentzia ahalmen garbia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6876"/>
         <source>Nodal capacity hosting options</source>
-        <translation>Ahalmen nodalaren hosting aukerak</translation>
+        <translation type="vanished">Ahalmen nodalaren hosting aukerak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6883"/>
         <source>Nhc</source>
-        <translation>NHC</translation>
+        <translation type="vanished">NHC</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6886"/>
         <source>Nodal hosting capacity related settings</source>
-        <translation>Nodal hosting-ahalmenarekin erlazionatutako ezarpenak</translation>
+        <translation type="vanished">Nodal hosting-ahalmenarekin erlazionatutako ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6908"/>
-        <location filename="../Main/MainWindow.ui" line="6926"/>
         <source>If the sense is positive, the algorithm will assess the maximum generation capacity in the selected nodes. If it is negative it will asses the maximum loading capacity in the selected nodes.</source>
-        <translation>Zentzua positiboa bada, algoritmoak aukeratutako nodoetan gehienezko sorkuntza ahalmena ebaluatuko du. Negatiboa bada, hautatutako nodoetan gehienezko karga-ahalmena ebaluatuko du.</translation>
+        <translation type="vanished">Zentzua positiboa bada, algoritmoak aukeratutako nodoetan gehienezko sorkuntza ahalmena ebaluatuko du. Negatiboa bada, hautatutako nodoetan gehienezko karga-ahalmena ebaluatuko du.</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6914"/>
         <source>Sense</source>
-        <translation>Zentzua</translation>
+        <translation type="vanished">Zentzua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6959"/>
         <source>Optimization method to use</source>
-        <translation>Erabili beharreko optimizazio metodoa</translation>
+        <translation type="vanished">Erabili beharreko optimizazio metodoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7112"/>
         <source>Nodal hosting capacity</source>
-        <translation>Ostalaritza-gaitasun nodala</translation>
+        <translation type="vanished">Ostalaritza-gaitasun nodala</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7133"/>
         <source>Area transfer settings</source>
-        <translation>Eremu transferentziaren ezarpenak</translation>
+        <translation type="vanished">Eremu transferentziaren ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7140"/>
         <source>Txfr</source>
-        <translation>Txfr</translation>
+        <translation type="vanished">Txfr</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7143"/>
         <source>Area, Zone, etc related settings</source>
-        <translation>Eremu, Zona, etab. erlazionatutako ezarpenak</translation>
+        <translation type="vanished">Eremu, Zona, etab. erlazionatutako ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7250"/>
         <source>Transfer configuration</source>
-        <translation>Transferitu konfigurazioa</translation>
+        <translation type="vanished">Transferitu konfigurazioa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7295"/>
         <source>From</source>
-        <translation>Bertatik</translation>
+        <translation type="vanished">Bertatik</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7318"/>
         <source>To</source>
-        <translation>To</translation>
+        <translation type="vanished">To</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7339"/>
         <source>Contingencies settings</source>
-        <translation>Kontingentziaren ezarpenak</translation>
+        <translation type="vanished">Kontingentziaren ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7346"/>
         <source>Con</source>
-        <translation>Kon</translation>
+        <translation type="vanished">Kon</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7349"/>
         <source>Contingencies related settings</source>
-        <translation>Kontingentziarekin lotutako ezarpenak</translation>
+        <translation type="vanished">Kontingentziarekin lotutako ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7376"/>
         <source>Contingency filter</source>
-        <translation>Kontingentzia-iragazkia</translation>
+        <translation type="vanished">Kontingentzia-iragazkia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7389"/>
         <source>Filter by</source>
-        <translation>Iragazi arabera</translation>
+        <translation type="vanished">Iragazi arabera</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7405"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Filter contingencies&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This option allows you to only consider the contingencies that fall in ceratain groupings such as Area, Zone or Country. The filtering is performed based on the information stored in the Buses.&lt;/p&gt;&lt;p&gt;This is highly discouraged. We trully advise you to not to filter the contingencies and select All Contingencies. Use this feature at your own risk.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Iragazi kontingentziak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Aukera honek Eremua, Zona edo Herrialdea bezalako zeratain taldeetan sartzen diren kontingentziak soilik kontuan hartzeko aukera ematen du. Iragazkia Autobusetan gordetako informazioaren arabera egiten da.&lt;/p&gt;&lt;p&gt;Hau oso gomendagarria da. Benetan gomendatzen dizugu kontingentziak ez iragaztea eta Kontingentzia guztiak aukeratzea. Erabili funtzio hau zure ardurapean.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Iragazi kontingentziak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Aukera honek Eremua, Zona edo Herrialdea bezalako zeratain taldeetan sartzen diren kontingentziak soilik kontuan hartzeko aukera ematen du. Iragazkia Autobusetan gordetako informazioaren arabera egiten da.&lt;/p&gt;&lt;p&gt;Hau oso gomendagarria da. Benetan gomendatzen dizugu kontingentziak ez iragaztea eta Kontingentzia guztiak aukeratzea. Erabili funtzio hau zure ardurapean.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7588"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dead band over the SRAP rating.&lt;/p&gt;&lt;p&gt;If greater than zero, the SRAP is investigated for values over the branch protections rating until the specified value.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SRAP baloraziotik gorako banda hila.&lt;/p&gt;&lt;p&gt;Zero baino handiagoa bada, SRAP-a adar babesen baloraziotik gorako balioak ikertzen dira zehaztutako baliora arte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SRAP baloraziotik gorako banda hila.&lt;/p&gt;&lt;p&gt;Zero baino handiagoa bada, SRAP-a adar babesen baloraziotik gorako balioak ikertzen dira zehaztutako baliora arte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7591"/>
         <source>SRAP dead band</source>
-        <translation>SRAP banda hila</translation>
+        <translation type="vanished">SRAP banda hila</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7605"/>
         <source>SRAP limit</source>
-        <translation>SRAP muga</translation>
+        <translation type="vanished">SRAP muga</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7612"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked the SRAP objective solution is the branch nominal rate. Otherwise, the objective rating is the contingency rating.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Egiaztatuta SRAP objektiboa irtenbide adar-tasa nominala da. Bestela, balorazio objektiboa kontingentziaren kalifikazioa da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Egiaztatuta SRAP objektiboa irtenbide adar-tasa nominala da. Bestela, balorazio objektiboa kontingentziaren kalifikazioa da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7615"/>
         <source>Revert to nominal rating</source>
-        <translation>Itzuli balorazio nominalera</translation>
+        <translation type="vanished">Itzuli balorazio nominalera</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7622"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Activate SRAP (Sistema de reducción automática de potencia)&lt;/p&gt;&lt;p&gt;It is a mechanism that helps avoiding considering a contingency if it would be eventually resolved by nearby generation shifting.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aktibatu SRAP (potentzia automatikoaren murrizketa sistema)&lt;/p&gt;&lt;p&gt;Kontingentzia bat kontuan hartzea saihesten laguntzen duen mekanismoa da, azkenean hurbileko belaunaldien aldaketarekin konponduko balitz.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aktibatu SRAP (potentzia automatikoaren murrizketa sistema)&lt;/p&gt;&lt;p&gt;Kontingentzia bat kontuan hartzea saihesten laguntzen duen mekanismoa da, azkenean hurbileko belaunaldien aldaketarekin konponduko balitz.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7625"/>
         <source>Use SRAP</source>
-        <translation>Erabili SRAP</translation>
+        <translation type="vanished">Erabili SRAP</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7632"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, a massive posibly intractable report is generated.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Egiaztatuz gero, litekeena da konponezina den txosten masiboa sortzen da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Egiaztatuz gero, litekeena da konponezina den txosten masiboa sortzen da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7635"/>
         <source>Detailed report</source>
-        <translation>Txosten xehatua</translation>
+        <translation type="vanished">Txosten xehatua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7642"/>
         <source>Maximum overload power that is solvable using the SRAP technique.</source>
-        <translation>SRAP teknika erabiliz konpon daitekeen gainkarga-potentzia maximoa.</translation>
+        <translation type="vanished">SRAP teknika erabiliz konpon daitekeen gainkarga-potentzia maximoa.</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7674"/>
-        <location filename="../Main/MainWindow.ui" line="7714"/>
-        <location filename="../Main/MainWindow.ui" line="9234"/>
         <source> %</source>
-        <translation> %</translation>
+        <translation type="vanished"> %</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7687"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Amount of contingency loading with respect to the base situation loading that triggers the report of the contingency. This is specially useful when we want to avoig reporting contingencies that are not significant with respect to the base situation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kontingentzia-kargaren zenbatekoa kontingentziaren txostena abiarazten duen oinarrizko egoera-kargaren aldean. Hau bereziki erabilgarria da oinarrizko egoerari dagokionez esanguratsuak ez diren kontingentziak salatzea saihestu nahi dugunean.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kontingentzia-kargaren zenbatekoa kontingentziaren txostena abiarazten duen oinarrizko egoera-kargaren aldean. Hau bereziki erabilgarria da oinarrizko egoerari dagokionez esanguratsuak ez diren kontingentziak salatzea saihestu nahi dugunean.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7690"/>
         <source>Contingency dead band</source>
-        <translation>Kontingentzia banda hila</translation>
+        <translation type="vanished">Kontingentzia banda hila</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7697"/>
         <source>Maximum number of generation nodes to participate in the SRAP</source>
-        <translation>SRAP-en parte hartzeko gehieneko belaunaldi-nodo kopurua</translation>
+        <translation type="vanished">SRAP-en parte hartzeko gehieneko belaunaldi-nodo kopurua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7700"/>
         <source>SRAP top N</source>
-        <translation>SRAP goiko N</translation>
+        <translation type="vanished">SRAP goiko N</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7707"/>
         <source>Contingency engine</source>
-        <translation>Kontingentzia motorra</translation>
+        <translation type="vanished">Kontingentzia motorra</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7757"/>
         <source>Dyn</source>
-        <translation>Din</translation>
+        <translation type="vanished">Din</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7760"/>
         <source>Rms simulation settings</source>
-        <translation>Rms simulazio ezarpenak</translation>
+        <translation type="vanished">Rms simulazio ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7888"/>
         <source>RMS</source>
-        <translation>RMS</translation>
+        <translation type="vanished">RMS</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7986"/>
-        <location filename="../Main/MainWindow.ui" line="8653"/>
         <source>bdf2</source>
-        <translation>bdf2</translation>
+        <translation type="vanished">bdf2</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7991"/>
         <source>euler</source>
-        <translation>euler</translation>
+        <translation type="vanished">euler</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8006"/>
-        <location filename="../Main/MainWindow.ui" line="8052"/>
-        <location filename="../Main/MainWindow.ui" line="8179"/>
-        <location filename="../Main/MainWindow.ui" line="8527"/>
-        <location filename="../Main/MainWindow.ui" line="8552"/>
-        <location filename="../Main/MainWindow.ui" line="8905"/>
+        <source>adaptive bdf1-5</source>
+        <translation type="vanished">adaptive bdf1-5</translation>
+    </message>
+    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Simulaziorako hasierako denbora. &lt;/p&gt;&lt;p&gt;Praktikan, irtenbide arazoak moteltzeko erabiltzen da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Simulaziorako hasierako denbora. &lt;/p&gt;&lt;p&gt;Praktikan, irtenbide arazoak moteltzeko erabiltzen da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8055"/>
-        <location filename="../Main/MainWindow.ui" line="8182"/>
-        <location filename="../Main/MainWindow.ui" line="8530"/>
-        <location filename="../Main/MainWindow.ui" line="8555"/>
-        <location filename="../Main/MainWindow.ui" line="8892"/>
-        <location filename="../Main/MainWindow.ui" line="8908"/>
         <source> s</source>
-        <translation> s</translation>
+        <translation type="vanished"> s</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8153"/>
-        <location filename="../Main/MainWindow.ui" line="8752"/>
         <source>Assessment time</source>
-        <translation>Ebaluazio denbora</translation>
+        <translation type="vanished">Ebaluazio denbora</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7999"/>
-        <location filename="../Main/MainWindow.ui" line="8930"/>
+        <location filename="../Main/MainWindow.ui" line="676"/>
+        <source>Inspect compiled circuit arrays</source>
+        <translation>Circuit arrays erakustenak ikus</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="781"/>
+        <source>Add circuit</source>
+        <translation>Sirkuitu gehitu</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="811"/>
+        <source>Symbolic blocks...</source>
+        <translation>Bloko simbolikoak...</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="814"/>
+        <source>Import symbolic block templates from a .vgblock or .veragrid file</source>
+        <translation>Importatu bloko simbolikoaren txartelak .vgblock edo .veragrid fitxategietatik</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="919"/>
+        <source>Grid generator</source>
+        <translation>Grid generoatzailea</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1393"/>
+        <source>Scale wizard</source>
+        <translation>Eskalaren zurdikiarekin</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1519"/>
+        <source>Connect geographic islands</source>
+        <translation>Geografikoen islaak konexioa egin</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1522"/>
+        <source>Repair snapshot data and connect nearby geographic islands</source>
+        <translation>Egutatu irudiak eta kirolko isla g近ki lotu</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1630"/>
+        <source>Export</source>
+        <translation>Esportatu</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1639"/>
+        <source>Import</source>
+        <translation>Inportatu</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1852"/>
+        <source>Operator View</source>
+        <translation>Operatzailearen Ikuspegiak</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1855"/>
+        <source>Window to see information in a way familiar for Grid Operators</source>
+        <translation>Informazioa Grid Operatzaileek erakargarri dagoen moduan ikusteko binarri</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1870"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Stochastic Dual Dynamic Programming (SDDP)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run multi-stage SDDP to compute water values, battery electricity values, and optimal hydrothermal-storage dispatch&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Stochastic Dual Dynamic Programming (SDDP)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Multi-etapako SDDP erakusten, uraren baloreak, batereko elektriko baloreak eta optimala termohidro-gordeleko dispatch-a kalkulatzeko&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Initialization</source>
-        <translation>Hasieratzea</translation>
+        <translation type="vanished">Hasieratzea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8260"/>
-        <location filename="../Main/MainWindow.ui" line="8759"/>
         <source>Time step</source>
-        <translation>Denbora pausoa</translation>
+        <translation type="vanished">Denbora pausoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8031"/>
-        <location filename="../Main/MainWindow.ui" line="8688"/>
         <source>Integration</source>
-        <translation>Integrazioa</translation>
+        <translation type="vanished">Integrazioa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8009"/>
         <source>s</source>
-        <translation>s</translation>
+        <translation type="vanished">s</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8214"/>
-        <location filename="../Main/MainWindow.ui" line="8695"/>
         <source>Simulation time</source>
-        <translation>Simulazio denbora</translation>
+        <translation type="vanished">Simulazio denbora</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8316"/>
         <source>RMS Small-Signal</source>
-        <translation>RMS Seinale Txikia</translation>
+        <translation type="vanished">RMS Seinale Txikia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7981"/>
-        <location filename="../Main/MainWindow.ui" line="8639"/>
-        <location filename="../Main/MainWindow.ui" line="8643"/>
         <source>trapezoid</source>
-        <translation>trapezioa</translation>
+        <translation type="vanished">trapezioa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7976"/>
-        <location filename="../Main/MainWindow.ui" line="8648"/>
         <source>implicit euler</source>
-        <translation>euler inplizitua</translation>
+        <translation type="vanished">euler inplizitua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8207"/>
-        <location filename="../Main/MainWindow.ui" line="8664"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of modes.&lt;br/&gt;If zero, all modes are included and the calculation is done using dense matrices.&lt;br/&gt;If a number of modes greater than zero is given the calculation is sparse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Modu kopurua.&lt;br/&gt;Zero bada, modu guztiak sartzen dira eta kalkulua matrize trinkoak erabiliz egiten da.&lt;br/&gt;Zero baino modu kopuru handiagoa ematen bada kalkulua eskasa da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Modu kopurua.&lt;br/&gt;Zero bada, modu guztiak sartzen dira eta kalkulua matrize trinkoak erabiliz egiten da.&lt;br/&gt;Zero baino modu kopuru handiagoa ematen bada kalkulua eskasa da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8077"/>
-        <location filename="../Main/MainWindow.ui" line="8785"/>
         <source>Modes</source>
-        <translation>Moduak</translation>
+        <translation type="vanished">Moduak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8039"/>
-        <location filename="../Main/MainWindow.ui" line="8876"/>
         <source>standard</source>
-        <translation>standard</translation>
+        <translation type="vanished">standard</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8044"/>
-        <location filename="../Main/MainWindow.ui" line="8881"/>
         <source>vectorized</source>
-        <translation>vetoreatua</translation>
+        <translation type="vanished">vetoreatua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8267"/>
-        <location filename="../Main/MainWindow.ui" line="8616"/>
         <source>Problem</source>
-        <translation>Problema</translation>
+        <translation type="vanished">Problema</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8454"/>
         <source>EMT</source>
-        <translation>EMT</translation>
+        <translation type="vanished">EMT</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8507"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Subspace build type. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Subespazioaren egoera. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Subespazioaren egoera. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8510"/>
-        <location filename="../Main/MainWindow.ui" line="8514"/>
         <source>Arnoldi</source>
-        <translation>Arnoldi</translation>
+        <translation type="vanished">Arnoldi</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8519"/>
         <source>Hybrid Arnoldi</source>
-        <translation>Hybrid Arnoldi</translation>
+        <translation type="vanished">Hybrid Arnoldi</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8577"/>
         <source>Build type</source>
-        <translation>Egoera</translation>
+        <translation type="vanished">Egoera</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8674"/>
         <source>Target period</source>
-        <translation>Periodo iraunkorra</translation>
+        <translation type="vanished">Periodo iraunkorra</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8834"/>
         <source>EMT Small-Signal</source>
-        <translation>EMT Seinale Txikia</translation>
+        <translation type="vanished">EMT Seinale Txikia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8889"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Period of the periodic orbit. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Periodo orbitako periodikoa. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Periodo orbitako periodikoa. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Hz</source>
         <translation type="vanished">Hz</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8973"/>
         <source>Machine-learning related settings</source>
-        <translation>Ikaskuntza automatikoari lotutako ezarpenak</translation>
+        <translation type="vanished">Ikaskuntza automatikoari lotutako ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8980"/>
         <source>ML</source>
-        <translation>ML</translation>
+        <translation type="vanished">ML</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8983"/>
         <source>Machine learning related settings</source>
-        <translation>Ikaskuntza automatikoko ezarpenak</translation>
+        <translation type="vanished">Ikaskuntza automatikoko ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9001"/>
         <source>Objective function</source>
-        <translation>Funtzio objektiboa</translation>
+        <translation type="vanished">Funtzio objektiboa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9165"/>
         <source>Minimum form capacity</source>
-        <translation>Inprimakiaren gutxieneko edukiera</translation>
+        <translation type="vanished">Inprimakiaren gutxieneko edukiera</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9221"/>
         <source>Node grouping</source>
-        <translation>Nodoen taldekatzea</translation>
+        <translation type="vanished">Nodoen taldekatzea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9231"/>
         <source>In adequecy and simple dispatch indicated the minimum share of total firm capacity of the system to be in desirable, less is penalized</source>
-        <translation>Egoki eta bidalketa sinplean sistemaren guztizko ahalmen sendoaren gutxieneko zatia desiragarria den adierazi da, zigorra txikiagoa da.</translation>
+        <translation type="vanished">Egoki eta bidalketa sinplean sistemaren guztizko ahalmen sendoaren gutxieneko zatia desiragarria den adierazi da, zigorra txikiagoa da.</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9250"/>
         <source>Number of maximum evaluations for the optimization methods</source>
-        <translation>Optimizazio-metodoen gehienezko ebaluazio-kopurua</translation>
+        <translation type="vanished">Optimizazio-metodoen gehienezko ebaluazio-kopurua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9253"/>
         <source> x number of investments</source>
-        <translation> x inbertsio kopurua</translation>
+        <translation type="vanished"> x inbertsio kopurua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9332"/>
-        <location filename="../Main/MainWindow.ui" line="12397"/>
+        <location filename="../Main/MainWindow.ui" line="1243"/>
         <source>Clustering</source>
         <translation>Clustering</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9345"/>
         <source>Nodal distances</source>
-        <translation>Distantzia nodalak</translation>
+        <translation type="vanished">Distantzia nodalak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9352"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of clusters, this affects all the simulations that deal with clustering&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kluster kopurua, horrek clustering-a lantzen duten simulazio guztietan eragiten du&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kluster kopurua, horrek clustering-a lantzen duten simulazio guztietan eragiten du&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9355"/>
         <source> Clusters</source>
-        <translation> Klusterrak</translation>
+        <translation type="vanished"> Klusterrak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9371"/>
         <source>Maximum evaluations</source>
-        <translation>Gehienezko ebaluazioak</translation>
+        <translation type="vanished">Gehienezko ebaluazioak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9405"/>
         <source>Máximum standard deviation to determine the groups</source>
-        <translation>Taldeak zehazteko gehieneko desbideratze estandarra</translation>
+        <translation type="vanished">Taldeak zehazteko gehieneko desbideratze estandarra</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9408"/>
         <source> σ</source>
-        <translation> σ</translation>
+        <translation type="vanished"> σ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9424"/>
         <source>Min. group size</source>
-        <translation>Min. taldearen tamaina</translation>
+        <translation type="vanished">Min. taldearen tamaina</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9431"/>
         <source>Select the investment evaluation method</source>
-        <translation>Aukeratu inbertsioa ebaluatzeko metodoa</translation>
+        <translation type="vanished">Aukeratu inbertsioa ebaluatzeko metodoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9438"/>
         <source>Minimum size of the group</source>
-        <translation>Taldearen gutxieneko tamaina</translation>
+        <translation type="vanished">Taldearen gutxieneko tamaina</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9444"/>
         <source> elements</source>
-        <translation> elementuak</translation>
+        <translation type="vanished"> elementuak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9502"/>
         <source>Investment evaluation</source>
-        <translation>Inbertsioen ebaluazioa</translation>
+        <translation type="vanished">Inbertsioen ebaluazioa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9512"/>
         <source>Number of clusters</source>
-        <translation>Kluster kopurua</translation>
+        <translation type="vanished">Kluster kopurua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9618"/>
         <source>Number of islands produced until the analysis stops</source>
-        <translation>Azterketa gelditu arte sortutako uharte kopurua</translation>
+        <translation type="vanished">Azterketa gelditu arte sortutako uharte kopurua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9659"/>
         <source>Reliability evaluation method</source>
-        <translation>Fidagarritasuna ebaluatzeko metodoa</translation>
+        <translation type="vanished">Fidagarritasuna ebaluatzeko metodoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9666"/>
         <source>Maximum number of samples</source>
-        <translation>Gehienezko lagin kopurua</translation>
+        <translation type="vanished">Gehienezko lagin kopurua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9724"/>
         <source>Reliability</source>
-        <translation>Fidagarritasuna</translation>
+        <translation type="vanished">Fidagarritasuna</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9734"/>
-        <location filename="../Main/MainWindow.ui" line="10070"/>
         <source>Samples</source>
-        <translation>Laginak</translation>
+        <translation type="vanished">Laginak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9783"/>
         <source>Cascading</source>
-        <translation>Kaskakada</translation>
+        <translation type="vanished">Kaskakada</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9980"/>
-        <location filename="../Main/MainWindow.ui" line="11554"/>
+        <location filename="../Main/MainWindow.ui" line="496"/>
         <source>Stochastic power flow</source>
         <translation>Potentzia estokastikoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9990"/>
         <source>Maximum number of Monte Carlo samples</source>
-        <translation>Monte Carlo laginen gehienezko kopurua</translation>
+        <translation type="vanished">Monte Carlo laginen gehienezko kopurua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10006"/>
         <source>Aditional islands until stop</source>
-        <translation>Uharte gehigarriak gelditu arte</translation>
+        <translation type="vanished">Uharte gehigarriak gelditu arte</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10013"/>
         <source>Voltage variance</source>
-        <translation>Tentsio bariantza</translation>
+        <translation type="vanished">Tentsio bariantza</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10084"/>
         <source>Stochastic power flow method</source>
-        <translation>Potentzia-fluxu estokastikoaren metodoa</translation>
+        <translation type="vanished">Potentzia-fluxu estokastikoaren metodoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10116"/>
         <source>Monte Carlo variance until stop</source>
-        <translation>Monte Carloko bariantza gelditu arte</translation>
+        <translation type="vanished">Monte Carloko bariantza gelditu arte</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10166"/>
         <source>Topology settings</source>
-        <translation>Topologia ezarpenak</translation>
+        <translation type="vanished">Topologia ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10173"/>
         <source>Tplgy</source>
-        <translation>Tplgy</translation>
+        <translation type="vanished">Tplgy</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10176"/>
         <source>Topology related settings</source>
-        <translation>Topologiari lotutako ezarpenak</translation>
+        <translation type="vanished">Topologiari lotutako ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10295"/>
-        <location filename="../Main/MainWindow.ui" line="12814"/>
+        <location filename="../Main/MainWindow.ui" line="1507"/>
         <source>Grid reduction</source>
         <translation>Sarearen murrizketa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10358"/>
         <source>Select branch types to reduce</source>
-        <translation>Hautatu murrizteko adar motak</translation>
+        <translation type="vanished">Hautatu murrizteko adar motak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10368"/>
         <source>Filter by r+x under threshold</source>
-        <translation>Iragazi r+x atalasearen azpian</translation>
+        <translation type="vanished">Iragazi r+x atalasearen azpian</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10378"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Exponent of the threshold to use.&lt;/p&gt;&lt;p&gt;threshold = 1x10^-factor&lt;/p&gt;&lt;p&gt;i.e.&lt;/p&gt;&lt;p&gt;factor=3&lt;/p&gt;&lt;p&gt;threshold = 1e-3&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erabili beharreko atalasearen adierazlea.&lt;/p&gt;&lt;p&gt;atalasea = 1x10^-faktorea&lt;/p&gt;&lt;p&gt;hau da.&lt;/p&gt;&lt;p&gt;faktorea=3&lt;/p&gt;&lt;p&gt;atalasea = 1e-3&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erabili beharreko atalasearen adierazlea.&lt;/p&gt;&lt;p&gt;atalasea = 1x10^-faktorea&lt;/p&gt;&lt;p&gt;hau da.&lt;/p&gt;&lt;p&gt;faktorea=3&lt;/p&gt;&lt;p&gt;atalasea = 1e-3&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10507"/>
         <source>Branch rating</source>
-        <translation>Adarraren balorazioa</translation>
+        <translation type="vanished">Adarraren balorazioa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10579"/>
         <source>Branch rating factor</source>
-        <translation>Adarren balorazio-faktorea</translation>
+        <translation type="vanished">Adarren balorazio-faktorea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10586"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Factor to aply to the branch calculated power to use as rating&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kalkulazio gisa erabiltzeko kalkulatutako potentziari aplikatu beharreko faktorea&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kalkulazio gisa erabiltzeko kalkulatutako potentziari aplikatu beharreko faktorea&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10605"/>
         <source>override values</source>
-        <translation>balioak gainidatzi</translation>
+        <translation type="vanished">balioak gainidatzi</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10632"/>
         <source>File settings</source>
-        <translation>Fitxategien ezarpenak</translation>
+        <translation type="vanished">Fitxategien ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10639"/>
-        <location filename="../Main/MainWindow.ui" line="11133"/>
+        <location filename="../Main/MainWindow.ui" line="206"/>
         <source>File</source>
         <translation>Fitxategia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10642"/>
         <source>File related settings</source>
-        <translation>Fitxategiei lotutako ezarpenak</translation>
+        <translation type="vanished">Fitxategiei lotutako ezarpenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10663"/>
         <source>If checked, the results are stored inside the VeraGrid file in a compressed format.</source>
-        <translation>Hautatzen bada, emaitzak VeraGrid fitxategiaren barruan gordetzen dira formatu konprimitu batean.</translation>
+        <translation type="vanished">Hautatzen bada, emaitzak VeraGrid fitxategiaren barruan gordetzen dira formatu konprimitu batean.</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10666"/>
         <source>Save results in .veragrid files</source>
-        <translation>Gorde emaitzak .veragrid fitxategietan</translation>
+        <translation type="vanished">Gorde emaitzak .veragrid fitxategietan</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10705"/>
         <source>File path</source>
-        <translation>Fitxategiaren bidea</translation>
+        <translation type="vanished">Fitxategiaren bidea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10831"/>
         <source>File Information</source>
-        <translation>Fitxategiaren informazioa</translation>
+        <translation type="vanished">Fitxategiaren informazioa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10879"/>
+        <location filename="../Main/MainWindow.ui" line="1885"/>
         <source>Server</source>
         <translation>Zerbitzaria</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10885"/>
         <source>Server jobs currently on cue</source>
-        <translation>Momentu honetan zerbitzari-lanak dira</translation>
+        <translation type="vanished">Momentu honetan zerbitzari-lanak dira</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10913"/>
         <source>Url</source>
-        <translation>Url</translation>
+        <translation type="vanished">Url</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10920"/>
         <source>Type here the VeraGrid server URL (ask your IT team)</source>
-        <translation>Idatzi hemen VeraGrid zerbitzariaren URLa (galdetu zure IT taldeari)</translation>
+        <translation type="vanished">Idatzi hemen VeraGrid zerbitzariaren URLa (galdetu zure IT taldeari)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10927"/>
         <source>Port</source>
-        <translation>Portua</translation>
+        <translation type="vanished">Portua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10934"/>
         <source>Type here the VeraGrid server Port (ask your IT team)</source>
-        <translation>Idatzi hemen VeraGrid zerbitzariaren ataka (galdetu zure IT taldeari)</translation>
+        <translation type="vanished">Idatzi hemen VeraGrid zerbitzariaren ataka (galdetu zure IT taldeari)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10947"/>
         <source>Password</source>
-        <translation>Pasahitza</translation>
+        <translation type="vanished">Pasahitza</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10954"/>
         <source>Type here the VeraGrid server password (ask your IT team)</source>
-        <translation>Idatzi hemen VeraGrid zerbitzariaren pasahitza (galdetu zure IT taldeari)</translation>
+        <translation type="vanished">Idatzi hemen VeraGrid zerbitzariaren pasahitza (galdetu zure IT taldeari)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10964"/>
         <source>Secure</source>
-        <translation>Segurua</translation>
+        <translation type="vanished">Segurua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11098"/>
+        <location filename="../Main/MainWindow.ui" line="134"/>
         <source>Cancel process</source>
         <translation>Utzi prozesua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11137"/>
         <source>Export grid</source>
-        <translation>Esportatu sareta</translation>
+        <translation type="vanished">Esportatu sareta</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11163"/>
         <source>Import data</source>
-        <translation>Inportatu datuak</translation>
+        <translation type="vanished">Inportatu datuak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11186"/>
+        <location filename="../Main/MainWindow.ui" line="221"/>
         <source>Help</source>
         <translation>Laguntza</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11195"/>
         <source>Actions</source>
-        <translation>Ekintzak</translation>
+        <translation type="vanished">Ekintzak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11208"/>
+        <location filename="../Main/MainWindow.ui" line="238"/>
         <source>Simulations</source>
         <translation>Simulazioak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11285"/>
         <source>Diagram</source>
-        <translation>Diagrama</translation>
+        <translation type="vanished">Diagrama</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11289"/>
         <source>Branches drawing style</source>
-        <translation>Adarrak marrazteko estiloa</translation>
+        <translation type="vanished">Adarrak marrazteko estiloa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11329"/>
+        <location filename="../Main/MainWindow.ui" line="309"/>
         <source>plugins</source>
         <translation>pluginak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11334"/>
+        <location filename="../Main/MainWindow.ui" line="314"/>
         <source>Events</source>
         <translation>Gertaerak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11355"/>
+        <location filename="../Main/MainWindow.ui" line="326"/>
+        <source>Utils</source>
+        <translation>Utilitateak</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="351"/>
         <source>toolBar</source>
         <translation>toolBar</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11422"/>
+        <location filename="../Main/MainWindow.ui" line="412"/>
         <source>Open file</source>
         <translation>Ireki fitxategia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11428"/>
+        <location filename="../Main/MainWindow.ui" line="418"/>
         <source>Ctrl+O</source>
         <translation>Ktrl+O</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11437"/>
+        <location filename="../Main/MainWindow.ui" line="427"/>
         <source>Save</source>
         <translation>Gorde</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11443"/>
-        <location filename="../Main/MainWindow.ui" line="13265"/>
+        <location filename="../Main/MainWindow.ui" line="433"/>
         <source>Ctrl+S</source>
         <translation>Ktrl+S</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11452"/>
         <source>Take picture</source>
-        <translation>Atera argazkia</translation>
+        <translation type="vanished">Atera argazkia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11464"/>
+        <location filename="../Main/MainWindow.ui" line="442"/>
         <source>New project</source>
         <translation>Proiektu berria</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11470"/>
+        <location filename="../Main/MainWindow.ui" line="448"/>
         <source>Ctrl+N</source>
         <translation>Ktrl+N</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11479"/>
+        <location filename="../Main/MainWindow.ui" line="457"/>
         <source>Power Flow</source>
         <translation>Potentzia Fluxua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11482"/>
+        <location filename="../Main/MainWindow.ui" line="460"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Power Flow&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run a power flow analysis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Potentzia Fluxua&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Exekutatu potentzia-fluxuaren azterketa&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11488"/>
+        <location filename="../Main/MainWindow.ui" line="466"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11500"/>
+        <location filename="../Main/MainWindow.ui" line="478"/>
         <source>Power flow time series</source>
         <translation>Potentzia-fluxuaren denbora-seriea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11503"/>
+        <location filename="../Main/MainWindow.ui" line="481"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Power flow&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run the power flow study with time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Potentzia-fluxua&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Exekutatu potentzia-fluxuaren azterketa denbora serieko datuekin&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11509"/>
+        <location filename="../Main/MainWindow.ui" line="487"/>
         <source>Ctrl+F5</source>
         <translation>Ktrl+F5</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11518"/>
         <source>Expand</source>
-        <translation>Zabaldu</translation>
+        <translation type="vanished">Zabaldu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11521"/>
         <source>Expand distances</source>
-        <translation>Distantziak zabaldu</translation>
+        <translation type="vanished">Distantziak zabaldu</translation>
     </message>
     <message>
         <source>Ctrl+Alt++</source>
         <translation type="vanished">Ktrl+Alt++</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11536"/>
         <source>Shrink</source>
-        <translation>Txikitu</translation>
+        <translation type="vanished">Txikitu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11539"/>
         <source>Shrink distances</source>
-        <translation>Distantziak txikitu</translation>
+        <translation type="vanished">Distantziak txikitu</translation>
     </message>
     <message>
         <source>Ctrl+Alt+-</source>
         <translation type="vanished">Ktrl+Alt+-</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11527"/>
         <source>Ctrl+Shift++</source>
-        <translation>Ctrl+Shift++</translation>
+        <translation type="vanished">Ctrl+Shift++</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11545"/>
         <source>Ctrl+Shift+-</source>
-        <translation>Ctrl+Shift+-</translation>
+        <translation type="vanished">Ctrl+Shift+-</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11557"/>
+        <location filename="../Main/MainWindow.ui" line="499"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Stochastic power flow&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform a stochastic power flow over the time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Potentzia estokastikoa&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Egin potentzia estokastiko-fluxu bat denbora serieko datuen gainean&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11572"/>
+        <location filename="../Main/MainWindow.ui" line="514"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Continuation power flow&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run a continuation power flow over the snapshot data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Jarraipen-potentzia-fluxua&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Exekutatu jarraipen-potentzia-fluxu bat argazki-datuen gainean&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11584"/>
+        <location filename="../Main/MainWindow.ui" line="526"/>
         <source>About</source>
         <translation>Buruz</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11596"/>
         <source>center view</source>
-        <translation>erdiko ikuspegia</translation>
+        <translation type="vanished">erdiko ikuspegia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11599"/>
         <source>Center view</source>
-        <translation>Erdiko ikuspegia</translation>
+        <translation type="vanished">Erdiko ikuspegia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11605"/>
         <source>Ctrl+E</source>
-        <translation>Ktrl+E</translation>
+        <translation type="vanished">Ktrl+E</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11614"/>
+        <location filename="../Main/MainWindow.ui" line="538"/>
         <source>Short Circuit</source>
         <translation>Zirkuitu Laburra</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11617"/>
+        <location filename="../Main/MainWindow.ui" line="541"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Short Circuit&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run a short circuit study over the snapshot data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Zirkuitu Laburra&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Egin zirkuitu laburren azterketa argazkien datuen gainean&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11629"/>
         <source>Automatic grid layout</source>
-        <translation>Sarearen diseinu automatikoa</translation>
+        <translation type="vanished">Sarearen diseinu automatikoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11632"/>
         <source>Automatic layout the of the grid</source>
-        <translation>Sarearen diseinu automatikoa</translation>
+        <translation type="vanished">Sarearen diseinu automatikoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11647"/>
+        <location filename="../Main/MainWindow.ui" line="556"/>
         <source>Blackout cascade</source>
         <translation>Iluntze-jauzi</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11650"/>
+        <location filename="../Main/MainWindow.ui" line="559"/>
         <source>Run a simulation or step by step blackout cascade</source>
         <translation>Exekutatu simulazio bat edo urratsez urrats itzalaldi-jauzi bat</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11662"/>
+        <location filename="../Main/MainWindow.ui" line="571"/>
         <source>Optimal power flow</source>
         <translation>Potentzia-fluxu optimoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11665"/>
+        <location filename="../Main/MainWindow.ui" line="574"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Optimal power flow&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This runs an optimal power flow&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Potentzia-fluxu optimoa&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Honek potentzia-fluxu optimoa exekutatzen du&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11671"/>
+        <location filename="../Main/MainWindow.ui" line="580"/>
         <source>F6</source>
         <translation>F6</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11680"/>
+        <location filename="../Main/MainWindow.ui" line="589"/>
         <source>Optimal power flow time series</source>
         <translation>Potentzia-fluxuaren denbora-serie optimoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11683"/>
+        <location filename="../Main/MainWindow.ui" line="592"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Optimal power flow&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This runs an optimal power flow for the time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Potentzia-fluxu optimoa&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Honek potentzia-fluxu optimoa exekutatzen du denbora serieko datuetarako&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11689"/>
+        <location filename="../Main/MainWindow.ui" line="598"/>
         <source>Ctrl+F6</source>
         <translation>Ktrl+F6</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11698"/>
+        <location filename="../Main/MainWindow.ui" line="607"/>
         <source>Detect transformers</source>
         <translation>Transformadoreak detektatu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11701"/>
+        <location filename="../Main/MainWindow.ui" line="610"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Detect transformers.&lt;/p&gt;&lt;p&gt;Use the nodes nominal voltage to determine which branches should be a transformer.&lt;/p&gt;&lt;p&gt;If a branch joins two nodes with different voltage levels, the branch should be a transformer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transformadoreak detektatu.&lt;/p&gt;&lt;p&gt;Erabili nodoen tentsio nominala zein adar izan behar diren transformadoreak zehazteko.&lt;/p&gt;&lt;p&gt;Adar batek tentsio maila ezberdineko bi nodo batzen baditu, adarrak transformadore bat izan behar du.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11713"/>
+        <location filename="../Main/MainWindow.ui" line="622"/>
         <source>Auto rate branches</source>
         <translation>Auto tarifa adarrak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11716"/>
+        <location filename="../Main/MainWindow.ui" line="625"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Automatic rating of the branches.&lt;/p&gt;&lt;p&gt;Use the branches calculated power to establish a rate, if the branch rate is unknown. A factor is available in the settings.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adarren balorazio automatikoa.&lt;/p&gt;&lt;p&gt;Erabili adarrak kalkulatutako potentzia tasa bat ezartzeko, adar tasa ezezaguna bada. Faktore bat eskuragarri dago ezarpenetan.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11731"/>
+        <location filename="../Main/MainWindow.ui" line="640"/>
         <source>Storage location suggestion</source>
         <translation>Biltegiratzeko kokapena iradokizuna</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11734"/>
+        <location filename="../Main/MainWindow.ui" line="643"/>
         <source>Suggest places where storage devices are useful</source>
         <translation>Iradoki biltegiratze-gailuak erabilgarriak diren tokiak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11746"/>
+        <location filename="../Main/MainWindow.ui" line="655"/>
         <source>Launch data analysis tool</source>
         <translation>Abiarazi datuak aztertzeko tresna</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11749"/>
+        <location filename="../Main/MainWindow.ui" line="658"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Data analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Launch the data analysis tool that finds and tries to repair common grid modelling issues&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Datuen azterketa&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Abiarazi sarearen ereduaren ohiko arazoak aurkitzen eta konpontzen saiatzen den datuak aztertzeko tresna&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11755"/>
+        <location filename="../Main/MainWindow.ui" line="664"/>
         <source>F12</source>
         <translation>F12</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11764"/>
+        <location filename="../Main/MainWindow.ui" line="685"/>
         <source>Online documentation</source>
         <translation>Sareko dokumentazioa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11770"/>
+        <location filename="../Main/MainWindow.ui" line="691"/>
         <source>F1</source>
         <translation>F1</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11779"/>
+        <location filename="../Main/MainWindow.ui" line="700"/>
         <source>Save as</source>
         <translation>Gorde honela</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11791"/>
         <source>Delete selected</source>
-        <translation>Ezabatu hautatutakoa</translation>
+        <translation type="vanished">Ezabatu hautatutakoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11794"/>
         <source>Delete selected objects from the diagrams and optionally from the database</source>
-        <translation>Ezabatu hautatutako objektuak diagrametatik eta, aukeran, datu-basetik</translation>
+        <translation type="vanished">Ezabatu hautatutako objektuak diagrametatik eta, aukeran, datu-basetik</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11800"/>
         <source>Del</source>
-        <translation>Del</translation>
+        <translation type="vanished">Del</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11809"/>
+        <location filename="../Main/MainWindow.ui" line="712"/>
         <source>Linear analysis</source>
         <translation>Analisi lineala</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11812"/>
+        <location filename="../Main/MainWindow.ui" line="715"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Linear analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform linear analysis with distribution factors (PTDF, LODF)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Analisi lineala&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Egin analisi lineala banaketa-faktoreekin (PTDF, LODF)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11818"/>
+        <location filename="../Main/MainWindow.ui" line="721"/>
         <source>F7</source>
         <translation>F7</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11827"/>
         <source>Reset console</source>
-        <translation>Berrezarri kontsola</translation>
+        <translation type="vanished">Berrezarri kontsola</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11842"/>
+        <location filename="../Main/MainWindow.ui" line="733"/>
         <source>Set OPF results to power flow (non destructive)</source>
         <translation>Ezarri OPF emaitzak potentzia-fluxuan (suntsitzailea ez dena)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11845"/>
+        <location filename="../Main/MainWindow.ui" line="736"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Copy OPF data&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Set the OPF results into the power flow or time series simulations (non destructive)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Kopiatu OPF datuak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ezarri OPF emaitzak potentzia-fluxuan edo denbora serieko simulazioetan (suntsitzaileak ez direnak)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11857"/>
         <source>Correct buses location</source>
-        <translation>Autobusen kokapen zuzena</translation>
+        <translation type="vanished">Autobusen kokapen zuzena</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11860"/>
         <source>Set selected buses location closer to their neighbours</source>
-        <translation>Ezarri hautatutako autobusen kokapena auzokoengandik gertuago</translation>
+        <translation type="vanished">Ezarri hautatutako autobusen kokapena auzokoengandik gertuago</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11872"/>
+        <location filename="../Main/MainWindow.ui" line="748"/>
         <source>Copy OPF generation to database (destructive)</source>
         <translation>Kopiatu OPF sorrera datu-basera (suntsitzailea)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11875"/>
+        <location filename="../Main/MainWindow.ui" line="751"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Copy OPF data&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Destructive copy of the OPF generation results to the input profiles&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Kopiatu OPF datuak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;OPF belaunaldiko emaitzen kopia suntsitzailea sarrerako profiletan&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11887"/>
+        <location filename="../Main/MainWindow.ui" line="763"/>
         <source>Linear analysis time series power flow</source>
         <translation>Analisi lineala denbora serie potentzia-fluxua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11890"/>
+        <location filename="../Main/MainWindow.ui" line="766"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Linear analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;PTDF based time series power flow&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Analisi lineala&lt;/span&gt;&lt;/p&gt;&lt;p&gt;PTDF oinarritutako denbora serieko potentzia-fluxua&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11896"/>
+        <location filename="../Main/MainWindow.ui" line="772"/>
         <source>Ctrl+F7</source>
         <translation>Ktrl+F7</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11905"/>
         <source>Import circuit</source>
-        <translation>Inportazio zirkuitua</translation>
+        <translation type="vanished">Inportazio zirkuitua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11908"/>
+        <location filename="../Main/MainWindow.ui" line="784"/>
         <source>Add circuit to the current circuit</source>
         <translation>Gehitu zirkuitua uneko zirkuituari</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11914"/>
+        <location filename="../Main/MainWindow.ui" line="790"/>
         <source>Ctrl+N, Ctrl+O</source>
         <translation>Ktrl+N, Ktrl+O</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11923"/>
+        <location filename="../Main/MainWindow.ui" line="799"/>
         <source>FMU</source>
         <translation>FMU</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11926"/>
+        <location filename="../Main/MainWindow.ui" line="802"/>
         <source>Import a manufacturer FMU as a reusable dynamic model</source>
         <translation>Fabrikan FMU bat importatu modelo dinamiko zabaltzeko</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11935"/>
+        <location filename="../Main/MainWindow.ui" line="823"/>
         <source>Native library (IEEE/CIGRE or IEC ESE)...</source>
         <translation>Biblioteka natiboa (IEEE/CIGRE edo IEC ESE)...</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11938"/>
+        <location filename="../Main/MainWindow.ui" line="826"/>
         <source>Import a manufacturer supplied native model library</source>
         <translation>Fabrikan provedoreak emandako modelo natibo biblioteka importatu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11950"/>
+        <location filename="../Main/MainWindow.ui" line="838"/>
         <source>Sync</source>
         <translation>Sinkronizatu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11953"/>
+        <location filename="../Main/MainWindow.ui" line="841"/>
         <source>Sync with the file for colaborative editing of the grid</source>
         <translation>Sinkronizatu fitxategiarekin sarearen edizio kolaboratiborako</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11962"/>
+        <location filename="../Main/MainWindow.ui" line="850"/>
         <source>Draw schematic</source>
         <translation>Marraztu eskema</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11971"/>
+        <location filename="../Main/MainWindow.ui" line="859"/>
         <source>Sigma analysis</source>
         <translation>Sigma analisia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11974"/>
+        <location filename="../Main/MainWindow.ui" line="862"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Sigma analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform HELM-Sigma analysis over the snapshot data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Sigma analisia&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Egin HELM-Sigma analisia argazkien datuen gainean&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -17469,72 +27323,71 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
         <translation type="vanished">Garbitu &quot;gauzak oraintxe martxan&quot;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12001"/>
+        <location filename="../Main/MainWindow.ui" line="889"/>
         <source>Add default catalogue</source>
         <translation>Gehitu katalogo lehenetsia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12016"/>
+        <location filename="../Main/MainWindow.ui" line="904"/>
         <source>Find node groups</source>
         <translation>Bilatu nodo-taldeak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12019"/>
+        <location filename="../Main/MainWindow.ui" line="907"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finds the electrically related nodes by using their electrical distance and the DBSCAN clustering method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Elektrikoki erlazionatutako nodoak aurkitzen ditu haien distantzia elektrikoa eta DBSCAN clustering metodoa erabiliz&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12031"/>
         <source>Grid Generator</source>
-        <translation>Sare-sorgailua</translation>
+        <translation type="vanished">Sare-sorgailua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12037"/>
+        <location filename="../Main/MainWindow.ui" line="925"/>
         <source>Ctrl+G</source>
         <translation>Ktrl+G</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12046"/>
+        <location filename="../Main/MainWindow.ui" line="934"/>
         <source>Node load</source>
         <translation>Nodoaren karga</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12055"/>
+        <location filename="../Main/MainWindow.ui" line="943"/>
         <source>Generator generation</source>
         <translation>Sorgailua sortzea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12064"/>
+        <location filename="../Main/MainWindow.ui" line="952"/>
         <source>Contingency analysis time series</source>
         <translation>Kontingentzia-analisiaren denbora-seriea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12067"/>
+        <location filename="../Main/MainWindow.ui" line="955"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Contingency analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Per form a contingency analysis with the selected method over the time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Kontingentzia-analisia&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Egin kontingentzia-analisi bat aukeratutako metodoarekin denbora serieko datuen gainean&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12073"/>
+        <location filename="../Main/MainWindow.ui" line="961"/>
         <source>Ctrl+F8</source>
         <translation>Ktrl+F8</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12082"/>
+        <location filename="../Main/MainWindow.ui" line="970"/>
         <source>Branch rates</source>
         <translation>Sukurtsalen tarifak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12091"/>
+        <location filename="../Main/MainWindow.ui" line="979"/>
         <source>Set selected buses&apos; Area</source>
         <translation>Ezarri hautatutako autobusen eremua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12103"/>
+        <location filename="../Main/MainWindow.ui" line="991"/>
         <source>Set selected buses&apos; Zone</source>
         <translation>Ezarri hautatutako autobusen gunea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12115"/>
+        <location filename="../Main/MainWindow.ui" line="1003"/>
         <source>Set seleted buses&apos; Country</source>
         <translation>Ezarri hautatutako autobusen Herrialdea</translation>
     </message>
@@ -17543,420 +27396,401 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
         <translation type="vanished">Inportatu autobus koordenatuak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11986"/>
-        <location filename="../Main/MainWindow.ui" line="11989"/>
+        <location filename="../Main/MainWindow.ui" line="874"/>
+        <location filename="../Main/MainWindow.ui" line="877"/>
         <source>Stop &quot;stuff running right now&quot;</source>
         <translation>Galdera &quot;ora aurkitzen ari dena&quot; gelditu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12127"/>
+        <location filename="../Main/MainWindow.ui" line="1015"/>
         <source>Coordinates</source>
         <translation>Koordenatuak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12139"/>
+        <location filename="../Main/MainWindow.ui" line="1027"/>
         <source>Available Transfer Capacity</source>
         <translation>Eskuragarri dagoen transferentzia-gaitasuna</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12142"/>
+        <location filename="../Main/MainWindow.ui" line="1030"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Net Transfer Capacity&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform a linear net transfer capacity assesment for the snapshot data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Transferentzia-ahalmen garbia&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Egin transferentzia-ahalmen garbiaren ebaluazio lineala instantziako datuetarako&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12154"/>
+        <location filename="../Main/MainWindow.ui" line="1042"/>
         <source>Available Transfer Capacity Time Series</source>
         <translation>Eskuragarri dagoen Transferentzia Edukiera Denbora Seriea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12157"/>
+        <location filename="../Main/MainWindow.ui" line="1045"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Net Transfer Capacity&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform a linear net transfer capacity assesment for the time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Transferentzia-ahalmen garbia&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Egin transferentzia-ahalmen garbiaren ebaluazio lineala denbora serieko datuetarako&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12169"/>
+        <location filename="../Main/MainWindow.ui" line="1057"/>
         <source>Contingency analysis</source>
         <translation>Kontingentzia-analisia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12172"/>
+        <location filename="../Main/MainWindow.ui" line="1060"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Contingency analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform a contingency analysis with the selected method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Kontingentzia-analisia&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Aukeratutako metodoarekin kontingentzia-analisia egitea&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12178"/>
+        <location filename="../Main/MainWindow.ui" line="1066"/>
         <source>F8</source>
         <translation>F8</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12187"/>
+        <location filename="../Main/MainWindow.ui" line="1075"/>
         <source>Optimal net transfer capacity</source>
         <translation>Transferentzia garbiaren ahalmen optimoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12190"/>
+        <location filename="../Main/MainWindow.ui" line="1078"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Optimal Net Transfer Capacity&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform an optimal net transfer capacity optimization&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Transferentzia garbiaren ahalmen optimoa&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Egin transferentzia-ahalmen garbiaren optimizazio optimoa&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12202"/>
         <source>Set schematic (x,y) from (lat,lon)</source>
-        <translation>Ezarri eskema (x,y) tik (lat,lon)</translation>
+        <translation type="vanished">Ezarri eskema (x,y) tik (lat,lon)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12214"/>
+        <location filename="../Main/MainWindow.ui" line="1090"/>
         <source>Inputs analysis</source>
         <translation>Sarrerak aztertzea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12217"/>
+        <location filename="../Main/MainWindow.ui" line="1093"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Inputs analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform an analysis of the inputs for both the snapshot and time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Sarrerak aztertzea&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Egin sarreren analisia argazkiaren eta denbora-seriearen datuetarako&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12223"/>
+        <location filename="../Main/MainWindow.ui" line="1099"/>
         <source>F11</source>
         <translation>F11</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12232"/>
+        <location filename="../Main/MainWindow.ui" line="1108"/>
         <source>Fuse devices</source>
         <translation>Fusible gailuak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12235"/>
+        <location filename="../Main/MainWindow.ui" line="1111"/>
         <source>Fuse devices into a single device of each category per node</source>
         <translation>Konbinatu gailuak nodo bakoitzeko kategoria bakoitzeko gailu bakar batean</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12247"/>
-        <location filename="../Main/MainWindow.ui" line="12250"/>
+        <location filename="../Main/MainWindow.ui" line="1123"/>
+        <location filename="../Main/MainWindow.ui" line="1126"/>
         <source>Delete inconsistencies</source>
         <translation>Ezabatu inkoherentziak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12262"/>
+        <location filename="../Main/MainWindow.ui" line="1138"/>
         <source>Optimal NTC time series</source>
         <translation>NTC denbora serie optimoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12265"/>
+        <location filename="../Main/MainWindow.ui" line="1141"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Net Transfer Capacity&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform a net transfer capacity optimization over the time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Transferentzia-ahalmen garbia&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Egin transferentzia-ahalmen garbiaren optimizazioa denbora serieko datuen gainean&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12277"/>
+        <location filename="../Main/MainWindow.ui" line="1153"/>
         <source>re-index time</source>
         <translation>berriro indexatu denbora</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12289"/>
+        <location filename="../Main/MainWindow.ui" line="1165"/>
         <source>Fix generators active based on the power</source>
         <translation>Konpondu sorgailu aktiboak potentziaren arabera</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12301"/>
-        <location filename="../Main/MainWindow.ui" line="12304"/>
+        <location filename="../Main/MainWindow.ui" line="1177"/>
+        <location filename="../Main/MainWindow.ui" line="1180"/>
         <source>Fix loads active based on the power</source>
         <translation>Konpondu karga aktibo potentziaren arabera</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12316"/>
+        <location filename="../Main/MainWindow.ui" line="1192"/>
         <source>Initialize contingencies</source>
         <translation>Kontingentziak hasieratu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12319"/>
+        <location filename="../Main/MainWindow.ui" line="1195"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Contingencies wizard&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Launch the contingencies wizard to automatically set up the contingency objects&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Kontingentzia morroia&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Abiarazi kontingentziaren morroia kontingentzia-objektuak automatikoki konfiguratzeko&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12331"/>
+        <location filename="../Main/MainWindow.ui" line="1207"/>
         <source>Add selected as new contingency</source>
         <translation>Gehitu hautatutako kontingentzia berri gisa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12334"/>
+        <location filename="../Main/MainWindow.ui" line="1210"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Add contingency&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Create a new contingency from the schematic selection&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Gehitu kontingentzia&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Sortu kontingentzia berri bat hautaketa eskematikotik&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12340"/>
+        <location filename="../Main/MainWindow.ui" line="1216"/>
         <source>Ctrl+A, Ctrl+C</source>
         <translation>Ktrl+A, Ktrl+C</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12349"/>
+        <location filename="../Main/MainWindow.ui" line="1225"/>
         <source>Add selected as new investment</source>
         <translation>Gehitu hautatutako inbertsio berri gisa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12352"/>
+        <location filename="../Main/MainWindow.ui" line="1228"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Investments&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Create new investment with the schematic selection&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Inbertsioak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Sortu inbertsio berria hautaketa eskematikoarekin&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12358"/>
+        <location filename="../Main/MainWindow.ui" line="1234"/>
         <source>Ctrl+A, Ctrl+I</source>
         <translation>Ktrl+A, Ktrl+I</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12367"/>
         <source>Zoom in</source>
-        <translation>Handitu</translation>
+        <translation type="vanished">Handitu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12373"/>
         <source>Ctrl++</source>
-        <translation>Ktrl++</translation>
+        <translation type="vanished">Ktrl++</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12382"/>
         <source>Zoom out</source>
-        <translation>Txikiagotu</translation>
+        <translation type="vanished">Txikiagotu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12388"/>
         <source>Ctrl+-</source>
-        <translation>Ktrl+-</translation>
+        <translation type="vanished">Ktrl+-</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12400"/>
+        <location filename="../Main/MainWindow.ui" line="1246"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Clustering&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform a clustering study of the time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Clustering&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Denbora-serieen datuen multzokatze-azterketa egin&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12418"/>
+        <location filename="../Main/MainWindow.ui" line="1264"/>
         <source>Use clustering</source>
         <translation>Erabili clustering</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12421"/>
+        <location filename="../Main/MainWindow.ui" line="1267"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Clustering&lt;/span&gt;&lt;/p&gt;&lt;p&gt;If active, the available clustering results are used in all the simulations that handle time series data non-destructivelly&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Clustering&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Aktibatuta badago, eskuragarri dauden clustering-emaitzak denbora-serieen datuak suntsitzailerik gabe kudeatzen dituzten simulazio guztietan erabiltzen dira&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12433"/>
+        <location filename="../Main/MainWindow.ui" line="1279"/>
         <source>Investments evaluation</source>
         <translation>Inbertsioen ebaluazioa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12436"/>
+        <location filename="../Main/MainWindow.ui" line="1282"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Investments&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform the investments evaluation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Inbertsioak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Inbertsioen ebaluazioa egitea&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12442"/>
+        <location filename="../Main/MainWindow.ui" line="1288"/>
         <source>Ctrl+I, Ctrl+E</source>
         <translation>Ktrl+I, Ktrl+E</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12451"/>
         <source>New schematic from selection</source>
-        <translation>Hautaketaren eskema berria</translation>
+        <translation type="vanished">Hautaketaren eskema berria</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12463"/>
         <source>New schematic</source>
-        <translation>Eskema berria</translation>
+        <translation type="vanished">Eskema berria</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12475"/>
         <source>New map</source>
-        <translation>Mapa berria</translation>
+        <translation type="vanished">Mapa berria</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12487"/>
+        <location filename="../Main/MainWindow.ui" line="1297"/>
         <source>Remove selected diagram</source>
         <translation>Kendu hautatutako diagrama</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12496"/>
+        <location filename="../Main/MainWindow.ui" line="1306"/>
         <source>Report a bug or feature</source>
         <translation>Eman akats edo eginbide bat</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12508"/>
+        <location filename="../Main/MainWindow.ui" line="1318"/>
         <source>Search</source>
         <translation>Bilatu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12520"/>
+        <location filename="../Main/MainWindow.ui" line="1330"/>
         <source>Process topology</source>
         <translation>Prozesuaren topologia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12532"/>
+        <location filename="../Main/MainWindow.ui" line="1342"/>
         <source>Edit simulation time limits</source>
         <translation>Editatu simulazioaren denbora-mugak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12535"/>
+        <location filename="../Main/MainWindow.ui" line="1345"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Time series&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Edit simulation time limits&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Denbora seriea&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Editatu simulazioaren denbora-mugak&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12550"/>
+        <location filename="../Main/MainWindow.ui" line="1360"/>
         <source>activate time series</source>
         <translation>denbora serieak aktibatu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12553"/>
+        <location filename="../Main/MainWindow.ui" line="1363"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Time series mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;When activated, the simulations run their time series version&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Denbora serie modua&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Aktibatzen direnean, simulazioek denbora-seriearen bertsioa exekutatzen dute&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12559"/>
+        <location filename="../Main/MainWindow.ui" line="1369"/>
         <source>Ctrl+T</source>
         <translation>Ktrl+T</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12568"/>
+        <location filename="../Main/MainWindow.ui" line="1378"/>
         <source>Clean database</source>
         <translation>Garbitu datu-basea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12574"/>
+        <location filename="../Main/MainWindow.ui" line="1384"/>
         <source>Ctrl+C, Ctrl+D</source>
         <translation>Ktrl+C, Ktrl+D</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12583"/>
         <source>Scale</source>
-        <translation>Eskala</translation>
+        <translation type="vanished">Eskala</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12586"/>
+        <location filename="../Main/MainWindow.ui" line="1396"/>
         <source>Scale the system load and or generation</source>
         <translation>Eskalatu sistemaren karga edo sorrera</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12598"/>
         <source>Disable all results tags</source>
-        <translation>Desgaitu emaitzen etiketa guztiak</translation>
+        <translation type="vanished">Desgaitu emaitzen etiketa guztiak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12610"/>
         <source>Enable all results tags</source>
-        <translation>Gaitu emaitzen etiketa guztiak</translation>
+        <translation type="vanished">Gaitu emaitzen etiketa guztiak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12622"/>
+        <location filename="../Main/MainWindow.ui" line="1408"/>
         <source>Detect substations</source>
         <translation>Azpiestazioak detektatu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12634"/>
+        <location filename="../Main/MainWindow.ui" line="1420"/>
         <source>Optimal hosting capacity</source>
         <translation>Hosting-ahalmen optimoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12637"/>
+        <location filename="../Main/MainWindow.ui" line="1423"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Nodal hosting capacity&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run the nodal hosting capacity calculation using the selected optimization method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Ostalaritza-gaitasun nodala&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Exekutatu ostalaritza-ahalmenaren kalkulua hautatutako optimizazio-metodoa erabiliz&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12652"/>
+        <location filename="../Main/MainWindow.ui" line="1438"/>
         <source>Enable server mode</source>
         <translation>Gaitu zerbitzari modua</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12664"/>
         <source>Record video</source>
-        <translation>Grabatu bideoa</translation>
+        <translation type="vanished">Grabatu bideoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12667"/>
         <source>Record video of the schematic</source>
-        <translation>Grabatu eskemaren bideoa</translation>
+        <translation type="vanished">Grabatu eskemaren bideoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12679"/>
+        <location filename="../Main/MainWindow.ui" line="1450"/>
         <source>Save  differential</source>
         <translation>Gorde diferentziala</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12691"/>
         <source>Consolidate coordinates</source>
-        <translation>Koordenatuak finkatu</translation>
+        <translation type="vanished">Koordenatuak finkatu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12703"/>
+        <location filename="../Main/MainWindow.ui" line="1462"/>
         <source>Add selected as new remedial action</source>
         <translation>Gehitu hautatua konponketa-ekintza berri gisa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12706"/>
+        <location filename="../Main/MainWindow.ui" line="1465"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Add remedial action&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Create a new remedial action from the schematic selection&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Gehitu konponketa-ekintza&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Sortu konponketa-ekintza berri bat hautapen eskematikotik&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12712"/>
+        <location filename="../Main/MainWindow.ui" line="1471"/>
         <source>Ctrl+A, Ctrl+R</source>
         <translation>Ktrl+A, Ktrl+R</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12721"/>
+        <location filename="../Main/MainWindow.ui" line="1480"/>
         <source>Detect facilities</source>
         <translation>Instalazioak detektatu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12730"/>
         <source>Rotate</source>
-        <translation>Biratu</translation>
+        <translation type="vanished">Biratu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12742"/>
         <source>Reset diagram coordinates to database values</source>
-        <translation>Berrezarri diagramaren koordenatuak datu-basearen balioetara</translation>
+        <translation type="vanished">Berrezarri diagramaren koordenatuak datu-basearen balioetara</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12754"/>
+        <location filename="../Main/MainWindow.ui" line="1489"/>
         <source>Reliability analysis</source>
         <translation>Fidagarritasun-analisia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12757"/>
+        <location filename="../Main/MainWindow.ui" line="1492"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Reliability study&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run the reliability calculation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Fidagarritasun azterketa&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Exekutatu fidagarritasunaren kalkulua&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12772"/>
         <source>Color buses by...</source>
-        <translation>Koloreztatu autobusak...</translation>
+        <translation type="vanished">Koloreztatu autobusak...</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12784"/>
         <source>Color substations by...</source>
-        <translation>Koloreztatu azpiestazioek...</translation>
+        <translation type="vanished">Koloreztatu azpiestazioek...</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12799"/>
         <source>Select buses by...</source>
-        <translation>Aukeratu autobusak...</translation>
+        <translation type="vanished">Aukeratu autobusak...</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12826"/>
+        <location filename="../Main/MainWindow.ui" line="1534"/>
         <source>Substation wizard</source>
         <translation>Azpiestazioen morroia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12829"/>
+        <location filename="../Main/MainWindow.ui" line="1537"/>
         <source>Add substation with a wizard form</source>
         <translation>Gehitu azpiestazioa morroi inprimaki batekin</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12832"/>
+        <location filename="../Main/MainWindow.ui" line="1540"/>
         <source>Ctrl+A, Ctrl+S</source>
         <translation>Ktrl+A, Ktrl+S</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12844"/>
+        <location filename="../Main/MainWindow.ui" line="1552"/>
         <source>Dynamic RMS Simulation</source>
         <translation>RMS Simulazio dinamikoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12847"/>
+        <location filename="../Main/MainWindow.ui" line="1555"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;RMS Simulation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run a dynamic RMS simulation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;RMS Simulazioa&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Exekutatu RMS simulazio dinamiko bat&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -17969,13 +27803,13 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Prestatu RMS lursail dinamikoak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ireki RMS grafikoen editore dinamikoa simulazioa exekutatu aurretik&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12859"/>
-        <location filename="../Main/MainWindow.ui" line="12862"/>
+        <location filename="../Main/MainWindow.ui" line="1567"/>
+        <location filename="../Main/MainWindow.ui" line="1570"/>
         <source>Small-Signal RMS Simulation</source>
         <translation>Seinale txikiko RMS simulazioa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12865"/>
+        <location filename="../Main/MainWindow.ui" line="1573"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Small Signal Simulation (RMS)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run an RMS Small Signal stability analysis simulation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Seinale txikiaren simulazioa (RMS)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Exekutatu RMS Small Signal egonkortasunaren analisiaren simulazioa&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -17988,115 +27822,108 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Gehitu RMS gertaera&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Sortu RMS gertaera berri bat hautapen eskematikorako&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12895"/>
         <source>Clear highlights</source>
-        <translation>Argi nabarmenenak</translation>
+        <translation type="vanished">Argi nabarmenenak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12910"/>
+        <location filename="../Main/MainWindow.ui" line="1606"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;State estimation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run a state estimation analysis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Estatuaren estimazioa&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Exekutatu egoeraren estimazio-analisia&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12922"/>
+        <location filename="../Main/MainWindow.ui" line="1618"/>
         <source>Add short circuit events</source>
         <translation>Gehitu zirkuitu laburreko gertaerak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12934"/>
         <source>PSS/e Raw / Rawx</source>
-        <translation>PSS/e Raw / Rawx</translation>
+        <translation type="vanished">PSS/e Raw / Rawx</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12943"/>
         <source>Power Factory DGS</source>
-        <translation>Power Factory DGS</translation>
+        <translation type="vanished">Power Factory DGS</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12952"/>
         <source>Matpower</source>
-        <translation>Matpower</translation>
+        <translation type="vanished">Matpower</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12961"/>
         <source>UCTE</source>
-        <translation>UCTE</translation>
+        <translation type="vanished">UCTE</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12970"/>
         <source>CGMES</source>
-        <translation>CGMES</translation>
+        <translation type="vanished">CGMES</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12979"/>
         <source>Power Grid Models</source>
-        <translation>Sare elektrikoen ereduak</translation>
+        <translation type="vanished">Sare elektrikoen ereduak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12988"/>
         <source>CIM</source>
-        <translation>CIM</translation>
+        <translation type="vanished">CIM</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12997"/>
         <source>H5</source>
-        <translation>H5</translation>
+        <translation type="vanished">H5</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13006"/>
         <source>JSON</source>
-        <translation>JSON</translation>
+        <translation type="vanished">JSON</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13015"/>
         <source>Microsoft Excel</source>
-        <translation>Microsoft Excel</translation>
+        <translation type="vanished">Microsoft Excel</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13024"/>
         <source>SQLite</source>
-        <translation>SQLite</translation>
+        <translation type="vanished">SQLite</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13033"/>
+        <location filename="../Main/MainWindow.ui" line="1648"/>
         <source>Profiles</source>
         <translation>Profilak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13060"/>
-        <location filename="../Main/MainWindow.ui" line="13078"/>
+        <location filename="../Main/MainWindow.ui" line="1675"/>
+        <location filename="../Main/MainWindow.ui" line="1693"/>
         <source>Catalogue</source>
         <translation>Katalogoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13087"/>
+        <location filename="../Main/MainWindow.ui" line="1702"/>
         <source>Clean Room</source>
         <translation>Gela garbia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13090"/>
+        <location filename="../Main/MainWindow.ui" line="1705"/>
         <source>Cleam room utility to produce an machine learning statistical representation of the static time series</source>
         <translation>Garbitu gelaren erabilgarritasuna denbora serie estatikoen ikaskuntza automatikoko irudikapen estatistiko bat sortzeko</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13114"/>
+        <location filename="../Main/MainWindow.ui" line="1729"/>
         <source>Procedural grid expansion</source>
         <translation>Sarearen hedapen prozedurala</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13123"/>
+        <location filename="../Main/MainWindow.ui" line="1738"/>
         <source>Catalogue element optimization</source>
         <translation>Katalogoko elementuen optimizazioa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13132"/>
+        <location filename="../Main/MainWindow.ui" line="1747"/>
         <source>Dynamic EMT Simulation</source>
         <translation>EMT Simulazio dinamikoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13135"/>
+        <location filename="../Main/MainWindow.ui" line="1750"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;EMT Simulation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run a dynamic EMT simulation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;EMT Simulazioa&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Exekutatu EMT simulazio dinamiko bat&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1888"/>
+        <source>Show or hide server window</source>
+        <translation>Esei edo ezkutatu serveraren biderkuak</translation>
     </message>
     <message>
         <source>Prepare EMT dynamic plots</source>
@@ -18107,43 +27934,39 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Prestatu EMT lursail dinamikoak&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Ireki EMT grafikoen editore dinamikoa simulazioa exekutatu aurretik&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13147"/>
-        <location filename="../Main/MainWindow.ui" line="13150"/>
+        <location filename="../Main/MainWindow.ui" line="1762"/>
+        <location filename="../Main/MainWindow.ui" line="1765"/>
         <source>Small-Signal EMT Simulation</source>
         <translation>Seinale txikiko EMT simulazioa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13153"/>
+        <location filename="../Main/MainWindow.ui" line="1768"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Small Signal Simulation (EMT)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run an EMT Small Signal stability analysis simulation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Seinale txikiaren simulazioa (EMT)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Exekutatu EMT Small Signal egonkortasunaren analisiaren simulazioa&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13161"/>
         <source>Reticular</source>
-        <translation>Erretikularrak</translation>
+        <translation type="vanished">Erretikularrak</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13166"/>
         <source>Straight</source>
-        <translation>Zuzena</translation>
+        <translation type="vanished">Zuzena</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13175"/>
         <source>ai_chat</source>
-        <translation>ai_txat</translation>
+        <translation type="vanished">ai_txat</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13178"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;VeraGrid AI &lt;/span&gt;&lt;/p&gt;&lt;p&gt;Show the VeraGrid AI chat&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;VeraGrid AI &lt;/span&gt;&lt;/p&gt;&lt;p&gt;Erakutsi VeraGrid AI txata&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;VeraGrid AI &lt;/span&gt;&lt;/p&gt;&lt;p&gt;Erakutsi VeraGrid AI txata&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13190"/>
+        <location filename="../Main/MainWindow.ui" line="1780"/>
         <source>Power Flow 3-phase</source>
         <translation>Potentzia Fluxua 3 fasekoa</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13193"/>
+        <location filename="../Main/MainWindow.ui" line="1783"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Power Flow 3-phase&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run an unbalanced 3-phase power flow analysis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Potentzia Fluxua 3 fasekoa&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Egin 3 faseko potentzia-fluxuaren azterketa desorekatu bat&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -18156,32 +27979,29 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Gehitu EMT gertaera&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Sortu EMT gertaera berri bat hautapen eskematikorako&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13220"/>
+        <location filename="../Main/MainWindow.ui" line="1810"/>
         <source>Set model (x,y) based on (lat, lon)</source>
         <translation>Ezarri eredua (x,y) oinarrituta (lat, lon)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13229"/>
+        <location filename="../Main/MainWindow.ui" line="1819"/>
         <source>Restore investments</source>
         <translation>Inbertsioak berreskuratu</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13241"/>
         <source>Veragrid Scenario</source>
-        <translation>Veragrid eszenatokia</translation>
+        <translation type="vanished">Veragrid eszenatokia</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13250"/>
         <source>Show dynamic models editor</source>
-        <translation>Erakutsi eredu dinamikoen editorea</translation>
+        <translation type="vanished">Erakutsi eredu dinamikoen editorea</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13262"/>
         <source>Repair diagram</source>
-        <translation>Konponketa-diagrama</translation>
+        <translation type="vanished">Konponketa-diagrama</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13274"/>
+        <location filename="../Main/MainWindow.ui" line="1831"/>
         <source>Clear cache</source>
         <translation>Cache-a garbiaztu</translation>
     </message>
@@ -18203,33 +28023,6 @@ Ekarri edo sortu ekarri-erakunde bat!</translation>
     <message>
         <source>Question</source>
         <translation>Galdera</translation>
-    </message>
-</context>
-<context>
-    <name>SpecialConfigTabs</name>
-    <message>
-        <source>Core saturation</source>
-        <translation>Kernu saturazioa</translation>
-    </message>
-    <message>
-        <source>JMarti line configuration</source>
-        <translation>JMarti linetako konfigurazioa</translation>
-    </message>
-    <message>
-        <source>Special configuration</source>
-        <translation>Konfigurazio zehatza</translation>
-    </message>
-    <message>
-        <source>Table configuration</source>
-        <translation>Tabularen konfigurazioa</translation>
-    </message>
-    <message>
-        <source>V-I curve</source>
-        <translation>V-I kurkuma</translation>
-    </message>
-    <message>
-        <source>Waveform configuration</source>
-        <translation>Ondotza konfigurazioa</translation>
     </message>
 </context>
 </TS>

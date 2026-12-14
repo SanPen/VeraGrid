@@ -47,7 +47,7 @@ class Cimtr3Parameters:
         :param se1: Saturation factor at ``e1``.
         :param e2: Second saturation voltage point.
         :param se2: Saturation factor at ``e2``.
-        :param switch: Source switch; PAGV2 states it does not affect the model.
+        :param switch: Source switch; it does not affect the model.
         :param synchronous_power: Positive starting-only mechanical power.
         :param ra: Stator resistance supplied by the associated RAW machine.
         """

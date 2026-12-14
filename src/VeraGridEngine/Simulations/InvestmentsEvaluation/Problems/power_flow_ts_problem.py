@@ -6,13 +6,15 @@ from typing import List, Union
 import numpy as np
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Simulations.InvestmentsEvaluation.Problems.black_box_problem_template import BlackBoxProblemTemplate
+from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
+from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
+from VeraGridEngine.Simulations.InvestmentsEvaluation.investments_modifiers import (
+    InvestmentsModifierBuilder,
+    InvestmentsModifiers,
+)
 from VeraGridEngine.Simulations.InvestmentsEvaluation.Problems.linear_opf_ts_problem import (
-    apply_investments_by_year,
-    collect_device_states,
     correct_x,
     determine_starting_index_of_every_year,
-    force_investment_candidates_off,
-    restore_device_states,
 )
 from VeraGridEngine.Utils.scores import (get_overload_score, get_voltage_phase_score, get_voltage_module_score,
                                          TechnoEconomicScores)
@@ -27,6 +29,7 @@ from VeraGridEngine.basic_structures import IntVec, Vec, StrVec
 
 def power_flow_ts_function(inv_list: List[Investment],
                            grid: MultiCircuit,
+                           scn_idx: int,
                            pf_options: PowerFlowOptions,
                            time_indices: IntVec,
                            opf_time_series_results: Union[None, OptimalPowerFlowTimeSeriesResults],
@@ -38,11 +41,13 @@ def power_flow_ts_function(inv_list: List[Investment],
                            vm_min: Vec,
                            va_cost: Vec,
                            va_max: Vec,
-                           va_min: Vec) -> TechnoEconomicScores:
+                           va_min: Vec,
+                           investments_modifiers: InvestmentsModifiers | None = None) -> TechnoEconomicScores:
     """
     Compute the power flow of the grid given an investments group
     :param inv_list: list of Investments
     :param grid: MultiCircuit grid
+    :param scn_idx: Stochastic scenario column to compile
     :param pf_options: Power flow options
     :param time_indices: Time indices of the investments
     :param opf_time_series_results: Optimal power flow results
@@ -58,11 +63,13 @@ def power_flow_ts_function(inv_list: List[Investment],
     :return: InvestmentScores
     """
     driver = PowerFlowTimeSeriesDriver(grid=grid,
+                                       scn_idx=scn_idx,
                                        options=pf_options,
                                        time_indices=time_indices,
                                        opf_time_series_results=opf_time_series_results,
                                        clustering_results=clustering_results,
-                                       engine=engine)
+                                       engine=engine,
+                                       investments_modifiers=investments_modifiers)
     driver.run()
 
     scores = TechnoEconomicScores()
@@ -94,12 +101,13 @@ class TimeSeriesPowerFlowInvestmentProblem(BlackBoxProblemTemplate):
     """
     __slots__ = (
         "pf_options",
+        "scn_idx",
         "time_indices",
         "opf_time_series_results",
         "clustering_results",
         "engine",
         "years_starts_indices",
-        "get_all_elements_dict",
+        "modifier_builder",
         "vm_cost",
         "vm_max",
         "vm_min",
@@ -112,6 +120,7 @@ class TimeSeriesPowerFlowInvestmentProblem(BlackBoxProblemTemplate):
     def __init__(self, grid: MultiCircuit,
                  pf_options: PowerFlowOptions,
                  time_indices: Union[IntVec, None],
+                 scn_idx: int,
                  clustering_results: Union[ClusteringResults, None] = None,
                  opf_time_series_results: Union[None, OptimalPowerFlowTimeSeriesResults] = None,
                  engine: EngineType = EngineType.VeraGrid) -> None:
@@ -119,6 +128,7 @@ class TimeSeriesPowerFlowInvestmentProblem(BlackBoxProblemTemplate):
         Constructor
         :param grid: MultiCircuit
         :param pf_options: PowerFlowOptions
+        :param scn_idx: Stochastic scenario column to compile
         :param time_indices: Time indices of the investments
         :param clustering_results: Clustering results
         :param opf_time_series_results: Optimal power flow results
@@ -132,6 +142,7 @@ class TimeSeriesPowerFlowInvestmentProblem(BlackBoxProblemTemplate):
 
         # options object
         self.pf_options = pf_options
+        self.scn_idx: int = scn_idx
         if time_indices is None:
             self.time_indices = grid.get_all_time_indices()
         else:
@@ -146,17 +157,18 @@ class TimeSeriesPowerFlowInvestmentProblem(BlackBoxProblemTemplate):
         self.years_starts_indices = self.time_indices[local_year_indices]
         self.x_max *= len(self.years_starts_indices)
 
-        # gather a dictionary of all the elements, this serves for the investments generation
-        self.get_all_elements_dict, dict_ok = self.grid.get_all_elements_dict()
-
-        if dict_ok:
-            pass
-        else:
-            self.logger.add_warning("Some investment devices are missing from the grid element dictionary")
-
-        force_investment_candidates_off(investments_by_group=self.investments_by_group,
-                                        all_elements_dict=self.get_all_elements_dict,
-                                        logger=self.logger)
+        # Build an immutable numerical-circuit modifier index once for all evaluations.
+        base_nc: NumericalCircuit = compile_numerical_circuit_at(
+            circuit=self.grid,
+            t_idx=int(self.time_indices[0]) if len(self.time_indices) > 0 else None,
+            scn_idx=self.scn_idx,
+            logger=self.logger,
+        )
+        self.modifier_builder: InvestmentsModifierBuilder = InvestmentsModifierBuilder(
+            nc=base_nc,
+            investments_by_group=self.investments_by_group,
+            logger=self.logger,
+        )
 
         # compose useful arrays
         self.vm_cost = np.array([e.Vm_cost for e in grid.get_buses()], dtype=float)
@@ -221,36 +233,32 @@ class TimeSeriesPowerFlowInvestmentProblem(BlackBoxProblemTemplate):
             else:
                 pass
 
-        states = collect_device_states(investments_by_group=self.investments_by_group,
-                                       x=x_int,
-                                       all_elements_dict=self.get_all_elements_dict)
+        modifiers: InvestmentsModifiers = self.modifier_builder.build_by_year(
+            investments_by_group=self.investments_by_group,
+            x=x_int,
+            years_starts_indices=self.years_starts_indices,
+        )
 
-        apply_investments_by_year(investments_by_group=self.investments_by_group,
-                                  x=x_int,
-                                  all_elements_dict=self.get_all_elements_dict,
-                                  years_starts_indices=self.years_starts_indices)
+        scores = power_flow_ts_function(inv_list=inv_list,
+                                        grid=self.grid,
+                                        scn_idx=self.scn_idx,
+                                        pf_options=self.pf_options,
+                                        time_indices=self.time_indices,
+                                        opf_time_series_results=self.opf_time_series_results,
+                                        clustering_results=self.clustering_results,
+                                        engine=self.engine,
+                                        branches_cost=self.branches_cost,
+                                        vm_cost=self.vm_cost,
+                                        vm_max=self.vm_max,
+                                        vm_min=self.vm_min,
+                                        va_cost=self.va_cost,
+                                        va_max=self.va_max,
+                                        va_min=self.va_min,
+                                        investments_modifiers=modifiers)
 
-        try:
-            scores = power_flow_ts_function(inv_list=inv_list,
-                                            grid=self.grid,
-                                            pf_options=self.pf_options,
-                                            time_indices=self.time_indices,
-                                            opf_time_series_results=self.opf_time_series_results,
-                                            clustering_results=self.clustering_results,
-                                            engine=self.engine,
-                                            branches_cost=self.branches_cost,
-                                            vm_cost=self.vm_cost,
-                                            vm_max=self.vm_max,
-                                            vm_min=self.vm_min,
-                                            va_cost=self.va_cost,
-                                            va_max=self.va_max,
-                                            va_min=self.va_min)
-
-            return np.array([scores.losses_score,
-                             scores.overload_score,
-                             scores.voltage_module_score,
-                             scores.voltage_angle_score,
-                             scores.capex_score,
-                             scores.opex_score])
-        finally:
-            restore_device_states(states=states)
+        return np.array([scores.losses_score,
+                         scores.overload_score,
+                         scores.voltage_module_score,
+                         scores.voltage_angle_score,
+                         scores.capex_score,
+                         scores.opex_score])

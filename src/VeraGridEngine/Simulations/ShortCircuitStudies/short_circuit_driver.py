@@ -9,7 +9,7 @@ import numpy as np
 
 from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
-from VeraGridEngine.basic_structures import CxVec, Vec
+from VeraGridEngine.basic_structures import CxVec, Vec, IntVec
 from VeraGridEngine.Simulations.PowerFlow.power_flow_driver import PowerFlowResults, PowerFlowOptions
 from VeraGridEngine.Simulations.PowerFlow3ph.power_flow_driver_3ph import PowerFlowResults3Ph
 from VeraGridEngine.Simulations.OPF.opf_results import OptimalPowerFlowResults
@@ -22,19 +22,22 @@ from VeraGridEngine.Simulations.ShortCircuitStudies.short_circuit_results import
 from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
 from VeraGridEngine.Devices import Line, Bus
 from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
-from VeraGridEngine.Simulations.driver_template import DriverTemplate
+from VeraGridEngine.Simulations.driver_template import SimulationDriverTemplate
 from VeraGridEngine.Simulations.ShortCircuitStudies.short_circuit_options import ShortCircuitOptions
+from VeraGridEngine.Simulations.ShortCircuitStudies.study_signature import short_circuit_snapshot_signature
 from VeraGridEngine.enumerations import FaultType, SimulationTypes, MethodShortCircuit, PhasesShortCircuit
 from VeraGridEngine.Devices.types import BRANCH_TYPES
 
 
-class ShortCircuitDriver(DriverTemplate):
+class ShortCircuitDriver(SimulationDriverTemplate):
     __slots__ = (
         "pf_results",
         "pf_results3ph",
         "pf_options",
         "opf_results",
         "options",
+        "fault_indices",
+        "numerical_circuit",
     )
 
     name = 'Short Circuit'
@@ -45,7 +48,9 @@ class ShortCircuitDriver(DriverTemplate):
                  pf_options: PowerFlowOptions | None,
                  pf_results: PowerFlowResults | None,
                  pf_results3ph: PowerFlowResults3Ph | None,
-                 opf_results: OptimalPowerFlowResults | None = None):
+                 opf_results: OptimalPowerFlowResults | None = None,
+                 fault_indices: list[int] | None = None,
+                 numerical_circuit: NumericalCircuit | None = None):
         """
         ShortCircuitDriver class constructor
         :param grid: MultiCircuit Object
@@ -53,17 +58,28 @@ class ShortCircuitDriver(DriverTemplate):
         :param pf_options: PowerFlowOptions
         :param pf_results: PowerFlowResults
         :param opf_results: OptimalPowerFlowResults
+        :param fault_indices: Optional subset of event indices to solve while retaining result identities.
+        :param numerical_circuit: Optional event-modified numerical snapshot to solve.
         """
         # assert isinstance(pf_results, PowerFlowResults)
-        DriverTemplate.__init__(self, grid=grid)
+        SimulationDriverTemplate.__init__(self, grid=grid)
 
         self.pf_results: PowerFlowResults | None = pf_results
         self.pf_results3ph: PowerFlowResults3Ph | None  = pf_results3ph
         self.pf_options: PowerFlowOptions | None = pf_options
         self.opf_results: OptimalPowerFlowResults | None = opf_results
+        self.numerical_circuit: NumericalCircuit | None = numerical_circuit
 
         # Options to use
         self.options: ShortCircuitOptions | None = options
+        if fault_indices is None:
+            self.fault_indices: list[int] | None = None
+        elif (len(set(fault_indices)) != len(fault_indices)
+              or any(not isinstance(index, int) or isinstance(index, bool)
+                     or index < 0 or index >= len(grid.short_circuit_event) for index in fault_indices)):
+            raise ValueError('Fault indices must be distinct valid event indices')
+        else:
+            self.fault_indices = list(fault_indices)
 
         # declare an empty results object
         n = grid.get_bus_number()
@@ -188,21 +204,21 @@ class ShortCircuitDriver(DriverTemplate):
             n=nc.nbus,
             m=nc.nbr,
             n_hvdc=nc.nhvdc,
-            n_vsc=nc.nvsc,
+            n_vsc=nc.nconv,
             bus_names=nc.bus_data.names,
             branch_names=nc.passive_branch_data.names,
             hvdc_names=nc.hvdc_data.names,
-            vsc_names=nc.vsc_data.names,
+            vsc_names=nc.converter_data.names,
             sc_names=np.array(["SC"]),
             bus_types=nc.bus_data.bus_types,
             area_names=None
         )
 
-        results.Sbus[:, 0] = nc.get_power_injections_pu()
-        results.voltage[:, 0] = np.zeros(nbus, dtype=complex)
-        results.Sf[:, 0] = np.zeros(nbr, dtype=complex)
-        results.If[:, 0] = np.zeros(nbr, dtype=complex)
-        results.losses[:, 0] = np.zeros(nbr, dtype=complex)
+        results.Sbus1[:, 0] = nc.get_power_injections_pu()
+        results.voltage1[:, 0] = np.zeros(nbus, dtype=complex)
+        results.Sf1[:, 0] = np.zeros(nbr, dtype=complex)
+        results.If1[:, 0] = np.zeros(nbr, dtype=complex)
+        results.losses1[:, 0] = np.zeros(nbr, dtype=complex)
         results.SCpower[:, 0] = np.zeros(nbus, dtype=complex)
 
         return results
@@ -363,11 +379,11 @@ class ShortCircuitDriver(DriverTemplate):
             n=nc.nbus,
             m=nc.nbr,
             n_hvdc=nc.nhvdc,
-            n_vsc=nc.nvsc,
+            n_vsc=nc.nconv,
             bus_names=nc.bus_data.names,
             branch_names=nc.passive_branch_data.names,
             hvdc_names=nc.hvdc_data.names,
-            vsc_names=nc.vsc_data.names,
+            vsc_names=nc.converter_data.names,
             sc_names=np.array(["SC"]),
             bus_types=nc.bus_data.bus_types,
             area_names=None
@@ -421,11 +437,11 @@ class ShortCircuitDriver(DriverTemplate):
             n=nc.nbus,
             m=nc.nbr,
             n_hvdc=nc.nhvdc,
-            n_vsc=nc.nvsc,
+            n_vsc=nc.nconv,
             bus_names=nc.bus_data.names,
             branch_names=nc.passive_branch_data.names,
             hvdc_names=nc.hvdc_data.names,
-            vsc_names=nc.vsc_data.names,
+            vsc_names=nc.converter_data.names,
             sc_names=np.array(["SC"]),
             bus_types=nc.bus_data.bus_types,
             area_names=None
@@ -471,9 +487,27 @@ class ShortCircuitDriver(DriverTemplate):
         else:
             grid = self.grid
 
+        # Sequence networks cannot represent a switch with unequal pole states.
+        partial_switches: list[str] = [switch.name for switch in grid.switch_devices
+                                       if switch.active
+                                       and any((switch.phase_a_closed, switch.phase_b_closed, switch.phase_c_closed))
+                                       and not all((switch.phase_a_closed, switch.phase_b_closed, switch.phase_c_closed))]
+        if (len(partial_switches) > 0
+                and any(event.method != MethodShortCircuit.phases for index, event in enumerate(grid.short_circuit_event)
+                        if self.fault_indices is None or index in self.fault_indices)):
+            self.logger.add_error('Partially open switches require phase-domain faults',
+                                  value=', '.join(partial_switches))
+            self._is_running = False
+            self.toc()
+            return
+        else:
+            pass
+
         # Compile the grid
-        nc = compile_numerical_circuit_at(
+        if self.numerical_circuit is None:
+            nc = compile_numerical_circuit_at(
             circuit=grid,
+            scn_idx=0,
             t_idx=None,
             apply_temperature=self.pf_options.apply_temperature_correction,
             branch_tolerance_mode=self.pf_options.branch_impedance_tolerance_mode,
@@ -483,8 +517,10 @@ class ShortCircuitDriver(DriverTemplate):
             control_taps_phase=self.pf_options.control_taps_phase,
             control_remote_voltage=self.pf_options.control_remote_voltage,
             logger=self.logger,
-            fill_three_phase=True
-        )
+            fill_three_phase=True,
+            )
+        else:
+            nc = self.numerical_circuit.copy()
 
         calculation_inputs = nc.split_into_islands(
             ignore_single_node_islands=self.pf_options.ignore_single_node_islands
@@ -495,18 +531,34 @@ class ShortCircuitDriver(DriverTemplate):
             n=nc.nbus,
             m=nc.nbr,
             n_hvdc=nc.nhvdc,
-            n_vsc=nc.nvsc,
+            n_vsc=nc.nconv,
             bus_names=nc.bus_data.names,
             branch_names=nc.passive_branch_data.names,
             hvdc_names=nc.hvdc_data.names,
-            vsc_names=nc.vsc_data.names,
+            vsc_names=nc.converter_data.names,
             sc_names=grid.get_short_circuit_event_names(),
-            bus_types=nc.bus_data.bus_types
+            bus_types=nc.bus_data.bus_types,
+            area_names=grid.get_area_names()
         )
+
+        # Preserve compiled identities so downstream studies cannot confuse duplicate names.
+        results.branch_idtags = nc.passive_branch_data.idtag.copy()
+        results.fault_idtags = np.array([event.idtag for event in grid.short_circuit_event], dtype=object)
+        results.snapshot_signature = np.array([short_circuit_snapshot_signature(grid)], dtype=object)
+        results.bus_fault_study = np.array([int(not self.options.mid_line_fault)], dtype=int)
+        if self.pf_results is not None:
+            results.sequence_prefault_signature = self.pf_results.snapshot_signature.copy()
+        else:
+            pass
+        if self.pf_results3ph is not None:
+            results.phase_prefault_signature = self.pf_results3ph.snapshot_signature.copy()
+        else:
+            pass
 
         bus_dict = grid.get_bus_index_dict()
 
-        for k_sc, sc_definition in enumerate(grid.short_circuit_event):
+        for k_sc, sc_definition in ((index, event) for index, event in enumerate(grid.short_circuit_event)
+                                    if self.fault_indices is None or index in self.fault_indices):
 
             self.report_text("Running " + sc_definition.name + "...")
 
@@ -552,6 +604,7 @@ class ShortCircuitDriver(DriverTemplate):
                                 if sc_definition.method == MethodShortCircuit.sequences:
 
                                     if self.pf_results is not None:
+                                        errors_before: int = self.logger.error_count()
                                         res = self.single_short_circuit_sequences(
                                             nc=island,
                                             Vpf=self.pf_results.voltage,  # will be slices inside
@@ -567,7 +620,15 @@ class ShortCircuitDriver(DriverTemplate):
                                                                   island.bus_data.original_idx,
                                                                   island.passive_branch_data.original_idx,
                                                                   island.hvdc_data.original_idx,
-                                                                  island.vsc_data.original_idx)
+                                                                  island.converter_data.original_idx)
+                                        # A bolted fault can drive every solved voltage to zero,
+                                        # but a singular/failed solve must leave fault_solved as 0.
+                                        solve_ok: bool = self.logger.error_count() == errors_before
+                                        if solve_ok and np.any(np.abs(
+                                                self.pf_results.voltage[island.bus_data.original_idx]) > 1e-10):
+                                            results.fault_solved[k_sc] = 1
+                                        else:
+                                            results.fault_solved[k_sc] = 0
                                     else:
                                         self.logger.add_error("Sequence power flow results missing")
 
@@ -578,9 +639,9 @@ class ShortCircuitDriver(DriverTemplate):
                                             nc=island,
                                             V_pf=self.pf_results.voltage[island.bus_data.original_idx],
                                             S_pf=self.pf_results.Sbus[island.bus_data.original_idx],
-                                            St_vsc_pf=self.pf_results.St_vsc[island.vsc_data.original_idx],
-                                            Pfp_vsc_pf=self.pf_results.Pfp_vsc[island.vsc_data.original_idx],
-                                            Pfn_vsc_pf=self.pf_results.Pfn_vsc[island.vsc_data.original_idx],
+                                            St_vsc_pf=self.pf_results.St_vsc[island.converter_data.original_idx],
+                                            Pfp_vsc_pf=self.pf_results.Pfp_vsc[island.converter_data.original_idx],
+                                            Pfn_vsc_pf=self.pf_results.Pfn_vsc[island.converter_data.original_idx],
                                             Z_fault=Zf[island.bus_data.original_idx],
                                             fault_bus=island_bus_index,
                                             options=self.pf_options,
@@ -594,7 +655,7 @@ class ShortCircuitDriver(DriverTemplate):
                                                                   island.bus_data.original_idx,
                                                                   island.passive_branch_data.original_idx,
                                                                   island.hvdc_data.original_idx,
-                                                                  island.vsc_data.original_idx)
+                                                                  island.converter_data.original_idx)
                                     else:
                                         self.logger.add_error("Sequence power flow results missing")
 
@@ -625,12 +686,66 @@ class ShortCircuitDriver(DriverTemplate):
                                                                   island.bus_data.original_idx,
                                                                   island.passive_branch_data.original_idx,
                                                                   island.hvdc_data.original_idx,
-                                                                  island.vsc_data.original_idx)
+                                                                  island.converter_data.original_idx)
+                                        results.fault_solved[k_sc] = int(np.any(np.abs(
+                                            self.pf_results3ph.voltage_A[island.bus_data.original_idx]) > 1e-10)
+                                            or np.any(np.abs(self.pf_results3ph.voltage_B[
+                                                island.bus_data.original_idx]) > 1e-10)
+                                            or np.any(np.abs(self.pf_results3ph.voltage_C[
+                                                island.bus_data.original_idx]) > 1e-10))
                                     else:
                                         self.logger.add_error("3ph power flow results missing")
 
                                 else:
                                     raise Exception(f"unknown short circuit method: {sc_definition.method}")
+                            else:
+                                # An independent island keeps its prefault branch currents.
+                                branches: IntVec = island.passive_branch_data.original_idx
+                                buses: IntVec = island.bus_data.original_idx
+                                if sc_definition.method == MethodShortCircuit.sequences and self.pf_results is not None:
+                                    results.voltage1[buses, k_sc] = self.pf_results.voltage[buses]
+                                    results.Sbus1[buses, k_sc] = self.pf_results.Sbus[buses]
+                                    results.Sf1[branches, k_sc] = self.pf_results.Sf[branches]
+                                    results.St1[branches, k_sc] = self.pf_results.St[branches]
+                                    results.If1[branches, k_sc] = self.pf_results.If[branches]
+                                    results.It1[branches, k_sc] = self.pf_results.It[branches]
+                                    results.Vbranch1[branches, k_sc] = self.pf_results.Vbranch[branches]
+                                    results.loading1[branches, k_sc] = self.pf_results.loading[branches]
+                                    results.losses1[branches, k_sc] = self.pf_results.losses[branches]
+                                elif sc_definition.method == MethodShortCircuit.phases and self.pf_results3ph is not None:
+                                    results.voltageN[buses, k_sc] = self.pf_results3ph.voltage_N[buses]
+                                    results.voltageA[buses, k_sc] = self.pf_results3ph.voltage_A[buses]
+                                    results.voltageB[buses, k_sc] = self.pf_results3ph.voltage_B[buses]
+                                    results.voltageC[buses, k_sc] = self.pf_results3ph.voltage_C[buses]
+                                    results.SbusN[buses, k_sc] = self.pf_results3ph.Sbus_N[buses]
+                                    results.SbusA[buses, k_sc] = self.pf_results3ph.Sbus_A[buses]
+                                    results.SbusB[buses, k_sc] = self.pf_results3ph.Sbus_B[buses]
+                                    results.SbusC[buses, k_sc] = self.pf_results3ph.Sbus_C[buses]
+                                    results.SfA[branches, k_sc] = self.pf_results3ph.Sf_A[branches]
+                                    results.SfB[branches, k_sc] = self.pf_results3ph.Sf_B[branches]
+                                    results.SfC[branches, k_sc] = self.pf_results3ph.Sf_C[branches]
+                                    results.StA[branches, k_sc] = self.pf_results3ph.St_A[branches]
+                                    results.StB[branches, k_sc] = self.pf_results3ph.St_B[branches]
+                                    results.StC[branches, k_sc] = self.pf_results3ph.St_C[branches]
+                                    results.IfN[branches, k_sc] = self.pf_results3ph.If_N[branches]
+                                    results.IfA[branches, k_sc] = self.pf_results3ph.If_A[branches]
+                                    results.IfB[branches, k_sc] = self.pf_results3ph.If_B[branches]
+                                    results.IfC[branches, k_sc] = self.pf_results3ph.If_C[branches]
+                                    results.ItA[branches, k_sc] = self.pf_results3ph.It_A[branches]
+                                    results.ItB[branches, k_sc] = self.pf_results3ph.It_B[branches]
+                                    results.ItC[branches, k_sc] = self.pf_results3ph.It_C[branches]
+                                    results.ItN[branches, k_sc] = self.pf_results3ph.It_N[branches]
+                                    results.VbranchA[branches, k_sc] = self.pf_results3ph.Vbranch_A[branches]
+                                    results.VbranchB[branches, k_sc] = self.pf_results3ph.Vbranch_B[branches]
+                                    results.VbranchC[branches, k_sc] = self.pf_results3ph.Vbranch_C[branches]
+                                    results.loadingA[branches, k_sc] = self.pf_results3ph.loading_A[branches]
+                                    results.loadingB[branches, k_sc] = self.pf_results3ph.loading_B[branches]
+                                    results.loadingC[branches, k_sc] = self.pf_results3ph.loading_C[branches]
+                                    results.lossesA[branches, k_sc] = self.pf_results3ph.losses_A[branches]
+                                    results.lossesB[branches, k_sc] = self.pf_results3ph.losses_B[branches]
+                                    results.lossesC[branches, k_sc] = self.pf_results3ph.losses_C[branches]
+                                else:
+                                    pass
                 else:
                     self.logger.add_error(
                         msg="Device not found",
@@ -650,6 +765,10 @@ class ShortCircuitDriver(DriverTemplate):
             results.voltage1 = nc.propagate_bus_result(results.voltage1)
             results.voltage0 = nc.propagate_bus_result(results.voltage0)
             results.voltage2 = nc.propagate_bus_result(results.voltage2)
+            results.voltageN = nc.propagate_bus_result(results.voltageN)
+            results.voltageA = nc.propagate_bus_result(results.voltageA)
+            results.voltageB = nc.propagate_bus_result(results.voltageB)
+            results.voltageC = nc.propagate_bus_result(results.voltageC)
 
         self.results = results
         self._is_running = False

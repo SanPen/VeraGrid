@@ -59,7 +59,7 @@ def _small_problem(bipolar=False, asynchronous=False, hvdc=False):
                                           control_taps_phase=False,
                                           control_remote_voltage=False)
     # An island need not preserve the original global converter indexing.
-    nc.vsc_data.original_idx[:] = [3, 0, 2]
+    nc.converter_data.original_idx[:] = [3, 0, 2]
     prefault_power = np.array([-30-4j, 0j, -60+8j, -80-10j])
     qmax, qmin = nc.get_reactive_power_limits()
     problem = PfAcDcWithNegativePolesSc(
@@ -103,17 +103,17 @@ def _assert_full_jacobian(problem):
 def test_sc_jacobian_matches_dense_residual_difference(voltage):
     """Cover the deadband, current saturation, both blocking branches and VDL."""
     problem = _small_problem()
-    problem.Vm[problem.nc.vsc_data.T] = voltage
-    problem.Va[problem.nc.vsc_data.T] = [0.17, -0.12, 0.08]
+    problem.Vm[problem.nc.converter_data.T] = voltage
+    problem.Va[problem.nc.converter_data.T] = [0.17, -0.12, 0.08]
     _assert_full_jacobian(problem)
 
 
 def test_sc_jacobian_bipolar_negative_pole():
     """Only the last VSC has a negative pole, whose voltage angle is pi."""
     problem = _small_problem(bipolar=True)
-    assert problem.nc.vsc_data.F[2] in problem.i_u_vm
-    assert problem.nc.vsc_data.F_dcn[2] in problem.i_u_vm
-    problem.Vm[problem.nc.vsc_data.T] = [0.78, 0.86, 0.91]
+    assert problem.nc.converter_data.F[2] in problem.i_u_vm
+    assert problem.nc.converter_data.F_dcn[2] in problem.i_u_vm
+    problem.Vm[problem.nc.converter_data.T] = [0.78, 0.86, 0.91]
     _assert_full_jacobian(problem)
 
 
@@ -121,7 +121,7 @@ def test_sc_jacobian_hvdc_residual_dependencies():
     """Derivative selection must preserve the actual legacy HVDC residual."""
     problem = _small_problem(hvdc=True)
     problem.Pf_hvdc[:] = 0.06
-    problem.Va[problem.nc.vsc_data.T] = [0.11, -0.04, 0.02]
+    problem.Va[problem.nc.converter_data.T] = [0.11, -0.04, 0.02]
     _assert_full_jacobian(problem)
 
 
@@ -129,15 +129,15 @@ def test_sc_jacobian_hvdc_residual_dependencies():
 def test_sc_jacobian_control_boundaries(voltage):
     """At a nonsmooth limit use the same forward derivative as the full option."""
     problem = _small_problem()
-    problem.Vm[problem.nc.vsc_data.T] = voltage
+    problem.Vm[problem.nc.converter_data.T] = voltage
     _assert_full_jacobian(problem)
 
 
 def test_sc_jacobian_negative_reactive_current_limit():
     """Retain the selected WECC limiting rule for a negative reactive command."""
     problem = _small_problem()
-    problem.St_vsc_pf[problem.nc.vsc_data.original_idx[2]] = -60.0+120.0j
-    problem.Vm[problem.nc.vsc_data.T] = 0.25
+    problem.St_vsc_pf[problem.nc.converter_data.original_idx[2]] = -60.0+120.0j
+    problem.Vm[problem.nc.converter_data.T] = 0.25
     _assert_full_jacobian(problem)
 
 
@@ -145,7 +145,7 @@ def test_sc_jacobian_negative_reactive_current_limit():
 def test_sc_jacobian_asynchronous_reactive_injection(no_slip_solution):
     """Include machine Q(V) and its existing prefault-admittance fallback."""
     problem = _small_problem(asynchronous=True)
-    problem.Vm[problem.nc.vsc_data.T] = [0.89, 0.87, 0.91]
+    problem.Vm[problem.nc.converter_data.T] = [0.89, 0.87, 0.91]
     if no_slip_solution:
         problem.nc.generator_data.p[:] = 1e6
         reactive = problem._compute_sc_asynchronous_generator_q_per_bus(problem.Vm.astype(complex))

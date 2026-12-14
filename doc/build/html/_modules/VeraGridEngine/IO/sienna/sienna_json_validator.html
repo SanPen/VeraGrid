@@ -1,0 +1,612 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.sienna.sienna_json_validator &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.sienna.sienna_json_validator</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.sienna.sienna_json_validator</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Standard-library validation for the supported Sienna v0.4 interchange subset.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">SiennaImpedanceUnitBasis</span><span class="p">,</span> <span class="n">SiennaSchemaVersion</span><span class="p">,</span> <span class="n">SiennaUnitSystem</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.sienna.devices.format_version</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_sienna_format_version</span>
+
+
+<div class="viewcode-block" id="SiennaJsonValidator">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.sienna.html#VeraGridEngine.IO.sienna.sienna_json_validator.SiennaJsonValidator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SiennaJsonValidator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate the Sienna records this adapter can convert without external packages.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;schema_directory&quot;</span><span class="p">,)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">schema_directory</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store the selected schema root for provenance.</span>
+
+<span class="sd">        :param schema_directory: Root directory of the pinned SiennaSchemas checkout.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">schema_directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">schema_directory</span>
+
+<div class="viewcode-block" id="SiennaJsonValidator.validate">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.sienna.html#VeraGridEngine.IO.sienna.sienna_json_validator.SiennaJsonValidator.validate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">document</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Validate every document field the first adapter reads or writes.</span>
+
+<span class="sd">        :param document: Parsed Sienna SystemDocument object.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        :raises ValueError: When the document is outside the supported subset.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">schema_directory</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Sienna schema directory does not exist: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">schema_directory</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">schema_version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_string</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="s2">&quot;schema_version&quot;</span><span class="p">,</span> <span class="s2">&quot;SystemDocument&quot;</span><span class="p">)</span>
+        <span class="n">resolve_sienna_format_version</span><span class="p">(</span><span class="n">schema_version</span><span class="p">)</span>
+        <span class="n">frequency</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">document</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;frequency&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">frequency</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_number</span><span class="p">(</span><span class="n">frequency</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;SystemDocument frequency must be a number when provided&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">_validate_empty_tables</span><span class="p">(</span><span class="n">document</span><span class="p">)</span>
+        <span class="n">components</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">_object</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="s2">&quot;components&quot;</span><span class="p">,</span> <span class="s2">&quot;SystemDocument&quot;</span><span class="p">)</span>
+        <span class="n">_validate_component_buckets</span><span class="p">(</span><span class="n">components</span><span class="p">)</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_empty_tables</span><span class="p">(</span><span class="n">document</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Reject tables and profile storage this static adapter cannot preserve.</span>
+
+<span class="sd">    :param document: Parsed Sienna SystemDocument object.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises ValueError: When unsupported data would be discarded.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">table_names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;supplemental_attributes&quot;</span><span class="p">,</span> <span class="s2">&quot;supplemental_attribute_associations&quot;</span><span class="p">,</span>
+                              <span class="s2">&quot;plant_associations&quot;</span><span class="p">,</span> <span class="s2">&quot;combined_cycle_associations&quot;</span><span class="p">,</span> <span class="s2">&quot;service_associations&quot;</span><span class="p">,</span>
+                              <span class="s2">&quot;trading_hub_associations&quot;</span><span class="p">,</span> <span class="s2">&quot;voltage_control_associations&quot;</span><span class="p">,</span>
+                              <span class="s2">&quot;time_series_associations&quot;</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">table_name</span> <span class="ow">in</span> <span class="n">table_names</span><span class="p">:</span>
+        <span class="n">table_value</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">document</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">table_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">table_value</span> <span class="o">!=</span> <span class="nb">list</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Sienna &#39;</span><span class="si">{</span><span class="n">table_name</span><span class="si">}</span><span class="s2">&#39; must be an empty array for this static adapter&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">storage_file</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">document</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;time_series_storage_file&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">storage_file</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Sienna time_series_storage_file must be null for this static adapter&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_component_buckets</span><span class="p">(</span><span class="n">components</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate supported component buckets before component construction.</span>
+
+<span class="sd">    :param components: Sienna component buckets.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises ValueError: When a bucket or component is unsupported or malformed.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">supported_types</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;ACBus&quot;</span><span class="p">,</span> <span class="s2">&quot;AGC&quot;</span><span class="p">,</span> <span class="s2">&quot;Arc&quot;</span><span class="p">,</span> <span class="s2">&quot;Area&quot;</span><span class="p">,</span> <span class="s2">&quot;AreaInterchange&quot;</span><span class="p">,</span> <span class="s2">&quot;BilateralTransaction&quot;</span><span class="p">,</span>
+                                 <span class="s2">&quot;DCBus&quot;</span><span class="p">,</span> <span class="s2">&quot;DiscreteControlledACBranch&quot;</span><span class="p">,</span> <span class="s2">&quot;EnergyReservoirStorage&quot;</span><span class="p">,</span>
+                                 <span class="s2">&quot;ExponentialLoad&quot;</span><span class="p">,</span> <span class="s2">&quot;FACTSControlDevice&quot;</span><span class="p">,</span> <span class="s2">&quot;FixedAdmittance&quot;</span><span class="p">,</span>
+                                 <span class="s2">&quot;GenericArcImpedance&quot;</span><span class="p">,</span> <span class="s2">&quot;GroupReserve&quot;</span><span class="p">,</span> <span class="s2">&quot;HybridSystem&quot;</span><span class="p">,</span> <span class="s2">&quot;HydroDispatch&quot;</span><span class="p">,</span>
+                                 <span class="s2">&quot;HydroPumpTurbine&quot;</span><span class="p">,</span> <span class="s2">&quot;HydroReservoir&quot;</span><span class="p">,</span> <span class="s2">&quot;HydroTurbine&quot;</span><span class="p">,</span> <span class="s2">&quot;InterconnectingConverter&quot;</span><span class="p">,</span>
+                                 <span class="s2">&quot;InterruptiblePowerLoad&quot;</span><span class="p">,</span> <span class="s2">&quot;InterruptibleStandardLoad&quot;</span><span class="p">,</span> <span class="s2">&quot;Line&quot;</span><span class="p">,</span> <span class="s2">&quot;LoadZone&quot;</span><span class="p">,</span>
+                                 <span class="s2">&quot;MotorLoad&quot;</span><span class="p">,</span> <span class="s2">&quot;OfflineReserve&quot;</span><span class="p">,</span> <span class="s2">&quot;OnlineReserve&quot;</span><span class="p">,</span> <span class="s2">&quot;PointToPointBid&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerLoad&quot;</span><span class="p">,</span>
+                                 <span class="s2">&quot;RenewableDispatch&quot;</span><span class="p">,</span> <span class="s2">&quot;RenewableNonDispatch&quot;</span><span class="p">,</span> <span class="s2">&quot;SeriesCompensator&quot;</span><span class="p">,</span>
+                                 <span class="s2">&quot;ShiftablePowerLoad&quot;</span><span class="p">,</span> <span class="s2">&quot;Source&quot;</span><span class="p">,</span> <span class="s2">&quot;StandardLoad&quot;</span><span class="p">,</span> <span class="s2">&quot;SwitchedAdmittance&quot;</span><span class="p">,</span>
+                                 <span class="s2">&quot;SynchronousCondenser&quot;</span><span class="p">,</span> <span class="s2">&quot;TModelHVDCLine&quot;</span><span class="p">,</span> <span class="s2">&quot;ThermalMultiStart&quot;</span><span class="p">,</span>
+                                 <span class="s2">&quot;ThermalStandard&quot;</span><span class="p">,</span> <span class="s2">&quot;ThreeWindingTransformer&quot;</span><span class="p">,</span> <span class="s2">&quot;TradingHub&quot;</span><span class="p">,</span> <span class="s2">&quot;TransformerCircuit&quot;</span><span class="p">,</span>
+                                 <span class="s2">&quot;TransmissionInterface&quot;</span><span class="p">,</span> <span class="s2">&quot;TwoTerminalGenericHVDCLine&quot;</span><span class="p">,</span> <span class="s2">&quot;TwoTerminalLCCLine&quot;</span><span class="p">,</span>
+                                 <span class="s2">&quot;TwoTerminalVSCLine&quot;</span><span class="p">,</span> <span class="s2">&quot;TwoWindingTransformer&quot;</span><span class="p">,</span> <span class="s2">&quot;VirtualParticipant&quot;</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">component_type</span><span class="p">,</span> <span class="n">items</span> <span class="ow">in</span> <span class="n">components</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">component_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">supported_types</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported Sienna component type &#39;</span><span class="si">{</span><span class="n">component_type</span><span class="si">}</span><span class="s2">&#39;&quot;</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Sienna component bucket &#39;</span><span class="si">{</span><span class="n">component_type</span><span class="si">}</span><span class="s2">&#39; must be an array&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">items</span><span class="p">):</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">component_type</span><span class="si">}</span><span class="s2">[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">] must be an object&quot;</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">component_type</span> <span class="o">==</span> <span class="s2">&quot;ACBus&quot;</span><span class="p">:</span>
+                    <span class="n">_validate_ac_bus</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">component_type</span> <span class="o">==</span> <span class="s2">&quot;Arc&quot;</span><span class="p">:</span>
+                    <span class="n">_validate_arc</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">component_type</span> <span class="o">==</span> <span class="s2">&quot;Area&quot;</span><span class="p">:</span>
+                    <span class="n">_validate_area</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">component_type</span> <span class="o">==</span> <span class="s2">&quot;DCBus&quot;</span><span class="p">:</span>
+                    <span class="n">_validate_dc_bus</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">component_type</span> <span class="o">==</span> <span class="s2">&quot;FixedAdmittance&quot;</span><span class="p">:</span>
+                    <span class="n">_validate_fixed_admittance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">component_type</span> <span class="o">==</span> <span class="s2">&quot;Line&quot;</span><span class="p">:</span>
+                    <span class="n">_validate_line</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">component_type</span> <span class="o">==</span> <span class="s2">&quot;LoadZone&quot;</span><span class="p">:</span>
+                    <span class="n">_validate_load_zone</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">component_type</span> <span class="o">==</span> <span class="s2">&quot;PowerLoad&quot;</span><span class="p">:</span>
+                    <span class="n">_validate_power_load</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_ac_bus</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate one Sienna AC bus record.</span>
+
+<span class="sd">    :param data: Raw Sienna ACBus record.</span>
+<span class="sd">    :param index: Bucket position for diagnostics.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;ACBus[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">]&quot;</span>
+    <span class="n">_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_string</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_boolean</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;available&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;number&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_optional_number</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;base_voltage&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_optional_number</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;magnitude&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_optional_number</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;angle&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_optional_min_max</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;voltage_limits&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_optional_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;area&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_optional_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;load_zone&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_area</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate one Sienna Area record.</span>
+
+<span class="sd">    :param data: Raw Sienna Area record.</span>
+<span class="sd">    :param index: Bucket position for diagnostics.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Area[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">]&quot;</span>
+    <span class="n">_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_string</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_positive_number</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;base_power&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_string</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;power_units&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_dc_bus</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate one Sienna DCBus record.</span>
+
+<span class="sd">    :param data: Raw Sienna DCBus record.</span>
+<span class="sd">    :param index: Bucket position for diagnostics.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;DCBus[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">]&quot;</span>
+    <span class="n">_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_string</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_boolean</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;available&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_number_property</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;number&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_optional_number</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;base_voltage&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_optional_number</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;magnitude&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_optional_min_max</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;voltage_limits&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_optional_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;area&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_optional_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;load_zone&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_arc</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate one Sienna directed arc record.</span>
+
+<span class="sd">    :param data: Raw Sienna Arc record.</span>
+<span class="sd">    :param index: Bucket position for diagnostics.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Arc[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">]&quot;</span>
+    <span class="n">_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;from_id&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;to_id&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_fixed_admittance</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate one component-MVAr Sienna fixed shunt.</span>
+
+<span class="sd">    :param data: Raw Sienna fixed-admittance record.</span>
+<span class="sd">    :param index: Bucket position for diagnostics.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;FixedAdmittance[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">]&quot;</span>
+    <span class="n">_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_string</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_boolean</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;available&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;bus&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_positive_number</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;base_power&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">admittance</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">_object</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;Y&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_number_property</span><span class="p">(</span><span class="n">admittance</span><span class="p">,</span> <span class="s2">&quot;real&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> Y&quot;</span><span class="p">)</span>
+    <span class="n">_number_property</span><span class="p">(</span><span class="n">admittance</span><span class="p">,</span> <span class="s2">&quot;imag&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> Y&quot;</span><span class="p">)</span>
+    <span class="n">unit_basis</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;admittance_units&quot;</span><span class="p">,</span> <span class="s2">&quot;COMPONENT_MVAR&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">unit_basis</span> <span class="o">!=</span> <span class="s2">&quot;COMPONENT_MVAR&quot;</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> admittance_units must be COMPONENT_MVAR&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_line</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate one component-base-pu Sienna line record.</span>
+
+<span class="sd">    :param data: Raw Sienna Line record.</span>
+<span class="sd">    :param index: Bucket position for diagnostics.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Line[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">]&quot;</span>
+    <span class="n">_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_string</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_boolean</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;available&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;arc&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_number_property</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_number_property</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_positive_number</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;base_power&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_number_property</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;rating&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_number_property</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;active_power_flow&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_number_property</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;reactive_power_flow&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_min_max</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;angle_limits&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_optional_from_to</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_optional_from_to</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;g&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">power_units</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_string</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;power_units&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">parameter_units</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;parameter_units&quot;</span><span class="p">,</span> <span class="n">SiennaImpedanceUnitBasis</span><span class="o">.</span><span class="n">COMPONENT_BASE</span><span class="o">.</span><span class="n">value</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">power_units</span> <span class="o">!=</span> <span class="n">SiennaUnitSystem</span><span class="o">.</span><span class="n">NATURAL_UNITS</span><span class="o">.</span><span class="n">value</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> power_units must be NATURAL_UNITS&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">parameter_units</span> <span class="o">!=</span> <span class="n">SiennaImpedanceUnitBasis</span><span class="o">.</span><span class="n">COMPONENT_BASE</span><span class="o">.</span><span class="n">value</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> parameter_units must be COMPONENT_BASE&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_load_zone</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate one Sienna LoadZone record.</span>
+
+<span class="sd">    :param data: Raw Sienna LoadZone record.</span>
+<span class="sd">    :param index: Bucket position for diagnostics.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;LoadZone[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">]&quot;</span>
+    <span class="n">_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_string</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_number_property</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;peak_active_power&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_number_property</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;peak_reactive_power&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_positive_number</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;base_power&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_string</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;power_units&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_power_load</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate one natural-unit Sienna static power-load record.</span>
+
+<span class="sd">    :param data: Raw Sienna PowerLoad record.</span>
+<span class="sd">    :param index: Bucket position for diagnostics.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;PowerLoad[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">]&quot;</span>
+    <span class="n">_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_string</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_boolean</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;available&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;bus&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_number_property</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;active_power&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_number_property</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;reactive_power&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_positive_number</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;base_power&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_number_property</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;max_active_power&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">_number_property</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;max_reactive_power&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">power_units</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_string</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;power_units&quot;</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">power_units</span> <span class="o">!=</span> <span class="n">SiennaUnitSystem</span><span class="o">.</span><span class="n">NATURAL_UNITS</span><span class="o">.</span><span class="n">value</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> power_units must be NATURAL_UNITS&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_object</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read one required JSON object property.</span>
+
+<span class="sd">    :param data: Raw JSON object.</span>
+<span class="sd">    :param key: Required property name.</span>
+<span class="sd">    :param label: Parent diagnostic label.</span>
+<span class="sd">    :return: Object property.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">value</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> property &#39;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&#39; must be an object&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">value</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_string</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read one required JSON string property.</span>
+
+<span class="sd">    :param data: Raw JSON object.</span>
+<span class="sd">    :param key: Required property name.</span>
+<span class="sd">    :param label: Parent diagnostic label.</span>
+<span class="sd">    :return: String property.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">value</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> property &#39;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&#39; must be a string&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">value</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_boolean</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read one required JSON Boolean property.</span>
+
+<span class="sd">    :param data: Raw JSON object.</span>
+<span class="sd">    :param key: Required property name.</span>
+<span class="sd">    :param label: Parent diagnostic label.</span>
+<span class="sd">    :return: Boolean property.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">value</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> property &#39;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&#39; must be a boolean&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">value</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read one required positive JSON integer property.</span>
+
+<span class="sd">    :param data: Raw JSON object.</span>
+<span class="sd">    :param key: Required property name.</span>
+<span class="sd">    :param label: Parent diagnostic label.</span>
+<span class="sd">    :return: Positive integer property.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">value</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> property &#39;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&#39; must be a positive integer&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">value</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_number_property</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read one required JSON numeric property.</span>
+
+<span class="sd">    :param data: Raw JSON object.</span>
+<span class="sd">    :param key: Required property name.</span>
+<span class="sd">    :param label: Parent diagnostic label.</span>
+<span class="sd">    :return: Numeric property.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">value</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_number</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> property &#39;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&#39; must be a number&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_positive_number</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read one required positive JSON numeric property.</span>
+
+<span class="sd">    :param data: Raw JSON object.</span>
+<span class="sd">    :param key: Required property name.</span>
+<span class="sd">    :param label: Parent diagnostic label.</span>
+<span class="sd">    :return: Positive numeric property.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_number_property</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> property &#39;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&#39; must be greater than zero&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">value</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_optional_number</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate one optional numeric property.</span>
+
+<span class="sd">    :param data: Raw JSON object.</span>
+<span class="sd">    :param key: Optional property name.</span>
+<span class="sd">    :param label: Parent diagnostic label.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">value</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">_number</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> property &#39;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&#39; must be a number when provided&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_optional_positive_integer</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate one optional positive integer property.</span>
+
+<span class="sd">    :param data: Raw JSON object.</span>
+<span class="sd">    :param key: Optional property name.</span>
+<span class="sd">    :param label: Parent diagnostic label.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">value</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> property &#39;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&#39; must be a positive integer when provided&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_optional_min_max</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate one optional Sienna min/max object.</span>
+
+<span class="sd">    :param data: Raw JSON object.</span>
+<span class="sd">    :param key: Optional property name.</span>
+<span class="sd">    :param label: Parent diagnostic label.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">value</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="n">_min_max</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> property &#39;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&#39; must be an object when provided&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_min_max</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate one required Sienna min/max object.</span>
+
+<span class="sd">    :param data: Raw JSON object.</span>
+<span class="sd">    :param key: Required property name.</span>
+<span class="sd">    :param label: Parent diagnostic label.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">_object</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">minimum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_number_property</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="s2">&quot;min&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">maximum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_number_property</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">minimum</span> <span class="o">&gt;</span> <span class="n">maximum</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> property &#39;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&#39; has min greater than max&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_optional_from_to</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate one optional Sienna from/to shunt pair.</span>
+
+<span class="sd">    :param data: Raw JSON object.</span>
+<span class="sd">    :param key: Optional property name.</span>
+<span class="sd">    :param label: Parent diagnostic label.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">value</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="n">_number_property</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="s2">&quot;from&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">_number_property</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="s2">&quot;to&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> property &#39;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&#39; must be an object when provided&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_number</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return whether a JSON value is numeric and not Boolean.</span>
+
+<span class="sd">    :param value: JSON value to inspect.</span>
+<span class="sd">    :return: ``True`` for JSON numeric values.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

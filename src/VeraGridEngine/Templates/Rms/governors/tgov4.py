@@ -415,13 +415,13 @@ def build_tgov4_valve_bank(
             )
             control.block.procedural_logic.append(TimeDelayLogic(
                 delayed_close.name, fast_close_trigger, Const(fast_close_start),
-                name=name + f'_FastCloseDelay{valve_index}',
+                name=name + f'_FastCloseDelay{valve_index}', output_var_uid=delayed_close.uid,
             ))
             control.block.procedural_logic.append(PickupDropoffLogic(
                 closed_hold_complete.name,
                 bool_and(fast_close_mode > Const(0.5), position <= Const(1e-8)),
                 Const(selected_closed_times[index]), Const(0.0),
-                name=name + f'_ClosedHold{valve_index}',
+                name=name + f'_ClosedHold{valve_index}', output_var_uid=closed_hold_complete.uid,
             ))
             control.block.procedural_logic.append(FlipFlopLogic(
                 fast_close_mode.name,
@@ -840,7 +840,7 @@ def build_tgov4_relay_monitors(
         plu_latch: Var = control.parameter('PLUValveCloseLatch', 0.0)
         control.block.procedural_logic.append(TimeDelayLogic(
             delayed_plu_rate.name, plu_rate_trigger, plu_timer,
-            name=name + '_PLURateTimer', continuous=True,
+            name=name + '_PLURateTimer', output_var_uid=delayed_plu_rate.uid, continuous=True,
         ))
         control.block.procedural_logic.append(FlipFlopLogic(
             plu_latch.name,

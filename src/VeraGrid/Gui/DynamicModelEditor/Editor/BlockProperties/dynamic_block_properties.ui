@@ -446,6 +446,49 @@
        </item>
       </layout>
      </widget>
+     <widget class="QWidget" name="interconnections_page">
+      <attribute name="icon">
+       <iconset resource="../../../Icons/icons.qrc">
+        <normaloff>:/Icons/icons/measurement.png</normaloff>:/Icons/icons/measurement.png</iconset>
+      </attribute>
+      <attribute name="title">
+       <string>Interconnections</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="interconnections_layout">
+       <item>
+        <widget class="QLabel" name="interconnections_description">
+         <property name="text">
+          <string>Devices whose Interconnection out blocks receive the variables published by this block. Read from the models stored in the grid.</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableView" name="interconnections_table">
+         <property name="frameShape">
+          <enum>QFrame::Shape::NoFrame</enum>
+         </property>
+         <property name="editTriggers">
+          <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+         </property>
+         <property name="alternatingRowColors">
+          <bool>true</bool>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+         </property>
+         <attribute name="verticalHeaderVisible">
+          <bool>false</bool>
+         </attribute>
+         <attribute name="horizontalHeaderStretchLastSection">
+          <bool>true</bool>
+         </attribute>
+        </widget>
+       </item>
+      </layout>
+     </widget>
      <widget class="QWidget" name="special_settings_page">
       <attribute name="title">
        <string>Special configuration</string>

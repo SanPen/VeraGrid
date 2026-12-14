@@ -1,0 +1,22 @@
+clear
+set defaultbasefrequency=60
+new circuit.rmscase bus1=source basekv=12.47 pu=1 phases=3 r1=0.1 x1=0.4 r0=0.1 x0=0.4
+new line.feeder bus1=source.1.2.3 bus2=machine.1.2.3 phases=3 r1=0.1 x1=0.5 r0=0.1 x0=0.5 c1=0 c0=0 length=1 units=km
+new generator.g1 bus1=machine.1.2.3 phases=3 kv=12.47 kw=2000 kvar=200 kva=5000 model=1 H=3 D=1 Xdp=0.2 Xdpp=0.15 XRdp=100000000
+new fault.f1 bus1=machine.1.2.3 phases=3 r=5 enabled=no
+new monitor.voltage element=line.feeder terminal=2 mode=0
+new monitor.power element=generator.g1 terminal=1 mode=1 ppolar=no
+new monitor.states element=generator.g1 terminal=1 mode=3
+set voltagebases=[12.47]
+calcvoltagebases
+solve
+set mode=dynamics stepsize=0.005s number=20 controlmode=off
+solve
+enable fault.f1
+solve
+disable fault.f1
+set number=160
+solve
+export monitor voltage
+export monitor power
+export monitor states

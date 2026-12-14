@@ -182,11 +182,13 @@ def test_gslv_power_flow_3ph_snapshot_matches_veragrid() -> None:
         grid=grid,
         options=options,
         engine=vg.EngineType.VeraGrid,
+        scn_idx=0,
     )
     gslv: PowerFlowResults3Ph = vg.power_flow3ph(
         grid=grid,
         options=options,
         engine=vg.EngineType.GSLV,
+        scn_idx=0,
     )
 
     # The two engines solve the same physical problem through different
@@ -215,14 +217,197 @@ def test_gslv_power_flow_3ph_time_series_matches_veragrid() -> None:
         options=options,
         time_indices=time_indices,
         engine=vg.EngineType.VeraGrid,
+        scn_idx=0,
     )
     gslv: PowerFlowTimeSeriesResults3Ph = vg.power_flow3ph_ts(
         grid=grid,
         options=options,
         time_indices=time_indices,
         engine=vg.EngineType.GSLV,
+        scn_idx=0,
     )
 
     # The time-series path reuses the same translated GSLV snapshot engine at
     # each time step, so the comparison keeps the same numerical tolerance.
     _assert_time_series_close(native=native, gslv=gslv, atol=2e-3)
+
+
+def test_gslv_power_flow_3ph_coupled_vsc_and_dc_exponential_load_matches_veragrid() -> None:
+    """
+    Compare GSLV and VeraGrid on three-phase coupled VSC AC/DC with a DC exponential load.
+
+    :return: None.
+    """
+    if not GSLV_AVAILABLE:
+        return
+    else:
+        pass
+
+    grid: vg.MultiCircuit = _build_unbalanced_3ph_grid()
+    dc1: vg.Bus = grid.add_bus(vg.Bus(name="DC1", Vnom=10.0, is_dc=True))
+    dc2: vg.Bus = grid.add_bus(vg.Bus(name="DC2", Vnom=10.0, is_dc=True))
+    grid.add_dc_line(vg.DcLine(bus_from=dc1, bus_to=dc2, name="DCLine", r=0.02))
+    grid.add_vsc(
+        vg.VSC(
+            bus_from=dc1,
+            bus_to=grid.buses[1],
+            name="VSC1",
+            control1=vg.ConverterControlType.Vm_dc,
+            control1_val=1.0,
+            control2=vg.ConverterControlType.Qac,
+            control2_val=0.0,
+        )
+    )
+    dc_load: vg.Load = vg.Load(name="DcExpLoad", P=20.0)
+    dc_load.load_model = vg.LoadModelType.EXPONENTIAL
+    dc_load.alpha = 2.0
+    grid.add_load(dc2, dc_load)
+
+    options: vg.PowerFlowOptions = _build_3ph_options()
+    native: PowerFlowResults3Ph = vg.power_flow3ph(
+        grid=grid,
+        options=options,
+        engine=vg.EngineType.VeraGrid,
+        scn_idx=0,
+    )
+    gslv: PowerFlowResults3Ph = vg.power_flow3ph(
+        grid=grid,
+        options=options,
+        engine=vg.EngineType.GSLV,
+        scn_idx=0,
+    )
+
+    assert native.converged and gslv.converged
+    _assert_snapshot_close(native=native, gslv=gslv, atol=1e-4)
+
+
+def test_gslv_power_flow_3ph_coupled_lcc_matches_veragrid() -> None:
+    """
+    Compare GSLV and VeraGrid on three-phase coupled LCC AC/DC power flow.
+
+    :return: None.
+    """
+    if not GSLV_AVAILABLE:
+        return
+    else:
+        pass
+
+    grid: vg.MultiCircuit = _build_unbalanced_3ph_grid()
+    dc1: vg.Bus = grid.add_bus(vg.Bus(name="DC1", Vnom=25.0, is_dc=True))
+    dc2: vg.Bus = grid.add_bus(vg.Bus(name="DC2", Vnom=25.0, is_dc=True))
+    grid.add_dc_line(vg.DcLine(bus_from=dc1, bus_to=dc2, name="DCLine", r=0.01))
+    grid.add_lcc(
+        vg.LCC(
+            bus_from=dc1,
+            bus_to=grid.buses[0],
+            name="LCC_Rect",
+            operating_mode=vg.LccOperatingMode.Rectifier,
+            lcc_control=vg.LccControlType.DcPower,
+            control_setpoint=25.0,
+            commutation_reactance=0.05,
+        )
+    )
+    grid.add_lcc(
+        vg.LCC(
+            bus_from=dc2,
+            bus_to=grid.buses[1],
+            name="LCC_Inv",
+            operating_mode=vg.LccOperatingMode.Inverter,
+            lcc_control=vg.LccControlType.DcVoltage,
+            control_setpoint=24.0,
+            commutation_reactance=0.05,
+        )
+    )
+
+    options: vg.PowerFlowOptions = _build_3ph_options()
+    native: PowerFlowResults3Ph = vg.power_flow3ph(
+        grid=grid,
+        options=options,
+        engine=vg.EngineType.VeraGrid,
+        scn_idx=0,
+    )
+    gslv: PowerFlowResults3Ph = vg.power_flow3ph(
+        grid=grid,
+        options=options,
+        engine=vg.EngineType.GSLV,
+        scn_idx=0,
+    )
+
+    assert native.converged and gslv.converged
+    _assert_snapshot_close(native=native, gslv=gslv, atol=1e-4)
+
+
+def test_gslv_power_flow_3ph_upfc_matches_veragrid() -> None:
+    """
+    Compare GSLV and VeraGrid on three-phase UPFC power flow with shunt voltage control.
+
+    :return: None.
+    """
+    if not GSLV_AVAILABLE:
+        return
+    else:
+        pass
+
+    grid: vg.MultiCircuit = _build_unbalanced_3ph_grid()
+    remote_bus: vg.Bus = grid.add_bus(vg.Bus(name="Remote", Vnom=10.0))
+    mesh_line: vg.Line = vg.Line(
+        bus_from=grid.buses[0],
+        bus_to=remote_bus,
+        name="MeshLine",
+        r=0.02,
+        x=0.10,
+        b=0.0,
+        r0=0.04,
+        x0=0.20,
+        b0=0.0,
+    )
+    grid.add_line(mesh_line)
+    grid.add_upfc(
+        vg.UPFC(
+            bus_from=grid.buses[1],
+            bus_to=remote_bus,
+            name="UPFC1",
+            rs=0.01,
+            xs=0.05,
+            Pset=25.0,
+            Qset=5.0,
+            vp=1.02,
+            Qsh_min=-200.0,
+            Qsh_max=200.0,
+        )
+    )
+    grid.add_load(remote_bus, vg.Load(name="RemoteLoad", P=25.0, Q=5.0))
+
+    options: vg.PowerFlowOptions = _build_3ph_options()
+    options.control_Q = True
+    options.tolerance = 1e-6
+    native: PowerFlowResults3Ph = vg.power_flow3ph(
+        grid=grid,
+        options=options,
+        engine=vg.EngineType.VeraGrid,
+        scn_idx=0,
+    )
+    gslv: PowerFlowResults3Ph = vg.power_flow3ph(
+        grid=grid,
+        options=options,
+        engine=vg.EngineType.GSLV,
+        scn_idx=0,
+    )
+
+    assert native.converged and gslv.converged
+    assert np.allclose(native.voltage_A, gslv.voltage_A, atol=1e-4)
+    assert np.allclose(native.voltage_B, gslv.voltage_B, atol=1e-4)
+    assert np.allclose(native.voltage_C, gslv.voltage_C, atol=1e-4)
+    assert np.allclose(native.Sf_A[:2], gslv.Sf_A[:2], atol=1e-4)
+    assert np.allclose(native.Sf_B[:2], gslv.Sf_B[:2], atol=1e-4)
+    assert np.allclose(native.Sf_C[:2], gslv.Sf_C[:2], atol=1e-4)
+    assert np.allclose(
+        native.Sf_A[2] + native.Sf_B[2] + native.Sf_C[2],
+        gslv.Sf_A[2] + gslv.Sf_B[2] + gslv.Sf_C[2],
+        atol=1e-4,
+    )
+    assert np.allclose(
+        native.St_A[2] + native.St_B[2] + native.St_C[2],
+        gslv.St_A[2] + gslv.St_B[2] + gslv.St_C[2],
+        atol=1e-4,
+    )

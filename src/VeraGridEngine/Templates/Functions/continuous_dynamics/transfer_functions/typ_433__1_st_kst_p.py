@@ -89,7 +89,7 @@ def build_typ_433__1_st_kst_p_template(vf: VarFactory, name: str | None = None) 
     initial_equations: dict[Var, Expr | Const] = dict()
     differential_initial_equations: dict[Var, Expr | Const] = dict()
     procedural_logic_entries: list[object] = list()
-    procedural_logic_entries.append(sampled_value(output=v_1_sT_KsT_p_proc_select_0, source=(1.0 - ((1.0 - (sym.heaviside(((((yi / v_1_sT_KsT_p_K) + v_1_sT_KsT_p_x) - v_1_sT_KsT_p_y_max) + 1e-06)) * sym.heaviside(((yi - 0.0) - 1e-06)))) * (1.0 - (sym.heaviside(((v_1_sT_KsT_p_y_min - ((yi / v_1_sT_KsT_p_K) + v_1_sT_KsT_p_x)) + 1e-06)) * sym.heaviside(((0.0 - yi) - 1e-06))))))))
+    procedural_logic_entries.append(sampled_value(output=v_1_sT_KsT_p_proc_select_0, source=(1.0 - ((1.0 - ((1.0 - sym.heaviside(v_1_sT_KsT_p_y_max - ((yi / v_1_sT_KsT_p_K) + v_1_sT_KsT_p_x))) * sym.heaviside(yi - 0.0))) * (1.0 - ((1.0 - sym.heaviside((yi / v_1_sT_KsT_p_K) + v_1_sT_KsT_p_x - v_1_sT_KsT_p_y_min)) * sym.heaviside(0.0 - yi)))))))
 
     # Assemble the final block from the explicit typed collections above.
     template.block = Block(

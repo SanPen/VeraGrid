@@ -1,0 +1,18 @@
+{
+  "purpose": "Native isolated MMC export so src/tests never reads trunk/.",
+  "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_mmc_isolated_pf2024",
+  "source_commit": "aa04a9f540 (PabloDJ, 2026-11-11, Improve native DGS VSC and BESS contracts)",
+  "read_by": [
+    "FileFormats/PowerFactory/test_dgs_vsc_phase_controls.py"
+  ],
+  "native_bytes_unmodified": true,
+  "excluded": "Files not read by these tests stay in trunk/; no IP-restricted data.",
+  "files": [
+    {
+      "file": "mmc_isolated_load.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_mmc_isolated_pf2024/mmc_isolated_load.dgs",
+      "bytes": 1166368,
+      "sha256": "d8672456e952ccf809014f9a50763626324b96e6ba8b1c45eb8871813c1ee6d9"
+    }
+  ]
+}

@@ -1,0 +1,869 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.raw.versioned.base.auxiliary &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.raw.versioned.base.auxiliary</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.raw.versioned.base.auxiliary</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Typed auxiliary-file primitives, independent of a resolved network case.</span>
+
+<span class="sd">Only lexical keyword matching uses strings. Semantic alternatives use enums.</span>
+<span class="sd">Invalid records retain their source and must never be applied to a network.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.psse_auxiliary</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">BusInputMode</span><span class="p">,</span> <span class="n">PsseAuxiliaryFile</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="p">,</span> <span class="n">PsseRecord</span><span class="p">,</span> <span class="n">PsseToken</span><span class="p">,</span> <span class="n">PsseVersion</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="RecordStatus">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.RecordStatus">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RecordStatus</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Whether a record is safe for subsequent semantic processing.&quot;&quot;&quot;</span>
+
+    <span class="n">VALID</span> <span class="o">=</span> <span class="s1">&#39;valid&#39;</span>
+    <span class="n">INVALID</span> <span class="o">=</span> <span class="s1">&#39;invalid&#39;</span>
+    <span class="n">UNSUPPORTED</span> <span class="o">=</span> <span class="s1">&#39;unsupported&#39;</span></div>
+
+
+
+<div class="viewcode-block" id="FeatureSupport">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.FeatureSupport">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FeatureSupport</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Distinguish documented support from an unavailable version specification.&quot;&quot;&quot;</span>
+
+    <span class="n">YES</span> <span class="o">=</span> <span class="s1">&#39;yes&#39;</span>
+    <span class="n">NO</span> <span class="o">=</span> <span class="s1">&#39;no&#39;</span>
+    <span class="n">UNVERIFIED</span> <span class="o">=</span> <span class="s1">&#39;unverified&#39;</span></div>
+
+
+
+<div class="viewcode-block" id="SelectionKind">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.SelectionKind">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SelectionKind</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Bus selection operations used in all three command languages.&quot;&quot;&quot;</span>
+
+    <span class="n">BUS</span> <span class="o">=</span> <span class="s1">&#39;bus&#39;</span>
+    <span class="n">AREA</span> <span class="o">=</span> <span class="s1">&#39;area&#39;</span>
+    <span class="n">ZONE</span> <span class="o">=</span> <span class="s1">&#39;zone&#39;</span>
+    <span class="n">OWNER</span> <span class="o">=</span> <span class="s1">&#39;owner&#39;</span>
+    <span class="n">KV</span> <span class="o">=</span> <span class="s1">&#39;kv&#39;</span>
+    <span class="n">SUBSYSTEM</span> <span class="o">=</span> <span class="s1">&#39;subsystem&#39;</span>
+    <span class="n">ALL_BUSES</span> <span class="o">=</span> <span class="s1">&#39;all_buses&#39;</span>
+    <span class="n">ALL_NODES</span> <span class="o">=</span> <span class="s1">&#39;all_nodes&#39;</span>
+    <span class="n">SUBSTATION</span> <span class="o">=</span> <span class="s1">&#39;substation&#39;</span></div>
+
+
+
+<div class="viewcode-block" id="EquipmentKind">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.EquipmentKind">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EquipmentKind</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Equipment types, normalized across documented keyword aliases.&quot;&quot;&quot;</span>
+
+    <span class="n">BRANCH</span> <span class="o">=</span> <span class="s1">&#39;branch&#39;</span>
+    <span class="n">THREE_WINDING</span> <span class="o">=</span> <span class="s1">&#39;three_winding&#39;</span>
+    <span class="n">BUS</span> <span class="o">=</span> <span class="s1">&#39;bus&#39;</span>
+    <span class="n">MACHINE</span> <span class="o">=</span> <span class="s1">&#39;machine&#39;</span>
+    <span class="n">LOAD</span> <span class="o">=</span> <span class="s1">&#39;load&#39;</span>
+    <span class="n">SHUNT</span> <span class="o">=</span> <span class="s1">&#39;shunt&#39;</span>
+    <span class="n">SWSHUNT</span> <span class="o">=</span> <span class="s1">&#39;swshunt&#39;</span>
+    <span class="n">INDUCTION_MACHINE</span> <span class="o">=</span> <span class="s1">&#39;induction_machine&#39;</span>
+    <span class="n">TWO_TERMINAL_DC</span> <span class="o">=</span> <span class="s1">&#39;two_terminal_dc&#39;</span>
+    <span class="n">MULTI_TERMINAL_DC</span> <span class="o">=</span> <span class="s1">&#39;multi_terminal_dc&#39;</span>
+    <span class="n">VSC_DC</span> <span class="o">=</span> <span class="s1">&#39;vsc_dc&#39;</span>
+    <span class="n">FACTS</span> <span class="o">=</span> <span class="s1">&#39;facts&#39;</span>
+    <span class="n">BREAKER</span> <span class="o">=</span> <span class="s1">&#39;breaker&#39;</span>
+    <span class="n">SWITCH</span> <span class="o">=</span> <span class="s1">&#39;switch&#39;</span>
+    <span class="n">SWITCHING_DEVICE</span> <span class="o">=</span> <span class="s1">&#39;switching_device&#39;</span>
+    <span class="n">TERMINAL</span> <span class="o">=</span> <span class="s1">&#39;terminal&#39;</span>
+    <span class="n">SUBSTATION_NODE</span> <span class="o">=</span> <span class="s1">&#39;substation_node&#39;</span></div>
+
+
+
+<div class="viewcode-block" id="Quantity">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.Quantity">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Quantity</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Physical quantities addressed by SUB filters and CON events.&quot;&quot;&quot;</span>
+
+    <span class="n">LOAD</span> <span class="o">=</span> <span class="s1">&#39;LOAD&#39;</span>
+    <span class="n">GENERATION</span> <span class="o">=</span> <span class="s1">&#39;GENERATION&#39;</span>
+    <span class="n">GENUPLIMIT</span> <span class="o">=</span> <span class="s1">&#39;GENUPLIMIT&#39;</span>
+    <span class="n">GENLOWLIMIT</span> <span class="o">=</span> <span class="s1">&#39;GENLOWLIMIT&#39;</span>
+    <span class="n">SHUNT</span> <span class="o">=</span> <span class="s1">&#39;SHUNT&#39;</span>
+    <span class="n">SWSHUNT</span> <span class="o">=</span> <span class="s1">&#39;SWSHUNT&#39;</span>
+    <span class="n">INDUCMACHINE</span> <span class="o">=</span> <span class="s1">&#39;INDUCMACHINE&#39;</span>
+    <span class="n">VSCHED</span> <span class="o">=</span> <span class="s1">&#39;VSCHED&#39;</span>
+    <span class="n">VMAX</span> <span class="o">=</span> <span class="s1">&#39;VMAX&#39;</span>
+    <span class="n">VMIN</span> <span class="o">=</span> <span class="s1">&#39;VMIN&#39;</span>
+    <span class="n">ACTIVE</span> <span class="o">=</span> <span class="s1">&#39;ACTIVE&#39;</span>
+    <span class="n">REACTIVE</span> <span class="o">=</span> <span class="s1">&#39;REACTIVE&#39;</span></div>
+
+
+
+<div class="viewcode-block" id="ValueUnit">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.ValueUnit">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ValueUnit</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Units spelled in auxiliary commands, separate from network base units.&quot;&quot;&quot;</span>
+
+    <span class="n">MW</span> <span class="o">=</span> <span class="s1">&#39;MW&#39;</span>
+    <span class="n">MVAR</span> <span class="o">=</span> <span class="s1">&#39;MVAR&#39;</span>
+    <span class="n">MVA</span> <span class="o">=</span> <span class="s1">&#39;MVA&#39;</span>
+    <span class="n">PERCENT</span> <span class="o">=</span> <span class="s1">&#39;PERCENT&#39;</span>
+    <span class="n">PERUNIT</span> <span class="o">=</span> <span class="s1">&#39;PERUNIT&#39;</span>
+    <span class="n">KV</span> <span class="o">=</span> <span class="s1">&#39;KV&#39;</span>
+    <span class="n">OHMS</span> <span class="o">=</span> <span class="s1">&#39;OHMS&#39;</span>
+    <span class="n">AMPS</span> <span class="o">=</span> <span class="s1">&#39;AMPS&#39;</span>
+    <span class="n">MWPF</span> <span class="o">=</span> <span class="s1">&#39;MWPF&#39;</span></div>
+
+
+
+<div class="viewcode-block" id="parse_equipment">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.parse_equipment">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_equipment</span><span class="p">(</span><span class="n">reader</span><span class="p">:</span> <span class="n">RecordReader</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EquipmentKind</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Consume one equipment keyword and normalize its documented aliases.</span>
+
+<span class="sd">    :param reader: Cursor at an equipment type.</span>
+<span class="sd">    :return: Equipment kind, or None on failure.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">aliases</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">EquipmentKind</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
+        <span class="n">BRANCH</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">BRANCH</span><span class="p">,</span> <span class="n">LINE</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">BRANCH</span><span class="p">,</span>
+        <span class="n">THREEWINDING</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">THREE_WINDING</span><span class="p">,</span> <span class="n">BUS</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">BUS</span><span class="p">,</span>
+        <span class="n">MACHINE</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">MACHINE</span><span class="p">,</span> <span class="n">UNIT</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">MACHINE</span><span class="p">,</span>
+        <span class="n">LOAD</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">LOAD</span><span class="p">,</span> <span class="n">SHUNT</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">SHUNT</span><span class="p">,</span> <span class="n">SWSHUNT</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">SWSHUNT</span><span class="p">,</span>
+        <span class="n">INDUCMACHINE</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">INDUCTION_MACHINE</span><span class="p">,</span> <span class="n">TWOTERMDC</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">TWO_TERMINAL_DC</span><span class="p">,</span>
+        <span class="n">MULTITERMDC</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">MULTI_TERMINAL_DC</span><span class="p">,</span> <span class="n">VSCDC</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">VSC_DC</span><span class="p">,</span>
+        <span class="n">FACTS</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">FACTS</span><span class="p">,</span> <span class="n">BREAKER</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">BREAKER</span><span class="p">,</span> <span class="n">SWITCH</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">SWITCH</span><span class="p">,</span>
+        <span class="n">SWD</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">SWITCHING_DEVICE</span><span class="p">,</span> <span class="n">TERMINAL</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">TERMINAL</span><span class="p">,</span>
+        <span class="n">SUB</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">SUBSTATION_NODE</span><span class="p">,</span> <span class="n">SUBSTATION</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">SUBSTATION_NODE</span><span class="p">)</span>
+    <span class="n">equipment</span><span class="p">:</span> <span class="n">EquipmentKind</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">aliases</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">peek</span><span class="p">(),</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">equipment</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">reader</span><span class="o">.</span><span class="n">position</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">reader</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Unknown equipment keyword&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">equipment</span></div>
+
+
+
+<div class="viewcode-block" id="parse_unit">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.parse_unit">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_unit</span><span class="p">(</span><span class="n">reader</span><span class="p">:</span> <span class="n">RecordReader</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ValueUnit</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Consume a documented unit token.</span>
+
+<span class="sd">    :param reader: Cursor at a unit.</span>
+<span class="sd">    :return: Unit enum, or None on failure.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">unit</span><span class="p">:</span> <span class="n">ValueUnit</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">ValueUnit</span><span class="o">.</span><span class="n">__members__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">peek</span><span class="p">(),</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">unit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">reader</span><span class="o">.</span><span class="n">position</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">reader</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Unknown quantity unit&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">unit</span></div>
+
+
+
+<div class="viewcode-block" id="BusIdentifier">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.BusIdentifier">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BusIdentifier</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A bus number or an extended name; circuit IDs remain separate strings.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;number&#39;</span><span class="p">,</span> <span class="s1">&#39;name&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">number</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store an identifier.</span>
+
+<span class="sd">        :param number: Numeric bus reference.</span>
+<span class="sd">        :param name: Extended name, including voltage.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">number</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">number</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">name</span></div>
+
+
+
+<div class="viewcode-block" id="Selection">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.Selection">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Selection</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A single selector; compound union/intersection belongs to SUB blocks.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;kind&#39;</span><span class="p">,</span> <span class="s1">&#39;first&#39;</span><span class="p">,</span> <span class="s1">&#39;last&#39;</span><span class="p">,</span> <span class="s1">&#39;bus&#39;</span><span class="p">,</span> <span class="s1">&#39;last_bus&#39;</span><span class="p">,</span> <span class="s1">&#39;label&#39;</span><span class="p">,</span> <span class="s1">&#39;node&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="n">SelectionKind</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize an empty selector of a known kind.</span>
+
+<span class="sd">        :param kind: Selection operation.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="p">:</span> <span class="n">SelectionKind</span> <span class="o">=</span> <span class="n">kind</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">first</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">last</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bus</span><span class="p">:</span> <span class="n">BusIdentifier</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">last_bus</span><span class="p">:</span> <span class="n">BusIdentifier</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">node</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="BranchReference">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.BranchReference">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BranchReference</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Ordered terminals, circuit identifier, and optional node-breaker location.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;buses&#39;</span><span class="p">,</span> <span class="s1">&#39;circuit&#39;</span><span class="p">,</span> <span class="s1">&#39;substation&#39;</span><span class="p">,</span> <span class="s1">&#39;from_node&#39;</span><span class="p">,</span> <span class="s1">&#39;to_node&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the documented default circuit without inventing terminals.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">buses</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">BusIdentifier</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;1&#39;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">substation</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">from_node</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">to_node</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="Participation">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.Participation">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Participation</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A bus and its dispatch/transfer participation factor.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;bus&#39;</span><span class="p">,</span> <span class="s1">&#39;factor&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bus</span><span class="p">:</span> <span class="n">BusIdentifier</span><span class="p">,</span> <span class="n">factor</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store one weight.</span>
+
+<span class="sd">        :param bus: Participating bus.</span>
+<span class="sd">        :param factor: Signed SUB weight or positive contingency weight.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bus</span><span class="p">:</span> <span class="n">BusIdentifier</span> <span class="o">=</span> <span class="n">bus</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">factor</span></div>
+
+
+
+<div class="viewcode-block" id="AuxiliaryEntry">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.AuxiliaryEntry">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AuxiliaryEntry</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Every typed operation retains the source record and an explicit status.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;record&#39;</span><span class="p">,</span> <span class="s1">&#39;status&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">:</span> <span class="n">PsseRecord</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Attach source context to an operation.</span>
+
+<span class="sd">        :param record: Original syntax and source line.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">record</span><span class="p">:</span> <span class="n">PsseRecord</span> <span class="o">=</span> <span class="n">record</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">status</span><span class="p">:</span> <span class="n">RecordStatus</span> <span class="o">=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">VALID</span> <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">valid</span> <span class="k">else</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">INVALID</span></div>
+
+
+
+<div class="viewcode-block" id="RawAuxiliaryData">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.RawAuxiliaryData">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RawAuxiliaryData</span><span class="p">(</span><span class="n">PsseAuxiliaryFile</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Shared source ownership; each format supplies its own typed grammar.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;unsupported&#39;</span><span class="p">,</span> <span class="s1">&#39;directives&#39;</span><span class="p">,</span> <span class="s1">&#39;directive_status&#39;</span><span class="p">,</span> <span class="s1">&#39;bus_mode_support&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">bus_mode</span><span class="p">:</span> <span class="n">BusInputMode</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">PsseVersion</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize independently owned data and version capabilities.</span>
+
+<span class="sd">        :param source: Diagnostic source label.</span>
+<span class="sd">        :param bus_mode: Initial identifier interpretation.</span>
+<span class="sd">        :param version: Selected major version.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">bus_mode</span><span class="p">,</span> <span class="n">version</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">unsupported</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PsseRecord</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">directives</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">AuxiliaryEntry</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">directive_status</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">RecordStatus</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bus_mode_support</span><span class="p">:</span> <span class="n">FeatureSupport</span> <span class="o">=</span> <span class="n">FeatureSupport</span><span class="o">.</span><span class="n">UNVERIFIED</span>
+
+<div class="viewcode-block" id="RawAuxiliaryData.load_syntax">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.RawAuxiliaryData.load_syntax">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load_syntax</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">syntax</span><span class="p">:</span> <span class="n">PsseAuxiliaryFile</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Adopt a fresh lexical result and validate file-level directives.</span>
+
+<span class="sd">        :param syntax: Tokenized file, produced once by the file reader.</span>
+<span class="sd">        :return: Whether the syntax belongs to this version object.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">records</span> <span class="o">=</span> <span class="n">syntax</span><span class="o">.</span><span class="n">records</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">logger</span> <span class="o">=</span> <span class="n">syntax</span><span class="o">.</span><span class="n">logger</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">directives</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">directive_status</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">unsupported</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="k">if</span> <span class="n">syntax</span><span class="o">.</span><span class="n">version</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">version</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Syntax version does not match the concrete data object&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">unsupported</span> <span class="o">=</span> <span class="n">syntax</span><span class="o">.</span><span class="n">records</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="c1"># Recompute context using this version&#39;s actual directives. A rejected</span>
+        <span class="c1"># directive must not reinterpret subsequent equipment identifiers.</span>
+        <span class="n">effective_mode</span><span class="p">:</span> <span class="n">BusInputMode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bus_mode</span>
+        <span class="n">directives</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">AuxiliaryEntry</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">unsupported</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PsseRecord</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">pending</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PsseRecord</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="n">syntax</span><span class="o">.</span><span class="n">records</span><span class="p">))</span>
+        <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">pending</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">record</span><span class="p">:</span> <span class="n">PsseRecord</span> <span class="o">=</span> <span class="n">pending</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="n">record</span><span class="o">.</span><span class="n">bus_mode</span> <span class="o">=</span> <span class="n">effective_mode</span>
+            <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">command</span> <span class="ow">in</span> <span class="p">(</span><span class="n">PsseCommand</span><span class="o">.</span><span class="n">BUSNAMES</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">BUSNUMBERS</span><span class="p">,</span>
+                                   <span class="n">PsseCommand</span><span class="o">.</span><span class="n">ECHO</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">TRACE</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">INCLUDE</span><span class="p">):</span>
+                <span class="n">directive</span><span class="p">:</span> <span class="n">AuxiliaryEntry</span> <span class="o">=</span> <span class="n">AuxiliaryEntry</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+                <span class="n">reader</span><span class="p">:</span> <span class="n">RecordReader</span> <span class="o">=</span> <span class="n">RecordReader</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">command</span> <span class="ow">in</span> <span class="p">(</span><span class="n">PsseCommand</span><span class="o">.</span><span class="n">BUSNAMES</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">BUSNUMBERS</span><span class="p">):</span>
+                    <span class="n">check_feature</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bus_mode_support</span><span class="p">,</span> <span class="s1">&#39;in-file bus mode commands (introduced in 35.2)&#39;</span><span class="p">,</span>
+                                  <span class="n">directive</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">bus_mode_support</span> <span class="o">==</span> <span class="n">FeatureSupport</span><span class="o">.</span><span class="n">YES</span><span class="p">:</span>
+                        <span class="n">effective_mode</span> <span class="o">=</span> <span class="n">BusInputMode</span><span class="o">.</span><span class="n">NAMES</span> <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">command</span> <span class="o">==</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">BUSNAMES</span> <span class="k">else</span> <span class="n">BusInputMode</span><span class="o">.</span><span class="n">NUMBERS</span>
+                        <span class="n">record</span><span class="o">.</span><span class="n">bus_mode</span> <span class="o">=</span> <span class="n">effective_mode</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">elif</span> <span class="n">record</span><span class="o">.</span><span class="n">command</span> <span class="ow">in</span> <span class="p">(</span><span class="n">PsseCommand</span><span class="o">.</span><span class="n">ECHO</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">INCLUDE</span><span class="p">):</span>
+                    <span class="n">reader</span><span class="o">.</span><span class="n">text</span><span class="p">()</span>
+                    <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">command</span> <span class="o">==</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">INCLUDE</span><span class="p">:</span>
+                        <span class="n">directive</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">UNSUPPORTED</span>
+                        <span class="n">unsupported</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">reader</span><span class="o">.</span><span class="n">finish</span><span class="p">():</span>
+                    <span class="n">directive</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">INVALID</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="n">directives</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">directive</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">pending</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">children</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">directives</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">directives</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">directive_status</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">((</span><span class="n">directive</span><span class="o">.</span><span class="n">record</span><span class="o">.</span><span class="n">line_number</span><span class="p">,</span> <span class="n">directive</span><span class="o">.</span><span class="n">status</span><span class="p">)</span> <span class="k">for</span> <span class="n">directive</span> <span class="ow">in</span> <span class="n">directives</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">unsupported</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">unsupported</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bus_mode</span> <span class="o">=</span> <span class="n">effective_mode</span>
+        <span class="k">return</span> <span class="kc">True</span></div>
+
+
+<div class="viewcode-block" id="RawAuxiliaryData.inherit_directive_status">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.RawAuxiliaryData.inherit_directive_status">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">inherit_directive_status</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">entry</span><span class="p">:</span> <span class="n">AuxiliaryEntry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Propagate unusable directives through their enclosing typed blocks.</span>
+
+<span class="sd">        :param entry: Enclosing operation or definition.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">pending</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PsseRecord</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">record</span><span class="o">.</span><span class="n">children</span><span class="p">)</span>
+        <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">pending</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">record</span><span class="p">:</span> <span class="n">PsseRecord</span> <span class="o">=</span> <span class="n">pending</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="n">status</span><span class="p">:</span> <span class="n">RecordStatus</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">directive_status</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">line_number</span><span class="p">,</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">VALID</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">status</span> <span class="o">==</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">INVALID</span> <span class="ow">or</span> <span class="n">status</span> <span class="o">==</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">UNSUPPORTED</span> <span class="ow">and</span> <span class="n">entry</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">VALID</span><span class="p">:</span>
+                <span class="n">entry</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">status</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">pending</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">children</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RawAuxiliaryData.content_records">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.RawAuxiliaryData.content_records">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">content_records</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">records</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PsseRecord</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">PsseRecord</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Iterate grammar records after directives have been processed once.</span>
+
+<span class="sd">        :param records: Ordered syntax at any block level.</span>
+<span class="sd">        :return: Non-directive records, preserving their input order.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">records</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">line_number</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">directive_status</span><span class="p">:</span>
+                <span class="k">yield</span> <span class="n">record</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="RecordReader">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.RecordReader">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RecordReader</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Checked field consumption with local diagnostics and no exception recovery.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;record&#39;</span><span class="p">,</span> <span class="s1">&#39;position&#39;</span><span class="p">,</span> <span class="s1">&#39;logger&#39;</span><span class="p">,</span> <span class="s1">&#39;source&#39;</span><span class="p">,</span> <span class="s1">&#39;valid&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">:</span> <span class="n">PsseRecord</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Start consuming a record after its command keyword.</span>
+
+<span class="sd">        :param record: Input record.</span>
+<span class="sd">        :param logger: Result diagnostics.</span>
+<span class="sd">        :param source: Filename or source label.</span>
+<span class="sd">        :param start: Index of the first argument.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">record</span><span class="p">:</span> <span class="n">PsseRecord</span> <span class="o">=</span> <span class="n">record</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">position</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">start</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">=</span> <span class="n">logger</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">source</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">valid</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+
+<div class="viewcode-block" id="RecordReader.fail">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.RecordReader.fail">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fail</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Mark the record unusable and report its location.</span>
+
+<span class="sd">        :param message: Specific grammar or value failure.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">valid</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">record</span><span class="o">.</span><span class="n">line_number</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RecordReader.peek">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.RecordReader.peek">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">peek</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Inspect a keyword without confusing a quoted value with a keyword.</span>
+
+<span class="sd">        :return: Uppercase unquoted field, or an empty string.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">position</span><span class="p">]</span><span class="o">.</span><span class="n">quoted</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">position</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s1">&#39;&#39;</span></div>
+
+
+<div class="viewcode-block" id="RecordReader.take">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.RecordReader.take">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">take</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PsseToken</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Consume one field, recording missing input.</span>
+
+<span class="sd">        :return: Field, or None at the end of the record.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">):</span>
+            <span class="n">token</span><span class="p">:</span> <span class="n">PsseToken</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">position</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">return</span> <span class="n">token</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Missing required field&#39;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="RecordReader.expect">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.RecordReader.expect">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">expect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">choices</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Consume a required grammar keyword from a documented alias group.</span>
+
+<span class="sd">        :param choices: Literal accepted spellings.</span>
+<span class="sd">        :return: Whether the keyword matched.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="ow">in</span> <span class="n">choices</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Expected &#39;</span> <span class="o">+</span> <span class="s1">&#39;|&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">choices</span><span class="p">))</span>
+            <span class="k">return</span> <span class="kc">False</span></div>
+
+
+<div class="viewcode-block" id="RecordReader.text">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.RecordReader.text">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">text</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Consume an identifier without numeric coercion.</span>
+
+<span class="sd">        :return: Nonempty string, or None for invalid input.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">token</span><span class="p">:</span> <span class="n">PsseToken</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">take</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">token</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">token</span><span class="o">.</span><span class="n">text</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Expected a nonempty identifier&#39;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="RecordReader.number">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.RecordReader.number">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">number</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">integer</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Consume a finite numeric value; integer fields reject real spellings.</span>
+
+<span class="sd">        :param integer: Require an integer token.</span>
+<span class="sd">        :return: Parsed value, or None with a diagnostic.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">token</span><span class="p">:</span> <span class="n">PsseToken</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">take</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">token</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">token</span><span class="o">.</span><span class="n">quoted</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="p">)</span> <span class="k">if</span> <span class="n">integer</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;D&#39;</span><span class="p">,</span> <span class="s1">&#39;E&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;d&#39;</span><span class="p">,</span> <span class="s1">&#39;e&#39;</span><span class="p">))</span>
+                <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+                    <span class="k">return</span> <span class="n">value</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Numeric field must be finite&#39;</span><span class="p">)</span>
+            <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">OverflowError</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Expected an integer&#39;</span> <span class="k">if</span> <span class="n">integer</span> <span class="k">else</span> <span class="s1">&#39;Expected a number&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Expected an unquoted numeric field&#39;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="RecordReader.bus">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.RecordReader.bus">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">bus</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BusIdentifier</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Consume a bus reference using the record&#39;s effective input mode.</span>
+
+<span class="sd">        :return: Typed reference, or None for invalid input.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">token</span><span class="p">:</span> <span class="n">PsseToken</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">take</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">token</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">number</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">number</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">token</span><span class="o">.</span><span class="n">quoted</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">BusIdentifier</span><span class="p">(</span><span class="n">number</span><span class="o">=</span><span class="n">number</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">record</span><span class="o">.</span><span class="n">bus_mode</span> <span class="o">==</span> <span class="n">BusInputMode</span><span class="o">.</span><span class="n">NAMES</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">BusIdentifier</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Bus numbers must be positive unquoted integers&#39;</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">record</span><span class="o">.</span><span class="n">bus_mode</span> <span class="o">==</span> <span class="n">BusInputMode</span><span class="o">.</span><span class="n">NAMES</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">BusIdentifier</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Bus name requires names input mode&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="RecordReader.finish">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.RecordReader.finish">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">finish</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Reject trailing fields instead of silently losing part of a command.</span>
+
+<span class="sd">        :return: Whether the entire record was consumed successfully.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Unexpected trailing fields&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">valid</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="parse_selection">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.parse_selection">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_selection</span><span class="p">(</span><span class="n">reader</span><span class="p">:</span> <span class="n">RecordReader</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Selection</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read one selector; consumers apply their version&#39;s allowed selector set.</span>
+
+<span class="sd">    :param reader: Cursor positioned at BUS, AREA, KV, SYSTEM, etc.</span>
+<span class="sd">    :return: Typed selector, or None for an unknown selector keyword.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">keyword</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span>
+    <span class="n">kinds</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SelectionKind</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
+        <span class="n">BUS</span><span class="o">=</span><span class="n">SelectionKind</span><span class="o">.</span><span class="n">BUS</span><span class="p">,</span> <span class="n">BUSES</span><span class="o">=</span><span class="n">SelectionKind</span><span class="o">.</span><span class="n">BUS</span><span class="p">,</span>
+        <span class="n">AREA</span><span class="o">=</span><span class="n">SelectionKind</span><span class="o">.</span><span class="n">AREA</span><span class="p">,</span> <span class="n">AREAS</span><span class="o">=</span><span class="n">SelectionKind</span><span class="o">.</span><span class="n">AREA</span><span class="p">,</span>
+        <span class="n">ZONE</span><span class="o">=</span><span class="n">SelectionKind</span><span class="o">.</span><span class="n">ZONE</span><span class="p">,</span> <span class="n">ZONES</span><span class="o">=</span><span class="n">SelectionKind</span><span class="o">.</span><span class="n">ZONE</span><span class="p">,</span>
+        <span class="n">OWNER</span><span class="o">=</span><span class="n">SelectionKind</span><span class="o">.</span><span class="n">OWNER</span><span class="p">,</span> <span class="n">OWNERS</span><span class="o">=</span><span class="n">SelectionKind</span><span class="o">.</span><span class="n">OWNER</span><span class="p">,</span>
+        <span class="n">KV</span><span class="o">=</span><span class="n">SelectionKind</span><span class="o">.</span><span class="n">KV</span><span class="p">,</span> <span class="n">KVRANGE</span><span class="o">=</span><span class="n">SelectionKind</span><span class="o">.</span><span class="n">KV</span><span class="p">,</span>
+        <span class="n">SYSTEM</span><span class="o">=</span><span class="n">SelectionKind</span><span class="o">.</span><span class="n">SUBSYSTEM</span><span class="p">,</span> <span class="n">SUBSYSTEM</span><span class="o">=</span><span class="n">SelectionKind</span><span class="o">.</span><span class="n">SUBSYSTEM</span><span class="p">,</span>
+        <span class="n">SUB</span><span class="o">=</span><span class="n">SelectionKind</span><span class="o">.</span><span class="n">SUBSTATION</span><span class="p">,</span> <span class="n">SUBSTATION</span><span class="o">=</span><span class="n">SelectionKind</span><span class="o">.</span><span class="n">SUBSTATION</span><span class="p">)</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="n">SelectionKind</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">kinds</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">keyword</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">keyword</span> <span class="o">==</span> <span class="s1">&#39;ALL&#39;</span><span class="p">:</span>
+        <span class="n">reader</span><span class="o">.</span><span class="n">position</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">all_kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span>
+        <span class="n">reader</span><span class="o">.</span><span class="n">expect</span><span class="p">((</span><span class="s1">&#39;BUSES&#39;</span><span class="p">,</span> <span class="s1">&#39;NODES&#39;</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">Selection</span><span class="p">(</span><span class="n">SelectionKind</span><span class="o">.</span><span class="n">ALL_BUSES</span> <span class="k">if</span> <span class="n">all_kind</span> <span class="o">==</span> <span class="s1">&#39;BUSES&#39;</span> <span class="k">else</span> <span class="n">SelectionKind</span><span class="o">.</span><span class="n">ALL_NODES</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">reader</span><span class="o">.</span><span class="n">position</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">selection</span><span class="p">:</span> <span class="n">Selection</span> <span class="o">=</span> <span class="n">Selection</span><span class="p">(</span><span class="n">kind</span><span class="p">)</span>
+        <span class="n">is_range</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">keyword</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;BUSES&#39;</span><span class="p">,</span> <span class="s1">&#39;AREAS&#39;</span><span class="p">,</span> <span class="s1">&#39;ZONES&#39;</span><span class="p">,</span> <span class="s1">&#39;OWNERS&#39;</span><span class="p">,</span> <span class="s1">&#39;KVRANGE&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">SelectionKind</span><span class="o">.</span><span class="n">BUS</span><span class="p">:</span>
+            <span class="n">selection</span><span class="o">.</span><span class="n">bus</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">bus</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">is_range</span><span class="p">:</span>
+                <span class="n">selection</span><span class="o">.</span><span class="n">last_bus</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">bus</span><span class="p">()</span>
+                <span class="k">if</span> <span class="p">(</span><span class="n">selection</span><span class="o">.</span><span class="n">bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">selection</span><span class="o">.</span><span class="n">last_bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                        <span class="ow">and</span> <span class="n">selection</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">number</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">selection</span><span class="o">.</span><span class="n">last_bus</span><span class="o">.</span><span class="n">number</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                        <span class="ow">and</span> <span class="n">selection</span><span class="o">.</span><span class="n">last_bus</span><span class="o">.</span><span class="n">number</span> <span class="o">&gt;</span> <span class="n">selection</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">number</span>
+                        <span class="ow">and</span> <span class="n">reader</span><span class="o">.</span><span class="n">record</span><span class="o">.</span><span class="n">bus_mode</span> <span class="o">==</span> <span class="n">BusInputMode</span><span class="o">.</span><span class="n">NUMBERS</span><span class="p">):</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">reader</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;BUSES requires an increasing range of bus numbers&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">SelectionKind</span><span class="o">.</span><span class="n">SUBSYSTEM</span><span class="p">:</span>
+            <span class="n">selection</span><span class="o">.</span><span class="n">label</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">text</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">selection</span><span class="o">.</span><span class="n">first</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">number</span><span class="p">(</span><span class="n">integer</span><span class="o">=</span><span class="n">kind</span> <span class="o">!=</span> <span class="n">SelectionKind</span><span class="o">.</span><span class="n">KV</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">is_range</span><span class="p">:</span>
+                <span class="n">selection</span><span class="o">.</span><span class="n">last</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">number</span><span class="p">(</span><span class="n">integer</span><span class="o">=</span><span class="n">kind</span> <span class="o">!=</span> <span class="n">SelectionKind</span><span class="o">.</span><span class="n">KV</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">selection</span><span class="o">.</span><span class="n">first</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">selection</span><span class="o">.</span><span class="n">last</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">selection</span><span class="o">.</span><span class="n">last</span> <span class="o">&lt;=</span> <span class="n">selection</span><span class="o">.</span><span class="n">first</span><span class="p">:</span>
+                    <span class="n">reader</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Selection range must be increasing&#39;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">SelectionKind</span><span class="o">.</span><span class="n">SUBSTATION</span> <span class="ow">and</span> <span class="n">reader</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">==</span> <span class="s1">&#39;NODE&#39;</span><span class="p">:</span>
+                <span class="n">reader</span><span class="o">.</span><span class="n">position</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">node_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">number</span><span class="p">(</span><span class="n">integer</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="n">selection</span><span class="o">.</span><span class="n">node</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">node_value</span><span class="p">)</span> <span class="k">if</span> <span class="n">node_value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">selection</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">reader</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Unknown bus selection keyword&#39;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="parse_branch_reference">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.parse_branch_reference">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_branch_reference</span><span class="p">(</span><span class="n">reader</span><span class="p">:</span> <span class="n">RecordReader</span><span class="p">,</span> <span class="n">compact</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BranchReference</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read two/three ordered terminals or a substation switching device.</span>
+
+<span class="sd">    :param reader: Cursor following the equipment keyword.</span>
+<span class="sd">    :param compact: Accept positional MON list/interface members.</span>
+<span class="sd">    :return: Reference, accompanied by reader errors if malformed.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">reference</span><span class="p">:</span> <span class="n">BranchReference</span> <span class="o">=</span> <span class="n">BranchReference</span><span class="p">()</span>
+    <span class="n">buses</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">BusIdentifier</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">reader</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;SUB&#39;</span><span class="p">,</span> <span class="s1">&#39;SUBSTATION&#39;</span><span class="p">):</span>
+        <span class="n">reader</span><span class="o">.</span><span class="n">position</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">substation</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">number</span><span class="p">(</span><span class="n">integer</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">reference</span><span class="o">.</span><span class="n">substation</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">substation</span><span class="p">)</span> <span class="k">if</span> <span class="n">substation</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">reader</span><span class="o">.</span><span class="n">expect</span><span class="p">((</span><span class="s1">&#39;FROM&#39;</span><span class="p">,))</span>
+        <span class="n">reader</span><span class="o">.</span><span class="n">expect</span><span class="p">((</span><span class="s1">&#39;NODE&#39;</span><span class="p">,))</span>
+        <span class="n">from_node</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">number</span><span class="p">(</span><span class="n">integer</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">reader</span><span class="o">.</span><span class="n">expect</span><span class="p">((</span><span class="s1">&#39;TO&#39;</span><span class="p">,))</span>
+        <span class="n">reader</span><span class="o">.</span><span class="n">expect</span><span class="p">((</span><span class="s1">&#39;NODE&#39;</span><span class="p">,))</span>
+        <span class="n">to_node</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">number</span><span class="p">(</span><span class="n">integer</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">reference</span><span class="o">.</span><span class="n">from_node</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">from_node</span><span class="p">)</span> <span class="k">if</span> <span class="n">from_node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">reference</span><span class="o">.</span><span class="n">to_node</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">to_node</span><span class="p">)</span> <span class="k">if</span> <span class="n">to_node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">compact</span><span class="p">:</span>
+            <span class="n">reader</span><span class="o">.</span><span class="n">expect</span><span class="p">((</span><span class="s1">&#39;FROM&#39;</span><span class="p">,</span> <span class="s1">&#39;AT&#39;</span><span class="p">))</span>
+            <span class="n">reader</span><span class="o">.</span><span class="n">expect</span><span class="p">((</span><span class="s1">&#39;BUS&#39;</span><span class="p">,))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">first</span><span class="p">:</span> <span class="n">BusIdentifier</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">bus</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">first</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">buses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">first</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">compact</span> <span class="ow">or</span> <span class="n">reader</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">==</span> <span class="s1">&#39;TO&#39;</span><span class="p">:</span>
+            <span class="n">reader</span><span class="o">.</span><span class="n">expect</span><span class="p">((</span><span class="s1">&#39;TO&#39;</span><span class="p">,))</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">compact</span><span class="p">:</span>
+                <span class="n">reader</span><span class="o">.</span><span class="n">expect</span><span class="p">((</span><span class="s1">&#39;BUS&#39;</span><span class="p">,))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">second</span><span class="p">:</span> <span class="n">BusIdentifier</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">bus</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">second</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">buses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">second</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">reader</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">==</span> <span class="s1">&#39;TO&#39;</span><span class="p">:</span>
+            <span class="n">reader</span><span class="o">.</span><span class="n">position</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">compact</span><span class="p">:</span>
+                <span class="n">reader</span><span class="o">.</span><span class="n">expect</span><span class="p">((</span><span class="s1">&#39;BUS&#39;</span><span class="p">,))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">third</span><span class="p">:</span> <span class="n">BusIdentifier</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">bus</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">third</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">buses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">third</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">reference</span><span class="o">.</span><span class="n">buses</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">buses</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">reader</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;CIRCUIT&#39;</span><span class="p">,</span> <span class="s1">&#39;CKT&#39;</span><span class="p">):</span>
+        <span class="n">reader</span><span class="o">.</span><span class="n">position</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">circuit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">text</span><span class="p">()</span>
+        <span class="n">reference</span><span class="o">.</span><span class="n">circuit</span> <span class="o">=</span> <span class="n">circuit</span> <span class="k">if</span> <span class="n">circuit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s1">&#39;&#39;</span>
+    <span class="k">elif</span> <span class="n">compact</span> <span class="ow">and</span> <span class="n">reader</span><span class="o">.</span><span class="n">position</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">):</span>
+        <span class="n">circuit</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">text</span><span class="p">()</span>
+        <span class="n">reference</span><span class="o">.</span><span class="n">circuit</span> <span class="o">=</span> <span class="n">circuit</span> <span class="k">if</span> <span class="n">circuit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s1">&#39;&#39;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">reference</span><span class="o">.</span><span class="n">circuit</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">reader</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Circuit identifier must contain one or two characters&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">reference</span></div>
+
+
+
+<div class="viewcode-block" id="parse_participation">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.parse_participation">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_participation</span><span class="p">(</span><span class="n">record</span><span class="p">:</span> <span class="n">PsseRecord</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                        <span class="n">positive</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Participation</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a checked participation weight in a SUB or DISPATCH block.</span>
+
+<span class="sd">    :param record: BUS record.</span>
+<span class="sd">    :param logger: Result diagnostics.</span>
+<span class="sd">    :param source: Diagnostic source label.</span>
+<span class="sd">    :param positive: Require a positive weight for contingency dispatch.</span>
+<span class="sd">    :return: Weight, or None on failure.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">reader</span><span class="p">:</span> <span class="n">RecordReader</span> <span class="o">=</span> <span class="n">RecordReader</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">logger</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">reader</span><span class="o">.</span><span class="n">expect</span><span class="p">((</span><span class="s1">&#39;BUS&#39;</span><span class="p">,))</span>
+    <span class="n">bus</span><span class="p">:</span> <span class="n">BusIdentifier</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">bus</span><span class="p">()</span>
+    <span class="n">factor</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">number</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">factor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="n">factor</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="p">(</span><span class="n">positive</span> <span class="ow">and</span> <span class="n">factor</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)):</span>
+        <span class="n">reader</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Invalid participation factor&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">reader</span><span class="o">.</span><span class="n">finish</span><span class="p">()</span> <span class="ow">and</span> <span class="n">bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">factor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Participation</span><span class="p">(</span><span class="n">bus</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">factor</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="check_feature">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.auxiliary.check_feature">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_feature</span><span class="p">(</span><span class="n">support</span><span class="p">:</span> <span class="n">FeatureSupport</span><span class="p">,</span> <span class="n">feature</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">entry</span><span class="p">:</span> <span class="n">AuxiliaryEntry</span><span class="p">,</span>
+                  <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Expose unsupported or unverified version syntax without discarding it.</span>
+
+<span class="sd">    :param support: Evidence-based version capability.</span>
+<span class="sd">    :param feature: Human-readable grammar feature.</span>
+<span class="sd">    :param entry: Operation whose status must be updated.</span>
+<span class="sd">    :param logger: Result diagnostics.</span>
+<span class="sd">    :param source: Diagnostic source label.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">support</span> <span class="o">==</span> <span class="n">FeatureSupport</span><span class="o">.</span><span class="n">NO</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Unsupported in selected version: &#39;</span> <span class="o">+</span> <span class="n">feature</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">entry</span><span class="o">.</span><span class="n">record</span><span class="o">.</span><span class="n">line_number</span><span class="p">)</span>
+        <span class="n">entry</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">INVALID</span>
+    <span class="k">elif</span> <span class="n">support</span> <span class="o">==</span> <span class="n">FeatureSupport</span><span class="o">.</span><span class="n">UNVERIFIED</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">&#39;Not verified for selected version: &#39;</span> <span class="o">+</span> <span class="n">feature</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">entry</span><span class="o">.</span><span class="n">record</span><span class="o">.</span><span class="n">line_number</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">entry</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">VALID</span><span class="p">:</span>
+            <span class="n">entry</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">UNSUPPORTED</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

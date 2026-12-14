@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.excitation_systems.ac8b import PidBrushlessExciterParameters, initial_internal_exciter_voltage, build_ac8b_template
-from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _esst3a_fex
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import esst3a_fex
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr
 from tests.RMS.test_native_turbine_governors import initialized_values, linearized_response, evaluate_controller
@@ -24,7 +24,7 @@ def test_loaded_diode_inverse_each_conducting_region(loading: float) -> None:
     """
     voltage: Expr = initial_internal_exciter_voltage(Const(1.),Const(loading))
     internal: float = voltage.eval_uid(dict())
-    delivered: Expr = voltage*_esst3a_fex(Const(loading)/voltage)
+    delivered: Expr = voltage*esst3a_fex(Const(loading)/voltage)
     assert delivered.eval_uid(dict()) == pytest.approx(1.,abs=1e-12)
     if loading == 1.:
         assert .433 < loading/internal < .75

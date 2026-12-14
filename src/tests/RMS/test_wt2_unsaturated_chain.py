@@ -17,7 +17,7 @@ from VeraGridEngine.Templates.Rms.renewable_controls.wt2e1_rotor_resistance impo
 from VeraGridEngine.Utils.Symbolic.block import Block
 from tests.symbolic_block_roundtrip import roundtrip_block
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
-from VeraGridEngine.Utils.procedural_logic import ProceduralLogicCodec, TimedPulseLogic
+from VeraGridEngine.Utils.procedural_logic import TimedPulseLogic
 
 
 def _resolved_initial_values(block: Block) -> dict[int, float]:
@@ -116,6 +116,6 @@ def test_wt2_active_stall_chain_closes_live_voltage_and_shaft_torque() -> None:
                                   if variable.name.startswith('TerminalVoltagePu_'))
     values[block.in_vars[1].uid] = .5
     assert block.algebraic_eqs[1].eval_uid(values) != pytest.approx(0.)
-    restored: Block = roundtrip_block(block, ProceduralLogicCodec())
+    restored: Block = roundtrip_block(block)
     assert len(restored.procedural_logic) == 1
     assert terminal_voltage in block.algebraic_vars

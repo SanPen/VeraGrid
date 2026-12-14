@@ -151,7 +151,7 @@ class ObjectModelFilterProxy(QtCore.QSortFilterProxyModel):
         else:
             try:
                 self._filter_engine.filter(expr)  # updates .filtered_indices
-                new_allowed_rows = set(self._filter_engine.filtered_indices)
+                new_allowed_rows = {int(i) for i in self._filter_engine.filtered_indices}
             except Exception as e:
                 # invalid expression: fall back to show none
                 error_txt = f"Filter expression error: {e}"
@@ -526,7 +526,8 @@ class ObjectModelFilterProxy(QtCore.QSortFilterProxyModel):
             data = data.astype(str)
 
             # header first
-            txt = '\t' + '\t'.join(columns) + '\n'
+            header_strs: list[str] = [str(col) if col is not None else "" for col in columns]
+            txt = '\t' + '\t'.join(header_strs) + '\n'
 
             # data
             for t, index_value in enumerate(index):

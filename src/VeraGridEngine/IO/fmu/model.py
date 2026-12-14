@@ -12,7 +12,6 @@ from typing import Any, Dict, List, TypedDict, cast
 
 from VeraGridEngine.Utils.Symbolic.block import Block, flatten_block
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Var
-from VeraGridEngine.Utils.procedural_logic import ProceduralLogicCodec
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Utils.Symbolic.symbolic_io import BlockParser, BlockSaver
 from VeraGridEngine.IO.fmu.snapshot_legacy import convert_legacy_snapshot
@@ -166,7 +165,7 @@ def reconstruct_block(snapshot: FmuModelSnapshot) -> Block:
         raise ValueError(f"Unsupported FMU snapshot schema version: {version}")
 
     logger: Logger = Logger()
-    parser: BlockParser = BlockParser(VarFactory(), logger=logger, procedural_logic_codec=ProceduralLogicCodec())
+    parser: BlockParser = BlockParser(VarFactory(), logger=logger)
     symbolic_data: Dict[str, Any] = dict(
         shared_references=block_payload["references"],
         consts=block_payload["constants"],

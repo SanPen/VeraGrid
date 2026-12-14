@@ -18,7 +18,7 @@ import math
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
-from VeraGridEngine.Templates.template_catalogue import TemplateDefinition, TemplateProp
+from VeraGridEngine.Templates.template_types import TemplateDefinition, TemplateProp
 from VeraGridEngine.Utils.Symbolic.block import Block, Var
 from VeraGridEngine.Utils.Symbolic.symbolic import Expr
 from VeraGridEngine.enumerations import (

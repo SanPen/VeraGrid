@@ -1,0 +1,357 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.load_characteristics.load_generic_non_linear &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.load_characteristics.load_generic_non_linear</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.load_characteristics.load_generic_non_linear</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="sd">&quot;&quot;&quot;CGMES generic non-linear load template implementations.&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.cim.cgmes.dynamics.schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">GenericNonLinearLoadModelKind</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">DeviceType</span><span class="p">,</span>
+    <span class="n">ParamPowerFlowReferenceType</span><span class="p">,</span>
+    <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="build_load_generic_non_linear_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.load_characteristics.html#VeraGridEngine.Templates.Rms.load_characteristics.load_generic_non_linear.build_load_generic_non_linear_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_load_generic_non_linear_template</span><span class="p">(</span>
+        <span class="n">vfactory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">model_kind</span><span class="p">:</span> <span class="n">GenericNonLinearLoadModelKind</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">tp_value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">tq_value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">initial_voltage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the selected CGMES generic nonlinear load equations.</span>
+
+<span class="sd">    :param vfactory: Factory used to allocate the equation and parameter symbols.</span>
+<span class="sd">    :param name: Optional unique runtime model name.</span>
+<span class="sd">    :param model_kind: Parsed CGMES model-kind enumeration.</span>
+<span class="sd">    :param tp_value: Construction value selecting active recovery topology.</span>
+<span class="sd">    :param tq_value: Construction value selecting reactive recovery topology.</span>
+<span class="sd">    :param initial_voltage: Solved steady-state voltage magnitude used as V0.</span>
+<span class="sd">    :return: Equation-backed recovery/adaptive model.</span>
+<span class="sd">    :raises TypeError: The mandatory CGMES model kind is absent or unsupported.</span>
+<span class="sd">    :raises ValueError: Recovery times are negative or non-finite.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;LoadGenericNonLinear&quot;</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">model_kind</span><span class="p">,</span> <span class="n">GenericNonLinearLoadModelKind</span><span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;CGMES LoadGenericNonLinear requires a canonical model kind&quot;</span><span class="p">)</span>
+    <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">RmsModelTemplate</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">template_name</span><span class="p">)</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">tpe</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">LoadDevice</span>
+    <span class="n">parameter_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">_CGMES_parameters&quot;</span><span class="p">)</span>
+
+    <span class="c1"># These parameter symbols retain their RDF property names so the common</span>
+    <span class="c1"># importer can replace each placeholder with the parsed scalar value.</span>
+    <span class="n">tp</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;LoadGenericNonLinear.tp_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">tq</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;LoadGenericNonLinear.tq_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">ls</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;LoadGenericNonLinear.ls_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">lt</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;LoadGenericNonLinear.lt_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">bs</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;LoadGenericNonLinear.bs_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">bt</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;LoadGenericNonLinear.bt_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">parameter_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">tp</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">tp</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">parameter_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">tq</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">tq</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">parameter_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">ls</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">ls</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">parameter_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">lt</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">lt</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">parameter_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">bs</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">bs</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">parameter_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">bt</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">bt</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">model_kind</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="n">GenericNonLinearLoadModelKind</span><span class="o">.</span><span class="n">exponentialRecovery</span><span class="p">,</span>
+            <span class="n">GenericNonLinearLoadModelKind</span><span class="o">.</span><span class="n">loadAdaptive</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">tp_value</span><span class="p">)</span> <span class="ow">and</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">tq_value</span><span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;CGMES load recovery times must be finite&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">tp_value</span> <span class="o">&gt;=</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">tq_value</span> <span class="o">&gt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;CGMES load recovery times must be nonnegative&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">initial_voltage</span><span class="p">)</span> <span class="ow">and</span> <span class="n">initial_voltage</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;CGMES nonlinear load requires positive initial voltage V0&quot;</span><span class="p">)</span>
+
+        <span class="c1"># Normalize voltage against the solved operating point used by the standard equations.</span>
+        <span class="n">v0</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;LoadGenericNonLinear.V0_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">parameter_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">v0</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">initial_voltage</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">v0</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">voltage_ratio</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;LoadGenericNonLinear.Vratio_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+        <span class="c1"># P0 and Q0 are the associated EnergyConsumer&#39;s nominal powers; the</span>
+        <span class="c1"># dynamic load starts at its steady-state voltage response.</span>
+        <span class="n">p0</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;LoadGenericNonLinear.P0_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">q0</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;LoadGenericNonLinear.Q0_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">parameter_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">p0</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">p0</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">parameter_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">q0</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">q0</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">parameter_block</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">Pl0</span><span class="p">]</span> <span class="o">=</span> <span class="n">p0</span>
+        <span class="n">parameter_block</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">Ql0</span><span class="p">]</span> <span class="o">=</span> <span class="n">q0</span>
+
+        <span class="n">runtime_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">template_name</span><span class="p">)</span>
+        <span class="n">voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+            <span class="s2">&quot;Vm&quot;</span><span class="p">,</span>
+            <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vm</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">active_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+            <span class="s2">&quot;P&quot;</span><span class="p">,</span>
+            <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">reactive_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+            <span class="s2">&quot;Q&quot;</span><span class="p">,</span>
+            <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Q</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">runtime_block</span><span class="o">.</span><span class="n">in_vars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">voltage</span><span class="p">,))</span>
+        <span class="n">runtime_block</span><span class="o">.</span><span class="n">algebraic_vars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">active_power</span><span class="p">,</span> <span class="n">reactive_power</span><span class="p">))</span>
+        <span class="n">runtime_block</span><span class="o">.</span><span class="n">out_vars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">active_power</span><span class="p">,</span> <span class="n">reactive_power</span><span class="p">))</span>
+        <span class="n">runtime_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">voltage_ratio</span><span class="p">)</span>
+        <span class="n">runtime_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">voltage_ratio</span> <span class="o">-</span> <span class="n">voltage</span> <span class="o">/</span> <span class="n">v0</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">tp_value</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="n">active_recovery</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ActiveRecovery_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">active_derivative</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_diff_var</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;d_ActiveRecovery_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                <span class="n">base_var</span><span class="o">=</span><span class="n">active_recovery</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">active_recovery</span><span class="p">)</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">active_derivative</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">model_kind</span> <span class="ow">is</span> <span class="n">GenericNonLinearLoadModelKind</span><span class="o">.</span><span class="n">exponentialRecovery</span><span class="p">:</span>
+                <span class="n">active_recovery_sign</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">active_recovery_sign</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span>
+            <span class="n">active_static_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;LoadGenericNonLinear.Pstatic_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+            <span class="n">active_dynamic_target</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;LoadGenericNonLinear.Ptarget_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span><span class="n">active_static_power</span><span class="p">,</span> <span class="n">active_dynamic_target</span><span class="p">))</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span>
+                <span class="n">active_static_power</span> <span class="o">-</span> <span class="n">p0</span> <span class="o">*</span> <span class="p">(</span><span class="n">voltage_ratio</span> <span class="o">**</span> <span class="n">lt</span><span class="p">),</span>
+                <span class="n">active_dynamic_target</span> <span class="o">-</span> <span class="n">p0</span> <span class="o">*</span> <span class="p">(</span><span class="n">voltage_ratio</span> <span class="o">**</span> <span class="n">ls</span><span class="p">),</span>
+            <span class="p">))</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">active_dynamic_target</span> <span class="o">-</span> <span class="n">active_static_power</span>
+                 <span class="o">-</span> <span class="n">active_recovery_sign</span> <span class="o">*</span> <span class="n">active_recovery</span><span class="p">)</span> <span class="o">/</span> <span class="n">tp</span>
+            <span class="p">)</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">active_recovery</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">active_power</span> <span class="o">-</span> <span class="p">(</span><span class="n">active_static_power</span> <span class="o">+</span> <span class="n">active_recovery_sign</span> <span class="o">*</span> <span class="n">active_recovery</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">active_power</span><span class="p">]</span> <span class="o">=</span> <span class="n">p0</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">active_power</span> <span class="o">-</span> <span class="n">p0</span> <span class="o">*</span> <span class="p">(</span><span class="n">voltage_ratio</span> <span class="o">**</span> <span class="n">ls</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">active_power</span><span class="p">]</span> <span class="o">=</span> <span class="n">p0</span>
+
+        <span class="k">if</span> <span class="n">tq_value</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="n">reactive_recovery</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ReactiveRecovery_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">reactive_derivative</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_diff_var</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;d_ReactiveRecovery_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                <span class="n">base_var</span><span class="o">=</span><span class="n">reactive_recovery</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">reactive_recovery</span><span class="p">)</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">reactive_derivative</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">model_kind</span> <span class="ow">is</span> <span class="n">GenericNonLinearLoadModelKind</span><span class="o">.</span><span class="n">exponentialRecovery</span><span class="p">:</span>
+                <span class="n">reactive_recovery_sign</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">reactive_recovery_sign</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span>
+            <span class="n">reactive_static_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;LoadGenericNonLinear.Qstatic_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+            <span class="n">reactive_dynamic_target</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;LoadGenericNonLinear.Qtarget_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span><span class="n">reactive_static_power</span><span class="p">,</span> <span class="n">reactive_dynamic_target</span><span class="p">))</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span>
+                <span class="n">reactive_static_power</span> <span class="o">-</span> <span class="n">q0</span> <span class="o">*</span> <span class="p">(</span><span class="n">voltage_ratio</span> <span class="o">**</span> <span class="n">bt</span><span class="p">),</span>
+                <span class="n">reactive_dynamic_target</span> <span class="o">-</span> <span class="n">q0</span> <span class="o">*</span> <span class="p">(</span><span class="n">voltage_ratio</span> <span class="o">**</span> <span class="n">bs</span><span class="p">),</span>
+            <span class="p">))</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">reactive_dynamic_target</span> <span class="o">-</span> <span class="n">reactive_static_power</span>
+                 <span class="o">-</span> <span class="n">reactive_recovery_sign</span> <span class="o">*</span> <span class="n">reactive_recovery</span><span class="p">)</span> <span class="o">/</span> <span class="n">tq</span>
+            <span class="p">)</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">reactive_recovery</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">reactive_power</span> <span class="o">-</span> <span class="p">(</span>
+                    <span class="n">reactive_static_power</span> <span class="o">+</span> <span class="n">reactive_recovery_sign</span> <span class="o">*</span> <span class="n">reactive_recovery</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">reactive_power</span><span class="p">]</span> <span class="o">=</span> <span class="n">q0</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">reactive_power</span> <span class="o">-</span> <span class="n">q0</span> <span class="o">*</span> <span class="p">(</span><span class="n">voltage_ratio</span> <span class="o">**</span> <span class="n">bs</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">runtime_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">reactive_power</span><span class="p">]</span> <span class="o">=</span> <span class="n">q0</span>
+
+        <span class="c1"># Publish network ports and parameter bindings on the template root.</span>
+        <span class="n">runtime_block</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vm</span><span class="p">]</span> <span class="o">=</span> <span class="n">voltage</span>
+        <span class="n">runtime_block</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">]</span> <span class="o">=</span> <span class="n">active_power</span>
+        <span class="n">runtime_block</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Q</span><span class="p">]</span> <span class="o">=</span> <span class="n">reactive_power</span>
+        <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">children</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">parameter_block</span><span class="p">)</span>
+        <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">children</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">runtime_block</span><span class="p">)</span>
+        <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">in_vars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">voltage</span><span class="p">,))</span>
+        <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">out_vars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">active_power</span><span class="p">,</span> <span class="n">reactive_power</span><span class="p">))</span>
+        <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">external_mapping</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">runtime_block</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">)</span>
+        <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;CGMES LoadGenericNonLinear </span><span class="si">{</span><span class="n">model_kind</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> equations.&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;Unsupported CGMES LoadGenericNonLinear model kind&quot;</span><span class="p">)</span>
+
+    <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">template_name</span>
+    <span class="k">return</span> <span class="n">template</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

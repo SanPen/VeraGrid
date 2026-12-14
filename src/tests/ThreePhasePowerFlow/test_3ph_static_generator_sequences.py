@@ -1,4 +1,9 @@
 """Fixed-power sequence injections, independently checked through terminal currents."""
+
+from VeraGridEngine.IO.dgs.devices.dgs_circuit import DgsCircuit
+from VeraGridEngine.IO.dgs.parser.equipment.dgs_injection_conversions import add_elmgenstat_devices
+
+
 from pathlib import Path
 import numpy as np
 import pytest
@@ -6,9 +11,10 @@ import pytest
 import VeraGridEngine.api as vge
 from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
 from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
-from VeraGridEngine.IO.dgs.dgs_circuit import DgsCircuit
-from VeraGridEngine.IO.dgs.dgs_objects import ElmGenstat
-from VeraGridEngine.IO.dgs.dgs_to_veragrid import _add_elmgenstat_devices
+
+import VeraGridEngine.IO.dgs.devices as dgs_dev
+import VeraGridEngine.IO.dgs.devices as dgs_dev
+
 from VeraGridEngine.Simulations.PowerFlow3ph.Formulations.positive_sequence_control import PositiveSequenceControl
 from VeraGridEngine.enumerations import ShuntConnectionType
 
@@ -157,7 +163,7 @@ def test_dgs_pq_imports_sequence_data(sbase: float, parallel: int, technology: i
         grid: vge.MultiCircuit = vge.MultiCircuit(Sbase=sbase)
         grid.add_bus(vge.Bus(Vnom=20.0))
         dgs: DgsCircuit = DgsCircuit()
-        source: ElmGenstat = ElmGenstat()
+        source: dgs_dev.ElmGenstat = dgs_dev.ElmGenstat()
         source.ID = 'pq'
         source.loc_name = 'Sequence PQ'
         source.cCategory = category
@@ -170,7 +176,7 @@ def test_dgs_pq_imports_sequence_data(sbase: float, parallel: int, technology: i
         source.nneutral = 0
         source.r0,source.x0,source.r2,source.x2 = 0.01,0.08,0.02,0.10
         dgs.elmgenstats.append(source)
-        _add_elmgenstat_devices(dgs,grid,dict((('pq',list((0,))),)),False,vge.Logger(),dict(),dict())
+        add_elmgenstat_devices(dgs,grid,dict((('pq',list((0,))),)),False,vge.Logger(),dict(),dict())
         assert len(grid.static_generators) == parallel
         for gen in grid.static_generators:
             assert gen.conn == connection

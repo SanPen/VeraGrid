@@ -8,6 +8,105 @@ use their declared impedance, which is not advised.
 
 ![](figures/settings-tplgy.png)
 
+---
+
+## 0. Zero-to-Hero Guide: Topology
+
+This section explains how VeraGrid transforms a raw `MultiCircuit` database—complete with switches, zero-impedance jumpers, inactive branches, and disconnected islands—into clean, non-singular `NumericalCircuit` sub-circuits ready for simulation.
+
+### 0.1 Conceptual & Mathematical Foundations
+
+#### Level 1 — Why Raw Grid Models Break $Y \times V = I^*$
+Real-world power grid models (especially CIM/CGMES exports) contain thousands of closed switches, zero-impedance busbar couplers, out-of-service branches, and isolated sub-networks. If you assemble those elements directly into the nodal admittance matrix $Y$, zero-impedance branches ($z = 0 \implies y = \infty$) and disconnected islands without a voltage reference make $Y$ **singular and uninvertible**, causing $V = Y^{-1} I^*$ to fail immediately.
+
+#### Level 2 — Core Graph Reduction & Islanding Model
+Represent the grid as a graph with $n$ buses and $m$ branches. Topology processing cleans this graph in two sparse-matrix passes using a branch-bus incidence matrix $C \in \{0, 1\}^{m \times n}$ and adjacency matrix $A = C^\top C$:
+
+$$
+C_{k, f} = 1, \quad C_{k, t} = 1 \quad \Longrightarrow \quad A = C^\top C \in \mathbb{R}^{n \times n}
+$$
+
+1. **Reducible-Branch Contraction**: Form $A_{\text{red}}$ from active branches marked `reducible` (or with $r + x$ below a threshold). Running an iterative Depth-First Search (`find_islands`) on the Compressed Sparse Column (CSC) structure of $A_{\text{red}}$ groups electrically identical buses into a single representative bus via a mapping vector (e.g., `[0, 0, 2, 3]` merges bus 1 into bus 0).
+2. **Island Detection & Segmentation**: Form $A_{\text{conn}}$ from the remaining active, non-reducible branches whose `from` and `to` buses are both active. Running `find_islands(A_conn)` partitions the network into independent connected components (simulatable islands), each re-indexed with a `bus_map` array (`-1` for unmapped buses).
+
+#### Level 3 — VeraGrid Implementation: `MultiCircuit` vs. `NumericalCircuit`
+VeraGrid strictly separates the persistent database from simulation-time topology processing:
+- **`MultiCircuit` stays untouched**: A generator welded to Bus 1 in the database is never moved to Bus 2 in `MultiCircuit`, preserving full data integrity (and reconciling CIM `ConnectivityNode` and `TopologicalNode` into unified `Bus` objects).
+- **`NumericalCircuit` is fungible**: Every simulation compiles a transient `NumericalCircuit` snapshot, executes the 5-step pipeline—(1) reduce problematic branches, (2) find simulatable islands, (3) segment into sub-circuits, (4) simulate each island independently (checking for at least one slack/voltage source per island), and (5) expand results back to all original buses using the step-1 mapping vector.
+- **Note**: Steps 2–5 are required for equality-constrained solvers such as power flow; optimization solvers with overdetermined linear systems do not require separate island handling.
+
+#### Level 4 — Pitfalls & Edge Cases
+- **Unmarked Zero-Impedance Switches**: If a closed switch or jumper has $r = x = 0$ but `reducible` is disabled, it uses its declared impedance—producing $Y$ singularities or ill-conditioned matrices.
+- **Islands Without a Slack Bus**: An electrically isolated component with active loads/lines but no slack node or voltage source cannot sustain power balance and results in a blackout for that island.
+- **Overly Aggressive `r+x` Threshold**: Setting **Filter by r+x under threshold** too low an exponent (large threshold) can accidentally collapse short real cables into a single bus.
+
+---
+
+### 0.2 Step-by-Step Practical Guide
+
+#### Prerequisites Checklist
+1. Switches and zero-impedance connection branches have `reducible` enabled.
+2. Every active island that should be energized contains at least one slack bus (`is_slack = True`) or voltage-controlling generator.
+3. For imported grids without schematic coordinates (all buses stacked at one point), plan to run an automatic layout algorithm.
+
+#### Path A — GUI Workflow (Topology Settings & Automatic Layout)
+1. **Automatic Processing**: No manual trigger is required before simulating—VeraGrid runs topology processing automatically whenever you launch a simulation.
+2. **Configure Branch Reduction** (in the **Topology** settings panel):
+   - Use **Select branch types to reduce** to choose element types (such as switches and connection branches) that should be collapsed at the `NumericalCircuit` level.
+   - Optionally enable **Filter by r+x under threshold** (for example, exponent `5` removes branches with $r + x < 10^{-5}$).
+3. **Auto-Layout a Schematic Without Coordinates**:
+   - Select an **Automatic layout algorithm** (for instance, `voltage_hierarchical_layout` to arrange buses from the highest nominal voltage downward, keeping 3-winding and N-winding transformer star junctions at their highest winding voltage).
+   - Adjust **Node expansion factor**, **Ask before applying**, **Branch rating factor**, and **Override values** as needed.
+
+#### Path B — Python API Workflow
+Inspect how `compile_numerical_circuit_at` builds a `NumericalCircuit` snapshot and how `power_flow` handles reducible switches and islands automatically:
+
+```python
+import VeraGridEngine as vg
+
+# 1. Create a 4-bus circuit with a reducible zero-impedance switch (0-1)
+grid = vg.MultiCircuit(name="TopologyDemo")
+b0 = vg.Bus("Bus 0", Vnom=20.0)
+b0.is_slack = True
+b1 = vg.Bus("Bus 1", Vnom=20.0)
+b2 = vg.Bus("Bus 2", Vnom=20.0)
+b3 = vg.Bus("Bus 3", Vnom=20.0)
+for b in (b0, b1, b2, b3):
+    grid.add_bus(b)
+
+grid.add_generator(b0, vg.Generator("Slack", vset=1.0))
+grid.add_load(b2, vg.Load("Load 2", P=10.0, Q=3.0))
+grid.add_load(b3, vg.Load("Load 3", P=15.0, Q=5.0))
+
+# Reducible zero-impedance branch between Bus 0 and Bus 1
+sw = vg.Switch(b0, b1, name="Closed Switch 0-1", active=True)
+sw.reducible = True
+grid.add_switch(sw)
+
+# Non-reducible active lines
+grid.add_line(vg.Line(b0, b2, name="Line 0-2", r=0.01, x=0.05))
+grid.add_line(vg.Line(b1, b3, name="Line 1-3", r=0.01, x=0.01))
+
+# 2. Compile NumericalCircuit snapshot (MultiCircuit remains untouched)
+nc = vg.compile_numerical_circuit_at(circuit=grid, t_idx=None)
+islands = nc.split_into_islands()
+print("Simulatable islands:", len(islands))
+
+# 3. Run power flow; results are automatically reassembled for all 4 buses
+res = vg.power_flow(grid)
+print("Converged:", res.converged)
+print(res.get_bus_df())
+```
+
+#### Interpreting Results
+| Output / Observation | What It Indicates | Action |
+| :--- | :--- | :--- |
+| **`len(islands) > 1`** | The grid contains disconnected active sub-networks | Verify open switches or inactive branches; ensure each island has a slack bus. |
+| **Merged buses show identical `Vm`, `Va`** | Reducible switches/branches collapsed those buses in `NumericalCircuit` and reassembled results | Expected behavior; `MultiCircuit` connectivity remains intact. |
+| **Singular matrix / NaN voltages** | Zero-impedance branch not marked `reducible` or island without slack | Enable `reducible` or **Filter by r+x under threshold**, and check slack assignments. |
+
+---
+
 ## Other topology functions
 
 There are some other topological functions that can be accessed through the GUI for special purposes.
@@ -41,6 +140,25 @@ Branch rating factor
 Override values
     If selected any non-zero rate is overridden by the calculated value.
 
+
+
+### Voltage-hierarchical schematic layout
+
+Select `voltage_hierarchical_layout` in the diagram automatic layout selector to
+build a schematic from the highest nominal voltage downwards. The highest level
+uses the existing power-system layout, with extra spacing for lower levels.
+Voltages within 1% of the highest value in each group share a level.
+Three-winding and general N-winding transformer junctions are placed with their
+highest connected winding voltage, rather than their artificial internal star-bus
+voltage. This affects layout ranking only; electrical device values are unchanged.
+
+Each lower-level connected component starts with its own power-system layout and
+is refined using all connections to previously placed buses as fixed anchors.
+These connections are normally transformers; meshed components may have multiple
+anchors. Components without an anchor are placed beside the existing drawing.
+Unknown or invalid voltage values are processed last. Earlier levels stay fixed,
+and new bus centres are separated to reduce overlaps. Label clearance and branch
+crossing elimination are not guaranteed. Electrical connectivity is unchanged.
 
 
 ## Theory

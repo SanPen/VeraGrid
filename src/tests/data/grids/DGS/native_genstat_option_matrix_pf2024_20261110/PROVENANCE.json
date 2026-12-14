@@ -1,0 +1,96 @@
+{
+  "purpose": "Native ElmGenstat matrix exports and their trajectory manifest so src/tests never reads trunk/.",
+  "source": "trunk/power_factory_validation/dgs_contract_variants/genstat_option_matrix_20261110/native",
+  "source_commit": "bfad699150 (PabloDJ, 2026-11-11, Integrate native DGS load, machine, and Genstat validation)",
+  "read_by": [
+    "FileFormats/PowerFactory/test_dgs_genstat_option_matrix.py"
+  ],
+  "native_bytes_unmodified": true,
+  "excluded": "Files not read by these tests stay in trunk/; no IP-restricted data.",
+  "files": [
+    {
+      "file": "trajectory_manifest.json",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/genstat_option_matrix_20261110/native/trajectory_manifest.json",
+      "bytes": 956721,
+      "sha256": "b6e7a01a4de385983441116b94d88f0bdfd3956ce99b66ed6788aae1e254b5f0"
+    },
+    {
+      "file": "ppc_mode0_source0_delay0_vq1.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/genstat_option_matrix_20261110/native/ppc_mode0_source0_delay0_vq1.dgs",
+      "bytes": 60532,
+      "sha256": "71bb8c28c25ba014703248a14c17a0acbbf9aca824a2f251300523e6a9335a4c"
+    },
+    {
+      "file": "ppc_mode0_source1_delay0_vq1.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/genstat_option_matrix_20261110/native/ppc_mode0_source1_delay0_vq1.dgs",
+      "bytes": 60532,
+      "sha256": "9a572579ebc9ce09ba3dd8d983373af246ae5667ed7cd7e968b6bf3c2578d4a3"
+    },
+    {
+      "file": "ppc_mode0_source1_delay1_vq1.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/genstat_option_matrix_20261110/native/ppc_mode0_source1_delay1_vq1.dgs",
+      "bytes": 60532,
+      "sha256": "cd0ebbf1d5be658cc3cb95a2ded4c95246f5deb55617b8991cb86966f1fd67e2"
+    },
+    {
+      "file": "ppc_mode1_source0_delay0_vq1.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/genstat_option_matrix_20261110/native/ppc_mode1_source0_delay0_vq1.dgs",
+      "bytes": 60532,
+      "sha256": "b44efd70fd4b4259bdf7e4833e26c8b477be7f0a7d4f73224aa318380ab6a91e"
+    },
+    {
+      "file": "ppc_mode1_source1_delay0_vq1.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/genstat_option_matrix_20261110/native/ppc_mode1_source1_delay0_vq1.dgs",
+      "bytes": 60532,
+      "sha256": "a3505969bb6b69d676d907415b8baf014a0298df745d41fc9a3ca127bc5e1fad"
+    },
+    {
+      "file": "ppc_mode1_source1_delay1_vq1.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/genstat_option_matrix_20261110/native/ppc_mode1_source1_delay1_vq1.dgs",
+      "bytes": 60532,
+      "sha256": "07a60390535b0ba18361ddcc17c05836a78e0121c8d692c0ddcc9523944341a7"
+    },
+    {
+      "file": "ppc_mode2_source0_delay0_vq1.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/genstat_option_matrix_20261110/native/ppc_mode2_source0_delay0_vq1.dgs",
+      "bytes": 60532,
+      "sha256": "8b17e40df3b1ef9b868eba6f883d438cf7f1cb5fe73f3d7685a0c17ce07a468d"
+    },
+    {
+      "file": "ppc_mode2_source1_delay0_vq1.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/genstat_option_matrix_20261110/native/ppc_mode2_source1_delay0_vq1.dgs",
+      "bytes": 60532,
+      "sha256": "5b993e4c1488290695af5da48f458aa3c82da9ba00ec3d8986cf194a59673691"
+    },
+    {
+      "file": "ppc_mode2_source1_delay1_vq1.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/genstat_option_matrix_20261110/native/ppc_mode2_source1_delay1_vq1.dgs",
+      "bytes": 60532,
+      "sha256": "2e77ecc3ca5aaf66df368a509cbc6ecf5c1eed4fd7d52417a6cab46d93609db1"
+    },
+    {
+      "file": "ppc_mode3_source0_delay0_vq1.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/genstat_option_matrix_20261110/native/ppc_mode3_source0_delay0_vq1.dgs",
+      "bytes": 60532,
+      "sha256": "4dbfcb61fffad1560b3c743e4f13e122314c20114c7235d52cb630a790773381"
+    },
+    {
+      "file": "ppc_mode3_source1_delay0_vq1.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/genstat_option_matrix_20261110/native/ppc_mode3_source1_delay0_vq1.dgs",
+      "bytes": 60532,
+      "sha256": "c1156084d4006327629ed2506612883f785c3b9a742dbfbe09d7486efdbaf6cb"
+    },
+    {
+      "file": "ppc_mode3_source1_delay1_vq1.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/genstat_option_matrix_20261110/native/ppc_mode3_source1_delay1_vq1.dgs",
+      "bytes": 60532,
+      "sha256": "37bffb671f9c262cb6ee3c29263a038ac20ebff1ecdd668b09a8c1d4ed96a15a"
+    },
+    {
+      "file": "ppc_mode0_source1_delay0_vq0.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/genstat_option_matrix_20261110/native/ppc_mode0_source1_delay0_vq0.dgs",
+      "bytes": 60529,
+      "sha256": "6e391aca36663f4c58029f43e705ef6a7d2890f37e67b2993114daab55ec64c5"
+    }
+  ]
+}

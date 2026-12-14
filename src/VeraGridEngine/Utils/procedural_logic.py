@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import math
+from bisect import bisect_right
 from enum import Enum
 
 from typing import Callable, Dict, Iterable, List, Optional, Protocol, Tuple
@@ -17,7 +18,7 @@ from VeraGridEngine.Utils.emt_boundary_update_wrapper import BoundaryUpdateWrapp
 from VeraGridEngine.Utils.procedural_logic_contract import ProceduralLogicData, ManufacturerNativeRuntimeSessionProtocol
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.jit_compiler import ProceduralExpressionCompiler
-from VeraGridEngine.Utils.Symbolic.symbolic import CmpOp, Comparison, Const, Expr, Var
+from VeraGridEngine.Utils.Symbolic.symbolic import BinOp, CmpOp, Comparison, Const, Expr, Func, Func2, UnOp, Var, heaviside
 from VeraGridEngine.basic_structures import Vec
 from VeraGridEngine.enumerations import ProceduralLogicType
 
@@ -100,6 +101,29 @@ def _read_procedural_integer(
         raise TypeError(
             f"Procedural field '{field_name}' must be an integer"
         )
+
+
+def _read_procedural_var_uid(
+        data: ProceduralLogicData,
+        field_name: str,
+) -> int | None:
+    """Read one optional variable UID of a procedural declaration.
+
+    Legacy declarations carry only variable names, so a missing or ``None`` UID
+    reads as ``None`` and the entry binds by name; any other non-integer value is
+    corrupt data and raises.
+
+    :param data: Declarative procedural-logic entry.
+    :param field_name: Optional UID field.
+    :return: Variable UID or ``None``.
+    """
+    raw_value: object = data.get(field_name, None)
+    if raw_value is None:
+        return None
+    elif isinstance(raw_value, int) and not isinstance(raw_value, bool):
+        return raw_value
+    else:
+        raise TypeError(f"Procedural field '{field_name}' must be an integer variable UID")
 
 
 class ProceduralExpressionMode(Enum):
@@ -327,15 +351,90 @@ def _remap_var_uid(var_uid: int | None, var_mapping: VarRemap) -> int | None:
     return var_uid
 
 
-def _resolve_procedural_output_var(problem: ProceduralProblem, var_uid: int) -> Var:
-    """Resolve a procedural output exclusively by its canonical symbolic UID."""
-    output_var: Var | None = _find_var_by_uid_optional(
-        block=problem.sys_block,
-        var_uid=var_uid,
-    )
-    if output_var is None:
-        raise KeyError(f"Procedural output UID '{var_uid}' was not found")
-    return output_var
+def _collect_comparison_args(expr: Expr, comparison_args_by_uid: Dict[int, Expr], args: List[Expr]) -> None:
+    """Collect the arguments of the threshold comparisons that decide a boolean expression.
+
+    A logic condition is a product, sum or negation of comparisons, either written
+    inline as ``heaviside(arg)`` or read through a variable defined as one
+    comparison. The arguments are the signed distances to the thresholds, and
+    the condition can only change where one of them changes sign.
+
+    :param expr: Normalized boolean expression of a logic condition.
+    :param comparison_args_by_uid: Comparison arguments of variables defined as one comparison.
+    :param args: Output list receiving the comparison arguments.
+    :return: None.
+    """
+    if isinstance(expr, Func):
+        if expr.op == "heaviside":
+            args.append(expr.arg)
+        else:
+            pass
+    elif isinstance(expr, BinOp):
+        # Boolean combinations are arithmetic on 0/1 values, so both operands may hold comparisons.
+        _collect_comparison_args(expr.left, comparison_args_by_uid, args)
+        _collect_comparison_args(expr.right, comparison_args_by_uid, args)
+    elif isinstance(expr, UnOp):
+        _collect_comparison_args(expr.operand, comparison_args_by_uid, args)
+    elif isinstance(expr, Var):
+        comparison_arg: Expr | None = comparison_args_by_uid.get(expr.uid, None)
+        if comparison_arg is None:
+            pass
+        else:
+            args.append(comparison_arg)
+    else:
+        pass
+
+
+class _ProceduralVarIndex:
+    """
+    Variables reachable from one block tree, indexed once per procedural binding.
+
+    Binding resolves every procedural reference against the same tree, so the tree
+    is walked once and each lookup is a dictionary access.
+    """
+
+    __slots__ = ["vars_by_uid", "vars_by_name", "comparison_args_by_uid"]
+
+    def __init__(self, block: Block) -> None:
+        """
+        Index the variables of one block tree by UID and by name.
+
+        :param block: Root block whose variable tree is indexed.
+        :return: None.
+        """
+        self.vars_by_uid: Dict[int, Var] = dict()
+        self.vars_by_name: Dict[str, List[Var]] = dict()
+        # Algebraic variables defined as one comparison, ``v = heaviside(arg)``, keyed to ``arg``.
+        self.comparison_args_by_uid: Dict[int, Expr] = dict()
+        var: Var
+        for var in _iter_block_vars(block):
+            if var.uid in self.vars_by_uid:
+                pass
+            else:
+                self.vars_by_uid[var.uid] = var
+                if var.name in self.vars_by_name:
+                    self.vars_by_name[var.name].append(var)
+                else:
+                    named_vars: List[Var] = list()
+                    named_vars.append(var)
+                    self.vars_by_name[var.name] = named_vars
+
+        # A DSL boolean such as ``set = Vdc > limit`` becomes the residual
+        # ``set - heaviside(Vdc - limit)``. Recording its argument lets the logic
+        # that reads ``set`` find where the comparison changes inside a step.
+        pending_blocks: List[Block] = [block]
+        while len(pending_blocks) > 0:
+            current_block: Block = pending_blocks.pop()
+            equation: Expr
+            for equation in current_block.algebraic_eqs:
+                if (isinstance(equation, BinOp) and equation.op == "-" and isinstance(equation.left, Var)
+                        and isinstance(equation.right, Func) and equation.right.op == "heaviside"):
+                    self.comparison_args_by_uid[equation.left.uid] = equation.right.arg
+                else:
+                    pass
+            child_block: Block
+            for child_block in current_block.children:
+                pending_blocks.append(child_block)
 
 
 def _get_expr_like_field(data: ProceduralLogicData, key: str) -> ProceduralLogicData:
@@ -362,6 +461,20 @@ def _coerce_var_name(var_or_name: Var | str) -> str:
     else:
         name_text: str = str(var_or_name)
         return name_text
+
+
+def _coerce_var_uid(var_or_name: Var | str | None) -> int | None:
+    """
+    Return the canonical UID of a variable reference given as a live variable.
+
+    :param var_or_name: Symbolic variable, plain string name or ``None``.
+    :return: Variable UID, or ``None`` when only a name (or nothing) was given.
+    """
+    if isinstance(var_or_name, Var):
+        symbolic_var: Var = var_or_name
+        return symbolic_var.uid
+    else:
+        return None
 
 
 def _append_history_sample(history: List[Tuple[float, float]], sample_time: float, value: float) -> None:
@@ -630,6 +743,7 @@ class ProceduralLogicBase:
         "_compiled_expr_cache",
         "_compiled_expressions_enabled",
         "_output_parameter_indices",
+        "_var_index",
     ]
     logic_tpe = ProceduralLogicType.Base
 
@@ -643,11 +757,16 @@ class ProceduralLogicBase:
         self._compiled_expr_cache: Dict[int, Callable[..., float]] = dict()
         self._compiled_expressions_enabled: bool = True
         self._output_parameter_indices: List[int] = list()
+        self._var_index: _ProceduralVarIndex | None = None
 
     def bind(self, problem: ProceduralProblem,
              expression_mode: ProceduralExpressionMode = ProceduralExpressionMode.Compiled) -> None:
         """
         Bind the logic to a concrete RMS or EMT problem.
+
+        Variable references resolve against the index lent by the updater that
+        binds this entry; an entry bound on its own indexes ``problem.sys_block``
+        on each lookup, so overrides resolve their variables after this call.
 
         :param expression_mode: Explicit compiled or interpreted expression binding.
         :param problem: RMS or EMT problem owning the block and variable maps.
@@ -661,6 +780,84 @@ class ProceduralLogicBase:
         self._compiled_expr_cache = dict()
         self._compiled_expressions_enabled = expression_mode == ProceduralExpressionMode.Compiled
         self._output_parameter_indices = list()
+
+    def _bind_with_var_index(self, problem: ProceduralProblem, expression_mode: ProceduralExpressionMode,
+                             var_index: _ProceduralVarIndex) -> None:
+        """
+        Bind the logic resolving its variable references in an index shared by many entries.
+
+        :param problem: RMS or EMT problem owning the block and variable maps.
+        :param expression_mode: Explicit compiled or interpreted expression binding.
+        :param var_index: Index of ``problem.sys_block`` built once for the whole binding.
+        :return: None
+        """
+        self._var_index = var_index
+        try:
+            self.bind(problem, expression_mode)
+        finally:
+            self._var_index = None
+
+    def _find_bound_var(self, var_uid: int | None, var_name: str) -> Var:
+        """
+        Resolve one referenced variable of the bound problem, by UID when stored, else by name.
+
+        The name path serves legacy data without UIDs and rejects a name shared by
+        two different variables.
+
+        :param var_uid: Canonical variable UID or ``None`` for a legacy name reference.
+        :param var_name: Variable name used when no UID is stored.
+        :return: Referenced symbolic variable.
+        """
+        var_index: _ProceduralVarIndex = self._get_bound_var_index()
+        if var_uid is None:
+            named_vars: List[Var] | None = var_index.vars_by_name.get(var_name, None)
+            if named_vars is None:
+                raise KeyError(f"Variable '{var_name}' not found in block tree")
+            elif len(named_vars) > 1:
+                raise KeyError(f"Variable name '{var_name}' is ambiguous in block tree")
+            else:
+                return named_vars[0]
+        else:
+            uid_var: Var | None = var_index.vars_by_uid.get(var_uid, None)
+            if uid_var is None:
+                raise KeyError(f"Procedural variable UID '{var_uid}' was not found")
+            else:
+                return uid_var
+
+    def _find_bound_var_optional(self, var_uid: int | None, var_name: str | None) -> Var | None:
+        """
+        Resolve one optional referenced variable of the bound problem.
+
+        A stored UID must exist; a legacy name returns its first match or ``None``.
+
+        :param var_uid: Canonical variable UID or ``None`` for a legacy name reference.
+        :param var_name: Variable name used when no UID is stored, or ``None``.
+        :return: Referenced symbolic variable or ``None``.
+        """
+        if var_uid is not None:
+            return self._find_bound_var(var_uid, "" if var_name is None else var_name)
+        elif var_name is None:
+            return None
+        else:
+            named_vars: List[Var] | None = self._get_bound_var_index().vars_by_name.get(var_name, None)
+            if named_vars is None:
+                return None
+            else:
+                return named_vars[0]
+
+    def _get_bound_var_index(self) -> _ProceduralVarIndex:
+        """
+        Return the variable index lent for the current binding, or index the bound problem.
+
+        The lent index lives only while :meth:`_bind_with_var_index` runs, so no entry
+        keeps the block tree alive or resolves against a previous problem.
+
+        :return: Index shared by the binding updater, or a fresh index of ``problem.sys_block``.
+        """
+        if self._var_index is None:
+            return _ProceduralVarIndex(block=self._get_problem().sys_block)
+        else:
+            return self._var_index
 
     def _register_output_parameter_index(self, parameter_index: int) -> None:
         """Register one runtime-parameter slot written by this logic entry.
@@ -806,6 +1003,31 @@ class ProceduralLogicBase:
         self._sample_time = float(t_prev)
         _unused = t_target
         return None
+
+    def get_condition_exprs(self) -> List[Expr | Comparison]:
+        """
+        Return the boolean conditions whose changes this entry reacts to.
+
+        The solver places a step boundary where a threshold comparison inside
+        one of them changes, so the entry is refreshed right after the change.
+
+        :return: Conditions read by the entry; none by default.
+        """
+        return list()
+
+    def can_change_output(self, t: float, x: Vec, params: Vec) -> bool:
+        """
+        Tell whether a refresh at this point could change the entry output.
+
+        A located threshold crossing only needs a step boundary when the entry
+        would react to it. Entries without a cheap answer react to every crossing.
+
+        :param t: Time of the point.
+        :param x: Solution at the point.
+        :param params: Runtime parameter vector.
+        :return: True unless the entry knows its output would stay unchanged.
+        """
+        return True
 
     def remap(self, var_mapping: VarRemap) -> "ProceduralLogicBase":
         """
@@ -1145,7 +1367,7 @@ class DelayedSwitchEventLogic(ProceduralLogicBase):
         :return: None.
         """
         super().bind(problem, expression_mode)
-        output_var: Var = _find_var_by_name(problem.sys_block, self.output_var_name)
+        output_var: Var = self._find_bound_var(None, self.output_var_name)
         self.output_idx = int(problem.uid2idx_event_params[output_var.uid])
         self._register_output_parameter_index(self.output_idx)
         self._prepare_numeric_expression(self.guard_expr)
@@ -1256,10 +1478,7 @@ class FixedSampleLogic(ProceduralLogicBase):
         :return: None
         """
         super().bind(problem, expression_mode)
-        if self.output_var_uid is None:
-            output_var = _find_var_by_name(problem.sys_block, self.output_var_name)
-        else:
-            output_var = _resolve_procedural_output_var(problem, self.output_var_uid)
+        output_var = self._find_bound_var(self.output_var_uid, self.output_var_name)
         self.output_idx = int(problem.uid2idx_event_params[output_var.uid])
         self._register_output_parameter_index(self.output_idx)
         self._prepare_numeric_expression(self.condition_expr)
@@ -1307,6 +1526,8 @@ class SampledValueLogic(ProceduralLogicBase):
         "source_expr",
         "output_idx",
         "_source_eval",
+        "retain_until_accepted",
+        "trial_dependent",
     ]
     logic_tpe = ProceduralLogicType.SampledValue
 
@@ -1316,6 +1537,8 @@ class SampledValueLogic(ProceduralLogicBase):
             source_expr: Expr | Comparison,
             name: str = "",
             output_var_uid: int | None = None,
+            retain_until_accepted: bool = False,
+            trial_dependent: bool = False,
     ) -> None:
         """Create one accepted-state projection into a runtime parameter.
 
@@ -1323,14 +1546,22 @@ class SampledValueLogic(ProceduralLogicBase):
         :param source_expr: Declarative source expression.
         :param name: Optional logic name.
         :param output_var_uid: Exact canonical output UID when available.
+        :param retain_until_accepted: Read only the retained sample until the solver accepts a boundary.
+        :param trial_dependent: Recompute for each internal solver trial using its own preceding state.
         :return: None.
         """
+        if retain_until_accepted and trial_dependent:
+            raise ValueError('A trial-dependent sample cannot be held until acceptance')
+        else:
+            pass
         super().__init__(name=name)
         self.output_var_name: str = output_var_name
         self.output_var_uid: int | None = output_var_uid
         self.source_expr: Expr | Comparison = source_expr
         self.output_idx: int = -1
         self._source_eval: ProceduralNumericEvaluator | None = None
+        self.retain_until_accepted: bool = retain_until_accepted
+        self.trial_dependent: bool = trial_dependent
 
     def bind(self, problem: ProceduralProblem,
              expression_mode: ProceduralExpressionMode = ProceduralExpressionMode.Compiled) -> None:
@@ -1343,22 +1574,15 @@ class SampledValueLogic(ProceduralLogicBase):
         """
         super().bind(problem, expression_mode)
         if self.output_var_uid is None:
-            output_var: Var = _find_var_by_name(
-                problem.sys_block,
-                self.output_var_name,
-            )
+            output_var: Var = self._find_bound_var(None, self.output_var_name)
+            output_uid = output_var.uid
         else:
-            output_var_optional: Var | None = _find_var_by_uid_optional(
-                block=problem.sys_block,
-                var_uid=self.output_var_uid,
-            )
-            if output_var_optional is None:
+            output_uid = self.output_var_uid
+            if output_uid not in problem.uid2idx_event_params:
                 raise KeyError(
                     f"Procedural output UID '{self.output_var_uid}' was not found"
                 )
-            else:
-                output_var = output_var_optional
-        self.output_idx = int(problem.uid2idx_event_params[output_var.uid])
+        self.output_idx = int(problem.uid2idx_event_params[output_uid])
         self._register_output_parameter_index(self.output_idx)
         self._source_eval = self._build_numeric_evaluator(self.source_expr)
 
@@ -1371,10 +1595,25 @@ class SampledValueLogic(ProceduralLogicBase):
         :param params: Runtime parameter vector.
         :return: None
         """
+        if self.retain_until_accepted:
+            # The explicit initializer or an accepted boundary owns this slot.
+            pass
+        else:
+            params[self.output_idx] = self.evaluate_sample(t, x, params)
+
+    def evaluate_sample(self, t: float, x: Vec, params: Vec) -> float:
+        """Read a sample from the state at the supplied boundary.
+
+        :param t: Boundary time.
+        :param x: State being sampled.
+        :param params: Runtime parameters at the supplied boundary.
+        :return: Value of the sampling expression.
+        """
         if self._source_eval is None:
             self._source_eval = self._build_numeric_evaluator(self.source_expr)
-
-        params[self.output_idx] = self._source_eval(t, x, params)
+        else:
+            pass
+        return self._source_eval(t, x, params)
 
     def remap(self, var_mapping: VarRemap) -> "SampledValueLogic":
         """
@@ -1388,11 +1627,47 @@ class SampledValueLogic(ProceduralLogicBase):
             output_var_name=name_mapping.get(self.output_var_name, self.output_var_name),
             source_expr=_subs_expr_like(self.source_expr, var_mapping),
             name=self.name,
+            retain_until_accepted=self.retain_until_accepted,
+            trial_dependent=self.trial_dependent,
             output_var_uid=_remap_var_uid(
                 var_uid=self.output_var_uid,
                 var_mapping=var_mapping,
             ),
         )
+
+
+class ScheduledBoundaryLogic(ProceduralLogicBase):
+    """Request exact solver boundaries at a finite set of known times."""
+
+    __slots__ = ('times',)
+    logic_tpe = ProceduralLogicType.ScheduledBoundary
+
+    def __init__(self, times: tuple[float, ...], name: str = '') -> None:
+        """Store strictly increasing event times.
+
+        :param times: Finite, strictly increasing simulation times.
+        :param name: Diagnostic declaration name.
+        :raises ValueError: Nonfinite or unordered event times.
+        """
+        super().__init__(name=name)
+        if (any(not math.isfinite(value) for value in times)
+                or any(times[index] >= times[index + 1] for index in range(len(times) - 1))):
+            raise ValueError('Scheduled boundaries must be finite and strictly increasing')
+        else:
+            self.times: tuple[float, ...] = times
+
+    def get_next_forced_event_time(self, t_prev: float, t_target: float) -> float | None:
+        """Return the earliest scheduled time within the proposed solver step.
+
+        :param t_prev: Previous accepted time.
+        :param t_target: Proposed end time.
+        :return: Next boundary or None.
+        """
+        index: int = bisect_right(self.times, t_prev)
+        if index < len(self.times) and self.times[index] <= t_target:
+            return self.times[index]
+        else:
+            return None
 
 
 class PeriodicSampleLogic(ProceduralLogicBase):
@@ -1450,18 +1725,7 @@ class PeriodicSampleLogic(ProceduralLogicBase):
         :return: None.
         """
         super().bind(problem, expression_mode)
-        output_var: Var
-        if self.output_var_uid is None:
-            output_var = _find_var_by_name(problem.sys_block, self.output_var_name)
-        else:
-            resolved_output: Var | None = _find_var_by_uid_optional(
-                block=problem.sys_block,
-                var_uid=self.output_var_uid,
-            )
-            if resolved_output is None:
-                raise KeyError(f"Periodic sample output UID '{self.output_var_uid}' was not found")
-            else:
-                output_var = resolved_output
+        output_var: Var = self._find_bound_var(self.output_var_uid, self.output_var_name)
         self.output_idx = int(problem.uid2idx_event_params[output_var.uid])
         self._register_output_parameter_index(self.output_idx)
         self.source_eval = self._build_numeric_evaluator(self.source_expr)
@@ -1538,6 +1802,205 @@ class PeriodicSampleLogic(ProceduralLogicBase):
         )
 
 
+def advance_sustained_timer(active: bool, sample_time: float, current_time: float,
+                            delay: float, pickup_time: float | None) -> tuple[float | None, bool]:
+    """Share continuous-condition timing between Genstat protection and step controls.
+
+    :param active: Whether the triggering condition remains satisfied.
+    :param sample_time: Accepted boundary at which the condition was sampled.
+    :param current_time: Time at which timer expiry is evaluated.
+    :param delay: Required uninterrupted duration in seconds.
+    :param pickup_time: Start of the current sustained interval, or None.
+    :return: Updated pickup time and whether the delay has elapsed.
+    """
+    if not active:
+        return None, False
+    else:
+        start: float = sample_time if pickup_time is None else pickup_time
+        ready: bool = delay <= 0.0 or current_time >= start + delay - 1e-15
+        return start, ready
+
+
+class DelayedStepControlLogic(ProceduralLogicBase):
+    """Commit one bounded step after a persistent directional violation."""
+
+    __slots__ = ('output_var_name', 'output_var_uid', 'direction_expr', 'step_delay',
+                 'maximum_step', 'output_idx', 'direction_eval', 'direction', 'pickup_time',
+                 'pickup_margin_expr', 'pickup_margin_eval', 'last_sample_time', 'last_margin',
+                 'last_step_time', 'pause_timer', 'paused_elapsed')
+    logic_tpe = ProceduralLogicType.DelayedStepControl
+
+    def __init__(self, output_var_name: str, direction_expr: Expr,
+                 step_delay: float, maximum_step: int, name: str = '',
+                 output_var_uid: int | None = None,
+                 pickup_margin_expr: Expr | None = None, pause_timer: bool = False) -> None:
+        """Declare the controller without allocating runtime history.
+
+        :param output_var_name: Held event parameter containing the connected step count.
+        :param direction_expr: Signed increase/decrease request, zero within the band.
+        :param step_delay: Required continuous violation time between step changes.
+        :param maximum_step: Largest permissible connected-step count.
+        :param name: Diagnostic declaration name.
+        :param output_var_uid: Stable symbolic output identity.
+        :param pickup_margin_expr: Signed deadband violation for interpolating pickup time.
+        :param pause_timer: Preserve elapsed delay while no directional request is active.
+        :return: None.
+        """
+        super().__init__(name=name)
+        self.output_var_name: str = output_var_name
+        self.output_var_uid: int | None = output_var_uid
+        self.direction_expr: Expr = direction_expr
+        if not math.isfinite(step_delay) or step_delay <= 0.0 or maximum_step < 1:
+            raise ValueError('Delayed step control requires positive delay and maximum step')
+        else:
+            pass
+        self.step_delay: float = step_delay
+        self.maximum_step: int = maximum_step
+        self.output_idx: int = -1
+        self.direction_eval: ProceduralNumericEvaluator | None = None
+        self.direction: int = 0
+        self.pickup_time: float | None = None
+        self.pickup_margin_expr: Expr | None = pickup_margin_expr
+        self.pickup_margin_eval: ProceduralNumericEvaluator | None = None
+        self.last_sample_time: float | None = None
+        self.last_margin: float | None = None
+        self.last_step_time: float | None = None
+        self.pause_timer: bool = pause_timer
+        self.paused_elapsed: float = 0.0
+
+    def bind(self, problem: ProceduralProblem,
+             expression_mode: ProceduralExpressionMode = ProceduralExpressionMode.Compiled) -> None:
+        """Resolve the held output and reset the per-run controller timer.
+
+        :param problem: Owning numerical problem.
+        :param expression_mode: Compiled or interpreted expression evaluation.
+        :return: None.
+        """
+        super().bind(problem, expression_mode)
+        variable: Var
+        variable = self._find_bound_var(self.output_var_uid, self.output_var_name)
+        self.output_idx = int(problem.uid2idx_event_params[variable.uid])
+        self._register_output_parameter_index(self.output_idx)
+        self.direction_eval = self._build_numeric_evaluator(self.direction_expr)
+        if self.pickup_margin_expr is not None:
+            self.pickup_margin_eval = self._build_numeric_evaluator(self.pickup_margin_expr)
+        else:
+            self.pickup_margin_eval = None
+        self.direction = 0
+        self.pickup_time = None
+        self.last_sample_time = None
+        self.last_margin = None
+        self.last_step_time = None
+        self.paused_elapsed = 0.0
+
+    def commit_boundary(self, t: float, x: Vec, params: Vec) -> None:
+        """Change at most one step using only the accepted numerical snapshot.
+
+        :param t: Accepted simulation time.
+        :param x: Accepted network solution.
+        :param params: Held runtime parameters.
+        :return: None.
+        """
+        if self.direction_eval is not None:
+            sample_time: float = float(t)
+            self._sample_time = sample_time
+            request: float = self.direction_eval(t, x, params)
+            requested_direction: int = 1 if request > 0.5 else -1 if request < -0.5 else 0
+            margin: float | None = None
+            if self.pickup_margin_eval is not None:
+                margin = self.pickup_margin_eval(t, x, params)
+            else:
+                pass
+            step: int = int(round(float(params[self.output_idx])))
+            if (requested_direction > 0 and step >= self.maximum_step) or (requested_direction < 0 and step <= 0):
+                requested_direction = 0
+            else:
+                pass
+            if self.pause_timer and requested_direction != self.direction:
+                boundary: float = sample_time
+                if (margin is not None and self.last_margin is not None and self.last_sample_time is not None
+                        and self.last_sample_time < sample_time and self.last_margin * margin < 0.0):
+                    boundary = self.last_sample_time + (-self.last_margin / (margin - self.last_margin)) * (
+                        sample_time - self.last_sample_time)
+                else:
+                    pass
+                if requested_direction == 0 and self.pickup_time is not None:
+                    self.paused_elapsed = max(0.0, boundary - self.pickup_time)
+                    self.pickup_time = None
+                elif requested_direction != 0 and self.direction == 0:
+                    self.pickup_time = boundary - self.paused_elapsed
+                else:
+                    pass
+            elif not self.pause_timer and requested_direction != self.direction:
+                self.pickup_time = None
+                if (requested_direction != 0 and self.direction != 0
+                        and self.last_step_time is not None
+                        and self.last_sample_time == self.last_step_time):
+                    # A tap can immediately drive the measurement beyond the
+                    # opposite edge. Its new timer starts at that tap boundary.
+                    self.pickup_time = self.last_step_time
+                elif (requested_direction != 0 and self.direction == 0 and margin is not None
+                        and self.last_margin is not None and self.last_sample_time is not None
+                        and self.last_margin < 0.0 < margin and self.last_sample_time < sample_time):
+                    # The accepted samples bracket the deadband edge. Start the
+                    # continuous delay at its linearly interpolated crossing.
+                    fraction: float = -self.last_margin / (margin - self.last_margin)
+                    self.pickup_time = self.last_sample_time + fraction * (sample_time - self.last_sample_time)
+                else:
+                    pass
+            else:
+                pass
+            self.direction = requested_direction
+            due: bool
+            self.pickup_time, due = advance_sustained_timer(
+                active=requested_direction != 0, sample_time=sample_time, current_time=sample_time,
+                delay=self.step_delay, pickup_time=self.pickup_time)
+            if due:
+                params[self.output_idx] = float(min(self.maximum_step, max(0, step + self.direction)))
+                # The next whole step requires a new uninterrupted delay interval.
+                self.pickup_time = sample_time
+                self.last_step_time = sample_time
+                self.paused_elapsed = 0.0
+            else:
+                pass
+            self.last_sample_time = sample_time
+            self.last_margin = margin
+        else:
+            pass
+
+    def get_next_forced_event_time(self, t_prev: float, t_target: float) -> float | None:
+        """Prevent an integration step from skipping the pending switch boundary.
+
+        :param t_prev: Last accepted time.
+        :param t_target: Proposed next time.
+        :return: Due timer boundary, or None.
+        """
+        if self.pickup_time is not None:
+            expiry: float = self.pickup_time + self.step_delay
+            if t_prev < expiry <= t_target:
+                return expiry
+            else:
+                return None
+        else:
+            return None
+
+    def remap(self, var_mapping: VarRemap) -> 'DelayedStepControlLogic':
+        """Clone the declaration while preserving the canonical held-output identity.
+
+        :param var_mapping: Symbolic variable substitutions.
+        :return: Independent, unbound controller declaration.
+        """
+        names: Dict[str, str] = _build_name_mapping(var_mapping)
+        return DelayedStepControlLogic(
+            output_var_name=names.get(self.output_var_name, self.output_var_name),
+            direction_expr=self.direction_expr.subs(var_mapping),
+            step_delay=self.step_delay, maximum_step=self.maximum_step, name=self.name,
+            output_var_uid=_remap_var_uid(self.output_var_uid, var_mapping),
+            pickup_margin_expr=(self.pickup_margin_expr.subs(var_mapping)
+                                if self.pickup_margin_expr is not None else None),
+            pause_timer=self.pause_timer)
+
+
 class SampledPiLimiterLogic(ProceduralLogicBase):
     """Update a sampled PI command with a bounded change at fixed intervals."""
 
@@ -1610,18 +2073,7 @@ class SampledPiLimiterLogic(ProceduralLogicBase):
         :return: None.
         """
         super().bind(problem, expression_mode)
-        output_var: Var
-        if self.output_var_uid is None:
-            output_var = _find_var_by_name(problem.sys_block, self.output_var_name)
-        else:
-            resolved_output: Var | None = _find_var_by_uid_optional(
-                block=problem.sys_block,
-                var_uid=self.output_var_uid,
-            )
-            if resolved_output is None:
-                raise KeyError(f"Sampled PI output UID '{self.output_var_uid}' was not found")
-            else:
-                output_var = resolved_output
+        output_var: Var = self._find_bound_var(self.output_var_uid, self.output_var_name)
         self.output_idx = int(problem.uid2idx_event_params[output_var.uid])
         self._register_output_parameter_index(self.output_idx)
         self.error_eval = self._build_numeric_evaluator(self.error_expr)
@@ -1811,18 +2263,7 @@ class PssPTIST3SampledOutputLogic(ProceduralLogicBase):
             raise ValueError('PTIST3 sample interval must be finite and positive')
         else:
             pass
-        output_var: Var
-        if self.output_var_uid is None:
-            output_var = _find_var_by_name(problem.sys_block, self.output_var_name)
-        else:
-            output_var_optional: Var | None = _find_var_by_uid_optional(
-                block=problem.sys_block,
-                var_uid=self.output_var_uid,
-            )
-            if output_var_optional is None:
-                raise KeyError(f"PTIST3 output UID '{self.output_var_uid}' was not found")
-            else:
-                output_var = output_var_optional
+        output_var: Var = self._find_bound_var(self.output_var_uid, self.output_var_name)
         self.output_idx = int(problem.uid2idx_event_params[output_var.uid])
         self._register_output_parameter_index(self.output_idx)
         self.source_eval = self._build_numeric_evaluator(self.source_expr)
@@ -1965,7 +2406,8 @@ class HardSaturationLogic(ProceduralLogicBase):
     Sample one input and apply hard saturation to a runtime mode variable.
     """
 
-    __slots__ = ["output_var_name", "u_expr", "u_min_expr", "u_max_expr", "output_idx", "_u_eval", "_u_min_eval", "_u_max_eval"]
+    __slots__ = ["output_var_name", "output_var_uid", "u_expr", "u_min_expr", "u_max_expr", "output_idx",
+                 "_u_eval", "_u_min_eval", "_u_max_eval"]
     logic_tpe = ProceduralLogicType.HardSaturation
 
     def __init__(
@@ -1975,9 +2417,22 @@ class HardSaturationLogic(ProceduralLogicBase):
         u_min_expr: Expr | Comparison,
         u_max_expr: Expr | Comparison,
         name: str = "",
+        output_var_uid: int | None = None,
     ) -> None:
+        """
+        Declare one hard-saturated runtime output.
+
+        :param output_var_name: Runtime mode variable receiving the saturated value.
+        :param u_expr: Input expression.
+        :param u_min_expr: Lower limit expression.
+        :param u_max_expr: Upper limit expression.
+        :param name: Optional logic name.
+        :param output_var_uid: Canonical UID of the output variable, or ``None`` to resolve it by name.
+        :return: None.
+        """
         super().__init__(name=name)
         self.output_var_name = output_var_name
+        self.output_var_uid: int | None = output_var_uid
         self.u_expr = u_expr
         self.u_min_expr = u_min_expr
         self.u_max_expr = u_max_expr
@@ -1995,7 +2450,7 @@ class HardSaturationLogic(ProceduralLogicBase):
         :return: None.
         """
         super().bind(problem, expression_mode)
-        output_var = _find_var_by_name(problem.sys_block, self.output_var_name)
+        output_var: Var = self._find_bound_var(self.output_var_uid, self.output_var_name)
         self.output_idx = int(problem.uid2idx_event_params[output_var.uid])
         self._register_output_parameter_index(self.output_idx)
         self._u_eval = self._build_numeric_evaluator(self.u_expr)
@@ -2030,6 +2485,7 @@ class HardSaturationLogic(ProceduralLogicBase):
             u_min_expr=_subs_expr_like(self.u_min_expr, var_mapping),
             u_max_expr=_subs_expr_like(self.u_max_expr, var_mapping),
             name=self.name,
+            output_var_uid=_remap_var_uid(self.output_var_uid, var_mapping),
         )
 
 
@@ -2057,6 +2513,7 @@ class TimeDelayLogic(ProceduralLogicBase):
         :param source_expr: Signal stored in history or held high to time.
         :param delay_expr: Delay interval in seconds.
         :param name: Optional human-readable logic name.
+        :param output_var_uid: Canonical UID of the output variable, or ``None`` to resolve it by name.
         :param continuous: Cancel timing immediately when the source falls.
         """
         super().__init__(name=name)
@@ -2080,18 +2537,7 @@ class TimeDelayLogic(ProceduralLogicBase):
         :return: None.
         """
         super().bind(problem, expression_mode)
-        if self.output_var_uid is None:
-            output_var = _find_var_by_name(problem.sys_block, self.output_var_name)
-        else:
-            output_var_optional = _find_var_by_uid_optional(
-                block=problem.sys_block,
-                var_uid=self.output_var_uid,
-            )
-            if output_var_optional is None:
-                raise KeyError(
-                    f"Procedural output UID '{self.output_var_uid}' was not found"
-                )
-            output_var = output_var_optional
+        output_var: Var = self._find_bound_var(self.output_var_uid, self.output_var_name)
         self.output_idx = int(problem.uid2idx_event_params[output_var.uid])
         self._register_output_parameter_index(self.output_idx)
         self._prepare_numeric_expression(self.source_expr)
@@ -2121,6 +2567,17 @@ class TimeDelayLogic(ProceduralLogicBase):
         else:
             return None
 
+    def get_condition_exprs(self) -> List[Expr | Comparison]:
+        """
+        Return the delayed signal, whose comparisons start and cancel the timer.
+
+        :return: Delayed signal.
+        """
+        if isinstance(self.source_expr, (Expr, Comparison)):
+            return [self.source_expr]
+        else:
+            return list()
+
     def update(self, t: float, x: Vec, params: Vec) -> None:
         """Advance either a history delay or a cancellable sustained timer.
 
@@ -2138,18 +2595,11 @@ class TimeDelayLogic(ProceduralLogicBase):
         self.timer_delay = delay_value
 
         if self.continuous:
-            if source_value <= 0.0:
-                self.pickup_time = None
-                params[self.output_idx] = 0.0
-            else:
-                if self.pickup_time is None:
-                    self.pickup_time = sample_time
-                else:
-                    pass
-                if delay_value <= 0.0 or t >= self.pickup_time + delay_value - 1.0e-15:
-                    params[self.output_idx] = 1.0
-                else:
-                    params[self.output_idx] = 0.0
+            ready: bool
+            self.pickup_time, ready = advance_sustained_timer(
+                active=source_value > 0.0, sample_time=sample_time, current_time=t,
+                delay=delay_value, pickup_time=self.pickup_time)
+            params[self.output_idx] = 1.0 if ready else 0.0
             return
         else:
             pass
@@ -2211,10 +2661,7 @@ class MovingAverageLogic(ProceduralLogicBase):
         :return: None.
         """
         super().bind(problem, expression_mode)
-        if self.output_var_uid is None:
-            output_var = _find_var_by_name(problem.sys_block, self.output_var_name)
-        else:
-            output_var = _resolve_procedural_output_var(problem, self.output_var_uid)
+        output_var = self._find_bound_var(self.output_var_uid, self.output_var_name)
         self.output_idx = int(problem.uid2idx_event_params[output_var.uid])
         self._register_output_parameter_index(self.output_idx)
         self._prepare_numeric_expression(self.source_expr)
@@ -2299,10 +2746,7 @@ class GradientLimiterLogic(ProceduralLogicBase):
         :return: None.
         """
         super().bind(problem, expression_mode)
-        if self.output_var_uid is None:
-            output_var = _find_var_by_name(problem.sys_block, self.output_var_name)
-        else:
-            output_var = _resolve_procedural_output_var(problem, self.output_var_uid)
+        output_var = self._find_bound_var(self.output_var_uid, self.output_var_name)
         self.output_idx = int(problem.uid2idx_event_params[output_var.uid])
         self._register_output_parameter_index(self.output_idx)
         self._prepare_numeric_expression(self.source_expr)
@@ -2391,7 +2835,7 @@ class WrappedDerivativeLogic(ProceduralLogicBase):
         :return: None.
         """
         super().bind(problem, expression_mode)
-        output_var: Var = _find_var_by_name(problem.sys_block, self.output_var_name)
+        output_var: Var = self._find_bound_var(None, self.output_var_name)
         self.output_idx = int(problem.uid2idx_event_params[output_var.uid])
         self._register_output_parameter_index(self.output_idx)
         self._prepare_numeric_expression(self.source_expr)
@@ -2498,16 +2942,44 @@ class FlipFlopLogic(ProceduralLogicBase):
         :return: None
         """
         super().bind(problem, expression_mode)
-        if self.output_var_uid is None:
-            output_var = _find_var_by_name(problem.sys_block, self.output_var_name)
-        else:
-            output_var = _resolve_procedural_output_var(problem, self.output_var_uid)
+        output_var = self._find_bound_var(self.output_var_uid, self.output_var_name)
         self.output_idx = int(problem.uid2idx_event_params[output_var.uid])
         self._register_output_parameter_index(self.output_idx)
         self._prepare_numeric_expression(self.set_expr)
         self._prepare_numeric_expression(self.reset_expr)
         self.state = 0.0
         self.initialized = False
+
+    def get_condition_exprs(self) -> List[Expr | Comparison]:
+        """
+        Return the set and reset inputs of the latch.
+
+        :return: Set and reset conditions.
+        """
+        return [self.set_expr, self.reset_expr]
+
+    def can_change_output(self, t: float, x: Vec, params: Vec) -> bool:
+        """
+        Tell whether the latch would move if refreshed at this point.
+
+        A latch only moves on a pure SET while low or a pure RESET while high, so
+        a SET input falling back while the latch is already high changes nothing.
+
+        :param t: Time of the point.
+        :param x: Solution at the point.
+        :param params: Runtime parameter vector.
+        :return: True when the refresh rules of ``update`` would change the state.
+        """
+        set_on: bool = self._eval_bool(self.set_expr, t, x, params)
+        reset_on: bool = self._eval_bool(self.reset_expr, t, x, params)
+        if not self.initialized:
+            return True
+        elif set_on and not reset_on:
+            return self.state != 1.0
+        elif (not set_on) and reset_on:
+            return self.state != 0.0
+        else:
+            return False
 
     def update(self, t: float, x: Vec, params: Vec) -> None:
         """
@@ -2603,10 +3075,7 @@ class AnalogFlipFlopLogic(ProceduralLogicBase):
         :return: None
         """
         super().bind(problem, expression_mode)
-        if self.output_var_uid is None:
-            output_var = _find_var_by_name(problem.sys_block, self.output_var_name)
-        else:
-            output_var = _resolve_procedural_output_var(problem, self.output_var_uid)
+        output_var = self._find_bound_var(self.output_var_uid, self.output_var_name)
         self.output_idx = int(problem.uid2idx_event_params[output_var.uid])
         self._register_output_parameter_index(self.output_idx)
         self._prepare_numeric_expression(self.input_expr)
@@ -2730,22 +3199,7 @@ class PickupDropoffLogic(ProceduralLogicBase):
         :return: None
         """
         super().bind(problem, expression_mode)
-        if self.output_var_uid is None:
-            output_var: Var = _find_var_by_name(
-                problem.sys_block,
-                self.output_var_name,
-            )
-        else:
-            output_var_optional: Var | None = _find_var_by_uid_optional(
-                block=problem.sys_block,
-                var_uid=self.output_var_uid,
-            )
-            if output_var_optional is None:
-                raise KeyError(
-                    f"Procedural output UID '{self.output_var_uid}' was not found"
-                )
-            else:
-                output_var = output_var_optional
+        output_var: Var = self._find_bound_var(self.output_var_uid, self.output_var_name)
         self.output_idx = int(problem.uid2idx_event_params[output_var.uid])
         self._register_output_parameter_index(self.output_idx)
         self._prepare_numeric_expression(self.bool_expr)
@@ -2789,6 +3243,14 @@ class PickupDropoffLogic(ProceduralLogicBase):
         """
         return max(0.0, self.evaluate_numeric_expression(expr, t, x, params))
 
+    def get_condition_exprs(self) -> List[Expr | Comparison]:
+        """
+        Return the driving condition of the relay.
+
+        :return: Pickup/dropoff condition.
+        """
+        return [self.bool_expr]
+
     def update(self, t: float, x: Vec, params: Vec) -> None:
         """
         Advance the relay timers and binary state.
@@ -2803,7 +3265,9 @@ class PickupDropoffLogic(ProceduralLogicBase):
         bool_on = self._eval_bool(self.bool_expr, t, x, params)
 
         if not self.initialized:
-            # Initialization can trigger immediate pickup when the delay is zero.
+            # Retain the declared startup output before advancing its timers.
+            # In particular inc(output)=1 must survive a positive pickup delay.
+            self.state = 1.0 if float(params[self.output_idx]) > 0.5 else 0.0
             self.initialized = True
             if bool_on:
                 pickup_delay = self._eval_delay(self.pickup_delay_expr, t, x, params)
@@ -2908,7 +3372,7 @@ class TimedPulseLogic(ProceduralLogicBase):
         :return: None.
         """
         super().bind(problem, expression_mode)
-        output: Var = _find_var_by_name(problem.sys_block, self.output_var_name)
+        output: Var = self._find_bound_var(None, self.output_var_name)
         self.output_idx = int(problem.uid2idx_event_params[output.uid])
         self._register_output_parameter_index(self.output_idx)
         self._prepare_numeric_expression(self.trigger_expr)
@@ -2995,6 +3459,8 @@ class ResetOnRisingEdgeLogic(ProceduralLogicBase):
         "target_var_uid",
         "accepted_boundary_only",
         "forced_event_time",
+        "guard_expr", "delay_expr", "ramp_expr", "pending_time", "pending_value",
+        "ramp_start", "ramp_end", "ramp_initial", "ramp_value",
     ]
     logic_tpe = ProceduralLogicType.ResetOnRisingEdge
 
@@ -3007,6 +3473,9 @@ class ResetOnRisingEdgeLogic(ProceduralLogicBase):
         target_var_uid: int | None = None,
         accepted_boundary_only: bool = False,
         forced_event_time: float | None = None,
+        guard_expr: Expr | Comparison | None = None,
+        delay_expr: Expr | None = None,
+        ramp_expr: Expr | None = None,
     ) -> None:
         """Declare a retained assignment on a condition's rising edge.
 
@@ -3017,6 +3486,9 @@ class ResetOnRisingEdgeLogic(ProceduralLogicBase):
         :param target_var_uid: Exact target identity when available.
         :param accepted_boundary_only: Commit only after an accepted RMS step.
         :param forced_event_time: Known temporal boundary requiring step alignment.
+        :param guard_expr: Optional enable evaluated on each trigger edge.
+        :param delay_expr: Optional execution delay sampled at the trigger edge.
+        :param ramp_expr: Optional ramp duration sampled at execution.
         :return: None.
         """
         super().__init__(name=name)
@@ -3030,6 +3502,15 @@ class ResetOnRisingEdgeLogic(ProceduralLogicBase):
         self.target_param_idx = -1
         self.initialized = False
         self.last_reset_high = False
+        self.guard_expr: Expr | Comparison | None = guard_expr
+        self.delay_expr: Expr | None = delay_expr
+        self.ramp_expr: Expr | None = ramp_expr
+        self.pending_time: float | None = None
+        self.pending_value: float = 0.0
+        self.ramp_start: float = 0.0
+        self.ramp_end: float | None = None
+        self.ramp_initial: float = 0.0
+        self.ramp_value: float = 0.0
 
     def bind(self, problem: ProceduralProblem,
              expression_mode: ProceduralExpressionMode = ProceduralExpressionMode.Compiled) -> None:
@@ -3042,14 +3523,19 @@ class ResetOnRisingEdgeLogic(ProceduralLogicBase):
         """
         super().bind(problem, expression_mode)
         target_var: Var
-        if self.target_var_uid is None:
-            target_var = _find_var_by_name(problem.sys_block, self.target_var_name)
-        else:
-            target_var = _resolve_procedural_output_var(problem, self.target_var_uid)
+        target_var = self._find_bound_var(self.target_var_uid, self.target_var_name)
         self.target_state_idx = int(problem.uid2idx_vars.get(target_var.uid, -1))
         self.target_param_idx = int(problem.uid2idx_event_params.get(target_var.uid, -1))
         self._prepare_numeric_expression(self.reset_expr)
         self._prepare_numeric_expression(self.value_expr)
+        # New event expressions share the same compiled/interpreted contract
+        # as ordinary resets, without a second numerical expression engine.
+        optional_expression: Expr | Comparison | None
+        for optional_expression in (self.guard_expr, self.delay_expr, self.ramp_expr):
+            if optional_expression is not None:
+                self._prepare_numeric_expression(optional_expression)
+            else:
+                pass
 
         if self.target_state_idx < 0 and self.target_param_idx < 0:
             raise KeyError(f"Reset target '{self.target_var_name}' is not a state/algebraic variable nor a runtime parameter")
@@ -3060,6 +3546,8 @@ class ResetOnRisingEdgeLogic(ProceduralLogicBase):
             pass
         self.initialized = False
         self.last_reset_high = False
+        self.pending_time = None
+        self.ramp_end = None
 
     def get_next_forced_event_time(self, t_prev: float, t_target: float) -> float | None:
         """Align a known assignment time without sampling a provisional state.
@@ -3072,7 +3560,14 @@ class ResetOnRisingEdgeLogic(ProceduralLogicBase):
         if self.forced_event_time is not None and t_prev < self.forced_event_time <= t_target:
             return self.forced_event_time
         else:
-            return None
+            candidates: list[float] = list()
+            boundary: float | None
+            for boundary in (self.pending_time, self.ramp_end):
+                if boundary is not None and t_prev < boundary <= t_target:
+                    candidates.append(boundary)
+                else:
+                    pass
+            return min(candidates) if len(candidates) > 0 else None
 
     def commit_boundary(self, t: float, x: Vec, params: Vec) -> None:
         """Capture an imported assignment from the accepted boundary snapshot.
@@ -3100,7 +3595,13 @@ class ResetOnRisingEdgeLogic(ProceduralLogicBase):
         """
         if self.accepted_boundary_only and self.initialized:
             # Newton retries and pre-step updates cannot consume this event.
-            pass
+            # An already committed ramp is a pure function of target time;
+            # evaluating it during Newton does not consume a trigger or timer.
+            if self.ramp_end is not None and self.target_param_idx >= 0:
+                progress: float = min(1.0, max(0.0, (t - self.ramp_start) / (self.ramp_end - self.ramp_start)))
+                params[self.target_param_idx] = self.ramp_initial + progress * (self.ramp_value - self.ramp_initial)
+            else:
+                pass
         else:
             self._apply_assignment(t, x, params)
 
@@ -3120,11 +3621,51 @@ class ResetOnRisingEdgeLogic(ProceduralLogicBase):
             return
 
         if (not self.last_reset_high) and reset_high:
-            reset_value: float = self.evaluate_numeric_expression(self.value_expr, t, x, params)
-            if self.target_state_idx >= 0:
-                x[self.target_state_idx] = reset_value
+            enabled: bool = self.guard_expr is None or self.evaluate_numeric_expression(self.guard_expr, t, x, params) > 0.5
+            if enabled:
+                delay: float = 0.0 if self.delay_expr is None else self.evaluate_numeric_expression(self.delay_expr, t, x, params)
+                if not math.isfinite(delay) or delay < 0.0:
+                    raise ValueError("Event delay must be finite and nonnegative")
+                else:
+                    self.pending_time = t + delay
+                    self.pending_value = self.evaluate_numeric_expression(self.value_expr, t, x, params)
             else:
-                params[self.target_param_idx] = reset_value
+                pass
+        else:
+            pass
+
+        # Commit effects only at an accepted boundary. Delayed calls retain the
+        # value captured at triggering, instead of reading a later Newton iterate.
+        if self.pending_time is not None and t >= self.pending_time:
+            duration: float = 0.0 if self.ramp_expr is None else self.evaluate_numeric_expression(self.ramp_expr, t, x, params)
+            if not math.isfinite(duration) or duration < 0.0:
+                raise ValueError("Event ramp duration must be finite and nonnegative")
+            elif duration > 0.0 and self.target_state_idx >= 0:
+                raise ValueError("A ramp event requires a runtime parameter destination")
+            else:
+                pass
+            self.ramp_start = t
+            self.ramp_end = t + duration if duration > 0.0 else None
+            self.ramp_initial = float(x[self.target_state_idx] if self.target_state_idx >= 0 else params[self.target_param_idx])
+            self.ramp_value = self.pending_value
+            if self.target_state_idx >= 0:
+                x[self.target_state_idx] = self.pending_value
+            elif self.ramp_end is None:
+                params[self.target_param_idx] = self.pending_value
+            else:
+                pass
+            self.pending_time = None
+        else:
+            pass
+        if self.ramp_end is not None:
+            progress: float = min(1.0, max(0.0, (t - self.ramp_start) / (self.ramp_end - self.ramp_start)))
+            params[self.target_param_idx] = self.ramp_initial + progress * (self.ramp_value - self.ramp_initial)
+            if progress >= 1.0:
+                self.ramp_end = None
+            else:
+                pass
+        else:
+            pass
 
         self.last_reset_high = reset_high
 
@@ -3144,7 +3685,53 @@ class ResetOnRisingEdgeLogic(ProceduralLogicBase):
             target_var_uid=_remap_var_uid(self.target_var_uid, var_mapping),
             accepted_boundary_only=self.accepted_boundary_only,
             forced_event_time=self.forced_event_time,
+            guard_expr=None if self.guard_expr is None else _subs_expr_like(self.guard_expr, var_mapping),
+            delay_expr=None if self.delay_expr is None else self.delay_expr.subs(var_mapping),
+            ramp_expr=None if self.ramp_expr is None else self.ramp_expr.subs(var_mapping),
         )
+
+
+def get_steady_state_source(logic: ProceduralLogicBase) -> Tuple[int, Expr] | None:
+    """Return the input a memory logic output equals at a steady state.
+
+    These logics remember their input across accepted steps: a sample, a delay, a moving average or a rate limit.
+    At a steady state the input does not change, so the remembered value equals the present input and the output
+    is the identity of its source. Between steps of a pseudo-transient they would instead act as a lag that nothing
+    updates, so a steady-state solve replaces the output by this source. Logics that hold a discrete decision
+    (latches, flip-flops, initial samples) return None and keep their present value.
+
+    :param logic: Procedural logic entry of an RMS block.
+    :return: The runtime output UID and its source expression, or None when the output is not a delayed copy.
+    """
+    output_uid: int | None = None
+    source: Expr | Comparison | None = None
+    if isinstance(logic, SampledValueLogic):
+        output_uid = logic.output_var_uid
+        source = logic.source_expr
+    elif isinstance(logic, PeriodicSampleLogic):
+        output_uid = logic.output_var_uid
+        source = logic.source_expr
+    elif isinstance(logic, MovingAverageLogic):
+        output_uid = logic.output_var_uid
+        source = logic.source_expr
+    elif isinstance(logic, GradientLimiterLogic):
+        output_uid = logic.output_var_uid
+        source = logic.source_expr
+    elif isinstance(logic, TimeDelayLogic):
+        # Only the continuous form delays a signal; the other form is an on-delay timer flag.
+        if logic.continuous:
+            output_uid = logic.output_var_uid
+            source = logic.source_expr
+        else:
+            pass
+    else:
+        pass
+
+    # A comparison source is a decision, not a value that settles, and an output without a UID cannot be addressed.
+    if output_uid is not None and isinstance(source, Expr):
+        return output_uid, source
+    else:
+        return None
 
 
 def fixed_sample(output: Var | str, when: Expr | Comparison, name: str = "") -> FixedSampleLogic:
@@ -3189,13 +3776,15 @@ def selfix_const(boolexpr: Expr | Comparison, output: Var | str, name: str = "")
     return fixed_sample(output=output, when=boolexpr, name=name)
 
 
-def sampled_value(output: Var | str, source: Expr | Comparison, name: str = "") -> SampledValueLogic:
+def sampled_value(output: Var | str, source: Expr | Comparison, name: str = "",
+                  trial_dependent: bool = False) -> SampledValueLogic:
     """
     Build a sampled runtime value updated outside the Newton residual.
 
     :param output: Runtime mode variable receiving the sampled value.
     :param source: Source expression to be evaluated at the accepted sample time.
     :param name: Optional logic name.
+    :param trial_dependent: Recompute for internal solver trials.
     :return: Sampled-value procedural logic entry.
     """
     output_name = _coerce_var_name(output)
@@ -3205,6 +3794,7 @@ def sampled_value(output: Var | str, source: Expr | Comparison, name: str = "") 
         source_expr=source,
         name=output_name if name == "" else name,
         output_var_uid=output_uid,
+        trial_dependent=trial_dependent,
     )
 
 
@@ -3232,6 +3822,7 @@ def hard_saturation(
         u_min_expr=u_min,
         u_max_expr=u_max,
         name=output_name if name == "" else name,
+        output_var_uid=_coerce_var_uid(output),
     )
 
 
@@ -3296,6 +3887,7 @@ def movingavg(
         delay_expr=Tdel,
         window_expr=Tlength,
         name=output_name if name == "" else name,
+        output_var_uid=_coerce_var_uid(output),
     )
 
 
@@ -3346,6 +3938,7 @@ def gradlim_const(
         lower_rate_expr=gradmin,
         upper_rate_expr=gradmax,
         name=output_name if name == "" else name,
+        output_var_uid=_coerce_var_uid(output),
     )
 
 
@@ -3365,6 +3958,7 @@ def flipflop(boolset: Expr | Comparison, boolreset: Expr | Comparison, output: V
         set_expr=boolset,
         reset_expr=boolreset,
         name=output_name if name == "" else name,
+        output_var_uid=_coerce_var_uid(output),
     )
 
 
@@ -3392,6 +3986,7 @@ def aflipflop(
         set_expr=boolset,
         reset_expr=boolreset,
         name=output_name if name == "" else name,
+        output_var_uid=_coerce_var_uid(output),
     )
 
 
@@ -3480,6 +4075,7 @@ def reset(var: Var | str, rst: Expr | Comparison, val: Expr | Comparison, name: 
         reset_expr=rst,
         value_expr=val,
         name=f"{target_name}_reset" if name == "" else name,
+        target_var_uid=_coerce_var_uid(var),
     )
 
 
@@ -3505,6 +4101,9 @@ def startup_handover(
         enable_time_var_name=enable_name,
         on_value_var_name=None if on_value is None else _coerce_var_name(on_value),
         name=mode_name if name == "" else name,
+        mode_var_uid=_coerce_var_uid(mode),
+        enable_time_var_uid=_coerce_var_uid(t_enable),
+        on_value_var_uid=_coerce_var_uid(on_value),
     )
 
 def _iter_block_vars(block: Block) -> List[Var]:
@@ -3529,78 +4128,6 @@ def _iter_block_vars(block: Block) -> List[Var]:
     return vars_found
 
 
-def _find_var_by_name(block: Block, var_name: str) -> Var:
-    """
-    Find one symbolic variable by name inside a block tree.
-
-    :param block: Root block to inspect.
-    :param var_name: Variable name to search.
-    :return: Matching symbolic variable.
-    """
-    matching_var: Var | None = None
-    var: Var
-    for var in _iter_block_vars(block):
-        if var.name == var_name:
-            if matching_var is None:
-                matching_var = var
-            else:
-                if matching_var.uid != var.uid:
-                    raise KeyError(
-                        f"Variable name '{var_name}' is ambiguous in block tree"
-                    )
-                else:
-                    pass
-        else:
-            pass
-
-    if matching_var is None:
-        raise KeyError(f"Variable '{var_name}' not found in block tree")
-    else:
-        return matching_var
-
-
-def _find_var_by_uid_optional(
-        block: Block,
-        var_uid: int,
-) -> Var | None:
-    """Return one exact variable by canonical UID.
-
-    :param block: Root block to inspect.
-    :param var_uid: Canonical symbolic variable UID.
-    :return: Matching variable or ``None``.
-    """
-    var: Var
-    for var in _iter_block_vars(block):
-        if var.uid == var_uid:
-            return var
-        else:
-            pass
-
-    return None
-
-
-def _find_var_by_name_optional(
-        block: Block,
-        var_name: str,
-) -> Var | None:
-    """
-    Return one symbolic variable by name when it exists in the block tree.
-
-    :param block: Root block to inspect.
-    :param var_name: Variable name to search.
-    :return: Matching symbolic variable or ``None``.
-    """
-    var: Var
-
-    for var in _iter_block_vars(block):
-        if var.name == var_name:
-            return var
-        else:
-            pass
-
-    return None
-
-
 class DelayedThresholdLatchLogic(ProceduralLogicBase):
     """
     Comparator + timer + latch procedural logic for runtime modes.
@@ -3612,6 +4139,8 @@ class DelayedThresholdLatchLogic(ProceduralLogicBase):
     __slots__ = [
         "monitored_var_name",
         "mode_var_name",
+        "monitored_var_uid",
+        "mode_var_uid",
         "threshold",
         "delay",
         "reset_delay",
@@ -3643,10 +4172,27 @@ class DelayedThresholdLatchLogic(ProceduralLogicBase):
         delay: float,
         reset_delay: Optional[float] = None,
         name: str = "",
+        monitored_var_uid: int | None = None,
+        mode_var_uid: int | None = None,
     ) -> None:
+        """
+        Declare one delayed threshold latch.
+
+        :param monitored_var_name: Monitored state variable name.
+        :param mode_var_name: Runtime mode variable written by the latch.
+        :param threshold: Comparator threshold.
+        :param delay: Pickup delay in seconds.
+        :param reset_delay: Optional reset delay in seconds.
+        :param name: Optional logic name.
+        :param monitored_var_uid: Canonical UID of the monitored variable, or ``None`` to resolve it by name.
+        :param mode_var_uid: Canonical UID of the mode variable, or ``None`` to resolve it by name.
+        :return: None.
+        """
         super().__init__(name=name)
         self.monitored_var_name = monitored_var_name
         self.mode_var_name = mode_var_name
+        self.monitored_var_uid: int | None = monitored_var_uid
+        self.mode_var_uid: int | None = mode_var_uid
         self.threshold = float(threshold)
         self.delay = float(delay)
         self.reset_delay = None if reset_delay is None else float(reset_delay)
@@ -3680,8 +4226,8 @@ class DelayedThresholdLatchLogic(ProceduralLogicBase):
         :return: None
         """
         super().bind(problem, expression_mode)
-        mode_var = _find_var_by_name(problem.sys_block, self.mode_var_name)
-        monitored_var = _find_var_by_name(problem.sys_block, self.monitored_var_name)
+        mode_var: Var = self._find_bound_var(self.mode_var_uid, self.mode_var_name)
+        monitored_var: Var = self._find_bound_var(self.monitored_var_uid, self.monitored_var_name)
         self.mode_idx = int(problem.uid2idx_event_params[mode_var.uid])
         self._register_output_parameter_index(self.mode_idx)
         self.monitored_idx = int(problem.get_var_idx(monitored_var))
@@ -3833,6 +4379,8 @@ class DelayedThresholdLatchLogic(ProceduralLogicBase):
             delay=self.delay,
             reset_delay=self.reset_delay,
             name=self.name,
+            monitored_var_uid=_remap_var_uid(self.monitored_var_uid, var_mapping),
+            mode_var_uid=_remap_var_uid(self.mode_var_uid, var_mapping),
         )
 
 
@@ -3850,6 +4398,9 @@ class StartupHandoverLogic(ProceduralLogicBase):
         "mode_var_name",
         "enable_time_var_name",
         "on_value_var_name",
+        "mode_var_uid",
+        "enable_time_var_uid",
+        "on_value_var_uid",
         "mode_idx",
         "enable_time_idx",
         "on_value_idx",
@@ -3862,19 +4413,29 @@ class StartupHandoverLogic(ProceduralLogicBase):
             enable_time_var_name: str,
             on_value_var_name: str | None = None,
             name: str = "",
+            mode_var_uid: int | None = None,
+            enable_time_var_uid: int | None = None,
+            on_value_var_uid: int | None = None,
     ) -> None:
         """
         Build one startup-handover procedural logic entry.
 
         :param mode_var_name: Retained runtime mode variable name.
         :param enable_time_var_name: Runtime parameter storing the handover time in seconds.
+        :param on_value_var_name: Optional runtime parameter copied into the mode after handover.
         :param name: Logic entry name.
+        :param mode_var_uid: Canonical UID of the mode variable, or ``None`` to resolve it by name.
+        :param enable_time_var_uid: Canonical UID of the enable-time parameter, or ``None`` to resolve it by name.
+        :param on_value_var_uid: Canonical UID of the on-value parameter, or ``None`` to resolve it by name.
         :return: None.
         """
         super().__init__(name=name)
         self.mode_var_name = mode_var_name
         self.enable_time_var_name = enable_time_var_name
         self.on_value_var_name = on_value_var_name
+        self.mode_var_uid: int | None = mode_var_uid
+        self.enable_time_var_uid: int | None = enable_time_var_uid
+        self.on_value_var_uid: int | None = on_value_var_uid
         self.mode_idx = -1
         self.enable_time_idx = -1
         self.on_value_idx = -1
@@ -3892,13 +4453,13 @@ class StartupHandoverLogic(ProceduralLogicBase):
         enable_time_var: Var
 
         super().bind(problem, expression_mode)
-        mode_var = _find_var_by_name(problem.sys_block, self.mode_var_name)
-        enable_time_var = _find_var_by_name(problem.sys_block, self.enable_time_var_name)
+        mode_var = self._find_bound_var(self.mode_var_uid, self.mode_var_name)
+        enable_time_var = self._find_bound_var(self.enable_time_var_uid, self.enable_time_var_name)
         self.mode_idx = int(problem.uid2idx_event_params[mode_var.uid])
         self._register_output_parameter_index(self.mode_idx)
         self.enable_time_idx = int(problem.uid2idx_event_params[enable_time_var.uid])
         if self.on_value_var_name is not None:
-            on_value_var = _find_var_by_name(problem.sys_block, self.on_value_var_name)
+            on_value_var: Var = self._find_bound_var(self.on_value_var_uid, self.on_value_var_name)
             self.on_value_idx = int(problem.uid2idx_event_params[on_value_var.uid])
         else:
             self.on_value_idx = -1
@@ -3955,6 +4516,9 @@ class StartupHandoverLogic(ProceduralLogicBase):
             on_value_var_name=(None if self.on_value_var_name is None
                                else name_mapping.get(self.on_value_var_name, self.on_value_var_name)),
             name=self.name,
+            mode_var_uid=_remap_var_uid(self.mode_var_uid, var_mapping),
+            enable_time_var_uid=_remap_var_uid(self.enable_time_var_uid, var_mapping),
+            on_value_var_uid=_remap_var_uid(self.on_value_var_uid, var_mapping),
         )
 
 
@@ -3978,6 +4542,14 @@ class ValveStateLogic(ProceduralLogicBase):
         "current_eps_var_name",
         "valve_voltage_var_name",
         "valve_current_var_name",
+        "mode_var_uid",
+        "valve_type_var_uid",
+        "gate_var_uid",
+        "antiparallel_var_uid",
+        "voltage_eps_var_uid",
+        "current_eps_var_uid",
+        "valve_voltage_var_uid",
+        "valve_current_var_uid",
         "mode_idx",
         "valve_type_idx",
         "gate_idx",
@@ -4000,6 +4572,14 @@ class ValveStateLogic(ProceduralLogicBase):
             valve_voltage_var_name: str,
             valve_current_var_name: str,
             name: str = "",
+            mode_var_uid: int | None = None,
+            valve_type_var_uid: int | None = None,
+            gate_var_uid: int | None = None,
+            antiparallel_var_uid: int | None = None,
+            voltage_eps_var_uid: int | None = None,
+            current_eps_var_uid: int | None = None,
+            valve_voltage_var_uid: int | None = None,
+            valve_current_var_uid: int | None = None,
     ) -> None:
         """
         Build one retained valve-state procedural logic entry.
@@ -4013,6 +4593,14 @@ class ValveStateLogic(ProceduralLogicBase):
         :param valve_voltage_var_name: Algebraic valve-voltage variable name.
         :param valve_current_var_name: Algebraic valve-current variable name.
         :param name: Logic entry name.
+        :param mode_var_uid: Canonical UID of the retained mode variable, or ``None`` to resolve it by name.
+        :param valve_type_var_uid: Canonical UID of the valve-type parameter, or ``None`` to resolve it by name.
+        :param gate_var_uid: Canonical UID of the gate parameter, or ``None`` to resolve it by name.
+        :param antiparallel_var_uid: Canonical UID of the antiparallel parameter, or ``None`` to resolve it by name.
+        :param voltage_eps_var_uid: Canonical UID of the voltage-deadband parameter, or ``None`` to resolve it by name.
+        :param current_eps_var_uid: Canonical UID of the current-deadband parameter, or ``None`` to resolve it by name.
+        :param valve_voltage_var_uid: Canonical UID of the valve-voltage variable, or ``None`` to resolve it by name.
+        :param valve_current_var_uid: Canonical UID of the valve-current variable, or ``None`` to resolve it by name.
         :return: None.
         """
         super().__init__(name=name)
@@ -4024,6 +4612,14 @@ class ValveStateLogic(ProceduralLogicBase):
         self.current_eps_var_name = current_eps_var_name
         self.valve_voltage_var_name = valve_voltage_var_name
         self.valve_current_var_name = valve_current_var_name
+        self.mode_var_uid: int | None = mode_var_uid
+        self.valve_type_var_uid: int | None = valve_type_var_uid
+        self.gate_var_uid: int | None = gate_var_uid
+        self.antiparallel_var_uid: int | None = antiparallel_var_uid
+        self.voltage_eps_var_uid: int | None = voltage_eps_var_uid
+        self.current_eps_var_uid: int | None = current_eps_var_uid
+        self.valve_voltage_var_uid: int | None = valve_voltage_var_uid
+        self.valve_current_var_uid: int | None = valve_current_var_uid
         self.mode_idx = -1
         self.valve_type_idx = -1
         self.gate_idx = -1
@@ -4052,14 +4648,14 @@ class ValveStateLogic(ProceduralLogicBase):
         valve_current_var: Var
 
         super().bind(problem, expression_mode)
-        mode_var = _find_var_by_name(problem.sys_block, self.mode_var_name)
-        valve_type_var = _find_var_by_name(problem.sys_block, self.valve_type_var_name)
-        gate_var = _find_var_by_name(problem.sys_block, self.gate_var_name)
-        antiparallel_var = _find_var_by_name(problem.sys_block, self.antiparallel_var_name)
-        voltage_eps_var = _find_var_by_name(problem.sys_block, self.voltage_eps_var_name)
-        current_eps_var = _find_var_by_name(problem.sys_block, self.current_eps_var_name)
-        valve_voltage_var = _find_var_by_name(problem.sys_block, self.valve_voltage_var_name)
-        valve_current_var = _find_var_by_name(problem.sys_block, self.valve_current_var_name)
+        mode_var = self._find_bound_var(self.mode_var_uid, self.mode_var_name)
+        valve_type_var = self._find_bound_var(self.valve_type_var_uid, self.valve_type_var_name)
+        gate_var = self._find_bound_var(self.gate_var_uid, self.gate_var_name)
+        antiparallel_var = self._find_bound_var(self.antiparallel_var_uid, self.antiparallel_var_name)
+        voltage_eps_var = self._find_bound_var(self.voltage_eps_var_uid, self.voltage_eps_var_name)
+        current_eps_var = self._find_bound_var(self.current_eps_var_uid, self.current_eps_var_name)
+        valve_voltage_var = self._find_bound_var(self.valve_voltage_var_uid, self.valve_voltage_var_name)
+        valve_current_var = self._find_bound_var(self.valve_current_var_uid, self.valve_current_var_name)
 
         self.mode_idx = int(problem.uid2idx_event_params[mode_var.uid])
         self._register_output_parameter_index(self.mode_idx)
@@ -4363,7 +4959,31 @@ class ValveStateLogic(ProceduralLogicBase):
             valve_voltage_var_name=name_mapping.get(self.valve_voltage_var_name, self.valve_voltage_var_name),
             valve_current_var_name=name_mapping.get(self.valve_current_var_name, self.valve_current_var_name),
             name=self.name,
+            mode_var_uid=_remap_var_uid(self.mode_var_uid, var_mapping),
+            valve_type_var_uid=_remap_var_uid(self.valve_type_var_uid, var_mapping),
+            gate_var_uid=_remap_var_uid(self.gate_var_uid, var_mapping),
+            antiparallel_var_uid=_remap_var_uid(self.antiparallel_var_uid, var_mapping),
+            voltage_eps_var_uid=_remap_var_uid(self.voltage_eps_var_uid, var_mapping),
+            current_eps_var_uid=_remap_var_uid(self.current_eps_var_uid, var_mapping),
+            valve_voltage_var_uid=_remap_var_uid(self.valve_voltage_var_uid, var_mapping),
+            valve_current_var_uid=_remap_var_uid(self.valve_current_var_uid, var_mapping),
         )
+
+
+def carrier_half_interval_index(shifted_phase: float) -> int:
+    """Select a carrier half-period robustly at floating-point clock boundaries.
+
+    :param shifted_phase: Carrier phase shifted so extrema are multiples of pi.
+    :return: Half-period containing the phase, with near-integer clocks snapped.
+    """
+    position: float = shifted_phase / np.pi
+    nearest: int = round(position)
+    tolerance: float = 4.0 * np.finfo(np.float64).eps * max(1.0, abs(position))
+    if abs(position - nearest) <= tolerance:
+        result: int = nearest
+    else:
+        result = int(math.floor(position))
+    return result
 
 
 class ThreePhaseCarrierPwmLogic(ProceduralLogicBase):
@@ -4385,6 +5005,14 @@ class ThreePhaseCarrierPwmLogic(ProceduralLogicBase):
         "gate_c_mode_var_name",
         "omega_sw_var_name",
         "carrier_phase_var_name",
+        "mod_a_var_uid",
+        "mod_b_var_uid",
+        "mod_c_var_uid",
+        "gate_a_mode_var_uid",
+        "gate_b_mode_var_uid",
+        "gate_c_mode_var_uid",
+        "omega_sw_var_uid",
+        "carrier_phase_var_uid",
         "mod_a_idx",
         "mod_b_idx",
         "mod_c_idx",
@@ -4413,6 +5041,14 @@ class ThreePhaseCarrierPwmLogic(ProceduralLogicBase):
             omega_sw_var_name: str,
             carrier_phase_var_name: str,
             name: str = "",
+            mod_a_var_uid: int | None = None,
+            mod_b_var_uid: int | None = None,
+            mod_c_var_uid: int | None = None,
+            gate_a_mode_var_uid: int | None = None,
+            gate_b_mode_var_uid: int | None = None,
+            gate_c_mode_var_uid: int | None = None,
+            omega_sw_var_uid: int | None = None,
+            carrier_phase_var_uid: int | None = None,
     ) -> None:
         """
         Build one three-phase PWM logic entry.
@@ -4426,6 +5062,14 @@ class ThreePhaseCarrierPwmLogic(ProceduralLogicBase):
         :param omega_sw_var_name: Switching angular-frequency parameter name.
         :param carrier_phase_var_name: Carrier phase-shift parameter name.
         :param name: Logic entry name.
+        :param mod_a_var_uid: Canonical UID of the phase-A modulation variable, or ``None`` to resolve it by name.
+        :param mod_b_var_uid: Canonical UID of the phase-B modulation variable, or ``None`` to resolve it by name.
+        :param mod_c_var_uid: Canonical UID of the phase-C modulation variable, or ``None`` to resolve it by name.
+        :param gate_a_mode_var_uid: Canonical UID of the phase-A gate mode, or ``None`` to resolve it by name.
+        :param gate_b_mode_var_uid: Canonical UID of the phase-B gate mode, or ``None`` to resolve it by name.
+        :param gate_c_mode_var_uid: Canonical UID of the phase-C gate mode, or ``None`` to resolve it by name.
+        :param omega_sw_var_uid: Canonical UID of the switching angular-frequency parameter, or ``None`` to resolve it by name.
+        :param carrier_phase_var_uid: Canonical UID of the carrier phase-shift parameter, or ``None`` to resolve it by name.
         :return: None.
         """
         super().__init__(name=name)
@@ -4437,6 +5081,14 @@ class ThreePhaseCarrierPwmLogic(ProceduralLogicBase):
         self.gate_c_mode_var_name = gate_c_mode_var_name
         self.omega_sw_var_name = omega_sw_var_name
         self.carrier_phase_var_name = carrier_phase_var_name
+        self.mod_a_var_uid: int | None = mod_a_var_uid
+        self.mod_b_var_uid: int | None = mod_b_var_uid
+        self.mod_c_var_uid: int | None = mod_c_var_uid
+        self.gate_a_mode_var_uid: int | None = gate_a_mode_var_uid
+        self.gate_b_mode_var_uid: int | None = gate_b_mode_var_uid
+        self.gate_c_mode_var_uid: int | None = gate_c_mode_var_uid
+        self.omega_sw_var_uid: int | None = omega_sw_var_uid
+        self.carrier_phase_var_uid: int | None = carrier_phase_var_uid
 
         self.mod_a_idx = -1
         self.mod_b_idx = -1
@@ -4475,14 +5127,14 @@ class ThreePhaseCarrierPwmLogic(ProceduralLogicBase):
         params0: Vec
 
         super().bind(problem, expression_mode)
-        mod_a_var = _find_var_by_name(problem.sys_block, self.mod_a_var_name)
-        mod_b_var = _find_var_by_name(problem.sys_block, self.mod_b_var_name)
-        mod_c_var = _find_var_by_name(problem.sys_block, self.mod_c_var_name)
-        gate_a_var = _find_var_by_name(problem.sys_block, self.gate_a_mode_var_name)
-        gate_b_var = _find_var_by_name(problem.sys_block, self.gate_b_mode_var_name)
-        gate_c_var = _find_var_by_name(problem.sys_block, self.gate_c_mode_var_name)
-        omega_sw_var = _find_var_by_name(problem.sys_block, self.omega_sw_var_name)
-        carrier_phase_var = _find_var_by_name_optional(problem.sys_block, self.carrier_phase_var_name)
+        mod_a_var = self._find_bound_var(self.mod_a_var_uid, self.mod_a_var_name)
+        mod_b_var = self._find_bound_var(self.mod_b_var_uid, self.mod_b_var_name)
+        mod_c_var = self._find_bound_var(self.mod_c_var_uid, self.mod_c_var_name)
+        gate_a_var = self._find_bound_var(self.gate_a_mode_var_uid, self.gate_a_mode_var_name)
+        gate_b_var = self._find_bound_var(self.gate_b_mode_var_uid, self.gate_b_mode_var_name)
+        gate_c_var = self._find_bound_var(self.gate_c_mode_var_uid, self.gate_c_mode_var_name)
+        omega_sw_var = self._find_bound_var(self.omega_sw_var_uid, self.omega_sw_var_name)
+        carrier_phase_var = self._find_bound_var_optional(self.carrier_phase_var_uid, self.carrier_phase_var_name)
 
         self.mod_a_idx = int(problem.get_var_idx(mod_a_var))
         self.mod_b_idx = int(problem.get_var_idx(mod_b_var))
@@ -4550,7 +5202,7 @@ class ThreePhaseCarrierPwmLogic(ProceduralLogicBase):
 
             half_period = self._get_half_period(params)
             shifted_phase = omega_sw * sample_time + carrier_phase + 0.5 * np.pi
-            interval_index = int(math.floor(shifted_phase / np.pi))
+            interval_index = carrier_half_interval_index(shifted_phase)
             interval_start_time = (float(interval_index) * np.pi - carrier_phase - 0.5 * np.pi) / omega_sw
             interval_end_time = interval_start_time + half_period
 
@@ -4740,10 +5392,9 @@ class ThreePhaseCarrierPwmLogic(ProceduralLogicBase):
         :return: None.
         """
         tol: float = 1.0e-12
-        # ``x`` intentionally belongs to the previous accepted state, but gate
-        # scheduling belongs to the boundary currently being prepared.  Using
-        # the previous accepted time here delays every forced PWM transition to
-        # the following solver step and defeats exact event alignment.
+        # The supplied boundary time owns the gate transition. EMT interval
+        # preparation defers this call until that endpoint has been accepted;
+        # startup and standalone callers may still update gates immediately.
         sample_time: float = float(t)
         omega_sw_now: float = float(params[self.omega_sw_idx])
         transition_idx: int = 0
@@ -4792,6 +5443,14 @@ class ThreePhaseCarrierPwmLogic(ProceduralLogicBase):
             omega_sw_var_name=name_mapping.get(self.omega_sw_var_name, self.omega_sw_var_name),
             carrier_phase_var_name=name_mapping.get(self.carrier_phase_var_name, self.carrier_phase_var_name),
             name=self.name,
+            mod_a_var_uid=_remap_var_uid(self.mod_a_var_uid, var_mapping),
+            mod_b_var_uid=_remap_var_uid(self.mod_b_var_uid, var_mapping),
+            mod_c_var_uid=_remap_var_uid(self.mod_c_var_uid, var_mapping),
+            gate_a_mode_var_uid=_remap_var_uid(self.gate_a_mode_var_uid, var_mapping),
+            gate_b_mode_var_uid=_remap_var_uid(self.gate_b_mode_var_uid, var_mapping),
+            gate_c_mode_var_uid=_remap_var_uid(self.gate_c_mode_var_uid, var_mapping),
+            omega_sw_var_uid=_remap_var_uid(self.omega_sw_var_uid, var_mapping),
+            carrier_phase_var_uid=_remap_var_uid(self.carrier_phase_var_uid, var_mapping),
         )
 
 
@@ -4812,6 +5471,14 @@ class ThreePhaseCarrierSampledModulationLogic(ProceduralLogicBase):
         "sample_c_mode_var_name",
         "omega_sw_var_name",
         "carrier_phase_var_name",
+        "mod_a_var_uid",
+        "mod_b_var_uid",
+        "mod_c_var_uid",
+        "sample_a_mode_var_uid",
+        "sample_b_mode_var_uid",
+        "sample_c_mode_var_uid",
+        "omega_sw_var_uid",
+        "carrier_phase_var_uid",
         "mod_a_idx",
         "mod_b_idx",
         "mod_c_idx",
@@ -4836,6 +5503,14 @@ class ThreePhaseCarrierSampledModulationLogic(ProceduralLogicBase):
             omega_sw_var_name: str,
             carrier_phase_var_name: str,
             name: str = "",
+            mod_a_var_uid: int | None = None,
+            mod_b_var_uid: int | None = None,
+            mod_c_var_uid: int | None = None,
+            sample_a_mode_var_uid: int | None = None,
+            sample_b_mode_var_uid: int | None = None,
+            sample_c_mode_var_uid: int | None = None,
+            omega_sw_var_uid: int | None = None,
+            carrier_phase_var_uid: int | None = None,
     ) -> None:
         """
         Build one carrier-synchronized three-phase sampled modulation holder.
@@ -4849,6 +5524,14 @@ class ThreePhaseCarrierSampledModulationLogic(ProceduralLogicBase):
         :param omega_sw_var_name: Switching angular-frequency parameter name.
         :param carrier_phase_var_name: Carrier phase-shift parameter name.
         :param name: Logic entry name.
+        :param mod_a_var_uid: Canonical UID of the phase-A modulation variable, or ``None`` to resolve it by name.
+        :param mod_b_var_uid: Canonical UID of the phase-B modulation variable, or ``None`` to resolve it by name.
+        :param mod_c_var_uid: Canonical UID of the phase-C modulation variable, or ``None`` to resolve it by name.
+        :param sample_a_mode_var_uid: Canonical UID of the phase-A sampled modulation, or ``None`` to resolve it by name.
+        :param sample_b_mode_var_uid: Canonical UID of the phase-B sampled modulation, or ``None`` to resolve it by name.
+        :param sample_c_mode_var_uid: Canonical UID of the phase-C sampled modulation, or ``None`` to resolve it by name.
+        :param omega_sw_var_uid: Canonical UID of the switching angular-frequency parameter, or ``None`` to resolve it by name.
+        :param carrier_phase_var_uid: Canonical UID of the carrier phase-shift parameter, or ``None`` to resolve it by name.
         :return: None.
         """
         super().__init__(name=name)
@@ -4860,6 +5543,14 @@ class ThreePhaseCarrierSampledModulationLogic(ProceduralLogicBase):
         self.sample_c_mode_var_name = sample_c_mode_var_name
         self.omega_sw_var_name = omega_sw_var_name
         self.carrier_phase_var_name = carrier_phase_var_name
+        self.mod_a_var_uid: int | None = mod_a_var_uid
+        self.mod_b_var_uid: int | None = mod_b_var_uid
+        self.mod_c_var_uid: int | None = mod_c_var_uid
+        self.sample_a_mode_var_uid: int | None = sample_a_mode_var_uid
+        self.sample_b_mode_var_uid: int | None = sample_b_mode_var_uid
+        self.sample_c_mode_var_uid: int | None = sample_c_mode_var_uid
+        self.omega_sw_var_uid: int | None = omega_sw_var_uid
+        self.carrier_phase_var_uid: int | None = carrier_phase_var_uid
         self.mod_a_idx = -1
         self.mod_b_idx = -1
         self.mod_c_idx = -1
@@ -4880,16 +5571,15 @@ class ThreePhaseCarrierSampledModulationLogic(ProceduralLogicBase):
         :param problem: Concrete EMT problem.
         :return: None.
         """
-        mod_a_var: Var = _find_var_by_name(problem.sys_block, self.mod_a_var_name)
-        mod_b_var: Var = _find_var_by_name(problem.sys_block, self.mod_b_var_name)
-        mod_c_var: Var = _find_var_by_name(problem.sys_block, self.mod_c_var_name)
-        sample_a_var: Var = _find_var_by_name(problem.sys_block, self.sample_a_mode_var_name)
-        sample_b_var: Var = _find_var_by_name(problem.sys_block, self.sample_b_mode_var_name)
-        sample_c_var: Var = _find_var_by_name(problem.sys_block, self.sample_c_mode_var_name)
-        omega_sw_var: Var = _find_var_by_name(problem.sys_block, self.omega_sw_var_name)
-        carrier_phase_var: Var | None = _find_var_by_name_optional(problem.sys_block, self.carrier_phase_var_name)
-
         super().bind(problem, expression_mode)
+        mod_a_var: Var = self._find_bound_var(self.mod_a_var_uid, self.mod_a_var_name)
+        mod_b_var: Var = self._find_bound_var(self.mod_b_var_uid, self.mod_b_var_name)
+        mod_c_var: Var = self._find_bound_var(self.mod_c_var_uid, self.mod_c_var_name)
+        sample_a_var: Var = self._find_bound_var(self.sample_a_mode_var_uid, self.sample_a_mode_var_name)
+        sample_b_var: Var = self._find_bound_var(self.sample_b_mode_var_uid, self.sample_b_mode_var_name)
+        sample_c_var: Var = self._find_bound_var(self.sample_c_mode_var_uid, self.sample_c_mode_var_name)
+        omega_sw_var: Var = self._find_bound_var(self.omega_sw_var_uid, self.omega_sw_var_name)
+        carrier_phase_var: Var | None = self._find_bound_var_optional(self.carrier_phase_var_uid, self.carrier_phase_var_name)
         self.mod_a_idx = int(problem.uid2idx_vars[mod_a_var.uid])
         self.mod_b_idx = int(problem.uid2idx_vars[mod_b_var.uid])
         self.mod_c_idx = int(problem.uid2idx_vars[mod_c_var.uid])
@@ -4942,7 +5632,7 @@ class ThreePhaseCarrierSampledModulationLogic(ProceduralLogicBase):
             else:
                 carrier_phase = 0.0
             shifted_phase = omega_sw * sample_time + carrier_phase + 0.5 * np.pi
-            interval_index = int(math.floor(shifted_phase / np.pi))
+            interval_index = carrier_half_interval_index(shifted_phase)
             interval_start_time = (float(interval_index) * np.pi - carrier_phase - 0.5 * np.pi) / omega_sw
             return float(interval_start_time + self._get_half_period(params))
 
@@ -5016,6 +5706,14 @@ class ThreePhaseCarrierSampledModulationLogic(ProceduralLogicBase):
             omega_sw_var_name=name_mapping.get(self.omega_sw_var_name, self.omega_sw_var_name),
             carrier_phase_var_name=name_mapping.get(self.carrier_phase_var_name, self.carrier_phase_var_name),
             name=self.name,
+            mod_a_var_uid=_remap_var_uid(self.mod_a_var_uid, var_mapping),
+            mod_b_var_uid=_remap_var_uid(self.mod_b_var_uid, var_mapping),
+            mod_c_var_uid=_remap_var_uid(self.mod_c_var_uid, var_mapping),
+            sample_a_mode_var_uid=_remap_var_uid(self.sample_a_mode_var_uid, var_mapping),
+            sample_b_mode_var_uid=_remap_var_uid(self.sample_b_mode_var_uid, var_mapping),
+            sample_c_mode_var_uid=_remap_var_uid(self.sample_c_mode_var_uid, var_mapping),
+            omega_sw_var_uid=_remap_var_uid(self.omega_sw_var_uid, var_mapping),
+            carrier_phase_var_uid=_remap_var_uid(self.carrier_phase_var_uid, var_mapping),
         )
 
 
@@ -5528,6 +6226,7 @@ def _append_pickup_dropoff_source(
         f"    bool_on_{suffix} = float({compiler.render(_bool_expr(logic.bool_expr))}) > 0.5",
         f"    if memory[{initialized}] < 0.5:",
         f"        memory[{initialized}] = 1.0",
+        f"        memory[{state}] = 1.0 if runtime_values[{logic.output_idx}] > 0.5 else 0.0",
         f"        if bool_on_{suffix}:",
         f"            pickup_delay_{suffix} = max(0.0, float({pickup_delay_code}))",
         f"            if pickup_delay_{suffix} <= 1.0e-15:",
@@ -5671,9 +6370,12 @@ def build_compiled_procedural_boundary_plan(
         else:
             logic_error_names.append(logic.name)
         if isinstance(logic, SampledValueLogic):
-            source_lines.append(
-                f"    runtime_values[{logic.output_idx}] = float({compiler.render(_value_expr(logic.source_expr))})"
-            )
+            if logic.retain_until_accepted:
+                pass
+            else:
+                source_lines.append(
+                    f"    runtime_values[{logic.output_idx}] = float({compiler.render(_value_expr(logic.source_expr))})"
+                )
         elif isinstance(logic, GradientLimiterLogic):
             initial_memory_values.extend([0.0, np.nan, 0.0])
             memory_offset = _append_gradient_limiter_source(
@@ -5737,6 +6439,12 @@ class BlockProceduralLogicUpdater(BoundaryUpdateWrapper):
         "_output_parameter_indices",
         "_compiled_plan",
         "_expression_mode",
+        "_preparing_interval",
+        "_pwm_pending_commit",
+        "_event_indicators",
+        "_indicator_owners",
+        "_indicator_compiler",
+        "_pending_event_time",
     ]
 
     def __init__(self,
@@ -5761,6 +6469,15 @@ class BlockProceduralLogicUpdater(BoundaryUpdateWrapper):
         self.runtime_session: ManufacturerNativeRuntimeSessionProtocol | None = runtime_session
         self.model_mode: int | None = model_mode
         self.runtime_initialized: bool = False
+        self._preparing_interval: bool = False
+        self._pwm_pending_commit: bool = False
+        # Compiled threshold distances of the conditions read by the entries.
+        self._event_indicators: List[Callable[..., float]] = list()
+        # Entries reading each indicator, asked whether a crossing would move them.
+        self._indicator_owners: List[List[ProceduralLogicBase]] = list()
+        self._indicator_compiler: ProceduralExpressionCompiler | None = None
+        # Step boundary placed just past the earliest located indicator sign change.
+        self._pending_event_time: float | None = None
         self._output_parameter_indices: set[int] = set()
         if self.runtime_session is not None:
             if self.model_mode is None:
@@ -5784,8 +6501,49 @@ class BlockProceduralLogicUpdater(BoundaryUpdateWrapper):
             binding_mode = ProceduralExpressionMode.Interpreted
         else:
             pass
+        # One index of the block tree serves every entry of this binding.
+        var_index: _ProceduralVarIndex = _ProceduralVarIndex(block=problem.sys_block)
         for logic in self.logic_entries:
-            logic.bind(problem, binding_mode)
+            logic._bind_with_var_index(problem, binding_mode, var_index)
+
+        # Every threshold comparison an entry reacts to is an event indicator: the
+        # entry's conditions can only change where one of them changes sign.
+        # Clock comparisons are excluded, the clock boundaries already place them.
+        # The updater compiles its own kernels: an entry's compiled expressions are
+        # reset whenever another updater binds the same entry.
+        indicator_index_by_code: Dict[str, int] = dict()
+        for logic in self.logic_entries:
+            condition: Expr | Comparison
+            for condition in logic.get_condition_exprs():
+                comparison_args: List[Expr] = list()
+                _collect_comparison_args(logic._get_normalized_expr(condition), var_index.comparison_args_by_uid,
+                                         comparison_args)
+                comparison_arg: Expr
+                for comparison_arg in comparison_args:
+                    reads_clock: bool = False
+                    arg_var: Var
+                    for arg_var in comparison_arg.get_vars():
+                        if arg_var.name == "glob_time" or arg_var.uid == problem.glob_time.uid:
+                            reads_clock = True
+                        else:
+                            pass
+                    if reads_clock:
+                        pass
+                    else:
+                        if self._indicator_compiler is None:
+                            self._indicator_compiler = problem.get_procedural_expression_compiler()
+                        else:
+                            pass
+                        indicator_code: str = self._indicator_compiler.render(comparison_arg)
+                        known_index: int | None = indicator_index_by_code.get(indicator_code, None)
+                        if known_index is None:
+                            indicator_index_by_code[indicator_code] = len(self._event_indicators)
+                            self._event_indicators.append(self._indicator_compiler.compile(comparison_arg))
+                            self._indicator_owners.append([logic])
+                        elif logic in self._indicator_owners[known_index]:
+                            pass
+                        else:
+                            self._indicator_owners[known_index].append(logic)
 
         self._refresh_output_parameter_indices()
         if self.runtime_session is None and expression_mode == ProceduralExpressionMode.Compiled:
@@ -5864,6 +6622,8 @@ class BlockProceduralLogicUpdater(BoundaryUpdateWrapper):
         :return: None.
         """
         self.runtime_initialized = False
+        self._preparing_interval = False
+        self._pwm_pending_commit = False
 
         if self._compiled_plan is not None:
             # All retained state belongs to the fixed-size kernel memory; the
@@ -5871,9 +6631,37 @@ class BlockProceduralLogicUpdater(BoundaryUpdateWrapper):
             self._compiled_plan.reset()
         else:
             logic: ProceduralLogicBase
+            var_index: _ProceduralVarIndex = _ProceduralVarIndex(block=self.problem.sys_block)
             for logic in self.logic_entries:
-                logic.bind(self.problem, self._expression_mode)
+                logic._bind_with_var_index(self.problem, self._expression_mode, var_index)
             self._refresh_output_parameter_indices()
+
+    def prepare_interval(self, t: float, x: Vec, params: Vec) -> None:
+        """Prepare an interval without advancing its retained PWM gates.
+
+        :param t: Target endpoint of the continuous interval.
+        :param x: Previous accepted continuous solution.
+        :param params: Mutable runtime parameter vector.
+        :return: None.
+        """
+        self._preparing_interval = True
+        try:
+            self.update(t, x, params)
+        finally:
+            self._preparing_interval = False
+        self._pwm_pending_commit = True
+
+    def resolve_step(self, accepted: bool, params: Vec) -> None:
+        """Discard a rejected PWM preparation without consuming any edge.
+
+        :param accepted: Whether the continuous solve was accepted.
+        :param params: Runtime parameters, unchanged on rejection.
+        :return: None.
+        """
+        if not accepted:
+            self._pwm_pending_commit = False
+        else:
+            pass
 
     def update(self, t: float, x: Vec, params: Vec) -> None:
         """
@@ -5896,6 +6684,10 @@ class BlockProceduralLogicUpdater(BoundaryUpdateWrapper):
             for logic in self.logic_entries:
                 if isinstance(logic, ManufacturerNativeControllerLogic):
                     pass
+                elif self._preparing_interval and isinstance(logic, ThreePhaseCarrierPwmLogic):
+                    # The incoming interval retains the old gates. Only an
+                    # accepted endpoint may consume edges or sample modulation.
+                    pass
                 else:
                     # Repeated calls at one timestamp can contain a newer nonlinear
                     # iterate or accepted state. Each procedural entry owns its own
@@ -5910,6 +6702,30 @@ class BlockProceduralLogicUpdater(BoundaryUpdateWrapper):
                 raise RuntimeError("Native runtime must initialize from the t=0 operating-point guess")
         else:
             pass
+
+    def prepare_internal_trial(self, t_prev: float, t_target: float, x: Vec, params: Vec) -> None:
+        """Refresh trial-dependent samples without advancing other procedural logic.
+
+        :param t_prev: Preceding trial boundary.
+        :param t_target: Endpoint of the internal trial.
+        :param x: State at the preceding trial boundary.
+        :param params: Mutable runtime parameters.
+        :return: None.
+        """
+        logic: ProceduralLogicBase
+        for logic in self.logic_entries:
+            if isinstance(logic, SampledValueLogic) and logic.trial_dependent:
+                logic.get_next_forced_event_time(t_prev, t_target)
+                logic.update(t_target, x, params)
+            else:
+                pass
+
+    def has_trial_dependent_samples(self) -> bool:
+        """Return whether any sampled value changes with the numerical trial interval.
+
+        :return: True when at least one trial-dependent sample exists.
+        """
+        return any(isinstance(logic, SampledValueLogic) and logic.trial_dependent for logic in self.logic_entries)
 
     def initialize_modes(self, t: float, x: Vec, params: Vec) -> None:
         """
@@ -5934,6 +6750,12 @@ class BlockProceduralLogicUpdater(BoundaryUpdateWrapper):
         # timestamp with a corrected state, while retained entries protect their
         # own latch, timer or sample history.
         self.update(t=float(t), x=x, params=params)
+        logic: ProceduralLogicBase
+        for logic in self.logic_entries:
+            if isinstance(logic, DelayedStepControlLogic):
+                logic.commit_boundary(float(t), x, params)
+            else:
+                pass
 
     def get_next_forced_event_time(self, t_prev: float, t_target: float) -> Optional[float]:
         """
@@ -5961,6 +6783,11 @@ class BlockProceduralLogicUpdater(BoundaryUpdateWrapper):
                     candidates.append(candidate)
                 else:
                     pass
+        # A located condition change ends a step just past it.
+        if self._pending_event_time is not None and t_prev < self._pending_event_time <= t_target:
+            candidates.append(self._pending_event_time)
+        else:
+            pass
         if self.runtime_session is not None:
             native_candidate: float | None = self.runtime_session.get_next_sample_time(t_prev, t_target)
             if native_candidate is not None:
@@ -5974,6 +6801,74 @@ class BlockProceduralLogicUpdater(BoundaryUpdateWrapper):
         else:
             return min(candidates)
 
+    def locate_condition_change(self, t_prev: float, t_curr: float, x_prev: Vec, x_new: Vec, params: Vec,
+                                time_tolerance: float) -> bool:
+        """
+        Locate the earliest threshold crossing of the entries' conditions inside a converged step.
+
+        The entries were refreshed at the step start and held through it. When a
+        threshold distance changed sign inside the step, the crossing time is
+        interpolated linearly between both ends; up to the crossing the solved
+        trajectory is valid, so the interpolation lies on it. A step boundary is
+        then placed ``time_tolerance`` past the crossing, so the step is solved
+        again up to just after it and the entries are refreshed there by their
+        own rules. A crossing that none of its entries would react to at the step
+        end (a latch input falling back while the latch holds) needs no boundary,
+        and neither does one the step end already lies close past.
+
+        :param t_prev: Time of the accepted point at the start of the step.
+        :param t_curr: Time at the end of the step.
+        :param x_prev: Accepted solution at the start of the step.
+        :param x_new: Converged solution at the end of the step.
+        :param params: Runtime parameter vector of the step.
+        :param time_tolerance: Time (s) placed between a crossing and its boundary.
+        :return: True when the step must be solved again up to the new boundary.
+        """
+        # A boundary placed for an earlier attempt was either reached by this step or replaced below.
+        self._pending_event_time = None
+
+        # heaviside(distance) is on for a positive distance, so a condition can only
+        # change where a distance crosses zero.
+        earliest: float | None = None
+        if self._indicator_compiler is None:
+            fixed_values: Vec = np.zeros(0, dtype=float)
+        else:
+            fixed_values = self._indicator_compiler.fixed_values
+        indicator_index: int
+        for indicator_index in range(len(self._event_indicators)):
+            indicator: Callable[..., float] = self._event_indicators[indicator_index]
+            distance_prev: float = float(indicator(x_prev, params, fixed_values, float(t_prev), float(t_prev)))
+            distance_new: float = float(indicator(x_new, params, fixed_values, float(t_curr), float(t_curr)))
+            if (distance_prev > 0.0) != (distance_new > 0.0):
+                # Only a crossing that moves an entry output needs the logic refreshed at it.
+                reacts: bool = False
+                owner: ProceduralLogicBase
+                for owner in self._indicator_owners[indicator_index]:
+                    if owner.can_change_output(float(t_curr), x_new, params):
+                        reacts = True
+                    else:
+                        pass
+                if reacts:
+                    crossing: float = t_prev + distance_prev / (distance_prev - distance_new) * (t_curr - t_prev)
+                    if earliest is None or crossing < earliest:
+                        earliest = crossing
+                    else:
+                        pass
+                else:
+                    pass
+            else:
+                pass
+
+        if earliest is None:
+            return False
+        elif t_curr - earliest <= 2.0 * time_tolerance:
+            # The step end already lies just past the crossing (a re-solved step re-estimates
+            # it a few nanoseconds apart): refresh there instead of solving the step again.
+            return False
+        else:
+            self._pending_event_time = earliest + time_tolerance
+            return True
+
     def commit_boundary(self, t: float, x: Vec, params: Vec) -> None:
         """Commit retained assignments and native controllers after an accepted step.
 
@@ -5982,12 +6877,37 @@ class BlockProceduralLogicUpdater(BoundaryUpdateWrapper):
         :param params: Mutable runtime parameter vector.
         :return: None.
         """
+        # Cascaded samples all read the same accepted parameter snapshot.
+        samples: List[Tuple[int, float]] = list()
         logic: ProceduralLogicBase
         for logic in self.logic_entries:
-            if isinstance(logic, ResetOnRisingEdgeLogic):
+            if isinstance(logic, SampledValueLogic) and logic.retain_until_accepted:
+                samples.append((logic.output_idx, logic.evaluate_sample(t, x, params)))
+            else:
+                pass
+        for logic in self.logic_entries:
+            if isinstance(logic, (ResetOnRisingEdgeLogic, DelayedStepControlLogic)):
                 logic.commit_boundary(t, x, params)
             else:
                 pass
+        # PWM updates use the accepted endpoint state, not a previous state
+        # labelled with a future timestamp. Rejection leaves the scheduler intact.
+        if self._pwm_pending_commit:
+            pwm_logic: ProceduralLogicBase
+            for pwm_logic in self.logic_entries:
+                if isinstance(pwm_logic, ThreePhaseCarrierPwmLogic):
+                    pwm_logic.update(t, x, params)
+                else:
+                    pass
+            self._pwm_pending_commit = False
+        else:
+            pass
+        # Publish retained samples only after evaluating accepted-boundary
+        # controllers, so cascaded samples share the original snapshot.
+        output_idx: int
+        sample: float
+        for output_idx, sample in samples:
+            params[output_idx] = sample
         if self.runtime_session is not None:
             self.runtime_session.commit_boundary(t, x, params)
         else:
@@ -6062,6 +6982,17 @@ def procedural_logic_entry_to_dict(entry: ProceduralLogicBase) -> ProceduralLogi
             "output_var_uid": entry.output_var_uid,
             "source_expr": _expr_like_to_dict(entry.source_expr),
         })
+        if entry.retain_until_accepted:
+            data["retain_until_accepted"] = True
+        else:
+            pass
+        if entry.trial_dependent:
+            data["trial_dependent"] = True
+        else:
+            pass
+        return data
+    elif isinstance(entry, ScheduledBoundaryLogic):
+        data['times'] = list(entry.times)
         return data
     elif isinstance(entry, PeriodicSampleLogic):
         data.update({
@@ -6070,6 +7001,14 @@ def procedural_logic_entry_to_dict(entry: ProceduralLogicBase) -> ProceduralLogi
             'source_expr': _expr_like_to_dict(entry.source_expr),
             'sample_period': entry.sample_period,
         })
+        return data
+    elif isinstance(entry, DelayedStepControlLogic):
+        data.update(dict(output_var_name=entry.output_var_name, output_var_uid=entry.output_var_uid,
+                         direction_expr=_expr_like_to_dict(entry.direction_expr),
+                         step_delay=entry.step_delay, maximum_step=entry.maximum_step,
+                         pickup_margin_expr=(_expr_like_to_dict(entry.pickup_margin_expr)
+                                             if entry.pickup_margin_expr is not None else None),
+                         pause_timer=entry.pause_timer))
         return data
     elif isinstance(entry, SampledPiLimiterLogic):
         data.update({
@@ -6098,6 +7037,7 @@ def procedural_logic_entry_to_dict(entry: ProceduralLogicBase) -> ProceduralLogi
     elif isinstance(entry, HardSaturationLogic):
         data.update({
             "output_var_name": entry.output_var_name,
+            "output_var_uid": entry.output_var_uid,
             "u_expr": _expr_like_to_dict(entry.u_expr),
             "u_min_expr": _expr_like_to_dict(entry.u_min_expr),
             "u_max_expr": _expr_like_to_dict(entry.u_max_expr),
@@ -6181,12 +7121,17 @@ def procedural_logic_entry_to_dict(entry: ProceduralLogicBase) -> ProceduralLogi
             "forced_event_time": entry.forced_event_time,
             "reset_expr": _expr_like_to_dict(entry.reset_expr),
             "value_expr": _expr_like_to_dict(entry.value_expr),
+            "guard_expr": None if entry.guard_expr is None else _expr_like_to_dict(entry.guard_expr),
+            "delay_expr": None if entry.delay_expr is None else _expr_like_to_dict(entry.delay_expr),
+            "ramp_expr": None if entry.ramp_expr is None else _expr_like_to_dict(entry.ramp_expr),
         })
         return data
     elif isinstance(entry, DelayedThresholdLatchLogic):
         data.update({
             "monitored_var_name": entry.monitored_var_name,
+            "monitored_var_uid": entry.monitored_var_uid,
             "mode_var_name": entry.mode_var_name,
+            "mode_var_uid": entry.mode_var_uid,
             "threshold": entry.threshold,
             "delay": entry.delay,
             "reset_delay": entry.reset_delay,
@@ -6195,44 +7140,71 @@ def procedural_logic_entry_to_dict(entry: ProceduralLogicBase) -> ProceduralLogi
     elif isinstance(entry, StartupHandoverLogic):
         data.update({
             "mode_var_name": entry.mode_var_name,
+            "mode_var_uid": entry.mode_var_uid,
             "enable_time_var_name": entry.enable_time_var_name,
+            "enable_time_var_uid": entry.enable_time_var_uid,
             "on_value_var_name": entry.on_value_var_name,
+            "on_value_var_uid": entry.on_value_var_uid,
         })
         return data
     elif isinstance(entry, ValveStateLogic):
         data.update({
             "mode_var_name": entry.mode_var_name,
+            "mode_var_uid": entry.mode_var_uid,
             "valve_type_var_name": entry.valve_type_var_name,
+            "valve_type_var_uid": entry.valve_type_var_uid,
             "gate_var_name": entry.gate_var_name,
+            "gate_var_uid": entry.gate_var_uid,
             "antiparallel_var_name": entry.antiparallel_var_name,
+            "antiparallel_var_uid": entry.antiparallel_var_uid,
             "voltage_eps_var_name": entry.voltage_eps_var_name,
+            "voltage_eps_var_uid": entry.voltage_eps_var_uid,
             "current_eps_var_name": entry.current_eps_var_name,
+            "current_eps_var_uid": entry.current_eps_var_uid,
             "valve_voltage_var_name": entry.valve_voltage_var_name,
+            "valve_voltage_var_uid": entry.valve_voltage_var_uid,
             "valve_current_var_name": entry.valve_current_var_name,
+            "valve_current_var_uid": entry.valve_current_var_uid,
         })
         return data
     elif isinstance(entry, ThreePhaseCarrierPwmLogic):
         data.update({
             "mod_a_var_name": entry.mod_a_var_name,
+            "mod_a_var_uid": entry.mod_a_var_uid,
             "mod_b_var_name": entry.mod_b_var_name,
+            "mod_b_var_uid": entry.mod_b_var_uid,
             "mod_c_var_name": entry.mod_c_var_name,
+            "mod_c_var_uid": entry.mod_c_var_uid,
             "gate_a_mode_var_name": entry.gate_a_mode_var_name,
+            "gate_a_mode_var_uid": entry.gate_a_mode_var_uid,
             "gate_b_mode_var_name": entry.gate_b_mode_var_name,
+            "gate_b_mode_var_uid": entry.gate_b_mode_var_uid,
             "gate_c_mode_var_name": entry.gate_c_mode_var_name,
+            "gate_c_mode_var_uid": entry.gate_c_mode_var_uid,
             "omega_sw_var_name": entry.omega_sw_var_name,
+            "omega_sw_var_uid": entry.omega_sw_var_uid,
             "carrier_phase_var_name": entry.carrier_phase_var_name,
+            "carrier_phase_var_uid": entry.carrier_phase_var_uid,
         })
         return data
     elif isinstance(entry, ThreePhaseCarrierSampledModulationLogic):
         data.update({
             "mod_a_var_name": entry.mod_a_var_name,
+            "mod_a_var_uid": entry.mod_a_var_uid,
             "mod_b_var_name": entry.mod_b_var_name,
+            "mod_b_var_uid": entry.mod_b_var_uid,
             "mod_c_var_name": entry.mod_c_var_name,
+            "mod_c_var_uid": entry.mod_c_var_uid,
             "sample_a_mode_var_name": entry.sample_a_mode_var_name,
+            "sample_a_mode_var_uid": entry.sample_a_mode_var_uid,
             "sample_b_mode_var_name": entry.sample_b_mode_var_name,
+            "sample_b_mode_var_uid": entry.sample_b_mode_var_uid,
             "sample_c_mode_var_name": entry.sample_c_mode_var_name,
+            "sample_c_mode_var_uid": entry.sample_c_mode_var_uid,
             "omega_sw_var_name": entry.omega_sw_var_name,
+            "omega_sw_var_uid": entry.omega_sw_var_uid,
             "carrier_phase_var_name": entry.carrier_phase_var_name,
+            "carrier_phase_var_uid": entry.carrier_phase_var_uid,
         })
         return data
     else:
@@ -6321,6 +7293,8 @@ def _sampled_value_logic_from_dict(data: ProceduralLogicData) -> SampledValueLog
         source_expr=_expr_like_from_dict(_get_expr_like_field(data, "source_expr")),
         name=str(data.get("name", "")),
         output_var_uid=output_var_uid,
+        retain_until_accepted=data.get("retain_until_accepted", False) is True,
+        trial_dependent=data.get("trial_dependent", False) is True,
     )
 
 
@@ -6411,6 +7385,7 @@ def _hard_saturation_logic_from_dict(data: ProceduralLogicData) -> HardSaturatio
         u_min_expr=_expr_like_from_dict(_get_expr_like_field(data, "u_min_expr")),
         u_max_expr=_expr_like_from_dict(_get_expr_like_field(data, "u_max_expr")),
         name=str(data.get("name", "")),
+        output_var_uid=_read_procedural_var_uid(data, "output_var_uid"),
     )
 
 
@@ -6575,6 +7550,20 @@ def _reset_on_rising_edge_logic_from_dict(data: ProceduralLogicData) -> ResetOnR
         raise TypeError("Reset boundary time must be finite")
     else:
         pass
+    optional_expressions: list[Expr | Comparison | None] = list()
+    field_name: str
+    for field_name in ("guard_expr", "delay_expr", "ramp_expr"):
+        expression_record: object = data.get(field_name, None)
+        if expression_record is None:
+            optional_expressions.append(None)
+        elif isinstance(expression_record, dict):
+            optional_expressions.append(_expr_like_from_dict(expression_record))
+        else:
+            raise TypeError("Event expressions must use symbolic records")
+    if isinstance(optional_expressions[1], Comparison) or isinstance(optional_expressions[2], Comparison):
+        raise TypeError("Event timing expressions must be numeric")
+    else:
+        pass
     return ResetOnRisingEdgeLogic(
         target_var_name=str(data["target_var_name"]),
         reset_expr=_expr_like_from_dict(_get_expr_like_field(data, "reset_expr")),
@@ -6583,6 +7572,9 @@ def _reset_on_rising_edge_logic_from_dict(data: ProceduralLogicData) -> ResetOnR
         target_var_uid=target_uid,
         accepted_boundary_only=accepted_only,
         forced_event_time=None if event_time is None else float(event_time),
+        guard_expr=optional_expressions[0],
+        delay_expr=optional_expressions[1],
+        ramp_expr=optional_expressions[2],
     )
 
 
@@ -6610,6 +7602,8 @@ def _delayed_threshold_latch_logic_from_dict(data: ProceduralLogicData) -> Delay
         delay=delay_value,
         reset_delay=reset_delay_value,
         name=str(data.get("name", "")),
+        monitored_var_uid=_read_procedural_var_uid(data, "monitored_var_uid"),
+        mode_var_uid=_read_procedural_var_uid(data, "mode_var_uid"),
     )
 
 
@@ -6626,6 +7620,9 @@ def _startup_handover_logic_from_dict(data: ProceduralLogicData) -> StartupHando
         on_value_var_name=(None if data.get("on_value_var_name", None) is None
                            else str(data["on_value_var_name"])),
         name=str(data.get("name", "")),
+        mode_var_uid=_read_procedural_var_uid(data, "mode_var_uid"),
+        enable_time_var_uid=_read_procedural_var_uid(data, "enable_time_var_uid"),
+        on_value_var_uid=_read_procedural_var_uid(data, "on_value_var_uid"),
     )
 
 
@@ -6646,6 +7643,14 @@ def _valve_state_logic_from_dict(data: ProceduralLogicData) -> ValveStateLogic:
         valve_voltage_var_name=str(data["valve_voltage_var_name"]),
         valve_current_var_name=str(data["valve_current_var_name"]),
         name=str(data.get("name", "")),
+        mode_var_uid=_read_procedural_var_uid(data, "mode_var_uid"),
+        valve_type_var_uid=_read_procedural_var_uid(data, "valve_type_var_uid"),
+        gate_var_uid=_read_procedural_var_uid(data, "gate_var_uid"),
+        antiparallel_var_uid=_read_procedural_var_uid(data, "antiparallel_var_uid"),
+        voltage_eps_var_uid=_read_procedural_var_uid(data, "voltage_eps_var_uid"),
+        current_eps_var_uid=_read_procedural_var_uid(data, "current_eps_var_uid"),
+        valve_voltage_var_uid=_read_procedural_var_uid(data, "valve_voltage_var_uid"),
+        valve_current_var_uid=_read_procedural_var_uid(data, "valve_current_var_uid"),
     )
 
 
@@ -6666,6 +7671,14 @@ def _three_phase_carrier_pwm_logic_from_dict(data: ProceduralLogicData) -> Three
         omega_sw_var_name=str(data["omega_sw_var_name"]),
         carrier_phase_var_name=str(data["carrier_phase_var_name"]),
         name=str(data.get("name", "")),
+        mod_a_var_uid=_read_procedural_var_uid(data, "mod_a_var_uid"),
+        mod_b_var_uid=_read_procedural_var_uid(data, "mod_b_var_uid"),
+        mod_c_var_uid=_read_procedural_var_uid(data, "mod_c_var_uid"),
+        gate_a_mode_var_uid=_read_procedural_var_uid(data, "gate_a_mode_var_uid"),
+        gate_b_mode_var_uid=_read_procedural_var_uid(data, "gate_b_mode_var_uid"),
+        gate_c_mode_var_uid=_read_procedural_var_uid(data, "gate_c_mode_var_uid"),
+        omega_sw_var_uid=_read_procedural_var_uid(data, "omega_sw_var_uid"),
+        carrier_phase_var_uid=_read_procedural_var_uid(data, "carrier_phase_var_uid"),
     )
 
 
@@ -6686,6 +7699,14 @@ def _three_phase_carrier_sampled_modulation_logic_from_dict(data: ProceduralLogi
         omega_sw_var_name=str(data["omega_sw_var_name"]),
         carrier_phase_var_name=str(data["carrier_phase_var_name"]),
         name=str(data.get("name", "")),
+        mod_a_var_uid=_read_procedural_var_uid(data, "mod_a_var_uid"),
+        mod_b_var_uid=_read_procedural_var_uid(data, "mod_b_var_uid"),
+        mod_c_var_uid=_read_procedural_var_uid(data, "mod_c_var_uid"),
+        sample_a_mode_var_uid=_read_procedural_var_uid(data, "sample_a_mode_var_uid"),
+        sample_b_mode_var_uid=_read_procedural_var_uid(data, "sample_b_mode_var_uid"),
+        sample_c_mode_var_uid=_read_procedural_var_uid(data, "sample_c_mode_var_uid"),
+        omega_sw_var_uid=_read_procedural_var_uid(data, "omega_sw_var_uid"),
+        carrier_phase_var_uid=_read_procedural_var_uid(data, "carrier_phase_var_uid"),
     )
 
 
@@ -6803,8 +7824,41 @@ def build_procedural_logic_entry(
         return _fixed_sample_logic_from_dict(data)
     elif logic_tpe == ProceduralLogicType.SampledValue:
         return _sampled_value_logic_from_dict(data)
+    elif logic_tpe == ProceduralLogicType.ScheduledBoundary:
+        boundary_data: object = data.get('times', None)
+        if not isinstance(boundary_data, list) or any(
+                not isinstance(value, (int, float)) or isinstance(value, bool) for value in boundary_data):
+            raise TypeError('Scheduled boundaries must be a list of numbers')
+        else:
+            return ScheduledBoundaryLogic(tuple(float(value) for value in boundary_data), name=str(data.get('name', '')))
     elif logic_tpe == ProceduralLogicType.PeriodicSample:
         return _periodic_sample_logic_from_dict(data)
+    elif logic_tpe == ProceduralLogicType.DelayedStepControl:
+        margin_data: object = data.get('pickup_margin_expr', None)
+        margin_expr: Expr | None = None
+        pause_timer_data: object = data.get('pause_timer', False)
+        if not isinstance(pause_timer_data, bool):
+            raise TypeError('Delayed step pause_timer must be a boolean')
+        else:
+            pass
+        if isinstance(margin_data, dict):
+            decoded_margin: Expr | Comparison = _expr_like_from_dict(margin_data)
+            if isinstance(decoded_margin, Expr):
+                margin_expr = decoded_margin
+            else:
+                raise ValueError('Delayed step pickup margin must be a symbolic expression')
+        elif margin_data is None:
+            pass
+        else:
+            raise ValueError('Delayed step pickup margin must be a serialized expression')
+        return DelayedStepControlLogic(
+            output_var_name=str(data['output_var_name']),
+            direction_expr=_expr_like_from_dict(_get_expr_like_field(data, 'direction_expr')),
+            step_delay=_read_finite_procedural_float(data, 'step_delay'),
+            maximum_step=int(_read_finite_procedural_float(data, 'maximum_step')),
+            name=str(data.get('name', '')),
+            output_var_uid=int(data['output_var_uid']) if data.get('output_var_uid', None) is not None else None,
+            pickup_margin_expr=margin_expr, pause_timer=pause_timer_data)
     elif logic_tpe == ProceduralLogicType.SampledPiLimiter:
         return _sampled_pi_limiter_logic_from_dict(data)
     elif logic_tpe == ProceduralLogicType.PssPTIST3SampledOutput:
@@ -6916,28 +7970,174 @@ def clone_procedural_logic_entries(
         pass
     return remapped_entries
 
+def _expand_clock_expression(
+        expression: Expr,
+        assignments: Dict[int, Expr],
+        runtime_parameters: Dict[int, Const | None],
+        resolved: Dict[int, Expr | None],
+) -> Expr | None:
+    """Expand a direct expression whose inputs can be read at the target time.
 
-class ProceduralLogicCodec:
-    """Reconstruct procedural state machines at an explicit parse boundary."""
+    :param expression: Expression to resolve through connected variable UIDs.
+    :param assignments: Stateless algebraic and selector producers.
+    :param runtime_parameters: Parameters already updated at the target time.
+    :param resolved: Cache of expanded producers, including failed or cyclic paths.
+    :return: Expanded expression, or None if accepted-state data is required.
+    """
+    substitutions: VarRemap = dict()
+    dependency: Var
+    for dependency in expression.get_vars():
+        if dependency.name == "glob_time":
+            # Use the procedural evaluator's target clock rather than an algebraic sample.
+            pass
+        else:
+            if dependency.uid not in resolved:
+                # A pending producer is unsafe if it is visited again through feedback.
+                resolved[dependency.uid] = None
+                producer: Expr | None = assignments.get(dependency.uid, None)
+                if producer is not None:
+                    resolved[dependency.uid] = _expand_clock_expression(
+                        producer, assignments, runtime_parameters, resolved)
+                elif dependency.uid in runtime_parameters:
+                    # Preserve the live parameter read in the compiled expression.
+                    resolved[dependency.uid] = dependency
+                else:
+                    pass
+            else:
+                pass
+            replacement: Expr | None = resolved[dependency.uid]
+            if replacement is None:
+                return None
+            else:
+                substitutions[dependency] = replacement
+    return expression.subs(substitutions)
 
-    __slots__ = ()
 
-    def parse_entries(
-            self,
-            entries: Iterable[ProceduralLogicData],
-            var_factory: VarFactory | None = None,
-    ) -> Iterable[ProceduralLogicBase]:
-        """Build typed state machines from declarative entry data.
+def _align_clock_conditions(
+        expression: Expr,
+        runtime_parameters: Dict[int, Const | None],
+        boundaries: set[float],
+) -> Expr:
+    """Evaluate direct clock crossings on their right side at aligned RMS boundaries.
 
-        :param entries: Declarative procedural entries.
-        :param var_factory: Optional factory required by entries holding live variables.
-        :return: Reconstructed procedural state machines.
-        """
-        entry_list: List[ProceduralLogicData] = list(entries)
-        return procedural_logic_from_dict(
-            entries=entry_list,
-            var_factory=var_factory,
-        )
+    :param expression: Expanded clock-driven selector condition.
+    :param runtime_parameters: Current parameter UIDs and known constant baselines.
+    :param boundaries: Set receiving the finite clock thresholds.
+    :return: Expression using the right-side value at each crossing.
+    """
+    pending: list[Expr] = list((expression,))
+    visited: set[int] = set()
+    replacements: VarRemap = dict()
+    accepted_time: Var = Var("time")
+    node: Expr
+    while pending:
+        node = pending.pop()
+        if id(node) in visited:
+            pass
+        else:
+            visited.add(id(node))
+            if isinstance(node, BinOp):
+                pending.extend((node.left, node.right))
+            elif isinstance(node, UnOp):
+                pending.append(node.operand)
+            elif isinstance(node, Func2):
+                pending.extend((node.arg1, node.arg2))
+            elif isinstance(node, Func):
+                arg: Expr = node.arg
+                if node.op == "heaviside" and isinstance(arg, BinOp) and arg.op == "-":
+                    # Comparison.to_expression lowers strict and inclusive predicates
+                    # to this sign test, sometimes with an outer complement.
+                    rising: bool = isinstance(arg.left, Var) and arg.left.name == "glob_time"
+                    clock: Expr = arg.left if rising else arg.right
+                    limit: Expr = arg.right if rising else arg.left
+                    if isinstance(clock, Var) and clock.name == "glob_time":
+                        declared_limit: Expr | None = (
+                            runtime_parameters.get(limit.uid, None)
+                            if isinstance(limit, Var) else limit.simplify()
+                        )
+                    else:
+                        declared_limit = None
+                    if (isinstance(declared_limit, Const)
+                            and isinstance(declared_limit.value, (int, float))
+                            and math.isfinite(declared_limit.value)):
+                        threshold: float = float(declared_limit.value)
+                        boundaries.add(threshold)
+                        # Match RMS grid alignment when nominal step arithmetic lands a few ulps left.
+                        tolerance: float = 10.0 * math.ulp(1.0) * max(1.0, abs(threshold))
+                        # The accepted clock equals the target during startup. This
+                        # preserves strict PowerFactory predicates at the initial sample.
+                        crossing: Expr = (
+                            (Const(1.0) - heaviside(Func(clock - limit, "abs") - Const(tolerance)))
+                            * heaviside(limit - accepted_time)
+                        )
+                        replacements[node] = node + (Const(1.0) - node) * crossing if rising else (
+                            node * (Const(1.0) - crossing)
+                        )
+                    else:
+                        pass
+                else:
+                    pass
+                pending.append(arg)
+            else:
+                pass
+    return expression.subs(replacements)
+
+
+def _bind_clock_driven_samples(
+        problem: ProceduralProblem,
+        entries: list[ProceduralLogicBase],
+        direct_algebraics: Dict[Var, Expr],
+        runtime_parameters: Dict[int, Const | None],
+        boundaries: set[float],
+) -> None:
+    """Resolve clock-driven sampled logic across already connected RMS blocks.
+
+    :param problem: RMS problem providing finalized constant parameter indexes.
+    :param entries: Solver-owned procedural logic copies.
+    :param direct_algebraics: Direct assignments from the connected block hierarchy.
+    :param runtime_parameters: Parameters already updated at the target time.
+    :param boundaries: Set receiving the clock-driven step boundaries.
+    :return: None.
+    """
+    assignments: Dict[int, Expr] = {
+        variable.uid: expr for variable, expr in direct_algebraics.items()
+    }
+    resolved: Dict[int, Expr | None] = dict()
+    constants: list[Const] = problem.get_parameters_values()
+    uid: int
+    index: int
+    for uid, index in problem.uid2idx_params.items():
+        constant: Const = constants[index]
+        if constant.value is not None:
+            resolved[uid] = constant
+        else:
+            pass
+
+    # Expose only memoryless samples as producers. Cascades can use their
+    # current conditions regardless of how the blocks were ordered in the DGS.
+    samples: list[SampledValueLogic] = list()
+    entry: ProceduralLogicBase
+    for entry in entries:
+        if (isinstance(entry, SampledValueLogic) and not entry.retain_until_accepted
+                and entry.output_var_uid is not None):
+            source: Expr | Comparison = entry.source_expr
+            assignments[entry.output_var_uid] = (
+                source.to_expression() if isinstance(source, Comparison) else source
+            )
+            samples.append(entry)
+        else:
+            pass
+
+    sample: SampledValueLogic
+    for sample in samples:
+        sample_uid: int | None = sample.output_var_uid
+        assert sample_uid is not None
+        expanded: Expr | None = _expand_clock_expression(
+            assignments[sample_uid], assignments, runtime_parameters, resolved)
+        if expanded is not None and any(var.name == "glob_time" for var in expanded.get_vars()):
+            sample.source_expr = _align_clock_conditions(expanded, runtime_parameters, boundaries)
+        else:
+            pass
 
 
 def build_boundary_updater_from_block(
@@ -6945,6 +8145,9 @@ def build_boundary_updater_from_block(
         runtime_session: ManufacturerNativeRuntimeSessionProtocol | None = None,
         model_mode: int | None = None,
         expression_mode: ProceduralExpressionMode = ProceduralExpressionMode.Compiled,
+        direct_algebraics: Dict[Var, Expr] | None = None,
+        clock_parameters: Dict[int, Const | None] | None = None,
+        clock_boundaries: set[float] | None = None,
 ) -> Optional[BlockProceduralLogicUpdater]:
     """
     Build an isolated runtime updater from the logic attached to ``problem.sys_block``.
@@ -6957,6 +8160,9 @@ def build_boundary_updater_from_block(
     :param runtime_session: Optional driver-owned manufacturer-native session.
     :param expression_mode: Solver-selected procedural expression execution mode.
     :param model_mode: Exact IEEE/CIGRE RMS or EMT mode number.
+    :param direct_algebraics: Optional connected algebraic assignments used in RMS clock chains.
+    :param clock_parameters: Optional RMS parameters already evaluated for the target time.
+    :param clock_boundaries: Optional destination for aligned clock threshold times.
     :return: Boundary updater or None.
     """
     entries: List[ProceduralLogicBase] = list()
@@ -6993,6 +8199,11 @@ def build_boundary_updater_from_block(
         else:
             serialized_entry: ProceduralLogicData = procedural_logic_entry_to_dict(entry)
             runtime_entries.append(build_procedural_logic_entry(data=serialized_entry))
+    if direct_algebraics is not None and clock_parameters is not None and clock_boundaries is not None:
+        _bind_clock_driven_samples(
+            problem, runtime_entries, direct_algebraics, clock_parameters, clock_boundaries)
+    else:
+        pass
     return BlockProceduralLogicUpdater(
         problem=problem,
         logic_entries=runtime_entries,

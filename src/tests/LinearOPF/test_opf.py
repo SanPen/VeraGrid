@@ -1,11 +1,13 @@
 # This Source Code Form is subject to the terms of the Mozilla Public
 # License, v. 2.0. If a copy of the MPL was not distributed with this
-# file, You can obtain one at https://mozilla.org/MPL/2.0/.  
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 
 import os
 from VeraGridEngine.api import *
-from VeraGridEngine.Simulations.OPF.Formulations.linear_opf_ts import build_area_spinning_reserve_requirement_matrix
+from VeraGridEngine.Devices.Profiles.scenario import StochasticScenario
+from VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_ts import OpfVars, build_area_spinning_reserve_requirement_matrix, run_linear_opf_ts
+from VeraGridEngine.Utils.MIP.pulp_interface import PulpLpModel
 
 
 VALENTINA_GEN_COSTS = {
@@ -77,7 +79,7 @@ def _run_valentina_case(dispatch_mode):
                                           consider_ramps=True,
                                           consider_time_up_down=True)
 
-    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid,
+    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, scn_idx=0,
                                               options=opf_options,
                                               time_indices=grid.get_all_time_indices())
     driver.run()
@@ -131,7 +133,7 @@ def test_generator_data_groups_dispatchable_active_indices_per_area():
     grid.add_generator(bus=bus_2, api_obj=Generator(name="g2", enabled_dispatch=False, Pmax=10.0))
     grid.add_generator(bus=bus_3, api_obj=Generator(name="g3", enabled_dispatch=True, Pmax=10.0))
 
-    nc = compile_numerical_circuit_at(circuit=grid,
+    nc = compile_numerical_circuit_at(circuit=grid, scn_idx=0,
                                       t_idx=None,
                                       bus_dict={bus: i for i, bus in enumerate(grid.buses)},
                                       areas_dict={area: i for i, area in enumerate(grid.areas)},
@@ -157,7 +159,11 @@ def test_area_spinning_reserve_requirement_matrix_uses_snapshot_and_profile():
     grid.add_area(area_1)
     grid.add_area(area_2)
 
-    matrix = build_area_spinning_reserve_requirement_matrix(grid=grid, time_indices=[None, 0, 1])
+    grid.add_scenario(StochasticScenario(name="alternative"))
+    area_2.spinning_reserve_requirement_prof.set_at(time_index=0, scn_idx=1, value=50.0)
+    area_2.spinning_reserve_requirement_prof.set_at(time_index=1, scn_idx=1, value=70.0)
+
+    matrix = build_area_spinning_reserve_requirement_matrix(grid=grid, time_indices=[None, 0, 1], scn_idx=0)
 
     expected = np.array([
         [15.0, 3.0],
@@ -166,6 +172,16 @@ def test_area_spinning_reserve_requirement_matrix_uses_snapshot_and_profile():
     ])
 
     assert np.allclose(matrix, expected)
+
+    alternative_matrix = build_area_spinning_reserve_requirement_matrix(
+        grid=grid, time_indices=[None, 0, 1], scn_idx=1)
+    alternative_expected = np.array([
+        [15.0, 3.0],
+        [15.0, 50.0],
+        [15.0, 70.0],
+    ])
+
+    assert np.allclose(alternative_matrix, alternative_expected)
 
 
 def test_opf_area_spinning_reserve_changes_dispatch_under_unit_commitment():
@@ -198,7 +214,7 @@ def test_opf_area_spinning_reserve_changes_dispatch_under_unit_commitment():
         report_formulation=True,
     )
 
-    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, options=opf_options)
+    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, scn_idx=0, options=opf_options)
     driver.run()
 
     assert driver.logger.error_count() == 0
@@ -234,7 +250,7 @@ def test_opf_area_spinning_reserve_integrates_on_ieee39_grid():
     )
 
     opf_ts = OptimalPowerFlowTimeSeriesDriver(
-        grid=main_circuit,
+        grid=main_circuit, scn_idx=0,
         options=opf_options,
         time_indices=np.array([main_circuit.get_all_time_indices()[0]], dtype=int)
     )
@@ -306,7 +322,7 @@ def test_opf_ts_grouped_exposes_generator_reserve_results():
     )
 
     driver = OptimalPowerFlowTimeSeriesDriver(
-        grid=grid,
+        grid=grid, scn_idx=0,
         options=opf_options,
         time_indices=grid.get_all_time_indices()
     )
@@ -350,7 +366,7 @@ def test_opf_ts():
                                           generate_report=True)
 
     # run the opf time series
-    opf_ts = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit,
+    opf_ts = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit, scn_idx=0,
                                               options=opf_options,
                                               time_indices=main_circuit.get_all_time_indices())
     opf_ts.run()
@@ -384,7 +400,7 @@ def test_opf_ts_batt_concatenation():
                                           generate_report=True)
 
     # run the opf time series
-    opf_ts = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit,
+    opf_ts = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit, scn_idx=0,
                                               options=opf_options,
                                               time_indices=main_circuit.get_all_time_indices())
     opf_ts.run()
@@ -424,7 +440,7 @@ def test_opf_ts_hydro_concatenation():
                                           generate_report=True)
 
     # run the opf time series
-    opf_ts = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit,
+    opf_ts = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit, scn_idx=0,
                                               options=opf_options,
                                               time_indices=main_circuit.get_all_time_indices())
     opf_ts.run()
@@ -686,12 +702,13 @@ def test_opf_generation_shedding():
     # GRID MODE
     opf_options = OptimalPowerFlowOptions(verbose=0,
                                           solver=SolverType.LINEAR_OPF)
-    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, options=opf_options)
+    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, scn_idx=0, options=opf_options)
     driver.run()
 
     expected_shedding = gen1.P_prof.toarray() - load1.P_prof.toarray()
 
     assert np.allclose(driver.results.generator_shedding[:, 0], expected_shedding)
+    assert np.allclose(driver.results.mdl(ResultTypes.OpfBalancePlot).data[:, 0], load1.P_prof.toarray())
 
     # COPPER PLATE MODE
     opf_options = OptimalPowerFlowOptions(verbose=0,
@@ -700,7 +717,7 @@ def test_opf_generation_shedding():
                                           report_formulation=None  # "test_opf_gen_shedding_copper_plate.lp"
                                           )
 
-    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, options=opf_options)
+    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, scn_idx=0, options=opf_options)
     driver.run()
 
     expected_shedding = gen1.P_prof.toarray() - load1.P_prof.toarray()
@@ -729,7 +746,7 @@ def test_opf_battery_shedding():
                                           solver=SolverType.LINEAR_OPF,
                                           zonal_grouping=ZonalGrouping.NoGrouping, )
 
-    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, options=opf_options)
+    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, scn_idx=0, options=opf_options)
     driver.run()
 
     # since we do not store the battery shedding, we check that the battery is exactly what we need
@@ -739,7 +756,7 @@ def test_opf_battery_shedding():
                                           solver=SolverType.LINEAR_OPF,
                                           zonal_grouping=ZonalGrouping.All, )
 
-    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, options=opf_options)
+    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, scn_idx=0, options=opf_options)
     driver.run()
 
     assert np.allclose(driver.results.battery_power[:, 0], load1.P_prof.toarray())
@@ -768,19 +785,19 @@ def test_opf_battery_energy_sign():
 
     opf_options = OptimalPowerFlowOptions(verbose=0, solver=SolverType.LINEAR_OPF,
                                           zonal_grouping=ZonalGrouping.NoGrouping)
-    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, options=opf_options)
+    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, scn_idx=0, options=opf_options)
     driver.run()
 
     p = driver.results.battery_power[:, 0]
     e = driver.results.battery_energy[:, 0]
 
-    # the battery must actually inject power 
+    # the battery must actually inject power
     p_pos = np.maximum(p, 0.0)
     p_neg = np.maximum(-p, 0.0)
     assert (p_pos > 1e-6).any()
 
-    # re-write the charging/discharging formula and check 
-    ce = batt.charge_efficiency, 
+    # re-write the charging/discharging formula and check
+    ce = batt.charge_efficiency,
     de = batt.discharge_efficiency
     expected = e[:-1] + (ce * p_neg[1:] - p_pos[1:] / de)
     assert np.allclose(e[1:], expected, atol=1e-6)
@@ -830,7 +847,7 @@ def test_opf_battery_respects_initial_soc_on_first_step():
     opf_options = OptimalPowerFlowOptions(verbose=0,
                                           solver=SolverType.LINEAR_OPF,
                                           zonal_grouping=ZonalGrouping.NoGrouping)
-    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, options=opf_options)
+    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, scn_idx=0, options=opf_options)
     driver.run()
 
     p0 = driver.results.battery_power[0, 0]
@@ -862,7 +879,7 @@ def test_opf_load_shedding():
         zonal_grouping=ZonalGrouping.NoGrouping,
     )
 
-    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, options=opf_options)
+    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, scn_idx=0, options=opf_options)
     driver.run()
 
     expected_load = np.array([10, 10, 10, 10, 10, 10, 10, 10, 10, 10])
@@ -871,6 +888,37 @@ def test_opf_load_shedding():
     # since we do not store the battery shedding, we check that the battery is exactly what we need
     assert np.allclose(driver.results.load_shedding[:, 0], expected_shedding)
     assert np.allclose(driver.results.load_power[:, 0], expected_load)
+    assert np.allclose(driver.results.mdl(ResultTypes.OpfBalancePlot).data[:, 1], expected_load)
+
+    # Greedy dispatch must expose the same served-load convention to the plot.
+    gen1.Pmax_prof = np.full(10, 10.0)
+    gen1.P_prof = np.full(10, 10.0)
+    gen1.enabled_dispatch_prof = np.full(10, True)
+    greedy_options: OptimalPowerFlowOptions = OptimalPowerFlowOptions(solver=SolverType.GREEDY_DISPATCH_OPF)
+    greedy_driver: OptimalPowerFlowTimeSeriesDriver = OptimalPowerFlowTimeSeriesDriver(
+        grid=grid, scn_idx=0, options=greedy_options)
+    greedy_driver.run()
+    assert np.allclose(greedy_driver.results.load_shedding[:, 0], expected_shedding)
+    assert np.allclose(greedy_driver.results.mdl(ResultTypes.OpfBalancePlot).data[:, 1], expected_load)
+
+
+def test_unit_commitment_returns_conditional_shadow_price() -> None:
+    """Recover solver shadow prices even when unit commitment uses integer variables.
+
+    :return: None.
+    """
+    grid: MultiCircuit = MultiCircuit()
+    grid.create_profiles(steps=1, step_length=1, step_unit="h")
+    bus: Bus = grid.add_bus(Bus(name="bus", Vnom=10, is_slack=True))
+    grid.add_generator(bus=bus, api_obj=Generator(name="gen", enabled_dispatch=True, Cost=15, Pmax=100))
+    load: Load = grid.add_load(bus=bus, api_obj=Load(name="load", Cost=10000))
+    load.P_prof = np.array([10.0])
+    options: OptimalPowerFlowOptions = OptimalPowerFlowOptions(dispatch_mode=OpfDispatchMode.UnitCommitment)
+    driver: OptimalPowerFlowTimeSeriesDriver = OptimalPowerFlowTimeSeriesDriver(grid=grid, scn_idx=0, options=options)
+    driver.run()
+    assert np.all(driver.results.converged)
+    assert np.isclose(driver.results.bus_shadow_prices[0, 0], 15.0)
+    assert "conditional on fixed integer decisions" in str(driver.logger)
 
 
 def test_opf_load_shedding_because_of_line():
@@ -896,7 +944,7 @@ def test_opf_load_shedding_because_of_line():
         zonal_grouping=ZonalGrouping.NoGrouping,
     )
 
-    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, options=opf_options)
+    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, scn_idx=0, options=opf_options)
     driver.run()
 
     expected_load = np.array([10, 10, 10, 10, 10, 10, 10, 10, 10, 10])
@@ -931,7 +979,7 @@ def test_opf_load_not_shedding_because_of_line():
         zonal_grouping=ZonalGrouping.NoGrouping,
     )
 
-    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, options=opf_options)
+    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, scn_idx=0, options=opf_options)
     driver.run()
 
     expected_overload = np.array([0, 2, 0, 2, 0, 2, 0, 2, 0, 2])
@@ -967,7 +1015,7 @@ def _run_single_generator_cost_case(cost_1: float, cost_2: float, quadratic_cost
         report_formulation=True,
     )
 
-    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, options=opf_options)
+    driver = OptimalPowerFlowTimeSeriesDriver(grid=grid, scn_idx=0, options=opf_options)
     driver.run()
     return driver
 
@@ -1009,7 +1057,7 @@ def test_opf_quadratic_costs_integrate_on_ieee39_grid():
     )
 
     opf_ts = OptimalPowerFlowTimeSeriesDriver(
-        grid=main_circuit,
+        grid=main_circuit, scn_idx=0,
         options=opf_options,
         time_indices=np.array([main_circuit.get_all_time_indices()[0]], dtype=int)
     )
@@ -1041,7 +1089,7 @@ def test_opf_quadratic_costs_skip_piecewise_blocks_on_ieee39_when_cost2_is_zero(
     )
 
     opf_ts = OptimalPowerFlowTimeSeriesDriver(
-        grid=main_circuit,
+        grid=main_circuit, scn_idx=0,
         options=opf_options,
         time_indices=np.array([main_circuit.get_all_time_indices()[0]], dtype=int)
     )
@@ -1079,7 +1127,7 @@ def test_opf_quadratic_costs_integrate_with_unit_commitment():
     )
 
     opf_ts = OptimalPowerFlowTimeSeriesDriver(
-        grid=main_circuit,
+        grid=main_circuit, scn_idx=0,
         options=opf_options,
         time_indices=np.array([main_circuit.get_all_time_indices()[0]], dtype=int)
     )
@@ -1111,7 +1159,7 @@ def test_opf_unit_commitment():
                                           generate_report=True)
 
     # run the opf time series
-    opf_ts = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit,
+    opf_ts = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit, scn_idx=0,
                                               options=opf_options,
                                               time_indices=main_circuit.get_all_time_indices())
     opf_ts.run()

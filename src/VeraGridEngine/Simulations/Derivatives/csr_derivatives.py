@@ -9,7 +9,6 @@ from typing import Tuple
 import scipy.sparse as sp
 from scipy.sparse import lil_matrix, diags, csc_matrix, csr_matrix
 from VeraGridEngine.basic_structures import CxVec, IntVec
-from VeraGridEngine.Utils.Sparse.csc2 import CSC, CxCSC
 
 
 @njit(cache=True)

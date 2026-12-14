@@ -32,6 +32,7 @@ from VeraGridEngine.Templates.Rms.buses.bus_rms_template import initialize_bus_r
 from VeraGridEngine.Simulations.EMT.problems.emt_problem_template import EmtProblemTemplate
 from VeraGridEngine.Simulations.PowerFlow.power_flow_driver import PowerFlowOptions
 from VeraGridEngine.Simulations.PowerFlow.power_flow_driver import PowerFlowDriver
+from VeraGridEngine.Simulations.PowerFlow.power_flow_worker import multi_island_pf
 from VeraGridEngine.Simulations.PowerFlow3ph.power_flow_driver_3ph import PowerFlowDriver3Ph
 from VeraGridEngine.Templates.Emt.buses.bus_emt_template import get_bus_emt_template
 from VeraGridEngine.Templates.Emt.line.line_matrix_conversion import build_physical_line_matrices_from_stored_admittances
@@ -499,6 +500,8 @@ def build_two_bus_real_emt_case(
         source_voltage_mode: TheveninSourceVoltageMode = TheveninSourceVoltageMode.Balanced,
         load_q: float = 0.0,
         system_base: float = 2.0,
+        t_idx: int | None = None,
+        scn_idx: int = 0,
 ) -> Tuple[EmtProblemDae, TwoBusRealEmtContext]:
     """
     Build the standard real EMT two-bus benchmark case used by snapshot and
@@ -516,6 +519,8 @@ def build_two_bus_real_emt_case(
     :param source_voltage_mode: Explicit internal-voltage capability for the benchmark source.
     :param load_q: Total physical load reactive power in MVAr.
     :param system_base: Common three-phase power base in MVA.
+    :param t_idx: Optional balanced power-flow profile row.
+    :param scn_idx: Scenario column of the power-flow profile.
     :returns: Tuple of (problem, context) with EMT problem and grid context.
     """
     grid: gce.MultiCircuit = gce.MultiCircuit(Sbase=system_base, fbase=50.0)
@@ -608,9 +613,21 @@ def build_two_bus_real_emt_case(
         initialize_angles=False,
         generate_report=False,
     )
-    power_flow = PowerFlowDriver(grid, pf_options) if balanced_pf else PowerFlowDriver3Ph(grid, pf_options)
-    power_flow.run()
-    pf_results = power_flow.results
+    if balanced_pf and t_idx is not None:
+        # Give RMS and EMT the same solved row with distinct snapshot values.
+        load.P_prof = np.array(((0.0, 3.3 * p_ph),))
+        load.Q_prof = np.array(((0.0, 1.1 * load_q),))
+        load.Pa_prof = np.array(((0.0, 1.1 * p_ph),))
+        load.Pb_prof = np.array(((0.0, 1.1 * p_ph),))
+        load.Pc_prof = np.array(((0.0, 1.1 * p_ph),))
+        load.Qa_prof = np.array(((0.0, 1.1 * load_q / 3.0),))
+        load.Qb_prof = np.array(((0.0, 1.1 * load_q / 3.0),))
+        load.Qc_prof = np.array(((0.0, 1.1 * load_q / 3.0),))
+        pf_results = multi_island_pf(multi_circuit=grid, scn_idx=scn_idx, options=pf_options, t=t_idx)
+    else:
+        power_flow = PowerFlowDriver(grid, pf_options) if balanced_pf else PowerFlowDriver3Ph(grid, pf_options)
+        power_flow.run()
+        pf_results = power_flow.results
 
     options = EmtOptions(
         time_step=5e-6,
@@ -626,6 +643,8 @@ def build_two_bus_real_emt_case(
         options=options,
         pf_results_3ph=None if balanced_pf else pf_results,
         pf_results=pf_results if balanced_pf else None,
+        t_idx=t_idx,
+        scn_idx=scn_idx,
     )
 
     context = TwoBusRealEmtContext(
@@ -643,20 +662,24 @@ def build_two_bus_real_emt_case(
     return problem, context
 
 
-@pytest.mark.parametrize("system_base", (2.0, 5.0))
-def test_pf_rms_emt_same_physical_operating_point(system_base: float) -> None:
+@pytest.mark.parametrize(("system_base", "t_idx", "scn_idx"), ((2.0, None, 0), (5.0, None, 0), (2.0, 0, 1)))
+def test_pf_rms_emt_same_physical_operating_point(
+        system_base: float, t_idx: int | None, scn_idx: int) -> None:
     """Compare native terminal quantities on one unchanged physical PF case.
 
     The algebraic RMS Thevenin model has no differential states; this test
     certifies consistency of this reference, not controlled-machine equilibrium.
 
     :param system_base: Common three-phase MVA base for all three domains.
+    :param t_idx: Profile row used for all three formulations, or None for the snapshot.
+    :param scn_idx: Scenario column used for all three formulations.
     :return: None; current, power, voltage, loss or assembled-residual errors fail.
     """
     emt: EmtProblemDae
     context: TwoBusRealEmtContext
     emt, context = build_two_bus_real_emt_case(initialization_method=EmtInitializationMethod.ConsistentNewton,
-        balanced_pf=True, physical_conductance=0.003, load_q=0.2, system_base=system_base)
+        balanced_pf=True, physical_conductance=0.003, load_q=0.2, system_base=system_base,
+        t_idx=t_idx, scn_idx=scn_idx)
     grid: gce.MultiCircuit = context.get_grid()
     pf: object = context.get_pf_results()
     assert isinstance(pf, PowerFlowResults)
@@ -675,7 +698,8 @@ def test_pf_rms_emt_same_physical_operating_point(system_base: float) -> None:
     set_rms_model(line, get_line_rms_template(grid.var_factory).block, grid.var_factory)
     set_rms_model(load, get_load_rms_template(grid.var_factory).block, grid.var_factory)
     rms: RmsProblemTemplate = build_rms_problem(grid, RmsOptions(problem_type=RmsProblemTypes.PowerBalance,
-        initialization_method=RmsInitializationMethod.ConsistentNewton, tolerance=1e-8), pf)
+        initialization_method=RmsInitializationMethod.ConsistentNewton, tolerance=1e-8,
+        use_block_string_cache=False), pf, t_idx=t_idx, scn_idx=scn_idx)
     assert isinstance(rms, RmsProblemDae)
     rms.set_events_group(RmsEventsGroup(name="Shared physical reference"))
     emt.set_events_group(emt_events_group=EmtEventsGroup(name="Shared physical reference"))
@@ -749,11 +773,12 @@ def test_pf_rms_emt_same_physical_operating_point(system_base: float) -> None:
     np.testing.assert_allclose(emt_terminal_power, pf_terminal_power, atol=tolerance, rtol=0.0)
     np.testing.assert_allclose(rms_terminal_power, pf_terminal_power, atol=tolerance, rtol=0.0)
     np.testing.assert_allclose(np.vdot(source_current, voltage_from) / 3.0, rms_source_power, atol=tolerance, rtol=0.0)
-    np.testing.assert_allclose(-emt_terminal_power[1], complex(load.P, load.Q) / system_base, atol=tolerance, rtol=0.0)
+    load_power: complex = load.get_S_at(t_idx, scn_idx=scn_idx)
+    np.testing.assert_allclose(-emt_terminal_power[1], load_power / system_base, atol=tolerance, rtol=0.0)
     physical_losses: float = (line.R * np.vdot(series_current, series_current).real
         + line.G * (np.vdot(voltage_from, voltage_from).real + np.vdot(voltage_to, voltage_to).real) / 2.0) / 3.0
     assert abs(np.sum(emt_terminal_power).real - physical_losses) < tolerance
-    assert abs(rms_source_power.real - load.P / system_base - physical_losses) < tolerance
+    assert abs(rms_source_power.real - load_power.real / system_base - physical_losses) < tolerance
     assert original_load == (load.P, load.Q, load.Pa, load.Pb, load.Pc, load.Qa, load.Qb, load.Qc)
     np.testing.assert_array_equal(pf.voltage, original_voltage)
     print("Shared PF/RMS/EMT physical reference:", system_base, "g_RMS", np.max(np.abs(rms.rhs_algebraic(rms_values, rms.get_dx0()))),
@@ -1476,7 +1501,7 @@ def test_pi_line_physical_shunt_equivalence() -> None:
             line.ys.values[selector] = np.linalg.inv((resistance + 1j * reactance)[selector])
             line.ysh.values[:] = 0.0
             line.ysh.values[selector] = (conductance + 1j * susceptance)[selector] * 1.0e6
-            numerical: NumericalCircuit = compile_numerical_circuit_at(circuit=grid, fill_three_phase=True)
+            numerical: NumericalCircuit = compile_numerical_circuit_at(circuit=grid, scn_idx=0, fill_three_phase=True)
             series_phasors: np.ndarray = (
                 -numerical.passive_branch_data.Yft3 @ (from_phasors - to_phasors)
             )[active]

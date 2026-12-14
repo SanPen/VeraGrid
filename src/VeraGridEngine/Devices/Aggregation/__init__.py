@@ -7,6 +7,7 @@ from VeraGridEngine.Devices.Aggregation.investment import Investment
 from VeraGridEngine.Devices.Aggregation.investments_group import InvestmentsGroup
 from VeraGridEngine.Devices.Aggregation.area import Area
 from VeraGridEngine.Devices.Aggregation.zone import Zone
+from VeraGridEngine.Devices.Aggregation.bidding_zone import BiddingZone
 from VeraGridEngine.Devices.Aggregation.country import Country
 from VeraGridEngine.Devices.Aggregation.community import Community
 from VeraGridEngine.Devices.Aggregation.region import Region

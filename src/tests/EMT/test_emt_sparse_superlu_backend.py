@@ -94,8 +94,8 @@ def test_compiled_kernels_match_interpreted_reference() -> None:
         inverse_perm: np.ndarray = rng.permutation(n).astype(np.int32)
         compiled_out: np.ndarray = np.zeros(n, dtype=np.float64)
         reference_out: np.ndarray = np.zeros(n, dtype=np.float64)
-        superlu_backend_module._scatter_permuted_solution_to_original_order(permuted, inverse_perm, compiled_out)
-        superlu_backend_module._scatter_permuted_solution_to_original_order.py_func(permuted, inverse_perm, reference_out)
+        superlu_backend_module.scatter_permuted_solution_to_original_order(permuted, inverse_perm, compiled_out)
+        superlu_backend_module.scatter_permuted_solution_to_original_order.py_func(permuted, inverse_perm, reference_out)
         assert np.array_equal(compiled_out, reference_out)
 
     matrix: csc_matrix = _random_system(60, 7)
@@ -105,8 +105,8 @@ def test_compiled_kernels_match_interpreted_reference() -> None:
     target_indptr: np.ndarray = np.asarray(ordered.indptr, dtype=np.int32)
     compiled_data: np.ndarray = np.zeros(ordered.data.shape[0], dtype=np.float64)
     reference_data: np.ndarray = np.zeros(ordered.data.shape[0], dtype=np.float64)
-    superlu_backend_module._permute_csc_data_by_columns(matrix.data, source_indptr, column_perm, target_indptr, compiled_data)
-    superlu_backend_module._permute_csc_data_by_columns.py_func(matrix.data, source_indptr, column_perm, target_indptr, reference_data)
+    superlu_backend_module.permute_csc_data_by_columns(matrix.data, source_indptr, column_perm, target_indptr, compiled_data)
+    superlu_backend_module.permute_csc_data_by_columns.py_func(matrix.data, source_indptr, column_perm, target_indptr, reference_data)
     assert np.array_equal(compiled_data, reference_data)
     assert np.array_equal(compiled_data, ordered.data)
 
@@ -118,10 +118,10 @@ def test_backend_matches_interpreted_reference_on_both_factorisation_paths(monke
     assert stats["ordering_builds"] >= 1.0
     assert stats["ordering_reuses"] >= 1.0
 
-    monkeypatch.setattr(superlu_backend_module, "_scatter_permuted_solution_to_original_order",
-                        superlu_backend_module._scatter_permuted_solution_to_original_order.py_func)
-    monkeypatch.setattr(superlu_backend_module, "_permute_csc_data_by_columns",
-                        superlu_backend_module._permute_csc_data_by_columns.py_func)
+    monkeypatch.setattr(superlu_backend_module, "scatter_permuted_solution_to_original_order",
+                        superlu_backend_module.scatter_permuted_solution_to_original_order.py_func)
+    monkeypatch.setattr(superlu_backend_module, "permute_csc_data_by_columns",
+                        superlu_backend_module.permute_csc_data_by_columns.py_func)
     reference_first, reference_second, reference_stats = _factorize_twice_and_solve(_random_system(40, 4), rhs)
     assert reference_stats == stats
     assert np.array_equal(compiled_first, reference_first)
@@ -157,9 +157,9 @@ def test_manager_fallback_solves_in_original_order_after_ordering_reuse() -> Non
 
 def test_single_owner_of_kernels_and_fallback_helper() -> None:
     """The solvers use the backend kernels and one shared fallback helper."""
-    assert structural_compiled_module._permute_csc_data_by_columns is superlu_backend_module._permute_csc_data_by_columns
-    assert structural_compiled_module._scatter_permuted_solution_to_original_order is superlu_backend_module._scatter_permuted_solution_to_original_order
-    assert structural_vectorized_module._sparse_factor_manager_fallback is structural_compiled_module._sparse_factor_manager_fallback
+    assert structural_compiled_module.permute_csc_data_by_columns is superlu_backend_module.permute_csc_data_by_columns
+    assert structural_compiled_module.scatter_permuted_solution_to_original_order is superlu_backend_module.scatter_permuted_solution_to_original_order
+    assert structural_vectorized_module.sparse_factor_manager_fallback is structural_compiled_module.sparse_factor_manager_fallback
 
 
 @pytest.fixture(scope="module")

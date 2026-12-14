@@ -983,6 +983,25 @@ class FluidNodeGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
             self.arrange_children()
         return _grph
 
+    def add_injection_by_type(
+        self,
+        device_type: DeviceType,
+    ) -> Union[FluidTurbineGraphicItem, FluidPumpGraphicItem, FluidP2xGraphicItem, None]:
+        """
+        Add a fluid injection device and its graphic item to this fluid node by device type.
+
+        :param device_type: Fluid injection device type to create.
+        :return: Created fluid injection graphic item or None if unrecognized.
+        """
+        if device_type == DeviceType.FluidTurbineDevice:
+            return self.add_turbine()
+        elif device_type == DeviceType.FluidPumpDevice:
+            return self.add_pump()
+        elif device_type == DeviceType.FluidP2XDevice:
+            return self.add_p2x()
+        else:
+            return None
+
     def reset_child_to_auto_layout(self, child_graphic: FLUID_CHILD_GRAPHICS) -> None:
         """
         Reset one freshly created fluid child to automatic dock placement.

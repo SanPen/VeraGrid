@@ -23,10 +23,10 @@ def get_result_table_series(table: ResultsTable,
     :param hide_zero_values: Whether exact zero values become gaps in the chart.
     :return: X coordinates, series labels, and independent Y buffers, or ``None`` when invalid.
     """
-    index_values: np.ndarray
-    column_names: np.ndarray
-    data_values: np.ndarray
-    index_values, column_names, data_values = table.get_data()
+    raw_index, raw_columns, raw_data = table.get_data()
+    index_values: np.ndarray = np.asarray(raw_index)
+    column_names: np.ndarray = np.asarray(raw_columns)
+    data_values: np.ndarray = np.asarray(raw_data)
     data_matrix: np.ndarray = np.asarray(data_values)
     if data_matrix.ndim == 2:
         row_count: int = data_matrix.shape[0]

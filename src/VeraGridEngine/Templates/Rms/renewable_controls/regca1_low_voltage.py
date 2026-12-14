@@ -103,7 +103,7 @@ def build_regca1_low_voltage_template(
         raise ValueError('Zero converter time with finite rate limits is unsupported')
     elif selected.brkpt <= selected.zerox or selected.lvpnt1 <= selected.lvpnt0:
         raise ValueError('Converter voltage breakpoints must be ordered')
-    elif selected.lvpl1 <= 0 or selected.iqrmax <= 0 or selected.iqrmin >= 0:
+    elif selected.lvpl1 <= 0 or selected.iqrmax < 0 or selected.iqrmin > 0:
         raise ValueError('Converter current capabilities are invalid')
     elif (selected.volim <= 0 or selected.iolim >= 0 or selected.khv < 0
           or selected.accel <= 0 or selected.accel > 1):

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Simulations.OPF.Formulations.ac_opf_problem &mdash; VeraGrid 6.7.12 documentation</title>
+  <title>VeraGridEngine.Simulations.OPF.Formulations.ac_opf_problem &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=b2832fc1"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -504,9 +504,14 @@
         <span class="c1"># Since controllable shunts will be treated as generators, we deactivate them to avoid its computation in the</span>
         <span class="c1"># Admittance matrix. Then, the admittance elements are stored.</span>
 
-        <span class="c1"># TODO: this modifies the original data, better to make a copy of Y for shunts</span>
-        <span class="n">nc</span><span class="o">.</span><span class="n">shunt_data</span><span class="o">.</span><span class="n">Y</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">id_sh</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span> <span class="o">+</span> <span class="mi">0</span><span class="n">j</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">admittances</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">get_admittance_matrices</span><span class="p">()</span>
+        <span class="c1"># Temporarily zero controllable shunt admittances while building Ybus so nc.shunt_data.Y is preserved.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nsh</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">orig_shunt_y</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">shunt_data</span><span class="o">.</span><span class="n">Y</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">id_sh</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="n">nc</span><span class="o">.</span><span class="n">shunt_data</span><span class="o">.</span><span class="n">Y</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">id_sh</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span> <span class="o">+</span> <span class="mi">0</span><span class="n">j</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">admittances</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">get_admittance_matrices</span><span class="p">()</span>
+            <span class="n">nc</span><span class="o">.</span><span class="n">shunt_data</span><span class="o">.</span><span class="n">Y</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">id_sh</span><span class="p">]</span> <span class="o">=</span> <span class="n">orig_shunt_y</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">admittances</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">get_admittance_matrices</span><span class="p">()</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">Qsh_max</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">shunt_data</span><span class="o">.</span><span class="n">qmax</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">id_sh</span><span class="p">]</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">Sbase</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">Qsh_min</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">shunt_data</span><span class="o">.</span><span class="n">qmin</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">id_sh</span><span class="p">]</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">Sbase</span>
@@ -683,7 +688,7 @@
             <span class="c1"># Slack relaxations for constraints</span>
 
             <span class="c1"># Cost squared since the slack is also squared</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">c_s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">power</span><span class="p">(</span><span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span><span class="o">.</span><span class="n">overload_cost</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">br_mon_idx</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>  <span class="c1"># TODO power of 1???</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">c_s</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span><span class="o">.</span><span class="n">overload_cost</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">br_mon_idx</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.1</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">c_v</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span><span class="o">.</span><span class="n">cost_v</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">pq</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.1</span>
 
         <span class="k">else</span><span class="p">:</span>
@@ -1371,8 +1376,8 @@
 
         <span class="n">GSpfdc</span> <span class="o">=</span> <span class="n">lil_matrix</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">nbus</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_disp_hvdc</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">k_link</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_disp_hvdc</span><span class="p">):</span>
-            <span class="n">GSpfdc</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">f_disp_hvdc</span><span class="p">[</span><span class="n">k_link</span><span class="p">],</span> <span class="n">k_link</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>  <span class="c1"># TODO: check that this is correct</span>
-            <span class="n">GSpfdc</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">t_disp_hvdc</span><span class="p">[</span><span class="n">k_link</span><span class="p">],</span> <span class="n">k_link</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span>  <span class="c1"># TODO: check that this is correct</span>
+            <span class="n">GSpfdc</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">f_disp_hvdc</span><span class="p">[</span><span class="n">k_link</span><span class="p">],</span> <span class="n">k_link</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+            <span class="n">GSpfdc</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">t_disp_hvdc</span><span class="p">[</span><span class="n">k_link</span><span class="p">],</span> <span class="n">k_link</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span>
 
         <span class="n">Gslack</span> <span class="o">=</span> <span class="n">csc</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">nbus</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nsl</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
 
@@ -1959,24 +1964,13 @@
             <span class="n">Sfvmvm</span> <span class="o">=</span> <span class="n">vm_inv</span> <span class="o">@</span> <span class="n">Ff</span> <span class="o">@</span> <span class="n">vm_inv</span>
 
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">ips_control_q_limits</span><span class="p">:</span>  <span class="c1"># using reactive power control</span>
+                <span class="n">q_start</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">mu</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_gen_disp</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_disp_hvdc</span>
+                <span class="n">mu_q</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">mu</span><span class="p">[</span><span class="n">q_start</span><span class="p">:</span> <span class="n">q_start</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_gen_disp</span><span class="p">]</span>
+                <span class="n">q_diag</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">mu_q</span>
 
-                <span class="c1"># TODO: Avoid negative slicing</span>
-
-                <span class="n">b</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># This allows proper slicing of the mu vector when n_disp_hvdc is 0.</span>
-                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_disp_hvdc</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
-                    <span class="n">b</span> <span class="o">=</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_disp_hvdc</span>
-
-                <span class="n">Hqpgpg</span> <span class="o">=</span> <span class="n">diags</span><span class="p">(</span>
-                    <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_gen_disp</span><span class="p">)</span> <span class="o">*</span> <span class="n">mu</span><span class="p">[</span><span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_gen_disp</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_disp_hvdc</span><span class="p">:</span><span class="n">b</span><span class="p">],</span>
-                    <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nsh</span><span class="p">)]</span>
-                <span class="p">)</span>
-
-                <span class="n">Hqqgqg</span> <span class="o">=</span> <span class="n">diags</span><span class="p">(</span>
-                    <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_gen_disp</span><span class="p">)</span> <span class="o">*</span> <span class="n">mu</span><span class="p">[</span><span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_gen_disp</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_disp_hvdc</span><span class="p">:</span><span class="n">b</span><span class="p">],</span>
-                    <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nsh</span><span class="p">)]</span>
-                <span class="p">)</span>
-
-                <span class="n">Hqvmvm</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Cdispgen</span> <span class="o">@</span> <span class="n">diags</span><span class="p">(</span><span class="n">mu</span><span class="p">[</span><span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_gen_disp</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_disp_hvdc</span><span class="p">:</span> <span class="n">b</span><span class="p">])</span>
+                <span class="n">Hqpgpg</span> <span class="o">=</span> <span class="n">diags</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">q_diag</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nsh</span><span class="p">)])</span>
+                <span class="n">Hqqgqg</span> <span class="o">=</span> <span class="n">diags</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">q_diag</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nsh</span><span class="p">)])</span>
+                <span class="n">Hqvmvm</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Cdispgen</span> <span class="o">@</span> <span class="n">diags</span><span class="p">(</span><span class="n">mu_q</span><span class="p">)</span>
 <div class="viewcode-block" id="NonLinearOptimalPfProblem.compute_branch_power_derivatives">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.OPF.Formulations.html#VeraGridEngine.Simulations.OPF.Formulations.ac_opf_problem.NonLinearOptimalPfProblem.compute_branch_power_derivatives">[docs]</a>
                           <span class="o">@</span> <span class="p">(</span><span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">diags</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">power</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Inom</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">))</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">Cdispgen_t</span><span class="p">))</span>
@@ -2483,20 +2477,22 @@
             <span class="c1">#         axis=0))</span>
 
         <span class="k">if</span> <span class="n">plot_error</span><span class="p">:</span>
-            <span class="n">ips_results</span><span class="o">.</span><span class="n">plot_error</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">"plot_error is not available on IpsSolution"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">ips_results</span><span class="o">.</span><span class="n">converged</span> <span class="ow">or</span> <span class="n">ips_results</span><span class="o">.</span><span class="n">converged</span><span class="p">:</span>
 
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nbus</span><span class="p">):</span>
                 <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ips_results</span><span class="o">.</span><span class="n">dlam</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mf">1e-3</span><span class="p">:</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">'Nodal Power Balance convergence tolerance not achieved'</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">'Nodal Active Power Balance convergence tolerance not achieved'</span><span class="p">,</span>
                                             <span class="n">device_property</span><span class="o">=</span><span class="s2">"dlam"</span><span class="p">,</span>
                                             <span class="n">device</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">),</span>
                                             <span class="n">value</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">ips_results</span><span class="o">.</span><span class="n">dlam</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
                                             <span class="n">expected_value</span><span class="o">=</span><span class="s1">'&lt; 1e-3'</span><span class="p">)</span>
 
-                <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ips_results</span><span class="o">.</span><span class="n">dlam</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nbus</span> <span class="o">+</span> <span class="n">i</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mf">1e-3</span><span class="p">:</span>  <span class="c1"># TODO: What is the difference with the previous?</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">'Nodal Power Balance convergence tolerance not achieved'</span><span class="p">,</span>
+                <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ips_results</span><span class="o">.</span><span class="n">dlam</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nbus</span> <span class="o">+</span> <span class="n">i</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mf">1e-3</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">'Nodal Reactive Power Balance convergence tolerance not achieved'</span><span class="p">,</span>
                                             <span class="n">device_property</span><span class="o">=</span><span class="s2">"dlam"</span><span class="p">,</span>
                                             <span class="n">device</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">),</span>
                                             <span class="n">value</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">ips_results</span><span class="o">.</span><span class="n">dlam</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">nbus</span><span class="p">]),</span>

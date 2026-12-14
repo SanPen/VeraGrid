@@ -1,0 +1,18 @@
+{
+  "purpose": "Native complete VSC export with phase setpoints so src/tests never reads trunk/.",
+  "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_phase_controls_pf2024",
+  "source_commit": "aa04a9f540 (PabloDJ, 2026-11-11, Improve native DGS VSC and BESS contracts)",
+  "read_by": [
+    "FileFormats/PowerFactory/test_dgs_vsc_phase_controls.py"
+  ],
+  "native_bytes_unmodified": true,
+  "excluded": "Files not read by these tests stay in trunk/; no IP-restricted data.",
+  "files": [
+    {
+      "file": "vsc_complete_measurements.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_phase_controls_pf2024/vsc_complete_measurements.dgs",
+      "bytes": 1187883,
+      "sha256": "ddd7f217ef67e50bab4e53e9e22316f72394968937848fcd0f2e2ffbec7eef5c"
+    }
+  ]
+}

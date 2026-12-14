@@ -156,9 +156,12 @@ class AdmittanceMatrixTableModel(QtCore.QAbstractTableModel):
         """
         if index.isValid():
             if role == int(QtCore.Qt.ItemDataRole.EditRole):
-                try:
-                    complex_value: complex = complex(value)
-                except (TypeError, ValueError):
+                if isinstance(value, (str, int, float, complex)):
+                    try:
+                        complex_value: complex = complex(value)
+                    except (TypeError, ValueError):
+                        return False
+                else:
                     return False
 
                 self._values[index.row(), index.column()] = complex_value

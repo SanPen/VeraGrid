@@ -17,8 +17,8 @@ def test_linear_pf_vsc_matches_the_ac_power_flow() -> None:
     """
     fname = os.path.join('data', 'grids', 'test_ieee_14_VSC.veragrid')
     grid = gce.open_file(fname)
-    nc = compile_numerical_circuit_at(grid, t_idx=None)
-    assert nc.vsc_data.nelm > 0, "the fixture must contain converters"
+    nc = compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None)
+    assert nc.converter_data.nelm > 0, "the fixture must contain converters"
 
     ac_res = multi_island_pf_nc(nc=nc, options=gce.PowerFlowOptions(solver_type=gce.SolverType.NR,
                                                                     max_iter=40,
@@ -35,10 +35,10 @@ def test_linear_pf_vsc_matches_the_ac_power_flow() -> None:
     assert mean_error < 5.0, f"the linear power flow is {mean_error} MW away from the AC one"
 
     # the converters must carry their scheduled power, with the sign of the AC solution
-    for m in range(nc.vsc_data.nelm):
+    for m in range(nc.converter_data.nelm):
         p_linear = float(lin_res.Pfp_vsc[m])
         p_ac = float(np.real(ac_res.Pfp_vsc[m]))
-        assert abs(p_linear - p_ac) < 1.0, (f"converter {nc.vsc_data.names[m]} carries {p_linear} MW "
+        assert abs(p_linear - p_ac) < 1.0, (f"converter {nc.converter_data.names[m]} carries {p_linear} MW "
                                             f"while the AC power flow gives {p_ac} MW")
 
 
@@ -48,15 +48,15 @@ def test_linear_pf_droop_converter_saturates_at_its_rate() -> None:
     """
     fname = os.path.join('data', 'grids', 'NTC_8_bus_2pmode3_dc_bottleneck.veragrid')
     grid = gce.open_file(fname)
-    nc = compile_numerical_circuit_at(grid, t_idx=None)
+    nc = compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None)
 
     lin_res = multi_island_pf_nc(nc=nc, options=gce.PowerFlowOptions(solver_type=gce.SolverType.Linear))
 
-    for m in range(nc.vsc_data.nelm):
-        if nc.vsc_data.active[m]:
+    for m in range(nc.converter_data.nelm):
+        if nc.converter_data.active[m]:
             power = abs(float(lin_res.Pfp_vsc[m]))
-            rate = float(nc.vsc_data.rates[m])
-            assert power <= rate + 1e-6, (f"converter {nc.vsc_data.names[m]} carries {power} MW "
+            rate = float(nc.converter_data.rates[m])
+            assert power <= rate + 1e-6, (f"converter {nc.converter_data.names[m]} carries {power} MW "
                                           f"beyond its {rate} MW rating")
         else:
             pass  # an inactive converter carries nothing

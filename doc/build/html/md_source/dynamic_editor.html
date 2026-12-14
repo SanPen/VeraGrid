@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dynamic workspace and editors &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>Dynamic workspace and editors &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -58,9 +59,13 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -73,6 +78,7 @@
 <li class="toctree-l1"><a class="reference internal" href="reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="dynamic_simulations.html">🧲 Dynamic simulations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dynamic_simulations.html#zero-to-hero-guide-dynamic-simulations">0. Zero-to-Hero Guide: Dynamic Simulations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dynamic_simulations.html#dynamic-simulation-theory">1. Dynamic simulation theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dynamic_simulations.html#benchmarking-against-other-software">2. Benchmarking against other software</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="dynamic_simulations.html#dynamic-editor-and-model-construction">3. Dynamic editor and model construction</a><ul class="current">
@@ -80,6 +86,8 @@
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Dynamic workspace and editors</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#workspace-structure">Workspace structure</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#rms-and-emt-model-editors">RMS and EMT model editors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reusable-user-templates-vgblock">Reusable user templates (<code class="docutils literal notranslate"><span class="pre">.vgblock</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#importing-dynamic-models-from-other-sources">Importing dynamic models from other sources</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#events-page">Events page</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#comparison-page">Comparison page</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#plots-page">Plots page</a></li>
@@ -99,7 +107,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -174,9 +182,161 @@
 <p><img alt="RMS editor with grid connection blocks" src="../_images/rms_editor_initial_blocks.png" /></p>
 <p>The EMT editor uses the same workspace and exposes phase-domain terminals where required.</p>
 <p><img alt="EMT editor with grid connection blocks" src="../_images/emt_editor_initial_blocks.png" /></p>
+<section id="editor-toolbar">
+<h3>Editor toolbar<a class="headerlink" href="#editor-toolbar" title="Link to this heading"></a></h3>
+<p><img alt="Dynamic editor toolbar" src="../_images/editor_toolbar.png" /></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Action</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Delete all</strong></p></td>
+<td><p>Removes every block of the current diagram after confirmation. The grid connection blocks are kept.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Save</strong> (Ctrl+S)</p></td>
+<td><p>Applies the working copy to the device model.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Export selected models</strong></p></td>
+<td><p>Exports the selected blocks as a reusable <code class="docutils literal notranslate"><span class="pre">.vgblock</span></code> template. See <a class="reference internal" href="#reusable-user-templates-vgblock">Reusable user templates</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Center</strong></p></td>
+<td><p>Fits the view to the blocks on the canvas.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Zoom out</strong> / <strong>Zoom in</strong></p></td>
+<td><p>Changes the canvas zoom. The mouse wheel has the same effect.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Validate</strong></p></td>
+<td><p>Opens the model consistency report: equation counts, repeated variable names, static parameter mappings, and variable initialization. Selecting an issue highlights the affected block on the canvas.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Inspect model</strong></p></td>
+<td><p>Opens a read-only summary of all variables, parameters, and equations of the model being edited.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The validation report is informative: it does not prevent saving. Even so, resolve the reported issues before running a simulation.</p>
+</section>
+<section id="library">
+<h3>Library<a class="headerlink" href="#library" title="Link to this heading"></a></h3>
+<p>The library pane lists everything that can be placed on the canvas. Its main branches are:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Branch</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Basic</strong></p></td>
+<td><p>Mathematical primitives: constants, gains, sums, products, integrators, derivatives, functions, limiters, and similar blocks.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Faults</strong></p></td>
+<td><p>EMT fault blocks (EMT editor only).</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Devices</strong></p></td>
+<td><p>Complete device models, such as machines, converters, lines, and loads.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Controls</strong></p></td>
+<td><p>Controllers grouped by function: governors, exciters, stabilizers, limiters, renewable controls, protection, and so on.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Procedural logic</strong></p></td>
+<td><p>Sampled, delayed, and stateful operations evaluated between simulation steps.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Tools</strong></p></td>
+<td><p>Editor elements used to organize a model: signal pairs, measurements, generic blocks, and interconnections. See <a class="reference internal" href="#tools">Tools</a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Templates</strong></p></td>
+<td><p>Templates stored in the project. <strong>Available</strong> lists the regular templates and <strong>User templates</strong> the templates imported by the user. This branch appears only when the project contains templates.</p></td>
+</tr>
+</tbody>
+</table>
+<p>In the RMS editor, the <strong>Controls</strong> categories distinguish <strong>Native</strong> models from <strong>International standards</strong> models. The latter implement well-known standard models, such as IEEE PSS1A stabilizers, IEEE excitation systems, GGOV1 or HYGOV governors, and WECC renewable controls. Standard machine and load models, such as GENROU, GENSAL, or CIM5, are listed under <strong>Controls → Machines and loads</strong>. Complete standard models of renewable and storage plants, such as WT4 wind turbines and PV or battery current sources, appear under <strong>Devices</strong>.</p>
+<p>To add an element, drag it onto the canvas or double-click it; a double-click places it in the centre of the visible area. Use the search field at the top of the pane, or press <strong>Ctrl+F</strong>, to filter the library by name or description. Hover over an item to read its description.</p>
+</section>
+<section id="working-on-the-canvas">
+<h3>Working on the canvas<a class="headerlink" href="#working-on-the-canvas" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Connect blocks</strong> by dragging from an output port to a compatible input port.</p></li>
+<li><p><strong>Select several blocks</strong> by holding <strong>Ctrl</strong> and dragging a selection rectangle from an empty area of the canvas.</p></li>
+<li><p><strong>Copy and paste</strong> selected blocks with <strong>Ctrl+C</strong> and <strong>Ctrl+V</strong>. Pasted blocks are independent copies; wires are not copied.</p></li>
+<li><p><strong>Delete</strong> selected blocks or wires with the <strong>Delete</strong> key.</p></li>
+<li><p><strong>Move the view</strong> by dragging an empty area of the canvas, or by dragging with the middle mouse button.</p></li>
+<li><p><strong>Zoom</strong> with the mouse wheel.</p></li>
+</ul>
+<p>Right-click an element to open its context menu:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Element</p></th>
+<th class="head"><p>Available actions</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Block</p></td>
+<td><p><strong>Properties</strong>, <strong>Open internals</strong>, <strong>Block info</strong>, <strong>Remove</strong>, <strong>Change Color</strong>, <strong>Change Name</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Measurements or Interconnection out</p></td>
+<td><p><strong>Edit</strong>, <strong>Remove</strong>, <strong>Change Color</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Signal pair tag</p></td>
+<td><p><strong>Remove</strong>, <strong>Duplicate</strong> (To tag only), <strong>Change Color</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Wire</p></td>
+<td><p><strong>Add to plot…</strong>, <strong>Remove</strong>, <strong>Change Color</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Grid connection variable</p></td>
+<td><p><strong>Change Variable Name</strong></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Block info</strong> opens the online reference page of the block, when one exists. <strong>Add to plot…</strong> adds the signal carried by the wire to a plot group of the <strong>Plots</strong> page.</p>
+<p><img alt="Block context menu" src="../_images/editor_block_context_menu.png" /></p>
+</section>
+<section id="navigating-composite-blocks">
+<h3>Navigating composite blocks<a class="headerlink" href="#navigating-composite-blocks" title="Link to this heading"></a></h3>
+<p>Many blocks contain other blocks. To open the internal diagram of a block, <strong>Ctrl+click</strong> it, or right-click it and choose <strong>Open internals</strong>. A breadcrumb at the top of the editor shows the current position in the hierarchy; click any of its levels to go back.</p>
+<p>Some blocks are defined only by equations and have no internal diagram. When one of these blocks is opened, VeraGrid asks for confirmation before generating a diagram of elementary operation blocks from its equations. The behaviour of the model does not change, but the original organization and formatting of the equations are lost, and the operation cannot be undone in the current editing session.</p>
+<p><img alt="Confirmation before generating an internal diagram" src="../_images/editor_generate_internal_diagram.png" /></p>
+</section>
+<section id="tools">
+<h3>Tools<a class="headerlink" href="#tools" title="Link to this heading"></a></h3>
+<p>The <strong>Tools</strong> branch of the library contains elements that help organize and connect a model rather than describe a physical or control function.</p>
+<section id="signal-pair">
+<h4>Signal pair<a class="headerlink" href="#signal-pair" title="Link to this heading"></a></h4>
+<p>A signal pair consists of two tags: a <strong>From</strong> tag and a <strong>To</strong> tag. Connect a signal to the From tag, and it becomes available at the To tag without drawing a wire across the diagram. This keeps large diagrams readable.</p>
+<p>When a signal pair is added, both tags are placed on the canvas with the same number. To use the same signal in several places, right-click the To tag and choose <strong>Duplicate</strong>: every copy of the To tag delivers the signal of the same From tag.</p>
+<p><img alt="Signal pair with a duplicated To tag" src="../_images/editor_signal_pair.png" /></p>
+</section>
+<section id="measurements">
+<h4>Measurements<a class="headerlink" href="#measurements" title="Link to this heading"></a></h4>
+<p>A Measurements block makes network quantities available inside the model, for example the voltage magnitude and angle of a bus or the active and reactive power injected by the device.</p>
+<p>Double-click the block, or choose <strong>Edit</strong> in its context menu, to configure it:</p>
+<ol class="arabic simple">
+<li><p>Select the bus to measure.</p></li>
+<li><p>Tick the quantities to expose. The dialog shows whether each quantity is an input or an output of the block and describes it.</p></li>
+<li><p>Accept the dialog.</p></li>
+</ol>
+<p>The block shows the name of the measured bus, so it is always clear where each signal comes from. To change the configuration of a block that is already connected, remove its wires first.</p>
+<p><img alt="Measurements configuration dialog" src="../_images/editor_measurements_dialog.png" /></p>
+</section>
+<section id="generic-device">
+<h4>Generic device<a class="headerlink" href="#generic-device" title="Link to this heading"></a></h4>
+<p>A Generic device is an empty block with a configurable number of inputs and outputs. Use it to write a custom model directly in equations, or as a container in which to build a sub-diagram.</p>
+<p>Open its properties to set the number of inputs and outputs and the block name, and then write its equations in the <strong>DAE model</strong> page. To build its content graphically instead, open its internal diagram with <strong>Ctrl+click</strong>.</p>
+</section>
+<section id="interconnection-in-and-interconnection-out">
+<h4>Interconnection in and Interconnection out<a class="headerlink" href="#interconnection-in-and-interconnection-out" title="Link to this heading"></a></h4>
+<p>Interconnections allow one device’s model to use signals produced in another device’s model, for example to send a reference from a plant controller to several converters. They are available in the RMS editor.</p>
+<ul class="simple">
+<li><p><strong>Interconnection in</strong> publishes signals. Place it in the model that produces the signals and connect them to its inputs. The number of inputs can be changed in the block properties.</p></li>
+<li><p><strong>Interconnection out</strong> receives signals. Place it in the model that needs them, double-click it, choose the source device with <strong>Select source device…</strong>, and tick the published signals to use. Each selected signal becomes an output of the block.</p></li>
+</ul>
+<p>Only devices with an RMS model, other than the device being edited, can be selected as a source. To change the configuration of an Interconnection out block that is already connected, remove its wires first.</p>
+<p><img alt="Interconnection out configuration" src="../_images/editor_interconnection_out.png" /></p>
+</section>
+</section>
 <section id="block-properties">
 <h3>Block properties<a class="headerlink" href="#block-properties" title="Link to this heading"></a></h3>
-<p>Open a block’s properties to inspect or edit these areas:</p>
+<p>Double-click a block, or choose <strong>Properties</strong> in its context menu, to inspect or edit these areas:</p>
 <ul class="simple">
 <li><p><strong>General options</strong>: identity, ports, variables, parameters, and operating-point bindings.</p></li>
 <li><p><strong>DAE model</strong>: state, algebraic, and derivative variables; state and algebraic equations; initialization equations; and equation ownership.</p></li>
@@ -184,11 +344,240 @@
 <li><p><strong>Special settings</strong>: block-specific configuration when the model requires it.</p></li>
 </ul>
 <p>The DAE model can also be rendered as code, LaTeX, or PDF for inspection. The current authoring fields are <code class="docutils literal notranslate"><span class="pre">state_vars</span></code>, <code class="docutils literal notranslate"><span class="pre">algebraic_vars</span></code>, <code class="docutils literal notranslate"><span class="pre">diff_vars</span></code>, <code class="docutils literal notranslate"><span class="pre">state_eqs</span></code>, <code class="docutils literal notranslate"><span class="pre">algebraic_eqs</span></code>, <code class="docutils literal notranslate"><span class="pre">init_eqs</span></code>, and <code class="docutils literal notranslate"><span class="pre">diff_init_eqs</span></code>.</p>
+<p>Blocks from the <strong>Basic</strong> branch and <strong>Procedural logic</strong> blocks have predefined behaviour. Their equations are shown in grey in the <strong>DAE model</strong> page and can be inspected but not edited, because changing them would alter the meaning of the block. Their parameters and structural settings, such as the number of inputs of a sum, remain editable in <strong>General options</strong>. The tags of signal pairs and the grid connection blocks are managed by the editor and have no editable equations either.</p>
+<p><img alt="Read-only DAE model of a basic block" src="../_images/editor_basic_block_read_only.png" /></p>
 </section>
 <section id="apply-and-save">
 <h3>Apply and save<a class="headerlink" href="#apply-and-save" title="Link to this heading"></a></h3>
-<p>The editor works on an isolated copy so partially edited equations do not immediately alter the circuit model. Use the validation action first, review the reported diagnostics, and then apply or save the model to the device. Closing a dirty tab without applying its changes discards that working copy.</p>
+<p>The editor works on an isolated copy so partially edited equations do not immediately alter the circuit model. Use <strong>Validate</strong> first, review the reported diagnostics, and then press <strong>Save</strong> to apply the model to the device. When a tab with unapplied changes is closed, VeraGrid asks for confirmation before discarding the working copy.</p>
 <p>After saving a model, refresh the Events, Comparison, or Plots page if it was already open. Those pages resolve variables and parameters from the saved circuit model.</p>
+</section>
+</section>
+<section id="reusable-user-templates-vgblock">
+<h2>Reusable user templates (<code class="docutils literal notranslate"><span class="pre">.vgblock</span></code>)<a class="headerlink" href="#reusable-user-templates-vgblock" title="Link to this heading"></a></h2>
+<p>Part of a model built in the editor can be exported as a reusable <strong>user template</strong> and imported later into any project. A typical use is to build a controller, a measurement chain, or a complete device model once and reuse it across several devices or projects instead of rebuilding it block by block.</p>
+<p>A user template is a regular RMS or EMT model template marked as user defined. It is stored in a <code class="docutils literal notranslate"><span class="pre">.vgblock</span></code> file: a VeraGrid archive that contains a single template and no network. The file keeps everything needed to reuse the model: blocks, parameters, equations, initialization, runtime logic, and diagram layout.</p>
+<section id="exporting-a-template-from-the-editor">
+<h3>Exporting a template from the editor<a class="headerlink" href="#exporting-a-template-from-the-editor" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Open the RMS or EMT editor that contains the blocks to reuse.</p></li>
+<li><p>Select the blocks on the canvas. Click a block, or hold <strong>Ctrl</strong> and drag a selection rectangle from an empty part of the canvas to select several. (Ctrl+click on a block opens it instead of selecting it.)</p></li>
+<li><p>Press <strong>Export selected models</strong> in the editor toolbar.</p></li>
+<li><p>In the <strong>Export Symbolic Template</strong> dialog, choose the <strong>Device type</strong> and optionally write a <strong>Comment</strong> describing the model, then press <strong>Export</strong>.</p></li>
+<li><p>Choose the destination file. The file name, without the <code class="docutils literal notranslate"><span class="pre">.vgblock</span></code> extension, becomes the template name shown in the library.</p></li>
+</ol>
+<p><img alt="Export Symbolic Template dialog" src="../_images/vgblock_export_dialog.png" /></p>
+<p>The exported template belongs to the domain of the editor it was exported from: an RMS editor produces an RMS template and an EMT editor produces an EMT template.</p>
+<section id="what-is-included">
+<h4>What is included<a class="headerlink" href="#what-is-included" title="Link to this heading"></a></h4>
+<p>The selected blocks are placed inside one new composite parent block, which is the template root. VeraGrid applies these rules:</p>
+<ul class="simple">
+<li><p>Every selected block is exported with its complete child hierarchy, parameters, equations, initialization, runtime logic, and internal diagram.</p></li>
+<li><p>Wires between two selected blocks are kept as internal connections. Wires to blocks outside the selection are dropped.</p></li>
+<li><p><strong>Signal pairs</strong> (From/To tags) are completed automatically. If a selected block feeds a From tag, or a To tag feeds a selected block, the tags needed by that pair are exported as well.</p></li>
+<li><p>The device’s grid connection blocks, <strong>Measurements</strong> blocks, and <strong>Interconnection</strong> blocks cannot be exported as blocks; they are part of the device or network context, not of the reusable model. Arrows and tags selected on their own are ignored.</p></li>
+<li><p>The canvas positions are exported as they appear on screen, so the template keeps its layout when opened again.</p></li>
+</ul>
+</section>
+<section id="how-the-template-interface-is-built">
+<h4>How the template interface is built<a class="headerlink" href="#how-the-template-interface-is-built" title="Link to this heading"></a></h4>
+<p>The ports of the exported parent are derived from the selection:</p>
+<ul class="simple">
+<li><p><strong>Generic selection</strong> (any nested editor, or a root editor without grid connection blocks): every input port that is not wired inside the selection becomes a template input, and every output port that is not wired inside the selection becomes a template output.</p></li>
+<li><p><strong>Device-level selection</strong> (the top level of a device model that contains grid connection or measurement blocks): the template keeps the inputs of the device and its links to the network quantities, so it can later be assigned to a device of the same kind. Every free output of the selection is exposed, including controller signals that were not connected to the device output block.</p></li>
+</ul>
+<p>A signal routed through a signal pair appears only once in the template, as the output of its To tag.</p>
+</section>
+<section id="device-type">
+<h4>Device type<a class="headerlink" href="#device-type" title="Link to this heading"></a></h4>
+<p>The <strong>Device type</strong> list depends on the interface of the exported block:</p>
+<ul class="simple">
+<li><p>If the template has no physical network boundary (no power-flow mappings and no ports referencing network quantities), only <strong>Non-device</strong> is offered. This is the normal case for controllers and other computational components.</p></li>
+<li><p>If the template exposes a network boundary, a compatible device family (load, generator, line, VSC, and so on) can also be chosen. The editor’s current device family is pre-selected when it is valid.</p></li>
+</ul>
+<p>A <strong>Non-device</strong> template is available only from the dynamic library. A template with a device type is also offered when choosing the RMS or EMT template of a compatible device.</p>
+</section>
+</section>
+<section id="importing-templates">
+<h3>Importing templates<a class="headerlink" href="#importing-templates" title="Link to this heading"></a></h3>
+<p>Templates are imported into the open project from the main window:</p>
+<ol class="arabic">
+<li><p>Go to <strong>File → Import data → Symbolic blocks…</strong>.</p></li>
+<li><p>Press <strong>Browse…</strong> and select a source file:</p>
+<ul class="simple">
+<li><p>a <code class="docutils literal notranslate"><span class="pre">.vgblock</span></code> archive, which must contain exactly one template; or</p></li>
+<li><p>a <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> project, whose RMS and EMT templates are all listed for import.</p></li>
+</ul>
+</li>
+<li><p>Review the table. Each row is one template and can be edited before import:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Domain</p></td>
+<td><p>RMS or EMT template classification</p></td>
+</tr>
+<tr class="row-odd"><td><p>Name</p></td>
+<td><p>Name shown in the dynamic library; it cannot be empty</p></td>
+</tr>
+<tr class="row-even"><td><p>Device type</p></td>
+<td><p><strong>Non-device</strong> or the compatible device family</p></td>
+</tr>
+<tr class="row-odd"><td><p>Comment</p></td>
+<td><p>Free description stored with the template</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><p>Check the summary of RMS and EMT templates to be imported and press <strong>Import</strong>.</p></li>
+</ol>
+<p><img alt="Symbolic Block Template Editor with templates ready to import" src="../_images/vgblock_import_dialog.png" /></p>
+<p>Nothing is added to the project until <strong>Import</strong> is pressed, so the dialog can be cancelled safely at any time. Each imported template is an independent copy: later changes to the source file do not affect the project. Imported templates are always marked as user defined, including templates taken from a <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> project.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">.vgblock</span></code> file is rejected if it contains more or fewer than one template, any network device, or any network diagram. Problems found while reading the file are shown in a log dialog.</p>
+<section id="changing-the-domain">
+<h4>Changing the domain<a class="headerlink" href="#changing-the-domain" title="Link to this heading"></a></h4>
+<p>The <strong>Domain</strong> column can switch a template between RMS and EMT. VeraGrid asks for confirmation because this changes only the template classification: the equations, variables, and network interface are <strong>not</strong> adapted. RMS phasor connections are not equivalent to EMT instantaneous three-phase ABC connections, so use this conversion only for domain-independent blocks such as controllers, filters, or limiters.</p>
+<p><img alt="Confirmation before changing the template domain" src="../_images/vgblock_domain_change.png" /></p>
+</section>
+</section>
+<section id="using-user-templates">
+<h3>Using user templates<a class="headerlink" href="#using-user-templates" title="Link to this heading"></a></h3>
+<p>After an import, the library of every open editor of the project is refreshed. User templates appear under <strong>Templates → User templates</strong>, separated from the other project templates listed under <strong>Templates → Available</strong>. RMS templates appear in RMS editors and EMT templates in EMT editors.</p>
+<p><img alt="User templates in the editor library" src="../_images/vgblock_user_templates_library.png" /></p>
+<p>Drag a user template onto the canvas to insert it. Every insertion is an independent copy of the template, so editing it does not change the template or other copies. The inserted block is a composite block: <strong>Ctrl+click</strong> it to open its internal diagram, then connect its ports to the surrounding model as with any other block.</p>
+<p>Imported templates belong to the circuit and are saved with the <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> project. They can therefore be exported again from another project through a <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> import.</p>
+</section>
+<section id="exporting-and-importing-from-scripts">
+<h3>Exporting and importing from scripts<a class="headerlink" href="#exporting-and-importing-from-scripts" title="Link to this heading"></a></h3>
+<p>The same functions are used by the GUI and are available from Python:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.emt_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmtModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.multi_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiCircuit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeviceType</span><span class="p">,</span> <span class="n">DynamicSimulationMode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.veragrid</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">convert_symbolic_template_domain</span><span class="p">,</span>
+    <span class="n">export_user_symbolic_template</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.veragrid.symbolic_template_import_driver</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">SymbolicTemplateCircuitImportDriver</span><span class="p">,</span>
+    <span class="n">UserSymbolicTemplateImportDriver</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.load_characteristics.load1_rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_load1_rms_template</span>
+
+<span class="c1"># 1. Build a template in a source circuit and export it.</span>
+<span class="n">source_circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span> <span class="o">=</span> <span class="n">MultiCircuit</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Template source"</span><span class="p">)</span>
+<span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">get_load1_rms_template</span><span class="p">(</span>
+    <span class="n">var_factory</span><span class="o">=</span><span class="n">source_circuit</span><span class="o">.</span><span class="n">var_factory</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"Reusable load model"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">template</span><span class="o">.</span><span class="n">tpe</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">LoadDevice</span>
+<span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="s2">"Voltage-dependent load model"</span>
+<span class="n">source_circuit</span><span class="o">.</span><span class="n">add_rms_model</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">template</span><span class="p">)</span>
+
+<span class="n">export_user_symbolic_template</span><span class="p">(</span>
+    <span class="n">file_name</span><span class="o">=</span><span class="s2">"reusable_load_model.vgblock"</span><span class="p">,</span>
+    <span class="n">template</span><span class="o">=</span><span class="n">template</span><span class="p">,</span>
+    <span class="n">source_var_factory</span><span class="o">=</span><span class="n">source_circuit</span><span class="o">.</span><span class="n">var_factory</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># 2. Import the archive into another circuit.</span>
+<span class="n">target_circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span> <span class="o">=</span> <span class="n">MultiCircuit</span><span class="p">()</span>
+<span class="n">driver</span><span class="p">:</span> <span class="n">UserSymbolicTemplateImportDriver</span> <span class="o">=</span> <span class="n">UserSymbolicTemplateImportDriver</span><span class="p">(</span>
+    <span class="n">file_name</span><span class="o">=</span><span class="s2">"reusable_load_model.vgblock"</span><span class="p">,</span>
+    <span class="n">circuit</span><span class="o">=</span><span class="n">target_circuit</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">imported</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span><span class="p">]</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">driver</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">has_logs</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">driver</span><span class="o">.</span><span class="n">logger</span><span class="p">)</span>
+
+<span class="c1"># 3. Copy templates from a loaded circuit, optionally changing their domain.</span>
+<span class="n">emt_wrapper</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span> <span class="o">=</span> <span class="n">convert_symbolic_template_domain</span><span class="p">(</span>
+    <span class="n">template</span><span class="o">=</span><span class="n">template</span><span class="p">,</span>
+    <span class="n">target_mode</span><span class="o">=</span><span class="n">DynamicSimulationMode</span><span class="o">.</span><span class="n">EMT</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">emt_wrapper</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"Reusable EMT controller"</span>
+<span class="n">copy_driver</span><span class="p">:</span> <span class="n">SymbolicTemplateCircuitImportDriver</span> <span class="o">=</span> <span class="n">SymbolicTemplateCircuitImportDriver</span><span class="p">(</span>
+    <span class="n">source_circuit</span><span class="o">=</span><span class="n">source_circuit</span><span class="p">,</span>
+    <span class="n">target_circuit</span><span class="o">=</span><span class="n">target_circuit</span><span class="p">,</span>
+    <span class="n">source_templates</span><span class="o">=</span><span class="nb">list</span><span class="p">((</span><span class="n">emt_wrapper</span><span class="p">,)),</span>
+<span class="p">)</span>
+<span class="n">copied</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span><span class="p">]</span> <span class="o">=</span> <span class="n">copy_driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">export_user_symbolic_template</span></code> copies the block into the archive, so the source model is not modified. Both import drivers record problems in <code class="docutils literal notranslate"><span class="pre">driver.logger</span></code> instead of raising exceptions. If <code class="docutils literal notranslate"><span class="pre">source_templates</span></code> is omitted, <code class="docutils literal notranslate"><span class="pre">SymbolicTemplateCircuitImportDriver</span></code> copies every RMS and EMT template of the source circuit. As in the GUI, <code class="docutils literal notranslate"><span class="pre">convert_symbolic_template_domain</span></code> changes only the template wrapper and does not adapt the equations.</p>
+</section>
+<section id="limitations">
+<h3>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">.vgblock</span></code> extension is not a project format. Use <strong>File → Import data → Symbolic blocks…</strong>, not <strong>Open</strong>, to load it.</p></li>
+<li><p>The graphical importer accepts one template per <code class="docutils literal notranslate"><span class="pre">.vgblock</span></code> file. To transfer several templates at once, import them from a <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> project.</p></li>
+<li><p>FMU templates are not exported or imported through <code class="docutils literal notranslate"><span class="pre">.vgblock</span></code>. Use the <a class="reference internal" href="fmu.html"><span class="std std-doc">FMU</span></a> workflow instead.</p></li>
+</ul>
+</section>
+</section>
+<section id="importing-dynamic-models-from-other-sources">
+<h2>Importing dynamic models from other sources<a class="headerlink" href="#importing-dynamic-models-from-other-sources" title="Link to this heading"></a></h2>
+<p>Besides user templates, the <strong>File → Import data</strong> menu accepts two kinds of externally supplied dynamic models. Both are added to the project as RMS or EMT templates and appear in the editor library, so they are used like any other template.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Menu entry</p></th>
+<th class="head"><p>Source</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Symbolic blocks…</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.vgblock</span></code> or <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> file</p></td>
+<td><p>User templates. See <a class="reference internal" href="#reusable-user-templates-vgblock">Reusable user templates</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>FMU</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.fmu</span></code> archive</p></td>
+<td><p>One FMU template</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Native library (IEEE/CIGRE or IEC ESE)…</strong></p></td>
+<td><p>Manufacturer <code class="docutils literal notranslate"><span class="pre">.dll</span></code> or <code class="docutils literal notranslate"><span class="pre">.so</span></code> library</p></td>
+<td><p>One or more RMS and EMT templates linked to the library</p></td>
+</tr>
+</tbody>
+</table>
+<section id="fmu">
+<h3>FMU<a class="headerlink" href="#fmu" title="Link to this heading"></a></h3>
+<p><strong>File → Import data → FMU</strong> opens the <strong>FMU Template Editor</strong>:</p>
+<ol class="arabic simple">
+<li><p>Press <strong>Browse…</strong> and select the <code class="docutils literal notranslate"><span class="pre">.fmu</span></code> archive. The <strong>Metadata</strong> area shows the content of the FMU, and the <strong>Name</strong> is filled in from the model name.</p></li>
+<li><p>Choose the <strong>Device type</strong> to which the model can be assigned.</p></li>
+<li><p>Choose the <strong>Domain</strong>, RMS or EMT.</p></li>
+<li><p>Choose the FMI <strong>Mode</strong>: <strong>CoSimulation</strong> or <strong>ModelExchange</strong>.</p></li>
+<li><p>Press <strong>OK</strong>.</p></li>
+</ol>
+<p>The template is created only when the configuration is valid; cancelling the dialog leaves the project unchanged. For creating, validating, and attaching FMUs from Python, see <a class="reference internal" href="fmu.html"><span class="std std-doc">Functional Mock-up Units</span></a>.</p>
+</section>
+<section id="manufacturer-native-libraries">
+<h3>Manufacturer native libraries<a class="headerlink" href="#manufacturer-native-libraries" title="Link to this heading"></a></h3>
+<p>Manufacturers often deliver their dynamic models as compiled libraries that follow the IEEE/CIGRE or IEC ESE interface. <strong>File → Import data → Native library (IEEE/CIGRE or IEC ESE)…</strong> opens the <strong>Import manufacturer native model</strong> dialog:</p>
+<ol class="arabic simple">
+<li><p>In <strong>Manufacturer binary</strong>, press <strong>Browse…</strong> and select the library supplied by the manufacturer.</p></li>
+<li><p>Select the <strong>Manufacturer interface</strong>:</p>
+<ul class="simple">
+<li><p><strong>IEEE/CIGRE 1.1.0.0</strong>;</p></li>
+<li><p><strong>IEEE/CIGRE 1.0.0.0 (legacy)</strong>;</p></li>
+<li><p><strong>IEC ESE (internal solver)</strong>.</p></li>
+</ul>
+</li>
+<li><p>Select the <strong>Platform variant</strong> of the library: <strong>Windows x64 (.dll)</strong>, <strong>Windows x86 (.dll)</strong>, or <strong>Linux x64 (.so)</strong>.</p></li>
+<li><p>Tick the manufacturer declarations. They are part of the manufacturer’s delivery and must be confirmed before the library can be qualified:</p>
+<ul class="simple">
+<li><p>the library performs no late native loading (required for every interface);</p></li>
+<li><p>all mutable model state is owned by each instance (required for IEEE/CIGRE 1.1.0.0 only).</p></li>
+</ul>
+</li>
+<li><p>Press <strong>Inspect and import</strong>.</p></li>
+</ol>
+<p>VeraGrid checks the library in an isolated process before adding anything to the project, so a faulty library cannot affect the open session. The status area reports the progress and any problem found. When the check succeeds, a summary lists the RMS and EMT templates that have been created.</p>
+<p>The first time a Windows x64 or Linux library is imported, VeraGrid may ask for the folder of a local LLVM installation (and, on Windows, for the MinGW/UCRT support folder). This choice is remembered for later imports.</p>
 </section>
 </section>
 <section id="events-page">

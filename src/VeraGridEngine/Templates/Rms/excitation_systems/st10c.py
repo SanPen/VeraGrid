@@ -11,8 +11,8 @@ import math
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
-from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _esst3a_fex
-from VeraGridEngine.Templates.Rms.excitation_systems.ac9c_rectifier_supply import _ac9c_fex_value
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import esst3a_fex
+from VeraGridEngine.Templates.Rms.excitation_systems.ac9c_rectifier_supply import ac9c_fex_value
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 from VeraGridEngine.enumerations import DeviceType
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
@@ -190,7 +190,7 @@ def build_st10c_template(
     loading_initial: float = selected.kc * field_current0 / max(source_initial, 1e-9)
     supply_initial: float = min(
         selected.vbmax,
-        source_initial * _ac9c_fex_value(loading_initial),
+        source_initial * ac9c_fex_value(loading_initial),
     )
     if supply_initial <= 0.0:
         raise ValueError('ST10C terminal source cannot support the initial field voltage')
@@ -205,7 +205,7 @@ def build_st10c_template(
         'AvailableFieldSupply',
         sym.min(
             vbmax,
-            source_magnitude * _esst3a_fex(
+            source_magnitude * esst3a_fex(
                 sym.safe_divide(kc * field_current, source_magnitude, Const(1.0)),
             ),
         ),

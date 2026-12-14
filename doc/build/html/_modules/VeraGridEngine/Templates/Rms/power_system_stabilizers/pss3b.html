@@ -1,0 +1,277 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.power_system_stabilizers.pss3b &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.power_system_stabilizers.pss3b</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.power_system_stabilizers.pss3b</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Dual-measurement supplementary damping with optional washouts and two quadratic phase compensators.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.power_system_stabilizers.ieeest</span><span class="w"> </span><span class="kn">import</span> <span class="n">polynomial_measurement_filter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Const</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="QuadraticDualStabilizerParameters">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.power_system_stabilizers.html#VeraGridEngine.Templates.Rms.power_system_stabilizers.pss3b.QuadraticDualStabilizerParameters">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">QuadraticDualStabilizerParameters</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Physical measurement gains, optional lags/washouts and quadratic phase coefficients.&quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;gains&#39;</span><span class="p">,</span><span class="s1">&#39;transducer_times&#39;</span><span class="p">,</span><span class="s1">&#39;washout_times&#39;</span><span class="p">,</span><span class="s1">&#39;coefficients&#39;</span><span class="p">,</span><span class="s1">&#39;upper&#39;</span><span class="p">,</span><span class="s1">&#39;lower&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gains</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.</span><span class="p">,</span><span class="o">-</span><span class="mf">.5</span><span class="p">),</span>
+                 <span class="n">transducer_times</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">.02</span><span class="p">,</span><span class="mf">.03</span><span class="p">),</span>
+                 <span class="n">washout_times</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">10.</span><span class="p">,</span><span class="mf">12.</span><span class="p">,</span><span class="mf">0.</span><span class="p">),</span>
+                 <span class="n">coefficients</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.01</span><span class="p">,</span><span class="mf">.2</span><span class="p">,</span><span class="mf">.02</span><span class="p">,</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.01</span><span class="p">,</span><span class="mf">.2</span><span class="p">,</span><span class="mf">.02</span><span class="p">),</span>
+                 <span class="n">upper</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.1</span><span class="p">,</span> <span class="n">lower</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">.1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store physical controller coefficients; construction validates their domains.</span>
+
+<span class="sd">        :param gains: Two finite nonzero measurement gains, allowing opposite signs.</span>
+<span class="sd">        :param transducer_times: Nonnegative measurement lag times in seconds.</span>
+<span class="sd">        :param washout_times: Two channel washouts and one common washout in seconds; zero bypasses.</span>
+<span class="sd">        :param coefficients: A1..A8 defining two quadratic numerator/denominator pairs.</span>
+<span class="sd">        :param upper: Upper supplementary-voltage capability.</span>
+<span class="sd">        :param lower: Lower supplementary-voltage capability.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gains</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">gains</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">transducer_times</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">transducer_times</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">washout_times</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">washout_times</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">coefficients</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">coefficients</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">upper</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">upper</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lower</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">lower</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_quadratic_stabilizer_channel</span><span class="p">(</span><span class="n">c</span><span class="p">:</span> <span class="n">ControlRealization</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">signal</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+                                  <span class="n">gain_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">lag_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">washout_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Var</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Realize one measurement path with its own physical gain and optional dynamic memories.</span>
+
+<span class="sd">    :param c: Owning physical controller graph.</span>
+<span class="sd">    :param index: One-based channel index for signal/coefficient names.</span>
+<span class="sd">    :param signal: Host-scaled measured input and equilibrium seed.</span>
+<span class="sd">    :param gain_value: Nonzero physical input gain.</span>
+<span class="sd">    :param lag_value: Nonnegative transducer time in seconds.</span>
+<span class="sd">    :param washout_value: Nonnegative washout time in seconds; zero bypasses.</span>
+<span class="sd">    :return: Conditioned signal with an exact operating-point initializer.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+    <span class="n">gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KS&#39;</span><span class="o">+</span><span class="n">suffix</span><span class="p">,</span><span class="n">gain_value</span><span class="p">)</span>
+    <span class="n">lag</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;T&#39;</span><span class="o">+</span><span class="n">suffix</span><span class="p">,</span><span class="n">lag_value</span><span class="p">)</span>
+    <span class="n">washout</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TW&#39;</span><span class="o">+</span><span class="n">suffix</span><span class="p">,</span><span class="n">washout_value</span><span class="p">)</span>
+    <span class="n">measured</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="s1">&#39;Measured&#39;</span><span class="o">+</span><span class="n">suffix</span><span class="o">+</span><span class="s1">&#39;Pu&#39;</span><span class="p">,</span><span class="n">gain</span><span class="o">*</span><span class="n">signal</span><span class="p">,</span><span class="n">lag</span><span class="p">,</span><span class="n">lag_value</span><span class="p">,</span><span class="n">gain</span><span class="o">*</span><span class="n">signal</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">washout_value</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">c</span><span class="o">.</span><span class="n">washout</span><span class="p">(</span><span class="s1">&#39;Washout&#39;</span><span class="o">+</span><span class="n">suffix</span><span class="o">+</span><span class="s1">&#39;Pu&#39;</span><span class="p">,</span><span class="n">measured</span><span class="p">,</span><span class="n">washout</span><span class="p">,</span><span class="n">washout_value</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">),</span><span class="n">measured</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">c</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;Washout&#39;</span><span class="o">+</span><span class="n">suffix</span><span class="o">+</span><span class="s1">&#39;Pu&#39;</span><span class="p">,</span><span class="n">measured</span><span class="p">,</span><span class="n">measured</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="build_pss3b_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.power_system_stabilizers.html#VeraGridEngine.Templates.Rms.power_system_stabilizers.pss3b.build_pss3b_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_pss3b_template</span><span class="p">(</span><span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                          <span class="n">parameters</span><span class="p">:</span> <span class="n">QuadraticDualStabilizerParameters</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build dual-input damping with independently conditioned measurements and quadratic phase shaping.</span>
+
+<span class="sd">    Each selected measurement passes through its own signed gain, transducer</span>
+<span class="sd">    lag and washout. Their sum passes through an optional common washout and</span>
+<span class="sd">    the two phase compensators</span>
+<span class="sd">    ``(1+A1*s+A2*s**2)/(1+A3*s+A4*s**2)`` and</span>
+<span class="sd">    ``(1+A5*s+A6*s**2)/(1+A7*s+A8*s**2)``. Supplementary-voltage limits act only</span>
+<span class="sd">    after these stages. Filter memories keep responding while output is clipped.</span>
+<span class="sd">    Unlike a factored real-pole approximation, the polynomial realization handles</span>
+<span class="sd">    repeated and complex poles without discarding numerator feedthrough.</span>
+
+<span class="sd">    Inputs are two host-selected, host-scaled measurements; output is per-unit</span>
+<span class="sd">    supplementary excitation voltage. There is no implicit shaft-speed reference,</span>
+<span class="sd">    electrical power-base conversion, remote-bus selection or voltage supervisor</span>
+<span class="sd">    inside the physical controller. Those connections belong to the host.</span>
+<span class="sd">    All transducer/washout times are seconds. Polynomial first/second coefficients</span>
+<span class="sd">    have units of seconds/seconds squared respectively.</span>
+
+<span class="sd">    Zero transducer or washout time produces an exact bypass. Constant-input</span>
+<span class="sd">    initialization follows each active or bypassed path, including nonzero</span>
+<span class="sd">    steady signals when every washout is bypassed. Proper zero coefficients</span>
+<span class="sd">    reduce polynomial state order exactly; improper differentiators are rejected.</span>
+<span class="sd">    Nine states exist with all lags/washouts active and quadratic denominators.</span>
+<span class="sd">    This construction has no electrical-power enable/disable hysteresis.</span>
+
+<span class="sd">    :param vf: Shared native symbolic variable factory.</span>
+<span class="sd">    :param name: Optional unique instance label.</span>
+<span class="sd">    :param parameters: Physical channel, washout, phase and limiter coefficients.</span>
+<span class="sd">    :return: Native dual-input supplementary-voltage controller.</span>
+<span class="sd">    :raises ValueError: Invalid domains, nonfinite coefficients or improper polynomial stages.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">p</span><span class="p">:</span> <span class="n">QuadraticDualStabilizerParameters</span> <span class="o">=</span> <span class="n">QuadraticDualStabilizerParameters</span><span class="p">()</span> <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">parameters</span>
+    <span class="n">groups</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span><span class="o">...</span><span class="p">],</span><span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">gains</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">transducer_times</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">coefficients</span><span class="p">,(</span><span class="n">p</span><span class="o">.</span><span class="n">upper</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">lower</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">groups</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">group</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Quadratic dual-input stabilizer coefficients must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">transducer_times</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">lower</span> <span class="o">&gt;=</span> <span class="n">p</span><span class="o">.</span><span class="n">upper</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Dual-input stabilizer times and voltage limits are invalid&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">p</span><span class="o">.</span><span class="n">gains</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">gains</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Both quadratic dual-input measurement gains must be nonzero&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">c</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vf</span><span class="p">,</span><span class="s1">&#39;PSS3B&#39;</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">signal1</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;Signal1Pu&#39;</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+    <span class="n">signal2</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;Signal2Pu&#39;</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+    <span class="n">first</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">_quadratic_stabilizer_channel</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="n">signal1</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">gains</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">p</span><span class="o">.</span><span class="n">transducer_times</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">second</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">_quadratic_stabilizer_channel</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="n">signal2</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">gains</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="n">p</span><span class="o">.</span><span class="n">transducer_times</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">combined</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;CombinedPu&#39;</span><span class="p">,</span><span class="n">first</span><span class="o">+</span><span class="n">second</span><span class="p">,</span><span class="n">first</span><span class="o">+</span><span class="n">second</span><span class="p">)</span>
+    <span class="n">common_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TW3&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+    <span class="n">common</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">common</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">washout</span><span class="p">(</span><span class="s1">&#39;CommonWashoutPu&#39;</span><span class="p">,</span><span class="n">combined</span><span class="p">,</span><span class="n">common_time</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">washout_times</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">),</span><span class="n">combined</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">common</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;CommonWashoutPu&#39;</span><span class="p">,</span><span class="n">combined</span><span class="p">,</span><span class="n">combined</span><span class="p">)</span>
+    <span class="n">a</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">coefficients</span>
+    <span class="n">phase1</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">polynomial_measurement_filter</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="n">common</span><span class="p">,(</span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="n">a</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span><span class="s1">&#39;First&#39;</span><span class="p">)</span>
+    <span class="n">phase2</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">polynomial_measurement_filter</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="n">phase1</span><span class="p">,(</span><span class="n">a</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span><span class="n">a</span><span class="p">[</span><span class="mi">7</span><span class="p">],</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="n">a</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span><span class="n">a</span><span class="p">[</span><span class="mi">5</span><span class="p">]),</span><span class="s1">&#39;Second&#39;</span><span class="p">)</span>
+    <span class="n">upper</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VSTMAX&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">upper</span><span class="p">)</span>
+    <span class="n">lower</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VSTMIN&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">lower</span><span class="p">)</span>
+    <span class="n">output_initial</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">phase2</span><span class="p">,</span><span class="n">lower</span><span class="p">,</span><span class="n">upper</span><span class="p">)</span>
+    <span class="n">output</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;VsPu&#39;</span><span class="p">,</span><span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">phase2</span><span class="p">,</span><span class="n">lower</span><span class="p">,</span><span class="n">upper</span><span class="p">),</span><span class="n">output_initial</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">c</span><span class="o">.</span><span class="n">finish</span><span class="p">((</span><span class="n">output</span><span class="p">,),</span><span class="s1">&#39;Dual-input damping with optional washouts and two exact quadratic phase compensators&#39;</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

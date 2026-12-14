@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import SiennaCostCurve
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import parse_sienna_cost_curve
+from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import sienna_cost_curve_to_json
 
 class SiennaRenewableGenerationCost(SiennaSchemaModel):
     """Expose every declared RenewableGenerationCost property through fixed slots."""
@@ -38,7 +40,6 @@ def parse_sienna_renewable_generation_cost(data: dict[str, Any]) -> SiennaRenewa
     :return: Typed RenewableGenerationCost object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import parse_sienna_cost_curve
     return SiennaRenewableGenerationCost(cost_type=data.get('cost_type', None), curtailment_cost=None if data.get('curtailment_cost', None) is None else parse_sienna_cost_curve(data.get('curtailment_cost', None)), variable_operation_cost=parse_sienna_cost_curve(get_required_value(data, 'variable_operation_cost', 'RenewableGenerationCost')), fixed=data.get('fixed', None))
 
 def sienna_renewable_generation_cost_to_json(value: SiennaRenewableGenerationCost) -> dict[str, Any]:
@@ -47,5 +48,4 @@ def sienna_renewable_generation_cost_to_json(value: SiennaRenewableGenerationCos
     :param value: Typed RenewableGenerationCost object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import sienna_cost_curve_to_json
     return {'cost_type': value.cost_type, 'curtailment_cost': None if value.curtailment_cost is None else sienna_cost_curve_to_json(value.curtailment_cost), 'variable_operation_cost': sienna_cost_curve_to_json(value.variable_operation_cost), 'fixed': value.fixed}

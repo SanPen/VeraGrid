@@ -10,7 +10,7 @@ import math
 
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
-from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _anti_windup_state_derivative
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import anti_windup_state_derivative
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import Var, Expr, Const
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
@@ -79,8 +79,8 @@ class ControlRealization:
         return signal
 
     def lag(self, name: str, signal: Expr, time: Expr, time_value: float,
-            initial: Expr | Const, lower: Expr | None = None,
-            upper: Expr | None = None, output: Var | None = None) -> Var:
+            initial: Expr | Const, lower: Expr | float | None = None,
+            upper: Expr | float | None = None, output: Var | None = None) -> Var:
         """Realize a lag with optional non-windup output limits.
 
         :param name: Stage output identifier.
@@ -113,7 +113,7 @@ class ControlRealization:
             return self.differential(state,derivative,initial,lower,upper)
 
     def differential(self, state: Var, derivative: Expr, initial: Expr | Const,
-                      lower: Expr | None = None, upper: Expr | None = None) -> Var:
+                      lower: Expr | float | None = None, upper: Expr | float | None = None) -> Var:
         """Own one explicit state equation with optional directional stop limits.
 
         :param state: Predeclared state symbol, permitting feedback-loop references.
@@ -127,8 +127,11 @@ class ControlRealization:
         if (lower is None) != (upper is None):
             raise ValueError('Both differential-state bounds must be supplied together')
         elif lower is not None and upper is not None:
+            self.block.state_limits[state] = (derivative if isinstance(derivative, Expr) else Const(derivative),
+                                              lower if isinstance(lower, Expr) else Const(lower),
+                                              upper if isinstance(upper, Expr) else Const(upper))
             # Suppress outward motion at a stop while allowing immediate recovery.
-            derivative = _anti_windup_state_derivative(state,derivative,lower,upper)
+            derivative = anti_windup_state_derivative(state,derivative,lower,upper)
         else:
             pass
         self.block.state_vars.append(state)

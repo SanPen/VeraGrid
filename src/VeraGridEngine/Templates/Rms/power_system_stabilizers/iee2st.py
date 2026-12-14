@@ -49,7 +49,8 @@ class Iee2stParameters:
 
 
 def build_iee2st_template(vf: VarFactory, name: str | None = None,
-                           parameters: Iee2stParameters | None = None) -> RmsModelTemplate:
+                           parameters: Iee2stParameters | None = None,
+                           relative_voltage: bool = False) -> RmsModelTemplate:
     """Build a dual-input supplementary excitation controller with six possible states.
 
     Two independently selected per-unit measurements pass through signed-gain
@@ -75,13 +76,15 @@ def build_iee2st_template(vf: VarFactory, name: str | None = None,
     :param vf: Shared symbolic factory.
     :param name: Optional native instance label.
     :param parameters: Explicit coefficients or None for construction defaults.
+    :param relative_voltage: Compare voltage against its initialized value plus the cutoffs.
     :return: Native three-input, single-output controller graph.
     :raises ValueError: Nonfinite parameters, invalid time constants, gates or limits.
     """
     settings: Iee2stParameters = Iee2stParameters() if parameters is None else parameters
     if (min(settings.transducer_times) < 0 or settings.reset_numerator < 0 or
             settings.reset_denominator <= 0 or settings.lower >= settings.upper or
-            min(settings.voltage_lower, settings.voltage_upper) < 0 or
+            (not relative_voltage and min(settings.voltage_lower, settings.voltage_upper) < 0) or
+            (relative_voltage and (settings.voltage_lower > 0 or settings.voltage_upper < 0)) or
             (settings.voltage_lower != 0 and settings.voltage_upper != 0 and
              settings.voltage_lower >= settings.voltage_upper)):
         raise ValueError('Dual-input stabilizer settings are invalid')
@@ -101,6 +104,10 @@ def build_iee2st_template(vf: VarFactory, name: str | None = None,
     signal1: Var = builder.input('Signal1Pu', Const(0.0))
     signal2: Var = builder.input('Signal2Pu', Const(0.0))
     voltage: Var = builder.input('SupervisoryVoltagePu', Const(1.0))
+    if relative_voltage:
+        voltage_reference: Expr = builder.parameter('InitialTerminalVoltagePu', 1.0)
+    else:
+        voltage_reference = Const(0.0)
     measured1: Var = builder.lag('Transducer1Pu', gains[0]*signal1, times[0], settings.transducer_times[0], gains[0]*signal1)
     measured2: Var = builder.lag('Transducer2Pu', gains[1]*signal2, times[1], settings.transducer_times[1], gains[1]*signal2)
     combined: Var = builder.algebraic('CombinedPu', measured1+measured2, gains[0]*signal1+gains[1]*signal2)
@@ -121,11 +128,11 @@ def build_iee2st_template(vf: VarFactory, name: str | None = None,
         phase = builder.lead_lag('Phase'+str(index+1)+'Pu', phase, lead, lag, lead_value, lag_value, initial)
     enabled: Expr = Const(1.0)
     if settings.voltage_lower != 0:
-        enabled = enabled*sym.heaviside(voltage-voltage_lower)
+        enabled = enabled*sym.heaviside(voltage-voltage_reference-voltage_lower)
     else:
         pass
     if settings.voltage_upper != 0:
-        enabled = enabled*sym.heaviside(voltage_upper-voltage)
+        enabled = enabled*sym.heaviside(voltage_reference+voltage_upper-voltage)
     else:
         pass
     output: Var = builder.algebraic('VsPu', enabled*sym.hard_sat(phase, lower, upper),

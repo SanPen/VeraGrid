@@ -117,7 +117,7 @@ def build_vsc_transformer_control(vf: VarFactory, Vm: Var, vdc: Var, name: str =
         x = v_ref - Vm,
         y = am,
         name = f"v_ctrl{suffix}",
-    )         
+    )
 
     power_control_block, _ = tf_to_block(
         var_factory= vf,
@@ -126,7 +126,7 @@ def build_vsc_transformer_control(vf: VarFactory, Vm: Var, vdc: Var, name: str =
         x = vdc_ref - vdc,
         y = phi,
         name = f"dc_ctrl{suffix}",
-    )         
+    )
 
     block.children = [voltage_control_block, power_control_block]
     block.in_vars = [Vm, vdc]
@@ -170,13 +170,13 @@ def build_trafo_vsc(vf:VarFactory, trafo:Transformer2W, name:str = ''):
     Q_ref = vf.add_var('Q_ref')
     P_ref = vf.add_var('P_ref')
     vtap_f, vtap_t = trafo.get_virtual_taps()
-    
+
     print(f"DEBUG Trafo: R={trafo.R}, X={trafo.X}, G={trafo.G}, B={trafo.B}")
     print(f"DEBUG Trafo: tap_mod={trafo.tap_module}, tap_phase={trafo.tap_phase}, vtap_f={vtap_f}, vtap_t={vtap_t}")
     print(f"vtap  p is {vtap_f}")
     print(f"vtap  t is {vtap_t}")
     print(f'ys is {ys} ysh is {ysh}')
-    
+
     # Calculate phase displacement matching transformer_admittance logic
     # Use conn attribute (preserves user intent) instead of conn_f/conn_t (may be overwritten by template)
     conn_f, conn_t = trafo.conn_f, trafo.conn_t
@@ -209,7 +209,7 @@ def build_trafo_vsc(vf:VarFactory, trafo:Transformer2W, name:str = ''):
             Qt - (-vmt ** 2 * (bmu / 2 + bt) / vtap_t ** 2 + gt / (m * vtap_f * vtap_t) * vmt * vmf * sym.sin(
                 theta_hk - phi) + bt / (m * vtap_f * vtap_t) * vmt * vmf * sym.cos(
                 theta_hk - phi - phase_displacement)),
-            
+
             Im - sym.sqrt(Pt**2 + Qt**2)/vmf,
             (vat) - (vaf + phi0 + phi),
         ],

@@ -15,6 +15,8 @@ import hashlib
 from typing import Any, Dict, List, Optional, Set, Tuple, Union
 
 sys.path.insert(0, '/home/marina/PycharmProjects/VeraGrid/src')
+import math
+import traceback
 
 
 class Const:
@@ -259,7 +261,6 @@ def _build_product(factors):
 
 
 def _eval_func(op, value):
-    import math
     if op == "sin":
         return math.sin(value)
     if op == "cos":
@@ -988,7 +989,6 @@ def run_all_tests():
             print(f"  FAILED: {e}\n")
             failed += 1
         except Exception as e:
-            import traceback
             print(f"  ERROR: {e}")
             traceback.print_exc()
             print()

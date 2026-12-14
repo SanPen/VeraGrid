@@ -1,0 +1,1049 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.fmu.staging &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.fmu.staging</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.fmu.staging</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Private, content-bound staging for inspected FMU sources.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="p">,</span> <span class="n">PurePosixPath</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">TracebackType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">BinaryIO</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">zipfile</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">FmuSourceKind</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.Elements.inspection</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FmuArchiveInspectionPolicy</span><span class="p">,</span>
+    <span class="n">FmuInspectionReceipt</span><span class="p">,</span>
+    <span class="n">FmuInspectionResult</span><span class="p">,</span>
+    <span class="n">hash_fmu_stream</span><span class="p">,</span>
+    <span class="n">inspect_fmu</span><span class="p">,</span>
+    <span class="n">is_fmu_link_or_reparse_point</span><span class="p">,</span>
+    <span class="n">validate_fmu_zip_entry</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="FmuStagingArea">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.staging.FmuStagingArea">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FmuStagingArea</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Own one temporary FMU snapshot and its complete lifetime.</span>
+
+<span class="sd">    Staging proves that the private snapshot matches an earlier inspection.</span>
+<span class="sd">    It does not approve native code and does not provide process isolation.</span>
+
+<span class="sd">    :param root: Exact private staging child owned by this instance.</span>
+<span class="sd">    :param staging_parent: Caller-owned parent that cleanup must preserve.</span>
+<span class="sd">    :param fmu_directory: Private extracted or copied FMU directory.</span>
+<span class="sd">    :param source_copy: Private copy of the source archive, when applicable.</span>
+<span class="sd">    :param source_receipt: Receipt for the private source representation.</span>
+<span class="sd">    :param fmu_directory_receipt: Receipt for the private tree a runtime may consume.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;_root&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_staging_parent&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_fmu_directory&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_source_copy&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_source_receipt&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_fmu_directory_receipt&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_closed&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+        <span class="n">staging_parent</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+        <span class="n">fmu_directory</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+        <span class="n">source_copy</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">source_receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span><span class="p">,</span>
+        <span class="n">fmu_directory_receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store the verified snapshot and its unique cleanup owner.</span>
+
+<span class="sd">        :param root: Exact private staging child owned by this instance.</span>
+<span class="sd">        :param staging_parent: Caller-owned parent that cleanup must preserve.</span>
+<span class="sd">        :param fmu_directory: Private extracted or copied FMU directory.</span>
+<span class="sd">        :param source_copy: Private source archive or ``None`` for a directory source.</span>
+<span class="sd">        :param source_receipt: Receipt for the private source representation.</span>
+<span class="sd">        :param fmu_directory_receipt: Receipt for the private runtime tree.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_staging_parent</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">staging_parent</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_fmu_directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">fmu_directory</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_copy</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">source_copy</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span> <span class="o">=</span> <span class="n">source_receipt</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_fmu_directory_receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span> <span class="o">=</span> <span class="n">fmu_directory_receipt</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+
+<div class="viewcode-block" id="FmuStagingArea.get_root">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.staging.FmuStagingArea.get_root">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_root</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the exact temporary child owned by this staging area.</span>
+
+<span class="sd">        :return: Private staging root removed by :meth:`close`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_root</span></div>
+
+
+<div class="viewcode-block" id="FmuStagingArea.get_fmu_directory">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.staging.FmuStagingArea.get_fmu_directory">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_fmu_directory</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the private FMU directory intended for a future runtime.</span>
+
+<span class="sd">        :return: Verified extracted or copied FMU directory.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fmu_directory</span></div>
+
+
+<div class="viewcode-block" id="FmuStagingArea.get_source_copy">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.staging.FmuStagingArea.get_source_copy">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_copy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the retained private archive copy when the source was a ZIP.</span>
+
+<span class="sd">        :return: Private archive path or ``None`` for a directory source.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_copy</span></div>
+
+
+<div class="viewcode-block" id="FmuStagingArea.get_source_receipt">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.staging.FmuStagingArea.get_source_receipt">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_receipt</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmuInspectionReceipt</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the receipt produced from the private source representation.</span>
+
+<span class="sd">        :return: Archive-copy receipt, or tree receipt for a directory source.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_receipt</span></div>
+
+
+<div class="viewcode-block" id="FmuStagingArea.get_fmu_directory_receipt">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.staging.FmuStagingArea.get_fmu_directory_receipt">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_fmu_directory_receipt</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmuInspectionReceipt</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the receipt for the private tree a future runtime may consume.</span>
+
+<span class="sd">        :return: Receipt whose path is always :meth:`get_fmu_directory`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fmu_directory_receipt</span></div>
+
+
+<div class="viewcode-block" id="FmuStagingArea.is_closed">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.staging.FmuStagingArea.is_closed">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_closed</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether the private staging child has been released.</span>
+
+<span class="sd">        :return: ``True`` after :meth:`close` completed.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span></div>
+
+
+<div class="viewcode-block" id="FmuStagingArea.close">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.staging.FmuStagingArea.close">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Remove only the unique temporary child owned by this instance.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Revalidate the allocation boundary before deletion so only the</span>
+            <span class="c1"># unique child created for this owner can ever become the target.</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_root</span><span class="o">.</span><span class="n">parent</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">_staging_parent</span>
+                <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_root</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;veragrid_fmu_stage_&quot;</span><span class="p">)</span>
+            <span class="p">):</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU staging ownership boundary is invalid&quot;</span><span class="p">)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_root</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
+                <span class="c1"># An already absent exact child is equivalent to completed</span>
+                <span class="c1"># cleanup, while every other filesystem error remains visible.</span>
+                <span class="k">pass</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span> <span class="o">=</span> <span class="kc">True</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;FmuStagingArea&quot;</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return this staging owner for context-manager use.</span>
+
+<span class="sd">        :return: Active staging owner.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__exit__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">exc_tpe</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="ne">BaseException</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">exc_value</span><span class="p">:</span> <span class="ne">BaseException</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">traceback_value</span><span class="p">:</span> <span class="n">TracebackType</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Release the private staging child when leaving its scope.</span>
+
+<span class="sd">        :param exc_tpe: Exception type raised inside the context, if any.</span>
+<span class="sd">        :param exc_value: Exception raised inside the context, if any.</span>
+<span class="sd">        :param traceback_value: Exception traceback raised inside the context, if any.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_raise_staging_walk_error</span><span class="p">(</span><span class="n">error</span><span class="p">:</span> <span class="ne">OSError</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Translate a directory traversal failure to the FMI import boundary.</span>
+
+<span class="sd">    :param error: Filesystem error raised while traversing a source or snapshot.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises ValueError: Always, with the original error attached.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not traverse an FMU during staging: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_matching_receipts</span><span class="p">(</span>
+    <span class="n">expected</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span><span class="p">,</span>
+    <span class="n">observed</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span><span class="p">,</span>
+    <span class="n">operation</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Require two receipts to describe identical source representations.</span>
+
+<span class="sd">    Paths are intentionally excluded because staging creates a private copy.</span>
+<span class="sd">    The receipt owns the single definition of source-content identity.</span>
+
+<span class="sd">    :param expected: Receipt obtained before staging began.</span>
+<span class="sd">    :param observed: Receipt obtained from the private or re-read source.</span>
+<span class="sd">    :param operation: Human-readable operation used in validation errors.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises ValueError: If the observed representation differs.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">matches</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">expected</span><span class="o">.</span><span class="n">has_same_source_content</span><span class="p">(</span><span class="n">observed</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">matches</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU content changed during </span><span class="si">{</span><span class="n">operation</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_source_receipt</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Require an inspection receipt to belong to the requested source path.</span>
+
+<span class="sd">    :param source: Resolved regular archive or directory source.</span>
+<span class="sd">    :param receipt: Earlier bounded-inspection receipt.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises ValueError: If the receipt belongs to another path or kind.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="n">receipt</span><span class="o">.</span><span class="n">path</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU staging receipt belongs to a different source path&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">source</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="n">actual_kind</span><span class="p">:</span> <span class="n">FmuSourceKind</span> <span class="o">=</span> <span class="n">FmuSourceKind</span><span class="o">.</span><span class="n">ZIP</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">actual_kind</span> <span class="o">=</span> <span class="n">FmuSourceKind</span><span class="o">.</span><span class="n">DIRECTORY</span>
+    <span class="k">if</span> <span class="n">actual_kind</span> <span class="o">==</span> <span class="n">receipt</span><span class="o">.</span><span class="n">source_kind</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU staging receipt source kind does not match the source&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_path_components</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">operation</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Reject links and reparse points in every existing path component.</span>
+
+<span class="sd">    :param path: Source or staging-parent path to validate without resolving links.</span>
+<span class="sd">    :param operation: Human-readable path role used in validation errors.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises ValueError: If an existing component redirects traversal.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">absolute_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">absolute</span><span class="p">()</span>
+    <span class="n">current_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">absolute_path</span><span class="o">.</span><span class="n">anchor</span><span class="p">)</span>
+    <span class="n">path_parts</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">absolute_path</span><span class="o">.</span><span class="n">parts</span>
+    <span class="n">component_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="n">component_index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">path_parts</span><span class="p">):</span>
+        <span class="n">current_path</span> <span class="o">=</span> <span class="n">current_path</span> <span class="o">/</span> <span class="n">path_parts</span><span class="p">[</span><span class="n">component_index</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">current_path</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">or</span> <span class="n">current_path</span><span class="o">.</span><span class="n">is_symlink</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">is_fmu_link_or_reparse_point</span><span class="p">(</span><span class="n">current_path</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;FMU </span><span class="si">{</span><span class="n">operation</span><span class="si">}</span><span class="s2"> path links are not accepted: </span><span class="si">{</span><span class="n">current_path</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">component_index</span> <span class="o">+=</span> <span class="mi">1</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_copy_stream_limited</span><span class="p">(</span>
+    <span class="n">source_stream</span><span class="p">:</span> <span class="n">BinaryIO</span><span class="p">,</span>
+    <span class="n">destination_stream</span><span class="p">:</span> <span class="n">BinaryIO</span><span class="p">,</span>
+    <span class="n">byte_limit</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">chunk_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">source_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Copy one stream while enforcing a measured byte limit.</span>
+
+<span class="sd">    :param source_stream: Open source stream positioned at its beginning.</span>
+<span class="sd">    :param destination_stream: Exclusive destination stream.</span>
+<span class="sd">    :param byte_limit: Maximum number of bytes permitted for this stream.</span>
+<span class="sd">    :param chunk_size: Maximum bytes requested from the source per read.</span>
+<span class="sd">    :param source_name: Source name included in validation errors.</span>
+<span class="sd">    :return: Exact number of bytes copied.</span>
+<span class="sd">    :raises ValueError: If the stream exceeds its limit.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">copied_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">reading</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">while</span> <span class="n">reading</span><span class="p">:</span>
+        <span class="n">requested_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">chunk_size</span><span class="p">,</span> <span class="n">byte_limit</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">copied_bytes</span><span class="p">)</span>
+        <span class="n">chunk</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">source_stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">requested_bytes</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">reading</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">copied_bytes</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">copied_bytes</span> <span class="o">&lt;=</span> <span class="n">byte_limit</span><span class="p">:</span>
+                <span class="n">destination_stream</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU staging byte limit exceeded: </span><span class="si">{</span><span class="n">source_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">copied_bytes</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_copy_regular_file</span><span class="p">(</span>
+    <span class="n">source</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">destination</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">byte_limit</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">chunk_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Copy one regular file exclusively without following declared links.</span>
+
+<span class="sd">    :param source: Source file inside an inspected FMU representation.</span>
+<span class="sd">    :param destination: New file path inside the private staging child.</span>
+<span class="sd">    :param byte_limit: Maximum number of bytes permitted for the file.</span>
+<span class="sd">    :param chunk_size: Maximum bytes copied per read.</span>
+<span class="sd">    :return: Exact number of bytes copied.</span>
+<span class="sd">    :raises ValueError: If the source is not regular or copying fails.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">is_fmu_link_or_reparse_point</span><span class="p">(</span><span class="n">source</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">source</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU staging source is not a regular file: </span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">source</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">source_stream</span><span class="p">,</span> <span class="n">destination</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;xb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">destination_stream</span><span class="p">:</span>
+            <span class="n">copied_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_copy_stream_limited</span><span class="p">(</span>
+                <span class="n">source_stream</span><span class="p">,</span>
+                <span class="n">destination_stream</span><span class="p">,</span>
+                <span class="n">byte_limit</span><span class="p">,</span>
+                <span class="n">chunk_size</span><span class="p">,</span>
+                <span class="nb">str</span><span class="p">(</span><span class="n">source</span><span class="p">),</span>
+            <span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not copy FMU staging source </span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+    <span class="k">return</span> <span class="n">copied_bytes</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_private_archive_identity</span><span class="p">(</span>
+    <span class="n">archive_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span><span class="p">,</span>
+    <span class="n">policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Re-hash a private archive without decompressing its payload again.</span>
+
+<span class="sd">    :param archive_path: Private archive retained by the staging owner.</span>
+<span class="sd">    :param receipt: Receipt that defines the expected archive identity.</span>
+<span class="sd">    :param policy: Bounded read limits used for the final hash.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises ValueError: If the private archive changed or exceeds limits.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">archive_path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">archive_stream</span><span class="p">:</span>
+            <span class="n">observed_sha256</span><span class="p">:</span> <span class="nb">str</span>
+            <span class="n">observed_size</span><span class="p">:</span> <span class="nb">int</span>
+            <span class="n">observed_sha256</span><span class="p">,</span> <span class="n">observed_size</span> <span class="o">=</span> <span class="n">hash_fmu_stream</span><span class="p">(</span>
+                <span class="n">archive_stream</span><span class="p">,</span>
+                <span class="nb">str</span><span class="p">(</span><span class="n">archive_path</span><span class="p">),</span>
+                <span class="n">policy</span><span class="o">.</span><span class="n">max_archive_bytes</span><span class="p">,</span>
+                <span class="n">policy</span><span class="o">.</span><span class="n">read_chunk_bytes</span><span class="p">,</span>
+            <span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not revalidate private FMU archive </span><span class="si">{</span><span class="n">archive_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+    <span class="k">if</span> <span class="n">observed_sha256</span> <span class="o">==</span> <span class="n">receipt</span><span class="o">.</span><span class="n">sha256</span> <span class="ow">and</span> <span class="n">observed_size</span> <span class="o">==</span> <span class="n">receipt</span><span class="o">.</span><span class="n">source_size</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Private FMU archive changed after inspection&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_resolve_staging_target</span><span class="p">(</span><span class="n">destination</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">entry_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolve one validated portable entry below a private destination.</span>
+
+<span class="sd">    :param destination: Private extraction directory.</span>
+<span class="sd">    :param entry_name: Portable path returned by archive inspection validation.</span>
+<span class="sd">    :return: Contained destination path.</span>
+<span class="sd">    :raises ValueError: If resolution escapes the private destination.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">relative_path</span><span class="p">:</span> <span class="n">PurePosixPath</span> <span class="o">=</span> <span class="n">PurePosixPath</span><span class="p">(</span><span class="n">entry_name</span><span class="p">)</span>
+    <span class="n">target</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">destination</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="o">*</span><span class="n">relative_path</span><span class="o">.</span><span class="n">parts</span><span class="p">)</span>
+    <span class="n">destination_text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">destination</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>
+    <span class="n">target_text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">common_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">commonpath</span><span class="p">((</span><span class="n">destination_text</span><span class="p">,</span> <span class="n">target_text</span><span class="p">))</span>
+    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU staging target escapes its root: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normcase</span><span class="p">(</span><span class="n">common_path</span><span class="p">)</span> <span class="o">==</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normcase</span><span class="p">(</span><span class="n">destination_text</span><span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU staging target escapes its root: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">target</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_extract_private_archive</span><span class="p">(</span>
+    <span class="n">archive_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">destination</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Extract one inspected private archive with exclusive bounded writes.</span>
+
+<span class="sd">    :param archive_path: Private archive copy already matched to its receipt.</span>
+<span class="sd">    :param destination: Empty directory to receive the FMU payload.</span>
+<span class="sd">    :param policy: Bounded archive and payload limits.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises ValueError: If extraction differs from inspected metadata.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">destination</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="mo">0o700</span><span class="p">)</span>
+    <span class="n">total_written</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">seen_names</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">archive_path</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">archive</span><span class="p">:</span>
+            <span class="n">entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">zipfile</span><span class="o">.</span><span class="n">ZipInfo</span><span class="p">]</span> <span class="o">=</span> <span class="n">archive</span><span class="o">.</span><span class="n">infolist</span><span class="p">()</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">entries</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_entries</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU archive entry count changed before extraction&quot;</span><span class="p">)</span>
+            <span class="n">info</span><span class="p">:</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipInfo</span>
+            <span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
+                <span class="n">entry_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">validate_fmu_zip_entry</span><span class="p">(</span><span class="n">info</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
+                <span class="n">portable_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">entry_name</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">portable_key</span> <span class="ow">in</span> <span class="n">seen_names</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU archive contains a duplicate staging path: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">seen_names</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">portable_key</span><span class="p">)</span>
+                <span class="n">target</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">_resolve_staging_target</span><span class="p">(</span><span class="n">destination</span><span class="p">,</span> <span class="n">entry_name</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">info</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+                    <span class="n">target</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="mo">0o700</span><span class="p">,</span> <span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">target</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="mo">0o700</span><span class="p">,</span> <span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                    <span class="k">with</span> <span class="n">archive</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">info</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">source_stream</span><span class="p">,</span> <span class="n">target</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;xb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">destination_stream</span><span class="p">:</span>
+                        <span class="n">written_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_copy_stream_limited</span><span class="p">(</span>
+                            <span class="n">source_stream</span><span class="p">,</span>
+                            <span class="n">destination_stream</span><span class="p">,</span>
+                            <span class="n">policy</span><span class="o">.</span><span class="n">max_entry_uncompressed_bytes</span><span class="p">,</span>
+                            <span class="n">policy</span><span class="o">.</span><span class="n">read_chunk_bytes</span><span class="p">,</span>
+                            <span class="n">entry_name</span><span class="p">,</span>
+                        <span class="p">)</span>
+                    <span class="k">if</span> <span class="n">written_bytes</span> <span class="o">==</span> <span class="n">info</span><span class="o">.</span><span class="n">file_size</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU entry size changed during extraction: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="n">total_written</span> <span class="o">+=</span> <span class="n">written_bytes</span>
+                    <span class="k">if</span> <span class="n">total_written</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_total_uncompressed_bytes</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU extraction exceeds the total byte limit&quot;</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">NotImplementedError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">,</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">BadZipFile</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not extract private FMU archive </span><span class="si">{</span><span class="n">archive_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_add_expected_parent_directories</span><span class="p">(</span><span class="n">entry_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">expected_directories</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Add every portable parent of one archive entry to an expected set.</span>
+
+<span class="sd">    :param entry_name: Validated portable archive entry name.</span>
+<span class="sd">    :param expected_directories: Mutable set used only during exact verification.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">entry_parts</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">PurePosixPath</span><span class="p">(</span><span class="n">entry_name</span><span class="p">)</span><span class="o">.</span><span class="n">parts</span>
+    <span class="n">parent_depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="n">parent_depth</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">entry_parts</span><span class="p">):</span>
+        <span class="n">parent_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;/&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">entry_parts</span><span class="p">[:</span><span class="n">parent_depth</span><span class="p">])</span>
+        <span class="n">expected_directories</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">parent_name</span><span class="p">)</span>
+        <span class="n">parent_depth</span> <span class="o">+=</span> <span class="mi">1</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_compare_streams</span><span class="p">(</span>
+    <span class="n">archive_stream</span><span class="p">:</span> <span class="n">BinaryIO</span><span class="p">,</span>
+    <span class="n">file_stream</span><span class="p">:</span> <span class="n">BinaryIO</span><span class="p">,</span>
+    <span class="n">byte_limit</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">chunk_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">entry_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compare an archive entry and staged file byte for byte.</span>
+
+<span class="sd">    :param archive_stream: Open stream from the private ZIP copy.</span>
+<span class="sd">    :param file_stream: Open stream from the extracted private tree.</span>
+<span class="sd">    :param byte_limit: Maximum permitted bytes for the entry.</span>
+<span class="sd">    :param chunk_size: Maximum bytes requested from each stream per read.</span>
+<span class="sd">    :param entry_name: Portable entry name included in validation errors.</span>
+<span class="sd">    :return: Exact number of compared bytes.</span>
+<span class="sd">    :raises ValueError: If bytes differ or exceed the limit.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">compared_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">reading</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">while</span> <span class="n">reading</span><span class="p">:</span>
+        <span class="n">requested_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">chunk_size</span><span class="p">,</span> <span class="n">byte_limit</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">compared_bytes</span><span class="p">)</span>
+        <span class="n">archive_chunk</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">archive_stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">requested_bytes</span><span class="p">)</span>
+        <span class="n">file_chunk</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">file_stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">requested_bytes</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">archive_chunk</span> <span class="o">==</span> <span class="n">file_chunk</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Extracted FMU entry differs from its archive: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">archive_chunk</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">reading</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">compared_bytes</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">archive_chunk</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">compared_bytes</span> <span class="o">&lt;=</span> <span class="n">byte_limit</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU comparison byte limit exceeded: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">compared_bytes</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_collect_staged_tree</span><span class="p">(</span>
+    <span class="n">directory</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Collect regular files and directories without following filesystem links.</span>
+
+<span class="sd">    :param directory: Private staged FMU directory.</span>
+<span class="sd">    :return: Portable file names and directory names.</span>
+<span class="sd">    :raises ValueError: If the tree contains links or special files.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">actual_files</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">actual_directories</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">walk_item</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span>
+    <span class="k">for</span> <span class="n">walk_item</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">directory</span><span class="p">,</span> <span class="n">topdown</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">followlinks</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">onerror</span><span class="o">=</span><span class="n">_raise_staging_walk_error</span><span class="p">):</span>
+        <span class="n">current_root</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">walk_item</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">directory_names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">walk_item</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">file_names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">walk_item</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">current_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">current_root</span><span class="p">)</span>
+        <span class="n">directory_name</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">for</span> <span class="n">directory_name</span> <span class="ow">in</span> <span class="n">directory_names</span><span class="p">:</span>
+            <span class="n">directory_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">current_path</span> <span class="o">/</span> <span class="n">directory_name</span>
+            <span class="k">if</span> <span class="n">is_fmu_link_or_reparse_point</span><span class="p">(</span><span class="n">directory_path</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">directory_path</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Staged FMU directory is not regular: </span><span class="si">{</span><span class="n">directory_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">relative_directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">directory_path</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span>
+                <span class="n">actual_directories</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">relative_directory</span><span class="p">)</span>
+        <span class="n">file_name</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">for</span> <span class="n">file_name</span> <span class="ow">in</span> <span class="n">file_names</span><span class="p">:</span>
+            <span class="n">file_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">current_path</span> <span class="o">/</span> <span class="n">file_name</span>
+            <span class="k">if</span> <span class="n">is_fmu_link_or_reparse_point</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">file_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Staged FMU file is not regular: </span><span class="si">{</span><span class="n">file_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">relative_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">file_path</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span>
+                <span class="n">actual_files</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">relative_file</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">actual_files</span><span class="p">,</span> <span class="n">actual_directories</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_verify_extracted_archive</span><span class="p">(</span>
+    <span class="n">archive_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">directory</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Prove that a private tree exactly represents its private ZIP copy.</span>
+
+<span class="sd">    :param archive_path: Private archive used for extraction.</span>
+<span class="sd">    :param directory: Private extracted FMU tree.</span>
+<span class="sd">    :param policy: Bounded comparison limits.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises ValueError: If any path, byte, or file type differs.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">expected_files</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">expected_directories</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">total_compared</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">archive_path</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">archive</span><span class="p">:</span>
+            <span class="n">entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">zipfile</span><span class="o">.</span><span class="n">ZipInfo</span><span class="p">]</span> <span class="o">=</span> <span class="n">archive</span><span class="o">.</span><span class="n">infolist</span><span class="p">()</span>
+            <span class="n">info</span><span class="p">:</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipInfo</span>
+            <span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
+                <span class="n">entry_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">validate_fmu_zip_entry</span><span class="p">(</span><span class="n">info</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
+                <span class="n">_add_expected_parent_directories</span><span class="p">(</span><span class="n">entry_name</span><span class="p">,</span> <span class="n">expected_directories</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">info</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+                    <span class="n">expected_directories</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">entry_name</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">expected_files</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">entry_name</span><span class="p">)</span>
+                    <span class="n">target</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">_resolve_staging_target</span><span class="p">(</span><span class="n">directory</span><span class="p">,</span> <span class="n">entry_name</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">target</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+                        <span class="n">target_is_regular</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+                            <span class="ow">not</span> <span class="n">is_fmu_link_or_reparse_point</span><span class="p">(</span><span class="n">target</span><span class="p">)</span> <span class="ow">and</span> <span class="n">target</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span>
+                        <span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">target_is_regular</span> <span class="o">=</span> <span class="kc">False</span>
+                    <span class="k">if</span> <span class="n">target_is_regular</span><span class="p">:</span>
+                        <span class="k">with</span> <span class="n">archive</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">info</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">archive_stream</span><span class="p">,</span> <span class="n">target</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_stream</span><span class="p">:</span>
+                            <span class="n">compared_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_compare_streams</span><span class="p">(</span>
+                                <span class="n">archive_stream</span><span class="p">,</span>
+                                <span class="n">file_stream</span><span class="p">,</span>
+                                <span class="n">policy</span><span class="o">.</span><span class="n">max_entry_uncompressed_bytes</span><span class="p">,</span>
+                                <span class="n">policy</span><span class="o">.</span><span class="n">read_chunk_bytes</span><span class="p">,</span>
+                                <span class="n">entry_name</span><span class="p">,</span>
+                            <span class="p">)</span>
+                        <span class="n">total_compared</span> <span class="o">+=</span> <span class="n">compared_bytes</span>
+                        <span class="k">if</span> <span class="n">total_compared</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_total_uncompressed_bytes</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU comparison exceeds the total byte limit&quot;</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Extracted FMU entry is unavailable: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">NotImplementedError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">,</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">BadZipFile</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not verify extracted FMU archive </span><span class="si">{</span><span class="n">archive_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+
+    <span class="n">actual_files</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">actual_directories</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">actual_files</span><span class="p">,</span> <span class="n">actual_directories</span> <span class="o">=</span> <span class="n">_collect_staged_tree</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">actual_files</span> <span class="o">==</span> <span class="n">expected_files</span> <span class="ow">and</span> <span class="n">actual_directories</span> <span class="o">==</span> <span class="n">expected_directories</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Extracted FMU tree contains missing or unexpected paths&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_copy_directory_snapshot</span><span class="p">(</span>
+    <span class="n">source</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">destination</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Copy one inspected FMU directory into a bounded private snapshot.</span>
+
+<span class="sd">    :param source: Resolved inspected FMU directory.</span>
+<span class="sd">    :param destination: New private directory to create.</span>
+<span class="sd">    :param policy: Bounded directory and payload limits.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises ValueError: If the source changes type or exceeds limits.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">destination</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="mo">0o700</span><span class="p">)</span>
+    <span class="n">entry_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">total_copied</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">walk_item</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span>
+    <span class="k">for</span> <span class="n">walk_item</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">topdown</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">followlinks</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">onerror</span><span class="o">=</span><span class="n">_raise_staging_walk_error</span><span class="p">):</span>
+        <span class="n">current_root</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">walk_item</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">directory_names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">walk_item</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">file_names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">walk_item</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">directory_names</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+        <span class="n">file_names</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+        <span class="n">current_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">current_root</span><span class="p">)</span>
+        <span class="n">relative_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">current_path</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+        <span class="n">destination_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">destination</span> <span class="o">/</span> <span class="n">relative_root</span>
+
+        <span class="n">directory_name</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">for</span> <span class="n">directory_name</span> <span class="ow">in</span> <span class="n">directory_names</span><span class="p">:</span>
+            <span class="n">source_directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">current_path</span> <span class="o">/</span> <span class="n">directory_name</span>
+            <span class="k">if</span> <span class="n">is_fmu_link_or_reparse_point</span><span class="p">(</span><span class="n">source_directory</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">source_directory</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU directory changed during staging: </span><span class="si">{</span><span class="n">source_directory</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">target_directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">destination_root</span> <span class="o">/</span> <span class="n">directory_name</span>
+                <span class="n">target_directory</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="mo">0o700</span><span class="p">)</span>
+                <span class="n">entry_count</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">file_name</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">for</span> <span class="n">file_name</span> <span class="ow">in</span> <span class="n">file_names</span><span class="p">:</span>
+            <span class="n">source_file</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">current_path</span> <span class="o">/</span> <span class="n">file_name</span>
+            <span class="n">target_file</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">destination_root</span> <span class="o">/</span> <span class="n">file_name</span>
+            <span class="n">copied_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_copy_regular_file</span><span class="p">(</span>
+                <span class="n">source_file</span><span class="p">,</span>
+                <span class="n">target_file</span><span class="p">,</span>
+                <span class="n">policy</span><span class="o">.</span><span class="n">max_entry_uncompressed_bytes</span><span class="p">,</span>
+                <span class="n">policy</span><span class="o">.</span><span class="n">read_chunk_bytes</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">total_copied</span> <span class="o">+=</span> <span class="n">copied_bytes</span>
+            <span class="n">entry_count</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">total_copied</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_total_uncompressed_bytes</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU directory staging exceeds the total byte limit&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">entry_count</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_entries</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU directory staging exceeds the entry limit&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_create_temporary_root</span><span class="p">(</span>
+    <span class="n">staging_parent</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create one unique temporary child below a caller-owned parent.</span>
+
+<span class="sd">    :param staging_parent: Parent that must remain untouched by cleanup.</span>
+<span class="sd">    :return: Exact private child created for this staging operation.</span>
+<span class="sd">    :raises ValueError: If the requested parent is unsafe or unavailable.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">requested_parent</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">staging_parent</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">_validate_path_components</span><span class="p">(</span><span class="n">requested_parent</span><span class="p">,</span> <span class="s2">&quot;staging parent&quot;</span><span class="p">)</span>
+        <span class="n">requested_parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="mo">0o700</span><span class="p">,</span> <span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">_validate_path_components</span><span class="p">(</span><span class="n">requested_parent</span><span class="p">,</span> <span class="s2">&quot;staging parent&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">requested_parent</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+            <span class="n">normalized_parent</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">requested_parent</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU staging parent is not a directory: </span><span class="si">{</span><span class="n">requested_parent</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not prepare FMU staging parent </span><span class="si">{</span><span class="n">requested_parent</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">temporary_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span>
+            <span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;veragrid_fmu_stage_&quot;</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">normalized_parent</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Could not create a private FMU staging child&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">temporary_path</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_staging_parent_location</span><span class="p">(</span>
+    <span class="n">source</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">staging_parent</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Reject a staging parent located inside a directory source.</span>
+
+<span class="sd">    Creating staging below the source would make the new snapshot visible to</span>
+<span class="sd">    ``os.walk`` and could recursively copy temporary state into itself.</span>
+
+<span class="sd">    :param source: Resolved archive or directory source.</span>
+<span class="sd">    :param staging_parent: Effective parent selected before any directory creation.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises ValueError: If a directory source contains the staging parent.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">source</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+        <span class="n">requested_parent</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">staging_parent</span><span class="p">)</span>
+        <span class="n">_validate_path_components</span><span class="p">(</span><span class="n">requested_parent</span><span class="p">,</span> <span class="s2">&quot;staging parent&quot;</span><span class="p">)</span>
+        <span class="n">normalized_parent</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">requested_parent</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">normalized_parent</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+            <span class="n">parent_is_inside_source</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="n">parent_is_inside_source</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="n">parent_is_inside_source</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU staging parent cannot be inside a directory source&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+
+<div class="viewcode-block" id="stage_fmu_source">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.staging.stage_fmu_source">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">stage_fmu_source</span><span class="p">(</span>
+    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">expected_receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span><span class="p">,</span>
+    <span class="n">staging_parent</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">inspection_policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmuStagingArea</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create a private FMU snapshot bound to an earlier inspection receipt.</span>
+
+<span class="sd">    Archives are copied, re-inspected, extracted without ``extractall``, and</span>
+<span class="sd">    compared byte for byte with their private extracted trees. Directory</span>
+<span class="sd">    sources are copied without following links and both source and destination</span>
+<span class="sd">    receipts must match. No binary is loaded or executed by this operation.</span>
+
+<span class="sd">    :param path: FMU ZIP or extracted directory inspected earlier.</span>
+<span class="sd">    :param expected_receipt: Receipt whose exact source representation is required.</span>
+<span class="sd">    :param staging_parent: Optional parent for one uniquely owned temporary child.</span>
+<span class="sd">        The resolved source parent is used when this value is ``None``.</span>
+<span class="sd">    :param inspection_policy: Optional finite limits reused for staging validation.</span>
+<span class="sd">    :return: Owner of the verified private snapshot.</span>
+<span class="sd">    :raises ValueError: If the source changed or staging cannot be verified.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">requested_source</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">_validate_path_components</span><span class="p">(</span><span class="n">requested_source</span><span class="p">,</span> <span class="s2">&quot;source&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">requested_source</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">or</span> <span class="n">requested_source</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+            <span class="n">source</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">requested_source</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU staging source is unavailable: </span><span class="si">{</span><span class="n">requested_source</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not resolve FMU staging source </span><span class="si">{</span><span class="n">requested_source</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+
+    <span class="n">_validate_source_receipt</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">expected_receipt</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">inspection_policy</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span> <span class="o">=</span> <span class="n">FmuArchiveInspectionPolicy</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">policy</span> <span class="o">=</span> <span class="n">inspection_policy</span>
+
+    <span class="c1"># The unique child is created only after source and receipt ownership have</span>
+    <span class="c1"># been checked. Every subsequent failure releases exactly this child.</span>
+    <span class="n">effective_staging_parent</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span>
+    <span class="k">if</span> <span class="n">staging_parent</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">effective_staging_parent</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">parent</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">effective_staging_parent</span> <span class="o">=</span> <span class="n">staging_parent</span>
+    <span class="n">_validate_staging_parent_location</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">effective_staging_parent</span><span class="p">)</span>
+    <span class="n">staging_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">_create_temporary_root</span><span class="p">(</span><span class="n">effective_staging_parent</span><span class="p">)</span>
+    <span class="n">normalized_staging_parent</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">staging_root</span><span class="o">.</span><span class="n">parent</span>
+    <span class="n">fmu_directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">staging_root</span> <span class="o">/</span> <span class="s2">&quot;fmu&quot;</span>
+    <span class="n">source_copy</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">expected_receipt</span><span class="o">.</span><span class="n">source_kind</span> <span class="o">==</span> <span class="n">FmuSourceKind</span><span class="o">.</span><span class="n">ZIP</span><span class="p">:</span>
+            <span class="n">source_copy</span> <span class="o">=</span> <span class="n">staging_root</span> <span class="o">/</span> <span class="s2">&quot;source.fmu&quot;</span>
+            <span class="n">copied_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_copy_regular_file</span><span class="p">(</span>
+                <span class="n">source</span><span class="p">,</span>
+                <span class="n">source_copy</span><span class="p">,</span>
+                <span class="n">policy</span><span class="o">.</span><span class="n">max_archive_bytes</span><span class="p">,</span>
+                <span class="n">policy</span><span class="o">.</span><span class="n">read_chunk_bytes</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">copied_size</span> <span class="o">==</span> <span class="n">expected_receipt</span><span class="o">.</span><span class="n">source_size</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU archive size changed before private staging&quot;</span><span class="p">)</span>
+
+            <span class="c1"># Inspection of the private copy binds every later operation to the</span>
+            <span class="c1"># bytes that survived the copy rather than reopening the source.</span>
+            <span class="n">private_result</span><span class="p">:</span> <span class="n">FmuInspectionResult</span> <span class="o">=</span> <span class="n">inspect_fmu</span><span class="p">(</span><span class="n">source_copy</span><span class="p">,</span> <span class="n">policy</span><span class="o">=</span><span class="n">policy</span><span class="p">)</span>
+            <span class="n">_validate_matching_receipts</span><span class="p">(</span><span class="n">expected_receipt</span><span class="p">,</span> <span class="n">private_result</span><span class="o">.</span><span class="n">receipt</span><span class="p">,</span> <span class="s2">&quot;archive staging&quot;</span><span class="p">)</span>
+            <span class="n">_extract_private_archive</span><span class="p">(</span><span class="n">source_copy</span><span class="p">,</span> <span class="n">fmu_directory</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
+            <span class="n">_verify_extracted_archive</span><span class="p">(</span><span class="n">source_copy</span><span class="p">,</span> <span class="n">fmu_directory</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
+            <span class="n">fmu_directory_result</span><span class="p">:</span> <span class="n">FmuInspectionResult</span> <span class="o">=</span> <span class="n">inspect_fmu</span><span class="p">(</span><span class="n">fmu_directory</span><span class="p">,</span> <span class="n">policy</span><span class="o">=</span><span class="n">policy</span><span class="p">)</span>
+            <span class="n">_validate_private_archive_identity</span><span class="p">(</span><span class="n">source_copy</span><span class="p">,</span> <span class="n">private_result</span><span class="o">.</span><span class="n">receipt</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
+            <span class="n">private_source_receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span> <span class="o">=</span> <span class="n">private_result</span><span class="o">.</span><span class="n">receipt</span>
+            <span class="n">private_directory_receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span> <span class="o">=</span> <span class="n">fmu_directory_result</span><span class="o">.</span><span class="n">receipt</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">expected_receipt</span><span class="o">.</span><span class="n">source_kind</span> <span class="o">==</span> <span class="n">FmuSourceKind</span><span class="o">.</span><span class="n">DIRECTORY</span><span class="p">:</span>
+                <span class="n">_copy_directory_snapshot</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">fmu_directory</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
+                <span class="n">private_result</span> <span class="o">=</span> <span class="n">inspect_fmu</span><span class="p">(</span><span class="n">fmu_directory</span><span class="p">,</span> <span class="n">policy</span><span class="o">=</span><span class="n">policy</span><span class="p">)</span>
+                <span class="n">_validate_matching_receipts</span><span class="p">(</span><span class="n">expected_receipt</span><span class="p">,</span> <span class="n">private_result</span><span class="o">.</span><span class="n">receipt</span><span class="p">,</span> <span class="s2">&quot;directory snapshot&quot;</span><span class="p">)</span>
+                <span class="n">private_source_receipt</span> <span class="o">=</span> <span class="n">private_result</span><span class="o">.</span><span class="n">receipt</span>
+                <span class="n">private_directory_receipt</span> <span class="o">=</span> <span class="n">private_result</span><span class="o">.</span><span class="n">receipt</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported FMU staging source kind </span><span class="si">{</span><span class="n">expected_receipt</span><span class="o">.</span><span class="n">source_kind</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">FmuStagingArea</span><span class="p">(</span>
+            <span class="n">root</span><span class="o">=</span><span class="n">staging_root</span><span class="p">,</span>
+            <span class="n">staging_parent</span><span class="o">=</span><span class="n">normalized_staging_parent</span><span class="p">,</span>
+            <span class="n">fmu_directory</span><span class="o">=</span><span class="n">fmu_directory</span><span class="p">,</span>
+            <span class="n">source_copy</span><span class="o">=</span><span class="n">source_copy</span><span class="p">,</span>
+            <span class="n">source_receipt</span><span class="o">=</span><span class="n">private_source_receipt</span><span class="p">,</span>
+            <span class="n">fmu_directory_receipt</span><span class="o">=</span><span class="n">private_directory_receipt</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">except</span> <span class="ne">BaseException</span><span class="p">:</span>
+        <span class="c1"># Normal failures and cancellations still release the exact private</span>
+        <span class="c1"># child. A cleanup failure deliberately replaces the original error so</span>
+        <span class="c1"># the caller cannot mistake uncertain ownership for successful cleanup.</span>
+        <span class="n">incomplete_staging</span><span class="p">:</span> <span class="n">FmuStagingArea</span> <span class="o">=</span> <span class="n">FmuStagingArea</span><span class="p">(</span>
+            <span class="n">root</span><span class="o">=</span><span class="n">staging_root</span><span class="p">,</span>
+            <span class="n">staging_parent</span><span class="o">=</span><span class="n">normalized_staging_parent</span><span class="p">,</span>
+            <span class="n">fmu_directory</span><span class="o">=</span><span class="n">fmu_directory</span><span class="p">,</span>
+            <span class="n">source_copy</span><span class="o">=</span><span class="n">source_copy</span><span class="p">,</span>
+            <span class="n">source_receipt</span><span class="o">=</span><span class="n">expected_receipt</span><span class="p">,</span>
+            <span class="n">fmu_directory_receipt</span><span class="o">=</span><span class="n">expected_receipt</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">incomplete_staging</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="k">raise</span></div>
+
+
+
+<div class="viewcode-block" id="revalidate_fmu_staging_area">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.staging.revalidate_fmu_staging_area">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">revalidate_fmu_staging_area</span><span class="p">(</span>
+    <span class="n">staging</span><span class="p">:</span> <span class="n">FmuStagingArea</span><span class="p">,</span>
+    <span class="n">inspection_policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmuInspectionReceipt</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Revalidate a private FMU tree immediately before a future native load.</span>
+
+<span class="sd">    This operation closes the gap between staging creation and consumption. It</span>
+<span class="sd">    still does not approve or sandbox the FMU; it only confirms that the owned</span>
+<span class="sd">    snapshot has not changed since creation.</span>
+
+<span class="sd">    :param staging: Active private staging owner to revalidate.</span>
+<span class="sd">    :param inspection_policy: Optional finite limits used during revalidation.</span>
+<span class="sd">    :return: Fresh receipt for the private runtime tree.</span>
+<span class="sd">    :raises ValueError: If the staging area is closed or content changed.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">staging</span><span class="o">.</span><span class="n">is_closed</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Closed FMU staging areas cannot be revalidated&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">inspection_policy</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span> <span class="o">=</span> <span class="n">FmuArchiveInspectionPolicy</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">policy</span> <span class="o">=</span> <span class="n">inspection_policy</span>
+
+    <span class="n">source_copy</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">staging</span><span class="o">.</span><span class="n">get_source_copy</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">source_copy</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">staging</span><span class="o">.</span><span class="n">get_source_receipt</span><span class="p">()</span><span class="o">.</span><span class="n">source_kind</span> <span class="o">==</span> <span class="n">FmuSourceKind</span><span class="o">.</span><span class="n">DIRECTORY</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU staging source receipt is inconsistent&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">staging</span><span class="o">.</span><span class="n">get_source_receipt</span><span class="p">()</span><span class="o">.</span><span class="n">source_kind</span> <span class="o">==</span> <span class="n">FmuSourceKind</span><span class="o">.</span><span class="n">ZIP</span><span class="p">:</span>
+            <span class="n">_validate_private_archive_identity</span><span class="p">(</span><span class="n">source_copy</span><span class="p">,</span> <span class="n">staging</span><span class="o">.</span><span class="n">get_source_receipt</span><span class="p">(),</span> <span class="n">policy</span><span class="p">)</span>
+            <span class="n">_verify_extracted_archive</span><span class="p">(</span><span class="n">source_copy</span><span class="p">,</span> <span class="n">staging</span><span class="o">.</span><span class="n">get_fmu_directory</span><span class="p">(),</span> <span class="n">policy</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU staging archive receipt is inconsistent&quot;</span><span class="p">)</span>
+
+    <span class="n">current_directory_result</span><span class="p">:</span> <span class="n">FmuInspectionResult</span> <span class="o">=</span> <span class="n">inspect_fmu</span><span class="p">(</span>
+        <span class="n">staging</span><span class="o">.</span><span class="n">get_fmu_directory</span><span class="p">(),</span>
+        <span class="n">policy</span><span class="o">=</span><span class="n">policy</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">_validate_matching_receipts</span><span class="p">(</span>
+        <span class="n">staging</span><span class="o">.</span><span class="n">get_fmu_directory_receipt</span><span class="p">(),</span>
+        <span class="n">current_directory_result</span><span class="o">.</span><span class="n">receipt</span><span class="p">,</span>
+        <span class="s2">&quot;staging revalidation&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">current_directory_result</span><span class="o">.</span><span class="n">receipt</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

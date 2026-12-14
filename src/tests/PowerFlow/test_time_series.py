@@ -16,7 +16,7 @@ def test_time_series():
 
     pf_options = PowerFlowOptions(solver_type=SolverType.NR, verbose=0, control_q=False)
 
-    ts = PowerFlowTimeSeriesDriver(grid=main_circuit, options=pf_options, time_indices=np.arange(0, 96))
+    ts = PowerFlowTimeSeriesDriver(grid=main_circuit, options=pf_options, time_indices=np.arange(0, 96), scn_idx=0)
     ts.run()
 
     data = open_data_frame_from_zip(file_name_zip=os.path.join('data', 'results', 'Results_IEEE39_1W.zip'),

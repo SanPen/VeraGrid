@@ -10,6 +10,8 @@ from typing import Sequence
 
 import numpy as np
 
+from VeraGridEngine.basic_structures import Logger
+from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_model_data import JMartiSampleSource
 from VeraGridEngine.Devices.Branches.line import Line
 from VeraGridEngine.Devices.Branches.overhead_line_type import OverheadLineType
 from VeraGridEngine.Devices.Branches.overhead_line_type import calc_y_matrix
@@ -22,12 +24,15 @@ from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_options import JMartiF
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_frequency_samples import JMartiFrequencySamples
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_frequency_samples import build_jmarti_frequency_samples
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_loewner_seed import build_jmarti_mode_loewner_seed
+from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_loewner_seed import JMartiModeLoewnerSeed
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_modal_processing import JMartiModalSamples
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_modal_processing import JMartiModeDelayEstimate
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_modal_processing import build_jmarti_modal_samples
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_modal_processing import estimate_jmarti_mode_delays
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_passivity import JMartiPassivityReport
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_passivity import evaluate_jmarti_passivity_report
+from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_passivity import enforce_jmarti_hres_passivity
+from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_passivity import enforce_jmarti_yc_passivity
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_vector_fit import JMartiRationalModeFit
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_vector_fit import build_jmarti_mode_vector_fit
 
@@ -299,6 +304,7 @@ def load_jmarti_frequency_samples_from_npz(file_path: str,
         y_per_length=_select_square_submatrices(y_per_length, phase_selection),
         line_length_m=line_length_m,
         phase_labels=selected_labels,
+        sample_source=JMartiSampleSource.ImportedFrequencyMatrices,
     )
 
 
@@ -538,6 +544,10 @@ def build_jmarti_frequency_samples_from_line(line: Line,
     selected_labels: tuple[str, ...]
 
     if isinstance(template, OverheadLineType) and len(template.wires_in_tower.data) > 0:
+        if frequency_hz.size == 0:
+            raise ValueError("JMARTI overhead-line frequency sweep requires at least one frequency sample")
+        else:
+            pass
         z_per_length: np.ndarray | None = None
         y_per_length: np.ndarray | None = None
         available_labels: tuple[str, ...] | None = None
@@ -546,6 +556,8 @@ def build_jmarti_frequency_samples_from_line(line: Line,
         y_full: np.ndarray
         z_phase_ids: Sequence[int]
         y_phase_ids: Sequence[int]
+        phase_selection: np.ndarray = np.empty(0, dtype=np.int64)
+        selected_labels: tuple[str, ...] = ()
 
         while sample_index < frequency_hz.size:
             z_full, z_phase_ids, _, _, _ = calc_z_matrix(template.wires_in_tower,
@@ -584,6 +596,7 @@ def build_jmarti_frequency_samples_from_line(line: Line,
             y_per_length=y_per_length_pu,
             line_length_m=float(line.length) * 1000.0,
             phase_labels=selected_labels,
+            sample_source=JMartiSampleSource.OverheadGeometrySweep,
         )
     elif isinstance(template, OverheadLineType) and template.z_nabc is not None and template.y_nabc is not None:
         available_labels = _build_available_phase_labels(template.z_phases_nabc, template.z_nabc.shape[0])
@@ -608,6 +621,7 @@ def build_jmarti_frequency_samples_from_line(line: Line,
             y_per_length=y_per_length_pu,
             line_length_m=float(line.length) * 1000.0,
             phase_labels=selected_labels,
+            sample_source=JMartiSampleSource.NominalPhaseRlgc,
         )
     elif isinstance(template, SequenceLineType):
         z_full_sweep, y_full_sweep, available_labels = _build_sequence_line_frequency_sweep(
@@ -630,6 +644,7 @@ def build_jmarti_frequency_samples_from_line(line: Line,
             y_per_length=y_per_length_pu,
             line_length_m=float(line.length) * 1000.0,
             phase_labels=selected_labels,
+            sample_source=JMartiSampleSource.SequenceRlgc,
         )
     elif isinstance(template, UndergroundLineType):
         z_full_sweep, y_full_sweep, available_labels = _build_underground_line_frequency_sweep(
@@ -652,6 +667,7 @@ def build_jmarti_frequency_samples_from_line(line: Line,
             y_per_length=y_per_length_pu,
             line_length_m=float(line.length) * 1000.0,
             phase_labels=selected_labels,
+            sample_source=JMartiSampleSource.UndergroundSequenceRlgc,
         )
     else:
         raise ValueError(
@@ -689,8 +705,83 @@ def build_jmarti_hres_modal_responses(modal_samples: JMartiModalSamples,
     )
 
 
+def _build_jmarti_physical_propagation_fit(modal_samples: JMartiModalSamples,
+                                            initial_delay: JMartiModeDelayEstimate,
+                                            options: JMartiFitOptions
+                                            ) -> tuple[JMartiRationalModeFit, JMartiModeDelayEstimate]:
+    """Compare two nonnegative delay proposals, each fitted and passivity-enforced.
+
+    A sampled phase limit is a fitting proposal, not an exact wavefront theorem.
+    The original affine-window estimate remains the other proposal. Selection
+    uses the existing relative complex least-squares objective, without a new
+    scientific error threshold or a change to any declared model/runtime.
+
+    :param modal_samples: Existing modalized physical samples, including DC.
+    :param initial_delay: Existing per-mode affine phase estimate.
+    :param options: Existing order, window and direct-term settings.
+    :return: Best constructed propagation fit and its consistent delay record.
+    """
+    frequency: np.ndarray = modal_samples.get_frequency_hz()
+    omega: np.ndarray = modal_samples.get_angular_frequency_rad_per_s()
+    mode_index: int = initial_delay.get_mode_index()
+    gamma_length: np.ndarray = modal_samples.get_gamma_modal()[:, mode_index] * modal_samples.get_line_length_m()
+    positive: np.ndarray = omega > 0.0
+    initial_tau: float = max(0.0, initial_delay.get_tau_s())
+    phase_tau: float = max(0.0, float(np.min(gamma_length.imag[positive] / omega[positive])))
+    best_fit: JMartiRationalModeFit | None = None
+    best_tau: float = initial_tau
+    tau: float
+    proposal_index: int
+    response: np.ndarray
+    candidate: JMartiRationalModeFit
+    for proposal_index, tau in enumerate((initial_tau, phase_tau)):
+        if proposal_index == 0 or tau != initial_tau:
+            response = np.exp(-gamma_length + 1j * omega * tau)
+            # Literature practice (Marti; Gustavsen-Semlyen): VF with relocated
+            # poles and a strictly proper Hres, then minimal residue correction
+            # so that |Hres(jw)| <= 1 holds at every frequency, out of band too.
+            seed: JMartiModeLoewnerSeed = build_jmarti_mode_loewner_seed(
+                frequency_hz=frequency, response_values=response, target_name="Hres",
+                mode_index=mode_index, options=options, real_model=True)
+            candidate = build_jmarti_mode_vector_fit(
+                frequency_hz=frequency, response_values=response, loewner_seed=seed,
+                options=options, real_model=True, strictly_proper=True)
+            # A failure means the band is too narrow to constrain the fit out of
+            # band; the error asks for a wider sweep instead of a degraded model.
+            candidate = enforce_jmarti_hres_passivity(candidate, frequency, response, options)
+            if best_fit is None or candidate.get_fit_error_rms() < best_fit.get_fit_error_rms():
+                best_fit, best_tau = candidate, tau
+            else:
+                pass
+        else:
+            pass
+    if best_fit is None:
+        raise ValueError("JMARTI physical propagation has no constructed candidate")
+    else:
+        pass
+    selected: np.ndarray = np.ones(frequency.size, dtype=np.bool_)
+    if options.get_use_delay_fit_window():
+        selected = ((frequency >= options.get_delay_fit_low_hz()) &
+                    (frequency <= options.get_delay_fit_high_hz()))
+    else:
+        pass
+    if np.count_nonzero(selected) >= 2:
+        pass
+    else:
+        selected = np.ones(frequency.size, dtype=np.bool_)
+    # Refit only the intercept at the selected slope, so the retained RMS is
+    # for the actual selected delay on the same effective estimation window.
+    phase_error: np.ndarray = gamma_length.imag[selected] - omega[selected] * best_tau
+    phase_error = phase_error - np.mean(phase_error)
+    return best_fit, JMartiModeDelayEstimate(
+        mode_index=mode_index, tau_s=best_tau,
+        rms_phase_error_rad=float(np.sqrt(np.mean(phase_error * phase_error))))
+
+
 def build_jmarti_fit_bundle_from_frequency_samples(samples: JMartiFrequencySamples,
-                                                   options: JMartiFitOptions | None = None) -> JMartiFitBundle:
+                                                   options: JMartiFitOptions | None = None,
+                                                   logger: Logger | None = None,
+                                                   real_model: bool = True) -> JMartiFitBundle:
     """
     Run the full first-generation JMARTI fitting pipeline on one sample set.
 
@@ -700,11 +791,21 @@ def build_jmarti_fit_bundle_from_frequency_samples(samples: JMartiFrequencySampl
 
     :param samples: Frequency-domain line dataset.
     :param options: Optional user-configurable fit options.
-    :return: Offline JMARTI fit bundle.
+    :param logger: Optional caller-owned diagnostic log; warnings do not change the fit.
+    :param real_model: Build real constant modes, a real Yc whose real part is
+        enforced positive at every frequency, and strictly proper Hres fits with
+        relocated poles whose gain is enforced to |Hres(jw)| <= 1 at every
+        frequency (Hamiltonian checks plus minimal residue corrections). Delay selection is a finite-band approximation,
+        not a physical wavefront certificate. False explicitly preserves the
+        unconstrained complex mathematical pipeline.
+    :return: Offline JMARTI fit bundle, not a scientific acceptance certificate.
     """
     resolved_options: JMartiFitOptions = JMartiFitOptions() if options is None else options
-    modal_samples: JMartiModalSamples = build_jmarti_modal_samples(samples=samples, options=resolved_options)
-    mode_delays: list[JMartiModeDelayEstimate] = estimate_jmarti_mode_delays(modal_samples, options=resolved_options)
+    modal_samples: JMartiModalSamples = build_jmarti_modal_samples(
+        samples=samples, options=resolved_options, real_model=real_model)
+    mode_delays: list[JMartiModeDelayEstimate] = estimate_jmarti_mode_delays(
+        modal_samples, options=resolved_options, logger=logger,
+    )
     hres_modal: np.ndarray = build_jmarti_hres_modal_responses(modal_samples=modal_samples, mode_delays=mode_delays)
     frequency_hz: np.ndarray = modal_samples.get_frequency_hz()
     mode_count: int = modal_samples.get_mode_count()
@@ -729,24 +830,56 @@ def build_jmarti_fit_bundle_from_frequency_samples(samples: JMartiFrequencySampl
                     target_name="Yc",
                     mode_index=mode_index,
                     options=resolved_options,
+                    real_model=real_model,
+                    logger=logger,
                 ),
                 options=resolved_options,
+                real_model=real_model,
             )
         )
-        hres_fits.append(
-            build_jmarti_mode_vector_fit(
-                frequency_hz=frequency_hz,
-                response_values=hres_response_values,
-                loewner_seed=build_jmarti_mode_loewner_seed(
+        if real_model:
+            # Positive-real Yc (Re Yc(jw) >= 0 at all frequencies), as EMTP and
+            # PSCAD enforce; it needs a proper fit with Yc(inf) = 1/Zc > 0. Policy:
+            # Hres is strictly proper by construction, so its enforcement can only
+            # fail by non-convergence (an error); a Yc precondition depends on the
+            # user's VF options, so an improper Yc is kept and the skip is logged.
+            if (yc_fits[-1].get_proportional_term() == 0.0 and
+                    float(np.real(yc_fits[-1].get_constant_term())) > 0.0):
+                yc_fits[-1] = enforce_jmarti_yc_passivity(
+                    yc_fits[-1], frequency_hz, yc_response_values, resolved_options)
+            elif logger is not None:
+                logger.add_warning(
+                    "JMARTI Yc positive-real enforcement skipped: it requires a proper Yc fit with D > 0",
+                    device=f"mode {mode_index}", device_class="JMARTI fitting", device_property="Yc",
+                    value=(f"D={yc_fits[-1].get_constant_term()}; "
+                           f"E={yc_fits[-1].get_proportional_term()}"),
+                    expected_value="vf_include_constant_term=True, vf_include_proportional_term=False")
+            else:
+                pass
+            physical_fit: JMartiRationalModeFit
+            physical_delay: JMartiModeDelayEstimate
+            physical_fit, physical_delay = _build_jmarti_physical_propagation_fit(
+                modal_samples, mode_delays[mode_index], resolved_options)
+            hres_fits.append(physical_fit)
+            mode_delays[mode_index] = physical_delay
+        else:
+            hres_fits.append(
+                build_jmarti_mode_vector_fit(
                     frequency_hz=frequency_hz,
                     response_values=hres_response_values,
-                    target_name="Hres",
-                    mode_index=mode_index,
+                    loewner_seed=build_jmarti_mode_loewner_seed(
+                        frequency_hz=frequency_hz,
+                        response_values=hres_response_values,
+                        target_name="Hres",
+                        mode_index=mode_index,
+                        options=resolved_options,
+                        real_model=real_model,
+                        logger=logger,
+                    ),
                     options=resolved_options,
-                ),
-                options=resolved_options,
+                    real_model=real_model,
+                )
             )
-        )
         mode_index += 1
 
     combined_fits = list(yc_fits)
@@ -758,10 +891,46 @@ def build_jmarti_fit_bundle_from_frequency_samples(samples: JMartiFrequencySampl
         options=resolved_options,
     )
 
+    # The options own warning/check tolerances; diagnostics never turn them into fit rejection.
+    if logger is not None:
+        reference_selection: str = "manual" if resolved_options.get_reference_frequency_hz() > 0.0 else "automatic"
+        logger.add_info(
+            "JMARTI modal reference selection",
+            device_class="JMARTI fitting", device_property="modal_reference",
+            value=(f"mode={reference_selection}; "
+                   f"requested_reference_hz={resolved_options.get_reference_frequency_hz()}; "
+                   f"resolved_reference_hz={modal_samples.get_reference_frequency_hz()}"),
+        )
+        tolerance: float = resolved_options.get_decoupling_warning_tolerance()
+        target: str
+        errors: np.ndarray
+        for target, errors in (("Z", modal_samples.get_decoupling_error_z()),
+                               ("Y", modal_samples.get_decoupling_error_y())):
+            peak_index: int = int(np.argmax(errors))
+            if float(errors[peak_index]) > tolerance:
+                logger.add_warning(
+                    "JMARTI modal decoupling exceeds configured warning tolerance", device=target,
+                    device_class="JMARTI fitting", device_property="decoupling",
+                    value=(f"maximum_error={float(errors[peak_index])}; "
+                           f"frequency_hz={float(frequency_hz[peak_index])}"),
+                    expected_value=tolerance,
+                )
+            else:
+                pass
+        logger.add_info(
+            "JMARTI sampled passivity-like check limits",
+            device_class="JMARTI fitting", device_property="passivity_like",
+            value=(f"minimum_real_yc_tolerance={resolved_options.get_passivity_minimum_real_yc_tolerance()}; "
+                   f"maximum_hres_gain_tolerance={resolved_options.get_passivity_maximum_hres_gain_tolerance()}"),
+        )
+    else:
+        pass
+
     return build_jmarti_fit_bundle(
         modal_samples=modal_samples,
         mode_delays=mode_delays,
         yc_fits=yc_fits,
         hres_fits=hres_fits,
         passivity_report=passivity_report,
+        logger=logger,
     )

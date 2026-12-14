@@ -1,0 +1,260 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dgs.devices.other.visbutton &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dgs.devices.other.visbutton</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.dgs.devices.other.visbutton</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.base.dgsproperty</span><span class="w"> </span><span class="kn">import</span> <span class="n">DgsProperty</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.base.dgselement</span><span class="w"> </span><span class="kn">import</span> <span class="n">DGSElement</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices._parsing</span><span class="w"> </span><span class="kn">import</span> <span class="n">dgs_get</span><span class="p">,</span> <span class="n">infer_dgs_vector_size</span><span class="p">,</span> <span class="n">parse_dgs_float_vector</span><span class="p">,</span> <span class="n">parse_dgs_size</span><span class="p">,</span> <span class="n">split_dgs_line</span>
+
+
+
+<div class="viewcode-block" id="VisButton">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.visbutton.VisButton">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">VisButton</span><span class="p">(</span><span class="n">DGSElement</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;PowerFactory diagram button, including its action and target.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;ID&quot;</span><span class="p">,</span> <span class="s2">&quot;loc_name&quot;</span><span class="p">,</span> <span class="s2">&quot;fold_id&quot;</span><span class="p">,</span> <span class="s2">&quot;chr_name&quot;</span><span class="p">,</span> <span class="s2">&quot;for_name&quot;</span><span class="p">,</span> <span class="s2">&quot;dat_src&quot;</span><span class="p">,</span> <span class="s2">&quot;gnrl_modby&quot;</span><span class="p">,</span> <span class="s2">&quot;Variable&quot;</span><span class="p">,</span>
+                 <span class="s2">&quot;aleg&quot;</span><span class="p">,</span> <span class="s2">&quot;caption&quot;</span><span class="p">,</span> <span class="s2">&quot;iSchemeStatus&quot;</span><span class="p">,</span> <span class="s2">&quot;FrmVis&quot;</span><span class="p">,</span> <span class="s2">&quot;Depth&quot;</span><span class="p">,</span> <span class="s2">&quot;iBordFont&quot;</span><span class="p">,</span> <span class="s2">&quot;ishort&quot;</span><span class="p">,</span> <span class="s2">&quot;ileg&quot;</span><span class="p">,</span>
+                 <span class="s2">&quot;show_cap&quot;</span><span class="p">,</span> <span class="s2">&quot;action&quot;</span><span class="p">,</span> <span class="s2">&quot;Font&quot;</span><span class="p">,</span> <span class="s2">&quot;color&quot;</span><span class="p">,</span> <span class="s2">&quot;inv&quot;</span><span class="p">,</span> <span class="s2">&quot;iedit&quot;</span><span class="p">,</span> <span class="s2">&quot;temp&quot;</span><span class="p">,</span> <span class="s2">&quot;iFreeze&quot;</span><span class="p">,</span> <span class="s2">&quot;iExecMode&quot;</span><span class="p">,</span>
+                 <span class="s2">&quot;Stack&quot;</span><span class="p">,</span> <span class="s2">&quot;gnrl_modif&quot;</span><span class="p">,</span> <span class="s2">&quot;pObj&quot;</span><span class="p">,</span> <span class="s2">&quot;pCmd&quot;</span><span class="p">,</span> <span class="s2">&quot;Position&quot;</span><span class="p">,</span> <span class="s2">&quot;raw_pfd_payload&quot;</span><span class="p">)</span>
+    <span class="n">element_type</span> <span class="o">=</span> <span class="s2">&quot;VisButton&quot;</span>
+    <span class="n">properties_list</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;ID&quot;</span><span class="p">,</span> <span class="s2">&quot;a:40&quot;</span><span class="p">,</span> <span class="s2">&quot;Object identifier&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;ID&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;loc_name&quot;</span><span class="p">,</span> <span class="s2">&quot;a:80&quot;</span><span class="p">,</span> <span class="s2">&quot;Name&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;loc_name&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;fold_id&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Parent&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;fold_id&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;chr_name&quot;</span><span class="p">,</span> <span class="s2">&quot;a:40&quot;</span><span class="p">,</span> <span class="s2">&quot;Description&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;chr_name&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;for_name&quot;</span><span class="p">,</span> <span class="s2">&quot;a:100&quot;</span><span class="p">,</span> <span class="s2">&quot;Foreign name&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;for_name&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;dat_src&quot;</span><span class="p">,</span> <span class="s2">&quot;a:6&quot;</span><span class="p">,</span> <span class="s2">&quot;Data source&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;dat_src&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;gnrl_modby&quot;</span><span class="p">,</span> <span class="s2">&quot;a:80&quot;</span><span class="p">,</span> <span class="s2">&quot;Last modifying user&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;gnrl_modby&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;Variable&quot;</span><span class="p">,</span> <span class="s2">&quot;a:512&quot;</span><span class="p">,</span> <span class="s2">&quot;Variable&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;Variable&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;aleg&quot;</span><span class="p">,</span> <span class="s2">&quot;a:512&quot;</span><span class="p">,</span> <span class="s2">&quot;Legend&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;aleg&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;caption&quot;</span><span class="p">,</span> <span class="s2">&quot;a:80&quot;</span><span class="p">,</span> <span class="s2">&quot;Caption&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;caption&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;iSchemeStatus&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Scheme status&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;iSchemeStatus&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;FrmVis&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Frame visibility&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;FrmVis&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;Depth&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Depth&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;Depth&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;iBordFont&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Border font&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;iBordFont&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;ishort&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Short display&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;ishort&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;ileg&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Legend display&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;ileg&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;show_cap&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Caption display&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;show_cap&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;action&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Button action&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;action&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;Font&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Font&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;Font&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;color&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Colour&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;color&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;inv&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Invert display&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;inv&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;iedit&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Editing option&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;iedit&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;temp&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Temporary flag&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;temp&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;iFreeze&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Freeze option&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;iFreeze&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;iExecMode&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Execution mode&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;iExecMode&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;Stack&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stack position&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;Stack&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;gnrl_modif&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Modification timestamp&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;gnrl_modif&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;pObj&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Target object&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;pObj&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;pCmd&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Command&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;pCmd&quot;</span><span class="p">),</span>
+    <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize button data.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ID</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">loc_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fold_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">chr_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">for_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dat_src</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gnrl_modby</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Variable</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">aleg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">caption</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iSchemeStatus</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">FrmVis</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iBordFont</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ishort</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ileg</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">show_cap</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">action</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Font</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">inv</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iedit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">temp</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iFreeze</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iExecMode</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Stack</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gnrl_modif</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pObj</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pCmd</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Position</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">raw_pfd_payload</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="VisButton.parse_line">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.visbutton.VisButton.parse_line">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_line</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">line</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">header_map</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">VisButton</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read button data and up to four position coordinates.</span>
+
+<span class="sd">        :param line: Complete DGS record.</span>
+<span class="sd">        :param header_map: Column names and indices.</span>
+<span class="sd">        :return: Parsed button.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">parts</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">split_dgs_line</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+        <span class="n">obj</span><span class="p">:</span> <span class="n">VisButton</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">parse_line</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">header_map</span><span class="p">)</span>
+        <span class="n">count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">infer_dgs_vector_size</span><span class="p">(</span><span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;Position&quot;</span><span class="p">)</span>
+        <span class="n">raw_size</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">dgs_get</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;Position:SIZEROW&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">raw_size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">raw_size</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;*&quot;</span><span class="p">}:</span>
+            <span class="n">count</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">parse_dgs_size</span><span class="p">(</span><span class="n">raw_size</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">count</span> <span class="o">&lt;=</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="n">obj</span><span class="o">.</span><span class="n">Position</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;Position&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">obj</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

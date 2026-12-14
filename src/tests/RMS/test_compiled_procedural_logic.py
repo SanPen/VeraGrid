@@ -71,6 +71,17 @@ def test_rms_compiled_procedural_equivalence(
     problem._parameters_values = list((Const(2.0),))
     problem._variable_parameters = list((bias, first, second))
     problem._procedural_expression_compiler = None
+    if isinstance(problem, RmsProblemDae):
+        # Reproduce the continuous parameter and clock metadata normally built
+        # before the scalar RMS updater is bound. The fixture has no events.
+        problem._runtime_continuous_parameters = list((bias,))
+        problem._runtime_continuous_eqs = list((block.event_dict[bias],))
+        problem._continuous_event_parameter_uids = set((bias.uid,))
+        problem._continuous_runtime_events = dict()
+        problem._clock_boundaries = set()
+        problem._manufacturer_native_runtime_session = None
+    else:
+        pass
     problem._initialize_procedural_logic_updater()
     compiled: BlockProceduralLogicUpdater | None = problem._procedural_logic_updater
     interpreted: BlockProceduralLogicUpdater | None = build_boundary_updater_from_block(

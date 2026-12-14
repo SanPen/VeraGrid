@@ -12,6 +12,7 @@ from VeraGridEngine.Simulations.Derivatives.ac_jacobian import create_J_vc_csc
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.common_functions import (compute_fx_error,
                                                                                     power_flow_post_process_nonlinear)
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls import (control_q_inside_method,
+                                                                                     get_reactive_power_control_contributions,
                                                                                      DiscreteShuntControlState,
                                                                                      QvDroopControlState,
                                                                                      compute_slack_distribution)
@@ -20,7 +21,7 @@ from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.common_functions impo
                                                                                     compute_fx, polar_to_rect)
 from VeraGridEngine.Topology.simulation_indices import compile_types
 from VeraGridEngine.basic_structures import Vec, IntVec, CxVec
-from VeraGridEngine.Utils.Sparse.csc2 import CSC
+from VeraGridEngine.Utils.Sparse.csc2 import CscTuple
 
 
 class PfBasicFormulation(PfFormulationTemplate):
@@ -167,7 +168,9 @@ class PfBasicFormulation(PfFormulationTemplate):
 
         # compute the function residual
         # Assumes the internal vars were updated already with self.x2var()
-        Sbus = compute_zip_power(self.S0, self.I0, self.Y0, Vm)
+        Sbus = (compute_zip_power(self.S0, self.I0, self.Y0, Vm)
+                + self.nc.get_exponential_load_injections_pu(Vm)
+                + V * np.conj(self.nc.bus_data.I_norton))
         Scalc = compute_power(self.adm.Ybus, V)
         dS = Scalc - Sbus  # compute the mismatch
         _f = np.r_[
@@ -193,7 +196,9 @@ class PfBasicFormulation(PfFormulationTemplate):
 
         # compute the function residual
         # Assumes the internal vars were updated already with self.x2var()
-        Sbus = compute_zip_power(self.S0, self.I0, self.Y0, self.Vm)
+        Sbus = (compute_zip_power(self.S0, self.I0, self.Y0, self.Vm)
+                + self.nc.get_exponential_load_injections_pu(self.Vm)
+                + self.V * np.conj(self.nc.bus_data.I_norton))
         self.Scalc = compute_power(self.adm.Ybus, self.V)
         dS = self.Scalc - Sbus  # compute the mismatch
         self._f = np.r_[
@@ -218,11 +223,13 @@ class PfBasicFormulation(PfFormulationTemplate):
                 # check and adjust the reactive power
                 # this function passes pv buses to pq when the limits are violated,
                 # but not pq to pv because that is unstable
-                changed, pv, pq, pqv, p = control_q_inside_method(self.Scalc, self.S0,
-                                                                  self.pv, self.pq,
-                                                                  self.pqv, self.p,
-                                                                  self.Qmin,
-                                                                  self.Qmax)
+                fixed_q: Vec
+                voltage_q: Vec
+                fixed_q, voltage_q = get_reactive_power_control_contributions(
+                    self.nc, self.Vm, self.I0, self.Y0, np.zeros(self.nc.nbus, dtype=float))
+                changed, pv, pq, pqv, p = control_q_inside_method(
+                    self.Scalc, self.S0, self.pv, self.pq, self.pqv, self.p,
+                    self.Qmin, self.Qmax, fixed_q, voltage_q, self.nc.get_voltage_control_bus_indices())
 
                 if len(changed) > 0:
                     any_change = True
@@ -271,12 +278,14 @@ class PfBasicFormulation(PfFormulationTemplate):
         :return:
         """
         # Assumes the internal vars were updated already with self.x2var()
-        Sbus = compute_zip_power(self.S0, self.I0, self.Y0, self.Vm)
+        Sbus = (compute_zip_power(self.S0, self.I0, self.Y0, self.Vm)
+                + self.nc.get_exponential_load_injections_pu(self.Vm)
+                + self.V * np.conj(self.nc.bus_data.I_norton))
         self.Scalc = compute_power(self.adm.Ybus, self.V)
         self._f = compute_fx(self.Scalc, Sbus, self.idx_dP, self.idx_dQ)
         return self._f
 
-    def Jacobian(self) -> CSC:
+    def Jacobian(self) -> CscTuple:
         """
 
         :return:
@@ -292,8 +301,10 @@ class PfBasicFormulation(PfFormulationTemplate):
             print(self.adm.Ybus.toarray())
 
         # Create J in CSC order
+        exp_bus_idx, exp_S_pu, exp_alpha, exp_beta = self.nc.get_exponential_load_arrays_pu()
         J = create_J_vc_csc(nbus, self.adm.Ybus.data, self.adm.Ybus.indptr, self.adm.Ybus.indices,
-                            self.V, self.idx_dVa, self.idx_dVm, self.idx_dP, self.idx_dQ)
+                            self.V, self.idx_dVa, self.idx_dVm, self.idx_dP, self.idx_dQ,
+                            exp_bus_idx, exp_S_pu, exp_alpha, exp_beta)
 
         return J
 
@@ -350,13 +361,13 @@ class PfBasicFormulation(PfFormulationTemplate):
                                        It=It,
                                        loading=loading,
                                        losses=losses,
-                                       Pfp_vsc=np.zeros(self.nc.nvsc, dtype=float),
-                                       Pfn_vsc=np.zeros(self.nc.nvsc, dtype=float),
-                                       St_vsc=np.zeros(self.nc.nvsc, dtype=complex),
-                                       If_vsc=np.zeros(self.nc.nvsc, dtype=float),
-                                       It_vsc=np.zeros(self.nc.nvsc, dtype=complex),
-                                       losses_vsc=np.zeros(self.nc.nvsc, dtype=float),
-                                       loading_vsc=np.zeros(self.nc.nvsc, dtype=float),
+                                       Pfp_vsc=np.zeros(self.nc.nconv, dtype=float),
+                                       Pfn_vsc=np.zeros(self.nc.nconv, dtype=float),
+                                       St_vsc=np.zeros(self.nc.nconv, dtype=complex),
+                                       If_vsc=np.zeros(self.nc.nconv, dtype=float),
+                                       It_vsc=np.zeros(self.nc.nconv, dtype=complex),
+                                       losses_vsc=np.zeros(self.nc.nconv, dtype=float),
+                                       loading_vsc=np.zeros(self.nc.nconv, dtype=float),
                                        Sf_hvdc=np.zeros(self.nc.nhvdc, dtype=complex),
                                        St_hvdc=np.zeros(self.nc.nhvdc, dtype=complex),
                                        losses_hvdc=np.zeros(self.nc.nhvdc, dtype=complex),

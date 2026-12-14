@@ -21,7 +21,7 @@ def convert_static_generator(elm: StaticGenerator,
                              technology_dict: Dict[Technology, "pg.Technology"],
                              n_time: int,
                              use_time_series: bool,
-                             time_indices: IntVec | None = None) -> "pg.StaticGenerator":
+                             time_indices: IntVec | None, scn_idx: int = None) -> "pg.StaticGenerator":
     """
     Convert one VeraGrid static generator into one GSLV static generator.
 
@@ -57,10 +57,10 @@ def convert_static_generator(elm: StaticGenerator,
         technology_dict=technology_dict,
     )
 
-    fill_profile(pe_inj.active, elm.active_prof, use_time_series, time_indices, n_time, elm.active)
-    fill_profile(pe_inj.P, elm.P_prof, use_time_series, time_indices, n_time, elm.P)
-    fill_profile(pe_inj.Q, elm.Q_prof, use_time_series, time_indices, n_time, elm.Q)
-    fill_profile(pe_inj.cost, elm.Cost_prof, use_time_series, time_indices, n_time, elm.Cost)
+    fill_profile(pe_inj.active, elm.active_prof, use_time_series, time_indices, n_time, elm.active, scn_idx=scn_idx)
+    fill_profile(pe_inj.P, elm.P_prof, use_time_series, time_indices, n_time, elm.P, scn_idx=scn_idx)
+    fill_profile(pe_inj.Q, elm.Q_prof, use_time_series, time_indices, n_time, elm.Q, scn_idx=scn_idx)
+    fill_profile(pe_inj.cost, elm.Cost_prof, use_time_series, time_indices, n_time, elm.Cost, scn_idx=scn_idx)
 
     return pe_inj
 
@@ -71,6 +71,7 @@ def add_static_generators(circuit: MultiCircuit,
                           facility_dict: Dict[Facility, "pg.Facility"],
                           technology_dict: Dict[Technology, "pg.Technology"],
                           time_series: bool,
+                          scn_idx: int,
                           n_time: int = 1,
                           time_indices: IntVec | None = None) -> None:
     """
@@ -96,5 +97,5 @@ def add_static_generators(circuit: MultiCircuit,
             n_time=n_time,
             use_time_series=time_series,
             time_indices=time_indices,
-        )
+            scn_idx=scn_idx)
         gslv_grid.add_static_generator(pe_inj)

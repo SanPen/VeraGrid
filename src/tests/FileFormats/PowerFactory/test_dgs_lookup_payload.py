@@ -3,15 +3,20 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 """Preserve native lookup payload before implementing interpolation semantics."""
+
+from VeraGridEngine.IO.dgs.devices.dgs_circuit import DgsCircuit
+from VeraGridEngine.IO.dgs.parser.blocks.dgs_to_blocks import get_elmdsl_lookup_tables
+
+
 import hashlib
 import json
 from pathlib import Path
 
 import pytest
 
-from VeraGridEngine.IO.dgs.dgs_circuit import DgsCircuit
-from VeraGridEngine.IO.dgs.dgs_objects import ElmDsl
-from VeraGridEngine.IO.dgs.dgs_to_blocks import get_elmdsl_lookup_tables
+
+import VeraGridEngine.IO.dgs.devices as dgs_dev
+
 
 DATA = Path(__file__).resolve().parents[2] / 'data/grids/DGS/native_lookup_pf2024'
 MANIFEST = json.loads((DATA / 'manifest.json').read_text())
@@ -42,12 +47,12 @@ def test_lookup_native_exports_are_intact_and_payload_is_retained(record):
 
 
 def test_matrix_dimensions_exclude_padding_and_legacy_files_remain_empty():
-    obj = ElmDsl.parse_line('1;1;2;3;4;discard', {
+    obj = dgs_dev.ElmDsl.parse_line('1;1;2;3;4;discard', {
         'FID': 0, 'matrix:SIZEROW': 1, 'matrix:SIZECOL': 2,
         'matrix:0:0': 3, 'matrix:0:1': 4, 'matrix:1:0': 5})
     assert obj.matrix == [[3., 4.]]
     assert obj.matrix2 == []
-    legacy = ElmDsl.parse_line('1', {'FID': 0})
+    legacy = dgs_dev.ElmDsl.parse_line('1', {'FID': 0})
     assert legacy.matrix == legacy.matrix2 == []
 
 
@@ -58,7 +63,7 @@ def test_invalid_lookup_matrix_is_not_silently_replaced_with_zeros(line, expecte
 
     The characteristic using it is then left out, so only its root fails closed.
     """
-    obj = ElmDsl.parse_line(line, {'FID': 0, 'matrix:SIZEROW': 1, 'matrix:SIZECOL': 2, 'matrix:0:0': 3})
+    obj = dgs_dev.ElmDsl.parse_line(line, {'FID': 0, 'matrix:SIZEROW': 1, 'matrix:SIZECOL': 2, 'matrix:0:0': 3})
     assert obj.matrix == expected
 
 
@@ -77,5 +82,5 @@ def test_native_array_names_resolve_to_their_instance_columns():
     assert set(tables['array_LVRT'].y_points) == {0.}
     signal = next(obj for obj in circuit.elmdsls if obj.loc_name == 'Señales')
     tables = get_elmdsl_lookup_tables(signal, types[signal.typ_id], circuit.intmats)
-    # Repeated native times are not sorted or deduplicated silently: those curves are left out.
-    assert {name: len(table.x_points) for name, table in tables.items()} == {'array_u3_t': 8}
+    # Repeated native times retain the original jump coordinates and declaration order.
+    assert {name: len(table.x_points) for name, table in tables.items()} == {'array_u1_t': 7, 'array_u2_t': 4, 'array_u3_t': 8}

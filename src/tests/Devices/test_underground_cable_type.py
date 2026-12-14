@@ -232,7 +232,7 @@ def test_invalid_direct_resistance_is_reported_before_calculation(layer: str, re
     """
     cable = build_pf_606_cable()
     system = build_pf_606_system(cable)
-    cable.set_value(cable.registered_properties['resistance_input'], None, CableResistanceInput.DcResistance)
+    cable.set_value(cable.registered_properties['resistance_input'], None, scn_idx=0, value=CableResistanceInput.DcResistance)
     if layer == 'core':
         cable.core_dc_resistance = resistance
     else:
@@ -331,7 +331,7 @@ def test_sheath_resistance_uses_annular_area_and_controls_tube_impedance() -> No
     area = np.pi * (0.011**2 - 0.010**2)
     expected = 1000.0 * 1.7241e-8 / (0.8 * area)
     assert cable.sheath_dc_resistance == pytest.approx(expected)
-    cable.set_value(cable.registered_properties['resistance_input'], None, CableResistanceInput.DcResistance)
+    cable.set_value(cable.registered_properties['resistance_input'], None, scn_idx=0, value=CableResistanceInput.DcResistance)
     assert cable.sheath_dc_resistance == pytest.approx(expected)
     cable.sheath_dc_resistance = 0.75
     resistivity, filling = cable.get_sheath_material_properties()
@@ -342,7 +342,7 @@ def test_sheath_resistance_uses_annular_area_and_controls_tube_impedance() -> No
     np.testing.assert_allclose(np.real(impedance), 0.75, rtol=1e-7, atol=0.0)
     cable.sheath_thickness = 2.0
     assert cable.sheath_dc_resistance == 0.75  # Measured input stays fixed.
-    cable.set_value(cable.registered_properties['resistance_input'], None, CableResistanceInput.Resistivity)
+    cable.set_value(cable.registered_properties['resistance_input'], None, scn_idx=0, value=CableResistanceInput.Resistivity)
     assert cable.sheath_dc_resistance == pytest.approx(0.75)
     cable.sheath_thickness = 1.0
     assert cable.sheath_dc_resistance > 0.75  # Material inputs stay fixed now.
@@ -353,7 +353,7 @@ def test_core_only_selector_file_recovers_legacy_sheath_resistance() -> None:
 
     cable = build_pf_606_cable()
     sheath_r = cable.sheath_dc_resistance
-    cable.set_value(cable.registered_properties['resistance_input'], None, CableResistanceInput.DcResistance)
+    cable.set_value(cable.registered_properties['resistance_input'], None, scn_idx=0, value=CableResistanceInput.DcResistance)
     cable.core_dc_resistance = 0.42
     system = build_pf_606_system(cable)
     circuit = dev.MultiCircuit()

@@ -8,12 +8,13 @@ import copy
 import json
 import pytest
 import math
+import time
 import numpy as np
 from typing import Any, Callable, Dict
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 from VeraGridEngine.Utils.Symbolic.compiled_functions import SymbolicJacobian, SymbolicVector
 from VeraGridEngine.Utils.Symbolic.explicit_initialization_symbolic import build_explicit_init_graph
-from VeraGridEngine.Utils.Symbolic.jit_compiler import SubexpressionAnalyzer
+from VeraGridEngine.Utils.Symbolic.jit_compiler import EquationCompiler, SubexpressionAnalyzer
 from VeraGridEngine.Utils.Symbolic.compare_expressions_structure import DAGNode, structural_hash, to_dag
 from VeraGridEngine.Utils.Symbolic.block import (
     Block,
@@ -27,22 +28,58 @@ from VeraGridEngine.Utils.Symbolic.symbolic_io import (
     duplicate_block,
     duplicate_block_across_factories,
     duplicate_block_vars_uid,
+    duplicate_expr,
+    duplicate_expr_with_memory,
     expr_to_dict,
     parse_expr,
     BlockSaver,
     BlockParser,
 )
 from VeraGridEngine.basic_structures import Logger
-from VeraGridEngine.Devices.Diagrams.block_diagram import BlockDiagram
+from VeraGridEngine.Devices.Diagrams.block_diagram import (
+    BlockDiagram,
+    BlockDiagramConnection,
+    BlockDiagramNode,
+    BlockDiagramSignalPair,
+)
 from VeraGridEngine.Devices.Dynamic.var_factory import Connection, VarFactory
-from VeraGridEngine.enumerations import ParamPowerFlowReferenceType, VarPowerFlowReferenceType
-from VeraGridEngine.Utils.procedural_logic import AnalogFlipFlopLogic, ProceduralLogicCodec, aflipflop
+from VeraGridEngine.enumerations import (DynamicIntegrationMethod, ParamPowerFlowReferenceType,
+                                      VarPowerFlowReferenceType)
+from VeraGridEngine.Utils.procedural_logic import AnalogFlipFlopLogic, FixedSampleLogic, SampledValueLogic, aflipflop
 from VeraGrid.Gui.DynamicModelEditor.Editor.dynamic_editor_models import copy_block_state
 from tests.symbolic_block_roundtrip import parse_saved_blocks
 
 # -----------------------------------------------------------------------------
 # Atomic & basic operations
 # -----------------------------------------------------------------------------
+
+def test_shared_controller_derivatives_match_finite_differences() -> None:
+    """Preserve chain rules and independent contexts on a shared graph.
+
+    :return: None.
+    """
+    x: sym.Var = sym.Var("controller_x")
+    y: sym.Var = sym.Var("controller_y")
+    expression: sym.Expr = x + y
+    for index in range(8):
+        # Each filter stage reuses its input in both the numerator and limiter.
+        expression = sym.sin(expression / (1 + expression * expression))
+    derivative_x: sym.Expr = expression.diff(x)
+    derivative_y: sym.Expr = expression.diff(y)
+    step: float = 1.0e-6
+    bindings: Dict[int, float] = dict(((x.uid, 0.2), (y.uid, 0.1)))
+    upper: Dict[int, float] = dict(bindings)
+    lower: Dict[int, float] = dict(bindings)
+    upper[x.uid] += step
+    lower[x.uid] -= step
+    finite_difference: float = (
+        expression.eval_uid(upper) - expression.eval_uid(lower)) / (2 * step)
+    assert derivative_x.eval_uid(bindings) == pytest.approx(finite_difference, rel=1.0e-7)
+    assert derivative_y.eval_uid(bindings) == pytest.approx(finite_difference, rel=1.0e-7)
+    assert expression.diff("controller_x").eval_uid(bindings) == pytest.approx(finite_difference)
+    assert expression.diff(x, order=2).eval_uid(bindings) == pytest.approx(
+        (derivative_x.eval_uid(upper) - derivative_x.eval_uid(lower)) / (2 * step), rel=1.0e-7)
+
 
 def test_seeded_equipment_output_breaks_explicit_initialization_cycle() -> None:
     """A solved Q boundary seeds susceptance without reinitializing Q from it."""
@@ -480,6 +517,131 @@ def test_substitution() -> None:
     replaced = expr.subs({x: y + 1})
     assert replaced.eval(y=3) == (3 + 1) ** 2 + 3  # 16 + 3 = 19
 
+
+def test_substitution_preserves_shared_expression_graph() -> None:
+    """Substitute a shared native-style formula without duplicating its graph.
+
+    :return: None.
+    """
+    source: sym.Var = sym.Var("source")
+    incoming: sym.Var = sym.Var("incoming")
+    shared: sym.Expr = sym.Func2("max", sym.sin(-source), sym.Const(0.0))
+    expression: sym.Expr = shared
+    level: int
+    for level in range(12):
+        expression = sym.BinOp(expression, "+", expression)
+
+    replacements: Dict[sym.Expr | str, sym.Expr] = {source: incoming}
+    substituted: sym.Expr = expression.subs(replacements)
+    current: sym.Expr = substituted
+    for level in range(12):
+        assert isinstance(current, sym.BinOp)
+        assert current.left is current.right
+        current = current.left
+    assert isinstance(current, sym.Func2)
+    assert isinstance(current.arg1, sym.Func)
+    assert isinstance(current.arg1.arg, sym.UnOp)
+    assert current.arg1.arg.operand is incoming
+    assert current is not shared
+    assert len(replacements) == 1
+    assert substituted.eval_uid({incoming.uid: -0.25}) == pytest.approx(
+        expression.eval_uid({source.uid: -0.25}))
+
+
+def test_substitution_keeps_replacements_simultaneous() -> None:
+    """Keep incoming expressions intact when substituting by object and name.
+
+    :return: None.
+    """
+    source: sym.Var = sym.Var("source")
+    incoming: sym.Var = sym.Var("incoming")
+    expression: sym.Expr = source + incoming
+    replacement: sym.Expr = incoming + 1.0
+    substituted: sym.Expr = expression.subs({source: replacement, "incoming": sym.Const(3.0)})
+    assert isinstance(substituted, sym.BinOp)
+    assert substituted.left is replacement
+    assert substituted.eval_uid({incoming.uid: 2.0}) == pytest.approx(6.0)
+
+
+def test_expression_copying_selects_shared_graph_behavior_explicitly() -> None:
+    """Keep ordinary copying independent while permitting explicit graph reuse.
+
+    :return: None.
+    """
+    source: sym.Var = sym.Var("source")
+    shared: sym.Expr = sym.sin(source)
+    expression: sym.Expr = shared + shared
+    ordinary: sym.Expr = duplicate_expr(VarFactory(), dict(), dict(), expression)
+    with_memory: sym.Expr = duplicate_expr_with_memory(VarFactory(), dict(), dict(), expression)
+    assert isinstance(ordinary, sym.BinOp)
+    assert isinstance(with_memory, sym.BinOp)
+    assert ordinary.left is not ordinary.right
+    assert with_memory.left is with_memory.right
+    assert with_memory.left is not shared
+    assert isinstance(ordinary.left, sym.Func)
+    assert isinstance(with_memory.left, sym.Func)
+    assert isinstance(ordinary.left.arg, sym.Var)
+    assert isinstance(with_memory.left.arg, sym.Var)
+    assert ordinary.eval_uid({ordinary.left.arg.uid: 0.25}) == pytest.approx(2.0 * math.sin(0.25))
+    assert with_memory.eval_uid({with_memory.left.arg.uid: 0.25}) == pytest.approx(2.0 * math.sin(0.25))
+
+
+def test_template_assignment_preserves_shared_expression_graph() -> None:
+    """Clone a native-style formula into a separate factory without expanding it.
+
+    :return: None.
+    """
+    source_factory: VarFactory = VarFactory()
+    target_factory: VarFactory = VarFactory()
+    source: sym.Var = source_factory.add_var("source")
+    output: sym.Var = source_factory.add_var("output")
+    shared: sym.Expr = sym.Func2("max", sym.sin(-source), sym.Const(0.0))
+    expression: sym.Expr = shared
+    level: int
+    for level in range(12):
+        expression = sym.BinOp(expression, "+", expression)
+    child: Block = Block(name="Native formula", in_vars=[source], out_vars=[output],
+                         algebraic_vars=[output], algebraic_eqs=[output - expression])
+    template: Block = Block(name="Equipment", in_vars=[source], out_vars=[output], children=[child],
+                            external_mapping={VarPowerFlowReferenceType.P: output})
+
+    assigned: Block = duplicate_block_across_factories(template, source_factory, target_factory)
+    assigned_source: sym.Var = assigned.in_vars[0]
+    assigned_output: sym.Var = assigned.out_vars[0]
+    assert assigned_source.uid != source.uid
+    assert assigned_output.uid != output.uid
+    assert assigned.external_mapping[VarPowerFlowReferenceType.P] is assigned_output
+    residual: sym.Expr = assigned.children[0].algebraic_eqs[0]
+    assert isinstance(residual, sym.BinOp)
+    current: sym.Expr = residual.right
+    for level in range(12):
+        assert isinstance(current, sym.BinOp)
+        assert current.left is current.right
+        current = current.left
+    assert isinstance(current, sym.Func2)
+    assert isinstance(current.arg1, sym.Func)
+    assert isinstance(current.arg1.arg, sym.UnOp)
+    assert current.arg1.arg.operand is assigned_source
+    assert current is not shared
+    assert residual.eval_uid({assigned_source.uid: -0.25,
+                              assigned_output.uid: 4096.0 * math.sin(0.25)}) == pytest.approx(0.0)
+    assert source.uid in {variable.uid for variable in expression.get_vars()}
+
+
+def test_variable_discovery_handles_deeply_shared_formulas() -> None:
+    """Discover every variable once in a deeply reused equipment formula.
+
+    :return: None.
+    """
+    first: sym.Var = sym.Var("first")
+    second: sym.Var = sym.Var("second")
+    expression: sym.Expr = sym.Func2("max", sym.sin(-first), second)
+    level: int
+    for level in range(48):
+        expression = sym.BinOp(expression, "+", expression)
+    assert set(expression.get_vars()) == {first, second}
+
+
 # -----------------------------------------------------------------------------
 # 8. JSON round‑trip with UID preservation
 # -----------------------------------------------------------------------------
@@ -806,6 +968,150 @@ def test_duplicate_block_across_factories_copies_only_internal_graph() -> None:
     assert len(source_vf.get_connections_dict()[source_var.non_mutable_uid]) == 2
 
 
+def test_requested_diagram_copy_replaces_every_fresh_block_uid() -> None:
+    """Copy user-template layout while replacing freshly allocated block UIDs.
+
+    :return: None.
+    """
+    source_vf: VarFactory = VarFactory()
+    target_vf: VarFactory = VarFactory()
+    grandchild: Block = Block(name="grandchild")
+    child: Block = Block(name="child", children=list((grandchild,)))
+    signal_var: sym.Var = source_vf.add_var(name="diagram_signal")
+    signal_from: Block = Block(name="From1", in_vars=list((signal_var,)))
+    signal_to: Block = Block(name="To1", out_vars=list((signal_var,)))
+    source_block: Block = Block(
+        name="root",
+        children=list((child, signal_from, signal_to)),
+    )
+
+    # The child diagram is also the subdiagram referenced by its parent node.
+    # This pointer relationship must survive the independent materialization.
+    child.diagram.add_node(
+        name=grandchild.name,
+        x=11.0,
+        y=12.0,
+        tpe="CUSTOM",
+        device_uid=grandchild.uid,
+    )
+    source_block.diagram.add_node(
+        name=child.name,
+        x=21.0,
+        y=22.0,
+        tpe="CUSTOM",
+        device_uid=child.uid,
+        subdiagram=child.diagram,
+    )
+    source_block.diagram.add_node(
+        name=signal_from.name,
+        x=41.0,
+        y=42.0,
+        tpe="signal_in",
+        device_uid=signal_from.uid,
+    )
+    source_block.diagram.add_node(
+        name=signal_to.name,
+        x=51.0,
+        y=52.0,
+        tpe="signal_out",
+        device_uid=signal_to.uid,
+    )
+    assert source_block.diagram.add_signal_pair(
+        signal_pair_uid=signal_from.uid,
+        from_block_uid=signal_from.uid,
+        to_block_uid=signal_to.uid,
+    )
+    source_block.diagram.add_branch(
+        connectionitem_uid=501,
+        device_uid_from=child.uid,
+        device_uid_to=source_block.uid,
+        port_number_from=0,
+        port_number_to=1,
+    )
+    source_block.diagram.set_projection_node_position(
+        layout_uid=701,
+        x=31.0,
+        y=32.0,
+    )
+
+    duplicated_block: Block = duplicate_block_across_factories(
+        block=source_block,
+        source_var_factory=source_vf,
+        target_var_factory=target_vf,
+        copy_diagram=True,
+    )
+    duplicated_child: Block = duplicated_block.children[0]
+    duplicated_grandchild: Block = duplicated_child.children[0]
+    duplicated_signal_from: Block = duplicated_block.children[1]
+    duplicated_signal_to: Block = duplicated_block.children[2]
+    catalogue_duplicate: Block = duplicate_block_across_factories(
+        block=source_block,
+        source_var_factory=source_vf,
+        target_var_factory=VarFactory(),
+    )
+    runtime_duplicate: Block = duplicate_block(
+        block=source_block,
+        var_factory=VarFactory(),
+    )
+    same_factory_user_duplicate: Block = duplicate_block(
+        block=source_block,
+        var_factory=VarFactory(),
+        copy_diagram=True,
+    )
+
+    assert duplicated_block.diagram is not source_block.diagram
+    assert duplicated_child.diagram is not child.diagram
+    assert child.uid not in duplicated_block.diagram.node_data
+    assert duplicated_child.uid in duplicated_block.diagram.node_data
+    duplicated_child_node: BlockDiagramNode = duplicated_block.diagram.node_data[
+        duplicated_child.uid
+    ]
+    assert duplicated_child_node.device_uid == duplicated_child.uid
+    assert duplicated_child_node.sub_diagram is duplicated_child.diagram
+    assert duplicated_grandchild.uid in duplicated_child.diagram.node_data
+    assert duplicated_child.diagram.node_data[
+        duplicated_grandchild.uid
+    ].device_uid == duplicated_grandchild.uid
+
+    duplicated_signal_pair: BlockDiagramSignalPair | None = (
+        duplicated_block.diagram.get_signal_pair(duplicated_signal_from.uid)
+    )
+    assert duplicated_signal_pair is not None
+    assert duplicated_signal_pair.get_signal_pair_uid() == duplicated_signal_from.uid
+    assert duplicated_signal_pair.get_from_block_uid() == duplicated_signal_from.uid
+    assert duplicated_signal_pair.get_to_block_uids() == (duplicated_signal_to.uid,)
+    assert duplicated_signal_from.uid != signal_from.uid
+    assert duplicated_signal_to.uid != signal_to.uid
+    assert duplicated_block.diagram.get_signal_pair(signal_from.uid) is None
+
+    # Graphical wire and projection identities remain stable; only block
+    # identities used by the wire endpoints are translated.
+    assert 501 in duplicated_block.diagram.con_data
+    duplicated_connection: BlockDiagramConnection = duplicated_block.diagram.con_data[501]
+    assert duplicated_connection.from_uid == duplicated_child.uid
+    assert duplicated_connection.to_uid == duplicated_block.uid
+    assert 701 in duplicated_block.diagram.projection_node_data
+    assert duplicated_block.diagram.projection_node_data[
+        701
+    ] is not source_block.diagram.projection_node_data[701]
+
+    # Catalogue and runtime duplications remain free of editor-only layout.
+    assert catalogue_duplicate.diagram.empty()
+    assert runtime_duplicate.diagram.empty()
+    assert runtime_duplicate.children[0].diagram.empty()
+    assert child.uid not in same_factory_user_duplicate.diagram.node_data
+    assert same_factory_user_duplicate.children[0].uid in (
+        same_factory_user_duplicate.diagram.node_data
+    )
+    same_factory_signal_from: Block = same_factory_user_duplicate.children[1]
+    same_factory_signal_to: Block = same_factory_user_duplicate.children[2]
+    same_factory_signal_pair: BlockDiagramSignalPair | None = (
+        same_factory_user_duplicate.diagram.get_signal_pair(same_factory_signal_from.uid)
+    )
+    assert same_factory_signal_pair is not None
+    assert same_factory_signal_pair.get_to_block_uids() == (same_factory_signal_to.uid,)
+
+
 def test_duplicate_block_preserves_parent_child_variable_links_with_new_uids() -> None:
     """
     Check that block duplication keeps parent and child references coherent.
@@ -885,6 +1191,194 @@ def test_duplicate_block_preserves_expression_only_external_variables() -> None:
     assert copied_block.algebraic_eqs[0].right is external_bus_voltage
 
 
+def test_duplicate_block_across_factories_isolates_expression_only_variables() -> None:
+    """Move expression-only variables into the destination factory.
+
+    :return: None.
+    """
+    source_factory: VarFactory = VarFactory()
+    measured_value: sym.Var = source_factory.add_var("measured_value")
+    external_bus_voltage: sym.Var = source_factory.add_var("external_bus_voltage")
+    source_block: Block = Block(
+        algebraic_vars=list((measured_value,)),
+        algebraic_eqs=list((measured_value - external_bus_voltage,)),
+    )
+    target_factory: VarFactory = VarFactory()
+
+    copied_block: Block = duplicate_block_across_factories(
+        block=source_block,
+        source_var_factory=source_factory,
+        target_var_factory=target_factory,
+    )
+    copied_value: sym.Var = copied_block.algebraic_vars[0]
+    copied_expression: sym.Expr | sym.Comparison = copied_block.algebraic_eqs[0]
+    assert isinstance(copied_expression, sym.BinOp)
+    copied_equation: sym.BinOp = copied_expression
+    assert isinstance(copied_equation.right, sym.Var)
+    copied_external_bus_voltage: sym.Var = copied_equation.right
+
+    assert copied_value is copied_equation.left
+    assert copied_value is not measured_value
+    assert copied_external_bus_voltage is not external_bus_voltage
+    assert copied_external_bus_voltage.non_mutable_uid != external_bus_voltage.non_mutable_uid
+    assert target_factory.get_var(
+        copied_external_bus_voltage.non_mutable_uid
+    ) is copied_external_bus_voltage
+    assert source_factory.get_var(
+        external_bus_voltage.non_mutable_uid
+    ) is external_bus_voltage
+
+
+def test_duplicate_block_across_factories_builds_isolated_temporary_factory() -> None:
+    """Verify that an exported block graph shares no mutable symbolic objects.
+
+    :return: None.
+    """
+    source_factory: VarFactory = VarFactory()
+    source_var: sym.Var = source_factory.add_var("source")
+    target_var: sym.Var = source_factory.add_var(
+        "target",
+        shared_reference="isolated_reference",
+    )
+    expression_external_var: sym.Var = source_factory.add_var("expression_external")
+    parameter_var: sym.Var = source_factory.add_var("parameter")
+    unrelated_var: sym.Var = source_factory.add_var("unrelated")
+    parameter_const: sym.Const = source_factory.add_const(3.0, name="parameter_value")
+    source_factory.add_connection(
+        var_to_subs=target_var,
+        incoming_var=source_var,
+    )
+    source_factory.add_connection(
+        var_to_subs=unrelated_var,
+        incoming_var=source_var,
+    )
+
+    child_block: Block = Block(
+        algebraic_vars=list((target_var,)),
+        algebraic_eqs=list((target_var - expression_external_var,)),
+        parameters=dict(((parameter_var, parameter_const),)),
+        in_vars=list((target_var,)),
+        name="child",
+    )
+    source_block: Block = Block(
+        algebraic_vars=list((source_var,)),
+        algebraic_eqs=list((source_var,)),
+        children=list((child_block,)),
+        out_vars=list((source_var,)),
+        is_decomposable=False,
+        name="exported root",
+    )
+    temporary_factory: VarFactory = VarFactory()
+
+    duplicated_block: Block = duplicate_block_across_factories(
+        block=source_block,
+        source_var_factory=source_factory,
+        target_var_factory=temporary_factory,
+    )
+    duplicated_child: Block = duplicated_block.children[0]
+    duplicated_source_var: sym.Var = duplicated_block.algebraic_vars[0]
+    duplicated_target_var: sym.Var = duplicated_child.algebraic_vars[0]
+    duplicated_parameter_var: sym.Var = next(iter(duplicated_child.parameters.keys()))
+    duplicated_parameter_const: sym.Const = duplicated_child.parameters[
+        duplicated_parameter_var
+    ]
+    duplicated_expression: sym.Expr | sym.Comparison = duplicated_child.algebraic_eqs[0]
+    assert isinstance(duplicated_expression, sym.BinOp)
+    assert isinstance(duplicated_expression.right, sym.Var)
+    duplicated_external_var: sym.Var = duplicated_expression.right
+
+    # The temporary registry contains exactly the selected block's reachable
+    # variables. The unrelated endpoint from the source graph is not imported.
+    temporary_vars: Dict[int, sym.Var] = temporary_factory.get_vars_dict()
+    temporary_var_object_ids: set[int] = set(
+        id(temporary_var) for temporary_var in temporary_vars.values()
+    )
+    source_var_object_ids: set[int] = set((
+        id(source_var),
+        id(target_var),
+        id(expression_external_var),
+        id(parameter_var),
+        id(unrelated_var),
+    ))
+    duplicated_expression_var_object_ids: set[int] = set(
+        id(expression_var) for expression_var in duplicated_expression.get_vars()
+    )
+
+    assert len(temporary_vars) == 4
+    assert temporary_var_object_ids.isdisjoint(source_var_object_ids)
+    assert duplicated_expression_var_object_ids.issubset(temporary_var_object_ids)
+    assert id(duplicated_external_var) in temporary_var_object_ids
+    assert id(unrelated_var) not in temporary_var_object_ids
+
+    # Constants and shared references are factory-owned objects as well, so the
+    # isolated graph must not retain their source instances.
+    assert len(temporary_factory.get_const_dict()) == 1
+    assert duplicated_parameter_const is not parameter_const
+    assert temporary_factory.get_const(
+        duplicated_parameter_const.uid
+    ) is duplicated_parameter_const
+    assert target_var.shared_ref is not None
+    assert duplicated_target_var.shared_ref is not None
+    assert duplicated_target_var.shared_ref is not target_var.shared_ref
+    assert duplicated_target_var.shared_ref is temporary_factory.get_references_dict()[
+        target_var.shared_ref.name
+    ]
+
+    # Only the edge whose two endpoints belong to the selected block is replayed.
+    temporary_connections: Dict[int, list[Connection]] = (
+        temporary_factory.get_connections_dict()
+    )
+    assert set(temporary_connections.keys()) == set((
+        duplicated_source_var.non_mutable_uid,
+    ))
+    assert len(temporary_connections[duplicated_source_var.non_mutable_uid]) == 1
+    assert temporary_connections[
+        duplicated_source_var.non_mutable_uid
+    ][0].non_mutable_uid == duplicated_target_var.non_mutable_uid
+
+    # Duplication allocates only in the temporary factory and leaves every
+    # source registry and source connection untouched.
+    assert source_factory.get_var(source_var.non_mutable_uid) is source_var
+    assert source_factory.get_var(target_var.non_mutable_uid) is target_var
+    assert source_factory.get_var(
+        expression_external_var.non_mutable_uid
+    ) is expression_external_var
+    assert source_factory.get_var(parameter_var.non_mutable_uid) is parameter_var
+    assert source_factory.get_var(unrelated_var.non_mutable_uid) is unrelated_var
+    assert source_factory.get_const(parameter_const.uid) is parameter_const
+    assert len(source_factory.get_connections_dict()[source_var.non_mutable_uid]) == 2
+    assert duplicated_block.is_decomposable is False
+
+def test_duplicate_block_keeps_procedural_external_homonym_by_identity() -> None:
+    """Keep a procedural reference to an external variable whose name repeats inside.
+
+    Graphical macros name many outputs ``yo``. The copied logic must still read
+    the upstream ``yo`` and not the copied block's own ``yo``.
+
+    :return: None.
+    """
+    upstream_yo: sym.Var = sym.Var("yo")
+    own_yo: sym.Var = sym.Var("yo")
+    out: sym.Var = sym.Var("out")
+    source_block: Block = Block(
+        algebraic_vars=[own_yo, out],
+        algebraic_eqs=[own_yo - sym.Const(1.0), out + sym.Const(0.0)],
+        procedural_logic=[aflipflop(x=upstream_yo,
+                                    boolset=upstream_yo > sym.Const(1.0),
+                                    boolreset=upstream_yo < sym.Const(-1.0),
+                                    output=out)],
+    )
+
+    copied_block: Block = duplicate_block(source_block, VarFactory())
+    copied_logic = copied_block.procedural_logic[0]
+
+    assert isinstance(copied_logic, AnalogFlipFlopLogic)
+    assert copied_logic.input_expr is upstream_yo
+    assert isinstance(copied_logic.set_expr, sym.Comparison)
+    assert copied_logic.set_expr.lhs is upstream_yo
+    assert isinstance(copied_logic.reset_expr, sym.Comparison)
+    assert copied_logic.reset_expr.lhs is upstream_yo
+
 def test_runtime_duplication_retains_only_explicit_external_network_edges() -> None:
     """Runtime copies may keep remote measurements while editor copies stay isolated.
 
@@ -907,6 +1401,105 @@ def test_runtime_duplication_retains_only_explicit_external_network_edges() -> N
     assert runtime.in_vars[1].uid != ordinary.uid
     assert runtime.algebraic_vars[0].uid != output.uid
     assert measured.uid == remote.uid
+
+
+def _registry_edges_into(factory: VarFactory, substituted_vars: Dict[int, sym.Var]) -> list[tuple[int, int]]:
+    """Traverse the whole connection registry, keeping the edges into the given variables.
+
+    :param factory: Factory owning the registry.
+    :param substituted_vars: Variables keyed by stable identity.
+    :return: (incoming, substituted) stable-identity pairs in registry order.
+    """
+    edges: list[tuple[int, int]] = list()
+    for incoming_uid, connections in factory.get_connections_dict().items():
+        for connection in connections:
+            if connection.non_mutable_uid in substituted_vars:
+                edges.append((incoming_uid, connection.non_mutable_uid))
+    return edges
+
+
+def test_incoming_connections_follow_registry_order() -> None:
+    """The indexed lookup returns the same edges, in the same order, as a full registry traversal.
+
+    Removing and re-adding an incoming key moves it to the end of the registry,
+    duplicated records are kept, a key replaced outside the factory still
+    comes back in registry order, and a key deleted outside it is skipped.
+
+    :return: None.
+    """
+    factory: VarFactory = VarFactory()
+    v: list[sym.Var] = [factory.add_var(name=f"v{i}") for i in range(8)]
+    factory.add_connection(var_to_subs=v[4], incoming_var=v[0])
+    factory.add_connection(var_to_subs=v[5], incoming_var=v[1])
+    factory.add_network_connection(var_to_subs=v[6], incoming_var=v[2])
+    factory.add_connection(var_to_subs=v[7], incoming_var=v[3])
+    factory.add_connection(var_to_subs=v[5], incoming_var=v[3])
+    # v0 leaves the registry and comes back after v3.
+    factory.remove_connection(var_to_disconnect=v[4], outgoing_var=v[0])
+    factory.add_connection(var_to_subs=v[4], incoming_var=v[0])
+    factory.add_connection(var_to_subs=v[7], incoming_var=v[0])
+    # A duplicated record, as left by older restore cycles.
+    factory.parse_connections_dict({v[1].non_mutable_uid: [
+        {"type": "Connection", "non_mutable_uid": v[5].non_mutable_uid, "name": "v5", "uid": v[5].uid}]})
+    owned: Dict[int, sym.Var] = {var.non_mutable_uid: var for var in (v[4], v[5], v[7])}
+
+    assert factory.get_incoming_connections(owned) == _registry_edges_into(factory, owned)
+    assert [incoming for incoming, _ in factory.get_incoming_connections(owned)] == [
+        v[1].non_mutable_uid, v[1].non_mutable_uid, v[3].non_mutable_uid, v[3].non_mutable_uid,
+        v[0].non_mutable_uid, v[0].non_mutable_uid]
+
+    # A key deleted and re-created outside the factory moves to the end.
+    registry: Dict[int, list[Connection]] = factory.get_connections_dict()
+    moved: list[Connection] = registry.pop(v[1].non_mutable_uid)
+    registry[v[1].non_mutable_uid] = list(moved)
+
+    assert factory.get_incoming_connections(owned) == _registry_edges_into(factory, owned)
+    assert factory.get_incoming_connections(owned)[-1][0] == v[1].non_mutable_uid
+
+    # A key deleted outside the factory drops out of the result.
+    del registry[v[3].non_mutable_uid]
+    fed_by_v3_and_v0: Dict[int, sym.Var] = {v[7].non_mutable_uid: v[7]}
+
+    assert factory.get_incoming_connections(owned) == _registry_edges_into(factory, owned)
+    assert factory.get_incoming_connections(fed_by_v3_and_v0) == [(v[0].non_mutable_uid, v[7].non_mutable_uid)]
+
+
+def test_runtime_duplication_cost_does_not_grow_with_the_registry() -> None:
+    """Duplicating one device model must not traverse the whole circuit factory.
+
+    A circuit import duplicates one template per device into the same factory,
+    so a per-call cost proportional to the factory makes the import quadratic.
+
+    :return: None.
+    """
+
+    def median_ms(unrelated: int) -> float:
+        factory: VarFactory = VarFactory()
+        remote: sym.Var = factory.add_var("remote_bus_voltage")
+        measured: sym.Var = factory.add_var("measurement_input")
+        internal: sym.Var = factory.add_var("internal_input")
+        output: sym.Var = factory.add_var("measured_output")
+        source: Block = Block(in_vars=list((measured, internal)), algebraic_vars=list((output,)),
+                              algebraic_eqs=list((output - measured - internal,)), out_vars=list((output,)))
+        factory.add_network_connection(measured, remote)
+        factory.add_connection(internal, output)
+        for i in range(unrelated):
+            a: sym.Var = factory.add_var(f"a{i}")
+            if i % 4 == 0:
+                factory.add_connection(factory.add_var(f"b{i}"), a)
+
+        samples: list[float] = list()
+        for _ in range(15):
+            t0: float = time.perf_counter()
+            runtime: Block = duplicate_block(source, factory, preserve_external_network_connections=True)
+            samples.append(1000.0 * (time.perf_counter() - t0))
+            assert runtime.in_vars[0].uid == remote.uid
+        return float(np.median(samples))
+
+    small: float = median_ms(unrelated=100)
+    large: float = median_ms(unrelated=100_000)
+
+    assert large < 5.0 * small + 1.0, (small, large)
 
 
 def test_block_diagram_parse_accepts_empty_legacy_payload() -> None:
@@ -960,23 +1553,109 @@ def _save_block_parser_fixture(block: Block) -> tuple[dict[str, Any], BlockSaver
 
 
 def _parse_test_block(data: dict[str, Any], saver: BlockSaver,
-                      procedural_logic_codec: ProceduralLogicCodec | None = None,
                       logger: Logger | None = None) -> Block:
     """Reconstruct one test root through the public collection parser.
 
     :param data: Editable canonical root record.
     :param saver: Symbolic tables produced before editing the block record.
-    :param procedural_logic_codec: Optional procedural declaration decoder.
     :param logger: Optional sink for recoverable legacy-data diagnostics.
     :return: The single reconstructed root.
     """
-    parser: BlockParser = BlockParser(VarFactory(), logger, procedural_logic_codec)
+    parser: BlockParser = BlockParser(var_factory=VarFactory(), logger=logger)
     records: dict[int, dict[str, Any]] = copy.deepcopy(saver.get_blocks())
     root_block_uid: int = data["uid"]
     records[root_block_uid] = data
     roots: list[Block] = parse_saved_blocks(parser=parser, saver=saver, data=records)
     assert len(roots) == 1
     return roots[0]
+
+
+def test_is_decomposable_survives_duplication_and_persistence() -> None:
+    """Preserve atomic block behavior while accepting legacy missing fields.
+
+    :return: None.
+    """
+    source_block: Block = Block(name="atomic block", is_decomposable=False)
+    duplicated_block: Block = duplicate_block(
+        block=source_block,
+        var_factory=VarFactory(),
+    )
+    source_data: dict[str, Any]
+    saver: BlockSaver
+    source_data, saver = _save_block_parser_fixture(source_block)
+    restored_block: Block = _parse_test_block(data=source_data, saver=saver)
+
+    legacy_data: dict[str, Any] = copy.deepcopy(source_data)
+    legacy_data.pop("is_decomposable")
+    legacy_block: Block = _parse_test_block(data=legacy_data, saver=saver)
+
+    assert duplicated_block.is_decomposable is False
+    assert source_data["is_decomposable"] is False
+    assert restored_block.is_decomposable is False
+    assert legacy_block.is_decomposable is True
+
+
+def test_block_content_hash_roundtrip_restores_without_rehashing() -> None:
+    """Persist and restore the finalized block content hash through the parser.
+
+    :return: None.
+    """
+    source_var: sym.Var = sym.Var("source")
+    output_var: sym.Var = sym.Var("output")
+    block: Block = Block(
+        algebraic_vars=list((output_var,)),
+        algebraic_eqs=list((output_var - source_var,)),
+    )
+    original_hash: str = block.content_hash
+    persisted_data: dict[str, Any]
+    saver: BlockSaver
+    persisted_data, saver = _save_block_parser_fixture(block)
+
+    assert persisted_data["content_hash_version"] == 2
+    assert persisted_data["content_hash"] == original_hash
+
+    restored: Block = _parse_test_block(data=persisted_data, saver=saver)
+    assert restored._content_hash == original_hash
+    assert not restored._content_hash_dirty
+    assert restored.content_hash == original_hash
+
+    # Loaded blocks retain the hash only until their first structural edit.
+    restored.algebraic_eqs[0] = restored.algebraic_eqs[0] - sym.Const(1.0)
+    assert restored._content_hash is None
+    assert restored.content_hash != original_hash
+
+
+def test_nested_block_content_hash_roundtrip_tracks_loaded_child_edits() -> None:
+    """Restore a complete dynamic-model hash tree and invalidate it from a child edit.
+
+    :return: None.
+    """
+    input_var: sym.Var = sym.Var("input")
+    output_var: sym.Var = sym.Var("output")
+    child: Block = Block(
+        algebraic_eqs=list((output_var - input_var,)),
+    )
+    root: Block = Block(children=list((child,)))
+    original_root_hash: str = root.content_hash
+    original_child_hash: str = child.content_hash
+    persisted_data: dict[str, Any]
+    saver: BlockSaver
+    persisted_data, saver = _save_block_parser_fixture(root)
+
+    restored_root: Block = _parse_test_block(data=persisted_data, saver=saver)
+    restored_child: Block = restored_root.children[0]
+
+    # Both layers use their persisted clean hashes immediately after parsing.
+    assert restored_root._content_hash == original_root_hash
+    assert restored_child._content_hash == original_child_hash
+    assert not restored_root._content_hash_dirty
+    assert not restored_child._content_hash_dirty
+
+    # A child edit after load invalidates and recomputes the ancestor fingerprint.
+    restored_child.algebraic_eqs[0] = restored_child.algebraic_eqs[0] - sym.Const(1.0)
+    assert restored_root._content_hash is None
+    assert restored_root.content_hash != original_root_hash
+
 
 
 def test_block_saver_parser_roundtrip_preserves_declarative_procedural_logic() -> None:
@@ -1013,7 +1692,6 @@ def test_block_saver_parser_roundtrip_preserves_declarative_procedural_logic() -
 
     direct_restored: Block = _parse_test_block(saver=saver,
         data=copy.deepcopy(source_data),
-        procedural_logic_codec=ProceduralLogicCodec(),
     )
     direct_restored_x: sym.Var = direct_restored.algebraic_vars[0]
     assert direct_restored_x.ref is VarPowerFlowReferenceType.Vm
@@ -1031,7 +1709,6 @@ def test_block_saver_parser_roundtrip_preserves_declarative_procedural_logic() -
     with pytest.raises(KeyError, match="modal_template_kind"):
         _parse_test_block(saver=saver,
             data=truncated_data,
-            procedural_logic_codec=ProceduralLogicCodec(),
         )
 
     invalid_uid_data: dict[str, object] = copy.deepcopy(source_data)
@@ -1041,7 +1718,6 @@ def test_block_saver_parser_roundtrip_preserves_declarative_procedural_logic() -
     with pytest.raises(KeyError, match="extra"):
         _parse_test_block(saver=saver,
             data=invalid_uid_data,
-            procedural_logic_codec=ProceduralLogicCodec(),
         )
 
     saver: BlockSaver = BlockSaver(vf)
@@ -1052,18 +1728,9 @@ def test_block_saver_parser_roundtrip_preserves_declarative_procedural_logic() -
     # ``blocks.symbolic`` archive member to be omitted.
     json.dumps(saver.get_blocks())
 
-    parser_without_codec: BlockParser = BlockParser(VarFactory())
-    with pytest.raises(ValueError, match="requires an explicit codec"):
-        parse_saved_blocks(
-            parser=parser_without_codec,
-            saver=saver,
-            data=saver.get_blocks(),
-        )
-
-    parser: BlockParser = BlockParser(
-        var_factory=VarFactory(),
-        procedural_logic_codec=ProceduralLogicCodec(),
-    )
+    # Procedural declarations are restored by the public parser without
+    # constructor injection of a separate codec.
+    parser: BlockParser = BlockParser(var_factory=VarFactory())
     restored: Block = parse_saved_blocks(
         parser=parser,
         saver=saver,
@@ -1482,6 +2149,65 @@ def test_block_update_model_replaces_complete_symbolic_interface() -> None:
     assert child_block.var_mapping["signal"] is replacement_var
     assert original_var not in child_block.algebraic_eqs[0].get_vars()
     assert replacement_var in child_block.algebraic_eqs[0].get_vars()
+
+
+def _selector_block() -> tuple[Block, sym.Var, sym.Var]:
+    """Build a selector whose condition is one block's output, beside an unrelated variable of the same name.
+
+    Graphical DSL macros give many outputs the same port name (``yo``), so two different variables
+    in one model can share a name.
+
+    :return: Block, the condition variable and the unrelated namesake.
+    """
+    condition: sym.Var = sym.Var(name="yo")
+    namesake: sym.Var = sym.Var(name="yo")
+    selector: sym.Var = sym.Var(name="selector")
+    block: Block = Block(
+        name="filter",
+        in_vars=list((condition,)),
+        algebraic_vars=list((namesake,)),
+        algebraic_eqs=list((namesake - sym.Const(1.0),)),
+        procedural_logic=list((SampledValueLogic(output_var_name=selector.name, output_var_uid=selector.uid,
+                                                 source_expr=condition - sym.Const(0.5), name=selector.name),)),
+    )
+    return block, condition, namesake
+
+
+def test_replacing_a_variable_keeps_procedural_logic_on_its_namesake() -> None:
+    """Replacing one variable must not rewire procedural logic that reads another variable of the same name.
+
+    :return: None.
+    """
+    block, condition, namesake = _selector_block()
+    replacement: sym.Var = sym.Var(name="iqref")
+    hash_before: str = block.content_hash
+
+    block.update_model(old=namesake, new=replacement)
+
+    source_uids: set[int] = set(v.uid for v in block.procedural_logic[0].source_expr.get_vars())
+    assert source_uids == {condition.uid}
+    assert block.content_hash != hash_before
+
+
+def test_bulk_replacement_keeps_procedural_logic_on_its_namesake() -> None:
+    """The bulk replacement must rewire procedural logic by identity only, like the single one.
+
+    :return: None.
+    """
+    block, condition, namesake = _selector_block()
+    replacement: sym.Var = sym.Var(name="iqref")
+    measured: sym.Var = sym.Var(name="measured")
+
+    hash_before: str = block.content_hash
+    block.update_model_bulk({namesake: replacement})
+    unchanged_uids: set[int] = set(v.uid for v in block.procedural_logic[0].source_expr.get_vars())
+    hash_after_namesake: str = block.content_hash
+    block.update_model_bulk({condition: measured})
+    rewired_uids: set[int] = set(v.uid for v in block.procedural_logic[0].source_expr.get_vars())
+
+    assert unchanged_uids == {condition.uid}
+    assert rewired_uids == {measured.uid}
+    assert len({hash_before, hash_after_namesake, block.content_hash}) == 3
 
 
 # -----------------------------------------------------------------------------
@@ -1908,3 +2634,157 @@ def test_version_thirteen_discards_grounding_flag(grounding: bool) -> None:
     legacy.pop("emt_finite_reciprocal_source_mode_var_uid")
     with pytest.raises(KeyError, match="emt_internal_grounding_link"):
         dynamic_model_contract_from_data(legacy)
+
+
+@pytest.mark.parametrize("bulk", [False, True])
+def test_nested_procedural_remapping_preserves_signal_scope(bulk: bool) -> None:
+    """Keep same-named signals in separate controller scopes independent.
+
+    :param bulk: Exercise the bulk or single-variable connection path.
+    :return: None.
+    """
+    # Two nested filters can use the same local port name. Connecting one
+    # filter must not change the other's startup condition by name alone.
+    first_input: sym.Var = sym.Var("enabled")
+    second_input: sym.Var = sym.Var("enabled")
+    first_mode: sym.Var = sym.Var("first_mode")
+    second_mode: sym.Var = sym.Var("second_mode")
+    replacement: sym.Var = sym.Var("iqref")
+    first: Block = Block(name="first", in_vars=list((first_input,)),
+        mode_dict=dict(((first_mode, sym.Const(0)),)),
+        procedural_logic=list((FixedSampleLogic(first_mode.name, first_input > 0.5,
+                                               output_var_uid=first_mode.uid),)))
+    second: Block = Block(name="second", in_vars=list((second_input,)),
+        mode_dict=dict(((second_mode, sym.Const(0)),)),
+        procedural_logic=list((FixedSampleLogic(second_mode.name, second_input > 0.5,
+                                               output_var_uid=second_mode.uid),)))
+    root: Block = Block(children=list((first, second)))
+    if bulk:
+        root.update_model_bulk(dict(((second_input, replacement),)))
+    else:
+        root.update_model(second_input, replacement)
+
+    # The unified startup graph must evaluate both selectors from their own
+    # connected inputs, including when the two values disagree.
+    initializers: Dict[sym.Var, sym.Expr]
+    dependencies: Dict[sym.Var, list[sym.Var]]
+    order: list[sym.Var]
+    events: Dict[sym.Var, sym.Expr]
+    initializers, dependencies, order, events = build_explicit_init_graph(root)
+    bindings: Dict[int, float] = dict(((first_input.uid, 0.0), (replacement.uid, 1.0)))
+    assert initializers[first_mode].eval_uid(bindings) == 0.0
+    assert initializers[second_mode].eval_uid(bindings) == 1.0
+
+
+@pytest.mark.parametrize("op,lhs,rhs,expected", [
+    (sym.CmpOp.LT, 0.0, 1e-6, 1.0),
+    (sym.CmpOp.LT, 5e-7, 1e-6, 1.0),
+    (sym.CmpOp.LT, 1e-6, 1e-6, 0.0),
+    (sym.CmpOp.LE, 1e-6, 1e-6, 1.0),
+    (sym.CmpOp.LE, 1.5e-6, 1e-6, 0.0),
+    (sym.CmpOp.GT, 1e-6, 0.0, 1.0),
+    (sym.CmpOp.GT, 0.0, 0.0, 0.0),
+    (sym.CmpOp.GE, 0.0, 0.0, 1.0),
+    (sym.CmpOp.GE, -5e-7, 0.0, 0.0),
+    (sym.CmpOp.LT, 1e-6 - 1e-13, 1e-6, 1.0),
+    (sym.CmpOp.LE, 1e-6 + 1e-13, 1e-6, 0.0),
+    (sym.CmpOp.GE, -1e-13, 0.0, 0.0),
+])
+def test_comparison_holds_exactly_at_its_threshold(op: sym.CmpOp, lhs: float, rhs: float, expected: float) -> None:
+    """Evaluate a strict or inclusive comparison exactly at and next to its threshold.
+
+    PowerFactory REEC_C writes ``selfix(Pe < 0.000001, 0.0, ...)``: a unit at P = 0 must take the zero branch.
+
+    :param op: Comparison operator.
+    :param lhs: Left operand value.
+    :param rhs: Right operand value.
+    :param expected: Zero-or-one truth value.
+    :return: None.
+    """
+    left: sym.Var = sym.Var("left")
+    expression: sym.Expr = sym.Comparison(lhs=left, op=op, rhs=sym.Const(rhs)).to_expression()
+    assert expression.eval_uid({left.uid: lhs}) == expected
+
+
+@pytest.mark.parametrize("lhs", [-1.0, 1e-6 - 1e-13, 0.0, 5e-7, 1e-6, 1e-6 + 1e-13, 2e-6, 1.0])
+def test_strict_and_inclusive_comparisons_are_complements(lhs: float) -> None:
+    """Check that ``a < b`` and ``a >= b`` (and ``a > b`` and ``a <= b``) always add up to one.
+
+    Piecewise lookups multiply ``x >= x_i`` by ``x < x_i+1``; a gap or an overlap between the two leaves a breakpoint
+    with no segment or with two.
+
+    :param lhs: Left operand value tested against the threshold 1e-6.
+    :return: None.
+    """
+    left: sym.Var = sym.Var("left")
+    threshold: sym.Const = sym.Const(1e-6)
+    values: Dict[sym.CmpOp, float] = dict()
+    for op in (sym.CmpOp.LT, sym.CmpOp.LE, sym.CmpOp.GT, sym.CmpOp.GE):
+        values[op] = sym.Comparison(lhs=left, op=op, rhs=threshold).to_expression().eval_uid({left.uid: lhs})
+    assert values[sym.CmpOp.LT] + values[sym.CmpOp.GE] == 1.0
+    assert values[sym.CmpOp.GT] + values[sym.CmpOp.LE] == 1.0
+
+
+@pytest.mark.parametrize("op,lhs,rhs,expected", [
+    (sym.CmpOp.LT, math.nan, 0.0, 0.0),
+    (sym.CmpOp.LE, math.nan, 0.0, 1.0),
+    (sym.CmpOp.GT, math.nan, 0.0, 0.0),
+    (sym.CmpOp.GE, math.nan, 0.0, 1.0),
+    (sym.CmpOp.EQ, 1.0 + 5e-7, 1.0, 1.0),
+    (sym.CmpOp.EQ, 1.0 + 2e-6, 1.0, 0.0),
+    (sym.CmpOp.EQ, 1.0 - 2e-6, 1.0, 0.0),
+])
+def test_comparison_nan_and_equality_band(op: sym.CmpOp, lhs: float, rhs: float, expected: float) -> None:
+    """Pin the documented edge semantics: NaN and the two-sided equality band.
+
+    A NaN operand makes strict comparisons 0 and inclusive ones 1 (heaviside(NaN) = 0); equality keeps its 1e-6 band.
+    The right side is a variable expression, not a constant.
+
+    :param op: Comparison operator.
+    :param lhs: Left operand value.
+    :param rhs: Right operand value.
+    :param expected: Zero-or-one truth value.
+    :return: None.
+    """
+    left: sym.Var = sym.Var("left")
+    right: sym.Var = sym.Var("right")
+    expression: sym.Expr = sym.Comparison(lhs=left, op=op, rhs=right * sym.Const(1.0)).to_expression()
+    assert expression.eval_uid({left.uid: lhs, right.uid: rhs}) == expected
+
+
+@pytest.mark.parametrize("op", [sym.CmpOp.LT, sym.CmpOp.LE, sym.CmpOp.GT, sym.CmpOp.GE])
+@pytest.mark.parametrize("lhs", [0.0, 1e-6 - 1e-13, 1e-6, 1e-6 + 1e-13, 2e-6])
+def test_generated_comparison_matches_the_interpreted_value(op: sym.CmpOp, lhs: float) -> None:
+    """Evaluate the numba-generated source of a comparison with the JIT heaviside and compare with the interpreter.
+
+    :param op: Comparison operator.
+    :param lhs: Left operand value tested against the threshold 1e-6.
+    :return: None.
+    """
+    left: sym.Var = sym.Var("left")
+    expression: sym.Expr = sym.Comparison(lhs=left, op=op, rhs=sym.Const(1e-6)).to_expression()
+    generated: str = sym.expression2numba(expr=expression, compiler_names_dict={left.uid: "left"})
+    compiled_value: float = eval(generated, dict(_heaviside=sym.heaviside_num, left=lhs))
+    assert compiled_value == expression.eval_uid({left.uid: lhs})
+    assert sym.heaviside_num(0.0) == 0.0
+
+
+@pytest.mark.parametrize("lhs", [0.3 - 5e-7, 0.3, 0.3 + 5e-7])
+def test_solver_compiled_comparisons_match_the_interpreter(lhs: float) -> None:
+    """Generate the residual kernel of the four comparisons with EquationCompiler (SymbolicToPythonVisitor, the
+    generated module and its JIT header heaviside) and compare each residual with the interpreted value at the
+    threshold and 5e-7 from it.
+
+    :param lhs: Left operand value tested against the threshold 0.3.
+    :return: None.
+    """
+    left: sym.Var = sym.Var("left")
+    expressions = [sym.Comparison(lhs=left, op=op, rhs=sym.Const(0.3)).to_expression()
+                   for op in (sym.CmpOp.LT, sym.CmpOp.LE, sym.CmpOp.GT, sym.CmpOp.GE)]
+    compiler: EquationCompiler = EquationCompiler([left], method=DynamicIntegrationMethod.DaeTrapezoidal)
+    step = compiler.compile(expressions)
+    one: np.ndarray = np.array([lhs], dtype=np.float64)
+    residual: np.ndarray = step(one, np.zeros(0), one, np.zeros(1), 0.1, np.zeros(1))
+    interpreted = [expression.eval_uid({left.uid: lhs}) for expression in expressions]
+    assert [float(value) for value in residual] == interpreted
+    assert interpreted == [float(lhs < 0.3), float(lhs <= 0.3), float(lhs > 0.3), float(lhs >= 0.3)]

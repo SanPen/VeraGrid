@@ -1,14 +1,6 @@
 VeraGridEngine.Utils.Symbolic package
 =====================================
 
-Subpackages
------------
-
-.. toctree::
-   :maxdepth: 4
-
-   VeraGridEngine.Utils.Symbolic.Compiler
-
 Submodules
 ----------
 
@@ -28,18 +20,10 @@ VeraGridEngine.Utils.Symbolic.block\_helpers module
    :show-inheritance:
    :undoc-members:
 
-VeraGridEngine.Utils.Symbolic.bus\_emt\_template module
--------------------------------------------------------
+VeraGridEngine.Utils.Symbolic.blocks\_cache module
+--------------------------------------------------
 
-.. automodule:: VeraGridEngine.Utils.Symbolic.bus_emt_template
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
-VeraGridEngine.Utils.Symbolic.bus\_rms\_template module
--------------------------------------------------------
-
-.. automodule:: VeraGridEngine.Utils.Symbolic.bus_rms_template
+.. automodule:: VeraGridEngine.Utils.Symbolic.blocks_cache
    :members:
    :show-inheritance:
    :undoc-members:
@@ -100,6 +84,22 @@ VeraGridEngine.Utils.Symbolic.jit\_compiler module
    :show-inheritance:
    :undoc-members:
 
+VeraGridEngine.Utils.Symbolic.jit\_compiler\_rms\_full\_vectorized\_numba\_comp module
+--------------------------------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Utils.Symbolic.jit_compiler_rms_full_vectorized_numba_comp
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Utils.Symbolic.jit\_compiler\_rms\_numba\_comp module
+--------------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Utils.Symbolic.jit_compiler_rms_numba_comp
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.Utils.Symbolic.latex\_printer module
 ---------------------------------------------------
 
@@ -112,6 +112,30 @@ VeraGridEngine.Utils.Symbolic.lp\_model module
 ----------------------------------------------
 
 .. automodule:: VeraGridEngine.Utils.Symbolic.lp_model
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Utils.Symbolic.rms\_measurements\_functions module
+-----------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Utils.Symbolic.rms_measurements_functions
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Utils.Symbolic.sparse\_ad\_jacobian module
+---------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Utils.Symbolic.sparse_ad_jacobian
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Utils.Symbolic.structural\_affinity module
+---------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Utils.Symbolic.structural_affinity
    :members:
    :show-inheritance:
    :undoc-members:

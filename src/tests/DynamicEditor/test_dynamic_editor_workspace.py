@@ -15,8 +15,12 @@ from VeraGrid.Gui.DynamicModelEditor.Plots.dynamic_plots_page import DynamicPlot
 from VeraGrid.Gui.DynamicModelEditor.Workspace.dynamic_editor_workspace_window import DynamicEditorWorkspaceWindow
 from VeraGrid.Gui.DynamicModelEditor.Workspace.dynamic_editor_entries import DynamicEditorEntry
 from VeraGrid.Gui.DynamicModelEditor.Workspace.dynamic_editor_entries import build_dynamic_editor_entry
+from VeraGrid.Gui.DynamicModelEditor.Workspace.dynamic_editor_entries import get_templates_for_entry
 from VeraGrid.Gui.DynamicModelEditor.Workspace.dynamic_editor_workspace_session import DynamicEditorWorkspaceSession
+from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
+from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
 from VeraGridEngine.Devices.Dynamic.fmu_template import FmuTemplate
+from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.enumerations import DeviceType, DynamicSimulationMode, FmuTemplateDomain
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Var
 
@@ -258,6 +262,42 @@ def test_project_replacement_closes_all_detached_dynamic_editor_workspaces() -> 
     _reset_dynamic_editor_workspaces()
 
 
+def test_persistent_workspace_survives_page_close_and_project_replacement() -> None:
+    """Keep the main workspace usable across page and project closures.
+
+    :return: None.
+    """
+    app: QtWidgets.QApplication = _get_app()
+    circuit, load, _entry = _build_load_entry()
+    session: DynamicEditorWorkspaceSession = DynamicEditorWorkspaceSession()
+    workspace: DynamicEditorWorkspaceWindow = DynamicEditorWorkspaceWindow(session=session, persistent_tab=True)
+    page: DynamicEditorTab | None = workspace.open_dynamic_editor_for(load, circuit, preferred_mode=DynamicSimulationMode.RMS)
+    assert page is not None
+    workspace.close_tab_at(workspace.index_of_page(page))
+    QtCore.QCoreApplication.sendPostedEvents(None, QtCore.QEvent.Type.DeferredDelete)
+    app.processEvents()
+    assert workspace.is_available_for_pages()
+    assert shiboken6.isValid(workspace.device_tree_widget._model)
+
+    # Moving the last page away must not close the persistent main tab either.
+    page = workspace.open_dynamic_editor_for(load, circuit, preferred_mode=DynamicSimulationMode.RMS)
+    assert page is not None
+    workspace._on_tab_drag_started(workspace.index_of_page(page))
+    workspace._on_tab_detach_requested(workspace.pos())
+    assert workspace.is_available_for_pages()
+    assert len(session.get_open_workspaces()) == 2
+
+    # The persistent workspace must remain registered for subsequent replacements.
+    assert session.close_all_for_project_replacement(parent=workspace)
+    assert workspace in session.get_open_workspaces()
+    workspace._set_workspace_circuit(circuit)
+    assert session.close_all_for_project_replacement(parent=workspace)
+    workspace._set_workspace_circuit(gce.MultiCircuit())
+    assert shiboken6.isValid(workspace.device_tree_widget._model)
+    workspace.close()
+    workspace.deleteLater()
+
+
 def test_workspace_prepare_to_delete_detaches_runtime_widgets() -> None:
     """Detach workspace-owned runtime widgets before Qt final deletion.
 
@@ -455,7 +495,7 @@ def test_workspace_hosts_one_global_plots_tab_per_simulation_family() -> None:
 
 def test_workspace_refreshes_unified_fmu_catalogue_and_preserves_navigation() -> None:
     """
-    Verify initial and live FMU catalogue updates use one shared editor list.
+    Verify domain-wide FMU catalogue updates use one shared editor list.
 
     :return: None.
     """
@@ -471,10 +511,10 @@ def test_workspace_refreshes_unified_fmu_catalogue_and_preserves_navigation() ->
     first_template.domain = FmuTemplateDomain.RMS
     circuit.add_fmu_template(first_template)
 
-    wrong_device_template: FmuTemplate = FmuTemplate(name="Generator-only RMS FMU")
-    wrong_device_template.tpe = DeviceType.GeneratorDevice
-    wrong_device_template.domain = FmuTemplateDomain.RMS
-    circuit.add_fmu_template(wrong_device_template)
+    other_device_template: FmuTemplate = FmuTemplate(name="Generator-only RMS FMU")
+    other_device_template.tpe = DeviceType.GeneratorDevice
+    other_device_template.domain = FmuTemplateDomain.RMS
+    circuit.add_fmu_template(other_device_template)
     wrong_domain_template: FmuTemplate = FmuTemplate(name="Load EMT FMU")
     wrong_domain_template.tpe = DeviceType.LoadDevice
     wrong_domain_template.domain = FmuTemplateDomain.EMT
@@ -502,7 +542,7 @@ def test_workspace_refreshes_unified_fmu_catalogue_and_preserves_navigation() ->
         match_flags,
     )
     assert len(first_matches) == 1
-    assert editor.templates_list == [first_template]
+    assert editor.templates_list == [first_template, other_device_template]
 
     second_template: FmuTemplate = FmuTemplate(name="FMU after editor open")
     second_template.tpe = DeviceType.LoadDevice
@@ -510,12 +550,14 @@ def test_workspace_refreshes_unified_fmu_catalogue_and_preserves_navigation() ->
     circuit.add_fmu_template(second_template)
     editor.ui.librarySearchLineEdit.setText("FMU")
 
-    workspace.session.refresh_dynamic_library_templates(circuit=circuit)
+    # Template imports notify the workspace session before every matching
+    # editor library is refreshed, without rebuilding the current page.
+    editor.dynamicTemplateCatalogueChanged.emit(circuit)
 
     refreshed_editor = page.editor
     assert refreshed_editor is editor
     assert refreshed_editor.ui.librarySearchLineEdit.text() == "FMU"
-    assert refreshed_editor.templates_list == [first_template, second_template]
+    assert refreshed_editor.templates_list == [first_template, other_device_template, second_template]
     second_start_index: QtCore.QModelIndex = refreshed_editor.library.library_model.index(0, 0)
     first_refreshed_matches: list[QtCore.QModelIndex] = refreshed_editor.library.library_model.match(
         second_start_index,
@@ -540,7 +582,7 @@ def test_workspace_refreshes_unified_fmu_catalogue_and_preserves_navigation() ->
     rebuilt_editor = page.editor
     assert rebuilt_editor is not None
     assert rebuilt_editor is not refreshed_editor
-    assert rebuilt_editor.templates_list == [first_template, second_template]
+    assert rebuilt_editor.templates_list == [first_template, other_device_template, second_template]
     rebuilt_start_index: QtCore.QModelIndex = rebuilt_editor.library.library_model.index(0, 0)
     rebuilt_first_matches: list[QtCore.QModelIndex] = rebuilt_editor.library.library_model.match(
         rebuilt_start_index,
@@ -558,6 +600,135 @@ def test_workspace_refreshes_unified_fmu_catalogue_and_preserves_navigation() ->
     )
     assert len(rebuilt_first_matches) == 1
     assert len(rebuilt_second_matches) == 1
-
-
     _reset_dynamic_editor_workspaces()
+
+
+def test_entry_templates_are_filtered_only_by_domain() -> None:
+    """Expose every same-domain template regardless of host device type.
+
+    :return: None.
+    """
+    circuit: gce.MultiCircuit = gce.MultiCircuit()
+
+    # Native and user-imported symbolic templates share the RMS/EMT circuit
+    # collections. Their physical device classification must not hide them.
+    rms_load: RmsModelTemplate = RmsModelTemplate(name="RMS load")
+    rms_load.tpe = DeviceType.LoadDevice
+    rms_generator: RmsModelTemplate = RmsModelTemplate(name="RMS generator")
+    rms_generator.tpe = DeviceType.GeneratorDevice
+    emt_load: EmtModelTemplate = EmtModelTemplate(name="EMT load")
+    emt_load.tpe = DeviceType.LoadDevice
+    emt_generator: EmtModelTemplate = EmtModelTemplate(name="EMT generator")
+    emt_generator.tpe = DeviceType.GeneratorDevice
+    circuit.add_rms_model(obj=rms_load)
+    circuit.add_rms_model(obj=rms_generator)
+    circuit.add_emt_model(obj=emt_load)
+    circuit.add_emt_model(obj=emt_generator)
+
+    # FMUs follow the same domain-only projection while retaining their own
+    # device metadata for later compatibility checks and attachment workflows.
+    rms_fmu: FmuTemplate = FmuTemplate(name="RMS generator FMU")
+    rms_fmu.tpe = DeviceType.GeneratorDevice
+    rms_fmu.domain = FmuTemplateDomain.RMS
+    emt_fmu: FmuTemplate = FmuTemplate(name="EMT load FMU")
+    emt_fmu.tpe = DeviceType.LoadDevice
+    emt_fmu.domain = FmuTemplateDomain.EMT
+    circuit.add_fmu_template(rms_fmu)
+    circuit.add_fmu_template(emt_fmu)
+
+    load_entry: DynamicEditorEntry = DynamicEditorEntry(
+        api_object=gce.Load(name="Load host"),
+        circuit=circuit,
+        available_modes=(DynamicSimulationMode.RMS, DynamicSimulationMode.EMT),
+        display_name="Load host",
+        type_label=DeviceType.LoadDevice.value,
+        key_base="load-host",
+    )
+    generator_entry: DynamicEditorEntry = DynamicEditorEntry(
+        api_object=gce.Generator(name="Generator host"),
+        circuit=circuit,
+        available_modes=(DynamicSimulationMode.RMS, DynamicSimulationMode.EMT),
+        display_name="Generator host",
+        type_label=DeviceType.GeneratorDevice.value,
+        key_base="generator-host",
+    )
+    expected_rms_templates: list[RmsModelTemplate | EmtModelTemplate | FmuTemplate] = list((
+        rms_load,
+        rms_generator,
+        rms_fmu,
+    ))
+    expected_emt_templates: list[RmsModelTemplate | EmtModelTemplate | FmuTemplate] = list((
+        emt_load,
+        emt_generator,
+        emt_fmu,
+    ))
+
+    entry: DynamicEditorEntry
+    for entry in (load_entry, generator_entry):
+        assert get_templates_for_entry(
+            entry=entry,
+            mode=DynamicSimulationMode.RMS,
+        ) == expected_rms_templates
+        assert get_templates_for_entry(
+            entry=entry,
+            mode=DynamicSimulationMode.EMT,
+        ) == expected_emt_templates
+
+
+def _collect_tree_device_names(model: QtCore.QAbstractItemModel,
+                               parent: QtCore.QModelIndex) -> list[str]:
+    """
+    Collect the display names of every device leaf below one tree node.
+
+    :param model: Visible dynamic-device tree model.
+    :param parent: Parent index whose descendants are scanned.
+    :return: Display names of the device leaves, in tree order.
+    """
+    names: list[str] = list()
+    row: int
+    for row in range(model.rowCount(parent)):
+        index: QtCore.QModelIndex = model.index(row, 0, parent)
+        if model.rowCount(index) == 0:
+            # Leaves are devices; category rows always own at least one leaf.
+            names.append(str(index.data(QtCore.Qt.ItemDataRole.DisplayRole)))
+        else:
+            names.extend(_collect_tree_device_names(model=model, parent=index))
+    return names
+
+
+def test_main_gui_tree_lists_devices_added_to_new_unsaved_circuit() -> None:
+    """
+    Verify the Dynamic Editor tree lists devices added to the startup circuit.
+
+    The user workflow is: open VeraGrid, build a bus with one load and one
+    generator without saving, then open the Dynamic Editor tab. The workspace
+    is bound to the same circuit object at startup, so the tree must be
+    refreshed from its current contents when the tab is shown.
+
+    :return: None.
+    """
+    _get_app()
+    _reset_dynamic_editor_workspaces()
+    gui: VeraGridMainGUI = VeraGridMainGUI()
+    gui.hide()
+
+    try:
+        # Edit the startup circuit in place, as the grid diagram editor does.
+        bus: gce.Bus = gce.Bus(name="Bus 0", Vnom=10.0)
+        gui.circuit.add_bus(bus)
+        gui.circuit.add_load(bus=bus, api_obj=gce.Load(name="Load@Bus 0"))
+        gui.circuit.add_generator(bus=bus, api_obj=gce.Generator(name="gen@Bus 0"))
+
+        # Leave the Dynamic Editor first so showing it emits a tab change.
+        gui.ui.mainTabWidget.setCurrentWidget(gui.diagrams_tab)
+        gui.ui.mainTabWidget.setCurrentWidget(gui.dynamic_editor_workspace)
+
+        tree_model: QtCore.QAbstractItemModel | None = gui.dynamic_editor_workspace.ui.treeView.model()
+        assert tree_model is not None
+        device_names: list[str] = _collect_tree_device_names(model=tree_model, parent=QtCore.QModelIndex())
+        assert "Load@Bus 0" in device_names
+        assert "gen@Bus 0" in device_names
+    finally:
+        # Skip close(): its exit confirmation is modal once the grid has buses.
+        _reset_dynamic_editor_workspaces()
+        gui.deleteLater()

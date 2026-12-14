@@ -1,0 +1,6 @@
+{
+  "native_job_id": "10144f4a58d44b53af799bc521a07b5e",
+  "exported_on": "2026-11-13",
+  "source": "Native PowerFactory ComExport; original DGS bytes retained",
+  "scope": "Four ElmAsm cases with native load-flow and RMS-initialization evidence; no VeraGrid parser edits or native trajectory comparison performed"
+}

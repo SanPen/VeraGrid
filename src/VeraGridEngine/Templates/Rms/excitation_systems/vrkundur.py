@@ -85,7 +85,7 @@ def build_vrkundur_template(vf: VarFactory, name: str | None = None) -> RmsModel
     algebraic_equations: list[Expr] = list()
     algebraic_equations.append((avr_error_y - (((avr_error_k1 * avr_UsRefPu) + (avr_error_k2 * avr_transducer_y)) + (avr_error_k3 * avr_UPssPu))))
     algebraic_equations.append((avr_exciter_y - (avr_exciter_k * avr_error_y)))
-    algebraic_equations.append((avr_efdPu - ((sym.heaviside(((avr_exciter_y - avr_limiterAVR_uMax) - sym.Const(1e-06))) * avr_limiterAVR_uMax) + ((sym.Const(1.0) - sym.heaviside(((avr_exciter_y - avr_limiterAVR_uMax) - sym.Const(1e-06)))) * ((sym.heaviside(((avr_limiterAVR_uMin - avr_exciter_y) - sym.Const(1e-06))) * avr_limiterAVR_uMin) + ((sym.Const(1.0) - sym.heaviside(((avr_limiterAVR_uMin - avr_exciter_y) - sym.Const(1e-06)))) * avr_exciter_y))))))
+    algebraic_equations.append((avr_efdPu - ((sym.heaviside(avr_exciter_y - avr_limiterAVR_uMax) * avr_limiterAVR_uMax) + ((sym.Const(1.0) - sym.heaviside(avr_exciter_y - avr_limiterAVR_uMax)) * ((sym.heaviside(avr_limiterAVR_uMin - avr_exciter_y) * avr_limiterAVR_uMin) + ((sym.Const(1.0) - sym.heaviside(avr_limiterAVR_uMin - avr_exciter_y)) * avr_exciter_y))))))
     algebraic_variables: list[Var] = list()
     algebraic_variables.append(avr_error_y)
     algebraic_variables.append(avr_exciter_y)

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>⚡ Short-Circuit &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>⚡ Short-Circuit &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,14 +15,14 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="🎲 Stochastic power flow" href="stochastic_power_flow.html" />
-    <link rel="prev" title="🏁 Optimal power flow" href="optimal_power_flow.html" /> 
+    <link rel="next" title="🛡️ Protection Coordination" href="protection_coordination.html" />
+    <link rel="prev" title="💧🔋 Stochastic Dual Dynamic Programming (SDDP)" href="sddp.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -58,9 +59,28 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">⚡ Short-Circuit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-short-circuit-analysis">0. Zero-to-Hero Guide: Short-Circuit Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#academic-physical-foundations">0.1 Academic &amp; Physical Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-why-short-circuit-studies-matter">Level 1 — Why Short-Circuit Studies Matter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-pre-fault-power-flow-network-linearization">Level 2 — Pre-Fault Power Flow &amp; Network Linearization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-phase-reference-frame-vs-sequence-components-in-veragrid">Level 3 — Phase Reference Frame vs. Sequence Components in VeraGrid</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-modeling-requirements-common-pitfalls">Level 4 — Modeling Requirements &amp; Common Pitfalls</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-checklist-of-required-grid-elements">Step 1 — Checklist of Required Grid Elements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-path-a-running-short-circuit-via-the-veragrid-gui">Step 2 — Path A: Running Short-Circuit via the VeraGrid GUI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-path-b-complete-python-api-workflow">Step 3 — Path B: Complete Python API Workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-interpreting-shortcircuitresults">Step 4 — Interpreting <code class="docutils literal notranslate"><span class="pre">ShortCircuitResults</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#short-circuit-in-the-phase-reference-frame">Short-Circuit in the Phase Reference Frame</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#linearisation">Linearisation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#induced-electromotive-force">Induced Electromotive Force</a></li>
@@ -85,6 +105,8 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -102,7 +124,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -140,6 +162,146 @@ Most faults are unbalanced and can evolve during the fault period, for example, 
 a two-phase-to-earth fault. In overhead line systems, about 90% of faults occur on the lines, 70% of which are
 phase-to-ground. Weather events such as lightning, wind, ice, and salt pollution are the main causes, followed by
 equipment failures and human error.</p>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-short-circuit-analysis">
+<h2>0. Zero-to-Hero Guide: Short-Circuit Analysis<a class="headerlink" href="#zero-to-hero-guide-short-circuit-analysis" title="Link to this heading"></a></h2>
+<p>This section takes you from the physics of pre-fault network linearization and Thévenin/Norton equivalents to simulating balanced and unbalanced faults in either the <img class="math" src="../_images/math/a5c37ff3d40bfb398ee50cc7c5011eacc70d35c4.svg" alt="abc"/> phase reference frame or sequence components in VeraGrid.</p>
+<section id="academic-physical-foundations">
+<h3>0.1 Academic &amp; Physical Foundations<a class="headerlink" href="#academic-physical-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-why-short-circuit-studies-matter">
+<h4>Level 1 — Why Short-Circuit Studies Matter<a class="headerlink" href="#level-1-why-short-circuit-studies-matter" title="Link to this heading"></a></h4>
+<p>Short-circuit calculations determine peak fault currents, short-circuit MVA, and post-fault bus voltages when a fault occurs between phases or between phase(s) and earth (with single line-to-ground faults accounting for ~70% of overhead line faults). These quantities are critical for sizing circuit breakers, verifying thermal/mechanical withstand of transformers and grounding systems, and coordinating protection relays.</p>
+</section>
+<section id="level-2-pre-fault-power-flow-network-linearization">
+<h4>Level 2 — Pre-Fault Power Flow &amp; Network Linearization<a class="headerlink" href="#level-2-pre-fault-power-flow-network-linearization" title="Link to this heading"></a></h4>
+<p>Rather than running an iterative non-linear solver during a fault, VeraGrid first solves a pre-fault power flow (<img class="math" src="../_images/math/015ab97cd3c08486342c0606c6799d1bc55a3fcb.svg" alt="\vec{U}_{pf}, \vec{S}_{pf}"/>) and <strong>linearizes</strong> the entire network into passive admittances so the faulted state is solved directly via Ohm’s law:</p>
+<ul class="simple">
+<li><p><strong>Loads:</strong> Constant-power (<img class="math" src="../_images/math/45d430e7798415d46fd331db5c094edc20f59960.svg" alt="\vec{S}_0"/>) and constant-current (<img class="math" src="../_images/math/ccc5ea44709362a042f437076cb91f18f59515bc.svg" alt="\vec{I}_0"/>) loads are converted to equivalent admittances using the pre-fault voltage <img class="math" src="../_images/math/e5e8c71b052d38fa7f4afefa07289c080a68d86c.svg" alt="\vec{U}_{pf}"/> and added to constant-admittance loads <img class="math" src="../_images/math/dfc432d3011794e330285a4634e41ebd17310ed5.svg" alt="\vec{Y}_0"/>:</p></li>
+</ul>
+<div class="math">
+<p><img src="../_images/math/40d66d916a2a76852882eb3efdc2d3dc52e2cbef.svg" alt="\vec{Y}_{0_S} = \frac{\vec{S}_0^*}{U_{pf}^2}, \qquad \vec{Y}_{0_I} = \frac{\vec{I}_0}{\vec{U}_{pf}}, \qquad \vec{Y}_{\text{loads}} = \vec{Y}_0 + \vec{Y}_{0_S} + \vec{Y}_{0_I}"/></p>
+</div><ul class="simple">
+<li><p><strong>Generators:</strong> A generator’s internal flux—and thus its internal EMF <img class="math" src="../_images/math/8fee2017b4a1f25bae21f29d706cce17dd95f2c2.svg" alt="\vec{E}"/>—remains constant at the instant of the fault. Using its <img class="math" src="../_images/math/679c5d9dbdc2f5079c0c554856efdae3d27b5d80.svg" alt="3 \times 3"/> <img class="math" src="../_images/math/a5c37ff3d40bfb398ee50cc7c5011eacc70d35c4.svg" alt="abc"/> impedance matrix (or sequence impedances <img class="math" src="../_images/math/e6843065ef82df9fc2dac349182cc6d7817ec5ee.svg" alt="Z_0, Z_1, Z_2"/> transformed via Fortescue’s matrix with <img class="math" src="../_images/math/d3a35dc49c08891370ba54633c7adbb81bea56ff.svg" alt="\vec{a} = e^{j2\pi/3}"/>), VeraGrid converts the Thévenin source into a bus-referenced <strong>Norton current</strong> <img class="math" src="../_images/math/4ef04d622fbae34db4b91a6996a1eda62403513f.svg" alt="\vec{I}_N = \vec{Y}_{\text{gen}} \vec{E}"/>:</p></li>
+</ul>
+<div class="math">
+<p><img src="../_images/math/e5f941d0f13abdee194ad42f9c43a464c53e933e.svg" alt="\vec{E} = \vec{U}_{pf} + \vec{Z}_{\text{gen}} \cdot \vec{I}_{pf} = \vec{U}_{pf} + \frac{\vec{S}_{pf}^*}{\vec{Y}_{\text{gen}} \cdot \vec{U}_{pf}^*}, \qquad \vec{I}_N = \vec{Y}_{\text{gen}} \cdot \vec{E}"/></p>
+</div><ul class="simple">
+<li><p><strong>Total Linearized System &amp; Fault Admittance:</strong> Adding the branch admittance <img class="math" src="../_images/math/d2a3680acfccc550c8487bf4811b9745458e6137.svg" alt="\vec{Y}_b"/> and the fault admittance <img class="math" src="../_images/math/2497843d80a97b43c6c8d991fc67dc3899de7452.svg" alt="\vec{Y}_f = 1/\vec{Z}_f"/> at the faulted bus/phases gives the post-fault bus voltages non-iteratively:</p></li>
+</ul>
+<div class="math">
+<p><img src="../_images/math/047098d2ee01789751e094a3660b2c4ad5ee8a3b.svg" alt="\vec{Y}_{\text{linear}} = \vec{Y}_b + \vec{Y}_{\text{loads}} + \vec{Y}_{\text{gen}} + \vec{Y}_f, \qquad \vec{U}_{sc} = \vec{Y}_{\text{linear}}^{-1} \cdot \vec{I}_N"/></p>
+</div></section>
+<section id="level-3-phase-reference-frame-vs-sequence-components-in-veragrid">
+<h4>Level 3 — Phase Reference Frame vs. Sequence Components in VeraGrid<a class="headerlink" href="#level-3-phase-reference-frame-vs-sequence-components-in-veragrid" title="Link to this heading"></a></h4>
+<p>VeraGrid supports two complementary formulations:</p>
+<ul class="simple">
+<li><p><strong>Phase Reference Frame (<code class="docutils literal notranslate"><span class="pre">MethodShortCircuit.phases</span></code>):</strong> Models the <img class="math" src="../_images/math/679c5d9dbdc2f5079c0c554856efdae3d27b5d80.svg" alt="3 \times 3"/> <img class="math" src="../_images/math/a5c37ff3d40bfb398ee50cc7c5011eacc70d35c4.svg" alt="abc"/> phase network directly without sequence transformations. Sequence generator impedances <img class="math" src="../_images/math/e6843065ef82df9fc2dac349182cc6d7817ec5ee.svg" alt="Z_0, Z_1, Z_2"/> are mapped into the <img class="math" src="../_images/math/679c5d9dbdc2f5079c0c554856efdae3d27b5d80.svg" alt="3 \times 3"/> <img class="math" src="../_images/math/cfcb28303e98b9afd7bdb4079f3bf3ddbf1f785c.svg" alt="\vec{Z}_{gen_{abc}}"/> matrix via Fortescue’s <img class="math" src="../_images/math/d3a35dc49c08891370ba54633c7adbb81bea56ff.svg" alt="\vec{a} = e^{j2\pi/3}"/>, and the fault is stamped directly as <img class="math" src="../_images/math/c07ed3c76f76810638982ee85b063b6f1d95bc77.svg" alt="\vec{Y}_f"/> on the faulted phase(s) (e.g., only the <img class="math" src="../_images/math/ecb258970b60dd294bdac636fc6a461e6496c935.svg" alt="(a, a)"/> entry <img class="math" src="../_images/math/61b7389e546d3637c64bb8177b02c5dbad4d2d04.svg" alt="\vec{Y}_f^a"/> is nonzero for an <code class="docutils literal notranslate"><span class="pre">LG</span></code> fault on phase <code class="docutils literal notranslate"><span class="pre">a</span></code>). Ideal for unbalanced distribution feeders and arbitrary fault types.</p></li>
+<li><p><strong>Sequence Components:</strong> Classical symmetrical-component formulation for balanced and unbalanced faults (<code class="docutils literal notranslate"><span class="pre">FaultType.LG</span></code>, <code class="docutils literal notranslate"><span class="pre">LL</span></code>, <code class="docutils literal notranslate"><span class="pre">DLG</span></code>, <code class="docutils literal notranslate"><span class="pre">LLL</span></code>, <code class="docutils literal notranslate"><span class="pre">LLLG</span></code>) using positive (<img class="math" src="../_images/math/ec830c85a5fbb48028fe797044da6bdfb924c2fa.svg" alt="1"/>), negative (<img class="math" src="../_images/math/d94997a2318fec7e8e5bc4d8d79bb633675f9411.svg" alt="2"/>), and zero (<img class="math" src="../_images/math/31fdf41b39df23c95e52c5aef07f59d9adf82f3c.svg" alt="0"/>) sequence impedance matrices <img class="math" src="../_images/math/69abb7c4c81274d1d404c2b0eaeb56326c905715.svg" alt="\mathbf{Z}"/>. For a 3-phase fault at bus <img class="math" src="../_images/math/5aa339d4daf45a810dda332e3c80a0698e526e04.svg" alt="i"/>, the fault current and post-fault voltage vector are:</p></li>
+</ul>
+<div class="math">
+<p><img src="../_images/math/683ba688f729f447f768ad15c30ffbfe0cf49800.svg" alt="\mathbf{I}_i = -\frac{\mathbf{V}_{\text{pre-failure}, i}}{\mathbf{Z}_{i, i} + z_f}, \qquad \mathbf{V}_{\text{post-failure}} = \mathbf{V}_{\text{pre-failure}} + \mathbf{Z} \mathbf{I}"/></p>
+</div></section>
+<section id="level-4-modeling-requirements-common-pitfalls">
+<h4>Level 4 — Modeling Requirements &amp; Common Pitfalls<a class="headerlink" href="#level-4-modeling-requirements-common-pitfalls" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Pitfall / Symptom</p></th>
+<th class="head text-left"><p>Root Cause</p></th>
+<th class="head text-left"><p>Fix in VeraGrid</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Unrealistic or singular fault currents</strong></p></td>
+<td class="text-left"><p>Missing or zero generator/source <img class="math" src="../_images/math/e6843065ef82df9fc2dac349182cc6d7817ec5ee.svg" alt="Z_0, Z_1, Z_2"/> impedances</p></td>
+<td class="text-left"><p>Populate sequence or <img class="math" src="../_images/math/679c5d9dbdc2f5079c0c554856efdae3d27b5d80.svg" alt="3 \times 3"/> <img class="math" src="../_images/math/a5c37ff3d40bfb398ee50cc7c5011eacc70d35c4.svg" alt="abc"/> impedances on all generators/external grids.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Zero-sequence current vanishes on <code class="docutils literal notranslate"><span class="pre">LG</span></code> / <code class="docutils literal notranslate"><span class="pre">DLG</span></code> faults</strong></p></td>
+<td class="text-left"><p>Missing grounding/neutral path or ungrounded transformer/generator connection</p></td>
+<td class="text-left"><p>Check zero-sequence connections and grounding impedances on transformers and generators.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Pre-fault power flow diverges before short-circuit</strong></p></td>
+<td class="text-left"><p>Base case is unsolvable or missing <code class="docutils literal notranslate"><span class="pre">pf_results</span></code></p></td>
+<td class="text-left"><p>Solve and verify <code class="docutils literal notranslate"><span class="pre">PowerFlowDriver</span></code> first, then pass <code class="docutils literal notranslate"><span class="pre">pf_results=pf.results</span></code> into <code class="docutils literal notranslate"><span class="pre">ShortCircuitDriver</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Wrong phase or fault type simulated</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ShortCircuitEvent</span></code> missing or misconfigured <code class="docutils literal notranslate"><span class="pre">phases</span></code>/<code class="docutils literal notranslate"><span class="pre">fault_type</span></code></p></td>
+<td class="text-left"><p>Verify <code class="docutils literal notranslate"><span class="pre">device</span></code>, <code class="docutils literal notranslate"><span class="pre">fault_type</span></code>, <code class="docutils literal notranslate"><span class="pre">method</span></code>, and <code class="docutils literal notranslate"><span class="pre">phases</span></code> on the attached <code class="docutils literal notranslate"><span class="pre">ShortCircuitEvent</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="step-1-checklist-of-required-grid-elements">
+<h4>Step 1 — Checklist of Required Grid Elements<a class="headerlink" href="#step-1-checklist-of-required-grid-elements" title="Link to this heading"></a></h4>
+<p>Before running a short-circuit study, verify your <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> contains:</p>
+<ol class="arabic simple">
+<li><p><strong>Solvable Base AC Grid</strong>: At least one Slack bus, valid branch impedances, and loads/generators so the pre-fault power flow converges.</p></li>
+<li><p><strong>Generator Short-Circuit Impedances</strong>: Sequence impedances (<img class="math" src="../_images/math/e6843065ef82df9fc2dac349182cc6d7817ec5ee.svg" alt="Z_0, Z_1, Z_2"/>) or <img class="math" src="../_images/math/679c5d9dbdc2f5079c0c554856efdae3d27b5d80.svg" alt="3 \times 3"/> <img class="math" src="../_images/math/a5c37ff3d40bfb398ee50cc7c5011eacc70d35c4.svg" alt="abc"/> impedance matrices on generators/sources (and zero-sequence branch/transformer parameters for ground faults).</p></li>
+<li><p><strong>Fault Definition (<code class="docutils literal notranslate"><span class="pre">ShortCircuitEvent</span></code>)</strong>: Target bus (<code class="docutils literal notranslate"><span class="pre">device</span></code>), <code class="docutils literal notranslate"><span class="pre">fault_type</span></code> (<code class="docutils literal notranslate"><span class="pre">FaultType.LG</span></code>, <code class="docutils literal notranslate"><span class="pre">LL</span></code>, <code class="docutils literal notranslate"><span class="pre">DLG</span></code>, <code class="docutils literal notranslate"><span class="pre">LLL</span></code>, <code class="docutils literal notranslate"><span class="pre">LLLG</span></code>), <code class="docutils literal notranslate"><span class="pre">method</span></code> (<code class="docutils literal notranslate"><span class="pre">MethodShortCircuit.phases</span></code> or sequence), <code class="docutils literal notranslate"><span class="pre">phases</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">PhasesShortCircuit.a</span></code>), and optional fault impedance <img class="math" src="../_images/math/78c9fefbebc66dd69176261fcf372327f7d494b9.svg" alt="z_f"/>.</p></li>
+</ol>
+</section>
+<section id="step-2-path-a-running-short-circuit-via-the-veragrid-gui">
+<h4>Step 2 — Path A: Running Short-Circuit via the VeraGrid GUI<a class="headerlink" href="#step-2-path-a-running-short-circuit-via-the-veragrid-gui" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Attach a Fault Event</strong>: Right-click or select the target bus and attach a <strong>Short-Circuit Event</strong>, specifying the <strong>Fault type</strong> (<code class="docutils literal notranslate"><span class="pre">LG</span></code>, <code class="docutils literal notranslate"><span class="pre">LL</span></code>, <code class="docutils literal notranslate"><span class="pre">DLG</span></code>, <code class="docutils literal notranslate"><span class="pre">LLL</span></code>, <code class="docutils literal notranslate"><span class="pre">LLLG</span></code>), <strong>Method</strong> (phase frame or sequence), affected <strong>Phases</strong>, and fault impedance.</p></li>
+<li><p><strong>Run Simulation</strong>: Click <strong>Short-Circuit</strong> on the simulation toolbar (VeraGrid automatically runs the pre-fault power flow if needed).</p></li>
+<li><p><strong>Inspect Results</strong>: View post-fault bus voltages, short-circuit power (<code class="docutils literal notranslate"><span class="pre">SCpower</span></code>), and branch fault currents across phases <img class="math" src="../_images/math/f3e9c0f8802f9478f66d29f8d7f658d87ab684a1.svg" alt="a, b, c"/> or sequences <img class="math" src="../_images/math/0b9c5af8fc91a5c6f8d301d97531027bd56d6e87.svg" alt="0, 1, 2"/>.</p></li>
+</ol>
+</section>
+<section id="step-3-path-b-complete-python-api-workflow">
+<h4>Step 3 — Path B: Complete Python API Workflow<a class="headerlink" href="#step-3-path-b-complete-python-api-workflow" title="Link to this heading"></a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
+
+<span class="c1"># 1. Load grid</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"path/to/South Island of New Zealand.veragrid"</span><span class="p">)</span>
+<span class="n">fault_index</span> <span class="o">=</span> <span class="mi">2</span>
+
+<span class="c1"># 2. Quick one-liner (auto-runs pre-fault power flow)</span>
+<span class="n">quick_res</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">short_circuit</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">fault_index</span><span class="p">,</span> <span class="n">fault_type</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">FaultType</span><span class="o">.</span><span class="n">LG</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Quick LG Short-Circuit Power:"</span><span class="p">,</span> <span class="n">quick_res</span><span class="o">.</span><span class="n">SCpower</span><span class="p">[</span><span class="n">fault_index</span><span class="p">])</span>
+
+<span class="c1"># 3. Explicit workflow: pre-fault PowerFlowDriver + ShortCircuitEvent + ShortCircuitDriver</span>
+<span class="n">pf_options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">PowerFlowOptions</span><span class="p">()</span>
+<span class="n">pf</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">PowerFlowDriver</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">pf_options</span><span class="p">)</span>
+<span class="n">pf</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="n">grid</span><span class="o">.</span><span class="n">add_short_circuit_event</span><span class="p">(</span>
+    <span class="n">gce</span><span class="o">.</span><span class="n">ShortCircuitEvent</span><span class="p">(</span>
+        <span class="n">device</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">buses</span><span class="p">[</span><span class="n">fault_index</span><span class="p">],</span>
+        <span class="n">fault_type</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">FaultType</span><span class="o">.</span><span class="n">LG</span><span class="p">,</span>
+        <span class="n">method</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">MethodShortCircuit</span><span class="o">.</span><span class="n">phases</span><span class="p">,</span>
+        <span class="n">phases</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">PhasesShortCircuit</span><span class="o">.</span><span class="n">a</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+
+<span class="n">sc_options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">ShortCircuitOptions</span><span class="p">()</span>
+<span class="n">sc</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">ShortCircuitDriver</span><span class="p">(</span>
+    <span class="n">grid</span><span class="p">,</span>
+    <span class="n">options</span><span class="o">=</span><span class="n">sc_options</span><span class="p">,</span>
+    <span class="n">pf_options</span><span class="o">=</span><span class="n">pf_options</span><span class="p">,</span>
+    <span class="n">pf_results</span><span class="o">=</span><span class="n">pf</span><span class="o">.</span><span class="n">results</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">sc</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Short-Circuit Power at faulted bus:"</span><span class="p">,</span> <span class="n">sc</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">SCpower</span><span class="p">[</span><span class="n">fault_index</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Positive-sequence bus voltages:"</span><span class="p">,</span> <span class="n">sc</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">voltage1</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="step-4-interpreting-shortcircuitresults">
+<h4>Step 4 — Interpreting <code class="docutils literal notranslate"><span class="pre">ShortCircuitResults</span></code><a class="headerlink" href="#step-4-interpreting-shortcircuitresults" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">SCpower</span></code></strong>: Complex short-circuit power at each bus (MVA), used to assess fault level against switchgear interrupting ratings.</p></li>
+<li><p><strong>Sequence Quantities (<code class="docutils literal notranslate"><span class="pre">voltage1/2/0</span></code>, <code class="docutils literal notranslate"><span class="pre">If1/2/0</span></code>, <code class="docutils literal notranslate"><span class="pre">It1/2/0</span></code>, <code class="docutils literal notranslate"><span class="pre">Sf1/2/0</span></code>)</strong>: Positive-, negative-, and zero-sequence bus voltages and branch currents/flows; balanced 3-phase faults excite only sequence <code class="docutils literal notranslate"><span class="pre">1</span></code>, whereas <code class="docutils literal notranslate"><span class="pre">LG</span></code>/<code class="docutils literal notranslate"><span class="pre">DLG</span></code> faults excite <code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">1</span></code>, and <code class="docutils literal notranslate"><span class="pre">2</span></code>.</p></li>
+<li><p><strong>Phase Quantities (<code class="docutils literal notranslate"><span class="pre">voltageN</span></code>, etc.)</strong>: Neutral and phase-resolved voltages/currents when running in the phase reference frame.</p></li>
+</ul>
+</section>
+</section>
+</section>
+<hr class="docutils" />
 <section id="short-circuit-in-the-phase-reference-frame">
 <h2>Short-Circuit in the Phase Reference Frame<a class="headerlink" href="#short-circuit-in-the-phase-reference-frame" title="Link to this heading"></a></h2>
 <p>In VeraGrid, modelling the network directly in the phase reference frame allows short-circuit faults of any type to be
@@ -423,42 +585,42 @@ The sequence impedance values for the generator are <img class="math" src="../_i
 <span class="c1"># ----------------------------------------------------------------------------------------------------------------------</span>
 <span class="c1"># Buses</span>
 <span class="c1"># ----------------------------------------------------------------------------------------------------------------------</span>
-<span class="n">bus_632</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;632&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">bus_632</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'632'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">bus_632</span><span class="o">.</span><span class="n">is_slack</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_632</span><span class="p">)</span>
 <span class="n">gen</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">vset</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">r1</span><span class="o">=</span><span class="mf">0.004</span><span class="p">,</span> <span class="n">x1</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">r2</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span> <span class="n">x2</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">r0</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="mf">0.08</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_generator</span><span class="p">(</span><span class="n">bus</span><span class="o">=</span><span class="n">bus_632</span><span class="p">,</span> <span class="n">api_obj</span><span class="o">=</span><span class="n">gen</span><span class="p">)</span>
 
-<span class="n">bus_645</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;645&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">bus_645</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'645'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_645</span><span class="p">)</span>
 
-<span class="n">bus_646</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;646&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">bus_646</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'646'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_646</span><span class="p">)</span>
 
-<span class="n">bus_633</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;633&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">bus_633</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'633'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_633</span><span class="p">)</span>
 
 <span class="c1"># Affected Bus 634 -----------------------------------------------------------------------------------------------------</span>
-<span class="n">bus_634</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;634&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">0.48</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">r_fault</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="n">bus_634</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'634'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">0.48</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">r_fault</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_634</span><span class="p">)</span>
 <span class="c1"># ----------------------------------------------------------------------------------------------------------------------</span>
 
-<span class="n">bus_671</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;671&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">bus_671</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'671'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_671</span><span class="p">)</span>
 
-<span class="n">bus_684</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;684&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">bus_684</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'684'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_684</span><span class="p">)</span>
 
-<span class="n">bus_611</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;611&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">bus_611</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'611'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_611</span><span class="p">)</span>
 
-<span class="n">bus_675</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;675&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">bus_675</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'675'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_675</span><span class="p">)</span>
 
-<span class="n">bus_680</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;680&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">bus_680</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'680'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_680</span><span class="p">)</span>
 
-<span class="n">bus_652</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;652&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">bus_652</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'652'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_652</span><span class="p">)</span>
 
 <span class="c1"># ----------------------------------------------------------------------------------------------------------------------</span>
@@ -650,7 +812,7 @@ The sequence impedance values for the generator are <img class="math" src="../_i
 <span class="c1"># ----------------------------------------------------------------------------------------------------------------------</span>
 <span class="c1"># Line Configurations</span>
 <span class="c1"># ----------------------------------------------------------------------------------------------------------------------</span>
-<span class="n">config_601</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Config. 601&#39;</span><span class="p">,</span>
+<span class="n">config_601</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Config. 601'</span><span class="p">,</span>
                                                     <span class="n">z_abc</span><span class="o">=</span><span class="n">z_601</span><span class="p">,</span>
                                                     <span class="n">ysh_abc</span><span class="o">=</span><span class="n">y_601</span><span class="p">,</span>
                                                     <span class="n">phases</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span>
@@ -658,7 +820,7 @@ The sequence impedance values for the generator are <img class="math" src="../_i
                                                     <span class="n">frequency</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_overhead_line</span><span class="p">(</span><span class="n">config_601</span><span class="p">)</span>
 
-<span class="n">config_602</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Config. 602&#39;</span><span class="p">,</span>
+<span class="n">config_602</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Config. 602'</span><span class="p">,</span>
                                                     <span class="n">z_abc</span><span class="o">=</span><span class="n">z_602</span><span class="p">,</span>
                                                     <span class="n">ysh_abc</span><span class="o">=</span><span class="n">y_602</span><span class="p">,</span>
                                                     <span class="n">phases</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span>
@@ -666,7 +828,7 @@ The sequence impedance values for the generator are <img class="math" src="../_i
                                                     <span class="n">frequency</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_overhead_line</span><span class="p">(</span><span class="n">config_602</span><span class="p">)</span>
 
-<span class="n">config_603</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Config. 603&#39;</span><span class="p">,</span>
+<span class="n">config_603</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Config. 603'</span><span class="p">,</span>
                                                     <span class="n">z_abc</span><span class="o">=</span><span class="n">z_603</span><span class="p">,</span>
                                                     <span class="n">ysh_abc</span><span class="o">=</span><span class="n">y_603</span><span class="p">,</span>
                                                     <span class="n">phases</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span>
@@ -674,7 +836,7 @@ The sequence impedance values for the generator are <img class="math" src="../_i
                                                     <span class="n">frequency</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_overhead_line</span><span class="p">(</span><span class="n">config_603</span><span class="p">)</span>
 
-<span class="n">config_604</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Config. 604&#39;</span><span class="p">,</span>
+<span class="n">config_604</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Config. 604'</span><span class="p">,</span>
                                                     <span class="n">z_abc</span><span class="o">=</span><span class="n">z_604</span><span class="p">,</span>
                                                     <span class="n">ysh_abc</span><span class="o">=</span><span class="n">y_604</span><span class="p">,</span>
                                                     <span class="n">phases</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span>
@@ -682,7 +844,7 @@ The sequence impedance values for the generator are <img class="math" src="../_i
                                                     <span class="n">frequency</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_overhead_line</span><span class="p">(</span><span class="n">config_604</span><span class="p">)</span>
 
-<span class="n">config_605</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Config. 605&#39;</span><span class="p">,</span>
+<span class="n">config_605</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Config. 605'</span><span class="p">,</span>
                                                     <span class="n">z_abc</span><span class="o">=</span><span class="n">z_605</span><span class="p">,</span>
                                                     <span class="n">ysh_abc</span><span class="o">=</span><span class="n">y_605</span><span class="p">,</span>
                                                     <span class="n">phases</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">3</span><span class="p">]),</span>
@@ -690,7 +852,7 @@ The sequence impedance values for the generator are <img class="math" src="../_i
                                                     <span class="n">frequency</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_overhead_line</span><span class="p">(</span><span class="n">config_605</span><span class="p">)</span>
 
-<span class="n">config_606</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Config. 606&#39;</span><span class="p">,</span>
+<span class="n">config_606</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Config. 606'</span><span class="p">,</span>
                                                     <span class="n">z_abc</span><span class="o">=</span><span class="n">z_606</span><span class="p">,</span>
                                                     <span class="n">ysh_abc</span><span class="o">=</span><span class="n">y_606</span><span class="p">,</span>
                                                     <span class="n">phases</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span>
@@ -698,7 +860,7 @@ The sequence impedance values for the generator are <img class="math" src="../_i
                                                     <span class="n">frequency</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_overhead_line</span><span class="p">(</span><span class="n">config_606</span><span class="p">)</span>
 
-<span class="n">config_607</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Config. 607&#39;</span><span class="p">,</span>
+<span class="n">config_607</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Config. 607'</span><span class="p">,</span>
                                                     <span class="n">z_abc</span><span class="o">=</span><span class="n">z_607</span><span class="p">,</span>
                                                     <span class="n">ysh_abc</span><span class="o">=</span><span class="n">y_607</span><span class="p">,</span>
                                                     <span class="n">phases</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">]),</span>
@@ -727,7 +889,7 @@ The sequence impedance values for the generator are <img class="math" src="../_i
 <span class="n">line_632_633</span><span class="o">.</span><span class="n">apply_template</span><span class="p">(</span><span class="n">config_602</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">fBase</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">line_632_633</span><span class="p">)</span>
 
-<span class="n">XFM_1</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;XFM-1&#39;</span><span class="p">,</span>
+<span class="n">XFM_1</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'XFM-1'</span><span class="p">,</span>
                           <span class="n">bus_from</span><span class="o">=</span><span class="n">bus_633</span><span class="p">,</span>
                           <span class="n">bus_to</span><span class="o">=</span><span class="n">bus_634</span><span class="p">,</span>
                           <span class="n">HV</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span>
@@ -842,8 +1004,8 @@ Computer Analysis of Power Systems by J. Arrillaga and C.P. Arnold.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;Grids_and_profiles&#39;</span><span class="p">,</span> <span class="s1">&#39;grids&#39;</span><span class="p">)</span>
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">&#39;South Island of New Zealand.veragrid&#39;</span><span class="p">)</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'..'</span><span class="p">,</span> <span class="s1">'Grids_and_profiles'</span><span class="p">,</span> <span class="s1">'grids'</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">'South Island of New Zealand.veragrid'</span><span class="p">)</span>
 
 <span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="n">fname</span><span class="p">)</span>
 
@@ -854,15 +1016,15 @@ Computer Analysis of Power Systems by J. Arrillaga and C.P. Arnold.</p>
 <span class="c1"># Since we do not provide any power flow results, it will run one for us</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">short_circuit</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">fault_index</span><span class="p">,</span> <span class="n">fault_type</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">FaultType</span><span class="o">.</span><span class="n">LG</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Short circuit power: &quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">SCpower</span><span class="p">[</span><span class="n">fault_index</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Short circuit power: "</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">SCpower</span><span class="p">[</span><span class="n">fault_index</span><span class="p">])</span>
 </pre></div>
 </div>
 <p>A more elaborated way to run the simulation, controlling all the steps:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;Grids_and_profiles&#39;</span><span class="p">,</span> <span class="s1">&#39;grids&#39;</span><span class="p">)</span>
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">&#39;South Island of New Zealand.veragrid&#39;</span><span class="p">)</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'..'</span><span class="p">,</span> <span class="s1">'Grids_and_profiles'</span><span class="p">,</span> <span class="s1">'grids'</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">'South Island of New Zealand.veragrid'</span><span class="p">)</span>
 
 <span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="n">fname</span><span class="p">)</span>
 
@@ -886,7 +1048,7 @@ Computer Analysis of Power Systems by J. Arrillaga and C.P. Arnold.</p>
                             <span class="n">pf_results</span><span class="o">=</span><span class="n">pf</span><span class="o">.</span><span class="n">results</span><span class="p">)</span>
 <span class="n">sc</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Short circuit power: &quot;</span><span class="p">,</span> <span class="n">sc</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">SCpower</span><span class="p">[</span><span class="n">fault_index</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Short circuit power: "</span><span class="p">,</span> <span class="n">sc</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">SCpower</span><span class="p">[</span><span class="n">fault_index</span><span class="p">])</span>
 </pre></div>
 </div>
 <p>Output:</p>
@@ -1323,8 +1485,8 @@ that value in the <img class="math" src="../_images/math/3d2006e56cc72c929d49557
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="optimal_power_flow.html" class="btn btn-neutral float-left" title="🏁 Optimal power flow" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="stochastic_power_flow.html" class="btn btn-neutral float-right" title="🎲 Stochastic power flow" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="sddp.html" class="btn btn-neutral float-left" title="💧🔋 Stochastic Dual Dynamic Programming (SDDP)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="protection_coordination.html" class="btn btn-neutral float-right" title="🛡️ Protection Coordination" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

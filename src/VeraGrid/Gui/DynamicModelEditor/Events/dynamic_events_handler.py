@@ -13,11 +13,14 @@ from VeraGrid.Gui.DynamicModelEditor.Workspace.dynamic_editor_entries import Dyn
 from VeraGrid.Gui.DynamicModelEditor.Workspace.dynamic_editor_entries import entry_supports_dynamic_events
 from VeraGrid.Gui.DynamicModelEditor.Workspace.dynamic_editor_entries import get_block_for_entry
 from VeraGrid.Gui.DynamicModelEditor.Workspace.dynamic_editor_entries import iter_dynamic_editor_entries
+from VeraGridEngine.Devices.Aggregation.facility import Facility
 from VeraGridEngine.Devices.Events.emt_event import EmtEvent
 from VeraGridEngine.Devices.Events.emt_events_group import EmtEventsGroup
 from VeraGridEngine.Devices.Events.rms_event import RmsEvent
 from VeraGridEngine.Devices.Events.rms_events_group import RmsEventsGroup
+from VeraGridEngine.Devices.Parents.branch_parent import BranchParent
 from VeraGridEngine.Devices.Parents.editable_device import EditableDevice
+from VeraGridEngine.Devices.Parents.injection_parent import InjectionParent
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import Var
@@ -682,7 +685,7 @@ class DynamicEventsTreeModel(QtGui.QStandardItemModel):
         :param role: Qt edit or check-state role.
         :return: Whether the edit was accepted.
         """
-        if column == self.DEVICE_COLUMN and role == QtCore.Qt.ItemDataRole.EditRole and isinstance(value, EditableDevice):
+        if column == self.DEVICE_COLUMN and role == QtCore.Qt.ItemDataRole.EditRole and isinstance(value, (InjectionParent, BranchParent, Facility)):
             candidate: DynamicEventParameterCandidate | None = self._drop_handler.first_candidate_for_device(device=value)
             if candidate is not None:
                 event.set_device(elm=value)
@@ -700,6 +703,10 @@ class DynamicEventsTreeModel(QtGui.QStandardItemModel):
             else:
                 return False
         elif column in (self.TIME_COLUMN, self.END_TIME_COLUMN, self.VALUE_COLUMN) and role == QtCore.Qt.ItemDataRole.EditRole:
+            if not isinstance(value, (int, float, str)):
+                return False
+            else:
+                pass
             try:
                 numeric_value: float = float(value)
             except (TypeError, ValueError):
@@ -1229,10 +1236,10 @@ class DynamicEventsItemDelegate(QtWidgets.QStyledItemDelegate):
             else:
                 pass
         elif isinstance(editor, QtWidgets.QDoubleSpinBox):
-            if current_value is None:
-                editor.setValue(0.0)
-            else:
+            if isinstance(current_value, (int, float, str)):
                 editor.setValue(float(current_value))
+            else:
+                editor.setValue(0.0)
         else:
             QtWidgets.QStyledItemDelegate.setEditorData(self, editor, index)
 

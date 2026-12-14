@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Utils.rms_models_types &mdash; VeraGrid 6.4.4 documentation</title>
+  <title>VeraGridEngine.Utils.rms_models_types &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=f2c0b4ab"></script>
+      <script src="../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -44,9 +44,11 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
@@ -54,11 +56,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -68,15 +75,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../md_source/rms_simulations.html">📝 RMS simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../md_source/small_signal_stability.html">Small-Signal Stability Analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../md_source/emt_simulations.html">🔬 EMT simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -111,10 +115,10 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Tuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Tuple</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.multi_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiCircuit</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare_n_blocks_structurally</span><span class="p">,</span> <span class="n">_get_var_attribute_mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare_n_blocks_structurally</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">ConverterControlType</span><span class="p">,</span>
     <span class="n">DeviceType</span><span class="p">,</span>
@@ -127,12 +131,16 @@
 
 <div class="viewcode-block" id="build_equivalence_classes_dict">
 <a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.Utils.html#VeraGridEngine.Utils.rms_models_types.build_equivalence_classes_dict">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">build_equivalence_classes_dict</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span><span class="n">MultiCircuit</span><span class="p">)</span><span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]],</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_equivalence_classes_dict</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+                                  <span class="n">injection_devices</span><span class="p">:</span> <span class="n">Sequence</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                                  <span class="n">branch_devices</span><span class="p">:</span> <span class="n">Sequence</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]],</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    this functions receives the grid and return a dictionary with clases of equivalence of the dynamic models</span>
 <span class="sd">    and a dictionary with clases of equivalence of their variables.</span>
 <span class="sd">    :param grid:</span>
 <span class="sd">    :type grid:</span>
+<span class="sd">    :param injection_devices: Injections whose models the problem assembles; None classifies every injection.</span>
+<span class="sd">    :param branch_devices: Branches whose models the problem assembles; None classifies every branch and switch.</span>
 <span class="sd">    :return: Tuple of:</span>
 <span class="sd">        - Dict with new uid as keys and lists of equivalent block uids as values</span>
 <span class="sd">        - Dict with representative uid as keys and lists of lists of equivalent variable uids as values</span>
@@ -154,7 +162,8 @@
     <span class="c1"># for elm in grid.buses:</span>
     <span class="c1">#     all_model_lists[BUS].append(elm.rms_model)</span>
 
-    <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_branches_iter</span><span class="p">():</span>
+    <span class="c1"># Match the RMS assembler: ideal switches also need a category owner.</span>
+    <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span> <span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">get_branches_iter</span><span class="p">(</span><span class="n">add_switch</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">if</span> <span class="n">branch_devices</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">branch_devices</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">elm</span><span class="o">.</span><span class="n">device_type</span> <span class="o">==</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">LoadDevice</span><span class="p">:</span>
             <span class="n">all_model_lists</span><span class="p">[</span><span class="n">LOAD</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">rms_model</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">elm</span><span class="o">.</span><span class="n">device_type</span> <span class="o">==</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">StaticGeneratorDevice</span><span class="p">:</span>
@@ -190,7 +199,7 @@
         <span class="k">elif</span> <span class="n">elm</span><span class="o">.</span><span class="n">device_type</span> <span class="o">==</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">UpfcDevice</span><span class="p">:</span>
             <span class="n">all_model_lists</span><span class="p">[</span><span class="n">UPFC</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">rms_model</span><span class="p">)</span>
 
-    <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_injection_devices_iter</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span> <span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">get_injection_devices_iter</span><span class="p">()</span> <span class="k">if</span> <span class="n">injection_devices</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">injection_devices</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">elm</span><span class="o">.</span><span class="n">device_type</span> <span class="o">==</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">LoadDevice</span><span class="p">:</span>
             <span class="n">all_model_lists</span><span class="p">[</span><span class="n">LOAD</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">rms_model</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">elm</span><span class="o">.</span><span class="n">device_type</span> <span class="o">==</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">StaticGeneratorDevice</span><span class="p">:</span>
@@ -235,16 +244,21 @@
 
     <span class="k">for</span> <span class="n">model_list</span> <span class="ow">in</span> <span class="n">all_model_lists</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">model_list</span><span class="p">:</span>
-            <span class="n">model_result</span><span class="p">,</span> <span class="n">var_result</span> <span class="o">=</span> <span class="n">compare_n_blocks_structurally</span><span class="p">(</span><span class="n">model_list</span><span class="p">)</span>
+            <span class="n">model_result</span><span class="p">,</span> <span class="n">var_result</span> <span class="o">=</span> <span class="n">compare_n_blocks_structurally</span><span class="p">(</span><span class="n">model_list</span><span class="p">,</span> <span class="n">by_class</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
             <span class="n">class_equivalence_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">model_result</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">rep_uid</span> <span class="ow">in</span> <span class="n">model_result</span><span class="p">:</span>
-                <span class="n">rep_block</span> <span class="o">=</span> <span class="n">uid_to_block</span><span class="p">[</span><span class="n">rep_uid</span><span class="p">]</span>
-                <span class="n">rep_var_uids</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
-                <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">rep_block</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">():</span>
-                    <span class="n">rep_var_uids</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">_get_var_attribute_mapping</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
                 <span class="n">var_lists</span> <span class="o">=</span> <span class="p">[]</span>
-                <span class="k">for</span> <span class="n">ref_var_uid</span><span class="p">,</span> <span class="n">equiv_uids</span> <span class="ow">in</span> <span class="n">var_result</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-                    <span class="k">if</span> <span class="n">ref_var_uid</span> <span class="ow">in</span> <span class="n">rep_var_uids</span><span class="p">:</span>
+                <span class="c1"># Alignments are kept per class, so a variable owned by another device and read in the</span>
+                <span class="c1"># equations (a reference machine speed) keeps the peer each member reads.</span>
+                <span class="k">for</span> <span class="n">ref_var_uid</span><span class="p">,</span> <span class="n">equiv_uids</span> <span class="ow">in</span> <span class="n">var_result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">rep_uid</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                    <span class="c1"># Class-scoped mappings also own external dependencies,</span>
+                    <span class="c1"># such as a voltage measured at another physical bus.</span>
+                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">equiv_uids</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">model_result</span><span class="p">[</span><span class="n">rep_uid</span><span class="p">]):</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">&quot;Variable alignment for model </span><span class="si">{</span><span class="n">rep_uid</span><span class="si">}</span><span class="s2"> has &quot;</span>
+                            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">equiv_uids</span><span class="p">)</span><span class="si">}</span><span class="s2"> peers; expected </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">model_result</span><span class="p">[</span><span class="n">rep_uid</span><span class="p">])</span><span class="si">}</span><span class="s2">&quot;</span>
+                        <span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
                         <span class="n">var_lists</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">ref_var_uid</span><span class="p">]</span> <span class="o">+</span> <span class="n">equiv_uids</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">var_lists</span><span class="p">:</span>
                     <span class="n">variables_equivalence_dict</span><span class="p">[</span><span class="n">rep_uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">var_lists</span>
@@ -265,8 +279,6 @@
         <span class="n">reference_class_for_all_blocks_dict</span><span class="p">[</span><span class="n">rep_uid</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_uids</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">class_equivalence_dict</span><span class="p">,</span> <span class="n">variables_equivalence_dict</span><span class="p">,</span> <span class="n">block_composition_dict</span><span class="p">,</span> <span class="n">reference_class_for_all_blocks_dict</span></div>
-
-
 
 
 

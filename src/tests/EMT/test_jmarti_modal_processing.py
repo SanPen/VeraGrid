@@ -39,7 +39,7 @@ def test_jmarti_modal_samples_recover_one_constant_diagonal_modal_basis() -> Non
     frequency_hz: np.ndarray = np.asarray([10.0, 100.0, 500.0, 1000.0], dtype=np.float64)
     transform: np.ndarray = np.asarray([
         [1.0, 1.0, 0.0],
-        [1.0, -1.0, 0.0],
+        [0.2, -1.0, 0.0],
         [0.0, 0.0, 1.0],
     ], dtype=np.complex128)
     transform_inv: np.ndarray = np.linalg.inv(transform)
@@ -60,8 +60,8 @@ def test_jmarti_modal_samples_recover_one_constant_diagonal_modal_basis() -> Non
         ], dtype=np.complex128)
         z_modal_matrix: np.ndarray = np.diag(z_modal_diag)
         y_modal_matrix: np.ndarray = np.diag(y_modal_diag)
-        z_per_length[sample_index, :, :] = transform @ z_modal_matrix @ transform_inv
-        y_per_length[sample_index, :, :] = transform @ y_modal_matrix @ transform_inv
+        z_per_length[sample_index, :, :] = transform @ z_modal_matrix @ transform.T
+        y_per_length[sample_index, :, :] = transform_inv.T @ y_modal_matrix @ transform_inv
         sample_index += 1
 
     samples = build_jmarti_frequency_samples(
@@ -130,3 +130,29 @@ def test_jmarti_mode_delay_estimator_recovers_affine_phase_delay() -> None:
     assert np.isclose(delay_estimates[0].get_tau_s(), tau_values[0], atol=1.0e-10)
     assert np.isclose(delay_estimates[1].get_tau_s(), tau_values[1], atol=1.0e-10)
     assert np.isclose(delay_estimates[2].get_tau_s(), tau_values[2], atol=1.0e-10)
+
+
+def test_jmarti_real_modal_transform_decouples_balanced_degenerate_lines() -> None:
+    """A transposed (balanced) line has two equal aerial modes; any orthonormal aerial
+    basis (Clarke) decouples it exactly, so the real transform must too.
+
+    :return: None.
+    """
+    frequency_hz: np.ndarray = np.geomspace(1.0, 1.0e6, 40)
+    omega: np.ndarray = 2.0 * np.pi * frequency_hz
+    resistance: np.ndarray = 3.0e-5 + 1.0e-8 * np.sqrt(frequency_hz)
+    self_z: np.ndarray = (resistance + 2.0e-4j * 2.0 * np.pi * frequency_hz)[:, None, None]
+    mutual_z: np.ndarray = (1.0e-5 + 8.0e-5j * 2.0 * np.pi * frequency_hz)[:, None, None]
+    self_y: np.ndarray = (1.0e-11 + 1.1e-11j * omega)[:, None, None]
+    mutual_y: np.ndarray = (-2.0e-12j * omega)[:, None, None]
+    identity: np.ndarray = np.eye(3)[None, :, :]
+    ones: np.ndarray = np.ones((3, 3))[None, :, :]
+    z: np.ndarray = mutual_z * ones + (self_z - mutual_z) * identity
+    y: np.ndarray = mutual_y * ones + (self_y - mutual_y) * identity
+    samples = build_jmarti_frequency_samples(frequency_hz, z, y, 1.0e5, ("A", "B", "C"))
+    modal = build_jmarti_modal_samples(samples, options=JMartiFitOptions(), real_model=True)
+    assert float(np.max(modal.get_decoupling_error_z())) <= 1.0e-9
+    assert float(np.max(modal.get_decoupling_error_y())) <= 1.0e-9
+    transform: np.ndarray = modal.get_modal_transform()
+    assert not np.any(transform.imag)
+    np.testing.assert_allclose(np.linalg.cond(transform.real), 1.0, atol=1.0e-9)

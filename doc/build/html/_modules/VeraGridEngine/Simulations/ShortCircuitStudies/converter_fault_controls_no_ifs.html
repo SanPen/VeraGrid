@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Simulations.ShortCircuitStudies.converter_fault_controls_no_ifs &mdash; VeraGrid 6.4.4 documentation</title>
+  <title>VeraGridEngine.Simulations.ShortCircuitStudies.converter_fault_controls_no_ifs &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=f2c0b4ab"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -44,6 +44,7 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
@@ -59,6 +60,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -68,13 +70,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/rms_simulations.html">📝 RMS simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/small_signal_stability.html">Small-Signal Stability Analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/emt_simulations.html">🔬 EMT simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
 </ul>
@@ -104,7 +103,11 @@
            <div itemprop="articleBody">
              
   <h1>Source code for VeraGridEngine.Simulations.ShortCircuitStudies.converter_fault_controls_no_ifs</h1><div class="highlight"><pre>
-<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <div class="viewcode-block" id="reec_d">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.ShortCircuitStudies.html#VeraGridEngine.Simulations.ShortCircuitStudies.converter_fault_controls_no_ifs.reec_d">[docs]</a>
@@ -183,15 +186,15 @@
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.ShortCircuitStudies.html#VeraGridEngine.Simulations.ShortCircuitStudies.converter_fault_controls_no_ifs.wecc_wt_type_4b_no_ifs">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">wecc_wt_type_4b_no_ifs</span><span class="p">(</span><span class="n">V_measured</span><span class="p">,</span> <span class="n">P_measured</span><span class="p">,</span> <span class="n">Q_measured</span><span class="p">,</span> <span class="n">S_base_vg</span><span class="p">,</span> <span class="n">S_rated_vsc</span><span class="p">,</span> <span class="n">Vpf</span><span class="p">):</span>
 
-    <span class="n">Vt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">V_measured</span><span class="p">)</span> <span class="c1"># Absolute value of the converter&#39;s voltage [pu]</span>
-    <span class="n">Vt_r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">V_measured</span><span class="p">)</span> <span class="c1"># Real component of the converter&#39;s voltage [pu]</span>
-    <span class="n">Vt_i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">V_measured</span><span class="p">)</span> <span class="c1"># Imaginary component of the converter&#39;s voltage [pu]</span>
+    <span class="n">Vt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">V_measured</span><span class="p">)</span> <span class="c1"># Absolute value of the converter's voltage [pu]</span>
+    <span class="n">Vt_r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">V_measured</span><span class="p">)</span> <span class="c1"># Real component of the converter's voltage [pu]</span>
+    <span class="n">Vt_i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">V_measured</span><span class="p">)</span> <span class="c1"># Imaginary component of the converter's voltage [pu]</span>
 
-    <span class="n">S_measured</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="n">P_measured</span> <span class="o">-</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">Q_measured</span><span class="p">)</span> <span class="o">*</span> <span class="n">S_base_vg</span> <span class="o">/</span> <span class="n">S_rated_vsc</span> <span class="c1"># Converter&#39;s power [pu]</span>
+    <span class="n">S_measured</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="n">P_measured</span> <span class="o">-</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">Q_measured</span><span class="p">)</span> <span class="o">*</span> <span class="n">S_base_vg</span> <span class="o">/</span> <span class="n">S_rated_vsc</span> <span class="c1"># Converter's power [pu]</span>
 
-    <span class="n">I_measured</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">conj</span><span class="p">(</span><span class="n">S_measured</span> <span class="o">/</span> <span class="n">V_measured</span><span class="p">)</span> <span class="c1"># Converter&#39;s current [pu]</span>
-    <span class="n">Ir</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">I_measured</span><span class="p">)</span> <span class="c1"># Real component of the converter&#39;s current [pu]</span>
-    <span class="n">Ii</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">I_measured</span><span class="p">)</span> <span class="c1"># Imaginary component of the converter&#39;s current [pu]</span>
+    <span class="n">I_measured</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">conj</span><span class="p">(</span><span class="n">S_measured</span> <span class="o">/</span> <span class="n">V_measured</span><span class="p">)</span> <span class="c1"># Converter's current [pu]</span>
+    <span class="n">Ir</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">I_measured</span><span class="p">)</span> <span class="c1"># Real component of the converter's current [pu]</span>
+    <span class="n">Ii</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">I_measured</span><span class="p">)</span> <span class="c1"># Imaginary component of the converter's current [pu]</span>
 
     <span class="n">Iqcmd</span><span class="p">,</span> <span class="n">Ipcmd</span><span class="p">,</span> <span class="o">=</span> <span class="n">reec_d</span><span class="p">(</span><span class="n">u</span><span class="o">=</span><span class="n">Vt</span><span class="p">,</span>
                            <span class="n">Vpf</span><span class="o">=</span><span class="n">Vpf</span><span class="p">,</span>
@@ -200,26 +203,26 @@
                            <span class="n">Pref</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
 
     <span class="n">iq_ref</span><span class="p">,</span> <span class="n">id_ref</span> <span class="o">=</span> <span class="n">regc_c</span><span class="p">(</span><span class="n">Iqcmd</span><span class="o">=</span><span class="n">Iqcmd</span><span class="p">,</span> <span class="c1"># Current reference from REEC_D [pu]</span>
-                            <span class="n">ir</span><span class="o">=</span><span class="n">Ir</span><span class="p">,</span> <span class="c1"># Real component of the converter&#39;s current [pu]</span>
-                            <span class="n">ii</span><span class="o">=</span><span class="n">Ii</span><span class="p">,</span> <span class="c1"># Imaginary component of the converter&#39;s current [pu]</span>
-                            <span class="n">ur</span><span class="o">=</span><span class="n">Vt_r</span><span class="p">,</span> <span class="c1"># Real component of the converter&#39;s voltage [pu]</span>
-                            <span class="n">ui</span><span class="o">=</span><span class="n">Vt_i</span><span class="p">,</span> <span class="c1"># Imaginary component of the converter&#39;s voltage [pu]</span>
+                            <span class="n">ir</span><span class="o">=</span><span class="n">Ir</span><span class="p">,</span> <span class="c1"># Real component of the converter's current [pu]</span>
+                            <span class="n">ii</span><span class="o">=</span><span class="n">Ii</span><span class="p">,</span> <span class="c1"># Imaginary component of the converter's current [pu]</span>
+                            <span class="n">ur</span><span class="o">=</span><span class="n">Vt_r</span><span class="p">,</span> <span class="c1"># Real component of the converter's voltage [pu]</span>
+                            <span class="n">ui</span><span class="o">=</span><span class="n">Vt_i</span><span class="p">,</span> <span class="c1"># Imaginary component of the converter's voltage [pu]</span>
                             <span class="n">fref</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="c1"># Reference frequency [pu]</span>
                             <span class="n">Fnom</span><span class="o">=</span><span class="mf">50.0</span><span class="p">,</span> <span class="c1"># Nominal frequency [Hz]</span>
-                            <span class="n">Vt</span><span class="o">=</span><span class="n">Vt</span><span class="p">,</span> <span class="c1"># Absolute value of the converter&#39;s voltage [pu]</span>
+                            <span class="n">Vt</span><span class="o">=</span><span class="n">Vt</span><span class="p">,</span> <span class="c1"># Absolute value of the converter's voltage [pu]</span>
                             <span class="n">Ipcmd</span><span class="o">=</span><span class="n">Ipcmd</span><span class="p">,</span> <span class="c1"># Current reference from REEC_D [pu]</span>
-                            <span class="n">is_blocked</span><span class="o">=</span><span class="mf">0.0</span> <span class="c1"># Converter&#39;s disconnection = 1</span>
+                            <span class="n">is_blocked</span><span class="o">=</span><span class="mf">0.0</span> <span class="c1"># Converter's disconnection = 1</span>
                             <span class="p">)</span>
 
-    <span class="n">Pref</span><span class="p">,</span> <span class="n">Qref</span> <span class="o">=</span> <span class="n">genstat</span><span class="p">(</span><span class="n">ur</span><span class="o">=</span><span class="n">Vt_r</span><span class="p">,</span> <span class="c1"># Real component of the converter&#39;s voltage [pu]</span>
-                         <span class="n">ui</span><span class="o">=</span><span class="n">Vt_i</span><span class="p">,</span> <span class="c1"># Imaginary component of the converter&#39;s voltage [pu]</span>
+    <span class="n">Pref</span><span class="p">,</span> <span class="n">Qref</span> <span class="o">=</span> <span class="n">genstat</span><span class="p">(</span><span class="n">ur</span><span class="o">=</span><span class="n">Vt_r</span><span class="p">,</span> <span class="c1"># Real component of the converter's voltage [pu]</span>
+                         <span class="n">ui</span><span class="o">=</span><span class="n">Vt_i</span><span class="p">,</span> <span class="c1"># Imaginary component of the converter's voltage [pu]</span>
                          <span class="n">iq_ref</span><span class="o">=</span><span class="n">iq_ref</span><span class="p">,</span> <span class="c1"># Current reference from REGC_C [pu]</span>
                          <span class="n">id_ref</span><span class="o">=</span><span class="n">id_ref</span><span class="p">,</span> <span class="c1"># Current reference from REGC_C [pu]</span>
-                         <span class="n">Sn</span><span class="o">=</span><span class="n">S_rated_vsc</span> <span class="c1"># Converter&#39;s nominal power [MVA]</span>
+                         <span class="n">Sn</span><span class="o">=</span><span class="n">S_rated_vsc</span> <span class="c1"># Converter's nominal power [MVA]</span>
                          <span class="p">)</span>
 
-    <span class="c1"># print(&quot;\nPref =&quot;, Pref, &#39;MW&#39;)</span>
-    <span class="c1"># print(&quot;\nQref =&quot;, Qref, &#39;MVAr\n&#39;)</span>
+    <span class="c1"># print("\nPref =", Pref, 'MW')</span>
+    <span class="c1"># print("\nQref =", Qref, 'MVAr\n')</span>
 
     <span class="k">return</span> <span class="o">-</span><span class="n">Pref</span><span class="o">/</span><span class="n">S_base_vg</span><span class="p">,</span> <span class="o">-</span><span class="n">Qref</span><span class="o">/</span><span class="n">S_base_vg</span></div>
 

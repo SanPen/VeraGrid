@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import numpy as np
 from enum import Enum
-from typing import Callable, Dict, List, Union, Any, Tuple, TYPE_CHECKING, Set, Sequence
+from typing import Callable, Dict, List, Union, Any, Tuple, TYPE_CHECKING, Set, Sequence, TypeAlias, Mapping
 from PySide6 import QtCore, QtWidgets, QtGui
 from collections import defaultdict
 
@@ -15,10 +15,11 @@ from VeraGridEngine import X_Y_SequenceType
 from VeraGridEngine.basic_structures import IntVec, BoolVec
 from VeraGridEngine.data_logger import DataLogger
 from VeraGridEngine.IO.cim.cgmes.cgmes_circuit import CgmesCircuit, CGMES_ASSETS
+from VeraGridEngine.IO.raw.psse_circuit import PsseCircuit
 from VeraGridEngine.IO.cim.cgmes.base import Base as CgmesBase
 from VeraGridEngine.Devices.Branches.line_locations import LineLocations
 from VeraGridEngine.Devices.types import ALL_DEV_TYPES
-from VeraGridEngine.enumerations import SimulationTypes, WindingType, WaveformSequenceType, V_I_CurveSequenceType
+from VeraGridEngine.enumerations import WindingType, WaveformSequenceType, V_I_CurveSequenceType
 from VeraGrid.Gui.font_config import MENU_FONT_SIZE
 from VeraGrid.Gui.dialog_lifecycle import delete_dialog_safely, exec_dialog_safely, is_dialog_available
 from VeraGrid.Gui.PlotDialogue.plot_dialogue import PlotDialogue
@@ -583,8 +584,13 @@ class ComplexDelegate(QtWidgets.QItemDelegate):
         """
         editor.blockSignals(True)
         val = complex(index.model().data(index, role=QtCore.Qt.ItemDataRole.DisplayRole))
-        editor.children()[1].setValue(val.real)
-        editor.children()[2].setValue(val.imag)
+        real_spin: QtCore.QObject = editor.children()[1]
+        imag_spin: QtCore.QObject = editor.children()[2]
+        if isinstance(real_spin, QtWidgets.QDoubleSpinBox) and isinstance(imag_spin, QtWidgets.QDoubleSpinBox):
+            real_spin.setValue(val.real)
+            imag_spin.setValue(val.imag)
+        else:
+            pass
         editor.blockSignals(False)
 
     def setModelData(self, editor: QtWidgets.QFrame, model, index):
@@ -595,8 +601,13 @@ class ComplexDelegate(QtWidgets.QItemDelegate):
         :param index:
         :return:
         """
-        val = complex(editor.children()[1].value(), editor.children()[2].value())
-        model.setData(index, val)
+        real_spin: QtCore.QObject = editor.children()[1]
+        imag_spin: QtCore.QObject = editor.children()[2]
+        if isinstance(real_spin, QtWidgets.QDoubleSpinBox) and isinstance(imag_spin, QtWidgets.QDoubleSpinBox):
+            val = complex(real_spin.value(), imag_spin.value())
+            model.setData(index, val)
+        else:
+            pass
 
 
 class LineLocationsDelegate(QtWidgets.QItemDelegate):
@@ -656,7 +667,7 @@ class LineLocationsDelegate(QtWidgets.QItemDelegate):
         :return:
         """
         editor.blockSignals(True)
-        self.line_locations: LineLocations = index.model().data(index, role=QtCore.Qt.ItemDataRole.DisplayRole)
+        self.line_locations = index.model().data(index, role=QtCore.Qt.ItemDataRole.DisplayRole)
         # editor.children()[1].setValue(val.real)
         editor.blockSignals(False)
 
@@ -826,7 +837,7 @@ def get_list_model(lst: Sequence[Union[str, ALL_DEV_TYPES]],
     return list_model
 
 
-def get_elm_chck_list_model(lst: List[ALL_DEV_TYPES], check_status: BoolVec) -> QtGui.QStandardItemModel:
+def get_elm_chck_list_model(lst: Sequence[ALL_DEV_TYPES], check_status: BoolVec) -> QtGui.QStandardItemModel:
     """
     Pass a list to a list model
     """
@@ -1065,7 +1076,7 @@ class CustomFileSystemModel(QtWidgets.QFileSystemModel):
 
         self.ext_filter = ext_filter if ext_filter is not None else ['*.py']
 
-        self.setNameFilters(ext_filter)
+        self.setNameFilters(self.ext_filter)
         self.setRootPath(root_path)
 
 
@@ -1194,11 +1205,14 @@ def get_checked_values(mdl: QtGui.QStandardItemModel) -> List[str]:
     return idx
 
 
+TreeDictValue: TypeAlias = Union[Mapping[str, "TreeDictValue"], Sequence["TreeDictValue"], str, int, float]
+
+
 def fill_model_from_dict(parent: QtGui.QStandardItem,
-                         d: Dict[str, Union[Dict[str, Any], List[str]]],
-                         editable=False,
-                         icons: Dict[str, str] = None,
-                         font_size: int = MENU_FONT_SIZE):
+                         d: TreeDictValue,
+                         editable: bool = False,
+                         icons: Dict[str, str] | None = None,
+                         font_size: int = MENU_FONT_SIZE) -> None:
     """
     Fill TreeViewModel from dictionary
     :param parent: Parent QStandardItem
@@ -1253,7 +1267,7 @@ def fill_model_from_dict(parent: QtGui.QStandardItem,
         parent.appendRow(item)
 
 
-def get_tree_model(d, top='', icons: Dict[str, str] = None) -> QtGui.QStandardItemModel:
+def get_tree_model(d: TreeDictValue, top: str = '', icons: Dict[str, str] | None = None) -> QtGui.QStandardItemModel:
     """
     Build a tree model from a dictionary
     :param d: Any dictionary
@@ -1267,46 +1281,6 @@ def get_tree_model(d, top='', icons: Dict[str, str] = None) -> QtGui.QStandardIt
 
     return model
 
-
-def get_simulation_tree_icons() -> Dict[SimulationTypes, str]:
-    """
-    Build the icon map shared by simulation-oriented tree views.
-
-    :return: Mapping from simulation types to icon resource paths.
-    """
-    return {
-        SimulationTypes.PowerFlow_run: ':/Icons/icons/pf',
-        SimulationTypes.PowerFlow3ph_run: ':/Icons/icons/pf3',
-        SimulationTypes.PowerFlowTimeSeries3ph_run: ':/Icons/icons/pf3',
-        SimulationTypes.PowerFlowTimeSeries_run: ':/Icons/icons/pf_ts.png',
-        SimulationTypes.OPF_run: ':/Icons/icons/dcopf.png',
-        SimulationTypes.OPFTimeSeries_run: ':/Icons/icons/dcopf_ts.png',
-        SimulationTypes.ShortCircuit_run: ':/Icons/icons/short_circuit.png',
-        SimulationTypes.LinearAnalysis_run: ':/Icons/icons/ptdf.png',
-        SimulationTypes.LinearAnalysis_TS_run: ':/Icons/icons/ptdf_ts.png',
-        SimulationTypes.SigmaAnalysis_run: ':/Icons/icons/sigma.png',
-        SimulationTypes.StochasticPowerFlow: ':/Icons/icons/stochastic_power_flow.png',
-        SimulationTypes.ContingencyAnalysis_run: ':/Icons/icons/otdf.png',
-        SimulationTypes.ContingencyAnalysisTS_run: ':/Icons/icons/otdf_ts.png',
-        SimulationTypes.NetTransferCapacity_run: ':/Icons/icons/atc.png',
-        SimulationTypes.NetTransferCapacityTS_run: ':/Icons/icons/atc_ts.png',
-        SimulationTypes.OptimalNetTransferCapacityTimeSeries_run: ':/Icons/icons/ntc_opf_ts.png',
-        SimulationTypes.InputsAnalysis_run: ':/Icons/icons/stats.png',
-        SimulationTypes.NodeGrouping_run: ':/Icons/icons/ml.png',
-        SimulationTypes.ContinuationPowerFlow_run: ':/Icons/icons/continuation_power_flow.png',
-        SimulationTypes.ClusteringAnalysis_run: ':/Icons/icons/clustering.png',
-        SimulationTypes.InvestmentsEvaluation_run: ':/Icons/icons/expansion_planning.png',
-        SimulationTypes.NodalCapacity_run: ':/Icons/icons/nodal_capacity.png',
-        SimulationTypes.NodalCapacityTimeSeries_run: ':/Icons/icons/nodal_capacity.png',
-        SimulationTypes.OPF_NTC_run: ':/Icons/icons/ntc_opf.png',
-        SimulationTypes.OPF_NTC_TS_run: ':/Icons/icons/ntc_opf_ts.png',
-        SimulationTypes.Reliability_run: ':/Icons/icons/reliability.png',
-        SimulationTypes.RmsSmallSignal_run: ':/Icons/icons/ss_icon.png',
-        SimulationTypes.RmsDynamic_run: ':/Icons/icons/dyn.png',
-        SimulationTypes.EmtSmallSignal_run: ':/Icons/icons/ss_emt_icon.png',
-        SimulationTypes.EmtDynamic_run: ':/Icons/icons/dyn_emt.png',
-        SimulationTypes.StateEstimation_run: ':/Icons/icons/SE.png',
-    }
 
 
 def get_tree_item_path(item: QtGui.QStandardItem) -> List[str]:
@@ -1325,8 +1299,8 @@ def get_tree_item_path(item: QtGui.QStandardItem) -> List[str]:
     return path
 
 
-CIM_OBJECT_ROLE = QtCore.Qt.UserRole + 120
-CIM_LOADED_ROLE = QtCore.Qt.UserRole + 121
+CIM_OBJECT_ROLE = QtCore.Qt.ItemDataRole.UserRole + 120
+CIM_LOADED_ROLE = QtCore.Qt.ItemDataRole.UserRole + 121
 
 
 def _get_cim_object_id(obj: Any):
@@ -1365,7 +1339,7 @@ def create_cim_object_item(class_tag,
     item.setData(device, CIM_OBJECT_ROLE)
     item.setData(False, CIM_LOADED_ROLE)
 
-    if lazy and getattr(device, 'declared_properties', None):
+    if lazy and isinstance(device, CgmesBase) and device.declared_properties:
         # Placeholder child to show expand arrow; removed on load.
         item.appendRow(QtGui.QStandardItem(""))
 
@@ -1525,7 +1499,7 @@ def add_cim_object_node(class_tag,
     return device_child
 
 
-def get_cim_tree_model(cim_model: CgmesCircuit):
+def get_cim_tree_model(cim_model: CgmesCircuit | PsseCircuit):
     """
     Fill logger tree
     :param cim_model: Logger instance
@@ -1537,23 +1511,26 @@ def get_cim_tree_model(cim_model: CgmesCircuit):
     model.setHorizontalHeaderLabels(['Object class', 'Property', 'Value'])
     root_node = model.invisibleRootItem()
 
-    for class_name, device_list in cim_model.elements_by_type.items():
+    if isinstance(cim_model, CgmesCircuit):
+        for class_name, device_list in cim_model.elements_by_type.items():
 
-        class_child = QtGui.QStandardItem(class_name + " (" + str(len(device_list)) + ")")
+            class_child = QtGui.QStandardItem(class_name + " (" + str(len(device_list)) + ")")
 
-        for device in device_list:
-            # add device with all it's properties
-            device_child = create_cim_object_item(class_tag=None,
-                                                  device=device,
-                                                  editable=editable,
-                                                  lazy=True)
+            for device in device_list:
+                # add device with all it's properties
+                device_child = create_cim_object_item(class_tag=None,
+                                                      device=device,
+                                                      editable=editable,
+                                                      lazy=True)
 
-            device_child.setEditable(editable)
+                device_child.setEditable(editable)
 
-            class_child.appendRow(device_child)
+                class_child.appendRow(device_child)
 
-        class_child.setEditable(editable)
-        root_node.appendRow(class_child)
+            class_child.setEditable(editable)
+            root_node.appendRow(class_child)
+    else:
+        pass
 
     return model
 
@@ -1561,7 +1538,7 @@ def get_cim_tree_model(cim_model: CgmesCircuit):
 def add_sub_menu(menu: QtWidgets.QMenu,
                  text: str,
                  icon_path: str = "",
-                 icon_pixmap: QtGui.QPixmap = None, ):
+                 icon_pixmap: QtGui.QPixmap | None = None) -> QtWidgets.QMenu:
     entry = menu.addMenu(translate_context_menu_text(text))
 
     if icon_pixmap is None:
@@ -1581,7 +1558,7 @@ def add_sub_menu(menu: QtWidgets.QMenu,
 def add_menu_entry(menu: QtWidgets.QMenu,
                    text: str,
                    icon_path: str = "",
-                   icon_pixmap: QtGui.QPixmap = None,
+                   icon_pixmap: QtGui.QPixmap | None = None,
                    function_ptr=None,
                    checkeable=False,
                    checked_value=False,
@@ -1730,9 +1707,9 @@ class WaveformPoint:
 
 
 class SequenceEditorDialog(QtWidgets.QDialog):
-    def __init__(self, parent, sequence_type: WaveformSequenceType | V_I_CurveSequenceType | X_Y_SequenceType ):
+    def __init__(self, parent, sequence_type: type[WaveformSequenceType] | type[V_I_CurveSequenceType] | type[X_Y_SequenceType]):
         super().__init__(parent)
-        self.sequence_type = sequence_type
+        self.sequence_type: type[WaveformSequenceType] | type[V_I_CurveSequenceType] | type[X_Y_SequenceType] = sequence_type
         self._plot_dialogue: PlotDialogue | None = None
         self.setWindowTitle(self.tr("Sequence editor"))
         self.setMinimumSize(600, 500)
@@ -1757,12 +1734,14 @@ class SequenceEditorDialog(QtWidgets.QDialog):
         layout.addLayout(button_layout)
 
         self.table = QtWidgets.QTableWidget(0, 2)
-        if self.sequence_type is type[V_I_CurveSequenceType]:
+        if self.sequence_type is V_I_CurveSequenceType:
             self.table.setHorizontalHeaderLabels(["Voltage", "Current"])
-        elif self.sequence_type is type[WaveformSequenceType]:
+        elif self.sequence_type is WaveformSequenceType:
             self.table.setHorizontalHeaderLabels(["time", "value"])
-        elif self.sequence_type is type[X_Y_SequenceType]:
+        elif self.sequence_type is X_Y_SequenceType:
             self.table.setHorizontalHeaderLabels(["X", "Y"])
+        else:
+            pass
         self.table.horizontalHeader().setStretchLastSection(True)
         self.table.setSelectionBehavior(QtWidgets.QTableWidget.SelectionBehavior.SelectRows)
         layout.addWidget(self.table)
@@ -1813,7 +1792,7 @@ class SequenceEditorDialog(QtWidgets.QDialog):
 
         :return: None.
         """
-        if is_dialog_available(self._plot_dialogue):
+        if self._plot_dialogue is not None and is_dialog_available(self._plot_dialogue):
             self._plot_dialogue.reject()
             delete_dialog_safely(dialog=self._plot_dialogue)
         else:
@@ -1888,7 +1867,7 @@ class SequenceEditorDialog(QtWidgets.QDialog):
                 except ValueError:
                     pass
 
-        if is_dialog_available(self._plot_dialogue) and len(values_0) > 0:
+        if self._plot_dialogue is not None and is_dialog_available(self._plot_dialogue) and len(values_0) > 0:
             x_axis_title: str = "X"
             y_axis_title: str = "Y"
             if self.sequence_type is V_I_CurveSequenceType:
@@ -1916,14 +1895,14 @@ class SequenceEditorDialog(QtWidgets.QDialog):
                 )
             else:
                 self._plot_dialogue.chart.clear()
-        elif is_dialog_available(self._plot_dialogue):
+        elif self._plot_dialogue is not None and is_dialog_available(self._plot_dialogue):
             self._plot_dialogue.chart.clear()
         else:
             pass
 
     def accept(self) -> None:
         # points count check
-        if self.sequence_type in [type[WaveformSequenceType], type[X_Y_SequenceType]]:
+        if self.sequence_type in (WaveformSequenceType, X_Y_SequenceType):
             row_count = self.table.rowCount()
             if row_count < 2:
                 QtWidgets.QMessageBox.warning(
@@ -1934,38 +1913,37 @@ class SequenceEditorDialog(QtWidgets.QDialog):
                 return
 
         # increasing values check
-        if self.sequence_type in [type[WaveformSequenceType], type[X_Y_SequenceType]]:
+        if self.sequence_type in (WaveformSequenceType, X_Y_SequenceType):
             row_count = self.table.rowCount()
             prev_x: float | None = None
             for row in range(row_count):
                 item = self.table.item(row, 0)
-                if item is None:
-                    continue
-                try:
-                    x = float(item.text())
-                except ValueError:
-                    QtWidgets.QMessageBox.warning(
-                        self,
-                        self.tr("Invalid values"),
-                        self.tr("Non-numeric value in column 0 at row {row_number}.").format(row_number=row + 1),
-                    )
-                    return
-                if prev_x is not None and x <= prev_x:
-                    if self.sequence_type is WaveformSequenceType:
+                if item is not None:
+                    try:
+                        x = float(item.text())
+                    except ValueError:
                         QtWidgets.QMessageBox.warning(
                             self,
-                            self.tr("Invalid waveform"),
-                            self.tr("Arbitrary source waveform times must be strictly increasing."),
+                            self.tr("Invalid values"),
+                            self.tr("Non-numeric value in column 0 at row {row_number}.").format(row_number=row + 1),
                         )
+                        return
+                    if prev_x is not None and x <= prev_x:
+                        if self.sequence_type is WaveformSequenceType:
+                            QtWidgets.QMessageBox.warning(
+                                self,
+                                self.tr("Invalid waveform"),
+                                self.tr("Arbitrary source waveform times must be strictly increasing."),
+                            )
 
-                    elif self.sequence_type is X_Y_SequenceType:
-                        QtWidgets.QMessageBox.warning(
-                            self,
-                            self.tr("Invalid points"),
-                            self.tr("y points must be strictly increasing."),
-                        )
-                    return
-                prev_x = x
+                        elif self.sequence_type is X_Y_SequenceType:
+                            QtWidgets.QMessageBox.warning(
+                                self,
+                                self.tr("Invalid points"),
+                                self.tr("y points must be strictly increasing."),
+                            )
+                        return
+                    prev_x = x
 
         super().accept()
 
@@ -2128,7 +2106,7 @@ class LookupMatrixEditorDialog(QtWidgets.QDialog):
 
         :return: None.
         """
-        if is_dialog_available(self._plot_dialogue):
+        if self._plot_dialogue is not None and is_dialog_available(self._plot_dialogue):
             self._plot_dialogue.reject()
             delete_dialog_safely(dialog=self._plot_dialogue)
         else:
@@ -2319,7 +2297,7 @@ class LookupMatrixEditorDialog(QtWidgets.QDialog):
         x_vals = self._read_x_values()
         y_vals = self._read_y_values()
         z_matrix = self._read_z_matrix()
-        if is_dialog_available(self._plot_dialogue) and len(x_vals) > 0 and len(y_vals) > 0 and len(z_matrix) > 0:
+        if self._plot_dialogue is not None and is_dialog_available(self._plot_dialogue) and len(x_vals) > 0 and len(y_vals) > 0 and len(z_matrix) > 0:
             try:
                 z_values: np.ndarray = np.asarray(z_matrix, dtype=float)
                 if z_values.shape == (len(y_vals), len(x_vals)):
@@ -2345,7 +2323,7 @@ class LookupMatrixEditorDialog(QtWidgets.QDialog):
                     self._plot_dialogue.chart.clear()
             except (TypeError, ValueError):
                 self._plot_dialogue.chart.clear()
-        elif is_dialog_available(self._plot_dialogue):
+        elif self._plot_dialogue is not None and is_dialog_available(self._plot_dialogue):
             self._plot_dialogue.chart.clear()
         else:
             pass
@@ -2461,7 +2439,7 @@ class SequenceDelegate(QtWidgets.QStyledItemDelegate):
             btn_option.text = "Edit points"
 
         QtWidgets.QApplication.style().drawControl(
-            QtWidgets.QStyle.CE_PushButton, btn_option, painter
+            QtWidgets.QStyle.ControlElement.CE_PushButton, btn_option, painter
         )
 
         painter.restore()
@@ -2499,7 +2477,7 @@ class ZmatrixDelegate(QtWidgets.QStyledItemDelegate):
             btn_option.text = "Edit matrix"
 
         QtWidgets.QApplication.style().drawControl(
-            QtWidgets.QStyle.CE_PushButton, btn_option, painter
+            QtWidgets.QStyle.ControlElement.CE_PushButton, btn_option, painter
         )
 
         painter.restore()

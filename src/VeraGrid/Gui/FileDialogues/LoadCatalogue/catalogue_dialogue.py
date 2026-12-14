@@ -26,7 +26,7 @@ class CatalogueGUI(QtWidgets.QDialog):
         self.setWindowTitle(self.tr('Custom Catalogue'))
         self.circuit: MultiCircuit = MultiCircuit()
 
-        self.ui.buttonBox.setStandardButtons(QtWidgets.QDialogButtonBox.Ok | QtWidgets.QDialogButtonBox.Cancel)
+        self.ui.buttonBox.setStandardButtons(QtWidgets.QDialogButtonBox.StandardButton.Ok | QtWidgets.QDialogButtonBox.StandardButton.Cancel)
         self.ui.buttonBox.accepted.connect(self.on_accept)
         self.ui.buttonBox.rejected.connect(self.on_reject)
 

@@ -1,0 +1,6 @@
+device,action,seconds
+recloser.rec,"OPENED, FAST",0.21
+,PHASE TARGET,0.21
+recloser.rec,CLOSED,0.41
+recloser.rec,"OPENED, LOCKED OUT",0.81
+,PHASE TARGET,0.81

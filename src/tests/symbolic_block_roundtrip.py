@@ -11,7 +11,6 @@ from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic_io import BlockParser, BlockSaver
 from VeraGridEngine.Utils.Symbolic.symbolic import Var
-from VeraGridEngine.Utils.procedural_logic import ProceduralLogicCodec
 
 
 def save_block_fixture(block: Block) -> tuple[dict[int, dict[str, Any]], BlockSaver]:
@@ -45,7 +44,7 @@ def parse_saved_blocks(parser: BlockParser,
                        data: dict[int | str, dict[str, Any]]) -> list[Block]:
     """Restore saved block records through the complete production parser entry point.
 
-    :param parser: Parser configured with the factory, logger and codec required by the test.
+    :param parser: Parser bound to the test factory and optional diagnostic logger.
     :param saver: Saver containing every symbolic dependency of the block records.
     :param data: Flat block table, optionally edited to represent a historical format.
     :return: Root blocks reconstructed by :meth:`BlockParser.parse`.
@@ -63,30 +62,26 @@ def parse_saved_blocks(parser: BlockParser,
     return parser.parse(data=symbolic_data)
 
 
-def parse_saved_block(data: dict[int, dict[str, Any]], saver: BlockSaver,
-                      procedural_logic_codec: ProceduralLogicCodec | None = None) -> Block:
+def parse_saved_block(data: dict[int, dict[str, Any]], saver: BlockSaver) -> Block:
     """Restore one root from the flat tables produced by the archive saver.
 
     :param data: Flat block table, optionally edited to represent a historical format.
     :param saver: Variable, constant and connection tables for the root.
-    :param procedural_logic_codec: Explicit decoder when the model declares logic.
     :return: The single root returned by BlockParser.parse().
     """
-    parser: BlockParser = BlockParser(VarFactory(), procedural_logic_codec=procedural_logic_codec)
+    parser: BlockParser = BlockParser(VarFactory())
     roots: list[Block] = parse_saved_blocks(parser=parser, saver=saver, data=data)
     assert len(roots) == 1
     return roots[0]
 
 
-def roundtrip_block(block: Block,
-                    procedural_logic_codec: ProceduralLogicCodec | None = None) -> Block:
+def roundtrip_block(block: Block) -> Block:
     """Save and reconstruct a test model without the removed Block.parse API.
 
     :param block: Source block tree with live symbolic variables.
-    :param procedural_logic_codec: Explicit decoder for declared procedural logic.
     :return: Restored root with its variables and symbolic dependencies.
     """
     data: dict[int, dict[str, Any]]
     saver: BlockSaver
     data, saver = save_block_fixture(block)
-    return parse_saved_block(data, saver, procedural_logic_codec)
+    return parse_saved_block(data, saver)

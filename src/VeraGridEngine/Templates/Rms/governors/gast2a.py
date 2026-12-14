@@ -12,6 +12,7 @@ from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
+from VeraGridEngine.Utils.procedural_logic import ResetOnRisingEdgeLogic, delay, reset
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
 
@@ -58,7 +59,7 @@ class Gast2aParameters:
             k6: float = 0.0,
             tc: float = 1.0,
     ) -> None:
-        """Store constants in PSS/E Model Library order.
+        """Store constants in source record order.
 
         :param w: Governor gain on turbine base.
         :param x: Governor lead time in seconds.
@@ -125,25 +126,56 @@ class Gast2aParameters:
         self.tc: float = tc
 
 
+def _gast2a_transport(control: ControlRealization, name: str, source: Expr,
+                      duration: float, initial: Expr) -> Expr:
+    """Delay a signal using accepted-step history, or bypass a zero delay.
+
+    :param control: Controller owning the signal and its procedural history.
+    :param name: Unique local identifier for this transport path.
+    :param source: Signal entering the transport delay.
+    :param duration: Delay in seconds.
+    :param initial: Initial steady signal value.
+    :return: Delayed signal expression.
+    """
+    if duration == 0.0:
+        return source
+    else:
+        source_var: Var = control.algebraic(name + 'Input', source, initial)
+        duration_var: Var = control.parameter(name + 'Time', duration)
+        output: Var = control.vf.add_var(name + 'Output_' + control.name)
+        control.block.mode_dict[output] = initial
+        control.block.init_eqs[output] = initial
+        control.block.procedural_logic.append(delay(source_var, duration_var, output, name=name))
+        return output
+
+
 def build_gast2a_template(
         vf: VarFactory,
         name: str,
         parameters: Gast2aParameters | None = None,
         initial_mechanical_power_pu: float = 0.8,
         initial_speed_deviation_pu: float = 0.0,
+        initial_power_input: Var | None = None,
+        sampled_transport_delays: bool = False,
 ) -> RmsModelTemplate:
-    """Build the 13-state GAST2A speed, fuel, temperature and turbine chain.
+    """Build the GAST2A speed, fuel, temperature and turbine chain.
 
-    The three PSS/E transport-delay blocks are realized as two equal first-order
-    stages each, matching the documented pair of delay states. This realization
-    remains a source approximation and must be compared with PSS/E before the
-    DYR binding is enabled.
+    The source transport-delay option uses accepted-step sampled signal history
+    and holds the last sample at or before the delayed time; it does not
+    interpolate between samples, so timing accuracy depends on the solver step.
+    The default catalogue realization uses two first-order lag stages per delay.
+    Temperature-control takeover is applied on the
+    first accepted step after the error changes sign, without event localization.
+    With a symbolic shaft-power input, the host must verify fuel-flow, governor
+    limits and the temperature equilibrium after resolving the operating point.
 
+    :param sampled_transport_delays: Use sampled transport delays instead of the legacy lag approximation.
     :param vf: Symbol factory owning the model equations.
     :param name: Unique model instance name.
     :param parameters: The 31 source constants; defaults form a test operating point.
     :param initial_mechanical_power_pu: Solved shaft power on turbine rating.
     :param initial_speed_deviation_pu: Solved speed minus synchronous speed.
+    :param initial_power_input: Optional symbolic shaft power on turbine base.
     :return: A two-input, one-output governor on turbine power base.
     :raises ValueError: Source values or the requested equilibrium are infeasible.
     """
@@ -172,7 +204,9 @@ def build_gast2a_template(
 
     # The turbine f2 relation uniquely determines steady fuel when BF2 is nonzero.
     absolute_speed: float = 1.0 + initial_speed_deviation_pu
-    if p.bf2 == 0.0:
+    if p.bf2 == 0.0 and initial_power_input is not None:
+        raise ValueError('Symbolic GAST2A initialization requires nonzero BF2')
+    elif p.bf2 == 0.0:
         if not math.isclose(
                 initial_mechanical_power_pu / absolute_speed,
                 p.af2 - p.cf2 * initial_speed_deviation_pu,
@@ -185,7 +219,7 @@ def build_gast2a_template(
             p.af2 - p.cf2 * initial_speed_deviation_pu
             - initial_mechanical_power_pu / absolute_speed
         ) / p.bf2
-    if not math.isfinite(initial_fuel_flow) or initial_fuel_flow < 0.0:
+    if initial_power_input is None and (not math.isfinite(initial_fuel_flow) or initial_fuel_flow < 0.0):
         raise ValueError('GAST2A requested power implies an invalid steady fuel flow')
     else:
         pass
@@ -194,7 +228,7 @@ def build_gast2a_template(
     initial_governor_output: float = (
         initial_fuel_flow * p.c / p.a - p.k6 + p.kf * initial_fuel_flow
     ) / (p.k3 * absolute_speed)
-    if not p.minimum <= initial_governor_output <= p.maximum:
+    if initial_power_input is None and not p.minimum <= initial_governor_output <= p.maximum:
         raise ValueError('GAST2A shaft power is outside the source governor limits')
     else:
         pass
@@ -205,24 +239,41 @@ def build_gast2a_template(
         - p.bf1 * initial_speed_deviation_pu
     )
     initial_temperature: float = (p.k4 + p.k5) * initial_f1
-    if not math.isclose(initial_temperature, p.tc, rel_tol=0.0, abs_tol=1e-7):
+    if initial_power_input is None and not math.isclose(initial_temperature, p.tc, rel_tol=0.0, abs_tol=1e-7):
         raise ValueError('GAST2A initial turbine temperature must match TC')
     else:
         pass
 
     control: ControlRealization = ControlRealization(vf, name)
     speed: Var = control.input('SpeedDeviationPu', Const(initial_speed_deviation_pu))
+    initial_power: Expr = Const(initial_mechanical_power_pu)
+    if initial_power_input is not None:
+        control.block.in_vars.append(initial_power_input)
+        control.block.init_eqs[initial_power_input] = Const(initial_mechanical_power_pu)
+        initial_power = initial_power_input
+    else:
+        pass
+    fuel_initial: Expr = ((Const(p.af2 - p.cf2 * initial_speed_deviation_pu)
+                           - initial_power / Const(absolute_speed)) / Const(p.bf2)
+                          if p.bf2 != 0.0 else Const(initial_fuel_flow))
+    governor_initial: Expr = ((fuel_initial * Const(p.c / p.a + p.kf) - Const(p.k6))
+                              / Const(p.k3 * absolute_speed))
+    f1_initial: Expr = (Const(p.tr - p.bf1 * initial_speed_deviation_pu)
+                        - Const(p.af1) * (Const(1.0) - fuel_initial))
+    temperature_initial: Expr = Const(p.k4 + p.k5) * f1_initial
     reference_value: float = (
         initial_speed_deviation_pu
         if p.z == 0 else initial_speed_deviation_pu + initial_governor_output / p.w
     )
     reference: Var = control.input('GovernorReferencePu', Const(reference_value))
+    control.block.init_eqs[reference] = (Const(initial_speed_deviation_pu) if p.z == 0 else
+                                        Const(initial_speed_deviation_pu) + governor_initial / Const(p.w))
     governor_error: Expr = reference - speed
     if p.z == 0:
         governor_integrator: Var = vf.add_var(f'GAST2AGovernorIntegralPu_{name}')
         control.differential(
             governor_integrator, p.w / p.y * governor_error,
-            Const(initial_governor_output), Const(p.minimum), Const(p.maximum),
+            governor_initial, Const(p.minimum), Const(p.maximum),
         )
         governor_output: Var = control.algebraic(
             'SpeedGovernorPu',
@@ -230,13 +281,13 @@ def build_gast2a_template(
                 governor_integrator + Const(p.w * p.x / p.y) * governor_error,
                 Const(p.minimum), Const(p.maximum),
             ),
-            Const(initial_governor_output),
+            governor_initial,
         )
     else:
         governor_output = control.bounded_lead_lag(
             'SpeedGovernorPu', Const(p.w) * governor_error,
             Const(p.x), Const(p.y), p.x, p.y,
-            Const(initial_governor_output), Const(p.minimum), Const(p.maximum),
+            governor_initial, Const(p.minimum), Const(p.maximum),
         )
 
     # Temperature control is a feedback override, so declare its memory before
@@ -246,28 +297,42 @@ def build_gast2a_template(
     temperature_error: Expr = Const(p.tc) - thermocouple
     control.differential(
         temperature_integrator, temperature_error / Const(p.taut),
-        Const(initial_governor_output),
+        governor_initial,
     )
+    # On a falling temperature error, align the PI output with the speed
+    # governor before temperature control takes over the low-value selector.
+    takeover: ResetOnRisingEdgeLogic = reset(
+        temperature_integrator, temperature_error < Const(0.0),
+        governor_output - Const(p.t5 / p.taut) * temperature_error,
+        name='TemperatureTakeover_' + name)
+    takeover.accepted_boundary_only = True
+    control.block.procedural_logic.append(takeover)
     temperature_command: Expr = sym.min(
         temperature_integrator + Const(p.t5 / p.taut) * temperature_error,
         Const(p.maximum),
     )
     selected_control: Var = control.algebraic(
         'SelectedFuelControlPu', sym.min(governor_output, temperature_command),
-        Const(initial_governor_output),
+        governor_initial,
     )
 
-    # GAST2A uses two cascaded lag states for each of its documented delay pairs.
-    fuel_control_delay_1: Var = control.lag(
-        'FuelControlDelay1Pu',
-        selected_control * (Const(1.0) + speed), Const(p.t / 2.0), p.t / 2.0,
-        Const(initial_governor_output * absolute_speed),
-    )
-    fuel_control_delay_2: Var = control.lag(
-        'FuelControlDelay2Pu', fuel_control_delay_1,
-        Const(p.t / 2.0), p.t / 2.0,
-        Const(initial_governor_output * absolute_speed),
-    )
+    # Keep the legacy catalogue realization while DYR uses transport history.
+    fuel_control_delay_2: Expr
+    if sampled_transport_delays:
+        fuel_control_delay_2 = _gast2a_transport(
+            control, 'FuelControlDelay', selected_control * (Const(1.0) + speed),
+            p.t, governor_initial * Const(absolute_speed))
+    else:
+        fuel_control_delay_1: Var = control.lag(
+            'FuelControlDelay1Pu',
+            selected_control * (Const(1.0) + speed), Const(p.t / 2.0), p.t / 2.0,
+            governor_initial * Const(absolute_speed),
+        )
+        fuel_control_delay_2 = control.lag(
+            'FuelControlDelay2Pu', fuel_control_delay_1,
+            Const(p.t / 2.0), p.t / 2.0,
+            governor_initial * Const(absolute_speed),
+        )
     valve_input: Expr = Const(p.k3) * fuel_control_delay_2 + Const(p.k6)
     fuel_flow: Var = vf.add_var(f'FuelFlowPu_{name}')
     valve_input = valve_input - Const(p.kf) * fuel_flow
@@ -275,25 +340,29 @@ def build_gast2a_template(
     control.differential(
         valve_positioner,
         (Const(p.a) * valve_input - Const(p.c) * valve_positioner) / Const(p.b),
-        Const(initial_fuel_flow),
+        fuel_initial,
     )
     control.lag(
         'FuelFlowPu', valve_positioner, Const(p.tauf), p.tauf,
-        Const(initial_fuel_flow), output=fuel_flow,
+        fuel_initial, output=fuel_flow,
     )
 
-    combustor_delay_1: Var = control.lag(
-        'CombustorDelay1Pu', fuel_flow, Const(p.ecr / 2.0), p.ecr / 2.0,
-        Const(initial_fuel_flow),
-    )
-    combustor_delay_2: Var = control.lag(
-        'CombustorDelay2Pu', combustor_delay_1,
-        Const(p.ecr / 2.0), p.ecr / 2.0,
-        Const(initial_fuel_flow),
-    )
+    combustor_delay_2: Expr
+    if sampled_transport_delays:
+        combustor_delay_2 = _gast2a_transport(control, 'CombustorDelay', fuel_flow, p.ecr, fuel_initial)
+    else:
+        combustor_delay_1: Var = control.lag(
+            'CombustorDelay1Pu', fuel_flow, Const(p.ecr / 2.0), p.ecr / 2.0,
+            fuel_initial,
+        )
+        combustor_delay_2 = control.lag(
+            'CombustorDelay2Pu', combustor_delay_1,
+            Const(p.ecr / 2.0), p.ecr / 2.0,
+            fuel_initial,
+        )
     turbine_fuel: Var = control.lag(
         'TurbineDynamicsFuelPu', combustor_delay_2,
-        Const(p.tcd), p.tcd, Const(initial_fuel_flow),
+        Const(p.tcd), p.tcd, fuel_initial,
     )
     turbine_power_function: Expr = (
         Const(p.af2) - Const(p.bf2) * turbine_fuel
@@ -301,39 +370,47 @@ def build_gast2a_template(
     )
     turbine_output: Var = control.algebraic(
         'TurbinePowerFunctionPu', turbine_power_function,
-        Const(initial_mechanical_power_pu / absolute_speed),
+        initial_power / Const(absolute_speed),
     )
     mechanical_power: Var = control.algebraic(
         'MechanicalPowerPu', turbine_output * (Const(1.0) + speed),
-        Const(initial_mechanical_power_pu),
+        initial_power,
     )
 
-    exhaust_delay_1: Var = control.lag(
-        'TurbineExhaustDelay1Pu', combustor_delay_2,
-        Const(p.etd / 2.0), p.etd / 2.0, Const(initial_fuel_flow),
-    )
-    exhaust_delay_2: Var = control.lag(
-        'TurbineExhaustDelay2Pu', exhaust_delay_1,
-        Const(p.etd / 2.0), p.etd / 2.0, Const(initial_fuel_flow),
-    )
+    turbine_temperature_expr: Expr
+    if sampled_transport_delays:
+        undelayed_temperature: Expr = (Const(p.tr) - Const(p.af1) * (Const(1.0) - combustor_delay_2)
+                                       - Const(p.bf1) * speed)
+        turbine_temperature_expr = _gast2a_transport(
+            control, 'TurbineExhaustDelay', undelayed_temperature, p.etd, f1_initial)
+    else:
+        exhaust_delay_1: Var = control.lag(
+            'TurbineExhaustDelay1Pu', combustor_delay_2,
+            Const(p.etd / 2.0), p.etd / 2.0, fuel_initial,
+        )
+        exhaust_delay_2: Var = control.lag(
+            'TurbineExhaustDelay2Pu', exhaust_delay_1,
+            Const(p.etd / 2.0), p.etd / 2.0, fuel_initial,
+        )
+        turbine_temperature_expr = (Const(p.tr) - Const(p.af1) * (Const(1.0) - exhaust_delay_2)
+                                    - Const(p.bf1) * speed)
     turbine_temperature: Var = control.algebraic(
         'TurbineTemperature',
-        Const(p.tr) - Const(p.af1) * (Const(1.0) - exhaust_delay_2)
-        - Const(p.bf1) * speed,
-        Const(initial_f1),
+        turbine_temperature_expr,
+        f1_initial,
     )
     radiation_memory: Var = control.lag(
         'RadiationShieldMemory', turbine_temperature,
-        Const(p.t3), p.t3, Const(initial_f1),
+        Const(p.t3), p.t3, f1_initial,
     )
     radiation_temperature: Var = control.algebraic(
         'RadiationShieldTemperature',
         Const(p.k4) * turbine_temperature + Const(p.k5) * radiation_memory,
-        Const(initial_temperature),
+        temperature_initial,
     )
     control.lag(
         'ThermocoupleTemperature', radiation_temperature,
-        Const(p.t4), p.t4, Const(initial_temperature), output=thermocouple,
+        Const(p.t4), p.t4, temperature_initial, output=thermocouple,
     )
     return control.finish(
         (mechanical_power,),

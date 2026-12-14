@@ -1,0 +1,385 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.excitation_limiters.disc_exc_cont_ieee_dec1_a &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.excitation_limiters.disc_exc_cont_ieee_dec1_a</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.excitation_limiters.disc_exc_cont_ieee_dec1_a</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="sd">&quot;&quot;&quot;Equation-backed template for CGMES IEEE DEC1A.&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.procedural_logic</span><span class="w"> </span><span class="kn">import</span> <span class="n">bool_and</span><span class="p">,</span> <span class="n">flipflop</span><span class="p">,</span> <span class="n">pickup_dropoff</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="DiscExcContIEEEDEC1AParameters">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_limiters.html#VeraGridEngine.Templates.Rms.excitation_limiters.disc_exc_cont_ieee_dec1_a.DiscExcContIEEEDEC1AParameters">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DiscExcContIEEEDEC1AParameters</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Canonical IEEE DEC1A parameters from the CGMES RDF class.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s1">&#39;vtlmt&#39;</span><span class="p">,</span> <span class="s1">&#39;vomax&#39;</span><span class="p">,</span> <span class="s1">&#39;vomin&#39;</span><span class="p">,</span> <span class="s1">&#39;ketl&#39;</span><span class="p">,</span> <span class="s1">&#39;vtc&#39;</span><span class="p">,</span> <span class="s1">&#39;val&#39;</span><span class="p">,</span> <span class="s1">&#39;esc&#39;</span><span class="p">,</span> <span class="s1">&#39;kan&#39;</span><span class="p">,</span> <span class="s1">&#39;tan&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;tw5&#39;</span><span class="p">,</span> <span class="s1">&#39;vsmax&#39;</span><span class="p">,</span> <span class="s1">&#39;vsmin&#39;</span><span class="p">,</span> <span class="s1">&#39;td&#39;</span><span class="p">,</span> <span class="s1">&#39;tl1&#39;</span><span class="p">,</span> <span class="s1">&#39;tl2&#39;</span><span class="p">,</span> <span class="s1">&#39;vtm&#39;</span><span class="p">,</span> <span class="s1">&#39;vtn&#39;</span><span class="p">,</span> <span class="s1">&#39;vanmax&#39;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">vtlmt</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.1</span><span class="p">,</span>
+            <span class="n">vomax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">,</span>
+            <span class="n">vomin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+            <span class="n">ketl</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">47.0</span><span class="p">,</span>
+            <span class="n">vtc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span>
+            <span class="n">val</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">5.5</span><span class="p">,</span>
+            <span class="n">esc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0015</span><span class="p">,</span>
+            <span class="n">kan</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">400.0</span><span class="p">,</span>
+            <span class="n">tan</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.08</span><span class="p">,</span>
+            <span class="n">tw5</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">5.0</span><span class="p">,</span>
+            <span class="n">vsmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span>
+            <span class="n">vsmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.066</span><span class="p">,</span>
+            <span class="n">td</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.03</span><span class="p">,</span>
+            <span class="n">tl1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.025</span><span class="p">,</span>
+            <span class="n">tl2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.25</span><span class="p">,</span>
+            <span class="n">vtm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.13</span><span class="p">,</span>
+            <span class="n">vtn</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.12</span><span class="p">,</span>
+            <span class="n">vanmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store the standard DEC1A parameter values.</span>
+
+<span class="sd">        :param vtlmt: Terminal-voltage limit reference.</span>
+<span class="sd">        :param vomax: Upper terminal-limiter signal bound and hysteresis level.</span>
+<span class="sd">        :param vomin: Lower terminal-limiter signal bound.</span>
+<span class="sd">        :param ketl: Continuous terminal-voltage limiter gain.</span>
+<span class="sd">        :param vtc: Terminal-voltage threshold for DEC pickup.</span>
+<span class="sd">        :param val: Regulator-voltage threshold for DEC pickup.</span>
+<span class="sd">        :param esc: Rotor-speed deviation threshold for DEC pickup.</span>
+<span class="sd">        :param kan: DEC integrator gain.</span>
+<span class="sd">        :param tan: DEC integrator reset time constant.</span>
+<span class="sd">        :param tw5: Rotor-speed washout time constant.</span>
+<span class="sd">        :param vsmax: Combined PSS/DEC upper output limit.</span>
+<span class="sd">        :param vsmin: Combined PSS/DEC lower output limit.</span>
+<span class="sd">        :param td: DEC relay drop-off delay.</span>
+<span class="sd">        :param tl1: Continuous limiter lead time constant.</span>
+<span class="sd">        :param tl2: Continuous limiter lag time constant.</span>
+<span class="sd">        :param vtm: Bang-bang limiter upper voltage threshold.</span>
+<span class="sd">        :param vtn: Bang-bang limiter lower voltage threshold.</span>
+<span class="sd">        :param vanmax: DEC integrator upper bound.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vtlmt</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vtlmt</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vomax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vomax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vomin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vomin</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ketl</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ketl</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vtc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vtc</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">val</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">val</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">esc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">esc</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kan</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kan</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tan</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tan</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tw5</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tw5</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vsmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vsmax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vsmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vsmin</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">td</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">td</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tl1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tl1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tl2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tl2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vtm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vtm</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vtn</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vtn</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vanmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vanmax</span></div>
+
+
+
+<div class="viewcode-block" id="build_disc_exc_cont_i_e_e_e_d_e_c1_a_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_limiters.html#VeraGridEngine.Templates.Rms.excitation_limiters.disc_exc_cont_ieee_dec1_a.build_disc_exc_cont_i_e_e_e_d_e_c1_a_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_disc_exc_cont_i_e_e_e_d_e_c1_a_template</span><span class="p">(</span>
+        <span class="n">vfactory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="p">:</span> <span class="n">DiscExcContIEEEDEC1AParameters</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build DEC1A voltage limiting, relay, washout, and integrator equations.</span>
+
+<span class="sd">    :param vfactory: Factory allocating graph symbols and procedural state.</span>
+<span class="sd">    :param name: Optional unique runtime model name.</span>
+<span class="sd">    :param parameters: Canonical CGMES DEC1A parameters.</span>
+<span class="sd">    :return: DEC1A graph exposing terminal voltage, regulator voltage, speed,</span>
+<span class="sd">        and PSS input ports.</span>
+<span class="sd">    :raises ValueError: Parameters are nonfinite or violate stage bounds.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="n">DiscExcContIEEEDEC1AParameters</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">DiscExcContIEEEDEC1AParameters</span><span class="p">()</span> <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">parameters</span>
+    <span class="p">)</span>
+    <span class="n">numeric_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">vtlmt</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vomax</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vomin</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ketl</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">vtc</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">val</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">esc</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">kan</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tan</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">tw5</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vsmax</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vsmin</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">td</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tl1</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">tl2</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vtm</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vtn</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vanmax</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">numeric_values</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES DEC1A parameters must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">tan</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tw5</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">td</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tl1</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tl2</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES DEC1A time constants must be nonnegative&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">vomin</span> <span class="o">&gt;</span> <span class="n">settings</span><span class="o">.</span><span class="n">vomax</span> <span class="ow">or</span> <span class="n">settings</span><span class="o">.</span><span class="n">vsmin</span> <span class="o">&gt;=</span> <span class="n">settings</span><span class="o">.</span><span class="n">vsmax</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES DEC1A limiter bounds are reversed&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">vanmax</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES DEC1A VANMAX must be nonnegative&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">tl2</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">settings</span><span class="o">.</span><span class="n">tl1</span> <span class="o">!=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES DEC1A TL2=0 requires TL1=0&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;DiscExcContIEEEDEC1A&#39;</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span>
+    <span class="n">model</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vfactory</span><span class="p">,</span> <span class="n">template_name</span><span class="p">)</span>
+    <span class="n">terminal_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;VtPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+    <span class="n">regulator_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;VaPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">5.5</span><span class="p">))</span>
+    <span class="n">speed_deviation</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;SpeedDeviationPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">stabilizer</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;VstPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+
+    <span class="c1"># The slow voltage path clips a lead-lag of the voltage-reference error.</span>
+    <span class="n">vtlmt</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DiscExcContIEEEDEC1A.vtlmt&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vtlmt</span><span class="p">)</span>
+    <span class="n">vomax</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DiscExcContIEEEDEC1A.vomax&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vomax</span><span class="p">)</span>
+    <span class="n">vomin</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DiscExcContIEEEDEC1A.vomin&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vomin</span><span class="p">)</span>
+    <span class="n">ketl</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DiscExcContIEEEDEC1A.ketl&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ketl</span><span class="p">)</span>
+    <span class="n">tl1</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DiscExcContIEEEDEC1A.tl1&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tl1</span><span class="p">)</span>
+    <span class="n">tl2</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DiscExcContIEEEDEC1A.tl2&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tl2</span><span class="p">)</span>
+    <span class="n">limiter_initial</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">vomax</span><span class="p">,</span>
+        <span class="nb">max</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">vomin</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ketl</span> <span class="o">*</span> <span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">vtlmt</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)),</span>
+    <span class="p">)</span>
+    <span class="n">limiter_error</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;LimiterErrorPu&#39;</span><span class="p">,</span> <span class="n">vtlmt</span> <span class="o">-</span> <span class="n">terminal_voltage</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.1</span><span class="p">))</span>
+    <span class="n">limiter_demand</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;LimiterDemandPu&#39;</span><span class="p">,</span> <span class="n">ketl</span> <span class="o">*</span> <span class="n">limiter_error</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">ketl</span> <span class="o">*</span> <span class="mf">0.1</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">limiter_output</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">bounded_lead_lag</span><span class="p">(</span>
+        <span class="s1">&#39;VoPu&#39;</span><span class="p">,</span> <span class="n">limiter_demand</span><span class="p">,</span> <span class="n">tl1</span><span class="p">,</span> <span class="n">tl2</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tl1</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tl2</span><span class="p">,</span>
+        <span class="n">Const</span><span class="p">(</span><span class="n">limiter_initial</span><span class="p">),</span> <span class="n">vomin</span><span class="p">,</span> <span class="n">vomax</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># IEEE&#39;s Vp branch retains its prior value between the two voltage thresholds.</span>
+    <span class="n">vp</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;VpPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">vp_initial</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="mf">1.0</span> <span class="o">&gt;</span> <span class="n">settings</span><span class="o">.</span><span class="n">vtm</span> <span class="k">else</span> <span class="mf">0.0</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">vp</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">vp_initial</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+        <span class="n">flipflop</span><span class="p">(</span>
+            <span class="n">output</span><span class="o">=</span><span class="n">vp</span><span class="p">,</span>
+            <span class="n">boolset</span><span class="o">=</span><span class="n">terminal_voltage</span> <span class="o">&gt;</span> <span class="n">Const</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">vtm</span><span class="p">),</span>
+            <span class="n">boolreset</span><span class="o">=</span><span class="n">terminal_voltage</span> <span class="o">&lt;</span> <span class="n">Const</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">vtn</span><span class="p">),</span>
+            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;DEC1A.VoltageHysteresis_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">vp_limit</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;BangBangVoltageLimitPu&#39;</span><span class="p">,</span> <span class="n">vomax</span> <span class="o">*</span> <span class="n">vp</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">vomax</span> <span class="o">*</span> <span class="n">vp_initial</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">high_gate_initial</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">limiter_initial</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vomax</span> <span class="o">*</span> <span class="n">vp_initial</span><span class="p">)</span>
+    <span class="n">high_voltage_gate</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;TerminalVoltageLimitPu&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">limiter_output</span><span class="p">,</span> <span class="n">vp_limit</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="n">high_gate_initial</span><span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Relay pickup requires a voltage drop, positive regulator ceiling, and speed rise;</span>
+    <span class="c1"># TD holds the switch after pickup conditions clear, as specified by IEEE 421.5.</span>
+    <span class="n">vtc</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DiscExcContIEEEDEC1A.vtc&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vtc</span><span class="p">)</span>
+    <span class="n">val</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DiscExcContIEEEDEC1A.val&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">val</span><span class="p">)</span>
+    <span class="n">esc</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DiscExcContIEEEDEC1A.esc&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">esc</span><span class="p">)</span>
+    <span class="n">td</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DiscExcContIEEEDEC1A.td&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">td</span><span class="p">)</span>
+    <span class="n">relay_closed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;DEC1A_RelayClosed_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">relay_closed</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">relay_condition</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">bool_and</span><span class="p">(</span>
+        <span class="n">terminal_voltage</span> <span class="o">&lt;</span> <span class="n">vtc</span><span class="p">,</span>
+        <span class="n">regulator_voltage</span> <span class="o">&gt;</span> <span class="n">val</span><span class="p">,</span>
+        <span class="n">speed_deviation</span> <span class="o">&gt;</span> <span class="n">esc</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+        <span class="n">pickup_dropoff</span><span class="p">(</span>
+            <span class="n">output</span><span class="o">=</span><span class="n">relay_closed</span><span class="p">,</span>
+            <span class="n">boolexpr</span><span class="o">=</span><span class="n">relay_condition</span><span class="p">,</span>
+            <span class="n">Tpick</span><span class="o">=</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+            <span class="n">Tdrop</span><span class="o">=</span><span class="n">td</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;DEC1A.RelayDropDelay_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Rotor-angle change is the switched speed washout integrated with exponential reset.</span>
+    <span class="n">tw5</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DiscExcContIEEEDEC1A.tw5&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tw5</span><span class="p">)</span>
+    <span class="n">kan</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DiscExcContIEEEDEC1A.kan&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">kan</span><span class="p">)</span>
+    <span class="n">tan</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DiscExcContIEEEDEC1A.tan&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tan</span><span class="p">)</span>
+    <span class="n">vanmax</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DiscExcContIEEEDEC1A.vanmax&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vanmax</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">tw5</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">speed_washout</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">washout</span><span class="p">(</span>
+            <span class="s1">&#39;SpeedWashoutPu&#39;</span><span class="p">,</span> <span class="n">speed_deviation</span><span class="p">,</span> <span class="n">tw5</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tw5</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">speed_washout</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;SpeedWashoutPu&#39;</span><span class="p">,</span> <span class="n">speed_deviation</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">gated_speed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;GatedSpeedWashoutPu&#39;</span><span class="p">,</span> <span class="n">relay_closed</span> <span class="o">*</span> <span class="n">speed_washout</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">integrator_demand</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;IntegratorDemandPu&#39;</span><span class="p">,</span> <span class="n">kan</span> <span class="o">*</span> <span class="n">gated_speed</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">angle_boost</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span>
+        <span class="s1">&#39;VanPu&#39;</span><span class="p">,</span> <span class="n">integrator_demand</span><span class="p">,</span> <span class="n">tan</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tan</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">vanmax</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># The terminal limiter opposes excess voltage; DEC angle boost adds to the PSS path.</span>
+    <span class="n">vsmax</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DiscExcContIEEEDEC1A.vsmax&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vsmax</span><span class="p">)</span>
+    <span class="n">vsmin</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DiscExcContIEEEDEC1A.vsmin&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vsmin</span><span class="p">)</span>
+    <span class="n">combined_initial</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="n">high_gate_initial</span>
+    <span class="n">output_initial</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">vsmax</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">vsmin</span><span class="p">,</span> <span class="n">combined_initial</span><span class="p">))</span>
+    <span class="n">combined_demand</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;CombinedDemandPu&#39;</span><span class="p">,</span> <span class="n">stabilizer</span> <span class="o">+</span> <span class="n">angle_boost</span> <span class="o">-</span> <span class="n">high_voltage_gate</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">combined_initial</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">output</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;VsPu&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">combined_demand</span><span class="p">,</span> <span class="n">vsmin</span><span class="p">,</span> <span class="n">vsmax</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="n">output_initial</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">finish</span><span class="p">((</span><span class="n">output</span><span class="p">,),</span> <span class="s1">&#39;IEEE DEC1A discontinuous excitation control&#39;</span><span class="p">)</span>
+
+    <span class="n">enabled_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;DiscExcContIEEEDEC1A.enabled_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span>
+    <span class="n">enabled_variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">enabled_name</span><span class="p">)</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">enabled_variable</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">enabled_name</span><span class="p">)</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s1">&#39;IEEE 421.5-2016 DEC1A continuous terminal-voltage limiter, Vp hysteresis, &#39;</span>
+        <span class="s1">&#39;TD relay drop delay, speed washout, bounded TAN reset, and summed output. &#39;</span>
+        <span class="s1">&#39;The composer connects VaPu to the associated exciter RegulatorOutputPu when &#39;</span>
+        <span class="s1">&#39;that sourced output exists; otherwise VaPu remains an explicit open input and &#39;</span>
+        <span class="s1">&#39;the importer reports it. Canonical RDF requires vanmax; imports with a missing &#39;</span>
+        <span class="s1">&#39;or nonnumeric value retain the RDF object but do not create this equation template.&#39;</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">template</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

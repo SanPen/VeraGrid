@@ -19,7 +19,8 @@ def test_monte_carlo():
     # Monte Carlo
     ####################################################################################################################
     print('Running MC...')
-    mc_sim = StochasticPowerFlowDriver(main_circuit, pf_options, mc_tol=1e-5, sampling_points=1000)
+    mc_sim = StochasticPowerFlowDriver(
+        main_circuit, pf_options, mc_tol=1e-5, sampling_points=1000, scn_idx=0)
     mc_sim.run()
 
 

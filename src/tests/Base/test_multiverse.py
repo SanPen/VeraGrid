@@ -513,7 +513,7 @@ def test_multiverse_profile_only_child_delta_roundtrips_without_defaulting_to_on
     save_veragrid_multiverse(
         file_name=str(file_name),
         multiverse=mv,
-        options=FileSavingOptions(),
+        options=FileSavingOptions(scn_idx=0),
     )
 
     drv = FileOpen(str(file_name))
@@ -540,7 +540,7 @@ def test_multiverse_save_rejects_degenerate_epoch_time_profile(tmp_path: Path) -
         save_veragrid_multiverse(
             file_name=str(file_name),
             multiverse=mv,
-            options=FileSavingOptions(),
+            options=FileSavingOptions(scn_idx=0),
         )
 
 
@@ -1307,7 +1307,7 @@ def test_multiverse_diagram_tree_save_load_roundtrip(tmp_path: Path) -> None:
     save_veragrid_multiverse(
         file_name=str(archive_path),
         multiverse=mv,
-        options=FileSavingOptions(),
+        options=FileSavingOptions(scn_idx=0),
     )
 
     drv = FileOpen(str(archive_path))

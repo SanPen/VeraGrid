@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
-from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _esst3a_fex
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import esst3a_fex
 from VeraGridEngine.Templates.Rms.excitation_systems.st4c import CompoundExcitationSource
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
@@ -85,5 +85,5 @@ def build_compound_supply(c: ControlRealization, vr: Expr, vi: Expr, ir: Expr, i
     potential_expression: Expr = sym.sqrt(real**2+imag**2) if p.source == CompoundExcitationSource.TERMINAL else kp
     potential: Var = c.algebraic('PotentialPu',potential_expression,potential_expression)
     # The caller chooses the physical load: rotating-field current and delivered field current differ.
-    supplied: Expr = sym.min(maximum,potential*_esst3a_fex(sym.safe_divide(kc*load,potential,1.)))
+    supplied: Expr = sym.min(maximum,potential*esst3a_fex(sym.safe_divide(kc*load,potential,1.)))
     return c.algebraic('SupplyPu',supplied,supplied)

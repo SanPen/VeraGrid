@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Utils.NumericalMethods.emt_sparse_solver_registry &mdash; VeraGrid 6.4.4 documentation</title>
+  <title>VeraGridEngine.Utils.NumericalMethods.emt_sparse_solver_registry &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=f2c0b4ab"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -44,6 +44,7 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
@@ -59,6 +60,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -68,13 +70,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/rms_simulations.html">📝 RMS simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/small_signal_stability.html">Small-Signal Stability Analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/emt_simulations.html">🔬 EMT simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
 </ul>
@@ -111,27 +110,15 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span>
-
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.NumericalMethods.emt_sparse_solver_loader</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_sparse_solver_backend_provider</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.NumericalMethods.emt_sparse_superlu_backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">SuperLUSparseBackendProvider</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseLinearSolverBackendProvider</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Sparse.sparse_solve</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">get_sparse_lu_provider_status</span><span class="p">,</span>
+    <span class="n">report_sparse_solver_warning</span><span class="p">,</span>
+    <span class="n">resolve_sparse_lu_provider</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseSolver</span>
-
-
-<div class="viewcode-block" id="build_internal_sparse_solver_provider_map">
-<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.emt_sparse_solver_registry.build_internal_sparse_solver_provider_map">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">build_internal_sparse_solver_provider_map</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="n">SparseSolver</span><span class="p">,</span> <span class="n">SparseLinearSolverBackendProvider</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Build the map of built-in EMT sparse solver providers.</span>
-
-<span class="sd">    :return: Built-in provider map.</span>
-<span class="sd">    :rtype: Dict[SparseSolver, SparseLinearSolverBackendProvider]</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">provider_map</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">SparseSolver</span><span class="p">,</span> <span class="n">SparseLinearSolverBackendProvider</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-    <span class="n">provider_map</span><span class="p">[</span><span class="n">SparseSolver</span><span class="o">.</span><span class="n">SuperLU</span><span class="p">]</span> <span class="o">=</span> <span class="n">SuperLUSparseBackendProvider</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">provider_map</span></div>
-
 
 
 <div class="viewcode-block" id="resolve_emt_sparse_solver_backend_provider">
@@ -141,9 +128,13 @@
         <span class="n">external_plugin_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">external_plugin_directory</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">allow_internal_fallback</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SparseLinearSolverBackendProvider</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Resolve the EMT sparse solver backend provider.</span>
+
+<span class="sd">    Internal providers and every fallback go through the sparse LU selection layer,</span>
+<span class="sd">    which reports why a requested solver is unavailable and uses SciPy SuperLU.</span>
 
 <span class="sd">    :param solver_type: Requested sparse solver type.</span>
 <span class="sd">    :type solver_type: SparseSolver</span>
@@ -153,11 +144,11 @@
 <span class="sd">    :type external_plugin_directory: str</span>
 <span class="sd">    :param allow_internal_fallback: Whether internal fallback is allowed.</span>
 <span class="sd">    :type allow_internal_fallback: bool</span>
+<span class="sd">    :param logger: Logger receiving fallback warnings; RuntimeWarning is used when None.</span>
+<span class="sd">    :type logger: Logger | None</span>
 <span class="sd">    :return: Resolved backend provider.</span>
 <span class="sd">    :rtype: SparseLinearSolverBackendProvider</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">internal_provider_map</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">SparseSolver</span><span class="p">,</span> <span class="n">SparseLinearSolverBackendProvider</span><span class="p">]</span> <span class="o">=</span> <span class="n">build_internal_sparse_solver_provider_map</span><span class="p">()</span>
-
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">external_plugin_name</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
         <span class="n">plugin_provider</span><span class="p">:</span> <span class="n">SparseLinearSolverBackendProvider</span>
 
@@ -166,48 +157,51 @@
                 <span class="n">plugin_name</span><span class="o">=</span><span class="n">external_plugin_name</span><span class="p">,</span>
                 <span class="n">plugin_directory_override</span><span class="o">=</span><span class="n">external_plugin_directory</span><span class="p">,</span>
             <span class="p">)</span>
-        <span class="k">except</span> <span class="p">(</span><span class="ne">FileNotFoundError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">FileNotFoundError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">allow_internal_fallback</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">solver_type</span> <span class="ow">in</span> <span class="n">internal_provider_map</span><span class="p">:</span>
-                    <span class="k">return</span> <span class="n">internal_provider_map</span><span class="p">[</span><span class="n">solver_type</span><span class="p">]</span>
-                <span class="k">elif</span> <span class="n">SparseSolver</span><span class="o">.</span><span class="n">SuperLU</span> <span class="ow">in</span> <span class="n">internal_provider_map</span><span class="p">:</span>
-                    <span class="k">return</span> <span class="n">internal_provider_map</span><span class="p">[</span><span class="n">SparseSolver</span><span class="o">.</span><span class="n">SuperLU</span><span class="p">]</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;External sparse solver plugin &#39;</span><span class="si">{</span><span class="n">external_plugin_name</span><span class="si">}</span><span class="s2">&#39; could not be loaded and no internal fallback is available&quot;</span>
-                    <span class="p">)</span>
+                <span class="n">report_sparse_solver_warning</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"External sparse solver plugin '</span><span class="si">{</span><span class="n">external_plugin_name</span><span class="si">}</span><span class="s2">' could not be loaded: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="n">logger</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="k">return</span> <span class="n">resolve_sparse_lu_provider</span><span class="p">(</span><span class="n">solver_type</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">raise</span>
 
         <span class="k">if</span> <span class="n">plugin_provider</span><span class="o">.</span><span class="n">get_solver_type</span><span class="p">()</span> <span class="o">==</span> <span class="n">solver_type</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">plugin_provider</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
                 <span class="k">return</span> <span class="n">plugin_provider</span>
-            <span class="k">elif</span> <span class="n">allow_internal_fallback</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">solver_type</span> <span class="ow">in</span> <span class="n">internal_provider_map</span><span class="p">:</span>
-                    <span class="k">return</span> <span class="n">internal_provider_map</span><span class="p">[</span><span class="n">solver_type</span><span class="p">]</span>
-                <span class="k">elif</span> <span class="n">SparseSolver</span><span class="o">.</span><span class="n">SuperLU</span> <span class="ow">in</span> <span class="n">internal_provider_map</span><span class="p">:</span>
-                    <span class="k">return</span> <span class="n">internal_provider_map</span><span class="p">[</span><span class="n">SparseSolver</span><span class="o">.</span><span class="n">SuperLU</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">plugin_reason</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">plugin_provider</span><span class="o">.</span><span class="n">get_unavailable_reason</span><span class="p">()</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">plugin_reason</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">plugin_reason</span> <span class="o">=</span> <span class="s2">"plugin reported unavailable without a reason"</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+
+                <span class="k">if</span> <span class="n">allow_internal_fallback</span><span class="p">:</span>
+                    <span class="n">report_sparse_solver_warning</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"External sparse solver plugin '</span><span class="si">{</span><span class="n">external_plugin_name</span><span class="si">}</span><span class="s2">' is unavailable: </span><span class="si">{</span><span class="n">plugin_reason</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                        <span class="n">logger</span><span class="p">,</span>
+                    <span class="p">)</span>
+                    <span class="k">return</span> <span class="n">resolve_sparse_lu_provider</span><span class="p">(</span><span class="n">solver_type</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;External sparse solver plugin &#39;</span><span class="si">{</span><span class="n">external_plugin_name</span><span class="si">}</span><span class="s2">&#39; is unavailable and no internal fallback exists for </span><span class="si">{</span><span class="n">solver_type</span><span class="si">}</span><span class="s2">&quot;</span>
+                        <span class="sa">f</span><span class="s2">"External sparse solver plugin '</span><span class="si">{</span><span class="n">external_plugin_name</span><span class="si">}</span><span class="s2">' is unavailable and fallback is disabled: </span><span class="si">{</span><span class="n">plugin_reason</span><span class="si">}</span><span class="s2">"</span>
                     <span class="p">)</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;External sparse solver plugin &#39;</span><span class="si">{</span><span class="n">external_plugin_name</span><span class="si">}</span><span class="s2">&#39; is unavailable and fallback is disabled&quot;</span>
-                <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;External sparse solver plugin &#39;</span><span class="si">{</span><span class="n">external_plugin_name</span><span class="si">}</span><span class="s2">&#39; exposes </span><span class="si">{</span><span class="n">plugin_provider</span><span class="o">.</span><span class="n">get_solver_type</span><span class="p">()</span><span class="si">}</span><span class="s2"> instead of requested </span><span class="si">{</span><span class="n">solver_type</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="sa">f</span><span class="s2">"External sparse solver plugin '</span><span class="si">{</span><span class="n">external_plugin_name</span><span class="si">}</span><span class="s2">' exposes </span><span class="si">{</span><span class="n">plugin_provider</span><span class="o">.</span><span class="n">get_solver_type</span><span class="p">()</span><span class="si">}</span><span class="s2"> instead of requested </span><span class="si">{</span><span class="n">solver_type</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">pass</span>
 
-    <span class="k">if</span> <span class="n">solver_type</span> <span class="ow">in</span> <span class="n">internal_provider_map</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">internal_provider_map</span><span class="p">[</span><span class="n">solver_type</span><span class="p">]</span>
-    <span class="k">elif</span> <span class="n">allow_internal_fallback</span> <span class="ow">and</span> <span class="n">SparseSolver</span><span class="o">.</span><span class="n">SuperLU</span> <span class="ow">in</span> <span class="n">internal_provider_map</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">internal_provider_map</span><span class="p">[</span><span class="n">SparseSolver</span><span class="o">.</span><span class="n">SuperLU</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">allow_internal_fallback</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">resolve_sparse_lu_provider</span><span class="p">(</span><span class="n">solver_type</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No EMT sparse solver backend provider available for </span><span class="si">{</span><span class="n">solver_type</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+        <span class="n">provider</span><span class="p">,</span> <span class="n">reason</span> <span class="o">=</span> <span class="n">get_sparse_lu_provider_status</span><span class="p">(</span><span class="n">solver_type</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">provider</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sparse LU solver </span><span class="si">{</span><span class="n">solver_type</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2"> is unavailable: </span><span class="si">{</span><span class="n">reason</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">provider</span></div>
 
 </pre></div>
 

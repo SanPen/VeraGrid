@@ -7,6 +7,94 @@ parameters of the network elements, mainly their `mttf` and `mttr`.
 At a high level, the study repeatedly samples device availability trajectories over the selected time horizon, applies
 those outages to the network, and accumulates reliability indicators from the resulting states.
 
+---
+
+## 0. Zero-to-Hero Guide: Reliability Study in VeraGrid
+
+This guide bridges probabilistic power-system reliability theory and VeraGrid's Monte Carlo reliability driver, metrics, and convergence diagnostics.
+
+### 0.1 Academic & Physical Foundations
+
+#### Level 1 — Intuition: Why Probabilistic Reliability Assessment Matters
+Deterministic $N-1$ checks test whether a grid survives specific individual outages, but they cannot quantify *how often*, *for how long*, or *how severely* customers will lose supply over a planning period. Probabilistic reliability assessment combines stochastic component failure/repair behavior with time-varying demand to estimate expected unserved energy and customer continuity indices.
+
+#### Level 2 — Monte Carlo Reliability & Customer Continuity Indices
+Each repairable asset (generator, battery, or branch) is characterized by its Mean Time To Failure ($\text{mttf}$) and Mean Time To Repair ($\text{mttr}$), which govern its sampled availability trajectory across the study horizon. Over $n_{\text{sim}}$ Monte Carlo samples, VeraGrid accumulates adequacy metrics—Loss of Load Expectation ($\text{LOLE}$), Energy Not Supplied ($\text{ENS}$), Loss of Load Frequency ($\text{LOLF}$), $\text{LOLET}$, and $\text{LOLFT}$—together with bus-level customer continuity indices computed from connected load `n_customers`:
+
+$$
+\text{SAIDI} = \frac{\text{Total Customer Interruption Hours}}{\text{Total Customers}}, \qquad \text{SAIFI} = \frac{\text{Total Customer Interruptions}}{\text{Total Customers}}, \qquad \text{CAIDI} = \frac{\text{SAIDI}}{\text{SAIFI}}
+$$
+
+Note the distinction across the eight reported metrics:
+- **Adequacy & grid interruption metrics**: `ENS` (total unserved demand energy), `LOLE` (hours with unmet demand), `LOLF` (interruption events with unmet demand), `LOLET` (total hours with failures, regardless of unmet demand), and `LOLFT` (total failure events, regardless of unmet demand).
+- **Customer continuity metrics**: `SAIDI` (average interruption duration per customer), `SAIFI` (average interruption frequency per customer), and `CAIDI` (average duration per customer interruption).
+
+#### Level 3 — VeraGrid Implementation & Solver Options
+`ReliabilityStudyDriver` executes `n_sim` Monte Carlo samples under `pf_options` (`PowerFlowOptions`) and one of two `ReliabilityMode` modes:
+- `ReliabilityMode.GenerationAdequacy`: Evaluates whether available generation and storage cover the demand profile over time (reporting `LOLE`).
+- `ReliabilityMode.GridMetrics`: Evaluates network outages, islanding, `ENS`, interruption counts, and customer continuity indices (`SAIDI`, `SAIFI`, `CAIDI`) using bus totals summed from each connected load's `n_customers`.
+- **Results (`ReliabilityResults`)**: Stores sample-by-sample convergence arrays (`LOLE_evolution`, `ENS_evolution`, `LOLF_evolution`, `LOLET_evolution`, `LOLFT_evolution`, `SAIDI_evolution`, `SAIFI_evolution`, `CAIDI_evolution`) and exposes tabular/plotting models via `results.mdl(...)` for `ResultTypes.ReliabilityLOLEResults`, `ReliabilityENSResults`, `ReliabilityLOLFResults`, `ReliabilityLOLETResults`, `ReliabilityLOLFTResults`, `ReliabilitySAIDIResults`, `ReliabilitySAIFIResults`, and `ReliabilityCAIDIResults`.
+
+#### Level 4 — Interpretation & Common Pitfalls
+- **Horizon Interpretation**: Metrics apply to the simulated time-series horizon; only interpret them as annual values if the input time series covers a full year.
+- **Sample Convergence**: Noisy `*_evolution` curves indicate `n_sim` is too small—increase `n_sim` until the running estimates flatten before comparing planning alternatives.
+- **Joint Metric Reading**: High `LOLF` with moderate `LOLE` indicates frequent short interruptions; high `CAIDI` indicates long restoration times per event; identical `ENS` can yield very different `SAIDI`/`SAIFI` depending on `n_customers` distribution across buses.
+
+---
+
+### 0.2 Step-by-Step Practical Guide
+
+#### Step 1 — Required Inputs Checklist
+1. **Time-Series Horizon**: A `MultiCircuit` grid with time-series profiles covering the desired study period (e.g., one year for annual indices).
+2. **Component Reliability Data**: Realistic `mttf` and `mttr` values populated on generators, batteries, and branches.
+3. **Customer Counts**: `n_customers` populated on loads whenever `SAIDI`, `SAIFI`, and `CAIDI` are required.
+
+#### Step 2 — Path A: Study Configuration Workflow
+1. **Populate Asset Data**: Verify `mttf`, `mttr`, and load `n_customers` across your `MultiCircuit` model.
+2. **Select Mode & Sample Budget**: Choose `ReliabilityMode.GenerationAdequacy` (resource adequacy) or `ReliabilityMode.GridMetrics` (full network + customer indices) and set `n_sim` large enough for convergence.
+3. **Run & Verify Convergence**: Execute `ReliabilityStudyDriver` and plot the `*_evolution` series (e.g., via `table.plot()`) to confirm Monte Carlo stabilization.
+
+#### Step 3 — Path B: Python API Snippet
+```python
+import VeraGridEngine as vg
+from matplotlib import pyplot as plt
+
+# 1. Load grid with time series, mttf/mttr, and load n_customers
+grid = vg.open_file("my_grid.veragrid")
+
+# 2. Configure and run ReliabilityStudyDriver
+drv = vg.ReliabilityStudyDriver(
+    grid=grid,
+    pf_options=vg.PowerFlowOptions(),
+    reliability_mode=vg.ReliabilityMode.GridMetrics,
+    n_sim=1000,
+)
+drv.run()
+
+# 3. Inspect final converged estimates and tabular/plot outputs
+results = drv.results
+print("LOLE:", results.LOLE_evolution[-1])
+print("ENS:", results.ENS_evolution[-1])
+print("SAIDI:", results.SAIDI_evolution[-1])
+print("SAIFI:", results.SAIFI_evolution[-1])
+print("CAIDI:", results.CAIDI_evolution[-1])
+
+table = results.mdl(vg.ResultTypes.ReliabilitySAIDIResults)
+print(table.get_data_frame())
+table.plot()
+plt.show()
+```
+
+#### Step 4 — Result Interpretation & Diagnostics
+| Observation | Likely Cause | Recommended Action |
+| :--- | :--- | :--- |
+| **Oscillating `*_evolution` tail** | Monte Carlo variance still high at current `n_sim` | Increase `n_sim` until the evolution curve stabilizes. |
+| **`SAIDI` / `SAIFI` / `CAIDI` are zero** | `n_customers` not populated or running `GenerationAdequacy` | Populate `n_customers` on loads and use `ReliabilityMode.GridMetrics`. |
+| **`LOLET > 0` while `LOLE == 0`** | Failures occur, but remaining capacity still serves all load | Expected in well-redundant grids; compare `LOLET` vs. `LOLE` to measure margin. |
+| **Unexpectedly low annual `ENS`** | Input time series covers less than 8,760 hours | Verify time-series length before interpreting indices as yearly totals. |
+
+---
+
 ## What The Study Evaluates
 
 VeraGrid currently exposes two reliability modes:

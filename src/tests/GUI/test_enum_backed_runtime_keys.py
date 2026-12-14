@@ -5,13 +5,15 @@
 from __future__ import annotations
 
 from PySide6 import QtCore, QtGui
+import numpy as np
 
-import VeraGrid.Gui.gui_functions as gf
-from VeraGrid.Gui.Main.SubClasses.io import get_session_tree_icon_map
+from VeraGrid.Gui.Icons.icon_associations import DEV_ICONS_DICT, SIMULATION_ICONS_DICT, CATEGORY_ICONS_DICT
+from VeraGrid.Gui.Main.VeraGridMain import get_session_tree_icon_map, VeraGridMainGUI
 from VeraGrid.Session.session import SimulationSession
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Simulations.driver_template import DriverTemplate
 from VeraGridEngine.Simulations.results_template import ResultsTemplate
+from VeraGridEngine.Simulations.ShortCircuitStudies.short_circuit_results import ShortCircuitResults
 from VeraGridEngine.enumerations import DeviceType, ResultTypes, SimulationTypes, StudyResultsType
 
 
@@ -79,6 +81,40 @@ def test_results_template_runtime_result_keys_are_enums() -> None:
     assert ResultTypes.BusVoltageModule.value not in results_dict
 
 
+def test_short_circuit_result_groups_keep_selectable_leaves(qt_app: object) -> None:
+    """Keep bus and branch groups with selectable sequence and phase leaves.
+
+    :param qt_app: Shared Qt application.
+    :return: None.
+    """
+    empty_names: np.ndarray = np.array([], dtype=str)
+    results: ShortCircuitResults = ShortCircuitResults(n=0, m=0, nsc=0, n_hvdc=0, n_vsc=0,
+        sc_names=empty_names, bus_names=empty_names, branch_names=empty_names, hvdc_names=empty_names,
+        vsc_names=empty_names, bus_types=np.array([], dtype=int))
+    groups = results.get_results_type_tree()
+    assert set(groups) == {ResultTypes.BusResults, ResultTypes.BranchResults}
+    for subgroups in groups.values():
+        assert set(subgroups) == {ResultTypes.SequenceResults, ResultTypes.PhaseResults}
+    assert ResultTypes.BusShortCircuitCurrentModule in groups[ResultTypes.BusResults][ResultTypes.SequenceResults]
+    assert ResultTypes.BusShortCircuitCurrentModule in groups[ResultTypes.BusResults][ResultTypes.PhaseResults]
+    assert ResultTypes.BusVoltageModule0 in groups[ResultTypes.BusResults][ResultTypes.SequenceResults]
+    assert ResultTypes.BusVoltageModuleABC in groups[ResultTypes.BusResults][ResultTypes.PhaseResults]
+    assert ResultTypes.BranchActivePowerFrom1 in groups[ResultTypes.BranchResults][ResultTypes.SequenceResults]
+    assert ResultTypes.BranchActivePowerFromA in groups[ResultTypes.BranchResults][ResultTypes.PhaseResults]
+    leaves: list[ResultTypes] = [item for subgroups in groups.values() for group in subgroups.values() for item in group]
+    assert len(set(leaves)) == 91
+    assert set(results.get_results_type_dict()) == set(leaves)
+    assert set(results.get_name_to_results_type_dict().values()) == set(leaves)
+    assert results.get_name_tree()['Bus']['Sequences'][0] == ResultTypes.BusVoltageModule0.value
+    gui: VeraGridMainGUI = VeraGridMainGUI()
+    root: QtGui.QStandardItem = QtGui.QStandardItem()
+    gui.fill_results_tree_model_item(root, groups)
+    assert [root.child(i).text() for i in range(root.rowCount())] == ['Bus', 'Branch']
+    assert [root.child(0).child(i).text() for i in range(2)] == ['Sequences', 'Phases']
+    assert root.child(0).child(0).child(0).data(QtCore.Qt.ItemDataRole.UserRole) == ResultTypes.BusVoltageModule0
+    gui.close()
+
+
 def test_session_keeps_typed_driver_lookup_and_legacy_name_lookup() -> None:
     """
     Verify typed session lookup works while legacy name lookup remains available.
@@ -115,15 +151,26 @@ def test_tree_items_can_translate_labels_without_losing_enum_payloads() -> None:
     assert study_item.data(QtCore.Qt.ItemDataRole.UserRole) is SimulationTypes.PowerFlow_run
 
 
+def test_device_icons_keep_enum_and_category_keys_separate() -> None:
+    """Look up devices by enum and keep category icons independent.
+
+    :return: None.
+    """
+    assert all(isinstance(device_type, DeviceType) for device_type in DEV_ICONS_DICT)
+    assert DEV_ICONS_DICT[DeviceType.SubstationDevice] == ':/Icons/icons/substation.png'
+    assert CATEGORY_ICONS_DICT.get('Substation', None) == ':/Icons/icons/bus_icon.png'
+    assert CATEGORY_ICONS_DICT.get('Unknown category', None) is None
+
+
 def test_simulation_tree_icons_support_enum_keys_for_translated_result_tree() -> None:
     """
     Verify live results tree icon lookup does not require display strings.
 
     :return: None.
     """
-    icons: dict[SimulationTypes, str] = gf.get_simulation_tree_icons()
+    icons: dict[SimulationTypes, str] = SIMULATION_ICONS_DICT
 
-    assert icons.get(SimulationTypes.PowerFlow_run, None) == ':/Icons/icons/pf'
+    assert icons.get(SimulationTypes.PowerFlow_run, None) == ':/Icons/icons/pf.png'
     assert SimulationTypes.PowerFlow_run.value not in icons
 
 
@@ -142,5 +189,5 @@ def test_persisted_session_tree_icon_map_converts_string_study_names() -> None:
 
     icon_map: dict[str, str] = get_session_tree_icon_map(session_data_dict=session_data_dict)
 
-    assert icon_map[SimulationTypes.PowerFlow_run.value] == ':/Icons/icons/pf'
+    assert icon_map[SimulationTypes.PowerFlow_run.value] == ':/Icons/icons/pf.png'
     assert "unknown study" not in icon_map

@@ -4,6 +4,14 @@
 # SPDX-License-Identifier: MPL-2.0
 """Check import-owned metadata without runtime contract synchronization."""
 
+from VeraGridEngine.IO.dgs.devices.dgs_circuit import DgsCircuit
+from VeraGridEngine.IO.dgs.parser.core.dgs_import_metadata import DgsImportMetadata, assign_import_template, get_import_field, set_import_field
+from VeraGridEngine.IO.dgs.parser.dynamics.dyn_dgs_parser import DynDgsParser
+from VeraGridEngine.IO.dgs.parser.dynamics.models.dynamic_model_import import DynamicModelImport
+from VeraGridEngine.IO.dgs.parser.equipment.dgs_complete_injection import build_complete_injection_template
+
+
+
 from pathlib import Path
 
 import pytest
@@ -12,24 +20,24 @@ from VeraGridEngine.Utils.Symbolic.symbolic_io import duplicate_block
 from VeraGridEngine.Devices.Branches.transformer import Transformer2W
 from VeraGridEngine.Templates.Rms.transformers.transformer_rms_template import get_ideal_transformer2w_rms
 from VeraGridEngine.Devices.Branches.line import Line
+from VeraGridEngine.Devices.Branches.switch import Switch
 from VeraGridEngine.Templates.Rms.line.line_rms_template import get_line_rms_template
 from VeraGridEngine.Devices.Substation.bus import Bus
 from VeraGridEngine.Devices.Injections.generator import Generator
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
+from VeraGridEngine.Devices.Dynamic.static_parameter_mapping_unified import (
+    assign_static_api_object_mapping_for_device,
+)
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
-from VeraGridEngine.IO.dgs.dgs_complete_injection import build_complete_injection_template
-from VeraGridEngine.IO.dgs.dgs_circuit import DgsCircuit
-from VeraGridEngine.IO.dgs.dgs_objects import ElmSind
-from VeraGridEngine.IO.dgs.dgs_import_metadata import (
-    DgsImportMetadata,
-    assign_import_template,
-    get_import_field,
-    set_import_field,
-)
+
+
+import VeraGridEngine.IO.dgs.devices as dgs_dev
+
 from VeraGridEngine.IO.dgs.dgs_to_veragrid import dgs_to_circuit
-from VeraGridEngine.IO.dgs.dyn_dgs_parser import DynDgsParser
-from VeraGridEngine.IO.dgs.dynamic_models.dynamic_model_import import DynamicModelImport
+
+
+from VeraGridEngine.IO.file_open import FileOpen, FileOpenOptions
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Var
 from VeraGridEngine.basic_structures import Logger
@@ -39,6 +47,7 @@ from VeraGridEngine.enumerations import (
     VarPowerFlowReferenceType,
     ParamPowerFlowReferenceType,
     DgsImportField,
+    LogSeverity,
 )
 
 
@@ -200,7 +209,7 @@ def test_logical_actuators_modify_installed_models_with_one_shared_controller(ex
     source: DgsCircuit = DgsCircuit()
     source.parse_dgs(str(fixture))
     if not export_resistance:
-        source_branch: ElmSind
+        source_branch: dgs_dev.ElmSind
         for source_branch in source.elmsinds:
             source_branch.initial_resistance_column_declared = False
     else:
@@ -340,3 +349,187 @@ def test_complete_injection_normal_assignment_preserves_internal_connections() -
     assert dc_model.in_vars[1] is model.external_mapping[VarPowerFlowReferenceType.Q]
     assert dc_model.in_vars[2].uid == model.external_mapping[VarPowerFlowReferenceType.Vm].uid
     assert dc_model.in_vars[0].uid != previous_model.external_mapping[VarPowerFlowReferenceType.P].uid
+
+
+@pytest.mark.parametrize("dynamic", (False, True))
+def test_dgs_file_open_skips_unrepresentable_equipment_and_reports_warnings(
+        tmp_path: Path, dynamic: bool) -> None:
+    """Open a mixed export and retain valid devices after rejected native rows.
+
+    :param tmp_path: Temporary export directory.
+    :param dynamic: Whether to import RMS models with the static network.
+    :return: None.
+    """
+    # Missing DC parameters reproduce the T4 export; later complete equipment
+    # proves that omission is local to one row rather than its entire class.
+    export: str = (
+        "$$ElmTerm;FID(a:40);loc_name(a:80);uknom(r);systype(i)\n"
+        "DC1;Positive;100;1\n"
+        "DC2;Negative;100;1\n"
+        "$$ElmDcibi;FID(a:40);loc_name(a:80);Inom(r);isetp(r);Gi(r);Ci(r)\n"
+        "missing_source;Missing source parameters;58695.65;;;\n"
+        "unsupported_source;Nonideal source;1000;1;0.1;0\n"
+        "orphan_source;Disconnected source;1000;1;0;0\n"
+        "valid_source;Supported current source;1000;0.5;0;0\n"
+        "$$ElmValve;FID(a:40);loc_name(a:80);Ron(r);swtch(i);iblock(i);igate(i);"
+        "iopt_apdiode(i);iopt_snubber(i);Goff(r);Gp(r);inom(r)\n"
+        "missing_valve;Missing valve parameters;0;;;;;;;;\n"
+        "valid_valve;Supported blocked valve;0;2;1;0;0;0;0;0;1000\n"
+        "$$ElmScap;FID(a:40);loc_name(a:80);ccap(r);gcap(r);nphases(i);ucn(r);Curn(r)\n"
+        "unsupported_capacitor;Unsupported capacitor leakage;1;0.1;1;100;1\n"
+        "valid_capacitor;Supported capacitor;1;0;1;100;1\n"
+        "$$StaCubic;FID(a:40);fold_id(p);obj_id(p);obj_bus(i)\n"
+        "S1;DC1;valid_source;0\nS2;DC2;valid_source;1\n"
+        "V1;DC1;valid_valve;0\nV2;DC2;valid_valve;1\n"
+        "C1;DC1;unsupported_capacitor;0\nC2;DC2;unsupported_capacitor;1\n"
+        "C3;DC1;valid_capacitor;0\nC4;DC2;valid_capacitor;1\n"
+    )
+    path: Path = tmp_path / "mixed_equipment.dgs"
+    path.write_text(export, encoding="utf-8")
+    options: FileOpenOptions = FileOpenOptions(
+        dgs_use_dynamic_information=dynamic,
+        dgs_dynamic_simulation_mode=DynamicSimulationMode.RMS,
+    )
+    reader: FileOpen = FileOpen(file_name=str(path), options=options)
+    grid: MultiCircuit | None = reader.open()
+
+    # The same FileOpen logger displayed by the GUI identifies each omitted
+    # source and its reason, while supported devices keep their physical data.
+    assert grid is not None
+    assert set(bus.idtag for bus in grid.buses) == set(("DC1", "DC2"))
+    assert set(device.idtag for device in grid.current_injections) == set(("valid_source:1", "valid_source:2"))
+    assert sorted(device.Ir for device in grid.current_injections) == [-50.0, 50.0]
+    if dynamic:
+        # Both terminals must bind their own bus voltage and obtain their
+        # signed current from the same static device used by the power flow.
+        for injection in grid.current_injections:
+            model: Block = injection.rms_model
+            voltage: Var | None = model.external_mapping[VarPowerFlowReferenceType.Vdc]
+            bus_voltage: Var | None = injection.bus.rms_model.external_mapping[VarPowerFlowReferenceType.Vdc]
+            assert voltage is not None and bus_voltage is not None
+            assert voltage.uid == bus_voltage.uid
+            assert VarPowerFlowReferenceType.P in model.external_mapping
+            assert VarPowerFlowReferenceType.Q not in model.external_mapping
+            parameters: dict[Var, Const] = dict()
+            assign_static_api_object_mapping_for_device(
+                grid=grid, device=injection, mdl=model, problem_mapping=parameters,
+            )
+            current: Var = model.children[0].api_obj_mapping[ParamPowerFlowReferenceType.current_injection_ir_pu]
+            assert parameters[current].value == injection.Ir / grid.Sbase
+
+        # A capacitor is open in the load flow and still exchanges power with
+        # both connected poles during RMS charging.
+        capacitor: Switch = next(device for device in grid.get_switches() if device.idtag == "valid_capacitor")
+        capacitor_model: Block = capacitor.rms_model
+        terminal_vars: dict[VarPowerFlowReferenceType, Var | None] = capacitor_model.external_mapping
+        from_voltage: Var = terminal_vars[VarPowerFlowReferenceType.Vmf]
+        to_voltage: Var = terminal_vars[VarPowerFlowReferenceType.Vmt]
+        charging_current: Var = terminal_vars[VarPowerFlowReferenceType.If_dc]
+        power_from: Var = terminal_vars[VarPowerFlowReferenceType.Pf]
+        power_to: Var = terminal_vars[VarPowerFlowReferenceType.Pt]
+        voltage_span: Var
+        voltage_span, = capacitor_model.state_vars
+        assert from_voltage.uid == capacitor.bus_from.rms_model.external_mapping[VarPowerFlowReferenceType.Vdc].uid
+        assert to_voltage.uid == capacitor.bus_to.rms_model.external_mapping[VarPowerFlowReferenceType.Vdc].uid
+        bindings: dict[int, float] = dict((
+            (from_voltage.uid, 0.9), (to_voltage.uid, -1.1),
+            (voltage_span.uid, 2.0), (charging_current.uid, 0.2),
+            (power_from.uid, 0.18), (power_to.uid, 0.22),
+        ))
+        parameter: Var
+        value: Const
+        for parameter, value in capacitor_model.parameters.items():
+            assert isinstance(value, Const)
+            bindings[parameter.uid] = value.value
+        assert capacitor_model.init_eqs[voltage_span].eval_uid(bindings) == pytest.approx(2.0)
+        assert capacitor_model.state_eqs[0].eval_uid(bindings) == pytest.approx(0.2 * grid.Sbase / 100.0 ** 2)
+        for equation in capacitor_model.algebraic_eqs:
+            assert equation.eval_uid(bindings) == pytest.approx(0.0)
+    else:
+        pass
+    assert set(device.idtag for device in grid.get_switches()) == set(("valid_valve", "valid_capacitor"))
+    assert all(not device.active for device in grid.get_switches())
+    omitted_ids: set[str] = set(entry.value for entry in reader.logger.entries
+                              if entry.severity == LogSeverity.Warning
+                              and entry.msg.startswith("DGS equipment skipped:"))
+    assert omitted_ids == set(("missing_source", "unsupported_source", "orphan_source",
+                              "missing_valve", "unsupported_capacitor"))
+    assert all(entry.device and entry.device_class and len(entry.msg) > len("DGS equipment skipped:")
+               for entry in reader.logger.entries if entry.value in omitted_ids)
+
+
+@pytest.mark.parametrize("dynamic", (False, True))
+@pytest.mark.parametrize("steps", (1, 3))
+def test_dgs_file_open_skips_shunts_without_electrical_data(
+        tmp_path: Path, dynamic: bool, steps: int) -> None:
+    """Keep a valid shunt after a connected RLC shunt with no electrical data.
+
+    :param tmp_path: Temporary export directory.
+    :param dynamic: Whether to import RMS information.
+    :param steps: Maximum number of bank steps, or one for a fixed shunt.
+    :return: None.
+    """
+    # The first row omits R/L/C data and legacy tuning/rating columns. The
+    # second row has a known capacitor admittance and must still be imported.
+    export: str = (
+        "$$ElmTerm;FID(a:40);loc_name(a:80);uknom(r);systype(i)\n"
+        "AC;AC terminal;100;0\n"
+        "$$ElmShnt;FID(a:40);loc_name(a:80);shtype(i);ncapx(i);ncapa(i);ushnm(r);ccap(r);ctech(i)\n"
+        f"missing_shunt;Missing RLC data;0;{steps};1;100;;1\n"
+        f"valid_shunt;Supported capacitor;2;{steps};1;100;10;1\n"
+        "$$StaCubic;FID(a:40);fold_id(p);obj_id(p);obj_bus(i)\n"
+        "S1;AC;missing_shunt;0\nS2;AC;valid_shunt;0\n"
+    )
+    path: Path = tmp_path / "incomplete_shunts.dgs"
+    path.write_text(export, encoding="utf-8")
+    reader: FileOpen = FileOpen(file_name=str(path), options=FileOpenOptions(
+        dgs_use_dynamic_information=dynamic,
+        dgs_dynamic_simulation_mode=DynamicSimulationMode.RMS,
+    ))
+    grid: MultiCircuit | None = reader.open()
+    assert grid is not None
+    assert set(device.idtag for device in grid.get_shunt_like_devices()) == set(("valid_shunt",))
+    assert all(device.B > 0.0 for device in grid.get_shunt_like_devices())
+    assert any(entry.severity == LogSeverity.Warning and entry.device_class == "ElmShnt"
+               and entry.value == "missing_shunt" and entry.msg.startswith("DGS equipment skipped:")
+               for entry in reader.logger.entries)
+
+
+@pytest.mark.parametrize("dynamic", (False, True))
+@pytest.mark.parametrize("as_vsc", (False, True))
+def test_dgs_file_open_skips_disconnected_svcs(
+        tmp_path: Path, dynamic: bool, as_vsc: bool) -> None:
+    """Import a later connected SVC after rejecting an unresolved terminal.
+
+    :param tmp_path: Temporary export directory.
+    :param dynamic: Whether to import RMS information.
+    :param as_vsc: Whether to use the optional VSC representation.
+    :return: None.
+    """
+    # Exercise both SVC representations through the GUI's file-open entry point.
+    export: str = (
+        "$$ElmTerm;FID(a:40);loc_name(a:80);uknom(r);systype(i)\n"
+        "AC;AC terminal;100;0\n"
+        "$$ElmSvs;FID(a:40);loc_name(a:80);i_ctrl(i);usetp(r);qmin(r);qmax(r);tcrmax(r)\n"
+        "missing_svc;Disconnected SVC;0;1;-10;10;10\n"
+        "valid_svc;Supported SVC;0;1;-10;10;10\n"
+        "$$StaCubic;FID(a:40);fold_id(p);obj_id(p);obj_bus(i)\n"
+        "S1;AC;valid_svc;0\n"
+    )
+    path: Path = tmp_path / "incomplete_svcs.dgs"
+    path.write_text(export, encoding="utf-8")
+    reader: FileOpen = FileOpen(file_name=str(path), options=FileOpenOptions(
+        dgs_use_vsc_for_injections=as_vsc,
+        dgs_use_dynamic_information=dynamic,
+        dgs_dynamic_simulation_mode=DynamicSimulationMode.RMS,
+    ))
+    grid: MultiCircuit | None = reader.open()
+    assert grid is not None
+    if as_vsc:
+        assert len(grid.vsc_devices) == 1
+        assert grid.vsc_devices[0].name == "Supported SVC"
+    else:
+        assert set(device.idtag for device in grid.controllable_shunts) == set(("valid_svc",))
+    assert any(entry.severity == LogSeverity.Warning and entry.device_class == "ElmSvs"
+               and entry.value == "missing_svc" and entry.msg.startswith("DGS equipment skipped:")
+               for entry in reader.logger.entries)

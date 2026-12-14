@@ -10,9 +10,191 @@ import numpy as np
 import pytest
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.governors.ggov1 import (
-    GovernorDroopFeedback, FuelFlowCharacteristic, TrackedGovernorParameters, build_ggov1_template)
+    GovernorDroopFeedback, FuelFlowCharacteristic, TrackedGovernorParameters, build_ggov1_template,
+    bind_ggov1_acceleration_samples)
+from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
 from VeraGridEngine.Utils.Symbolic.block import Block
+from VeraGridEngine.Utils.Symbolic.jit_compiler import ProceduralExpressionCompiler
+from VeraGridEngine.Utils.Symbolic.explicit_initialization_symbolic import build_explicit_init_graph
+from VeraGridEngine.Utils.Symbolic.symbolic import Const, Var
+from VeraGridEngine.Utils.procedural_logic import (
+    BlockProceduralLogicUpdater, ProceduralExpressionMode, SampledValueLogic, TimeDelayLogic,
+    build_boundary_updater_from_block, sampled_value)
+from tests.DynamicCatalog._catalog_functional_support import FunctionalRuntimeProblem
 from tests.RMS.test_native_turbine_governors import initialized_values, evaluate_controller, linearized_response
+
+
+class TrialRuntimeProblem(FunctionalRuntimeProblem):
+    """Provide the normal procedural compiler to the functional runtime fixture."""
+
+    __slots__ = ('compiler',)
+
+    def __init__(self, block: Block, global_time: Var) -> None:
+        """Bind the fixture's variables to a problem-local expression compiler.
+
+        :param block: Controller block.
+        :param global_time: Global target-time variable.
+        :return: None.
+        """
+        super().__init__(block, global_time)
+        self.compiler: ProceduralExpressionCompiler = ProceduralExpressionCompiler(
+            state_map=self.uid2idx_vars, runtime_map=self.uid2idx_event_params,
+            constant_map=self.uid2idx_params, constant_values=self.get_parameters_values(),
+            global_time_uid=global_time.uid)
+
+    def get_procedural_expression_compiler(self) -> ProceduralExpressionCompiler:
+        """Return the compiler bound to this fixture's variable indices.
+
+        :return: Problem-local procedural compiler.
+        """
+        return self.compiler
+
+
+@pytest.mark.parametrize('mode', tuple(ProceduralExpressionMode))
+@pytest.mark.parametrize('dispatcher', (False, True))
+def test_trial_interval_sampling_recomputes_after_retry(mode: ProceduralExpressionMode, dispatcher: bool) -> None:
+    """The trial interval must be recomputed against the accepted boundary on retry.
+
+    :param mode: Runtime expression evaluator.
+    :param dispatcher: Exercise the boundary updater, including its fused compiled path.
+    :return: None.
+    """
+    vf: VarFactory = VarFactory()
+    control: ControlRealization = ControlRealization(vf, 'trial')
+    interval: Var = vf.add_var('TrialInterval_trial')
+    control.block.mode_dict[interval] = Const(0.)
+    previous_fuel: Var = vf.add_var('PreviousFuel_trial')
+    control.block.mode_dict[previous_fuel] = Const(.6)
+    selected: Var = control.algebraic('SelectedFuel', Const(.6), Const(.6))
+    global_time: Var = vf.add_var('glob_time')
+    accepted_time: Var = vf.add_var('time')
+    logic: SampledValueLogic = sampled_value(interval, global_time - accepted_time, name='TrialInterval')
+    fuel_logic: SampledValueLogic = sampled_value(previous_fuel, selected, name='PreviousFuel')
+    control.block.procedural_logic.append(logic)
+    control.block.procedural_logic.append(fuel_logic)
+    problem: TrialRuntimeProblem = TrialRuntimeProblem(control.block, global_time)
+    values: np.ndarray = np.zeros(len(problem.uid2idx_vars))
+    values[problem.uid2idx_vars[selected.uid]] = .6
+    parameters: np.ndarray = np.zeros(len(problem.uid2idx_event_params))
+    if dispatcher:
+        updater: BlockProceduralLogicUpdater = BlockProceduralLogicUpdater(problem, [logic, fuel_logic], expression_mode=mode)
+        updater.get_next_forced_event_time(1., 1.1)
+        updater.update(1.1, values, parameters)
+    else:
+        logic.bind(problem, expression_mode=mode)
+        fuel_logic.bind(problem, expression_mode=mode)
+        logic.get_next_forced_event_time(1., 1.1)
+        logic.update(1.1, values, parameters)
+        fuel_logic.update(1.1, values, parameters)
+    assert parameters[logic.output_idx] == pytest.approx(.1)
+    assert parameters[fuel_logic.output_idx] == pytest.approx(.6)
+    if dispatcher:
+        updater.get_next_forced_event_time(1., 1.04)
+        updater.update(1.04, values, parameters)
+    else:
+        logic.get_next_forced_event_time(1., 1.04)
+        logic.update(1.04, values, parameters)
+        fuel_logic.update(1.04, values, parameters)
+    assert parameters[logic.output_idx] == pytest.approx(.04)
+    assert parameters[fuel_logic.output_idx] == pytest.approx(.6)
+
+
+def test_acceleration_override_uses_previous_command_and_trial_interval() -> None:
+    """The acceleration ceiling follows the previous command and filtered speed.
+
+    :return: None.
+    """
+    block: Block = build_ggov1_template(VarFactory(), 'acceleration', TrackedGovernorParameters(
+        acceleration=(10., .1, .01), load_gains=(0., 0.))).block
+    values: dict[int, float] = initialized_values(block)
+    states: np.ndarray = np.asarray([values[variable.uid] for variable in block.state_vars])
+    values[block.in_vars[2].uid] = 1.
+    values[block.in_vars[4].uid] = .6
+    values[block.in_vars[5].uid] = .01
+    block.out_vars[0] = block.out_vars[2]
+    assert evaluate_controller(block, values, states, 1.02)[1] == pytest.approx(.581)
+    assert evaluate_controller(block, values, states, 1.)[1] == pytest.approx(.601)
+
+
+def test_acceleration_sample_bindings_initialize_without_clock_dependencies() -> None:
+    """The selected fuel and both trial inputs initialize on the same operating point.
+
+    :return: None.
+    """
+    vf: VarFactory = VarFactory()
+    block: Block = build_ggov1_template(vf, 'acceleration', TrackedGovernorParameters(
+        acceleration=(10., .1, .01), load_gains=(0., 0.))).block
+    bind_ggov1_acceleration_samples(block, vf)
+    init_vars, dependencies, topological_order, init_events = build_explicit_init_graph(mdl=block)
+    interval: Var = next(variable for variable in block.mode_dict if variable.name.startswith('TrialIntervalSeconds_'))
+    previous: Var = next(variable for variable in block.mode_dict if variable.name.startswith('PreviousSelectedFuelPu_'))
+    assert isinstance(init_vars[interval], Const)
+    assert init_vars[interval].value == 0.
+    assert dependencies[previous] == [block.out_vars[2]]
+    assert topological_order.index(block.out_vars[2]) < topological_order.index(previous)
+
+
+@pytest.mark.parametrize('mode', tuple(ProceduralExpressionMode))
+def test_acceleration_samples_survive_reconstruction_and_retry(mode: ProceduralExpressionMode) -> None:
+    """Reconstructed runtime logic samples only the supplied accepted command.
+
+    :param mode: Runtime expression evaluator.
+    :return: None.
+    """
+    vf: VarFactory = VarFactory()
+    block: Block = build_ggov1_template(vf, 'acceleration', TrackedGovernorParameters(
+        acceleration=(10., .1, .01), load_gains=(0., 0.))).block
+    bind_ggov1_acceleration_samples(block, vf)
+    problem: TrialRuntimeProblem = TrialRuntimeProblem(block, vf.add_var('glob_time'))
+    updater: BlockProceduralLogicUpdater | None = build_boundary_updater_from_block(problem, expression_mode=mode)
+    assert updater is not None
+    values: np.ndarray = np.zeros(len(problem.uid2idx_vars))
+    parameters: np.ndarray = np.zeros(len(problem.uid2idx_event_params))
+    previous: Var = next(variable for variable in block.mode_dict if variable.name.startswith('PreviousSelectedFuelPu_'))
+    interval: Var = next(variable for variable in block.mode_dict if variable.name.startswith('TrialIntervalSeconds_'))
+    values[problem.uid2idx_vars[block.out_vars[2].uid]] = .42
+    updater.get_next_forced_event_time(2., 2.02)
+    updater.update(2.02, values, parameters)
+    assert parameters[problem.uid2idx_event_params[previous.uid]] == pytest.approx(.42)
+    assert parameters[problem.uid2idx_event_params[interval.uid]] == pytest.approx(.02)
+    updater.get_next_forced_event_time(2., 2.005)
+    updater.update(2.005, values, parameters)
+    assert parameters[problem.uid2idx_event_params[previous.uid]] == pytest.approx(.42)
+    assert parameters[problem.uid2idx_event_params[interval.uid]] == pytest.approx(.005)
+    values[problem.uid2idx_vars[block.out_vars[2].uid]] = .39
+    updater.prepare_internal_trial(2.005, 2.01, values, parameters)
+    assert parameters[problem.uid2idx_event_params[previous.uid]] == pytest.approx(.39)
+    assert parameters[problem.uid2idx_event_params[interval.uid]] == pytest.approx(.005)
+
+
+@pytest.mark.parametrize('mode', tuple(ProceduralExpressionMode))
+def test_fuel_transport_delay_preserves_accepted_history(mode: ProceduralExpressionMode) -> None:
+    """Apply fuel changes to turbine power only after the configured delay.
+
+    :param mode: Runtime expression evaluator.
+    :return: None.
+    """
+    vf: VarFactory = VarFactory()
+    block: Block = build_ggov1_template(vf, 'delayed', TrackedGovernorParameters(transport_delay=.025)).block
+    values: dict[int, float] = initialized_values(block)
+    problem: FunctionalRuntimeProblem = FunctionalRuntimeProblem(block, vf.add_var('time'))
+    state: np.ndarray = np.zeros(len(problem.uid2idx_vars))
+    parameters: np.ndarray = np.zeros(len(problem.uid2idx_event_params))
+    for uid, index in problem.uid2idx_vars.items():
+        state[index] = values.get(uid, 0.)
+    for uid, index in problem.uid2idx_event_params.items():
+        parameters[index] = values[uid]
+    logic: TimeDelayLogic = block.procedural_logic[0]
+    assert isinstance(logic, TimeDelayLogic)
+    logic.bind(problem, expression_mode=mode)
+    logic.update(0., state, parameters)
+    assert parameters[logic.output_idx] == pytest.approx(.5)
+    torque: Var = next(variable for variable in block.algebraic_vars if variable.name.startswith('UndelayedTorquePu_'))
+    state[problem.uid2idx_vars[torque.uid]] = .7
+    logic.update(.1, state, parameters)
+    assert parameters[logic.output_idx] == pytest.approx(.5)
+    logic.update(.13, state, parameters)
+    assert parameters[logic.output_idx] == pytest.approx(.7)
 
 
 @pytest.mark.parametrize('feedback', tuple(GovernorDroopFeedback))

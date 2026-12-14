@@ -17,7 +17,7 @@ from VeraGridEngine.Simulations.StateEstimation.state_estimation import (solve_s
 from VeraGridEngine.Simulations.StateEstimation.state_estimation_inputs import StateEstimationInput
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
-from VeraGridEngine.Simulations.driver_template import DriverTemplate
+from VeraGridEngine.Simulations.driver_template import SimulationDriverTemplate
 from VeraGridEngine.enumerations import SolverType, SimulationTypes
 
 
@@ -222,19 +222,22 @@ class StateEstimationConvergenceReport(ConvergenceReport):
         return self.measurement_profile
 
 
-class StateEstimationDriver(DriverTemplate):
-    __slots__ = ("options",)
+class StateEstimationDriver(SimulationDriverTemplate):
+    __slots__ = ("options", "scn_idx")
 
     name = 'State estimation'
     tpe = SimulationTypes.StateEstimation_run
 
-    def __init__(self, circuit: MultiCircuit, options: StateEstimationOptions | None = None):
+    def __init__(self,
+                 circuit: MultiCircuit,
+                 options: StateEstimationOptions | None = None):
         """
         Constructor
         :param circuit: circuit object
+        :param options: State-estimation options.
         """
 
-        DriverTemplate.__init__(self, grid=circuit)
+        SimulationDriverTemplate.__init__(self, grid=circuit)
 
         self.results: Union[StateEstimationResults, None] = None
 
@@ -321,18 +324,20 @@ class StateEstimationDriver(DriverTemplate):
                                         add_hvdc=False,
                                         add_switch=True)
 
-        nc = compile_numerical_circuit_at(self.grid, logger=self.logger)
+        nc = compile_numerical_circuit_at(self.grid,
+                                          scn_idx=0,
+                                          logger=self.logger)
         self.results = StateEstimationResults(n=n,
                                               m=m,
                                               n_hvdc=nc.nhvdc,
-                                              n_vsc=nc.nvsc,
+                                              n_vsc=nc.nconv,
                                               n_gen=nc.ngen,
                                               n_batt=nc.nbatt,
                                               n_sh=nc.nshunt,
                                               bus_names=nc.bus_data.names,
                                               branch_names=nc.passive_branch_data.names,
                                               hvdc_names=nc.hvdc_data.names,
-                                              vsc_names=nc.vsc_data.names,
+                                              vsc_names=nc.converter_data.names,
                                               gen_names=nc.generator_data.names,
                                               batt_names=nc.battery_data.names,
                                               sh_names=nc.shunt_data.names,
@@ -420,7 +425,8 @@ class StateEstimationDriver(DriverTemplate):
                                        prefer_correct=self.options.prefer_correct,
                                        c_threshold=self.options.c_threshold,
                                        fixed_slack=self.options.fixed_slack,
-                                       logger=self.logger)
+                                       logger=self.logger,
+                                       scn_idx=0)
 
             elif self.options.solver == SolverType.LM:
                 solution = solve_se_lm(nc=island,
@@ -442,7 +448,8 @@ class StateEstimationDriver(DriverTemplate):
                                        prefer_correct=self.options.prefer_correct,
                                        c_threshold=self.options.c_threshold,
                                        fixed_slack=self.options.fixed_slack,
-                                       logger=self.logger)
+                                       logger=self.logger,
+                                       scn_idx=0)
 
             elif self.options.solver == SolverType.GN:
                 solution = solve_se_gauss_newton(nc=island,
@@ -464,7 +471,8 @@ class StateEstimationDriver(DriverTemplate):
                                                  prefer_correct=self.options.prefer_correct,
                                                  c_threshold=self.options.c_threshold,
                                                  fixed_slack=self.options.fixed_slack,
-                                                 logger=self.logger)
+                                                 logger=self.logger,
+                                                 scn_idx=0)
 
             elif self.options.solver == SolverType.Decoupled_LU:
                 solution = decoupled_state_estimation(nc=island,
@@ -486,7 +494,8 @@ class StateEstimationDriver(DriverTemplate):
                                                       prefer_correct=self.options.prefer_correct,
                                                       c_threshold=self.options.c_threshold,
                                                       fixed_slack=self.options.fixed_slack,
-                                                      logger=self.logger)
+                                                      logger=self.logger,
+                                                      scn_idx=0)
             elif SolverType.NoSolver:
                 self.logger.add_info(f"Solver_Type is not defined explicitly to run observability analysis only")
             else:
@@ -521,7 +530,7 @@ class StateEstimationDriver(DriverTemplate):
                     b_idx=island.bus_data.original_idx,
                     br_idx=island.passive_branch_data.original_idx,
                     hvdc_idx=island.hvdc_data.original_idx,
-                    vsc_idx=island.vsc_data.original_idx
+                    vsc_idx=island.converter_data.original_idx
                 )
             # export unobservable buses, bus_contrib and/or measurement profiling to json
 

@@ -17,6 +17,7 @@ Subpackages
    VeraGridEngine.Devices.Injections
    VeraGridEngine.Devices.Parents
    VeraGridEngine.Devices.Profiles
+   VeraGridEngine.Devices.Protection
    VeraGridEngine.Devices.Substation
 
 Submodules

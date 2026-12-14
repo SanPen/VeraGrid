@@ -15,6 +15,10 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.unit_system import SiennaUnitSystem
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
 
 class SiennaTransmissionInterface(SiennaSchemaModel):
     """Expose every declared TransmissionInterface property through fixed slots."""
@@ -43,8 +47,6 @@ def parse_sienna_transmission_interface(data: dict[str, Any]) -> SiennaTransmiss
     :return: Typed TransmissionInterface object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
     return SiennaTransmissionInterface(id=get_required_value(data, 'id', 'TransmissionInterface'), name=get_required_value(data, 'name', 'TransmissionInterface'), available=get_required_value(data, 'available', 'TransmissionInterface'), active_power_flow_limits=parse_sienna_min_max(get_required_value(data, 'active_power_flow_limits', 'TransmissionInterface')), violation_penalty=data.get('violation_penalty', None), direction_mapping=data.get('direction_mapping', None), base_power=get_required_value(data, 'base_power', 'TransmissionInterface'), power_units=parse_sienna_unit_system(get_required_value(data, 'power_units', 'TransmissionInterface')))
 
 def sienna_transmission_interface_to_json(value: SiennaTransmissionInterface) -> dict[str, Any]:
@@ -53,6 +55,4 @@ def sienna_transmission_interface_to_json(value: SiennaTransmissionInterface) ->
     :param value: Typed TransmissionInterface object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
     return {'id': value.id, 'name': value.name, 'available': value.available, 'active_power_flow_limits': sienna_min_max_to_json(value.active_power_flow_limits), 'violation_penalty': value.violation_penalty, 'direction_mapping': value.direction_mapping, 'base_power': value.base_power, 'power_units': sienna_unit_system_to_json(value.power_units)}

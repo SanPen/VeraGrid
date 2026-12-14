@@ -7,11 +7,110 @@
 
 import pytest
 
+from VeraGridEngine.basic_structures import Logger
+from VeraGridEngine.IO.raw.psse_conversion_report import PsseConversionStatus
+from VeraGridEngine.IO.raw.raw_to_veragrid import psse_to_veragrid
+from tests.FileFormats.PSSe.test_psse_auxiliary_conversion import make_raw_case
 from VeraGridEngine.IO.raw.dyr_parser import parse_dyr
 from VeraGridEngine.IO.raw.versioned.base.auxiliary import RecordStatus
 from VeraGridEngine.IO.raw.versioned.base.dyr import DyrRecord
 from VeraGridEngine.IO.raw.versioned.v33.dyr import RawDyrV33
 from VeraGridEngine.IO.raw.versioned.v34.dyr import RawDyrV34
+
+
+def test_version33_wt3_records_preserve_activs_fields() -> None:
+    """Parse one complete Type 3 wind assignment from each ACTIVS record layout.
+
+    :return: None.
+    """
+    source: str = (
+        "14762 'WT3G1' 1 3 .8 30 0 .1 2.75 /\n"
+        "14762 'WT3E1' 1 0 1 1 0 0 0 .15 18 5 0 .05 3 .6 1.12 .04 .436 -.436 1.7 "
+        ".02 .45 -.45 60 .1 .9 1.1 40 .5 1.45 .05 .05 1 .69 .78 .98 1.12 .74 1.2 /\n"
+        "14762 'WT3T1' 1 1.25 4.95 0 .007 21.98 0 1.8 2.3 /\n"
+        "14762 'WT3P1' 1 .3 150 25 3 30 0 27 10 1 /\n"
+    )
+    records: tuple[DyrRecord, ...] = parse_dyr(source, version=33).records
+    assert len(records) == 4
+    assert all(record.status is RecordStatus.VALID for record in records)
+    assert all(record.bus.number == 14762 and record.equipment_id == '1' for record in records)
+    assert records[0].icons == (3,)
+    assert tuple(parameter.name for parameter in records[0].parameters) == ('XEQ', 'KPLL', 'KIPLL', 'PLLMAX', 'PRATED')
+    assert records[1].icons == (0, 1, 1, 0, 0, '0')
+    assert len(records[1].parameters) == 31
+    assert records[1].parameters[0].name == 'TFV' and records[1].parameters[0].value == .15
+    assert records[1].parameters[-1].name == 'WP100' and records[1].parameters[-1].value == 1.2
+    assert tuple(parameter.value for parameter in records[2].parameters) == (1.25, 4.95, 0., .007, 21.98, 0., 1.8, 2.3)
+    assert tuple(parameter.value for parameter in records[3].parameters) == (.3, 150., 25., 3., 30., 0., 27., 10., 1.)
+
+
+def test_version33_wt3e1_preserves_transformer_circuit_identifier() -> None:
+    """Keep the transformer circuit ID, including quoted leading zeros.
+
+    :return: None.
+    """
+    source: str = (
+        "52 'WT3E1' '1' 52 -1 2 51 52 '01' .15 18 5 0 .05 3 .6 1.12 .04 .436 -.436 1.12 "
+        ".02 .45 -.45 60 .1 .9 1.1 40 .5 1.45 .05 .05 1 .69 .78 .98 1.12 .74 1.2 /"
+    )
+    record: DyrRecord = parse_dyr(source, version=33).records[0]
+    assert record.status is RecordStatus.VALID
+    assert record.icons == (52, -1, 2, 51, 52, '01')
+    assert len(record.parameters) == 31
+
+
+def test_version33_wt4_preserves_converter_and_control_fields() -> None:
+    """Keep the complete converter and electrical-control record layouts.
+
+    :return: None.
+    """
+    source: str = (
+        "15 'WT4G1' 1 .02 .02 .85737 .898853 1.111951 1.12 2 10 .02 /\n"
+        "15 'WT4E1' 1 5 0 1 0 .15 18 5 .05 .1 0 .08 .47 -.47 1.1 "
+        "0 .5 -.5 .05 .1 .9 1.1 120 .05 .05 1.7 1.11 1.11 /\n"
+    )
+    records: tuple[DyrRecord, ...] = parse_dyr(source, version=33).records
+    assert len(records) == 2
+    assert all(record.status is RecordStatus.VALID for record in records)
+    assert records[0].icons == ()
+    assert len(records[0].parameters) == 9
+    assert records[0].parameters[0].name == 'TIQCMD'
+    assert records[0].parameters[-1].value == .02
+    assert records[1].icons == (5, 0, 1, 0)
+    assert len(records[1].parameters) == 23
+    assert records[1].parameters[0].name == 'TFV'
+    assert records[1].parameters[-1].name == 'IQHL'
+    assert records[1].parameters[-1].value == 1.11
+
+
+@pytest.mark.parametrize('source', (
+    "1 'WT4G1' '01' .02 .02 .4 .9 1.1 1.2 2 10 /",
+    "1 'WT4E1' '01' 0 0 1 0 .15 18 5 /",
+))
+def test_version33_wt4_rejects_truncated_records(source: str) -> None:
+    """Truncated WT4 records cannot be mistaken for complete model data.
+
+    :param source: Incomplete wind-model record.
+    :return: None.
+    """
+    record: DyrRecord = parse_dyr(source, version=33).records[0]
+    assert record.status is RecordStatus.INVALID
+
+
+@pytest.mark.parametrize('source', (
+    "1 'WT3G1' '01' 3 .8 30 0 .1 /",
+    "1 'WT3E1' '01' 0 1 1 0 0 0 .15 /",
+    "1 'WT3T1' '01' 1.25 4.95 0 .007 21.98 0 1.8 /",
+    "1 'WT3P1' '01' .3 150 25 3 30 0 27 10 /",
+))
+def test_version33_wt3_rejects_incomplete_records(source: str) -> None:
+    """Reject truncated assignments instead of silently shifting fields.
+
+    :param source: Incomplete wind-model record.
+    :return: None.
+    """
+    record: DyrRecord = parse_dyr(source, version=33).records[0]
+    assert record.status is RecordStatus.INVALID
 
 
 def test_reeca1_direct_schema_preserves_six_icons_and_45_constants() -> None:
@@ -28,7 +127,7 @@ def test_reeca1_direct_schema_preserves_six_icons_and_45_constants() -> None:
     assert record.parameters[0].name == 'VDIP'
     assert record.parameters[24].name == 'DPMIN'
     assert record.parameters[44].name == 'IP4'
-    assert RawDyrV33().get_model_schema('REECA1') is None
+    assert RawDyrV33().get_model_schema('REECA1') is not None
     assert RawDyrV34().get_model_schema('REECA1') is None
 
 
@@ -238,3 +337,67 @@ def test_renewable_control_records_reject_missing_tail_constants() -> None:
     short_repca: str = "1 'REPCA1' '01' 2 3 4 '02' 1 1 0 " + ' '.join(str(index) for index in range(1, 27)) + ' /'
     assert parse_dyr(short_reeca, version=35).records[0].status is RecordStatus.INVALID
     assert parse_dyr(short_repca, version=35).records[0].status is RecordStatus.INVALID
+
+
+@pytest.mark.parametrize('version', (33, 34, 35, 36))
+@pytest.mark.parametrize(('model', 'icons', 'count', 'last_fields'), (
+    ('REGCAU1', '1', 14, ('IQRMAX', 'IQRMIN', 'ACCEL')),
+    ('REECBU1', '0 0 1 1 0', 25, ('PMIN', 'IMAX', 'TPORD')),
+    ('REECCU1', '0 1 1 0 0', 45, ('T', 'SOCINI', 'SOCMAX', 'SOCMIN')),
+))
+def test_direct_renewable_user_names_retain_all_fields(
+        model: str, icons: str, count: int, last_fields: tuple[str, ...], version: int) -> None:
+    """Direct renewable names preserve selectors, ordering, and every CON."""
+    constants: str = ' '.join(str(value) for value in range(1, count + 1))
+    record: DyrRecord = parse_dyr("5 '" + model + "' '01' " + icons + ' ' + constants + ' /', version=version).records[0]
+    assert record.status is RecordStatus.VALID
+    assert record.bus.number == 5 and record.equipment_id == '01'
+    assert record.icons == tuple(int(value) for value in icons.split())
+    assert len(record.parameters) == count
+    assert tuple(parameter.name for parameter in record.parameters[-len(last_fields):]) == last_fields
+    assert tuple(parameter.value for parameter in record.parameters) == tuple(float(value) for value in range(1, count + 1))
+
+
+@pytest.mark.parametrize(('model', 'icons', 'count'), (
+    ('REGCAU1', '1', 14), ('REECBU1', '0 0 1 1 0', 25), ('REECCU1', '0 1 1 0 0', 45),
+))
+def test_version33_direct_renewable_user_names_reject_malformed_numbers(
+        model: str, icons: str, count: int) -> None:
+    """An extra decimal point remains an invalid source token, not a repaired value."""
+    constants: list[str] = [str(value) for value in range(1, count + 1)]
+    constants[-2] = '1.82.'
+    document = parse_dyr("5 '" + model + "' '01' " + icons + ' ' + ' '.join(constants) + ' /', version=33)
+    record: DyrRecord = document.records[0]
+    assert record.status is RecordStatus.INVALID
+    assert any(token.text == '1.82.' for token in record.tokens)
+    assert '1.82.' in str(document.logger)
+
+
+def test_direct_reeccu1_requires_a_converter() -> None:
+    """A recognized controller without its converter remains unresolved."""
+    case = make_raw_case()
+    case.REV = 33
+    constants = ' '.join(str(value) for value in range(1, 46))
+    assert case.add_auxiliary(parse_dyr("1 'REECCU1' '01' 0 1 1 0 0 " + constants + ' /', version=33))
+    grid = psse_to_veragrid(case, logger=Logger())
+    assert grid.generators[0].rms_template is None
+    assert len(case.conversion_report.entries) == 1
+    assert case.conversion_report.entries[0].status is PsseConversionStatus.UNRESOLVED
+
+
+def test_direct_regcau1_later_release_is_parsed_but_not_activated() -> None:
+    """An inherited parse layout does not imply a verified later-release conversion."""
+    case = make_raw_case()
+    case.REV = 35
+    source: str = (
+        "1 'REGCAU1' '01' 1 .02 10 .9 .5 1.22 1.2 .8 .4 -1.3 .02 .7 0 0 .8 /\n"
+        "1 'REECA1' '01' 0 0 0 0 0 0 .85 1.15 .033333 0 0 5 1.1 -1.1 0 0 0 .5 "
+        "0 .436 -.436 1.1 .9 0 .1 18 5 0 .033333 99 -99 1 0 1.3 0 "
+        ".1 1 1 1 0 0 0 0 .1 1 1 1 0 0 0 0 /\n"
+    )
+    document = parse_dyr(source, version=35)
+    assert all(record.status is RecordStatus.VALID for record in document.records)
+    assert case.add_auxiliary(document)
+    grid = psse_to_veragrid(case, logger=Logger())
+    assert grid.generators[0].rms_template is None
+    assert any(entry.status is PsseConversionStatus.UNSUPPORTED for entry in case.conversion_report.entries)

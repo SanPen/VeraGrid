@@ -23,8 +23,7 @@ import VeraGridEngine.Utils.Sparse.sparse_solve as sparse_solve
 from tests.Base.test_dynamic_results_save_load import _build_rms_driver
 from VeraGridEngine.Simulations.Rms.initialization_rms import project_initial_algebraic_state, run_rms_consistent_initialization
 from tests.RMS.test_rms_consistent_newton_initialization import _ScalarRmsInitializationProblem
-from VeraGridEngine.Simulations.Rms.numerical.midpoint import MidpointImplicitIntegration
-from VeraGridEngine.Simulations.Rms.numerical.trapezoidal import TrapezoidalImplicitIntegration
+from VeraGridEngine.enumerations import ImplicitDiscretization
 from VeraGridEngine.Simulations.Rms.numerical.adaptive_bdf12 import AdaptiveBdf12Integration
 from VeraGridEngine.Simulations.Rms.numerical.adaptive_bdf15 import AdaptiveBdf15Integration
 from tests.RMS.test_adaptive_bdf15 import DecayDae
@@ -394,7 +393,7 @@ def _helper_solver(problem_type: RmsProblemTypes, provider: SparseLinearSolverBa
     problem: RmsProblemTemplate = build_rms_problem(grid=built.grid, options=options, pf_results=built.pf_results, logger=driver.logger)
     problem.set_events_group(built.grid.rms_events_groups[0])
     problem.reset_boundary_update_state(0.0)
-    return driver._build_back_euler_solver(problem=problem, provider=provider)
+    return driver._build_back_euler_solver(problem=problem, provider=provider, discretization=ImplicitDiscretization.BackwardEuler)
 
 
 def _simulate(solver: BackEulerImplicitIntegration) -> Mat:
@@ -501,7 +500,7 @@ def test_newton_correction_default_square_is_exactly_spsolve() -> None:
     jacobian, residual, golden = _square_case()
     correction: Vec = solve_rms_newton_correction(jacobian, residual, None)
     assert np.array_equal(correction, spsolve(jacobian.copy(), -residual))
-    assert [float(value).hex() for value in correction] == golden
+    assert [float(value + 0.0).hex() for value in correction] == golden
 
 
 def test_newton_correction_default_gauge_matches_golden() -> None:
@@ -516,7 +515,7 @@ def test_newton_correction_default_gauge_matches_golden() -> None:
     golden: List[str]
     jacobian, residual, reference_column, golden = _gauge_case()
     correction: Vec = solve_rms_newton_correction(jacobian, residual, reference_column)
-    assert [float(value).hex() for value in correction] == golden
+    assert [float(value + 0.0).hex() for value in correction] == golden
 
 
 def test_newton_correction_native_provider_routes_both_branches() -> None:
@@ -581,7 +580,7 @@ def test_build_back_euler_solver_rejects_types_without_back_euler(problem_type: 
     """
     driver: RmsSimulationDriver = RmsSimulationDriver(grid=MultiCircuit(), options=RmsOptions(problem_type=problem_type), pf_results=None)
     with pytest.raises(ValueError, match=problem_type.value):
-        driver._build_back_euler_solver(problem=None, provider=SuperLUSparseBackendProvider())
+        driver._build_back_euler_solver(problem=None, provider=SuperLUSparseBackendProvider(), discretization=ImplicitDiscretization.BackwardEuler)
 
 
 @pytest.mark.parametrize("problem_type", [RmsProblemTypes.PowerBalance, RmsProblemTypes.PowerBalanceVectorized,
@@ -827,13 +826,15 @@ def test_rms_secondary_integrators_use_provider() -> None:
     provider: CountingProvider = CountingProvider(SuperLUSparseBackendProvider())
     seed: BackEulerImplicitIntegration | BackEulerImplicitIntegrationVec | BackEulerImplicitIntegrationFullVec = _helper_solver(RmsProblemTypes.PowerBalance, provider)
     seed.problem.set_sparse_solver_backend_provider(provider, SparseSolver.SuperLU)
-    midpoint: MidpointImplicitIntegration = MidpointImplicitIntegration(seed.problem, 0.0, 0.2, 1.0e-3, 100)
-    trapezoidal: TrapezoidalImplicitIntegration = TrapezoidalImplicitIntegration(seed.problem, 0.0, 0.2, 1.0e-3, 100)
+    midpoint: BackEulerImplicitIntegration = BackEulerImplicitIntegration(
+        seed.problem, 0.0, 0.2, 1.0e-3, 100, discretization=ImplicitDiscretization.Midpoint)
+    trapezoidal: BackEulerImplicitIntegration = BackEulerImplicitIntegration(
+        seed.problem, 0.0, 0.2, 1.0e-3, 100, discretization=ImplicitDiscretization.Trapezoidal)
     back_euler: BackEulerImplicitTensygrid = BackEulerImplicitTensygrid(seed.problem, 0.0, 0.2, 1.0e-3, 100)
     # The legacy Tensygrid class expects update_variable_params_ts, which no live
     # RMS problem implements. Preserve that boundary instead of adding model support.
     assert back_euler._sparse_solver_backend_provider is provider
-    integrator: MidpointImplicitIntegration | TrapezoidalImplicitIntegration
+    integrator: BackEulerImplicitIntegration
     for integrator in (midpoint, trapezoidal):
         assert integrator._sparse_solver_backend_provider is provider
         # The shared physical fixture's load event occurs at 0.1 seconds.

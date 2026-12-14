@@ -8,7 +8,7 @@ import math
 from typing import Callable, Any
 from VeraGridEngine.basic_structures import Vec
 from VeraGridEngine.Utils.Sparse.sparse_solve import get_linear_solver
-from VeraGridEngine.Utils.Sparse.csc import diagc
+from VeraGridEngine.Utils.Sparse.csc2 import diagc, mat_to_scipy
 from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.Utils.NumericalMethods.common import (ConvexMethodResult, ConvexFunctionResult,
                                                           check_function_and_args)
@@ -61,7 +61,7 @@ def levenberg_marquardt(func: Callable[[Vec, bool, Any], ConvexFunctionResult],
     Jt = ret.J.T
     A = Jt @ ret.J
     g = Jt @ ret.f
-    Idn = diagc(n=A.shape[0], value=1.0)
+    Idn = mat_to_scipy(diagc(m=A.shape[0], value=1.0))
     mu = 1e-3 * A.diagonal().max()
 
     error_evolution = np.zeros(max_iter + 1)

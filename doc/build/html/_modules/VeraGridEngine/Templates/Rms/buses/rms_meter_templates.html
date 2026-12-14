@@ -1,0 +1,888 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.buses.rms_meter_templates &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.buses.rms_meter_templates</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.buses.rms_meter_templates</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsPhysicalMeterKind</span>
+
+
+<span class="n">RMS_VOLTAGE_METER_OUTPUT_NAMES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">&quot;ur&quot;</span><span class="p">,</span> <span class="s2">&quot;ui&quot;</span><span class="p">,</span> <span class="s2">&quot;u&quot;</span><span class="p">,</span> <span class="s2">&quot;u2r&quot;</span><span class="p">,</span> <span class="s2">&quot;u2i&quot;</span><span class="p">,</span> <span class="s2">&quot;u2&quot;</span><span class="p">,</span> <span class="s2">&quot;u0r&quot;</span><span class="p">,</span> <span class="s2">&quot;u0i&quot;</span><span class="p">,</span> <span class="s2">&quot;u0&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;fref&quot;</span><span class="p">,</span> <span class="s2">&quot;fe&quot;</span><span class="p">,</span> <span class="s2">&quot;du&quot;</span><span class="p">,</span> <span class="s2">&quot;dur&quot;</span><span class="p">,</span> <span class="s2">&quot;dui&quot;</span><span class="p">,</span> <span class="s2">&quot;du2&quot;</span><span class="p">,</span> <span class="s2">&quot;du2r&quot;</span><span class="p">,</span> <span class="s2">&quot;du2i&quot;</span><span class="p">,</span> <span class="s2">&quot;du0&quot;</span><span class="p">,</span> <span class="s2">&quot;du0r&quot;</span><span class="p">,</span> <span class="s2">&quot;du0i&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;ur_A&quot;</span><span class="p">,</span> <span class="s2">&quot;ur_B&quot;</span><span class="p">,</span> <span class="s2">&quot;ur_C&quot;</span><span class="p">,</span> <span class="s2">&quot;ui_A&quot;</span><span class="p">,</span> <span class="s2">&quot;ui_B&quot;</span><span class="p">,</span> <span class="s2">&quot;ui_C&quot;</span><span class="p">,</span> <span class="s2">&quot;dur_A&quot;</span><span class="p">,</span> <span class="s2">&quot;dur_B&quot;</span><span class="p">,</span> <span class="s2">&quot;dur_C&quot;</span><span class="p">,</span> <span class="s2">&quot;dui_A&quot;</span><span class="p">,</span> <span class="s2">&quot;dui_B&quot;</span><span class="p">,</span> <span class="s2">&quot;dui_C&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">RMS_POWER_METER_OUTPUT_NAMES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;q&quot;</span><span class="p">,</span> <span class="s2">&quot;p2&quot;</span><span class="p">,</span> <span class="s2">&quot;q2&quot;</span><span class="p">,</span> <span class="s2">&quot;p0&quot;</span><span class="p">,</span> <span class="s2">&quot;q0&quot;</span><span class="p">)</span>
+
+<span class="n">RMS_CURRENT_METER_OUTPUT_NAMES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">&quot;ir&quot;</span><span class="p">,</span> <span class="s2">&quot;ii&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;i2r&quot;</span><span class="p">,</span> <span class="s2">&quot;i2i&quot;</span><span class="p">,</span> <span class="s2">&quot;i2&quot;</span><span class="p">,</span> <span class="s2">&quot;i0r&quot;</span><span class="p">,</span> <span class="s2">&quot;i0i&quot;</span><span class="p">,</span> <span class="s2">&quot;i0&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;ir_A&quot;</span><span class="p">,</span> <span class="s2">&quot;ir_B&quot;</span><span class="p">,</span> <span class="s2">&quot;ir_C&quot;</span><span class="p">,</span> <span class="s2">&quot;ii_A&quot;</span><span class="p">,</span> <span class="s2">&quot;ii_B&quot;</span><span class="p">,</span> <span class="s2">&quot;ii_C&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">RMS_PLL_METER_OUTPUT_NAMES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;Fmeas&quot;</span><span class="p">,</span> <span class="s2">&quot;fmeas&quot;</span><span class="p">,</span> <span class="s2">&quot;cosphi&quot;</span><span class="p">,</span> <span class="s2">&quot;sinphi&quot;</span><span class="p">)</span>
+
+<span class="n">RMS_BALANCED_BASIC_VOLTAGE_OUTPUT_NAMES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">&quot;ur&quot;</span><span class="p">,</span> <span class="s2">&quot;ui&quot;</span><span class="p">,</span> <span class="s2">&quot;u&quot;</span><span class="p">,</span> <span class="s2">&quot;fref&quot;</span><span class="p">,</span> <span class="s2">&quot;fe&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">RMS_BALANCED_BASIC_CURRENT_OUTPUT_NAMES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;ir&quot;</span><span class="p">,</span> <span class="s2">&quot;ii&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">)</span>
+<span class="n">RMS_BALANCED_BASIC_POWER_OUTPUT_NAMES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;q&quot;</span><span class="p">)</span>
+<span class="n">RMS_BALANCED_BASIC_PLL_OUTPUT_NAMES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">RMS_PLL_METER_OUTPUT_NAMES</span>
+
+
+<div class="viewcode-block" id="select_basic_balanced_rms_meter_outputs">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.buses.html#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.select_basic_balanced_rms_meter_outputs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">select_basic_balanced_rms_meter_outputs</span><span class="p">(</span>
+        <span class="n">signal_expressions</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Expr</span><span class="p">],</span>
+        <span class="n">meter_kind</span><span class="p">:</span> <span class="n">RmsPhysicalMeterKind</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Select only quantities represented by the balanced RMS problem.</span>
+
+<span class="sd">    The current RMS bus state owns one positive-sequence magnitude and angle;</span>
+<span class="sd">    it has no negative- or zero-sequence state. Native basic meters therefore</span>
+<span class="sd">    must not advertise synthetic sequence channels. Import adapters can still</span>
+<span class="sd">    request the wider compatibility set explicitly when an imported controller</span>
+<span class="sd">    contract requires those aliases.</span>
+
+<span class="sd">    :param signal_expressions: Complete compatibility output lookup.</span>
+<span class="sd">    :param meter_kind: Physical quantity family used to select balanced outputs.</span>
+<span class="sd">    :return: Ordered basic balanced-RMS output lookup.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">meter_kind</span> <span class="ow">is</span> <span class="n">RmsPhysicalMeterKind</span><span class="o">.</span><span class="n">VOLTAGE</span><span class="p">:</span>
+        <span class="n">selected_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">RMS_BALANCED_BASIC_VOLTAGE_OUTPUT_NAMES</span>
+    <span class="k">elif</span> <span class="n">meter_kind</span> <span class="ow">is</span> <span class="n">RmsPhysicalMeterKind</span><span class="o">.</span><span class="n">CURRENT</span><span class="p">:</span>
+        <span class="n">selected_names</span> <span class="o">=</span> <span class="n">RMS_BALANCED_BASIC_CURRENT_OUTPUT_NAMES</span>
+    <span class="k">elif</span> <span class="n">meter_kind</span> <span class="ow">is</span> <span class="n">RmsPhysicalMeterKind</span><span class="o">.</span><span class="n">POWER</span><span class="p">:</span>
+        <span class="n">selected_names</span> <span class="o">=</span> <span class="n">RMS_BALANCED_BASIC_POWER_OUTPUT_NAMES</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">selected_names</span> <span class="o">=</span> <span class="n">RMS_BALANCED_BASIC_PLL_OUTPUT_NAMES</span>
+
+    <span class="n">result</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">selected_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">selected_name</span> <span class="ow">in</span> <span class="n">selected_names</span><span class="p">:</span>
+        <span class="n">selected_expression</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">signal_expressions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+            <span class="n">selected_name</span><span class="p">,</span>
+            <span class="kc">None</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">selected_expression</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;Balanced RMS meter output &#39;</span><span class="si">{</span><span class="n">selected_name</span><span class="si">}</span><span class="s2">&#39; is unavailable.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span><span class="p">[</span><span class="n">selected_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">selected_expression</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<div class="viewcode-block" id="normalize_rms_meter_symbol_fragment">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.buses.html#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.normalize_rms_meter_symbol_fragment">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">normalize_rms_meter_symbol_fragment</span><span class="p">(</span><span class="n">fragment</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Normalize one human-facing meter label for use in a DAE symbol.</span>
+
+<span class="sd">    Block names remain untouched for presentation. Only the variable fragment</span>
+<span class="sd">    is restricted to ASCII letters, digits, and underscores so the generated</span>
+<span class="sd">    equations can always be reopened in the Python-based DAE editor.</span>
+
+<span class="sd">    :param fragment: Human-facing output or block-name fragment.</span>
+<span class="sd">    :return: Non-empty fragment that is safe inside a Python identifier.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">normalized_characters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">character</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="n">fragment</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">character</span><span class="o">.</span><span class="n">isascii</span><span class="p">()</span> <span class="ow">and</span> <span class="p">(</span><span class="n">character</span><span class="o">.</span><span class="n">isalnum</span><span class="p">()</span> <span class="ow">or</span> <span class="n">character</span> <span class="o">==</span> <span class="s2">&quot;_&quot;</span><span class="p">):</span>
+            <span class="n">normalized_characters</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">character</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">normalized_characters</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">)</span>
+    <span class="n">normalized_fragment</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">normalized_characters</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">normalized_fragment</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">result</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;meter&quot;</span>
+    <span class="k">elif</span> <span class="n">normalized_fragment</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="s2">&quot;_&quot;</span> <span class="o">+</span> <span class="n">normalized_fragment</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">normalized_fragment</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_rotate_complex_components</span><span class="p">(</span><span class="n">real_part</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">imag_part</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">angle_rad</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Expr</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Rotate one complex quantity by one fixed phase angle.</span>
+
+<span class="sd">    :param real_part: Real component.</span>
+<span class="sd">    :param imag_part: Imaginary component.</span>
+<span class="sd">    :param angle_rad: Rotation angle in radians.</span>
+<span class="sd">    :return: Rotated ``(real, imag)`` pair.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">cos_a</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle_rad</span><span class="p">))</span>
+    <span class="n">sin_a</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle_rad</span><span class="p">))</span>
+    <span class="n">rotated_real</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">real_part</span> <span class="o">*</span> <span class="n">cos_a</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">imag_part</span> <span class="o">*</span> <span class="n">sin_a</span><span class="p">)</span>
+    <span class="n">rotated_imag</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">real_part</span> <span class="o">*</span> <span class="n">sin_a</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">imag_part</span> <span class="o">*</span> <span class="n">cos_a</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">rotated_real</span><span class="p">,</span> <span class="n">rotated_imag</span>
+
+
+<div class="viewcode-block" id="build_rms_voltage_meter_outputs_from_polar">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.buses.html#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_voltage_meter_outputs_from_polar">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_voltage_meter_outputs_from_polar</span><span class="p">(</span><span class="n">vm</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                               <span class="n">va</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                               <span class="n">measured_frequency_hz</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                               <span class="n">nominal_frequency_hz</span><span class="p">:</span> <span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Build the VeraGrid RMS output set of one AC voltage meter.</span>
+
+<span class="sd">    :param vm: Voltage magnitude.</span>
+<span class="sd">    :param va: Voltage angle in radians.</span>
+<span class="sd">    :param measured_frequency_hz: Measured frequency in Hz.</span>
+<span class="sd">    :param nominal_frequency_hz: Nominal frequency in Hz.</span>
+<span class="sd">    :return: Signal-name to expression mapping.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">zero</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">ur</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">vm</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">va</span><span class="p">)</span>
+    <span class="n">ui</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">vm</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">va</span><span class="p">)</span>
+    <span class="n">ur_b</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">ui_b</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">ur_c</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">ui_c</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">ur_b</span><span class="p">,</span> <span class="n">ui_b</span> <span class="o">=</span> <span class="n">_rotate_complex_components</span><span class="p">(</span><span class="n">ur</span><span class="p">,</span> <span class="n">ui</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">)</span>
+    <span class="n">ur_c</span><span class="p">,</span> <span class="n">ui_c</span> <span class="o">=</span> <span class="n">_rotate_complex_components</span><span class="p">(</span><span class="n">ur</span><span class="p">,</span> <span class="n">ui</span><span class="p">,</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">)</span>
+
+    <span class="c1"># Stable RMS names let native and imported controls consume the same meter.</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;ur&quot;</span><span class="p">:</span> <span class="n">ur</span><span class="p">,</span>
+        <span class="s2">&quot;ui&quot;</span><span class="p">:</span> <span class="n">ui</span><span class="p">,</span>
+        <span class="s2">&quot;u&quot;</span><span class="p">:</span> <span class="n">vm</span><span class="p">,</span>
+        <span class="s2">&quot;u2r&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;u2i&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;u2&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;u0r&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;u0i&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;u0&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;fref&quot;</span><span class="p">:</span> <span class="n">nominal_frequency_hz</span><span class="p">,</span>
+        <span class="s2">&quot;fe&quot;</span><span class="p">:</span> <span class="n">measured_frequency_hz</span><span class="p">,</span>
+        <span class="s2">&quot;du&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;dur&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;dui&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;du2&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;du2r&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;du2i&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;du0&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;du0r&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;du0i&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;ur_A&quot;</span><span class="p">:</span> <span class="n">ur</span><span class="p">,</span>
+        <span class="s2">&quot;ur_B&quot;</span><span class="p">:</span> <span class="n">ur_b</span><span class="p">,</span>
+        <span class="s2">&quot;ur_C&quot;</span><span class="p">:</span> <span class="n">ur_c</span><span class="p">,</span>
+        <span class="s2">&quot;ui_A&quot;</span><span class="p">:</span> <span class="n">ui</span><span class="p">,</span>
+        <span class="s2">&quot;ui_B&quot;</span><span class="p">:</span> <span class="n">ui_b</span><span class="p">,</span>
+        <span class="s2">&quot;ui_C&quot;</span><span class="p">:</span> <span class="n">ui_c</span><span class="p">,</span>
+        <span class="s2">&quot;dur_A&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;dur_B&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;dur_C&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;dui_A&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;dui_B&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;dui_C&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+    <span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="build_rms_voltage_meter_outputs_from_dc">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.buses.html#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_voltage_meter_outputs_from_dc">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_voltage_meter_outputs_from_dc</span><span class="p">(</span><span class="n">vdc</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                            <span class="n">nominal_frequency_hz</span><span class="p">:</span> <span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Build the VeraGrid RMS output set of one DC voltage meter.</span>
+
+<span class="sd">    :param vdc: DC voltage magnitude.</span>
+<span class="sd">    :param nominal_frequency_hz: Nominal frequency in Hz.</span>
+<span class="sd">    :return: Signal-name to expression mapping.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">zero</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+
+    <span class="c1"># The DC meter reuses the RMS names with zero quadrature and sequence channels.</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;ur&quot;</span><span class="p">:</span> <span class="n">vdc</span><span class="p">,</span>
+        <span class="s2">&quot;ui&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;u&quot;</span><span class="p">:</span> <span class="n">vdc</span><span class="p">,</span>
+        <span class="s2">&quot;u2r&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;u2i&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;u2&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;u0r&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;u0i&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;u0&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;fref&quot;</span><span class="p">:</span> <span class="n">nominal_frequency_hz</span><span class="p">,</span>
+        <span class="s2">&quot;fe&quot;</span><span class="p">:</span> <span class="n">nominal_frequency_hz</span><span class="p">,</span>
+        <span class="s2">&quot;du&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;dur&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;dui&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;du2&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;du2r&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;du2i&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;du0&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;du0r&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;du0i&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;ur_A&quot;</span><span class="p">:</span> <span class="n">vdc</span><span class="p">,</span>
+        <span class="s2">&quot;ur_B&quot;</span><span class="p">:</span> <span class="n">vdc</span><span class="p">,</span>
+        <span class="s2">&quot;ur_C&quot;</span><span class="p">:</span> <span class="n">vdc</span><span class="p">,</span>
+        <span class="s2">&quot;ui_A&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;ui_B&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;ui_C&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;dur_A&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;dur_B&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;dur_C&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;dui_A&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;dui_B&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;dui_C&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+    <span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="build_rms_current_meter_outputs_from_pq">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.buses.html#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_current_meter_outputs_from_pq">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_current_meter_outputs_from_pq</span><span class="p">(</span><span class="n">vm</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                            <span class="n">va</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                            <span class="n">p</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                            <span class="n">q</span><span class="p">:</span> <span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Build the VeraGrid RMS current outputs from ``P/Q`` and ``V``.</span>
+
+<span class="sd">    :param vm: Voltage magnitude.</span>
+<span class="sd">    :param va: Voltage angle in radians.</span>
+<span class="sd">    :param p: Active power.</span>
+<span class="sd">    :param q: Reactive power.</span>
+<span class="sd">    :return: Signal-name to expression mapping.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">zero</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">eps</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1e-9</span><span class="p">)</span>
+    <span class="n">ur</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">vm</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">va</span><span class="p">)</span>
+    <span class="n">ui</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">vm</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">va</span><span class="p">)</span>
+    <span class="n">denom</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">vm</span> <span class="o">*</span> <span class="n">vm</span><span class="p">)</span> <span class="o">+</span> <span class="n">eps</span>
+    <span class="n">ir</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">ur</span> <span class="o">+</span> <span class="n">q</span> <span class="o">*</span> <span class="n">ui</span><span class="p">)</span> <span class="o">/</span> <span class="n">denom</span>
+    <span class="n">ii</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">ui</span> <span class="o">-</span> <span class="n">q</span> <span class="o">*</span> <span class="n">ur</span><span class="p">)</span> <span class="o">/</span> <span class="n">denom</span>
+    <span class="n">ir_b</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">ii_b</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">ir_c</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">ii_c</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">ir_b</span><span class="p">,</span> <span class="n">ii_b</span> <span class="o">=</span> <span class="n">_rotate_complex_components</span><span class="p">(</span><span class="n">ir</span><span class="p">,</span> <span class="n">ii</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">)</span>
+    <span class="n">ir_c</span><span class="p">,</span> <span class="n">ii_c</span> <span class="o">=</span> <span class="n">_rotate_complex_components</span><span class="p">(</span><span class="n">ir</span><span class="p">,</span> <span class="n">ii</span><span class="p">,</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">)</span>
+
+    <span class="c1"># Aggregate and phase channels share one physically consistent phasor.</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;ir&quot;</span><span class="p">:</span> <span class="n">ir</span><span class="p">,</span>
+        <span class="s2">&quot;ii&quot;</span><span class="p">:</span> <span class="n">ii</span><span class="p">,</span>
+        <span class="s2">&quot;i&quot;</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">ir</span> <span class="o">*</span> <span class="n">ir</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">ii</span> <span class="o">*</span> <span class="n">ii</span><span class="p">)</span> <span class="o">+</span> <span class="n">eps</span><span class="p">),</span>
+        <span class="s2">&quot;i2r&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;i2i&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;i2&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;i0r&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;i0i&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;i0&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;ir_A&quot;</span><span class="p">:</span> <span class="n">ir</span><span class="p">,</span>
+        <span class="s2">&quot;ir_B&quot;</span><span class="p">:</span> <span class="n">ir_b</span><span class="p">,</span>
+        <span class="s2">&quot;ir_C&quot;</span><span class="p">:</span> <span class="n">ir_c</span><span class="p">,</span>
+        <span class="s2">&quot;ii_A&quot;</span><span class="p">:</span> <span class="n">ii</span><span class="p">,</span>
+        <span class="s2">&quot;ii_B&quot;</span><span class="p">:</span> <span class="n">ii_b</span><span class="p">,</span>
+        <span class="s2">&quot;ii_C&quot;</span><span class="p">:</span> <span class="n">ii_c</span><span class="p">,</span>
+    <span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="build_rms_power_meter_outputs_from_pq">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.buses.html#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_power_meter_outputs_from_pq">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_power_meter_outputs_from_pq</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">q</span><span class="p">:</span> <span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Build the VeraGrid RMS active/reactive power outputs.</span>
+
+<span class="sd">    :param p: Active power.</span>
+<span class="sd">    :param q: Reactive power.</span>
+<span class="sd">    :return: Signal-name to expression mapping.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">zero</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;p&quot;</span><span class="p">:</span> <span class="n">p</span><span class="p">,</span>
+        <span class="s2">&quot;q&quot;</span><span class="p">:</span> <span class="n">q</span><span class="p">,</span>
+        <span class="s2">&quot;p2&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;q2&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;p0&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+        <span class="s2">&quot;q0&quot;</span><span class="p">:</span> <span class="n">zero</span><span class="p">,</span>
+    <span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="build_rms_pll_meter_outputs">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.buses.html#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_pll_meter_outputs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_pll_meter_outputs</span><span class="p">(</span><span class="n">va</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                <span class="n">measured_frequency_hz</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                <span class="n">nominal_frequency_hz</span><span class="p">:</span> <span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Build the VeraGrid RMS output set of one PLL/phase meter.</span>
+
+<span class="sd">    :param va: Local phase angle in radians.</span>
+<span class="sd">    :param measured_frequency_hz: Measured frequency in Hz.</span>
+<span class="sd">    :param nominal_frequency_hz: Nominal frequency in Hz.</span>
+<span class="sd">    :return: Signal-name to expression mapping.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;Fmeas&quot;</span><span class="p">:</span> <span class="n">measured_frequency_hz</span><span class="p">,</span>
+        <span class="s2">&quot;fmeas&quot;</span><span class="p">:</span> <span class="n">measured_frequency_hz</span> <span class="o">/</span> <span class="n">nominal_frequency_hz</span><span class="p">,</span>
+        <span class="s2">&quot;cosphi&quot;</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">va</span><span class="p">),</span>
+        <span class="s2">&quot;sinphi&quot;</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">va</span><span class="p">),</span>
+    <span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="build_rms_phase_locked_loop_block">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.buses.html#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_phase_locked_loop_block">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_phase_locked_loop_block</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">va</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+        <span class="n">proportional_gain</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">integral_gain</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">nominal_frequency_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Build one stateful VeraGrid synchronous-reference RMS phase measurement.</span>
+
+<span class="sd">    The native equipment is a second-order synchronous-reference PLL. Its</span>
+<span class="sd">    exported ``Kp`` and ``Ki`` gains act on the phase-detector error in radians;</span>
+<span class="sd">    the resulting angular-speed deviation is therefore expressed in rad/s.</span>
+
+<span class="sd">    :param vf: Circuit variable factory that owns the generated symbols.</span>
+<span class="sd">    :param va: Measured positive-sequence voltage angle in radians.</span>
+<span class="sd">    :param proportional_gain: Native ``ElmPhi.Kp`` proportional gain.</span>
+<span class="sd">    :param integral_gain: Native ``ElmPhi.Ki`` integral gain.</span>
+<span class="sd">    :param nominal_frequency_hz: RMS synchronous-reference frequency in Hz.</span>
+<span class="sd">    :param name: Human-readable stable block name.</span>
+<span class="sd">    :return: Pair ``(PLL block, output variable by native signal name)``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">phase</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;phase_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">integral_state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;phase_error_integral_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">kp</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Kp_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">ki</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Ki_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">nominal_frequency</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;fn_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">measured_frequency</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;Fmeas_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="n">shared_reference</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">:Fmeas&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">measured_frequency_pu</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;fmeas_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="n">shared_reference</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">:fmeas&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">cosine</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;cosphi_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="n">shared_reference</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">:cosphi&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">sine</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;sinphi_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="n">shared_reference</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">:sinphi&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># The wrapped sine detector remains continuous when the bus angle crosses</span>
+    <span class="c1"># +/-pi and matches the native small-signal phase detector near lock.</span>
+    <span class="n">phase_error</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">va</span> <span class="o">-</span> <span class="n">phase</span><span class="p">)</span>
+    <span class="n">angular_speed_deviation</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">kp</span> <span class="o">*</span> <span class="n">phase_error</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">ki</span> <span class="o">*</span> <span class="n">integral_state</span><span class="p">)</span>
+    <span class="n">frequency_expression</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">nominal_frequency</span>
+        <span class="o">+</span> <span class="p">(</span><span class="n">angular_speed_deviation</span> <span class="o">/</span> <span class="n">Const</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">))</span>
+    <span class="p">)</span>
+
+    <span class="n">output_by_signal_name</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">output_by_signal_name</span><span class="p">[</span><span class="s2">&quot;Fmeas&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">measured_frequency</span>
+    <span class="n">output_by_signal_name</span><span class="p">[</span><span class="s2">&quot;fmeas&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">measured_frequency_pu</span>
+    <span class="n">output_by_signal_name</span><span class="p">[</span><span class="s2">&quot;cosphi&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">cosine</span>
+    <span class="n">output_by_signal_name</span><span class="p">[</span><span class="s2">&quot;sinphi&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">sine</span>
+
+    <span class="c1"># Explicit locked initialization makes the PLL neutral at the converged</span>
+    <span class="c1"># power-flow point while preserving the measured absolute phase.</span>
+    <span class="n">init_eqs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">init_eqs</span><span class="p">[</span><span class="n">phase</span><span class="p">]</span> <span class="o">=</span> <span class="n">va</span>
+    <span class="n">init_eqs</span><span class="p">[</span><span class="n">integral_state</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="c1"># Static parameters are assembled after device-local explicit equations.</span>
+    <span class="c1"># Seed the known locked solution directly, avoiding any ordering dependency</span>
+    <span class="c1"># on the later global parameter vector.</span>
+    <span class="n">init_eqs</span><span class="p">[</span><span class="n">measured_frequency</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="n">nominal_frequency_hz</span><span class="p">)</span>
+    <span class="n">init_eqs</span><span class="p">[</span><span class="n">measured_frequency_pu</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">init_eqs</span><span class="p">[</span><span class="n">cosine</span><span class="p">]</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">phase</span><span class="p">)</span>
+    <span class="n">init_eqs</span><span class="p">[</span><span class="n">sine</span><span class="p">]</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phase</span><span class="p">)</span>
+
+    <span class="n">parameters</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Const</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">parameters</span><span class="p">[</span><span class="n">kp</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="n">proportional_gain</span><span class="p">)</span>
+    <span class="n">parameters</span><span class="p">[</span><span class="n">ki</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="n">integral_gain</span><span class="p">)</span>
+    <span class="n">parameters</span><span class="p">[</span><span class="n">nominal_frequency</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="n">nominal_frequency_hz</span><span class="p">)</span>
+
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">(</span>
+        <span class="n">state_vars</span><span class="o">=</span><span class="nb">list</span><span class="p">([</span><span class="n">phase</span><span class="p">,</span> <span class="n">integral_state</span><span class="p">]),</span>
+        <span class="n">state_eqs</span><span class="o">=</span><span class="nb">list</span><span class="p">([</span><span class="n">angular_speed_deviation</span><span class="p">,</span> <span class="n">phase_error</span><span class="p">]),</span>
+        <span class="n">algebraic_vars</span><span class="o">=</span><span class="nb">list</span><span class="p">([</span>
+            <span class="n">measured_frequency</span><span class="p">,</span>
+            <span class="n">measured_frequency_pu</span><span class="p">,</span>
+            <span class="n">cosine</span><span class="p">,</span>
+            <span class="n">sine</span><span class="p">,</span>
+        <span class="p">]),</span>
+        <span class="n">algebraic_eqs</span><span class="o">=</span><span class="nb">list</span><span class="p">([</span>
+            <span class="n">measured_frequency</span> <span class="o">-</span> <span class="n">frequency_expression</span><span class="p">,</span>
+            <span class="n">measured_frequency_pu</span> <span class="o">-</span> <span class="p">(</span><span class="n">measured_frequency</span> <span class="o">/</span> <span class="n">nominal_frequency</span><span class="p">),</span>
+            <span class="n">cosine</span> <span class="o">-</span> <span class="n">sym</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">phase</span><span class="p">),</span>
+            <span class="n">sine</span> <span class="o">-</span> <span class="n">sym</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phase</span><span class="p">),</span>
+        <span class="p">]),</span>
+        <span class="n">parameters</span><span class="o">=</span><span class="n">parameters</span><span class="p">,</span>
+        <span class="n">init_eqs</span><span class="o">=</span><span class="n">init_eqs</span><span class="p">,</span>
+        <span class="n">in_vars</span><span class="o">=</span><span class="nb">list</span><span class="p">([</span><span class="n">va</span><span class="p">]),</span>
+        <span class="n">out_vars</span><span class="o">=</span><span class="nb">list</span><span class="p">([</span>
+            <span class="n">measured_frequency</span><span class="p">,</span>
+            <span class="n">measured_frequency_pu</span><span class="p">,</span>
+            <span class="n">cosine</span><span class="p">,</span>
+            <span class="n">sine</span><span class="p">,</span>
+        <span class="p">]),</span>
+        <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">block</span><span class="p">,</span> <span class="n">output_by_signal_name</span></div>
+
+
+
+<div class="viewcode-block" id="build_signal_meter_block">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.buses.html#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_signal_meter_block">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_signal_meter_block</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">signal_expressions</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Expr</span><span class="p">],</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">output_signal_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">symbol_suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Materialize one reusable dynamic measurement block from named expressions.</span>
+
+<span class="sd">    :param vf: Shared variable factory.</span>
+<span class="sd">    :param signal_expressions: Signal-name to expression mapping.</span>
+<span class="sd">    :param name: Block name suffix.</span>
+<span class="sd">    :param output_signal_names: Optional user-facing output names paired by</span>
+<span class="sd">        insertion order with ``signal_expressions``.</span>
+<span class="sd">    :param symbol_suffix: Optional parser-safe suffix for generated variables.</span>
+<span class="sd">        ``None`` preserves established imported symbolic identities.</span>
+<span class="sd">    :return: Pair ``(block, output_var_by_signal_name)``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">algebraic_vars</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">algebraic_eqs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">out_vars</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">output_var_by_signal_name</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">signal_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">signal_expr</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">output_var</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="n">output_signal_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">output_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">if</span> <span class="n">output_signal_names</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">resolved_output_signal_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+            <span class="n">signal_expressions</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">resolved_output_signal_names</span> <span class="o">=</span> <span class="n">output_signal_names</span>
+    <span class="k">if</span> <span class="p">(</span>
+            <span class="nb">len</span><span class="p">(</span><span class="n">resolved_output_signal_names</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">signal_expressions</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">resolved_output_signal_names</span><span class="p">))</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span>
+                <span class="n">resolved_output_signal_names</span>
+            <span class="p">)</span>
+            <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span>
+                <span class="n">signal_name</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span>
+                <span class="k">for</span> <span class="n">signal_name</span> <span class="ow">in</span> <span class="n">resolved_output_signal_names</span>
+            <span class="p">)</span>
+    <span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">&quot;Meter output names must pair uniquely with signal expressions&quot;</span>
+        <span class="p">)</span>
+
+    <span class="c1"># Native construction can separate the presentation name from its DAE</span>
+    <span class="c1"># suffix. Existing imported models retain their established identities.</span>
+    <span class="k">if</span> <span class="n">symbol_suffix</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">resolved_symbol_suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">name</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">resolved_symbol_suffix</span> <span class="o">=</span> <span class="n">normalize_rms_meter_symbol_fragment</span><span class="p">(</span><span class="n">symbol_suffix</span><span class="p">)</span>
+
+    <span class="c1"># Each visible output owns one residual against the physical expression.</span>
+    <span class="c1"># Imported aliases remain lookup keys only and cannot leak into the block UI.</span>
+    <span class="k">for</span> <span class="n">signal_name</span><span class="p">,</span> <span class="n">signal_expr</span> <span class="ow">in</span> <span class="n">signal_expressions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">output_signal_name</span> <span class="o">=</span> <span class="n">resolved_output_signal_names</span><span class="p">[</span><span class="n">output_index</span><span class="p">]</span>
+        <span class="n">output_var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_signal_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">resolved_symbol_suffix</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">shared_reference</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">signal_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">algebraic_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">output_var</span><span class="p">)</span>
+        <span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">output_var</span> <span class="o">-</span> <span class="n">signal_expr</span><span class="p">)</span>
+        <span class="n">out_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">output_var</span><span class="p">)</span>
+        <span class="n">output_var_by_signal_name</span><span class="p">[</span><span class="n">signal_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">output_var</span>
+        <span class="n">output_index</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+        <span class="n">algebraic_vars</span><span class="o">=</span><span class="n">algebraic_vars</span><span class="p">,</span>
+        <span class="n">algebraic_eqs</span><span class="o">=</span><span class="n">algebraic_eqs</span><span class="p">,</span>
+        <span class="n">out_vars</span><span class="o">=</span><span class="n">out_vars</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">block</span><span class="p">,</span> <span class="n">output_var_by_signal_name</span></div>
+
+
+
+<div class="viewcode-block" id="build_rms_physical_signal_meter_block">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.buses.html#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_physical_signal_meter_block">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_physical_signal_meter_block</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">signal_expressions</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Expr</span><span class="p">],</span>
+        <span class="n">output_signal_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">symbol_suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build one canonical physical RMS meter with algebraic and initialization equations.</span>
+
+<span class="sd">    This constructor is source-format independent. Importers normalize their</span>
+<span class="sd">    aliases before calling it, while native editors and scripts can call the</span>
+<span class="sd">    same function directly.</span>
+
+<span class="sd">    :param vf: Circuit variable factory that owns the generated symbols.</span>
+<span class="sd">    :param signal_expressions: Lookup aliases paired with physical expressions.</span>
+<span class="sd">    :param output_signal_names: VeraGrid-facing output names in lookup order.</span>
+<span class="sd">    :param name: VeraGrid-facing meter block name.</span>
+<span class="sd">    :param symbol_suffix: Optional parser-safe variable suffix for native use.</span>
+<span class="sd">    :return: Pair ``(meter block, output variable by lookup alias)``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">meter_block</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">output_by_alias_name</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span>
+    <span class="n">meter_block</span><span class="p">,</span> <span class="n">output_by_alias_name</span> <span class="o">=</span> <span class="n">build_signal_meter_block</span><span class="p">(</span>
+        <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span>
+        <span class="n">signal_expressions</span><span class="o">=</span><span class="n">signal_expressions</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+        <span class="n">output_signal_names</span><span class="o">=</span><span class="n">output_signal_names</span><span class="p">,</span>
+        <span class="n">symbol_suffix</span><span class="o">=</span><span class="n">symbol_suffix</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Startup values use the same physical expressions as the algebraic</span>
+    <span class="c1"># residuals, so opening the block exposes a complete, inspectable model.</span>
+    <span class="n">alias_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">source_expression</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="k">for</span> <span class="n">alias_name</span><span class="p">,</span> <span class="n">source_expression</span> <span class="ow">in</span> <span class="n">signal_expressions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">output_var</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">output_by_alias_name</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">alias_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">output_var</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="s2">&quot;RMS meter output lookup is incomplete&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">meter_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">output_var</span><span class="p">]</span> <span class="o">=</span> <span class="n">source_expression</span>
+
+    <span class="k">return</span> <span class="n">meter_block</span><span class="p">,</span> <span class="n">output_by_alias_name</span></div>
+
+
+
+<div class="viewcode-block" id="build_rms_station_meter_bundle">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.buses.html#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_station_meter_bundle">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_rms_station_meter_bundle</span><span class="p">(</span><span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+                                   <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                                   <span class="n">dc_plus_v</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                   <span class="n">dc_minus_v</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                   <span class="n">dc_current</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                   <span class="n">nominal_frequency_hz</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                   <span class="n">local_vm</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                   <span class="n">local_va</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                   <span class="n">local_p</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                   <span class="n">local_q</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                   <span class="n">poc1_vm</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                   <span class="n">poc1_va</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                   <span class="n">poc1_p</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                   <span class="n">poc1_q</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                   <span class="n">poc2_vm</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                   <span class="n">poc2_va</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                   <span class="n">poc2_p</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                   <span class="n">poc2_q</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                                   <span class="n">ucap</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                                   <span class="n">measured_frequency_hz</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Block</span><span class="p">],</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Build a complete VeraGrid RMS station measurement bundle.</span>
+
+<span class="sd">    :param vf: Shared variable factory.</span>
+<span class="sd">    :param label: Stable suffix appended to generated block names.</span>
+<span class="sd">    :param dc_plus_v: Positive DC terminal voltage.</span>
+<span class="sd">    :param dc_minus_v: Negative DC terminal voltage.</span>
+<span class="sd">    :param dc_current: DC current seen by the control.</span>
+<span class="sd">    :param nominal_frequency_hz: Nominal frequency in Hz.</span>
+<span class="sd">    :param local_vm: Local AC voltage magnitude.</span>
+<span class="sd">    :param local_va: Local AC voltage angle.</span>
+<span class="sd">    :param local_p: Local active power.</span>
+<span class="sd">    :param local_q: Local reactive power.</span>
+<span class="sd">    :param poc1_vm: PoC1 voltage magnitude.</span>
+<span class="sd">    :param poc1_va: PoC1 voltage angle.</span>
+<span class="sd">    :param poc1_p: PoC1 active power.</span>
+<span class="sd">    :param poc1_q: PoC1 reactive power.</span>
+<span class="sd">    :param poc2_vm: PoC2 voltage magnitude.</span>
+<span class="sd">    :param poc2_va: PoC2 voltage angle.</span>
+<span class="sd">    :param poc2_p: PoC2 active power.</span>
+<span class="sd">    :param poc2_q: PoC2 reactive power.</span>
+<span class="sd">    :param ucap: Optional capacitor-voltage proxy.</span>
+<span class="sd">    :param measured_frequency_hz: Optional measured frequency override.</span>
+<span class="sd">    :return: Pair ``(measurement_blocks, signal_output_by_name)``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">blocks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Block</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">signal_output_by_name</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">resolved_measured_frequency_hz</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">nominal_frequency_hz</span> <span class="k">if</span> <span class="n">measured_frequency_hz</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">measured_frequency_hz</span>
+    <span class="n">resolved_ucap</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="k">if</span> <span class="n">ucap</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">ucap</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">outputs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span>
+
+    <span class="c1"># One station owns DC, local AC, point-of-connection and phase measurements.</span>
+    <span class="n">block</span><span class="p">,</span> <span class="n">outputs</span> <span class="o">=</span> <span class="n">build_signal_meter_block</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">,</span>
+        <span class="p">{</span><span class="s2">&quot;udc_p&quot;</span><span class="p">:</span> <span class="n">build_rms_voltage_meter_outputs_from_dc</span><span class="p">(</span><span class="n">dc_plus_v</span><span class="p">,</span> <span class="n">nominal_frequency_hz</span><span class="p">)[</span><span class="s2">&quot;ur&quot;</span><span class="p">]},</span>
+        <span class="sa">f</span><span class="s2">&quot;DCPlusMeas_</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+    <span class="n">signal_output_by_name</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span>
+
+    <span class="n">block</span><span class="p">,</span> <span class="n">outputs</span> <span class="o">=</span> <span class="n">build_signal_meter_block</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">,</span>
+        <span class="p">{</span><span class="s2">&quot;udc_n&quot;</span><span class="p">:</span> <span class="n">build_rms_voltage_meter_outputs_from_dc</span><span class="p">(</span><span class="n">dc_minus_v</span><span class="p">,</span> <span class="n">nominal_frequency_hz</span><span class="p">)[</span><span class="s2">&quot;ur&quot;</span><span class="p">]},</span>
+        <span class="sa">f</span><span class="s2">&quot;DCMinusMeas_</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+    <span class="n">signal_output_by_name</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span>
+
+    <span class="n">block</span><span class="p">,</span> <span class="n">outputs</span> <span class="o">=</span> <span class="n">build_signal_meter_block</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">,</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;idc_in&quot;</span><span class="p">:</span> <span class="n">dc_current</span><span class="p">,</span>
+            <span class="s2">&quot;Ucap&quot;</span><span class="p">:</span> <span class="n">resolved_ucap</span><span class="p">,</span>
+            <span class="s2">&quot;f_Hz_in&quot;</span><span class="p">:</span> <span class="n">resolved_measured_frequency_hz</span><span class="p">,</span>
+            <span class="s2">&quot;fn_Hz_in&quot;</span><span class="p">:</span> <span class="n">nominal_frequency_hz</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="sa">f</span><span class="s2">&quot;DCCurrentMeas_</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+    <span class="n">signal_output_by_name</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span>
+
+    <span class="n">block</span><span class="p">,</span> <span class="n">outputs</span> <span class="o">=</span> <span class="n">build_signal_meter_block</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">,</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;u1r_loc&quot;</span><span class="p">:</span> <span class="n">build_rms_voltage_meter_outputs_from_polar</span><span class="p">(</span><span class="n">local_vm</span><span class="p">,</span> <span class="n">local_va</span><span class="p">,</span> <span class="n">resolved_measured_frequency_hz</span><span class="p">,</span> <span class="n">nominal_frequency_hz</span><span class="p">)[</span><span class="s2">&quot;ur&quot;</span><span class="p">],</span>
+            <span class="s2">&quot;u1i_loc&quot;</span><span class="p">:</span> <span class="n">build_rms_voltage_meter_outputs_from_polar</span><span class="p">(</span><span class="n">local_vm</span><span class="p">,</span> <span class="n">local_va</span><span class="p">,</span> <span class="n">resolved_measured_frequency_hz</span><span class="p">,</span> <span class="n">nominal_frequency_hz</span><span class="p">)[</span><span class="s2">&quot;ui&quot;</span><span class="p">],</span>
+        <span class="p">},</span>
+        <span class="sa">f</span><span class="s2">&quot;LocalVMeas_</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+    <span class="n">signal_output_by_name</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span>
+
+    <span class="n">block</span><span class="p">,</span> <span class="n">outputs</span> <span class="o">=</span> <span class="n">build_signal_meter_block</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">,</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;i1r_loc&quot;</span><span class="p">:</span> <span class="n">build_rms_current_meter_outputs_from_pq</span><span class="p">(</span><span class="n">local_vm</span><span class="p">,</span> <span class="n">local_va</span><span class="p">,</span> <span class="n">local_p</span><span class="p">,</span> <span class="n">local_q</span><span class="p">)[</span><span class="s2">&quot;ir&quot;</span><span class="p">],</span>
+            <span class="s2">&quot;i1i_loc&quot;</span><span class="p">:</span> <span class="n">build_rms_current_meter_outputs_from_pq</span><span class="p">(</span><span class="n">local_vm</span><span class="p">,</span> <span class="n">local_va</span><span class="p">,</span> <span class="n">local_p</span><span class="p">,</span> <span class="n">local_q</span><span class="p">)[</span><span class="s2">&quot;ii&quot;</span><span class="p">],</span>
+        <span class="p">},</span>
+        <span class="sa">f</span><span class="s2">&quot;LocalIMeas_</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+    <span class="n">signal_output_by_name</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span>
+
+    <span class="n">block</span><span class="p">,</span> <span class="n">outputs</span> <span class="o">=</span> <span class="n">build_signal_meter_block</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">,</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;u1r_poc&quot;</span><span class="p">:</span> <span class="n">build_rms_voltage_meter_outputs_from_polar</span><span class="p">(</span><span class="n">poc1_vm</span><span class="p">,</span> <span class="n">poc1_va</span><span class="p">,</span> <span class="n">resolved_measured_frequency_hz</span><span class="p">,</span> <span class="n">nominal_frequency_hz</span><span class="p">)[</span><span class="s2">&quot;ur&quot;</span><span class="p">],</span>
+            <span class="s2">&quot;u1i_poc&quot;</span><span class="p">:</span> <span class="n">build_rms_voltage_meter_outputs_from_polar</span><span class="p">(</span><span class="n">poc1_vm</span><span class="p">,</span> <span class="n">poc1_va</span><span class="p">,</span> <span class="n">resolved_measured_frequency_hz</span><span class="p">,</span> <span class="n">nominal_frequency_hz</span><span class="p">)[</span><span class="s2">&quot;ui&quot;</span><span class="p">],</span>
+            <span class="s2">&quot;u1r_poc2&quot;</span><span class="p">:</span> <span class="n">build_rms_voltage_meter_outputs_from_polar</span><span class="p">(</span><span class="n">poc2_vm</span><span class="p">,</span> <span class="n">poc2_va</span><span class="p">,</span> <span class="n">resolved_measured_frequency_hz</span><span class="p">,</span> <span class="n">nominal_frequency_hz</span><span class="p">)[</span><span class="s2">&quot;ur&quot;</span><span class="p">],</span>
+            <span class="s2">&quot;u1i_poc2&quot;</span><span class="p">:</span> <span class="n">build_rms_voltage_meter_outputs_from_polar</span><span class="p">(</span><span class="n">poc2_vm</span><span class="p">,</span> <span class="n">poc2_va</span><span class="p">,</span> <span class="n">resolved_measured_frequency_hz</span><span class="p">,</span> <span class="n">nominal_frequency_hz</span><span class="p">)[</span><span class="s2">&quot;ui&quot;</span><span class="p">],</span>
+        <span class="p">},</span>
+        <span class="sa">f</span><span class="s2">&quot;PocVMeas_</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+    <span class="n">signal_output_by_name</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span>
+
+    <span class="n">block</span><span class="p">,</span> <span class="n">outputs</span> <span class="o">=</span> <span class="n">build_signal_meter_block</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">,</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;i1r_poc&quot;</span><span class="p">:</span> <span class="n">build_rms_current_meter_outputs_from_pq</span><span class="p">(</span><span class="n">poc1_vm</span><span class="p">,</span> <span class="n">poc1_va</span><span class="p">,</span> <span class="n">poc1_p</span><span class="p">,</span> <span class="n">poc1_q</span><span class="p">)[</span><span class="s2">&quot;ir&quot;</span><span class="p">],</span>
+            <span class="s2">&quot;i1i_poc&quot;</span><span class="p">:</span> <span class="n">build_rms_current_meter_outputs_from_pq</span><span class="p">(</span><span class="n">poc1_vm</span><span class="p">,</span> <span class="n">poc1_va</span><span class="p">,</span> <span class="n">poc1_p</span><span class="p">,</span> <span class="n">poc1_q</span><span class="p">)[</span><span class="s2">&quot;ii&quot;</span><span class="p">],</span>
+            <span class="s2">&quot;i1r_poc2&quot;</span><span class="p">:</span> <span class="n">build_rms_current_meter_outputs_from_pq</span><span class="p">(</span><span class="n">poc2_vm</span><span class="p">,</span> <span class="n">poc2_va</span><span class="p">,</span> <span class="n">poc2_p</span><span class="p">,</span> <span class="n">poc2_q</span><span class="p">)[</span><span class="s2">&quot;ir&quot;</span><span class="p">],</span>
+            <span class="s2">&quot;i1i_poc2&quot;</span><span class="p">:</span> <span class="n">build_rms_current_meter_outputs_from_pq</span><span class="p">(</span><span class="n">poc2_vm</span><span class="p">,</span> <span class="n">poc2_va</span><span class="p">,</span> <span class="n">poc2_p</span><span class="p">,</span> <span class="n">poc2_q</span><span class="p">)[</span><span class="s2">&quot;ii&quot;</span><span class="p">],</span>
+        <span class="p">},</span>
+        <span class="sa">f</span><span class="s2">&quot;PocIMeas_</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+    <span class="n">signal_output_by_name</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span>
+
+    <span class="n">block</span><span class="p">,</span> <span class="n">outputs</span> <span class="o">=</span> <span class="n">build_signal_meter_block</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">,</span>
+        <span class="n">build_rms_pll_meter_outputs</span><span class="p">(</span><span class="n">local_va</span><span class="p">,</span> <span class="n">resolved_measured_frequency_hz</span><span class="p">,</span> <span class="n">nominal_frequency_hz</span><span class="p">),</span>
+        <span class="sa">f</span><span class="s2">&quot;PLLMeas_</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+    <span class="n">signal_output_by_name</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">blocks</span><span class="p">,</span> <span class="n">signal_output_by_name</span></div>
+
+
+
+<div class="viewcode-block" id="connect_meter_signal_outputs_to_block_inputs">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.buses.html#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.connect_meter_signal_outputs_to_block_inputs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">connect_meter_signal_outputs_to_block_inputs</span><span class="p">(</span><span class="n">block</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span>
+                                                 <span class="n">signal_output_by_name</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Var</span><span class="p">],</span>
+                                                 <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Connect block input variables to one signal dictionary by exact name.</span>
+
+<span class="sd">    :param block: Target block receiving the signals.</span>
+<span class="sd">    :param signal_output_by_name: Signal-name to source-variable mapping.</span>
+<span class="sd">    :param var_factory: Shared variable factory.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">input_var</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="n">source_var</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span>
+
+    <span class="c1"># Name-based connection keeps source interfaces stable without per-signal plumbing.</span>
+    <span class="k">for</span> <span class="n">input_var</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">:</span>
+        <span class="n">source_var</span> <span class="o">=</span> <span class="n">signal_output_by_name</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">input_var</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">source_var</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">var_factory</span><span class="o">.</span><span class="n">add_connections</span><span class="p">([</span><span class="n">input_var</span><span class="p">],</span> <span class="p">[</span><span class="n">source_var</span><span class="p">])</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

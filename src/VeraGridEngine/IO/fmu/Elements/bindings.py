@@ -396,7 +396,7 @@ def resolve_fmi_three_float64_session_value_selectors(
     )
 
 
-def _reject_indexed_fmu_ref_bindings(
+def reject_indexed_fmu_ref_bindings(
     input_bindings: tuple[FmuRefBinding, ...],
     output_bindings: tuple[FmuRefBinding, ...],
 ) -> None:
@@ -556,7 +556,7 @@ class FmiThreeConfigurationSessionValues:
         self.uint64_values: tuple[int, ...] = uint64_values
 
 
-def _build_fmi_three_configuration_session_values(
+def build_fmi_three_configuration_session_values(
     configuration_float64_values: tuple[
         FmiThreeFloat64ConfigurationValue, ...
     ],
@@ -575,7 +575,7 @@ def _build_fmi_three_configuration_session_values(
     :return: Names and values ordered for the isolated runtime session.
     """
 
-    _validate_fmi_three_configuration_values(
+    validate_fmi_three_configuration_values(
         configuration_float64_values=configuration_float64_values,
         configuration_uint64_values=configuration_uint64_values,
     )
@@ -626,7 +626,7 @@ def _build_fmi_three_configuration_session_values(
     )
 
 
-def _validate_fmi_three_configuration_values(
+def validate_fmi_three_configuration_values(
     configuration_float64_values: tuple[
         FmiThreeFloat64ConfigurationValue, ...
     ],

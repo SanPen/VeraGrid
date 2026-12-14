@@ -88,10 +88,10 @@ def get_total_linear_opf_cost_proxy(grid: vg.MultiCircuit,
     batteries = grid.get_batteries()
     for local_t_idx, global_t_idx in enumerate(selected_time_indices):
         for k, battery in enumerate(batteries):
-            if battery.get_active_at(int(global_t_idx)) and battery.bus is not None:
-                total_cost += float(battery.get_Cost0_at(int(global_t_idx)))
+            if battery.get_active_at(int(global_t_idx), 0) and battery.bus is not None:
+                total_cost += float(battery.get_Cost0_at(int(global_t_idx), 0))
                 total_cost += float(
-                    battery.get_Cost_at(int(global_t_idx)) * max(results.battery_power[local_t_idx, k], 0.0)
+                    battery.get_Cost_at(int(global_t_idx), 0) * max(results.battery_power[local_t_idx, k], 0.0)
                 )
 
     return total_cost
@@ -149,10 +149,10 @@ def test_gslv_linear_opf() -> None:
     set_unique_linear_cost_profiles(grid_gc)
 
     # Native engine
-    driver1 = vg.OptimalPowerFlowTimeSeriesDriver(grid=grid_gc, engine=vg.EngineType.VeraGrid)
+    driver1 = vg.OptimalPowerFlowTimeSeriesDriver(grid=grid_gc, scn_idx=0, engine=vg.EngineType.VeraGrid)
     driver1.run()
 
-    driver2 = vg.OptimalPowerFlowTimeSeriesDriver(grid=grid_gc, engine=vg.EngineType.GSLV)
+    driver2 = vg.OptimalPowerFlowTimeSeriesDriver(grid=grid_gc, scn_idx=0, engine=vg.EngineType.GSLV)
     driver2.run()
 
     assert_linear_opf_results_compatible(grid_gc, None, driver1.results, driver2.results)
@@ -170,12 +170,12 @@ def test_gslv_linear_opf_time_slices() -> None:
     grid_gc = vg.open_file(filename=fname)
     set_unique_linear_cost_profiles(grid_gc)
 
-    driver1 = vg.OptimalPowerFlowTimeSeriesDriver(grid=grid_gc,
+    driver1 = vg.OptimalPowerFlowTimeSeriesDriver(grid=grid_gc, scn_idx=0,
                                                   time_indices=time_indices,
                                                   engine=vg.EngineType.VeraGrid)
     driver1.run()
 
-    driver2 = vg.OptimalPowerFlowTimeSeriesDriver(grid=grid_gc,
+    driver2 = vg.OptimalPowerFlowTimeSeriesDriver(grid=grid_gc, scn_idx=0,
                                                   time_indices=time_indices,
                                                   engine=vg.EngineType.GSLV)
     driver2.run()
@@ -197,12 +197,12 @@ def test_gslv_linear_opf_daily_grouping() -> None:
     set_unique_linear_cost_profiles(grid_gc)
     options = vg.OptimalPowerFlowOptions(time_grouping=vg.TimeGrouping.Daily)
 
-    driver1 = vg.OptimalPowerFlowTimeSeriesDriver(grid=grid_gc,
+    driver1 = vg.OptimalPowerFlowTimeSeriesDriver(grid=grid_gc, scn_idx=0,
                                                   options=options,
                                                   engine=vg.EngineType.VeraGrid)
     driver1.run()
 
-    driver2 = vg.OptimalPowerFlowTimeSeriesDriver(grid=grid_gc,
+    driver2 = vg.OptimalPowerFlowTimeSeriesDriver(grid=grid_gc, scn_idx=0,
                                                   options=options,
                                                   engine=vg.EngineType.GSLV)
     driver2.run()

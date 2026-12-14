@@ -18,7 +18,7 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
 from PySide6.QtWidgets import (QAbstractButton, QAbstractItemView, QApplication, QComboBox,
     QDialog, QDialogButtonBox, QHBoxLayout, QHeaderView,
     QLabel, QPushButton, QSizePolicy, QSpacerItem,
-    QTableView, QVBoxLayout, QWidget)
+    QTabWidget, QTableView, QVBoxLayout, QWidget)
 
 class Ui_ValidationSectionDialog(object):
     def setupUi(self, ValidationSectionDialog):
@@ -30,16 +30,24 @@ class Ui_ValidationSectionDialog(object):
         self.mainLayout.setSpacing(6)
         self.mainLayout.setObjectName(u"mainLayout")
         self.mainLayout.setContentsMargins(6, 6, 6, 6)
-        self.introLabel = QLabel(ValidationSectionDialog)
+        self.tabWidget = QTabWidget(ValidationSectionDialog)
+        self.tabWidget.setObjectName(u"tabWidget")
+        self.validationTab = QWidget()
+        self.validationTab.setObjectName(u"validationTab")
+        self.validationLayout = QVBoxLayout(self.validationTab)
+        self.validationLayout.setSpacing(6)
+        self.validationLayout.setObjectName(u"validationLayout")
+        self.validationLayout.setContentsMargins(6, 6, 6, 6)
+        self.introLabel = QLabel(self.validationTab)
         self.introLabel.setObjectName(u"introLabel")
         self.introLabel.setWordWrap(True)
 
-        self.mainLayout.addWidget(self.introLabel)
+        self.validationLayout.addWidget(self.introLabel)
 
         self.summaryFilterLayout = QHBoxLayout()
         self.summaryFilterLayout.setSpacing(6)
         self.summaryFilterLayout.setObjectName(u"summaryFilterLayout")
-        self.summaryLabel = QLabel(ValidationSectionDialog)
+        self.summaryLabel = QLabel(self.validationTab)
         self.summaryLabel.setObjectName(u"summaryLabel")
         font = QFont()
         font.setBold(True)
@@ -51,21 +59,21 @@ class Ui_ValidationSectionDialog(object):
 
         self.summaryFilterLayout.addItem(self.summaryHorizontalSpacer)
 
-        self.filterLabel = QLabel(ValidationSectionDialog)
+        self.filterLabel = QLabel(self.validationTab)
         self.filterLabel.setObjectName(u"filterLabel")
 
         self.summaryFilterLayout.addWidget(self.filterLabel)
 
-        self.resultsFilterComboBox = QComboBox(ValidationSectionDialog)
+        self.resultsFilterComboBox = QComboBox(self.validationTab)
         self.resultsFilterComboBox.setObjectName(u"resultsFilterComboBox")
         self.resultsFilterComboBox.setMinimumSize(QSize(220, 0))
 
         self.summaryFilterLayout.addWidget(self.resultsFilterComboBox)
 
 
-        self.mainLayout.addLayout(self.summaryFilterLayout)
+        self.validationLayout.addLayout(self.summaryFilterLayout)
 
-        self.resultsTableView = QTableView(ValidationSectionDialog)
+        self.resultsTableView = QTableView(self.validationTab)
         self.resultsTableView.setObjectName(u"resultsTableView")
         self.resultsTableView.setMinimumSize(QSize(0, 220))
         self.resultsTableView.setAlternatingRowColors(True)
@@ -76,9 +84,9 @@ class Ui_ValidationSectionDialog(object):
         self.resultsTableView.horizontalHeader().setStretchLastSection(True)
         self.resultsTableView.verticalHeader().setVisible(False)
 
-        self.mainLayout.addWidget(self.resultsTableView)
+        self.validationLayout.addWidget(self.resultsTableView)
 
-        self.emptyStateLabel = QLabel(ValidationSectionDialog)
+        self.emptyStateLabel = QLabel(self.validationTab)
         self.emptyStateLabel.setObjectName(u"emptyStateLabel")
         self.emptyStateLabel.setVisible(False)
         sizePolicy = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding)
@@ -89,29 +97,40 @@ class Ui_ValidationSectionDialog(object):
         self.emptyStateLabel.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.emptyStateLabel.setWordWrap(True)
 
-        self.mainLayout.addWidget(self.emptyStateLabel)
+        self.validationLayout.addWidget(self.emptyStateLabel)
 
-        self.buttonLayout = QHBoxLayout()
-        self.buttonLayout.setSpacing(6)
-        self.buttonLayout.setObjectName(u"buttonLayout")
-        self.showIssuesButton = QPushButton(ValidationSectionDialog)
+        self.issuesButtonLayout = QHBoxLayout()
+        self.issuesButtonLayout.setSpacing(6)
+        self.issuesButtonLayout.setObjectName(u"issuesButtonLayout")
+        self.showIssuesButton = QPushButton(self.validationTab)
         self.showIssuesButton.setObjectName(u"showIssuesButton")
 
-        self.buttonLayout.addWidget(self.showIssuesButton)
+        self.issuesButtonLayout.addWidget(self.showIssuesButton)
 
-        self.buttonHorizontalSpacer = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+        self.issuesHorizontalSpacer = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
-        self.buttonLayout.addItem(self.buttonHorizontalSpacer)
+        self.issuesButtonLayout.addItem(self.issuesHorizontalSpacer)
+
+
+        self.validationLayout.addLayout(self.issuesButtonLayout)
+
+        self.tabWidget.addTab(self.validationTab, "")
+        self.inspectTab = QWidget()
+        self.inspectTab.setObjectName(u"inspectTab")
+        self.inspectLayout = QVBoxLayout(self.inspectTab)
+        self.inspectLayout.setSpacing(6)
+        self.inspectLayout.setObjectName(u"inspectLayout")
+        self.inspectLayout.setContentsMargins(6, 6, 6, 6)
+        self.tabWidget.addTab(self.inspectTab, "")
+
+        self.mainLayout.addWidget(self.tabWidget)
 
         self.buttonBox = QDialogButtonBox(ValidationSectionDialog)
         self.buttonBox.setObjectName(u"buttonBox")
         self.buttonBox.setOrientation(Qt.Orientation.Horizontal)
         self.buttonBox.setStandardButtons(QDialogButtonBox.StandardButton.Ok)
 
-        self.buttonLayout.addWidget(self.buttonBox)
-
-
-        self.mainLayout.addLayout(self.buttonLayout)
+        self.mainLayout.addWidget(self.buttonBox)
 
 #if QT_CONFIG(shortcut)
         self.filterLabel.setBuddy(self.resultsFilterComboBox)
@@ -120,11 +139,14 @@ class Ui_ValidationSectionDialog(object):
         self.retranslateUi(ValidationSectionDialog)
         self.buttonBox.accepted.connect(ValidationSectionDialog.accept)
 
+        self.tabWidget.setCurrentIndex(0)
+
+
         QMetaObject.connectSlotsByName(ValidationSectionDialog)
     # setupUi
 
     def retranslateUi(self, ValidationSectionDialog):
-        ValidationSectionDialog.setWindowTitle(QCoreApplication.translate("ValidationSectionDialog", u"Model Consistency Validation", None))
+        ValidationSectionDialog.setWindowTitle(QCoreApplication.translate("ValidationSectionDialog", u"Model Validation and Inspection", None))
         self.introLabel.setText(QCoreApplication.translate("ValidationSectionDialog", u"Check the edited model's equation counts, variable names, parameter mappings, and variable initialization. This report is informational and does not block saving the model.", None))
         self.summaryLabel.setText("")
         self.filterLabel.setText(QCoreApplication.translate("ValidationSectionDialog", u"Show:", None))
@@ -136,5 +158,7 @@ class Ui_ValidationSectionDialog(object):
         self.showIssuesButton.setToolTip(QCoreApplication.translate("ValidationSectionDialog", u"Show issues in the model", None))
 #endif // QT_CONFIG(tooltip)
         self.showIssuesButton.setText(QCoreApplication.translate("ValidationSectionDialog", u"Show Issues", None))
+        self.tabWidget.setTabText(self.tabWidget.indexOf(self.validationTab), QCoreApplication.translate("ValidationSectionDialog", u"Validate", None))
+        self.tabWidget.setTabText(self.tabWidget.indexOf(self.inspectTab), QCoreApplication.translate("ValidationSectionDialog", u"Inspect model", None))
     # retranslateUi
 

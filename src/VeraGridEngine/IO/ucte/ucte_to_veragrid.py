@@ -632,8 +632,8 @@ def apply_tap_table(elm: dev.Transformer2W,
         if abs(ucte_elm.reactance) > 1e-12:
             im_corr[idx] = tap_table.reactance / ucte_elm.reactance
 
-    tap_data["impedance_correction_real"] = re_corr.tolist()
-    tap_data["impedance_correction_imag"] = im_corr.tolist()
+    tap_data["impedance_factor_real"] = re_corr.tolist()
+    tap_data["impedance_factor_imag"] = im_corr.tolist()
     tap_data["tap_position"] = current_tap_number - low_tap_position
     elm.tap_changer.parse(tap_data, logger=logger)
 

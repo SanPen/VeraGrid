@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.cim.cgmes.cgmes_export &mdash; VeraGrid 6.0.20 documentation</title>
+  <title>VeraGridEngine.IO.cim.cgmes.cgmes_export &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=f001e538"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -44,9 +44,11 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/small_signal_stability.html">🔍 Small-Signal stability analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -54,11 +56,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -67,12 +74,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -119,6 +127,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.cim.cgmes.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">Base</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.cim.cgmes.cgmes_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">CgmesCircuit</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.cim.cgmes.rdfs_serializations</span><span class="w"> </span><span class="kn">import</span> <span class="n">RDFS_serialization_2_4_15</span><span class="p">,</span> <span class="n">RDFS_serialization_3_0_0</span>
@@ -214,6 +223,19 @@
 <div class="viewcode-block" id="CimExporter">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CimExporter</span><span class="p">:</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;cgmes_circuit&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;profiles_to_export&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;one_file_per_profile&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;export_OP&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;export_SC&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;profile_uris&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;namespaces&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;enum_dict&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;about_dict&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;class_filters&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cgmes_circuit</span><span class="p">:</span> <span class="n">CgmesCircuit</span><span class="p">,</span>
                  <span class="n">profiles_to_export</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">CgmesProfileType</span><span class="p">],</span>
                  <span class="n">one_file_per_profile</span><span class="p">:</span> <span class="nb">bool</span><span class="p">):</span>
@@ -356,6 +378,12 @@
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">new_prof</span> <span class="o">=</span> <span class="n">json_dict</span><span class="p">[</span><span class="s1">&#39;ProfileKeyword&#39;</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">&#39;[]&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;,&#39;</span><span class="p">)</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">class_filters</span><span class="p">[</span><span class="n">json_dict</span><span class="p">[</span><span class="s2">&quot;Class Name&quot;</span><span class="p">][</span><span class="n">i</span><span class="p">]][</span><span class="n">p_key</span><span class="p">][</span><span class="s2">&quot;Profile&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">new_prof</span><span class="p">)</span>
+
+        <span class="c1"># The 2.4.15 state-variable schema declares this attribute in SV, not OP.</span>
+        <span class="k">if</span> <span class="n">cgmes_circuit</span><span class="o">.</span><span class="n">cgmes_version</span> <span class="o">==</span> <span class="n">CGMESVersions</span><span class="o">.</span><span class="n">v2_4_15</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">class_filters</span><span class="p">[</span><span class="s2">&quot;SvStatus&quot;</span><span class="p">][</span><span class="s2">&quot;inService&quot;</span><span class="p">][</span><span class="s2">&quot;Profile&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;SV&quot;</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
 
 <div class="viewcode-block" id="CimExporter.export">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.export">[docs]</a>
@@ -625,7 +653,10 @@
         <span class="k">for</span> <span class="n">class_name</span><span class="p">,</span> <span class="n">filters</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">class_filters</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">objects</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cgmes_circuit</span><span class="o">.</span><span class="n">get_objects_list</span><span class="p">(</span><span class="n">elm_type</span><span class="o">=</span><span class="n">class_name</span><span class="p">)</span>
             <span class="n">use_declared_property_fallback</span> <span class="o">=</span> <span class="kc">False</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">in_profile</span><span class="p">(</span><span class="n">filters</span><span class="p">,</span> <span class="n">profile</span><span class="p">):</span>
+            <span class="c1"># EQ SubLoadArea references LoadArea even though its attributes belong to OP.</span>
+            <span class="n">load_area_in_eq</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cgmes_circuit</span><span class="o">.</span><span class="n">cgmes_version</span> <span class="o">==</span> <span class="n">CGMESVersions</span><span class="o">.</span><span class="n">v2_4_15</span>
+                                     <span class="ow">and</span> <span class="n">profile</span> <span class="o">==</span> <span class="s2">&quot;EQ&quot;</span> <span class="ow">and</span> <span class="n">class_name</span> <span class="o">==</span> <span class="s2">&quot;LoadArea&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">in_profile</span><span class="p">(</span><span class="n">filters</span><span class="p">,</span> <span class="n">profile</span><span class="p">)</span> <span class="ow">or</span> <span class="n">load_area_in_eq</span><span class="p">:</span>
                 <span class="k">pass</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">filters</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">profile</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">core_profiles</span><span class="p">:</span>
@@ -660,7 +691,7 @@
                         <span class="n">prop_text</span> <span class="o">=</span> <span class="s2">&quot;cim:&quot;</span> <span class="o">+</span> <span class="n">class_name</span> <span class="o">+</span> <span class="s2">&quot;.&quot;</span> <span class="o">+</span> <span class="n">attr_name</span>
                         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">attr_value</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
                             <span class="n">attr_type</span> <span class="o">=</span> <span class="s2">&quot;Association&quot;</span>
-                        <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">attr_value</span><span class="p">,</span> <span class="s2">&quot;rdfid&quot;</span><span class="p">):</span>
+                        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">attr_value</span><span class="p">,</span> <span class="n">Base</span><span class="p">):</span>
                             <span class="n">attr_type</span> <span class="o">=</span> <span class="s2">&quot;Association&quot;</span>
                         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">attr_value</span><span class="p">,</span> <span class="n">Enum</span><span class="p">):</span>
                             <span class="n">attr_type</span> <span class="o">=</span> <span class="s2">&quot;Enumeration&quot;</span>
@@ -684,7 +715,7 @@
                     <span class="k">if</span> <span class="n">attr_type</span> <span class="o">==</span> <span class="s2">&quot;Association&quot;</span><span class="p">:</span>
                         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">attr_value</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
                             <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">attr_value</span><span class="p">:</span>
-                                <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="s2">&quot;rdfid&quot;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">v</span><span class="o">.</span><span class="n">rdfid</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">Base</span><span class="p">)</span> <span class="ow">and</span> <span class="n">v</span><span class="o">.</span><span class="n">rdfid</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                                     <span class="n">child</span> <span class="o">=</span> <span class="n">Et</span><span class="o">.</span><span class="n">Element</span><span class="p">(</span><span class="n">prop_text</span><span class="p">)</span>
                                     <span class="n">child</span><span class="o">.</span><span class="n">attrib</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;rdf:resource&quot;</span><span class="p">:</span> <span class="s2">&quot;#_&quot;</span> <span class="o">+</span> <span class="n">v</span><span class="o">.</span><span class="n">rdfid</span><span class="p">}</span>
                                     <span class="n">element</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
@@ -693,7 +724,7 @@
                                     <span class="k">pass</span>
                             <span class="k">continue</span>
                         <span class="k">else</span><span class="p">:</span>
-                            <span class="k">if</span> <span class="n">attr_value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">attr_value</span><span class="p">,</span> <span class="s2">&quot;rdfid&quot;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">attr_value</span><span class="o">.</span><span class="n">rdfid</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">attr_value</span><span class="p">,</span> <span class="n">Base</span><span class="p">)</span> <span class="ow">and</span> <span class="n">attr_value</span><span class="o">.</span><span class="n">rdfid</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                                 <span class="n">child</span><span class="o">.</span><span class="n">attrib</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;rdf:resource&quot;</span><span class="p">:</span> <span class="s2">&quot;#_&quot;</span> <span class="o">+</span> <span class="n">attr_value</span><span class="o">.</span><span class="n">rdfid</span><span class="p">}</span>
                             <span class="k">else</span><span class="p">:</span>
                                 <span class="k">continue</span>
@@ -726,7 +757,7 @@
                             <span class="n">child</span><span class="o">.</span><span class="n">text</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">attr_value</span><span class="p">)</span>
                     <span class="n">element</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
                     <span class="n">has_child</span> <span class="o">=</span> <span class="kc">True</span>
-                <span class="k">if</span> <span class="n">has_child</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">has_child</span> <span class="ow">or</span> <span class="n">load_area_in_eq</span><span class="p">:</span>
                     <span class="n">other_elements</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">other_elements</span></div>
 </div>

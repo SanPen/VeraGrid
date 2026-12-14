@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Simulations.ContingencyAnalysis.Methods.optimal_linear_contingency_analysis &mdash; VeraGrid 6.7.12 documentation</title>
+  <title>VeraGridEngine.Simulations.ContingencyAnalysis.Methods.optimal_linear_contingency_analysis &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=b2832fc1"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -55,9 +56,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -75,7 +80,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -115,7 +120,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.ContingencyAnalysis.contingency_analysis_results</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContingencyAnalysisResults</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.LinearFactors.linear_analysis</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearAnalysis</span><span class="p">,</span> <span class="n">LinearMultiContingencies</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.ContingencyAnalysis.contingency_analysis_options</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContingencyAnalysisOptions</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.OPF.Formulations.linear_opf_ts</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_linear_opf_ts</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_ts</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_linear_opf_ts</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.OPF.opf_options</span><span class="w"> </span><span class="kn">import</span> <span class="n">OptimalPowerFlowOptions</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span><span class="p">,</span> <span class="n">CxVec</span>
 
@@ -130,27 +135,29 @@
                                         <span class="n">opf_options</span><span class="p">:</span> <span class="n">OptimalPowerFlowOptions</span><span class="p">,</span>
                                         <span class="n">linear_multiple_contingencies</span><span class="p">:</span> <span class="n">LinearMultiContingencies</span><span class="p">,</span>
                                         <span class="n">calling_class</span><span class="p">:</span> <span class="n">ContingencyAnalysisDriver</span><span class="p">,</span>
+                                        <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                                         <span class="n">t</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                                         <span class="n">t_prob</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
                                         <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">())</span> <span class="o">-&gt;</span> <span class="n">ContingencyAnalysisResults</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Run N-1 simulation in series with HELM, non-linear solution</span>
 <span class="sd">    :param grid: MultiCircuit</span>
 <span class="sd">    :param options: ContingencyAnalysisOptions</span>
 <span class="sd">    :param opf_options: OptimalPowerFlowOptions</span>
 <span class="sd">    :param linear_multiple_contingencies: LinearMultiContingencies</span>
 <span class="sd">    :param calling_class: ContingencyAnalysisDriver</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column to compile</span>
 <span class="sd">    :param t: time index, if None the snapshot is used</span>
 <span class="sd">    :param t_prob: probability of te time</span>
 <span class="sd">    :param logger: Logger object</span>
 <span class="sd">    :return: returns the results</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="k">if</span> <span class="n">calling_class</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">calling_class</span><span class="o">.</span><span class="n">report_text</span><span class="p">(</span><span class="s1">'Analyzing outage distribution factors in a non-linear fashion...'</span><span class="p">)</span>
+        <span class="n">calling_class</span><span class="o">.</span><span class="n">report_text</span><span class="p">(</span><span class="s1">&#39;Analyzing outage distribution factors in a non-linear fashion...&#39;</span><span class="p">)</span>
 
     <span class="c1"># set the numerical circuit</span>
-    <span class="n">nc</span> <span class="o">=</span> <span class="n">compile_numerical_circuit_at</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">nc</span> <span class="o">=</span> <span class="n">compile_numerical_circuit_at</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">t</span><span class="p">)</span>
 
     <span class="n">calc_branches</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_branches</span><span class="p">(</span><span class="n">add_hvdc</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">add_vsc</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">add_switch</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
@@ -187,10 +194,11 @@
     <span class="n">loadings_n</span> <span class="o">=</span> <span class="n">flows_n</span> <span class="o">/</span> <span class="p">(</span><span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span><span class="o">.</span><span class="n">rates</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">calling_class</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">calling_class</span><span class="o">.</span><span class="n">report_text</span><span class="p">(</span><span class="s1">'Computing optimal contingency evaluation...'</span><span class="p">)</span>
+        <span class="n">calling_class</span><span class="o">.</span><span class="n">report_text</span><span class="p">(</span><span class="s1">&#39;Computing optimal contingency evaluation...&#39;</span><span class="p">)</span>
 
     <span class="c1"># DC optimal power flow</span>
     <span class="n">opf_vars</span><span class="p">,</span> <span class="n">model</span> <span class="o">=</span> <span class="n">run_linear_opf_ts</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+                                        <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span>
                                         <span class="n">time_indices</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">t</span><span class="p">]),</span>
                                         <span class="n">dispatch_mode</span><span class="o">=</span><span class="n">opf_options</span><span class="o">.</span><span class="n">dispatch_mode</span><span class="p">,</span>
                                         <span class="n">solver_type</span><span class="o">=</span><span class="n">opf_options</span><span class="o">.</span><span class="n">mip_solver</span><span class="p">,</span>
@@ -255,7 +263,7 @@
         <span class="k">if</span> <span class="n">t</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">calling_class</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">calling_class</span><span class="o">.</span><span class="n">report_text</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s1">'Contingency group: </span><span class="si">{</span><span class="n">linear_multiple_contingencies</span><span class="o">.</span><span class="n">contingency_groups_used</span><span class="p">[</span><span class="n">ic</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+                    <span class="sa">f</span><span class="s1">&#39;Contingency group: </span><span class="si">{</span><span class="n">linear_multiple_contingencies</span><span class="o">.</span><span class="n">contingency_groups_used</span><span class="p">[</span><span class="n">ic</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
                 <span class="n">calling_class</span><span class="o">.</span><span class="n">report_progress2</span><span class="p">(</span><span class="n">ic</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">linear_multiple_contingencies</span><span class="o">.</span><span class="n">multi_contingencies</span><span class="p">))</span>
 
     <span class="n">results</span><span class="o">.</span><span class="n">lodf</span> <span class="o">=</span> <span class="n">linear_analysis</span><span class="o">.</span><span class="n">LODF</span>

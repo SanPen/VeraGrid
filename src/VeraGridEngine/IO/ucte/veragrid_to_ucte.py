@@ -410,7 +410,8 @@ def update_generation_limits_from_generator(aggregate: UcteBusAggregate,
 
 def add_generator_like_device(aggregate: UcteBusAggregate,
                               device: dev.Generator | dev.Battery | StaticGenerator,
-                              t_idx: int | None) -> None:
+                              t_idx: int | None,
+                              scn_idx: int) -> None:
     """
     Add one generator-like device to the bus aggregate using UCTE sign semantics.
 
@@ -419,8 +420,8 @@ def add_generator_like_device(aggregate: UcteBusAggregate,
     :param t_idx: Optional profile index.
     :return: None.
     """
-    active_power_mw: float = float(device.get_P_at(t_idx))
-    reactive_power_mvar: float = float(device.get_Q_at(t_idx))
+    active_power_mw: float = float(device.get_P_at(t_idx, scn_idx=scn_idx))
+    reactive_power_mvar: float = float(device.get_Q_at(t_idx, scn_idx=scn_idx))
 
     # UCTE generation is imported with the opposite sign, so the exporter must
     # invert VeraGrid generator injections to preserve the same numerical state.
@@ -432,6 +433,7 @@ def add_generator_like_device(aggregate: UcteBusAggregate,
 def add_load_like_device(aggregate: UcteBusAggregate,
                          device: dev.Load | ExternalGrid,
                          t_idx: int | None,
+                              scn_idx: int,
                          logger: Logger) -> None:
     """
     Add one load-like device to the bus aggregate.
@@ -442,13 +444,13 @@ def add_load_like_device(aggregate: UcteBusAggregate,
     :param logger: Export logger.
     :return: None.
     """
-    aggregate.active_load_mw += float(device.get_P_at(t_idx))
-    aggregate.reactive_load_mvar += float(device.get_Q_at(t_idx))
+    aggregate.active_load_mw += float(device.get_P_at(t_idx, scn_idx=scn_idx))
+    aggregate.reactive_load_mvar += float(device.get_Q_at(t_idx, scn_idx=scn_idx))
 
-    if abs(float(device.get_G_at(t_idx))) > 1e-9 or abs(float(device.get_B_at(t_idx))) > 1e-9:
+    if abs(float(device.get_G_at(t_idx, scn_idx=scn_idx))) > 1e-9 or abs(float(device.get_B_at(t_idx, scn_idx=scn_idx))) > 1e-9:
         logger.add_warning("UCTE node export ignores admittance terms on load-like devices",
                            device=device.name,
-                           value=f"G={device.get_G_at(t_idx)}, B={device.get_B_at(t_idx)}")
+                           value=f"G={device.get_G_at(t_idx, scn_idx=scn_idx)}, B={device.get_B_at(t_idx, scn_idx=scn_idx)}")
     else:
         pass
 
@@ -456,7 +458,8 @@ def add_load_like_device(aggregate: UcteBusAggregate,
 def update_aggregate_voltage_control_from_generator(aggregate: UcteBusAggregate,
                                                     bus: dev.Bus,
                                                     generator: dev.Generator | dev.Battery,
-                                                    t_idx: int | None) -> None:
+                                                    t_idx: int | None,
+                              scn_idx: int) -> None:
     """
     Apply one generator voltage-control mode to the aggregate node state.
 
@@ -471,7 +474,7 @@ def update_aggregate_voltage_control_from_generator(aggregate: UcteBusAggregate,
             aggregate.node_type = 2
         else:
             pass
-        aggregate.voltage_reference_kv = float(generator.get_Vset_at(t_idx)) * float(bus.Vnom)
+        aggregate.voltage_reference_kv = float(generator.get_Vset_at(t_idx, scn_idx=scn_idx)) * float(bus.Vnom)
     else:
         pass
 
@@ -480,6 +483,7 @@ def update_aggregate_from_external_grid(aggregate: UcteBusAggregate,
                                         bus: dev.Bus,
                                         external_grid: ExternalGrid,
                                         t_idx: int | None,
+                              scn_idx: int,
                                         logger: Logger) -> None:
     """
     Apply one external-grid device to the UCTE node aggregate.
@@ -495,23 +499,24 @@ def update_aggregate_from_external_grid(aggregate: UcteBusAggregate,
         add_load_like_device(aggregate=aggregate,
                              device=external_grid,
                              t_idx=t_idx,
+                             scn_idx=scn_idx,
                              logger=logger)
     elif external_grid.mode == ExternalGridMode.PV:
         if aggregate.node_type != 3:
             aggregate.node_type = 2
         else:
             pass
-        aggregate.voltage_reference_kv = float(external_grid.get_Vm_at(t_idx)) * float(bus.Vnom)
+        aggregate.voltage_reference_kv = float(external_grid.get_Vm_at(t_idx, scn_idx=scn_idx)) * float(bus.Vnom)
 
         # Power values remain important in PQ/PV steady-state exchanges. The
         # load-parent sign convention is preserved exactly on the UCTE node.
-        aggregate.active_load_mw += float(external_grid.get_P_at(t_idx))
-        aggregate.reactive_load_mvar += float(external_grid.get_Q_at(t_idx))
+        aggregate.active_load_mw += float(external_grid.get_P_at(t_idx, scn_idx=scn_idx))
+        aggregate.reactive_load_mvar += float(external_grid.get_Q_at(t_idx, scn_idx=scn_idx))
     elif external_grid.mode == ExternalGridMode.VD:
         aggregate.node_type = 3
-        aggregate.voltage_reference_kv = float(external_grid.get_Vm_at(t_idx)) * float(bus.Vnom)
-        aggregate.active_load_mw += float(external_grid.get_P_at(t_idx))
-        aggregate.reactive_load_mvar += float(external_grid.get_Q_at(t_idx))
+        aggregate.voltage_reference_kv = float(external_grid.get_Vm_at(t_idx, scn_idx=scn_idx)) * float(bus.Vnom)
+        aggregate.active_load_mw += float(external_grid.get_P_at(t_idx, scn_idx=scn_idx))
+        aggregate.reactive_load_mvar += float(external_grid.get_Q_at(t_idx, scn_idx=scn_idx))
     else:
         logger.add_warning("Unsupported external-grid mode for UCTE export",
                            device=external_grid.name,
@@ -522,6 +527,7 @@ def build_bus_aggregate(circuit: MultiCircuit,
                         bus: dev.Bus,
                         bus_injections: Dict[dev.Bus, Dict[object, List[object]]],
                         t_idx: int | None,
+                              scn_idx: int,
                         logger: Logger) -> UcteBusAggregate:
     """
     Aggregate all supported VeraGrid injections attached to one bus.
@@ -537,12 +543,12 @@ def build_bus_aggregate(circuit: MultiCircuit,
 
     aggregate: UcteBusAggregate = UcteBusAggregate()
 
-    if bus.get_active_at(t_idx):
+    if bus.get_active_at(t_idx, scn_idx=scn_idx):
         aggregate.status = 0
     else:
         aggregate.status = 1
 
-    if bus.get_is_slack_at(t=t_idx):
+    if bus.get_is_slack_at(t=t_idx, scn_idx=scn_idx):
         aggregate.node_type = 3
     else:
         aggregate.node_type = 0
@@ -560,61 +566,68 @@ def build_bus_aggregate(circuit: MultiCircuit,
         device_obj: object
         for device_obj in device_list:
             if isinstance(device_obj, dev.Load):
-                if device_obj.get_active_at(t_idx):
+                if device_obj.get_active_at(t_idx, scn_idx=scn_idx):
                     add_load_like_device(aggregate=aggregate,
                                          device=device_obj,
                                          t_idx=t_idx,
+                                         scn_idx=scn_idx,
                                          logger=logger)
                 else:
                     pass
             elif isinstance(device_obj, StaticGenerator):
-                if device_obj.get_active_at(t_idx):
+                if device_obj.get_active_at(t_idx, scn_idx=scn_idx):
                     add_generator_like_device(aggregate=aggregate,
                                               device=device_obj,
-                                              t_idx=t_idx)
+                                              t_idx=t_idx,
+                                              scn_idx=scn_idx)
                 else:
                     pass
             elif isinstance(device_obj, dev.Generator):
-                if device_obj.get_active_at(t_idx):
+                if device_obj.get_active_at(t_idx, scn_idx=scn_idx):
                     add_generator_like_device(aggregate=aggregate,
                                               device=device_obj,
-                                              t_idx=t_idx)
+                                              t_idx=t_idx,
+                                              scn_idx=scn_idx)
                     update_generation_limits_from_generator(aggregate=aggregate, generator=device_obj)
                     update_aggregate_voltage_control_from_generator(aggregate=aggregate,
                                                                     bus=bus,
                                                                     generator=device_obj,
-                                                                    t_idx=t_idx)
+                                                                    t_idx=t_idx,
+                                                                    scn_idx=scn_idx)
                 else:
                     pass
             elif isinstance(device_obj, dev.Battery):
-                if device_obj.get_active_at(t_idx):
+                if device_obj.get_active_at(t_idx, scn_idx=scn_idx):
                     add_generator_like_device(aggregate=aggregate,
                                               device=device_obj,
-                                              t_idx=t_idx)
+                                              t_idx=t_idx,
+                                              scn_idx=scn_idx)
                     update_generation_limits_from_generator(aggregate=aggregate, generator=device_obj)
                     update_aggregate_voltage_control_from_generator(aggregate=aggregate,
                                                                     bus=bus,
                                                                     generator=device_obj,
-                                                                    t_idx=t_idx)
+                                                                    t_idx=t_idx,
+                                                                    scn_idx=scn_idx)
                 else:
                     pass
             elif isinstance(device_obj, dev.Shunt):
-                if device_obj.get_active_at(t_idx):
-                    aggregate.shunt_b_mvar += float(device_obj.get_B_at(t_idx))
-                    if abs(float(device_obj.get_G_at(t_idx))) > 1e-9:
+                if device_obj.get_active_at(t_idx, scn_idx=scn_idx):
+                    aggregate.shunt_b_mvar += float(device_obj.get_B_at(t_idx, scn_idx=scn_idx))
+                    if abs(float(device_obj.get_G_at(t_idx, scn_idx=scn_idx))) > 1e-9:
                         logger.add_warning("UCTE shunt export ignores conductance terms",
                                            device=device_obj.name,
-                                           value=device_obj.get_G_at(t_idx))
+                                           value=device_obj.get_G_at(t_idx, scn_idx=scn_idx))
                     else:
                         pass
                 else:
                     pass
             elif isinstance(device_obj, ExternalGrid):
-                if device_obj.get_active_at(t_idx):
+                if device_obj.get_active_at(t_idx, scn_idx=scn_idx):
                     update_aggregate_from_external_grid(aggregate=aggregate,
                                                         bus=bus,
                                                         external_grid=device_obj,
                                                         t_idx=t_idx,
+                                                        scn_idx=scn_idx,
                                                         logger=logger)
                 else:
                     pass
@@ -718,7 +731,8 @@ def format_node_row(node_code: str,
     return row_text.rstrip()
 
 
-def get_line_current_limit_a(line: dev.Line, vnom_kv: float, t_idx: int | None) -> float:
+def get_line_current_limit_a(line: dev.Line, vnom_kv: float, t_idx: int | None,
+                              scn_idx: int) -> float:
     """
     Convert one VeraGrid line rate to a UCTE current limit.
 
@@ -727,14 +741,15 @@ def get_line_current_limit_a(line: dev.Line, vnom_kv: float, t_idx: int | None) 
     :param t_idx: Optional profile index.
     :return: Current limit in A or ``nan``.
     """
-    rate_mva: float = float(line.get_rate_at(t_idx))
+    rate_mva: float = float(line.get_rate_at(t_idx, scn_idx=scn_idx))
     if rate_mva > 0.0 and vnom_kv > 0.0:
         return (rate_mva / (math.sqrt(3.0) * vnom_kv)) * 1000.0
     else:
         return math.nan
 
 
-def get_transformer_current_limit_a(transformer: dev.Transformer2W, t_idx: int | None) -> float:
+def get_transformer_current_limit_a(transformer: dev.Transformer2W, t_idx: int | None,
+                              scn_idx: int) -> float:
     """
     Convert one VeraGrid transformer rate to a UCTE current limit.
 
@@ -743,7 +758,7 @@ def get_transformer_current_limit_a(transformer: dev.Transformer2W, t_idx: int |
     :return: Current limit in A or ``nan``.
     """
     rated_voltage_kv: float = max(float(transformer.HV), float(transformer.LV))
-    rate_mva: float = float(transformer.get_rate_at(t_idx))
+    rate_mva: float = float(transformer.get_rate_at(t_idx, scn_idx=scn_idx))
     if rate_mva > 0.0 and rated_voltage_kv > 0.0:
         return (rate_mva / (math.sqrt(3.0) * rated_voltage_kv)) * 1000.0
     else:
@@ -915,6 +930,7 @@ def write_line_block(circuit: MultiCircuit,
                      bus_code_map: Dict[dev.Bus, str],
                      aggregate_by_bus: Dict[dev.Bus, UcteBusAggregate],
                      t_idx: int | None,
+                              scn_idx: int,
                      logger: Logger,
                      file_pointer: TextIO) -> None:
     """
@@ -944,7 +960,7 @@ def write_line_block(circuit: MultiCircuit,
                     node_2: str = bus_code_map[line.bus_to]
                     order_code: str = pair_counter.get_next_code(node_1=node_1, node_2=node_2, logger=logger)
                     status: int
-                    if line.get_active_at(t_idx):
+                    if line.get_active_at(t_idx, scn_idx=scn_idx):
                         status = 0
                     else:
                         status = 8
@@ -955,7 +971,8 @@ def write_line_block(circuit: MultiCircuit,
                                                                                              circuit=circuit)
                     current_limit_a: float = get_line_current_limit_a(line=line,
                                                                       vnom_kv=float(line.bus_from.Vnom),
-                                                                      t_idx=t_idx)
+                                                                          t_idx=t_idx,
+                                                                          scn_idx=scn_idx)
                     line_row: str = format_line_row(node_1=node_1,
                                                     node_2=node_2,
                                                     order_code=order_code,
@@ -983,7 +1000,7 @@ def write_line_block(circuit: MultiCircuit,
                     node_1 = bus_code_map[switch_obj.bus_from]
                     node_2 = bus_code_map[switch_obj.bus_to]
                     order_code = pair_counter.get_next_code(node_1=node_1, node_2=node_2, logger=logger)
-                    if switch_obj.get_active_at(t_idx):
+                    if switch_obj.get_active_at(t_idx, scn_idx=scn_idx):
                         status = 2
                     else:
                         status = 7
@@ -1036,6 +1053,7 @@ def write_line_block(circuit: MultiCircuit,
 def write_transformer_block(circuit: MultiCircuit,
                             bus_code_map: Dict[dev.Bus, str],
                             t_idx: int | None,
+                              scn_idx: int,
                             logger: Logger,
                             file_pointer: TextIO) -> None:
     """
@@ -1076,7 +1094,7 @@ def write_transformer_block(circuit: MultiCircuit,
 
                 order_code: str = pair_counter.get_next_code(node_1=node_1, node_2=node_2, logger=logger)
                 status: int
-                if transformer.get_active_at(t_idx):
+                if transformer.get_active_at(t_idx, scn_idx=scn_idx):
                     status = 0
                 else:
                     status = 8
@@ -1084,7 +1102,7 @@ def write_transformer_block(circuit: MultiCircuit,
                 # Without explicit UCTE regulation rows, fixed taps are carried
                 # by rated_voltage1 in the same way the importer already
                 # expects.
-                tap_module: float = float(transformer.get_tap_module_at(t_idx))
+                tap_module: float = float(transformer.get_tap_module_at(t_idx, scn_idx=scn_idx))
                 rated_voltage_1_kv: float
                 if legacy_orientation:
                     if abs(tap_module) > 1e-9:
@@ -1099,10 +1117,10 @@ def write_transformer_block(circuit: MultiCircuit,
                 else:
                     rated_voltage_2_kv = float(transformer.bus_to.Vnom)
 
-                if abs(float(transformer.get_tap_phase_at(t_idx))) > 1e-9:
+                if abs(float(transformer.get_tap_phase_at(t_idx, scn_idx=scn_idx))) > 1e-9:
                     logger.add_warning("UCTE export is ignoring transformer phase shifting because no regulation rows are emitted yet",
                                        device=transformer.name,
-                                       value=transformer.get_tap_phase_at(t_idx))
+                                       value=transformer.get_tap_phase_at(t_idx, scn_idx=scn_idx))
                 else:
                     pass
 
@@ -1132,11 +1150,13 @@ def write_transformer_block(circuit: MultiCircuit,
                 nominal_power_mva: float
                 if float(transformer.Sn) > 0.0:
                     nominal_power_mva = float(transformer.Sn)
-                elif float(transformer.get_rate_at(t_idx)) > 0.0:
-                    nominal_power_mva = float(transformer.get_rate_at(t_idx))
+                elif float(transformer.get_rate_at(t_idx, scn_idx=scn_idx)) > 0.0:
+                    nominal_power_mva = float(transformer.get_rate_at(t_idx, scn_idx=scn_idx))
                 else:
                     nominal_power_mva = 100.0
-                current_limit_a: float = get_transformer_current_limit_a(transformer=transformer, t_idx=t_idx)
+                current_limit_a: float = get_transformer_current_limit_a(transformer=transformer,
+                                                                          t_idx=t_idx,
+                                                                          scn_idx=scn_idx)
                 transformer_row: str = format_transformer_row(node_1=node_1,
                                                               node_2=node_2,
                                                               order_code=order_code,
@@ -1167,6 +1187,7 @@ def write_empty_regulation_blocks(file_pointer: TextIO) -> None:
 
 def write_ucte(file_name: str,
                circuit: MultiCircuit,
+               scn_idx: int,
                t_idx: int | None = None,
                logger: Logger | None = None) -> Logger:
     """
@@ -1193,7 +1214,8 @@ def write_ucte(file_name: str,
                                                     bus=bus,
                                                     bus_injections=bus_injections,
                                                     t_idx=t_idx,
-                                                    logger=export_logger)
+                                                    logger=export_logger,
+                                                    scn_idx=scn_idx)
 
     with open(file_name, "w", encoding="utf-8") as file_pointer:
         write_comment_block(circuit=circuit, t_idx=t_idx, file_pointer=file_pointer)
@@ -1206,11 +1228,13 @@ def write_ucte(file_name: str,
                          aggregate_by_bus=aggregate_by_bus,
                          t_idx=t_idx,
                          logger=export_logger,
+                         scn_idx=scn_idx,
                          file_pointer=file_pointer)
         write_transformer_block(circuit=circuit,
                                 bus_code_map=bus_code_map,
                                 t_idx=t_idx,
                                 logger=export_logger,
+                                scn_idx=scn_idx,
                                 file_pointer=file_pointer)
         write_empty_regulation_blocks(file_pointer=file_pointer)
 

@@ -8,7 +8,7 @@ from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.enumerations import EngineType, SimulationTypes
 from VeraGridEngine.Simulations.NodalCapacity.nodal_capacity_options import NodalCapacityOptions
 from VeraGridEngine.Simulations.NodalCapacity.nodal_capacity_results import NodalCapacityResults
-from VeraGridEngine.Simulations.OPF.Formulations.linear_opf_ts import run_linear_opf_ts
+from VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_ts import run_linear_opf_ts
 from VeraGridEngine.Simulations.OPF.ac_opf_worker import run_nonlinear_opf
 from VeraGridEngine.Simulations.ContinuationPowerFlow.continuation_power_flow_driver import ContinuationPowerFlowDriver
 from VeraGridEngine.Simulations.ContinuationPowerFlow.continuation_power_flow_options import (
@@ -17,13 +17,14 @@ from VeraGridEngine.Simulations.ContinuationPowerFlow.continuation_power_flow_in
     ContinuationPowerFlowInput)
 from VeraGridEngine.Simulations.PowerFlow.power_flow_driver import PowerFlowDriver
 from VeraGridEngine.Simulations.PowerFlow.power_flow_options import PowerFlowOptions
-from VeraGridEngine.Simulations.driver_template import DriverTemplate
+from VeraGridEngine.Simulations.driver_template import SimulationDriverTemplate
 from VeraGridEngine.enumerations import NodalCapacityMethod, CpfStopAt, CpfParametrization, OpfDispatchMode
 
 
-class NodalCapacityDriver(DriverTemplate):
+class NodalCapacityDriver(SimulationDriverTemplate):
     __slots__ = (
         "options",
+        "scn_idx",
         "all_solved",
     )
 
@@ -32,6 +33,7 @@ class NodalCapacityDriver(DriverTemplate):
 
     def __init__(self,
                  grid: MultiCircuit,
+                 scn_idx: int,
                  options: Union[NodalCapacityOptions, None] = None,
                  engine: EngineType = EngineType.VeraGrid):
         """
@@ -39,12 +41,14 @@ class NodalCapacityDriver(DriverTemplate):
         :param grid:
         :param options:
         :param engine:
+        :param scn_idx: Stochastic scenario column to compile.
         """
-        DriverTemplate.__init__(self,
+        SimulationDriverTemplate.__init__(self,
                                 grid=grid,
                                 engine=engine, )
 
         self.options = options if options else NodalCapacityOptions()
+        self.scn_idx: int = scn_idx
 
         F, T = self.grid.get_branch_FT(add_vsc=False, add_hvdc=False, add_switch=True)
         F_hvdc, T_hvdc = self.grid.get_hvdc_FT()
@@ -92,6 +96,7 @@ class NodalCapacityDriver(DriverTemplate):
             self.report_text('Formulating problem...')
         opf_vars, model = run_linear_opf_ts(
             grid=self.grid,
+            scn_idx=self.scn_idx,
             time_indices=None,
             dispatch_mode=OpfDispatchMode.NodalCapacity,
             solver_type=self.opf_options.mip_solver,
@@ -167,6 +172,7 @@ class NodalCapacityDriver(DriverTemplate):
         res = run_nonlinear_opf(grid=self.grid,
                                 opf_options=self.opf_options,
                                 t_idx=None,
+                                scn_idx=self.scn_idx,
                                 optimize_nodal_capacity=True,
                                 nodal_capacity_sign=self.options.nodal_capacity_sign,
                                 capacity_nodes_idx=self.options.capacity_nodes_idx,
@@ -227,7 +233,8 @@ class NodalCapacityDriver(DriverTemplate):
         vc = ContinuationPowerFlowDriver(grid=self.grid,
                                          options=vc_options,
                                          inputs=vc_inputs,
-                                         pf_options=pf_options)
+                                         pf_options=pf_options,
+                                         scn_idx=self.scn_idx)
         res = vc.run_at(t_idx=None)
 
         self.logger += vc.logger

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.iidm package &mdash; VeraGrid 6.5.5 documentation</title>
+  <title>VeraGridEngine.IO.iidm package &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
@@ -15,14 +15,14 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=276d7aeb"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="VeraGridEngine.IO.iidm.devices package" href="VeraGridEngine.IO.iidm.devices.html" />
-    <link rel="prev" title="VeraGridEngine.IO.fmu package" href="VeraGridEngine.IO.fmu.html" /> 
+    <link rel="prev" title="VeraGridEngine.IO.fmu.ExportInterface package" href="VeraGridEngine.IO.fmu.ExportInterface.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -47,9 +47,11 @@
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
@@ -59,7 +61,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -72,11 +77,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGrid</a><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
 <li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
@@ -87,6 +93,7 @@
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
@@ -116,7 +123,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="modules.html">VeraGrid</a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
           <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
           <li class="breadcrumb-item"><a href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
       <li class="breadcrumb-item active">VeraGridEngine.IO.iidm package</li>
@@ -139,6 +146,10 @@
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#submodules">Submodules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.iidm_area">VeraGridEngine.IO.iidm.devices.iidm_area module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_area.IidmArea"><code class="docutils literal notranslate"><span class="pre">IidmArea</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_area.IidmArea.area_type"><code class="docutils literal notranslate"><span class="pre">IidmArea.area_type</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_area.IidmArea.id"><code class="docutils literal notranslate"><span class="pre">IidmArea.id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_area.IidmArea.interchange_target"><code class="docutils literal notranslate"><span class="pre">IidmArea.interchange_target</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_area.IidmArea.name"><code class="docutils literal notranslate"><span class="pre">IidmArea.name</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_area.IidmArea.to_veragrid"><code class="docutils literal notranslate"><span class="pre">IidmArea.to_veragrid()</span></code></a></li>
 </ul>
 </li>
@@ -146,100 +157,260 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.iidm_bus">VeraGridEngine.IO.iidm.devices.iidm_bus module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_bus.IidmBus"><code class="docutils literal notranslate"><span class="pre">IidmBus</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_bus.IidmBus.area_number"><code class="docutils literal notranslate"><span class="pre">IidmBus.area_number</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_bus.IidmBus.id"><code class="docutils literal notranslate"><span class="pre">IidmBus.id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_bus.IidmBus.nodes"><code class="docutils literal notranslate"><span class="pre">IidmBus.nodes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_bus.IidmBus.status"><code class="docutils literal notranslate"><span class="pre">IidmBus.status</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_bus.IidmBus.to_veragrid"><code class="docutils literal notranslate"><span class="pre">IidmBus.to_veragrid()</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.iidm_busbar_section">VeraGridEngine.IO.iidm.devices.iidm_busbar_section module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_busbar_section.IidmBusbarSection"><code class="docutils literal notranslate"><span class="pre">IidmBusbarSection</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_busbar_section.IidmBusbarSection"><code class="docutils literal notranslate"><span class="pre">IidmBusbarSection</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_busbar_section.IidmBusbarSection.id"><code class="docutils literal notranslate"><span class="pre">IidmBusbarSection.id</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.iidm_circuit">VeraGridEngine.IO.iidm.devices.iidm_circuit module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_circuit.IidmCircuit"><code class="docutils literal notranslate"><span class="pre">IidmCircuit</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_circuit.IidmCircuit"><code class="docutils literal notranslate"><span class="pre">IidmCircuit</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_circuit.IidmCircuit.areas"><code class="docutils literal notranslate"><span class="pre">IidmCircuit.areas</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_circuit.IidmCircuit.busbar_sections"><code class="docutils literal notranslate"><span class="pre">IidmCircuit.busbar_sections</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_circuit.IidmCircuit.buses"><code class="docutils literal notranslate"><span class="pre">IidmCircuit.buses</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_circuit.IidmCircuit.dangling_lines"><code class="docutils literal notranslate"><span class="pre">IidmCircuit.dangling_lines</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_circuit.IidmCircuit.generators"><code class="docutils literal notranslate"><span class="pre">IidmCircuit.generators</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_circuit.IidmCircuit.lines"><code class="docutils literal notranslate"><span class="pre">IidmCircuit.lines</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_circuit.IidmCircuit.loads"><code class="docutils literal notranslate"><span class="pre">IidmCircuit.loads</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_circuit.IidmCircuit.shunts"><code class="docutils literal notranslate"><span class="pre">IidmCircuit.shunts</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_circuit.IidmCircuit.substations"><code class="docutils literal notranslate"><span class="pre">IidmCircuit.substations</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_circuit.IidmCircuit.svcs"><code class="docutils literal notranslate"><span class="pre">IidmCircuit.svcs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_circuit.IidmCircuit.switches"><code class="docutils literal notranslate"><span class="pre">IidmCircuit.switches</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_circuit.IidmCircuit.transformers"><code class="docutils literal notranslate"><span class="pre">IidmCircuit.transformers</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_circuit.IidmCircuit.voltage_levels"><code class="docutils literal notranslate"><span class="pre">IidmCircuit.voltage_levels</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.iidm_dangling_line">VeraGridEngine.IO.iidm.devices.iidm_dangling_line module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_dangling_line.IidmDanglingLine"><code class="docutils literal notranslate"><span class="pre">IidmDanglingLine</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_dangling_line.IidmDanglingLine"><code class="docutils literal notranslate"><span class="pre">IidmDanglingLine</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_dangling_line.IidmDanglingLine.b"><code class="docutils literal notranslate"><span class="pre">IidmDanglingLine.b</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_dangling_line.IidmDanglingLine.bus"><code class="docutils literal notranslate"><span class="pre">IidmDanglingLine.bus</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_dangling_line.IidmDanglingLine.g"><code class="docutils literal notranslate"><span class="pre">IidmDanglingLine.g</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_dangling_line.IidmDanglingLine.id"><code class="docutils literal notranslate"><span class="pre">IidmDanglingLine.id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_dangling_line.IidmDanglingLine.p0"><code class="docutils literal notranslate"><span class="pre">IidmDanglingLine.p0</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_dangling_line.IidmDanglingLine.q0"><code class="docutils literal notranslate"><span class="pre">IidmDanglingLine.q0</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_dangling_line.IidmDanglingLine.r"><code class="docutils literal notranslate"><span class="pre">IidmDanglingLine.r</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_dangling_line.IidmDanglingLine.u0"><code class="docutils literal notranslate"><span class="pre">IidmDanglingLine.u0</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_dangling_line.IidmDanglingLine.x"><code class="docutils literal notranslate"><span class="pre">IidmDanglingLine.x</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.iidm_discrete_measurement">VeraGridEngine.IO.iidm.devices.iidm_discrete_measurement module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_discrete_measurement.IidmDiscreteMeasurement"><code class="docutils literal notranslate"><span class="pre">IidmDiscreteMeasurement</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_discrete_measurement.IidmDiscreteMeasurement"><code class="docutils literal notranslate"><span class="pre">IidmDiscreteMeasurement</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_discrete_measurement.IidmDiscreteMeasurement.equipmentId"><code class="docutils literal notranslate"><span class="pre">IidmDiscreteMeasurement.equipmentId</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_discrete_measurement.IidmDiscreteMeasurement.id"><code class="docutils literal notranslate"><span class="pre">IidmDiscreteMeasurement.id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_discrete_measurement.IidmDiscreteMeasurement.value"><code class="docutils literal notranslate"><span class="pre">IidmDiscreteMeasurement.value</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.iidm_generator">VeraGridEngine.IO.iidm.devices.iidm_generator module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_generator.IidmGenerator"><code class="docutils literal notranslate"><span class="pre">IidmGenerator</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_generator.IidmGeneratorShortCircuit"><code class="docutils literal notranslate"><span class="pre">IidmGeneratorShortCircuit</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_generator.IidmGenerator"><code class="docutils literal notranslate"><span class="pre">IidmGenerator</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_generator.IidmGenerator.bus"><code class="docutils literal notranslate"><span class="pre">IidmGenerator.bus</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_generator.IidmGenerator.id"><code class="docutils literal notranslate"><span class="pre">IidmGenerator.id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_generator.IidmGenerator.targetP"><code class="docutils literal notranslate"><span class="pre">IidmGenerator.targetP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_generator.IidmGenerator.targetQ"><code class="docutils literal notranslate"><span class="pre">IidmGenerator.targetQ</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_generator.IidmGenerator.targetV"><code class="docutils literal notranslate"><span class="pre">IidmGenerator.targetV</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_generator.IidmGeneratorShortCircuit"><code class="docutils literal notranslate"><span class="pre">IidmGeneratorShortCircuit</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_generator.IidmGeneratorShortCircuit.generatorId"><code class="docutils literal notranslate"><span class="pre">IidmGeneratorShortCircuit.generatorId</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_generator.IidmGeneratorShortCircuit.k"><code class="docutils literal notranslate"><span class="pre">IidmGeneratorShortCircuit.k</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_generator.IidmGeneratorShortCircuit.voltageFactor"><code class="docutils literal notranslate"><span class="pre">IidmGeneratorShortCircuit.voltageFactor</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.iidm_identifiable_short_circuit">VeraGridEngine.IO.iidm.devices.iidm_identifiable_short_circuit module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_identifiable_short_circuit.IidmIdentifiableShortCircuit"><code class="docutils literal notranslate"><span class="pre">IidmIdentifiableShortCircuit</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_identifiable_short_circuit.IidmIdentifiableShortCircuit"><code class="docutils literal notranslate"><span class="pre">IidmIdentifiableShortCircuit</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_identifiable_short_circuit.IidmIdentifiableShortCircuit.id"><code class="docutils literal notranslate"><span class="pre">IidmIdentifiableShortCircuit.id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_identifiable_short_circuit.IidmIdentifiableShortCircuit.voltageSource"><code class="docutils literal notranslate"><span class="pre">IidmIdentifiableShortCircuit.voltageSource</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.iidm_line">VeraGridEngine.IO.iidm.devices.iidm_line module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_line.IidmLine"><code class="docutils literal notranslate"><span class="pre">IidmLine</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_line.IidmLine"><code class="docutils literal notranslate"><span class="pre">IidmLine</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_line.IidmLine.b1"><code class="docutils literal notranslate"><span class="pre">IidmLine.b1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_line.IidmLine.b2"><code class="docutils literal notranslate"><span class="pre">IidmLine.b2</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_line.IidmLine.bus1"><code class="docutils literal notranslate"><span class="pre">IidmLine.bus1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_line.IidmLine.bus2"><code class="docutils literal notranslate"><span class="pre">IidmLine.bus2</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_line.IidmLine.g1"><code class="docutils literal notranslate"><span class="pre">IidmLine.g1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_line.IidmLine.g2"><code class="docutils literal notranslate"><span class="pre">IidmLine.g2</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_line.IidmLine.id"><code class="docutils literal notranslate"><span class="pre">IidmLine.id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_line.IidmLine.r"><code class="docutils literal notranslate"><span class="pre">IidmLine.r</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_line.IidmLine.voltageLevelId1"><code class="docutils literal notranslate"><span class="pre">IidmLine.voltageLevelId1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_line.IidmLine.voltageLevelId2"><code class="docutils literal notranslate"><span class="pre">IidmLine.voltageLevelId2</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_line.IidmLine.x"><code class="docutils literal notranslate"><span class="pre">IidmLine.x</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.iidm_load">VeraGridEngine.IO.iidm.devices.iidm_load module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_load.IidmLoad"><code class="docutils literal notranslate"><span class="pre">IidmLoad</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_load.IidmLoad"><code class="docutils literal notranslate"><span class="pre">IidmLoad</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_load.IidmLoad.bus"><code class="docutils literal notranslate"><span class="pre">IidmLoad.bus</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_load.IidmLoad.id"><code class="docutils literal notranslate"><span class="pre">IidmLoad.id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_load.IidmLoad.p0"><code class="docutils literal notranslate"><span class="pre">IidmLoad.p0</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_load.IidmLoad.q0"><code class="docutils literal notranslate"><span class="pre">IidmLoad.q0</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.iidm_node_breaker_topology">VeraGridEngine.IO.iidm.devices.iidm_node_breaker_topology module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_node_breaker_topology.IidmNodeBreakerTopology"><code class="docutils literal notranslate"><span class="pre">IidmNodeBreakerTopology</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_node_breaker_topology.IidmNodeBreakerTopology"><code class="docutils literal notranslate"><span class="pre">IidmNodeBreakerTopology</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_node_breaker_topology.IidmNodeBreakerTopology.id"><code class="docutils literal notranslate"><span class="pre">IidmNodeBreakerTopology.id</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.iidm_object">VeraGridEngine.IO.iidm.devices.iidm_object module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_object.IidmObject"><code class="docutils literal notranslate"><span class="pre">IidmObject</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_object.IidmObject.class_name"><code class="docutils literal notranslate"><span class="pre">IidmObject.class_name</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_object.IidmObject.get_prop_value"><code class="docutils literal notranslate"><span class="pre">IidmObject.get_prop_value()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_object.IidmObject.get_properties"><code class="docutils literal notranslate"><span class="pre">IidmObject.get_properties()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_object.IidmObject.get_rdfid"><code class="docutils literal notranslate"><span class="pre">IidmObject.get_rdfid()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_object.IidmObject.idtag"><code class="docutils literal notranslate"><span class="pre">IidmObject.idtag</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.iidm_object.IidmObject.register_property"><code class="docutils literal notranslate"><span class="pre">IidmObject.register_property()</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.observability_area">VeraGridEngine.IO.iidm.devices.observability_area module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.observability_area.ObservabilityArea"><code class="docutils literal notranslate"><span class="pre">ObservabilityArea</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.observability_area.ObservabilityArea"><code class="docutils literal notranslate"><span class="pre">ObservabilityArea</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.observability_area.ObservabilityArea.id"><code class="docutils literal notranslate"><span class="pre">ObservabilityArea.id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.observability_area.ObservabilityArea.name"><code class="docutils literal notranslate"><span class="pre">ObservabilityArea.name</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.operating_status">VeraGridEngine.IO.iidm.devices.operating_status module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.operating_status.OperatingStatus"><code class="docutils literal notranslate"><span class="pre">OperatingStatus</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.operating_status.OperatingStatus"><code class="docutils literal notranslate"><span class="pre">OperatingStatus</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.operating_status.OperatingStatus.id"><code class="docutils literal notranslate"><span class="pre">OperatingStatus.id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.operating_status.OperatingStatus.inService"><code class="docutils literal notranslate"><span class="pre">OperatingStatus.inService</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.rtesubstation">VeraGridEngine.IO.iidm.devices.rtesubstation module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.rtesubstation.IidmSubstation"><code class="docutils literal notranslate"><span class="pre">IidmSubstation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.rtesubstation.IidmSubstation"><code class="docutils literal notranslate"><span class="pre">IidmSubstation</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.rtesubstation.IidmSubstation.country"><code class="docutils literal notranslate"><span class="pre">IidmSubstation.country</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.rtesubstation.IidmSubstation.geographicalTags"><code class="docutils literal notranslate"><span class="pre">IidmSubstation.geographicalTags</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.rtesubstation.IidmSubstation.id"><code class="docutils literal notranslate"><span class="pre">IidmSubstation.id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.rtesubstation.IidmSubstation.tso"><code class="docutils literal notranslate"><span class="pre">IidmSubstation.tso</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.shunt">VeraGridEngine.IO.iidm.devices.shunt module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.shunt.Shunt"><code class="docutils literal notranslate"><span class="pre">Shunt</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.shunt.Shunt"><code class="docutils literal notranslate"><span class="pre">Shunt</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.shunt.Shunt.b"><code class="docutils literal notranslate"><span class="pre">Shunt.b</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.shunt.Shunt.bus"><code class="docutils literal notranslate"><span class="pre">Shunt.bus</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.shunt.Shunt.g"><code class="docutils literal notranslate"><span class="pre">Shunt.g</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.shunt.Shunt.id"><code class="docutils literal notranslate"><span class="pre">Shunt.id</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.standby_automation">VeraGridEngine.IO.iidm.devices.standby_automation module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.standby_automation.StandbyAutomaton"><code class="docutils literal notranslate"><span class="pre">StandbyAutomaton</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.standby_automation.StandbyAutomaton"><code class="docutils literal notranslate"><span class="pre">StandbyAutomaton</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.standby_automation.StandbyAutomaton.enabled"><code class="docutils literal notranslate"><span class="pre">StandbyAutomaton.enabled</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.standby_automation.StandbyAutomaton.id"><code class="docutils literal notranslate"><span class="pre">StandbyAutomaton.id</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.startup">VeraGridEngine.IO.iidm.devices.startup module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.startup.Startup"><code class="docutils literal notranslate"><span class="pre">Startup</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.startup.Startup"><code class="docutils literal notranslate"><span class="pre">Startup</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.startup.Startup.generatorId"><code class="docutils literal notranslate"><span class="pre">Startup.generatorId</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.startup.Startup.startupTime"><code class="docutils literal notranslate"><span class="pre">Startup.startupTime</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.static_var_compensator">VeraGridEngine.IO.iidm.devices.static_var_compensator module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.static_var_compensator.StaticVarCompensator"><code class="docutils literal notranslate"><span class="pre">StaticVarCompensator</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.static_var_compensator.StaticVarCompensator"><code class="docutils literal notranslate"><span class="pre">StaticVarCompensator</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.static_var_compensator.StaticVarCompensator.bMax"><code class="docutils literal notranslate"><span class="pre">StaticVarCompensator.bMax</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.static_var_compensator.StaticVarCompensator.bMin"><code class="docutils literal notranslate"><span class="pre">StaticVarCompensator.bMin</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.static_var_compensator.StaticVarCompensator.bus"><code class="docutils literal notranslate"><span class="pre">StaticVarCompensator.bus</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.static_var_compensator.StaticVarCompensator.id"><code class="docutils literal notranslate"><span class="pre">StaticVarCompensator.id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.static_var_compensator.StaticVarCompensator.voltageSetPoint"><code class="docutils literal notranslate"><span class="pre">StaticVarCompensator.voltageSetPoint</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.switch">VeraGridEngine.IO.iidm.devices.switch module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.switch.Switch"><code class="docutils literal notranslate"><span class="pre">Switch</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.switch.Switch"><code class="docutils literal notranslate"><span class="pre">Switch</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.switch.Switch.bus1"><code class="docutils literal notranslate"><span class="pre">Switch.bus1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.switch.Switch.bus2"><code class="docutils literal notranslate"><span class="pre">Switch.bus2</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.switch.Switch.id"><code class="docutils literal notranslate"><span class="pre">Switch.id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.switch.Switch.kind"><code class="docutils literal notranslate"><span class="pre">Switch.kind</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.switch.Switch.open"><code class="docutils literal notranslate"><span class="pre">Switch.open</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.switch.Switch.retained"><code class="docutils literal notranslate"><span class="pre">Switch.retained</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.two_winding_transformer">VeraGridEngine.IO.iidm.devices.two_winding_transformer module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.PhaseTapChanger"><code class="docutils literal notranslate"><span class="pre">PhaseTapChanger</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.RatioTapChanger"><code class="docutils literal notranslate"><span class="pre">RatioTapChanger</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.RatioTapChangerStep"><code class="docutils literal notranslate"><span class="pre">RatioTapChangerStep</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.TwoWindingsTransformer"><code class="docutils literal notranslate"><span class="pre">TwoWindingsTransformer</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.PhaseTapChanger"><code class="docutils literal notranslate"><span class="pre">PhaseTapChanger</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.PhaseTapChanger.regulating"><code class="docutils literal notranslate"><span class="pre">PhaseTapChanger.regulating</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.PhaseTapChanger.regulationMode"><code class="docutils literal notranslate"><span class="pre">PhaseTapChanger.regulationMode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.PhaseTapChanger.regulationValue"><code class="docutils literal notranslate"><span class="pre">PhaseTapChanger.regulationValue</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.PhaseTapChanger.tapPosition"><code class="docutils literal notranslate"><span class="pre">PhaseTapChanger.tapPosition</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.RatioTapChanger"><code class="docutils literal notranslate"><span class="pre">RatioTapChanger</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.RatioTapChanger.loadTapChangingCapabilities"><code class="docutils literal notranslate"><span class="pre">RatioTapChanger.loadTapChangingCapabilities</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.RatioTapChanger.lowTapPosition"><code class="docutils literal notranslate"><span class="pre">RatioTapChanger.lowTapPosition</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.RatioTapChanger.regulating"><code class="docutils literal notranslate"><span class="pre">RatioTapChanger.regulating</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.RatioTapChanger.regulationMode"><code class="docutils literal notranslate"><span class="pre">RatioTapChanger.regulationMode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.RatioTapChanger.regulationValue"><code class="docutils literal notranslate"><span class="pre">RatioTapChanger.regulationValue</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.RatioTapChanger.tapPosition"><code class="docutils literal notranslate"><span class="pre">RatioTapChanger.tapPosition</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.RatioTapChanger.targetDeadband"><code class="docutils literal notranslate"><span class="pre">RatioTapChanger.targetDeadband</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.RatioTapChangerStep"><code class="docutils literal notranslate"><span class="pre">RatioTapChangerStep</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.RatioTapChangerStep.b"><code class="docutils literal notranslate"><span class="pre">RatioTapChangerStep.b</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.RatioTapChangerStep.g"><code class="docutils literal notranslate"><span class="pre">RatioTapChangerStep.g</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.RatioTapChangerStep.r"><code class="docutils literal notranslate"><span class="pre">RatioTapChangerStep.r</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.RatioTapChangerStep.rho"><code class="docutils literal notranslate"><span class="pre">RatioTapChangerStep.rho</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.RatioTapChangerStep.x"><code class="docutils literal notranslate"><span class="pre">RatioTapChangerStep.x</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.TwoWindingsTransformer"><code class="docutils literal notranslate"><span class="pre">TwoWindingsTransformer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.TwoWindingsTransformer.b"><code class="docutils literal notranslate"><span class="pre">TwoWindingsTransformer.b</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.TwoWindingsTransformer.bus1"><code class="docutils literal notranslate"><span class="pre">TwoWindingsTransformer.bus1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.TwoWindingsTransformer.bus2"><code class="docutils literal notranslate"><span class="pre">TwoWindingsTransformer.bus2</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.TwoWindingsTransformer.g"><code class="docutils literal notranslate"><span class="pre">TwoWindingsTransformer.g</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.TwoWindingsTransformer.id"><code class="docutils literal notranslate"><span class="pre">TwoWindingsTransformer.id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.TwoWindingsTransformer.r"><code class="docutils literal notranslate"><span class="pre">TwoWindingsTransformer.r</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.TwoWindingsTransformer.ratedU1"><code class="docutils literal notranslate"><span class="pre">TwoWindingsTransformer.ratedU1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.TwoWindingsTransformer.ratedU2"><code class="docutils literal notranslate"><span class="pre">TwoWindingsTransformer.ratedU2</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.TwoWindingsTransformer.voltageLevelId1"><code class="docutils literal notranslate"><span class="pre">TwoWindingsTransformer.voltageLevelId1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.TwoWindingsTransformer.voltageLevelId2"><code class="docutils literal notranslate"><span class="pre">TwoWindingsTransformer.voltageLevelId2</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.two_winding_transformer.TwoWindingsTransformer.x"><code class="docutils literal notranslate"><span class="pre">TwoWindingsTransformer.x</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#module-VeraGridEngine.IO.iidm.devices.voltage_level">VeraGridEngine.IO.iidm.devices.voltage_level module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.voltage_level.IidmVoltageLevel"><code class="docutils literal notranslate"><span class="pre">IidmVoltageLevel</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.voltage_level.IidmVoltageLevel.id"><code class="docutils literal notranslate"><span class="pre">IidmVoltageLevel.id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.voltage_level.IidmVoltageLevel.name"><code class="docutils literal notranslate"><span class="pre">IidmVoltageLevel.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.voltage_level.IidmVoltageLevel.nominalV"><code class="docutils literal notranslate"><span class="pre">IidmVoltageLevel.nominalV</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.voltage_level.IidmVoltageLevel.to_veragrid"><code class="docutils literal notranslate"><span class="pre">IidmVoltageLevel.to_veragrid()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.iidm.devices.html#VeraGridEngine.IO.iidm.devices.voltage_level.IidmVoltageLevel.topologyKind"><code class="docutils literal notranslate"><span class="pre">IidmVoltageLevel.topologyKind</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -284,12 +455,22 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.iidm.iidm_parser_pypowsybl.</span></span><span class="sig-name descname"><span class="pre">IidmParser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/iidm/iidm_parser_pypowsybl.html#IidmParser"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.iidm.iidm_parser_pypowsybl.IidmParser" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Xiidm file parser</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.iidm.iidm_parser_pypowsybl.IidmParser.logger">
+<span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#VeraGridEngine.IO.iidm.iidm_parser_pypowsybl.IidmParser.logger" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.iidm.iidm_parser_pypowsybl.IidmParser.parse">
 <span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.html#VeraGridEngine.Devices.multi_circuit.MultiCircuit" title="VeraGridEngine.Devices.multi_circuit.MultiCircuit"><span class="pre">MultiCircuit</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/iidm/iidm_parser_pypowsybl.html#IidmParser.parse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.iidm.iidm_parser_pypowsybl.IidmParser.parse" title="Link to this definition"></a></dt>
 <dd><p>Convert the PowSybl structures to  deeac
 :return: Network</p>
 </dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.iidm.iidm_parser_pypowsybl.IidmParser.ps_grid">
+<span class="sig-name descname"><span class="pre">ps_grid</span></span><a class="headerlink" href="#VeraGridEngine.IO.iidm.iidm_parser_pypowsybl.IidmParser.ps_grid" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 </dd></dl>
 
@@ -303,7 +484,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="VeraGridEngine.IO.fmu.html" class="btn btn-neutral float-left" title="VeraGridEngine.IO.fmu package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.IO.fmu.ExportInterface.html" class="btn btn-neutral float-left" title="VeraGridEngine.IO.fmu.ExportInterface package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="VeraGridEngine.IO.iidm.devices.html" class="btn btn-neutral float-right" title="VeraGridEngine.IO.iidm.devices package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

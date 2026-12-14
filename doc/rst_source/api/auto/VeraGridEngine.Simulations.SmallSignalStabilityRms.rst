@@ -4,6 +4,22 @@ VeraGridEngine.Simulations.SmallSignalStabilityRms package
 Submodules
 ----------
 
+VeraGridEngine.Simulations.SmallSignalStabilityRms.island\_filter module
+------------------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Simulations.SmallSignalStabilityRms.island_filter
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Simulations.SmallSignalStabilityRms.rms\_port\_analysis module
+-----------------------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Simulations.SmallSignalStabilityRms.rms_port_analysis
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.Simulations.SmallSignalStabilityRms.small\_signal\_driver module
 -------------------------------------------------------------------------------
 

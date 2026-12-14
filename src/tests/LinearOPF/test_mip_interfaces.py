@@ -70,6 +70,20 @@ class PulpFourProblemStub:
         raise AssertionError("PuLP 4 path must not use addVariable")
 
 
+class FailingPulpModel(PulpLpModel):
+    """Exercise a solver setup failure without altering the production solver."""
+
+    __slots__ = ()
+
+    def get_solver(self, show_logs: bool = False) -> Any:
+        """Simulate the solver raising an index error.
+
+        :param show_logs: Whether solver logging was requested.
+        :return: No solver is returned.
+        """
+        raise IndexError("solver setup failed")
+
+
 def test_pulp_variable_helper_prefers_model_owned_api() -> None:
     """
     Verify PuLP 4 model-owned variable creation is used when present.
@@ -98,17 +112,34 @@ def test_pulp_model_accepts_constant_objective() -> None:
     assert model.model.objective.value() == 0.0
 
 
-def test_pulp_constraint_handle_retains_dual() -> None:
-    """Check that the returned constraint exposes its solved shadow price.
+def test_pulp_robust_relaxes_inequalities_and_equalities() -> None:
+    """Repair infeasible upper, lower and both equality directions.
 
     :return: None.
     """
-    model: PulpLpModel = PulpLpModel(solver_type=MIPSolvers.HIGHS)
-    variable: Any = model.add_var(lb=0, ub=10, name="x")
-    constraint: Any = model.add_cst(variable >= 2, name="minimum")
-    model.minimize(variable)
-    assert model.solve() == model.OPTIMAL
-    assert np.isclose(model.get_dual_value(constraint), 1.0)
+    for sense, target in (("lower", 10.0), ("upper", -10.0), ("equal", 10.0), ("equal", -10.0)):
+        model: PulpLpModel = PulpLpModel(solver_type=MIPSolvers.HIGHS)
+        variable = model.add_var(lb=0, ub=0, name="fixed")
+        if sense == "lower":
+            model.add_cst(variable >= target, name="infeasible")
+        elif sense == "upper":
+            model.add_cst(variable <= target, name="infeasible")
+        else:
+            model.add_cst(variable == target, name="infeasible")
+        model.minimize(0.0)
+        assert model.solve(robust=True) == model.OPTIMAL
+        assert len(model.relaxed_slacks) == 1
+        assert np.isclose(model.relaxed_slacks[0][2], 10.0)
+
+
+def test_pulp_solver_index_error_is_not_optimal() -> None:
+    """Ensure a solver setup error cannot produce an optimal status.
+
+    :return: None.
+    """
+    model: FailingPulpModel = FailingPulpModel(solver_type=MIPSolvers.HIGHS)
+    assert model.solve(robust=True) == model.NOT_SOLVED
+    assert "solver setup failed" in str(model.logger)
 
 
 def test_issue_372_1():
@@ -179,7 +210,7 @@ def test_issue_372_1():
             lin_options=lin_options
         )
 
-        drv = vg.OptimalNetTransferCapacityDriver(grid, ntc_options)
+        drv = vg.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
         drv.run()
 

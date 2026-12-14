@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""DERA1 terminal-voltage transducer from PSS/E 35.2 §17.1."""
+"""DERA1 terminal-voltage transducer for the PSS/E 35.2 model."""
 from __future__ import annotations
 
 import math

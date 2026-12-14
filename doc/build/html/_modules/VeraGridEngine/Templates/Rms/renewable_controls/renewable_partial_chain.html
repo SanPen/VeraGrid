@@ -1,0 +1,963 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.renewable_controls.renewable_partial_chain &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.renewable_controls.renewable_partial_chain</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.renewable_controls.renewable_partial_chain</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Connected renewable converter and electrical current-limit components.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.renewable_controls.regca1_low_voltage</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Regca1LowVoltageSettings</span><span class="p">,</span>
+    <span class="n">build_regca1_low_voltage_template</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.renewable_controls.reeca1_current_limit</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Reeca1CurrentLimitSettings</span><span class="p">,</span>
+    <span class="n">build_reeca1_current_limit_template</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.renewable_controls.reeca1_active_power</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Reeca1ActivePowerMode</span><span class="p">,</span>
+    <span class="n">Reeca1ActivePowerSettings</span><span class="p">,</span>
+    <span class="n">build_reeca1_active_power_template</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.renewable_controls.reeca1_voltage_support</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Reeca1VoltageSupportSettings</span><span class="p">,</span>
+    <span class="n">build_reeca1_voltage_support_template</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.renewable_controls.reeca1_constant_q</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Reeca1ConstantQSettings</span><span class="p">,</span>
+    <span class="n">build_reeca1_constant_q_template</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.renewable_controls.reeca1_constant_pf</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Reeca1ConstantPfSettings</span><span class="p">,</span>
+    <span class="n">build_reeca1_constant_pf_template</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.renewable_controls.reeca1_coordinated_qv</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Reeca1CoordinatedQvSettings</span><span class="p">,</span>
+    <span class="n">build_reeca1_coordinated_qv_template</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.renewable_controls.reeca1_local_voltage</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Reeca1LocalVoltageSettings</span><span class="p">,</span>
+    <span class="n">build_reeca1_local_voltage_template</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.renewable_controls.reecc1_battery</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Reecc1BatterySettings</span><span class="p">,</span>
+    <span class="n">build_reecc1_battery_template</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.renewable_controls.wtdta1_drive_train</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Wtdta1DriveTrainSettings</span><span class="p">,</span>
+    <span class="n">build_wtdta1_drive_train_template</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.renewable_controls.wtara1_aerodynamic</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Wtara1AerodynamicSettings</span><span class="p">,</span>
+    <span class="n">build_wtara1_aerodynamic_template</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.renewable_controls.wttqa1_torque</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Wttqa1TorqueSettings</span><span class="p">,</span>
+    <span class="n">build_wttqa1_torque_template</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.renewable_controls.wtpta1_pitch</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Wtpta1PitchSettings</span><span class="p">,</span>
+    <span class="n">build_wtpta1_pitch_template</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.renewable_controls.repca1_active_plant</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Repca1ActivePlantSettings</span><span class="p">,</span>
+    <span class="n">build_repca1_active_plant_template</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.renewable_controls.repca1_reactive_plant</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Repca1ReactiveMode</span><span class="p">,</span>
+    <span class="n">Repca1ReactivePlantSettings</span><span class="p">,</span>
+    <span class="n">Repca1VoltageCompensation</span><span class="p">,</span>
+    <span class="n">build_repca1_reactive_plant_template</span><span class="p">,</span>
+    <span class="n">repca1_line_drop_voltage</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.procedural_logic</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProceduralLogicBase</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParamPowerFlowReferenceType</span><span class="p">,</span> <span class="n">RmsProblemTypes</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span>
+
+
+<div class="viewcode-block" id="build_renewable_partial_chain">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.renewable_controls.html#VeraGridEngine.Templates.Rms.renewable_controls.renewable_partial_chain.build_renewable_partial_chain">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_renewable_partial_chain</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;Renewable converter and current limits&#39;</span><span class="p">,</span>
+        <span class="n">converter_settings</span><span class="p">:</span> <span class="n">Regca1LowVoltageSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">current_limit_settings</span><span class="p">:</span> <span class="n">Reeca1CurrentLimitSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">active_power_settings</span><span class="p">:</span> <span class="n">Reeca1ActivePowerSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">drive_train_settings</span><span class="p">:</span> <span class="n">Wtdta1DriveTrainSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">aerodynamic_settings</span><span class="p">:</span> <span class="n">Wtara1AerodynamicSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">torque_settings</span><span class="p">:</span> <span class="n">Wttqa1TorqueSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">pitch_settings</span><span class="p">:</span> <span class="n">Wtpta1PitchSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">plant_settings</span><span class="p">:</span> <span class="n">Repca1ActivePlantSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">plant_reactive_settings</span><span class="p">:</span> <span class="n">Repca1ReactivePlantSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">reactive_power_settings</span><span class="p">:</span> <span class="n">Reeca1ConstantQSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">power_factor_settings</span><span class="p">:</span> <span class="n">Reeca1ConstantPfSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">coordinated_qv_settings</span><span class="p">:</span> <span class="n">Reeca1CoordinatedQvSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">local_voltage_settings</span><span class="p">:</span> <span class="n">Reeca1LocalVoltageSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">voltage_support_settings</span><span class="p">:</span> <span class="n">Reeca1VoltageSupportSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">battery_settings</span><span class="p">:</span> <span class="n">Reecc1BatterySettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">problem_type</span><span class="p">:</span> <span class="n">RmsProblemTypes</span> <span class="o">=</span> <span class="n">RmsProblemTypes</span><span class="o">.</span><span class="n">PowerBalanceVectorized</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Connect voltage-dependent REECA current limits to the REGCA low-voltage core.</span>
+
+<span class="sd">    Raw current orders initialize from the individual generator power flow.</span>
+<span class="sd">    Selected active and reactive controls replace their current orders with</span>
+<span class="sd">    Pref and Qext, or the power-factor reference, on the generator MVA base.</span>
+<span class="sd">    The electrical current-limit outputs drive the converter lag states on the</span>
+<span class="sd">    same generator MVA base. The connected core includes REGCA1&#39;s converged</span>
+<span class="sd">    high-voltage correction and REECA1 current/fault control. Remote measurement</span>
+<span class="sd">    wiring and several source mode combinations remain outside this builder;</span>
+<span class="sd">    source import must validate its supported selectors before activation.</span>
+
+<span class="sd">    :param vf: Shared symbolic variable factory.</span>
+<span class="sd">    :param name: Unique generator template name.</span>
+<span class="sd">    :param converter_settings: Low-voltage converter parameters.</span>
+<span class="sd">    :param current_limit_settings: REECA VDL and priority parameters.</span>
+<span class="sd">    :param active_power_settings: Optional Pord lag and power-order limits.</span>
+<span class="sd">    :param drive_train_settings: Optional WTDTA1 shaft feeding generator speed.</span>
+<span class="sd">    :param aerodynamic_settings: Optional WTARA1 pitch-to-shaft power stage.</span>
+<span class="sd">    :param torque_settings: Optional WTTQA1 power reference from shaft speed.</span>
+<span class="sd">    :param pitch_settings: Optional WTPTA1 blade pitch feeding WTARA1.</span>
+<span class="sd">    :param plant_settings: Optional REPCA1 active plant-power path.</span>
+<span class="sd">    :param plant_reactive_settings: Optional REPCA1 local Q-control path.</span>
+<span class="sd">    :param reactive_power_settings: Optional local constant-Q path and Tiq lag.</span>
+<span class="sd">    :param power_factor_settings: Optional PFFLAG=1 source for the reactive path.</span>
+<span class="sd">    :param coordinated_qv_settings: Optional QFLAG=1, VFLAG=1 Q/V regulators.</span>
+<span class="sd">    :param local_voltage_settings: Optional QFLAG=1, VFLAG=0 voltage regulator.</span>
+<span class="sd">    :param voltage_support_settings: Optional voltage-fault injection and recovery state.</span>
+<span class="sd">    :param battery_settings: Optional REEC_C energy state and charging bounds.</span>
+<span class="sd">    :param problem_type: Network voltage coordinate system.</span>
+<span class="sd">    :return: Connected native generator template with explicit current limits.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">plant_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">active_power_settings</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REPCA1 active plant path requires REECA1 active power&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">plant_reactive_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="n">reactive_power_settings</span> <span class="ow">is</span> <span class="kc">None</span>
+                                                  <span class="ow">or</span> <span class="n">power_factor_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                                                  <span class="ow">or</span> <span class="n">coordinated_qv_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                                                  <span class="ow">or</span> <span class="n">local_voltage_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REPCA1 Q mode requires the REECA1 constant-Q branch&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="p">(</span><span class="n">plant_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">torque_settings</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">active_power_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+          <span class="ow">and</span> <span class="n">active_power_settings</span><span class="o">.</span><span class="n">mode</span> <span class="ow">is</span> <span class="n">Reeca1ActivePowerMode</span><span class="o">.</span><span class="n">TORQUE_TIMES_SPEED</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REPCA1 plant Pref requires REECA1 direct-power mode without WTTQA1&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">pitch_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="n">aerodynamic_settings</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">torque_settings</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;WTPTA1 requires WTARA1 and WTTQA1 in the Type 3 wind chain&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">torque_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="n">drive_train_settings</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">active_power_settings</span> <span class="ow">is</span> <span class="kc">None</span>
+                                        <span class="ow">or</span> <span class="n">active_power_settings</span><span class="o">.</span><span class="n">mode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Reeca1ActivePowerMode</span><span class="o">.</span><span class="n">POWER</span>
+                                        <span class="ow">or</span> <span class="n">voltage_support_settings</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;WTTQA1 requires WTDTA1, REECA1 PFLAG=0 and voltage-fault support&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">aerodynamic_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">drive_train_settings</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;WTARA1 aerodynamic stage requires a WTDTA1 drive train&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">drive_train_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">torque_settings</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="n">active_power_settings</span> <span class="ow">is</span> <span class="kc">None</span>
+                                             <span class="ow">or</span> <span class="n">active_power_settings</span><span class="o">.</span><span class="n">mode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Reeca1ActivePowerMode</span><span class="o">.</span><span class="n">TORQUE_TIMES_SPEED</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;WTDTA1 connection requires REECA1 speed-dependent power mode&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">power_factor_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">reactive_power_settings</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REECA1 power-factor mode requires reactive-current settings&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">coordinated_qv_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="n">reactive_power_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">power_factor_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REECA1 Q/V and constant Q/pf modes cannot be combined&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">coordinated_qv_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">voltage_support_settings</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REECA1 Q/V mode requires voltage-fault settings&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">local_voltage_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="n">reactive_power_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                                                 <span class="ow">or</span> <span class="n">power_factor_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                                                 <span class="ow">or</span> <span class="n">coordinated_qv_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REECA1 local-voltage mode cannot be combined with another Q mode&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">local_voltage_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">voltage_support_settings</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REECA1 local-voltage mode requires voltage-fault settings&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">current_limit_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">current_limit_settings</span><span class="o">.</span><span class="n">thld2</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">voltage_support_settings</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REECA1 Thld2 requires voltage-fault settings&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">battery_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="n">active_power_settings</span> <span class="ow">is</span> <span class="kc">None</span>
+          <span class="ow">or</span> <span class="ow">not</span> <span class="n">active_power_settings</span><span class="o">.</span><span class="n">bidirectional</span>
+          <span class="ow">or</span> <span class="n">active_power_settings</span><span class="o">.</span><span class="n">pmin</span> <span class="o">&gt;=</span> <span class="mf">0.0</span>
+          <span class="ow">or</span> <span class="n">active_power_settings</span><span class="o">.</span><span class="n">mode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Reeca1ActivePowerMode</span><span class="o">.</span><span class="n">POWER</span>
+          <span class="ow">or</span> <span class="n">drive_train_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">aerodynamic_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+          <span class="ow">or</span> <span class="n">torque_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">pitch_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REECC1 battery requires negative-minimum bidirectional direct-power control without wind mechanics&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">selected_current_settings</span><span class="p">:</span> <span class="n">Reeca1CurrentLimitSettings</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">Reeca1CurrentLimitSettings</span><span class="p">()</span> <span class="k">if</span> <span class="n">current_limit_settings</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">current_limit_settings</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">battery_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">selected_current_settings</span><span class="o">.</span><span class="n">bidirectional_active_current</span><span class="p">:</span>
+        <span class="n">selected_current_settings</span> <span class="o">=</span> <span class="n">Reeca1CurrentLimitSettings</span><span class="p">(</span>
+            <span class="n">imax</span><span class="o">=</span><span class="n">selected_current_settings</span><span class="o">.</span><span class="n">imax</span><span class="p">,</span>
+            <span class="n">reactive_curve</span><span class="o">=</span><span class="n">selected_current_settings</span><span class="o">.</span><span class="n">reactive_curve</span><span class="p">,</span>
+            <span class="n">active_curve</span><span class="o">=</span><span class="n">selected_current_settings</span><span class="o">.</span><span class="n">active_curve</span><span class="p">,</span>
+            <span class="n">priority</span><span class="o">=</span><span class="n">selected_current_settings</span><span class="o">.</span><span class="n">priority</span><span class="p">,</span>
+            <span class="n">trv</span><span class="o">=</span><span class="n">selected_current_settings</span><span class="o">.</span><span class="n">trv</span><span class="p">,</span>
+            <span class="n">thld2</span><span class="o">=</span><span class="n">selected_current_settings</span><span class="o">.</span><span class="n">thld2</span><span class="p">,</span>
+            <span class="n">bidirectional_active_current</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_regca1_low_voltage_template</span><span class="p">(</span>
+        <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">converter_settings</span><span class="p">,</span> <span class="n">problem_type</span><span class="o">=</span><span class="n">problem_type</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">host</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">block</span>
+    <span class="n">converter_ip_order</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">converter_iq_order</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">initial_ip</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">converter_ip_order</span><span class="p">]</span>
+    <span class="n">initial_iq</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">converter_iq_order</span><span class="p">]</span>
+    <span class="c1"># The reactive lag follows its solved command; the active lag is initialized</span>
+    <span class="c1"># from the LVPL-limited target and later composed with REECA&#39;s current limit.</span>
+    <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">host</span><span class="o">.</span><span class="n">state_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span> <span class="o">=</span> <span class="n">initial_iq</span>
+    <span class="n">limiter</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_reeca1_current_limit_template</span><span class="p">(</span>
+        <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39; current limits&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">selected_current_settings</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">limiter_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">limiter</span><span class="o">.</span><span class="n">block</span>
+
+    <span class="c1"># A phasor network supplies Vr/Vi, while a polar network supplies Vm.</span>
+    <span class="c1"># Both feed the same limiter voltage input without creating a second bus.</span>
+    <span class="n">voltage</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="n">initial_voltage</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="k">if</span> <span class="n">problem_type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">RmsProblemTypes</span><span class="o">.</span><span class="n">CurrentBalance</span><span class="p">,</span> <span class="n">RmsProblemTypes</span><span class="o">.</span><span class="n">Multilinear</span><span class="p">):</span>
+        <span class="n">vr</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vr</span><span class="p">]</span>
+        <span class="n">vi</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vi</span><span class="p">]</span>
+        <span class="n">voltage</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;MeasuredVoltage_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">magnitude</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">vr</span> <span class="o">*</span> <span class="n">vr</span> <span class="o">+</span> <span class="n">vi</span> <span class="o">*</span> <span class="n">vi</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">voltage</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">voltage</span> <span class="o">-</span> <span class="n">magnitude</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">voltage</span><span class="p">]</span> <span class="o">=</span> <span class="n">magnitude</span>
+        <span class="n">initial_voltage</span> <span class="o">=</span> <span class="n">magnitude</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">voltage</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vm</span><span class="p">]</span>
+        <span class="n">initial_voltage</span> <span class="o">=</span> <span class="n">voltage</span>
+
+
+    <span class="n">filtered_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">limiter_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">limiter_block</span><span class="o">.</span><span class="n">state_vars</span> <span class="k">else</span> <span class="n">voltage</span>
+    <span class="n">support_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">voltage_support_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">support</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_reeca1_voltage_support_template</span><span class="p">(</span>
+            <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39; voltage support&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">voltage_support_settings</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">support_block</span> <span class="o">=</span> <span class="n">support</span><span class="o">.</span><span class="n">block</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">plant_pref</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">plant_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">plant_machine_mva</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">generator_snom_mva</span><span class="p">]</span>
+        <span class="n">plant_system_mva</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">Sbase</span><span class="p">]</span>
+        <span class="n">plant_system_p</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">]</span>
+        <span class="n">initial_plant_power</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">plant_system_p</span> <span class="o">*</span> <span class="n">plant_system_mva</span> <span class="o">/</span> <span class="n">plant_machine_mva</span>
+        <span class="n">plant_order</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;PlantPowerOrder_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">plant_frequency</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;PlantFrequencyOrder_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">frequency_reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;PlantFrequencyReferenceOrder_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">plant_order</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_plant_power</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">plant_frequency</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">frequency_reference</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">)</span>
+        <span class="n">plant</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_repca1_active_plant_template</span><span class="p">(</span>
+            <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39; plant active&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">plant_settings</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">plant_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">plant</span><span class="o">.</span><span class="n">block</span>
+        <span class="n">plant_inputs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(((</span><span class="n">plant_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">initial_plant_power</span><span class="p">),</span>
+                                               <span class="p">(</span><span class="n">plant_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">plant_order</span><span class="p">),</span>
+                                               <span class="p">(</span><span class="n">plant_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">plant_frequency</span><span class="p">),</span>
+                                               <span class="p">(</span><span class="n">plant_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">frequency_reference</span><span class="p">)))</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">plant_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">plant_block</span><span class="o">.</span><span class="n">diff_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">plant_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">)</span>
+        <span class="n">plant_equation</span><span class="p">:</span> <span class="n">Expr</span>
+        <span class="k">for</span> <span class="n">plant_equation</span> <span class="ow">in</span> <span class="n">plant_block</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">plant_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">plant_inputs</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">plant_equation</span> <span class="ow">in</span> <span class="n">plant_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">plant_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">plant_inputs</span><span class="p">))</span>
+        <span class="n">plant_signal</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">for</span> <span class="n">plant_signal</span> <span class="ow">in</span> <span class="n">plant_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">plant_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_plant_power</span>
+        <span class="k">for</span> <span class="n">plant_signal</span> <span class="ow">in</span> <span class="n">plant_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">plant_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_plant_power</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">plant_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)</span>
+        <span class="n">plant_pref</span> <span class="o">=</span> <span class="n">plant_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># Build the pitch state before WTARA1 so its angle can drive the</span>
+    <span class="c1"># aerodynamic equation; connect its four inputs once their signals exist.</span>
+    <span class="n">pitch_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">pitch_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">aerodynamic_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">pitch</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_wtpta1_pitch_template</span><span class="p">(</span>
+            <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39; pitch&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">pitch_settings</span><span class="p">,</span>
+            <span class="n">initial_pitch</span><span class="o">=</span><span class="n">aerodynamic_settings</span><span class="o">.</span><span class="n">theta0</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">pitch_block</span> <span class="o">=</span> <span class="n">pitch</span><span class="o">.</span><span class="n">block</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">drive_speed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">turbine_speed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">drive_train_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># Shaft electrical power uses the solved generator injection on the</span>
+        <span class="c1"># same machine base as mechanical torque and the REECA power order.</span>
+        <span class="n">drive_machine_mva</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">generator_snom_mva</span><span class="p">]</span>
+        <span class="n">drive_system_mva</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">Sbase</span><span class="p">]</span>
+        <span class="n">drive_system_p</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">]</span>
+        <span class="n">initial_machine_power</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">drive_system_p</span> <span class="o">*</span> <span class="n">drive_system_mva</span> <span class="o">/</span> <span class="n">drive_machine_mva</span>
+        <span class="n">mechanical_order</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;MechanicalPowerOrder_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">mechanical_order</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_machine_power</span>
+        <span class="n">mechanical_power_signal</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">mechanical_order</span>
+        <span class="k">if</span> <span class="n">aerodynamic_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">pitch_order</span><span class="p">:</span> <span class="n">Var</span>
+            <span class="k">if</span> <span class="n">pitch_block</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">pitch_order</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;PitchAngleOrder_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">pitch_order</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="n">aerodynamic_settings</span><span class="o">.</span><span class="n">theta0</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">pitch_order</span> <span class="o">=</span> <span class="n">pitch_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">aerodynamic</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_wtara1_aerodynamic_template</span><span class="p">(</span>
+                <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39; aerodynamic&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">aerodynamic_settings</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">aerodynamic_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">aerodynamic</span><span class="o">.</span><span class="n">block</span>
+            <span class="n">aerodynamic_inputs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(((</span><span class="n">aerodynamic_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">pitch_order</span><span class="p">),</span>
+                                                       <span class="p">(</span><span class="n">aerodynamic_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">mechanical_order</span><span class="p">)))</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">aerodynamic_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">)</span>
+            <span class="n">aerodynamic_equation</span><span class="p">:</span> <span class="n">Expr</span>
+            <span class="k">for</span> <span class="n">aerodynamic_equation</span> <span class="ow">in</span> <span class="n">aerodynamic_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">:</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">aerodynamic_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">aerodynamic_inputs</span><span class="p">))</span>
+            <span class="n">aerodynamic_signal</span><span class="p">:</span> <span class="n">Var</span>
+            <span class="k">for</span> <span class="n">aerodynamic_signal</span> <span class="ow">in</span> <span class="n">aerodynamic_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">:</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">aerodynamic_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">aerodynamic_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">aerodynamic_signal</span><span class="p">]</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">aerodynamic_inputs</span><span class="p">)</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">aerodynamic_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)</span>
+            <span class="n">mechanical_power_signal</span> <span class="o">=</span> <span class="n">aerodynamic_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">drive</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_wtdta1_drive_train_template</span><span class="p">(</span>
+            <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39; drive train&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">drive_train_settings</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">drive_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">drive</span><span class="o">.</span><span class="n">block</span>
+        <span class="n">drive_inputs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(((</span><span class="n">drive_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">initial_machine_power</span><span class="p">),</span>
+                                              <span class="p">(</span><span class="n">drive_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">mechanical_power_signal</span><span class="p">)))</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">drive_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">drive_block</span><span class="o">.</span><span class="n">diff_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">drive_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">)</span>
+        <span class="n">drive_equation</span><span class="p">:</span> <span class="n">Expr</span>
+        <span class="k">for</span> <span class="n">drive_equation</span> <span class="ow">in</span> <span class="n">drive_block</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">drive_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">drive_inputs</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">drive_equation</span> <span class="ow">in</span> <span class="n">drive_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">drive_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">drive_inputs</span><span class="p">))</span>
+        <span class="n">drive_signal</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">for</span> <span class="n">drive_signal</span> <span class="ow">in</span> <span class="n">drive_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">drive_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">drive_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">drive_signal</span><span class="p">]</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">drive_inputs</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">drive_signal</span> <span class="ow">in</span> <span class="n">drive_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">drive_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">drive_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">drive_signal</span><span class="p">]</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">drive_inputs</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">drive_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)</span>
+        <span class="n">drive_speed</span> <span class="o">=</span> <span class="n">drive_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">turbine_speed</span> <span class="o">=</span> <span class="n">drive_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">torque_pref</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">torque_speed_reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">torque_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">drive_speed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">support_block</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">torque_machine_mva</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">generator_snom_mva</span><span class="p">]</span>
+        <span class="n">torque_system_mva</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">Sbase</span><span class="p">]</span>
+        <span class="n">torque_system_p</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">]</span>
+        <span class="n">initial_torque_power</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">torque_system_p</span> <span class="o">*</span> <span class="n">torque_system_mva</span> <span class="o">/</span> <span class="n">torque_machine_mva</span>
+        <span class="n">pref0_order</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">if</span> <span class="n">plant_pref</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">pref0_order</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;TorquePref0Order_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">pref0_order</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_torque_power</span>
+            <span class="n">plant_pref</span> <span class="o">=</span> <span class="n">pref0_order</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">pref0_order</span> <span class="o">=</span> <span class="n">plant_pref</span>
+        <span class="n">torque</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_wttqa1_torque_template</span><span class="p">(</span>
+            <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39; torque&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">torque_settings</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">torque_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">torque</span><span class="o">.</span><span class="n">block</span>
+        <span class="n">torque_inputs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(((</span><span class="n">torque_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">initial_torque_power</span><span class="p">),</span>
+                                               <span class="p">(</span><span class="n">torque_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">drive_speed</span><span class="p">),</span>
+                                               <span class="p">(</span><span class="n">torque_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">pref0_order</span><span class="p">),</span>
+                                               <span class="p">(</span><span class="n">torque_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">support_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
+                                               <span class="p">(</span><span class="n">torque_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">torque_machine_mva</span><span class="p">)))</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">torque_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">torque_block</span><span class="o">.</span><span class="n">diff_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">torque_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">)</span>
+        <span class="n">torque_equation</span><span class="p">:</span> <span class="n">Expr</span>
+        <span class="k">for</span> <span class="n">torque_equation</span> <span class="ow">in</span> <span class="n">torque_block</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torque_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">torque_inputs</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">torque_equation</span> <span class="ow">in</span> <span class="n">torque_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torque_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">torque_inputs</span><span class="p">))</span>
+        <span class="n">torque_signal</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">for</span> <span class="n">torque_signal</span> <span class="ow">in</span> <span class="n">torque_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">torque_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">torque_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">torque_signal</span><span class="p">]</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">torque_inputs</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">torque_signal</span> <span class="ow">in</span> <span class="n">torque_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">torque_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">torque_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">torque_signal</span><span class="p">]</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">torque_inputs</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">torque_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)</span>
+        <span class="n">torque_pref</span> <span class="o">=</span> <span class="n">torque_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">torque_speed_reference</span> <span class="o">=</span> <span class="n">torque_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">active_command</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">converter_ip_order</span>
+    <span class="n">active_pord</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">active_power_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># Pref belongs on the generator MVA base. It is an event input so a</span>
+        <span class="c1"># future plant controller can update it without changing PF seeding.</span>
+        <span class="n">machine_mva</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">generator_snom_mva</span><span class="p">]</span>
+        <span class="n">system_mva</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">Sbase</span><span class="p">]</span>
+        <span class="n">system_p</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">]</span>
+        <span class="n">initial_power</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">system_p</span> <span class="o">*</span> <span class="n">system_mva</span> <span class="o">/</span> <span class="n">machine_mva</span>
+        <span class="n">initial_pref</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">initial_power</span>
+        <span class="k">if</span> <span class="n">drive_train_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">active_power_settings</span><span class="o">.</span><span class="n">mode</span> <span class="ow">is</span> <span class="n">Reeca1ActivePowerMode</span><span class="o">.</span><span class="n">TORQUE_TIMES_SPEED</span><span class="p">:</span>
+            <span class="c1"># In PFLAG speed mode Pref is a torque request, so the solved</span>
+            <span class="c1"># electrical power must be divided by initial generator speed.</span>
+            <span class="n">initial_pref</span> <span class="o">=</span> <span class="n">initial_power</span> <span class="o">/</span> <span class="n">Const</span><span class="p">(</span><span class="n">drive_train_settings</span><span class="o">.</span><span class="n">initial_speed</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">converter_ip_order</span><span class="p">)</span>
+        <span class="n">pref_order</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">if</span> <span class="n">torque_pref</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">plant_pref</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">pref_order</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;PrefOrder_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">pref_order</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_pref</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">pref_order</span> <span class="o">=</span> <span class="n">plant_pref</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">pref_order</span> <span class="o">=</span> <span class="n">torque_pref</span>
+        <span class="n">active</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_reeca1_active_power_template</span><span class="p">(</span>
+            <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39; active power&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">active_power_settings</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">active_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">active</span><span class="o">.</span><span class="n">block</span>
+        <span class="n">active_inputs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(((</span><span class="n">active_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">pref_order</span><span class="p">),</span>
+                                              <span class="p">(</span><span class="n">active_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">filtered_voltage</span><span class="p">)))</span>
+        <span class="k">if</span> <span class="n">active_power_settings</span><span class="o">.</span><span class="n">mode</span> <span class="ow">is</span> <span class="n">Reeca1ActivePowerMode</span><span class="o">.</span><span class="n">TORQUE_TIMES_SPEED</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">drive_speed</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="c1"># A stand-alone partial chain accepts a speed event until a</span>
+                <span class="c1"># WTDTA1 mechanical model is included in this same block.</span>
+                <span class="n">speed_order</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;TurbineSpeedOrder_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">speed_order</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">)</span>
+                <span class="n">active_inputs</span><span class="p">[</span><span class="n">active_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">]]</span> <span class="o">=</span> <span class="n">speed_order</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">active_inputs</span><span class="p">[</span><span class="n">active_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">]]</span> <span class="o">=</span> <span class="n">drive_speed</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">active_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">active_block</span><span class="o">.</span><span class="n">diff_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">active_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">)</span>
+        <span class="n">active_equation</span><span class="p">:</span> <span class="n">Expr</span>
+        <span class="k">for</span> <span class="n">active_equation</span> <span class="ow">in</span> <span class="n">active_block</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">active_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">active_inputs</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">active_equation</span> <span class="ow">in</span> <span class="n">active_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">active_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">active_inputs</span><span class="p">))</span>
+        <span class="n">active_signal</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">for</span> <span class="n">active_signal</span> <span class="ow">in</span> <span class="n">active_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">active_signal</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;PrefSlewPu_&#39;</span><span class="p">):</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">active_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_pref</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">active_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_power</span>
+        <span class="k">for</span> <span class="n">active_signal</span> <span class="ow">in</span> <span class="n">active_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">active_signal</span> <span class="ow">is</span> <span class="n">active_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">active_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_ip</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">active_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_power</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">active_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)</span>
+        <span class="n">active_command</span> <span class="o">=</span> <span class="n">active_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">active_power_settings</span><span class="o">.</span><span class="n">tpord</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">active_pord</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">signal</span> <span class="k">for</span> <span class="n">signal</span> <span class="ow">in</span> <span class="n">active_block</span><span class="o">.</span><span class="n">state_vars</span>
+                               <span class="k">if</span> <span class="n">signal</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;PordPu_&#39;</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">active_pord</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">signal</span> <span class="k">for</span> <span class="n">signal</span> <span class="ow">in</span> <span class="n">active_block</span><span class="o">.</span><span class="n">algebraic_vars</span>
+                               <span class="k">if</span> <span class="n">signal</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;PordPu_&#39;</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">pitch_block</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">turbine_speed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">torque_speed_reference</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">active_pord</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">plant_pref</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="n">pitch_inputs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(((</span><span class="n">pitch_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">turbine_speed</span><span class="p">),</span>
+                                             <span class="p">(</span><span class="n">pitch_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">torque_speed_reference</span><span class="p">),</span>
+                                             <span class="p">(</span><span class="n">pitch_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">active_pord</span><span class="p">),</span>
+                                             <span class="p">(</span><span class="n">pitch_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">plant_pref</span><span class="p">)))</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">pitch_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">pitch_block</span><span class="o">.</span><span class="n">diff_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">pitch_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">)</span>
+        <span class="n">pitch_equation</span><span class="p">:</span> <span class="n">Expr</span>
+        <span class="k">for</span> <span class="n">pitch_equation</span> <span class="ow">in</span> <span class="n">pitch_block</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pitch_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">pitch_inputs</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">pitch_equation</span> <span class="ow">in</span> <span class="n">pitch_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pitch_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">pitch_inputs</span><span class="p">))</span>
+        <span class="n">pitch_signal</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">for</span> <span class="n">pitch_signal</span> <span class="ow">in</span> <span class="n">pitch_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">pitch_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">pitch_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">pitch_signal</span><span class="p">]</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">pitch_inputs</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">pitch_signal</span> <span class="ow">in</span> <span class="n">pitch_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">pitch_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">pitch_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">pitch_signal</span><span class="p">]</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">pitch_inputs</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">pitch_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">battery_command</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">battery_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># Paux enters after Pord/voltage conversion but before converter limits.</span>
+        <span class="n">auxiliary_current</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;PauxCurrentOrder_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">auxiliary_current</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">battery_input_power</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">]</span>
+            <span class="o">*</span> <span class="n">host</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">Sbase</span><span class="p">]</span>
+            <span class="o">/</span> <span class="n">host</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">generator_snom_mva</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="n">battery</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_reecc1_battery_template</span><span class="p">(</span>
+            <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39; battery&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">battery_settings</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">battery_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">battery</span><span class="o">.</span><span class="n">block</span>
+        <span class="n">battery_inputs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">((</span>
+            <span class="p">(</span><span class="n">battery_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">battery_input_power</span><span class="p">),</span>
+            <span class="p">(</span><span class="n">battery_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">active_command</span><span class="p">),</span>
+            <span class="p">(</span><span class="n">battery_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">auxiliary_current</span><span class="p">),</span>
+            <span class="p">(</span><span class="n">battery_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">Const</span><span class="p">(</span><span class="o">-</span><span class="n">selected_current_settings</span><span class="o">.</span><span class="n">imax</span><span class="p">)),</span>
+            <span class="p">(</span><span class="n">battery_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">Const</span><span class="p">(</span><span class="n">selected_current_settings</span><span class="o">.</span><span class="n">imax</span><span class="p">)),</span>
+        <span class="p">))</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">battery_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">battery_block</span><span class="o">.</span><span class="n">diff_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">battery_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">)</span>
+        <span class="n">battery_equation</span><span class="p">:</span> <span class="n">Expr</span>
+        <span class="k">for</span> <span class="n">battery_equation</span> <span class="ow">in</span> <span class="n">battery_block</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">battery_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">battery_inputs</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">battery_equation</span> <span class="ow">in</span> <span class="n">battery_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">battery_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">battery_inputs</span><span class="p">))</span>
+        <span class="n">battery_signal</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">for</span> <span class="n">battery_signal</span> <span class="ow">in</span> <span class="n">battery_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">battery_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">battery_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">battery_signal</span><span class="p">]</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">battery_inputs</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">battery_signal</span> <span class="ow">in</span> <span class="n">battery_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">battery_signal</span> <span class="ow">is</span> <span class="n">battery_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+                <span class="n">initial_pmin</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span> <span class="k">if</span> <span class="n">battery_settings</span><span class="o">.</span><span class="n">soc_initial</span> <span class="o">&gt;=</span> <span class="n">battery_settings</span><span class="o">.</span><span class="n">soc_maximum</span>
+                    <span class="k">else</span> <span class="n">Const</span><span class="p">(</span><span class="o">-</span><span class="n">selected_current_settings</span><span class="o">.</span><span class="n">imax</span><span class="p">)</span>
+                <span class="p">)</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">battery_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_pmin</span>
+            <span class="k">elif</span> <span class="n">battery_signal</span> <span class="ow">is</span> <span class="n">battery_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">]:</span>
+                <span class="n">initial_pmax</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span> <span class="k">if</span> <span class="n">battery_settings</span><span class="o">.</span><span class="n">soc_initial</span> <span class="o">&lt;=</span> <span class="n">battery_settings</span><span class="o">.</span><span class="n">soc_minimum</span>
+                    <span class="k">else</span> <span class="n">Const</span><span class="p">(</span><span class="n">selected_current_settings</span><span class="o">.</span><span class="n">imax</span><span class="p">)</span>
+                <span class="p">)</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">battery_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_pmax</span>
+            <span class="k">elif</span> <span class="n">battery_signal</span> <span class="ow">is</span> <span class="n">battery_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">3</span><span class="p">]:</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">battery_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_ip</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">battery_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">battery_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">battery_signal</span><span class="p">]</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">battery_inputs</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">battery_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)</span>
+        <span class="n">battery_command</span> <span class="o">=</span> <span class="n">battery_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">plant_qext</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">plant_reactive_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">plant_q_machine_mva</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">generator_snom_mva</span><span class="p">]</span>
+        <span class="n">plant_q_system_mva</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">Sbase</span><span class="p">]</span>
+        <span class="n">plant_system_q</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Q</span><span class="p">]</span>
+        <span class="n">initial_plant_q</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">plant_system_q</span> <span class="o">*</span> <span class="n">plant_q_system_mva</span> <span class="o">/</span> <span class="n">plant_q_machine_mva</span>
+        <span class="n">plant_system_p_for_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">]</span>
+        <span class="n">initial_plant_p_for_voltage</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">plant_system_p_for_voltage</span> <span class="o">*</span> <span class="n">plant_q_system_mva</span>
+                                             <span class="o">/</span> <span class="n">plant_q_machine_mva</span><span class="p">)</span>
+        <span class="n">plant_q_reference</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">initial_plant_q</span>
+        <span class="n">plant_voltage_reference</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">voltage</span>
+        <span class="k">if</span> <span class="n">plant_reactive_settings</span><span class="o">.</span><span class="n">mode</span> <span class="ow">is</span> <span class="n">Repca1ReactiveMode</span><span class="o">.</span><span class="n">Q_CONTROL</span><span class="p">:</span>
+            <span class="n">plant_q_order</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;PlantReactiveOrder_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">plant_q_order</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_plant_q</span>
+            <span class="n">plant_q_reference</span> <span class="o">=</span> <span class="n">plant_q_order</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">plant_voltage_order</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;PlantVoltageOrder_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+            <span class="n">initial_compensated_voltage</span><span class="p">:</span> <span class="n">Expr</span>
+            <span class="k">if</span> <span class="n">plant_reactive_settings</span><span class="o">.</span><span class="n">compensation</span> <span class="ow">is</span> <span class="n">Repca1VoltageCompensation</span><span class="o">.</span><span class="n">LINE_DROP</span><span class="p">:</span>
+                <span class="n">initial_compensated_voltage</span> <span class="o">=</span> <span class="n">repca1_line_drop_voltage</span><span class="p">(</span>
+                    <span class="n">voltage</span><span class="p">,</span> <span class="n">initial_plant_p_for_voltage</span><span class="p">,</span> <span class="n">initial_plant_q</span><span class="p">,</span>
+                    <span class="n">Const</span><span class="p">(</span><span class="n">plant_reactive_settings</span><span class="o">.</span><span class="n">rc</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="n">plant_reactive_settings</span><span class="o">.</span><span class="n">xc</span><span class="p">),</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">initial_compensated_voltage</span> <span class="o">=</span> <span class="n">voltage</span> <span class="o">+</span> <span class="n">Const</span><span class="p">(</span><span class="n">plant_reactive_settings</span><span class="o">.</span><span class="n">kc</span><span class="p">)</span> <span class="o">*</span> <span class="n">initial_plant_q</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">plant_voltage_order</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_compensated_voltage</span>
+            <span class="n">plant_voltage_reference</span> <span class="o">=</span> <span class="n">plant_voltage_order</span>
+        <span class="n">plant_q_controller</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_repca1_reactive_plant_template</span><span class="p">(</span>
+            <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39; plant reactive&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">plant_reactive_settings</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">plant_q_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">plant_q_controller</span><span class="o">.</span><span class="n">block</span>
+        <span class="n">plant_q_inputs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(((</span><span class="n">plant_q_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">initial_plant_q</span><span class="p">),</span>
+                                                 <span class="p">(</span><span class="n">plant_q_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">plant_q_reference</span><span class="p">),</span>
+                                                 <span class="p">(</span><span class="n">plant_q_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">voltage</span><span class="p">),</span>
+                                                 <span class="p">(</span><span class="n">plant_q_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">plant_voltage_reference</span><span class="p">),</span>
+                                                 <span class="p">(</span><span class="n">plant_q_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">initial_plant_p_for_voltage</span><span class="p">)))</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">plant_q_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">plant_q_block</span><span class="o">.</span><span class="n">diff_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">plant_q_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">)</span>
+        <span class="n">plant_q_equation</span><span class="p">:</span> <span class="n">Expr</span>
+        <span class="k">for</span> <span class="n">plant_q_equation</span> <span class="ow">in</span> <span class="n">plant_q_block</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">plant_q_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">plant_q_inputs</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">plant_q_equation</span> <span class="ow">in</span> <span class="n">plant_q_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">plant_q_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">plant_q_inputs</span><span class="p">))</span>
+        <span class="n">plant_q_signal</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">for</span> <span class="n">plant_q_signal</span> <span class="ow">in</span> <span class="n">plant_q_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">plant_q_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">plant_q_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">plant_q_signal</span><span class="p">]</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">plant_q_inputs</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">plant_q_signal</span> <span class="ow">in</span> <span class="n">plant_q_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">plant_q_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">plant_q_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">plant_q_signal</span><span class="p">]</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">plant_q_inputs</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">plant_q_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)</span>
+        <span class="n">plant_qext</span> <span class="o">=</span> <span class="n">plant_q_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">reactive_command</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">converter_iq_order</span>
+    <span class="k">if</span> <span class="n">reactive_power_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># The QFLAG=0 branch owns a power reference on the generator base,</span>
+        <span class="c1"># replacing the raw current order only after PF initialization.</span>
+        <span class="n">q_machine_mva</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">generator_snom_mva</span><span class="p">]</span>
+        <span class="n">q_system_mva</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">Sbase</span><span class="p">]</span>
+        <span class="n">system_q</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Q</span><span class="p">]</span>
+        <span class="n">initial_qext</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">system_q</span> <span class="o">*</span> <span class="n">q_system_mva</span> <span class="o">/</span> <span class="n">q_machine_mva</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">converter_iq_order</span><span class="p">)</span>
+        <span class="n">reactive_reference</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">if</span> <span class="n">power_factor_settings</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">plant_qext</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">qext_order</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;QextOrder_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">qext_order</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_qext</span>
+                <span class="n">reactive_reference</span> <span class="o">=</span> <span class="n">qext_order</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">reactive_reference</span> <span class="o">=</span> <span class="n">plant_qext</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># PFFLAG=1 replaces Qext with filtered electrical power times</span>
+            <span class="c1"># the pf angle captured from the solved generator P and Q.</span>
+            <span class="n">system_p_for_pf</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">]</span>
+            <span class="n">initial_pe</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">system_p_for_pf</span> <span class="o">*</span> <span class="n">q_system_mva</span> <span class="o">/</span> <span class="n">q_machine_mva</span>
+            <span class="n">pf_angle</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;PfAngle_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">pf_angle</span><span class="p">]</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">system_q</span><span class="p">,</span> <span class="n">system_p_for_pf</span><span class="p">)</span>
+            <span class="n">pf_controller</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_reeca1_constant_pf_template</span><span class="p">(</span>
+                <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39; constant pf&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">power_factor_settings</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">pf_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">pf_controller</span><span class="o">.</span><span class="n">block</span>
+            <span class="n">pf_inputs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(((</span><span class="n">pf_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">initial_pe</span><span class="p">),</span>
+                                               <span class="p">(</span><span class="n">pf_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">pf_angle</span><span class="p">)))</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">pf_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">)</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">pf_block</span><span class="o">.</span><span class="n">diff_vars</span><span class="p">)</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">pf_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">)</span>
+            <span class="n">pf_equation</span><span class="p">:</span> <span class="n">Expr</span>
+            <span class="k">for</span> <span class="n">pf_equation</span> <span class="ow">in</span> <span class="n">pf_block</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">:</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pf_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">pf_inputs</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">pf_equation</span> <span class="ow">in</span> <span class="n">pf_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">:</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pf_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">pf_inputs</span><span class="p">))</span>
+            <span class="n">pf_signal</span><span class="p">:</span> <span class="n">Var</span>
+            <span class="k">for</span> <span class="n">pf_signal</span> <span class="ow">in</span> <span class="n">pf_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">:</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">pf_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_pe</span>
+            <span class="k">for</span> <span class="n">pf_signal</span> <span class="ow">in</span> <span class="n">pf_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">pf_signal</span> <span class="ow">is</span> <span class="n">pf_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+                    <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">pf_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_qext</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">pf_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_pe</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">pf_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)</span>
+            <span class="n">reactive_reference</span> <span class="o">=</span> <span class="n">pf_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">q_controller</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_reeca1_constant_q_template</span><span class="p">(</span>
+            <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39; constant Q&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">reactive_power_settings</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">q_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">q_controller</span><span class="o">.</span><span class="n">block</span>
+        <span class="n">q_inputs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(((</span><span class="n">q_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">reactive_reference</span><span class="p">),</span>
+                                         <span class="p">(</span><span class="n">q_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">filtered_voltage</span><span class="p">)))</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">q_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">q_block</span><span class="o">.</span><span class="n">diff_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">q_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">)</span>
+        <span class="n">q_equation</span><span class="p">:</span> <span class="n">Expr</span>
+        <span class="k">for</span> <span class="n">q_equation</span> <span class="ow">in</span> <span class="n">q_block</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">q_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">q_inputs</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">q_equation</span> <span class="ow">in</span> <span class="n">q_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">q_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">q_inputs</span><span class="p">))</span>
+        <span class="n">q_signal</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">for</span> <span class="n">q_signal</span> <span class="ow">in</span> <span class="n">q_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">q_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_iq</span>
+        <span class="k">for</span> <span class="n">q_signal</span> <span class="ow">in</span> <span class="n">q_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">q_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_iq</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">q_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)</span>
+        <span class="n">reactive_command</span> <span class="o">=</span> <span class="n">q_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">elif</span> <span class="n">coordinated_qv_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">support_block</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># QFLAG=1 and VFLAG=1 cascade the Q and voltage PI regulators. The</span>
+        <span class="c1"># source fault flag freezes their memories, while Iqmax tracks the</span>
+        <span class="c1"># same live capability used by the final current-limit block.</span>
+        <span class="n">qv_machine_mva</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">generator_snom_mva</span><span class="p">]</span>
+        <span class="n">qv_system_mva</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">Sbase</span><span class="p">]</span>
+        <span class="n">qv_system_q</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Q</span><span class="p">]</span>
+        <span class="n">initial_qref</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">qv_system_q</span> <span class="o">*</span> <span class="n">qv_system_mva</span> <span class="o">/</span> <span class="n">qv_machine_mva</span>
+        <span class="n">q_reference_order</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;QReferenceOrder_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">converter_iq_order</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">q_reference_order</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_qref</span>
+        <span class="n">qv_controller</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_reeca1_coordinated_qv_template</span><span class="p">(</span>
+            <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39; coordinated Q V&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">coordinated_qv_settings</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">qv_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">qv_controller</span><span class="o">.</span><span class="n">block</span>
+        <span class="n">qv_inputs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(((</span><span class="n">qv_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">q_reference_order</span><span class="p">),</span>
+                                           <span class="p">(</span><span class="n">qv_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">initial_qref</span><span class="p">),</span>
+                                           <span class="p">(</span><span class="n">qv_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">filtered_voltage</span><span class="p">),</span>
+                                           <span class="p">(</span><span class="n">qv_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">support_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
+                                           <span class="p">(</span><span class="n">qv_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">limiter_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">])))</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">qv_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">qv_block</span><span class="o">.</span><span class="n">diff_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">qv_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">)</span>
+        <span class="n">qv_equation</span><span class="p">:</span> <span class="n">Expr</span>
+        <span class="k">for</span> <span class="n">qv_equation</span> <span class="ow">in</span> <span class="n">qv_block</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">qv_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">qv_inputs</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">qv_equation</span> <span class="ow">in</span> <span class="n">qv_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">qv_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">qv_inputs</span><span class="p">))</span>
+        <span class="n">qv_state_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="n">qv_state</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">for</span> <span class="n">qv_state_index</span><span class="p">,</span> <span class="n">qv_state</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">qv_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">qv_state_index</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">qv_state</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_voltage</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">qv_state</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_iq</span>
+        <span class="n">qv_signal</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">for</span> <span class="n">qv_signal</span> <span class="ow">in</span> <span class="n">qv_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">qv_signal</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;QRegulatorVoltageReferencePu_&#39;</span><span class="p">):</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">qv_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_voltage</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">qv_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_iq</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">qv_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)</span>
+        <span class="n">reactive_command</span> <span class="o">=</span> <span class="n">qv_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">elif</span> <span class="n">local_voltage_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">support_block</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># VFLAG=0 bypasses the Q PI and adds user Vbias to the local reference.</span>
+        <span class="c1"># The reference starts at solved Vt minus that bias for zero PI error.</span>
+        <span class="n">voltage_reference_order</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;VoltageReferenceOrder_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">converter_iq_order</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">voltage_reference_order</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_voltage</span> <span class="o">-</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">local_voltage_settings</span><span class="o">.</span><span class="n">vbias</span><span class="p">)</span>
+        <span class="n">voltage_controller</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_reeca1_local_voltage_template</span><span class="p">(</span>
+            <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39; local voltage&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">local_voltage_settings</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">voltage_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">voltage_controller</span><span class="o">.</span><span class="n">block</span>
+        <span class="n">voltage_inputs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(((</span><span class="n">voltage_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">voltage_reference_order</span><span class="p">),</span>
+                                               <span class="p">(</span><span class="n">voltage_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">filtered_voltage</span><span class="p">),</span>
+                                               <span class="p">(</span><span class="n">voltage_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">support_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
+                                               <span class="p">(</span><span class="n">voltage_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">limiter_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">])))</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">voltage_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">voltage_block</span><span class="o">.</span><span class="n">diff_vars</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">voltage_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">)</span>
+        <span class="n">voltage_equation</span><span class="p">:</span> <span class="n">Expr</span>
+        <span class="k">for</span> <span class="n">voltage_equation</span> <span class="ow">in</span> <span class="n">voltage_block</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">voltage_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">voltage_inputs</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">voltage_equation</span> <span class="ow">in</span> <span class="n">voltage_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">voltage_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">voltage_inputs</span><span class="p">))</span>
+        <span class="n">voltage_state</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">for</span> <span class="n">voltage_state</span> <span class="ow">in</span> <span class="n">voltage_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">voltage_state</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_iq</span>
+        <span class="n">voltage_signal</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">for</span> <span class="n">voltage_signal</span> <span class="ow">in</span> <span class="n">voltage_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">voltage_signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_iq</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">voltage_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)</span>
+        <span class="n">reactive_command</span> <span class="o">=</span> <span class="n">voltage_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">voltage_support_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">support_block</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># Vref0=0 samples the solved bus voltage once; a nonzero source value</span>
+        <span class="c1"># remains fixed while the live and filtered voltage signals move.</span>
+        <span class="n">reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;Vref0_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">voltage_support_settings</span><span class="o">.</span><span class="n">vref0</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">reference</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_voltage</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">reference</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">voltage_support_settings</span><span class="o">.</span><span class="n">vref0</span><span class="p">)</span>
+        <span class="n">support_inputs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(((</span><span class="n">support_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">voltage</span><span class="p">),</span>
+                                               <span class="p">(</span><span class="n">support_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">filtered_voltage</span><span class="p">),</span>
+                                               <span class="p">(</span><span class="n">support_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">reference</span><span class="p">)))</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">support_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">)</span>
+        <span class="n">support_equation</span><span class="p">:</span> <span class="n">Expr</span>
+        <span class="k">for</span> <span class="n">support_equation</span> <span class="ow">in</span> <span class="n">support_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">support_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">support_inputs</span><span class="p">))</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">support_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">support_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">support_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">mode_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">support_block</span><span class="o">.</span><span class="n">mode_dict</span><span class="p">)</span>
+        <span class="n">support_logic</span><span class="p">:</span> <span class="n">ProceduralLogicBase</span>
+        <span class="k">for</span> <span class="n">support_logic</span> <span class="ow">in</span> <span class="n">support_block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">support_logic</span><span class="o">.</span><span class="n">remap</span><span class="p">(</span><span class="n">support_inputs</span><span class="p">))</span>
+        <span class="n">reactive_command</span> <span class="o">=</span> <span class="n">reactive_command</span> <span class="o">+</span> <span class="n">support_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># The vectorized RMS compiler groups generator state and algebraic</span>
+    <span class="c1"># equations by one root equivalence class. Substitute the limiter&#39;s open</span>
+    <span class="c1"># ports into that root; retain the original power-flow event orders.</span>
+    <span class="n">limiter_active_command</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">active_command</span> <span class="k">if</span> <span class="n">battery_command</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">battery_command</span>
+    <span class="n">limiter_inputs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(((</span><span class="n">limiter_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">voltage</span><span class="p">),</span>
+                                           <span class="p">(</span><span class="n">limiter_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">limiter_active_command</span><span class="p">),</span>
+                                           <span class="p">(</span><span class="n">limiter_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">reactive_command</span><span class="p">)))</span>
+    <span class="k">if</span> <span class="n">selected_current_settings</span><span class="o">.</span><span class="n">thld2</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">support_block</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">limiter_inputs</span><span class="p">[</span><span class="n">limiter_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">[</span><span class="mi">3</span><span class="p">]]</span> <span class="o">=</span> <span class="n">support_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">converter_inputs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(((</span><span class="n">converter_ip_order</span><span class="p">,</span> <span class="n">limiter_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+                                            <span class="p">(</span><span class="n">converter_iq_order</span><span class="p">,</span> <span class="n">limiter_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">])))</span>
+    <span class="n">host</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">limiter_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">)</span>
+    <span class="n">host</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">limiter_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">)</span>
+    <span class="n">host</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">limiter_block</span><span class="o">.</span><span class="n">diff_vars</span><span class="p">)</span>
+    <span class="n">limiter_state_equation</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="k">for</span> <span class="n">limiter_state_equation</span> <span class="ow">in</span> <span class="n">limiter_block</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">:</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">limiter_state_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">limiter_inputs</span><span class="p">))</span>
+    <span class="n">limiter_state</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="k">for</span> <span class="n">limiter_state</span> <span class="ow">in</span> <span class="n">limiter_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">:</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">limiter_state</span><span class="p">]</span> <span class="o">=</span> <span class="n">limiter_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">limiter_state</span><span class="p">]</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">limiter_inputs</span><span class="p">)</span>
+    <span class="n">limiter_equation</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="k">for</span> <span class="n">limiter_equation</span> <span class="ow">in</span> <span class="n">limiter_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">:</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">limiter_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">limiter_inputs</span><span class="p">))</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">state_equation</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">state_equation</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">host</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">):</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">state_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">converter_inputs</span><span class="p">)</span>
+    <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">host</span><span class="o">.</span><span class="n">state_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">host</span><span class="o">.</span><span class="n">state_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">converter_inputs</span><span class="p">)</span>
+    <span class="n">host</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">limiter_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)</span>
+    <span class="n">host</span><span class="o">.</span><span class="n">mode_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">limiter_block</span><span class="o">.</span><span class="n">mode_dict</span><span class="p">)</span>
+    <span class="n">limiter_logic</span><span class="p">:</span> <span class="n">ProceduralLogicBase</span>
+    <span class="k">for</span> <span class="n">limiter_logic</span> <span class="ow">in</span> <span class="n">limiter_block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="p">:</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">limiter_logic</span><span class="o">.</span><span class="n">remap</span><span class="p">(</span><span class="n">limiter_inputs</span><span class="p">))</span>
+    <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">limiter_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">=</span> <span class="n">initial_ip</span>
+    <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">limiter_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span> <span class="o">=</span> <span class="n">initial_iq</span>
+    <span class="n">host</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">limiter_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">]]</span> <span class="o">=</span> <span class="n">limiter_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">limiter_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">]]</span>
+    <span class="k">if</span> <span class="n">active_power_settings</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="s1">&#39;Connected renewable current limits and low-voltage converter&#39;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="s1">&#39;Connected renewable active-power order, current limits and low-voltage converter&#39;</span>
+    <span class="k">if</span> <span class="n">voltage_support_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">+=</span> <span class="s1">&#39; with voltage-fault current injection&#39;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">power_factor_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">+=</span> <span class="s1">&#39; and local constant-pf control&#39;</span>
+    <span class="k">elif</span> <span class="n">reactive_power_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">+=</span> <span class="s1">&#39; and local constant-Q control&#39;</span>
+    <span class="k">elif</span> <span class="n">coordinated_qv_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">+=</span> <span class="s1">&#39; and coordinated Q/V control&#39;</span>
+    <span class="k">elif</span> <span class="n">local_voltage_settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">+=</span> <span class="s1">&#39; and local terminal-voltage control&#39;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">template</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

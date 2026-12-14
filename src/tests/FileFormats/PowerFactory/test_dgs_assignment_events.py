@@ -4,20 +4,24 @@
 # SPDX-License-Identifier: MPL-2.0
 """Exercise local DSL assignment events using the existing reset logic."""
 
+from VeraGridEngine.IO.dgs.devices.dgs_circuit import DgsCircuit
+from VeraGridEngine.IO.dgs.parser.blocks.dgs_to_blocks import ParsedDgsBlockDefinition, UnsupportedDgsExpression, build_standalone_blkdef_block_from_parsed_block, parse_dgs_block_definitions_from_circuit
+from VeraGridEngine.IO.dgs.devices.dgs_events import DgsEventAdapter
+
+
+
 import numpy as np
 import pytest
 
-from VeraGridEngine.IO.dgs.dgs_circuit import DgsCircuit
-from VeraGridEngine.IO.dgs.dgs_objects import BlkDef
-from VeraGridEngine.IO.dgs.dgs_to_blocks import (
-    ParsedDgsBlockDefinition, UnsupportedDgsExpression, build_standalone_blkdef_block_from_parsed_block,
-    parse_dgs_block_definitions_from_circuit,
-)
+
+import VeraGridEngine.IO.dgs.devices as dgs_dev
+
+
 from VeraGridEngine.Simulations.EMT.problems.emt_problem_template import EmtProblemTemplate
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import Var
 from VeraGridEngine.Utils.procedural_logic import (
-    BlockProceduralLogicUpdater, ProceduralLogicCodec, ResetOnRisingEdgeLogic,
+    BlockProceduralLogicUpdater, ResetOnRisingEdgeLogic,
     build_boundary_updater_from_block,
 )
 from tests.symbolic_block_roundtrip import roundtrip_block
@@ -29,7 +33,7 @@ def _parse_assignment(statement: str) -> ParsedDgsBlockDefinition:
     :param statement: DSL event statement under test.
     :return: Parsed source with symbolic dependencies and initialization.
     """
-    definition: BlkDef = BlkDef()
+    definition: dgs_dev.BlkDef = dgs_dev.BlkDef()
     definition.ID = 'capture'
     definition.loc_name = 'Capture'
     definition.states = list(('x',))
@@ -49,7 +53,7 @@ def test_local_event_parses_into_reset_and_retained_mode() -> None:
     parsed: ParsedDgsBlockDefinition = _parse_assignment(
         "event(1,time()>=0.75, 'name=this value=x variable=RV_Hold')")
     assert parsed.unsupported_lines == list()
-    assert len(parsed.discrete_event_actions) == 0
+    assert all(event.adapter != DgsEventAdapter.Switch for event in parsed.event_declarations)
     assert len(parsed.procedural_logic) == 1
     logic: ResetOnRisingEdgeLogic = parsed.procedural_logic[0]
     assert isinstance(logic, ResetOnRisingEdgeLogic)
@@ -86,7 +90,7 @@ def test_capture_uses_accepted_state_then_holds_and_resets() -> None:
     parsed: ParsedDgsBlockDefinition = _parse_assignment(
         "event(1,time()>=0.75, 'name=this value=x variable=RV_Hold')")
     block: Block = build_standalone_blkdef_block_from_parsed_block(parsed)
-    restored: Block = roundtrip_block(block, ProceduralLogicCodec())
+    restored: Block = roundtrip_block(block)
     clock: Var = Var('test_time')
     problem: EmtProblemTemplate = EmtProblemTemplate(
         sys_block=restored, glob_time=clock, static_parameter_values_mapping=dict())

@@ -10,19 +10,20 @@ from VeraGridEngine.Simulations.PowerFlow.power_flow_options import PowerFlowOpt
 from VeraGridEngine.Simulations.PowerFlow3ph.power_flow_worker_3ph import multi_island_pf_3ph
 from VeraGridEngine.Simulations.PowerFlow3ph.power_flow_results_3ph import PowerFlowResults3Ph
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
-from VeraGridEngine.Simulations.driver_template import DriverTemplate
+from VeraGridEngine.Simulations.driver_template import SimulationDriverTemplate
 from VeraGridEngine.Compilers.Gslv.activation import GSLV_AVAILABLE, GSLV_UNAVAILABLE_REASON
 from VeraGridEngine.Compilers.Gslv.Simulations.power_flow_3ph import (
     gslv_pf_3ph,
     translate_gslv_pf_3ph_results,
 )
+from VeraGridEngine.Simulations.ShortCircuitStudies.study_signature import short_circuit_snapshot_signature
 from VeraGridEngine.enumerations import EngineType, SimulationTypes
 
 if TYPE_CHECKING:  # Only imports the below statements during type checking
     from VeraGridEngine.Simulations.OPF.opf_results import OptimalPowerFlowResults
 
 
-class PowerFlowDriver3Ph(DriverTemplate):
+class PowerFlowDriver3Ph(SimulationDriverTemplate):
     __slots__ = (
         "options",
         "opf_results",
@@ -48,7 +49,7 @@ class PowerFlowDriver3Ph(DriverTemplate):
         :param engine: EngineType (i.e., EngineType.VeraGrid) (optional)
         """
 
-        DriverTemplate.__init__(self, grid=grid, engine=engine)
+        SimulationDriverTemplate.__init__(self, grid=grid, engine=engine)
 
         # Options to use
         self.options: PowerFlowOptions = PowerFlowOptions() if options is None else options
@@ -56,11 +57,11 @@ class PowerFlowDriver3Ph(DriverTemplate):
         self.opf_results: Union[OptimalPowerFlowResults, None] = opf_results
 
         self.results: PowerFlowResults3Ph = PowerFlowResults3Ph(
-            n=self.grid.get_bus_number(),
-            m=self.grid.get_branch_number(add_hvdc=False, add_vsc=False, add_switch=True),
+            n=3 * self.grid.get_bus_number(),
+            m=3 * self.grid.get_branch_number(add_hvdc=False, add_vsc=False, add_switch=True),
             n_hvdc=self.grid.get_hvdc_number(),
             n_vsc=self.grid.get_vsc_number(),
-            n_gen=self.grid.get_generation_like_number(),
+            n_gen=self.grid.get_generators_number(),
             n_batt=self.grid.get_batteries_number(),
             n_sh=self.grid.get_shunt_like_device_number(),
             n_load=self.grid.get_load_like_device_number(),
@@ -68,7 +69,7 @@ class PowerFlowDriver3Ph(DriverTemplate):
             branch_names=self.grid.get_branch_names(add_hvdc=False, add_vsc=False, add_switch=True),
             hvdc_names=self.grid.get_hvdc_names(),
             vsc_names=self.grid.get_vsc_names(),
-            gen_names=self.grid.get_generation_like_names(),
+            gen_names=self.grid.get_generator_names(),
             batt_names=self.grid.get_battery_names(),
             sh_names=self.grid.get_shunt_like_devices_names(),
             load_names=self.grid.get_load_like_devices_names(),
@@ -125,6 +126,10 @@ class PowerFlowDriver3Ph(DriverTemplate):
         """
         self.tic()
         self.report_text("Compiling and configuring...")
+        if self.opf_results is None:
+            snapshot_signature: str = short_circuit_snapshot_signature(self.grid, include_faults=False)
+        else:
+            snapshot_signature = ''
 
         # The three-phase driver can only stay on GSLV when that engine is present.
         if self.engine == EngineType.GSLV and not GSLV_AVAILABLE:
@@ -138,6 +143,7 @@ class PowerFlowDriver3Ph(DriverTemplate):
             # There is a different worker for 3-phase calculations
             self.results = multi_island_pf_3ph(multi_circuit=self.grid,
                                                t=None,
+                                               scn_idx=0,
                                                options=self.options,
                                                opf_results=self.opf_results,
                                                logger=self.logger)
@@ -152,6 +158,8 @@ class PowerFlowDriver3Ph(DriverTemplate):
                 pf_opt=self.options,
                 t_idx=None,
                 logger=self.logger,
+                scn_idx=0,
+                opf_results=self.opf_results,
             )
             self.results = translate_gslv_pf_3ph_results(self.grid, gslv_results)
             self.convergence_reports = self.results.convergence_reports
@@ -161,6 +169,10 @@ class PowerFlowDriver3Ph(DriverTemplate):
 
         # fill F, T, Areas, etc...
         self.results.fill_circuit_info(self.grid)
+        if self.results.converged and len(self.results.convergence_reports) > 0 and not self.logger.has_errors():
+            self.results.snapshot_signature = np.array([snapshot_signature], dtype=object)
+        else:
+            self.results.snapshot_signature = np.array([''], dtype=object)
 
         self.toc()
 

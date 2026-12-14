@@ -31,13 +31,13 @@ class TrafoRmsTemplate(RmsModelTemplate):
         Pt = vf.add_var("Pt", reference=VarPowerFlowReferenceType.Pt)
         m = vf.add_var('m')
         phi = vf.add_var('phi')
-        clock_phase = vf.add_var('clock_phase')
         gt = vf.add_var("g")
         bt = vf.add_var("b")
         gFe = vf.add_var('gFe')
         bmu = vf.add_var('bmu')
         vtap_f = vf.add_var('vtap_f')
         vtap_t = vf.add_var('vtap_t')
+        u = vf.add_var('u')
 
         # print(f"DEBUG Trafo: R={trafo.R}, X={trafo.X}, G={trafo.G}, B={trafo.B}")
         # print(f"DEBUG Trafo: tap_mod={trafo.tap_module}, tap_phase={trafo.tap_phase}, vtap_f={vtap_f}, vtap_t={vtap_t}")
@@ -62,7 +62,7 @@ class TrafoRmsTemplate(RmsModelTemplate):
         #    phase_displacement = 0.0
 
         phase_displacement = 0
-        theta_hk = Vaf - Vat - clock_phase
+        theta_hk = Vaf - Vat
         # Keep terminal powers in the same semantic order as the RMS branch
         # root interface.  The Dynamic Editor persists graphical ports by
         # index, so a different order would silently cross Qf and Pt when the
@@ -71,17 +71,17 @@ class TrafoRmsTemplate(RmsModelTemplate):
             algebraic_vars=[Pf, Qf, Pt, Qt],
             algebraic_eqs=[
                 # From side: Pf = Re(Vf * (Yff*Vf + Yft*Vt)*)
-                Pf - ((Vmf ** 2 * (gFe / 2 + gt)) / (m * vtap_f) ** 2 - gt / (m * vtap_f * vtap_t) * Vmf * Vmt * cos(
+                Pf - u * ((Vmf ** 2 * (gFe / 2 + gt)) / (m * vtap_f) ** 2 - gt / (m * vtap_f * vtap_t) * Vmf * Vmt * cos(
                     theta_hk - phi) - bt / (m * vtap_f * vtap_t) * Vmf * Vmt * sin(
                     theta_hk - phi - phase_displacement)),
-                Qf - (-Vmf ** 2 * (bmu / 2 + bt) / (m * vtap_f) ** 2 - gt / (m * vtap_f * vtap_t) * Vmf * Vmt * sin(
+                Qf - u * (-Vmf ** 2 * (bmu / 2 + bt) / (m * vtap_f) ** 2 - gt / (m * vtap_f * vtap_t) * Vmf * Vmt * sin(
                     theta_hk - phi) + bt / (m * vtap_f * vtap_t) * Vmf * Vmt * cos(
                     theta_hk - phi - phase_displacement)),
                 # To side: Pt = Re(Vt * (Ytf*Vf + Ytt*Vt)*)
-                Pt - ((Vmt ** 2 * (gFe / 2 + gt)) / vtap_t ** 2 - gt / (m * vtap_f * vtap_t) * Vmt * Vmf * cos(
+                Pt - u * ((Vmt ** 2 * (gFe / 2 + gt)) / vtap_t ** 2 - gt / (m * vtap_f * vtap_t) * Vmt * Vmf * cos(
                     theta_hk - phi) + bt / (m * vtap_f * vtap_t) * Vmt * Vmf * sin(
                     theta_hk - phi - phase_displacement)),
-                Qt - (-Vmt ** 2 * (bmu / 2 + bt) / vtap_t ** 2 + gt / (m * vtap_f * vtap_t) * Vmt * Vmf * sin(
+                Qt - u * (-Vmt ** 2 * (bmu / 2 + bt) / vtap_t ** 2 + gt / (m * vtap_f * vtap_t) * Vmt * Vmf * sin(
                     theta_hk - phi) + bt / (m * vtap_f * vtap_t) * Vmt * Vmf * cos(
                     theta_hk - phi - phase_displacement)),
             ],
@@ -99,13 +99,13 @@ class TrafoRmsTemplate(RmsModelTemplate):
             VarPowerFlowReferenceType.Vat: Vat,
         }
         block.api_obj_mapping = {
+            ParamPowerFlowReferenceType.device_active: u,
             ParamPowerFlowReferenceType.g: gt,
             ParamPowerFlowReferenceType.b: bt,
             ParamPowerFlowReferenceType.gFe: gFe,
             ParamPowerFlowReferenceType.bsh: bmu,
             ParamPowerFlowReferenceType.tap_module: m,
             ParamPowerFlowReferenceType.tap_phase: phi,
-            ParamPowerFlowReferenceType.transformer_clock_phase: clock_phase,
             ParamPowerFlowReferenceType.vtap_f: vtap_f,
             ParamPowerFlowReferenceType.vtap_t: vtap_t,
         }
@@ -116,9 +116,9 @@ class TrafoRmsTemplate(RmsModelTemplate):
         block.parameters[bmu] = vf.add_const(0.0)
         block.parameters[m] = vf.add_const(1.0)
         block.parameters[phi] = vf.add_const(0.0)
-        block.parameters[clock_phase] = vf.add_const(0.0)
         block.parameters[vtap_f] = vf.add_const(1.0)
         block.parameters[vtap_t] = vf.add_const(1.0)
+        block.event_dict[u] = vf.add_const(1.0)
         #
         # if trafo.tap_module_control_mode != TapModuleControl.fixed:
         #    del block.event_dict[m]
@@ -336,6 +336,7 @@ class IdealTrafoRmsTemplate(RmsModelTemplate):
             VarPowerFlowReferenceType.Vat: voltage_angle_to,
         })
         block.api_obj_mapping = dict({
+            ParamPowerFlowReferenceType.device_active: conduction_status,
             ParamPowerFlowReferenceType.gFe: iron_conductance,
             ParamPowerFlowReferenceType.bsh: magnetizing_susceptance,
             ParamPowerFlowReferenceType.tap_module: tap_module,

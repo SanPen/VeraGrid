@@ -1,0 +1,909 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_network &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_network</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_network</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Union</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pulp</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.DataStructures.bus_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BusData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.DataStructures.passive_branch_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PassiveBranchData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.DataStructures.active_branch_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActiveBranchData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.DataStructures.hvdc_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">HvdcData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.DataStructures.converter_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConverterData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span><span class="p">,</span> <span class="n">IntVec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.MIP.selected_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">LpExp</span><span class="p">,</span> <span class="n">LpVar</span><span class="p">,</span> <span class="n">LpModel</span><span class="p">,</span> <span class="n">join</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.MIP.pulp_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">PulpLpModel</span><span class="p">,</span> <span class="n">get_model_constraint_items</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">HvdcControlType</span><span class="p">,</span> <span class="n">TapPhaseControl</span><span class="p">,</span> <span class="n">ConverterControlType</span><span class="p">,</span> <span class="n">LccControlType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.LinearFactors.linear_analysis</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearMultiContingencies</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_vars</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">BusVars</span><span class="p">,</span>
+    <span class="n">NodalCapacityVars</span><span class="p">,</span>
+    <span class="n">BranchVars</span><span class="p">,</span>
+    <span class="n">HvdcVars</span><span class="p">,</span>
+    <span class="n">VscVars</span><span class="p">,</span>
+    <span class="n">OpfVars</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="add_linear_branches_formulation">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.Simulations.OPF.Formulations.Linear.html#VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_network.add_linear_branches_formulation">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_linear_branches_formulation</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                                    <span class="n">Sbase</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                    <span class="n">bus_data_t</span><span class="p">:</span> <span class="n">BusData</span><span class="p">,</span>
+                                    <span class="n">branch_data_t</span><span class="p">:</span> <span class="n">PassiveBranchData</span><span class="p">,</span>
+                                    <span class="n">ctrl_branch_data_t</span><span class="p">:</span> <span class="n">ActiveBranchData</span><span class="p">,</span>
+                                    <span class="n">branch_vars</span><span class="p">:</span> <span class="n">BranchVars</span><span class="p">,</span>
+                                    <span class="n">bus_vars</span><span class="p">:</span> <span class="n">BusVars</span><span class="p">,</span>
+                                    <span class="n">prob</span><span class="p">:</span> <span class="n">LpModel</span><span class="p">,</span>
+                                    <span class="n">inf</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e20</span><span class="p">,</span>
+                                    <span class="n">add_losses_approximation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                                    <span class="n">consider_branch_angle_limits</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LpExp</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Formulate the branches</span>
+<span class="sd">    :param t: time index</span>
+<span class="sd">    :param Sbase: base power (100 MVA)</span>
+<span class="sd">    :param consider_branch_angle_limits: Enforce branch angle difference limits?</span>
+<span class="sd">    :param bus_data_t: BusData</span>
+<span class="sd">    :param branch_data_t: BranchData</span>
+<span class="sd">    :param ctrl_branch_data_t: ControllableBranchData</span>
+<span class="sd">    :param branch_vars: BranchVars</span>
+<span class="sd">    :param bus_vars: BusVars</span>
+<span class="sd">    :param prob: OR problem</span>
+<span class="sd">    :param inf: number considered infinite</span>
+<span class="sd">    :param add_losses_approximation: If true the distribution factors losses approximation is used</span>
+<span class="sd">    :return objective function</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">f_obj</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="c1"># for each branch</span>
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">branch_data_t</span><span class="o">.</span><span class="n">nelm</span><span class="p">):</span>
+        <span class="n">fr</span> <span class="o">=</span> <span class="n">branch_data_t</span><span class="o">.</span><span class="n">F</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+        <span class="n">to</span> <span class="o">=</span> <span class="n">branch_data_t</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+
+        <span class="c1"># copy rates</span>
+        <span class="n">branch_vars</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">branch_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">branch_data_t</span><span class="o">.</span><span class="n">active</span><span class="p">[</span><span class="n">m</span><span class="p">]:</span>
+
+            <span class="n">is_flow_ctrl_facts</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">if</span> <span class="n">branch_data_t</span><span class="o">.</span><span class="n">dc</span><span class="p">[</span><span class="n">m</span><span class="p">]:</span>
+
+                <span class="c1"># DC Branch</span>
+                <span class="k">if</span> <span class="n">branch_data_t</span><span class="o">.</span><span class="n">R</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="n">bk</span> <span class="o">=</span> <span class="mf">1e-20</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">bk</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">branch_data_t</span><span class="o">.</span><span class="n">R</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+
+                <span class="n">branch_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">bk</span> <span class="o">*</span> <span class="p">(</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">Vm</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">fr</span><span class="p">]</span> <span class="o">-</span> <span class="n">bus_vars</span><span class="o">.</span><span class="n">Vm</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">to</span><span class="p">])</span>
+
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># AC branch</span>
+                <span class="n">is_flow_ctrl_facts</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span>
+                    <span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">is_upfc</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+                    <span class="ow">or</span> <span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">is_sssc</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+                    <span class="ow">or</span> <span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">is_ipfc</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+                    <span class="ow">or</span> <span class="p">(</span><span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">is_tcsc</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="ow">and</span> <span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">tcsc_mode</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="n">is_flow_ctrl_facts</span><span class="p">:</span>
+                    <span class="c1"># Active FACTS branch controls its own flow within thermal rating.</span>
+                    <span class="n">rate_pu</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">branch_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">Sbase</span>
+                    <span class="n">branch_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">lb</span><span class="o">=-</span><span class="n">rate_pu</span><span class="p">,</span>
+                                                           <span class="n">ub</span><span class="o">=</span><span class="n">rate_pu</span><span class="p">,</span>
+                                                           <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;upfc_flow_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">))</span>
+                    <span class="n">bk</span> <span class="o">=</span> <span class="mf">0.0</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="c1"># compute the branch susceptance</span>
+                    <span class="k">if</span> <span class="n">branch_data_t</span><span class="o">.</span><span class="n">X</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+                        <span class="n">bk</span> <span class="o">=</span> <span class="mf">1e-20</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="c1"># Match linear PF/PTDF coefficients, including fixed off-nominal taps.</span>
+                        <span class="n">bk</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">branch_data_t</span><span class="o">.</span><span class="n">X</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">*</span> <span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">tap_module</span><span class="p">[</span><span class="n">m</span><span class="p">])</span>
+
+                    <span class="c1"># compute the flow</span>
+                    <span class="k">if</span> <span class="p">(</span><span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">tap_phase_control_mode</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">==</span> <span class="n">TapPhaseControl</span><span class="o">.</span><span class="n">Pf</span><span class="o">.</span><span class="n">idx</span><span class="p">()</span> <span class="ow">or</span>
+                            <span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">tap_phase_control_mode</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">==</span> <span class="n">TapPhaseControl</span><span class="o">.</span><span class="n">Pt</span><span class="o">.</span><span class="n">idx</span><span class="p">()):</span>
+
+                        <span class="c1"># Phase shifter under control, so define as a variable</span>
+                        <span class="n">branch_vars</span><span class="o">.</span><span class="n">tap_angles</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">tap_angle_min</span><span class="p">[</span><span class="n">m</span><span class="p">],</span>
+                                                                    <span class="n">ub</span><span class="o">=</span><span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">tap_angle_max</span><span class="p">[</span><span class="n">m</span><span class="p">],</span>
+                                                                    <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;tap_ang_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">))</span>
+
+                        <span class="n">branch_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">bk</span> <span class="o">*</span> <span class="p">(</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">Va</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">fr</span><span class="p">]</span> <span class="o">-</span>
+                                                        <span class="n">bus_vars</span><span class="o">.</span><span class="n">Va</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">to</span><span class="p">]</span> <span class="o">-</span>
+                                                        <span class="n">branch_vars</span><span class="o">.</span><span class="n">tap_angles</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">])</span>
+
+                    <span class="k">elif</span> <span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">tap_angle</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">!=</span> <span class="mf">0.0</span><span class="p">:</span>
+
+                        <span class="c1"># The device carries a phase shift that the user imposed</span>
+                        <span class="n">branch_vars</span><span class="o">.</span><span class="n">tap_angles</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">tap_angle</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+
+                        <span class="n">branch_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">bk</span> <span class="o">*</span> <span class="p">(</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">Va</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">fr</span><span class="p">]</span> <span class="o">-</span>
+                                                        <span class="n">bus_vars</span><span class="o">.</span><span class="n">Va</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">to</span><span class="p">]</span> <span class="o">-</span>
+                                                        <span class="n">branch_vars</span><span class="o">.</span><span class="n">tap_angles</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">])</span>
+
+                    <span class="k">else</span><span class="p">:</span>  <span class="c1"># rest of the branches, with no phase shift</span>
+                        <span class="n">branch_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">bk</span> <span class="o">*</span> <span class="p">(</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">Va</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">fr</span><span class="p">]</span> <span class="o">-</span> <span class="n">bus_vars</span><span class="o">.</span><span class="n">Va</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">to</span><span class="p">])</span>
+
+                    <span class="k">if</span> <span class="n">consider_branch_angle_limits</span><span class="p">:</span>
+                        <span class="n">angle_diff</span><span class="p">:</span> <span class="n">LpExp</span> <span class="o">=</span> <span class="n">bus_vars</span><span class="o">.</span><span class="n">Va</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">fr</span><span class="p">]</span> <span class="o">-</span> <span class="n">bus_vars</span><span class="o">.</span><span class="n">Va</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">to</span><span class="p">]</span>
+                        <span class="k">if</span> <span class="p">(</span><span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">tap_phase_control_mode</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">==</span> <span class="n">TapPhaseControl</span><span class="o">.</span><span class="n">Pf</span><span class="o">.</span><span class="n">idx</span><span class="p">()</span> <span class="ow">or</span>
+                                <span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">tap_phase_control_mode</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">==</span> <span class="n">TapPhaseControl</span><span class="o">.</span><span class="n">Pt</span><span class="o">.</span><span class="n">idx</span><span class="p">()):</span>
+                            <span class="n">angle_diff</span> <span class="o">=</span> <span class="n">angle_diff</span> <span class="o">-</span> <span class="n">branch_vars</span><span class="o">.</span><span class="n">tap_angles</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+                        <span class="k">elif</span> <span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">tap_angle</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">!=</span> <span class="mf">0.0</span><span class="p">:</span>
+                            <span class="n">angle_diff</span> <span class="o">=</span> <span class="n">angle_diff</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">tap_angle</span><span class="p">[</span><span class="n">m</span><span class="p">])</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+
+                        <span class="n">ang_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">branch_data_t</span><span class="o">.</span><span class="n">angle_min</span><span class="p">[</span><span class="n">m</span><span class="p">])</span>
+                        <span class="n">ang_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">branch_data_t</span><span class="o">.</span><span class="n">angle_max</span><span class="p">[</span><span class="n">m</span><span class="p">])</span>
+                        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">ang_min</span><span class="p">):</span>
+                            <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span>
+                                <span class="n">cst</span><span class="o">=</span><span class="n">angle_diff</span> <span class="o">&gt;=</span> <span class="n">ang_min</span><span class="p">,</span>
+                                <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;branch_ang_min_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">),</span>
+                            <span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">ang_max</span><span class="p">):</span>
+                            <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span>
+                                <span class="n">cst</span><span class="o">=</span><span class="n">angle_diff</span> <span class="o">&lt;=</span> <span class="n">ang_max</span><span class="p">,</span>
+                                <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;branch_ang_max_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">),</span>
+                            <span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+
+            <span class="c1"># power injected and subtracted due to the phase shift</span>
+            <span class="n">bus_vars</span><span class="o">.</span><span class="n">Pbalance</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">fr</span><span class="p">]</span> <span class="o">+=</span> <span class="o">-</span> <span class="n">branch_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+            <span class="n">bus_vars</span><span class="o">.</span><span class="n">Pbalance</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">to</span><span class="p">]</span> <span class="o">+=</span> <span class="n">branch_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+
+            <span class="k">if</span> <span class="p">(</span><span class="n">add_losses_approximation</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">is_flow_ctrl_facts</span>
+                    <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">branch_data_t</span><span class="o">.</span><span class="n">R</span><span class="p">[</span><span class="n">m</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mf">1e-8</span> <span class="ow">and</span> <span class="n">branch_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">):</span>
+                <span class="c1"># Bound the flow from the voltage/angle and tap limits already in the model.</span>
+                <span class="n">lower</span><span class="p">:</span> <span class="nb">float</span>
+                <span class="n">upper</span><span class="p">:</span> <span class="nb">float</span>
+                <span class="k">if</span> <span class="n">branch_data_t</span><span class="o">.</span><span class="n">dc</span><span class="p">[</span><span class="n">m</span><span class="p">]:</span>
+                    <span class="n">lower</span> <span class="o">=</span> <span class="n">bus_data_t</span><span class="o">.</span><span class="n">Vmin</span><span class="p">[</span><span class="n">fr</span><span class="p">]</span> <span class="o">-</span> <span class="n">bus_data_t</span><span class="o">.</span><span class="n">Vmax</span><span class="p">[</span><span class="n">to</span><span class="p">]</span>
+                    <span class="n">upper</span> <span class="o">=</span> <span class="n">bus_data_t</span><span class="o">.</span><span class="n">Vmax</span><span class="p">[</span><span class="n">fr</span><span class="p">]</span> <span class="o">-</span> <span class="n">bus_data_t</span><span class="o">.</span><span class="n">Vmin</span><span class="p">[</span><span class="n">to</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">lower</span> <span class="o">=</span> <span class="n">bus_data_t</span><span class="o">.</span><span class="n">angle_min</span><span class="p">[</span><span class="n">fr</span><span class="p">]</span> <span class="o">-</span> <span class="n">bus_data_t</span><span class="o">.</span><span class="n">angle_max</span><span class="p">[</span><span class="n">to</span><span class="p">]</span>
+                    <span class="n">upper</span> <span class="o">=</span> <span class="n">bus_data_t</span><span class="o">.</span><span class="n">angle_max</span><span class="p">[</span><span class="n">fr</span><span class="p">]</span> <span class="o">-</span> <span class="n">bus_data_t</span><span class="o">.</span><span class="n">angle_min</span><span class="p">[</span><span class="n">to</span><span class="p">]</span>
+                    <span class="k">if</span> <span class="p">(</span><span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">tap_phase_control_mode</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">==</span> <span class="n">TapPhaseControl</span><span class="o">.</span><span class="n">Pf</span><span class="o">.</span><span class="n">idx</span><span class="p">()</span> <span class="ow">or</span>
+                            <span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">tap_phase_control_mode</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">==</span> <span class="n">TapPhaseControl</span><span class="o">.</span><span class="n">Pt</span><span class="o">.</span><span class="n">idx</span><span class="p">()):</span>
+                        <span class="n">lower</span> <span class="o">-=</span> <span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">tap_angle_max</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+                        <span class="n">upper</span> <span class="o">-=</span> <span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">tap_angle_min</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">lower</span> <span class="o">-=</span> <span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">tap_angle</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+                        <span class="n">upper</span> <span class="o">-=</span> <span class="n">ctrl_branch_data_t</span><span class="o">.</span><span class="n">tap_angle</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+
+                <span class="n">flow_lower</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">bk</span> <span class="o">*</span> <span class="n">lower</span><span class="p">,</span> <span class="n">bk</span> <span class="o">*</span> <span class="n">upper</span><span class="p">)</span>
+                <span class="n">flow_upper</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">bk</span> <span class="o">*</span> <span class="n">lower</span><span class="p">,</span> <span class="n">bk</span> <span class="o">*</span> <span class="n">upper</span><span class="p">)</span>
+                <span class="n">branch_vars</span><span class="o">.</span><span class="n">loss_flow_lower</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">flow_lower</span>
+                <span class="n">branch_vars</span><span class="o">.</span><span class="n">loss_flow_upper</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">flow_upper</span>
+                <span class="c1"># declare the abs flow LPVar</span>
+                <span class="n">branch_vars</span><span class="o">.</span><span class="n">z_flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                                                         <span class="n">ub</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">flow_lower</span><span class="p">),</span> <span class="nb">abs</span><span class="p">(</span><span class="n">flow_upper</span><span class="p">)),</span>
+                                                         <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;z_flow_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">))</span>
+
+                <span class="c1"># zij ≥ Fij</span>
+                <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">cst</span><span class="o">=</span><span class="n">branch_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">branch_vars</span><span class="o">.</span><span class="n">z_flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span>
+                             <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;z_flow_u_lim_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]))</span>
+
+                <span class="c1"># zij ≥ -Fij</span>
+                <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">cst</span><span class="o">=-</span><span class="n">branch_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">branch_vars</span><span class="o">.</span><span class="n">z_flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span>
+                             <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;z_flow_l_lim_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]))</span>
+
+                <span class="c1"># A known flow direction needs no integer decision.</span>
+                <span class="k">if</span> <span class="n">flow_lower</span> <span class="o">&gt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">cst</span><span class="o">=</span><span class="n">branch_vars</span><span class="o">.</span><span class="n">z_flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">==</span> <span class="n">branch_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">])</span>
+                <span class="k">elif</span> <span class="n">flow_upper</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">cst</span><span class="o">=</span><span class="n">branch_vars</span><span class="o">.</span><span class="n">z_flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">==</span> <span class="o">-</span><span class="n">branch_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">])</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+
+                <span class="c1"># Resistance and flow are per unit; convert the reference rating to per unit too.</span>
+                <span class="n">factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">branch_data_t</span><span class="o">.</span><span class="n">R</span><span class="p">[</span><span class="n">m</span><span class="p">])</span> <span class="o">*</span> <span class="n">branch_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">Sbase</span>
+
+                <span class="c1"># store the values for later retrieval</span>
+                <span class="n">branch_vars</span><span class="o">.</span><span class="n">losses</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">branch_vars</span><span class="o">.</span><span class="n">z_flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">*</span> <span class="n">factor</span>
+
+                <span class="c1"># add the losses to the objective</span>
+                <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">branch_vars</span><span class="o">.</span><span class="n">losses</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+
+                <span class="c1"># divide the losses contribution equally among the from and to buses as new loads</span>
+                <span class="n">l_inj</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">branch_vars</span><span class="o">.</span><span class="n">losses</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+                <span class="n">bus_vars</span><span class="o">.</span><span class="n">Pbalance</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">fr</span><span class="p">]</span> <span class="o">+=</span> <span class="o">-</span> <span class="n">l_inj</span>
+                <span class="n">bus_vars</span><span class="o">.</span><span class="n">Pbalance</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">to</span><span class="p">]</span> <span class="o">+=</span> <span class="o">-</span> <span class="n">l_inj</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+            <span class="c1"># add the flow constraint if monitored</span>
+            <span class="k">if</span> <span class="n">branch_data_t</span><span class="o">.</span><span class="n">monitor_loading</span><span class="p">[</span><span class="n">m</span><span class="p">]:</span>
+                <span class="n">branch_vars</span><span class="o">.</span><span class="n">flow_slacks_pos</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">inf</span><span class="p">,</span>
+                                                                 <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;flow_slack_pos_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">))</span>
+                <span class="n">branch_vars</span><span class="o">.</span><span class="n">flow_slacks_neg</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">inf</span><span class="p">,</span>
+                                                                 <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;flow_slack_neg_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">))</span>
+
+                <span class="c1"># add upper rate constraint</span>
+                <span class="n">branch_vars</span><span class="o">.</span><span class="n">flow_constraints_ub</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">branch_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">+</span>
+                                                         <span class="n">branch_vars</span><span class="o">.</span><span class="n">flow_slacks_pos</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">-</span>
+                                                         <span class="n">branch_vars</span><span class="o">.</span><span class="n">flow_slacks_neg</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+                                                         <span class="o">&lt;=</span> <span class="n">branch_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">Sbase</span><span class="p">)</span>
+                <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">cst</span><span class="o">=</span><span class="n">branch_vars</span><span class="o">.</span><span class="n">flow_constraints_ub</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span>
+                             <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;br_flow_upper_lim_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]))</span>
+
+                <span class="c1"># add lower rate constraint</span>
+                <span class="n">branch_vars</span><span class="o">.</span><span class="n">flow_constraints_lb</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">branch_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">+</span>
+                                                         <span class="n">branch_vars</span><span class="o">.</span><span class="n">flow_slacks_pos</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">-</span>
+                                                         <span class="n">branch_vars</span><span class="o">.</span><span class="n">flow_slacks_neg</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+                                                         <span class="o">&gt;=</span> <span class="o">-</span><span class="n">branch_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">Sbase</span><span class="p">)</span>
+                <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">cst</span><span class="o">=</span><span class="n">branch_vars</span><span class="o">.</span><span class="n">flow_constraints_lb</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span>
+                             <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;br_flow_lower_lim_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]))</span>
+
+                <span class="n">branch_vars</span><span class="o">.</span><span class="n">overload_cost</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">branch_data_t</span><span class="o">.</span><span class="n">overload_cost</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">*</span> <span class="n">branch_vars</span><span class="o">.</span><span class="n">flow_slacks_pos</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+                                                   <span class="o">+</span> <span class="n">branch_data_t</span><span class="o">.</span><span class="n">overload_cost</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">*</span> <span class="n">branch_vars</span><span class="o">.</span><span class="n">flow_slacks_neg</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">])</span>
+                <span class="c1"># add to the objective function</span>
+                <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">branch_vars</span><span class="o">.</span><span class="n">overload_cost</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">f_obj</span></div>
+
+
+
+<div class="viewcode-block" id="add_linear_branches_contingencies_formulation">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.Simulations.OPF.Formulations.Linear.html#VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_network.add_linear_branches_contingencies_formulation">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_linear_branches_contingencies_formulation</span><span class="p">(</span><span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                                                  <span class="n">Sbase</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                                  <span class="n">branch_data_t</span><span class="p">:</span> <span class="n">PassiveBranchData</span><span class="p">,</span>
+                                                  <span class="n">hvdc_vars</span><span class="p">:</span> <span class="n">HvdcVars</span><span class="p">,</span>
+                                                  <span class="n">vsc_vars</span><span class="p">:</span> <span class="n">VscVars</span><span class="p">,</span>
+                                                  <span class="n">branch_vars</span><span class="p">:</span> <span class="n">BranchVars</span><span class="p">,</span>
+                                                  <span class="n">bus_vars</span><span class="p">:</span> <span class="n">BusVars</span><span class="p">,</span>
+                                                  <span class="n">prob</span><span class="p">:</span> <span class="n">LpModel</span><span class="p">,</span>
+                                                  <span class="n">linear_multi_contingencies</span><span class="p">:</span> <span class="n">LinearMultiContingencies</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Formulate the branches</span>
+<span class="sd">    :param t_idx: time index</span>
+<span class="sd">    :param Sbase: base power (100 MVA)</span>
+<span class="sd">    :param branch_data_t: BranchData</span>
+<span class="sd">    :param hvdc_vars: HvdcVars</span>
+<span class="sd">    :param vsc_vars: VscVars</span>
+<span class="sd">    :param branch_vars: BranchVars</span>
+<span class="sd">    :param bus_vars: BusVars</span>
+<span class="sd">    :param prob: OR problem</span>
+<span class="sd">    :param linear_multi_contingencies: LinearMultiContingencies</span>
+<span class="sd">    :return objective function</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">f_obj</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">contingency</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">linear_multi_contingencies</span><span class="o">.</span><span class="n">multi_contingencies</span><span class="p">):</span>
+
+        <span class="c1"># compute the contingency flow (Lp expression)</span>
+        <span class="n">contingency_flows</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span> <span class="n">changed_idx</span> <span class="o">=</span> <span class="n">contingency</span><span class="o">.</span><span class="n">get_lp_contingency_flows</span><span class="p">(</span>
+            <span class="n">base_flow</span><span class="o">=</span><span class="n">branch_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="p">:],</span>
+            <span class="n">injections</span><span class="o">=</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">Pinj</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="p">:],</span>
+            <span class="n">hvdc_flow</span><span class="o">=</span><span class="n">hvdc_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="p">:],</span>
+            <span class="n">vsc_flow</span><span class="o">=</span><span class="n">vsc_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="n">contingency_flow</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">contingency_flows</span><span class="p">):</span>
+
+            <span class="k">if</span> <span class="n">mask</span><span class="p">[</span><span class="n">m</span><span class="p">]:</span>
+
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">contingency_flow</span><span class="p">,</span> <span class="n">LpExp</span><span class="p">):</span>  <span class="c1"># if the contingency is not 0</span>
+
+                    <span class="c1"># declare slack variables</span>
+                    <span class="n">pos_slack</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1e20</span><span class="p">,</span> <span class="n">join</span><span class="p">(</span><span class="s2">&quot;br_cst_flow_pos_sl_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">c</span><span class="p">]))</span>
+                    <span class="n">neg_slack</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1e20</span><span class="p">,</span> <span class="n">join</span><span class="p">(</span><span class="s2">&quot;br_cst_flow_neg_sl_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">c</span><span class="p">]))</span>
+
+                    <span class="c1"># register the contingency data to evaluate the result at the end</span>
+                    <span class="n">branch_vars</span><span class="o">.</span><span class="n">add_contingency_flow</span><span class="p">(</span><span class="n">t</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="n">m</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">c</span><span class="p">,</span>
+                                                     <span class="n">flow_var</span><span class="o">=</span><span class="n">contingency_flow</span><span class="p">,</span>
+                                                     <span class="n">neg_slack</span><span class="o">=</span><span class="n">neg_slack</span><span class="p">,</span>
+                                                     <span class="n">pos_slack</span><span class="o">=</span><span class="n">pos_slack</span><span class="p">)</span>
+
+                    <span class="c1"># add upper rate constraint</span>
+                    <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span>
+                        <span class="n">cst</span><span class="o">=</span><span class="n">contingency_flow</span> <span class="o">+</span> <span class="n">pos_slack</span> <span class="o">-</span> <span class="n">neg_slack</span> <span class="o">&lt;=</span> <span class="n">branch_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">Sbase</span><span class="p">,</span>
+                        <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;br_cst_flow_upper_lim_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">c</span><span class="p">])</span>
+                    <span class="p">)</span>
+
+                    <span class="c1"># add lower rate constraint</span>
+                    <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span>
+                        <span class="n">cst</span><span class="o">=</span><span class="n">contingency_flow</span> <span class="o">+</span> <span class="n">pos_slack</span> <span class="o">-</span> <span class="n">neg_slack</span> <span class="o">&gt;=</span> <span class="o">-</span><span class="n">branch_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">Sbase</span><span class="p">,</span>
+                        <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;br_cst_flow_lower_lim_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">c</span><span class="p">])</span>
+                    <span class="p">)</span>
+
+                    <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">pos_slack</span> <span class="o">+</span> <span class="n">neg_slack</span>
+
+    <span class="k">return</span> <span class="n">f_obj</span></div>
+
+
+
+<div class="viewcode-block" id="pmode3_formulation_impr">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.Simulations.OPF.Formulations.Linear.html#VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_network.pmode3_formulation_impr">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">pmode3_formulation_impr</span><span class="p">(</span><span class="n">prob</span><span class="p">:</span> <span class="n">LpModel</span><span class="p">,</span>
+                            <span class="n">elm_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                            <span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                            <span class="n">m</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                            <span class="n">rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                            <span class="n">P0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                            <span class="n">droop</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                            <span class="n">theta_f</span><span class="p">:</span> <span class="n">LpVar</span><span class="p">,</span>
+                            <span class="n">theta_t</span><span class="p">:</span> <span class="n">LpVar</span><span class="p">,</span>
+                            <span class="n">base_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                            <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Formulation for HVDC link with three operating regions using big-M and binary variables.</span>
+<span class="sd">    :param prob:</span>
+<span class="sd">    :param elm_idx:</span>
+<span class="sd">    :param t_idx:</span>
+<span class="sd">    :param m:</span>
+<span class="sd">    :param rate:</span>
+<span class="sd">    :param P0:</span>
+<span class="sd">    :param droop:</span>
+<span class="sd">    :param theta_f:</span>
+<span class="sd">    :param theta_t:</span>
+<span class="sd">    :param base_name:</span>
+<span class="sd">    :param logger:</span>
+<span class="sd">    :return:</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># Ensure droop is not zero or too small to avoid division issues</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">droop</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-5</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;droop below threshold set to 1&quot;</span><span class="p">,</span>
+                           <span class="n">device</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;HVDC line </span><span class="si">{</span><span class="n">elm_idx</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                           <span class="n">value</span><span class="o">=</span><span class="n">droop</span><span class="p">,</span>
+                           <span class="n">expected_value</span><span class="o">=</span><span class="s2">&quot;abs(droop) &lt; 1e-5&quot;</span><span class="p">)</span>
+        <span class="n">droop</span> <span class="o">=</span> <span class="mf">1.0</span>
+
+    <span class="c1"># Variables</span>
+    <span class="n">flow</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+        <span class="n">lb</span><span class="o">=-</span><span class="n">rate</span><span class="p">,</span>
+        <span class="n">ub</span><span class="o">=</span><span class="n">rate</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base_name</span><span class="si">}</span><span class="s2">_flow_</span><span class="si">{</span><span class="n">t_idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="p">)</span>
+    <span class="n">z1</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_int</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base_name</span><span class="si">}</span><span class="s2">_z1_</span><span class="si">{</span><span class="n">t_idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">z2</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_int</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base_name</span><span class="si">}</span><span class="s2">_z2_</span><span class="si">{</span><span class="n">t_idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">z3</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_int</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base_name</span><span class="si">}</span><span class="s2">_z3_</span><span class="si">{</span><span class="n">t_idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Constants</span>
+    <span class="n">delta</span> <span class="o">=</span> <span class="n">theta_f</span> <span class="o">-</span> <span class="n">theta_t</span>
+    <span class="n">delta_low</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="n">rate</span> <span class="o">-</span> <span class="n">P0</span><span class="p">)</span> <span class="o">/</span> <span class="n">droop</span>
+    <span class="n">delta_high</span> <span class="o">=</span> <span class="p">(</span><span class="n">rate</span> <span class="o">-</span> <span class="n">P0</span><span class="p">)</span> <span class="o">/</span> <span class="n">droop</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">*</span> <span class="n">rate</span>  <span class="c1"># Big-M as per note; may need adjustment for angle constraints</span>
+
+    <span class="c1"># Exactly one region active</span>
+    <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">z1</span> <span class="o">+</span> <span class="n">z2</span> <span class="o">+</span> <span class="n">z3</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;one_region_ge_</span><span class="si">{</span><span class="n">t_idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">z1</span> <span class="o">+</span> <span class="n">z2</span> <span class="o">+</span> <span class="n">z3</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;one_region_le_</span><span class="si">{</span><span class="n">t_idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Region constraints</span>
+    <span class="c1"># Region 1 (z1=1): saturated at -rate, delta &lt;= delta_low</span>
+    <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">delta</span> <span class="o">&lt;=</span> <span class="n">delta_low</span> <span class="o">+</span> <span class="n">M</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z1</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;region1_le_</span><span class="si">{</span><span class="n">t_idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Region 2 (z2=1): droop, delta_low &lt;= delta &lt;= delta_high</span>
+    <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">delta</span> <span class="o">&gt;=</span> <span class="n">delta_low</span> <span class="o">-</span> <span class="n">M</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z2</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;region2_ge_</span><span class="si">{</span><span class="n">t_idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">delta</span> <span class="o">&lt;=</span> <span class="n">delta_high</span> <span class="o">+</span> <span class="n">M</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z2</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;region2_le_</span><span class="si">{</span><span class="n">t_idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Region 3 (z3=1): saturated at +rate, delta &gt;= delta_high</span>
+    <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">delta</span> <span class="o">&gt;=</span> <span class="n">delta_high</span> <span class="o">-</span> <span class="n">M</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z3</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;region3_ge_</span><span class="si">{</span><span class="n">t_idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Power constraints</span>
+    <span class="c1"># Region 1: flow = -rate when z1=1</span>
+    <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">flow</span> <span class="o">&gt;=</span> <span class="o">-</span><span class="n">rate</span> <span class="o">-</span> <span class="n">M</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z1</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;power1_ge_</span><span class="si">{</span><span class="n">t_idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">flow</span> <span class="o">&lt;=</span> <span class="o">-</span><span class="n">rate</span> <span class="o">+</span> <span class="n">M</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z1</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;power1_le_</span><span class="si">{</span><span class="n">t_idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Region 2: flow = P0 + droop * (theta_f - theta_t) when z2=1</span>
+    <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">flow</span> <span class="o">-</span> <span class="p">(</span><span class="n">P0</span> <span class="o">+</span> <span class="n">droop</span> <span class="o">*</span> <span class="n">delta</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="o">-</span><span class="n">M</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z2</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;power2_ge_</span><span class="si">{</span><span class="n">t_idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">flow</span> <span class="o">-</span> <span class="p">(</span><span class="n">P0</span> <span class="o">+</span> <span class="n">droop</span> <span class="o">*</span> <span class="n">delta</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">M</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z2</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;power2_le_</span><span class="si">{</span><span class="n">t_idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Region 3: flow = rate when z3=1</span>
+    <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">flow</span> <span class="o">&gt;=</span> <span class="n">rate</span> <span class="o">-</span> <span class="n">M</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z3</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;power3_ge_</span><span class="si">{</span><span class="n">t_idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">flow</span> <span class="o">&lt;=</span> <span class="n">rate</span> <span class="o">+</span> <span class="n">M</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z3</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;power3_le_</span><span class="si">{</span><span class="n">t_idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">flow</span></div>
+
+
+
+<div class="viewcode-block" id="add_linear_hvdc_formulation">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.Simulations.OPF.Formulations.Linear.html#VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_network.add_linear_hvdc_formulation">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_linear_hvdc_formulation</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                                <span class="n">Sbase</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                <span class="n">hvdc_data_t</span><span class="p">:</span> <span class="n">HvdcData</span><span class="p">,</span>
+                                <span class="n">hvdc_vars</span><span class="p">:</span> <span class="n">HvdcVars</span><span class="p">,</span>
+                                <span class="n">bus_vars</span><span class="p">:</span> <span class="n">BusVars</span><span class="p">,</span>
+                                <span class="n">prob</span><span class="p">:</span> <span class="n">LpModel</span><span class="p">,</span>
+                                <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+
+<span class="sd">    :param t:</span>
+<span class="sd">    :param Sbase:</span>
+<span class="sd">    :param hvdc_data_t:</span>
+<span class="sd">    :param hvdc_vars:</span>
+<span class="sd">    :param bus_vars:</span>
+<span class="sd">    :param prob:</span>
+<span class="sd">    :param logger:</span>
+<span class="sd">    :return:</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">f_obj</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">nelm</span><span class="p">):</span>
+
+        <span class="n">fr</span> <span class="o">=</span> <span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">F</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+        <span class="n">to</span> <span class="o">=</span> <span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+        <span class="n">hvdc_vars</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">active</span><span class="p">[</span><span class="n">m</span><span class="p">]:</span>
+
+            <span class="k">if</span> <span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">control_mode_int</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">==</span> <span class="n">HvdcControlType</span><span class="o">.</span><span class="n">type_0_free</span><span class="o">.</span><span class="n">idx</span><span class="p">():</span>
+
+                <span class="c1"># use improved pmode3 formulation with three operating regions</span>
+                <span class="n">P0</span> <span class="o">=</span> <span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">Pset</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">Sbase</span>
+
+                <span class="c1"># convert MW/deg to pu/rad</span>
+                <span class="n">droop</span> <span class="o">=</span> <span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">get_angle_droop_in_pu_rad_at</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">Sbase</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">droop</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="c1"># avoid division by zero in pmode3_formulation_impr</span>
+                    <span class="n">droop</span> <span class="o">=</span> <span class="mf">1e-20</span>
+
+                <span class="n">rate</span> <span class="o">=</span> <span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">Sbase</span>
+
+                <span class="n">hvdc_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">pmode3_formulation_impr</span><span class="p">(</span>
+                    <span class="n">prob</span><span class="o">=</span><span class="n">prob</span><span class="p">,</span>
+                    <span class="n">elm_idx</span><span class="o">=</span><span class="n">m</span><span class="p">,</span>
+                    <span class="n">t_idx</span><span class="o">=</span><span class="n">t</span><span class="p">,</span>
+                    <span class="n">m</span><span class="o">=</span><span class="n">m</span><span class="p">,</span>
+                    <span class="n">rate</span><span class="o">=</span><span class="n">rate</span><span class="p">,</span>
+                    <span class="n">P0</span><span class="o">=</span><span class="n">P0</span><span class="p">,</span>
+                    <span class="n">droop</span><span class="o">=</span><span class="n">droop</span><span class="p">,</span>
+                    <span class="n">theta_f</span><span class="o">=</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">Va</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">fr</span><span class="p">],</span>
+                    <span class="n">theta_t</span><span class="o">=</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">Va</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">to</span><span class="p">],</span>
+                    <span class="n">base_name</span><span class="o">=</span><span class="s2">&quot;hvdc&quot;</span><span class="p">,</span>
+                    <span class="n">logger</span><span class="o">=</span><span class="n">logger</span>
+                <span class="p">)</span>
+
+                <span class="c1"># add the injections matching the flow</span>
+                <span class="n">bus_vars</span><span class="o">.</span><span class="n">Pbalance</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">fr</span><span class="p">]</span> <span class="o">+=</span> <span class="o">-</span> <span class="n">hvdc_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+                <span class="n">bus_vars</span><span class="o">.</span><span class="n">Pbalance</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">to</span><span class="p">]</span> <span class="o">+=</span> <span class="n">hvdc_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+
+            <span class="k">elif</span> <span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">control_mode_int</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">==</span> <span class="n">HvdcControlType</span><span class="o">.</span><span class="n">type_1_Pset</span><span class="o">.</span><span class="n">idx</span><span class="p">():</span>
+
+                <span class="k">if</span> <span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">dispatchable</span><span class="p">[</span><span class="n">m</span><span class="p">]:</span>
+
+                    <span class="c1"># declare the flow var</span>
+                    <span class="n">hvdc_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">lb</span><span class="o">=-</span><span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">Sbase</span><span class="p">,</span>
+                                                         <span class="n">ub</span><span class="o">=</span><span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">Sbase</span><span class="p">,</span>
+                                                         <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;hvdc_flow_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">))</span>
+
+                    <span class="c1"># add the injections matching the flow</span>
+                    <span class="n">bus_vars</span><span class="o">.</span><span class="n">Pbalance</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">fr</span><span class="p">]</span> <span class="o">+=</span> <span class="o">-</span> <span class="n">hvdc_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+                    <span class="n">bus_vars</span><span class="o">.</span><span class="n">Pbalance</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">to</span><span class="p">]</span> <span class="o">+=</span> <span class="n">hvdc_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+
+                <span class="k">else</span><span class="p">:</span>
+
+                    <span class="k">if</span> <span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">Pset</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]:</span>
+                        <span class="n">P0</span> <span class="o">=</span> <span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">Sbase</span>
+                    <span class="k">elif</span> <span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">Pset</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">&lt;</span> <span class="o">-</span><span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]:</span>
+                        <span class="n">P0</span> <span class="o">=</span> <span class="o">-</span><span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">Sbase</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">P0</span> <span class="o">=</span> <span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">Pset</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">Sbase</span>
+
+                    <span class="c1"># declare the flow var</span>
+                    <span class="n">hvdc_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="n">P0</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="n">P0</span><span class="p">,</span>
+                                                         <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;hvdc_flow_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">))</span>
+
+                    <span class="c1"># add the injections matching the flow</span>
+                    <span class="n">bus_vars</span><span class="o">.</span><span class="n">Pbalance</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">fr</span><span class="p">]</span> <span class="o">+=</span> <span class="o">-</span> <span class="n">hvdc_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+                    <span class="n">bus_vars</span><span class="o">.</span><span class="n">Pbalance</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">to</span><span class="p">]</span> <span class="o">+=</span> <span class="n">hvdc_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">&#39;OPF: Unknown HVDC control mode </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">hvdc_data_t</span><span class="o">.</span><span class="n">control_mode_int</span><span class="p">[</span><span class="n">m</span><span class="p">]))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># not active, therefore the flow is exactly zero</span>
+            <span class="n">hvdc_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="k">return</span> <span class="n">f_obj</span></div>
+
+
+
+<div class="viewcode-block" id="add_linear_vsc_formulation">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.Simulations.OPF.Formulations.Linear.html#VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_network.add_linear_vsc_formulation">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_linear_vsc_formulation</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                               <span class="n">Sbase</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                               <span class="n">vsc_data_t</span><span class="p">:</span> <span class="n">ConverterData</span><span class="p">,</span>
+                               <span class="n">vsc_vars</span><span class="p">:</span> <span class="n">VscVars</span><span class="p">,</span>
+                               <span class="n">bus_vars</span><span class="p">:</span> <span class="n">BusVars</span><span class="p">,</span>
+                               <span class="n">prob</span><span class="p">:</span> <span class="n">LpModel</span><span class="p">,</span>
+                               <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+
+<span class="sd">    :param t:</span>
+<span class="sd">    :param Sbase:</span>
+<span class="sd">    :param vsc_data_t:</span>
+<span class="sd">    :param vsc_vars:</span>
+<span class="sd">    :param bus_vars:</span>
+<span class="sd">    :param prob:</span>
+<span class="sd">    :param logger:</span>
+<span class="sd">    :return:</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">f_obj</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">any_dc_slack</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">vsc_data_t</span><span class="o">.</span><span class="n">active</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">vsc_data_t</span><span class="o">.</span><span class="n">lcc_mode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)):</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;Linear OPF approximates LCC active power without bridge losses or reactive constraints&quot;</span><span class="p">,</span>
+                           <span class="n">device</span><span class="o">=</span><span class="s2">&quot;Converter&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">vsc_data_t</span><span class="o">.</span><span class="n">nelm</span><span class="p">):</span>
+
+        <span class="n">fr</span> <span class="o">=</span> <span class="n">vsc_data_t</span><span class="o">.</span><span class="n">F</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+        <span class="n">to</span> <span class="o">=</span> <span class="n">vsc_data_t</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+        <span class="n">vsc_vars</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">vsc_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">vsc_data_t</span><span class="o">.</span><span class="n">active</span><span class="p">[</span><span class="n">m</span><span class="p">]:</span>
+
+            <span class="c1"># declare the flow var</span>
+            <span class="n">lower</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="n">vsc_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">Sbase</span>
+            <span class="n">upper</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vsc_data_t</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">Sbase</span>
+            <span class="k">if</span> <span class="n">vsc_data_t</span><span class="o">.</span><span class="n">lcc_mode</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">upper</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="k">elif</span> <span class="n">vsc_data_t</span><span class="o">.</span><span class="n">lcc_mode</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">lower</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">vsc_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="n">lower</span><span class="p">,</span>
+                                                <span class="n">ub</span><span class="o">=</span><span class="n">upper</span><span class="p">,</span>
+                                                <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;vsc_flow_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">))</span>
+
+            <span class="c1"># add the injections matching the flow</span>
+            <span class="n">bus_vars</span><span class="o">.</span><span class="n">Pbalance</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">fr</span><span class="p">]</span> <span class="o">+=</span> <span class="o">-</span> <span class="n">vsc_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+            <span class="n">bus_vars</span><span class="o">.</span><span class="n">Pbalance</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">to</span><span class="p">]</span> <span class="o">+=</span> <span class="n">vsc_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+
+            <span class="k">if</span> <span class="p">(</span><span class="n">vsc_data_t</span><span class="o">.</span><span class="n">control1_int</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">==</span> <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Vm_dc</span><span class="o">.</span><span class="n">idx</span><span class="p">()</span> <span class="ow">or</span>
+                    <span class="n">vsc_data_t</span><span class="o">.</span><span class="n">control2_int</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">==</span> <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Vm_dc</span><span class="o">.</span><span class="n">idx</span><span class="p">()</span> <span class="ow">or</span>
+                    <span class="p">(</span><span class="n">vsc_data_t</span><span class="o">.</span><span class="n">lcc_mode</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">vsc_data_t</span><span class="o">.</span><span class="n">lcc_control</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">==</span> <span class="n">LccControlType</span><span class="o">.</span><span class="n">DcVoltage</span><span class="o">.</span><span class="n">idx</span><span class="p">())):</span>
+                <span class="c1"># set the DC slack</span>
+                <span class="n">bus_vars</span><span class="o">.</span><span class="n">Vm</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">fr</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+                <span class="n">any_dc_slack</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># not active, therefore the flow is exactly zero</span>
+            <span class="n">vsc_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">any_dc_slack</span> <span class="ow">and</span> <span class="n">vsc_data_t</span><span class="o">.</span><span class="n">nelm</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;No DC Slack! set Vm_dc in any of the converters&quot;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">f_obj</span></div>
+
+
+
+<div class="viewcode-block" id="add_linear_node_balance">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.Simulations.OPF.Formulations.Linear.html#VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_network.add_linear_node_balance">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_linear_node_balance</span><span class="p">(</span><span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                            <span class="n">vd</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
+                            <span class="n">bus_data</span><span class="p">:</span> <span class="n">BusData</span><span class="p">,</span>
+                            <span class="n">bus_vars</span><span class="p">:</span> <span class="n">BusVars</span><span class="p">,</span>
+                            <span class="n">nodal_capacity_vars</span><span class="p">:</span> <span class="n">NodalCapacityVars</span><span class="p">,</span>
+                            <span class="n">nodal_capacity_sign</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                            <span class="n">capacity_nodes_idx</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
+                            <span class="n">prob</span><span class="p">:</span> <span class="n">LpModel</span><span class="p">,</span>
+                            <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Add the Kirchhoff nodal equality</span>
+<span class="sd">    :param t_idx: time step</span>
+<span class="sd">    :param vd: List of slack node indices</span>
+<span class="sd">    :param bus_data: BusData</span>
+<span class="sd">    :param bus_vars: BusVars</span>
+<span class="sd">    :param nodal_capacity_vars: NodalCapacityVars</span>
+<span class="sd">    :param nodal_capacity_sign: Sign of the nodal capacity (&gt;0: gen, &lt;0: load)</span>
+<span class="sd">    :param capacity_nodes_idx: IntVec</span>
+<span class="sd">    :param prob: LpModel</span>
+<span class="sd">    :param logger: Logger</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># Note: At this point, Pbalance has all the devices&#39; power summed up inside (including branches)</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">capacity_nodes_idx</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">nodal_capacity_sign</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">bus_vars</span><span class="o">.</span><span class="n">Pbalance</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">capacity_nodes_idx</span><span class="p">]</span> <span class="o">+=</span> <span class="n">nodal_capacity_vars</span><span class="o">.</span><span class="n">P</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="p">:]</span>
+            <span class="n">bus_vars</span><span class="o">.</span><span class="n">Pinj</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">capacity_nodes_idx</span><span class="p">]</span> <span class="o">+=</span> <span class="n">nodal_capacity_vars</span><span class="o">.</span><span class="n">P</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">bus_vars</span><span class="o">.</span><span class="n">Pbalance</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">capacity_nodes_idx</span><span class="p">]</span> <span class="o">-=</span> <span class="n">nodal_capacity_vars</span><span class="o">.</span><span class="n">P</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="p">:]</span>
+            <span class="n">bus_vars</span><span class="o">.</span><span class="n">Pinj</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">capacity_nodes_idx</span><span class="p">]</span> <span class="o">-=</span> <span class="n">nodal_capacity_vars</span><span class="o">.</span><span class="n">P</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="p">:]</span>
+
+    <span class="c1"># add the equality restrictions</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">bus_data</span><span class="o">.</span><span class="n">nbus</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">Pbalance</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">k</span><span class="p">],</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span>
+            <span class="n">bus_vars</span><span class="o">.</span><span class="n">kirchhoff</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span>
+                <span class="n">cst</span><span class="o">=</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">Va</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span>
+                <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;island_bus_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">k</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;bus isolated&quot;</span><span class="p">,</span>
+                               <span class="n">device</span><span class="o">=</span><span class="n">bus_data</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">+</span> <span class="sa">f</span><span class="s1">&#39;@t=</span><span class="si">{</span><span class="n">t_idx</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">bus_vars</span><span class="o">.</span><span class="n">kirchhoff</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span>
+                <span class="n">cst</span><span class="o">=</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">Pbalance</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span>
+                <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;kirchoff_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">k</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">)</span>
+            <span class="p">)</span>
+
+    <span class="n">Va</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">bus_data</span><span class="o">.</span><span class="n">Vbus</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">vd</span><span class="p">:</span>
+        <span class="n">prob</span><span class="o">.</span><span class="n">set_var_bounds</span><span class="p">(</span><span class="n">var</span><span class="o">=</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">Va</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">i</span><span class="p">],</span> <span class="n">lb</span><span class="o">=</span><span class="n">Va</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">ub</span><span class="o">=</span><span class="n">Va</span><span class="p">[</span><span class="n">i</span><span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="add_copper_plate_balance">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.Simulations.OPF.Formulations.Linear.html#VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_network.add_copper_plate_balance">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_copper_plate_balance</span><span class="p">(</span><span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                             <span class="n">bus_vars</span><span class="p">:</span> <span class="n">BusVars</span><span class="p">,</span>
+                             <span class="n">prob</span><span class="p">:</span> <span class="n">LpModel</span><span class="p">,</span> <span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Add the copperplate equality</span>
+<span class="sd">    :param t_idx: time step</span>
+<span class="sd">    :param bus_vars: BusVars</span>
+<span class="sd">    :param prob: LpModel</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">bus_vars</span><span class="o">.</span><span class="n">kirchhoff</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span>
+        <span class="n">cst</span><span class="o">=</span><span class="nb">sum</span><span class="p">(</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">Pbalance</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="p">:])</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;copper_plate_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">)</span>
+    <span class="p">)</span></div>
+
+
+
+
+<div class="viewcode-block" id="recover_fixed_direction_prices">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.Simulations.OPF.Formulations.Linear.html#VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_network.recover_fixed_direction_prices">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">recover_fixed_direction_prices</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="n">PulpLpModel</span><span class="p">,</span>
+                                   <span class="n">symbolic</span><span class="p">:</span> <span class="n">OpfVars</span><span class="p">,</span>
+                                   <span class="n">values</span><span class="p">:</span> <span class="n">OpfVars</span><span class="p">,</span>
+                                   <span class="n">exact_direction</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                   <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate marginal values with integer decisions and loss directions fixed.</span>
+
+<span class="sd">    :param model: Solved mixed-integer model.</span>
+<span class="sd">    :param symbolic: Symbolic OPF variables and constraints.</span>
+<span class="sd">    :param values: Solved OPF values to update with conditional marginal values.</span>
+<span class="sd">    :param exact_direction: Branches whose direction already has an integer variable.</span>
+<span class="sd">    :param logger: Simulation logger.</span>
+<span class="sd">    :return: Whether the fixed-direction LP was solved successfully.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Work on an independent model so the returned dispatch and original model remain intact.</span>
+    <span class="n">pricing_model</span><span class="p">:</span> <span class="n">PulpLpModel</span> <span class="o">=</span> <span class="n">PulpLpModel</span><span class="p">(</span><span class="n">solver_type</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">solver_type</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">constraints</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="n">pricing_model</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">pricing_model</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">()</span>
+    <span class="c1"># Map each original decision to the corresponding variable in the independent model.</span>
+    <span class="n">original_variables</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pulp</span><span class="o">.</span><span class="n">LpVariable</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">pricing_variables</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pulp</span><span class="o">.</span><span class="n">LpVariable</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">variable</span><span class="p">:</span> <span class="n">pulp</span><span class="o">.</span><span class="n">LpVariable</span>
+    <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">variables</span><span class="p">():</span>
+        <span class="n">original_variables</span><span class="p">[</span><span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">variable</span>
+    <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">pricing_model</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">variables</span><span class="p">():</span>
+        <span class="n">pricing_variables</span><span class="p">[</span><span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">variable</span>
+
+    <span class="c1"># Retain the integer decisions from the dispatch while making the pricing problem continuous.</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">pricing_variables</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">cat</span> <span class="o">==</span> <span class="n">pulp</span><span class="o">.</span><span class="n">LpInteger</span><span class="p">:</span>
+            <span class="n">value</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="n">original_variables</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;Cannot calculate marginal values: integer solution is unavailable&quot;</span><span class="p">)</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">variable</span><span class="o">.</span><span class="n">lowBound</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+                <span class="n">variable</span><span class="o">.</span><span class="n">upBound</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+                <span class="n">variable</span><span class="o">.</span><span class="n">cat</span> <span class="o">=</span> <span class="n">pulp</span><span class="o">.</span><span class="n">LpContinuous</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># Fix the remaining absolute-flow directions to the solved operating point as well.</span>
+    <span class="n">t</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">m</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">symbolic</span><span class="o">.</span><span class="n">nt</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">symbolic</span><span class="o">.</span><span class="n">nbr</span><span class="p">):</span>
+            <span class="n">lower</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">symbolic</span><span class="o">.</span><span class="n">branch_vars</span><span class="o">.</span><span class="n">loss_flow_lower</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+            <span class="n">upper</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">symbolic</span><span class="o">.</span><span class="n">branch_vars</span><span class="o">.</span><span class="n">loss_flow_upper</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">lower</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="o">&lt;</span> <span class="n">upper</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">exact_direction</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]:</span>
+                <span class="n">flow</span><span class="p">:</span> <span class="n">pulp</span><span class="o">.</span><span class="n">LpAffineExpression</span> <span class="o">=</span> <span class="n">symbolic</span><span class="o">.</span><span class="n">branch_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+                <span class="n">z_flow</span><span class="p">:</span> <span class="n">pulp</span><span class="o">.</span><span class="n">LpVariable</span> <span class="o">=</span> <span class="n">symbolic</span><span class="o">.</span><span class="n">branch_vars</span><span class="o">.</span><span class="n">z_flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+                <span class="c1"># Rebuild the expression with the copy&#39;s variables, keeping the original model untouched.</span>
+                <span class="n">flow_copy</span><span class="p">:</span> <span class="n">pulp</span><span class="o">.</span><span class="n">LpAffineExpression</span> <span class="o">=</span> <span class="n">pulp</span><span class="o">.</span><span class="n">lpSum</span><span class="p">(</span><span class="nb">list</span><span class="p">())</span> <span class="o">+</span> <span class="n">flow</span><span class="o">.</span><span class="n">constant</span>
+                <span class="n">flow_variable</span><span class="p">:</span> <span class="n">pulp</span><span class="o">.</span><span class="n">LpVariable</span>
+                <span class="n">coefficient</span><span class="p">:</span> <span class="nb">float</span>
+                <span class="k">for</span> <span class="n">flow_variable</span><span class="p">,</span> <span class="n">coefficient</span> <span class="ow">in</span> <span class="n">flow</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                    <span class="n">flow_copy</span> <span class="o">+=</span> <span class="n">coefficient</span> <span class="o">*</span> <span class="n">pricing_variables</span><span class="p">[</span><span class="n">flow_variable</span><span class="o">.</span><span class="n">name</span><span class="p">]</span>
+                <span class="n">sign</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">values</span><span class="o">.</span><span class="n">branch_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="o">-</span><span class="mf">1.0</span>
+                <span class="n">pricing_model</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">pricing_variables</span><span class="p">[</span><span class="n">z_flow</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">==</span> <span class="n">sign</span> <span class="o">*</span> <span class="n">flow_copy</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+    <span class="c1"># Only a solved LP has valid row duals for the chosen operating point.</span>
+    <span class="k">if</span> <span class="n">pricing_model</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span> <span class="o">!=</span> <span class="n">pricing_model</span><span class="o">.</span><span class="n">OPTIMAL</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;Cannot calculate marginal values: fixed-direction LP did not solve&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">constraints</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pulp</span><span class="o">.</span><span class="n">LpConstraint</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">get_model_constraint_items</span><span class="p">(</span><span class="n">pricing_model</span><span class="o">.</span><span class="n">model</span><span class="p">))</span>
+        <span class="n">missing_duals</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">constraint</span><span class="p">:</span> <span class="n">pulp</span><span class="o">.</span><span class="n">LpConstraint</span>
+        <span class="k">for</span> <span class="n">constraint</span> <span class="ow">in</span> <span class="n">constraints</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">constraint</span><span class="o">.</span><span class="n">pi</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">missing_duals</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">missing_duals</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;Cannot calculate marginal values: the solver did not return row duals&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="c1"># Copy solver duals to the corresponding public bus and storage results.</span>
+        <span class="n">k</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="n">row</span><span class="p">:</span> <span class="nb">object</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">symbolic</span><span class="o">.</span><span class="n">nt</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">symbolic</span><span class="o">.</span><span class="n">nbus</span><span class="p">):</span>
+                <span class="n">row</span> <span class="o">=</span> <span class="n">symbolic</span><span class="o">.</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">kirchhoff</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">pulp</span><span class="o">.</span><span class="n">LpConstraint</span><span class="p">):</span>
+                    <span class="n">values</span><span class="o">.</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">shadow_prices</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">pricing_model</span><span class="o">.</span><span class="n">get_dual_value</span><span class="p">(</span><span class="n">constraints</span><span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">name</span><span class="p">])</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">symbolic</span><span class="o">.</span><span class="n">nb</span><span class="p">):</span>
+                <span class="n">row</span> <span class="o">=</span> <span class="n">symbolic</span><span class="o">.</span><span class="n">batt_vars</span><span class="o">.</span><span class="n">energy_balance</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">pulp</span><span class="o">.</span><span class="n">LpConstraint</span><span class="p">):</span>
+                    <span class="n">values</span><span class="o">.</span><span class="n">batt_vars</span><span class="o">.</span><span class="n">energy_value</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">pricing_model</span><span class="o">.</span><span class="n">get_dual_value</span><span class="p">(</span><span class="n">constraints</span><span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">name</span><span class="p">])</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">symbolic</span><span class="o">.</span><span class="n">n_fluid_node</span><span class="p">):</span>
+                <span class="n">row</span> <span class="o">=</span> <span class="n">symbolic</span><span class="o">.</span><span class="n">fluid_node_vars</span><span class="o">.</span><span class="n">water_balance</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">pulp</span><span class="o">.</span><span class="n">LpConstraint</span><span class="p">):</span>
+                    <span class="n">values</span><span class="o">.</span><span class="n">fluid_node_vars</span><span class="o">.</span><span class="n">fluid_value</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">pricing_model</span><span class="o">.</span><span class="n">get_dual_value</span><span class="p">(</span><span class="n">constraints</span><span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">name</span><span class="p">])</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">symbolic</span><span class="o">.</span><span class="n">n_as</span><span class="p">):</span>
+                <span class="n">row</span> <span class="o">=</span> <span class="n">symbolic</span><span class="o">.</span><span class="n">ancillary_service_vars</span><span class="o">.</span><span class="n">requirement_cst</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">pulp</span><span class="o">.</span><span class="n">LpConstraint</span><span class="p">):</span>
+                    <span class="n">values</span><span class="o">.</span><span class="n">ancillary_service_vars</span><span class="o">.</span><span class="n">prices</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">pricing_model</span><span class="o">.</span><span class="n">get_dual_value</span><span class="p">(</span><span class="n">constraints</span><span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">name</span><span class="p">])</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+        <span class="k">return</span> <span class="kc">True</span></div>
+
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

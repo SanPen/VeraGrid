@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.cim.cgmes.ncp.ncp_assets &mdash; VeraGrid 6.0.20 documentation</title>
+  <title>VeraGridEngine.IO.cim.cgmes.ncp.ncp_assets &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../../_static/documentation_options.js?v=f001e538"></script>
+      <script src="../../../../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../../_static/js/theme.js"></script>
@@ -44,9 +44,11 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/small_signal_stability.html">🔍 Small-Signal stability analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -54,11 +56,17 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -67,12 +75,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -916,6 +925,410 @@
 <div class="viewcode-block" id="NcpAssets">
 <a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cgmes.ncp.html#VeraGridEngine.IO.cim.cgmes.ncp.ncp_assets.NcpAssets">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">NcpAssets</span><span class="p">:</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;ACDCConverterAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ACDCConverterController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ACDCConverterRegularSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ACDCTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ACEmulationControlFunction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ACPointOfCommonCoupling_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ACTieCorridor_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ActivePowerControlFunction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ActivePowerLimitSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ActivePowerLimitTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Activity_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Agent_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AmbientTemperatureDependencyCurve_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ApparentPowerLimitSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ApparentPowerLimitTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AreaBorderTerminal_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AreaDispatchableUnit_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AreaInterchangeController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AssessedElementRegularSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AssessedElementRegularTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AssessedElementSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AssessedElementTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AssessedElementWithContingency_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AssessedElementWithRemedialAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AssessedElement_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Assessment_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AsynchronousMachineRegularSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AsynchronousMachineSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AsynchronousMachineTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AutomationBlockGroup_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AutomationFunction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AvailabilityContainer_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AvailabilityEnabled_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AvailabilityEquipment_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AvailabilityExceptionalLimit_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AvailabilityGroup_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AvailabilityPowerSystemFunction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AvailabilityRemedialActionScheme_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AvailabilityRemedialAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AvailabilitySchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AvailabilityTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BaseCaseCurrentLimitSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BaseCaseCurrentLimitTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BaseCaseCurrentLimit_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BaseCasePowerFlowResult_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BaseIrregularTimeSeries_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BaseOverloadLimitCurve_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BaseRegularIntervalSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BaseTimeSeries_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BatteryUnitAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BatteryUnitSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BatteryUnitTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BiddingZoneAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BiddingZoneBorder_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BiddingZone_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BipolarDCSystem_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BoundaryFrame_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;CalculationBasedImpactAssessmentMatrix_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;CapacityCalculationRegion_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;CircuitShare_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Circuit_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ClosedDistributionSystemOperator_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Collection_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;CompensatorController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ConceptScheme_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ConnectingImpactAssessmentMatrix_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ContingencyArea_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ContingencyElement_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ContingencyEquipment_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ContingencyPowerFlowResult_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ContingencySchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ContingencyTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ContingencyWithRemedialAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Contingency_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ControlAreaRegularSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ControlAreaSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ControlAreaTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ControlFunctionBlockAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ControlFunctionBlock_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ControllableQuantity_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;CoordinatedCapacityCalculator_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;CountertradeRemedialAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;CountertradeScheduleAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;CrossBorderRelevance_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;CsConverterRegularSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;CsConverterSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;CsConverterTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;CurrentControlFunction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;CurrentDroopControlFunction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;CurrentDroopOverride_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;CurrentLimitSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;CurrentLimitTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCBiPole_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCBypassSwitch_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCCommutationSwitch_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCConverterParallelingSwitch_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCCurrentControlFunction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCEarthReturnTransferSwitch_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCHarmonicFilter_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCHighSpeedSwitch_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCLineParallelingSwitch_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCMetalicReturnSwitch_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCNeutralBusGroundingSwitch_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCNeutralBusSwitch_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCPointOfCommonCoupling_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCPole_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCSmoothingReactorArrester_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCSmoothingReactor_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCSubstationBipole_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCSubstationPole_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCSubstation_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCSystem_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCTieCorridor_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DCVoltageControlFunction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Dataset_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DifferenceModel_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DirectCurrentBipoleController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DirectCurrentCircuit_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DirectCurrentEquipmentController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DirectCurrentMasterController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DirectCurrentPoleController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DirectCurrentSubstationBipoleController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DirectCurrentSubstationController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DirectCurrentSubstationPoleController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DirectCurrentSystemOperator_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DistributionSystemOperator_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DurationOverloadLimitCurve_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EdgeControlArea_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EdgeSchedulingArea_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ElectricalChargingUnit_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EnablingTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EnergyAlignmentCoordinator_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EnergyBlockComponent_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EnergyBlockOrder_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EnergyComponent_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EnergyConnectionRegularSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EnergyConnectionSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EnergyConnectionTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EnergyCoordinationRegion_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EnergyExchangePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EnergyGroup_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EnergySourceModification_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EnergySourceReference_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EnergyType_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Entity_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EquipmentControllerAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EquipmentController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EquivalentGeneratingUnit_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EquivalentInjectionAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EquivalentInjectionRegularSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EquivalentInjectionSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EquivalentInjectionTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EquivalentPowerElectronicsUnit_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EquivalentPowerPlant_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EventSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EventTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ExceptionalContingency_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ExceptionalPowerTransferCorridor_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ExternalNetworkInjectionAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ExternalNetworkInjectionRegularSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ExternalNetworkInjectionSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ExternalNetworkInjectionTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;FACTSEquipment_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;FaultCause_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;FaultOutage_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;FlexibleEnergyUnit_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Frame_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;FrequencyControlFunction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;FrequencyMonitoringTerminal_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;FuelStorageRegularSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;FuelStorageSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;FuelStorageTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;FuelStorage_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;FunctionBlock_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;FunctionInputVariable_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;FunctionOutputVariable_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GateInputPin_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Gate_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GeneratingUnitSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GeneratingUnitTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GenericAvailableSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GenericEnablingSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GenericSequenceSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GenericValueSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GenericValueTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Geometry_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GeothermalGeneratingUnit_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GridConnectionPoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GridDisturbance_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GridStateAlterationCollection_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GridStateAlterationRemedialAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GridStateAlterationSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GridStateAlterationTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GridStateAlteration_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GridStateIntensitySchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;HourPattern_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;HourPeriod_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ImpactAssessmentMatrix_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ImpedanceControlFunction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;InServiceAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;InServiceRegularSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;InServiceSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;InServiceTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;InfeedLimitSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;InfeedLimitTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;InfeedLimit_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;InfeedTerminal_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;InfluenceArea_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;InjectionController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Installation_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Interruption_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;IntertemporalPropertyRange_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;LicenseDocument_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;LimitDependencyCurve_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;LineCircuit_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ListBasedImpactAssessmentMatrix_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;LoadAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;LoadFrequencyControlArea_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;LoadFrequencyControlBlock_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;LoadFrequencyControlOperator_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;LossCurve_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;MeasurementCalculatorInput_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;MeasurementCalculator_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;MobileElectricalUnit_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Model_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Modeling_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ModularStaticSynchronousSeriesCompensator_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;MonitoringArea_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;MonopolarDCSystem_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;MustRunSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;MustRunTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;NameType_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Name_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;NamingAuthority_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ObjectType_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ObservabilityArea_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ObservableQuantity_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;OrdinaryContingency_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;OrdinaryPowerTransferCorridor_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;OrganisationRole_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Organisation_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;OutOfRangeContingency_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;OutageCoordinationRegion_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;OutageCoordinator_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;OutagePlanningAgent_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;OutcomeValue_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;OverlappingZone_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;OwnerRemedialActionAssessment_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PTCActivePowerSupport_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ParticipationFactorTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PhaseControlFunction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PinContingency_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PinDCTerminal_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PinEquipmentTripping_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PinEquipment_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PinGate_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PinMeasurement_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PinOperationalLimit_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PinPowerTransferCorridor_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PinTerminal_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Plant_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PointOfCommonCoupling_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerBidDependency_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerBidScheduleTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerBidSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerCapacity_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerElectricalChemicalUnit_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerElectronicsConnectionAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerElectronicsConnectionController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerElectronicsMarineUnit_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerElectronicsUnitController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerFactorControlFunction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerFlowResult_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerFrequencyController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerPlantController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerRemedialActionSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerRemedialActionTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerRemedialAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerScheduleAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerShiftKeyDistribution_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerShiftKeySchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerShiftKeyStrategy_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerSystemOrganisationRole_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerSystemProjectGroup_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerSystemProject_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerTransferCorridor_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerTransformerCircuit_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PropertyReference_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ProportionalEnergyComponent_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ProposingRemedialActionScheduleShare_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;QualitativeRemedialActionImpact_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;QuantitativeRemedialActionImpact_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;QuantityValue_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RangeConstraint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ReactivePowerControlFunction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RecoveryOverloadLimitCurve_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RedispatchRemedialAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RedispatchScheduleAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Region_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RegulatingControlAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RegulatingControlRegularSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RegulatingControlSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RegulatingControlTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RemedialActionApplied_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RemedialActionCost_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RemedialActionDependency_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RemedialActionGroupSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RemedialActionGroupTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RemedialActionGroup_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RemedialActionImpact_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RemedialActionOutcomeValue_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RemedialActionScheduleDependency_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RemedialActionScheduleGroup_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RemedialActionScheduleOutcomeValue_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RemedialActionScheduleResponse_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RemedialActionSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RemedialActionSchemeSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RemedialActionSchemeTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RemedialActionScheme_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RemedialAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ReservoirRegularSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ReservoirSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ReservoirTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RightsStatement_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RotatingMachineAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RotatingMachineController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SSSCController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SSSCSimulationSettings_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ScheduleResourceController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ScheduleResource_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SchedulingAreaExchangePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SchedulingArea_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SchemeRemedialAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SecondarySubstation_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SecurityCoordinator_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SemanticAsset_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SensitivityArea_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SensitivityFactor_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SensitivityMatrix_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SequenceTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SetPointAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ShuntCompensatorModification_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ShuntCompensatorSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ShuntCompensatorTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SolarRadiationDependencyCurve_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;StageTriggerSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;StageTriggerTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;StageTrigger_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Stage_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;StaticPropertyRange_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;StaticSynchronousCompensator_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;StaticSynchronousSeriesCompensator_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;StaticVarCompensatorAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;StaticVarCompensatorSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;StaticVarCompensatorTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;StaticVarCompensator_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SubControlArea_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SubSchedulingArea_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SubstationController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SupportedProfileCollection_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SwitchRegularSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SwitchSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SwitchTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SynchronousArea_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SynchronousMachineRegularSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SynchronousMachineSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SynchronousMachineTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SystemControl_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SystemOperationCoordinator_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SystemOperator_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;TCSCCompensationPoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;TCSCController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;TapChangerControlRegularSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;TapChangerControlSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;TapChangerController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;TapPositionAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;TapRegularSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;TapScheduleTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;TapSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ThyristorControlledSeriesCompensator_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;TieCorridor_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;TopologyAction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;TransmissionSystemOperator_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;TriggerCondition_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;UnifiedPowerFlowController_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;UnitCostSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;UnitCostTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Verification_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;VoltageAngleLimit_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;VoltageAngleSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;VoltageAngleTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;VoltageControlFunction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;VoltageInjectionControlFunction_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;VoltageLimitSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;VoltageLimitTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;VsConverterRegularSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;VsConverterSchedule_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;VsConverterTimePoint_list&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;association_inverse_dict&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;class_dict&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Container exposing NCP class and inverse-association dictionaries.&quot;&quot;&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>

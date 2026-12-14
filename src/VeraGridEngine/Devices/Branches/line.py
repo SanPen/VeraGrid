@@ -5,7 +5,7 @@
 
 import numpy as np
 import pandas as pd
-from typing import Union, Tuple
+from typing import Union, Tuple, List
 from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.Devices.Substation.bus import Bus
 from VeraGridEngine.enumerations import (BuildStatus, SubObjectType, DeviceType, PrpCat,
@@ -68,6 +68,9 @@ class Line(BranchParent):
         '_circuit_idx',
         'coupling_group',
         'coupling_reversed',
+        'earth_return_r',
+        'earth_return_x',
+        'earth_resistivity',
         'template',
         'possible_tower_types',
         'possible_underground_line_types',
@@ -81,9 +84,17 @@ class Line(BranchParent):
         'Pt',
         'Qf',
         'Qt',
+        '_angle_min',
+        '_angle_max',
     )
 
     LOCAL_PROPERTY_DECLARATIONS: Tuple[GCProp, ...] = (
+        GCProp(prop_name='earth_return_r', units='p.u.', tpe=float,
+               definition='Earth-return resistance contribution at base frequency, for harmonic frequency correction.', cat=[PrpCat.Harmonics]),
+        GCProp(prop_name='earth_return_x', units='p.u.', tpe=float,
+               definition='Earth-return reactance contribution at base frequency, for harmonic frequency correction.', cat=[PrpCat.Harmonics]),
+        GCProp(prop_name='earth_resistivity', units='ohm m', tpe=float,
+               definition='Earth resistivity used for harmonic frequency correction.', cat=[PrpCat.Harmonics]),
         GCProp(
             prop_name='R',
             units='p.u.',
@@ -99,6 +110,20 @@ class Line(BranchParent):
             definition='Total positive sequence reactance.',
             cat=[PrpCat.PF, PrpCat.OPF],
             dyn_ref=ParamPowerFlowReferenceType.l,
+        ),
+        GCProp(
+            prop_name='angle_min',
+            units='rad',
+            tpe=float,
+            definition='Minimum phase angle difference across the line.',
+            cat=[PrpCat.OPF],
+        ),
+        GCProp(
+            prop_name='angle_max',
+            units='rad',
+            tpe=float,
+            definition='Maximum phase angle difference across the line.',
+            cat=[PrpCat.OPF],
         ),
         GCProp(
             prop_name='B',
@@ -302,7 +327,9 @@ class Line(BranchParent):
                  capex=0,
                  opex=0,
                  circuit_idx: int = 1,
-                 build_status: BuildStatus = BuildStatus.Commissioned):
+                 build_status: BuildStatus = BuildStatus.Commissioned,
+                 angle_min: float = -6.28,
+                 angle_max: float = 6.28):
         """
         AC current Line
         :param bus_from: "From" :ref:`bus<Bus>` object
@@ -343,7 +370,10 @@ class Line(BranchParent):
         :param g2: negative-sequence conductance (p.u.)
         :param capex: Cost of investment (e/MW)
         :param opex: Cost of operation (e/MWh)
+        :param circuit_idx: Circuit index
         :param build_status: build status (now time)
+        :param angle_min: Minimum phase angle difference across the line (rad)
+        :param angle_max: Maximum phase angle difference across the line (rad)
         """
 
         BranchParent.__init__(self,
@@ -401,9 +431,15 @@ class Line(BranchParent):
         self._ys = AdmittanceMatrix()
         self._ysh = AdmittanceMatrix()
 
+        self._angle_min: float = float(angle_min)
+        self._angle_max: float = float(angle_max)
+
         self._circuit_idx: int = int(circuit_idx)
         self.coupling_group: str = ''
         self.coupling_reversed: bool = False
+        self.earth_return_r: float = 0.0
+        self.earth_return_x: float = 0.0
+        self.earth_resistivity: float = 100.0
 
         # type template
         self.template: OverheadLineType | SequenceLineType | UndergroundLineType | None = template
@@ -622,6 +658,8 @@ class Line(BranchParent):
                     self.X2 *= factor
                     self.B2 *= factor
                     self.G2 *= factor
+                    self.earth_return_r *= factor
+                    self.earth_return_x *= factor
 
                 # set the value
                 self._length = val
@@ -667,7 +705,12 @@ class Line(BranchParent):
         """
         # Stored matrices may predate sequence edits; only templates define independent phase data.
         if self.auto_update_enabled and (self.template is None or self._ys.size <= 0):
-            self.fill_3_phase_from_sequence()
+            if self.is_simulation_read_only():
+                ys_mat: AdmittanceMatrix
+                ys_mat, _ = self._compute_3_phase_from_sequence()
+                return ys_mat
+            else:
+                self.fill_3_phase_from_sequence()
         else:
             pass
 
@@ -689,7 +732,12 @@ class Line(BranchParent):
         """
         # Respect disabled updates while loading, before all sequence values have been restored.
         if self.auto_update_enabled and (self.template is None or self._ysh.size <= 0):
-            self.fill_3_phase_from_sequence()
+            if self.is_simulation_read_only():
+                ysh_mat: AdmittanceMatrix
+                _, ysh_mat = self._compute_3_phase_from_sequence()
+                return ysh_mat
+            else:
+                self.fill_3_phase_from_sequence()
         else:
             pass
 
@@ -740,6 +788,7 @@ class Line(BranchParent):
                 )
                 transformed_impedances: np.ndarray = np.array((
                     self.R, self.X, self.R0, self.X0, self.R2, self.X2,
+                    self.earth_return_r, self.earth_return_x,
                 )) * impedance_ratio
                 transformed_shunts: np.ndarray = np.array((
                     self.B, self.G, self.B0, self.G0, self.B2, self.G2,
@@ -766,6 +815,8 @@ class Line(BranchParent):
             self.X0 *= impedance_ratio
             self.R2 *= impedance_ratio
             self.X2 *= impedance_ratio
+            self.earth_return_r *= impedance_ratio
+            self.earth_return_x *= impedance_ratio
 
             # Physical shunts use the reciprocal ratio, without sequence fallbacks.
             self.B *= admittance_ratio
@@ -1092,40 +1143,61 @@ class Line(BranchParent):
 
     def get_tau(self, w: float) -> float:
         """
-        get EMT delay parameter (tau) in seconds
-        :param w: 2 * pi * freq
-        :return: tau value
+        Get EMT propagation delay parameter (tau) in seconds from line ys and ysh matrices.
+
+        :param w: Angular frequency (2 * pi * freq) in rad/s
+        :return: Propagation delay tau in seconds
         """
-        if self.template is None:
+        if w <= 0.0:
             return 0.0
         else:
-            # TODO: consider using line.ys and line.ysh instead
-            # Physical parameters per unit length
-            Z = self.template.z_nabc  # Ohm/km
-            Y = self.template.y_nabc  # S/km
+            pass
 
-            Z_phys_m = Z / 1e3  # ohm/m
-            Y_phys_m = Y / 1e3  # S/m
+        ys_mat: AdmittanceMatrix = self.ys
+        ysh_mat: AdmittanceMatrix = self.ysh
+        if ys_mat.size <= 0 or ysh_mat.size <= 0:
+            return 0.0
+        else:
+            pass
 
-            # line parameters / meter
-            l_ = np.imag(Z_phys_m) / w  # H/m
-            c_ = np.imag(Y_phys_m) / w  # F/m
+        active_idx: list[int] = [
+            idx
+            for idx, is_present in enumerate((ys_mat.phN, ys_mat.phA, ys_mat.phB, ys_mat.phC))
+            if is_present and np.any(ys_mat.values[idx, :] != 0.0)
+        ]
+        if len(active_idx) == 0:
+            return 0.0
+        else:
+            pass
 
-            # v_wave and tau from the travelling wave are taken only from the diagonal components
-            L_w = l_[0, 0]
-            C_w = c_[0, 0]
-            v_wave = 1 / np.sqrt(L_w * C_w)
+        # self.ys stores total series admittance (Y_s,pu = inv(length * Z_km / Z_base)).
+        # self.ysh stores total shunt admittance scaled by 1e6 (Y_sh,pu = length * Y_km * Z_base).
+        ys_active: np.ndarray = ys_mat.values[np.ix_(active_idx, active_idx)]
+        ysh_active: np.ndarray = ysh_mat.values[np.ix_(active_idx, active_idx)] * 1e-6
 
-            # line time delay (tau) (only relevant for Bergeron and JMartí)
-            return self.length * 1e3 / v_wave  # s
+        try:
+            # Invert total series admittance to recover total series impedance Z_pu = length * Z_km / Z_base.
+            z_pu: np.ndarray = np.linalg.inv(ys_active)
+        except np.linalg.LinAlgError:
+            return 0.0
 
-    def fill_3_phase_from_sequence(self) -> None:
+        # Prefer phase A (index 1 in NABC) when available, matching the physical phase diagonal.
+        phase_pos: int = active_idx.index(1) if 1 in active_idx else 0
+        # Compute total inductance (Im(Z_pu) / w) and capacitance (Im(Y_sh,pu) / w);
+        # Z_base cancels out in the product l_total * c_total = (length * L_km) * (length * C_km).
+        l_total: float = float(np.imag(z_pu[phase_pos, phase_pos]) / w)
+        c_total: float = float(np.imag(ysh_active[phase_pos, phase_pos]) / w)
+        if l_total <= 0.0 or c_total <= 0.0:
+            return 0.0
+        else:
+            # tau = length / v_wave = length * sqrt(L_km * C_km) = sqrt(l_total * c_total).
+            return float(np.sqrt(l_total * c_total))
+
+    def _compute_3_phase_from_sequence(self) -> Tuple[AdmittanceMatrix, AdmittanceMatrix]:
         """
-        Rebuild phase admittances from Z0 and Z1, assuming Z2 equals Z1.
+        Compute phase admittances from Z0 and Z1 without mutating self.
 
-        Preserve connected phases without a template and use Z1 when Z0 is absent.
-
-        :return: None.
+        :return: Tuple of (ys, ysh) AdmittanceMatrix instances.
         """
         # A purely resistive or reactive Z0 is valid; both components need not be positive.
         if abs(self.R0) > 1e-10 or abs(self.X0) > 1e-10:
@@ -1141,21 +1213,50 @@ class Line(BranchParent):
         obj: SequenceLineType = SequenceLineType(R=self.R, R0=r0, X=self.X, X0=x0,
                                                  B=self.B * 1e6, B0=b0 * 1e6,
                                                  G=self.G * 1e6, G0=self.G0 * 1e6)
+        results: List[AdmittanceMatrix] = list()
         stored: AdmittanceMatrix
         rebuilt: AdmittanceMatrix
         for stored, rebuilt in ((self._ys, obj.get_ys_nabc()), (self._ysh, obj.get_ysh_nabc())):
-            # Automatic refresh keeps phase selections; explicit template conversion starts with ABC.
+            out: AdmittanceMatrix = AdmittanceMatrix(size=4)
             if stored.size <= 0 or self.template is not None:
-                stored.phN = rebuilt.phN
-                stored.phA = rebuilt.phA
-                stored.phB = rebuilt.phB
-                stored.phC = rebuilt.phC
+                out.phN = rebuilt.phN
+                out.phA = rebuilt.phA
+                out.phB = rebuilt.phB
+                out.phC = rebuilt.phC
             else:
-                pass
-            active_phases: np.ndarray = np.array((stored.phN, stored.phA, stored.phB, stored.phC))
+                out.phN = stored.phN
+                out.phA = stored.phA
+                out.phB = stored.phB
+                out.phC = stored.phC
+            active_phases: np.ndarray = np.array((out.phN, out.phA, out.phB, out.phC))
             rebuilt.values[~active_phases, :] = 0.0
             rebuilt.values[:, ~active_phases] = 0.0
-            stored.values = rebuilt.values
+            out.values = rebuilt.values
+            results.append(out)
+
+        return results[0], results[1]
+
+    def fill_3_phase_from_sequence(self) -> None:
+        """
+        Rebuild phase admittances from Z0 and Z1, assuming Z2 equals Z1.
+
+        Preserve connected phases without a template and use Z1 when Z0 is absent.
+
+        :return: None.
+        """
+        ys_mat: AdmittanceMatrix
+        ysh_mat: AdmittanceMatrix
+        ys_mat, ysh_mat = self._compute_3_phase_from_sequence()
+        self._ys.phN = ys_mat.phN
+        self._ys.phA = ys_mat.phA
+        self._ys.phB = ys_mat.phB
+        self._ys.phC = ys_mat.phC
+        self._ys.values = ys_mat.values
+        self._ysh.phN = ysh_mat.phN
+        self._ysh.phA = ysh_mat.phA
+        self._ysh.phB = ysh_mat.phB
+        self._ysh.phC = ysh_mat.phC
+        self._ysh.values = ysh_mat.values
 
     # Scalar property accessors coerce assignments to the declared schema types.
 
@@ -1234,3 +1335,41 @@ class Line(BranchParent):
         :return: None
         """
         self._fault_pos = float(val)
+
+    @property
+    def angle_min(self) -> float:
+        """
+        Get minimum phase angle difference across the line (rad).
+
+        :return: float
+        """
+        return self._angle_min
+
+    @angle_min.setter
+    def angle_min(self, val: float) -> None:
+        """
+        Set minimum phase angle difference across the line (rad).
+
+        :param val: Value to assign.
+        :return: None
+        """
+        self._angle_min = float(val)
+
+    @property
+    def angle_max(self) -> float:
+        """
+        Get maximum phase angle difference across the line (rad).
+
+        :return: float
+        """
+        return self._angle_max
+
+    @angle_max.setter
+    def angle_max(self, val: float) -> None:
+        """
+        Set maximum phase angle difference across the line (rad).
+
+        :param val: Value to assign.
+        :return: None
+        """
+        self._angle_max = float(val)

@@ -1,0 +1,302 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.renewable_controls.wt2e1_rotor_resistance &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.renewable_controls.wt2e1_rotor_resistance</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.renewable_controls.wt2e1_rotor_resistance</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;WT2E1 Type 2 wind external rotor-resistance controller.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="Wt2e1Settings">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.renewable_controls.html#VeraGridEngine.Templates.Rms.renewable_controls.wt2e1_rotor_resistance.Wt2e1Settings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Wt2e1Settings</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Hold six WT2E1 CONs, WT2G1 curve points and host initial values.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;tsp&#39;</span><span class="p">,</span> <span class="s1">&#39;tpe&#39;</span><span class="p">,</span> <span class="s1">&#39;ti&#39;</span><span class="p">,</span> <span class="s1">&#39;kp&#39;</span><span class="p">,</span> <span class="s1">&#39;rotrv_max&#39;</span><span class="p">,</span> <span class="s1">&#39;rotrv_min&#39;</span><span class="p">,</span> <span class="s1">&#39;curve&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;initial_speed&#39;</span><span class="p">,</span> <span class="s1">&#39;initial_power&#39;</span><span class="p">,</span> <span class="s1">&#39;initial_fraction&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tsp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.05</span><span class="p">,</span> <span class="n">tpe</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.05</span><span class="p">,</span> <span class="n">ti</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.</span><span class="p">,</span>
+                 <span class="n">kp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.</span><span class="p">,</span> <span class="n">rotrv_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.</span><span class="p">,</span> <span class="n">rotrv_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.</span><span class="p">,</span>
+                 <span class="n">curve</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">((</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span> <span class="p">(</span><span class="mf">.0054</span><span class="p">,</span> <span class="mf">.0217</span><span class="p">),</span>
+                                                          <span class="p">(</span><span class="mf">.02</span><span class="p">,</span> <span class="mf">.8988</span><span class="p">),</span> <span class="p">(</span><span class="mf">.04</span><span class="p">,</span> <span class="mf">.9</span><span class="p">),</span> <span class="p">(</span><span class="mf">.1</span><span class="p">,</span> <span class="mf">.905</span><span class="p">)),</span>
+                 <span class="n">initial_speed</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.</span><span class="p">,</span> <span class="n">initial_power</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.</span><span class="p">,</span>
+                 <span class="n">initial_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store source controls and the machine-owned operating point.</span>
+
+<span class="sd">        :param tsp: Generator-speed filter time, seconds.</span>
+<span class="sd">        :param tpe: Electrical-power filter time, seconds.</span>
+<span class="sd">        :param ti: PI integral time, seconds.</span>
+<span class="sd">        :param kp: PI proportional gain.</span>
+<span class="sd">        :param rotrv_max: Maximum available external-resistance fraction.</span>
+<span class="sd">        :param rotrv_min: Minimum available external-resistance fraction.</span>
+<span class="sd">        :param curve: Five ordered (positive generator slip, power) WT2G1 pairs.</span>
+<span class="sd">        :param initial_speed: Initial generator speed, per unit.</span>
+<span class="sd">        :param initial_power: Initial electrical power, per unit.</span>
+<span class="sd">        :param initial_fraction: Initial share of available external resistance.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tsp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tsp</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tpe</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tpe</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ti</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ti</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kp</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rotrv_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">rotrv_max</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rotrv_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">rotrv_min</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">curve</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">curve</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">initial_speed</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">initial_speed</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">initial_power</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">initial_power</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">initial_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">initial_fraction</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_wt2e1_power_slip_curve</span><span class="p">(</span>
+        <span class="n">control</span><span class="p">:</span> <span class="n">ControlRealization</span><span class="p">,</span> <span class="n">slip</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+        <span class="n">curve</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Expr</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Interpolate WT2G1&#39;s five points with held ends and odd slip symmetry.</span>
+
+<span class="sd">    :param control: Controller that owns named source parameters.</span>
+<span class="sd">    :param slip: Filtered generator speed minus synchronous speed.</span>
+<span class="sd">    :param curve: Validated five-point nonnegative-slip curve.</span>
+<span class="sd">    :return: Signed reference electrical power.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">magnitude</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">slip</span><span class="p">)</span>
+    <span class="n">previous_slip</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;SLIP_1&#39;</span><span class="p">,</span> <span class="n">curve</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">previous_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;POWER_REF_1&#39;</span><span class="p">,</span> <span class="n">curve</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">result</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">previous_power</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">):</span>
+        <span class="n">next_slip</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;SLIP_&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">curve</span><span class="p">[</span><span class="n">index</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">next_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;POWER_REF_&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">curve</span><span class="p">[</span><span class="n">index</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">span</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">magnitude</span> <span class="o">-</span> <span class="n">previous_slip</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">),</span>
+                                  <span class="n">next_slip</span> <span class="o">-</span> <span class="n">previous_slip</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">+</span> <span class="p">(</span><span class="n">next_power</span> <span class="o">-</span> <span class="n">previous_power</span><span class="p">)</span> <span class="o">*</span> <span class="n">span</span> <span class="o">/</span> <span class="p">(</span><span class="n">next_slip</span> <span class="o">-</span> <span class="n">previous_slip</span><span class="p">)</span>
+        <span class="n">previous_slip</span> <span class="o">=</span> <span class="n">next_slip</span>
+        <span class="n">previous_power</span> <span class="o">=</span> <span class="n">next_power</span>
+    <span class="n">sign</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">slip</span><span class="p">)</span> <span class="o">-</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="o">-</span><span class="n">slip</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">sign</span> <span class="o">*</span> <span class="n">result</span>
+
+
+<div class="viewcode-block" id="build_wt2e1_rotor_resistance_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.renewable_controls.html#VeraGridEngine.Templates.Rms.renewable_controls.wt2e1_rotor_resistance.build_wt2e1_rotor_resistance_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_wt2e1_rotor_resistance_template</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;WT2E1 rotor resistance&#39;</span><span class="p">,</span>
+        <span class="n">settings</span><span class="p">:</span> <span class="n">Wt2e1Settings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the WT2E1 filtered power-slip error and bounded resistance PI.</span>
+
+<span class="sd">    WT2G1 supplies the five-point curve and initial resistance fraction.</span>
+<span class="sd">    The host also owns the power-curve offset that balances the initial point.</span>
+<span class="sd">    No WT2G1 source binding is implied by this stand-alone component.</span>
+
+<span class="sd">    :param vf: Shared symbolic variable factory.</span>
+<span class="sd">    :param name: Unique model name.</span>
+<span class="sd">    :param settings: WT2E1 controls, WT2G1 curve and host initial values.</span>
+<span class="sd">    :return: Native WT2E1 controller with open machine inputs.</span>
+<span class="sd">    :raises ValueError: Invalid times, stops, operating point or curve order.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">selected</span><span class="p">:</span> <span class="n">Wt2e1Settings</span> <span class="o">=</span> <span class="n">Wt2e1Settings</span><span class="p">()</span> <span class="k">if</span> <span class="n">settings</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">settings</span>
+    <span class="n">values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">tsp</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tpe</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">ti</span><span class="p">,</span>
+                                 <span class="n">selected</span><span class="o">.</span><span class="n">kp</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">rotrv_max</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">rotrv_min</span><span class="p">,</span>
+                                 <span class="n">selected</span><span class="o">.</span><span class="n">initial_speed</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">initial_power</span><span class="p">,</span>
+                                 <span class="n">selected</span><span class="o">.</span><span class="n">initial_fraction</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;WT2E1 settings must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">tsp</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tpe</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">selected</span><span class="o">.</span><span class="n">ti</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;WT2E1 time constants are invalid&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">rotrv_min</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">selected</span><span class="o">.</span><span class="n">rotrv_max</span> <span class="o">&gt;</span> <span class="mi">1</span>
+          <span class="ow">or</span> <span class="n">selected</span><span class="o">.</span><span class="n">rotrv_max</span> <span class="o">&lt;=</span> <span class="n">selected</span><span class="o">.</span><span class="n">rotrv_min</span>
+          <span class="ow">or</span> <span class="ow">not</span> <span class="n">selected</span><span class="o">.</span><span class="n">rotrv_min</span> <span class="o">&lt;=</span> <span class="n">selected</span><span class="o">.</span><span class="n">initial_fraction</span> <span class="o">&lt;=</span> <span class="n">selected</span><span class="o">.</span><span class="n">rotrv_max</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;WT2E1 external-resistance stops or initial value are invalid&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">selected</span><span class="o">.</span><span class="n">initial_speed</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">curve</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">5</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;WT2E1 initial speed or five-point curve is invalid&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">selected</span><span class="o">.</span><span class="n">curve</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;WT2E1 odd power-slip curve must pass through the origin&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">previous_slip</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">inf</span>
+    <span class="n">slip</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">power</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="k">for</span> <span class="n">slip</span><span class="p">,</span> <span class="n">power</span> <span class="ow">in</span> <span class="n">selected</span><span class="o">.</span><span class="n">curve</span><span class="p">:</span>
+        <span class="k">if</span> <span class="p">(</span><span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">slip</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">power</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="n">slip</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">slip</span> <span class="o">&lt;=</span> <span class="n">previous_slip</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;WT2E1 curve requires increasing nonnegative slip&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">previous_slip</span> <span class="o">=</span> <span class="n">slip</span>
+
+    <span class="n">control</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">speed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;GeneratorSpeedPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">initial_speed</span><span class="p">))</span>
+    <span class="n">electrical_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;ElectricalPowerPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">initial_power</span><span class="p">))</span>
+    <span class="n">tsp</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TSP&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tsp</span><span class="p">)</span>
+    <span class="n">tpe</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TPE&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tpe</span><span class="p">)</span>
+    <span class="n">ti</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TI&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">ti</span><span class="p">)</span>
+    <span class="n">kp</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KP&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">kp</span><span class="p">)</span>
+    <span class="n">upper</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;ROTRV_MAX&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">rotrv_max</span><span class="p">)</span>
+    <span class="n">lower</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;ROTRV_MIN&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">rotrv_min</span><span class="p">)</span>
+    <span class="n">filtered_speed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="s1">&#39;FilteredGeneratorSpeedPu&#39;</span><span class="p">,</span> <span class="n">speed</span><span class="p">,</span> <span class="n">tsp</span><span class="p">,</span>
+                                      <span class="n">selected</span><span class="o">.</span><span class="n">tsp</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">initial_speed</span><span class="p">))</span>
+    <span class="n">filtered_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="s1">&#39;FilteredElectricalPowerPu&#39;</span><span class="p">,</span> <span class="n">electrical_power</span><span class="p">,</span> <span class="n">tpe</span><span class="p">,</span>
+                                      <span class="n">selected</span><span class="o">.</span><span class="n">tpe</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">initial_power</span><span class="p">))</span>
+    <span class="n">curve_power</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">_wt2e1_power_slip_curve</span><span class="p">(</span><span class="n">control</span><span class="p">,</span> <span class="n">filtered_speed</span> <span class="o">-</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">),</span>
+                                                 <span class="n">selected</span><span class="o">.</span><span class="n">curve</span><span class="p">)</span>
+    <span class="n">curve_initial</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">curve_power</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">filtered_speed</span><span class="p">:</span> <span class="n">Const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">initial_speed</span><span class="p">)})</span>
+    <span class="n">offset</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;PowerCurveOffsetPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">initial_power</span><span class="p">)</span> <span class="o">-</span> <span class="n">curve_initial</span><span class="p">)</span>
+    <span class="n">error</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">filtered_power</span> <span class="o">-</span> <span class="n">curve_power</span> <span class="o">-</span> <span class="n">offset</span>
+    <span class="n">integral</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;ResistanceIntegral_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">integral</span><span class="p">,</span> <span class="n">error</span> <span class="o">/</span> <span class="n">ti</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">initial_fraction</span><span class="p">),</span>
+                         <span class="n">lower</span> <span class="o">-</span> <span class="n">kp</span> <span class="o">*</span> <span class="n">error</span><span class="p">,</span> <span class="n">upper</span> <span class="o">-</span> <span class="n">kp</span> <span class="o">*</span> <span class="n">error</span><span class="p">)</span>
+    <span class="n">resistance</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;RotorResistanceFraction&#39;</span><span class="p">,</span>
+                                        <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">kp</span> <span class="o">*</span> <span class="n">error</span> <span class="o">+</span> <span class="n">integral</span><span class="p">,</span> <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">),</span>
+                                        <span class="n">Const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">initial_fraction</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">control</span><span class="o">.</span><span class="n">finish</span><span class="p">((</span><span class="n">resistance</span><span class="p">,</span> <span class="n">filtered_speed</span><span class="p">,</span> <span class="n">filtered_power</span><span class="p">),</span>
+                          <span class="s1">&#39;Type 2 wind power-slip external rotor-resistance controller&#39;</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

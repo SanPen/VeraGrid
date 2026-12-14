@@ -7,6 +7,7 @@ Subpackages
 .. toctree::
    :maxdepth: 4
 
+   VeraGridEngine.Utils.Compiler
    VeraGridEngine.Utils.Filtering
    VeraGridEngine.Utils.GeographicalMethods
    VeraGridEngine.Utils.MIP
@@ -18,6 +19,38 @@ Subpackages
 
 Submodules
 ----------
+
+VeraGridEngine.Utils.app\_paths module
+--------------------------------------
+
+.. automodule:: VeraGridEngine.Utils.app_paths
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Utils.artifact\_validation module
+------------------------------------------------
+
+.. automodule:: VeraGridEngine.Utils.artifact_validation
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Utils.cache module
+---------------------------------
+
+.. automodule:: VeraGridEngine.Utils.cache
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Utils.canonical\_json module
+-------------------------------------------
+
+.. automodule:: VeraGridEngine.Utils.canonical_json
+   :members:
+   :show-inheritance:
+   :undoc-members:
 
 VeraGridEngine.Utils.charatcter\_detection module
 -------------------------------------------------
@@ -43,10 +76,26 @@ VeraGridEngine.Utils.emt\_boundary\_update\_wrapper module
    :show-inheritance:
    :undoc-members:
 
+VeraGridEngine.Utils.optional\_dependencies module
+--------------------------------------------------
+
+.. automodule:: VeraGridEngine.Utils.optional_dependencies
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.Utils.procedural\_logic module
 ---------------------------------------------
 
 .. automodule:: VeraGridEngine.Utils.procedural_logic
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Utils.procedural\_logic\_contract module
+-------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Utils.procedural_logic_contract
    :members:
    :show-inheritance:
    :undoc-members:

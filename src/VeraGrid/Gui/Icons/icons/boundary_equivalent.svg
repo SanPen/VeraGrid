@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   id="svg_boundary_equivalent"
+   version="1.1"
+   viewBox="0 0 48 48"
+   height="48"
+   width="48"
+   xmlns="http://www.w3.org/2000/svg">
+  <path
+     fill="none"
+     id="bg_clear"
+     d="M0 0h48v48h-48z" />
+  <!-- Connection stub from top busbar -->
+  <path
+     id="stub"
+     d="M 24,5 V 17"
+     style="fill:none;stroke:#aeaeae;stroke-width:4;stroke-linecap:round;stroke-linejoin:round" />
+  <!-- Dashed boundary box representing external reduced network -->
+  <rect
+     id="boundary_box"
+     x="9"
+     y="17"
+     width="30"
+     height="24"
+     rx="3"
+     ry="3"
+     style="fill:none;stroke:#aeaeae;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:5,3.5" />
+  <!-- Equivalent shunt / Ward node inside boundary -->
+  <circle
+     id="ward_node"
+     cx="24"
+     cy="29"
+     r="5.5"
+     style="fill:none;stroke:#aeaeae;stroke-width:3.2" />
+  <path
+     id="cross_h"
+     d="M 15,29 H 33"
+     style="fill:none;stroke:#aeaeae;stroke-width:2.6;stroke-linecap:round" />
+</svg>

@@ -9,7 +9,7 @@ import numpy as np
 from VeraGridEngine.enumerations import DeviceType, VarPowerFlowReferenceType, ParamPowerFlowReferenceType, EmtLineTypes
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
-from VeraGridEngine.Templates.template_catalogue import TemplateDefinition, TemplateProp
+from VeraGridEngine.Templates.template_types import TemplateDefinition, TemplateProp
 from VeraGridEngine.Utils.Symbolic.block import Block, Var, Expr
 
 
@@ -421,8 +421,6 @@ def get_pi_line_emt_template(vf: VarFactory,
         i_ser_to: Expr = -tap_to * (it_act[a] - G_damp * vt_vars[a]) + i_cap_t[a] + physical_current_t[a]
         init_eqs[i_ser[a]] = 0.5 * (i_ser_from + i_ser_to)
 
-    block.init_eqs = init_eqs
-
     # -----------------------------
     # Derivative initialization
     # -----------------------------
@@ -453,6 +451,9 @@ def get_pi_line_emt_template(vf: VarFactory,
         init_eqs[i_cap_f[a]] = rhs_i_cap_f
         init_eqs[i_cap_t[a]] = rhs_i_cap_t
 
+    # Publish only after adding capacitor-current seeds. Block stores this map
+    # by value, so publishing earlier leaves the port KCL seeds incomplete.
+    block.init_eqs = init_eqs
     block.diff_init_eqs = diff_init_eqs
 
     templ.block.children.append(block)

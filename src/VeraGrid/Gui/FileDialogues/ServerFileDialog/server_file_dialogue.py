@@ -84,7 +84,7 @@ class Ui_ServerFileDialog(object):
 
         self.mainSplitter = QSplitter(ServerFileDialog)
         self.mainSplitter.setObjectName(u"mainSplitter")
-        self.mainSplitter.setOrientation(Qt.Horizontal)
+        self.mainSplitter.setOrientation(Qt.Orientation.Horizontal)
         self.filesTreeView = QTreeView(self.mainSplitter)
         self.filesTreeView.setObjectName(u"filesTreeView")
         self.filesTreeView.setAlternatingRowColors(True)

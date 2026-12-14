@@ -12,6 +12,8 @@ if TYPE_CHECKING:
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
 from VeraGridEngine.IO.sienna.devices.enums import SiennaUnitSystem
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
 
 
 class SiennaArea(SiennaSchemaModel):
@@ -54,7 +56,6 @@ def parse_sienna_area(data: dict[str, Any]) -> SiennaArea:
     :return: Typed Area object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
     return SiennaArea(identifier=get_required_value(data, 'id', 'Area'), name=get_required_value(data, 'name', 'Area'), peak_active_power=data.get('peak_active_power', 0.0), peak_reactive_power=data.get('peak_reactive_power', 0.0), load_response=data.get('load_response', 0.0), scheduled_net_interchange=data.get('scheduled_net_interchange', None), out_of_area_load_ids=data.get('out_of_area_load_ids', list()), base_power=get_required_value(data, 'base_power', 'Area'), power_units=parse_sienna_unit_system(get_required_value(data, 'power_units', 'Area')))
 
 def sienna_area_to_json(value: SiennaArea) -> dict[str, Any]:
@@ -63,5 +64,4 @@ def sienna_area_to_json(value: SiennaArea) -> dict[str, Any]:
     :param value: Typed Area object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
     return {'id': value.identifier, 'name': value.name, 'peak_active_power': value.peak_active_power, 'peak_reactive_power': value.peak_reactive_power, 'load_response': value.load_response, 'scheduled_net_interchange': value.scheduled_net_interchange, 'out_of_area_load_ids': value.out_of_area_load_ids, 'base_power': value.base_power, 'power_units': sienna_unit_system_to_json(value.power_units)}

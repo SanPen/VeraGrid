@@ -20,7 +20,7 @@ def __check__(fname):
     main_circuit = FileOpen(fname).open()
 
     # compile the data
-    numerical_circuit = compile_numerical_circuit_at(main_circuit, apply_temperature=False)
+    numerical_circuit = compile_numerical_circuit_at(main_circuit, scn_idx=0, apply_temperature=False)
 
     # split into the possible islands
     islands = numerical_circuit.split_into_islands()
@@ -102,7 +102,7 @@ def test_fast_admittance():
             print(file, " ", end="")
 
             # compile the data
-            nc = compile_numerical_circuit_at(grid, apply_temperature=False)
+            nc = compile_numerical_circuit_at(grid, scn_idx=0, apply_temperature=False)
 
             Yshunt_bus = nc.get_Yshunt_bus_pu()
             m = nc.active_branch_data.tap_module
@@ -186,7 +186,7 @@ def test_fast_admittance_update():
             grid = FileOpen(path).open()
 
             # compile the data
-            nc = compile_numerical_circuit_at(grid, apply_temperature=False)
+            nc = compile_numerical_circuit_at(grid, scn_idx=0, apply_temperature=False)
 
             Yshunt_bus = nc.get_Yshunt_bus_pu()
             m = nc.active_branch_data.tap_module

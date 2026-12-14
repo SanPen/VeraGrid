@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.min_max import SiennaMinMax
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
 
 class SiennaTGTypeII(SiennaSchemaModel):
     """Expose every declared TGTypeII property through fixed slots."""
@@ -40,7 +42,6 @@ def parse_sienna_tg_type_ii(data: dict[str, Any]) -> SiennaTGTypeII:
     :return: Typed TGTypeII object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
     return SiennaTGTypeII(id=get_required_value(data, 'id', 'TGTypeII'), R=get_required_value(data, 'R', 'TGTypeII'), T1=get_required_value(data, 'T1', 'TGTypeII'), T2=get_required_value(data, 'T2', 'TGTypeII'), tau_limits=parse_sienna_min_max(get_required_value(data, 'tau_limits', 'TGTypeII')), P_ref=data.get('P_ref', None))
 
 def sienna_tg_type_ii_to_json(value: SiennaTGTypeII) -> dict[str, Any]:
@@ -49,5 +50,4 @@ def sienna_tg_type_ii_to_json(value: SiennaTGTypeII) -> dict[str, Any]:
     :param value: Typed TGTypeII object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
     return {'id': value.id, 'R': value.R, 'T1': value.T1, 'T2': value.T2, 'tau_limits': sienna_min_max_to_json(value.tau_limits), 'P_ref': value.P_ref}

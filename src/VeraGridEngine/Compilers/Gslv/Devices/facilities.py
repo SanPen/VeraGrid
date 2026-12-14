@@ -14,9 +14,12 @@ def convert_facility(elm: Facility) -> "pg.Facility":
     :param elm:
     :return:
     """
-    return pg.Facility(idtag=elm.idtag,
-                       code=str(elm.code),
-                       name=elm.name)
+    facility = pg.Facility(idtag=elm.idtag,
+                           code=str(elm.code),
+                           name=elm.name,
+                           Vset=float(elm.Vset))
+    facility.color = str(elm.color)
+    return facility
 
 
 def add_facilities(circuit: MultiCircuit,

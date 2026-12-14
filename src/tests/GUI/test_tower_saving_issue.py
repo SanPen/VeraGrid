@@ -295,7 +295,7 @@ def find_device_tree_index(gui: VeraGridMainGUI, device_type: DeviceType) -> QtC
     :param device_type: Device type to find.
     :return: Matching tree index, or an invalid index when missing.
     """
-    tree_model: QtCore.QAbstractItemModel | None = gui.ui.dataStructuresTreeView.model()
+    tree_model: QtCore.QAbstractItemModel | None = gui.database_tab.ui.dataStructuresTreeView.model()
     if tree_model is not None:
         for parent_row in range(tree_model.rowCount()):
             parent_index: QtCore.QModelIndex = tree_model.index(parent_row, 0)
@@ -324,19 +324,19 @@ def edit_tower_from_database_row(gui: VeraGridMainGUI, app: QtWidgets.QApplicati
         gui=gui,
         device_type=DeviceType.OverheadLineTypeDevice,
     )
-    select_index(view=gui.ui.dataStructuresTreeView, index=tree_index)
-    gui.view_objects_data()
+    select_index(view=gui.database_tab.ui.dataStructuresTreeView, index=tree_index)
+    gui.database_tab.view_objects_data()
 
-    table_model: QtCore.QAbstractItemModel | None = gui.ui.dataStructureTableView.model()
+    table_model: QtCore.QAbstractItemModel | None = gui.database_tab.ui.dataStructureTableView.model()
     assert table_model is not None
     assert table_model.rowCount() > row
 
     table_index: QtCore.QModelIndex = table_model.index(row, 0)
-    select_index(view=gui.ui.dataStructureTableView, index=table_index)
+    select_index(view=gui.database_tab.ui.dataStructureTableView, index=table_index)
 
     responder: TowerEditorAutoResponder = TowerEditorAutoResponder(app=app, parent=app)
     responder.arm()
-    gui.launch_object_editor()
+    gui.database_tab.launch_object_editor()
 
     accepted_editor: bool = responder.wait_until_clicked()
     responder.deleteLater()
@@ -425,7 +425,7 @@ def test_tower_saving_issue(qt_app: QtWidgets.QApplication, tmp_path: Path) -> N
         wait_for_file_save(gui=gui, app=app, timeout_s=30.0)
         assert output_file.exists()
 
-        power_flow_results: object = vge.power_flow(grid=gui.circuit, options=vge.PowerFlowOptions())
+        power_flow_results: object = vge.power_flow(grid=gui.circuit, options=vge.PowerFlowOptions(), scn_idx=0)
         voltage_frame: object = power_flow_results.get_voltage_df()
         assert voltage_frame is not None
     finally:
@@ -520,7 +520,7 @@ def run_original_honduras_tower_flow(working_file_name: str, status_queue: Any) 
 
     status_queue.put("reopening saved grid and solving")
     reopened_circuit: vge.MultiCircuit = FileOpen(str(working_file)).open()
-    power_flow_results: object = vge.power_flow(grid=reopened_circuit, options=vge.PowerFlowOptions())
+    power_flow_results: object = vge.power_flow(grid=reopened_circuit, options=vge.PowerFlowOptions(), scn_idx=0)
     voltage_frame: object = power_flow_results.get_voltage_df()
     assert voltage_frame is not None
 
@@ -630,13 +630,13 @@ def run_random_device_editor_flow(working_file_name: str, status_queue: Any, see
                 responder: TowerEditorAutoResponder = TowerEditorAutoResponder(app=app, parent=app)
                 modal_closer.stop()
                 responder.arm()
-                gui.launch_device_editor(elm=selected_tower)
+                gui.database_tab.launch_device_editor(elm=selected_tower)
                 modal_closer.start()
                 assert responder.wait_until_clicked(), f"seed={seed}, trace={operation_trace}"
                 operation_trace.append(f"tower:{selected_tower.name}")
             else:
                 selected_device: EditableDevice = random_generator.choice(editable_devices)
-                gui.launch_device_editor(elm=selected_device)
+                gui.database_tab.launch_device_editor(elm=selected_device)
                 operation_trace.append(f"device:{selected_device.device_type.name}:{selected_device.name}")
 
             app.processEvents()

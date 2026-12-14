@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 import json
+from copy import deepcopy
 import numpy as np
 import pandas as pd
 from typing import List, Dict, Any, Union, TYPE_CHECKING, Tuple
@@ -17,6 +18,39 @@ from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 
 if TYPE_CHECKING:  # Only imports the below statements during type checking
     from VeraGridEngine.Simulations.Clustering.clustering_results import ClusteringResults
+
+
+ResultTree = Union[Dict[ResultTypes, 'ResultTree'], List[ResultTypes]]
+
+
+def result_tree_leaves(tree: ResultTree) -> List[ResultTypes]:
+    """Collect result types from a possibly nested result tree.
+
+    :param tree: Enum-keyed result groups or result leaves.
+    :return: Result types in display order.
+    """
+    leaves: List[ResultTypes] = list()
+    if isinstance(tree, dict):
+        for child in tree.values():
+            leaves.extend(result_tree_leaves(child))
+    else:
+        leaves.extend(tree)
+    return leaves
+
+
+def result_tree_names(tree: ResultTree) -> Any:
+    """Convert a result tree to its display-name representation.
+
+    :param tree: Enum-keyed result groups or result leaves.
+    :return: Equivalent nested tree of strings.
+    """
+    if isinstance(tree, dict):
+        names: Dict[str, Any] = dict()
+        for key, child in tree.items():
+            names[key.value] = result_tree_names(child)
+        return names
+    else:
+        return [item.value for item in tree]
 
 
 class ResultsProperty:
@@ -119,8 +153,7 @@ class ResultsTemplate(metaclass=ResultsTemplateMeta):
     def __init__(
             self,
             name: str,
-            available_results: Union[Dict[ResultTypes, List[ResultTypes]], List[ResultTypes]],
-            # available_results: Union[Dict[ResultTypes, List[ResultTypes]], List[ResultTypes], Dict[ResultTypes, Dict[ResultTypes, List[ResultTypes]]], List[ResultTypes, Dict[ResultTypes, Dict[ResultTypes, List[ResultTypes]]]]],
+            available_results: ResultTree,
             time_array: Union[DateVec, None],
             clustering_results: Union[ClusteringResults, None],
             study_results_type: StudyResultsType,
@@ -139,7 +172,7 @@ class ResultsTemplate(metaclass=ResultsTemplateMeta):
 
         self.study_results_type: StudyResultsType = study_results_type
 
-        self.available_results: Dict[ResultTypes, List[ResultTypes]] = available_results
+        self.available_results: ResultTree = available_results
 
         self._data_variables: Dict[str, ResultsProperty] = type(self).CLASS_DATA_VARIABLES
 
@@ -315,17 +348,7 @@ class ResultsTemplate(metaclass=ResultsTemplateMeta):
 
         :return:
         """
-        d = dict()
-        if isinstance(self.available_results, dict):
-            for key, values in self.available_results.items():
-                for item in values:
-                    d[item.value] = item
-
-        if isinstance(self.available_results, list):
-            for item in self.available_results:
-                d[item.value] = item
-
-        return d
+        return {item.value: item for item in result_tree_leaves(self.available_results)}
 
     def get_results_type_dict(self) -> Dict[ResultTypes, ResultTypes]:
         """
@@ -333,46 +356,22 @@ class ResultsTemplate(metaclass=ResultsTemplateMeta):
 
         :return: Dictionary mapping each result type to itself.
         """
-        d: Dict[ResultTypes, ResultTypes] = dict()
-        if isinstance(self.available_results, dict):
-            for key, values in self.available_results.items():
-                for item in values:
-                    d[item] = item
-
-        if isinstance(self.available_results, list):
-            for item in self.available_results:
-                d[item] = item
-
-        return d
+        return {item: item for item in result_tree_leaves(self.available_results)}
 
     def get_name_tree(self):
         """
 
         :return:
         """
-        d = dict()
-        if isinstance(self.available_results, dict):
-            for key, values in self.available_results.items():
-                d[key.value] = [x.value for x in values]
-        if isinstance(self.available_results, list):
-            d = [x.value for x in self.available_results]
+        return result_tree_names(self.available_results)
 
-        return d
-
-    def get_results_type_tree(self) -> Union[Dict[ResultTypes, List[ResultTypes]], List[ResultTypes]]:
+    def get_results_type_tree(self) -> ResultTree:
         """
         Get the result tree using enum values as runtime payloads.
 
         :return: Result type tree.
         """
-        d: Union[Dict[ResultTypes, List[ResultTypes]], List[ResultTypes]] = dict()
-        if isinstance(self.available_results, dict):
-            for key, values in self.available_results.items():
-                d[key] = list(values)
-        if isinstance(self.available_results, list):
-            d = list(self.available_results)
-
-        return d
+        return deepcopy(self.available_results)
 
     def to_json(self, file_name):
         """
@@ -611,12 +610,14 @@ class ResultsTemplate(metaclass=ResultsTemplateMeta):
                         array = np.asarray(stored_data)
 
                 vector_like_types = (Vec, IntVec, StrVec, BoolVec, CxVec)
+                curr_value = getattr(self, res_prop.name)
 
                 if (
                         isinstance(array, np.ndarray)
                         and array.ndim == 2
                         and array.shape[1] == 1
                         and res_prop.tpe in vector_like_types
+                        and np.ndim(curr_value) == 1
                 ):
                     # if there is only one column, convert to array directly
                     array = array[:, 0]
@@ -635,8 +636,6 @@ class ResultsTemplate(metaclass=ResultsTemplateMeta):
                     array = pd.to_datetime(np.asarray(array).reshape(-1))
                 else:
                     pass
-
-                curr_value = getattr(self, res_prop.name)
 
                 if isinstance(curr_value, (np.ndarray, pd.Index)):
 
@@ -662,3 +661,27 @@ class ResultsTemplate(metaclass=ResultsTemplateMeta):
                                          expected_value=str(np.shape(curr_value)))
                 else:
                     setattr(self, res_prop.name, array)
+
+    def compare(self, other: "ResultsTemplate", tol: float = 1e-6) -> Tuple[bool, Logger]:
+        """
+        Compare this results object with another.
+
+        :param other: ResultsTemplate instance to compare against.
+        :param tol: Absolute comparison tolerance.
+        :return: Tuple of (all_ok, Logger).
+        """
+        logger: Logger = Logger()
+        all_ok: bool = True
+        for prop_name, prp in self.data_variables.items():
+            if prp.tpe in [Vec, CxVec]:
+                a = getattr(self, prop_name)
+                b = getattr(other, prop_name)
+                ok = np.allclose(a, b, atol=tol)
+                if not ok:
+                    logger.add_error(msg="Difference", device_property=prop_name)
+                    all_ok = False
+                else:
+                    pass
+            else:
+                pass
+        return all_ok, logger

@@ -42,6 +42,8 @@ def check_version(name: str = 'VeraGrid') -> Tuple[int, str]:
     pipy_version = pkg.parse(latest_version) if latest_version is not None else None
     gc_version = pkg.parse(__VeraGrid_VERSION__)
 
+    latest_version_str: str = str(latest_version) if latest_version is not None else "0.0.0"
+
     if pipy_version is None:
         # could not connect
         return -2, '0.0.0'
@@ -53,18 +55,18 @@ def check_version(name: str = 'VeraGrid') -> Tuple[int, str]:
 
     if pipy_version == gc_version:
         # same version, we're up to date
-        return 0, latest_version
+        return 0, latest_version_str
 
     elif pipy_version > gc_version:
         # we have an older version, we may update
-        return 1, latest_version
+        return 1, latest_version_str
 
     elif pipy_version < gc_version:
         # this version is newer than PiPy's
-        return -1, latest_version
+        return -1, latest_version_str
 
     else:
-        return 0, latest_version
+        return 0, latest_version_str
 
 
 def get_upgrade_command(latest_version=None):

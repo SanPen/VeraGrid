@@ -274,8 +274,8 @@ class LineEditor(QtWidgets.QDialog):
 
 if __name__ == "__main__":
     qt_app = QtWidgets.QApplication(sys.argv)
-    bus_from_demo = Bus(name="Bus from", Vnom=110.0)
-    bus_to_demo = Bus(name="Bus to", Vnom=110.0)
+    bus_from_demo = Bus(name="Bus from", Vnom=110)
+    bus_to_demo = Bus(name="Bus to", Vnom=110)
     line_demo = Line(
         bus_from=bus_from_demo,
         bus_to=bus_to_demo,

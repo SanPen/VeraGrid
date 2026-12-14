@@ -1,0 +1,1490 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Set</span><span class="p">,</span> <span class="n">Tuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Parents.editable_device</span><span class="w"> </span><span class="kn">import</span> <span class="n">EditableDevice</span><span class="p">,</span> <span class="n">GCProp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic_io</span><span class="w"> </span><span class="kn">import</span> <span class="n">duplicate_block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dynamic_model_import_types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">DynamicModelImportEntryStatus</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">DeviceType</span><span class="p">,</span>
+    <span class="n">DgsDynamicAssociationRole</span><span class="p">,</span>
+    <span class="n">DynamicSimulationMode</span><span class="p">,</span>
+    <span class="n">PrpCat</span><span class="p">,</span>
+    <span class="n">SubObjectType</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+
+
+<div class="viewcode-block" id="DgsDynamicAssociationRecord">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociationRecord">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsDynamicAssociationRecord</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Store one persistent DGS dynamic-model provenance relation.</span>
+
+<span class="sd">    One record represents one source catalogue relation, not one physical</span>
+<span class="sd">    VeraGrid device.  Several records may intentionally reference the same</span>
+<span class="sd">    final template after structural deduplication.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;_unique_key&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_root_dgs_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_root_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_root_typ_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_slot_dgs_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_slot_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_slot_index&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_slot_element&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_slot_filter&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_source_element_dgs_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_source_element_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_source_element_class&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_final_template_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_role&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_target_domain&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_status&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">unique_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="n">root_dgs_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="n">root_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="n">root_typ_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="n">slot_dgs_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">slot_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">slot_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">slot_element</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">slot_filter</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">source_element_dgs_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">source_element_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">source_element_class</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">final_template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">target_domain</span><span class="p">:</span> <span class="n">DynamicSimulationMode</span><span class="p">,</span>
+            <span class="n">status</span><span class="p">:</span> <span class="n">DynamicModelImportEntryStatus</span><span class="p">,</span>
+            <span class="n">role</span><span class="p">:</span> <span class="n">DgsDynamicAssociationRole</span> <span class="o">=</span> <span class="n">DgsDynamicAssociationRole</span><span class="o">.</span><span class="n">Unknown</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Build one immutable DGS dynamic association record.</span>
+
+<span class="sd">        :param unique_key: Stable source catalogue key.</span>
+<span class="sd">        :param root_dgs_id: Owning ElmComp FID.</span>
+<span class="sd">        :param root_name: Owning ElmComp display name.</span>
+<span class="sd">        :param root_typ_id: Owning ElmComp frame type FID.</span>
+<span class="sd">        :param slot_dgs_id: Optional direct BlkSlot FID.</span>
+<span class="sd">        :param slot_name: Optional direct BlkSlot name.</span>
+<span class="sd">        :param slot_index: Optional pblk/pelm ordinal.</span>
+<span class="sd">        :param slot_element: Optional raw BlkSlot pointer to its default or prototype element.</span>
+<span class="sd">        :param slot_filter: Optional raw BlkSlot filter declaring the allowed PowerFactory element classes.</span>
+<span class="sd">        :param source_element_dgs_id: Optional referenced pElm FID.</span>
+<span class="sd">        :param source_element_name: Optional referenced pElm name.</span>
+<span class="sd">        :param source_element_class: Optional referenced pElm PowerFactory class.</span>
+<span class="sd">        :param final_template_name: Final VeraGrid template name owned by this</span>
+<span class="sd">            catalogue entry or by its exact physical root-slot association.</span>
+<span class="sd">        :param role: Typed controller, measurement, host or actuator role.</span>
+<span class="sd">        :param target_domain: Final reusable-template domain.</span>
+<span class="sd">        :param status: Final import outcome.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_unique_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">unique_key</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_root_dgs_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">root_dgs_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_root_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">root_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_root_typ_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">root_typ_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_dgs_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">slot_dgs_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">slot_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">slot_index</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_element</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">slot_element</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_filter</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">slot_filter</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_dgs_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">source_element_dgs_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">source_element_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_class</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">source_element_class</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_final_template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">final_template_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_role</span><span class="p">:</span> <span class="n">DgsDynamicAssociationRole</span> <span class="o">=</span> <span class="n">role</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_target_domain</span><span class="p">:</span> <span class="n">DynamicSimulationMode</span> <span class="o">=</span> <span class="n">target_domain</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_status</span><span class="p">:</span> <span class="n">DynamicModelImportEntryStatus</span> <span class="o">=</span> <span class="n">status</span>
+
+<div class="viewcode-block" id="DgsDynamicAssociationRecord.get_unique_key">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociationRecord.get_unique_key">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_unique_key</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the stable source catalogue key.</span>
+
+<span class="sd">        :return: Stable source catalogue key.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unique_key</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociationRecord.get_root_dgs_id">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociationRecord.get_root_dgs_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_root_dgs_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the owning ElmComp FID.</span>
+
+<span class="sd">        :return: Owning ElmComp FID.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_root_dgs_id</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociationRecord.get_root_name">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociationRecord.get_root_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_root_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the owning ElmComp display name.</span>
+
+<span class="sd">        :return: Owning ElmComp display name.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_root_name</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociationRecord.get_root_typ_id">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociationRecord.get_root_typ_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_root_typ_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the owning ElmComp frame type FID.</span>
+
+<span class="sd">        :return: Owning ElmComp frame type FID.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_root_typ_id</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociationRecord.get_slot_dgs_id">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociationRecord.get_slot_dgs_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_slot_dgs_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the optional direct BlkSlot FID.</span>
+
+<span class="sd">        :return: BlkSlot FID or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_dgs_id</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociationRecord.get_slot_name">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociationRecord.get_slot_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_slot_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the optional direct BlkSlot display name.</span>
+
+<span class="sd">        :return: BlkSlot name or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_name</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociationRecord.get_slot_index">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociationRecord.get_slot_index">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_slot_index</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the optional pblk/pelm ordinal.</span>
+
+<span class="sd">        :return: Source ordinal or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_index</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociationRecord.get_slot_element">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociationRecord.get_slot_element">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_slot_element</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the raw BlkSlot default or prototype element pointer.</span>
+
+<span class="sd">        :return: Default/prototype element FID or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_element</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociationRecord.get_slot_filter">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociationRecord.get_slot_filter">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_slot_filter</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the raw BlkSlot allowed-class filter.</span>
+
+<span class="sd">        :return: PowerFactory element-class filter or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_filter</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociationRecord.get_source_element_dgs_id">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociationRecord.get_source_element_dgs_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_element_dgs_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the referenced pElm FID.</span>
+
+<span class="sd">        :return: Referenced element FID or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_dgs_id</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociationRecord.get_source_element_name">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociationRecord.get_source_element_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_element_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the referenced pElm display name.</span>
+
+<span class="sd">        :return: Referenced element name or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_name</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociationRecord.get_source_element_class">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociationRecord.get_source_element_class">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_element_class</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the referenced pElm PowerFactory class.</span>
+
+<span class="sd">        :return: Referenced element class or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_class</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociationRecord.get_final_template_name">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociationRecord.get_final_template_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_final_template_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the final VeraGrid template name.</span>
+
+<span class="sd">        :return: Final template name or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_final_template_name</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociationRecord.get_target_domain">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociationRecord.get_target_domain">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_target_domain</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicSimulationMode</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the final reusable-template domain.</span>
+
+<span class="sd">        :return: Final reusable-template domain.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_target_domain</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociationRecord.get_role">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociationRecord.get_role">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_role</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DgsDynamicAssociationRole</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the typed relation role.</span>
+
+<span class="sd">        :return: Controller, host, measurement or actuator role.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_role</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociationRecord.get_status">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociationRecord.get_status">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_status</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicModelImportEntryStatus</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the final import outcome.</span>
+
+<span class="sd">        :return: Final import outcome.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_status</span></div>
+</div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociation">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsDynamicAssociation</span><span class="p">(</span><span class="n">EditableDevice</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Represent one non-physical DGS root-slot-``pElm`` association.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;_source_path&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_unique_key&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_root_dgs_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_root_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_root_typ_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_slot_dgs_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_slot_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_slot_index&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_slot_element&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_slot_filter&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_source_element_dgs_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_source_element_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_source_element_class&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_final_template_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_role&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_target_domain&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_status&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_optional_field_mask&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_active&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_var_factory&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_rms_model&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_rms_template&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">LOCAL_PROPERTY_DECLARATIONS</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">GCProp</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="s2">&quot;active&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="s2">&quot;Whether this logical dynamic host participates in simulation.&quot;</span><span class="p">,</span> <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span>
+            <span class="s2">&quot;rms_model&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;&quot;</span><span class="p">,</span>
+            <span class="n">SubObjectType</span><span class="o">.</span><span class="n">DaeBlockType</span><span class="p">,</span>
+            <span class="s2">&quot;Executable logical RMS model.&quot;</span><span class="p">,</span>
+            <span class="n">display</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">],</span>
+        <span class="p">),</span>
+        <span class="n">GCProp</span><span class="p">(</span>
+            <span class="s2">&quot;rms_template&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;&quot;</span><span class="p">,</span>
+            <span class="n">DeviceType</span><span class="o">.</span><span class="n">RmsModelTemplateDevice</span><span class="p">,</span>
+            <span class="s2">&quot;Reusable RMS template assigned to the logical DGS root.&quot;</span><span class="p">,</span>
+            <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">],</span>
+        <span class="p">),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="s2">&quot;source_path&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="s2">&quot;Original DGS source path.&quot;</span><span class="p">,</span> <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="s2">&quot;unique_key&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="s2">&quot;Stable source association key.&quot;</span><span class="p">,</span> <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="s2">&quot;root_dgs_id&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="s2">&quot;Owning ElmComp FID.&quot;</span><span class="p">,</span> <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="s2">&quot;root_name&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="s2">&quot;Owning ElmComp display name.&quot;</span><span class="p">,</span> <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="s2">&quot;root_typ_id&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="s2">&quot;Owning ElmComp frame FID.&quot;</span><span class="p">,</span> <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="s2">&quot;slot_dgs_id&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="s2">&quot;Direct BlkSlot FID when present.&quot;</span><span class="p">,</span> <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="s2">&quot;slot_name&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="s2">&quot;Direct BlkSlot name when present.&quot;</span><span class="p">,</span> <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="s2">&quot;slot_index&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="s2">&quot;Source pblk/pelm ordinal when present.&quot;</span><span class="p">,</span> <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="s2">&quot;slot_element&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="s2">&quot;Raw BlkSlot default element pointer.&quot;</span><span class="p">,</span> <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="s2">&quot;slot_filter&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="s2">&quot;Raw BlkSlot allowed-class filter.&quot;</span><span class="p">,</span> <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span>
+            <span class="s2">&quot;source_element_dgs_id&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;&quot;</span><span class="p">,</span>
+            <span class="nb">str</span><span class="p">,</span>
+            <span class="s2">&quot;Referenced pElm FID when present.&quot;</span><span class="p">,</span>
+            <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">],</span>
+        <span class="p">),</span>
+        <span class="n">GCProp</span><span class="p">(</span>
+            <span class="s2">&quot;source_element_name&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;&quot;</span><span class="p">,</span>
+            <span class="nb">str</span><span class="p">,</span>
+            <span class="s2">&quot;Referenced pElm display name when present.&quot;</span><span class="p">,</span>
+            <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">],</span>
+        <span class="p">),</span>
+        <span class="n">GCProp</span><span class="p">(</span>
+            <span class="s2">&quot;source_element_class&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;&quot;</span><span class="p">,</span>
+            <span class="nb">str</span><span class="p">,</span>
+            <span class="s2">&quot;Referenced pElm PowerFactory class when present.&quot;</span><span class="p">,</span>
+            <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">],</span>
+        <span class="p">),</span>
+        <span class="n">GCProp</span><span class="p">(</span>
+            <span class="s2">&quot;final_template_name&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;&quot;</span><span class="p">,</span>
+            <span class="nb">str</span><span class="p">,</span>
+            <span class="s2">&quot;Final reusable VeraGrid template name when present.&quot;</span><span class="p">,</span>
+            <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">],</span>
+        <span class="p">),</span>
+        <span class="n">GCProp</span><span class="p">(</span>
+            <span class="s2">&quot;role&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;&quot;</span><span class="p">,</span>
+            <span class="n">DgsDynamicAssociationRole</span><span class="p">,</span>
+            <span class="s2">&quot;Physical or logical role in the DGS composite.&quot;</span><span class="p">,</span>
+            <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">],</span>
+        <span class="p">),</span>
+        <span class="n">GCProp</span><span class="p">(</span>
+            <span class="s2">&quot;target_domain&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;&quot;</span><span class="p">,</span>
+            <span class="n">DynamicSimulationMode</span><span class="p">,</span>
+            <span class="s2">&quot;Reusable-template target domain.&quot;</span><span class="p">,</span>
+            <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">],</span>
+        <span class="p">),</span>
+        <span class="n">GCProp</span><span class="p">(</span>
+            <span class="s2">&quot;status&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;&quot;</span><span class="p">,</span>
+            <span class="n">DynamicModelImportEntryStatus</span><span class="p">,</span>
+            <span class="s2">&quot;Dynamic import outcome.&quot;</span><span class="p">,</span>
+            <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">],</span>
+        <span class="p">),</span>
+        <span class="c1"># The mask is loaded after the raw optional values.  This retains the</span>
+        <span class="c1"># distinction between absent values and valid empty strings because</span>
+        <span class="c1"># VeraGrid primitive columns cannot deserialize ``None`` losslessly.</span>
+        <span class="n">GCProp</span><span class="p">(</span>
+            <span class="s2">&quot;optional_field_mask&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;&quot;</span><span class="p">,</span>
+            <span class="nb">int</span><span class="p">,</span>
+            <span class="s2">&quot;Presence bits for optional DGS provenance fields.&quot;</span><span class="p">,</span>
+            <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">],</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+            <span class="n">code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+            <span class="n">idtag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">source_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+            <span class="n">unique_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+            <span class="n">root_dgs_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+            <span class="n">root_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+            <span class="n">root_typ_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+            <span class="n">slot_dgs_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">slot_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">slot_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">slot_element</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">slot_filter</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">source_element_dgs_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">source_element_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">source_element_class</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">final_template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">role</span><span class="p">:</span> <span class="n">DgsDynamicAssociationRole</span> <span class="o">=</span> <span class="n">DgsDynamicAssociationRole</span><span class="o">.</span><span class="n">Unknown</span><span class="p">,</span>
+            <span class="n">target_domain</span><span class="p">:</span> <span class="n">DynamicSimulationMode</span> <span class="o">=</span> <span class="n">DynamicSimulationMode</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span>
+            <span class="n">status</span><span class="p">:</span> <span class="n">DynamicModelImportEntryStatus</span> <span class="o">=</span> <span class="n">DynamicModelImportEntryStatus</span><span class="o">.</span><span class="n">Skipped</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Build one persistable dynamic association without physical semantics.</span>
+
+<span class="sd">        :param name: Human-readable association name.</span>
+<span class="sd">        :param code: Optional secondary code.</span>
+<span class="sd">        :param idtag: Stable VeraGrid object identifier.</span>
+<span class="sd">        :param source_path: Original DGS source path.</span>
+<span class="sd">        :param unique_key: Stable source association key.</span>
+<span class="sd">        :param root_dgs_id: Owning ElmComp FID.</span>
+<span class="sd">        :param root_name: Owning ElmComp display name.</span>
+<span class="sd">        :param root_typ_id: Owning ElmComp frame FID.</span>
+<span class="sd">        :param slot_dgs_id: Optional direct BlkSlot FID.</span>
+<span class="sd">        :param slot_name: Optional direct BlkSlot name.</span>
+<span class="sd">        :param slot_index: Optional pblk/pelm ordinal.</span>
+<span class="sd">        :param slot_element: Optional raw BlkSlot element pointer.</span>
+<span class="sd">        :param slot_filter: Optional raw BlkSlot allowed-class filter.</span>
+<span class="sd">        :param source_element_dgs_id: Optional referenced pElm FID.</span>
+<span class="sd">        :param source_element_name: Optional referenced pElm display name.</span>
+<span class="sd">        :param source_element_class: Optional referenced pElm class.</span>
+<span class="sd">        :param final_template_name: Optional final VeraGrid template name.</span>
+<span class="sd">        :param role: Typed controller, measurement, host or actuator role.</span>
+<span class="sd">        :param target_domain: Reusable-template target domain.</span>
+<span class="sd">        :param status: Dynamic import outcome.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">EditableDevice</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">code</span><span class="o">=</span><span class="n">code</span><span class="p">,</span>
+            <span class="n">idtag</span><span class="o">=</span><span class="n">idtag</span><span class="p">,</span>
+            <span class="n">device_type</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">DynamicModelHostDevice</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Association records remain non-physical, while root records may own</span>
+        <span class="c1"># one executable composite controller shared by several actuators.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_active</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_var_factory</span><span class="p">:</span> <span class="n">VarFactory</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rms_model</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rms_template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># Preserve required source identity as ordinary primitive properties so</span>
+        <span class="c1"># it remains directly inspectable in the database and saved project.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">source_path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_unique_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">unique_key</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_root_dgs_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">root_dgs_id</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_root_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">root_name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_root_typ_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">root_typ_id</span><span class="p">)</span>
+
+        <span class="c1"># Store optional values in primitive columns and track their presence</span>
+        <span class="c1"># separately.  A zero raw integer or empty string may still be a valid</span>
+        <span class="c1"># source value, so neither is used as a null sentinel.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_dgs_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_element</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_filter</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_dgs_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_class</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_final_template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_slot_dgs_id</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">slot_dgs_id</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_slot_name</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">slot_name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_slot_index</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">slot_index</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_slot_element</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">slot_element</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_slot_filter</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">slot_filter</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_source_element_dgs_id</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">source_element_dgs_id</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_source_element_name</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">source_element_name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_source_element_class</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">source_element_class</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_final_template_name</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">final_template_name</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">role</span><span class="p">,</span> <span class="n">DgsDynamicAssociationRole</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_role</span><span class="p">:</span> <span class="n">DgsDynamicAssociationRole</span> <span class="o">=</span> <span class="n">role</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_role</span> <span class="o">=</span> <span class="n">DgsDynamicAssociationRole</span><span class="o">.</span><span class="n">Unknown</span>
+
+        <span class="c1"># Invalid external enum values are handled deterministically instead of</span>
+        <span class="c1"># leaving the entity in a partially initialized state.</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">target_domain</span><span class="p">,</span> <span class="n">DynamicSimulationMode</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_target_domain</span><span class="p">:</span> <span class="n">DynamicSimulationMode</span> <span class="o">=</span> <span class="n">target_domain</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_target_domain</span> <span class="o">=</span> <span class="n">DynamicSimulationMode</span><span class="o">.</span><span class="n">RMS</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">status</span><span class="p">,</span> <span class="n">DynamicModelImportEntryStatus</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_status</span><span class="p">:</span> <span class="n">DynamicModelImportEntryStatus</span> <span class="o">=</span> <span class="n">status</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_status</span> <span class="o">=</span> <span class="n">DynamicModelImportEntryStatus</span><span class="o">.</span><span class="n">Skipped</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">active</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return whether this logical dynamic host participates in simulation.</span>
+
+<span class="sd">        :return: Active state.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_active</span>
+
+    <span class="nd">@active</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">active</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set whether this logical dynamic host participates in simulation.</span>
+
+<span class="sd">        :param value: New active state.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_active</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+<div class="viewcode-block" id="DgsDynamicAssociation.set_var_factory">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.set_var_factory">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_var_factory</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Attach the circuit-owned symbolic variable factory.</span>
+
+<span class="sd">        :param var_factory: Shared circuit variable factory.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_var_factory</span> <span class="o">=</span> <span class="n">var_factory</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rms_template</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rms_model</span><span class="o">.</span><span class="n">empty</span><span class="p">():</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Pointer columns are resolved before the loaded entity joins the</span>
+            <span class="c1"># circuit. Rebuild only when no persisted executable block exists.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">rms_template</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rms_template</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rms_model</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Block</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the executable logical RMS block.</span>
+
+<span class="sd">        :return: Logical RMS block.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rms_model</span>
+
+    <span class="nd">@rms_model</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rms_model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Block</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Restore one persisted executable logical RMS block.</span>
+
+<span class="sd">        :param value: Deserialized RMS block.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Block</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_rms_model</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Logical RMS model assignment requires Block&quot;</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rms_template</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the reusable template assigned to this logical root.</span>
+
+<span class="sd">        :return: Assigned RMS template or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rms_template</span>
+
+    <span class="nd">@rms_template</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rms_template</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Assign one reusable template without physical bus semantics.</span>
+
+<span class="sd">        :param value: Reusable logical RMS template or ``None``.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">RmsModelTemplate</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_factory</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="c1"># During project loading the template pointer is resolved before</span>
+                <span class="c1"># the entity receives the circuit VarFactory. Retain both the</span>
+                <span class="c1"># pointer and the already parsed rms_model without rebuilding.</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_rms_template</span> <span class="o">=</span> <span class="n">value</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">runtime_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">block</span><span class="p">)</span>
+                <span class="n">runtime_block</span><span class="o">.</span><span class="n">unify_blocks</span><span class="p">()</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_rms_model</span> <span class="o">=</span> <span class="n">duplicate_block</span><span class="p">(</span><span class="n">runtime_block</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var_factory</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_rms_model</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">name</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_rms_template</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_rms_template</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_rms_model</span> <span class="o">=</span> <span class="n">Block</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Logical RMS template assignment requires RmsModelTemplate or None&quot;</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">source_path</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the original DGS source path.</span>
+
+<span class="sd">        :return: Original DGS source path.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_path</span>
+
+    <span class="nd">@source_path</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">source_path</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the original DGS source path.</span>
+
+<span class="sd">        :param value: Original DGS source path.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_path</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">unique_key</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the stable source association key.</span>
+
+<span class="sd">        :return: Stable source association key.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unique_key</span>
+
+    <span class="nd">@unique_key</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">unique_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the stable source association key.</span>
+
+<span class="sd">        :param value: Stable source association key.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_unique_key</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">root_dgs_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the owning ElmComp FID.</span>
+
+<span class="sd">        :return: Owning ElmComp FID.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_root_dgs_id</span>
+
+    <span class="nd">@root_dgs_id</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">root_dgs_id</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the owning ElmComp FID.</span>
+
+<span class="sd">        :param value: Owning ElmComp FID.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_root_dgs_id</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">root_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the owning ElmComp display name.</span>
+
+<span class="sd">        :return: Owning ElmComp display name.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_root_name</span>
+
+    <span class="nd">@root_name</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">root_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the owning ElmComp display name.</span>
+
+<span class="sd">        :param value: Owning ElmComp display name.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_root_name</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">root_typ_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the owning ElmComp frame FID.</span>
+
+<span class="sd">        :return: Owning ElmComp frame FID.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_root_typ_id</span>
+
+    <span class="nd">@root_typ_id</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">root_typ_id</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the owning ElmComp frame FID.</span>
+
+<span class="sd">        :param value: Owning ElmComp frame FID.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_root_typ_id</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">slot_dgs_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the serializable raw BlkSlot FID.</span>
+
+<span class="sd">        :return: Raw BlkSlot FID or an empty placeholder.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_dgs_id</span>
+
+    <span class="nd">@slot_dgs_id</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">slot_dgs_id</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set a present raw BlkSlot FID during editing or deserialization.</span>
+
+<span class="sd">        :param value: Raw BlkSlot FID.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_dgs_id</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">|=</span> <span class="mi">1</span>
+
+<div class="viewcode-block" id="DgsDynamicAssociation.get_slot_dgs_id">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.get_slot_dgs_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_slot_dgs_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the semantic optional BlkSlot FID.</span>
+
+<span class="sd">        :return: BlkSlot FID or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">result</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_dgs_id</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">result</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociation.set_slot_dgs_id">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.set_slot_dgs_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_slot_dgs_id</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set or clear the semantic optional BlkSlot FID.</span>
+
+<span class="sd">        :param value: BlkSlot FID or ``None``.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_slot_dgs_id</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_slot_dgs_id</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">|=</span> <span class="mi">1</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">slot_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the serializable raw BlkSlot name.</span>
+
+<span class="sd">        :return: Raw BlkSlot name or an empty placeholder.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_name</span>
+
+    <span class="nd">@slot_name</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">slot_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set a present raw BlkSlot name during editing or deserialization.</span>
+
+<span class="sd">        :param value: Raw BlkSlot name.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_name</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">|=</span> <span class="mi">2</span>
+
+<div class="viewcode-block" id="DgsDynamicAssociation.get_slot_name">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.get_slot_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_slot_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the semantic optional BlkSlot name.</span>
+
+<span class="sd">        :return: BlkSlot name or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">result</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">&amp;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_name</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">result</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociation.set_slot_name">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.set_slot_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_slot_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set or clear the semantic optional BlkSlot name.</span>
+
+<span class="sd">        :param value: BlkSlot name or ``None``.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_slot_name</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="mi">2</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_slot_name</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">|=</span> <span class="mi">2</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">slot_index</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the serializable raw pblk/pelm ordinal.</span>
+
+<span class="sd">        :return: Raw ordinal or a zero placeholder.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_index</span>
+
+    <span class="nd">@slot_index</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">slot_index</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set a present raw pblk/pelm ordinal during editing or deserialization.</span>
+
+<span class="sd">        :param value: Raw pblk/pelm ordinal.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_index</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">|=</span> <span class="mi">4</span>
+
+<div class="viewcode-block" id="DgsDynamicAssociation.get_slot_index">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.get_slot_index">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_slot_index</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the semantic optional pblk/pelm ordinal.</span>
+
+<span class="sd">        :return: Source ordinal or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">result</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">&amp;</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_index</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">result</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociation.set_slot_index">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.set_slot_index">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_slot_index</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set or clear the semantic optional pblk/pelm ordinal.</span>
+
+<span class="sd">        :param value: Source ordinal or ``None``.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_slot_index</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="mi">4</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_slot_index</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">|=</span> <span class="mi">4</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">slot_element</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the serializable raw BlkSlot element pointer.</span>
+
+<span class="sd">        :return: Raw element pointer or an empty placeholder.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_element</span>
+
+    <span class="nd">@slot_element</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">slot_element</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set a present raw BlkSlot element pointer.</span>
+
+<span class="sd">        :param value: Raw element pointer.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_element</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">|=</span> <span class="mi">8</span>
+
+<div class="viewcode-block" id="DgsDynamicAssociation.get_slot_element">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.get_slot_element">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_slot_element</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the semantic optional BlkSlot element pointer.</span>
+
+<span class="sd">        :return: Element pointer or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">result</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">&amp;</span> <span class="mi">8</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_element</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">result</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociation.set_slot_element">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.set_slot_element">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_slot_element</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set or clear the semantic optional BlkSlot element pointer.</span>
+
+<span class="sd">        :param value: Element pointer or ``None``.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_slot_element</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="mi">8</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_slot_element</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">|=</span> <span class="mi">8</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">slot_filter</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the serializable raw BlkSlot class filter.</span>
+
+<span class="sd">        :return: Raw class filter or an empty placeholder.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_filter</span>
+
+    <span class="nd">@slot_filter</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">slot_filter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set a present raw BlkSlot class filter.</span>
+
+<span class="sd">        :param value: Raw class filter.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_filter</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">|=</span> <span class="mi">16</span>
+
+<div class="viewcode-block" id="DgsDynamicAssociation.get_slot_filter">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.get_slot_filter">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_slot_filter</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the semantic optional BlkSlot class filter.</span>
+
+<span class="sd">        :return: Class filter or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">result</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">&amp;</span> <span class="mi">16</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_filter</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">result</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociation.set_slot_filter">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.set_slot_filter">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_slot_filter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set or clear the semantic optional BlkSlot class filter.</span>
+
+<span class="sd">        :param value: Class filter or ``None``.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_slot_filter</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="mi">16</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_slot_filter</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">|=</span> <span class="mi">16</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">source_element_dgs_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the serializable raw referenced pElm FID.</span>
+
+<span class="sd">        :return: Raw pElm FID or an empty placeholder.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_dgs_id</span>
+
+    <span class="nd">@source_element_dgs_id</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">source_element_dgs_id</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set a present raw referenced pElm FID.</span>
+
+<span class="sd">        :param value: Raw pElm FID.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_dgs_id</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">|=</span> <span class="mi">32</span>
+
+<div class="viewcode-block" id="DgsDynamicAssociation.get_source_element_dgs_id">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.get_source_element_dgs_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_element_dgs_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the semantic optional referenced pElm FID.</span>
+
+<span class="sd">        :return: Referenced pElm FID or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">result</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">&amp;</span> <span class="mi">32</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_dgs_id</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">result</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociation.set_source_element_dgs_id">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.set_source_element_dgs_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_source_element_dgs_id</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set or clear the semantic optional referenced pElm FID.</span>
+
+<span class="sd">        :param value: Referenced pElm FID or ``None``.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_dgs_id</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="mi">32</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_dgs_id</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">|=</span> <span class="mi">32</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">source_element_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the serializable raw referenced pElm name.</span>
+
+<span class="sd">        :return: Raw pElm name or an empty placeholder.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_name</span>
+
+    <span class="nd">@source_element_name</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">source_element_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set a present raw referenced pElm name.</span>
+
+<span class="sd">        :param value: Raw pElm name.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_name</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">|=</span> <span class="mi">64</span>
+
+<div class="viewcode-block" id="DgsDynamicAssociation.get_source_element_name">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.get_source_element_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_element_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the semantic optional referenced pElm name.</span>
+
+<span class="sd">        :return: Referenced pElm name or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">result</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">&amp;</span> <span class="mi">64</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_name</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">result</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociation.set_source_element_name">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.set_source_element_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_source_element_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set or clear the semantic optional referenced pElm name.</span>
+
+<span class="sd">        :param value: Referenced pElm name or ``None``.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_name</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="mi">64</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_name</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">|=</span> <span class="mi">64</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">source_element_class</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the serializable raw referenced pElm class.</span>
+
+<span class="sd">        :return: Raw pElm class or an empty placeholder.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_class</span>
+
+    <span class="nd">@source_element_class</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">source_element_class</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set a present raw referenced pElm class.</span>
+
+<span class="sd">        :param value: Raw pElm class.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_class</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">|=</span> <span class="mi">128</span>
+
+<div class="viewcode-block" id="DgsDynamicAssociation.get_source_element_class">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.get_source_element_class">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_element_class</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the semantic optional referenced pElm class.</span>
+
+<span class="sd">        :return: Referenced pElm class or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">result</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">&amp;</span> <span class="mi">128</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_class</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">result</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociation.set_source_element_class">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.set_source_element_class">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_source_element_class</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set or clear the semantic optional referenced pElm class.</span>
+
+<span class="sd">        :param value: Referenced pElm class or ``None``.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_class</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="mi">128</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_class</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">|=</span> <span class="mi">128</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">final_template_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the serializable raw final template name.</span>
+
+<span class="sd">        :return: Raw template name or an empty placeholder.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_final_template_name</span>
+
+    <span class="nd">@final_template_name</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">final_template_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set a present raw final template name.</span>
+
+<span class="sd">        :param value: Raw final template name.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_final_template_name</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">|=</span> <span class="mi">256</span>
+
+<div class="viewcode-block" id="DgsDynamicAssociation.get_final_template_name">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.get_final_template_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_final_template_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the semantic optional final template name.</span>
+
+<span class="sd">        :return: Final template name or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">result</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">&amp;</span> <span class="mi">256</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_final_template_name</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">result</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicAssociation.set_final_template_name">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.DgsDynamicAssociation.set_final_template_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_final_template_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set or clear the semantic optional final template name.</span>
+
+<span class="sd">        :param value: Final template name or ``None``.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_final_template_name</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="mi">256</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_final_template_name</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">|=</span> <span class="mi">256</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">target_domain</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicSimulationMode</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the reusable-template target domain.</span>
+
+<span class="sd">        :return: Reusable-template target domain.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_target_domain</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">role</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DgsDynamicAssociationRole</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the typed DGS composite relation role.</span>
+
+<span class="sd">        :return: Controller, host, measurement or actuator role.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_role</span>
+
+    <span class="nd">@role</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">role</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">DgsDynamicAssociationRole</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the relation role when valid.</span>
+
+<span class="sd">        :param value: Typed relation role.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">DgsDynamicAssociationRole</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_role</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_role</span> <span class="o">=</span> <span class="n">DgsDynamicAssociationRole</span><span class="o">.</span><span class="n">Unknown</span>
+
+    <span class="nd">@target_domain</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">target_domain</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">DynamicSimulationMode</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the reusable-template target domain when valid.</span>
+
+<span class="sd">        :param value: Reusable-template target domain.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">DynamicSimulationMode</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_target_domain</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_target_domain</span> <span class="o">=</span> <span class="n">DynamicSimulationMode</span><span class="o">.</span><span class="n">RMS</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">status</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicModelImportEntryStatus</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the retained dynamic import outcome.</span>
+
+<span class="sd">        :return: Dynamic import outcome.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_status</span>
+
+    <span class="nd">@status</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">status</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">DynamicModelImportEntryStatus</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the retained dynamic import outcome when valid.</span>
+
+<span class="sd">        :param value: Dynamic import outcome.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">DynamicModelImportEntryStatus</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_status</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_status</span> <span class="o">=</span> <span class="n">DynamicModelImportEntryStatus</span><span class="o">.</span><span class="n">Skipped</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">optional_field_mask</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the persistent optional-field presence mask.</span>
+
+<span class="sd">        :return: Optional-field presence mask.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span>
+
+    <span class="nd">@optional_field_mask</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">optional_field_mask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Restore the persistent optional-field presence mask.</span>
+
+<span class="sd">        :param value: Optional-field presence mask.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># Only the nine declared bits are meaningful.  Masking corrupt or</span>
+        <span class="c1"># future values keeps the current entity state explicit and bounded.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_optional_field_mask</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mi">511</span></div>
+
+
+<div class="viewcode-block" id="infer_dgs_dynamic_association_role">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association.infer_dgs_dynamic_association_role">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">infer_dgs_dynamic_association_role</span><span class="p">(</span>
+        <span class="n">slot_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">source_element_class</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">slot_filter</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DgsDynamicAssociationRole</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Infer a general composite relation role from exported DGS contracts.</span>
+
+<span class="sd">    The inference deliberately ignores project and object names. PowerFactory</span>
+<span class="sd">    class identities and ``BlkSlot.filtmod`` are stable export contracts that</span>
+<span class="sd">    can be applied to unrelated projects.</span>
+
+<span class="sd">    :param slot_index: Optional pblk/pelm ordinal; absence identifies the root.</span>
+<span class="sd">    :param source_element_class: Referenced pElm PowerFactory class.</span>
+<span class="sd">    :param slot_filter: Raw allowed-class filter from the direct BlkSlot.</span>
+<span class="sd">    :return: Typed logical or physical association role.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">slot_index</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">DgsDynamicAssociationRole</span><span class="o">.</span><span class="n">CompositeController</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">if</span> <span class="n">source_element_class</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">source_class_text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">source_class_text</span> <span class="o">=</span> <span class="n">source_element_class</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">slot_filter</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">slot_filter_text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">slot_filter_text</span> <span class="o">=</span> <span class="n">slot_filter</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="n">contract_text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">source_class_text</span><span class="si">}</span><span class="s2">;</span><span class="si">{</span><span class="n">slot_filter_text</span><span class="si">}</span><span class="s2">&quot;</span>
+
+    <span class="n">measurement_classes</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">([</span>
+        <span class="s2">&quot;StaVmea&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;StaImea&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;StaPqmea&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;StaExtdatmea&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ElmPhi&quot;</span><span class="p">,</span>
+    <span class="p">])</span>
+    <span class="n">measurement_class</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">measurement_match</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">for</span> <span class="n">measurement_class</span> <span class="ow">in</span> <span class="n">measurement_classes</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">measurement_match</span> <span class="ow">and</span> <span class="n">measurement_class</span> <span class="ow">in</span> <span class="n">contract_text</span><span class="p">:</span>
+            <span class="n">measurement_match</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="k">if</span> <span class="s2">&quot;ElmDsl&quot;</span> <span class="ow">in</span> <span class="n">contract_text</span> <span class="ow">or</span> <span class="s2">&quot;ElmComp&quot;</span> <span class="ow">in</span> <span class="n">contract_text</span><span class="p">:</span>
+        <span class="n">role</span><span class="p">:</span> <span class="n">DgsDynamicAssociationRole</span> <span class="o">=</span> <span class="n">DgsDynamicAssociationRole</span><span class="o">.</span><span class="n">ControllerModel</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">measurement_match</span><span class="p">:</span>
+            <span class="n">role</span> <span class="o">=</span> <span class="n">DgsDynamicAssociationRole</span><span class="o">.</span><span class="n">Measurement</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s2">&quot;StaSwitch&quot;</span> <span class="ow">in</span> <span class="n">contract_text</span> <span class="ow">or</span> <span class="s2">&quot;ElmCoup&quot;</span> <span class="ow">in</span> <span class="n">contract_text</span><span class="p">:</span>
+                <span class="n">role</span> <span class="o">=</span> <span class="n">DgsDynamicAssociationRole</span><span class="o">.</span><span class="n">SwitchActuator</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="s2">&quot;ElmValve&quot;</span> <span class="ow">in</span> <span class="n">contract_text</span><span class="p">:</span>
+                    <span class="n">role</span> <span class="o">=</span> <span class="n">DgsDynamicAssociationRole</span><span class="o">.</span><span class="n">ValveActuator</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="s2">&quot;ElmSind&quot;</span> <span class="ow">in</span> <span class="n">contract_text</span> <span class="ow">or</span> <span class="s2">&quot;ElmRes&quot;</span> <span class="ow">in</span> <span class="n">contract_text</span><span class="p">:</span>
+                        <span class="n">role</span> <span class="o">=</span> <span class="n">DgsDynamicAssociationRole</span><span class="o">.</span><span class="n">PassiveActuator</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="p">(</span>
+                                <span class="n">source_class_text</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;Elm&quot;</span><span class="p">)</span>
+                                <span class="ow">or</span> <span class="n">source_class_text</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;Sta&quot;</span><span class="p">)</span>
+                        <span class="p">):</span>
+                            <span class="n">role</span> <span class="o">=</span> <span class="n">DgsDynamicAssociationRole</span><span class="o">.</span><span class="n">PhysicalHost</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">role</span> <span class="o">=</span> <span class="n">DgsDynamicAssociationRole</span><span class="o">.</span><span class="n">Unknown</span>
+    <span class="k">return</span> <span class="n">role</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

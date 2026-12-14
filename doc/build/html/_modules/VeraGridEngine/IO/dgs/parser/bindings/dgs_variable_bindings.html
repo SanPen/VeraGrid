@@ -1,0 +1,1020 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Transient parser-side correspondence between DGS declarations and actual variables.</span>
+
+<span class="sd">Template constructors never receive this context. The parser registers only their</span>
+<span class="sd">public ports; directly translated DSL blocks may additionally register local symbols.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span><span class="p">,</span> <span class="n">auto</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.parser.bindings.dgs_dynamic_connections</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">DgsConnectionIssue</span><span class="p">,</span> <span class="n">DgsDynamicDiagnostic</span><span class="p">,</span> <span class="n">DgsDynamicConnectionGroup</span><span class="p">,</span> <span class="n">DgsDynamicConnectionMap</span><span class="p">,</span> <span class="n">DgsDynamicRelation</span><span class="p">,</span> <span class="n">DgsDynamicVariable</span><span class="p">,</span> <span class="n">DgsRelationKind</span><span class="p">,</span> <span class="n">DgsVariableCategory</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span><span class="p">,</span> <span class="n">rehash_block_tree_var_keyed_dicts</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Var</span>
+
+
+<div class="viewcode-block" id="DgsBindingIssue">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsBindingIssue">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsBindingIssue</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Incomplete correspondence is distinct from ambiguous source topology.&quot;&quot;&quot;</span>
+    <span class="n">UNKNOWN_DECLARATION</span> <span class="o">=</span> <span class="n">auto</span><span class="p">()</span>
+    <span class="n">MISSING_ENDPOINT</span> <span class="o">=</span> <span class="n">auto</span><span class="p">()</span>
+    <span class="n">MULTIPLE_PRODUCERS</span> <span class="o">=</span> <span class="n">auto</span><span class="p">()</span>
+    <span class="n">GROUP_MISMATCH</span> <span class="o">=</span> <span class="n">auto</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="DgsVariableBinding">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBinding">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsVariableBinding</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The concrete object implementing one instance-scoped source declaration.&quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;declaration_index&#39;</span><span class="p">,</span> <span class="s1">&#39;group_index&#39;</span><span class="p">,</span> <span class="s1">&#39;variable&#39;</span><span class="p">,</span> <span class="s1">&#39;owner&#39;</span><span class="p">,</span> <span class="s1">&#39;role&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">declaration_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">group_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">variable</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+                 <span class="n">owner</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="n">DgsVariableCategory</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Retain the actual object rather than a copied variable or mutable UID.</span>
+
+<span class="sd">        :param declaration_index: Variable index in the source map.</span>
+<span class="sd">        :param group_index: Source identity group.</span>
+<span class="sd">        :param variable: Live VeraGrid variable.</span>
+<span class="sd">        :param owner: Block declaring this variable or public interface alias.</span>
+<span class="sd">        :param role: Runtime role at this declaration boundary.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">declaration_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">declaration_index</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">group_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">group_index</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">variable</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">owner</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">owner</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">role</span><span class="p">:</span> <span class="n">DgsVariableCategory</span> <span class="o">=</span> <span class="n">role</span></div>
+
+
+
+<div class="viewcode-block" id="DgsBindingDiagnostic">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsBindingDiagnostic">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsBindingDiagnostic</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A contextual registration problem for review before final assembly.&quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;issue&#39;</span><span class="p">,</span> <span class="s1">&#39;instance_path&#39;</span><span class="p">,</span> <span class="s1">&#39;source_ids&#39;</span><span class="p">,</span> <span class="s1">&#39;message&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">issue</span><span class="p">:</span> <span class="n">DgsBindingIssue</span><span class="p">,</span> <span class="n">instance_path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+                 <span class="n">source_ids</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Keep diagnostics independent of symbolic initialization failures.</span>
+
+<span class="sd">        :param issue: Registration failure category.</span>
+<span class="sd">        :param instance_path: Affected source expansion.</span>
+<span class="sd">        :param source_ids: Related source evidence.</span>
+<span class="sd">        :param message: Human-readable explanation.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">issue</span><span class="p">:</span> <span class="n">DgsBindingIssue</span> <span class="o">=</span> <span class="n">issue</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">instance_path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">instance_path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">source_ids</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">source_ids</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">message</span></div>
+
+
+
+<div class="viewcode-block" id="DgsAuxiliaryVariable">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsAuxiliaryVariable">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsAuxiliaryVariable</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A parser-created helper without an invented source declaration.&quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;variable&#39;</span><span class="p">,</span> <span class="s1">&#39;owner&#39;</span><span class="p">,</span> <span class="s1">&#39;instance_path&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">variable</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span> <span class="n">owner</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="n">instance_path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Retain the construction provenance of an unmapped implementation variable.</span>
+
+<span class="sd">        :param variable: Locally created helper.</span>
+<span class="sd">        :param owner: Its implementing block.</span>
+<span class="sd">        :param instance_path: Source instance being translated.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">variable</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">owner</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">owner</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">instance_path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">instance_path</span></div>
+
+
+
+<div class="viewcode-block" id="DgsVariableBindings">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsVariableBindings</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Correspondence for one parser assembly, never stored on Var or a template.&quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;connection_map&#39;</span><span class="p">,</span> <span class="s1">&#39;factory&#39;</span><span class="p">,</span> <span class="s1">&#39;bindings&#39;</span><span class="p">,</span> <span class="s1">&#39;auxiliary_variables&#39;</span><span class="p">,</span> <span class="s1">&#39;diagnostics&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;_declarations&#39;</span><span class="p">,</span> <span class="s1">&#39;_by_path&#39;</span><span class="p">,</span> <span class="s1">&#39;_reported&#39;</span><span class="p">,</span> <span class="s1">&#39;assembly_path&#39;</span><span class="p">,</span> <span class="s1">&#39;_relations&#39;</span><span class="p">,</span> <span class="s1">&#39;_initialized_declarations&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">connection_map</span><span class="p">:</span> <span class="n">DgsDynamicConnectionMap</span><span class="p">,</span> <span class="n">factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+                 <span class="n">assembly_path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">())</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Index immutable DGS identities once and share the assembly factory.</span>
+
+<span class="sd">        :param connection_map: Source-only reconstruction.</span>
+<span class="sd">        :param factory: Factory used by this parser assembly.</span>
+<span class="sd">        :param assembly_path: Scope whose runtime variables this assembly owns.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="p">:</span> <span class="n">DgsDynamicConnectionMap</span> <span class="o">=</span> <span class="n">connection_map</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">factory</span><span class="p">:</span> <span class="n">VarFactory</span> <span class="o">=</span> <span class="n">factory</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assembly_path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">assembly_path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_relations</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">DgsDynamicRelation</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+            <span class="n">connection_map</span><span class="o">.</span><span class="n">relations</span><span class="p">[</span><span class="n">relation_index</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">relation_index</span> <span class="ow">in</span> <span class="n">connection_map</span><span class="o">.</span><span class="n">relation_indices_under</span><span class="p">(</span><span class="n">assembly_path</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">DgsVariableBinding</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_variables</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">DgsAuxiliaryVariable</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">diagnostics</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DgsBindingDiagnostic</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_declarations</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">DgsVariableCategory</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_by_path</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_initialized_declarations</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_reported</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">DgsBindingIssue</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="n">declaration</span><span class="p">:</span> <span class="n">DgsDynamicVariable</span>
+        <span class="c1"># Only this assembly&#39;s subtree, looked up from the map&#39;s root index.</span>
+        <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">connection_map</span><span class="o">.</span><span class="n">variable_indices_under</span><span class="p">(</span><span class="n">assembly_path</span><span class="p">):</span>
+            <span class="n">declaration</span> <span class="o">=</span> <span class="n">connection_map</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_declarations</span><span class="p">[</span><span class="n">declaration</span><span class="o">.</span><span class="n">instance_path</span><span class="p">,</span> <span class="n">declaration</span><span class="o">.</span><span class="n">category</span><span class="p">,</span> <span class="n">declaration</span><span class="o">.</span><span class="n">position</span><span class="p">]</span> <span class="o">=</span> <span class="n">index</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_by_path</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">declaration</span><span class="o">.</span><span class="n">instance_path</span><span class="p">,</span> <span class="nb">list</span><span class="p">())</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+
+<div class="viewcode-block" id="DgsVariableBindings.report">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings.report">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">issue</span><span class="p">:</span> <span class="n">DgsBindingIssue</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+               <span class="n">source_ids</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Retain one diagnostic per source problem across repeated assembly passes.</span>
+
+<span class="sd">        :param issue: Problem category.</span>
+<span class="sd">        :param path: Instance context.</span>
+<span class="sd">        :param source_ids: DGS provenance.</span>
+<span class="sd">        :param message: Explanation.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">key</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">DgsBindingIssue</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">issue</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">source_ids</span><span class="p">,</span> <span class="n">message</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_reported</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_reported</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">diagnostics</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">DgsBindingDiagnostic</span><span class="p">(</span><span class="n">issue</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">source_ids</span><span class="p">,</span> <span class="n">message</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
+
+
+<div class="viewcode-block" id="DgsVariableBindings.register">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings.register">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">category</span><span class="p">:</span> <span class="n">DgsVariableCategory</span><span class="p">,</span>
+                 <span class="n">position</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">variable</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span> <span class="n">owner</span><span class="p">:</span> <span class="n">Block</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Register a known declaration while its actual variable is available.</span>
+
+<span class="sd">        :param path: Exact source expansion, never a type-name search.</span>
+<span class="sd">        :param category: Source and runtime declaration role.</span>
+<span class="sd">        :param position: Scalar ordinal within the category.</span>
+<span class="sd">        :param variable: Actual created variable.</span>
+<span class="sd">        :param owner: Owning block.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_declarations</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">path</span><span class="p">,</span> <span class="n">category</span><span class="p">,</span> <span class="n">position</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">index</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="n">DgsBindingIssue</span><span class="o">.</span><span class="n">UNKNOWN_DECLARATION</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(),</span>
+                        <span class="sa">f</span><span class="s1">&#39;No source declaration for </span><span class="si">{</span><span class="n">category</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">[</span><span class="si">{</span><span class="n">position</span><span class="si">}</span><span class="s1">]&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">DgsVariableBinding</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">group_by_variable</span><span class="p">[</span><span class="n">index</span><span class="p">],</span>
+                                                      <span class="n">variable</span><span class="p">,</span> <span class="n">owner</span><span class="p">,</span> <span class="n">category</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">factory</span><span class="o">.</span><span class="n">get_vars_dict</span><span class="p">()[</span><span class="n">variable</span><span class="o">.</span><span class="n">non_mutable_uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">variable</span>
+            <span class="n">declaration</span><span class="p">:</span> <span class="n">DgsDynamicVariable</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+            <span class="n">source_identity</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="s2">&quot;DGS&quot;</span><span class="p">,</span>
+                <span class="o">*</span><span class="n">declaration</span><span class="o">.</span><span class="n">instance_path</span><span class="p">,</span>
+                <span class="n">declaration</span><span class="o">.</span><span class="n">definition_id</span><span class="p">,</span>
+                <span class="n">declaration</span><span class="o">.</span><span class="n">category</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                <span class="nb">str</span><span class="p">(</span><span class="n">declaration</span><span class="o">.</span><span class="n">position</span><span class="p">),</span>
+                <span class="n">declaration</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">factory</span><span class="o">.</span><span class="n">register_source_variable</span><span class="p">(</span><span class="n">source_identity</span><span class="p">,</span> <span class="n">variable</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_variables</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">non_mutable_uid</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DgsVariableBindings.register_symbols">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings.register_symbols">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">register_symbols</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">owner</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="n">symbols</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Var</span><span class="p">],</span>
+                         <span class="n">initialized_variables</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Bind the exact local symbol table produced by DSL translation.</span>
+
+<span class="sd">        :param path: Current DGS instance.</span>
+<span class="sd">        :param owner: Newly constructed parser block.</span>
+<span class="sd">        :param symbols: Source declaration names mapped during construction.</span>
+<span class="sd">        :param initialized_variables: Stable identities with explicit pending initial conditions.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">matched</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">symbols</span> <span class="ow">and</span> <span class="n">path</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_by_path</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="n">DgsBindingIssue</span><span class="o">.</span><span class="n">UNKNOWN_DECLARATION</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(),</span>
+                        <span class="s1">&#39;Constructed DSL instance has no declarations in the source map&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="n">declaration</span><span class="p">:</span> <span class="n">DgsDynamicVariable</span>
+        <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_by_path</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">list</span><span class="p">()):</span>
+            <span class="n">declaration</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+            <span class="n">variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">symbols</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">declaration</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">variable</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">declaration</span><span class="o">.</span><span class="n">category</span><span class="p">,</span> <span class="n">declaration</span><span class="o">.</span><span class="n">position</span><span class="p">,</span> <span class="n">variable</span><span class="p">,</span> <span class="n">owner</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">initialized_variables</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">variable</span><span class="o">.</span><span class="n">non_mutable_uid</span> <span class="ow">in</span> <span class="n">initialized_variables</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_initialized_declarations</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="n">matched</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">non_mutable_uid</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="n">variable</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">symbols</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">non_mutable_uid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">matched</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_variables</span><span class="p">[</span><span class="n">variable</span><span class="o">.</span><span class="n">non_mutable_uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">DgsAuxiliaryVariable</span><span class="p">(</span><span class="n">variable</span><span class="p">,</span> <span class="n">owner</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">owner</span><span class="o">.</span><span class="n">diff_vars</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_variables</span><span class="p">[</span><span class="n">variable</span><span class="o">.</span><span class="n">non_mutable_uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">DgsAuxiliaryVariable</span><span class="p">(</span><span class="n">variable</span><span class="p">,</span> <span class="n">owner</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DgsVariableBindings.register_interface">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings.register_interface">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">register_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">owner</span><span class="p">:</span> <span class="n">Block</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Register only a prebuilt block&#39;s public ports in declared scalar order.</span>
+
+<span class="sd">        No child, equation, state or internal parameter of a template is inspected.</span>
+
+<span class="sd">        :param path: Source interface represented by this block.</span>
+<span class="sd">        :param owner: Constructed block with final public port lists.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">category</span><span class="p">:</span> <span class="n">DgsVariableCategory</span>
+        <span class="n">variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">category</span><span class="p">,</span> <span class="n">variables</span> <span class="ow">in</span> <span class="p">((</span><span class="n">DgsVariableCategory</span><span class="o">.</span><span class="n">INPUT</span><span class="p">,</span> <span class="n">owner</span><span class="o">.</span><span class="n">in_vars</span><span class="p">),</span>
+                                    <span class="p">(</span><span class="n">DgsVariableCategory</span><span class="o">.</span><span class="n">OUTPUT</span><span class="p">,</span> <span class="n">owner</span><span class="o">.</span><span class="n">out_vars</span><span class="p">)):</span>
+            <span class="n">position</span><span class="p">:</span> <span class="nb">int</span>
+            <span class="n">variable</span><span class="p">:</span> <span class="n">Var</span>
+            <span class="k">for</span> <span class="n">position</span><span class="p">,</span> <span class="n">variable</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">variables</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">category</span><span class="p">,</span> <span class="n">position</span><span class="p">,</span> <span class="n">variable</span><span class="p">,</span> <span class="n">owner</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DgsVariableBindings.register_slot_aliases">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings.register_slot_aliases">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">register_slot_aliases</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Expose virtual slot declarations through their exact equipment bindings.</span>
+
+<span class="sd">        :param path: Enclosing frame or macro instance.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">relation</span><span class="p">:</span> <span class="n">DgsDynamicRelation</span>
+        <span class="k">for</span> <span class="n">relation</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_relations</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">relation</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">DgsRelationKind</span><span class="o">.</span><span class="n">SLOT</span> <span class="ow">and</span> <span class="n">relation</span><span class="o">.</span><span class="n">instance_path</span><span class="p">[:</span><span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="p">)]</span> <span class="o">==</span> <span class="n">path</span><span class="p">:</span>
+                <span class="n">actual_index</span><span class="p">:</span> <span class="nb">int</span>
+                <span class="n">slot_index</span><span class="p">:</span> <span class="nb">int</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">relation</span><span class="o">.</span><span class="n">left</span><span class="p">]</span><span class="o">.</span><span class="n">category</span> <span class="o">==</span> <span class="n">DgsVariableCategory</span><span class="o">.</span><span class="n">OUTPUT</span><span class="p">:</span>
+                    <span class="n">actual_index</span><span class="p">,</span> <span class="n">slot_index</span> <span class="o">=</span> <span class="n">relation</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">relation</span><span class="o">.</span><span class="n">right</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">actual_index</span><span class="p">,</span> <span class="n">slot_index</span> <span class="o">=</span> <span class="n">relation</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">relation</span><span class="o">.</span><span class="n">left</span>
+                <span class="n">actual</span><span class="p">:</span> <span class="n">DgsVariableBinding</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">actual_index</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">actual</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">declaration</span><span class="p">:</span> <span class="n">DgsDynamicVariable</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">slot_index</span><span class="p">]</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">declaration</span><span class="o">.</span><span class="n">instance_path</span><span class="p">,</span> <span class="n">declaration</span><span class="o">.</span><span class="n">category</span><span class="p">,</span> <span class="n">declaration</span><span class="o">.</span><span class="n">position</span><span class="p">,</span>
+                                  <span class="n">actual</span><span class="o">.</span><span class="n">variable</span><span class="p">,</span> <span class="n">actual</span><span class="o">.</span><span class="n">owner</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span></div>
+
+
+<div class="viewcode-block" id="DgsVariableBindings.replace_owner">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings.replace_owner">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">replace_owner</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">old</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="n">new</span><span class="p">:</span> <span class="n">Block</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Keep bindings attached to the final graphical shell without cloning Vars.</span>
+
+<span class="sd">        :param old: Structural parent replaced during graphical assembly.</span>
+<span class="sd">        :param new: Final view block.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">binding</span><span class="p">:</span> <span class="n">DgsVariableBinding</span>
+        <span class="k">for</span> <span class="n">binding</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">binding</span><span class="o">.</span><span class="n">owner</span> <span class="ow">is</span> <span class="n">old</span><span class="p">:</span>
+                <span class="n">binding</span><span class="o">.</span><span class="n">owner</span> <span class="o">=</span> <span class="n">new</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="n">auxiliary</span><span class="p">:</span> <span class="n">DgsAuxiliaryVariable</span>
+        <span class="k">for</span> <span class="n">auxiliary</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_variables</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">auxiliary</span><span class="o">.</span><span class="n">owner</span> <span class="ow">is</span> <span class="n">old</span><span class="p">:</span>
+                <span class="n">auxiliary</span><span class="o">.</span><span class="n">owner</span> <span class="o">=</span> <span class="n">new</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span></div>
+
+
+<div class="viewcode-block" id="DgsVariableBindings.replace_variables">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings.replace_variables">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">replace_variables</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pairs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Follow explicit parser substitutions to the definitive variable objects.</span>
+
+<span class="sd">        :param pairs: Original and replacement objects from a block substitution.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">replacements</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">old</span><span class="o">.</span><span class="n">non_mutable_uid</span><span class="p">:</span> <span class="n">new</span> <span class="k">for</span> <span class="n">old</span><span class="p">,</span> <span class="n">new</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">}</span>
+        <span class="n">binding</span><span class="p">:</span> <span class="n">DgsVariableBinding</span>
+        <span class="k">for</span> <span class="n">binding</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="n">replacement</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">replacements</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">binding</span><span class="o">.</span><span class="n">variable</span><span class="o">.</span><span class="n">non_mutable_uid</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">replacement</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">binding</span><span class="o">.</span><span class="n">variable</span> <span class="o">=</span> <span class="n">replacement</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">factory</span><span class="o">.</span><span class="n">get_vars_dict</span><span class="p">()[</span><span class="n">replacement</span><span class="o">.</span><span class="n">non_mutable_uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">replacement</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span></div>
+
+
+<div class="viewcode-block" id="DgsVariableBindings.internalize_input">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings.internalize_input">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">internalize_input</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">variable</span><span class="p">:</span> <span class="n">Var</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Record a held setpoint&#39;s runtime role without changing its DGS declaration.</span>
+
+<span class="sd">        :param variable: Input moved to the block&#39;s internal parameter dictionary.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">binding</span><span class="p">:</span> <span class="n">DgsVariableBinding</span>
+        <span class="k">for</span> <span class="n">binding</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">binding</span><span class="o">.</span><span class="n">variable</span> <span class="ow">is</span> <span class="n">variable</span><span class="p">:</span>
+                <span class="n">binding</span><span class="o">.</span><span class="n">role</span> <span class="o">=</span> <span class="n">DgsVariableCategory</span><span class="o">.</span><span class="n">PARAMETER</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span></div>
+
+
+<div class="viewcode-block" id="DgsVariableBindings.register_named_interface">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings.register_named_interface">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">register_named_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">owner</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span>
+                                 <span class="n">signals</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Var</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Bind only native interface declarations using resolved parser aliases.</span>
+
+<span class="sd">        :param path: Exact native equipment instance.</span>
+<span class="sd">        :param owner: Built native block, with internals already connected.</span>
+<span class="sd">        :param signals: Explicit physical interface aliases supplied by the parser.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="n">declaration</span><span class="p">:</span> <span class="n">DgsDynamicVariable</span>
+        <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_by_path</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">list</span><span class="p">()):</span>
+            <span class="n">declaration</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">declaration</span><span class="o">.</span><span class="n">category</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DgsVariableCategory</span><span class="o">.</span><span class="n">INPUT</span><span class="p">,</span> <span class="n">DgsVariableCategory</span><span class="o">.</span><span class="n">OUTPUT</span><span class="p">):</span>
+                <span class="n">variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">signals</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">declaration</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">variable</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">group</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">group_by_variable</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+                    <span class="n">matches</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+                    <span class="n">member</span><span class="p">:</span> <span class="nb">int</span>
+                    <span class="k">for</span> <span class="n">member</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">groups</span><span class="p">[</span><span class="n">group</span><span class="p">]:</span>
+                        <span class="n">label</span><span class="p">:</span> <span class="nb">str</span>
+                        <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">signal_aliases</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">member</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">()):</span>
+                            <span class="n">candidate</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">signals</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                            <span class="k">if</span> <span class="n">candidate</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                                <span class="n">matches</span><span class="p">[</span><span class="n">candidate</span><span class="o">.</span><span class="n">non_mutable_uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">candidate</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="k">pass</span>
+                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                        <span class="n">variable</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">matches</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">if</span> <span class="n">variable</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">declaration</span><span class="o">.</span><span class="n">category</span><span class="p">,</span> <span class="n">declaration</span><span class="o">.</span><span class="n">position</span><span class="p">,</span> <span class="n">variable</span><span class="p">,</span> <span class="n">owner</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span></div>
+
+
+<div class="viewcode-block" id="DgsVariableBindings.connected_input_names">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings.connected_input_names">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">connected_input_names</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return declared inputs reached by a mapped executable signal.</span>
+
+<span class="sd">        :param path: Exact equipment instance behind a concrete slot.</span>
+<span class="sd">        :return: Source input names which must remain public runtime ports.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">names</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_by_path</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">list</span><span class="p">()):</span>
+            <span class="n">declaration</span><span class="p">:</span> <span class="n">DgsDynamicVariable</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+            <span class="n">group</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">group_by_variable</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+            <span class="n">detail</span><span class="p">:</span> <span class="n">DgsDynamicConnectionGroup</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">group_details</span><span class="p">[</span><span class="n">group</span><span class="p">]</span>
+            <span class="c1"># A frame input of the assembled composite has no cable outside it</span>
+            <span class="c1"># in PowerFactory, which runs it at its inc() value. The device</span>
+            <span class="c1"># supplies it only when it is bound to a network quantity (ref).</span>
+            <span class="n">supplied</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">detail</span><span class="o">.</span><span class="n">producer_variables</span><span class="p">)</span>
+            <span class="n">member</span><span class="p">:</span> <span class="nb">int</span>
+            <span class="k">for</span> <span class="n">member</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">groups</span><span class="p">[</span><span class="n">group</span><span class="p">]:</span>
+                <span class="n">member_declaration</span><span class="p">:</span> <span class="n">DgsDynamicVariable</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">member</span><span class="p">]</span>
+                <span class="n">frame_binding</span><span class="p">:</span> <span class="n">DgsVariableBinding</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">member</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="k">if</span> <span class="p">(</span><span class="n">member_declaration</span><span class="o">.</span><span class="n">category</span> <span class="o">==</span> <span class="n">DgsVariableCategory</span><span class="o">.</span><span class="n">INPUT</span>
+                        <span class="ow">and</span> <span class="n">member_declaration</span><span class="o">.</span><span class="n">instance_path</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">assembly_path</span>
+                        <span class="ow">and</span> <span class="n">frame_binding</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">frame_binding</span><span class="o">.</span><span class="n">variable</span><span class="o">.</span><span class="n">ref</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">):</span>
+                    <span class="n">supplied</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="c1"># Empty optional slots have no executable producer. A cable from</span>
+            <span class="c1"># such a placeholder must not prevent the receiving controller&#39;s</span>
+            <span class="c1"># exported inc() value from becoming a held startup default.</span>
+            <span class="c1"># Broken references are tracked separately as unresolved inputs.</span>
+            <span class="k">if</span> <span class="n">declaration</span><span class="o">.</span><span class="n">category</span> <span class="o">==</span> <span class="n">DgsVariableCategory</span><span class="o">.</span><span class="n">INPUT</span> <span class="ow">and</span> <span class="n">supplied</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">relations</span><span class="p">[</span><span class="n">edge</span><span class="p">]</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DgsRelationKind</span><span class="o">.</span><span class="n">CABLE</span><span class="p">,</span> <span class="n">DgsRelationKind</span><span class="o">.</span><span class="n">ROUTE</span><span class="p">,</span> <span class="n">DgsRelationKind</span><span class="o">.</span><span class="n">SIGNAL_ALIAS</span><span class="p">)</span>
+                    <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">group_details</span><span class="p">[</span><span class="n">group</span><span class="p">]</span><span class="o">.</span><span class="n">connection_indices</span><span class="p">):</span>
+                <span class="n">names</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">declaration</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">names</span></div>
+
+
+<div class="viewcode-block" id="DgsVariableBindings.uncabled_output_uids">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings.uncabled_output_uids">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">uncabled_output_uids</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">native_inputs_read</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the variables of slot outputs that no model input reads in PowerFactory.</span>
+
+<span class="sd">        An identity group joins an output with every input its cables, routes</span>
+<span class="sd">        and signal aliases reach, through all the frames in between. Only some</span>
+<span class="sd">        of those inputs read the value:</span>
+
+<span class="sd">        - an input nested inside the producing instance reads it within that</span>
+<span class="sd">          block, not through a cable to its port;</span>
+<span class="sd">        - a slot declaration only names the signal: when the model filling the</span>
+<span class="sd">          slot declares the input, that model input is in the group as well,</span>
+<span class="sd">          and when it does not (or the slot is empty), nothing reads the cable;</span>
+<span class="sd">        - a native equipment input reads it only if the equipment implements</span>
+<span class="sd">          that input, which ``native_inputs_read`` states.</span>
+
+<span class="sd">        An output of the assembled frame itself is the device interface and</span>
+<span class="sd">        always counts as read.</span>
+
+<span class="sd">        :param native_inputs_read: Whether a native equipment input counts as a reader.</span>
+<span class="sd">        :return: Effective UIDs of the bound variables of the unread outputs.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># The interface paths of the slots and of the native equipment.</span>
+        <span class="n">slot_paths</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">key</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">slot_signals</span><span class="p">)</span>
+        <span class="n">native_paths</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span>
+            <span class="n">native</span><span class="o">.</span><span class="n">instance_path</span> <span class="k">for</span> <span class="n">native</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">native_bindings</span><span class="p">)</span>
+        <span class="n">uids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">binding</span><span class="p">:</span> <span class="n">DgsVariableBinding</span>
+        <span class="k">for</span> <span class="n">binding</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="n">declaration</span><span class="p">:</span> <span class="n">DgsDynamicVariable</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">binding</span><span class="o">.</span><span class="n">declaration_index</span><span class="p">]</span>
+            <span class="c1"># Only outputs of instances below the assembled frame are candidates:</span>
+            <span class="c1"># the frame outputs are the device interface.</span>
+            <span class="n">is_slot_output</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span><span class="n">declaration</span><span class="o">.</span><span class="n">category</span> <span class="o">==</span> <span class="n">DgsVariableCategory</span><span class="o">.</span><span class="n">OUTPUT</span>
+                                    <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">declaration</span><span class="o">.</span><span class="n">instance_path</span><span class="p">)</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">assembly_path</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">is_slot_output</span><span class="p">:</span>
+                <span class="n">detail</span><span class="p">:</span> <span class="n">DgsDynamicConnectionGroup</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">group_details</span><span class="p">[</span><span class="n">binding</span><span class="o">.</span><span class="n">group_index</span><span class="p">]</span>
+                <span class="n">reaches_frame</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">member</span><span class="p">]</span><span class="o">.</span><span class="n">category</span> <span class="o">==</span> <span class="n">DgsVariableCategory</span><span class="o">.</span><span class="n">OUTPUT</span>
+                    <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">member</span><span class="p">]</span><span class="o">.</span><span class="n">instance_path</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">assembly_path</span><span class="p">)</span>
+                    <span class="k">for</span> <span class="n">member</span> <span class="ow">in</span> <span class="n">detail</span><span class="o">.</span><span class="n">members</span><span class="p">)</span>
+                <span class="n">own_path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">declaration</span><span class="o">.</span><span class="n">instance_path</span>
+                <span class="n">is_read</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="n">member</span><span class="p">:</span> <span class="nb">int</span>
+                <span class="k">for</span> <span class="n">member</span> <span class="ow">in</span> <span class="n">detail</span><span class="o">.</span><span class="n">input_variables</span><span class="p">:</span>
+                    <span class="n">reader_path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">member</span><span class="p">]</span><span class="o">.</span><span class="n">instance_path</span>
+                    <span class="n">is_nested</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">reader_path</span><span class="p">)</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">own_path</span><span class="p">)</span> <span class="ow">and</span> <span class="n">reader_path</span><span class="p">[:</span><span class="nb">len</span><span class="p">(</span><span class="n">own_path</span><span class="p">)]</span> <span class="o">==</span> <span class="n">own_path</span>
+                    <span class="n">is_native</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">reader_path</span> <span class="ow">in</span> <span class="n">native_paths</span>
+                    <span class="k">if</span> <span class="n">is_nested</span> <span class="ow">or</span> <span class="n">reader_path</span> <span class="ow">in</span> <span class="n">slot_paths</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="k">elif</span> <span class="n">is_native</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">native_inputs_read</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">is_read</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">is_read</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">reaches_frame</span><span class="p">:</span>
+                    <span class="n">uids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">binding</span><span class="o">.</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">uids</span></div>
+
+
+<div class="viewcode-block" id="DgsVariableBindings.unbound_native_output_uids">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings.unbound_native_output_uids">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">unbound_native_output_uids</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the outputs of built native equipment that PowerFactory does not declare.</span>
+
+<span class="sd">        The native adapters expose more outputs than the PowerFactory</span>
+<span class="sd">        equipment (terminal power, voltage and current, observers), so a</span>
+<span class="sd">        controller could read them under a supported label. An output bound</span>
+<span class="sd">        to no DGS declaration has no cable in the source diagram.</span>
+
+<span class="sd">        :return: Effective UIDs of the native equipment outputs bound to no declaration.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">native_paths</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span>
+            <span class="n">native</span><span class="o">.</span><span class="n">instance_path</span> <span class="k">for</span> <span class="n">native</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">native_bindings</span><span class="p">)</span>
+        <span class="c1"># The built native blocks, and every variable bound to a declaration.</span>
+        <span class="n">owners</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Block</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="n">bound_uids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">binding</span><span class="p">:</span> <span class="n">DgsVariableBinding</span>
+        <span class="k">for</span> <span class="n">binding</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="n">bound_uids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">binding</span><span class="o">.</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+            <span class="n">declaration</span><span class="p">:</span> <span class="n">DgsDynamicVariable</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">binding</span><span class="o">.</span><span class="n">declaration_index</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">declaration</span><span class="o">.</span><span class="n">instance_path</span> <span class="ow">in</span> <span class="n">native_paths</span><span class="p">:</span>
+                <span class="n">owners</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="n">binding</span><span class="o">.</span><span class="n">owner</span><span class="p">)]</span> <span class="o">=</span> <span class="n">binding</span><span class="o">.</span><span class="n">owner</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="n">uids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">owner</span><span class="p">:</span> <span class="n">Block</span>
+        <span class="k">for</span> <span class="n">owner</span> <span class="ow">in</span> <span class="n">owners</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="n">variable</span><span class="p">:</span> <span class="n">Var</span>
+            <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">owner</span><span class="o">.</span><span class="n">out_vars</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">uid</span> <span class="ow">in</span> <span class="n">bound_uids</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">uids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">uids</span></div>
+
+
+<div class="viewcode-block" id="DgsVariableBindings.reference_alias_pairs">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings.reference_alias_pairs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reference_alias_pairs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">child_path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+                              <span class="n">kind</span><span class="p">:</span> <span class="n">DgsRelationKind</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Project mapped aliases for construction-time initialization checks.</span>
+
+<span class="sd">        :param child_path: Exact occurrence of the referenced child.</span>
+<span class="sd">        :param kind: State or internal association to inspect.</span>
+<span class="sd">        :return: Source names, without reinterpreting the exported alias list.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">pairs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">relation</span><span class="p">:</span> <span class="n">DgsDynamicRelation</span>
+        <span class="k">for</span> <span class="n">relation</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_relations</span><span class="p">:</span>
+            <span class="n">child</span><span class="p">:</span> <span class="n">DgsDynamicVariable</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">relation</span><span class="o">.</span><span class="n">left</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">relation</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">kind</span> <span class="ow">and</span> <span class="n">child</span><span class="o">.</span><span class="n">instance_path</span> <span class="o">==</span> <span class="n">child_path</span><span class="p">:</span>
+                <span class="n">parent</span><span class="p">:</span> <span class="n">DgsDynamicVariable</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">relation</span><span class="o">.</span><span class="n">right</span><span class="p">]</span>
+                <span class="n">pairs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">child</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">parent</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DgsVariableBindings.validate_source_connections">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings.validate_source_connections">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate_source_connections</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Reject invalid executable source topology before constructing aliases.</span>
+
+<span class="sd">        :param path: Current source assembly and its descendants.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">diagnostic</span><span class="p">:</span> <span class="n">DgsDynamicDiagnostic</span>
+        <span class="k">for</span> <span class="n">diagnostic</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">diagnostics</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">diagnostic</span><span class="o">.</span><span class="n">instance_path</span> <span class="o">==</span> <span class="n">path</span> <span class="ow">and</span> <span class="n">diagnostic</span><span class="o">.</span><span class="n">issue</span> <span class="ow">in</span> <span class="p">(</span>
+                    <span class="n">DgsConnectionIssue</span><span class="o">.</span><span class="n">INVALID_PORT</span><span class="p">,</span> <span class="n">DgsConnectionIssue</span><span class="o">.</span><span class="n">INVALID_PORT_WIDTH</span><span class="p">,</span>
+                    <span class="n">DgsConnectionIssue</span><span class="o">.</span><span class="n">MISSING_PRODUCER</span><span class="p">,</span> <span class="n">DgsConnectionIssue</span><span class="o">.</span><span class="n">DUPLICATE_CABLE</span><span class="p">,</span>
+                    <span class="n">DgsConnectionIssue</span><span class="o">.</span><span class="n">AMBIGUOUS_FALLBACK</span><span class="p">,</span> <span class="n">DgsConnectionIssue</span><span class="o">.</span><span class="n">RECURSIVE_INSTANCE</span><span class="p">,</span>
+                    <span class="n">DgsConnectionIssue</span><span class="o">.</span><span class="n">INVALID_REFERENCE_ALIAS</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">diagnostic</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span></div>
+
+
+<div class="viewcode-block" id="DgsVariableBindings.mapped_connections">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings.mapped_connections">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">mapped_connections</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">include_aliases</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+                           <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">DgsVariableBinding</span><span class="p">,</span> <span class="n">DgsVariableBinding</span><span class="p">,</span> <span class="n">DgsRelationKind</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Project authoritative mapped edges onto registered runtime variables.</span>
+
+<span class="sd">        :param path: Current assembly and descendants.</span>
+<span class="sd">        :param include_aliases: Include state and internal alias associations.</span>
+<span class="sd">        :return: Oriented source and target bindings with their source relation kind.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_slot_aliases</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="n">connections</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">DgsVariableBinding</span><span class="p">,</span> <span class="n">DgsVariableBinding</span><span class="p">,</span> <span class="n">DgsRelationKind</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">relation</span><span class="p">:</span> <span class="n">DgsDynamicRelation</span>
+        <span class="k">for</span> <span class="n">relation</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_relations</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">relation</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DgsRelationKind</span><span class="o">.</span><span class="n">DEPENDENCY</span><span class="p">,</span> <span class="n">DgsRelationKind</span><span class="o">.</span><span class="n">FRAME_SIGNAL_ALIAS</span><span class="p">)</span>
+                    <span class="ow">or</span> <span class="n">relation</span><span class="o">.</span><span class="n">instance_path</span><span class="p">[:</span><span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="p">)]</span> <span class="o">!=</span> <span class="n">path</span>
+                    <span class="ow">or</span> <span class="p">(</span><span class="ow">not</span> <span class="n">include_aliases</span> <span class="ow">and</span> <span class="n">relation</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DgsRelationKind</span><span class="o">.</span><span class="n">STATE_ALIAS</span><span class="p">,</span> <span class="n">DgsRelationKind</span><span class="o">.</span><span class="n">INTERNAL_ALIAS</span><span class="p">))):</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">first</span><span class="p">:</span> <span class="n">DgsVariableBinding</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">relation</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="n">second</span><span class="p">:</span> <span class="n">DgsVariableBinding</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">relation</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="n">group_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">group_by_variable</span><span class="p">[</span><span class="n">relation</span><span class="o">.</span><span class="n">left</span><span class="p">]</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">group_details</span><span class="p">[</span><span class="n">group_index</span><span class="p">]</span><span class="o">.</span><span class="n">producer_variables</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="n">DgsBindingIssue</span><span class="o">.</span><span class="n">MULTIPLE_PRODUCERS</span><span class="p">,</span> <span class="n">relation</span><span class="o">.</span><span class="n">instance_path</span><span class="p">,</span>
+                                <span class="n">relation</span><span class="o">.</span><span class="n">source_ids</span><span class="p">,</span> <span class="s1">&#39;Conflicting source producers; no connection applied&#39;</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">first</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">second</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">source</span><span class="p">:</span> <span class="n">DgsVariableBinding</span>
+                    <span class="n">target</span><span class="p">:</span> <span class="n">DgsVariableBinding</span>
+                    <span class="k">if</span> <span class="n">relation</span><span class="o">.</span><span class="n">source</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">source</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="n">first</span><span class="p">,</span> <span class="n">second</span>
+                    <span class="k">elif</span> <span class="n">relation</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DgsRelationKind</span><span class="o">.</span><span class="n">STATE_ALIAS</span><span class="p">,</span> <span class="n">DgsRelationKind</span><span class="o">.</span><span class="n">INTERNAL_ALIAS</span><span class="p">):</span>
+                        <span class="n">source</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="n">first</span><span class="p">,</span> <span class="n">second</span>
+                    <span class="k">elif</span> <span class="n">first</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="n">DgsVariableCategory</span><span class="o">.</span><span class="n">STATE</span><span class="p">:</span>
+                        <span class="n">source</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="n">first</span><span class="p">,</span> <span class="n">second</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">source</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="n">second</span><span class="p">,</span> <span class="n">first</span>
+                    <span class="n">connections</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">relation</span><span class="o">.</span><span class="n">kind</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">connections</span></div>
+
+
+<div class="viewcode-block" id="DgsVariableBindings.apply_connections">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings.apply_connections">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">apply_connections</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">include_aliases</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Apply mapped identity evidence through the ordinary factory graph.</span>
+
+<span class="sd">        Unregistered or ambiguous groups remain available for diagnostics. Existing</span>
+<span class="sd">        equal identities are left untouched, preserving public macro labels and</span>
+<span class="sd">        connections already established inside constructed templates.</span>
+
+<span class="sd">        :param path: Limit application to this source assembly and descendants.</span>
+<span class="sd">        :param include_aliases: Apply state and internal aliases after initialization validation.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">validate_source_connections</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="n">source</span><span class="p">:</span> <span class="n">DgsVariableBinding</span>
+        <span class="n">target</span><span class="p">:</span> <span class="n">DgsVariableBinding</span>
+        <span class="n">kind</span><span class="p">:</span> <span class="n">DgsRelationKind</span>
+        <span class="k">for</span> <span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">kind</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">mapped_connections</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">include_aliases</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">source</span><span class="o">.</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span> <span class="o">!=</span> <span class="n">target</span><span class="o">.</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">factory</span><span class="o">.</span><span class="n">add_connection</span><span class="p">(</span><span class="n">var_to_subs</span><span class="o">=</span><span class="n">target</span><span class="o">.</span><span class="n">variable</span><span class="p">,</span> <span class="n">incoming_var</span><span class="o">=</span><span class="n">source</span><span class="o">.</span><span class="n">variable</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DgsRelationKind</span><span class="o">.</span><span class="n">CABLE</span><span class="p">,</span> <span class="n">DgsRelationKind</span><span class="o">.</span><span class="n">ROUTE</span><span class="p">,</span> <span class="n">DgsRelationKind</span><span class="o">.</span><span class="n">SIGNAL_ALIAS</span><span class="p">,</span>
+                            <span class="n">DgsRelationKind</span><span class="o">.</span><span class="n">INTERNAL_SIGNAL</span><span class="p">,</span> <span class="n">DgsRelationKind</span><span class="o">.</span><span class="n">DISCONNECTED_INPUT</span><span class="p">):</span>
+                    <span class="n">target</span><span class="o">.</span><span class="n">owner</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">variable</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                    <span class="n">target</span><span class="o">.</span><span class="n">owner</span><span class="o">.</span><span class="n">connect</span><span class="p">([</span><span class="n">target</span><span class="o">.</span><span class="n">variable</span><span class="p">],</span> <span class="p">[</span><span class="n">source</span><span class="o">.</span><span class="n">variable</span><span class="p">])</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">replace_variables</span><span class="p">(</span><span class="nb">list</span><span class="p">(((</span><span class="n">target</span><span class="o">.</span><span class="n">variable</span><span class="p">,</span> <span class="n">source</span><span class="o">.</span><span class="n">variable</span><span class="p">),)))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">connect_frame_signals</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="c1"># Formula leaves may already own parameter dictionaries. Pending inc()</span>
+        <span class="c1"># conditions are still lists and are materialized by their existing owner.</span>
+        <span class="n">owners</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Block</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="nb">id</span><span class="p">(</span><span class="n">binding</span><span class="o">.</span><span class="n">owner</span><span class="p">):</span> <span class="n">binding</span><span class="o">.</span><span class="n">owner</span> <span class="k">for</span> <span class="n">binding</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">values</span><span class="p">()}</span>
+        <span class="n">owner</span><span class="p">:</span> <span class="n">Block</span>
+        <span class="k">for</span> <span class="n">owner</span> <span class="ow">in</span> <span class="n">owners</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="n">rehash_block_tree_var_keyed_dicts</span><span class="p">(</span><span class="n">owner</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DgsVariableBindings.connect_frame_signals">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings.connect_frame_signals">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">connect_frame_signals</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Keep frame declarations executable without inventing a producer or value.</span>
+
+<span class="sd">        A real producer is authoritative when one exists. If no concrete</span>
+<span class="sd">        producer is available, an explicitly initialized receiving input can</span>
+<span class="sd">        own its exported held default. A frame-local initial condition without</span>
+<span class="sd">        such an input retains its algebraic identity.</span>
+
+<span class="sd">        :param path: Assembly whose frame aliases are being resolved.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">processed</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">owners</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Block</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="n">relation</span><span class="p">:</span> <span class="n">DgsDynamicRelation</span>
+        <span class="k">for</span> <span class="n">relation</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_relations</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">relation</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">DgsRelationKind</span><span class="o">.</span><span class="n">FRAME_SIGNAL_ALIAS</span> <span class="ow">and</span> <span class="n">relation</span><span class="o">.</span><span class="n">instance_path</span><span class="p">[:</span><span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="p">)]</span> <span class="o">==</span> <span class="n">path</span><span class="p">:</span>
+                <span class="n">group_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">group_by_variable</span><span class="p">[</span><span class="n">relation</span><span class="o">.</span><span class="n">left</span><span class="p">]</span>
+                <span class="n">producers</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">group_details</span><span class="p">[</span><span class="n">group_index</span><span class="p">]</span><span class="o">.</span><span class="n">producer_variables</span>
+                <span class="n">source</span><span class="p">:</span> <span class="n">DgsVariableBinding</span> <span class="o">|</span> <span class="kc">None</span>
+                <span class="n">has_initial_condition</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span><span class="n">index</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_initialized_declarations</span>
+                    <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">groups</span><span class="p">[</span><span class="n">group_index</span><span class="p">])</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">producers</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="n">source</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">producers</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="kc">None</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">source</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">has_initial_condition</span><span class="p">:</span>
+                        <span class="c1"># A native slot declaration is not an executable</span>
+                        <span class="c1"># producer until its physical block is materialized.</span>
+                        <span class="n">source</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">relation</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">elif</span> <span class="ow">not</span> <span class="n">producers</span> <span class="ow">and</span> <span class="n">has_initial_condition</span><span class="p">:</span>
+                    <span class="c1"># An empty optional slot cannot supply an equation. Prefer</span>
+                    <span class="c1"># the initialized receiving parameter over a free frame</span>
+                    <span class="c1"># unknown; its exported value remains authoritative.</span>
+                    <span class="n">held_sources</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">DgsVariableBinding</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+                    <span class="n">member_index</span><span class="p">:</span> <span class="nb">int</span>
+                    <span class="k">for</span> <span class="n">member_index</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">groups</span><span class="p">[</span><span class="n">group_index</span><span class="p">]:</span>
+                        <span class="n">held_binding</span><span class="p">:</span> <span class="n">DgsVariableBinding</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">member_index</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">held_binding</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">held_binding</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="n">DgsVariableCategory</span><span class="o">.</span><span class="n">PARAMETER</span><span class="p">:</span>
+                            <span class="n">held_sources</span><span class="p">[</span><span class="n">held_binding</span><span class="o">.</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">held_binding</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">held_sources</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                        <span class="n">source</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">held_sources</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">source</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">relation</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">source</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="k">if</span> <span class="n">source</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">group_index</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">processed</span><span class="p">:</span>
+                    <span class="n">processed</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">group_index</span><span class="p">)</span>
+                    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+                    <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">groups</span><span class="p">[</span><span class="n">group_index</span><span class="p">]:</span>
+                        <span class="n">target</span><span class="p">:</span> <span class="n">DgsVariableBinding</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">target</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="n">owners</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">owner</span><span class="p">)]</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">owner</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                        <span class="k">if</span> <span class="n">target</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">target</span><span class="o">.</span><span class="n">variable</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">source</span><span class="o">.</span><span class="n">variable</span><span class="p">:</span>
+                            <span class="c1"># Keep the edge even when UIDs already match: the</span>
+                            <span class="c1"># device duplicator replays it for distinct objects.</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">factory</span><span class="o">.</span><span class="n">add_connection</span><span class="p">(</span><span class="n">var_to_subs</span><span class="o">=</span><span class="n">target</span><span class="o">.</span><span class="n">variable</span><span class="p">,</span> <span class="n">incoming_var</span><span class="o">=</span><span class="n">source</span><span class="o">.</span><span class="n">variable</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                    <span class="k">if</span> <span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="n">DgsVariableCategory</span><span class="o">.</span><span class="n">PARAMETER</span> <span class="ow">or</span>
+                            <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">producers</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">producers</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="n">source</span><span class="p">)):</span>
+                        <span class="n">frame_binding</span><span class="p">:</span> <span class="n">DgsVariableBinding</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">relation</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">frame_binding</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">frame_binding</span><span class="o">.</span><span class="n">owner</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">source</span><span class="o">.</span><span class="n">owner</span><span class="p">:</span>
+                            <span class="c1"># The frame is an alias, not a second equation owner</span>
+                            <span class="c1"># once a real native/controller producer exists.</span>
+                            <span class="n">frame_binding</span><span class="o">.</span><span class="n">owner</span><span class="o">.</span><span class="n">algebraic_vars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">variable</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">frame_binding</span><span class="o">.</span><span class="n">owner</span><span class="o">.</span><span class="n">algebraic_vars</span>
+                                <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">uid</span> <span class="o">!=</span> <span class="n">source</span><span class="o">.</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="n">owner</span><span class="p">:</span> <span class="n">Block</span>
+        <span class="k">for</span> <span class="n">owner</span> <span class="ow">in</span> <span class="n">owners</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="n">rehash_block_tree_var_keyed_dicts</span><span class="p">(</span><span class="n">owner</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DgsVariableBindings.validate">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.DgsVariableBindings.validate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">DgsBindingDiagnostic</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Report unresolved executable relation endpoints without inventing Vars.</span>
+
+<span class="sd">        :param path: Current assembly root.</span>
+<span class="sd">        :return: Current accumulated diagnostics.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">current_missing</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">DgsBindingIssue</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">relation</span><span class="p">:</span> <span class="n">DgsDynamicRelation</span>
+        <span class="n">declaration</span><span class="p">:</span> <span class="n">DgsDynamicVariable</span>
+        <span class="k">for</span> <span class="n">relation</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_relations</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">relation</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">DgsRelationKind</span><span class="o">.</span><span class="n">DEPENDENCY</span> <span class="ow">or</span> <span class="n">relation</span><span class="o">.</span><span class="n">instance_path</span><span class="p">[:</span><span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="p">)]</span> <span class="o">!=</span> <span class="n">path</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+                <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="p">(</span><span class="n">relation</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">relation</span><span class="o">.</span><span class="n">right</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">index</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="p">:</span>
+                        <span class="n">declaration</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+                        <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;No runtime variable for </span><span class="si">{</span><span class="n">declaration</span><span class="o">.</span><span class="n">category</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="n">declaration</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&#39;</span>
+                        <span class="n">current_missing</span><span class="o">.</span><span class="n">add</span><span class="p">((</span><span class="n">DgsBindingIssue</span><span class="o">.</span><span class="n">MISSING_ENDPOINT</span><span class="p">,</span> <span class="n">declaration</span><span class="o">.</span><span class="n">instance_path</span><span class="p">,</span>
+                                             <span class="n">relation</span><span class="o">.</span><span class="n">source_ids</span><span class="p">,</span> <span class="n">message</span><span class="p">))</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="n">DgsBindingIssue</span><span class="o">.</span><span class="n">MISSING_ENDPOINT</span><span class="p">,</span> <span class="n">declaration</span><span class="o">.</span><span class="n">instance_path</span><span class="p">,</span>
+                                    <span class="n">relation</span><span class="o">.</span><span class="n">source_ids</span><span class="p">,</span> <span class="n">message</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+        <span class="c1"># Native interfaces can arrive after controller assembly. A previously</span>
+        <span class="c1"># missing endpoint must stop being reported once its actual Var exists.</span>
+        <span class="n">retained</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DgsBindingDiagnostic</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">diagnostic</span><span class="p">:</span> <span class="n">DgsBindingDiagnostic</span>
+        <span class="k">for</span> <span class="n">diagnostic</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">diagnostics</span><span class="p">:</span>
+            <span class="n">key</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">DgsBindingIssue</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">diagnostic</span><span class="o">.</span><span class="n">issue</span><span class="p">,</span> <span class="n">diagnostic</span><span class="o">.</span><span class="n">instance_path</span><span class="p">,</span> <span class="n">diagnostic</span><span class="o">.</span><span class="n">source_ids</span><span class="p">,</span> <span class="n">diagnostic</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">diagnostic</span><span class="o">.</span><span class="n">issue</span> <span class="o">==</span> <span class="n">DgsBindingIssue</span><span class="o">.</span><span class="n">MISSING_ENDPOINT</span>
+                    <span class="ow">and</span> <span class="n">diagnostic</span><span class="o">.</span><span class="n">instance_path</span><span class="p">[:</span><span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="p">)]</span> <span class="o">==</span> <span class="n">path</span> <span class="ow">and</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">current_missing</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_reported</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">retained</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">diagnostic</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">diagnostics</span> <span class="o">=</span> <span class="n">retained</span>
+        <span class="n">runtime_identities</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="n">binding</span><span class="p">:</span> <span class="n">DgsVariableBinding</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">binding</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">declaration</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">declaration</span><span class="o">.</span><span class="n">instance_path</span><span class="p">[:</span><span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="p">)]</span> <span class="o">==</span> <span class="n">path</span><span class="p">:</span>
+                <span class="n">runtime_identities</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">binding</span><span class="o">.</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="nb">list</span><span class="p">())</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="n">indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">indices</span> <span class="ow">in</span> <span class="n">runtime_identities</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="n">groups</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">group_by_variable</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">indices</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">groups</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="n">DgsBindingIssue</span><span class="o">.</span><span class="n">GROUP_MISMATCH</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span>
+                    <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">connection_map</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">definition_id</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">indices</span><span class="p">))),</span>
+                    <span class="sa">f</span><span class="s1">&#39;One runtime identity belongs to distinct source groups: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">groups</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">diagnostics</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="remove_uncabled_slot_outputs">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_variable_bindings.remove_uncabled_slot_outputs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_uncabled_slot_outputs</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="n">bindings</span><span class="p">:</span> <span class="n">DgsVariableBindings</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Stop exposing as ports the slot outputs that PowerFactory leaves without a cable.</span>
+
+<span class="sd">    The editor draws one port per output, so an output that nothing reads in</span>
+<span class="sd">    the source diagram is drawn unconnected. The variable is not removed: it</span>
+<span class="sd">    stays an internal variable of the block that computes it, so it can still</span>
+<span class="sd">    be plotted, and the blocks inside that block keep reading it. An output</span>
+<span class="sd">    that a block outside it reads, or that the model maps to the network,</span>
+<span class="sd">    keeps its port.</span>
+
+<span class="sd">    :param model: Final device model, with its controllers and equipment.</span>
+<span class="sd">    :param bindings: Correspondence of the DGS declarations of this model.</span>
+<span class="sd">    :param logger: Receives the outputs that only a native equipment input reads in PowerFactory.</span>
+<span class="sd">    :return: Number of output ports removed.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># A native equipment input the built equipment does not implement reads</span>
+    <span class="c1"># nothing; one it implements is caught below, as a reader in the model.</span>
+    <span class="n">candidates</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">bindings</span><span class="o">.</span><span class="n">uncabled_output_uids</span><span class="p">(</span><span class="n">native_inputs_read</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">natively_read</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">candidates</span> <span class="o">-</span> <span class="n">bindings</span><span class="o">.</span><span class="n">uncabled_output_uids</span><span class="p">(</span><span class="n">native_inputs_read</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># The extra outputs of the native adapters are dropped by the same rule:</span>
+    <span class="c1"># only when nothing outside the equipment reads them.</span>
+    <span class="n">candidates</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">bindings</span><span class="o">.</span><span class="n">unbound_native_output_uids</span><span class="p">())</span>
+    <span class="n">removed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Count the readers of each candidate in the whole model, and keep only</span>
+        <span class="c1"># the candidates some block owns as a state, an algebraic variable or a</span>
+        <span class="c1"># parameter (a port-only alias would be lost).</span>
+        <span class="n">read_count</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="n">owned_uids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">block</span><span class="p">:</span> <span class="n">Block</span>
+        <span class="n">variable</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="n">all_blocks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Block</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">all_blocks</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">uid</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">:</span>
+                    <span class="n">read_count</span><span class="p">[</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">read_count</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">:</span>
+                <span class="n">owned_uids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">:</span>
+                <span class="n">owned_uids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">parameters</span><span class="p">:</span>
+                <span class="n">owned_uids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+        <span class="n">mapped_uids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span>
+            <span class="n">variable</span><span class="o">.</span><span class="n">uid</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">external_mapping</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="n">variable</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">removable</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span>
+            <span class="n">uid</span> <span class="k">for</span> <span class="n">uid</span> <span class="ow">in</span> <span class="n">candidates</span> <span class="k">if</span> <span class="n">uid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">mapped_uids</span> <span class="ow">and</span> <span class="n">uid</span> <span class="ow">in</span> <span class="n">owned_uids</span><span class="p">)</span>
+
+        <span class="c1"># The root keeps its interface: only the ports drawn inside it change.</span>
+        <span class="c1"># A block drops a candidate port when every reader of it is inside the</span>
+        <span class="c1"># block itself, so no cable leaves the port.</span>
+        <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">all_blocks</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">block</span> <span class="ow">is</span> <span class="n">model</span> <span class="ow">or</span> <span class="n">removable</span><span class="o">.</span><span class="n">isdisjoint</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">):</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">inner_count</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+                <span class="n">inner</span><span class="p">:</span> <span class="n">Block</span>
+                <span class="k">for</span> <span class="n">inner</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">():</span>
+                    <span class="k">if</span> <span class="n">inner</span> <span class="ow">is</span> <span class="n">block</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">inner</span><span class="o">.</span><span class="n">in_vars</span><span class="p">:</span>
+                            <span class="n">inner_count</span><span class="p">[</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">inner_count</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+                <span class="n">retained</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span>
+                    <span class="n">variable</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">out_vars</span>
+                    <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">uid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">removable</span>
+                    <span class="ow">or</span> <span class="n">read_count</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">!=</span> <span class="n">inner_count</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+                <span class="n">retained_uids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">retained</span><span class="p">)</span>
+                <span class="n">dropped</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span>
+                    <span class="n">variable</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">out_vars</span> <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">uid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">retained_uids</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">dropped</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">uid</span> <span class="ow">in</span> <span class="n">natively_read</span><span class="p">:</span>
+                        <span class="c1"># PowerFactory cables this output to native equipment</span>
+                        <span class="c1"># that the built model does not drive from it.</span>
+                        <span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="s2">&quot;DGS output read only by an unimplemented native input&quot;</span><span class="p">,</span>
+                                        <span class="n">device</span><span class="o">=</span><span class="n">block</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="n">removed</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">dropped</span><span class="p">)</span>
+                <span class="n">block</span><span class="o">.</span><span class="n">out_vars</span> <span class="o">=</span> <span class="n">retained</span>
+    <span class="k">return</span> <span class="n">removed</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

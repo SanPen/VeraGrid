@@ -1,0 +1,1182 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.manufacturer_native.worker_protocol &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.manufacturer_native.worker_protocol</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.manufacturer_native.worker_protocol</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntEnum</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">struct</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tuple</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.manufacturer_native_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">ManufacturerNativeBinaryVariant</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">IeeeCigreDllDataType</span><span class="p">,</span>
+    <span class="n">IeeeCigreDllModelMode</span><span class="p">,</span>
+    <span class="n">NativeModelInterface</span><span class="p">,</span>
+    <span class="n">NativeSampleTimeSource</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.manufacturer_native.model_info</span><span class="w"> </span><span class="kn">import</span> <span class="n">ManufacturerNativeModelInfo</span><span class="p">,</span> <span class="n">ManufacturerNativeParameterInfo</span><span class="p">,</span> <span class="n">ManufacturerNativeSignalInfo</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.manufacturer_native.model_info_codec</span><span class="w"> </span><span class="kn">import</span> <span class="n">decode_manufacturer_native_model_info</span><span class="p">,</span> <span class="n">encode_manufacturer_native_model_info</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.native_runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">NativeWorkerLimits</span>
+
+
+<div class="viewcode-block" id="ManufacturerNativeWorkerOpcode">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.worker_protocol.ManufacturerNativeWorkerOpcode">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeWorkerOpcode</span><span class="p">(</span><span class="n">IntEnum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Protocol opcode values shared with the prepared native worker.&quot;&quot;&quot;</span>
+
+    <span class="n">INSPECT</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">PREPARE</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">INITIALIZE</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="n">SAMPLE</span> <span class="o">=</span> <span class="mi">4</span>
+    <span class="n">CLOSE</span> <span class="o">=</span> <span class="mi">5</span></div>
+
+
+
+<div class="viewcode-block" id="ManufacturerNativeWorkerMessageKind">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.worker_protocol.ManufacturerNativeWorkerMessageKind">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeWorkerMessageKind</span><span class="p">(</span><span class="n">IntEnum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Protocol message kinds shared with the prepared native worker.&quot;&quot;&quot;</span>
+
+    <span class="n">REQUEST</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">RESPONSE</span> <span class="o">=</span> <span class="mi">2</span></div>
+
+
+
+<div class="viewcode-block" id="ManufacturerNativeWorkerStatus">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.worker_protocol.ManufacturerNativeWorkerStatus">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeWorkerStatus</span><span class="p">(</span><span class="n">IntEnum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Protocol status values shared with the prepared native worker.&quot;&quot;&quot;</span>
+
+    <span class="n">OK</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">BAD_MAGIC</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">BAD_VERSION</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">BAD_KIND</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="n">BAD_OPCODE</span> <span class="o">=</span> <span class="mi">4</span>
+    <span class="n">BAD_REQUEST_ID</span> <span class="o">=</span> <span class="mi">5</span>
+    <span class="n">BAD_LENGTH</span> <span class="o">=</span> <span class="mi">6</span>
+    <span class="n">BAD_PAYLOAD</span> <span class="o">=</span> <span class="mi">7</span>
+    <span class="n">BAD_STATE</span> <span class="o">=</span> <span class="mi">8</span>
+    <span class="n">ABI_FAILURE</span> <span class="o">=</span> <span class="mi">9</span>
+    <span class="n">DEPENDENCY_FAILURE</span> <span class="o">=</span> <span class="mi">10</span>
+    <span class="n">CONTENT_IDENTITY_FAILURE</span> <span class="o">=</span> <span class="mi">11</span></div>
+
+
+
+<div class="viewcode-block" id="ManufacturerNativeWorkerCallOperation">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.worker_protocol.ManufacturerNativeWorkerCallOperation">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeWorkerCallOperation</span><span class="p">(</span><span class="n">IntEnum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Raw ABI call identifiers returned by the prepared native worker.&quot;&quot;&quot;</span>
+
+    <span class="n">FIRST_CALL</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">CHECK_PARAMETERS</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">INITIALIZE</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="n">OUTPUTS</span> <span class="o">=</span> <span class="mi">4</span>
+    <span class="n">TERMINATE</span> <span class="o">=</span> <span class="mi">5</span></div>
+
+
+
+<div class="viewcode-block" id="ManufacturerNativeWorkerInstanceRequest">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.worker_protocol.ManufacturerNativeWorkerInstanceRequest">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeWorkerInstanceRequest</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;One explicitly typed instance row sent to the native worker.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;instance_id&quot;</span><span class="p">,</span> <span class="s2">&quot;model_mode&quot;</span><span class="p">,</span> <span class="s2">&quot;inputs&quot;</span><span class="p">,</span> <span class="s2">&quot;overrides&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">instance_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">model_mode</span><span class="p">:</span> <span class="n">IeeeCigreDllModelMode</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">inputs</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+                 <span class="n">overrides</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">],</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store one immutable request row.</span>
+
+<span class="sd">        :param instance_id: Sorted unique runtime instance identifier.</span>
+<span class="sd">        :param model_mode: EMT or RMS for initialization, otherwise None.</span>
+<span class="sd">        :param inputs: Complete flattened input vector.</span>
+<span class="sd">        :param overrides: Complete typed initialization overrides.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">instance_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">instance_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_mode</span><span class="p">:</span> <span class="n">IeeeCigreDllModelMode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">model_mode</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">inputs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">overrides</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">overrides</span></div>
+
+
+
+<div class="viewcode-block" id="ManufacturerNativeWorkerRequest">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.worker_protocol.ManufacturerNativeWorkerRequest">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeWorkerRequest</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;One semantic request with an explicit opcode and typed rows.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;opcode&quot;</span><span class="p">,</span> <span class="s2">&quot;instances&quot;</span><span class="p">,</span> <span class="s2">&quot;sample_time&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">opcode</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerOpcode</span><span class="p">,</span>
+                 <span class="n">instances</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ManufacturerNativeWorkerInstanceRequest</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(),</span>
+                 <span class="n">sample_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create one request after checking its opcode-specific shape.</span>
+
+<span class="sd">        :param opcode: Exact worker operation.</span>
+<span class="sd">        :param instances: Sorted instance rows for initialize or sample.</span>
+<span class="sd">        :param sample_time: Positive boundary time for sample.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">opcode</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">INITIALIZE</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">instances</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">sample_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer INITIALIZE request shape is invalid&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">row</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerInstanceRequest</span>
+                <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">instances</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">model_mode</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer initialization row needs a model mode&quot;</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+        <span class="k">elif</span> <span class="n">opcode</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">SAMPLE</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">instances</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">sample_time</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">sample_time</span><span class="p">)</span> <span class="ow">or</span> <span class="n">sample_time</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer SAMPLE request shape is invalid&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">row</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerInstanceRequest</span>
+                <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">instances</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">model_mode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">overrides</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer sample rows cannot contain initialization fields&quot;</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">instances</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">sample_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer worker control request cannot contain instance rows&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">opcode</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerOpcode</span> <span class="o">=</span> <span class="n">opcode</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">instances</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ManufacturerNativeWorkerInstanceRequest</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">instances</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sample_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">sample_time</span></div>
+
+
+
+<div class="viewcode-block" id="ManufacturerNativeWorkerCallResult">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.worker_protocol.ManufacturerNativeWorkerCallResult">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeWorkerCallResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Typed outcome of one manufacturer ABI call.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;operation&quot;</span><span class="p">,</span> <span class="s2">&quot;return_code&quot;</span><span class="p">,</span> <span class="s2">&quot;error_message&quot;</span><span class="p">,</span> <span class="s2">&quot;general_message&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">operation</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerCallOperation</span><span class="p">,</span>
+                 <span class="n">return_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">error_message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">general_message</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store one validated ABI call result.</span>
+
+<span class="sd">        :param operation: Exact ABI operation.</span>
+<span class="sd">        :param return_code: Manufacturer return code.</span>
+<span class="sd">        :param error_message: Manufacturer error text captured after the call.</span>
+<span class="sd">        :param general_message: Manufacturer general text captured after the call.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">operation</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerCallOperation</span> <span class="o">=</span> <span class="n">operation</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">return_code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">return_code</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">error_message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">error_message</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">general_message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">general_message</span></div>
+
+
+
+<div class="viewcode-block" id="ManufacturerNativeWorkerInstanceResult">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.worker_protocol.ManufacturerNativeWorkerInstanceResult">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeWorkerInstanceResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Typed worker result for one runtime instance.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;instance_id&quot;</span><span class="p">,</span> <span class="s2">&quot;calls&quot;</span><span class="p">,</span> <span class="s2">&quot;outputs&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">instance_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">calls</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ManufacturerNativeWorkerCallResult</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+                 <span class="n">outputs</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store one decoded instance result.</span>
+
+<span class="sd">        :param instance_id: Runtime instance identifier.</span>
+<span class="sd">        :param calls: Ordered ABI call outcomes.</span>
+<span class="sd">        :param outputs: Complete flattened output vector.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">instance_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">instance_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">calls</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ManufacturerNativeWorkerCallResult</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">calls</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">outputs</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">outputs</span></div>
+
+
+
+<div class="viewcode-block" id="ManufacturerNativeWorkerResponse">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.worker_protocol.ManufacturerNativeWorkerResponse">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeWorkerResponse</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Complete typed response decoded from one native worker frame.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;request_id&quot;</span><span class="p">,</span> <span class="s2">&quot;opcode&quot;</span><span class="p">,</span> <span class="s2">&quot;status&quot;</span><span class="p">,</span> <span class="s2">&quot;diagnostic&quot;</span><span class="p">,</span> <span class="s2">&quot;worker_sha256&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maximum_observations&quot;</span><span class="p">,</span> <span class="s2">&quot;imports&quot;</span><span class="p">,</span> <span class="s2">&quot;canonical_model_info&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;raw_model_info_sha256&quot;</span><span class="p">,</span> <span class="s2">&quot;resident_module_limitation&quot;</span><span class="p">,</span> <span class="s2">&quot;return_code&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;stdout&quot;</span><span class="p">,</span> <span class="s2">&quot;stderr&quot;</span><span class="p">,</span> <span class="s2">&quot;stdout_truncated&quot;</span><span class="p">,</span> <span class="s2">&quot;stderr_truncated&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;instances&quot;</span><span class="p">,</span> <span class="s2">&quot;terminated&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">request_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">opcode</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerOpcode</span><span class="p">,</span>
+                 <span class="n">status</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerStatus</span><span class="p">,</span>
+                 <span class="n">diagnostic</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                 <span class="n">worker_sha256</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">(),</span>
+                 <span class="n">maximum_observations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+                 <span class="n">imports</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(),</span>
+                 <span class="n">canonical_model_info</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">(),</span>
+                 <span class="n">raw_model_info_sha256</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">(),</span>
+                 <span class="n">resident_module_limitation</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                 <span class="n">return_code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+                 <span class="n">stdout</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                 <span class="n">stderr</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                 <span class="n">stdout_truncated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                 <span class="n">stderr_truncated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                 <span class="n">instances</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ManufacturerNativeWorkerInstanceResult</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(),</span>
+                 <span class="n">terminated</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ManufacturerNativeWorkerInstanceResult</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">())</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store every opcode-specific response field explicitly.</span>
+
+<span class="sd">        :param request_id: Matching nonzero request identifier.</span>
+<span class="sd">        :param opcode: Exact operation answered by the worker.</span>
+<span class="sd">        :param status: Worker protocol status.</span>
+<span class="sd">        :param diagnostic: Worker diagnostic for non-OK status.</span>
+<span class="sd">        :param worker_sha256: Runtime worker identity from INSPECT.</span>
+<span class="sd">        :param maximum_observations: Dependency observation bound.</span>
+<span class="sd">        :param imports: Observed resident import names.</span>
+<span class="sd">        :param canonical_model_info: Canonical typed metadata bytes.</span>
+<span class="sd">        :param raw_model_info_sha256: Digest of the raw ABI metadata.</span>
+<span class="sd">        :param resident_module_limitation: Documented observation limitation.</span>
+<span class="sd">        :param return_code: Model_PrintInfo return code.</span>
+<span class="sd">        :param stdout: Normalized captured standard output.</span>
+<span class="sd">        :param stderr: Normalized captured standard error.</span>
+<span class="sd">        :param stdout_truncated: Whether stdout exceeded its bound.</span>
+<span class="sd">        :param stderr_truncated: Whether stderr exceeded its bound.</span>
+<span class="sd">        :param instances: Initialize or sample results.</span>
+<span class="sd">        :param terminated: Close results.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">request_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">request_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">opcode</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerOpcode</span> <span class="o">=</span> <span class="n">opcode</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">status</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerStatus</span> <span class="o">=</span> <span class="n">status</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">diagnostic</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">diagnostic</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">worker_sha256</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">worker_sha256</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">maximum_observations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">maximum_observations</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">imports</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">imports</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">canonical_model_info</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">canonical_model_info</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">raw_model_info_sha256</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">raw_model_info_sha256</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">resident_module_limitation</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">resident_module_limitation</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">return_code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">return_code</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stdout</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">stdout</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stderr</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">stderr</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stdout_truncated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">stdout_truncated</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stderr_truncated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">stderr_truncated</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">instances</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ManufacturerNativeWorkerInstanceResult</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">instances</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">terminated</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ManufacturerNativeWorkerInstanceResult</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">terminated</span></div>
+
+
+
+<div class="viewcode-block" id="manufacturer_native_worker_call_name">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.worker_protocol.manufacturer_native_worker_call_name">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">manufacturer_native_worker_call_name</span><span class="p">(</span>
+        <span class="n">operation</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerCallOperation</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the IEEE/CIGRE function name for one protocol call operation.</span>
+
+<span class="sd">    :param operation: Exact protocol call operation.</span>
+<span class="sd">    :return: Stable manufacturer ABI function name.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">operation</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerCallOperation</span><span class="o">.</span><span class="n">FIRST_CALL</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;Model_FirstCall&quot;</span>
+    <span class="k">elif</span> <span class="n">operation</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerCallOperation</span><span class="o">.</span><span class="n">CHECK_PARAMETERS</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;Model_CheckParameters&quot;</span>
+    <span class="k">elif</span> <span class="n">operation</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerCallOperation</span><span class="o">.</span><span class="n">INITIALIZE</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;Model_Initialize&quot;</span>
+    <span class="k">elif</span> <span class="n">operation</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerCallOperation</span><span class="o">.</span><span class="n">OUTPUTS</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;Model_Outputs&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">operation</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerCallOperation</span><span class="o">.</span><span class="n">TERMINATE</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">&quot;Model_Terminate&quot;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native call operation is invalid&quot;</span><span class="p">)</span></div>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_worker_text</span><span class="p">(</span><span class="n">stream</span><span class="p">:</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">,</span> <span class="n">field_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read one bounded NUL-free UTF-8 string from the worker payload.</span>
+
+<span class="sd">    :param stream: Current worker payload reader.</span>
+<span class="sd">    :param field_name: Field name used in diagnostics.</span>
+<span class="sd">    :return: Decoded text.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">length_bytes</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">length_bytes</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">field_name</span> <span class="o">+</span> <span class="s2">&quot; length is truncated&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">text_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">length_bytes</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">text_length</span> <span class="o">&gt;</span> <span class="mi">16</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">field_name</span> <span class="o">+</span> <span class="s2">&quot; exceeds 16 KiB&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">encoded_text</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">text_length</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">encoded_text</span><span class="p">)</span> <span class="o">!=</span> <span class="n">text_length</span> <span class="ow">or</span> <span class="sa">b</span><span class="s2">&quot;</span><span class="se">\x00</span><span class="s2">&quot;</span> <span class="ow">in</span> <span class="n">encoded_text</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">field_name</span> <span class="o">+</span> <span class="s2">&quot; is invalid&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">encoded_text</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;strict&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_worker_typed_value</span><span class="p">(</span><span class="n">stream</span><span class="p">:</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">,</span>
+                             <span class="n">expected_type</span><span class="p">:</span> <span class="n">IeeeCigreDllDataType</span><span class="p">,</span>
+                             <span class="n">field_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read one explicitly tagged scalar from the worker payload.</span>
+
+<span class="sd">    :param stream: Current worker payload reader.</span>
+<span class="sd">    :param expected_type: Type declared by the containing metadata record.</span>
+<span class="sd">    :param field_name: Field name used in diagnostics.</span>
+<span class="sd">    :return: Decoded scalar or text.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">tag_raw</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tag_raw</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">tag_raw</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="nb">int</span><span class="p">(</span><span class="n">expected_type</span><span class="o">.</span><span class="n">value</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">field_name</span> <span class="o">+</span> <span class="s2">&quot; type tag differs&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">tag</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">tag_raw</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">sizes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">:</span> <span class="mi">8</span><span class="p">}</span>
+    <span class="n">scalar_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">sizes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">scalar_size</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_read_worker_text</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">field_name</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">scalar_raw</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">scalar_size</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">scalar_raw</span><span class="p">)</span> <span class="o">!=</span> <span class="n">scalar_size</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">field_name</span> <span class="o">+</span> <span class="s2">&quot; is truncated&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">tag</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;b&quot;</span><span class="p">,</span> <span class="n">scalar_raw</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;B&quot;</span><span class="p">,</span> <span class="n">scalar_raw</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;h&quot;</span><span class="p">,</span> <span class="n">scalar_raw</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;H&quot;</span><span class="p">,</span> <span class="n">scalar_raw</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">6</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;i&quot;</span><span class="p">,</span> <span class="n">scalar_raw</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">7</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">scalar_raw</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">8</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;f&quot;</span><span class="p">,</span> <span class="n">scalar_raw</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;d&quot;</span><span class="p">,</span> <span class="n">scalar_raw</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_decode_worker_model_info</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ManufacturerNativeModelInfo</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Decode the bounded interface-neutral metadata record emitted by C leaves.</span>
+
+<span class="sd">    :param data: Exact neutral metadata payload returned by the worker.</span>
+<span class="sd">    :return: Validated typed model metadata.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">stream</span><span class="p">:</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="n">interface_record</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">interface_record</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span> <span class="ow">or</span> <span class="n">interface_record</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">!=</span> <span class="nb">bytes</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native interface record is invalid&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">interface_record</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">native_interface</span><span class="p">:</span> <span class="n">NativeModelInterface</span> <span class="o">=</span> <span class="n">NativeModelInterface</span><span class="o">.</span><span class="n">IEEE_CIGRE_V1_1</span>
+    <span class="k">elif</span> <span class="n">interface_record</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">native_interface</span> <span class="o">=</span> <span class="n">NativeModelInterface</span><span class="o">.</span><span class="n">IEEE_CIGRE_V1_0</span>
+    <span class="k">elif</span> <span class="n">interface_record</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="n">native_interface</span> <span class="o">=</span> <span class="n">NativeModelInterface</span><span class="o">.</span><span class="n">IEC_ESE</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native interface record is unknown&quot;</span><span class="p">)</span>
+    <span class="n">version_bytes</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">version_bytes</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native interface version is truncated&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">interface_version</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">version_bytes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+            <span class="n">version_bytes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+            <span class="n">version_bytes</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+            <span class="n">version_bytes</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span>
+        <span class="p">)</span>
+    <span class="n">texts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">text_index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">text_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">13</span><span class="p">):</span>
+        <span class="n">texts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_read_worker_text</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="s2">&quot;Manufacturer native metadata text&quot;</span><span class="p">))</span>
+    <span class="n">sample_record</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sample_record</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">20</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native sample record is truncated&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">declared_sample_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;d&quot;</span><span class="p">,</span> <span class="n">sample_record</span><span class="p">,</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">effective_sample_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;d&quot;</span><span class="p">,</span> <span class="n">sample_record</span><span class="p">,</span> <span class="mi">8</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">sample_source_raw</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">sample_record</span><span class="p">[</span><span class="mi">16</span><span class="p">]</span>
+        <span class="n">model_mode</span><span class="p">:</span> <span class="n">IeeeCigreDllModelMode</span> <span class="o">=</span> <span class="n">IeeeCigreDllModelMode</span><span class="p">(</span><span class="n">sample_record</span><span class="p">[</span><span class="mi">17</span><span class="p">])</span>
+        <span class="n">loadflow_raw</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">sample_record</span><span class="p">[</span><span class="mi">18</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">sample_record</span><span class="p">[</span><span class="mi">19</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">sample_source_raw</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">loadflow_raw</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native sample discriminants are invalid&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">sample_time_source</span><span class="p">:</span> <span class="n">NativeSampleTimeSource</span> <span class="o">=</span> <span class="n">NativeSampleTimeSource</span><span class="o">.</span><span class="n">MANUFACTURER_DECLARED</span>
+    <span class="n">signal_groups</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="n">ManufacturerNativeSignalInfo</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">group_index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">group_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
+        <span class="n">count_bytes</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">count_bytes</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native signal count is truncated&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">signal_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">count_bytes</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">signals</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ManufacturerNativeSignalInfo</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">signal_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">signal_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">signal_count</span><span class="p">):</span>
+            <span class="n">signal_texts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="n">field_index</span><span class="p">:</span> <span class="nb">int</span>
+            <span class="k">for</span> <span class="n">field_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+                <span class="n">signal_texts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_read_worker_text</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="s2">&quot;Manufacturer native signal text&quot;</span><span class="p">))</span>
+            <span class="n">signal_tail</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">signal_tail</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">12</span> <span class="ow">or</span> <span class="n">signal_tail</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span> <span class="o">!=</span> <span class="nb">bytes</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native signal record is invalid&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">data_type</span><span class="p">:</span> <span class="n">IeeeCigreDllDataType</span> <span class="o">=</span> <span class="n">IeeeCigreDllDataType</span><span class="p">(</span><span class="n">signal_tail</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                <span class="n">width</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">signal_tail</span><span class="p">,</span> <span class="mi">4</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="n">semantic_type</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">signal_tail</span><span class="p">,</span> <span class="mi">8</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">data_type</span> <span class="o">==</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">C_STRING</span> <span class="ow">or</span> <span class="n">width</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native signal type or width is invalid&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">signals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ManufacturerNativeSignalInfo</span><span class="p">(</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">signal_texts</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                    <span class="n">description</span><span class="o">=</span><span class="n">signal_texts</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+                    <span class="n">unit</span><span class="o">=</span><span class="n">signal_texts</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+                    <span class="n">data_type</span><span class="o">=</span><span class="n">data_type</span><span class="p">,</span>
+                    <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span>
+                    <span class="n">source_path</span><span class="o">=</span><span class="n">signal_texts</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span>
+                    <span class="n">semantic_type</span><span class="o">=</span><span class="n">semantic_type</span><span class="p">,</span>
+                <span class="p">))</span>
+        <span class="n">signal_groups</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">signals</span><span class="p">))</span>
+    <span class="n">parameter_count_bytes</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parameter_count_bytes</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native parameter count is truncated&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">parameter_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">parameter_count_bytes</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">parameters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ManufacturerNativeParameterInfo</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">parameter_index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">parameter_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">parameter_count</span><span class="p">):</span>
+        <span class="n">parameter_texts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">field_index</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">field_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+            <span class="n">parameter_texts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_read_worker_text</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="s2">&quot;Manufacturer native parameter text&quot;</span><span class="p">))</span>
+        <span class="n">parameter_tail</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parameter_tail</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span> <span class="ow">or</span> <span class="n">parameter_tail</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span> <span class="o">!=</span> <span class="nb">bytes</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native parameter discriminants are invalid&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">parameter_type</span><span class="p">:</span> <span class="n">IeeeCigreDllDataType</span> <span class="o">=</span> <span class="n">IeeeCigreDllDataType</span><span class="p">(</span><span class="n">parameter_tail</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">fixed_raw</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">parameter_tail</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">fixed_raw</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native parameter FixedValue is invalid&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">default_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_read_worker_typed_value</span><span class="p">(</span>
+                <span class="n">stream</span><span class="p">,</span> <span class="n">parameter_type</span><span class="p">,</span> <span class="s2">&quot;Manufacturer native parameter default&quot;</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="n">bound_flags</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bound_flags</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span> <span class="ow">or</span> <span class="n">bound_flags</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span> <span class="o">!=</span> <span class="nb">bytes</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="n">bound_flags</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">or</span> <span class="n">bound_flags</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native parameter bound flags are invalid&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">minimum_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="n">maximum_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">bound_flags</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">minimum_value</span> <span class="o">=</span> <span class="n">_read_worker_typed_value</span><span class="p">(</span>
+                <span class="n">stream</span><span class="p">,</span> <span class="n">parameter_type</span><span class="p">,</span> <span class="s2">&quot;Manufacturer native parameter minimum&quot;</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">bound_flags</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">maximum_value</span> <span class="o">=</span> <span class="n">_read_worker_typed_value</span><span class="p">(</span>
+                <span class="n">stream</span><span class="p">,</span> <span class="n">parameter_type</span><span class="p">,</span> <span class="s2">&quot;Manufacturer native parameter maximum&quot;</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">parameters</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ManufacturerNativeParameterInfo</span><span class="p">(</span>
+            <span class="n">name</span><span class="o">=</span><span class="n">parameter_texts</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+            <span class="n">group_name</span><span class="o">=</span><span class="n">parameter_texts</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+            <span class="n">description</span><span class="o">=</span><span class="n">parameter_texts</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+            <span class="n">unit</span><span class="o">=</span><span class="n">parameter_texts</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span>
+            <span class="n">data_type</span><span class="o">=</span><span class="n">parameter_type</span><span class="p">,</span>
+            <span class="n">fixed_value</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">fixed_raw</span><span class="p">),</span>
+            <span class="n">default_value</span><span class="o">=</span><span class="n">default_value</span><span class="p">,</span>
+            <span class="n">minimum_value</span><span class="o">=</span><span class="n">minimum_value</span><span class="p">,</span>
+            <span class="n">maximum_value</span><span class="o">=</span><span class="n">maximum_value</span><span class="p">,</span>
+        <span class="p">))</span>
+    <span class="n">state_bytes</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">state_bytes</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">20</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">())</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native state record or trailing bytes are invalid&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">state_counts</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;IIIII&quot;</span><span class="p">,</span> <span class="n">state_bytes</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ManufacturerNativeModelInfo</span><span class="p">(</span>
+        <span class="n">native_interface</span><span class="o">=</span><span class="n">native_interface</span><span class="p">,</span>
+        <span class="n">interface_version</span><span class="o">=</span><span class="n">interface_version</span><span class="p">,</span>
+        <span class="n">model_name</span><span class="o">=</span><span class="n">texts</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+        <span class="n">model_version</span><span class="o">=</span><span class="n">texts</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+        <span class="n">model_description</span><span class="o">=</span><span class="n">texts</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+        <span class="n">version_control_info</span><span class="o">=</span><span class="n">texts</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span>
+        <span class="n">general_information</span><span class="o">=</span><span class="n">texts</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span>
+        <span class="n">model_created</span><span class="o">=</span><span class="n">texts</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span>
+        <span class="n">model_creator</span><span class="o">=</span><span class="n">texts</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span>
+        <span class="n">model_last_modified_date</span><span class="o">=</span><span class="n">texts</span><span class="p">[</span><span class="mi">7</span><span class="p">],</span>
+        <span class="n">model_last_modified_by</span><span class="o">=</span><span class="n">texts</span><span class="p">[</span><span class="mi">8</span><span class="p">],</span>
+        <span class="n">model_modified_comment</span><span class="o">=</span><span class="n">texts</span><span class="p">[</span><span class="mi">9</span><span class="p">],</span>
+        <span class="n">model_modified_history</span><span class="o">=</span><span class="n">texts</span><span class="p">[</span><span class="mi">10</span><span class="p">],</span>
+        <span class="n">code_generated_on</span><span class="o">=</span><span class="n">texts</span><span class="p">[</span><span class="mi">11</span><span class="p">],</span>
+        <span class="n">included_solver</span><span class="o">=</span><span class="n">texts</span><span class="p">[</span><span class="mi">12</span><span class="p">],</span>
+        <span class="n">fixed_step_base_sample_time</span><span class="o">=</span><span class="n">declared_sample_time</span><span class="p">,</span>
+        <span class="n">effective_sample_time</span><span class="o">=</span><span class="n">effective_sample_time</span><span class="p">,</span>
+        <span class="n">sample_time_source</span><span class="o">=</span><span class="n">sample_time_source</span><span class="p">,</span>
+        <span class="n">model_mode</span><span class="o">=</span><span class="n">model_mode</span><span class="p">,</span>
+        <span class="n">input_ports</span><span class="o">=</span><span class="n">signal_groups</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+        <span class="n">output_ports</span><span class="o">=</span><span class="n">signal_groups</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+        <span class="n">parameters</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">parameters</span><span class="p">),</span>
+        <span class="n">num_cont_states</span><span class="o">=</span><span class="n">state_counts</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+        <span class="n">sizeof_misc_states</span><span class="o">=</span><span class="n">state_counts</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+        <span class="n">loadflow_flag</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">loadflow_raw</span><span class="p">),</span>
+        <span class="n">num_int_states</span><span class="o">=</span><span class="n">state_counts</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+        <span class="n">num_float_states</span><span class="o">=</span><span class="n">state_counts</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span>
+        <span class="n">num_double_states</span><span class="o">=</span><span class="n">state_counts</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span>
+    <span class="p">)</span>
+
+<div class="viewcode-block" id="encode_manufacturer_native_worker_request">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.worker_protocol.encode_manufacturer_native_worker_request">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">encode_manufacturer_native_worker_request</span><span class="p">(</span>
+        <span class="n">command</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerRequest</span><span class="p">,</span>
+        <span class="n">request_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">staged_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">variant</span><span class="p">:</span> <span class="n">ManufacturerNativeBinaryVariant</span><span class="p">,</span>
+        <span class="n">native_interface</span><span class="p">:</span> <span class="n">NativeModelInterface</span><span class="p">,</span>
+        <span class="n">worker_identity</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span>
+        <span class="n">system_identity</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
+        <span class="n">canonical_model_info</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span>
+        <span class="n">limits</span><span class="p">:</span> <span class="n">NativeWorkerLimits</span><span class="p">,</span>
+        <span class="n">raw_model_info_sha256</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Encode one typed host request into the fixed little-endian protocol.</span>
+
+<span class="sd">    :param command: Explicit semantic request.</span>
+<span class="sd">    :param request_id: Nonzero sequential uint32 request identifier.</span>
+<span class="sd">    :param staged_path: Absolute private DLL snapshot path.</span>
+<span class="sd">    :param variant: Exact persistent DLL identity.</span>
+<span class="sd">    :param native_interface: Exact ABI family selected by the user.</span>
+<span class="sd">    :param worker_identity: Verified prepared worker SHA-256.</span>
+<span class="sd">    :param system_identity: Genuine system runtime volume, file id and final path.</span>
+<span class="sd">    :param canonical_model_info: Stored canonical metadata bytes.</span>
+<span class="sd">    :param limits: Finite worker limits.</span>
+<span class="sd">    :param raw_model_info_sha256: Exact preceding INSPECT raw metadata digest.</span>
+<span class="sd">    :return: Complete framed request.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">request_id</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">request_id</span> <span class="o">&gt;</span> <span class="mh">0xffffffff</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native request id must be a nonzero uint32&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">worker_identity</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">32</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">system_identity</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">!=</span> <span class="mi">16</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native worker or system runtime identity is invalid&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">opcode</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerOpcode</span> <span class="o">=</span> <span class="n">command</span><span class="o">.</span><span class="n">opcode</span>
+    <span class="n">payload</span><span class="p">:</span> <span class="nb">bytearray</span> <span class="o">=</span> <span class="nb">bytearray</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">opcode</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">INSPECT</span><span class="p">:</span>
+        <span class="n">encoded_path</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">staged_path</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;strict&quot;</span><span class="p">)</span>
+        <span class="n">encoded_system_path</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">system_identity</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;strict&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="sa">b</span><span class="s2">&quot;</span><span class="se">\x00</span><span class="s2">&quot;</span> <span class="ow">in</span> <span class="n">encoded_path</span> <span class="ow">or</span> <span class="sa">b</span><span class="s2">&quot;</span><span class="se">\x00</span><span class="s2">&quot;</span> <span class="ow">in</span> <span class="n">encoded_system_path</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native identity paths must be NUL-free&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">native_interface</span> <span class="o">==</span> <span class="n">NativeModelInterface</span><span class="o">.</span><span class="n">IEEE_CIGRE_V1_1</span><span class="p">:</span>
+            <span class="n">interface_number</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="k">elif</span> <span class="n">native_interface</span> <span class="o">==</span> <span class="n">NativeModelInterface</span><span class="o">.</span><span class="n">IEEE_CIGRE_V1_0</span><span class="p">:</span>
+            <span class="n">interface_number</span> <span class="o">=</span> <span class="mi">2</span>
+        <span class="k">elif</span> <span class="n">native_interface</span> <span class="o">==</span> <span class="n">NativeModelInterface</span><span class="o">.</span><span class="n">IEC_ESE</span><span class="p">:</span>
+            <span class="n">interface_number</span> <span class="o">=</span> <span class="mi">3</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native interface is unsupported&quot;</span><span class="p">)</span>
+        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="nb">bytes</span><span class="p">((</span><span class="n">interface_number</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)))</span>
+        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">encoded_path</span><span class="p">)))</span>
+        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">encoded_path</span><span class="p">)</span>
+        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;Q&quot;</span><span class="p">,</span> <span class="n">variant</span><span class="o">.</span><span class="n">byte_size</span><span class="p">))</span>
+        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="nb">bytes</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="n">variant</span><span class="o">.</span><span class="n">content_sha256</span><span class="p">))</span>
+        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;Q&quot;</span><span class="p">,</span> <span class="n">system_identity</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">system_identity</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">encoded_system_path</span><span class="p">)))</span>
+        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">encoded_system_path</span><span class="p">)</span>
+        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span>
+            <span class="s2">&quot;&lt;QQIIIQQQQQQQ&quot;</span><span class="p">,</span>
+            <span class="n">limits</span><span class="o">.</span><span class="n">maximum_binary_bytes</span><span class="p">,</span>
+            <span class="n">limits</span><span class="o">.</span><span class="n">maximum_frame_bytes</span><span class="p">,</span>
+            <span class="n">limits</span><span class="o">.</span><span class="n">maximum_instances_per_worker</span><span class="p">,</span>
+            <span class="mi">4096</span><span class="p">,</span>
+            <span class="mi">4096</span><span class="p">,</span>
+            <span class="n">limits</span><span class="o">.</span><span class="n">maximum_scalar_slots_per_instance</span><span class="p">,</span>
+            <span class="n">limits</span><span class="o">.</span><span class="n">maximum_state_scalars_per_instance</span><span class="p">,</span>
+            <span class="n">limits</span><span class="o">.</span><span class="n">maximum_instance_buffer_bytes</span><span class="p">,</span>
+            <span class="n">limits</span><span class="o">.</span><span class="n">maximum_worker_buffer_bytes</span><span class="p">,</span>
+            <span class="mi">16</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+            <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+            <span class="mh">0xffffffffffffffff</span><span class="p">,</span>
+        <span class="p">))</span>
+    <span class="k">elif</span> <span class="n">opcode</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">PREPARE</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw_model_info_sha256</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">32</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native PREPARE needs the preceding raw metadata digest&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">raw_model_info_sha256</span><span class="p">)</span>
+            <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">canonical_model_info</span><span class="p">)</span><span class="o">.</span><span class="n">digest</span><span class="p">())</span>
+    <span class="k">elif</span> <span class="n">opcode</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">INITIALIZE</span><span class="p">,</span> <span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">SAMPLE</span><span class="p">):</span>
+        <span class="n">model_info</span><span class="p">:</span> <span class="n">ManufacturerNativeModelInfo</span> <span class="o">=</span> <span class="n">decode_manufacturer_native_model_info</span><span class="p">(</span>
+            <span class="n">canonical_model_info</span>
+        <span class="p">)</span>
+        <span class="n">flattened_input_types</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">IeeeCigreDllDataType</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">signal</span><span class="p">:</span> <span class="n">ManufacturerNativeSignalInfo</span>
+        <span class="k">for</span> <span class="n">signal</span> <span class="ow">in</span> <span class="n">model_info</span><span class="o">.</span><span class="n">input_ports</span><span class="p">:</span>
+            <span class="n">flattened_input_types</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">signal</span><span class="o">.</span><span class="n">data_type</span><span class="p">]</span> <span class="o">*</span> <span class="n">signal</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">opcode</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">SAMPLE</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">command</span><span class="o">.</span><span class="n">sample_time</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native sample request has no time&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;d&quot;</span><span class="p">,</span> <span class="n">command</span><span class="o">.</span><span class="n">sample_time</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">instances</span><span class="p">)))</span>
+        <span class="n">previous_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="n">row</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerInstanceRequest</span>
+        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">command</span><span class="o">.</span><span class="n">instances</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">instance_id</span> <span class="o">&lt;=</span> <span class="n">previous_id</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native instance ids must be sorted unique text&quot;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">inputs</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">flattened_input_types</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native input row cardinality differs from ModelInfo&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">previous_id</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">instance_id</span>
+                <span class="n">encoded_id</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">instance_id</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;strict&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="sa">b</span><span class="s2">&quot;</span><span class="se">\x00</span><span class="s2">&quot;</span> <span class="ow">in</span> <span class="n">encoded_id</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native instance id must be NUL-free&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">encoded_id</span><span class="p">)))</span>
+                <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">encoded_id</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">opcode</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">INITIALIZE</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">model_mode</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native initialization mode is missing&quot;</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">row</span><span class="o">.</span><span class="n">model_mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">IeeeCigreDllModelMode</span><span class="o">.</span><span class="n">EMT</span><span class="p">,</span> <span class="n">IeeeCigreDllModelMode</span><span class="o">.</span><span class="n">RMS</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native initialization mode must be EMT or RMS&quot;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="nb">bytes</span><span class="p">((</span><span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">model_mode</span><span class="o">.</span><span class="n">value</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">inputs</span><span class="p">)))</span>
+            <span class="n">value_index</span><span class="p">:</span> <span class="nb">int</span>
+            <span class="k">for</span> <span class="n">value_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">inputs</span><span class="p">)):</span>
+                <span class="n">data_type</span><span class="p">:</span> <span class="n">IeeeCigreDllDataType</span> <span class="o">=</span> <span class="n">flattened_input_types</span><span class="p">[</span><span class="n">value_index</span><span class="p">]</span>
+                <span class="n">value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">inputs</span><span class="p">[</span><span class="n">value_index</span><span class="p">]</span>
+                <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="nb">bytes</span><span class="p">((</span><span class="nb">int</span><span class="p">(</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span><span class="p">),)))</span>
+                <span class="k">if</span> <span class="n">data_type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">CHAR</span><span class="p">,</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">INT8</span><span class="p">):</span>
+                    <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;b&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)))</span>
+                <span class="k">elif</span> <span class="n">data_type</span> <span class="o">==</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">UINT8</span><span class="p">:</span>
+                    <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;B&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)))</span>
+                <span class="k">elif</span> <span class="n">data_type</span> <span class="o">==</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">INT16</span><span class="p">:</span>
+                    <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;h&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)))</span>
+                <span class="k">elif</span> <span class="n">data_type</span> <span class="o">==</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">UINT16</span><span class="p">:</span>
+                    <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;H&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)))</span>
+                <span class="k">elif</span> <span class="n">data_type</span> <span class="o">==</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">INT32</span><span class="p">:</span>
+                    <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;i&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)))</span>
+                <span class="k">elif</span> <span class="n">data_type</span> <span class="o">==</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">UINT32</span><span class="p">:</span>
+                    <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)))</span>
+                <span class="k">elif</span> <span class="n">data_type</span> <span class="o">==</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">REAL32</span><span class="p">:</span>
+                    <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;f&quot;</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)))</span>
+                <span class="k">elif</span> <span class="n">data_type</span> <span class="o">==</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">REAL64</span><span class="p">:</span>
+                    <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;d&quot;</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native signal input cannot be text&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">opcode</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">INITIALIZE</span><span class="p">:</span>
+                <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">overrides</span><span class="p">)))</span>
+                <span class="n">override</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]</span>
+                <span class="k">for</span> <span class="n">override</span> <span class="ow">in</span> <span class="n">row</span><span class="o">.</span><span class="n">overrides</span><span class="p">:</span>
+                    <span class="n">ordinal</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">override</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                    <span class="n">data_type_number</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">override</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+                    <span class="n">fixed_value</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">override</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+                    <span class="n">override_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">override</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+                    <span class="n">override_type</span><span class="p">:</span> <span class="n">IeeeCigreDllDataType</span> <span class="o">=</span> <span class="n">IeeeCigreDllDataType</span><span class="p">(</span>
+                        <span class="n">data_type_number</span>
+                    <span class="p">)</span>
+                    <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span>
+                        <span class="s2">&quot;&lt;IBB2x&quot;</span><span class="p">,</span> <span class="n">ordinal</span><span class="p">,</span> <span class="n">data_type_number</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">fixed_value</span><span class="p">)</span>
+                    <span class="p">))</span>
+                    <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="nb">bytes</span><span class="p">((</span><span class="n">data_type_number</span><span class="p">,)))</span>
+                    <span class="k">if</span> <span class="n">override_type</span> <span class="ow">in</span> <span class="p">(</span>
+                            <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">CHAR</span><span class="p">,</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">INT8</span><span class="p">):</span>
+                        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;b&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">override_value</span><span class="p">)))</span>
+                    <span class="k">elif</span> <span class="n">override_type</span> <span class="o">==</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">UINT8</span><span class="p">:</span>
+                        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;B&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">override_value</span><span class="p">)))</span>
+                    <span class="k">elif</span> <span class="n">override_type</span> <span class="o">==</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">INT16</span><span class="p">:</span>
+                        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;h&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">override_value</span><span class="p">)))</span>
+                    <span class="k">elif</span> <span class="n">override_type</span> <span class="o">==</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">UINT16</span><span class="p">:</span>
+                        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;H&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">override_value</span><span class="p">)))</span>
+                    <span class="k">elif</span> <span class="n">override_type</span> <span class="o">==</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">INT32</span><span class="p">:</span>
+                        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;i&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">override_value</span><span class="p">)))</span>
+                    <span class="k">elif</span> <span class="n">override_type</span> <span class="o">==</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">UINT32</span><span class="p">:</span>
+                        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">override_value</span><span class="p">)))</span>
+                    <span class="k">elif</span> <span class="n">override_type</span> <span class="o">==</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">REAL32</span><span class="p">:</span>
+                        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;f&quot;</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">override_value</span><span class="p">)))</span>
+                    <span class="k">elif</span> <span class="n">override_type</span> <span class="o">==</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">REAL64</span><span class="p">:</span>
+                        <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;d&quot;</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">override_value</span><span class="p">)))</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">override_value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+                            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native string override must be text&quot;</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">encoded_value</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">override_value</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
+                                <span class="s2">&quot;utf-8&quot;</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;strict&quot;</span>
+                            <span class="p">)</span>
+                        <span class="k">if</span> <span class="sa">b</span><span class="s2">&quot;</span><span class="se">\x00</span><span class="s2">&quot;</span> <span class="ow">in</span> <span class="n">encoded_value</span><span class="p">:</span>
+                            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                                <span class="s2">&quot;Manufacturer native string override must be NUL-free&quot;</span>
+                            <span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">encoded_value</span><span class="p">)))</span>
+                            <span class="n">payload</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">encoded_value</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+    <span class="k">elif</span> <span class="n">opcode</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">CLOSE</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Unknown Manufacturer native worker command&quot;</span><span class="p">)</span>
+    <span class="n">header</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span>
+        <span class="s2">&quot;&lt;4sHBBIIQ&quot;</span><span class="p">,</span>
+        <span class="sa">b</span><span class="s2">&quot;VGX1&quot;</span><span class="p">,</span>
+        <span class="mi">1</span><span class="p">,</span>
+        <span class="n">ManufacturerNativeWorkerMessageKind</span><span class="o">.</span><span class="n">REQUEST</span><span class="p">,</span>
+        <span class="n">opcode</span><span class="p">,</span>
+        <span class="n">request_id</span><span class="p">,</span>
+        <span class="n">ManufacturerNativeWorkerStatus</span><span class="o">.</span><span class="n">OK</span><span class="p">,</span>
+        <span class="nb">len</span><span class="p">(</span><span class="n">payload</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">body</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">header</span> <span class="o">+</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">body</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">limits</span><span class="o">.</span><span class="n">maximum_frame_bytes</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native request exceeds the configured frame limit&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&lt;Q&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">body</span><span class="p">))</span> <span class="o">+</span> <span class="n">body</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_worker_capture</span><span class="p">(</span><span class="n">stream</span><span class="p">:</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">,</span> <span class="n">capture_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read one bounded normalized PREPARE capture.</span>
+
+<span class="sd">    :param stream: Current response payload reader.</span>
+<span class="sd">    :param capture_name: Diagnostic capture name.</span>
+<span class="sd">    :return: Normalized UTF-8 text.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">length_raw</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">length_raw</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">8</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native &quot;</span> <span class="o">+</span> <span class="n">capture_name</span> <span class="o">+</span> <span class="s2">&quot; length is truncated&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">capture_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;Q&quot;</span><span class="p">,</span> <span class="n">length_raw</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">capture_raw</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">capture_length</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">capture_raw</span><span class="p">)</span> <span class="o">!=</span> <span class="n">capture_length</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native &quot;</span> <span class="o">+</span> <span class="n">capture_name</span> <span class="o">+</span> <span class="s2">&quot; is truncated&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">decoded_capture</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">capture_raw</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;replace&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">decoded_capture</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\r\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\r</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_worker_call_result</span><span class="p">(</span>
+        <span class="n">stream</span><span class="p">:</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ManufacturerNativeWorkerCallResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read one explicitly typed ABI call result.</span>
+
+<span class="sd">    :param stream: Current response payload reader.</span>
+<span class="sd">    :return: Decoded call result.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">call_prefix</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">call_prefix</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">8</span> <span class="ow">or</span> <span class="n">call_prefix</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span> <span class="o">!=</span> <span class="nb">bytes</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native call record is invalid&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">operation</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerCallOperation</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">ManufacturerNativeWorkerCallOperation</span><span class="p">(</span><span class="n">call_prefix</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="p">)</span>
+        <span class="n">return_code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;i&quot;</span><span class="p">,</span> <span class="n">call_prefix</span><span class="p">,</span> <span class="mi">4</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">error_message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_read_worker_text</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="s2">&quot;Manufacturer native error message&quot;</span><span class="p">)</span>
+    <span class="n">general_message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_read_worker_text</span><span class="p">(</span>
+        <span class="n">stream</span><span class="p">,</span> <span class="s2">&quot;Manufacturer native general message&quot;</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">ManufacturerNativeWorkerCallResult</span><span class="p">(</span>
+        <span class="n">operation</span><span class="o">=</span><span class="n">operation</span><span class="p">,</span>
+        <span class="n">return_code</span><span class="o">=</span><span class="n">return_code</span><span class="p">,</span>
+        <span class="n">error_message</span><span class="o">=</span><span class="n">error_message</span><span class="p">,</span>
+        <span class="n">general_message</span><span class="o">=</span><span class="n">general_message</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_worker_outputs</span><span class="p">(</span><span class="n">stream</span><span class="p">:</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read one finite typed output vector.</span>
+
+<span class="sd">    :param stream: Current response payload reader.</span>
+<span class="sd">    :return: Immutable numeric outputs.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">count_raw</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">count_raw</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native output count is truncated&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">output_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">count_raw</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">outputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">output_index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">output_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">output_count</span><span class="p">):</span>
+        <span class="n">tag_raw</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tag_raw</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native output tag is truncated&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">tag</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">tag_raw</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+            <span class="n">scalar_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="n">scalar_format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&lt;b&quot;</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="n">scalar_size</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="n">scalar_format</span> <span class="o">=</span> <span class="s2">&quot;&lt;B&quot;</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="n">scalar_size</span> <span class="o">=</span> <span class="mi">2</span>
+            <span class="n">scalar_format</span> <span class="o">=</span> <span class="s2">&quot;&lt;h&quot;</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>
+            <span class="n">scalar_size</span> <span class="o">=</span> <span class="mi">2</span>
+            <span class="n">scalar_format</span> <span class="o">=</span> <span class="s2">&quot;&lt;H&quot;</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">6</span><span class="p">:</span>
+            <span class="n">scalar_size</span> <span class="o">=</span> <span class="mi">4</span>
+            <span class="n">scalar_format</span> <span class="o">=</span> <span class="s2">&quot;&lt;i&quot;</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">7</span><span class="p">:</span>
+            <span class="n">scalar_size</span> <span class="o">=</span> <span class="mi">4</span>
+            <span class="n">scalar_format</span> <span class="o">=</span> <span class="s2">&quot;&lt;I&quot;</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">8</span><span class="p">:</span>
+            <span class="n">scalar_size</span> <span class="o">=</span> <span class="mi">4</span>
+            <span class="n">scalar_format</span> <span class="o">=</span> <span class="s2">&quot;&lt;f&quot;</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">9</span><span class="p">:</span>
+            <span class="n">scalar_size</span> <span class="o">=</span> <span class="mi">8</span>
+            <span class="n">scalar_format</span> <span class="o">=</span> <span class="s2">&quot;&lt;d&quot;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native output TypedValue tag is invalid&quot;</span><span class="p">)</span>
+        <span class="n">scalar_raw</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">scalar_size</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">scalar_raw</span><span class="p">)</span> <span class="o">!=</span> <span class="n">scalar_size</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native output value is truncated&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">output_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="n">scalar_format</span><span class="p">,</span> <span class="n">scalar_raw</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">output_value</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native output value is not finite&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">outputs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">output_value</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="decode_manufacturer_native_worker_response">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.worker_protocol.decode_manufacturer_native_worker_response">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">decode_manufacturer_native_worker_response</span><span class="p">(</span>
+        <span class="n">frame</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ManufacturerNativeWorkerResponse</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Decode one response into an explicit typed result.</span>
+
+<span class="sd">    :param frame: Complete framed response.</span>
+<span class="sd">    :return: Validated semantic response.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">32</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native worker response is truncated&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">body_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;Q&quot;</span><span class="p">,</span> <span class="n">frame</span><span class="p">,</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">body_length</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span> <span class="o">-</span> <span class="mi">8</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native worker response outer length differs&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">magic</span><span class="p">,</span> <span class="n">version</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">opcode_raw</span><span class="p">,</span> <span class="n">request_id</span><span class="p">,</span> <span class="n">status_raw</span><span class="p">,</span> <span class="n">payload_length</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;4sHBBIIQ&quot;</span><span class="p">,</span> <span class="n">frame</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">magic</span> <span class="o">!=</span> <span class="sa">b</span><span class="s2">&quot;VGX1&quot;</span> <span class="ow">or</span> <span class="n">version</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">kind</span> <span class="o">!=</span> <span class="n">ManufacturerNativeWorkerMessageKind</span><span class="o">.</span><span class="n">RESPONSE</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native worker response header is invalid&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">payload_length</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span> <span class="o">-</span> <span class="mi">32</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native worker response payload length differs&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">opcode</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerOpcode</span> <span class="o">=</span> <span class="n">ManufacturerNativeWorkerOpcode</span><span class="p">(</span>
+            <span class="n">opcode_raw</span>
+        <span class="p">)</span>
+        <span class="n">status</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerStatus</span> <span class="o">=</span> <span class="n">ManufacturerNativeWorkerStatus</span><span class="p">(</span>
+            <span class="n">status_raw</span>
+        <span class="p">)</span>
+        <span class="n">stream</span><span class="p">:</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="mi">32</span><span class="p">:])</span>
+    <span class="k">if</span> <span class="n">status</span> <span class="o">!=</span> <span class="n">ManufacturerNativeWorkerStatus</span><span class="o">.</span><span class="n">OK</span><span class="p">:</span>
+        <span class="n">diagnostic</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_read_worker_text</span><span class="p">(</span>
+            <span class="n">stream</span><span class="p">,</span> <span class="s2">&quot;Manufacturer native worker diagnostic&quot;</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">())</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native worker diagnostic has trailing bytes&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ManufacturerNativeWorkerResponse</span><span class="p">(</span>
+                <span class="n">request_id</span><span class="o">=</span><span class="n">request_id</span><span class="p">,</span>
+                <span class="n">opcode</span><span class="o">=</span><span class="n">opcode</span><span class="p">,</span>
+                <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="p">,</span>
+                <span class="n">diagnostic</span><span class="o">=</span><span class="n">diagnostic</span><span class="p">,</span>
+            <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">worker_sha256</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">()</span>
+        <span class="n">maximum_observations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">imports</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">()</span>
+        <span class="n">canonical_model_info</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">()</span>
+        <span class="n">raw_model_info_sha256</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">()</span>
+        <span class="n">resident_module_limitation</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="n">return_code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">stdout</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="n">stderr</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="n">stdout_truncated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">stderr_truncated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">instances</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ManufacturerNativeWorkerInstanceResult</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">()</span>
+        <span class="n">terminated</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ManufacturerNativeWorkerInstanceResult</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">opcode</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">INSPECT</span><span class="p">:</span>
+        <span class="n">prefix</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">48</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">prefix</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">48</span> <span class="ow">or</span> <span class="n">prefix</span><span class="p">[</span><span class="mi">41</span><span class="p">:]</span> <span class="o">!=</span> <span class="nb">bytes</span><span class="p">(</span><span class="mi">7</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native INSPECT response prefix is invalid&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">worker_sha256</span> <span class="o">=</span> <span class="n">prefix</span><span class="p">[:</span><span class="mi">32</span><span class="p">]</span>
+            <span class="n">maximum_observations</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;Q&quot;</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="mi">32</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">transient_unobservable</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">prefix</span><span class="p">[</span><span class="mi">40</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span>
+        <span class="n">import_count_raw</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">import_count_raw</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native INSPECT import count is truncated&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">import_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">import_count_raw</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">import_names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">import_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">import_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">import_count</span><span class="p">):</span>
+            <span class="n">import_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_read_worker_text</span><span class="p">(</span>
+                <span class="n">stream</span><span class="p">,</span> <span class="s2">&quot;Manufacturer native INSPECT import&quot;</span>
+            <span class="p">))</span>
+        <span class="n">raw_model_info</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+        <span class="n">model_info</span><span class="p">:</span> <span class="n">ManufacturerNativeModelInfo</span> <span class="o">=</span> <span class="n">_decode_worker_model_info</span><span class="p">(</span>
+            <span class="n">raw_model_info</span>
+        <span class="p">)</span>
+        <span class="n">canonical_model_info</span> <span class="o">=</span> <span class="n">encode_manufacturer_native_model_info</span><span class="p">(</span><span class="n">model_info</span><span class="p">)</span>
+        <span class="n">raw_model_info_sha256</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">raw_model_info</span><span class="p">)</span><span class="o">.</span><span class="n">digest</span><span class="p">()</span>
+        <span class="n">imports</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">import_names</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">transient_unobservable</span><span class="p">:</span>
+            <span class="n">resident_module_limitation</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="s2">&quot;A dependency loaded and unloaded wholly inside one manufacturer call &quot;</span>
+                <span class="s2">&quot;cannot be observed.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">elif</span> <span class="n">opcode</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">PREPARE</span><span class="p">:</span>
+        <span class="n">return_code_raw</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">return_code_raw</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native PREPARE return code is truncated&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">return_code</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;i&quot;</span><span class="p">,</span> <span class="n">return_code_raw</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">stdout</span> <span class="o">=</span> <span class="n">_read_worker_capture</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="s2">&quot;PREPARE stdout&quot;</span><span class="p">)</span>
+        <span class="n">stderr</span> <span class="o">=</span> <span class="n">_read_worker_capture</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="s2">&quot;PREPARE stderr&quot;</span><span class="p">)</span>
+        <span class="n">flags</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">flags</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span> <span class="ow">or</span> <span class="n">flags</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span> <span class="o">!=</span> <span class="nb">bytes</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native PREPARE flags are invalid&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">stdout_truncated</span> <span class="o">=</span> <span class="n">flags</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span>
+            <span class="n">stderr_truncated</span> <span class="o">=</span> <span class="n">flags</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span>
+    <span class="k">elif</span> <span class="n">opcode</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">INITIALIZE</span><span class="p">,</span>
+            <span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">SAMPLE</span><span class="p">):</span>
+        <span class="n">count_raw</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">count_raw</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native result row count is truncated&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">row_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">count_raw</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">result_rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ManufacturerNativeWorkerInstanceResult</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">row_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">row_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">row_count</span><span class="p">):</span>
+            <span class="n">identifier</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_read_worker_text</span><span class="p">(</span>
+                <span class="n">stream</span><span class="p">,</span> <span class="s2">&quot;Manufacturer native result id&quot;</span>
+            <span class="p">)</span>
+            <span class="n">call_count_raw</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">call_count_raw</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native result call count is truncated&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">call_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">call_count_raw</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="n">call_results</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ManufacturerNativeWorkerCallResult</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="n">call_index</span><span class="p">:</span> <span class="nb">int</span>
+            <span class="k">for</span> <span class="n">call_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">call_count</span><span class="p">):</span>
+                <span class="n">call_results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_read_worker_call_result</span><span class="p">(</span><span class="n">stream</span><span class="p">))</span>
+            <span class="n">outputs</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">_read_worker_outputs</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">opcode</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">SAMPLE</span>
+                    <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">call_results</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native SAMPLE must return one call&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">result_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ManufacturerNativeWorkerInstanceResult</span><span class="p">(</span>
+                    <span class="n">instance_id</span><span class="o">=</span><span class="n">identifier</span><span class="p">,</span>
+                    <span class="n">calls</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">call_results</span><span class="p">),</span>
+                    <span class="n">outputs</span><span class="o">=</span><span class="n">outputs</span><span class="p">,</span>
+                <span class="p">))</span>
+        <span class="n">instances</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">result_rows</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">opcode</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">CLOSE</span><span class="p">:</span>
+        <span class="n">count_raw</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">count_raw</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native CLOSE count is truncated&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">termination_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">count_raw</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">termination_rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ManufacturerNativeWorkerInstanceResult</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">termination_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">termination_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">termination_count</span><span class="p">):</span>
+            <span class="n">identifier</span> <span class="o">=</span> <span class="n">_read_worker_text</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="s2">&quot;Manufacturer native CLOSE id&quot;</span><span class="p">)</span>
+            <span class="n">termination_call</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerCallResult</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">_read_worker_call_result</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">termination_call</span><span class="o">.</span><span class="n">operation</span> <span class="o">!=</span> <span class="n">ManufacturerNativeWorkerCallOperation</span><span class="o">.</span><span class="n">TERMINATE</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native CLOSE operation is invalid&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">termination_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ManufacturerNativeWorkerInstanceResult</span><span class="p">(</span>
+                    <span class="n">instance_id</span><span class="o">=</span><span class="n">identifier</span><span class="p">,</span>
+                    <span class="n">calls</span><span class="o">=</span><span class="p">(</span><span class="n">termination_call</span><span class="p">,),</span>
+                    <span class="n">outputs</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(),</span>
+                <span class="p">))</span>
+        <span class="n">terminated</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">termination_rows</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native worker response opcode is invalid&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">())</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native worker response has trailing bytes&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">ManufacturerNativeWorkerResponse</span><span class="p">(</span>
+            <span class="n">request_id</span><span class="o">=</span><span class="n">request_id</span><span class="p">,</span>
+            <span class="n">opcode</span><span class="o">=</span><span class="n">opcode</span><span class="p">,</span>
+            <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="p">,</span>
+            <span class="n">worker_sha256</span><span class="o">=</span><span class="n">worker_sha256</span><span class="p">,</span>
+            <span class="n">maximum_observations</span><span class="o">=</span><span class="n">maximum_observations</span><span class="p">,</span>
+            <span class="n">imports</span><span class="o">=</span><span class="n">imports</span><span class="p">,</span>
+            <span class="n">canonical_model_info</span><span class="o">=</span><span class="n">canonical_model_info</span><span class="p">,</span>
+            <span class="n">raw_model_info_sha256</span><span class="o">=</span><span class="n">raw_model_info_sha256</span><span class="p">,</span>
+            <span class="n">resident_module_limitation</span><span class="o">=</span><span class="n">resident_module_limitation</span><span class="p">,</span>
+            <span class="n">return_code</span><span class="o">=</span><span class="n">return_code</span><span class="p">,</span>
+            <span class="n">stdout</span><span class="o">=</span><span class="n">stdout</span><span class="p">,</span>
+            <span class="n">stderr</span><span class="o">=</span><span class="n">stderr</span><span class="p">,</span>
+            <span class="n">stdout_truncated</span><span class="o">=</span><span class="n">stdout_truncated</span><span class="p">,</span>
+            <span class="n">stderr_truncated</span><span class="o">=</span><span class="n">stderr_truncated</span><span class="p">,</span>
+            <span class="n">instances</span><span class="o">=</span><span class="n">instances</span><span class="p">,</span>
+            <span class="n">terminated</span><span class="o">=</span><span class="n">terminated</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

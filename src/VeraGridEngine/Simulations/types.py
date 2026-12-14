@@ -20,13 +20,23 @@ from VeraGridEngine.Simulations.LinearFactors.linear_analysis_ts_driver import (
 from VeraGridEngine.Simulations.OPF.opf_driver import OptimalPowerFlowDriver, OptimalPowerFlowResults
 from VeraGridEngine.Simulations.OPF.opf_ts_driver import (OptimalPowerFlowTimeSeriesDriver,
                                                           OptimalPowerFlowTimeSeriesResults)
+from VeraGridEngine.Simulations.Sddp.sddp_driver import SddpDriver
+from VeraGridEngine.Simulations.Sddp.sddp_results import SddpResults
 from VeraGridEngine.Simulations.PowerFlow.power_flow_driver import PowerFlowDriver, PowerFlowResults
 from VeraGridEngine.Simulations.PowerFlow3ph.power_flow_driver_3ph import PowerFlowDriver3Ph, PowerFlowResults3Ph
+from VeraGridEngine.Simulations.Harmonics3phase.harmonic_driver import Harmonics3phaseDriver
+from VeraGridEngine.Simulations.Harmonics3phase.harmonic_results import Harmonics3phaseResults
 from VeraGridEngine.Simulations.PowerFlow3ph.power_flow_ts_driver_3ph import (
     PowerFlowTimeSeriesDriver3Ph, PowerFlowTimeSeriesResults3Ph)
 from VeraGridEngine.Simulations.PowerFlow.power_flow_ts_driver import (PowerFlowTimeSeriesDriver,
                                                                        PowerFlowTimeSeriesResults)
 from VeraGridEngine.Simulations.ShortCircuitStudies.short_circuit_driver import ShortCircuitDriver, ShortCircuitResults
+from VeraGridEngine.Simulations.ProtectionCoordination.protection_coordination_driver import (
+    ProtectionCoordinationDriver, ProtectionCoordinationResults,
+)
+from VeraGridEngine.Simulations.ProtectionCoordination.protection_sequence_driver import (
+    ProtectionSequenceDriver, ProtectionSequenceResults,
+)
 from VeraGridEngine.Simulations.Stochastic.stochastic_power_flow_driver import (StochasticPowerFlowDriver,
                                                                                 StochasticPowerFlowResults)
 from VeraGridEngine.Simulations.Clustering.clustering_driver import ClusteringDriver, ClusteringResults
@@ -69,12 +79,16 @@ DRIVER_OBJECTS = Union[
     LinearAnalysisTimeSeriesDriver,
     OptimalPowerFlowDriver,
     OptimalPowerFlowTimeSeriesDriver,
+    SddpDriver,
     PowerFlowDriver,
     PowerFlowDriver3Ph,
+    Harmonics3phaseDriver,
     PowerFlowTimeSeriesDriver3Ph,
     PowerFlowTimeSeriesDriver,
     StateEstimationDriver,
     ShortCircuitDriver,
+    ProtectionCoordinationDriver,
+    ProtectionSequenceDriver,
     StochasticPowerFlowDriver,
     ClusteringDriver,
     CascadingDriver,
@@ -95,6 +109,8 @@ DRIVER_OBJECTS = Union[
 ]
 
 RESULTS_OBJECTS = Union[
+    ProtectionCoordinationResults,
+    ProtectionSequenceResults,
     AvailableTransferCapacityResults,
     AvailableTransferCapacityTimeSeriesResults,
     ContingencyAnalysisResults,
@@ -104,8 +120,10 @@ RESULTS_OBJECTS = Union[
     LinearAnalysisTimeSeriesResults,
     OptimalPowerFlowResults,
     OptimalPowerFlowTimeSeriesResults,
+    SddpResults,
     PowerFlowResults,
     PowerFlowResults3Ph,
+    Harmonics3phaseResults,
     PowerFlowTimeSeriesResults3Ph,
     PowerFlowTimeSeriesResults,
     ShortCircuitResults,

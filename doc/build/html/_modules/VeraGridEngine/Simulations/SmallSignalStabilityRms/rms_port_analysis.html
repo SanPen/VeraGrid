@@ -1,0 +1,495 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Simulations.SmallSignalStabilityRms.rms_port_analysis &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Simulations.SmallSignalStabilityRms.rms_port_analysis</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Simulations.SmallSignalStabilityRms.rms_port_analysis</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Sparse.csc_numba</span><span class="w"> </span><span class="kn">import</span> <span class="n">Csc</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Parents.injection_parent</span><span class="w"> </span><span class="kn">import</span> <span class="n">InjectionParent</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Substation.bus</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bus</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.Rms.problems.rms_problem_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsProblemTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.buses.bus_rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_bus_rms_algebraic_vars</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">CxMat</span><span class="p">,</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">Mat</span><span class="p">,</span> <span class="n">Vec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarPowerFlowReferenceType</span>
+
+
+<div class="viewcode-block" id="PortLinearization">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.SmallSignalStabilityRms.html#VeraGridEngine.Simulations.SmallSignalStabilityRms.rms_port_analysis.PortLinearization">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PortLinearization</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Full RMS linearization and indices defining one device-to-bus port.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s1">&#39;jacobian&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;derivative_matrix&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;state_indices&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;algebraic_indices&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;power_indices&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;voltage_indices&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;algebraic_equation_rows&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;voltage_qd_from_polar&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;power_from_current&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;power_from_voltage&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;device&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;bus&#39;</span><span class="p">,</span>
+    <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">jacobian</span><span class="p">:</span> <span class="n">Mat</span><span class="p">,</span>
+                 <span class="n">derivative_matrix</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">|</span> <span class="n">sp</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+                 <span class="n">state_indices</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
+                 <span class="n">algebraic_indices</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
+                 <span class="n">power_indices</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
+                 <span class="n">voltage_indices</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
+                 <span class="n">algebraic_equation_rows</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
+                 <span class="n">voltage_qd_from_polar</span><span class="p">:</span> <span class="n">Mat</span><span class="p">,</span>
+                 <span class="n">power_from_current</span><span class="p">:</span> <span class="n">Mat</span><span class="p">,</span>
+                 <span class="n">power_from_voltage</span><span class="p">:</span> <span class="n">Mat</span><span class="p">,</span>
+                 <span class="n">device</span><span class="p">:</span> <span class="n">InjectionParent</span><span class="p">,</span>
+                 <span class="n">bus</span><span class="p">:</span> <span class="n">Bus</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">jacobian</span> <span class="o">=</span> <span class="n">jacobian</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">derivative_matrix</span> <span class="o">=</span> <span class="n">derivative_matrix</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state_indices</span> <span class="o">=</span> <span class="n">state_indices</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">algebraic_indices</span> <span class="o">=</span> <span class="n">algebraic_indices</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">power_indices</span> <span class="o">=</span> <span class="n">power_indices</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">voltage_indices</span> <span class="o">=</span> <span class="n">voltage_indices</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">algebraic_equation_rows</span> <span class="o">=</span> <span class="n">algebraic_equation_rows</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">voltage_qd_from_polar</span> <span class="o">=</span> <span class="n">voltage_qd_from_polar</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">power_from_current</span> <span class="o">=</span> <span class="n">power_from_current</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">power_from_voltage</span> <span class="o">=</span> <span class="n">power_from_voltage</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">device</span> <span class="o">=</span> <span class="n">device</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bus</span> <span class="o">=</span> <span class="n">bus</span></div>
+
+
+
+<div class="viewcode-block" id="DescriptorStateSpace">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.SmallSignalStabilityRms.html#VeraGridEngine.Simulations.SmallSignalStabilityRms.rms_port_analysis.DescriptorStateSpace">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DescriptorStateSpace</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Descriptor system ``E dz/dt = A z + B u; y = C z + D u``.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="s1">&#39;B&#39;</span><span class="p">,</span> <span class="s1">&#39;C&#39;</span><span class="p">,</span> <span class="s1">&#39;D&#39;</span><span class="p">,</span> <span class="s1">&#39;E&#39;</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">A</span><span class="p">:</span> <span class="n">Mat</span><span class="p">,</span> <span class="n">B</span><span class="p">:</span> <span class="n">Mat</span><span class="p">,</span> <span class="n">C</span><span class="p">:</span> <span class="n">Mat</span><span class="p">,</span> <span class="n">D</span><span class="p">:</span> <span class="n">Mat</span><span class="p">,</span> <span class="n">E</span><span class="p">:</span> <span class="n">Mat</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">A</span> <span class="o">=</span> <span class="n">A</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">B</span> <span class="o">=</span> <span class="n">B</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="o">=</span> <span class="n">C</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">D</span> <span class="o">=</span> <span class="n">D</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">E</span> <span class="o">=</span> <span class="n">E</span>
+
+<div class="viewcode-block" id="DescriptorStateSpace.frequency_response">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.SmallSignalStabilityRms.html#VeraGridEngine.Simulations.SmallSignalStabilityRms.rms_port_analysis.DescriptorStateSpace.frequency_response">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">frequency_response</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frequencies_hz</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CxMat</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Evaluate ``C(sE-A)^-1 B+D`` for ``s=2*pi*j*f``.&quot;&quot;&quot;</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">frequencies_hz</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">B</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">frequency_hz</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">frequencies_hz</span><span class="p">):</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="mi">2</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">frequency_hz</span>
+            <span class="n">response</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">s</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">E</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">B</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">D</span>
+        <span class="k">return</span> <span class="n">response</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DevicePortResponse">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.SmallSignalStabilityRms.html#VeraGridEngine.Simulations.SmallSignalStabilityRms.rms_port_analysis.DevicePortResponse">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DevicePortResponse</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Frequency responses on both sides of one device-to-bus boundary.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s1">&#39;frequencies_hz&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;device_admittance&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;grid_impedance&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;device&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;bus&#39;</span><span class="p">,</span>
+    <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">frequencies_hz</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+                 <span class="n">device_admittance</span><span class="p">:</span> <span class="n">CxMat</span><span class="p">,</span>
+                 <span class="n">grid_impedance</span><span class="p">:</span> <span class="n">CxMat</span><span class="p">,</span>
+                 <span class="n">device</span><span class="p">:</span> <span class="n">InjectionParent</span><span class="p">,</span>
+                 <span class="n">bus</span><span class="p">:</span> <span class="n">Bus</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">frequencies_hz</span> <span class="o">=</span> <span class="n">frequencies_hz</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">device_admittance</span> <span class="o">=</span> <span class="n">device_admittance</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">grid_impedance</span> <span class="o">=</span> <span class="n">grid_impedance</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">device</span> <span class="o">=</span> <span class="n">device</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bus</span> <span class="o">=</span> <span class="n">bus</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_select_submatrix</span><span class="p">(</span><span class="n">matrix</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">|</span> <span class="n">sp</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span> <span class="n">rows</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">columns</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mat</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Select a small dense view from a dense or sparse full matrix.</span>
+
+<span class="sd">    :param matrix: Full RMS Jacobian or derivative matrix.</span>
+<span class="sd">    :param rows: Selected equation indices.</span>
+<span class="sd">    :param columns: Selected variable indices.</span>
+<span class="sd">    :return: Dense selected submatrix for descriptor calculations.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">selected</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">|</span> <span class="n">sp</span><span class="o">.</span><span class="n">spmatrix</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="p">:][:,</span> <span class="n">columns</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">sp</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">selected</span><span class="p">,</span> <span class="n">Csc</span><span class="p">):</span>
+        <span class="n">result</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">selected</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_indices_except</span><span class="p">(</span><span class="n">count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">excluded_indices</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IntVec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return indices from zero to count, excluding the supplied indices.&quot;&quot;&quot;</span>
+    <span class="n">excluded</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">excluded_indices</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">index</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">count</span><span class="p">)</span> <span class="k">if</span> <span class="n">index</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">excluded</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_port_geometry</span><span class="p">(</span><span class="n">voltage</span><span class="p">:</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">active_power</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">reactive_power</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Mat</span><span class="p">,</span> <span class="n">Mat</span><span class="p">,</span> <span class="n">Mat</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build linear maps between polar voltage, qd voltage/current and P/Q.&quot;&quot;&quot;</span>
+    <span class="n">voltage_magnitude</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">voltage</span><span class="p">)</span>
+    <span class="n">voltage_angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">voltage</span><span class="p">)</span>
+    <span class="n">voltage_q</span> <span class="o">=</span> <span class="n">voltage</span><span class="o">.</span><span class="n">real</span>
+    <span class="n">voltage_d</span> <span class="o">=</span> <span class="o">-</span><span class="n">voltage</span><span class="o">.</span><span class="n">imag</span>
+    <span class="n">power_from_current</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+        <span class="p">[</span><span class="n">voltage_q</span><span class="p">,</span> <span class="n">voltage_d</span><span class="p">],</span>
+        <span class="p">[</span><span class="o">-</span><span class="n">voltage_d</span><span class="p">,</span> <span class="n">voltage_q</span><span class="p">],</span>
+    <span class="p">])</span>
+    <span class="n">current_q</span><span class="p">,</span> <span class="n">current_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span>
+        <span class="n">power_from_current</span><span class="p">,</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">active_power</span><span class="p">,</span> <span class="n">reactive_power</span><span class="p">]),</span>
+    <span class="p">)</span>
+    <span class="n">voltage_qd_from_polar</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+        <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">voltage_angle</span><span class="p">),</span> <span class="o">-</span><span class="n">voltage_magnitude</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">voltage_angle</span><span class="p">)],</span>
+        <span class="p">[</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">voltage_angle</span><span class="p">),</span> <span class="o">-</span><span class="n">voltage_magnitude</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">voltage_angle</span><span class="p">)],</span>
+    <span class="p">])</span>
+    <span class="n">power_from_voltage</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+        <span class="p">[</span><span class="n">current_q</span><span class="p">,</span> <span class="n">current_d</span><span class="p">],</span>
+        <span class="p">[</span><span class="n">current_d</span><span class="p">,</span> <span class="o">-</span><span class="n">current_q</span><span class="p">],</span>
+    <span class="p">])</span>
+    <span class="k">return</span> <span class="n">voltage_qd_from_polar</span><span class="p">,</span> <span class="n">power_from_current</span><span class="p">,</span> <span class="n">power_from_voltage</span>
+
+
+<div class="viewcode-block" id="validate_port_linearization">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.SmallSignalStabilityRms.html#VeraGridEngine.Simulations.SmallSignalStabilityRms.rms_port_analysis.validate_port_linearization">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_port_linearization</span><span class="p">(</span><span class="n">port</span><span class="p">:</span> <span class="n">PortLinearization</span><span class="p">,</span>
+                                <span class="n">problem</span><span class="p">:</span> <span class="n">RmsProblemTemplate</span><span class="p">,</span>
+                                <span class="n">operating_point</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+                                <span class="n">state_derivatives</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+                                <span class="n">residual_tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-7</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate the operating point and selected device boundary.&quot;&quot;&quot;</span>
+    <span class="n">largest_residual</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">problem</span><span class="o">.</span><span class="n">rhs_state</span><span class="p">(</span><span class="n">operating_point</span><span class="p">,</span> <span class="n">state_derivatives</span><span class="p">)),</span> <span class="n">initial</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">problem</span><span class="o">.</span><span class="n">rhs_algebraic</span><span class="p">(</span><span class="n">operating_point</span><span class="p">,</span> <span class="n">state_derivatives</span><span class="p">)),</span> <span class="n">initial</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">largest_residual</span><span class="p">)</span> <span class="ow">or</span> <span class="n">largest_residual</span> <span class="o">&gt;</span> <span class="n">residual_tolerance</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;RMS operating point is not an equilibrium: </span><span class="si">{</span><span class="n">largest_residual</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">port</span><span class="o">.</span><span class="n">state_indices</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No RMS states found for </span><span class="si">{</span><span class="n">port</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">set</span><span class="p">(</span><span class="n">port</span><span class="o">.</span><span class="n">power_indices</span><span class="p">)</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">port</span><span class="o">.</span><span class="n">algebraic_indices</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;P/Q must be algebraic output variables of </span><span class="si">{</span><span class="n">port</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">selected_coordinates</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span>
+        <span class="n">port</span><span class="o">.</span><span class="n">state_indices</span><span class="p">,</span>
+        <span class="n">port</span><span class="o">.</span><span class="n">algebraic_indices</span><span class="p">,</span>
+        <span class="n">port</span><span class="o">.</span><span class="n">voltage_indices</span><span class="p">,</span>
+    <span class="p">))</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">selected_coordinates</span><span class="p">))</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">selected_coordinates</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Overlapping port coordinates&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">port</span><span class="o">.</span><span class="n">algebraic_equation_rows</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">port</span><span class="o">.</span><span class="n">algebraic_indices</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Algebraic equation/variable count differs for </span><span class="si">{</span><span class="n">port</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">device_rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">port</span><span class="o">.</span><span class="n">state_indices</span><span class="p">,</span> <span class="n">port</span><span class="o">.</span><span class="n">algebraic_equation_rows</span><span class="p">))</span>
+    <span class="n">voltage_derivatives</span> <span class="o">=</span> <span class="n">_select_submatrix</span><span class="p">(</span>
+        <span class="n">port</span><span class="o">.</span><span class="n">derivative_matrix</span><span class="p">,</span>
+        <span class="n">device_rows</span><span class="p">,</span>
+        <span class="n">port</span><span class="o">.</span><span class="n">voltage_indices</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">voltage_derivatives</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-12</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">&quot;Device equations contain derivatives of port voltage; &quot;</span>
+            <span class="s2">&quot;the descriptor needs an additional input-derivative matrix&quot;</span>
+        <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="prepare_port">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.SmallSignalStabilityRms.html#VeraGridEngine.Simulations.SmallSignalStabilityRms.rms_port_analysis.prepare_port">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">prepare_port</span><span class="p">(</span><span class="n">driver</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="n">InjectionParent</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PortLinearization</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Identify an RMS injection device&#39;s electrical boundary at its bus.&quot;&quot;&quot;</span>
+    <span class="n">problem</span><span class="p">:</span> <span class="n">RmsProblemTemplate</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">problem</span>
+    <span class="n">operating_point</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_x0</span><span class="p">()</span>
+    <span class="n">state_derivatives</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_dx0</span><span class="p">()</span>
+    <span class="n">state_count</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_states_number</span><span class="p">()</span>
+    <span class="n">jacobian</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_static_state_matrix</span><span class="p">(</span><span class="n">operating_point</span><span class="p">,</span> <span class="n">state_derivatives</span><span class="p">)</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
+    <span class="n">derivative_matrix</span> <span class="o">=</span> <span class="o">-</span><span class="n">problem</span><span class="o">.</span><span class="n">get_E_matrix</span><span class="p">(</span><span class="n">operating_point</span><span class="p">,</span> <span class="n">state_derivatives</span><span class="p">)</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">device</span><span class="o">.</span><span class="n">rms_model</span>
+    <span class="n">state_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">problem</span><span class="o">.</span><span class="n">get_var_idx</span><span class="p">(</span><span class="n">variable</span><span class="p">)</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">state_vars</span><span class="p">])</span>
+    <span class="n">algebraic_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">problem</span><span class="o">.</span><span class="n">get_var_idx</span><span class="p">(</span><span class="n">variable</span><span class="p">)</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">])</span>
+    <span class="n">power_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+        <span class="n">problem</span><span class="o">.</span><span class="n">get_var_idx</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">reference</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">reference</span> <span class="ow">in</span> <span class="p">(</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Q</span><span class="p">)</span>
+    <span class="p">])</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">voltage_magnitude_variable</span><span class="p">,</span> <span class="n">voltage_angle_variable</span> <span class="o">=</span> <span class="n">get_bus_rms_algebraic_vars</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">rms_model</span><span class="p">)</span>
+    <span class="n">voltage_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+        <span class="n">problem</span><span class="o">.</span><span class="n">get_var_idx</span><span class="p">(</span><span class="n">voltage_magnitude_variable</span><span class="p">),</span>
+        <span class="n">problem</span><span class="o">.</span><span class="n">get_var_idx</span><span class="p">(</span><span class="n">voltage_angle_variable</span><span class="p">),</span>
+    <span class="p">])</span>
+
+    <span class="n">voltage_magnitude</span><span class="p">,</span> <span class="n">voltage_angle</span> <span class="o">=</span> <span class="n">operating_point</span><span class="p">[</span><span class="n">voltage_indices</span><span class="p">]</span>
+    <span class="n">voltage</span> <span class="o">=</span> <span class="n">voltage_magnitude</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">voltage_angle</span><span class="p">)</span>
+    <span class="n">active_power</span><span class="p">,</span> <span class="n">reactive_power</span> <span class="o">=</span> <span class="n">operating_point</span><span class="p">[</span><span class="n">power_indices</span><span class="p">]</span>
+    <span class="n">voltage_qd_from_polar</span><span class="p">,</span> <span class="n">power_from_current</span><span class="p">,</span> <span class="n">power_from_voltage</span> <span class="o">=</span> <span class="n">_port_geometry</span><span class="p">(</span>
+        <span class="n">voltage</span><span class="p">,</span>
+        <span class="n">active_power</span><span class="p">,</span>
+        <span class="n">reactive_power</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">equation_row_by_object_id</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="nb">id</span><span class="p">(</span><span class="n">equation</span><span class="p">):</span> <span class="n">state_count</span> <span class="o">+</span> <span class="n">index</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">equation</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">problem</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">)</span>
+    <span class="p">}</span>
+    <span class="n">algebraic_equation_rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+        <span class="n">equation_row_by_object_id</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="n">equation</span><span class="p">)]</span>
+        <span class="k">for</span> <span class="n">equation</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic_eqs</span>
+    <span class="p">])</span>
+
+    <span class="n">port</span> <span class="o">=</span> <span class="n">PortLinearization</span><span class="p">(</span>
+        <span class="n">jacobian</span><span class="o">=</span><span class="n">jacobian</span><span class="p">,</span>
+        <span class="n">derivative_matrix</span><span class="o">=</span><span class="n">derivative_matrix</span><span class="p">,</span>
+        <span class="n">state_indices</span><span class="o">=</span><span class="n">state_indices</span><span class="p">,</span>
+        <span class="n">algebraic_indices</span><span class="o">=</span><span class="n">algebraic_indices</span><span class="p">,</span>
+        <span class="n">power_indices</span><span class="o">=</span><span class="n">power_indices</span><span class="p">,</span>
+        <span class="n">voltage_indices</span><span class="o">=</span><span class="n">voltage_indices</span><span class="p">,</span>
+        <span class="n">algebraic_equation_rows</span><span class="o">=</span><span class="n">algebraic_equation_rows</span><span class="p">,</span>
+        <span class="n">voltage_qd_from_polar</span><span class="o">=</span><span class="n">voltage_qd_from_polar</span><span class="p">,</span>
+        <span class="n">power_from_current</span><span class="o">=</span><span class="n">power_from_current</span><span class="p">,</span>
+        <span class="n">power_from_voltage</span><span class="o">=</span><span class="n">power_from_voltage</span><span class="p">,</span>
+        <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span>
+        <span class="n">bus</span><span class="o">=</span><span class="n">device</span><span class="o">.</span><span class="n">bus</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">validate_port_linearization</span><span class="p">(</span><span class="n">port</span><span class="p">,</span> <span class="n">problem</span><span class="p">,</span> <span class="n">operating_point</span><span class="p">,</span> <span class="n">state_derivatives</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">port</span></div>
+
+
+
+<div class="viewcode-block" id="build_device_descriptor">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.SmallSignalStabilityRms.html#VeraGridEngine.Simulations.SmallSignalStabilityRms.rms_port_analysis.build_device_descriptor">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_device_descriptor</span><span class="p">(</span><span class="n">port</span><span class="p">:</span> <span class="n">PortLinearization</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DescriptorStateSpace</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the selected device with qd bus voltage input and injected-current output.&quot;&quot;&quot;</span>
+    <span class="n">device_rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">port</span><span class="o">.</span><span class="n">state_indices</span><span class="p">,</span> <span class="n">port</span><span class="o">.</span><span class="n">algebraic_equation_rows</span><span class="p">))</span>
+    <span class="n">device_columns</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">port</span><span class="o">.</span><span class="n">state_indices</span><span class="p">,</span> <span class="n">port</span><span class="o">.</span><span class="n">algebraic_indices</span><span class="p">))</span>
+    <span class="n">device_column_positions</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">global_index</span><span class="p">:</span> <span class="n">position</span>
+        <span class="k">for</span> <span class="n">position</span><span class="p">,</span> <span class="n">global_index</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">device_columns</span><span class="p">)</span>
+    <span class="p">}</span>
+    <span class="n">power_selector</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">device_columns</span><span class="p">)))</span>
+    <span class="k">for</span> <span class="n">output_row</span><span class="p">,</span> <span class="n">global_index</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">port</span><span class="o">.</span><span class="n">power_indices</span><span class="p">):</span>
+        <span class="n">power_selector</span><span class="p">[</span><span class="n">output_row</span><span class="p">,</span> <span class="n">device_column_positions</span><span class="p">[</span><span class="n">global_index</span><span class="p">]]</span> <span class="o">=</span> <span class="mf">1.0</span>
+
+    <span class="n">voltage_jacobian</span> <span class="o">=</span> <span class="n">_select_submatrix</span><span class="p">(</span><span class="n">port</span><span class="o">.</span><span class="n">jacobian</span><span class="p">,</span> <span class="n">device_rows</span><span class="p">,</span> <span class="n">port</span><span class="o">.</span><span class="n">voltage_indices</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">DescriptorStateSpace</span><span class="p">(</span>
+        <span class="n">A</span><span class="o">=</span><span class="n">_select_submatrix</span><span class="p">(</span><span class="n">port</span><span class="o">.</span><span class="n">jacobian</span><span class="p">,</span> <span class="n">device_rows</span><span class="p">,</span> <span class="n">device_columns</span><span class="p">),</span>
+        <span class="n">B</span><span class="o">=</span><span class="n">voltage_jacobian</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">port</span><span class="o">.</span><span class="n">voltage_qd_from_polar</span><span class="p">),</span>
+        <span class="n">C</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">port</span><span class="o">.</span><span class="n">power_from_current</span><span class="p">,</span> <span class="n">power_selector</span><span class="p">),</span>
+        <span class="n">D</span><span class="o">=-</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">port</span><span class="o">.</span><span class="n">power_from_current</span><span class="p">,</span> <span class="n">port</span><span class="o">.</span><span class="n">power_from_voltage</span><span class="p">),</span>
+        <span class="n">E</span><span class="o">=</span><span class="n">_select_submatrix</span><span class="p">(</span><span class="n">port</span><span class="o">.</span><span class="n">derivative_matrix</span><span class="p">,</span> <span class="n">device_rows</span><span class="p">,</span> <span class="n">device_columns</span><span class="p">),</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="compute_device_admittance">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.SmallSignalStabilityRms.html#VeraGridEngine.Simulations.SmallSignalStabilityRms.rms_port_analysis.compute_device_admittance">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_device_admittance</span><span class="p">(</span><span class="n">port</span><span class="p">:</span> <span class="n">PortLinearization</span><span class="p">,</span> <span class="n">frequencies_hz</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CxMat</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return injected qd current per imposed qd terminal-voltage perturbation.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">build_device_descriptor</span><span class="p">(</span><span class="n">port</span><span class="p">)</span><span class="o">.</span><span class="n">frequency_response</span><span class="p">(</span><span class="n">frequencies_hz</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="build_grid_descriptor">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.SmallSignalStabilityRms.html#VeraGridEngine.Simulations.SmallSignalStabilityRms.rms_port_analysis.build_grid_descriptor">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_grid_descriptor</span><span class="p">(</span><span class="n">port</span><span class="p">:</span> <span class="n">PortLinearization</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DescriptorStateSpace</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the remaining grid with qd current input and bus-voltage output.&quot;&quot;&quot;</span>
+    <span class="n">full_size</span> <span class="o">=</span> <span class="n">port</span><span class="o">.</span><span class="n">jacobian</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">device_rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">port</span><span class="o">.</span><span class="n">state_indices</span><span class="p">,</span> <span class="n">port</span><span class="o">.</span><span class="n">algebraic_equation_rows</span><span class="p">))</span>
+    <span class="n">power_indices</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">port</span><span class="o">.</span><span class="n">power_indices</span><span class="p">)</span>
+    <span class="n">internal_algebraic_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+        <span class="n">index</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">port</span><span class="o">.</span><span class="n">algebraic_indices</span> <span class="k">if</span> <span class="n">index</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">power_indices</span>
+    <span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+    <span class="n">device_internal_columns</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">port</span><span class="o">.</span><span class="n">state_indices</span><span class="p">,</span> <span class="n">internal_algebraic_indices</span><span class="p">))</span>
+    <span class="n">grid_columns</span> <span class="o">=</span> <span class="n">_indices_except</span><span class="p">(</span><span class="n">full_size</span><span class="p">,</span> <span class="n">device_internal_columns</span><span class="p">)</span>
+    <span class="n">grid_rows</span> <span class="o">=</span> <span class="n">_indices_except</span><span class="p">(</span><span class="n">full_size</span><span class="p">,</span> <span class="n">device_rows</span><span class="p">)</span>
+    <span class="n">grid_jacobian</span> <span class="o">=</span> <span class="n">_select_submatrix</span><span class="p">(</span><span class="n">port</span><span class="o">.</span><span class="n">jacobian</span><span class="p">,</span> <span class="n">grid_rows</span><span class="p">,</span> <span class="n">grid_columns</span><span class="p">)</span>
+    <span class="n">grid_derivative_matrix</span> <span class="o">=</span> <span class="n">_select_submatrix</span><span class="p">(</span>
+        <span class="n">port</span><span class="o">.</span><span class="n">derivative_matrix</span><span class="p">,</span>
+        <span class="n">grid_rows</span><span class="p">,</span>
+        <span class="n">grid_columns</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">grid_column_positions</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">global_index</span><span class="p">:</span> <span class="n">position</span>
+        <span class="k">for</span> <span class="n">position</span><span class="p">,</span> <span class="n">global_index</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid_columns</span><span class="p">)</span>
+    <span class="p">}</span>
+    <span class="n">power_columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">grid_column_positions</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">port</span><span class="o">.</span><span class="n">power_indices</span><span class="p">]</span>
+    <span class="n">voltage_columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">grid_column_positions</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">port</span><span class="o">.</span><span class="n">voltage_indices</span><span class="p">]</span>
+
+    <span class="n">port_equations</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid_columns</span><span class="p">)))</span>
+    <span class="n">port_equations</span><span class="p">[:,</span> <span class="n">power_columns</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">port_equations</span><span class="p">[:,</span> <span class="n">voltage_columns</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="o">-</span><span class="n">port</span><span class="o">.</span><span class="n">power_from_voltage</span> <span class="o">@</span> <span class="n">port</span><span class="o">.</span><span class="n">voltage_qd_from_polar</span>
+    <span class="p">)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">grid_jacobian</span><span class="p">,</span> <span class="o">-</span><span class="n">port_equations</span><span class="p">))</span>
+    <span class="n">E</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">grid_derivative_matrix</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">port_equations</span><span class="p">)))</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">grid_columns</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+    <span class="n">B</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">port</span><span class="o">.</span><span class="n">power_from_current</span>
+    <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid_columns</span><span class="p">)))</span>
+    <span class="n">C</span><span class="p">[:,</span> <span class="n">voltage_columns</span><span class="p">]</span> <span class="o">=</span> <span class="n">port</span><span class="o">.</span><span class="n">voltage_qd_from_polar</span>
+    <span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">DescriptorStateSpace</span><span class="p">(</span><span class="n">A</span><span class="o">=</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="o">=</span><span class="n">B</span><span class="p">,</span> <span class="n">C</span><span class="o">=</span><span class="n">C</span><span class="p">,</span> <span class="n">D</span><span class="o">=</span><span class="n">D</span><span class="p">,</span> <span class="n">E</span><span class="o">=</span><span class="n">E</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="compute_grid_impedance_at_device_port">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.SmallSignalStabilityRms.html#VeraGridEngine.Simulations.SmallSignalStabilityRms.rms_port_analysis.compute_grid_impedance_at_device_port">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_grid_impedance_at_device_port</span><span class="p">(</span><span class="n">port</span><span class="p">:</span> <span class="n">PortLinearization</span><span class="p">,</span>
+                                           <span class="n">frequencies_hz</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CxMat</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return qd bus voltage per injected qd current with the device removed.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">build_grid_descriptor</span><span class="p">(</span><span class="n">port</span><span class="p">)</span><span class="o">.</span><span class="n">frequency_response</span><span class="p">(</span><span class="n">frequencies_hz</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

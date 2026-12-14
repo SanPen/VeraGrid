@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration import SiennaCombinedCycleConfiguration
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration import parse_sienna_combined_cycle_configuration
+from VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration import sienna_combined_cycle_configuration_to_json
 
 class SiennaCombinedCycleFractional(SiennaSchemaModel):
     """Expose every declared CombinedCycleFractional property through fixed slots."""
@@ -37,7 +39,6 @@ def parse_sienna_combined_cycle_fractional(data: dict[str, Any]) -> SiennaCombin
     :return: Typed CombinedCycleFractional object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration import parse_sienna_combined_cycle_configuration
     return SiennaCombinedCycleFractional(id=get_required_value(data, 'id', 'CombinedCycleFractional'), name=get_required_value(data, 'name', 'CombinedCycleFractional'), configuration=parse_sienna_combined_cycle_configuration(get_required_value(data, 'configuration', 'CombinedCycleFractional')))
 
 def sienna_combined_cycle_fractional_to_json(value: SiennaCombinedCycleFractional) -> dict[str, Any]:
@@ -46,5 +47,4 @@ def sienna_combined_cycle_fractional_to_json(value: SiennaCombinedCycleFractiona
     :param value: Typed CombinedCycleFractional object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration import sienna_combined_cycle_configuration_to_json
     return {'id': value.id, 'name': value.name, 'configuration': sienna_combined_cycle_configuration_to_json(value.configuration)}

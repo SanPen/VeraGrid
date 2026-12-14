@@ -478,12 +478,13 @@ class ControllableBranchParent(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a tap_module_prof')
 
-    def get_tap_module_at(self, t: int | None) -> float:
+    def get_tap_module_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return get_at(self.tap_module, self.tap_module_prof, t)
+        return get_at(self.tap_module, self.tap_module_prof, t, scn_idx)
 
     @property
     def tap_phase_prof(self) -> ProfileFloat:
@@ -502,12 +503,12 @@ class ControllableBranchParent(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a tap_phase_prof')
 
-    def get_tap_phase_at(self, t: int | None) -> float:
+    def get_tap_phase_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.tap_phase, self.tap_phase_prof, t)
+        return get_at(self.tap_phase, self.tap_phase_prof, t, scn_idx)
 
     @property
     def vset_prof(self) -> ProfileFloat:
@@ -526,12 +527,12 @@ class ControllableBranchParent(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a vset_prof')
 
-    def get_vset_at(self, t: int | None) -> float:
+    def get_vset_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.vset, self.vset_prof, t)
+        return get_at(self.vset, self.vset_prof, t, scn_idx)
 
     @property
     def Pset_prof(self) -> ProfileFloat:
@@ -550,12 +551,12 @@ class ControllableBranchParent(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Pset_prof')
 
-    def get_Pset_at(self, t: int | None) -> float:
+    def get_Pset_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Pset, self.Pset_prof, t)
+        return get_at(self.Pset, self.Pset_prof, t, scn_idx)
 
     @property
     def Qset_prof(self) -> ProfileFloat:
@@ -574,12 +575,12 @@ class ControllableBranchParent(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Qset_prof')
 
-    def get_Qset_at(self, t: int | None) -> float:
+    def get_Qset_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Qset, self.Qset_prof, t)
+        return get_at(self.Qset, self.Qset_prof, t, scn_idx)
 
     @property
     def tap_module_control_mode_prof(self) -> ProfileEnum:
@@ -598,12 +599,12 @@ class ControllableBranchParent(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a tap_module_control_mode_prof')
 
-    def get_tap_module_control_mode_at(self, t: int | None) -> TapModuleControl:
+    def get_tap_module_control_mode_at(self, t: int | None, scn_idx: int) -> TapModuleControl:
         """
         :param t:
         :return:
         """
-        return get_at(self.tap_module_control_mode, self.tap_module_control_mode_prof, t)
+        return get_at(self.tap_module_control_mode, self.tap_module_control_mode_prof, t, scn_idx)
 
     @property
     def tap_phase_control_mode_prof(self) -> ProfileEnum:
@@ -622,12 +623,12 @@ class ControllableBranchParent(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a tap_phase_control_mode_prof')
 
-    def get_tap_phase_control_mode_at(self, t: int | None) -> TapPhaseControl:
+    def get_tap_phase_control_mode_at(self, t: int | None, scn_idx: int) -> TapPhaseControl:
         """
         :param t:
         :return:
         """
-        return get_at(self.tap_phase_control_mode, self.tap_phase_control_mode_prof, t)
+        return get_at(self.tap_phase_control_mode, self.tap_phase_control_mode_prof, t, scn_idx)
 
     @property
     def tap_module_min(self):

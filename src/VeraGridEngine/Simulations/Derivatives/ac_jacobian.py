@@ -8,9 +8,9 @@ import numpy as np
 from scipy.sparse import csr_matrix, csc_matrix
 from VeraGridEngine.Simulations.Derivatives.csr_derivatives import dSbus_dV_numba_sparse_csr
 from VeraGridEngine.Simulations.Derivatives.csc_derivatives import dSbus_dV_numba_sparse_csc
-from VeraGridEngine.basic_structures import IntVec, CxVec
+from VeraGridEngine.basic_structures import IntVec, CxVec, Vec
 from VeraGridEngine.Utils.NumericalMethods.common import make_lookup
-from VeraGridEngine.Utils.Sparse.csc2 import CSC
+from VeraGridEngine.Utils.Sparse.csc2 import CscTuple, csc_empty, csc_resize
 
 
 @jit(nopython=True, cache=True)
@@ -80,7 +80,7 @@ def create_J_csr(nbus, dS_dVm_x, dS_dVa_x, Yp, Yj, pvpq, pq, Jx, Jj, Jp):  # pra
     # first iterate pvpq (J11 and J12) (dP_dVa, dP_dVm)
     for r in range(npvpq):
 
-        # nnzStar is necessary to calculate nonzeros per row
+        # nnzStar is necessary to calculate non-zeros per row
         nnzStart = nnz
 
         # iterate columns of J11 = dS_dVa.real at positions in pvpq
@@ -90,20 +90,22 @@ def create_J_csr(nbus, dS_dVm_x, dS_dVa_x, Yp, Yj, pvpq, pq, Jx, Jj, Jp):  # pra
             cc = pvpq_lookup[Yj[c]]
 
             # entries for J11 and J12
-            if pvpq[cc] == Yj[c]:
-                # entry found
-                # equals entry of J11: J[r,cc] = dS_dVa[c].real
-                Jx[nnz] = dS_dVa_x[c].real
-                Jj[nnz] = cc
-                nnz += 1
-
-                # if entry is found in the "pq part" of pvpq = add entry of J12
-                if cc >= npv:
-                    Jx[nnz] = dS_dVm_x[c].real
-                    Jj[nnz] = cc + npq
+            # The lookup marks columns outside pvpq with -1.
+            if cc > -1:
+                if pvpq[cc] == Yj[c]:
+                    # entry found
+                    # equals entry of J11: J[r,cc] = dS_dVa[c].real
+                    Jx[nnz] = dS_dVa_x[c].real
+                    Jj[nnz] = cc
                     nnz += 1
 
-        # Jp: number of nonzeros per row = nnz - nnzStart (nnz at begging of loop - nnz at end of loop)
+                    # if entry is found in the "pq part" of pvpq = add entry of J12
+                    if cc >= npv:
+                        Jx[nnz] = dS_dVm_x[c].real
+                        Jj[nnz] = cc + npq
+                        nnz += 1
+
+        # Jp: number of non-zeros per row = nnz - nnzStart (nnz at begging of loop - nnz at end of loop)
         Jp[r + 1] = nnz - nnzStart + Jp[r]
 
     # second: iterate pq (J21 and J22) (dQ_dVa, dQ_dVm)
@@ -112,20 +114,22 @@ def create_J_csr(nbus, dS_dVm_x, dS_dVa_x, Yp, Yj, pvpq, pq, Jx, Jj, Jp):  # pra
         # iterate columns of J21 = dS_dVa.imag at positions in pvpq
         for c in range(Yp[pq[r]], Yp[pq[r] + 1]):
             cc = pvpq_lookup[Yj[c]]
-            if pvpq[cc] == Yj[c]:
-                # entry found
-                # equals entry of J21: J[r + lpvpq, cc] = dS_dVa[c].imag
-                Jx[nnz] = dS_dVa_x[c].imag
-                Jj[nnz] = cc
-                nnz += 1
-
-                if cc >= npv:
-                    # if entry is found in the "pq part" of pvpq = Add entry of J22
-                    Jx[nnz] = dS_dVm_x[c].imag
-                    Jj[nnz] = cc + npq
+            # The lookup marks columns outside pvpq with -1.
+            if cc > -1:
+                if pvpq[cc] == Yj[c]:
+                    # entry found
+                    # equals entry of J21: J[r + lpvpq, cc] = dS_dVa[c].imag
+                    Jx[nnz] = dS_dVa_x[c].imag
+                    Jj[nnz] = cc
                     nnz += 1
 
-        # Jp: number of nonzeros per row = nnz - nnzStart (nnz at begging of loop - nnz at end of loop)
+                    if cc >= npv:
+                        # if entry is found in the "pq part" of pvpq = Add entry of J22
+                        Jx[nnz] = dS_dVm_x[c].imag
+                        Jj[nnz] = cc + npq
+                        nnz += 1
+
+        # Jp: number of non-zeros per row = nnz - nnzStart (nnz at begging of loop - nnz at end of loop)
         Jp[r + npvpq + 1] = nnz - nnzStart + Jp[r + npvpq]
 
 
@@ -165,8 +169,8 @@ def AC_jacobian_csr(Ybus: csr_matrix, V: CxVec, pvpq: IntVec, pq: IntVec) -> csc
     return csr_matrix((Jx, Jj, Jp), shape=(nj, nj)).tocsc()
 
 
-@jit(nopython=True)
-def create_J_csc(nbus, Yx: CxVec, Yp: IntVec, Yi: IntVec, V: CxVec, pvpq, pq) -> CSC:
+@jit(nopython=True, cache=True)
+def create_J_csc(nbus, Yx: CxVec, Yp: IntVec, Yi: IntVec, V: CxVec, pvpq, pq) -> CscTuple:
     """
     Calculates Jacobian in CSC format.
 
@@ -187,11 +191,16 @@ def create_J_csc(nbus, Yx: CxVec, Yp: IntVec, Yi: IntVec, V: CxVec, pvpq, pq) ->
     """
 
     # create Jacobian from fast calc of dS_dV
-    dS_dVm_x, dS_dVa_x = dSbus_dV_numba_sparse_csc(Yx, Yp, Yi, V, np.abs(V))
+    empty_idx: IntVec = np.zeros(0, dtype=np.int64)
+    empty_cx: CxVec = np.zeros(0, dtype=np.complex128)
+    empty_fl: Vec = np.zeros(0, dtype=np.float64)
+    dS_dVm_x, dS_dVa_x = dSbus_dV_numba_sparse_csc(
+        Yx, Yp, Yi, V, np.abs(V), empty_idx, empty_cx, empty_fl, empty_fl
+    )
 
     nj = len(pvpq) + len(pq)
     nnz_estimate = 5 * len(dS_dVm_x)
-    J = CSC(nj, nj, nnz_estimate, False)
+    _, _, J_indices, J_indptr, J_data = csc_empty(nj, nj, nnz_estimate, False)
 
     # Note: The row and column pointer of of dVm and dVa are the same as the one from Ybus
 
@@ -204,7 +213,7 @@ def create_J_csc(nbus, Yx: CxVec, Yp: IntVec, Yi: IntVec, V: CxVec, pvpq, pq) ->
     # nonzeros in J
     nnz = 0
     p = 0
-    J.indptr[p] = nnz
+    J_indptr[p] = nnz
 
     # J1 and J3 -----------------------------------------------------------------------------------------
     for j in pvpq:  # columns
@@ -214,23 +223,27 @@ def create_J_csc(nbus, Yx: CxVec, Yp: IntVec, Yi: IntVec, V: CxVec, pvpq, pq) ->
             i = Yi[k]
             ii = lookup_dP[i]
 
-            if pvpq[ii] == i:
-                J.data[nnz] = dS_dVa_x[k].real
-                J.indices[nnz] = ii
-                nnz += 1
+            # The lookup marks unselected rows with -1; an empty selection has no element to compare.
+            if ii > -1:
+                if pvpq[ii] == i:
+                    J_data[nnz] = dS_dVa_x[k].real
+                    J_indices[nnz] = ii
+                    nnz += 1
 
         # J3
         for k in range(Yp[j], Yp[j + 1]):  # rows
             i = Yi[k]
             ii = lookup_dQ[i]
 
-            if pq[ii] == i:
-                J.data[nnz] = dS_dVa_x[k].imag
-                J.indices[nnz] = ii + npvpq
-                nnz += 1
+            # The lookup marks unselected rows with -1; an empty selection has no element to compare.
+            if ii > -1:
+                if pq[ii] == i:
+                    J_data[nnz] = dS_dVa_x[k].imag
+                    J_indices[nnz] = ii + npvpq
+                    nnz += 1
 
         p += 1
-        J.indptr[p] = nnz
+        J_indptr[p] = nnz
 
     # J2 and J4 -----------------------------------------------------------------------------------------
     for j in pq:  # columns
@@ -240,30 +253,33 @@ def create_J_csc(nbus, Yx: CxVec, Yp: IntVec, Yi: IntVec, V: CxVec, pvpq, pq) ->
             i = Yi[k]
             ii = lookup_dP[i]
 
-            if pvpq[ii] == i:
-                J.data[nnz] = dS_dVm_x[k].real
-                J.indices[nnz] = ii
-                nnz += 1
+            # The lookup marks unselected rows with -1; an empty selection has no element to compare.
+            if ii > -1:
+                if pvpq[ii] == i:
+                    J_data[nnz] = dS_dVm_x[k].real
+                    J_indices[nnz] = ii
+                    nnz += 1
 
         # J4
         for k in range(Yp[j], Yp[j + 1]):  # rows
             i = Yi[k]
             ii = lookup_dQ[i]
 
-            if pq[ii] == i:
-                J.data[nnz] = dS_dVm_x[k].imag
-                J.indices[nnz] = ii + npvpq
-                nnz += 1
+            # The lookup marks unselected rows with -1; an empty selection has no element to compare.
+            if ii > -1:
+                if pq[ii] == i:
+                    J_data[nnz] = dS_dVm_x[k].imag
+                    J_indices[nnz] = ii + npvpq
+                    nnz += 1
 
         p += 1
-        J.indptr[p] = nnz
+        J_indptr[p] = nnz
 
-    J.indptr[p] = nnz
-    J.resize(nnz)
-    return J
+    J_indptr[p] = nnz
+    return csc_resize((nj, nj, J_indices, J_indptr, J_data), nnz)
 
 
-def AC_jacobian(Ybus: csc_matrix, V: CxVec, pvpq: IntVec, pq: IntVec) -> CSC:
+def AC_jacobian(Ybus: csc_matrix, V: CxVec, pvpq: IntVec, pq: IntVec) -> CscTuple:
     """
     Create the AC Jacobian function with no embedded controls
     :param Ybus: Ybus matrix in CSC format
@@ -283,9 +299,10 @@ def AC_jacobian(Ybus: csc_matrix, V: CxVec, pvpq: IntVec, pq: IntVec) -> CSC:
     return J
 
 
-@jit(nopython=True)
+@jit(nopython=True, cache=True)
 def create_J_vc_csc(nbus: int, Yx: CxVec, Yp: IntVec, Yi: IntVec, V: CxVec,
-                    idx_dtheta: IntVec, idx_dVm: IntVec, idx_dP: IntVec, idx_dQ: IntVec) -> CSC:
+                    idx_dtheta: IntVec, idx_dVm: IntVec, idx_dP: IntVec, idx_dQ: IntVec,
+                    exp_bus_idx: IntVec, exp_S_pu: CxVec, exp_alpha: Vec, exp_beta: Vec) -> CscTuple:
     """
     Calculates Jacobian in CSC format.
 
@@ -304,15 +321,21 @@ def create_J_vc_csc(nbus: int, Yx: CxVec, Yp: IntVec, Yi: IntVec, V: CxVec,
     :param idx_dVm: pq, p
     :param idx_dP: pv, pq, p, pqv
     :param idx_dQ: pq, pqv
-    :return: Jacobina matrix
+    :param exp_bus_idx: Bus indices of active exponential loads.
+    :param exp_S_pu: Nominal exponential load complex powers in p.u.
+    :param exp_alpha: Active power voltage exponents.
+    :param exp_beta: Reactive power voltage exponents.
+    :return: Jacobian matrix
     """
 
     # create Jacobian from fast calc of dS_dV
-    dS_dVm_x, dS_dVa_x = dSbus_dV_numba_sparse_csc(Yx, Yp, Yi, V, np.abs(V))
+    dS_dVm_x, dS_dVa_x = dSbus_dV_numba_sparse_csc(
+        Yx, Yp, Yi, V, np.abs(V), exp_bus_idx, exp_S_pu, exp_alpha, exp_beta
+    )
 
     nj = len(idx_dtheta) + len(idx_dVm)
     nnz_estimate = 5 * len(dS_dVm_x)
-    J = CSC(nj, nj, nnz_estimate, False)
+    _, _, J_indices, J_indptr, J_data = csc_empty(nj, nj, nnz_estimate, False)
 
     # Note: The row and column pointer of dVm and dVa are the same as the one from Ybus
     lookup_dP = make_lookup(nbus, idx_dP)
@@ -321,10 +344,10 @@ def create_J_vc_csc(nbus: int, Yx: CxVec, Yp: IntVec, Yi: IntVec, V: CxVec,
     # get length of vectors
     n_no_slack = len(idx_dtheta)
 
-    # nonzeros in J
+    # non-zeros in J
     nnz = 0
     p = 0
-    J.indptr[p] = nnz
+    J_indptr[p] = nnz
 
     # J1 and J3 -----------------------------------------------------------------------------------------
     for j in idx_dtheta:  # columns
@@ -334,23 +357,27 @@ def create_J_vc_csc(nbus: int, Yx: CxVec, Yp: IntVec, Yi: IntVec, V: CxVec,
             i = Yi[k]
             ii = lookup_dP[i]
 
-            if idx_dtheta[ii] == i:
-                J.data[nnz] = dS_dVa_x[k].real
-                J.indices[nnz] = ii
-                nnz += 1
+            # The lookup marks unselected rows with -1; an empty selection has no element to compare.
+            if ii > -1:
+                if idx_dtheta[ii] == i:
+                    J_data[nnz] = dS_dVa_x[k].real
+                    J_indices[nnz] = ii
+                    nnz += 1
 
         # J3
         for k in range(Yp[j], Yp[j + 1]):  # rows
             i = Yi[k]
             ii = lookup_dQ[i]
 
-            if idx_dQ[ii] == i:
-                J.data[nnz] = dS_dVa_x[k].imag
-                J.indices[nnz] = ii + n_no_slack
-                nnz += 1
+            # The lookup marks unselected rows with -1; an empty selection has no element to compare.
+            if ii > -1:
+                if idx_dQ[ii] == i:
+                    J_data[nnz] = dS_dVa_x[k].imag
+                    J_indices[nnz] = ii + n_no_slack
+                    nnz += 1
 
         p += 1
-        J.indptr[p] = nnz
+        J_indptr[p] = nnz
 
     # J2 and J4 -----------------------------------------------------------------------------------------
     for j in idx_dVm:  # columns
@@ -360,30 +387,34 @@ def create_J_vc_csc(nbus: int, Yx: CxVec, Yp: IntVec, Yi: IntVec, V: CxVec,
             i = Yi[k]  # row at Y
             ii = lookup_dP[i]
 
-            if idx_dtheta[ii] == i:
-                J.data[nnz] = dS_dVm_x[k].real
-                J.indices[nnz] = ii
-                nnz += 1
+            # The lookup marks unselected rows with -1; an empty selection has no element to compare.
+            if ii > -1:
+                if idx_dtheta[ii] == i:
+                    J_data[nnz] = dS_dVm_x[k].real
+                    J_indices[nnz] = ii
+                    nnz += 1
 
         # J4
         for k in range(Yp[j], Yp[j + 1]):  # rows
             i = Yi[k]
             ii = lookup_dQ[i]
 
-            if idx_dQ[ii] == i:
-                J.data[nnz] = dS_dVm_x[k].imag
-                J.indices[nnz] = ii + n_no_slack
-                nnz += 1
+            # The lookup marks unselected rows with -1; an empty selection has no element to compare.
+            if ii > -1:
+                if idx_dQ[ii] == i:
+                    J_data[nnz] = dS_dVm_x[k].imag
+                    J_indices[nnz] = ii + n_no_slack
+                    nnz += 1
 
         p += 1
-        J.indptr[p] = nnz
+        J_indptr[p] = nnz
 
-    J.indptr[p] = nnz
-    J.resize(nnz)
-    return J
+    J_indptr[p] = nnz
+    return csc_resize((nj, nj, J_indices, J_indptr, J_data), nnz)
 
 
-def AC_jacobianVc(Ybus: csc_matrix, V: CxVec, idx_dtheta: IntVec, idx_dVm: IntVec, idx_dQ: IntVec) -> CSC:
+def AC_jacobianVc(Ybus: csc_matrix, V: CxVec, idx_dtheta: IntVec, idx_dVm: IntVec, idx_dQ: IntVec,
+                  exp_bus_idx: IntVec, exp_S_pu: CxVec, exp_alpha: Vec, exp_beta: Vec) -> CscTuple:
     """
     Create the AC Jacobian function with no embedded controls
     :param Ybus: Ybus matrix in CSC format
@@ -391,6 +422,10 @@ def AC_jacobianVc(Ybus: csc_matrix, V: CxVec, idx_dtheta: IntVec, idx_dVm: IntVe
     :param idx_dtheta: pv, pq, p, pqv
     :param idx_dVm: pq, p
     :param idx_dQ: pq, pqv
+    :param exp_bus_idx: Bus indices of active exponential loads.
+    :param exp_S_pu: Nominal exponential load complex powers in p.u.
+    :param exp_alpha: Active power voltage exponents.
+    :param exp_beta: Reactive power voltage exponents.
     :return: Jacobian Matrix in CSC format
     """
     if Ybus.format != 'csc':
@@ -399,6 +434,7 @@ def AC_jacobianVc(Ybus: csc_matrix, V: CxVec, idx_dtheta: IntVec, idx_dVm: IntVe
     nbus = Ybus.shape[0]
 
     # Create J in CSC order
-    J = create_J_vc_csc(nbus, Ybus.data, Ybus.indptr, Ybus.indices, V, idx_dtheta, idx_dVm, idx_dtheta, idx_dQ)
+    J = create_J_vc_csc(nbus, Ybus.data, Ybus.indptr, Ybus.indices, V, idx_dtheta, idx_dVm, idx_dtheta, idx_dQ,
+                        exp_bus_idx, exp_S_pu, exp_alpha, exp_beta)
 
     return J

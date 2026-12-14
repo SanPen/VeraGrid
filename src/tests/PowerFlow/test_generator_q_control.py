@@ -22,14 +22,14 @@ def test_q_control_true() -> None:
         power_flow = PowerFlowDriver(main_circuit, options)
         power_flow.run()
 
-        nc = compile_numerical_circuit_at(main_circuit)
+        nc = compile_numerical_circuit_at(main_circuit, scn_idx=0)
         indices = nc.get_simulation_indices()
         Qmax_bus, Qmin_bus = nc.get_reactive_power_limits()
         assert power_flow.results.converged
 
         for i in indices.pv:
             tol = 1e-4  # tolerance of the comparison
-            Q = power_flow.results.Sbus.imag[i]
+            Q = np.sum(power_flow.results.gen_q[nc.generator_data.bus_idx == i])
             Qmin = Qmin_bus[i] * nc.Sbase - tol
             Qmax = Qmax_bus[i] * nc.Sbase + tol
             ok = Qmin <= Q <= Qmax
@@ -53,7 +53,7 @@ def test_q_control_false():
         power_flow = PowerFlowDriver(main_circuit, options)
         power_flow.run()
 
-        nc = compile_numerical_circuit_at(main_circuit)
+        nc = compile_numerical_circuit_at(main_circuit, scn_idx=0)
 
         Q = power_flow.results.Sbus.imag
         Qmax_bus, Qmin_bus = nc.get_reactive_power_limits()

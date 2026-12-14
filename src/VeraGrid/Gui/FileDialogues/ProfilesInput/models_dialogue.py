@@ -16,8 +16,10 @@ from datetime import datetime, timedelta
 import VeraGrid.Gui.gui_functions as gf
 from VeraGrid.Gui.messages import yes_no_question
 from VeraGrid.Gui.general_dialogues import TimeReIndexDialogue
-from VeraGrid.Gui.dialog_lifecycle import delete_dialog_safely, exec_dialog_safely
+from VeraGrid.Gui.dialog_lifecycle import delete_dialog_safely, exec_dialog_safely, is_dialog_available
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
+from VeraGridEngine.Devices.types import ALL_DEV_TYPES
+from VeraGridEngine.enumerations import DeviceType
 from VeraGridEngine.IO.file_open import FileOpen
 from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.Utils.progress_bar import print_progress_bar
@@ -57,10 +59,16 @@ class GridsModelTimeDelegate(QtWidgets.QStyledItemDelegate):
         :param index: Edited model index.
         :return: None.
         """
-        value: object = index.model().data(index, QtCore.Qt.ItemDataRole.EditRole)
-        timestamp: pd.Timestamp = pd.to_datetime(value, errors='coerce')
+        value = index.model().data(index, QtCore.Qt.ItemDataRole.EditRole)
+        if not isinstance(value, (str, int, float, datetime, pd.Timestamp)):
+            editor.setDateTime(QtCore.QDateTime.currentDateTime())
+            return
+        else:
+            pass
 
-        if pd.isna(timestamp):
+        timestamp = pd.to_datetime(value, errors='coerce')
+
+        if pd.isna(timestamp) or not isinstance(timestamp, pd.Timestamp):
             editor.setDateTime(QtCore.QDateTime.currentDateTime())
         else:
             editor.setDateTime(QtCore.QDateTime(timestamp.year,
@@ -266,7 +274,7 @@ class GridsModel(QtCore.QAbstractTableModel):
 
         self.update()
 
-    def rowCount(self, parent: QtCore.QModelIndex = None) -> int:
+    def rowCount(self, parent: QtCore.QModelIndex = QtCore.QModelIndex()) -> int:
         """
 
         :param parent:
@@ -274,7 +282,7 @@ class GridsModel(QtCore.QAbstractTableModel):
         """
         return len(self._values_)
 
-    def columnCount(self, parent: QtCore.QModelIndex = None) -> int:
+    def columnCount(self, parent: QtCore.QModelIndex = QtCore.QModelIndex()) -> int:
         """
 
         :param parent:
@@ -282,7 +290,7 @@ class GridsModel(QtCore.QAbstractTableModel):
         """
         return len(self._headers_)
 
-    def data(self, index: QtCore.QModelIndex, role: int = QtCore.Qt.ItemDataRole.DisplayRole) -> None | str:
+    def data(self, index: QtCore.QModelIndex, role: int = QtCore.Qt.ItemDataRole.DisplayRole) -> None | str | pd.Timestamp:
         """
 
         :param index:
@@ -301,7 +309,7 @@ class GridsModel(QtCore.QAbstractTableModel):
 
     def setData(self,
                 index: QtCore.QModelIndex,
-                value: object,
+                value: str | int | float | datetime | pd.Timestamp,
                 role: int = QtCore.Qt.ItemDataRole.EditRole) -> bool:
         """
         Set the edited table value.
@@ -334,12 +342,12 @@ class GridsModel(QtCore.QAbstractTableModel):
             pass
 
         if column == 0:
-            edited_time = pd.to_datetime(value, errors='coerce')
-            if pd.isna(edited_time):
+            edited_time_raw = pd.to_datetime(value, errors='coerce')
+            if pd.isna(edited_time_raw) or not isinstance(edited_time_raw, pd.Timestamp):
                 return False
             else:
                 pass
-            self._values_[row].time = edited_time
+            self._values_[row].time = edited_time_raw
         elif column == 2:
             self._values_[row].path = str(value)
             self._values_[row].name = os.path.basename(str(value))
@@ -503,7 +511,7 @@ class GridsModel(QtCore.QAbstractTableModel):
             pass
 
         if data.hasFormat(self.row_mime_type):
-            payload = bytes(data.data(self.row_mime_type))
+            payload = bytes(data.data(self.row_mime_type).data())
             payload_text = payload.decode("utf-8")
             source_rows = json.loads(payload_text)
 
@@ -625,7 +633,7 @@ class ModelsProcessThread(QtCore.QThread):
 
 
 def build_main_elements_dict_by_type(main_grid: MultiCircuit,
-                                     use_secondary_key: bool) -> Dict[object, Dict[str, object]]:
+                                     use_secondary_key: bool) -> Dict[DeviceType, Dict[str, ALL_DEV_TYPES]]:
     """
     Build the element lookup dictionaries once for the whole import run.
 
@@ -633,9 +641,9 @@ def build_main_elements_dict_by_type(main_grid: MultiCircuit,
     :param use_secondary_key: Use the secondary key ("code") to match.
     :return: Lookup dictionaries indexed by device type.
     """
-    main_elements_dict_by_type: Dict[object, Dict[str, object]] = dict()
-    dev_template: object
-    device_type: object
+    main_elements_dict_by_type: Dict[DeviceType, Dict[str, ALL_DEV_TYPES]] = dict()
+    dev_template: ALL_DEV_TYPES
+    device_type: DeviceType
 
     # Precompute the dictionaries once because rebuilding them for every file
     # and every device type repeats the same work many times.
@@ -683,7 +691,7 @@ class ModelsInputGUI(QtWidgets.QDialog):
         self.ui.modelsTableView.setAcceptDrops(True)
         self.ui.modelsTableView.viewport().setAcceptDrops(True)
         self.ui.modelsTableView.setDropIndicatorShown(True)
-        self.ui.modelsTableView.setDragDropMode(QtWidgets.QAbstractItemView.DragDrop)
+        self.ui.modelsTableView.setDragDropMode(QtWidgets.QAbstractItemView.DragDropMode.DragDrop)
         self.ui.modelsTableView.setDefaultDropAction(QtCore.Qt.DropAction.CopyAction)
         self.ui.modelsTableView.setItemDelegateForColumn(0, GridsModelTimeDelegate(self.ui.modelsTableView))
         self.ui.modelsTableView.repaint()
@@ -839,6 +847,7 @@ class ModelsInputGUI(QtWidgets.QDialog):
         :return: None
         """
         thread_to_close: ModelsProcessThread | None = self.process_thread
+        cancelled: bool = thread_to_close is not None and thread_to_close.cancel_requested
 
         self.processing_active = False
         self.ui.progressBar.setValue(100)
@@ -858,7 +867,11 @@ class ModelsInputGUI(QtWidgets.QDialog):
         else:
             pass
 
-        self.accept()
+        if cancelled or self.close_after_processing or self.process_logger.has_errors():
+            self.process_logger.add_warning("The profile import did not complete; the grid may contain partial changes")
+            QtWidgets.QDialog.reject(self)
+        else:
+            self.accept()
 
     def prompt_close_while_processing(self) -> bool:
         """
@@ -894,15 +907,20 @@ class ModelsInputGUI(QtWidgets.QDialog):
         :return: None.
         """
         dlg: TimeReIndexDialogue = TimeReIndexDialogue()
+        dlg.setParent(self, dlg.windowFlags())
         try:
             dlg.setModal(True)
             exec_dialog_safely(dialog=dlg)
 
-            if dlg.is_accepted:
-                self.grids_model.re_index_time(t0=dlg.date_time_editor.dateTime().toPython(),
-                                               step_size=dlg.step_length.value(),
-                                               step_unit=dlg.units.currentData())
-                self.ui.modelsTableView.repaint()
+            if is_dialog_available(self) and is_dialog_available(dlg) and dlg.is_accepted:
+                t0_raw = dlg.date_time_editor.dateTime().toPython()
+                if isinstance(t0_raw, datetime):
+                    self.grids_model.re_index_time(t0=t0_raw,
+                                                   step_size=dlg.step_length.value(),
+                                                   step_unit=dlg.units.currentData())
+                    self.ui.modelsTableView.repaint()
+                else:
+                    pass
             else:
                 pass
         finally:
@@ -971,7 +989,7 @@ class ModelsInputGUI(QtWidgets.QDialog):
         loaded_grid: MultiCircuit | None
         progress_value: float
         worker_thread: ModelsProcessThread | None = self.process_thread
-        main_elements_dict_by_type: Dict[object, Dict[str, object]]
+        main_elements_dict_by_type: Dict[DeviceType, Dict[str, ALL_DEV_TYPES]]
 
         self.generate_time_array(main_grid=main_grid, logger=logger, items=items)
 
@@ -998,18 +1016,25 @@ class ModelsInputGUI(QtWidgets.QDialog):
 
             if os.path.exists(entry.path):
                 loaded_grid = FileOpen(entry.path).open()
-                main_grid.assign_grid(
-                    t=t,
-                    grid_to_add=loaded_grid,
-                    main_elements_dict_by_type=main_elements_dict_by_type,
-                    use_secondary_key=use_secondary_key,
-                    logger=logger
-                )
+                if loaded_grid is not None:
+                    main_grid.assign_grid(
+                        t=t,
+                        grid_to_add=loaded_grid,
+                        main_elements_dict_by_type=main_elements_dict_by_type,
+                        use_secondary_key=use_secondary_key,
+                        logger=logger,
+                        scn_idx=0,
+                    )
 
-                logger.add_info(msg="Loaded grid",
-                                device=name,
-                                device_property="Path",
-                                value=entry.path)
+                    logger.add_info(msg="Loaded grid",
+                                    device=name,
+                                    device_property="Path",
+                                    value=entry.path)
+                else:
+                    logger.add_error(msg="Could not load grid",
+                                     device=name,
+                                     device_property="Path",
+                                     value=entry.path)
             else:
                 pass
 
@@ -1029,32 +1054,46 @@ class ModelsInputGUI(QtWidgets.QDialog):
         # buses the branch must be disconnected too. This is to handle the
         # typical PSSe garbage modelling practices
         for elm in main_grid.get_branches_iter(add_vsc=True, add_hvdc=True):
-            if not (elm.bus_from.active and elm.bus_to.active):
-                elm.active = False
-                logger.add_warning(msg="Inconsistent active state",
-                                   device=elm.name,
-                                   device_property="Snapshot")
-
-            for t in range(main_grid.get_time_number()):
-                if not (elm.bus_from.active_prof[t] and elm.bus_to.active_prof[t]):
-                    elm.active_prof[t] = False
+            if elm.bus_from is not None and elm.bus_to is not None:
+                if not (elm.bus_from.active and elm.bus_to.active):
+                    elm.active = False
                     logger.add_warning(msg="Inconsistent active state",
                                        device=elm.name,
-                                       device_property=str(t))
+                                       device_property="Snapshot")
+                else:
+                    pass
+
+                for t in range(main_grid.get_time_number()):
+                    if not (elm.bus_from.active_prof[t] and elm.bus_to.active_prof[t]):
+                        elm.active_prof[t] = False
+                        logger.add_warning(msg="Inconsistent active state",
+                                           device=elm.name,
+                                           device_property=str(t))
+                    else:
+                        pass
+            else:
+                pass
 
         for elm in main_grid.get_injection_devices_iter():
-            if not elm.bus.active:
-                elm.active = False
-                logger.add_warning(msg="Inconsistent active state",
-                                   device=elm.name,
-                                   device_property="Snapshot")
-
-            for t in range(main_grid.get_time_number()):
-                if not elm.bus.active_prof[t]:
-                    elm.active_prof[t] = False
+            if elm.bus is not None:
+                if not elm.bus.active:
+                    elm.active = False
                     logger.add_warning(msg="Inconsistent active state",
                                        device=elm.name,
-                                       device_property=str(t))
+                                       device_property="Snapshot")
+                else:
+                    pass
+
+                for t in range(main_grid.get_time_number()):
+                    if not elm.bus.active_prof[t]:
+                        elm.active_prof[t] = False
+                        logger.add_warning(msg="Inconsistent active state",
+                                           device=elm.name,
+                                           device_property=str(t))
+                    else:
+                        pass
+            else:
+                pass
 
         if progress_func is not None:
             progress_func(100.0)

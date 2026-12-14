@@ -68,7 +68,7 @@ class CompOps(Enum):
 
         :return:
         """
-        return list(map(lambda c: c.value, cls))
+        return [c.value for c in cls]
 
 
 class FilterOps(Enum):
@@ -104,7 +104,7 @@ class FilterOps(Enum):
 
         :return:
         """
-        return list(map(lambda c: c.value, cls))
+        return [c.value for c in cls]
 
 
 class FilterSubject(Enum):
@@ -143,7 +143,7 @@ class FilterSubject(Enum):
 
         :return:
         """
-        return list(map(lambda c: c.value, cls))
+        return [c.value for c in cls]
 
 
 PRIMARY_TYPES = Union[float, bool, int, str]

@@ -1,0 +1,1551 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dynamic_model_import_types &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dynamic_model_import_types</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.dynamic_model_import_types</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Sequence</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.emt_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmtModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeviceType</span><span class="p">,</span> <span class="n">DynamicSimulationMode</span>
+
+
+<div class="viewcode-block" id="emit_dynamic_model_import_progress">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.emit_dynamic_model_import_progress">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">emit_dynamic_model_import_progress</span><span class="p">(</span><span class="n">progress_callback</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                                        <span class="n">progress_value</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                                        <span class="n">progress_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Emit one dynamic-model import progress update when a callback is available.</span>
+
+<span class="sd">    :param progress_callback: Optional UI progress callback.</span>
+<span class="sd">    :param progress_value: Integer percentage in ``[0, 100]``.</span>
+<span class="sd">    :param progress_text: User-facing progress label.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">progress_callback</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">progress_callback</span><span class="p">(</span><span class="n">progress_value</span><span class="p">,</span> <span class="n">progress_text</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="DynamicModelImportSource">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportSource">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DynamicModelImportSource</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Source format used by one imported dynamic-model bundle.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
+    <span class="n">ModelicaXml</span> <span class="o">=</span> <span class="s2">&quot;Modelica XML&quot;</span>
+    <span class="n">PowerFactoryDgs</span> <span class="o">=</span> <span class="s2">&quot;PowerFactory DGS&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="DynamicModelImportSourceProvenance">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportSourceProvenance">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DynamicModelImportSourceProvenance</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Typed DGS provenance for one separate dynamic catalogue entry.</span>
+
+<span class="sd">    :param root_dgs_id: Owning root ElmComp identifier.</span>
+<span class="sd">    :param root_name: Owning root ElmComp display name.</span>
+<span class="sd">    :param root_typ_id: Owning root ElmComp type identifier.</span>
+<span class="sd">    :param slot_dgs_id: Optional direct slot identifier.</span>
+<span class="sd">    :param slot_name: Optional direct slot display name.</span>
+<span class="sd">    :param slot_index: Optional ordinal pblk/pelm index.</span>
+<span class="sd">    :param slot_element: Optional raw BlkSlot default or prototype element reference.</span>
+<span class="sd">    :param slot_filter: Optional raw BlkSlot allowed-class filter.</span>
+<span class="sd">    :param source_element_dgs_id: Optional pElm source identifier.</span>
+<span class="sd">    :param source_element_name: Optional pElm source display name.</span>
+<span class="sd">    :param source_element_class: Optional pElm PowerFactory class name.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;_root_dgs_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_root_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_root_typ_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_slot_dgs_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_slot_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_slot_index&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_slot_element&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_slot_filter&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_source_element_dgs_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_source_element_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_source_element_class&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">root_dgs_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="n">root_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="n">root_typ_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="n">slot_dgs_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">slot_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">slot_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">slot_element</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">slot_filter</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">source_element_dgs_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">source_element_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">source_element_class</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Store immutable root, slot and source-element fields.</span>
+
+<span class="sd">        :param root_dgs_id: Owning root ElmComp identifier.</span>
+<span class="sd">        :param root_name: Owning root ElmComp display name.</span>
+<span class="sd">        :param root_typ_id: Owning root ElmComp type identifier.</span>
+<span class="sd">        :param slot_dgs_id: Optional direct slot identifier.</span>
+<span class="sd">        :param slot_name: Optional direct slot display name.</span>
+<span class="sd">        :param slot_index: Optional ordinal pblk/pelm index.</span>
+<span class="sd">        :param slot_element: Optional raw compatible-element reference.</span>
+<span class="sd">        :param slot_filter: Optional raw model filter text.</span>
+<span class="sd">        :param source_element_dgs_id: Optional pElm source identifier.</span>
+<span class="sd">        :param source_element_name: Optional pElm source display name.</span>
+<span class="sd">        :param source_element_class: Optional pElm class name.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_root_dgs_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">root_dgs_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_root_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">root_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_root_typ_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">root_typ_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_dgs_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">slot_dgs_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">slot_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">slot_index</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_element</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">slot_element</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_filter</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">slot_filter</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_dgs_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">source_element_dgs_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">source_element_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_class</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">source_element_class</span>
+
+<div class="viewcode-block" id="DynamicModelImportSourceProvenance.get_root_dgs_id">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportSourceProvenance.get_root_dgs_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_root_dgs_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the owning root ElmComp DGS identifier.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_root_dgs_id</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportSourceProvenance.get_root_name">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportSourceProvenance.get_root_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_root_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the owning root ElmComp display name.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_root_name</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportSourceProvenance.get_root_typ_id">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportSourceProvenance.get_root_typ_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_root_typ_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the owning root ElmComp type identifier.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_root_typ_id</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportSourceProvenance.get_slot_dgs_id">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportSourceProvenance.get_slot_dgs_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_slot_dgs_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the optional direct slot identifier.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_dgs_id</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportSourceProvenance.get_slot_name">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportSourceProvenance.get_slot_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_slot_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the optional direct slot display name.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_name</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportSourceProvenance.get_slot_index">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportSourceProvenance.get_slot_index">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_slot_index</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the optional ordinal pblk/pelm index.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_index</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportSourceProvenance.get_slot_element">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportSourceProvenance.get_slot_element">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_slot_element</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the optional raw BlkSlot compatible-element reference.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_element</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportSourceProvenance.get_slot_filter">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportSourceProvenance.get_slot_filter">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_slot_filter</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the optional raw BlkSlot model filter text.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_filter</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportSourceProvenance.get_source_element_dgs_id">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportSourceProvenance.get_source_element_dgs_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_element_dgs_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the optional pElm element identifier.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_dgs_id</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportSourceProvenance.get_source_element_name">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportSourceProvenance.get_source_element_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_element_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the optional pElm element display name.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_name</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportSourceProvenance.get_source_element_class">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportSourceProvenance.get_source_element_class">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_element_class</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the optional pElm PowerFactory class name.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_element_class</span></div>
+</div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntryAvailability">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntryAvailability">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DynamicModelImportEntryAvailability</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Source availability classification for one catalogue entry.</span>
+
+<span class="sd">    Metadata-only nodes preserve PowerFactory hierarchy and association data;</span>
+<span class="sd">    they are intentionally not reusable templates and are not parser failures.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
+    <span class="n">Importable</span> <span class="o">=</span> <span class="s2">&quot;Importable&quot;</span>
+    <span class="n">MetadataOnly</span> <span class="o">=</span> <span class="s2">&quot;Metadata only&quot;</span>
+    <span class="n">Failed</span> <span class="o">=</span> <span class="s2">&quot;Failed&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="DynamicModelImportEntryStatus">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntryStatus">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DynamicModelImportEntryStatus</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Final processing state for one selected dynamic catalogue entry.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
+    <span class="n">Added</span> <span class="o">=</span> <span class="s2">&quot;Added&quot;</span>
+    <span class="n">Deduplicated</span> <span class="o">=</span> <span class="s2">&quot;Deduplicated&quot;</span>
+    <span class="n">Renamed</span> <span class="o">=</span> <span class="s2">&quot;Renamed&quot;</span>
+    <span class="n">Failed</span> <span class="o">=</span> <span class="s2">&quot;Failed&quot;</span>
+    <span class="n">Skipped</span> <span class="o">=</span> <span class="s2">&quot;Skipped&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="DynamicModelImportEntryResult">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntryResult">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DynamicModelImportEntryResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Structured result for one dynamic-model catalogue entry.</span>
+
+<span class="sd">    :param unique_key: Stable source catalogue key.</span>
+<span class="sd">    :param requested_name: Source display name.</span>
+<span class="sd">    :param final_name: Final circuit template name, when available.</span>
+<span class="sd">    :param domain: Selected target domain.</span>
+<span class="sd">    :param status: Explicit processing outcome.</span>
+<span class="sd">    :param source_provenance: DGS root/slot/element provenance, when available.</span>
+<span class="sd">    :param message: Human-readable diagnostic.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;_unique_key&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_requested_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_final_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_domain&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_status&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_source_provenance&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_persisted_path&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_message&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">unique_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="n">requested_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="n">final_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">domain</span><span class="p">:</span> <span class="n">DynamicSimulationMode</span><span class="p">,</span>
+            <span class="n">status</span><span class="p">:</span> <span class="n">DynamicModelImportEntryStatus</span><span class="p">,</span>
+            <span class="n">source_provenance</span><span class="p">:</span> <span class="n">DynamicModelImportSourceProvenance</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Store one fixed-size import result.</span>
+
+<span class="sd">        :param unique_key: Stable source catalogue key.</span>
+<span class="sd">        :param requested_name: Source display name.</span>
+<span class="sd">        :param final_name: Final circuit template name, when available.</span>
+<span class="sd">        :param domain: Selected target domain.</span>
+<span class="sd">        :param status: Explicit processing outcome.</span>
+<span class="sd">        :param source_provenance: DGS root/slot/element provenance, when available.</span>
+<span class="sd">        :param message: Human-readable diagnostic.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_unique_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">unique_key</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_requested_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">requested_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_final_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">final_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_domain</span><span class="p">:</span> <span class="n">DynamicSimulationMode</span> <span class="o">=</span> <span class="n">domain</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_status</span><span class="p">:</span> <span class="n">DynamicModelImportEntryStatus</span> <span class="o">=</span> <span class="n">status</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_provenance</span><span class="p">:</span> <span class="n">DynamicModelImportSourceProvenance</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">source_provenance</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_persisted_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">message</span>
+
+<div class="viewcode-block" id="DynamicModelImportEntryResult.get_unique_key">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntryResult.get_unique_key">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_unique_key</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the stable source key.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unique_key</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntryResult.get_requested_name">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntryResult.get_requested_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_requested_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the requested source display name.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_requested_name</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntryResult.get_final_name">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntryResult.get_final_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_final_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the final circuit template name.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_final_name</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntryResult.get_domain">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntryResult.get_domain">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_domain</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicSimulationMode</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the selected target domain.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_domain</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntryResult.get_status">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntryResult.get_status">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_status</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicModelImportEntryStatus</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the explicit processing status.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_status</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntryResult.get_source_provenance">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntryResult.get_source_provenance">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_provenance</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicModelImportSourceProvenance</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the DGS root/slot/element provenance, when available.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_provenance</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntryResult.set_persisted_path">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntryResult.set_persisted_path">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_persisted_path</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">persisted_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Store a canonical persisted artefact path for compatibility reporting.</span>
+
+<span class="sd">        :param persisted_path: Written non-executable artefact path.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_persisted_path</span> <span class="o">=</span> <span class="n">persisted_path</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntryResult.get_persisted_path">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntryResult.get_persisted_path">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_persisted_path</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the persisted artefact path, when one was written.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_persisted_path</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntryResult.set_message">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntryResult.set_message">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Replace the handled outcome diagnostic.</span>
+
+<span class="sd">        :param message: New human-readable diagnostic.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_message</span> <span class="o">=</span> <span class="n">message</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntryResult.get_message">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntryResult.get_message">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_message</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the handled outcome diagnostic.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_message</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_count_dynamic_model_import_result_status</span><span class="p">(</span>
+        <span class="n">entry_results</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">DynamicModelImportEntryResult</span><span class="p">],</span>
+        <span class="n">status</span><span class="p">:</span> <span class="n">DynamicModelImportEntryStatus</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Count entry results with one explicit processing status.</span>
+
+<span class="sd">    :param entry_results: Ordered structured entry results.</span>
+<span class="sd">    :param status: Status to count.</span>
+<span class="sd">    :return: Matching result count.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">entry_result</span><span class="p">:</span> <span class="n">DynamicModelImportEntryResult</span>
+    <span class="k">for</span> <span class="n">entry_result</span> <span class="ow">in</span> <span class="n">entry_results</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">entry_result</span><span class="o">.</span><span class="n">get_status</span><span class="p">()</span> <span class="o">==</span> <span class="n">status</span><span class="p">:</span>
+            <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">count</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_count_persisted_dynamic_model_import_results</span><span class="p">(</span>
+        <span class="n">entry_results</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">DynamicModelImportEntryResult</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Count entry results carrying a successfully persisted artefact.</span>
+
+<span class="sd">    :param entry_results: Ordered structured entry results.</span>
+<span class="sd">    :return: Results carrying a persisted artefact path.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">entry_result</span><span class="p">:</span> <span class="n">DynamicModelImportEntryResult</span>
+    <span class="k">for</span> <span class="n">entry_result</span> <span class="ow">in</span> <span class="n">entry_results</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">entry_result</span><span class="o">.</span><span class="n">get_persisted_path</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">count</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_count_dgs_source_associations</span><span class="p">(</span>
+        <span class="n">entry_results</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">DynamicModelImportEntryResult</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Count results carrying one exact ElmComp pblk/pelm source relation.</span>
+
+<span class="sd">    :param entry_results: Ordered structured entry results.</span>
+<span class="sd">    :return: Results with a root slot and referenced source element.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">entry_result</span><span class="p">:</span> <span class="n">DynamicModelImportEntryResult</span>
+    <span class="n">source_provenance</span><span class="p">:</span> <span class="n">DynamicModelImportSourceProvenance</span> <span class="o">|</span> <span class="kc">None</span>
+
+    <span class="k">for</span> <span class="n">entry_result</span> <span class="ow">in</span> <span class="n">entry_results</span><span class="p">:</span>
+        <span class="n">source_provenance</span> <span class="o">=</span> <span class="n">entry_result</span><span class="o">.</span><span class="n">get_source_provenance</span><span class="p">()</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">source_provenance</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span>
+                <span class="n">source_provenance</span><span class="o">.</span><span class="n">get_slot_index</span><span class="p">()</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span>
+                <span class="n">source_provenance</span><span class="o">.</span><span class="n">get_source_element_dgs_id</span><span class="p">()</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">):</span>
+            <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="k">return</span> <span class="n">count</span>
+
+
+<div class="viewcode-block" id="DynamicModelImportReport">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportReport">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DynamicModelImportReport</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Aggregate structured result for one massive dynamic-model import.</span>
+
+<span class="sd">    :param discovered_count: Total source catalogue entries.</span>
+<span class="sd">    :param importable_count: Entries with a materialized source template.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;_discovered_count&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_importable_count&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_entry_results&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_activation_report&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">discovered_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">importable_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize one empty report with source catalogue counts.</span>
+
+<span class="sd">        :param discovered_count: Total source catalogue entries.</span>
+<span class="sd">        :param importable_count: Entries with a materialized source template.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_discovered_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">discovered_count</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_importable_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">importable_count</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_entry_results</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">DynamicModelImportEntryResult</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_activation_report</span><span class="p">:</span> <span class="n">DgsDynamicModelActivationReport</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="DynamicModelImportReport.add_entry_result">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportReport.add_entry_result">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_entry_result</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">entry_result</span><span class="p">:</span> <span class="n">DynamicModelImportEntryResult</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Append one entry result in deterministic catalogue order.</span>
+
+<span class="sd">        :param entry_result: Completed entry outcome.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_entry_results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">entry_result</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportReport.get_discovered_count">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportReport.get_discovered_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_discovered_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the number of source catalogue entries.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_discovered_count</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportReport.get_importable_count">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportReport.get_importable_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_importable_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the number of materialized source entries.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_importable_count</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportReport.get_entry_results">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportReport.get_entry_results">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_entry_results</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">DynamicModelImportEntryResult</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return a defensive copy of the ordered entry results.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_entry_results</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportReport.get_added_count">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportReport.get_added_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_added_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return added templates, including collision-safe renamed additions.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">_count_dynamic_model_import_result_status</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_entry_results</span><span class="p">,</span>
+            <span class="n">DynamicModelImportEntryStatus</span><span class="o">.</span><span class="n">Added</span><span class="p">,</span>
+        <span class="p">)</span> <span class="o">+</span> <span class="n">_count_dynamic_model_import_result_status</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_entry_results</span><span class="p">,</span>
+            <span class="n">DynamicModelImportEntryStatus</span><span class="o">.</span><span class="n">Renamed</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportReport.get_deduplicated_count">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportReport.get_deduplicated_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_deduplicated_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return structurally equivalent entries reused from the circuit.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">_count_dynamic_model_import_result_status</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_entry_results</span><span class="p">,</span>
+            <span class="n">DynamicModelImportEntryStatus</span><span class="o">.</span><span class="n">Deduplicated</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportReport.get_renamed_count">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportReport.get_renamed_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_renamed_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return collisions installed with source-qualified names.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">_count_dynamic_model_import_result_status</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_entry_results</span><span class="p">,</span>
+            <span class="n">DynamicModelImportEntryStatus</span><span class="o">.</span><span class="n">Renamed</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportReport.get_failed_count">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportReport.get_failed_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_failed_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return entries that could not be materialized or installed.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">_count_dynamic_model_import_result_status</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_entry_results</span><span class="p">,</span>
+            <span class="n">DynamicModelImportEntryStatus</span><span class="o">.</span><span class="n">Failed</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportReport.get_skipped_count">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportReport.get_skipped_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_skipped_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return metadata-only or duplicate entries intentionally not installed.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">_count_dynamic_model_import_result_status</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_entry_results</span><span class="p">,</span>
+            <span class="n">DynamicModelImportEntryStatus</span><span class="o">.</span><span class="n">Skipped</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportReport.get_persisted_count">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportReport.get_persisted_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_persisted_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the number of successfully persisted artefacts.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">_count_persisted_dynamic_model_import_results</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_entry_results</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportReport.get_source_association_count">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportReport.get_source_association_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_association_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return exact DGS root/slot/element relations retained by the report.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">_count_dgs_source_associations</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_entry_results</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportReport.set_activation_report">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportReport.set_activation_report">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_activation_report</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">activation_report</span><span class="p">:</span> <span class="s2">&quot;DgsDynamicModelActivationReport&quot;</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Store the explicit DGS host activation outcome.</span>
+
+<span class="sd">        :param activation_report: Root-to-device activation report.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_activation_report</span> <span class="o">=</span> <span class="n">activation_report</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportReport.get_activation_report">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportReport.get_activation_report">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_activation_report</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;DgsDynamicModelActivationReport | None&quot;</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the explicit DGS host activation outcome.</span>
+
+<span class="sd">        :return: Activation report or ``None`` for non-DGS imports.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_activation_report</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportReport.get_activated_device_model_count">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportReport.get_activated_device_model_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_activated_device_model_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the number of device models assigned by exact DGS identity.</span>
+
+<span class="sd">        :return: Newly activated device model count.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_activation_report</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">result</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_activation_report</span><span class="o">.</span><span class="n">get_physical_activated_count</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">result</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DgsDynamicModelActivationReport">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DgsDynamicModelActivationReport">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsDynamicModelActivationReport</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Summarize exact DGS composite-root activation on physical devices.</span>
+
+<span class="sd">    The counters separate safe assignments from already active, ambiguous,</span>
+<span class="sd">    unresolved, conflicting and failed roots so partial imports remain</span>
+<span class="sd">    inspectable without turning one unsupported controller into a file failure.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;_activated_count&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_physical_activated_count&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_logical_activated_count&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_already_active_count&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_ambiguous_count&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_unresolved_count&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_conflict_count&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_failed_count&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize an empty fixed-shape activation report.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_activated_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_physical_activated_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_logical_activated_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_already_active_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_ambiguous_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_unresolved_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_conflict_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_failed_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+
+<div class="viewcode-block" id="DgsDynamicModelActivationReport.record_physical_activated">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DgsDynamicModelActivationReport.record_physical_activated">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">record_physical_activated</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Record one newly assigned physical dynamic host.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_activated_count</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_physical_activated_count</span> <span class="o">+=</span> <span class="mi">1</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicModelActivationReport.record_logical_activated">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DgsDynamicModelActivationReport.record_logical_activated">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">record_logical_activated</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Record one newly assigned non-physical composite controller.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_activated_count</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_logical_activated_count</span> <span class="o">+=</span> <span class="mi">1</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicModelActivationReport.record_already_active">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DgsDynamicModelActivationReport.record_already_active">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">record_already_active</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Record one idempotently retained host assignment.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_already_active_count</span> <span class="o">+=</span> <span class="mi">1</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicModelActivationReport.record_ambiguous">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DgsDynamicModelActivationReport.record_ambiguous">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">record_ambiguous</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Record one root with several possible physical hosts.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_ambiguous_count</span> <span class="o">+=</span> <span class="mi">1</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicModelActivationReport.record_unresolved">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DgsDynamicModelActivationReport.record_unresolved">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">record_unresolved</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Record one exact source host that is absent from the circuit.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_unresolved_count</span> <span class="o">+=</span> <span class="mi">1</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicModelActivationReport.record_conflict">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DgsDynamicModelActivationReport.record_conflict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">record_conflict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Record one host that already carries another dynamic template.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_conflict_count</span> <span class="o">+=</span> <span class="mi">1</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicModelActivationReport.record_failed">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DgsDynamicModelActivationReport.record_failed">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">record_failed</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Record one handled template-assignment failure.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_failed_count</span> <span class="o">+=</span> <span class="mi">1</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicModelActivationReport.get_activated_count">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DgsDynamicModelActivationReport.get_activated_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_activated_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return newly assigned host count.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_activated_count</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicModelActivationReport.get_physical_activated_count">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DgsDynamicModelActivationReport.get_physical_activated_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_physical_activated_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return newly assigned physical-device host count.</span>
+
+<span class="sd">        :return: Physical activation count.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_physical_activated_count</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicModelActivationReport.get_logical_activated_count">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DgsDynamicModelActivationReport.get_logical_activated_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_logical_activated_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return newly assigned non-physical controller count.</span>
+
+<span class="sd">        :return: Logical activation count.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_logical_activated_count</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicModelActivationReport.get_already_active_count">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DgsDynamicModelActivationReport.get_already_active_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_already_active_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return idempotently retained host count.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_already_active_count</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicModelActivationReport.get_ambiguous_count">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DgsDynamicModelActivationReport.get_ambiguous_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_ambiguous_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return ambiguous root count.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ambiguous_count</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicModelActivationReport.get_unresolved_count">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DgsDynamicModelActivationReport.get_unresolved_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_unresolved_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return unresolved exact host count.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unresolved_count</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicModelActivationReport.get_conflict_count">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DgsDynamicModelActivationReport.get_conflict_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_conflict_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return conflicting pre-existing assignment count.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_conflict_count</span></div>
+
+
+<div class="viewcode-block" id="DgsDynamicModelActivationReport.get_failed_count">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DgsDynamicModelActivationReport.get_failed_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_failed_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return handled assignment failure count.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_failed_count</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DynamicModelImportSelectionRequest">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportSelectionRequest">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DynamicModelImportSelectionRequest</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Explicit import request for one selected entry.</span>
+
+<span class="sd">    :param entry_key: Stable key of the selected import entry.</span>
+<span class="sd">    :param target_domain: Selected target reusable-template domain.</span>
+<span class="sd">    :param device_tpe: Selected supported VeraGrid device type.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;_entry_key&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_target_domain&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_device_tpe&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">entry_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="n">target_domain</span><span class="p">:</span> <span class="n">DynamicSimulationMode</span><span class="p">,</span>
+            <span class="n">device_tpe</span><span class="p">:</span> <span class="n">DeviceType</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Build one explicit import request.</span>
+
+<span class="sd">        :param entry_key: Stable entry key.</span>
+<span class="sd">        :param target_domain: Selected reusable-template domain.</span>
+<span class="sd">        :param device_tpe: Selected supported device type.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_entry_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">entry_key</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_target_domain</span><span class="p">:</span> <span class="n">DynamicSimulationMode</span> <span class="o">=</span> <span class="n">target_domain</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_device_tpe</span><span class="p">:</span> <span class="n">DeviceType</span> <span class="o">=</span> <span class="n">device_tpe</span>
+
+<div class="viewcode-block" id="DynamicModelImportSelectionRequest.get_entry_key">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportSelectionRequest.get_entry_key">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_entry_key</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the selected entry key.</span>
+
+<span class="sd">        :return: Stable entry key.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_entry_key</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportSelectionRequest.get_target_domain">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportSelectionRequest.get_target_domain">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_target_domain</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicSimulationMode</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the selected reusable-template domain.</span>
+
+<span class="sd">        :return: Target domain.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_target_domain</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportSelectionRequest.get_device_tpe">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportSelectionRequest.get_device_tpe">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_device_tpe</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DeviceType</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the selected supported device type.</span>
+
+<span class="sd">        :return: Supported device type.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_device_tpe</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DynamicModelLoadedUserTemplate">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelLoadedUserTemplate">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DynamicModelLoadedUserTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    One persisted user template materialized from the ``user_templates`` folder.</span>
+
+<span class="sd">    :param payload_path: Source declarative JSON payload path.</span>
+<span class="sd">    :param domain: Selected reusable-template domain restored from metadata.</span>
+<span class="sd">    :param device_tpe: Selected supported device type restored from metadata.</span>
+<span class="sd">    :param template_obj: Materialized RMS or EMT reusable template.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;_payload_path&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_domain&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_device_tpe&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_template_obj&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">payload_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+            <span class="n">domain</span><span class="p">:</span> <span class="n">DynamicSimulationMode</span><span class="p">,</span>
+            <span class="n">device_tpe</span><span class="p">:</span> <span class="n">DeviceType</span><span class="p">,</span>
+            <span class="n">template_obj</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Build one materialized persisted user template descriptor.</span>
+
+<span class="sd">        :param payload_path: Source declarative JSON payload path.</span>
+<span class="sd">        :param domain: Restored reusable-template domain.</span>
+<span class="sd">        :param device_tpe: Restored supported device type.</span>
+<span class="sd">        :param template_obj: Materialized RMS or EMT template.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_payload_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">payload_path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_domain</span><span class="p">:</span> <span class="n">DynamicSimulationMode</span> <span class="o">=</span> <span class="n">domain</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_device_tpe</span><span class="p">:</span> <span class="n">DeviceType</span> <span class="o">=</span> <span class="n">device_tpe</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_template_obj</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span> <span class="o">=</span> <span class="n">template_obj</span>
+
+<div class="viewcode-block" id="DynamicModelLoadedUserTemplate.get_payload_path">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelLoadedUserTemplate.get_payload_path">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_payload_path</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the persisted declarative payload path.</span>
+
+<span class="sd">        :return: Persisted JSON payload path.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_payload_path</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelLoadedUserTemplate.get_domain">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelLoadedUserTemplate.get_domain">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_domain</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicSimulationMode</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the restored reusable-template domain.</span>
+
+<span class="sd">        :return: Restored domain.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_domain</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelLoadedUserTemplate.get_device_tpe">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelLoadedUserTemplate.get_device_tpe">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_device_tpe</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DeviceType</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the restored supported device type.</span>
+
+<span class="sd">        :return: Restored device type.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_device_tpe</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelLoadedUserTemplate.get_template_obj">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelLoadedUserTemplate.get_template_obj">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_template_obj</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the materialized reusable template object.</span>
+
+<span class="sd">        :return: RMS or EMT template object.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template_obj</span></div>
+</div>
+
+
+<div class="viewcode-block" id="DynamicModelPersistenceKind">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelPersistenceKind">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DynamicModelPersistenceKind</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Persistence strategy used for a trusted imported dynamic-model source.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
+    <span class="n">ModelicaXml</span> <span class="o">=</span> <span class="s2">&quot;Modelica XML&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="DynamicModelPersistenceSpec">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelPersistenceSpec">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DynamicModelPersistenceSpec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Typed persistence descriptor used to export one imported entry to Python.</span>
+
+<span class="sd">    :param kind: Export strategy.</span>
+<span class="sd">    :param source_path: Source file path.</span>
+<span class="sd">    :param template_name: Output template name.</span>
+<span class="sd">    :param root_name: Optional root ElmComp display name.</span>
+<span class="sd">    :param root_typ_id: Optional root ElmComp typ_id.</span>
+<span class="sd">    :param slot_name: Optional root slot name.</span>
+<span class="sd">    :param block_name: Optional selected block name.</span>
+<span class="sd">    :param block_id: Optional selected block identifier.</span>
+<span class="sd">    :param module_stem: Output module stem.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;_kind&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_source_path&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_template_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_root_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_root_typ_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_slot_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_block_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_block_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_module_stem&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">kind</span><span class="p">:</span> <span class="n">DynamicModelPersistenceKind</span><span class="p">,</span>
+            <span class="n">source_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="n">template_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="n">module_stem</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="n">root_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">root_typ_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">slot_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">block_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">block_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Build one typed persistence descriptor.</span>
+
+<span class="sd">        :param kind: Export strategy.</span>
+<span class="sd">        :param source_path: Source file path.</span>
+<span class="sd">        :param template_name: Output template name.</span>
+<span class="sd">        :param module_stem: Output module stem.</span>
+<span class="sd">        :param root_name: Optional root ElmComp display name.</span>
+<span class="sd">        :param root_typ_id: Optional root ElmComp typ_id.</span>
+<span class="sd">        :param slot_name: Optional root slot name.</span>
+<span class="sd">        :param block_name: Optional selected block name.</span>
+<span class="sd">        :param block_id: Optional selected block identifier.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span><span class="p">:</span> <span class="n">DynamicModelPersistenceKind</span> <span class="o">=</span> <span class="n">kind</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">source_path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">template_name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_module_stem</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">module_stem</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_root_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">root_name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">root_name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_root_typ_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">root_typ_id</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">root_typ_id</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_slot_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">slot_name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">slot_name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_block_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">block_name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">block_name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_block_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">block_id</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">block_id</span><span class="p">)</span>
+
+<div class="viewcode-block" id="DynamicModelPersistenceSpec.get_kind">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelPersistenceSpec.get_kind">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_kind</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicModelPersistenceKind</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the export strategy.</span>
+
+<span class="sd">        :return: Export strategy.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelPersistenceSpec.get_source_path">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelPersistenceSpec.get_source_path">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_path</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the source file path.</span>
+
+<span class="sd">        :return: Source path.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_path</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelPersistenceSpec.get_template_name">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelPersistenceSpec.get_template_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_template_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the output template name.</span>
+
+<span class="sd">        :return: Template name.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template_name</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelPersistenceSpec.get_root_name">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelPersistenceSpec.get_root_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_root_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the optional root ElmComp name.</span>
+
+<span class="sd">        :return: Root name or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_root_name</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelPersistenceSpec.get_root_typ_id">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelPersistenceSpec.get_root_typ_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_root_typ_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the optional root ElmComp typ_id.</span>
+
+<span class="sd">        :return: Root typ_id or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_root_typ_id</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelPersistenceSpec.get_slot_name">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelPersistenceSpec.get_slot_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_slot_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the optional slot name.</span>
+
+<span class="sd">        :return: Slot name or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slot_name</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelPersistenceSpec.get_block_name">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelPersistenceSpec.get_block_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_block_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the optional selected block name.</span>
+
+<span class="sd">        :return: Block name or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_block_name</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelPersistenceSpec.get_block_id">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelPersistenceSpec.get_block_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_block_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the optional selected block identifier.</span>
+
+<span class="sd">        :return: Block identifier or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_block_id</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelPersistenceSpec.get_module_stem">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelPersistenceSpec.get_module_stem">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_module_stem</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the output module stem.</span>
+
+<span class="sd">        :return: Module stem.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_module_stem</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DynamicModelImportEntry">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntry">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DynamicModelImportEntry</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    One importable dynamic-model source entry.</span>
+
+<span class="sd">    :param unique_key: Stable key used by the GUI selection dialog.</span>
+<span class="sd">    :param display_name: Human-readable entry label.</span>
+<span class="sd">    :param source_tpe: Source format used to build this entry.</span>
+<span class="sd">    :param source_block: Domain-neutral imported block, or ``None`` when the</span>
+<span class="sd">        source entry could not be materialized.</span>
+<span class="sd">    :param notes_text: Human-readable warning or support notes.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;_unique_key&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_display_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_source_tpe&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_source_block&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_notes_text&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_parent_key&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_persistence_spec&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_source_provenance&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_installed_template&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_availability&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">unique_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="n">display_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="n">source_tpe</span><span class="p">:</span> <span class="n">DynamicModelImportSource</span><span class="p">,</span>
+            <span class="n">source_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">notes_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="n">parent_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">persistence_spec</span><span class="p">:</span> <span class="n">DynamicModelPersistenceSpec</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">source_provenance</span><span class="p">:</span> <span class="n">DynamicModelImportSourceProvenance</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">availability</span><span class="p">:</span> <span class="n">DynamicModelImportEntryAvailability</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Build one importable dynamic-model entry.</span>
+
+<span class="sd">        :param unique_key: Stable selection key.</span>
+<span class="sd">        :param display_name: Human-readable entry label.</span>
+<span class="sd">        :param source_tpe: Source format.</span>
+<span class="sd">        :param source_block: Domain-neutral imported block or ``None``.</span>
+<span class="sd">        :param notes_text: Human-readable notes.</span>
+<span class="sd">        :param parent_key: Optional parent catalogue entry key.</span>
+<span class="sd">        :param persistence_spec: Optional canonical Python persistence specification.</span>
+<span class="sd">        :param source_provenance: Optional typed DGS origin and host metadata.</span>
+<span class="sd">        :param availability: Explicit source availability, or automatic</span>
+<span class="sd">            source-block classification.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_unique_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">unique_key</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_display_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">display_name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_tpe</span><span class="p">:</span> <span class="n">DynamicModelImportSource</span> <span class="o">=</span> <span class="n">source_tpe</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">source_block</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_notes_text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">notes_text</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_parent_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">parent_key</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">parent_key</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_persistence_spec</span><span class="p">:</span> <span class="n">DynamicModelPersistenceSpec</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">persistence_spec</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_provenance</span><span class="p">:</span> <span class="n">DynamicModelImportSourceProvenance</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">source_provenance</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_installed_template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">availability</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">source_block</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_availability</span><span class="p">:</span> <span class="n">DynamicModelImportEntryAvailability</span> <span class="o">=</span> <span class="n">DynamicModelImportEntryAvailability</span><span class="o">.</span><span class="n">Failed</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_availability</span> <span class="o">=</span> <span class="n">DynamicModelImportEntryAvailability</span><span class="o">.</span><span class="n">Importable</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_availability</span> <span class="o">=</span> <span class="n">availability</span>
+
+<div class="viewcode-block" id="DynamicModelImportEntry.get_unique_key">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntry.get_unique_key">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_unique_key</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the stable selection key.</span>
+
+<span class="sd">        :return: Stable selection key.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unique_key</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntry.get_display_name">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntry.get_display_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_display_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the human-readable display name.</span>
+
+<span class="sd">        :return: Entry display name.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_display_name</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntry.get_source_tpe">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntry.get_source_tpe">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_tpe</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicModelImportSource</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the source format.</span>
+
+<span class="sd">        :return: Source format enum.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_tpe</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntry.get_source_block">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntry.get_source_block">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_block</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Block</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the imported domain-neutral symbolic block.</span>
+
+<span class="sd">        :return: Imported symbolic block or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_block</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntry.get_notes_text">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntry.get_notes_text">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_notes_text</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the import notes string.</span>
+
+<span class="sd">        :return: Import notes.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_notes_text</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntry.get_parent_key">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntry.get_parent_key">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_parent_key</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the parent selection key when this entry belongs to a hierarchy.</span>
+
+<span class="sd">        :return: Parent entry key or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parent_key</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntry.get_persistence_spec">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntry.get_persistence_spec">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_persistence_spec</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicModelPersistenceSpec</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the Python-export persistence descriptor.</span>
+
+<span class="sd">        :return: Persistence descriptor or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_persistence_spec</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntry.get_source_provenance">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntry.get_source_provenance">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_provenance</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicModelImportSourceProvenance</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return typed DGS provenance and host-resolution metadata.</span>
+
+<span class="sd">        :return: Source provenance or ``None`` for formats without DGS origin.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_provenance</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntry.get_availability">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntry.get_availability">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_availability</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicModelImportEntryAvailability</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the explicit source availability classification.</span>
+
+<span class="sd">        :return: Importable, metadata-only or failed classification.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_availability</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntry.set_installed_template">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntry.set_installed_template">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_installed_template</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">template_obj</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Store the circuit template selected by add or deduplication processing.</span>
+
+<span class="sd">        :param template_obj: Installed or equivalent circuit template, or ``None``.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_installed_template</span> <span class="o">=</span> <span class="n">template_obj</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntry.get_installed_template">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntry.get_installed_template">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_installed_template</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the circuit template produced by the latest import operation.</span>
+
+<span class="sd">        :return: Added/equivalent circuit template or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_installed_template</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportEntry.is_importable">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportEntry.is_importable">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_importable</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return whether the entry can be added to the circuit.</span>
+
+<span class="sd">        :return: ``True`` when the entry has a materialized source block.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_availability</span> <span class="o">==</span> <span class="n">DynamicModelImportEntryAvailability</span><span class="o">.</span><span class="n">Importable</span> <span class="ow">and</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_source_block</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DynamicModelImportBundle">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportBundle">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DynamicModelImportBundle</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Group of imported dynamic-model entries built from one source file.</span>
+
+<span class="sd">    :param source_tpe: Source format used to build the bundle.</span>
+<span class="sd">    :param source_path: Source file path.</span>
+<span class="sd">    :param entries: Importable or non-importable entries discovered in the file.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;_source_tpe&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_source_path&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_entries&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">source_tpe</span><span class="p">:</span> <span class="n">DynamicModelImportSource</span><span class="p">,</span>
+            <span class="n">source_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="n">entries</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">DynamicModelImportEntry</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Build one imported dynamic-model bundle.</span>
+
+<span class="sd">        :param source_tpe: Source format.</span>
+<span class="sd">        :param source_path: Source file path.</span>
+<span class="sd">        :param entries: Discovered import entries.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_tpe</span><span class="p">:</span> <span class="n">DynamicModelImportSource</span> <span class="o">=</span> <span class="n">source_tpe</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_source_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">source_path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_entries</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">DynamicModelImportEntry</span><span class="p">]</span> <span class="o">=</span> <span class="n">entries</span>
+
+<div class="viewcode-block" id="DynamicModelImportBundle.get_source_tpe">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportBundle.get_source_tpe">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_tpe</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicModelImportSource</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the bundle source format.</span>
+
+<span class="sd">        :return: Source format enum.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_tpe</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportBundle.get_source_path">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportBundle.get_source_path">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_path</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the source file path.</span>
+
+<span class="sd">        :return: Source file path.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source_path</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportBundle.get_entries">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportBundle.get_entries">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_entries</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">DynamicModelImportEntry</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the bundle entries.</span>
+
+<span class="sd">        :return: Bundle entries.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_entries</span></div>
+
+
+<div class="viewcode-block" id="DynamicModelImportBundle.get_entry_by_key">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.dynamic_model_import_types.DynamicModelImportBundle.get_entry_by_key">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_entry_by_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">entry_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicModelImportEntry</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Resolve one bundle entry by its stable source key.</span>
+
+<span class="sd">        :param entry_key: Stable source catalogue key.</span>
+<span class="sd">        :return: Matching entry or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">entry</span><span class="p">:</span> <span class="n">DynamicModelImportEntry</span>
+        <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_entries</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">entry</span><span class="o">.</span><span class="n">get_unique_key</span><span class="p">()</span> <span class="o">==</span> <span class="n">entry_key</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">entry</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

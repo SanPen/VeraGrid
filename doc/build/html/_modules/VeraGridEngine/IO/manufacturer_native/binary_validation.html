@@ -1,0 +1,516 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.manufacturer_native.binary_validation &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.manufacturer_native.binary_validation</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.manufacturer_native.binary_validation</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">struct</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tuple</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">IeeeCigreDllPlatform</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_binary</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">maximum_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read one bounded regular native library.</span>
+
+<span class="sd">    :param path: Manufacturer binary path.</span>
+<span class="sd">    :param maximum_size: Maximum accepted byte size.</span>
+<span class="sd">    :return: Exact file bytes.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">or</span> <span class="n">path</span><span class="o">.</span><span class="n">is_symlink</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native source must be a regular file&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">byte_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span>
+    <span class="k">if</span> <span class="n">byte_size</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">byte_size</span> <span class="o">&gt;</span> <span class="n">maximum_size</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native source size is outside the inspection limit&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">!=</span> <span class="n">byte_size</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native source changed while being read&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">data</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_ascii_name</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read one bounded NUL-terminated ASCII dependency basename.</span>
+
+<span class="sd">    :param data: Complete binary bytes.</span>
+<span class="sd">    :param offset: File offset of the string.</span>
+<span class="sd">    :param name: Diagnostic field name.</span>
+<span class="sd">    :return: Lowercase dependency basename.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">offset</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">offset</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> string offset is outside the binary&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">end</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;</span><span class="se">\x00</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">offset</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">offset</span> <span class="o">+</span> <span class="mi">512</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">end</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> is not a bounded NUL-terminated string&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">offset</span><span class="p">:</span><span class="n">end</span><span class="p">]</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;ascii&quot;</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;strict&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">except</span> <span class="ne">UnicodeDecodeError</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be ASCII&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">ex</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="s2">&quot;/&quot;</span> <span class="ow">in</span> <span class="n">value</span> <span class="ow">or</span> <span class="s2">&quot;</span><span class="se">\\</span><span class="s2">&quot;</span> <span class="ow">in</span> <span class="n">value</span> <span class="ow">or</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">,</span> <span class="s2">&quot;..&quot;</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be a dependency basename&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">value</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_windows_dependency</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Apply the approved Windows OS-runtime dependency allowlist.</span>
+
+<span class="sd">    :param name: Lowercase imported DLL basename.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">fixed_names</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;kernel32.dll&quot;</span><span class="p">,</span> <span class="s2">&quot;ntdll.dll&quot;</span><span class="p">,</span> <span class="s2">&quot;bcrypt.dll&quot;</span><span class="p">,</span> <span class="s2">&quot;ucrtbase.dll&quot;</span><span class="p">,</span> <span class="s2">&quot;vcruntime140.dll&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;vcruntime140_1.dll&quot;</span><span class="p">,</span> <span class="s2">&quot;msvcp140.dll&quot;</span><span class="p">,</span> <span class="s2">&quot;msvcp140_1.dll&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;msvcp140_2.dll&quot;</span><span class="p">,</span> <span class="s2">&quot;concrt140.dll&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">contract_match</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;api-ms-win-core-[a-z0-9-]{1,96}\.dll&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="ow">or</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;api-ms-win-crt-[a-z0-9-]{1,96}\.dll&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="ow">or</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;ext-ms-[a-z0-9-]{1,96}\.dll&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">fixed_names</span> <span class="ow">or</span> <span class="n">contract_match</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Windows dependency is outside veragrid-native-os-runtime-v1: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_pe_rva_to_offset</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span>
+                      <span class="n">sections</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="o">...</span><span class="p">],</span>
+                      <span class="n">rva</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Translate one PE RVA through validated section ranges.</span>
+
+<span class="sd">    :param data: Complete PE bytes.</span>
+<span class="sd">    :param sections: Virtual address, virtual size, raw pointer and raw size tuples.</span>
+<span class="sd">    :param rva: Relative virtual address.</span>
+<span class="sd">    :return: File offset.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">virtual_address</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">virtual_size</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">raw_pointer</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">raw_size</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">virtual_address</span><span class="p">,</span> <span class="n">virtual_size</span><span class="p">,</span> <span class="n">raw_pointer</span><span class="p">,</span> <span class="n">raw_size</span> <span class="ow">in</span> <span class="n">sections</span><span class="p">:</span>
+        <span class="n">span</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">virtual_size</span><span class="p">,</span> <span class="n">raw_size</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rva</span> <span class="o">&gt;=</span> <span class="n">virtual_address</span> <span class="ow">and</span> <span class="n">rva</span> <span class="o">&lt;</span> <span class="n">virtual_address</span> <span class="o">+</span> <span class="n">span</span><span class="p">:</span>
+            <span class="n">delta</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">rva</span> <span class="o">-</span> <span class="n">virtual_address</span>
+            <span class="k">if</span> <span class="n">delta</span> <span class="o">&gt;=</span> <span class="n">raw_size</span> <span class="ow">or</span> <span class="n">raw_pointer</span> <span class="o">+</span> <span class="n">delta</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;PE RVA resolves outside section raw data&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">raw_pointer</span> <span class="o">+</span> <span class="n">delta</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;PE RVA does not resolve to a section&quot;</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="inspect_windows_pe_machine">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.binary_validation.inspect_windows_pe_machine">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">inspect_windows_pe_machine</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the COFF machine after validating the bounded PE envelope.</span>
+
+<span class="sd">    :param data: Complete primary library bytes.</span>
+<span class="sd">    :return: COFF machine identifier.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">512</span> <span class="ow">or</span> <span class="n">data</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">!=</span> <span class="sa">b</span><span class="s2">&quot;MZ&quot;</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Windows manufacturer library is not a PE image&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">pe_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="mh">0x3c</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">pe_offset</span> <span class="o">+</span> <span class="mi">24</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="ow">or</span> <span class="n">data</span><span class="p">[</span><span class="n">pe_offset</span><span class="p">:</span><span class="n">pe_offset</span> <span class="o">+</span> <span class="mi">4</span><span class="p">]</span> <span class="o">!=</span> <span class="sa">b</span><span class="s2">&quot;PE</span><span class="se">\x00\x00</span><span class="s2">&quot;</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Windows manufacturer library has an invalid PE signature&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">machine</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">section_count</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">optional_size</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">machine</span><span class="p">,</span> <span class="n">section_count</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">optional_size</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;HHIIIHH&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">pe_offset</span> <span class="o">+</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">section_count</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">section_count</span> <span class="o">&gt;</span> <span class="mi">96</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Windows manufacturer library has an invalid section count&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">machine</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_inspect_pe</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate one selected Windows PE image and return ordinary imports.</span>
+
+<span class="sd">    :param data: Complete primary library bytes.</span>
+<span class="sd">    :param platform: Exact Windows architecture selected by the caller.</span>
+<span class="sd">    :return: Ordered lowercase dependency basenames.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">machine</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">inspect_windows_pe_machine</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="n">pe_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="mh">0x3c</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">section_count</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">optional_size</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">section_count</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">optional_size</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;HHIIIHH&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">pe_offset</span> <span class="o">+</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">:</span>
+        <span class="n">expected_machine</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mh">0x014c</span>
+        <span class="n">expected_magic</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mh">0x10b</span>
+        <span class="n">directory_count_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">92</span>
+        <span class="n">directory_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">96</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span><span class="p">:</span>
+            <span class="n">expected_machine</span> <span class="o">=</span> <span class="mh">0x8664</span>
+            <span class="n">expected_magic</span> <span class="o">=</span> <span class="mh">0x20b</span>
+            <span class="n">directory_count_offset</span> <span class="o">=</span> <span class="mi">108</span>
+            <span class="n">directory_offset</span> <span class="o">=</span> <span class="mi">112</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;PE inspection requires a Windows manufacturer platform&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">machine</span> <span class="o">!=</span> <span class="n">expected_machine</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Windows manufacturer library machine does not match the selected platform&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">optional_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">pe_offset</span> <span class="o">+</span> <span class="mi">24</span>
+    <span class="k">if</span> <span class="n">optional_offset</span> <span class="o">+</span> <span class="n">optional_size</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="ow">or</span> <span class="n">optional_size</span> <span class="o">&lt;</span> <span class="mi">120</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Windows manufacturer library optional header is truncated&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;H&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">optional_offset</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">expected_magic</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Windows manufacturer library optional format does not match its machine&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">directory_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">optional_offset</span> <span class="o">+</span> <span class="n">directory_count_offset</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">directory_count</span> <span class="o">&lt;=</span> <span class="mi">13</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Windows manufacturer library lacks required data directories&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">import_rva</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">import_size</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">import_rva</span><span class="p">,</span> <span class="n">import_size</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;II&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">optional_offset</span> <span class="o">+</span> <span class="n">directory_offset</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)</span>
+    <span class="n">delay_rva</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">delay_size</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">delay_rva</span><span class="p">,</span> <span class="n">delay_size</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;II&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">optional_offset</span> <span class="o">+</span> <span class="n">directory_offset</span> <span class="o">+</span> <span class="mi">13</span> <span class="o">*</span> <span class="mi">8</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">delay_rva</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">delay_size</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Windows manufacturer library delay imports are not accepted&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">section_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">optional_offset</span> <span class="o">+</span> <span class="n">optional_size</span>
+    <span class="k">if</span> <span class="n">section_offset</span> <span class="o">+</span> <span class="n">section_count</span> <span class="o">*</span> <span class="mi">40</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Windows manufacturer library section table is truncated&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">section_list</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">section_index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">section_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">section_count</span><span class="p">):</span>
+        <span class="n">base</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">section_offset</span> <span class="o">+</span> <span class="n">section_index</span> <span class="o">*</span> <span class="mi">40</span>
+        <span class="n">virtual_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">base</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">virtual_address</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">base</span> <span class="o">+</span> <span class="mi">12</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">raw_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">base</span> <span class="o">+</span> <span class="mi">16</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">raw_pointer</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">base</span> <span class="o">+</span> <span class="mi">20</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">raw_pointer</span> <span class="o">+</span> <span class="n">raw_size</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Windows manufacturer library section exceeds file bounds&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">section_list</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">virtual_address</span><span class="p">,</span> <span class="n">virtual_size</span><span class="p">,</span> <span class="n">raw_pointer</span><span class="p">,</span> <span class="n">raw_size</span><span class="p">))</span>
+    <span class="n">sections</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">section_list</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">import_rva</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">import_size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">descriptor_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_pe_rva_to_offset</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">sections</span><span class="p">,</span> <span class="n">import_rva</span><span class="p">)</span>
+    <span class="n">dependencies</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">descriptor_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">reading</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">while</span> <span class="n">reading</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">descriptor_offset</span> <span class="o">+</span> <span class="mi">20</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="ow">or</span> <span class="n">descriptor_count</span> <span class="o">&gt;=</span> <span class="mi">256</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Windows import descriptor table is unbounded or truncated&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">descriptor</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;IIIII&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">descriptor_offset</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">descriptor</span> <span class="o">==</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="n">reading</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">name_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_pe_rva_to_offset</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">sections</span><span class="p">,</span> <span class="n">descriptor</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+            <span class="n">dependency</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_read_ascii_name</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">name_offset</span><span class="p">,</span> <span class="s2">&quot;PE import&quot;</span><span class="p">)</span>
+            <span class="n">_validate_windows_dependency</span><span class="p">(</span><span class="n">dependency</span><span class="p">)</span>
+            <span class="n">dependencies</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dependency</span><span class="p">)</span>
+            <span class="n">descriptor_offset</span> <span class="o">+=</span> <span class="mi">20</span>
+            <span class="n">descriptor_count</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">dependencies</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_linux_dependency</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Apply the approved Linux OS-runtime dependency allowlist.</span>
+
+<span class="sd">    :param name: Lowercase DT_NEEDED basename.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">allowed</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;libc.so.6&quot;</span><span class="p">,</span> <span class="s2">&quot;libm.so.6&quot;</span><span class="p">,</span> <span class="s2">&quot;libpthread.so.0&quot;</span><span class="p">,</span> <span class="s2">&quot;librt.so.1&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;libdl.so.2&quot;</span><span class="p">,</span> <span class="s2">&quot;libgcc_s.so.1&quot;</span><span class="p">,</span> <span class="s2">&quot;libstdc++.so.6&quot;</span><span class="p">,</span> <span class="s2">&quot;ld-linux-x86-64.so.2&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">allowed</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Linux dependency is outside veragrid-native-os-runtime-v1: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_inspect_elf</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate an ELF64 little-endian x86-64 image and return DT_NEEDED names.</span>
+
+<span class="sd">    :param data: Complete primary library bytes.</span>
+<span class="sd">    :return: Ordered lowercase dependency basenames.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">64</span> <span class="ow">or</span> <span class="n">data</span><span class="p">[:</span><span class="mi">4</span><span class="p">]</span> <span class="o">!=</span> <span class="sa">b</span><span class="s2">&quot;</span><span class="se">\x7f</span><span class="s2">ELF&quot;</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Linux manufacturer library is not an ELF image&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">data</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">data</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;H&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="mi">18</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">62</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Linux manufacturer library must be little-endian ELF64 x86-64&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">program_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;Q&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="mi">32</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">program_entry_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;H&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="mi">54</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">program_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;H&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="mi">56</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">program_entry_size</span> <span class="o">&lt;</span> <span class="mi">56</span> <span class="ow">or</span> <span class="n">program_count</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">program_count</span> <span class="o">&gt;</span> <span class="mi">256</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Linux manufacturer library program header table is invalid&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">program_offset</span> <span class="o">+</span> <span class="n">program_entry_size</span> <span class="o">*</span> <span class="n">program_count</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Linux manufacturer library program header table is truncated&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">load_segments</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">dynamic_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">dynamic_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">program_index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">program_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">program_count</span><span class="p">):</span>
+        <span class="n">base</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">program_offset</span> <span class="o">+</span> <span class="n">program_index</span> <span class="o">*</span> <span class="n">program_entry_size</span>
+        <span class="n">segment_type</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;I&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">base</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">file_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;Q&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">base</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">virtual_address</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;Q&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">base</span> <span class="o">+</span> <span class="mi">16</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">file_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;Q&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">base</span> <span class="o">+</span> <span class="mi">32</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">memory_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;Q&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">base</span> <span class="o">+</span> <span class="mi">40</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">file_offset</span> <span class="o">+</span> <span class="n">file_size</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Linux manufacturer library segment exceeds file bounds&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">segment_type</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">load_segments</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">virtual_address</span><span class="p">,</span> <span class="n">memory_size</span><span class="p">,</span> <span class="n">file_offset</span><span class="p">,</span> <span class="n">file_size</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">segment_type</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="n">dynamic_offset</span> <span class="o">=</span> <span class="n">file_offset</span>
+                <span class="n">dynamic_size</span> <span class="o">=</span> <span class="n">file_size</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">dynamic_offset</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">dynamic_size</span> <span class="o">&lt;</span> <span class="mi">16</span> <span class="ow">or</span> <span class="n">dynamic_size</span> <span class="o">%</span> <span class="mi">16</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Linux manufacturer library has no valid dynamic table&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">string_table_address</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">string_table_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">needed_offsets</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">entry_offset</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">entry_offset</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">dynamic_offset</span><span class="p">,</span> <span class="n">dynamic_offset</span> <span class="o">+</span> <span class="n">dynamic_size</span><span class="p">,</span> <span class="mi">16</span><span class="p">):</span>
+        <span class="n">tag</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;q&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">entry_offset</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;Q&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">entry_offset</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">needed_offsets</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>
+            <span class="n">string_table_address</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">10</span><span class="p">:</span>
+            <span class="n">string_table_size</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">15</span> <span class="ow">or</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">29</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Linux manufacturer library RPATH/RUNPATH is not accepted&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">string_table_address</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">string_table_size</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Linux manufacturer library dynamic string table is incomplete&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">string_table_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">virtual_address</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">memory_size</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">file_offset</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">file_size</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">virtual_address</span><span class="p">,</span> <span class="n">memory_size</span><span class="p">,</span> <span class="n">file_offset</span><span class="p">,</span> <span class="n">file_size</span> <span class="ow">in</span> <span class="n">load_segments</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">string_table_address</span> <span class="o">&gt;=</span> <span class="n">virtual_address</span> <span class="ow">and</span> <span class="n">string_table_address</span> <span class="o">&lt;</span> <span class="n">virtual_address</span> <span class="o">+</span> <span class="n">memory_size</span><span class="p">:</span>
+            <span class="n">delta</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">string_table_address</span> <span class="o">-</span> <span class="n">virtual_address</span>
+            <span class="k">if</span> <span class="n">delta</span> <span class="o">+</span> <span class="n">string_table_size</span> <span class="o">&gt;</span> <span class="n">file_size</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Linux dynamic string table exceeds its load segment&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">string_table_offset</span> <span class="o">=</span> <span class="n">file_offset</span> <span class="o">+</span> <span class="n">delta</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">string_table_offset</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Linux dynamic string table cannot be mapped to file bytes&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">dependencies</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">needed_offset</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">needed_offset</span> <span class="ow">in</span> <span class="n">needed_offsets</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">needed_offset</span> <span class="o">&gt;=</span> <span class="n">string_table_size</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Linux DT_NEEDED offset exceeds the dynamic string table&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">dependency</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_read_ascii_name</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">string_table_offset</span> <span class="o">+</span> <span class="n">needed_offset</span><span class="p">,</span> <span class="s2">&quot;ELF DT_NEEDED&quot;</span><span class="p">)</span>
+        <span class="n">_validate_linux_dependency</span><span class="p">(</span><span class="n">dependency</span><span class="p">)</span>
+        <span class="n">dependencies</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dependency</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">dependencies</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="inspect_native_binary">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.binary_validation.inspect_native_binary">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">inspect_native_binary</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+                           <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">,</span>
+                           <span class="n">maximum_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate format, architecture and declared dependencies without loading code.</span>
+
+<span class="sd">    :param path: Manufacturer binary path.</span>
+<span class="sd">    :param platform: Exact expected platform.</span>
+<span class="sd">    :param maximum_size: Maximum accepted primary binary size.</span>
+<span class="sd">    :return: Exact byte size and ordered dependency basenames.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">_read_binary</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">maximum_size</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">platform</span> <span class="ow">in</span> <span class="p">(</span><span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">,</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span><span class="p">):</span>
+        <span class="n">dependencies</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">_inspect_pe</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">platform</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">LINUX_X64</span><span class="p">:</span>
+            <span class="n">dependencies</span> <span class="o">=</span> <span class="n">_inspect_elf</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Unsupported manufacturer native platform&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">dependencies</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

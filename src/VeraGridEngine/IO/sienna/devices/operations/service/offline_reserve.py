@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import SiennaCostCurve
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import parse_sienna_cost_curve
+from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import sienna_cost_curve_to_json
 
 class SiennaOfflineReserve(SiennaSchemaModel):
     """Expose every declared OfflineReserve property through fixed slots."""
@@ -44,7 +46,6 @@ def parse_sienna_offline_reserve(data: dict[str, Any]) -> SiennaOfflineReserve:
     :return: Typed OfflineReserve object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import parse_sienna_cost_curve
     return SiennaOfflineReserve(id=get_required_value(data, 'id', 'OfflineReserve'), name=get_required_value(data, 'name', 'OfflineReserve'), available=get_required_value(data, 'available', 'OfflineReserve'), time_frame=get_required_value(data, 'time_frame', 'OfflineReserve'), requirement=data.get('requirement', None), variable=None if data.get('variable', None) is None else parse_sienna_cost_curve(data.get('variable', None)), sustained_time=data.get('sustained_time', None), max_output_fraction=data.get('max_output_fraction', None), max_participation_factor=data.get('max_participation_factor', None), deployed_fraction=data.get('deployed_fraction', None))
 
 def sienna_offline_reserve_to_json(value: SiennaOfflineReserve) -> dict[str, Any]:
@@ -53,5 +54,4 @@ def sienna_offline_reserve_to_json(value: SiennaOfflineReserve) -> dict[str, Any
     :param value: Typed OfflineReserve object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import sienna_cost_curve_to_json
     return {'id': value.id, 'name': value.name, 'available': value.available, 'time_frame': value.time_frame, 'requirement': value.requirement, 'variable': None if value.variable is None else sienna_cost_curve_to_json(value.variable), 'sustained_time': value.sustained_time, 'max_output_fraction': value.max_output_fraction, 'max_participation_factor': value.max_participation_factor, 'deployed_fraction': value.deployed_fraction}

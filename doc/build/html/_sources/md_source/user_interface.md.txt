@@ -32,6 +32,92 @@ so that reading a manual is not required unless you need the technical details.
 
 Nevertheless, this guide hopes to guide you through the GUI well enough so that the program is usable.
 
+---
+
+## 0. Zero-to-Hero Guide: Mastering the VeraGrid User Interface
+
+This section guides you from understanding how VeraGrid's Qt workspace is organized around a single live `MultiCircuit` model to building, editing, validating, and inspecting a network end to end.
+
+### 0.1 Conceptual & Architectural Foundations
+
+#### Level 1 — Why One Screen Is Never Enough for Power Systems
+A power-system study combines four very different kinds of work: drawing single-line schematics or geographic maps, editing hundreds of tabular parameters and time-series profiles, diagnosing model errors before solving, and inspecting multi-dimensional simulation outputs. Packing all of these into one crowded view makes large grids unmanageable.
+
+#### Level 2 — Core Workspace Architecture Around `MultiCircuit` & `app.session`
+VeraGrid's Qt interface separates these tasks into specialized tabs that all read and write **one shared in-memory `MultiCircuit`** (`app.circuit`), while simulation outputs live separately in **`app.session`**:
+
+| Workspace Tab | Primary Role | Key Sub-Views / Controls |
+| :--- | :--- | :--- |
+| **Diagram View** | Visual topology & parameter editing | Left (**Library**, **Properties**), Center (**Schematic** / **Map**), Right (**Diagrams**, **Scenarios**, **Variations**, results selector & time slider). |
+| **Tabular database editor** | Bulk editing & time-series management | **Objects** editor, **Associations** editor, **Timeseries** editor, branch templates, and search query bar. |
+| **Compiled Arrays** | Low-level calculation array inspection | Calculator icon to inspect compiled arrays and topological islands. |
+| **Data analysis dashboard** | Model quality & pre-solve auditing | Executive score, findings explorer, balance explorer, sigma stability view, and **Fix Safe Issues**. |
+| **Results / Logs / Report** | Output inspection & export | Snapshot/time-series tables, **Dynamic results** plot groups (RMS/EMT), **Logs**, and **Report**. |
+| **Scripting / Settings / Comments** | Automation, configuration & notes | Embedded Python editor/console (`app`, `circuit`), **Base settings**, and **Comments editor**. |
+
+#### Level 3 — How VeraGrid Implements Synchronized Editing & Visualization
+- **Non-destructive result overlays**: Running a study writes to `app.session` and colour-codes buses and branches on the schematic/map without overwriting your `MultiCircuit` inputs. Multiple studies can coexist in the **Results** tree (one per study type), and time-series studies expose a time-step slider below the results selector.
+- **Map & schematic flexibility**: Map backgrounds offer OpenFreeMap **Colour**, **Light**, and **Dark** palettes (without API keys) plus standard OpenStreetMap raster tiles, all painted natively inside Qt so selection, editing, and image export work identically to schematics.
+- **Object-aware tables & search**: In the **Tabular database editor**, double-clicking edits values directly, **Ctrl-clicking** a reference field opens the referenced object's editor, and the search box supports structured queries (`[subject] [operation] [value]` joined by `and`/`or`).
+- **Profile-linking wizards**: The **Timeseries** importer reads Excel/CSV columns and links them to devices automatically by name, randomly, or by selection—or builds profiles sequentially from multiple snapshot models.
+
+#### Level 4 — Common Pitfalls & Best Practices
+- **Editing a snapshot value that has a time series**: In the **Objects** editor, changing a property that has an associated profile prompts whether to apply the edit to the full time series; check the prompt carefully so you do not unintentionally overwrite profiles.
+- **Changing `Base power` mid-project**: In **Settings** $\rightarrow$ **Base settings**, `Base power` (MVA) defines the per-unit system; keep it at its default unless you intentionally intend to re-base the project.
+- **File bloat from saved results**: Enabling **Saving results with the model** in **Settings** is convenient for sharing, but significantly increases `.veragrid` file size for large time-series or dynamic studies.
+- **Forgetting to refresh views after scripting**: Direct mutations to `app.circuit` in the **Scripting** tab take effect in memory immediately, but tables or diagrams may need a refresh to display the updated state.
+
+---
+
+### 0.2 Step-by-Step Practical Guide
+
+#### Step 1 — Prerequisites Checklist
+Before building or editing a project in the GUI:
+1. Launch VeraGrid (`veragrid`) and either open an existing grid or start a new empty project.
+2. Open **Settings** $\rightarrow$ **Base settings** and verify `Grid name`, `Base power` (MVA), `Base frequency` (Hz), `Time index of snapshot`, and your preferred `Language`.
+3. Hover over unfamiliar toolbar buttons—VeraGrid provides explanatory tooltips across the entire interface.
+
+#### Step 2 — Path A: Interactive GUI Workflow (Build, Edit, Validate, Inspect)
+1. **Build or inspect topology in Diagram View**:
+   - Drag and drop **Buses** from the left **Library** panel onto the schematic or OpenFreeMap/OpenStreetMap canvas.
+   - Click a bus bar and drag to another bus bar to create a branch (`line`, `transformer`, `switch`, `reactance`, etc.). Double-click a line or transformer for its simplified editor.
+   - Right-click a bus to add loads, generators, or shunts, view bus profiles, or mark a short-circuit point.
+2. **Edit parameters & profiles in Tabular database editor**:
+   - Select an object category from the left tree, filter property columns, and edit snapshot values (or Ctrl-click reference fields to jump to linked templates/owners).
+   - Load default RMS/EMT/FMU/device templates with the **Add default catalogue** button of the main toolbar, or import CSV/Excel profiles from the **Timeseries** tab.
+3. **Validate before solving**:
+   - Open the **Data analysis dashboard**, review grouped findings, and click **Fix Safe Issues** to repair deterministic data issues before running simulations.
+4. **Run a study and inspect outputs**:
+   - Run a simulation (e.g., Power Flow), then switch between **Diagram View** (use the bottom-right results selector and time-step slider) and the **Results** tab (use **Transpose**, **CDF**, **Stacked plot**, **Copy as NumPy**, or **Save** to CSV/Excel, plus **Logs** and **Report**).
+
+#### Step 3 — Path B: Inspecting & Refreshing GUI State from the Scripting Tab
+You can combine GUI inspection with quick Python commands in the **Scripting** tab:
+
+```python
+# 1. Inspect the live MultiCircuit and diagrams open in the GUI
+grid = app.circuit
+print(f"Grid: {grid.name} | Buses: {len(grid.buses)} | Diagrams: {len(grid.diagrams)}")
+
+# 2. Read results from a simulation already run in the GUI
+pf_driver, pf_results = app.session.power_flow
+if pf_results is not None:
+    print("Power flow converged:", pf_results.converged)
+    df = pf_results.mdl(vg.ResultTypes.BusVoltageModule).to_df()
+    print(df.head())
+else:
+    print("Run Power Flow from the GUI or call vg.power_flow(app.circuit) first.")
+```
+
+#### Step 4 — Verification & Next Steps
+| Goal | Where to Check in GUI | What to Confirm |
+| :--- | :--- | :--- |
+| **Verify topological islands** | **Compiled Arrays** tab (calculator icon) | Confirm energized buses and island counts match expectations. |
+| **Verify model health** | **Data analysis dashboard** | Confirm critical findings are resolved and score/grade is acceptable. |
+| **Inspect dynamic signals** | **Results** $\rightarrow$ **Dynamic results** | Organize RMS/EMT variables into reusable **plot groups** saved with the circuit. |
+| **Document assumptions** | **Comments editor** | Record modeling notes so they persist inside the saved `.veragrid` file. |
+
+---
+
 ## Diagram View
 
 The diagram view is where all the editing is done. It is divided into three different panels. 
@@ -47,6 +133,9 @@ In the main panel, you can find the schematics and map diagrams that represent t
 Map backgrounds offer OpenFreeMap Colour, Light and Dark palettes without API keys,
 plus the standard OpenStreetMap raster map. Older diagrams using CARTO Voyager,
 Positron or Dark Matter open with the corresponding OpenFreeMap palette.
+Light and Dark use neutral backgrounds, faint major roads and national land
+borders, and sparse place labels. Buildings, land-use detail and local roads are
+omitted to keep the electrical grid prominent; Colour retains the detailed map.
 OpenFreeMap vector data is decoded by a bundled Python decoder and
 painted with Qt, keeping selection, editing and image export in the existing Qt
 map widget. Downloaded vectors and rendered tiles are cached locally. These are
@@ -115,7 +204,9 @@ The object tree on the left side of the database editor organizes the model obje
 
 Each row represents one object and each column represents one of its properties. The available columns depend on the selected object type and on the property-category filter applied above the table.
 
-You can the VeraGrid default catalogues for RMS, EMT, FMU, and device templates under Actions -> Add default catalogue
+The VeraGrid default catalogues of RMS, EMT, FMU, and device templates can be added to the project with the **Add default catalogue** button of the main toolbar. A dialog lists the available catalogue elements so that only the required ones are imported.
+
+Reusable dynamic templates created by users, FMUs, and manufacturer native libraries are imported from **File → Import data**. See [Importing dynamic models](dynamic_editor.md#importing-dynamic-models-from-other-sources).
 
 ### Branch templates
 

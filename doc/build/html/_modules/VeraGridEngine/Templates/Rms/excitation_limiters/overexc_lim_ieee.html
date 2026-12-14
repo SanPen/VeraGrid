@@ -1,0 +1,325 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.excitation_limiters.overexc_lim_ieee &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.excitation_limiters.overexc_lim_ieee</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.excitation_limiters.overexc_lim_ieee</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="sd">&quot;&quot;&quot;Equation-backed CGMES OverexcLimIEEE timed field-current limiter.&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.procedural_logic</span><span class="w"> </span><span class="kn">import</span> <span class="n">flipflop</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="OverexcLimIEEEParameters">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_limiters.html#VeraGridEngine.Templates.Rms.excitation_limiters.overexc_lim_ieee.OverexcLimIEEEParameters">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">OverexcLimIEEEParameters</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Canonical OverexcLimIEEE scalar fields.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;itfpu&#39;</span><span class="p">,</span> <span class="s1">&#39;ifdmax&#39;</span><span class="p">,</span> <span class="s1">&#39;ifdlim&#39;</span><span class="p">,</span> <span class="s1">&#39;hyst&#39;</span><span class="p">,</span> <span class="s1">&#39;kcd&#39;</span><span class="p">,</span> <span class="s1">&#39;kramp&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">itfpu</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.05</span><span class="p">,</span> <span class="n">ifdmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.5</span><span class="p">,</span>
+                 <span class="n">ifdlim</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.05</span><span class="p">,</span> <span class="n">hyst</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.03</span><span class="p">,</span>
+                 <span class="n">kcd</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">kramp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store the exact RDF model fields.</span>
+
+<span class="sd">        :param itfpu: Timed field-current pickup in rated-current per unit.</span>
+<span class="sd">        :param ifdmax: Instantaneous field-current limit in rated-current per unit.</span>
+<span class="sd">        :param ifdlim: Timed field-current limit in rated-current per unit.</span>
+<span class="sd">        :param hyst: Pickup/dropout hysteresis in per unit.</span>
+<span class="sd">        :param kcd: Timer cooldown gain.</span>
+<span class="sd">        :param kramp: Post-timeout field-voltage reduction rate per second.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">itfpu</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">itfpu</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ifdmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ifdmax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ifdlim</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ifdlim</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">hyst</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">hyst</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kcd</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kcd</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kramp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kramp</span></div>
+
+
+
+<div class="viewcode-block" id="build_overexc_lim_i_e_e_e_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_limiters.html#VeraGridEngine.Templates.Rms.excitation_limiters.overexc_lim_ieee.build_overexc_lim_i_e_e_e_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_overexc_lim_i_e_e_e_template</span><span class="p">(</span>
+        <span class="n">vfactory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="p">:</span> <span class="n">OverexcLimIEEEParameters</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the IEEE 421.5 OEL1B threshold, cooldown, and ramp equations.</span>
+
+<span class="sd">    :param vfactory: Factory allocating model symbols.</span>
+<span class="sd">    :param name: Optional runtime template name.</span>
+<span class="sd">    :param parameters: Canonical RDF parameter values.</span>
+<span class="sd">    :return: OEL graph with field-current input and exciter field-voltage limit.</span>
+<span class="sd">    :raises ValueError: A setting is nonfinite, negative, or inconsistent.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="n">OverexcLimIEEEParameters</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">OverexcLimIEEEParameters</span><span class="p">()</span> <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">parameters</span>
+    <span class="p">)</span>
+    <span class="n">numeric_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">itfpu</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ifdmax</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ifdlim</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">hyst</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">kcd</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">kramp</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">numeric_values</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;OverexcLimIEEE parameters must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">itfpu</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ifdmax</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ifdlim</span><span class="p">,</span>
+             <span class="n">settings</span><span class="o">.</span><span class="n">hyst</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">kcd</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">kramp</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;OverexcLimIEEE thresholds, hysteresis, and gains must be nonnegative&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">ifdmax</span> <span class="o">&lt;</span> <span class="n">settings</span><span class="o">.</span><span class="n">ifdlim</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;OverexcLimIEEE instantaneous limit must be at least its timed limit&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;OverexcLimIEEE&#39;</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span>
+    <span class="n">model</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vfactory</span><span class="p">,</span> <span class="n">template_name</span><span class="p">)</span>
+    <span class="n">pickup</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;OverexcLimIEEE.itfpu&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">itfpu</span><span class="p">)</span>
+    <span class="n">instantaneous_limit</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;OverexcLimIEEE.ifdmax&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ifdmax</span><span class="p">)</span>
+    <span class="n">timed_limit</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;OverexcLimIEEE.ifdlim&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ifdlim</span><span class="p">)</span>
+    <span class="n">hysteresis</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;OverexcLimIEEE.hyst&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">hyst</span><span class="p">)</span>
+    <span class="n">cooldown_gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;OverexcLimIEEE.kcd&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">kcd</span><span class="p">)</span>
+    <span class="n">ramp_rate</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;OverexcLimIEEE.kramp&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">kramp</span><span class="p">)</span>
+    <span class="n">field_current</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;IfdPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">itfpu</span><span class="p">))</span>
+    <span class="n">field_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;EfdPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">itfpu</span><span class="p">))</span>
+
+    <span class="c1"># The relay state retains HYST after pickup and drops out below ITFPU-HYST.</span>
+    <span class="n">pickup_mode</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;OelPickedUp_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">mode_dict</span><span class="p">[</span><span class="n">pickup_mode</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+        <span class="n">flipflop</span><span class="p">(</span>
+            <span class="n">boolset</span><span class="o">=</span><span class="n">field_current</span> <span class="o">&gt;</span> <span class="n">pickup</span><span class="p">,</span>
+            <span class="n">boolreset</span><span class="o">=</span><span class="n">field_current</span> <span class="o">&lt;=</span> <span class="n">pickup</span> <span class="o">-</span> <span class="n">hysteresis</span><span class="p">,</span>
+            <span class="n">output</span><span class="o">=</span><span class="n">pickup_mode</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;OverexcLimIEEE.Pickup_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Timer advances at one second while picked up and cools proportionally</span>
+    <span class="c1"># below the pickup level; its state cannot become negative.</span>
+    <span class="n">timer_state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;OelTimerSeconds_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">timer_derivative</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">pickup_mode</span> <span class="o">-</span> <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">pickup_mode</span><span class="p">)</span> <span class="o">*</span> <span class="n">cooldown_gain</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span>
+        <span class="n">pickup</span> <span class="o">-</span> <span class="n">field_current</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">bounded_timer_derivative</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">timer_derivative</span><span class="p">,</span> <span class="o">-</span><span class="n">timer_state</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">timer_state</span><span class="p">,</span> <span class="n">bounded_timer_derivative</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+
+    <span class="c1"># The published IEEE flowchart computes timeout from the current field</span>
+    <span class="c1"># current but provides no timeout curve coefficients in this RDF class.</span>
+    <span class="c1"># Its associated curve is represented by the standard 33.75/(IFD-1)^2 s.</span>
+    <span class="n">timeout</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;TimeoutSeconds&#39;</span><span class="p">,</span>
+        <span class="n">Const</span><span class="p">(</span><span class="mf">33.75</span><span class="p">)</span> <span class="o">/</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">field_current</span> <span class="o">-</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.01</span><span class="p">))</span> <span class="o">**</span> <span class="n">Const</span><span class="p">(</span><span class="mf">2.0</span><span class="p">),</span>
+        <span class="n">Const</span><span class="p">(</span><span class="mf">33.75</span><span class="p">)</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">itfpu</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span> <span class="o">**</span> <span class="mf">2.0</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">ramp_elapsed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;RampElapsedSeconds&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">timer_state</span> <span class="o">-</span> <span class="n">timeout</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">timed_field_voltage_limit</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;TimedFieldVoltageLimitPu&#39;</span><span class="p">,</span>
+        <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">timed_limit</span><span class="p">,</span> <span class="n">field_current</span> <span class="o">-</span> <span class="n">ramp_rate</span> <span class="o">*</span> <span class="n">ramp_elapsed</span><span class="p">),</span>
+        <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">timed_limit</span><span class="p">,</span> <span class="n">field_current</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="c1"># IEEE 421.5 applies this limiter at the machine field-voltage output gate,</span>
+    <span class="c1"># not at an internal exciter VOEL port; separate flags preserve both actions.</span>
+    <span class="n">instantaneous_mode</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;OelInstantaneous_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">mode_dict</span><span class="p">[</span><span class="n">instantaneous_mode</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+        <span class="n">flipflop</span><span class="p">(</span>
+            <span class="n">boolset</span><span class="o">=</span><span class="n">field_current</span> <span class="o">&gt;</span> <span class="n">instantaneous_limit</span><span class="p">,</span>
+            <span class="n">boolreset</span><span class="o">=</span><span class="n">field_current</span> <span class="o">&lt;=</span> <span class="n">pickup</span> <span class="o">-</span> <span class="n">hysteresis</span><span class="p">,</span>
+            <span class="n">output</span><span class="o">=</span><span class="n">instantaneous_mode</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;OverexcLimIEEE.Instantaneous_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">timed_mode</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;OelTimed_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">mode_dict</span><span class="p">[</span><span class="n">timed_mode</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+        <span class="n">flipflop</span><span class="p">(</span>
+            <span class="n">boolset</span><span class="o">=</span><span class="n">timer_state</span> <span class="o">&gt;</span> <span class="n">timeout</span><span class="p">,</span>
+            <span class="n">boolreset</span><span class="o">=</span><span class="n">field_current</span> <span class="o">&lt;=</span> <span class="n">pickup</span> <span class="o">-</span> <span class="n">hysteresis</span><span class="p">,</span>
+            <span class="n">output</span><span class="o">=</span><span class="n">timed_mode</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;OverexcLimIEEE.Timed_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">limiting_mode</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;OelLimitingMode&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">instantaneous_mode</span><span class="p">,</span> <span class="n">timed_mode</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">active_field_voltage_limit</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;ActiveFieldVoltageLimitPu&#39;</span><span class="p">,</span>
+        <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">instantaneous_limit</span><span class="p">,</span> <span class="n">timed_field_voltage_limit</span><span class="p">),</span>
+        <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">instantaneous_limit</span><span class="p">,</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">timed_limit</span><span class="p">,</span> <span class="n">field_current</span><span class="p">)),</span>
+    <span class="p">)</span>
+    <span class="n">output</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;EfdLimitedPu&#39;</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">limiting_mode</span><span class="p">)</span> <span class="o">*</span> <span class="n">field_voltage</span>
+        <span class="o">+</span> <span class="n">limiting_mode</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">field_voltage</span><span class="p">,</span> <span class="n">active_field_voltage_limit</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">limiting_mode</span><span class="p">)</span> <span class="o">*</span> <span class="n">field_voltage</span>
+        <span class="o">+</span> <span class="n">limiting_mode</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span>
+            <span class="n">field_voltage</span><span class="p">,</span>
+            <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">instantaneous_limit</span><span class="p">,</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">timed_limit</span><span class="p">,</span> <span class="n">field_current</span><span class="p">)),</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">finish</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">output</span><span class="p">,),</span> <span class="s1">&#39;CGMES OverexcLimIEEE timed/instantaneous field-current limiter&#39;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s1">&#39;IEEE 421.5-2016 OEL1B Figure 40: field current on rated-current base; &#39;</span>
+        <span class="s1">&#39;pickup threshold ITFPU−HYST, reset/cooldown timer, instantaneous IFDMAX &#39;</span>
+        <span class="s1">&#39;limit, and post-timeout KRAMP ramp to IFDLIM. Timeout uses IEEE 421.5-2005 &#39;</span>
+        <span class="s1">&#39;rotor capability 33.75/(IFD−1)^2 seconds. This implementation assumes &#39;</span>
+        <span class="s1">&#39;equal rated-current and field-voltage per-unit bases at the machine low gate; &#39;</span>
+        <span class="s1">&#39;the RDF supplies neither rated &#39;</span>
+        <span class="s1">&#39;field current nor a manufacturer-specific capability curve; IfdPu is assumed &#39;</span>
+        <span class="s1">&#39;already rated-current based and the IEEE generic curve is used.&#39;</span>
+    <span class="p">)</span>
+    <span class="n">enabled_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;OverexcLimIEEE.enabled_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span>
+    <span class="n">enabled_variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">enabled_name</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">enabled_variable</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">enabled_name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">template</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

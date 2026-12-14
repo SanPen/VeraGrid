@@ -44,7 +44,7 @@ def test_non_linear_factors() -> None:
     # lmc = LinearMultiContingencies(grid=main_circuit)
     nl_simulation = ContingencyAnalysisDriver(grid=main_circuit,
                                               options=nl_options,
-                                              linear_multiple_contingencies=None)
+                                              linear_multiple_contingencies=None, scn_idx=0)
     nl_simulation.run()
 
     main_circuit.lines[line_idx_test].active = False

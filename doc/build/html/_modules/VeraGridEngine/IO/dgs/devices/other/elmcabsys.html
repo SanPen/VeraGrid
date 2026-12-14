@@ -1,0 +1,479 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dgs.devices.other.elmcabsys &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dgs.devices.other.elmcabsys</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.dgs.devices.other.elmcabsys</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.base.dgsproperty</span><span class="w"> </span><span class="kn">import</span> <span class="n">DgsProperty</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.base.dgselement</span><span class="w"> </span><span class="kn">import</span> <span class="n">DGSElement</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices._parsing</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_dgs_float_vector</span><span class="p">,</span> <span class="n">parse_dgs_real_matrix</span><span class="p">,</span> <span class="n">parse_dgs_reference_vector</span><span class="p">,</span> <span class="n">parse_dgs_string_vector</span><span class="p">,</span> <span class="n">split_dgs_line</span>
+
+
+
+<div class="viewcode-block" id="ElmCabsys">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.elmcabsys.ElmCabsys">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ElmCabsys</span><span class="p">(</span><span class="n">DGSElement</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;PowerFactory cable system, its frequency data and line links.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;ID&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fold_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;loc_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;chr_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;for_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dat_src&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;gnrl_modby&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;appr_modby&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;iSchemeStatus&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;outserv&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;appr_status&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;i_dist&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;c_dist&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;c_lumped&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;iterVFZ&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;iterVFA&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;polesVFZ&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;polesVFA&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;disp_mode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;disp_col&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;disp_row&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;disp_eig&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;iopt_tem&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;i_model&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;strategy&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;outputPoles&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dcCorr&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;useDCcorr&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;tuneDelays&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;methodVFZ&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;methodVFA&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;passivity&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fd_model&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fd_fit&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;useZorY&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;internalDataLayout&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;writeMats&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;freqDepPiModel&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;numStates&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;modelPiSec&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fittingMethod&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;numPiSec&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ftau&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fmin&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fmax&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maxErrVFY&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maxErrVFZ&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maxErrVFA&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;stMarginZ&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;stMarginA&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maxResPoleRatioZ&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maxResPoleRatioA&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;gnrl_modif&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;appr_modif&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;root_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;typ_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pRoute&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;plines&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;desc&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;raw_pfd_payload&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dpolar&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pzs&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pys&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pa&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pTa&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;polesZ_Re&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;polesZ_Im&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;resZ_Re&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;resZ_Im&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;polesY_Re&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;polesY_Im&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;resY_Re&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;resY_Im&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;polesA_Re&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;polesA_Im&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;resA_Re&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;resA_Im&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;delayIdx&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;summandDelayIdx&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;adcFR&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;adc&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;grpPoles&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dtmp&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;tmat&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;polesA&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;zerosA&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Rsvec&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Lsvec&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">element_type</span> <span class="o">=</span> <span class="s2">&quot;ElmCabsys&quot;</span>
+    <span class="n">vector_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;dpolar&quot;</span><span class="p">,</span> <span class="s2">&quot;pzs&quot;</span><span class="p">,</span> <span class="s2">&quot;pys&quot;</span><span class="p">,</span> <span class="s2">&quot;pa&quot;</span><span class="p">,</span> <span class="s2">&quot;pTa&quot;</span><span class="p">,</span> <span class="s2">&quot;polesZ_Re&quot;</span><span class="p">,</span> <span class="s2">&quot;polesZ_Im&quot;</span><span class="p">,</span>
+                                     <span class="s2">&quot;resZ_Re&quot;</span><span class="p">,</span> <span class="s2">&quot;resZ_Im&quot;</span><span class="p">,</span> <span class="s2">&quot;polesY_Re&quot;</span><span class="p">,</span> <span class="s2">&quot;polesY_Im&quot;</span><span class="p">,</span> <span class="s2">&quot;resY_Re&quot;</span><span class="p">,</span> <span class="s2">&quot;resY_Im&quot;</span><span class="p">,</span>
+                                     <span class="s2">&quot;polesA_Re&quot;</span><span class="p">,</span> <span class="s2">&quot;polesA_Im&quot;</span><span class="p">,</span> <span class="s2">&quot;resA_Re&quot;</span><span class="p">,</span> <span class="s2">&quot;resA_Im&quot;</span><span class="p">,</span> <span class="s2">&quot;delayIdx&quot;</span><span class="p">,</span>
+                                     <span class="s2">&quot;summandDelayIdx&quot;</span><span class="p">,</span> <span class="s2">&quot;adcFR&quot;</span><span class="p">,</span> <span class="s2">&quot;adc&quot;</span><span class="p">,</span> <span class="s2">&quot;grpPoles&quot;</span><span class="p">,</span> <span class="s2">&quot;dtmp&quot;</span><span class="p">)</span>
+    <span class="n">matrix_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;tmat&#39;</span><span class="p">,</span> <span class="s1">&#39;polesA&#39;</span><span class="p">,</span> <span class="s1">&#39;zerosA&#39;</span><span class="p">,</span> <span class="s1">&#39;Rsvec&#39;</span><span class="p">,</span> <span class="s1">&#39;Lsvec&#39;</span><span class="p">)</span>
+    <span class="n">properties_list</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;ID&quot;</span><span class="p">,</span> <span class="s2">&quot;a:40&quot;</span><span class="p">,</span> <span class="s2">&quot;Object identifier&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;ID&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;fold_id&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Parent&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;fold_id&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;loc_name&quot;</span><span class="p">,</span> <span class="s2">&quot;a:80&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field loc_name&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;loc_name&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;chr_name&quot;</span><span class="p">,</span> <span class="s2">&quot;a:40&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field chr_name&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;chr_name&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;for_name&quot;</span><span class="p">,</span> <span class="s2">&quot;a:100&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field for_name&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;for_name&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;dat_src&quot;</span><span class="p">,</span> <span class="s2">&quot;a:6&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field dat_src&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;dat_src&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;gnrl_modby&quot;</span><span class="p">,</span> <span class="s2">&quot;a:80&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field gnrl_modby&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;gnrl_modby&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;appr_modby&quot;</span><span class="p">,</span> <span class="s2">&quot;a:80&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field appr_modby&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;appr_modby&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;iSchemeStatus&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field iSchemeStatus&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;iSchemeStatus&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;outserv&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field outserv&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;outserv&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;appr_status&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field appr_status&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;appr_status&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;i_dist&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field i_dist&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;i_dist&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;c_dist&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field c_dist&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;c_dist&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;c_lumped&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field c_lumped&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;c_lumped&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;iterVFZ&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field iterVFZ&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;iterVFZ&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;iterVFA&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field iterVFA&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;iterVFA&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;polesVFZ&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field polesVFZ&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;polesVFZ&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;polesVFA&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field polesVFA&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;polesVFA&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;disp_mode&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field disp_mode&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;disp_mode&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;disp_col&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field disp_col&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;disp_col&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;disp_row&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field disp_row&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;disp_row&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;disp_eig&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field disp_eig&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;disp_eig&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;iopt_tem&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field iopt_tem&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;iopt_tem&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;i_model&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field i_model&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;i_model&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;strategy&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field strategy&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;strategy&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;outputPoles&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field outputPoles&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;outputPoles&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;dcCorr&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field dcCorr&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;dcCorr&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;useDCcorr&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field useDCcorr&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;useDCcorr&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;tuneDelays&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field tuneDelays&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;tuneDelays&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;methodVFZ&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field methodVFZ&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;methodVFZ&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;methodVFA&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field methodVFA&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;methodVFA&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;passivity&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field passivity&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;passivity&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;fd_model&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field fd_model&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;fd_model&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;fd_fit&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field fd_fit&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;fd_fit&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;useZorY&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field useZorY&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;useZorY&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;internalDataLayout&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field internalDataLayout&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;internalDataLayout&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;writeMats&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field writeMats&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;writeMats&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;freqDepPiModel&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field freqDepPiModel&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;freqDepPiModel&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;numStates&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field numStates&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;numStates&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;modelPiSec&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field modelPiSec&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;modelPiSec&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;fittingMethod&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field fittingMethod&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;fittingMethod&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;numPiSec&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field numPiSec&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;numPiSec&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;ftau&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field ftau&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;ftau&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;fmin&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field fmin&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;fmin&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;fmax&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field fmax&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;fmax&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;maxErrVFY&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field maxErrVFY&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;maxErrVFY&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;maxErrVFZ&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field maxErrVFZ&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;maxErrVFZ&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;maxErrVFA&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field maxErrVFA&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;maxErrVFA&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;stMarginZ&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field stMarginZ&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;stMarginZ&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;stMarginA&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field stMarginA&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;stMarginA&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;maxResPoleRatioZ&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field maxResPoleRatioZ&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;maxResPoleRatioZ&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;maxResPoleRatioA&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field maxResPoleRatioA&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;maxResPoleRatioA&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;gnrl_modif&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field gnrl_modif&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;gnrl_modif&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;appr_modif&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory field appr_modif&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;appr_modif&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;root_id&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory reference root_id&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;root_id&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;typ_id&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory reference typ_id&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;typ_id&quot;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;pRoute&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;PowerFactory reference pRoute&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;pRoute&quot;</span><span class="p">),</span>
+    <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize cable-system fields.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ID</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fold_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">loc_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">chr_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">for_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dat_src</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gnrl_modby</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">appr_modby</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iSchemeStatus</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">outserv</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">appr_status</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">i_dist</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">c_dist</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">c_lumped</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iterVFZ</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iterVFA</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">polesVFZ</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">polesVFA</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">disp_mode</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">disp_col</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">disp_row</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">disp_eig</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iopt_tem</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">i_model</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">strategy</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">outputPoles</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dcCorr</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">useDCcorr</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tuneDelays</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">methodVFZ</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">methodVFA</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">passivity</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fd_model</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fd_fit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">useZorY</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">internalDataLayout</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">writeMats</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">freqDepPiModel</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">numStates</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">modelPiSec</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fittingMethod</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">numPiSec</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ftau</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">maxErrVFY</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">maxErrVFZ</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">maxErrVFA</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stMarginZ</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stMarginA</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">maxResPoleRatioZ</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">maxResPoleRatioA</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gnrl_modif</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">appr_modif</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">root_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">typ_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pRoute</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">plines</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">desc</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">raw_pfd_payload</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dpolar</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pzs</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pys</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pa</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pTa</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">polesZ_Re</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">polesZ_Im</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">resZ_Re</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">resZ_Im</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">polesY_Re</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">polesY_Im</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">resY_Re</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">resY_Im</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">polesA_Re</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">polesA_Im</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">resA_Re</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">resA_Im</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">delayIdx</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">summandDelayIdx</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">adcFR</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">adc</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">grpPoles</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dtmp</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tmat</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">polesA</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">zerosA</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Rsvec</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Lsvec</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+<div class="viewcode-block" id="ElmCabsys.vectors">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.elmcabsys.ElmCabsys.vectors">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">vectors</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the named numeric vectors in their DGS order.</span>
+
+<span class="sd">        :return: Numeric vectors.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dpolar</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pzs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pys</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pa</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pTa</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">polesZ_Re</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">polesZ_Im</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">resZ_Re</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">resZ_Im</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">polesY_Re</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">polesY_Im</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">resY_Re</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">resY_Im</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">polesA_Re</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">polesA_Im</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">resA_Re</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">resA_Im</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">delayIdx</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">summandDelayIdx</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">adcFR</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">adc</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">grpPoles</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dtmp</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ElmCabsys.matrices">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.elmcabsys.ElmCabsys.matrices">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">matrices</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]],</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the named numeric matrices in their DGS order.</span>
+
+<span class="sd">        :return: Numeric matrices.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmat</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">polesA</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">zerosA</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Rsvec</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Lsvec</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ElmCabsys.parse_line">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.elmcabsys.ElmCabsys.parse_line">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_line</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">line</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">header_map</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">ElmCabsys</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read cable-system vectors, matrices and connected lines.</span>
+
+<span class="sd">        :param line: Complete DGS record.</span>
+<span class="sd">        :param header_map: Column names and indices.</span>
+<span class="sd">        :return: Parsed cable system.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">parts</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">split_dgs_line</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+        <span class="n">obj</span><span class="p">:</span> <span class="n">ElmCabsys</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">parse_line</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">header_map</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">dpolar</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;dpolar&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">pzs</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;pzs&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">pys</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;pys&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">pa</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;pa&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">pTa</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;pTa&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">polesZ_Re</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;polesZ_Re&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">polesZ_Im</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;polesZ_Im&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">resZ_Re</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;resZ_Re&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">resZ_Im</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;resZ_Im&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">polesY_Re</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;polesY_Re&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">polesY_Im</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;polesY_Im&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">resY_Re</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;resY_Re&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">resY_Im</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;resY_Im&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">polesA_Re</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;polesA_Re&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">polesA_Im</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;polesA_Im&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">resA_Re</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;resA_Re&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">resA_Im</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;resA_Im&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">delayIdx</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;delayIdx&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">summandDelayIdx</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;summandDelayIdx&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">adcFR</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;adcFR&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">adc</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;adc&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">grpPoles</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;grpPoles&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">dtmp</span> <span class="o">=</span> <span class="n">parse_dgs_float_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;dtmp&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">tmat</span> <span class="o">=</span> <span class="n">parse_dgs_real_matrix</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;tmat&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">polesA</span> <span class="o">=</span> <span class="n">parse_dgs_real_matrix</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;polesA&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">zerosA</span> <span class="o">=</span> <span class="n">parse_dgs_real_matrix</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;zerosA&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">Rsvec</span> <span class="o">=</span> <span class="n">parse_dgs_real_matrix</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;Rsvec&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">Lsvec</span> <span class="o">=</span> <span class="n">parse_dgs_real_matrix</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;Lsvec&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">plines</span> <span class="o">=</span> <span class="n">parse_dgs_reference_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;plines&quot;</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">desc</span> <span class="o">=</span> <span class="n">parse_dgs_string_vector</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">header_map</span><span class="p">,</span> <span class="s2">&quot;desc&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">obj</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

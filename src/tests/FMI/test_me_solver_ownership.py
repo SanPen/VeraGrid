@@ -28,7 +28,7 @@ from VeraGridEngine.IO.fmu.model_exchange import (
     _build_fmu_me_solver_policy,
     advance_rms_fmu_me_devices,
     build_fmu_me_device_spec,
-    _prepare_rms_fmu_me_state_event_retry,
+    prepare_rms_fmu_me_state_event_retry,
 )
 from VeraGridEngine.IO.fmu.model_description import FmuInterfaceMode
 from VeraGridEngine.IO.fmu.coordinator import (
@@ -47,12 +47,6 @@ from VeraGridEngine.IO.fmu.Elements.protocol import (
 from VeraGridEngine.Simulations.EMT.emt_options import EmtOptions
 from VeraGridEngine.Simulations.Rms.rms_options import RmsOptions
 from VeraGridEngine.Simulations.Rms.numerical.back_euler_fx import BackEulerImplicitIntegration
-from VeraGridEngine.Simulations.Rms.numerical.midpoint import (
-    MidpointImplicitIntegration,
-)
-from VeraGridEngine.Simulations.Rms.numerical.trapezoidal import (
-    TrapezoidalImplicitIntegration,
-)
 from VeraGridEngine.Simulations.Rms.problems.rms_problem_dae import RmsProblemDae
 from VeraGridEngine.Simulations.Rms.problems.rms_problem_dae_vectorized import (
     RmsProblemDaeVec,
@@ -63,7 +57,8 @@ from VeraGridEngine.Simulations.Rms.problems.rms_problem_dae_full_vectorized imp
 from VeraGridEngine.Simulations.Rms.problems.rms_problem_phasor import (
     RmsProblemPhasor,
 )
-from VeraGridEngine.enumerations import DeviceType, DynamicIntegrationMethod, VarPowerFlowReferenceType
+from VeraGridEngine.enumerations import (DeviceType, DynamicIntegrationMethod, VarPowerFlowReferenceType,
+                                         ImplicitDiscretization)
 
 
 class _CurrentPointCouplingProblem:
@@ -167,6 +162,34 @@ class _CurrentPointCouplingProblem:
         self.jacobian_evaluations: int = 0
         self.residual_evaluations: int = 0
         self.last_update_time: float = 0.0
+
+    @property
+    def variable_parameters_values(self) -> np.ndarray:
+        """Return runtime variable parameters."""
+        return self._variable_parameters_values
+
+    def set_variable_parameters_values(self, values: np.ndarray) -> None:
+        """Overwrite runtime variable parameters in place."""
+        self._variable_parameters_values[:] = values
+
+    @property
+    def constant_params(self) -> np.ndarray | None:
+        """Return constant parameters."""
+        return self._constant_params
+
+    @property
+    def fmu_me_adapters(self) -> list[object]:
+        """Return active FMU-ME adapters."""
+        return self._fmu_me_adapters
+
+    @property
+    def fmu_cs_adapters(self) -> list[object]:
+        """Return active FMU-CS adapters."""
+        return self._fmu_cs_adapters
+
+    def get_algebraic_eqs(self) -> list[object]:
+        """Return algebraic equations."""
+        return list(self._algebraic_eqs)
 
     def get_x0(self) -> np.ndarray:
         """Return the accepted initial state.
@@ -2073,7 +2096,7 @@ def test_fmi_me_budget_survives_localized_retry_rms() -> None:
         _fmu_me_evaluation_budget=shared_budget,
     )
 
-    retry_time: float | None = _prepare_rms_fmu_me_state_event_retry(
+    retry_time: float | None = prepare_rms_fmu_me_state_event_retry(
         problem=problem,
         state_event_time_tolerance=1.0e-9,
         state_event_max_iterations=40,
@@ -2440,24 +2463,25 @@ def test_all_rms_integrators_use_co_simulation_step_boundary() -> None:
     :return: None.
     """
 
-    solver_types: tuple[type, ...] = (
-        BackEulerImplicitIntegration,
-        MidpointImplicitIntegration,
-        TrapezoidalImplicitIntegration,
+    discretizations: tuple[ImplicitDiscretization, ...] = (
+        ImplicitDiscretization.BackwardEuler,
+        ImplicitDiscretization.Midpoint,
+        ImplicitDiscretization.Trapezoidal,
     )
-    solver_type: type
-    for solver_type in solver_types:
+    discretization: ImplicitDiscretization
+    for discretization in discretizations:
         problem: _CurrentPointCouplingProblem = _CurrentPointCouplingProblem(
             enable_cs=True,
             cs_advance_result=True,
         )
-        solver = solver_type(
+        solver = BackEulerImplicitIntegration(
             problem=problem,
             t0=0.0,
             t_end=0.1,
             h=0.1,
             max_iter=4,
             tolerance=1.0e-10,
+            discretization=discretization,
         )
         ignored_result: tuple = solver.simulate()
         assert problem.cs_advance_count == 1

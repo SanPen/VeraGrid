@@ -172,11 +172,13 @@ class VoltageLevelGraphicItem(GenericDiagramWidget, QGraphicsEllipseItem):
         :param new_parent: New Substation Graphic item parent
         :return: Copy of the VL Graphic Item with new parent.
         """
-        return VoltageLevelGraphicItem(parent=new_parent,
-                                       editor=new_parent.editor,
-                                       api_object=self.api_object,
-                                       r=self.radius / self.api_object.Vnom / 0.01,
-                                       draw_labels=self.draw_labels)
+        graphic: VoltageLevelGraphicItem = VoltageLevelGraphicItem(parent=new_parent,
+                                                                   editor=new_parent.editor,
+                                                                   api_object=self.api_object,
+                                                                   r=1.0,
+                                                                   draw_labels=self.draw_labels)
+        graphic.set_size(self.radius)
+        return graphic
 
     def mouseMoveEvent(self, event: QtWidgets.QGraphicsSceneMouseEvent) -> None:
         """

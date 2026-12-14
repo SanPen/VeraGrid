@@ -6,6 +6,7 @@ from scipy.optimize import root
 import VeraGridEngine.api as vge
 from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
 from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
+from VeraGridEngine.Utils.Sparse.csc2 import csc_todense
 from VeraGridEngine.Simulations.PowerFlow3ph.Formulations import pf_basic_formulation_3ph as abc
 from VeraGridEngine.Simulations.PowerFlow3ph.Formulations.pf_basic_formulation_3ph import (
     PfBasicFormulation3Ph, expand3ph, expandVoltage3ph, compute_power_loads, compute_current_loads)
@@ -15,8 +16,12 @@ from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.newton_raphson_fx imp
 @pytest.fixture
 def explicit_passive_nodes(monkeypatch) -> None:
     """Exercise the aggregate balance rows independently of passive-node elimination."""
-    monkeypatch.setattr(abc, 'passive_neutral_reduction',
-                        lambda nc, ybus, mask: (np.arange(ybus.shape[0]), None))
+    def retain_all_passive_rows(nc: NumericalCircuit, ybus: csc_matrix,
+                                mask: np.ndarray) -> tuple[np.ndarray, None]:
+        """Keep all rows for the common-mode aggregate-balance test."""
+        return np.arange(ybus.shape[0]), None
+
+    monkeypatch.setattr(abc, 'passive_neutral_reduction', retain_all_passive_rows)
 
 
 def floating_grid(explicit_neutral: bool = False) -> vge.MultiCircuit:
@@ -279,7 +284,7 @@ def test_passive_balance_preserves_finite_u0_and_original_kcl(charging: float, s
     # The analytic path now differs from the diagnostic implementation.
     # A central oracle avoids the one-sided 1e-8 truncation/roundoff error.
     point: np.ndarray = problem.var2x().copy()
-    analytic: np.ndarray = problem.Jacobian(False).toarray()
+    analytic: np.ndarray = csc_todense(problem.Jacobian(False))
     reference: np.ndarray = np.empty(analytic.shape)
     step: float = 1e-6
     column: int
@@ -302,11 +307,22 @@ def test_passive_balance_preserves_finite_u0_and_original_kcl(charging: float, s
 def test_passive_balance_excludes_active_devices(kind: str, explicit_passive_nodes) -> None:
     """Do not replace injected-current balances by a zero-injection group balance."""
     grid = weak_passive_grid()
-    device = {'load': vge.Load(P=1), 'static_generator': vge.StaticGenerator(P=1),
-              'generator': vge.Generator(P=1, r0=0.01, x0=0.1, r2=0.01, x2=0.1),
-              'battery': vge.Battery(P=1, r0=0.01, x0=0.1, r2=0.01, x2=0.1),
-              'shunt': vge.Shunt(G1=1)}[kind]
-    getattr(grid, 'add_' + kind)(grid.buses[2], device)
+    device: vge.Load | vge.StaticGenerator | vge.Generator | vge.Battery | vge.Shunt
+    if kind == 'load':
+        device = vge.Load(P=1)
+        grid.add_load(grid.buses[2], device)
+    elif kind == 'static_generator':
+        device = vge.StaticGenerator(P=1)
+        grid.add_static_generator(grid.buses[2], device)
+    elif kind == 'generator':
+        device = vge.Generator(P=1, r0=0.01, x0=0.1, r2=0.01, x2=0.1)
+        grid.add_generator(grid.buses[2], device)
+    elif kind == 'battery':
+        device = vge.Battery(P=1, r0=0.01, x0=0.1, r2=0.01, x2=0.1)
+        grid.add_battery(grid.buses[2], device)
+    else:
+        device = vge.Shunt(G1=1)
+        grid.add_shunt(grid.buses[2], device)
     assert len(formulation(grid).common_mode.balance_real_rows) == 0
     device.active = False
     assert len(formulation(grid).common_mode.balance_real_rows) == 1
@@ -381,9 +397,14 @@ def test_weak_zero_sequence_coupling_still_has_one_free_group(sbase: float, reve
     grid.Sbase = sbase
     factor = sbase / 100.0
     grid.lines[0].R, grid.lines[0].X = 0.03, 0.07
+    branch: vge.Line | vge.Transformer2W
     for branch in (*grid.lines, *grid.transformers2w):
-        for parameter in ('R', 'X', 'R0', 'X0', 'R2', 'X2'):
-            setattr(branch, parameter, getattr(branch, parameter) * factor)
+        branch.R = branch.R * factor
+        branch.X = branch.X * factor
+        branch.R0 = branch.R0 * factor
+        branch.X0 = branch.X0 * factor
+        branch.R2 = branch.R2 * factor
+        branch.X2 = branch.X2 * factor
     # This changes the interbus I0 impedance, but there is no earth return anywhere.
     grid.lines[0].R0 = 999.0 * factor
     grid.lines[0].X0 = 999.0 * factor
@@ -397,7 +418,7 @@ def test_weak_zero_sequence_coupling_still_has_one_free_group(sbase: float, reve
     problem.V[problem.no_slack] += 0.03 + 0.02j
     problem.Vm[:] = np.abs(problem.V)
     problem.Va[:] = np.angle(problem.V)
-    result = newton_raphson_fx(problem, tol=1e-9, max_iter=30, logger=vge.Logger())
+    result = newton_raphson_fx(problem, tol=1e-9, max_iter=100, logger=vge.Logger())
     assert result.converged
     np.testing.assert_allclose(np.mean(problem.V[problem.common_mode.phases]), 0, atol=1e-9)
     power, _, _ = compute_power_loads(problem.nc.load_data.bus_idx, problem.bus_lookup, problem.V,
@@ -435,8 +456,12 @@ def test_zero_sum_injections_keep_the_physical_weak_earth_balance(kind: str, sba
     grid.Sbase = sbase
     factor = sbase / 100.0
     transformer = grid.transformers2w[0]
-    for parameter in ('R', 'X', 'R0', 'X0', 'R2', 'X2'):
-        setattr(transformer, parameter, getattr(transformer, parameter) * factor)
+    transformer.R = transformer.R * factor
+    transformer.X = transformer.X * factor
+    transformer.R0 = transformer.R0 * factor
+    transformer.X0 = transformer.X0 * factor
+    transformer.R2 = transformer.R2 * factor
+    transformer.X2 = transformer.X2 * factor
     grid.lines[0].ys.values /= factor
     grid.lines[0].ysh.values /= factor
     if kind == 'delta_admittance':

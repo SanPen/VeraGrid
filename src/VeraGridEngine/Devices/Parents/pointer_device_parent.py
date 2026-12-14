@@ -187,7 +187,7 @@ class PointerDeviceParent(EditableDevice):
         super().rebind_device_references(objects_by_idtag=objects_by_idtag, props=props)
 
         pointed = None
-        if self._device is not None and hasattr(self._device, "idtag"):
+        if isinstance(self._device, EditableDevice):
             pointed = objects_by_idtag.get(self._device.idtag, None)
 
         if pointed is None and self._device_idtag:

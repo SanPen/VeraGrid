@@ -153,6 +153,8 @@ def test_vectorized_global_jacobian_accumulates_categories_and_assembles_newton(
     backend.evaluate_coordinated_residual(values, derivatives, values, runtime, h)
     matrix: csc_matrix = backend.evaluate_newton(inputs, h)
     np.testing.assert_allclose(matrix.toarray(), ((1.0 - h * 2.0, -h), (4.0 + 1.0 / h, 3.0 - 24.0)))
+    # The coordinator is shared by every grid; later evaluations must not compile it again.
+    signature_count: int = len(backend._jacobian_coordinator.nopython_signatures)
     data: np.ndarray = matrix.data
     pointers: np.ndarray = matrix.indptr
     runtime[:] = 0.0
@@ -164,7 +166,7 @@ def test_vectorized_global_jacobian_accumulates_categories_and_assembles_newton(
     assert repeated is matrix and repeated.data is data and repeated.indptr is pointers
     np.testing.assert_allclose(repeated.toarray(), ((1.0, -h), (1.0 / h, 3.0)))
     assert backend.get_evaluation_count() == 2
-    assert len(backend._jacobian_coordinator.nopython_signatures) == 1
+    assert len(backend._jacobian_coordinator.nopython_signatures) == signature_count
     with patch.object(FullVecCategoryAdJacobian, "_evaluate_native_jacobian",
                       autospec=True, side_effect=FullVecCategoryAdJacobian._evaluate_native_jacobian) as native_call:
         backend.evaluate_newton(inputs, h)

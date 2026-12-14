@@ -5,30 +5,41 @@
 from datetime import datetime
 
 import pandas as pd
+import shiboken6
 from PySide6 import QtCore, QtWidgets
 
-from VeraGrid.Gui.FileDialogues.ProfilesInput.models_dialogue import GridsModel, GridsModelTimeDelegate
-from VeraGrid.Gui.FileDialogues.ProfilesInput.profiles_from_models_gui import Ui_Dialog
+from VeraGrid.Gui.FileDialogues.ProfilesInput.models_dialogue import GridsModel, GridsModelTimeDelegate, ModelsInputGUI
 from VeraGridEngine.basic_structures import Logger
 
 
-def test_generated_models_import_ui_exposes_re_index_button(qt_app: object) -> None:
-    """
-    Check that the generated models-import UI exposes the re-index button.
+def test_model_import_failure_and_cancellation_reject_dialog(qt_app: object) -> None:
+    """Report failed or cancelled worker completion as rejected.
 
     :param qt_app: Shared Qt application fixture.
-    :return: Nothing.
+    :return: None.
     """
     del qt_app
+    cancelled: ModelsInputGUI = ModelsInputGUI()
+    cancelled.close_after_processing = True
+    cancelled.on_process_done()
+    assert cancelled.result() == QtWidgets.QDialog.DialogCode.Rejected
+    failed: ModelsInputGUI = ModelsInputGUI()
+    failed.process_logger.add_error("Import failed")
+    failed.on_process_done()
+    assert failed.result() == QtWidgets.QDialog.DialogCode.Rejected
 
-    window: QtWidgets.QDialog = QtWidgets.QDialog()
-    ui: Ui_Dialog = Ui_Dialog()
-    ui.setupUi(window)
 
-    assert ui.reIndexTimeButton.text() == "Re-index time"
+def test_reindex_owner_destruction_closes_nested_dialog(qt_app: object) -> None:
+    """Avoid touching deleted table widgets when the owner is destroyed.
 
-    window.close()
-    window.deleteLater()
+    :param qt_app: Shared Qt application fixture.
+    :return: None.
+    """
+    del qt_app
+    dialogue: ModelsInputGUI = ModelsInputGUI()
+    QtCore.QTimer.singleShot(0, dialogue.deleteLater)
+    dialogue.re_index_time()
+    assert not shiboken6.isValid(dialogue)
 
 
 def test_grids_model_manual_time_edit_and_re_index(qt_app: object) -> None:

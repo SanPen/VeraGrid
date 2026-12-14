@@ -3,9 +3,9 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""Named OPF fields from POM 33 §14.9 and DataFormats 34–36 OPF chapters.
+"""Named OPF fields for versions 33 through 36.
 
-Units are those of the manual; None retains a case-dependent omission.
+Units follow the source format; None retains a case-dependent omission.
 """
 from __future__ import annotations
 from enum import IntEnum

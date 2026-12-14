@@ -1183,8 +1183,8 @@ def get_complete_generator_template(vfactory: VarFactory,
                                     implicit: bool = False,
                                     hard_sat_type: str = "ml") -> RmsModelTemplate:
     """
-    
-    :return: 
+
+    :return:
     """
     templ = RmsModelTemplate()
     templ.tpe = DeviceType.GeneratorDevice

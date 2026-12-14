@@ -135,14 +135,14 @@ class DynamicEditorWorkspaceSession(QtCore.QObject):
         """
         workspaces: List[DynamicEditorWorkspaceWindow] = self.get_open_workspaces()
         workspace: DynamicEditorWorkspaceWindow
-        page: DynamicBlockEditorGUI | DynamicEditorTab | DynamicEventsPage
+        page: DynamicBlockEditorGUI | DynamicEditorTab | DynamicEventsPage | DynamicPlotsPage | DynamicModelComparisonPage
 
         # Reuse the established entry and mode resolver for each page. This
         # keeps device compatibility rules in one place and excludes catalogues
         # owned by any other circuit open in the same GUI process.
         for workspace in workspaces:
             for page in workspace.pages_iter():
-                if isinstance(page, DynamicEventsPage):
+                if isinstance(page, (DynamicEventsPage, DynamicPlotsPage, DynamicModelComparisonPage)):
                     pass
                 else:
                     entry: DynamicEditorEntry | None = _get_page_entry(page=page)
@@ -158,7 +158,7 @@ class DynamicEditorWorkspaceSession(QtCore.QObject):
                                 editor = None
 
                         if editor is not None:
-                            templates: List[ALL_DEV_TYPES] = get_templates_for_entry(
+                            templates = get_templates_for_entry(
                                 entry=entry,
                                 mode=mode,
                             )
@@ -286,7 +286,6 @@ class DynamicEditorWorkspaceSession(QtCore.QObject):
 
         # Project-specific routing and mode history must not leak into editors
         # opened later for devices from the replacement circuit.
-        self._open_workspaces.clear()
         self._session_pages.clear()
         self._event_pages.clear()
         self._plot_pages.clear()
@@ -295,7 +294,6 @@ class DynamicEditorWorkspaceSession(QtCore.QObject):
         self._last_active_workspace = None
         self._pending_drag_page = None
         self._pending_drag_workspace = None
-        self._retained_workspaces.clear()
         self._retained_pages.clear()
         return True
 
@@ -383,6 +381,12 @@ class DynamicEditorWorkspaceSession(QtCore.QObject):
         :return: None.
         """
         page.dirtyStateChanged.connect(self._on_page_dirty_state_changed)
+        if isinstance(page, (DynamicBlockEditorGUI, DynamicEditorTab)):
+            page.dynamicTemplateCatalogueChanged.connect(
+                self.refresh_dynamic_library_templates
+            )
+        else:
+            pass
         if isinstance(page, DynamicEditorTab):
             page.dynamicPlotDefinitionsChanged.connect(self.notify_dynamic_plots_changed)
         else:
@@ -725,6 +729,15 @@ class DynamicEditorWorkspaceSession(QtCore.QObject):
         try:
             page.dirtyStateChanged.disconnect(self._on_page_dirty_state_changed)
         except (RuntimeError, TypeError):
+            pass
+        if isinstance(page, (DynamicBlockEditorGUI, DynamicEditorTab)):
+            try:
+                page.dynamicTemplateCatalogueChanged.disconnect(
+                    self.refresh_dynamic_library_templates
+                )
+            except (RuntimeError, TypeError):
+                pass
+        else:
             pass
         if isinstance(page, DynamicEditorTab):
             try:

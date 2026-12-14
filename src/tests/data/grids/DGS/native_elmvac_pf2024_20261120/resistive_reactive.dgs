@@ -1,0 +1,49 @@
+﻿********************************************************************************
+*
+* DIgSILENT (R) DGS Export V1.8.4
+* Copyright (C) DIgSILENT GmbH 2026. All rights reserved.
+*
+* DIgSILENT (C) PowerFactory V24.0.2.0
+*
+* Date:     11/20/2026 05:01
+* Project:  VeraGrid Native ElmVac 20261120 (Study Case: Genstat protection)
+*
+********************************************************************************
+
+
+$$General;FID(a:40);Descr(a:40);Val(a:255)
+  1;Version;7.0
+
+
+$$ElmLne;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);typ_id(p);dline(r);fline(r);GPScoords:MATRIX(a);nlnum(i);inAir(i);outserv(i);i_dist(i);chr_name(a:40);pStoch(p);for_name(a:100);GPScoords:SIZEROW:SIZEROW(i);GPScoords:SIZECOL:SIZEROW(i)
+  2;C;Line;4;14;10;1;;1;0;0;0;;;;0;0
+
+
+$$ElmLod;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);typ_id(p);outserv(i);plini(r);qlini(r);scale0(r);phtech(a);i_sym(i);mode_inp(a:6)
+  3;C;ElmLod bench;4;;0;10;3;1;3PH-'D';0;DEF
+
+
+$$ElmNet;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);frnom(r);pDiagram(p);for_name(a:100)
+  4;C;Bench;;50;;
+
+
+$$ElmTerm;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);typ_id(p);systype(i);iUsage(i);uknom(r);unknom(r);iminus(i);outserv(i);GPSlat(r);GPSlon(r);vtarget(r);cpZone(p);cpSubstat(p);ivpriority(i);dvmin(r);dvmax(r);chr_name(a:40);cpArea(p);cpGrid(p);cpSite(p);phtech(i);for_name(a:100)
+  5;C;Generator bus;4;;0;0;110;63.50853;0;0;0;0;1;;;-1;-5;5;;;4;;0;
+  6;C;Grid bus;4;;0;0;110;63.50853;0;0;0;0;1;;;-1;-5;5;;;4;;0;
+
+
+$$ElmVac;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);outserv(i);itype(i);Unom(r);usetp(r);phisetp(r);R1(r);X1(r)
+  7;C;Voltage source;4;0;0;110;0.97;0;1;9
+
+
+$$StaCubic;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);obj_bus(i);obj_id(p);it2p1(i);it2p2(i);it2p3(i);cPhInfo(a);chr_name(a:40);for_name(a:100)
+  8;C;Load cubicle;5;0;3;0;1;2;abc;;
+  9;C;generator;5;0;;0;1;2;abc;;
+  10;C;line;5;1;2;0;1;2;abc;;
+  11;C;Voltage source cubicle;6;0;7;0;1;2;abc;;
+  12;C;grid;6;0;;0;1;2;abc;;
+  13;C;line;6;0;2;0;1;2;abc;;
+
+
+$$TypLne;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);uline(r);sline(r);InomAir(r);cohl_(i);rline(r);xline(r);rline0(r);xline0(r);Ithr(r);tmax(r);rtemp(r);systp(i);nlnph(i);nneutral(i);frnom(r);mlei(a:4);bline(r);bline0(r);c:rline(r);c:xline(r);c:bline(r);gline(r);gline0(r);aohl_(a:6);cline(r);cline0(r);chr_name(a:40);for_name(a:100)
+  14;C;Bench line;;110;1;1;0;0.1;1;0;0;0;80;80;0;3;0;50;Cu;0;0;0.1;1;0;0;0;cab;0;0;;

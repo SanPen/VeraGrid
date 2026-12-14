@@ -20,11 +20,11 @@ if TYPE_CHECKING:
 class BusComplexRmsTemplate(RmsModelTemplate):
     """
     Complex phasor-based RMS template for buses using a single complex voltage variable.
-    
+
     This template represents bus voltage as a single complex variable V = Vr + j*Vi
     instead of separate real and imaginary components. The complex representation
     enables truly multilinear current equations in the network.
-    
+
     For compilation purposes, the complex variable is split into real and imaginary
     parts, but symbolically it remains a single complex entity.
     """
@@ -44,7 +44,7 @@ class BusComplexRmsTemplate(RmsModelTemplate):
     def __init__(self, vf: VarFactory, is_dc: bool = False, name: str = "rms_bus_complex_template"):
         """
         Creates the Complex Phasor-based RMS Template of a Bus
-        
+
         :param vf: VarFactory for creating symbolic variables
         :param is_dc: Whether this is a DC bus
         :param name: Name of the RMS Model
@@ -52,7 +52,7 @@ class BusComplexRmsTemplate(RmsModelTemplate):
         super().__init__(name=name)
 
         self.tpe: DeviceType = DeviceType.BusDevice
-        
+
         if is_dc:
             # DC buses use real voltage only
             Vdc = vf.add_var("Vdc")
@@ -73,16 +73,16 @@ class BusComplexRmsTemplate(RmsModelTemplate):
             # AC buses use complex voltage representation
             # We create a single complex variable
             self.V_complex = vf.add_var("V_complex")  # Complex voltage V = Vr + j*Vi
-            
+
             # For practical purposes, we also create real/imaginary components
             # These are derived from the complex variable but used for compilation
             self.Vr = vf.add_var("Vr")
             self.Vi = vf.add_var("Vi")
-            
+
             # Power injections
             self.P = vf.add_var("P")
             self.Q = vf.add_var("Q")
-            
+
             # Complex current injection (for current balance equations)
             self.I_complex = vf.add_var("I_complex")
             self.Ir = vf.add_var("Ir")
@@ -94,7 +94,7 @@ class BusComplexRmsTemplate(RmsModelTemplate):
                 algebraic_vars=[self.Vr, self.Vi],
                 out_vars=[self.Vr, self.Vi]
             )
-    
+
             self._block.external_mapping = {
                 # Complex phasor mapping
                 VarPowerFlowReferenceType.V_complex: self.V_complex,
@@ -110,7 +110,7 @@ class BusComplexRmsTemplate(RmsModelTemplate):
 def initialize_bus_complex_rms(bus: Bus, vf: VarFactory):
     """
     Initialize the complex phasor-based RMS model for a bus.
-    
+
     :param bus: Bus device
     :param vf: VarFactory for creating variables
     :return: None
@@ -121,7 +121,7 @@ def initialize_bus_complex_rms(bus: Bus, vf: VarFactory):
 def get_bus_complex_rms_algebraic_vars(bus_rms_model: Block) -> Tuple[Var, Var]:
     """
     Get the algebraic variables (Vr, Vi) from the complex bus model.
-    
+
     :param bus_rms_model: The block containing the bus model
     :return: Tuple of (Vr, Vi) RMS variables
     """
@@ -131,7 +131,7 @@ def get_bus_complex_rms_algebraic_vars(bus_rms_model: Block) -> Tuple[Var, Var]:
 def get_bus_complex_voltage(bus_rms_model: Block) -> Var:
     """
     Get the complex voltage variable from the bus model.
-    
+
     :param bus_rms_model: The block containing the bus model
     :return: Complex voltage variable
     """
@@ -141,7 +141,7 @@ def get_bus_complex_voltage(bus_rms_model: Block) -> Var:
 def polar_to_complex(Vm: float, Va: float) -> complex:
     """
     Convert polar coordinates (magnitude, angle) to complex phasor.
-    
+
     :param Vm: Voltage magnitude in p.u.
     :param Va: Voltage angle in radians
     :return: Complex voltage V = Vm * exp(j*Va)
@@ -152,7 +152,7 @@ def polar_to_complex(Vm: float, Va: float) -> complex:
 def complex_to_polar(V: complex) -> Tuple[float, float]:
     """
     Convert complex phasor to polar coordinates (magnitude, angle).
-    
+
     :param V: Complex voltage in p.u.
     :return: Tuple of (Vm, Va) where Va is in radians
     """
@@ -164,7 +164,7 @@ def complex_to_polar(V: complex) -> Tuple[float, float]:
 def complex_to_real_imag(V: complex) -> Tuple[float, float]:
     """
     Convert complex phasor to real and imaginary components.
-    
+
     :param V: Complex voltage V = Vr + j*Vi
     :return: Tuple of (Vr, Vi)
     """
@@ -174,7 +174,7 @@ def complex_to_real_imag(V: complex) -> Tuple[float, float]:
 def real_imag_to_complex(Vr: float, Vi: float) -> complex:
     """
     Convert real and imaginary components to complex phasor.
-    
+
     :param Vr: Real part of voltage
     :param Vi: Imaginary part of voltage
     :return: Complex voltage V = Vr + j*Vi

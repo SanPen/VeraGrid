@@ -194,7 +194,7 @@ def test_pdc_vdroop_case_study() -> None:
 
     options = gce.PowerFlowOptions(verbose=0, generate_report=True,
                                    retry_with_other_methods=False)
-    res = gce.power_flow(grid, options=options)
+    res = gce.power_flow(grid, options=options, scn_idx=0)
 
     assert res.converged
 
@@ -242,13 +242,13 @@ def test_pdc_droop_sharing_responds_to_droop_gain() -> None:
     load towards VSC_GS_2.
     """
     grid, _ = _build_case_study()
-    res_base = gce.power_flow(grid, options=gce.PowerFlowOptions(retry_with_other_methods=False))
+    res_base = gce.power_flow(grid, options=gce.PowerFlowOptions(retry_with_other_methods=False), scn_idx=0)
     assert res_base.converged
     share_base = res_base.Pfp_vsc[0] - res_base.Pfp_vsc[1]
 
     # Soften VSC_GS_1's droop (higher droop[%] => smaller Pdroop slope)
     grid.vsc_devices[0].control2_val_droop = 3.0
-    res_soft = gce.power_flow(grid, options=gce.PowerFlowOptions(retry_with_other_methods=False))
+    res_soft = gce.power_flow(grid, options=gce.PowerFlowOptions(retry_with_other_methods=False), scn_idx=0)
     assert res_soft.converged
     share_soft = res_soft.Pfp_vsc[0] - res_soft.Pfp_vsc[1]
 

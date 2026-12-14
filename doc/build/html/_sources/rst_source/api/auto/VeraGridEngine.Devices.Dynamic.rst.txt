@@ -20,6 +20,22 @@ VeraGridEngine.Devices.Dynamic.fmu\_template module
    :show-inheritance:
    :undoc-members:
 
+VeraGridEngine.Devices.Dynamic.manufacturer\_native\_model module
+-----------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Devices.Dynamic.manufacturer_native_model
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Devices.Dynamic.model\_interconnections module
+-------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Devices.Dynamic.model_interconnections
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.Devices.Dynamic.rms\_template module
 ---------------------------------------------------
 
@@ -32,6 +48,14 @@ VeraGridEngine.Devices.Dynamic.static\_parameter\_mapping\_unified module
 -------------------------------------------------------------------------
 
 .. automodule:: VeraGridEngine.Devices.Dynamic.static_parameter_mapping_unified
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Devices.Dynamic.template\_classification module
+--------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Devices.Dynamic.template_classification
    :members:
    :show-inheritance:
    :undoc-members:

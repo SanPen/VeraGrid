@@ -90,7 +90,7 @@ def test_st8c_connected_equilibrium_satisfies_all_five_states() -> None:
     bindings: dict[int, float] = dict()
     input_values: tuple[float, ...] = (1.0, 1.0, 0.0, 0.0, 0.0,
                                        1.0, 1.0, 0.0, 0.0, 0.0)
-    state_values: tuple[float, ...] = (1.0, 1.05, 1.0, 1.0, 0.05)
+    state_values: tuple[float, ...] = (1.0, 0.05, 1.0, 1.0, 0.05)
     for variable, value in zip(block.in_vars, input_values):
         bindings[variable.uid] = value
     for variable, value in zip(block.state_vars, state_values):
@@ -110,7 +110,13 @@ def test_st8c_connected_equilibrium_satisfies_all_five_states() -> None:
     assert all(equation.eval_uid(bindings) == pytest.approx(0.0)
                for equation in block.algebraic_eqs)
     assert bindings[block.out_vars[0].uid] == pytest.approx(1.001)
-    assert bindings[block.out_vars[1].uid] == pytest.approx(1.05)
+    assert bindings[block.out_vars[1].uid] == pytest.approx(0.05)
+    # Field-current feedback reaches the regulator through its filter state.
+    bindings[block.in_vars[5].uid] = 1.1
+    for variable, equation in zip(block.algebraic_vars, block.algebraic_eqs):
+        bindings[variable.uid] = equation.right.eval_uid(bindings)
+    assert block.state_eqs[2].eval_uid(bindings) == pytest.approx(0.0)
+    assert block.state_eqs[4].eval_uid(bindings) != pytest.approx(0.0)
 
 
 def test_st8c_rectifier_channels_load_from_field_current_and_own_sources() -> None:

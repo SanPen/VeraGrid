@@ -5,7 +5,7 @@
 """Statically typed Sienna InputOutputCurve schema object."""
 
 from __future__ import annotations
-from VeraGridEngine.IO.sienna.devices.schema_object import SiennaSchemaModel
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind, SiennaSchemaModel
 
 from enum import Enum
 from typing import TYPE_CHECKING, Any
@@ -25,6 +25,14 @@ from VeraGridEngine.IO.sienna.devices.core.common.piecewise_linear_data import (
 from VeraGridEngine.IO.sienna.devices.core.common.quadratic_function_data import (SiennaQuadraticFunctionData,
                                                                                    parse_sienna_quadratic_function_data,
                                                                                    sienna_quadratic_function_data_to_json)
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind
+from VeraGridEngine.IO.sienna.devices.core.common.linear_function_data import parse_sienna_linear_function_data
+from VeraGridEngine.IO.sienna.devices.core.common.linear_function_data import sienna_linear_function_data_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.piecewise_linear_data import parse_sienna_piecewise_linear_data
+from VeraGridEngine.IO.sienna.devices.core.common.piecewise_linear_data import sienna_piecewise_linear_data_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.quadratic_function_data import parse_sienna_quadratic_function_data
+from VeraGridEngine.IO.sienna.devices.core.common.quadratic_function_data import sienna_quadratic_function_data_to_json
+from VeraGridEngine.IO.sienna.devices.schema_object import try_parse_sienna_union, try_write_sienna_union
 
 class SiennaInputOutputCurve(SiennaSchemaModel):
     """Expose every declared InputOutputCurve property through fixed slots."""
@@ -48,9 +56,7 @@ def parse_sienna_input_output_curve(data: dict[str, Any]) -> SiennaInputOutputCu
     :return: Typed InputOutputCurve object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.schema_object import (SiennaObjectKind,
-                                                                parse_sienna_schema_union)
-    return SiennaInputOutputCurve(curve_type=get_required_value(data, 'curve_type', 'InputOutputCurve'), function_data=parse_sienna_schema_union((SiennaObjectKind.QuadraticFunctionData, SiennaObjectKind.LinearFunctionData, SiennaObjectKind.PiecewiseLinearData), get_required_value(data, 'function_data', 'InputOutputCurve')), input_at_zero=data.get('input_at_zero', None))
+    return SiennaInputOutputCurve(curve_type=get_required_value(data, 'curve_type', 'InputOutputCurve'), function_data=try_parse_sienna_union((parse_sienna_quadratic_function_data, parse_sienna_linear_function_data, parse_sienna_piecewise_linear_data), get_required_value(data, 'function_data', 'InputOutputCurve')), input_at_zero=data.get('input_at_zero', None))
 
 def sienna_input_output_curve_to_json(value: SiennaInputOutputCurve) -> dict[str, Any]:
     """Write every InputOutputCurve slot to explicit schema property names.
@@ -58,5 +64,4 @@ def sienna_input_output_curve_to_json(value: SiennaInputOutputCurve) -> dict[str
     :param value: Typed InputOutputCurve object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.writer_registry import write_sienna_schema_union
-    return {'curve_type': value.curve_type, 'function_data': write_sienna_schema_union((SiennaObjectKind.QuadraticFunctionData, SiennaObjectKind.LinearFunctionData, SiennaObjectKind.PiecewiseLinearData), value.function_data), 'input_at_zero': value.input_at_zero}
+    return {'curve_type': value.curve_type, 'function_data': try_write_sienna_union((sienna_quadratic_function_data_to_json, sienna_linear_function_data_to_json, sienna_piecewise_linear_data_to_json), value.function_data), 'input_at_zero': value.input_at_zero}

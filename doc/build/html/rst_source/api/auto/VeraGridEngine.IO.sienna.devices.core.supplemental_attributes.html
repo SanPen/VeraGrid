@@ -1,0 +1,421 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.sienna.devices.core.supplemental_attributes package &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.IO.sienna.devices.core.topology package" href="VeraGridEngine.IO.sienna.devices.core.topology.html" />
+    <link rel="prev" title="VeraGridEngine.IO.sienna.devices.core.common package" href="VeraGridEngine.IO.sienna.devices.core.common.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#veragridengine-setup-module">VeraGridEngine.setup module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.sienna.html">VeraGridEngine.IO.sienna package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.sienna.devices.html">VeraGridEngine.IO.sienna.devices package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.sienna.devices.core.html">VeraGridEngine.IO.sienna.devices.core package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.sienna.devices.core.supplemental_attributes package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-io-sienna-devices-core-supplemental-attributes-package">
+<h1>VeraGridEngine.IO.sienna.devices.core.supplemental_attributes package<a class="headerlink" href="#veragridengine-io-sienna-devices-core-supplemental-attributes-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source">
+<span id="veragridengine-io-sienna-devices-core-supplemental-attributes-data-source-module"></span><h2>VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna DataSource schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.</span></span><span class="sig-name descname"><span class="pre">SiennaDataSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">organization</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">retrieved_at</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">license</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">published_at</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">confidence</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recorded_by</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/core/supplemental_attributes/data_source.html#SiennaDataSource"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared DataSource property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.confidence">
+<span class="sig-name descname"><span class="pre">confidence</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.confidence" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.dataset">
+<span class="sig-name descname"><span class="pre">dataset</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.dataset" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.extra">
+<span class="sig-name descname"><span class="pre">extra</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.extra" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.fields">
+<span class="sig-name descname"><span class="pre">fields</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.id">
+<span class="sig-name descname"><span class="pre">id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.license">
+<span class="sig-name descname"><span class="pre">license</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.license" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.organization">
+<span class="sig-name descname"><span class="pre">organization</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.organization" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.published_at">
+<span class="sig-name descname"><span class="pre">published_at</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.published_at" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.recorded_by">
+<span class="sig-name descname"><span class="pre">recorded_by</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.recorded_by" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.retrieved_at">
+<span class="sig-name descname"><span class="pre">retrieved_at</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.retrieved_at" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.url">
+<span class="sig-name descname"><span class="pre">url</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.url" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.version">
+<span class="sig-name descname"><span class="pre">version</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource.version" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.parse_sienna_data_source">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_data_source</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource" title="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource"><span class="pre">SiennaDataSource</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/core/supplemental_attributes/data_source.html#parse_sienna_data_source"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.parse_sienna_data_source" title="Link to this definition"></a></dt>
+<dd><p>Parse declared DataSource properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed DataSource object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.sienna_data_source_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.</span></span><span class="sig-name descname"><span class="pre">sienna_data_source_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource" title="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.SiennaDataSource"><span class="pre">SiennaDataSource</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/core/supplemental_attributes/data_source.html#sienna_data_source_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.data_source.sienna_data_source_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every DataSource slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed DataSource object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data">
+<span id="veragridengine-io-sienna-devices-core-supplemental-attributes-emissions-data-module"></span><h2>VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna EmissionsData schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.</span></span><span class="sig-name descname"><span class="pre">SiennaEmissionsData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pollutant</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.pollutant_type.SiennaPollutantType" title="VeraGridEngine.IO.sienna.devices.core.common.pollutant_type.SiennaPollutantType"><span class="pre">SiennaPollutantType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">emission_rate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve" title="VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve"><span class="pre">SiennaValueCurve</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">basis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.emission_basis.SiennaEmissionBasis" title="VeraGridEngine.IO.sienna.devices.core.common.emission_basis.SiennaEmissionBasis"><span class="pre">SiennaEmissionBasis</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_up_adder</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mass_unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.mass_unit.SiennaMassUnit" title="VeraGridEngine.IO.sienna.devices.core.common.mass_unit.SiennaMassUnit"><span class="pre">SiennaMassUnit</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">energy_unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.energy_unit.SiennaEnergyUnit" title="VeraGridEngine.IO.sienna.devices.core.common.energy_unit.SiennaEnergyUnit"><span class="pre">SiennaEnergyUnit</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">gwp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">available</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/core/supplemental_attributes/emissions_data.html#SiennaEmissionsData"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared EmissionsData property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.available">
+<span class="sig-name descname"><span class="pre">available</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.available" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.basis">
+<span class="sig-name descname"><span class="pre">basis</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.emission_basis.SiennaEmissionBasis" title="VeraGridEngine.IO.sienna.devices.core.common.emission_basis.SiennaEmissionBasis"><span class="pre">SiennaEmissionBasis</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.basis" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.emission_rate">
+<span class="sig-name descname"><span class="pre">emission_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve" title="VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve"><span class="pre">SiennaValueCurve</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.emission_rate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.energy_unit">
+<span class="sig-name descname"><span class="pre">energy_unit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.energy_unit.SiennaEnergyUnit" title="VeraGridEngine.IO.sienna.devices.core.common.energy_unit.SiennaEnergyUnit"><span class="pre">SiennaEnergyUnit</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.energy_unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.gwp">
+<span class="sig-name descname"><span class="pre">gwp</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.gwp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.id">
+<span class="sig-name descname"><span class="pre">id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.mass_unit">
+<span class="sig-name descname"><span class="pre">mass_unit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.mass_unit.SiennaMassUnit" title="VeraGridEngine.IO.sienna.devices.core.common.mass_unit.SiennaMassUnit"><span class="pre">SiennaMassUnit</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.mass_unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.pollutant">
+<span class="sig-name descname"><span class="pre">pollutant</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.pollutant_type.SiennaPollutantType" title="VeraGridEngine.IO.sienna.devices.core.common.pollutant_type.SiennaPollutantType"><span class="pre">SiennaPollutantType</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.pollutant" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.start_up_adder">
+<span class="sig-name descname"><span class="pre">start_up_adder</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData.start_up_adder" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.parse_sienna_emissions_data">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_emissions_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData" title="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData"><span class="pre">SiennaEmissionsData</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/core/supplemental_attributes/emissions_data.html#parse_sienna_emissions_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.parse_sienna_emissions_data" title="Link to this definition"></a></dt>
+<dd><p>Parse declared EmissionsData properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed EmissionsData object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.sienna_emissions_data_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.</span></span><span class="sig-name descname"><span class="pre">sienna_emissions_data_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData" title="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.SiennaEmissionsData"><span class="pre">SiennaEmissionsData</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/core/supplemental_attributes/emissions_data.html#sienna_emissions_data_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.emissions_data.sienna_emissions_data_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every EmissionsData slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed EmissionsData object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info">
+<span id="veragridengine-io-sienna-devices-core-supplemental-attributes-geographic-info-module"></span><h2>VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna GeographicInfo schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info.SiennaGeographicInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info.</span></span><span class="sig-name descname"><span class="pre">SiennaGeographicInfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geo_json</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/core/supplemental_attributes/geographic_info.html#SiennaGeographicInfo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info.SiennaGeographicInfo" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared GeographicInfo property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info.SiennaGeographicInfo.geo_json">
+<span class="sig-name descname"><span class="pre">geo_json</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info.SiennaGeographicInfo.geo_json" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info.SiennaGeographicInfo.id">
+<span class="sig-name descname"><span class="pre">id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info.SiennaGeographicInfo.id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info.parse_sienna_geographic_info">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_geographic_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info.SiennaGeographicInfo" title="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info.SiennaGeographicInfo"><span class="pre">SiennaGeographicInfo</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/core/supplemental_attributes/geographic_info.html#parse_sienna_geographic_info"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info.parse_sienna_geographic_info" title="Link to this definition"></a></dt>
+<dd><p>Parse declared GeographicInfo properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed GeographicInfo object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info.sienna_geographic_info_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info.</span></span><span class="sig-name descname"><span class="pre">sienna_geographic_info_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info.SiennaGeographicInfo" title="VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info.SiennaGeographicInfo"><span class="pre">SiennaGeographicInfo</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/core/supplemental_attributes/geographic_info.html#sienna_geographic_info_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.core.supplemental_attributes.geographic_info.sienna_geographic_info_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every GeographicInfo slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed GeographicInfo object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.core.supplemental_attributes">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.core.supplemental_attributes" title="Link to this heading"></a></h2>
+<p>Sienna schema package: core.supplemental_attributes.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.IO.sienna.devices.core.common.html" class="btn btn-neutral float-left" title="VeraGridEngine.IO.sienna.devices.core.common package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.IO.sienna.devices.core.topology.html" class="btn btn-neutral float-right" title="VeraGridEngine.IO.sienna.devices.core.topology package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

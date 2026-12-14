@@ -21,25 +21,16 @@ from VeraGridEngine.Utils.Symbolic.symbolic import Var
 
 def _expected_default() -> SparseSolver:
     """
-    Return the expected default sparse solver: KLU when its native provider is available, otherwise SuperLU.
+    Return the expected default sparse solver: CLU_Numba.
 
     :return: Expected default.
     """
-    provider: SparseLinearSolverBackendProvider | None
-    reason: str
-    provider, reason = get_sparse_lu_provider_status(SparseSolver.KLU)
-    expected: SparseSolver
-    if provider is not None:
-        expected = SparseSolver.KLU
-    else:
-        expected = SparseSolver.SuperLU
-    return expected
+    return SparseSolver.CLU_Numba
 
 
 def test_default_sparse_solver_is_klu_exactly_when_available(recwarn: pytest.WarningsRecorder) -> None:
     """
-    The EMT default is KLU when its provider is available and SuperLU otherwise, chosen without an unavailability
-    warning; an explicit choice is kept.
+    The EMT default is CLU_Numba, chosen without an unavailability warning; an explicit choice is kept.
 
     :param recwarn: pytest warnings recorder.
     """

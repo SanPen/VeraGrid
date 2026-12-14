@@ -40,7 +40,7 @@ def build_tgov3_fast_valving_template(
         name: str = 'TGOV3 fast valving',
         settings: Tgov3FastValvingSettings | None = None,
 ) -> RmsModelTemplate:
-    """Build the TI-relative intercept-valve schedule from PSS/E 33.10 §7.36.
+    """Build the TI-relative intercept-valve schedule for PSS/E 33.10.
 
     The valve is at 1 before ``TI``, closes linearly over ``TA``, remains closed
     until ``TB``, reopens linearly until ``TC``, then stays at 1. The model's

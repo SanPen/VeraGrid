@@ -382,7 +382,7 @@ def build_pss_p_t_i_s_t3_template(
         'the tap ratio from IEC 61970-302 Figure 151. Its 13-bin tap-selection table is evaluated '
         'from the internally sampled output after NAV averaging and NCL/NCR limit handling. Pmin disables '
         'stabilizer action below electrical power on the generator MBASE, matching the PTIST3 '
-        'model-library behavior. Positive dtf and dtp sample frequency and active power, while '
+        'source behavior. Positive dtf and dtp sample frequency and active power, while '
         'dtc samples the discrete controller/limiter output. The 2023 draft describes dtp as a '
         'moving-average window, whereas the 2.4.15 Dynamics profile defines all three as time '
         'steps; this builder follows the 2.4.15 parameter semantics. The '

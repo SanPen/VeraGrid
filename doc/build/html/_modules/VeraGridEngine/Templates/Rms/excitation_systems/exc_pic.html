@@ -1,0 +1,467 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.excitation_systems.exc_pic &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.excitation_systems.exc_pic</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.excitation_systems.exc_pic</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="sd">&quot;&quot;&quot;CGMES ExcPIC proportional-integral controlled-rectifier exciter.&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="ExcPICParameters">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_systems.html#VeraGridEngine.Templates.Rms.excitation_systems.exc_pic.ExcPICParameters">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ExcPICParameters</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Canonical ExcPIC scalar fields and EA typical values.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s1">&#39;ka&#39;</span><span class="p">,</span> <span class="s1">&#39;ta1&#39;</span><span class="p">,</span> <span class="s1">&#39;vr1&#39;</span><span class="p">,</span> <span class="s1">&#39;vr2&#39;</span><span class="p">,</span> <span class="s1">&#39;ta2&#39;</span><span class="p">,</span> <span class="s1">&#39;ta3&#39;</span><span class="p">,</span> <span class="s1">&#39;ta4&#39;</span><span class="p">,</span> <span class="s1">&#39;vrmax&#39;</span><span class="p">,</span> <span class="s1">&#39;vrmin&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;kf&#39;</span><span class="p">,</span> <span class="s1">&#39;tf1&#39;</span><span class="p">,</span> <span class="s1">&#39;tf2&#39;</span><span class="p">,</span> <span class="s1">&#39;efdmax&#39;</span><span class="p">,</span> <span class="s1">&#39;efdmin&#39;</span><span class="p">,</span> <span class="s1">&#39;ke&#39;</span><span class="p">,</span> <span class="s1">&#39;te&#39;</span><span class="p">,</span> <span class="s1">&#39;e1&#39;</span><span class="p">,</span> <span class="s1">&#39;se1&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;e2&#39;</span><span class="p">,</span> <span class="s1">&#39;se2&#39;</span><span class="p">,</span> <span class="s1">&#39;kp&#39;</span><span class="p">,</span> <span class="s1">&#39;ki&#39;</span><span class="p">,</span> <span class="s1">&#39;kc&#39;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">ka</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3.15</span><span class="p">,</span>
+            <span class="n">ta1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+            <span class="n">vr1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+            <span class="n">vr2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.87</span><span class="p">,</span>
+            <span class="n">ta2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.01</span><span class="p">,</span>
+            <span class="n">ta3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">ta4</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">vrmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+            <span class="n">vrmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.87</span><span class="p">,</span>
+            <span class="n">kf</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">tf1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">tf2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">efdmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">8.0</span><span class="p">,</span>
+            <span class="n">efdmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.87</span><span class="p">,</span>
+            <span class="n">ke</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">te</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">e1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">se1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">e2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">se2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">kp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">6.5</span><span class="p">,</span>
+            <span class="n">ki</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">kc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.08</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store the 23 scalar values declared by ExcPIC RDF.</span>
+
+<span class="sd">        :param ka: PI regulator gain.</span>
+<span class="sd">        :param ta1: PI regulator zero time.</span>
+<span class="sd">        :param vr1: PI regulator upper stop.</span>
+<span class="sd">        :param vr2: PI regulator lower stop.</span>
+<span class="sd">        :param ta2: First regulator lag time.</span>
+<span class="sd">        :param ta3: Lead time in the regulator compensation.</span>
+<span class="sd">        :param ta4: Second regulator lag time.</span>
+<span class="sd">        :param vrmax: Output regulator upper stop.</span>
+<span class="sd">        :param vrmin: Output regulator lower stop.</span>
+<span class="sd">        :param kf: Field-voltage rate-feedback gain.</span>
+<span class="sd">        :param tf1: First rate-feedback lag.</span>
+<span class="sd">        :param tf2: Second rate-feedback lag.</span>
+<span class="sd">        :param efdmax: Exciter output upper stop.</span>
+<span class="sd">        :param efdmin: Exciter output lower stop.</span>
+<span class="sd">        :param ke: Exciter field-loss constant.</span>
+<span class="sd">        :param te: Exciter field time constant.</span>
+<span class="sd">        :param e1: First saturation voltage point.</span>
+<span class="sd">        :param se1: Saturation at ``e1``.</span>
+<span class="sd">        :param e2: Second saturation voltage point.</span>
+<span class="sd">        :param se2: Saturation at ``e2``.</span>
+<span class="sd">        :param kp: Potential-source gain.</span>
+<span class="sd">        :param ki: Current-source gain.</span>
+<span class="sd">        :param kc: Rectifier regulation factor.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ka</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ka</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ta1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ta1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vr1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vr1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vr2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vr2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ta2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ta2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ta3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ta3</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ta4</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ta4</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vrmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vrmax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vrmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vrmin</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kf</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kf</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tf1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tf1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tf2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tf2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">efdmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">efdmax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">efdmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">efdmin</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ke</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ke</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">te</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">te</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">e1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">e1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">se1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">se1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">e2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">e2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">se2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">se2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kp</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ki</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ki</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kc</span></div>
+
+
+
+<div class="viewcode-block" id="build_exc_p_i_c_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_systems.html#VeraGridEngine.Templates.Rms.excitation_systems.exc_pic.build_exc_p_i_c_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_exc_p_i_c_template</span><span class="p">(</span>
+        <span class="n">vfactory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="p">:</span> <span class="n">ExcPICParameters</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the ExcPIC regulator, rectifier, and field equations.</span>
+
+<span class="sd">    :param vfactory: Factory allocating symbolic variables.</span>
+<span class="sd">    :param name: Optional runtime instance name.</span>
+<span class="sd">    :param parameters: Parsed RDF fields or EA typical values.</span>
+<span class="sd">    :return: Equation-backed ExcPIC component with complex AC source ports.</span>
+<span class="sd">    :raises ValueError: Invalid gains, times, or limiter ranges.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="n">ExcPICParameters</span> <span class="o">=</span> <span class="n">ExcPICParameters</span><span class="p">()</span> <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">parameters</span>
+    <span class="n">template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;ExcPIC&#39;</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span>
+    <span class="n">numeric_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">ka</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta1</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vr1</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vr2</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta2</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">ta3</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta4</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vrmax</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vrmin</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">kf</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">tf1</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tf2</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">efdmax</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">efdmin</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">ke</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">te</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">e1</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">se1</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">e2</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">se2</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">kp</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ki</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">kc</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">numeric_values</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;ExcPIC fields must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">ta1</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta2</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta3</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta4</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tf1</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tf2</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">te</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;ExcPIC time constants must be nonnegative&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">vr2</span> <span class="o">&gt;=</span> <span class="n">settings</span><span class="o">.</span><span class="n">vr1</span> <span class="ow">or</span> <span class="n">settings</span><span class="o">.</span><span class="n">vrmin</span> <span class="o">&gt;=</span> <span class="n">settings</span><span class="o">.</span><span class="n">vrmax</span> <span class="ow">or</span> <span class="n">settings</span><span class="o">.</span><span class="n">efdmin</span> <span class="o">&gt;=</span> <span class="n">settings</span><span class="o">.</span><span class="n">efdmax</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;ExcPIC lower limits must be below upper limits&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">kf</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">tf1</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">settings</span><span class="o">.</span><span class="n">tf2</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;ExcPIC positive Kf requires positive Tf1 and Tf2&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta2</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta3</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;ExcPIC Ta3 lead requires positive Ta2&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">RmsModelTemplate</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">template_name</span><span class="p">)</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">template_name</span><span class="p">)</span>
+    <span class="n">field_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s1">&#39;ka&#39;</span><span class="p">,</span> <span class="s1">&#39;ta1&#39;</span><span class="p">,</span> <span class="s1">&#39;vr1&#39;</span><span class="p">,</span> <span class="s1">&#39;vr2&#39;</span><span class="p">,</span> <span class="s1">&#39;ta2&#39;</span><span class="p">,</span> <span class="s1">&#39;ta3&#39;</span><span class="p">,</span> <span class="s1">&#39;ta4&#39;</span><span class="p">,</span> <span class="s1">&#39;vrmax&#39;</span><span class="p">,</span> <span class="s1">&#39;vrmin&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;kf&#39;</span><span class="p">,</span> <span class="s1">&#39;tf1&#39;</span><span class="p">,</span> <span class="s1">&#39;tf2&#39;</span><span class="p">,</span> <span class="s1">&#39;efdmax&#39;</span><span class="p">,</span> <span class="s1">&#39;efdmin&#39;</span><span class="p">,</span> <span class="s1">&#39;ke&#39;</span><span class="p">,</span> <span class="s1">&#39;te&#39;</span><span class="p">,</span> <span class="s1">&#39;e1&#39;</span><span class="p">,</span> <span class="s1">&#39;se1&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;e2&#39;</span><span class="p">,</span> <span class="s1">&#39;se2&#39;</span><span class="p">,</span> <span class="s1">&#39;kp&#39;</span><span class="p">,</span> <span class="s1">&#39;ki&#39;</span><span class="p">,</span> <span class="s1">&#39;kc&#39;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">field_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">numeric_values</span>
+    <span class="k">for</span> <span class="n">field_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">field_names</span><span class="p">)):</span>
+        <span class="n">field_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">field_names</span><span class="p">[</span><span class="n">field_index</span><span class="p">]</span>
+        <span class="n">parameter_variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;ExcPIC.</span><span class="si">{</span><span class="n">field_name</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">parameter_variable</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span>
+            <span class="n">value</span><span class="o">=</span><span class="n">field_values</span><span class="p">[</span><span class="n">field_index</span><span class="p">],</span>
+            <span class="n">name</span><span class="o">=</span><span class="n">parameter_variable</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="c1"># The bridge supply uses the full terminal-voltage/current phasor sum.</span>
+    <span class="n">voltage_real</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;VtRePu_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">voltage_imaginary</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;VtImPu_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">current_real</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;ItRePu_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">current_imaginary</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;ItImPu_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">field_current</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;IfdPu_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">sensed_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;UsPu_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">reference_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;UsRefPu_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">supplementary_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;UpssPu_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">inputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">voltage_real</span><span class="p">,</span> <span class="n">voltage_imaginary</span><span class="p">,</span> <span class="n">current_real</span><span class="p">,</span> <span class="n">current_imaginary</span><span class="p">,</span>
+        <span class="n">field_current</span><span class="p">,</span> <span class="n">sensed_voltage</span><span class="p">,</span> <span class="n">reference_voltage</span><span class="p">,</span> <span class="n">supplementary_voltage</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">in_vars</span> <span class="o">=</span> <span class="n">inputs</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">voltage_real</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">voltage_imaginary</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">current_real</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">current_imaginary</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">field_current</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">sensed_voltage</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">reference_voltage</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">supplementary_voltage</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+
+    <span class="c1"># Rectifier commutation reduces the AC bridge voltage as field current rises.</span>
+    <span class="n">bridge_real</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">kp</span> <span class="o">*</span> <span class="n">voltage_real</span> <span class="o">-</span> <span class="n">settings</span><span class="o">.</span><span class="n">ki</span> <span class="o">*</span> <span class="n">current_imaginary</span>
+    <span class="n">bridge_imaginary</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">kp</span> <span class="o">*</span> <span class="n">voltage_imaginary</span> <span class="o">+</span> <span class="n">settings</span><span class="o">.</span><span class="n">ki</span> <span class="o">*</span> <span class="n">current_real</span>
+    <span class="n">bridge_voltage</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">bridge_real</span> <span class="o">**</span> <span class="n">Const</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">bridge_imaginary</span> <span class="o">**</span> <span class="n">Const</span><span class="p">(</span><span class="mf">2.0</span><span class="p">))</span>
+    <span class="n">current_ratio</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">kc</span> <span class="o">*</span> <span class="n">field_current</span> <span class="o">/</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">bridge_voltage</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1e-9</span><span class="p">))</span>
+    <span class="n">below_first_break</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.433</span><span class="p">)</span> <span class="o">-</span> <span class="n">current_ratio</span><span class="p">)</span>
+    <span class="n">below_second_break</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.75</span><span class="p">)</span> <span class="o">-</span> <span class="n">current_ratio</span><span class="p">)</span>
+    <span class="n">first_region</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.58</span><span class="p">)</span> <span class="o">*</span> <span class="n">current_ratio</span>
+    <span class="n">middle_region</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.75</span><span class="p">)</span> <span class="o">-</span> <span class="n">current_ratio</span> <span class="o">**</span> <span class="n">Const</span><span class="p">(</span><span class="mf">2.0</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)))</span>
+    <span class="n">final_region</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.732</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">current_ratio</span><span class="p">)</span>
+    <span class="n">rectifier_factor</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">first_region</span> <span class="o">*</span> <span class="n">below_first_break</span>
+        <span class="o">+</span> <span class="n">middle_region</span> <span class="o">*</span> <span class="p">(</span><span class="n">below_second_break</span> <span class="o">-</span> <span class="n">below_first_break</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">final_region</span> <span class="o">*</span> <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">below_second_break</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">bridge_output</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">bridge_voltage</span> <span class="o">*</span> <span class="n">rectifier_factor</span>
+
+    <span class="c1"># The PI output and the two regulator lags retain independent memories.</span>
+    <span class="n">feedback_signal</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;RateFeedbackPu_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">feedback_signal</span><span class="p">)</span>
+    <span class="n">error</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">reference_voltage</span> <span class="o">-</span> <span class="n">sensed_voltage</span> <span class="o">+</span> <span class="n">supplementary_voltage</span> <span class="o">-</span> <span class="n">feedback_signal</span>
+    <span class="n">pi_state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;PIState_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pi_state</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">ka</span> <span class="o">*</span> <span class="n">error</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vfactory</span><span class="o">.</span><span class="n">add_diff_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;d_PIState_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">base_var</span><span class="o">=</span><span class="n">pi_state</span><span class="p">))</span>
+    <span class="n">proportional_integral</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;PIOutput_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">proportional_integral</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+        <span class="n">proportional_integral</span>
+        <span class="o">-</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">pi_state</span> <span class="o">+</span> <span class="n">settings</span><span class="o">.</span><span class="n">ka</span> <span class="o">*</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta1</span> <span class="o">*</span> <span class="n">error</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vr2</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vr1</span><span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="n">regulator_signal</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">proportional_integral</span>
+    <span class="n">regulator_state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">phase_state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta2</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">regulator_state</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;RegulatorLag_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">regulator_state</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">regulator_signal</span> <span class="o">-</span> <span class="n">regulator_state</span><span class="p">)</span> <span class="o">/</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta2</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">vfactory</span><span class="o">.</span><span class="n">add_diff_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;d_RegulatorLag_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">base_var</span><span class="o">=</span><span class="n">regulator_state</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">regulator_signal</span> <span class="o">=</span> <span class="n">regulator_signal</span> <span class="o">+</span> <span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">ta3</span> <span class="o">/</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta2</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">regulator_signal</span> <span class="o">-</span> <span class="n">regulator_state</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta4</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">phase_state</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;PhaseLag_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">phase_state</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">regulator_signal</span> <span class="o">-</span> <span class="n">phase_state</span><span class="p">)</span> <span class="o">/</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta4</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">vfactory</span><span class="o">.</span><span class="n">add_diff_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;d_PhaseLag_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">base_var</span><span class="o">=</span><span class="n">phase_state</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">regulator_signal</span> <span class="o">=</span> <span class="n">phase_state</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">regulator_output</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;VrPu_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">regulator_output</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+        <span class="n">regulator_output</span> <span class="o">-</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">regulator_signal</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vrmin</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vrmax</span><span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="c1"># The rate feedback is a two-pole washout of delivered field voltage.</span>
+    <span class="n">field_state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">te</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">field_state</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;FieldState_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field_state</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vfactory</span><span class="o">.</span><span class="n">add_diff_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;d_FieldState_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">base_var</span><span class="o">=</span><span class="n">field_state</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">field_output</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;EfdPu_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field_output</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">out_vars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">field_output</span><span class="p">,))</span>
+    <span class="c1"># Fit saturation on the internal field voltage, not the measured terminal reference.</span>
+    <span class="n">saturation_enabled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">e1</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">settings</span><span class="o">.</span><span class="n">e2</span> <span class="o">&gt;</span> <span class="n">settings</span><span class="o">.</span><span class="n">e1</span>
+        <span class="ow">and</span> <span class="n">settings</span><span class="o">.</span><span class="n">se1</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">settings</span><span class="o">.</span><span class="n">se2</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">saturation_enabled</span><span class="p">:</span>
+        <span class="n">saturation_slope</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span>
+            <span class="n">settings</span><span class="o">.</span><span class="n">e2</span> <span class="o">*</span> <span class="n">settings</span><span class="o">.</span><span class="n">se2</span> <span class="o">/</span> <span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">e1</span> <span class="o">*</span> <span class="n">settings</span><span class="o">.</span><span class="n">se1</span><span class="p">),</span>
+        <span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">e2</span> <span class="o">-</span> <span class="n">settings</span><span class="o">.</span><span class="n">e1</span><span class="p">)</span>
+        <span class="n">saturation_base</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">se1</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">saturation_slope</span> <span class="o">*</span> <span class="n">settings</span><span class="o">.</span><span class="n">e1</span><span class="p">)</span>
+        <span class="n">saturation_voltage</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">field_state</span> <span class="k">if</span> <span class="n">field_state</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">field_output</span>
+        <span class="n">saturation</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="n">saturation_base</span><span class="p">)</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="n">saturation_slope</span><span class="p">)</span> <span class="o">*</span> <span class="n">saturation_voltage</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">saturation</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">feedback_first</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">feedback_second</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">kf</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">feedback_first</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;RateFeedbackFirst_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">feedback_second</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;RateFeedbackSecond_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span><span class="n">feedback_first</span><span class="p">,</span> <span class="n">feedback_second</span><span class="p">))</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span>
+            <span class="n">vfactory</span><span class="o">.</span><span class="n">add_diff_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;d_RateFeedbackFirst_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">base_var</span><span class="o">=</span><span class="n">feedback_first</span><span class="p">),</span>
+            <span class="n">vfactory</span><span class="o">.</span><span class="n">add_diff_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;d_RateFeedbackSecond_ExcPIC_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">base_var</span><span class="o">=</span><span class="n">feedback_second</span><span class="p">),</span>
+        <span class="p">))</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span>
+            <span class="p">(</span><span class="n">field_output</span> <span class="o">-</span> <span class="n">feedback_first</span><span class="p">)</span> <span class="o">/</span> <span class="n">settings</span><span class="o">.</span><span class="n">tf1</span><span class="p">,</span>
+            <span class="p">((</span><span class="n">field_output</span> <span class="o">-</span> <span class="n">feedback_first</span><span class="p">)</span> <span class="o">/</span> <span class="n">settings</span><span class="o">.</span><span class="n">tf1</span> <span class="o">-</span> <span class="n">feedback_second</span><span class="p">)</span> <span class="o">/</span> <span class="n">settings</span><span class="o">.</span><span class="n">tf2</span><span class="p">,</span>
+        <span class="p">))</span>
+        <span class="n">feedback</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">kf</span> <span class="o">*</span> <span class="n">feedback_second</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">feedback</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">feedback_signal</span> <span class="o">-</span> <span class="n">feedback</span><span class="p">)</span>
+
+    <span class="c1"># Use the EA two-point exponential when present and zero saturation otherwise.</span>
+    <span class="k">if</span> <span class="n">field_state</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field_output</span> <span class="o">-</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">field_state</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">efdmin</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">efdmax</span><span class="p">))</span>
+        <span class="n">field_loss</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">ke</span> <span class="o">+</span> <span class="n">saturation</span><span class="p">)</span> <span class="o">*</span> <span class="n">field_state</span>
+        <span class="n">field_equation</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">regulator_output</span> <span class="o">*</span> <span class="n">bridge_output</span> <span class="o">-</span> <span class="n">field_loss</span><span class="p">)</span> <span class="o">/</span> <span class="n">settings</span><span class="o">.</span><span class="n">te</span>
+        <span class="n">field_state_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">field_state</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">field_state_index</span><span class="p">,</span> <span class="n">field_equation</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">field_state</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">field_output</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">ke</span> <span class="o">+</span> <span class="n">saturation</span><span class="p">)</span> <span class="o">*</span> <span class="n">field_output</span>
+            <span class="o">-</span> <span class="n">regulator_output</span> <span class="o">*</span> <span class="n">bridge_output</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field_output</span> <span class="o">-</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">field_output</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">efdmin</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">efdmax</span><span class="p">))</span>
+    <span class="n">initial_field_voltage</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">field_state</span> <span class="k">if</span> <span class="n">field_state</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">field_output</span>
+    <span class="n">initial_regulator_output</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">ke</span> <span class="o">+</span> <span class="n">saturation</span><span class="p">)</span> <span class="o">*</span> <span class="n">initial_field_voltage</span>
+        <span class="o">/</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">bridge_output</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1e-9</span><span class="p">))</span>
+    <span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">pi_state</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_regulator_output</span> <span class="o">-</span> <span class="n">settings</span><span class="o">.</span><span class="n">ka</span> <span class="o">*</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta1</span> <span class="o">*</span> <span class="n">error</span>
+    <span class="k">if</span> <span class="n">regulator_state</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">regulator_state</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_regulator_output</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">phase_state</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">phase_state</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_regulator_output</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">feedback_first</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">feedback_second</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">feedback_first</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">feedback_second</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">template</span><span class="o">.</span><span class="n">block</span> <span class="o">=</span> <span class="n">block</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="s1">&#39;CGMES ExcPIC PI regulator, bridge commutation, saturation, and field equations.&#39;</span>
+    <span class="k">return</span> <span class="n">template</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

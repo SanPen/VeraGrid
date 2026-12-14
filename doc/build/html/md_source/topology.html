@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🌵 Topology &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>🌵 Topology &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -51,10 +51,31 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">🌵 Topology</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#other-topology-functions">Other topology functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-topology">0. Zero-to-Hero Guide: Topology</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#conceptual-mathematical-foundations">0.1 Conceptual &amp; Mathematical Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-why-raw-grid-models-break-y-times-v-i">Level 1 — Why Raw Grid Models Break <img class="math" src="../_images/math/37d76664bfcb51c14d630148834e1d11d987b775.svg" alt="Y \times V = I^*"/></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-core-graph-reduction-islanding-model">Level 2 — Core Graph Reduction &amp; Islanding Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-veragrid-implementation-multicircuit-vs-numericalcircuit">Level 3 — VeraGrid Implementation: <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> vs. <code class="docutils literal notranslate"><span class="pre">NumericalCircuit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-pitfalls-edge-cases">Level 4 — Pitfalls &amp; Edge Cases</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#prerequisites-checklist">Prerequisites Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#path-a-gui-workflow-topology-settings-automatic-layout">Path A — GUI Workflow (Topology Settings &amp; Automatic Layout)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#path-b-python-api-workflow">Path B — Python API Workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#interpreting-results">Interpreting Results</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#other-topology-functions">Other topology functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#voltage-hierarchical-schematic-layout">Voltage-hierarchical schematic layout</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#theory">Theory</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#step-1-reduce-the-problematic-branches">Step 1: Reduce the problematic branches</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#step-2-find-the-simulatable-islands">Step 2: Find the simulatable islands</a></li>
@@ -77,9 +98,13 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -97,7 +122,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -131,6 +156,141 @@
 `NumericalCircuit level when computing any simulation. Typically, switches will be reduced, but if not they will
 use their declared impedance, which is not advised.</p>
 <p><img alt="" src="../_images/settings-tplgy.png" /></p>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-topology">
+<h2>0. Zero-to-Hero Guide: Topology<a class="headerlink" href="#zero-to-hero-guide-topology" title="Link to this heading"></a></h2>
+<p>This section explains how VeraGrid transforms a raw <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> database—complete with switches, zero-impedance jumpers, inactive branches, and disconnected islands—into clean, non-singular <code class="docutils literal notranslate"><span class="pre">NumericalCircuit</span></code> sub-circuits ready for simulation.</p>
+<section id="conceptual-mathematical-foundations">
+<h3>0.1 Conceptual &amp; Mathematical Foundations<a class="headerlink" href="#conceptual-mathematical-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-why-raw-grid-models-break-y-times-v-i">
+<h4>Level 1 — Why Raw Grid Models Break <img class="math" src="../_images/math/37d76664bfcb51c14d630148834e1d11d987b775.svg" alt="Y \times V = I^*"/><a class="headerlink" href="#level-1-why-raw-grid-models-break-y-times-v-i" title="Link to this heading"></a></h4>
+<p>Real-world power grid models (especially CIM/CGMES exports) contain thousands of closed switches, zero-impedance busbar couplers, out-of-service branches, and isolated sub-networks. If you assemble those elements directly into the nodal admittance matrix <img class="math" src="../_images/math/7daf0d4815e763eb90f0d5f1dc406f668c1e21db.svg" alt="Y"/>, zero-impedance branches (<img class="math" src="../_images/math/94df535c7e28ce0ee75c78608699137d13745e81.svg" alt="z = 0 \implies y = \infty"/>) and disconnected islands without a voltage reference make <img class="math" src="../_images/math/7daf0d4815e763eb90f0d5f1dc406f668c1e21db.svg" alt="Y"/> <strong>singular and uninvertible</strong>, causing <img class="math" src="../_images/math/2033daaaded1fdafdf949c307e8935697ff5d4cf.svg" alt="V = Y^{-1} I^*"/> to fail immediately.</p>
+</section>
+<section id="level-2-core-graph-reduction-islanding-model">
+<h4>Level 2 — Core Graph Reduction &amp; Islanding Model<a class="headerlink" href="#level-2-core-graph-reduction-islanding-model" title="Link to this heading"></a></h4>
+<p>Represent the grid as a graph with <img class="math" src="../_images/math/5a939c5280da7202ca4531f175a7780ad5e1f80a.svg" alt="n"/> buses and <img class="math" src="../_images/math/e9bc7da808d33a16a8347f27a519bd067186aa66.svg" alt="m"/> branches. Topology processing cleans this graph in two sparse-matrix passes using a branch-bus incidence matrix <img class="math" src="../_images/math/e43f2e974e1488bac3f1dda031add507a1b5ba73.svg" alt="C \in \{0, 1\}^{m \times n}"/> and adjacency matrix <img class="math" src="../_images/math/c884fc5cd04187d161ecb1f912cb52223c811ef6.svg" alt="A = C^\top C"/>:</p>
+<div class="math">
+<p><img src="../_images/math/699912e508c1f4b8b4e28417f9a6a5c40ca16b82.svg" alt="C_{k, f} = 1, \quad C_{k, t} = 1 \quad \Longrightarrow \quad A = C^\top C \in \mathbb{R}^{n \times n}"/></p>
+</div><ol class="arabic simple">
+<li><p><strong>Reducible-Branch Contraction</strong>: Form <img class="math" src="../_images/math/9080ba42cc97ad6e2e4d320fee93e9a5bbfe9151.svg" alt="A_{\text{red}}"/> from active branches marked <code class="docutils literal notranslate"><span class="pre">reducible</span></code> (or with <img class="math" src="../_images/math/3a5a2a7d05c62fe538f2f79a66350a337e08430b.svg" alt="r + x"/> below a threshold). Running an iterative Depth-First Search (<code class="docutils literal notranslate"><span class="pre">find_islands</span></code>) on the Compressed Sparse Column (CSC) structure of <img class="math" src="../_images/math/9080ba42cc97ad6e2e4d320fee93e9a5bbfe9151.svg" alt="A_{\text{red}}"/> groups electrically identical buses into a single representative bus via a mapping vector (e.g., <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">2,</span> <span class="pre">3]</span></code> merges bus 1 into bus 0).</p></li>
+<li><p><strong>Island Detection &amp; Segmentation</strong>: Form <img class="math" src="../_images/math/7050576cbaf2af36df16ca0c689df2bd51005bbd.svg" alt="A_{\text{conn}}"/> from the remaining active, non-reducible branches whose <code class="docutils literal notranslate"><span class="pre">from</span></code> and <code class="docutils literal notranslate"><span class="pre">to</span></code> buses are both active. Running <code class="docutils literal notranslate"><span class="pre">find_islands(A_conn)</span></code> partitions the network into independent connected components (simulatable islands), each re-indexed with a <code class="docutils literal notranslate"><span class="pre">bus_map</span></code> array (<code class="docutils literal notranslate"><span class="pre">-1</span></code> for unmapped buses).</p></li>
+</ol>
+</section>
+<section id="level-3-veragrid-implementation-multicircuit-vs-numericalcircuit">
+<h4>Level 3 — VeraGrid Implementation: <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> vs. <code class="docutils literal notranslate"><span class="pre">NumericalCircuit</span></code><a class="headerlink" href="#level-3-veragrid-implementation-multicircuit-vs-numericalcircuit" title="Link to this heading"></a></h4>
+<p>VeraGrid strictly separates the persistent database from simulation-time topology processing:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> stays untouched</strong>: A generator welded to Bus 1 in the database is never moved to Bus 2 in <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code>, preserving full data integrity (and reconciling CIM <code class="docutils literal notranslate"><span class="pre">ConnectivityNode</span></code> and <code class="docutils literal notranslate"><span class="pre">TopologicalNode</span></code> into unified <code class="docutils literal notranslate"><span class="pre">Bus</span></code> objects).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">NumericalCircuit</span></code> is fungible</strong>: Every simulation compiles a transient <code class="docutils literal notranslate"><span class="pre">NumericalCircuit</span></code> snapshot, executes the 5-step pipeline—(1) reduce problematic branches, (2) find simulatable islands, (3) segment into sub-circuits, (4) simulate each island independently (checking for at least one slack/voltage source per island), and (5) expand results back to all original buses using the step-1 mapping vector.</p></li>
+<li><p><strong>Note</strong>: Steps 2–5 are required for equality-constrained solvers such as power flow; optimization solvers with overdetermined linear systems do not require separate island handling.</p></li>
+</ul>
+</section>
+<section id="level-4-pitfalls-edge-cases">
+<h4>Level 4 — Pitfalls &amp; Edge Cases<a class="headerlink" href="#level-4-pitfalls-edge-cases" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Unmarked Zero-Impedance Switches</strong>: If a closed switch or jumper has <img class="math" src="../_images/math/6a09838ea4227ff89a14f784ce13b4c131ae821b.svg" alt="r = x = 0"/> but <code class="docutils literal notranslate"><span class="pre">reducible</span></code> is disabled, it uses its declared impedance—producing <img class="math" src="../_images/math/7daf0d4815e763eb90f0d5f1dc406f668c1e21db.svg" alt="Y"/> singularities or ill-conditioned matrices.</p></li>
+<li><p><strong>Islands Without a Slack Bus</strong>: An electrically isolated component with active loads/lines but no slack node or voltage source cannot sustain power balance and results in a blackout for that island.</p></li>
+<li><p><strong>Overly Aggressive <code class="docutils literal notranslate"><span class="pre">r+x</span></code> Threshold</strong>: Setting <strong>Filter by r+x under threshold</strong> too low an exponent (large threshold) can accidentally collapse short real cables into a single bus.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="prerequisites-checklist">
+<h4>Prerequisites Checklist<a class="headerlink" href="#prerequisites-checklist" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Switches and zero-impedance connection branches have <code class="docutils literal notranslate"><span class="pre">reducible</span></code> enabled.</p></li>
+<li><p>Every active island that should be energized contains at least one slack bus (<code class="docutils literal notranslate"><span class="pre">is_slack</span> <span class="pre">=</span> <span class="pre">True</span></code>) or voltage-controlling generator.</p></li>
+<li><p>For imported grids without schematic coordinates (all buses stacked at one point), plan to run an automatic layout algorithm.</p></li>
+</ol>
+</section>
+<section id="path-a-gui-workflow-topology-settings-automatic-layout">
+<h4>Path A — GUI Workflow (Topology Settings &amp; Automatic Layout)<a class="headerlink" href="#path-a-gui-workflow-topology-settings-automatic-layout" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Automatic Processing</strong>: No manual trigger is required before simulating—VeraGrid runs topology processing automatically whenever you launch a simulation.</p></li>
+<li><p><strong>Configure Branch Reduction</strong> (in the <strong>Topology</strong> settings panel):</p>
+<ul class="simple">
+<li><p>Use <strong>Select branch types to reduce</strong> to choose element types (such as switches and connection branches) that should be collapsed at the <code class="docutils literal notranslate"><span class="pre">NumericalCircuit</span></code> level.</p></li>
+<li><p>Optionally enable <strong>Filter by r+x under threshold</strong> (for example, exponent <code class="docutils literal notranslate"><span class="pre">5</span></code> removes branches with <img class="math" src="../_images/math/3110dc07501f652bd06a07f483724bba16a71bbf.svg" alt="r + x &lt; 10^{-5}"/>).</p></li>
+</ul>
+</li>
+<li><p><strong>Auto-Layout a Schematic Without Coordinates</strong>:</p>
+<ul class="simple">
+<li><p>Select an <strong>Automatic layout algorithm</strong> (for instance, <code class="docutils literal notranslate"><span class="pre">voltage_hierarchical_layout</span></code> to arrange buses from the highest nominal voltage downward, keeping 3-winding and N-winding transformer star junctions at their highest winding voltage).</p></li>
+<li><p>Adjust <strong>Node expansion factor</strong>, <strong>Ask before applying</strong>, <strong>Branch rating factor</strong>, and <strong>Override values</strong> as needed.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="path-b-python-api-workflow">
+<h4>Path B — Python API Workflow<a class="headerlink" href="#path-b-python-api-workflow" title="Link to this heading"></a></h4>
+<p>Inspect how <code class="docutils literal notranslate"><span class="pre">compile_numerical_circuit_at</span></code> builds a <code class="docutils literal notranslate"><span class="pre">NumericalCircuit</span></code> snapshot and how <code class="docutils literal notranslate"><span class="pre">power_flow</span></code> handles reducible switches and islands automatically:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
+
+<span class="c1"># 1. Create a 4-bus circuit with a reducible zero-impedance switch (0-1)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">MultiCircuit</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"TopologyDemo"</span><span class="p">)</span>
+<span class="n">b0</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s2">"Bus 0"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
+<span class="n">b0</span><span class="o">.</span><span class="n">is_slack</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">b1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s2">"Bus 1"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
+<span class="n">b2</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s2">"Bus 2"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
+<span class="n">b3</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s2">"Bus 3"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">(</span><span class="n">b0</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">b3</span><span class="p">):</span>
+    <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+
+<span class="n">grid</span><span class="o">.</span><span class="n">add_generator</span><span class="p">(</span><span class="n">b0</span><span class="p">,</span> <span class="n">vg</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="s2">"Slack"</span><span class="p">,</span> <span class="n">vset</span><span class="o">=</span><span class="mf">1.0</span><span class="p">))</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_load</span><span class="p">(</span><span class="n">b2</span><span class="p">,</span> <span class="n">vg</span><span class="o">.</span><span class="n">Load</span><span class="p">(</span><span class="s2">"Load 2"</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">Q</span><span class="o">=</span><span class="mf">3.0</span><span class="p">))</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_load</span><span class="p">(</span><span class="n">b3</span><span class="p">,</span> <span class="n">vg</span><span class="o">.</span><span class="n">Load</span><span class="p">(</span><span class="s2">"Load 3"</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">15.0</span><span class="p">,</span> <span class="n">Q</span><span class="o">=</span><span class="mf">5.0</span><span class="p">))</span>
+
+<span class="c1"># Reducible zero-impedance branch between Bus 0 and Bus 1</span>
+<span class="n">sw</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Switch</span><span class="p">(</span><span class="n">b0</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Closed Switch 0-1"</span><span class="p">,</span> <span class="n">active</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">sw</span><span class="o">.</span><span class="n">reducible</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_switch</span><span class="p">(</span><span class="n">sw</span><span class="p">)</span>
+
+<span class="c1"># Non-reducible active lines</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span><span class="n">vg</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">b0</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Line 0-2"</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">))</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span><span class="n">vg</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">b1</span><span class="p">,</span> <span class="n">b3</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Line 1-3"</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.01</span><span class="p">))</span>
+
+<span class="c1"># 2. Compile NumericalCircuit snapshot (MultiCircuit remains untouched)</span>
+<span class="n">nc</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">compile_numerical_circuit_at</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">islands</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">split_into_islands</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Simulatable islands:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">islands</span><span class="p">))</span>
+
+<span class="c1"># 3. Run power flow; results are automatically reassembled for all 4 buses</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">power_flow</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Converged:"</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
+<section id="interpreting-results">
+<h4>Interpreting Results<a class="headerlink" href="#interpreting-results" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Output / Observation</p></th>
+<th class="head text-left"><p>What It Indicates</p></th>
+<th class="head text-left"><p>Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">len(islands)</span> <span class="pre">&gt;</span> <span class="pre">1</span></code></strong></p></td>
+<td class="text-left"><p>The grid contains disconnected active sub-networks</p></td>
+<td class="text-left"><p>Verify open switches or inactive branches; ensure each island has a slack bus.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Merged buses show identical <code class="docutils literal notranslate"><span class="pre">Vm</span></code>, <code class="docutils literal notranslate"><span class="pre">Va</span></code></strong></p></td>
+<td class="text-left"><p>Reducible switches/branches collapsed those buses in <code class="docutils literal notranslate"><span class="pre">NumericalCircuit</span></code> and reassembled results</p></td>
+<td class="text-left"><p>Expected behavior; <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> connectivity remains intact.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Singular matrix / NaN voltages</strong></p></td>
+<td class="text-left"><p>Zero-impedance branch not marked <code class="docutils literal notranslate"><span class="pre">reducible</span></code> or island without slack</p></td>
+<td class="text-left"><p>Enable <code class="docutils literal notranslate"><span class="pre">reducible</span></code> or <strong>Filter by r+x under threshold</strong>, and check slack assignments.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
 <section id="other-topology-functions">
 <h2>Other topology functions<a class="headerlink" href="#other-topology-functions" title="Link to this heading"></a></h2>
 <p>There are some other topological functions that can be accessed through the GUI for special purposes.</p>
@@ -155,6 +315,23 @@ set the “explosion” factor that determines how far from each other shall the
 For the branch automatic rating, this is the rate multiplier.</p>
 <p>Override values
 If selected any non-zero rate is overridden by the calculated value.</p>
+<section id="voltage-hierarchical-schematic-layout">
+<h3>Voltage-hierarchical schematic layout<a class="headerlink" href="#voltage-hierarchical-schematic-layout" title="Link to this heading"></a></h3>
+<p>Select <code class="docutils literal notranslate"><span class="pre">voltage_hierarchical_layout</span></code> in the diagram automatic layout selector to
+build a schematic from the highest nominal voltage downwards. The highest level
+uses the existing power-system layout, with extra spacing for lower levels.
+Voltages within 1% of the highest value in each group share a level.
+Three-winding and general N-winding transformer junctions are placed with their
+highest connected winding voltage, rather than their artificial internal star-bus
+voltage. This affects layout ranking only; electrical device values are unchanged.</p>
+<p>Each lower-level connected component starts with its own power-system layout and
+is refined using all connections to previously placed buses as fixed anchors.
+These connections are normally transformers; meshed components may have multiple
+anchors. Components without an anchor are placed beside the existing drawing.
+Unknown or invalid voltage values are processed last. Earlier levels stay fixed,
+and new bus centres are separated to reduce overlaps. Label clearance and branch
+crossing elimination are not guaranteed. Electrical connectivity is unchanged.</p>
+</section>
 </section>
 <section id="theory">
 <h2>Theory<a class="headerlink" href="#theory" title="Link to this heading"></a></h2>
@@ -734,7 +911,7 @@ active:<span class="w"> </span>array<span class="w"> </span>of<span class="w"> <
 <span class="w">        </span><span class="nv">island_idx</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="m">1</span>
 
 <span class="w">        </span><span class="c1"># reset the current island</span>
-<span class="w">        </span><span class="c1"># no need to re-allocate &quot;current_island&quot; since it is going to be overwritten</span>
+<span class="w">        </span><span class="c1"># no need to re-allocate "current_island" since it is going to be overwritten</span>
 <span class="w">        </span><span class="nv">node_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
 <span class="w">    </span>end-if
 end-for

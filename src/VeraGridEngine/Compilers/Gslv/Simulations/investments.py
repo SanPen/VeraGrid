@@ -87,6 +87,7 @@ def translate_gslv_investments_evaluation_results(
 def gslv_investments_evaluation(
         circuit: MultiCircuit,
         options: InvestmentsEvaluationOptions,
+        scn_idx: int,
         logger: Logger = Logger(),
 ) -> InvestmentsEvaluationResults:
     """
@@ -95,6 +96,7 @@ def gslv_investments_evaluation(
     :param circuit: VeraGrid circuit.
     :param options: VeraGrid investments-evaluation options.
     :param logger: VeraGrid logger instance.
+    :param scn_idx: Stochastic scenario column selected for profile export.
     :return: VeraGrid investments-evaluation results.
     """
     use_time_series: bool = options.objf_tpe in (
@@ -111,6 +113,7 @@ def gslv_investments_evaluation(
         circuit=circuit,
         use_time_series=use_time_series,
         time_indices=time_indices,
+        scn_idx=scn_idx,
     )
     gslv_options = get_gslv_investments_evaluation_options(
         opt=options,

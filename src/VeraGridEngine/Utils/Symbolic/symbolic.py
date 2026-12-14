@@ -8,7 +8,7 @@ import copy
 import json
 import math
 import ast
-import uuid
+import os
 import builtins
 import numpy as np
 from enum import Enum
@@ -18,7 +18,7 @@ from typing import Any, Dict, Mapping, Union, List, Sequence, Tuple, Set, Option
 
 from VeraGridEngine.enumerations import VarPowerFlowReferenceType
 
-
+# Todo: this type has to be defined somewhere else
 NUMBER = Union[int, float, complex]
 
 
@@ -27,8 +27,19 @@ NUMBER = Union[int, float, complex]
 # -----------------------------------------------------------------------------
 
 def _new_uid() -> int:
-    """Generate a fresh UUID‑v4 string."""
-    return uuid.uuid4().int
+    """Generate a fresh UUID-v4 value as an integer.
+
+    Large imports create millions of variables, and building a ``uuid.UUID``
+    object only to read its ``int`` dominated that cost. This sets the same
+    variant and version bits that ``uuid.uuid4().int`` sets, on 16 random bytes.
+
+    :return: UUID-v4 in integer format.
+    """
+    value: int = int.from_bytes(os.urandom(16), "big")
+    # RFC 4122 variant (10xx in bits 62-63) and version 4 (bits 76-79).
+    value = (value & ~(0xC000 << 48)) | (0x8000 << 48)
+    value = (value & ~(0xF000 << 64)) | (4 << 76)
+    return value
 
 
 # -----------------------------------------------------------------------------
@@ -36,7 +47,7 @@ def _new_uid() -> int:
 # -----------------------------------------------------------------------------
 
 
-def _to_expr(val: "Expr | NUMBER | None") -> "Expr":
+def to_expr(val: "Expr | NUMBER | None") -> "Expr":
     """
 
     returns an expression
@@ -124,22 +135,34 @@ class Comparison:
 
     def to_expression(self) -> "Expr":
         """
-        Convert the comparison into a heaviside-based symbolic expression.
+        Convert the comparison into a heaviside-based 0/1 symbolic expression.
+
+        Strict and inclusive comparisons are exact: ``a < b`` is ``heaviside(b - a)``, ``a <= b`` is
+        ``1 - heaviside(a - b)``, ``a > b`` is ``heaviside(a - b)`` and ``a >= b`` is ``1 - heaviside(b - a)``, so
+        ``(a < b) + (a >= b)`` and ``(a > b) + (a <= b)`` are 1 for every finite value. This relies on
+        ``heaviside(0) = 0`` in every evaluator (see :func:`heaviside`). A NaN operand makes ``<`` and ``>`` 0 and
+        ``<=`` and ``>=`` 1. ``a == b`` keeps a two-sided band of 1e-6. Do not shift the strict or inclusive forms: a
+        tolerance that a model needs belongs in that model as a named parameter.
+
+        A time comparison such as ``t >= ts`` is evaluated on the solver grid ``t0 + (i + 1) h``, whose points can
+        land one rounding unit below ``ts``; it therefore fires at the first grid point not below ``ts``, at most one
+        step after the grid point nearest to ``ts``. A saved model stores the lowered expression, so a model saved with
+        an earlier lowering keeps it until it is imported again.
 
         :return: Equivalent symbolic expression.
         """
-        rhs_expr: Expr = _to_expr(self.rhs)
-        eps: Const = Const(1e-6)
+        rhs_expr: Expr = to_expr(self.rhs)
         if self.op == CmpOp.LT:
-            return heaviside(rhs_expr - self.lhs - eps)
+            return heaviside(rhs_expr - self.lhs)
         elif self.op == CmpOp.LE:
-            return heaviside(rhs_expr - self.lhs + eps)
+            return Const(1.0) - heaviside(self.lhs - rhs_expr)
         elif self.op == CmpOp.GT:
-            return heaviside(self.lhs - rhs_expr - eps)
+            return heaviside(self.lhs - rhs_expr)
         elif self.op == CmpOp.GE:
-            return heaviside(self.lhs - rhs_expr + eps)
+            return Const(1.0) - heaviside(rhs_expr - self.lhs)
         elif self.op == CmpOp.EQ:
-            return heaviside(self.lhs - rhs_expr + eps) * heaviside(rhs_expr - self.lhs + eps)
+            equality_band: Const = Const(1e-6)
+            return heaviside(self.lhs - rhs_expr + equality_band) * heaviside(rhs_expr - self.lhs + equality_band)
         else:
             raise ValueError(f"operator not supported {self.op}")
 
@@ -147,11 +170,11 @@ class Comparison:
         return f"Comparison(lhs={self.lhs!r}, op={self.op!r}, rhs={self.rhs!r})"
 
     def subs(self, mapping: Dict["Expr | str", "Expr"]) -> "Comparison":
-        rhs_expr: Expr = _to_expr(self.rhs)
+        rhs_expr: Expr = to_expr(self.rhs)
         return Comparison(self.lhs.subs(mapping), self.op, rhs_expr.subs(mapping))
 
     def to_residual(self) -> "Expr":
-        rhs_expr: Expr = _to_expr(self.rhs)
+        rhs_expr: Expr = to_expr(self.rhs)
         if self.op in (CmpOp.LE, CmpOp.LT):
             return self.lhs - rhs_expr
         elif self.op in (CmpOp.GE, CmpOp.GT):
@@ -206,13 +229,17 @@ class Expr:
             raise ValueError("order must be >= 0")
         expr: Expr = self
         for _ in range(order):
-            expr = expr._diff1(var, dt).simplify()
+            # A controller equation is a shared graph. Keep one derivative per
+            # source node, then simplify the resulting graph with the same rule.
+            expr = _simplify_expression(
+                _differentiate_expression(expr, var, dt, dict()), dict())
         return expr
 
-    def _diff1(self, var: Var | str, dt: Var | None) -> Expr:
+    def _diff1(self, var: Var | str, dt: Var | None,
+               memory: Dict[int, Expr] | None = None) -> Expr:
         raise NotImplementedError
 
-    def simplify(self) -> "Expr":
+    def simplify(self, memory: Dict[int, Expr] | None = None) -> "Expr":
         """
         Simplification & substitution (no‑ops by default)
         :return:
@@ -220,14 +247,12 @@ class Expr:
         return self
 
     def subs(self, mapping: Dict["Expr | str", "Expr"]) -> "Expr":
+        """Substitute expressions while preserving shared subexpressions.
+
+        :param mapping: Expressions or variable names and their replacements.
+        :return: Substituted expression with each source node copied once.
         """
-        substitute variables
-        :param mapping:
-        :type mapping:
-        :return:
-        :rtype:
-        """
-        return mapping.get(self, self)
+        return _substitute_expression(self, mapping, dict())
 
     def contains_var(self, var: Var) -> bool:
         """
@@ -244,51 +269,51 @@ class Expr:
         :return:
         :rtype:
         """
-        return _expr_to_dict(self)
+        return expr_to_dict(self)
 
     def to_json(self, **json_kwargs: Any) -> str:
         return json.dumps(self.to_dict(), **json_kwargs)
 
     @staticmethod
-    def from_dict(data: Dict[str, Any]) -> "Expr":
-        return _dict_to_expr(data)
+    def from_dict(data: Dict[str, Any]) -> "Expr | Comparison":
+        return dict_to_expr(data)
 
     @staticmethod
-    def from_json(blob: str) -> "Expr":
-        return _dict_to_expr(json.loads(blob))
+    def from_json(blob: str) -> "Expr | Comparison":
+        return dict_to_expr(json.loads(blob))
 
     # ------------------------------------------------------------------
     # Operator helpers
     # ------------------------------------------------------------------
     def __add__(self, other: "Expr | NUMBER | None") -> Expr:
-        return BinOp(self, "+", _to_expr(other))
+        return BinOp(self, "+", to_expr(other))
 
     def __radd__(self, other: "Expr | NUMBER | None") -> Expr:
-        return BinOp(_to_expr(other), "+", self)
+        return BinOp(to_expr(other), "+", self)
 
     def __sub__(self, other: "Expr | NUMBER | None") -> Expr:
-        return BinOp(self, "-", _to_expr(other))
+        return BinOp(self, "-", to_expr(other))
 
     def __rsub__(self, other: "Expr | NUMBER | None") -> Expr:
-        return BinOp(_to_expr(other), "-", self)
+        return BinOp(to_expr(other), "-", self)
 
     def __mul__(self, other: "Expr | NUMBER | None") -> Expr:
-        return BinOp(self, "*", _to_expr(other))
+        return BinOp(self, "*", to_expr(other))
 
     def __rmul__(self, other: "Expr | NUMBER | None") -> Expr:
-        return BinOp(_to_expr(other), "*", self)
+        return BinOp(to_expr(other), "*", self)
 
     def __truediv__(self, other: "Expr | NUMBER | None") -> Expr:
-        return BinOp(self, "/", _to_expr(other))
+        return BinOp(self, "/", to_expr(other))
 
     def __rtruediv__(self, other: "Expr | NUMBER | None") -> Expr:
-        return BinOp(_to_expr(other), "/", self)
+        return BinOp(to_expr(other), "/", self)
 
     def __pow__(self, other: "Expr | NUMBER | None") -> Expr:
-        return BinOp(self, "**", _to_expr(other))
+        return BinOp(self, "**", to_expr(other))
 
     def __rpow__(self, other: "Expr | NUMBER | None") -> Expr:
-        return BinOp(_to_expr(other), "**", self)
+        return BinOp(to_expr(other), "**", self)
 
     def __neg__(self) -> "Expr":
         return UnOp("-", self)
@@ -375,7 +400,8 @@ class Const(Expr):
     def eval_uid(self, uid_bindings: Dict[int, float]) -> NUMBER | None:
         return self.value
 
-    def _diff1(self, var: Var | str, dt: Var | None = None) -> "Expr":
+    def _diff1(self, var: Var | str, dt: Var | None = None,
+               memory: Dict[int, Expr] | None = None) -> "Expr":
         return Const(0)
 
     def subs(self, mapping: Dict["Expr | str", Expr]) -> Expr:
@@ -539,7 +565,7 @@ class Var(Expr):
         except KeyError as exc:
             raise ValueError(f"No value for uid '{self.uid}'.") from exc
 
-    def subs(self, mapping: Dict[Var | str, Expr]) -> Expr:
+    def subs(self, mapping: Dict[Expr | str, Expr]) -> Expr:
         """
         Substitute this variable
         :param mapping:
@@ -591,7 +617,7 @@ class Var(Expr):
         """
         # reconstruct base_var
         base_data = data["base_var"]
-        base_var = _dict_to_expr(base_data)
+        base_var = dict_to_expr(base_data)
         if not isinstance(base_var, Var):
             raise TypeError("base_var must be a Var")
 
@@ -650,7 +676,8 @@ class Var(Expr):
         else:
             raise ValueError(f"Symbolic variable cannot accept reference {val}")
 
-    def _diff1(self, var: Var | str, dt: Var | None = None) -> Expr:
+    def _diff1(self, var: Var | str, dt: Var | None = None,
+               memory: Dict[int, Expr] | None = None) -> Expr:
         """
         differentiation
         :param var:
@@ -694,9 +721,8 @@ class Var(Expr):
                 return result
             else:
                 return Const(0)
-        return Const(0)
 
-    def populate_initial_lag(self, x0: float, dx0: np.ndarray, lag_x: float, dt: Optional[Const]) -> float:
+    def populate_initial_lag(self, x0: float, dx0: np.ndarray, lag_x: float, dt: Const) -> NUMBER:
         """
 
         Populate the numeric lag state for the current derivative order.
@@ -713,7 +739,7 @@ class Var(Expr):
         if dt is None or dt.value is None:
             dt_value: float = 1.0
         else:
-            dt_value = float(dt.value)
+            dt_value = dt.value
 
         index: int
         for index in range(diff_order):
@@ -877,14 +903,17 @@ class BinOp(Expr):
         else:
             raise ValueError(f"operation {self.op} not implemented")
 
-    def _diff1(self, var: Var | str, dt: Var | None = None) -> Expr:
+    def _diff1(self, var: Var | str, dt: Var | None = None,
+               memory: Dict[int, Expr] | None = None) -> Expr:
         """
         Differentiation of this expression w.r.t var
         :param var: variable to differentiate with respect to
         :return: Expression
         """
         u, v = self.left, self.right
-        du, dv = u._diff1(var, dt), v._diff1(var, dt)
+        cache: Dict[int, Expr] = dict() if memory is None else memory
+        du: Expr = _differentiate_expression(u, var, dt, cache)
+        dv: Expr = _differentiate_expression(v, var, dt, cache)
         if self.op == "+":
             return du + dv
         if self.op == "-":
@@ -913,12 +942,14 @@ class BinOp(Expr):
                 return v * (u ** (v - Const(1))) * du + self * log(u) * dv
         raise ValueError("Unsupported operator for diff")
 
-    def simplify(self) -> Expr:
+    def simplify(self, memory: Dict[int, Expr] | None = None) -> Expr:
         """
         Simplify expression
         :return: Simplified expression
         """
-        l, r = self.left.simplify(), self.right.simplify()
+        cache: Dict[int, Expr] = dict() if memory is None else memory
+        l: Expr = _simplify_expression(self.left, cache)
+        r: Expr = _simplify_expression(self.right, cache)
         if isinstance(l, Const) and isinstance(r, Const):
             if self.op == "+":
                 return Const(r.value + l.value)
@@ -979,9 +1010,9 @@ class BinOp(Expr):
                 new_den = den_factors.copy()
 
                 for f in num_factors:
-                    for g in new_den:
+                    for idx_g, g in enumerate(new_den):
                         if f.uid == g.uid:  # or f == g if structural equality
-                            new_den.remove(g)
+                            new_den.pop(idx_g)
                             break
                     else:
                         new_num.append(f)
@@ -995,16 +1026,6 @@ class BinOp(Expr):
 
         return BinOp(l, self.op, r)
 
-    def subs(self, mapping: Dict["Expr | str", Expr]) -> Expr:
-        """
-        Substitution
-        :param mapping: mapping of variables to expressions
-        :return:
-        """
-        if self in mapping:
-            return mapping[self]
-        return BinOp(self.left.subs(mapping), self.op, self.right.subs(mapping))
-
     def contains_var(self, var: Var) -> bool:
         return self.left.contains_var(var) or self.right.contains_var(var)
 
@@ -1016,25 +1037,6 @@ class BinOp(Expr):
 
     def __print__(self) -> str:
         return self.__str__()
-
-    @staticmethod
-    def parse(data: Dict[str, Any]) -> Expr:
-        obj = BinOp(_dict_to_expr(data["left"]), data["op"], _dict_to_expr(data["right"]))
-        obj.uid = data["uid"]
-        return obj
-
-    def to_dict(self) -> Dict[str, Any]:
-        """
-
-        :return:
-        """
-        d = super().to_dict()
-        d["type"] = "BinOp"
-        d["op"] = self.op
-        d["left"] = self.left.to_dict()
-        d["right"] = self.right.to_dict()
-        return d
-
 
 class UnOp(Expr):
     """
@@ -1094,36 +1096,29 @@ class UnOp(Expr):
         else:
             raise ValueError(f"Unknown operand {self.op}")
 
-    def _diff1(self, var: Var | str, dt: Var | None = None) -> "Expr":
+    def _diff1(self, var: Var | str, dt: Var | None = None,
+               memory: Dict[int, Expr] | None = None) -> "Expr":
         """
 
         :param var:
         :return:
         """
         if self.op == "-":
-            return -self.operand._diff1(var, dt)
+            cache: Dict[int, Expr] = dict() if memory is None else memory
+            return -_differentiate_expression(self.operand, var, dt, cache)
         else:
             raise ValueError(f"Unknown operand {self.op}")
 
-    def simplify(self) -> Expr:
+    def simplify(self, memory: Dict[int, Expr] | None = None) -> Expr:
         """
 
         :return:
         """
-        opr = self.operand.simplify()
+        cache: Dict[int, Expr] = dict() if memory is None else memory
+        opr: Expr = _simplify_expression(self.operand, cache)
         if isinstance(opr, Const):
             return Const(-opr.value)
         return UnOp(self.op, opr)
-
-    def subs(self, mapping: Dict["Expr | str", Expr]) -> Expr:
-        """
-
-        :param mapping:
-        :return:
-        """
-        if self in mapping:
-            return mapping[self]
-        return UnOp(self.op, self.operand.subs(mapping))
 
     def contains_var(self, var: Var) -> bool:
         return self.operand.contains_var(var)
@@ -1136,7 +1131,7 @@ class UnOp(Expr):
 
     @staticmethod
     def parse(data: Dict[str, Any]) -> Expr:
-        obj = UnOp(data["op"], _dict_to_expr(data["operand"]))
+        obj = UnOp(data["op"], dict_to_expr(data["operand"]))
         obj.uid = data["uid"]
         return obj
 
@@ -1157,6 +1152,12 @@ class UnOp(Expr):
 # ----------------------------------------------------------------------------------------------------------------------
 @nb.jit
 def heaviside_num(x):
+    """
+    Numeric heaviside: 1 for x > 0, else 0 (also at x = 0 and for NaN).
+
+    Comparison.to_expression relies on heaviside(0) = 0; the JIT header, the FMU C runtimes (vg_heaviside) and the
+    GSLV native EMT evaluator (opcode Heaviside) implement the same rule.
+    """
     return (x > 0) * 1.0
 
 
@@ -1293,7 +1294,7 @@ def _differentiate_unary_function(op: str, u: Expr, du: Expr) -> Expr:
         raise ValueError(f"No derivative defined for {op}")
 
 
-def _evaluate_binary_function(name: str, arg1: NUMBER, arg2: NUMBER) -> NUMBER:
+def _evaluate_binary_function(name: str, arg1: NUMBER | None, arg2: NUMBER | None) -> NUMBER:
     """
     Evaluate a binary symbolic function explicitly by function name.
 
@@ -1302,6 +1303,10 @@ def _evaluate_binary_function(name: str, arg1: NUMBER, arg2: NUMBER) -> NUMBER:
     :param arg2: Second numeric argument.
     :return: Numeric function result.
     """
+    if arg1 is None:
+        raise ValueError(f"Argument '{arg1}' cannot be None")
+    if arg2 is None:
+        raise ValueError(f"Argument '{arg2}' cannot be None")
     if name == "atan2":
         return np.arctan2(arg1, arg2)
     elif name == "min":
@@ -1312,8 +1317,8 @@ def _evaluate_binary_function(name: str, arg1: NUMBER, arg2: NUMBER) -> NUMBER:
         raise ValueError(f"Unknown binary function '{name}'")
 
 
-def _binary_function_to_ad_python(name: str, arg1: str, derivative1: str,
-                                  arg2: str, derivative2: str) -> Tuple[str, str]:
+def binary_function_to_ad_python(name: str, arg1: str, derivative1: str,
+                                 arg2: str, derivative2: str) -> Tuple[str, str]:
     """Emit binary values and JVPs using the symbolic derivative conventions.
 
     :param name: Supported binary symbolic function name.
@@ -1327,7 +1332,7 @@ def _binary_function_to_ad_python(name: str, arg1: str, derivative1: str,
         raise NotImplementedError(f"Binary function '{name}' is not supported in AD")
     else:
         pass
-    value: str = _binary_function_to_python(name, arg1, arg2)
+    value: str = binary_function_to_python(name, arg1, arg2)
     zero_sources: Tuple[str, ...] = ("0.0", "0", "0.00", "(-0.0)")
     first_zero: bool = derivative1 in zero_sources
     second_zero: bool = derivative2 in zero_sources
@@ -1364,7 +1369,7 @@ def _binary_function_to_ad_python(name: str, arg1: str, derivative1: str,
     return value, derivative
 
 
-def _binary_function_to_python(name: str, arg1: str, arg2: str) -> str:
+def binary_function_to_python(name: str, arg1: str, arg2: str) -> str:
     """
     Emit the NumPy source for one binary symbolic function.
 
@@ -1436,7 +1441,7 @@ class Func(Expr):
         op = data["op"]
         if op is None:
             op = data["name"]
-        obj = Func(_dict_to_expr(data["arg"]), op)
+        obj = Func(dict_to_expr(data["arg"]), op)
         obj.uid = data["uid"]
         return obj
 
@@ -1452,18 +1457,15 @@ class Func(Expr):
         return d
 
     # --- differentiation (chain rule) ---------------------------------------
-    def _diff1(self, var: Var | str, dt: Var | None = None) -> "Expr":
+    def _diff1(self, var: Var | str, dt: Var | None = None,
+               memory: Dict[int, Expr] | None = None) -> "Expr":
         u = self.arg
-        du = u._diff1(var, dt)
+        cache: Dict[int, Expr] = dict() if memory is None else memory
+        du: Expr = _differentiate_expression(u, var, dt, cache)
         if isinstance(du, Const) and du.value == 0:
             return Const(0)
         else:
             return _differentiate_unary_function(self.op, u, du)
-
-    def subs(self, mapping: Dict["Expr | str", "Expr"]) -> "Expr":
-        if self in mapping:
-            return mapping[self]
-        return Func(self.arg.subs(mapping), self.op)
 
     def contains_var(self, var: Var) -> bool:
         return self.arg.contains_var(var)
@@ -1482,7 +1484,7 @@ def _symbolic_abs(x: Expr) -> Expr:
     :param x: Symbolic argument.
     :return: Symbolic absolute-value node.
     """
-    return Func(_to_expr(x), "abs")
+    return Func(to_expr(x), "abs")
 
 
 def abs_diff(u: Expr, du: Expr) -> Expr:
@@ -1490,23 +1492,23 @@ def abs_diff(u: Expr, du: Expr) -> Expr:
 
 
 def real(x: Expr) -> Expr:
-    return Func(_to_expr(x), "real")
+    return Func(to_expr(x), "real")
 
 
 def imag(x: Expr) -> Expr:
-    return Func(_to_expr(x), "imag")
+    return Func(to_expr(x), "imag")
 
 
 def conj(x: Expr) -> Expr:
-    return Func(_to_expr(x), "conj")
+    return Func(to_expr(x), "conj")
 
 
 def angle(x: Expr) -> Expr:
-    return Func(_to_expr(x), "angle")
+    return Func(to_expr(x), "angle")
 
 
 def sin(x: Expr) -> Expr:
-    return Func(_to_expr(x), "sin")
+    return Func(to_expr(x), "sin")
 
 
 def sin_diff(u: Expr, du: Expr) -> Expr:
@@ -1514,19 +1516,19 @@ def sin_diff(u: Expr, du: Expr) -> Expr:
 
 
 def cos(x: Expr) -> Expr:
-    return Func(_to_expr(x), "cos")
+    return Func(x, "cos")
 
 
 def cos_diff(u: Expr, du: Expr) -> Expr:
     return -sin(u) * du
 
 
-def sec(x: Expr | NUMBER) -> Expr:
+def sec(x: Expr) -> Expr:
     return Const(1) / cos(x)
 
 
 def tan(x: Expr) -> Expr:
-    return Func(_to_expr(x), "tan")
+    return Func(to_expr(x), "tan")
 
 
 def tan_diff(u: Expr, du: Expr) -> Expr:
@@ -1534,7 +1536,7 @@ def tan_diff(u: Expr, du: Expr) -> Expr:
 
 
 def exp(x: Expr) -> Expr:
-    return Func(_to_expr(x), "exp")
+    return Func(to_expr(x), "exp")
 
 
 def exp_diff(u: Expr, du: Expr) -> Expr:
@@ -1542,7 +1544,7 @@ def exp_diff(u: Expr, du: Expr) -> Expr:
 
 
 def log(x: Expr) -> Expr:
-    return Func(_to_expr(x), "log")
+    return Func(to_expr(x), "log")
 
 
 def log_diff(u: Expr, du: Expr) -> Expr:
@@ -1550,7 +1552,7 @@ def log_diff(u: Expr, du: Expr) -> Expr:
 
 
 def log10(x: Expr) -> Expr:
-    return Func(_to_expr(x), "log10")
+    return Func(to_expr(x), "log10")
 
 
 def log10_diff(u: Expr, du: Expr) -> Expr:
@@ -1558,7 +1560,7 @@ def log10_diff(u: Expr, du: Expr) -> Expr:
 
 
 def sqrt(x: Expr) -> Expr:
-    return Func(_to_expr(x), "sqrt")
+    return Func(to_expr(x), "sqrt")
 
 
 def sqrt_diff(u: Expr, du: Expr) -> Expr:
@@ -1582,7 +1584,7 @@ def sqrt_diff(u: Expr, du: Expr) -> Expr:
 
 
 def asin(x: Expr) -> Expr:
-    return Func(_to_expr(x), "asin")
+    return Func(to_expr(x), "asin")
 
 
 def asin_diff(u: Expr, du: Expr) -> Expr:
@@ -1590,7 +1592,7 @@ def asin_diff(u: Expr, du: Expr) -> Expr:
 
 
 def acos(x: Expr) -> Expr:
-    return Func(_to_expr(x), "acos")
+    return Func(to_expr(x), "acos")
 
 
 def acos_diff(u: Expr, du: Expr) -> Expr:
@@ -1598,7 +1600,7 @@ def acos_diff(u: Expr, du: Expr) -> Expr:
 
 
 def atan(x: Expr) -> Expr:
-    return Func(_to_expr(x), "atan")
+    return Func(to_expr(x), "atan")
 
 
 def atan_diff(u: Expr, du: Expr) -> Expr:
@@ -1606,11 +1608,11 @@ def atan_diff(u: Expr, du: Expr) -> Expr:
 
 
 def sinh(x: Expr) -> Expr:
-    return Func(_to_expr(x), "sinh")
+    return Func(to_expr(x), "sinh")
 
 
 def cosh(x: Expr) -> Expr:
-    return Func(_to_expr(x), "cosh")
+    return Func(to_expr(x), "cosh")
 
 
 def sinh_diff(u: Expr, du: Expr) -> Expr:
@@ -1622,7 +1624,7 @@ def cosh_diff(u: Expr, du: Expr) -> Expr:
 
 
 def tanh(x: Expr) -> Expr:
-    return Func(_to_expr(x), "tanh")
+    return Func(to_expr(x), "tanh")
 
 
 def tanh_diff(u: Expr, du: Expr) -> Expr:
@@ -1630,15 +1632,15 @@ def tanh_diff(u: Expr, du: Expr) -> Expr:
 
 
 def floor(x: Expr) -> Expr:
-    return Func(_to_expr(x), "floor")
+    return Func(to_expr(x), "floor")
 
 
 def ceil(x: Expr) -> Expr:
-    return Func(_to_expr(x), "ceil")
+    return Func(to_expr(x), "ceil")
 
 
 def round_expr(x: Expr) -> Expr:
-    return Func(_to_expr(x), "round")
+    return Func(to_expr(x), "round")
 
 
 def round(x: Expr) -> Expr:
@@ -1646,16 +1648,22 @@ def round(x: Expr) -> Expr:
 
 
 def frac(x: Expr) -> Expr:
-    expr = _to_expr(x)
+    expr = to_expr(x)
     return expr - floor(expr)
 
 
 def heaviside(x: Expr) -> Expr:
-    return Func(_to_expr(x), "heaviside")
+    """
+    Symbolic heaviside: 1 for x > 0, else 0 (heaviside(0) = 0 in every evaluator; see heaviside_num).
+
+    :param x: Argument expression.
+    :return: Heaviside expression.
+    """
+    return Func(to_expr(x), "heaviside")
 
 
 def rand(x: Expr) -> Expr:
-    return Func(_to_expr(x), "rand")
+    return Func(to_expr(x), "rand")
 
 
 #
@@ -1675,8 +1683,8 @@ def _symbolic_max(x: Expr | NUMBER, y: Expr | NUMBER) -> Expr:
     :param y: Second operand.
     :return: Symbolic maximum expression.
     """
-    x_expr: Expr = _to_expr(x)
-    y_expr: Expr = _to_expr(y)
+    x_expr: Expr = to_expr(x)
+    y_expr: Expr = to_expr(y)
     return x_expr * heaviside((x_expr - y_expr)) + y_expr * (Const(1) - heaviside((x_expr - y_expr)))
 
 
@@ -1688,8 +1696,8 @@ def _symbolic_min(x: Expr | NUMBER, y: Expr | NUMBER) -> Expr:
     :param y: Second operand.
     :return: Symbolic minimum expression.
     """
-    x_expr: Expr = _to_expr(x)
-    y_expr: Expr = _to_expr(y)
+    x_expr: Expr = to_expr(x)
+    y_expr: Expr = to_expr(y)
     return x_expr * heaviside(y_expr - x_expr) + y_expr * (Const(1) - heaviside(y_expr - x_expr))
 
 
@@ -1726,7 +1734,7 @@ def min(x: Expr | NUMBER, y: Expr | NUMBER) -> Expr:
 
 
 def atan2(x: Expr, y: Expr) -> Expr:
-    return Func2("atan2", _to_expr(x), _to_expr(y))
+    return Func2("atan2", to_expr(x), to_expr(y))
 
 
 def safe_divide(
@@ -1745,9 +1753,9 @@ def safe_divide(
     :param zero_denominator_value: Explicit replacement for an exact zero.
     :return: Symbolic division with an explicit zero-denominator branch.
     """
-    numerator_expression: Expr = _to_expr(numerator)
-    denominator_expression: Expr = _to_expr(denominator)
-    zero_denominator_expression: Expr = _to_expr(zero_denominator_value)
+    numerator_expression: Expr = to_expr(numerator)
+    denominator_expression: Expr = to_expr(denominator)
+    zero_denominator_expression: Expr = to_expr(zero_denominator_value)
     if (
             isinstance(zero_denominator_expression, Const)
             and zero_denominator_expression.value == 0
@@ -1777,8 +1785,8 @@ def hard_sat(x: Expr, x_min: Expr | NUMBER, x_max: Expr | NUMBER) -> Expr:
     :param x_max: Upper saturation limit.
     :return: Symbolic saturation expression.
     """
-    x_min_expr: Expr = _to_expr(x_min)
-    x_max_expr: Expr = _to_expr(x_max)
+    x_min_expr: Expr = to_expr(x_min)
+    x_max_expr: Expr = to_expr(x_max)
     return x_min_expr + (x - x_min_expr) * heaviside(x - x_min_expr) - (x - x_max_expr) * heaviside(x - x_max_expr)
 
 
@@ -1809,12 +1817,12 @@ def piecewise(time_var: Expr, t_events: np.ndarray, new_values: np.ndarray, defa
     default_value : Any
         Value before the first event
     """
-    t_expr = _to_expr(time_var)
-    result = _to_expr(default_value)
+    t_expr = to_expr(time_var)
+    result = to_expr(default_value)
 
     for t_event, new_value in zip(t_events, new_values):
         step = heaviside(t_expr - Const(t_event))
-        result = step * _to_expr(new_value) + (Const(1) - step) * result
+        result = step * to_expr(new_value) + (Const(1) - step) * result
 
     return result
 
@@ -1868,7 +1876,8 @@ class Func2(Expr):
     def eval_uid(self, uid_bindings: Dict[int, NUMBER]) -> NUMBER:
         return _evaluate_binary_function(self.name, self.arg1.eval_uid(uid_bindings), self.arg2.eval_uid(uid_bindings))
 
-    def _diff1(self, var: Var | str, dt: Var | None) -> Expr:
+    def _diff1(self, var: Var | str, dt: Var | None,
+               memory: Dict[int, Expr] | None = None) -> Expr:
         """
 
         differentiation
@@ -1883,8 +1892,9 @@ class Func2(Expr):
         x = self.arg1
         y = self.arg2
 
-        dx = x._diff1(var, dt)
-        dy = y._diff1(var, dt)
+        cache: Dict[int, Expr] = dict() if memory is None else memory
+        dx: Expr = _differentiate_expression(x, var, dt, cache)
+        dy: Expr = _differentiate_expression(y, var, dt, cache)
 
         # short-circuit: constant
         if (
@@ -1894,7 +1904,16 @@ class Func2(Expr):
             return Const(0)
 
         if self.name == "atan2":
-            return (y * dx - x * dy) / (x ** Const(2) + y ** Const(2))
+            # The angle has no mathematical derivative at the origin. Match
+            # the runtime's deterministic zero-angle convention with a zero
+            # Newton slope there, as for sqrt at its singular boundary. Keep
+            # the exact analytical derivative at every nonzero magnitude;
+            # a balanced negative-sequence phasor must not create a NaN Jacobian.
+            return safe_divide(
+                numerator=y * dx - x * dy,
+                denominator=x ** Const(2) + y ** Const(2),
+                zero_denominator_value=Const(1.0),
+            )
         if self.name == "min":
             return heaviside(y - x) * dx + heaviside(x - y) * dy
         if self.name == "max":
@@ -1902,7 +1921,7 @@ class Func2(Expr):
         raise ValueError(f"Unknown binary function '{self.name}'")
 
     # --- simplification ------------------------------------------------------
-    def simplify(self) -> "Expr":
+    def simplify(self, memory: Dict[int, Expr] | None = None) -> "Expr":
         """
 
         simplification
@@ -1910,8 +1929,9 @@ class Func2(Expr):
         :return:
         :rtype:
         """
-        a_s = self.arg1.simplify()
-        b_s = self.arg2.simplify()
+        cache: Dict[int, Expr] = dict() if memory is None else memory
+        a_s: Expr = _simplify_expression(self.arg1, cache)
+        b_s: Expr = _simplify_expression(self.arg2, cache)
 
         # constant folding
         if isinstance(a_s, Const) and isinstance(b_s, Const):
@@ -1927,29 +1947,10 @@ class Func2(Expr):
         # return simplified symbolic form
         return Func2(self.name, a_s, b_s)
 
-    def subs(self, mapping: Dict["Expr | str", "Expr"]) -> "Expr":
-        """
-
-        substitude
-
-        :param mapping:
-        :type mapping:
-        :return:
-        :rtype:
-        """
-        if self in mapping:
-            return mapping[self]
-        return Func2(
-            self.name,
-            self.arg1.subs(mapping),
-            self.arg2.subs(mapping),
-        )
-
     def contains_var(self, var: Var) -> bool:
         return self.arg1.contains_var(var) or self.arg2.contains_var(var)
 
     def __str__(self) -> str:
-        return f"{self.name}({self.arg1}, {self.arg2})"
         return f"{self.name}({self.arg1}, {self.arg2})"
 
     def __repr__(self) -> str:
@@ -1961,7 +1962,69 @@ class Func2(Expr):
 # -----------------------------------------------------------------------------
 
 
-def _expr_to_dict(expr: Expr | Comparison) -> Dict[str, Any]:
+def _substitute_expression(expression: Expr, mapping: Dict[Expr | str, Expr],
+                           memo: Dict[int, Expr]) -> Expr:
+    """Copy a substitution graph without expanding shared nodes into trees.
+
+    :param expression: Source node in the expression graph.
+    :param mapping: Simultaneous replacements, including variable names.
+    :param memo: Replacements already built, indexed by source object identity.
+    :return: Replaced node, retaining the source graph's shared children.
+    """
+    # Native equipment formulas reuse intermediate expressions. Visiting each
+    # object once keeps connection substitution proportional to the graph size.
+    cached: Expr | None = memo.get(id(expression), None)
+    if cached is not None:
+        return cached
+    else:
+        pass
+
+    replacement: Expr | None = mapping.get(expression, None)
+    result: Expr
+    # Composite nodes are rebuilt only when a child changed. Expressions are
+    # never edited after construction, so an untouched subtree is returned as
+    # is: one connection then copies only the paths to the replaced variables
+    # instead of every node of every equation in the block tree.
+    if replacement is not None:
+        # Replacements are simultaneous: do not substitute inside an incoming
+        # expression, which may itself contain a source variable.
+        result = replacement
+    elif isinstance(expression, BinOp):
+        left: Expr = _substitute_expression(expression.left, mapping, memo)
+        right: Expr = _substitute_expression(expression.right, mapping, memo)
+        if left is expression.left and right is expression.right:
+            result = expression
+        else:
+            result = BinOp(left, expression.op, right)
+    elif isinstance(expression, UnOp):
+        operand: Expr = _substitute_expression(expression.operand, mapping, memo)
+        if operand is expression.operand:
+            result = expression
+        else:
+            result = UnOp(expression.op, operand)
+    elif isinstance(expression, Func):
+        argument: Expr = _substitute_expression(expression.arg, mapping, memo)
+        if argument is expression.arg:
+            result = expression
+        else:
+            result = Func(argument, expression.op)
+    elif isinstance(expression, Func2):
+        first: Expr = _substitute_expression(expression.arg1, mapping, memo)
+        second: Expr = _substitute_expression(expression.arg2, mapping, memo)
+        if first is expression.arg1 and second is expression.arg2:
+            result = expression
+        else:
+            result = Func2(expression.name, first, second)
+    elif isinstance(expression, (Var, Const)):
+        # Atomic nodes retain their existing name and unbound-constant rules.
+        result = expression.subs(mapping)
+    else:
+        result = expression
+    memo[id(expression)] = result
+    return result
+
+
+def expr_to_dict(expr: Expr | Comparison) -> Dict[str, Any]:
     """
     Serialise any `Expr` tree into a plain Python dictionary that’s
     JSON-friendly.  Each node type becomes a small dict that records:
@@ -2012,7 +2075,7 @@ def _expr_to_dict(expr: Expr | Comparison) -> Dict[str, Any]:
                     if expr.shared_ref is None
                     else {"name": expr.shared_ref.name, "uid": expr.shared_ref.uid}
                 ),
-                "base_var": _expr_to_dict(expr.base_var),
+                "base_var": expr_to_dict(expr.base_var),
             }
 
     # ------------------------------------------------------------------
@@ -2022,8 +2085,8 @@ def _expr_to_dict(expr: Expr | Comparison) -> Dict[str, Any]:
         return {
             "type": "BinOp",
             "op": expr.op,
-            "left": _expr_to_dict(expr.left),
-            "right": _expr_to_dict(expr.right),
+            "left": expr_to_dict(expr.left),
+            "right": expr_to_dict(expr.right),
             "uid": expr.uid,
         }
 
@@ -2031,7 +2094,7 @@ def _expr_to_dict(expr: Expr | Comparison) -> Dict[str, Any]:
         return {
             "type": "UnOp",
             "op": expr.op,  # only \"-\" for now
-            "operand": _expr_to_dict(expr.operand),
+            "operand": expr_to_dict(expr.operand),
             "uid": expr.uid,
         }
 
@@ -2039,7 +2102,7 @@ def _expr_to_dict(expr: Expr | Comparison) -> Dict[str, Any]:
         return {
             "type": "Func",
             "op": expr.op,
-            "arg": _expr_to_dict(expr.arg),
+            "arg": expr_to_dict(expr.arg),
             "uid": expr.uid,
         }
 
@@ -2047,17 +2110,17 @@ def _expr_to_dict(expr: Expr | Comparison) -> Dict[str, Any]:
         return {
             "type": "Func2",
             "name": expr.name,
-            "arg1": _expr_to_dict(expr.arg1),
-            "arg2": _expr_to_dict(expr.arg2),
+            "arg1": expr_to_dict(expr.arg1),
+            "arg2": expr_to_dict(expr.arg2),
             "uid": expr.uid,
         }
 
     if isinstance(expr, Comparison):
         return {
             "type": "Comparison",
-            "lhs": _expr_to_dict(expr.lhs),
+            "lhs": expr_to_dict(expr.lhs),
             "op": expr.op.value,
-            "rhs": _expr_to_dict(_to_expr(expr.rhs)),
+            "rhs": expr_to_dict(to_expr(expr.rhs)),
         }
 
     # ------------------------------------------------------------------
@@ -2066,7 +2129,7 @@ def _expr_to_dict(expr: Expr | Comparison) -> Dict[str, Any]:
     raise TypeError(f"Unsupported Expr subclass: {type(expr).__name__}")
 
 
-def _dict_to_expr(data: Dict[str, Any]) -> Expr | Var | Const | Comparison:
+def dict_to_expr(data: Dict[str, Any]) -> Expr | Var | Const | Comparison:
     """
     De-Serialize expression from dictionary
     :param data:
@@ -2144,7 +2207,7 @@ def _dict_to_expr(data: Dict[str, Any]) -> Expr | Var | Const | Comparison:
         else:
             # reconstruct base_var
             base_data = data["base_var"]
-            base_var = _dict_to_expr(base_data)
+            base_var = dict_to_expr(base_data)
             if not isinstance(base_var, Var):
                 raise TypeError("base_var must be a Var")
 
@@ -2157,22 +2220,22 @@ def _dict_to_expr(data: Dict[str, Any]) -> Expr | Var | Const | Comparison:
 
 
     elif t == "BinOp":
-        obj = BinOp(_dict_to_expr(data["left"]), data["op"], _dict_to_expr(data["right"]))
+        obj = BinOp(dict_to_expr(data["left"]), data["op"], dict_to_expr(data["right"]))
 
     elif t == "UnOp":
-        obj = UnOp(data["op"], _dict_to_expr(data["operand"]))
+        obj = UnOp(data["op"], dict_to_expr(data["operand"]))
 
     elif t == "Func":
         op = data.get("op", None)
         if op is None:
             op = data["name"]
-        obj = Func(_dict_to_expr(data["arg"]), op)
+        obj = Func(dict_to_expr(data["arg"]), op)
 
     elif t == "Func2":
-        obj = Func2(data["name"], _dict_to_expr(data["arg1"]), _dict_to_expr(data["arg2"]))
+        obj = Func2(data["name"], dict_to_expr(data["arg1"]), dict_to_expr(data["arg2"]))
     elif t == "Comparison":
-        lhs_expr = _dict_to_expr(data["lhs"])
-        rhs_expr = _dict_to_expr(data["rhs"])
+        lhs_expr = dict_to_expr(data["lhs"])
+        rhs_expr = dict_to_expr(data["rhs"])
         if not isinstance(lhs_expr, Expr) or not isinstance(rhs_expr, Expr):
             raise TypeError("Comparison serialization expects symbolic Expr operands")
 
@@ -2202,6 +2265,42 @@ def _dict_to_expr(data: Dict[str, Any]) -> Expr | Var | Const | Comparison:
 # Convenience top‑level helpers
 # ----------------------------------------------------------------------------------------------------------------------
 
+def _differentiate_expression(expression: Expr, variable: Var | str, dt: Var | None,
+                              memory: Dict[int, Expr]) -> Expr:
+    """Differentiate each shared node once for one variable and time-step context.
+
+    :param expression: Source expression, retained for the whole traversal.
+    :param variable: Differentiation variable or its legacy name.
+    :param dt: Optional discretization interval for derivative variables.
+    :param memory: Source node identity to derivative, local to this traversal.
+    :return: Derivative graph retaining shared intermediate expressions.
+    """
+    result: Expr | None = memory.get(id(expression), None)
+    if result is None:
+        # Reuse the existing derivative rules; only their traversal is shared.
+        result = expression._diff1(variable, dt, memory)
+        memory[id(expression)] = result
+    else:
+        pass
+    return result
+
+
+def _simplify_expression(expression: Expr, memory: Dict[int, Expr]) -> Expr:
+    """Simplify a shared graph without expanding repeated operands into trees.
+
+    :param expression: Expression retained by the caller during simplification.
+    :param memory: Node identity to simplified expression for this traversal.
+    :return: Simplified expression using the existing algebraic rules.
+    """
+    result: Expr | None = memory.get(id(expression), None)
+    if result is None:
+        result = expression.simplify(memory)
+        memory[id(expression)] = result
+    else:
+        pass
+    return result
+
+
 def diff(expr: Expr, var: Var | str, order: int = 1) -> Expr:  # noqa: D401 – simple
     """
     Return ∂^order(expr)/∂var^order.
@@ -2224,26 +2323,38 @@ def eval_uid(expr: Expr, uid_bindings: Dict[int, NUMBER]) -> NUMBER:  # noqa: D4
 
 
 def _collect_vars(expr: Expr, out: Set[Var]) -> None:
+    """Collect variables by visiting each expression object once.
+
+    :param expr: Root of the expression graph.
+    :param out: Set receiving the referenced variables.
+    :return: None.
     """
-    Collect variables in a deterministic order
-    Depth-first, left-to-right variable harvest.
-    :param expr: Some expression
-    :param out: List to fill
-    :return: None
-    """
-    if isinstance(expr, Var):
-        if expr not in out:
-            out.add(expr)
-    elif isinstance(expr, BinOp):
-        _collect_vars(expr.left, out)
-        _collect_vars(expr.right, out)
-    elif isinstance(expr, UnOp):
-        _collect_vars(expr.operand, out)
-    elif isinstance(expr, Func):
-        _collect_vars(expr.arg, out)
-    elif isinstance(expr, Func2):
-        _collect_vars(expr.arg1, out)
-        _collect_vars(expr.arg2, out)
+    # Model duplication repeatedly discovers a block's symbols. Shared native
+    # formulas must be scanned as graphs, otherwise even discovery revisits the
+    # same intermediate expression exponentially many times.
+    visited: Set[int] = set()
+    pending: List[Expr] = list((expr,))
+    current: Expr
+    while pending:
+        current = pending.pop()
+        if id(current) in visited:
+            pass
+        else:
+            visited.add(id(current))
+            if isinstance(current, Var):
+                out.add(current)
+            elif isinstance(current, BinOp):
+                pending.append(current.right)
+                pending.append(current.left)
+            elif isinstance(current, UnOp):
+                pending.append(current.operand)
+            elif isinstance(current, Func):
+                pending.append(current.arg)
+            elif isinstance(current, Func2):
+                pending.append(current.arg2)
+                pending.append(current.arg1)
+            else:
+                pass
 
 
 def _all_vars(expressions: Sequence[Expr]) -> List[Var]:
@@ -2258,7 +2369,7 @@ def _all_vars(expressions: Sequence[Expr]) -> List[Var]:
     return list(res)
 
 
-def _precedence(expr: Expr) -> int:
+def precedence(expr: Expr) -> int:
     """
     Return operator precedence for expression emission.
 
@@ -2317,7 +2428,7 @@ def expression2numba(expr: Expr,
     else:
         pass
 
-    my_prec = _precedence(expr)
+    my_prec = precedence(expr)
 
     if isinstance(expr, Const):
         s = repr(expr.value)
@@ -2374,7 +2485,7 @@ def expression2numba(expr: Expr,
     elif isinstance(expr, Func2):
         arg1 = expression2numba(expr.arg1, compiler_names_dict, 0, expression_names)
         arg2 = expression2numba(expr.arg2, compiler_names_dict, 0, expression_names)
-        s = _binary_function_to_python(name=expr.name, arg1=arg1, arg2=arg2)
+        s = binary_function_to_python(name=expr.name, arg1=arg1, arg2=arg2)
 
     else:
         raise TypeError(type(expr))
@@ -2427,7 +2538,7 @@ def _emit_event_params_eq(expr: Expr, uid_map_t: Dict[int, str] | None = None) -
     if isinstance(expr, Func2):
         arg1 = _emit_event_params_eq(expr.arg1, uid_map_t)
         arg2 = _emit_event_params_eq(expr.arg2, uid_map_t)
-        return _binary_function_to_python(name=expr.name, arg1=arg1, arg2=arg2)
+        return binary_function_to_python(name=expr.name, arg1=arg1, arg2=arg2)
     else:
         raise ValueError(f"Unsupported expression '{type(expr).__name__}' in _emit_params_eq")
 
@@ -2474,7 +2585,7 @@ def _emit_one(expr: Expr, uid_map_vars: Dict[int, str], uid_map_event_params: Di
     if isinstance(expr, Func2):
         arg1 = _emit_one(expr.arg1, uid_map_vars, uid_map_event_params, uid_map_params)
         arg2 = _emit_one(expr.arg2, uid_map_vars, uid_map_event_params, uid_map_params)
-        return _binary_function_to_python(name=expr.name, arg1=arg1, arg2=arg2)
+        return binary_function_to_python(name=expr.name, arg1=arg1, arg2=arg2)
 
     raise TypeError(expr)
 
@@ -2506,34 +2617,57 @@ def find_vars_order(expressions: Union[Expr, Sequence[Expr]],
     return [v if isinstance(v, Var) else var_dict[v.uid] for v in ordering]
 
 
-def get_expression_vars(expr: Expr, vars_found: Optional[List[Var]] = None) -> List[Var]:
+def get_expression_vars(expr: Expr | Comparison, vars_found: Optional[List[Var]] = None) -> List[Var]:
     """
-    Get the list of variables from any expression
-    :param expr: Expression Expr
-    :param vars_found: already existing list of vars
-    :return: Final list of vars
+    Get the list of variables from any expression.
+
+    :param expr: Symbolic expression or comparison to inspect.
+    :param vars_found: Already existing list of vars.
+    :return: Final list of vars in discovery order.
     """
     if vars_found is None:
         vars_found = list()
+    else:
+        pass
 
-    if isinstance(expr, Var):
-        if expr not in vars_found:
-            vars_found.append(expr)
+    seen_vars: set[Var] = set(vars_found)
+    visited_nodes: set[int] = set()
+    stack: List[Expr | Comparison] = list()
+    stack.append(expr)
 
-    elif isinstance(expr, BinOp):
-        get_expression_vars(expr.left, vars_found)
-        get_expression_vars(expr.right, vars_found)
-
-    elif isinstance(expr, UnOp):
-        get_expression_vars(expr.operand, vars_found)
-
-    elif isinstance(expr, Func):
-        get_expression_vars(expr.arg, vars_found)
-    elif isinstance(expr, Func2):
-        get_expression_vars(expr.arg1, vars_found)
-        get_expression_vars(expr.arg2, vars_found)
-
-    # Todo: add comparisions
+    while stack:
+        node: Expr | Comparison = stack.pop()
+        node_id: int = id(node)
+        if node_id in visited_nodes:
+            pass
+        else:
+            visited_nodes.add(node_id)
+            if isinstance(node, Var):
+                if node not in seen_vars:
+                    seen_vars.add(node)
+                    vars_found.append(node)
+                else:
+                    pass
+            elif isinstance(node, Comparison):
+                # Push right-hand side before left-hand side so LIFO stack preserves left-to-right order.
+                if isinstance(node.rhs, Expr):
+                    stack.append(node.rhs)
+                else:
+                    pass
+                stack.append(node.lhs)
+            elif isinstance(node, BinOp):
+                stack.append(node.right)
+                stack.append(node.left)
+            elif isinstance(node, UnOp):
+                stack.append(node.operand)
+            elif isinstance(node, Func):
+                stack.append(node.arg)
+            elif isinstance(node, Func2):
+                stack.append(node.arg2)
+                stack.append(node.arg1)
+            else:
+                # Constants and unsupported nodes contribute no symbolic variables.
+                pass
 
     return vars_found
 
@@ -2738,7 +2872,7 @@ def _ast_to_symbolic(node: ast.AST, symbol_namespace: Mapping[str, Expr | NUMBER
             raise ValueError(f"Unsupported constant value {node.value!r}")
     elif isinstance(node, ast.Name):
         if node.id in symbol_namespace:
-            return _to_expr(symbol_namespace[node.id])
+            return to_expr(symbol_namespace[node.id])
         else:
             raise ValueError(f"Unknown symbol '{node.id}'")
     elif isinstance(node, ast.BinOp):
@@ -2864,10 +2998,13 @@ def get_symbolic_parser_function_arity(function_name: str) -> int | None:
     return result
 
 
-def symbolic_to_string(expr: Expr) -> str:
+def symbolic_to_string(expr: Expr | Comparison | NUMBER) -> str:
     """
     Convert a symbolic expression into a string (parsable by parse_expr).
     """
+
+    if isinstance(expr, NUMBER):
+        return str(expr)
     if isinstance(expr, Const):
         return str(expr.value)
     elif isinstance(expr, Var):
@@ -2887,7 +3024,7 @@ def symbolic_to_string(expr: Expr) -> str:
     elif isinstance(expr, Comparison):
         left = symbolic_to_string(expr.lhs)
         right = symbolic_to_string(expr.rhs)
-        return f"({left} {expr.op} {right})"
+        return f"({left} {expr.op.value} {right})"
     else:
         raise TypeError(f"Unsupported expression type: {type(expr)}")
 
@@ -2916,10 +3053,15 @@ __all__ = [
     'expression2numba',
     'heaviside_num',
     'get_expression_vars',
-    '_dict_to_expr',
-    '_expr_to_dict',
+    'dict_to_expr',
+    'expr_to_dict',
     'abs',
-    '_to_expr',
+    'to_expr',
     'get_namespace',
-    'SharedVarReferenceType'
+    'SharedVarReferenceType',
+    'get_expr_factors',
+    'precedence',
+    'event_parameter_assignments',
+    'binary_function_to_python',
+    'binary_function_to_ad_python',
 ]

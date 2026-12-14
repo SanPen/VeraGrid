@@ -99,7 +99,7 @@ def build_typ_199__ss_ww_ss_sb_ww_bypass_template(vf: VarFactory, name: str | No
     mode_parameters[ss_ww_ss_sB_ww_bypass_proc_selfix_1] = vf.add_const(0.0, name='')
     mode_parameters[ss_ww_ss_sB_ww_bypass_proc_selfix_2] = vf.add_const(0.0, name='')
     initial_equations: dict[Var, Expr | Const] = dict()
-    initial_equations[ss_ww_ss_sB_ww_bypass_triv] = (sym.heaviside(((sym.Const(0.0) - sym.abs(ss_ww_ss_sB_ww_bypass_B)) + sym.Const(1e-06))) * sym.heaviside(((sym.Const(0.0) - sym.abs(ss_ww_ss_sB_ww_bypass_w)) + sym.Const(1e-06))))
+    initial_equations[ss_ww_ss_sB_ww_bypass_triv] = ((1.0 - sym.heaviside(sym.abs(ss_ww_ss_sB_ww_bypass_B) - sym.Const(0.0))) * (1.0 - sym.heaviside(sym.abs(ss_ww_ss_sB_ww_bypass_w) - sym.Const(0.0))))
     differential_initial_equations: dict[Var, Expr | Const] = dict()
     procedural_logic_entries: list[object] = list()
     procedural_logic_entries.append(selfix(ss_ww_ss_sB_ww_bypass_triv, output=ss_ww_ss_sB_ww_bypass_proc_selfix_0))

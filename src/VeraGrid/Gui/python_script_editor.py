@@ -138,9 +138,9 @@ class ScriptingPythonEditor(BasePythonCodeEditor):
         :param event: Incoming keyboard event.
         :return: None.
         """
-        popup: QtWidgets.QAbstractItemView = self._qt_completer.popup()
+        popup: QtWidgets.QAbstractItemView | None = self._qt_completer.popup()
         pressed_key: int = event.key()
-        popup_visible: bool = popup.isVisible()
+        popup_visible: bool = popup is not None and popup.isVisible()
         pressed_text: str = event.text()
         completion_keys: tuple[QtCore.Qt.Key, ...] = (
             QtCore.Qt.Key.Key_Tab,
@@ -172,7 +172,7 @@ class ScriptingPythonEditor(BasePythonCodeEditor):
                 self._trigger_completion()
             else:
                 pass
-        elif popup_visible and pressed_key in completion_keys:
+        elif popup_visible and popup is not None and pressed_key in completion_keys:
             completion_index: QtCore.QModelIndex = popup.currentIndex()
             if completion_index.isValid():
                 completion_text: str = str(completion_index.data())
@@ -181,7 +181,7 @@ class ScriptingPythonEditor(BasePythonCodeEditor):
                 pass
             popup.hide()
             event.accept()
-        elif popup_visible and pressed_key == QtCore.Qt.Key.Key_Escape:
+        elif popup_visible and popup is not None and pressed_key == QtCore.Qt.Key.Key_Escape:
             popup.hide()
             event.accept()
         elif popup_visible and pressed_key in navigation_keys:
@@ -264,10 +264,14 @@ class ScriptingPythonEditor(BasePythonCodeEditor):
             else:
                 self._completion_model.setStringList(unique_matches)
                 completion_rectangle: QtCore.QRect = self.cursorRect()
-                completion_rectangle.setWidth(
-                    self._qt_completer.popup().sizeHintForColumn(0)
-                    + self._qt_completer.popup().verticalScrollBar().sizeHint().width()
-                )
+                popup: QtWidgets.QAbstractItemView | None = self._qt_completer.popup()
+                if popup is not None:
+                    completion_rectangle.setWidth(
+                        popup.sizeHintForColumn(0)
+                        + popup.verticalScrollBar().sizeHint().width()
+                    )
+                else:
+                    pass
                 self._qt_completer.complete(completion_rectangle)
 
     def _extract_prefix(self) -> str:

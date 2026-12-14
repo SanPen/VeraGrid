@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.min_max import SiennaMinMax
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
 
 class SiennaAVRTypeI(SiennaSchemaModel):
     """Expose every declared AVRTypeI property through fixed slots."""
@@ -46,7 +48,6 @@ def parse_sienna_avr_type_i(data: dict[str, Any]) -> SiennaAVRTypeI:
     :return: Typed AVRTypeI object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
     return SiennaAVRTypeI(id=get_required_value(data, 'id', 'AVRTypeI'), Ka=get_required_value(data, 'Ka', 'AVRTypeI'), Ke=get_required_value(data, 'Ke', 'AVRTypeI'), Kf=get_required_value(data, 'Kf', 'AVRTypeI'), Ta=get_required_value(data, 'Ta', 'AVRTypeI'), Te=get_required_value(data, 'Te', 'AVRTypeI'), Tf=get_required_value(data, 'Tf', 'AVRTypeI'), Tr=get_required_value(data, 'Tr', 'AVRTypeI'), Va_lim=parse_sienna_min_max(get_required_value(data, 'Va_lim', 'AVRTypeI')), Ae=get_required_value(data, 'Ae', 'AVRTypeI'), Be=get_required_value(data, 'Be', 'AVRTypeI'), V_ref=data.get('V_ref', None))
 
 def sienna_avr_type_i_to_json(value: SiennaAVRTypeI) -> dict[str, Any]:
@@ -55,5 +56,4 @@ def sienna_avr_type_i_to_json(value: SiennaAVRTypeI) -> dict[str, Any]:
     :param value: Typed AVRTypeI object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
     return {'id': value.id, 'Ka': value.Ka, 'Ke': value.Ke, 'Kf': value.Kf, 'Ta': value.Ta, 'Te': value.Te, 'Tf': value.Tf, 'Tr': value.Tr, 'Va_lim': sienna_min_max_to_json(value.Va_lim), 'Ae': value.Ae, 'Be': value.Be, 'V_ref': value.V_ref}

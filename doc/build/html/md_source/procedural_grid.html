@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🕸️ Procedural Grid Expansion &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>🕸️ Procedural Grid Expansion &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -51,12 +51,30 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">🕸️ Procedural Grid Expansion</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-procedural-grid-expansion">0. Zero-to-Hero Guide: Procedural Grid Expansion</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#conceptual-mathematical-foundations">0.1 Conceptual &amp; Mathematical Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-why-fixed-candidate-tnep-gets-trapped">Level 1 — Why Fixed-Candidate TNEP Gets Trapped</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-coupled-topology-design-template-allocation">Level 2 — Coupled Topology Design &amp; Template Allocation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-veragrid-implementation-on-the-map-widget">Level 3 — VeraGrid Implementation on the Map Widget</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-pitfalls-edge-cases">Level 4 — Pitfalls &amp; Edge Cases</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#prerequisites-checklist">Prerequisites Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#path-a-gui-workflow-map-widget">Path A — GUI Workflow (Map Widget)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#path-b-downstream-python-check-inspecting-solving-the-expanded-grid">Path B — Downstream Python Check (Inspecting &amp; Solving the Expanded Grid)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#interpreting-results">Interpreting Results</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#introduction">Introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#methodology">Methodology</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#topology-design-methods">Topology design methods</a></li>
@@ -67,9 +85,13 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -87,7 +109,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -116,6 +138,117 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="procedural-grid-expansion">
 <h1>🕸️ Procedural Grid Expansion<a class="headerlink" href="#procedural-grid-expansion" title="Link to this heading"></a></h1>
+<section id="zero-to-hero-guide-procedural-grid-expansion">
+<h2>0. Zero-to-Hero Guide: Procedural Grid Expansion<a class="headerlink" href="#zero-to-hero-guide-procedural-grid-expansion" title="Link to this heading"></a></h2>
+<p>This section takes you from the limitations of fixed-candidate Transmission Network Expansion Planning (TNEP) to designing and applying optimal network topologies directly on VeraGrid’s <strong>Map Widget</strong>.</p>
+<section id="conceptual-mathematical-foundations">
+<h3>0.1 Conceptual &amp; Mathematical Foundations<a class="headerlink" href="#conceptual-mathematical-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-why-fixed-candidate-tnep-gets-trapped">
+<h4>Level 1 — Why Fixed-Candidate TNEP Gets Trapped<a class="headerlink" href="#level-1-why-fixed-candidate-tnep-gets-trapped" title="Link to this heading"></a></h4>
+<p>Classical Transmission Network Expansion Planning (TNEP) optimizers require the engineer to supply a pre-defined list of candidate corridors. If a better routing option—such as branching from an intermediate junction rather than running parallel point-to-point cables—is missing from that candidate list, even a global optimizer is trapped in a suboptimal topology. Procedural Grid Expansion removes this rigidity by generating candidate topologies automatically from spatial substation coordinates.</p>
+</section>
+<section id="level-2-coupled-topology-design-template-allocation">
+<h4>Level 2 — Coupled Topology Design &amp; Template Allocation<a class="headerlink" href="#level-2-coupled-topology-design-template-allocation" title="Link to this heading"></a></h4>
+<p>VeraGrid decomposes expansion planning into two coupled subproblems that can be solved together or independently:</p>
+<ul class="simple">
+<li><p><strong>Topology Design (Steiner Tree + VSA)</strong>: Given <img class="math" src="../_images/math/3bfb3a64189a14b2704f4610827762d5e3145114.svg" alt="N"/> substations to interconnect, a <strong>Steiner Tree</strong> introduces auxiliary junction nodes (<em>Steiner Points</em>) and constructs a Minimum Spanning Tree (<img class="math" src="../_images/math/1a79b73735921f26ec7ee843b2030b1c542a4889.svg" alt="N - 1"/> edges plus Steiner edges) that minimizes total cable length:</p></li>
+</ul>
+<div class="math">
+<p><img src="../_images/math/986c36cb5eb94935681a4b0771e97c9503e32869.svg" alt="\min_{\mathcal{S},\, \mathcal{T}} \sum_{(u, v) \in \mathcal{T}(\mathcal{V} \cup \mathcal{S})} \ell(u, v)"/></p>
+</div><p>Optimal Steiner Point coordinates <img class="math" src="../_images/math/f852990c4a225a95d2c694a9f1351f54bac3ba86.svg" alt="\mathcal{S}"/> are found using the <strong>Vortex Search Algorithm (VSA)</strong>, a nature-inspired metaheuristic that iteratively shrinks search circles around promising regions.</p>
+<ul class="simple">
+<li><p><strong>Template Allocation (NSGA3)</strong>: Once the topology is proposed (or fixed by the user), <strong>NSGA3</strong> assigns discrete catalogue equipment (<code class="docutils literal notranslate"><span class="pre">Line</span></code> or <code class="docutils literal notranslate"><span class="pre">Transformer2W</span></code> templates) to each edge while respecting nominal voltage compatibility (for example, only allocating catalogue transformers whose high and low rated voltages match the connected buses).</p></li>
+</ul>
+</section>
+<section id="level-3-veragrid-implementation-on-the-map-widget">
+<h4>Level 3 — VeraGrid Implementation on the Map Widget<a class="headerlink" href="#level-3-veragrid-implementation-on-the-map-widget" title="Link to this heading"></a></h4>
+<p>Procedural Grid Expansion is integrated directly into VeraGrid’s <strong>Map Widget</strong> and equipment catalogue:</p>
+<ol class="arabic simple">
+<li><p>It uses the existing grid’s nominal voltage levels and catalogue templates as the source database.</p></li>
+<li><p>It auto-selects the nearest existing <strong>Connection substations candidates</strong> when you click <strong>Get candidates</strong>.</p></li>
+<li><p>It lets you <strong>Preview</strong> the Steiner/spanning topology on the map before committing it with <strong>Apply</strong>, which adds the new branches and buses to both the <strong>Map Widget</strong> and the circuit diagram—and prompts you to register the expansion as an <strong>Investment</strong> for <a class="reference internal" href="investment_optimization.html"><span class="std std-doc">Investment Optimization</span></a>.</p></li>
+</ol>
+</section>
+<section id="level-4-pitfalls-edge-cases">
+<h4>Level 4 — Pitfalls &amp; Edge Cases<a class="headerlink" href="#level-4-pitfalls-edge-cases" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Unsupported New Voltage Levels</strong>: If a planned substation uses a nominal voltage that does not already exist in the grid, VeraGrid raises a warning because the Steiner Tree method draws from existing grid infrastructure and catalogue templates.</p></li>
+<li><p><strong>Forgetting to Focus the Map Widget</strong>: You must click the <strong>Map Widget</strong> on the right-hand panel before clicking the <strong>Procedural Grid Expansion</strong> button.</p></li>
+<li><p><strong>Missing Catalogue Templates</strong>: Ensure your grid catalogue contains valid line/transformer templates matching the planned substation voltage levels before running template allocation.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="prerequisites-checklist">
+<h4>Prerequisites Checklist<a class="headerlink" href="#prerequisites-checklist" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>A grid model that has an associated <strong>Map Widget</strong> with geographic substation coordinates.</p></li>
+<li><p>Equipment catalogue entries (lines and transformers) covering the nominal voltage levels of the planned expansion.</p></li>
+<li><p>Planned substations created using nominal voltage levels that already exist in the current grid.</p></li>
+</ol>
+</section>
+<section id="path-a-gui-workflow-map-widget">
+<h4>Path A — GUI Workflow (Map Widget)<a class="headerlink" href="#path-a-gui-workflow-map-widget" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Open the Grid</strong>: Load a georeferenced network model (for example, the New York transmission grid) with an active <strong>Map Widget</strong>.</p></li>
+<li><p><strong>Place Planned Substations</strong>: Add the planned substations on the map, ensuring their nominal voltage levels already exist in the grid.</p></li>
+<li><p><strong>Select Target Substations</strong>: Select the planned substations you want to connect to the existing network.</p></li>
+<li><p><strong>Open Procedural Grid Expansion</strong>: Click on the <strong>Map Widget</strong> in the right-hand panel, then click the <strong>Procedural Grid Expansion</strong> button.</p></li>
+<li><p><strong>Pick Connection Candidates</strong>: Set the number of candidate connection substations and click <strong>Get candidates</strong>; the closest existing substations populate the <strong>Connection substations candidates</strong> box automatically.</p></li>
+<li><p><strong>Preview &amp; Apply</strong>: Choose your planning method, click <strong>Preview</strong> to inspect the proposed Steiner/MST topology, and click <strong>Apply</strong> to write the expansion to the database, <strong>Map Widget</strong>, and circuit diagram.</p></li>
+<li><p><strong>Register as Investment (Optional)</strong>: Accept the pop-up prompt to save the expansion as an investment for downstream <strong>Investment Evaluation</strong>.</p></li>
+</ol>
+</section>
+<section id="path-b-downstream-python-check-inspecting-solving-the-expanded-grid">
+<h4>Path B — Downstream Python Check (Inspecting &amp; Solving the Expanded Grid)<a class="headerlink" href="#path-b-downstream-python-check-inspecting-solving-the-expanded-grid" title="Link to this heading"></a></h4>
+<p>After applying the expansion in the GUI and saving the <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> file (with optional investment groups), you can verify the expanded network and run power flow in Python:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
+
+<span class="c1"># 1. Load the expanded .veragrid model saved from the Map Widget workflow</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"expanded_grid.veragrid"</span><span class="p">)</span>
+
+<span class="c1"># 2. Inspect newly added substations, buses, and branches</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Substations:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">substations</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Buses:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">buses</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lines:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">lines</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Investment groups:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">investments_groups</span><span class="p">))</span>
+
+<span class="c1"># 3. Verify electrical feasibility of the expanded topology</span>
+<span class="n">pf_res</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">power_flow</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Converged:"</span><span class="p">,</span> <span class="n">pf_res</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s2">"| Error:"</span><span class="p">,</span> <span class="n">pf_res</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="interpreting-results">
+<h4>Interpreting Results<a class="headerlink" href="#interpreting-results" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Output / Visual Cue</p></th>
+<th class="head text-left"><p>Meaning</p></th>
+<th class="head text-left"><p>Next Step</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Preview lines &amp; Steiner Points on Map</strong></p></td>
+<td class="text-left"><p>Proposed minimum-length topology connecting planned and candidate substations</p></td>
+<td class="text-left"><p>Adjust candidate count or method if corridors cross restricted areas, then click <strong>Apply</strong>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Updated Circuit Diagram (right panel)</strong></p></td>
+<td class="text-left"><p>New buses and branches added automatically to the schematic</p></td>
+<td class="text-left"><p>Inspect branch parameters and assigned catalogue templates.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Investment Pop-Up</strong></p></td>
+<td class="text-left"><p>Allows grouping the new assets into an <code class="docutils literal notranslate"><span class="pre">InvestmentsGroup</span></code></p></td>
+<td class="text-left"><p>Proceed to <a class="reference internal" href="investment_optimization.html"><span class="std std-doc">Investment Optimization</span></a> to evaluate CAPEX vs. operational savings.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
 <p>Transmission Network Expansion Planning (TNEP) represents a complex optimization problem requiring
@@ -177,8 +310,7 @@ in <a class="reference internal" href="investment_optimization.html"><span class
 <p><img alt="" src="md_source/figures/Procedural%20grid/Screenshot_6.png" /></p>
 <p><strong>Step 7:</strong> If you are satisfied with the preview, click on Apply to add the expansion to the database and the Map widget.</p>
 <p>A pop-up window will appear to add the grid expansion as an investment. This could be useful to run an Investment Evaluation later.</p>
-<a class="reference internal image-reference" href="md_source/figures/Procedural%20grid/Screenshot_7_1.png"><img alt="drawing" src="md_source/figures/Procedural%20grid/Screenshot_7_1.png" width="200" />
-</a>
+<p><img alt="Investment prompt" src="md_source/figures/Procedural%20grid/Screenshot_7_1.png" /></p>
 <p>You can visualize the expanded grid in the Map widget view.</p>
 <p><img alt="" src="md_source/figures/Procedural%20grid/Screenshot_7_2.png" /></p>
 <p>You can also inspect the circuit diagram of the expansion that has been automatically added on the right panel.</p>

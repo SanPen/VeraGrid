@@ -10,9 +10,7 @@ from typing import Sequence
 
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
-from VeraGridEngine.Templates.template_catalogue import (
-    _build_clipped_lookup_expression,
-)
+from VeraGridEngine.Templates.basic_block_runtime import build_clipped_lookup_expression
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 from VeraGridEngine.Utils.procedural_logic import delay, gradlim_const
@@ -198,7 +196,7 @@ def build_wind_cont_p_type3_i_e_c_template(
         'FilteredUwtPu', terminal_voltage, voltage_filter_time,
         tufiltp3, Const(1.0),
     )
-    lookup_speed: Expr = _build_clipped_lookup_expression(
+    lookup_speed: Expr = build_clipped_lookup_expression(
         filtered_power, lookup_x_variables, lookup_y_variables,
     )
     unfiltered_speed_reference: Expr = lookup_speed + speed_offset

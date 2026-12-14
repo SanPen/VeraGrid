@@ -1,0 +1,1025 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.fmu.model_description &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.fmu.model_description</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.fmu.model_description</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xml.etree.ElementTree</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ET</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.Elements.inspection</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FmuArchiveInspectionPolicy</span><span class="p">,</span>
+    <span class="n">FmuInspectionResult</span><span class="p">,</span>
+    <span class="n">inspect_fmu</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_declared_fmi_version</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">FmiVersion</span><span class="p">,</span> <span class="n">FmuInterfaceMode</span><span class="p">,</span> <span class="n">FmuVariableType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.Elements.description</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FmiOneCoSimulationCapabilities</span><span class="p">,</span>
+    <span class="n">FmuModelDescription</span><span class="p">,</span>
+    <span class="n">FmuVariableDescription</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.model_description_fmi3</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_fmi3_model_description</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.model_description_xml</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">parse_fmi_boolean</span> <span class="k">as</span> <span class="n">_parse_fmi_boolean</span><span class="p">,</span>
+    <span class="n">parse_fmi_uint32</span> <span class="k">as</span> <span class="n">_parse_fmi_uint32</span><span class="p">,</span>
+    <span class="n">read_required_attribute</span> <span class="k">as</span> <span class="n">_read_required_attribute</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_fmi_one_co_simulation_interface</span><span class="p">(</span>
+    <span class="n">interface_node</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span>
+    <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate the required structure of one FMI 1 Co-Simulation interface.</span>
+
+<span class="sd">    :param interface_node: Stand-alone or tool interface element.</span>
+<span class="sd">    :param path: FMU source path used in diagnostics.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises ValueError: If required interface children are missing.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">interface_children</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">interface_node</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">interface_node</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;CoSimulation_StandAlone&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">interface_children</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">interface_children</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;Capabilities&quot;</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;FMI 1 CoSimulation_StandAlone in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> requires one Capabilities element&quot;</span>
+            <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">interface_node</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;CoSimulation_Tool&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="nb">len</span><span class="p">(</span><span class="n">interface_children</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
+                <span class="ow">and</span> <span class="n">interface_children</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;Capabilities&quot;</span>
+                <span class="ow">and</span> <span class="n">interface_children</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;Model&quot;</span>
+            <span class="p">):</span>
+                <span class="n">_read_required_attribute</span><span class="p">(</span>
+                    <span class="n">interface_children</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+                    <span class="s2">&quot;entryPoint&quot;</span><span class="p">,</span>
+                    <span class="s2">&quot;FMI 1 CoSimulation_Tool Model&quot;</span><span class="p">,</span>
+                    <span class="n">path</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="n">_read_required_attribute</span><span class="p">(</span>
+                    <span class="n">interface_children</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+                    <span class="s2">&quot;type&quot;</span><span class="p">,</span>
+                    <span class="s2">&quot;FMI 1 CoSimulation_Tool Model&quot;</span><span class="p">,</span>
+                    <span class="n">path</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;FMI 1 CoSimulation_Tool in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> requires Capabilities and Model elements&quot;</span>
+                <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;Unknown FMI 1 Co-Simulation interface </span><span class="si">{</span><span class="n">interface_node</span><span class="o">.</span><span class="n">tag</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_fmi_one_co_simulation_capabilities</span><span class="p">(</span>
+    <span class="n">interface_node</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span>
+    <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmiOneCoSimulationCapabilities</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse the complete FMI 1 Co-Simulation capability declaration.</span>
+
+<span class="sd">    :param interface_node: Validated stand-alone or tool interface element.</span>
+<span class="sd">    :param path: FMU source path used in diagnostics.</span>
+<span class="sd">    :return: Typed interface identity and XSD-defaulted capability values.</span>
+<span class="sd">    :raises ValueError: If a capability name or lexical value is invalid.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># The structural validator guarantees that Capabilities is the first child</span>
+    <span class="c1"># for both FMI 1 Co-Simulation forms.</span>
+    <span class="n">capabilities_node</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">interface_node</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">allowed_attributes</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">((</span>
+        <span class="s2">&quot;canHandleVariableCommunicationStepSize&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;canHandleEvents&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;canRejectSteps&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;canInterpolateInputs&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maxOutputDerivativeOrder&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;canRunAsynchronuously&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;canSignalEvents&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;canBeInstantiatedOnlyOncePerProcess&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;canNotUseMemoryManagementFunctions&quot;</span><span class="p">,</span>
+    <span class="p">))</span>
+    <span class="n">attribute_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">attribute_name</span> <span class="ow">in</span> <span class="n">capabilities_node</span><span class="o">.</span><span class="n">attrib</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">attribute_name</span> <span class="ow">in</span> <span class="n">allowed_attributes</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;Unknown FMI 1 Co-Simulation capability </span><span class="si">{</span><span class="n">attribute_name</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+
+    <span class="n">boolean_values</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">boolean_attribute</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">boolean_attribute</span> <span class="ow">in</span> <span class="p">(</span>
+        <span class="s2">&quot;canHandleVariableCommunicationStepSize&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;canHandleEvents&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;canRejectSteps&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;canInterpolateInputs&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;canRunAsynchronuously&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;canSignalEvents&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;canBeInstantiatedOnlyOncePerProcess&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;canNotUseMemoryManagementFunctions&quot;</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="n">raw_boolean</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">capabilities_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">boolean_attribute</span><span class="p">,</span> <span class="s2">&quot;false&quot;</span><span class="p">)</span>
+        <span class="n">boolean_values</span><span class="p">[</span><span class="n">boolean_attribute</span><span class="p">]</span> <span class="o">=</span> <span class="n">_parse_fmi_boolean</span><span class="p">(</span>
+            <span class="n">raw_boolean</span><span class="p">,</span>
+            <span class="n">boolean_attribute</span><span class="p">,</span>
+            <span class="s2">&quot;FMI 1 Co-Simulation Capabilities&quot;</span><span class="p">,</span>
+            <span class="n">path</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="n">maximum_derivative_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_parse_fmi_uint32</span><span class="p">(</span>
+        <span class="n">capabilities_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;maxOutputDerivativeOrder&quot;</span><span class="p">,</span> <span class="s2">&quot;0&quot;</span><span class="p">),</span>
+        <span class="s2">&quot;maxOutputDerivativeOrder&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;FMI 1 Co-Simulation Capabilities&quot;</span><span class="p">,</span>
+        <span class="n">path</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">FmiOneCoSimulationCapabilities</span><span class="p">(</span>
+        <span class="n">needs_execution_tool</span><span class="o">=</span><span class="n">interface_node</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;CoSimulation_Tool&quot;</span><span class="p">,</span>
+        <span class="n">can_handle_variable_communication_step_size</span><span class="o">=</span><span class="n">boolean_values</span><span class="p">[</span>
+            <span class="s2">&quot;canHandleVariableCommunicationStepSize&quot;</span>
+        <span class="p">],</span>
+        <span class="n">can_handle_events</span><span class="o">=</span><span class="n">boolean_values</span><span class="p">[</span><span class="s2">&quot;canHandleEvents&quot;</span><span class="p">],</span>
+        <span class="n">can_reject_steps</span><span class="o">=</span><span class="n">boolean_values</span><span class="p">[</span><span class="s2">&quot;canRejectSteps&quot;</span><span class="p">],</span>
+        <span class="n">can_interpolate_inputs</span><span class="o">=</span><span class="n">boolean_values</span><span class="p">[</span><span class="s2">&quot;canInterpolateInputs&quot;</span><span class="p">],</span>
+        <span class="n">max_output_derivative_order</span><span class="o">=</span><span class="n">maximum_derivative_order</span><span class="p">,</span>
+        <span class="n">can_run_asynchronuously</span><span class="o">=</span><span class="n">boolean_values</span><span class="p">[</span><span class="s2">&quot;canRunAsynchronuously&quot;</span><span class="p">],</span>
+        <span class="n">can_signal_events</span><span class="o">=</span><span class="n">boolean_values</span><span class="p">[</span><span class="s2">&quot;canSignalEvents&quot;</span><span class="p">],</span>
+        <span class="n">can_be_instantiated_only_once_per_process</span><span class="o">=</span><span class="n">boolean_values</span><span class="p">[</span>
+            <span class="s2">&quot;canBeInstantiatedOnlyOncePerProcess&quot;</span>
+        <span class="p">],</span>
+        <span class="n">can_not_use_memory_management_functions</span><span class="o">=</span><span class="n">boolean_values</span><span class="p">[</span>
+            <span class="s2">&quot;canNotUseMemoryManagementFunctions&quot;</span>
+        <span class="p">],</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_fmi_one_interface_modes</span><span class="p">(</span>
+    <span class="n">root</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span>
+    <span class="n">model_identifier</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span>
+    <span class="nb">tuple</span><span class="p">[</span><span class="n">FmuInterfaceMode</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="nb">dict</span><span class="p">[</span><span class="n">FmuInterfaceMode</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
+    <span class="n">FmiOneCoSimulationCapabilities</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Infer the FMI 1 interface from its optional Implementation element.</span>
+
+<span class="sd">    :param root: FMI 1 model-description root.</span>
+<span class="sd">    :param model_identifier: Required root model identifier.</span>
+<span class="sd">    :param path: FMU source path used in diagnostics.</span>
+<span class="sd">    :return: Declared interface, model identifier, and optional CS capabilities.</span>
+<span class="sd">    :raises ValueError: If the interface declaration is ambiguous.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">implementation_nodes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="s2">&quot;Implementation&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">implementation_nodes</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMI 1 Implementation element is duplicated in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">identifiers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">FmuInterfaceMode</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="n">capabilities</span><span class="p">:</span> <span class="n">FmiOneCoSimulationCapabilities</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">implementation_nodes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">interface_mode</span><span class="p">:</span> <span class="n">FmuInterfaceMode</span> <span class="o">=</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">implementation_children</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">implementation_nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">implementation_children</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">implementation_kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">implementation_children</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tag</span>
+                <span class="k">if</span> <span class="n">implementation_kind</span> <span class="o">==</span> <span class="s2">&quot;CoSimulation_StandAlone&quot;</span><span class="p">:</span>
+                    <span class="n">_validate_fmi_one_co_simulation_interface</span><span class="p">(</span>
+                        <span class="n">implementation_children</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                        <span class="n">path</span><span class="p">,</span>
+                    <span class="p">)</span>
+                    <span class="n">capabilities</span> <span class="o">=</span> <span class="n">_parse_fmi_one_co_simulation_capabilities</span><span class="p">(</span>
+                        <span class="n">implementation_children</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                        <span class="n">path</span><span class="p">,</span>
+                    <span class="p">)</span>
+                    <span class="n">interface_mode</span> <span class="o">=</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">implementation_kind</span> <span class="o">==</span> <span class="s2">&quot;CoSimulation_Tool&quot;</span><span class="p">:</span>
+                        <span class="n">_validate_fmi_one_co_simulation_interface</span><span class="p">(</span>
+                            <span class="n">implementation_children</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                            <span class="n">path</span><span class="p">,</span>
+                        <span class="p">)</span>
+                        <span class="n">capabilities</span> <span class="o">=</span> <span class="n">_parse_fmi_one_co_simulation_capabilities</span><span class="p">(</span>
+                            <span class="n">implementation_children</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                            <span class="n">path</span><span class="p">,</span>
+                        <span class="p">)</span>
+                        <span class="n">interface_mode</span> <span class="o">=</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">&quot;Unknown FMI 1 Implementation interface </span><span class="si">{</span><span class="n">implementation_kind</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span>
+                        <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;FMI 1 Implementation in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> must declare exactly one interface&quot;</span>
+                <span class="p">)</span>
+        <span class="n">identifiers</span><span class="p">[</span><span class="n">interface_mode</span><span class="p">]</span> <span class="o">=</span> <span class="n">model_identifier</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">interface_mode</span><span class="p">,),</span> <span class="n">identifiers</span><span class="p">,</span> <span class="n">capabilities</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_fmi_two_interface_modes</span><span class="p">(</span>
+    <span class="n">root</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span>
+    <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">FmuInterfaceMode</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="n">FmuInterfaceMode</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse the supported FMI 2 interface modes from the XML root.</span>
+
+<span class="sd">    :param root: XML root element.</span>
+<span class="sd">    :param path: FMU source path used to identify validation failures.</span>
+<span class="sd">    :return: Supported modes and their model identifiers.</span>
+<span class="sd">    :raises ValueError: If an interface declaration is duplicated or incomplete.</span>
+<span class="sd">    :raises RuntimeError: If Co-Simulation requires an external execution tool.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">modes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">FmuInterfaceMode</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">identifiers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">FmuInterfaceMode</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+
+    <span class="n">co_simulation_nodes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="s2">&quot;CoSimulation&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">co_simulation_nodes</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMI 2 CoSimulation interface is duplicated in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">co_simulation_nodes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">co_simulation_node</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">co_simulation_nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">co_simulation_identifier</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_read_required_attribute</span><span class="p">(</span>
+                <span class="n">co_simulation_node</span><span class="p">,</span>
+                <span class="s2">&quot;modelIdentifier&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;CoSimulation&quot;</span><span class="p">,</span>
+                <span class="n">path</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">needs_execution_tool_raw</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">co_simulation_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+                <span class="s2">&quot;needsExecutionTool&quot;</span><span class="p">,</span>
+                <span class="kc">None</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">needs_execution_tool_raw</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">needs_execution_tool</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">needs_execution_tool</span> <span class="o">=</span> <span class="n">_parse_fmi_boolean</span><span class="p">(</span>
+                    <span class="n">needs_execution_tool_raw</span><span class="p">,</span>
+                    <span class="s2">&quot;needsExecutionTool&quot;</span><span class="p">,</span>
+                    <span class="s2">&quot;CoSimulation&quot;</span><span class="p">,</span>
+                    <span class="n">path</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="n">needs_execution_tool</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="s2">&quot;FMI 2 Co-Simulation models that require an external execution tool are not supported&quot;</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">modes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span><span class="p">)</span>
+                <span class="n">identifiers</span><span class="p">[</span><span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span><span class="p">]</span> <span class="o">=</span> <span class="n">co_simulation_identifier</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="n">model_exchange_nodes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="s2">&quot;ModelExchange&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">model_exchange_nodes</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMI 2 ModelExchange interface is duplicated in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">model_exchange_nodes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">model_exchange_node</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">model_exchange_nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">model_exchange_identifier</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_read_required_attribute</span><span class="p">(</span>
+                <span class="n">model_exchange_node</span><span class="p">,</span>
+                <span class="s2">&quot;modelIdentifier&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;ModelExchange&quot;</span><span class="p">,</span>
+                <span class="n">path</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">needs_execution_tool_raw</span> <span class="o">=</span> <span class="n">model_exchange_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+                <span class="s2">&quot;needsExecutionTool&quot;</span><span class="p">,</span>
+                <span class="kc">None</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">needs_execution_tool_raw</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">_parse_fmi_boolean</span><span class="p">(</span>
+                    <span class="n">needs_execution_tool_raw</span><span class="p">,</span>
+                    <span class="s2">&quot;needsExecutionTool&quot;</span><span class="p">,</span>
+                    <span class="s2">&quot;ModelExchange&quot;</span><span class="p">,</span>
+                    <span class="n">path</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="n">modes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">)</span>
+            <span class="n">identifiers</span><span class="p">[</span><span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">]</span> <span class="o">=</span> <span class="n">model_exchange_identifier</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">modes</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">modes</span><span class="p">),</span> <span class="n">identifiers</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;FMI 2 model description in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> declares no supported interface&quot;</span>
+        <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_fmi_one_variable_semantics</span><span class="p">(</span>
+    <span class="n">scalar_variable_node</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span>
+    <span class="n">variable_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate and return FMI 1 causality and variability values.</span>
+
+<span class="sd">    :param scalar_variable_node: FMI 1 ``ScalarVariable`` element.</span>
+<span class="sd">    :param variable_name: Validated variable name for diagnostics.</span>
+<span class="sd">    :param path: FMU source path used in diagnostics.</span>
+<span class="sd">    :return: Effective causality and variability with XSD defaults applied.</span>
+<span class="sd">    :raises ValueError: If FMI 2 metadata or an invalid FMI 1 enum appears.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="s2">&quot;initial&quot;</span> <span class="ow">in</span> <span class="n">scalar_variable_node</span><span class="o">.</span><span class="n">attrib</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;ScalarVariable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> declares initial outside FMI 2&quot;</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">causality</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">scalar_variable_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;causality&quot;</span><span class="p">,</span> <span class="s2">&quot;internal&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">causality</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;input&quot;</span><span class="p">,</span> <span class="s2">&quot;output&quot;</span><span class="p">,</span> <span class="s2">&quot;internal&quot;</span><span class="p">,</span> <span class="s2">&quot;none&quot;</span><span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;ScalarVariable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> has invalid FMI 1 causality &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">causality</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="n">variability</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">scalar_variable_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;variability&quot;</span><span class="p">,</span> <span class="s2">&quot;continuous&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">variability</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;constant&quot;</span><span class="p">,</span> <span class="s2">&quot;parameter&quot;</span><span class="p">,</span> <span class="s2">&quot;discrete&quot;</span><span class="p">,</span> <span class="s2">&quot;continuous&quot;</span><span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;ScalarVariable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> has invalid FMI 1 variability &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">variability</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">causality</span><span class="p">,</span> <span class="n">variability</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_variable_type</span><span class="p">(</span>
+    <span class="n">variable_node</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span>
+    <span class="n">variable_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">fmi_version_family</span><span class="p">:</span> <span class="n">FmiVersion</span><span class="p">,</span>
+    <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FmuVariableType</span><span class="p">,</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse the primitive FMI type for one scalar variable.</span>
+
+<span class="sd">    :param variable_node: ScalarVariable XML node.</span>
+<span class="sd">    :param variable_name: Required variable name used in diagnostics.</span>
+<span class="sd">    :param fmi_version_family: FMI family that defines trailing child elements.</span>
+<span class="sd">    :param path: FMU source path used to identify validation failures.</span>
+<span class="sd">    :return: Primitive FMI type and matching child node.</span>
+<span class="sd">    :raises ValueError: If the variable has no unique known primitive type.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">variable_type</span><span class="p">:</span> <span class="n">FmuVariableType</span> <span class="o">=</span> <span class="n">FmuVariableType</span><span class="o">.</span><span class="n">UNKNOWN</span>
+    <span class="n">type_node</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">trailing_element_seen</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">scalar_variable_types</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FmuVariableType</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">FmuVariableType</span><span class="o">.</span><span class="n">REAL</span><span class="p">,</span>
+        <span class="n">FmuVariableType</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">,</span>
+        <span class="n">FmuVariableType</span><span class="o">.</span><span class="n">BOOLEAN</span><span class="p">,</span>
+        <span class="n">FmuVariableType</span><span class="o">.</span><span class="n">STRING</span><span class="p">,</span>
+        <span class="n">FmuVariableType</span><span class="o">.</span><span class="n">ENUMERATION</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_1_0</span><span class="p">:</span>
+        <span class="n">trailing_element_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;DirectDependency&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_2_0</span><span class="p">:</span>
+            <span class="n">trailing_element_name</span> <span class="o">=</span> <span class="s2">&quot;Annotations&quot;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;FMI </span><span class="si">{</span><span class="n">fmi_version_family</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2"> scalar-variable parsing is not supported&quot;</span>
+            <span class="p">)</span>
+
+    <span class="n">child_node</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span>
+    <span class="k">for</span> <span class="n">child_node</span> <span class="ow">in</span> <span class="n">variable_node</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">child_node</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="n">trailing_element_name</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">type_node</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;ScalarVariable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> declares &quot;</span>
+                    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">trailing_element_name</span><span class="si">}</span><span class="s2"> before its primitive type&quot;</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">trailing_element_seen</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">&quot;ScalarVariable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> duplicates &quot;</span>
+                        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">trailing_element_name</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">trailing_element_seen</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">trailing_element_seen</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;ScalarVariable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> declares a child &quot;</span>
+                    <span class="sa">f</span><span class="s2">&quot;after </span><span class="si">{</span><span class="n">trailing_element_name</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">candidate_type</span><span class="p">:</span> <span class="n">FmuVariableType</span> <span class="o">=</span> <span class="n">FmuVariableType</span><span class="p">(</span><span class="n">child_node</span><span class="o">.</span><span class="n">tag</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;ScalarVariable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> has unknown type </span><span class="si">{</span><span class="n">child_node</span><span class="o">.</span><span class="n">tag</span><span class="si">!r}</span><span class="s2">&quot;</span>
+                <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+            <span class="k">if</span> <span class="n">candidate_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">scalar_variable_types</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;ScalarVariable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> has unknown type </span><span class="si">{</span><span class="n">child_node</span><span class="o">.</span><span class="n">tag</span><span class="si">!r}</span><span class="s2">&quot;</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">type_node</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">variable_type</span> <span class="o">=</span> <span class="n">candidate_type</span>
+                    <span class="n">type_node</span> <span class="o">=</span> <span class="n">child_node</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">&quot;ScalarVariable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> declares multiple primitive types&quot;</span>
+                    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">type_node</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;ScalarVariable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> does not declare a primitive type&quot;</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">variable_type</span><span class="p">,</span> <span class="n">type_node</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_variables</span><span class="p">(</span>
+    <span class="n">model_variables_node</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">fmi_version_family</span><span class="p">:</span> <span class="n">FmiVersion</span><span class="p">,</span>
+    <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FmuVariableDescription</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse the ordered scalar variables declared in the FMU.</span>
+
+<span class="sd">    :param model_variables_node: XML `&lt;ModelVariables&gt;` node.</span>
+<span class="sd">    :param fmi_version_family: FMI family that defines variable semantics.</span>
+<span class="sd">    :param path: FMU source path used to identify validation failures.</span>
+<span class="sd">    :return: Ordered scalar-variable descriptions.</span>
+<span class="sd">    :raises ValueError: If variable identity, type or derivative metadata is invalid.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">FmuVariableDescription</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">variable_names</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">model_variables_node</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># ModelVariables may contain only unqualified FMI ScalarVariable</span>
+        <span class="c1"># elements. Checking every child prevents namespace-qualified entries</span>
+        <span class="c1"># from disappearing through the exact-name lookup below.</span>
+        <span class="n">model_variable_child</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span>
+        <span class="k">for</span> <span class="n">model_variable_child</span> <span class="ow">in</span> <span class="n">model_variables_node</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">model_variable_child</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;ScalarVariable&quot;</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">model_variable_child</span><span class="o">.</span><span class="n">tag</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;{&quot;</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">&quot;XML namespaces are not accepted for FMI &quot;</span>
+                        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">fmi_version_family</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2"> variables in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">&quot;Unexpected ModelVariables element </span><span class="si">{</span><span class="n">model_variable_child</span><span class="o">.</span><span class="n">tag</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="p">)</span>
+
+        <span class="n">scalar_variable_node</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span>
+        <span class="k">for</span> <span class="n">scalar_variable_node</span> <span class="ow">in</span> <span class="n">model_variables_node</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="s2">&quot;ScalarVariable&quot;</span><span class="p">):</span>
+            <span class="n">variable_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_read_required_attribute</span><span class="p">(</span>
+                <span class="n">scalar_variable_node</span><span class="p">,</span>
+                <span class="s2">&quot;name&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;ScalarVariable&quot;</span><span class="p">,</span>
+                <span class="n">path</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">variable_name</span> <span class="ow">in</span> <span class="n">variable_names</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;ScalarVariable name </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2"> is duplicated in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">variable_names</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">variable_name</span><span class="p">)</span>
+
+            <span class="n">value_reference_raw</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_read_required_attribute</span><span class="p">(</span>
+                <span class="n">scalar_variable_node</span><span class="p">,</span>
+                <span class="s2">&quot;valueReference&quot;</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">&quot;ScalarVariable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">,</span>
+                <span class="n">path</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">value_reference</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_parse_fmi_uint32</span><span class="p">(</span>
+                <span class="n">value_reference_raw</span><span class="p">,</span>
+                <span class="s2">&quot;valueReference&quot;</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">&quot;ScalarVariable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">,</span>
+                <span class="n">path</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">variable_type</span><span class="p">:</span> <span class="n">FmuVariableType</span>
+            <span class="n">type_node</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span>
+            <span class="n">variable_type</span><span class="p">,</span> <span class="n">type_node</span> <span class="o">=</span> <span class="n">_parse_variable_type</span><span class="p">(</span>
+                <span class="n">scalar_variable_node</span><span class="p">,</span>
+                <span class="n">variable_name</span><span class="p">,</span>
+                <span class="n">fmi_version_family</span><span class="p">,</span>
+                <span class="n">path</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">derivative_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="n">derivative_raw</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">type_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;derivative&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">derivative_raw</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_2_0</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">variable_type</span> <span class="o">==</span> <span class="n">FmuVariableType</span><span class="o">.</span><span class="n">REAL</span><span class="p">:</span>
+                        <span class="n">derivative_index</span> <span class="o">=</span> <span class="n">_parse_fmi_uint32</span><span class="p">(</span>
+                            <span class="n">derivative_raw</span><span class="p">,</span>
+                            <span class="s2">&quot;derivative&quot;</span><span class="p">,</span>
+                            <span class="sa">f</span><span class="s2">&quot;ScalarVariable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">,</span>
+                            <span class="n">path</span><span class="p">,</span>
+                        <span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">&quot;ScalarVariable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> declares &quot;</span>
+                            <span class="s2">&quot;derivative on a non-Real type&quot;</span>
+                        <span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">&quot;ScalarVariable </span><span class="si">{</span><span class="n">variable_name</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> declares &quot;</span>
+                        <span class="s2">&quot;derivative outside FMI 2&quot;</span>
+                    <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">start</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">type_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;start&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_1_0</span><span class="p">:</span>
+                <span class="n">causality_value</span><span class="p">:</span> <span class="nb">str</span>
+                <span class="n">variability_value</span><span class="p">:</span> <span class="nb">str</span>
+                <span class="n">causality_value</span><span class="p">,</span> <span class="n">variability_value</span> <span class="o">=</span> <span class="n">_validate_fmi_one_variable_semantics</span><span class="p">(</span>
+                    <span class="n">scalar_variable_node</span><span class="p">,</span>
+                    <span class="n">variable_name</span><span class="p">,</span>
+                    <span class="n">path</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="n">causality</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">causality_value</span>
+                <span class="n">variability</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">variability_value</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">causality</span> <span class="o">=</span> <span class="n">scalar_variable_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;causality&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="n">variability</span> <span class="o">=</span> <span class="n">scalar_variable_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;variability&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+            <span class="n">variables</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">FmuVariableDescription</span><span class="p">(</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">variable_name</span><span class="p">,</span>
+                    <span class="n">value_reference</span><span class="o">=</span><span class="n">value_reference</span><span class="p">,</span>
+                    <span class="n">variable_type</span><span class="o">=</span><span class="n">variable_type</span><span class="p">,</span>
+                    <span class="n">causality</span><span class="o">=</span><span class="n">causality</span><span class="p">,</span>
+                    <span class="n">variability</span><span class="o">=</span><span class="n">variability</span><span class="p">,</span>
+                    <span class="n">initial</span><span class="o">=</span><span class="n">scalar_variable_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;initial&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+                    <span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span>
+                    <span class="n">derivative_index</span><span class="o">=</span><span class="n">derivative_index</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="n">variable_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">variables</span><span class="p">)</span>
+        <span class="n">variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span>
+        <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">variables</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">derivative_index</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">variable</span><span class="o">.</span><span class="n">derivative_index</span> <span class="o">&lt;=</span> <span class="n">variable_count</span><span class="p">:</span>
+                    <span class="n">state_variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span> <span class="o">=</span> <span class="n">variables</span><span class="p">[</span>
+                        <span class="n">variable</span><span class="o">.</span><span class="n">derivative_index</span> <span class="o">-</span> <span class="mi">1</span>
+                    <span class="p">]</span>
+                    <span class="k">if</span> <span class="n">state_variable</span><span class="o">.</span><span class="n">variable_type</span> <span class="o">==</span> <span class="n">FmuVariableType</span><span class="o">.</span><span class="n">REAL</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">&quot;ScalarVariable </span><span class="si">{</span><span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> derivative index in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> &quot;</span>
+                            <span class="s2">&quot;does not reference a Real variable&quot;</span>
+                        <span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">&quot;ScalarVariable </span><span class="si">{</span><span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> derivative index in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> &quot;</span>
+                        <span class="s2">&quot;is outside the 1-based variable range&quot;</span>
+                    <span class="p">)</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">variables</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_supported_fmi_version</span><span class="p">(</span>
+    <span class="n">root</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span>
+    <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">FmiVersion</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate the declared version before version-specific XML parsing.</span>
+
+<span class="sd">    FMI 1 and FMI 2 use the established scalar-variable parser. FMI 3 is</span>
+<span class="sd">    dispatched to its dedicated model-description parser.</span>
+
+<span class="sd">    :param root: Parsed ``fmiModelDescription`` XML root.</span>
+<span class="sd">    :param path: FMU path used to identify validation failures.</span>
+<span class="sd">    :return: Exact declared version and its canonical FMI family.</span>
+<span class="sd">    :raises ValueError: If the declaration is missing, invalid, or unsupported.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># Preserve the source declaration exactly because it is provenance, while</span>
+    <span class="c1"># the enum family provides the identity used for dispatch.</span>
+    <span class="n">raw_fmi_version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;fmiVersion&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">raw_fmi_version</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">fmi_version_family</span><span class="p">:</span> <span class="n">FmiVersion</span> <span class="o">=</span> <span class="n">parse_declared_fmi_version</span><span class="p">(</span><span class="n">raw_fmi_version</span><span class="p">)</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;Invalid FMI version declaration in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">raw_fmi_version</span><span class="si">!r}</span><span class="s2">&quot;</span>
+            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;modelDescription.xml in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> is missing fmiVersion&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_1_0</span>
+        <span class="ow">or</span> <span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_2_0</span>
+        <span class="ow">or</span> <span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_3_0</span>
+    <span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;FMI </span><span class="si">{</span><span class="n">raw_fmi_version</span><span class="si">}</span><span class="s2"> model-description parsing is not supported&quot;</span>
+        <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">raw_fmi_version</span><span class="p">,</span> <span class="n">fmi_version_family</span>
+
+
+<div class="viewcode-block" id="read_fmu_model_description">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.model_description.read_fmu_model_description">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_fmu_model_description</span><span class="p">(</span>
+    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">inspection_policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmuModelDescription</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse an FMU archive into validated model-description metadata.</span>
+
+<span class="sd">    :param path: FMU archive path or extracted directory.</span>
+<span class="sd">    :param inspection_policy: Optional finite archive-inspection limits.</span>
+<span class="sd">    :return: Parsed FMU metadata.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># Inspect the source without extraction or native-code loading before XML</span>
+    <span class="c1"># parsing. The receipt records exactly which source bytes were observed.</span>
+    <span class="n">inspection_result</span><span class="p">:</span> <span class="n">FmuInspectionResult</span> <span class="o">=</span> <span class="n">inspect_fmu</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">policy</span><span class="o">=</span><span class="n">inspection_policy</span><span class="p">)</span>
+    <span class="n">normalized_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">inspection_result</span><span class="o">.</span><span class="n">receipt</span><span class="o">.</span><span class="n">path</span>
+    <span class="n">xml_bytes</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">inspection_result</span><span class="o">.</span><span class="n">model_description_xml</span>
+    <span class="n">platforms</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">inspection_result</span><span class="o">.</span><span class="n">receipt</span><span class="o">.</span><span class="n">platforms</span>
+
+    <span class="c1"># FMI model descriptions do not require DTD processing. Reject DTD and</span>
+    <span class="c1"># entity declarations before parsing so untrusted XML cannot request entity</span>
+    <span class="c1"># expansion; removing NUL bytes also covers UTF-16/32 ASCII declarations.</span>
+    <span class="n">comparable_xml</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">xml_bytes</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;</span><span class="se">\x00</span><span class="s2">&quot;</span><span class="p">,</span> <span class="sa">b</span><span class="s2">&quot;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+    <span class="k">if</span> <span class="sa">b</span><span class="s2">&quot;&lt;!DOCTYPE&quot;</span> <span class="ow">in</span> <span class="n">comparable_xml</span> <span class="ow">or</span> <span class="sa">b</span><span class="s2">&quot;&lt;!ENTITY&quot;</span> <span class="ow">in</span> <span class="n">comparable_xml</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;DTD and entity declarations are not accepted in </span><span class="si">{</span><span class="n">normalized_path</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># Then the XML is parsed into an element tree to extract each metadata section.</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">root</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">fromstring</span><span class="p">(</span><span class="n">xml_bytes</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">ET</span><span class="o">.</span><span class="n">ParseError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid modelDescription.xml in </span><span class="si">{</span><span class="n">normalized_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+
+    <span class="c1"># Version dispatch precedes every FMI-family-specific structural lookup so</span>
+    <span class="c1"># FMI 1 or FMI 3 can never be partially interpreted as FMI 2.</span>
+    <span class="n">raw_fmi_version</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">fmi_version_family</span><span class="p">:</span> <span class="n">FmiVersion</span>
+    <span class="n">raw_fmi_version</span><span class="p">,</span> <span class="n">fmi_version_family</span> <span class="o">=</span> <span class="n">_parse_supported_fmi_version</span><span class="p">(</span>
+        <span class="n">root</span><span class="p">,</span>
+        <span class="n">normalized_path</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">root</span><span class="o">.</span><span class="n">tag</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;{&quot;</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;XML namespaces are not accepted for FMI </span><span class="si">{</span><span class="n">raw_fmi_version</span><span class="si">}</span><span class="s2"> &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;model descriptions in </span><span class="si">{</span><span class="n">normalized_path</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">root</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;fmiModelDescription&quot;</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;Invalid modelDescription.xml root element in </span><span class="si">{</span><span class="n">normalized_path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">root</span><span class="o">.</span><span class="n">tag</span><span class="si">!r}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_3_0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">parse_fmi3_model_description</span><span class="p">(</span>
+            <span class="n">root</span><span class="o">=</span><span class="n">root</span><span class="p">,</span>
+            <span class="n">path</span><span class="o">=</span><span class="n">normalized_path</span><span class="p">,</span>
+            <span class="n">raw_fmi_version</span><span class="o">=</span><span class="n">raw_fmi_version</span><span class="p">,</span>
+            <span class="n">platforms</span><span class="o">=</span><span class="n">platforms</span><span class="p">,</span>
+            <span class="n">inspection_receipt</span><span class="o">=</span><span class="n">inspection_result</span><span class="o">.</span><span class="n">receipt</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># FMI 1 and FMI 2 schema elements are unqualified. Reject qualified children</span>
+    <span class="c1"># before exact-name parsing so an alternate namespace cannot be ignored</span>
+    <span class="c1"># beside an otherwise valid interface declaration.</span>
+    <span class="n">root_child</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span>
+    <span class="k">for</span> <span class="n">root_child</span> <span class="ow">in</span> <span class="n">root</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">root_child</span><span class="o">.</span><span class="n">tag</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;{&quot;</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;XML namespaces are not accepted for FMI </span><span class="si">{</span><span class="n">raw_fmi_version</span><span class="si">}</span><span class="s2"> &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;elements in </span><span class="si">{</span><span class="n">normalized_path</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_read_required_attribute</span><span class="p">(</span>
+        <span class="n">root</span><span class="p">,</span>
+        <span class="s2">&quot;modelName&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fmiModelDescription&quot;</span><span class="p">,</span>
+        <span class="n">normalized_path</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">guid</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_read_required_attribute</span><span class="p">(</span>
+        <span class="n">root</span><span class="p">,</span>
+        <span class="s2">&quot;guid&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fmiModelDescription&quot;</span><span class="p">,</span>
+        <span class="n">normalized_path</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">number_of_event_indicators_raw</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+        <span class="s2">&quot;numberOfEventIndicators&quot;</span><span class="p">,</span>
+        <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">number_of_event_indicators_raw</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_1_0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;fmiModelDescription in </span><span class="si">{</span><span class="n">normalized_path</span><span class="si">}</span><span class="s2"> is missing required &quot;</span>
+                <span class="s2">&quot;attribute numberOfEventIndicators&quot;</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">number_of_event_indicators</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">number_of_event_indicators</span> <span class="o">=</span> <span class="n">_parse_fmi_uint32</span><span class="p">(</span>
+            <span class="n">number_of_event_indicators_raw</span><span class="p">,</span>
+            <span class="s2">&quot;numberOfEventIndicators&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;fmiModelDescription&quot;</span><span class="p">,</span>
+            <span class="n">normalized_path</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="n">interface_modes</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FmuInterfaceMode</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">model_identifiers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">FmuInterfaceMode</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
+    <span class="n">fmi_one_co_simulation_capabilities</span><span class="p">:</span> <span class="n">FmiOneCoSimulationCapabilities</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">number_of_continuous_states</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_1_0</span><span class="p">:</span>
+        <span class="n">model_identifier</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_read_required_attribute</span><span class="p">(</span>
+            <span class="n">root</span><span class="p">,</span>
+            <span class="s2">&quot;modelIdentifier&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;fmiModelDescription&quot;</span><span class="p">,</span>
+            <span class="n">normalized_path</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">number_of_continuous_states_raw</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_read_required_attribute</span><span class="p">(</span>
+            <span class="n">root</span><span class="p">,</span>
+            <span class="s2">&quot;numberOfContinuousStates&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;fmiModelDescription&quot;</span><span class="p">,</span>
+            <span class="n">normalized_path</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">number_of_continuous_states</span> <span class="o">=</span> <span class="n">_parse_fmi_uint32</span><span class="p">(</span>
+            <span class="n">number_of_continuous_states_raw</span><span class="p">,</span>
+            <span class="s2">&quot;numberOfContinuousStates&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;fmiModelDescription&quot;</span><span class="p">,</span>
+            <span class="n">normalized_path</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="p">(</span>
+            <span class="n">interface_modes</span><span class="p">,</span>
+            <span class="n">model_identifiers</span><span class="p">,</span>
+            <span class="n">fmi_one_co_simulation_capabilities</span><span class="p">,</span>
+        <span class="p">)</span> <span class="o">=</span> <span class="n">_parse_fmi_one_interface_modes</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">model_identifier</span><span class="p">,</span> <span class="n">normalized_path</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">interface_modes</span><span class="p">,</span> <span class="n">model_identifiers</span> <span class="o">=</span> <span class="n">_parse_fmi_two_interface_modes</span><span class="p">(</span>
+            <span class="n">root</span><span class="p">,</span>
+            <span class="n">normalized_path</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="n">variables</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FmuVariableDescription</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">_parse_variables</span><span class="p">(</span>
+        <span class="n">root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">&quot;ModelVariables&quot;</span><span class="p">),</span>
+        <span class="n">fmi_version_family</span><span class="p">,</span>
+        <span class="n">normalized_path</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Finally the metadata container is assembled for the callers.</span>
+    <span class="k">return</span> <span class="n">FmuModelDescription</span><span class="p">(</span>
+        <span class="n">path</span><span class="o">=</span><span class="n">normalized_path</span><span class="p">,</span>
+        <span class="n">fmi_version</span><span class="o">=</span><span class="n">raw_fmi_version</span><span class="p">,</span>
+        <span class="n">fmi_version_family</span><span class="o">=</span><span class="n">fmi_version_family</span><span class="p">,</span>
+        <span class="n">inspection_receipt</span><span class="o">=</span><span class="n">inspection_result</span><span class="o">.</span><span class="n">receipt</span><span class="p">,</span>
+        <span class="n">model_name</span><span class="o">=</span><span class="n">model_name</span><span class="p">,</span>
+        <span class="n">guid</span><span class="o">=</span><span class="n">guid</span><span class="p">,</span>
+        <span class="n">variable_naming_convention</span><span class="o">=</span><span class="n">root</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;variableNamingConvention&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+        <span class="n">number_of_continuous_states</span><span class="o">=</span><span class="n">number_of_continuous_states</span><span class="p">,</span>
+        <span class="n">number_of_event_indicators</span><span class="o">=</span><span class="n">number_of_event_indicators</span><span class="p">,</span>
+        <span class="n">interface_modes</span><span class="o">=</span><span class="n">interface_modes</span><span class="p">,</span>
+        <span class="n">model_identifiers</span><span class="o">=</span><span class="n">model_identifiers</span><span class="p">,</span>
+        <span class="n">platforms</span><span class="o">=</span><span class="n">platforms</span><span class="p">,</span>
+        <span class="n">variables</span><span class="o">=</span><span class="n">variables</span><span class="p">,</span>
+        <span class="n">fmi_one_co_simulation_capabilities</span><span class="o">=</span><span class="n">fmi_one_co_simulation_capabilities</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="list_fmu_variable_names">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.model_description.list_fmu_variable_names">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">list_fmu_variable_names</span><span class="p">(</span>
+    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">inspection_policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the ordered scalar-variable names declared by the FMU.</span>
+
+<span class="sd">    :param path: FMU archive path or extracted directory.</span>
+<span class="sd">    :param inspection_policy: Optional finite archive-inspection limits.</span>
+<span class="sd">    :return: Tuple with the variable names.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">metadata</span><span class="p">:</span> <span class="n">FmuModelDescription</span> <span class="o">=</span> <span class="n">read_fmu_model_description</span><span class="p">(</span>
+        <span class="n">path</span><span class="p">,</span>
+        <span class="n">inspection_policy</span><span class="o">=</span><span class="n">inspection_policy</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">metadata</span><span class="o">.</span><span class="n">get_variable_names</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="select_declared_fmu_interface">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.model_description.select_declared_fmu_interface">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">select_declared_fmu_interface</span><span class="p">(</span>
+    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">preferred_interface</span><span class="p">:</span> <span class="n">FmuInterfaceMode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">inspection_policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmuInterfaceMode</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Select one interface declared in an FMU model description.</span>
+
+<span class="sd">    This metadata helper does not approve runtime execution. Runtime consumers</span>
+<span class="sd">    must use ``FmuImportConfig.resolve_execution_mode``.</span>
+
+<span class="sd">    :param path: FMU archive path or extracted directory.</span>
+<span class="sd">    :param preferred_interface: Preferred FMI interface, when specified.</span>
+<span class="sd">    :param inspection_policy: Optional finite archive-inspection limits.</span>
+<span class="sd">    :return: Interface selected from the model description.</span>
+<span class="sd">    :raises RuntimeError: If the preferred interface is absent or no represented</span>
+<span class="sd">        interface is declared.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">metadata</span><span class="p">:</span> <span class="n">FmuModelDescription</span> <span class="o">=</span> <span class="n">read_fmu_model_description</span><span class="p">(</span>
+        <span class="n">path</span><span class="p">,</span>
+        <span class="n">inspection_policy</span><span class="o">=</span><span class="n">inspection_policy</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">metadata</span><span class="o">.</span><span class="n">select_declared_interface</span><span class="p">(</span><span class="n">preferred_interface</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="choose_fmu_mode">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.model_description.choose_fmu_mode">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">choose_fmu_mode</span><span class="p">(</span>
+    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">preferred_mode</span><span class="p">:</span> <span class="n">FmuInterfaceMode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">inspection_policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmuInterfaceMode</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Call the former metadata-selection API with a deprecation warning.</span>
+
+<span class="sd">    The historical name did not distinguish declared metadata from runtime</span>
+<span class="sd">    approval. New code must use ``select_declared_fmu_interface`` for metadata</span>
+<span class="sd">    or ``FmuImportConfig.resolve_execution_mode`` for execution.</span>
+
+<span class="sd">    :param path: FMU archive path or extracted directory.</span>
+<span class="sd">    :param preferred_mode: Preferred declared FMI interface, when specified.</span>
+<span class="sd">    :param inspection_policy: Optional finite archive-inspection limits.</span>
+<span class="sd">    :return: Interface selected from the model description.</span>
+<span class="sd">    :raises RuntimeError: If the preferred interface is absent or no represented</span>
+<span class="sd">        interface is declared.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+        <span class="s2">&quot;choose_fmu_mode() is deprecated; use select_declared_fmu_interface()&quot;</span><span class="p">,</span>
+        <span class="ne">DeprecationWarning</span><span class="p">,</span>
+        <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">select_declared_fmu_interface</span><span class="p">(</span>
+        <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span>
+        <span class="n">preferred_interface</span><span class="o">=</span><span class="n">preferred_mode</span><span class="p">,</span>
+        <span class="n">inspection_policy</span><span class="o">=</span><span class="n">inspection_policy</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

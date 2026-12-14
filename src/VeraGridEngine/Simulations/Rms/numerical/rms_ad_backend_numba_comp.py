@@ -8,7 +8,7 @@ from typing import List
 
 import numpy as np
 from numba import types
-from scipy.sparse import csc_matrix
+from VeraGridEngine.Utils.Sparse.csc_numba import Csc, csc_from_coo
 
 from VeraGridEngine.Simulations.Rms.numerical.rms_batched_ad import RmsBatchedAd
 from VeraGridEngine.Simulations.Rms.numerical.back_euler_fx import (
@@ -64,7 +64,7 @@ class RmsEquationAdEvaluator:
             equations, variables, parameters, diff_vars, max_rows=batch_size, max_nodes=batch_max_nodes,
             identity_rows=self._state_count, independent_derivatives=True,
         )
-        raw_pattern: csc_matrix = self._backend.matrix
+        raw_pattern: Csc = self._backend.matrix
         if diff_vars:
             n_vars = len(variables)
             variable_positions = {variable.uid: index for index, variable in enumerate(variables)}
@@ -81,9 +81,14 @@ class RmsEquationAdEvaluator:
             raw_columns = np.repeat(np.arange(raw_pattern.shape[1]), np.diff(raw_pattern.indptr))
             row_indices = raw_pattern.indices
             target_columns = column_targets[raw_columns]
-            self._projected = csc_matrix(
-                (np.ones(raw_pattern.nnz), (row_indices, target_columns)),
-                shape=(len(equations), n_vars))
+            self._projected = csc_from_coo(
+                len(equations),
+                n_vars,
+                np.asarray(row_indices, dtype=np.int32),
+                np.asarray(target_columns, dtype=np.int32),
+                np.ones(raw_pattern.nnz, dtype=np.float64),
+                dtype=np.float64,
+            )
             self._projected.data[:] = 0.0
             self._projection_destinations = np.empty(raw_pattern.nnz, dtype=np.int64)
             self._projection_orders = column_orders[raw_columns]
@@ -96,7 +101,7 @@ class RmsEquationAdEvaluator:
             self._projected = raw_pattern
             self._projection_destinations = None
             self._projection_orders = None
-        self._newton: csc_matrix = self._projected.copy()
+        self._newton: Csc = self._projected.copy()
         self._diagonal: np.ndarray = np.empty(self._state_count, dtype=np.int64)
         column: int
         for column in range(self._state_count):
@@ -152,7 +157,7 @@ class RmsEquationAdEvaluator:
 
     def evaluate_jacobian(self, values: np.ndarray, derivatives: np.ndarray,
                           previous_values: np.ndarray, runtime_values: np.ndarray,
-                          constant_values: np.ndarray, h: float) -> csc_matrix:
+                          constant_values: np.ndarray, h: float) -> Csc:
         """Refresh the numeric data of the reusable global CSC Jacobian.
 
         :param values: Current Newton candidate.
@@ -163,7 +168,7 @@ class RmsEquationAdEvaluator:
         :param h: Effective local step.
         :return: Borrowed global Jacobian, overwritten by the next evaluation.
         """
-        raw: csc_matrix = self.evaluate_raw_jacobian(values, derivatives, runtime_values, constant_values, h)
+        raw: Csc = self.evaluate_raw_jacobian(values, derivatives, runtime_values, constant_values, h)
         self._discretize_jacobian(raw.data, raw.indices, self._diagonal, h, self._state_count, self._newton.data)
         return self._newton
 
@@ -182,7 +187,7 @@ class RmsEquationAdEvaluator:
         return self._residual
 
     def evaluate_raw_jacobian(self, values: np.ndarray, derivatives: np.ndarray,
-                              runtime_values: np.ndarray, constant_values: np.ndarray, h: float) -> csc_matrix:
+                              runtime_values: np.ndarray, constant_values: np.ndarray, h: float) -> Csc:
         """Expose raw f/g derivatives without generating a second family of kernels.
 
         :param values: Global candidate.
@@ -202,7 +207,7 @@ class RmsEquationAdEvaluator:
 
     def evaluate_independent_partials(self, values: np.ndarray, derivatives: np.ndarray,
                                       runtime_values: np.ndarray,
-                                      constant_values: np.ndarray) -> csc_matrix:
+                                      constant_values: np.ndarray) -> Csc:
         """Return raw equation partials in ``[x, y, dx]`` column order."""
         self._fill_parameters(runtime_values, constant_values)
         return self._backend.evaluate_jacobian(

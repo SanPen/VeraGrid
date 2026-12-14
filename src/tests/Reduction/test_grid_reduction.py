@@ -21,8 +21,8 @@ def get_linear_flows_ts_with_hvdc(grid: gce.MultiCircuit) -> np.ndarray:
     :param grid: MultiCircuit instance
     :return: (nt, nbr) flows in MW
     """
-    lin_ts = gce.LinearAnalysisTs(grid=grid, distributed_slack=False, compute_multi_contingencies=False)
-    flows = lin_ts.get_flows_ts(P=grid.get_Pbus_prof(apply_active=True))
+    lin_ts = gce.LinearAnalysisTs(grid=grid, scn_idx=0, distributed_slack=False, compute_multi_contingencies=False)
+    flows = lin_ts.get_flows_ts(P=grid.get_Pbus_prof(scn_idx=0, apply_active=True))
 
     if len(grid.hvdc_lines) > 0:
         flows = flows + lin_ts.get_hvdc_flows_ts(Pdc_hvdc_ts=get_hvdc_Pdc_ts(grid))
@@ -127,10 +127,10 @@ def test_ward_reduction():
 
     pf_options = gce.PowerFlowOptions(solver_type=gce.SolverType.Linear)
 
-    pf_res = gce.power_flow(grid=grid, options=pf_options)
+    pf_res = gce.power_flow(grid=grid, options=pf_options, scn_idx=0)
 
     # gce.ward_reduction(grid=grid, reduction_bus_indices=remove_bus_idx, pf_res=pf_res)
-    nc = gce.compile_numerical_circuit_at(circuit=grid, t_idx=None)
+    nc = gce.compile_numerical_circuit_at(circuit=grid, scn_idx=0, t_idx=None)
     lin = gce.LinearAnalysis(nc=nc)
 
     P0 = grid.get_Pbus()
@@ -144,7 +144,7 @@ def test_ward_reduction():
     grid2, logger = ptdf_reduction(grid=grid,
                                    reduction_bus_indices=remove_bus_idx)
 
-    nc2 = gce.compile_numerical_circuit_at(circuit=grid2, t_idx=None)
+    nc2 = gce.compile_numerical_circuit_at(circuit=grid2, scn_idx=0, t_idx=None)
     lin2 = gce.LinearAnalysis(nc=nc2)
 
     # proof that the flows are actually the same
@@ -165,13 +165,13 @@ def test_ptdf_reduction_maps_original_flows_to_reduced_rows() -> None:
     fname: str = os.path.join('data', 'grids', '5bus_linear.veragrid')
     grid: gce.MultiCircuit = gce.open_file(filename=fname)
 
-    nc: gce.NumericalCircuit = gce.compile_numerical_circuit_at(circuit=grid, t_idx=None)
+    nc: gce.NumericalCircuit = gce.compile_numerical_circuit_at(circuit=grid, scn_idx=0, t_idx=None)
     lin: gce.LinearAnalysis = gce.LinearAnalysis(nc=nc)
     original_flows: np.ndarray = lin.get_flows(grid.get_Pbus(apply_active=True))
 
     grid.delete_buses(lst=[grid.buses[1]], delete_associated=True)
 
-    nc2: gce.NumericalCircuit = gce.compile_numerical_circuit_at(circuit=grid, t_idx=None)
+    nc2: gce.NumericalCircuit = gce.compile_numerical_circuit_at(circuit=grid, scn_idx=0, t_idx=None)
     lin2: gce.LinearAnalysis = gce.LinearAnalysis(nc=nc2)
     reduced_order_flows: np.ndarray = get_reduced_branch_flows(original_nc=nc,
                                                                reduced_nc=nc2,
@@ -200,8 +200,8 @@ def test_ptdf_projected_14_reduction():
     for remove_bus_idx in remove_bus_idx_list:
         fname = os.path.join('data', 'grids', 'case14_to_reduce.veragrid')
         grid = gce.open_file(filename=fname)
-        red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=remove_bus_idx)
-        pf_res_reduced = gce.power_flow(grid=red_grid, options=pf_options)
+        red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=remove_bus_idx, scn_idx=0)
+        pf_res_reduced = gce.power_flow(grid=red_grid, options=pf_options, scn_idx=0)
 
         assert pf_res_reduced.converged
 
@@ -230,8 +230,8 @@ def test_ptdf_projected_14_complex_reduction():
         fname = os.path.join('data', 'grids', 'case14_complex_to_reduce.veragrid')
         # fname = os.path.join('src', 'tests', 'data', 'grids', 'case14_complex_to_reduce.veragrid')
         grid = gce.open_file(filename=fname)
-        red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=remove_bus_idx)
-        pf_res_reduced = gce.power_flow(grid=red_grid, options=pf_options)
+        red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=remove_bus_idx, scn_idx=0)
+        pf_res_reduced = gce.power_flow(grid=red_grid, options=pf_options, scn_idx=0)
 
         assert pf_res_reduced.converged
 
@@ -262,8 +262,8 @@ def test_ptdf_projected_14_complex_inactive_reduction():
         fname = os.path.join('data', 'grids', 'case14_to_reduce_inactive.veragrid')
         # fname = os.path.join('src', 'tests', 'data', 'grids', 'case14_to_reduce_inactive.veragrid')
         grid = gce.open_file(filename=fname)
-        red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=remove_bus_idx)
-        pf_res_reduced = gce.power_flow(grid=red_grid, options=pf_options)
+        red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=remove_bus_idx, scn_idx=0)
+        pf_res_reduced = gce.power_flow(grid=red_grid, options=pf_options, scn_idx=0)
 
         assert pf_res_reduced.converged
 
@@ -284,7 +284,7 @@ def test_ptdf_projected():
 
     # Then reduce the network
     bus_to_remove = np.array([1])
-    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, distribute_slack=False)
+    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, scn_idx=0, distribute_slack=False)
     flows_dr_red = gce.LinearAnalysisDriver(grid=red_grid, options=gce.LinearAnalysisOptions(distribute_slack=False))
     flows_dr_red.run()
     flows_branches_red = flows_dr_red.results.Sf
@@ -319,7 +319,7 @@ def test_ptdf_projected_slack_remove():
 
     # Then reduce the network
     bus_to_remove = np.array([0])
-    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, distribute_slack=False)
+    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, scn_idx=0, distribute_slack=False)
     flows_dr_red = gce.LinearAnalysisDriver(grid=red_grid, options=gce.LinearAnalysisOptions(distribute_slack=False))
     flows_dr_red.run()
     flows_branches_red = flows_dr_red.results.Sf
@@ -368,7 +368,7 @@ def test_ptdf_projected_slack_remove_with_load():
 
     # Then reduce the network
     bus_to_remove = np.array([0])
-    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, distribute_slack=False)
+    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, scn_idx=0, distribute_slack=False)
     flows_dr_red = gce.LinearAnalysisDriver(grid=red_grid, options=gce.LinearAnalysisOptions(distribute_slack=False))
     flows_dr_red.run()
     flows_branches_red = flows_dr_red.results.Sf
@@ -404,7 +404,7 @@ def test_reduction_flows():
     pf_options = gce.PowerFlowOptions(solver_type=gce.SolverType.NR)
 
     # Original power flow
-    pf_original_res = gce.power_flow(grid=grid, options=pf_options)
+    pf_original_res = gce.power_flow(grid=grid, options=pf_options, scn_idx=0)
 
     reduction_buses = np.array([10, 13])
 
@@ -414,7 +414,7 @@ def test_reduction_flows():
     red_grid, logger = ward_standard_reduction(grid=grid,
                                                reduction_bus_indices=reduction_buses,
                                                V0=pf_original_res.voltage)
-    pf_reduced_res = gce.power_flow(grid=red_grid, options=pf_options)
+    pf_reduced_res = gce.power_flow(grid=red_grid, options=pf_options, scn_idx=0)
     Vabs_ward = np.array([1.06, 1.045, 1.01, 1.01756835, 1.01944961, 1.07, 1.06120408, 1.09, 1.0553105, 1.05036322, 1.05532085, 1.05064385])
     assert np.allclose(abs(pf_reduced_res.voltage), Vabs_ward, atol=1e-4)
 
@@ -424,7 +424,7 @@ def test_reduction_flows():
     red_grid, logger = di_shi_reduction(grid=grid,
                                         reduction_bus_indices=reduction_buses,
                                         V0=pf_original_res.voltage)
-    pf_reduced_res = gce.power_flow(grid=red_grid, options=pf_options)
+    pf_reduced_res = gce.power_flow(grid=red_grid, options=pf_options, scn_idx=0)
     Vabs_dishi = np.array([1.06, 1.045, 1.01, 1.01767086, 1.01951387, 1.07, 1.06151954, 1.09, 1.05593173, 1.05098464, 1.05518856, 1.05038172])
     assert np.allclose(abs(pf_reduced_res.voltage), Vabs_dishi, atol=1e-4)
 
@@ -433,7 +433,7 @@ def test_reduction_flows():
     grid = gce.open_file(filename=fname)
     red_grid, logger = ptdf_reduction(grid=grid,
                                         reduction_bus_indices=reduction_buses)
-    pf_reduced_res = gce.power_flow(grid=red_grid, options=pf_options)
+    pf_reduced_res = gce.power_flow(grid=red_grid, options=pf_options, scn_idx=0)
     Vabs_ptdf = np.array([1.06, 1.045, 1.01, 1.01681086, 1.01909534, 1.07, 1.05882555, 1.09, 1.05065242, 1.04419659, 1.05618558, 1.05230889])
     assert np.allclose(abs(pf_reduced_res.voltage), Vabs_ptdf, atol=1e-4)
 
@@ -466,7 +466,7 @@ def test_ptdf_projected_balances():
 
     # Then reduce the network
     bus_to_remove = np.array([6, 8])
-    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, distribute_slack=False)
+    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, scn_idx=0, distribute_slack=False)
     flows_dr_red = gce.LinearAnalysisDriver(grid=red_grid, options=gce.LinearAnalysisOptions(distribute_slack=False))
     flows_dr_red.run()
     flows_branches_red = flows_dr_red.results.Sf
@@ -517,7 +517,7 @@ def test_ptdf_projected_antena():
 
     # Then reduce the network
     bus_to_remove = np.array([1])
-    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, distribute_slack=False)
+    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, scn_idx=0, distribute_slack=False)
     flows_dr_red = gce.LinearAnalysisDriver(grid=red_grid, options=gce.LinearAnalysisOptions(distribute_slack=False))
     flows_dr_red.run()
     flows_branches_red = flows_dr_red.results.Sf
@@ -571,7 +571,7 @@ def _internal_flow_error_after_reduction(fname: str, remove: list, slack_bus: in
     dr.run()
     f0 = dr.results.Sf[int_idx]
 
-    red, _ = ptdf_reduction_projected(grid=grid, reduction_bus_indices=np.array(remove),
+    red, _ = ptdf_reduction_projected(grid=grid, reduction_bus_indices=np.array(remove), scn_idx=0,
                                       distribute_slack=distribute_slack)
     dr2 = gce.LinearAnalysisDriver(grid=red, options=gce.LinearAnalysisOptions(distribute_slack=distribute_slack))
     dr2.run()
@@ -636,7 +636,7 @@ def test_ptdf_projected_gb():
     # Determine internal branches before reduction
     external, boundary, internal, boundary_branches, internal_branches = grid.get_reduction_sets(reduction_bus_indices=bus_to_remove)
 
-    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, distribute_slack=False)
+    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, scn_idx=0, distribute_slack=False)
     flows_dr_red = gce.LinearAnalysisDriver(grid=red_grid, options=gce.LinearAnalysisOptions(distribute_slack=False))
     flows_dr_red.run()
     flows_branches_red = flows_dr_red.results.Sf
@@ -670,8 +670,8 @@ def test_ptdf_projected_ts():
     grid = gce.open_file(filename=fname)
 
     # First run time series linear analysis
-    lin_ts = gce.LinearAnalysisTs(grid=grid, distributed_slack=False)
-    P_orig = grid.get_Pbus_prof()
+    lin_ts = gce.LinearAnalysisTs(grid=grid, scn_idx=0, distributed_slack=False)
+    P_orig = grid.get_Pbus_prof(scn_idx=0)
     Flows_orig = lin_ts.get_flows_ts(P=P_orig)
 
     # Then reduce the network
@@ -680,11 +680,11 @@ def test_ptdf_projected_ts():
     # Get internal branches before reduction to compare later
     external, boundary, internal, boundary_branches, internal_branches = grid.get_reduction_sets(reduction_bus_indices=bus_to_remove)
     
-    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, distribute_slack=False)
+    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, scn_idx=0, distribute_slack=False)
     
     # Run time series linear analysis on reduced grid
-    lin_ts_red = gce.LinearAnalysisTs(grid=red_grid, distributed_slack=False)
-    P_red = red_grid.get_Pbus_prof()
+    lin_ts_red = gce.LinearAnalysisTs(grid=red_grid, scn_idx=0, distributed_slack=False)
+    P_red = red_grid.get_Pbus_prof(scn_idx=0)
     Flows_red = lin_ts_red.get_flows_ts(P=P_red)
 
     # Compare flows on internal branches
@@ -711,8 +711,8 @@ def test_ptdf_projected_ts_gb_full():
     grid = gce.open_file(filename=fname)
 
     # First run time series linear analysis
-    lin_ts = gce.LinearAnalysisTs(grid=grid, distributed_slack=False)
-    P_orig = grid.get_Pbus_prof()
+    lin_ts = gce.LinearAnalysisTs(grid=grid, scn_idx=0, distributed_slack=False)
+    P_orig = grid.get_Pbus_prof(scn_idx=0)
     Flows_orig = lin_ts.get_flows_ts(P=P_orig)
 
     # Then reduce the network
@@ -728,11 +728,11 @@ def test_ptdf_projected_ts_gb_full():
     # Get internal branches before reduction to compare later
     external, boundary, internal, boundary_branches, internal_branches = grid.get_reduction_sets(reduction_bus_indices=bus_to_remove)
     
-    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, distribute_slack=False)
+    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, scn_idx=0, distribute_slack=False)
     
     # Run time series linear analysis on reduced grid
-    lin_ts_red = gce.LinearAnalysisTs(grid=red_grid, distributed_slack=False)
-    P_red = red_grid.get_Pbus_prof()
+    lin_ts_red = gce.LinearAnalysisTs(grid=red_grid, scn_idx=0, distributed_slack=False)
+    P_red = red_grid.get_Pbus_prof(scn_idx=0)
     Flows_red = lin_ts_red.get_flows_ts(P=P_red)
 
     # Compare flows on internal branches
@@ -783,8 +783,8 @@ def test_ptdf_projected_ts_gb_selected_middle_steps():
     assert selected_time_indices[-1] < n_times - 1
     
     # First run time series linear analysis for selected time steps only
-    lin_ts = gce.LinearAnalysisTs(grid=grid, distributed_slack=False, time_indices=selected_time_indices)
-    P_orig_full = grid.get_Pbus_prof()
+    lin_ts = gce.LinearAnalysisTs(grid=grid, scn_idx=0, distributed_slack=False, time_indices=selected_time_indices)
+    P_orig_full = grid.get_Pbus_prof(scn_idx=0)
     P_orig = P_orig_full[selected_time_indices, :]  # Select only the time steps we're testing
     Flows_orig = lin_ts.get_flows_ts(P=P_orig)
 
@@ -801,11 +801,11 @@ def test_ptdf_projected_ts_gb_selected_middle_steps():
     # Get internal branches before reduction to compare later
     external, boundary, internal, boundary_branches, internal_branches = grid.get_reduction_sets(reduction_bus_indices=bus_to_remove)
     
-    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, distribute_slack=False)
+    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, scn_idx=0, distribute_slack=False)
     
     # Run time series linear analysis on reduced grid for the same selected time steps
-    lin_ts_red = gce.LinearAnalysisTs(grid=red_grid, distributed_slack=False, time_indices=selected_time_indices)
-    P_red_full = red_grid.get_Pbus_prof()
+    lin_ts_red = gce.LinearAnalysisTs(grid=red_grid, scn_idx=0, distributed_slack=False, time_indices=selected_time_indices)
+    P_red_full = red_grid.get_Pbus_prof(scn_idx=0)
     P_red = P_red_full[selected_time_indices, :]  # Select only the time steps we're testing
     Flows_red = lin_ts_red.get_flows_ts(P=P_red)
 
@@ -843,8 +843,8 @@ def test_ptdf_projected_ts_slack_remove():
     grid = gce.open_file(filename=fname)
 
     # First run time series linear analysis
-    lin_ts = gce.LinearAnalysisTs(grid=grid, distributed_slack=False)
-    P_orig = grid.get_Pbus_prof()
+    lin_ts = gce.LinearAnalysisTs(grid=grid, scn_idx=0, distributed_slack=False)
+    P_orig = grid.get_Pbus_prof(scn_idx=0)
     Flows_orig = lin_ts.get_flows_ts(P=P_orig)
 
     # Then reduce the network
@@ -853,11 +853,11 @@ def test_ptdf_projected_ts_slack_remove():
     # Get internal branches before reduction to compare later
     external, boundary, internal, boundary_branches, internal_branches = grid.get_reduction_sets(reduction_bus_indices=bus_to_remove)
     
-    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, distribute_slack=False)
+    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, scn_idx=0, distribute_slack=False)
     
     # Run time series linear analysis on reduced grid
-    lin_ts_red = gce.LinearAnalysisTs(grid=red_grid, distributed_slack=False)
-    P_red = red_grid.get_Pbus_prof()
+    lin_ts_red = gce.LinearAnalysisTs(grid=red_grid, scn_idx=0, distributed_slack=False)
+    P_red = red_grid.get_Pbus_prof(scn_idx=0)
     Flows_red = lin_ts_red.get_flows_ts(P=P_red)
 
     # Compare flows on internal branches
@@ -882,8 +882,8 @@ def test_ptdf_projected_ts_simple_ree():
     grid = gce.open_file(filename=fname)
 
     # First run time series linear analysis
-    lin_ts = gce.LinearAnalysisTs(grid=grid, distributed_slack=False)
-    P_orig = grid.get_Pbus_prof()
+    lin_ts = gce.LinearAnalysisTs(grid=grid, scn_idx=0, distributed_slack=False)
+    P_orig = grid.get_Pbus_prof(scn_idx=0)
     Flows_orig = lin_ts.get_flows_ts(P=P_orig)
 
     # Then reduce the network
@@ -892,11 +892,11 @@ def test_ptdf_projected_ts_simple_ree():
     # Get internal branches before reduction to compare later
     external, boundary, internal, boundary_branches, internal_branches = grid.get_reduction_sets(reduction_bus_indices=bus_to_remove)
     
-    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, distribute_slack=False)
+    red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove, scn_idx=0, distribute_slack=False)
     
     # Run time series linear analysis on reduced grid
-    lin_ts_red = gce.LinearAnalysisTs(grid=red_grid, distributed_slack=False)
-    P_red = red_grid.get_Pbus_prof()
+    lin_ts_red = gce.LinearAnalysisTs(grid=red_grid, scn_idx=0, distributed_slack=False)
+    P_red = red_grid.get_Pbus_prof(scn_idx=0)
     Flows_red = lin_ts_red.get_flows_ts(P=P_red)
 
     # Compare flows on internal branches
@@ -919,8 +919,8 @@ def test_grid_reduction_with_multiple_islands_after():
     grid = gce.open_file(filename=fname)
 
     # First run time series linear analysis
-    lin_ts = gce.LinearAnalysisTs(grid=grid, distributed_slack=False)
-    P_orig = grid.get_Pbus_prof()
+    lin_ts = gce.LinearAnalysisTs(grid=grid, scn_idx=0, distributed_slack=False)
+    P_orig = grid.get_Pbus_prof(scn_idx=0)
     Flows_orig = lin_ts.get_flows_ts(P=P_orig)
 
     # Then reduce the network
@@ -933,11 +933,12 @@ def test_grid_reduction_with_multiple_islands_after():
 
     red_grid, logger = ptdf_reduction_projected(grid=grid,
                                                 reduction_bus_indices=bus_to_remove,
+                                                scn_idx=0,
                                                 distribute_slack=False)
 
     # Run time series linear analysis on reduced grid
-    lin_ts_red = gce.LinearAnalysisTs(grid=red_grid, distributed_slack=False)
-    P_red = red_grid.get_Pbus_prof()
+    lin_ts_red = gce.LinearAnalysisTs(grid=red_grid, scn_idx=0, distributed_slack=False)
+    P_red = red_grid.get_Pbus_prof(scn_idx=0)
     Flows_red = lin_ts_red.get_flows_ts(P=P_red)
 
     # Compare flows on internal branches
@@ -971,8 +972,8 @@ def test_grid_reduction_with_multiple_islands_before():
     grid_ = gce.open_file(filename=fname)
 
     # First run time series linear analysis
-    lin_ts = gce.LinearAnalysisTs(grid=grid_, distributed_slack=False)
-    P_orig = grid_.get_Pbus_prof()
+    lin_ts = gce.LinearAnalysisTs(grid=grid_, scn_idx=0, distributed_slack=False)
+    P_orig = grid_.get_Pbus_prof(scn_idx=0)
     Flows_orig = lin_ts.get_flows_ts(P=P_orig)
 
     # Then reduce the network
@@ -990,11 +991,12 @@ def test_grid_reduction_with_multiple_islands_before():
 
     red_grid, logger = ptdf_reduction_projected(grid=grid_,
                                                 reduction_bus_indices=bus_to_remove,
+                                                scn_idx=0,
                                                 distribute_slack=False)
 
     # Run time series linear analysis on reduced grid
-    lin_ts_red = gce.LinearAnalysisTs(grid=red_grid, distributed_slack=False)
-    P_red = red_grid.get_Pbus_prof()
+    lin_ts_red = gce.LinearAnalysisTs(grid=red_grid, scn_idx=0, distributed_slack=False)
+    P_red = red_grid.get_Pbus_prof(scn_idx=0)
     Flows_red = lin_ts_red.get_flows_ts(P=P_red)
 
     # Compare flows on internal branches
@@ -1040,14 +1042,15 @@ def test_compact_devices_reduces_device_count():
         grid_no_compact.get_reduction_sets(reduction_bus_indices=bus_to_remove)
 
     # Run linear analysis on original grid
-    lin_ts_orig = gce.LinearAnalysisTs(grid=grid_no_compact, distributed_slack=False)
-    P_orig = grid_no_compact.get_Pbus_prof()
+    lin_ts_orig = gce.LinearAnalysisTs(grid=grid_no_compact, scn_idx=0, distributed_slack=False)
+    P_orig = grid_no_compact.get_Pbus_prof(scn_idx=0)
     Flows_orig = lin_ts_orig.get_flows_ts(P=P_orig)
 
     # Reduce without compaction
     red_grid_no_compact, _ = ptdf_reduction_projected(
         grid=grid_no_compact,
         reduction_bus_indices=bus_to_remove,
+        scn_idx=0,
         distribute_slack=False,
         compact_devices=False
     )
@@ -1062,6 +1065,7 @@ def test_compact_devices_reduces_device_count():
     red_grid_compact, _ = ptdf_reduction_projected(
         grid=grid_compact,
         reduction_bus_indices=bus_to_remove,
+        scn_idx=0,
         distribute_slack=False,
         compact_devices=True
     )
@@ -1082,12 +1086,12 @@ def test_compact_devices_reduces_device_count():
         f"gens {n_gens_compact} vs {n_gens_no_compact}"
 
     # ---- Verify power flows are unchanged ----
-    lin_ts_compact = gce.LinearAnalysisTs(grid=red_grid_compact, distributed_slack=False)
-    P_compact = red_grid_compact.get_Pbus_prof()
+    lin_ts_compact = gce.LinearAnalysisTs(grid=red_grid_compact, scn_idx=0, distributed_slack=False)
+    P_compact = red_grid_compact.get_Pbus_prof(scn_idx=0)
     Flows_compact = lin_ts_compact.get_flows_ts(P=P_compact)
 
-    lin_ts_no_compact = gce.LinearAnalysisTs(grid=red_grid_no_compact, distributed_slack=False)
-    P_no_compact = red_grid_no_compact.get_Pbus_prof()
+    lin_ts_no_compact = gce.LinearAnalysisTs(grid=red_grid_no_compact, scn_idx=0, distributed_slack=False)
+    P_no_compact = red_grid_no_compact.get_Pbus_prof(scn_idx=0)
     Flows_no_compact = lin_ts_no_compact.get_flows_ts(P=P_no_compact)
 
     # Both should match original flows on internal branches
@@ -1159,6 +1163,7 @@ def test_ptdf_projected_ts_hvdc():
     _, _, _, _, internal_branches = grid.get_reduction_sets(reduction_bus_indices=bus_to_remove)
 
     red_grid, logger = ptdf_reduction_projected(grid=grid, reduction_bus_indices=bus_to_remove,
+                                                scn_idx=0,
                                                 distribute_slack=False)
 
     flows_red = get_linear_flows_ts_with_hvdc(red_grid)
@@ -1198,6 +1203,7 @@ def ptdf_projected_large_real_syst_snapshot():
     red_grid_no_compact, _ = ptdf_reduction_projected(
         grid=grid_no_compact,
         reduction_bus_indices=bus_to_remove,
+        scn_idx=0,
         distribute_slack=False,
         compact_devices=False
     )
@@ -1209,6 +1215,7 @@ def ptdf_projected_large_real_syst_snapshot():
     red_grid_compact, _ = ptdf_reduction_projected(
         grid=grid_compact,
         reduction_bus_indices=bus_to_remove,
+        scn_idx=0,
         distribute_slack=False,
         compact_devices=True
     )
@@ -1273,6 +1280,7 @@ def ptdf_projected_large_real_syst_time_series():
     red_grid_no_compact, _ = ptdf_reduction_projected(
         grid=grid_no_compact,
         reduction_bus_indices=bus_to_remove,
+        scn_idx=0,
         distribute_slack=False,
         compact_devices=False
     )
@@ -1284,6 +1292,7 @@ def ptdf_projected_large_real_syst_time_series():
     red_grid_compact, _ = ptdf_reduction_projected(
         grid=grid_compact,
         reduction_bus_indices=bus_to_remove,
+        scn_idx=0,
         distribute_slack=False,
         compact_devices=True
     )

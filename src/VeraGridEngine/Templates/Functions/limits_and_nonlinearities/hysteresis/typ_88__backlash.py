@@ -91,8 +91,8 @@ def build_typ_88__backlash_template(vf: VarFactory, name: str | None = None) -> 
     initial_equations[Backlash_x] = yo
     differential_initial_equations: dict[Var, Expr | Const] = dict()
     procedural_logic_entries: list[object] = list()
-    procedural_logic_entries.append(sampled_value(output=Backlash_proc_select_0, source=(sym.heaviside((((-Backlash_db) - (yi - Backlash_x)) + 1e-06)) * sym.heaviside(((Backlash_db - 0.0) - 1e-06)))))
-    procedural_logic_entries.append(sampled_value(output=Backlash_proc_select_1, source=(sym.heaviside((((yi - Backlash_x) - Backlash_db) + 1e-06)) * sym.heaviside(((Backlash_db - 0.0) - 1e-06)))))
+    procedural_logic_entries.append(sampled_value(output=Backlash_proc_select_0, source=((1.0 - sym.heaviside(yi - Backlash_x - (-Backlash_db))) * sym.heaviside(Backlash_db - 0.0))))
+    procedural_logic_entries.append(sampled_value(output=Backlash_proc_select_1, source=((1.0 - sym.heaviside(Backlash_db - (yi - Backlash_x))) * sym.heaviside(Backlash_db - 0.0))))
     procedural_logic_entries.append(selfix(sym.Comparison(lhs=Backlash_db, op=sym.CmpOp.LE, rhs=0.0), output=Backlash_proc_selfix_2))
 
     # Assemble the final block from the explicit typed collections above.

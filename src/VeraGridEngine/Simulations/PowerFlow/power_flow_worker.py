@@ -18,7 +18,7 @@ from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.newton_raphson_fx imp
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.common_functions import (
     compute_asynchronous_generator_q,
     split_bus_quantity,
-    split_reactive_power_between_generators_and_batteries,
+    split_reactive_power_between_voltage_controllers,
     split_slack_bus_quantity_between_generators_and_batteries
 )
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.powell_fx import powell_fx
@@ -30,6 +30,7 @@ from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_a
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls import compute_slack_distribution
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.static_generator_droop import StaticGeneratorDroop
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.shunt_droop import ShuntDroop
+from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.common_functions import build_remote_voltage_sharing
 from VeraGridEngine.Devices.Substation.bus import Bus
 from VeraGridEngine.Devices.Aggregation.area import Area
 from VeraGridEngine.Devices.Branches.switch import Switch
@@ -38,6 +39,7 @@ from VeraGridEngine.basic_structures import CxVec, Vec
 
 if TYPE_CHECKING:  # Only imports the below statements during type checking
     from VeraGridEngine.Compilers.circuit_to_data import VALID_OPF_RESULTS
+    from VeraGridEngine.DataStructures.investments_modifiers import InvestmentsModifiers
 
 
 def _get_generator_q_for_split(nc: NumericalCircuit, V: CxVec) -> Vec:
@@ -63,6 +65,71 @@ def _get_generator_q_for_split(nc: NumericalCircuit, V: CxVec) -> Vec:
             q0_gen[gen_idx] = q_async[gen_idx]
 
     return q0_gen
+
+
+def _split_controller_reactive_power(nc: NumericalCircuit, results: PowerFlowResults, qfixed_bus: Vec,
+                                     q0_gen: Vec, vm_abs: Vec, slack_bus_mask: np.ndarray,
+                                     enforce_q_limits: bool) -> None:
+    """Share the solved free bus Q between all voltage controllers and report each device's part.
+
+    A shunt in continuous voltage control turns its bus into a PV bus exactly like a generator does, so it takes
+    part in the split with its susceptance range evaluated at the solved voltage. Its initial susceptance is already
+    part of ``qfixed_bus`` through ``b_fixed``, so its share is added to the susceptance Q already stored in
+    ``results.shunt_q``. Shunts on reference buses are left out: the reference residual is assigned afterwards by
+    the slack split.
+
+    :param nc: Numerical circuit of the solved power flow.
+    :param results: Power flow results; ``gen_q``, ``battery_q`` and ``shunt_q`` are updated.
+    :param qfixed_bus: Fixed (non-controller) reactive power per bus in MVAr.
+    :param q0_gen: Generator reactive power set points used by non-controlling generators in MVAr.
+    :param vm_abs: Solved voltage magnitudes.
+    :param slack_bus_mask: True for reference buses.
+    :param enforce_q_limits: Whether the allocation respects the controller limits.
+    :return: None.
+    """
+    # Select the shunts that control voltage like a generator does (FACTS shunts keep their solved Q,
+    # already counted as fixed). For a continuous shunt qmin = -Bmax and
+    # qmax = -Bmin, so its injected-Q range at the solved voltage is [-qmax, -qmin] * Vm^2.
+    shunt_indices: np.ndarray = np.flatnonzero(
+        nc.shunt_data.active
+        & (nc.shunt_data.control_mode_int == ShuntControlMode.Continuous.idx())
+        & ~(nc.shunt_data.is_statcom | nc.shunt_data.is_svc | nc.shunt_data.is_synchronous_compensator)
+        & ~slack_bus_mask[nc.shunt_data.bus_idx])
+    shunt_bus: np.ndarray = nc.shunt_data.bus_idx[shunt_indices]
+    shunt_vm2: Vec = vm_abs[shunt_bus] ** 2
+
+    shunt_q_injected: Vec
+    results.gen_q, results.battery_q, shunt_q_injected = split_reactive_power_between_voltage_controllers(
+        Qbus=results.Sbus.imag,
+        Qfixed_bus=qfixed_bus,
+        gen_bus_idx=nc.generator_data.bus_idx,
+        Qmin_gen=nc.generator_data.qmin,
+        Qmax_gen=nc.generator_data.qmax,
+        gen_status=nc.generator_data.active,
+        control_mode_int_gen=nc.generator_data.control_mode_int,
+        Q0_gen=q0_gen,
+        Vset_gen=nc.generator_data.v,
+        k_droop_gen=nc.generator_data.k_droop,
+        dead_band_gen=nc.generator_data.dead_band,
+        batt_bus_idx=nc.battery_data.bus_idx,
+        Qmin_batt=nc.battery_data.qmin,
+        Qmax_batt=nc.battery_data.qmax,
+        batt_status=nc.battery_data.active,
+        control_mode_int_batt=nc.battery_data.control_mode_int,
+        Q0_batt=nc.battery_data.q,
+        shunt_bus_idx=shunt_bus,
+        Qmin_sh=-nc.shunt_data.qmax[shunt_indices] * shunt_vm2,
+        Qmax_sh=-nc.shunt_data.qmin[shunt_indices] * shunt_vm2,
+        shunt_status=np.ones(len(shunt_indices), dtype=bool),
+        Vset_sh=nc.shunt_data.vset[shunt_indices],
+        v_ctrl_val_gen=GeneratorControlMode.V.idx(),
+        qv_droop_val_gen=GeneratorControlMode.QVDroop.idx(),
+        Vm=vm_abs,
+        enforce_q_limits=enforce_q_limits,
+        atol=1e-12,
+    )
+    # shunt_q uses the consumption convention, so the injected share is subtracted.
+    results.shunt_q[shunt_indices] -= shunt_q_injected
 
 
 def voltage_guess_is_usable(V: CxVec) -> bool:
@@ -132,13 +199,13 @@ def __solve_island_complete_support(nc: NumericalCircuit,
                                            It=np.zeros(nc.nbr, dtype=complex),
                                            loading=np.zeros(nc.nbr, dtype=complex),
                                            losses=np.zeros(nc.nbr, dtype=complex),
-                                           Pfp_vsc=np.zeros(nc.nvsc, dtype=float),
-                                           Pfn_vsc=np.zeros(nc.nvsc, dtype=float),
-                                           St_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                           If_vsc=np.zeros(nc.nvsc, dtype=float),
-                                           It_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                           losses_vsc=np.zeros(nc.nvsc, dtype=float),
-                                           loading_vsc=np.zeros(nc.nvsc, dtype=float),
+                                           Pfp_vsc=np.zeros(nc.nconv, dtype=float),
+                                           Pfn_vsc=np.zeros(nc.nconv, dtype=float),
+                                           St_vsc=np.zeros(nc.nconv, dtype=complex),
+                                           If_vsc=np.zeros(nc.nconv, dtype=float),
+                                           It_vsc=np.zeros(nc.nconv, dtype=complex),
+                                           losses_vsc=np.zeros(nc.nconv, dtype=float),
+                                           loading_vsc=np.zeros(nc.nconv, dtype=float),
                                            Sf_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                            St_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                            losses_hvdc=np.zeros(nc.nhvdc, dtype=complex),
@@ -149,8 +216,8 @@ def __solve_island_complete_support(nc: NumericalCircuit,
                                            elapsed=0)
 
         # method, converged: bool, error: float, elapsed: float, iterations: int
-        report.add(method=SolverType.NoSolver, converged=True, error=0.0, elapsed=0.0, iterations=0)
-        logger.add_error('Not solving power flow because there is no slack bus')
+        report.add(method=SolverType.NoSolver, converged=False, error=1e200, elapsed=0.0, iterations=0)
+        logger.add_error('Not solving power flow because the island has no slack or no non-slack bus')
         return solution, report
 
     else:
@@ -172,13 +239,13 @@ def __solve_island_complete_support(nc: NumericalCircuit,
                                                  It=np.zeros(nc.nbr, dtype=complex),
                                                  loading=np.zeros(nc.nbr, dtype=complex),
                                                  losses=np.zeros(nc.nbr, dtype=complex),
-                                                 Pfp_vsc=np.zeros(nc.nvsc, dtype=float),
-                                                 Pfn_vsc=np.zeros(nc.nvsc, dtype=float),
-                                                 St_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                                 If_vsc=np.zeros(nc.nvsc, dtype=float),
-                                                 It_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                                 losses_vsc=np.zeros(nc.nvsc, dtype=float),
-                                                 loading_vsc=np.zeros(nc.nvsc, dtype=float),
+                                                 Pfp_vsc=np.zeros(nc.nconv, dtype=float),
+                                                 Pfn_vsc=np.zeros(nc.nconv, dtype=float),
+                                                 St_vsc=np.zeros(nc.nconv, dtype=complex),
+                                                 If_vsc=np.zeros(nc.nconv, dtype=float),
+                                                 It_vsc=np.zeros(nc.nconv, dtype=complex),
+                                                 losses_vsc=np.zeros(nc.nconv, dtype=float),
+                                                 loading_vsc=np.zeros(nc.nconv, dtype=float),
                                                  Sf_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                                  St_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                                  losses_hvdc=np.zeros(nc.nhvdc, dtype=complex),
@@ -410,13 +477,13 @@ def __solve_island_limited_support(island: NumericalCircuit,
                                            It=np.zeros(island.nbr, dtype=complex),
                                            loading=np.zeros(island.nbr, dtype=complex),
                                            losses=np.zeros(island.nbr, dtype=complex),
-                                           Pfp_vsc=np.zeros(island.nvsc, dtype=float),
-                                           Pfn_vsc=np.zeros(island.nvsc, dtype=float),
-                                           St_vsc=np.zeros(island.nvsc, dtype=complex),
-                                           If_vsc=np.zeros(island.nvsc, dtype=float),
-                                           It_vsc=np.zeros(island.nvsc, dtype=complex),
-                                           losses_vsc=np.zeros(island.nvsc, dtype=float),
-                                           loading_vsc=np.zeros(island.nvsc, dtype=float),
+                                           Pfp_vsc=np.zeros(island.nconv, dtype=float),
+                                           Pfn_vsc=np.zeros(island.nconv, dtype=float),
+                                           St_vsc=np.zeros(island.nconv, dtype=complex),
+                                           If_vsc=np.zeros(island.nconv, dtype=float),
+                                           It_vsc=np.zeros(island.nconv, dtype=complex),
+                                           losses_vsc=np.zeros(island.nconv, dtype=float),
+                                           loading_vsc=np.zeros(island.nconv, dtype=float),
                                            Sf_hvdc=np.zeros(island.nhvdc, dtype=complex),
                                            St_hvdc=np.zeros(island.nhvdc, dtype=complex),
                                            losses_hvdc=np.zeros(island.nhvdc, dtype=complex),
@@ -427,8 +494,8 @@ def __solve_island_limited_support(island: NumericalCircuit,
                                            elapsed=0)
 
         # method, converged: bool, error: float, elapsed: float, iterations: int
-        report.add(method=SolverType.NoSolver, converged=True, error=0.0, elapsed=0.0, iterations=0)
-        logger.add_error('Not solving power flow because there is no slack bus')
+        report.add(method=SolverType.NoSolver, converged=False, error=1e200, elapsed=0.0, iterations=0)
+        logger.add_error('Not solving power flow because the island has no slack or no non-slack bus')
         return solution, report
 
     else:
@@ -452,13 +519,13 @@ def __solve_island_limited_support(island: NumericalCircuit,
                                                  It=np.zeros(island.nbr, dtype=complex),
                                                  loading=np.zeros(island.nbr, dtype=complex),
                                                  losses=np.zeros(island.nbr, dtype=complex),
-                                                 Pfp_vsc=np.zeros(island.nvsc, dtype=float),
-                                                 Pfn_vsc=np.zeros(island.nvsc, dtype=float),
-                                                 St_vsc=np.zeros(island.nvsc, dtype=complex),
-                                                 If_vsc=np.zeros(island.nvsc, dtype=float),
-                                                 It_vsc=np.zeros(island.nvsc, dtype=complex),
-                                                 losses_vsc=np.zeros(island.nvsc, dtype=float),
-                                                 loading_vsc=np.zeros(island.nvsc, dtype=float),
+                                                 Pfp_vsc=np.zeros(island.nconv, dtype=float),
+                                                 Pfn_vsc=np.zeros(island.nconv, dtype=float),
+                                                 St_vsc=np.zeros(island.nconv, dtype=complex),
+                                                 If_vsc=np.zeros(island.nconv, dtype=float),
+                                                 It_vsc=np.zeros(island.nconv, dtype=complex),
+                                                 losses_vsc=np.zeros(island.nconv, dtype=float),
+                                                 loading_vsc=np.zeros(island.nconv, dtype=float),
                                                  Sf_hvdc=np.zeros(island.nhvdc, dtype=complex),
                                                  St_hvdc=np.zeros(island.nhvdc, dtype=complex),
                                                  losses_hvdc=np.zeros(island.nhvdc, dtype=complex),
@@ -533,7 +600,8 @@ def __solve_island_limited_support(island: NumericalCircuit,
                                           pv=indices.pv)
 
                 if options.distributed_slack:
-                    ok, delta = compute_slack_distribution(Scalc=solution.Scalc,
+                    slack_imbalance_pu: CxVec = (solution.Scalc / island.Sbase) - Sbase_plus_hvdc
+                    ok, delta = compute_slack_distribution(Scalc=slack_imbalance_pu,
                                                            vd=indices.vd,
                                                            bus_installed_power=island.bus_data.installed_power)
                     if ok:
@@ -572,7 +640,8 @@ def __solve_island_limited_support(island: NumericalCircuit,
                                       vd=indices.vd,
                                       logger=logger)
                 if options.distributed_slack:
-                    ok, delta = compute_slack_distribution(Scalc=solution.Scalc,
+                    slack_imbalance_pu: CxVec = -(solution.Scalc / island.Sbase) - Sbase_plus_hvdc
+                    ok, delta = compute_slack_distribution(Scalc=slack_imbalance_pu,
                                                            vd=indices.vd,
                                                            bus_installed_power=island.bus_data.installed_power)
                     if ok:
@@ -812,14 +881,15 @@ def __multi_island_pf_nc_complete_support(nc: NumericalCircuit,
         n=nc.nbus,
         m=nc.nbr,
         n_hvdc=nc.nhvdc,
-        n_vsc=nc.nvsc,
+        n_vsc=nc.nconv,
         n_gen=nc.ngen,
         n_batt=nc.nbatt,
         n_sh=nc.nshunt,
         bus_names=nc.bus_data.names,
         branch_names=nc.passive_branch_data.names,
         hvdc_names=nc.hvdc_data.names,
-        vsc_names=nc.vsc_data.names,
+        vsc_names=nc.converter_data.names,
+        converter_is_lcc=(nc.converter_data.lcc_mode != 0).astype(int),
         gen_names=nc.generator_data.names,
         batt_names=nc.battery_data.names,
         sh_names=nc.shunt_data.names,
@@ -836,7 +906,16 @@ def __multi_island_pf_nc_complete_support(nc: NumericalCircuit,
         indices = island.get_simulation_indices()
         Sbus_base = island.get_power_injections_pu()
 
-        if len(indices.vd) > 0:
+        if (island.nbus == 1 and island.nbr == 0 and island.nhvdc == 0 and island.nconv == 0
+                and len(indices.vd) == 1):
+            # An isolated reference bus has no network equations to solve.
+            results.voltage[island.bus_data.original_idx] = island.bus_data.Vbus
+            results.Sbus[island.bus_data.original_idx] = (np.abs(island.bus_data.Vbus) ** 2
+                                                          * np.conj(island.get_Yshunt_bus_pu()) * island.Sbase)
+            report: ConvergenceReport = ConvergenceReport()
+            report.add(method=SolverType.NoSolver, converged=True, error=0.0, elapsed=0.0, iterations=0)
+            results.convergence_reports.append(report)
+        elif len(indices.vd) > 0:
 
             # call the numerical methods
             solution, report = __solve_island_complete_support(
@@ -854,14 +933,9 @@ def __multi_island_pf_nc_complete_support(nc: NumericalCircuit,
                 b_idx=island.bus_data.original_idx,
                 br_idx=island.passive_branch_data.original_idx,
                 hvdc_idx=island.hvdc_data.original_idx,
-                vsc_idx=island.vsc_data.original_idx
-            )
-
-            # TODO: SANPEN: This must be inside apply_from_island, looks like fucking AI garbage
-            # Preserve the numerical bus modes actually used by this island,
-            # including any automatically promoted angular reference.
-            results.bus_types[island.bus_data.original_idx] = (
-                island.bus_data.bus_types
+                vsc_idx=island.converter_data.original_idx,
+                bus_types=island.bus_data.bus_types,
+                shunt_idx=island.shunt_data.original_idx,
             )
             results.convergence_reports.append(report)
 
@@ -901,14 +975,15 @@ def __multi_island_pf_nc_limited_support(nc: NumericalCircuit,
         n=nc.nbus,
         m=nc.nbr,
         n_hvdc=nc.nhvdc,
-        n_vsc=nc.nvsc,
+        n_vsc=nc.nconv,
         n_gen=nc.ngen,
         n_batt=nc.nbatt,
         n_sh=nc.nshunt,
         bus_names=nc.bus_data.names,
         branch_names=nc.passive_branch_data.names,
         hvdc_names=nc.hvdc_data.names,
-        vsc_names=nc.vsc_data.names,
+        vsc_names=nc.converter_data.names,
+        converter_is_lcc=(nc.converter_data.lcc_mode != 0).astype(int),
         gen_names=nc.generator_data.names,
         batt_names=nc.battery_data.names,
         sh_names=nc.shunt_data.names,
@@ -932,7 +1007,16 @@ def __multi_island_pf_nc_limited_support(nc: NumericalCircuit,
         Sbus_base = island.get_power_injections_pu()
         indices = island.get_simulation_indices(Sbus=Sbus_base)
 
-        if len(indices.vd) > 0:
+        if (island.nbus == 1 and island.nbr == 0 and island.nhvdc == 0 and island.nconv == 0
+                and len(indices.vd) == 1):
+            # An isolated reference bus has no network equations to solve.
+            results.voltage[island.bus_data.original_idx] = island.bus_data.Vbus
+            results.Sbus[island.bus_data.original_idx] = (np.abs(island.bus_data.Vbus) ** 2
+                                                          * np.conj(island.get_Yshunt_bus_pu()) * island.Sbase)
+            report: ConvergenceReport = ConvergenceReport()
+            report.add(method=SolverType.NoSolver, converged=True, error=0.0, elapsed=0.0, iterations=0)
+            results.convergence_reports.append(report)
+        elif len(indices.vd) > 0:
 
             # call the numerical methods
             solution, report = __solve_island_limited_support(
@@ -951,12 +1035,8 @@ def __multi_island_pf_nc_limited_support(nc: NumericalCircuit,
                 b_idx=island.bus_data.original_idx,
                 br_idx=island.passive_branch_data.original_idx,
                 hvdc_idx=island.hvdc_data.original_idx,
-                vsc_idx=island.vsc_data.original_idx
-            )
-            # Preserve the numerical bus modes actually used by this island,
-            # including any automatically promoted angular reference.
-            results.bus_types[island.bus_data.original_idx] = (
-                island.bus_data.bus_types
+                vsc_idx=island.converter_data.original_idx,
+                bus_types=island.bus_data.bus_types,
             )
             results.convergence_reports.append(report)
 
@@ -991,6 +1071,14 @@ def multi_island_pf_nc(nc: NumericalCircuit,
     if logger is None:
         logger = Logger()
 
+    has_lcc: bool = bool(np.any(nc.converter_data.active & (nc.converter_data.lcc_mode != 0)))
+    if has_lcc and options.solver_type not in (SolverType.NR, SolverType.Linear):
+        raise ValueError("LCC stations currently require the Newton-Raphson or Linear power flow")
+    elif has_lcc and options.initialize_angles and options.solver_type != SolverType.Linear:
+        raise ValueError("Linear angle initialization does not support LCC stations")
+    else:
+        pass
+
     if options.initialize_angles and options.solver_type not in [SolverType.Linear,
                                                                  SolverType.LACPF,
                                                                  SolverType.HELM]:
@@ -1020,7 +1108,30 @@ def multi_island_pf_nc(nc: NumericalCircuit,
     # Only the complete-support formulation carries the voltage-dependent droop injections.
     has_static_droop: bool = (len(static_droop.idx) + len(static_droop.shunt_idx) + len(shunt_droop.idx) > 0
                              or (len(static_droop.generator_idx) > 0 and options.solver_type != SolverType.HELM))
-    if has_static_droop or (nc.active_branch_data.any_pf_control and options.solver_type != SolverType.HELM):
+    # Induction-machine reactive demand changes with voltage and slip. The
+    # limited formulation omits that injection, so use the existing complete
+    # residual for nonlinear solvers even when no branch controller is present.
+    has_asynchronous_machine: bool = bool(np.any(
+        nc.generator_data.active
+        & (nc.generator_data.tpe_int == GeneratorType.Asynchronous.idx())
+    ))
+    requires_asynchronous_residual: bool = (
+        has_asynchronous_machine
+        and options.solver_type in (SolverType.NR, SolverType.LM, SolverType.PowellDogLeg)
+    )
+    sharing_sources, _, _ = build_remote_voltage_sharing(nc)
+    has_remote_sharing: bool = len(sharing_sources) > 0
+    has_upfc: bool = bool(
+        np.any(
+            (nc.active_branch_data.is_upfc
+             | nc.active_branch_data.is_tcsc
+             | nc.active_branch_data.is_sssc
+             | nc.active_branch_data.is_ipfc)
+            & (nc.passive_branch_data.active != 0)
+        )
+        or np.any(nc.shunt_data.active & (nc.shunt_data.is_statcom | nc.shunt_data.is_svc | nc.shunt_data.is_synchronous_compensator))
+    )
+    if has_upfc or has_lcc or has_static_droop or has_remote_sharing or requires_asynchronous_residual or (nc.active_branch_data.any_pf_control and options.solver_type != SolverType.HELM):
 
         results = __multi_island_pf_nc_complete_support(
             nc=nc,
@@ -1030,7 +1141,7 @@ def multi_island_pf_nc(nc: NumericalCircuit,
             Sbus_input=Sbus_input,
         )
 
-        if not results.converged and not has_static_droop:
+        if not results.converged and not has_lcc and not has_static_droop and not has_remote_sharing and not has_upfc:
             logger.add_warning(
                 msg="Control-aware power flow did not converge; falling back to the "
                     "limited-support solver, which does NOT enforce branch/VSC/HVDC "
@@ -1052,16 +1163,15 @@ def multi_island_pf_nc(nc: NumericalCircuit,
         if nc.topology_performed:
             results.voltage = nc.propagate_bus_result(results.voltage)
 
+        # Solving may contract buses after the control helpers were created.
+        # Rebind their device indices before evaluating nodal result allocation.
+        static_droop = StaticGeneratorDroop(nc)
+        shunt_droop = ShuntDroop(nc)
         V_for_q = results.voltage[nc.bus_data.original_idx] if nc.topology_performed else results.voltage
         q0_gen = _get_generator_q_for_split(nc=nc, V=V_for_q)
         # The result splitter already evaluates generator k_droop; exclude it here.
         droop_q: Vec = (static_droop.delta_q_bus(V_for_q, include_generators=False)
                        + shunt_droop.delta_q_bus(V_for_q)) * nc.Sbase
-        if nc.topology_performed:
-            droop_q = nc.propagate_bus_result(droop_q)
-        else:
-            pass
-
         vm_abs: Vec = np.abs(results.voltage)
         slack_bus_mask: np.ndarray = (
                 results.bus_types == BusMode.Slack_tpe.value
@@ -1073,20 +1183,36 @@ def multi_island_pf_nc(nc: NumericalCircuit,
             + nc.load_data.get_admittance_injections_per_bus() * results.voltage
         )
         )
-        fixed_shunt_bus: CxVec = results.voltage * np.conj(
+        fixed_shunt_bus: CxVec = -results.voltage * np.conj(
             nc.shunt_data.get_injections_per_bus() * results.voltage
         )
+        # Complete-formulation Sbus sums branch flows and excludes fixed bus
+        # shunts, which are physical non-generator injections.
         fixed_non_generator_bus: CxVec = fixed_load_bus + fixed_shunt_bus
         fixed_non_generator_bus += 1j * droop_q
+        # The complete solver reports branch-flow injection at each bus.
+        # Current and admittance loads use Norton injection signs, whereas a
+        # fixed shunt is stamped into Ybus and injects positive Q for B > 0.
+        load_b_fixed: Vec = nc.load_data.get_admittance_injections_per_bus().imag
+        vm_squared: Vec = np.power(vm_abs, 2.0)
         qfixed_bus: Vec = (
                 nc.bus_data.q_fixed
-                - (nc.bus_data.ii_fixed + nc.bus_data.b_fixed * vm_abs) * vm_abs
+                - nc.bus_data.ii_fixed * vm_abs
+                - load_b_fixed * vm_squared
+                + (nc.bus_data.b_fixed - load_b_fixed) * vm_squared
         )
+        # Fixed contributions retain physical-bus indices while PF devices
+        # use merged nodes. Gather them before allocating reported device Q.
+        qfixed_bus = np.bincount(nc.get_reduction_bus_mapping(), weights=qfixed_bus, minlength=nc.nbus)
         qfixed_bus += droop_q
 
         # Reconstruct the fixed shunt-like device reactive power from the final
         # solved voltage so the reported device values remain in nodal balance.
+        solved_shunt_q: Vec = results.shunt_q.copy()
         results.shunt_q = -(nc.shunt_data.Y.imag * np.power(vm_abs[nc.shunt_data.bus_idx], 2.0)) * nc.shunt_data.active
+        facts_mask: np.ndarray = nc.shunt_data.active & (
+            nc.shunt_data.is_statcom | nc.shunt_data.is_svc | nc.shunt_data.is_synchronous_compensator)
+        results.shunt_q[facts_mask] = solved_shunt_q[facts_mask]
         # A droop shunt has no compiled admittance; it reports the Q its law gives at the final voltage
         results.shunt_q[shunt_droop.idx] = -shunt_droop.q(V_for_q) * nc.Sbase
         if len(static_droop.shunt_idx) > 0:
@@ -1097,30 +1223,20 @@ def multi_island_pf_nc(nc: NumericalCircuit,
 
         # Split only the remaining generator-like reactive power after removing
         # the fixed compiled bus contribution.
-        results.gen_q, results.battery_q = split_reactive_power_between_generators_and_batteries(
-            Qbus=results.Sbus.imag,
-            Qfixed_bus=qfixed_bus,
-            gen_bus_idx=nc.generator_data.bus_idx,
-            Qmin_gen=nc.generator_data.qmin,
-            Qmax_gen=nc.generator_data.qmax,
-            gen_status=nc.generator_data.active,
-            control_mode_int_gen=nc.generator_data.control_mode_int,
-            Q0_gen=q0_gen,
-            Vset_gen=nc.generator_data.v,
-            k_droop_gen=nc.generator_data.k_droop,
-            dead_band_gen=nc.generator_data.dead_band,
-            batt_bus_idx=nc.battery_data.bus_idx,
-            Qmin_batt=nc.battery_data.qmin,
-            Qmax_batt=nc.battery_data.qmax,
-            batt_status=nc.battery_data.active,
-            control_mode_int_batt=nc.battery_data.control_mode_int,
-            Q0_batt=nc.battery_data.q,
-            v_ctrl_val_gen=GeneratorControlMode.V.idx(),
-            qv_droop_val_gen=GeneratorControlMode.QVDroop.idx(),
-            Vm=vm_abs,
-            enforce_q_limits=options.control_Q,
-            atol=1e-12,
-        )
+        # FACTS shunts (STATCOM, SVC, synchronous compensator) keep the Q solved by
+        # the power flow; it is fixed bus Q for the generator allocation below.
+        if np.any(facts_mask):
+            facts_q_bus: Vec = np.bincount(nc.shunt_data.bus_idx[facts_mask],
+                weights=-results.shunt_q[facts_mask], minlength=len(results.voltage))
+            fixed_non_generator_bus += 1j * facts_q_bus
+            qfixed_bus += np.bincount(nc.get_reduction_bus_mapping(), weights=facts_q_bus, minlength=nc.nbus)
+        else:
+            pass
+        # Share the free bus Q between generators, batteries and continuous
+        # voltage-controlled shunts, and report each controller's part.
+        _split_controller_reactive_power(nc=nc, results=results, qfixed_bus=qfixed_bus, q0_gen=q0_gen,
+                                         vm_abs=vm_abs, slack_bus_mask=slack_bus_mask,
+                                         enforce_q_limits=options.control_Q)
 
         results.gen_q, results.battery_q = split_slack_bus_quantity_between_generators_and_batteries(
             Qbus=results.Sbus.imag,
@@ -1223,35 +1339,19 @@ def multi_island_pf_nc(nc: NumericalCircuit,
                 nc.bus_data.q_fixed
                 - (nc.bus_data.ii_fixed + nc.bus_data.b_fixed * vm_abs) * vm_abs
         )
+        # Fixed contributions retain physical-bus indices while PF devices
+        # use merged nodes. Gather them before allocating reported device Q.
+        qfixed_bus = np.bincount(nc.get_reduction_bus_mapping(), weights=qfixed_bus, minlength=nc.nbus)
 
         results.shunt_q = -(nc.shunt_data.Y.imag * np.power(vm_abs[nc.shunt_data.bus_idx], 2.0)) * nc.shunt_data.active
 
         # Remove the compiled fixed bus-side Q before allocating the solved
         # residual to generator-like voltage controllers.
-        results.gen_q, results.battery_q = split_reactive_power_between_generators_and_batteries(
-            Qbus=results.Sbus.imag,
-            Qfixed_bus=qfixed_bus,
-            gen_bus_idx=nc.generator_data.bus_idx,
-            Qmin_gen=nc.generator_data.qmin,
-            Qmax_gen=nc.generator_data.qmax,
-            gen_status=nc.generator_data.active,
-            control_mode_int_gen=nc.generator_data.control_mode_int,
-            Q0_gen=q0_gen,
-            Vset_gen=nc.generator_data.v,
-            k_droop_gen=nc.generator_data.k_droop,
-            dead_band_gen=nc.generator_data.dead_band,
-            batt_bus_idx=nc.battery_data.bus_idx,
-            Qmin_batt=nc.battery_data.qmin,
-            Qmax_batt=nc.battery_data.qmax,
-            batt_status=nc.battery_data.active,
-            control_mode_int_batt=nc.battery_data.control_mode_int,
-            Q0_batt=nc.battery_data.q,
-            v_ctrl_val_gen=GeneratorControlMode.V.idx(),
-            qv_droop_val_gen=GeneratorControlMode.QVDroop.idx(),
-            Vm=vm_abs,
-            enforce_q_limits=options.control_Q,
-            atol=1e-12,
-        )
+        # Share the free bus Q between generators, batteries and continuous
+        # voltage-controlled shunts, and report each controller's part.
+        _split_controller_reactive_power(nc=nc, results=results, qfixed_bus=qfixed_bus, q0_gen=q0_gen,
+                                         vm_abs=vm_abs, slack_bus_mask=slack_bus_mask,
+                                         enforce_q_limits=options.control_Q)
 
         results.gen_q, results.battery_q = split_slack_bus_quantity_between_generators_and_batteries(
             Qbus=results.Sbus.imag,
@@ -1318,12 +1418,13 @@ def multi_island_pf_nc(nc: NumericalCircuit,
 
 
 def _recover_ideal_switch_flows(circuit: MultiCircuit, results: PowerFlowResults,
-                               t_idx: int | None) -> None:
+                               t_idx: int | None, scn_idx: int) -> None:
     """Recover reduced ideal AC-switch flows at an unambiguous KCL boundary.
 
     :param circuit: Original circuit, before buses joined by switches were merged.
     :param results: Converged result with propagated original-bus voltages.
     :param t_idx: Snapshot or profile index used by the solved circuit.
+    :param scn_idx: Stochastic scenario column used by the solved circuit.
     :return: None.
     """
     branch_indices: Dict[BRANCH_TYPES, int] = circuit.get_branches_index_dict(
@@ -1333,7 +1434,7 @@ def _recover_ideal_switch_flows(circuit: MultiCircuit, results: PowerFlowResults
     for switch in circuit.get_switches():
         # The tiny default impedance denotes an ideal switch; finite impedance,
         # retained switches, and open switches keep their existing results.
-        if (switch.get_active_at(t_idx) and not switch.retained and switch.reducible
+        if (switch.get_active_at(t_idx, scn_idx) and not switch.retained and switch.reducible
                 and abs(switch.R) + abs(switch.X) < 1.0e-18
                 and switch.bus_from is not None and switch.bus_to is not None
                 and not switch.bus_from.is_dc and not switch.bus_to.is_dc
@@ -1345,9 +1446,9 @@ def _recover_ideal_switch_flows(circuit: MultiCircuit, results: PowerFlowResults
                 associated_injections: List[INJECTION_DEVICE_TYPES]
                 associated_branches, associated_injections = circuit.get_bus_devices(boundary)
                 active_branches: List[BRANCH_TYPES] = list(
-                    branch for branch in associated_branches if branch.get_active_at(t_idx))
+                    branch for branch in associated_branches if branch.get_active_at(t_idx, scn_idx))
                 if (not recovered and len(active_branches) == 2
-                        and not any(injection.get_active_at(t_idx) for injection in associated_injections)):
+                        and not any(injection.get_active_at(t_idx, scn_idx) for injection in associated_injections)):
                     neighbor: BRANCH_TYPES = active_branches[0] if active_branches[1] is switch else active_branches[1]
                     neighbor_idx: int = branch_indices.get(neighbor, -1)
                     if neighbor_idx > -1 and not neighbor.reducible:
@@ -1365,7 +1466,7 @@ def _recover_ideal_switch_flows(circuit: MultiCircuit, results: PowerFlowResults
                         results.It[switch_idx] = np.conj(results.St[switch_idx]
                                                          / (circuit.Sbase * results.voltage[to_idx] + 1.0e-20))
                         results.losses[switch_idx] = 0.0
-                        results.loading[switch_idx] = results.Sf[switch_idx] / (switch.get_rate_at(t_idx) + 1.0e-9)
+                        results.loading[switch_idx] = results.Sf[switch_idx] / (switch.get_rate_at(t_idx, scn_idx) + 1.0e-9)
                         results.Vbranch[switch_idx] = results.voltage[from_idx] - results.voltage[to_idx]
                         recovered = True
                     else:
@@ -1377,46 +1478,71 @@ def _recover_ideal_switch_flows(circuit: MultiCircuit, results: PowerFlowResults
 
 
 def multi_island_pf(multi_circuit: MultiCircuit,
+                    scn_idx: int,
                     options: PowerFlowOptions,
                     opf_results: VALID_OPF_RESULTS | None = None,
                     t: Union[int, None] = None,
                     logger: Logger = Logger(),
                     bus_dict: Union[Dict[Bus, int], None] = None,
-                    areas_dict: Union[Dict[Area, int], None] = None) -> PowerFlowResults:
+                    areas_dict: Union[Dict[Area, int], None] = None,
+                    numerical_circuit: NumericalCircuit | None = None,
+                    investments_modifiers: InvestmentsModifiers | None = None, apply_snapshot_reference_policy: bool = False) -> PowerFlowResults:
     """
     Multiple islands power flow (this is the most generic power flow function)
     :param multi_circuit: MultiCircuit instance
+    :param scn_idx: Stochastic scenario column to compile
     :param options: PowerFlowOptions instance
     :param opf_results: OPF results, to be used if not None
     :param t: time step, if None, the snapshot is compiled
     :param logger: list of events to add to
     :param bus_dict: Dus object to index dictionary
     :param areas_dict: Area to area index dictionary
+    :param numerical_circuit: Optional precompiled circuit; topology reduction may modify it in legacy mode.
+    :param apply_snapshot_reference_policy: Enable the grid's reference policy for a standalone snapshot.
+        A provided numerical circuit is copied before enabling the policy.
     :return: PowerFlowResults instance
     """
 
-    nc = compile_numerical_circuit_at(
-        circuit=multi_circuit,
-        t_idx=t,
-        apply_temperature=options.apply_temperature_correction,
-        branch_tolerance_mode=options.branch_impedance_tolerance_mode,
-        opf_results=opf_results,
-        use_stored_guess=options.use_stored_guess,
-        bus_dict=bus_dict,
-        areas_dict=areas_dict,
-        control_taps_modules=options.control_taps_modules,
-        control_taps_phase=options.control_taps_phase,
-        control_remote_voltage=options.control_remote_voltage,
-        logger=logger,
-        fill_three_phase=False,  # This worker is only for positive sequence
-        consider_grounded_buses=len(multi_circuit.vsc_devices) > 0
-    )
+    use_snapshot_policy: bool = apply_snapshot_reference_policy and t is None
+    if numerical_circuit is None:
+        nc: NumericalCircuit = compile_numerical_circuit_at(
+            circuit=multi_circuit,
+            t_idx=t,
+            scn_idx=scn_idx,
+            apply_temperature=options.apply_temperature_correction,
+            branch_tolerance_mode=options.branch_impedance_tolerance_mode,
+            opf_results=opf_results,
+            use_stored_guess=options.use_stored_guess,
+            bus_dict=bus_dict,
+            areas_dict=areas_dict,
+            control_taps_modules=options.control_taps_modules,
+            control_taps_phase=options.control_taps_phase,
+            control_remote_voltage=options.control_remote_voltage,
+            logger=logger,
+            fill_three_phase=False,
+            consider_grounded_buses=len(multi_circuit.vsc_devices) + len(multi_circuit.lcc_devices) > 0,
+            investments_modifiers=investments_modifiers,
+        )
+        nc.use_declared_reference = use_snapshot_policy
+    elif use_snapshot_policy:
+        # Keep opt-in and reduction off a circuit that another driver can reuse.
+        nc = numerical_circuit.copy()
+        nc.use_declared_reference = True
+        if nc.is_island_slice:
+            # An extracted legacy NC has no trustworthy inherited energy mask.
+            # Refresh its local topology before it becomes the root of this solve.
+            nc.process_reducible_branches()
+            nc.update_energisation()
+        else:
+            pass
+    else:
+        nc = numerical_circuit
 
     res = multi_island_pf_nc(nc=nc, options=options, logger=logger)
 
     # Reconstruct only uniquely determined ideal-switch outputs after solving.
     if nc.topology_performed and res.converged:
-        _recover_ideal_switch_flows(circuit=multi_circuit, results=res, t_idx=t)
+        _recover_ideal_switch_flows(circuit=multi_circuit, results=res, t_idx=t, scn_idx=scn_idx)
     else:
         pass
 

@@ -12,6 +12,14 @@ VeraGridEngine.Devices.Branches.branch module
    :show-inheritance:
    :undoc-members:
 
+VeraGridEngine.Devices.Branches.dc\_cable\_type module
+------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Devices.Branches.dc_cable_type
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.Devices.Branches.dc\_line module
 -----------------------------------------------
 
@@ -112,6 +120,22 @@ VeraGridEngine.Devices.Branches.transformer\_type module
 --------------------------------------------------------
 
 .. automodule:: VeraGridEngine.Devices.Branches.transformer_type
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Devices.Branches.underground\_cable\_calculation module
+----------------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Devices.Branches.underground_cable_calculation
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Devices.Branches.underground\_cable\_type module
+---------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Devices.Branches.underground_cable_type
    :members:
    :show-inheritance:
    :undoc-members:

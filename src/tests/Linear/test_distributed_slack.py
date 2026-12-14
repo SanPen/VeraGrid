@@ -5,18 +5,16 @@
 """
 Regression tests for distributed-slack PTDF.
 
-There was a historical bug where make_ptdf, make_acdc_ptdfand  make_ac_ptdf
-used a participation vector (-1/(n-1) on the n-1 other buses, but
-0 on the column bus itself instead of a single uniform participation
-factor (1/n on every bus). For a balanced injection, sum(P)=0, this
-scaled the resulting flows by n/(n-1) compared to the fixed-slack
-solution, so the reconstructed bus injections did not fully match the
-input. The fix uses the standard convention dP[i, j] = delta_ij - 1/n.
+Balancing injections are shared equally among PV and slack buses. PQ buses
+are excluded. PTDF therefore annihilates the participation vector, and
+incidence.T @ PTDF must equal I - participation[:, None].
 """
 import numpy as np
+import scipy.sparse as sp
 import pytest
 import VeraGridEngine.api as gce
 from VeraGridEngine import LinearAnalysis
+from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
 
 
 def _build_balanced_5bus_grid() -> gce.MultiCircuit:
@@ -52,7 +50,7 @@ def test_distributed_slack_matches_fixed_on_balanced_grid():
     slack must produce identical branch flows
     """
     grid = _build_balanced_5bus_grid()
-    nc = gce.compile_numerical_circuit_at(grid)
+    nc = gce.compile_numerical_circuit_at(grid, scn_idx=0)
 
     Sbus = nc.get_power_injections_pu().real * nc.Sbase
     assert abs(Sbus.sum()) < 1e-9, "test grid is not balanced"
@@ -74,7 +72,7 @@ def test_distributed_slack_kcl_balanced_grid():
     bus on a balanced grid: (Cf - Ct).T @ flow == Sbus.
     """
     grid = _build_balanced_5bus_grid()
-    nc = gce.compile_numerical_circuit_at(grid)
+    nc = gce.compile_numerical_circuit_at(grid, scn_idx=0)
 
     Sbus = nc.get_power_injections_pu().real * nc.Sbase
 
@@ -91,21 +89,26 @@ def test_distributed_slack_kcl_balanced_grid():
     )
 
 
-@pytest.mark.skip()
-def test_ptdf_columns_sum_to_zero_distributed_slack():
-    """
-    With uniform-participation distributed slack, every PTDF column
-    represents an injection vector with zero net power, so the column
-    induces no net imbalance.
-    """
-    grid = _build_balanced_5bus_grid()
-    nc = gce.compile_numerical_circuit_at(grid)
+@pytest.mark.parametrize("participants", ((0,), (0, 1, 3)))
+def test_ptdf_participation_nullspace_distributed_slack(participants: tuple[int, ...]) -> None:
+    """Verify the nullspace and KCL of each balanced injection column.
 
-    lin = LinearAnalysis(nc=nc, distributed_slack=True)
-    n = nc.nbus
-    uniform_injection = np.ones(n)
-    flow = lin.PTDF @ uniform_injection
-
-    assert np.allclose(flow, 0.0, atol=1e-9), (
-        f"PTDF @ 1 should be zero with distributed slack, got {flow}"
-    )
+    :param participants: Buses with generators eligible to balance injections.
+    :return: None.
+    """
+    grid: gce.MultiCircuit = _build_balanced_5bus_grid()
+    bus_index: int
+    for bus_index in participants:
+        if bus_index == 0:
+            pass  # The fixture already contains the slack generator.
+        else:
+            grid.add_generator(grid.buses[bus_index], gce.Generator(P=0.0, vset=1.0))
+    nc: NumericalCircuit = gce.compile_numerical_circuit_at(grid, scn_idx=0)
+    lin: LinearAnalysis = LinearAnalysis(nc=nc, distributed_slack=True)
+    # The expected weights come from the fixture, independent of PTDF internals.
+    weights: np.ndarray = np.zeros(5)
+    weights[np.array(participants)] = 1.0 / len(participants)
+    balanced_columns: np.ndarray = np.eye(5) - weights[:, None]
+    incidence: sp.csc_matrix = nc.passive_branch_data.Cf - nc.passive_branch_data.Ct
+    np.testing.assert_allclose(lin.PTDF @ weights, 0.0, atol=1e-9)
+    np.testing.assert_allclose(incidence.T @ lin.PTDF, balanced_columns, atol=1e-9)

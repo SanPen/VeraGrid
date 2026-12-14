@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "label": "reactive_5",
+      "uk_percent": 5.0,
+      "Pcu_kw": 0.0,
+      "Sn_mva": 100.0,
+      "ucn_kv": 110.0,
+      "load_flow_code": 0,
+      "initialization_code": 0,
+      "export_code": 0,
+      "sha256": "51f2974a74b4cd2497eae83b8fffe36959053f2419fcf426298d74c8d85063ba",
+      "simulation_code": 0,
+      "trace_sha256": "5299758bd402c7497e8b15136608748a2c51379709dace4b44119f5dfe1adbf2"
+    },
+    {
+      "label": "lossy_5",
+      "uk_percent": 5.0,
+      "Pcu_kw": 500.0,
+      "Sn_mva": 100.0,
+      "ucn_kv": 110.0,
+      "load_flow_code": 0,
+      "initialization_code": 0,
+      "export_code": 0,
+      "sha256": "2bcae81effd10260caaa87e3893b25b7b6d2bba401f1be54bea2d725f70f4e29",
+      "simulation_code": 0,
+      "trace_sha256": "109c0d284f617477ce98e3f513017c034238140a61eac5ee98a738ed94b2d016"
+    },
+    {
+      "label": "lossy_10",
+      "uk_percent": 10.0,
+      "Pcu_kw": 1000.0,
+      "Sn_mva": 100.0,
+      "ucn_kv": 110.0,
+      "load_flow_code": 0,
+      "initialization_code": 0,
+      "export_code": 0,
+      "sha256": "51677b4efafc81edfa4d974abaf6c92378fc1fd9da02b4d8edeb59a30249550c",
+      "simulation_code": 0,
+      "trace_sha256": "9d3804613db680717b14a0262bd35e2239e6ddbb33d89002edeb2bf3616b9dd3"
+    }
+  ]
+}

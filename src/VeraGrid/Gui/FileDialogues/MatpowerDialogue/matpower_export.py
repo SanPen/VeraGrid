@@ -14,7 +14,7 @@ from VeraGrid.Gui.FileDialogues.MatpowerDialogue.matpower_export_gui import Ui_M
 from VeraGridEngine.enumerations import FileType, MatpowerExportMode
 
 if TYPE_CHECKING:
-    from VeraGrid.Gui.Main.SubClasses.io import IoMain
+    from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
 
 
 class MatpowerExportDialogue(QtWidgets.QDialog):
@@ -22,7 +22,7 @@ class MatpowerExportDialogue(QtWidgets.QDialog):
     Dialogue to export the active circuit to MATPOWER.
     """
 
-    def __init__(self, app: IoMain) -> None:
+    def __init__(self, app: VeraGridMainGUI) -> None:
         """
         Build the MATPOWER export dialogue.
 
@@ -36,7 +36,7 @@ class MatpowerExportDialogue(QtWidgets.QDialog):
         self.setWindowTitle(self.tr("MATPOWER export"))
         self.setModal(True)
 
-        self.app: IoMain = app
+        self.app: VeraGridMainGUI = app
 
         self.matpower_export_modes: list[MatpowerExportMode] = [
             MatpowerExportMode.SingleFile,
@@ -202,7 +202,7 @@ class MatpowerExportDialogue(QtWidgets.QDialog):
         else:
             pass
 
-        default_name: str = os.path.join(self.app.project_directory, self.app.ui.grid_name_line_edit.text())
+        default_name: str = os.path.join(self.app.project_directory, self.app.settings_window.get_grid_name())
         file_filter: str = self.get_dialogue_file_filter(export_mode=export_mode)
         selected_file_name, type_selected = QtWidgets.QFileDialog.getSaveFileName(self,
                                                                                    self.tr("Export to MATPOWER"),
@@ -222,6 +222,7 @@ class MatpowerExportDialogue(QtWidgets.QDialog):
                     file_type=FileType.Matpower,
                     matpower_export_mode=export_mode,
                     t_idx=selected_t_idx,
+                    scn_idx=self.app.database_tab.get_time_series_scn_idx(),
                 )
             )
 

@@ -13,6 +13,7 @@ from VeraGrid.Gui.dialog_lifecycle import exec_dialog_safely
 from VeraGrid.Gui.general_dialogues import LogsDialogue
 from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
+from VeraGridEngine.enumerations import ActionType
 
 
 class GridMergeDialogue(QtWidgets.QDialog):
@@ -113,6 +114,15 @@ class GridMergeDialogue(QtWidgets.QDialog):
 
         print(f"prop: {elm.name}.{prop_name}.selected_to_merge={selected}")
 
+    @property
+    def grid(self) -> MultiCircuit:
+        """
+        Return the base circuit after merge/add operations.
+
+        :return: Base MultiCircuit instance.
+        """
+        return self._base_grid
+
     def set_diff(self, diff: MultiCircuit):
         """
 
@@ -153,7 +163,11 @@ class GridMergeDialogue(QtWidgets.QDialog):
         This is useful in the case you want to compose a new grid from grids that are the same.
         :return:
         """
-        self._base_grid.add_circuit(self._base_grid)
+        # A full import contains ordinary objects, not a precomputed diff.
+        for element in self._diff.items():
+            element.action = ActionType.Add
+            element.selected_to_merge = True
+        self._base_grid.add_circuit(self._diff)
         self.added_grid: bool = True
         self.merged_grid: bool = False
         self.close()

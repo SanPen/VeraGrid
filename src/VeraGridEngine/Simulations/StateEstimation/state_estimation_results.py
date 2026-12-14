@@ -1010,26 +1010,3 @@ class StateEstimationResults(ResultsTemplate):
         df_branch = pd.DataFrame(data=branch_data, columns=branch_cols)
 
         return df_bus, df_branch
-
-    def compare(self, other: "StateEstimationResults", tol=1e-6) -> Tuple[bool, Logger]:
-        """
-        Compare this results with another
-        :param other: PowerFlowResults
-        :param tol: absolute comparison tolerance
-        :return: all ok?, Logger
-        """
-        logger = Logger()
-        all_ok = True
-        for prop_name, prp in self.data_variables.items():
-
-            if prp.tpe in [Vec, CxVec]:
-                a = getattr(self, prop_name)
-                b = getattr(other, prop_name)
-
-                ok = np.allclose(a, b, atol=tol)
-
-                if not ok:
-                    logger.add_error(msg="Difference", device_property=prop_name)
-                    all_ok = False
-
-        return all_ok, logger

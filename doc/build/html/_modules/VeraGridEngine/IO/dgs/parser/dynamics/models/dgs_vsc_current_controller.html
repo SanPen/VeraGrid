@@ -1,0 +1,203 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_vsc_current_controller &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_vsc_current_controller</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_vsc_current_controller</h1><div class="highlight"><pre>
+<span></span><span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Native coupled PWM current-controller realization (PF2024 PWM section 5.5).&quot;&quot;&quot;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+
+
+<div class="viewcode-block" id="add_native_vsc_current_controller">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_vsc_current_controller.add_native_vsc_current_controller">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_native_vsc_current_controller</span><span class="p">(</span><span class="n">equipment</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="n">gain_d</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">time_d</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                      <span class="n">gain_q</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">time_q</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Block</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Close the documented dq PI loops around the existing physical bridge.</span>
+
+<span class="sd">    The electrical equations and AC/DC power coupling remain owned by the</span>
+<span class="sd">    bridge. A zero integration time selects the native ideal current-source</span>
+<span class="sd">    realization for that axis, rather than dividing by a zero time constant.</span>
+
+<span class="sd">    :param equipment: Monopolar bridge with dq current and modulation variables.</span>
+<span class="sd">    :param gain_d: Native Kd proportional gain.</span>
+<span class="sd">    :param time_d: Native Td integration time in seconds.</span>
+<span class="sd">    :param gain_q: Native Kq proportional gain.</span>
+<span class="sd">    :param time_q: Native Tq integration time in seconds.</span>
+<span class="sd">    :return: Same physical bridge with current-reference command inputs.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">&gt;=</span> <span class="mf">0.</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span><span class="n">gain_d</span><span class="p">,</span> <span class="n">time_d</span><span class="p">,</span> <span class="n">gain_q</span><span class="p">,</span> <span class="n">time_q</span><span class="p">)):</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Native PWM current-controller gains and times must be finite and nonnegative&#39;</span><span class="p">)</span>
+    <span class="n">signals</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">((</span><span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">variable</span><span class="p">)</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">equipment</span><span class="o">.</span><span class="n">in_vars</span><span class="p">)</span>
+    <span class="n">signals</span><span class="o">.</span><span class="n">update</span><span class="p">((</span><span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">variable</span><span class="p">)</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">equipment</span><span class="o">.</span><span class="n">out_vars</span><span class="p">)</span>
+    <span class="n">axis</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">gain</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">integration_time</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="k">for</span> <span class="n">axis</span><span class="p">,</span> <span class="n">gain</span><span class="p">,</span> <span class="n">integration_time</span> <span class="ow">in</span> <span class="p">((</span><span class="s1">&#39;d&#39;</span><span class="p">,</span> <span class="n">gain_d</span><span class="p">,</span> <span class="n">time_d</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;q&#39;</span><span class="p">,</span> <span class="n">gain_q</span><span class="p">,</span> <span class="n">time_q</span><span class="p">)):</span>
+        <span class="n">command</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s1">&#39;i&#39;</span> <span class="o">+</span> <span class="n">axis</span> <span class="o">+</span> <span class="s1">&#39;_ref&#39;</span><span class="p">)</span>
+        <span class="n">measured</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">signals</span><span class="p">[</span><span class="s1">&#39;i&#39;</span> <span class="o">+</span> <span class="n">axis</span><span class="p">]</span>
+        <span class="n">modulation</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">signals</span><span class="p">[</span><span class="s1">&#39;Pm&#39;</span> <span class="o">+</span> <span class="n">axis</span><span class="p">]</span>
+        <span class="n">error</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">command</span> <span class="o">-</span> <span class="n">measured</span>
+        <span class="c1"># Modulation is now solved by the built-in controller. It cannot also</span>
+        <span class="c1"># remain a held input or receive the external modulation command law.</span>
+        <span class="n">equipment</span><span class="o">.</span><span class="n">in_vars</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">modulation</span><span class="p">)</span>
+        <span class="n">equipment</span><span class="o">.</span><span class="n">in_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">command</span><span class="p">)</span>
+        <span class="n">equipment</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">modulation</span><span class="p">)</span>
+        <span class="n">equipment</span><span class="o">.</span><span class="n">out_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">modulation</span><span class="p">)</span>
+        <span class="n">equipment</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">command</span><span class="p">]</span> <span class="o">=</span> <span class="n">measured</span>
+        <span class="n">equipment</span><span class="o">.</span><span class="n">post_init_seed_eqs</span><span class="p">[</span><span class="n">command</span><span class="p">]</span> <span class="o">=</span> <span class="n">measured</span>
+        <span class="k">if</span> <span class="n">integration_time</span> <span class="o">&gt;</span> <span class="mf">0.</span><span class="p">:</span>
+            <span class="n">integral</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s1">&#39;current_&#39;</span> <span class="o">+</span> <span class="n">axis</span> <span class="o">+</span> <span class="s1">&#39;_integral&#39;</span><span class="p">)</span>
+            <span class="n">equipment</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">integral</span><span class="p">)</span>
+            <span class="n">equipment</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Var</span><span class="p">(</span><span class="s1">&#39;dcurrent_&#39;</span> <span class="o">+</span> <span class="n">axis</span> <span class="o">+</span> <span class="s1">&#39;_integral_dt&#39;</span><span class="p">,</span> <span class="n">base_var</span><span class="o">=</span><span class="n">integral</span><span class="p">))</span>
+            <span class="n">equipment</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="n">gain</span> <span class="o">/</span> <span class="n">integration_time</span><span class="p">)</span> <span class="o">*</span> <span class="n">error</span><span class="p">)</span>
+            <span class="n">equipment</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">modulation</span> <span class="o">-</span> <span class="n">integral</span> <span class="o">-</span> <span class="n">Const</span><span class="p">(</span><span class="n">gain</span><span class="p">)</span> <span class="o">*</span> <span class="n">error</span><span class="p">)</span>
+            <span class="c1"># Initialize the integral at the load-flow modulation, giving zero</span>
+            <span class="c1"># reference error and no artificial modulation step at t=0.</span>
+            <span class="n">equipment</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">integral</span><span class="p">]</span> <span class="o">=</span> <span class="n">modulation</span>
+            <span class="n">equipment</span><span class="o">.</span><span class="n">post_init_seed_eqs</span><span class="p">[</span><span class="n">integral</span><span class="p">]</span> <span class="o">=</span> <span class="n">modulation</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Keep the voltage equations to solve the modulation needed by the</span>
+            <span class="c1"># commanded current; preserve losses and the coupled DC power law.</span>
+            <span class="n">equipment</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">measured</span> <span class="o">-</span> <span class="n">command</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">equipment</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

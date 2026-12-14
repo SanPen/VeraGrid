@@ -13,13 +13,14 @@ from PySide6.QtGui import QIcon, QStandardItemModel, QStandardItem
 
 from VeraGrid.Gui.CatalogueElementsDialogue.catalogue_elements_gui import Ui_CatalogueElementsDialog
 from VeraGrid.Gui.CatalogueElementsDialogue.catalogue_actions import CatalogueAction, CatalogueActionKind
-from VeraGrid.Gui.Icons.icon_associations import device_type_icons
+from VeraGrid.Gui.Icons.icon_associations import DEV_ICONS_DICT
 from VeraGrid.Gui.DynamicModelEditor.Editor.DynamicLibrary.dynamic_editor_library import (
     LibraryDeviceTemplateSpec,
     get_dynamic_library_device_specs,
 )
 from VeraGridEngine.enumerations import DeviceType, DynamicSimulationMode
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
+from VeraGridEngine.Templates.harmonic_spectra import get_harmonic_spectrum_templates
 from VeraGrid.templates import (get_transformer_catalogue, get_cables_catalogue,
                                 get_wires_catalogue, get_sequence_lines_catalogue)
 
@@ -239,6 +240,17 @@ class CatalogueElementsSelectionDialogue(QtWidgets.QDialog):
                                                     unique_key=f"{obj.name}|{obj.Vnom}|{obj.Imax}"))
         categories['Sequence line types'] = sequence_actions
 
+        spectrum_actions: List[CatalogueAction] = list()
+        for spectrum in get_harmonic_spectrum_templates():
+            spectrum_actions.append(CatalogueAction(kind=CatalogueActionKind.AddHarmonicSpectrum,
+                                                    args=(spectrum,), name=spectrum.name,
+                                                    voltage_text='', power_text='',
+                                                    description_text=('Ideal 1/h magnitudes; zero angles; replace with measured data'
+                                                                      if spectrum.name.startswith('Ideal ')
+                                                                      else 'Default current spectrum; angles referenced to fundamental'),
+                                                    unique_key=spectrum.name))
+        categories['Harmonic spectra'] = spectrum_actions
+
         categories['RMS model templates'] = self.build_dynamic_device_categories(
             mode=DynamicSimulationMode.RMS,
         )
@@ -347,23 +359,38 @@ class CatalogueElementsSelectionDialogue(QtWidgets.QDialog):
             existing_keys[f"Wire types|{tpe.name}"] = True
         for tpe in self._circuit.sequence_line_types:
             existing_keys[f"Sequence line types|{tpe.name}|{tpe.Vnom}|{tpe.Imax}"] = True
+        for spectrum in self._circuit.harmonic_spectra:
+            existing_keys[f"Harmonic spectra|{spectrum.name}"] = True
+            if spectrum.name.startswith('OpenDSS '):
+                existing_keys[f"Harmonic spectra|{spectrum.name.removeprefix('OpenDSS ')}"] = True
+            else:
+                pass
         for tpe in self._circuit.rms_models:
-            rms_catalogue_key: str = tpe.code
-            if len(rms_catalogue_key) == 0:
-                # Legacy catalogue entries did not persist their stable action
-                # key, so retain their display name as a compatibility fallback.
-                rms_catalogue_key = tpe.name
-            else:
+            if tpe.is_user_defined:
+                # User imports share the circuit collection but do not prove
+                # that the equally named official catalogue entry was added.
                 pass
-            existing_keys[f"RMS model templates|{rms_catalogue_key}"] = True
+            else:
+                rms_catalogue_key: str = tpe.code
+                if len(rms_catalogue_key) == 0:
+                    # Legacy catalogue entries did not persist their stable action
+                    # key, so retain their display name as a compatibility fallback.
+                    rms_catalogue_key = tpe.name
+                else:
+                    pass
+                existing_keys[f"RMS model templates|{rms_catalogue_key}"] = True
         for tpe in self._circuit.emt_models:
-            emt_catalogue_key: str = tpe.code
-            if len(emt_catalogue_key) == 0:
-                # Apply the same compatibility path to legacy EMT templates.
-                emt_catalogue_key = tpe.name
-            else:
+            if tpe.is_user_defined:
+                # EMT user templates follow the same provenance rule as RMS.
                 pass
-            existing_keys[f"EMT model templates|{emt_catalogue_key}"] = True
+            else:
+                emt_catalogue_key: str = tpe.code
+                if len(emt_catalogue_key) == 0:
+                    # Apply the same compatibility path to legacy EMT templates.
+                    emt_catalogue_key = tpe.name
+                else:
+                    pass
+                existing_keys[f"EMT model templates|{emt_catalogue_key}"] = True
 
         return existing_keys
 
@@ -474,6 +501,8 @@ class CatalogueElementsSelectionDialogue(QtWidgets.QDialog):
             return DeviceType.RmsModelTemplateDevice
         elif category_name in ('EMT model templates',):
             return DeviceType.EmtModelTemplateDevice
+        elif category_name == 'Harmonic spectra':
+            return DeviceType.HarmonicSpectrumDevice
         else:
             return DeviceType.DynamicModelHostDevice
 
@@ -483,8 +512,8 @@ class CatalogueElementsSelectionDialogue(QtWidgets.QDialog):
         :param device_type: Device classification represented by the item.
         :return: Resource-backed Qt icon.
         """
-        fallback_path: str = device_type_icons['Catalogue']
-        icon_path: str = device_type_icons.get(device_type.value, fallback_path)
+        fallback_path: str = ':/Icons/icons/Catalogue.png'
+        icon_path: str = DEV_ICONS_DICT.get(device_type, fallback_path)
         return QIcon(icon_path)
 
     def collect_selected_actions(self, item: QStandardItem, actions: List[CatalogueAction]) -> None:
@@ -545,6 +574,8 @@ class CatalogueElementsSelectionDialogue(QtWidgets.QDialog):
             device_type = DeviceType.WireDevice
         elif action.kind == CatalogueActionKind.AddSequenceLineType:
             device_type = DeviceType.SequenceLineDevice
+        elif action.kind == CatalogueActionKind.AddHarmonicSpectrum:
+            device_type = DeviceType.HarmonicSpectrumDevice
         else:
             device_type = DeviceType.DynamicModelHostDevice
         name_item.setIcon(self.get_icon_for_device_type(device_type=device_type))

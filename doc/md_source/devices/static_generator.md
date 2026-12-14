@@ -101,67 +101,71 @@ it does not add the droop equations to OPF, dynamic simulation or the DGS export
 ### Registered properties
 Profile-enabled properties: `active`, `Cost`, `shift_key`, `P`, `Pa`, `Pb`, `Pc`, `Q`, `Qa`, `Qb`, `Qc`.
 
-|          name          |          class_type           |unit |mandatory|max_chars|                                    descriptions                                    |has_profile|comment|
-|------------------------|-------------------------------|-----|---------|---------|------------------------------------------------------------------------------------|-----------|-------|
-|idtag                   |str                            |     |False    |         |Unique ID                                                                           |False      |       |
-|name                    |str                            |     |False    |         |Name of the device.                                                                 |False      |       |
-|code                    |str                            |     |False    |         |Secondary ID                                                                        |False      |       |
-|rdfid                   |str                            |     |False    |         |RDF ID for further compatibility                                                    |False      |       |
-|action                  |enum ActionType                |     |False    |         |Object action to perform. Only used for model merging.                              |False      |       |
-|selected_to_merge       |bool                           |     |False    |         |Whether this object should be applied during diff merge.                            |False      |       |
-|comment                 |str                            |     |False    |         |User comment                                                                        |False      |       |
-|diff_changes            |MergeInformation               |     |False    |         |                                                                                    |False      |       |
-|modelling_authority     |Modelling Authority            |     |False    |         |Modelling authority of this asset                                                   |False      |       |
-|commissioned_date       |int                            |     |False    |         |Commissioned date of the asset                                                      |False      |       |
-|decommissioned_date     |int                            |     |False    |         |Decommissioned date of the asset                                                    |False      |       |
-|build_status            |enum BuildStatus               |     |False    |         |Device build status. Used in expansion planning.                                    |False      |       |
-|owners                  |AssociationsList               |p.u. |False    |         |Owners associations to injections                                                   |False      |       |
-|rms_model               |DaeBlock                       |     |False    |         |RMS dynamic model                                                                   |False      |       |
-|emt_model               |DaeBlock                       |     |False    |         |EMT dynamic model                                                                   |False      |       |
-|rms_template            |RMS template                   |     |False    |         |Native RMS template used. Assigning it clears rms_fmu_template.                     |False      |       |
-|emt_template            |EMT template                   |     |False    |         |Native EMT template used. Assigning it clears emt_fmu_template.                     |False      |       |
-|rms_fmu_template        |FMU template                   |     |False    |         |RMS FMU template used only by RMS simulations. Assigning it clears rms_template.    |False      |       |
-|emt_fmu_template        |FMU template                   |     |False    |         |EMT FMU template used only by EMT simulations. Assigning it clears emt_template.    |False      |       |
-|rms_fmu_import_config   |str                            |     |False    |         |Serialized FMU Co-Simulation RMS configuration                                      |False      |       |
-|emt_fmu_import_config   |str                            |     |False    |         |Serialized FMU Co-Simulation EMT configuration                                      |False      |       |
-|rms_fmu_me_import_config|str                            |     |False    |         |Serialized FMU Model Exchange RMS configuration                                     |False      |       |
-|emt_fmu_me_import_config|str                            |     |False    |         |Serialized FMU Model Exchange EMT configuration                                     |False      |       |
-|bus                     |Bus                            |     |False    |         |Connection bus                                                                      |False      |       |
-|active                  |bool                           |     |False    |         |Is the load active?                                                                 |True       |       |
-|color                   |str                            |     |False    |         |Color to paint the element in the map diagram                                       |False      |       |
-|mttf                    |float                          |h    |False    |         |Mean time to failure                                                                |False      |       |
-|mttr                    |float                          |h    |False    |         |Mean time to recovery                                                               |False      |       |
-|capex                   |float                          |e/MW |False    |         |Cost of investment. Used in expansion planning.                                     |False      |       |
-|opex                    |float                          |e/MWh|False    |         |Cost of operation. Used in expansion planning.                                      |False      |       |
-|Cost                    |float                          |e/MWh|False    |         |Cost of not served energy. Used in OPF.                                             |True       |       |
-|facility                |Facility                       |     |False    |         |Facility where this is located                                                      |False      |       |
-|technologies            |AssociationsList               |p.u. |False    |         |Technologies associations to injections                                             |False      |       |
-|scalable                |bool                           |     |False    |         |Is the injection scalable? (only for data compatibility)                            |False      |       |
-|shift_key               |float                          |     |False    |         |Shift key for net transfer capacity                                                 |True       |       |
-|longitude               |float                          |deg  |False    |         |longitude of the injection.                                                         |False      |       |
-|latitude                |float                          |deg  |False    |         |latitude of the injection.                                                          |False      |       |
-|use_kw                  |bool                           |     |False    |         |Consider the injections in kW and kVAr?                                             |False      |       |
-|conn                    |enum ShuntConnectionType       |     |False    |         |Connection type for 3-phase studies                                                 |False      |       |
-|phN                     |bool                           |     |False    |         |Is the neutral connected?                                                           |False      |       |
-|phA                     |bool                           |     |False    |         |Is phase A connected?                                                               |False      |       |
-|phB                     |bool                           |     |False    |         |Is phase B connected?                                                               |False      |       |
-|phC                     |bool                           |     |False    |         |Is phase C connected?                                                               |False      |       |
-|bus_pos                 |int                            |     |False    |         |Aid to locate devices on a busbar                                                   |False      |       |
-|P                       |float                          |MW   |False    |         |Active power                                                                        |True       |       |
-|Pa                      |float                          |MW   |False    |         |Phase A active power                                                                |True       |       |
-|Pb                      |float                          |MW   |False    |         |Phase B active power                                                                |True       |       |
-|Pc                      |float                          |MW   |False    |         |Phase C active power                                                                |True       |       |
-|Q                       |float                          |MVAr |False    |         |Reactive power                                                                      |True       |       |
-|Qa                      |float                          |MVAr |False    |         |Phase A reactive power                                                              |True       |       |
-|Qb                      |float                          |MVAr |False    |         |Phase B reactive power                                                              |True       |       |
-|Qc                      |float                          |MVAr |False    |         |Phase C reactive power                                                              |True       |       |
-|R0                      |float                          |p.u. |False    |         |Zero-sequence resistance on the system base; used by grounded sequence injections.  |False      |       |
-|X0                      |float                          |p.u. |False    |         |Zero-sequence reactance on the system base; used by grounded sequence injections.   |False      |       |
-|R2                      |float                          |p.u. |False    |         |Negative-sequence resistance on the system base. R2=X2=0 omits the passive response.|False      |       |
-|X2                      |float                          |p.u. |False    |         |Negative-sequence reactance on the system base. R2=X2=0 omits the passive response. |False      |       |
-|Snom                    |float                          |MVA  |False    |         |Nominal power.                                                                      |False      |       |
-|control_mode            |enum StaticGeneratorControlMode|     |False    |         |Fixed P/Q or the VSC Q-V droop law; ABC control uses positive-sequence voltage.     |False      |       |
-|Vset                    |float                          |p.u. |False    |         |Droop voltage reference.                                                            |False      |       |
-|droop                   |float                          |%    |False    |         |Voltage droop on Snom; must be positive in Q-V droop mode.                          |False      |       |
-|Vset_min                |float                          |p.u. |False    |         |Lower clamp on the voltage used by the droop curve.                                 |False      |       |
-|Vset_max                |float                          |p.u. |False    |         |Upper clamp on the voltage used by the droop curve.                                 |False      |       |
+|          name          |          class_type           |    unit    |mandatory|max_chars|                                            descriptions                                            |has_profile|comment|
+|------------------------|-------------------------------|------------|---------|---------|----------------------------------------------------------------------------------------------------|-----------|-------|
+|idtag                   |str                            |            |False    |         |Unique ID                                                                                           |False      |       |
+|name                    |str                            |            |False    |         |Name of the device.                                                                                 |False      |       |
+|code                    |str                            |            |False    |         |Secondary ID                                                                                        |False      |       |
+|rdfid                   |str                            |            |False    |         |RDF ID for further compatibility                                                                    |False      |       |
+|action                  |enum ActionType                |            |False    |         |Object action to perform. Only used for model merging.                                              |False      |       |
+|selected_to_merge       |bool                           |            |False    |         |Whether this object should be applied during diff merge.                                            |False      |       |
+|comment                 |str                            |            |False    |         |User comment                                                                                        |False      |       |
+|diff_changes            |MergeInformation               |            |False    |         |                                                                                                    |False      |       |
+|modelling_authority     |Modelling Authority            |            |False    |         |Modelling authority of this asset                                                                   |False      |       |
+|commissioned_date       |int                            |            |False    |         |Commissioned date of the asset                                                                      |False      |       |
+|decommissioned_date     |int                            |            |False    |         |Decommissioned date of the asset                                                                    |False      |       |
+|build_status            |enum BuildStatus               |            |False    |         |Device build status. Used in expansion planning.                                                    |False      |       |
+|owners                  |AssociationsList               |p.u.        |False    |         |Owners associations to injections                                                                   |False      |       |
+|rms_model               |DaeBlock                       |            |False    |         |RMS dynamic model                                                                                   |False      |       |
+|emt_model               |DaeBlock                       |            |False    |         |EMT dynamic model                                                                                   |False      |       |
+|rms_template            |RMS template                   |            |False    |         |Native RMS template used. Assigning it clears rms_fmu_template.                                     |False      |       |
+|emt_template            |EMT template                   |            |False    |         |Native EMT template used. Assigning it clears emt_fmu_template.                                     |False      |       |
+|rms_fmu_template        |FMU template                   |            |False    |         |RMS FMU template used only by RMS simulations. Assigning it clears rms_template.                    |False      |       |
+|emt_fmu_template        |FMU template                   |            |False    |         |EMT FMU template used only by EMT simulations. Assigning it clears emt_template.                    |False      |       |
+|rms_fmu_import_config   |str                            |            |False    |         |Serialized FMU Co-Simulation RMS configuration                                                      |False      |       |
+|emt_fmu_import_config   |str                            |            |False    |         |Serialized FMU Co-Simulation EMT configuration                                                      |False      |       |
+|rms_fmu_me_import_config|str                            |            |False    |         |Serialized FMU Model Exchange RMS configuration                                                     |False      |       |
+|emt_fmu_me_import_config|str                            |            |False    |         |Serialized FMU Model Exchange EMT configuration                                                     |False      |       |
+|harmonic_spectrum       |Harmonic spectrum              |            |False    |         |Harmonic current spectrum associated with this injection.                                           |False      |       |
+|bus                     |Bus                            |            |False    |         |Connection bus                                                                                      |False      |       |
+|active                  |bool                           |            |False    |         |Is the load active?                                                                                 |True       |       |
+|color                   |str                            |            |False    |         |Color to paint the element in the map diagram                                                       |False      |       |
+|mttf                    |float                          |h           |False    |         |Mean time to failure                                                                                |False      |       |
+|mttr                    |float                          |h           |False    |         |Mean time to recovery                                                                               |False      |       |
+|capex                   |float                          |e/MW        |False    |         |Cost of investment. Used in expansion planning.                                                     |False      |       |
+|opex                    |float                          |e/MWh       |False    |         |Cost of operation. Used in expansion planning.                                                      |False      |       |
+|Cost                    |float                          |e/MWh       |False    |         |Cost of not served energy. Used in OPF.                                                             |True       |       |
+|facility                |Facility                       |            |False    |         |Facility where this is located                                                                      |False      |       |
+|use_facility_control    |bool                           |            |False    |         |Use global facility control instead of the generator one                                            |False      |       |
+|technologies            |AssociationsList               |p.u.        |False    |         |Technologies associations to injections                                                             |False      |       |
+|ancillary_services      |AssociationsList               |Currency/MWh|False    |         |Ancillary service associations and reserve offer prices                                             |False      |       |
+|market_unit             |Market unit                    |            |False    |         |Market unit associated to this device                                                               |False      |       |
+|scalable                |bool                           |            |False    |         |Is the injection scalable? (only for data compatibility)                                            |False      |       |
+|shift_key               |float                          |            |False    |         |Shift key for net transfer capacity                                                                 |True       |       |
+|longitude               |float                          |deg         |False    |         |longitude of the injection.                                                                         |False      |       |
+|latitude                |float                          |deg         |False    |         |latitude of the injection.                                                                          |False      |       |
+|use_kw                  |bool                           |            |False    |         |Consider the injections in kW and kVAr?                                                             |False      |       |
+|conn                    |enum ShuntConnectionType       |            |False    |         |Connection type for 3-phase studies                                                                 |False      |       |
+|phN                     |bool                           |            |False    |         |Is the neutral connected? Active grounded-star loads and shunts ground the bus neutral when enabled.|False      |       |
+|phA                     |bool                           |            |False    |         |Is phase A connected?                                                                               |False      |       |
+|phB                     |bool                           |            |False    |         |Is phase B connected?                                                                               |False      |       |
+|phC                     |bool                           |            |False    |         |Is phase C connected?                                                                               |False      |       |
+|bus_pos                 |int                            |            |False    |         |Aid to locate devices on a busbar                                                                   |False      |       |
+|P                       |float                          |MW          |False    |         |Active power                                                                                        |True       |       |
+|Pa                      |float                          |MW          |False    |         |Phase A active power                                                                                |True       |       |
+|Pb                      |float                          |MW          |False    |         |Phase B active power                                                                                |True       |       |
+|Pc                      |float                          |MW          |False    |         |Phase C active power                                                                                |True       |       |
+|Q                       |float                          |MVAr        |False    |         |Reactive power                                                                                      |True       |       |
+|Qa                      |float                          |MVAr        |False    |         |Phase A reactive power                                                                              |True       |       |
+|Qb                      |float                          |MVAr        |False    |         |Phase B reactive power                                                                              |True       |       |
+|Qc                      |float                          |MVAr        |False    |         |Phase C reactive power                                                                              |True       |       |
+|R0                      |float                          |p.u.        |False    |         |Zero-sequence resistance on the system base; used by grounded sequence injections.                  |False      |       |
+|X0                      |float                          |p.u.        |False    |         |Zero-sequence reactance on the system base; used by grounded sequence injections.                   |False      |       |
+|R2                      |float                          |p.u.        |False    |         |Negative-sequence resistance on the system base. R2=X2=0 omits the passive response.                |False      |       |
+|X2                      |float                          |p.u.        |False    |         |Negative-sequence reactance on the system base. R2=X2=0 omits the passive response.                 |False      |       |
+|Snom                    |float                          |MVA         |False    |         |Nominal power.                                                                                      |False      |       |
+|control_mode            |enum StaticGeneratorControlMode|            |False    |         |Fixed P/Q or the VSC Q-V droop law; ABC control uses positive-sequence voltage.                     |False      |       |
+|Vset                    |float                          |p.u.        |False    |         |Droop voltage reference.                                                                            |False      |       |
+|droop                   |float                          |%           |False    |         |Voltage droop on Snom; must be positive in Q-V droop mode.                                          |False      |       |
+|Vset_min                |float                          |p.u.        |False    |         |Lower clamp on the voltage used by the droop curve.                                                 |False      |       |
+|Vset_max                |float                          |p.u.        |False    |         |Upper clamp on the voltage used by the droop curve.                                                 |False      |       |

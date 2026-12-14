@@ -6,14 +6,17 @@ from __future__ import annotations
 import numpy as np
 from typing import List, Tuple, Union, TYPE_CHECKING
 
+from VeraGridEngine.Compilers.opf_nc_applier import apply_ntc_arrays_to_nc
 from VeraGridEngine.Simulations.results_template import ResultsTemplate, ResultsProperty
-from VeraGridEngine.enumerations import ResultTypes, StudyResultsType, SolutionState
+from VeraGridEngine.enumerations import AvailableTransferMode, ResultTypes, StudyResultsType, SolutionState
 from VeraGridEngine.Simulations.results_table import ResultsTable, DeviceType
 from VeraGridEngine.Simulations.NTC.ntc_results import worst_contingency_report_table
 from VeraGridEngine.basic_structures import StrVec, DateVec, Vec, IntVec, Mat, CxMat, ObjMat, BoolVec, IntMat, ObjVec
 
 if TYPE_CHECKING:  # Only imports the below statements during type checking
     from VeraGridEngine.Simulations.Clustering.clustering_results import ClusteringResults
+    from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
+    from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 
 
 class OptimalNetTransferCapacityTimeSeriesResults(ResultsTemplate):
@@ -115,6 +118,7 @@ class OptimalNetTransferCapacityTimeSeriesResults(ResultsTemplate):
         "alpha_n1_worst",
         "worst_contingency_ties",
         "loading_threshold_to_report",
+        "transfer_method",
     )
 
     def __init__(self,
@@ -126,7 +130,8 @@ class OptimalNetTransferCapacityTimeSeriesResults(ResultsTemplate):
                  time_array: DateVec,
                  time_indices: IntVec,
                  clustering_results: Union[ClusteringResults, None] = None,
-                 transmission_reliability_margin: float = 0.0):
+                 transmission_reliability_margin: float = 0.0,
+                 transfer_method: AvailableTransferMode = AvailableTransferMode.InstalledPower):
 
         """
 
@@ -242,6 +247,7 @@ class OptimalNetTransferCapacityTimeSeriesResults(ResultsTemplate):
 
         # Whether the formulation permits penalized flow-limit relaxation.
         self.consider_slacks = True
+        self.transfer_method: AvailableTransferMode = transfer_method
 
         self.converged = np.zeros(nt, dtype=bool)
         self.inter_area_flows = np.zeros(nt, dtype=float)
@@ -670,3 +676,17 @@ class OptimalNetTransferCapacityTimeSeriesResults(ResultsTemplate):
 
         else:
             raise ValueError(f"Unknown NTC result type {result_type}")
+
+    def apply_to_nc(
+        self,
+        nc: NumericalCircuit,
+        t_idx: int | None = None,
+    ) -> None:
+        """
+        Apply these time-series NTC results non-destructively onto a NumericalCircuit.
+
+        :param nc: Target NumericalCircuit instance.
+        :param t_idx: Time index, or None for snapshot.
+        :return: None.
+        """
+        apply_ntc_arrays_to_nc(ntc_results=self, nc=nc, t_idx=t_idx)

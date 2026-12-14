@@ -22,7 +22,7 @@ def get_load_phasor_current_rms_template(
 
     Sign convention follows the rest of the RMS templates:
     load consumption is represented with negative injections (Pl0 < 0, Ql0 < 0).
-    
+
     :param vfactory: Variable factory for creating variables
     :param name: Name of the template
     :return: RmsModelTemplate with voltage-dependent load current model
@@ -53,7 +53,7 @@ def get_load_phasor_current_rms_template(
     templ.block.event_dict[Ql0] = vfactory.add_const(None)
 
     templ.block.algebraic_vars = [Ir, Ii, vr_aux, vi_aux]
-    
+
 
     vr = inputs[0]
     vi = inputs[1]

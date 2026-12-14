@@ -1,0 +1,343 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;PSS/E multi-terminal DC RAW and RAWX record types.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.psse_object</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawObject</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.psse_property</span><span class="w"> </span><span class="kn">import</span> <span class="n">PsseProperty</span>
+
+
+<div class="viewcode-block" id="RawMultiTerminalDC">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RawMultiTerminalDC</span><span class="p">(</span><span class="n">RawObject</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Represent one multi-terminal dc network record.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;NAME&#39;</span><span class="p">,</span> <span class="s1">&#39;NCONV&#39;</span><span class="p">,</span> <span class="s1">&#39;NDCBS&#39;</span><span class="p">,</span> <span class="s1">&#39;NDCLN&#39;</span><span class="p">,</span> <span class="s1">&#39;MDC&#39;</span><span class="p">,</span> <span class="s1">&#39;VCONV&#39;</span><span class="p">,</span> <span class="s1">&#39;VCMOD&#39;</span><span class="p">,</span> <span class="s1">&#39;VCONVN&#39;</span><span class="p">)</span>
+    <span class="n">LOCAL_PROPERTIES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PsseProperty</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;NAME&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;NCONV&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;nconv&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;NDCBS&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;ndcbs&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;NDCLN&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;ndcln&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;MDC&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;mdc&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;VCONV&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;vconv&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;VCMOD&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;vcmod&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;VCONVN&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;vconvn&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the multi-terminal dc network with RAW defaults.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s2">&quot;Multi-terminal DC network&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">NAME</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">NCONV</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">NDCBS</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">NDCLN</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">MDC</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">VCONV</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">VCMOD</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">VCONVN</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+
+<div class="viewcode-block" id="RawMultiTerminalDC.get_id">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.get_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the record identity.</span>
+
+<span class="sd">        :return: PSS/E identity.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">NAME</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="RawMultiTerminalDCConverter">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RawMultiTerminalDCConverter</span><span class="p">(</span><span class="n">RawObject</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Represent one multi-terminal dc converter record.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;NAME&#39;</span><span class="p">,</span> <span class="s1">&#39;IB&#39;</span><span class="p">,</span> <span class="s1">&#39;N&#39;</span><span class="p">,</span> <span class="s1">&#39;ANGMX&#39;</span><span class="p">,</span> <span class="s1">&#39;ANGMN&#39;</span><span class="p">,</span> <span class="s1">&#39;RC&#39;</span><span class="p">,</span> <span class="s1">&#39;XC&#39;</span><span class="p">,</span> <span class="s1">&#39;EBAS&#39;</span><span class="p">,</span> <span class="s1">&#39;TR&#39;</span><span class="p">,</span> <span class="s1">&#39;TAP&#39;</span><span class="p">,</span> <span class="s1">&#39;TPMX&#39;</span><span class="p">,</span> <span class="s1">&#39;TPMN&#39;</span><span class="p">,</span> <span class="s1">&#39;TSTP&#39;</span><span class="p">,</span> <span class="s1">&#39;SETVL&#39;</span><span class="p">,</span> <span class="s1">&#39;DCPF&#39;</span><span class="p">,</span> <span class="s1">&#39;MARG&#39;</span><span class="p">,</span> <span class="s1">&#39;CNVCOD&#39;</span><span class="p">,</span> <span class="s1">&#39;saved_p_mw&#39;</span><span class="p">,</span> <span class="s1">&#39;saved_q_mvar&#39;</span><span class="p">,</span> <span class="s1">&#39;saved_dc_bus_index&#39;</span><span class="p">,</span> <span class="s1">&#39;saved_ac_node&#39;</span><span class="p">)</span>
+    <span class="n">LOCAL_PROPERTIES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PsseProperty</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;NAME&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;IB&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;ib&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;N&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;nbrdg&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;ANGMX&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;angmx&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;ANGMN&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;angmn&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;RC&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;rc&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;XC&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;xc&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;EBAS&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;ebas&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;TR&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;tr&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;TAP&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;tap&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;TPMX&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;tpmx&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;TPMN&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;tpmn&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;TSTP&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;tstp&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;SETVL&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;setvl&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;DCPF&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;dcpf&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;MARG&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;marg&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;CNVCOD&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;cnvcod&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the multi-terminal dc converter with RAW defaults.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s2">&quot;Multi-terminal DC converter&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">NAME</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">IB</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ANGMX</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ANGMN</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">RC</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">XC</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">EBAS</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">TR</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">TAP</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">TPMX</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.5</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">TPMN</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.51</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">TSTP</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.00625</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">SETVL</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">DCPF</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">MARG</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">CNVCOD</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">saved_p_mw</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">saved_q_mvar</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">saved_dc_bus_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">saved_ac_node</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="RawMultiTerminalDCConverter.get_id">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.get_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the record identity.</span>
+
+<span class="sd">        :return: PSS/E identity.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">NAME</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">IB</span><span class="si">}</span><span class="s2">&quot;</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="RawMultiTerminalDCBus">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RawMultiTerminalDCBus</span><span class="p">(</span><span class="n">RawObject</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Represent one multi-terminal dc bus record.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;NAME&#39;</span><span class="p">,</span> <span class="s1">&#39;IDC&#39;</span><span class="p">,</span> <span class="s1">&#39;IB&#39;</span><span class="p">,</span> <span class="s1">&#39;AREA&#39;</span><span class="p">,</span> <span class="s1">&#39;ZONE&#39;</span><span class="p">,</span> <span class="s1">&#39;DCNAME&#39;</span><span class="p">,</span> <span class="s1">&#39;IDC2&#39;</span><span class="p">,</span> <span class="s1">&#39;RGRND&#39;</span><span class="p">,</span> <span class="s1">&#39;OWNER&#39;</span><span class="p">,</span> <span class="s1">&#39;saved_voltage_kv&#39;</span><span class="p">)</span>
+    <span class="n">LOCAL_PROPERTIES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PsseProperty</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;NAME&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;IDC&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;idc&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;IB&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;ib&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;AREA&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;area&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;ZONE&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;zone&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;DCNAME&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;dcname&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;IDC2&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;idc2&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;RGRND&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;rgrnd&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;OWNER&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;owner&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the multi-terminal dc bus with RAW defaults.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s2">&quot;Multi-terminal DC bus&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">NAME</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">IDC</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">IB</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">AREA</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ZONE</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">DCNAME</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">IDC2</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">RGRND</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">OWNER</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">saved_voltage_kv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="RawMultiTerminalDCBus.get_id">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.get_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the record identity.</span>
+
+<span class="sd">        :return: PSS/E identity.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">NAME</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">IDC</span><span class="si">}</span><span class="s2">&quot;</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="RawMultiTerminalDCLink">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RawMultiTerminalDCLink</span><span class="p">(</span><span class="n">RawObject</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Represent one multi-terminal dc link record.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;NAME&#39;</span><span class="p">,</span> <span class="s1">&#39;IDC&#39;</span><span class="p">,</span> <span class="s1">&#39;JDC&#39;</span><span class="p">,</span> <span class="s1">&#39;CKT&#39;</span><span class="p">,</span> <span class="s1">&#39;MET&#39;</span><span class="p">,</span> <span class="s1">&#39;RDC&#39;</span><span class="p">,</span> <span class="s1">&#39;LDC&#39;</span><span class="p">)</span>
+    <span class="n">LOCAL_PROPERTIES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PsseProperty</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;NAME&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;IDC&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;idc&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;JDC&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;jdc&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;CKT&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;dcckt&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;MET&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;met&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;RDC&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;rdc&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s2">&quot;LDC&quot;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s2">&quot;ldc&quot;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the multi-terminal dc link with RAW defaults.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s2">&quot;Multi-terminal DC link&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">NAME</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">IDC</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">JDC</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">CKT</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;1&#39;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">MET</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">RDC</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">LDC</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+<div class="viewcode-block" id="RawMultiTerminalDCLink.get_id">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.get_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the record identity.</span>
+
+<span class="sd">        :return: PSS/E identity.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">NAME</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">IDC</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">JDC</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">CKT</span><span class="si">}</span><span class="s2">&quot;</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

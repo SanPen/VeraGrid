@@ -1,0 +1,798 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration package &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.Simulations.InvestmentsEvaluation.Methods package" href="VeraGridEngine.Simulations.InvestmentsEvaluation.Methods.html" />
+    <link rel="prev" title="VeraGridEngine.Simulations.InvestmentsEvaluation package" href="VeraGridEngine.Simulations.InvestmentsEvaluation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#veragridengine-setup-module">VeraGridEngine.setup module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Simulations.InvestmentsEvaluation.html">VeraGridEngine.Simulations.InvestmentsEvaluation package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-simulations-investmentsevaluation-candidategeneration-package">
+<h1>VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration package<a class="headerlink" href="#veragridengine-simulations-investmentsevaluation-candidategeneration-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver">
+<span id="veragridengine-simulations-investmentsevaluation-candidategeneration-candidate-generation-driver-module"></span><h2>VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver module<a class="headerlink" href="#module-VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver.CandidateGenerationDriver">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver.</span></span><span class="sig-name descname"><span class="pre">CandidateGenerationDriver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.html#VeraGridEngine.Devices.multi_circuit.MultiCircuit" title="VeraGridEngine.Devices.multi_circuit.MultiCircuit"><span class="pre">MultiCircuit</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions" title="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions"><span class="pre">CandidateGenerationOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pf_options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Simulations.PowerFlow.html#VeraGridEngine.Simulations.PowerFlow.power_flow_options.PowerFlowOptions" title="VeraGridEngine.Simulations.PowerFlow.power_flow_options.PowerFlowOptions"><span class="pre">PowerFlowOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/InvestmentsEvaluation/CandidateGeneration/candidate_generation_driver.html#CandidateGenerationDriver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver.CandidateGenerationDriver" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.Simulations.html#VeraGridEngine.Simulations.driver_template.DriverTemplate" title="VeraGridEngine.Simulations.driver_template.DriverTemplate"><code class="xref py py-class docutils literal notranslate"><span class="pre">DriverTemplate</span></code></a></p>
+<p>Candidate-investment generator for transmission expansion planning.</p>
+<dl class="simple">
+<dt>Pipeline:</dt><dd><ol class="arabic simple">
+<li><p>Fresh AC power flow (base case): per-branch loading and bus voltage, base-case feasibility.</p></li>
+<li><p>LODF N-1 screening (branches) + base-case voltage screening (buses): flag branches
+overloaded under each single branch outage, and buses outside their voltage limits.
+Voltage screening is base case only - no linear voltage-sensitivity (“QTDF”) utility
+exists in this codebase to make an N-1 pass cheap, and over-voltage is predominantly a
+light-load/base-case phenomenon, so an N solve per contingency would be disproportionate.</p></li>
+<li><p>PTDF-ranked reinforcements, kept as three independently ranked tracks (see <code class="docutils literal notranslate"><span class="pre">run()</span></code>):
+new-line corridors and rating upgrades (line/branch-scale MW relief), static generators
+and batteries (injection-scale MW relief, capped by <code class="docutils literal notranslate"><span class="pre">max_injection_mw</span></code> - orders of
+magnitude below a transmission line’s implicit capacity, so mixing them into one ranked
+list would starve the smaller-scale kinds of verification slots), and shunt reactors
+(p.u. of voltage excess, an entirely different unit).</p></li>
+<li><p>Shortlist: each track’s candidates ranked by its own relief score, annotated with the
+violations they relieve.</p></li>
+<li><p>Fresh AC power flow verification of the top candidate(s) of each track, re-checking both
+branch and voltage violations regardless of which kind is being verified.</p></li>
+</ol>
+</dd>
+</dl>
+<p>With <code class="docutils literal notranslate"><span class="pre">options.use_time_series</span></code> set, step 0 first scans the grid’s time series for the
+hour with the most combined branch overloads and bus voltage violations, and the whole
+pipeline above then runs at that single hour instead of the grid’s current snapshot values.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver.CandidateGenerationDriver.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Candidate</span> <span class="pre">investment</span> <span class="pre">generator'</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver.CandidateGenerationDriver.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver.CandidateGenerationDriver.options">
+<span class="sig-name descname"><span class="pre">options</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions" title="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions"><span class="pre">CandidateGenerationOptions</span></a></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver.CandidateGenerationDriver.options" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver.CandidateGenerationDriver.pf_options">
+<span class="sig-name descname"><span class="pre">pf_options</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Simulations.PowerFlow.html#VeraGridEngine.Simulations.PowerFlow.power_flow_options.PowerFlowOptions" title="VeraGridEngine.Simulations.PowerFlow.power_flow_options.PowerFlowOptions"><span class="pre">PowerFlowOptions</span></a></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver.CandidateGenerationDriver.pf_options" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver.CandidateGenerationDriver.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/InvestmentsEvaluation/CandidateGeneration/candidate_generation_driver.html#CandidateGenerationDriver.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver.CandidateGenerationDriver.run" title="Link to this definition"></a></dt>
+<dd><p>Execute the full candidate-generation pipeline and populate <code class="docutils literal notranslate"><span class="pre">self.results</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver.CandidateGenerationDriver.scn_idx">
+<span class="sig-name descname"><span class="pre">scn_idx</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver.CandidateGenerationDriver.scn_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options">
+<span id="veragridengine-simulations-investmentsevaluation-candidategeneration-candidate-generation-options-module"></span><h2>VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options module<a class="headerlink" href="#module-VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.</span></span><span class="sig-name descname"><span class="pre">CandidateGenerationOptions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">top_n_corridors</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_overload_threshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n1_overload_threshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ptdf_threshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verify_top_k</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_time_series</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_indices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">int64</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">battery_duration_hours</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shunt_bmax_margin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_injection_mw</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">50.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shunt_cost_per_mvar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">23625.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">static_gen_cost_per_mw</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1000000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">battery_cost_per_mwh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">247000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line_cost_per_mva</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">13000.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/InvestmentsEvaluation/CandidateGeneration/candidate_generation_options.html#CandidateGenerationOptions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Options for the candidate-investment generator.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.base_overload_threshold">
+<span class="sig-name descname"><span class="pre">base_overload_threshold</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.base_overload_threshold" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.battery_cost_per_mwh">
+<span class="sig-name descname"><span class="pre">battery_cost_per_mwh</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.battery_cost_per_mwh" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.battery_duration_hours">
+<span class="sig-name descname"><span class="pre">battery_duration_hours</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.battery_duration_hours" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.line_cost_per_mva">
+<span class="sig-name descname"><span class="pre">line_cost_per_mva</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.line_cost_per_mva" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.max_injection_mw">
+<span class="sig-name descname"><span class="pre">max_injection_mw</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.max_injection_mw" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.n1_overload_threshold">
+<span class="sig-name descname"><span class="pre">n1_overload_threshold</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.n1_overload_threshold" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.ptdf_threshold">
+<span class="sig-name descname"><span class="pre">ptdf_threshold</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.ptdf_threshold" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.shunt_bmax_margin">
+<span class="sig-name descname"><span class="pre">shunt_bmax_margin</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.shunt_bmax_margin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.shunt_cost_per_mvar">
+<span class="sig-name descname"><span class="pre">shunt_cost_per_mvar</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.shunt_cost_per_mvar" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.static_gen_cost_per_mw">
+<span class="sig-name descname"><span class="pre">static_gen_cost_per_mw</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.static_gen_cost_per_mw" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.time_indices">
+<span class="sig-name descname"><span class="pre">time_indices</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">int64</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.time_indices" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.top_n_corridors">
+<span class="sig-name descname"><span class="pre">top_n_corridors</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.top_n_corridors" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.use_time_series">
+<span class="sig-name descname"><span class="pre">use_time_series</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.use_time_series" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.verify_top_k">
+<span class="sig-name descname"><span class="pre">verify_top_k</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions.verify_top_k" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results">
+<span id="veragridengine-simulations-investmentsevaluation-candidategeneration-candidate-generation-results-module"></span><h2>VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results module<a class="headerlink" href="#module-VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.</span></span><span class="sig-name descname"><span class="pre">CandidateGenerationResults</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/InvestmentsEvaluation/CandidateGeneration/candidate_generation_results.html#CandidateGenerationResults"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Results of the candidate-investment generator pipeline.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.base_case_converged">
+<span class="sig-name descname"><span class="pre">base_case_converged</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.base_case_converged" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.base_case_feasible">
+<span class="sig-name descname"><span class="pre">base_case_feasible</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.base_case_feasible" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.base_loading_report">
+<span class="sig-name descname"><span class="pre">base_loading_report</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.base_loading_report" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.base_violations">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">base_violations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord" title="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord"><span class="pre">ViolationRecord</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.base_violations" title="Link to this definition"></a></dt>
+<dd><p>Base-case (N) violations.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.candidates">
+<span class="sig-name descname"><span class="pre">candidates</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate" title="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate"><span class="pre">ReinforcementCandidate</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.candidates" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.critical_time_idx">
+<span class="sig-name descname"><span class="pre">critical_time_idx</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.critical_time_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.critical_time_label">
+<span class="sig-name descname"><span class="pre">critical_time_label</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.critical_time_label" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.injection_candidates">
+<span class="sig-name descname"><span class="pre">injection_candidates</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate" title="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate"><span class="pre">ReinforcementCandidate</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.injection_candidates" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.n1_violations">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">n1_violations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord" title="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord"><span class="pre">ViolationRecord</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.n1_violations" title="Link to this definition"></a></dt>
+<dd><p>N-1 violations.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.n_overloaded_at_critical">
+<span class="sig-name descname"><span class="pre">n_overloaded_at_critical</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.n_overloaded_at_critical" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.n_voltage_violated_at_critical">
+<span class="sig-name descname"><span class="pre">n_voltage_violated_at_critical</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.n_voltage_violated_at_critical" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.summary_text">
+<span class="sig-name descname"><span class="pre">summary_text</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/InvestmentsEvaluation/CandidateGeneration/candidate_generation_results.html#CandidateGenerationResults.summary_text"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.summary_text" title="Link to this definition"></a></dt>
+<dd><p>Assemble the textual report shown in the GUI: base-case status, per-branch loading extract,
+the N-1 violation list, and the verification outcome for the top candidate(s).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.verification_report">
+<span class="sig-name descname"><span class="pre">verification_report</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.verification_report" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.verified_candidates">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">verified_candidates</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate" title="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate"><span class="pre">ReinforcementCandidate</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.verified_candidates" title="Link to this definition"></a></dt>
+<dd><p>Overload-relief candidates that passed verification: verified with a converged AC power
+flow and no new violations introduced. This is the shortlist offered to the user in the GUI.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.verified_injection_candidates">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">verified_injection_candidates</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate" title="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate"><span class="pre">ReinforcementCandidate</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.verified_injection_candidates" title="Link to this definition"></a></dt>
+<dd><p>Injection-relief (static generator/battery) candidates that passed verification: verified
+with a converged AC power flow and no new violations introduced.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.verified_voltage_candidates">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">verified_voltage_candidates</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate" title="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate"><span class="pre">ReinforcementCandidate</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.verified_voltage_candidates" title="Link to this definition"></a></dt>
+<dd><p>Voltage-relief (shunt reactor) candidates that passed verification: verified with a
+converged AC power flow and no new violations introduced.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.violations">
+<span class="sig-name descname"><span class="pre">violations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord" title="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord"><span class="pre">ViolationRecord</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.violations" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.voltage_candidates">
+<span class="sig-name descname"><span class="pre">voltage_candidates</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate" title="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate"><span class="pre">ReinforcementCandidate</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.voltage_candidates" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.voltage_violation_report">
+<span class="sig-name descname"><span class="pre">voltage_violation_report</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.voltage_violation_report" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.voltage_violations">
+<span class="sig-name descname"><span class="pre">voltage_violations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord" title="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord"><span class="pre">VoltageViolationRecord</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.voltage_violations" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.</span></span><span class="sig-name descname"><span class="pre">ReinforcementCandidate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.CandidateKind" title="VeraGridEngine.enumerations.CandidateKind"><span class="pre">CandidateKind</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/InvestmentsEvaluation/CandidateGeneration/candidate_generation_results.html#ReinforcementCandidate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A candidate reinforcement: a new line on a corridor, a rating upgrade of an existing branch, a
+shunt reactor, a static generator, or a battery. Carries enough to be scored, annotated with the
+violations it relieves, and materialised as an <code class="docutils literal notranslate"><span class="pre">Investment</span></code>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.apply">
+<span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">circuit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.html#VeraGridEngine.Devices.multi_circuit.MultiCircuit" title="VeraGridEngine.Devices.multi_circuit.MultiCircuit"><span class="pre">MultiCircuit</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dev.InvestmentsGroup</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dev.EditableDevice</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/InvestmentsEvaluation/CandidateGeneration/candidate_generation_results.html#ReinforcementCandidate.apply"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.apply" title="Link to this definition"></a></dt>
+<dd><p>Materialise this candidate on the given circuit as <code class="docutils literal notranslate"><span class="pre">Investment</span></code> object(s) in <code class="docutils literal notranslate"><span class="pre">group</span></code>.</p>
+<p>For a new-line candidate a new <code class="docutils literal notranslate"><span class="pre">Line</span></code> device is added to the circuit (inactive) and one
+investment activates it.</p>
+<p>For an upgrade the branch is <em>copied</em>, the copy’s rate is set to the new value and it is
+added inactive; two investments are added to the group: one activates the uprated copy and
+one deactivates the original branch. This keeps the corridor’s topology while raising its
+rating, and — unlike a <code class="docutils literal notranslate"><span class="pre">prop</span></code>/<code class="docutils literal notranslate"><span class="pre">value</span></code> investment — works through the activation-only
+investments framework (optimizer and Variations panel), which never applies <code class="docutils literal notranslate"><span class="pre">prop</span></code>/
+<code class="docutils literal notranslate"><span class="pre">value</span></code>. The base grid is left untouched until the investments are applied.</p>
+<p>Shunt reactor, static generator and battery candidates are all brand-new devices with
+nothing existing to deactivate, so they follow the same single-device/single-investment
+pattern as the new-line candidate: built inactive, added to the circuit, and wrapped in one
+investment that activates them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>circuit</strong> – The circuit to add to (the same one the generator ran on).</p></li>
+<li><p><strong>group</strong> – The investments group to attach to.</p></li>
+<li><p><strong>logger</strong> – Logger for messages.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The newly created device (for drawing), or <code class="docutils literal notranslate"><span class="pre">None</span></code> if nothing new is drawable.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.b">
+<span class="sig-name descname"><span class="pre">b</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.b" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.battery_enom">
+<span class="sig-name descname"><span class="pre">battery_enom</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.battery_enom" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.battery_pmax">
+<span class="sig-name descname"><span class="pre">battery_pmax</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.battery_pmax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.branch_idx">
+<span class="sig-name descname"><span class="pre">branch_idx</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.branch_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.bus_from">
+<span class="sig-name descname"><span class="pre">bus_from</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dev.Bus</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.bus_from" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.bus_from_idx">
+<span class="sig-name descname"><span class="pre">bus_from_idx</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.bus_from_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.bus_to">
+<span class="sig-name descname"><span class="pre">bus_to</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dev.Bus</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.bus_to" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.bus_to_idx">
+<span class="sig-name descname"><span class="pre">bus_to_idx</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.bus_to_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.capex">
+<span class="sig-name descname"><span class="pre">capex</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.capex" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.group_name">
+<span class="sig-name descname"><span class="pre">group_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/InvestmentsEvaluation/CandidateGeneration/candidate_generation_results.html#ReinforcementCandidate.group_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.group_name" title="Link to this definition"></a></dt>
+<dd><p>Name of the investments group this candidate goes into: the asset it represents.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.injection_bus">
+<span class="sig-name descname"><span class="pre">injection_bus</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dev.Bus</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.injection_bus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.injection_bus_idx">
+<span class="sig-name descname"><span class="pre">injection_bus_idx</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.injection_bus_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.injection_p">
+<span class="sig-name descname"><span class="pre">injection_p</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.injection_p" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.injection_snom">
+<span class="sig-name descname"><span class="pre">injection_snom</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.injection_snom" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.kind">
+<span class="sig-name descname"><span class="pre">kind</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.CandidateKind" title="VeraGridEngine.enumerations.CandidateKind"><span class="pre">CandidateKind</span></a></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.kind" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.label">
+<span class="sig-name descname"><span class="pre">label</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/InvestmentsEvaluation/CandidateGeneration/candidate_generation_results.html#ReinforcementCandidate.label"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.label" title="Link to this definition"></a></dt>
+<dd><p>Human-readable one-line label for the candidate list in the GUI.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.n_new_violations">
+<span class="sig-name descname"><span class="pre">n_new_violations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.n_new_violations" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.n_new_voltage_violations">
+<span class="sig-name descname"><span class="pre">n_new_voltage_violations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.n_new_voltage_violations" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.n_resolved">
+<span class="sig-name descname"><span class="pre">n_resolved</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.n_resolved" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.n_targeted">
+<span class="sig-name descname"><span class="pre">n_targeted</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.n_targeted" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.n_voltage_resolved">
+<span class="sig-name descname"><span class="pre">n_voltage_resolved</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.n_voltage_resolved" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.n_voltage_targeted">
+<span class="sig-name descname"><span class="pre">n_voltage_targeted</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.n_voltage_targeted" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.new_rate">
+<span class="sig-name descname"><span class="pre">new_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.new_rate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.old_rate">
+<span class="sig-name descname"><span class="pre">old_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.old_rate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.r">
+<span class="sig-name descname"><span class="pre">r</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.r" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.rate">
+<span class="sig-name descname"><span class="pre">rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.rate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.relieved_violations">
+<span class="sig-name descname"><span class="pre">relieved_violations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord" title="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord"><span class="pre">ViolationRecord</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.relieved_violations" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.relieved_voltage_violations">
+<span class="sig-name descname"><span class="pre">relieved_voltage_violations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord" title="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord"><span class="pre">VoltageViolationRecord</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.relieved_voltage_violations" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.score">
+<span class="sig-name descname"><span class="pre">score</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.score" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.shunt_bmax">
+<span class="sig-name descname"><span class="pre">shunt_bmax</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.shunt_bmax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.shunt_vset">
+<span class="sig-name descname"><span class="pre">shunt_vset</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.shunt_vset" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.target_branch">
+<span class="sig-name descname"><span class="pre">target_branch</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dev.EditableDevice</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.target_branch" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.target_bus">
+<span class="sig-name descname"><span class="pre">target_bus</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dev.Bus</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.target_bus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.target_bus_idx">
+<span class="sig-name descname"><span class="pre">target_bus_idx</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.target_bus_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.verification_converged">
+<span class="sig-name descname"><span class="pre">verification_converged</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.verification_converged" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.verified">
+<span class="sig-name descname"><span class="pre">verified</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.verified" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.verified_ok">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">verified_ok</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.verified_ok" title="Link to this definition"></a></dt>
+<dd><p>Whether this candidate was verified with a converged AC power flow and introduced no new
+branch or voltage violations. This is the gate for displaying a candidate in the GUI
+shortlist.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.x">
+<span class="sig-name descname"><span class="pre">x</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.x" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.</span></span><span class="sig-name descname"><span class="pre">ViolationRecord</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">monitored_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">monitored_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flow</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outage_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outage_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/InvestmentsEvaluation/CandidateGeneration/candidate_generation_results.html#ViolationRecord"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A single overloaded branch, either in the base case or under a branch outage.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.describe">
+<span class="sig-name descname"><span class="pre">describe</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/InvestmentsEvaluation/CandidateGeneration/candidate_generation_results.html#ViolationRecord.describe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.describe" title="Link to this definition"></a></dt>
+<dd><p>One-line description in the requested ‘outage X -&gt; branch Y overloaded (Z%)’ form.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.excess">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">excess</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.excess" title="Link to this definition"></a></dt>
+<dd><p>MW by which <a href="#id1"><span class="problematic" id="id2">|flow|</span></a> exceeds the limit (&gt;= 0).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.flow">
+<span class="sig-name descname"><span class="pre">flow</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.flow" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.is_base_case">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_base_case</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.is_base_case" title="Link to this definition"></a></dt>
+<dd><p>Whether this is a base-case (N) violation rather than an N-1 one.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.limit">
+<span class="sig-name descname"><span class="pre">limit</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.limit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.loading">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">loading</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.loading" title="Link to this definition"></a></dt>
+<dd><p>Loading fraction (<a href="#id3"><span class="problematic" id="id4">|flow|</span></a> / limit).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.monitored_idx">
+<span class="sig-name descname"><span class="pre">monitored_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.monitored_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.monitored_name">
+<span class="sig-name descname"><span class="pre">monitored_name</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.monitored_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.outage_idx">
+<span class="sig-name descname"><span class="pre">outage_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.outage_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.outage_name">
+<span class="sig-name descname"><span class="pre">outage_name</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.outage_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.</span></span><span class="sig-name descname"><span class="pre">VoltageViolationRecord</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bus_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/InvestmentsEvaluation/CandidateGeneration/candidate_generation_results.html#VoltageViolationRecord"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A single bus voltage-magnitude violation, base case only (see <code class="docutils literal notranslate"><span class="pre">CandidateGenerationDriver</span></code>
+docstring for why N-1 voltage screening is out of scope).</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.bus_idx">
+<span class="sig-name descname"><span class="pre">bus_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.bus_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.bus_name">
+<span class="sig-name descname"><span class="pre">bus_name</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.bus_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.describe">
+<span class="sig-name descname"><span class="pre">describe</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/InvestmentsEvaluation/CandidateGeneration/candidate_generation_results.html#VoltageViolationRecord.describe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.describe" title="Link to this definition"></a></dt>
+<dd><p>One-line description in the ‘bus X: Vm pu (&gt; Vmax limit pu)’ form.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.excess">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">excess</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.excess" title="Link to this definition"></a></dt>
+<dd><p>P.u. by which the voltage exceeds its violated bound (&gt;= 0).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.is_overvoltage">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_overvoltage</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.is_overvoltage" title="Link to this definition"></a></dt>
+<dd><p>Whether this violation is an over-voltage (Vm &gt; Vmax).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.is_undervoltage">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_undervoltage</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.is_undervoltage" title="Link to this definition"></a></dt>
+<dd><p>Whether this violation is an under-voltage (Vm &lt; Vmin).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.vm">
+<span class="sig-name descname"><span class="pre">vm</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.vm" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.vmax">
+<span class="sig-name descname"><span class="pre">vmax</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.vmax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.vmin">
+<span class="sig-name descname"><span class="pre">vmin</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.vmin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.Simulations.InvestmentsEvaluation.html" class="btn btn-neutral float-left" title="VeraGridEngine.Simulations.InvestmentsEvaluation package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.Simulations.InvestmentsEvaluation.Methods.html" class="btn btn-neutral float-right" title="VeraGridEngine.Simulations.InvestmentsEvaluation.Methods package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

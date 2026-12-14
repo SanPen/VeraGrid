@@ -10,7 +10,7 @@ class WrappableTableModel(QtCore.QAbstractTableModel):
     Class to populate a Qt table view with the properties of objects
     """
 
-    def __init__(self, parent: QtWidgets.QTableView = None):
+    def __init__(self, parent: QtWidgets.QTableView | None = None):
         """
 
         :param parent: Parent object: the QTableView object

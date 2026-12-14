@@ -64,6 +64,16 @@ class LineLocation(EditableDevice):
                 np.isclose(self.alt, other.alt) and
                 np.isclose(self.seq, other.seq))
 
+    # IMPORTANT: Because LineLocation overrides __eq__, Python automatically sets __hash__ = None
+    # unless __hash__ is explicitly defined here. Keeping object's default identity-based __hash__
+    # is required so LineLocation remains hashable at runtime and ALL_DEV_TYPES stays Hashable for linters.
+    def __hash__(self) -> int:
+        """
+        Keep default identity-based hashing despite custom equality.
+        :return: int
+        """
+        return object.__hash__(self)
+
     def copy(self, forced_new_idtag: bool = False):
         return LineLocation(
             lat=self.lat,
@@ -210,6 +220,16 @@ class LineLocations(EditableDevice):
             if a != b:
                 return False
         return True
+
+    # IMPORTANT: Because LineLocations overrides __eq__, Python automatically sets __hash__ = None
+    # unless __hash__ is explicitly defined here. Keeping object's default identity-based __hash__
+    # is required so LineLocations remains hashable at runtime and ALL_DEV_TYPES stays Hashable for linters.
+    def __hash__(self) -> int:
+        """
+        Keep default identity-based hashing despite custom equality.
+        :return: int
+        """
+        return object.__hash__(self)
 
     def __str__(self) -> str:
 

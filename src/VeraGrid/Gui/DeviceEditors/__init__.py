@@ -28,7 +28,7 @@ from VeraGrid.Gui.DeviceEditors.TransformerEditor.transformer_device_editor impo
     TransformerDeviceEditor,
     TransformerDeviceEditorDialog,
 )
-from VeraGrid.Gui.DeviceEditors.VscEditor.vsc_device_editor import VscDeviceEditor, VscDeviceEditorDialog
+from VeraGrid.Gui.DeviceEditors.VscEditor.vsc_device_editor import VscDeviceEditorDialog, VscDeviceEditorDialog
 
 __all__ = [
     "ControllableShuntEditor",
@@ -54,6 +54,6 @@ __all__ = [
     "TransformerEditor",
     "TransformerDeviceEditor",
     "TransformerDeviceEditorDialog",
-    "VscDeviceEditor",
+    "VscDeviceEditorDialog",
     "VscDeviceEditorDialog",
 ]

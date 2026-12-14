@@ -1,0 +1,480 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.wind_generation.wind_cont_p_type3_iec &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.wind_generation.wind_cont_p_type3_iec</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.wind_generation.wind_cont_p_type3_iec</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="sd">&quot;&quot;&quot;Equation-backed CGMES IEC Type 3 active-power controller.&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.basic_block_runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_clipped_lookup_expression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.procedural_logic</span><span class="w"> </span><span class="kn">import</span> <span class="n">delay</span><span class="p">,</span> <span class="n">gradlim_const</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="build_wind_cont_p_type3_i_e_c_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.wind_generation.html#VeraGridEngine.Templates.Rms.wind_generation.wind_cont_p_type3_iec.build_wind_cont_p_type3_i_e_c_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_wind_cont_p_type3_i_e_c_template</span><span class="p">(</span>
+        <span class="n">vfactory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">dpmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">999.0</span><span class="p">,</span>
+        <span class="n">dprefmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">999.0</span><span class="p">,</span>
+        <span class="n">dprefmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">999.0</span><span class="p">,</span>
+        <span class="n">dthetamax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">999.0</span><span class="p">,</span>
+        <span class="n">dthetamaxuvrt</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">999.0</span><span class="p">,</span>
+        <span class="n">kdtd</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">kip</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">kpp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">mpuvrt</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">omegaoffset</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">pdtdmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">tdvs</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">thetaemin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">thetauscale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">tomegafiltp3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">tpfiltp3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">tpord</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">tufiltp3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">tomegaref</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">udvs</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">updip</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">omegadtd</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">zeta</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">omegap_curve</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">(),</span>
+        <span class="n">initial_power</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the IEC 61400-27-1 Type 3 P-control and torque-PI realization.</span>
+
+<span class="sd">    :param vfactory: Factory allocating model symbols.</span>
+<span class="sd">    :param name: Optional unique runtime model name.</span>
+<span class="sd">    :param dpmax: Maximum power-order ramp rate in pu per second.</span>
+<span class="sd">    :param dprefmax: Positive turbine reference ramp rate in pu per second.</span>
+<span class="sd">    :param dprefmin: Negative turbine reference ramp rate in pu per second.</span>
+<span class="sd">    :param dthetamax: Torque ramp-rate magnitude in pu per second (RDF spelling).</span>
+<span class="sd">    :param dthetamaxuvrt: UVRT torque ramp-rate magnitude in pu per second.</span>
+<span class="sd">    :param kdtd: Active drivetrain damping gain.</span>
+<span class="sd">    :param kip: Torque PI integral gain.</span>
+<span class="sd">    :param kpp: Torque PI proportional gain.</span>
+<span class="sd">    :param mpuvrt: Select voltage-control torque reset during UVRT.</span>
+<span class="sd">    :param omegaoffset: Offset added to the power-speed reference curve.</span>
+<span class="sd">    :param pdtdmax: Absolute active drivetrain damping power limit.</span>
+<span class="sd">    :param tdvs: Deep-voltage-sag hold delay in seconds.</span>
+<span class="sd">    :param thetaemin: Minimum electrical torque (RDF spelling).</span>
+<span class="sd">    :param thetauscale: Reset-torque voltage scale.</span>
+<span class="sd">    :param tomegafiltp3: Generator-speed measurement filter time.</span>
+<span class="sd">    :param tpfiltp3: Active-power measurement filter time.</span>
+<span class="sd">    :param tpord: Power-order lag time.</span>
+<span class="sd">    :param tufiltp3: Voltage measurement filter time.</span>
+<span class="sd">    :param tomegaref: Speed-reference filter time.</span>
+<span class="sd">    :param udvs: Deep-voltage-sag threshold.</span>
+<span class="sd">    :param updip: P-control voltage-dip threshold.</span>
+<span class="sd">    :param omegadtd: Active drivetrain damping frequency.</span>
+<span class="sd">    :param zeta: Active drivetrain damping damping ratio.</span>
+<span class="sd">    :param omegap_curve: Ordered `(power, speed)` values for `WindLookupTableFunctionKind.omegap`.</span>
+<span class="sd">    :param initial_power: Solved initial turbine active power in pu.</span>
+<span class="sd">    :return: Equation-backed controller with `IpCmdPu`, `OmegaRefPu`, and `PordPu` outputs.</span>
+<span class="sd">    :raises ValueError: Invalid limits, time constants, damping, or lookup curve.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">scalar_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">dpmax</span><span class="p">,</span> <span class="n">dprefmax</span><span class="p">,</span> <span class="n">dprefmin</span><span class="p">,</span> <span class="n">dthetamax</span><span class="p">,</span> <span class="n">dthetamaxuvrt</span><span class="p">,</span> <span class="n">kdtd</span><span class="p">,</span> <span class="n">kip</span><span class="p">,</span> <span class="n">kpp</span><span class="p">,</span>
+        <span class="n">omegaoffset</span><span class="p">,</span> <span class="n">pdtdmax</span><span class="p">,</span> <span class="n">tdvs</span><span class="p">,</span> <span class="n">thetaemin</span><span class="p">,</span> <span class="n">thetauscale</span><span class="p">,</span> <span class="n">tomegafiltp3</span><span class="p">,</span>
+        <span class="n">tpfiltp3</span><span class="p">,</span> <span class="n">tpord</span><span class="p">,</span> <span class="n">tufiltp3</span><span class="p">,</span> <span class="n">tomegaref</span><span class="p">,</span> <span class="n">udvs</span><span class="p">,</span> <span class="n">updip</span><span class="p">,</span> <span class="n">omegadtd</span><span class="p">,</span> <span class="n">zeta</span><span class="p">,</span>
+        <span class="n">initial_power</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">scalar_values</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES WindContPType3IEC values must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">dpmax</span><span class="p">,</span> <span class="n">dprefmax</span><span class="p">,</span> <span class="n">dthetamax</span><span class="p">,</span> <span class="n">dthetamaxuvrt</span><span class="p">,</span> <span class="n">pdtdmax</span><span class="p">,</span> <span class="n">tdvs</span><span class="p">,</span>
+             <span class="n">tomegafiltp3</span><span class="p">,</span> <span class="n">tpfiltp3</span><span class="p">,</span> <span class="n">tpord</span><span class="p">,</span> <span class="n">tufiltp3</span><span class="p">,</span> <span class="n">tomegaref</span><span class="p">,</span>
+             <span class="n">omegadtd</span><span class="p">,</span> <span class="n">zeta</span><span class="p">,</span> <span class="n">initial_power</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES WindContPType3IEC magnitudes and times must be nonnegative&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">dprefmin</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES WindContPType3IEC dprefmin must be nonpositive&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="n">omegap_curve</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">omegap_curve</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES WindContPType3IEC requires at least two omegap curve points&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">point_index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">point_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">omegap_curve</span><span class="p">)):</span>
+        <span class="n">curve_power</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">omegap_curve</span><span class="p">[</span><span class="n">point_index</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">curve_speed</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">omegap_curve</span><span class="p">[</span><span class="n">point_index</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">curve_power</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">curve_speed</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES WindContPType3IEC lookup values must be finite&#39;</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">point_index</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">curve_power</span> <span class="o">&lt;=</span> <span class="nb">float</span><span class="p">(</span><span class="n">omegap_curve</span><span class="p">[</span><span class="n">point_index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES WindContPType3IEC lookup power values must increase&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="n">template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;WindContPType3IEC&#39;</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span>
+    <span class="n">model</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vfactory</span><span class="p">,</span> <span class="n">template_name</span><span class="p">)</span>
+
+    <span class="c1"># Declare the exact CGMES RDF properties so the parsed parameters remain visible.</span>
+    <span class="n">power_ramp_maximum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContPType3IEC.dpmax&#39;</span><span class="p">,</span> <span class="n">dpmax</span><span class="p">)</span>
+    <span class="n">reference_ramp_maximum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContPType3IEC.dprefmax&#39;</span><span class="p">,</span> <span class="n">dprefmax</span><span class="p">)</span>
+    <span class="n">reference_ramp_minimum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContPType3IEC.dprefmin&#39;</span><span class="p">,</span> <span class="n">dprefmin</span><span class="p">)</span>
+    <span class="n">torque_ramp_magnitude</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContPType3IEC.dthetamax&#39;</span><span class="p">,</span> <span class="n">dthetamax</span><span class="p">)</span>
+    <span class="n">torque_uvrt_ramp_magnitude</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span>
+        <span class="s1">&#39;WindContPType3IEC.dthetamaxuvrt&#39;</span><span class="p">,</span> <span class="n">dthetamaxuvrt</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">damping_gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContPType3IEC.kdtd&#39;</span><span class="p">,</span> <span class="n">kdtd</span><span class="p">)</span>
+    <span class="n">integral_gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContPType3IEC.kip&#39;</span><span class="p">,</span> <span class="n">kip</span><span class="p">)</span>
+    <span class="n">proportional_gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContPType3IEC.kpp&#39;</span><span class="p">,</span> <span class="n">kpp</span><span class="p">)</span>
+    <span class="n">uvrt_voltage_mode</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span>
+        <span class="s1">&#39;WindContPType3IEC.mpuvrt&#39;</span><span class="p">,</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">mpuvrt</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">speed_offset</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContPType3IEC.omegaoffset&#39;</span><span class="p">,</span> <span class="n">omegaoffset</span><span class="p">)</span>
+    <span class="n">damping_power_limit</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContPType3IEC.pdtdmax&#39;</span><span class="p">,</span> <span class="n">pdtdmax</span><span class="p">)</span>
+    <span class="n">deep_sag_delay</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContPType3IEC.tdvs&#39;</span><span class="p">,</span> <span class="n">tdvs</span><span class="p">)</span>
+    <span class="n">minimum_torque</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContPType3IEC.thetaemin&#39;</span><span class="p">,</span> <span class="n">thetaemin</span><span class="p">)</span>
+    <span class="n">reset_torque_voltage_scale</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span>
+        <span class="s1">&#39;WindContPType3IEC.thetauscale&#39;</span><span class="p">,</span> <span class="n">thetauscale</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">generator_speed_filter_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span>
+        <span class="s1">&#39;WindContPType3IEC.tomegafiltp3&#39;</span><span class="p">,</span> <span class="n">tomegafiltp3</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">active_power_filter_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span>
+        <span class="s1">&#39;WindContPType3IEC.tpfiltp3&#39;</span><span class="p">,</span> <span class="n">tpfiltp3</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">power_order_filter_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContPType3IEC.tpord&#39;</span><span class="p">,</span> <span class="n">tpord</span><span class="p">)</span>
+    <span class="n">voltage_filter_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContPType3IEC.tufiltp3&#39;</span><span class="p">,</span> <span class="n">tufiltp3</span><span class="p">)</span>
+    <span class="n">speed_reference_filter_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span>
+        <span class="s1">&#39;WindContPType3IEC.tomegaref&#39;</span><span class="p">,</span> <span class="n">tomegaref</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">deep_sag_threshold</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContPType3IEC.udvs&#39;</span><span class="p">,</span> <span class="n">udvs</span><span class="p">)</span>
+    <span class="n">voltage_dip_threshold</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContPType3IEC.updip&#39;</span><span class="p">,</span> <span class="n">updip</span><span class="p">)</span>
+    <span class="n">damping_frequency</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContPType3IEC.omegadtd&#39;</span><span class="p">,</span> <span class="n">omegadtd</span><span class="p">)</span>
+    <span class="n">damping_ratio</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContPType3IEC.zeta&#39;</span><span class="p">,</span> <span class="n">zeta</span><span class="p">)</span>
+
+    <span class="c1"># Expose the turbine-terminal signals as ports consumed by the composite model.</span>
+    <span class="n">power_reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;PwtRefPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">initial_power</span><span class="p">))</span>
+    <span class="n">measured_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;PwtPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">initial_power</span><span class="p">))</span>
+    <span class="n">generator_speed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;OmegaGenPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+    <span class="n">terminal_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;UwtPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+    <span class="n">active_current_limit</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;IpMaxPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+
+    <span class="c1"># Preserve every lookup sample as a runtime parameter for exact RDF curve import.</span>
+    <span class="n">lookup_x_variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">lookup_y_variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">point_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">omegap_curve</span><span class="p">)):</span>
+        <span class="n">lookup_x_variables</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s1">&#39;WindContPType3IEC.omegap_power_</span><span class="si">{</span><span class="n">point_index</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+            <span class="nb">float</span><span class="p">(</span><span class="n">omegap_curve</span><span class="p">[</span><span class="n">point_index</span><span class="p">][</span><span class="mi">0</span><span class="p">]),</span>
+        <span class="p">))</span>
+        <span class="n">lookup_y_variables</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s1">&#39;WindContPType3IEC.omegap_speed_</span><span class="si">{</span><span class="n">point_index</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+            <span class="nb">float</span><span class="p">(</span><span class="n">omegap_curve</span><span class="p">[</span><span class="n">point_index</span><span class="p">][</span><span class="mi">1</span><span class="p">]),</span>
+        <span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># IEC Annex G.3 rate limiters retain sampled outputs between solver boundaries.</span>
+    <span class="n">limited_reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;PwtRefLimitedPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">limited_reference</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">initial_power</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">gradlim_const</span><span class="p">(</span>
+        <span class="n">power_reference</span><span class="p">,</span>
+        <span class="n">reference_ramp_minimum</span><span class="p">,</span>
+        <span class="n">reference_ramp_maximum</span><span class="p">,</span>
+        <span class="n">limited_reference</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;WindContPType3IEC.ReferenceRamp_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+    <span class="p">))</span>
+    <span class="n">limited_power_order</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;PordRateLimitedPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">limited_power_order</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">initial_power</span><span class="p">)</span>
+
+    <span class="c1"># Filters precede the lookup and control errors as required by Figure 31.</span>
+    <span class="n">filtered_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span>
+        <span class="s1">&#39;FilteredPwtPu&#39;</span><span class="p">,</span> <span class="n">measured_power</span><span class="p">,</span> <span class="n">active_power_filter_time</span><span class="p">,</span>
+        <span class="n">tpfiltp3</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">initial_power</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">filtered_speed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span>
+        <span class="s1">&#39;FilteredOmegaGenPu&#39;</span><span class="p">,</span> <span class="n">generator_speed</span><span class="p">,</span> <span class="n">generator_speed_filter_time</span><span class="p">,</span>
+        <span class="n">tomegafiltp3</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">filtered_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span>
+        <span class="s1">&#39;FilteredUwtPu&#39;</span><span class="p">,</span> <span class="n">terminal_voltage</span><span class="p">,</span> <span class="n">voltage_filter_time</span><span class="p">,</span>
+        <span class="n">tufiltp3</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">lookup_speed</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">build_clipped_lookup_expression</span><span class="p">(</span>
+        <span class="n">filtered_power</span><span class="p">,</span> <span class="n">lookup_x_variables</span><span class="p">,</span> <span class="n">lookup_y_variables</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">unfiltered_speed_reference</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">lookup_speed</span> <span class="o">+</span> <span class="n">speed_offset</span>
+    <span class="n">speed_reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span>
+        <span class="s1">&#39;OmegaRefPu&#39;</span><span class="p">,</span> <span class="n">unfiltered_speed_reference</span><span class="p">,</span> <span class="n">speed_reference_filter_time</span><span class="p">,</span>
+        <span class="n">tomegaref</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">speed_error</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">filtered_speed</span> <span class="o">-</span> <span class="n">speed_reference</span>
+
+    <span class="c1"># Drivetrain damping uses the standard second-order high-pass transfer.</span>
+    <span class="k">if</span> <span class="n">kdtd</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">pdtdmax</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">omegadtd</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">zeta</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">damping_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+            <span class="s1">&#39;DampingPowerPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">damping_speed_state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;PType3DampingSpeedState_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">damping_derivative_state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s1">&#39;PType3DampingDerivativeState_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span>
+            <span class="n">damping_speed_state</span><span class="p">,</span>
+            <span class="n">damping_derivative_state</span><span class="p">,</span>
+            <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span>
+            <span class="n">damping_derivative_state</span><span class="p">,</span>
+            <span class="p">(</span><span class="n">filtered_speed</span> <span class="o">-</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+            <span class="o">-</span> <span class="n">Const</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">damping_ratio</span> <span class="o">*</span> <span class="n">damping_frequency</span> <span class="o">*</span> <span class="n">damping_derivative_state</span>
+            <span class="o">-</span> <span class="n">damping_frequency</span> <span class="o">*</span> <span class="n">damping_frequency</span> <span class="o">*</span> <span class="n">damping_speed_state</span><span class="p">,</span>
+            <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">damping_power</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+            <span class="s1">&#39;DampingPowerPu&#39;</span><span class="p">,</span>
+            <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span>
+                <span class="n">damping_gain</span> <span class="o">*</span> <span class="n">Const</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">damping_ratio</span> <span class="o">*</span> <span class="n">damping_frequency</span>
+                <span class="o">*</span> <span class="n">damping_derivative_state</span><span class="p">,</span>
+                <span class="o">-</span><span class="n">damping_power_limit</span><span class="p">,</span>
+                <span class="n">damping_power_limit</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+        <span class="p">)</span>
+
+    <span class="c1"># The order follows the filtered reference with the IEC dpmax ramp and Tpord lag.</span>
+    <span class="n">power_order_source</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">limited_reference</span> <span class="o">+</span> <span class="n">damping_power</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">gradlim_const</span><span class="p">(</span>
+        <span class="n">power_order_source</span><span class="p">,</span>
+        <span class="o">-</span><span class="n">power_ramp_maximum</span><span class="p">,</span>
+        <span class="n">power_ramp_maximum</span><span class="p">,</span>
+        <span class="n">limited_power_order</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;WindContPType3IEC.PowerOrderRamp_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+    <span class="p">))</span>
+    <span class="n">power_order</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span>
+        <span class="s1">&#39;PordPu&#39;</span><span class="p">,</span> <span class="n">limited_power_order</span><span class="p">,</span> <span class="n">power_order_filter_time</span><span class="p">,</span>
+        <span class="n">tpord</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">initial_power</span><span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="c1"># The voltage dip detector holds torque PI memory after a deep sag.</span>
+    <span class="n">deep_sag_active</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;WindPType3DeepSag_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">mode_dict</span><span class="p">[</span><span class="n">deep_sag_active</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">delay</span><span class="p">(</span>
+        <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">deep_sag_threshold</span> <span class="o">-</span> <span class="n">filtered_voltage</span><span class="p">),</span>
+        <span class="n">deep_sag_delay</span><span class="p">,</span>
+        <span class="n">deep_sag_active</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;WindContPType3IEC.DeepSagDelay_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+    <span class="p">))</span>
+    <span class="n">voltage_dip_active</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span>
+        <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">voltage_dip_threshold</span> <span class="o">-</span> <span class="n">filtered_voltage</span><span class="p">),</span> <span class="n">deep_sag_active</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">uvrt_active</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">uvrt_voltage_mode</span> <span class="o">*</span> <span class="n">voltage_dip_active</span>
+
+    <span class="c1"># Torque PI output is bounded by the current capability and minimum torque.</span>
+    <span class="n">maximum_torque</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span>
+        <span class="n">minimum_torque</span><span class="p">,</span>
+        <span class="n">sym</span><span class="o">.</span><span class="n">safe_divide</span><span class="p">(</span>
+            <span class="n">active_current_limit</span> <span class="o">*</span> <span class="n">filtered_voltage</span><span class="p">,</span>
+            <span class="n">filtered_speed</span><span class="p">,</span>
+            <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">torque_integral</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;PType3TorqueIntegralPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">torque_demand</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">proportional_gain</span> <span class="o">*</span> <span class="n">speed_error</span> <span class="o">+</span> <span class="n">torque_integral</span>
+    <span class="n">torque_limited</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">torque_demand</span><span class="p">,</span> <span class="n">minimum_torque</span><span class="p">,</span> <span class="n">maximum_torque</span><span class="p">)</span>
+    <span class="n">torque_error_direction</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">integral_gain</span> <span class="o">*</span> <span class="n">speed_error</span><span class="p">)</span>
+    <span class="n">torque_upper_limited</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">torque_demand</span> <span class="o">-</span> <span class="n">maximum_torque</span><span class="p">)</span>
+    <span class="n">torque_lower_limited</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">minimum_torque</span> <span class="o">-</span> <span class="n">torque_demand</span><span class="p">)</span>
+    <span class="n">torque_integral_rate</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">integral_gain</span> <span class="o">*</span> <span class="n">speed_error</span> <span class="o">*</span> <span class="p">(</span>
+        <span class="n">torque_error_direction</span> <span class="o">*</span> <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">torque_upper_limited</span><span class="p">)</span>
+        <span class="o">+</span> <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">torque_error_direction</span><span class="p">)</span>
+        <span class="o">*</span> <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">torque_lower_limited</span><span class="p">)</span>
+    <span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">uvrt_active</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">torque_integral</span><span class="p">,</span> <span class="n">torque_integral_rate</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">initial_power</span><span class="p">))</span>
+
+    <span class="c1"># Reset-torque selection and the distinct normal/UVRT torque slew limits.</span>
+    <span class="n">reset_torque</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span>
+        <span class="n">reset_torque_voltage_scale</span> <span class="o">*</span> <span class="n">filtered_voltage</span><span class="p">,</span>
+        <span class="n">minimum_torque</span><span class="p">,</span>
+        <span class="n">maximum_torque</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">torque_command</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">uvrt_active</span><span class="p">)</span> <span class="o">*</span> <span class="n">torque_limited</span>
+        <span class="o">+</span> <span class="n">uvrt_active</span> <span class="o">*</span> <span class="n">reset_torque</span>
+    <span class="p">)</span>
+    <span class="n">torque_ramp</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Type3TorquePu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">torque_ramp</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">initial_power</span><span class="p">)</span>
+    <span class="n">torque_rate_limit</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">uvrt_active</span><span class="p">)</span> <span class="o">*</span> <span class="n">torque_ramp_magnitude</span>
+        <span class="o">+</span> <span class="n">uvrt_active</span> <span class="o">*</span> <span class="n">torque_uvrt_ramp_magnitude</span>
+    <span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">gradlim_const</span><span class="p">(</span>
+        <span class="n">torque_command</span><span class="p">,</span>
+        <span class="o">-</span><span class="n">torque_rate_limit</span><span class="p">,</span>
+        <span class="n">torque_rate_limit</span><span class="p">,</span>
+        <span class="n">torque_ramp</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;WindContPType3IEC.TorqueRamp_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+    <span class="p">))</span>
+
+    <span class="c1"># Generator current command converts electrical torque by filtered voltage.</span>
+    <span class="n">current_command</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;IpCmdPu&#39;</span><span class="p">,</span>
+        <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span>
+            <span class="n">sym</span><span class="o">.</span><span class="n">safe_divide</span><span class="p">(</span>
+                <span class="n">torque_ramp</span> <span class="o">*</span> <span class="n">filtered_speed</span><span class="p">,</span>
+                <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">filtered_voltage</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.01</span><span class="p">)),</span>
+                <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span>
+            <span class="p">),</span>
+            <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+            <span class="n">active_current_limit</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">Const</span><span class="p">(</span><span class="n">initial_power</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="c1"># PwtRefPu and unavailable voltage/current-limit sources remain host inputs; Type 3 composition binds IpCmdPu when the current-source model is present.</span>
+    <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">finish</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">current_command</span><span class="p">,</span> <span class="n">speed_reference</span><span class="p">,</span> <span class="n">power_order</span><span class="p">),</span>
+        <span class="s1">&#39;IEC 61400-27-1 Type 3 P control: filtered power/speed/voltage, omega(p) lookup, &#39;</span>
+        <span class="s1">&#39;sampled reference/order/torque rate limits, torque PI with voltage-sag handling, &#39;</span>
+        <span class="s1">&#39;and second-order active drivetrain damping.&#39;</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -37,6 +37,7 @@ from VeraGrid.Gui.DynamicModelEditor.Workspace.dynamic_editor_entries import Dyn
 from VeraGrid.Gui.DynamicModelEditor.Workspace.Tabs.dynamic_editor_tab import DynamicEditorTab
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
+from VeraGridEngine.Devices.Diagrams.block_diagram import BlockDiagramSignalPair
 from VeraGridEngine.Utils.Symbolic.block import Block, find_connections
 from VeraGridEngine.Utils.Symbolic.dynamic_connection_intent import (DynamicConnectionIntent,
                                                                      DynamicConnectionIntentDirection,
@@ -196,6 +197,35 @@ def _dispose_editor(editor: DynamicBlockEditorGUI) -> None:
     )
     app.processEvents()
     gc.collect()
+
+
+def _build_empty_signal_pair_editor() -> DynamicBlockEditorGUI:
+    """
+    Build an internal editor with no device-interface wiring for pair tests.
+
+    :return: Editor whose working block can receive standalone signal pairs.
+    """
+    circuit: MultiCircuit = gce.MultiCircuit(Sbase=100.0, fbase=50.0)
+    bus: gce.Bus = gce.Bus(name="Signal pair bus", Vnom=10.0)
+    load: Load = gce.Load(name="Signal pair load")
+    working_block: Block = Block(name="signal_pair_container")
+    circuit.add_bus(bus)
+    circuit.add_load(bus=bus, api_obj=load)
+
+    # An internal editor is sufficient here because signal-pair ownership is a
+    # canvas concern and must not depend on root device connector generation.
+    return DynamicBlockEditorGUI(
+        var_factory=circuit.var_factory,
+        current_block=working_block,
+        root_block=working_block,
+        api_object=load,
+        current_theme="Light",
+        circuit=circuit,
+        mode=DynamicSimulationMode.EMT,
+        templates_list=list(),
+        is_root_editor=False,
+        modal=False,
+    )
 
 
 def _build_phase_bus_block(name: str,
@@ -2807,5 +2837,327 @@ def test_branch_template_open_keeps_from_and_to_voltage_refs_separate() -> None:
         assert VarPowerFlowReferenceType.vt_A in input_refs
         assert VarPowerFlowReferenceType.vt_B in input_refs
         assert VarPowerFlowReferenceType.vt_C in input_refs
+    finally:
+        _dispose_editor(editor)
+
+
+def test_signal_pair_rebuild_keeps_duplicate_name_suffixes_separate() -> None:
+    """
+    Keep distinct signal identities separate when legacy names collide.
+
+    :return: None.
+    """
+    _get_app()
+    editor: DynamicBlockEditorGUI = _build_empty_signal_pair_editor()
+    try:
+        first_pair: tuple[graph.PairedItem, graph.PairedItem] | None = editor.create_signal_pair_item(
+            x_pos=100.0,
+            y_pos=100.0,
+        )
+        second_pair: tuple[graph.PairedItem, graph.PairedItem] | None = editor.create_signal_pair_item(
+            x_pos=300.0,
+            y_pos=100.0,
+        )
+        assert first_pair is not None
+        assert second_pair is not None
+        duplicated_first_output: graph.PairedItem | None = graph.duplicate_paired_item(first_pair[1])
+        assert duplicated_first_output is not None
+
+        # Creation owns one relation per From block, while duplicating a To
+        # appends only the new output UID to that existing family.
+        first_relation: BlockDiagramSignalPair | None = editor.diagram.get_signal_pair(
+            signal_pair_uid=first_pair[0].subsys.uid,
+        )
+        second_relation: BlockDiagramSignalPair | None = editor.diagram.get_signal_pair(
+            signal_pair_uid=second_pair[0].subsys.uid,
+        )
+        assert first_relation is not None
+        assert second_relation is not None
+        assert first_relation.get_from_block_uid() == first_pair[0].subsys.uid
+        assert first_relation.get_to_block_uids() == (
+            first_pair[1].subsys.uid,
+            duplicated_first_output.subsys.uid,
+        )
+        assert second_relation.get_from_block_uid() == second_pair[0].subsys.uid
+        assert second_relation.get_to_block_uids() == (second_pair[1].subsys.uid,)
+
+        first_input: graph.PairedItem = first_pair[0]
+        second_input: graph.PairedItem = second_pair[0]
+        second_output: graph.PairedItem = second_pair[1]
+        first_input_uid: int = first_input.subsys.uid
+        first_output_uid: int = first_pair[1].subsys.uid
+        duplicated_first_output_uid: int = duplicated_first_output.subsys.uid
+        second_input_uid: int = second_input.subsys.uid
+        second_output_uid: int = second_output.subsys.uid
+
+        # Reproduce a document created after the editor counter was reset: two
+        # independent families carry the same From1/To1 presentation suffix.
+        second_input.subsys.name = first_input.subsys.name
+        second_output.subsys.name = first_pair[1].subsys.name
+        editor.rebuild_scene_from_diagram()
+
+        rebuilt_inputs: list[graph.PairedItem] = list()
+        scene_item: QtWidgets.QGraphicsItem
+        for scene_item in editor.scene.items():
+            if isinstance(scene_item, graph.PairedItem) and scene_item.is_signal_in:
+                rebuilt_inputs.append(scene_item)
+            else:
+                pass
+
+        assert len(rebuilt_inputs) == 2
+        rebuilt_input: graph.PairedItem
+        rebuilt_input_uids: set[int] = set()
+        for rebuilt_input in rebuilt_inputs:
+            rebuilt_input_uid: int = rebuilt_input.subsys.uid
+            rebuilt_input_uids.add(rebuilt_input_uid)
+            assert rebuilt_input.paired_items is not None
+            expected_output_count: int = 2 if rebuilt_input_uid == first_input_uid else 1
+            assert len(rebuilt_input.paired_items) == expected_output_count
+            paired_item: graph.PairedItem
+            for paired_item in rebuilt_input.paired_items:
+                rebuilt_relation: BlockDiagramSignalPair | None = editor.diagram.get_signal_pair_by_to_block_uid(
+                    to_block_uid=paired_item.subsys.uid,
+                )
+                assert rebuilt_relation is not None
+                assert rebuilt_relation.get_from_block_uid() == rebuilt_input_uid
+
+        assert rebuilt_input_uids == set((first_input_uid, second_input_uid))
+
+        # Selecting from either side must highlight only this pair family. In
+        # particular, selecting one To must use persisted ownership even after
+        # the runtime paired-items cache is deliberately cleared.
+        first_rebuilt_input: graph.PairedItem | None = None
+        for rebuilt_input in rebuilt_inputs:
+            if rebuilt_input.subsys.uid == first_input_uid:
+                first_rebuilt_input = rebuilt_input
+            else:
+                pass
+        assert first_rebuilt_input is not None
+        assert first_rebuilt_input.paired_items is not None
+        first_rebuilt_output: graph.PairedItem = first_rebuilt_input.paired_items[0]
+
+        all_pair_items: list[graph.PairedItem] = list()
+        for scene_item in editor.scene.items():
+            if isinstance(scene_item, graph.PairedItem):
+                all_pair_items.append(scene_item)
+            else:
+                pass
+        pair_scene_item: graph.PairedItem
+        for pair_scene_item in all_pair_items:
+            pair_scene_item.paired_items = None
+
+        first_rebuilt_output.select_group()
+        selected_pair_items: list[graph.PairedItem] = list()
+        for scene_item in editor.scene.selectedItems():
+            if isinstance(scene_item, graph.PairedItem):
+                selected_pair_items.append(scene_item)
+            else:
+                pass
+        assert len(selected_pair_items) == 3
+        selected_pair_uids: set[int] = set()
+        for pair_scene_item in selected_pair_items:
+            selected_pair_uids.add(pair_scene_item.subsys.uid)
+        assert selected_pair_uids == set((
+            first_input_uid,
+            first_output_uid,
+            duplicated_first_output_uid,
+        ))
+
+        # Deleting one From family must also use persistence after the runtime
+        # cache was cleared, leaving the other family materialized.
+        input_to_remove: graph.PairedItem | None = None
+        for rebuilt_input in rebuilt_inputs:
+            if rebuilt_input.subsys.uid == first_input_uid:
+                input_to_remove = rebuilt_input
+            else:
+                pass
+        assert input_to_remove is not None
+        editor.remove_block_item(input_to_remove)
+
+        remaining_pair_items: list[graph.PairedItem] = list()
+        for scene_item in editor.scene.items():
+            if isinstance(scene_item, graph.PairedItem):
+                remaining_pair_items.append(scene_item)
+            else:
+                pass
+        assert len(remaining_pair_items) == 2
+        remaining_pair_uids: set[int] = set()
+        for pair_scene_item in remaining_pair_items:
+            remaining_pair_uids.add(pair_scene_item.subsys.uid)
+        assert remaining_pair_uids == set((second_input_uid, second_output_uid))
+        assert editor.diagram.get_signal_pair(first_input_uid) is None
+        assert editor.diagram.get_signal_pair(second_input_uid) is not None
+    finally:
+        _dispose_editor(editor)
+
+
+def test_removing_one_signal_pair_output_updates_persisted_ownership() -> None:
+    """Remove one To without deleting its From or sibling output relation.
+
+    :return: None.
+    """
+    _get_app()
+    editor: DynamicBlockEditorGUI = _build_empty_signal_pair_editor()
+    try:
+        signal_pair_items: tuple[graph.PairedItem, graph.PairedItem] | None = editor.create_signal_pair_item(
+            x_pos=100.0,
+            y_pos=100.0,
+        )
+        assert signal_pair_items is not None
+        duplicated_output: graph.PairedItem | None = graph.duplicate_paired_item(
+            original=signal_pair_items[1],
+        )
+        assert duplicated_output is not None
+
+        signal_input_uid: int = signal_pair_items[0].subsys.uid
+        retained_output_uid: int = signal_pair_items[1].subsys.uid
+        removed_output_uid: int = duplicated_output.subsys.uid
+
+        # Deletion must resolve ownership structurally even with no runtime
+        # back-reference from the selected To tag.
+        duplicated_output.paired_items = None
+        editor.remove_block_item(duplicated_output)
+
+        persisted_pair: BlockDiagramSignalPair | None = editor.diagram.get_signal_pair(
+            signal_pair_uid=signal_input_uid,
+        )
+        assert persisted_pair is not None
+        assert persisted_pair.get_to_block_uids() == (retained_output_uid,)
+        retained_input_item: graph.DynamicBlockGraphicsItem | None = editor.get_scene_item_by_block_uid(
+            signal_input_uid,
+        )
+        assert isinstance(retained_input_item, graph.PairedItem)
+        assert retained_input_item.paired_items is not None
+        assert len(retained_input_item.paired_items) == 1
+        assert retained_input_item.paired_items[0].subsys.uid == retained_output_uid
+        assert editor.get_scene_item_by_block_uid(retained_output_uid) is not None
+        assert editor.get_scene_item_by_block_uid(removed_output_uid) is None
+    finally:
+        _dispose_editor(editor)
+
+
+def test_legacy_signal_pairs_migrate_without_symbolic_uid_matching() -> None:
+    """Migrate legacy pairs by object identity and then by a unique suffix.
+
+    :return: None.
+    """
+    _get_app()
+    editor: DynamicBlockEditorGUI = _build_empty_signal_pair_editor()
+    try:
+        shared_var_pair: tuple[graph.PairedItem, graph.PairedItem] | None = editor.create_signal_pair_item(
+            x_pos=100.0,
+            y_pos=100.0,
+        )
+        suffix_pair: tuple[graph.PairedItem, graph.PairedItem] | None = editor.create_signal_pair_item(
+            x_pos=300.0,
+            y_pos=100.0,
+        )
+        assert shared_var_pair is not None
+        assert suffix_pair is not None
+
+        # Simulate a legacy deserializer that produced separate Var instances
+        # for the To side while preserving the historical FromN/ToN names.
+        suffix_output_var: Var = editor.var_factory.add_var(name="legacy_suffix_output")
+        suffix_pair[1].subsys.out_vars[0] = suffix_output_var
+        shared_input_uid: int = shared_var_pair[0].subsys.uid
+        shared_output_uid: int = shared_var_pair[1].subsys.uid
+        suffix_input_uid: int = suffix_pair[0].subsys.uid
+        suffix_output_uid: int = suffix_pair[1].subsys.uid
+        editor.diagram.signal_pair_data = dict()
+
+        editor.rebuild_scene_from_diagram()
+
+        shared_relation: BlockDiagramSignalPair | None = editor.diagram.get_signal_pair(
+            signal_pair_uid=shared_input_uid,
+        )
+        suffix_relation: BlockDiagramSignalPair | None = editor.diagram.get_signal_pair(
+            signal_pair_uid=suffix_input_uid,
+        )
+        assert shared_relation is not None
+        assert suffix_relation is not None
+        assert shared_relation.get_to_block_uids() == (shared_output_uid,)
+        assert suffix_relation.get_to_block_uids() == (suffix_output_uid,)
+    finally:
+        _dispose_editor(editor)
+
+
+def test_legacy_signal_pair_migration_leaves_ambiguous_suffixes_unbound() -> None:
+    """Avoid guessing when distinct legacy pairs expose the same suffix.
+
+    :return: None.
+    """
+    _get_app()
+    editor: DynamicBlockEditorGUI = _build_empty_signal_pair_editor()
+    try:
+        first_pair: tuple[graph.PairedItem, graph.PairedItem] | None = editor.create_signal_pair_item(
+            x_pos=100.0,
+            y_pos=100.0,
+        )
+        second_pair: tuple[graph.PairedItem, graph.PairedItem] | None = editor.create_signal_pair_item(
+            x_pos=300.0,
+            y_pos=100.0,
+        )
+        assert first_pair is not None
+        assert second_pair is not None
+
+        # Remove exact object identity and make both name families collide.
+        first_pair[1].subsys.out_vars[0] = editor.var_factory.add_var(name="legacy_first_output")
+        second_pair[1].subsys.out_vars[0] = editor.var_factory.add_var(name="legacy_second_output")
+        second_pair[0].subsys.name = first_pair[0].subsys.name
+        second_pair[1].subsys.name = first_pair[1].subsys.name
+        pair_block_uids: tuple[int, int, int, int] = (
+            first_pair[0].subsys.uid,
+            first_pair[1].subsys.uid,
+            second_pair[0].subsys.uid,
+            second_pair[1].subsys.uid,
+        )
+        editor.diagram.signal_pair_data = dict()
+
+        editor.rebuild_scene_from_diagram()
+
+        assert len(editor.diagram.signal_pair_data) == 0
+        pair_block_uid: int
+        for pair_block_uid in pair_block_uids:
+            rebuilt_item: graph.DynamicBlockGraphicsItem | None = editor.get_scene_item_by_block_uid(
+                block_uid=pair_block_uid,
+            )
+            assert isinstance(rebuilt_item, graph.PairedItem)
+            assert rebuilt_item.paired_items is None
+    finally:
+        _dispose_editor(editor)
+
+
+def test_signal_pair_rebuild_advances_creation_counter_to_persisted_maximum() -> None:
+    """
+    Allocate a fresh pair suffix after every pair restored from the diagram.
+
+    :return: None.
+    """
+    _get_app()
+    editor: DynamicBlockEditorGUI = _build_empty_signal_pair_editor()
+    try:
+        first_pair: tuple[graph.PairedItem, graph.PairedItem] | None = editor.create_signal_pair_item(
+            x_pos=100.0,
+            y_pos=100.0,
+        )
+        second_pair: tuple[graph.PairedItem, graph.PairedItem] | None = editor.create_signal_pair_item(
+            x_pos=300.0,
+            y_pos=100.0,
+        )
+        assert first_pair is not None
+        assert second_pair is not None
+
+        # A newly constructed editor starts its runtime counters from zero, so
+        # rebuilding must recover the highest suffix from persisted blocks.
+        editor.block_counters.clear()
+        editor.rebuild_scene_from_diagram()
+        third_pair: tuple[graph.PairedItem, graph.PairedItem] | None = editor.create_signal_pair_item(
+            x_pos=500.0,
+            y_pos=100.0,
+        )
+
+        assert third_pair is not None
+        assert third_pair[0].subsys.name == "From3"
+        assert third_pair[1].subsys.name == "To3"
     finally:
         _dispose_editor(editor)

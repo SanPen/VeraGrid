@@ -15,6 +15,10 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction import SiennaReserveDirection
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import parse_sienna_cost_curve
+from VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction import parse_sienna_reserve_direction
+from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import sienna_cost_curve_to_json
+from VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction import sienna_reserve_direction_to_json
 
 class SiennaGroupReserve(SiennaSchemaModel):
     """Expose every declared GroupReserve property through fixed slots."""
@@ -41,8 +45,6 @@ def parse_sienna_group_reserve(data: dict[str, Any]) -> SiennaGroupReserve:
     :return: Typed GroupReserve object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import parse_sienna_cost_curve
-    from VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction import parse_sienna_reserve_direction
     return SiennaGroupReserve(id=get_required_value(data, 'id', 'GroupReserve'), name=get_required_value(data, 'name', 'GroupReserve'), available=get_required_value(data, 'available', 'GroupReserve'), requirement=get_required_value(data, 'requirement', 'GroupReserve'), variable=None if data.get('variable', None) is None else parse_sienna_cost_curve(data.get('variable', None)), reserve_direction=parse_sienna_reserve_direction(get_required_value(data, 'reserve_direction', 'GroupReserve')))
 
 def sienna_group_reserve_to_json(value: SiennaGroupReserve) -> dict[str, Any]:
@@ -51,6 +53,4 @@ def sienna_group_reserve_to_json(value: SiennaGroupReserve) -> dict[str, Any]:
     :param value: Typed GroupReserve object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import sienna_cost_curve_to_json
-    from VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction import sienna_reserve_direction_to_json
     return {'id': value.id, 'name': value.name, 'available': value.available, 'requirement': value.requirement, 'variable': None if value.variable is None else sienna_cost_curve_to_json(value.variable), 'reserve_direction': sienna_reserve_direction_to_json(value.reserve_direction)}

@@ -13,7 +13,7 @@ from pathlib import Path
 from PySide6 import QtCore, QtWidgets
 
 from VeraGrid.Gui.gui_functions import ComboModel, ComboStableKey
-from VeraGrid.Gui.Main.SubClasses.Settings.configuration import (
+from VeraGrid.Gui.Settings.configuration import (
     config_data_to_struct,
     get_combo_box_config_value,
     set_combo_box_config_value,

@@ -10,6 +10,7 @@ import time
 import VeraGridEngine.Simulations.PowerFlow.NumericalMethods.common_functions as cf
 from VeraGridEngine.Simulations.PowerFlow.power_flow_results import NumericPowerFlowResults
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls import (control_q_inside_method,
+                                                                                     get_reactive_power_control_contributions,
                                                                                      compute_slack_distribution)
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.common_functions import power_flow_post_process_nonlinear
 from VeraGridEngine.basic_structures import Vec, CxVec, CscMat, IntVec
@@ -97,13 +98,13 @@ def FDPF(nc: NumericalCircuit,
                                        It=np.zeros(nc.nbr, dtype=float),
                                        loading=np.zeros(nc.nbr, dtype=float),
                                        losses=np.zeros(nc.nbr, dtype=float),
-                                       Pfp_vsc=np.zeros(nc.nvsc, dtype=float),
-                                       Pfn_vsc=np.zeros(nc.nvsc, dtype=float),
-                                       St_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                       If_vsc=np.zeros(nc.nvsc, dtype=float),
-                                       It_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                       losses_vsc=np.zeros(nc.nvsc, dtype=float),
-                                       loading_vsc=np.zeros(nc.nvsc, dtype=float),
+                                       Pfp_vsc=np.zeros(nc.nconv, dtype=float),
+                                       Pfn_vsc=np.zeros(nc.nconv, dtype=float),
+                                       St_vsc=np.zeros(nc.nconv, dtype=complex),
+                                       If_vsc=np.zeros(nc.nconv, dtype=float),
+                                       It_vsc=np.zeros(nc.nconv, dtype=complex),
+                                       losses_vsc=np.zeros(nc.nconv, dtype=float),
+                                       loading_vsc=np.zeros(nc.nconv, dtype=float),
                                        Sf_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                        St_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                        losses_hvdc=np.zeros(nc.nhvdc, dtype=complex),
@@ -126,13 +127,13 @@ def FDPF(nc: NumericalCircuit,
                                        It=np.zeros(nc.nbr, dtype=float),
                                        loading=np.zeros(nc.nbr, dtype=float),
                                        losses=np.zeros(nc.nbr, dtype=float),
-                                       Pfp_vsc=np.zeros(nc.nvsc, dtype=float),
-                                       Pfn_vsc=np.zeros(nc.nvsc, dtype=float),
-                                       St_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                       If_vsc=np.zeros(nc.nvsc, dtype=float),
-                                       It_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                       losses_vsc=np.zeros(nc.nvsc, dtype=float),
-                                       loading_vsc=np.zeros(nc.nvsc, dtype=float),
+                                       Pfp_vsc=np.zeros(nc.nconv, dtype=float),
+                                       Pfn_vsc=np.zeros(nc.nconv, dtype=float),
+                                       St_vsc=np.zeros(nc.nconv, dtype=complex),
+                                       If_vsc=np.zeros(nc.nconv, dtype=float),
+                                       It_vsc=np.zeros(nc.nconv, dtype=complex),
+                                       losses_vsc=np.zeros(nc.nconv, dtype=float),
+                                       loading_vsc=np.zeros(nc.nconv, dtype=float),
                                        Sf_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                        St_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                        losses_hvdc=np.zeros(nc.nhvdc, dtype=complex),
@@ -144,7 +145,7 @@ def FDPF(nc: NumericalCircuit,
 
 
     # evaluate initial mismatch
-    Sbus = cf.compute_zip_power(S0, I0, Y0, Vm)  # compute the ZIP power injection
+    Sbus = cf.compute_zip_power(S0, I0, Y0, Vm) + nc.get_exponential_load_injections_pu(Vm)  # compute the ZIP + exp power injection
     Scalc = voltage * np.conj(Ybus * voltage)
     mis = (Scalc - Sbus) / Vm  # complex power mismatch
     dP = mis[blck1_idx].real
@@ -190,7 +191,7 @@ def FDPF(nc: NumericalCircuit,
                 voltage = Vm * np.exp(1j * Va)
 
                 # evaluate mismatch
-                Sbus = cf.compute_zip_power(S0, I0, Y0, Vm)  # compute the ZIP power injection
+                Sbus = cf.compute_zip_power(S0, I0, Y0, Vm) + nc.get_exponential_load_injections_pu(Vm)  # compute the ZIP + exp power injection
                 Scalc = cf.compute_power(Ybus, voltage)
                 mis = (Scalc - Sbus) / Vm  # complex power mismatch
                 dP = mis[blck1_idx].real
@@ -211,7 +212,12 @@ def FDPF(nc: NumericalCircuit,
                 # check and adjust the reactive power
                 # this function passes pv buses to pq when the limits are violated,
                 # but not pq to pv because that is unstable
-                changed, pv, pq, pqv, p = control_q_inside_method(Scalc, S0, pv, pq, pqv, p, Qmin, Qmax)
+                fixed_q: Vec
+                voltage_q: Vec
+                fixed_q, voltage_q = get_reactive_power_control_contributions(
+                    nc, Vm, I0, Y0, np.zeros(nc.nbus, dtype=float))
+                changed, pv, pq, pqv, p = control_q_inside_method(
+                    Scalc, S0, pv, pq, pqv, p, Qmin, Qmax, fixed_q, voltage_q, nc.get_voltage_control_bus_indices())
 
                 if len(changed) > 0:
                     # adjust internal variables to the new pq|pv values
@@ -266,13 +272,13 @@ def FDPF(nc: NumericalCircuit,
                                    It=It,
                                    loading=loading,
                                    losses=losses,
-                                   Pfp_vsc=np.zeros(nc.nvsc, dtype=float),
-                                   Pfn_vsc=np.zeros(nc.nvsc, dtype=float),
-                                   St_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                   If_vsc=np.zeros(nc.nvsc, dtype=float),
-                                   It_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                   losses_vsc=np.zeros(nc.nvsc, dtype=float),
-                                   loading_vsc=np.zeros(nc.nvsc, dtype=float),
+                                   Pfp_vsc=np.zeros(nc.nconv, dtype=float),
+                                   Pfn_vsc=np.zeros(nc.nconv, dtype=float),
+                                   St_vsc=np.zeros(nc.nconv, dtype=complex),
+                                   If_vsc=np.zeros(nc.nconv, dtype=float),
+                                   It_vsc=np.zeros(nc.nconv, dtype=complex),
+                                   losses_vsc=np.zeros(nc.nconv, dtype=float),
+                                   loading_vsc=np.zeros(nc.nconv, dtype=float),
                                    Sf_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                    St_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                    losses_hvdc=np.zeros(nc.nhvdc, dtype=complex),

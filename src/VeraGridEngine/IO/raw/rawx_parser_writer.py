@@ -7,6 +7,7 @@
 from typing import Any, Dict, Tuple, List
 from io import TextIOWrapper
 import json
+import math
 import numpy as np
 
 from VeraGridEngine.IO.raw.raw_functions import get_psse_transformer_impedances
@@ -40,6 +41,37 @@ def parse_rawx(file_name: str, logger: Logger = Logger()) -> PsseCircuit:
         network_data = data['network']
     else:
         logger.add_error('This is not a rawx json file :(')
+        return psse_grid
+
+    case: Any = network_data.get("caseid", None)
+    if (isinstance(case, dict) and isinstance(case.get("fields"), list)
+            and isinstance(case.get("data"), list) and len(case["fields"]) == len(case["data"])
+            and all(isinstance(field, str) for field in case["fields"])):
+        case_values: dict[str, Any] = dict(zip(case["fields"], case["data"]))
+        try:
+            sbase: float = float(case_values.get("sbase", psse_grid.SBASE))
+            frequency: float = float(case_values.get("basfrq", psse_grid.BASFRQ))
+            case_flag: int = int(case_values.get("ic", 0))
+            revision: int = int(case_values.get("rev", psse_grid.REV))
+            transformer_rating: int = int(case_values.get("xfrrat", psse_grid.XFRRAT))
+            nontransformer_rating: int = int(case_values.get("nxfrat", psse_grid.NXFRAT))
+            if math.isfinite(sbase) and sbase > 0.0 and math.isfinite(frequency) and frequency > 0.0:
+                psse_grid.SBASE = sbase
+                psse_grid.BASFRQ = frequency
+                psse_grid.IC = case_flag
+                psse_grid.REV = revision
+                psse_grid.XFRRAT = transformer_rating
+                psse_grid.NXFRAT = nontransformer_rating
+            else:
+                logger.add_error("Invalid RAWX system base or frequency")
+                return psse_grid
+        except (TypeError, ValueError, OverflowError):
+            logger.add_error("Invalid RAWX case identification data")
+            return psse_grid
+    elif case is None:
+        pass
+    else:
+        logger.add_error("Invalid RAWX case identification data")
         return psse_grid
 
     for class_name, psse_property in data_map.items():
@@ -110,7 +142,21 @@ def write_rawx(file_name: str, circuit: PsseCircuit, logger: Logger = Logger()) 
     :param circuit: MultiCircuit instance
     :param logger: Logger instance
     """
+    try:
+        case_flag: int = int(circuit.IC) if str(circuit.IC).strip() else 0
+        sbase: float = float(circuit.SBASE)
+        frequency: float = float(circuit.BASFRQ)
+    except (TypeError, ValueError, OverflowError):
+        logger.add_error("Invalid RAWX case identification data")
+        return logger
+    if not math.isfinite(sbase) or sbase <= 0.0 or not math.isfinite(frequency) or frequency <= 0.0:
+        logger.add_error("Invalid RAWX system base or frequency")
+        return logger
+    else:
+        pass
     data = dict()
+    data["caseid"] = {"fields": ["ic", "sbase", "rev", "xfrrat", "nxfrat", "basfrq"],
+                      "data": [case_flag, sbase, circuit.REV, circuit.XFRRAT, circuit.NXFRAT, frequency]}
 
     circuit.warn_auxiliary_omission(logger)
     for circuit_prop in circuit.get_rawx_properties():

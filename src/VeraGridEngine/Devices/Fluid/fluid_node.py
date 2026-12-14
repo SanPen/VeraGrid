@@ -193,12 +193,14 @@ class FluidNode(PhysicalDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a spillage_cost_prof')
 
-    def get_spillage_cost_at(self, t: int | None) -> float:
+    def get_spillage_cost_at(self, t: int | None, scn_idx: int) -> float:
         """
+
         :param t:
+        :param scn_idx:
         :return:
         """
-        return get_at(self.spillage_cost, self.spillage_cost_prof, t)
+        return get_at(self.spillage_cost, self.spillage_cost_prof, t, scn_idx)
 
     @property
     def loss_factor(self) -> float:
@@ -239,13 +241,14 @@ class FluidNode(PhysicalDevice):
         else:
             raise TypeError(f"Unsupported fluid loss-factor profile: {type(val)!r}")
 
-    def get_loss_factor_at(self, t: int | None) -> float:
-        """Get hourly loss factor at one snapshot.
-
+    def get_loss_factor_at(self, t: int | None, scn_idx: int) -> float:
+        """
+        Get hourly loss factor at one snapshot.
         :param t: Snapshot index, or ``None`` for the scalar value.
+        :param scn_idx:
         :return: Fraction of stored level lost per hour.
         """
-        return get_at(self.loss_factor, self.loss_factor_prof, t)
+        return get_at(self.loss_factor, self.loss_factor_prof, t, scn_idx)
 
     @property
     def inflow_prof(self) -> ProfileFloat:
@@ -264,12 +267,13 @@ class FluidNode(PhysicalDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a inflow_prof')
 
-    def get_inflow_at(self, t: int | None) -> float:
+    def get_inflow_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx:
         :return:
         """
-        return get_at(self.inflow, self.inflow_prof, t)
+        return get_at(self.inflow, self.inflow_prof, t, scn_idx)
 
     @property
     def max_soc_prof(self) -> ProfileFloat:
@@ -288,12 +292,13 @@ class FluidNode(PhysicalDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a max soc prof')
 
-    def get_max_soc_at(self, t: int | None) -> float:
+    def get_max_soc_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx:
         :return:
         """
-        return get_at(self.max_soc, self.max_soc_prof, t)
+        return get_at(self.max_soc, self.max_soc_prof, t, scn_idx)
 
     @property
     def min_soc_prof(self) -> ProfileFloat:
@@ -312,21 +317,23 @@ class FluidNode(PhysicalDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a min soc prof')
 
-    def get_min_soc_at(self, t: int | None) -> float:
+    def get_min_soc_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx:
         :return:
         """
-        return get_at(self.min_soc, self.min_soc_prof, t)
+        return get_at(self.min_soc, self.min_soc_prof, t, scn_idx)
 
-    def copy(self):
+    def copy(self, forced_new_idtag: bool = False) -> 'FluidNode':
         """
         Make a deep copy of this object
+        :param forced_new_idtag: Generate a new idtag instead of preserving the existing one.
         :return: Copy of this object
         """
 
         # make a new instance (separated object in memory)
-        fluid_node = FluidNode()
+        fluid_node = FluidNode(idtag=None if forced_new_idtag else self.idtag)
 
         fluid_node.min_level = self.min_level  # hm3
         fluid_node.max_level = self.max_level  # hm3

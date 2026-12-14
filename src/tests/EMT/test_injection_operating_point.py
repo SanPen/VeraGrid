@@ -29,6 +29,8 @@ def build_balanced_emt_injection_operating_point(
         power_flow_results: PowerFlowResults,
         bus_dict: dict[Bus, int],
         injection_devices: list[INJECTION_DEVICE_TYPES],
+        t_idx: int | None = None,
+        scn_idx: int = 0,
 ) -> EmtInjectionOperatingPoint:
     """Exercise the common builder without compiling the full EMT network.
 
@@ -36,10 +38,14 @@ def build_balanced_emt_injection_operating_point(
     :param power_flow_results: Solved per-device powers.
     :param bus_dict: Bus result ordering.
     :param injection_devices: Injection ordering.
+    :param t_idx: Profile row used to initialize the devices.
+    :param scn_idx: Scenario column used to initialize the devices.
     :return: Powers produced by the common EMT builder.
     """
     problem: EmtProblemDae = object.__new__(EmtProblemDae)
     problem.grid = grid
+    problem.t_idx = t_idx
+    problem.scn_idx = scn_idx
     problem.power_flow_results = power_flow_results
     problem.power_flow_results_3ph = None
     problem.logger = None
@@ -365,6 +371,8 @@ def test_three_phase_shunt_seed_uses_emt_injection_sign() -> None:
 
     problem: EmtProblemDae = object.__new__(EmtProblemDae)
     problem.grid = grid
+    problem.t_idx = None
+    problem.scn_idx = 0
     problem.power_flow_results = None
     problem.power_flow_results_3ph = results_3ph
     phase_power: np.ndarray = problem._get_shunt_fixed_power_vector(
@@ -430,6 +438,8 @@ def test_three_phase_operating_point_splits_slack_residual_by_limits() -> None:
 
     problem: EmtProblemDae = object.__new__(EmtProblemDae)
     problem.grid = grid
+    problem.t_idx = None
+    problem.scn_idx = 0
     problem.power_flow_results = None
     problem.power_flow_results_3ph = results_3ph
     problem.logger = None

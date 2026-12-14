@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>ProtectionDistanceForm</class>
+  <widget class="QDialog" name="ProtectionDistanceForm">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>850</width>
+        <height>600</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>Distance protection characteristics</string>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout">
+      <item>
+        <widget class="QComboBox" name="fault_filter"><property name="toolTip"><string>Ground loops include zero-sequence compensation. Points are shown in primary ohms at each relay terminal; reverse direction reverses the measured current. Markers show trip time before breaker delay. Reversed zones appear on the opposite side of the zone 1 reference.</string></property></widget>
+      </item>
+      <item>
+        <layout class="QVBoxLayout" name="content_layout">
+          <item>
+            <widget class="QTabWidget" name="chart_tabs" />
+          </item>
+        </layout>
+      </item>
+    </layout>
+    <property name="windowIcon">
+      <iconset resource="../../Icons/icons.qrc">
+        <normaloff>:/Icons/icons/protection_distance.png</normaloff>
+      </iconset>
+    </property>
+  </widget>
+  <resources>
+    <include location="../../Icons/icons.qrc" />
+  </resources>
+  <connections />
+</ui>

@@ -22,7 +22,7 @@ class ControllableShuntArray(ArrayTableModel):
     Table model for controllable shunt step arrays.
     """
 
-    def __init__(self, data: List[np.ndarray], headers: List[str], dtypes: List[np.dtype]) -> None:
+    def __init__(self, data: List[np.ndarray], headers: List[str], dtypes: List[type[bool] | type[float]]) -> None:
         """
         Build shunt array model.
 
@@ -31,7 +31,7 @@ class ControllableShuntArray(ArrayTableModel):
         :param dtypes: Column dtypes to enforce on edit.
         """
         ArrayTableModel.__init__(self, data=data, headers=headers)
-        self.dtypes: List[np.dtype] = dtypes
+        self.dtypes: List[type[bool] | type[float]] = dtypes
 
     def setData(
         self,
@@ -60,7 +60,7 @@ class ControllableShuntArray(ArrayTableModel):
             except ValueError:
                 return False
 
-            col_dtype: np.dtype = self.dtypes[col_index]
+            col_dtype: type[bool] | type[float] = self.dtypes[col_index]
             self._data[col_index][row_index] = col_dtype(numeric_value)
             self.dataChanged.emit(index, index, [QtCore.Qt.ItemDataRole.DisplayRole, QtCore.Qt.ItemDataRole.EditRole])
             return True

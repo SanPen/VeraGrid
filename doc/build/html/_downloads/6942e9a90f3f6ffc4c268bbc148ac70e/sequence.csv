@@ -1,0 +1,5 @@
+operation,opendss_action,opendss_seconds,veragrid_action,veragrid_seconds,difference_seconds
+1,open,0.21,open,0.2,-0.009999999999999981
+2,close,0.41,close,0.4,-0.009999999999999953
+3,open,0.81,open,0.8,-0.010000000000000009
+4,lockout,0.81,lockout,0.8,-0.010000000000000009

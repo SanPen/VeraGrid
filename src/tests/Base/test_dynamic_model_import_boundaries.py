@@ -3,12 +3,13 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 
+from VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_dynamic_association import DgsDynamicAssociation
+from VeraGridEngine.IO.dgs.parser.dynamics.models.dynamic_model_import import build_user_dynamic_template_payload_text
+
 import json
 
-from VeraGridEngine.IO.dgs.dynamic_models.dynamic_model_import import _build_user_dynamic_template_payload_text
-from VeraGridEngine.IO.dgs.dynamic_models.dgs_dynamic_association import (
-    DgsDynamicAssociation,
-)
+
+
 from VeraGridEngine.IO.dynamic_model_import_types import (
     DynamicModelImportEntryStatus,
     DynamicModelImportSource,
@@ -81,7 +82,7 @@ def test_dynamic_model_metadata_remains_declarative_json_data() -> None:
     """Keep persisted dynamic-model metadata as declarative JSON data."""
 
     source_block: Block = Block(name="Data-only dynamic model")
-    payload_text: str = _build_user_dynamic_template_payload_text(
+    payload_text: str = build_user_dynamic_template_payload_text(
         block=source_block,
         template_name="Data-only dynamic model",
         target_domain=DynamicSimulationMode.RMS,

@@ -1,8 +1,39 @@
 <RCC>
   <qresource prefix="Icons">
+    <file>icons/colouring.png</file>
+    <file>icons/export.svg</file>
+    <file>icons/import_osm_power.png</file>
+    <file>icons/detach_tab.png</file>
+    <file>icons/protection.png</file>
+    <file>icons/protection_relay.png</file>
+    <file>icons/protection_fuse.png</file>
+    <file>icons/protection_recloser.png</file>
+    <file>icons/protection_coordination.png</file>
+    <file>icons/protection_sequence.png</file>
+    <file>icons/protection_current_curve.png</file>
+    <file>icons/protection_voltage_curve.png</file>
+    <file>icons/protection_directional.png</file>
+    <file>icons/protection_distance.png</file>
+    <file>icons/schematic_group.png</file>
+    <file>icons/schematic_auto_group.png</file>
+    <file>icons/schematic_ungroup.png</file>
+    <file>icons/schematic_ungroup_all.png</file>
+    <file>icons/schematic_group_rename.png</file>
+    <file>icons/schematic_group_colour.png</file>
+    <file>icons/schematic_group_theme.png</file>
+    <file>icons/schematic_group_diagram.png</file>
+    <file>icons/schematic_route_reticular.png</file>
+    <file>icons/schematic_route_straight.png</file>
+    <file>icons/schematic_rotate.png</file>
+    <file>icons/schematic_object_colours.png</file>
+    <file>icons/schematic_active.png</file>
+    <file>icons/schematic_labels.png</file>
+    <file>icons/schematic_regulation_bus.png</file>
     <file>icons/x_y.png</file>
     <file>icons/fmi.png</file>
     <file>icons/pf3.png</file>
+    <file>icons/harmonics_3ph.png</file>
+    <file>icons/harmonic_spectrum_gray.png</file>
     <file>icons/message.png</file>
     <file>icons/ss_emt_icon.png</file>
     <file>icons/dyn_emt.png</file>
@@ -36,6 +67,7 @@
     <file>icons/reliability.png</file>
     <file>icons/ruler.png</file>
     <file>icons/zone.png</file>
+    <file>icons/bidding_zone.png</file>
     <file>icons/area.png</file>
     <file>icons/groups.png</file>
     <file>icons/event_group.png</file>
@@ -63,6 +95,7 @@
     <file>icons/flag_tr.png</file>
     <file>icons/region.png</file>
     <file>icons/rotate.png</file>
+    <file>icons/map_autoscale.png</file>
     <file>icons/community.png</file>
     <file>icons/municipality.png</file>
     <file>icons/time_series (search).png</file>
@@ -78,6 +111,10 @@
     <file>icons/contingency.png</file>
     <file>icons/powerplant.png</file>
     <file>icons/associations.png</file>
+    <file>icons/ancillary_service.svg</file>
+    <file>icons/ancillary_service.png</file>
+    <file>icons/ancillary_service_offer.svg</file>
+    <file>icons/ancillary_service_offer.png</file>
     <file>icons/dam_gray.png</file>
     <file>icons/fluid_path.png</file>
     <file>icons/fluid_node.png</file>
@@ -86,6 +123,7 @@
     <file>icons/fluid_turbine.png</file>
     <file>icons/tower.png</file>
     <file>icons/remedial_action_group.png</file>
+    <file>icons/technology_group.png</file>
     <file>icons/technology.png</file>
     <file>icons/remedial_action.png</file>
     <file>icons/fuel.png</file>
@@ -106,6 +144,7 @@
     <file>icons/reactance.png</file>
     <file>icons/switch.png</file>
     <file>icons/server.png</file>
+    <file>icons/settings.png</file>
     <file>icons/nodal_capacity.png</file>
     <file>icons/spmat.png</file>
     <file>icons/bus_bar_icon.png</file>
@@ -136,6 +175,8 @@
     <file>icons/contingency_wizzard.png</file>
     <file>icons/add_contingency.png</file>
     <file>icons/import_models.png</file>
+    <file>icons/fmi_file.png</file>
+    <file>icons/ieee_cigre_file.png</file>
     <file>icons/transformer3w.png</file>
     <file>icons/transformerNw.png</file>
     <file>icons/ntc_opf_ts_clustering.png</file>
@@ -208,6 +249,10 @@
     <file>icons/undo.png</file>
     <file>icons/redo.png</file>
     <file>icons/export_pickle.png</file>
+    <file>icons/export_symbolic.png</file>
+    <file>icons/export_symbolic_file.png</file>
+    <file>icons/iidm.png</file>
+    <file>icons/pp.png</file>
     <file>icons/check_all.png</file>
     <file>icons/uncheck_all.png</file>
     <file>icons/copy2down.png</file>
@@ -216,6 +261,8 @@
     <file>icons/color_grid.png</file>
     <file>icons/data.png</file>
     <file>icons/import.png</file>
+    <file>icons/plexos.png</file>
+    <file>icons/import_symbolic.png</file>
     <file>icons/piece.png</file>
     <file>icons/schematic.png</file>
     <file>icons/plot.png</file>
@@ -241,6 +288,7 @@
     <file>icons/load_dev.png</file>
     <file>icons/sta_gen.png</file>
     <file>icons/external_grid.png</file>
+    <file>icons/boundary_equivalent.png</file>
     <file>icons/shunt.png</file>
     <file>icons/controllable_shunt.png</file>
     <file>icons/detect_tr.png</file>
@@ -287,6 +335,23 @@
     <file>icons/unlock.png</file>
     <file>icons/pdf.png</file>
     <file>icons/operator_view.png</file>
+    <file>icons/stochastic_scenario.png</file>
+    <file>icons/sddp.png</file>
+    <file>icons/sddp.svg</file>
+    <file>icons/statcom.png</file>
+    <file>icons/svc.png</file>
+    <file>icons/synchronous_compensator.png</file>
+    <file>icons/tcsc.png</file>
+    <file>icons/sssc.png</file>
+    <file>icons/ipfc.png</file>
+    <file>icons/pypsa.png</file>
+    <file>icons/opendss.png</file>
+    <file>icons/eurostag.png</file>
+    <file>icons/dpx.png</file>
+    <file>icons/pwf.png</file>
+    <file>icons/epc.png</file>
+    <file>icons/veragrid_delta.png</file>
+    <file>icons/veragrid_project.png</file>
   </qresource>
   <qresource prefix="Program icon">
     <file>icons/VeraGrid_icon.png</file>

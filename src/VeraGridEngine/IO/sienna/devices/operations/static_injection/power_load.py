@@ -12,6 +12,10 @@ if TYPE_CHECKING:
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
 from VeraGridEngine.IO.sienna.devices.enums import SiennaUnitSystem
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
+from VeraGridEngine.IO.sienna.devices.operations.common.load_conformity import parse_sienna_load_conformity
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
+from VeraGridEngine.IO.sienna.devices.operations.common.load_conformity import sienna_load_conformity_to_json
 
 
 class SiennaPowerLoad(SiennaSchemaModel):
@@ -61,8 +65,6 @@ def parse_sienna_power_load(data: dict[str, Any]) -> SiennaPowerLoad:
     :return: Typed PowerLoad object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
-    from VeraGridEngine.IO.sienna.devices.operations.common.load_conformity import parse_sienna_load_conformity
     return SiennaPowerLoad(identifier=get_required_value(data, 'id', 'PowerLoad'), name=get_required_value(data, 'name', 'PowerLoad'), available=get_required_value(data, 'available', 'PowerLoad'), bus=get_required_value(data, 'bus', 'PowerLoad'), active_power=get_required_value(data, 'active_power', 'PowerLoad'), reactive_power=get_required_value(data, 'reactive_power', 'PowerLoad'), base_power=get_required_value(data, 'base_power', 'PowerLoad'), power_units=parse_sienna_unit_system(get_required_value(data, 'power_units', 'PowerLoad')), max_active_power=get_required_value(data, 'max_active_power', 'PowerLoad'), max_reactive_power=get_required_value(data, 'max_reactive_power', 'PowerLoad'), conformity=None if data.get('conformity', None) is None else parse_sienna_load_conformity(data.get('conformity', None)), dynamic_injector=data.get('dynamic_injector', None))
 
 def sienna_power_load_to_json(value: SiennaPowerLoad) -> dict[str, Any]:
@@ -71,6 +73,4 @@ def sienna_power_load_to_json(value: SiennaPowerLoad) -> dict[str, Any]:
     :param value: Typed PowerLoad object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
-    from VeraGridEngine.IO.sienna.devices.operations.common.load_conformity import sienna_load_conformity_to_json
     return {'id': value.identifier, 'name': value.name, 'available': value.available, 'bus': value.bus, 'active_power': value.active_power, 'reactive_power': value.reactive_power, 'base_power': value.base_power, 'power_units': sienna_unit_system_to_json(value.power_units), 'max_active_power': value.max_active_power, 'max_reactive_power': value.max_reactive_power, 'conformity': None if value.conformity is None else sienna_load_conformity_to_json(value.conformity), 'dynamic_injector': value.dynamic_injector}

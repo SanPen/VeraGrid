@@ -1,0 +1,411 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auditoría de arquitectura del importador DGS &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Auditoría de arquitectura del importador DGS</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/md_source/dgs_parser_architecture_audit.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="auditoria-de-arquitectura-del-importador-dgs">
+<h1>Auditoría de arquitectura del importador DGS<a class="headerlink" href="#auditoria-de-arquitectura-del-importador-dgs" title="Link to this heading"></a></h1>
+<p>Esta auditoría revisa la apertura de una red DGS desde <code class="docutils literal notranslate"><span class="pre">FileOpen</span></code>, la construcción de equipos y la importación dinámica RMS y EMT. El <a class="reference internal" href="#dgs_parser_execution_flow.md"><span class="xref myst">flujo de ejecución DGS</span></a> complementa esta revisión con el detalle de las llamadas. Las conclusiones proceden de leer el código del árbol de trabajo.</p>
+<p>La mejora más rentable es <strong>establecer una sola ruta de preparación RMS y dar a una sola operación la responsabilidad de instalar cada modelo en su equipo</strong>. Después conviene mover el enlace de referencias a un punto en el que ya se conozcan las instancias definitivas. Los constructores de equipos, el materializador común de medidores y las representaciones <code class="docutils literal notranslate"><span class="pre">DgsCircuit</span></code> y <code class="docutils literal notranslate"><span class="pre">Block</span></code> ya aportan las piezas necesarias.</p>
+<section id="como-se-distribuye-el-trabajo-hoy">
+<h2>Cómo se distribuye el trabajo hoy<a class="headerlink" href="#como-se-distribuye-el-trabajo-hoy" title="Link to this heading"></a></h2>
+<p>| Etapa | Responsable en la ruta de apertura | Resultado |</p>
+</section>
+<section id="recorrido-real-al-abrir-un-archivo">
+<h2>2. Recorrido real al abrir un archivo<a class="headerlink" href="#recorrido-real-al-abrir-un-archivo" title="Link to this heading"></a></h2>
+<p>La entrada usada por <code class="docutils literal notranslate"><span class="pre">FileOpen</span></code> es <a class="reference download internal" download="" href="../_downloads/09fbef523a3713b6787c0760268fe436/dgs_to_veragrid.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">dgs_to_veragrid.dgs_to_circuit</span></code></span></a>. El paquete también la exporta desde <code class="docutils literal notranslate"><span class="pre">dgs/__init__.py</span></code>. La función homónima de <code class="docutils literal notranslate"><span class="pre">dgs_parser.py</span></code> pertenece a otra implementación antigua y no es esta ruta.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>flowchart TD
+    A[FileOpen o llamada directa] --&gt; B[dgs_to_veragrid.dgs_to_circuit]
+    B --&gt; C[DgsCircuit.parse_dgs]
+    C --&gt; D[Registros DGS tipados]
+    D --&gt; E[Conversión de red estática]
+    E --&gt; F[MultiCircuit con dispositivos]
+    F --&gt; G{Información dinámica solicitada}
+    G --&gt;|No| R[Devolver circuito]
+    G --&gt;|Sí| H[DynDgsParser y DynamicModelImport]
+    H --&gt; I[Definiciones DSL y mapa de conexiones]
+    I --&gt; J[Bloques de control]
+    J --&gt; P[Medidores RMS si procede y ensamblaje físico]
+    P --&gt; K[Registro y asignación de plantillas]
+    K --&gt; L[Preparación RMS y finalización de particiones]
+    L --&gt; M[Conexión de fuentes existentes e instancias compartidas]
+    M --&gt; N[Referencias de frecuencia, actuadores, eventos y diagnósticos]
+    N --&gt; R
+</pre></div>
+</div>
+<p>El orden concreto de la ruta dinámica es importante:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">DgsCircuit.parse_dgs</span></code> lee el archivo una vez para la ruta principal.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dgs_to_circuit</span></code> convierte la red estática: bases, buses, catálogos, líneas, transformadores, cargas, máquinas, convertidores y asociaciones físicas.</p></li>
+<li><p>Se crea <code class="docutils literal notranslate"><span class="pre">DynDgsParser</span></code>, que conserva ese mismo origen y circuito de destino y crea un <code class="docutils literal notranslate"><span class="pre">DynamicModelImport</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">classify_static_dev_and_build_missing_models</span></code> clasifica FID por familias. Su nombre promete más de lo que hace su cuerpo actual: principalmente prepara conjuntos de identificación.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prepare_dgs_logical_actuator_topology</span></code> resuelve topología de actuadores antes de construir sus modelos definitivos.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DynamicModelImport.convert_and_add_templates</span></code> construye y registra modelos por raíz DGS; contempla raíces con un equipo y raíces repartidas entre varios equipos. En RMS identifica y materializa los medidores nativos dentro de esta construcción, antes de instalar las plantillas. El ensamblaje de los equipos nativos incorpora esos controles y medidores.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">apply_templates_to_devices</span></code> instala las plantillas en sus hosts físicos exactos, construye las máquinas nativas sin controlador cuando corresponde y llama a <code class="docutils literal notranslate"><span class="pre">connect_measurement_sources()</span></code> para conectar los extremos físicos ya disponibles.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DynDgsParser.prepare_dgs_circuit_for_rms</span></code> completa los modelos RMS que faltan y prepara buses y capacitancias. Esta llamada aparece en la ruta dinámica; la construcción nativa y la instalación de eventos sí contienen decisiones explícitas de dominio RMS/EMT.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">finalize_partitioned_roots</span></code> conecta las particiones ya instanciadas y las fuentes de sus mediciones, reconstruye diccionarios afectados por propagación de UID y actualiza diagramas y plantillas. No vuelve a identificar ni a construir los medidores. Si no se consigue completar una raíz particionada, la entrada principal vuelve a ejecutar la preparación RMS para cubrir los modelos que hayan quedado vacíos.</p></li>
+<li><p>Se instalan los controladores integrados de shunts cuando el destino es RMS. Si se solicitaron modelos completos de inyección, se envuelven las plantillas correspondientes y se actualizan los índices de conversión.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">complete_model_references</span></code> llama, en este orden, a <code class="docutils literal notranslate"><span class="pre">connect_measurement_sources()</span></code>, <code class="docutils literal notranslate"><span class="pre">bind_dgs_shared_instances()</span></code> y <code class="docutils literal notranslate"><span class="pre">_bind_dgs_elmsym_reference_frequencies()</span></code>. Conecta variables ya existentes sobre las instancias definitivas; no construye otra capa de mediciones.</p></li>
+<li><p>Se enlazan los actuadores lógicos y los eventos de interruptores; los eventos RMS se construyen después sobre las variables finales.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">report_inputs_without_source</span></code> emite los diagnósticos finales de entradas sin fuente y entradas de interfaz también producidas dentro del modelo.</p></li>
+<li><p>Hay una comprobación final específica de asignación de máquinas asíncronas soportadas antes de devolver el circuito.</p></li>
+</ol>
+<p>La construcción de medidores nativos y la conexión de sus fuentes son operaciones distintas. La primera ocurre durante la construcción de las plantillas; la segunda puede repetirse cuando aparecen o cambian instancias físicas. También siguen existiendo conexiones antes y después de duplicar y una segunda preparación RMS condicionada al resultado de la finalización de particiones.</p>
+</section>
+<section id="mapa-completo-de-archivos-y-responsabilidades">
+<h2>3. Mapa completo de archivos y responsabilidades<a class="headerlink" href="#mapa-completo-de-archivos-y-responsabilidades" title="Link to this heading"></a></h2>
+<p>Todas las rutas de esta tabla son relativas a <code class="docutils literal notranslate"><span class="pre">src/VeraGridEngine/IO/dgs</span></code>.</p>
+<section id="lectura-datos-y-entradas-publicas">
+<h3>3.1 Lectura, datos y entradas públicas<a class="headerlink" href="#lectura-datos-y-entradas-publicas" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Archivo</p></th>
+<th class="head"><p>Responsabilidad actual</p></th>
+<th class="head"><p>Observación</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">__init__.py</span></code></p></td>
+<td><p>Exporta la entrada de importación y operaciones de extracción de bloques.</p></td>
+<td><p>Importa de forma inmediata conversores de nivel alto; importar el paquete no equivale a cargar solo sus registros.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dgs_objects.py</span></code></p></td>
+<td><p>Esquemas de campos, clases de registros, conversión de valores, lectura de vectores y matrices y serialización de filas.</p></td>
+<td><p>Su tamaño responde en parte al número de clases del formato. No debe juzgarse igual que un orquestador de tamaño equivalente.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dgs_circuit.py</span></code></p></td>
+<td><p>Lee cabeceras y filas, agrupa registros por clase, conserva eventos, escribe DGS y proporciona índices y acceso al mapa de conexiones.</p></td>
+<td><p>Mezcla contenedor de origen y lectura/escritura, pero mantiene fuera la construcción de equipos VeraGrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dgs_parser.py</span></code></p></td>
+<td><p>Parser antiguo basado en tablas y conversión a circuito.</p></td>
+<td><p>No es la entrada de <code class="docutils literal notranslate"><span class="pre">FileOpen</span></code>; no se encontraron importadores de esta implementación en el código revisado.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">veragrid_to_dgs.py</span></code></p></td>
+<td><p>Convierte dispositivos VeraGrid en registros DGS y coordina la exportación.</p></td>
+<td><p>Es el camino inverso; no debe confundirse con una fase de importación.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="lenguaje-graficos-y-conexiones-simbolicas">
+<h3>3.2 Lenguaje, gráficos y conexiones simbólicas<a class="headerlink" href="#lenguaje-graficos-y-conexiones-simbolicas" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Archivo</p></th>
+<th class="head"><p>Responsabilidad actual</p></th>
+<th class="head"><p>Observación</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dgs_graphical_interfaces.py</span></code></p></td>
+<td><p>Interpreta clases de conectores, ordinales de puertos y contratos de operadores gráficos.</p></td>
+<td><p>Traduce convenciones del formato sin construir el circuito eléctrico.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dgs_graphical_routing.py</span></code></p></td>
+<td><p>Resuelve pertenencia a ámbitos, nodos seleccionados y rutas mediante <code class="docutils literal notranslate"><span class="pre">BlkFrom</span></code>/<code class="docutils literal notranslate"><span class="pre">BlkGoto</span></code> y referencias gráficas.</p></td>
+<td><p>Se ocupa del alcance de una conexión, no del valor físico de una señal.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dgs_dynamic_connections.py</span></code></p></td>
+<td><p>Construye el mapa de declaraciones, conexiones, grupos de identidad, productores, alias y diagnósticos por ocurrencia.</p></td>
+<td><p>Es la separación más clara entre inspección del origen y ejecución simbólica: no construye los <code class="docutils literal notranslate"><span class="pre">Block</span></code> finales.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dgs_variable_bindings.py</span></code></p></td>
+<td><p>Registra qué <code class="docutils literal notranslate"><span class="pre">Var</span></code> implementa cada declaración; aplica conexiones mediante <code class="docutils literal notranslate"><span class="pre">VarFactory</span></code>, sustituye referencias y reconstruye diccionarios cuyas claves han cambiado de UID.</p></td>
+<td><p>Hace más que almacenar correspondencias: también participa en decisiones sobre entradas conectadas y retenidas.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dgs_to_blocks.py</span></code></p></td>
+<td><p>Interpreta DSL, crea expresiones simbólicas, materializa macros y operadores, organiza condiciones iniciales, construye bloques, subgrafos, catálogos y diagramas de bloques.</p></td>
+<td><p>Acumula varias fases que podrían tener fronteras internas más explícitas.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dgs_cartesian_rotation.py</span></code></p></td>
+<td><p>Simplifica transformaciones privadas entre coordenadas cartesianas y polares dentro de un modelo construido.</p></td>
+<td><p>Es una transformación del modelo simbólico, no lectura de texto.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dgs_lookup_arrays.py</span></code></p></td>
+<td><p>Construye expresiones de interpolación para tablas de consulta.</p></td>
+<td><p>Responsabilidad pequeña y delimitada.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="conversion-y-coordinacion">
+<h3>3.3 Conversión y coordinación<a class="headerlink" href="#conversion-y-coordinacion" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Archivo</p></th>
+<th class="head"><p>Responsabilidad actual</p></th>
+<th class="head"><p>Observación</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Leer el archivo</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FileOpen</span></code> llama a <code class="docutils literal notranslate"><span class="pre">dgs_to_circuit</span></code>, que usa <code class="docutils literal notranslate"><span class="pre">DgsCircuit.parse_dgs</span></code>.</p></td>
+<td><p>Un grafo de registros DGS con FID, datos de equipos, definiciones y declaraciones de eventos.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Construir la red física</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dgs_to_veragrid.py</span></code> resuelve terminales y crea buses, ramas e inyecciones en <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code>.</p></td>
+<td><p>Equipos físicos e identidades de origen utilizables durante el ensamblaje dinámico.</p></td>
+</tr>
+<tr class="row-even"><td><p>Preparar el contexto dinámico</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DynDgsParser</span></code> clasifica fuentes y prepara la topología de actuadores lógicos.</p></td>
+<td><p>Clasificación por origen y ramas físicas disponibles para los actuadores.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Construir y registrar plantillas importadas</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DynamicModelImport.convert_and_add_templates</span></code> selecciona raíces, llama al intérprete DSL y a los constructores nativos, y registra plantillas de un equipo o de varias particiones.</p></td>
+<td><p>Árboles <code class="docutils literal notranslate"><span class="pre">Block</span></code> con variables y ecuaciones. El resultado temporal conserva asociaciones por FID y slot. Un <code class="docutils literal notranslate"><span class="pre">BlkRef</span></code> aislado puede quedar como plantilla de catálogo.</p></td>
+</tr>
+<tr class="row-even"><td><p>Instalar y completar modelos</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">apply_templates_to_devices</span></code> instala los modelos importados. La preparación RMS completa modelos ausentes y la finalización de particiones puede requerir una segunda preparación.</p></td>
+<td><p>Instancias propiedad de los dispositivos. El setter de la plantilla materializa una copia para cada equipo.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Resolver referencias y aplicar comportamiento</p></td>
+<td><p>El importador y <code class="docutils literal notranslate"><span class="pre">DynDgsParser</span></code> conectan mediciones, instancias compartidas, referencias de frecuencia y actuadores. Se importan eventos RMS y se informan entradas sin fuente.</p></td>
+<td><p>Modelos con conexiones físicas y comportamiento de ejecución.</p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference download internal" download="" href="../_downloads/5a0e444798559fbf12366680bc2aa1d2/file_open.py"><span class="xref download myst">Entrada pública</span></a> · <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dgs_circuit.py#L607"><span class="xref myst">Lectura</span></a> · <a class="reference download internal" download="" href="../_downloads/09fbef523a3713b6787c0760268fe436/dgs_to_veragrid.py"><span class="xref download myst">Orden de la fase dinámica</span></a> · <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dynamic_models/dynamic_model_import.py#L3020"><span class="xref myst">Conversión y registro</span></a> · <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dynamic_models/dynamic_model_import.py#L3596"><span class="xref myst">Instalación</span></a> · <a class="reference download internal" download="" href="../_downloads/4560391a0a3f89cc81929ca8ada85e61/dynamic_parent.py"><span class="xref download myst">Instanciación RMS</span></a></p>
+<p>La apertura comparte la clase <code class="docutils literal notranslate"><span class="pre">DgsCircuit</span></code> de <code class="docutils literal notranslate"><span class="pre">dgs_circuit.py</span></code> entre conversión estática y dinámica. La duplicación con <code class="docutils literal notranslate"><span class="pre">dyn_dgs_parser.py</span></code> que figuraba en la auditoría anterior ya está eliminada. Sigue existiendo un camino histórico en <code class="docutils literal notranslate"><span class="pre">dgs_parser.py</span></code>; la entrada pública del paquete y <code class="docutils literal notranslate"><span class="pre">FileOpen</span></code> apuntan a <code class="docutils literal notranslate"><span class="pre">dgs_to_veragrid.py</span></code>. Antes de retirar la ruta histórica habría que comprobar también los consumidores externos. <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dgs_circuit.py#L176"><span class="xref myst">Representación DGS</span></a> · <a class="reference download internal" download="" href="../_downloads/92cf87013738da851310d25f61b8f65e/__init__.py"><span class="xref download myst">Entrada pública del paquete</span></a> · <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dgs_parser.py#L1256"><span class="xref myst">Ruta histórica</span></a></p>
+</section>
+</section>
+<section id="problemas-y-cambios-propuestos">
+<h2>Problemas y cambios propuestos<a class="headerlink" href="#problemas-y-cambios-propuestos" title="Link to this heading"></a></h2>
+<section id="unificar-la-preparacion-rms-y-definir-que-ocurre-cuando-falla-un-modelo">
+<h3>1. Unificar la preparación RMS y definir qué ocurre cuando falla un modelo<a class="headerlink" href="#unificar-la-preparacion-rms-y-definir-que-ocurre-cuando-falla-un-modelo" title="Link to this heading"></a></h3>
+<p>La apertura llama a <code class="docutils literal notranslate"><span class="pre">DynDgsParser.prepare_dgs_circuit_for_rms</span></code>. En paralelo, <code class="docutils literal notranslate"><span class="pre">dgs_rms_preparation.py</span></code> expone otra preparación con su propio recorrido y su propio reporte. Comparten la selección de algunas plantillas, pero el método del parser resuelve <code class="docutils literal notranslate"><span class="pre">ElmLod</span></code> y <code class="docutils literal notranslate"><span class="pre">ElmGenstat</span></code> antes de invocar el selector común. También existen implementaciones paralelas del enlace de eventos de interruptor y de la preparación de topología de actuadores. Una prueba sobre una función libre puede pasar aunque el mismo caso recorra lógica distinta al abrir el archivo. <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dyn_dgs_parser.py#L912"><span class="xref myst">Preparación en la apertura</span></a> · <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dgs_rms_preparation.py#L1518"><span class="xref myst">Preparación independiente</span></a> · <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dgs_logical_actuator_binding.py#L274"><span class="xref myst">Topología independiente</span></a> · <a class="reference download internal" download="" href="../_downloads/d4a7c564128f946759d8a1842c8251a7/test_dgs_svs_control_node.py"><span class="xref download myst">Prueba que ejercita ambos caminos</span></a></p>
+<p><strong>Propuesta.</strong> Hacer que el coordinador delegue en un solo servicio RMS. Antes de sustituir los recorridos, comparar las diferencias de selección, preparación de buses, metadatos, registro e informe. La entrada independiente puede delegar al mismo servicio conservando su contrato. Aplicar después el mismo criterio a los actuadores y al enlace de interruptores.</p>
+<p>El resultado de preparación debería distinguir un equipo con modelo instalado, uno que espera la resolución de su compuesto, uno que admite un respaldo y uno que no puede simularse. Hoy, por ejemplo, un <code class="docutils literal notranslate"><span class="pre">ElmSvs</span></code> en servicio referenciado por un compuesto activo puede quedar sin modelo si el compuesto no se instala. El código de preparación devuelve <code class="docutils literal notranslate"><span class="pre">None</span></code> y el DAE registra un error cuando encuentra una inyección activa sin modelo. Recomiendo conservar el respaldo de susceptancia fija solo cuando se acepte explícitamente esa pérdida de comportamiento y se informe en el diagnóstico. Para los equipos sin respaldo físico sustentado, declarar el fallo antes de simular y preservar el estado de servicio del origen como evidencia. <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dgs_rms_preparation.py#L935"><span class="xref myst">Selección de respaldo para ElmSvs</span></a> · <a class="reference download internal" download="" href="../_downloads/ea74024ddff16475aa337db2ffd81a2e/rms_problem_dae.py"><span class="xref download myst">Detección durante la inicialización RMS</span></a></p>
+</section>
+<section id="hacer-explicita-la-relacion-entre-origen-y-equipo-fisico">
+<h3>2. Hacer explícita la relación entre origen y equipo físico<a class="headerlink" href="#hacer-explicita-la-relacion-entre-origen-y-equipo-fisico" title="Link to this heading"></a></h3>
+<p>La construcción estática de <code class="docutils literal notranslate"><span class="pre">ElmAsm</span></code> y <code class="docutils literal notranslate"><span class="pre">ElmSvs</span></code> ya quedó separada de la creación de sus plantillas RMS autónomas. Quedan dos decisiones relevantes en la frontera. La conversión física de <code class="docutils literal notranslate"><span class="pre">ElmGenstat</span></code> puede agregar unidades paralelas cuando se activa la dinámica y existe un compuesto común. Además, el índice RMS de equipos autónomos quita <code class="docutils literal notranslate"><span class="pre">#</span></code> y la conversión física usa una función que extrae el último segmento de referencias con barra inversa. Las dos reglas pueden producir claves distintas, incluso antes de resolver los sufijos de unidades paralelas. <a class="reference download internal" download="" href="../_downloads/09fbef523a3713b6787c0760268fe436/dgs_to_veragrid.py"><span class="xref download myst">Construcción de ElmAsm</span></a> · <a class="reference download internal" download="" href="../_downloads/09fbef523a3713b6787c0760268fe436/dgs_to_veragrid.py"><span class="xref download myst">Agregación de ElmGenstat</span></a> · <a class="reference download internal" download="" href="../_downloads/09fbef523a3713b6787c0760268fe436/dgs_to_veragrid.py"><span class="xref download myst">Normalización estática</span></a> · <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dgs_rms_preparation.py#L826"><span class="xref myst">Índice RMS</span></a></p>
+<p><strong>Propuesta.</strong> Compartir la resolución de referencias y registrar, al crear los equipos, la correspondencia entre el FID de origen y los equipos resultantes. Esa correspondencia debe conservar colisiones y expansiones, y permitir identificar un equipo concreto por tipo e identidad. Así, el importador dinámico puede consumir la decisión de conversión física sin volver a deducirla del <code class="docutils literal notranslate"><span class="pre">idtag</span></code>.</p>
+<p>Para <code class="docutils literal notranslate"><span class="pre">ElmGenstat</span></code>, haría explícita la política de representación de unidades en paralelo con independencia de la opción de cargar ecuaciones. Antes de cambiar el valor por defecto, comprobar que el controlador común puede mantener un único propietario de sus estados y que se conservan las potencias, límites y bases. Si para una familia la física requiere un agregado, la decisión debe quedar en la conversión física y estar disponible también para la apertura estática.</p>
+</section>
+<section id="resolver-el-equipo-una-vez-e-instalar-su-modelo-definitivo">
+<h3>3. Resolver el equipo una vez e instalar su modelo definitivo<a class="headerlink" href="#resolver-el-equipo-una-vez-e-instalar-su-modelo-definitivo" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">convert_and_add_templates</span></code> selecciona raíces y construye plantillas. <code class="docutils literal notranslate"><span class="pre">apply_templates_to_devices</span></code> vuelve a recorrer raíces y resolver equipos en la ruta de un solo propietario. Para inyecciones completas, <code class="docutils literal notranslate"><span class="pre">dgs_to_circuit</span></code> puede sustituir una plantilla ya asignada y actualizar a mano las asociaciones del resultado. La finalización de particiones también puede retirar instalaciones fallidas y provocar una segunda preparación general. Cada sustitución obliga a revisar qué referencias apuntan a la plantilla y cuáles a la instancia previa. <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dynamic_models/dynamic_model_import.py#L3020"><span class="xref myst">Conversión</span></a> · <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dynamic_models/dynamic_model_import.py#L3596"><span class="xref myst">Asignación</span></a> · <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dynamic_models/dynamic_model_import.py#L3432"><span class="xref myst">Finalización de particiones</span></a> · <a class="reference download internal" download="" href="../_downloads/09fbef523a3713b6787c0760268fe436/dgs_to_veragrid.py"><span class="xref download myst">Sustitución para inyecciones completas</span></a></p>
+<p><strong>Propuesta.</strong> Reutilizar el resultado de conversión para conservar, por raíz, los equipos seleccionados, la plantilla candidata y el resultado de instalación. Preparar las dependencias de red necesarias y componer la plantilla final antes de asignarla cuando sea posible. Centralizar en la instalación el registro de la instancia y la correspondencia de bloques y variables entre plantilla e instancia. En una raíz particionada, completar la instalación de todos sus equipos o devolver el conjunto afectado a la preparación para que aplique su política de respaldo.</p>
+<p>El orden exacto de composición y conexión debe conservar las dependencias de buses, actuadores y particiones. La primera mejora puede consistir en hacer explícita la correspondencia con la instancia definitiva y acotar el reintento a los equipos afectados. Eso permite retirar después las sustituciones en el coordinador con pruebas que cubran el orden real de inicialización.</p>
+</section>
+<section id="dar-al-enlace-final-una-responsabilidad-distinta-de-la-construccion-de-ecuaciones">
+<h3>4. Dar al enlace final una responsabilidad distinta de la construcción de ecuaciones<a class="headerlink" href="#dar-al-enlace-final-una-responsabilidad-distinta-de-la-construccion-de-ecuaciones" title="Link to this heading"></a></h3>
+<p>La ruta RMS ya comparte el materializador de medidores nativos entre raíces de uno y varios equipos. El enlace de sus fuentes se invoca desde la asignación, la finalización de particiones y <code class="docutils literal notranslate"><span class="pre">complete_model_references</span></code>. A su vez, las particiones traducen variables, reindexan diccionarios que usan <code class="docutils literal notranslate"><span class="pre">Var</span></code> como clave y generan diagramas. El código debe conservar las identidades correctas aun cuando dos unidades se instalen en distinto orden o un extremo físico esté disponible tarde. <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dynamic_models/dynamic_model_import.py#L2115"><span class="xref myst">Materialización de medidores</span></a> · <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dynamic_models/dynamic_model_import.py#L1888"><span class="xref myst">Enlace de fuentes</span></a> · <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dyn_dgs_parser.py#L1145"><span class="xref myst">Referencias finales</span></a> · <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dynamic_models/dgs_model_partition.py"><span class="xref myst">Particiones</span></a></p>
+<p><strong>Propuesta.</strong> Mantener la construcción única de medidores y hacer explícito, en las referencias pendientes que ya conserva el importador, qué extremos están disponibles y cuáles se han enlazado. Un único responsable de enlaces debe decidir cuándo conectar extremos y actualizar los consumidores de las identidades modificadas. Puede resolver conexiones antes del final si una operación posterior las necesita, pero la finalización debe saber cuáles siguen pendientes. Los diagramas pueden usar las conexiones resueltas como entrada. Las declaraciones de eventos se interpretan durante la importación; sus destinos ejecutables se resuelven cuando las instancias y sus variables están estabilizadas. <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dgs_event_import.py#L389"><span class="xref myst">Importación de eventos</span></a></p>
+</section>
+<section id="separar-las-decisiones-del-lenguaje-dsl-de-las-decisiones-de-red">
+<h3>5. Separar las decisiones del lenguaje DSL de las decisiones de red<a class="headerlink" href="#separar-las-decisiones-del-lenguaje-dsl-de-las-decisiones-de-red" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">dgs_to_blocks.py</span></code> interpreta definiciones, resuelve ocurrencias y materializa bloques, pero también contiene políticas de inicialización e interfaces con catálogos y ensamblaje. Además, el montaje de equipos nativos reconcilia al final variables algebraicas y parámetros retenidos. Por su parte, el informe de entradas sin fuente acepta como productores los UID declarados en ciertas colecciones de variables. Ese informe detecta entradas aparentemente huérfanas; un UID declarado como salida todavía puede carecer de una ecuación que lo determine. <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dgs_to_blocks.py#L3598"><span class="xref myst">Interpretación de definiciones</span></a> · <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dgs_to_blocks.py#L5284"><span class="xref myst">Construcción de ocurrencias</span></a> · <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dynamic_models/dgs_native_model_workflow.py#L42"><span class="xref myst">Reconciliación de almacenamiento</span></a> · <a class="reference internal" href="#../../src/VeraGridEngine/IO/dgs/dynamic_models/dynamic_model_import.py#L3790"><span class="xref myst">Diagnóstico de entradas</span></a></p>
+<p><strong>Propuesta.</strong> Mantener una frontera entre definición interpretada, ocurrencia ensamblada y equipo conectado. El intérprete determina qué significa la definición. El ensamblador determina quién produce o retiene cada señal en esa ocurrencia. Los constructores nativos aportan sus ecuaciones e interfaces con el mismo contrato que utilizan los bloques de control. El enlace físico usa las identidades resultantes. Primero fijaría estos límites dentro de los módulos existentes y extraería funciones a otros archivos cuando sus dependencias ya estén claras.</p>
+<p>Conviene distinguir tres verificaciones. El importador puede comprobar qué referencias se resolvieron, el ensamblador puede verificar la propiedad de las señales y una prueba de inicialización puede comprobar que el sistema resultante alcanza el equilibrio. Un diagnóstico limpio de referencias pendientes cubre solo la primera de esas condiciones.</p>
+</section>
+</section>
+<section id="reparto-propuesto">
+<h2>Reparto propuesto<a class="headerlink" href="#reparto-propuesto" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Responsable</p></th>
+<th class="head"><p>Qué decide</p></th>
+<th class="head"><p>Qué entrega a la fase siguiente</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Lector DGS</p></td>
+<td><p>Cómo interpretar tablas, tipos y referencias del archivo.</p></td>
+<td><p>Un <code class="docutils literal notranslate"><span class="pre">DgsCircuit</span></code> que conserva la diferencia entre dato ausente y valor explícito.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Conversor físico</p></td>
+<td><p>Qué dispositivos y terminales representan las filas DGS y cómo tratar unidades en paralelo.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> físico y correspondencia de origen a equipos.</p></td>
+</tr>
+<tr class="row-even"><td><p>Interpretación y ensamblaje</p></td>
+<td><p>Qué ecuaciones representan los DSL y equipos nativos, y qué bloques poseen cada señal.</p></td>
+<td><p>Plantillas candidatas y referencias externas identificadas.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Preparación RMS o EMT e instalación</p></td>
+<td><p>Qué modelos requiere el dominio, cuándo instalar un modelo nativo y cuándo usar un respaldo.</p></td>
+<td><p>Modelos instalados, correspondencia de variables y resultado por equipo o compuesto.</p></td>
+</tr>
+<tr class="row-even"><td><p>Enlace final</p></td>
+<td><p>Qué salida o terminal definitivo abastece cada referencia pendiente.</p></td>
+<td><p>Instancias conectadas y diagnóstico de referencias pendientes.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Eventos y presentación</p></td>
+<td><p>Dónde actúa un evento y cómo representar el grafo construido.</p></td>
+<td><p>Eventos, lógica asociada y diagramas que usan la identidad final.</p></td>
+</tr>
+<tr class="row-even"><td><p>Coordinación de apertura</p></td>
+<td><p>En qué orden llamar a las operaciones y cómo devolver una importación parcial.</p></td>
+<td><p>El circuito, con un diagnóstico que explique qué pudo importarse.</p></td>
+</tr>
+</tbody>
+</table>
+<p>El catálogo puede reutilizar la interpretación y el ensamblaje para producir plantillas inspeccionables. Conviene mantener una entrada de catálogo diferenciada de la apertura de una red, ya que sus plantillas pueden carecer de un equipo asignado. Las plantillas genéricas, <code class="docutils literal notranslate"><span class="pre">Block</span></code>, <code class="docutils literal notranslate"><span class="pre">VarFactory</span></code> y el solver siguen proporcionando los contratos comunes que el importador consume.</p>
+</section>
+<section id="orden-de-implementacion-y-criterios-de-aceptacion">
+<h2>Orden de implementación y criterios de aceptación<a class="headerlink" href="#orden-de-implementacion-y-criterios-de-aceptacion" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Orden</p></th>
+<th class="head"><p>Cambio</p></th>
+<th class="head"><p>Cómo comprobarlo</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Unificar las rutas de preparación RMS a partir de la que usa la apertura. Definir respaldo y fallo por equipo antes de consolidar el manejo de actuadores.</p></td>
+<td><p>Abrir el mismo DGS por <code class="docutils literal notranslate"><span class="pre">FileOpen</span></code> y por la API del importador. Verificar modelos, estado de servicio, diagnósticos y repetición de la preparación sin reinstalar modelos válidos. Cubrir el SVC cuyo compuesto falla y la asíncrona con datos insuficientes.</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Alinear la identidad de origen y hacer explícita la política de equipos paralelos.</p></td>
+<td><p>Probar FID con prefijo o ruta y máquinas paralelas. Comparar equipos, potencias, bases y control común entre importación estática y dinámica.</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Centralizar la instalación y estabilizar los enlaces, empezando por una raíz y luego por particiones.</p></td>
+<td><p>Probar orden de instalación invertido, fallo parcial, inyección completa, medición remota, DSL compartido y persistencia. Comprobar que eventos y parámetros inicializables apuntan a las instancias que usa el solver.</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Consolidar las reglas de propiedad de señales y reducir las responsabilidades del módulo DSL.</p></td>
+<td><p>Probar macros anidadas, dos ocurrencias de una misma definición, alias, entradas retenidas y referencias sin productor. Ejecutar inicialización y una perturbación para comprobar el comportamiento de los modelos ensamblados.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Los casos de <a class="reference download internal" download="" href="../_downloads/f3d769ede95275366de18886053c59ef/test_dgs_asynchronous_native_trajectories.py"><span class="xref download myst">asíncronas</span></a>, <a class="reference download internal" download="" href="../_downloads/d4a7c564128f946759d8a1842c8251a7/test_dgs_svs_control_node.py"><span class="xref download myst">SVC</span></a>, <a class="reference download internal" download="" href="../_downloads/11f4cc8c52a16ed8a29bfebaa8704174/test_dgs_model_partition.py"><span class="xref download myst">particiones</span></a>, <a class="reference download internal" download="" href="../_downloads/44187515365a3d1c6968f1500c1dddb1/test_dgs_vsc_native_measurements.py"><span class="xref download myst">mediciones</span></a>, <a class="reference download internal" download="" href="../_downloads/40a7a4e21d1837eeec5d19f150aab3bc/test_dgs_assignment_events.py"><span class="xref download myst">eventos</span></a> e <a class="reference download internal" download="" href="../_downloads/d3bb3d7e68e679ecedf1d51781e8610b/test_dgs_import_metadata.py"><span class="xref download myst">identidades de importación</span></a> sirven de base para estas comprobaciones. El criterio de cierre de cada paso debe incluir al menos una apertura por la ruta pública y, cuando cambien las ecuaciones o las referencias ejecutables, una inicialización RMS o EMT según el dominio afectado. La auditoría no certifica la cobertura de todas las familias DGS ni la equivalencia de todas sus trayectorias.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

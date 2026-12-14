@@ -20,7 +20,7 @@ def convert_line(elm: Line,
                  n_time: int,
                  bus_dict: Dict[str, "pg.Bus"],
                  branch_groups_dict: Dict[BranchGroup, "pg.BranchGroup"],
-                 use_time_series: bool, time_indices: IntVec | None = None,
+                 use_time_series: bool, scn_idx: int, time_indices: IntVec | None = None,
                  add_three_phase_data: bool = False) -> "pg.Line":
     """
     Convert one VeraGrid line into one GSLV line.
@@ -70,6 +70,8 @@ def convert_line(elm: Line,
         x=elm.X,
         b=elm.B,
         monitor_loading=elm.monitor_loading,
+        angle_min=elm.angle_min,
+        angle_max=elm.angle_max,
         r0=line_r0,
         x0=line_x0,
         b0=line_b0,
@@ -79,34 +81,38 @@ def convert_line(elm: Line,
     )
 
     lne.group = branch_groups_dict.get(elm.group, None)
+    lne.G0 = float(elm.G0)
+    lne.G2 = float(elm.G2)
+    lne.coupling_group = str(elm.coupling_group)
+    lne.coupling_reversed = bool(elm.coupling_reversed)
 
     fill_profile(gslv_profile=lne.active,
                  gc_profile=elm.active_prof,
                  use_time_series=use_time_series,
                  time_indices=time_indices,
                  n_time=n_time,
-                 default_val=elm.active)
+                 default_val=elm.active, scn_idx=scn_idx)
 
     fill_profile(gslv_profile=lne.rate,
                  gc_profile=elm.rate_prof,
                  use_time_series=use_time_series,
                  time_indices=time_indices,
                  n_time=n_time,
-                 default_val=elm.rate)
+                 default_val=elm.rate, scn_idx=scn_idx)
 
     fill_profile(gslv_profile=lne.contingency_factor,
                  gc_profile=elm.contingency_factor_prof,
                  use_time_series=use_time_series,
                  time_indices=time_indices,
                  n_time=n_time,
-                 default_val=elm.contingency_factor)
+                 default_val=elm.contingency_factor, scn_idx=scn_idx)
 
     fill_profile(gslv_profile=lne.cost,
                  gc_profile=elm.Cost_prof,
                  use_time_series=use_time_series,
                  time_indices=time_indices,
                  n_time=n_time,
-                 default_val=elm.Cost)
+                 default_val=elm.Cost, scn_idx=scn_idx)
 
     return lne
 
@@ -116,6 +122,7 @@ def add_lines(circuit: MultiCircuit,
               bus_dict: Dict[str, "pg.Bus"],
               branch_groups_dict: Dict[BranchGroup, "pg.BranchGroup"],
               time_series: bool,
+              scn_idx: int,
               n_time: int = 1,
               time_indices: Union[IntVec, None] = None,
               add_three_phase_data: bool = False) -> None:
@@ -140,5 +147,5 @@ def add_lines(circuit: MultiCircuit,
                            n_time=n_time,
                            use_time_series=time_series,
                            time_indices=time_indices,
-                           add_three_phase_data=add_three_phase_data)
+                           add_three_phase_data=add_three_phase_data, scn_idx=scn_idx)
         gslv_grid.add_line(lne)

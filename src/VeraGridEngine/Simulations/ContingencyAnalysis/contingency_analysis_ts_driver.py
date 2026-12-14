@@ -62,6 +62,7 @@ class ContingencyAnalysisTimeSeriesDriver(TimeSeriesDriverTemplate):
     """
     __slots__ = (
         "options",
+        "scn_idx",
         "opf_time_series_results",
         "branch_names",
     )
@@ -72,6 +73,7 @@ class ContingencyAnalysisTimeSeriesDriver(TimeSeriesDriverTemplate):
     def __init__(self,
                  grid: MultiCircuit,
                  options: ContingencyAnalysisOptions,
+                 scn_idx: int,
                  time_indices: IntVec | None = None,
                  clustering_results: Union["ClusteringResults", None] = None,
                  opf_time_series_results=None,
@@ -83,6 +85,7 @@ class ContingencyAnalysisTimeSeriesDriver(TimeSeriesDriverTemplate):
         :param time_indices: array of time indices to simulate
         :param clustering_results: ClusteringResults instance (optional)
         :param engine: Calculation engine to use
+        :param scn_idx: Stochastic scenario column to compile.
         """
         TimeSeriesDriverTemplate.__init__(
             self,
@@ -94,6 +97,7 @@ class ContingencyAnalysisTimeSeriesDriver(TimeSeriesDriverTemplate):
 
         # Options to use
         self.options: Union[ContingencyAnalysisOptions, LinearAnalysisOptions] = options
+        self.scn_idx: int = scn_idx
 
         self.opf_time_series_results = opf_time_series_results
 
@@ -170,7 +174,7 @@ class ContingencyAnalysisTimeSeriesDriver(TimeSeriesDriverTemplate):
                 t_prob = 1.0 / len(self.time_indices)
 
             # set the numerical circuit
-            nc = compile_numerical_circuit_at(self.grid,
+            nc = compile_numerical_circuit_at(self.grid, scn_idx=self.scn_idx,
                                               opf_results=self.opf_time_series_results,
                                               t_idx=t)
 
@@ -266,6 +270,7 @@ class ContingencyAnalysisTimeSeriesDriver(TimeSeriesDriverTemplate):
 
         linear = LinearAnalysisTs(
             grid=self.grid,
+            scn_idx=self.scn_idx,
             distributed_slack=self.options.lin_options.distribute_slack,
             correct_values=self.options.lin_options.correct_values,
             use_jacobian_ptdf=self.options.lin_options.use_jacobian_ptdf,
@@ -290,7 +295,7 @@ class ContingencyAnalysisTimeSeriesDriver(TimeSeriesDriverTemplate):
                 t_prob = 1.0 / len(self.time_indices)
 
             # res_t = cdriver.run_at(t_idx=int(t), t_prob=t_prob)
-            nc = compile_numerical_circuit_at(self.grid,
+            nc = compile_numerical_circuit_at(self.grid, scn_idx=self.scn_idx,
                                               opf_results=self.opf_time_series_results,
                                               t_idx=t)
 
@@ -374,7 +379,7 @@ class ContingencyAnalysisTimeSeriesDriver(TimeSeriesDriverTemplate):
             clustering_results=self.clustering_results
         )
 
-        nc = compile_numerical_circuit_at(self.grid,
+        nc = compile_numerical_circuit_at(self.grid, scn_idx=self.scn_idx,
                                           t_idx=None)
 
         lin_mc = LinearMultiContingencies(grid=self.grid,
@@ -391,6 +396,7 @@ class ContingencyAnalysisTimeSeriesDriver(TimeSeriesDriverTemplate):
 
         linear = LinearAnalysisTs(
             grid=self.grid,
+            scn_idx=self.scn_idx,
             distributed_slack=self.options.lin_options.distribute_slack,
             correct_values=self.options.lin_options.correct_values,
             use_jacobian_ptdf=self.options.lin_options.use_jacobian_ptdf,
@@ -398,10 +404,11 @@ class ContingencyAnalysisTimeSeriesDriver(TimeSeriesDriverTemplate):
             compute_multi_contingencies=False
         )
 
-        Pbus_mat = self.grid.get_Pbus_prof()
-        rates_mat = self.grid.get_branch_rates_prof(add_hvdc=False, add_vsc=False, add_switch=True)
+        Pbus_mat = self.grid.get_Pbus_prof(scn_idx=self.scn_idx)
+        rates_mat = self.grid.get_branch_rates_prof(
+            scn_idx=self.scn_idx, add_hvdc=False, add_vsc=False, add_switch=True)
         contingency_rates_mat = self.grid.get_branch_contingency_rates_prof(
-            add_hvdc=False, add_vsc=False, add_switch=True
+            scn_idx=self.scn_idx, add_hvdc=False, add_vsc=False, add_switch=True
         )
 
         std_dev_counter = WeldorfOnlineStdDevMat(nrow=results.nt, ncol=results.nbranch)
@@ -461,39 +468,6 @@ class ContingencyAnalysisTimeSeriesDriver(TimeSeriesDriverTemplate):
 
         return results
 
-    def run_newton_pa(self) -> ContingencyAnalysisTimeSeriesResults:
-        """
-        Run with Newton Power Analytics
-        :return:
-        """
-        res = newton_pa_contingencies(circuit=self.grid,
-                                      con_opt=self.options,
-                                      time_series=True,
-                                      time_indices=self.time_indices)
-
-        time_array = self.grid.time_profile[self.time_indices]
-
-        nb = self.grid.get_bus_number()
-        results = ContingencyAnalysisTimeSeriesResults(
-            n=nb,
-            nbr=self.grid.get_branch_number(add_hvdc=False, add_vsc=False, add_switch=True),
-            time_array=time_array,
-            original_time_array=self.grid.time_profile,
-            branch_names=self.grid.get_branch_names(add_hvdc=False, add_vsc=False, add_switch=True),
-            bus_names=self.grid.get_bus_names(),
-            bus_types=np.ones(nb, dtype=int),
-            con_names=self.grid.get_contingency_group_names(),
-            clustering_results=self.clustering_results
-        )
-
-        # results.S[t, :] = res_t.S.real.max(axis=0)
-        results.max_flows = np.abs(res.contingency_flows)
-        results.max_loading = res.contingency_loading
-
-        translate_contingency_report(newton_report=res.report, veragrid_report=results.report)
-
-        return results
-
     def run_gslv(self) -> ContingencyAnalysisTimeSeriesResults:
         """
         Run with Newton Power Analytics
@@ -502,7 +476,8 @@ class ContingencyAnalysisTimeSeriesDriver(TimeSeriesDriverTemplate):
         res = gslv_contingencies_ts(circuit=self.grid,
                                     con_opt=self.options,
                                     time_series=True,
-                                    time_indices=self.time_indices)
+                                    time_indices=self.time_indices,
+                                    scn_idx=self.scn_idx)
 
         time_array = self.grid.time_profile[self.time_indices]
 

@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.file_save &mdash; VeraGrid 6.4.4 documentation</title>
+  <title>VeraGridEngine.IO.file_save &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=f2c0b4ab"></script>
+      <script src="../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -44,9 +44,11 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
@@ -54,11 +56,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -68,15 +75,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../md_source/rms_simulations.html">📝 RMS simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../md_source/small_signal_stability.html">Small-Signal Stability Analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../md_source/emt_simulations.html">🔬 EMT simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -110,6 +114,7 @@
 <span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">zipfile</span>
@@ -127,6 +132,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.veragrid.excel_interface</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">save_excel_v4</span><span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.veragrid.pack_unpack</span><span class="w"> </span><span class="kn">import</span> <span class="n">gather_model_as_data_frames</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.veragrid_to_dgs</span><span class="w"> </span><span class="kn">import</span> <span class="n">circuit_to_dgs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.iidm.veragrid_to_iidm</span><span class="w"> </span><span class="kn">import</span> <span class="n">veragrid_to_iidm</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.matpower.veragrid_to_matpower</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_matpower_case_file</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.raw_parser_writer</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_raw</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.veragrid_to_raw</span><span class="w"> </span><span class="kn">import</span> <span class="n">veragrid_to_raw</span>
@@ -146,6 +152,7 @@
                                          <span class="n">PsseTopologyExportMode</span><span class="p">,</span> <span class="n">PsseExportMode</span><span class="p">,</span> <span class="n">DgsExportMode</span><span class="p">,</span>
                                          <span class="n">MatpowerExportMode</span><span class="p">,</span> <span class="n">UcteExportMode</span><span class="p">,</span> <span class="n">CgmesExportMode</span><span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Compilers.circuit_to_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">compile_numerical_circuit_at</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Compilers.circuit_to_pgm</span><span class="w"> </span><span class="kn">import</span> <span class="n">save_pgm</span> <span class="k">as</span> <span class="n">save_pgm_circuit</span>
 
 
 <div class="viewcode-block" id="FileSavingOptions">
@@ -155,7 +162,29 @@
 <span class="sd">    Store the extra data required by the richer file-export paths.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;file_type&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;sessions_data&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dictionary_of_json_files&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cgmes_version&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cgmes_boundary_set&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;type_selected&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cgmes_profiles&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cgmes_one_file_per_profile&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cgmes_map_areas_like_raw&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;raw_version&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;psse_topology_mode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;psse_export_mode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dgs_export_mode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;matpower_export_mode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ucte_export_mode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cgmes_export_mode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;t_idx&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;scn_idx&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                  <span class="n">file_type</span><span class="p">:</span> <span class="n">FileType</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">sessions_data</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">DriverToSave</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">dictionary_of_json_files</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -191,6 +220,7 @@
 <span class="sd">        :param ucte_export_mode: UCTE single-file or batch-zip export strategy.</span>
 <span class="sd">        :param cgmes_export_mode: CGMES single-file or batch-zip export strategy.</span>
 <span class="sd">        :param t_idx: Optional time index used by file formats that support snapshot/profile exports.</span>
+<span class="sd">        :param scn_idx: Stochastic scenario column used by profile-aware exports.</span>
 <span class="sd">        :return: None.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
 
@@ -231,6 +261,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">ucte_export_mode</span><span class="p">:</span> <span class="n">UcteExportMode</span> <span class="o">=</span> <span class="n">ucte_export_mode</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">cgmes_export_mode</span><span class="p">:</span> <span class="n">CgmesExportMode</span> <span class="o">=</span> <span class="n">cgmes_export_mode</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">t_idx</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">scn_idx</span>
 
 <div class="viewcode-block" id="FileSavingOptions.get_power_flow_results">
 <a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.file_save.FileSavingOptions.get_power_flow_results">[docs]</a>
@@ -451,7 +482,7 @@
 
     <span class="n">profiles_to_export</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">cgmes_profiles</span>
     <span class="n">one_file_per_profile</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">cgmes_one_file_per_profile</span>
-    <span class="n">nc</span> <span class="o">=</span> <span class="n">compile_numerical_circuit_at</span><span class="p">(</span><span class="n">circuit</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">t_idx</span><span class="p">)</span>
+    <span class="n">nc</span> <span class="o">=</span> <span class="n">compile_numerical_circuit_at</span><span class="p">(</span><span class="n">circuit</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">scn_idx</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">t_idx</span><span class="p">)</span>
     <span class="n">pf_results</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get_power_flow_results</span><span class="p">()</span>
     <span class="n">cgmes_logger</span> <span class="o">=</span> <span class="n">DataLogger</span><span class="p">()</span>
     <span class="n">cgmes_circuit</span> <span class="o">=</span> <span class="n">veragrid_to_cgmes</span><span class="p">(</span><span class="n">gc_model</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span>
@@ -459,7 +490,8 @@
                                       <span class="n">cgmes_model</span><span class="o">=</span><span class="n">cgmes_circuit</span><span class="p">,</span>
                                       <span class="n">pf_results</span><span class="o">=</span><span class="n">pf_results</span><span class="p">,</span>
                                       <span class="n">logger</span><span class="o">=</span><span class="n">cgmes_logger</span><span class="p">,</span>
-                                      <span class="n">t_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">t_idx</span><span class="p">)</span>
+                                      <span class="n">t_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">t_idx</span><span class="p">,</span>
+                                      <span class="n">scn_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">scn_idx</span><span class="p">)</span>
 
     <span class="n">fn</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">file_name</span><span class="p">))</span>
     <span class="n">filename_in_parts</span> <span class="o">=</span> <span class="n">fn</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">)</span>
@@ -596,7 +628,8 @@
                     <span class="n">psse_export_mode</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">psse_export_mode</span><span class="p">,</span>
                     <span class="n">dgs_export_mode</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">dgs_export_mode</span><span class="p">,</span>
                     <span class="n">cgmes_export_mode</span><span class="o">=</span><span class="n">CgmesExportMode</span><span class="o">.</span><span class="n">SingleFile</span><span class="p">,</span>
-                    <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span>
+                    <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span>
+                    <span class="n">scn_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">scn_idx</span>
                 <span class="p">)</span>
                 <span class="n">temp_options</span><span class="o">.</span><span class="n">type_selected</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">type_selected</span>
 
@@ -709,8 +742,12 @@
                                       <span class="n">version</span><span class="o">=</span><span class="n">raw_version</span><span class="p">,</span>
                                       <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
                                       <span class="n">topology_mode</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">psse_topology_mode</span><span class="p">,</span>
-                                      <span class="n">t_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">t_idx</span><span class="p">)</span>
-        <span class="n">logger</span> <span class="o">+=</span> <span class="n">write_raw</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="n">raw_circuit</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="n">raw_version</span><span class="p">)</span>
+                                      <span class="n">t_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">t_idx</span><span class="p">,</span>
+                                      <span class="n">scn_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">scn_idx</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">logger</span><span class="o">.</span><span class="n">error_count</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">logger</span> <span class="o">+=</span> <span class="n">write_raw</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="n">raw_circuit</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="n">raw_version</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
         <span class="k">return</span> <span class="n">logger</span></div>
 
 
@@ -747,8 +784,12 @@
                                       <span class="n">version</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">raw_version</span><span class="p">),</span>
                                       <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
                                       <span class="n">topology_mode</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">psse_topology_mode</span><span class="p">,</span>
-                                      <span class="n">t_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">t_idx</span><span class="p">)</span>
-        <span class="n">logger</span> <span class="o">+=</span> <span class="n">write_rawx</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="n">raw_circuit</span><span class="p">)</span>
+                                      <span class="n">t_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">t_idx</span><span class="p">,</span>
+                                      <span class="n">scn_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">scn_idx</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">logger</span><span class="o">.</span><span class="n">error_count</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">logger</span> <span class="o">+=</span> <span class="n">write_rawx</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="n">raw_circuit</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
         <span class="k">return</span> <span class="n">logger</span></div>
 
 
@@ -798,7 +839,14 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span>
 
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">circuit</span><span class="o">.</span><span class="n">has_time_series</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">lcc_devices</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s2">&quot;PSS/E batch export of native LCC converters is not implemented; export would lose equipment&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">logger</span>
+    <span class="k">elif</span> <span class="p">(</span><span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">Sbase</span><span class="p">)</span> <span class="ow">or</span> <span class="n">circuit</span><span class="o">.</span><span class="n">Sbase</span> <span class="o">&lt;=</span> <span class="mf">0.0</span>
+          <span class="ow">or</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">fBase</span><span class="p">)</span> <span class="ow">or</span> <span class="n">circuit</span><span class="o">.</span><span class="n">fBase</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">):</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s2">&quot;PSS/E export requires a positive, finite system base and frequency&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">logger</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="n">circuit</span><span class="o">.</span><span class="n">has_time_series</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="s2">&quot;PSS/e batch export requires time-series data.&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">logger</span>
     <span class="k">else</span><span class="p">:</span>
@@ -849,7 +897,8 @@
                                               <span class="n">version</span><span class="o">=</span><span class="n">raw_version</span><span class="p">,</span>
                                               <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
                                               <span class="n">topology_mode</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">psse_topology_mode</span><span class="p">,</span>
-                                              <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">)</span>
+                                              <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span>
+                                              <span class="n">scn_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">scn_idx</span><span class="p">)</span>
 
                 <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">file_type</span> <span class="o">==</span> <span class="n">FileType</span><span class="o">.</span><span class="n">PSSE_rawx</span><span class="p">:</span>
                     <span class="n">logger</span> <span class="o">+=</span> <span class="n">write_rawx</span><span class="p">(</span><span class="n">temp_file_name</span><span class="p">,</span> <span class="n">raw_circuit</span><span class="p">)</span>
@@ -874,18 +923,22 @@
 
 <div class="viewcode-block" id="save_pgm">
 <a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.file_save.save_pgm">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">save_pgm</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">file_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Logger</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">save_pgm</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">file_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Logger</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Save to Power Grid Model format</span>
-<span class="sd">    :return: logger with information</span>
+<span class="sd">    Save to Power Grid Model format for one stochastic scenario.</span>
+
+<span class="sd">    :param circuit: Circuit to export.</span>
+<span class="sd">    :param file_name: Destination PGM JSON file.</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column to export.</span>
+<span class="sd">    :return: Export logger.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Compilers.circuit_to_pgm</span><span class="w"> </span><span class="kn">import</span> <span class="n">save_pgm</span>
     <span class="n">logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span>
 
-    <span class="n">save_pgm</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="n">file_name</span><span class="p">,</span>
-             <span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span>
-             <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
-             <span class="n">time_series</span><span class="o">=</span><span class="n">circuit</span><span class="o">.</span><span class="n">has_time_series</span><span class="p">)</span>
+    <span class="n">save_pgm_circuit</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="n">file_name</span><span class="p">,</span>
+                     <span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span>
+                     <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+                     <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span>
+                     <span class="n">time_series</span><span class="o">=</span><span class="n">circuit</span><span class="o">.</span><span class="n">has_time_series</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">logger</span></div>
 
@@ -919,6 +972,7 @@
 <a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.file_save.save_dgs_batch_zip">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">save_dgs_batch_zip</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
                        <span class="n">file_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                       <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                        <span class="n">text_func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                        <span class="n">progress_func</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Logger</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -928,6 +982,7 @@
 <span class="sd">    :param file_name: Target ZIP path.</span>
 <span class="sd">    :param text_func: Optional progress-text callback.</span>
 <span class="sd">    :param progress_func: Optional progress-value callback.</span>
+<span class="sd">    :param scn_idx: Scenario index to export.</span>
 <span class="sd">    :return: Logger with export messages.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span>
@@ -972,7 +1027,7 @@
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">pass</span>
 
-                <span class="n">dgs</span> <span class="o">=</span> <span class="n">circuit_to_dgs</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">)</span>
+                <span class="n">dgs</span> <span class="o">=</span> <span class="n">circuit_to_dgs</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span> <span class="n">convert_gen_to_elmgenstat</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
                 <span class="n">dgs</span><span class="o">.</span><span class="n">write_dgs</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="n">temp_file_name</span><span class="p">)</span>
 
                 <span class="n">time_label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">time_profile</span><span class="p">[</span><span class="n">t_idx</span><span class="p">])</span>
@@ -1011,13 +1066,14 @@
         <span class="k">return</span> <span class="n">save_dgs_batch_zip</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span>
                                   <span class="n">file_name</span><span class="o">=</span><span class="n">file_name</span><span class="p">,</span>
                                   <span class="n">text_func</span><span class="o">=</span><span class="n">text_func</span><span class="p">,</span>
-                                  <span class="n">progress_func</span><span class="o">=</span><span class="n">progress_func</span><span class="p">)</span>
+                                  <span class="n">progress_func</span><span class="o">=</span><span class="n">progress_func</span><span class="p">,</span>
+                                  <span class="n">scn_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">scn_idx</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span>
 
         <span class="c1"># Forward the selected time index so the DGS writer exports either the</span>
         <span class="c1"># snapshot state or one explicit time-series point.</span>
-        <span class="n">dgs</span> <span class="o">=</span> <span class="n">circuit_to_dgs</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">t_idx</span><span class="p">)</span>
+        <span class="n">dgs</span> <span class="o">=</span> <span class="n">circuit_to_dgs</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">scn_idx</span><span class="p">,</span> <span class="n">convert_gen_to_elmgenstat</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
         <span class="n">dgs</span><span class="o">.</span><span class="n">write_dgs</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="n">file_name</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">logger</span></div>
 
@@ -1051,6 +1107,7 @@
 <a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.file_save.save_matpower_batch_zip">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">save_matpower_batch_zip</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
                             <span class="n">file_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                            <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                             <span class="n">text_func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                             <span class="n">progress_func</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Logger</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -1110,7 +1167,8 @@
                                          <span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span>
                                          <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span>
                                          <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
-                                         <span class="n">case_name</span><span class="o">=</span><span class="n">case_name</span><span class="p">)</span>
+                                         <span class="n">case_name</span><span class="o">=</span><span class="n">case_name</span><span class="p">,</span>
+                                         <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
                 <span class="n">zip_ptr</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">temp_file_name</span><span class="p">,</span> <span class="n">arcname</span><span class="o">=</span><span class="n">internal_file_name</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">progress_func</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1142,12 +1200,14 @@
     <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">matpower_export_mode</span> <span class="o">==</span> <span class="n">MatpowerExportMode</span><span class="o">.</span><span class="n">BatchZip</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">save_matpower_batch_zip</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span>
                                        <span class="n">file_name</span><span class="o">=</span><span class="n">file_name</span><span class="p">,</span>
+                                       <span class="n">scn_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">scn_idx</span><span class="p">,</span>
                                        <span class="n">text_func</span><span class="o">=</span><span class="n">text_func</span><span class="p">,</span>
                                        <span class="n">progress_func</span><span class="o">=</span><span class="n">progress_func</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">write_matpower_case_file</span><span class="p">(</span><span class="n">file_name</span><span class="o">=</span><span class="n">file_name</span><span class="p">,</span>
                                         <span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span>
-                                        <span class="n">t_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">t_idx</span><span class="p">)</span></div>
+                                        <span class="n">t_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">t_idx</span><span class="p">,</span>
+                                        <span class="n">scn_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">scn_idx</span><span class="p">)</span></div>
 
 
 
@@ -1179,6 +1239,7 @@
 <a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.file_save.save_ucte_batch_zip">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">save_ucte_batch_zip</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
                         <span class="n">file_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                        <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                         <span class="n">text_func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                         <span class="n">progress_func</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Logger</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -1237,7 +1298,8 @@
                 <span class="n">write_ucte</span><span class="p">(</span><span class="n">file_name</span><span class="o">=</span><span class="n">temp_file_name</span><span class="p">,</span>
                            <span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span>
                            <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span>
-                           <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
+                           <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+                           <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
                 <span class="n">zip_ptr</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">temp_file_name</span><span class="p">,</span> <span class="n">arcname</span><span class="o">=</span><span class="n">internal_file_name</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">progress_func</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1269,12 +1331,14 @@
     <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">ucte_export_mode</span> <span class="o">==</span> <span class="n">UcteExportMode</span><span class="o">.</span><span class="n">BatchZip</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">save_ucte_batch_zip</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span>
                                    <span class="n">file_name</span><span class="o">=</span><span class="n">file_name</span><span class="p">,</span>
+                                   <span class="n">scn_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">scn_idx</span><span class="p">,</span>
                                    <span class="n">text_func</span><span class="o">=</span><span class="n">text_func</span><span class="p">,</span>
                                    <span class="n">progress_func</span><span class="o">=</span><span class="n">progress_func</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">write_ucte</span><span class="p">(</span><span class="n">file_name</span><span class="o">=</span><span class="n">file_name</span><span class="p">,</span>
                           <span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span>
-                          <span class="n">t_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">t_idx</span><span class="p">)</span></div>
+                          <span class="n">t_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">t_idx</span><span class="p">,</span>
+                          <span class="n">scn_idx</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">scn_idx</span><span class="p">)</span></div>
 
 
 
@@ -1284,6 +1348,15 @@
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    FileSave</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;circuit&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;multiverse&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;file_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;options&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;text_func&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;progress_func&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
                  <span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
@@ -1307,7 +1380,7 @@
 
         <span class="bp">self</span><span class="o">.</span><span class="n">file_name</span> <span class="o">=</span> <span class="n">file_name</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">options</span> <span class="o">=</span> <span class="n">FileSavingOptions</span><span class="p">()</span> <span class="k">if</span> <span class="n">options</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">options</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span> <span class="o">=</span> <span class="n">FileSavingOptions</span><span class="p">(</span><span class="n">scn_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="k">if</span> <span class="n">options</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">options</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">text_func</span> <span class="o">=</span> <span class="n">text_func</span>
 
@@ -1424,6 +1497,7 @@
             <span class="n">logger</span> <span class="o">=</span> <span class="n">save_pgm</span><span class="p">(</span>
                 <span class="n">circuit</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">circuit</span><span class="p">,</span>
                 <span class="n">file_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">,</span>
+                <span class="n">scn_idx</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">scn_idx</span><span class="p">,</span>
             <span class="p">)</span>
 
         <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">file_type</span> <span class="o">==</span> <span class="n">FileType</span><span class="o">.</span><span class="n">DGS</span><span class="p">:</span>
@@ -1452,6 +1526,10 @@
                 <span class="n">text_func</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">text_func</span><span class="p">,</span>
                 <span class="n">progress_func</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">progress_func</span><span class="p">,</span>
             <span class="p">)</span>
+
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">file_type</span> <span class="o">==</span> <span class="n">FileType</span><span class="o">.</span><span class="n">Iidm</span><span class="p">:</span>
+            <span class="n">logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span>
+            <span class="n">veragrid_to_iidm</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">circuit</span><span class="p">,</span> <span class="n">file_path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
 
         <span class="k">else</span><span class="p">:</span>
             <span class="n">logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span>

@@ -9,7 +9,7 @@ from VeraGridEngine.IO.fmu.model import FmuModelSnapshot
 from typing import Any
 
 from VeraGridEngine.IO.fmu.config import ExportConfig
-from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, _expr_to_dict
+from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, expr_to_dict
 
 
 
@@ -216,7 +216,7 @@ class ExportModel:
                     "index": equation.index,
                     "target_uid": equation.target_uid,
                     "target_name": equation.target_name,
-                    "expression": _expr_to_dict(equation.expression),
+                    "expression": expr_to_dict(equation.expression),
                 }
                 for equation in self.equations
             ],
@@ -275,7 +275,6 @@ def _sorted_param_items(mapping: Any) -> list[tuple[Any, Any]]:
 
 
 def _make_variable(
-    *,
     var: Any,
     category: VariableCategory,
     storage_segment: StorageSegment,

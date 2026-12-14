@@ -21,7 +21,10 @@ def convert_market_unit(elm: MarketUnit) -> "pg.MarketUnit":
     return pg.MarketUnit(name=elm.name,
                          code=str(elm.code),
                          idtag=elm.idtag,
-                         color=elm.color)
+                         color=elm.color,
+                         commissioning_date=float(elm.commissioning_date),
+                         decommissioning_date=float(elm.decommissioning_date),
+                         comment=elm.comment)
 
 
 def add_market_units(circuit: MultiCircuit) -> Dict[MarketUnit, "pg.MarketUnit"]:

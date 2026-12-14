@@ -17,7 +17,7 @@ from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import Var
 from VeraGridEngine.Devices.Events.rms_events_group import RmsEventsGroup
 from VeraGridEngine.Devices.Events.emt_events_group import EmtEventsGroup
-from VeraGridEngine.enumerations import DynamicSimulationMode
+from VeraGridEngine.enumerations import DynamicSimulationMode, EmtLineTypes
 
 
 class SwitchSequenceData:
@@ -152,7 +152,11 @@ def collect_block_runtime_event_parameters(block: Block) -> tuple[List[Var], Set
 
     for block_obj in block.get_all_blocks():
         for parameter in block_obj.event_dict.keys():
-            if parameter.uid not in seen_uids:
+            # The ULM shell exposes these retained parameters to the solver,
+            # not as editable controls. Other blocks keep their existing choices.
+            if block_obj.name == EmtLineTypes.ULM.value and parameter.name.startswith(('Ih_f_', 'Ih_t_')):
+                pass
+            elif parameter.uid not in seen_uids:
                 seen_uids.add(parameter.uid)
                 parameters.append(parameter)
             else:

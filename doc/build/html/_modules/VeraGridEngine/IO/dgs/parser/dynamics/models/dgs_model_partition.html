@@ -1,0 +1,455 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_model_partition &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_model_partition</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_model_partition</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Deterministic ownership and factory wiring for multi-device DGS roots.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.controls.blksig</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlkSig</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.dgs_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">DgsCircuit</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.model_interconnections</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_interconnection_block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Parents.dynamic_parent</span><span class="w"> </span><span class="kn">import</span> <span class="n">DynamicDevice</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Diagrams.block_diagram</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlockDiagramNode</span><span class="p">,</span> <span class="n">BlockDiagramConnection</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.parser.blocks.dgs_to_blocks</span><span class="w"> </span><span class="kn">import</span> <span class="n">DgsDirectRootBuildResult</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_native_model_workflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">NativeDgsEquipmentPlan</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Var</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic_io</span><span class="w"> </span><span class="kn">import</span> <span class="n">collect_block_vars_by_non_mutable_uid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlockType</span>
+
+
+<div class="viewcode-block" id="DgsModelPartition">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_model_partition.DgsModelPartition">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsModelPartition</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Hold one transient import partition, never runtime reference metadata.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;plan&quot;</span><span class="p">,</span> <span class="s2">&quot;device&quot;</span><span class="p">,</span> <span class="s2">&quot;control&quot;</span><span class="p">,</span> <span class="s2">&quot;slots&quot;</span><span class="p">,</span> <span class="s2">&quot;template&quot;</span><span class="p">,</span> <span class="s2">&quot;runtime_variables&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">plan</span><span class="p">:</span> <span class="n">NativeDgsEquipmentPlan</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="n">DynamicDevice</span><span class="p">,</span> <span class="n">control</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span>
+                 <span class="n">slots</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Retain exact source ownership until every model has been instantiated.</span>
+
+<span class="sd">        :param plan: Native equipment requirement.</span>
+<span class="sd">        :param device: Exact destination device.</span>
+<span class="sd">        :param control: Controller subtree owned by this device.</span>
+<span class="sd">        :param slots: Assigned source slot identifiers.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">plan</span><span class="p">:</span> <span class="n">NativeDgsEquipmentPlan</span> <span class="o">=</span> <span class="n">plan</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">:</span> <span class="n">DynamicDevice</span> <span class="o">=</span> <span class="n">device</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">control</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">control</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">slots</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">slots</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">runtime_variables</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="assign_dgs_slot_owners">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_model_partition.assign_dgs_slot_owners">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">assign_dgs_slot_owners</span><span class="p">(</span><span class="n">direct</span><span class="p">:</span> <span class="n">DgsDirectRootBuildResult</span><span class="p">,</span> <span class="n">circuit</span><span class="p">:</span> <span class="n">DgsCircuit</span><span class="p">,</span>
+                           <span class="n">native_hosts</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Trace exact cable dependencies back from native equipment anchors.</span>
+
+<span class="sd">    Shared and disconnected blocks choose the lexically smallest source FID.</span>
+<span class="sd">    No state or controller is copied to satisfy multiple consumers.</span>
+
+<span class="sd">    :param direct: Materialized root and direct source slots.</span>
+<span class="sd">    :param circuit: Authoritative cable rows.</span>
+<span class="sd">    :param native_hosts: Native slot to physical equipment FID.</span>
+<span class="sd">    :return: One physical equipment owner per direct slot.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">slots</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">slot_id</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">direct</span><span class="o">.</span><span class="n">direct_entries</span> <span class="k">if</span> <span class="n">entry</span><span class="o">.</span><span class="n">slot_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">successors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">((</span><span class="n">slot</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span> <span class="k">for</span> <span class="n">slot</span> <span class="ow">in</span> <span class="n">slots</span><span class="p">)</span>
+    <span class="n">destinations</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">((</span><span class="n">slot</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span> <span class="k">for</span> <span class="n">slot</span> <span class="ow">in</span> <span class="n">slots</span><span class="p">)</span>
+    <span class="n">slot</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">host</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">slot</span><span class="p">,</span> <span class="n">host</span> <span class="ow">in</span> <span class="n">native_hosts</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">destinations</span><span class="p">[</span><span class="n">slot</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">host</span><span class="p">)</span>
+    <span class="n">cable</span><span class="p">:</span> <span class="n">BlkSig</span>
+    <span class="k">for</span> <span class="n">cable</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">blksigs</span><span class="p">:</span>
+        <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">cable</span><span class="o">.</span><span class="n">pnodfrom</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">)</span>
+        <span class="n">target</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">cable</span><span class="o">.</span><span class="n">pnodto</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">slots</span> <span class="ow">and</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">slots</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">cable</span><span class="o">.</span><span class="n">iconfrom</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">cable</span><span class="o">.</span><span class="n">iconto</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">successors</span><span class="p">[</span><span class="n">source</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="c1"># Bounded propagation handles feedback cycles without choosing a traversal order.</span>
+    <span class="n">iteration</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">iteration</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">slots</span><span class="p">)):</span>
+        <span class="n">changed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">for</span> <span class="n">slot</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">slots</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">slot</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">native_hosts</span><span class="p">:</span>
+                <span class="n">before</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">destinations</span><span class="p">[</span><span class="n">slot</span><span class="p">])</span>
+                <span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">successors</span><span class="p">[</span><span class="n">slot</span><span class="p">]:</span>
+                    <span class="n">destinations</span><span class="p">[</span><span class="n">slot</span><span class="p">]</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">destinations</span><span class="p">[</span><span class="n">target</span><span class="p">])</span>
+                <span class="n">changed</span> <span class="o">=</span> <span class="n">changed</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">destinations</span><span class="p">[</span><span class="n">slot</span><span class="p">])</span> <span class="o">!=</span> <span class="n">before</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">changed</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">default_host</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">native_hosts</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">((</span><span class="n">slot</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">destinations</span><span class="p">[</span><span class="n">slot</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">destinations</span><span class="p">[</span><span class="n">slot</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">default_host</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">slot</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">slots</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="map_partition_runtime_variables">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_model_partition.map_partition_runtime_variables">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">map_partition_runtime_variables</span><span class="p">(</span><span class="n">template</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="n">instance</span><span class="p">:</span> <span class="n">Block</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Recover cloned port/declaration identities through structural positions.</span>
+
+<span class="sd">    :param template: Source partition before materialization.</span>
+<span class="sd">    :param instance: Its device-owned executable copy.</span>
+<span class="sd">    :return: Original signal UID to corresponding instantiated variables.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">result</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">original_blocks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Block</span><span class="p">]</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">()</span>
+    <span class="n">instance_blocks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Block</span><span class="p">]</span> <span class="o">=</span> <span class="n">instance</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">original_blocks</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">instance_blocks</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;DGS partition materialization changed its block hierarchy&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">original</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">copied</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="k">for</span> <span class="n">original</span><span class="p">,</span> <span class="n">copied</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">original_blocks</span><span class="p">,</span> <span class="n">instance_blocks</span><span class="p">):</span>
+        <span class="n">original_lists</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">(</span><span class="n">original</span><span class="o">.</span><span class="n">state_vars</span><span class="p">,</span> <span class="n">original</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">,</span> <span class="n">original</span><span class="o">.</span><span class="n">diff_vars</span><span class="p">,</span>
+                                 <span class="n">original</span><span class="o">.</span><span class="n">in_vars</span><span class="p">,</span> <span class="n">original</span><span class="o">.</span><span class="n">out_vars</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">original</span><span class="o">.</span><span class="n">parameters</span><span class="p">),</span>
+                                 <span class="nb">list</span><span class="p">(</span><span class="n">original</span><span class="o">.</span><span class="n">event_dict</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">original</span><span class="o">.</span><span class="n">mode_dict</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">original</span><span class="o">.</span><span class="n">boolean_guards</span><span class="p">))</span>
+        <span class="n">copied_lists</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">(</span><span class="n">copied</span><span class="o">.</span><span class="n">state_vars</span><span class="p">,</span> <span class="n">copied</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">,</span> <span class="n">copied</span><span class="o">.</span><span class="n">diff_vars</span><span class="p">,</span>
+                               <span class="n">copied</span><span class="o">.</span><span class="n">in_vars</span><span class="p">,</span> <span class="n">copied</span><span class="o">.</span><span class="n">out_vars</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">copied</span><span class="o">.</span><span class="n">parameters</span><span class="p">),</span>
+                               <span class="nb">list</span><span class="p">(</span><span class="n">copied</span><span class="o">.</span><span class="n">event_dict</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">copied</span><span class="o">.</span><span class="n">mode_dict</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">copied</span><span class="o">.</span><span class="n">boolean_guards</span><span class="p">))</span>
+        <span class="n">source_vars</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span>
+        <span class="n">copied_vars</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">source_vars</span><span class="p">,</span> <span class="n">copied_vars</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">original_lists</span><span class="p">,</span> <span class="n">copied_lists</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">source_vars</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">copied_vars</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;DGS partition materialization changed its variable declarations&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">source_var</span><span class="p">:</span> <span class="n">Var</span>
+            <span class="n">copied_var</span><span class="p">:</span> <span class="n">Var</span>
+            <span class="k">for</span> <span class="n">source_var</span><span class="p">,</span> <span class="n">copied_var</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">source_vars</span><span class="p">,</span> <span class="n">copied_vars</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">source_var</span><span class="o">.</span><span class="n">uid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">result</span><span class="p">:</span>
+                    <span class="n">result</span><span class="p">[</span><span class="n">source_var</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">variable</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">copied_var</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="n">source_var</span><span class="o">.</span><span class="n">uid</span><span class="p">]):</span>
+                    <span class="n">result</span><span class="p">[</span><span class="n">source_var</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">copied_var</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<div class="viewcode-block" id="connect_dgs_partitions">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_model_partition.connect_dgs_partitions">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">connect_dgs_partitions</span><span class="p">(</span><span class="n">parts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DgsModelPartition</span><span class="p">],</span> <span class="n">factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Publish crossing signals and connect receivers to the published outputs.</span>
+
+<span class="sd">    :param parts: All instantiated partitions of the same source root.</span>
+<span class="sd">    :param factory: Shared circuit variable/connection registry.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">owners</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">DgsModelPartition</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">part</span><span class="p">:</span> <span class="n">DgsModelPartition</span>
+    <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">part</span><span class="o">.</span><span class="n">template</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;DGS partition has no template&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">part</span><span class="o">.</span><span class="n">runtime_variables</span> <span class="o">=</span> <span class="n">map_partition_runtime_variables</span><span class="p">(</span><span class="n">part</span><span class="o">.</span><span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="p">,</span> <span class="n">part</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">rms_model</span><span class="p">)</span>
+        <span class="n">block</span><span class="p">:</span> <span class="n">Block</span>
+        <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">part</span><span class="o">.</span><span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">():</span>
+            <span class="n">collection</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">collection</span> <span class="ow">in</span> <span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">,</span> <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">,</span> <span class="n">block</span><span class="o">.</span><span class="n">diff_vars</span><span class="p">,</span>
+                               <span class="nb">list</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">parameters</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">mode_dict</span><span class="p">),</span>
+                               <span class="nb">list</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">boolean_guards</span><span class="p">)):</span>
+                <span class="n">variable</span><span class="p">:</span> <span class="n">Var</span>
+                <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">collection</span><span class="p">:</span>
+                    <span class="n">previous</span><span class="p">:</span> <span class="n">DgsModelPartition</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">owners</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">previous</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">previous</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">part</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;DGS variable has multiple partition owners: </span><span class="si">{</span><span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">owners</span><span class="p">[</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">part</span>
+    <span class="c1"># Discover every crossing before adding publishers, so several receivers</span>
+    <span class="c1"># of the same signal share one published output on its owning device.</span>
+    <span class="n">incoming_by_host</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">outgoing_by_host</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Var</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">source_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">:</span>
+        <span class="n">grouped</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="n">incoming_by_host</span><span class="p">[</span><span class="n">part</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span> <span class="o">=</span> <span class="n">grouped</span>
+        <span class="n">referenced</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="n">collect_block_vars_by_non_mutable_uid</span><span class="p">(</span><span class="n">part</span><span class="o">.</span><span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">referenced</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="n">producer</span><span class="p">:</span> <span class="n">DgsModelPartition</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">owners</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">producer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">producer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">part</span><span class="p">:</span>
+                <span class="n">source_id</span> <span class="o">=</span> <span class="n">producer</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">idtag</span>
+                <span class="n">signals</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">grouped</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">source_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">signals</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">signals</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                    <span class="n">grouped</span><span class="p">[</span><span class="n">source_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">signals</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">uid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">signals</span><span class="p">:</span>
+                    <span class="n">signals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+                    <span class="n">outgoing</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">outgoing_by_host</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">source_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">outgoing</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">outgoing</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+                        <span class="n">outgoing_by_host</span><span class="p">[</span><span class="n">source_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">outgoing</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="n">outgoing</span><span class="p">[</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">producer</span><span class="o">.</span><span class="n">runtime_variables</span><span class="p">[</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+    <span class="n">published</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">uid</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">:</span>
+        <span class="n">signals_to_publish</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">outgoing_by_host</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">part</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">signals_to_publish</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">root</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">part</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">rms_model</span>
+            <span class="n">publisher</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Interconnection in&quot;</span><span class="p">,</span> <span class="n">is_decomposable</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">root</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">publisher</span><span class="p">)</span>
+            <span class="n">root</span><span class="o">.</span><span class="n">diagram</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">publisher</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">780.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                                  <span class="n">tpe</span><span class="o">=</span><span class="n">BlockType</span><span class="o">.</span><span class="n">INTERCONNECTION_IN</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">device_uid</span><span class="o">=</span><span class="n">publisher</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+            <span class="n">source</span><span class="p">:</span> <span class="n">Var</span>
+            <span class="k">for</span> <span class="n">uid</span><span class="p">,</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">signals_to_publish</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="c1"># The ports own separate connection records so rewiring can</span>
+                <span class="c1"># propagate, while the DAE and initializer see one signal UID.</span>
+                <span class="n">port</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">source</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">source</span><span class="o">.</span><span class="n">ref</span><span class="p">)</span>
+                <span class="n">publication</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">source</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">source</span><span class="o">.</span><span class="n">ref</span><span class="p">)</span>
+                <span class="n">factory</span><span class="o">.</span><span class="n">add_connection</span><span class="p">(</span><span class="n">var_to_subs</span><span class="o">=</span><span class="n">port</span><span class="p">,</span> <span class="n">incoming_var</span><span class="o">=</span><span class="n">source</span><span class="p">)</span>
+                <span class="n">factory</span><span class="o">.</span><span class="n">add_connection</span><span class="p">(</span><span class="n">var_to_subs</span><span class="o">=</span><span class="n">publication</span><span class="p">,</span> <span class="n">incoming_var</span><span class="o">=</span><span class="n">port</span><span class="p">)</span>
+                <span class="n">publisher</span><span class="o">.</span><span class="n">in_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">port</span><span class="p">)</span>
+                <span class="n">publisher</span><span class="o">.</span><span class="n">out_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">publication</span><span class="p">)</span>
+                <span class="n">published</span><span class="p">[</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">publication</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">:</span>
+        <span class="n">grouped</span> <span class="o">=</span> <span class="n">incoming_by_host</span><span class="p">[</span><span class="n">part</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+        <span class="n">output</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">for</span> <span class="n">source_id</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">grouped</span><span class="p">):</span>
+            <span class="n">signal_uids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">grouped</span><span class="p">[</span><span class="n">source_id</span><span class="p">]</span>
+            <span class="n">producer</span> <span class="o">=</span> <span class="n">owners</span><span class="p">[</span><span class="n">signal_uids</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+            <span class="n">sources</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">published</span><span class="p">[</span><span class="n">uid</span><span class="p">]</span> <span class="k">for</span> <span class="n">uid</span> <span class="ow">in</span> <span class="n">signal_uids</span><span class="p">)</span>
+            <span class="n">item</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">add_interconnection_block</span><span class="p">(</span><span class="n">part</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">rms_model</span><span class="p">,</span> <span class="n">factory</span><span class="p">,</span> <span class="n">producer</span><span class="o">.</span><span class="n">device</span><span class="p">,</span>
+                                                    <span class="n">sources</span><span class="p">,</span> <span class="o">-</span><span class="mf">250.0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">part</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">rms_model</span><span class="o">.</span><span class="n">children</span><span class="p">)</span> <span class="o">*</span> <span class="mi">80</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">uid</span><span class="p">,</span> <span class="n">output</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">signal_uids</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">out_vars</span><span class="p">):</span>
+                <span class="n">targets</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">part</span><span class="o">.</span><span class="n">runtime_variables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">uid</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">targets</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;DGS crossing signal has no executable port: uid=</span><span class="si">{</span><span class="n">uid</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">:</span>
+                        <span class="n">factory</span><span class="o">.</span><span class="n">add_connection</span><span class="p">(</span><span class="n">var_to_subs</span><span class="o">=</span><span class="n">target</span><span class="p">,</span> <span class="n">incoming_var</span><span class="o">=</span><span class="n">output</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="copy_partition_diagrams">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_model_partition.copy_partition_diagrams">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">copy_partition_diagrams</span><span class="p">(</span><span class="n">template</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="n">instance</span><span class="p">:</span> <span class="n">Block</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Translate diagram block identities after ordinary symbolic duplication.</span>
+
+<span class="sd">    :param template: Canonical source hierarchy.</span>
+<span class="sd">    :param instance: Instantiated hierarchy with newly allocated block UIDs.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">originals</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Block</span><span class="p">]</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">()</span>
+    <span class="n">instances</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Block</span><span class="p">]</span> <span class="o">=</span> <span class="n">instance</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">()</span>
+    <span class="n">block_uids</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">((</span><span class="n">old</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="n">new</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span> <span class="k">for</span> <span class="n">old</span><span class="p">,</span> <span class="n">new</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">originals</span><span class="p">,</span> <span class="n">instances</span><span class="p">))</span>
+    <span class="n">original</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">copied</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="k">for</span> <span class="n">original</span><span class="p">,</span> <span class="n">copied</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">originals</span><span class="p">,</span> <span class="n">instances</span><span class="p">):</span>
+        <span class="n">copied</span><span class="o">.</span><span class="n">diagram</span> <span class="o">=</span> <span class="n">original</span><span class="o">.</span><span class="n">diagram</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">remapped_nodes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">BlockDiagramNode</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="n">uid</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="n">node</span><span class="p">:</span> <span class="n">BlockDiagramNode</span>
+        <span class="k">for</span> <span class="n">uid</span><span class="p">,</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">copied</span><span class="o">.</span><span class="n">diagram</span><span class="o">.</span><span class="n">node_data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">node</span><span class="o">.</span><span class="n">device_uid</span> <span class="o">=</span> <span class="n">block_uids</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">device_uid</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">device_uid</span><span class="p">)</span>
+            <span class="n">remapped_nodes</span><span class="p">[</span><span class="n">block_uids</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">uid</span><span class="p">,</span> <span class="n">uid</span><span class="p">)]</span> <span class="o">=</span> <span class="n">node</span>
+        <span class="n">copied</span><span class="o">.</span><span class="n">diagram</span><span class="o">.</span><span class="n">node_data</span> <span class="o">=</span> <span class="n">remapped_nodes</span>
+        <span class="n">edge</span><span class="p">:</span> <span class="n">BlockDiagramConnection</span>
+        <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">copied</span><span class="o">.</span><span class="n">diagram</span><span class="o">.</span><span class="n">con_data</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="n">edge</span><span class="o">.</span><span class="n">from_uid</span> <span class="o">=</span> <span class="n">block_uids</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">edge</span><span class="o">.</span><span class="n">from_uid</span><span class="p">,</span> <span class="n">edge</span><span class="o">.</span><span class="n">from_uid</span><span class="p">)</span>
+            <span class="n">edge</span><span class="o">.</span><span class="n">to_uid</span> <span class="o">=</span> <span class="n">block_uids</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">edge</span><span class="o">.</span><span class="n">to_uid</span><span class="p">,</span> <span class="n">edge</span><span class="o">.</span><span class="n">to_uid</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="build_partition_diagram_connections">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_model_partition.build_partition_diagram_connections">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_partition_diagram_connections</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Block</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Draw local and interconnection cables from their final symbolic UIDs.</span>
+
+<span class="sd">    :param root: Completed partition with one node per direct child.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">producers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">child</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">variable</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">root</span><span class="o">.</span><span class="n">children</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">variable</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">out_vars</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">uid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">producers</span><span class="p">:</span>
+                <span class="n">producers</span><span class="p">[</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+    <span class="n">root</span><span class="o">.</span><span class="n">diagram</span><span class="o">.</span><span class="n">con_data</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">root</span><span class="o">.</span><span class="n">children</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">variable</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">in_vars</span><span class="p">):</span>
+            <span class="n">producer</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Block</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">producers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">producer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">producer</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">child</span><span class="p">:</span>
+                <span class="n">root</span><span class="o">.</span><span class="n">diagram</span><span class="o">.</span><span class="n">add_branch</span><span class="p">(</span><span class="n">connectionitem_uid</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">diagram</span><span class="o">.</span><span class="n">con_data</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+                    <span class="n">device_uid_from</span><span class="o">=</span><span class="n">producer</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="n">device_uid_to</span><span class="o">=</span><span class="n">child</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span>
+                    <span class="n">port_number_from</span><span class="o">=</span><span class="n">producer</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">port_number_to</span><span class="o">=</span><span class="n">index</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

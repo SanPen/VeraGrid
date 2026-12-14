@@ -164,7 +164,7 @@ def test_sp_top50_lopa3_short_circuit_json_sweep():
     zbase_ohm = float(fault_bus.Vnom) * float(fault_bus.Vnom) / float(grid.Sbase)
 
     pf_options = _sp_short_circuit_pf_options()
-    pf_results = vge.power_flow(grid=grid, options=pf_options)
+    pf_results = vge.power_flow(grid=grid, options=pf_options, scn_idx=0)
 
     assert np.all(pf_results.converged)
     assert np.max(pf_results.error) < 1e-7
@@ -250,7 +250,7 @@ def test_sp_west():
 
     pf_options = PowerFlowOptions(control_taps_modules=False,
                                   use_autodiff_jacobian=True)
-    res_pf = vge.power_flow(grid=grid, options=pf_options)
+    res_pf = vge.power_flow(grid=grid, options=pf_options, scn_idx=0)
 
     DUNH0G = 1.0177
     WHLL0G = 1.0174
@@ -322,9 +322,8 @@ def test_sp_north():
                                   initialize_angles=True,
                                   use_autodiff_jacobian=True,
                                   verbose=0)
-    res_pf = vge.power_flow(grid=grid, options=pf_options)
+    res_pf = vge.power_flow(grid=grid, options=pf_options, scn_idx=0)
     assert res_pf.converged
-
     v_veragrid = np.abs(res_pf.voltage[0:138])
 
     assert v_veragrid.size == 138

@@ -3,12 +3,21 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 """Independent reactor equations and accepted-step blocking/reconnection behavior."""
+
+from VeraGridEngine.IO.dgs.devices.dgs_circuit import DgsCircuit
+from VeraGridEngine.IO.dgs.parser.blocks.dgs_to_blocks import ElmCompInstanceEntry
+from VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_adapter_block_from_native_dgs import build_dgs_elmgenstat_block, build_dgs_elmgenstat_voltage_block
+from VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_genstat_protection import apply_genstat_voltage_protection
+from VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_native_model_workflow import NativeDgsEquipmentKind, NativeDgsEquipmentPlan, construct_native_dgs_equipment
+
+
+
+import VeraGridEngine.IO.dgs.devices as dgs_dev
 import math
 import numpy as np
 import pytest
-from VeraGridEngine.IO.dgs.dynamic_models.dgs_adapter_block_from_native_dgs import (
-    build_dgs_elmgenstat_voltage_source_block, build_dgs_elmgenstat_block)
-from VeraGridEngine.IO.dgs.dynamic_models.dgs_genstat_protection import apply_genstat_voltage_protection
+
+
 from VeraGridEngine.Utils.procedural_logic import ProceduralExpressionMode
 from VeraGridEngine.Utils.Symbolic.symbolic import Var
 from tests.DynamicCatalog._catalog_functional_support import FunctionalRuntimeProblem
@@ -17,7 +26,7 @@ from tests.DynamicCatalog._catalog_functional_support import FunctionalRuntimePr
 @pytest.mark.parametrize('base,rating,uk,loss', [(100.,25.,10.,50.), (50.,200.,15.,0.)])
 @pytest.mark.parametrize('angle', [.0,.7,-1.2])
 def test_voltage_source_matches_complex_reactor_equation_and_initialization(base,rating,uk,loss,angle):
-    b = build_dgs_elmgenstat_voltage_source_block(base,rating,uk,loss)
+    b = build_dgs_elmgenstat_voltage_block(base,rating,uk,loss)
     v = .93*complex(math.cos(angle), math.sin(angle))
     e = v + complex(.03,.06)
     r = loss/(1000*rating)
@@ -33,15 +42,21 @@ def test_voltage_source_matches_complex_reactor_equation_and_initialization(base
     assert b.init_eqs[b.in_vars[3]].eval_uid(values)==pytest.approx(e.imag)
 
 
-@pytest.mark.parametrize('uk,loss', [(0.,0.),(-1.,0.),(1.,1000.),(float('nan'),0.)])
-def test_voltage_source_rejects_undefined_series_reactor(uk,loss):
-    with pytest.raises(ValueError):build_dgs_elmgenstat_voltage_source_block(100.,25.,uk,loss)
+@pytest.mark.parametrize('base,rating,uk,loss', [(100.,25.,-1.,0.),(100.,25.,1.,1000.),(100.,25.,0.,1.),
+                                                  (100.,25.,10.,-1.),(100.,0.,10.,0.),(100.,-25.,10.,0.),
+                                                  (0.,25.,10.,0.),(100.,25.,float('nan'),0.),
+                                                  (100.,25.,10.,float('inf')),(100.,float('inf'),10.,0.)])
+def test_voltage_source_rejects_undefined_series_reactor(base,rating,uk,loss):
+    # uk=0 with Pcu=0 is the ideal source (accepted); Pcu > 0 then gives r1 > z1.
+    # Every rejection names the native values that left the device inactive.
+    with pytest.raises(ValueError, match=f"Sbase={base}, sgn={rating}, uk={uk}, Pcu={loss}"):
+        build_dgs_elmgenstat_voltage_block(base,rating,uk,loss)
 
 
 @pytest.mark.parametrize('mode', [ProceduralExpressionMode.Compiled,ProceduralExpressionMode.Interpreted])
 @pytest.mark.parametrize('voltage_source',[False,True])
 def test_blocking_hysteresis_restart_delay_and_timer_cancellation(mode,voltage_source):
-    b=(build_dgs_elmgenstat_voltage_source_block(100.,25.,10.,0.) if voltage_source
+    b=(build_dgs_elmgenstat_voltage_block(100.,25.,10.,0.) if voltage_source
        else build_dgs_elmgenstat_block(100.,25.))
     apply_genstat_voltage_protection(b,.2,.3,.1)
     from VeraGridEngine.Simulations.Rms.problems.rms_problem_dae import RmsProblemDae
@@ -69,10 +84,34 @@ def test_blocking_hysteresis_restart_delay_and_timer_cancellation(mode,voltage_s
     for index in [0,1,6,7]:assert b.algebraic_eqs[index].eval_uid(values)==0.
 
 
+@pytest.mark.parametrize('voltage_source',[False,True])
+def test_protection_keeps_running_rows_and_blocked_rows_impose_zero_injection(voltage_source):
+    b=(build_dgs_elmgenstat_voltage_block(100.,25.,10.,50.) if voltage_source
+       else build_dgs_elmgenstat_block(100.,25.))
+    original=list(b.algebraic_eqs)
+    apply_genstat_voltage_protection(b,.2,.3,.1)
+    blocked=next(v for v in b.mode_dict if v.name=='genstat_low_voltage_blocked')
+    gated={'Pg','Qg','It_r','It_i'}
+    rng=np.random.default_rng(7)
+    values={v.uid:float(value) for v,value in zip([*b.in_vars,*b.algebraic_vars,*b.mode_dict],
+                                                  rng.uniform(-1.,1.,len(b.in_vars)+len(b.algebraic_vars)+len(b.mode_dict)))}
+    values[blocked.uid]=0.
+    # Running: every residual (explicit P/Q rows and implicit reactor rows) is untouched.
+    for row,eq in zip(original,b.algebraic_eqs):assert eq.eval_uid(values)==pytest.approx(row.eval_uid(values),abs=1e-14)
+    values[blocked.uid]=1.
+    for variable,row,eq in zip(b.algebraic_vars,original,b.algebraic_eqs):
+        expected=values[variable.uid] if variable.name in gated else row.eval_uid(values)
+        assert eq.eval_uid(values)==pytest.approx(expected,abs=1e-14)
+    # Blocked reactor rows no longer depend on the internal voltage command.
+    values[b.in_vars[2].uid]+=.5;values[b.in_vars[3].uid]-=.5
+    for variable,eq in zip(b.algebraic_vars,b.algebraic_eqs):
+        if variable.name in gated:assert eq.eval_uid(values)==pytest.approx(values[variable.uid],abs=1e-14)
+
+
 def test_native_protected_exports_preserve_parameters_and_assign_templates():
     import json,hashlib
     from pathlib import Path
-    from VeraGridEngine.IO.dgs.dgs_circuit import DgsCircuit
+    pass
     from VeraGridEngine.IO.dgs.dgs_to_veragrid import dgs_to_circuit
     from VeraGridEngine.enumerations import DynamicSimulationMode
     folder=Path(__file__).resolve().parents[2]/'data/grids/DGS/native_genstat_protection_pf2024'
@@ -83,7 +122,7 @@ def test_native_protected_exports_preserve_parameters_and_assign_templates():
         assert source.uk==pytest.approx(10.) and source.Pcu==0.
         assert source.uonthr==pytest.approx(.3) and source.Tondelay==pytest.approx(.1)
         grid=dgs_to_circuit(str(path),use_dynamic_information=True,dynamic_simulation_mode=DynamicSimulationMode.RMS)
-        assert len(grid.static_generators)==37
+        assert len(grid.static_generators)==1
         for device in grid.static_generators:
             assert device.active and device.rms_template is not None
             assert len(device.rms_template.block.procedural_logic)==(2 if source.umin else 0)
@@ -91,10 +130,9 @@ def test_native_protected_exports_preserve_parameters_and_assign_templates():
 
 def test_protection_persists_and_clones_with_canonical_mode_uids():
     from tests.symbolic_block_roundtrip import roundtrip_block
-    b=build_dgs_elmgenstat_voltage_source_block(100.,25.,10.,0.)
+    b=build_dgs_elmgenstat_voltage_block(100.,25.,10.,0.)
     apply_genstat_voltage_protection(b,.2,.3,.1)
-    from VeraGridEngine.Utils.procedural_logic import ProceduralLogicCodec
-    restored=roundtrip_block(b, procedural_logic_codec=ProceduralLogicCodec())
+    restored=roundtrip_block(b)
     assert len(restored.procedural_logic)==2
     assert {logic.output_var_uid for logic in restored.procedural_logic}=={v.uid for v in restored.mode_dict}
 
@@ -108,7 +146,7 @@ def test_blocking_and_restart_agree_with_native_fault_trace(model):
     native=json.loads((folder/'dynamic_reference.json').read_text())[str(model)]
     assert native['load_flow_code']==native['initialization_code']==native['simulation_code']==0
     block=(build_dgs_elmgenstat_block(100.,25.) if model==1
-           else build_dgs_elmgenstat_voltage_source_block(100.,25.,10.,0.))
+           else build_dgs_elmgenstat_voltage_block(100.,25.,10.,0.))
     apply_genstat_voltage_protection(block,.2,.3,.1)
     layout=FunctionalRuntimeProblem(block,Var('time'))
     problem=RmsProblemDae.__new__(RmsProblemDae)
@@ -131,13 +169,11 @@ def test_blocking_and_restart_agree_with_native_fault_trace(model):
 
 
 def test_controlled_voltage_source_selects_voltage_commands_for_static_host():
-    from VeraGridEngine.IO.dgs.dgs_circuit import DgsCircuit
-    from VeraGridEngine.IO.dgs.dgs_objects import ElmGenstat
-    from VeraGridEngine.IO.dgs.dgs_to_blocks import ElmCompInstanceEntry
-    from VeraGridEngine.IO.dgs.dynamic_models.dgs_native_model_workflow import (
-        NativeDgsEquipmentPlan, NativeDgsEquipmentKind, construct_native_dgs_equipment)
+    pass
+    pass
+    pass
     from VeraGridEngine.Devices.Injections.static_generator import StaticGenerator
-    circuit=DgsCircuit();source=ElmGenstat()
+    circuit=DgsCircuit();source=dgs_dev.ElmGenstat()
     source.ID='native';source.sgn=25.;source.iSimModel=2;source.uk=10.;source.Pcu=0.
     source.umin=.2;source.uonthr=.3;source.Tondelay=.1;circuit.elmgenstats.append(source)
     entry=ElmCompInstanceEntry('slot','equipment','native','source','ElmGenstat',0,None,None,

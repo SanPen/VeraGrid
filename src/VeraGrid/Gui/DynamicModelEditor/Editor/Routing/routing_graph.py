@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_elements import RoutingNode
+from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_elements import RoutingPoint
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_elements import RoutingSegment
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_elements import derive_segment_axis
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_geometry import RoutingGeometry
@@ -227,6 +228,51 @@ class RoutingGraph:
             current_node_id = next_node_id
 
         return list()
+
+    def count_bends(self) -> int:
+        """
+        Count the visible direction changes of the route.
+
+        Stubs, continuations and other collinear nodes are graph nodes but not
+        visible bends: only a change of axis between consecutive drawn
+        segments counts.
+
+        :return: Number of real orthogonal bends.
+        """
+        route_points: list[RoutingPoint] = list()
+        route_node: RoutingNode
+        for route_node in self.get_ordered_nodes():
+            route_points.append(route_node.get_position())
+
+        bend_count: int = 0
+        if len(route_points) > 2:
+            # The previous point is the last kept corner, so a chain of
+            # collinear nodes is measured as one straight segment.
+            previous_point: RoutingPoint = route_points[0]
+            point_index: int
+            for point_index in range(1, len(route_points) - 1):
+                current_point: RoutingPoint = route_points[point_index]
+                next_point: RoutingPoint = route_points[point_index + 1]
+                first_axis: RoutingAxis | None = self._geometry.derive_axis(
+                    start_x=previous_point.get_x(),
+                    start_y=previous_point.get_y(),
+                    end_x=current_point.get_x(),
+                    end_y=current_point.get_y(),
+                )
+                second_axis: RoutingAxis | None = self._geometry.derive_axis(
+                    start_x=current_point.get_x(),
+                    start_y=current_point.get_y(),
+                    end_x=next_point.get_x(),
+                    end_y=next_point.get_y(),
+                )
+                if first_axis == second_axis:
+                    pass
+                else:
+                    bend_count += 1
+                    previous_point = current_point
+        else:
+            pass
+        return bend_count
 
     def get_ordered_segments(self) -> list[RoutingSegment]:
         """

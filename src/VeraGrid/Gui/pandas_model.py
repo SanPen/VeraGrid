@@ -46,7 +46,7 @@ class PandasModel(WrappableTableModel):
 
     def __init__(self,
                  data: pd.DataFrame,
-                 parent: QtWidgets.QTableView = None,
+                 parent: QtWidgets.QTableView | None = None,
                  editable=False,
                  editable_min_idx=-1,
                  decimals=6):
@@ -88,7 +88,7 @@ class PandasModel(WrappableTableModel):
         else:
             return QtCore.Qt.ItemFlag.ItemIsEnabled | QtCore.Qt.ItemFlag.ItemIsSelectable
 
-    def rowCount(self, parent: Union[QtCore.QModelIndex, QtCore.QPersistentModelIndex] = ...) -> int:
+    def rowCount(self, parent: Union[QtCore.QModelIndex, QtCore.QPersistentModelIndex] = QtCore.QModelIndex()) -> int:
         """
 
         :param parent:
@@ -96,7 +96,7 @@ class PandasModel(WrappableTableModel):
         """
         return self.r
 
-    def columnCount(self, parent: Union[QtCore.QModelIndex, QtCore.QPersistentModelIndex] = ...) -> int:
+    def columnCount(self, parent: Union[QtCore.QModelIndex, QtCore.QPersistentModelIndex] = QtCore.QModelIndex()) -> int:
         """
 
         :param parent:
@@ -216,14 +216,14 @@ class PandasModel(WrappableTableModel):
             #     names = [val.value for val in self.cols_c]
 
             else:
-                names = [val.name for val in self.cols_c]
+                names = list()
 
             if self.is_complex():
 
                 if mode == 'real':
-                    values = self.data_c.real
+                    values = np.real(self.data_c)
                 elif mode == 'imag':
-                    values = self.data_c.imag
+                    values = np.imag(self.data_c)
                 elif mode == 'abs':
                     values = np.abs(self.data_c)
                 else:
@@ -272,14 +272,14 @@ class PandasModel(WrappableTableModel):
             else:
                 index, columns, data = self.get_data(mode=mode)
 
-                data = data.astype(str)
+                data_str = np.asarray(data, dtype=str)
 
                 # header first
-                txt = '\t' + '\t'.join(columns) + '\n'
+                txt = '\t' + '\t'.join([str(c) for c in columns]) + '\n'
 
                 # data
                 for t, index_value in enumerate(index):
-                    txt += str(index_value) + '\t' + '\t'.join(data[t, :]) + '\n'
+                    txt += str(index_value) + '\t' + '\t'.join(data_str[t, :]) + '\n'
 
             # copy to clipboard
             cb = QtWidgets.QApplication.clipboard()

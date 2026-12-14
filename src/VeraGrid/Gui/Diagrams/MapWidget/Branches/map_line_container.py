@@ -15,6 +15,7 @@ from VeraGrid.Gui.Diagrams.MapWidget.Branches.map_line_polyline import MapLinePo
 from VeraGrid.Gui.Diagrams.MapWidget.Branches.map_line_segment import MapLineSegment
 from VeraGridEngine.Devices.Branches.line_locations import LineLocation
 from VeraGridEngine.Devices.types import BRANCH_TYPES, FluidPath
+from VeraGridEngine.Utils.GeographicalMethods.haversine_distance import haversine_distance
 from VeraGridEngine.enumerations import DeviceType
 from VeraGrid.Gui.Diagrams.generic_graphics import ACTIVE, DEACTIVATED
 from VeraGrid.Gui.Diagrams.generic_graphics import GenericDiagramWidget
@@ -921,8 +922,6 @@ class MapLineContainer(GenericDiagramWidget, QGraphicsItemGroup):
         
         :return: Total length in kilometers
         """
-        from VeraGridEngine.Utils.GeographicalMethods.haversine_distance import haversine_distance
-
         # Get all connection points (substations and intermediate points)
         connection_points = []
         

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PI line &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>PI line &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../topology.html">🌵 Topology</a></li>
@@ -58,9 +59,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -73,6 +78,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../dynamic_simulations.html">🧲 Dynamic simulations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#zero-to-hero-guide-dynamic-simulations">0. Zero-to-Hero Guide: Dynamic Simulations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#dynamic-simulation-theory">1. Dynamic simulation theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#benchmarking-against-other-software">2. Benchmarking against other software</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#dynamic-editor-and-model-construction">3. Dynamic editor and model construction</a></li>
@@ -94,7 +100,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -138,7 +144,7 @@
 <p>This model represents a conductor-selective pi-section transmission line for EMT studies. It can retain any configured subset of the full NABC conductor set, so ABC is a common case rather than a restriction.</p>
 <section id="purpose">
 <h3>Purpose<a class="headerlink" href="#purpose" title="Link to this heading"></a></h3>
-<p>It is a phase-selective EMT pi-line model with explicit mapped <code class="docutils literal notranslate"><span class="pre">R</span></code>, <code class="docutils literal notranslate"><span class="pre">L</span></code>, and <code class="docutils literal notranslate"><span class="pre">C</span></code> parameter matrices.</p>
+<p>It is a phase-selective EMT pi-line model with explicit mapped <code class="docutils literal notranslate"><span class="pre">R</span></code>, inverse <code class="docutils literal notranslate"><span class="pre">L</span></code>, half-shunt <code class="docutils literal notranslate"><span class="pre">C</span></code> and physical half-shunt <code class="docutils literal notranslate"><span class="pre">G</span></code> matrices.</p>
 </section>
 <section id="behavior">
 <h3>Behavior<a class="headerlink" href="#behavior" title="Link to this heading"></a></h3>
@@ -300,8 +306,36 @@
 <td><p>Full NABC shunt-capacitance matrix entries mapped from the line data</p></td>
 <td><p>pu·s</p></td>
 </tr>
+<tr class="row-even"><td><p>Parameter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Gnn..Gcc</span></code></p></td>
+<td><p>Physical half-shunt conductance matrix entries</p></td>
+<td><p>pu</p></td>
+</tr>
+<tr class="row-odd"><td><p>Parameter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vtap_f</span></code>, <code class="docutils literal notranslate"><span class="pre">vtap_t</span></code></p></td>
+<td><p>Terminal-to-common-reference voltage ratios; defaults are one</p></td>
+<td><p>pu</p></td>
+</tr>
+<tr class="row-even"><td><p>Parameter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">G_damp</span></code></p></td>
+<td><p>Local numerical conductance at each bus port; default <code class="docutils literal notranslate"><span class="pre">1e-5</span></code></p></td>
+<td><p>pu</p></td>
+</tr>
 </tbody>
 </table>
+</section>
+<section id="equations-and-initialization">
+<h2>Equations and initialization<a class="headerlink" href="#equations-and-initialization" title="Link to this heading"></a></h2>
+<p>The line state uses the common from-terminal voltage reference, with <img class="math" src="../../../_images/math/88e347c1d544b1b31bce09895183c24cdb3b85ea.svg" alt="u_f=v_f/t_f"/> and <img class="math" src="../../../_images/math/c540e60f4b89125f2d6d2e8fed455482a413b900.svg" alt="u_t=v_t/t_t"/>. For each active conductor set,</p>
+<div class="math">
+<p><img src="../../../_images/math/bd7674101516d69328bfdf46bbc7ade3d912ed8d.svg" alt="\dot i_{ser}=L^{-1}(u_f-u_t-Ri_{ser}),\qquad q_f=Cu_f,\quad q_t=Cu_t,"/></p>
+</div><div class="math">
+<p><img src="../../../_images/math/90e849183ef3415a26ce33ab7b9f032a99c05505.svg" alt="i_f=(i_{ser}+\dot q_f+Gu_f)/t_f+G_{damp}v_f,\qquad
+i_t=(-i_{ser}+\dot q_t+Gu_t)/t_t+G_{damp}v_t."/></p>
+</div><p>Voltage and current transformations are paired to preserve port power. The physical total shunt is split once between the two ends. Numerical damping remains a local port conductance and adds its own loss; it is not included in the physical line matrices. Set it to zero for exact comparison with a PF model that has no numerical shunt.</p>
+<p>Explicit initialization reconstructs the common-reference series current from both terminal currents after subtracting the physical shunt and local damping. Charge and capacitor-current initialization use <img class="math" src="../../../_images/math/3e606f4657185cc94aea40a456c7f09c39c5506f.svg" alt="Cv/t"/> and <img class="math" src="../../../_images/math/32b1f429b5287aa850783381267b6ede35e7c799.svg" alt="C\dot v/t"/>. Derivative initialization uses the same state equations. Balanced-PF startup consumes the declared mapped taps; PF3 startup retains the existing phase-power convention.</p>
+<p>These laws follow the physical PI and ideal-transformer relations in the <a class="reference external" href="https://emtp.com/documents/EMTP-Documentation/doc/pi/pi.pdf">EMTP PI documentation</a> and <a class="reference external" href="https://emtp.com/documents/EMTP-Documentation/doc/transformers/ideal-unit.pdf">EMTP ideal-unit documentation</a>. Applying those relations to per-unit bus coordinates is the implementation’s coordinate conversion. The tests qualify equations, native startup and refined steps; they do not establish parity with an EMTP executable.</p>
+<p>Saved no-tap Blocks keep their recorded equations and declared parameters on load or copy. Only explicit template reassignment selects the current PI equations. An unknown historical voltage reference is not inferred from current bus metadata.</p>
 </section>
 <section id="how-to-use-it">
 <h2>How to use it<a class="headerlink" href="#how-to-use-it" title="Link to this heading"></a></h2>

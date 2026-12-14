@@ -1,0 +1,998 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.iidm.veragrid_to_iidm &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.iidm.veragrid_to_iidm</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.iidm.veragrid_to_iidm</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dev</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ConverterControlType</span><span class="p">,</span>
+    <span class="n">GeneratorControlMode</span><span class="p">,</span>
+    <span class="n">LccControlType</span><span class="p">,</span>
+    <span class="n">LoadModelType</span><span class="p">,</span>
+    <span class="n">ShuntControlMode</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.iidm.devices</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">AcDcConverterControlMode</span><span class="p">,</span>
+    <span class="n">ConvertersMode</span><span class="p">,</span>
+    <span class="n">EnergySource</span><span class="p">,</span>
+    <span class="n">IidmArea</span><span class="p">,</span>
+    <span class="n">IidmBattery</span><span class="p">,</span>
+    <span class="n">IidmBus</span><span class="p">,</span>
+    <span class="n">IidmCircuit</span><span class="p">,</span>
+    <span class="n">IidmDanglingLine</span><span class="p">,</span>
+    <span class="n">IidmDcLine</span><span class="p">,</span>
+    <span class="n">IidmDcNode</span><span class="p">,</span>
+    <span class="n">IidmExponentialLoadModel</span><span class="p">,</span>
+    <span class="n">IidmGenerator</span><span class="p">,</span>
+    <span class="n">IidmHvdcLine</span><span class="p">,</span>
+    <span class="n">IidmLine</span><span class="p">,</span>
+    <span class="n">IidmLineCommutatedConverter</span><span class="p">,</span>
+    <span class="n">IidmLoad</span><span class="p">,</span>
+    <span class="n">IidmPhaseTapChanger</span><span class="p">,</span>
+    <span class="n">IidmPhaseTapChangerStep</span><span class="p">,</span>
+    <span class="n">IidmRatioTapChanger</span><span class="p">,</span>
+    <span class="n">IidmRatioTapChangerStep</span><span class="p">,</span>
+    <span class="n">IidmReactiveLimits</span><span class="p">,</span>
+    <span class="n">IidmShunt</span><span class="p">,</span>
+    <span class="n">IidmStaticVarCompensator</span><span class="p">,</span>
+    <span class="n">IidmSubstation</span><span class="p">,</span>
+    <span class="n">IidmSubstationPosition</span><span class="p">,</span>
+    <span class="n">IidmSwitch</span><span class="p">,</span>
+    <span class="n">IidmTerminalRef</span><span class="p">,</span>
+    <span class="n">IidmThreeWindingsTransformer</span><span class="p">,</span>
+    <span class="n">IidmTwoWindingsTransformer</span><span class="p">,</span>
+    <span class="n">IidmVoltageLevel</span><span class="p">,</span>
+    <span class="n">IidmVoltageSourceConverter</span><span class="p">,</span>
+    <span class="n">IidmVscConverterStation</span><span class="p">,</span>
+    <span class="n">IidmZipLoadModel</span><span class="p">,</span>
+    <span class="n">LoadType</span><span class="p">,</span>
+    <span class="n">PhaseRegulationMode</span><span class="p">,</span>
+    <span class="n">RatioRegulationMode</span><span class="p">,</span>
+    <span class="n">ShuntModelType</span><span class="p">,</span>
+    <span class="n">StaticVarCompensatorRegulationMode</span><span class="p">,</span>
+    <span class="n">SwitchKind</span><span class="p">,</span>
+    <span class="n">TopologyKind</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.iidm.iidm_writer</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_xiidm_file</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_unique_id</span><span class="p">(</span><span class="n">code</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">fallback</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Generate a unique non-empty IIDM identifier.</span>
+
+<span class="sd">    :param code: Preferred device code.</span>
+<span class="sd">    :param fallback: Fallback ID if code is empty.</span>
+<span class="sd">    :param used_ids: Registry of already-used IDs.</span>
+<span class="sd">    :return: Unique IIDM ID string.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">base</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">code</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">code</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span> <span class="k">else</span> <span class="n">fallback</span>
+    <span class="k">if</span> <span class="n">base</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">used_ids</span><span class="p">:</span>
+        <span class="n">used_ids</span><span class="p">[</span><span class="n">base</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="n">base</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">used_ids</span><span class="p">[</span><span class="n">base</span><span class="p">]</span>
+        <span class="n">candidate</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">while</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">used_ids</span><span class="p">:</span>
+            <span class="n">idx</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">candidate</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">used_ids</span><span class="p">[</span><span class="n">base</span><span class="p">]</span> <span class="o">=</span> <span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">used_ids</span><span class="p">[</span><span class="n">candidate</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="n">candidate</span>
+
+
+<div class="viewcode-block" id="veragrid_to_iidm_circuit">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.iidm.html#VeraGridEngine.IO.iidm.veragrid_to_iidm.veragrid_to_iidm_circuit">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">veragrid_to_iidm_circuit</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IidmCircuit</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Convert a VeraGrid MultiCircuit into an IidmCircuit intermediate model.</span>
+
+<span class="sd">    :param grid: Source VeraGrid MultiCircuit.</span>
+<span class="sd">    :param logger: Optional VeraGrid Logger.</span>
+<span class="sd">    :return: Populated IidmCircuit.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">_</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span> <span class="k">if</span> <span class="n">logger</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">logger</span>
+    <span class="n">used_ids</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">iidm_circuit</span><span class="p">:</span> <span class="n">IidmCircuit</span> <span class="o">=</span> <span class="n">IidmCircuit</span><span class="p">(</span>
+        <span class="n">id_</span><span class="o">=</span><span class="n">_unique_id</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;sim1&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">),</span>
+        <span class="n">name</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+        <span class="n">source_format</span><span class="o">=</span><span class="s2">&quot;VeraGrid&quot;</span><span class="p">,</span>
+        <span class="n">iidm_version</span><span class="o">=</span><span class="s2">&quot;1_15&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">se_map</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">IidmSubstation</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">sub_dev</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Substation</span>
+    <span class="k">for</span> <span class="n">idx_se</span><span class="p">,</span> <span class="n">sub_dev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">substations</span><span class="p">):</span>
+        <span class="n">se_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="n">sub_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;SUB_</span><span class="si">{</span><span class="n">idx_se</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+        <span class="n">c_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">sub_dev</span><span class="o">.</span><span class="n">country</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="n">sub_dev</span><span class="o">.</span><span class="n">country</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+        <span class="n">iidm_se</span><span class="p">:</span> <span class="n">IidmSubstation</span> <span class="o">=</span> <span class="n">IidmSubstation</span><span class="p">(</span>
+            <span class="n">id_</span><span class="o">=</span><span class="n">se_id</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="n">sub_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">country</span><span class="o">=</span><span class="n">c_name</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">iidm_circuit</span><span class="o">.</span><span class="n">substations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">iidm_se</span><span class="p">)</span>
+        <span class="n">se_map</span><span class="p">[</span><span class="n">sub_dev</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span> <span class="o">=</span> <span class="n">iidm_se</span>
+        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">sub_dev</span><span class="o">.</span><span class="n">latitude</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-12</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">sub_dev</span><span class="o">.</span><span class="n">longitude</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-12</span><span class="p">:</span>
+            <span class="n">iidm_circuit</span><span class="o">.</span><span class="n">substation_positions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">IidmSubstationPosition</span><span class="p">(</span><span class="n">substation_id</span><span class="o">=</span><span class="n">se_id</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="n">sub_dev</span><span class="o">.</span><span class="n">latitude</span><span class="p">,</span> <span class="n">lon</span><span class="o">=</span><span class="n">sub_dev</span><span class="o">.</span><span class="n">longitude</span><span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="n">vl_map</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">IidmVoltageLevel</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">vl_dev</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">VoltageLevel</span>
+    <span class="k">for</span> <span class="n">idx_vl</span><span class="p">,</span> <span class="n">vl_dev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">voltage_levels</span><span class="p">):</span>
+        <span class="n">vl_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="n">vl_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;VL_</span><span class="si">{</span><span class="n">idx_vl</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+        <span class="n">parent_se_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">vl_dev</span><span class="o">.</span><span class="n">substation</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">vl_dev</span><span class="o">.</span><span class="n">substation</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">se_map</span><span class="p">:</span>
+            <span class="n">parent_se</span><span class="p">:</span> <span class="n">IidmSubstation</span> <span class="o">=</span> <span class="n">se_map</span><span class="p">[</span><span class="n">vl_dev</span><span class="o">.</span><span class="n">substation</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">parent_se_id</span> <span class="o">=</span> <span class="n">parent_se</span><span class="o">.</span><span class="n">id</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">parent_se</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="n">iidm_vl</span><span class="p">:</span> <span class="n">IidmVoltageLevel</span> <span class="o">=</span> <span class="n">IidmVoltageLevel</span><span class="p">(</span>
+            <span class="n">id_</span><span class="o">=</span><span class="n">vl_id</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="n">vl_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">substation_id</span><span class="o">=</span><span class="n">parent_se_id</span><span class="p">,</span>
+            <span class="n">nominal_v</span><span class="o">=</span><span class="n">vl_dev</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="n">vl_dev</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="mf">10.0</span><span class="p">,</span>
+            <span class="n">topology_kind</span><span class="o">=</span><span class="n">TopologyKind</span><span class="o">.</span><span class="n">BUS_BREAKER</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">vl_dev</span><span class="o">.</span><span class="n">substation</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">vl_dev</span><span class="o">.</span><span class="n">substation</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">se_map</span><span class="p">:</span>
+            <span class="n">se_map</span><span class="p">[</span><span class="n">vl_dev</span><span class="o">.</span><span class="n">substation</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span><span class="o">.</span><span class="n">voltage_levels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">iidm_vl</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">iidm_circuit</span><span class="o">.</span><span class="n">voltage_levels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">iidm_vl</span><span class="p">)</span>
+        <span class="n">vl_map</span><span class="p">[</span><span class="n">vl_dev</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span> <span class="o">=</span> <span class="n">iidm_vl</span>
+
+    <span class="c1"># Fallback default substation/voltage-level cache for buses without a VoltageLevel</span>
+    <span class="n">star_bus_idtags</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">tr3_chk</span> <span class="ow">in</span> <span class="n">grid</span><span class="o">.</span><span class="n">transformers3w</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">tr3_chk</span><span class="o">.</span><span class="n">bus0</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">star_bus_idtags</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">tr3_chk</span><span class="o">.</span><span class="n">bus0</span><span class="o">.</span><span class="n">idtag</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="n">fallback_vl_by_vnom</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="n">IidmVoltageLevel</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">bus_id_by_idtag</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">bus_vl_by_idtag</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">area_vls</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+
+    <span class="n">dc_node_id_by_idtag</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">bus_dev</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span>
+    <span class="k">for</span> <span class="n">idx_b</span><span class="p">,</span> <span class="n">bus_dev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">buses</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">bus_dev</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">star_bus_idtags</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">bus_dev</span><span class="o">.</span><span class="n">is_dc</span><span class="p">:</span>
+                <span class="n">dcn_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="n">bus_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;DCN_</span><span class="si">{</span><span class="n">idx_b</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+                <span class="n">v_dc_kv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">bus_dev</span><span class="o">.</span><span class="n">Vm0</span> <span class="o">*</span> <span class="n">bus_dev</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="n">bus_dev</span><span class="o">.</span><span class="n">Vm0</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="kc">None</span>
+                <span class="n">iidm_circuit</span><span class="o">.</span><span class="n">dc_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="n">IidmDcNode</span><span class="p">(</span>
+                        <span class="n">id_</span><span class="o">=</span><span class="n">dcn_id</span><span class="p">,</span>
+                        <span class="n">name</span><span class="o">=</span><span class="n">bus_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                        <span class="n">nominal_v</span><span class="o">=</span><span class="n">bus_dev</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="n">bus_dev</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="mf">400.0</span><span class="p">,</span>
+                        <span class="n">v</span><span class="o">=</span><span class="n">v_dc_kv</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+                <span class="n">dc_node_id_by_idtag</span><span class="p">[</span><span class="n">bus_dev</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span> <span class="o">=</span> <span class="n">dcn_id</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">target_vl</span><span class="p">:</span> <span class="n">IidmVoltageLevel</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="k">if</span> <span class="n">bus_dev</span><span class="o">.</span><span class="n">voltage_level</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">bus_dev</span><span class="o">.</span><span class="n">voltage_level</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">vl_map</span><span class="p">:</span>
+                    <span class="n">target_vl</span> <span class="o">=</span> <span class="n">vl_map</span><span class="p">[</span><span class="n">bus_dev</span><span class="o">.</span><span class="n">voltage_level</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">vnom_key</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">bus_dev</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="n">bus_dev</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="mf">10.0</span>
+                    <span class="n">target_vl</span> <span class="o">=</span> <span class="n">fallback_vl_by_vnom</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">vnom_key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">target_vl</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">auto_vl_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;VL_</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">vnom_key</span><span class="p">))</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;VL_AUTO_</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fallback_vl_by_vnom</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+                        <span class="n">target_vl</span> <span class="o">=</span> <span class="n">IidmVoltageLevel</span><span class="p">(</span>
+                            <span class="n">id_</span><span class="o">=</span><span class="n">auto_vl_id</span><span class="p">,</span>
+                            <span class="n">name</span><span class="o">=</span><span class="n">auto_vl_id</span><span class="p">,</span>
+                            <span class="n">nominal_v</span><span class="o">=</span><span class="n">vnom_key</span><span class="p">,</span>
+                            <span class="n">topology_kind</span><span class="o">=</span><span class="n">TopologyKind</span><span class="o">.</span><span class="n">BUS_BREAKER</span><span class="p">,</span>
+                        <span class="p">)</span>
+                        <span class="n">iidm_circuit</span><span class="o">.</span><span class="n">voltage_levels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">target_vl</span><span class="p">)</span>
+                        <span class="n">fallback_vl_by_vnom</span><span class="p">[</span><span class="n">vnom_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">target_vl</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+
+                <span class="n">b_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="n">bus_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;BUS_</span><span class="si">{</span><span class="n">idx_b</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+                <span class="n">v_kv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">bus_dev</span><span class="o">.</span><span class="n">Vm0</span> <span class="o">*</span> <span class="n">target_vl</span><span class="o">.</span><span class="n">nominalV</span> <span class="k">if</span> <span class="n">bus_dev</span><span class="o">.</span><span class="n">Vm0</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="kc">None</span>
+                <span class="n">va_deg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">bus_dev</span><span class="o">.</span><span class="n">Va0</span><span class="p">)</span>
+                <span class="n">iidm_bus</span><span class="p">:</span> <span class="n">IidmBus</span> <span class="o">=</span> <span class="n">IidmBus</span><span class="p">(</span>
+                    <span class="n">id_</span><span class="o">=</span><span class="n">b_id</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">bus_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="n">v</span><span class="o">=</span><span class="n">v_kv</span><span class="p">,</span>
+                    <span class="n">angle</span><span class="o">=</span><span class="n">va_deg</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="n">target_vl</span><span class="o">.</span><span class="n">buses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">iidm_bus</span><span class="p">)</span>
+                <span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">bus_dev</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span> <span class="o">=</span> <span class="n">b_id</span>
+                <span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">bus_dev</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span> <span class="o">=</span> <span class="n">target_vl</span><span class="o">.</span><span class="n">id</span>
+
+                <span class="k">if</span> <span class="n">bus_dev</span><span class="o">.</span><span class="n">area</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">bus_dev</span><span class="o">.</span><span class="n">area</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">area_vls</span><span class="p">:</span>
+                        <span class="n">area_vls</span><span class="p">[</span><span class="n">bus_dev</span><span class="o">.</span><span class="n">area</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="k">if</span> <span class="n">target_vl</span><span class="o">.</span><span class="n">id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">area_vls</span><span class="p">[</span><span class="n">bus_dev</span><span class="o">.</span><span class="n">area</span><span class="o">.</span><span class="n">idtag</span><span class="p">]:</span>
+                        <span class="n">area_vls</span><span class="p">[</span><span class="n">bus_dev</span><span class="o">.</span><span class="n">area</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">target_vl</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="n">vl_obj_by_id</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">IidmVoltageLevel</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">se_obj</span> <span class="ow">in</span> <span class="n">iidm_circuit</span><span class="o">.</span><span class="n">substations</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">vl_obj</span> <span class="ow">in</span> <span class="n">se_obj</span><span class="o">.</span><span class="n">voltage_levels</span><span class="p">:</span>
+            <span class="n">vl_obj_by_id</span><span class="p">[</span><span class="n">vl_obj</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">vl_obj</span>
+    <span class="k">for</span> <span class="n">vl_obj</span> <span class="ow">in</span> <span class="n">iidm_circuit</span><span class="o">.</span><span class="n">voltage_levels</span><span class="p">:</span>
+        <span class="n">vl_obj_by_id</span><span class="p">[</span><span class="n">vl_obj</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">vl_obj</span>
+
+    <span class="c1"># Loads</span>
+    <span class="n">ld_dev</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Load</span>
+    <span class="k">for</span> <span class="n">idx_ld</span><span class="p">,</span> <span class="n">ld_dev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">loads</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">ld_dev</span><span class="o">.</span><span class="n">bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">ld_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span><span class="p">:</span>
+            <span class="n">vl_id_ld</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">b_id_ld</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">ld_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;LOAD_</span><span class="si">{</span><span class="n">idx_ld</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">ld_dev</span><span class="o">.</span><span class="n">load_model</span> <span class="o">==</span> <span class="n">LoadModelType</span><span class="o">.</span><span class="n">EXPONENTIAL</span><span class="p">:</span>
+                <span class="n">iidm_ld</span><span class="p">:</span> <span class="n">IidmLoad</span> <span class="o">=</span> <span class="n">IidmLoad</span><span class="p">(</span>
+                    <span class="n">id_</span><span class="o">=</span><span class="n">ld_id</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="n">bus</span><span class="o">=</span><span class="n">b_id_ld</span> <span class="k">if</span> <span class="n">ld_dev</span><span class="o">.</span><span class="n">active</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                    <span class="n">connectable_bus</span><span class="o">=</span><span class="n">b_id_ld</span><span class="p">,</span>
+                    <span class="n">load_type</span><span class="o">=</span><span class="n">LoadType</span><span class="o">.</span><span class="n">UNDEFINED</span><span class="p">,</span>
+                    <span class="n">p0</span><span class="o">=</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">P</span><span class="p">,</span>
+                    <span class="n">q0</span><span class="o">=</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">Q</span><span class="p">,</span>
+                    <span class="n">exponential_model</span><span class="o">=</span><span class="n">IidmExponentialLoadModel</span><span class="p">(</span><span class="n">np_val</span><span class="o">=</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span> <span class="n">nq_val</span><span class="o">=</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">beta</span><span class="p">),</span>
+                <span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">Ir</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-12</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">Ii</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-12</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">G</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-12</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">B</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-12</span><span class="p">:</span>
+                <span class="n">p_tot</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ld_dev</span><span class="o">.</span><span class="n">P</span> <span class="o">+</span> <span class="n">ld_dev</span><span class="o">.</span><span class="n">Ir</span> <span class="o">+</span> <span class="n">ld_dev</span><span class="o">.</span><span class="n">G</span>
+                <span class="n">q_tot</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ld_dev</span><span class="o">.</span><span class="n">Q</span> <span class="o">-</span> <span class="n">ld_dev</span><span class="o">.</span><span class="n">Ii</span> <span class="o">-</span> <span class="n">ld_dev</span><span class="o">.</span><span class="n">B</span>
+                <span class="n">c0p</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">P</span> <span class="o">/</span> <span class="n">p_tot</span><span class="p">)</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">p_tot</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-12</span> <span class="k">else</span> <span class="mf">1.0</span>
+                <span class="n">c1p</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">Ir</span> <span class="o">/</span> <span class="n">p_tot</span><span class="p">)</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">p_tot</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-12</span> <span class="k">else</span> <span class="mf">0.0</span>
+                <span class="n">c2p</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">G</span> <span class="o">/</span> <span class="n">p_tot</span><span class="p">)</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">p_tot</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-12</span> <span class="k">else</span> <span class="mf">0.0</span>
+                <span class="n">c0q</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">Q</span> <span class="o">/</span> <span class="n">q_tot</span><span class="p">)</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">q_tot</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-12</span> <span class="k">else</span> <span class="mf">1.0</span>
+                <span class="n">c1q</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">Ii</span> <span class="o">/</span> <span class="n">q_tot</span><span class="p">)</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">q_tot</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-12</span> <span class="k">else</span> <span class="mf">0.0</span>
+                <span class="n">c2q</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">B</span> <span class="o">/</span> <span class="n">q_tot</span><span class="p">)</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">q_tot</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-12</span> <span class="k">else</span> <span class="mf">0.0</span>
+                <span class="n">iidm_ld</span> <span class="o">=</span> <span class="n">IidmLoad</span><span class="p">(</span>
+                    <span class="n">id_</span><span class="o">=</span><span class="n">ld_id</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="n">bus</span><span class="o">=</span><span class="n">b_id_ld</span> <span class="k">if</span> <span class="n">ld_dev</span><span class="o">.</span><span class="n">active</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                    <span class="n">connectable_bus</span><span class="o">=</span><span class="n">b_id_ld</span><span class="p">,</span>
+                    <span class="n">load_type</span><span class="o">=</span><span class="n">LoadType</span><span class="o">.</span><span class="n">UNDEFINED</span><span class="p">,</span>
+                    <span class="n">p0</span><span class="o">=</span><span class="n">p_tot</span><span class="p">,</span>
+                    <span class="n">q0</span><span class="o">=</span><span class="n">q_tot</span><span class="p">,</span>
+                    <span class="n">zip_model</span><span class="o">=</span><span class="n">IidmZipLoadModel</span><span class="p">(</span><span class="n">c0p</span><span class="o">=</span><span class="n">c0p</span><span class="p">,</span> <span class="n">c1p</span><span class="o">=</span><span class="n">c1p</span><span class="p">,</span> <span class="n">c2p</span><span class="o">=</span><span class="n">c2p</span><span class="p">,</span> <span class="n">c0q</span><span class="o">=</span><span class="n">c0q</span><span class="p">,</span> <span class="n">c1q</span><span class="o">=</span><span class="n">c1q</span><span class="p">,</span> <span class="n">c2q</span><span class="o">=</span><span class="n">c2q</span><span class="p">),</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">iidm_ld</span> <span class="o">=</span> <span class="n">IidmLoad</span><span class="p">(</span>
+                    <span class="n">id_</span><span class="o">=</span><span class="n">ld_id</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="n">bus</span><span class="o">=</span><span class="n">b_id_ld</span> <span class="k">if</span> <span class="n">ld_dev</span><span class="o">.</span><span class="n">active</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                    <span class="n">connectable_bus</span><span class="o">=</span><span class="n">b_id_ld</span><span class="p">,</span>
+                    <span class="n">load_type</span><span class="o">=</span><span class="n">LoadType</span><span class="o">.</span><span class="n">UNDEFINED</span><span class="p">,</span>
+                    <span class="n">p0</span><span class="o">=</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">P</span><span class="p">,</span>
+                    <span class="n">q0</span><span class="o">=</span><span class="n">ld_dev</span><span class="o">.</span><span class="n">Q</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="n">vl_obj_by_id</span><span class="p">[</span><span class="n">vl_id_ld</span><span class="p">]</span><span class="o">.</span><span class="n">loads</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">iidm_ld</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># External grids with boundary impedance/pairing -&gt; DanglingLines</span>
+    <span class="n">eg_dev</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">ExternalGrid</span>
+    <span class="k">for</span> <span class="n">idx_be</span><span class="p">,</span> <span class="n">eg_dev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">external_grids</span><span class="p">):</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">eg_dev</span><span class="o">.</span><span class="n">bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">eg_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span>
+            <span class="ow">and</span> <span class="p">(</span><span class="n">eg_dev</span><span class="o">.</span><span class="n">r</span> <span class="o">!=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">eg_dev</span><span class="o">.</span><span class="n">x</span> <span class="o">!=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">eg_dev</span><span class="o">.</span><span class="n">g</span> <span class="o">!=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">eg_dev</span><span class="o">.</span><span class="n">b</span> <span class="o">!=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">eg_dev</span><span class="o">.</span><span class="n">pairing_key</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="n">vl_id_be</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">eg_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">b_id_be</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">eg_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">z_base_be</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">eg_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">*</span> <span class="n">eg_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span> <span class="o">/</span> <span class="n">grid</span><span class="o">.</span><span class="n">Sbase</span> <span class="k">if</span> <span class="n">eg_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="mf">1.0</span>
+            <span class="n">be_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="n">eg_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;DL_</span><span class="si">{</span><span class="n">idx_be</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+            <span class="n">vl_obj_by_id</span><span class="p">[</span><span class="n">vl_id_be</span><span class="p">]</span><span class="o">.</span><span class="n">dangling_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">IidmDanglingLine</span><span class="p">(</span>
+                    <span class="n">id_</span><span class="o">=</span><span class="n">be_id</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">eg_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="n">bus</span><span class="o">=</span><span class="n">b_id_be</span> <span class="k">if</span> <span class="n">eg_dev</span><span class="o">.</span><span class="n">active</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                    <span class="n">connectable_bus</span><span class="o">=</span><span class="n">b_id_be</span><span class="p">,</span>
+                    <span class="n">p0</span><span class="o">=</span><span class="n">eg_dev</span><span class="o">.</span><span class="n">P</span><span class="p">,</span>
+                    <span class="n">q0</span><span class="o">=</span><span class="n">eg_dev</span><span class="o">.</span><span class="n">Q</span><span class="p">,</span>
+                    <span class="n">r</span><span class="o">=</span><span class="n">eg_dev</span><span class="o">.</span><span class="n">r</span> <span class="o">*</span> <span class="n">z_base_be</span><span class="p">,</span>
+                    <span class="n">x</span><span class="o">=</span><span class="n">eg_dev</span><span class="o">.</span><span class="n">x</span> <span class="o">*</span> <span class="n">z_base_be</span><span class="p">,</span>
+                    <span class="n">g</span><span class="o">=</span><span class="n">eg_dev</span><span class="o">.</span><span class="n">g</span> <span class="o">/</span> <span class="n">z_base_be</span><span class="p">,</span>
+                    <span class="n">b</span><span class="o">=</span><span class="n">eg_dev</span><span class="o">.</span><span class="n">b</span> <span class="o">/</span> <span class="n">z_base_be</span><span class="p">,</span>
+                    <span class="n">pairing_key</span><span class="o">=</span><span class="n">eg_dev</span><span class="o">.</span><span class="n">pairing_key</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># Generators</span>
+    <span class="n">gen_dev</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Generator</span>
+    <span class="k">for</span> <span class="n">idx_g</span><span class="p">,</span> <span class="n">gen_dev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">generators</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">gen_dev</span><span class="o">.</span><span class="n">bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">gen_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span><span class="p">:</span>
+            <span class="n">vl_id_g</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">gen_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">b_id_g</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">gen_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">g_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="n">gen_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;GEN_</span><span class="si">{</span><span class="n">idx_g</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+            <span class="n">v_nom_g</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vl_obj_by_id</span><span class="p">[</span><span class="n">vl_id_g</span><span class="p">]</span><span class="o">.</span><span class="n">nominalV</span>
+            <span class="n">target_v_kv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">gen_dev</span><span class="o">.</span><span class="n">Vset</span> <span class="o">*</span> <span class="n">v_nom_g</span> <span class="k">if</span> <span class="n">v_nom_g</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="n">v_reg_on</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">gen_dev</span><span class="o">.</span><span class="n">control_mode</span> <span class="o">==</span> <span class="n">GeneratorControlMode</span><span class="o">.</span><span class="n">V</span>
+            <span class="n">sources</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">EnergySource</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">source</span> <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">EnergySource</span>
+                                            <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">technology</span><span class="o">.</span><span class="n">code</span> <span class="o">==</span> <span class="sa">f</span><span class="s2">&quot;IIDM:energySource:</span><span class="si">{</span><span class="n">source</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+                                                   <span class="k">for</span> <span class="n">technology</span> <span class="ow">in</span> <span class="n">gen_dev</span><span class="o">.</span><span class="n">technologies</span><span class="o">.</span><span class="n">to_list</span><span class="p">()</span>
+                                                   <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">technology</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">Technology</span><span class="p">))]</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sources</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Generator </span><span class="si">{</span><span class="n">g_id</span><span class="si">}</span><span class="s2"> has conflicting IIDM energy sources&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">source</span><span class="p">:</span> <span class="n">EnergySource</span> <span class="o">=</span> <span class="n">sources</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">sources</span> <span class="k">else</span> <span class="n">EnergySource</span><span class="o">.</span><span class="n">OTHER</span>
+            <span class="n">iidm_gen</span><span class="p">:</span> <span class="n">IidmGenerator</span> <span class="o">=</span> <span class="n">IidmGenerator</span><span class="p">(</span>
+                <span class="n">id_</span><span class="o">=</span><span class="n">g_id</span><span class="p">,</span>
+                <span class="n">name</span><span class="o">=</span><span class="n">gen_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                <span class="n">bus</span><span class="o">=</span><span class="n">b_id_g</span> <span class="k">if</span> <span class="n">gen_dev</span><span class="o">.</span><span class="n">active</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                <span class="n">connectable_bus</span><span class="o">=</span><span class="n">b_id_g</span><span class="p">,</span>
+                <span class="n">energy_source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span>
+                <span class="n">min_p</span><span class="o">=</span><span class="n">gen_dev</span><span class="o">.</span><span class="n">Pmin</span><span class="p">,</span>
+                <span class="n">max_p</span><span class="o">=</span><span class="n">gen_dev</span><span class="o">.</span><span class="n">Pmax</span><span class="p">,</span>
+                <span class="n">rated_s</span><span class="o">=</span><span class="n">gen_dev</span><span class="o">.</span><span class="n">Snom</span> <span class="k">if</span> <span class="n">gen_dev</span><span class="o">.</span><span class="n">Snom</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="n">voltage_regulator_on</span><span class="o">=</span><span class="n">v_reg_on</span><span class="p">,</span>
+                <span class="n">target_p</span><span class="o">=</span><span class="n">gen_dev</span><span class="o">.</span><span class="n">P</span><span class="p">,</span>
+                <span class="n">target_q</span><span class="o">=</span><span class="n">gen_dev</span><span class="o">.</span><span class="n">Q</span><span class="p">,</span>
+                <span class="n">target_v</span><span class="o">=</span><span class="n">target_v_kv</span><span class="p">,</span>
+                <span class="n">reactive_limits</span><span class="o">=</span><span class="n">IidmReactiveLimits</span><span class="p">(</span><span class="n">is_curve</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">min_q</span><span class="o">=</span><span class="n">gen_dev</span><span class="o">.</span><span class="n">Qmin</span><span class="p">,</span> <span class="n">max_q</span><span class="o">=</span><span class="n">gen_dev</span><span class="o">.</span><span class="n">Qmax</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="n">vl_obj_by_id</span><span class="p">[</span><span class="n">vl_id_g</span><span class="p">]</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">iidm_gen</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">gen_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">is_slack</span> <span class="ow">and</span> <span class="n">gen_dev</span><span class="o">.</span><span class="n">active</span><span class="p">:</span>
+                <span class="n">iidm_circuit</span><span class="o">.</span><span class="n">slack_terminals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">IidmTerminalRef</span><span class="p">(</span><span class="n">id_</span><span class="o">=</span><span class="n">g_id</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># Batteries</span>
+    <span class="n">batt_dev</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Battery</span>
+    <span class="k">for</span> <span class="n">idx_bt</span><span class="p">,</span> <span class="n">batt_dev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">batteries</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">batt_dev</span><span class="o">.</span><span class="n">bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">batt_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span><span class="p">:</span>
+            <span class="n">vl_id_bt</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">batt_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">b_id_bt</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">batt_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">bt_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="n">batt_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;BATT_</span><span class="si">{</span><span class="n">idx_bt</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+            <span class="n">vl_obj_by_id</span><span class="p">[</span><span class="n">vl_id_bt</span><span class="p">]</span><span class="o">.</span><span class="n">batteries</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">IidmBattery</span><span class="p">(</span>
+                    <span class="n">id_</span><span class="o">=</span><span class="n">bt_id</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">batt_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="n">bus</span><span class="o">=</span><span class="n">b_id_bt</span> <span class="k">if</span> <span class="n">batt_dev</span><span class="o">.</span><span class="n">active</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                    <span class="n">connectable_bus</span><span class="o">=</span><span class="n">b_id_bt</span><span class="p">,</span>
+                    <span class="n">min_p</span><span class="o">=</span><span class="n">batt_dev</span><span class="o">.</span><span class="n">Pmin</span><span class="p">,</span>
+                    <span class="n">max_p</span><span class="o">=</span><span class="n">batt_dev</span><span class="o">.</span><span class="n">Pmax</span><span class="p">,</span>
+                    <span class="n">target_p</span><span class="o">=</span><span class="n">batt_dev</span><span class="o">.</span><span class="n">P</span><span class="p">,</span>
+                    <span class="n">target_q</span><span class="o">=</span><span class="n">batt_dev</span><span class="o">.</span><span class="n">Q</span><span class="p">,</span>
+                    <span class="n">reactive_limits</span><span class="o">=</span><span class="n">IidmReactiveLimits</span><span class="p">(</span><span class="n">is_curve</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">min_q</span><span class="o">=</span><span class="n">batt_dev</span><span class="o">.</span><span class="n">Qmin</span><span class="p">,</span> <span class="n">max_q</span><span class="o">=</span><span class="n">batt_dev</span><span class="o">.</span><span class="n">Qmax</span><span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># Shunts</span>
+    <span class="n">sh_dev</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Shunt</span>
+    <span class="k">for</span> <span class="n">idx_sh</span><span class="p">,</span> <span class="n">sh_dev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">shunts</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">sh_dev</span><span class="o">.</span><span class="n">bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">sh_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span><span class="p">:</span>
+            <span class="n">vl_id_sh</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">sh_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">b_id_sh</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">sh_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">v2_sh</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">sh_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">*</span> <span class="n">sh_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span>
+            <span class="n">g_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">sh_dev</span><span class="o">.</span><span class="n">G</span> <span class="o">/</span> <span class="n">v2_sh</span><span class="p">)</span> <span class="k">if</span> <span class="n">v2_sh</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="mf">0.0</span>
+            <span class="n">b_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">sh_dev</span><span class="o">.</span><span class="n">B</span> <span class="o">/</span> <span class="n">v2_sh</span><span class="p">)</span> <span class="k">if</span> <span class="n">v2_sh</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="mf">0.0</span>
+            <span class="n">sh_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="n">sh_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;SHUNT_</span><span class="si">{</span><span class="n">idx_sh</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+            <span class="n">vl_obj_by_id</span><span class="p">[</span><span class="n">vl_id_sh</span><span class="p">]</span><span class="o">.</span><span class="n">shunts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">IidmShunt</span><span class="p">(</span>
+                    <span class="n">id_</span><span class="o">=</span><span class="n">sh_id</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">sh_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="n">bus</span><span class="o">=</span><span class="n">b_id_sh</span> <span class="k">if</span> <span class="n">sh_dev</span><span class="o">.</span><span class="n">active</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                    <span class="n">connectable_bus</span><span class="o">=</span><span class="n">b_id_sh</span><span class="p">,</span>
+                    <span class="n">model_type</span><span class="o">=</span><span class="n">ShuntModelType</span><span class="o">.</span><span class="n">LINEAR</span><span class="p">,</span>
+                    <span class="n">section_count</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                    <span class="n">maximum_section_count</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                    <span class="n">g_per_section</span><span class="o">=</span><span class="n">g_s</span><span class="p">,</span>
+                    <span class="n">b_per_section</span><span class="o">=</span><span class="n">b_s</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># Controllable Shunts -&gt; SVCs</span>
+    <span class="n">svc_dev</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">ControllableShunt</span>
+    <span class="k">for</span> <span class="n">idx_svc</span><span class="p">,</span> <span class="n">svc_dev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">controllable_shunts</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">svc_dev</span><span class="o">.</span><span class="n">bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">svc_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span><span class="p">:</span>
+            <span class="n">vl_id_svc</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">svc_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">b_id_svc</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">svc_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">v2_svc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">svc_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">*</span> <span class="n">svc_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span>
+            <span class="n">b_min_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">svc_dev</span><span class="o">.</span><span class="n">Bmin</span> <span class="o">/</span> <span class="n">v2_svc</span><span class="p">)</span> <span class="k">if</span> <span class="n">v2_svc</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="mf">0.0</span>
+            <span class="n">b_max_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">svc_dev</span><span class="o">.</span><span class="n">Bmax</span> <span class="o">/</span> <span class="n">v2_svc</span><span class="p">)</span> <span class="k">if</span> <span class="n">v2_svc</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="mf">0.0</span>
+            <span class="n">is_reg_svc</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">svc_dev</span><span class="o">.</span><span class="n">control_mode</span> <span class="o">!=</span> <span class="n">ShuntControlMode</span><span class="o">.</span><span class="n">Locked</span>
+            <span class="n">svc_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="n">svc_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;SVC_</span><span class="si">{</span><span class="n">idx_svc</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+            <span class="n">vl_obj_by_id</span><span class="p">[</span><span class="n">vl_id_svc</span><span class="p">]</span><span class="o">.</span><span class="n">svcs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">IidmStaticVarCompensator</span><span class="p">(</span>
+                    <span class="n">id_</span><span class="o">=</span><span class="n">svc_id</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">svc_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="n">bus</span><span class="o">=</span><span class="n">b_id_svc</span> <span class="k">if</span> <span class="n">svc_dev</span><span class="o">.</span><span class="n">active</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                    <span class="n">connectable_bus</span><span class="o">=</span><span class="n">b_id_svc</span><span class="p">,</span>
+                    <span class="n">b_min</span><span class="o">=</span><span class="n">b_min_s</span><span class="p">,</span>
+                    <span class="n">b_max</span><span class="o">=</span><span class="n">b_max_s</span><span class="p">,</span>
+                    <span class="n">voltage_setpoint</span><span class="o">=</span><span class="n">svc_dev</span><span class="o">.</span><span class="n">Vset</span> <span class="o">*</span> <span class="n">svc_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="n">svc_dev</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="n">regulation_mode</span><span class="o">=</span><span class="p">(</span>
+                        <span class="n">StaticVarCompensatorRegulationMode</span><span class="o">.</span><span class="n">VOLTAGE</span>
+                        <span class="k">if</span> <span class="n">is_reg_svc</span>
+                        <span class="k">else</span> <span class="n">StaticVarCompensatorRegulationMode</span><span class="o">.</span><span class="n">OFF</span>
+                    <span class="p">),</span>
+                    <span class="n">regulating</span><span class="o">=</span><span class="n">is_reg_svc</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># Switches</span>
+    <span class="n">sw_dev</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Switch</span>
+    <span class="k">for</span> <span class="n">idx_sw</span><span class="p">,</span> <span class="n">sw_dev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">switch_devices</span><span class="p">):</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">sw_dev</span><span class="o">.</span><span class="n">bus_from</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">sw_dev</span><span class="o">.</span><span class="n">bus_to</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">sw_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span>
+            <span class="ow">and</span> <span class="n">sw_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span>
+        <span class="p">):</span>
+            <span class="n">vl_id_sw1</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">sw_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">vl_id_sw2</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">sw_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">vl_id_sw1</span> <span class="o">==</span> <span class="n">vl_id_sw2</span><span class="p">:</span>
+                <span class="n">sw_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="n">sw_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;SW_</span><span class="si">{</span><span class="n">idx_sw</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+                <span class="n">vl_obj_by_id</span><span class="p">[</span><span class="n">vl_id_sw1</span><span class="p">]</span><span class="o">.</span><span class="n">switches</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="n">IidmSwitch</span><span class="p">(</span>
+                        <span class="n">id_</span><span class="o">=</span><span class="n">sw_id</span><span class="p">,</span>
+                        <span class="n">name</span><span class="o">=</span><span class="n">sw_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                        <span class="n">kind</span><span class="o">=</span><span class="n">SwitchKind</span><span class="o">.</span><span class="n">BREAKER</span><span class="p">,</span>
+                        <span class="n">retained</span><span class="o">=</span><span class="n">sw_dev</span><span class="o">.</span><span class="n">retained</span><span class="p">,</span>
+                        <span class="n">open_</span><span class="o">=</span><span class="ow">not</span> <span class="n">sw_dev</span><span class="o">.</span><span class="n">active</span><span class="p">,</span>
+                        <span class="n">bus1</span><span class="o">=</span><span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">sw_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">idtag</span><span class="p">],</span>
+                        <span class="n">bus2</span><span class="o">=</span><span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">sw_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span><span class="p">],</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># Lines</span>
+    <span class="n">line_dev</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Line</span>
+    <span class="k">for</span> <span class="n">idx_ln</span><span class="p">,</span> <span class="n">line_dev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">lines</span><span class="p">):</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">line_dev</span><span class="o">.</span><span class="n">bus_from</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">line_dev</span><span class="o">.</span><span class="n">bus_to</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">line_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span>
+            <span class="ow">and</span> <span class="n">line_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span>
+        <span class="p">):</span>
+            <span class="n">b1_ln</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">line_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">b2_ln</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">line_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">vl1_ln</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">line_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">vl2_ln</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">line_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">vn_ln</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">line_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span><span class="p">,</span> <span class="n">line_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span>
+            <span class="n">z_base_ln</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">vn_ln</span> <span class="o">*</span> <span class="n">vn_ln</span> <span class="o">/</span> <span class="n">grid</span><span class="o">.</span><span class="n">Sbase</span><span class="p">)</span> <span class="k">if</span> <span class="n">vn_ln</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="mf">1.0</span>
+            <span class="n">y_base_ln</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">z_base_ln</span>
+            <span class="n">perm_i</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="p">(</span><span class="n">line_dev</span><span class="o">.</span><span class="n">rate</span> <span class="o">*</span> <span class="mf">1000.0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">3.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">vn_ln</span><span class="p">)</span>
+                <span class="k">if</span> <span class="p">(</span><span class="n">line_dev</span><span class="o">.</span><span class="n">rate</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">line_dev</span><span class="o">.</span><span class="n">rate</span> <span class="o">&lt;</span> <span class="mf">9000.0</span> <span class="ow">and</span> <span class="n">vn_ln</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">)</span>
+                <span class="k">else</span> <span class="kc">None</span>
+            <span class="p">)</span>
+            <span class="n">ln_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="n">line_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;LINE_</span><span class="si">{</span><span class="n">idx_ln</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+            <span class="n">iidm_circuit</span><span class="o">.</span><span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">IidmLine</span><span class="p">(</span>
+                    <span class="n">id_</span><span class="o">=</span><span class="n">ln_id</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">line_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="n">voltage_level_id1</span><span class="o">=</span><span class="n">vl1_ln</span><span class="p">,</span>
+                    <span class="n">bus1</span><span class="o">=</span><span class="n">b1_ln</span> <span class="k">if</span> <span class="n">line_dev</span><span class="o">.</span><span class="n">active</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                    <span class="n">connectable_bus1</span><span class="o">=</span><span class="n">b1_ln</span><span class="p">,</span>
+                    <span class="n">voltage_level_id2</span><span class="o">=</span><span class="n">vl2_ln</span><span class="p">,</span>
+                    <span class="n">bus2</span><span class="o">=</span><span class="n">b2_ln</span> <span class="k">if</span> <span class="n">line_dev</span><span class="o">.</span><span class="n">active</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                    <span class="n">connectable_bus2</span><span class="o">=</span><span class="n">b2_ln</span><span class="p">,</span>
+                    <span class="n">r</span><span class="o">=</span><span class="n">line_dev</span><span class="o">.</span><span class="n">R</span> <span class="o">*</span> <span class="n">z_base_ln</span><span class="p">,</span>
+                    <span class="n">x</span><span class="o">=</span><span class="n">line_dev</span><span class="o">.</span><span class="n">X</span> <span class="o">*</span> <span class="n">z_base_ln</span><span class="p">,</span>
+                    <span class="n">g1</span><span class="o">=</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">line_dev</span><span class="o">.</span><span class="n">G</span> <span class="o">*</span> <span class="n">y_base_ln</span><span class="p">,</span>
+                    <span class="n">b1</span><span class="o">=</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">line_dev</span><span class="o">.</span><span class="n">B</span> <span class="o">*</span> <span class="n">y_base_ln</span><span class="p">,</span>
+                    <span class="n">g2</span><span class="o">=</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">line_dev</span><span class="o">.</span><span class="n">G</span> <span class="o">*</span> <span class="n">y_base_ln</span><span class="p">,</span>
+                    <span class="n">b2</span><span class="o">=</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">line_dev</span><span class="o">.</span><span class="n">B</span> <span class="o">*</span> <span class="n">y_base_ln</span><span class="p">,</span>
+                    <span class="n">permanent_limit1</span><span class="o">=</span><span class="n">perm_i</span><span class="p">,</span>
+                    <span class="n">permanent_limit2</span><span class="o">=</span><span class="n">perm_i</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># Two-windings transformers</span>
+    <span class="n">tr2_dev</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Transformer2W</span>
+    <span class="k">for</span> <span class="n">idx_tr</span><span class="p">,</span> <span class="n">tr2_dev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">transformers2w</span><span class="p">):</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_from</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_to</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span>
+            <span class="ow">and</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span>
+        <span class="p">):</span>
+            <span class="n">b1_tr</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">b2_tr</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">vl1_tr</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">vl2_tr</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">rated_u2</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">get_from_to_nominal_voltages</span><span class="p">()</span>
+            <span class="n">v2_tr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">rated_u2</span> <span class="k">if</span> <span class="n">rated_u2</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">Vnom</span>
+            <span class="n">z_base_tr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">v2_tr</span> <span class="o">*</span> <span class="n">v2_tr</span> <span class="o">/</span> <span class="n">grid</span><span class="o">.</span><span class="n">Sbase</span><span class="p">)</span> <span class="k">if</span> <span class="n">v2_tr</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="mf">1.0</span>
+            <span class="n">y_base_tr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">z_base_tr</span>
+            <span class="n">tr_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;TR2_</span><span class="si">{</span><span class="n">idx_tr</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+
+            <span class="n">rtc</span><span class="p">:</span> <span class="n">IidmRatioTapChanger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="n">ptc</span><span class="p">:</span> <span class="n">IidmPhaseTapChanger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">tap_phase</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-12</span><span class="p">:</span>
+                <span class="n">ptc</span> <span class="o">=</span> <span class="n">IidmPhaseTapChanger</span><span class="p">(</span>
+                    <span class="n">low_tap_position</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                    <span class="n">tap_position</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                    <span class="n">load_tap_changing_capabilities</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                    <span class="n">regulating</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                    <span class="n">regulation_mode</span><span class="o">=</span><span class="n">PhaseRegulationMode</span><span class="o">.</span><span class="n">CURRENT_LIMITER</span><span class="p">,</span>
+                    <span class="n">steps</span><span class="o">=</span><span class="p">[</span>
+                        <span class="n">IidmPhaseTapChangerStep</span><span class="p">(</span>
+                            <span class="n">rho</span><span class="o">=</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">tap_module</span><span class="p">,</span>
+                            <span class="n">alpha</span><span class="o">=-</span><span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">tap_phase</span><span class="p">),</span>
+                        <span class="p">)</span>
+                    <span class="p">],</span>
+                <span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">abs</span><span class="p">(</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">tap_module</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-12</span> <span class="ow">or</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">tap_changer</span><span class="o">.</span><span class="n">total_positions</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">tc</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">TapChanger</span> <span class="o">=</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">tap_changer</span>
+                <span class="n">steps_rtc</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">IidmRatioTapChangerStep</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">tc</span><span class="o">.</span><span class="n">total_positions</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="n">pos_idx</span><span class="p">:</span> <span class="nb">int</span>
+                    <span class="k">for</span> <span class="n">pos_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">tc</span><span class="o">.</span><span class="n">total_positions</span><span class="p">):</span>
+                        <span class="n">rho_pos</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">tap_module</span> <span class="o">+</span> <span class="nb">float</span><span class="p">(</span><span class="n">pos_idx</span> <span class="o">-</span> <span class="n">tc</span><span class="o">.</span><span class="n">tap_position</span><span class="p">)</span> <span class="o">*</span> <span class="n">tc</span><span class="o">.</span><span class="n">dV</span><span class="p">)</span>
+                        <span class="n">steps_rtc</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">IidmRatioTapChangerStep</span><span class="p">(</span><span class="n">rho</span><span class="o">=</span><span class="n">rho_pos</span><span class="p">))</span>
+                    <span class="n">cur_tap</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">tc</span><span class="o">.</span><span class="n">tap_position</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">steps_rtc</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">IidmRatioTapChangerStep</span><span class="p">(</span><span class="n">rho</span><span class="o">=</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">tap_module</span><span class="p">))</span>
+                    <span class="n">cur_tap</span> <span class="o">=</span> <span class="mi">0</span>
+                <span class="n">rtc</span> <span class="o">=</span> <span class="n">IidmRatioTapChanger</span><span class="p">(</span>
+                    <span class="n">low_tap_position</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                    <span class="n">tap_position</span><span class="o">=</span><span class="n">cur_tap</span><span class="p">,</span>
+                    <span class="n">load_tap_changing_capabilities</span><span class="o">=</span><span class="n">tc</span><span class="o">.</span><span class="n">total_positions</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">,</span>
+                    <span class="n">regulating</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                    <span class="n">regulation_mode</span><span class="o">=</span><span class="n">RatioRegulationMode</span><span class="o">.</span><span class="n">VOLTAGE</span><span class="p">,</span>
+                    <span class="n">steps</span><span class="o">=</span><span class="n">steps_rtc</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+            <span class="n">iidm_tr2</span><span class="p">:</span> <span class="n">IidmTwoWindingsTransformer</span> <span class="o">=</span> <span class="n">IidmTwoWindingsTransformer</span><span class="p">(</span>
+                <span class="n">id_</span><span class="o">=</span><span class="n">tr_id</span><span class="p">,</span>
+                <span class="n">name</span><span class="o">=</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                <span class="n">voltage_level_id1</span><span class="o">=</span><span class="n">vl1_tr</span><span class="p">,</span>
+                <span class="n">bus1</span><span class="o">=</span><span class="n">b1_tr</span> <span class="k">if</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">active</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                <span class="n">connectable_bus1</span><span class="o">=</span><span class="n">b1_tr</span><span class="p">,</span>
+                <span class="n">voltage_level_id2</span><span class="o">=</span><span class="n">vl2_tr</span><span class="p">,</span>
+                <span class="n">bus2</span><span class="o">=</span><span class="n">b2_tr</span> <span class="k">if</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">active</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                <span class="n">connectable_bus2</span><span class="o">=</span><span class="n">b2_tr</span><span class="p">,</span>
+                <span class="n">r</span><span class="o">=</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">R</span> <span class="o">*</span> <span class="n">z_base_tr</span><span class="p">,</span>
+                <span class="n">x</span><span class="o">=</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">X</span> <span class="o">*</span> <span class="n">z_base_tr</span><span class="p">,</span>
+                <span class="n">g</span><span class="o">=</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">G</span> <span class="o">*</span> <span class="n">y_base_tr</span><span class="p">,</span>
+                <span class="n">b</span><span class="o">=</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">B</span> <span class="o">*</span> <span class="n">y_base_tr</span><span class="p">,</span>
+                <span class="n">rated_u1</span><span class="o">=</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">HV</span> <span class="k">if</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">&gt;=</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">else</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">LV</span><span class="p">,</span>
+                <span class="n">rated_u2</span><span class="o">=</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">LV</span> <span class="k">if</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">&gt;=</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">else</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">HV</span><span class="p">,</span>
+                <span class="n">rated_s</span><span class="o">=</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">Sn</span> <span class="k">if</span> <span class="p">(</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">Sn</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">Sn</span> <span class="o">&lt;</span> <span class="mf">9000.0</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="n">ratio_tap_changer</span><span class="o">=</span><span class="n">rtc</span><span class="p">,</span>
+                <span class="n">phase_tap_changer</span><span class="o">=</span><span class="n">ptc</span><span class="p">,</span>
+            <span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">substation</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">substation</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">se_map</span><span class="p">:</span>
+                <span class="n">se_map</span><span class="p">[</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">substation</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span><span class="o">.</span><span class="n">two_windings_transformers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">iidm_tr2</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">substation</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">substation</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">se_map</span><span class="p">:</span>
+                <span class="n">se_map</span><span class="p">[</span><span class="n">tr2_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">substation</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span><span class="o">.</span><span class="n">two_windings_transformers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">iidm_tr2</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">iidm_circuit</span><span class="o">.</span><span class="n">two_windings_transformers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">iidm_tr2</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># Three-windings transformers</span>
+    <span class="n">tr3_dev</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Transformer3W</span>
+    <span class="k">for</span> <span class="n">idx_tr3</span><span class="p">,</span> <span class="n">tr3_dev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">transformers3w</span><span class="p">):</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">tr3_dev</span><span class="o">.</span><span class="n">bus1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">bus2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">bus3</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">bus1</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span>
+            <span class="ow">and</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">bus2</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span>
+            <span class="ow">and</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">bus3</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span>
+        <span class="p">):</span>
+            <span class="n">v0_tr3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">V1</span> <span class="k">if</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">V1</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="mf">1.0</span>
+            <span class="n">z_base_3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">v0_tr3</span> <span class="o">*</span> <span class="n">v0_tr3</span> <span class="o">/</span> <span class="n">grid</span><span class="o">.</span><span class="n">Sbase</span>
+            <span class="n">r1_ohm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">r12</span> <span class="o">+</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">r31</span> <span class="o">-</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">r23</span><span class="p">)</span> <span class="o">*</span> <span class="n">z_base_3</span>
+            <span class="n">r2_ohm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">r12</span> <span class="o">+</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">r23</span> <span class="o">-</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">r31</span><span class="p">)</span> <span class="o">*</span> <span class="n">z_base_3</span>
+            <span class="n">r3_ohm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">r23</span> <span class="o">+</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">r31</span> <span class="o">-</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">r12</span><span class="p">)</span> <span class="o">*</span> <span class="n">z_base_3</span>
+            <span class="n">x1_ohm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">x12</span> <span class="o">+</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">x31</span> <span class="o">-</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">x23</span><span class="p">)</span> <span class="o">*</span> <span class="n">z_base_3</span>
+            <span class="n">x2_ohm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">x12</span> <span class="o">+</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">x23</span> <span class="o">-</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">x31</span><span class="p">)</span> <span class="o">*</span> <span class="n">z_base_3</span>
+            <span class="n">x3_ohm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">x23</span> <span class="o">+</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">x31</span> <span class="o">-</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">x12</span><span class="p">)</span> <span class="o">*</span> <span class="n">z_base_3</span>
+            <span class="n">tr3_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;TR3_</span><span class="si">{</span><span class="n">idx_tr3</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+            <span class="n">iidm_tr3</span><span class="p">:</span> <span class="n">IidmThreeWindingsTransformer</span> <span class="o">=</span> <span class="n">IidmThreeWindingsTransformer</span><span class="p">(</span>
+                <span class="n">id_</span><span class="o">=</span><span class="n">tr3_id</span><span class="p">,</span>
+                <span class="n">name</span><span class="o">=</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                <span class="n">rated_u0</span><span class="o">=</span><span class="n">v0_tr3</span><span class="p">,</span>
+                <span class="n">voltage_level_id1</span><span class="o">=</span><span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">bus1</span><span class="o">.</span><span class="n">idtag</span><span class="p">],</span>
+                <span class="n">bus1</span><span class="o">=</span><span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">bus1</span><span class="o">.</span><span class="n">idtag</span><span class="p">],</span>
+                <span class="n">connectable_bus1</span><span class="o">=</span><span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">bus1</span><span class="o">.</span><span class="n">idtag</span><span class="p">],</span>
+                <span class="n">r1</span><span class="o">=</span><span class="n">r1_ohm</span><span class="p">,</span>
+                <span class="n">x1</span><span class="o">=</span><span class="n">x1_ohm</span><span class="p">,</span>
+                <span class="n">rated_u1</span><span class="o">=</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">V1</span><span class="p">,</span>
+                <span class="n">voltage_level_id2</span><span class="o">=</span><span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">bus2</span><span class="o">.</span><span class="n">idtag</span><span class="p">],</span>
+                <span class="n">bus2</span><span class="o">=</span><span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">bus2</span><span class="o">.</span><span class="n">idtag</span><span class="p">],</span>
+                <span class="n">connectable_bus2</span><span class="o">=</span><span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">bus2</span><span class="o">.</span><span class="n">idtag</span><span class="p">],</span>
+                <span class="n">r2</span><span class="o">=</span><span class="n">r2_ohm</span><span class="p">,</span>
+                <span class="n">x2</span><span class="o">=</span><span class="n">x2_ohm</span><span class="p">,</span>
+                <span class="n">rated_u2</span><span class="o">=</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">V2</span><span class="p">,</span>
+                <span class="n">voltage_level_id3</span><span class="o">=</span><span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">bus3</span><span class="o">.</span><span class="n">idtag</span><span class="p">],</span>
+                <span class="n">bus3</span><span class="o">=</span><span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">bus3</span><span class="o">.</span><span class="n">idtag</span><span class="p">],</span>
+                <span class="n">connectable_bus3</span><span class="o">=</span><span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">bus3</span><span class="o">.</span><span class="n">idtag</span><span class="p">],</span>
+                <span class="n">r3</span><span class="o">=</span><span class="n">r3_ohm</span><span class="p">,</span>
+                <span class="n">x3</span><span class="o">=</span><span class="n">x3_ohm</span><span class="p">,</span>
+                <span class="n">rated_u3</span><span class="o">=</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">V3</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">bus1</span><span class="o">.</span><span class="n">substation</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">tr3_dev</span><span class="o">.</span><span class="n">bus1</span><span class="o">.</span><span class="n">substation</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">se_map</span><span class="p">:</span>
+                <span class="n">se_map</span><span class="p">[</span><span class="n">tr3_dev</span><span class="o">.</span><span class="n">bus1</span><span class="o">.</span><span class="n">substation</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span><span class="o">.</span><span class="n">three_windings_transformers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">iidm_tr3</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">iidm_circuit</span><span class="o">.</span><span class="n">three_windings_transformers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">iidm_tr3</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># HVDC Lines (create VSC stations on both ends)</span>
+    <span class="n">hvdc_dev</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">HvdcLine</span>
+    <span class="k">for</span> <span class="n">idx_hv</span><span class="p">,</span> <span class="n">hvdc_dev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">hvdc_lines</span><span class="p">):</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">hvdc_dev</span><span class="o">.</span><span class="n">bus_from</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">hvdc_dev</span><span class="o">.</span><span class="n">bus_to</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">hvdc_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span>
+            <span class="ow">and</span> <span class="n">hvdc_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span>
+        <span class="p">):</span>
+            <span class="n">vl1_hv</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">hvdc_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">vl2_hv</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">hvdc_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">b1_hv</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">hvdc_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">b2_hv</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">hvdc_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">hv_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="n">hvdc_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;HVDC_</span><span class="si">{</span><span class="n">idx_hv</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+            <span class="n">st1_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">hv_id</span><span class="si">}</span><span class="s2">_VSC1&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;VSC1_</span><span class="si">{</span><span class="n">idx_hv</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+            <span class="n">st2_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">hv_id</span><span class="si">}</span><span class="s2">_VSC2&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;VSC2_</span><span class="si">{</span><span class="n">idx_hv</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+            <span class="n">loss_pct</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">hvdc_dev</span><span class="o">.</span><span class="n">loss_factor</span> <span class="o">*</span> <span class="mf">50.0</span>
+            <span class="n">vl_obj_by_id</span><span class="p">[</span><span class="n">vl1_hv</span><span class="p">]</span><span class="o">.</span><span class="n">vsc_converter_stations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">IidmVscConverterStation</span><span class="p">(</span>
+                    <span class="n">id_</span><span class="o">=</span><span class="n">st1_id</span><span class="p">,</span>
+                    <span class="n">bus</span><span class="o">=</span><span class="n">b1_hv</span> <span class="k">if</span> <span class="n">hvdc_dev</span><span class="o">.</span><span class="n">active</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                    <span class="n">connectable_bus</span><span class="o">=</span><span class="n">b1_hv</span><span class="p">,</span>
+                    <span class="n">loss_factor</span><span class="o">=</span><span class="n">loss_pct</span><span class="p">,</span>
+                    <span class="n">voltage_regulator_on</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="n">voltage_setpoint</span><span class="o">=</span><span class="n">hvdc_dev</span><span class="o">.</span><span class="n">Vset_f</span> <span class="o">*</span> <span class="n">hvdc_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">vl_obj_by_id</span><span class="p">[</span><span class="n">vl2_hv</span><span class="p">]</span><span class="o">.</span><span class="n">vsc_converter_stations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">IidmVscConverterStation</span><span class="p">(</span>
+                    <span class="n">id_</span><span class="o">=</span><span class="n">st2_id</span><span class="p">,</span>
+                    <span class="n">bus</span><span class="o">=</span><span class="n">b2_hv</span> <span class="k">if</span> <span class="n">hvdc_dev</span><span class="o">.</span><span class="n">active</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                    <span class="n">connectable_bus</span><span class="o">=</span><span class="n">b2_hv</span><span class="p">,</span>
+                    <span class="n">loss_factor</span><span class="o">=</span><span class="n">loss_pct</span><span class="p">,</span>
+                    <span class="n">voltage_regulator_on</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="n">voltage_setpoint</span><span class="o">=</span><span class="n">hvdc_dev</span><span class="o">.</span><span class="n">Vset_t</span> <span class="o">*</span> <span class="n">hvdc_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">Vnom</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">mode</span><span class="p">:</span> <span class="n">ConvertersMode</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">ConvertersMode</span><span class="o">.</span><span class="n">SIDE_1_RECTIFIER_SIDE_2_INVERTER</span>
+                <span class="k">if</span> <span class="n">hvdc_dev</span><span class="o">.</span><span class="n">Pset</span> <span class="o">&gt;=</span> <span class="mf">0.0</span>
+                <span class="k">else</span> <span class="n">ConvertersMode</span><span class="o">.</span><span class="n">SIDE_1_INVERTER_SIDE_2_RECTIFIER</span>
+            <span class="p">)</span>
+            <span class="n">iidm_circuit</span><span class="o">.</span><span class="n">hvdc_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">IidmHvdcLine</span><span class="p">(</span>
+                    <span class="n">id_</span><span class="o">=</span><span class="n">hv_id</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">hvdc_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="n">r</span><span class="o">=</span><span class="n">hvdc_dev</span><span class="o">.</span><span class="n">r</span><span class="p">,</span>
+                    <span class="n">nominal_v</span><span class="o">=</span><span class="n">hvdc_dev</span><span class="o">.</span><span class="n">dc_link_voltage</span> <span class="k">if</span> <span class="n">hvdc_dev</span><span class="o">.</span><span class="n">dc_link_voltage</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="mf">400.0</span><span class="p">,</span>
+                    <span class="n">active_power_setpoint</span><span class="o">=</span><span class="nb">abs</span><span class="p">(</span><span class="n">hvdc_dev</span><span class="o">.</span><span class="n">Pset</span><span class="p">),</span>
+                    <span class="n">max_p</span><span class="o">=</span><span class="n">hvdc_dev</span><span class="o">.</span><span class="n">rate</span><span class="p">,</span>
+                    <span class="n">converters_mode</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span>
+                    <span class="n">converter_station1</span><span class="o">=</span><span class="n">st1_id</span><span class="p">,</span>
+                    <span class="n">converter_station2</span><span class="o">=</span><span class="n">st2_id</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># Detailed DC Lines</span>
+    <span class="n">dcl_dev</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">DcLine</span>
+    <span class="k">for</span> <span class="n">idx_dcl</span><span class="p">,</span> <span class="n">dcl_dev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">dc_lines</span><span class="p">):</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">dcl_dev</span><span class="o">.</span><span class="n">bus_from</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">dcl_dev</span><span class="o">.</span><span class="n">bus_to</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">dcl_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">dc_node_id_by_idtag</span>
+            <span class="ow">and</span> <span class="n">dcl_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">dc_node_id_by_idtag</span>
+        <span class="p">):</span>
+            <span class="n">v_dc_b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">dcl_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span><span class="p">,</span> <span class="n">dcl_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span>
+            <span class="n">z_dc_b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">v_dc_b</span> <span class="o">*</span> <span class="n">v_dc_b</span> <span class="o">/</span> <span class="n">grid</span><span class="o">.</span><span class="n">Sbase</span><span class="p">)</span> <span class="k">if</span> <span class="n">v_dc_b</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="mf">1.0</span>
+            <span class="n">iidm_circuit</span><span class="o">.</span><span class="n">dc_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">IidmDcLine</span><span class="p">(</span>
+                    <span class="n">id_</span><span class="o">=</span><span class="n">_unique_id</span><span class="p">(</span><span class="n">dcl_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;DCL_</span><span class="si">{</span><span class="n">idx_dcl</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">),</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">dcl_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="n">dc_node1</span><span class="o">=</span><span class="n">dc_node_id_by_idtag</span><span class="p">[</span><span class="n">dcl_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">idtag</span><span class="p">],</span>
+                    <span class="n">dc_node2</span><span class="o">=</span><span class="n">dc_node_id_by_idtag</span><span class="p">[</span><span class="n">dcl_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span><span class="p">],</span>
+                    <span class="n">r</span><span class="o">=</span><span class="n">dcl_dev</span><span class="o">.</span><span class="n">R</span> <span class="o">*</span> <span class="n">z_dc_b</span><span class="p">,</span>
+                    <span class="n">connected1</span><span class="o">=</span><span class="n">dcl_dev</span><span class="o">.</span><span class="n">active</span><span class="p">,</span>
+                    <span class="n">connected2</span><span class="o">=</span><span class="n">dcl_dev</span><span class="o">.</span><span class="n">active</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># Detailed VSC converters</span>
+    <span class="n">vsc_dev</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">VSC</span>
+    <span class="k">for</span> <span class="n">idx_dv</span><span class="p">,</span> <span class="n">vsc_dev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">get_vsc</span><span class="p">()):</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">vsc_dev</span><span class="o">.</span><span class="n">bus_from</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">vsc_dev</span><span class="o">.</span><span class="n">bus_to</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">vsc_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">dc_node_id_by_idtag</span>
+            <span class="ow">and</span> <span class="n">vsc_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span>
+        <span class="p">):</span>
+            <span class="n">vl_id_v</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">vsc_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">b_ac_v</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">vsc_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">dc1_v</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">dc_node_id_by_idtag</span><span class="p">[</span><span class="n">vsc_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">dc2_v</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">dc_node_id_by_idtag</span><span class="p">[</span><span class="n">vsc_dev</span><span class="o">.</span><span class="n">bus_dc_n</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+                <span class="k">if</span> <span class="p">(</span><span class="n">vsc_dev</span><span class="o">.</span><span class="n">bus_dc_n</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">vsc_dev</span><span class="o">.</span><span class="n">bus_dc_n</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">dc_node_id_by_idtag</span><span class="p">)</span>
+                <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+            <span class="p">)</span>
+            <span class="n">v_reg_v</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">vsc_dev</span><span class="o">.</span><span class="n">control1</span> <span class="o">==</span> <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Vm_ac</span>
+            <span class="n">v_sp_kv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span><span class="n">vsc_dev</span><span class="o">.</span><span class="n">control1_val</span> <span class="o">*</span> <span class="n">vsc_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span> <span class="k">if</span> <span class="n">v_reg_v</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="n">q_sp_v</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">v_reg_v</span> <span class="k">else</span> <span class="n">vsc_dev</span><span class="o">.</span><span class="n">control1_val</span>
+            <span class="k">if</span> <span class="n">vsc_dev</span><span class="o">.</span><span class="n">control2</span> <span class="o">==</span> <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Vm_dc</span><span class="p">:</span>
+                <span class="n">vsc_mode</span><span class="p">:</span> <span class="n">AcDcConverterControlMode</span> <span class="o">=</span> <span class="n">AcDcConverterControlMode</span><span class="o">.</span><span class="n">V_DC</span>
+                <span class="n">t_vdc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">vsc_dev</span><span class="o">.</span><span class="n">control2_val</span> <span class="o">*</span> <span class="n">vsc_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span>
+                <span class="n">t_p</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">elif</span> <span class="n">vsc_dev</span><span class="o">.</span><span class="n">control2</span> <span class="o">==</span> <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Pdc_droop</span><span class="p">:</span>
+                <span class="n">vsc_mode</span> <span class="o">=</span> <span class="n">AcDcConverterControlMode</span><span class="o">.</span><span class="n">P_PCC_DROOP</span>
+                <span class="n">t_vdc</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="n">t_p</span> <span class="o">=</span> <span class="n">vsc_dev</span><span class="o">.</span><span class="n">control2_val</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">vsc_mode</span> <span class="o">=</span> <span class="n">AcDcConverterControlMode</span><span class="o">.</span><span class="n">P_PCC</span>
+                <span class="n">t_vdc</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="n">t_p</span> <span class="o">=</span> <span class="n">vsc_dev</span><span class="o">.</span><span class="n">control2_val</span>
+
+            <span class="n">vl_obj_by_id</span><span class="p">[</span><span class="n">vl_id_v</span><span class="p">]</span><span class="o">.</span><span class="n">voltage_source_converters</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">IidmVoltageSourceConverter</span><span class="p">(</span>
+                    <span class="n">id_</span><span class="o">=</span><span class="n">_unique_id</span><span class="p">(</span><span class="n">vsc_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;VSC_</span><span class="si">{</span><span class="n">idx_dv</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">),</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">vsc_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="n">dc_node1</span><span class="o">=</span><span class="n">dc1_v</span><span class="p">,</span>
+                    <span class="n">dc_connected1</span><span class="o">=</span><span class="n">vsc_dev</span><span class="o">.</span><span class="n">active</span><span class="p">,</span>
+                    <span class="n">dc_node2</span><span class="o">=</span><span class="n">dc2_v</span><span class="p">,</span>
+                    <span class="n">dc_connected2</span><span class="o">=</span><span class="n">vsc_dev</span><span class="o">.</span><span class="n">active</span> <span class="k">if</span> <span class="n">dc2_v</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span> <span class="k">else</span> <span class="kc">False</span><span class="p">,</span>
+                    <span class="n">idle_loss</span><span class="o">=</span><span class="n">vsc_dev</span><span class="o">.</span><span class="n">alpha1</span><span class="p">,</span>
+                    <span class="n">switching_loss</span><span class="o">=</span><span class="n">vsc_dev</span><span class="o">.</span><span class="n">alpha2</span><span class="p">,</span>
+                    <span class="n">resistive_loss</span><span class="o">=</span><span class="n">vsc_dev</span><span class="o">.</span><span class="n">alpha3</span><span class="p">,</span>
+                    <span class="n">control_mode</span><span class="o">=</span><span class="n">vsc_mode</span><span class="p">,</span>
+                    <span class="n">target_p</span><span class="o">=</span><span class="n">t_p</span><span class="p">,</span>
+                    <span class="n">target_vdc</span><span class="o">=</span><span class="n">t_vdc</span><span class="p">,</span>
+                    <span class="n">bus1</span><span class="o">=</span><span class="n">b_ac_v</span> <span class="k">if</span> <span class="n">vsc_dev</span><span class="o">.</span><span class="n">active</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                    <span class="n">connectable_bus1</span><span class="o">=</span><span class="n">b_ac_v</span><span class="p">,</span>
+                    <span class="n">voltage_regulator_on</span><span class="o">=</span><span class="n">v_reg_v</span><span class="p">,</span>
+                    <span class="n">voltage_setpoint</span><span class="o">=</span><span class="n">v_sp_kv</span><span class="p">,</span>
+                    <span class="n">reactive_power_setpoint</span><span class="o">=</span><span class="n">q_sp_v</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># Detailed LCC converters</span>
+    <span class="n">lcc_dev</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">LCC</span>
+    <span class="k">for</span> <span class="n">idx_dlcc</span><span class="p">,</span> <span class="n">lcc_dev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">get_lcc</span><span class="p">()):</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">lcc_dev</span><span class="o">.</span><span class="n">bus_from</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">lcc_dev</span><span class="o">.</span><span class="n">bus_to</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">lcc_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">dc_node_id_by_idtag</span>
+            <span class="ow">and</span> <span class="n">lcc_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">bus_id_by_idtag</span>
+        <span class="p">):</span>
+            <span class="n">vl_id_l</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_vl_by_idtag</span><span class="p">[</span><span class="n">lcc_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">b_ac_l</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_id_by_idtag</span><span class="p">[</span><span class="n">lcc_dev</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">dc1_l</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">dc_node_id_by_idtag</span><span class="p">[</span><span class="n">lcc_dev</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+            <span class="n">dc2_l</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">dc_node_id_by_idtag</span><span class="p">[</span><span class="n">lcc_dev</span><span class="o">.</span><span class="n">bus_dc_n</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span>
+                <span class="k">if</span> <span class="p">(</span><span class="n">lcc_dev</span><span class="o">.</span><span class="n">bus_dc_n</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">lcc_dev</span><span class="o">.</span><span class="n">bus_dc_n</span><span class="o">.</span><span class="n">idtag</span> <span class="ow">in</span> <span class="n">dc_node_id_by_idtag</span><span class="p">)</span>
+                <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">lcc_dev</span><span class="o">.</span><span class="n">lcc_control</span> <span class="o">==</span> <span class="n">LccControlType</span><span class="o">.</span><span class="n">DcVoltage</span><span class="p">:</span>
+                <span class="n">lcc_cmode</span><span class="p">:</span> <span class="n">AcDcConverterControlMode</span> <span class="o">=</span> <span class="n">AcDcConverterControlMode</span><span class="o">.</span><span class="n">V_DC</span>
+                <span class="n">lcc_tvdc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">lcc_dev</span><span class="o">.</span><span class="n">control_setpoint</span>
+                <span class="n">lcc_tp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">lcc_cmode</span> <span class="o">=</span> <span class="n">AcDcConverterControlMode</span><span class="o">.</span><span class="n">P_PCC</span>
+                <span class="n">lcc_tvdc</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="n">lcc_tp</span> <span class="o">=</span> <span class="n">lcc_dev</span><span class="o">.</span><span class="n">control_setpoint</span>
+
+            <span class="n">vl_obj_by_id</span><span class="p">[</span><span class="n">vl_id_l</span><span class="p">]</span><span class="o">.</span><span class="n">line_commutated_converters</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">IidmLineCommutatedConverter</span><span class="p">(</span>
+                    <span class="n">id_</span><span class="o">=</span><span class="n">_unique_id</span><span class="p">(</span><span class="n">lcc_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;LCC_</span><span class="si">{</span><span class="n">idx_dlcc</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">),</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">lcc_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="n">dc_node1</span><span class="o">=</span><span class="n">dc1_l</span><span class="p">,</span>
+                    <span class="n">dc_connected1</span><span class="o">=</span><span class="n">lcc_dev</span><span class="o">.</span><span class="n">active</span><span class="p">,</span>
+                    <span class="n">dc_node2</span><span class="o">=</span><span class="n">dc2_l</span><span class="p">,</span>
+                    <span class="n">dc_connected2</span><span class="o">=</span><span class="n">lcc_dev</span><span class="o">.</span><span class="n">active</span> <span class="k">if</span> <span class="n">dc2_l</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span> <span class="k">else</span> <span class="kc">False</span><span class="p">,</span>
+                    <span class="n">control_mode</span><span class="o">=</span><span class="n">lcc_cmode</span><span class="p">,</span>
+                    <span class="n">target_p</span><span class="o">=</span><span class="n">lcc_tp</span><span class="p">,</span>
+                    <span class="n">target_vdc</span><span class="o">=</span><span class="n">lcc_tvdc</span><span class="p">,</span>
+                    <span class="n">bus1</span><span class="o">=</span><span class="n">b_ac_l</span> <span class="k">if</span> <span class="n">lcc_dev</span><span class="o">.</span><span class="n">active</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                    <span class="n">connectable_bus1</span><span class="o">=</span><span class="n">b_ac_l</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># Areas</span>
+    <span class="n">area_dev</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Area</span>
+    <span class="k">for</span> <span class="n">idx_ar</span><span class="p">,</span> <span class="n">area_dev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">areas</span><span class="p">):</span>
+        <span class="n">ar_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_unique_id</span><span class="p">(</span><span class="n">area_dev</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;AREA_</span><span class="si">{</span><span class="n">idx_ar</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">used_ids</span><span class="p">)</span>
+        <span class="n">iidm_ar</span><span class="p">:</span> <span class="n">IidmArea</span> <span class="o">=</span> <span class="n">IidmArea</span><span class="p">(</span>
+            <span class="n">id_</span><span class="o">=</span><span class="n">ar_id</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="n">area_dev</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">area_type</span><span class="o">=</span><span class="s2">&quot;ControlArea&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">iidm_ar</span><span class="o">.</span><span class="n">voltage_level_ids</span> <span class="o">=</span> <span class="n">area_vls</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">area_dev</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span> <span class="nb">list</span><span class="p">())</span>
+        <span class="n">iidm_circuit</span><span class="o">.</span><span class="n">areas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">iidm_ar</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">iidm_circuit</span></div>
+
+
+
+<div class="viewcode-block" id="veragrid_to_iidm">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.iidm.html#VeraGridEngine.IO.iidm.veragrid_to_iidm.veragrid_to_iidm">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">veragrid_to_iidm</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Convert a VeraGrid MultiCircuit and write it to an XIIDM file.</span>
+
+<span class="sd">    :param grid: Source VeraGrid MultiCircuit.</span>
+<span class="sd">    :param file_path: Destination .iidm / .xiidm / .xiidm.bz2 file path.</span>
+<span class="sd">    :param logger: Optional VeraGrid Logger.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">log</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span> <span class="k">if</span> <span class="n">logger</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">logger</span>
+    <span class="n">iidm_circuit</span><span class="p">:</span> <span class="n">IidmCircuit</span> <span class="o">=</span> <span class="n">veragrid_to_iidm_circuit</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">log</span><span class="p">)</span>
+    <span class="n">write_xiidm_file</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">iidm_circuit</span><span class="p">,</span> <span class="n">file_path</span><span class="o">=</span><span class="n">file_path</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">log</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

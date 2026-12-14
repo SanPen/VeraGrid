@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from VeraGrid.Gui.DynamicModelEditor.Plots.dynamic_plots_handler import _build_parameter_plot_data_from_events
+from VeraGrid.Gui.DynamicModelEditor.Plots.dynamic_plots_handler import build_parameter_plot_data_from_events
 from VeraGridEngine.Devices.Events.dynamic_plot_entry import DynamicPlotEntry
 from VeraGridEngine.Devices.Events.rms_event import RmsEvent
 from VeraGridEngine.Devices.Events.rms_events_group import RmsEventsGroup
@@ -53,7 +53,7 @@ def test_parameter_step_events_replay_from_initial_value() -> None:
     )
 
     time_axis: np.ndarray = np.array([0.0, 0.5, 1.0, 1.5], dtype=float)
-    plot_data = _build_parameter_plot_data_from_events(
+    plot_data = build_parameter_plot_data_from_events(
         circuit=circuit,
         entry=entry,
         time_axis=time_axis,
@@ -98,7 +98,7 @@ def test_parameter_ramp_events_replay_from_initial_value() -> None:
     )
 
     time_axis: np.ndarray = np.array([0.0, 1.0, 1.5, 2.0, 2.5], dtype=float)
-    plot_data = _build_parameter_plot_data_from_events(
+    plot_data = build_parameter_plot_data_from_events(
         circuit=circuit,
         entry=entry,
         time_axis=time_axis,

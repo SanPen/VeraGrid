@@ -23,6 +23,7 @@ from VeraGrid.Gui.gui_functions import add_menu_entry, translate_context_menu_te
 if TYPE_CHECKING:
     # Only imports the below statements during type checking
     from VeraGrid.Gui.Diagrams.SchematicWidget.schematic_widget import SchematicWidget
+    from VeraGrid.Gui.OperatorsView.operator_schematic import OperatorSchematic
 
 
 class Transformer3WGraphicItem(GenericDiagramWidget, QGraphicsRectItem):
@@ -36,7 +37,7 @@ class Transformer3WGraphicItem(GenericDiagramWidget, QGraphicsRectItem):
       - description
     """
 
-    def __init__(self, editor: SchematicWidget,
+    def __init__(self, editor: SchematicWidget | OperatorSchematic,
                  elm: Transformer3W,
                  pos: QPoint = None,
                  parent=None,
@@ -273,6 +274,7 @@ class Transformer3WGraphicItem(GenericDiagramWidget, QGraphicsRectItem):
 
             add_menu_entry(menu=menu,
                            text=translate_context_menu_text("Active"),
+                           icon_path=":/Icons/icons/schematic_active.png",
                            function_ptr=self.enable_disable_toggle,
                            checkeable=True,
                            checked_value=self.api_object.active)

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Devices.Parents.dynamic_bus_parent &mdash; VeraGrid 6.7.12 documentation</title>
+  <title>VeraGridEngine.Devices.Parents.dynamic_bus_parent &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=b2832fc1"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -123,119 +123,14 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Enumerate the semantic side by which one EMT model is attached to one bus.</span>
 
-<span class="sd">    The bus-local reconnect algorithm must know whether one device consumes the</span>
-<span class="sd">    bus shell as a single-bus injection, a branch ``from`` terminal, or a branch</span>
-<span class="sd">    ``to`` terminal. Using one enum keeps the registry explicit and refactorable.</span>
+<span class="sd">    Connection helpers distinguish single-bus injections from branch terminals</span>
+<span class="sd">    when mapping bus voltages to device voltage and current references.</span>
 
 <span class="sd">    :return: None.</span>
 <span class="sd">    """</span>
     <span class="n">BUS</span> <span class="o">=</span> <span class="s2">"bus"</span>
     <span class="n">FROM</span> <span class="o">=</span> <span class="s2">"from"</span>
     <span class="n">TO</span> <span class="o">=</span> <span class="s2">"to"</span></div>
-
-
-
-<div class="viewcode-block" id="EmtBusConnectedModelRecord">
-<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_bus_parent.EmtBusConnectedModelRecord">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">EmtBusConnectedModelRecord</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Store one materialized EMT model endpoint connected to one bus.</span>
-
-<span class="sd">    The bus EMT shell can be recreated when the required phase layout expands.</span>
-<span class="sd">    When that happens, the bus must reconnect every already-connected EMT model</span>
-<span class="sd">    using the correct side-specific helper. This light record stores the exact</span>
-<span class="sd">    metadata needed for that deterministic rebinding.</span>
-
-<span class="sd">    :param device: Owning device of the EMT model.</span>
-<span class="sd">    :param model: Materialized EMT model block.</span>
-<span class="sd">    :param side: Semantic side by which the model is attached to the bus.</span>
-<span class="sd">    :param device_tpe: Device type used to select the proper reconnect helper.</span>
-<span class="sd">    """</span>
-    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="s2">"_device"</span><span class="p">,</span>
-        <span class="s2">"_model"</span><span class="p">,</span>
-        <span class="s2">"_side"</span><span class="p">,</span>
-        <span class="s2">"_device_tpe"</span><span class="p">,</span>
-    <span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
-                 <span class="n">device</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
-                 <span class="n">model</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span>
-                 <span class="n">side</span><span class="p">:</span> <span class="n">EmtBusConnectionSide</span><span class="p">,</span>
-                 <span class="n">device_tpe</span><span class="p">:</span> <span class="n">DeviceType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Build one explicit bus-to-model EMT connection record.</span>
-
-<span class="sd">        :param device: Owning device of the EMT model.</span>
-<span class="sd">        :param model: Materialized EMT model block.</span>
-<span class="sd">        :param side: Semantic side by which the model is attached to the bus.</span>
-<span class="sd">        :param device_tpe: Device type used to select the proper reconnect helper.</span>
-<span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_device</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">device</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_model</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">model</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_side</span><span class="p">:</span> <span class="n">EmtBusConnectionSide</span> <span class="o">=</span> <span class="n">side</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_device_tpe</span><span class="p">:</span> <span class="n">DeviceType</span> <span class="o">=</span> <span class="n">device_tpe</span>
-
-<div class="viewcode-block" id="EmtBusConnectedModelRecord.get_device">
-<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_bus_parent.EmtBusConnectedModelRecord.get_device">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_device</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return the owner device associated to this bus endpoint.</span>
-
-<span class="sd">        :return: Owning EMT device.</span>
-<span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_device</span></div>
-
-
-<div class="viewcode-block" id="EmtBusConnectedModelRecord.get_model">
-<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_bus_parent.EmtBusConnectedModelRecord.get_model">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_model</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Block</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return the materialized EMT model block registered on the bus.</span>
-
-<span class="sd">        :return: EMT model block.</span>
-<span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model</span></div>
-
-
-<div class="viewcode-block" id="EmtBusConnectedModelRecord.set_model">
-<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_bus_parent.EmtBusConnectedModelRecord.set_model">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">set_model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="n">Block</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Replace the stored EMT model block for this bus endpoint.</span>
-
-<span class="sd">        Replacing the model is required when the device assigns a fresh EMT</span>
-<span class="sd">        template block and the bus registry must stop referencing the stale one.</span>
-
-<span class="sd">        :param model: New materialized EMT model block.</span>
-<span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_model</span> <span class="o">=</span> <span class="n">model</span></div>
-
-
-<div class="viewcode-block" id="EmtBusConnectedModelRecord.get_side">
-<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_bus_parent.EmtBusConnectedModelRecord.get_side">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_side</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EmtBusConnectionSide</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return the semantic bus side represented by this record.</span>
-
-<span class="sd">        :return: Bus connection side.</span>
-<span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_side</span></div>
-
-
-<div class="viewcode-block" id="EmtBusConnectedModelRecord.get_device_tpe">
-<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_bus_parent.EmtBusConnectedModelRecord.get_device_tpe">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_device_tpe</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DeviceType</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return the device type stored in this record.</span>
-
-<span class="sd">        :return: Device type.</span>
-<span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_device_tpe</span></div>
-</div>
-
 
 
 
@@ -250,7 +145,6 @@
         <span class="s1">'_rms_model'</span><span class="p">,</span>
         <span class="s1">'_emt_model'</span><span class="p">,</span>
         <span class="s1">'_pending_emt_devices'</span><span class="p">,</span>
-        <span class="s2">"_emt_models_connected"</span><span class="p">,</span>
         <span class="s2">"_grid_synchronized_emt_model"</span><span class="p">,</span>
     <span class="p">)</span>
 
@@ -298,7 +192,6 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_rms_model</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_emt_model</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_pending_emt_devices</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_emt_models_connected</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">EmtBusConnectedModelRecord</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_grid_synchronized_emt_model</span><span class="p">:</span> <span class="n">Block</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="DynamicBusDevice.set_var_factory">
@@ -418,130 +311,6 @@
 <span class="sd">        :return: Copy of the pending EMT device list.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_pending_emt_devices</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="DynamicBusDevice.add_or_replace_emt_model_connected">
-<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_bus_parent.DynamicBusDevice.add_or_replace_emt_model_connected">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">add_or_replace_emt_model_connected</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
-                                           <span class="n">device</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
-                                           <span class="n">emt_model</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span>
-                                           <span class="n">side</span><span class="p">:</span> <span class="n">EmtBusConnectionSide</span><span class="p">,</span>
-                                           <span class="n">device_tpe</span><span class="p">:</span> <span class="n">DeviceType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Add or replace one connected EMT endpoint in the bus-local registry.</span>
-
-<span class="sd">        The registry key is the pair ``(device, side)`` because one device can</span>
-<span class="sd">        only expose one endpoint per bus side. When the same device assigns a new</span>
-<span class="sd">        EMT model block, the existing record must be replaced instead of appended.</span>
-
-<span class="sd">        :param device: Owning device of the EMT model.</span>
-<span class="sd">        :param emt_model: EMT model block connected to this bus.</span>
-<span class="sd">        :param side: Semantic side of the connection relative to this bus.</span>
-<span class="sd">        :param device_tpe: Device type used for later reconnect dispatch.</span>
-<span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
-        <span class="n">record</span><span class="p">:</span> <span class="n">EmtBusConnectedModelRecord</span>
-        <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_models_connected</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">get_device</span><span class="p">()</span> <span class="ow">is</span> <span class="n">device</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">get_side</span><span class="p">()</span> <span class="o">==</span> <span class="n">side</span><span class="p">:</span>
-                    <span class="n">record</span><span class="o">.</span><span class="n">set_model</span><span class="p">(</span><span class="n">emt_model</span><span class="p">)</span>
-                    <span class="k">return</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="k">pass</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="k">pass</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">_emt_models_connected</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-            <span class="n">EmtBusConnectedModelRecord</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span>
-                                       <span class="n">model</span><span class="o">=</span><span class="n">emt_model</span><span class="p">,</span>
-                                       <span class="n">side</span><span class="o">=</span><span class="n">side</span><span class="p">,</span>
-                                       <span class="n">device_tpe</span><span class="o">=</span><span class="n">device_tpe</span><span class="p">)</span>
-        <span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="DynamicBusDevice.remove_emt_model_connected_for_device">
-<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_bus_parent.DynamicBusDevice.remove_emt_model_connected_for_device">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">remove_emt_model_connected_for_device</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
-                                              <span class="n">device</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
-                                              <span class="n">side</span><span class="p">:</span> <span class="n">EmtBusConnectionSide</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Remove connected EMT registry entries associated to one device.</span>
-
-<span class="sd">        Removing by device is the primary cleanup path because one device can</span>
-<span class="sd">        replace or clear its EMT model while still representing the same logical</span>
-<span class="sd">        bus endpoint.</span>
-
-<span class="sd">        :param device: Owning device whose entries must be removed.</span>
-<span class="sd">        :param side: Optional side filter when only one endpoint must be removed.</span>
-<span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
-        <span class="n">filtered_records</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">EmtBusConnectedModelRecord</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
-        <span class="n">record</span><span class="p">:</span> <span class="n">EmtBusConnectedModelRecord</span>
-        <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_models_connected</span><span class="p">:</span>
-            <span class="n">keep_record</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
-
-            <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">get_device</span><span class="p">()</span> <span class="ow">is</span> <span class="n">device</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">side</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="n">keep_record</span> <span class="o">=</span> <span class="kc">False</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">get_side</span><span class="p">()</span> <span class="o">==</span> <span class="n">side</span><span class="p">:</span>
-                        <span class="n">keep_record</span> <span class="o">=</span> <span class="kc">False</span>
-                    <span class="k">else</span><span class="p">:</span>
-                        <span class="n">keep_record</span> <span class="o">=</span> <span class="kc">True</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">keep_record</span> <span class="o">=</span> <span class="kc">True</span>
-
-            <span class="k">if</span> <span class="n">keep_record</span><span class="p">:</span>
-                <span class="n">filtered_records</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="k">pass</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">_emt_models_connected</span> <span class="o">=</span> <span class="n">filtered_records</span></div>
-
-
-<div class="viewcode-block" id="DynamicBusDevice.remove_emt_model_connected_for_model">
-<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_bus_parent.DynamicBusDevice.remove_emt_model_connected_for_model">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">remove_emt_model_connected_for_model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">emt_model</span><span class="p">:</span> <span class="n">Block</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Remove connected EMT registry entries associated to one concrete model block.</span>
-
-<span class="sd">        This cleanup path is useful when one stale block instance must be removed</span>
-<span class="sd">        explicitly regardless of which device currently owns it.</span>
-
-<span class="sd">        :param emt_model: Concrete EMT model block to remove.</span>
-<span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
-        <span class="n">filtered_records</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">EmtBusConnectedModelRecord</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
-        <span class="n">record</span><span class="p">:</span> <span class="n">EmtBusConnectedModelRecord</span>
-        <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emt_models_connected</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">get_model</span><span class="p">()</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">emt_model</span><span class="p">:</span>
-                <span class="n">filtered_records</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="k">pass</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">_emt_models_connected</span> <span class="o">=</span> <span class="n">filtered_records</span></div>
-
-
-<div class="viewcode-block" id="DynamicBusDevice.get_emt_models_connected">
-<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_bus_parent.DynamicBusDevice.get_emt_models_connected">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_emt_models_connected</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">EmtBusConnectedModelRecord</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return the connected EMT endpoint registry for this bus.</span>
-
-<span class="sd">        :return: Copy of the connected EMT endpoint list.</span>
-<span class="sd">        """</span>
-        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_emt_models_connected</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="DynamicBusDevice.clear_emt_models_connected">
-<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_bus_parent.DynamicBusDevice.clear_emt_models_connected">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">clear_emt_models_connected</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Clear the connected EMT endpoint registry for this bus.</span>
-
-<span class="sd">        :return: None.</span>
-<span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_emt_models_connected</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span></div>
 </div>
 
 </pre></div>

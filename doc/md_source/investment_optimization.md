@@ -23,6 +23,105 @@ the curse of dimensionality. The methodology we have adopted here consists of:
 
 ![](figures/settings-ml.png)
 
+---
+
+## 0. Zero-to-Hero Guide: Investment Optimization in VeraGrid
+
+This guide bridges expansion-planning theory and VeraGrid's black-box multi-objective optimization framework for selecting and timing grid reinforcements.
+
+### 0.1 Academic & Physical Foundations
+
+#### Level 1 — Intuition: Why Grid Expansion Uses Black-Box & Surrogate Search
+Transmission and generation expansion planning must jointly minimize capital expenditure ($\text{CAPEX}$), operating cost ($\text{OPEX}$), and technical violations (branch overloads, voltage deviations, losses, and unserved energy). Writing this directly over 8,760 hourly time steps with discrete build decisions yields a massive Mixed-Integer Nonlinear Program (MINLP) that is intractable for exact solvers. VeraGrid resolves this by treating each candidate portfolio $x$ as a black-box simulation call and exploring the trade-off surface (Pareto front) via evolutionary, surrogate, or CBA-ranking search.
+
+#### Level 2 — Mathematical Formulation
+Let $x = [x_1, x_2, \dots, x_n]$ denote the decision vector over $n$ candidate investment groups—either binary inclusion ($x \in \mathbb{Z}_2^n$) for snapshot studies or integer entry-year indices ($x_i \in \{0, 1, \dots, N\}$) for multi-year planning. Depending on the selected problem, VeraGrid evaluates either a scalarized techno-economic objective or a multi-objective vector separating investment costs from technical penalties:
+
+$$
+f_1(x) = \sum_i \left(\text{CAPEX}(x)_i + \text{OPEX}(x)_i\right), \qquad f_2(x) = \sum_{br} C_l(x)_{br} + \sum_{br} C_o(x)_{br} + \sum_{b} C_{vm}(x)_b + \sum_{b} C_{va}(x)_b
+$$
+
+where branch overloads ($\text{loading} > 1$) and bus voltage limit violations are penalized as:
+
+$$
+\sum C_o(x)_{br} = \sum_{\text{loading} > 1} P_o \cdot \text{loading}, \qquad C_{vm}(x) = P_{vm} \cdot \left( \max(V_m - V_m^{\max}, 0) + \max(V_m^{\min} - V_m, 0) \right)
+$$
+
+#### Level 3 — VeraGrid Implementation & Solver Options
+VeraGrid cleanly separates **what is evaluated** (`BlackBoxProblemTemplate` subclasses) from **how the search proceeds**:
+- **Problem Definitions**:
+  - `PowerFlowInvestmentProblem`: Binary $x_i \in \{0, 1\}$; runs `PowerFlowDriver` and returns 6 metrics (`losses score`, `overload score`, `voltage module_score`, `voltage angle score`, `CAPEX`, `OPEX`).
+  - `TimeSeriesPowerFlowInvestmentProblem`: Entry-year $x_i \in \{0, \dots, N\}$; runs `PowerFlowTimeSeriesDriver` over `time_indices`.
+  - `AdequacyInvestmentProblem`: Entry-year $x_i$; runs Monte Carlo reliability or `greedy_dispatch2` and returns `LOLE`, `CAPEX`, `Unitary electricity cost`, `Curtailment` (plus optional `Firm capacity penalty` when `use_firm_capacity_penalty=True`).
+  - `TimeSeriesLinearOptimalPowerFlowInvestmentProblem`: Entry-year $x_i$; runs `OptimalPowerFlowTimeSeriesDriver` (`SolverType.LINEAR_OPF`) and returns `Average nodal price`, `CAPEX`, `OPEX`, `Load shedding`, `Generation shedding`, `Fuel usage` (or a `1e12` penalty vector on non-convergence).
+- **Search Methods**:
+  - `NSGA_3`: Reference-direction evolutionary algorithm that actively maps the full multi-objective Pareto front (recommended default; tuned with `pop_size` $\approx n_{\text{vars}}/5$, binary uniform sampling, `crossover_prob=0.8`, `mutation_probability=0.5`, `eta=30`).
+  - `MVRSM`: Mixed-Variable ReLU-based Surrogate Modelling for expensive evaluations; runs initial random evaluations (e.g., $1.5 \times n_{\text{vars}}$), normalizes objectives via $y_{\text{norm}} = (y - y_{\min}) / (y_{\max} - y_{\min})$, and updates the surrogate iteratively.
+  - `TOOT_PINT_CBA`: Deterministic ENTSO-e-style Cost-Benefit Analysis ranking sequence comparing **Reference** (lower bound), **PINT** (one project added to reference), and **TOOT** (one project removed from full target) evaluations, followed by cumulative build-out.
+- **Driver & Results**: `InvestmentsEvaluationDriver` executes the search under `InvestmentsEvaluationOptions(max_eval=...)` and stores `x`, `f`, `f_best`, `x_names`, `f_names`, and `sorting_indices` in `InvestmentsEvaluationResults`. For `AdequacyInvestmentProblem`, setting `use_firm_capacity_penalty=True` adds a fifth objective penalizing portfolios below `minimum_firm_share`.
+
+#### Level 4 — Interpretation & Common Pitfalls
+- **Low-Regret vs. High-Regret Candidates**: Investments appearing frequently across the Pareto front are robust ("low regret"), whereas candidates appearing rarely are sensitive to specific cost/technical trade-offs ("high regret").
+- **Scale Imbalance**: Unnormalized `CAPEX` ($\sim 10^4$) can dominate technical scores ($\sim 10^{-1}$) in scalarized formulations; multi-objective `NSGA_3` avoids arbitrary weighting by preserving the Pareto front directly.
+- **Penalty Saturation**: In `TimeSeriesLinearOptimalPowerFlowInvestmentProblem`, any non-convergent time step triggers a `1e12` penalty vector, so ensure base-case feasibility before launching large searches.
+
+---
+
+### 0.2 Step-by-Step Practical Guide
+
+#### Step 1 — Required Inputs Checklist
+1. **Grid with Investment Groups**: A `MultiCircuit` model containing candidate investments grouped into investment groups with `CAPEX`, `OPEX`, and technical ratings (`Cost`, `Vm_cost`, `angle_cost` where applicable).
+2. **Time-Series Profiles**: Hourly or sampled profiles for time-series power flow, linear OPF, or adequacy problems.
+3. **Evaluation Budget**: A `max_eval` budget appropriate to the number of investment groups and single-evaluation runtime.
+
+#### Step 2 — Path A: GUI Workflow
+1. **Declare Candidates**: Add candidate lines, transformers, generators, or batteries to investment groups in your `MultiCircuit` grid.
+2. **Configure Investments Settings**: Open the Investments settings panel (shown above) to choose the problem type, search method (`NSGA_3`, `MVRSM`, or `TOOT_PINT_CBA`), and `max_eval`.
+3. **Run & Inspect**: Launch the Investments Evaluation, review the Pareto scatter plot (`CAPEX` vs. technical/adequacy objectives), and inspect candidate selection frequencies across Pareto-optimal portfolios.
+
+#### Step 3 — Path B: Python API Snippet
+```python
+import VeraGridEngine as gce
+
+# 1. Load a grid with candidate investment groups declared
+grid = gce.open_file("my_grid.veragrid")
+
+# 2. Define the evaluation problem (e.g., AdequacyInvestmentProblem)
+problem = gce.AdequacyInvestmentProblem(
+    grid=grid,
+    n_monte_carlo_sim=100,
+    use_monte_carlo=True,
+    save_file=False,
+)
+
+# 3. Configure evaluation budget and run InvestmentsEvaluationDriver
+options = gce.InvestmentsEvaluationOptions(max_eval=200)
+drv = gce.InvestmentsEvaluationDriver(
+    grid=grid,
+    options=options,
+    problem=problem,
+)
+drv.run()
+
+# 4. Export Pareto-optimal and all evaluated portfolios
+df_pareto = drv.results.mdl(
+    result_type=gce.ResultTypes.InvestmentsParetoReportResults
+).to_df()
+df_all = drv.results.mdl(
+    result_type=gce.ResultTypes.InvestmentsReportResults
+).to_df()
+print(df_pareto.head())
+```
+
+#### Step 4 — Result Interpretation & Diagnostics
+| Observation | Likely Cause | Recommended Action |
+| :--- | :--- | :--- |
+| **Sparse or clustered Pareto front** | Too few evaluations or `MVRSM` stuck near random seed | Switch to `NSGA_3` and increase `max_eval`. |
+| **All `f` entries equal `1e12`** | `TimeSeriesLinearOptimalPowerFlowInvestmentProblem` failed to converge | Test `OptimalPowerFlowTimeSeriesDriver` with `SolverType.LINEAR_OPF` on the base grid first. |
+| **Zero investments selected in every run** | `CAPEX` dominates technical penalties in scalarized mode | Use multi-objective `NSGA_3` or check branch `Cost` / bus `Vm_cost` penalty weights. |
+| **Objective names change between runs** | Objective labels come from `problem.get_objectives_names()` | Match post-processing columns to the active `BlackBoxProblemTemplate` subclass. |
+
+---
 
 ## Registered Result Properties
 

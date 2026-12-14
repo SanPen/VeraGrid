@@ -676,24 +676,11 @@ def get_impedances(VH_bus: float, VL_bus: float, Sn: float, HV: float, LV: float
 
         z_series = (z_series_hv / z_base_hv_sys) + (z_series_lv / z_base_lv_sys)
 
-        # Shunt impedance (leakage) ------------------------------------------------------------------------------------
-        if Pfe > 0.0 and I0 > 0.0:
-
-            rm = Sbase / (Pfe / 1000.0)
-            zm = (100.0 * Sbase) / (I0 * Sn)
-
-            if zm < rm:  # only with this is possible to perform xm, otherwise we get div0 or sqrt(neg)
-                xm = sqrt((-zm ** 2 * rm ** 2) / (zm ** 2 - rm ** 2))
-            else:
-                xm = 0.0
-        else:
-            rm = 0.0
-            xm = 0.0
-
-        g = 1.0 / rm if rm > 0.0 else 0.0
-        b = 1.0 / xm if xm > 0.0 else 0.0
-
-        # observe that we don't need to convert y_shunt to the system base since it is already
+        # The core losses define the parallel conductance; the no-load current
+        # defines the magnitude. Keep a purely reactive or purely resistive core.
+        g: float = Pfe / (1000.0 * Sbase) if Pfe > 0.0 else 0.0
+        magnitude: float = I0 * Sn / (100.0 * Sbase) if I0 > 0.0 else 0.0
+        b: float = float(sqrt(max(0.0, magnitude * magnitude - g * g)))
         y_shunt = g - 1j * b
 
     else:
@@ -706,47 +693,29 @@ def get_impedances(VH_bus: float, VL_bus: float, Sn: float, HV: float, LV: float
 
 def reverse_transformer_short_circuit_study(R: float, X: float, G: float, B: float, rate: float,
                                             Sbase: float) -> Tuple[float, float, float, float, float]:
+    """Recover test-certificate data from system-base impedance and admittance.
+
+    :param R: Series resistance on the system power base.
+    :param X: Series reactance on the system power base.
+    :param G: Parallel core-loss conductance on the system power base.
+    :param B: Parallel magnetising susceptance on the system power base.
+    :param rate: Transformer rated power in MVA.
+    :param Sbase: System base power in MVA.
+    :return: Iron losses, copper losses, short-circuit voltage, no-load current
+        and rated MVA, in the same units as the forward conversion.
     """
-    Get the short circuit study values from the impedance values
-    :param R:
-    :param X:
-    :param G:
-    :param B:
-    :param rate:
-    :param Sbase: base power in MVA (100 MVA)
-    :return:
-    """
-    """
-    
-    :param transformer_obj: Transformer2W
-    :param Sbase: 
-    :return: Pfe, Pcu, Vsc, I0, Sn
-    """
-
-    # Change the impedances to the system base
-    base_change = Sbase / (rate + 1e-9)
-
-    R = R / base_change
-    X = X / base_change
-    G = G / base_change
-    B = B / base_change
-    Sn = rate
-
-    zsc = sqrt(R * R + X * X)
-    Vsc = 100.0 * zsc
-    Pcu = R * Sn * 1000.0
-
-    if abs(G) > 0.0 and abs(B) > 0.0:
-        zl = 1.0 / complex(G, B)
-        rfe = zl.real
-        xm = zl.imag
-
-        Pfe = 1000.0 * Sn / rfe
-
-        k = 1 / (rfe * rfe) + 1 / (xm * xm)
-        I0 = 100.0 * sqrt(k)
+    if rate > 0.0 and Sbase > 0.0:
+        base_change: float = Sbase / rate
+        resistance: float = R / base_change
+        reactance: float = X / base_change
+        # Admittance has the reciprocal base conversion of impedance. G and B
+        # are parallel branches, not components of a series core impedance.
+        conductance: float = G * base_change
+        susceptance: float = B * base_change
+        iron_losses: float = conductance * rate * 1000.0
+        copper_losses: float = resistance * rate * 1000.0
+        short_circuit_voltage: float = float(100.0 * sqrt(resistance ** 2 + reactance ** 2))
+        no_load_current: float = float(100.0 * sqrt(conductance ** 2 + susceptance ** 2))
+        return iron_losses, copper_losses, short_circuit_voltage, no_load_current, rate
     else:
-        Pfe = 0
-        I0 = 0
-
-    return Pfe, Pcu, Vsc, I0, Sn
+        return 0.0, 0.0, 0.0, 0.0, rate

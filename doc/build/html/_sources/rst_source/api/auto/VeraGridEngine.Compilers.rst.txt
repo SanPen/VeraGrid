@@ -36,6 +36,14 @@ VeraGridEngine.Compilers.circuit\_to\_pgm module
    :show-inheritance:
    :undoc-members:
 
+VeraGridEngine.Compilers.update\_data module
+--------------------------------------------
+
+.. automodule:: VeraGridEngine.Compilers.update_data
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 Module contents
 ---------------
 

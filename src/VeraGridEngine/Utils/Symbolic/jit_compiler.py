@@ -35,26 +35,32 @@ computation requirements of Electromagnetic Transient (EMT) simulations.
 
 # Import libraries for utils
 import ast
+import itertools
+import sys
 import numpy as np
 from abc import ABC, abstractmethod
 from enum import Enum
 from numba import njit, types
 from numba.core.typing.templates import Signature
-from typing import Dict, List, Callable, Tuple, Set
+from typing import Any, Dict, List, Callable, Tuple, Set
 import os
 from pathlib import Path
 import importlib.util
 import hashlib
+import json
+import re
 import scipy.sparse as sp
 from collections import defaultdict, ChainMap
 
 #RMS
-from VeraGridEngine.Utils.Symbolic.symbolic import _precedence, expression2numba, get_expression_vars, event_parameter_assignments
+from VeraGridEngine.Utils.Symbolic.symbolic import (precedence, expression2numba, get_expression_vars,
+                                                    event_parameter_assignments)
 from VeraGridEngine.enumerations import DynamicIntegrationMethod
 #Totally integrated
 from VeraGridEngine.Utils.Symbolic.symbolic import Expr, BinOp, UnOp, Func, Func2, Var, Const
-from VeraGridEngine.Utils.Symbolic.symbolic import _binary_function_to_python, _binary_function_to_ad_python
+from VeraGridEngine.Utils.Symbolic.symbolic import binary_function_to_python, binary_function_to_ad_python
 from VeraGridEngine.basic_structures import Vec
+from VeraGridEngine.Utils.Symbolic.blocks_cache import BlockStringCache
 
 
 class GeneratedKernelCacheEntry:
@@ -117,11 +123,11 @@ def _get_cse_sort_key(entry: Tuple[str, str]) -> int:
     return int(entry[1][2:])
 
 
-def _get_triplet_sort_key(triplet: Tuple[int, int, Expr]) -> Tuple[int, int]:
+def _get_triplet_sort_key(triplet: Tuple[int, int, Expr | List[str]]) -> Tuple[int, int]:
     """
     Return the deterministic column-row ordering of one sparse Jacobian triplet.
 
-    :param triplet: Sparse Jacobian triplet ``(col, row, expr)``.
+    :param triplet: Sparse Jacobian triplet containing an expression or rendered source.
     :return: Sorting key ``(col, row)``.
     """
     return triplet[0], triplet[1]
@@ -163,7 +169,7 @@ def _collect_related_wrt_uids(var: Var,
         pass
 
 
-def _collect_candidate_wrt_uids(eq: Expr, wrt_map: Dict[int, Tuple[int, Var]]) -> Set[int]:
+def collect_candidate_wrt_uids(eq: Expr, wrt_map: Dict[int, Tuple[int, Var]]) -> Set[int]:
     """
     Return the differentiated variable UIDs that appear in one equation.
 
@@ -237,7 +243,7 @@ class EmptyVecSparseJacobianEvaluator:
         self._n_rows: int = n_rows
         self._n_cols: int = n_cols
 
-    def __call__(self, vrs: Vec, diff: Vec, vprms: Vec, cprms: Vec, h: float) -> np.ndarray:
+    def __call__(self, vrs: Vec, diff: Vec, vprms: Vec, cprms: Vec, h: float, glob_time: float = 0.0) -> np.ndarray:
         n_inst: int = vrs.shape[1]
         return np.zeros((0, n_inst), dtype=np.float64)
 
@@ -274,10 +280,10 @@ class SparseJacobianEvaluatorVecWrapper:
         self._indices: np.ndarray = indices
         self._indptr: np.ndarray = indptr
 
-    def __call__(self, vrs: Vec, diff: Vec, vprms: Vec, cprms: Vec, h: float) -> np.ndarray:
+    def __call__(self, vrs: Vec, diff: Vec, vprms: Vec, cprms: Vec, h: float, glob_time: float = 0.0) -> np.ndarray:
         n_inst: int = vrs.shape[1]
         data_out: np.ndarray = np.zeros((self._nnz, n_inst), dtype=np.float64)
-        self._filler_fn(vrs, diff, vprms, cprms, h, data_out)
+        self._filler_fn(vrs, diff, vprms, cprms, h, glob_time, data_out)
         return data_out
 
     def get_sparsity(self) -> Tuple[np.ndarray, np.ndarray, int, int]:
@@ -430,7 +436,7 @@ def _build_equation_compiler_residual_cache_key(equations: List[Expr],
 
     while equation_index < len(equations):
         expr_fingerprints.append(
-            _fingerprint_codegen_expr(
+            fingerprint_codegen_expr(
                 equations[equation_index],
                 var_map,
                 param_map,
@@ -488,7 +494,7 @@ def _build_equation_compiler_ad_cache_key(equations: List[Expr],
 
     while equation_index < len(equations):
         expr_fingerprints.append(
-            _fingerprint_codegen_expr(
+            fingerprint_codegen_expr(
                 equations[equation_index],
                 var_map,
                 param_map,
@@ -553,7 +559,7 @@ def _build_equation_compiler_matrix_cache_key(template_eq: Expr,
         str(len(var_map)),
         str(len(param_map)),
         ",".join(sorted_col_items),
-        _fingerprint_codegen_expr(template_eq, var_map, param_map, method_name, col_map),
+        fingerprint_codegen_expr(template_eq, var_map, param_map, method_name, col_map),
     ])
     return _build_codegen_cache_key(payload)
 
@@ -563,7 +569,7 @@ class GeneratedKernelCache:
     In-process cache for generated eager kernels keyed by structural signature.
     """
 
-    __slots__ = ["_residual_cache", "_ad_cache", "_matrix_cache"]
+    __slots__ = ["_residual_cache", "_ad_cache", "_matrix_cache", "_class_cache"]
 
     def __init__(self) -> None:
         """
@@ -575,6 +581,7 @@ class GeneratedKernelCache:
         self._residual_cache: Dict[str, GeneratedKernelCacheEntry] = dict()
         self._ad_cache: Dict[str, GeneratedKernelCacheEntry] = dict()
         self._matrix_cache: Dict[str, GeneratedKernelCacheEntry] = dict()
+        self._class_cache: Dict[str, GeneratedKernelCacheEntry] = dict()
 
     def get_entry(self, cache_kind: str, cache_key: str) -> GeneratedKernelCacheEntry | None:
         """
@@ -593,6 +600,8 @@ class GeneratedKernelCache:
             return self._ad_cache.get(cache_key, None)
         elif cache_kind == "matrix":
             return self._matrix_cache.get(cache_key, None)
+        elif cache_kind == "class":
+            return self._class_cache.get(cache_key, None)
         else:
             raise ValueError(f"Unknown generated-kernel cache kind: {cache_kind}")
 
@@ -615,6 +624,8 @@ class GeneratedKernelCache:
             self._ad_cache[cache_key] = entry
         elif cache_kind == "matrix":
             self._matrix_cache[cache_key] = entry
+        elif cache_kind == "class":
+            self._class_cache[cache_key] = entry
         else:
             raise ValueError(f"Unknown generated-kernel cache kind: {cache_kind}")
 
@@ -643,15 +654,45 @@ def _stable_digest(payload: str, length: int | None = None) -> str:
     digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
     return digest if length is None else digest[:length]
 
-def _compile_to_file(full_source: str, func_name: str) -> Callable:
+def compile_to_file(full_source: str, func_name: str, use_numba: bool = False) -> Callable:
     """
-    Writes source code to a file in __pycache_jit__ and imports it.
-    This allows Numba's cache=True to work.
-    """
-    import sys
+    Write generated source to ``__pycache_jit__`` once and import it, so Numba's ``cache=True`` works.
 
-    header = "import numpy as np\nimport math\nfrom numpy import nan\nfrom VeraGridEngine.Utils.Symbolic.symbolic import heaviside_num as _heaviside\n\n"
-    full_content = header + full_source
+    Callers often name a kernel after the random UID of the device class it serves
+    (``j22_<uid>``). That name changes on every build although the code does not, and
+    the file name, its hash and Numba's cache all follow the name. The UID is therefore
+    removed from the function name first: identical code maps to one file and one
+    compiled kernel, across equivalence classes and across processes.
+
+    :param full_source: Source of one function definition named ``func_name``.
+    :param func_name: Requested function name; runs of 20 or more digits (UIDs) are dropped.
+    :param use_numba: Whether to decorate the function with ``@njit(cache=True)``.
+    :return: The imported function.
+    """
+    # Keep only the kernel kind (j22, rhs_algeb, ...) in the name; the content hash
+    # below distinguishes different kernels of the same kind.
+    kernel_name: str = re.sub(r"_?[0-9]{20,}", "", func_name)
+    if kernel_name == "":
+        kernel_name = "kernel"
+    else:
+        pass
+    if kernel_name != func_name:
+        full_source = full_source.replace(f"def {func_name}(", f"def {kernel_name}(", 1)
+    else:
+        pass
+    numba_import: str = "from numba import njit\n" if use_numba else ""
+    header = (
+        "import numpy as np\n"
+        "import math\n"
+        "from numpy import nan\n"
+        f"{numba_import}"
+        "from VeraGridEngine.Utils.Symbolic.symbolic import heaviside_num as _heaviside\n\n"
+    )
+    if use_numba:
+        decorated_source: str = f"@njit(cache=True)\n{full_source}"
+    else:
+        decorated_source = full_source
+    full_content = header + decorated_source
 
     repo_root = Path(__file__).resolve().parents[4]
     cache_dir = os.environ.get(
@@ -663,10 +704,10 @@ def _compile_to_file(full_source: str, func_name: str) -> Callable:
     if cache_dir not in sys.path:
         sys.path.append(cache_dir)
 
-    content_hash = _stable_digest(full_content, length=16)
-    mod_name = f"{func_name}_{content_hash}"
-    filename = f"{mod_name}.py"
-    filepath = os.path.join(cache_dir, filename)
+    content_hash: str = _stable_digest(full_content, length=16)
+    mod_name: str = f"{kernel_name}_{content_hash}"
+    filename: str = f"{mod_name}.py"
+    filepath: str = os.path.join(cache_dir, filename)
 
     if not os.path.exists(filepath):
         # Write a private temporary file and rename it, so a concurrent process sharing the cache
@@ -683,15 +724,16 @@ def _compile_to_file(full_source: str, func_name: str) -> Callable:
             else:
                 raise
 
+    # Identical kernels requested again in this process reuse the module already imported.
     if mod_name in sys.modules:
-        return sys.modules[mod_name].__dict__[func_name]
+        return sys.modules[mod_name].__dict__[kernel_name]
 
     spec = importlib.util.spec_from_file_location(mod_name, filepath)
     module = importlib.util.module_from_spec(spec)
     sys.modules[mod_name] = module
     spec.loader.exec_module(module)
 
-    return module.__dict__[func_name]
+    return module.__dict__[kernel_name]
 
 
 def _build_codegen_cache_key(payload: str) -> str:
@@ -773,25 +815,30 @@ def _fingerprint_codegen_var(node: Var,
         return f"N:{node.name}"
 
 
-class _StructuralExpressionContext:
+class StructuralExpressionContext:
     """
     Bind structural variable occurrences during one expression fingerprint walk.
 
-    Runtime slots follow first occurrence, whereas parameter tokens retain
-    concrete identity because grouped kernels read a shared parameter vector.
-    This context is discarded after its ordered runtime variables are returned.
+    Runtime slots follow first occurrence. Parameter tokens retain concrete
+    identity because grouped equation kernels read a shared parameter vector,
+    unless parameters are slotted too: device-class kernels gather each
+    instance's parameters, so namesake devices with different parameter
+    entries share one signature. One context may span several expressions
+    (the equations of one device), keeping its slots consistent across them.
     """
 
     __slots__: Tuple[str, ...] = (
         "runtime_uids", "parameter_uids", "runtime_slots", "parameter_slots", "runtime_variables",
+        "slot_parameters", "parameter_variables",
     )
 
-    def __init__(self, runtime_uids: Set[int], parameter_uids: Set[int]) -> None:
+    def __init__(self, runtime_uids: Set[int], parameter_uids: Set[int], slot_parameters: bool = False) -> None:
         """
         Initialize expression-local binding lookups without copying the model.
 
         :param runtime_uids: UIDs belonging to the runtime state/algebraic vector.
         :param parameter_uids: UIDs belonging to the shared parameter vector.
+        :param slot_parameters: Whether parameters become first-occurrence slots like runtime variables.
         :return: None.
         """
         # Borrow the classification sets only for this traversal. The number of
@@ -801,6 +848,8 @@ class _StructuralExpressionContext:
         self.runtime_slots: Dict[int, str] = dict()
         self.parameter_slots: Dict[int, str] = dict()
         self.runtime_variables: List[Var] = list()
+        self.slot_parameters: bool = slot_parameters
+        self.parameter_variables: List[Var] = list()
 
     def fingerprint_variable(self, node: Var) -> str:
         """
@@ -825,9 +874,14 @@ class _StructuralExpressionContext:
         elif target_uid in self.parameter_uids:
             parameter_slot: str | None = self.parameter_slots.get(target_uid, None)
             if parameter_slot is None:
-                # Keep the original first-name-per-UID policy. Different global
-                # parameter entries must not normalize into a runtime placeholder.
-                parameter_slot = f"__PARAM_{node.name}_{target_uid}__"
+                if self.slot_parameters:
+                    # Gathered per instance: the slot is positional, the identity lives in the gather table.
+                    parameter_slot = f"__PSLOT_{len(self.parameter_slots)}__"
+                    self.parameter_variables.append(node)
+                else:
+                    # Keep the original first-name-per-UID policy. Different global
+                    # parameter entries must not normalize into a runtime placeholder.
+                    parameter_slot = f"__PARAM_{node.name}_{target_uid}__"
                 self.parameter_slots[target_uid] = parameter_slot
             else:
                 pass
@@ -838,13 +892,13 @@ class _StructuralExpressionContext:
             )
 
 
-def _fingerprint_codegen_expr(node: Expr,
+def fingerprint_codegen_expr(node: Expr,
                               var_map: Dict[int, int],
                               param_map: Dict[int, int],
                               method_name: str,
                               col_map: Dict[int, int] | None = None,
                               diff_var_map: Dict[int, int] | None = None,
-                              structural_context: _StructuralExpressionContext | None = None) -> str:
+                              structural_context: StructuralExpressionContext | None = None) -> str:
     """
     Return a stable code-generation fingerprint for one symbolic expression.
 
@@ -878,9 +932,9 @@ def _fingerprint_codegen_expr(node: Expr,
     elif isinstance(node, BinOp):
         # Visit operands before sorting their tokens: runtime gather columns must
         # stay in source occurrence order for the corresponding compiled template.
-        left_fp: str = _fingerprint_codegen_expr(
+        left_fp: str = fingerprint_codegen_expr(
             node.left, var_map, param_map, method_name, col_map, diff_var_map, structural_context)
-        right_fp: str = _fingerprint_codegen_expr(
+        right_fp: str = fingerprint_codegen_expr(
             node.right, var_map, param_map, method_name, col_map, diff_var_map, structural_context)
 
         if node.op in ['+', '*'] and left_fp > right_fp:
@@ -890,17 +944,17 @@ def _fingerprint_codegen_expr(node: Expr,
 
         return f"B[{node.op}|{left_fp}|{right_fp}]"
     elif isinstance(node, UnOp):
-        operand_fp: str = _fingerprint_codegen_expr(
+        operand_fp: str = fingerprint_codegen_expr(
             node.operand, var_map, param_map, method_name, col_map, diff_var_map, structural_context)
         return f"U[{node.op}|{operand_fp}]"
     elif isinstance(node, Func):
-        arg_fp: str = _fingerprint_codegen_expr(
+        arg_fp: str = fingerprint_codegen_expr(
             node.arg, var_map, param_map, method_name, col_map, diff_var_map, structural_context)
         return f"F[{node.op}|{arg_fp}]"
     elif isinstance(node, Func2):
-        first_fp: str = _fingerprint_codegen_expr(
+        first_fp: str = fingerprint_codegen_expr(
             node.arg1, var_map, param_map, method_name, col_map, diff_var_map, structural_context)
-        second_fp: str = _fingerprint_codegen_expr(
+        second_fp: str = fingerprint_codegen_expr(
             node.arg2, var_map, param_map, method_name, col_map, diff_var_map, structural_context)
         # Bindings and argument order are part of both residual and AD cache identity.
         return f"F2[{node.name}|{first_fp}|{second_fp}]"
@@ -945,7 +999,7 @@ def _build_residual_codegen_cache_key(equations: List[Expr],
     equation_index: int = 0
 
     while equation_index < len(equations):
-        expr_fingerprints.append(_fingerprint_codegen_expr(
+        expr_fingerprints.append(fingerprint_codegen_expr(
             equations[equation_index], var_map, param_map, method_name, None, diff_var_map))
         equation_index += 1
 
@@ -1001,7 +1055,7 @@ def _build_ad_codegen_cache_key(equations: List[Expr],
     equation_index: int = 0
 
     while equation_index < len(equations):
-        expr_fingerprints.append(_fingerprint_codegen_expr(
+        expr_fingerprints.append(fingerprint_codegen_expr(
             equations[equation_index], var_map, param_map, method_name, None, diff_var_map))
         equation_index += 1
 
@@ -1052,7 +1106,7 @@ def _build_matrix_codegen_cache_key(template_eq: Expr,
     :return: Deterministic cache key.
     :rtype: str
     """
-    expr_fingerprint: str = _fingerprint_codegen_expr(template_eq, var_map, param_map, method_name, col_map)
+    expr_fingerprint: str = fingerprint_codegen_expr(template_eq, var_map, param_map, method_name, col_map)
     sorted_col_items: List[str] = list()
     col_index: int
 
@@ -1130,6 +1184,34 @@ class ContinuousMethod(DiscretizationMethod):
 # ==============================================================================
 # 2. CSE (Common Subexpression Elimination) Analyzer (large systems)
 # ==============================================================================
+def collect_batch_binding_names(compiler_names_dict: Dict[int, str],
+                                reserved_names: Tuple[str, ...] = ()) -> Set[str] | None:
+    """Every Python name read by the bindings of one compiled batch, plus the reserved names.
+
+    Computed once per batch and passed to SubexpressionAnalyzer.emit_ordered_assignments, so the bindings are not
+    parsed again for every equation of the batch.
+
+    :param compiler_names_dict: Variable UID to slot or scalar alias binding of the batch.
+    :param reserved_names: Generated function arguments and other reserved locals.
+    :return: The names, or None when a binding is not a Python expression (inline emission required).
+    """
+    names: Set[str] = set(reserved_names)
+    binding: str
+    parsed_binding: ast.expr
+    binding_node: ast.AST
+    for binding in compiler_names_dict.values():
+        try:
+            parsed_binding = ast.parse(binding, mode="eval").body
+        except SyntaxError:
+            return None
+        for binding_node in ast.walk(parsed_binding):
+            if isinstance(binding_node, ast.Name):
+                names.add(binding_node.id)
+            else:
+                pass
+    return names
+
+
 class SubexpressionAnalyzer:
     """
     Find and catalog subexpressions that appear multiple times.
@@ -1174,6 +1256,9 @@ class SubexpressionAnalyzer:
         # hash would follow the random variable uids, change the generated source in every process
         # and defeat the content-addressed numba disk cache.
         candidates.sort(key=_get_cse_candidate_benefit, reverse=True)
+        # A subexpression is strictly simpler than any expression containing it, so numbering by complexity
+        # (stable on benefit) defines every nested temporary before the temporaries that read it.
+        candidates.sort(key=self._get_candidate_complexity)
         temp_vars: Dict[str, str] = dict()
         for i, (_, expr_hash) in enumerate(candidates):
             temp_vars[expr_hash] = f"_t{i}"
@@ -1182,7 +1267,8 @@ class SubexpressionAnalyzer:
     def emit_ordered_assignments(self,
                                  equation: Expr,
                                  compiler_names_dict: Dict[int, str],
-                                 reserved_names: Tuple[str, ...] = ()) -> Tuple[List[str], Dict[int, str]]:
+                                 reserved_names: Tuple[str, ...] = (),
+                                 binding_names: Set[str] | None = None) -> Tuple[List[str], Dict[int, str]]:
         """Emit one pure scalar expression as ordered, reusable assignments.
 
         This path follows node identity in postorder, then reuses only identical
@@ -1194,6 +1280,9 @@ class SubexpressionAnalyzer:
         :param equation: Existing expression graph, including cloned subexpressions.
         :param compiler_names_dict: Variable UID to slot or scalar alias binding.
         :param reserved_names: All generated function arguments and other reserved locals.
+        :param binding_names: Names of the batch computed once by
+            collect_batch_binding_names(compiler_names_dict, reserved_names); it is copied, never modified.
+            None computes them here.
         :return: Indented assignments and node identity to scalar temporary lookup;
             both are empty when the original inline path is required.
         """
@@ -1202,24 +1291,20 @@ class SubexpressionAnalyzer:
         self.visited_traversal.clear()
         pending: List[Tuple[Expr, bool]] = list(((equation, False),))
         ordered: List[Expr] = list()
-        binding_names: Set[str] = set(reserved_names)
         node: Expr
         ready: bool
         binding: str | None
         parsed_binding: ast.expr
-        binding_node: ast.AST
         # Aliases are declared for the complete compiled batch before any root.
         # A temporary must not overwrite a name read only by a later equation.
-        for binding in compiler_names_dict.values():
-            try:
-                parsed_binding = ast.parse(binding, mode="eval").body
-            except SyntaxError:
-                return list(), dict()
-            for binding_node in ast.walk(parsed_binding):
-                if isinstance(binding_node, ast.Name):
-                    binding_names.add(binding_node.id)
-                else:
-                    pass
+        if binding_names is None:
+            binding_names = collect_batch_binding_names(compiler_names_dict, reserved_names)
+        else:
+            binding_names = set(binding_names)
+        if binding_names is None:
+            return list(), dict()
+        else:
+            pass
         while pending:
             node, ready = pending.pop()
             if ready:
@@ -1300,6 +1385,15 @@ class SubexpressionAnalyzer:
                 pass
             expression_names[id(node)] = temporary
         return assignments[:assignment_count], expression_names
+
+    def _get_candidate_complexity(self, candidate: Tuple[int, str]) -> int:
+        """
+        Return the complexity of one CSE candidate.
+
+        :param candidate: Pair ``(benefit, expression_hash)``.
+        :return: Complexity of the candidate expression.
+        """
+        return self.expr_complexity[candidate[1]]
 
     def _count_subexpressions(self, node: Expr)->None:
         if isinstance(node, (Const, Var)):
@@ -1429,7 +1523,7 @@ class SymbolicToPythonVisitor:
         :param node: Symbolic expression node.
         :return: Precedence value.
         """
-        return _precedence(node)
+        return precedence(node)
 
     def _maybe_parenthesize(self,
                             code: str,
@@ -1477,8 +1571,11 @@ class SymbolicToPythonVisitor:
         :return: Python code string representation of the node.
         :rtype: str
         """
-        # 1. CSE (Common Subexpression Elimination) Check
-        if self.analyzer is not None and self.cse_map is not None and not self.in_cse_def:
+        # 1. CSE (Common Subexpression Elimination) Check. Only the root of a CSE definition is spelled out;
+        # its nested subexpressions reuse the temporaries already defined before it.
+        if self.in_cse_def:
+            self.in_cse_def = False
+        elif self.analyzer is not None and self.cse_map is not None:
             if not isinstance(node, (Var, Const)):
                 h: str = self.analyzer.hash_expr(node)
                 if h in self.cse_map:
@@ -1531,7 +1628,7 @@ class SymbolicToPythonVisitor:
         """
         first: str = self.visit(node.arg1, 0)
         second: str = self.visit(node.arg2, 0)
-        return _binary_function_to_python(node.name, first, second)
+        return binary_function_to_python(node.name, first, second)
 
     # def visit_binop(self, node: BinOp, prec: int) -> str:
     #     curr_prec = self.OP_PRECEDENCE.get(node.op, 0)
@@ -1622,14 +1719,6 @@ class SymbolicToPythonVisitor:
 
         return f"np.{op}({arg})"
 
-    def visit_func2(self, node: Func2, _precedence: int) -> str:
-        left = self.visit(node.arg1, 0)
-        right = self.visit(node.arg2, 0)
-        operations = {"atan2": "arctan2", "min": "minimum", "max": "maximum"}
-        if node.name not in operations:
-            raise NotImplementedError(f"Function not supported: {node.name}")
-        return f"np.{operations[node.name]}({left}, {right})"
-
 
 class RuntimeParameterToPythonVisitor(SymbolicToPythonVisitor):
     """Emit expressions for an ordered runtime-parameter update kernel."""
@@ -1713,7 +1802,8 @@ class RuntimeParameterCompiler:
             time_uids=time_uids,
         )
 
-    def compile(self, equations: List[Expr], output_offset: int = 0) -> Callable:
+    def compile(self, equations: List[Expr], output_offset: int = 0,
+                use_jit: bool | None = None) -> Callable:
         """Compile ordered expressions into an eagerly specialized Numba kernel.
 
         Each assignment is emitted in declaration order. Consequently, an
@@ -1723,6 +1813,8 @@ class RuntimeParameterCompiler:
 
         :param equations: Ordered continuous runtime equations.
         :param output_offset: First runtime-vector index written by the kernel.
+        :param use_jit: Force a backend, or use Python for more than 256 equations
+            when unset to avoid excessive startup compilation.
         :return: Eagerly compiled in-place runtime update function.
         """
         source_lines: List[str] = list()
@@ -1754,7 +1846,18 @@ class RuntimeParameterCompiler:
             pass
 
         full_source = "\n".join(source_lines)
-        python_function = _compile_to_file(full_source, "runtime_parameter_update")
+        python_function = compile_to_file(full_source, "runtime_parameter_update")
+        # Large update sweeps cost little as generated Python assignments,
+        # while eager specialization can dominate short EMT studies. Callers
+        # can explicitly request JIT for long simulations that amortize it.
+        if use_jit is None:
+            use_jit = len(equations) <= 256
+        else:
+            pass
+        if not use_jit:
+            return python_function
+        else:
+            pass
         signature_tpe = types.void(
             types.float64[::1],
             types.float64[::1],
@@ -1833,7 +1936,7 @@ class ProceduralExpressionCompiler:
             "def procedural_expression(states, runtime_values, fixed_values, sample_time, target_time):\n"
             + f"    return float({expression_code})"
         )
-        python_function: Callable[..., float] = _compile_to_file(
+        python_function: Callable[..., float] = compile_to_file(
             function_source,
             "procedural_expression",
         )
@@ -1895,7 +1998,7 @@ class ProceduralExpressionCompiler:
         :param function_source: Complete source defining ``procedural_boundary_update``.
         :return: Eager Numba kernel returning zero or a one-based logic error index.
         """
-        python_function: Callable[..., int] = _compile_to_file(
+        python_function: Callable[..., int] = compile_to_file(
             function_source,
             "procedural_boundary_update",
         )
@@ -1940,8 +2043,10 @@ class ADVisitor(SymbolicToPythonVisitor):
         """
         Dispatches node processing for Automatic Differentiation using explicit type matching.
         """
-        # 1. CSE Check
-        if self.analyzer is not None and self.cse_map is not None and not self.in_cse_def:
+        # 1. CSE Check. Only the root of a CSE definition is spelled out.
+        if self.in_cse_def:
+            self.in_cse_def = False
+        elif self.analyzer is not None and self.cse_map is not None:
             if not isinstance(node, (Var, Const)):
                 h_hash: str = self.analyzer.hash_expr(node)
                 if h_hash in self.cse_map:
@@ -1998,7 +2103,7 @@ class ADVisitor(SymbolicToPythonVisitor):
         second_derivative: str
         first, first_derivative = self.visit(node.arg1, 0)
         second, second_derivative = self.visit(node.arg2, 0)
-        return _binary_function_to_ad_python(node.name, first, first_derivative, second, second_derivative)
+        return binary_function_to_ad_python(node.name, first, first_derivative, second, second_derivative)
 
     def visit_const(self, node: Const, _: int) -> Tuple[str, str]:
         return str(node.value), "0.0"
@@ -2260,7 +2365,7 @@ class EquationCompiler:
         self.diff_var_map = {
             diff_var.base_var.uid: i
             for i, diff_var in enumerate(self.diff_vars_objs)
-            if getattr(diff_var, 'base_var', None) is not None
+            if diff_var.base_var is not None
         }
 
         self.visitor = SymbolicToPythonVisitor(self.var_map, self.param_map, self.strategy, diff_var_map=self.diff_var_map)
@@ -2338,7 +2443,7 @@ class EquationCompiler:
         self.visitor._str_cache = dict()
 
         full_source = "\n".join(lines)
-        py_func: Callable = _compile_to_file(full_source, canonical_func_name)
+        py_func: Callable = compile_to_file(full_source, canonical_func_name)
         GENERATED_KERNEL_CACHE.set_entry("residual", cache_key, GeneratedKernelCacheEntry(py_func, None))
         return py_func
 
@@ -2412,7 +2517,7 @@ class EquationCompiler:
         adv._str_cache = dict()
 
         full_source: str = "\n".join(lines)
-        py_func: Callable = _compile_to_file(full_source, canonical_func_name)
+        py_func: Callable = compile_to_file(full_source, canonical_func_name)
         GENERATED_KERNEL_CACHE.set_entry("ad", cache_key, GeneratedKernelCacheEntry(py_func, None))
         return py_func
 
@@ -2573,7 +2678,7 @@ class MatrixVectorizedCompiler(EquationCompiler):
         full_source: str = "\n".join(lines)
 
         # 4. Compile to file (enabling Numba's persistent cache)
-        py_func: Callable = _compile_to_file(full_source, canonical_func_name)
+        py_func: Callable = compile_to_file(full_source, canonical_func_name)
         GENERATED_KERNEL_CACHE.set_entry("matrix", cache_key, GeneratedKernelCacheEntry(py_func, None))
         return py_func
 
@@ -2591,6 +2696,8 @@ class EagerKernelKind(Enum):
     Residual = "residual"
     AutomaticDifferentiation = "automatic_differentiation"
     MatrixVectorized = "matrix_vectorized"
+    ClassResidual = "class_residual"
+    ClassAutomaticDifferentiation = "class_automatic_differentiation"
 
 
 def _get_cse_sort_index(cse_item: Tuple[str, str]) -> int:
@@ -2625,6 +2732,44 @@ def _reset_symbolic_codegen_state(visitor: "SymbolicToPythonVisitor | ADVisitor"
         visitor.cse_has_dot = set()
     else:
         pass
+
+
+def _emit_cse_definitions(visitor: "SymbolicToPythonVisitor | ADVisitor",
+                          equations: List[Expr],
+                          indent: str) -> List[str]:
+    """
+    Bind the common subexpressions of some equations to a visitor and emit their definitions.
+
+    Definitions follow the analyzer's dependency order. An AD visitor also emits the directional
+    derivative of each temporary that has one and records it for later references.
+
+    :param visitor: Code-generation visitor that will later emit the equations themselves.
+    :param equations: Equations whose shared subexpressions become temporaries.
+    :param indent: Indentation of the emitted lines.
+    :return: Definition lines in emission order.
+    """
+    analyzer: SubexpressionAnalyzer = SubexpressionAnalyzer()
+    cse_map: Dict[str, str] = analyzer.analyze(equations)
+    visitor.analyzer = analyzer
+    visitor.cse_map = cse_map
+    visitor._str_cache = dict()
+    lines: List[str] = list()
+    expr_hash: str
+    var_name: str
+    for expr_hash, var_name in sorted(cse_map.items(), key=_get_cse_sort_index):
+        visitor.in_cse_def = True
+        code: Any = visitor.visit(analyzer.expr_objects[expr_hash])
+        visitor.in_cse_def = False
+        if isinstance(visitor, ADVisitor):
+            lines.append(f"{indent}{var_name} = {code[0]}")
+            if code[1] != "0.0":
+                lines.append(f"{indent}{var_name}_d = {code[1]}")
+                visitor.cse_has_dot.add(var_name)
+            else:
+                pass
+        else:
+            lines.append(f"{indent}{var_name} = {code}")
+    return lines
 
 
 class EagerEquationCompiler(EquationCompiler):
@@ -2721,6 +2866,38 @@ class EagerEquationCompiler(EquationCompiler):
                 float64_vector_tpe,
                 float64_vector_tpe,
             )
+        elif kernel_tpe == EagerKernelKind.ClassResidual:
+            # Template gathers: runtime columns, parameter columns and output rows, one row per instance. They
+            # are writable arrays, as the generated assemblers pass them, so the cached code is reused there.
+            gather_matrix_tpe: types.Array = types.Array(types.int32, 2, "C")
+            signature_tpe = types.void(
+                float64_vector_tpe,
+                float64_vector_tpe,
+                float64_vector_tpe,
+                float64_vector_tpe,
+                types.float64,
+                float64_vector_tpe,
+                float64_vector_tpe,
+                gather_matrix_tpe,
+                gather_matrix_tpe,
+                gather_matrix_tpe,
+            )
+        elif kernel_tpe == EagerKernelKind.ClassAutomaticDifferentiation:
+            float64_matrix_tpe: types.Array = types.Array(types.float64, 2, "C")
+            gather_matrix_tpe = types.Array(types.int32, 2, "C")
+            signature_tpe = types.void(
+                float64_vector_tpe,
+                float64_matrix_tpe,
+                float64_vector_tpe,
+                float64_vector_tpe,
+                float64_vector_tpe,
+                types.float64,
+                float64_matrix_tpe,
+                float64_vector_tpe,
+                gather_matrix_tpe,
+                gather_matrix_tpe,
+                gather_matrix_tpe,
+            )
         else:
             raise ValueError(f"Unsupported eager kernel kind: {kernel_tpe}")
 
@@ -2792,22 +2969,7 @@ class EagerEquationCompiler(EquationCompiler):
 
         # Common subexpressions are emitted first so the body performs direct writes only once.
         if use_cse:
-            analyzer: SubexpressionAnalyzer = SubexpressionAnalyzer()
-            cse_map: Dict[str, str] = analyzer.analyze(equations)
-            sorted_cse: List[Tuple[str, str]] = sorted(cse_map.items(), key=_get_cse_sort_index)
-
-            self.visitor.analyzer = analyzer
-            self.visitor.cse_map = cse_map
-            self.visitor._str_cache = dict()
-
-            for expr_hash, var_name in sorted_cse:
-                expr_obj: Expr = analyzer.expr_objects[expr_hash]
-                expr_code: str
-
-                self.visitor.in_cse_def = True
-                expr_code = self.visitor.visit(expr_obj)
-                self.visitor.in_cse_def = False
-                lines.append(f"    {var_name} = {expr_code}")
+            lines.extend(_emit_cse_definitions(self.visitor, equations, "    "))
         else:
             pass
 
@@ -2817,7 +2979,7 @@ class EagerEquationCompiler(EquationCompiler):
             lines.append(f"    data_out[{offset + i}] = {expr_code}")
 
         full_source = "\n".join(lines)
-        py_func = _compile_to_file(full_source, canonical_func_name)
+        py_func = compile_to_file(full_source, canonical_func_name)
         signature_tpe = self.generate_signature(
             kernel_tpe=EagerKernelKind.Residual,
             n_variables=len(self.variables_objs),
@@ -2893,30 +3055,7 @@ class EagerEquationCompiler(EquationCompiler):
 
         # Emit CSE definitions first so both values and directional derivatives can be reused.
         if use_cse:
-            analyzer = SubexpressionAnalyzer()
-            cse_map = analyzer.analyze(equations)
-            sorted_cse = sorted(cse_map.items(), key=_get_cse_sort_index)
-
-            adv.analyzer = analyzer
-            adv.cse_map = cse_map
-            adv._str_cache = dict()
-
-            for expr_hash, var_name in sorted_cse:
-                expr_obj = analyzer.expr_objects[expr_hash]
-                expr_val: str
-                expr_dot: str
-
-                adv.in_cse_def = True
-                expr_val, expr_dot = adv.visit(expr_obj)
-                adv.in_cse_def = False
-
-                lines.append(f"    {var_name} = {expr_val}")
-
-                if expr_dot != "0.0":
-                    lines.append(f"    {var_name}_d = {expr_dot}")
-                    adv.cse_has_dot.add(var_name)
-                else:
-                    pass
+            lines.extend(_emit_cse_definitions(adv, equations, "    "))
         else:
             pass
 
@@ -2932,7 +3071,7 @@ class EagerEquationCompiler(EquationCompiler):
                 lines.append(f"    data_out[{i}] = 0.0")
 
         full_source = "\n".join(lines)
-        py_func = _compile_to_file(full_source, canonical_func_name)
+        py_func = compile_to_file(full_source, canonical_func_name)
         signature_tpe = self.generate_signature(
             kernel_tpe=EagerKernelKind.AutomaticDifferentiation,
             n_variables=len(self.variables_objs),
@@ -3007,7 +3146,7 @@ class EagerEquationCompiler(EquationCompiler):
         lines.append(f"    data_out[:indices.shape[0]] = {rhs_code}")
 
         full_source = "\n".join(lines)
-        py_func = _compile_to_file(full_source, canonical_func_name)
+        py_func = compile_to_file(full_source, canonical_func_name)
         signature_tpe = self.generate_signature(
             kernel_tpe=EagerKernelKind.MatrixVectorized,
             n_variables=len(self.variables_objs),
@@ -3018,6 +3157,139 @@ class EagerEquationCompiler(EquationCompiler):
 
         GENERATED_KERNEL_CACHE.set_entry("matrix", cache_key, GeneratedKernelCacheEntry(py_func, signature_tpe))
         return py_func, signature_tpe
+
+    def compile_class_kernel(
+            self,
+            template_eqs: List[Expr],
+            runtime_vars: List[Var],
+            parameter_vars: List[Var],
+            automatic_differentiation: bool,
+            use_cse: bool = True,
+    ) -> Tuple[Callable, Signature]:
+        """
+        Compile one kernel that loops over every instance of a structural template.
+
+        The representative equations are written once with positional gathers: for instance ``k``
+        runtime column ``c`` reads ``states[indices[k, c]]``, parameter column ``c`` reads
+        ``params[param_indices[k, c]]`` and equation ``j`` writes ``data_out[rows[k, j]]``. The source
+        depends on the template only, not on how many instances share it, so the content-hash file
+        cache and Numba's cache reuse it across systems that share the template. The JVP kernel
+        receives the whole seed matrix and sweeps every color in one call.
+
+        :param template_eqs: Equations of the representative instance, in instance row order.
+        :param runtime_vars: Runtime gathers of the representative, in column order (structural slots).
+        :param parameter_vars: Parameter gathers of the representative, in column order (structural slots).
+        :param automatic_differentiation: Emit the colored forward-mode JVP instead of the residual.
+        :param use_cse: Whether to emit common subexpressions shared by the template equations.
+        :return: Pair ``(python_function, eager_signature)``.
+        :raises NotImplementedError: If derivative history uses a separate slot map (positional gathers
+            assume the runtime-order derivative history).
+        """
+        if len(self.diff_var_map) > 0:
+            raise NotImplementedError("Class kernels require the runtime-order derivative history")
+        else:
+            pass
+
+        # The visitors format these index expressions where they would format a scalar slot.
+        runtime_columns: Dict[int, str] = dict()
+        parameter_columns: Dict[int, str] = dict()
+        column: int
+        var_obj: Var
+        for column, var_obj in enumerate(runtime_vars):
+            runtime_uid: int = var_obj.uid if var_obj.base_var is None else var_obj.base_var.uid
+            if runtime_uid in runtime_columns:
+                pass
+            else:
+                runtime_columns[runtime_uid] = f"i[{column}]"
+        for column, var_obj in enumerate(parameter_vars):
+            parameter_columns[var_obj.uid] = f"p[{column}]"
+
+        kernel_tpe: EagerKernelKind = (EagerKernelKind.ClassAutomaticDifferentiation if automatic_differentiation
+                                       else EagerKernelKind.ClassResidual)
+        context: StructuralExpressionContext = StructuralExpressionContext(
+            set(runtime_columns.keys()), set(parameter_columns.keys()), slot_parameters=True)
+        fingerprints: List[str] = list(
+            fingerprint_codegen_expr(eq, dict(), dict(), "", None, None, context) for eq in template_eqs)
+        cache_key: str = _build_codegen_cache_key("|".join(
+            [kernel_tpe.value, type(self.strategy).__name__, str(use_cse)] + fingerprints))
+        cache_entry: GeneratedKernelCacheEntry | None = GENERATED_KERNEL_CACHE.get_entry("class", cache_key)
+
+        if cache_entry is None:
+            pass
+        else:
+            return cache_entry.get_python_function(), cache_entry.get_signature_tpe()
+
+        visitor: SymbolicToPythonVisitor
+        if automatic_differentiation:
+            visitor = ADVisitor(runtime_columns, parameter_columns, self.strategy, diff_var_map=dict(),
+                                seeds_var="seeds")
+        else:
+            visitor = SymbolicToPythonVisitor(runtime_columns, parameter_columns, self.strategy, diff_var_map=dict())
+        _reset_symbolic_codegen_state(visitor)
+
+        canonical_func_name: str = f"eager_class_{'ad' if automatic_differentiation else 'res'}_{cache_key[:16]}"
+        lines: List[str] = list()
+        body_indent: str
+        if automatic_differentiation:
+            # One call sweeps every graph color: row c of seed_matrix seeds the JVP written to row c of jvp_out.
+            lines.append(f"def {canonical_func_name}(states, seed_matrix, params, history, d_history, h, jvp_out, "
+                         f"history2, indices, param_indices, rows):")
+            lines.append("    for c in range(seed_matrix.shape[0]):")
+            lines.append("        seeds = seed_matrix[c]")
+            lines.append("        data_out = jvp_out[c]")
+            body_indent = "            "
+        else:
+            lines.append(f"def {canonical_func_name}(states, params, history, d_history, h, data_out, history2, "
+                         f"indices, param_indices, rows):")
+            body_indent = "        "
+        lines.append(f"{body_indent[:-4]}for k in range(rows.shape[0]):")
+        lines.append(f"{body_indent}i = indices[k]")
+        lines.append(f"{body_indent}p = param_indices[k]")
+        lines.append(f"{body_indent}r = rows[k]")
+
+        # Temporaries are shared by all equations of the template, as in the system-wide kernels.
+        if use_cse:
+            lines.extend(_emit_cse_definitions(visitor, template_eqs, body_indent))
+        else:
+            pass
+
+        equation_index: int
+        equation: Expr
+        for equation_index, equation in enumerate(template_eqs):
+            equation_code: Any = visitor.visit(equation)
+            output_code: str = equation_code[1] if automatic_differentiation else equation_code
+            lines.append(f"{body_indent}data_out[r[{equation_index}]] = {output_code}")
+
+        py_func: Callable = compile_to_file("\n".join(lines), canonical_func_name)
+        signature_tpe: Signature = self.generate_signature(
+            kernel_tpe=kernel_tpe,
+            n_variables=len(self.variables_objs),
+            n_parameters=len(self.parameters_objs),
+            nnz=len(template_eqs),
+            with_history2=True,
+        )
+
+        _reset_symbolic_codegen_state(visitor)
+        GENERATED_KERNEL_CACHE.set_entry("class", cache_key, GeneratedKernelCacheEntry(py_func, signature_tpe))
+        return py_func, signature_tpe
+
+class BindingNameScanCache:
+    """
+    Incremental cache of identifier names read by compiler binding strings.
+    """
+
+    __slots__ = ("binding_names_memo", "reserved_names", "scanned_count")
+
+    def __init__(self) -> None:
+        """
+        Initialize an empty binding-name scan cache with baseline reserved names.
+
+        :return: None.
+        """
+        self.binding_names_memo: Dict[str, Tuple[str, ...]] = dict()
+        self.reserved_names: Set[str] = set(("vrs", "vars", "diff", "vprms", "cprms", "out", "h", "data_out"))
+        self.scanned_count: int = 0
+
 
 # ==============================================================================
 # 7. RMS Native Compiler (Continuous Time & Sparse Jacobians)
@@ -3032,14 +3304,17 @@ class RMSCompiler(EquationCompiler):
     consistency with legacy systems while drastically reducing symbolic evaluation
     and compilation times.
     """
-    __slots__ = ['dt_var', 'compiler_names_dict', 'diff_vars', 'v_params']
+    __slots__ = ['dt_var', 'compiler_names_dict', 'diff_vars', 'v_params', 'block_string_cache', '_expression_reserved_names']
 
     def __init__(self,
                  variables: List[Var],
                  diff_vars: List[Var],
                  v_params: List[Var],
                  c_params: List[Var],
-                 compiler_names_dict: Dict[int, str]) -> None:
+                 compiler_names_dict: Dict[int, str],
+                 block_string_cache: BlockStringCache | None = None,
+                 binding_names_memo: Dict[str, Tuple[str, ...]] | None = None,
+                 binding_scan_cache: BindingNameScanCache | None = None) -> None:
         """
         Initializes the RMS Compiler with the system's mathematical components.
 
@@ -3050,15 +3325,325 @@ class RMSCompiler(EquationCompiler):
             c_params (List[Var]): Constant parameters.
             compiler_names_dict (Dict[int, str]): Dictionary mapping variable UIDs to
                                                   their executable string representations.
+            block_string_cache: Optional problem-owned generated-source cache.
+            binding_names_memo: Optional problem-owned memo of the Python names read by each binding
+                                string. A problem that builds one compiler per device passes the
+                                same memo so each binding is parsed once per problem build.
         """
         super().__init__(variables=variables, parameters=c_params, method=DynamicIntegrationMethod.DaeBackEuler)
         self.dt_var = Var(name="dt")
         self.compiler_names_dict = compiler_names_dict
         self.diff_vars = diff_vars
         self.v_params = v_params
+        self.block_string_cache: BlockStringCache | None = block_string_cache
         self.compiler_names_dict[self.dt_var.uid] = 'h'
+        # Discover scalar aliases once: temporaries must not overwrite a binding
+        # used by a later equation, even when that binding is absent from this one.
+        if binding_scan_cache is not None:
+            total_bindings: int = len(self.compiler_names_dict)
+            if total_bindings < binding_scan_cache.scanned_count:
+                binding_scan_cache.scanned_count = 0
+                binding_scan_cache.reserved_names = set(("vrs", "vars", "diff", "vprms", "cprms", "out", "h", "data_out"))
+            else:
+                pass
+            binding_str: str
+            for binding_str in itertools.islice(self.compiler_names_dict.values(), binding_scan_cache.scanned_count, None):
+                cached_names: Tuple[str, ...] | None = binding_scan_cache.binding_names_memo.get(binding_str, None)
+                if cached_names is None:
+                    scanned_names: List[str] = list()
+                    try:
+                        parsed_expr: ast.AST = ast.parse(binding_str, mode="eval")
+                    except SyntaxError:
+                        pass
+                    else:
+                        ast_node: ast.AST
+                        for ast_node in ast.walk(parsed_expr):
+                            if isinstance(ast_node, ast.Name):
+                                scanned_names.append(ast_node.id)
+                            else:
+                                pass
+                    cached_names = tuple(scanned_names)
+                    binding_scan_cache.binding_names_memo[binding_str] = cached_names
+                else:
+                    pass
+                ident: str
+                for ident in cached_names:
+                    binding_scan_cache.reserved_names.add(ident)
+            binding_scan_cache.scanned_count = total_bindings
+            self._expression_reserved_names: Tuple[str, ...] = tuple(binding_scan_cache.reserved_names)
+        else:
+            reserved_names: Set[str] = set(("vrs", "vars", "diff", "vprms", "cprms", "out", "h", "data_out"))
+            if binding_names_memo is None:
+                names_memo: Dict[str, Tuple[str, ...]] = dict()
+            else:
+                names_memo = binding_names_memo
+            binding: str
+            for binding in self.compiler_names_dict.values():
+                binding_names: Tuple[str, ...] | None = names_memo.get(binding, None)
+                if binding_names is None:
+                    # Parse each distinct binding once; its names depend only on the string.
+                    # The walk order is kept so the reserved set is filled in the same order.
+                    walked_names: List[str] = list()
+                    try:
+                        parsed_binding: ast.AST = ast.parse(binding, mode="eval")
+                    except SyntaxError:
+                        pass
+                    else:
+                        binding_node: ast.AST
+                        for binding_node in ast.walk(parsed_binding):
+                            if isinstance(binding_node, ast.Name):
+                                walked_names.append(binding_node.id)
+                            else:
+                                pass
+                    binding_names = tuple(walked_names)
+                    names_memo[binding] = binding_names
+                else:
+                    pass
+                binding_name: str
+                for binding_name in binding_names:
+                    reserved_names.add(binding_name)
+            self._expression_reserved_names: Tuple[str, ...] = tuple(reserved_names)
 
-    def compile_rhs(self, equations: List[Expr], func_name: str) -> Callable[[Vec, Vec, Vec, Vec], Vec]:
+    def render_expression_source(self, expression: Expr) -> List[str]:
+        """Render a scalar DAG as ordered assignments followed by its value.
+
+        :param expression: Residual or symbolic derivative to render.
+        :return: Indented declarations followed by the final scalar expression.
+        """
+        # Preserve operation order and the existing fallback for effectful or
+        # unsupported nodes. Only bindings read here need repeated inspection.
+        variable: Var
+        names: Dict[int, str] = dict((variable.uid, self.compiler_names_dict[variable.uid])
+                                    for variable in get_expression_vars(expression))
+        analyzer: SubexpressionAnalyzer = SubexpressionAnalyzer()
+        lines: List[str]
+        replacements: Dict[int, str]
+        lines, replacements = analyzer.emit_ordered_assignments(
+            expression, names, self._expression_reserved_names)
+        lines.append(expression2numba(expression, self.compiler_names_dict, 0, replacements))
+        return lines
+
+    def get_expression_binding_fingerprint(self, node: Expr) -> str:
+        """
+        Return the exact bound tree of one symbolic expression.
+
+        :param node: Expression node whose variables are translated to array accesses.
+        :return: Fingerprint with every variable replaced by its compiler name.
+        :raises KeyError: If a variable has no compiler name.
+        :raises TypeError: If the node cannot be rendered to source.
+        """
+        # Operand order is kept: the cached source is reused verbatim, so a tree
+        # that only commutes to this one must not share its generated string.
+        if isinstance(node, Const):
+            return f"C[{repr(node.value)}]"
+        elif isinstance(node, Var):
+            compiler_name: str | None = self.compiler_names_dict.get(node.uid, None)
+            if compiler_name is None:
+                raise KeyError("Missing compiler name for symbolic variable " + str(node.uid))
+            else:
+                pass
+            # A derivative's partials follow its base chain, which the rendered
+            # name alone does not carry.
+            binding_tokens: List[str] = list((compiler_name,))
+            base_var: Var | None = node.base_var
+            while base_var is not None:
+                binding_tokens.append(self.compiler_names_dict.get(base_var.uid, f"N:{base_var.name}"))
+                base_var = base_var.base_var
+            return f"V[{'|'.join(binding_tokens)}]"
+        elif isinstance(node, BinOp):
+            left_fp: str = self.get_expression_binding_fingerprint(node.left)
+            right_fp: str = self.get_expression_binding_fingerprint(node.right)
+            return f"B[{node.op}|{left_fp}|{right_fp}]"
+        elif isinstance(node, UnOp):
+            return f"U[{node.op}|{self.get_expression_binding_fingerprint(node.operand)}]"
+        elif isinstance(node, Func):
+            return f"F[{node.op}|{self.get_expression_binding_fingerprint(node.arg)}]"
+        elif isinstance(node, Func2):
+            first_fp: str = self.get_expression_binding_fingerprint(node.arg1)
+            second_fp: str = self.get_expression_binding_fingerprint(node.arg2)
+            return f"F2[{node.name}|{first_fp}|{second_fp}]"
+        else:
+            raise TypeError(type(node))
+
+    def get_expression_binding_digest(self, expr: Expr) -> str:
+        """
+        Return the concrete source-binding identity for one symbolic expression.
+
+        :param expr: Expression whose variables are translated to array accesses.
+        :return: Stable digest of the bound tree embedded in generated source.
+        """
+        # A structural block hash alone cannot identify source generated for two
+        # instances of the same template: each instance can use different array
+        # rows, and a permuted instance uses the same rows in different slots.
+        # Generated temporary names also depend on the reserved namespace.
+        binding_identity: tuple[tuple[str, ...], str] = (
+            tuple(sorted(self._expression_reserved_names)),
+            self.get_expression_binding_fingerprint(expr),
+        )
+        return _stable_digest(repr(binding_identity))
+
+    def _resolve_rhs_source_lines(self,
+                                  equations: List[Expr],
+                                  source_ids: List[str | None] | None = None) -> List[List[str]]:
+        """
+        Resolve per-equation RHS source lines, reusing ``block_string_cache`` when available.
+
+        :param equations: Residual expressions to render.
+        :param source_ids: Optional per-equation block content hashes.
+        :return: List of source-line lists (declarations + final expression) per equation.
+        """
+        cache_keys: List[str | None] = list()
+        # Keys are only built for a live cache: the bound-tree walk is not free.
+        if (source_ids is not None and len(source_ids) == len(equations)
+                and self.block_string_cache is not None):
+            equation_index: int
+            for equation_index in range(len(equations)):
+                source_id: str | None = source_ids[equation_index]
+                if source_id is not None:
+                    # Structurally equal device blocks can occupy different rows in
+                    # one RMS problem. The emitted expression depends on their
+                    # concrete array bindings, so those bindings must distinguish
+                    # cache entries while still permitting identical later runs.
+                    binding_digest: str = self.get_expression_binding_digest(equations[equation_index])
+                    # Prior cache keys omitted either operand order or the
+                    # reserved temporary namespace.
+                    cache_keys.append(f"{source_id}:rhs:bound-v3:{binding_digest}")
+                else:
+                    cache_keys.append(None)
+            self.block_string_cache.prefetch(
+                cache_key for cache_key in cache_keys if cache_key is not None
+            )
+        else:
+            cache_keys = list(None for equation in equations)
+
+        resolved_lines: List[List[str]] = list()
+        for i, eq in enumerate(equations):
+            cache_key: str | None = cache_keys[i]
+            expr_str: str | None = None
+            if cache_key is not None and self.block_string_cache is not None:
+                expr_str = self.block_string_cache.get(cache_key, None)
+            else:
+                pass
+            if expr_str is None:
+                source_lines: List[str] = self.render_expression_source(eq)
+                if cache_key is not None and self.block_string_cache is not None:
+                    self.block_string_cache[cache_key] = json.dumps(source_lines)
+                else:
+                    pass
+            else:
+                source_lines = json.loads(expr_str)
+            resolved_lines.append(source_lines)
+        return resolved_lines
+
+    def _resolve_jacobian_triplets(
+            self,
+            eqs: List[Expr],
+            wrt_vars: List[Var],
+            independent_partials: bool = False,
+            source_ids: List[str | None] | None = None) -> List[Tuple[int, int, List[str]]]:
+        """
+        Extract sorted sparse Jacobian triplets (col, row, source_lines), using ``block_string_cache``.
+
+        :param eqs: Residual expressions (F or G).
+        :param wrt_vars: Variables to differentiate with respect to (x or y).
+        :param independent_partials: Whether derivatives treat ``dt`` as independent.
+        :param source_ids: Optional per-equation block content hashes.
+        :return: CSC-sorted list of ``(col, row, source_lines)`` triplets.
+        """
+        wrt_map = {v.uid: (i, v) for i, v in enumerate(wrt_vars)}
+        candidate_records: List[Tuple[int, int, Expr, Var, str | None]] = list()
+        source_ids_are_aligned: bool = (source_ids is not None and len(source_ids) == len(eqs)
+                                        and self.block_string_cache is not None)
+
+        # Candidate dependencies establish sparse coordinates without performing
+        # symbolic differentiation. That lets a warm cache bypass ``Expr.diff``.
+        row: int
+        eq: Expr
+        for row, eq in enumerate(eqs):
+            equation_source_id: str | None = None
+            equation_binding_digest: str | None = None
+            if source_ids_are_aligned:
+                if source_ids is not None:
+                    equation_source_id = source_ids[row]
+                else:
+                    pass
+                if equation_source_id is not None:
+                    equation_binding_digest = self.get_expression_binding_digest(eq)
+                else:
+                    pass
+            else:
+                pass
+
+            uid: int
+            for uid in collect_candidate_wrt_uids(eq, wrt_map):
+                column_index: int
+                derivative_var: Var
+                column_index, derivative_var = wrt_map[uid]
+                derivative_cache_key: str | None = None
+                if equation_source_id is not None and equation_binding_digest is not None:
+                    derivative_binding: str | None = self.compiler_names_dict.get(derivative_var.uid, None)
+                    if derivative_binding is None:
+                        raise KeyError("Missing compiler name for Jacobian variable " + str(derivative_var.uid))
+                    else:
+                        derivative_mode: str = "partial" if independent_partials else "discretized"
+                        derivative_cache_key = (
+                            f"{equation_source_id}:derivative:bound-v3:{derivative_mode}:"
+                            f"{derivative_binding}:{equation_binding_digest}"
+                        )
+                else:
+                    pass
+                candidate_records.append((column_index, row, eq, derivative_var, derivative_cache_key))
+
+        if self.block_string_cache is not None:
+            self.block_string_cache.prefetch(
+                record[4] for record in candidate_records if record[4] is not None
+            )
+        else:
+            pass
+
+        # Keep bounded source rather than retaining every derivative graph. An
+        # empty cache string records a proven zero partial and omits its triplet.
+        triplets: List[Tuple[int, int, List[str]]] = list()
+        candidate_record: Tuple[int, int, Expr, Var, str | None]
+        for candidate_record in candidate_records:
+            column_index = candidate_record[0]
+            row = candidate_record[1]
+            eq = candidate_record[2]
+            derivative_var = candidate_record[3]
+            derivative_cache_key = candidate_record[4]
+            cached_derivative_source: str | None = None
+            if derivative_cache_key is not None and self.block_string_cache is not None:
+                cached_derivative_source = self.block_string_cache.get(derivative_cache_key, None)
+            else:
+                pass
+
+            if cached_derivative_source is None:
+                derivative_expr: Expr = eq.diff(
+                    derivative_var,
+                    dt=None if independent_partials else self.dt_var,
+                )
+                if isinstance(derivative_expr, Const) and derivative_expr.value == 0:
+                    if derivative_cache_key is not None and self.block_string_cache is not None:
+                        self.block_string_cache[derivative_cache_key] = ""
+                    else:
+                        pass
+                else:
+                    derivative_lines: List[str] = self.render_expression_source(derivative_expr)
+                    if derivative_cache_key is not None and self.block_string_cache is not None:
+                        self.block_string_cache[derivative_cache_key] = json.dumps(derivative_lines)
+                    else:
+                        pass
+                    triplets.append((column_index, row, derivative_lines))
+            elif cached_derivative_source == "":
+                pass
+            else:
+                triplets.append((column_index, row, json.loads(cached_derivative_source)))
+
+        triplets.sort(key=_get_triplet_sort_key)
+        return triplets
+
+    def compile_rhs(self, equations: List[Expr], func_name: str,
+                    source_ids: List[str | None] | None = None) -> Callable[[Vec, Vec, Vec, Vec], Vec]:
         """
         Compiles the residual equations (RHS) into a fast, executable JIT function.
 
@@ -3076,18 +3661,20 @@ class RMSCompiler(EquationCompiler):
         lines.append("    vars = vrs")
         lines.append(f"    out = np.zeros({len(equations)}, dtype=np.float64)")
 
-        for i, eq in enumerate(equations):
-            expr_str = expression2numba(eq, self.compiler_names_dict)
-            lines.append(f"    out[{i}] = {expr_str}")
+        resolved_lines: List[List[str]] = self._resolve_rhs_source_lines(equations, source_ids)
+        for i, source_lines in enumerate(resolved_lines):
+            lines.extend(source_lines[:-1])
+            lines.append(f"    out[{i}] = {source_lines[-1]}")
 
         lines.append("    return out")
 
-        return _compile_to_file("\n".join(lines), func_name)
+        return compile_to_file("\n".join(lines), func_name)
 
     def compile_sparse_jacobian(self, eqs: List[Expr],
                                 wrt_vars: List[Var],
                                 func_name: str,
-                                independent_partials: bool = False) -> Callable[[Vec, Vec, Vec, Vec, float], sp.csc_matrix]:
+                                independent_partials: bool = False,
+                                source_ids: List[str | None] | None = None) -> Callable[[Vec, Vec, Vec, Vec, float], sp.csc_matrix]:
         """
         Compiles a sparse Jacobian evaluator using an O(N) structural extraction algorithm.
 
@@ -3099,17 +3686,12 @@ class RMSCompiler(EquationCompiler):
         Returns:
             Callable: A function that populates and returns a scipy.sparse.csc_matrix.
         """
-        wrt_map = {v.uid: (i, v) for i, v in enumerate(wrt_vars)}
-        triplets: List[Tuple[int, int, Expr]] = list()
-
-        for row, eq in enumerate(eqs):
-            for uid in _collect_candidate_wrt_uids(eq, wrt_map):
-                col, var = wrt_map[uid]
-                d_expr = eq.diff(var, dt=None if independent_partials else self.dt_var)
-                if not (isinstance(d_expr, Const) and d_expr.value == 0):
-                    triplets.append((col, row, d_expr))
-
-        triplets.sort(key=_get_triplet_sort_key)
+        triplets: List[Tuple[int, int, List[str]]] = self._resolve_jacobian_triplets(
+            eqs=eqs,
+            wrt_vars=wrt_vars,
+            independent_partials=independent_partials,
+            source_ids=source_ids,
+        )
 
         # Handle edge case: Empty Jacobian matrix (no dependencies found)
         if not triplets:
@@ -3118,8 +3700,6 @@ class RMSCompiler(EquationCompiler):
         # Extract sorted coordinates and corresponding symbolic derivatives
         cols_sorted = [t[0] for t in triplets]
         rows_sorted = [t[1] for t in triplets]
-        d_exprs = [t[2] for t in triplets]
-
         # Precompute CSC (Compressed Sparse Column) pointer arrays
         nnz = len(cols_sorted)
         indices = np.fromiter(rows_sorted, dtype=np.int32, count=nnz)
@@ -3135,13 +3715,15 @@ class RMSCompiler(EquationCompiler):
         # even though 'expression2numba' internally resolves 'dt' via vprms[...]
         lines = [f"def {func_name}_filler(vrs, diff, vprms, cprms, h, data_out):"]
         lines.append("    vars = vrs")
-        for i, expr in enumerate(d_exprs):
-            expr_str = expression2numba(expr, self.compiler_names_dict)
-            # in case of vectorization
-            # lines.append(f"    data_out[{i}] = {expr_str}")
-            lines.append(f"    data_out[{i}] = {expr_str}")
+        triplet_index: int
+        for triplet_index in range(len(triplets)):
+            derivative_lines = triplets[triplet_index][2]
+            # Each sparse entry owns its temporaries; write its scalar before
+            # reusing those names for the next entry in CSC order.
+            lines.extend(derivative_lines[:-1])
+            lines.append(f"    data_out[{triplet_index}] = {derivative_lines[-1]}")
 
-        filler_fn = _compile_to_file("\n".join(lines), f"{func_name}_filler")
+        filler_fn = compile_to_file("\n".join(lines), f"{func_name}_filler")
 
         return SparseJacobianEvaluatorWrapper(filler_fn=filler_fn, matrix=J_template)
 
@@ -3188,7 +3770,7 @@ class RMSCompiler(EquationCompiler):
 
         lines.append("    return out")
 
-        raw_fn = _compile_to_file("\n".join(lines), func_name)
+        raw_fn = compile_to_file("\n".join(lines), func_name)
         return EventParameterFunctionWrapper(raw_fn=raw_fn, equation_count=len(eqs))
 
     def compile_derivative_fn(self, uid2idx_vars: Dict[int, int],
@@ -3223,117 +3805,112 @@ class RMSCompiler(EquationCompiler):
 
         lines.append("    return out")
 
-        raw_fn = _compile_to_file("\n".join(lines), func_name)
+        raw_fn = compile_to_file("\n".join(lines), func_name)
         return DerivativeFunctionWrapper(raw_fn=raw_fn, diff_var_count=len(self.diff_vars))
 
 
-class RMSCompilerVec(EquationCompiler):
+class RMSCompilerVec(RMSCompiler):
     """
-    O(N) compiler for RMS (Root Mean Square) Continuous-Time Simulations.
+    O(N) vectorized compiler for RMS (Root Mean Square) Continuous-Time Simulations.
 
-    This compiler generates highly optimized Right-Hand Side (RHS) vectors and
-    Sparse Jacobian matrices using a structural analysis approach. By leveraging
-    the official `expression2numba` translator, it ensures 100% mathematical
-    consistency with legacy systems while drastically reducing symbolic evaluation
-    and compilation times.
+    Inherits ``BlockStringCache`` and CSE expression rendering from ``RMSCompiler``,
+    compiling per-equivalence-class vectorized RHS and sparse Jacobian kernels with Numba.
     """
-    __slots__ = ['dt_var', 'compiler_names_dict', 'diff_vars', 'v_params']
+    __slots__ = []
 
     def __init__(self,
                  variables: List[Var],
                  diff_vars: List[Var],
                  v_params: List[Var],
                  c_params: List[Var],
-                 compiler_names_dict: Dict[int, str]) -> None:
+                 compiler_names_dict: Dict[int, str],
+                 block_string_cache: BlockStringCache | None = None,
+                 binding_names_memo: Dict[str, Tuple[str, ...]] | None = None,
+                 binding_scan_cache: BindingNameScanCache | None = None) -> None:
         """
-        Initializes the RMS Compiler with the system's mathematical components.
+        Initializes the vectorized RMS Compiler with the system's mathematical components.
+        """
+        super().__init__(
+            variables=variables,
+            diff_vars=diff_vars,
+            v_params=v_params,
+            c_params=c_params,
+            compiler_names_dict=compiler_names_dict,
+            block_string_cache=block_string_cache,
+            binding_names_memo=binding_names_memo,
+            binding_scan_cache=binding_scan_cache,
+        )
 
-        Args:
-            variables (List[Var]): State and algebraic variables of the system.
-            diff_vars (List[Var]): Differential variables (dx/dt).
-            v_params (List[Var]): Variable (event-driven) parameters.
-            c_params (List[Var]): Constant parameters.
-            compiler_names_dict (Dict[int, str]): Dictionary mapping variable UIDs to
-                                                  their executable string representations.
+    def compile_rhs(self, equations: List[Expr], func_name: str,
+                    source_ids: List[str | None] | None = None) -> Callable[[Vec, Vec, Vec, Vec], Vec]:
         """
-        super().__init__(variables=variables, parameters=c_params, method=DynamicIntegrationMethod.DaeBackEuler)
-        self.dt_var = Var(name="dt")
-        self.compiler_names_dict = compiler_names_dict
-        self.diff_vars = diff_vars
-        self.v_params = v_params
-        self.compiler_names_dict[self.dt_var.uid] = 'h'
-
-    def compile_rhs(self, equations: List[Expr], func_name: str) -> Callable[[Vec, Vec, Vec, Vec], Vec]:
-        """
-        Compiles the residual equations (RHS) into a fast, executable JIT function.
+        Compiles the residual equations (RHS) into a fast, Numba-compiled vectorized JIT function.
 
         Args:
             equations (List[Expr]): The list of symbolic expressions to evaluate.
             func_name (str): The desired name for the compiled target function.
+            source_ids (List[str | None] | None): Optional per-equation block content hashes.
 
         Returns:
             Callable: An executable function computing the RHS residuals.
         """
         # Keep legacy signature (`vrs`) while also exposing `vars` alias,
         # so equations compiled with either naming convention work.
-
         lines: List[str] = list()
-        lines.append(f"def {func_name}(vrs, diff, vprms, cprms):")
+        lines.append(f"def {func_name}(vrs, diff, vprms, cprms, glob_time=0.0):")
         lines.append("    vars = vrs")
         lines.append("    n_models = vars.shape[1]")
         lines.append(f"    out = np.zeros(({len(equations)}, n_models), dtype=np.float64)")
 
-        for i, eq in enumerate(equations):
-            expr_str = expression2numba(eq, self.compiler_names_dict)
-            lines.append(f"    out[{i}, :] = {expr_str}")
+        resolved_lines: List[List[str]] = self._resolve_rhs_source_lines(equations, source_ids)
+        for i, source_lines in enumerate(resolved_lines):
+            lines.extend(source_lines[:-1])
+            lines.append(f"    out[{i}, :] = {source_lines[-1]}")
 
         lines.append("    return out")
 
-        return _compile_to_file("\n".join(lines), func_name)
+        return compile_to_file("\n".join(lines), func_name, use_numba=True)
 
     def compile_sparse_jacobian(self, eqs: List[Expr],
                                 wrt_vars: List[Var],
                                 func_name: str,
-                                independent_partials: bool = False) -> Callable[[Vec, Vec, Vec, Vec, float], np.ndarray]:
+                                independent_partials: bool = False,
+                                source_ids: List[str | None] | None = None) -> Callable[[Vec, Vec, Vec, Vec, float], np.ndarray]:
         """
-        Compiles a vectorized sparse Jacobian evaluator.
+        Compiles a vectorized sparse Jacobian evaluator with BlockStringCache and Numba JIT.
 
         Args:
             eqs (List[Expr]): The list of symbolic equations (F or G).
             wrt_vars (List[Var]): The variables to differentiate with respect to (x or y).
             func_name (str): The desired name for the compiled target function.
+            independent_partials (bool): Whether derivatives treat ``dt`` as independent.
+            source_ids (List[str | None] | None): Optional per-equation block content hashes.
 
         Returns:
             Callable: A function that returns a 2D data array (nnz, n_instances).
         """
-        wrt_map = {v.uid: (i, v) for i, v in enumerate(wrt_vars)}
-        triplets: List[Tuple[int, int, Expr]] = list()
-
-        for row, eq in enumerate(eqs):
-            for uid in _collect_candidate_wrt_uids(eq, wrt_map):
-                col, var = wrt_map[uid]
-                d_expr = eq.diff(var, dt=None if independent_partials else self.dt_var)
-                if not (isinstance(d_expr, Const) and d_expr.value == 0):
-                    triplets.append((col, row, d_expr))
-
-        triplets.sort(key=_get_triplet_sort_key)
+        triplets: List[Tuple[int, int, List[str]]] = self._resolve_jacobian_triplets(
+            eqs=eqs,
+            wrt_vars=wrt_vars,
+            independent_partials=independent_partials,
+            source_ids=source_ids,
+        )
 
         # Handle edge case: Empty Jacobian matrix (no dependencies found)
         if not triplets:
             return EmptyVecSparseJacobianEvaluator(len(eqs), len(wrt_vars))
 
-        d_exprs = [t[2] for t in triplets]
-        nnz = len(d_exprs)
+        nnz: int = len(triplets)
 
         # The generated code fills a 2D data_out array (nnz, n_models) using
         # numpy broadcasting over the instance dimension.
-        lines = [f"def {func_name}_filler(vrs, diff, vprms, cprms, h, data_out):"]
+        lines = [f"def {func_name}_filler(vrs, diff, vprms, cprms, h, glob_time, data_out):"]
         lines.append("    vars = vrs")
-        for i, expr in enumerate(d_exprs):
-            expr_str = expression2numba(expr, self.compiler_names_dict)
-            lines.append(f"    data_out[{i}, :] = {expr_str}")
+        for i, (_, _, derivative_lines) in enumerate(triplets):
+            lines.extend(derivative_lines[:-1])
+            lines.append(f"    data_out[{i}, :] = {derivative_lines[-1]}")
 
-        filler_fn = _compile_to_file("\n".join(lines), f"{func_name}_filler")
+        filler_fn = compile_to_file("\n".join(lines), f"{func_name}_filler", use_numba=True)
 
         rows_sorted = [t[1] for t in triplets]
         cols_sorted = [t[0] for t in triplets]
@@ -3353,84 +3930,3 @@ class RMSCompilerVec(EquationCompiler):
             indices=indices,
             indptr=indptr,
         )
-
-    def compile_event_params_fn(self, eqs: List[Expr], alias_names_dict: Dict[int, str],
-                                EVENT_PARAMS_NAME: str, TIME_NAME: str,
-                                func_name: str = "event_params_fn") -> Callable[[Vec, float], Vec]:
-        """
-        Compiles event parameters equations into a fast, executable JIT function.
-
-        This is the equivalent of SymbolicParamsVector.
-
-        Args:
-            eqs (List[Expr]): The list of symbolic expressions for event parameters.
-            alias_names_dict (Dict[int, str]): Dictionary mapping var UIDs to alias names.
-            EVENT_PARAMS_NAME (str): Name of the event parameters array (e.g., "vprms").
-            TIME_NAME (str): Name of the time variable (e.g., "glob_time").
-            func_name (str): The desired name for the compiled target function.
-
-        Returns:
-            Callable: An executable function with signature (event_params, time, out) -> out.
-        """
-        used_vars_count = defaultdict(int)
-        for eq in eqs:
-            for var in get_expression_vars(eq):
-                used_vars_count[var.uid] += 1
-
-        lines: List[str] = list()
-        lines.append(f"def {func_name}({EVENT_PARAMS_NAME}, {TIME_NAME}, out):")
-
-        final_names_dict: Dict[int, str] = self.compiler_names_dict.copy()
-        for uid, count in used_vars_count.items():
-            if count > 1:
-                final_names_dict[uid] = alias_names_dict[uid]
-                lines.append(f"    {alias_names_dict[uid]} = {self.compiler_names_dict[uid]}")
-            else:
-                pass
-
-        for i, dependency_names in event_parameter_assignments(
-                eqs, self.compiler_names_dict, EVENT_PARAMS_NAME):
-            # Read dependent parameters from outputs already calculated in this
-            # call. A self-reference still reads the incoming runtime value.
-            expr_str = expression2numba(eqs[i], ChainMap(dependency_names, final_names_dict))
-            lines.append(f"    out[{i}] = {expr_str}")
-
-        lines.append("    return out")
-
-        raw_fn = _compile_to_file("\n".join(lines), func_name)
-        return EventParameterFunctionWrapper(raw_fn=raw_fn, equation_count=len(eqs))
-
-    def compile_derivative_fn(self, uid2idx_vars: Dict[int, int],
-                              func_name: str = "derivative_fn") -> Callable[[Vec, Vec, Vec, float], Vec]:
-        """
-        Compiles the derivative evaluation function for differential variables.
-
-        This is the equivalent of SymbolicDerivative.
-
-        Args:
-            uid2idx_vars (Dict[int, int]): Dictionary mapping var UIDs to their indices.
-            func_name (str): The desired name for the compiled target function.
-
-        Returns:
-            Callable: An executable function with signature (vrs, lagvars, lagdx, h, out) -> out.
-        """
-        lines: List[str] = list()
-        lines.append(f"def {func_name}(vrs, lagvars, lagdx, h, out):")
-
-        uid2dx_expression = {}
-        for i, diff_var in enumerate(self.diff_vars):
-            base_var_uid = diff_var.base_var.uid
-            uid = diff_var.uid
-            if diff_var.diff_order == 1:
-                j = uid2idx_vars[base_var_uid]
-                rhs = f" (vrs[{j}] - lagvars[{j}]) / h"
-            else:
-                dx_expression = uid2dx_expression[diff_var.base_var.uid]
-                rhs = f" ({dx_expression} - lagdx[{i}]) / h"
-            lines.append(f"    out[{i}] = {rhs}")
-            uid2dx_expression[uid] = rhs
-
-        lines.append("    return out")
-
-        raw_fn = _compile_to_file("\n".join(lines), func_name)
-        return DerivativeFunctionWrapper(raw_fn=raw_fn, diff_var_count=len(self.diff_vars))

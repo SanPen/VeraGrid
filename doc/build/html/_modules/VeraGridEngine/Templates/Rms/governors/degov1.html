@@ -1,0 +1,330 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.governors.degov1 &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.governors.degov1</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.governors.degov1</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Delayed combustion with electronic speed control and a fuel actuator.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.procedural_logic</span><span class="w"> </span><span class="kn">import</span> <span class="n">delay</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="EngineDroopFeedback">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.degov1.EngineDroopFeedback">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EngineDroopFeedback</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Physical measurement closing the permanent-droop loop.&quot;&quot;&quot;</span>
+
+    <span class="n">THROTTLE</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">ELECTRICAL_POWER</span> <span class="o">=</span> <span class="mi">1</span></div>
+
+
+
+<div class="viewcode-block" id="DieselGovernorParameters">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.degov1.DieselGovernorParameters">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DieselGovernorParameters</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Electronic controller, fuel actuator and combustion coefficients.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;t1&#39;</span><span class="p">,</span> <span class="s1">&#39;t2&#39;</span><span class="p">,</span> <span class="s1">&#39;t3&#39;</span><span class="p">,</span> <span class="s1">&#39;gain&#39;</span><span class="p">,</span> <span class="s1">&#39;t4&#39;</span><span class="p">,</span> <span class="s1">&#39;t5&#39;</span><span class="p">,</span> <span class="s1">&#39;t6&#39;</span><span class="p">,</span> <span class="s1">&#39;delay&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;maximum&#39;</span><span class="p">,</span> <span class="s1">&#39;minimum&#39;</span><span class="p">,</span> <span class="s1">&#39;droop&#39;</span><span class="p">,</span> <span class="s1">&#39;power_time&#39;</span><span class="p">,</span> <span class="s1">&#39;feedback&#39;</span><span class="p">,</span> <span class="s1">&#39;deadband_high&#39;</span><span class="p">,</span> <span class="s1">&#39;deadband_low&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.01</span><span class="p">,</span> <span class="n">t2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.02</span><span class="p">,</span> <span class="n">t3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.2</span><span class="p">,</span>
+                 <span class="n">gain</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">20.</span><span class="p">,</span> <span class="n">t4</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.25</span><span class="p">,</span> <span class="n">t5</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.009</span><span class="p">,</span>
+                 <span class="n">t6</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.0384</span><span class="p">,</span> <span class="n">combustion_delay</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.01</span><span class="p">,</span>
+                 <span class="n">maximum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.1</span><span class="p">,</span> <span class="n">minimum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.</span><span class="p">,</span> <span class="n">droop</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.05</span><span class="p">,</span>
+                 <span class="n">power_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.1</span><span class="p">,</span>
+                 <span class="n">feedback</span><span class="p">:</span> <span class="n">EngineDroopFeedback</span> <span class="o">=</span> <span class="n">EngineDroopFeedback</span><span class="o">.</span><span class="n">THROTTLE</span><span class="p">,</span>
+                 <span class="n">deadband_high</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.</span><span class="p">,</span> <span class="n">deadband_low</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store physical constants without converting parameter or machine bases.</span>
+
+<span class="sd">        :param t1: Positive control-box denominator time in seconds.</span>
+<span class="sd">        :param t2: Positive second denominator time in seconds.</span>
+<span class="sd">        :param t3: Nonnegative control-box numerator time in seconds.</span>
+<span class="sd">        :param gain: Positive actuator gain.</span>
+<span class="sd">        :param t4: Nonnegative actuator numerator time in seconds.</span>
+<span class="sd">        :param t5: Positive actuator denominator time in seconds.</span>
+<span class="sd">        :param t6: Positive second actuator denominator time in seconds.</span>
+<span class="sd">        :param combustion_delay: Nonnegative fuel-to-torque transport delay in seconds.</span>
+<span class="sd">        :param maximum: Upper fuel-throttle limit on the declared machine base.</span>
+<span class="sd">        :param minimum: Lower fuel-throttle limit on that same base.</span>
+<span class="sd">        :param droop: Nonnegative permanent-droop coefficient; zero is isochronous.</span>
+<span class="sd">        :param power_time: Nonnegative electrical-power measurement time in seconds.</span>
+<span class="sd">        :param feedback: Explicit physical droop measurement.</span>
+<span class="sd">        :param deadband_high: Nonnegative overspeed deadband threshold.</span>
+<span class="sd">        :param deadband_low: Nonpositive underspeed deadband threshold.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">t1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">t1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">t2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">t2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">t3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">t3</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gain</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">gain</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">t4</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">t4</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">t5</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">t5</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">t6</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">t6</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">delay</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">combustion_delay</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">maximum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">maximum</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">minimum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">minimum</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">droop</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">droop</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">power_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">power_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">feedback</span><span class="p">:</span> <span class="n">EngineDroopFeedback</span> <span class="o">=</span> <span class="n">feedback</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">deadband_high</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">deadband_high</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">deadband_low</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">deadband_low</span></div>
+
+
+
+<div class="viewcode-block" id="build_degov1_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.degov1.build_degov1_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_degov1_template</span><span class="p">(</span><span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                          <span class="n">parameters</span><span class="p">:</span> <span class="n">DieselGovernorParameters</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build electronic engine-speed regulation with delayed fuel combustion.</span>
+
+<span class="sd">    The control-box transfer is ``(1+s*T3)/(1+s*T1+s*s*T1*T2)``.</span>
+<span class="sd">    It drives a fuel actuator with transfer</span>
+<span class="sd">    ``K*(1+s*T4)/(s*(1+s*T5)*(1+s*T6))``. A separate static</span>
+<span class="sd">    saturation bounds the resulting throttle between its physical limits.</span>
+<span class="sd">    This realization preserves the actuator&#39;s internal memories during output</span>
+<span class="sd">    saturation; it does not add an undocumented tracking or reset mechanism.</span>
+
+<span class="sd">    The throttle passes through a transport delay before becoming shaft torque.</span>
+<span class="sd">    Mechanical power is delayed torque times absolute shaft speed. Inputs are</span>
+<span class="sd">    absolute speed, electrical active power and speed/load reference, in that</span>
+<span class="sd">    order. Outputs are mechanical power, mechanical torque and bounded throttle.</span>
+<span class="sd">    Power and torque use the same declared machine base at nominal speed.</span>
+<span class="sd">    The host must connect the torque output to a torque-consuming machine.</span>
+
+<span class="sd">    Permanent droop senses either the undelayed bounded throttle or filtered</span>
+<span class="sd">    electrical power. With zero droop the loop is isochronous. Separate initial</span>
+<span class="sd">    torque and electrical-power parameters preserve steady machine losses.</span>
+<span class="sd">    At nominal speed, the actuator integral stores initial torque while the</span>
+<span class="sd">    control-box and actuator rate memories are zero. The initial reference is</span>
+<span class="sd">    droop times the selected steady feedback. No iterative startup ramp is used.</span>
+<span class="sd">    Independent optional speed deadband thresholds remove only deviation outside</span>
+<span class="sd">    the band, continuously, before the droop sum. They default to zero here.</span>
+
+<span class="sd">    Positive combustion delay uses accepted-boundary sample history with a</span>
+<span class="sd">    zero-order hold and equilibrium prehistory. Resolution therefore depends</span>
+<span class="sd">    on solver step size. Zero delay is an exact algebraic connection and owns</span>
+<span class="sd">    no history. The control box and actuator own five continuous states; an</span>
+<span class="sd">    electrical-power feedback lag adds one when its time is positive.</span>
+
+<span class="sd">    :param vf: Shared native symbolic factory.</span>
+<span class="sd">    :param name: Optional controller instance label.</span>
+<span class="sd">    :param parameters: Explicit physical coefficients and droop selection.</span>
+<span class="sd">    :return: Native engine controller with separate power and torque outputs.</span>
+<span class="sd">    :raises ValueError: Nonfinite coefficients, invalid times or unordered limits.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">p</span><span class="p">:</span> <span class="n">DieselGovernorParameters</span> <span class="o">=</span> <span class="n">DieselGovernorParameters</span><span class="p">()</span> <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">parameters</span>
+    <span class="n">values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">t1</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t2</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t3</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">gain</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t4</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t5</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t6</span><span class="p">,</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">delay</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">maximum</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">minimum</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">droop</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">power_time</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">deadband_high</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">deadband_low</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Engine governor coefficients must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">t1</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t2</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t5</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t6</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">gain</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Control-box and actuator denominator times and gain must be positive&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">t3</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t4</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">delay</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">droop</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">power_time</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">maximum</span> <span class="o">&lt;=</span> <span class="n">p</span><span class="o">.</span><span class="n">minimum</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Engine governor requires nonnegative times/droop and ordered throttle limits&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">p</span><span class="o">.</span><span class="n">deadband_high</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">deadband_low</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Engine speed deadband thresholds must straddle zero&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">feedback</span><span class="p">,</span> <span class="n">EngineDroopFeedback</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Engine droop feedback must be an explicit physical selection&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">control</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vf</span><span class="p">,</span> <span class="s1">&#39;DEGOV1&#39;</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">t1</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;T1&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t1</span><span class="p">)</span>
+    <span class="n">t2</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;T2&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t2</span><span class="p">)</span>
+    <span class="n">t3</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;T3&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t3</span><span class="p">)</span>
+    <span class="n">gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;K&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">gain</span><span class="p">)</span>
+    <span class="n">t4</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;T4&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t4</span><span class="p">)</span>
+    <span class="n">t5</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;T5&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t5</span><span class="p">)</span>
+    <span class="n">t6</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;T6&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">t6</span><span class="p">)</span>
+    <span class="n">td</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TD&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">delay</span><span class="p">)</span>
+    <span class="n">maximum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TMAX&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">maximum</span><span class="p">)</span>
+    <span class="n">minimum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TMIN&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">minimum</span><span class="p">)</span>
+    <span class="n">droop</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DROOP&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">droop</span><span class="p">)</span>
+    <span class="n">power_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TE&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">power_time</span><span class="p">)</span>
+    <span class="n">torque0</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;InitialMechanicalTorquePu&#39;</span><span class="p">,</span> <span class="mf">.5</span><span class="p">)</span>
+    <span class="n">electrical0</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;InitialElectricalPowerPu&#39;</span><span class="p">,</span> <span class="mf">.5</span><span class="p">)</span>
+    <span class="n">speed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;OmegaPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">))</span>
+    <span class="n">electrical</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;ElectricalPowerPu&#39;</span><span class="p">,</span> <span class="n">electrical0</span><span class="p">)</span>
+    <span class="n">feedback0</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">torque0</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">feedback</span> <span class="o">==</span> <span class="n">EngineDroopFeedback</span><span class="o">.</span><span class="n">THROTTLE</span> <span class="k">else</span> <span class="n">electrical0</span>
+    <span class="n">reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;ReferencePu&#39;</span><span class="p">,</span> <span class="n">droop</span><span class="o">*</span><span class="n">feedback0</span><span class="p">)</span>
+    <span class="n">throttle</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;ThrottlePu_&#39;</span><span class="o">+</span><span class="n">control</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">feedback</span> <span class="o">==</span> <span class="n">EngineDroopFeedback</span><span class="o">.</span><span class="n">ELECTRICAL_POWER</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">droop</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">feedback</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="s1">&#39;MeasuredElectricalPowerPu&#39;</span><span class="p">,</span> <span class="n">electrical</span><span class="p">,</span> <span class="n">power_time</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">power_time</span><span class="p">,</span> <span class="n">electrical0</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">feedback</span> <span class="o">=</span> <span class="n">throttle</span>
+    <span class="n">deviation</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">speed_deviation</span><span class="p">(</span><span class="n">speed</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">deadband_low</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">deadband_high</span><span class="p">)</span>
+    <span class="n">error</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">reference</span><span class="o">-</span><span class="n">deviation</span><span class="o">-</span><span class="n">droop</span><span class="o">*</span><span class="n">feedback</span>
+    <span class="c1"># A derivative chain realizes complex denominator poles without factoring them.</span>
+    <span class="n">box</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;ControlBoxMemory_&#39;</span><span class="o">+</span><span class="n">control</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">box_rate</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;ControlBoxRate_&#39;</span><span class="o">+</span><span class="n">control</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">box_rate</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">box_rate</span><span class="p">,</span> <span class="p">(</span><span class="n">error</span><span class="o">-</span><span class="n">box</span><span class="o">-</span><span class="n">t1</span><span class="o">*</span><span class="n">box_rate</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">t1</span><span class="o">*</span><span class="n">t2</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+    <span class="n">demand</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;ControlBoxOutputPu&#39;</span><span class="p">,</span> <span class="n">box</span><span class="o">+</span><span class="n">t3</span><span class="o">*</span><span class="n">box_rate</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+    <span class="c1"># The actuator has one integral and two strictly proper denominator memories.</span>
+    <span class="n">position</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;ActuatorPositionPu_&#39;</span><span class="o">+</span><span class="n">control</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">rate</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;ActuatorRate_&#39;</span><span class="o">+</span><span class="n">control</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">acceleration</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;ActuatorAcceleration_&#39;</span><span class="o">+</span><span class="n">control</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="n">torque0</span><span class="p">)</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">rate</span><span class="p">,</span> <span class="n">acceleration</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">acceleration</span><span class="p">,</span> <span class="p">(</span><span class="n">gain</span><span class="o">*</span><span class="n">demand</span><span class="o">-</span><span class="n">rate</span><span class="o">-</span><span class="p">(</span><span class="n">t5</span><span class="o">+</span><span class="n">t6</span><span class="p">)</span><span class="o">*</span><span class="n">acceleration</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">t5</span><span class="o">*</span><span class="n">t6</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">throttle</span><span class="p">)</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">throttle</span><span class="o">-</span><span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">position</span><span class="o">+</span><span class="n">t4</span><span class="o">*</span><span class="n">rate</span><span class="p">,</span> <span class="n">minimum</span><span class="p">,</span> <span class="n">maximum</span><span class="p">))</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">throttle</span><span class="p">]</span> <span class="o">=</span> <span class="n">torque0</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">delay</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">torque</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;MechanicalTorquePu&#39;</span><span class="p">,</span> <span class="n">throttle</span><span class="p">,</span> <span class="n">torque0</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">torque</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;MechanicalTorquePu_&#39;</span><span class="o">+</span><span class="n">control</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">mode_dict</span><span class="p">[</span><span class="n">torque</span><span class="p">]</span> <span class="o">=</span> <span class="n">torque0</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">torque</span><span class="p">]</span> <span class="o">=</span> <span class="n">torque0</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">delay</span><span class="p">(</span><span class="n">throttle</span><span class="p">,</span> <span class="n">td</span><span class="p">,</span> <span class="n">torque</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;CombustionDelay&#39;</span><span class="p">))</span>
+    <span class="n">power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;MechanicalPowerPu&#39;</span><span class="p">,</span> <span class="n">torque</span><span class="o">*</span><span class="n">speed</span><span class="p">,</span> <span class="n">torque0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">control</span><span class="o">.</span><span class="n">finish</span><span class="p">((</span><span class="n">power</span><span class="p">,</span> <span class="n">torque</span><span class="p">,</span> <span class="n">throttle</span><span class="p">),</span> <span class="s1">&#39;Electronic speed control, bounded fuel flow and delayed combustion&#39;</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

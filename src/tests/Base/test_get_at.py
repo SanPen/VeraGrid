@@ -67,17 +67,17 @@ def test_load_getters_match_profiles():
         base_val = getattr(load, attr)
         for t_idx in [None, 0, 2, n_steps - 1]:
             expected = base_val if t_idx is None else prof.toarray()[t_idx]
-            result = getter(t_idx)
+            result = getter(t_idx, scn_idx=0)
             assert np.isclose(result, expected), (
                 f"Getter {getter.__name__} returned {result}, expected {expected} "
                 f"for t={t_idx} ({attr})"
             )
 
     # Check complex-valued getters
-    assert np.isclose(load.get_I_at(0), complex(load.get_Ir_at(0), load.get_Ii_at(0)))
-    assert np.isclose(load.get_I1_at(1), complex(load.get_Ir1_at(1), load.get_Ii1_at(1)))
-    assert np.isclose(load.get_Y2_at(2), complex(load.get_G2_at(2), load.get_B2_at(2)))
-    assert np.isclose(load.get_Y3_conj_at(3), complex(load.get_G3_at(3), -load.get_B3_at(3)))
+    assert np.isclose(load.get_I_at(0, scn_idx=0), complex(load.get_Ir_at(0, scn_idx=0), load.get_Ii_at(0, scn_idx=0)))
+    assert np.isclose(load.get_I1_at(1, scn_idx=0), complex(load.get_Ir1_at(1, scn_idx=0), load.get_Ii1_at(1, scn_idx=0)))
+    assert np.isclose(load.get_Y2_at(2, scn_idx=0), complex(load.get_G2_at(2, scn_idx=0), load.get_B2_at(2, scn_idx=0)))
+    assert np.isclose(load.get_Y3_conj_at(3, scn_idx=0), complex(load.get_G3_at(3, scn_idx=0), -load.get_B3_at(3, scn_idx=0)))
 
     print("✅ All get_*_at(t_idx) functions correctly match their profiles and attributes.")
 
@@ -131,7 +131,7 @@ def test_generator_getters_match_profiles():
         # Run checks for None (base value) and all time indices
         for t_idx in [None, 0, n_steps // 2, n_steps - 1]:
             expected = attr_value if t_idx is None else prof_value.toarray()[t_idx]
-            result = method(t_idx)
+            result = method(t_idx, scn_idx=0)
             if isinstance(prof_value, ProfileDevice):
                 assert result == expected, (
                     f"{name}({t_idx}) returned {result}, expected {expected}"
@@ -199,7 +199,7 @@ def test_shuntparent_getters_match_profiles():
 
             for t_idx in [None, 0, n_steps // 2, n_steps - 1]:
                 expected = attr_val if t_idx is None else arr[t_idx]
-                result = method(t_idx)
+                result = method(t_idx, scn_idx=0)
                 assert np.isclose(result, expected), (
                     f"{name}({t_idx}) returned {result}, expected {expected}"
                 )
@@ -212,9 +212,9 @@ def test_shuntparent_getters_match_profiles():
         "get_Yc_at": ("Gc", "Bc"),
     }.items():
         g_attr, b_attr = parts
-        g = getattr(shunt, f"get_{g_attr}_at")(0)
-        b = getattr(shunt, f"get_{b_attr}_at")(0)
-        y_complex = getattr(shunt, yname)(0)
+        g = getattr(shunt, f"get_{g_attr}_at")(0, scn_idx=0)
+        b = getattr(shunt, f"get_{b_attr}_at")(0, scn_idx=0)
+        y_complex = getattr(shunt, yname)(0, scn_idx=0)
         assert np.isclose(y_complex, complex(g, b)), f"{yname} mismatch"
 
     print("✅ All ShuntParent.get_*_at(t_idx) functions match their attributes and profiles correctly.")
@@ -272,7 +272,7 @@ def test_injectionparent_getters_match_profiles():
         # Check both None (base value) and numeric time indices
         for t_idx in [None, 0, n_steps // 2, n_steps - 1]:
             expected = attr_value if t_idx is None else arr[t_idx]
-            result = method(t_idx)
+            result = method(t_idx, scn_idx=0)
             assert np.isclose(result, expected), (
                 f"{name}({t_idx}) returned {result}, expected {expected}"
             )
@@ -343,7 +343,7 @@ def test_branchparent_getters_match_profiles():
 
         for t_idx in [None, 0, n_steps // 2, n_steps - 1]:
             expected = attr_val if t_idx is None else arr[t_idx]
-            result = method(t_idx)
+            result = method(t_idx, scn_idx=0)
             assert np.isclose(
                 result, expected
             ), f"{name}({t_idx}) returned {result}, expected {expected}"
@@ -409,7 +409,7 @@ def test_hvdcline_getters_match_profiles():
 
         for t_idx in [None, 0, n_steps // 2, n_steps - 1]:
             expected = attr_val if t_idx is None else arr[t_idx]
-            result = method(t_idx)
+            result = method(t_idx, scn_idx=0)
             assert np.isclose(
                 result, expected
             ), f"{name}({t_idx}) returned {result}, expected {expected}"
@@ -518,7 +518,7 @@ def test_controllablebranchparent_getters_match_profiles():
         # Check both None and valid time indices
         for t_idx in [None, 0, n_steps // 2, n_steps - 1]:
             expected = attr_val if t_idx is None else arr[t_idx]
-            result = method(t_idx)
+            result = method(t_idx, scn_idx=0)
             assert (
                 result == expected or np.isclose(result, expected)
             ), f"{name}({t_idx}) returned {result}, expected {expected}"

@@ -17,6 +17,7 @@ from VeraGridEngine.basic_structures import CxVec
 from VeraGridEngine.Devices.Profiles import ProfileBool, ProfileFloat
 from VeraGridEngine.Devices.Aggregation.facility import Facility
 from VeraGridEngine.Devices.Parents.editable_device import get_at, GCProp
+from VeraGridEngine.Devices.harmonic_spectrum import HarmonicSpectrum
 
 if TYPE_CHECKING:
     from VeraGridEngine.Devices.Associations.technology import Technology
@@ -41,6 +42,7 @@ class InjectionParent(DynamicDevice):
         'facility',
         'use_facility_control',
         'technologies',
+        'ancillary_services',
         '_scalable',
         '_shift_key',
         '_longitude',
@@ -55,9 +57,12 @@ class InjectionParent(DynamicDevice):
         "_phC",
         'color',
         '_market_unit',
+        'harmonic_spectrum',
     )
 
     LOCAL_PROPERTY_DECLARATIONS: Tuple[GCProp, ...] = (
+        GCProp(prop_name='harmonic_spectrum', tpe=DeviceType.HarmonicSpectrumDevice,
+               definition='Harmonic current spectrum associated with this injection.', cat=[PrpCat.PF3, PrpCat.Harmonics]),
         GCProp(
             prop_name='bus',
             units='',
@@ -144,6 +149,14 @@ class InjectionParent(DynamicDevice):
             cat=[PrpCat.OPF],
         ),
         GCProp(
+            prop_name='ancillary_services',
+            units='Currency/MWh',
+            tpe=SubObjectType.Associations,
+            definition='Ancillary service associations and reserve offer prices',
+            display=False,
+            cat=[PrpCat.OPF],
+        ),
+        GCProp(
             prop_name='market_unit',
             units='',
             tpe=DeviceType.MarketUnitDevice,
@@ -193,7 +206,7 @@ class InjectionParent(DynamicDevice):
             units='',
             tpe=ShuntConnectionType,
             definition='Connection type for 3-phase studies',
-            cat=[PrpCat.SC, PrpCat.PF3],
+            cat=[PrpCat.SC, PrpCat.PF3, PrpCat.Harmonics],
             dyn_ref=ParamPowerFlowReferenceType.injection_connection_type,
         ),
 
@@ -202,7 +215,7 @@ class InjectionParent(DynamicDevice):
             units='',
             tpe=bool,
             definition='Is the neutral connected? Active grounded-star loads and shunts ground the bus neutral when enabled.',
-            cat=[PrpCat.SC, PrpCat.PF3, PrpCat.EMT],
+            cat=[PrpCat.SC, PrpCat.PF3, PrpCat.EMT, PrpCat.Harmonics],
         ),
 
         GCProp(
@@ -210,7 +223,7 @@ class InjectionParent(DynamicDevice):
             units='',
             tpe=bool,
             definition='Is phase A connected?',
-            cat=[PrpCat.SC, PrpCat.PF3, PrpCat.EMT],
+            cat=[PrpCat.SC, PrpCat.PF3, PrpCat.EMT, PrpCat.Harmonics],
         ),
 
         GCProp(
@@ -218,7 +231,7 @@ class InjectionParent(DynamicDevice):
             units='',
             tpe=bool,
             definition='Is phase B connected?',
-            cat=[PrpCat.SC, PrpCat.PF3, PrpCat.EMT],
+            cat=[PrpCat.SC, PrpCat.PF3, PrpCat.EMT, PrpCat.Harmonics],
         ),
 
         GCProp(
@@ -226,7 +239,7 @@ class InjectionParent(DynamicDevice):
             units='',
             tpe=bool,
             definition='Is phase C connected?',
-            cat=[PrpCat.SC, PrpCat.PF3, PrpCat.EMT],
+            cat=[PrpCat.SC, PrpCat.PF3, PrpCat.EMT, PrpCat.Harmonics],
         ),
 
         GCProp(
@@ -295,10 +308,12 @@ class InjectionParent(DynamicDevice):
         self.opex = opex
 
         self.facility: Facility | None = None
+        self.harmonic_spectrum: HarmonicSpectrum | None = None
 
         self.use_facility_control = False
 
         self.technologies: Associations = Associations(device_type=DeviceType.Technology)
+        self.ancillary_services: Associations = Associations(device_type=DeviceType.AncillaryServiceDevice)
 
         self.scalable: bool = True
 
@@ -359,12 +374,13 @@ class InjectionParent(DynamicDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a active_prof')
 
-    def get_active_at(self, t: int | None) -> float:
+    def get_active_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return get_at(self.active, self.active_prof, t)
+        return get_at(self.active, self.active_prof, t, scn_idx)
 
     @property
     def Cost_prof(self) -> ProfileFloat:
@@ -383,12 +399,13 @@ class InjectionParent(DynamicDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Cost_prof')
 
-    def get_Cost_at(self, t: int | None) -> float:
+    def get_Cost_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return get_at(self.Cost, self.Cost_prof, t)
+        return get_at(self.Cost, self.Cost_prof, t, scn_idx)
 
     @property
     def shift_key_prof(self) -> ProfileFloat:
@@ -407,12 +424,12 @@ class InjectionParent(DynamicDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a shift_key_prof')
 
-    def get_shift_key_at(self, t: int | None) -> float:
+    def get_shift_key_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.shift_key, self.shift_key_prof, t)
+        return get_at(self.shift_key, self.shift_key_prof, t, scn_idx)
 
     @property
     def use_kw(self):
@@ -463,10 +480,11 @@ class InjectionParent(DynamicDevice):
         """
         return complex(0.0, 0.0)
 
-    def get_Sprof_with_sign(self) -> CxVec:
+    def get_Sprof_with_sign(self, scn_idx: int) -> CxVec:
         """
 
-        :return:
+        :param scn_idx: Stochastic scenario column to retrieve.
+        :return: Signed profile vector for one scenario.
         """
         return np.zeros(self.active_prof.size(), dtype=complex)
 
@@ -478,6 +496,16 @@ class InjectionParent(DynamicDevice):
         :return:
         """
         self.technologies.add_object(tech, val=val)
+
+    def associate_ancillary_service(self, service: object, offer_price: float = 0.0) -> None:
+        """
+        Associate an ancillary service with this injection device.
+
+        :param service: AncillaryService instance
+        :param offer_price: Reserve offer price (Currency/MWh)
+        :return: None
+        """
+        self.ancillary_services.add_object(service, val=float(offer_price))
 
     @property
     def tech_list(self) -> List[ALL_DEV_TYPES]:

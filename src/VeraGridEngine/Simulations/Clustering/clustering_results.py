@@ -19,11 +19,7 @@ class ClusteringResults(ResultsTemplate):
         ResultsProperty(name='original_sample_idx', tpe=IntVec, old_names=list(), expandable=False),
     )
 
-    __slots__ = (
-        "time_indices",
-        "sampled_probabilities",
-        "original_sample_idx"
-    )
+    __slots__ = ()
 
     def __init__(self,
                  time_indices: IntVec,

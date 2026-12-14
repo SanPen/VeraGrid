@@ -4,11 +4,13 @@
 # SPDX-License-Identifier: MPL-2.0
 from __future__ import annotations
 
-from typing import Union, Tuple
+from typing import Any, Union, Tuple
 import numpy as np
 import pandas as pd
 from VeraGridEngine.Devices.Substation.bus import Bus
-from VeraGridEngine.enumerations import BuildStatus, DeviceType, SubObjectType, PrpCat, ParamPowerFlowReferenceType
+from VeraGridEngine.enumerations import (BuildStatus, DeviceType, SubObjectType, PrpCat, ParamPowerFlowReferenceType,
+                                         EmtImpedanceEquivalent)
+from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Devices.Profiles import ProfileFloat
 from VeraGridEngine.Devices.Parents.injection_parent import InjectionParent
 from VeraGridEngine.Devices.admittance_matrix import AdmittanceMatrix
@@ -42,6 +44,8 @@ class ShuntParent(InjectionParent):
         '_Bc',
         '_Bc_prof',
         '_ysh',
+        '_emt_equivalent',
+        '_emt_equivalent_model',
     )
 
     LOCAL_PROPERTY_DECLARATIONS: Tuple[GCProp, ...] = (
@@ -144,6 +148,15 @@ class ShuntParent(InjectionParent):
             display=False,
             cat=[PrpCat.PF],
         ),
+        GCProp(
+            prop_name='emt_equivalent',
+            units='',
+            tpe=EmtImpedanceEquivalent,
+            definition='EMT model source. Template uses the assigned EMT template. Constant Z parallel/series '
+                       'derive an R-C (B>0), R-L (B<0) or R (B=0) impedance from this shunt per-phase G/B '
+                       'and connection at every EMT run.',
+            cat=[PrpCat.EMT],
+        ),
     )
 
     def __init__(self,
@@ -194,6 +207,10 @@ class ShuntParent(InjectionParent):
         :param build_status: BuildStatus
         :param device_type: DeviceType
         """
+        # The EMT model selection is declared first because the EMT model
+        # accessors of this class read it.
+        self._emt_equivalent: EmtImpedanceEquivalent = EmtImpedanceEquivalent.Template
+        self._emt_equivalent_model: Block | None = None
 
         InjectionParent.__init__(self,
                                  name=name,
@@ -258,12 +275,13 @@ class ShuntParent(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a G_prof')
 
-    def get_G_at(self, t: int | None) -> float:
+    def get_G_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return get_at(self.G, self.G_prof, t)
+        return get_at(self.G, self.G_prof, t, scn_idx)
 
     @property
     def Ga_prof(self) -> ProfileFloat:
@@ -282,12 +300,12 @@ class ShuntParent(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Ga_prof')
 
-    def get_Ga_at(self, t: int | None) -> float:
+    def get_Ga_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Ga, self.Ga_prof, t)
+        return get_at(self.Ga, self.Ga_prof, t, scn_idx)
 
     @property
     def Gb_prof(self) -> ProfileFloat:
@@ -306,12 +324,12 @@ class ShuntParent(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Gb_prof')
 
-    def get_Gb_at(self, t: int | None) -> float:
+    def get_Gb_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Gb, self.Gb_prof, t)
+        return get_at(self.Gb, self.Gb_prof, t, scn_idx)
 
     @property
     def Gc_prof(self) -> ProfileFloat:
@@ -330,12 +348,12 @@ class ShuntParent(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Gc_prof')
 
-    def get_Gc_at(self, t: int | None) -> float:
+    def get_Gc_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Gc, self.Gc_prof, t)
+        return get_at(self.Gc, self.Gc_prof, t, scn_idx)
 
     @property
     def B_prof(self) -> ProfileFloat:
@@ -354,12 +372,12 @@ class ShuntParent(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a B_prof')
 
-    def get_B_at(self, t: int | None) -> float:
+    def get_B_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.B, self.B_prof, t)
+        return get_at(self.B, self.B_prof, t, scn_idx)
 
     @property
     def Ba_prof(self) -> ProfileFloat:
@@ -378,12 +396,12 @@ class ShuntParent(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Ba_prof')
 
-    def get_Ba_at(self, t: int | None) -> float:
+    def get_Ba_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Ba, self.Ba_prof, t)
+        return get_at(self.Ba, self.Ba_prof, t, scn_idx)
 
     @property
     def Bb_prof(self) -> ProfileFloat:
@@ -402,12 +420,12 @@ class ShuntParent(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Bb_prof')
 
-    def get_Bb_at(self, t: int | None) -> float:
+    def get_Bb_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Bb, self.Bb_prof, t)
+        return get_at(self.Bb, self.Bb_prof, t, scn_idx)
 
     @property
     def Bc_prof(self) -> ProfileFloat:
@@ -426,12 +444,12 @@ class ShuntParent(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Bc_prof')
 
-    def get_Bc_at(self, t: int | None) -> float:
+    def get_Bc_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Bc, self.Bc_prof, t)
+        return get_at(self.Bc, self.Bc_prof, t, scn_idx)
 
     @property
     def G0_prof(self) -> ProfileFloat:
@@ -450,12 +468,12 @@ class ShuntParent(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a G_prof')
 
-    def get_G0_at(self, t: int | None) -> float:
+    def get_G0_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.G0, self.G0_prof, t)
+        return get_at(self.G0, self.G0_prof, t, scn_idx)
 
     @property
     def B0_prof(self) -> ProfileFloat:
@@ -474,12 +492,12 @@ class ShuntParent(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a B_prof')
 
-    def get_B0_at(self, t: int | None) -> float:
+    def get_B0_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.B0, self.B0_prof, t)
+        return get_at(self.B0, self.B0_prof, t, scn_idx)
 
     @property
     def ysh(self) -> AdmittanceMatrix:
@@ -488,7 +506,12 @@ class ShuntParent(InjectionParent):
         :return:
         """
         if self._ysh.size <= 0:
-            self.fill_3_phase_from_sequence()
+            if self.is_simulation_read_only():
+                return self._build_3_phase_ysh_from_sequence()
+            else:
+                self.fill_3_phase_from_sequence()
+        else:
+            pass
 
         return self._ysh
 
@@ -499,55 +522,153 @@ class ShuntParent(InjectionParent):
         else:
             raise ValueError(f'{val} is not a AdmittanceMatrix')
 
-    def get_Y_at(self, t: int | None) -> complex:
+    def get_Y_at(self, t: int | None, scn_idx: int) -> complex:
         """
         :param t:
         :return:
         """
-        return complex(self.get_G_at(t), self.get_B_at(t))
+        return complex(self.get_G_at(t, scn_idx), self.get_B_at(t, scn_idx))
 
-    def get_Ya_at(self, t: int | None) -> complex:
+    def get_Ya_at(self, t: int | None, scn_idx: int) -> complex:
         """
         :param t:
         :return:
         """
-        return complex(self.get_Ga_at(t), self.get_Ba_at(t))
+        return complex(self.get_Ga_at(t, scn_idx), self.get_Ba_at(t, scn_idx))
 
-    def get_Yb_at(self, t: int | None) -> complex:
+    def get_Yb_at(self, t: int | None, scn_idx: int) -> complex:
         """
         :param t:
         :return:
         """
-        return complex(self.get_Gb_at(t), self.get_Bb_at(t))
+        return complex(self.get_Gb_at(t, scn_idx), self.get_Bb_at(t, scn_idx))
 
-    def get_Yc_at(self, t: int | None) -> complex:
+    def get_Yc_at(self, t: int | None, scn_idx: int) -> complex:
         """
         :param t:
         :return:
         """
-        return complex(self.get_Gc_at(t), self.get_Bc_at(t))
+        return complex(self.get_Gc_at(t, scn_idx), self.get_Bc_at(t, scn_idx))
 
+    @property
+    def emt_equivalent(self) -> EmtImpedanceEquivalent:
+        """
+        Return the EMT model source of this shunt.
 
-    def fill_3_phase_from_sequence(self):
+        :return: Selected EMT equivalent.
+        """
+        return self._emt_equivalent
+
+    @emt_equivalent.setter
+    def emt_equivalent(self, val: EmtImpedanceEquivalent) -> None:
+        """
+        Select the EMT model source of this shunt.
+
+        A constant-impedance equivalent is rebuilt from the shunt data by every
+        EMT problem. Returning to ``Template`` discards that derived model; the
+        template or user EMT model, which the derived model never replaced,
+        becomes the EMT model again.
+
+        :param val: EMT equivalent selection.
+        :return: None.
+        """
+        if isinstance(val, EmtImpedanceEquivalent):
+            self._emt_equivalent = val
+            if val == EmtImpedanceEquivalent.Template:
+                self._emt_equivalent_model = None
+            else:
+                pass
+        else:
+            raise ValueError(f"EMT equivalent cannot accept {val}")
+
+    @property
+    def emt_model(self) -> Block:
+        """
+        Return the EMT model used by simulations.
+
+        While a constant-impedance equivalent is selected and an EMT problem
+        has derived it, that derived model is returned; otherwise the template
+        or user model.
+
+        :return: EMT symbolic block.
+        """
+        if self._emt_equivalent != EmtImpedanceEquivalent.Template and self._emt_equivalent_model is not None:
+            return self._emt_equivalent_model
+        else:
+            return self._emt_model
+
+    @emt_model.setter
+    def emt_model(self, val: Block) -> None:
+        """
+        Store the template or user EMT model.
+
+        A new model invalidates any derived equivalent, which the next EMT
+        problem rebuilds from the shunt data.
+
+        :param val: EMT symbolic block.
+        :return: None.
+        """
+        if isinstance(val, Block):
+            self._emt_model = val
+            self._emt_equivalent_model = None
+        else:
+            raise ValueError(f"EMT model cannot accept {val}")
+
+    def set_emt_equivalent_model(self, model: Block | None) -> None:
+        """
+        Store the constant-impedance EMT model derived by an EMT problem.
+
+        :param model: Derived EMT block, or ``None`` when the problem keeps the
+            template or user model for this shunt.
+        :return: None.
+        """
+        self._emt_equivalent_model = model
+
+    def get_snapshot_value(self, prop: GCProp) -> Any:
+        """
+        Return the stored value of one registered property.
+
+        The persisted EMT model is always the template or user model: the
+        derived constant-impedance block is rebuilt from the shunt data and
+        must not be saved as a second source of truth.
+
+        :param prop: Registered property.
+        :return: Stored value.
+        """
+        if prop.name == 'emt_model':
+            return self._emt_model
+        else:
+            return InjectionParent.get_snapshot_value(self, prop)
+
+    def _build_3_phase_ysh_from_sequence(self) -> AdmittanceMatrix:
+        """
+        Compute the 3-phase shunt admittance matrix from sequence parameters without mutating self.
+
+        :return: AdmittanceMatrix
+        """
+        ysh_mat: AdmittanceMatrix = AdmittanceMatrix(size=4)
+
+        y1: complex = self.G + 1j * self.B
+        y0: complex = self.G0 + 1j * self.B0
+
+        diag: complex = (2.0 * y1 + y0) / 3.0
+        off_diag: complex = (y0 - y1) / 3.0
+
+        yabc: np.ndarray = np.full((4, 4), off_diag)
+        np.fill_diagonal(yabc, diag)
+
+        ysh_mat.values = yabc
+        ysh_mat.phA = True
+        ysh_mat.phB = True
+        ysh_mat.phC = True
+        return ysh_mat
+
+    def fill_3_phase_from_sequence(self) -> None:
         """
         Fill the admittance
         :return:
         """
-        self.ysh = AdmittanceMatrix(size=4)
-
-        y1 = self.G + 1j * self.B
-        y0 = self.G0 + 1j * self.B0
-
-        diag = (2.0 * y1 + y0) / 3.0
-        off_diag = (y0 - y1) / 3.0
-
-        yabc = np.full((4, 4), off_diag)
-        np.fill_diagonal(yabc, diag)
-
-        self.ysh.values = yabc
-        self.ysh.phA = True
-        self.ysh.phB = True
-        self.ysh.phC = True
+        self.ysh = self._build_3_phase_ysh_from_sequence()
 
     # Scalar property accessors coerce assignments to the declared schema types.
 

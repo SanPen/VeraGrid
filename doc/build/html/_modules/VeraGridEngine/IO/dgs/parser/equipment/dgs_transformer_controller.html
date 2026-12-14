@@ -1,0 +1,355 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dgs.parser.equipment.dgs_transformer_controller &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dgs.parser.equipment.dgs_transformer_controller</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.dgs.parser.equipment.dgs_transformer_controller</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Attach native integrated transformer tap timers to RMS equations.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.branches.elmtr2</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmTr2</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.types.typtr2</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypTr2</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.dgs_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">DgsCircuit</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Branches.transformer</span><span class="w"> </span><span class="kn">import</span> <span class="n">Transformer2W</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Substation.bus</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bus</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.multi_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiCircuit</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.parser.core.dgs_import_metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">assign_import_template</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">heaviside</span><span class="p">,</span> <span class="nb">max</span> <span class="k">as</span> <span class="n">symbolic_max</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic_io</span><span class="w"> </span><span class="kn">import</span> <span class="n">duplicate_block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.procedural_logic</span><span class="w"> </span><span class="kn">import</span> <span class="n">DelayedStepControlLogic</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParamPowerFlowReferenceType</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span>
+
+
+<div class="viewcode-block" id="DgsTransformerRmsControlMode">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_transformer_controller.DgsTransformerRmsControlMode">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsTransformerRmsControlMode</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Integrated control modes represented by the imported tap equations.&quot;&quot;&quot;</span>
+
+    <span class="n">Voltage</span> <span class="o">=</span> <span class="s1">&#39;V&#39;</span>
+    <span class="n">ReactivePower</span> <span class="o">=</span> <span class="s1">&#39;Q&#39;</span></div>
+
+
+
+<div class="viewcode-block" id="install_dgs_transformer_controllers">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_transformer_controller.install_dgs_transformer_controllers">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">install_dgs_transformer_controllers</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">DgsCircuit</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Install enabled native controllers after physical branch preparation.</span>
+
+<span class="sd">    :param circuit: Imported electrical circuit with connected RMS shells.</span>
+<span class="sd">    :param source: Native equipment and type records.</span>
+<span class="sd">    :param logger: Diagnostics for unsupported or incomplete source controls.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">element</span><span class="p">:</span> <span class="n">ElmTr2</span>
+    <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">source</span><span class="o">.</span><span class="n">elmtr2s</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">element</span><span class="o">.</span><span class="n">iIntTapCtrl</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">element</span><span class="o">.</span><span class="n">outserv</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">control_mode</span><span class="p">:</span> <span class="n">DgsTransformerRmsControlMode</span> <span class="o">|</span> <span class="kc">None</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">control_mode</span> <span class="o">=</span> <span class="n">DgsTransformerRmsControlMode</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">imldc</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+                <span class="n">control_mode</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="n">host</span><span class="p">:</span> <span class="n">Transformer2W</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">device</span> <span class="k">for</span> <span class="n">device</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">transformers2w</span>
+                                               <span class="k">if</span> <span class="n">device</span><span class="o">.</span><span class="n">idtag</span> <span class="o">==</span> <span class="nb">str</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">ID</span><span class="p">)),</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">transformer_type</span><span class="p">:</span> <span class="n">TypTr2</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">record</span> <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">source</span><span class="o">.</span><span class="n">typtr2s</span>
+                                                    <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">ID</span> <span class="o">==</span> <span class="n">element</span><span class="o">.</span><span class="n">typ_id</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">host</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">transformer_type</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Integrated transformer RMS controller has no exact host/type&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">element</span><span class="o">.</span><span class="n">loc_name</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">control_mode</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Integrated transformer RMS control mode is unsupported&#39;</span><span class="p">,</span>
+                                 <span class="n">device</span><span class="o">=</span><span class="n">element</span><span class="o">.</span><span class="n">loc_name</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">element</span><span class="o">.</span><span class="n">imldc</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">Tctrl</span><span class="p">)</span> <span class="ow">or</span> <span class="n">element</span><span class="o">.</span><span class="n">Tctrl</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Integrated transformer RMS controller requires positive Tctrl&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">element</span><span class="o">.</span><span class="n">loc_name</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">transformer_type</span><span class="o">.</span><span class="n">itapch</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="p">(</span><span class="n">control_mode</span> <span class="o">==</span> <span class="n">DgsTransformerRmsControlMode</span><span class="o">.</span><span class="n">Voltage</span>
+                                                  <span class="ow">and</span> <span class="n">element</span><span class="o">.</span><span class="n">uset_mode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">):</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Integrated transformer RMS controller requires supported bounds and a tap table&#39;</span><span class="p">,</span>
+                                 <span class="n">device</span><span class="o">=</span><span class="n">element</span><span class="o">.</span><span class="n">loc_name</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">install_transformer_tap_controller</span><span class="p">(</span><span class="n">circuit</span><span class="p">,</span> <span class="n">element</span><span class="p">,</span> <span class="n">transformer_type</span><span class="p">,</span> <span class="n">host</span><span class="p">,</span> <span class="n">logger</span><span class="p">,</span> <span class="n">control_mode</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="install_transformer_tap_controller">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.equipment.html#VeraGridEngine.IO.dgs.parser.equipment.dgs_transformer_controller.install_transformer_tap_controller">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">install_transformer_tap_controller</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">element</span><span class="p">:</span> <span class="n">ElmTr2</span><span class="p">,</span>
+                                         <span class="n">transformer_type</span><span class="p">:</span> <span class="n">TypTr2</span><span class="p">,</span> <span class="n">host</span><span class="p">:</span> <span class="n">Transformer2W</span><span class="p">,</span>
+                                         <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">,</span>
+                                         <span class="n">control_mode</span><span class="p">:</span> <span class="n">DgsTransformerRmsControlMode</span> <span class="o">=</span> <span class="n">DgsTransformerRmsControlMode</span><span class="o">.</span><span class="n">Voltage</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Drive the existing physical tap magnitude with a bounded delayed counter.</span>
+
+<span class="sd">    :param circuit: Imported circuit owning canonical bus variables.</span>
+<span class="sd">    :param element: Native controller settings and initial tap position.</span>
+<span class="sd">    :param transformer_type: Native side, range and neutral position.</span>
+<span class="sd">    :param host: Physical transformer receiving its own controller template.</span>
+<span class="sd">    :param logger: Diagnostics for unresolved measurement or tap interfaces.</span>
+<span class="sd">    :param control_mode: Native controlled quantity.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">measured_bus</span><span class="p">:</span> <span class="n">Bus</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">control_mode</span> <span class="o">==</span> <span class="n">DgsTransformerRmsControlMode</span><span class="o">.</span><span class="n">Voltage</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">element</span><span class="o">.</span><span class="n">i_rem</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">measured_bus</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">bus</span> <span class="k">for</span> <span class="n">bus</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">buses</span> <span class="k">if</span> <span class="n">bus</span><span class="o">.</span><span class="n">idtag</span> <span class="o">==</span> <span class="n">element</span><span class="o">.</span><span class="n">p_rem</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">measured_bus</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">bus_to</span> <span class="k">if</span> <span class="n">element</span><span class="o">.</span><span class="n">iMeasLoc</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">host</span><span class="o">.</span><span class="n">bus_from</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">host</span><span class="o">.</span><span class="n">rms_template</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="p">(</span><span class="n">control_mode</span> <span class="o">==</span> <span class="n">DgsTransformerRmsControlMode</span><span class="o">.</span><span class="n">Voltage</span> <span class="ow">and</span> <span class="n">measured_bus</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Integrated transformer controlled measurement/model is unresolved&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">element</span><span class="o">.</span><span class="n">loc_name</span><span class="p">)</span>
+        <span class="k">return</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">RmsModelTemplate</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;DGS transformer voltage controller </span><span class="si">{</span><span class="n">element</span><span class="o">.</span><span class="n">ID</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">tpe</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">device_type</span>
+    <span class="c1"># Give this customized template distinct identities so the archive can</span>
+    <span class="c1"># persist it alongside the standard template and other tap controllers.</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">duplicate_block</span><span class="p">(</span>
+        <span class="n">block</span><span class="o">=</span><span class="n">host</span><span class="o">.</span><span class="n">rms_template</span><span class="o">.</span><span class="n">block</span><span class="p">,</span> <span class="n">var_factory</span><span class="o">=</span><span class="n">circuit</span><span class="o">.</span><span class="n">var_factory</span><span class="p">,</span> <span class="n">copy_diagram</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">block</span> <span class="o">=</span> <span class="n">block</span>
+    <span class="n">tap_owner</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">()</span>
+                             <span class="k">if</span> <span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">tap_module</span> <span class="ow">in</span> <span class="n">child</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">),</span> <span class="n">block</span><span class="p">)</span>
+    <span class="n">tap</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">tap_owner</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">tap_module</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">positions</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">tap_changer</span><span class="o">.</span><span class="n">total_positions</span>
+    <span class="k">if</span> <span class="n">tap</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">positions</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Integrated transformer RMS model has no controllable tap magnitude&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">element</span><span class="o">.</span><span class="n">loc_name</span><span class="p">)</span>
+        <span class="k">return</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">control_mode</span> <span class="o">==</span> <span class="n">DgsTransformerRmsControlMode</span><span class="o">.</span><span class="n">Voltage</span><span class="p">:</span>
+        <span class="n">measured</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">circuit</span><span class="o">.</span><span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;Controlled voltage&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Branch Q is already an internal algebraic output of this template.</span>
+        <span class="c1"># Connecting it back as an external input would create an alias cycle.</span>
+        <span class="n">measured</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">variable</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">out_vars</span> <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;Qf&#39;</span><span class="p">)</span>
+    <span class="n">step</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">circuit</span><span class="o">.</span><span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;Tap position index&#39;</span><span class="p">)</span>
+    <span class="n">lower</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">circuit</span><span class="o">.</span><span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;usp_low&#39;</span> <span class="k">if</span> <span class="n">control_mode</span> <span class="o">==</span> <span class="n">DgsTransformerRmsControlMode</span><span class="o">.</span><span class="n">Voltage</span>
+                                             <span class="k">else</span> <span class="s1">&#39;qsp_low&#39;</span><span class="p">)</span>
+    <span class="n">upper</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">circuit</span><span class="o">.</span><span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;usp_up&#39;</span> <span class="k">if</span> <span class="n">control_mode</span> <span class="o">==</span> <span class="n">DgsTransformerRmsControlMode</span><span class="o">.</span><span class="n">Voltage</span>
+                                             <span class="k">else</span> <span class="s1">&#39;qsp_up&#39;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">control_mode</span> <span class="o">==</span> <span class="n">DgsTransformerRmsControlMode</span><span class="o">.</span><span class="n">Voltage</span><span class="p">:</span>
+        <span class="c1"># Native voltage pickup increments the HV counter and decrements the LV counter.</span>
+        <span class="n">orientation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">transformer_type</span><span class="o">.</span><span class="n">tap_side</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="mf">1.0</span>
+        <span class="n">orientation</span> <span class="o">*=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">transformer_type</span><span class="o">.</span><span class="n">dutap</span> <span class="o">&gt;=</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="o">-</span><span class="mf">1.0</span>
+        <span class="n">lower_value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">usp_low</span>
+        <span class="n">upper_value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">usp_up</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Native Q uses the HV-side branch flow. Its tap direction follows the</span>
+        <span class="c1"># measured-side and winding-side relationship in the ElmTr2 reference.</span>
+        <span class="n">same_side</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">transformer_type</span><span class="o">.</span><span class="n">tap_side</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="n">positive_increment</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">transformer_type</span><span class="o">.</span><span class="n">phitr</span><span class="p">))</span> <span class="o">*</span> <span class="n">transformer_type</span><span class="o">.</span><span class="n">dutap</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+        <span class="n">orientation</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span> <span class="k">if</span> <span class="n">same_side</span> <span class="o">==</span> <span class="n">positive_increment</span> <span class="k">else</span> <span class="mf">1.0</span>
+        <span class="n">lower_value</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">qsp_low</span> <span class="o">/</span> <span class="n">circuit</span><span class="o">.</span><span class="n">Sbase</span>
+        <span class="n">upper_value</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">qsp_up</span> <span class="o">/</span> <span class="n">circuit</span><span class="o">.</span><span class="n">Sbase</span>
+    <span class="n">request</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="n">orientation</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">heaviside</span><span class="p">(</span><span class="n">lower</span> <span class="o">-</span> <span class="n">measured</span><span class="p">)</span> <span class="o">-</span> <span class="n">heaviside</span><span class="p">(</span><span class="n">measured</span> <span class="o">-</span> <span class="n">upper</span><span class="p">))</span>
+    <span class="c1"># Reuse the exact imported table, including LV inversion and signed taps.</span>
+    <span class="n">tap_expression</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="n">host</span><span class="o">.</span><span class="n">tap_changer</span><span class="o">.</span><span class="n">get_tap_module_at</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+    <span class="n">position</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">positions</span><span class="p">):</span>
+        <span class="n">increment</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">host</span><span class="o">.</span><span class="n">tap_changer</span><span class="o">.</span><span class="n">get_tap_module_at</span><span class="p">(</span><span class="n">position</span><span class="p">)</span>
+                            <span class="o">-</span> <span class="n">host</span><span class="o">.</span><span class="n">tap_changer</span><span class="o">.</span><span class="n">get_tap_module_at</span><span class="p">(</span><span class="n">position</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="n">tap_expression</span> <span class="o">+=</span> <span class="n">Const</span><span class="p">(</span><span class="n">increment</span><span class="p">)</span> <span class="o">*</span> <span class="n">heaviside</span><span class="p">(</span><span class="n">step</span> <span class="o">-</span> <span class="n">Const</span><span class="p">(</span><span class="n">position</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">))</span>
+    <span class="n">tap_owner</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">tap</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">tap_owner</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">tap_module</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">transformer_type</span><span class="o">.</span><span class="n">tap_side</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="c1"># The native series impedance is referred to the tapped LV winding.</span>
+        <span class="c1"># Moving that winding changes Z by the squared winding ratio; the</span>
+        <span class="c1"># from-side tap representation therefore scales admittance by m².</span>
+        <span class="n">conductance</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">tap_owner</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">g</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">susceptance</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">tap_owner</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">b</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">conductance</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">susceptance</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">substitutions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(((</span><span class="n">conductance</span><span class="p">,</span> <span class="n">conductance</span> <span class="o">*</span> <span class="n">tap</span> <span class="o">**</span> <span class="mi">2</span><span class="p">),</span>
+                                                  <span class="p">(</span><span class="n">susceptance</span><span class="p">,</span> <span class="n">susceptance</span> <span class="o">*</span> <span class="n">tap</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)))</span>
+            <span class="n">tap_owner</span><span class="o">.</span><span class="n">algebraic_eqs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">substitutions</span><span class="p">)</span> <span class="k">for</span> <span class="n">equation</span> <span class="ow">in</span> <span class="n">tap_owner</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">tap_owner</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tap</span><span class="p">)</span>
+    <span class="n">tap_owner</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tap</span> <span class="o">-</span> <span class="n">tap_expression</span><span class="p">)</span>
+    <span class="n">tap_owner</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">tap</span><span class="p">]</span> <span class="o">=</span> <span class="n">tap_expression</span>
+    <span class="k">if</span> <span class="n">control_mode</span> <span class="o">==</span> <span class="n">DgsTransformerRmsControlMode</span><span class="o">.</span><span class="n">Voltage</span><span class="p">:</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">in_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">measured</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">lower</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">lower_value</span><span class="p">,</span> <span class="n">upper_value</span><span class="p">))</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">upper</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">lower_value</span><span class="p">,</span> <span class="n">upper_value</span><span class="p">))</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">mode_dict</span><span class="p">[</span><span class="n">step</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">host</span><span class="o">.</span><span class="n">tap_changer</span><span class="o">.</span><span class="n">tap_position</span><span class="p">))</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">DelayedStepControlLogic</span><span class="p">(</span>
+        <span class="n">output_var_name</span><span class="o">=</span><span class="n">step</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">direction_expr</span><span class="o">=</span><span class="n">request</span><span class="p">,</span> <span class="n">step_delay</span><span class="o">=</span><span class="n">element</span><span class="o">.</span><span class="n">Tctrl</span><span class="p">,</span>
+        <span class="n">maximum_step</span><span class="o">=</span><span class="n">positions</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">output_var_uid</span><span class="o">=</span><span class="n">step</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;Native transformer tap controller&#39;</span><span class="p">,</span>
+        <span class="n">pickup_margin_expr</span><span class="o">=</span><span class="n">symbolic_max</span><span class="p">(</span><span class="n">lower</span> <span class="o">-</span> <span class="n">measured</span><span class="p">,</span> <span class="n">measured</span> <span class="o">-</span> <span class="n">upper</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">control_mode</span> <span class="o">==</span> <span class="n">DgsTransformerRmsControlMode</span><span class="o">.</span><span class="n">ReactivePower</span> <span class="k">else</span> <span class="kc">None</span><span class="p">))</span>
+    <span class="n">assign_import_template</span><span class="p">(</span><span class="n">host</span><span class="p">,</span> <span class="n">template</span><span class="p">)</span>
+    <span class="n">circuit</span><span class="o">.</span><span class="n">add_rms_model</span><span class="p">(</span><span class="n">template</span><span class="p">)</span>
+    <span class="c1"># Template assignment creates private variables; reconnect only its inputs</span>
+    <span class="c1"># to the canonical buses after cloning, as branch preparation already did.</span>
+    <span class="n">target</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">incoming</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">bus</span><span class="p">:</span> <span class="n">Bus</span>
+    <span class="n">reference</span><span class="p">:</span> <span class="n">VarPowerFlowReferenceType</span>
+    <span class="n">bus_reference</span><span class="p">:</span> <span class="n">VarPowerFlowReferenceType</span>
+    <span class="k">for</span> <span class="n">reference</span><span class="p">,</span> <span class="n">bus</span><span class="p">,</span> <span class="n">bus_reference</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="p">(</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vmf</span><span class="p">,</span> <span class="n">host</span><span class="o">.</span><span class="n">bus_from</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vm</span><span class="p">),</span>
+            <span class="p">(</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vaf</span><span class="p">,</span> <span class="n">host</span><span class="o">.</span><span class="n">bus_from</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Va</span><span class="p">),</span>
+            <span class="p">(</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vmt</span><span class="p">,</span> <span class="n">host</span><span class="o">.</span><span class="n">bus_to</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vm</span><span class="p">),</span>
+            <span class="p">(</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vat</span><span class="p">,</span> <span class="n">host</span><span class="o">.</span><span class="n">bus_to</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Va</span><span class="p">)):</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">rms_model</span><span class="o">.</span><span class="n">external_mapping</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">reference</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">incoming</span> <span class="o">=</span> <span class="n">bus</span><span class="o">.</span><span class="n">rms_model</span><span class="o">.</span><span class="n">external_mapping</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">bus_reference</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">target</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">incoming</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">rms_model</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">vars_to_subs</span><span class="o">=</span><span class="nb">list</span><span class="p">((</span><span class="n">target</span><span class="p">,)),</span> <span class="n">incoming_vars</span><span class="o">=</span><span class="nb">list</span><span class="p">((</span><span class="n">incoming</span><span class="p">,)))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Integrated transformer RMS terminal voltage is unresolved&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">element</span><span class="o">.</span><span class="n">loc_name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">control_mode</span> <span class="o">==</span> <span class="n">DgsTransformerRmsControlMode</span><span class="o">.</span><span class="n">Voltage</span> <span class="ow">and</span> <span class="n">measured_bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">measured_instance</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">variable</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">host</span><span class="o">.</span><span class="n">rms_model</span><span class="o">.</span><span class="n">in_vars</span> <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">measured</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">incoming_measurement</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">measured_bus</span><span class="o">.</span><span class="n">rms_model</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vm</span><span class="p">]</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">rms_model</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">vars_to_subs</span><span class="o">=</span><span class="nb">list</span><span class="p">((</span><span class="n">measured_instance</span><span class="p">,)),</span> <span class="n">incoming_vars</span><span class="o">=</span><span class="nb">list</span><span class="p">((</span><span class="n">incoming_measurement</span><span class="p">,)))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

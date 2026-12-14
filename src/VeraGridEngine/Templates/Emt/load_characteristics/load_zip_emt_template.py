@@ -11,19 +11,19 @@ import numpy as np
 
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
-from VeraGridEngine.Templates.template_catalogue import TemplateDefinition, TemplateProp
+from VeraGridEngine.Templates.template_types import TemplateDefinition, TemplateProp
 from VeraGridEngine.Templates.Emt.load_characteristics.load_RLC_emt_template import (
-    _get_active_phases,
-    _get_delta_branch_specs,
-    _get_phase_count_name,
+    get_active_phases,
+    get_delta_branch_specs,
+    get_phase_count_name,
     wrap_delta_referenced_load_emt_template,
     wrap_ground_referenced_load_emt_template,
 )
-from VeraGridEngine.Templates.template_catalogue import TemplateDefinition, TemplateProp
+from VeraGridEngine.Templates.template_types import TemplateDefinition, TemplateProp
 from VeraGridEngine.Utils.Symbolic.block import Expr, Var
 from VeraGridEngine.enumerations import DeviceType, ParamPowerFlowReferenceType, ShuntConnectionType, VarPowerFlowReferenceType
 
-def _get_current_reference(phase_label: str) -> VarPowerFlowReferenceType:
+def get_current_reference(phase_label: str) -> VarPowerFlowReferenceType:
     """Return the EMT injected-current reference enum for one phase.
 
     :param phase_label: Phase label ``A``, ``B`` or ``C``.
@@ -63,7 +63,7 @@ class LoadZipEmtTemplate(TemplateDefinition):
         )
 
 
-def _get_voltage_reference(phase_label: str) -> VarPowerFlowReferenceType:
+def get_voltage_reference(phase_label: str) -> VarPowerFlowReferenceType:
     """Return the EMT voltage enum for one active phase.
 
     :param phase_label: Phase label in ``A``, ``B`` or ``C``.
@@ -83,7 +83,7 @@ def _get_voltage_reference(phase_label: str) -> VarPowerFlowReferenceType:
     return reference
 
 
-def _get_api_power_references(phase_label: str) -> Tuple[ParamPowerFlowReferenceType, ParamPowerFlowReferenceType]:
+def get_api_power_references(phase_label: str) -> Tuple[ParamPowerFlowReferenceType, ParamPowerFlowReferenceType]:
     """Return the API active/reactive power enums for one active phase.
 
     :param phase_label: Phase label in ``A``, ``B`` or ``C``.
@@ -156,13 +156,13 @@ def get_load_ZIP_emt_template(
     :param name: Symbolic block name.
     :return: Configured EMT template.
     """
-    bus_active_phases: List[str] = _get_active_phases(phA=phA, phB=phB, phC=phC)
+    bus_active_phases: List[str] = get_active_phases(phA=phA, phB=phB, phC=phC)
     core_ph_a: bool = phA
     core_ph_b: bool = phB
     core_ph_c: bool = phC
 
     if connection_type == ShuntConnectionType.Delta:
-        branch_specs = _get_delta_branch_specs(bus_active_phases)
+        branch_specs = get_delta_branch_specs(bus_active_phases)
         if len(branch_specs) == 0:
             raise ValueError("Delta EMT ZIP loads require at least one active delta branch")
         else:
@@ -174,9 +174,9 @@ def get_load_ZIP_emt_template(
     else:
         pass
 
-    active_phases: List[str] = _get_active_phases(phA=core_ph_a, phB=core_ph_b, phC=core_ph_c)
+    active_phases: List[str] = get_active_phases(phA=core_ph_a, phB=core_ph_b, phC=core_ph_c)
     phase_count: int = len(bus_active_phases)
-    resolved_name: str = _get_phase_count_name(base_name="ZIP_Load_EMT", phase_count=phase_count, requested_name=name)
+    resolved_name: str = get_phase_count_name(base_name="ZIP_Load_EMT", phase_count=phase_count, requested_name=name)
 
     templ: EmtModelTemplate = EmtModelTemplate()
     templ.tpe = DeviceType.LoadDevice
@@ -248,7 +248,7 @@ def get_load_ZIP_emt_template(
         # the block connectivity automatically shrinks to the active phase set.
         voltage_var: Var = vf.add_var(
             name=f"v_{phase_label}",
-            reference=_get_voltage_reference(phase_label=phase_label),
+            reference=get_voltage_reference(phase_label=phase_label),
         )
         voltage_derivative_var: Var = vf.add_var(name=f"d_v_{phase_label}")
         p0_var: Var = vf.add_var(name=f"P0_{phase_label}")
@@ -293,7 +293,7 @@ def get_load_ZIP_emt_template(
         q_load_var: Var = vf.add_var(name=f"Q_{phase_label}")
         current_var: Var = vf.add_var(
             name=f"i_{phase_label}",
-            reference=_get_current_reference(phase_label),
+            reference=get_current_reference(phase_label),
         )
 
         v2_vars[phase_label] = v2_var
@@ -418,7 +418,7 @@ def get_load_ZIP_emt_template(
     for phase_label in active_phases:
         p_reference: ParamPowerFlowReferenceType
         q_reference: ParamPowerFlowReferenceType
-        p_reference, q_reference = _get_api_power_references(phase_label=phase_label)
+        p_reference, q_reference = get_api_power_references(phase_label=phase_label)
         api_obj_mapping[p_reference] = p0_vars[phase_label]
         api_obj_mapping[q_reference] = q0_vars[phase_label]
 

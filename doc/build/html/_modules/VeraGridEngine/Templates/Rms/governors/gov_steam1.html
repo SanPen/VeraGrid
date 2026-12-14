@@ -1,0 +1,628 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.governors.gov_steam1 &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.governors.gov_steam1</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.governors.gov_steam1</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="sd">&quot;&quot;&quot;Equation-backed CGMES GovSteam1 steam-turbine governor model.&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.governors.govsteam1</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">build_govsteam1_template</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BinOp</span><span class="p">,</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="GovSteam1Settings">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.gov_steam1.GovSteam1Settings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">GovSteam1Settings</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Topology and valve-curve values needed while building GovSteam1 equations.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;times&quot;</span><span class="p">,</span> <span class="s2">&quot;valve&quot;</span><span class="p">,</span> <span class="s2">&quot;gv_points&quot;</span><span class="p">,</span> <span class="s2">&quot;pgv_points&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">times</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+            <span class="n">valve</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+            <span class="n">gv_points</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+            <span class="n">pgv_points</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store time constants and six paired gate/power curve points.</span>
+
+<span class="sd">        :param times: CGMES T1 through T7 values in seconds.</span>
+<span class="sd">        :param valve: Whether to use the imported nonlinear valve characteristic.</span>
+<span class="sd">        :param gv_points: Six CGMES valve positions.</span>
+<span class="sd">        :param pgv_points: Six CGMES power values paired with ``gv_points``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">times</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">times</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">valve</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">valve</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gv_points</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">gv_points</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pgv_points</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">pgv_points</span></div>
+
+
+
+<div class="viewcode-block" id="build_gov_steam1_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.gov_steam1.build_gov_steam1_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_gov_steam1_template</span><span class="p">(</span>
+        <span class="n">vfactory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">settings</span><span class="p">:</span> <span class="n">GovSteam1Settings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the CGMES GovSteam1 equations with imported curve and exact zero-time stages.</span>
+
+<span class="sd">    :param vfactory: Factory used to allocate the template symbols.</span>
+<span class="sd">    :param name: Optional runtime model name.</span>
+<span class="sd">    :param settings: Imported stage times, valve selector, and curve points.</span>
+<span class="sd">    :return: Equation-backed template retaining every CGMES GovSteam1 scalar field.</span>
+<span class="sd">    :raises ValueError: Invalid time constants or an unordered nonlinear valve curve.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">active_settings</span><span class="p">:</span> <span class="n">GovSteam1Settings</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">GovSteam1Settings</span><span class="p">(</span>
+            <span class="n">times</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+            <span class="n">valve</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">gv_points</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.25</span><span class="p">),</span>
+            <span class="n">pgv_points</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.25</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">settings</span> <span class="ow">is</span> <span class="kc">None</span>
+        <span class="k">else</span> <span class="n">settings</span>
+    <span class="p">)</span>
+    <span class="n">template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;GovSteam1&quot;</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">active_settings</span><span class="o">.</span><span class="n">times</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;CGMES GovSteam1 time constants must be finite&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">active_settings</span><span class="o">.</span><span class="n">times</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">active_settings</span><span class="o">.</span><span class="n">times</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;CGMES GovSteam1 times must be nonnegative and T3 positive&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">active_settings</span><span class="o">.</span><span class="n">times</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">active_settings</span><span class="o">.</span><span class="n">times</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;CGMES GovSteam1 T1=0 requires T2=0 for a proper transfer&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">active_settings</span><span class="o">.</span><span class="n">valve</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span>
+            <span class="n">active_settings</span><span class="o">.</span><span class="n">gv_points</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">active_settings</span><span class="o">.</span><span class="n">gv_points</span><span class="p">[</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;CGMES GovSteam1 valve points must increase strictly&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># Start from the shipped governor graph, then repair the CGMES-specific curve</span>
+    <span class="c1"># and zero-time stages in this package without mutating the RMS implementation.</span>
+    <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_govsteam1_template</span><span class="p">(</span>
+        <span class="n">vf</span><span class="o">=</span><span class="n">vfactory</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="n">template_name</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">block</span>
+    <span class="n">parameter_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;enabled&quot;</span><span class="p">,</span> <span class="s2">&quot;mwbase&quot;</span><span class="p">,</span> <span class="s2">&quot;k&quot;</span><span class="p">,</span> <span class="s2">&quot;t1&quot;</span><span class="p">,</span> <span class="s2">&quot;t2&quot;</span><span class="p">,</span> <span class="s2">&quot;t3&quot;</span><span class="p">,</span> <span class="s2">&quot;uo&quot;</span><span class="p">,</span> <span class="s2">&quot;uc&quot;</span><span class="p">,</span> <span class="s2">&quot;pmax&quot;</span><span class="p">,</span> <span class="s2">&quot;pmin&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;t4&quot;</span><span class="p">,</span> <span class="s2">&quot;k1&quot;</span><span class="p">,</span> <span class="s2">&quot;k2&quot;</span><span class="p">,</span> <span class="s2">&quot;t5&quot;</span><span class="p">,</span> <span class="s2">&quot;k3&quot;</span><span class="p">,</span> <span class="s2">&quot;k4&quot;</span><span class="p">,</span> <span class="s2">&quot;t6&quot;</span><span class="p">,</span> <span class="s2">&quot;k5&quot;</span><span class="p">,</span> <span class="s2">&quot;k6&quot;</span><span class="p">,</span> <span class="s2">&quot;t7&quot;</span><span class="p">,</span> <span class="s2">&quot;k7&quot;</span><span class="p">,</span> <span class="s2">&quot;k8&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;db1&quot;</span><span class="p">,</span> <span class="s2">&quot;eps&quot;</span><span class="p">,</span> <span class="s2">&quot;sdb1&quot;</span><span class="p">,</span> <span class="s2">&quot;sdb2&quot;</span><span class="p">,</span> <span class="s2">&quot;db2&quot;</span><span class="p">,</span> <span class="s2">&quot;valve&quot;</span><span class="p">,</span> <span class="s2">&quot;gv1&quot;</span><span class="p">,</span> <span class="s2">&quot;pgv1&quot;</span><span class="p">,</span> <span class="s2">&quot;gv2&quot;</span><span class="p">,</span> <span class="s2">&quot;pgv2&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;gv3&quot;</span><span class="p">,</span> <span class="s2">&quot;pgv3&quot;</span><span class="p">,</span> <span class="s2">&quot;gv4&quot;</span><span class="p">,</span> <span class="s2">&quot;pgv4&quot;</span><span class="p">,</span> <span class="s2">&quot;gv5&quot;</span><span class="p">,</span> <span class="s2">&quot;pgv5&quot;</span><span class="p">,</span> <span class="s2">&quot;gv6&quot;</span><span class="p">,</span> <span class="s2">&quot;pgv6&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">parameter_name</span> <span class="ow">in</span> <span class="n">parameter_names</span><span class="p">:</span>
+        <span class="n">parameter_variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;GovSteam1.</span><span class="si">{</span><span class="n">parameter_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">parameter_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;gv&quot;</span><span class="p">):</span>
+            <span class="n">point_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">parameter_name</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span> <span class="o">-</span> <span class="mi">1</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">parameter_variable</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span>
+                <span class="n">active_settings</span><span class="o">.</span><span class="n">gv_points</span><span class="p">[</span><span class="n">point_index</span><span class="p">]</span>
+            <span class="p">)</span>
+        <span class="k">elif</span> <span class="n">parameter_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;pgv&quot;</span><span class="p">):</span>
+            <span class="n">point_index</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">parameter_name</span><span class="p">[</span><span class="mi">3</span><span class="p">:])</span> <span class="o">-</span> <span class="mi">1</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">parameter_variable</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span>
+                <span class="n">active_settings</span><span class="o">.</span><span class="n">pgv_points</span><span class="p">[</span><span class="n">point_index</span><span class="p">]</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">parameter_variable</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+
+    <span class="c1"># Restore the exact imported T values after the native builder&#39;s small-time</span>
+    <span class="c1"># numerical substitutions, because zero stages are removed below.</span>
+    <span class="n">runtime_times</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="s2">&quot;gov.t1_&quot;</span><span class="p">,</span> <span class="n">active_settings</span><span class="o">.</span><span class="n">times</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+        <span class="p">(</span><span class="s2">&quot;gov.t2_&quot;</span><span class="p">,</span> <span class="n">active_settings</span><span class="o">.</span><span class="n">times</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
+        <span class="p">(</span><span class="s2">&quot;gov.t3_&quot;</span><span class="p">,</span> <span class="n">active_settings</span><span class="o">.</span><span class="n">times</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span>
+        <span class="p">(</span><span class="s2">&quot;gov.t4_&quot;</span><span class="p">,</span> <span class="n">active_settings</span><span class="o">.</span><span class="n">times</span><span class="p">[</span><span class="mi">3</span><span class="p">]),</span>
+        <span class="p">(</span><span class="s2">&quot;gov.t5_&quot;</span><span class="p">,</span> <span class="n">active_settings</span><span class="o">.</span><span class="n">times</span><span class="p">[</span><span class="mi">4</span><span class="p">]),</span>
+        <span class="p">(</span><span class="s2">&quot;gov.t6_&quot;</span><span class="p">,</span> <span class="n">active_settings</span><span class="o">.</span><span class="n">times</span><span class="p">[</span><span class="mi">5</span><span class="p">]),</span>
+        <span class="p">(</span><span class="s2">&quot;gov.t7_&quot;</span><span class="p">,</span> <span class="n">active_settings</span><span class="o">.</span><span class="n">times</span><span class="p">[</span><span class="mi">6</span><span class="p">]),</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">runtime_prefix</span><span class="p">,</span> <span class="n">time_value</span> <span class="ow">in</span> <span class="n">runtime_times</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">parameter_variable</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">parameter_variable</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">runtime_prefix</span><span class="si">}{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">):</span>
+                <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">parameter_variable</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span>
+                    <span class="n">time_value</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">parameter_variable</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+    <span class="c1"># Replace the fixed RMS valve curve with the six exact CGMES points.</span>
+    <span class="n">gate_variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">curve_output</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">gate_points</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">power_points</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;gov.backlashHysteresis.y_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">):</span>
+            <span class="n">gate_variable</span> <span class="o">=</span> <span class="n">variable</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;gov.pgv.y[1]_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">):</span>
+            <span class="n">curve_output</span> <span class="o">=</span> <span class="n">variable</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">for</span> <span class="n">point_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">):</span>
+        <span class="n">point_gate_variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">find_variable</span><span class="p">(</span>
+            <span class="nb">list</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>
+            <span class="sa">f</span><span class="s2">&quot;GovSteam1.gv</span><span class="si">{</span><span class="n">point_index</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">power_variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">find_variable</span><span class="p">(</span>
+            <span class="nb">list</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>
+            <span class="sa">f</span><span class="s2">&quot;GovSteam1.pgv</span><span class="si">{</span><span class="n">point_index</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">point_gate_variable</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">power_variable</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">gate_points</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">point_gate_variable</span><span class="p">)</span>
+            <span class="n">power_points</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">power_variable</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">gate_variable</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">curve_output</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">gate_points</span><span class="p">)</span> <span class="o">==</span> <span class="mi">6</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">power_points</span><span class="p">)</span> <span class="o">==</span> <span class="mi">6</span><span class="p">:</span>
+        <span class="n">curve_expression</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">build_gov_steam1_valve_curve</span><span class="p">(</span>
+            <span class="n">gate</span><span class="o">=</span><span class="n">gate_variable</span><span class="p">,</span>
+            <span class="n">gv_points</span><span class="o">=</span><span class="p">(</span><span class="n">gate_points</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">gate_points</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">gate_points</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">gate_points</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">gate_points</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">gate_points</span><span class="p">[</span><span class="mi">5</span><span class="p">]),</span>
+            <span class="n">pgv_points</span><span class="o">=</span><span class="p">(</span><span class="n">power_points</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">power_points</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">power_points</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">power_points</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">power_points</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">power_points</span><span class="p">[</span><span class="mi">5</span><span class="p">]),</span>
+        <span class="p">)</span>
+        <span class="n">replace_algebraic_equation</span><span class="p">(</span>
+            <span class="n">block</span><span class="o">=</span><span class="n">block</span><span class="p">,</span>
+            <span class="n">output_variable</span><span class="o">=</span><span class="n">curve_output</span><span class="p">,</span>
+            <span class="n">expression</span><span class="o">=</span><span class="n">curve_expression</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;CGMES GovSteam1 valve curve variables could not be resolved&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Remove each zero-time turbine lag by substituting its exact algebraic limit.</span>
+    <span class="n">lag_stages</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;gov.firstOrder3.y_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;gov.firstOrder2.y_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">),</span>
+        <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;gov.firstOrder2.y_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;gov.firstOrder1.y_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">),</span>
+        <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;gov.firstOrder1.y_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;gov.firstOrder.y_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">),</span>
+        <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;gov.firstOrder.y_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;gov.switch2.y_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">time_index</span><span class="p">,</span> <span class="n">state_name</span><span class="p">,</span> <span class="n">input_name</span> <span class="ow">in</span> <span class="n">lag_stages</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">active_settings</span><span class="o">.</span><span class="n">times</span><span class="p">[</span><span class="n">time_index</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="n">state_variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">find_variable</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">,</span> <span class="n">state_name</span><span class="p">)</span>
+            <span class="n">input_variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">find_variable</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">,</span> <span class="n">input_name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">input_variable</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">input_variable</span> <span class="o">=</span> <span class="n">find_variable</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">,</span> <span class="n">input_name</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="n">state_variable</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">input_variable</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">eliminate_state</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="n">state_variable</span><span class="p">,</span> <span class="n">input_variable</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;CGMES GovSteam1 zero-time stage ports could not be resolved&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># Event guards use the DAE assignment at initialization, not the native pre-event seed.</span>
+    <span class="k">for</span> <span class="n">equation</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">:</span>
+        <span class="k">if</span> <span class="p">(</span>
+                <span class="nb">isinstance</span><span class="p">(</span><span class="n">equation</span><span class="p">,</span> <span class="n">BinOp</span><span class="p">)</span>
+                <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">equation</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">Var</span><span class="p">)</span>
+                <span class="ow">and</span> <span class="n">equation</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;$whenCondition&quot;</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">equation</span><span class="o">.</span><span class="n">left</span><span class="p">]</span> <span class="o">=</span> <span class="n">equation</span><span class="o">.</span><span class="n">right</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># T1=T2=0 is the exact static gain limit; T1=0 with T2&gt;0 was rejected above.</span>
+    <span class="k">if</span> <span class="n">active_settings</span><span class="o">.</span><span class="n">times</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">transfer_output</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">find_variable</span><span class="p">(</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">&quot;gov.transferFunction.y_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">transfer_state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">find_variable</span><span class="p">(</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">&quot;gov.transferFunction.x_scaled[1]_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">transfer_detail</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">find_variable</span><span class="p">(</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">&quot;gov.transferFunction.x[1]_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">speed_deadband</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">find_variable</span><span class="p">(</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">&quot;gov.switch.y_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">governor_gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">find_variable</span><span class="p">(</span>
+            <span class="nb">list</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>
+            <span class="sa">f</span><span class="s2">&quot;gov.K_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+                <span class="n">transfer_output</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="ow">and</span> <span class="n">transfer_state</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="ow">and</span> <span class="n">transfer_detail</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="ow">and</span> <span class="n">speed_deadband</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="ow">and</span> <span class="n">governor_gain</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="p">):</span>
+            <span class="n">remove_algebraic_variable</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="n">transfer_output</span><span class="p">)</span>
+            <span class="n">substitute_variable</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="n">transfer_output</span><span class="p">,</span> <span class="n">governor_gain</span> <span class="o">*</span> <span class="n">speed_deadband</span><span class="p">)</span>
+            <span class="n">remove_algebraic_variable</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="n">transfer_detail</span><span class="p">)</span>
+            <span class="n">eliminate_state</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="n">transfer_state</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+            <span class="n">replace_event_value</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;gov.transferFunction.d_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">vfactory</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;CGMES GovSteam1 zero-time governor transfer ports could not be resolved&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># Expose total steam power so the importer can attach one mechanical input.</span>
+    <span class="n">first_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">find_variable</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;gov.Pm1Pu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">second_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">find_variable</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;gov.Pm2Pu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">first_power</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">second_power</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">total_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;PmPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">total_power</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">total_power</span> <span class="o">-</span> <span class="n">first_power</span> <span class="o">-</span> <span class="n">second_power</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">out_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">total_power</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">total_power</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">first_power</span><span class="p">]</span> <span class="o">+</span> <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">second_power</span><span class="p">]</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;CGMES GovSteam1 turbine-power ports could not be resolved&quot;</span><span class="p">)</span>
+
+    <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="s2">&quot;CGMES GovSteam1 with RDF valve curve and exact zero-time stage limits.&quot;</span>
+    <span class="k">return</span> <span class="n">template</span></div>
+
+
+
+<div class="viewcode-block" id="build_gov_steam1_valve_curve">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.gov_steam1.build_gov_steam1_valve_curve">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_gov_steam1_valve_curve</span><span class="p">(</span>
+        <span class="n">gate</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+        <span class="n">gv_points</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">],</span>
+        <span class="n">pgv_points</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Expr</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the IEC piecewise-linear gate-to-power characteristic.</span>
+
+<span class="sd">    :param gate: Backlash-adjusted gate position.</span>
+<span class="sd">    :param gv_points: Imported gate positions in ascending order.</span>
+<span class="sd">    :param pgv_points: Imported power values paired to ``gv_points``.</span>
+<span class="sd">    :return: Piecewise-linear symbolic expression with constant endpoint extension.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Clamped segment increments stay continuous at every imported breakpoint.</span>
+    <span class="n">expression</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">pgv_points</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">point_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+        <span class="n">lower_gate</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">gv_points</span><span class="p">[</span><span class="n">point_index</span><span class="p">]</span>
+        <span class="n">upper_gate</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">gv_points</span><span class="p">[</span><span class="n">point_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">lower_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">pgv_points</span><span class="p">[</span><span class="n">point_index</span><span class="p">]</span>
+        <span class="n">upper_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">pgv_points</span><span class="p">[</span><span class="n">point_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">slope</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">upper_power</span> <span class="o">-</span> <span class="n">lower_power</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">upper_gate</span> <span class="o">-</span> <span class="n">lower_gate</span><span class="p">)</span>
+        <span class="n">segment_increment</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span>
+            <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">gate</span> <span class="o">-</span> <span class="n">lower_gate</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)),</span>
+            <span class="n">upper_gate</span> <span class="o">-</span> <span class="n">lower_gate</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">expression</span> <span class="o">=</span> <span class="n">expression</span> <span class="o">+</span> <span class="n">slope</span> <span class="o">*</span> <span class="n">segment_increment</span>
+    <span class="k">return</span> <span class="n">expression</span></div>
+
+
+
+<div class="viewcode-block" id="find_variable">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.gov_steam1.find_variable">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">find_variable</span><span class="p">(</span><span class="n">variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">],</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Find a symbolic variable by its exact runtime name.</span>
+
+<span class="sd">    :param variables: Runtime variables exposed by one equation block.</span>
+<span class="sd">    :param name: Exact symbolic variable name.</span>
+<span class="sd">    :return: Matching variable, or ``None`` when absent.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">variables</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">name</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">variable</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="replace_algebraic_equation">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.gov_steam1.replace_algebraic_equation">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">replace_algebraic_equation</span><span class="p">(</span><span class="n">block</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="n">output_variable</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span> <span class="n">expression</span><span class="p">:</span> <span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Replace the equation defining one algebraic output.</span>
+
+<span class="sd">    :param block: GovSteam1 equation block.</span>
+<span class="sd">    :param output_variable: Variable defined by the equation being replaced.</span>
+<span class="sd">    :param expression: New right-hand-side expression.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">equation_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">equation</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">equation</span><span class="p">,</span> <span class="n">BinOp</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">equation</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">Var</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">equation</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">uid</span> <span class="o">==</span> <span class="n">output_variable</span><span class="o">.</span><span class="n">uid</span><span class="p">:</span>
+                <span class="n">equation_index</span> <span class="o">=</span> <span class="n">index</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">equation_index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">[</span><span class="n">equation_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">output_variable</span> <span class="o">-</span> <span class="n">expression</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;GovSteam1 equation for </span><span class="si">{</span><span class="n">output_variable</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> is missing&quot;</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="remove_algebraic_variable">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.gov_steam1.remove_algebraic_variable">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_algebraic_variable</span><span class="p">(</span><span class="n">block</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="n">variable</span><span class="p">:</span> <span class="n">Var</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Remove an algebraic output and its defining equation.</span>
+
+<span class="sd">    :param block: GovSteam1 equation block.</span>
+<span class="sd">    :param variable: Algebraic variable to remove.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">equation_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">equation</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">equation</span><span class="p">,</span> <span class="n">BinOp</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">equation</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">Var</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">equation</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">uid</span> <span class="o">==</span> <span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">:</span>
+                <span class="n">equation_index</span> <span class="o">=</span> <span class="n">index</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">equation_index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">equation_index</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">variable_index</span><span class="p">,</span> <span class="n">algebraic_variable</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">algebraic_variable</span><span class="o">.</span><span class="n">uid</span> <span class="o">==</span> <span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">:</span>
+                <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">variable_index</span><span class="p">)</span>
+                <span class="k">break</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;GovSteam1 algebraic equation for </span><span class="si">{</span><span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> is missing&quot;</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="eliminate_state">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.gov_steam1.eliminate_state">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">eliminate_state</span><span class="p">(</span><span class="n">block</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="n">state_variable</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span> <span class="n">replacement</span><span class="p">:</span> <span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Replace one differential state by its exact algebraic limit.</span>
+
+<span class="sd">    :param block: GovSteam1 equation block.</span>
+<span class="sd">    :param state_variable: State variable to remove.</span>
+<span class="sd">    :param replacement: Algebraic expression equal to the state when its time is zero.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">state_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">uid</span> <span class="o">==</span> <span class="n">state_variable</span><span class="o">.</span><span class="n">uid</span><span class="p">:</span>
+            <span class="n">state_index</span> <span class="o">=</span> <span class="n">index</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">state_index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">state_index</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">state_index</span><span class="p">)</span>
+        <span class="n">substitute_variable</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="n">state_variable</span><span class="p">,</span> <span class="n">replacement</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">state_variable</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">removed_diff_variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">diff_variable</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">diff_vars</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">diff_variable</span><span class="o">.</span><span class="n">base_var</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">diff_variable</span><span class="o">.</span><span class="n">base_var</span><span class="o">.</span><span class="n">uid</span> <span class="o">==</span> <span class="n">state_variable</span><span class="o">.</span><span class="n">uid</span><span class="p">:</span>
+                    <span class="n">removed_diff_variables</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">diff_variable</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">for</span> <span class="n">diff_variable</span> <span class="ow">in</span> <span class="n">removed_diff_variables</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">diff_index</span><span class="p">,</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">diff_vars</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">uid</span> <span class="o">==</span> <span class="n">diff_variable</span><span class="o">.</span><span class="n">uid</span><span class="p">:</span>
+                    <span class="n">block</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">diff_index</span><span class="p">)</span>
+                    <span class="k">break</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">diff_init_eqs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">diff_variable</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;GovSteam1 state </span><span class="si">{</span><span class="n">state_variable</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> is missing&quot;</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="substitute_variable">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.gov_steam1.substitute_variable">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">substitute_variable</span><span class="p">(</span><span class="n">block</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="n">variable</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span> <span class="n">replacement</span><span class="p">:</span> <span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Substitute one symbolic variable throughout a block&#39;s equations.</span>
+
+<span class="sd">    :param block: GovSteam1 equation block.</span>
+<span class="sd">    :param variable: Variable to replace.</span>
+<span class="sd">    :param replacement: Replacement expression.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">substitutions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">variable</span><span class="p">:</span> <span class="n">replacement</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">equation</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">):</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">substitutions</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">equation</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">):</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">substitutions</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">event_variable</span><span class="p">,</span> <span class="n">event_value</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">event_value</span><span class="p">,</span> <span class="n">Expr</span><span class="p">):</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">event_variable</span><span class="p">]</span> <span class="o">=</span> <span class="n">event_value</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">substitutions</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">for</span> <span class="n">mode_variable</span><span class="p">,</span> <span class="n">mode_value</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">mode_dict</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">mode_value</span><span class="p">,</span> <span class="n">Expr</span><span class="p">):</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">mode_dict</span><span class="p">[</span><span class="n">mode_variable</span><span class="p">]</span> <span class="o">=</span> <span class="n">mode_value</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">substitutions</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">for</span> <span class="n">initialized_variable</span><span class="p">,</span> <span class="n">initial_value</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+        <span class="k">if</span> <span class="n">initialized_variable</span><span class="o">.</span><span class="n">uid</span> <span class="o">==</span> <span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">:</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">initialized_variable</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">initial_value</span><span class="p">,</span> <span class="n">Expr</span><span class="p">):</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">initialized_variable</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_value</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">substitutions</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">for</span> <span class="n">differential_variable</span><span class="p">,</span> <span class="n">differential_value</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">diff_init_eqs</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">differential_value</span><span class="p">,</span> <span class="n">Expr</span><span class="p">):</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">diff_init_eqs</span><span class="p">[</span><span class="n">differential_variable</span><span class="p">]</span> <span class="o">=</span> <span class="n">differential_value</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">substitutions</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="replace_event_value">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.gov_steam1.replace_event_value">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">replace_event_value</span><span class="p">(</span>
+        <span class="n">block</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">vfactory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Set one runtime event to a finite scalar value.</span>
+
+<span class="sd">    :param block: GovSteam1 equation block.</span>
+<span class="sd">    :param name: Exact runtime event name.</span>
+<span class="sd">    :param value: Replacement scalar event value.</span>
+<span class="sd">    :param vfactory: Factory that creates the event constant.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">event_variable</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">event_variable</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">name</span><span class="p">:</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">event_variable</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">,</span>
+                <span class="n">name</span><span class="o">=</span><span class="n">event_variable</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

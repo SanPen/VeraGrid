@@ -62,6 +62,22 @@ VeraGridEngine.Simulations.EMT.initialization\_emt module
    :show-inheritance:
    :undoc-members:
 
+VeraGridEngine.Simulations.EMT.injection\_operating\_point module
+-----------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Simulations.EMT.injection_operating_point
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Simulations.EMT.periodic\_initialization\_emt module
+-------------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Simulations.EMT.periodic_initialization_emt
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 Module contents
 ---------------
 

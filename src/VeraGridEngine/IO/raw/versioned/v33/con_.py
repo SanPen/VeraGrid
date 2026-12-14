@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""POM 33.10 section 8.1.4 defines legacy events; no categories or node-breaker records. Extended shunt controls arrived in 35.2."""
+"""Version 33 supports legacy events; categories, node-breaker records and extended shunt controls are version-dependent."""
 from VeraGridEngine.IO.raw.psse_auxiliary import PsseVersion, BusInputMode
 from VeraGridEngine.IO.raw.versioned.base.auxiliary import FeatureSupport
 from VeraGridEngine.IO.raw.versioned.base.con_ import RawCon

@@ -70,11 +70,15 @@ def linear_reference(grid: vge.MultiCircuit, reference: complex | None = None) -
     rhs[1] = generator.Vset if reference is None else reference
     if generator.conn == ShuntConnectionType.GroundedStar:
         z0 = complex(generator.R0, generator.X0)
-        if z0 == 0j:
+        if abs(z0) < 1e-12:
             matrix[0, :3], matrix[0, 3:] = transform[0], 0
         else:
             matrix[0, :3] += transform[0] / z0
-    matrix[2, :3] += transform[2] / complex(generator.R2, generator.X2)
+    z2: complex = complex(generator.R2, generator.X2)
+    if abs(z2) < 1e-12:
+        matrix[2, :3], matrix[2, 3:] = transform[2], 0
+    else:
+        matrix[2, :3] += transform[2] / z2
     return np.linalg.solve(matrix, rhs).reshape(2, 3), series
 
 
@@ -150,11 +154,25 @@ def test_synchronous_slack_preserves_complex_u1_reference() -> None:
 
 
 @pytest.mark.parametrize('solver', (vge.SolverType.NR, vge.SolverType.LM, vge.SolverType.PowellDogLeg))
-def test_ideal_z0_slack_keeps_u0_constraint_and_u1_reference(solver) -> None:
-    """An ideal zero-sequence source carries I0 while its finite Z2 still responds to U2."""
-    grid = make_grid()
-    generator = grid.generators[0]
-    generator.R0 = generator.X0 = 0
+@pytest.mark.parametrize('ideal_sequence', (0, 2))
+def test_ideal_slack_keeps_sequence_constraint_and_u1_reference(solver: vge.SolverType,
+                                                               ideal_sequence: int) -> None:
+    """Compare an ideal slack sequence against an independent complex nodal solution.
+
+    :param solver: Three-phase solver to check.
+    :param ideal_sequence: Sequence whose voltage is constrained to zero.
+    :return: None.
+    """
+    grid: vge.MultiCircuit = make_grid()
+    generator: vge.Generator = grid.generators[0]
+    if ideal_sequence == 0:
+        generator.R0 = generator.X0 = 0.0
+        finite_sequence: int = 2
+        impedance: complex = complex(generator.R2, generator.X2)
+    else:
+        generator.R2 = generator.X2 = 1e-20
+        finite_sequence = 0
+        impedance = complex(generator.R0, generator.X0)
     expected, series = linear_reference(grid)
     result = vge.power_flow3ph(grid, options(solver))
     assert result.converged
@@ -163,10 +181,9 @@ def test_ideal_z0_slack_keeps_u0_constraint_and_u1_reference(solver) -> None:
     transform = sequence_transform()
     u012 = transform @ actual[0]
     i012 = transform @ (series @ (actual[0] - actual[1]))
-    np.testing.assert_allclose(u012[:2], (0j, generator.Vset), atol=1e-9, rtol=0)
-    assert abs(i012[0]) > 1e-3 and abs(u012[2]) > 1e-4
-    np.testing.assert_allclose(i012[2], -u012[2] / complex(generator.R2, generator.X2), atol=2e-9)
-    assert generator.R0 == generator.X0 == 0
+    np.testing.assert_allclose(u012[[ideal_sequence, 1]], (0j, generator.Vset), atol=1e-9, rtol=0)
+    assert abs(i012[ideal_sequence]) > 1e-3 and abs(u012[finite_sequence]) > 1e-4
+    np.testing.assert_allclose(i012[finite_sequence], -u012[finite_sequence] / impedance, atol=2e-9)
 
 
 @pytest.mark.parametrize('connection', (ShuntConnectionType.Delta, ShuntConnectionType.FloatingStar))
@@ -230,18 +247,15 @@ def test_colocated_ideal_boundary_keeps_fixed_abc_boundary(boundary) -> None:
     np.testing.assert_allclose(voltages(result), expected, atol=2e-9, rtol=0)
 
 
-@pytest.mark.parametrize('r2', (0.0, float('nan')))
-def test_invalid_physical_slack_z2_is_rejected(r2: float) -> None:
-    """Reject invalid sequence data at assignment or physical compilation.
+def test_invalid_physical_slack_z2_is_rejected() -> None:
+    """Reject a nonfinite impedance at assignment.
 
-    :param r2: Invalid negative-sequence resistance.
     :return: None.
     """
     grid: vge.MultiCircuit = make_grid()
     # The devel value contract rejects NaN before the physical model is compiled.
-    with pytest.raises(ValueError, match=r'Z2 must be finite and nonzero|Non-finite value rejected for Generator\.R2'):
-        grid.generators[0].R2, grid.generators[0].X2 = r2, 0
-        vge.power_flow3ph(grid, options())
+    with pytest.raises(ValueError, match=r'Non-finite value rejected for Generator\.R2'):
+        grid.generators[0].R2 = float('nan')
 
 
 @pytest.mark.parametrize('ideal_zero', (False, True))

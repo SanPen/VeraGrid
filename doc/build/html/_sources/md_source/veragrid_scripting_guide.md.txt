@@ -17,6 +17,96 @@ scripts_folder = user_folder() + "/scripts"
 print(scripts_folder)
 ```
 
+---
+
+## 0. Zero-to-Hero Guide: Automating VeraGrid with Python Scripting
+
+This section takes you from interactive console inspection in the GUI **Scripting** tab to writing reproducible, synchronous Python workflows using `VeraGridEngine` helpers, drivers, and `ResultTypes` tables.
+
+### 0.1 Conceptual & Architectural Foundations
+
+#### Level 1 — Why Scripting Complements the GUI
+Clicking through menus is ideal for exploratory single-case analysis, but parameter sweeps, custom validation checks, automated grid modifications, and batch CSV/Excel exports quickly become repetitive. Scripting lets you express those workflows as repeatable Python code that operates directly on your project.
+
+#### Level 2 — Core Architecture: Console Environment vs. Blocking API vs. `app.session`
+VeraGrid's **Scripting** tab embeds both a **script editor** (saving scripts under `user_folder() + "/scripts"`) and an **interactive console** connected to the live GUI:
+
+| Execution Context | How It Runs | Best Used For |
+| :--- | :--- | :--- |
+| **Console objects** (`app`, `circuit`, `vg`, `np`, `pd`, `plt`, `hlp`, `clc`, `user_folder`) | Immediate interactive Python execution | Inspecting `app.circuit`, quick plots, and testing snippets. |
+| **Blocking `vg.*` helpers** (`src/VeraGridEngine/api.py`) | Synchronous; returns `Results` immediately | Scripted power flows, OPF, short circuits, contingencies, and batch sweeps. |
+| **Direct `Driver` classes** (`vg.<Study>Driver`) | Synchronous via `driver.run()`; outputs on `driver.results` | Studies without an `api.py` shortcut (e.g., `SigmaAnalysisDriver`, `NodalCapacityDriver`). |
+| **GUI workflows + `app.session`** | Asynchronous GUI buttons; read via `app.session.<study>` | Reading results from studies already triggered in the GUI. |
+
+#### Level 3 — How VeraGrid Implements Scripting Workflows
+- **Convenience API helpers**: Common studies have one-line blocking functions such as `vg.open_file(...)`, `vg.save_file(...)`, `vg.power_flow(...)`, `vg.power_flow_ts(...)`, `vg.linear_power_flow(...)`, `vg.short_circuit(...)`, `vg.linear_opf(...)`, `vg.nonlinear_opf(...)`, and `vg.contingency_analysis(...)`.
+- **Direct Driver pattern**: Studies without a dedicated `api.py` shortcut follow a uniform three-step pattern: instantiate `driver = vg.<Study>Driver(grid=..., options=...)`, call `driver.run()`, and read `driver.results`.
+- **Uniform result extraction**: Every result object exposes `results.mdl(vg.ResultTypes.<Name>)`, returning the exact table model shown in the GUI **Results** tab, which converts cleanly to a pandas DataFrame via `.to_df()`.
+
+#### Level 4 — Common Pitfalls & Best Practices
+- **Do not call GUI launch methods in scripts**: Triggering asynchronous GUI buttons from a script creates race conditions where the next line runs before `app.session` is populated. Always use blocking `vg.*` helpers or `driver.run()` in scripts.
+- **Remember `app.circuit` is live**: Mutating `app.circuit` modifies the in-memory grid immediately, but changes are lost when closing VeraGrid unless you save the project (via the GUI or `vg.save_file`).
+- **Check `app.session` for `None`**: Reading `driver, results = app.session.power_flow` returns `None` if that study has not been executed in the GUI yet; always guard with `if results is not None:`.
+- **Use `hlp()` for quick discovery**: Running `hlp()` in the console prints the built-in quick reference without leaving the editor.
+
+---
+
+### 0.2 Step-by-Step Practical Guide
+
+#### Step 1 — Prerequisites Checklist
+1. Open VeraGrid and load a grid (or create one in **Diagram View**).
+2. Switch to the **Scripting** tab to access the **editor** (for named scripts) and **console** (for interactive commands).
+3. Run `hlp()` and `print(user_folder() + "/scripts")` in the console to verify the environment and see where saved scripts live.
+
+#### Step 2 — Path A: Interactive Console Exploration (GUI Scripting Tab)
+Use the interactive console to inspect the open grid, check existing GUI results, and run quick diagnostics:
+
+```python
+# 1. Inspect the live MultiCircuit
+grid = app.circuit
+print(f"Buses: {len(grid.buses)}, Lines: {len(grid.lines)}, Loads: {len(grid.loads)}")
+
+# 2. Check if a GUI power flow has already been run
+driver, gui_pf = app.session.power_flow
+if gui_pf is not None:
+    print("Last GUI PF converged:", gui_pf.converged, "Error:", gui_pf.error)
+else:
+    print("No GUI power-flow result is available yet.")
+```
+
+#### Step 3 — Path B: Complete Blocking Script (Power Flow + Driver + DataFrame Export)
+Write this in the **Scripting** editor (or run it in a standalone Python script by importing `VeraGridEngine as vg` and loading a file with `vg.open_file(...)`):
+
+```python
+# 1. Run a blocking snapshot power flow on the live grid
+pf_opts = vg.PowerFlowOptions(vg.SolverType.NR, verbose=False)
+pf_res = vg.power_flow(app.circuit, options=pf_opts)
+
+print("Converged:", pf_res.converged, "| Error:", pf_res.error)
+
+# 2. Extract the exact GUI Results table as a pandas DataFrame
+vm_df = pf_res.mdl(vg.ResultTypes.BusVoltageModule).to_df()
+print(vm_df.head())
+
+# 3. Run a study via its Driver directly (example: SigmaAnalysisDriver)
+sigma_driver = vg.SigmaAnalysisDriver(grid=app.circuit, options=pf_opts)
+sigma_driver.run()
+sigma_res = sigma_driver.results
+
+# 4. Export results to a ZIP of CSVs
+vg.export_results(results_list=[pf_res, sigma_res], file_name="script_study_results.zip")
+```
+
+#### Step 4 — Verification & Next Steps
+| Check / Goal | Action | Expected Outcome |
+| :--- | :--- | :--- |
+| **Verify script ran synchronously** | Print `pf_res.converged` immediately after `vg.power_flow(...)` | Boolean convergence flag and numeric mismatch `pf_res.error` print immediately. |
+| **Verify DataFrame structure** | Call `pf_res.mdl(vg.ResultTypes.BusVoltageModule).to_df()` | Returns a `pd.DataFrame` matching the GUI **Results** table. |
+| **Persist grid edits** | Call `vg.save_file(app.circuit, "updated.veragrid")` or save in GUI | Any programmatic edits to `app.circuit` are saved to disk. |
+| **Explore more studies** | Check `app.session` table and **Source documentation map** below | Reuse the same `Options` $\rightarrow$ `vg.*` / `Driver` $\rightarrow$ `results.mdl(...)` pattern. |
+
+---
+
 ## Console objects
 
 The console is initialized with these objects:
@@ -570,6 +660,42 @@ driver.run()
 results = driver.results
 ```
 
+Zonal market clearing and energy + ancillary services co-optimization:
+
+```python
+import numpy as np
+
+spin_up = vg.AncillaryService(
+    name="Spinning_Up",
+    direction=vg.AncillaryServiceDirection.Up,
+    response_time_min=15.0,
+    duration_hours=0.5,
+    requirement=25.0,
+    shortage_cost=5000.0,
+)
+app.circuit.add_ancillary_service(spin_up)
+
+offer = vg.AncillaryServiceOffer(
+    name="Offer_G1_SpinUp",
+    device=app.circuit.generators[0],
+    ancillary_service=spin_up,
+    offer_price=2.0,
+)
+offer.offer_price_prof = np.array([2.0, 6.0, 2.0])
+app.circuit.add_ancillary_service_offer(offer)
+
+options = vg.OptimalPowerFlowOptions(
+    solver=vg.SolverType.LINEAR_OPF,
+    mip_solver=vg.MIPSolvers.HIGHS,
+    zonal_grouping=vg.ZonalGrouping.BiddingZone,
+    consider_ancillary_services=True,
+)
+driver = vg.OptimalPowerFlowTimeSeriesDriver(grid=app.circuit, options=options)
+driver.run()
+print(driver.results.ancillary_service_allocation)
+print(driver.results.ancillary_service_prices)
+```
+
 ## Transfer capacity
 
 Available transfer capacity needs source buses, receiving buses, monitored
@@ -1032,8 +1158,7 @@ workflow:
 | Nodal hosting capacity | `nodal_hosting_capacity.md` |
 | Reliability and cascading | `reliability.md`, `cascading.md` |
 | Investments | `investment_optimization.md`, `catalogue_element_optimization.md` |
-| Dynamic simulations | `dynamic_simulations.md`, `rms_simulations.md`, `emt_simulations.md` |
-| Practical dynamic sessions | `RMS_practical_session.md`, `EMT_practical_session.md` |
+| Dynamic simulations & practical tutorials | `dynamic_simulations.md`, `rms_simulations.md`, `emt_simulations.md` |
 | Small-signal stability | `small_signal_stability_rms.md`, `small_signal_stability_emt.md` |
 | Dynamic model library | `dynamic_model_library_index.md`, `dyn_templates/**/*.md` |
 | DAE block authoring | `dae_block_authoring.md` |

@@ -1,0 +1,62 @@
+{
+  "cases": [
+    "Study Case"
+  ],
+  "capacitors": [
+    {
+      "name": "Series Capacitor",
+      "outserv": "0",
+      "bus1": "<l3>\\PC.IntUser\\VG GB ElmScap native harvest 20261(21).IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Reduced Model.ElmNet\\Zone 25.ElmSubstat\\R6.ElmTerm\\Cub_2.StaCubic</l3>",
+      "bus2": "<l3>\\PC.IntUser\\VG GB ElmScap native harvest 20261(21).IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Reduced Model.ElmNet\\Zone 25.ElmSubstat\\R6 SC.ElmTerm\\Cubicle_S1.1.0.StaCubic</l3>",
+      "ucn": "400.0",
+      "Curn": "100.0",
+      "xcap": "6.229156494140625",
+      "ccap": "0.0005109999910928309",
+      "gcap": "0.0",
+      "nphases": "3",
+      "systp": "0",
+      "m:Q:bus1_error": "'DataObject' object has no attribute 'm:Q:bus1'",
+      "m:P:bus1_error": "'DataObject' object has no attribute 'm:P:bus1'",
+      "m:u:bus1_error": "'DataObject' object has no attribute 'm:u:bus1'"
+    }
+  ],
+  "lf_code": 1,
+  "export_code": 0,
+  "messages": [
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 2\\Settings is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 20\\Layers is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 20\\Settings is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 21\\Layers is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 21\\Settings is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 22\\Layers is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 22\\Settings is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 23\\Layers is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 23\\Settings is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 24\\Layers is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 24\\Settings is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 25\\Layers is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 25\\Settings is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 26\\Layers is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 26\\Settings is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 27\\Layers is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 27\\Settings is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 28\\Layers is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 28\\Settings is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 3\\Layers is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 3\\Settings is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 4\\Layers is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 4\\Settings is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 5\\Layers is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 5\\Settings is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 6\\Layers is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 6\\Settings is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 7\\Layers is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 7\\Settings is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 8\\Layers is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 8\\Settings is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 9\\Layers is empty.",
+    "warn - The identifier attribute 'e:for_name' of Diagrams\\Zone 9\\Settings is empty.",
+    "info - Writing tables...",
+    "info - Done. Data has been successfully exported to 'C:\\ProgramData\\eRoots\\ComputeGateway\\jobs\\81a490246a3943f8a289be72f5fe89c2\\output\\gb_elm_scap.dgs'."
+  ]
+}

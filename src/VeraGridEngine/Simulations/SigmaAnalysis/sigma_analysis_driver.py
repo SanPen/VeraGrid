@@ -16,8 +16,8 @@ from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.helm_power_flow import (helm_coefficients_josep,
                                                                                    sigma_function)
-from VeraGridEngine.Simulations.SigmaAnalysis.sigma_dpr import DprSigmaResult, sigma_dpr
-from VeraGridEngine.Simulations.driver_template import DriverTemplate
+from VeraGridEngine.Simulations.SigmaAnalysis.sigma_dpr import DprSigmaResult, sigma_distance, sigma_dpr
+from VeraGridEngine.Simulations.driver_template import SimulationDriverTemplate
 from VeraGridEngine.basic_structures import Vec, StrVec, CxVec
 
 
@@ -121,8 +121,10 @@ class SigmaAnalysisResults(ResultsTemplate):
 
         if indices is None and names is not None:
             indices = np.array(range(len(names)))
+        else:
+            pass
 
-        if len(indices) > 0:
+        if indices is not None and names is not None and len(indices) > 0:
             labels = names[indices]
 
             if result_type == ResultTypes.SigmaDistances:
@@ -191,6 +193,7 @@ class SigmaAnalysisResults(ResultsTemplate):
 
 def multi_island_sigma(multi_circuit: MultiCircuit,
                        options: PowerFlowOptions,
+                       scn_idx: int,
                        logger: Logger = Logger(),
                        t_idx: int | None = None,
                        classical_sigma: bool = False,
@@ -205,6 +208,7 @@ def multi_island_sigma(multi_circuit: MultiCircuit,
     :param options: PowerFlowOptions instance
     :param logger: list of events to add to
     :param t_idx: Time-series index to compile. None uses the snapshot values.
+    :param scn_idx: Stochastic scenario column to compile.
     :param classical_sigma: Use the original single-embedding HELM sigma instead of DPR path sigma.
     :param dpr_use_stored_guess: Use stored voltages as DPR initial germ instead of the classical no-load germ.
     :param dpr_control_q: Apply PV/P reactive limit control in DPR sigma. If None, use the power-flow option.
@@ -219,12 +223,19 @@ def multi_island_sigma(multi_circuit: MultiCircuit,
 
     results = SigmaAnalysisResults(n)
 
-    nc = compile_numerical_circuit_at(circuit=multi_circuit,
+    nc = compile_numerical_circuit_at(circuit=multi_circuit, scn_idx=scn_idx,
                                       t_idx=t_idx,
                                       apply_temperature=options.apply_temperature_correction,
                                       branch_tolerance_mode=options.branch_impedance_tolerance_mode,
                                       opf_results=None,
                                       logger=logger)
+
+    if np.any((nc.converter_data.active != 0) & (nc.converter_data.lcc_mode != 0)):
+        logger.add_error("Sigma analysis does not support LCC converters yet")
+        results.bus_names = nc.bus_data.names
+        results.converged = False
+        return results
+
     results.bus_names = nc.bus_data.names
 
     Shvdc, Losses_hvdc, Pf_hvdc, Pt_hvdc, loading_hvdc, n_free = nc.hvdc_data.get_power(
@@ -401,76 +412,11 @@ def multi_island_sigma(multi_circuit: MultiCircuit,
     return results
 
 
-@nb.jit(cache=True, nopython=True)
-def sigma_distance(sigma_real, sigma_imag) -> Vec:
-    """
-    Distance to the collapse in the sigma space
-
-    The boundary curve is given by y = sqrt(1/4 + x)
-
-    the distance is d = sqrt((x-a)^2 + (sqrt(1/4+ x) - b)^2)
-
-    the derivative of this is d'=(2 (-a + x) + (-b + sqrt(1/4 + x))/sqrt(1/4 + x))/(2 sqrt((-a + x)^2 + (-b + sqrt(1/4 + x))^2))
-
-    Making d'=0, and solving for x, we obtain:
-
-    x1 = 1/12 (-64 a^3 + 48 a^2
-               + 12 sqrt(3) sqrt(-64 a^3 b^2 + 48 a^2 b^2 - 12 a b^2 + 108 b^4 + b^2)
-               - 12 a + 216 b^2 + 1)^(1/3) - (-256 a^2 + 128 a - 16)/
-         (192 (-64 a^3 + 48 a^2
-               + 12 sqrt(3) sqrt(-64 a^3 b^2 + 48 a^2 b^2 - 12 a b^2 + 108 b^4 + b^2)
-               - 12 a + 216 b^2 + 1)^(1/3)) + 1/12 (8 a - 5)
-
-    x2 = 1/12 (-64 a^3 + 48 a^2
-               + 12 sqrt(3) sqrt(-64 a^3 b^2 + 48 a^2 b^2 - 12 a b^2 + 108 b^4 + b^2)
-               - 12 a + 216 b^2 + 1)^(1/3) - (-256 a^2 + 128 a - 16) /
-         (192 (-64 a^3 + 48 a^2
-               + 12 sqrt(3) sqrt(-64 a^3 b^2 + 48 a^2 b^2 - 12 a b^2 + 108 b^4 + b^2)
-               - 12 a + 216 b^2 + 1)^(1/3)) + 1/12 (8 a - 5)
-    :param sigma_real: Sigma real array
-    :param sigma_imag: Sigma imag array
-    :return: distance of the sigma point to the curve sqrt(0.25 + x)
-    """
-    n = len(sigma_real)
-    x1 = np.zeros(n)
-
-    i = 0
-    sq3 = np.sqrt(3)
-
-    for a, b in zip(sigma_real, sigma_imag):
-
-        t0 = -64 * a ** 3 * b ** 2 \
-             + 48 * a ** 2 * b ** 2 \
-             - 12 * a * b ** 2 \
-             + 108 * b ** 4 + b ** 2
-
-        if t0 > 0:
-
-            t1 = (-64 * a ** 3
-                  + 48 * a ** 2
-                  + 12 * sq3 * np.sqrt(t0)
-                  - 12 * a + 216 * b ** 2 + 1) ** (1 / 3)
-
-            # the value is within limits
-            x1[i] = 1 / 12 * t1 - (-256 * a ** 2 + 128 * a - 16) / (192 * t1) + 1 / 12 * (8 * a - 5)
-        else:
-            t1 = (-64 * a ** 3
-                  + 48 * a ** 2
-                  + 12 * sq3 * np.sqrt(-t0)
-                  - 12 * a + 216 * b ** 2 + 1) ** (1 / 3)
-
-            # here I set the value negative to indicate that it is off-limits
-            x1[i] = -(1 / 12 * t1 - (-256 * a ** 2 + 128 * a - 16) / (192 * t1) + 1 / 12 * (8 * a - 5))
-
-        i += 1
-
-    return x1
-
-
-class SigmaAnalysisDriver(DriverTemplate):
+class SigmaAnalysisDriver(SimulationDriverTemplate):
     __slots__ = (
         "options",
         "t_idx",
+        "scn_idx",
         "classical_sigma",
         "dpr_use_stored_guess",
         "dpr_control_q",
@@ -486,6 +432,7 @@ class SigmaAnalysisDriver(DriverTemplate):
     def __init__(self,
                  grid: MultiCircuit,
                  options: PowerFlowOptions,
+                 scn_idx: int,
                  t_idx: int | None = None,
                  classical_sigma: bool = False,
                  dpr_use_stored_guess: bool = True,
@@ -498,6 +445,7 @@ class SigmaAnalysisDriver(DriverTemplate):
         :param grid: MultiCircuit instance
         :param options: PowerFlowOptions instance
         :param t_idx: Time-series index to compile. None uses the snapshot values.
+        :param scn_idx: Stochastic scenario column to compile.
         :param classical_sigma: Use the original single-embedding HELM sigma instead of DPR path sigma.
         :param dpr_use_stored_guess: Use stored voltages as DPR initial germ instead of the classical no-load germ.
         :param dpr_control_q: Apply PV/P reactive limit control in DPR sigma. If None, use the power-flow option.
@@ -505,11 +453,12 @@ class SigmaAnalysisDriver(DriverTemplate):
         :param dpr_control_qv_droop: Apply generator QV droop controls in DPR sigma.
         :param dpr_distributed_slack: Apply distributed slack in DPR sigma. If None, use the power-flow option.
         """
-        DriverTemplate.__init__(self, grid=grid)
+        SimulationDriverTemplate.__init__(self, grid=grid)
 
         # Options to use
         self.options = options
         self.t_idx = t_idx
+        self.scn_idx: int = scn_idx
         self.classical_sigma = classical_sigma
         self.dpr_use_stored_guess = dpr_use_stored_guess
         self.dpr_control_q = dpr_control_q
@@ -543,6 +492,7 @@ class SigmaAnalysisDriver(DriverTemplate):
                                           options=self.options,
                                           logger=self.logger,
                                           t_idx=self.t_idx,
+                                          scn_idx=self.scn_idx,
                                           classical_sigma=self.classical_sigma,
                                           dpr_use_stored_guess=self.dpr_use_stored_guess,
                                           dpr_control_q=self.dpr_control_q,

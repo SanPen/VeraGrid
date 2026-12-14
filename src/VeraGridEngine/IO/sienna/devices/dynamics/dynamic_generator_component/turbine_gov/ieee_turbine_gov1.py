@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.min_max import SiennaMinMax
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
 
 class SiennaIEEETurbineGov1(SiennaSchemaModel):
     """Expose every declared IEEETurbineGov1 property through fixed slots."""
@@ -55,7 +57,6 @@ def parse_sienna_ieee_turbine_gov1(data: dict[str, Any]) -> SiennaIEEETurbineGov
     :return: Typed IEEETurbineGov1 object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
     return SiennaIEEETurbineGov1(id=get_required_value(data, 'id', 'IEEETurbineGov1'), K=get_required_value(data, 'K', 'IEEETurbineGov1'), T1=get_required_value(data, 'T1', 'IEEETurbineGov1'), T2=get_required_value(data, 'T2', 'IEEETurbineGov1'), T3=get_required_value(data, 'T3', 'IEEETurbineGov1'), U0=get_required_value(data, 'U0', 'IEEETurbineGov1'), U_c=get_required_value(data, 'U_c', 'IEEETurbineGov1'), valve_position_limits=parse_sienna_min_max(get_required_value(data, 'valve_position_limits', 'IEEETurbineGov1')), T4=get_required_value(data, 'T4', 'IEEETurbineGov1'), K1=get_required_value(data, 'K1', 'IEEETurbineGov1'), K2=get_required_value(data, 'K2', 'IEEETurbineGov1'), T5=get_required_value(data, 'T5', 'IEEETurbineGov1'), K3=get_required_value(data, 'K3', 'IEEETurbineGov1'), K4=get_required_value(data, 'K4', 'IEEETurbineGov1'), T6=get_required_value(data, 'T6', 'IEEETurbineGov1'), K5=get_required_value(data, 'K5', 'IEEETurbineGov1'), K6=get_required_value(data, 'K6', 'IEEETurbineGov1'), T7=get_required_value(data, 'T7', 'IEEETurbineGov1'), K7=get_required_value(data, 'K7', 'IEEETurbineGov1'), K8=get_required_value(data, 'K8', 'IEEETurbineGov1'), P_ref=data.get('P_ref', None))
 
 def sienna_ieee_turbine_gov1_to_json(value: SiennaIEEETurbineGov1) -> dict[str, Any]:
@@ -64,5 +65,4 @@ def sienna_ieee_turbine_gov1_to_json(value: SiennaIEEETurbineGov1) -> dict[str, 
     :param value: Typed IEEETurbineGov1 object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
     return {'id': value.id, 'K': value.K, 'T1': value.T1, 'T2': value.T2, 'T3': value.T3, 'U0': value.U0, 'U_c': value.U_c, 'valve_position_limits': sienna_min_max_to_json(value.valve_position_limits), 'T4': value.T4, 'K1': value.K1, 'K2': value.K2, 'T5': value.T5, 'K3': value.K3, 'K4': value.K4, 'T6': value.T6, 'K5': value.K5, 'K6': value.K6, 'T7': value.T7, 'K7': value.K7, 'K8': value.K8, 'P_ref': value.P_ref}

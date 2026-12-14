@@ -25,7 +25,7 @@ def case9() -> NonlinearOPFResults:
 
     grid = gce.FileOpen(file_path).open()
     opf_options = gce.OptimalPowerFlowOptions(ips_method=gce.SolverType.NR, ips_tolerance=1e-8)
-    return run_nonlinear_opf(grid=grid, t_idx=None, opf_options=opf_options)
+    return run_nonlinear_opf(grid=grid, t_idx=None, opf_options=opf_options, scn_idx=0)
 
 
 def case14() -> tuple[NonlinearOPFResults, NonlinearOPFResults, NonlinearOPFResults, NonlinearOPFResults]:
@@ -57,10 +57,11 @@ def case14() -> tuple[NonlinearOPFResults, NonlinearOPFResults, NonlinearOPFResu
                                               acopf_v0=pf_drv.results.voltage,
                                               acopf_S0=pf_drv.results.Sbus)
     base_sol = run_nonlinear_opf(grid=grid,
-                                 opf_options=opf_options)
+                                 opf_options=opf_options,
+                                 scn_idx=0)
 
     opf_options.acopf_mode = gce.AcOpfMode.ACOPFslacks
-    slack_sol = run_nonlinear_opf(grid=grid, opf_options=opf_options)
+    slack_sol = run_nonlinear_opf(grid=grid, opf_options=opf_options, scn_idx=0)
 
     grid.transformers2w[0].tap_phase_control_mode = TapPhaseControl.Pt
     grid.transformers2w[0].tap_module_control_mode = TapModuleControl.Qt
@@ -78,10 +79,10 @@ def case14() -> tuple[NonlinearOPFResults, NonlinearOPFResults, NonlinearOPFResu
 
     opf_options.acopf_mode = gce.AcOpfMode.ACOPFstd
     opf_options.ips_init_with_pf = False
-    tap_sol = run_nonlinear_opf(grid=grid, opf_options=opf_options)
+    tap_sol = run_nonlinear_opf(grid=grid, opf_options=opf_options, scn_idx=0)
 
     opf_options.acopf_mode = gce.AcOpfMode.ACOPFslacks
-    tap_slack_sol = run_nonlinear_opf(grid=grid, opf_options=opf_options)
+    tap_slack_sol = run_nonlinear_opf(grid=grid, opf_options=opf_options, scn_idx=0)
 
     return base_sol, slack_sol, tap_sol, tap_slack_sol
 
@@ -109,7 +110,7 @@ def test_monitored_tap_control_hessian_entries_are_scalar() -> None:
         ips_init_with_pf=False
     )
 
-    res: NonlinearOPFResults = run_nonlinear_opf(grid=grid, opf_options=opf_options)
+    res: NonlinearOPFResults = run_nonlinear_opf(grid=grid, opf_options=opf_options, scn_idx=0)
 
     assert len(res.Vm) == len(grid.buses)
 
@@ -128,7 +129,7 @@ def case_pegase89() -> NonlinearOPFResults:
     opf_options = gce.OptimalPowerFlowOptions(ips_method=gce.SolverType.NR,
                                               ips_tolerance=1e-10,
                                               acopf_mode=gce.AcOpfMode.ACOPFstd)
-    return run_nonlinear_opf(grid=grid, opf_options=opf_options)
+    return run_nonlinear_opf(grid=grid, opf_options=opf_options, scn_idx=0)
 
 
 def test_ieee9():
@@ -175,22 +176,21 @@ def test_ieee14():
     tapm_test_tap = [0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.96587809, 0., 0.97472944]
     tapt_test_tap = [0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.01317496, 0.02383313, 0.]
 
-    vm_test_tap_sl = [1.05999945, 1.03927644, 1.01530372, 1.0166978, 1.02209748, 1.05418896, 1.05058017, 1.06,
-                      1.04506049, 1.03918208, 1.04312226, 1.03951297, 1.03504404, 1.02248475]
-    va_test_tap_sl = [0.0, -0.06957912, -0.17285493, -0.15112597, -0.13104826, -0.22923061, -0.2086228, -0.19469043,
-                      -0.24094925, -0.24402875, -0.23903339, -0.24445429, -0.24589998, -0.26101473]
-    Pg_test_tap_sl = [1.94243276, 0.36702335, 0.28456802, 0.00005045, 0.08807661]
-    Qg_test_tap_sl = [0.00002476, 0.14021611, 0.23339414, 0.23995724, 0.05729923]
+    vm_test_tap_sl = [1.0599999849312745, 1.0392878796853382, 1.01531169733069, 1.0166559924637206, 1.022062024949407, 1.054477087386254, 1.050785558964373, 1.0599999995550742, 1.0452599139718357, 1.03939859069038, 1.0433745437417536, 1.039798486747987, 1.0353240804164023, 1.0227235639490082]
+    va_test_tap_sl = [-1.6422111718384313e-19, -0.06958218570896939, -0.17285784044380634, -0.15111102018562353, -0.1310401524914222, -0.22919386241723386, -0.2085969775027244, -0.19466017739842556, -0.2408983900129866, -0.24397728308415828, -0.23898709269020077, -0.24440988100989705, -0.24585281698480863, -0.2609571465124992]
+    Pg_test_tap_sl = [1.9424215353797987, 0.3670220676262887, 0.2845665027311924, 1.815933437605225e-05, 0.08812218236090766]
+    Qg_test_tap_sl = [6.940156066190385e-07, 0.1410110219481225, 0.23367192834299574, 0.23999998241849474, 0.056063230294231325]
 
     slsf_test_tap_sl = [0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.]
     slst_test_tap_sl = [0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.]
     slvmax_test_tap_sl = [0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.]
     slvmin_test_tap_sl = [0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.]
 
-    tapm_test_tap_sl = [0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.96635518, 0., 0.97510953]
-    tapt_test_tap_sl = [0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.01311787, 0.02386944, 0.]
+    tapm_test_tap_sl = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.9659049183301297, 0.0, 0.9747555647227995]
+    tapt_test_tap_sl = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.013166352230440223, 0.023831947215953036, 0.0]
 
     base, slack, tap, tapslack = case14()
+    assert tap.converged and tapslack.converged
 
     assert np.allclose(base.Vm, vm_test, atol=1e-3)
     assert np.allclose(base.Va, va_test, atol=1e-3)
@@ -213,16 +213,16 @@ def test_ieee14():
     assert np.allclose(tap.tap_module, tapm_test_tap, atol=1e-3)
     assert np.allclose(tap.tap_phase, tapt_test_tap, atol=1e-3)
 
-    # assert np.allclose(tapslack.Vm, vm_test_tap_sl, atol=1e-3)
-    # assert np.allclose(tapslack.Va, va_test_tap_sl, atol=1e-3)
-    # assert np.allclose(tapslack.Pg, Pg_test_tap_sl, atol=1e-3)
-    # assert np.allclose(tapslack.Qg, Qg_test_tap_sl, atol=1e-3)
-    # assert np.allclose(tapslack.sl_sf, slsf_test_tap_sl, atol=1e-3)
-    # assert np.allclose(tapslack.sl_st, slst_test_tap_sl, atol=1e-3)
-    # assert np.allclose(tapslack.sl_vmax, slvmax_test_tap_sl, atol=1e-3)
-    # assert np.allclose(tapslack.sl_vmin, slvmin_test_tap_sl, atol=1e-3)
-    # assert np.allclose(tapslack.tap_module, tapm_test_tap_sl, atol=1e-3)
-    # assert np.allclose(tapslack.tap_phase, tapt_test_tap_sl, atol=1e-3)
+    assert np.allclose(tapslack.Vm, vm_test_tap_sl, atol=1e-3)
+    assert np.allclose(tapslack.Va, va_test_tap_sl, atol=1e-3)
+    assert np.allclose(tapslack.Pg, Pg_test_tap_sl, atol=1e-3)
+    assert np.allclose(tapslack.Qg, Qg_test_tap_sl, atol=1e-3)
+    assert np.allclose(tapslack.sl_sf, slsf_test_tap_sl, atol=1e-3)
+    assert np.allclose(tapslack.sl_st, slst_test_tap_sl, atol=1e-3)
+    assert np.allclose(tapslack.sl_vmax, slvmax_test_tap_sl, atol=1e-3)
+    assert np.allclose(tapslack.sl_vmin, slvmin_test_tap_sl, atol=1e-3)
+    assert np.allclose(tapslack.tap_module, tapm_test_tap_sl, atol=1e-3)
+    assert np.allclose(tapslack.tap_phase, tapt_test_tap_sl, atol=1e-3)
 
 
 def test_pegase89():
@@ -294,7 +294,8 @@ def test_ieee14_controlQ_controllable_shunts():
                -0.1683, -0.2233, -0.2277, -0.2260, -0.2343, -0.2351, -0.2462]
 
     Pg_test = [1.957688, 0.370331, 0.220336, 0.000012, 0.136859]
-    Qg_test = [0.000001, 0.340503, 0.128659, 0.126620, 0.088964, 0.0, 0.0]
+    # Captured after correcting consumption-side bounds for the OPF injection variable.
+    Qg_test = [0.0000005666, 0.2237341478, 0.1210226878, 0.0965919407, 0.0699818169, 0.0, 0.1701279958]
 
     cwd = os.getcwd()
     print(cwd)
@@ -329,7 +330,7 @@ def test_ieee14_controlQ_controllable_shunts():
                                               acopf_S0=pf_drv.results.Sbus,
                                               verbose=0)
 
-    res = run_nonlinear_opf(grid=grid, opf_options=opf_options)
+    res = run_nonlinear_opf(grid=grid, opf_options=opf_options, scn_idx=0)
 
     assert np.allclose(res.Vm, vm_test, atol=1e-2)
     assert np.allclose(res.Va, va_test, atol=1e-2)
@@ -355,7 +356,7 @@ def superconductor() -> NonlinearOPFResults:
     grid.lines[0].X = 0.0
     pf_options = gce.PowerFlowOptions(control_q=False)
     opf_options = gce.OptimalPowerFlowOptions(ips_method=gce.SolverType.NR, ips_tolerance=1e-8)
-    return run_nonlinear_opf(grid=grid, opf_options=opf_options)
+    return run_nonlinear_opf(grid=grid, opf_options=opf_options, scn_idx=0)
 
 
 def test_superconductors_handling():

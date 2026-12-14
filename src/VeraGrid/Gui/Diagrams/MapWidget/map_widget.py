@@ -56,11 +56,13 @@ from enum import Enum
 from PySide6.QtCore import Qt, QEvent, QPointF, QRectF
 from PySide6.QtGui import (QPainter, QColor, QPixmap, QCursor,
                            QMouseEvent, QKeyEvent, QWheelEvent,
-                           QResizeEvent, QEnterEvent, QPaintEvent, QDragEnterEvent, QDragMoveEvent, QDropEvent)
+                           QResizeEvent, QEnterEvent, QPaintEvent, QDragEnterEvent, QDragMoveEvent, QDragLeaveEvent, QDropEvent,
+                           QContextMenuEvent)
 from PySide6.QtWidgets import (QSizePolicy, QWidget, QGraphicsScene, QGraphicsView, QStackedLayout,
                                QGraphicsSceneMouseEvent, QGraphicsItem, QLabel, QGraphicsProxyWidget)
 
 from VeraGrid.Gui.Diagrams.MapWidget.Tiles.tiles import Tiles
+from VeraGrid.Gui.Diagrams.generic_graphics import DraggableLabelItem
 
 if TYPE_CHECKING:
     from VeraGrid.Gui.Diagrams.MapWidget.grid_map_widget import GridMapWidget
@@ -138,6 +140,9 @@ class MapView(QGraphicsView):
 
         self.map_widget = map_widget
         self.setStyleSheet("QGraphicsView { border: none; }")
+        self.setMouseTracking(True)
+        self.setAcceptDrops(True)
+        self.viewport().setAcceptDrops(True)
 
         # Create a QLabel
         self.attribution_label = QLabel(self.tr("Bottom Left Label"))
@@ -207,6 +212,19 @@ class MapView(QGraphicsView):
         :param event:
         :return:
         """
+        if (
+            event.button() == Qt.MouseButton.LeftButton
+            and isinstance(self.map_widget, MapWidget)
+            and self.map_widget.editor.has_pending_map_branch()
+        ):
+            self.pressed = False
+            self.disable_move = True
+            self.setDragMode(QGraphicsView.DragMode.NoDrag)
+            event.accept()
+            return
+        else:
+            pass
+
         self.map_widget.mousePressEvent(event)
         self.pressed = True
         self.disable_move = False
@@ -222,6 +240,11 @@ class MapView(QGraphicsView):
         self.setDragMode(self.drag_mode)
 
         super().mousePressEvent(event)
+        # Moving a name tag must not pan the map underneath it.
+        if isinstance(self.itemAt(event.position().toPoint()), DraggableLabelItem):
+            self.disable_move = True
+        else:
+            pass
 
     def mouseReleaseEvent(self, event: QMouseEvent):
         """
@@ -229,6 +252,20 @@ class MapView(QGraphicsView):
         :param event:
         :return:
         """
+        if (
+            event.button() == Qt.MouseButton.LeftButton
+            and isinstance(self.map_widget, MapWidget)
+            and self.map_widget.editor.has_pending_map_branch()
+        ):
+            scene_pos = self.mapToScene(event.position().toPoint())
+            self.map_widget.editor.finish_pending_map_branch(scene_pos=scene_pos)
+            self.pressed = False
+            self.disable_move = True
+            event.accept()
+            return
+        else:
+            pass
+
         self.map_widget.mouseReleaseEvent(event)
         self.pressed = False
         self.disable_move = True
@@ -243,12 +280,33 @@ class MapView(QGraphicsView):
         self.map_widget.mouseDoubleClickEvent(event)
         super().mouseDoubleClickEvent(event)
 
+    def contextMenuEvent(self, event: QContextMenuEvent) -> None:
+        """
+        Open the map canvas menu when no diagram graphic owns the click.
+
+        :param event: Qt context-menu event.
+        :return: None.
+        """
+        # Graphics items keep their specialised menus; map tiles are painted directly and do not receive this event.
+        if self.itemAt(event.pos()) is None and isinstance(self.map_widget, MapWidget):
+            self.map_widget.editor.show_diagram_context_menu(global_position=event.globalPos())
+            event.accept()
+        else:
+            super().contextMenuEvent(event)
+
     def mouseMoveEvent(self, event: QMouseEvent):
         """
 
         :param event:
         :return:
         """
+        if isinstance(self.map_widget, MapWidget) and self.map_widget.editor.has_pending_map_branch():
+            self.map_widget.editor.update_pending_map_branch_end(
+                scene_pos=self.mapToScene(event.position().toPoint()),
+            )
+        else:
+            pass
+
         if not self.disable_move:
             self.map_widget.mouseMoveEvent(event)
             self.center_schema()
@@ -297,29 +355,54 @@ class MapView(QGraphicsView):
             else:
                 event.ignore()
 
-    def dragEnterEvent(self, event: QDragEnterEvent):
-        """
+    def dragEnterEvent(self, event: QDragEnterEvent) -> None:
+        """Show a copy cursor when a library component can be dropped.
 
-        :param event:
-        :return:
+        :param event: Drag-enter event from the map canvas.
+        :return: None.
         """
         if event.mimeData().hasFormat('component/name'):
-            event.accept()
+            self.viewport().setCursor(Qt.CursorShape.DragCopyCursor)
+            event.acceptProposedAction()
+        else:
+            event.ignore()
 
-    def dragMoveEvent(self, event: QDragMoveEvent):
-        """
+    def dragMoveEvent(self, event: QDragMoveEvent) -> None:
+        """Keep the copy cursor while a valid library component is dragged over a valid target.
 
-        :param event:
-        :return:
+        :param event: Drag-move event from the map canvas.
+        :return: None.
         """
-        pass
+        if event.mimeData().hasFormat('component/name'):
+            if self.map_widget.editor.handle_library_drag_move(event=event):
+                self.viewport().setCursor(Qt.CursorShape.DragCopyCursor)
+                event.acceptProposedAction()
+            else:
+                self.viewport().setCursor(Qt.CursorShape.ForbiddenCursor)
+                event.ignore()
+        else:
+            event.ignore()
 
-    def dropEvent(self, event: QDropEvent):
-        """
+    def dragLeaveEvent(self, event: QDragLeaveEvent) -> None:
+        """Restore the regular map cursor after a drag leaves it.
 
-        :param event:
-        :return:
+        :param event: Drag-leave event from the map canvas.
+        :return: None.
         """
+        self.viewport().unsetCursor()
+        event.accept()
+
+    def dropEvent(self, event: QDropEvent) -> None:
+        """Restore the cursor and forward the component drop to the map editor.
+
+        :param event: Drop event from the map canvas.
+        :return: None.
+        """
+        self.viewport().unsetCursor()
+        if event.mimeData().hasFormat('component/name'):
+            event.acceptProposedAction()
+        else:
+            event.ignore()
         super().dropEvent(event)
         self.map_widget.dropEvent(event)
 
@@ -435,7 +518,8 @@ class MapWidget(QWidget):
                  start_level: int,
                  editor: GridMapWidget,
                  zoom_callback: Callable[[int], None],
-                 position_callback: Callable[[float, float, float, float], None]):
+                 position_callback: Callable[[float, float, float, float], None],
+                 scale_callback: Callable[[], None] | None = None):
         """
         Initialize the widget.
         :param parent: the GUI parent widget
@@ -477,6 +561,7 @@ class MapWidget(QWidget):
         # callbacks
         self.zoom_callback: Callable[[int], None] = zoom_callback
         self.position_callback: Callable[[float, float, float, float], None] = position_callback
+        self.scale_callback: Callable[[], None] | None = scale_callback
 
         # define position and tile coords of the "key" tile
         self.key_tile_left = 0  # tile coordinates of key tile
@@ -560,9 +645,13 @@ class MapWidget(QWidget):
 
         level, longitude, latitude = self.get_level_and_position()
 
-        if tile_src.tile_set_name != self._tile_src.tile_set_name:  # avoid changing tile sets to themselves
+        if (tile_src.tile_set_name != self._tile_src.tile_set_name
+                or tile_src.tiles_dir != self._tile_src.tiles_dir):
             old_tile_src: Tiles = self._tile_src
-            old_tile_src.shutdown()
+            if old_tile_src.shutdown():
+                pass
+            else:
+                self.editor.gui.diagrams_tab.retain_stopping_tile_source(old_tile_src)
             self._tile_src: Tiles = tile_src.copy()
             self._tile_src.setCallback(self.on_tile_available)
             self.view.set_notice(val=self._tile_src.attribution_string)
@@ -1631,6 +1720,10 @@ class MapWidget(QWidget):
         self.view.scale(scale_factor, scale_factor)
         self.view.center_schema()
         self.view.update_label_position()
+        if self.scale_callback is not None:
+            self.scale_callback()
+        else:
+            pass
         return True
 
     def apply_fractional_zoom_steps(self, steps: float, view_x: float | None = None, view_y: float | None = None) -> bool:
@@ -1707,6 +1800,10 @@ class MapWidget(QWidget):
         self.view.scale(overlay_scale_factor, overlay_scale_factor)
         self.view.center_schema()
         self.view.update_label_position()
+        if self.scale_callback is not None:
+            self.scale_callback()
+        else:
+            pass
         self.update()
 
         return True
@@ -1784,24 +1881,22 @@ class MapWidget(QWidget):
 
         # search from high zoom (more detail) to low zoom (zoomed out)
         for z in range(tile_src.max_level, tile_src.min_level - 1, -1):
-            if not tile_src.set_level(z):
-                continue
+            if tile_src.set_level(z):
+                # convert bbox corners to fractional tile coordinates at this zoom
+                tx_min, ty_min = tile_src.Geo2Tile(longitude=min_lon, latitude=min_lat)
+                tx_max, ty_max = tile_src.Geo2Tile(longitude=max_lon, latitude=max_lat)
 
-            # convert bbox corners to fractional tile coordinates at this zoom
-            tx_min, ty_min = tile_src.Geo2Tile(longitude=min_lon, latitude=min_lat)
-            tx_max, ty_max = tile_src.Geo2Tile(longitude=max_lon, latitude=max_lat)
+                # tile extents in X/Y
+                dx_tiles = abs(tx_max - tx_min)
+                dy_tiles = abs(ty_max - ty_min)
 
-            # tile extents in X/Y
-            dx_tiles = abs(tx_max - tx_min)
-            dy_tiles = abs(ty_max - ty_min)
+                # pixel span at this zoom
+                width_px = dx_tiles * tile_size_x
+                height_px = dy_tiles * tile_size_y
 
-            # pixel span at this zoom
-            width_px = dx_tiles * tile_size_x
-            height_px = dy_tiles * tile_size_y
-
-            # if fits in viewport, good zoom level
-            if width_px <= view_width and height_px <= view_height:
-                return z
+                # if fits in viewport, good zoom level
+                if width_px <= view_width and height_px <= view_height:
+                    return z
 
         # otherwise return the minimum zoom
         return tile_src.min_level

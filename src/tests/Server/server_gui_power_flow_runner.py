@@ -20,7 +20,7 @@ import requests
 import uvicorn
 
 import VeraGridEngine.api as vge
-from VeraGrid.Gui.Main.SubClasses.io import IoMain
+from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
 from VeraGridEngine.IO.veragrid.remote import (
     RemoteInstruction,
     gather_model_as_jsons_for_communication,
@@ -35,14 +35,14 @@ GRID_FOLDER = Path(__file__).resolve().parents[1] / "data" / "grids"
 TEST_GRID = GRID_FOLDER / "case14.gridcal"
 
 
-def _load_grid_in_gui() -> IoMain:
+def _load_grid_in_gui() -> VeraGridMainGUI:
     """
     Build one real GUI instance and install a shipped grid into it.
     """
     app = QtWidgets.QApplication.instance() or QtWidgets.QApplication(sys.argv)
     _unused_app = app
 
-    gui = IoMain()
+    gui = VeraGridMainGUI()
     gui.hide()
     gui.new_project_now(create_default_diagrams=False)
     gui.circuit = vge.open_file(str(TEST_GRID))
@@ -103,16 +103,16 @@ def _stop_local_server(server: uvicorn.Server, thread: threading.Thread) -> None
     jobs_endpoint.JOBS_LIST.clear()
 
 
-def _assert_server_power_flow_matches_local(gui: IoMain) -> None:
+def _assert_server_power_flow_matches_local(gui: VeraGridMainGUI) -> None:
     """
     Submit the GUI-loaded circuit to the server endpoint and compare with a local solve.
     """
-    local_results = vge.power_flow(gui.circuit)
+    local_results = vge.power_flow(gui.circuit, scn_idx=0)
     local_payload = local_results.get_dict()
 
     assert local_results.converged
 
-    instruction = RemoteInstruction(operation=SimulationTypes.PowerFlow_run)
+    instruction = RemoteInstruction(operation=SimulationTypes.PowerFlow_run, scn_idx=0)
     request_payload = gather_model_as_jsons_for_communication(
         circuit=gui.circuit,
         instruction=instruction,

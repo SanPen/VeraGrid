@@ -177,16 +177,20 @@ class GridReduceDialogue(QtWidgets.QDialog):
 
                         if lin_drv_ts is not None:
                             distribute_slack = lin_drv_ts.options.distribute_slack
+                            scn_idx: int = lin_drv_ts.scn_idx
 
                         elif lin_drv is not None:
                             distribute_slack = lin_drv.options.distribute_slack
+                            scn_idx = 0
 
                         else:
                             distribute_slack = True
+                            scn_idx = 0
 
                         _, logger = ptdf_reduction_projected(
                             grid=self._grid,
                             reduction_bus_indices=reduction_bus_indices,
+                            scn_idx=scn_idx,
                             distribute_slack=distribute_slack
                         )
 

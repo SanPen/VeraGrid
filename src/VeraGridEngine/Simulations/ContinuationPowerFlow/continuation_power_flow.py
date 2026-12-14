@@ -287,7 +287,11 @@ def predictor(V, lam, Ybus, Sxfr,
     # nj = npv + npq * 2
 
     # compute Jacobian for the power flow equations
-    J = AC_jacobianVc(Ybus, V, idx_dtheta, idx_dVm, idx_dQ)
+    empty_idx = np.zeros(0, dtype=int)
+    empty_cx = np.zeros(0, dtype=np.complex128)
+    empty_fl = np.zeros(0, dtype=float)
+    J = AC_jacobianVc(Ybus, V, idx_dtheta, idx_dVm, idx_dQ,
+                      empty_idx, empty_cx, empty_fl, empty_fl)
 
     dF_dlam = -np.r_[
         Sxfr[idx_dP].real,
@@ -443,7 +447,11 @@ def corrector(Ybus, S0: CxVec, I0: CxVec, Y0: CxVec, V0: CxVec,
         i += 1
 
         # evaluate Jacobian
-        J = AC_jacobianVc(Ybus, V, idx_dtheta, idx_dVm, idx_dQ)
+        empty_idx = np.zeros(0, dtype=int)
+        empty_cx = np.zeros(0, dtype=np.complex128)
+        empty_fl = np.zeros(0, dtype=float)
+        J = AC_jacobianVc(Ybus, V, idx_dtheta, idx_dVm, idx_dQ,
+                          empty_idx, empty_cx, empty_fl, empty_fl)
 
         dP_dV, dP_dlam = cpf_p_jac(parametrization, z, V, lam, Vprv, lamprv, idx_dtheta, idx_dVm)
 
@@ -705,6 +713,8 @@ def continuation_nr(Ybus, Cf, Ct, Yf, Yt,
                 # also, initialize with the last voltage
                 V, success, i, lam, normF, Scalc = corrector(Ybus=Ybus,
                                                              S0=Sbus_base + delta,
+                                                             I0=I0,
+                                                             Y0=Y0,
                                                              V0=V,
                                                              idx_dtheta=idx_dtheta,
                                                              idx_dVm=idx_dVm,

@@ -1,0 +1,859 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Simulations.Sddp.sddp_results &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Simulations.Sddp.sddp_results</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Simulations.Sddp.sddp_results</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">TYPE_CHECKING</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">StrVec</span><span class="p">,</span> <span class="n">Mat</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.results_table</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResultsTable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.results_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResultsProperty</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.OPF.opf_ts_results</span><span class="w"> </span><span class="kn">import</span> <span class="n">OptimalPowerFlowTimeSeriesResults</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.Sddp.sddp_cut</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">SddpCut</span><span class="p">,</span>
+    <span class="n">evaluate_fcf_cuts</span><span class="p">,</span>
+    <span class="n">load_cuts_from_json</span><span class="p">,</span>
+    <span class="n">save_cuts_to_json</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeviceType</span><span class="p">,</span> <span class="n">ResultTypes</span><span class="p">,</span> <span class="n">StudyResultsType</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.Clustering.clustering_results</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClusteringResults</span>
+
+
+<div class="viewcode-block" id="SddpResults">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.Sddp.html#VeraGridEngine.Simulations.Sddp.sddp_results.SddpResults">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SddpResults</span><span class="p">(</span><span class="n">OptimalPowerFlowTimeSeriesResults</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Results container for Stochastic Dual Dynamic Programming (SDDP) studies.</span>
+
+<span class="sd">    Inherits all chronological time-series arrays from ``OptimalPowerFlowTimeSeriesResults``</span>
+<span class="sd">    (holding the probability-weighted expected trajectory across scenarios, including</span>
+<span class="sd">    ``fluid_node_fluid_value`` and ``battery_energy_value``) and extends them with:</span>
+<span class="sd">    - Stage-level Benders cuts approximating the Future Cost Function (FCF)</span>
+<span class="sd">    - Stage-boundary marginal water values and battery electricity values</span>
+<span class="sd">    - Convergence history of SDDP lower and upper bounds</span>
+<span class="sd">    - Scenario-by-scenario 3D trajectories of storage states and marginal storage values</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">LOCAL_RESULTS_DECLARATIONS</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">ResultsProperty</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;lower_bounds&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="n">Vec</span><span class="p">,</span> <span class="n">old_names</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">expandable</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="n">ResultsProperty</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;upper_bounds&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="n">Vec</span><span class="p">,</span> <span class="n">old_names</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">expandable</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="n">ResultsProperty</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;policy_cost_standard_errors&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="n">Vec</span><span class="p">,</span> <span class="n">old_names</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">expandable</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="n">ResultsProperty</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;policy_evaluation_costs&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="n">Vec</span><span class="p">,</span> <span class="n">old_names</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">expandable</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="n">ResultsProperty</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;policy_evaluation_mean&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">old_names</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">expandable</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="n">ResultsProperty</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;policy_evaluation_interval&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="n">Vec</span><span class="p">,</span> <span class="n">old_names</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">expandable</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="n">ResultsProperty</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;training_converged&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">bool</span><span class="p">,</span> <span class="n">old_names</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">expandable</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="n">ResultsProperty</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;stage_water_values&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="n">Mat</span><span class="p">,</span> <span class="n">old_names</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">expandable</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="n">ResultsProperty</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;stage_battery_values&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="n">Mat</span><span class="p">,</span> <span class="n">old_names</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">expandable</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="n">ResultsProperty</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;scenario_total_cost&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="n">Vec</span><span class="p">,</span> <span class="n">old_names</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">expandable</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="n">ResultsProperty</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;stage_start_indices&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="n">IntVec</span><span class="p">,</span> <span class="n">old_names</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">expandable</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="n">ResultsProperty</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;stage_end_indices&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="n">IntVec</span><span class="p">,</span> <span class="n">old_names</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">expandable</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;n_stages&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;n_scenarios&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;sbase&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;stage_start_indices&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;stage_end_indices&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;stage_cuts&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;scenario_stage_cuts&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;battery_min_energy_mwh&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;battery_max_energy_mwh&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fluid_min_level_m3&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fluid_max_level_m3&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;lower_bounds&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;upper_bounds&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;policy_cost_standard_errors&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;policy_evaluation_costs&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;policy_evaluation_mean&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;policy_evaluation_interval&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;training_converged&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;stage_water_values&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;stage_battery_values&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;scenario_fluid_level&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;scenario_fluid_value&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;scenario_battery_energy&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;scenario_battery_value&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;scenario_total_cost&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_converged_vec&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">bus_names</span><span class="p">:</span> <span class="n">StrVec</span><span class="p">,</span>
+        <span class="n">branch_names</span><span class="p">:</span> <span class="n">StrVec</span><span class="p">,</span>
+        <span class="n">load_names</span><span class="p">:</span> <span class="n">StrVec</span><span class="p">,</span>
+        <span class="n">generator_names</span><span class="p">:</span> <span class="n">StrVec</span><span class="p">,</span>
+        <span class="n">battery_names</span><span class="p">:</span> <span class="n">StrVec</span><span class="p">,</span>
+        <span class="n">shunt_like_names</span><span class="p">:</span> <span class="n">StrVec</span><span class="p">,</span>
+        <span class="n">hvdc_names</span><span class="p">:</span> <span class="n">StrVec</span><span class="p">,</span>
+        <span class="n">vsc_names</span><span class="p">:</span> <span class="n">StrVec</span><span class="p">,</span>
+        <span class="n">fuel_names</span><span class="p">:</span> <span class="n">StrVec</span><span class="p">,</span>
+        <span class="n">emission_names</span><span class="p">:</span> <span class="n">StrVec</span><span class="p">,</span>
+        <span class="n">technology_names</span><span class="p">:</span> <span class="n">StrVec</span><span class="p">,</span>
+        <span class="n">fluid_node_names</span><span class="p">:</span> <span class="n">StrVec</span><span class="p">,</span>
+        <span class="n">fluid_path_names</span><span class="p">:</span> <span class="n">StrVec</span><span class="p">,</span>
+        <span class="n">fluid_injection_names</span><span class="p">:</span> <span class="n">StrVec</span><span class="p">,</span>
+        <span class="n">nt</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">n_stages</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">n_scenarios</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">time_array</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">bus_types</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="p">(),</span>
+        <span class="n">clustering_results</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="n">ClusteringResults</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Construct the SDDP results container.</span>
+
+<span class="sd">        :param bus_names: Bus names array.</span>
+<span class="sd">        :param branch_names: Branch names array.</span>
+<span class="sd">        :param load_names: Load names array.</span>
+<span class="sd">        :param generator_names: Generator names array.</span>
+<span class="sd">        :param battery_names: Battery names array.</span>
+<span class="sd">        :param shunt_like_names: Shunt names array.</span>
+<span class="sd">        :param hvdc_names: HVDC names array.</span>
+<span class="sd">        :param vsc_names: VSC names array.</span>
+<span class="sd">        :param fuel_names: Fuel names array.</span>
+<span class="sd">        :param emission_names: Emission names array.</span>
+<span class="sd">        :param technology_names: Technology names array.</span>
+<span class="sd">        :param fluid_node_names: Fluid node (reservoir) names array.</span>
+<span class="sd">        :param fluid_path_names: Fluid path (river/conduit) names array.</span>
+<span class="sd">        :param fluid_injection_names: Fluid injection (turbine/pump/p2x) names array.</span>
+<span class="sd">        :param nt: Number of modeled time steps.</span>
+<span class="sd">        :param n_stages: Number of SDDP stages.</span>
+<span class="sd">        :param n_scenarios: Number of stochastic scenarios.</span>
+<span class="sd">        :param time_array: Datetime array for the modeled horizon.</span>
+<span class="sd">        :param bus_types: Bus types array.</span>
+<span class="sd">        :param clustering_results: Optional clustering results.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_converged_vec</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">nt</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="n">OptimalPowerFlowTimeSeriesResults</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">bus_names</span><span class="o">=</span><span class="n">bus_names</span><span class="p">,</span>
+            <span class="n">branch_names</span><span class="o">=</span><span class="n">branch_names</span><span class="p">,</span>
+            <span class="n">load_names</span><span class="o">=</span><span class="n">load_names</span><span class="p">,</span>
+            <span class="n">generator_names</span><span class="o">=</span><span class="n">generator_names</span><span class="p">,</span>
+            <span class="n">battery_names</span><span class="o">=</span><span class="n">battery_names</span><span class="p">,</span>
+            <span class="n">shunt_like_names</span><span class="o">=</span><span class="n">shunt_like_names</span><span class="p">,</span>
+            <span class="n">hvdc_names</span><span class="o">=</span><span class="n">hvdc_names</span><span class="p">,</span>
+            <span class="n">vsc_names</span><span class="o">=</span><span class="n">vsc_names</span><span class="p">,</span>
+            <span class="n">fuel_names</span><span class="o">=</span><span class="n">fuel_names</span><span class="p">,</span>
+            <span class="n">emission_names</span><span class="o">=</span><span class="n">emission_names</span><span class="p">,</span>
+            <span class="n">technology_names</span><span class="o">=</span><span class="n">technology_names</span><span class="p">,</span>
+            <span class="n">fluid_node_names</span><span class="o">=</span><span class="n">fluid_node_names</span><span class="p">,</span>
+            <span class="n">fluid_path_names</span><span class="o">=</span><span class="n">fluid_path_names</span><span class="p">,</span>
+            <span class="n">fluid_injection_names</span><span class="o">=</span><span class="n">fluid_injection_names</span><span class="p">,</span>
+            <span class="n">nt</span><span class="o">=</span><span class="n">nt</span><span class="p">,</span>
+            <span class="n">time_array</span><span class="o">=</span><span class="n">time_array</span><span class="p">,</span>
+            <span class="n">bus_types</span><span class="o">=</span><span class="n">bus_types</span><span class="p">,</span>
+            <span class="n">clustering_results</span><span class="o">=</span><span class="n">clustering_results</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;SDDP time series&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">study_results_type</span> <span class="o">=</span> <span class="n">StudyResultsType</span><span class="o">.</span><span class="n">Sddp</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_stages</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_stages</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_scenarios</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_scenarios</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sbase</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">100.0</span>
+
+        <span class="n">n_fluid_node</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">fluid_node_names</span><span class="p">)</span>
+        <span class="n">nbat</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">battery_names</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage_start_indices</span><span class="p">:</span> <span class="n">IntVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_stages</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage_end_indices</span><span class="p">:</span> <span class="n">IntVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_stages</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">battery_min_energy_mwh</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">nbat</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">battery_max_energy_mwh</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">nbat</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fluid_min_level_m3</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_fluid_node</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fluid_max_level_m3</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n_fluid_node</span><span class="p">,</span> <span class="mf">1e7</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+        <span class="c1"># Initialize the per-stage Benders cuts lists and scenario-conditional cut lists</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage_cuts</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">SddpCut</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">scenario_stage_cuts</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">SddpCut</span><span class="p">]]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">s_idx</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="n">scn_i</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">s_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_stages</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">stage_cuts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">list</span><span class="p">())</span>
+            <span class="n">scn_lists</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">SddpCut</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">scn_i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_scenarios</span><span class="p">):</span>
+                <span class="n">scn_lists</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">list</span><span class="p">())</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">scenario_stage_cuts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">scn_lists</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">lower_bounds</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">upper_bounds</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">policy_cost_standard_errors</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">policy_evaluation_costs</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">policy_evaluation_mean</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;nan&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">policy_evaluation_interval</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">training_converged</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage_water_values</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">n_stages</span><span class="p">,</span> <span class="n">n_fluid_node</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage_battery_values</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">n_stages</span><span class="p">,</span> <span class="n">nbat</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+        <span class="c1"># Scenario-resolved 3D arrays: shape (nt, n_elm, n_scenarios)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">scenario_fluid_level</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">nt</span><span class="p">,</span> <span class="n">n_fluid_node</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_scenarios</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">scenario_fluid_value</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">nt</span><span class="p">,</span> <span class="n">n_fluid_node</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_scenarios</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">scenario_battery_energy</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">nt</span><span class="p">,</span> <span class="n">nbat</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_scenarios</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">scenario_battery_value</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">nt</span><span class="p">,</span> <span class="n">nbat</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_scenarios</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">scenario_total_cost</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_scenarios</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+        <span class="c1"># Register SDDP-specific result tables</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">available_results</span><span class="p">[</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">ReportsResults</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpBendersCuts</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">available_results</span><span class="p">[</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">ReportsResults</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpConvergence</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">available_results</span><span class="p">[</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">ReportsResults</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpBidCurves</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">available_results</span><span class="p">[</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">FluidNodeResults</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpStageWaterValue</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">available_results</span><span class="p">[</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">FluidNodeResults</span><span class="p">]</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span>
+            <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioFluidLevelP10</span><span class="p">,</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioFluidLevelP50</span><span class="p">,</span>
+            <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioFluidLevelP90</span><span class="p">,</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioFluidLevelMean</span><span class="p">,</span>
+            <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioWaterValueP10</span><span class="p">,</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioWaterValueP50</span><span class="p">,</span>
+            <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioWaterValueP90</span><span class="p">,</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioWaterValueMean</span><span class="p">,</span>
+        <span class="p">))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">available_results</span><span class="p">[</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">BatteryResults</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpStageBatteryValue</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">available_results</span><span class="p">[</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">BatteryResults</span><span class="p">]</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span>
+            <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioBatteryEnergyP10</span><span class="p">,</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioBatteryEnergyP50</span><span class="p">,</span>
+            <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioBatteryEnergyP90</span><span class="p">,</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioBatteryEnergyMean</span><span class="p">,</span>
+        <span class="p">))</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">converged</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return True when all modeled SDDP stages and time steps converged.</span>
+
+<span class="sd">        :return: Boolean convergence status.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_converged_vec</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_converged_vec</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_converged_vec</span><span class="p">))</span>
+
+    <span class="nd">@converged</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">converged</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the convergence status from either a scalar boolean or a 1D boolean array.</span>
+
+<span class="sd">        :param value: Boolean scalar or 1D array of booleans.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">)):</span>
+            <span class="n">n_t</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_converged_vec</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_converged_vec</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mi">1</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_converged_vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_t</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_converged_vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+
+<div class="viewcode-block" id="SddpResults.save_cuts_json">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.Sddp.html#VeraGridEngine.Simulations.Sddp.sddp_results.SddpResults.save_cuts_json">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save_cuts_json</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Save all learned per-stage Benders cuts to a JSON file.</span>
+
+<span class="sd">        :param file_path: Destination JSON file path.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">save_cuts_to_json</span><span class="p">(</span><span class="n">stage_cuts</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">stage_cuts</span><span class="p">,</span> <span class="n">file_path</span><span class="o">=</span><span class="n">file_path</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SddpResults.load_cuts_json">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.Sddp.html#VeraGridEngine.Simulations.Sddp.sddp_results.SddpResults.load_cuts_json">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load_cuts_json</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">SddpCut</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Load per-stage Benders cuts from a JSON file into ``self.stage_cuts``.</span>
+
+<span class="sd">        :param file_path: Source JSON file path.</span>
+<span class="sd">        :return: Loaded nested list of ``SddpCut`` objects.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">loaded</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">SddpCut</span><span class="p">]]</span> <span class="o">=</span> <span class="n">load_cuts_from_json</span><span class="p">(</span><span class="n">file_path</span><span class="o">=</span><span class="n">file_path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage_cuts</span> <span class="o">=</span> <span class="n">loaded</span>
+        <span class="k">return</span> <span class="n">loaded</span></div>
+
+
+<div class="viewcode-block" id="SddpResults.export_cuts_for_stage">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.Sddp.html#VeraGridEngine.Simulations.Sddp.sddp_results.SddpResults.export_cuts_for_stage">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">export_cuts_for_stage</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">stage_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="n">scn_idx</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">SddpCut</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return a copy of the learned Benders cuts at ``stage_idx`` suitable for passing</span>
+<span class="sd">        into ``OptimalPowerFlowOptions(sddp_cuts=...)`` to couple short-term OPF dispatch</span>
+<span class="sd">        with the long-term SDDP Future Cost Function.</span>
+
+<span class="sd">        :param stage_idx: Stage index in ``0 .. n_stages - 1``.</span>
+<span class="sd">        :param scn_idx: Optional Markov scenario index when ``transition_matrix`` was used.</span>
+<span class="sd">        :return: List of ``SddpCut`` objects.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">stage_idx</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_stages</span><span class="p">):</span>
+            <span class="k">return</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">scn_idx</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">scn_idx</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_scenarios</span>
+                <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scenario_stage_cuts</span><span class="p">[</span><span class="n">stage_idx</span><span class="p">][</span><span class="n">scn_idx</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">0</span>
+            <span class="p">):</span>
+                <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scenario_stage_cuts</span><span class="p">[</span><span class="n">stage_idx</span><span class="p">][</span><span class="n">scn_idx</span><span class="p">])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stage_cuts</span><span class="p">[</span><span class="n">stage_idx</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="SddpResults.evaluate_storage_values">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.Sddp.html#VeraGridEngine.Simulations.Sddp.sddp_results.SddpResults.evaluate_storage_values">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate_storage_values</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">stage_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">battery_energy_mwh</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+        <span class="n">fluid_level_m3</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+        <span class="n">scn_idx</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">Vec</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Evaluate the learned Future Cost Function (FCF) at the end of ``stage_idx`` for any</span>
+<span class="sd">        arbitrary reservoir fluid level and battery state of charge, returning the future cost</span>
+<span class="sd">        and active marginal water and battery values.</span>
+
+<span class="sd">        :param stage_idx: Stage index in ``0 .. n_stages - 1``.</span>
+<span class="sd">        :param battery_energy_mwh: Battery energy vector in MWh of shape ``(n_batt,)``.</span>
+<span class="sd">        :param fluid_level_m3: Reservoir fluid level vector in m3 of shape ``(n_fluid_node,)``.</span>
+<span class="sd">        :param scn_idx: Optional scenario index when Markov transition cuts are used.</span>
+<span class="sd">        :return: Tuple ``(future_lp_cost, water_values_per_m3, battery_values_per_mwh)``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">cuts_to_eval</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">SddpCut</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">export_cuts_for_stage</span><span class="p">(</span><span class="n">stage_idx</span><span class="o">=</span><span class="n">stage_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cuts_to_eval</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">evaluate_fcf_cuts</span><span class="p">(</span>
+                <span class="n">cuts</span><span class="o">=</span><span class="n">cuts_to_eval</span><span class="p">,</span>
+                <span class="n">battery_energy_mwh</span><span class="o">=</span><span class="n">battery_energy_mwh</span><span class="p">,</span>
+                <span class="n">fluid_level_m3</span><span class="o">=</span><span class="n">fluid_level_m3</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">(</span>
+                <span class="mf">0.0</span><span class="p">,</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fluid_node_names</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">battery_names</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SddpResults.to_bid_curves">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.Sddp.html#VeraGridEngine.Simulations.Sddp.sddp_results.SddpResults.to_bid_curves">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_bid_curves</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">stage_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="n">n_blocks</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+        <span class="n">reference_battery_energy_mwh</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Vec</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">reference_fluid_level_m3</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Vec</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">turbine_efficiency_mwh_per_m3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="mf">3600.0</span><span class="p">,</span>
+        <span class="n">use_visited_range</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Convert the learned Benders cuts at ``stage_idx`` into piecewise-constant</span>
+<span class="sd">        opportunity-cost bid curves across storage blocks for every hydro reservoir</span>
+<span class="sd">        and battery in the grid.</span>
+
+<span class="sd">        :param stage_idx: Stage index in ``0 .. n_stages - 1`` (default 0).</span>
+<span class="sd">        :param n_blocks: Number of storage discretization blocks between min and max storage.</span>
+<span class="sd">        :param reference_battery_energy_mwh: Baseline battery energy vector when sweeping other devices.</span>
+<span class="sd">        :param reference_fluid_level_m3: Baseline reservoir volume vector when sweeping other devices.</span>
+<span class="sd">        :param turbine_efficiency_mwh_per_m3: Conversion factor in MWh/m3 for expressing Water Value in currency/MWh.</span>
+<span class="sd">        :param use_visited_range: If True, bound the upper sweep limit to the active range visited by Benders cuts.</span>
+<span class="sd">        :return: Pandas DataFrame of opportunity-cost bid blocks.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">nbat</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">battery_names</span><span class="p">)</span>
+        <span class="n">n_fluid</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fluid_node_names</span><span class="p">)</span>
+        <span class="n">n_steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_blocks</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">reference_battery_energy_mwh</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">ref_bat</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">reference_battery_energy_mwh</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">ref_bat</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">battery_min_energy_mwh</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">battery_max_energy_mwh</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">reference_fluid_level_m3</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">ref_fluid</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">reference_fluid_level_m3</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">ref_fluid</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fluid_min_level_m3</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">fluid_max_level_m3</span><span class="p">)</span>
+
+        <span class="n">columns</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="s2">&quot;Stage&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;DeviceIndex&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;Block&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;StorageFrom&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;StorageTo&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;StorageMidpoint&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;FutureCost_Currency&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;MarginalValue_Currency_per_MWh&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;MarginalValue_LP_per_Unit&quot;</span><span class="p">,</span>
+        <span class="p">]</span>
+        <span class="n">rows</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+        <span class="n">conv_mwh</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">1e-12</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">turbine_efficiency_mwh_per_m3</span><span class="p">))</span>
+        <span class="n">cuts_at_stage</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">SddpCut</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">stage_cuts</span><span class="p">[</span><span class="n">stage_idx</span><span class="p">]</span>
+            <span class="k">if</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">stage_idx</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stage_cuts</span><span class="p">))</span>
+            <span class="k">else</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="p">)</span>
+
+        <span class="c1"># 1. Sweep each FluidNode reservoir from min_level to max_level</span>
+        <span class="n">m_idx</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">m_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_fluid</span><span class="p">):</span>
+            <span class="n">v_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fluid_min_level_m3</span><span class="p">[</span><span class="n">m_idx</span><span class="p">])</span>
+            <span class="n">v_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fluid_max_level_m3</span><span class="p">[</span><span class="n">m_idx</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">use_visited_range</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">cuts_at_stage</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">visited_vals</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+                    <span class="nb">float</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">trial_fluid_level_m3</span><span class="p">[</span><span class="n">m_idx</span><span class="p">])</span>
+                    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cuts_at_stage</span>
+                    <span class="k">if</span> <span class="n">m_idx</span> <span class="o">&lt;</span> <span class="n">c</span><span class="o">.</span><span class="n">trial_fluid_level_m3</span><span class="o">.</span><span class="n">size</span> <span class="ow">and</span> <span class="nb">float</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">trial_fluid_level_m3</span><span class="p">[</span><span class="n">m_idx</span><span class="p">])</span> <span class="o">&gt;</span> <span class="n">v_min</span>
+                <span class="p">]</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">visited_vals</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">max_visited</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">visited_vals</span><span class="p">)</span>
+                    <span class="n">v_max</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">v_max</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">v_min</span> <span class="o">*</span> <span class="mf">1.25</span><span class="p">,</span> <span class="n">max_visited</span> <span class="o">*</span> <span class="mf">1.35</span><span class="p">))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="n">v_max</span> <span class="o">&lt;=</span> <span class="n">v_min</span><span class="p">:</span>
+                <span class="n">v_max</span> <span class="o">=</span> <span class="n">v_min</span> <span class="o">+</span> <span class="mf">1.0</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">edges</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">v_min</span><span class="p">,</span> <span class="n">v_max</span><span class="p">,</span> <span class="n">n_steps</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">b_idx</span><span class="p">:</span> <span class="nb">int</span>
+            <span class="k">for</span> <span class="n">b_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_steps</span><span class="p">):</span>
+                <span class="n">v_lo</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">edges</span><span class="p">[</span><span class="n">b_idx</span><span class="p">])</span>
+                <span class="n">v_hi</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">edges</span><span class="p">[</span><span class="n">b_idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])</span>
+                <span class="n">v_mid</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">v_lo</span> <span class="o">+</span> <span class="n">v_hi</span><span class="p">)</span>
+                <span class="n">cand_fluid</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">ref_fluid</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+                <span class="n">cand_fluid</span><span class="p">[</span><span class="n">m_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">v_mid</span>
+                <span class="n">fcf_lp</span><span class="p">,</span> <span class="n">wv_vec</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">evaluate_storage_values</span><span class="p">(</span>
+                    <span class="n">stage_idx</span><span class="o">=</span><span class="n">stage_idx</span><span class="p">,</span>
+                    <span class="n">battery_energy_mwh</span><span class="o">=</span><span class="n">ref_bat</span><span class="p">,</span>
+                    <span class="n">fluid_level_m3</span><span class="o">=</span><span class="n">cand_fluid</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="n">wv_lp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">wv_vec</span><span class="p">[</span><span class="n">m_idx</span><span class="p">])</span> <span class="k">if</span> <span class="n">m_idx</span> <span class="o">&lt;</span> <span class="n">wv_vec</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="mf">0.0</span>
+                <span class="n">wv_eur_mwh</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">wv_lp</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">sbase</span><span class="p">)</span> <span class="o">/</span> <span class="n">conv_mwh</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">([</span>
+                    <span class="nb">float</span><span class="p">(</span><span class="n">stage_idx</span><span class="p">),</span>
+                    <span class="nb">float</span><span class="p">(</span><span class="n">m_idx</span><span class="p">),</span>
+                    <span class="nb">float</span><span class="p">(</span><span class="n">b_idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span>
+                    <span class="n">v_lo</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">,</span>
+                    <span class="n">v_hi</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">,</span>
+                    <span class="n">v_mid</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">,</span>
+                    <span class="nb">float</span><span class="p">(</span><span class="n">fcf_lp</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">sbase</span><span class="p">),</span>
+                    <span class="n">wv_eur_mwh</span><span class="p">,</span>
+                    <span class="n">wv_lp</span><span class="p">,</span>
+                <span class="p">])</span>
+
+        <span class="c1"># 2. Sweep each Battery from min_energy to max_energy</span>
+        <span class="n">k_idx</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">k_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nbat</span><span class="p">):</span>
+            <span class="n">e_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">battery_min_energy_mwh</span><span class="p">[</span><span class="n">k_idx</span><span class="p">])</span>
+            <span class="n">e_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">battery_max_energy_mwh</span><span class="p">[</span><span class="n">k_idx</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">e_max</span> <span class="o">&lt;=</span> <span class="n">e_min</span><span class="p">:</span>
+                <span class="n">e_max</span> <span class="o">=</span> <span class="n">e_min</span> <span class="o">+</span> <span class="mf">1.0</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">edges_b</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">e_min</span><span class="p">,</span> <span class="n">e_max</span><span class="p">,</span> <span class="n">n_steps</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">b_idx_b</span><span class="p">:</span> <span class="nb">int</span>
+            <span class="k">for</span> <span class="n">b_idx_b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_steps</span><span class="p">):</span>
+                <span class="n">e_lo</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">edges_b</span><span class="p">[</span><span class="n">b_idx_b</span><span class="p">])</span>
+                <span class="n">e_hi</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">edges_b</span><span class="p">[</span><span class="n">b_idx_b</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])</span>
+                <span class="n">e_mid</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">e_lo</span> <span class="o">+</span> <span class="n">e_hi</span><span class="p">)</span>
+                <span class="n">cand_bat</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">ref_bat</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+                <span class="n">cand_bat</span><span class="p">[</span><span class="n">k_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">e_mid</span>
+                <span class="n">fcf_lp_b</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">bv_vec</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">evaluate_storage_values</span><span class="p">(</span>
+                    <span class="n">stage_idx</span><span class="o">=</span><span class="n">stage_idx</span><span class="p">,</span>
+                    <span class="n">battery_energy_mwh</span><span class="o">=</span><span class="n">cand_bat</span><span class="p">,</span>
+                    <span class="n">fluid_level_m3</span><span class="o">=</span><span class="n">ref_fluid</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="n">bv_val</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">bv_vec</span><span class="p">[</span><span class="n">k_idx</span><span class="p">])</span> <span class="k">if</span> <span class="n">k_idx</span> <span class="o">&lt;</span> <span class="n">bv_vec</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="mf">0.0</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">([</span>
+                    <span class="nb">float</span><span class="p">(</span><span class="n">stage_idx</span><span class="p">),</span>
+                    <span class="nb">float</span><span class="p">(</span><span class="n">n_fluid</span> <span class="o">+</span> <span class="n">k_idx</span><span class="p">),</span>
+                    <span class="nb">float</span><span class="p">(</span><span class="n">b_idx_b</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span>
+                    <span class="n">e_lo</span><span class="p">,</span>
+                    <span class="n">e_hi</span><span class="p">,</span>
+                    <span class="n">e_mid</span><span class="p">,</span>
+                    <span class="nb">float</span><span class="p">(</span><span class="n">fcf_lp_b</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">sbase</span><span class="p">),</span>
+                    <span class="n">bv_val</span><span class="p">,</span>
+                    <span class="n">bv_val</span><span class="p">,</span>
+                <span class="p">])</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">columns</span><span class="p">)),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SddpResults.cuts_to_dataframe">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.Sddp.html#VeraGridEngine.Simulations.Sddp.sddp_results.SddpResults.cuts_to_dataframe">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cuts_to_dataframe</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Export all learned Benders cuts across stages as a structured DataFrame.</span>
+
+<span class="sd">        :return: Pandas DataFrame where each row is one Benders cut hyperplane.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">columns</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Stage&quot;</span><span class="p">,</span> <span class="s2">&quot;Iteration&quot;</span><span class="p">,</span> <span class="s2">&quot;Trial&quot;</span><span class="p">,</span> <span class="s2">&quot;Intercept_LP&quot;</span><span class="p">,</span> <span class="s2">&quot;ExpectedCost_LP&quot;</span><span class="p">]</span>
+        <span class="n">fn_name</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">for</span> <span class="n">fn_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">fluid_node_names</span><span class="p">:</span>
+            <span class="n">columns</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WaterValue_</span><span class="si">{</span><span class="n">fn_name</span><span class="si">}</span><span class="s2"> (currency/m3)&quot;</span><span class="p">)</span>
+        <span class="n">bat_name</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">for</span> <span class="n">bat_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">battery_names</span><span class="p">:</span>
+            <span class="n">columns</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;BatteryValue_</span><span class="si">{</span><span class="n">bat_name</span><span class="si">}</span><span class="s2"> (currency/MWh)&quot;</span><span class="p">)</span>
+
+        <span class="n">rows</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">stage_idx</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="n">cuts_at_stage</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">SddpCut</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">stage_idx</span><span class="p">,</span> <span class="n">cuts_at_stage</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stage_cuts</span><span class="p">):</span>
+            <span class="n">cut</span><span class="p">:</span> <span class="n">SddpCut</span>
+            <span class="k">for</span> <span class="n">cut</span> <span class="ow">in</span> <span class="n">cuts_at_stage</span><span class="p">:</span>
+                <span class="n">row</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+                    <span class="nb">float</span><span class="p">(</span><span class="n">stage_idx</span><span class="p">),</span>
+                    <span class="nb">float</span><span class="p">(</span><span class="n">cut</span><span class="o">.</span><span class="n">iteration</span><span class="p">),</span>
+                    <span class="nb">float</span><span class="p">(</span><span class="n">cut</span><span class="o">.</span><span class="n">trial_idx</span><span class="p">),</span>
+                    <span class="nb">float</span><span class="p">(</span><span class="n">cut</span><span class="o">.</span><span class="n">lp_intercept</span><span class="p">),</span>
+                    <span class="nb">float</span><span class="p">(</span><span class="n">cut</span><span class="o">.</span><span class="n">expected_lp_cost</span><span class="p">),</span>
+                <span class="p">]</span>
+                <span class="n">wv</span><span class="p">:</span> <span class="nb">float</span>
+                <span class="k">for</span> <span class="n">wv</span> <span class="ow">in</span> <span class="n">cut</span><span class="o">.</span><span class="n">water_values</span><span class="p">:</span>
+                    <span class="n">row</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">wv</span><span class="p">))</span>
+                <span class="n">bv</span><span class="p">:</span> <span class="nb">float</span>
+                <span class="k">for</span> <span class="n">bv</span> <span class="ow">in</span> <span class="n">cut</span><span class="o">.</span><span class="n">battery_values</span><span class="p">:</span>
+                    <span class="n">row</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">bv</span><span class="p">))</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">columns</span><span class="p">)),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SddpResults.mdl">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.Sddp.html#VeraGridEngine.Simulations.Sddp.sddp_results.SddpResults.mdl">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">mdl</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">result_type</span><span class="p">:</span> <span class="n">ResultTypes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ResultsTable</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Build a ``ResultsTable`` for the requested ``result_type``.</span>
+
+<span class="sd">        :param result_type: Requested result enumeration entry.</span>
+<span class="sd">        :return: ResultsTable instance.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># Build each statistic directly from its own scenario data.</span>
+        <span class="n">statistic_data</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">statistic_names</span><span class="p">:</span> <span class="n">StrVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
+        <span class="n">statistic_device</span><span class="p">:</span> <span class="n">DeviceType</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">NoDevice</span>
+        <span class="n">statistic_units</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+        <span class="k">if</span> <span class="n">result_type</span> <span class="o">==</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioFluidLevelP10</span><span class="p">:</span>
+            <span class="n">fluid_level_p10</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scenario_fluid_level</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e-6</span>
+            <span class="n">statistic_data</span> <span class="o">=</span> <span class="n">fluid_level_p10</span>
+            <span class="n">statistic_names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fluid_node_names</span>
+            <span class="n">statistic_device</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">FluidNodeDevice</span>
+            <span class="n">statistic_units</span> <span class="o">=</span> <span class="s1">&#39;(hm3)&#39;</span>
+        <span class="k">elif</span> <span class="n">result_type</span> <span class="o">==</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioFluidLevelP50</span><span class="p">:</span>
+            <span class="n">fluid_level_p50</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scenario_fluid_level</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e-6</span>
+            <span class="n">statistic_data</span> <span class="o">=</span> <span class="n">fluid_level_p50</span>
+            <span class="n">statistic_names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fluid_node_names</span>
+            <span class="n">statistic_device</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">FluidNodeDevice</span>
+            <span class="n">statistic_units</span> <span class="o">=</span> <span class="s1">&#39;(hm3)&#39;</span>
+        <span class="k">elif</span> <span class="n">result_type</span> <span class="o">==</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioFluidLevelP90</span><span class="p">:</span>
+            <span class="n">fluid_level_p90</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scenario_fluid_level</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e-6</span>
+            <span class="n">statistic_data</span> <span class="o">=</span> <span class="n">fluid_level_p90</span>
+            <span class="n">statistic_names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fluid_node_names</span>
+            <span class="n">statistic_device</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">FluidNodeDevice</span>
+            <span class="n">statistic_units</span> <span class="o">=</span> <span class="s1">&#39;(hm3)&#39;</span>
+        <span class="k">elif</span> <span class="n">result_type</span> <span class="o">==</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioFluidLevelMean</span><span class="p">:</span>
+            <span class="n">fluid_level_mean</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scenario_fluid_level</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e-6</span>
+            <span class="n">statistic_data</span> <span class="o">=</span> <span class="n">fluid_level_mean</span>
+            <span class="n">statistic_names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fluid_node_names</span>
+            <span class="n">statistic_device</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">FluidNodeDevice</span>
+            <span class="n">statistic_units</span> <span class="o">=</span> <span class="s1">&#39;(hm3)&#39;</span>
+        <span class="k">elif</span> <span class="n">result_type</span> <span class="o">==</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioWaterValueP10</span><span class="p">:</span>
+            <span class="n">water_value_p10</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scenario_fluid_value</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+            <span class="n">statistic_data</span> <span class="o">=</span> <span class="n">water_value_p10</span>
+            <span class="n">statistic_names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fluid_node_names</span>
+            <span class="n">statistic_device</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">FluidNodeDevice</span>
+            <span class="n">statistic_units</span> <span class="o">=</span> <span class="s1">&#39;(currency / m3)&#39;</span>
+        <span class="k">elif</span> <span class="n">result_type</span> <span class="o">==</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioWaterValueP50</span><span class="p">:</span>
+            <span class="n">water_value_p50</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scenario_fluid_value</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+            <span class="n">statistic_data</span> <span class="o">=</span> <span class="n">water_value_p50</span>
+            <span class="n">statistic_names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fluid_node_names</span>
+            <span class="n">statistic_device</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">FluidNodeDevice</span>
+            <span class="n">statistic_units</span> <span class="o">=</span> <span class="s1">&#39;(currency / m3)&#39;</span>
+        <span class="k">elif</span> <span class="n">result_type</span> <span class="o">==</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioWaterValueP90</span><span class="p">:</span>
+            <span class="n">water_value_p90</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scenario_fluid_value</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+            <span class="n">statistic_data</span> <span class="o">=</span> <span class="n">water_value_p90</span>
+            <span class="n">statistic_names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fluid_node_names</span>
+            <span class="n">statistic_device</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">FluidNodeDevice</span>
+            <span class="n">statistic_units</span> <span class="o">=</span> <span class="s1">&#39;(currency / m3)&#39;</span>
+        <span class="k">elif</span> <span class="n">result_type</span> <span class="o">==</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioWaterValueMean</span><span class="p">:</span>
+            <span class="n">water_value_mean</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scenario_fluid_value</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+            <span class="n">statistic_data</span> <span class="o">=</span> <span class="n">water_value_mean</span>
+            <span class="n">statistic_names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fluid_node_names</span>
+            <span class="n">statistic_device</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">FluidNodeDevice</span>
+            <span class="n">statistic_units</span> <span class="o">=</span> <span class="s1">&#39;(currency / m3)&#39;</span>
+        <span class="k">elif</span> <span class="n">result_type</span> <span class="o">==</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioBatteryEnergyP10</span><span class="p">:</span>
+            <span class="n">battery_energy_p10</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scenario_battery_energy</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+            <span class="n">statistic_data</span> <span class="o">=</span> <span class="n">battery_energy_p10</span>
+            <span class="n">statistic_names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">battery_names</span>
+            <span class="n">statistic_device</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">BatteryDevice</span>
+            <span class="n">statistic_units</span> <span class="o">=</span> <span class="s1">&#39;(MWh)&#39;</span>
+        <span class="k">elif</span> <span class="n">result_type</span> <span class="o">==</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioBatteryEnergyP50</span><span class="p">:</span>
+            <span class="n">battery_energy_p50</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scenario_battery_energy</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+            <span class="n">statistic_data</span> <span class="o">=</span> <span class="n">battery_energy_p50</span>
+            <span class="n">statistic_names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">battery_names</span>
+            <span class="n">statistic_device</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">BatteryDevice</span>
+            <span class="n">statistic_units</span> <span class="o">=</span> <span class="s1">&#39;(MWh)&#39;</span>
+        <span class="k">elif</span> <span class="n">result_type</span> <span class="o">==</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioBatteryEnergyP90</span><span class="p">:</span>
+            <span class="n">battery_energy_p90</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scenario_battery_energy</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+            <span class="n">statistic_data</span> <span class="o">=</span> <span class="n">battery_energy_p90</span>
+            <span class="n">statistic_names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">battery_names</span>
+            <span class="n">statistic_device</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">BatteryDevice</span>
+            <span class="n">statistic_units</span> <span class="o">=</span> <span class="s1">&#39;(MWh)&#39;</span>
+        <span class="k">elif</span> <span class="n">result_type</span> <span class="o">==</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpScenarioBatteryEnergyMean</span><span class="p">:</span>
+            <span class="n">battery_energy_mean</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scenario_battery_energy</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+            <span class="n">statistic_data</span> <span class="o">=</span> <span class="n">battery_energy_mean</span>
+            <span class="n">statistic_names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">battery_names</span>
+            <span class="n">statistic_device</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">BatteryDevice</span>
+            <span class="n">statistic_units</span> <span class="o">=</span> <span class="s1">&#39;(MWh)&#39;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="k">if</span> <span class="n">statistic_data</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ResultsTable</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">statistic_data</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">time_array</span><span class="p">),</span>
+                                <span class="n">idx_device_type</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">TimeDevice</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">statistic_names</span><span class="p">,</span>
+                                <span class="n">cols_device_type</span><span class="o">=</span><span class="n">statistic_device</span><span class="p">,</span>
+                                <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">result_type</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> (unweighted scenario means)&#39;</span><span class="p">,</span>
+                                <span class="n">ylabel</span><span class="o">=</span><span class="n">statistic_units</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="n">statistic_units</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">result_type</span> <span class="o">==</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpConvergence</span><span class="p">:</span>
+            <span class="n">n_it</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lower_bounds</span><span class="p">)</span>
+            <span class="n">data</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_it</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">n_it</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">data</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lower_bounds</span>
+                <span class="n">data</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">upper_bounds</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">idx_labels</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;Iter </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_it</span><span class="p">)]</span>
+            <span class="k">return</span> <span class="n">ResultsTable</span><span class="p">(</span>
+                <span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span>
+                <span class="n">index</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">idx_labels</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+                <span class="n">idx_device_type</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">NoDevice</span><span class="p">,</span>
+                <span class="n">columns</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="s2">&quot;Lower Bound (LP)&quot;</span><span class="p">,</span> <span class="s2">&quot;Sampled Policy Cost (LP)&quot;</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+                <span class="n">cols_device_type</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">NoDevice</span><span class="p">,</span>
+                <span class="n">title</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">result_type</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+                <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;(LP cost units)&quot;</span><span class="p">,</span>
+                <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;Iteration&quot;</span><span class="p">,</span>
+                <span class="n">units</span><span class="o">=</span><span class="s2">&quot;(LP cost units)&quot;</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">result_type</span> <span class="o">==</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpStageWaterValue</span><span class="p">:</span>
+            <span class="n">stage_labels</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;Stage </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_stages</span><span class="p">)]</span>
+            <span class="k">return</span> <span class="n">ResultsTable</span><span class="p">(</span>
+                <span class="n">data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">stage_water_values</span><span class="p">,</span>
+                <span class="n">index</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">stage_labels</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+                <span class="n">idx_device_type</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">NoDevice</span><span class="p">,</span>
+                <span class="n">columns</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">fluid_node_names</span><span class="p">,</span>
+                <span class="n">cols_device_type</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">FluidNodeDevice</span><span class="p">,</span>
+                <span class="n">title</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">result_type</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+                <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;(currency / m3)&quot;</span><span class="p">,</span>
+                <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;Stage&quot;</span><span class="p">,</span>
+                <span class="n">units</span><span class="o">=</span><span class="s2">&quot;(currency / m3)&quot;</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">result_type</span> <span class="o">==</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpStageBatteryValue</span><span class="p">:</span>
+            <span class="n">stage_labels_b</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;Stage </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_stages</span><span class="p">)]</span>
+            <span class="k">return</span> <span class="n">ResultsTable</span><span class="p">(</span>
+                <span class="n">data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">stage_battery_values</span><span class="p">,</span>
+                <span class="n">index</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">stage_labels_b</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+                <span class="n">idx_device_type</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">NoDevice</span><span class="p">,</span>
+                <span class="n">columns</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">battery_names</span><span class="p">,</span>
+                <span class="n">cols_device_type</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">BatteryDevice</span><span class="p">,</span>
+                <span class="n">title</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">result_type</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+                <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;(currency / MWh)&quot;</span><span class="p">,</span>
+                <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;Stage&quot;</span><span class="p">,</span>
+                <span class="n">units</span><span class="o">=</span><span class="s2">&quot;(currency / MWh)&quot;</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">result_type</span> <span class="o">==</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpBendersCuts</span><span class="p">:</span>
+            <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cuts_to_dataframe</span><span class="p">()</span>
+            <span class="n">row_labels</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;Cut </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">))]</span>
+            <span class="k">return</span> <span class="n">ResultsTable</span><span class="p">(</span>
+                <span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+                <span class="n">index</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">row_labels</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+                <span class="n">idx_device_type</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">NoDevice</span><span class="p">,</span>
+                <span class="n">columns</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+                <span class="n">cols_device_type</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">NoDevice</span><span class="p">,</span>
+                <span class="n">title</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">result_type</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+                <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+                <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+                <span class="n">units</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">result_type</span> <span class="o">==</span> <span class="n">ResultTypes</span><span class="o">.</span><span class="n">SddpBidCurves</span><span class="p">:</span>
+            <span class="n">bid_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_bid_curves</span><span class="p">(</span><span class="n">stage_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">bid_labels</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;Offer </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bid_df</span><span class="p">))]</span>
+            <span class="k">return</span> <span class="n">ResultsTable</span><span class="p">(</span>
+                <span class="n">data</span><span class="o">=</span><span class="n">bid_df</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+                <span class="n">index</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">bid_labels</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+                <span class="n">idx_device_type</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">NoDevice</span><span class="p">,</span>
+                <span class="n">columns</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">bid_df</span><span class="o">.</span><span class="n">columns</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+                <span class="n">cols_device_type</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">NoDevice</span><span class="p">,</span>
+                <span class="n">title</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">result_type</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+                <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;(currency / MWh)&quot;</span><span class="p">,</span>
+                <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;Storage Block&quot;</span><span class="p">,</span>
+                <span class="n">units</span><span class="o">=</span><span class="s2">&quot;(currency / MWh)&quot;</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">result_type</span><span class="o">=</span><span class="n">result_type</span><span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

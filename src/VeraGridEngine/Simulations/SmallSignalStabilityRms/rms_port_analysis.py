@@ -6,6 +6,9 @@
 from __future__ import annotations
 
 import numpy as np
+import scipy.sparse as sp
+
+from VeraGridEngine.Utils.Sparse.csc_numba import Csc
 
 from VeraGridEngine.Devices.Parents.injection_parent import InjectionParent
 from VeraGridEngine.Devices.Substation.bus import Bus
@@ -35,7 +38,7 @@ class PortLinearization:
 
     def __init__(self,
                  jacobian: Mat,
-                 derivative_matrix: Mat,
+                 derivative_matrix: Mat | sp.spmatrix,
                  state_indices: IntVec,
                  algebraic_indices: IntVec,
                  power_indices: IntVec,
@@ -105,9 +108,20 @@ class DevicePortResponse:
         self.bus = bus
 
 
-def _select_submatrix(matrix: Mat, rows: IntVec, columns: IntVec) -> Mat:
-    """Select matrix rows followed by columns."""
-    return matrix[rows, :][:, columns]
+def _select_submatrix(matrix: Mat | sp.spmatrix, rows: IntVec, columns: IntVec) -> Mat:
+    """Select a small dense view from a dense or sparse full matrix.
+
+    :param matrix: Full RMS Jacobian or derivative matrix.
+    :param rows: Selected equation indices.
+    :param columns: Selected variable indices.
+    :return: Dense selected submatrix for descriptor calculations.
+    """
+    selected: Mat | sp.spmatrix = matrix[rows, :][:, columns]
+    if sp.issparse(selected) or isinstance(selected, Csc):
+        result: Mat = selected.toarray()
+    else:
+        result = np.asarray(selected)
+    return result
 
 
 def _indices_except(count: int, excluded_indices: IntVec) -> IntVec:

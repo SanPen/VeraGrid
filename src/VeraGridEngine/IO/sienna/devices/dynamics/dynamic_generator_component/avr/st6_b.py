@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.min_max import SiennaMinMax
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
 
 class SiennaST6B(SiennaSchemaModel):
     """Expose every declared ST6B property through fixed slots."""
@@ -51,7 +53,6 @@ def parse_sienna_st6_b(data: dict[str, Any]) -> SiennaST6B:
     :return: Typed ST6B object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
     return SiennaST6B(id=get_required_value(data, 'id', 'ST6B'), OEL_Flag=get_required_value(data, 'OEL_Flag', 'ST6B'), Tr=get_required_value(data, 'Tr', 'ST6B'), K_pa=get_required_value(data, 'K_pa', 'ST6B'), K_ia=get_required_value(data, 'K_ia', 'ST6B'), K_da=get_required_value(data, 'K_da', 'ST6B'), T_da=get_required_value(data, 'T_da', 'ST6B'), Va_lim=parse_sienna_min_max(get_required_value(data, 'Va_lim', 'ST6B')), K_ff=get_required_value(data, 'K_ff', 'ST6B'), K_m=get_required_value(data, 'K_m', 'ST6B'), K_ci=get_required_value(data, 'K_ci', 'ST6B'), K_lr=get_required_value(data, 'K_lr', 'ST6B'), I_lr=get_required_value(data, 'I_lr', 'ST6B'), Vr_lim=parse_sienna_min_max(get_required_value(data, 'Vr_lim', 'ST6B')), Kg=get_required_value(data, 'Kg', 'ST6B'), Tg=get_required_value(data, 'Tg', 'ST6B'), V_ref=data.get('V_ref', None))
 
 def sienna_st6_b_to_json(value: SiennaST6B) -> dict[str, Any]:
@@ -60,5 +61,4 @@ def sienna_st6_b_to_json(value: SiennaST6B) -> dict[str, Any]:
     :param value: Typed ST6B object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
     return {'id': value.id, 'OEL_Flag': value.OEL_Flag, 'Tr': value.Tr, 'K_pa': value.K_pa, 'K_ia': value.K_ia, 'K_da': value.K_da, 'T_da': value.T_da, 'Va_lim': sienna_min_max_to_json(value.Va_lim), 'K_ff': value.K_ff, 'K_m': value.K_m, 'K_ci': value.K_ci, 'K_lr': value.K_lr, 'I_lr': value.I_lr, 'Vr_lim': sienna_min_max_to_json(value.Vr_lim), 'Kg': value.Kg, 'Tg': value.Tg, 'V_ref': value.V_ref}

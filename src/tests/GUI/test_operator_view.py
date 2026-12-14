@@ -15,8 +15,8 @@ from VeraGrid.Gui.OperatorsView.operator_schematic import (
     get_operator_focal_buses,
     make_operator_diagram,
 )
-from VeraGrid.Gui.Main.SubClasses.base_gui import BaseMainGui
-from VeraGrid.Gui.Main.SubClasses.window_manager import WindowManager
+from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
+from VeraGrid.Gui.Main.window_manager import WindowManager
 from VeraGridEngine.enumerations import DeviceType
 
 
@@ -120,7 +120,7 @@ class OperatorViewLockUiStub:
     __slots__ = ('mainTabWidget', 'menuBar', 'toolBar')
 
     def __init__(self, parent: QtWidgets.QMainWindow) -> None:
-        """Create widgets required by ``BaseMainGui.LOCK_UI``.
+        """Create widgets required by ``VeraGridMainGUI.LOCK_UI``.
 
         :param parent: Parent main window for the lock-state widgets.
         :return: None.
@@ -198,7 +198,7 @@ def test_operator_view_filters_devices_and_shows_selected_properties(
     first_schematic: object = window._schematic_widget
     assert first_schematic is not None
     assert window._schematic_widget.parent() is window.ui.operatorDiagramFrame
-    assert window.ui.operatorDiagramLabel.text() == 'Operator diagram: South bus'
+    assert window.ui.operatorDiagramLabel.text() == window.tr('Operator diagram: {0}').format('South bus')
 
     window.ui.deviceSearchLineEdit.setText('north')
     application.processEvents()
@@ -251,9 +251,9 @@ def test_operator_view_is_reused_then_pruned_after_qt_destruction(
         main_window=main_window,
         window_manager=window_manager,
     )
-    BaseMainGui.LOCK_UI(lock_owner, True)
+    VeraGridMainGUI.LOCK_UI(lock_owner, True)
     assert not first_window.isEnabled()
-    BaseMainGui.LOCK_UI(lock_owner, False)
+    VeraGridMainGUI.LOCK_UI(lock_owner, False)
     assert first_window.isEnabled()
     assert not first_window.close()
     application.processEvents()

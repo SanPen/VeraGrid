@@ -5,7 +5,7 @@
 """Statically typed Sienna VirtualParticipant schema object."""
 
 from __future__ import annotations
-from VeraGridEngine.IO.sienna.devices.schema_object import SiennaSchemaModel
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind, SiennaSchemaModel
 
 from enum import Enum
 from typing import TYPE_CHECKING, Any
@@ -15,6 +15,12 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.market_bid_time_series_cost import SiennaMarketBidTimeSeriesCost
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind
+from VeraGridEngine.IO.sienna.devices.core.common.market_bid_cost import parse_sienna_market_bid_cost
+from VeraGridEngine.IO.sienna.devices.core.common.market_bid_cost import sienna_market_bid_cost_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.market_bid_time_series_cost import parse_sienna_market_bid_time_series_cost
+from VeraGridEngine.IO.sienna.devices.core.common.market_bid_time_series_cost import sienna_market_bid_time_series_cost_to_json
+from VeraGridEngine.IO.sienna.devices.schema_object import try_parse_sienna_union, try_write_sienna_union
 
 class SiennaVirtualParticipant(SiennaSchemaModel):
     """Expose every declared VirtualParticipant property through fixed slots."""
@@ -42,9 +48,7 @@ def parse_sienna_virtual_participant(data: dict[str, Any]) -> SiennaVirtualParti
     :return: Typed VirtualParticipant object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.schema_object import (SiennaObjectKind,
-                                                                parse_sienna_schema_union)
-    return SiennaVirtualParticipant(id=get_required_value(data, 'id', 'VirtualParticipant'), name=get_required_value(data, 'name', 'VirtualParticipant'), available=get_required_value(data, 'available', 'VirtualParticipant'), settlement_point_id=data.get('settlement_point_id', None), max_supply=get_required_value(data, 'max_supply', 'VirtualParticipant'), max_demand=get_required_value(data, 'max_demand', 'VirtualParticipant'), operation_cost=parse_sienna_schema_union((SiennaObjectKind.MarketBidCost, SiennaObjectKind.MarketBidTimeSeriesCost), get_required_value(data, 'operation_cost', 'VirtualParticipant')))
+    return SiennaVirtualParticipant(id=get_required_value(data, 'id', 'VirtualParticipant'), name=get_required_value(data, 'name', 'VirtualParticipant'), available=get_required_value(data, 'available', 'VirtualParticipant'), settlement_point_id=data.get('settlement_point_id', None), max_supply=get_required_value(data, 'max_supply', 'VirtualParticipant'), max_demand=get_required_value(data, 'max_demand', 'VirtualParticipant'), operation_cost=try_parse_sienna_union((parse_sienna_market_bid_cost, parse_sienna_market_bid_time_series_cost), get_required_value(data, 'operation_cost', 'VirtualParticipant')))
 
 def sienna_virtual_participant_to_json(value: SiennaVirtualParticipant) -> dict[str, Any]:
     """Write every VirtualParticipant slot to explicit schema property names.
@@ -52,5 +56,4 @@ def sienna_virtual_participant_to_json(value: SiennaVirtualParticipant) -> dict[
     :param value: Typed VirtualParticipant object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.writer_registry import write_sienna_schema_union
-    return {'id': value.id, 'name': value.name, 'available': value.available, 'settlement_point_id': value.settlement_point_id, 'max_supply': value.max_supply, 'max_demand': value.max_demand, 'operation_cost': write_sienna_schema_union((SiennaObjectKind.MarketBidCost, SiennaObjectKind.MarketBidTimeSeriesCost), value.operation_cost)}
+    return {'id': value.id, 'name': value.name, 'available': value.available, 'settlement_point_id': value.settlement_point_id, 'max_supply': value.max_supply, 'max_demand': value.max_demand, 'operation_cost': try_write_sienna_union((sienna_market_bid_cost_to_json, sienna_market_bid_time_series_cost_to_json), value.operation_cost)}

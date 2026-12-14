@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>RosetaExplorer</class>
  <widget class="QMainWindow" name="RosetaExplorer">
@@ -24,7 +24,7 @@
   </property>
   <property name="windowIcon">
    <iconset>
-    <normaloff>:/Icons/icons/roseta.png</normaloff>:/Icons/icons/roseta.png</iconset>
+    <normaloff>:/Icons/icons/cim.png</normaloff>:/Icons/icons/cim.png</iconset>
   </property>
   <property name="autoFillBackground">
    <bool>false</bool>
@@ -92,7 +92,7 @@
          </property>
          <widget class="QWidget" name="dataTabLayout">
           <attribute name="icon">
-           <iconset resource="../Icons/icons.qrc">
+           <iconset resource="../../Icons/icons.qrc">
             <normaloff>:/Icons/icons/array.png</normaloff>:/Icons/icons/array.png</iconset>
           </attribute>
           <attribute name="title">
@@ -121,7 +121,7 @@
              </property>
              <widget class="QWidget" name="tab_2">
               <attribute name="icon">
-               <iconset resource="../Icons/icons.qrc">
+               <iconset resource="../../Icons/icons.qrc">
                 <normaloff>:/Icons/icons/array.png</normaloff>:/Icons/icons/array.png</iconset>
               </attribute>
               <attribute name="title">
@@ -150,10 +150,10 @@
                    <number>0</number>
                   </property>
                   <item>
-                   <widget class="QLineEdit" name="treeFilterLineEdit"/>
+                   <widget class="QLineEdit" name="treeFilterLineEdit" />
                   </item>
                   <item>
-                   <widget class="QComboBox" name="treeFilterComboBox"/>
+                   <widget class="QComboBox" name="treeFilterComboBox" />
                   </item>
                   <item>
                    <widget class="QPushButton" name="treeFilterButton">
@@ -166,13 +166,13 @@
                 </widget>
                </item>
                <item>
-                <widget class="QTreeView" name="mainTreeView"/>
+                <widget class="QTreeView" name="mainTreeView" />
                </item>
               </layout>
              </widget>
              <widget class="QWidget" name="modelTab">
               <attribute name="icon">
-               <iconset resource="../Icons/icons.qrc">
+               <iconset resource="../../Icons/icons.qrc">
                 <normaloff>:/Icons/icons/array.png</normaloff>:/Icons/icons/array.png</iconset>
               </attribute>
               <attribute name="title">
@@ -261,7 +261,7 @@
                     </widget>
                    </item>
                    <item>
-                    <widget class="QListView" name="clasesListView"/>
+                    <widget class="QListView" name="clasesListView" />
                    </item>
                   </layout>
                  </widget>
@@ -313,10 +313,10 @@
                        <number>0</number>
                       </property>
                       <item>
-                       <widget class="QLineEdit" name="filterLineEdit"/>
+                       <widget class="QLineEdit" name="filterLineEdit" />
                       </item>
                       <item>
-                       <widget class="QComboBox" name="filterComboBox"/>
+                       <widget class="QComboBox" name="filterComboBox" />
                       </item>
                       <item>
                        <widget class="QPushButton" name="filterButton">
@@ -329,7 +329,7 @@
                     </widget>
                    </item>
                    <item>
-                    <widget class="QTableView" name="propertiesTableView"/>
+                    <widget class="QTableView" name="propertiesTableView" />
                    </item>
                   </layout>
                  </widget>
@@ -339,7 +339,7 @@
              </widget>
              <widget class="QWidget" name="loggerTab">
               <attribute name="icon">
-               <iconset resource="../Icons/icons.qrc">
+               <iconset resource="../../Icons/icons.qrc">
                 <normaloff>:/Icons/icons/data.png</normaloff>:/Icons/icons/data.png</iconset>
               </attribute>
               <attribute name="title">
@@ -347,7 +347,7 @@
               </attribute>
               <layout class="QVBoxLayout" name="verticalLayout_9">
                <item>
-                <widget class="QTreeView" name="loggerTreeView"/>
+                <widget class="QTreeView" name="loggerTreeView" />
                </item>
               </layout>
              </widget>
@@ -357,7 +357,7 @@
          </widget>
          <widget class="QWidget" name="tab">
           <attribute name="icon">
-           <iconset resource="../Icons/icons.qrc">
+           <iconset resource="../../Icons/icons.qrc">
             <normaloff>:/Icons/icons/console.png</normaloff>:/Icons/icons/console.png</iconset>
           </attribute>
           <attribute name="title">
@@ -365,7 +365,25 @@
           </attribute>
           <layout class="QHBoxLayout" name="horizontalLayout_4">
            <item>
-            <layout class="QVBoxLayout" name="consoleLayout"/>
+            <widget class="QFrame" name="consoleLayout_frame">
+             <property name="frameShape">
+              <enum>QFrame::Shape::NoFrame</enum>
+             </property>
+             <layout class="QVBoxLayout" name="consoleLayout">
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+             </layout>
+            </widget>
            </item>
           </layout>
          </widget>
@@ -395,10 +413,10 @@
           <string>Cancel process</string>
          </property>
          <property name="text">
-          <string/>
+          <string />
          </property>
          <property name="icon">
-          <iconset resource="../Icons/icons.qrc">
+          <iconset resource="../../Icons/icons.qrc">
            <normaloff>:/Icons/icons/delete.png</normaloff>:/Icons/icons/delete.png</iconset>
          </property>
         </widget>
@@ -498,7 +516,7 @@ QProgressBar::chunk{
        <item row="0" column="1">
         <widget class="QLabel" name="progressLabel">
          <property name="text">
-          <string/>
+          <string />
          </property>
         </widget>
        </item>
@@ -520,13 +538,13 @@ QProgressBar::chunk{
     <property name="title">
      <string>File</string>
     </property>
-    <addaction name="actionSave_logs"/>
+    <addaction name="actionSave_logs" />
    </widget>
-   <addaction name="menuFile"/>
+   <addaction name="menuFile" />
   </widget>
   <action name="actionSave_logs">
    <property name="icon">
-    <iconset resource="../Icons/icons.qrc">
+    <iconset resource="../../Icons/icons.qrc">
      <normaloff>:/Icons/icons/save.png</normaloff>:/Icons/icons/save.png</iconset>
    </property>
    <property name="text">
@@ -535,7 +553,7 @@ QProgressBar::chunk{
   </action>
  </widget>
  <resources>
-  <include location="../Icons/icons.qrc"/>
+  <include location="../../Icons/icons.qrc" />
  </resources>
- <connections/>
+ <connections />
 </ui>

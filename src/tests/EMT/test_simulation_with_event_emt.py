@@ -5,6 +5,8 @@
 
 import numpy as np
 from typing import Any, cast
+from types import SimpleNamespace
+import pytest
 import pandas as pd
 from pandas.testing import assert_frame_equal
 import os
@@ -236,6 +238,28 @@ def test_simulation_with_event_emt() -> None:
         atol=1.0e-6,
         rtol=1.0e-6,
     )
+
+
+@pytest.mark.parametrize("event_time", (0.05, 16.016), ids=("early", "late_run"))
+def test_emt_mode_event_governs_from_the_event_instant(event_time: float) -> None:
+    """
+    A scheduled EMT mode event keeps its pre-event value in the step that ends at it.
+
+    The boundary update runs before the Newton solve of the step that ends at
+    t_curr; the new value acts from the next step (t_e+), as continuous events do.
+
+    :param event_time: Event instant, also late in a run where grid times carry round-off.
+    :return: None.
+    """
+    holder = SimpleNamespace(_scheduled_mode_events={7: [(event_time, 2.0, True)]}, _mode_event_cursor={7: 0},
+                             uid2idx_event_params={7: 0})
+    params: np.ndarray = np.array([1.0])
+    step_end: float = event_time + 2.0e-15 * max(1.0, event_time)
+
+    EmtProblemDae._apply_scheduled_mode_events(cast(Any, holder), step_end, params)
+    assert params[0] == 1.0
+    EmtProblemDae._apply_scheduled_mode_events(cast(Any, holder), event_time + 5.0e-6, params)
+    assert params[0] == 2.0
 
 
 if __name__ == "__main__":

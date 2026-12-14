@@ -39,7 +39,7 @@ from VeraGridEngine.Utils.procedural_logic import flipflop, bool_or, pickup_drop
 from VeraGridEngine.enumerations import DeviceType, InductionMachineRole
 
 
-def _build_diff_vars(vf: VarFactory, state_vars: list[Var]) -> list[Var]:
+def build_diff_vars(vf: VarFactory, state_vars: list[Var]) -> list[Var]:
     """
     Allocate derivative variables for one ordered continuous-state collection.
 
@@ -200,7 +200,7 @@ def build_genrou(vf: VarFactory, name: str) -> RmsModelTemplate:
 
     templ.block = Block(
         state_vars=states,
-        diff_vars=_build_diff_vars(vf=vf, state_vars=states),
+        diff_vars=build_diff_vars(vf=vf, state_vars=states),
         state_eqs=[
             omega_b * (omega - vf.add_const(value=1.0)),
             (pm - te - damping * (omega - vf.add_const(value=1.0))) / sym.max(two * h, eps),
@@ -320,7 +320,7 @@ def build_gensal(vf: VarFactory, name: str) -> RmsModelTemplate:
     pe_expr: Expr = ud * id_pu + uq * iq_pu
     templ.block = Block(
         state_vars=states,
-        diff_vars=_build_diff_vars(vf=vf, state_vars=states),
+        diff_vars=build_diff_vars(vf=vf, state_vars=states),
         state_eqs=[
             omega_b * (omega - one),
             (pm - te - damping * (omega - one)) / sym.max(two * h, eps),
@@ -482,7 +482,7 @@ def build_induction_machine(
     # Assemble all state and initialization structures at their final size.
     templ.block = Block(
         state_vars=states,
-        diff_vars=_build_diff_vars(vf=vf, state_vars=states),
+        diff_vars=build_diff_vars(vf=vf, state_vars=states),
         state_eqs=state_equations,
         algebraic_vars=[ir, ii, te, torque, p, q],
         algebraic_eqs=[

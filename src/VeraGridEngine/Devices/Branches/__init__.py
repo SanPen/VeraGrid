@@ -3,7 +3,6 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 
-from VeraGridEngine.Devices.Branches.branch import Branch, BranchType
 from VeraGridEngine.Devices.Branches.dc_line import DcLine
 from VeraGridEngine.Devices.Branches.dc_cable_type import DcCableType
 from VeraGridEngine.Devices.Branches.line import Line
@@ -14,7 +13,11 @@ from VeraGridEngine.Devices.Branches.transformer3w import Transformer3W
 from VeraGridEngine.Devices.Branches.transformerNw import TransformerNW, ImpedanceTripletList
 from VeraGridEngine.Devices.Branches.series_reactance import SeriesReactance
 from VeraGridEngine.Devices.Branches.upfc import UPFC
+from VeraGridEngine.Devices.Branches.tcsc import TCSC
+from VeraGridEngine.Devices.Branches.sssc import SSSC
+from VeraGridEngine.Devices.Branches.ipfc import IPFC
 from VeraGridEngine.Devices.Branches.vsc import VSC
+from VeraGridEngine.Devices.Branches.lcc import LCC
 from VeraGridEngine.Devices.Branches.winding import Winding
 from VeraGridEngine.Devices.Branches.wire import Wire
 from VeraGridEngine.Devices.Branches.underground_cable_type import UndergroundCableType

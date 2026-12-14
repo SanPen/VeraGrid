@@ -1,0 +1,364 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.excitation_systems.electromechanical_exciter &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.excitation_systems.electromechanical_exciter</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.excitation_systems.electromechanical_exciter</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Electromechanical voltage regulation with slow reset memory and rapid field forcing.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.excitation_systems.ieeex1_ieeest_rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">quadratic_saturation_coefficients</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="ElectromechanicalExciterKind">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_systems.html#VeraGridEngine.Templates.Rms.excitation_systems.electromechanical_exciter.ElectromechanicalExciterKind">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ElectromechanicalExciterKind</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Physical slow-reset mechanisms and their distinct rapid-forcing logic.&quot;&quot;&quot;</span>
+
+    <span class="n">DEADBAND_RESET</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">INTEGRAL_RESET</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">NORMALIZED_RESET</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="n">LAG_OR_INTEGRAL</span> <span class="o">=</span> <span class="mi">4</span>
+    <span class="n">BOUNDED_NORMALIZED_RESET</span> <span class="o">=</span> <span class="mi">5</span></div>
+
+
+
+<div class="viewcode-block" id="ElectromechanicalExciterParameters">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_systems.html#VeraGridEngine.Templates.Rms.excitation_systems.electromechanical_exciter.ElectromechanicalExciterParameters">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ElectromechanicalExciterParameters</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Regulator mechanics, rapid-action thresholds and rotating-field coefficients.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;tr&#39;</span><span class="p">,</span> <span class="s1">&#39;reset_time&#39;</span><span class="p">,</span> <span class="s1">&#39;reset_deadband&#39;</span><span class="p">,</span> <span class="s1">&#39;fast_band&#39;</span><span class="p">,</span> <span class="s1">&#39;regulator_max&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;regulator_min&#39;</span><span class="p">,</span> <span class="s1">&#39;field_gain&#39;</span><span class="p">,</span> <span class="s1">&#39;field_time&#39;</span><span class="p">,</span> <span class="s1">&#39;e1&#39;</span><span class="p">,</span> <span class="s1">&#39;se1&#39;</span><span class="p">,</span> <span class="s1">&#39;e2&#39;</span><span class="p">,</span> <span class="s1">&#39;se2&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;gain&#39;</span><span class="p">,</span> <span class="s1">&#39;field_min&#39;</span><span class="p">,</span> <span class="s1">&#39;field_max&#39;</span><span class="p">,</span> <span class="s1">&#39;initial_field_voltage&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.02</span><span class="p">,</span> <span class="n">reset_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span>
+                 <span class="n">reset_deadband</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.01</span><span class="p">,</span> <span class="n">fast_band</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.05</span><span class="p">,</span>
+                 <span class="n">regulator_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mf">5.0</span><span class="p">,</span> <span class="n">regulator_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">5.0</span><span class="p">,</span>
+                 <span class="n">field_gain</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">field_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.5</span><span class="p">,</span>
+                 <span class="n">e1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3.0</span><span class="p">,</span> <span class="n">se1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.1</span><span class="p">,</span> <span class="n">e2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">4.0</span><span class="p">,</span> <span class="n">se2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.3</span><span class="p">,</span>
+                 <span class="n">gain</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">100.0</span><span class="p">,</span> <span class="n">field_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">field_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">5.0</span><span class="p">,</span>
+                 <span class="n">initial_field_voltage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store explicit physical coefficients without selecting a regulator mechanism.</span>
+
+<span class="sd">        :param tr: Nonnegative sensing time for normalized reset, in seconds.</span>
+<span class="sd">        :param reset_time: Reset normalization time; zero selects integration in lag-or-integral mode.</span>
+<span class="sd">        :param reset_deadband: Nonnegative relay reset deadband in per-unit voltage.</span>
+<span class="sd">        :param fast_band: Positive rapid-forcing voltage threshold.</span>
+<span class="sd">        :param regulator_max: Upper forcing capability, or None for saturation-based calibration.</span>
+<span class="sd">        :param regulator_min: Lower forcing capability; calibrated limits are symmetric.</span>
+<span class="sd">        :param field_gain: Field resistance coefficient, or None for frozen rheostat calibration.</span>
+<span class="sd">        :param field_time: Positive rotating-field time constant in seconds.</span>
+<span class="sd">        :param e1: First field-voltage saturation sample.</span>
+<span class="sd">        :param se1: Saturation factor at e1.</span>
+<span class="sd">        :param e2: Second field-voltage saturation sample.</span>
+<span class="sd">        :param se2: Saturation factor at e2.</span>
+<span class="sd">        :param gain: Positive gain for lag-or-integral regulation.</span>
+<span class="sd">        :param field_min: External output lower bound for lag-or-integral regulation.</span>
+<span class="sd">        :param field_max: External output upper bound for lag-or-integral regulation.</span>
+<span class="sd">        :param initial_field_voltage: Initial field-voltage seed, replaced by a connected host.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tr</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reset_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">reset_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reset_deadband</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">reset_deadband</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fast_band</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">fast_band</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">regulator_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">regulator_max</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">regulator_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">regulator_min</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">field_gain</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">field_gain</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">field_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">field_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">e1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">e1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">se1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">se1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">e2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">e2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">se2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">se2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gain</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">gain</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">field_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">field_min</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">field_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">field_max</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">initial_field_voltage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">initial_field_voltage</span></div>
+
+
+
+<div class="viewcode-block" id="build_electromechanical_exciter">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_systems.html#VeraGridEngine.Templates.Rms.excitation_systems.electromechanical_exciter.build_electromechanical_exciter">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_electromechanical_exciter</span><span class="p">(</span><span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="n">ElectromechanicalExciterKind</span><span class="p">,</span>
+                                    <span class="n">parameters</span><span class="p">:</span> <span class="n">ElectromechanicalExciterParameters</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build slow reset, rapid forcing and nonlinear rotating-field dynamics.</span>
+
+<span class="sd">    Sensed voltage, reference and additive supplementary signals determine normal</span>
+<span class="sd">    regulation. Slow reset is either a deadband relay, a voltage-error integrator,</span>
+<span class="sd">    a range-normalized clipped-error integrator, or a proportional lag that becomes</span>
+<span class="sd">    an integrator when its reset time is zero. A parallel rapid-action path selects</span>
+<span class="sd">    forcing limits outside its voltage band. The lag-or-integral variant detects</span>
+<span class="sd">    rapid voltage changes against frozen initial sensed voltage independently of</span>
+<span class="sd">    its biased normal reference, and clips delivered field voltage externally.</span>
+
+<span class="sd">    Inputs are sensed voltage, reference, supplementary voltage, additive minimum-</span>
+<span class="sd">    excitation voltage and terminal voltage. The fixed supply does not use the last</span>
+<span class="sd">    port. Outputs are delivered field voltage and selected regulator forcing.</span>
+<span class="sd">    Field losses use internal rotating-field voltage, including when an external</span>
+<span class="sd">    output clip is present. Calibration is frozen at the operating point. There</span>
+<span class="sd">    are two states, plus a sensing state when normalized reset has positive TR.</span>
+
+<span class="sd">    :param vf: Shared native symbolic factory.</span>
+<span class="sd">    :param name: Unique instance label.</span>
+<span class="sd">    :param kind: Explicit slow-reset mechanism and forcing-threshold convention.</span>
+<span class="sd">    :param parameters: Physical coefficients or None for construction defaults.</span>
+<span class="sd">    :return: Native electromechanical excitation controller.</span>
+<span class="sd">    :raises ValueError: Invalid coefficient domains or undefined calibration.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">p</span><span class="p">:</span> <span class="n">ElectromechanicalExciterParameters</span> <span class="o">=</span> <span class="n">ElectromechanicalExciterParameters</span><span class="p">()</span> <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">parameters</span>
+    <span class="n">values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">tr</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">reset_time</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">reset_deadband</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">fast_band</span><span class="p">,</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">regulator_min</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">field_time</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">e1</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">se1</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">e2</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">se2</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">gain</span><span class="p">,</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">field_min</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">field_max</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">initial_field_voltage</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Electromechanical excitation coefficients must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">tr</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">reset_time</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">reset_deadband</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">e1</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">se1</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">e2</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">se2</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">fast_band</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">field_time</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">gain</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Regulator thresholds, times and field samples have invalid domains&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="o">!=</span> <span class="n">ElectromechanicalExciterKind</span><span class="o">.</span><span class="n">LAG_OR_INTEGRAL</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">reset_time</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;This reset mechanism requires a positive reset time&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">p</span><span class="o">.</span><span class="n">field_gain</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">field_gain</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Field resistance coefficient must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">se1</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">se2</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">e2</span> <span class="o">&lt;=</span> <span class="n">p</span><span class="o">.</span><span class="n">e1</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">e2</span><span class="o">*</span><span class="n">p</span><span class="o">.</span><span class="n">se2</span> <span class="o">&lt;=</span> <span class="n">p</span><span class="o">.</span><span class="n">e1</span><span class="o">*</span><span class="n">p</span><span class="o">.</span><span class="n">se1</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Enabled saturation requires increasing voltage and excess-field samples&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">ElectromechanicalExciterKind</span><span class="o">.</span><span class="n">LAG_OR_INTEGRAL</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">field_max</span> <span class="o">&lt;=</span> <span class="n">p</span><span class="o">.</span><span class="n">field_min</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Field-output upper limit must exceed the lower limit&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">upper</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">e2</span><span class="o">*</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">se2</span><span class="o">+</span><span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">field_gain</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">p</span><span class="o">.</span><span class="n">field_gain</span><span class="p">))</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">regulator_max</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">p</span><span class="o">.</span><span class="n">regulator_max</span>
+    <span class="n">lower</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="n">upper</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">regulator_max</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">p</span><span class="o">.</span><span class="n">regulator_min</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">upper</span><span class="p">)</span> <span class="ow">or</span> <span class="n">upper</span> <span class="o">&lt;=</span> <span class="n">lower</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Regulator upper forcing capability must exceed lower capability&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">p</span><span class="o">.</span><span class="n">field_gain</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">initial_field_voltage</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Rheostat calibration requires a nonzero initial field voltage&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">control</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">sensing_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">tr</span> <span class="k">if</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ElectromechanicalExciterKind</span><span class="o">.</span><span class="n">NORMALIZED_RESET</span><span class="p">,</span> <span class="n">ElectromechanicalExciterKind</span><span class="o">.</span><span class="n">BOUNDED_NORMALIZED_RESET</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span>
+    <span class="n">tr</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TR&#39;</span><span class="p">,</span> <span class="n">sensing_time</span><span class="p">)</span>
+    <span class="n">reset_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TRH&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">reset_time</span><span class="p">)</span>
+    <span class="n">deadband</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KR&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">reset_deadband</span><span class="p">)</span>
+    <span class="n">fast_band</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KV&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">fast_band</span><span class="p">)</span>
+    <span class="n">maximum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VRMAX&#39;</span><span class="p">,</span> <span class="n">upper</span><span class="p">)</span>
+    <span class="n">minimum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VRMIN&#39;</span><span class="p">,</span> <span class="n">lower</span><span class="p">)</span>
+    <span class="n">te</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TE&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">field_time</span><span class="p">)</span>
+    <span class="n">gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KA&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">gain</span><span class="p">)</span>
+    <span class="n">e1</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;E1&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">e1</span><span class="p">)</span>
+    <span class="n">se1</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;SE1&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">se1</span><span class="p">)</span>
+    <span class="n">e2</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;E2&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">e2</span><span class="p">)</span>
+    <span class="n">se2</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;SE2&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">se2</span><span class="p">)</span>
+    <span class="n">initial_field</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;Efd0Pu&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">initial_field_voltage</span><span class="p">)</span>
+    <span class="n">initial_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;Us0Pu&#39;</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">field</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">((</span><span class="s1">&#39;FieldInternalPu_&#39;</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">ElectromechanicalExciterKind</span><span class="o">.</span><span class="n">LAG_OR_INTEGRAL</span> <span class="k">else</span> <span class="s1">&#39;EfdPu_&#39;</span><span class="p">)</span><span class="o">+</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">loss</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">initial_loss</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">se1</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">se2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">loss</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">initial_loss</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">threshold</span><span class="p">:</span> <span class="n">Expr</span>
+        <span class="n">saturation_gain</span><span class="p">:</span> <span class="n">Expr</span>
+        <span class="n">threshold</span><span class="p">,</span> <span class="n">saturation_gain</span> <span class="o">=</span> <span class="n">quadratic_saturation_coefficients</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span> <span class="n">se1</span><span class="p">,</span> <span class="n">e2</span><span class="p">,</span> <span class="n">se2</span><span class="p">)</span>
+        <span class="n">loss</span> <span class="o">=</span> <span class="n">saturation_gain</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">field</span><span class="o">-</span><span class="n">threshold</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span>
+        <span class="n">initial_loss</span> <span class="o">=</span> <span class="n">saturation_gain</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">initial_field</span><span class="o">-</span><span class="n">threshold</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span>
+    <span class="n">ke</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;KE_&#39;</span><span class="o">+</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">field_gain</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">ke</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">ke</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">maximum</span><span class="o">/</span><span class="n">Const</span><span class="p">(</span><span class="mf">10.0</span><span class="p">)</span><span class="o">-</span><span class="n">initial_loss</span><span class="p">)</span><span class="o">/</span><span class="n">initial_field</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">ke</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">field_gain</span><span class="p">)</span>
+    <span class="n">initial_regulator</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">ke</span><span class="o">*</span><span class="n">initial_field</span><span class="o">+</span><span class="n">initial_loss</span>
+    <span class="n">initial_error</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">initial_regulator</span><span class="o">/</span><span class="n">gain</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">ElectromechanicalExciterKind</span><span class="o">.</span><span class="n">LAG_OR_INTEGRAL</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">reset_time</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">sensed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;UsPu&#39;</span><span class="p">,</span> <span class="n">initial_voltage</span><span class="p">)</span>
+    <span class="n">reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;UsRefPu&#39;</span><span class="p">,</span> <span class="n">initial_voltage</span><span class="o">+</span><span class="n">initial_error</span><span class="p">)</span>
+    <span class="n">supplementary</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;VsPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">underexcitation</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;UelPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;VtPu&#39;</span><span class="p">,</span> <span class="n">initial_voltage</span><span class="p">)</span>
+    <span class="n">measured</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="s1">&#39;MeasuredPu&#39;</span><span class="p">,</span> <span class="n">sensed</span><span class="p">,</span> <span class="n">tr</span><span class="p">,</span> <span class="n">sensing_time</span><span class="p">,</span> <span class="n">initial_voltage</span><span class="p">)</span>
+    <span class="n">error</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;VoltageErrorPu&#39;</span><span class="p">,</span> <span class="n">reference</span><span class="o">+</span><span class="n">supplementary</span><span class="o">+</span><span class="n">underexcitation</span><span class="o">-</span><span class="n">measured</span><span class="p">,</span> <span class="n">initial_error</span><span class="p">)</span>
+    <span class="n">memory</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;ResetMemoryPu_&#39;</span><span class="o">+</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">reset_derivative</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">ElectromechanicalExciterKind</span><span class="o">.</span><span class="n">DEADBAND_RESET</span><span class="p">:</span>
+        <span class="n">reset_derivative</span> <span class="o">=</span> <span class="p">(</span><span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">error</span><span class="o">-</span><span class="n">deadband</span><span class="p">)</span><span class="o">-</span><span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="o">-</span><span class="n">error</span><span class="o">-</span><span class="n">deadband</span><span class="p">))</span><span class="o">/</span><span class="n">reset_time</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">ElectromechanicalExciterKind</span><span class="o">.</span><span class="n">INTEGRAL_RESET</span><span class="p">:</span>
+        <span class="n">reset_derivative</span> <span class="o">=</span> <span class="n">error</span><span class="o">/</span><span class="n">reset_time</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ElectromechanicalExciterKind</span><span class="o">.</span><span class="n">NORMALIZED_RESET</span><span class="p">,</span> <span class="n">ElectromechanicalExciterKind</span><span class="o">.</span><span class="n">BOUNDED_NORMALIZED_RESET</span><span class="p">):</span>
+        <span class="n">reset_derivative</span> <span class="o">=</span> <span class="p">(</span><span class="n">maximum</span><span class="o">-</span><span class="n">minimum</span><span class="p">)</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">error</span><span class="p">,</span><span class="o">-</span><span class="n">fast_band</span><span class="p">,</span><span class="n">fast_band</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">fast_band</span><span class="o">*</span><span class="n">reset_time</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">p</span><span class="o">.</span><span class="n">reset_time</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">reset_derivative</span> <span class="o">=</span> <span class="n">gain</span><span class="o">*</span><span class="n">error</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">reset_derivative</span> <span class="o">=</span> <span class="p">(</span><span class="n">gain</span><span class="o">*</span><span class="n">error</span><span class="o">-</span><span class="n">memory</span><span class="p">)</span><span class="o">/</span><span class="n">reset_time</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">memory</span><span class="p">,</span> <span class="n">reset_derivative</span><span class="p">,</span> <span class="n">initial_regulator</span><span class="p">,</span> <span class="n">minimum</span><span class="p">,</span> <span class="n">maximum</span><span class="p">)</span>
+    <span class="n">rapid_error</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">initial_voltage</span><span class="o">-</span><span class="n">measured</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">ElectromechanicalExciterKind</span><span class="o">.</span><span class="n">LAG_OR_INTEGRAL</span> <span class="k">else</span> <span class="n">error</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">ElectromechanicalExciterKind</span><span class="o">.</span><span class="n">NORMALIZED_RESET</span><span class="p">:</span>
+        <span class="c1"># This mechanism includes the threshold in its rapid-action branch.</span>
+        <span class="n">high_gate</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span><span class="o">-</span><span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">fast_band</span><span class="o">-</span><span class="n">rapid_error</span><span class="p">)</span>
+        <span class="n">low_gate</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span><span class="o">-</span><span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">fast_band</span><span class="o">+</span><span class="n">rapid_error</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">high_gate</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">rapid_error</span><span class="o">-</span><span class="n">fast_band</span><span class="p">)</span>
+        <span class="n">low_gate</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="o">-</span><span class="n">rapid_error</span><span class="o">-</span><span class="n">fast_band</span><span class="p">)</span>
+    <span class="n">slow_forcing</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">memory</span><span class="p">,</span> <span class="n">minimum</span><span class="p">,</span> <span class="n">maximum</span><span class="p">)</span>
+    <span class="n">regulator</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;RegulatorPu&#39;</span><span class="p">,</span> <span class="n">slow_forcing</span><span class="o">+</span><span class="n">high_gate</span><span class="o">*</span><span class="p">(</span><span class="n">maximum</span><span class="o">-</span><span class="n">slow_forcing</span><span class="p">)</span>
+        <span class="o">+</span><span class="n">low_gate</span><span class="o">*</span><span class="p">(</span><span class="n">minimum</span><span class="o">-</span><span class="n">slow_forcing</span><span class="p">),</span> <span class="n">initial_regulator</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">ElectromechanicalExciterKind</span><span class="o">.</span><span class="n">BOUNDED_NORMALIZED_RESET</span><span class="p">:</span>
+        <span class="c1"># The lower field stop belongs to the field memory, rather than an external clip.</span>
+        <span class="n">lower_field</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VEMIN&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">field_min</span><span class="p">)</span>
+        <span class="n">field_derivative</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">regulator</span><span class="o">-</span><span class="n">ke</span><span class="o">*</span><span class="n">field</span><span class="o">-</span><span class="n">loss</span><span class="p">)</span><span class="o">/</span><span class="n">te</span>
+        <span class="n">field_derivative</span> <span class="o">=</span> <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span><span class="o">-</span><span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span><span class="o">-</span><span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">field</span><span class="o">-</span><span class="n">lower_field</span><span class="p">))</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="o">-</span><span class="n">field_derivative</span><span class="p">))</span><span class="o">*</span><span class="n">field_derivative</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">field_derivative</span><span class="p">,</span> <span class="n">initial_field</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="p">(</span><span class="n">regulator</span><span class="o">-</span><span class="n">ke</span><span class="o">*</span><span class="n">field</span><span class="o">-</span><span class="n">loss</span><span class="p">)</span><span class="o">/</span><span class="n">te</span><span class="p">,</span> <span class="n">initial_field</span><span class="p">)</span>
+    <span class="n">delivered</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">ElectromechanicalExciterKind</span><span class="o">.</span><span class="n">LAG_OR_INTEGRAL</span><span class="p">:</span>
+        <span class="n">field_minimum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;EFDMIN&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">field_min</span><span class="p">)</span>
+        <span class="n">field_maximum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;EFDMAX&#39;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">field_max</span><span class="p">)</span>
+        <span class="n">delivered</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;EfdPu&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">field_minimum</span><span class="p">,</span> <span class="n">field_maximum</span><span class="p">),</span> <span class="n">initial_field</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">delivered</span> <span class="o">=</span> <span class="n">field</span>
+    <span class="k">return</span> <span class="n">control</span><span class="o">.</span><span class="n">finish</span><span class="p">((</span><span class="n">delivered</span><span class="p">,</span> <span class="n">regulator</span><span class="p">),</span> <span class="s1">&#39;Electromechanical voltage regulation with slow reset and rapid field forcing&#39;</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -9,7 +9,7 @@ from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
 from VeraGridEngine.Topology.topology import find_islands
 from VeraGridEngine.basic_structures import CxVec, IntVec, Vec
 from VeraGridEngine.enumerations import ShuntControlMode
-from VeraGridEngine.Utils.Sparse.csc2 import CSC, scipy_to_mat
+from VeraGridEngine.Utils.Sparse.csc2 import CscTuple, scipy_to_mat
 
 
 class ShuntDroop:
@@ -82,7 +82,7 @@ class ShuntDroop:
         np.add.at(result, self.bus_idx, self.q(voltage))
         return result
 
-    def dq_dvm(self, voltage: CxVec) -> CSC:
+    def dq_dvm(self, voltage: CxVec) -> CscTuple:
         """Derivative of the injected Q per bus with respect to the bus voltage modules.
 
         Inside the band Q follows the control voltage; on a limit it follows B * |V|^2 at the shunt bus.

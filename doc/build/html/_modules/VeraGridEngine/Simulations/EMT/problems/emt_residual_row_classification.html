@@ -1,0 +1,689 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="sd">"""</span>
+<span class="sd">Structural affinity classification of the residual rows of an EMT problem.</span>
+
+<span class="sd">Rows follow the solver order: one ``d_x - f(x, y)`` row per state equation,</span>
+<span class="sd">then one row per algebraic equation. The classification is metadata only and</span>
+<span class="sd">does not modify the problem.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">FrozenSet</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Set</span><span class="p">,</span> <span class="n">Tuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExpressionAffinity</span><span class="p">,</span> <span class="n">ResidualRowAffinityCode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.artifact_validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">immutable_array</span><span class="p">,</span> <span class="n">validate_model_identity</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.canonical_json</span><span class="w"> </span><span class="kn">import</span> <span class="n">canonical_json_bytes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.structural_affinity</span><span class="w"> </span><span class="kn">import</span> <span class="n">StructuralAffinityAnalyzer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Var</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.EMT.problems.emt_problem_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmtProblemTemplate</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">pass</span>
+
+
+<div class="viewcode-block" id="EmtResidualRowClassification">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowClassification">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EmtResidualRowClassification</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Immutable per-row structural affinity of an EMT residual system.</span>
+<span class="sd">    """</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">"_row_affinities"</span><span class="p">,</span>
+        <span class="s2">"_state_row_count"</span><span class="p">,</span>
+        <span class="s2">"_opaque_row_indices"</span><span class="p">,</span>
+        <span class="s2">"_nonlinear_support_uids"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">row_affinities</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ExpressionAffinity</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+                 <span class="n">state_row_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">opaque_row_indices</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+                 <span class="n">nonlinear_support_uids</span><span class="p">:</span> <span class="n">FrozenSet</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Store the classification of one residual system.</span>
+
+<span class="sd">        :param row_affinities: Affinity of every residual row in solver order.</span>
+<span class="sd">        :param state_row_count: Number of leading state rows.</span>
+<span class="sd">        :param opaque_row_indices: Rows whose support could not be determined structurally.</span>
+<span class="sd">        :param nonlinear_support_uids: Union of the unknown supports of the NONLINEAR rows.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_row_affinities</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ExpressionAffinity</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">row_affinities</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_state_row_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">state_row_count</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_opaque_row_indices</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">opaque_row_indices</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_nonlinear_support_uids</span><span class="p">:</span> <span class="n">FrozenSet</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">nonlinear_support_uids</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_indices_of</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">affinities</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ExpressionAffinity</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the rows whose affinity is one of the given values.</span>
+
+<span class="sd">        :param affinities: Accepted affinities.</span>
+<span class="sd">        :return: Row indices in ascending order.</span>
+<span class="sd">        """</span>
+        <span class="n">indices</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">row_index</span><span class="p">,</span> <span class="n">affinity</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_row_affinities</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">affinity</span> <span class="ow">in</span> <span class="n">affinities</span><span class="p">:</span>
+                <span class="n">indices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row_index</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span>
+
+<div class="viewcode-block" id="EmtResidualRowClassification.get_row_affinities">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowClassification.get_row_affinities">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_row_affinities</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ExpressionAffinity</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the affinity of every residual row.</span>
+
+<span class="sd">        :return: Affinities in solver row order.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_row_affinities</span></div>
+
+
+<div class="viewcode-block" id="EmtResidualRowClassification.get_state_row_count">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowClassification.get_state_row_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_state_row_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the number of leading state rows.</span>
+
+<span class="sd">        :return: Number of state equations.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state_row_count</span></div>
+
+
+<div class="viewcode-block" id="EmtResidualRowClassification.get_affine_row_indices">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowClassification.get_affine_row_indices">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_affine_row_indices</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the rows classified exactly AFFINE.</span>
+
+<span class="sd">        :return: Row indices in ascending order.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_indices_of</span><span class="p">((</span><span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">AFFINE</span><span class="p">,))</span></div>
+
+
+<div class="viewcode-block" id="EmtResidualRowClassification.get_nonlinear_row_indices">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowClassification.get_nonlinear_row_indices">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_nonlinear_row_indices</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the rows classified NONLINEAR.</span>
+
+<span class="sd">        :return: Row indices in ascending order.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_indices_of</span><span class="p">((</span><span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span><span class="p">,))</span></div>
+
+
+<div class="viewcode-block" id="EmtResidualRowClassification.get_unknown_free_row_indices">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowClassification.get_unknown_free_row_indices">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_unknown_free_row_indices</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the rows classified CONSTANT or EXCITATION.</span>
+
+<span class="sd">        :return: Row indices in ascending order.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_indices_of</span><span class="p">((</span><span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">CONSTANT</span><span class="p">,</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">EXCITATION</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="EmtResidualRowClassification.get_opaque_row_indices">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowClassification.get_opaque_row_indices">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_opaque_row_indices</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the rows containing nodes outside the supported operator set.</span>
+
+<span class="sd">        :return: Row indices in ascending order.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_opaque_row_indices</span></div>
+
+
+<div class="viewcode-block" id="EmtResidualRowClassification.get_nonlinear_support_uids">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowClassification.get_nonlinear_support_uids">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_nonlinear_support_uids</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FrozenSet</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the unknowns referenced by the NONLINEAR rows (the set N).</span>
+
+<span class="sd">        :return: Unknown uids, derivative placeholders mapped to their origin.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_nonlinear_support_uids</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="classify_emt_residual_rows">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.classify_emt_residual_rows">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">classify_emt_residual_rows</span><span class="p">(</span><span class="n">problem</span><span class="p">:</span> <span class="n">EmtProblemTemplate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EmtResidualRowClassification</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Classify every residual row of an EMT problem by structural affinity.</span>
+
+<span class="sd">    Unknowns are the state and algebraic variables; derivative placeholders are</span>
+<span class="sd">    never unknowns. Constant parameters and the step size ``h`` are epoch</span>
+<span class="sd">    constants; runtime parameters and time are excitations. A state row</span>
+<span class="sd">    ``d_x - f`` is classified analytically without constructing variables.</span>
+
+<span class="sd">    :param problem: EMT problem to classify.</span>
+<span class="sd">    :return: Classification in solver row order.</span>
+<span class="sd">    """</span>
+    <span class="n">state_vars</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_state_vars</span><span class="p">()</span>
+    <span class="n">state_eqs</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_state_eqs</span><span class="p">()</span>
+    <span class="n">algebraic_eqs</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_algebraic_eqs</span><span class="p">()</span>
+
+    <span class="n">unknown_uids</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">state_vars</span><span class="p">:</span>
+        <span class="n">unknown_uids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">var</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_algebraic_vars</span><span class="p">():</span>
+        <span class="n">unknown_uids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">var</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+
+    <span class="n">epoch_constant_uids</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_constant_parameters</span><span class="p">():</span>
+        <span class="n">epoch_constant_uids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">var</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+
+    <span class="n">excitation_uids</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">problem</span><span class="o">.</span><span class="n">glob_time</span><span class="o">.</span><span class="n">uid</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_variable_parameters</span><span class="p">():</span>
+        <span class="n">excitation_uids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">var</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+
+    <span class="n">analyzer</span><span class="p">:</span> <span class="n">StructuralAffinityAnalyzer</span> <span class="o">=</span> <span class="n">StructuralAffinityAnalyzer</span><span class="p">(</span>
+        <span class="n">unknown_uids</span><span class="o">=</span><span class="n">unknown_uids</span><span class="p">,</span>
+        <span class="n">epoch_constant_uids</span><span class="o">=</span><span class="n">epoch_constant_uids</span><span class="p">,</span>
+        <span class="n">excitation_uids</span><span class="o">=</span><span class="n">excitation_uids</span><span class="p">,</span>
+        <span class="n">excitation_names</span><span class="o">=</span><span class="p">{</span><span class="s2">"time"</span><span class="p">,</span> <span class="n">problem</span><span class="o">.</span><span class="n">TIME_NAME</span><span class="p">},</span>
+        <span class="n">epoch_constant_names</span><span class="o">=</span><span class="p">{</span><span class="s2">"h"</span><span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="n">affinities</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ExpressionAffinity</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">opaque_rows</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">nonlinear_support</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+    <span class="k">for</span> <span class="n">row_index</span><span class="p">,</span> <span class="n">state_eq</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">state_eqs</span><span class="p">):</span>
+        <span class="c1"># The derivative term is discretised through the root of the state's base_var chain.</span>
+        <span class="n">origin</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">state_vars</span><span class="p">[</span><span class="n">row_index</span><span class="p">]</span>
+        <span class="k">while</span> <span class="n">origin</span><span class="o">.</span><span class="n">base_var</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">origin</span> <span class="o">=</span> <span class="n">origin</span><span class="o">.</span><span class="n">base_var</span>
+
+        <span class="n">rhs_affinity</span><span class="p">:</span> <span class="n">ExpressionAffinity</span> <span class="o">=</span> <span class="n">analyzer</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="n">state_eq</span><span class="p">)</span>
+        <span class="n">support</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">analyzer</span><span class="o">.</span><span class="n">get_unknown_support</span><span class="p">(</span><span class="n">state_eq</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">origin</span><span class="o">.</span><span class="n">uid</span> <span class="ow">in</span> <span class="n">unknown_uids</span> <span class="ow">and</span> <span class="n">rhs_affinity</span> <span class="o">!=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span><span class="p">:</span>
+            <span class="n">affinity</span><span class="p">:</span> <span class="n">ExpressionAffinity</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">AFFINE</span>
+            <span class="n">support</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">origin</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">origin</span><span class="o">.</span><span class="n">uid</span> <span class="ow">in</span> <span class="n">unknown_uids</span><span class="p">:</span>
+            <span class="n">affinity</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span>
+            <span class="n">support</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">origin</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">affinity</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span>
+
+        <span class="n">affinities</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">affinity</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">analyzer</span><span class="o">.</span><span class="n">is_opaque</span><span class="p">(</span><span class="n">state_eq</span><span class="p">):</span>
+            <span class="n">opaque_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row_index</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">affinity</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span><span class="p">:</span>
+            <span class="n">nonlinear_support</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">support</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="k">for</span> <span class="n">algebraic_index</span><span class="p">,</span> <span class="n">algebraic_eq</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">algebraic_eqs</span><span class="p">):</span>
+        <span class="n">row_index</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">state_eqs</span><span class="p">)</span> <span class="o">+</span> <span class="n">algebraic_index</span>
+        <span class="n">affinity</span> <span class="o">=</span> <span class="n">analyzer</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="n">algebraic_eq</span><span class="p">)</span>
+        <span class="n">affinities</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">affinity</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">analyzer</span><span class="o">.</span><span class="n">is_opaque</span><span class="p">(</span><span class="n">algebraic_eq</span><span class="p">):</span>
+            <span class="n">opaque_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row_index</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">affinity</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span><span class="p">:</span>
+            <span class="n">nonlinear_support</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">analyzer</span><span class="o">.</span><span class="n">get_unknown_support</span><span class="p">(</span><span class="n">algebraic_eq</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="k">return</span> <span class="n">EmtResidualRowClassification</span><span class="p">(</span>
+        <span class="n">row_affinities</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">affinities</span><span class="p">),</span>
+        <span class="n">state_row_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">state_eqs</span><span class="p">),</span>
+        <span class="n">opaque_row_indices</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">opaque_rows</span><span class="p">),</span>
+        <span class="n">nonlinear_support_uids</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">(</span><span class="n">nonlinear_support</span><span class="p">),</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_strictly_ascending_within</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">],</span> <span class="n">upper_bound</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Tell whether an index array is strictly ascending within [0, upper_bound).</span>
+
+<span class="sd">    :param values: Index array.</span>
+<span class="sd">    :param upper_bound: Exclusive upper bound.</span>
+<span class="sd">    :return: True when every value is in range and the array is strictly ascending.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">values</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">in_range</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">&lt;</span> <span class="n">upper_bound</span>
+        <span class="k">return</span> <span class="n">in_range</span> <span class="ow">and</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))</span>
+
+
+<div class="viewcode-block" id="EmtResidualRowMap">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowMap">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EmtResidualRowMap</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Immutable residual row map of an EMT problem for external solvers.</span>
+
+<span class="sd">    Arrays are native int32, C-contiguous and read-only, keyed by VeraGrid</span>
+<span class="sd">    solver row index, and fingerprinted with the SHA-256 digest of their</span>
+<span class="sd">    canonical JSON together with the model identity.</span>
+
+<span class="sd">    Rows and columns follow VeraGrid solver order: state rows (d_x - f) then</span>
+<span class="sd">    algebraic rows; state unknowns then algebraic unknowns. Codes: CONSTANT=0,</span>
+<span class="sd">    EXCITATION=1, AFFINE=2, NONLINEAR=3. The Jacobian rows of AFFINE rows are</span>
+<span class="sd">    invariant while constant parameters, the step size h and the integration</span>
+<span class="sd">    method are unchanged; runtime parameters and time change only residual</span>
+<span class="sd">    values, never the Jacobian of AFFINE rows. Opaque rows are coded NONLINEAR</span>
+<span class="sd">    and their support is every unknown. Binding to the consumer program is</span>
+<span class="sd">    through model_identity, which the consumer must check.</span>
+<span class="sd">    """</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">"_model_identity"</span><span class="p">,</span>
+        <span class="s2">"_n_rows"</span><span class="p">,</span>
+        <span class="s2">"_n_columns"</span><span class="p">,</span>
+        <span class="s2">"_state_row_count"</span><span class="p">,</span>
+        <span class="s2">"_row_affinity"</span><span class="p">,</span>
+        <span class="s2">"_opaque_rows"</span><span class="p">,</span>
+        <span class="s2">"_nonlinear_support_columns"</span><span class="p">,</span>
+        <span class="s2">"_layout_fingerprint"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">model_identity</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">n_rows</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">n_columns</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">state_row_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">row_affinity</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">],</span>
+                 <span class="n">opaque_rows</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">],</span>
+                 <span class="n">nonlinear_support_columns</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Validate and store one residual row map.</span>
+
+<span class="sd">        :param model_identity: Identity of the consumer model, 1..256 printable ASCII characters.</span>
+<span class="sd">        :param n_rows: Number of residual rows.</span>
+<span class="sd">        :param n_columns: Number of unknowns; must equal n_rows.</span>
+<span class="sd">        :param state_row_count: Number of leading state rows (and state columns).</span>
+<span class="sd">        :param row_affinity: ResidualRowAffinityCode of every row in solver order.</span>
+<span class="sd">        :param opaque_rows: Strictly ascending opaque row indices, all coded NONLINEAR.</span>
+<span class="sd">        :param nonlinear_support_columns: Strictly ascending unknown columns of the NONLINEAR rows.</span>
+<span class="sd">        :raises ValueError: When any structural invariant does not hold.</span>
+<span class="sd">        """</span>
+        <span class="c1"># Model identity: 1..256 characters in 0x20..0x7E.</span>
+        <span class="n">validate_model_identity</span><span class="p">(</span><span class="n">model_identity</span><span class="p">)</span>
+
+        <span class="c1"># Scalars: exact int, square system, state rows inside the system.</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">n_rows</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="nb">type</span><span class="p">(</span><span class="n">n_columns</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="nb">type</span><span class="p">(</span><span class="n">state_row_count</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"n_rows, n_columns and state_row_count must be int"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">n_rows</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"n_rows must be non-negative"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">n_columns</span> <span class="o">!=</span> <span class="n">n_rows</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"n_columns must equal n_rows for a square EMT residual system"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">state_row_count</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">state_row_count</span> <span class="o">&gt;</span> <span class="n">n_rows</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"state_row_count must lie within [0, n_rows]"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="c1"># Arrays: one-dimensional int32 values, then their own invariants.</span>
+        <span class="n">affinity</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">]</span> <span class="o">=</span> <span class="n">immutable_array</span><span class="p">(</span><span class="n">row_affinity</span><span class="p">,</span> <span class="s2">"row_affinity"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">))</span>
+        <span class="n">opaque</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">]</span> <span class="o">=</span> <span class="n">immutable_array</span><span class="p">(</span><span class="n">opaque_rows</span><span class="p">,</span> <span class="s2">"opaque_rows"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">))</span>
+        <span class="n">support</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">]</span> <span class="o">=</span> <span class="n">immutable_array</span><span class="p">(</span><span class="n">nonlinear_support_columns</span><span class="p">,</span> <span class="s2">"nonlinear_support_columns"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">))</span>
+        <span class="n">lowest_code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ResidualRowAffinityCode</span><span class="o">.</span><span class="n">CONSTANT</span><span class="p">)</span>
+        <span class="n">highest_code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ResidualRowAffinityCode</span><span class="o">.</span><span class="n">NONLINEAR</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">affinity</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">n_rows</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"row_affinity must have n_rows entries"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">affinity</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">affinity</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="o">&lt;</span> <span class="n">lowest_code</span> <span class="ow">or</span> <span class="nb">int</span><span class="p">(</span><span class="n">affinity</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">&gt;</span> <span class="n">highest_code</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"row_affinity holds codes outside ResidualRowAffinityCode"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="ow">not</span> <span class="n">_is_strictly_ascending_within</span><span class="p">(</span><span class="n">opaque</span><span class="p">,</span> <span class="n">n_rows</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"opaque_rows must be strictly ascending within [0, n_rows)"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">opaque</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">affinity</span><span class="p">[</span><span class="n">opaque</span><span class="p">]</span> <span class="o">==</span> <span class="n">highest_code</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"opaque rows must be coded NONLINEAR"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="ow">not</span> <span class="n">_is_strictly_ascending_within</span><span class="p">(</span><span class="n">support</span><span class="p">,</span> <span class="n">n_columns</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"nonlinear_support_columns must be strictly ascending within [0, n_columns)"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_model_identity</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">model_identity</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_n_rows</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">n_rows</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_n_columns</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">n_columns</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_state_row_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">state_row_count</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_row_affinity</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">]</span> <span class="o">=</span> <span class="n">affinity</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_opaque_rows</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">]</span> <span class="o">=</span> <span class="n">opaque</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_nonlinear_support_columns</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">]</span> <span class="o">=</span> <span class="n">support</span>
+
+        <span class="c1"># Fingerprint of the layout bound to the model identity.</span>
+        <span class="n">payload</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="n">payload</span><span class="p">[</span><span class="s2">"schema"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_schema</span><span class="p">()</span>
+        <span class="n">payload</span><span class="p">[</span><span class="s2">"model_identity"</span><span class="p">]</span> <span class="o">=</span> <span class="n">model_identity</span>
+        <span class="n">payload</span><span class="p">[</span><span class="s2">"n_rows"</span><span class="p">]</span> <span class="o">=</span> <span class="n">n_rows</span>
+        <span class="n">payload</span><span class="p">[</span><span class="s2">"n_columns"</span><span class="p">]</span> <span class="o">=</span> <span class="n">n_columns</span>
+        <span class="n">payload</span><span class="p">[</span><span class="s2">"state_row_count"</span><span class="p">]</span> <span class="o">=</span> <span class="n">state_row_count</span>
+        <span class="n">payload</span><span class="p">[</span><span class="s2">"row_affinity"</span><span class="p">]</span> <span class="o">=</span> <span class="n">affinity</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+        <span class="n">payload</span><span class="p">[</span><span class="s2">"opaque_rows"</span><span class="p">]</span> <span class="o">=</span> <span class="n">opaque</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+        <span class="n">payload</span><span class="p">[</span><span class="s2">"nonlinear_support_columns"</span><span class="p">]</span> <span class="o">=</span> <span class="n">support</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layout_fingerprint</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">canonical_json_bytes</span><span class="p">(</span><span class="n">payload</span><span class="p">))</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+
+<div class="viewcode-block" id="EmtResidualRowMap.get_schema">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowMap.get_schema">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_schema</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the interchange schema name.</span>
+
+<span class="sd">        :return: Schema name.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="s2">"veragrid-emt-residual-row-map-v1"</span></div>
+
+
+<div class="viewcode-block" id="EmtResidualRowMap.get_semantics">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowMap.get_semantics">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_semantics</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the normative semantic note of the map.</span>
+
+<span class="sd">        :return: Semantic note, also carried by the class docstring and the manifest.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">(</span><span class="s2">"Rows and columns follow VeraGrid solver order: state rows (d_x - f) then algebraic rows; state unknowns then algebraic unknowns. "</span>
+                <span class="s2">"Codes: CONSTANT=0, EXCITATION=1, AFFINE=2, NONLINEAR=3. The Jacobian rows of AFFINE rows are invariant while constant parameters, "</span>
+                <span class="s2">"the step size h and the integration method are unchanged; runtime parameters and time change only residual values, never the "</span>
+                <span class="s2">"Jacobian of AFFINE rows. Opaque rows are coded NONLINEAR and their support is every unknown. Binding to the consumer program is "</span>
+                <span class="s2">"through model_identity, which the consumer must check."</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="EmtResidualRowMap.get_model_identity">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowMap.get_model_identity">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_model_identity</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the identity of the consumer model.</span>
+
+<span class="sd">        :return: Model identity.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_identity</span></div>
+
+
+<div class="viewcode-block" id="EmtResidualRowMap.get_n_rows">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowMap.get_n_rows">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_n_rows</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the number of residual rows.</span>
+
+<span class="sd">        :return: Number of rows.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n_rows</span></div>
+
+
+<div class="viewcode-block" id="EmtResidualRowMap.get_n_columns">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowMap.get_n_columns">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_n_columns</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the number of unknowns.</span>
+
+<span class="sd">        :return: Number of columns.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n_columns</span></div>
+
+
+<div class="viewcode-block" id="EmtResidualRowMap.get_state_row_count">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowMap.get_state_row_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_state_row_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the number of leading state rows, also the number of state columns.</span>
+
+<span class="sd">        :return: Number of state rows.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state_row_count</span></div>
+
+
+<div class="viewcode-block" id="EmtResidualRowMap.get_row_affinity">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowMap.get_row_affinity">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_row_affinity</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the affinity code of every row.</span>
+
+<span class="sd">        :return: Read-only int32 array of ResidualRowAffinityCode values in solver row order.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_row_affinity</span></div>
+
+
+<div class="viewcode-block" id="EmtResidualRowMap.get_opaque_rows">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowMap.get_opaque_rows">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_opaque_rows</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the opaque rows.</span>
+
+<span class="sd">        :return: Read-only strictly ascending int32 row indices.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_opaque_rows</span></div>
+
+
+<div class="viewcode-block" id="EmtResidualRowMap.get_nonlinear_support_columns">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowMap.get_nonlinear_support_columns">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_nonlinear_support_columns</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the unknown columns referenced by the NONLINEAR rows.</span>
+
+<span class="sd">        :return: Read-only strictly ascending int32 column indices.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_nonlinear_support_columns</span></div>
+
+
+<div class="viewcode-block" id="EmtResidualRowMap.get_layout_fingerprint">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.EmtResidualRowMap.get_layout_fingerprint">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_layout_fingerprint</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the SHA-256 fingerprint of the layout and model identity.</span>
+
+<span class="sd">        :return: Hex digest.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_fingerprint</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="build_emt_residual_row_map">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.problems.html#VeraGridEngine.Simulations.EMT.problems.emt_residual_row_classification.build_emt_residual_row_map">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_emt_residual_row_map</span><span class="p">(</span><span class="n">problem</span><span class="p">:</span> <span class="n">EmtProblemTemplate</span><span class="p">,</span> <span class="n">model_identity</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EmtResidualRowMap</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the residual row map of an EMT problem in one call.</span>
+
+<span class="sd">    :param problem: EMT problem to export.</span>
+<span class="sd">    :param model_identity: Identity of the consumer model (for example its program hash).</span>
+<span class="sd">    :return: Immutable residual row map.</span>
+<span class="sd">    :raises ValueError: When the state or algebraic blocks are not square, the</span>
+<span class="sd">        unknown index does not match the variables, or the map violates its invariants.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Block alignment, so state_row_count is also the state-column boundary.</span>
+    <span class="n">state_var_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">problem</span><span class="o">.</span><span class="n">get_state_vars</span><span class="p">())</span>
+    <span class="n">algebraic_var_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">problem</span><span class="o">.</span><span class="n">get_algebraic_vars</span><span class="p">())</span>
+    <span class="n">state_row_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">problem</span><span class="o">.</span><span class="n">get_state_eqs</span><span class="p">())</span>
+    <span class="n">algebraic_row_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">problem</span><span class="o">.</span><span class="n">get_algebraic_eqs</span><span class="p">())</span>
+    <span class="n">uid2idx</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">uid2idx_vars</span>
+    <span class="k">if</span> <span class="n">state_var_count</span> <span class="o">!=</span> <span class="n">state_row_count</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The number of state variables differs from the number of state equations"</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">algebraic_var_count</span> <span class="o">!=</span> <span class="n">algebraic_row_count</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The number of algebraic variables differs from the number of algebraic equations"</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">uid2idx</span><span class="p">)</span> <span class="o">!=</span> <span class="n">state_var_count</span> <span class="o">+</span> <span class="n">algebraic_var_count</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The unknown index does not match the state and algebraic variables"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># Classification once, then integer codes keyed by solver row.</span>
+    <span class="n">classification</span><span class="p">:</span> <span class="n">EmtResidualRowClassification</span> <span class="o">=</span> <span class="n">classify_emt_residual_rows</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span>
+    <span class="n">code_of</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">ExpressionAffinity</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">code_of</span><span class="p">[</span><span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">CONSTANT</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ResidualRowAffinityCode</span><span class="o">.</span><span class="n">CONSTANT</span><span class="p">)</span>
+    <span class="n">code_of</span><span class="p">[</span><span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">EXCITATION</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ResidualRowAffinityCode</span><span class="o">.</span><span class="n">EXCITATION</span><span class="p">)</span>
+    <span class="n">code_of</span><span class="p">[</span><span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">AFFINE</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ResidualRowAffinityCode</span><span class="o">.</span><span class="n">AFFINE</span><span class="p">)</span>
+    <span class="n">code_of</span><span class="p">[</span><span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ResidualRowAffinityCode</span><span class="o">.</span><span class="n">NONLINEAR</span><span class="p">)</span>
+
+    <span class="n">affinities</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ExpressionAffinity</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">classification</span><span class="o">.</span><span class="n">get_row_affinities</span><span class="p">()</span>
+    <span class="n">row_affinity</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">affinities</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">row_index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">affinity</span><span class="p">:</span> <span class="n">ExpressionAffinity</span>
+    <span class="k">for</span> <span class="n">row_index</span><span class="p">,</span> <span class="n">affinity</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">affinities</span><span class="p">):</span>
+        <span class="n">row_affinity</span><span class="p">[</span><span class="n">row_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">code_of</span><span class="p">[</span><span class="n">affinity</span><span class="p">]</span>
+    <span class="n">opaque_rows</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">classification</span><span class="o">.</span><span class="n">get_opaque_row_indices</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">row_affinity</span><span class="p">[</span><span class="n">opaque_rows</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ResidualRowAffinityCode</span><span class="o">.</span><span class="n">NONLINEAR</span><span class="p">)</span>
+
+    <span class="c1"># Nonlinear support uids mapped to unknown columns.</span>
+    <span class="n">columns</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">uid</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">uid</span> <span class="ow">in</span> <span class="n">classification</span><span class="o">.</span><span class="n">get_nonlinear_support_uids</span><span class="p">():</span>
+        <span class="n">columns</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">uid2idx</span><span class="p">[</span><span class="n">uid</span><span class="p">])</span>
+    <span class="n">columns</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="n">EmtResidualRowMap</span><span class="p">(</span>
+        <span class="n">model_identity</span><span class="o">=</span><span class="n">model_identity</span><span class="p">,</span>
+        <span class="n">n_rows</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">affinities</span><span class="p">),</span>
+        <span class="n">n_columns</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">uid2idx</span><span class="p">),</span>
+        <span class="n">state_row_count</span><span class="o">=</span><span class="n">classification</span><span class="o">.</span><span class="n">get_state_row_count</span><span class="p">(),</span>
+        <span class="n">row_affinity</span><span class="o">=</span><span class="n">row_affinity</span><span class="p">,</span>
+        <span class="n">opaque_rows</span><span class="o">=</span><span class="n">opaque_rows</span><span class="p">,</span>
+        <span class="n">nonlinear_support_columns</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

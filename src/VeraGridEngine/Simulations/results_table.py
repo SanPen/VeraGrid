@@ -120,7 +120,7 @@ class ResultsTable:
 
         self.decimals: int = decimals
         self.format_string = '.' + str(decimals) + 'f'
-        self.formatter = lambda x: self.format_string % x
+        self.formatter = ('{:' + self.format_string + '}').format
 
         self.cols_device_type: DeviceType = cols_device_type
         self.idx_device_type: DeviceType = idx_device_type

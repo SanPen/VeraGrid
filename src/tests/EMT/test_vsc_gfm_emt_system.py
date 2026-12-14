@@ -426,7 +426,7 @@ def test_vsc_gfm_emt_dc_fed_island_initializes_consistently() -> None:
         max_iter=50,
         tolerance=1e-6,
     )
-    pf_results = gce.power_flow(grid=grid, options=pf_options)
+    pf_results = gce.power_flow(grid=grid, options=pf_options, scn_idx=0)
     assert pf_results.converged
 
     options: EmtOptions = EmtOptions(
@@ -541,7 +541,7 @@ def test_vsc_gfm_emt_dc_fed_island_event_registration_and_update_path() -> None:
         max_iter=50,
         tolerance=1e-6,
     )
-    pf_results = gce.power_flow(grid=grid, options=pf_options)
+    pf_results = gce.power_flow(grid=grid, options=pf_options, scn_idx=0)
     assert pf_results.converged
 
     events_group: EmtEventsGroup = EmtEventsGroup(name="gfm_load_step")
@@ -639,7 +639,7 @@ def test_vsc_gfm_emt_dc_fed_island_full_simulate_load_step_response() -> None:
         max_iter=50,
         tolerance=1e-6,
     )
-    pf_results = gce.power_flow(grid=grid, options=pf_options)
+    pf_results = gce.power_flow(grid=grid, options=pf_options, scn_idx=0)
     assert pf_results.converged
 
     events_group: EmtEventsGroup = EmtEventsGroup(name="gfm_load_step_sim")
@@ -742,7 +742,7 @@ def test_vsc_gfm_explicit_initialization_stays_at_steady_state() -> None:
     grid, vsc, _, _, _, _ = _build_dc_fed_gfm_island(balanced_line=True)
     pf_results = gce.power_flow(grid, PowerFlowOptions(
         solver_type=SolverType.NR, tolerance=1e-10, max_iter=50,
-    ))
+    ), scn_idx=0)
     assert pf_results.converged
     options = EmtOptions(
         time_step=1e-5, simulation_time=0.04, tolerance=1e-8,

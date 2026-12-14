@@ -40,6 +40,7 @@ def test_gui_loaded_grid_runs_power_flow_through_server(tmp_path: Path) -> None:
         env=env,
         capture_output=True,
         text=True,
+        timeout=300,
     )
 
     if result.returncode != 0:

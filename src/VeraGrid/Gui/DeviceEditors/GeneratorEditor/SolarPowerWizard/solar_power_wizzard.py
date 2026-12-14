@@ -39,14 +39,19 @@ def get_weather_column(data: pd.DataFrame, candidates: List[str]) -> Union[np.nd
     return None
 
 
-def parse_pv_time_array(time_array: Sequence[Union[str, datetime, pd.Timestamp]]) -> Tuple[bool, pd.DatetimeIndex, str]:
+def parse_pv_time_array(
+    time_array: pd.DatetimeIndex | Sequence[Union[str, datetime, pd.Timestamp]],
+) -> Tuple[bool, pd.DatetimeIndex, str]:
     """
     Convert the circuit time profile to a validated pandas datetime index.
 
     :param time_array: Sequence with string or datetime-like time values.
     :return: Validity flag, parsed time index and validation message.
     """
-    time_index: pd.DatetimeIndex = pd.DatetimeIndex(pd.to_datetime(time_array, errors="coerce"))
+    if isinstance(time_array, pd.DatetimeIndex):
+        time_index: pd.DatetimeIndex = time_array
+    else:
+        time_index = pd.DatetimeIndex(pd.to_datetime([str(v) for v in time_array], errors="coerce"))
     message: str = ""
 
     if len(time_index) > 0:
@@ -94,7 +99,7 @@ def get_naive_pvgis_time_index(data_index: pd.DatetimeIndex,
     return naive_index
 
 
-def get_pv_lib_weather_df(time_array: Sequence[Union[str, datetime, pd.Timestamp]],
+def get_pv_lib_weather_df(time_array: pd.DatetimeIndex | Sequence[Union[str, datetime, pd.Timestamp]],
                           latitude: float,
                           longitude: float,
                           peak_power: float,
@@ -190,7 +195,7 @@ def get_pv_lib_weather_df(time_array: Sequence[Union[str, datetime, pd.Timestamp
                 data.index = normalized_data_index.asi8
                 data.sort_index(inplace=True)
 
-                interpolation_index: np.ndarray = np.union1d(data.index.values, new_ts)
+                interpolation_index: np.ndarray = np.union1d(np.asarray(data.index), new_ts)
                 interpolated_data: pd.DataFrame = data.reindex(interpolation_index).interpolate(method='index')
                 data2: pd.DataFrame = interpolated_data.ffill().bfill().reindex(new_ts)
 
@@ -244,7 +249,7 @@ class SolarPvWizard(QtWidgets.QDialog):
     New solar photovoltaic wizard window
     """
 
-    def __init__(self, time_array: Sequence[Union[str, datetime, pd.Timestamp]],
+    def __init__(self, time_array: pd.DatetimeIndex | Sequence[Union[str, datetime, pd.Timestamp]],
                  peak_power: float,
                  latitude: float,
                  longitude: float,
@@ -281,7 +286,7 @@ class SolarPvWizard(QtWidgets.QDialog):
         self.temperature: Union[np.ndarray, None] = None
         self.wind_speed: Union[np.ndarray, None] = None
         self.irradiation: Union[np.ndarray, None] = None
-        self._open_plot_dialogs: List[QtWidgets.QDialog] = list()
+        self._open_plot_dialogs: List[PlotDialogue] = list()
 
         # accept button
         self.ui.acceptButton.clicked.connect(self.accept_click)
@@ -303,7 +308,7 @@ class SolarPvWizard(QtWidgets.QDialog):
 
         :return:
         """
-        df: pd.DataFrame = pd.DataFrame(data=self.P, index=self.time_array, columns=['P (MW)'])
+        df: pd.DataFrame = pd.DataFrame(data=self.P, index=pd.Index(self.time_array), columns=['P (MW)'])
         mdl: PandasModel = PandasModel(data=df)
         self.ui.resultsTableView.setModel(mdl)
 
@@ -317,7 +322,7 @@ class SolarPvWizard(QtWidgets.QDialog):
                                                  peak_power=self.ui.powerSpinBox.value(),
                                                  use_local_time=self.ui.localTimeCheckBox.isChecked())
         if self.ok:
-            self.P = self.df['P'].values / 1e6  # Power in MW
+            self.P = np.asarray(self.df['P'].to_numpy(), dtype=float) / 1e6  # Power in MW
             self.temperature = get_weather_column(data=self.df, candidates=["T2m", "temp_air", "temperature"])
             self.wind_speed = get_weather_column(data=self.df, candidates=["WS10m", "wind_speed", "wind_speed_10m"])
             self.irradiation = get_weather_column(data=self.df, candidates=["G(i)", "poa_global", "GHI", "ghi"])
@@ -396,6 +401,6 @@ if __name__ == "__main__":
     time_arr = pd.to_datetime([st + timedelta(hours=i + offset) for i in range(200)])
 
     window = SolarPvWizard(time_array=time_arr, peak_power=20, latitude=32.2, longitude=-110.9)
-    window.resize(1.61 * 700.0, 600.0)  # golden ratio
+    window.resize(int(1.61 * 700.0), 600)  # golden ratio
     window.show()
     sys.exit(app.exec())

@@ -74,7 +74,7 @@ def simulate_imported_rms_grid(
         initialize_angles=False,
         generate_report=False,
     )
-    power_flow_results: gce.PowerFlowResults = gce.power_flow(grid, options=options)
+    power_flow_results: gce.PowerFlowResults = gce.power_flow(grid, options=options, scn_idx=0)
     assert power_flow_results.converged, f"Power flow did not converge: {grid_path.name}"
 
     # Continue beyond the event at 1 s to compare its transient response as well.
@@ -87,6 +87,8 @@ def simulate_imported_rms_grid(
         use_init_values=False,
         max_iter=1000,
         verbose=0,
+        # Event cases include faults; bound Newton so it stays off the zero-voltage root.
+        limit_newton_correction=True,
     )
     problem: RmsProblemDae = RmsProblemDae(
         grid=grid, options=rms_options, pf_results=power_flow_results)
@@ -102,6 +104,7 @@ def simulate_imported_rms_grid(
             problem=problem, t0=0.0, t_end=rms_options.simulation_time,
             h=rms_options.time_step, max_iter=rms_options.max_iter,
             sparse_solver_backend_provider=provider,
+            limit_newton_correction=rms_options.limit_newton_correction,
         )
         t: np.ndarray
         y: np.ndarray
@@ -309,7 +312,7 @@ def test_simulate_with_event_building_grid(sparse_solver: SparseSolver) -> None:
         initialize_angles=False,
         generate_report=False,
     )
-    res = gce.power_flow(grid, options=options)
+    res = gce.power_flow(grid, options=options, scn_idx=0)
 
     print(f"Converged: {res.converged}")
     print(res.get_bus_df())

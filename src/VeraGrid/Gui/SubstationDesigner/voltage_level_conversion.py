@@ -65,7 +65,7 @@ class SpinBoxDelegate(QStyledItemDelegate):
 class ComboBoxDelegate(QStyledItemDelegate):
     """Delegate for restricted values (Posición, Barra)."""
 
-    def __init__(self, items: List[str], parent: QTableWidget = None) -> None:
+    def __init__(self, items: List[str], parent: QTableWidget | None = None) -> None:
         super().__init__(parent)
         self.items = items
 
@@ -216,10 +216,9 @@ class ReorderableTableWidget(QTableWidget):
             bay_item = self.item(row, 1)
             if bay_item:
                 # Skip visual indicator rows (like "Double bar connection" with "-")
-                if bay_item.text() == "-":
-                    continue
-                bay_item.setText(f"Bay{bay_num}")
-                bay_num += 1
+                if bay_item.text() != "-":
+                    bay_item.setText(f"Bay{bay_num}")
+                    bay_num += 1
 
 
 class VoltageLevelConversionWizard(QDialog):
@@ -568,29 +567,27 @@ class VoltageLevelConversionWizard(QDialog):
             device_display = device_item.text() if device_item else ""
 
             # Skip visual indicator rows (like "Double bar connection")
-            if device_display == "Double bar connection":
-                continue
+            if device_display != "Double bar connection":
+                # Extract plain device name from display format "DeviceName (DeviceType)"
+                # Keep "(Spare)" as-is since it's a special marker
+                if device_display == "(Spare)":
+                    device_name = device_display
+                elif " (" in device_display and device_display.endswith(")"):
+                    # Extract name before the " (DeviceType)" suffix
+                    device_name = device_display.rsplit(" (", 1)[0]
+                else:
+                    device_name = device_display
 
-            # Extract plain device name from display format "DeviceName (DeviceType)"
-            # Keep "(Spare)" as-is since it's a special marker
-            if device_display == "(Spare)":
-                device_name = device_display
-            elif " (" in device_display and device_display.endswith(")"):
-                # Extract name before the " (DeviceType)" suffix
-                device_name = device_display.rsplit(" (", 1)[0]
-            else:
-                device_name = device_display
+                bay_str = bay_item.text() if bay_item else "Bay1"
+                main_bar = main_bar_item.text() if main_bar_item else "JBP1"
 
-            bay_str = bay_item.text() if bay_item else "Bay1"
-            main_bar = main_bar_item.text() if main_bar_item else "JBP1"
+                # Extract bay number from string like "Bay1"
+                try:
+                    bay_num = int(bay_str.replace("Bay", ""))
+                except ValueError:
+                    bay_num = 1
 
-            # Extract bay number from string like "Bay1"
-            try:
-                bay_num = int(bay_str.replace("Bay", ""))
-            except ValueError:
-                bay_num = 1
-
-            assignments.append((device_name, bay_num, main_bar))
+                assignments.append((device_name, bay_num, main_bar))
 
         return assignments
 

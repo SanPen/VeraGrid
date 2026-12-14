@@ -3,7 +3,10 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 import os
+from pathlib import Path
+
 import numpy as np
+import pytest
 
 import VeraGridEngine.api as gce
 from VeraGridEngine.basic_structures import Logger
@@ -669,92 +672,209 @@ def test_legacy_wrapper_mode_mapping_uses_deepest_owner_across_uneven_branches()
     assert ParamPowerFlowReferenceType.Pl0 not in shallow_mode_owner.api_obj_mapping
 
 
-def test_dynamic_versions_run_rms_and_emt_sequentially() -> None:
-    """Simulate legacy RMS and EMT archives from different releases.
+# Each family retains representative engine-created archives and includes every
+# GUI-created archive because their serialized symbolic layouts form a distinct
+# legacy contract.
+RMS_DYNAMIC_VERSION_FILE_NAMES: tuple[str, ...] = (
+    "kundur_rms_6_0_22.veragrid",
+    "kundur_rms_6_1_4.veragrid",
+    "kundur_rms_6_2_11.veragrid",
+    "kundur_rms_6_3_2.veragrid",
+    "kundur_rms_6_4_2.veragrid",
+    "kundur_rms_6_5_0.veragrid",
+    "kundur_rms_6_7_7.veragrid",
+    "kundur_rms_6_8_1.veragrid",
+    "kundur_from_gui_6_0_22.veragrid",
+    "kundur_from_gui_6_1_4.veragrid",
+    "kundur_from_gui_6_2_0.veragrid",
+    "kundur_from_gui_6_2_11.veragrid",
+    "kundur_from_gui_6_2_3.veragrid",
+    "kundur_from_gui_6_2_4.veragrid",
+    "kundur_from_gui_6_3_2.veragrid",
+    "kundur_from_gui_6_3_4.veragrid",
+    "kundur_from_gui_6_3_8.veragrid",
+    "kundur_from_gui_6_4_0.veragrid",
+    "kundur_from_gui_6_4_2.veragrid",
+    "kundur_from_gui_6_5_0.veragrid",
+    "kundur_from_gui_6_5_17.veragrid",
+    "kundur_from_gui_6_5_22.veragrid",
+    "kundur_from_gui_6_5_29.veragrid",
+    "kundur_from_gui_6_7_7.veragrid",
+)
 
-    Every helper invocation owns exactly one loaded circuit and one simulation
-    driver. Returning from the helper releases that case before the next archive
-    is opened, which intentionally prevents cross-file symbolic state reuse.
+EMT_DYNAMIC_VERSION_FILE_NAMES: tuple[str, ...] = (
+    "emt_syst_6_0_22.veragrid",
+    "emt_syst_6_1_4.veragrid",
+    "emt_syst_6_2_4.veragrid",
+    "emt_syst_6_3_2.veragrid",
+    "emt_syst_6_3_8.veragrid",
+    "emt_syst_6_5_0.veragrid",
+    "emt_syst_6_5_37.veragrid",
+    "emt_syst_6_7_7.veragrid",
+    "emt_syst_6_8_1.veragrid",
+    "emt_syst_from_gui_6_0_22.veragrid",
+    "emt_syst_from_gui_6_1_3.veragrid",
+    "emt_syst_from_gui_6_1_4.veragrid",
+    "emt_syst_from_gui_6_2_0.veragrid",
+    "emt_syst_from_gui_6_2_11.veragrid",
+    "emt_syst_from_gui_6_2_3.veragrid",
+    "emt_syst_from_gui_6_2_4.veragrid",
+    "emt_syst_from_gui_6_3_2.veragrid",
+    "emt_syst_from_gui_6_3_4.veragrid",
+    "emt_syst_from_gui_6_3_8.veragrid",
+    "emt_syst_from_gui_6_4_2.veragrid",
+    "emt_syst_from_gui_6_5_0.veragrid",
+    "emt_syst_from_gui_6_5_17.veragrid",
+    "emt_syst_from_gui_6_5_22.veragrid",
+    "emt_syst_from_gui_6_5_29.veragrid",
+    "emt_syst_from_gui_6_7_7.veragrid",
+)
 
-    Each family retains representative engine-created archives and includes
-    every GUI-created archive because their serialized symbolic layouts form a
-    distinct legacy contract. The integration windows are intentionally short
-    so the expanded compatibility matrix remains practical. Each case must
-    complete its power flow, initialize consistently, produce samples and
-    converge without logger errors.
+LOAD_SAVE_LOAD_DYNAMIC_VERSION_FILE_NAMES: tuple[str, ...] = (
+    "kundur_from_gui_6_0_22.veragrid",
+    "kundur_from_gui_6_1_3.veragrid",
+    "kundur_from_gui_6_1_4.veragrid",
+    "kundur_from_gui_6_2_0.veragrid",
+    "kundur_from_gui_6_2_11.veragrid",
+    "kundur_from_gui_6_2_3.veragrid",
+    "kundur_from_gui_6_2_4.veragrid",
+    "kundur_from_gui_6_3_2.veragrid",
+    "kundur_from_gui_6_3_4.veragrid",
+    "kundur_from_gui_6_3_8.veragrid",
+    "kundur_from_gui_6_4_0.veragrid",
+    "kundur_from_gui_6_4_2.veragrid",
+    "kundur_from_gui_6_5_0.veragrid",
+    "kundur_from_gui_6_5_17.veragrid",
+    "kundur_from_gui_6_5_22.veragrid",
+    "kundur_from_gui_6_5_29.veragrid",
+    "kundur_from_gui_6_7_7.veragrid",
+    "kundur_from_gui_6_8_1.veragrid",
+    "kundur_rms_6_0_22.veragrid",
+    "kundur_rms_6_1_3.veragrid",
+    "kundur_rms_6_1_4.veragrid",
+    "kundur_rms_6_2_0.veragrid",
+    "kundur_rms_6_2_11.veragrid",
+    "kundur_rms_6_2_3.veragrid",
+    "kundur_rms_6_2_4.veragrid",
+    "kundur_rms_6_3_2.veragrid",
+    "kundur_rms_6_3_4.veragrid",
+    "kundur_rms_6_3_8.veragrid",
+    "kundur_rms_6_4_0.veragrid",
+    "kundur_rms_6_4_2.veragrid",
+    "kundur_rms_6_5_0.veragrid",
+    "kundur_rms_6_5_17.veragrid",
+    "kundur_rms_6_5_22.veragrid",
+    "kundur_rms_6_5_29.veragrid",
+    "kundur_rms_6_7_7.veragrid",
+    "kundur_rms_6_8_1.veragrid",
+    "kundur_static_6_0_22.veragrid",
+    "kundur_static_6_1_3.veragrid",
+    "kundur_static_6_1_4.veragrid",
+    "kundur_static_6_2_0.veragrid",
+    "kundur_static_6_2_11.veragrid",
+    "kundur_static_6_2_3.veragrid",
+    "kundur_static_6_2_4.veragrid",
+    "kundur_static_6_3_2.veragrid",
+    "kundur_static_6_3_4.veragrid",
+    "kundur_static_6_3_8.veragrid",
+    "kundur_static_6_4_0.veragrid",
+    "kundur_static_6_4_2.veragrid",
+    "kundur_static_6_5_0.veragrid",
+    "kundur_static_6_5_17.veragrid",
+    "kundur_static_6_5_22.veragrid",
+    "kundur_static_6_5_29.veragrid",
+    "kundur_static_6_7_7.veragrid",
+    "emt_syst_from_gui_6_0_22.veragrid",
+    "emt_syst_from_gui_6_1_3.veragrid",
+    "emt_syst_from_gui_6_1_4.veragrid",
+    "emt_syst_from_gui_6_2_0.veragrid",
+    "emt_syst_from_gui_6_2_3.veragrid",
+    "emt_syst_from_gui_6_2_4.veragrid",
+    "emt_syst_from_gui_6_2_11.veragrid",
+    "emt_syst_from_gui_6_3_2.veragrid",
+    "emt_syst_from_gui_6_3_4.veragrid",
+    "emt_syst_from_gui_6_3_8.veragrid",
+    "emt_syst_from_gui_6_4_2.veragrid",
+    "emt_syst_from_gui_6_5_0.veragrid",
+    "emt_syst_from_gui_6_5_17.veragrid",
+    "emt_syst_from_gui_6_5_22.veragrid",
+    "emt_syst_from_gui_6_5_29.veragrid",
+    "emt_syst_from_gui_6_7_7.veragrid",
+    "emt_syst_from_gui_6_8_1.veragrid",
+    "emt_syst_6_1_3.veragrid",
+    "emt_syst_6_1_4.veragrid",
+    "emt_syst_6_2_0.veragrid",
+    "emt_syst_6_2_3.veragrid",
+    "emt_syst_6_2_4.veragrid",
+    "emt_syst_6_2_11.veragrid",
+    "emt_syst_6_3_2.veragrid",
+    "emt_syst_6_3_4.veragrid",
+    "emt_syst_6_3_8.veragrid",
+    "emt_syst_6_4_2.veragrid",
+    "emt_syst_6_5_0.veragrid",
+    "emt_syst_6_5_17.veragrid",
+    "emt_syst_6_5_22.veragrid",
+    "emt_syst_6_5_37.veragrid",
+    "emt_syst_6_7_7.veragrid",
+    "emt_syst_6_8_1.veragrid",
+    "emt_syst_static_6_1_3.veragrid",
+    "emt_syst_static_6_1_4.veragrid",
+    "emt_syst_static_6_2_0.veragrid",
+    "emt_syst_static_6_2_3.veragrid",
+    "emt_syst_static_6_2_4.veragrid",
+    "emt_syst_static_6_2_11.veragrid",
+    "emt_syst_static_6_3_2.veragrid",
+    "emt_syst_static_6_3_4.veragrid",
+    "emt_syst_static_6_3_8.veragrid",
+    "emt_syst_static_6_4_2.veragrid",
+    "emt_syst_static_6_5_0.veragrid",
+    "emt_syst_static_6_5_17.veragrid",
+    "emt_syst_static_6_5_22.veragrid",
+    "emt_syst_static_6_5_37.veragrid",
+    "emt_syst_static_6_7_7.veragrid",
+)
 
+
+@pytest.mark.parametrize("file_name", RMS_DYNAMIC_VERSION_FILE_NAMES)
+def test_dynamic_versions_run_rms(file_name: str) -> None:
+    """Simulate one legacy RMS archive from an earlier release.
+
+    The helper owns exactly one loaded circuit and one simulation driver, so
+    each pytest item releases its case before the next archive is opened and
+    no symbolic state is reused across files. The integration window is short
+    so the compatibility matrix remains practical. The case must complete its
+    power flow, initialize consistently, produce samples and converge without
+    logger errors.
+
+    :param file_name: Archive name inside ``data/dynamic_versions``.
     :return: None.
     """
     dynamic_versions_folder: str = os.path.abspath(
         os.path.join(os.path.dirname(__file__), "..", "data", "dynamic_versions")
     )
-    rms_file_names: tuple[str, ...] = (
-        "kundur_rms_6_0_22.veragrid",
-        "kundur_rms_6_1_4.veragrid",
-        "kundur_rms_6_2_11.veragrid",
-        "kundur_rms_6_3_2.veragrid",
-        "kundur_rms_6_4_2.veragrid",
-        "kundur_rms_6_5_0.veragrid",
-        "kundur_rms_6_7_7.veragrid",
-        "kundur_rms_6_8_1.veragrid",
-        "kundur_from_gui_6_0_22.veragrid",
-        "kundur_from_gui_6_1_4.veragrid",
-        "kundur_from_gui_6_2_0.veragrid",
-        "kundur_from_gui_6_2_11.veragrid",
-        "kundur_from_gui_6_2_3.veragrid",
-        "kundur_from_gui_6_2_4.veragrid",
-        "kundur_from_gui_6_3_2.veragrid",
-        "kundur_from_gui_6_3_4.veragrid",
-        "kundur_from_gui_6_3_8.veragrid",
-        "kundur_from_gui_6_4_0.veragrid",
-        "kundur_from_gui_6_4_2.veragrid",
-        "kundur_from_gui_6_5_0.veragrid",
-        "kundur_from_gui_6_5_17.veragrid",
-        "kundur_from_gui_6_5_22.veragrid",
-        "kundur_from_gui_6_5_29.veragrid",
-        "kundur_from_gui_6_7_7.veragrid",
+    rms_file_path: str = os.path.join(dynamic_versions_folder, file_name)
+    _simulate_legacy_rms_file(file_path=rms_file_path)
+
+
+@pytest.mark.parametrize("file_name", EMT_DYNAMIC_VERSION_FILE_NAMES)
+def test_dynamic_versions_run_emt(file_name: str) -> None:
+    """Simulate one legacy EMT archive from an earlier release.
+
+    Uses the same one-case lifecycle as the RMS compatibility test: the helper
+    owns the circuit and driver, and returning from it releases both.
+
+    :param file_name: Archive name inside ``data/dynamic_versions``.
+    :return: None.
+    """
+    dynamic_versions_folder: str = os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "..", "data", "dynamic_versions")
     )
-    emt_file_names: tuple[str, ...] = (
-        "emt_syst_6_0_22.veragrid",
-        "emt_syst_6_1_4.veragrid",
-        "emt_syst_6_2_4.veragrid",
-        "emt_syst_6_3_2.veragrid",
-        "emt_syst_6_3_8.veragrid",
-        "emt_syst_6_5_0.veragrid",
-        "emt_syst_6_5_37.veragrid",
-        "emt_syst_6_7_7.veragrid",
-        "emt_syst_6_8_1.veragrid",
-        "emt_syst_from_gui_6_0_22.veragrid",
-        "emt_syst_from_gui_6_1_3.veragrid",
-        "emt_syst_from_gui_6_1_4.veragrid",
-        "emt_syst_from_gui_6_2_0.veragrid",
-        "emt_syst_from_gui_6_2_11.veragrid",
-        "emt_syst_from_gui_6_2_3.veragrid",
-        "emt_syst_from_gui_6_2_4.veragrid",
-        "emt_syst_from_gui_6_3_2.veragrid",
-        "emt_syst_from_gui_6_3_4.veragrid",
-        "emt_syst_from_gui_6_3_8.veragrid",
-        "emt_syst_from_gui_6_4_2.veragrid",
-        "emt_syst_from_gui_6_5_0.veragrid",
-        "emt_syst_from_gui_6_5_17.veragrid",
-        "emt_syst_from_gui_6_5_22.veragrid",
-        "emt_syst_from_gui_6_5_29.veragrid",
-        "emt_syst_from_gui_6_7_7.veragrid",
-    )
-
-    # Finish and release every RMS case before opening its successor.
-    file_name: str
-    for file_name in rms_file_names:
-        rms_file_path: str = os.path.join(dynamic_versions_folder, file_name)
-        _simulate_legacy_rms_file(file_path=rms_file_path)
-
-    # Repeat the same strictly sequential lifecycle for the EMT archives.
-    for file_name in emt_file_names:
-        emt_file_path: str = os.path.join(dynamic_versions_folder, file_name)
-        _simulate_legacy_emt_file(file_path=emt_file_path)
+    emt_file_path: str = os.path.join(dynamic_versions_folder, file_name)
+    _simulate_legacy_emt_file(file_path=emt_file_path)
 
 
-def test_load_save_load_dynamic_versions() -> None:
+@pytest.mark.parametrize("file_name", LOAD_SAVE_LOAD_DYNAMIC_VERSION_FILE_NAMES)
+def test_load_save_load_dynamic_versions(file_name: str, tmp_path: Path) -> None:
     """
     This test checks if the saving and load process is correct for old dynamic versions with legacy.
 
@@ -762,144 +882,34 @@ def test_load_save_load_dynamic_versions() -> None:
     - Loading grids created from gui and from scripting with dynamic models.
     - The grids were created in old VeraGrid versions in which some symbolism might have changed compared to the current version.
 
+    :param file_name: Archive name inside ``data/dynamic_versions``.
+    :param tmp_path: Per-case folder for the re-saved archive.
+    :return: None.
     """
-    folder = os.path.join('data', 'dynamic_versions')
+    dynamic_versions_folder: str = os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "..", "data", "dynamic_versions")
+    )
+    fname: str = os.path.join(dynamic_versions_folder, file_name)
 
-    if not os.path.exists(os.path.join("data", "output")):
-        os.makedirs(os.path.join("data", "output"))
+    # open the main grid
+    grid1: MultiCircuit = gce.open_file(fname)
 
+    name: str = os.path.splitext(file_name)[0]
 
-    for name in [
-        'kundur_from_gui_6_0_22.veragrid',
-        'kundur_from_gui_6_1_3.veragrid',
-        'kundur_from_gui_6_1_4.veragrid',
-        'kundur_from_gui_6_2_0.veragrid',
-        'kundur_from_gui_6_2_11.veragrid',
-        'kundur_from_gui_6_2_3.veragrid',
-        'kundur_from_gui_6_2_4.veragrid',
-        'kundur_from_gui_6_3_2.veragrid',
-        'kundur_from_gui_6_3_4.veragrid',
-        'kundur_from_gui_6_3_8.veragrid',
-        'kundur_from_gui_6_4_0.veragrid',
-        'kundur_from_gui_6_4_2.veragrid',
-        'kundur_from_gui_6_5_0.veragrid',
-        'kundur_from_gui_6_5_17.veragrid',
-        'kundur_from_gui_6_5_22.veragrid',
-        'kundur_from_gui_6_5_29.veragrid',
-        'kundur_from_gui_6_7_7.veragrid',
-        'kundur_from_gui_6_8_1.veragrid',
-        'kundur_rms_6_0_22.veragrid',
-        'kundur_rms_6_1_3.veragrid',
-        'kundur_rms_6_1_4.veragrid',
-        'kundur_rms_6_2_0.veragrid',
-        'kundur_rms_6_2_11.veragrid',
-        'kundur_rms_6_2_3.veragrid',
-        'kundur_rms_6_2_4.veragrid',
-        'kundur_rms_6_3_2.veragrid',
-        'kundur_rms_6_3_4.veragrid',
-        'kundur_rms_6_3_8.veragrid',
-        'kundur_rms_6_4_0.veragrid',
-        'kundur_rms_6_4_2.veragrid',
-        'kundur_rms_6_5_0.veragrid',
-        'kundur_rms_6_5_17.veragrid',
-        'kundur_rms_6_5_22.veragrid',
-        'kundur_rms_6_5_29.veragrid',
-        'kundur_rms_6_7_7.veragrid',
-        'kundur_rms_6_8_1.veragrid',
-        'kundur_static_6_0_22.veragrid',
-        'kundur_static_6_1_3.veragrid',
-        'kundur_static_6_1_4.veragrid',
-        'kundur_static_6_2_0.veragrid',
-        'kundur_static_6_2_11.veragrid',
-        'kundur_static_6_2_3.veragrid',
-        'kundur_static_6_2_4.veragrid',
-        'kundur_static_6_3_2.veragrid',
-        'kundur_static_6_3_4.veragrid',
-        'kundur_static_6_3_8.veragrid',
-        'kundur_static_6_4_0.veragrid',
-        'kundur_static_6_4_2.veragrid',
-        'kundur_static_6_5_0.veragrid',
-        'kundur_static_6_5_17.veragrid',
-        'kundur_static_6_5_22.veragrid',
-        'kundur_static_6_5_29.veragrid',
-        'kundur_static_6_7_7.veragrid',
-        'kundur_from_gui_6_8_1.veragrid',
-        'emt_syst_from_gui_6_0_22.veragrid',
-        'emt_syst_from_gui_6_1_3.veragrid',
-        'emt_syst_from_gui_6_1_4.veragrid',
-        'emt_syst_from_gui_6_2_0.veragrid',
-        'emt_syst_from_gui_6_2_3.veragrid',
-        'emt_syst_from_gui_6_2_4.veragrid',
-        'emt_syst_from_gui_6_2_11.veragrid',
-        'emt_syst_from_gui_6_3_2.veragrid',
-        'emt_syst_from_gui_6_3_4.veragrid',
-        'emt_syst_from_gui_6_3_8.veragrid',
-        'emt_syst_from_gui_6_4_2.veragrid',
-        'emt_syst_from_gui_6_5_0.veragrid',
-        'emt_syst_from_gui_6_5_17.veragrid',
-        'emt_syst_from_gui_6_5_22.veragrid',
-        'emt_syst_from_gui_6_5_29.veragrid',
-        'emt_syst_from_gui_6_7_7.veragrid',
-        'emt_syst_from_gui_6_8_1.veragrid',
-        'emt_syst_6_1_3.veragrid',
-        'emt_syst_6_1_4.veragrid',
-        'emt_syst_6_2_0.veragrid',
-        'emt_syst_6_2_3.veragrid',
-        'emt_syst_6_2_4.veragrid',
-        'emt_syst_6_2_11.veragrid',
-        'emt_syst_6_3_2.veragrid',
-        'emt_syst_6_3_4.veragrid',
-        'emt_syst_6_3_8.veragrid',
-        'emt_syst_6_4_2.veragrid',
-        'emt_syst_6_5_0.veragrid',
-        'emt_syst_6_5_17.veragrid',
-        'emt_syst_6_5_22.veragrid',
-        'emt_syst_6_5_37.veragrid',
-        'emt_syst_6_7_7.veragrid',
-        'emt_syst_6_8_1.veragrid',
-        'emt_syst_static_6_1_3.veragrid',
-        'emt_syst_static_6_1_4.veragrid',
-        'emt_syst_static_6_2_0.veragrid',
-        'emt_syst_static_6_2_3.veragrid',
-        'emt_syst_static_6_2_4.veragrid',
-        'emt_syst_static_6_2_11.veragrid',
-        'emt_syst_static_6_3_2.veragrid',
-        'emt_syst_static_6_3_4.veragrid',
-        'emt_syst_static_6_3_8.veragrid',
-        'emt_syst_static_6_4_2.veragrid',
-        'emt_syst_static_6_5_0.veragrid',
-        'emt_syst_static_6_5_17.veragrid',
-        'emt_syst_static_6_5_22.veragrid',
-        'emt_syst_static_6_5_37.veragrid',
-        'emt_syst_static_6_7_7.veragrid',
-        'emt_syst_from_gui_6_8_1.veragrid',
+    fname2: str = str(tmp_path / (name + '_to_save.veragrid'))
 
-    ]:
+    gce.save_file(grid=grid1, filename=fname2)
 
-        print(f"Testing file {name}")
-        fname = os.path.join(folder, name)
+    # open the main grid again
+    grid2: MultiCircuit = gce.open_file(fname2)
 
-        # open the main grid
-        grid1 = gce.open_file(fname)
+    # compare the original grid with the saved one to check that they are equal
+    equal: bool
+    logger: Logger
+    equal, logger = grid1.compare_circuits(grid2, detailed_profile_comparison=True)
 
-        name, ext = os.path.splitext(os.path.basename(fname))
+    if not equal:
+        logger.print()
 
-        fname2 = os.path.join("data", "output", name + '_to_save.veragrid')
-
-        gce.save_file(grid=grid1, filename=fname2)
-
-        # open the main grid again
-        grid2 = gce.open_file(fname2)
-
-        # compare the original grid with the saved one to check that they are equal
-        equal, logger = grid1.compare_circuits(grid2, detailed_profile_comparison=True)
-
-        if not equal:
-            logger.print()
-
-        # asset for failing
-        assert equal
-
-        # if all ok, we can delete the test file
-        os.remove(fname2)
-
+    # asset for failing
+    assert equal

@@ -82,8 +82,8 @@ def build_typ_90__deadband_bypass_template(vf: VarFactory, name: str | None = No
     initial_equations: dict[Var, Expr | Const] = dict()
     differential_initial_equations: dict[Var, Expr | Const] = dict()
     procedural_logic_entries: list[object] = list()
-    procedural_logic_entries.append(sampled_value(output=Deadband_bypass_proc_select_0, source=(sym.heaviside(((Deadband_bypass_db - 0.0) - 1e-06)) * sym.heaviside((((-Deadband_bypass_db) - yi) - 1e-06)))))
-    procedural_logic_entries.append(sampled_value(output=Deadband_bypass_proc_select_1, source=(sym.heaviside(((Deadband_bypass_db - 0.0) - 1e-06)) * sym.heaviside(((yi - Deadband_bypass_db) - 1e-06)))))
+    procedural_logic_entries.append(sampled_value(output=Deadband_bypass_proc_select_0, source=(sym.heaviside(Deadband_bypass_db - 0.0) * sym.heaviside((-Deadband_bypass_db) - yi))))
+    procedural_logic_entries.append(sampled_value(output=Deadband_bypass_proc_select_1, source=(sym.heaviside(Deadband_bypass_db - 0.0) * sym.heaviside(yi - Deadband_bypass_db))))
     procedural_logic_entries.append(selfix(sym.Comparison(lhs=Deadband_bypass_db, op=sym.CmpOp.GT, rhs=0.0), output=Deadband_bypass_proc_selfix_2))
 
     # Assemble the final block from the explicit typed collections above.

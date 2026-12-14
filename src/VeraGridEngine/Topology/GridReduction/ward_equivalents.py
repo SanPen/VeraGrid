@@ -87,7 +87,7 @@ def ward_standard_reduction(grid: MultiCircuit,
     """
     logger = Logger()
 
-    nc = compile_numerical_circuit_at(grid, t_idx=None)
+    nc = compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None)
 
     # find the boundary set: buses from the internal set the join to the external set
     e_buses, b_buses, i_buses, b_branches = get_reduction_sets_1(

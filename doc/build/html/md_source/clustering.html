@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🎳 Clustering &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>🎳 Clustering &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -51,10 +51,28 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">🎳 Clustering</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-clustering">0. Zero-to-Hero Guide: Clustering</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#conceptual-mathematical-foundations">0.1 Conceptual &amp; Mathematical Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-why-full-year-time-series-simulation-needs-compression">Level 1 — Why Full-Year Time-Series Simulation Needs Compression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-core-clustering-snap-to-original-formulation">Level 2 — Core Clustering &amp; Snap-to-Original Formulation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-veragrid-implementation-clusteringdriver-clusteringresults">Level 3 — VeraGrid Implementation: <code class="docutils literal notranslate"><span class="pre">ClusteringDriver</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">ClusteringResults</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-pitfalls-edge-cases">Level 4 — Pitfalls &amp; Edge Cases</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#prerequisites-checklist">Prerequisites Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#path-a-gui-workflow">Path A — GUI Workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#path-b-python-api-workflow">Path B — Python API Workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#interpreting-results">Interpreting Results</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#registered-result-properties">Registered Result Properties</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#clusteringresults-registered-properties"><code class="docutils literal notranslate"><span class="pre">ClusteringResults</span></code> registered properties</a></li>
 </ul>
@@ -66,9 +84,13 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -86,7 +108,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -126,7 +148,122 @@ simulate 400 time steps, and then the results will be expanded
 to 8760 time stamps afterward using the clustering information.</p>
 <p>The clustering activation button is next to the clustering
 run button in the simulations buttons ribbon or the simulations menu.</p>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-clustering">
+<h2>0. Zero-to-Hero Guide: Clustering<a class="headerlink" href="#zero-to-hero-guide-clustering" title="Link to this heading"></a></h2>
+<p>This section shows how to compress long time-series simulations (such as 8,760 hourly steps) into a small set of representative operating points using k-means clustering and expand the results back to the full horizon.</p>
+<section id="conceptual-mathematical-foundations">
+<h3>0.1 Conceptual &amp; Mathematical Foundations<a class="headerlink" href="#conceptual-mathematical-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-why-full-year-time-series-simulation-needs-compression">
+<h4>Level 1 — Why Full-Year Time-Series Simulation Needs Compression<a class="headerlink" href="#level-1-why-full-year-time-series-simulation-needs-compression" title="Link to this heading"></a></h4>
+<p>Simulating 8,760 hourly snapshots of a large transmission or distribution grid can be computationally expensive. Yet many hours share nearly identical demand and renewable generation patterns. If you can identify a smaller set of <img class="math" src="../_images/math/f1594e4f6dbd364a28e1cd6af20e06409e83ee1e.svg" alt="K \ll T"/> representative hours (for example, <img class="math" src="../_images/math/819ae50335995793e377d74d4eaf356d92c7b47f.svg" alt="K = 200"/> or <img class="math" src="../_images/math/b4bbcef7286ae783693552bbc3d57319cbedd6a6.svg" alt="K = 400"/>), simulate only those <img class="math" src="../_images/math/52ddc0cde6d632f631533173562fe3ca375b1f32.svg" alt="K"/> snapshots, and weight them by how often similar hours occur, you recover the statistical behavior of the full year at a fraction of the runtime.</p>
+</section>
+<section id="level-2-core-clustering-snap-to-original-formulation">
+<h4>Level 2 — Core Clustering &amp; Snap-to-Original Formulation<a class="headerlink" href="#level-2-core-clustering-snap-to-original-formulation" title="Link to this heading"></a></h4>
+<p>In power system operation, dispatchable generators react to the <em>a-priori</em> non-dispatchable injections (loads and non-manageable renewable generation). VeraGrid forms a data matrix <img class="math" src="../_images/math/48f956fb329d45a3eaeb2d5c8aae96dd88e67c84.svg" alt="X \in \mathbb{R}^{T \times D}"/> whose <img class="math" src="../_images/math/e8dea8254118f111b5fb20895b03528c17566f06.svg" alt="T"/> rows are time steps and whose <img class="math" src="../_images/math/0fcab9067b50b87e868c4fd70f213a086addb964.svg" alt="D"/> columns are load and non-dispatchable generator profiles:</p>
+<ol class="arabic simple">
+<li><p><strong>k-Means Clustering</strong>: Partition the <img class="math" src="../_images/math/e8dea8254118f111b5fb20895b03528c17566f06.svg" alt="T"/> rows of <img class="math" src="../_images/math/ed38fa24f1c94891bd312012aab3f6673be3eb83.svg" alt="X"/> into <img class="math" src="../_images/math/52ddc0cde6d632f631533173562fe3ca375b1f32.svg" alt="K"/> clusters with mathematical centroids <img class="math" src="../_images/math/eae7ba7fcb71d35ddcc4fe7060ea869a8bb4e2c9.svg" alt="\{\mu_1, \dots, \mu_K\}"/>.</p></li>
+<li><p><strong>Snapping Centroids to Real Snapshots</strong>: A raw centroid <img class="math" src="../_images/math/5e53f03a70bc20cfe803bc4ecee6d2e396a89aed.svg" alt="\mu_k"/> is a synthetic average that never occurred in the original dataset. To keep every simulated snapshot physically real and intuitive, VeraGrid snaps each <img class="math" src="../_images/math/5e53f03a70bc20cfe803bc4ecee6d2e396a89aed.svg" alt="\mu_k"/> to its closest actual time step <img class="math" src="../_images/math/88183f0513ae0e89d84f9e642d3a18ab777d7747.svg" alt="t_k^* = \arg\min_{t} \| X_{t, :} - \mu_k \|_2"/>.</p></li>
+<li><p><strong>Probability Weighting &amp; Expansion</strong>: Each representative index <img class="math" src="../_images/math/008d888699c87dfd6d790c2d49ed9e09565f0325.svg" alt="t_k^*"/> receives a weight <img class="math" src="../_images/math/61b27bc840bb5922cebcdbabfe06610d6c5ad129.svg" alt="p_k"/> (<code class="docutils literal notranslate"><span class="pre">sampled_probabilities</span></code>) proportional to its cluster size, and <code class="docutils literal notranslate"><span class="pre">original_sample_idx</span></code> maps every original time step <img class="math" src="../_images/math/4dafa4ab9ab5db1c8bbc00c341a5024477f8e22a.svg" alt="t \in \{0, \dots, T-1\}"/> back to its assigned representative index for full-horizon result reconstruction.</p></li>
+</ol>
+</section>
+<section id="level-3-veragrid-implementation-clusteringdriver-clusteringresults">
+<h4>Level 3 — VeraGrid Implementation: <code class="docutils literal notranslate"><span class="pre">ClusteringDriver</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">ClusteringResults</span></code><a class="headerlink" href="#level-3-veragrid-implementation-clusteringdriver-clusteringresults" title="Link to this heading"></a></h4>
+<p>VeraGrid decouples clustering from downstream solvers so one clustering pass can be recycled across multiple studies:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">ClusteringDriver(grid=grid,</span> <span class="pre">options=ClusteringAnalysisOptions(n_points=K))</span></code></strong> computes <code class="docutils literal notranslate"><span class="pre">ClusteringResults</span></code> containing <code class="docutils literal notranslate"><span class="pre">time_indices</span></code> (<code class="docutils literal notranslate"><span class="pre">IntVec</span></code>), <code class="docutils literal notranslate"><span class="pre">sampled_probabilities</span></code> (<code class="docutils literal notranslate"><span class="pre">Vec</span></code>), and <code class="docutils literal notranslate"><span class="pre">original_sample_idx</span></code> (<code class="docutils literal notranslate"><span class="pre">IntVec</span></code>).</p></li>
+<li><p><strong>Driver Integration</strong>: Passing <code class="docutils literal notranslate"><span class="pre">clustering_results=cl_drv.results</span></code> into <code class="docutils literal notranslate"><span class="pre">PowerFlowTimeSeriesDriver</span></code> instructs the solver to simulate only the <code class="docutils literal notranslate"><span class="pre">K</span></code> indices in <code class="docutils literal notranslate"><span class="pre">time_indices</span></code> and automatically expand the resulting <code class="docutils literal notranslate"><span class="pre">PowerFlowTimeSeriesResults</span></code> back to all <img class="math" src="../_images/math/e8dea8254118f111b5fb20895b03528c17566f06.svg" alt="T"/> time steps.</p></li>
+</ul>
+</section>
+<section id="level-4-pitfalls-edge-cases">
+<h4>Level 4 — Pitfalls &amp; Edge Cases<a class="headerlink" href="#level-4-pitfalls-edge-cases" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Choosing Too Few Clusters (<img class="math" src="../_images/math/52ddc0cde6d632f631533173562fe3ca375b1f32.svg" alt="K"/>)</strong>: Very small <code class="docutils literal notranslate"><span class="pre">n_points</span></code> can miss rare peak-load or high-renewable extreme hours, distorting tail quantiles of voltages and branch loadings.</p></li>
+<li><p><strong>Inter-Temporal Storage Coupling</strong>: Snapshot clustering treats time steps as independent operating points; if your study depends on chronological reservoir or battery state-of-charge trajectories, use chronological time-series OPF or <code class="docutils literal notranslate"><span class="pre">SddpDriver</span></code> instead.</p></li>
+<li><p><strong>Missing Time Profiles</strong>: Clustering requires <code class="docutils literal notranslate"><span class="pre">grid</span></code> to have time-series profiles populated before running <code class="docutils literal notranslate"><span class="pre">ClusteringDriver</span></code>.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="prerequisites-checklist">
+<h4>Prerequisites Checklist<a class="headerlink" href="#prerequisites-checklist" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>A <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> with populated time-series profiles (for example, <code class="docutils literal notranslate"><span class="pre">IEEE39_1W.veragrid</span></code> or an 8,760-hour yearly model).</p></li>
+<li><p>A target cluster count <code class="docutils literal notranslate"><span class="pre">n_points</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">200</span></code> for weekly/quick screening or <code class="docutils literal notranslate"><span class="pre">400</span></code> for annual studies).</p></li>
+</ol>
+</section>
+<section id="path-a-gui-workflow">
+<h4>Path A — GUI Workflow<a class="headerlink" href="#path-a-gui-workflow" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Load a Grid with Time-Series Profiles</strong>: Open your <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> model in VeraGrid.</p></li>
+<li><p><strong>Run Clustering</strong>: Click the <strong>Clustering</strong> run button in the simulations ribbon or simulations menu to compute <code class="docutils literal notranslate"><span class="pre">ClusteringResults</span></code>.</p></li>
+<li><p><strong>Activate Clustering for Time Series</strong>: Toggle the <strong>clustering activation button</strong> (located right next to the clustering run button in the simulations ribbon or simulations menu).</p></li>
+<li><p><strong>Run Time-Series Power Flow</strong>: Launch <strong>Power Flow Time Series</strong>; VeraGrid simulates only the clustered time indices and expands the results back to the full timeline automatically.</p></li>
+</ol>
+</section>
+<section id="path-b-python-api-workflow">
+<h4>Path B — Python API Workflow<a class="headerlink" href="#path-b-python-api-workflow" title="Link to this heading"></a></h4>
+<p>Compute 200 representative time steps with <code class="docutils literal notranslate"><span class="pre">ClusteringDriver</span></code> and recycle them in <code class="docutils literal notranslate"><span class="pre">PowerFlowTimeSeriesDriver</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
+
+<span class="c1"># 1. Load a grid with time-series profiles</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"IEEE39_1W.veragrid"</span><span class="p">)</span>
+
+<span class="c1"># 2. Configure and run clustering analysis</span>
+<span class="n">cl_options</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">ClusteringAnalysisOptions</span><span class="p">(</span><span class="n">n_points</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+<span class="n">cl_drv</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">ClusteringDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">cl_options</span><span class="p">)</span>
+<span class="n">cl_drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="c1"># Inspect selected representative time indices and probabilities</span>
+<span class="n">cl_res</span> <span class="o">=</span> <span class="n">cl_drv</span><span class="o">.</span><span class="n">results</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Selected steps:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cl_res</span><span class="o">.</span><span class="n">time_indices</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sum of probabilities:"</span><span class="p">,</span> <span class="n">cl_res</span><span class="o">.</span><span class="n">sampled_probabilities</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+
+<span class="c1"># 3. Run a clustered time-series power flow (auto-expands to full horizon)</span>
+<span class="n">pf_options</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">PowerFlowOptions</span><span class="p">()</span>
+<span class="n">pf_ts_driver</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">PowerFlowTimeSeriesDriver</span><span class="p">(</span>
+    <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+    <span class="n">options</span><span class="o">=</span><span class="n">pf_options</span><span class="p">,</span>
+    <span class="n">clustering_results</span><span class="o">=</span><span class="n">cl_res</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">pf_ts_driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="n">pf_res</span><span class="p">:</span> <span class="n">vg</span><span class="o">.</span><span class="n">PowerFlowTimeSeriesResults</span> <span class="o">=</span> <span class="n">pf_ts_driver</span><span class="o">.</span><span class="n">results</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Expanded bus voltage shape:"</span><span class="p">,</span> <span class="n">pf_res</span><span class="o">.</span><span class="n">voltage</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="interpreting-results">
+<h4>Interpreting Results<a class="headerlink" href="#interpreting-results" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Property / Output</p></th>
+<th class="head text-left"><p>Meaning</p></th>
+<th class="head text-left"><p>What to Verify</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cl_res.time_indices</span></code></p></td>
+<td class="text-left"><p>Indices of the <img class="math" src="../_images/math/52ddc0cde6d632f631533173562fe3ca375b1f32.svg" alt="K"/> representative real snapshots</p></td>
+<td class="text-left"><p>Length equals <code class="docutils literal notranslate"><span class="pre">n_points</span></code> (or fewer if duplicate centroids snap to the same step).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cl_res.sampled_probabilities</span></code></p></td>
+<td class="text-left"><p>Probability weight of each representative snapshot</p></td>
+<td class="text-left"><p>Sums to <code class="docutils literal notranslate"><span class="pre">1.0</span></code>; used to weight statistical CDFs.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cl_res.original_sample_idx</span></code></p></td>
+<td class="text-left"><p>Mapping from each original time step <img class="math" src="../_images/math/907a4add6d5db5b7f197f7924f1371b8ac404fe6.svg" alt="t"/> to its cluster sample</p></td>
+<td class="text-left"><p>Lets <code class="docutils literal notranslate"><span class="pre">PowerFlowTimeSeriesDriver</span></code> expand <code class="docutils literal notranslate"><span class="pre">K</span></code> simulated steps back to all <img class="math" src="../_images/math/e8dea8254118f111b5fb20895b03528c17566f06.svg" alt="T"/> steps.</p></td>
+</tr>
+</tbody>
+</table>
+<hr class="docutils" />
 <!-- BEGIN RESULTS REGISTERED PROPERTIES -->
+</section>
+</section>
+</section>
 <section id="registered-result-properties">
 <h2>Registered Result Properties<a class="headerlink" href="#registered-result-properties" title="Link to this heading"></a></h2>
 <section id="clusteringresults-registered-properties">
@@ -164,7 +301,7 @@ conjunction with a time series simulation programmatically.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
 
 <span class="c1"># import some grid with time series</span>
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;IEEE39_1W.veragrid&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"IEEE39_1W.veragrid"</span><span class="p">)</span>
 
 <span class="c1"># run a clustering analysis</span>
 <span class="n">cl_options</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">ClusteringAnalysisOptions</span><span class="p">(</span><span class="n">n_points</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>

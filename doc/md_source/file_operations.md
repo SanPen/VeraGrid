@@ -55,6 +55,86 @@ Some additional file settings are found at the Settings>File tab:
 
 These are specially relevant for CGMES and raw/rawx formats.
 
+---
+
+## 0. Zero-to-Hero Guide: Importing, Exporting & Serving Grid Files
+
+This section walks you through VeraGrid's multi-format import/export architecture—from loading PSS/e, Matpower, PowerFactory, UCTE, or CGMES files into `MultiCircuit` to exporting results and communicating with `VeraGridServer`.
+
+### 0.1 Conceptual & Architectural Foundations
+
+#### Level 1 — Why Power-System File Exchange Is Challenging
+Real-world grid models arrive in dozens of incompatible formats—PSS/e `.raw`/`.rawx` (versions 29–35), Matpower `.m`, PowerFactory `.dgs`, UCTE, PSLF `.epc`, ANAREDE `.pwf`, Eurostag `.ech`/`.dta`, IIDM, Excel, and multi-file CIM 16 / CGMES 2.4.15 & 3.0 XML/ZIP archives—each with different conventions for per-unit bases, shunts, transformers, and time-series profiles.
+
+#### Level 2 — Core Architecture: Hub-and-Spoke Conversion via `MultiCircuit`
+VeraGrid uses a **hub-and-spoke** conversion model centered on its native `MultiCircuit` representation:
+
+| Format Family | Examples | Import / Export Behavior |
+| :--- | :--- | :--- |
+| **Native VeraGrid** | `.veragrid`, SQLite, HDF5, JSON, Excel, scenario, delta | Lossless native persistence of `MultiCircuit` and profiles (delta is read-only). |
+| **Standard Power-System** | PSS/e `raw`/`rawx` (v29–35), Matpower `.m`, UCTE, PowerFactory `.dgs`, PSLF `.epc`, ANAREDE `.pwf` | Parsed into `MultiCircuit`; `.dgs` and `.epc` exports/imports are not fully lossless. |
+| **CIM / CGMES** | CIM 16, CGMES 2.4.15 & 3.0 (`.xml` lists or `.zip`) | Multi-file XML/ZIP parsing; export uses `save_cgmes_file(...)` with a boundary set. |
+| **Optional Python Libraries** | PandaPower (`.p`), PyPSA (`.nc`, `.hdf5`) | Read-only (`.p`) or read/write (PyPSA) when `pandapower` / `pypsa` is installed. |
+
+- **Profile-aware export rule**: Formats supporting time-series exports follow a uniform convention: `t_idx=None` exports snapshot values, `t_idx=0, 1, ...` exports a single time step, and `BatchZip` exports one independent file per time step inside a ZIP archive.
+
+#### Level 3 — How VeraGrid Implements File I/O, CGMES & Result Export
+- **Unified Python entry points**: `gce.open_file(...)` accepts a single file path, a list of CGMES XML files, or a CGMES `.zip` archive; `gce.save_file(grid, path)` saves native and standard formats.
+- **CGMES-specific tooling**: For CGMES 2.4.15 / 3.0, `gce.save_cgmes_file(...)` takes a `cgmes_boundary_set_path`, `cgmes_version`, and optional `pf_results` (to populate the State Variables `SV` profile). For low-level inspection before conversion, `CgmesDataParser`, `CgmesCircuit`, and `Logger` expose raw assets such as `ACLineSegment_list`.
+- **Result archiving & remote server**: `gce.export_drivers(...)` and `gce.export_results(...)` package simulation outputs into a ZIP of CSV files, while `VeraGridServer` (`veragridserver` on `https://localhost:8000`) accepts JSON payloads via `gather_model_as_jsons_for_communication(...)` and `send_json_data(...)`.
+
+#### Level 4 — Common Pitfalls & Best Practices
+- **Optional dependencies for `.p` and `.nc`/PyPSA `.hdf5`**: All formats except PandaPower (`.p`) and PyPSA (`.nc`, `.hdf5`) are handled natively; install `pip install pandapower` or `pip install pypsa` if you need those readers.
+- **Non-lossless external conversions**: Formats such as PowerFactory `.dgs` and PSLF `.epc` are not fully lossless—always review the conversion logs dialog (or `logger.print()`) after import.
+- **CGMES boundary sets & `Settings > File`**: When importing or exporting CGMES or `raw`/`rawx`, check **Settings** $\rightarrow$ **File** in the GUI (and supply a valid boundary set for CGMES export).
+
+---
+
+### 0.2 Step-by-Step Practical Guide
+
+#### Step 1 — Prerequisites Checklist
+1. Verify your input format in the compatibility table above (and install `pandapower` or `pypsa` only if loading `.p` or `.nc`/PyPSA `.hdf5` files).
+2. For **CGMES** exports, locate your CGMES boundary set archive (`boundary.zip`).
+3. For **client-server** workflows, install `VeraGridServer` and start `veragridserver` (serves `https://localhost:8000`).
+
+#### Step 2 — Path A: Loading & Exporting in the VeraGrid GUI
+1. **Load a grid**: Drag and drop the grid file (or multiple CGMES XML/ZIP files) directly onto the VeraGrid window, or use the **Open** dialog.
+2. **Review conversion feedback**: Inspect the logs dialog (and the dedicated CGMES information window when loading CGMES). Adjust format-specific options in **Settings** $\rightarrow$ **File** if needed.
+3. **Save or export**: Save the converted model as a native `.veragrid` file for lossless future reloads, or export to any supported target format.
+
+#### Step 3 — Path B: Python File I/O, CGMES Export & Result Packaging
+```python
+import VeraGridEngine as gce
+
+# 1. Load a grid (single file, or list of CGMES XMLs / ZIP)
+grid = gce.open_file("path/to/grid.raw")
+# cgmes_grid = gce.open_file(["grid_EQ.xml", "grid_TP.xml", "grid_SV.xml", "boundary.zip"])
+
+# 2. Save in native VeraGrid format
+gce.save_file(grid, "converted_grid.veragrid")
+
+# 3. Run power flow and export to CGMES 2.4.15 (including SV profile)
+pf_results = gce.power_flow(grid)
+gce.save_cgmes_file(
+    grid=grid,
+    filename="exported_cgmes.zip",
+    cgmes_boundary_set_path="path/to/boundary_set.zip",
+    cgmes_version=gce.CGMESVersions.v2_4_15,
+    pf_results=pf_results,
+)
+
+# 4. Package simulation results into a ZIP of CSV files
+gce.export_results(results_list=[pf_results], file_name="pf_results.zip")
+```
+
+#### Step 4 — Verification & Next Steps
+| Check / Goal | Action | Expected Outcome |
+| :--- | :--- | :--- |
+| **Inspect conversion warnings** | Review GUI logs dialog or `logger.print()` (for `CgmesCircuit`) | Identifies any mapped/assumed parameters after import. |
+| **Verify round-trip integrity** | Re-open `converted_grid.veragrid` with `gce.open_file(...)` | Bus/branch counts and power-flow results match the imported state. |
+| **Explore raw CGMES assets** | Use `CgmesDataParser()` + `CgmesCircuit(...)` | Lets you inspect `ACLineSegment_list` before converting to `MultiCircuit`. |
+
+---
 
 ## API
 
@@ -389,10 +469,10 @@ capability. Remote U1 control and missing phases are rejected explicitly.
 U1 generators automatically use `R2 + j*X2`. The existing `conn` property determines
 the homopolar response: **Yg** uses `R0 + j*X0`, whereas **Y** and **D** block terminal
 zero-sequence current. There are no separate switches for using the impedances. All
-required impedances are in system-base pu. Z2 must be finite and nonzero. For Yg,
-an exactly zero effective Z0 imposes the physical condition U0 = 0; its I0 is
-determined by terminal KCL. Nonfinite impedances and nonzero magnitudes below
-1e-12 pu are rejected before the U1 calculation.
+required impedances are finite and in system-base pu. Impedance magnitudes below
+1e-12 pu are treated as ideal. An ideal Z0 imposes U0 = 0 for Yg, and an ideal Z2
+imposes U2 = 0 for any supported connection. Terminal KCL determines the ideal
+source currents. Nonfinite required impedances are rejected before the U1 calculation.
 Supply physical sequence data for three-phase voltage-controlled generators. The explicit
 neutral connection **Yn** is not supported by this U1 controller and is rejected rather
 than interpreted as a direct earth connection. Connection and impedance data persist
@@ -400,17 +480,18 @@ in native VeraGrid files. Balanced positive-sequence power flow and the ideal AB
 retain their existing equations.
 
 The ABC solver reuses the Fortescue transformation to form the passive admittance
-`Yabc = T * diag(Y0, 0, Y2) * inverse(T)`, with `Y2 = 1/Z2` and `Y0 = 1/Z0` for finite nonzero Yg impedances,
-or `Y0 = 0` for Y/D. It adds `-Yabc * Uabc` to the controlled positive-sequence
+`Yabc = T * diag(Y0, 0, Y2) * inverse(T)`. It uses `Y2 = 1/Z2` and, for Yg,
+`Y0 = 1/Z0` when the corresponding impedance magnitude is at least 1e-12 pu.
+It adds `-Yabc * Uabc` to the controlled positive-sequence
 current. The positive-sequence source compensates the powers absorbed by these passive
 responses so that the specified P and solved/limited Q remain **total terminal powers**.
 The positive-sequence PV source is not replaced by a passive `1/Z1` shunt. A blocked
-zero-sequence path means `Y0 = 0`, not `Z0 = 0`. An ideal Yg Z0 = 0 has no finite
-admittance stamp: the ABC formulation eliminates its unknown common current from
-KCL and imposes U0 = 0. This is a physical source condition, distinct from choosing
-a reference for a floating voltage mode. Colocated ideal sources share one condition;
-KCL determines their total I0. No artificial impedance is introduced. At U0 = 0,
-this current contributes no terminal power. The existing Jacobian routines are unchanged.
+zero-sequence path means `Y0 = 0` with no U0 constraint. For an ideal impedance the ABC
+formulation eliminates the unknown sequence current from KCL and sets the
+corresponding sequence voltage to zero. This is a physical source condition, distinct
+from choosing a reference for a floating voltage mode. Colocated ideal sources share
+one condition per sequence, and KCL determines their total current in that sequence.
+The ideal current contributes no terminal power because its sequence voltage is zero.
 
 Fixed-PQ `ElmGenstat` devices imported as `StaticGenerator` use the same connection
 and impedance conversion. Without explicit phase powers, ABC injects positive-sequence
@@ -427,9 +508,10 @@ Their connection and sequence impedances use the same conversion as other
 I0/I2 response, following the fixed-PQ convention above. Positive P discharges into
 the network; negative P charges. Manually created voltage-controlled batteries
 reuse the generator U1 controller and its total-terminal-power convention, including
-Q limits and colocated generators/shunts. Both battery modes require finite, nonzero
-Z2 and use the same finite-Z0 or ideal U0 = 0 treatment for Yg. The storage identity, energy parameters and profiles remain
-available; this snapshot electrical model does not simulate state-of-charge evolution.
+Q limits and colocated generators/shunts. Both battery modes use the same finite
+impedance and ideal U0/U2 rules for their connection. The storage identity, energy
+parameters and profiles remain available; this snapshot electrical model does not
+simulate state-of-charge evolution.
 
 Storage records with `av_mode=vdroop` instead become `StaticGenerator` devices with
 the existing Q-V droop control by default. They retain P/Q, `sgn`, `usetp`, `ddroop`,
@@ -448,8 +530,10 @@ for each parallel machine. `3PH` (`phtech=0`) maps to **Y**, an ungrounded three
 equivalent, and retains `I0=0` even when Z0 data exist. `3PH-E` (`phtech=1`) with
 `nneutral=0` maps to **Yg**. Explicit terminal/separate neutral connections map to **Yn**
 with an import warning and are rejected by the U1 calculation. Missing connection data
-or missing/invalid impedance data also produce import warnings; required impedances
-must be completed before running U1 power flow. Other phase technologies and externally
+or missing/invalid impedance data also produce import warnings. In the generator
+and battery models, any impedance left at a finite near-zero default receives the
+ideal treatment described above. Supply verified impedances to reproduce the
+physical sequence response. Other phase technologies and externally
 controlled negative-sequence currents are outside this passive three-phase model.
 
 For synchronous machines (`ElmSym` / `TypSym`), export `nslty`, `r0sy`, `x0sy`,
@@ -464,9 +548,10 @@ U1 controller. Older exports with missing connection/grounding fields retain the
 legacy grounded assumption with a warning. An exported zero impedance is preserved
 as zero, distinct from an absent field; it is not replaced with an assumed value.
 
-In ABC power flow, synchronous PQ machines use the same passive sequence response
-as PV machines: `I2 = -U2/Z2` and, for Yg with finite nonzero Z0,
-`I0 = -U0/Z0_effective`. Exactly zero effective Z0 instead imposes U0 = 0 as above.
+In ABC power flow, synchronous PQ machines use the same sequence response as PV
+machines. For impedance magnitudes at least 1e-12 pu, `I2 = -U2/Z2` and, for Yg,
+`I0 = -U0/Z0_effective`. An ideal impedance sets the corresponding sequence voltage
+to zero according to the connection rules above.
 The positive-sequence current preserves **total terminal P/Q**: in system pu,
 `S1 = (P + j*Q)/Sbase - U0*conj(I0) - U2*conj(I2)` and `I1 = conj(S1/U1)`.
 PQ fixes P and Q; PV instead solves Q to meet the U1 setpoint. This differs from
@@ -475,9 +560,10 @@ Both synchronous modes require valid passive sequence impedances for the actual
 connection; selecting PQ does not bypass those checks or create an earth path.
 
 An older DGS without these optional columns cannot reproduce the corresponding sequence
-response; re-export the required fields or supply verified data manually. Missing or
-invalid required impedances produce a diagnostic identifying
-**Z0 or Z2**, the affected generator and the resistance/reactance fields to check.
+response. Re-export the required fields or supply verified data manually. The
+importer warns about missing or invalid data. The three-phase solver identifies
+**Z0 or Z2**, the affected generator and the resistance/reactance fields to check
+when a required impedance is nonfinite.
 The three-phase GUI displays the simulation error log instead of suggesting a missing
 slack when the engine has reported such an error.
 

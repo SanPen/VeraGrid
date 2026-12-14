@@ -6,12 +6,14 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import math
+from types import TracebackType
 import uuid
-from typing import List, Dict, Any, Tuple, TYPE_CHECKING
+from typing import List, Dict, Any, Set, Tuple, TYPE_CHECKING
 from typing import Iterable, Mapping, Sequence
 
-from VeraGridEngine.Utils.Symbolic.symbolic import Var, Const, Expr, BinOp, _expr_to_dict, Comparison
+from VeraGridEngine.Utils.Symbolic.symbolic import Var, Const, Expr, BinOp, expr_to_dict, Comparison
 from VeraGridEngine.Devices.Diagrams.block_diagram import BlockDiagram
 from VeraGridEngine.enumerations import (
     ParamPowerFlowReferenceType,
@@ -25,13 +27,11 @@ from VeraGridEngine.Utils.Symbolic.dynamic_connection_intent import (DynamicConn
                                                                      DynamicConnectionIntentOrigin,
                                                                      dynamic_connection_intent_to_dict,
                                                                      reconcile_dynamic_connection_intent_target)
-from VeraGridEngine.Utils.Symbolic.variable_alignment_engine import align_variables, VariableAlignmentData
+from VeraGridEngine.Utils.Symbolic.variable_alignment_engine import align_variables, align_variables_by_position
 from VeraGridEngine.Utils.procedural_logic_contract import ProceduralLogicData
 
 if TYPE_CHECKING:
-    from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_bundle import JMartiFitBundle
-    from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_runtime_data import JMartiRuntimeData
-    from VeraGridEngine.Utils.procedural_logic import ProceduralLogicBase, ProceduralLogicCodec
+    from VeraGridEngine.Utils.procedural_logic import ProceduralLogicBase
 else:
     pass
 
@@ -940,8 +940,299 @@ def require_declarative_record(
         raise TypeError(f"{context} must be a declarative mapping")
 
 
+class _BlockContentList(list[Any]):
+    """List that invalidates its owning block after structural changes."""
+
+    __slots__ = ("_owner", "_is_children_collection")
+
+    def __init__(self, values: Iterable[Any], owner: "Block",
+                 is_children_collection: bool = False) -> None:
+        """Create a block-owned list from the supplied values.
+
+        :param values: Initial values retained by the list.
+        :param owner: Block whose cached content hash depends on these values.
+        :param is_children_collection: Whether values are nested blocks needing parent tracking.
+        :return: Nothing.
+        """
+        super().__init__(values)
+        self._owner: Block = owner
+        self._is_children_collection: bool = is_children_collection
+
+    def _notify_owner(self) -> None:
+        """Invalidate the owner and refresh ancestry after one list mutation.
+
+        :return: Nothing.
+        """
+        self._owner.invalidate_content_hash()
+        if self._is_children_collection:
+            self._owner.synchronize_content_hash_children()
+        else:
+            pass
+
+    def append(self, value: Any) -> None:
+        """Append one value and invalidate the owner's cached hash.
+
+        :param value: Value appended to the block-owned collection.
+        :return: Nothing.
+        """
+        super().append(value)
+        self._notify_owner()
+
+    def extend(self, values: Iterable[Any]) -> None:
+        """Extend the list and invalidate the owner's cached hash.
+
+        :param values: Values appended to the block-owned collection.
+        :return: Nothing.
+        """
+        super().extend(values)
+        self._notify_owner()
+
+    def insert(self, index: int, value: Any) -> None:
+        """Insert one value and invalidate the owner's cached hash.
+
+        :param index: Destination index for the value.
+        :param value: Value inserted into the block-owned collection.
+        :return: Nothing.
+        """
+        super().insert(index, value)
+        self._notify_owner()
+
+    def __setitem__(self, index: int | slice, value: Any) -> None:
+        """Replace list contents and invalidate the owner's cached hash.
+
+        :param index: Single index or slice being replaced.
+        :param value: Replacement value or iterable of replacement values.
+        :return: Nothing.
+        """
+        super().__setitem__(index, value)
+        self._notify_owner()
+
+    def __delitem__(self, index: int | slice) -> None:
+        """Delete list contents and invalidate the owner's cached hash.
+
+        :param index: Single index or slice being removed.
+        :return: Nothing.
+        """
+        super().__delitem__(index)
+        self._notify_owner()
+
+    def clear(self) -> None:
+        """Clear the list and invalidate the owner's cached hash.
+
+        :return: Nothing.
+        """
+        super().clear()
+        self._notify_owner()
+
+    def pop(self, index: int = -1) -> Any:
+        """Remove one value and invalidate the owner's cached hash.
+
+        :param index: Index of the value being removed.
+        :return: Removed value.
+        """
+        value: Any = super().pop(index)
+        self._notify_owner()
+        return value
+
+    def remove(self, value: Any) -> None:
+        """Remove one matching value and invalidate the owner's cached hash.
+
+        :param value: Value removed from the block-owned collection.
+        :return: Nothing.
+        """
+        super().remove(value)
+        self._notify_owner()
+
+    def reverse(self) -> None:
+        """Reverse the list and invalidate the owner's cached hash.
+
+        :return: Nothing.
+        """
+        super().reverse()
+        self._notify_owner()
+
+    def sort(self, key: Any = None, reverse: bool = False) -> None:
+        """Sort the list and invalidate the owner's cached hash.
+
+        :param key: Optional ordering function accepted by ``list.sort``.
+        :param reverse: Whether to order values in descending order.
+        :return: Nothing.
+        """
+        super().sort(key=key, reverse=reverse)
+        self._notify_owner()
+
+    def __iadd__(self, values: Iterable[Any]) -> "_BlockContentList":
+        """Append values in place and invalidate the owner's cached hash.
+
+        :param values: Values appended to the block-owned collection.
+        :return: This updated list.
+        """
+        super().__iadd__(values)
+        self._notify_owner()
+        return self
+
+    def __imul__(self, count: int) -> "_BlockContentList":
+        """Repeat values in place and invalidate the owner's cached hash.
+
+        :param count: Number of repetitions retained by the list.
+        :return: This updated list.
+        """
+        super().__imul__(count)
+        self._notify_owner()
+        return self
+
+    def __deepcopy__(self, memo: Dict[int, Any]) -> list[Any]:
+        """Copy values without retaining the source block as the new owner.
+
+        :param memo: Deep-copy identity map.
+        :return: Plain copied values, wrapped by the destination block assignment.
+        """
+        copied_values: list[Any] = copy.deepcopy(list(self), memo)
+        return copied_values
 
 
+class _BlockContentDict(dict[Any, Any]):
+    """Dictionary that invalidates its owning block after structural changes."""
+
+    __slots__ = ("_owner",)
+
+    def __init__(self, values: Mapping[Any, Any], owner: "Block") -> None:
+        """Create a block-owned dictionary from the supplied values.
+
+        :param values: Initial values retained by the dictionary.
+        :param owner: Block whose cached content hash depends on these values.
+        :return: Nothing.
+        """
+        super().__init__(values)
+        self._owner: Block = owner
+
+    def __setitem__(self, key: Any, value: Any) -> None:
+        """Set one value and invalidate the owner's cached hash.
+
+        :param key: Dictionary key being assigned.
+        :param value: Value stored for ``key``.
+        :return: Nothing.
+        """
+        super().__setitem__(key, value)
+        self._owner.invalidate_content_hash()
+
+    def __delitem__(self, key: Any) -> None:
+        """Delete one value and invalidate the owner's cached hash.
+
+        :param key: Dictionary key being removed.
+        :return: Nothing.
+        """
+        super().__delitem__(key)
+        self._owner.invalidate_content_hash()
+
+    def clear(self) -> None:
+        """Clear the dictionary and invalidate the owner's cached hash.
+
+        :return: Nothing.
+        """
+        super().clear()
+        self._owner.invalidate_content_hash()
+
+    def pop(self, key: Any, default: Any = None) -> Any:
+        """Remove one value and invalidate the owner's cached hash on success.
+
+        :param key: Dictionary key being removed.
+        :param default: Value returned when ``key`` is absent.
+        :return: Removed or default value.
+        """
+        exists: bool = key in self
+        value: Any = super().pop(key, default)
+        if exists:
+            self._owner.invalidate_content_hash()
+        else:
+            pass
+        return value
+
+    def popitem(self) -> tuple[Any, Any]:
+        """Remove one pair and invalidate the owner's cached hash.
+
+        :return: Removed key-value pair.
+        """
+        item: tuple[Any, Any] = super().popitem()
+        self._owner.invalidate_content_hash()
+        return item
+
+    def setdefault(self, key: Any, default: Any = None) -> Any:
+        """Set a default value and invalidate when a key is introduced.
+
+        :param key: Dictionary key inspected or introduced.
+        :param default: Value stored when ``key`` is absent.
+        :return: Existing or default value.
+        """
+        exists: bool = key in self
+        value: Any = super().setdefault(key, default)
+        if exists:
+            pass
+        else:
+            self._owner.invalidate_content_hash()
+        return value
+
+    def update(self, values: Mapping[Any, Any]) -> None:
+        """Update values and invalidate the owner's cached hash.
+
+        :param values: Key-value pairs applied to the dictionary.
+        :return: Nothing.
+        """
+        super().update(values)
+        self._owner.invalidate_content_hash()
+
+    def __ior__(self, values: Mapping[Any, Any]) -> "_BlockContentDict":
+        """Merge values in place and invalidate the owner's cached hash.
+
+        :param values: Key-value pairs merged into the dictionary.
+        :return: This updated dictionary.
+        """
+        super().__ior__(values)
+        self._owner.invalidate_content_hash()
+        return self
+
+    def __deepcopy__(self, memo: Dict[int, Any]) -> dict[Any, Any]:
+        """Copy values without retaining the source block as the new owner.
+
+        :param memo: Deep-copy identity map.
+        :return: Plain copied values, wrapped by the destination block assignment.
+        """
+        copied_values: dict[Any, Any] = copy.deepcopy(dict(self), memo)
+        return copied_values
+
+
+class _BlockContentEdit:
+    """Scope block mutations so structural hashing occurs once on exit."""
+
+    __slots__ = ("_block",)
+
+    def __init__(self, block: "Block") -> None:
+        """Create one edit scope for a block.
+
+        :param block: Block whose structural changes are batched.
+        :return: Nothing.
+        """
+        self._block: Block = block
+
+    def __enter__(self) -> "Block":
+        """Begin the batched block edit.
+
+        :return: Block accepting the scoped mutations.
+        """
+        self._block.begin_content_edit()
+        return self._block
+
+    def __exit__(self, exception_type: type[BaseException] | None,
+                 exception_value: BaseException | None,
+                 traceback: TracebackType | None) -> None:
+        """Finish the batched block edit even when its body raises.
+
+        :param exception_type: Exception class raised by the body, if any.
+        :param exception_value: Exception raised by the body, if any.
+        :param traceback: Traceback raised by the body, if any.
+        :return: Nothing.
+        """
+        self._block.end_content_edit()
 
 
 class Block:
@@ -958,6 +1249,7 @@ class Block:
         'vars_glob_name2uid',
         'state_vars',
         'state_eqs',
+        'state_limits',
         'algebraic_vars',
         'algebraic_eqs',
         'inequalities',
@@ -983,9 +1275,110 @@ class Block:
         'var_mapping',
         '_diagram',
         'dynamic_model_contract',
-        '_jmarti_fit_bundle',
-        '_jmarti_runtime_data',
+        '_content_hash',
+        '_content_hash_dirty',
+        '_content_edit_depth',
+        '_content_hash_parents',
+        '_content_hash_children',
     )
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        """Store block state while wrapping structural collections for invalidation.
+
+        :param name: Block attribute being assigned.
+        :param value: Value assigned to ``name``.
+        :return: Nothing.
+        """
+        list_field_names: tuple[str, ...] = (
+            "state_vars", "state_eqs", "algebraic_vars", "algebraic_eqs",
+            "inequalities", "diff_vars", "reformulated_vars", "differential_eqs",
+            "children", "in_vars", "out_vars", "procedural_logic", "connection_intents",
+        )
+        dict_field_names: tuple[str, ...] = (
+            "parameters", "init_values", "init_eqs", "diff_init_eqs", "discrete_eqs",
+            "post_init_seed_eqs", "external_mapping", "api_obj_mapping", "var_mapping",
+            "event_dict", "mode_dict", "boolean_guards", "state_limits",
+        )
+
+        # Wrapping at assignment covers both constructor inputs and later replacement.
+        if name in list_field_names and isinstance(value, list):
+            stored_value: Any = _BlockContentList(
+                value,
+                self,
+                is_children_collection=name == "children",
+            )
+        elif name in dict_field_names and isinstance(value, dict):
+            stored_value = _BlockContentDict(value, self)
+        else:
+            stored_value = value
+        object.__setattr__(self, name, stored_value)
+
+        # Assigning a structural collection replaces source-generation input.
+        if name in list_field_names or name in dict_field_names:
+            self.invalidate_content_hash()
+            if name == "children":
+                self.synchronize_content_hash_children()
+            else:
+                pass
+        else:
+            pass
+
+    def __getstate__(self) -> dict[str, Any]:
+        """Serialize plain block state without owner-bound collection wrappers.
+
+        :return: Slot state safe for multiprocessing pickle transport.
+        """
+        state: dict[str, Any] = dict()
+        slot_name: str
+        for slot_name in self.__slots__:
+            value: Any = object.__getattribute__(self, slot_name)
+            if isinstance(value, _BlockContentList):
+                state[slot_name] = list(value)
+            elif isinstance(value, _BlockContentDict):
+                state[slot_name] = dict(value)
+            elif slot_name == "_content_hash_parents" or slot_name == "_content_hash_children":
+                # Parent links are reconstructed from ``children`` after every
+                # block has been restored; serializing them creates stale cycles.
+                state[slot_name] = list()
+            else:
+                state[slot_name] = value
+        return state
+
+    def __setstate__(self, state: dict[str, Any]) -> None:
+        """Restore pickle state after preparing hash tracking and child links.
+
+        :param state: Plain state emitted by :meth:`__getstate__`.
+        :return: None.
+        """
+        # Prepare these fields first because assigning structural collections
+        # invokes the mutation hooks that maintain content-hash validity.
+        object.__setattr__(self, "_content_hash", None)
+        object.__setattr__(self, "_content_hash_dirty", True)
+        object.__setattr__(self, "_content_edit_depth", 0)
+        object.__setattr__(self, "_content_hash_parents", list())
+        object.__setattr__(self, "_content_hash_children", list())
+
+        lifecycle_slots: set[str] = set((
+            "_content_hash",
+            "_content_hash_dirty",
+            "_content_edit_depth",
+            "_content_hash_parents",
+            "_content_hash_children",
+        ))
+        slot_name: str
+        for slot_name in self.__slots__:
+            if slot_name in lifecycle_slots:
+                pass
+            else:
+                value: Any = state.get(slot_name, {} if slot_name == "state_limits" else None)
+                self.__setattr__(slot_name, value)
+
+        stored_hash: Any | None = state.get("_content_hash", None)
+        stored_hash_is_clean: bool = not bool(state.get("_content_hash_dirty", True))
+        if isinstance(stored_hash, str) and stored_hash_is_clean:
+            self.restore_content_hash(stored_hash)
+        else:
+            pass
 
     def __init__(self,
                  state_vars: List[Var] | None = None,
@@ -1015,12 +1408,14 @@ class Block:
                  is_decomposable: bool = True,
                  name: str = "",
                  uid: int | None = None,
-                 model_family_name: str = ""):
+                 model_family_name: str = "",
+                 state_limits: Dict[Var, Tuple[Expr, Expr, Expr]] | None = None):
         """
         This represents a group of equations or a group of blocks
 
         :param state_vars: Differential state variables solved by the block.
         :param state_eqs: Right-hand-side equations associated with ``state_vars``.
+        :param state_limits: State to unconstrained derivative, lower bound and upper bound.
         :param algebraic_vars: Non-differential variables solved by the block.
         :param algebraic_eqs: Residual equations associated with ``algebraic_vars``.
         :param inequalities: Inequality constraints enforced by the block.
@@ -1050,6 +1445,12 @@ class Block:
         :param model_family_name: Optional user-facing family shared by structurally equivalent root models.
         """
 
+        # ``None`` marks the fingerprint dirty until a compiler requests it.
+        self._content_hash: str | None = None
+        self._content_hash_dirty: bool = True
+        self._content_edit_depth: int = 0
+        self._content_hash_parents: list[Block] = list()
+        self._content_hash_children: list[Block] = list()
         self.name: str = name
         # This semantic label identifies a complete model family without
         # changing the names of the root block or any of its children. Empty
@@ -1064,9 +1465,10 @@ class Block:
 
         self.state_vars: List[Var] = list() if state_vars is None else state_vars
         self.state_eqs: List[Expr] = list() if state_eqs is None else state_eqs
+        self.state_limits: Dict[Var, Tuple[Expr, Expr, Expr]] = {} if state_limits is None else state_limits
 
         self.algebraic_vars: List[Var] = list() if algebraic_vars is None else algebraic_vars
-        self.algebraic_eqs: List[Expr | Comparison] = list() if algebraic_eqs is None else algebraic_eqs
+        self.algebraic_eqs: List[Expr] = list() if algebraic_eqs is None else algebraic_eqs
         self.inequalities: List[Expr | Comparison] = list() if inequalities is None else inequalities
 
         self.diff_vars: List[Var] = list() if diff_vars is None else diff_vars
@@ -1107,25 +1509,23 @@ class Block:
         self.event_dict: Dict[Var, Expr] = dict() if event_dict is None else event_dict
         self.mode_dict: Dict[Var, Expr | Const] = dict() if mode_dict is None else mode_dict
         self.boolean_guards: Dict[Var, Expr | Comparison] = dict() if boolean_guards is None else boolean_guards
-        self.procedural_logic: List["ProceduralLogicBase"] = (list()
-                                                              if procedural_logic is None
-                                                              else list(procedural_logic)
+        self.procedural_logic: List["ProceduralLogicBase"] = (
+            list()
+            if procedural_logic is None
+            else list(procedural_logic)
         )
         # Root-interface intents are current semantic connection states. They
         # are independent of the graphical wires that happen to be visible
         # under the current network topology.
-        self.connection_intents: List[DynamicConnectionIntent] = (list()
-                                                                  if connection_intents is None
-                                                                  else connection_intents)
+        self.connection_intents: List[DynamicConnectionIntent] = (
+            list()
+            if connection_intents is None
+            else connection_intents
+        )
 
         # Runtime identity belongs to the canonical block and stores only
         # scalar flags or UIDs into this block's symbolic variables.
         self.dynamic_model_contract: DynamicModelContract = DynamicModelContract()
-
-        # TODO: What is this J-marti stuff doing here?,
-        #  are we going to particularize this stuff in the block? sounds bad
-        self._jmarti_fit_bundle: JMartiFitBundle | None = None
-        self._jmarti_runtime_data: JMartiRuntimeData | None = None
 
         self._diagram: BlockDiagram = BlockDiagram()
 
@@ -1133,6 +1533,231 @@ class Block:
         # created. Boundary normalization remains necessary for legacy objects
         # whose dictionaries are assigned after construction or deserialized.
         normalize_event_parameter_initialization(block=self)
+
+    def invalidate_content_hash(self) -> None:
+        """Mark this block's local compilation fingerprint as stale.
+
+        :return: Nothing.
+        """
+        # Mutation-aware collections call this after changing compiler-relevant state.
+        # These two slots are plain bookkeeping, never wrapped collections, so they
+        # bypass Block.__setattr__: going through it would re-check every
+        # structural field name on each of the millions of edits a large import makes.
+        object.__setattr__(self, "_content_hash", None)
+        object.__setattr__(self, "_content_hash_dirty", True)
+        # Slot-based pickle restoration assigns structural collections before all
+        # hash-lifecycle slots exist. Mark the local hash dirty now, then defer
+        # parent propagation until the complete block state has been restored.
+        try:
+            content_edit_depth: int = self._content_edit_depth
+        except AttributeError:
+            return
+
+        if content_edit_depth == 0:
+            self._notify_content_hash_parents()
+        else:
+            pass
+
+    def begin_content_edit(self) -> None:
+        """Begin a nested batch of structural block changes.
+
+        :return: Nothing.
+        """
+        # The outermost scope defers parent invalidation until every local edit is complete.
+        self._content_edit_depth += 1
+
+    def end_content_edit(self) -> None:
+        """Finish a structural edit batch and compute its fingerprint once.
+
+        :return: Nothing.
+        """
+        if self._content_edit_depth > 0:
+            self._content_edit_depth -= 1
+            if self._content_edit_depth == 0 and self._content_hash_dirty:
+                # The final stable state, not every intermediate mutation, receives a hash.
+                self.content_hash
+                self._notify_content_hash_parents()
+            else:
+                pass
+        else:
+            pass
+
+    def content_edit(self) -> _BlockContentEdit:
+        """Create a context manager that batches structural hash updates.
+
+        :return: Context manager for one scoped block edit.
+        """
+        return _BlockContentEdit(self)
+
+    def restore_content_hash(self, content_hash: str) -> None:
+        """Restore a persisted version-two content fingerprint without recomputing it.
+
+        :param content_hash: Persisted SHA-256 digest generated by this block version.
+        :return: Nothing.
+        """
+        hash_is_valid: bool = len(content_hash) == 64 and all(
+            character in "0123456789abcdef" for character in content_hash
+        )
+        if hash_is_valid:
+            self._content_hash = content_hash
+            self._content_hash_dirty = False
+        else:
+            pass
+
+    def _notify_content_hash_parents(self) -> None:
+        """Mark every direct parent dirty after this block's final edit state.
+
+        :return: Nothing.
+        """
+        parent: Block
+        for parent in self._content_hash_parents:
+            parent.invalidate_content_hash()
+
+    def _add_content_hash_parent(self, parent: "Block") -> None:
+        """Register one parent whose fingerprint includes this child.
+
+        :param parent: Block containing this block in its child collection.
+        :return: Nothing.
+        """
+        known_parent: Block
+        parent_is_known: bool = False
+        for known_parent in self._content_hash_parents:
+            if known_parent is parent:
+                parent_is_known = True
+            else:
+                pass
+        if parent_is_known:
+            pass
+        else:
+            self._content_hash_parents.append(parent)
+
+    def _remove_content_hash_parent(self, parent: "Block") -> None:
+        """Remove one parent no longer containing this block.
+
+        :param parent: Block no longer containing this block.
+        :return: Nothing.
+        """
+        retained_parents: list[Block] = list()
+        known_parent: Block
+        for known_parent in self._content_hash_parents:
+            if known_parent is parent:
+                pass
+            else:
+                retained_parents.append(known_parent)
+        self._content_hash_parents = retained_parents
+
+    def synchronize_content_hash_children(self) -> None:
+        """Synchronize child-to-parent links after the child collection changes.
+
+        :return: Nothing.
+        """
+        previous_child: Block
+        for previous_child in self._content_hash_children:
+            previous_child._remove_content_hash_parent(self)
+
+        current_children: list[Block] = list(self.children)
+        current_child: Block
+        for current_child in current_children:
+            current_child._add_content_hash_parent(self)
+        self._content_hash_children = current_children
+
+    @property
+    def content_hash(self) -> str:
+        """Return the cached deterministic fingerprint of local compilation content.
+
+        :return: SHA-256 digest for local variables, equations, and parameter declarations.
+        """
+        cached_hash: str | None = self._content_hash
+        if cached_hash is not None and not self._content_hash_dirty:
+            return cached_hash
+
+        # Group labels preserve the role and order used by source generation.
+        digest: Any = hashlib.sha256()
+        variable_groups: tuple[tuple[str, list[Var]], ...] = (
+            ("state_vars", self.state_vars),
+            ("algebraic_vars", self.algebraic_vars),
+            ("diff_vars", self.diff_vars),
+            ("reformulated_vars", self.reformulated_vars),
+            ("in_vars", self.in_vars),
+            ("out_vars", self.out_vars),
+        )
+        group_name: str
+        variables: list[Var]
+        for group_name, variables in variable_groups:
+            digest.update(group_name.encode())
+            variable: Var
+            for variable in variables:
+                digest.update(structural_hash(variable).encode())
+
+        equation_groups: tuple[tuple[str, list[Expr]], ...] = (
+            ("state_eqs", self.state_eqs),
+            ("algebraic_eqs", self.algebraic_eqs),
+            ("differential_eqs", self.differential_eqs),
+        )
+        equations: list[Expr]
+        for group_name, equations in equation_groups:
+            digest.update(group_name.encode())
+            equation: Expr
+            for equation in equations:
+                digest.update(structural_hash(equation).encode())
+
+        limited_state: Var
+        limit_parts: Tuple[Expr, Expr, Expr]
+        limit_part: Expr
+        for limited_state, limit_parts in self.state_limits.items():
+            digest.update(structural_hash(limited_state).encode())
+            for limit_part in limit_parts:
+                digest.update(structural_hash(limit_part).encode())
+
+        # Child fingerprints make a dynamic-model root change whenever a nested block changes.
+        child: Block
+        for child in self.children:
+            digest.update(child.content_hash.encode())
+
+        # Declarative equation maps can produce separate initialization and event kernels.
+        mapping_groups: tuple[tuple[str, Mapping[Any, Any]], ...] = (
+            ("init_values", self.init_values),
+            ("init_eqs", self.init_eqs),
+            ("diff_init_eqs", self.diff_init_eqs),
+            ("discrete_eqs", self.discrete_eqs),
+            ("post_init_seed_eqs", self.post_init_seed_eqs),
+            ("event_dict", self.event_dict),
+            ("mode_dict", self.mode_dict),
+        )
+        mapping: Mapping[Any, Any]
+        for group_name, mapping in mapping_groups:
+            digest.update(group_name.encode())
+            mapping_pairs: list[tuple[str, str]] = list()
+            mapping_key: Any
+            mapping_value: Any
+            for mapping_key, mapping_value in mapping.items():
+                mapping_pairs.append((
+                    structural_hash(mapping_key),
+                    structural_hash(mapping_value),
+                ))
+            mapping_pairs.sort()
+            key_hash: str
+            value_hash: str
+            for key_hash, value_hash in mapping_pairs:
+                digest.update(key_hash.encode())
+                digest.update(value_hash.encode())
+
+        # Parameter values are runtime inputs; their declarations affect source,
+        # while their changing constants must retain the same compiled-source key.
+        digest.update("parameters".encode())
+        parameter_hashes: list[str] = list()
+        parameter: Var
+        for parameter in self.parameters:
+            parameter_hashes.append(structural_hash(parameter))
+        parameter_hashes.sort()
+        parameter_hash: str
+        for parameter_hash in parameter_hashes:
+            digest.update(parameter_hash.encode())
+
+        computed_hash: str = digest.hexdigest()
+        self._content_hash = computed_hash
+        self._content_hash_dirty = False
+        return computed_hash
 
     @property
     def diagram(self) -> BlockDiagram:
@@ -1223,40 +1848,6 @@ class Block:
             stored_config = dict(config)
         self.dynamic_model_contract.modal_template_config = stored_config
 
-    @property
-    def jmarti_fit_bundle(self) -> JMartiFitBundle | None:
-        """Return the optional JMARTI fit bundle attached to this block.
-
-        :return: Attached fit bundle or ``None``.
-        """
-        return self._jmarti_fit_bundle
-
-    @jmarti_fit_bundle.setter
-    def jmarti_fit_bundle(self, fit_bundle: JMartiFitBundle | None) -> None:
-        """Store the optional JMARTI fit bundle.
-
-        :param fit_bundle: Fit bundle, or ``None`` to clear it.
-        :return: None.
-        """
-        self._jmarti_fit_bundle = fit_bundle
-
-    @property
-    def jmarti_runtime_data(self) -> JMartiRuntimeData | None:
-        """Return optional JMARTI runtime data attached to this block.
-
-        :return: Attached runtime data or ``None``.
-        """
-        return self._jmarti_runtime_data
-
-    @jmarti_runtime_data.setter
-    def jmarti_runtime_data(self, runtime_data: JMartiRuntimeData | None) -> None:
-        """Store optional JMARTI runtime data.
-
-        :param runtime_data: Runtime data, or ``None`` to clear it.
-        :return: None.
-        """
-        self._jmarti_runtime_data = runtime_data
-
     def to_dict(self) -> Dict[str, Any]:
         """
         Get dictionary representation of this block
@@ -1272,56 +1863,61 @@ class Block:
             "name": self.name,
             "model_family_name": self.model_family_name,
             "uid": self.uid,
+            "content_hash_version": 2,
+            "content_hash": self.content_hash,
 
-            "state_vars": [_expr_to_dict(v) for v in self.state_vars],
-            "algebraic_vars": [_expr_to_dict(v) for v in self.algebraic_vars],
-            "diff_vars": [_expr_to_dict(v) for v in self.diff_vars],
-            "reformulated_vars": [_expr_to_dict(v) for v in self.reformulated_vars],
+            "state_vars": [expr_to_dict(v) for v in self.state_vars],
+            "algebraic_vars": [expr_to_dict(v) for v in self.algebraic_vars],
+            "diff_vars": [expr_to_dict(v) for v in self.diff_vars],
+            "reformulated_vars": [expr_to_dict(v) for v in self.reformulated_vars],
 
-            "in_vars": [_expr_to_dict(v) for v in self.in_vars],
-            "out_vars": [_expr_to_dict(v) for v in self.out_vars],
+            "in_vars": [expr_to_dict(v) for v in self.in_vars],
+            "out_vars": [expr_to_dict(v) for v in self.out_vars],
 
-            "state_eqs": [_expr_to_dict(e) for e in self.state_eqs],
-            "algebraic_eqs": [_expr_to_dict(e) for e in self.algebraic_eqs],
-            "inequalities": [_expr_to_dict(e) for e in self.inequalities],
-            "differential_eqs": [_expr_to_dict(e) for e in self.differential_eqs],
+            "state_eqs": [expr_to_dict(e) for e in self.state_eqs],
+            "state_limits": [{"state": expr_to_dict(state),
+                              "expressions": [expr_to_dict(part) for part in parts]}
+                             for state, parts in self.state_limits.items()],
+            "algebraic_eqs": [expr_to_dict(e) for e in self.algebraic_eqs],
+            "inequalities": [expr_to_dict(e) for e in self.inequalities],
+            "differential_eqs": [expr_to_dict(e) for e in self.differential_eqs],
 
             "init_eqs": {
                 k.uid: {
-                    "key": _expr_to_dict(k),
-                    "value": _expr_to_dict(v),
+                    "key": expr_to_dict(k),
+                    "value": expr_to_dict(v),
                 }
                 for k, v in self.init_eqs.items()
             },
 
             "diff_init_eqs": {
                 k.uid: {
-                    "key": _expr_to_dict(k),
-                    "value": _expr_to_dict(v),
+                    "key": expr_to_dict(k),
+                    "value": expr_to_dict(v),
                 }
                 for k, v in self.diff_init_eqs.items()
             },
 
             "event_dict": {
                 k.uid: {
-                    "key": _expr_to_dict(k),
-                    "value": _expr_to_dict(v),
+                    "key": expr_to_dict(k),
+                    "value": expr_to_dict(v),
                 }
                 for k, v in self.event_dict.items()
             },
 
             "mode_dict": {
                 k.uid: {
-                    "key": _expr_to_dict(k),
-                    "value": _expr_to_dict(v),
+                    "key": expr_to_dict(k),
+                    "value": expr_to_dict(v),
                 }
                 for k, v in self.mode_dict.items()
             },
 
             "boolean_guards": {
                 k.uid: {
-                    "key": _expr_to_dict(k),
-                    "value": _expr_to_dict(v),
+                    "key": expr_to_dict(k),
+                    "value": expr_to_dict(v),
                 }
                 for k, v in self.boolean_guards.items()
             },
@@ -1332,42 +1928,42 @@ class Block:
 
             "parameters": {
                 k.uid: {
-                    "key": _expr_to_dict(k),
-                    "value": _expr_to_dict(v),
+                    "key": expr_to_dict(k),
+                    "value": expr_to_dict(v),
                 }
                 for k, v in self.parameters.items()
             },
 
             "init_values": {
                 k.uid: {
-                    "key": _expr_to_dict(k),
-                    "value": _expr_to_dict(v),
+                    "key": expr_to_dict(k),
+                    "value": expr_to_dict(v),
                 }
                 for k, v in self.init_values.items()
             },
 
             "external_mapping": {
-                k.value: _expr_to_dict(v) if v is not None else None
+                k.value: expr_to_dict(v) if v is not None else None
                 for k, v in self.external_mapping.items()
             },
 
             "api_obj_mapping": {
-                k.value: _expr_to_dict(v) if v is not None else None
+                k.value: expr_to_dict(v) if v is not None else None
                 for k, v in self.api_obj_mapping.items()
             },
 
             "discrete_eqs": {
                 k.uid: {
-                    "key": _expr_to_dict(k),
-                    "value": _expr_to_dict(v),
+                    "key": expr_to_dict(k),
+                    "value": expr_to_dict(v),
                 }
                 for k, v in self.discrete_eqs.items()
             },
 
             "post_init_seed_eqs": {
                 k.uid: {
-                    "key": _expr_to_dict(k),
-                    "value": _expr_to_dict(v),
+                    "key": expr_to_dict(k),
+                    "value": expr_to_dict(v),
                 }
                 for k, v in self.post_init_seed_eqs.items()
             },
@@ -1393,33 +1989,6 @@ class Block:
         """
         return list(entry.to_data() for entry in self.procedural_logic)
 
-    @staticmethod
-    def reconstruct_procedural_logic_entries(
-            data: List[ProceduralLogicData],
-            procedural_logic_codec: "ProceduralLogicCodec" | None,
-    ) -> List["ProceduralLogicBase"]:
-        """
-        Reconstruct typed block-attached procedural logic.
-
-        :param data: Persisted declarative logic-entry collection.
-        :param procedural_logic_codec: Explicit codec that reconstructs the
-            validated declarative entries.
-        :return: Reconstructed procedural logic entries in persisted order.
-        """
-        if len(data) == 0:
-            return list()
-        else:
-            pass
-
-        if procedural_logic_codec is None:
-            raise ValueError(
-                "Procedural logic data requires an explicit reconstruction codec"
-            )
-        else:
-            pass
-
-        return list(procedural_logic_codec.parse_entries(data))
-
     def __deepcopy__(self, memo: Dict[int, Any]) -> "Block":
         """
         Copy the block preserving shared symbolic references inside the block graph.
@@ -1432,6 +2001,13 @@ class Block:
         else:
             result: Block = Block.__new__(Block)
             memo[id(self)] = result
+            # ``__new__`` bypasses ``__init__``; prepare hash tracking before
+            # assigning the mutation-aware collections copied below.
+            object.__setattr__(result, "_content_hash", None)
+            object.__setattr__(result, "_content_hash_dirty", True)
+            object.__setattr__(result, "_content_edit_depth", 0)
+            object.__setattr__(result, "_content_hash_parents", list())
+            object.__setattr__(result, "_content_hash_children", list())
 
             result.name = copy.deepcopy(self.name, memo)
             result.model_family_name = copy.deepcopy(self.model_family_name, memo)
@@ -1441,6 +2017,7 @@ class Block:
             result.vars_glob_name2uid = copy.deepcopy(self.vars_glob_name2uid, memo)
             result.state_vars = copy.deepcopy(self.state_vars, memo)
             result.state_eqs = copy.deepcopy(self.state_eqs, memo)
+            result.state_limits = copy.deepcopy(self.state_limits, memo)
             result.algebraic_vars = copy.deepcopy(self.algebraic_vars, memo)
             result.algebraic_eqs = copy.deepcopy(self.algebraic_eqs, memo)
             result.inequalities = copy.deepcopy(self.inequalities, memo)
@@ -1465,8 +2042,6 @@ class Block:
             result.procedural_logic = copy.deepcopy(self.procedural_logic, memo)
             result.connection_intents = copy.deepcopy(self.connection_intents, memo)
             result.dynamic_model_contract = copy.deepcopy(self.dynamic_model_contract, memo)
-            result._jmarti_fit_bundle = copy.deepcopy(self._jmarti_fit_bundle, memo)
-            result._jmarti_runtime_data = None
             result._diagram = copy.deepcopy(self._diagram, memo)
 
             return result
@@ -1679,6 +2254,7 @@ class Block:
         self.inequalities.extend(block.inequalities)
         self.state_vars.extend(block.state_vars)
         self.state_eqs.extend(block.state_eqs)
+        self.state_limits.update(block.state_limits)
         self.diff_vars.extend(block.diff_vars)
         self.reformulated_vars.extend(block.reformulated_vars)
         self.external_mapping.update(block.external_mapping)
@@ -1717,6 +2293,7 @@ class Block:
             mdl_placeholder.inequalities.extend(b.inequalities)
             mdl_placeholder.state_vars.extend(b.state_vars)
             mdl_placeholder.state_eqs.extend(b.state_eqs)
+            mdl_placeholder.state_limits.update(b.state_limits)
             mdl_placeholder.diff_vars.extend(b.diff_vars)
             mdl_placeholder.differential_eqs.extend(b.differential_eqs)
             mdl_placeholder.reformulated_vars.extend(b.reformulated_vars)
@@ -1753,6 +2330,7 @@ class Block:
         self.inequalities = mdl_placeholder.inequalities
         self.state_vars = mdl_placeholder.state_vars
         self.state_eqs = mdl_placeholder.state_eqs
+        self.state_limits = mdl_placeholder.state_limits
         self.diff_vars = mdl_placeholder.diff_vars
         self.differential_eqs = mdl_placeholder.differential_eqs
         self.event_dict = mdl_placeholder.event_dict
@@ -1855,6 +2433,8 @@ class Block:
         for i, eq in enumerate(self.state_eqs):
             new_equ = eq.subs({old: new})
             self.state_eqs[i] = new_equ
+        self.state_limits = {new if state is old else state: tuple(part.subs({old: new}) for part in parts)
+                             for state, parts in self.state_limits.items()}
         for i, eq in enumerate(self.differential_eqs):
             new_equ = eq.subs({old: new})
             self.differential_eqs[i] = new_equ
@@ -1919,10 +2499,11 @@ class Block:
                 pass
 
         if self.procedural_logic:
-            procedural_var_mapping: Dict[Expr | str, Expr] = dict((
-                (old, new),
-                (old.name, new),
-            ))
+            # Identity only: models built from graphical macros hold many
+            # variables with the same port name, so a name key would rewire
+            # procedural logic that reads an unrelated namesake. Stored output
+            # names still follow the Var pair (old.name -> new.name).
+            procedural_var_mapping: Dict[Expr | str, Expr] = dict(((old, new),))
             self.procedural_logic = list(
                 entry.remap(procedural_var_mapping)
                 for entry in self.procedural_logic
@@ -1996,56 +2577,66 @@ class Block:
         eq: Expr | Comparison
         var: Var
         expr: Expr
+        comp: Expr | Comparison
         new_var: Var | None
         var_pf_ref: VarPowerFlowReferenceType
         mdl_var: Var | None
 
+        # Identity only, as in update_equations: a name key would also rewire
+        # unrelated namesakes read by procedural logic.
+        substitutions: Dict[Expr | str, Expr] = dict()
+        for old_var, new_var in var_mapping.items():
+            substitutions[old_var] = new_var
+
         for old_var, replacement_var in var_mapping.items():
+            # Keep procedural expressions under the same identity-based
+            # substitution rules as the ordinary symbolic equations.
             procedural_var_mapping[old_var] = replacement_var
-            procedural_var_mapping[old_var.name] = replacement_var
 
         for i, eq in enumerate(self.algebraic_eqs):
-            self.algebraic_eqs[i] = eq.subs(var_mapping)
+            self.algebraic_eqs[i] = eq.subs(substitutions)
 
         for i, eq in enumerate(self.inequalities):
-            self.inequalities[i] = eq.subs(var_mapping)
+            self.inequalities[i] = eq.subs(substitutions)
 
         for i, eq in enumerate(self.state_eqs):
-            self.state_eqs[i] = eq.subs(var_mapping)
+            self.state_eqs[i] = eq.subs(substitutions)
 
+        self.state_limits = {var_mapping.get(state, state): tuple(part.subs(substitutions) for part in parts)
+                             for state, parts in self.state_limits.items()}
         for i, eq in enumerate(self.differential_eqs):
-            self.differential_eqs[i] = eq.subs(var_mapping)
+            self.differential_eqs[i] = eq.subs(substitutions)
 
         for var, expr in self.init_eqs.items():
             new_var = uid_mapping.get(var.uid, None)
-            init_eqs_new[var if new_var is None else new_var] = expr.subs(var_mapping)
+            init_eqs_new[var if new_var is None else new_var] = expr.subs(substitutions)
         self.init_eqs = init_eqs_new
 
         for var, expr in self.diff_init_eqs.items():
             new_var = uid_mapping.get(var.uid, None)
-            diff_init_eqs_new[var if new_var is None else new_var] = expr.subs(var_mapping)
+            diff_init_eqs_new[var if new_var is None else new_var] = expr.subs(substitutions)
         self.diff_init_eqs = diff_init_eqs_new
 
         for var, expr in self.post_init_seed_eqs.items():
             new_var = uid_mapping.get(var.uid, None)
             post_init_seed_eqs_new[
                 var if new_var is None else new_var
-            ] = expr.subs(var_mapping)
+            ] = expr.subs(substitutions)
         self.post_init_seed_eqs = post_init_seed_eqs_new
 
         for var, expr in self.event_dict.items():
             new_var = uid_mapping.get(var.uid, None)
-            event_dict_new[var if new_var is None else new_var] = expr.subs(var_mapping)
+            event_dict_new[var if new_var is None else new_var] = expr.subs(substitutions)
         self.event_dict = event_dict_new
 
         for var, expr in self.mode_dict.items():
             new_var = uid_mapping.get(var.uid, None)
-            mode_dict_new[var if new_var is None else new_var] = expr.subs(var_mapping)
+            mode_dict_new[var if new_var is None else new_var] = expr.subs(substitutions)
         self.mode_dict = mode_dict_new
 
-        for var, expr in self.boolean_guards.items():
+        for var, comp in self.boolean_guards.items():
             new_var = uid_mapping.get(var.uid, None)
-            boolean_guards_new[var if new_var is None else new_var] = expr.subs(var_mapping)
+            boolean_guards_new[var if new_var is None else new_var] = comp.subs(substitutions)
         self.boolean_guards = boolean_guards_new
 
         for var_pf_ref, mdl_var in self.external_mapping.items():
@@ -2370,7 +2961,7 @@ def _get_pair_index(i: int, j: int, n: int) -> int:
 class _BlockClassificationData:
     """Prepare a read-only flat model view once per classification invocation."""
 
-    __slots__ = ("_equations", "_attributes", "_equation_key", "_alignment_data")
+    __slots__ = ("_equations", "_sections", "_attributes", "_equation_key")
 
     def __init__(self, block: Block) -> None:
         """Collect the same equations and variable roles as copy/unify did.
@@ -2395,12 +2986,15 @@ class _BlockClassificationData:
         # unify_blocks retained the root inputs rather than collecting child inputs.
         flat.in_vars = block.in_vars
         self._equations: List[Expr] = flat.get_all_equations_list()
+        # The vectorized problems place member rows per section in this same pre-order.
+        self._sections: Tuple[List[Expr], List[Expr], List[Expr]] = (
+            flat.state_eqs, flat.algebraic_eqs, flat.differential_eqs,
+        )
         self._attributes: Dict[int, str] = _get_var_attribute_mapping(flat)
         equation: Expr
         self._equation_key: Tuple[str, ...] = tuple(sorted(
             structural_hash(equation) for equation in self._equations
         ))
-        self._alignment_data: VariableAlignmentData | None = None
 
     def get_equation_key(self) -> Tuple[str, ...]:
         """Expose the exact sorted-hash key used by equivalent_systems.
@@ -2410,23 +3004,26 @@ class _BlockClassificationData:
         return self._equation_key
 
     def align_with(self, other: "_BlockClassificationData") -> Dict[int, int]:
-        """Match same-key models while preserving the existing attribute checks.
+        """Match same-key models equation by equation, preserving the existing attribute checks.
+
+        Representative equation k must be candidate equation k in every section, because the
+        vectorized problems scatter representative row k to member row k. A mapping that leaves
+        a variable of either model unpaired is rejected, so the candidate forms its own class.
 
         :param other: Candidate model prepared for the same classification run.
         :return: Accepted variable mapping, or an empty lookup on rejection.
         """
-        # Signatures are only needed when an equation-compatible pair is encountered.
-        if self._alignment_data is None:
-            self._alignment_data = VariableAlignmentData(self._equations)
+        alignment: Dict[int, int]
+        candidate_vars: Set[int]
+        alignment, candidate_vars = align_variables_by_position(self._sections, other._sections)
+        # A class must be exact: the per-variable equivalence lists need every variable of both models paired.
+        # The walk visits every variable of both models, so the pairs are complete; one-to-one pairing remains.
+        # A model that reuses one variable where its peers read two (e.g. a reference machine whose frame is its
+        # own speed) pairs more representative than candidate variables and stays apart.
+        if len(alignment) == 0 or len(alignment) != len(candidate_vars):
+            return dict()
         else:
             pass
-        if other._alignment_data is None:
-            other._alignment_data = VariableAlignmentData(other._equations)
-        else:
-            pass
-        alignment: Dict[int, int] = align_variables(
-            self._equations, other._equations, self._alignment_data, other._alignment_data,
-        )
         source_uid: int
         target_uid: int
         for source_uid, target_uid in alignment.items():
@@ -2437,88 +3034,7 @@ class _BlockClassificationData:
         return alignment
 
 
-def _compare_n_blocks_structurally_by_class(blocks: List[Block]):
-    """
-    Compare n blocks structurally and group equivalent blocks by their uid.
-
-    Two blocks are considered structurally equivalent if:
-    1. Their unified equation systems are equivalent
-    2. Variables can be aligned between them
-    3. Corresponding variables are located in corresponding attributes
-
-    :param blocks: List of n blocks to compare
-    :param by_class: Keep variable alignments under their representative block UID.
-        This is required when distinct groups share an external variable UID.
-    :return: Tuple of:
-        - Dict with new uid (uuid.uuid4().int) as keys and lists of equivalent block uids as values
-        - Dict with variable uid as keys and lists of equivalent variable uids as values,
-          or a dict of those mappings keyed by representative UID when by_class is true
-    """
-    if len(blocks) == 0:
-        return {}, {}
-
-    if len(blocks) == 1:
-        return {blocks[0].uid: []}, {}
-
-    n = len(blocks)
-    equivalence_classes = []
-    equivalence_alignments = []
-    processed = [False] * n
-
-    for i in range(n):
-        if not processed[i]:
-            current_group = [blocks[i].uid]
-            processed[i] = True
-            current_alignments = {}
-
-            for j in range(i + 1, n):
-                if not processed[j]:
-
-                    block_i_copy = blocks[i].copy()
-                    block_i_copy.unify_blocks()
-                    block_j_copy = blocks[j].copy()
-                    block_j_copy.unify_blocks()
-
-                    block_i_eqs = block_i_copy.get_all_equations_list()
-                    block_j_eqs = block_j_copy.get_all_equations_list()
-
-                    if equivalent_systems(block_i_eqs, block_j_eqs):
-
-                        variables_alignment = align_variables(block_i_eqs, block_j_eqs)
-                        if variables_alignment:
-
-                            variables_mappings = [variables_alignment]
-                            if variables_in_corresponding_attributes([block_i_copy, block_j_copy], variables_mappings):
-                                current_group.append(blocks[j].uid)
-                                processed[j] = True
-                                current_alignments[j] = variables_alignment
-
-            equivalence_classes.append(current_group)
-            equivalence_alignments.append((i, current_alignments))
-
-    model_result = {}
-    for eq_class in equivalence_classes:
-        model_result[eq_class[0]] = eq_class[1:]
-
-    var_result = {}
-    var_result_by_class = {}
-    for ref_idx, alignments in equivalence_alignments:
-        if not alignments:
-            continue
-        first_alignment = next(iter(alignments.values()))
-        class_vars = {}
-        for ref_var_uid in first_alignment:
-            equivalent_uids = []
-            for alignment in alignments.values():
-                equivalent_uids.append(alignment[ref_var_uid])
-            var_result[ref_var_uid] = equivalent_uids
-            class_vars[ref_var_uid] = equivalent_uids
-        var_result_by_class[blocks[ref_idx].uid] = class_vars
-
-    return model_result, var_result_by_class
-
-
-def compare_n_blocks_structurally(blocks: List[Block], *, by_class: bool = False):
+def compare_n_blocks_structurally(blocks: List[Block], by_class: bool = False):
     """
     Classify models using read-only snapshots local to this invocation.
 
@@ -2528,12 +3044,12 @@ def compare_n_blocks_structurally(blocks: List[Block], *, by_class: bool = False
     3. Corresponding variables are located in corresponding attributes
 
     :param blocks: Ordered model roots; the first accepted root remains representative.
+    :param by_class: Keep variable alignments under their representative block UID.
+        This is required when distinct groups share an external variable UID.
     :return: Representative block UIDs mapped to equivalent block UIDs, followed
-        by representative variable UIDs mapped to equivalent variable UIDs.
+        by representative variable UIDs mapped to equivalent variable UIDs
+        (keyed by representative block UID when by_class is true).
     """
-    if by_class:
-        return _compare_n_blocks_structurally_by_class(blocks)
-
     model_result: Dict[int, List[int]] = dict()
     var_result: Dict[int, List[int]] = dict()
     var_result_by_class: Dict[int, Dict[int, List[int]]] = dict()
@@ -2802,6 +3318,7 @@ def flatten_block(block: Block) -> Block:
     for current_block in block.get_all_blocks():
         flat_block.state_vars.extend(current_block.state_vars)
         flat_block.state_eqs.extend(current_block.state_eqs)
+        flat_block.state_limits.update(current_block.state_limits)
         flat_block.algebraic_vars.extend(current_block.algebraic_vars)
         flat_block.algebraic_eqs.extend(current_block.algebraic_eqs)
         flat_block.inequalities.extend(current_block.inequalities)
@@ -2835,4 +3352,3 @@ def flatten_block(block: Block) -> Block:
         for variable in flat_block.algebraic_vars + flat_block.state_vars + flat_block.diff_vars
     }
     return flat_block
-

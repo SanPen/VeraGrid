@@ -1,0 +1,850 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dgs.parser.graphical.dgs_graphical_routing &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dgs.parser.graphical.dgs_graphical_routing</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.dgs.parser.graphical.dgs_graphical_routing</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Resolve graphical routing tags into exact DGS producer ports.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.base.dgselement</span><span class="w"> </span><span class="kn">import</span> <span class="n">DGSElement</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.controls.blkdef</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlkDef</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.controls.blkdiv</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlkDiv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.controls.blkfrom</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlkFrom</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.controls.blkgoto</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlkGoto</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.controls.blkmul</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlkMul</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.controls.blkref</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlkRef</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.controls.blksig</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlkSig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.controls.blksum</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlkSum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.graphics.intgrf</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntGrf</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.graphics.intgrfgroup</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntGrfgroup</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.graphics.intgrfnet</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntGrfnet</span>
+
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ast</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.dgs_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">DgsCircuit</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">pass</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.parser.graphical.dgs_graphical_interfaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">blk_sum_slot_mode</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_routed_signal_name</span><span class="p">(</span><span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Signal name of a cable label without PowerFactory&#39;s duplicate-name suffix.</span>
+
+<span class="sd">    PowerFactory names a second line carrying ``Vt_filt`` as ``Vt_filt(1)``.</span>
+
+<span class="sd">    :param label: Exported cable name.</span>
+<span class="sd">    :return: Signal name.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;\(\d+\)$&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+
+
+<div class="viewcode-block" id="build_graphical_node_scopes">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.graphical.html#VeraGridEngine.IO.dgs.parser.graphical.dgs_graphical_routing.build_graphical_node_scopes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_graphical_node_scopes</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">DgsCircuit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read diagram ownership through graphics and their parent containers.</span>
+
+<span class="sd">    :param circuit: Parsed source including optional IntGrf/IntGrfnet sections.</span>
+<span class="sd">    :return: Data-object FIDs mapped to their explicitly exported diagram scopes.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">parents</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">diagram_scopes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">group</span><span class="p">:</span> <span class="n">IntGrfgroup</span>
+    <span class="n">graphic</span><span class="p">:</span> <span class="n">IntGrf</span>
+    <span class="n">diagram</span><span class="p">:</span> <span class="n">IntGrfnet</span>
+    <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">intgrfgroups</span><span class="p">:</span>
+        <span class="n">parents</span><span class="p">[</span><span class="n">group</span><span class="o">.</span><span class="n">ID</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">fold_id</span> <span class="ow">or</span> <span class="s1">&#39;&#39;</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">graphic</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">intgrfs</span><span class="p">:</span>
+        <span class="n">parents</span><span class="p">[</span><span class="n">graphic</span><span class="o">.</span><span class="n">ID</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">graphic</span><span class="o">.</span><span class="n">fold_id</span> <span class="ow">or</span> <span class="s1">&#39;&#39;</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">diagram</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">intgrfnets</span><span class="p">:</span>
+        <span class="n">parents</span><span class="p">[</span><span class="n">diagram</span><span class="o">.</span><span class="n">ID</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">diagram</span><span class="o">.</span><span class="n">fold_id</span> <span class="ow">or</span> <span class="s1">&#39;&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">diagram</span><span class="o">.</span><span class="n">pDataFolder</span><span class="p">:</span>
+            <span class="n">diagram_scopes</span><span class="p">[</span><span class="n">diagram</span><span class="o">.</span><span class="n">ID</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">diagram</span><span class="o">.</span><span class="n">pDataFolder</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">result</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="c1"># Native exports provide lexical ownership even when diagrams are absent.</span>
+    <span class="n">definitions</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">definition</span><span class="o">.</span><span class="n">ID</span> <span class="k">for</span> <span class="n">definition</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">blkdefs</span><span class="p">)</span>
+    <span class="n">element</span><span class="p">:</span> <span class="n">DGSElement</span>
+    <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">get_all_elements_iter</span><span class="p">():</span>
+        <span class="c1"># A definition&#39;s folder locates its declaration, not its internal graph.</span>
+        <span class="k">if</span> <span class="n">element</span><span class="o">.</span><span class="n">element_type</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;Blk&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">BlkDef</span><span class="p">):</span>
+            <span class="n">owner</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">fold_id</span> <span class="ow">or</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">owner</span> <span class="ow">in</span> <span class="n">definitions</span><span class="p">:</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">owner</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">for</span> <span class="n">graphic</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">intgrfs</span><span class="p">:</span>
+        <span class="n">container</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">graphic</span><span class="o">.</span><span class="n">fold_id</span> <span class="ow">or</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">)</span>
+        <span class="n">visited</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">while</span> <span class="n">container</span> <span class="ow">and</span> <span class="n">container</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">diagram_scopes</span> <span class="ow">and</span> <span class="n">container</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">visited</span><span class="p">:</span>
+            <span class="n">visited</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">container</span><span class="p">)</span>
+            <span class="n">container</span> <span class="o">=</span> <span class="n">parents</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">container</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">)</span>
+        <span class="n">scope</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">diagram_scopes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">container</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">scope</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">graphic</span><span class="o">.</span><span class="n">pDataObj</span><span class="p">:</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">graphic</span><span class="o">.</span><span class="n">pDataObj</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">),</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scope</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_reference_parameter_dependencies</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read free symbols from exported parameter bindings without executing DSL.</span>
+
+<span class="sd">    :param values: Literal or symbolic BlkRef parameter bindings.</span>
+<span class="sd">    :return: Free parameter names, or None for an unsupported binding expression.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">dependencies</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">expression</span><span class="p">:</span> <span class="n">ast</span><span class="o">.</span><span class="n">Expression</span> <span class="o">=</span> <span class="n">ast</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;eval&#39;</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">SyntaxError</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">None</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># Function identifiers are not parent parameters. Dotted source</span>
+                <span class="c1"># references lack a local namespace contract and remain unowned.</span>
+                <span class="n">function_nodes</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+                <span class="n">node</span><span class="p">:</span> <span class="n">ast</span><span class="o">.</span><span class="n">AST</span>
+                <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">ast</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">expression</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Attribute</span><span class="p">):</span>
+                        <span class="k">return</span> <span class="kc">None</span>
+                    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Call</span><span class="p">):</span>
+                        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">func</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Name</span><span class="p">):</span>
+                            <span class="n">function_nodes</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">func</span><span class="p">))</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">return</span> <span class="kc">None</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">ast</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">expression</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Name</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">id</span><span class="p">(</span><span class="n">node</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">function_nodes</span><span class="p">:</span>
+                        <span class="n">dependencies</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">dependencies</span>
+
+
+<div class="viewcode-block" id="build_graphical_reference_owner_candidates">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.graphical.html#VeraGridEngine.IO.dgs.parser.graphical.dgs_graphical_routing.build_graphical_reference_owner_candidates">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_graphical_reference_owner_candidates</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">DgsCircuit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Retain all lexical owners compatible with complete typed BlkRef bindings.</span>
+
+<span class="sd">    Matching parameter, state and internal bindings against their own declaration</span>
+<span class="sd">    categories avoids choosing by a common signal name or by partial overlap.</span>
+<span class="sd">    Unbound references remain unconstrained. Multiple compatible definitions</span>
+<span class="sd">    retain exclusion evidence rather than being treated as unknown ownership.</span>
+
+<span class="sd">    :param circuit: Source definitions and their graphical reference bindings.</span>
+<span class="sd">    :return: Compatible definition FIDs for every reference with binding evidence.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">parameter_owners</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">state_owners</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">internal_owners</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="c1"># A private macro declared in a definition&#39;s Used Macros folder can</span>
+    <span class="c1"># distinguish otherwise identical lexical bindings in sibling diagrams.</span>
+    <span class="n">folder_owner_by_type</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">definition_ids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">definition</span><span class="o">.</span><span class="n">ID</span> <span class="k">for</span> <span class="n">definition</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">blkdefs</span><span class="p">)</span>
+    <span class="n">macro_folder_owners</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">folder</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">folder</span><span class="o">.</span><span class="n">fold_id</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">folder</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">intfolders</span>
+        <span class="k">if</span> <span class="n">folder</span><span class="o">.</span><span class="n">loc_name</span> <span class="o">==</span> <span class="s1">&#39;Used Macros&#39;</span> <span class="ow">and</span> <span class="nb">str</span><span class="p">(</span><span class="n">folder</span><span class="o">.</span><span class="n">fold_id</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">)</span> <span class="ow">in</span> <span class="n">definition_ids</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">definition</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">blkdefs</span><span class="p">:</span>
+        <span class="n">folder_owner</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">macro_folder_owners</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">definition</span><span class="o">.</span><span class="n">fold_id</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">folder_owner</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">folder_owner_by_type</span><span class="p">[</span><span class="n">definition</span><span class="o">.</span><span class="n">ID</span><span class="p">]</span> <span class="o">=</span> <span class="n">folder_owner</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">explicit_scopes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">build_graphical_node_scopes</span><span class="p">(</span><span class="n">circuit</span><span class="p">)</span>
+    <span class="n">declarations</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">definition</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">blkdefs</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">declarations</span><span class="p">,</span> <span class="n">index</span> <span class="ow">in</span> <span class="p">((</span><span class="n">definition</span><span class="o">.</span><span class="n">params</span><span class="p">,</span> <span class="n">parameter_owners</span><span class="p">),</span>
+                                    <span class="p">(</span><span class="n">definition</span><span class="o">.</span><span class="n">upper_limit_params</span><span class="p">,</span> <span class="n">parameter_owners</span><span class="p">),</span>
+                                    <span class="p">(</span><span class="n">definition</span><span class="o">.</span><span class="n">lower_limit_params</span><span class="p">,</span> <span class="n">parameter_owners</span><span class="p">),</span>
+                                    <span class="p">(</span><span class="n">definition</span><span class="o">.</span><span class="n">states</span><span class="p">,</span> <span class="n">state_owners</span><span class="p">),</span>
+                                    <span class="p">(</span><span class="n">definition</span><span class="o">.</span><span class="n">internals</span><span class="p">,</span> <span class="n">internal_owners</span><span class="p">)):</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">declarations</span><span class="p">:</span>
+                <span class="n">index</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">definition</span><span class="o">.</span><span class="n">ID</span><span class="p">)</span>
+    <span class="n">result</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">reference</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">blkrefs</span><span class="p">:</span>
+        <span class="n">parameters</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">complete_parameters</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">values</span> <span class="ow">in</span> <span class="p">(</span><span class="n">reference</span><span class="o">.</span><span class="n">params</span><span class="p">,</span> <span class="n">reference</span><span class="o">.</span><span class="n">upper_limit_params</span><span class="p">,</span> <span class="n">reference</span><span class="o">.</span><span class="n">lower_limit_params</span><span class="p">):</span>
+            <span class="n">dependencies</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">_reference_parameter_dependencies</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">dependencies</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">complete_parameters</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">parameters</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">dependencies</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">complete_parameters</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">elif</span> <span class="ow">not</span> <span class="n">parameters</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">reference</span><span class="o">.</span><span class="n">states</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">reference</span><span class="o">.</span><span class="n">internals</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">candidates</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="n">bindings</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">bindings</span><span class="p">,</span> <span class="n">index</span> <span class="ow">in</span> <span class="p">((</span><span class="n">parameters</span><span class="p">,</span> <span class="n">parameter_owners</span><span class="p">),</span>
+                                    <span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">reference</span><span class="o">.</span><span class="n">states</span><span class="p">),</span> <span class="n">state_owners</span><span class="p">),</span>
+                                    <span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">reference</span><span class="o">.</span><span class="n">internals</span><span class="p">),</span> <span class="n">internal_owners</span><span class="p">)):</span>
+                <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">bindings</span><span class="p">:</span>
+                    <span class="n">matches</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span>
+                    <span class="k">if</span> <span class="n">candidates</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">candidates</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">candidates</span><span class="o">.</span><span class="n">intersection_update</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">candidates</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># The referenced definition supplies the child&#39;s own namespace,</span>
+                <span class="c1"># not the containing macro&#39;s lexical binding context.</span>
+                <span class="n">candidates</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="n">reference</span><span class="o">.</span><span class="n">typ_id</span><span class="p">)</span>
+                <span class="n">folder_owner</span> <span class="o">=</span> <span class="n">folder_owner_by_type</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">reference</span><span class="o">.</span><span class="n">typ_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="k">if</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">folder_owner</span> <span class="ow">in</span> <span class="n">candidates</span>
+                        <span class="ow">and</span> <span class="n">reference</span><span class="o">.</span><span class="n">ID</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">explicit_scopes</span><span class="p">):</span>
+                    <span class="n">candidates</span> <span class="o">=</span> <span class="nb">set</span><span class="p">((</span><span class="n">folder_owner</span><span class="p">,))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="n">result</span><span class="p">[</span><span class="n">reference</span><span class="o">.</span><span class="n">ID</span><span class="p">]</span> <span class="o">=</span> <span class="n">candidates</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<div class="viewcode-block" id="build_graphical_reference_owners">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.graphical.html#VeraGridEngine.IO.dgs.parser.graphical.dgs_graphical_routing.build_graphical_reference_owners">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_graphical_reference_owners</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">DgsCircuit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Report only references whose complete bindings prove one owner.</span>
+
+<span class="sd">    :param circuit: Source definitions and graphical reference bindings.</span>
+<span class="sd">    :return: Unique owner FIDs, preserving the existing inspection interface.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">candidates</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">build_graphical_reference_owner_candidates</span><span class="p">(</span><span class="n">circuit</span><span class="p">)</span>
+    <span class="n">result</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">identifier</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">owners</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">identifier</span><span class="p">,</span> <span class="n">owners</span> <span class="ow">in</span> <span class="n">candidates</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">owners</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">result</span><span class="p">[</span><span class="n">identifier</span><span class="p">]</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">owners</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_DgsStatelessProducerProof</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build structural proofs only for stateless explicitly wired operators.&quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;resolver&#39;</span><span class="p">,</span> <span class="s1">&#39;nodes&#39;</span><span class="p">,</span> <span class="s1">&#39;definitions&#39;</span><span class="p">,</span> <span class="s1">&#39;incoming&#39;</span><span class="p">,</span> <span class="s1">&#39;memo&#39;</span><span class="p">,</span> <span class="s1">&#39;active&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">DgsCircuit</span><span class="p">,</span> <span class="n">resolver</span><span class="p">:</span> <span class="n">DgsGraphicalRoutingResolver</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Index the unmodified export in the exact reader&#39;s macro context.</span>
+
+<span class="sd">        :param source: Parsed export.</span>
+<span class="sd">        :param resolver: Context used to resolve every routed input.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">resolver</span><span class="p">:</span> <span class="n">DgsGraphicalRoutingResolver</span> <span class="o">=</span> <span class="n">resolver</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">DGSElement</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">((</span><span class="n">node</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="n">node</span><span class="p">)</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">source</span><span class="o">.</span><span class="n">get_all_elements_iter</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">definitions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">BlkDef</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">((</span><span class="n">definition</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="n">definition</span><span class="p">)</span> <span class="k">for</span> <span class="n">definition</span> <span class="ow">in</span> <span class="n">source</span><span class="o">.</span><span class="n">blkdefs</span><span class="p">)</span>
+        <span class="c1"># Reuse the resolver&#39;s linear-time wire index for every proof.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">incoming</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">BlkSig</span><span class="p">]]</span> <span class="o">=</span> <span class="n">resolver</span><span class="o">.</span><span class="n">incoming</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">memo</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">active</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fingerprint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">identifier</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">port</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">connector</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compare function, parameters and resolved source identity, never display names.</span>
+
+<span class="sd">        :param identifier: Exact producer FID.</span>
+<span class="sd">        :param port: Output port ordinal.</span>
+<span class="sd">        :param connector: Native connector category.</span>
+<span class="sd">        :return: Exact structural signature in one macro namespace.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">key</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">identifier</span><span class="p">,</span> <span class="n">port</span><span class="p">,</span> <span class="n">connector</span><span class="p">)</span>
+        <span class="n">cached</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">memo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">cached</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">cached</span>
+        <span class="k">elif</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">active</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Cyclic producer cannot be equated&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">active</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="n">node</span><span class="p">:</span> <span class="n">DGSElement</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">identifier</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">result</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">BlkDef</span><span class="p">):</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">identifier</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">resolver</span><span class="o">.</span><span class="n">root_id</span> <span class="ow">or</span> <span class="n">connector</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+                    <span class="ow">or</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">port</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">resolver</span><span class="o">.</span><span class="n">root_inputs</span><span class="p">)):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Foreign or non-input definition endpoint&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;input&#39;</span><span class="p">,</span> <span class="n">identifier</span><span class="p">,</span> <span class="n">port</span><span class="p">,</span> <span class="n">connector</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">function</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">BlkMul</span><span class="p">):</span>
+                <span class="n">function</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;multiply&#39;</span><span class="p">,)</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">BlkDiv</span><span class="p">):</span>
+                <span class="n">function</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;divide&#39;</span><span class="p">,)</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">BlkSum</span><span class="p">):</span>
+                <span class="n">function</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;sum&#39;</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">blk_sum_slot_mode</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)))</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">BlkRef</span><span class="p">):</span>
+                <span class="n">definition</span><span class="p">:</span> <span class="n">BlkDef</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">definitions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">typ_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="k">if</span> <span class="p">(</span><span class="n">definition</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">definition</span><span class="o">.</span><span class="n">states</span> <span class="ow">or</span> <span class="n">node</span><span class="o">.</span><span class="n">states</span> <span class="ow">or</span> <span class="n">node</span><span class="o">.</span><span class="n">internals</span> <span class="ow">or</span> <span class="n">node</span><span class="o">.</span><span class="n">params</span>
+                        <span class="ow">or</span> <span class="n">node</span><span class="o">.</span><span class="n">upper_limit_params</span> <span class="ow">or</span> <span class="n">node</span><span class="o">.</span><span class="n">lower_limit_params</span>
+                        <span class="ow">or</span> <span class="n">definition</span><span class="o">.</span><span class="n">upper_limit_params</span> <span class="ow">or</span> <span class="n">definition</span><span class="o">.</span><span class="n">lower_limit_params</span>
+                        <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">incoming</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">definition</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                        <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">resolver</span><span class="o">.</span><span class="n">outgoing</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">definition</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="kc">None</span><span class="p">)):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Stateful, parameterized or unavailable reference excluded from this proof&#39;</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;!&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="s1">&#39;inc(&#39;</span> <span class="ow">in</span> <span class="n">line</span> <span class="ow">or</span> <span class="s1">&#39;flipflop&#39;</span> <span class="ow">in</span> <span class="n">line</span> <span class="ow">or</span> <span class="s1">&#39;. =&#39;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">)</span>
+                         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">definition</span><span class="o">.</span><span class="n">equations_raw</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Dynamic or initialized formula excluded&#39;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="c1"># Compare executable arithmetic, excluding IDs and comments.</span>
+                    <span class="n">program</span><span class="p">:</span> <span class="n">ast</span><span class="o">.</span><span class="n">Module</span> <span class="o">=</span> <span class="n">ast</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">line</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">definition</span><span class="o">.</span><span class="n">equations_raw</span>
+                                                             <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;!&#39;</span><span class="p">)))</span>
+                    <span class="n">targets</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+                    <span class="n">statement</span><span class="p">:</span> <span class="n">ast</span><span class="o">.</span><span class="n">stmt</span>
+                    <span class="n">expression_node</span><span class="p">:</span> <span class="n">ast</span><span class="o">.</span><span class="n">AST</span>
+                    <span class="k">for</span> <span class="n">statement</span> <span class="ow">in</span> <span class="n">program</span><span class="o">.</span><span class="n">body</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="p">(</span><span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">statement</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Assign</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">statement</span><span class="o">.</span><span class="n">targets</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span>
+                                <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">statement</span><span class="o">.</span><span class="n">targets</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ast</span><span class="o">.</span><span class="n">Name</span><span class="p">)</span>
+                                <span class="ow">or</span> <span class="n">statement</span><span class="o">.</span><span class="n">targets</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">definition</span><span class="o">.</span><span class="n">outputs</span>
+                                <span class="ow">or</span> <span class="n">statement</span><span class="o">.</span><span class="n">targets</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">):</span>
+                            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Only explicit output assignments can be proved&#39;</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">targets</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">statement</span><span class="o">.</span><span class="n">targets</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+                        <span class="k">for</span> <span class="n">expression_node</span> <span class="ow">in</span> <span class="n">ast</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">statement</span><span class="o">.</span><span class="n">value</span><span class="p">):</span>
+                            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expression_node</span><span class="p">,</span> <span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">BinOp</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">UnaryOp</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Name</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Load</span><span class="p">,</span>
+                                    <span class="n">ast</span><span class="o">.</span><span class="n">Constant</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Add</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Sub</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Mult</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Div</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Pow</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">UAdd</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">USub</span><span class="p">)):</span>
+                                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Non-arithmetic formula cannot be proved&#39;</span><span class="p">)</span>
+                            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expression_node</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Name</span><span class="p">)</span> <span class="ow">and</span> <span class="n">expression_node</span><span class="o">.</span><span class="n">id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">definition</span><span class="o">.</span><span class="n">inputs</span><span class="p">:</span>
+                                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Formula reads an undeclared input&#39;</span><span class="p">)</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="k">pass</span>
+                    <span class="k">if</span> <span class="n">targets</span> <span class="o">!=</span> <span class="nb">set</span><span class="p">(</span><span class="n">definition</span><span class="o">.</span><span class="n">outputs</span><span class="p">)</span> <span class="ow">or</span> <span class="n">definition</span><span class="o">.</span><span class="n">params</span> <span class="ow">or</span> <span class="n">definition</span><span class="o">.</span><span class="n">internals</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Incomplete or parameterized formula cannot be proved&#39;</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">function</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;formula&#39;</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">definition</span><span class="o">.</span><span class="n">inputs</span><span class="p">),</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">definition</span><span class="o">.</span><span class="n">outputs</span><span class="p">),</span> <span class="n">ast</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">program</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Unknown executable source&#39;</span><span class="p">)</span>
+            <span class="n">inputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="n">wire</span><span class="p">:</span> <span class="n">BlkSig</span>
+            <span class="k">for</span> <span class="n">wire</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">incoming</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">identifier</span><span class="p">,</span> <span class="nb">list</span><span class="p">()):</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">BlkSum</span><span class="p">)</span> <span class="ow">and</span> <span class="n">blk_sum_slot_mode</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">wire</span><span class="o">.</span><span class="n">inodto</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">resolved</span><span class="p">:</span> <span class="n">BlkSig</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">resolver</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">wire</span><span class="p">)</span>
+                    <span class="n">inputs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">wire</span><span class="o">.</span><span class="n">inodto</span><span class="p">,</span> <span class="n">wire</span><span class="o">.</span><span class="n">iconto</span><span class="p">,</span>
+                                   <span class="bp">self</span><span class="o">.</span><span class="n">fingerprint</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">resolved</span><span class="o">.</span><span class="n">pnodfrom</span><span class="p">),</span> <span class="n">resolved</span><span class="o">.</span><span class="n">inodfrom</span><span class="p">,</span> <span class="n">resolved</span><span class="o">.</span><span class="n">iconfrom</span><span class="p">)))</span>
+            <span class="n">ports</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">inputs</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">ports</span><span class="p">))</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ports</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Multiple input drivers cannot be equated&#39;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">BlkRef</span><span class="p">):</span>
+                <span class="n">definition</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">definitions</span><span class="p">[</span><span class="n">node</span><span class="o">.</span><span class="n">typ_id</span><span class="p">]</span>
+                <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">ports</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">definition</span><span class="o">.</span><span class="n">inputs</span><span class="p">))):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Formula input is not explicitly driven&#39;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="c1"># Native operator input ordinals may be sparse (for example 0 and 3).</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="p">(</span><span class="n">BlkMul</span><span class="p">,</span> <span class="n">BlkDiv</span><span class="p">))</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">ports</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Only complete binary operators are proved&#39;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">BlkSum</span><span class="p">):</span>
+                <span class="n">expected_ports</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">index</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="k">if</span> <span class="n">blk_sum_slot_mode</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">)</span>
+                <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">ports</span><span class="p">)</span> <span class="o">!=</span> <span class="n">expected_ports</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;An active sum input is not explicitly driven&#39;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">inputs</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="n">port</span><span class="p">,</span> <span class="n">connector</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">inputs</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">active</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">memo</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">result</span>
+        <span class="k">return</span> <span class="n">result</span>
+
+
+<div class="viewcode-block" id="DgsGraphicalRoutingResolver">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.graphical.html#VeraGridEngine.IO.dgs.parser.graphical.dgs_graphical_routing.DgsGraphicalRoutingResolver">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsGraphicalRoutingResolver</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Follow routing wires without treating their labels as global aliases.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;root_id&#39;</span><span class="p">,</span> <span class="s1">&#39;root_inputs&#39;</span><span class="p">,</span> <span class="s1">&#39;root_outputs&#39;</span><span class="p">,</span> <span class="s1">&#39;nodes&#39;</span><span class="p">,</span> <span class="s1">&#39;selected&#39;</span><span class="p">,</span> <span class="s1">&#39;cables&#39;</span><span class="p">,</span> <span class="s1">&#39;incoming&#39;</span><span class="p">,</span> <span class="s1">&#39;gotos&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;scopes&#39;</span><span class="p">,</span> <span class="s1">&#39;adjacency&#39;</span><span class="p">,</span> <span class="s1">&#39;definitions&#39;</span><span class="p">,</span> <span class="s1">&#39;component_owners&#39;</span><span class="p">,</span> <span class="s1">&#39;outgoing&#39;</span><span class="p">,</span> <span class="s1">&#39;reference_owner_candidates&#39;</span><span class="p">,</span> <span class="s1">&#39;circuit&#39;</span><span class="p">,</span> <span class="s1">&#39;equivalence_guard&#39;</span><span class="p">,</span> <span class="s1">&#39;equivalence_proofs&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">circuit</span><span class="p">:</span> <span class="n">DgsCircuit</span><span class="p">,</span> <span class="n">root_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">root_inputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">selected</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Index exact wires and source ownership for one macro instance.</span>
+
+<span class="sd">        :param circuit: Authoritative graphical source records.</span>
+<span class="sd">        :param root_id: Current macro definition FID.</span>
+<span class="sd">        :param root_inputs: Declared macro input ports in source order.</span>
+<span class="sd">        :param selected: Nodes reached by the macro graph materializer.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span><span class="p">:</span> <span class="n">DgsCircuit</span> <span class="o">=</span> <span class="n">circuit</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">equivalence_guard</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">equivalence_proofs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">root_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">root_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">root_inputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">root_inputs</span>
+        <span class="c1"># A definition&#39;s containing folder is not the namespace of its own diagram.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">root_outputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">next</span><span class="p">((</span><span class="n">definition</span><span class="o">.</span><span class="n">outputs</span> <span class="k">for</span> <span class="n">definition</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">blkdefs</span>
+                                                  <span class="k">if</span> <span class="n">definition</span><span class="o">.</span><span class="n">ID</span> <span class="o">==</span> <span class="n">root_id</span><span class="p">),</span> <span class="nb">list</span><span class="p">()))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">selected</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">selected</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">BlkFrom</span> <span class="o">|</span> <span class="n">BlkGoto</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="n">reader</span><span class="p">:</span> <span class="n">BlkFrom</span>
+        <span class="n">writer</span><span class="p">:</span> <span class="n">BlkGoto</span>
+        <span class="n">cable</span><span class="p">:</span> <span class="n">BlkSig</span>
+        <span class="k">for</span> <span class="n">reader</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">blkfroms</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">reader</span><span class="o">.</span><span class="n">ID</span><span class="p">]</span> <span class="o">=</span> <span class="n">reader</span>
+        <span class="k">for</span> <span class="n">writer</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">blkgotos</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">writer</span><span class="o">.</span><span class="n">ID</span><span class="p">]</span> <span class="o">=</span> <span class="n">writer</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gotos</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">BlkGoto</span><span class="p">]</span> <span class="o">=</span> <span class="n">circuit</span><span class="o">.</span><span class="n">blkgotos</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">BlkSig</span><span class="p">]</span> <span class="o">=</span> <span class="n">circuit</span><span class="o">.</span><span class="n">blksigs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">incoming</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">BlkSig</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">outgoing</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">BlkSig</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">adjacency</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">cable</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">blksigs</span><span class="p">:</span>
+            <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">cable</span><span class="o">.</span><span class="n">pnodfrom</span> <span class="ow">or</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">)</span>
+            <span class="n">target</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">cable</span><span class="o">.</span><span class="n">pnodto</span> <span class="ow">or</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">incoming</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="nb">list</span><span class="p">())</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cable</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">outgoing</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="nb">list</span><span class="p">())</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cable</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">source</span> <span class="ow">and</span> <span class="n">target</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">adjacency</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">adjacency</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">scopes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">build_graphical_node_scopes</span><span class="p">(</span><span class="n">circuit</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">definitions</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">definition</span><span class="o">.</span><span class="n">ID</span> <span class="k">for</span> <span class="n">definition</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">blkdefs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">component_owners</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reference_owner_candidates</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">build_graphical_reference_owner_candidates</span><span class="p">(</span><span class="n">circuit</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_is_local</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">identifier</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">expected</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Intersect ownership evidence and reject contexts it rules out.</span>
+
+<span class="sd">        None denotes missing evidence; an empty compatible set permits no owner.</span>
+<span class="sd">        Several candidates remain useful when they exclude the current macro.</span>
+
+<span class="sd">        :param identifier: Candidate routing-node FID.</span>
+<span class="sd">        :param expected: Macro contexts allowed by the reader.</span>
+<span class="sd">        :return: Whether the component may belong to an expected macro.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">identifier</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">component_owners</span><span class="p">:</span>
+            <span class="n">reached</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+            <span class="n">frontier</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">identifier</span><span class="p">,))</span>
+            <span class="n">owners</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">while</span> <span class="n">frontier</span><span class="p">:</span>
+                <span class="n">node</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">frontier</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">reached</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">reached</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+                    <span class="n">constraints</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">reference_owner_candidates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">scopes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+                        <span class="nb">set</span><span class="p">((</span><span class="n">node</span><span class="p">,))</span> <span class="k">if</span> <span class="n">node</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">definitions</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="p">)</span>
+                    <span class="n">constraint</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
+                    <span class="k">for</span> <span class="n">constraint</span> <span class="ow">in</span> <span class="n">constraints</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="n">constraint</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                        <span class="k">elif</span> <span class="n">owners</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="n">owners</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">constraint</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">previous</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">owners</span><span class="p">)</span>
+                            <span class="n">owners</span><span class="o">.</span><span class="n">intersection_update</span><span class="p">(</span><span class="n">constraint</span><span class="p">)</span>
+                            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">owners</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                                    <span class="sa">f</span><span class="s1">&#39;Graphical DGS component has conflicting macro owners &#39;</span>
+                                    <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">previous</span><span class="p">)</span><span class="si">}</span><span class="s1"> and </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">constraint</span><span class="p">)</span><span class="si">}</span><span class="s1"> at </span><span class="si">{</span><span class="n">identifier</span><span class="si">}</span><span class="s1">; &#39;</span>
+                                    <span class="sa">f</span><span class="s1">&#39;connected nodes: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">reached</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="k">pass</span>
+                    <span class="k">if</span> <span class="n">node</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">definitions</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">frontier</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">adjacency</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span> <span class="o">-</span> <span class="n">reached</span><span class="p">)</span>
+            <span class="c1"># Preserve None separately from a constrained empty set and share</span>
+            <span class="c1"># the component&#39;s intersection across all its physical routing nodes.</span>
+            <span class="k">for</span> <span class="n">member</span> <span class="ow">in</span> <span class="n">reached</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">component_owners</span><span class="p">[</span><span class="n">member</span><span class="p">]</span> <span class="o">=</span> <span class="n">owners</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">compatible</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">component_owners</span><span class="p">[</span><span class="n">identifier</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">compatible</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">compatible</span> <span class="o">&amp;</span> <span class="n">expected</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+
+<div class="viewcode-block" id="DgsGraphicalRoutingResolver.get_compatible_scopes">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.graphical.html#VeraGridEngine.IO.dgs.parser.graphical.dgs_graphical_routing.DgsGraphicalRoutingResolver.get_compatible_scopes">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_compatible_scopes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">identifier</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Inspect component ownership using the same evidence as routed wires.</span>
+
+<span class="sd">        :param identifier: Exact graphical node FID.</span>
+<span class="sd">        :return: Compatible definitions, or None when ownership is undeclared.</span>
+<span class="sd">        :raises ValueError: If connected records give contradictory ownership.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_is_local</span><span class="p">(</span><span class="n">identifier</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">definitions</span><span class="p">)</span>
+        <span class="n">owners</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">component_owners</span><span class="p">[</span><span class="n">identifier</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">owners</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">set</span><span class="p">(</span><span class="n">owners</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DgsGraphicalRoutingResolver.expand_selected_nodes">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.graphical.html#VeraGridEngine.IO.dgs.parser.graphical.dgs_graphical_routing.DgsGraphicalRoutingResolver.expand_selected_nodes">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">expand_selected_nodes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Reach disconnected producer components through proven routing paths.</span>
+
+<span class="sd">        Ambiguous paths remain unresolved and are diagnosed when the executable</span>
+<span class="sd">        consumer is connected. No nearest-name producer is guessed here.</span>
+
+<span class="sd">        :return: Expanded macro nodes, including original boundary nodes.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">changed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">while</span> <span class="n">changed</span><span class="p">:</span>
+            <span class="n">added</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+            <span class="n">identifier</span><span class="p">:</span> <span class="nb">str</span>
+            <span class="n">cable</span><span class="p">:</span> <span class="n">BlkSig</span>
+            <span class="k">for</span> <span class="n">identifier</span> <span class="ow">in</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">selected</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">identifier</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span><span class="p">:</span>
+                    <span class="k">for</span> <span class="n">cable</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">outgoing</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">identifier</span><span class="p">,</span> <span class="nb">list</span><span class="p">()):</span>
+                        <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">cable</span><span class="o">.</span><span class="n">pnodto</span> <span class="ow">or</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">selected</span><span class="p">:</span>
+                            <span class="k">try</span><span class="p">:</span>
+                                <span class="n">resolved</span><span class="p">:</span> <span class="n">BlkSig</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">cable</span><span class="p">)</span>
+                            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+                                <span class="c1"># The connection phase reports the exact path.</span>
+                                <span class="k">pass</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="n">frontier</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="nb">str</span><span class="p">(</span><span class="n">resolved</span><span class="o">.</span><span class="n">pnodfrom</span> <span class="ow">or</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">),))</span>
+                                <span class="k">while</span> <span class="n">frontier</span><span class="p">:</span>
+                                    <span class="n">reached</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">frontier</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+                                    <span class="k">if</span> <span class="ow">not</span> <span class="n">reached</span> <span class="ow">or</span> <span class="n">reached</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">selected</span> <span class="ow">or</span> <span class="n">reached</span> <span class="ow">in</span> <span class="n">added</span><span class="p">:</span>
+                                        <span class="k">pass</span>
+                                    <span class="k">elif</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_local</span><span class="p">(</span><span class="n">reached</span><span class="p">,</span> <span class="nb">set</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">root_id</span><span class="p">,))):</span>
+                                        <span class="k">pass</span>
+                                    <span class="k">else</span><span class="p">:</span>
+                                        <span class="n">added</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">reached</span><span class="p">)</span>
+                                        <span class="k">if</span> <span class="n">reached</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">definitions</span><span class="p">:</span>
+                                            <span class="k">pass</span>
+                                        <span class="k">else</span><span class="p">:</span>
+                                            <span class="n">frontier</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">adjacency</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">reached</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span> <span class="o">-</span> <span class="n">added</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">selected</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="n">changed</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">added</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">selected</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">added</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">selected</span></div>
+
+
+<div class="viewcode-block" id="DgsGraphicalRoutingResolver.equivalent_stateless_candidate">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.graphical.html#VeraGridEngine.IO.dgs.parser.graphical.dgs_graphical_routing.DgsGraphicalRoutingResolver.equivalent_stateless_candidate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">equivalent_stateless_candidate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">candidates</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">BlkSig</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">BlkSig</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return a canonical source only after exact stateless equivalence in this macro.</span>
+
+<span class="sd">        :param candidates: Local or unowned producers of the same routed signal.</span>
+<span class="sd">        :return: Equivalent representative, or None when equality is not proved.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">key</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span>
+            <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">candidate</span><span class="o">.</span><span class="n">pnodfrom</span><span class="p">),</span> <span class="n">candidate</span><span class="o">.</span><span class="n">inodfrom</span><span class="p">,</span> <span class="n">candidate</span><span class="o">.</span><span class="n">iconfrom</span><span class="p">)</span> <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">equivalence_guard</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">equivalence_guard</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="n">representative</span><span class="p">:</span> <span class="n">BlkSig</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">proof</span><span class="p">:</span> <span class="n">_DgsStatelessProducerProof</span> <span class="o">=</span> <span class="n">_DgsStatelessProducerProof</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">circuit</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span>
+            <span class="n">signatures</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">proof</span><span class="o">.</span><span class="n">fingerprint</span><span class="p">(</span>
+                <span class="nb">str</span><span class="p">(</span><span class="n">candidate</span><span class="o">.</span><span class="n">pnodfrom</span><span class="p">),</span> <span class="n">candidate</span><span class="o">.</span><span class="n">inodfrom</span><span class="p">,</span> <span class="n">candidate</span><span class="o">.</span><span class="n">iconfrom</span><span class="p">)</span> <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">signature</span> <span class="o">==</span> <span class="n">signatures</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">signature</span> <span class="ow">in</span> <span class="n">signatures</span><span class="p">):</span>
+                <span class="c1"># Ordering only names a representative after equality is proved;</span>
+                <span class="c1"># it supplies no ownership or physics evidence.</span>
+                <span class="n">ordered</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+                    <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">candidate</span><span class="o">.</span><span class="n">pnodfrom</span><span class="p">),</span> <span class="n">candidate</span><span class="o">.</span><span class="n">inodfrom</span><span class="p">,</span> <span class="n">candidate</span><span class="o">.</span><span class="n">iconfrom</span><span class="p">,</span> <span class="n">candidate</span><span class="o">.</span><span class="n">ID</span><span class="p">)</span>
+                    <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">)</span>
+                <span class="n">representative</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">candidate</span> <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">candidates</span> <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">ID</span> <span class="o">==</span> <span class="n">ordered</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">3</span><span class="p">])</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">equivalence_proofs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">tuple</span><span class="p">(</span><span class="n">candidate</span><span class="o">.</span><span class="n">ID</span> <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">),</span> <span class="n">representative</span><span class="o">.</span><span class="n">ID</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">KeyError</span><span class="p">,</span> <span class="ne">SyntaxError</span><span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">equivalence_guard</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">representative</span></div>
+
+
+<div class="viewcode-block" id="DgsGraphicalRoutingResolver.resolve">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.graphical.html#VeraGridEngine.IO.dgs.parser.graphical.dgs_graphical_routing.DgsGraphicalRoutingResolver.resolve">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">resolve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cable</span><span class="p">:</span> <span class="n">BlkSig</span><span class="p">,</span> <span class="n">provenance</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BlkSig</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Replace a routed source with its actual producer and original port.</span>
+
+<span class="sd">        :param cable: Cable whose destination and descriptive label remain intact.</span>
+<span class="sd">        :param provenance: Optional destination for traversed route record FIDs.</span>
+<span class="sd">        :return: Original cable or an independent resolved cable declaration.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">current</span><span class="p">:</span> <span class="n">BlkSig</span> <span class="o">=</span> <span class="n">cable</span>
+        <span class="n">visited</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">while</span> <span class="nb">str</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">pnodfrom</span> <span class="ow">or</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span><span class="p">:</span>
+            <span class="n">identifier</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">pnodfrom</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">)</span>
+            <span class="n">endpoint_key</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">identifier</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">inodfrom</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">endpoint_key</span> <span class="ow">in</span> <span class="n">visited</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Graphical DGS routing cycle in macro </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">root_id</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">visited</span><span class="p">)</span><span class="si">}</span><span class="s1"> -&gt; </span><span class="si">{</span><span class="n">identifier</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">visited</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">endpoint_key</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">provenance</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">provenance</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span><span class="n">current</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="n">identifier</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">node</span><span class="p">:</span> <span class="n">BlkFrom</span> <span class="o">|</span> <span class="n">BlkGoto</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">identifier</span><span class="p">]</span>
+            <span class="n">candidates</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">BlkSig</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">BlkFrom</span><span class="p">):</span>
+                <span class="n">expected</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">root_id</span><span class="p">,))</span>
+                <span class="n">reader_scopes</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scopes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">identifier</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">root_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">reader_scopes</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Graphical DGS From </span><span class="si">{</span><span class="n">identifier</span><span class="si">}</span><span class="s1"> belongs to another macro scope&#39;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="nb">int</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">inodfrom</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">signals</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Graphical DGS From </span><span class="si">{</span><span class="n">identifier</span><span class="si">}</span><span class="s1"> has an invalid signal port </span><span class="si">{</span><span class="n">current</span><span class="o">.</span><span class="n">inodfrom</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">tag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">signals</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">inodfrom</span><span class="p">)]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                <span class="n">writer</span><span class="p">:</span> <span class="n">BlkGoto</span>
+                <span class="n">incoming</span><span class="p">:</span> <span class="n">BlkSig</span>
+                <span class="k">for</span> <span class="n">writer</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">gotos</span><span class="p">:</span>
+                    <span class="k">for</span> <span class="n">incoming</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">incoming</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">writer</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="nb">list</span><span class="p">()):</span>
+                        <span class="c1"># Older DGS exports omit sSig on Goto. In that case</span>
+                        <span class="c1"># the Goto name or its incoming cable supplies the routed</span>
+                        <span class="c1"># tag (GB: Goto &quot;freeze_Voltage_Dip&quot; fed by &quot;Voltage_Dip(1)&quot;).</span>
+                        <span class="n">labels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">writer</span><span class="o">.</span><span class="n">signals</span>
+                        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                            <span class="n">labels</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">writer</span><span class="o">.</span><span class="n">loc_name</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="n">_routed_signal_name</span><span class="p">(</span><span class="n">incoming</span><span class="o">.</span><span class="n">loc_name</span><span class="p">)))</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                        <span class="k">if</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">labels</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_local</span><span class="p">(</span><span class="n">writer</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
+                            <span class="n">candidates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">incoming</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">tag</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">root_outputs</span><span class="p">:</span>
+                    <span class="c1"># The declared output ordinal identifies its driver cable,</span>
+                    <span class="c1"># even when that driver is another local From/Goto route.</span>
+                    <span class="n">output_port</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">root_outputs</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+                    <span class="n">candidates</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">signal</span> <span class="k">for</span> <span class="n">signal</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">incoming</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root_id</span><span class="p">,</span> <span class="nb">list</span><span class="p">())</span>
+                                      <span class="k">if</span> <span class="n">signal</span><span class="o">.</span><span class="n">inodto</span> <span class="o">==</span> <span class="n">output_port</span> <span class="ow">and</span> <span class="n">signal</span><span class="o">.</span><span class="n">iconto</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">tag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">root_inputs</span><span class="p">:</span>
+                    <span class="c1"># Without a Goto, a From reads the named signal line of its own macro</span>
+                    <span class="c1"># instance (GB REEC_D: From &quot;Ip_unlim&quot; reads the cable &quot;Ip_unlim&quot; of its limiter)</span>
+                    <span class="n">producers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">BlkSig</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+                    <span class="n">named</span><span class="p">:</span> <span class="n">BlkSig</span>
+                    <span class="k">for</span> <span class="n">named</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cables</span><span class="p">:</span>
+                        <span class="n">producer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">named</span><span class="o">.</span><span class="n">pnodfrom</span> <span class="ow">or</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="p">(</span><span class="n">producer</span> <span class="ow">and</span> <span class="n">producer</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span> <span class="ow">and</span> <span class="n">producer</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">selected</span>
+                                <span class="ow">and</span> <span class="n">_routed_signal_name</span><span class="p">(</span><span class="n">named</span><span class="o">.</span><span class="n">loc_name</span><span class="p">)</span> <span class="o">==</span> <span class="n">tag</span>
+                                <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_local</span><span class="p">(</span><span class="n">producer</span><span class="p">,</span> <span class="n">expected</span><span class="p">)):</span>
+                            <span class="n">producers</span><span class="o">.</span><span class="n">setdefault</span><span class="p">((</span><span class="n">producer</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">named</span><span class="o">.</span><span class="n">inodfrom</span><span class="p">)),</span> <span class="n">named</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                    <span class="n">candidates</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">producers</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">tag</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">root_inputs</span><span class="p">:</span>
+                    <span class="c1"># A From may read a declared macro input directly. Its</span>
+                    <span class="c1"># exact boundary port is evidence, unlike an arbitrary alias.</span>
+                    <span class="n">endpoint</span><span class="p">:</span> <span class="n">BlkSig</span> <span class="o">=</span> <span class="n">BlkSig</span><span class="p">()</span>
+                    <span class="n">endpoint</span><span class="o">.</span><span class="n">pnodfrom</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">root_id</span>
+                    <span class="n">endpoint</span><span class="o">.</span><span class="n">inodfrom</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">root_inputs</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+                    <span class="n">endpoint</span><span class="o">.</span><span class="n">iconfrom</span> <span class="o">=</span> <span class="mi">1</span>
+                    <span class="n">candidates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">endpoint</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">candidates</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">incoming</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">identifier</span><span class="p">,</span> <span class="nb">list</span><span class="p">())</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">equivalent</span><span class="p">:</span> <span class="n">BlkSig</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">equivalent_stateless_candidate</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">equivalent</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">candidates</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">equivalent</span><span class="p">,))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Graphical DGS From/Goto route in macro </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">root_id</span><span class="si">}</span><span class="s1"> at </span><span class="si">{</span><span class="n">identifier</span><span class="si">}</span><span class="s1"> &#39;</span>
+                                 <span class="sa">f</span><span class="s1">&#39;has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span><span class="si">}</span><span class="s1"> producers: </span><span class="si">{</span><span class="p">[</span><span class="n">item</span><span class="o">.</span><span class="n">ID</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">item</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">candidates</span><span class="p">]</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">current</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">provenance</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">provenance</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span><span class="n">current</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">pnodto</span> <span class="ow">or</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">)))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">current</span><span class="o">.</span><span class="n">pnodfrom</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Graphical DGS route </span><span class="si">{</span><span class="n">identifier</span><span class="si">}</span><span class="s1"> has a blank producer cable </span><span class="si">{</span><span class="n">current</span><span class="o">.</span><span class="n">ID</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">current</span> <span class="ow">is</span> <span class="n">cable</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">cable</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_local</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">pnodfrom</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">),</span> <span class="nb">set</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">root_id</span><span class="p">,))):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Graphical DGS routed producer </span><span class="si">{</span><span class="n">current</span><span class="o">.</span><span class="n">pnodfrom</span><span class="si">}</span><span class="s1"> belongs to another macro scope&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="c1"># Preserve source records for other macro instances and editor views.</span>
+            <span class="n">resolved</span><span class="p">:</span> <span class="n">BlkSig</span> <span class="o">=</span> <span class="n">BlkSig</span><span class="p">()</span>
+            <span class="n">resolved</span><span class="o">.</span><span class="n">ID</span> <span class="o">=</span> <span class="n">cable</span><span class="o">.</span><span class="n">ID</span>
+            <span class="n">resolved</span><span class="o">.</span><span class="n">OP</span> <span class="o">=</span> <span class="n">cable</span><span class="o">.</span><span class="n">OP</span>
+            <span class="n">resolved</span><span class="o">.</span><span class="n">loc_name</span> <span class="o">=</span> <span class="n">cable</span><span class="o">.</span><span class="n">loc_name</span>
+            <span class="n">resolved</span><span class="o">.</span><span class="n">pnodto</span> <span class="o">=</span> <span class="n">cable</span><span class="o">.</span><span class="n">pnodto</span>
+            <span class="n">resolved</span><span class="o">.</span><span class="n">inodto</span> <span class="o">=</span> <span class="n">cable</span><span class="o">.</span><span class="n">inodto</span>
+            <span class="n">resolved</span><span class="o">.</span><span class="n">iconto</span> <span class="o">=</span> <span class="n">cable</span><span class="o">.</span><span class="n">iconto</span>
+            <span class="n">resolved</span><span class="o">.</span><span class="n">pnodfrom</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">pnodfrom</span>
+            <span class="n">resolved</span><span class="o">.</span><span class="n">inodfrom</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">inodfrom</span>
+            <span class="n">resolved</span><span class="o">.</span><span class="n">iconfrom</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">iconfrom</span>
+            <span class="k">return</span> <span class="n">resolved</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

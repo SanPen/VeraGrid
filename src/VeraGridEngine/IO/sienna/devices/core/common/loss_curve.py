@@ -15,6 +15,10 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.unit_system import SiennaUnitSystem
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.loss_value_curve import parse_sienna_loss_value_curve
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
+from VeraGridEngine.IO.sienna.devices.core.common.loss_value_curve import sienna_loss_value_curve_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
 
 class SiennaLossCurve(SiennaSchemaModel):
     """Expose every declared LossCurve property through fixed slots."""
@@ -37,8 +41,6 @@ def parse_sienna_loss_curve(data: dict[str, Any]) -> SiennaLossCurve:
     :return: Typed LossCurve object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.loss_value_curve import parse_sienna_loss_value_curve
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
     return SiennaLossCurve(power_units=parse_sienna_unit_system(get_required_value(data, 'power_units', 'LossCurve')), value_curve=parse_sienna_loss_value_curve(get_required_value(data, 'value_curve', 'LossCurve')))
 
 def sienna_loss_curve_to_json(value: SiennaLossCurve) -> dict[str, Any]:
@@ -47,6 +49,4 @@ def sienna_loss_curve_to_json(value: SiennaLossCurve) -> dict[str, Any]:
     :param value: Typed LossCurve object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.loss_value_curve import sienna_loss_value_curve_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
     return {'power_units': sienna_unit_system_to_json(value.power_units), 'value_curve': sienna_loss_value_curve_to_json(value.value_curve)}

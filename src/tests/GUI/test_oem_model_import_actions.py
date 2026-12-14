@@ -17,7 +17,7 @@ from VeraGrid.Gui.DynamicModelEditor.Workspace.Tabs.dynamic_editor_tab import Dy
 from VeraGrid.Gui.DynamicModelEditor.Workspace.dynamic_editor_workspace_session import DynamicEditorWorkspaceSession
 from VeraGrid.Gui.DynamicModelEditor.Workspace.dynamic_editor_workspace_window import DynamicEditorWorkspaceWindow
 from VeraGrid.Gui.FmuTemplateEditor.fmu_template_editor import FmuTemplateEditorDialog
-from VeraGrid.Gui.Main.SubClasses.io import IoMain
+from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
 from VeraGrid.Gui.ManufacturerNativeImporter.manufacturer_native_importer import ManufacturerNativeImporterDialog
 from VeraGridEngine.Devices.Dynamic.manufacturer_native_model import (
     ManufacturerNativeBinaryVariant,
@@ -47,18 +47,19 @@ import VeraGridEngine.api as gce
 
 
 class OemImportHarness(QtWidgets.QWidget):
-    """Minimal real Qt owner for exercising the IoMain OEM actions."""
+    """Minimal real Qt owner for exercising the VeraGridMainGUI OEM actions."""
 
     __slots__ = (
         "circuit",
         "project_directory",
         "dynamic_editor_workspace_session",
         "view_refresh_count",
+        "data_base_main",
     )
 
     def __init__(self, project_directory: str) -> None:
         """
-        Build an isolated import owner with the same collaborators used by IoMain.
+        Build an isolated import owner with the same collaborators used by VeraGridMainGUI.
 
         :param project_directory: Directory used to resolve selected OEM files.
         :return: None.
@@ -70,6 +71,7 @@ class OemImportHarness(QtWidgets.QWidget):
             DynamicEditorWorkspaceSession()
         )
         self.view_refresh_count: int = 0
+        self.database_tab: OemImportHarness = self
 
     def view_objects_data(self) -> None:
         """
@@ -297,7 +299,7 @@ def test_fmu_oem_action_adds_only_an_accepted_template(qt_app: object) -> None:
     )
 
     QtCore.QTimer.singleShot(0, driver.interact)
-    IoMain.import_oem_fmu_model(harness)
+    VeraGridMainGUI.import_oem_fmu_model(harness)
 
     assert driver.interacted
     assert harness.circuit.get_fmu_templates_number() == 1
@@ -325,7 +327,7 @@ def test_fmu_oem_action_cancellation_leaves_catalogue_unchanged(qt_app: object) 
     )
 
     QtCore.QTimer.singleShot(0, driver.interact)
-    IoMain.import_oem_fmu_model(harness)
+    VeraGridMainGUI.import_oem_fmu_model(harness)
 
     assert driver.interacted
     assert harness.circuit.get_fmu_templates_number() == 0
@@ -347,7 +349,7 @@ def test_native_oem_action_cancellation_leaves_assets_unchanged(qt_app: object) 
     driver: NativeImportCancelDriver = NativeImportCancelDriver(app=app)
 
     QtCore.QTimer.singleShot(0, driver.interact)
-    IoMain.import_oem_manufacturer_native_model(harness)
+    VeraGridMainGUI.import_oem_manufacturer_native_model(harness)
 
     assert driver.interacted
     assert len(harness.circuit.manufacturer_native_models) == 0
@@ -388,7 +390,7 @@ def test_native_oem_action_cancellation_leaves_assets_unchanged(qt_app: object) 
             expect_acceptance=False,
         )
         QtCore.QTimer.singleShot(0, mismatch_driver.interact)
-        IoMain.import_oem_manufacturer_native_model(harness)
+        VeraGridMainGUI.import_oem_manufacturer_native_model(harness)
 
         assert mismatch_driver.interacted
         assert len(mismatch_driver.failure_text) > 0
@@ -521,7 +523,11 @@ def test_native_oem_dialog_exposes_rebind_only_for_valid_migration(
     assert migration_dialog._rebind_consumer_combo.count() == 1
     assert migration_dialog._rebind_destination_combo.count() == 1
     assert migration_dialog._rebind_button.isEnabled()
-    assert "source 0 to destination 1" in migration_dialog._input_mapping_edit.toolTip()
+    assert migration_dialog._input_mapping_edit.toolTip() == migration_dialog.tr(
+        "Each comma-separated value is the destination ordinal for the source "
+        "ordinal at that position. Example: 1,0 maps source 0 to destination 1 "
+        "and source 1 to destination 0."
+    )
 
     migration_dialog.close()
     migration_dialog.deleteLater()
@@ -550,7 +556,7 @@ def test_native_oem_action_rejects_windows_x86_model_on_linux(qt_app: object) ->
         expect_acceptance=False,
     )
     QtCore.QTimer.singleShot(0, driver.interact)
-    IoMain.import_oem_manufacturer_native_model(harness)
+    VeraGridMainGUI.import_oem_manufacturer_native_model(harness)
 
     assert driver.interacted
     assert driver.failure_text == "Native inspection must run on a host matching the binary platform"
@@ -653,14 +659,17 @@ def test_native_oem_action_imports_qualified_model(
         platform=platform,
     )
     QtCore.QTimer.singleShot(0, driver.interact)
-    IoMain.import_oem_manufacturer_native_model(harness, worker_artifact=worker_artifact)
+    VeraGridMainGUI.import_oem_manufacturer_native_model(harness, worker_artifact=worker_artifact)
 
     assert driver.interacted
     assert driver.failure_text == ""
-    assert "Provider: GoldenModel" in driver.summary_text
-    assert f"Platform: {platform.value}" in driver.summary_text
-    assert "RMS templates created: GoldenModel RMS" in driver.summary_text
-    assert "EMT templates created: GoldenModel EMT" in driver.summary_text
+    assert driver.summary_text == ManufacturerNativeImporterDialog.tr(
+        "Provider: {provider}\n"
+        "Platform: {platform}\n"
+        "RMS templates created: {rms}\n"
+        "EMT templates created: {emt}"
+    ).format(provider="GoldenModel", platform=platform.value,
+             rms="GoldenModel RMS", emt="GoldenModel EMT")
     assert len(harness.circuit.manufacturer_native_models) == 1
     assert len(harness.circuit.rms_models) == 1
     assert len(harness.circuit.emt_models) == 1
@@ -694,9 +703,11 @@ def test_native_oem_action_imports_qualified_model(
     assert attach_result == int(QtWidgets.QDialog.DialogCode.Accepted)
     assert attach_driver.interacted
     assert attach_driver.failure_text == ""
-    assert "Provider: GoldenModel" in attach_driver.summary_text
-    assert f"Platform attached: {platform.value}" in attach_driver.summary_text
-    assert "Templates created: None" in attach_driver.summary_text
+    assert attach_driver.summary_text == attach_dialog.tr(
+        "Provider: {provider}\n"
+        "Platform attached: {platform}\n"
+        "Templates created: None (existing templates retained)."
+    ).format(provider="GoldenModel", platform=platform.value)
     assert len(harness.circuit.manufacturer_native_models) == 1
     assert len(harness.circuit.rms_models) == 1
     assert len(harness.circuit.emt_models) == 1

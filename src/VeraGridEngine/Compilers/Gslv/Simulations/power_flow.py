@@ -33,6 +33,7 @@ def get_gslv_pf_options(opt: PowerFlowOptions) -> "pg.PowerFlowOptions":
                    SolverType.HELM: pg.SolverType.HELM,
                    SolverType.IWAMOTO: pg.SolverType.IWAMOTO,
                    SolverType.LM: pg.SolverType.LM,
+                   SolverType.PowellDogLeg: pg.SolverType.PowellDogLeg,
                    SolverType.LACPF: pg.SolverType.LACPF,
                    SolverType.FASTDECOUPLED: pg.SolverType.FASTDECOUPLED
                    }
@@ -111,6 +112,7 @@ def get_gslv_pf_options(opt: PowerFlowOptions) -> "pg.PowerFlowOptions":
 
 def gslv_pf(circuit: MultiCircuit,
             pf_opt: PowerFlowOptions,
+            scn_idx: int,
             time_series: bool = False,
             time_indices: Union[IntVec, None] = None,
             opf_results: Union[None, OptimalPowerFlowResults] = None,
@@ -135,28 +137,31 @@ def gslv_pf(circuit: MultiCircuit,
 
     gslv_grid, _ = to_gslv(circuit,
                            use_time_series=time_series,
-                           time_indices=None,
+                           time_indices=time_indices,
                            override_branch_controls=override_branch_controls,
-                           opf_results=opf_results)
+                           opf_results=opf_results,
+                           scn_idx=scn_idx)
 
     pf_options = get_gslv_pf_options(pf_opt)
+    gslv_time_indices: list[int]
 
     if time_series:
-        # it is already sliced to the relevant time indices
+        # Profile export compacts requested source instants, so the native solver
+        # must address the resulting local timeline rather than source indices.
         if time_indices is None:
-            time_indices = [i for i in range(circuit.get_time_number())]
+            gslv_time_indices = [i for i in range(circuit.get_time_number())]
         else:
-            time_indices = list(time_indices)
+            gslv_time_indices = [i for i in range(len(time_indices))]
         # GSLV's batched multi-threaded PF path is not stable with controllable shunts.
         n_threads = 1 if len(circuit.get_controllable_shunts()) > 0 else 0
     else:
-        time_indices = [0]
+        gslv_time_indices = [0]
         n_threads = 1
 
     t0 = time.time()
     pf_res = pg.multi_island_pf(grid=gslv_grid,
                                 options=pf_options,
-                                time_indices=time_indices,
+                                time_indices=gslv_time_indices,
                                 n_threads=n_threads)
 
     logger_obj.add_info("gslv time", value=f"{(time.time() - t0)} s")
@@ -177,14 +182,16 @@ def translate_gslv_pf_results(
         n=grid.get_bus_number(),
         m=grid.get_branch_number(add_switch=True, add_vsc=False, add_hvdc=False),
         n_hvdc=grid.get_hvdc_number(),
-        n_vsc=grid.get_vsc_number(),
+        n_vsc=grid.get_converter_number(),
         n_gen=grid.get_generators_number(),
         n_batt=grid.get_batteries_number(),
         n_sh=grid.get_shunt_like_device_number(),
         bus_names=grid.get_bus_names(),
         branch_names=grid.get_branch_names(add_switch=True, add_vsc=False, add_hvdc=False),
         hvdc_names=grid.get_hvdc_names(),
-        vsc_names=grid.get_vsc_names(),
+        vsc_names=grid.get_converter_names(),
+        converter_is_lcc=np.concatenate((np.zeros(grid.get_vsc_number(), dtype=int),
+                                         np.ones(grid.get_lcc_number(), dtype=int))),
         gen_names=grid.get_generator_names(),
         batt_names=grid.get_battery_names(),
         sh_names=grid.get_shunt_like_devices_names(),
@@ -268,52 +275,58 @@ def translate_gslv_pf_time_series_results(
         n=n_bus,
         m=grid.get_branch_number(add_switch=True, add_vsc=False, add_hvdc=False),
         n_hvdc=grid.get_hvdc_number(),
-        n_vsc=grid.get_vsc_number(),
+        n_vsc=grid.get_converter_number(),
         n_gen=grid.get_generators_number(),
         n_batt=grid.get_batteries_number(),
         n_sh=grid.get_shunt_like_device_number(),
         bus_names=grid.get_bus_names(),
         branch_names=grid.get_branch_names(add_switch=True, add_vsc=False, add_hvdc=False),
         hvdc_names=grid.get_hvdc_names(),
-        vsc_names=grid.get_vsc_names(),
+        vsc_names=grid.get_converter_names(),
         gen_names=grid.get_generator_names(),
         batt_names=grid.get_battery_names(),
         sh_names=grid.get_shunt_like_devices_names(),
         bus_types=np.ones(n_bus, dtype=int),
         time_array=grid.get_time_array()[selected_time_indices],
+        converter_is_lcc=np.concatenate((np.zeros(grid.get_vsc_number(), dtype=int),
+                                         np.ones(grid.get_lcc_number(), dtype=int))),
         area_names=grid.get_area_names(),
         clustering_results=clustering_results,
     )
 
-    # GSLV returns full-length time-series arrays. Slice them to the requested
-    # time positions so the VeraGrid result object preserves its usual shape.
-    results.voltage = res.voltage[selected_time_indices, :]
-    results.S = res.S[selected_time_indices, :]
-    results.Sf = res.Sf[selected_time_indices, :]
-    results.St = res.St[selected_time_indices, :]
-    results.If = res.If[selected_time_indices, :]
-    results.It = res.It[selected_time_indices, :]
-    results.loading = res.loading[selected_time_indices, :]
-    results.losses = res.losses[selected_time_indices, :]
-    results.tap_module = res.tap_module[selected_time_indices, :]
-    results.tap_angle = res.tap_angle[selected_time_indices, :]
-    results.hvdc_Pf = res.Pf_hvdc[selected_time_indices, :]
-    results.hvdc_Pt = res.Pt_hvdc[selected_time_indices, :]
-    results.hvdc_loading = res.loading_hvdc[selected_time_indices, :]
-    results.hvdc_losses = res.losses_hvdc[selected_time_indices, :]
-    results.Pf_vsc = res.Pfp_vsc[selected_time_indices, :]
-    results.Pfn_vsc = res.Pfn_vsc[selected_time_indices, :]
-    results.St_vsc = res.St_vsc[selected_time_indices, :]
-    results.If_vsc = res.If_vsc[selected_time_indices, :]
-    results.It_vsc = res.It_vsc[selected_time_indices, :]
-    results.loading_vsc = res.loading_vsc[selected_time_indices, :]
-    results.losses_vsc = res.losses_vsc[selected_time_indices, :]
-    results.gen_p = res.gen_p[selected_time_indices, :]
-    results.battery_p = res.battery_p[selected_time_indices, :]
-    results.gen_q = res.gen_q[selected_time_indices, :]
-    results.battery_q = res.battery_q[selected_time_indices, :]
-    results.shunt_q = res.shunt_q[selected_time_indices, :]
-    results.error_values = res.error_values[selected_time_indices]
-    results.converged_values = res.converged_values[selected_time_indices]
+    # Sliced profile export compacts source instants into the native result timeline.
+    if res.voltage.shape[0] == len(selected_time_indices):
+        gslv_result_indices: IntVec = np.arange(len(selected_time_indices), dtype=int)
+    else:
+        gslv_result_indices = selected_time_indices
+
+    results.voltage = res.voltage[gslv_result_indices, :]
+    results.S = res.S[gslv_result_indices, :]
+    results.Sf = res.Sf[gslv_result_indices, :]
+    results.St = res.St[gslv_result_indices, :]
+    results.If = res.If[gslv_result_indices, :]
+    results.It = res.It[gslv_result_indices, :]
+    results.loading = res.loading[gslv_result_indices, :]
+    results.losses = res.losses[gslv_result_indices, :]
+    results.tap_module = res.tap_module[gslv_result_indices, :]
+    results.tap_angle = res.tap_angle[gslv_result_indices, :]
+    results.hvdc_Pf = res.Pf_hvdc[gslv_result_indices, :]
+    results.hvdc_Pt = res.Pt_hvdc[gslv_result_indices, :]
+    results.hvdc_loading = res.loading_hvdc[gslv_result_indices, :]
+    results.hvdc_losses = res.losses_hvdc[gslv_result_indices, :]
+    results.Pf_vsc = res.Pfp_vsc[gslv_result_indices, :]
+    results.Pfn_vsc = res.Pfn_vsc[gslv_result_indices, :]
+    results.St_vsc = res.St_vsc[gslv_result_indices, :]
+    results.If_vsc = res.If_vsc[gslv_result_indices, :]
+    results.It_vsc = res.It_vsc[gslv_result_indices, :]
+    results.loading_vsc = res.loading_vsc[gslv_result_indices, :]
+    results.losses_vsc = res.losses_vsc[gslv_result_indices, :]
+    results.gen_p = res.gen_p[gslv_result_indices, :]
+    results.battery_p = res.battery_p[gslv_result_indices, :]
+    results.gen_q = res.gen_q[gslv_result_indices, :]
+    results.battery_q = res.battery_q[gslv_result_indices, :]
+    results.shunt_q = res.shunt_q[gslv_result_indices, :]
+    results.error_values = res.error_values[gslv_result_indices]
+    results.converged_values = res.converged_values[gslv_result_indices]
 
     return results

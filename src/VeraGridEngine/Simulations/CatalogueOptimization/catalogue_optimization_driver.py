@@ -13,7 +13,7 @@ from VeraGridEngine.basic_structures import IntVec, Vec
 from VeraGridEngine.enumerations import DeviceType, SimulationTypes
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Devices.Parents.editable_device import GCProp
-from VeraGridEngine.Simulations.driver_template import DriverTemplate
+from VeraGridEngine.Simulations.driver_template import SimulationDriverTemplate
 from VeraGridEngine.Simulations.options_template import OptionsTemplate
 from VeraGridEngine.Simulations.PowerFlow.power_flow_options import PowerFlowOptions
 from VeraGridEngine.Simulations.InvestmentsEvaluation.investments_evaluation_results import (
@@ -66,7 +66,7 @@ class CatalogueOptimizationOptions(OptionsTemplate):
             self.pf_options = pf_options
 
 
-class CatalogueOptimizationDriver(DriverTemplate):
+class CatalogueOptimizationDriver(SimulationDriverTemplate):
     """
     Driver that optimises the per-branch template selection from the grid catalogue using NSGA-3.
 

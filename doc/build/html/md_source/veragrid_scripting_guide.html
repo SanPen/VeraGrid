@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>📑 VeraGrid scripting guide &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>📑 VeraGrid scripting guide &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -48,6 +48,23 @@
 <li class="toctree-l1"><a class="reference internal" href="installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="user_interface.html">📊 User interface</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">📑 VeraGrid scripting guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-automating-veragrid-with-python-scripting">0. Zero-to-Hero Guide: Automating VeraGrid with Python Scripting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#conceptual-architectural-foundations">0.1 Conceptual &amp; Architectural Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-why-scripting-complements-the-gui">Level 1 — Why Scripting Complements the GUI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-core-architecture-console-environment-vs-blocking-api-vs-app-session">Level 2 — Core Architecture: Console Environment vs. Blocking API vs. <code class="docutils literal notranslate"><span class="pre">app.session</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-how-veragrid-implements-scripting-workflows">Level 3 — How VeraGrid Implements Scripting Workflows</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-common-pitfalls-best-practices">Level 4 — Common Pitfalls &amp; Best Practices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-prerequisites-checklist">Step 1 — Prerequisites Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-path-a-interactive-console-exploration-gui-scripting-tab">Step 2 — Path A: Interactive Console Exploration (GUI Scripting Tab)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-path-b-complete-blocking-script-power-flow-driver-dataframe-export">Step 3 — Path B: Complete Blocking Script (Power Flow + Driver + DataFrame Export)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-verification-next-steps">Step 4 — Verification &amp; Next Steps</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#console-objects">Console objects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#how-to-run-studies">How to run studies</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#api-helpers">API helpers</a></li>
@@ -85,6 +102,7 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -92,9 +110,13 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -112,7 +134,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -151,10 +173,150 @@ project.</p>
 <li><p>the console, where individual commands can be executed interactively.</p></li>
 </ul>
 <p>Saved scripts are stored in the VeraGrid user folder under <code class="docutils literal notranslate"><span class="pre">scripts</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">scripts_folder</span> <span class="o">=</span> <span class="n">user_folder</span><span class="p">()</span> <span class="o">+</span> <span class="s2">&quot;/scripts&quot;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">scripts_folder</span> <span class="o">=</span> <span class="n">user_folder</span><span class="p">()</span> <span class="o">+</span> <span class="s2">"/scripts"</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">scripts_folder</span><span class="p">)</span>
 </pre></div>
 </div>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-automating-veragrid-with-python-scripting">
+<h2>0. Zero-to-Hero Guide: Automating VeraGrid with Python Scripting<a class="headerlink" href="#zero-to-hero-guide-automating-veragrid-with-python-scripting" title="Link to this heading"></a></h2>
+<p>This section takes you from interactive console inspection in the GUI <strong>Scripting</strong> tab to writing reproducible, synchronous Python workflows using <code class="docutils literal notranslate"><span class="pre">VeraGridEngine</span></code> helpers, drivers, and <code class="docutils literal notranslate"><span class="pre">ResultTypes</span></code> tables.</p>
+<section id="conceptual-architectural-foundations">
+<h3>0.1 Conceptual &amp; Architectural Foundations<a class="headerlink" href="#conceptual-architectural-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-why-scripting-complements-the-gui">
+<h4>Level 1 — Why Scripting Complements the GUI<a class="headerlink" href="#level-1-why-scripting-complements-the-gui" title="Link to this heading"></a></h4>
+<p>Clicking through menus is ideal for exploratory single-case analysis, but parameter sweeps, custom validation checks, automated grid modifications, and batch CSV/Excel exports quickly become repetitive. Scripting lets you express those workflows as repeatable Python code that operates directly on your project.</p>
+</section>
+<section id="level-2-core-architecture-console-environment-vs-blocking-api-vs-app-session">
+<h4>Level 2 — Core Architecture: Console Environment vs. Blocking API vs. <code class="docutils literal notranslate"><span class="pre">app.session</span></code><a class="headerlink" href="#level-2-core-architecture-console-environment-vs-blocking-api-vs-app-session" title="Link to this heading"></a></h4>
+<p>VeraGrid’s <strong>Scripting</strong> tab embeds both a <strong>script editor</strong> (saving scripts under <code class="docutils literal notranslate"><span class="pre">user_folder()</span> <span class="pre">+</span> <span class="pre">&quot;/scripts&quot;</span></code>) and an <strong>interactive console</strong> connected to the live GUI:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Execution Context</p></th>
+<th class="head text-left"><p>How It Runs</p></th>
+<th class="head text-left"><p>Best Used For</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Console objects</strong> (<code class="docutils literal notranslate"><span class="pre">app</span></code>, <code class="docutils literal notranslate"><span class="pre">circuit</span></code>, <code class="docutils literal notranslate"><span class="pre">vg</span></code>, <code class="docutils literal notranslate"><span class="pre">np</span></code>, <code class="docutils literal notranslate"><span class="pre">pd</span></code>, <code class="docutils literal notranslate"><span class="pre">plt</span></code>, <code class="docutils literal notranslate"><span class="pre">hlp</span></code>, <code class="docutils literal notranslate"><span class="pre">clc</span></code>, <code class="docutils literal notranslate"><span class="pre">user_folder</span></code>)</p></td>
+<td class="text-left"><p>Immediate interactive Python execution</p></td>
+<td class="text-left"><p>Inspecting <code class="docutils literal notranslate"><span class="pre">app.circuit</span></code>, quick plots, and testing snippets.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Blocking <code class="docutils literal notranslate"><span class="pre">vg.*</span></code> helpers</strong> (<code class="docutils literal notranslate"><span class="pre">src/VeraGridEngine/api.py</span></code>)</p></td>
+<td class="text-left"><p>Synchronous; returns <code class="docutils literal notranslate"><span class="pre">Results</span></code> immediately</p></td>
+<td class="text-left"><p>Scripted power flows, OPF, short circuits, contingencies, and batch sweeps.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Direct <code class="docutils literal notranslate"><span class="pre">Driver</span></code> classes</strong> (<code class="docutils literal notranslate"><span class="pre">vg.&lt;Study&gt;Driver</span></code>)</p></td>
+<td class="text-left"><p>Synchronous via <code class="docutils literal notranslate"><span class="pre">driver.run()</span></code>; outputs on <code class="docutils literal notranslate"><span class="pre">driver.results</span></code></p></td>
+<td class="text-left"><p>Studies without an <code class="docutils literal notranslate"><span class="pre">api.py</span></code> shortcut (e.g., <code class="docutils literal notranslate"><span class="pre">SigmaAnalysisDriver</span></code>, <code class="docutils literal notranslate"><span class="pre">NodalCapacityDriver</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>GUI workflows + <code class="docutils literal notranslate"><span class="pre">app.session</span></code></strong></p></td>
+<td class="text-left"><p>Asynchronous GUI buttons; read via <code class="docutils literal notranslate"><span class="pre">app.session.&lt;study&gt;</span></code></p></td>
+<td class="text-left"><p>Reading results from studies already triggered in the GUI.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="level-3-how-veragrid-implements-scripting-workflows">
+<h4>Level 3 — How VeraGrid Implements Scripting Workflows<a class="headerlink" href="#level-3-how-veragrid-implements-scripting-workflows" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Convenience API helpers</strong>: Common studies have one-line blocking functions such as <code class="docutils literal notranslate"><span class="pre">vg.open_file(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">vg.save_file(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">vg.power_flow(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">vg.power_flow_ts(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">vg.linear_power_flow(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">vg.short_circuit(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">vg.linear_opf(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">vg.nonlinear_opf(...)</span></code>, and <code class="docutils literal notranslate"><span class="pre">vg.contingency_analysis(...)</span></code>.</p></li>
+<li><p><strong>Direct Driver pattern</strong>: Studies without a dedicated <code class="docutils literal notranslate"><span class="pre">api.py</span></code> shortcut follow a uniform three-step pattern: instantiate <code class="docutils literal notranslate"><span class="pre">driver</span> <span class="pre">=</span> <span class="pre">vg.&lt;Study&gt;Driver(grid=...,</span> <span class="pre">options=...)</span></code>, call <code class="docutils literal notranslate"><span class="pre">driver.run()</span></code>, and read <code class="docutils literal notranslate"><span class="pre">driver.results</span></code>.</p></li>
+<li><p><strong>Uniform result extraction</strong>: Every result object exposes <code class="docutils literal notranslate"><span class="pre">results.mdl(vg.ResultTypes.&lt;Name&gt;)</span></code>, returning the exact table model shown in the GUI <strong>Results</strong> tab, which converts cleanly to a pandas DataFrame via <code class="docutils literal notranslate"><span class="pre">.to_df()</span></code>.</p></li>
+</ul>
+</section>
+<section id="level-4-common-pitfalls-best-practices">
+<h4>Level 4 — Common Pitfalls &amp; Best Practices<a class="headerlink" href="#level-4-common-pitfalls-best-practices" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Do not call GUI launch methods in scripts</strong>: Triggering asynchronous GUI buttons from a script creates race conditions where the next line runs before <code class="docutils literal notranslate"><span class="pre">app.session</span></code> is populated. Always use blocking <code class="docutils literal notranslate"><span class="pre">vg.*</span></code> helpers or <code class="docutils literal notranslate"><span class="pre">driver.run()</span></code> in scripts.</p></li>
+<li><p><strong>Remember <code class="docutils literal notranslate"><span class="pre">app.circuit</span></code> is live</strong>: Mutating <code class="docutils literal notranslate"><span class="pre">app.circuit</span></code> modifies the in-memory grid immediately, but changes are lost when closing VeraGrid unless you save the project (via the GUI or <code class="docutils literal notranslate"><span class="pre">vg.save_file</span></code>).</p></li>
+<li><p><strong>Check <code class="docutils literal notranslate"><span class="pre">app.session</span></code> for <code class="docutils literal notranslate"><span class="pre">None</span></code></strong>: Reading <code class="docutils literal notranslate"><span class="pre">driver,</span> <span class="pre">results</span> <span class="pre">=</span> <span class="pre">app.session.power_flow</span></code> returns <code class="docutils literal notranslate"><span class="pre">None</span></code> if that study has not been executed in the GUI yet; always guard with <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">results</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">None:</span></code>.</p></li>
+<li><p><strong>Use <code class="docutils literal notranslate"><span class="pre">hlp()</span></code> for quick discovery</strong>: Running <code class="docutils literal notranslate"><span class="pre">hlp()</span></code> in the console prints the built-in quick reference without leaving the editor.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="step-1-prerequisites-checklist">
+<h4>Step 1 — Prerequisites Checklist<a class="headerlink" href="#step-1-prerequisites-checklist" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Open VeraGrid and load a grid (or create one in <strong>Diagram View</strong>).</p></li>
+<li><p>Switch to the <strong>Scripting</strong> tab to access the <strong>editor</strong> (for named scripts) and <strong>console</strong> (for interactive commands).</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">hlp()</span></code> and <code class="docutils literal notranslate"><span class="pre">print(user_folder()</span> <span class="pre">+</span> <span class="pre">&quot;/scripts&quot;)</span></code> in the console to verify the environment and see where saved scripts live.</p></li>
+</ol>
+</section>
+<section id="step-2-path-a-interactive-console-exploration-gui-scripting-tab">
+<h4>Step 2 — Path A: Interactive Console Exploration (GUI Scripting Tab)<a class="headerlink" href="#step-2-path-a-interactive-console-exploration-gui-scripting-tab" title="Link to this heading"></a></h4>
+<p>Use the interactive console to inspect the open grid, check existing GUI results, and run quick diagnostics:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Inspect the live MultiCircuit</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">circuit</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Buses: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">buses</span><span class="p">)</span><span class="si">}</span><span class="s2">, Lines: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">lines</span><span class="p">)</span><span class="si">}</span><span class="s2">, Loads: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">loads</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># 2. Check if a GUI power flow has already been run</span>
+<span class="n">driver</span><span class="p">,</span> <span class="n">gui_pf</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">power_flow</span>
+<span class="k">if</span> <span class="n">gui_pf</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Last GUI PF converged:"</span><span class="p">,</span> <span class="n">gui_pf</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s2">"Error:"</span><span class="p">,</span> <span class="n">gui_pf</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"No GUI power-flow result is available yet."</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="step-3-path-b-complete-blocking-script-power-flow-driver-dataframe-export">
+<h4>Step 3 — Path B: Complete Blocking Script (Power Flow + Driver + DataFrame Export)<a class="headerlink" href="#step-3-path-b-complete-blocking-script-power-flow-driver-dataframe-export" title="Link to this heading"></a></h4>
+<p>Write this in the <strong>Scripting</strong> editor (or run it in a standalone Python script by importing <code class="docutils literal notranslate"><span class="pre">VeraGridEngine</span> <span class="pre">as</span> <span class="pre">vg</span></code> and loading a file with <code class="docutils literal notranslate"><span class="pre">vg.open_file(...)</span></code>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Run a blocking snapshot power flow on the live grid</span>
+<span class="n">pf_opts</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">PowerFlowOptions</span><span class="p">(</span><span class="n">vg</span><span class="o">.</span><span class="n">SolverType</span><span class="o">.</span><span class="n">NR</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">pf_res</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">power_flow</span><span class="p">(</span><span class="n">app</span><span class="o">.</span><span class="n">circuit</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">pf_opts</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Converged:"</span><span class="p">,</span> <span class="n">pf_res</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s2">"| Error:"</span><span class="p">,</span> <span class="n">pf_res</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+
+<span class="c1"># 2. Extract the exact GUI Results table as a pandas DataFrame</span>
+<span class="n">vm_df</span> <span class="o">=</span> <span class="n">pf_res</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">vg</span><span class="o">.</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">BusVoltageModule</span><span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vm_df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+
+<span class="c1"># 3. Run a study via its Driver directly (example: SigmaAnalysisDriver)</span>
+<span class="n">sigma_driver</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">SigmaAnalysisDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">circuit</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">pf_opts</span><span class="p">)</span>
+<span class="n">sigma_driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">sigma_res</span> <span class="o">=</span> <span class="n">sigma_driver</span><span class="o">.</span><span class="n">results</span>
+
+<span class="c1"># 4. Export results to a ZIP of CSVs</span>
+<span class="n">vg</span><span class="o">.</span><span class="n">export_results</span><span class="p">(</span><span class="n">results_list</span><span class="o">=</span><span class="p">[</span><span class="n">pf_res</span><span class="p">,</span> <span class="n">sigma_res</span><span class="p">],</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">"script_study_results.zip"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="step-4-verification-next-steps">
+<h4>Step 4 — Verification &amp; Next Steps<a class="headerlink" href="#step-4-verification-next-steps" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Check / Goal</p></th>
+<th class="head text-left"><p>Action</p></th>
+<th class="head text-left"><p>Expected Outcome</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Verify script ran synchronously</strong></p></td>
+<td class="text-left"><p>Print <code class="docutils literal notranslate"><span class="pre">pf_res.converged</span></code> immediately after <code class="docutils literal notranslate"><span class="pre">vg.power_flow(...)</span></code></p></td>
+<td class="text-left"><p>Boolean convergence flag and numeric mismatch <code class="docutils literal notranslate"><span class="pre">pf_res.error</span></code> print immediately.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Verify DataFrame structure</strong></p></td>
+<td class="text-left"><p>Call <code class="docutils literal notranslate"><span class="pre">pf_res.mdl(vg.ResultTypes.BusVoltageModule).to_df()</span></code></p></td>
+<td class="text-left"><p>Returns a <code class="docutils literal notranslate"><span class="pre">pd.DataFrame</span></code> matching the GUI <strong>Results</strong> table.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Persist grid edits</strong></p></td>
+<td class="text-left"><p>Call <code class="docutils literal notranslate"><span class="pre">vg.save_file(app.circuit,</span> <span class="pre">&quot;updated.veragrid&quot;)</span></code> or save in GUI</p></td>
+<td class="text-left"><p>Any programmatic edits to <code class="docutils literal notranslate"><span class="pre">app.circuit</span></code> are saved to disk.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Explore more studies</strong></p></td>
+<td class="text-left"><p>Check <code class="docutils literal notranslate"><span class="pre">app.session</span></code> table and <strong>Source documentation map</strong> below</p></td>
+<td class="text-left"><p>Reuse the same <code class="docutils literal notranslate"><span class="pre">Options</span></code> <img class="math" src="../_images/math/8c8a765a28b30e31a1ab27a5df8aed228f8b57fb.svg" alt="\rightarrow"/> <code class="docutils literal notranslate"><span class="pre">vg.*</span></code> / <code class="docutils literal notranslate"><span class="pre">Driver</span></code> <img class="math" src="../_images/math/8c8a765a28b30e31a1ab27a5df8aed228f8b57fb.svg" alt="\rightarrow"/> <code class="docutils literal notranslate"><span class="pre">results.mdl(...)</span></code> pattern.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
 <section id="console-objects">
 <h2>Console objects<a class="headerlink" href="#console-objects" title="Link to this heading"></a></h2>
 <p>The console is initialized with these objects:</p>
@@ -314,7 +476,7 @@ return their result directly and do not need <code class="docutils literal notra
 <span class="k">if</span> <span class="n">results</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;No GUI power-flow result is available&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"No GUI power-flow result is available"</span><span class="p">)</span>
 </pre></div>
 </div>
 <table class="docutils align-default">
@@ -430,14 +592,14 @@ in the Results tab.</p>
 <section id="opening-and-saving-files">
 <h2>Opening and saving files<a class="headerlink" href="#opening-and-saving-files" title="Link to this heading"></a></h2>
 <p>Use the API helpers when the path is known.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;case.veragrid&quot;</span><span class="p">)</span>
-<span class="n">vg</span><span class="o">.</span><span class="n">save_file</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="s2">&quot;case_copy.veragrid&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"case.veragrid"</span><span class="p">)</span>
+<span class="n">vg</span><span class="o">.</span><span class="n">save_file</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="s2">"case_copy.veragrid"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>To make a file from a path the active GUI circuit, open it with the engine API
 and pass the loaded grid to the GUI setter. This replaces <code class="docutils literal notranslate"><span class="pre">app.circuit</span></code>, clears
 old study results, updates time controls, and creates a bus-branch diagram.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">path</span> <span class="o">=</span> <span class="s2">&quot;/home/user/grids/case.veragrid&quot;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">path</span> <span class="o">=</span> <span class="s2">"/home/user/grids/case.veragrid"</span>
 <span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
 
 <span class="n">app</span><span class="o">.</span><span class="n">set_circuit</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">create_diagram</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -449,8 +611,8 @@ old study results, updates time controls, and creates a bus-branch diagram.</p>
 scripted studies and do not need the schematic immediately.</p>
 <p>CGMES can be loaded from a ZIP file, a list of XML files, or a mixture of XML
 and ZIP boundary files.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">([</span><span class="s2">&quot;grid_EQ.xml&quot;</span><span class="p">,</span> <span class="s2">&quot;grid_TP.xml&quot;</span><span class="p">,</span> <span class="s2">&quot;grid_SV.xml&quot;</span><span class="p">])</span>
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_cgmes</span><span class="p">(</span><span class="s2">&quot;model_cgmes.zip&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">([</span><span class="s2">"grid_EQ.xml"</span><span class="p">,</span> <span class="s2">"grid_TP.xml"</span><span class="p">,</span> <span class="s2">"grid_SV.xml"</span><span class="p">])</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_cgmes</span><span class="p">(</span><span class="s2">"model_cgmes.zip"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>For CGMES export, provide the boundary set and optionally a solved power flow
@@ -459,8 +621,8 @@ so the SV profile can be written.</p>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">save_cgmes_file</span><span class="p">(</span>
     <span class="n">grid</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">circuit</span><span class="p">,</span>
-    <span class="n">filename</span><span class="o">=</span><span class="s2">&quot;exported_cgmes.zip&quot;</span><span class="p">,</span>
-    <span class="n">cgmes_boundary_set_path</span><span class="o">=</span><span class="s2">&quot;boundary.zip&quot;</span><span class="p">,</span>
+    <span class="n">filename</span><span class="o">=</span><span class="s2">"exported_cgmes.zip"</span><span class="p">,</span>
+    <span class="n">cgmes_boundary_set_path</span><span class="o">=</span><span class="s2">"boundary.zip"</span><span class="p">,</span>
     <span class="n">cgmes_version</span><span class="o">=</span><span class="n">vg</span><span class="o">.</span><span class="n">CGMESVersions</span><span class="o">.</span><span class="n">v2_4_15</span><span class="p">,</span>
     <span class="n">pf_results</span><span class="o">=</span><span class="n">pf_results</span><span class="p">,</span>
 <span class="p">)</span>
@@ -471,13 +633,13 @@ so the SV profile can be written.</p>
 <p>For PSS/E RAW or RAWX export with a selected time step, use <code class="docutils literal notranslate"><span class="pre">FileSave</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">options</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FileSavingOptions</span><span class="p">(</span>
     <span class="n">file_type</span><span class="o">=</span><span class="n">vg</span><span class="o">.</span><span class="n">FileType</span><span class="o">.</span><span class="n">PSSE_raw</span><span class="p">,</span>
-    <span class="n">raw_version</span><span class="o">=</span><span class="s2">&quot;35&quot;</span><span class="p">,</span>
+    <span class="n">raw_version</span><span class="o">=</span><span class="s2">"35"</span><span class="p">,</span>
     <span class="n">t_idx</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="n">vg</span><span class="o">.</span><span class="n">FileSave</span><span class="p">(</span>
     <span class="n">circuit</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">circuit</span><span class="p">,</span>
-    <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;network_t3.raw&quot;</span><span class="p">,</span>
+    <span class="n">file_name</span><span class="o">=</span><span class="s2">"network_t3.raw"</span><span class="p">,</span>
     <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">,</span>
 <span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 </pre></div>
@@ -489,13 +651,13 @@ so the SV profile can be written.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">circuit</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
 
-<span class="n">bus1</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Bus 1&quot;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">110.0</span><span class="p">))</span>
-<span class="n">bus2</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Bus 2&quot;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">110.0</span><span class="p">))</span>
+<span class="n">bus1</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Bus 1"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">110.0</span><span class="p">))</span>
+<span class="n">bus2</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Bus 2"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">110.0</span><span class="p">))</span>
 
-<span class="n">grid</span><span class="o">.</span><span class="n">add_generator</span><span class="p">(</span><span class="n">bus</span><span class="o">=</span><span class="n">bus1</span><span class="p">,</span> <span class="n">api_obj</span><span class="o">=</span><span class="n">vg</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;G1&quot;</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">100.0</span><span class="p">))</span>
-<span class="n">grid</span><span class="o">.</span><span class="n">add_load</span><span class="p">(</span><span class="n">bus</span><span class="o">=</span><span class="n">bus2</span><span class="p">,</span> <span class="n">api_obj</span><span class="o">=</span><span class="n">vg</span><span class="o">.</span><span class="n">Load</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;L2&quot;</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">80.0</span><span class="p">,</span> <span class="n">Q</span><span class="o">=</span><span class="mf">30.0</span><span class="p">))</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_generator</span><span class="p">(</span><span class="n">bus</span><span class="o">=</span><span class="n">bus1</span><span class="p">,</span> <span class="n">api_obj</span><span class="o">=</span><span class="n">vg</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"G1"</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">100.0</span><span class="p">))</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_load</span><span class="p">(</span><span class="n">bus</span><span class="o">=</span><span class="n">bus2</span><span class="p">,</span> <span class="n">api_obj</span><span class="o">=</span><span class="n">vg</span><span class="o">.</span><span class="n">Load</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"L2"</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">80.0</span><span class="p">,</span> <span class="n">Q</span><span class="o">=</span><span class="mf">30.0</span><span class="p">))</span>
 
-<span class="n">line</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">bus_from</span><span class="o">=</span><span class="n">bus1</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">bus2</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Line 1-2&quot;</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+<span class="n">line</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">bus_from</span><span class="o">=</span><span class="n">bus1</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">bus2</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Line 1-2"</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
 
 <span class="n">app</span><span class="o">.</span><span class="n">create_schematic_from_api</span><span class="p">()</span>
@@ -677,8 +839,8 @@ tolerances.</p>
 <p>Plot bus voltage magnitudes:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">voltage</span><span class="p">))</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Bus index&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Voltage [p.u.]&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Bus index"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Voltage [p.u.]"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -772,7 +934,7 @@ analysis can use linear factors or full power flow, depending on the options.</p
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">circuit</span>
 <span class="n">line</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
-<span class="n">group</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">ContingencyGroup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Line 1 outage&quot;</span><span class="p">)</span>
+<span class="n">group</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">ContingencyGroup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Line 1 outage"</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_contingency_group</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
 
 <span class="n">contingency</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Contingency</span><span class="p">(</span>
@@ -879,6 +1041,40 @@ helper runs one first.</p>
 <span class="p">)</span>
 <span class="n">driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">results</span>
+</pre></div>
+</div>
+<p>Zonal market clearing and energy + ancillary services co-optimization:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">spin_up</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">AncillaryService</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"Spinning_Up"</span><span class="p">,</span>
+    <span class="n">direction</span><span class="o">=</span><span class="n">vg</span><span class="o">.</span><span class="n">AncillaryServiceDirection</span><span class="o">.</span><span class="n">Up</span><span class="p">,</span>
+    <span class="n">response_time_min</span><span class="o">=</span><span class="mf">15.0</span><span class="p">,</span>
+    <span class="n">duration_hours</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">requirement</span><span class="o">=</span><span class="mf">25.0</span><span class="p">,</span>
+    <span class="n">shortage_cost</span><span class="o">=</span><span class="mf">5000.0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">circuit</span><span class="o">.</span><span class="n">add_ancillary_service</span><span class="p">(</span><span class="n">spin_up</span><span class="p">)</span>
+
+<span class="n">offer</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">AncillaryServiceOffer</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"Offer_G1_SpinUp"</span><span class="p">,</span>
+    <span class="n">device</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">circuit</span><span class="o">.</span><span class="n">generators</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+    <span class="n">ancillary_service</span><span class="o">=</span><span class="n">spin_up</span><span class="p">,</span>
+    <span class="n">offer_price</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">offer</span><span class="o">.</span><span class="n">offer_price_prof</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span>
+<span class="n">app</span><span class="o">.</span><span class="n">circuit</span><span class="o">.</span><span class="n">add_ancillary_service_offer</span><span class="p">(</span><span class="n">offer</span><span class="p">)</span>
+
+<span class="n">options</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">OptimalPowerFlowOptions</span><span class="p">(</span>
+    <span class="n">solver</span><span class="o">=</span><span class="n">vg</span><span class="o">.</span><span class="n">SolverType</span><span class="o">.</span><span class="n">LINEAR_OPF</span><span class="p">,</span>
+    <span class="n">mip_solver</span><span class="o">=</span><span class="n">vg</span><span class="o">.</span><span class="n">MIPSolvers</span><span class="o">.</span><span class="n">HIGHS</span><span class="p">,</span>
+    <span class="n">zonal_grouping</span><span class="o">=</span><span class="n">vg</span><span class="o">.</span><span class="n">ZonalGrouping</span><span class="o">.</span><span class="n">BiddingZone</span><span class="p">,</span>
+    <span class="n">consider_ancillary_services</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">driver</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">OptimalPowerFlowTimeSeriesDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">circuit</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span>
+<span class="n">driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">ancillary_service_allocation</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">ancillary_service_prices</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -1112,11 +1308,11 @@ flow model.</p>
 Create the candidate investments in the grid first, then select the investment
 evaluation driver and options matching the optimization method documented in
 <code class="docutils literal notranslate"><span class="pre">investment_optimization.md</span></code> and <code class="docutils literal notranslate"><span class="pre">catalogue_element_optimization.md</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">group</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">InvestmentsGroup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Candidate reinforcements&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">group</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">InvestmentsGroup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Candidate reinforcements"</span><span class="p">)</span>
 <span class="n">app</span><span class="o">.</span><span class="n">circuit</span><span class="o">.</span><span class="n">add_investments_group</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
 
 <span class="n">investment</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Investment</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Build line 1-2&quot;</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"Build line 1-2"</span><span class="p">,</span>
     <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">,</span>
     <span class="n">CAPEX</span><span class="o">=</span><span class="mf">100000.0</span><span class="p">,</span>
 <span class="p">)</span>
@@ -1218,22 +1414,22 @@ matrix structures.</p>
 <p>Many result objects expose data-frame helpers.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pf</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">power_flow</span><span class="p">(</span><span class="n">app</span><span class="o">.</span><span class="n">circuit</span><span class="p">)</span>
 
-<span class="n">pf</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">()</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">&quot;bus_results.csv&quot;</span><span class="p">)</span>
-<span class="n">pf</span><span class="o">.</span><span class="n">get_branch_df</span><span class="p">()</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span><span class="s2">&quot;branch_results.xlsx&quot;</span><span class="p">)</span>
+<span class="n">pf</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">()</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"bus_results.csv"</span><span class="p">)</span>
+<span class="n">pf</span><span class="o">.</span><span class="n">get_branch_df</span><span class="p">()</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span><span class="s2">"branch_results.xlsx"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>When a result table is available through <code class="docutils literal notranslate"><span class="pre">mdl</span></code>, convert it through the table
 model:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">table</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">vg</span><span class="o">.</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">BusVoltageModule</span><span class="p">)</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
-<span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">&quot;voltage_table.csv&quot;</span><span class="p">)</span>
+<span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"voltage_table.csv"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Matplotlib is already available as <code class="docutils literal notranslate"><span class="pre">plt</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">voltage</span><span class="p">),</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;o&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Bus&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Voltage [p.u.]&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">voltage</span><span class="p">),</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Bus"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Voltage [p.u.]"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
@@ -1246,12 +1442,12 @@ model:</p>
 <span class="k">if</span> <span class="n">pf</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">())</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;No result returned&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"No result returned"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Save model edits explicitly:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">app</span><span class="o">.</span><span class="n">circuit</span><span class="o">.</span><span class="n">buses</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;Main bus&quot;</span>
-<span class="n">vg</span><span class="o">.</span><span class="n">save_file</span><span class="p">(</span><span class="n">app</span><span class="o">.</span><span class="n">circuit</span><span class="p">,</span> <span class="s2">&quot;edited_case.veragrid&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">app</span><span class="o">.</span><span class="n">circuit</span><span class="o">.</span><span class="n">buses</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"Main bus"</span>
+<span class="n">vg</span><span class="o">.</span><span class="n">save_file</span><span class="p">(</span><span class="n">app</span><span class="o">.</span><span class="n">circuit</span><span class="p">,</span> <span class="s2">"edited_case.veragrid"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Refresh the schematic after programmatic model edits:</p>
@@ -1260,7 +1456,7 @@ model:</p>
 </pre></div>
 </div>
 <p>Run the same calculation for many files:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">paths</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;case1.veragrid&quot;</span><span class="p">,</span> <span class="s2">&quot;case2.veragrid&quot;</span><span class="p">,</span> <span class="s2">&quot;case3.veragrid&quot;</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">paths</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"case1.veragrid"</span><span class="p">,</span> <span class="s2">"case2.veragrid"</span><span class="p">,</span> <span class="s2">"case3.veragrid"</span><span class="p">]</span>
 <span class="n">rows</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
 
 <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">paths</span><span class="p">:</span>
@@ -1268,7 +1464,7 @@ model:</p>
     <span class="n">pf</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">power_flow</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
     <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">path</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">converged</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">loading</span><span class="p">)))])</span>
 
-<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;file&quot;</span><span class="p">,</span> <span class="s2">&quot;converged&quot;</span><span class="p">,</span> <span class="s2">&quot;max_loading&quot;</span><span class="p">])</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"file"</span><span class="p">,</span> <span class="s2">"converged"</span><span class="p">,</span> <span class="s2">"max_loading"</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -1338,22 +1534,19 @@ workflow:</p>
 <tr class="row-odd"><td><p>Investments</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">investment_optimization.md</span></code>, <code class="docutils literal notranslate"><span class="pre">catalogue_element_optimization.md</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Dynamic simulations</p></td>
+<tr class="row-even"><td><p>Dynamic simulations &amp; practical tutorials</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">dynamic_simulations.md</span></code>, <code class="docutils literal notranslate"><span class="pre">rms_simulations.md</span></code>, <code class="docutils literal notranslate"><span class="pre">emt_simulations.md</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Practical dynamic sessions</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">RMS_practical_session.md</span></code>, <code class="docutils literal notranslate"><span class="pre">EMT_practical_session.md</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Small-signal stability</p></td>
+<tr class="row-odd"><td><p>Small-signal stability</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">small_signal_stability_rms.md</span></code>, <code class="docutils literal notranslate"><span class="pre">small_signal_stability_emt.md</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Dynamic model library</p></td>
+<tr class="row-even"><td><p>Dynamic model library</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">dynamic_model_library_index.md</span></code>, <code class="docutils literal notranslate"><span class="pre">dyn_templates/**/*.md</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>DAE block authoring</p></td>
+<tr class="row-odd"><td><p>DAE block authoring</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">dae_block_authoring.md</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Plugins</p></td>
+<tr class="row-even"><td><p>Plugins</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">plugins.md</span></code></p></td>
 </tr>
 </tbody>

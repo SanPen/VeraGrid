@@ -11,8 +11,8 @@ import VeraGridEngine.Utils.Symbolic.symbolic as sym
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Emt.converters.converter_emt_template import (
-    _converter_control_type_code,
-    _resolve_converter_control_reference_exprs,
+    converter_control_type_code,
+    resolve_converter_control_reference_exprs,
 )
 from VeraGridEngine.Utils.Symbolic.block import VarPowerFlowReferenceType
 from VeraGridEngine.Utils.Symbolic.symbolic import Expr, Var
@@ -71,7 +71,7 @@ def get_emt_ideal_converter_multilinear(
     regulate_vdc: Expr
     regulate_q: Expr
     _unused_regulate_active: Expr
-    p_ref_expr, q_ref_expr, vdc_ref_expr, regulate_vdc, regulate_q, _unused_regulate_active = _resolve_converter_control_reference_exprs(
+    p_ref_expr, q_ref_expr, vdc_ref_expr, regulate_vdc, regulate_q, _unused_regulate_active = resolve_converter_control_reference_exprs(
         control1=control1,
         control2=control2,
         control1_val=control1_val,
@@ -186,8 +186,8 @@ def get_emt_ideal_converter_multilinear(
     })
     templ.block.parameters[omega_base] = vf.add_const(2.0 * np.pi * 50.0)
     templ.block.parameters[sbase] = vf.add_const(1.0)
-    templ.block.event_dict[control1] = vf.add_const(float(_converter_control_type_code(None)))
-    templ.block.event_dict[control2] = vf.add_const(float(_converter_control_type_code(None)))
+    templ.block.event_dict[control1] = vf.add_const(float(converter_control_type_code(None)))
+    templ.block.event_dict[control2] = vf.add_const(float(converter_control_type_code(None)))
     templ.block.event_dict[control1_val] = vf.add_const(0.0)
     templ.block.event_dict[control2_val] = vf.add_const(0.0)
 

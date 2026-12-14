@@ -18,7 +18,7 @@ def test_numerical_cicuit_generator_contingencies():
         os.path.join('data', 'grids', 'IEEE14-gen80.gridcal')
     ]):
         main_circuit = FileOpen(fname).open()
-        nc = compile_numerical_circuit_at(main_circuit, t_idx=None)
+        nc = compile_numerical_circuit_at(main_circuit, scn_idx=0, t_idx=None)
 
         # for cnt in main_circuit.contingencies:
         #
@@ -46,7 +46,7 @@ def test_numerical_cicuit_branch_contingencies():
         os.path.join('data', 'grids', 'IEEE14-2_4_1-3_4_1.gridcal')
     ]):
         main_circuit = FileOpen(fname).open()
-        nc = compile_numerical_circuit_at(main_circuit, t_idx=None)
+        nc = compile_numerical_circuit_at(main_circuit, scn_idx=0, t_idx=None)
 
         cnt = main_circuit.contingencies
         nc.set_con_or_ra_status(event_list=cnt)
@@ -62,7 +62,7 @@ def test_numerical_cicuit_spv():
     fname_cont = os.path.join('data', 'grids', 'IEEE14-gen120.gridcal')
 
     main_circuit = FileOpen(fname_cont).open()
-    nc = compile_numerical_circuit_at(main_circuit, t_idx=None)
+    nc = compile_numerical_circuit_at(main_circuit, scn_idx=0, t_idx=None)
 
     # for cnt in main_circuit.contingencies:
     #
@@ -97,7 +97,7 @@ def test_bus_indexing_remap():
     fname_cont = os.path.join('data', 'grids', 'IEEE14 - multi-island hvdc.gridcal')
 
     main_circuit = FileOpen(fname_cont).open()
-    nc = compile_numerical_circuit_at(main_circuit, t_idx=None)
+    nc = compile_numerical_circuit_at(main_circuit, scn_idx=0, t_idx=None)
 
     islands = nc.split_into_islands()
 

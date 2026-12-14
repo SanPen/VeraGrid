@@ -1,0 +1,1087 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.fmu.coordinator &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.fmu.coordinator</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.fmu.coordinator</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Solver-agnostic FMI 3 Model Exchange lifecycle coordination.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.Elements.protocol</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FmiThreeWorkerCompletedIntegratorStepResult</span><span class="p">,</span>
+    <span class="n">FmiThreeWorkerDiscreteStatesResult</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.Elements.session</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FmiThreeNumericSession</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">FmuMeEvaluationBudget</span>
+
+
+<div class="viewcode-block" id="FmiThreeModelExchangeCoordinator">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.coordinator.FmiThreeModelExchangeCoordinator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FmiThreeModelExchangeCoordinator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Own accepted/candidate FMI state without choosing a numerical method.</span>
+
+<span class="sd">    The coordinator takes ownership of one initialized-or-new FMI 3 session.</span>
+<span class="sd">    It manages FMI lifecycle, event convergence, and native rollback while the</span>
+<span class="sd">    caller retains integration, step-size, and event-localization policy.</span>
+
+<span class="sd">    :param session: Isolated Model Exchange session transferred to this owner.</span>
+<span class="sd">    :param maximum_event_iterations: Positive bound for one Event Mode fixpoint.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;_session&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_maximum_event_iterations&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_initialized&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_has_checkpoint&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_accepted_time&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_accepted_states&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_accepted_inputs&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_accepted_derivatives&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_accepted_readable_values&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_accepted_event_indicators&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_accepted_nominals&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_next_event_time&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_candidate_time&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_candidate_states&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_candidate_inputs&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_candidate_derivatives&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_candidate_readable_values&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_candidate_event_indicators&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">session</span><span class="p">:</span> <span class="n">FmiThreeNumericSession</span><span class="p">,</span>
+        <span class="n">maximum_event_iterations</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store one session and an explicit finite event-iteration bound.</span>
+
+<span class="sd">        :param session: Isolated Model Exchange session transferred to this owner.</span>
+<span class="sd">        :param maximum_event_iterations: Positive Event Mode iteration limit.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="nb">isinstance</span><span class="p">(</span><span class="n">maximum_event_iterations</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">maximum_event_iterations</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">maximum_event_iterations</span> <span class="o">&lt;=</span> <span class="mi">1024</span>
+        <span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 maximum Event Mode iterations must be an integer between 1 and 1024&quot;</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="p">:</span> <span class="n">FmiThreeNumericSession</span> <span class="o">=</span> <span class="n">session</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_maximum_event_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">maximum_event_iterations</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_has_checkpoint</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_states</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_inputs</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_derivatives</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_event_indicators</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_nominals</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_next_event_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_states</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_inputs</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_derivatives</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_event_indicators</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="FmiThreeModelExchangeCoordinator.supports_rollback">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.coordinator.FmiThreeModelExchangeCoordinator.supports_rollback">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">supports_rollback</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether native accepted-point rollback is available.</span>
+
+<span class="sd">        :return: ``True`` when the FMU declared Get/Set/FreeFMUState.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">supports_fmu_state_checkpoint</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeModelExchangeCoordinator.has_pending_candidate">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.coordinator.FmiThreeModelExchangeCoordinator.has_pending_candidate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">has_pending_candidate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether one candidate awaits acceptance or rejection.</span>
+
+<span class="sd">        :return: ``True`` after evaluation and before its resolution.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeModelExchangeCoordinator.get_next_event_time">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.coordinator.FmiThreeModelExchangeCoordinator.get_next_event_time">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_next_event_time</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the latest accepted FMI time-event request.</span>
+
+<span class="sd">        :return: Absolute next event time or ``None`` when undefined.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_next_event_time</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeModelExchangeCoordinator.get_accepted_point">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.coordinator.FmiThreeModelExchangeCoordinator.get_accepted_point">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_accepted_point</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span>
+        <span class="nb">float</span><span class="p">,</span>
+        <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return immutable accepted time, states, inputs, outputs, and scales.</span>
+
+<span class="sd">        :return: Time, states, inputs, readable values, event indicators,</span>
+<span class="sd">            continuous-state nominals, and accepted derivatives.</span>
+<span class="sd">        :raises RuntimeError: If initialization has not established a point.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_states</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_inputs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_derivatives</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_readable_values</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_event_indicators</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_nominals</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_time</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_states</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_inputs</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_readable_values</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_event_indicators</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_nominals</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_derivatives</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 coordinator has no initialized accepted point&quot;</span>
+            <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_clear_candidate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Clear the bounded candidate snapshot without changing native state.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_time</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_states</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_inputs</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_derivatives</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_readable_values</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_event_indicators</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_settle_event_mode</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">entry_time</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">evaluation_budget</span><span class="p">:</span> <span class="n">FmuMeEvaluationBudget</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span>
+        <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Converge one bounded Event Mode and return its continuous snapshot.</span>
+
+<span class="sd">        :param entry_time: Exact finite time at which Event Mode was entered.</span>
+<span class="sd">        :param evaluation_budget: Optional owner-provided runtime-call budget.</span>
+<span class="sd">        :return: States, readable values, event indicators, and state nominals.</span>
+<span class="sd">        :raises RuntimeError: If the FMU requests simulation termination.</span>
+<span class="sd">        :raises RuntimeError: If the discrete-state fixpoint exceeds its bound.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">normalized_entry_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">entry_time</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">normalized_entry_time</span><span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMI 3 Event Mode entry time must be finite&quot;</span><span class="p">)</span>
+
+        <span class="n">converged</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">event_iteration</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">event_iteration</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_maximum_event_iterations</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">discrete_result</span><span class="p">:</span> <span class="n">FmiThreeWorkerDiscreteStatesResult</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">update_model_exchange_discrete_states</span><span class="p">()</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">discrete_result</span><span class="o">.</span><span class="n">terminate_simulation</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="s2">&quot;FMI 3 Model Exchange requested termination in Event Mode&quot;</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="n">discrete_result</span><span class="o">.</span><span class="n">next_event_time_defined</span><span class="p">:</span>
+                <span class="n">normalized_next_event_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
+                    <span class="n">discrete_result</span><span class="o">.</span><span class="n">next_event_time</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="p">(</span>
+                    <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">normalized_next_event_time</span><span class="p">)</span>
+                    <span class="ow">and</span> <span class="n">normalized_next_event_time</span> <span class="o">&gt;</span> <span class="n">normalized_entry_time</span>
+                <span class="p">):</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_next_event_time</span> <span class="o">=</span> <span class="n">normalized_next_event_time</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                        <span class="s2">&quot;FMI 3 nextEventTime must be finite and follow Event Mode entry&quot;</span>
+                    <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_next_event_time</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">discrete_result</span><span class="o">.</span><span class="n">discrete_states_need_update</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">converged</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">break</span>
+        <span class="k">if</span> <span class="n">converged</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 Model Exchange Event Mode exceeded its iteration bound&quot;</span>
+            <span class="p">)</span>
+        <span class="c1"># Only a converged discrete state may return to continuous evaluation.</span>
+        <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">enter_model_exchange_continuous_time_mode</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">state_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">state_values</span><span class="p">,</span> <span class="n">readable_values</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">read_model_exchange_state_and_values</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">event_indicators</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">get_model_exchange_event_indicators</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">nominal_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">get_model_exchange_continuous_state_nominals</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">state_values</span><span class="p">,</span> <span class="n">readable_values</span><span class="p">,</span> <span class="n">event_indicators</span><span class="p">,</span> <span class="n">nominal_values</span>
+
+<div class="viewcode-block" id="FmiThreeModelExchangeCoordinator.initialize">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.coordinator.FmiThreeModelExchangeCoordinator.initialize">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">start_time</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">stop_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">relative_tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">initial_writable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">evaluation_budget</span><span class="p">:</span> <span class="n">FmuMeEvaluationBudget</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize, settle initial Event Mode, and establish acceptance.</span>
+
+<span class="sd">        :param start_time: Finite simulation start time.</span>
+<span class="sd">        :param stop_time: Optional finite stop time greater than the start.</span>
+<span class="sd">        :param relative_tolerance: Optional finite positive relative tolerance.</span>
+<span class="sd">        :param initial_writable_values: Complete bound FMI input vector.</span>
+<span class="sd">        :param evaluation_budget: Optional owner-provided initialization budget.</span>
+<span class="sd">        :return: Accepted continuous states and readable values.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;FMI 3 coordinator is already initialized&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">initialize_model_exchange</span><span class="p">(</span>
+            <span class="n">start_time</span><span class="o">=</span><span class="n">start_time</span><span class="p">,</span>
+            <span class="n">stop_time</span><span class="o">=</span><span class="n">stop_time</span><span class="p">,</span>
+            <span class="n">relative_tolerance</span><span class="o">=</span><span class="n">relative_tolerance</span><span class="p">,</span>
+            <span class="n">initial_writable_float64_values</span><span class="o">=</span><span class="n">initial_writable_values</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">state_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">event_indicators</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">nominal_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="p">(</span>
+            <span class="n">state_values</span><span class="p">,</span>
+            <span class="n">readable_values</span><span class="p">,</span>
+            <span class="n">event_indicators</span><span class="p">,</span>
+            <span class="n">nominal_values</span><span class="p">,</span>
+        <span class="p">)</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settle_event_mode</span><span class="p">(</span>
+            <span class="n">entry_time</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">start_time</span><span class="p">),</span>
+            <span class="n">evaluation_budget</span><span class="o">=</span><span class="n">evaluation_budget</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="c1"># Capture derivatives at the exact continuous point so the no-checkpoint</span>
+        <span class="c1"># branch can later prove that visible reconstruction is lossless.</span>
+        <span class="n">accepted_derivatives</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">evaluated_readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">accepted_derivatives</span><span class="p">,</span> <span class="n">evaluated_readable_values</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">evaluate_model_exchange</span><span class="p">(</span>
+                <span class="n">time_value</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">start_time</span><span class="p">),</span>
+                <span class="n">continuous_state_values</span><span class="o">=</span><span class="n">state_values</span><span class="p">,</span>
+                <span class="n">writable_float64_values</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">initial_writable_values</span><span class="p">),</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="c1"># Presenting the exact continuous point may legitimately refresh</span>
+        <span class="c1"># outputs after Event Mode.  The post-evaluation values, rather than</span>
+        <span class="c1"># the earlier Event Mode observation, define the accepted point.</span>
+        <span class="n">readable_values</span> <span class="o">=</span> <span class="n">evaluated_readable_values</span>
+        <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">event_indicators</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">get_model_exchange_event_indicators</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="c1"># Native state is retained when available.  Standards-conforming FMUs</span>
+        <span class="c1"># without Get/Set FMU State use exact visible reconstruction instead.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">supports_fmu_state_checkpoint</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">save_checkpoint</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_has_checkpoint</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_has_checkpoint</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_time</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">start_time</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_states</span> <span class="o">=</span> <span class="n">state_values</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_inputs</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">initial_writable_values</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_derivatives</span> <span class="o">=</span> <span class="n">accepted_derivatives</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_readable_values</span> <span class="o">=</span> <span class="n">readable_values</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_event_indicators</span> <span class="o">=</span> <span class="n">event_indicators</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_nominals</span> <span class="o">=</span> <span class="n">nominal_values</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_clear_candidate</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">return</span> <span class="n">state_values</span><span class="p">,</span> <span class="n">readable_values</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_reconstruct_and_validate_point</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">time_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">state_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">writable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">expected_derivative_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">expected_readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">expected_event_indicators</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">evaluation_budget</span><span class="p">:</span> <span class="n">FmuMeEvaluationBudget</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Re-present and exactly validate one visible continuous point.</span>
+
+<span class="sd">        This is a fail-closed compatibility boundary for FMI 3 FMUs that do not</span>
+<span class="sd">        implement Get/Set FMU State.  It does not claim to reconstruct hidden</span>
+<span class="sd">        delay buffers, Event Mode state, or vendor-private state.</span>
+
+<span class="sd">        :param time_value: Exact stored point time.</span>
+<span class="sd">        :param state_values: Exact stored continuous states.</span>
+<span class="sd">        :param writable_values: Exact stored writable inputs.</span>
+<span class="sd">        :param expected_derivative_values: Previously observed derivatives.</span>
+<span class="sd">        :param expected_readable_values: Previously observed bound outputs.</span>
+<span class="sd">        :param expected_event_indicators: Previously observed indicators.</span>
+<span class="sd">        :param evaluation_budget: Optional owner-provided runtime-call budget.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        :raises RuntimeError: If any visible value differs after reconstruction.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">reconstructed_derivatives</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">reconstructed_readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">reconstructed_derivatives</span><span class="p">,</span> <span class="n">reconstructed_readable_values</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">evaluate_model_exchange</span><span class="p">(</span>
+                <span class="n">time_value</span><span class="o">=</span><span class="n">time_value</span><span class="p">,</span>
+                <span class="n">continuous_state_values</span><span class="o">=</span><span class="n">state_values</span><span class="p">,</span>
+                <span class="n">writable_float64_values</span><span class="o">=</span><span class="n">writable_values</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">reconstructed_event_indicators</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">get_model_exchange_event_indicators</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">reconstructed_derivatives</span> <span class="o">==</span> <span class="n">expected_derivative_values</span>
+            <span class="ow">and</span> <span class="n">reconstructed_readable_values</span> <span class="o">==</span> <span class="n">expected_readable_values</span>
+            <span class="ow">and</span> <span class="n">reconstructed_event_indicators</span> <span class="o">==</span> <span class="n">expected_event_indicators</span>
+        <span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 no-checkpoint visible reconstruction detected &quot;</span>
+                <span class="s2">&quot;unsupported observable state leakage&quot;</span>
+            <span class="p">)</span>
+
+<div class="viewcode-block" id="FmiThreeModelExchangeCoordinator.evaluate_candidate">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.coordinator.FmiThreeModelExchangeCoordinator.evaluate_candidate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate_candidate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">time_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">continuous_state_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">writable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">presented_derivative_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">presented_readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Evaluate one candidate without accepting or integrating it.</span>
+
+<span class="sd">        :param time_value: Candidate time not earlier than the accepted time.</span>
+<span class="sd">        :param continuous_state_values: Complete solver-provided candidate state.</span>
+<span class="sd">        :param writable_values: Complete bound FMI input vector at the candidate.</span>
+<span class="sd">        :param presented_derivative_values: Derivatives already read at this exact point.</span>
+<span class="sd">        :param presented_readable_values: Outputs already read at this exact point.</span>
+<span class="sd">        :return: Derivatives, readable values, and event indicators.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">accepted_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_time</span>
+        <span class="n">accepted_states</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_states</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span>
+            <span class="ow">and</span> <span class="n">accepted_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">accepted_states</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 candidate evaluation requires one free initialized slot&quot;</span>
+            <span class="p">)</span>
+        <span class="n">normalized_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">time_value</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">normalized_time</span><span class="p">)</span> <span class="ow">and</span> <span class="n">normalized_time</span> <span class="o">&gt;=</span> <span class="n">accepted_time</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 candidate time must be finite and not precede acceptance&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">continuous_state_values</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">accepted_states</span><span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 candidate state cardinality differs from acceptance&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">presented_derivative_values</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">presented_readable_values</span> <span class="ow">is</span> <span class="kc">None</span>
+        <span class="p">):</span>
+            <span class="n">derivative_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+            <span class="n">readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+            <span class="n">derivative_values</span><span class="p">,</span> <span class="n">readable_values</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">evaluate_model_exchange</span><span class="p">(</span>
+                    <span class="n">time_value</span><span class="o">=</span><span class="n">normalized_time</span><span class="p">,</span>
+                    <span class="n">continuous_state_values</span><span class="o">=</span><span class="n">continuous_state_values</span><span class="p">,</span>
+                    <span class="n">writable_float64_values</span><span class="o">=</span><span class="n">writable_values</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">presented_derivative_values</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="ow">and</span> <span class="n">presented_readable_values</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">presented_derivative_values</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">accepted_states</span><span class="p">)</span>
+            <span class="p">):</span>
+                <span class="n">derivative_values</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">presented_derivative_values</span><span class="p">)</span>
+                <span class="n">readable_values</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">presented_readable_values</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">&quot;FMI 3 presented candidate derivatives and outputs must be &quot;</span>
+                    <span class="s2">&quot;complete and supplied together&quot;</span>
+                <span class="p">)</span>
+        <span class="n">event_indicators</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">get_model_exchange_event_indicators</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_time</span> <span class="o">=</span> <span class="n">normalized_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_states</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">continuous_state_values</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_inputs</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">writable_values</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_derivatives</span> <span class="o">=</span> <span class="n">derivative_values</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_readable_values</span> <span class="o">=</span> <span class="n">readable_values</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_event_indicators</span> <span class="o">=</span> <span class="n">event_indicators</span>
+        <span class="k">return</span> <span class="n">derivative_values</span><span class="p">,</span> <span class="n">readable_values</span><span class="p">,</span> <span class="n">event_indicators</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeModelExchangeCoordinator.evaluate_probe">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.coordinator.FmiThreeModelExchangeCoordinator.evaluate_probe">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate_probe</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">time_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">continuous_state_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">writable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Evaluate a temporary continuous point without creating a candidate.</span>
+
+<span class="sd">        Successive residual and Jacobian probes stay in Continuous-Time Mode.</span>
+<span class="sd">        The logical solver transaction restores its accepted or pending point</span>
+<span class="sd">        once, after the complete solve or localization operation.</span>
+
+<span class="sd">        :param time_value: Finite probe time not earlier than acceptance.</span>
+<span class="sd">        :param continuous_state_values: Complete solver-provided probe state.</span>
+<span class="sd">        :param writable_values: Complete bound FMI input vector.</span>
+<span class="sd">        :return: Derivatives and readable values at the probe point.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">accepted_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_time</span>
+        <span class="n">accepted_states</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_states</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span>
+            <span class="ow">and</span> <span class="n">accepted_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">accepted_states</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 probe evaluation requires an initialized accepted point&quot;</span>
+            <span class="p">)</span>
+        <span class="n">normalized_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">time_value</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">normalized_time</span><span class="p">)</span> <span class="ow">and</span> <span class="n">normalized_time</span> <span class="o">&gt;=</span> <span class="n">accepted_time</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 probe time must be finite and not precede acceptance&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">continuous_state_values</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">accepted_states</span><span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 probe state cardinality differs from acceptance&quot;</span>
+            <span class="p">)</span>
+        <span class="n">derivative_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">derivative_values</span><span class="p">,</span> <span class="n">readable_values</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">evaluate_model_exchange</span><span class="p">(</span>
+                <span class="n">time_value</span><span class="o">=</span><span class="n">normalized_time</span><span class="p">,</span>
+                <span class="n">continuous_state_values</span><span class="o">=</span><span class="n">continuous_state_values</span><span class="p">,</span>
+                <span class="n">writable_float64_values</span><span class="o">=</span><span class="n">writable_values</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">derivative_values</span><span class="p">,</span> <span class="n">readable_values</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeModelExchangeCoordinator.evaluate_event_indicators_probe">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.coordinator.FmiThreeModelExchangeCoordinator.evaluate_event_indicators_probe">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate_event_indicators_probe</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">time_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">continuous_state_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">point_is_presented</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">evaluation_budget</span><span class="p">:</span> <span class="n">FmuMeEvaluationBudget</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Evaluate event indicators inside the current candidate interval.</span>
+
+<span class="sd">        The caller supplies an interpolated continuous state while this</span>
+<span class="sd">        coordinator preserves the already prepared candidate.  Restoring that</span>
+<span class="sd">        candidate after every probe keeps accept_candidate() independent</span>
+<span class="sd">        while native checkpoint restoration preserves hidden FMU state.</span>
+
+<span class="sd">        :param time_value: Probe time inside the accepted-candidate interval.</span>
+<span class="sd">        :param continuous_state_values: Interpolated complete state vector.</span>
+<span class="sd">        :param point_is_presented: Whether the preceding BE solve left this exact point visible.</span>
+<span class="sd">        :param evaluation_budget: Optional owner-provided runtime-call budget.</span>
+<span class="sd">        :return: Event indicators at the probe point.</span>
+<span class="sd">        :raises RuntimeError: If no complete candidate interval is available.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">accepted_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_time</span>
+        <span class="n">accepted_states</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_states</span>
+        <span class="n">candidate_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_time</span>
+        <span class="n">candidate_states</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_states</span>
+        <span class="n">candidate_inputs</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_inputs</span>
+        <span class="n">candidate_derivatives</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_derivatives</span>
+        <span class="p">)</span>
+        <span class="n">candidate_readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_readable_values</span>
+        <span class="p">)</span>
+        <span class="n">candidate_event_indicators</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_event_indicators</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span>
+            <span class="ow">and</span> <span class="n">accepted_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">accepted_states</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">candidate_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">candidate_states</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">candidate_inputs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">candidate_derivatives</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">candidate_readable_values</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">candidate_event_indicators</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 event-indicator probe requires a complete candidate interval&quot;</span>
+            <span class="p">)</span>
+
+        <span class="n">normalized_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">time_value</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">normalized_time</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="n">accepted_time</span> <span class="o">&lt;=</span> <span class="n">normalized_time</span> <span class="o">&lt;=</span> <span class="n">candidate_time</span>
+        <span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 event-indicator probe must remain inside its candidate interval&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">continuous_state_values</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">accepted_states</span><span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 event-indicator probe state cardinality differs from acceptance&quot;</span>
+            <span class="p">)</span>
+
+        <span class="c1"># A method-consistent localization solve already leaves its final point</span>
+        <span class="c1"># visible. Compatibility callers may still present the point here.</span>
+        <span class="k">if</span> <span class="n">point_is_presented</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">evaluate_model_exchange</span><span class="p">(</span>
+                <span class="n">time_value</span><span class="o">=</span><span class="n">normalized_time</span><span class="p">,</span>
+                <span class="n">continuous_state_values</span><span class="o">=</span><span class="n">continuous_state_values</span><span class="p">,</span>
+                <span class="n">writable_float64_values</span><span class="o">=</span><span class="n">candidate_inputs</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">probe_event_indicators</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">get_model_exchange_event_indicators</span><span class="p">()</span>
+        <span class="p">)</span>
+
+        <span class="c1"># The native instance must again represent the prepared endpoint before</span>
+        <span class="c1"># it can be accepted or rejected by the surrounding transaction.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">supports_fmu_state_checkpoint</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">restore_checkpoint</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">restored_derivatives</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+            <span class="n">restored_readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+            <span class="n">restored_derivatives</span><span class="p">,</span> <span class="n">restored_readable_values</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">evaluate_model_exchange</span><span class="p">(</span>
+                    <span class="n">time_value</span><span class="o">=</span><span class="n">candidate_time</span><span class="p">,</span>
+                    <span class="n">continuous_state_values</span><span class="o">=</span><span class="n">candidate_states</span><span class="p">,</span>
+                    <span class="n">writable_float64_values</span><span class="o">=</span><span class="n">candidate_inputs</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">restored_event_indicators</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">get_model_exchange_event_indicators</span><span class="p">()</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">restored_derivatives</span> <span class="o">==</span> <span class="n">candidate_derivatives</span>
+                <span class="ow">and</span> <span class="n">restored_readable_values</span> <span class="o">==</span> <span class="n">candidate_readable_values</span>
+                <span class="ow">and</span> <span class="n">restored_event_indicators</span> <span class="o">==</span> <span class="n">candidate_event_indicators</span>
+            <span class="p">):</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="s2">&quot;FMI 3 checkpoint restoration did not re-establish the &quot;</span>
+                    <span class="s2">&quot;pending endpoint&quot;</span>
+                <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_reconstruct_and_validate_point</span><span class="p">(</span>
+                <span class="n">time_value</span><span class="o">=</span><span class="n">candidate_time</span><span class="p">,</span>
+                <span class="n">state_values</span><span class="o">=</span><span class="n">candidate_states</span><span class="p">,</span>
+                <span class="n">writable_values</span><span class="o">=</span><span class="n">candidate_inputs</span><span class="p">,</span>
+                <span class="n">expected_derivative_values</span><span class="o">=</span><span class="n">candidate_derivatives</span><span class="p">,</span>
+                <span class="n">expected_readable_values</span><span class="o">=</span><span class="n">candidate_readable_values</span><span class="p">,</span>
+                <span class="n">expected_event_indicators</span><span class="o">=</span><span class="n">candidate_event_indicators</span><span class="p">,</span>
+                <span class="n">evaluation_budget</span><span class="o">=</span><span class="n">evaluation_budget</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">probe_event_indicators</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeModelExchangeCoordinator.reject_candidate">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.coordinator.FmiThreeModelExchangeCoordinator.reject_candidate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reject_candidate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">evaluation_budget</span><span class="p">:</span> <span class="n">FmuMeEvaluationBudget</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Restore the accepted native point and clear the candidate.</span>
+
+<span class="sd">        :param evaluation_budget: Optional owner-provided runtime-call budget.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        :raises RuntimeError: If no complete accepted point exists.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">accepted_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_time</span>
+        <span class="n">accepted_states</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_states</span>
+        <span class="n">accepted_inputs</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_inputs</span>
+        <span class="n">accepted_derivatives</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_derivatives</span>
+        <span class="p">)</span>
+        <span class="n">accepted_readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_readable_values</span>
+        <span class="p">)</span>
+        <span class="n">accepted_event_indicators</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_event_indicators</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span>
+            <span class="ow">and</span> <span class="n">accepted_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">accepted_states</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">accepted_inputs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">accepted_derivatives</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">accepted_readable_values</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">accepted_event_indicators</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">supports_fmu_state_checkpoint</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">restore_checkpoint</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_reconstruct_and_validate_point</span><span class="p">(</span>
+                    <span class="n">time_value</span><span class="o">=</span><span class="n">accepted_time</span><span class="p">,</span>
+                    <span class="n">state_values</span><span class="o">=</span><span class="n">accepted_states</span><span class="p">,</span>
+                    <span class="n">writable_values</span><span class="o">=</span><span class="n">accepted_inputs</span><span class="p">,</span>
+                    <span class="n">expected_derivative_values</span><span class="o">=</span><span class="n">accepted_derivatives</span><span class="p">,</span>
+                    <span class="n">expected_readable_values</span><span class="o">=</span><span class="n">accepted_readable_values</span><span class="p">,</span>
+                    <span class="n">expected_event_indicators</span><span class="o">=</span><span class="n">accepted_event_indicators</span><span class="p">,</span>
+                    <span class="n">evaluation_budget</span><span class="o">=</span><span class="n">evaluation_budget</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_clear_candidate</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 rejection requires a complete accepted point&quot;</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeModelExchangeCoordinator.accept_candidate">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.coordinator.FmiThreeModelExchangeCoordinator.accept_candidate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">accept_candidate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">importer_detected_event</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">evaluation_budget</span><span class="p">:</span> <span class="n">FmuMeEvaluationBudget</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">complete_integrator_step</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Accept one candidate and settle Event Mode when requested.</span>
+
+<span class="sd">        :param importer_detected_event: Whether the solver localized an event at</span>
+<span class="sd">            the candidate point.</span>
+<span class="sd">        :param evaluation_budget: Optional owner-provided runtime-call budget.</span>
+<span class="sd">        :param complete_integrator_step: False only when synchronizing inputs at the</span>
+<span class="sd">            already accepted time; no integration step has occurred.</span>
+<span class="sd">        :return: Accepted continuous states and readable values after events.</span>
+<span class="sd">        :raises RuntimeError: If the FMU requests simulation termination.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">candidate_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_time</span>
+        <span class="n">candidate_states</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_states</span>
+        <span class="n">candidate_inputs</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_inputs</span>
+        <span class="n">candidate_readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_readable_values</span>
+        <span class="p">)</span>
+        <span class="n">candidate_derivatives</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_derivatives</span>
+        <span class="p">)</span>
+        <span class="n">candidate_event_indicators</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_event_indicators</span>
+        <span class="p">)</span>
+        <span class="n">previous_nominals</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_nominals</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">has_pending_candidate</span><span class="p">()</span>
+            <span class="ow">and</span> <span class="n">candidate_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">candidate_states</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">candidate_inputs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">candidate_derivatives</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">candidate_readable_values</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">candidate_event_indicators</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">previous_nominals</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 candidate acceptance requires a complete candidate&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">complete_integrator_step</span> <span class="ow">and</span> <span class="n">candidate_time</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_time</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU input synchronization must stay at the accepted time&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">complete_integrator_step</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">needs_completed_integrator_step</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">completed_result</span><span class="p">:</span> <span class="n">FmiThreeWorkerCompletedIntegratorStepResult</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">complete_model_exchange_integrator_step</span><span class="p">(</span>
+                    <span class="n">no_set_fmu_state_prior_to_current_point</span><span class="o">=</span><span class="p">(</span>
+                        <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">supports_fmu_state_checkpoint</span><span class="p">()</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">completed_result</span><span class="o">.</span><span class="n">terminate_simulation</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="s2">&quot;FMI 3 Model Exchange requested simulation termination&quot;</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">completed_step_requested_event</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">completed_result</span><span class="o">.</span><span class="n">enter_event_mode</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">completed_step_requested_event</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">event_is_required</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="nb">bool</span><span class="p">(</span><span class="n">importer_detected_event</span><span class="p">)</span> <span class="ow">or</span> <span class="n">completed_step_requested_event</span>
+        <span class="p">)</span>
+        <span class="n">accepted_states</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">accepted_derivatives</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">accepted_readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">accepted_event_indicators</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">accepted_nominals</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">event_is_required</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">enter_model_exchange_event_mode</span><span class="p">()</span>
+            <span class="p">(</span>
+                <span class="n">accepted_states</span><span class="p">,</span>
+                <span class="n">accepted_readable_values</span><span class="p">,</span>
+                <span class="n">accepted_event_indicators</span><span class="p">,</span>
+                <span class="n">accepted_nominals</span><span class="p">,</span>
+            <span class="p">)</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settle_event_mode</span><span class="p">(</span>
+                <span class="n">entry_time</span><span class="o">=</span><span class="n">candidate_time</span><span class="p">,</span>
+                <span class="n">evaluation_budget</span><span class="o">=</span><span class="n">evaluation_budget</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">evaluated_readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+            <span class="n">accepted_derivatives</span><span class="p">,</span> <span class="n">evaluated_readable_values</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">evaluate_model_exchange</span><span class="p">(</span>
+                    <span class="n">time_value</span><span class="o">=</span><span class="n">candidate_time</span><span class="p">,</span>
+                    <span class="n">continuous_state_values</span><span class="o">=</span><span class="n">accepted_states</span><span class="p">,</span>
+                    <span class="n">writable_float64_values</span><span class="o">=</span><span class="n">candidate_inputs</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">evaluated_readable_values</span> <span class="o">==</span> <span class="n">accepted_readable_values</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="s2">&quot;FMI 3 post-event readable values changed while capturing &quot;</span>
+                    <span class="s2">&quot;accepted derivatives&quot;</span>
+                <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">accepted_states</span> <span class="o">=</span> <span class="n">candidate_states</span>
+            <span class="n">accepted_derivatives</span> <span class="o">=</span> <span class="n">candidate_derivatives</span>
+            <span class="n">accepted_readable_values</span> <span class="o">=</span> <span class="n">candidate_readable_values</span>
+            <span class="n">accepted_event_indicators</span> <span class="o">=</span> <span class="n">candidate_event_indicators</span>
+            <span class="n">accepted_nominals</span> <span class="o">=</span> <span class="n">previous_nominals</span>
+        <span class="c1"># Replacing the checkpoint commits the new accepted FMI internal state</span>
+        <span class="c1"># only for FMUs that implement the optional state API.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">supports_fmu_state_checkpoint</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">evaluation_budget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">evaluation_budget</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">save_checkpoint</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_has_checkpoint</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_has_checkpoint</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_time</span> <span class="o">=</span> <span class="n">candidate_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_states</span> <span class="o">=</span> <span class="n">accepted_states</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_inputs</span> <span class="o">=</span> <span class="n">candidate_inputs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_derivatives</span> <span class="o">=</span> <span class="n">accepted_derivatives</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_readable_values</span> <span class="o">=</span> <span class="n">accepted_readable_values</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_event_indicators</span> <span class="o">=</span> <span class="n">accepted_event_indicators</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_nominals</span> <span class="o">=</span> <span class="n">accepted_nominals</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_clear_candidate</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">accepted_states</span><span class="p">,</span> <span class="n">accepted_readable_values</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeModelExchangeCoordinator.close">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.coordinator.FmiThreeModelExchangeCoordinator.close">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Release the owned session and clear all coordinator snapshots.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_session</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_has_checkpoint</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_time</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_states</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_inputs</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_derivatives</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_readable_values</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_event_indicators</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_accepted_nominals</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_next_event_time</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_clear_candidate</span><span class="p">()</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -19,7 +19,7 @@ def build_ptdf(grid: gce.MultiCircuit, converters_as_setpoint: bool) -> np.ndarr
     :param converters_as_setpoint: forwarded to make_acdc_ptdf
     :return: PTDF matrix
     """
-    nc = compile_numerical_circuit_at(grid, t_idx=None)
+    nc = compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None)
     return make_acdc_ptdf(nc=nc,
                           logger=Logger(),
                           bus_types=nc.bus_data.bus_types,

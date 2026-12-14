@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>☀️ Solar power wizard &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>☀️ Solar power wizard &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -58,13 +59,35 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">☀️ Solar power wizard</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-solar-power-wizard">0. Zero-to-Hero Guide: Solar Power Wizard</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#academic-physical-foundations">0.1 Academic &amp; Physical Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-intuition-why-planning-studies-need-weather-driven-pv-profiles">Level 1 — Intuition &amp; Why Planning Studies Need Weather-Driven PV Profiles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-core-mathematical-formulation-irradiance-temperature-capacity-factor">Level 2 — Core Mathematical Formulation (Irradiance, Temperature &amp; Capacity Factor)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-veragrid-algorithm-implementation-mechanics">Level 3 — VeraGrid Algorithm &amp; Implementation Mechanics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-interpretation-common-pitfalls">Level 4 — Interpretation &amp; Common Pitfalls</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-checklist-of-required-inputs">Step 1 — Checklist of Required Inputs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-path-a-generating-p-prof-via-the-veragrid-gui">Step 2 — Path A: Generating <code class="docutils literal notranslate"><span class="pre">P_prof</span></code> via the VeraGrid GUI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-path-b-end-to-end-python-api-workflow">Step 3 — Path B: End-to-End Python API Workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-result-interpretation-quality-checks">Step 4 — Result Interpretation &amp; Quality Checks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#input-summary-reference">Input Summary Reference</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#usage-from-the-graphical-interface">Usage from the graphical interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#inputs">Inputs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#example-python-code">Example Python code</a></li>
@@ -94,7 +117,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -129,6 +152,171 @@ profile is needed but no measured plant profile is available.</p>
 <p>The wizard is available from the generator context menu in the schematic and map editors. It requires an existing
 circuit time profile because the generated photovoltaic power is written into the generator active power profile
 (<code class="docutils literal notranslate"><span class="pre">P_prof</span></code>).</p>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-solar-power-wizard">
+<h2>0. Zero-to-Hero Guide: Solar Power Wizard<a class="headerlink" href="#zero-to-hero-guide-solar-power-wizard" title="Link to this heading"></a></h2>
+<p>This guide explains the physical photovoltaic (PV) modeling behind VeraGrid’s solar power wizard and walks you through generating weather-driven <code class="docutils literal notranslate"><span class="pre">P_prof</span></code> time series from bus coordinates and generator peak power.</p>
+<section id="academic-physical-foundations">
+<h3>0.1 Academic &amp; Physical Foundations<a class="headerlink" href="#academic-physical-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-intuition-why-planning-studies-need-weather-driven-pv-profiles">
+<h4>Level 1 — Intuition &amp; Why Planning Studies Need Weather-Driven PV Profiles<a class="headerlink" href="#level-1-intuition-why-planning-studies-need-weather-driven-pv-profiles" title="Link to this heading"></a></h4>
+<p>When modeling proposed or unmeasured solar plants in time-series power flow or OPF studies, no SCADA production history exists. Using a synthetic clear-sky curve ignores cloud transients and seasonal weather variability, which underestimates ramping and overstates capacity value. VeraGrid’s <strong>solar power wizard</strong> synthesizes realistic, site-specific hourly active-power planning profiles directly from geographic coordinates (<code class="docutils literal notranslate"><span class="pre">Latitude</span></code>, <code class="docutils literal notranslate"><span class="pre">Longitude</span></code>), rated peak power (<code class="docutils literal notranslate"><span class="pre">Pmax</span></code>), and the circuit’s <code class="docutils literal notranslate"><span class="pre">time_profile</span></code>.</p>
+</section>
+<section id="level-2-core-mathematical-formulation-irradiance-temperature-capacity-factor">
+<h4>Level 2 — Core Mathematical Formulation (Irradiance, Temperature &amp; Capacity Factor)<a class="headerlink" href="#level-2-core-mathematical-formulation-irradiance-temperature-capacity-factor" title="Link to this heading"></a></h4>
+<p>At each timestamp <img class="math" src="../_images/math/907a4add6d5db5b7f197f7924f1371b8ac404fe6.svg" alt="t"/>, DC photovoltaic output scales rated peak power <img class="math" src="../_images/math/3c40ad598ff9bbb629e9664f52b360818c72d8f3.svg" alt="P_{\text{rated}}"/> by plane-of-array irradiance <img class="math" src="../_images/math/1baff2aa7603b1e99c1a9fec8be09c57278af726.svg" alt="G_{\text{poa}}(t)"/> relative to standard test conditions (<img class="math" src="../_images/math/7b75dcace77cc05df89a1b8fceee6ac81a13d752.svg" alt="G_{\text{stc}} = 1000\ \text{W}/\text{m}^2"/>), a module temperature correction factor <img class="math" src="../_images/math/f47952172be494e496ed5d8c161db265d43b2323.svg" alt="f_T(t)"/>, and aggregate system losses <img class="math" src="../_images/math/8bf436411d558d00f1c996e216b2fea8d68c47e8.svg" alt="f_{\text{loss}}"/>, while inverter efficiency <img class="math" src="../_images/math/1f86856330f3b50d9bd5886098a1764bfc2a196c.svg" alt="\eta_{\text{inv}}(t)"/> converts DC to AC power:</p>
+<div class="math">
+<p><img src="../_images/math/38e59676e92a0a389cf534a6408069512c9deaf0.svg" alt="P_{dc}(t) = P_{\text{rated}} \cdot \frac{G_{poa}(t)}{G_{stc}} \cdot f_T(t) \cdot f_{loss}, \qquad P_{ac}(t) = \eta_{inv}(t) \cdot P_{dc}(t)"/></p>
+</div><p>To validate whether the synthesized profile is physically plausible for the site, compute its capacity factor <img class="math" src="../_images/math/34ad301baeea4d1b7cf11c18445fd82075e15228.svg" alt="CF"/> over total horizon <img class="math" src="../_images/math/e8dea8254118f111b5fb20895b03528c17566f06.svg" alt="T"/> (hours) with step <img class="math" src="../_images/math/b4ed9c2e208e08edeca8b1550ec0840acd090276.svg" alt="\Delta t"/>:</p>
+<div class="math">
+<p><img src="../_images/math/2e06954f54615aac6bc7272582ed75fba1db9ee5.svg" alt="CF = \frac{\sum_t P(t)\Delta t}{P_{rated} \cdot T}"/></p>
+</div></section>
+<section id="level-3-veragrid-algorithm-implementation-mechanics">
+<h4>Level 3 — VeraGrid Algorithm &amp; Implementation Mechanics<a class="headerlink" href="#level-3-veragrid-algorithm-implementation-mechanics" title="Link to this heading"></a></h4>
+<p>Under the hood, the wizard calls <code class="docutils literal notranslate"><span class="pre">get_pv_lib_weather_df</span></code> (in <code class="docutils literal notranslate"><span class="pre">VeraGrid.Gui.DeviceEditors.GeneratorEditor.SolarPowerWizard</span></code>), which:</p>
+<ol class="arabic simple">
+<li><p>Maps the sorted circuit <code class="docutils literal notranslate"><span class="pre">time_profile</span></code> to a PVGIS-compatible historical year range.</p></li>
+<li><p>Queries PVGIS hourly weather and PV production data via <code class="docutils literal notranslate"><span class="pre">pvlib</span></code> (requiring an active internet connection).</p></li>
+<li><p>Interpolates the PVGIS series over the union of PVGIS timestamps and the requested circuit timestamps so every circuit step receives an aligned value.</p></li>
+<li><p>Converts <code class="docutils literal notranslate"><span class="pre">data_frame[&quot;P&quot;]</span></code> from watts (<code class="docutils literal notranslate"><span class="pre">W</span></code>) to megawatts (<code class="docutils literal notranslate"><span class="pre">MW</span></code>) via <code class="docutils literal notranslate"><span class="pre">/</span> <span class="pre">1e6</span></code>, and writes the result into the generator’s <code class="docutils literal notranslate"><span class="pre">P_prof</span></code> <strong>only if</strong> its length matches the circuit time profile (rejecting mismatched lengths).</p></li>
+</ol>
+</section>
+<section id="level-4-interpretation-common-pitfalls">
+<h4>Level 4 — Interpretation &amp; Common Pitfalls<a class="headerlink" href="#level-4-interpretation-common-pitfalls" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Planning vs. Operational Fidelity</strong>: PVGIS defaults do not model local shading (terrain/buildings/vegetation), exact panel tilt/azimuth, specific module/inverter models, soiling/snow/dust, degradation, or outages/curtailment. Use measured SCADA profiles for operational validation.</p></li>
+<li><p><strong>Timestamp Alignment &amp; <code class="docutils literal notranslate"><span class="pre">NaN</span></code>s</strong>: An unsorted <code class="docutils literal notranslate"><span class="pre">time_profile</span></code> or unsupported date range can cause interpolation failures (<code class="docutils literal notranslate"><span class="pre">NaN</span></code> output). Ensure timestamps are sorted oldest to newest.</p></li>
+<li><p><strong>Smoothness vs. Local Variability</strong>: Typical meteorological data can appear smoother than real sub-hourly cloud transients; use measured site data if high-frequency variability is critical.</p></li>
+<li><p><strong>Unit Scaling</strong>: <code class="docutils literal notranslate"><span class="pre">pvlib</span></code> returns <code class="docutils literal notranslate"><span class="pre">data_frame[&quot;P&quot;]</span></code> in watts; forgetting <code class="docutils literal notranslate"><span class="pre">/</span> <span class="pre">1e6</span></code> would inject gigawatt-scale power into a megawatt model.</p></li>
+</ul>
+</section>
+</section>
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="step-1-checklist-of-required-inputs">
+<h4>Step 1 — Checklist of Required Inputs<a class="headerlink" href="#step-1-checklist-of-required-inputs" title="Link to this heading"></a></h4>
+<p>Before invoking the solar power wizard, verify:</p>
+<ol class="arabic simple">
+<li><p><strong>Circuit Time Profile</strong>: A valid, sorted (oldest-to-newest) datetime <code class="docutils literal notranslate"><span class="pre">time_profile</span></code> exists on the circuit.</p></li>
+<li><p><strong>Bus Coordinates</strong>: The generator’s host bus has <code class="docutils literal notranslate"><span class="pre">Latitude</span></code> in <code class="docutils literal notranslate"><span class="pre">[-90,</span> <span class="pre">90]</span></code> degrees and <code class="docutils literal notranslate"><span class="pre">Longitude</span></code> in <code class="docutils literal notranslate"><span class="pre">[-180,</span> <span class="pre">180]</span></code> degrees.</p></li>
+<li><p><strong>Generator Rating</strong>: The generator’s <code class="docutils literal notranslate"><span class="pre">Pmax</span></code> is set (<code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">0</span></code> MW).</p></li>
+<li><p><strong>Internet Access</strong>: Required to fetch PVGIS data through <code class="docutils literal notranslate"><span class="pre">pvlib</span></code>.</p></li>
+</ol>
+</section>
+<section id="step-2-path-a-generating-p-prof-via-the-veragrid-gui">
+<h4>Step 2 — Path A: Generating <code class="docutils literal notranslate"><span class="pre">P_prof</span></code> via the VeraGrid GUI<a class="headerlink" href="#step-2-path-a-generating-p-prof-via-the-veragrid-gui" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Create or Import Time Profile</strong>: Ensure the circuit <code class="docutils literal notranslate"><span class="pre">time_profile</span></code> is populated and sorted oldest to newest.</p></li>
+<li><p><strong>Place &amp; Configure Generator</strong>: Place a generator on a bus, set the bus <code class="docutils literal notranslate"><span class="pre">Latitude</span></code> (<code class="docutils literal notranslate"><span class="pre">-90</span></code> to <code class="docutils literal notranslate"><span class="pre">90</span></code> degrees) and <code class="docutils literal notranslate"><span class="pre">Longitude</span></code> (<code class="docutils literal notranslate"><span class="pre">-180</span></code> to <code class="docutils literal notranslate"><span class="pre">180</span></code> degrees), and set the generator <code class="docutils literal notranslate"><span class="pre">Pmax</span></code> (<code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">0</span></code> MW).</p></li>
+<li><p><strong>Open the Wizard</strong>: Right-click the generator in either the schematic or map editor and select the <strong>solar photovoltaic wizard</strong>.</p></li>
+<li><p><strong>Verify Inputs &amp; Generate</strong>: Check or edit <code class="docutils literal notranslate"><span class="pre">Latitude</span></code>, <code class="docutils literal notranslate"><span class="pre">Longitude</span></code>, and <code class="docutils literal notranslate"><span class="pre">Power</span></code> (MW), then press <strong>Generate</strong> (requires internet access for PVGIS).</p></li>
+<li><p><strong>Inspect &amp; Accept</strong>: Review the resulting <code class="docutils literal notranslate"><span class="pre">P</span> <span class="pre">(MW)</span></code> profile (checking day-night cycles, zero night values, no <code class="docutils literal notranslate"><span class="pre">NaN</span></code>s, and peak <img class="math" src="../_images/math/66153e2aeb7279d3c93b7e74e163062552d25e95.svg" alt="\le P_{\max}"/>), then press <strong>Accept</strong> to write the generated array into the generator’s <code class="docutils literal notranslate"><span class="pre">P_prof</span></code>.</p></li>
+</ol>
+</section>
+<section id="step-3-path-b-end-to-end-python-api-workflow">
+<h4>Step 3 — Path B: End-to-End Python API Workflow<a class="headerlink" href="#step-3-path-b-end-to-end-python-api-workflow" title="Link to this heading"></a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGrid.Gui.DeviceEditors.GeneratorEditor.SolarPowerWizard</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_pv_lib_weather_df</span>
+
+<span class="c1"># 1. Build a sorted hourly timestamp list matching the circuit time_profile</span>
+<span class="n">start_time</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="n">year</span><span class="o">=</span><span class="mi">2026</span><span class="p">,</span> <span class="n">month</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">day</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">hour</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">minute</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">time_array</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">start_time</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">24</span> <span class="o">*</span> <span class="mi">7</span><span class="p">)]</span>
+
+<span class="c1"># 2. Fetch PVGIS-backed PV production via pvlib</span>
+<span class="n">latitude</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">32.2</span>
+<span class="n">longitude</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">110.9</span>
+<span class="n">peak_power</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">20.0</span>  <span class="c1"># MW</span>
+
+<span class="n">ok</span><span class="p">:</span> <span class="nb">bool</span>
+<span class="n">data_frame</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+<span class="n">ok</span><span class="p">,</span> <span class="n">data_frame</span> <span class="o">=</span> <span class="n">get_pv_lib_weather_df</span><span class="p">(</span>
+    <span class="n">time_array</span><span class="o">=</span><span class="n">time_array</span><span class="p">,</span>
+    <span class="n">latitude</span><span class="o">=</span><span class="n">latitude</span><span class="p">,</span>
+    <span class="n">longitude</span><span class="o">=</span><span class="n">longitude</span><span class="p">,</span>
+    <span class="n">peak_power</span><span class="o">=</span><span class="n">peak_power</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># 3. Convert from W to MW and validate capacity factor</span>
+<span class="k">if</span> <span class="n">ok</span><span class="p">:</span>
+    <span class="n">power_mw</span> <span class="o">=</span> <span class="n">data_frame</span><span class="p">[</span><span class="s2">"P"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">/</span> <span class="mf">1e6</span>
+    <span class="n">cf</span> <span class="o">=</span> <span class="n">power_mw</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="n">peak_power</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">power_mw</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Peak: </span><span class="si">{</span><span class="n">power_mw</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> MW, Capacity Factor: </span><span class="si">{</span><span class="n">cf</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"The photovoltaic profile could not be generated"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="step-4-result-interpretation-quality-checks">
+<h4>Step 4 — Result Interpretation &amp; Quality Checks<a class="headerlink" href="#step-4-result-interpretation-quality-checks" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Check</p></th>
+<th class="head text-left"><p>Expected Behavior</p></th>
+<th class="head text-left"><p>Troubleshooting if Failed</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">NaN</span></code> values in <code class="docutils literal notranslate"><span class="pre">P_prof</span></code></strong></p></td>
+<td class="text-left"><p>No <code class="docutils literal notranslate"><span class="pre">NaN</span></code> entries; length equals <code class="docutils literal notranslate"><span class="pre">time_profile</span></code></p></td>
+<td class="text-left"><p>Verify <code class="docutils literal notranslate"><span class="pre">time_profile</span></code> is sorted oldest-to-newest and within supported span</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Nighttime &amp; peak values</strong></p></td>
+<td class="text-left"><p>Near <code class="docutils literal notranslate"><span class="pre">0</span></code> MW at night; <img class="math" src="../_images/math/c641e810cc041ee912b7ac80afd49651fe6c3ac4.svg" alt="\max P(t) \le P_{\max}"/></p></td>
+<td class="text-left"><p>Re-check <code class="docutils literal notranslate"><span class="pre">Pmax</span></code> units (MW) and <code class="docutils literal notranslate"><span class="pre">data_frame[&quot;P&quot;]</span> <span class="pre">/</span> <span class="pre">1e6</span></code> conversion</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Profile shape &amp; variability</strong></p></td>
+<td class="text-left"><p>Visible daily/seasonal structure; cloudy variability</p></td>
+<td class="text-left"><p>If too smooth, check source assumptions or use measured local weather data</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>PVGIS request fails (<code class="docutils literal notranslate"><span class="pre">ok</span> <span class="pre">==</span> <span class="pre">False</span></code>)</strong></p></td>
+<td class="text-left"><p>Downloads cleanly from PVGIS</p></td>
+<td class="text-left"><p>Check internet connection, valid <code class="docutils literal notranslate"><span class="pre">[-90,</span> <span class="pre">90]</span></code> / <code class="docutils literal notranslate"><span class="pre">[-180,</span> <span class="pre">180]</span></code> coordinates, and PVGIS availability</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Plausible annual energy</strong></p></td>
+<td class="text-left"><p>Realistic seasonal/diurnal variation and site <img class="math" src="../_images/math/34ad301baeea4d1b7cf11c18445fd82075e15228.svg" alt="CF"/></p></td>
+<td class="text-left"><p>Document PVGIS default tilt/azimuth assumptions or supply measured data</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="input-summary-reference">
+<h4>Input Summary Reference<a class="headerlink" href="#input-summary-reference" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Input</p></th>
+<th class="head text-left"><p>Meaning</p></th>
+<th class="head text-left"><p>Units</p></th>
+<th class="head text-left"><p>Valid Range</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Latitude</span></code></p></td>
+<td class="text-left"><p>Geographic latitude of the site</p></td>
+<td class="text-left"><p>degrees</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">-90</span></code> to <code class="docutils literal notranslate"><span class="pre">90</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Longitude</span></code></p></td>
+<td class="text-left"><p>Geographic longitude of the site</p></td>
+<td class="text-left"><p>degrees</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">-180</span></code> to <code class="docutils literal notranslate"><span class="pre">180</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Power</span></code> (<code class="docutils literal notranslate"><span class="pre">Pmax</span></code>)</p></td>
+<td class="text-left"><p>Generator photovoltaic peak power</p></td>
+<td class="text-left"><p>MW</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Time</span> <span class="pre">profile</span></code></p></td>
+<td class="text-left"><p>Circuit timestamps to align to</p></td>
+<td class="text-left"><p>datetime</p></td>
+<td class="text-left"><p>sorted oldest to newest</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
 <section id="usage-from-the-graphical-interface">
 <h2>Usage from the graphical interface<a class="headerlink" href="#usage-from-the-graphical-interface" title="Link to this heading"></a></h2>
 <ol class="arabic simple">
@@ -195,11 +383,11 @@ requested from PVGIS through <code class="docutils literal notranslate"><span cl
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Generate a photovoltaic profile using the same helper used by the GUI wizard.</span>
 
 <span class="sd">    :return: Nothing.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">start_time</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="n">year</span><span class="o">=</span><span class="mi">2026</span><span class="p">,</span> <span class="n">month</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">day</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">hour</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">minute</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">time_array</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
 
@@ -219,18 +407,18 @@ requested from PVGIS through <code class="docutils literal notranslate"><span cl
                                            <span class="n">peak_power</span><span class="o">=</span><span class="n">peak_power</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">ok</span><span class="p">:</span>
-        <span class="n">power_mw</span> <span class="o">=</span> <span class="n">data_frame</span><span class="p">[</span><span class="s2">&quot;P&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">/</span> <span class="mf">1e6</span>
+        <span class="n">power_mw</span> <span class="o">=</span> <span class="n">data_frame</span><span class="p">[</span><span class="s2">"P"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">/</span> <span class="mf">1e6</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">power_mw</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The photovoltaic profile could not be generated&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"The photovoltaic profile could not be generated"</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">main</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>The PVGIS field <code class="docutils literal notranslate"><span class="pre">P</span></code> is returned in W by <code class="docutils literal notranslate"><span class="pre">pvlib</span></code>. VeraGrid converts it to MW before storing it in the generator profile:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">power_mw</span> <span class="o">=</span> <span class="n">data_frame</span><span class="p">[</span><span class="s2">&quot;P&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">/</span> <span class="mf">1e6</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">power_mw</span> <span class="o">=</span> <span class="n">data_frame</span><span class="p">[</span><span class="s2">"P"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">/</span> <span class="mf">1e6</span>
 </pre></div>
 </div>
 </section>

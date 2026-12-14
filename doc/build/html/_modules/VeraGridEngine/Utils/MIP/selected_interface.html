@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Utils.MIP.selected_interface &mdash; VeraGrid 6.7.12 documentation</title>
+  <title>VeraGridEngine.Utils.MIP.selected_interface &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=b2832fc1"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -112,6 +112,7 @@
 <span class="sd">Uncomment the appropriate interface imports to use: Pulp or OrTools</span>
 <span class="sd">"""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">TypeAlias</span><span class="p">,</span> <span class="n">TYPE_CHECKING</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.optional_dependencies</span><span class="w"> </span><span class="kn">import</span> <span class="n">optional_dependency_failure</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">highspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Highs</span><span class="p">,</span> <span class="n">HighsModelStatus</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pulp</span><span class="w"> </span><span class="kn">import</span> <span class="n">HiGHS</span>
@@ -134,6 +135,7 @@
                                                             <span class="n">get_ortools_available_mip_solvers</span><span class="p">)</span>
     <span class="n">ORTOOLS_AVAILABLE</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="k">else</span><span class="p">:</span>
+    <span class="c1"># Older OR-Tools exports and incompatible native binaries must leave the PuLP path usable.</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.MIP.ortools_interface</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">LpExp</span> <span class="k">as</span> <span class="n">OrToolsLpExp</span><span class="p">,</span>
                                                                 <span class="n">LpVar</span> <span class="k">as</span> <span class="n">OrToolsLpVar</span><span class="p">,</span>
@@ -141,8 +143,10 @@
                                                                 <span class="n">get_ortools_available_mip_solvers</span><span class="p">)</span>
 
         <span class="n">ORTOOLS_AVAILABLE</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+        <span class="n">ORTOOLS_UNAVAILABLE_REASON</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">ImportError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
         <span class="n">ORTOOLS_AVAILABLE</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">ORTOOLS_UNAVAILABLE_REASON</span> <span class="o">=</span> <span class="n">optional_dependency_failure</span><span class="p">(</span><span class="s2">"ortools"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
         <span class="n">OrToolsLpModel</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">OrToolsLpExp</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">OrToolsLpVar</span> <span class="o">=</span> <span class="kc">None</span>

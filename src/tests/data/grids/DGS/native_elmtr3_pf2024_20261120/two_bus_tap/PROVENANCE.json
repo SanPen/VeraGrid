@@ -1,0 +1,30 @@
+{
+  "purpose": "Native ElmTr3 two-bus tap exports and their probe so src/tests never reads trunk/.",
+  "source": "trunk/power_factory_validation/elmtr3_two_bus_tap_20261123",
+  "source_commit": "b0e3d5c876 (PabloDJ, 2026-11-23, Preserve ElmTr3 nominal impedance across tap positions)",
+  "read_by": [
+    "FileFormats/PowerFactory/test_dgs_transformer3w_native.py"
+  ],
+  "native_bytes_unmodified": true,
+  "excluded": "Files not read by these tests stay in trunk/; no IP-restricted data.",
+  "files": [
+    {
+      "file": "probe.json",
+      "source": "trunk/power_factory_validation/elmtr3_two_bus_tap_20261123/probe.json",
+      "bytes": 4166,
+      "sha256": "c6bacca45f627dc7ab905841325449fe2253c37bf1291f92cd8548b3f4d44512"
+    },
+    {
+      "file": "hv_plus_low.dgs",
+      "source": "trunk/power_factory_validation/elmtr3_two_bus_tap_20261123/hv_plus_low.dgs",
+      "bytes": 5015,
+      "sha256": "d58f148636da9bb521182816309cccd1c8b5733dd7354aecf9077d3be69ca81f"
+    },
+    {
+      "file": "mv_plus_low.dgs",
+      "source": "trunk/power_factory_validation/elmtr3_two_bus_tap_20261123/mv_plus_low.dgs",
+      "bytes": 5015,
+      "sha256": "abeaa855c9d615d9917425c4268a7e2ccfd4e8e9b49dd43209a977f8b7771de9"
+    }
+  ]
+}

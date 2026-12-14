@@ -1,0 +1,94 @@
+{
+  "purpose": "One representative native ElmAsm case per test so src/tests never reads trunk/.",
+  "source_commit": "d9bd02325e (PabloDJ, 2026-11-13, Import native single-cage DGS RMS dynamics)",
+  "native_provenance": {
+    "native_job": "7bf5998c0d124895b9fa2402855890be",
+    "powerfactory_version": "24.0.2.0",
+    "native_dgs_unmodified": true,
+    "source": "Dedicated synthetic two-bus ElmAsm fixture",
+    "comparison_duration_s": 0.4,
+    "fault_start_s": 0.1,
+    "fault_clear_s": 0.2,
+    "fault_x_ohm": 50.0,
+    "native_step_s": 0.001,
+    "veragrid_steps_s": [
+      0.001,
+      0.00025,
+      0.000125
+    ],
+    "mechanical_model": "Native constant turbine power for generators and driven-load speed exponent for motors",
+    "private_bess_included": false,
+    "boolean_matrix_job": "b4e0c75eb0424a88ba903fb96bcef008",
+    "generator_controller_job": "863791fca3e64ebf8ed52b38a7ab621c",
+    "motor_controller_job_1ms": "00155a2b6842456babf22f1cd0d0f1f2",
+    "motor_controller_job_125us": "41889f425b104b66b5979936589b08fd",
+    "resistance_controller_job": "7877d74afbcc48158d112930f817749b",
+    "machine_type_probe_job": "aea65acaf546420cab433ffd5ac863fe",
+    "variable_resistance_job_1ms": "d06736b6700b44188bdfdac578392c40",
+    "variable_resistance_job_125us": "0bac05a6d65e4657951a8ad76a0365f5",
+    "variable_resistance_controller_job": "597e430bd63e4291b58156df9d32ce08"
+  },
+  "native_bytes_unmodified": true,
+  "manifests": "Each manifest.json keeps the original top-level fields and only the selected case record, unmodified.",
+  "source_manifest_sha256": {
+    "trunk/power_factory_validation/elmasm_physics_20261113/boolean_options/native/manifest.json": "5d0c9414f728dcc155707e91bc17e2b8832506a55ddd3f0719ce26356a7e49d4",
+    "trunk/power_factory_validation/elmasm_physics_20261113/variable_resistance/native/manifest.json": "833a9756ead809162347f19e83d2068c98542cdb6b3467f5e3d0fb40bb2d84bb"
+  },
+  "excluded": "The full set stays in trunk/; no NIDEC data.",
+  "files": [
+    {
+      "file": "boolean_options/asm_m0_c0_d0_s0.dgs",
+      "source": "trunk/power_factory_validation/elmasm_physics_20261113/boolean_options/native/asm_m0_c0_d0_s0.dgs",
+      "bytes": 3331,
+      "sha256": "3d7712dfae5fbf0e79e5372ad883df5a5973902724c756e2b557c84000190c59"
+    },
+    {
+      "file": "boolean_options/asm_m0_c0_d0_s0_baseline_powerfactory.csv",
+      "source": "trunk/power_factory_validation/elmasm_physics_20261113/boolean_options/native/asm_m0_c0_d0_s0_baseline_powerfactory.csv",
+      "bytes": 30606,
+      "sha256": "92debed50a1f855b261bdda9f9e5665077f8ee20aa0d6c758859d5f38b856e2a"
+    },
+    {
+      "file": "boolean_options/asm_m0_c0_d0_s0_fault_powerfactory.csv",
+      "source": "trunk/power_factory_validation/elmasm_physics_20261113/boolean_options/native/asm_m0_c0_d0_s0_fault_powerfactory.csv",
+      "bytes": 30739,
+      "sha256": "e3a93d96ec42007b466e52b94dc8bf852bacc452965670bb57f9437e936bb105"
+    },
+    {
+      "file": "variable_resistance/variable_m0_slip2_sat0.dgs",
+      "source": "trunk/power_factory_validation/elmasm_physics_20261113/variable_resistance/native/variable_m0_slip2_sat0.dgs",
+      "bytes": 3344,
+      "sha256": "2460a5439f1df85b22d10ca9e2e09ca909b544d57623bb7780877a25c25aaa6a"
+    },
+    {
+      "file": "variable_resistance/variable_m0_slip2_sat0_baseline_powerfactory.csv",
+      "source": "trunk/power_factory_validation/elmasm_physics_20261113/variable_resistance/native/variable_m0_slip2_sat0_baseline_powerfactory.csv",
+      "bytes": 244700,
+      "sha256": "593b0535a1446a51f40c42039bccb58bfb3d1b23f66dcbdce8b15c02ecac46e0"
+    },
+    {
+      "file": "variable_resistance/variable_m0_slip2_sat0_fault_powerfactory.csv",
+      "source": "trunk/power_factory_validation/elmasm_physics_20261113/variable_resistance/native/variable_m0_slip2_sat0_fault_powerfactory.csv",
+      "bytes": 245605,
+      "sha256": "3ab23788cb1aba9c7aa433fe1d073aaeb565634d5ad9981df94ef0aae9341f8c"
+    },
+    {
+      "file": "controlled/asm_controlled.dgs",
+      "source": "trunk/power_factory_validation/elmasm_physics_20261113/controlled/native/asm_controlled.dgs",
+      "bytes": 5253,
+      "sha256": "3a61b5970725fa343af84d8d6cc3c40799cde44e1085788be86d302b364ea194"
+    },
+    {
+      "file": "controlled/controlled_step_powerfactory.csv",
+      "source": "trunk/power_factory_validation/elmasm_physics_20261113/controlled/native/controlled_step_powerfactory.csv",
+      "bytes": 61359,
+      "sha256": "224fb99b04f0e639d85b52b29e1b2d62987549fd93e152815e5059f6655ac1d1"
+    },
+    {
+      "file": "unsupported/asm_double_rotor.dgs",
+      "source": "trunk/power_factory_validation/elmasm_physics_20261113/native/asm_double_rotor.dgs",
+      "bytes": 3330,
+      "sha256": "d4805948c690bebc931f1228871709d4e219be750737c55390e4d0c07935970a"
+    }
+  ]
+}

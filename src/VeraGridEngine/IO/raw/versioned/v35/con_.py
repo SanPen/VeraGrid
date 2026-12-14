@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""CheatSheets 35.2 section 1.4; ReleaseNotes 35.2 pages 9-11 add switched-shunt controls and extended isolation."""
+"""Version 35 supports switched-shunt controls and extended isolation."""
 from VeraGridEngine.IO.raw.psse_auxiliary import PsseVersion, BusInputMode
 from VeraGridEngine.IO.raw.versioned.base.auxiliary import FeatureSupport
 from VeraGridEngine.IO.raw.versioned.v34.con_ import RawConV34

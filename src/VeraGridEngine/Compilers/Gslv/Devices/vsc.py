@@ -38,7 +38,7 @@ def convert_vsc(elm: VSC,
                 bus_dict: Dict[str, "pg.Bus"],
                 n_time: int,
                 use_time_series: bool,
-                time_indices: IntVec | None) -> "pg.Vsc":
+                time_indices: IntVec | None, scn_idx: int) -> "pg.Vsc":
     """
     Convert one VeraGrid VSC into one GSLV VSC.
 
@@ -100,8 +100,8 @@ def convert_vsc(elm: VSC,
         design_rate=elm.design_rate,
     )
 
-    fill_profile(vsc.active, elm.active_prof, use_time_series, time_indices, n_time, elm.active)
-    fill_profile(vsc.rate, elm.rate_prof, use_time_series, time_indices, n_time, elm.rate)
+    fill_profile(vsc.active, elm.active_prof, use_time_series, time_indices, n_time, elm.active, scn_idx=scn_idx)
+    fill_profile(vsc.rate, elm.rate_prof, use_time_series, time_indices, n_time, elm.rate, scn_idx=scn_idx)
     fill_profile(
         vsc.contingency_factor,
         elm.contingency_factor_prof,
@@ -109,8 +109,9 @@ def convert_vsc(elm: VSC,
         time_indices,
         n_time,
         elm.contingency_factor,
+        scn_idx=scn_idx,
     )
-    fill_profile(vsc.cost, elm.Cost_prof, use_time_series, time_indices, n_time, elm.Cost)
+    fill_profile(vsc.cost, elm.Cost_prof, use_time_series, time_indices, n_time, elm.Cost, scn_idx=scn_idx)
 
     return vsc
 
@@ -119,6 +120,7 @@ def add_vscs(circuit: MultiCircuit,
              gslv_grid: "pg.MultiCircuit",
              bus_dict: Dict[str, "pg.Bus"],
              time_series: bool,
+             scn_idx: int,
              n_time: int = 1,
              time_indices: IntVec | None = None) -> None:
     """
@@ -139,5 +141,5 @@ def add_vscs(circuit: MultiCircuit,
             n_time=n_time,
             use_time_series=time_series,
             time_indices=time_indices,
-        )
+            scn_idx=scn_idx)
         gslv_grid.add_vsc(vsc)

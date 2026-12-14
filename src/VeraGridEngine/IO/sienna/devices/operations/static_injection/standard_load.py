@@ -8,6 +8,10 @@ from VeraGridEngine.IO.sienna.devices.schema_object import SiennaSchemaModel
 from typing import Any
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
+from VeraGridEngine.IO.sienna.devices.operations.common.load_conformity import parse_sienna_load_conformity
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
+from VeraGridEngine.IO.sienna.devices.operations.common.load_conformity import sienna_load_conformity_to_json
 
 
 class SiennaStandardLoad(SiennaSchemaModel):
@@ -80,8 +84,6 @@ def parse_sienna_standard_load(data: dict[str, Any]) -> SiennaStandardLoad:
     :return: Typed StandardLoad object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
-    from VeraGridEngine.IO.sienna.devices.operations.common.load_conformity import parse_sienna_load_conformity
     return SiennaStandardLoad(identifier=get_required_value(data, 'id', 'StandardLoad'), name=get_required_value(data, 'name', 'StandardLoad'), available=get_required_value(data, 'available', 'StandardLoad'), bus=get_required_value(data, 'bus', 'StandardLoad'), base_power=get_required_value(data, 'base_power', 'StandardLoad'), power_units=parse_sienna_unit_system(get_required_value(data, 'power_units', 'StandardLoad')), constant_active_power=data.get('constant_active_power', 0.0), constant_reactive_power=data.get('constant_reactive_power', 0.0), impedance_active_power=data.get('impedance_active_power', 0.0), impedance_reactive_power=data.get('impedance_reactive_power', 0.0), current_active_power=data.get('current_active_power', 0.0), current_reactive_power=data.get('current_reactive_power', 0.0), max_constant_active_power=data.get('max_constant_active_power', 0.0), max_constant_reactive_power=data.get('max_constant_reactive_power', 0.0), max_impedance_active_power=data.get('max_impedance_active_power', 0.0), max_impedance_reactive_power=data.get('max_impedance_reactive_power', 0.0), max_current_active_power=data.get('max_current_active_power', 0.0), max_current_reactive_power=data.get('max_current_reactive_power', 0.0), conformity=None if data.get('conformity', None) is None else parse_sienna_load_conformity(data.get('conformity', None)), dynamic_injector=data.get('dynamic_injector', None))
 
 def sienna_standard_load_to_json(value: SiennaStandardLoad) -> dict[str, Any]:
@@ -90,6 +92,4 @@ def sienna_standard_load_to_json(value: SiennaStandardLoad) -> dict[str, Any]:
     :param value: Typed StandardLoad object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
-    from VeraGridEngine.IO.sienna.devices.operations.common.load_conformity import sienna_load_conformity_to_json
     return {'id': value.identifier, 'name': value.name, 'available': value.available, 'bus': value.bus, 'base_power': value.base_power, 'power_units': sienna_unit_system_to_json(value.power_units), 'constant_active_power': value.constant_active_power, 'constant_reactive_power': value.constant_reactive_power, 'impedance_active_power': value.impedance_active_power, 'impedance_reactive_power': value.impedance_reactive_power, 'current_active_power': value.current_active_power, 'current_reactive_power': value.current_reactive_power, 'max_constant_active_power': value.max_constant_active_power, 'max_constant_reactive_power': value.max_constant_reactive_power, 'max_impedance_active_power': value.max_impedance_active_power, 'max_impedance_reactive_power': value.max_impedance_reactive_power, 'max_current_active_power': value.max_current_active_power, 'max_current_reactive_power': value.max_current_reactive_power, 'conformity': None if value.conformity is None else sienna_load_conformity_to_json(value.conformity), 'dynamic_injector': value.dynamic_injector}

@@ -27,7 +27,7 @@ from VeraGridEngine.Simulations.Rms.problems.rms_problem_dae_full_vectorized imp
 from VeraGridEngine.Simulations.Rms.problems.rms_problem_phasor import RmsProblemPhasor
 from VeraGridEngine.Simulations.Rms.problems.rms_problem_template import RmsProblemTemplate
 from VeraGridEngine.Simulations.Rms.rms_driver import RmsSimulationDriver
-from VeraGridEngine.Simulations.Rms.initialization import _select_rms_initialization_method
+from VeraGridEngine.Simulations.Rms.initialization import select_rms_initialization_method
 from VeraGridEngine.Simulations.Rms.initialization_rms import (
     project_initial_algebraic_state,
     run_rms_consistent_initialization,
@@ -66,13 +66,14 @@ class _ScalarRmsInitializationProblem(RmsProblemTemplate):
 
         :return: None.
         """
-        super().__init__()
+        super().__init__(use_block_string_cache=False)
         self.grid: MultiCircuit | None = None
         self.y = Var("y")
         self.options = RmsOptions(
             initialization_method=RmsInitializationMethod.ConsistentNewton,
             tolerance=1.0e-10,
             max_iter=20,
+            use_block_string_cache=False,
         )
         self.init_guess = {self.y.uid: 9.0}
         self.event_params_init_dict = {}
@@ -207,6 +208,7 @@ class _ExcAC3AFeasibilityProblem(_ScalarRmsInitializationProblem):
             initialization_method=RmsInitializationMethod.ConsistentNewton,
             tolerance=1.0e-10,
             max_iter=20,
+            use_block_string_cache=False,
         )
         self.init_guess = {self.y.uid: 9.0}
         self.sys_block = Block(
@@ -388,10 +390,11 @@ def test_native_rms_initialization_selection_and_residuals(
             model=get_transformer2w_rms(vf=grid.var_factory).block,
             var_factory=grid.var_factory,
         )
-        pf = power_flow(grid=grid)
+        pf = power_flow(grid=grid, scn_idx=0)
     else:
         pass
-    options: RmsOptions = RmsOptions(problem_type=formulation, initialization_method=method, tolerance=1e-6)
+    options: RmsOptions = RmsOptions(problem_type=formulation, initialization_method=method, tolerance=1e-6,
+                                     use_block_string_cache=False)
     problem: RmsProblemTemplate = build_rms_problem(grid=grid, options=options, pf_results=pf)
     assert isinstance(problem, (RmsProblemDae, RmsProblemDaeVec, RmsProblemDaeFullVec, RmsProblemPhasor))
     # Native PB constructors retain seeds; this existing binding prepares
@@ -420,7 +423,8 @@ def test_native_rms_newton_corrects_seeded_algebraic_values(formulation: RmsProb
         grid, pf = build_current_balance_load_case(((0.2, 0.04),), 2.0, 0.97)
     else:
         grid, pf = build_supported_vectorized_ac_load_case()
-    options: RmsOptions = RmsOptions(problem_type=formulation, initialization_method=RmsInitializationMethod.ConsistentNewton, tolerance=1e-8)
+    options: RmsOptions = RmsOptions(problem_type=formulation, initialization_method=RmsInitializationMethod.ConsistentNewton, tolerance=1e-8,
+                                     use_block_string_cache=False)
     problem: RmsProblemTemplate = build_rms_problem(grid=grid, options=options, pf_results=pf)
     assert isinstance(problem, (RmsProblemDae, RmsProblemDaeVec, RmsProblemDaeFullVec, RmsProblemPhasor))
     problem.set_events_group(RmsEventsGroup(name="Reduced initialization perturbation"))
@@ -447,13 +451,13 @@ def test_auto_reuses_complete_explicit_selection() -> None:
     model: Block = Block(algebraic_vars=list((variable,)), algebraic_eqs=list((variable,)))
     indices: dict[int, int] = dict(((variable.uid, 0),))
     seeds: dict[int, float | int | complex | None] = dict()
-    assert _select_rms_initialization_method(RmsInitializationMethod.Auto, model, seeds, indices) == RmsInitializationMethod.PseudoTransient
+    assert select_rms_initialization_method(RmsInitializationMethod.Auto, model, seeds, indices) == RmsInitializationMethod.PseudoTransient
     seeds[variable.uid] = np.nan
-    assert _select_rms_initialization_method(RmsInitializationMethod.Auto, model, seeds, indices) == RmsInitializationMethod.Explicit
+    assert select_rms_initialization_method(RmsInitializationMethod.Auto, model, seeds, indices) == RmsInitializationMethod.Explicit
     seeds[variable.uid] = None
     model.init_eqs[variable] = Const(np.inf)
-    assert _select_rms_initialization_method(RmsInitializationMethod.Auto, model, seeds, indices) == RmsInitializationMethod.Explicit
-    assert _select_rms_initialization_method(RmsInitializationMethod.ConsistentNewton, model, seeds, indices) == RmsInitializationMethod.ConsistentNewton
+    assert select_rms_initialization_method(RmsInitializationMethod.Auto, model, seeds, indices) == RmsInitializationMethod.Explicit
+    assert select_rms_initialization_method(RmsInitializationMethod.ConsistentNewton, model, seeds, indices) == RmsInitializationMethod.ConsistentNewton
 
 
 @pytest.mark.parametrize("formulation", (RmsProblemTypes.CurrentBalance, RmsProblemTypes.Multilinear))

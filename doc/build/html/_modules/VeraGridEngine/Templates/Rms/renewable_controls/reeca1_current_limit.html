@@ -1,0 +1,415 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.renewable_controls.reeca1_current_limit &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.renewable_controls.reeca1_current_limit</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.renewable_controls.reeca1_current_limit</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Voltage-dependent current capability and priority for renewable electrical control.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.procedural_logic</span><span class="w"> </span><span class="kn">import</span> <span class="n">PickupDropoffLogic</span><span class="p">,</span> <span class="n">SampledValueLogic</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="Reeca1CurrentPriority">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.renewable_controls.html#VeraGridEngine.Templates.Rms.renewable_controls.reeca1_current_limit.Reeca1CurrentPriority">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Reeca1CurrentPriority</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Select which commanded current reserves converter capacity first.&quot;&quot;&quot;</span>
+
+    <span class="n">REACTIVE</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">ACTIVE</span> <span class="o">=</span> <span class="mi">1</span></div>
+
+
+
+<div class="viewcode-block" id="Reeca1CurrentLimitSettings">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.renewable_controls.html#VeraGridEngine.Templates.Rms.renewable_controls.reeca1_current_limit.Reeca1CurrentLimitSettings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Reeca1CurrentLimitSettings</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Store converter capability and both voltage-dependent limit curves.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;imax&#39;</span><span class="p">,</span> <span class="s1">&#39;reactive_curve&#39;</span><span class="p">,</span> <span class="s1">&#39;active_curve&#39;</span><span class="p">,</span> <span class="s1">&#39;priority&#39;</span><span class="p">,</span> <span class="s1">&#39;trv&#39;</span><span class="p">,</span> <span class="s1">&#39;thld2&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;bidirectional_active_current&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">imax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.2</span><span class="p">,</span>
+                 <span class="n">reactive_curve</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">((</span><span class="mf">.2</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">)),</span>
+                 <span class="n">active_curve</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">((</span><span class="mf">.2</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">)),</span>
+                 <span class="n">priority</span><span class="p">:</span> <span class="n">Reeca1CurrentPriority</span> <span class="o">=</span> <span class="n">Reeca1CurrentPriority</span><span class="o">.</span><span class="n">REACTIVE</span><span class="p">,</span>
+                 <span class="n">trv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.</span><span class="p">,</span> <span class="n">thld2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.</span><span class="p">,</span>
+                 <span class="n">bidirectional_active_current</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store the current limit settings in per-unit voltage and current.</span>
+
+<span class="sd">        :param imax: Maximum total converter current.</span>
+<span class="sd">        :param reactive_curve: Two to ten voltage/current points for VDL1, or an explicitly empty table.</span>
+<span class="sd">        :param active_curve: Two to ten voltage/current points for VDL2, or an explicitly empty table.</span>
+<span class="sd">        :param priority: Current channel that reserves capacity first.</span>
+<span class="sd">        :param trv: REECA1 terminal-voltage measurement time, seconds.</span>
+<span class="sd">        :param thld2: Active-current-ceiling hold after fault clearance, seconds.</span>
+<span class="sd">        :param bidirectional_active_current: Permit negative active current for storage.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">imax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">imax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reactive_curve</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">reactive_curve</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">active_curve</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">active_curve</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">priority</span><span class="p">:</span> <span class="n">Reeca1CurrentPriority</span> <span class="o">=</span> <span class="n">priority</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">trv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">trv</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">thld2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">thld2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bidirectional_active_current</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">bidirectional_active_current</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_curve</span><span class="p">(</span><span class="n">points</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check a nonnegative ordered VDL curve or an explicitly empty table.</span>
+
+<span class="sd">    :param points: Voltage/current pairs after the source&#39;s zero terminator.</span>
+<span class="sd">    :return: Whether the supplied curve can be interpolated without ambiguity.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">previous_voltage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">inf</span>
+    <span class="n">voltage</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">current</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="k">for</span> <span class="n">voltage</span><span class="p">,</span> <span class="n">current</span> <span class="ow">in</span> <span class="n">points</span><span class="p">:</span>
+        <span class="k">if</span> <span class="p">(</span><span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">voltage</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="n">voltage</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">voltage</span> <span class="o">&lt;=</span> <span class="n">previous_voltage</span>
+                <span class="ow">or</span> <span class="n">current</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">previous_voltage</span> <span class="o">=</span> <span class="n">voltage</span>
+    <span class="k">return</span> <span class="kc">True</span>
+
+
+<div class="viewcode-block" id="reeca1_curve_from_source_pairs">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.renewable_controls.html#VeraGridEngine.Templates.Rms.renewable_controls.reeca1_current_limit.reeca1_curve_from_source_pairs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">reeca1_curve_from_source_pairs</span><span class="p">(</span>
+        <span class="n">source_pairs</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Remove optional zero-terminated VDL pairs from a four-pair source record.</span>
+
+<span class="sd">    The first two voltage entries are mandatory. Later zero-voltage entries</span>
+<span class="sd">    terminate the curve and must be paired with zero current; all following</span>
+<span class="sd">    pairs must also be zero. A zero *current* at a positive voltage remains a</span>
+<span class="sd">    valid physical endpoint.</span>
+
+<span class="sd">    :param source_pairs: Four ordered voltage/current pairs from the DYR row.</span>
+<span class="sd">    :return: The two to four active curve points.</span>
+<span class="sd">    :raises ValueError: Missing, nonzero-after-terminator or unordered points.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">source_pairs</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REECA1 source VDL requires four supplied pairs&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">points</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">terminated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">pair</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">pair</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">source_pairs</span><span class="p">):</span>
+        <span class="n">voltage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">current</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="n">points</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pair</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">voltage</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">current</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REECA1 mandatory VDL point or terminator is invalid&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">terminated</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">elif</span> <span class="n">terminated</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REECA1 VDL has data after its zero terminator&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">points</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pair</span><span class="p">)</span>
+    <span class="n">selected</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">points</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_validate_curve</span><span class="p">(</span><span class="n">selected</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REECA1 source VDL curve is invalid&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">selected</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_voltage_dependent_limit</span><span class="p">(</span>
+        <span class="n">control</span><span class="p">:</span> <span class="n">ControlRealization</span><span class="p">,</span> <span class="n">voltage</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+        <span class="n">points</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">],</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">imax</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Expr</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Interpolate a VDL curve, holding its endpoint currents outside the range.</span>
+
+<span class="sd">    :param control: Controller variable owner.</span>
+<span class="sd">    :param voltage: Live terminal voltage magnitude.</span>
+<span class="sd">    :param points: Validated voltage/current pairs.</span>
+<span class="sd">    :param name: Distinct VDL parameter-name prefix.</span>
+<span class="sd">    :param imax: Converter current bound used for an explicitly empty table.</span>
+<span class="sd">    :return: Piecewise linear current ceiling.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="c1"># A truly empty VDL table adds no bound beyond converter capability.</span>
+        <span class="k">return</span> <span class="n">imax</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">previous_v</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39;V1&#39;</span><span class="p">,</span> <span class="n">points</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">previous_i</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39;I1&#39;</span><span class="p">,</span> <span class="n">points</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">result</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">previous_i</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">)):</span>
+        <span class="n">next_v</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39;V&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">points</span><span class="p">[</span><span class="n">index</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">next_i</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39;I&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">points</span><span class="p">[</span><span class="n">index</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>
+        <span class="c1"># Each saturated voltage span contributes only inside its own segment.</span>
+        <span class="n">span</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">voltage</span> <span class="o">-</span> <span class="n">previous_v</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">),</span> <span class="n">next_v</span> <span class="o">-</span> <span class="n">previous_v</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">+</span> <span class="p">(</span><span class="n">next_i</span> <span class="o">-</span> <span class="n">previous_i</span><span class="p">)</span> <span class="o">*</span> <span class="n">span</span> <span class="o">/</span> <span class="p">(</span><span class="n">next_v</span> <span class="o">-</span> <span class="n">previous_v</span><span class="p">)</span>
+        <span class="n">previous_v</span> <span class="o">=</span> <span class="n">next_v</span>
+        <span class="n">previous_i</span> <span class="o">=</span> <span class="n">next_i</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+
+<div class="viewcode-block" id="build_reeca1_current_limit_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.renewable_controls.html#VeraGridEngine.Templates.Rms.renewable_controls.reeca1_current_limit.build_reeca1_current_limit_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_reeca1_current_limit_template</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;REECA1 current limits&#39;</span><span class="p">,</span>
+        <span class="n">settings</span><span class="p">:</span> <span class="n">Reeca1CurrentLimitSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the current-capability part of the renewable electrical controller.</span>
+
+<span class="sd">    Positive active current and signed reactive current use the converter MVA</span>
+<span class="sd">    base. The source priority choice reserves its channel first, then limits</span>
+<span class="sd">    the other with the remaining current circle. Each channel also obeys its</span>
+<span class="sd">    own voltage-dependent VDL curve. An explicitly empty curve bypasses only</span>
+<span class="sd">    that voltage-dependent ceiling; four all-zero source pairs are ambiguous</span>
+<span class="sd">    and are not automatically treated as an empty curve. This is a component,</span>
+<span class="sd">    not the complete REECA1 controller or a PSS/E DYR binding.</span>
+
+<span class="sd">    :param vf: Shared symbolic variable factory.</span>
+<span class="sd">    :param name: Unique controller instance name.</span>
+<span class="sd">    :param settings: Current capability and VDL curve settings.</span>
+<span class="sd">    :return: Algebraic controller with voltage and current-command inputs.</span>
+<span class="sd">    :raises ValueError: Invalid source curve, current capability, priority or measurement time.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">selected</span><span class="p">:</span> <span class="n">Reeca1CurrentLimitSettings</span> <span class="o">=</span> <span class="n">Reeca1CurrentLimitSettings</span><span class="p">()</span> <span class="k">if</span> <span class="n">settings</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">settings</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">imax</span><span class="p">)</span> <span class="ow">or</span> <span class="n">selected</span><span class="o">.</span><span class="n">imax</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Converter maximum current must be positive and finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">priority</span><span class="p">,</span> <span class="n">Reeca1CurrentPriority</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REECA1 current priority is invalid&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">bidirectional_active_current</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REECA1 bidirectional-current selector is invalid&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">trv</span><span class="p">)</span> <span class="ow">or</span> <span class="n">selected</span><span class="o">.</span><span class="n">trv</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REECA1 voltage measurement time is invalid&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">thld2</span><span class="p">)</span> <span class="ow">or</span> <span class="n">selected</span><span class="o">.</span><span class="n">thld2</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REECA1 active-current hold time is invalid&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="n">_validate_curve</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">reactive_curve</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">_validate_curve</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">active_curve</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;REECA1 voltage-dependent limit curve is invalid&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">control</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">imax</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;IMAX&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">imax</span><span class="p">)</span>
+    <span class="n">voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;TerminalVoltagePu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">))</span>
+    <span class="n">ip_command</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;ActiveCommandPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+    <span class="n">iq_command</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;ReactiveCommandPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+    <span class="n">fault_flag</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">selected</span><span class="o">.</span><span class="n">thld2</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">fault_flag</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;VoltageDipFlag&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="c1"># REECA1 uses the measured voltage for both VDL tables. A zero TRV is</span>
+    <span class="c1"># an exact bypass; a positive TRV owns the source&#39;s voltage-filter state.</span>
+    <span class="n">measured_voltage</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">voltage</span>
+    <span class="k">if</span> <span class="n">selected</span><span class="o">.</span><span class="n">trv</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">trv</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TRV&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">trv</span><span class="p">)</span>
+        <span class="n">measured_voltage</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="s1">&#39;MeasuredVoltagePu&#39;</span><span class="p">,</span> <span class="n">voltage</span><span class="p">,</span> <span class="n">trv</span><span class="p">,</span>
+                                       <span class="n">selected</span><span class="o">.</span><span class="n">trv</span><span class="p">,</span> <span class="n">voltage</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">vdl1</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">_voltage_dependent_limit</span><span class="p">(</span><span class="n">control</span><span class="p">,</span> <span class="n">measured_voltage</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">reactive_curve</span><span class="p">,</span> <span class="s1">&#39;VDL1&#39;</span><span class="p">,</span> <span class="n">imax</span><span class="p">)</span>
+    <span class="n">vdl2</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">_voltage_dependent_limit</span><span class="p">(</span><span class="n">control</span><span class="p">,</span> <span class="n">measured_voltage</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">active_curve</span><span class="p">,</span> <span class="s1">&#39;VDL2&#39;</span><span class="p">,</span> <span class="n">imax</span><span class="p">)</span>
+    <span class="n">iq_cap</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">ip_cap</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="k">if</span> <span class="n">selected</span><span class="o">.</span><span class="n">priority</span> <span class="ow">is</span> <span class="n">Reeca1CurrentPriority</span><span class="o">.</span><span class="n">REACTIVE</span><span class="p">:</span>
+        <span class="n">iq_cap</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">vdl1</span><span class="p">,</span> <span class="n">imax</span><span class="p">)</span>
+        <span class="c1"># Appendix B calculates the other channel&#39;s capability from the</span>
+        <span class="c1"># commanded current, even when its own VDL bound clips that command.</span>
+        <span class="n">ip_cap</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">vdl2</span><span class="p">,</span> <span class="n">sym</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">imax</span> <span class="o">*</span> <span class="n">imax</span> <span class="o">-</span> <span class="n">iq_command</span> <span class="o">*</span> <span class="n">iq_command</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">ip_cap</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">vdl2</span><span class="p">,</span> <span class="n">imax</span><span class="p">)</span>
+        <span class="n">iq_cap</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">vdl1</span><span class="p">,</span> <span class="n">sym</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">imax</span> <span class="o">*</span> <span class="n">imax</span> <span class="o">-</span> <span class="n">ip_command</span> <span class="o">*</span> <span class="n">ip_command</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))))</span>
+    <span class="n">ip_effective_cap</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">ip_cap</span>
+    <span class="k">if</span> <span class="n">selected</span><span class="o">.</span><span class="n">thld2</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">fault_flag</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># Keep the last faulted ceiling; after clearance the relay expires</span>
+        <span class="c1"># exactly at Thld2 while the VDL and current circle keep updating.</span>
+        <span class="n">held_cap</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;HeldFaultIpmaxPu_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">hold_mode</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;ActiveLimitRecoveryHold_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">mode_dict</span><span class="p">[</span><span class="n">held_cap</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">imax</span><span class="p">)</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">mode_dict</span><span class="p">[</span><span class="n">hold_mode</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">)</span>
+        <span class="n">thld2</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;THLD2&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">thld2</span><span class="p">)</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SampledValueLogic</span><span class="p">(</span>
+            <span class="n">output_var_name</span><span class="o">=</span><span class="n">held_cap</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">source_expr</span><span class="o">=</span><span class="n">fault_flag</span> <span class="o">*</span> <span class="n">ip_cap</span> <span class="o">+</span> <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">)</span> <span class="o">-</span> <span class="n">fault_flag</span><span class="p">)</span> <span class="o">*</span> <span class="n">held_cap</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s1">&#39;REECA1 faulted active-current ceiling &#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">,</span>
+        <span class="p">))</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PickupDropoffLogic</span><span class="p">(</span>
+            <span class="n">output_var_name</span><span class="o">=</span><span class="n">hold_mode</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">bool_expr</span><span class="o">=</span><span class="n">fault_flag</span><span class="p">,</span>
+            <span class="n">pickup_delay_expr</span><span class="o">=</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">),</span> <span class="n">drop_delay_expr</span><span class="o">=</span><span class="n">thld2</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s1">&#39;REECA1 active-current recovery hold &#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">,</span> <span class="n">output_var_uid</span><span class="o">=</span><span class="n">hold_mode</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span>
+        <span class="p">))</span>
+        <span class="n">ip_effective_cap</span> <span class="o">=</span> <span class="n">ip_cap</span> <span class="o">+</span> <span class="p">(</span><span class="n">hold_mode</span> <span class="o">-</span> <span class="n">fault_flag</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">held_cap</span> <span class="o">-</span> <span class="n">ip_cap</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">active_current_minimum</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="o">-</span><span class="n">ip_effective_cap</span> <span class="k">if</span> <span class="n">selected</span><span class="o">.</span><span class="n">bidirectional_active_current</span> <span class="k">else</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">ip_limited</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;LimitedActiveCommandPu&#39;</span><span class="p">,</span>
+        <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">ip_command</span><span class="p">,</span> <span class="n">active_current_minimum</span><span class="p">,</span> <span class="n">ip_effective_cap</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">iq_limited</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;LimitedReactiveCommandPu&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">iq_command</span><span class="p">,</span> <span class="o">-</span><span class="n">iq_cap</span><span class="p">,</span> <span class="n">iq_cap</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">iq_capability</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;ReactiveCapabilityPu&#39;</span><span class="p">,</span> <span class="n">iq_cap</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">imax</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">control</span><span class="o">.</span><span class="n">finish</span><span class="p">((</span><span class="n">ip_limited</span><span class="p">,</span> <span class="n">iq_limited</span><span class="p">,</span> <span class="n">iq_capability</span><span class="p">),</span>
+                          <span class="s1">&#39;Voltage-dependent renewable current limits with explicit P/Q priority&#39;</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

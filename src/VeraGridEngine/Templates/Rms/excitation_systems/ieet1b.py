@@ -11,7 +11,7 @@ from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
 from VeraGridEngine.Templates.Rms.excitation_systems.dc_exciter import DcExciterParameters
-from VeraGridEngine.Templates.Rms.excitation_systems.ieeex1_ieeest_rms_template import _quadratic_saturation_coefficients
+from VeraGridEngine.Templates.Rms.excitation_systems.ieeex1_ieeest_rms_template import quadratic_saturation_coefficients
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
@@ -112,7 +112,7 @@ def build_ieet1b_template(vf: VarFactory, name: str | None = None,
         se2: Var = c.parameter('SE2',p.se2)
         threshold: Expr
         saturation_gain: Expr
-        threshold,saturation_gain = _quadratic_saturation_coefficients(e1,se1,e2,se2)
+        threshold,saturation_gain = quadratic_saturation_coefficients(e1,se1,e2,se2)
         loss = saturation_gain*sym.max(field-threshold,Const(0.))**2
         loss0 = saturation_gain*sym.max(field0-threshold,Const(0.))**2
     regulator0: Expr = ke*field0+loss0

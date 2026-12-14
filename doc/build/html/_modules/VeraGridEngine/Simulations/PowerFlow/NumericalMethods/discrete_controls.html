@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls &mdash; VeraGrid 6.7.12 documentation</title>
+  <title>VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=b2832fc1"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -55,9 +56,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -75,7 +80,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -109,17 +114,18 @@
 <span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numba</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.DataStructures.numerical_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumericalCircuit</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Topology.admittance_matrices</span><span class="w"> </span><span class="kn">import</span> <span class="n">AdmittanceMatrices</span><span class="p">,</span> <span class="n">AdmittanceMatricesFast</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">BusMode</span><span class="p">,</span> <span class="n">ShuntControlMode</span><span class="p">,</span> <span class="n">GeneratorControlMode</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">CxVec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">CxVec</span><span class="p">,</span> <span class="n">BoolVec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.PowerFlow.NumericalMethods.common_functions</span><span class="w"> </span><span class="kn">import</span> <span class="n">generator_qv_droop</span>
 
 
 <div class="viewcode-block" id="get_q_increment">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.PowerFlow.NumericalMethods.html#VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls.get_q_increment">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_q_increment</span><span class="p">(</span><span class="n">V1</span><span class="p">,</span> <span class="n">V2</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Logistic function to get the Q increment gain using the difference</span>
 <span class="sd">    between the current voltage (V1) and the target voltage (V2).</span>
 
@@ -139,7 +145,7 @@
 <span class="sd">    Returns:</span>
 
 <span class="sd">        Q increment gain</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">k</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">V2</span> <span class="o">-</span> <span class="n">V1</span><span class="p">)))</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span></div>
 
@@ -148,7 +154,7 @@
 <div class="viewcode-block" id="control_q_direct">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.PowerFlow.NumericalMethods.html#VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls.control_q_direct">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">control_q_direct</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">Vm</span><span class="p">,</span> <span class="n">Vset</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">Qmax</span><span class="p">,</span> <span class="n">Qmin</span><span class="p">,</span> <span class="n">types</span><span class="p">,</span> <span class="n">original_types</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Change the buses type in order to control the generators reactive power.</span>
 <span class="sd">    :param V: Array of complex voltages</span>
 <span class="sd">    :param Vm: Array of voltage modules (for speed)</span>
@@ -167,9 +173,9 @@
 <span class="sd">            **types_new** (list): Modified types array</span>
 
 <span class="sd">            **any_control_issue** (bool): Was there any control issue?</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Logic:</span>
 
 <span class="sd">    ON PV-PQ BUS TYPE SWITCHING LOGIC IN POWER FLOW COMPUTATION</span>
@@ -220,10 +226,10 @@
 <span class="sd">            it is switched to PQ and set Qi = Qimin .</span>
 <span class="sd">        If Qi min &lt; Qi &lt; Qimax , then</span>
 <span class="sd">            it is still a PV bus.</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s1">'Q control logic (fast)'</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Q control logic (fast)&#39;</span><span class="p">)</span>
 
     <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>
     <span class="n">Qnew</span> <span class="o">=</span> <span class="n">Q</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -252,7 +258,7 @@
                     <span class="n">Vnew</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">Vset</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span>
 
                     <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                        <span class="nb">print</span><span class="p">(</span><span class="s1">'Bus'</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="s1">'switched back to PV'</span><span class="p">)</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Bus&#39;</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="s1">&#39;switched back to PV&#39;</span><span class="p">)</span>
 
                 <span class="n">any_control_issue</span> <span class="o">=</span> <span class="kc">True</span>
 
@@ -268,7 +274,7 @@
                 <span class="n">any_control_issue</span> <span class="o">=</span> <span class="kc">True</span>
 
                 <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="s1">'Bus'</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="s1">'switched to PQ: Q'</span><span class="p">,</span> <span class="n">Q</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s1">' Qmax:'</span><span class="p">,</span> <span class="n">Qmax</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Bus&#39;</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="s1">&#39;switched to PQ: Q&#39;</span><span class="p">,</span> <span class="n">Q</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s1">&#39; Qmax:&#39;</span><span class="p">,</span> <span class="n">Qmax</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
 
             <span class="k">elif</span> <span class="n">Q</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">Qmin</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>  <span class="c1"># it is switched to PQ and set Q = Qmin .</span>
 
@@ -277,7 +283,7 @@
                 <span class="n">any_control_issue</span> <span class="o">=</span> <span class="kc">True</span>
 
                 <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="s1">'Bus'</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="s1">'switched to PQ: Q'</span><span class="p">,</span> <span class="n">Q</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s1">' Qmin:'</span><span class="p">,</span> <span class="n">Qmin</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Bus&#39;</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="s1">&#39;switched to PQ: Q&#39;</span><span class="p">,</span> <span class="n">Q</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s1">&#39; Qmin:&#39;</span><span class="p">,</span> <span class="n">Qmin</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
 
             <span class="k">else</span><span class="p">:</span>  <span class="c1"># it is still a PV bus.</span>
                 <span class="k">pass</span>
@@ -286,48 +292,6 @@
             <span class="k">pass</span>
 
     <span class="k">return</span> <span class="n">Vnew</span><span class="p">,</span> <span class="n">Qnew</span><span class="p">,</span> <span class="n">types_new</span><span class="p">,</span> <span class="n">any_control_issue</span></div>
-
-
-
-<div class="viewcode-block" id="control_q_inside_method">
-<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.PowerFlow.NumericalMethods.html#VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls.control_q_inside_method">[docs]</a>
-<span class="nd">@nb</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">control_q_inside_method</span><span class="p">(</span><span class="n">Scalc</span><span class="p">:</span> <span class="n">CxVec</span><span class="p">,</span> <span class="n">S0</span><span class="p">:</span> <span class="n">CxVec</span><span class="p">,</span>
-                            <span class="n">pv</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">pq</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">pqv</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
-                            <span class="n">Qmin</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">Qmax</span><span class="p">:</span> <span class="n">Vec</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Control of reactive power within the numerical method</span>
-<span class="sd">    :param Scalc: Calculated power array (changed inside)</span>
-<span class="sd">    :param S0: Specified power array (changed inside)</span>
-<span class="sd">    :param pv: array of pv bus indices (changed inside)</span>
-<span class="sd">    :param pq: array of pq bus indices (changed inside)</span>
-<span class="sd">    :param pqv: array of pqv bus indices (changed inside)</span>
-<span class="sd">    :param p: array of p bus indices (changed inside)</span>
-<span class="sd">    :param Qmin: Array of lower reactive power limits per bus in p.u.</span>
-<span class="sd">    :param Qmax: Array of upper reactive power limits per bus in p.u.</span>
-<span class="sd">    :return: any change?, Scalc, Sbus, pv, pq, pqv, p</span>
-<span class="sd">    """</span>
-    <span class="n">pv_indices</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
-    <span class="n">changed</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
-    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">pv</span><span class="p">):</span>
-        <span class="n">Q</span> <span class="o">=</span> <span class="n">Scalc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">imag</span>
-        <span class="k">if</span> <span class="n">Q</span> <span class="o">&gt;</span> <span class="n">Qmax</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
-            <span class="n">S0</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">(</span><span class="nb">complex</span><span class="p">(</span><span class="n">S0</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">Qmax</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
-            <span class="n">changed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-            <span class="n">pv_indices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">Q</span> <span class="o">&lt;</span> <span class="n">Qmin</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
-            <span class="n">S0</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">(</span><span class="nb">complex</span><span class="p">(</span><span class="n">S0</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">Qmin</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
-            <span class="n">changed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-            <span class="n">pv_indices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">changed</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="c1"># convert PV nodes to PQ</span>
-        <span class="n">pq_new</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">changed</span><span class="p">)</span>
-        <span class="n">pq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">pq</span><span class="p">,</span> <span class="n">pq_new</span><span class="p">))</span>
-        <span class="n">pv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">pv</span><span class="p">,</span> <span class="n">pv_indices</span><span class="p">)</span>
-        <span class="n">pq</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
-
-    <span class="k">return</span> <span class="n">changed</span><span class="p">,</span> <span class="n">pv</span><span class="p">,</span> <span class="n">pq</span><span class="p">,</span> <span class="n">pqv</span><span class="p">,</span> <span class="n">p</span></div>
 
 
 
@@ -344,7 +308,7 @@
                             <span class="n">shunt_b_steps</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
                             <span class="n">shunt_n_steps</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
                             <span class="n">sbase</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Control discrete shunts within the numerical method.</span>
 <span class="sd">    The sparse Ybus diagonal update is returned to the caller and applied outside numba.</span>
 <span class="sd">    :param Vm: Voltage module array.</span>
@@ -358,7 +322,7 @@
 <span class="sd">    :param shunt_n_steps: Number of valid steps for each controlled shunt.</span>
 <span class="sd">    :param sbase: Base power.</span>
 <span class="sd">    :return: changed bus indices, Ybus diagonal increments, number of changed shunts.</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">n_ctrl</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">shunt_discrete_ctrl_idx</span><span class="p">)</span>
     <span class="n">changed_bus_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n_ctrl</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
     <span class="n">changed_delta_y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n_ctrl</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span>
@@ -402,45 +366,184 @@
 
 
 
+<div class="viewcode-block" id="get_reactive_power_control_contributions">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.PowerFlow.NumericalMethods.html#VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls.get_reactive_power_control_contributions">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_reactive_power_control_contributions</span><span class="p">(</span>
+        <span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span><span class="p">,</span> <span class="n">voltage</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">|</span> <span class="n">CxVec</span><span class="p">,</span> <span class="n">current_injection</span><span class="p">:</span> <span class="n">CxVec</span><span class="p">,</span>
+        <span class="n">admittance_injection</span><span class="p">:</span> <span class="n">CxVec</span><span class="p">,</span> <span class="n">additional_reactive_injection</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Vec</span><span class="p">,</span> <span class="n">Vec</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Separate injections that must survive a voltage controller&#39;s Q limit.</span>
+
+<span class="sd">    :param nc: Numerical circuit on the solver&#39;s current electrical topology.</span>
+<span class="sd">    :param voltage: Voltage magnitudes or phasors used by the owning injection law, in per unit.</span>
+<span class="sd">    :param current_injection: Specified current injections in per unit.</span>
+<span class="sd">    :param admittance_injection: Specified admittance injections in per unit.</span>
+<span class="sd">    :param additional_reactive_injection: Other voltage-dependent Q, such as droop, in per unit.</span>
+<span class="sd">    :return: Constant-power Q and separately evaluated voltage-dependent Q, in per unit.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Compilation owns load-like and non-controlling source accounting.</span>
+    <span class="c1"># Topology reduction gathers these contributions before island slicing.</span>
+    <span class="n">fixed_q</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span><span class="o">.</span><span class="n">q_fixed</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span> <span class="o">/</span> <span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span>
+    <span class="c1"># ZIP and droop terms remain separate runtime injections. They affect the</span>
+    <span class="c1"># required controller output but must not be copied into the constant S0.</span>
+    <span class="n">voltage_q</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="p">(</span><span class="n">voltage</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">conj</span><span class="p">(</span><span class="n">current_injection</span><span class="p">)</span>
+                      <span class="o">+</span> <span class="n">voltage</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">conj</span><span class="p">(</span><span class="n">admittance_injection</span> <span class="o">*</span> <span class="n">voltage</span><span class="p">))</span><span class="o">.</span><span class="n">imag</span>
+    <span class="n">voltage_q</span> <span class="o">+=</span> <span class="n">additional_reactive_injection</span>
+    <span class="k">return</span> <span class="n">fixed_q</span><span class="p">,</span> <span class="n">voltage_q</span></div>
+
+
+
 <div class="viewcode-block" id="control_q_for_generalized_method">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.PowerFlow.NumericalMethods.html#VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls.control_q_for_generalized_method">[docs]</a>
-<span class="nd">@nb</span><span class="o">.</span><span class="n">jit</span><span class="p">()</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">control_q_for_generalized_method</span><span class="p">(</span><span class="n">Scalc</span><span class="p">:</span> <span class="n">CxVec</span><span class="p">,</span> <span class="n">S0</span><span class="p">:</span> <span class="n">CxVec</span><span class="p">,</span>
-                                     <span class="n">pv</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">i_u_vm</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">i_k_q</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
-                                     <span class="n">Qmin</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">Qmax</span><span class="p">:</span> <span class="n">Vec</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Control of reactive power within the numerical method</span>
-<span class="sd">    Assume we only want to change regular PV buses to PQ buses (as in the conventional method)</span>
-<span class="sd">    :param Scalc: Calculated power array (changed inside)</span>
-<span class="sd">    :param S0: Specified power array (changed inside)</span>
-<span class="sd">    :param pv: array of pv bus indices (changed inside)</span>
-<span class="sd">    :param i_u_vm: array of buses with unknown Vm (changed inside)</span>
-<span class="sd">    :param i_k_q: array of buses with known Q (changed inside)</span>
-<span class="sd">    :param Qmin: Array of lower bus reactive power limits per bus in p.u.</span>
-<span class="sd">    :param Qmax: Array of upper bus reactive power limits per bus in p.u.</span>
-<span class="sd">    :return: list of changed buses, i_u_vm, i_k_q</span>
-<span class="sd">    """</span>
-    <span class="n">changed</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+<span class="nd">@nb</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">control_q_for_generalized_method</span><span class="p">(</span>
+        <span class="n">Scalc</span><span class="p">:</span> <span class="n">CxVec</span><span class="p">,</span> <span class="n">S0</span><span class="p">:</span> <span class="n">CxVec</span><span class="p">,</span> <span class="n">pv</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">i_u_vm</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">i_k_q</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
+        <span class="n">Qmin</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">Qmax</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">Qfixed</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">Qvoltage</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">voltage_control_bus</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">IntVec</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Limit controlling equipment Q while retaining other node injections.</span>
 
-    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">pv</span><span class="p">):</span>
-        <span class="n">Q</span> <span class="o">=</span> <span class="n">Scalc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">imag</span>
-        <span class="k">if</span> <span class="n">Q</span> <span class="o">&gt;</span> <span class="n">Qmax</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
-            <span class="n">S0</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">(</span><span class="nb">complex</span><span class="p">(</span><span class="n">S0</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">Qmax</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
-            <span class="n">changed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">Q</span> <span class="o">&lt;</span> <span class="n">Qmin</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
-            <span class="n">S0</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">(</span><span class="nb">complex</span><span class="p">(</span><span class="n">S0</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">Qmin</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
-            <span class="n">changed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="sd">    :param Scalc: Calculated net complex power per bus in per unit.</span>
+<span class="sd">    :param S0: Constant-power injections, updated in place on saturation.</span>
+<span class="sd">    :param pv: Voltage-controlled buses eligible for a PV-to-PQ transition.</span>
+<span class="sd">    :param i_u_vm: Buses with unknown voltage magnitude.</span>
+<span class="sd">    :param i_k_q: Buses with a reactive-power equation.</span>
+<span class="sd">    :param Qmin: Aggregate lower controlling-equipment limits in per unit.</span>
+<span class="sd">    :param Qmax: Aggregate upper controlling-equipment limits in per unit.</span>
+<span class="sd">    :param Qfixed: Constant non-controlling Q injections in per unit.</span>
+<span class="sd">    :param Qvoltage: Non-controlling voltage-dependent Q injections in per unit.</span>
+<span class="sd">    :param voltage_control_bus: Voltage target bus owned by each equipment connection bus.</span>
+<span class="sd">    :return: Changed bus indices and updated voltage/Q equation indices.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">changed</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">pv</span><span class="p">:</span>
+        <span class="c1"># Compare equipment output with equipment limits. Net bus Q also</span>
+        <span class="c1"># contains load, fixed-source and voltage-dependent contributions.</span>
+        <span class="n">required_q</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">Scalc</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">imag</span> <span class="o">-</span> <span class="n">Qfixed</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">-</span> <span class="n">Qvoltage</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">required_q</span> <span class="o">&gt;</span> <span class="n">Qmax</span><span class="p">[</span><span class="n">index</span><span class="p">]:</span>
+            <span class="n">S0</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">S0</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">Qmax</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">+</span> <span class="n">Qfixed</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+            <span class="n">changed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">required_q</span> <span class="o">&lt;</span> <span class="n">Qmin</span><span class="p">[</span><span class="n">index</span><span class="p">]:</span>
+            <span class="n">S0</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">S0</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">Qmin</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">+</span> <span class="n">Qfixed</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+            <span class="n">changed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
 
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">changed</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="c1"># convert PV nodes to PQ</span>
-        <span class="c1"># we are able to avoid deletions</span>
-        <span class="n">vm_to_q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">changed</span><span class="p">)</span>
-        <span class="n">i_k_q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">i_k_q</span><span class="p">,</span> <span class="n">vm_to_q</span><span class="p">))</span>
-        <span class="n">i_u_vm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">i_u_vm</span><span class="p">,</span> <span class="n">vm_to_q</span><span class="p">))</span>
+        <span class="c1"># Add the new Q equations and released voltage magnitudes explicitly.</span>
+        <span class="c1"># Several converted sources may share a target, which is added once.</span>
+        <span class="n">new_q_indices</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">new_voltage_indices</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">target</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">changed</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">index</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">i_k_q</span><span class="p">:</span>
+                <span class="n">new_q_indices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">target</span> <span class="o">=</span> <span class="n">voltage_control_bus</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+            <span class="c1"># A shared target remains regulated while another source still has free Q.</span>
+            <span class="n">has_remaining_source</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="n">other</span><span class="p">:</span> <span class="nb">int</span>
+            <span class="k">for</span> <span class="n">other</span> <span class="ow">in</span> <span class="n">pv</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">other</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">changed</span> <span class="ow">and</span> <span class="n">voltage_control_bus</span><span class="p">[</span><span class="n">other</span><span class="p">]</span> <span class="o">==</span> <span class="n">target</span><span class="p">:</span>
+                    <span class="n">has_remaining_source</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">if</span> <span class="p">(</span><span class="ow">not</span> <span class="n">has_remaining_source</span> <span class="ow">and</span> <span class="n">target</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">i_u_vm</span>
+                    <span class="ow">and</span> <span class="n">target</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">new_voltage_indices</span><span class="p">):</span>
+                <span class="n">new_voltage_indices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="n">i_k_q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">i_k_q</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">new_q_indices</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)))</span>
+        <span class="n">i_u_vm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">i_u_vm</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">new_voltage_indices</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)))</span>
         <span class="n">i_k_q</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
         <span class="n">i_u_vm</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
-
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
     <span class="k">return</span> <span class="n">changed</span><span class="p">,</span> <span class="n">i_u_vm</span><span class="p">,</span> <span class="n">i_k_q</span></div>
+
+
+
+<div class="viewcode-block" id="control_q_inside_method">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.PowerFlow.NumericalMethods.html#VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls.control_q_inside_method">[docs]</a>
+<span class="nd">@nb</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">control_q_inside_method</span><span class="p">(</span>
+        <span class="n">Scalc</span><span class="p">:</span> <span class="n">CxVec</span><span class="p">,</span> <span class="n">S0</span><span class="p">:</span> <span class="n">CxVec</span><span class="p">,</span> <span class="n">pv</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">pq</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">pqv</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
+        <span class="n">Qmin</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">Qmax</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">Qfixed</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">Qvoltage</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">voltage_control_bus</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">IntVec</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Apply the shared Q-limit transition to conventional bus-type arrays.</span>
+
+<span class="sd">    :param Scalc: Calculated net bus powers in per unit.</span>
+<span class="sd">    :param S0: Constant-power injections updated in place.</span>
+<span class="sd">    :param pv: Voltage-controlled bus indices.</span>
+<span class="sd">    :param pq: Fixed-P/Q bus indices.</span>
+<span class="sd">    :param pqv: Fixed-P/Q/voltage bus indices retained by the formulation.</span>
+<span class="sd">    :param p: Fixed-active-power bus indices retained by the formulation.</span>
+<span class="sd">    :param Qmin: Lower controlling-equipment Q limits in per unit.</span>
+<span class="sd">    :param Qmax: Upper controlling-equipment Q limits in per unit.</span>
+<span class="sd">    :param Qfixed: Constant non-controlling Q injections in per unit.</span>
+<span class="sd">    :param Qvoltage: Non-controlling voltage-dependent Q injections in per unit.</span>
+<span class="sd">    :param voltage_control_bus: Voltage target bus owned by each equipment connection bus.</span>
+<span class="sd">    :return: Changed bus indices and updated conventional bus-type arrays.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">changed</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>
+    <span class="n">unused_voltage_indices</span><span class="p">:</span> <span class="n">IntVec</span>
+    <span class="n">unused_reactive_indices</span><span class="p">:</span> <span class="n">IntVec</span>
+    <span class="n">candidates</span><span class="p">:</span> <span class="n">IntVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">pv</span><span class="p">,</span> <span class="n">p</span><span class="p">))</span>
+    <span class="n">candidates</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+    <span class="n">changed</span><span class="p">,</span> <span class="n">unused_voltage_indices</span><span class="p">,</span> <span class="n">unused_reactive_indices</span> <span class="o">=</span> <span class="n">control_q_for_generalized_method</span><span class="p">(</span>
+        <span class="n">Scalc</span><span class="p">,</span> <span class="n">S0</span><span class="p">,</span> <span class="n">candidates</span><span class="p">,</span> <span class="n">pq</span><span class="p">,</span> <span class="n">pq</span><span class="p">,</span> <span class="n">Qmin</span><span class="p">,</span> <span class="n">Qmax</span><span class="p">,</span> <span class="n">Qfixed</span><span class="p">,</span> <span class="n">Qvoltage</span><span class="p">,</span> <span class="n">voltage_control_bus</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">changed</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="c1"># Track positions in each old bus-type array, as in the original</span>
+        <span class="c1"># PV-to-PQ implementation, then delete those positions in one step.</span>
+        <span class="n">pv_positions</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">p_positions</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">pqv_positions</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">released_targets</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">new_pq_indices</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">position</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="n">target</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">position</span><span class="p">,</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">pv</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">changed</span><span class="p">:</span>
+                <span class="n">pv_positions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">position</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">for</span> <span class="n">position</span><span class="p">,</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">changed</span><span class="p">:</span>
+                <span class="n">p_positions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">position</span><span class="p">)</span>
+                <span class="n">target</span> <span class="o">=</span> <span class="n">voltage_control_bus</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">target</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">released_targets</span><span class="p">:</span>
+                    <span class="n">released_targets</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">for</span> <span class="n">position</span><span class="p">,</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">pqv</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">released_targets</span><span class="p">:</span>
+                <span class="n">pqv_positions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">position</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="c1"># Local sources become PQ. Remote transitions also release the target</span>
+        <span class="c1"># to PQ, while avoiding duplicate entries when targets are shared.</span>
+        <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">changed</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">index</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">pq</span><span class="p">:</span>
+                <span class="n">new_pq_indices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">released_targets</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">target</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">pq</span> <span class="ow">and</span> <span class="n">target</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">new_pq_indices</span><span class="p">:</span>
+                <span class="n">new_pq_indices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="n">pv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">pv</span><span class="p">,</span> <span class="n">pv_positions</span><span class="p">)</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">p_positions</span><span class="p">)</span>
+        <span class="n">pqv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">pqv</span><span class="p">,</span> <span class="n">pqv_positions</span><span class="p">)</span>
+        <span class="n">pq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">pq</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">new_pq_indices</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)))</span>
+        <span class="n">pq</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">changed</span><span class="p">,</span> <span class="n">pv</span><span class="p">,</span> <span class="n">pq</span><span class="p">,</span> <span class="n">pqv</span><span class="p">,</span> <span class="n">p</span></div>
 
 
 
@@ -459,7 +562,7 @@
                                <span class="n">generator_qmin</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
                                <span class="n">generator_qmax</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
                                <span class="n">Vm</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Update generators with QV droop control within the numerical method.</span>
 <span class="sd">    :param S0: Specified power array (changed inside).</span>
 <span class="sd">    :param Q0: Initial specified reactive power per bus.</span>
@@ -474,7 +577,7 @@
 <span class="sd">    :param generator_qmin: Generator reactive power lower limit (p.u.).</span>
 <span class="sd">    :param Vm: Voltage module array.</span>
 <span class="sd">    :return: Was there any change?</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">any_change</span> <span class="o">=</span> <span class="kc">False</span>
 
     <span class="c1"># initialize</span>
@@ -482,37 +585,13 @@
 
     <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">qv_droop_gen_idx</span><span class="p">:</span>
         <span class="n">bus_i</span> <span class="o">=</span> <span class="n">generator_bus_idx</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
-        <span class="n">k_droop</span> <span class="o">=</span> <span class="n">generator_k_droop</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
         <span class="n">db</span> <span class="o">=</span> <span class="n">generator_dead_band</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
         <span class="n">dV</span> <span class="o">=</span> <span class="n">generator_v</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">-</span> <span class="n">Vm</span><span class="p">[</span><span class="n">bus_i</span><span class="p">]</span>
-
+        <span class="n">generator_q</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">generator_qv_droop</span><span class="p">(</span><span class="n">Vm</span><span class="p">[</span><span class="n">bus_i</span><span class="p">],</span> <span class="n">generator_v</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">generator_k_droop</span><span class="p">[</span><span class="n">k</span><span class="p">],</span>
+                                           <span class="n">db</span><span class="p">,</span> <span class="n">generator_qmin</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">generator_qmax</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+        <span class="n">S0</span><span class="o">.</span><span class="n">imag</span><span class="p">[</span><span class="n">bus_i</span><span class="p">]</span> <span class="o">+=</span> <span class="n">generator_q</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
         <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">dV</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">db</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">dV</span> <span class="o">&gt;</span> <span class="n">db</span><span class="p">:</span>
-                <span class="n">any_change</span> <span class="o">=</span> <span class="kc">True</span>
-                <span class="n">generator_q</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">dV</span> <span class="o">-</span> <span class="n">db</span><span class="p">)</span> <span class="o">*</span> <span class="n">k_droop</span> <span class="o">*</span> <span class="n">generator_qmax</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
-
-                <span class="k">if</span> <span class="n">generator_q</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">generator_qmax</span><span class="p">[</span><span class="n">k</span><span class="p">]:</span>
-                    <span class="n">generator_q</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">generator_qmax</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
-
-                <span class="k">if</span> <span class="n">generator_q</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">generator_qmin</span><span class="p">[</span><span class="n">k</span><span class="p">]:</span>
-                    <span class="n">generator_q</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">generator_qmin</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
-
-                <span class="n">S0</span><span class="o">.</span><span class="n">imag</span><span class="p">[</span><span class="n">bus_i</span><span class="p">]</span> <span class="o">+=</span> <span class="n">generator_q</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
-            <span class="k">elif</span> <span class="n">dV</span> <span class="o">&lt;</span> <span class="o">-</span><span class="n">db</span><span class="p">:</span>
-                <span class="n">any_change</span> <span class="o">=</span> <span class="kc">True</span>
-                <span class="n">generator_q</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">dV</span> <span class="o">+</span> <span class="n">db</span><span class="p">)</span> <span class="o">*</span> <span class="n">k_droop</span> <span class="o">*</span> <span class="n">generator_qmax</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
-
-                <span class="k">if</span> <span class="n">generator_q</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">generator_qmax</span><span class="p">[</span><span class="n">k</span><span class="p">]:</span>
-                    <span class="n">generator_q</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">generator_qmax</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
-
-                <span class="k">if</span> <span class="n">generator_q</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">generator_qmin</span><span class="p">[</span><span class="n">k</span><span class="p">]:</span>
-                    <span class="n">generator_q</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">generator_qmin</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
-
-                <span class="n">S0</span><span class="o">.</span><span class="n">imag</span><span class="p">[</span><span class="n">bus_i</span><span class="p">]</span> <span class="o">+=</span> <span class="n">generator_q</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="k">pass</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">pass</span>
+            <span class="n">any_change</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="k">return</span> <span class="n">any_change</span></div>
 
@@ -521,30 +600,30 @@
 <div class="viewcode-block" id="DiscreteShuntControlState">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.PowerFlow.NumericalMethods.html#VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls.DiscreteShuntControlState">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DiscreteShuntControlState</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Python-side state holder for discrete shunt controls.</span>
 
 <span class="sd">    The packed arrays owned by this class are consumed by the Numba kernel so</span>
 <span class="sd">    the formulations only need to keep a lightweight wrapper object.</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="s2">"_sbase"</span><span class="p">,</span>
-        <span class="s2">"_shunt_discrete_ctrl_idx"</span><span class="p">,</span>
-        <span class="s2">"_shunt_step"</span><span class="p">,</span>
-        <span class="s2">"_shunt_discrete_bus_idx"</span><span class="p">,</span>
-        <span class="s2">"_shunt_discrete_vmax"</span><span class="p">,</span>
-        <span class="s2">"_shunt_discrete_vmin"</span><span class="p">,</span>
-        <span class="s2">"_shunt_g_steps"</span><span class="p">,</span>
-        <span class="s2">"_shunt_b_steps"</span><span class="p">,</span>
-        <span class="s2">"_shunt_n_steps"</span><span class="p">,</span>
+        <span class="s2">&quot;_sbase&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_shunt_discrete_ctrl_idx&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_shunt_step&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_shunt_discrete_bus_idx&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_shunt_discrete_vmax&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_shunt_discrete_vmin&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_shunt_g_steps&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_shunt_b_steps&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_shunt_n_steps&quot;</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Build the discrete shunt control state.</span>
 
 <span class="sd">        :param nc: Numerical circuit hosting the shunt control data.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">max_shunt_steps</span><span class="p">:</span> <span class="nb">int</span>
         <span class="n">n_discrete_shunts</span><span class="p">:</span> <span class="nb">int</span>
         <span class="n">sh_i</span><span class="p">:</span> <span class="nb">int</span>
@@ -593,11 +672,11 @@
 <div class="viewcode-block" id="DiscreteShuntControlState.get_shunt_step">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.PowerFlow.NumericalMethods.html#VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls.DiscreteShuntControlState.get_shunt_step">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_shunt_step</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IntVec</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get the mutable shunt step vector.</span>
 
 <span class="sd">        :return: Current discrete shunt step vector.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shunt_step</span></div>
 
 
@@ -607,7 +686,7 @@
               <span class="n">Vm</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
               <span class="n">adm</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">AdmittanceMatrices</span><span class="p">,</span> <span class="n">AdmittanceMatricesFast</span><span class="p">],</span>
               <span class="n">yshunt_bus</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">CxVec</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Apply one discrete shunt control step.</span>
 
 <span class="sd">        :param Vm: Voltage magnitude vector.</span>
@@ -615,7 +694,7 @@
 <span class="sd">        :param yshunt_bus: Optional external shunt-bus vector that must remain</span>
 <span class="sd">                           synchronized with ``adm.Yshunt_bus``.</span>
 <span class="sd">        :return: ``True`` if any discrete shunt changed state, ``False`` otherwise.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">changed_bus_idx</span><span class="p">:</span> <span class="n">IntVec</span>
         <span class="n">changed_delta_y</span><span class="p">:</span> <span class="n">CxVec</span>
         <span class="n">n_changed</span><span class="p">:</span> <span class="nb">int</span>
@@ -664,33 +743,33 @@
 <div class="viewcode-block" id="QvDroopControlState">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.PowerFlow.NumericalMethods.html#VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls.QvDroopControlState">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">QvDroopControlState</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Python-side state holder for generator QV droop controls.</span>
 
 <span class="sd">    The arrays are allocated once and the numerical update remains delegated to</span>
 <span class="sd">    the Numba kernel.</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="s2">"_Q0"</span><span class="p">,</span>
-        <span class="s2">"_generator_q"</span><span class="p">,</span>
-        <span class="s2">"_qv_droop_gen_idx"</span><span class="p">,</span>
-        <span class="s2">"_qv_droop_bus_idx"</span><span class="p">,</span>
-        <span class="s2">"_generator_bus_idx"</span><span class="p">,</span>
-        <span class="s2">"_generator_k_droop"</span><span class="p">,</span>
-        <span class="s2">"_generator_dead_band"</span><span class="p">,</span>
-        <span class="s2">"_generator_v"</span><span class="p">,</span>
-        <span class="s2">"_generator_qmax"</span><span class="p">,</span>
-        <span class="s2">"_generator_qmin"</span><span class="p">,</span>
-        <span class="s2">"_sbase"</span><span class="p">,</span>
+        <span class="s2">&quot;_Q0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_generator_q&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_qv_droop_gen_idx&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_qv_droop_bus_idx&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_generator_bus_idx&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_generator_k_droop&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_generator_dead_band&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_generator_v&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_generator_qmax&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_generator_qmin&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_sbase&quot;</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">S0</span><span class="p">:</span> <span class="n">CxVec</span><span class="p">,</span> <span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Build the QV droop control state.</span>
 
 <span class="sd">        :param S0: Initial specified bus power.</span>
 <span class="sd">        :param nc: Numerical circuit hosting the generator control data.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="c1"># Copy the initial reactive schedules because the droop update resets</span>
         <span class="c1"># the controlled buses to that baseline on every control pass.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_Q0</span> <span class="o">=</span> <span class="n">S0</span><span class="o">.</span><span class="n">imag</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -710,24 +789,24 @@
 <div class="viewcode-block" id="QvDroopControlState.get_generator_q">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.PowerFlow.NumericalMethods.html#VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls.QvDroopControlState.get_generator_q">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_generator_q</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vec</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get the per-generator reactive power buffer.</span>
 
 <span class="sd">        :return: Generator reactive power vector.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_generator_q</span></div>
 
 
 <div class="viewcode-block" id="QvDroopControlState.apply">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.PowerFlow.NumericalMethods.html#VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls.QvDroopControlState.apply">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">S0</span><span class="p">:</span> <span class="n">CxVec</span><span class="p">,</span> <span class="n">Vm</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Apply one QV droop control step.</span>
 
 <span class="sd">        :param S0: Specified bus power updated in place.</span>
 <span class="sd">        :param Vm: Voltage magnitude vector.</span>
 <span class="sd">        :return: ``True`` if any droop generator changed, ``False`` otherwise.</span>
-<span class="sd">        """</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="n">update_qv_droop_generators</span><span class="p">(</span>
             <span class="n">S0</span><span class="o">=</span><span class="n">S0</span><span class="p">,</span>
             <span class="n">Q0</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_Q0</span><span class="p">,</span>
@@ -749,13 +828,13 @@
 <div class="viewcode-block" id="compute_slack_distribution">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.PowerFlow.NumericalMethods.html#VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls.compute_slack_distribution">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">compute_slack_distribution</span><span class="p">(</span><span class="n">Scalc</span><span class="p">:</span> <span class="n">CxVec</span><span class="p">,</span> <span class="n">vd</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">bus_installed_power</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="n">Vec</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Slack distribution logic</span>
 <span class="sd">    :param Scalc: Computed power array</span>
 <span class="sd">    :param vd: slack indices</span>
 <span class="sd">    :param bus_installed_power: Amount of installed power</span>
 <span class="sd">    :return: is slack division possible?</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="c1"># Distribute the slack power</span>
     <span class="n">slack_power</span> <span class="o">=</span> <span class="n">Scalc</span><span class="p">[</span><span class="n">vd</span><span class="p">]</span><span class="o">.</span><span class="n">real</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
     <span class="n">total_installed_power</span> <span class="o">=</span> <span class="n">bus_installed_power</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
@@ -769,6 +848,404 @@
 
     <span class="k">return</span> <span class="n">ok</span><span class="p">,</span> <span class="n">delta</span></div>
 
+
+
+<div class="viewcode-block" id="switch_lcc_power_orders">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.PowerFlow.NumericalMethods.html#VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls.switch_lcc_power_orders">[docs]</a>
+<span class="nd">@nb</span><span class="o">.</span><span class="n">njit</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">switch_lcc_power_orders</span><span class="p">(</span><span class="n">group_members</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">group_ptr</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">modes</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">controls</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
+                            <span class="n">setpoints</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">thresholds</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">scheduled_voltage</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+                            <span class="n">positive_bus</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">negative_bus</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">voltage_base</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+                            <span class="n">vm</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">va</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">power_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">current_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BoolVec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Switch affected group orders to current control using numerical arrays.</span>
+
+<span class="sd">    :param group_members: Active grouped LCC indices ordered by control group.</span>
+<span class="sd">    :param group_ptr: Control group start offsets into the member array.</span>
+<span class="sd">    :param modes: Rectifier or inverter modes.</span>
+<span class="sd">    :param controls: Control codes, updated in place.</span>
+<span class="sd">    :param setpoints: Control orders, updated in place.</span>
+<span class="sd">    :param thresholds: DC undervoltage thresholds in kV.</span>
+<span class="sd">    :param scheduled_voltage: Scheduled DC voltage magnitudes in kV.</span>
+<span class="sd">    :param positive_bus: Active pole bus indices.</span>
+<span class="sd">    :param negative_bus: Return bus indices, or -1.</span>
+<span class="sd">    :param voltage_base: Bus voltage bases in kV.</span>
+<span class="sd">    :param vm: Bus voltage magnitudes.</span>
+<span class="sd">    :param va: Bus voltage angles.</span>
+<span class="sd">    :param power_code: DC power control code.</span>
+<span class="sd">    :param current_code: DC current control code.</span>
+<span class="sd">    :return: Mask of changed converters.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">changed</span><span class="p">:</span> <span class="n">BoolVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">modes</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">group_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">group_ptr</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">members</span><span class="p">:</span> <span class="n">IntVec</span> <span class="o">=</span> <span class="n">group_members</span><span class="p">[</span><span class="n">group_ptr</span><span class="p">[</span><span class="n">group_index</span><span class="p">]:</span><span class="n">group_ptr</span><span class="p">[</span><span class="n">group_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]]</span>
+        <span class="n">undervoltage</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">members</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">modes</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">thresholds</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">positive</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">positive_bus</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+                <span class="n">negative</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">negative_bus</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+                <span class="n">voltage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vm</span><span class="p">[</span><span class="n">positive</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">va</span><span class="p">[</span><span class="n">positive</span><span class="p">])</span> <span class="o">*</span> <span class="n">voltage_base</span><span class="p">[</span><span class="n">positive</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">negative</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">voltage</span> <span class="o">-=</span> <span class="n">vm</span><span class="p">[</span><span class="n">negative</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">va</span><span class="p">[</span><span class="n">negative</span><span class="p">])</span> <span class="o">*</span> <span class="n">voltage_base</span><span class="p">[</span><span class="n">negative</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="n">undervoltage</span> <span class="o">=</span> <span class="n">undervoltage</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">voltage</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">thresholds</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">undervoltage</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">members</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">controls</span><span class="p">[</span><span class="n">target</span><span class="p">]</span> <span class="o">==</span> <span class="n">power_code</span><span class="p">:</span>
+                    <span class="n">setpoints</span><span class="p">[</span><span class="n">target</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">setpoints</span><span class="p">[</span><span class="n">target</span><span class="p">])</span> <span class="o">/</span> <span class="n">scheduled_voltage</span><span class="p">[</span><span class="n">target</span><span class="p">]</span>
+                    <span class="n">controls</span><span class="p">[</span><span class="n">target</span><span class="p">]</span> <span class="o">=</span> <span class="n">current_code</span>
+                    <span class="n">changed</span><span class="p">[</span><span class="n">target</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">changed</span></div>
+
+
+
+<div class="viewcode-block" id="redistribute_lcc_orders">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.PowerFlow.NumericalMethods.html#VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls.redistribute_lcc_orders">[docs]</a>
+<span class="nd">@nb</span><span class="o">.</span><span class="n">njit</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">redistribute_lcc_orders</span><span class="p">(</span><span class="n">group_members</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">group_ptr</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">modes</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">poles</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
+                            <span class="n">controls</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">setpoints</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">margins</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">participation</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+                            <span class="n">positive_bus</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">negative_bus</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">voltage_base</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+                            <span class="n">sbase</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">vm</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">va</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">current</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+                            <span class="n">original_control</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">original_order</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+                            <span class="n">angle_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">power_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">current_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Redistribute feasible rectifier reductions using numerical arrays.</span>
+
+<span class="sd">    :param group_members: Converter indices ordered by group and pole.</span>
+<span class="sd">    :param group_ptr: Group start offsets into the member array.</span>
+<span class="sd">    :param modes: Rectifier or inverter modes.</span>
+<span class="sd">    :param poles: DC pole signs.</span>
+<span class="sd">    :param controls: Active control codes.</span>
+<span class="sd">    :param setpoints: Control orders, updated in place.</span>
+<span class="sd">    :param margins: Rectifier margin fractions.</span>
+<span class="sd">    :param participation: Order redistribution weights.</span>
+<span class="sd">    :param positive_bus: Active pole bus indices.</span>
+<span class="sd">    :param negative_bus: Return bus indices.</span>
+<span class="sd">    :param voltage_base: Bus voltage bases in kV.</span>
+<span class="sd">    :param sbase: Circuit base power in MVA.</span>
+<span class="sd">    :param vm: Bus voltage magnitudes.</span>
+<span class="sd">    :param va: Bus voltage angles.</span>
+<span class="sd">    :param current: Converter pole currents in per unit.</span>
+<span class="sd">    :param original_control: Scheduled control codes.</span>
+<span class="sd">    :param original_order: Scheduled control orders.</span>
+<span class="sd">    :param angle_code: Firing-angle control code.</span>
+<span class="sd">    :param power_code: DC power control code.</span>
+<span class="sd">    :param current_code: DC current control code.</span>
+<span class="sd">    :return: Whether any order changed.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">changed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">for</span> <span class="n">group_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">group_ptr</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">indices</span><span class="p">:</span> <span class="n">IntVec</span> <span class="o">=</span> <span class="n">group_members</span><span class="p">[</span><span class="n">group_ptr</span><span class="p">[</span><span class="n">group_index</span><span class="p">]:</span><span class="n">group_ptr</span><span class="p">[</span><span class="n">group_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]]</span>
+        <span class="n">pole</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">poles</span><span class="p">[</span><span class="n">indices</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+        <span class="n">reduction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">weights</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">feasible</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">control</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">indices</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">modes</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">controls</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="n">angle_code</span>
+                    <span class="ow">and</span> <span class="n">original_control</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="n">power_code</span><span class="p">,</span> <span class="n">current_code</span><span class="p">)):</span>
+                <span class="n">scheduled_control</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">original_control</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">control</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">control</span> <span class="o">=</span> <span class="n">scheduled_control</span>
+                <span class="k">elif</span> <span class="n">control</span> <span class="o">!=</span> <span class="n">scheduled_control</span><span class="p">:</span>
+                    <span class="n">feasible</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="n">positive</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">positive_bus</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+                <span class="n">negative</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">negative_bus</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+                <span class="n">voltage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vm</span><span class="p">[</span><span class="n">positive</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">va</span><span class="p">[</span><span class="n">positive</span><span class="p">])</span> <span class="o">*</span> <span class="n">voltage_base</span><span class="p">[</span><span class="n">positive</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">negative</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">voltage</span> <span class="o">-=</span> <span class="n">vm</span><span class="p">[</span><span class="n">negative</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">va</span><span class="p">[</span><span class="n">negative</span><span class="p">])</span> <span class="o">*</span> <span class="n">voltage_base</span><span class="p">[</span><span class="n">negative</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="n">valve_current</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="n">modes</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="n">pole</span> <span class="o">*</span> <span class="n">current</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="n">sbase</span> <span class="o">/</span> <span class="n">voltage_base</span><span class="p">[</span><span class="n">positive</span><span class="p">]</span>
+                <span class="n">actual</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">valve_current</span> <span class="k">if</span> <span class="n">scheduled_control</span> <span class="o">==</span> <span class="n">current_code</span>
+                                 <span class="k">else</span> <span class="n">pole</span> <span class="o">*</span> <span class="n">voltage</span> <span class="o">*</span> <span class="n">valve_current</span><span class="p">)</span>
+                <span class="n">lost</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">original_order</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">-</span> <span class="n">actual</span><span class="p">)</span>
+                <span class="c1"># Exhausted margins require an inverter control exchange before redistribution.</span>
+                <span class="k">if</span> <span class="n">lost</span> <span class="o">&gt;</span> <span class="n">original_order</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="n">margins</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">+</span> <span class="mf">1e-6</span><span class="p">:</span>
+                    <span class="n">feasible</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">reduction</span> <span class="o">+=</span> <span class="n">lost</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">indices</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">controls</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="n">control</span> <span class="ow">and</span> <span class="n">original_control</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="n">control</span><span class="p">:</span>
+                <span class="n">weights</span> <span class="o">+=</span> <span class="n">participation</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">feasible</span> <span class="ow">and</span> <span class="n">weights</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">indices</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">controls</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="n">control</span> <span class="ow">and</span> <span class="n">original_control</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="n">control</span><span class="p">:</span>
+                    <span class="n">offset</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">reduction</span> <span class="o">*</span> <span class="n">participation</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">/</span> <span class="n">weights</span>
+                    <span class="n">target</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">original_order</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">+</span> <span class="n">offset</span> <span class="k">if</span> <span class="n">control</span> <span class="o">==</span> <span class="n">power_code</span>
+                                     <span class="k">else</span> <span class="n">original_order</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">+</span> <span class="n">modes</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="n">offset</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">modes</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="n">target</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">control</span> <span class="o">==</span> <span class="n">power_code</span><span class="p">:</span>
+                        <span class="n">feasible</span> <span class="o">=</span> <span class="kc">False</span>
+                    <span class="k">elif</span> <span class="n">target</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">control</span> <span class="o">==</span> <span class="n">current_code</span><span class="p">:</span>
+                        <span class="n">feasible</span> <span class="o">=</span> <span class="kc">False</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">feasible</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="n">feasible</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">indices</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">controls</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="n">control</span> <span class="ow">and</span> <span class="n">original_control</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="n">control</span><span class="p">:</span>
+                    <span class="n">offset</span> <span class="o">=</span> <span class="n">reduction</span> <span class="o">*</span> <span class="n">participation</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">/</span> <span class="n">weights</span>
+                    <span class="n">target</span> <span class="o">=</span> <span class="p">(</span><span class="n">original_order</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">+</span> <span class="n">offset</span> <span class="k">if</span> <span class="n">control</span> <span class="o">==</span> <span class="n">power_code</span>
+                              <span class="k">else</span> <span class="n">original_order</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">+</span> <span class="n">modes</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="n">offset</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">setpoints</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">-</span> <span class="n">target</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-6</span><span class="p">:</span>
+                        <span class="n">setpoints</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">target</span>
+                        <span class="n">changed</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">changed</span></div>
+
+
+
+<div class="viewcode-block" id="select_lcc_margin_source">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.PowerFlow.NumericalMethods.html#VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls.select_lcc_margin_source">[docs]</a>
+<span class="nd">@nb</span><span class="o">.</span><span class="n">njit</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">select_lcc_margin_source</span><span class="p">(</span><span class="n">group_members</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">group_ptr</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">modes</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">poles</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
+                             <span class="n">controls</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">original_control</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">original_order</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">margins</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+                             <span class="n">positive_bus</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">negative_bus</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">voltage_base</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">sbase</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                             <span class="n">vm</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">va</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">current</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">margin_source</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">blocked_groups</span><span class="p">:</span> <span class="n">BoolVec</span><span class="p">,</span>
+                             <span class="n">firing_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">current_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">power_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">voltage_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BoolVec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Select a constrained rectifier for each eligible inverter control row.</span>
+
+<span class="sd">    :param group_members: LCC indices grouped by control group and pole.</span>
+<span class="sd">    :param group_ptr: Group start offsets in the member array.</span>
+<span class="sd">    :param modes: Converter operating signs.</span>
+<span class="sd">    :param poles: Converter pole signs.</span>
+<span class="sd">    :param controls: Active converter controls.</span>
+<span class="sd">    :param original_control: Scheduled converter controls.</span>
+<span class="sd">    :param original_order: Scheduled converter orders.</span>
+<span class="sd">    :param margins: Rectifier margin fractions.</span>
+<span class="sd">    :param positive_bus: Active-pole bus indices.</span>
+<span class="sd">    :param negative_bus: Return-bus indices.</span>
+<span class="sd">    :param voltage_base: Bus voltage bases in kV.</span>
+<span class="sd">    :param sbase: System power base in MVA.</span>
+<span class="sd">    :param vm: Bus voltage magnitudes.</span>
+<span class="sd">    :param va: Bus voltage angles.</span>
+<span class="sd">    :param current: Converter pole currents.</span>
+<span class="sd">    :param margin_source: Remote rectifier indices, modified in place.</span>
+<span class="sd">    :param blocked_groups: Groups with incompatible shared-bus margin constraints.</span>
+<span class="sd">    :param firing_code: Firing-angle control code.</span>
+<span class="sd">    :param current_code: DC current control code.</span>
+<span class="sd">    :param power_code: DC power control code.</span>
+<span class="sd">    :param voltage_code: DC voltage control code.</span>
+<span class="sd">    :return: Mask of changed inverters.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">changed</span><span class="p">:</span> <span class="n">BoolVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">modes</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">group_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">group_ptr</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">members</span><span class="p">:</span> <span class="n">IntVec</span> <span class="o">=</span> <span class="n">group_members</span><span class="p">[</span><span class="n">group_ptr</span><span class="p">[</span><span class="n">group_index</span><span class="p">]:</span><span class="n">group_ptr</span><span class="p">[</span><span class="n">group_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]]</span>
+        <span class="n">inverter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="n">inverter_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">candidate</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="n">greatest_deficit</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">members</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">modes</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">original_control</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="n">voltage_code</span> <span class="ow">and</span> <span class="n">controls</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="n">voltage_code</span><span class="p">:</span>
+                <span class="n">inverter</span> <span class="o">=</span> <span class="n">index</span>
+                <span class="n">inverter_count</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">elif</span> <span class="p">(</span><span class="n">modes</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">controls</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="n">firing_code</span>
+                  <span class="ow">and</span> <span class="n">original_control</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="n">current_code</span><span class="p">,</span> <span class="n">power_code</span><span class="p">)):</span>
+                <span class="n">positive</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">positive_bus</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+                <span class="n">negative</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">negative_bus</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+                <span class="n">valve_current</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="n">poles</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="n">current</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="n">sbase</span> <span class="o">/</span> <span class="n">voltage_base</span><span class="p">[</span><span class="n">positive</span><span class="p">]</span>
+                <span class="n">voltage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vm</span><span class="p">[</span><span class="n">positive</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">va</span><span class="p">[</span><span class="n">positive</span><span class="p">])</span> <span class="o">*</span> <span class="n">voltage_base</span><span class="p">[</span><span class="n">positive</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">negative</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">voltage</span> <span class="o">-=</span> <span class="n">vm</span><span class="p">[</span><span class="n">negative</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">va</span><span class="p">[</span><span class="n">negative</span><span class="p">])</span> <span class="o">*</span> <span class="n">voltage_base</span><span class="p">[</span><span class="n">negative</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="n">minimum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">original_order</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">margins</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+                <span class="n">actual</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">valve_current</span> <span class="k">if</span> <span class="n">original_control</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="n">current_code</span>
+                                 <span class="k">else</span> <span class="n">poles</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="n">voltage</span> <span class="o">*</span> <span class="n">valve_current</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">minimum</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="mf">0.0</span> <span class="o">&lt;=</span> <span class="n">actual</span> <span class="o">&lt;</span> <span class="n">minimum</span> <span class="o">-</span> <span class="mf">1e-6</span><span class="p">:</span>
+                    <span class="n">deficit</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">minimum</span> <span class="o">-</span> <span class="n">actual</span><span class="p">)</span> <span class="o">/</span> <span class="n">minimum</span>
+                    <span class="k">if</span> <span class="n">deficit</span> <span class="o">&gt;</span> <span class="n">greatest_deficit</span><span class="p">:</span>
+                        <span class="n">candidate</span> <span class="o">=</span> <span class="n">index</span>
+                        <span class="n">greatest_deficit</span> <span class="o">=</span> <span class="n">deficit</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">inverter_count</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">candidate</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">blocked_groups</span><span class="p">[</span><span class="n">group_index</span><span class="p">]</span>
+                <span class="ow">and</span> <span class="n">margin_source</span><span class="p">[</span><span class="n">inverter</span><span class="p">]</span> <span class="o">!=</span> <span class="n">candidate</span><span class="p">):</span>
+            <span class="n">margin_source</span><span class="p">[</span><span class="n">inverter</span><span class="p">]</span> <span class="o">=</span> <span class="n">candidate</span>
+            <span class="n">changed</span><span class="p">[</span><span class="n">inverter</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">changed</span></div>
+
+
+
+<div class="viewcode-block" id="select_shared_bus_lcc_margin">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.PowerFlow.NumericalMethods.html#VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls.select_shared_bus_lcc_margin">[docs]</a>
+<span class="nd">@nb</span><span class="o">.</span><span class="n">njit</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">select_shared_bus_lcc_margin</span><span class="p">(</span><span class="n">group_members</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">group_ptr</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">group_inverter</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">modes</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">poles</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
+                                 <span class="n">controls</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">margin_source</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">margins</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">ratios</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">taps</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+                                 <span class="n">reactance</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">resistance_arr</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">bridges</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">angle_min</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+                                 <span class="n">positive_bus</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">negative_bus</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">ac_bus</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span>
+                                 <span class="n">voltage_base</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">sbase</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">vm</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">va</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">current</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+                                 <span class="n">original_control</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">original_order</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">s0</span><span class="p">:</span> <span class="n">CxVec</span><span class="p">,</span> <span class="n">i0</span><span class="p">:</span> <span class="n">CxVec</span><span class="p">,</span>
+                                 <span class="n">y0</span><span class="p">:</span> <span class="n">CxVec</span><span class="p">,</span> <span class="n">shunt</span><span class="p">:</span> <span class="n">CxVec</span><span class="p">,</span> <span class="n">blocked_groups</span><span class="p">:</span> <span class="n">BoolVec</span><span class="p">,</span> <span class="n">firing_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">current_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                                 <span class="n">power_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">voltage_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BoolVec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Coordinate exhausted power or current margins on an isolated shared DC bus.</span>
+
+<span class="sd">    All device and network inputs are numerical arrays. The returned mask</span>
+<span class="sd">    identifies inverters whose remote margin source changed.</span>
+
+<span class="sd">    :param group_members: Converter indices ordered by group and pole.</span>
+<span class="sd">    :param group_ptr: Group start offsets into the member array.</span>
+<span class="sd">    :param group_inverter: Voltage-control inverter for each isolated shared-bus group, or -1.</span>
+<span class="sd">    :param modes: Rectifier or inverter signs.</span>
+<span class="sd">    :param poles: DC pole signs.</span>
+<span class="sd">    :param controls: Active control codes.</span>
+<span class="sd">    :param margin_source: Selected remote rectifiers, updated in place.</span>
+<span class="sd">    :param margins: Rectifier margin fractions.</span>
+<span class="sd">    :param ratios: Transformer ratios.</span>
+<span class="sd">    :param taps: Transformer tap divisors.</span>
+<span class="sd">    :param reactance: Per-bridge commutation reactances.</span>
+<span class="sd">    :param resistance_arr: Per-bridge commutation resistances.</span>
+<span class="sd">    :param bridges: Series bridge counts.</span>
+<span class="sd">    :param angle_min: Minimum firing angles in radians.</span>
+<span class="sd">    :param positive_bus: Active pole bus indices.</span>
+<span class="sd">    :param negative_bus: Return bus indices.</span>
+<span class="sd">    :param ac_bus: AC bus indices.</span>
+<span class="sd">    :param voltage_base: Bus voltage bases in kV.</span>
+<span class="sd">    :param sbase: System power base in MVA.</span>
+<span class="sd">    :param vm: Bus voltage magnitudes.</span>
+<span class="sd">    :param va: Bus voltage angles.</span>
+<span class="sd">    :param current: Converter pole currents in per unit.</span>
+<span class="sd">    :param original_control: Scheduled control codes.</span>
+<span class="sd">    :param original_order: Scheduled control orders.</span>
+<span class="sd">    :param s0: Constant-power bus injections.</span>
+<span class="sd">    :param i0: Constant-current bus injections.</span>
+<span class="sd">    :param y0: Constant-admittance bus injections.</span>
+<span class="sd">    :param shunt: Bus shunt admittances.</span>
+<span class="sd">    :param blocked_groups: Incompatible group mask, modified in place.</span>
+<span class="sd">    :param firing_code: Firing-angle control code.</span>
+<span class="sd">    :param current_code: DC current control code.</span>
+<span class="sd">    :param power_code: DC power control code.</span>
+<span class="sd">    :param voltage_code: DC voltage control code.</span>
+<span class="sd">    :return: Mask of updated inverters.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">changed</span><span class="p">:</span> <span class="n">BoolVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">modes</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">group_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">group_ptr</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">members</span><span class="p">:</span> <span class="n">IntVec</span> <span class="o">=</span> <span class="n">group_members</span><span class="p">[</span><span class="n">group_ptr</span><span class="p">[</span><span class="n">group_index</span><span class="p">]:</span><span class="n">group_ptr</span><span class="p">[</span><span class="n">group_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]]</span>
+        <span class="n">pole</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">poles</span><span class="p">[</span><span class="n">members</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+        <span class="n">positive</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">positive_bus</span><span class="p">[</span><span class="n">members</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+        <span class="n">negative</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">negative_bus</span><span class="p">[</span><span class="n">members</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+        <span class="n">inverter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">group_inverter</span><span class="p">[</span><span class="n">group_index</span><span class="p">]</span>
+        <span class="n">clean</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">inverter</span> <span class="o">&gt;=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">bus</span> <span class="ow">in</span> <span class="p">(</span><span class="n">positive</span><span class="p">,</span> <span class="n">negative</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">bus</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">s0</span><span class="p">[</span><span class="n">bus</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mf">1e-12</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">i0</span><span class="p">[</span><span class="n">bus</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mf">1e-12</span>
+                             <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">y0</span><span class="p">[</span><span class="n">bus</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mf">1e-12</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">shunt</span><span class="p">[</span><span class="n">bus</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mf">1e-12</span><span class="p">):</span>
+                <span class="n">clean</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">clean</span><span class="p">:</span>
+            <span class="n">valid_orders</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="n">exhausted</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="n">target_voltage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+            <span class="n">target_source</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+            <span class="n">voltage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vm</span><span class="p">[</span><span class="n">positive</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">va</span><span class="p">[</span><span class="n">positive</span><span class="p">])</span> <span class="o">*</span> <span class="n">voltage_base</span><span class="p">[</span><span class="n">positive</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">negative</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">voltage</span> <span class="o">-=</span> <span class="n">vm</span><span class="p">[</span><span class="n">negative</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">va</span><span class="p">[</span><span class="n">negative</span><span class="p">])</span> <span class="o">*</span> <span class="n">voltage_base</span><span class="p">[</span><span class="n">negative</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">voltage</span> <span class="o">*=</span> <span class="n">pole</span>
+            <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">members</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">index</span> <span class="o">==</span> <span class="n">inverter</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">elif</span> <span class="n">original_control</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">current_code</span><span class="p">,</span> <span class="n">power_code</span><span class="p">):</span>
+                    <span class="n">valid_orders</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">elif</span> <span class="n">modes</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">controls</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="n">firing_code</span><span class="p">:</span>
+                    <span class="n">valve_current</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="n">pole</span> <span class="o">*</span> <span class="n">current</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="n">sbase</span> <span class="o">/</span> <span class="n">voltage_base</span><span class="p">[</span><span class="n">positive</span><span class="p">]</span>
+                    <span class="n">minimum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">original_order</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">margins</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+                    <span class="k">if</span> <span class="n">valve_current</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">minimum</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">voltage</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+                        <span class="n">valid_orders</span> <span class="o">=</span> <span class="kc">False</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">vac</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">vm</span><span class="p">[</span><span class="n">ac_bus</span><span class="p">[</span><span class="n">index</span><span class="p">]]</span> <span class="o">*</span> <span class="n">voltage_base</span><span class="p">[</span><span class="n">ac_bus</span><span class="p">[</span><span class="n">index</span><span class="p">]]</span>
+                                      <span class="o">*</span> <span class="n">ratios</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">/</span> <span class="n">taps</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+                        <span class="n">resistance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">reactance</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">resistance_arr</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+                        <span class="n">emf</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">bridges</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">vac</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle_min</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+                        <span class="k">if</span> <span class="n">original_control</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="n">power_code</span><span class="p">:</span>
+                            <span class="n">exhausted</span> <span class="o">=</span> <span class="n">exhausted</span> <span class="ow">or</span> <span class="n">voltage</span> <span class="o">*</span> <span class="n">valve_current</span> <span class="o">&lt;</span> <span class="n">minimum</span> <span class="o">-</span> <span class="mf">1e-6</span>
+                            <span class="n">discriminant</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">emf</span> <span class="o">*</span> <span class="n">emf</span> <span class="o">-</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">bridges</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="n">resistance</span> <span class="o">*</span> <span class="n">minimum</span>
+                            <span class="k">if</span> <span class="n">discriminant</span> <span class="o">&gt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+                                <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">emf</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">discriminant</span><span class="p">))</span> <span class="o">/</span> <span class="mf">2.0</span>
+                                <span class="k">if</span> <span class="n">threshold</span> <span class="o">&lt;</span> <span class="n">target_voltage</span><span class="p">:</span>
+                                    <span class="n">target_voltage</span> <span class="o">=</span> <span class="n">threshold</span>
+                                    <span class="n">target_source</span> <span class="o">=</span> <span class="n">index</span>
+                                <span class="k">else</span><span class="p">:</span>
+                                    <span class="k">pass</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="n">valid_orders</span> <span class="o">=</span> <span class="kc">False</span>
+                                <span class="n">blocked_groups</span><span class="p">[</span><span class="n">group_index</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">exhausted</span> <span class="o">=</span> <span class="n">exhausted</span> <span class="ow">or</span> <span class="n">valve_current</span> <span class="o">&lt;</span> <span class="n">minimum</span> <span class="o">-</span> <span class="mf">1e-6</span>
+                            <span class="n">threshold</span> <span class="o">=</span> <span class="n">emf</span> <span class="o">-</span> <span class="n">bridges</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="n">resistance</span> <span class="o">*</span> <span class="n">minimum</span>
+                            <span class="k">if</span> <span class="n">threshold</span> <span class="o">&lt;</span> <span class="n">target_voltage</span><span class="p">:</span>
+                                <span class="n">target_voltage</span> <span class="o">=</span> <span class="n">threshold</span>
+                                <span class="n">target_source</span> <span class="o">=</span> <span class="n">index</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="k">pass</span>
+                <span class="k">elif</span> <span class="n">controls</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">!=</span> <span class="n">original_control</span><span class="p">[</span><span class="n">index</span><span class="p">]:</span>
+                    <span class="n">valid_orders</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="n">exchanged</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">margin_source</span><span class="p">[</span><span class="n">inverter</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">valid_orders</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">target_voltage</span><span class="p">)</span> <span class="ow">and</span> <span class="n">target_voltage</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+                    <span class="ow">and</span> <span class="p">(</span><span class="n">exhausted</span> <span class="ow">or</span> <span class="n">exchanged</span><span class="p">)</span>
+                    <span class="ow">and</span> <span class="n">controls</span><span class="p">[</span><span class="n">inverter</span><span class="p">]</span> <span class="o">==</span> <span class="n">voltage_code</span><span class="p">):</span>
+                <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">members</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">index</span> <span class="o">==</span> <span class="n">inverter</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="k">elif</span> <span class="n">modes</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">controls</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="n">firing_code</span><span class="p">:</span>
+                        <span class="n">vac</span> <span class="o">=</span> <span class="p">(</span><span class="n">vm</span><span class="p">[</span><span class="n">ac_bus</span><span class="p">[</span><span class="n">index</span><span class="p">]]</span> <span class="o">*</span> <span class="n">voltage_base</span><span class="p">[</span><span class="n">ac_bus</span><span class="p">[</span><span class="n">index</span><span class="p">]]</span>
+                               <span class="o">*</span> <span class="n">ratios</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">/</span> <span class="n">taps</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+                        <span class="n">resistance</span> <span class="o">=</span> <span class="mf">3.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">reactance</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">resistance_arr</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+                        <span class="n">limited_current</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="mf">3.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">vac</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle_min</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+                                                  <span class="o">-</span> <span class="n">target_voltage</span> <span class="o">/</span> <span class="n">bridges</span><span class="p">[</span><span class="n">index</span><span class="p">])</span> <span class="o">/</span> <span class="n">resistance</span>
+                        <span class="n">minimum</span> <span class="o">=</span> <span class="n">original_order</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">margins</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+                        <span class="n">actual</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">limited_current</span> <span class="o">*</span> <span class="n">target_voltage</span> <span class="k">if</span> <span class="n">original_control</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="n">power_code</span>
+                                         <span class="k">else</span> <span class="n">limited_current</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">actual</span> <span class="o">&lt;</span> <span class="n">minimum</span> <span class="o">-</span> <span class="mf">1e-6</span><span class="p">:</span>
+                            <span class="n">valid_orders</span> <span class="o">=</span> <span class="kc">False</span>
+                            <span class="n">blocked_groups</span><span class="p">[</span><span class="n">group_index</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">if</span> <span class="n">valid_orders</span> <span class="ow">and</span> <span class="n">margin_source</span><span class="p">[</span><span class="n">inverter</span><span class="p">]</span> <span class="o">!=</span> <span class="n">target_source</span><span class="p">:</span>
+                    <span class="n">margin_source</span><span class="p">[</span><span class="n">inverter</span><span class="p">]</span> <span class="o">=</span> <span class="n">target_source</span>
+                    <span class="n">changed</span><span class="p">[</span><span class="n">inverter</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">changed</span></div>
+
+
+
+<span class="c1"># Two series six-pulse bridges represent a twelve-pulse station. Equations follow</span>
+<span class="c1"># Xiao et al., Energies 11 (2018), 2102, equations 2, 3 and 6.</span>
 </pre></div>
 
            </div>

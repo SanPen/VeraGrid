@@ -1,6 +1,14 @@
 VeraGridEngine.Simulations.ShortCircuitStudies package
 ======================================================
 
+Subpackages
+-----------
+
+.. toctree::
+   :maxdepth: 4
+
+   VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods
+
 Submodules
 ----------
 
@@ -16,14 +24,6 @@ VeraGridEngine.Simulations.ShortCircuitStudies.converter\_fault\_controls\_no\_i
 -----------------------------------------------------------------------------------------
 
 .. automodule:: VeraGridEngine.Simulations.ShortCircuitStudies.converter_fault_controls_no_ifs
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
-VeraGridEngine.Simulations.ShortCircuitStudies.short\_circuit module
---------------------------------------------------------------------
-
-.. automodule:: VeraGridEngine.Simulations.ShortCircuitStudies.short_circuit
    :members:
    :show-inheritance:
    :undoc-members:
@@ -52,10 +52,10 @@ VeraGridEngine.Simulations.ShortCircuitStudies.short\_circuit\_results module
    :show-inheritance:
    :undoc-members:
 
-VeraGridEngine.Simulations.ShortCircuitStudies.short\_circuit\_worker module
-----------------------------------------------------------------------------
+VeraGridEngine.Simulations.ShortCircuitStudies.study\_signature module
+----------------------------------------------------------------------
 
-.. automodule:: VeraGridEngine.Simulations.ShortCircuitStudies.short_circuit_worker
+.. automodule:: VeraGridEngine.Simulations.ShortCircuitStudies.study_signature
    :members:
    :show-inheritance:
    :undoc-members:

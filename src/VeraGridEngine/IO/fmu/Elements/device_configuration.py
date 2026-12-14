@@ -17,14 +17,14 @@ from VeraGridEngine.enumerations import FmuDeviceDomain, VarPowerFlowReferenceTy
 from VeraGridEngine.IO.fmu.Elements.bindings import (
     FmiThreeFloat64ConfigurationValue, FmiThreeUInt64ConfigurationValue,
     FmuBindingDirection, FmuFloat64ParameterValue, FmuImportConfig,
-    FmuRefBinding, FmuVariableBinding, _validate_fmi_three_configuration_values,
+    FmuRefBinding, FmuVariableBinding, validate_fmi_three_configuration_values,
     validate_fmu_float64_parameter_values,
 )
 from VeraGridEngine.IO.fmu.model_description import FmuInterfaceMode
 from VeraGridEngine.IO.fmu.worker_host import FmiThreeWorkerHostLimits
 
 
-def _validate_parameter_binding_identities(
+def validate_parameter_binding_identities(
     parameter_bindings: tuple[FmuVariableBinding, ...],
 ) -> None:
     """Validate persisted parameter identities independently from Block data.
@@ -170,7 +170,7 @@ class FmuCsDeviceConfigRecord:
         self.relative_tolerance: float | None = relative_tolerance
         self.debug_logging: bool = debug_logging
         self.worker_limits: FmiThreeWorkerHostLimits | None = worker_limits
-        _validate_fmi_three_configuration_values(
+        validate_fmi_three_configuration_values(
             configuration_float64_values=configuration_float64_values,
             configuration_uint64_values=configuration_uint64_values,
         )
@@ -180,7 +180,7 @@ class FmuCsDeviceConfigRecord:
         self.configuration_uint64_values: tuple[
             FmiThreeUInt64ConfigurationValue, ...
         ] = tuple(configuration_uint64_values)
-        _validate_parameter_binding_identities(parameter_bindings)
+        validate_parameter_binding_identities(parameter_bindings)
         self.parameter_bindings: tuple[FmuVariableBinding, ...] = tuple(
             parameter_bindings
         )
@@ -286,7 +286,7 @@ class FmuMeDeviceConfigRecord:
             raise ValueError(
                 "FMI ME maximum Event Mode iterations must be an integer between 1 and 1024"
             )
-        _validate_fmi_three_configuration_values(
+        validate_fmi_three_configuration_values(
             configuration_float64_values=configuration_float64_values,
             configuration_uint64_values=configuration_uint64_values,
         )
@@ -296,13 +296,13 @@ class FmuMeDeviceConfigRecord:
         self.configuration_uint64_values: tuple[
             FmiThreeUInt64ConfigurationValue, ...
         ] = tuple(configuration_uint64_values)
-        _validate_parameter_binding_identities(parameter_bindings)
+        validate_parameter_binding_identities(parameter_bindings)
         self.parameter_bindings: tuple[FmuVariableBinding, ...] = tuple(
             parameter_bindings
         )
 
 
-def _reference_to_text(reference: VarPowerFlowReferenceType) -> str:
+def reference_to_text(reference: VarPowerFlowReferenceType) -> str:
     """Convert one VeraGrid power-flow reference enum into text.
 
     :param reference: VeraGrid reference enum.
@@ -312,7 +312,7 @@ def _reference_to_text(reference: VarPowerFlowReferenceType) -> str:
     return reference.value
 
 
-def _reference_from_text(value: str) -> VarPowerFlowReferenceType:
+def reference_from_text(value: str) -> VarPowerFlowReferenceType:
     """Restore one VeraGrid power-flow reference enum from text.
 
     :param value: Serialized enum value.
@@ -322,7 +322,7 @@ def _reference_from_text(value: str) -> VarPowerFlowReferenceType:
     return VarPowerFlowReferenceType(value)
 
 
-def _dump_fmi_three_configuration_values(
+def dump_fmi_three_configuration_values(
     configuration_float64_values: tuple[
         FmiThreeFloat64ConfigurationValue, ...
     ],
@@ -342,7 +342,7 @@ def _dump_fmi_three_configuration_values(
 
     # Revalidate at the persistence boundary so mutations of the light public
     # declaration objects cannot introduce invalid source data into the file.
-    _validate_fmi_three_configuration_values(
+    validate_fmi_three_configuration_values(
         configuration_float64_values=configuration_float64_values,
         configuration_uint64_values=configuration_uint64_values,
     )
@@ -372,7 +372,7 @@ def _dump_fmi_three_configuration_values(
     return float64_payload, uint64_payload
 
 
-def _load_fmi_three_configuration_values(
+def load_fmi_three_configuration_values(
     float64_payload: object,
     uint64_payload: object,
 ) -> tuple[
@@ -468,14 +468,14 @@ def _load_fmi_three_configuration_values(
         tuple[FmiThreeUInt64ConfigurationValue, ...],
         tuple(configuration_uint64_values),
     )
-    _validate_fmi_three_configuration_values(
+    validate_fmi_three_configuration_values(
         configuration_float64_values=typed_float64_values,
         configuration_uint64_values=typed_uint64_values,
     )
     return typed_float64_values, typed_uint64_values
 
 
-def _build_output_parameter_name(output_var_name: str) -> str:
+def build_output_parameter_name(output_var_name: str) -> str:
     """
     Build the event-parameter variable name associated with one FMU output variable.
 
@@ -489,7 +489,7 @@ def _build_output_parameter_name(output_var_name: str) -> str:
         return f"fmu_param_{output_var_name}"
 
 
-def _dump_fmi_three_worker_limits(
+def dump_fmi_three_worker_limits(
     worker_limits: FmiThreeWorkerHostLimits | None,
 ) -> dict[str, int | float] | None:
     """Build the declarative payload for one optional worker policy.
@@ -525,7 +525,7 @@ def _dump_fmi_three_worker_limits(
         return worker_limits_payload
 
 
-def _load_fmi_three_worker_limits(
+def load_fmi_three_worker_limits(
     worker_limits_payload: object,
 ) -> FmiThreeWorkerHostLimits | None:
     """Restore one optional worker policy from declarative persistence data.
@@ -572,7 +572,7 @@ def dump_fmu_cs_device_config(record: FmuCsDeviceConfigRecord) -> str:
     :return: JSON payload.
     """
 
-    _validate_parameter_binding_identities(record.parameter_bindings)
+    validate_parameter_binding_identities(record.parameter_bindings)
     input_bindings_payload: list[dict[str, str | int | None]] = list()
     output_bindings_payload: list[dict[str, str | int | None]] = list()
     output_defaults_payload: dict[str, float] = dict()
@@ -585,7 +585,7 @@ def dump_fmu_cs_device_config(record: FmuCsDeviceConfigRecord) -> str:
     for binding in record.input_bindings:
         input_bindings_payload.append(
             {
-                "reference": _reference_to_text(binding.reference),
+                "reference": reference_to_text(binding.reference),
                 "fmu_variable_name": binding.fmu_variable_name,
                 "flat_index": binding.flat_index,
             }
@@ -594,7 +594,7 @@ def dump_fmu_cs_device_config(record: FmuCsDeviceConfigRecord) -> str:
     for binding in record.output_bindings:
         output_bindings_payload.append(
             {
-                "reference": _reference_to_text(binding.reference),
+                "reference": reference_to_text(binding.reference),
                 "fmu_variable_name": binding.fmu_variable_name,
                 "flat_index": binding.flat_index,
             }
@@ -617,20 +617,20 @@ def dump_fmu_cs_device_config(record: FmuCsDeviceConfigRecord) -> str:
     (
         configuration_float64_payload,
         configuration_uint64_payload,
-    ) = _dump_fmi_three_configuration_values(
+    ) = dump_fmi_three_configuration_values(
         configuration_float64_values=record.configuration_float64_values,
         configuration_uint64_values=record.configuration_uint64_values,
     )
 
     reference: VarPowerFlowReferenceType
     for reference, value in record.output_defaults.items():
-        output_defaults_payload[_reference_to_text(reference)] = float(value)
+        output_defaults_payload[reference_to_text(reference)] = float(value)
 
     for reference, value in record.output_param_names.items():
-        output_param_names_payload[_reference_to_text(reference)] = value
+        output_param_names_payload[reference_to_text(reference)] = value
 
     worker_limits_payload: dict[str, int | float] | None = (
-        _dump_fmi_three_worker_limits(record.worker_limits)
+        dump_fmi_three_worker_limits(record.worker_limits)
     )
 
     payload: dict[str, Any] = dict()
@@ -674,7 +674,7 @@ def load_fmu_cs_device_config(data: str | None) -> FmuCsDeviceConfigRecord | Non
             else:
                 worker_limits_payload = None
             worker_limits: FmiThreeWorkerHostLimits | None = (
-                _load_fmi_three_worker_limits(worker_limits_payload)
+                load_fmi_three_worker_limits(worker_limits_payload)
             )
             if config_version in (1, 2, 3, 4):
                 input_bindings: list[Any] = list()
@@ -687,7 +687,7 @@ def load_fmu_cs_device_config(data: str | None) -> FmuCsDeviceConfigRecord | Non
                         flat_index_payload = None
                     input_bindings.append(
                         FmuRefBinding(
-                            reference=_reference_from_text(str(item["reference"])),
+                            reference=reference_from_text(str(item["reference"])),
                             fmu_variable_name=str(item["fmu_variable_name"]),
                             flat_index=cast(int | None, flat_index_payload),
                         )
@@ -699,7 +699,7 @@ def load_fmu_cs_device_config(data: str | None) -> FmuCsDeviceConfigRecord | Non
                         flat_index_payload = None
                     output_bindings.append(
                         FmuRefBinding(
-                            reference=_reference_from_text(str(item["reference"])),
+                            reference=reference_from_text(str(item["reference"])),
                             fmu_variable_name=str(item["fmu_variable_name"]),
                             flat_index=cast(int | None, flat_index_payload),
                         )
@@ -724,7 +724,7 @@ def load_fmu_cs_device_config(data: str | None) -> FmuCsDeviceConfigRecord | Non
                 (
                     configuration_float64_values,
                     configuration_uint64_values,
-                ) = _load_fmi_three_configuration_values(
+                ) = load_fmi_three_configuration_values(
                     float64_payload=float64_payload,
                     uint64_payload=uint64_payload,
                 )
@@ -765,9 +765,9 @@ def load_fmu_cs_device_config(data: str | None) -> FmuCsDeviceConfigRecord | Non
                 output_param_names: dict[VarPowerFlowReferenceType, str] = dict()
                 key: str
                 for key, value in payload.get("output_defaults", dict()).items():
-                    output_defaults[_reference_from_text(key)] = float(value)
+                    output_defaults[reference_from_text(key)] = float(value)
                 for key, value in payload.get("output_param_names", dict()).items():
-                    output_param_names[_reference_from_text(key)] = str(value)
+                    output_param_names[reference_from_text(key)] = str(value)
 
                 return FmuCsDeviceConfigRecord(
                     domain=FmuDeviceDomain(str(payload["domain"])),
@@ -853,7 +853,7 @@ def build_record_from_device_arguments(
     :return: Serialized FMU device record.
     """
 
-    _resolve_parameter_values_from_block(
+    resolve_parameter_values_from_block(
         parameter_bindings=parameter_bindings,
         block=block,
     )
@@ -861,7 +861,7 @@ def build_record_from_device_arguments(
     binding: Any
     for binding in output_bindings:
         output_var = block.external_mapping[binding.reference]
-        event_parameter_name: str = _build_output_parameter_name(str(output_var.name))
+        event_parameter_name: str = build_output_parameter_name(str(output_var.name))
         output_param_names[binding.reference] = event_parameter_name
 
     extraction_root_text: str | None
@@ -895,7 +895,7 @@ def build_record_from_device_arguments(
     )
 
 
-def _resolve_parameter_values_from_block(
+def resolve_parameter_values_from_block(
     parameter_bindings: tuple[FmuVariableBinding, ...],
     block: Block,
 ) -> tuple[FmuFloat64ParameterValue, ...]:
@@ -910,7 +910,7 @@ def _resolve_parameter_values_from_block(
     :raises ValueError: If a mapping or current Block value is ambiguous or invalid.
     """
 
-    _validate_parameter_binding_identities(parameter_bindings)
+    validate_parameter_binding_identities(parameter_bindings)
     parameter_values: list[FmuFloat64ParameterValue | None] = [None] * len(
         parameter_bindings
     )
@@ -967,7 +967,7 @@ def dump_fmu_me_device_config(record: FmuMeDeviceConfigRecord) -> str:
     :return: JSON payload.
     """
 
-    _validate_parameter_binding_identities(record.parameter_bindings)
+    validate_parameter_binding_identities(record.parameter_bindings)
     input_bindings_payload: list[dict[str, str | int | None]] = list()
     output_bindings_payload: list[dict[str, str | int | None]] = list()
     output_defaults_payload: dict[str, float] = dict()
@@ -981,7 +981,7 @@ def dump_fmu_me_device_config(record: FmuMeDeviceConfigRecord) -> str:
     for binding in record.input_bindings:
         input_bindings_payload.append(
             {
-                "reference": _reference_to_text(binding.reference),
+                "reference": reference_to_text(binding.reference),
                 "fmu_variable_name": binding.fmu_variable_name,
                 "flat_index": binding.flat_index,
             }
@@ -990,7 +990,7 @@ def dump_fmu_me_device_config(record: FmuMeDeviceConfigRecord) -> str:
     for binding in record.output_bindings:
         output_bindings_payload.append(
             {
-                "reference": _reference_to_text(binding.reference),
+                "reference": reference_to_text(binding.reference),
                 "fmu_variable_name": binding.fmu_variable_name,
                 "flat_index": binding.flat_index,
             }
@@ -1013,18 +1013,18 @@ def dump_fmu_me_device_config(record: FmuMeDeviceConfigRecord) -> str:
     (
         configuration_float64_payload,
         configuration_uint64_payload,
-    ) = _dump_fmi_three_configuration_values(
+    ) = dump_fmi_three_configuration_values(
         configuration_float64_values=record.configuration_float64_values,
         configuration_uint64_values=record.configuration_uint64_values,
     )
 
     reference: VarPowerFlowReferenceType
     for reference, value in record.output_defaults.items():
-        output_defaults_payload[_reference_to_text(reference)] = float(value)
+        output_defaults_payload[reference_to_text(reference)] = float(value)
     for reference, value in record.output_param_names.items():
-        output_param_names_payload[_reference_to_text(reference)] = value
+        output_param_names_payload[reference_to_text(reference)] = value
 
-    worker_limits_payload = _dump_fmi_three_worker_limits(record.worker_limits)
+    worker_limits_payload = dump_fmi_three_worker_limits(record.worker_limits)
 
     payload: dict[str, Any] = dict()
     payload["version"] = 5
@@ -1070,7 +1070,7 @@ def load_fmu_me_device_config(data: str | None) -> FmuMeDeviceConfigRecord | Non
             else:
                 worker_limits_payload = None
             worker_limits: FmiThreeWorkerHostLimits | None = (
-                _load_fmi_three_worker_limits(worker_limits_payload)
+                load_fmi_three_worker_limits(worker_limits_payload)
             )
 
             if config_version in (1, 2, 3, 4, 5):
@@ -1104,7 +1104,7 @@ def load_fmu_me_device_config(data: str | None) -> FmuMeDeviceConfigRecord | Non
                         flat_index_payload = None
                     input_bindings.append(
                         FmuRefBinding(
-                            reference=_reference_from_text(str(item["reference"])),
+                            reference=reference_from_text(str(item["reference"])),
                             fmu_variable_name=str(item["fmu_variable_name"]),
                             flat_index=cast(int | None, flat_index_payload),
                         )
@@ -1116,7 +1116,7 @@ def load_fmu_me_device_config(data: str | None) -> FmuMeDeviceConfigRecord | Non
                         flat_index_payload = None
                     output_bindings.append(
                         FmuRefBinding(
-                            reference=_reference_from_text(str(item["reference"])),
+                            reference=reference_from_text(str(item["reference"])),
                             fmu_variable_name=str(item["fmu_variable_name"]),
                             flat_index=cast(int | None, flat_index_payload),
                         )
@@ -1141,7 +1141,7 @@ def load_fmu_me_device_config(data: str | None) -> FmuMeDeviceConfigRecord | Non
                 (
                     configuration_float64_values,
                     configuration_uint64_values,
-                ) = _load_fmi_three_configuration_values(
+                ) = load_fmi_three_configuration_values(
                     float64_payload=float64_payload,
                     uint64_payload=uint64_payload,
                 )
@@ -1182,9 +1182,9 @@ def load_fmu_me_device_config(data: str | None) -> FmuMeDeviceConfigRecord | Non
                 output_param_names: dict[VarPowerFlowReferenceType, str] = dict()
                 key: str
                 for key, value in payload.get("output_defaults", dict()).items():
-                    output_defaults[_reference_from_text(key)] = float(value)
+                    output_defaults[reference_from_text(key)] = float(value)
                 for key, value in payload.get("output_param_names", dict()).items():
-                    output_param_names[_reference_from_text(key)] = str(value)
+                    output_param_names[reference_from_text(key)] = str(value)
 
                 # Version 4 owns this resource limit explicitly and rejects
                 # coercible or missing values.  Older schemas alone retain the
@@ -1271,7 +1271,7 @@ def build_me_record_from_device_arguments(
     :return: Serialized FMU ME device record.
     """
 
-    _resolve_parameter_values_from_block(
+    resolve_parameter_values_from_block(
         parameter_bindings=parameter_bindings,
         block=block,
     )
@@ -1279,7 +1279,7 @@ def build_me_record_from_device_arguments(
     binding: Any
     for binding in output_bindings:
         output_var = block.external_mapping[binding.reference]
-        event_parameter_name: str = _build_output_parameter_name(str(output_var.name))
+        event_parameter_name: str = build_output_parameter_name(str(output_var.name))
         output_param_names[binding.reference] = event_parameter_name
 
     extraction_root_text: str | None

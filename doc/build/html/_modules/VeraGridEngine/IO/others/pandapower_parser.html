@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.others.pandapower_parser &mdash; VeraGrid 6.4.4 documentation</title>
+  <title>VeraGridEngine.IO.others.pandapower_parser &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=f2c0b4ab"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -44,9 +44,11 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -54,11 +56,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -68,15 +75,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/rms_simulations.html">📝 RMS simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/small_signal_stability.html">Small-Signal Stability Analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/emt_simulations.html">🔬 EMT simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -111,6 +115,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">closing</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
@@ -123,6 +128,10 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ALL_DEV_TYPES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.optional_dependencies</span><span class="w"> </span><span class="kn">import</span> <span class="n">optional_dependency_failure</span>
+
+<span class="c1"># Old pandapower or incompatible NumPy binaries must disable this reader, not GUI startup.</span>
+<span class="c1"># Keep the required exports inside the guard; importing the package alone is insufficient.</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="n">alias_map</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s2">&quot;Inf&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span>
@@ -139,13 +148,15 @@
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">pandapower</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_pickle</span><span class="p">,</span> <span class="n">from_sqlite</span><span class="p">,</span> <span class="n">from_json</span><span class="p">,</span> <span class="n">from_excel</span><span class="p">,</span> <span class="n">create_empty_network</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">pandapower.auxiliary</span><span class="w"> </span><span class="kn">import</span> <span class="n">pandapowerNet</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">pandapower.io_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">PPJSONDecoder</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pandapower.io_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">PPJSONDecoder</span><span class="p">,</span> <span class="n">from_dict_of_dfs</span>
 
     <span class="n">PANDAPOWER_AVAILABLE</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">PANDAPOWER_UNAVAILABLE_REASON</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
 
-<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+<span class="k">except</span> <span class="p">(</span><span class="ne">ImportError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
     <span class="n">pandapower</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">PANDAPOWER_AVAILABLE</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">PANDAPOWER_UNAVAILABLE_REASON</span> <span class="o">=</span> <span class="n">optional_dependency_failure</span><span class="p">(</span><span class="s2">&quot;pandapower&quot;</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="is_pandapower_pickle">
@@ -215,7 +226,7 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">PANDAPOWER_AVAILABLE</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="k">with</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">closing</span><span class="p">(</span><span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">file_path</span><span class="p">))</span> <span class="k">as</span> <span class="n">conn</span><span class="p">,</span> <span class="n">conn</span><span class="p">:</span>
                 <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
                 <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;SELECT name FROM sqlite_master WHERE type=&#39;table&#39;;&quot;</span><span class="p">)</span>
                 <span class="n">tables</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">cursor</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()}</span>
@@ -224,6 +235,29 @@
             <span class="k">return</span> <span class="kc">False</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">False</span></div>
+
+
+
+<div class="viewcode-block" id="pandapower_from_tables_without_geo_decoder">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.others.html#VeraGridEngine.IO.others.pandapower_parser.pandapower_from_tables_without_geo_decoder">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">pandapower_from_tables_without_geo_decoder</span><span class="p">(</span><span class="n">tables</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pandapowerNet</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Restore pandapower tables when its GeoJSON decoder is incompatible.</span>
+
+<span class="sd">    :param tables: Tables read from a pandapower workbook or database.</span>
+<span class="sd">    :return: Pandapower network with original geographic data retained.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">geo_columns</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">table_name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;bus&quot;</span><span class="p">,</span> <span class="s2">&quot;line&quot;</span><span class="p">):</span>
+        <span class="n">table</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">table_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">table</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="s2">&quot;geo&quot;</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+            <span class="n">geo_columns</span><span class="p">[</span><span class="n">table_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="s2">&quot;geo&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="n">tables</span><span class="p">[</span><span class="n">table_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;geo&quot;</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">network</span><span class="p">:</span> <span class="n">pandapowerNet</span> <span class="o">=</span> <span class="n">from_dict_of_dfs</span><span class="p">(</span><span class="n">tables</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">table_name</span><span class="p">,</span> <span class="n">geo_column</span> <span class="ow">in</span> <span class="n">geo_columns</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">network</span><span class="p">[</span><span class="n">table_name</span><span class="p">][</span><span class="s2">&quot;geo&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">geo_column</span>
+    <span class="k">return</span> <span class="n">network</span></div>
 
 
 
@@ -236,8 +270,8 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">from_sqlite</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
-    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
-        <span class="k">with</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">closing</span><span class="p">(</span><span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">file_path</span><span class="p">))</span> <span class="k">as</span> <span class="n">conn</span><span class="p">,</span> <span class="n">conn</span><span class="p">:</span>
             <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
             <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;SELECT name FROM sqlite_master WHERE type=&#39;table&#39;;&quot;</span><span class="p">)</span>
             <span class="n">dodfs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
@@ -246,6 +280,10 @@
                 <span class="n">table</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="kc">None</span>
                 <span class="n">dodfs</span><span class="p">[</span><span class="n">table_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">table</span>
 
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">pandapower_from_tables_without_geo_decoder</span><span class="p">(</span><span class="n">dodfs</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+            <span class="k">pass</span>
         <span class="n">net</span> <span class="o">=</span> <span class="n">create_empty_network</span><span class="p">()</span>
 
         <span class="k">for</span> <span class="n">item</span><span class="p">,</span> <span class="n">table</span> <span class="ow">in</span> <span class="n">dodfs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -317,6 +355,13 @@
 <div class="viewcode-block" id="Panda2VeraGrid">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.others.html#VeraGridEngine.IO.others.pandapower_parser.Panda2VeraGrid">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Panda2VeraGrid</span><span class="p">:</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;logger&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;panda_dict&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;panda_net&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fBase&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;load_scale&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_or_net</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="s2">&quot;pandapowerNet&quot;</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
@@ -335,8 +380,29 @@
                     <span class="bp">self</span><span class="o">.</span><span class="n">panda_net</span><span class="p">:</span> <span class="n">pandapowerNet</span> <span class="o">=</span> <span class="n">tolerant_from_pandapower_sqlite</span><span class="p">(</span><span class="n">file_or_net</span><span class="p">)</span>
                 <span class="k">elif</span> <span class="n">file_or_net</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;.json&quot;</span><span class="p">):</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">panda_net</span><span class="p">:</span> <span class="n">pandapowerNet</span> <span class="o">=</span> <span class="n">from_json</span><span class="p">(</span><span class="n">file_or_net</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">panda_net</span><span class="o">.</span><span class="n">bus</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+                        <span class="c1"># Pandas 3 writes DataFrame signatures as &quot;pandas&quot;; older pandapower expects this module.</span>
+                        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_or_net</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_pointer</span><span class="p">:</span>
+                            <span class="n">json_data</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
+                        <span class="n">network_data</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">json_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;_object&quot;</span><span class="p">,</span> <span class="nb">dict</span><span class="p">())</span>
+                        <span class="k">for</span> <span class="n">table_data</span> <span class="ow">in</span> <span class="n">network_data</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+                            <span class="k">if</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">table_data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span>
+                                    <span class="ow">and</span> <span class="n">table_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;_module&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;pandas&quot;</span>
+                                    <span class="ow">and</span> <span class="n">table_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;_class&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;DataFrame&quot;</span><span class="p">):</span>
+                                <span class="n">table_data</span><span class="p">[</span><span class="s2">&quot;_module&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;pandas.core.frame&quot;</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="k">pass</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">panda_net</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">json_data</span><span class="p">),</span> <span class="bp">cls</span><span class="o">=</span><span class="n">PPJSONDecoder</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
                 <span class="k">elif</span> <span class="n">file_or_net</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;.xlsx&quot;</span><span class="p">):</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">panda_net</span><span class="p">:</span> <span class="n">pandapowerNet</span> <span class="o">=</span> <span class="n">from_excel</span><span class="p">(</span><span class="n">file_or_net</span><span class="p">)</span>
+                    <span class="k">try</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">panda_net</span><span class="p">:</span> <span class="n">pandapowerNet</span> <span class="o">=</span> <span class="n">from_excel</span><span class="p">(</span><span class="n">file_or_net</span><span class="p">)</span>
+                    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+                        <span class="n">excel_tables</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span>
+                            <span class="n">file_or_net</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">&quot;openpyxl&quot;</span><span class="p">,</span>
+                        <span class="p">)</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">panda_net</span> <span class="o">=</span> <span class="n">pandapower_from_tables_without_geo_decoder</span><span class="p">(</span><span class="n">excel_tables</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">&quot;Don&#39;t know what to do with this PandaPower file :/&quot;</span><span class="p">)</span>
 
@@ -353,7 +419,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">panda_net</span> <span class="o">=</span> <span class="kc">None</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">fBase</span> <span class="o">=</span> <span class="mf">50.0</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">load_scale</span> <span class="o">=</span> <span class="mi">1</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span><span class="s2">&quot;Pandapower not available :/, try pip install pandapower&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Pandapower unavailable: </span><span class="si">{</span><span class="n">PANDAPOWER_UNAVAILABLE_REASON</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Panda2VeraGrid.register">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.others.html#VeraGridEngine.IO.others.pandapower_parser.Panda2VeraGrid.register">[docs]</a>
@@ -774,7 +840,11 @@
         <span class="n">dV</span> <span class="o">=</span> <span class="mf">0.0</span>
         <span class="n">asymmetry_angle</span> <span class="o">=</span> <span class="mf">0.0</span>
         <span class="n">tc_type</span> <span class="o">=</span> <span class="n">TapChangerTypes</span><span class="o">.</span><span class="n">NoRegulation</span>
-        <span class="k">if</span> <span class="n">tap_changer_type</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;tap_neutral&quot;</span><span class="p">]):</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">tap_changer_type</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">tap_changer_type</span><span class="p">)</span>
+                <span class="ow">and</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;tap_neutral&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+                <span class="ow">and</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;tap_min&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+                <span class="ow">and</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;tap_max&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+                <span class="ow">and</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;tap_pos&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">))):</span>
             <span class="k">if</span> <span class="n">tap_changer_type</span> <span class="o">==</span> <span class="s2">&quot;Ratio&quot;</span><span class="p">:</span>
                 <span class="c1"># Longitudinal regulator</span>
                 <span class="n">dV</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s1">&#39;tap_step_percent&#39;</span><span class="p">]</span> <span class="o">/</span> <span class="mf">100.0</span>
@@ -820,6 +890,10 @@
                 <span class="n">tc_type</span><span class="o">=</span><span class="n">tc_type</span>
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">tap_changer_type</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">tap_changer_type</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;Pandapower tap changer has incomplete position data&quot;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
             <span class="k">return</span> <span class="kc">None</span></div>
 
 
@@ -1051,7 +1125,7 @@
                                 <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
                             <span class="p">)</span>
                         <span class="k">elif</span> <span class="n">m_tpe</span> <span class="o">==</span> <span class="s1">&#39;i&#39;</span><span class="p">:</span>
-                            <span class="n">vnom</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">api_object</span><span class="p">,</span> <span class="s1">&#39;Vnom&#39;</span><span class="p">)</span> <span class="k">else</span> <span class="mf">1.0</span>
+                            <span class="n">vnom</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">api_object</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">)</span> <span class="k">else</span> <span class="mf">1.0</span>
                             <span class="n">ibase</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">Sbase</span> <span class="o">/</span> <span class="p">(</span><span class="n">vnom</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
                             <span class="n">value</span> <span class="o">=</span> <span class="n">val</span> <span class="o">/</span> <span class="n">ibase</span>  <span class="c1"># Convert kA to pu</span>
                             <span class="n">grid</span><span class="o">.</span><span class="n">add_if_measurement</span><span class="p">(</span>
@@ -1092,7 +1166,7 @@
                                 <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
                             <span class="p">)</span>
                         <span class="k">elif</span> <span class="n">m_tpe</span> <span class="o">==</span> <span class="s1">&#39;i&#39;</span><span class="p">:</span>
-                            <span class="n">vnom</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">api_object</span><span class="o">.</span><span class="n">bus</span><span class="p">,</span> <span class="s1">&#39;Vnom&#39;</span><span class="p">)</span> <span class="k">else</span> <span class="mf">1.0</span>
+                            <span class="n">vnom</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mf">1.0</span>
                             <span class="n">ibase</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">Sbase</span> <span class="o">/</span> <span class="p">(</span><span class="n">vnom</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
                             <span class="n">value</span> <span class="o">=</span> <span class="n">val</span> <span class="o">/</span> <span class="n">ibase</span>  <span class="c1"># Convert kA to pu</span>
                             <span class="n">grid</span><span class="o">.</span><span class="n">add_if_measurement</span><span class="p">(</span>
@@ -1187,7 +1261,7 @@
                         <span class="k">elif</span> <span class="n">m_tpe</span> <span class="o">==</span> <span class="s2">&quot;i&quot;</span><span class="p">:</span>
                             <span class="k">if</span> <span class="n">elm_tpe</span> <span class="o">==</span> <span class="s1">&#39;trafo&#39;</span><span class="p">:</span>
                                 <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">&quot;hv&quot;</span> <span class="ow">or</span> <span class="n">side</span> <span class="o">==</span> <span class="s1">&#39;from&#39;</span><span class="p">:</span>
-                                    <span class="n">vnom</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">api_object</span><span class="o">.</span><span class="n">bus_from</span><span class="p">,</span> <span class="s1">&#39;Vnom&#39;</span><span class="p">)</span> <span class="k">else</span> <span class="mf">1.0</span>
+                                    <span class="n">vnom</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus_from</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mf">1.0</span>
                                     <span class="n">ibase</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">Sbase</span> <span class="o">/</span> <span class="p">(</span><span class="n">vnom</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
                                     <span class="n">value</span> <span class="o">=</span> <span class="n">val</span> <span class="o">/</span> <span class="n">ibase</span>  <span class="c1"># Convert kA to pu</span>
                                     <span class="n">grid</span><span class="o">.</span><span class="n">add_if_measurement</span><span class="p">(</span>
@@ -1198,7 +1272,7 @@
                                             <span class="n">name</span><span class="o">=</span><span class="n">name</span>
                                         <span class="p">))</span>
                                 <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">&quot;lv&quot;</span> <span class="ow">or</span> <span class="n">side</span> <span class="o">==</span> <span class="s1">&#39;to&#39;</span><span class="p">:</span>
-                                    <span class="n">vnom</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">api_object</span><span class="o">.</span><span class="n">bus_to</span><span class="p">,</span> <span class="s1">&#39;Vnom&#39;</span><span class="p">)</span> <span class="k">else</span> <span class="mf">1.0</span>
+                                    <span class="n">vnom</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus_to</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mf">1.0</span>
                                     <span class="n">ibase</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">Sbase</span> <span class="o">/</span> <span class="p">(</span><span class="n">vnom</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
                                     <span class="n">value</span> <span class="o">=</span> <span class="n">val</span> <span class="o">/</span> <span class="n">ibase</span>  <span class="c1"># Convert kA to pu</span>
                                     <span class="n">grid</span><span class="o">.</span><span class="n">add_it_measurement</span><span class="p">(</span>
@@ -1210,7 +1284,7 @@
                                         <span class="p">))</span>
                             <span class="k">elif</span> <span class="n">elm_tpe</span> <span class="o">==</span> <span class="s1">&#39;trafo3w&#39;</span><span class="p">:</span>
                                 <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">&quot;hv&quot;</span><span class="p">:</span>
-                                    <span class="n">vnom</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus1</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">api_object</span><span class="o">.</span><span class="n">bus1</span><span class="p">,</span> <span class="s1">&#39;Vnom&#39;</span><span class="p">)</span> <span class="k">else</span> <span class="mf">1.0</span>
+                                    <span class="n">vnom</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus1</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mf">1.0</span>
                                     <span class="n">ibase</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">Sbase</span> <span class="o">/</span> <span class="p">(</span><span class="n">vnom</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
                                     <span class="n">value</span> <span class="o">=</span> <span class="n">val</span> <span class="o">/</span> <span class="n">ibase</span>  <span class="c1"># Convert kA to pu</span>
                                     <span class="n">grid</span><span class="o">.</span><span class="n">add_if_measurement</span><span class="p">(</span>
@@ -1221,7 +1295,7 @@
                                             <span class="n">name</span><span class="o">=</span><span class="n">name</span>
                                         <span class="p">))</span>
                                 <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">&quot;mv&quot;</span><span class="p">:</span>
-                                    <span class="n">vnom</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus2</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">api_object</span><span class="o">.</span><span class="n">bus2</span><span class="p">,</span> <span class="s1">&#39;Vnom&#39;</span><span class="p">)</span> <span class="k">else</span> <span class="mf">1.0</span>
+                                    <span class="n">vnom</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus2</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mf">1.0</span>
                                     <span class="n">ibase</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">Sbase</span> <span class="o">/</span> <span class="p">(</span><span class="n">vnom</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
                                     <span class="n">value</span> <span class="o">=</span> <span class="n">val</span> <span class="o">/</span> <span class="n">ibase</span>  <span class="c1"># Convert kA to pu</span>
                                     <span class="n">grid</span><span class="o">.</span><span class="n">add_it_measurement</span><span class="p">(</span>
@@ -1232,7 +1306,7 @@
                                             <span class="n">name</span><span class="o">=</span><span class="n">name</span>
                                         <span class="p">))</span>
                                 <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="mi">3</span> <span class="ow">or</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">&quot;lv&quot;</span><span class="p">:</span>
-                                    <span class="n">vnom</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus3</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">api_object</span><span class="o">.</span><span class="n">bus3</span><span class="p">,</span> <span class="s1">&#39;Vnom&#39;</span><span class="p">)</span> <span class="k">else</span> <span class="mf">1.0</span>
+                                    <span class="n">vnom</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus3</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus3</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mf">1.0</span>
                                     <span class="n">ibase</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">Sbase</span> <span class="o">/</span> <span class="p">(</span><span class="n">vnom</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
                                     <span class="n">value</span> <span class="o">=</span> <span class="n">val</span> <span class="o">/</span> <span class="n">ibase</span>  <span class="c1"># Convert kA to pu</span>
                                     <span class="n">grid</span><span class="o">.</span><span class="n">add_it_measurement</span><span class="p">(</span>
@@ -1244,7 +1318,7 @@
                                         <span class="p">))</span>
                             <span class="k">else</span><span class="p">:</span>
                                 <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">side</span> <span class="o">==</span> <span class="s1">&#39;from&#39;</span><span class="p">:</span>
-                                    <span class="n">vnom</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">api_object</span><span class="o">.</span><span class="n">bus_from</span><span class="p">,</span> <span class="s1">&#39;Vnom&#39;</span><span class="p">)</span> <span class="k">else</span> <span class="mf">1.0</span>
+                                    <span class="n">vnom</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus_from</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mf">1.0</span>
                                     <span class="n">ibase</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">Sbase</span> <span class="o">/</span> <span class="p">(</span><span class="n">vnom</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
                                     <span class="n">value</span> <span class="o">=</span> <span class="n">val</span> <span class="o">/</span> <span class="n">ibase</span>  <span class="c1"># Convert kA to pu</span>
                                     <span class="n">grid</span><span class="o">.</span><span class="n">add_if_measurement</span><span class="p">(</span>
@@ -1255,7 +1329,7 @@
                                             <span class="n">name</span><span class="o">=</span><span class="n">name</span>
                                         <span class="p">))</span>
                                 <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">&quot;to&quot;</span><span class="p">:</span>
-                                    <span class="n">vnom</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">api_object</span><span class="o">.</span><span class="n">bus_to</span><span class="p">,</span> <span class="s1">&#39;Vnom&#39;</span><span class="p">)</span> <span class="k">else</span> <span class="mf">1.0</span>
+                                    <span class="n">vnom</span> <span class="o">=</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">Vnom</span> <span class="k">if</span> <span class="n">api_object</span><span class="o">.</span><span class="n">bus_to</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mf">1.0</span>
                                     <span class="n">ibase</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">Sbase</span> <span class="o">/</span> <span class="p">(</span><span class="n">vnom</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
                                     <span class="n">value</span> <span class="o">=</span> <span class="n">val</span> <span class="o">/</span> <span class="n">ibase</span>  <span class="c1"># Convert kA to pu</span>
                                     <span class="n">grid</span><span class="o">.</span><span class="n">add_it_measurement</span><span class="p">(</span>

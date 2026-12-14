@@ -8,16 +8,18 @@ import datetime
 import math
 
 import numpy as np
-from typing import Any, Dict, List, Union, Tuple
+from typing import Any, Dict, List, Sequence, Union, Tuple, TYPE_CHECKING, cast
 from PySide6 import QtCore, QtWidgets, QtGui
 from typing import Callable
 from enum import EnumMeta
 from VeraGrid.Gui.gui_functions import (BoolCheckboxDelegate, IntDelegate, ComboDelegate, TextDelegate, FloatDelegate,
                                         ColorPickerDelegate,
                                         ComplexDelegate, LineLocationsDelegate, DateTimeDelegate)
-from VeraGrid.Gui.Icons.icon_associations import device_type_icons
+from VeraGrid.Gui.Icons.icon_associations import DEV_ICONS_DICT
 from VeraGrid.Gui.wrappable_table_model import WrappableTableModel
 from VeraGridEngine.Devices import Bus, ContingencyGroup, RemedialActionGroup
+from VeraGridEngine.Devices.Events.dynamic_plot_entry import DynamicPlot
+from VeraGridEngine.Devices.Events.emt_events_group import EmtEventsGroup
 from VeraGridEngine.Devices.Events.remedial_action_group import get_allowed_property_types_for_device
 from VeraGridEngine.Devices.Parents.editable_device import EditableDevice, GCProp, GCPROP_TYPES
 from VeraGridEngine.Devices.Parents.physical_device import PhysicalDevice
@@ -25,6 +27,10 @@ from VeraGridEngine.Devices.Parents.pointer_device_parent import PointerDevicePa
 from VeraGridEngine.Devices.Branches.line_locations import LineLocations
 from VeraGridEngine.Devices.types import ALL_DEV_TYPES
 from VeraGridEngine.enumerations import DeviceType, PrpCat, RemedialActionPropertyEnum, SubObjectType
+from VeraGrid.Gui.device_selector_panel import DeviceSelectorPanel
+
+if TYPE_CHECKING:
+    from VeraGrid.Gui.general_dialogues import BusConnectionObject
 
 
 class DeviceSelectorDelegate(QtWidgets.QItemDelegate):
@@ -93,7 +99,6 @@ class DeviceSelectorDelegate(QtWidgets.QItemDelegate):
         """
         del option
         del index
-        from VeraGrid.Gui.general_dialogues import DeviceSelectorPanel
 
         editor: DeviceSelectorPanel = DeviceSelectorPanel(
             devices_by_type=self.devices_by_type,
@@ -118,11 +123,10 @@ class DeviceSelectorDelegate(QtWidgets.QItemDelegate):
         :param index: Edited cell index.
         :return: None.
         """
-        from VeraGrid.Gui.general_dialogues import DeviceSelectorPanel
 
         if isinstance(editor, DeviceSelectorPanel):
             if editor.has_selection:
-                selected_device: ALL_DEV_TYPES | None = editor.get_selected_device()
+                selected_device: ALL_DEV_TYPES | DynamicPlot | EmtEventsGroup | None = editor.get_selected_device()
                 model.setData(index, selected_device)
             else:
                 pass
@@ -142,7 +146,6 @@ class DeviceSelectorDelegate(QtWidgets.QItemDelegate):
         :return: None.
         """
         del index
-        from VeraGrid.Gui.general_dialogues import DeviceSelectorPanel
 
         view: QtWidgets.QWidget | None = option.widget
         size: QtCore.QSize = QtCore.QSize(500, 400)
@@ -335,16 +338,17 @@ class ObjectsModel(WrappableTableModel):
     """
 
     def __init__(self,
-                 objects: List[ALL_DEV_TYPES],
+                 objects: Sequence[ALL_DEV_TYPES | EditableDevice | BusConnectionObject],
                  property_list: List[GCProp],
                  time_index: Union[int, None],
-                 parent: QtWidgets.QTableView = None,
+                 scn_idx: int,
+                 parent: QtWidgets.QTableView | None = None,
                  editable=False,
                  transposed=False,
                  check_unique: Union[None, List[str]] = None,
                  dictionary_of_lists: Dict[DeviceType, List[ALL_DEV_TYPES]] | None = None,
                  properties_filter: PrpCat = PrpCat.All,
-                 error_msg_ptr: Callable[[str], None] = None):
+                 error_msg_ptr: Callable[[str], None] | None = None):
         """
 
         :param objects: list of objects associated to the editor
@@ -357,13 +361,14 @@ class ObjectsModel(WrappableTableModel):
         """
         WrappableTableModel.__init__(self, parent)
 
-        self.parent = parent
+        self.parent_view: QtWidgets.QTableView | None = parent
 
         self.time_index_: Union[int, None] = time_index
+        self.scn_idx: int = scn_idx
 
         self.editable = editable
 
-        self.objects: List[ALL_DEV_TYPES] = objects
+        self.objects: List[ALL_DEV_TYPES | EditableDevice | BusConnectionObject] = list(objects)
 
         self.property_list: List[GCProp] = list()
         self.attributes: List[str] = list()
@@ -384,7 +389,11 @@ class ObjectsModel(WrappableTableModel):
                     if not p.editable:
                         self.non_editable_attributes.append(p.name)
                 else:
-                    if properties_filter in p.category:
+                    # Harmonics uses the fundamental operating point and sequence network data.
+                    if (properties_filter in p.category or
+                            (properties_filter == PrpCat.Harmonics and
+                             (p.name == 'name' or any(category in p.category for category in
+                                                      (PrpCat.PF, PrpCat.PF3, PrpCat.SC))))):
                         self.property_list.append(p)
                         self.attributes.append(p.name)
                         self.attribute_types.append(p.tpe)
@@ -452,50 +461,55 @@ class ObjectsModel(WrappableTableModel):
         Set the cell editor types depending on the attribute_types array
         """
 
-        if self.transposed:
-            F = self.parent.setItemDelegateForRow
+        if self.parent_view is None:
+            return
         else:
-            F = self.parent.setItemDelegateForColumn
+            pass
+
+        if self.transposed:
+            F = self.parent_view.setItemDelegateForRow
+        else:
+            F = self.parent_view.setItemDelegateForColumn
 
         for i in range(self.c):
 
             if self.property_list[i].is_color:
-                delegate = ColorPickerDelegate(self.parent)
+                delegate = ColorPickerDelegate(self.parent_view)
                 F(i, delegate)
 
             elif self.property_list[i].is_date:
-                delegate = DateTimeDelegate(self.parent)
+                delegate = DateTimeDelegate(self.parent_view)
                 F(i, delegate)
 
             else:
                 tpe = self.attribute_types[i]
 
                 if tpe is bool:
-                    delegate = BoolCheckboxDelegate(self.parent)
+                    delegate = BoolCheckboxDelegate(self.parent_view)
                     F(i, delegate)
 
                 elif tpe is str and not (self.is_pointer_object and self.attributes[i] == "device"):
-                    delegate = TextDelegate(self.parent)
+                    delegate = TextDelegate(self.parent_view)
                     F(i, delegate)
 
                 elif tpe is float:
-                    delegate = FloatDelegate(self.parent)
+                    delegate = FloatDelegate(self.parent_view)
                     F(i, delegate)
 
                 elif tpe is int:
-                    delegate = IntDelegate(self.parent)
+                    delegate = IntDelegate(self.parent_view)
                     F(i, delegate)
 
                 elif tpe is complex:
-                    delegate = ComplexDelegate(self.parent)
+                    delegate = ComplexDelegate(self.parent_view)
                     F(i, delegate)
 
                 elif tpe is LineLocations:
-                    delegate = LineLocationsDelegate(self.parent)
+                    delegate = LineLocationsDelegate(self.parent_view)
                     F(i, delegate)
 
                 elif tpe is None:
-                    F(i, None)
+                    F(i, cast(QtWidgets.QAbstractItemDelegate, None))
                     if len(self.non_editable_attributes) == 0:
                         self.non_editable_attributes.append(self.attributes[i])
 
@@ -504,7 +518,7 @@ class ObjectsModel(WrappableTableModel):
                       and 'monitored_device' in self.attributes):
                     monitored_attribute_index: int = self.attributes.index('monitored_device')
                     delegate = RemedialActionPropertyDelegate(
-                        parent=self.parent,
+                        parent=self.parent_view,
                         monitored_attribute_index=monitored_attribute_index,
                         transposed=self.transposed,
                     )
@@ -512,8 +526,8 @@ class ObjectsModel(WrappableTableModel):
 
                 elif isinstance(tpe, EnumMeta):
                     objects = list(tpe)
-                    values = [x.value for x in objects]
-                    delegate = ComboDelegate(self.parent, objects, values)
+                    values: List[str] = [str(x.value) for x in objects]
+                    delegate = ComboDelegate(self.parent_view, objects, values)
                     F(i, delegate)
 
                 elif tpe == SubObjectType.VarType:
@@ -522,10 +536,10 @@ class ObjectsModel(WrappableTableModel):
                     parameter_objects: List[Any] | None = self._get_delegate_objects_single_type(i)
                     if parameter_objects is not None:
                         parameter_names: List[str] = [parameter.name for parameter in parameter_objects]
-                        delegate = ComboDelegate(self.parent, parameter_objects, parameter_names)
+                        delegate = ComboDelegate(self.parent_view, parameter_objects, parameter_names)
                         F(i, delegate)
                     else:
-                        F(i, None)
+                        F(i, cast(QtWidgets.QAbstractItemDelegate, None))
 
                 else:
 
@@ -542,12 +556,12 @@ class ObjectsModel(WrappableTableModel):
                         #         device_type: DeviceType = DeviceType.NoDevice
 
                         delegate = DeviceSelectorDelegate(
-                            parent=self.parent,
+                            parent=self.parent_view,
                             devices_by_type=objs,
                         )
                         F(i, delegate)
                     else:
-                        F(i, None)
+                        F(i, cast(QtWidgets.QAbstractItemDelegate, None))
 
     @staticmethod
     def _is_bus_property_type(tpe: GCPROP_TYPES) -> bool:
@@ -576,23 +590,16 @@ class ObjectsModel(WrappableTableModel):
         :return: empty, dictionary of lists of objects
         """
 
-        prop_name = self.attributes[attr_idx]
-        tpe = self.attribute_types[attr_idx]
-        specific_key = (prop_name, tpe)
+        prop_name: str = self.attributes[attr_idx]
+        tpe: GCPROP_TYPES = self.attribute_types[attr_idx]
 
-        if specific_key in self.dictionary_of_lists:
-            return self.dictionary_of_lists[specific_key]
+        if isinstance(tpe, DeviceType) and tpe in self.dictionary_of_lists:
+            return self.dictionary_of_lists[tpe]
         else:
-            if prop_name in self.dictionary_of_lists:
-                return self.dictionary_of_lists[prop_name]
+            if self._is_bus_property_type(tpe=tpe) and DeviceType.BusDevice in self.dictionary_of_lists:
+                return self.dictionary_of_lists[DeviceType.BusDevice]
             else:
-                if tpe in self.dictionary_of_lists:
-                    return self.dictionary_of_lists[tpe]
-                else:
-                    if self._is_bus_property_type(tpe=tpe) and DeviceType.BusDevice in self.dictionary_of_lists:
-                        return self.dictionary_of_lists[DeviceType.BusDevice]
-                    else:
-                        return None
+                return None
 
     def _get_delegate_objects_dict(self, attr_idx: int) -> Tuple[bool, Dict[DeviceType, List[ALL_DEV_TYPES]]]:
         """
@@ -605,11 +612,10 @@ class ObjectsModel(WrappableTableModel):
         :return: empty, dictionary of lists of objects
         """
 
-        prop_name = self.attributes[attr_idx]
-        tpe = self.attribute_types[attr_idx]
-        specific_key = (prop_name, tpe)
+        prop_name: str = self.attributes[attr_idx]
+        tpe: GCPROP_TYPES = self.attribute_types[attr_idx]
 
-        if self.is_pointer_object and prop_name == "device":
+        if self.is_pointer_object and prop_name == "device" and len(self.objects) > 0 and isinstance(self.objects[0], PointerDeviceParent):
             tpes = self.objects[0].pointer_dev_tpes
             devices_by_type: Dict[DeviceType, List[ALL_DEV_TYPES]] = dict()
             for device_type in tpes:
@@ -627,6 +633,9 @@ class ObjectsModel(WrappableTableModel):
                         DeviceType.HVDCLineDevice,
                         DeviceType.VscDevice,
                         DeviceType.UpfcDevice,
+                        DeviceType.TcscDevice,
+                        DeviceType.SsscDevice,
+                        DeviceType.IpfcDevice,
                         DeviceType.SeriesReactanceDevice,
                         DeviceType.SwitchDevice,
                     ]
@@ -638,6 +647,8 @@ class ObjectsModel(WrappableTableModel):
                         DeviceType.StaticGeneratorDevice,
                         DeviceType.ShuntDevice,
                         DeviceType.ControllableShuntDevice,
+                        DeviceType.StatcomDevice,
+                        DeviceType.SynchronousCompensatorDevice,
                         DeviceType.CurrentInjectionDevice,
                     ])
 
@@ -655,6 +666,18 @@ class ObjectsModel(WrappableTableModel):
 
             return False, devices_by_type
 
+        elif (len(self.objects) > 0 and self.objects[0].device_type == DeviceType.ProtectionCoordinationPairDevice
+              and prop_name in ('primary', 'backup')) or (len(self.objects) > 0
+              and self.objects[0].device_type == DeviceType.ProtectionGroupMemberDevice and prop_name == 'device'):
+            devices_by_type = dict()
+            for device_type in (DeviceType.OvercurrentRelayDevice, DeviceType.FuseDevice, DeviceType.RecloserDevice):
+                devices: List[ALL_DEV_TYPES] | None = self.dictionary_of_lists.get(device_type, None)
+                if devices is not None:
+                    devices_by_type[device_type] = devices
+                else:
+                    pass
+            return len(devices_by_type) == 0, devices_by_type
+
         elif prop_name == 'monitored_device' and tpe == DeviceType.PhysicalDeviceType:
             allowed_device_types: Tuple[DeviceType, ...] = (
                 DeviceType.BusDevice,
@@ -671,20 +694,13 @@ class ObjectsModel(WrappableTableModel):
             return len(devices_by_type) == 0, devices_by_type
 
         else:
-
-            if specific_key in self.dictionary_of_lists:
-                return False, {specific_key: self.dictionary_of_lists[specific_key]}
+            if isinstance(tpe, DeviceType) and tpe in self.dictionary_of_lists:
+                return False, {tpe: self.dictionary_of_lists[tpe]}
             else:
-                if prop_name in self.dictionary_of_lists:
-                    return False, {prop_name: self.dictionary_of_lists[prop_name]}
+                if self._is_bus_property_type(tpe=tpe) and DeviceType.BusDevice in self.dictionary_of_lists:
+                    return False, {DeviceType.BusDevice: self.dictionary_of_lists[DeviceType.BusDevice]}
                 else:
-                    if tpe in self.dictionary_of_lists:
-                        return False, {tpe: self.dictionary_of_lists[tpe]}
-                    else:
-                        if self._is_bus_property_type(tpe=tpe) and DeviceType.BusDevice in self.dictionary_of_lists:
-                            return False, {DeviceType.BusDevice: self.dictionary_of_lists[DeviceType.BusDevice]}
-                        else:
-                            return True, dict()
+                    return True, dict()
 
     def update(self):
         """
@@ -705,10 +721,11 @@ class ObjectsModel(WrappableTableModel):
         Auxiliary table objects such as BusConnectionObject do not inherit
         EditableDevice and need not provide an instance editability hook.
         """
-        is_property_editable = getattr(self.objects[obj_idx], "is_property_editable", None)
-        if is_property_editable is None:
+        obj = self.objects[obj_idx]
+        if isinstance(obj, EditableDevice):
+            return obj.is_property_editable(prop)
+        else:
             return prop.editable
-        return is_property_editable(prop)
 
     def flags(self, index: QtCore.QModelIndex) -> QtCore.Qt.ItemFlag:
         """
@@ -749,7 +766,7 @@ class ObjectsModel(WrappableTableModel):
         else:
             return QtCore.Qt.ItemFlag.ItemIsEnabled | QtCore.Qt.ItemFlag.ItemIsSelectable
 
-    def rowCount(self, parent: QtCore.QModelIndex = None) -> int:
+    def rowCount(self, parent: QtCore.QModelIndex = QtCore.QModelIndex()) -> int:
         """
         Get number of rows
         :param parent:
@@ -760,7 +777,7 @@ class ObjectsModel(WrappableTableModel):
         else:
             return self.r
 
-    def columnCount(self, parent: QtCore.QModelIndex = None) -> int:
+    def columnCount(self, parent: QtCore.QModelIndex = QtCore.QModelIndex()) -> int:
         """
         Get number of columns
         :param parent:
@@ -786,7 +803,8 @@ class ObjectsModel(WrappableTableModel):
             attr_idx = c
 
         prop = self.property_list[attr_idx]
-        value: Any = self.objects[obj_idx].get_value(prop=prop, t_idx=self.time_index_)
+        value: Any = self.objects[obj_idx].get_value(prop=prop, t_idx=self.time_index_,
+                                                      scn_idx=self.scn_idx)
 
         if self._is_bus_property_type(tpe=prop.tpe):
             if value is None:
@@ -811,7 +829,8 @@ class ObjectsModel(WrappableTableModel):
 
         if obj_idx < len(self.objects):
             prop = self.property_list[attr_idx]
-            value: Any = self.objects[obj_idx].get_value(prop=prop, t_idx=self.time_index_)
+            value: Any = self.objects[obj_idx].get_value(prop=prop, t_idx=self.time_index_,
+                                                          scn_idx=self.scn_idx)
 
             if self._is_bus_property_type(tpe=prop.tpe):
                 if value is None:
@@ -843,7 +862,8 @@ class ObjectsModel(WrappableTableModel):
             # Read only valid object/property pairs because stale GUI indexes can survive table refreshes.
             if 0 <= obj_idx < len(self.objects) and 0 <= attr_idx < len(self.property_list):
                 prop: GCProp = self.property_list[attr_idx]
-                value: Any = self.objects[obj_idx].get_value(prop=prop, t_idx=self.time_index_)
+                value: Any = self.objects[obj_idx].get_value(prop=prop, t_idx=self.time_index_,
+                                                              scn_idx=self.scn_idx)
                 return value
             else:
                 return None
@@ -970,7 +990,7 @@ class ObjectsModel(WrappableTableModel):
                         else:
                             device_type: DeviceType = DeviceType.NoDevice
 
-                    icon_path: str | None = device_type_icons.get(device_type.value, None)
+                    icon_path: str | None = DEV_ICONS_DICT.get(device_type, None)
 
                     if icon_path is not None:
                         return QtGui.QIcon(icon_path)
@@ -1017,7 +1037,11 @@ class ObjectsModel(WrappableTableModel):
 
         if not taken:
             if obj_idx < len(self.objects):
-                current_value: Any = self.objects[obj_idx].get_value(prop=prop, t_idx=self.time_index_)
+                current_value: Any = self.objects[obj_idx].get_value(
+                    prop=prop,
+                    t_idx=self.time_index_,
+                    scn_idx=self.scn_idx,
+                )
                 is_empty_bus_reference: bool = self._is_bus_property_type(tpe=prop.tpe) and current_value is None
 
                 if not self._is_property_editable(obj_idx, prop) and not is_empty_bus_reference:
@@ -1026,11 +1050,19 @@ class ObjectsModel(WrappableTableModel):
                 if self.attributes[attr_idx] not in self.non_editable_attributes or is_empty_bus_reference:
 
                     try:
-                        if isinstance(value, str) and value != "":
+                        if isinstance(value, str) and value != "" and isinstance(prop.tpe, type):
                             value2 = prop.tpe(value)
                         else:
                             value2 = value
-                        self.objects[obj_idx].set_value(prop=prop, t_idx=self.time_index_, value=value2)
+                        target_obj = self.objects[obj_idx]
+                        if isinstance(target_obj, EditableDevice):
+                            target_obj.set_value(prop=prop, t_idx=self.time_index_,
+                                                 scn_idx=self.scn_idx, value=value2)
+                        elif value2 is None or isinstance(value2, Bus):
+                            target_obj.set_value(prop=prop, t_idx=self.time_index_,
+                                                 scn_idx=self.scn_idx, value=value2)
+                        else:
+                            pass
                         first = self.index(0, obj_idx) if self.transposed else self.index(obj_idx, 0)
                         last = (self.index(self.rowCount() - 1, obj_idx) if self.transposed
                                 else self.index(obj_idx, self.columnCount() - 1))
@@ -1114,7 +1146,9 @@ class ObjectsModel(WrappableTableModel):
 
         # add a tooltip
         if role == QtCore.Qt.ItemDataRole.ToolTipRole:
-            if section < self.c:
+            attr_count: int = len(self.attributes)
+            if (self.transposed and orientation == QtCore.Qt.Orientation.Vertical and section < attr_count) or (
+                    not self.transposed and section < self.c):
                 if self.units[section] != "":
                     unit = '\nUnits: ' + self.units[section]
                 else:
@@ -1145,7 +1179,8 @@ class ObjectsModel(WrappableTableModel):
 
             prop = self.property_list[attr_idx]
             if (self.attributes[attr_idx] not in self.non_editable_attributes
-                    and self._is_property_editable(obj_idx, prop)):
+                    and self._is_property_editable(obj_idx, prop)
+                    and value is not None):
                 self.setData(self.index(row, col), value, QtCore.Qt.ItemDataRole.EditRole)
             else:
                 pass  # the column cannot be edited
@@ -1183,7 +1218,7 @@ class ObjectsModel(WrappableTableModel):
             data = data.astype(str)
 
             # header first
-            txt = '\t' + '\t'.join(columns) + '\n'
+            txt = '\t' + '\t'.join(str(col) for col in columns) + '\n'
 
             # data
             for t, index_value in enumerate(index):

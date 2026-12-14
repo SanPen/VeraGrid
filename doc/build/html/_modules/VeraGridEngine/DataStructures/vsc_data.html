@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.DataStructures.vsc_data &mdash; VeraGrid 6.7.12 documentation</title>
+  <title>VeraGridEngine.DataStructures.vsc_data &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=b2832fc1"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -148,6 +148,7 @@
         <span class="s2">"control2_bus_idx"</span><span class="p">,</span>
         <span class="s2">"control1_branch_idx"</span><span class="p">,</span>
         <span class="s2">"control2_branch_idx"</span><span class="p">,</span>
+        <span class="s2">"remote_q_branch_original_idx"</span><span class="p">,</span>
         <span class="s2">"min_ac_voltage"</span><span class="p">,</span>
         <span class="s2">"ysvs"</span><span class="p">,</span>
     <span class="p">)</span>
@@ -190,6 +191,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">control2_bus_idx</span><span class="p">:</span> <span class="n">IntVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">nelm</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">control1_branch_idx</span><span class="p">:</span> <span class="n">IntVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">nelm</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">control2_branch_idx</span><span class="p">:</span> <span class="n">IntVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">nelm</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+        <span class="c1"># Passive-branch references retain original indices across island slicing.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">remote_q_branch_original_idx</span><span class="p">:</span> <span class="n">IntVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">nelm</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">min_ac_voltage</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nelm</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 
@@ -212,6 +215,9 @@
 
         <span class="c1"># data.F_dcp = self.F_dcp[elm_idx]</span>
         <span class="n">data</span><span class="o">.</span><span class="n">F_dcn</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">F_dcn</span><span class="p">[</span><span class="n">elm_idx</span><span class="p">]</span>
+        <span class="c1"># The return pole must follow the same island map as the other terminals.</span>
+        <span class="n">has_return</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">F_dcn</span> <span class="o">&gt;</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="n">data</span><span class="o">.</span><span class="n">F_dcn</span><span class="p">[</span><span class="n">has_return</span><span class="p">]</span> <span class="o">=</span> <span class="n">bus_map</span><span class="p">[</span><span class="n">data</span><span class="o">.</span><span class="n">F_dcn</span><span class="p">[</span><span class="n">has_return</span><span class="p">]]</span>
         <span class="c1"># data.T_ac = self.T_ac[elm_idx]</span>
 
         <span class="n">data</span><span class="o">.</span><span class="n">alpha1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha1</span><span class="p">[</span><span class="n">elm_idx</span><span class="p">]</span>
@@ -244,6 +250,7 @@
         <span class="c1"># TODO: think about how to re-map this stuff</span>
         <span class="n">data</span><span class="o">.</span><span class="n">control1_branch_idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">control1_branch_idx</span><span class="p">[</span><span class="n">elm_idx</span><span class="p">]</span>
         <span class="n">data</span><span class="o">.</span><span class="n">control2_branch_idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">control2_branch_idx</span><span class="p">[</span><span class="n">elm_idx</span><span class="p">]</span>
+        <span class="n">data</span><span class="o">.</span><span class="n">remote_q_branch_original_idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">remote_q_branch_original_idx</span><span class="p">[</span><span class="n">elm_idx</span><span class="p">]</span>
 
         <span class="n">data</span><span class="o">.</span><span class="n">min_ac_voltage</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_ac_voltage</span><span class="p">[</span><span class="n">elm_idx</span><span class="p">]</span>
 
@@ -308,12 +315,27 @@
         <span class="n">data</span><span class="o">.</span><span class="n">control2_bus_idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">control2_bus_idx</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="n">data</span><span class="o">.</span><span class="n">control1_branch_idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">control1_branch_idx</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="n">data</span><span class="o">.</span><span class="n">control2_branch_idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">control2_branch_idx</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">data</span><span class="o">.</span><span class="n">remote_q_branch_original_idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">remote_q_branch_original_idx</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
         <span class="n">data</span><span class="o">.</span><span class="n">min_ac_voltage</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_ac_voltage</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
         <span class="n">data</span><span class="o">.</span><span class="n">ysvs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ysvs</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
         <span class="k">return</span> <span class="n">data</span></div>
+
+
+<div class="viewcode-block" id="VscData.remap">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.DataStructures.html#VeraGridEngine.DataStructures.vsc_data.VscData.remap">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">remap</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bus_map_arr</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Remap all three electrical terminals after ideal-switch reduction.</span>
+
+<span class="sd">        :param bus_map_arr: Original bus indices mapped to surviving buses.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        """</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">remap</span><span class="p">(</span><span class="n">bus_map_arr</span><span class="p">)</span>
+        <span class="c1"># A missing return remains -1 rather than indexing the last bus.</span>
+        <span class="n">has_return</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">F_dcn</span> <span class="o">&gt;</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">F_dcn</span><span class="p">[</span><span class="n">has_return</span><span class="p">]</span> <span class="o">=</span> <span class="n">bus_map_arr</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">F_dcn</span><span class="p">[</span><span class="n">has_return</span><span class="p">]]</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>

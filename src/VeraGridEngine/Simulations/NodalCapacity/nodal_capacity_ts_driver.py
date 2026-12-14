@@ -10,7 +10,7 @@ from typing import Union, List
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.enumerations import EngineType, SimulationTypes, TimeGrouping
 from VeraGridEngine.Simulations.OPF.opf_options import OptimalPowerFlowOptions
-from VeraGridEngine.Simulations.OPF.Formulations.linear_opf_ts import run_linear_opf_ts
+from VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_ts import run_linear_opf_ts
 from VeraGridEngine.Simulations.OPF.ac_opf_worker import run_nonlinear_opf
 from VeraGridEngine.Simulations.NodalCapacity.nodal_capacity_options import NodalCapacityOptions
 from VeraGridEngine.Simulations.NodalCapacity.nodal_capacity_ts_results import NodalCapacityTimeSeriesResults
@@ -29,6 +29,7 @@ from VeraGridEngine.enumerations import NodalCapacityMethod, CpfStopAt, CpfParam
 class NodalCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
     __slots__ = (
         "options",
+        "scn_idx",
         "all_solved",
     )
 
@@ -37,6 +38,7 @@ class NodalCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
 
     def __init__(self,
                  grid: MultiCircuit,
+                 scn_idx: int,
                  options: Union[NodalCapacityOptions, None] = None,
                  time_indices: Union[IntVec, None] = None,
                  clustering_results: Union[ClusteringResults, None] = None,
@@ -49,6 +51,7 @@ class NodalCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
         :param time_indices: Time indices to simulate.
         :param clustering_results: Optional clustering results.
         :param engine: Calculation engine to use.
+        :param scn_idx: Stochastic scenario column to compile.
         """
         TimeSeriesDriverTemplate.__init__(self,
                                           grid=grid,
@@ -58,6 +61,7 @@ class NodalCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
 
         # Options to use
         self.options = options if options else NodalCapacityOptions()
+        self.scn_idx: int = scn_idx
 
         # find the number of time steps
         nt = len(self.time_indices) if self.time_indices is not None else 1
@@ -199,6 +203,8 @@ class NodalCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
             self.report_text('Formulating problem...')
 
         opf_vars, model = run_linear_opf_ts(grid=self.grid,
+                                            scn_idx=self.scn_idx,
+                                            use_numerical_circuit_update=self.opf_options.use_numerical_circuit_update,
                                             time_indices=self.time_indices,
                                             dispatch_mode=OpfDispatchMode.NodalCapacity,
                                             solver_type=self.opf_options.mip_solver,
@@ -240,6 +246,8 @@ class NodalCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
         :return: Linear model instance.
         """
         opf_vars, model = run_linear_opf_ts(grid=self.grid,
+                                            scn_idx=self.scn_idx,
+                                            use_numerical_circuit_update=self.opf_options.use_numerical_circuit_update,
                                             time_indices=time_indices,
                                             dispatch_mode=OpfDispatchMode.NodalCapacity,
                                             solver_type=self.opf_options.mip_solver,
@@ -294,6 +302,7 @@ class NodalCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
             res = run_nonlinear_opf(grid=self.grid,
                                     opf_options=self.opf_options,
                                     t_idx=t,
+                                    scn_idx=self.scn_idx,
                                     optimize_nodal_capacity=True,
                                     nodal_capacity_sign=self.options.nodal_capacity_sign,
                                     capacity_nodes_idx=self.options.capacity_nodes_idx,
@@ -380,7 +389,8 @@ class NodalCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
         vc = ContinuationPowerFlowDriver(grid=self.grid,
                                          options=vc_options,
                                          inputs=vc_inputs,
-                                         pf_options=pf_options)
+                                         pf_options=pf_options,
+                                         scn_idx=self.scn_idx)
 
         self.report_progress(0.0)
         for it, t in enumerate(t_indices):

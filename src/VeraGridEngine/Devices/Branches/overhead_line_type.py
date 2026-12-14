@@ -623,13 +623,25 @@ class WireInTower:
 
         self.device_type = DeviceType.WireDevice
 
-    def __eq__(self, other: "WireInTower"):
-        return (self.wire == other.wire
-                and self.xpos == other.xpos
-                and self.ypos == other.ypos
-                and self.phase == other.phase
-                and self.circuit_index == other.circuit_index
-                and self.name == other.name)
+    def __eq__(self, other: object) -> bool:
+        """Compare tower relationships, identifying referenced wires by ID.
+
+        :param other: Object to compare.
+        :return: Whether the relationships describe the same wire and placement.
+        """
+        if isinstance(other, WireInTower):
+            if self.wire is None or other.wire is None:
+                same_wire: bool = self.wire is other.wire
+            else:
+                same_wire = self.wire.idtag == other.wire.idtag
+            return (same_wire
+                    and self.xpos == other.xpos
+                    and self.ypos == other.ypos
+                    and self.phase == other.phase
+                    and self.circuit_index == other.circuit_index
+                    and self.name == other.name)
+        else:
+            return False
 
     def set_phase(self, phase: int):
         """
@@ -1058,49 +1070,49 @@ class OverheadLineType(DynamicDevice):
         """
         return self._y_0123
 
-    def get_phN(self):
+    def get_phN(self) -> int:
         """
-
-        :return:
-        """
-        phases = self.y_phases_nabc
-        phN = 0
-        if 0 in phases:
-            phN = 1
-        return phN
-
-    def get_phA(self):
-        """
-
-        :return:
+        Check if neutral phase (0) is present.
+        :return: 1 if present, 0 otherwise.
         """
         phases = self.y_phases_nabc
-        phA = 0
-        if 1 in phases:
-            phA = 1
-        return phA
+        if phases is not None and 0 in phases:
+            return 1
+        else:
+            return 0
 
-    def get_phB(self):
+    def get_phA(self) -> int:
         """
-
-        :return:
-        """
-        phases = self.y_phases_nabc
-        phB = 0
-        if 2 in phases:
-            phB = 1
-        return phB
-
-    def get_phC(self):
-        """
-
-        :return:
+        Check if phase A (1) is present.
+        :return: 1 if present, 0 otherwise.
         """
         phases = self.y_phases_nabc
-        phC = 0
-        if 3 in phases:
-            phC = 1
-        return phC
+        if phases is not None and 1 in phases:
+            return 1
+        else:
+            return 0
+
+    def get_phB(self) -> int:
+        """
+        Check if phase B (2) is present.
+        :return: 1 if present, 0 otherwise.
+        """
+        phases = self.y_phases_nabc
+        if phases is not None and 2 in phases:
+            return 1
+        else:
+            return 0
+
+    def get_phC(self) -> int:
+        """
+        Check if phase C (3) is present.
+        :return: 1 if present, 0 otherwise.
+        """
+        phases = self.y_phases_nabc
+        if phases is not None and 3 in phases:
+            return 1
+        else:
+            return 0
 
     def get_ys(self, circuit_idx: int, Sbase: float, length: float, Vnom: float) -> AdmittanceMatrix:
         """
@@ -1114,26 +1126,25 @@ class OverheadLineType(DynamicDevice):
         Zbase = (Vnom * Vnom) / Sbase
         adm = AdmittanceMatrix(size=4)
 
-        z = self.z_nabc * length / Zbase
-        y = np.linalg.inv(z)
+        if self.z_nabc is not None and self.z_phases_nabc is not None:
+            z = self.z_nabc * length / Zbase
+            y = np.linalg.inv(z)
 
-        n_c = n_circuits(self.z_phases_nabc)
-        n = 4 * n_c - (n_c - 1)
+            n_c = n_circuits(self.z_phases_nabc)
+            n = 4 * n_c - (n_c - 1)
 
-        y_nxn = np.zeros((n, n), dtype=complex)
-        y_nxn[np.ix_(self.z_phases_nabc, self.z_phases_nabc)] = y
+            y_nxn = np.zeros((n, n), dtype=complex)
+            y_nxn[np.ix_(self.z_phases_nabc, self.z_phases_nabc)] = y
 
-        y_4x4 = build_y_4x4(y_nxn, circuit_idx)
+            y_4x4 = build_y_4x4(y_nxn, circuit_idx)
+            adm.values = y_4x4
+        else:
+            pass
 
-        adm.values = y_4x4
-        if 0 in self.y_phases_nabc:
-            adm.phN = True
-        if 1 in self.y_phases_nabc:
-            adm.phA = True
-        if 2 in self.y_phases_nabc:
-            adm.phB = True
-        if 3 in self.y_phases_nabc:
-            adm.phC = True
+        adm.phN = bool(self.get_phN())
+        adm.phA = bool(self.get_phA())
+        adm.phB = bool(self.get_phB())
+        adm.phC = bool(self.get_phC())
 
         return adm
 
@@ -1151,25 +1162,24 @@ class OverheadLineType(DynamicDevice):
         Ybase = 1 / Zbase
         adm = AdmittanceMatrix(size=4)
 
-        y = self.y_nabc * length * 1e6 / Ybase
+        if self.y_nabc is not None and self.z_phases_nabc is not None:
+            y = self.y_nabc * length * 1e6 / Ybase
 
-        n_c = n_circuits(self.z_phases_nabc)
-        n = 4 * n_c - (n_c - 1)
+            n_c = n_circuits(self.z_phases_nabc)
+            n = 4 * n_c - (n_c - 1)
 
-        y_nxn = np.zeros((n, n), dtype=complex)
-        y_nxn[np.ix_(self.z_phases_nabc, self.z_phases_nabc)] = y
+            y_nxn = np.zeros((n, n), dtype=complex)
+            y_nxn[np.ix_(self.z_phases_nabc, self.z_phases_nabc)] = y
 
-        y_4x4 = build_y_4x4(y_nxn, circuit_idx)
+            y_4x4 = build_y_4x4(y_nxn, circuit_idx)
+            adm.values = y_4x4
+        else:
+            pass
 
-        adm.values = y_4x4
-        if 0 in self.y_phases_nabc:
-            adm.phN = True
-        if 1 in self.y_phases_nabc:
-            adm.phA = True
-        if 2 in self.y_phases_nabc:
-            adm.phB = True
-        if 3 in self.y_phases_nabc:
-            adm.phC = True
+        adm.phN = bool(self.get_phN())
+        adm.phA = bool(self.get_phA())
+        adm.phB = bool(self.get_phB())
+        adm.phC = bool(self.get_phC())
 
         return adm
 

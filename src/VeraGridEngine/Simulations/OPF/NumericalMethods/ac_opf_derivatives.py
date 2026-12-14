@@ -3,15 +3,24 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.  
 # SPDX-License-Identifier: MPL-2.0
 import timeit
-from typing import Tuple
+from typing import List, Tuple, Union
 import numpy as np
-from scipy import sparse as sp
-from scipy.sparse import csc_matrix as csc
-from scipy.sparse import lil_matrix
 
-from VeraGridEngine.Utils.Sparse.csc import diags
+# old: from scipy import sparse as sp
+# old: from scipy.sparse import csc_matrix as csc
+# old: from scipy.sparse import lil_matrix
+# old: from VeraGridEngine.Utils.Sparse.csc import diags
+from VeraGridEngine.Utils.Sparse.csc2 import CooAccumulator
+from VeraGridEngine.Utils.Sparse.csc_numba import (
+    Csc,
+    as_csc,
+    csc_zeros,
+    csc_diags_numba,
+    csc_hstack_numba,
+    csc_vstack_numba,
+)
 
-from VeraGridEngine.basic_structures import Vec, CxVec, IntVec, csr_matrix, csc_matrix
+from VeraGridEngine.basic_structures import Vec, CxVec, IntVec
 from VeraGridEngine.enumerations import AcOpfMode
 
 
@@ -141,14 +150,14 @@ def compute_branch_power_derivatives(all_tap_m: Vec,
                                      V: CxVec,
                                      k_m: Vec,
                                      k_tau: Vec,
-                                     Cf: csc,
-                                     Ct: csc,
+                                     Cf: object,
+                                     Ct: object,
                                      F: IntVec,
                                      T: IntVec,
                                      R: Vec,
-                                     X: Vec) -> Tuple[
-    csr_matrix, lil_matrix, lil_matrix, csr_matrix, lil_matrix, lil_matrix]:
+                                     X: Vec) -> Tuple[Csc, Csc, Csc, Csc, Csc, Csc]:
     """
+    Compute first derivatives of bus and branch powers with respect to tap modules and tap phases.
 
     :param all_tap_m: Vector with all the tap module, including the non-controlled ones
     :param all_tap_tau: Vector with all the tap phases, including the non-controlled ones
@@ -164,13 +173,19 @@ def compute_branch_power_derivatives(all_tap_m: Vec,
     :return: First power derivatives with respect to the tap variables
             [dSbusdm, dSfdm, dStdm, dSbusdt, dSfdtau, dStdtau]
     """
+    Cf_csc: Csc = as_csc(Cf).astype_complex()
+    Ct_csc: Csc = as_csc(Ct).astype_complex()
     ys = 1.0 / (R + 1.0j * X + 1e-20)
 
     nbr = len(all_tap_m)
-    dSfdm = lil_matrix((nbr, len(k_m)), dtype=complex)
-    dStdm = lil_matrix((nbr, len(k_m)), dtype=complex)
-    dSfdtau = lil_matrix((nbr, len(k_tau)), dtype=complex)
-    dStdtau = lil_matrix((nbr, len(k_tau)), dtype=complex)
+    # old: dSfdm = lil_matrix((nbr, len(k_m)), dtype=complex)
+    # old: dStdm = lil_matrix((nbr, len(k_m)), dtype=complex)
+    # old: dSfdtau = lil_matrix((nbr, len(k_tau)), dtype=complex)
+    # old: dStdtau = lil_matrix((nbr, len(k_tau)), dtype=complex)
+    dSfdm_coo: CooAccumulator = CooAccumulator(nbr, len(k_m), dtype=np.complex128)
+    dStdm_coo: CooAccumulator = CooAccumulator(nbr, len(k_m), dtype=np.complex128)
+    dSfdtau_coo: CooAccumulator = CooAccumulator(nbr, len(k_tau), dtype=np.complex128)
+    dStdtau_coo: CooAccumulator = CooAccumulator(nbr, len(k_tau), dtype=np.complex128)
 
     for k_pos, k in enumerate(k_m):
         Vf = V[F[k]]
@@ -182,8 +197,8 @@ def compute_branch_power_derivatives(all_tap_m: Vec,
 
         # First derivatives with respect to the tap module.
         # Each branch is computed individually and stored
-        dSfdm[k, k_pos] = Vf * ((-2 * np.conj(yk * Vf) / np.power(mp, 3)) + np.conj(yk * Vt) / (mp2 * np.exp(1j * tau)))
-        dStdm[k, k_pos] = Vt * (np.conj(yk * Vf) / (mp2 * np.exp(-1j * tau)))
+        dSfdm_coo.add(k, k_pos, Vf * ((-2 * np.conj(yk * Vf) / np.power(mp, 3)) + np.conj(yk * Vt) / (mp2 * np.exp(1j * tau))))
+        dStdm_coo.add(k, k_pos, Vt * (np.conj(yk * Vf) / (mp2 * np.exp(-1j * tau))))
 
     for k_pos, k in enumerate(k_tau):
         Vf = V[F[k]]
@@ -194,12 +209,19 @@ def compute_branch_power_derivatives(all_tap_m: Vec,
 
         # First derivatives with respect to the tap phase.
         # Each branch is computed individually and stored
-        dSfdtau[k, k_pos] = Vf * 1j * np.conj(yk * Vt) / (mp * np.exp(1j * tau))
-        dStdtau[k, k_pos] = Vt * -1j * np.conj(yk * Vf) / (mp * np.exp(-1j * tau))
+        dSfdtau_coo.add(k, k_pos, Vf * 1j * np.conj(yk * Vt) / (mp * np.exp(1j * tau)))
+        dStdtau_coo.add(k, k_pos, Vt * -1j * np.conj(yk * Vf) / (mp * np.exp(-1j * tau)))
+
+    dSfdm: Csc = dSfdm_coo.to_csc()
+    dStdm: Csc = dStdm_coo.to_csc()
+    dSfdtau: Csc = dSfdtau_coo.to_csc()
+    dStdtau: Csc = dStdtau_coo.to_csc()
 
     # Bus power injection is computed using the 'from' and 'to' powers and their connectivity matrices
-    dSbusdm = Cf.T @ dSfdm + Ct.T @ dStdm
-    dSbusdt = Cf.T @ dSfdtau + Ct.T @ dStdtau
+    # old: dSbusdm = Cf.T @ dSfdm + Ct.T @ dStdm
+    # old: dSbusdt = Cf.T @ dSfdtau + Ct.T @ dStdtau
+    dSbusdm: Csc = Cf_csc.T @ dSfdm + Ct_csc.T @ dStdm
+    dSbusdt: Csc = Cf_csc.T @ dSfdtau + Ct_csc.T @ dStdtau
 
     return dSbusdm, dSfdm, dStdm, dSbusdt, dSfdtau, dStdtau
 
@@ -219,13 +241,13 @@ def compute_branch_power_second_derivatives(all_tap_m: Vec,
                                             mu: Vec,
                                             Sf: CxVec,
                                             St: CxVec) -> Tuple[
-    lil_matrix, lil_matrix, lil_matrix,
-    lil_matrix, lil_matrix, lil_matrix,
-    lil_matrix, lil_matrix, lil_matrix,
-    lil_matrix, lil_matrix, lil_matrix,
-    lil_matrix, lil_matrix, lil_matrix,
-    lil_matrix, lil_matrix, lil_matrix,
-    lil_matrix, lil_matrix, lil_matrix]:
+    Csc, Csc, Csc,
+    Csc, Csc, Csc,
+    Csc, Csc, Csc,
+    Csc, Csc, Csc,
+    Csc, Csc, Csc,
+    Csc, Csc, Csc,
+    Csc, Csc, Csc]:
     """
     :param all_tap_m: Vector with all the tap module, including the non-controlled ones
     :param all_tap_tau: Vector with all the tap phase, including the non-controlled ones
@@ -252,33 +274,34 @@ def compute_branch_power_second_derivatives(all_tap_m: Vec,
     ntapm = len(k_m)
     ntapt = len(k_tau)
 
-    dSbusdmdm = lil_matrix((ntapm, ntapm))
-    dSfdmdm = lil_matrix((ntapm, ntapm), dtype=complex)
-    dStdmdm = lil_matrix((ntapm, ntapm), dtype=complex)
+    # old: dSbusdmdm = lil_matrix((ntapm, ntapm)) ... (21 lil_matrix accumulators)
+    dSbusdmdm_c: CooAccumulator = CooAccumulator(ntapm, ntapm, dtype=np.float64)
+    dSfdmdm_c: CooAccumulator = CooAccumulator(ntapm, ntapm, dtype=np.complex128)
+    dStdmdm_c: CooAccumulator = CooAccumulator(ntapm, ntapm, dtype=np.complex128)
 
-    dSbusdmdva = lil_matrix((N, ntapm))
-    dSfdmdva = lil_matrix((N, ntapm), dtype=complex)
-    dStdmdva = lil_matrix((N, ntapm), dtype=complex)
+    dSbusdmdva_c: CooAccumulator = CooAccumulator(N, ntapm, dtype=np.float64)
+    dSfdmdva_c: CooAccumulator = CooAccumulator(N, ntapm, dtype=np.complex128)
+    dStdmdva_c: CooAccumulator = CooAccumulator(N, ntapm, dtype=np.complex128)
 
-    dSbusdmdvm = lil_matrix((N, ntapm))
-    dSfdmdvm = lil_matrix((N, ntapm), dtype=complex)
-    dStdmdvm = lil_matrix((N, ntapm), dtype=complex)
+    dSbusdmdvm_c: CooAccumulator = CooAccumulator(N, ntapm, dtype=np.float64)
+    dSfdmdvm_c: CooAccumulator = CooAccumulator(N, ntapm, dtype=np.complex128)
+    dStdmdvm_c: CooAccumulator = CooAccumulator(N, ntapm, dtype=np.complex128)
 
-    dSbusdtdt = lil_matrix((ntapt, ntapt))
-    dSfdtdt = lil_matrix((ntapt, ntapt), dtype=complex)
-    dStdtdt = lil_matrix((ntapt, ntapt), dtype=complex)
+    dSbusdtdt_c: CooAccumulator = CooAccumulator(ntapt, ntapt, dtype=np.float64)
+    dSfdtdt_c: CooAccumulator = CooAccumulator(ntapt, ntapt, dtype=np.complex128)
+    dStdtdt_c: CooAccumulator = CooAccumulator(ntapt, ntapt, dtype=np.complex128)
 
-    dSbusdtdva = lil_matrix((N, ntapt))
-    dSfdtdva = lil_matrix((N, ntapt), dtype=complex)
-    dStdtdva = lil_matrix((N, ntapt), dtype=complex)
+    dSbusdtdva_c: CooAccumulator = CooAccumulator(N, ntapt, dtype=np.float64)
+    dSfdtdva_c: CooAccumulator = CooAccumulator(N, ntapt, dtype=np.complex128)
+    dStdtdva_c: CooAccumulator = CooAccumulator(N, ntapt, dtype=np.complex128)
 
-    dSbusdtdvm = lil_matrix((N, ntapt))
-    dSfdtdvm = lil_matrix((N, ntapt), dtype=complex)
-    dStdtdvm = lil_matrix((N, ntapt), dtype=complex)
+    dSbusdtdvm_c: CooAccumulator = CooAccumulator(N, ntapt, dtype=np.float64)
+    dSfdtdvm_c: CooAccumulator = CooAccumulator(N, ntapt, dtype=np.complex128)
+    dStdtdvm_c: CooAccumulator = CooAccumulator(N, ntapt, dtype=np.complex128)
 
-    dSbusdmdt = lil_matrix((ntapt, ntapm))
-    dSfdmdt = lil_matrix((ntapt, ntapm), dtype=complex)
-    dStdmdt = lil_matrix((ntapt, ntapm), dtype=complex)
+    dSbusdmdt_c: CooAccumulator = CooAccumulator(ntapt, ntapm, dtype=np.float64)
+    dSfdmdt_c: CooAccumulator = CooAccumulator(ntapt, ntapm, dtype=np.complex128)
+    dStdmdt_c: CooAccumulator = CooAccumulator(ntapt, ntapm, dtype=np.complex128)
 
     for k_pos, k in enumerate(k_m):
         f = F[k]
@@ -319,39 +342,39 @@ def compute_branch_power_second_derivatives(all_tap_m: Vec,
             dSfdmdt_ = - Vf * 1j * (np.conj(yk * Vt) / (mp2 * tap_unit))
             dStdmdt_ = Vt * 1j * (np.conj(yk * Vf) / (mp2 * tap_unit_c))
 
-            dSbusdmdt[k_pos, k_pos] = ((dSfdmdt_ * lam[f]).real + (dSfdmdt_ * lam[f + N]).imag
-                                       + (dStdmdt_ * lam[t]).real + (dStdmdt_ * lam[t + N]).imag)
+            dSbusdmdt_c.add(k_pos, k_pos, (dSfdmdt_ * lam[f]).real + (dSfdmdt_ * lam[f + N]).imag
+                                           + (dStdmdt_ * lam[t]).real + (dStdmdt_ * lam[t + N]).imag)
             if k in mon_idx:
                 # This is only included if the branch is monitored.
-                li = np.where(mon_idx == k)[0]  # TODO: Why is this here?
-                dSfdmdt[k_pos, k_pos] = dSfdmdt_ * Sf[li].conj() * mu[li]
-                dStdmdt[k_pos, k_pos] = dStdmdt_ * St[li].conj() * mu[li + M]
+                li = int(np.where(mon_idx == k)[0][0])  # TODO: Why is this here?
+                dSfdmdt_c.add(k_pos, k_pos, dSfdmdt_ * Sf[li].conj() * mu[li])
+                dStdmdt_c.add(k_pos, k_pos, dStdmdt_ * St[li].conj() * mu[li + M])
 
         # Compute the hessian terms merging Sf and St into Sbus
-        dSbusdmdm[k_pos, k_pos] = ((dSfdmdm_ * lam[f]).real + (dSfdmdm_ * lam[f + N]).imag
-                                   + (dStdmdm_ * lam[t]).real + (dStdmdm_ * lam[t + N]).imag)
-        dSbusdmdva[f, k_pos] = ((dSfdmdva_f * lam[f]).real + (dSfdmdva_f * lam[f + N]).imag
-                                + (dStdmdva_f * lam[t]).real + (dStdmdva_f * lam[t + N]).imag)
-        dSbusdmdva[t, k_pos] = ((dSfdmdva_t * lam[f]).real + (dSfdmdva_t * lam[f + N]).imag
-                                + (dStdmdva_t * lam[t]).real + (dStdmdva_t * lam[t + N]).imag)
-        dSbusdmdvm[f, k_pos] = ((dSfdmdvm_f * lam[f]).real + (dSfdmdvm_f * lam[f + N]).imag
-                                + (dStdmdvm_f * lam[t]).real + (dStdmdvm_f * lam[t + N]).imag)
-        dSbusdmdvm[t, k_pos] = ((dSfdmdvm_t * lam[f]).real + (dSfdmdvm_t * lam[f + N]).imag
-                                + (dStdmdvm_t * lam[t]).real + (dStdmdvm_t * lam[t + N]).imag)
+        dSbusdmdm_c.add(k_pos, k_pos, (dSfdmdm_ * lam[f]).real + (dSfdmdm_ * lam[f + N]).imag
+                                       + (dStdmdm_ * lam[t]).real + (dStdmdm_ * lam[t + N]).imag)
+        dSbusdmdva_c.add(f, k_pos, (dSfdmdva_f * lam[f]).real + (dSfdmdva_f * lam[f + N]).imag
+                                    + (dStdmdva_f * lam[t]).real + (dStdmdva_f * lam[t + N]).imag)
+        dSbusdmdva_c.add(t, k_pos, (dSfdmdva_t * lam[f]).real + (dSfdmdva_t * lam[f + N]).imag
+                                    + (dStdmdva_t * lam[t]).real + (dStdmdva_t * lam[t + N]).imag)
+        dSbusdmdvm_c.add(f, k_pos, (dSfdmdvm_f * lam[f]).real + (dSfdmdvm_f * lam[f + N]).imag
+                                    + (dStdmdvm_f * lam[t]).real + (dStdmdvm_f * lam[t + N]).imag)
+        dSbusdmdvm_c.add(t, k_pos, (dSfdmdvm_t * lam[f]).real + (dSfdmdvm_t * lam[f + N]).imag
+                                    + (dStdmdvm_t * lam[t]).real + (dStdmdvm_t * lam[t + N]).imag)
 
         if k in mon_idx:
             # Hessian terms, only for monitored lines
-            li = np.where(mon_idx == k)[0]  # TODO: Why is this here?
-            dSfdmdm[k_pos, k_pos] = dSfdmdm_ * Sf[li].conj() * mu[li]
-            dStdmdm[k_pos, k_pos] = dStdmdm_ * St[li].conj() * mu[li + M]
-            dSfdmdva[f, k_pos] = dSfdmdva_f * Sf[li].conj() * mu[li]
-            dStdmdva[f, k_pos] = dStdmdva_f * St[li].conj() * mu[li + M]
-            dSfdmdva[t, k_pos] = dSfdmdva_t * Sf[li].conj() * mu[li]
-            dStdmdva[t, k_pos] = dStdmdva_t * St[li].conj() * mu[li + M]
-            dSfdmdvm[f, k_pos] = dSfdmdvm_f * Sf[li].conj() * mu[li]
-            dStdmdvm[f, k_pos] = dStdmdvm_f * St[li].conj() * mu[li + M]
-            dSfdmdvm[t, k_pos] = dSfdmdvm_t * Sf[li].conj() * mu[li]
-            dStdmdvm[t, k_pos] = dStdmdvm_t * St[li].conj() * mu[li + M]
+            li = int(np.where(mon_idx == k)[0][0])  # TODO: Why is this here?
+            dSfdmdm_c.add(k_pos, k_pos, dSfdmdm_ * Sf[li].conj() * mu[li])
+            dStdmdm_c.add(k_pos, k_pos, dStdmdm_ * St[li].conj() * mu[li + M])
+            dSfdmdva_c.add(f, k_pos, dSfdmdva_f * Sf[li].conj() * mu[li])
+            dStdmdva_c.add(f, k_pos, dStdmdva_f * St[li].conj() * mu[li + M])
+            dSfdmdva_c.add(t, k_pos, dSfdmdva_t * Sf[li].conj() * mu[li])
+            dStdmdva_c.add(t, k_pos, dStdmdva_t * St[li].conj() * mu[li + M])
+            dSfdmdvm_c.add(f, k_pos, dSfdmdvm_f * Sf[li].conj() * mu[li])
+            dStdmdvm_c.add(f, k_pos, dStdmdvm_f * St[li].conj() * mu[li + M])
+            dSfdmdvm_c.add(t, k_pos, dSfdmdvm_t * Sf[li].conj() * mu[li])
+            dStdmdvm_c.add(t, k_pos, dStdmdvm_t * St[li].conj() * mu[li + M])
 
     for k_pos, k in enumerate(k_tau):
         f = F[k]
@@ -383,44 +406,40 @@ def compute_branch_power_second_derivatives(all_tap_m: Vec,
         dStdtdvm_t = -1.0j * Vt / Vmt * np.conj(yk * Vf) / tap_c
 
         # Merge Sf and St in Sbus
-        dSbusdtdt[k_pos, k_pos] = ((dSfdtdt_ * lam[f]).real + (dSfdtdt_ * lam[f + N]).imag
-                                   + (dStdtdt_ * lam[t]).real + (dStdtdt_ * lam[t + N]).imag)
-        dSbusdtdva[f, k_pos] = ((dSfdtdva_f * lam[f]).real + (dSfdtdva_f * lam[f + N]).imag
-                                + (dStdtdva_f * lam[t]).real + (dStdtdva_f * lam[t + N]).imag)
-        dSbusdtdva[t, k_pos] = ((dSfdtdva_t * lam[f]).real + (dSfdtdva_t * lam[f + N]).imag
-                                + (dStdtdva_t * lam[t]).real + (dStdtdva_t * lam[t + N]).imag)
-        dSbusdtdvm[f, k_pos] = ((dSfdtdvm_f * lam[f]).real + (dSfdtdvm_f * lam[f + N]).imag
-                                + (dStdtdvm_f * lam[t]).real + (dStdtdvm_f * lam[t + N]).imag)
-        dSbusdtdvm[t, k_pos] = ((dSfdtdvm_t * lam[f]).real + (dSfdtdvm_t * lam[f + N]).imag
-                                + (dStdtdvm_t * lam[t]).real + (dStdtdvm_t * lam[t + N]).imag)
-        dSbusdtdt[k_pos, k_pos] = ((dSfdtdt_ * lam[f]).real + (dSfdtdt_ * lam[f + N]).imag
-                                   + (dStdtdt_ * lam[t]).real + (dStdtdt_ * lam[t + N]).imag)
+        dSbusdtdt_c.add(k_pos, k_pos, (dSfdtdt_ * lam[f]).real + (dSfdtdt_ * lam[f + N]).imag
+                                       + (dStdtdt_ * lam[t]).real + (dStdtdt_ * lam[t + N]).imag)
+        dSbusdtdva_c.add(f, k_pos, (dSfdtdva_f * lam[f]).real + (dSfdtdva_f * lam[f + N]).imag
+                                    + (dStdtdva_f * lam[t]).real + (dStdtdva_f * lam[t + N]).imag)
+        dSbusdtdva_c.add(t, k_pos, (dSfdtdva_t * lam[f]).real + (dSfdtdva_t * lam[f + N]).imag
+                                    + (dStdtdva_t * lam[t]).real + (dStdtdva_t * lam[t + N]).imag)
+        dSbusdtdvm_c.add(f, k_pos, (dSfdtdvm_f * lam[f]).real + (dSfdtdvm_f * lam[f + N]).imag
+                                    + (dStdtdvm_f * lam[t]).real + (dStdtdvm_f * lam[t + N]).imag)
+        dSbusdtdvm_c.add(t, k_pos, (dSfdtdvm_t * lam[f]).real + (dSfdtdvm_t * lam[f + N]).imag
+                                    + (dStdtdvm_t * lam[t]).real + (dStdtdvm_t * lam[t + N]).imag)
 
         if k in mon_idx:
-            li = np.where(mon_idx == k)[0]  # TODO: Why is this here?
-            dSfdtdt[k_pos, k_pos] = dSfdtdt_ * Sf[li].conj() * mu[li]
-            dStdtdt[k_pos, k_pos] = dStdtdt_ * St[li].conj() * mu[li + M]
-            dSfdtdva[f, k_pos] = dSfdtdva_f * Sf[li].conj() * mu[li]
-            dStdtdva[f, k_pos] = dStdtdva_f * St[li].conj() * mu[li + M]
-            dSfdtdva[t, k_pos] = dSfdtdva_t * Sf[li].conj() * mu[li]
-            dStdtdva[t, k_pos] = dStdtdva_t * St[li].conj() * mu[li + M]
-            dSfdtdvm[f, k_pos] = dSfdtdvm_f * Sf[li].conj() * mu[li]
-            dStdtdvm[f, k_pos] = dStdtdvm_f * St[li].conj() * mu[li + M]
-            dSfdtdvm[t, k_pos] = dSfdtdvm_t * Sf[li].conj() * mu[li]
-            dStdtdvm[t, k_pos] = dStdtdvm_t * St[li].conj() * mu[li + M]
-            dSfdtdt[k_pos, k_pos] = dSfdtdt_ * Sf[li].conj() * mu[li]
-            dStdtdt[k_pos, k_pos] = dStdtdt_ * St[li].conj() * mu[li + M]
+            li = int(np.where(mon_idx == k)[0][0])
+            dSfdtdt_c.add(k_pos, k_pos, dSfdtdt_ * Sf[li].conj() * mu[li])
+            dStdtdt_c.add(k_pos, k_pos, dStdtdt_ * St[li].conj() * mu[li + M])
+            dSfdtdva_c.add(f, k_pos, dSfdtdva_f * Sf[li].conj() * mu[li])
+            dStdtdva_c.add(f, k_pos, dStdtdva_f * St[li].conj() * mu[li + M])
+            dSfdtdva_c.add(t, k_pos, dSfdtdva_t * Sf[li].conj() * mu[li])
+            dStdtdva_c.add(t, k_pos, dStdtdva_t * St[li].conj() * mu[li + M])
+            dSfdtdvm_c.add(f, k_pos, dSfdtdvm_f * Sf[li].conj() * mu[li])
+            dStdtdvm_c.add(f, k_pos, dStdtdvm_f * St[li].conj() * mu[li + M])
+            dSfdtdvm_c.add(t, k_pos, dSfdtdvm_t * Sf[li].conj() * mu[li])
+            dStdtdvm_c.add(t, k_pos, dStdtdvm_t * St[li].conj() * mu[li + M])
 
-    return (dSbusdmdm, dSfdmdm, dStdmdm,
-            dSbusdmdvm, dSfdmdvm, dStdmdvm,
-            dSbusdmdva, dSfdmdva, dStdmdva,
-            dSbusdmdt, dSfdmdt, dStdmdt,
-            dSbusdtdt, dSfdtdt, dStdtdt,
-            dSbusdtdvm, dSfdtdvm, dStdtdvm,
-            dSbusdtdva, dSfdtdva, dStdtdva)
+    return (dSbusdmdm_c.to_csc(), dSfdmdm_c.to_csc(), dStdmdm_c.to_csc(),
+            dSbusdmdvm_c.to_csc(), dSfdmdvm_c.to_csc(), dStdmdvm_c.to_csc(),
+            dSbusdmdva_c.to_csc(), dSfdmdva_c.to_csc(), dStdmdva_c.to_csc(),
+            dSbusdmdt_c.to_csc(), dSfdmdt_c.to_csc(), dStdmdt_c.to_csc(),
+            dSbusdtdt_c.to_csc(), dSfdtdt_c.to_csc(), dStdtdt_c.to_csc(),
+            dSbusdtdvm_c.to_csc(), dSfdtdvm_c.to_csc(), dStdtdvm_c.to_csc(),
+            dSbusdtdva_c.to_csc(), dSfdtdva_c.to_csc(), dStdtdva_c.to_csc())
 
 
-def eval_f(x: Vec, Cg: csc_matrix, k_m: Vec, k_tau: Vec, nll: int, c0: Vec, c1: Vec,
+def eval_f(x: Vec, Cg: object, k_m: Vec, k_tau: Vec, nll: int, c0: Vec, c1: Vec,
            c2: Vec, c_s: Vec, nslcap: int, nodal_capacity_sign: float,
            c_v: Vec, ig: Vec, npq: int, ndc: int, Sbase: float, acopf_mode: AcOpfMode) -> float:
     """
@@ -463,7 +482,7 @@ def eval_f(x: Vec, Cg: csc_matrix, k_m: Vec, k_tau: Vec, nll: int, c0: Vec, c1: 
     return fval
 
 
-def eval_g(x: Vec, Ybus: csc_matrix, Yf: csc_matrix, Cg: csc_matrix, Sd: CxVec, ig: Vec, nig: Vec, nll: int,
+def eval_g(x: Vec, Ybus: object, Yf: object, Cg: object, Sd: CxVec, ig: Vec, nig: Vec, nll: int,
            nslcap: int, nodal_capacity_sign: float, capacity_nodes_idx: IntVec, npq: int,
            pv: Vec, f_nd_dc: Vec, t_nd_dc: Vec, fdc: Vec, tdc: Vec, Pf_nondisp: Vec, k_m: Vec, k_tau: Vec, Vm_max: Vec,
            Sg_undis: CxVec, slack: Vec, acopf_mode: AcOpfMode) -> Tuple[Vec, Vec]:
@@ -528,8 +547,8 @@ def eval_g(x: Vec, Ybus: csc_matrix, Yf: csc_matrix, Cg: csc_matrix, Sd: CxVec, 
     return gval, S
 
 
-def eval_h(x: Vec, Yf: csc_matrix, Yt: csc_matrix, from_idx: Vec, to_idx: Vec, nslcap: int,
-           pq: Vec, k_m: Vec, k_tau: Vec, Cg: csc_matrix, Inom: Vec,
+def eval_h(x: Vec, Yf: object, Yt: object, from_idx: Vec, to_idx: Vec, nslcap: int,
+           pq: Vec, k_m: Vec, k_tau: Vec, Cg: object, Inom: Vec,
            Vm_max: Vec, Vm_min: Vec, Pg_max: Vec, Pg_min: Vec, Qg_max: Vec, Qg_min: Vec, tapm_max: Vec,
            tapm_min: Vec, tapt_max: Vec, tapt_min: Vec, Pdcmax: Vec, rates: Vec, il: Vec, ig: Vec,
            ctQ: bool, acopf_mode: AcOpfMode) -> Tuple[Vec, CxVec, CxVec]:
@@ -636,14 +655,14 @@ def eval_h(x: Vec, Yf: csc_matrix, Yt: csc_matrix, from_idx: Vec, to_idx: Vec, n
     return hval, Sftot, Sttot
 
 
-def jacobians_and_hessians(x: Vec, c1: Vec, c2: Vec, c_s: Vec, c_v: Vec, Cg: csc_matrix, Cf: csc, Ct: csc, Inom: Vec,
-                           Yf: csc_matrix, Yt: csc_matrix, Ybus: csc_matrix, Sbase: float, mon_br_idx: IntVec,
+def jacobians_and_hessians(x: Vec, c1: Vec, c2: Vec, c_s: Vec, c_v: Vec, Cg: object, Cf: object, Ct: object, Inom: Vec,
+                           Yf: object, Yt: object, Ybus: object, Sbase: float, mon_br_idx: IntVec,
                            ig: IntVec,
                            slack: Vec, nslcap: int, nodal_capacity_sign: float, capacity_nodes_idx: IntVec, pq: IntVec,
                            pv: IntVec, alltapm: Vec, alltapt: Vec, F_hvdc: IntVec, T_hvdc: IntVec, nsh: int,
                            k_m: IntVec, k_tau: IntVec, mu, lmbda, R: Vec, X: Vec, F: IntVec, T: IntVec,
                            ctQ: bool, acopf_mode: AcOpfMode, compute_jac: bool,
-                           compute_hess: bool) -> Tuple[Vec, csc, csc, csc, csc, csc, Vec]:
+                           compute_hess: bool) -> Tuple[Vec, Csc, Csc, Csc, Csc, Csc, Vec]:
     """
     Calculates the jacobians and hessians of the objective function and the equality and inequality constraints
     at the current state given by x
@@ -686,7 +705,14 @@ def jacobians_and_hessians(x: Vec, c1: Vec, c2: Vec, c_s: Vec, c_v: Vec, Cg: csc
     :param compute_hess: Boolean that indicates if the Hessians have to be calculated
     :return: Jacobians and hessians matrices for the objective function and the equality and inequality constraints
     """
-    Mm, N = Yf.shape
+    Cg_c: Csc = as_csc(Cg)
+    Cf_c: Csc = as_csc(Cf)
+    Ct_c: Csc = as_csc(Ct)
+    Yf_c: Csc = as_csc(Yf)
+    Yt_c: Csc = as_csc(Yt)
+    Ybus_c: Csc = as_csc(Ybus)
+
+    Mm, N = Yf_c.shape
     M = len(mon_br_idx)
     Ng = len(ig)
     Ng_nosh = len(Inom)
@@ -714,11 +740,16 @@ def jacobians_and_hessians(x: Vec, c1: Vec, c2: Vec, c_s: Vec, c_v: Vec, Cg: csc
     npfvar = 2 * N + 2 * Ng  # Number of variables of the typical power flow (V, th, P, Q). Used to ease readability
 
     V = vm * np.exp(1j * va)
-    Vmat = diags(V)
-    vm_inv = diags(1 / vm)
+    # old: Vmat = diags(V)
+    # old: vm_inv = diags(1 / vm)
+    # old: E = Vmat @ vm_inv
+    # old: Ibus = Ybus @ V
+    # old: IbusCJmat = diags(np.conj(Ibus))
+    Vmat = csc_diags_numba(V)
+    vm_inv = csc_diags_numba(1 / vm)
     E = Vmat @ vm_inv
-    Ibus = Ybus @ V
-    IbusCJmat = diags(np.conj(Ibus))
+    Ibus = Ybus_c @ V
+    IbusCJmat = csc_diags_numba(np.conj(Ibus))
     alltapm[k_m] = tapm  # Update vector of all tap modules with the new modules for controlled transformers
     alltapt[k_tau] = tapt  # Update vector of all tap phases with the new phases for controlled transformers
 
@@ -783,48 +814,64 @@ def jacobians_and_hessians(x: Vec, c1: Vec, c2: Vec, c_s: Vec, c_v: Vec, Cg: csc
 
         Vva = 1j * Vmat
 
-        GSvm = Vmat @ (IbusCJmat + np.conj(Ybus) @ np.conj(Vmat)) @ vm_inv  # N x N matrix
-        GSva = Vva @ (IbusCJmat - np.conj(Ybus) @ np.conj(Vmat))
-        GSpg = -Cg[:, ig]
-        GSqg = -1j * Cg[:, ig]
+        # old: GSvm = Vmat @ (IbusCJmat + np.conj(Ybus) @ np.conj(Vmat)) @ vm_inv
+        # old: GSva = Vva @ (IbusCJmat - np.conj(Ybus) @ np.conj(Vmat))
+        # old: GSpg = -Cg[:, ig]
+        # old: GSqg = -1j * Cg[:, ig]
+        GSvm = Vmat @ (IbusCJmat + Ybus_c.conj() @ Vmat.conj()) @ vm_inv  # N x N matrix
+        GSva = Vva @ (IbusCJmat - Ybus_c.conj() @ Vmat.conj())
+        GSpg = -Cg_c[:, ig]
+        GSqg = (-1j) * Cg_c[:, ig]
 
-        GTH = lil_matrix((len(slack), NV))
+        # old: GTH = lil_matrix((len(slack), NV))
+        GTH_coo: CooAccumulator = CooAccumulator(len(slack), NV, dtype=np.float64)
         for i, ss in enumerate(slack):
-            GTH[i, ss] = 1.
+            GTH_coo.add(i, ss, 1.0)
+        GTH: Csc = GTH_coo.to_csc()
 
-        Gvm = lil_matrix((len(pv), NV))
+        # old: Gvm = lil_matrix((len(pv), NV))
+        Gvm_coo: CooAccumulator = CooAccumulator(len(pv), NV, dtype=np.float64)
         for i, ss in enumerate(pv):
-            Gvm[i, N + ss] = 1.
+            Gvm_coo.add(i, N + ss, 1.0)
+        Gvm: Csc = Gvm_coo.to_csc()
 
         (dSbusdm, dSfdm, dStdm,
-         dSbusdt, dSfdt, dStdt) = compute_branch_power_derivatives(alltapm, alltapt, V, k_m, k_tau, Cf, Ct, F, T, R, X)
+         dSbusdt, dSfdt, dStdt) = compute_branch_power_derivatives(alltapm, alltapt, V, k_m, k_tau, Cf_c, Ct_c, F, T, R, X)
 
         if ntapm > 0:
             Gtapm = dSbusdm.copy()
         else:
-            Gtapm = lil_matrix((N, ntapm), dtype=complex)
+            # old: Gtapm = lil_matrix((N, ntapm), dtype=complex)
+            Gtapm = csc_zeros(N, ntapm, dtype=np.complex128)
 
         if ntapt > 0:
             Gtapt = dSbusdt.copy()
         else:
-            Gtapt = lil_matrix((N, ntapt), dtype=complex)
+            # old: Gtapt = lil_matrix((N, ntapt), dtype=complex)
+            Gtapt = csc_zeros(N, ntapt, dtype=np.complex128)
 
-        GSpfdc = lil_matrix((N, ndc), dtype=complex)
+        # old: GSpfdc = lil_matrix((N, ndc), dtype=complex)
+        GSpfdc_coo: CooAccumulator = CooAccumulator(N, ndc, dtype=np.complex128)
         for k_link in range(ndc):
-            GSpfdc[F_hvdc[k_link], k_link] = 1.0  # TODO: check that this is correct
-            GSpfdc[T_hvdc[k_link], k_link] = -1.0  # TODO: check that this is correct
+            GSpfdc_coo.add(F_hvdc[k_link], k_link, 1.0)
+            GSpfdc_coo.add(T_hvdc[k_link], k_link, -1.0)
+        GSpfdc: Csc = GSpfdc_coo.to_csc()
 
-        Gslack = lil_matrix((N, nsl), dtype=complex)
+        # old: Gslack = lil_matrix((N, nsl), dtype=complex)
+        Gslack = csc_zeros(N, nsl, dtype=np.complex128)
 
-        Gslcap = lil_matrix((N, nslcap), dtype=complex)
-
+        # old: Gslcap = lil_matrix((N, nslcap), dtype=complex)
+        Gslcap_coo: CooAccumulator = CooAccumulator(N, nslcap, dtype=np.complex128)
         if nslcap != 0:
             for idslcap, capbus in enumerate(capacity_nodes_idx):
-                Gslcap[capbus, idslcap] = -1
+                Gslcap_coo.add(capbus, idslcap, -1.0)
+        Gslcap: Csc = Gslcap_coo.to_csc()
 
-        GS = sp.hstack([GSva, GSvm, GSpg, GSqg, Gslack, Gslcap, Gtapm, Gtapt, GSpfdc])
+        # old: GS = sp.hstack([GSva, GSvm, GSpg, GSqg, Gslack, Gslcap, Gtapm, Gtapt, GSpfdc])
+        # old: Gx = sp.vstack([GS.real, GS.imag, GTH, Gvm]).tocsc()
+        GS = csc_hstack_numba([GSva, GSvm, GSpg, GSqg, Gslack, Gslcap, Gtapm, Gtapt, GSpfdc])
 
-        Gx = sp.vstack([GS.real, GS.imag, GTH, Gvm]).tocsc()
+        Gx = csc_vstack_numba([GS.real, GS.imag, GTH, Gvm])
 
         te_gx = timeit.default_timer()
 
@@ -877,58 +924,81 @@ def jacobians_and_hessians(x: Vec, c1: Vec, c2: Vec, c_s: Vec, c_v: Vec, Cg: csc
         """
         ts_hx = timeit.default_timer()
 
-        Vfmat = diags(Cf[mon_br_idx, :] @ V)
-        Vtmat = diags(Ct[mon_br_idx, :] @ V)
+        # old: Vfmat = diags(Cf[mon_br_idx, :] @ V)
+        # old: Vtmat = diags(Ct[mon_br_idx, :] @ V)
+        # old: IfCJmat = np.conj(diags(Yf[mon_br_idx, :] @ V))
+        # old: ItCJmat = np.conj(diags(Yt[mon_br_idx, :] @ V))
+        # old: Sf = Vfmat @ np.conj(Yf[mon_br_idx, :] @ V)
+        # old: St = Vtmat @ np.conj(Yt[mon_br_idx, :] @ V)
+        # old: allSf = diags(Cf @ V) @ np.conj(Yf @ V)
+        # old: allSt = diags(Ct @ V) @ np.conj(Yt @ V)
+        # old: Sfmat = diags(Sf)
+        # old: Stmat = diags(St)
+        # old: Sfvm = (IfCJmat @ Cf[mon_br_idx, :] @ E + Vfmat @ np.conj(Yf[mon_br_idx, :]) @ np.conj(E))
+        # old: Stvm = (ItCJmat @ Ct[mon_br_idx, :] @ E + Vtmat @ np.conj(Yt[mon_br_idx, :]) @ np.conj(E))
+        # old: Sfva = (1j * (IfCJmat @ Cf[mon_br_idx, :] @ Vmat - Vfmat @ np.conj(Yf[mon_br_idx, :]) @ np.conj(Vmat)))
+        # old: Stva = (1j * (ItCJmat @ Ct[mon_br_idx, :] @ Vmat - Vtmat @ np.conj(Yt[mon_br_idx, :]) @ np.conj(Vmat)))
+        Cf_mon = Cf_c[mon_br_idx, :]
+        Ct_mon = Ct_c[mon_br_idx, :]
+        Yf_mon = Yf_c[mon_br_idx, :]
+        Yt_mon = Yt_c[mon_br_idx, :]
 
-        IfCJmat = np.conj(diags(Yf[mon_br_idx, :] @ V))
-        ItCJmat = np.conj(diags(Yt[mon_br_idx, :] @ V))
-        Sf = Vfmat @ np.conj(Yf[mon_br_idx, :] @ V)
-        St = Vtmat @ np.conj(Yt[mon_br_idx, :] @ V)
+        Vfmat = csc_diags_numba(Cf_mon @ V)
+        Vtmat = csc_diags_numba(Ct_mon @ V)
 
-        allSf = diags(Cf @ V) @ np.conj(Yf @ V)
-        allSt = diags(Ct @ V) @ np.conj(Yt @ V)
+        IfCJmat = csc_diags_numba(np.conj(Yf_mon @ V))
+        ItCJmat = csc_diags_numba(np.conj(Yt_mon @ V))
+        Sf = Vfmat @ np.conj(Yf_mon @ V)
+        St = Vtmat @ np.conj(Yt_mon @ V)
 
-        Sfmat = diags(Sf)
-        Stmat = diags(St)
+        allSf = csc_diags_numba(Cf_c @ V) @ np.conj(Yf_c @ V)
+        allSt = csc_diags_numba(Ct_c @ V) @ np.conj(Yt_c @ V)
 
-        Sfvm = (IfCJmat @ Cf[mon_br_idx, :] @ E + Vfmat @ np.conj(Yf[mon_br_idx, :]) @ np.conj(E))
-        Stvm = (ItCJmat @ Ct[mon_br_idx, :] @ E + Vtmat @ np.conj(Yt[mon_br_idx, :]) @ np.conj(E))
+        Sfmat = csc_diags_numba(Sf)
+        Stmat = csc_diags_numba(St)
 
-        Sfva = (1j * (IfCJmat @ Cf[mon_br_idx, :] @ Vmat - Vfmat @ np.conj(Yf[mon_br_idx, :]) @ np.conj(Vmat)))
-        Stva = (1j * (ItCJmat @ Ct[mon_br_idx, :] @ Vmat - Vtmat @ np.conj(Yt[mon_br_idx, :]) @ np.conj(Vmat)))
+        Sfvm = (IfCJmat @ Cf_mon @ E + Vfmat @ Yf_mon.conj() @ E.conj())
+        Stvm = (ItCJmat @ Ct_mon @ E + Vtmat @ Yt_mon.conj() @ E.conj())
 
-        Hpu = sp.hstack([lil_matrix((Ng, 2 * N)), diags(np.ones(Ng)), lil_matrix((Ng, NV - 2 * N - Ng))])
-        Hpl = sp.hstack([lil_matrix((Ng, 2 * N)), diags(- np.ones(Ng)), lil_matrix((Ng, NV - 2 * N - Ng))])
-        Hqu = sp.hstack([lil_matrix((Ng, 2 * N + Ng)), diags(np.ones(Ng)), lil_matrix((Ng, NV - 2 * N - 2 * Ng))])
-        Hql = sp.hstack([lil_matrix((Ng, 2 * N + Ng)), diags(- np.ones(Ng)), lil_matrix((Ng, NV - 2 * N - 2 * Ng))])
+        Sfva = (1j * (IfCJmat @ Cf_mon @ Vmat - Vfmat @ Yf_mon.conj() @ Vmat.conj()))
+        Stva = (1j * (ItCJmat @ Ct_mon @ Vmat - Vtmat @ Yt_mon.conj() @ Vmat.conj()))
+
+        # old: Hpu = sp.hstack([lil_matrix((Ng, 2 * N)), diags(np.ones(Ng)), lil_matrix((Ng, NV - 2 * N - Ng))])
+        # old: Hpl = sp.hstack([lil_matrix((Ng, 2 * N)), diags(- np.ones(Ng)), lil_matrix((Ng, NV - 2 * N - Ng))])
+        # old: Hqu = sp.hstack([lil_matrix((Ng, 2 * N + Ng)), diags(np.ones(Ng)), lil_matrix((Ng, NV - 2 * N - 2 * Ng))])
+        # old: Hql = sp.hstack([lil_matrix((Ng, 2 * N + Ng)), diags(- np.ones(Ng)), lil_matrix((Ng, NV - 2 * N - 2 * Ng))])
+        Hpu = csc_hstack_numba([csc_zeros(Ng, 2 * N), csc_diags_numba(np.ones(Ng)), csc_zeros(Ng, NV - 2 * N - Ng)])
+        Hpl = csc_hstack_numba([csc_zeros(Ng, 2 * N), csc_diags_numba(-np.ones(Ng)), csc_zeros(Ng, NV - 2 * N - Ng)])
+        Hqu = csc_hstack_numba([csc_zeros(Ng, 2 * N + Ng), csc_diags_numba(np.ones(Ng)), csc_zeros(Ng, NV - 2 * N - 2 * Ng)])
+        Hql = csc_hstack_numba([csc_zeros(Ng, 2 * N + Ng), csc_diags_numba(-np.ones(Ng)), csc_zeros(Ng, NV - 2 * N - 2 * Ng)])
 
         if acopf_mode == AcOpfMode.ACOPFslacks:
 
-            Hvu = sp.hstack([lil_matrix((npq, N)), diags(np.ones(N))[pq, :], lil_matrix((npq, 2 * Ng + 2 * M)),
-                             diags(- np.ones(npq)), lil_matrix((npq, npq + nslcap + ntapm + ntapt + ndc))])
+            Hvu = csc_hstack_numba([csc_zeros(npq, N), csc_diags_numba(np.ones(N))[pq, :], csc_zeros(npq, 2 * Ng + 2 * M),
+                                    csc_diags_numba(-np.ones(npq)), csc_zeros(npq, npq + nslcap + ntapm + ntapt + ndc)])
 
-            Hvl = sp.hstack([lil_matrix((npq, N)), diags(- np.ones(N))[pq, :], lil_matrix((npq, 2 * Ng + 2 * M + npq)),
-                             diags(- np.ones(npq)), lil_matrix((npq, nslcap + ntapm + ntapt + ndc))])
+            Hvl = csc_hstack_numba([csc_zeros(npq, N), csc_diags_numba(-np.ones(N))[pq, :], csc_zeros(npq, 2 * Ng + 2 * M + npq),
+                                    csc_diags_numba(-np.ones(npq)), csc_zeros(npq, nslcap + ntapm + ntapt + ndc)])
 
-            Hslsf = sp.hstack([lil_matrix((M, npfvar)), diags(- np.ones(M)),
-                               lil_matrix((M, M + 2 * npq + nslcap + ntapm + ntapt + ndc))])
+            Hslsf = csc_hstack_numba([csc_zeros(M, npfvar), csc_diags_numba(-np.ones(M)),
+                                      csc_zeros(M, M + 2 * npq + nslcap + ntapm + ntapt + ndc)])
 
-            Hslst = sp.hstack([lil_matrix((M, npfvar + M)), diags(- np.ones(M)),
-                               lil_matrix((M, 2 * npq + nslcap + ntapm + ntapt + ndc))])
+            Hslst = csc_hstack_numba([csc_zeros(M, npfvar + M), csc_diags_numba(-np.ones(M)),
+                                      csc_zeros(M, 2 * npq + nslcap + ntapm + ntapt + ndc)])
 
-            Hslvmax = sp.hstack([lil_matrix((npq, npfvar + 2 * M)), diags(- np.ones(npq)),
-                                 lil_matrix((npq, npq + nslcap + ntapm + ntapt + ndc))])
+            Hslvmax = csc_hstack_numba([csc_zeros(npq, npfvar + 2 * M), csc_diags_numba(-np.ones(npq)),
+                                        csc_zeros(npq, npq + nslcap + ntapm + ntapt + ndc)])
 
-            Hslvmin = sp.hstack([lil_matrix((npq, npfvar + 2 * M + npq)), diags(- np.ones(npq)),
-                                 lil_matrix((npq, nslcap + ntapm + ntapt + ndc))])
+            Hslvmin = csc_hstack_numba([csc_zeros(npq, npfvar + 2 * M + npq), csc_diags_numba(-np.ones(npq)),
+                                        csc_zeros(npq, nslcap + ntapm + ntapt + ndc)])
 
         else:
-            Hvu = sp.hstack([lil_matrix((npq, N)), diags(np.ones(npq)), lil_matrix((npq, NV - N - npq))])
-            Hvl = sp.hstack([lil_matrix((npq, N)), diags(- np.ones(npq)), lil_matrix((npq, NV - N - npq))])
-            Hslsf = lil_matrix((0, NV))
-            Hslst = lil_matrix((0, NV))
-            Hslvmax = lil_matrix((0, NV))
-            Hslvmin = lil_matrix((0, NV))
+            Hvu = csc_hstack_numba([csc_zeros(npq, N), csc_diags_numba(np.ones(npq)), csc_zeros(npq, NV - N - npq)])
+            Hvl = csc_hstack_numba([csc_zeros(npq, N), csc_diags_numba(-np.ones(npq)), csc_zeros(npq, NV - N - npq)])
+            Hslsf = csc_zeros(0, NV)
+            Hslst = csc_zeros(0, NV)
+            Hslvmax = csc_zeros(0, NV)
+            Hslvmin = csc_zeros(0, NV)
 
         if (ntapm + ntapt) != 0:
 
@@ -937,8 +1007,8 @@ def jacobians_and_hessians(x: Vec, c1: Vec, c2: Vec, c_s: Vec, c_v: Vec, Cg: csc
             Sttapm = dStdm[mon_br_idx, :].copy()
             Sttapt = dStdt[mon_br_idx, :].copy()
 
-            SfX = sp.hstack([Sfva, Sfvm, lil_matrix((M, 2 * Ng + nsl + nslcap)), Sftapm, Sftapt, lil_matrix((M, ndc))])
-            StX = sp.hstack([Stva, Stvm, lil_matrix((M, 2 * Ng + nsl + nslcap)), Sttapm, Sttapt, lil_matrix((M, ndc))])
+            SfX = csc_hstack_numba([Sfva, Sfvm, csc_zeros(M, 2 * Ng + nsl + nslcap), Sftapm, Sftapt, csc_zeros(M, ndc)])
+            StX = csc_hstack_numba([Stva, Stvm, csc_zeros(M, 2 * Ng + nsl + nslcap), Sttapm, Sttapt, csc_zeros(M, ndc)])
 
             if acopf_mode == AcOpfMode.ACOPFslacks:
                 HSf = 2 * (Sfmat.real @ SfX.real + Sfmat.imag @ SfX.imag) + Hslsf
@@ -948,38 +1018,38 @@ def jacobians_and_hessians(x: Vec, c1: Vec, c2: Vec, c_s: Vec, c_v: Vec, Cg: csc
                 HSt = 2 * (Stmat.real @ StX.real + Stmat.imag @ StX.imag)
 
             if ntapm != 0:
-                Htapmu = sp.hstack([lil_matrix((ntapm, npfvar + nsl + nslcap)), diags(np.ones(ntapm)),
-                                    lil_matrix((ntapm, ntapt + ndc))])
+                Htapmu = csc_hstack_numba([csc_zeros(ntapm, npfvar + nsl + nslcap), csc_diags_numba(np.ones(ntapm)),
+                                           csc_zeros(ntapm, ntapt + ndc)])
 
-                Htapml = sp.hstack([lil_matrix((ntapm, npfvar + nsl + nslcap)), diags(- np.ones(ntapm)),
-                                    lil_matrix((ntapm, ntapt + ndc))])
+                Htapml = csc_hstack_numba([csc_zeros(ntapm, npfvar + nsl + nslcap), csc_diags_numba(-np.ones(ntapm)),
+                                           csc_zeros(ntapm, ntapt + ndc)])
 
             else:
-                Htapmu = lil_matrix((0, NV))
-                Htapml = lil_matrix((0, NV))
+                Htapmu = csc_zeros(0, NV)
+                Htapml = csc_zeros(0, NV)
 
             if ntapt != 0:
-                Htaptu = sp.hstack([lil_matrix((ntapt, npfvar + nsl + nslcap + ntapm)), diags(np.ones(ntapt)),
-                                    lil_matrix((ntapt, ndc))])
-                Htaptl = sp.hstack([lil_matrix((ntapt, npfvar + nsl + nslcap + ntapm)), diags(- np.ones(ntapt)),
-                                    lil_matrix((ntapt, ndc))])
+                Htaptu = csc_hstack_numba([csc_zeros(ntapt, npfvar + nsl + nslcap + ntapm), csc_diags_numba(np.ones(ntapt)),
+                                           csc_zeros(ntapt, ndc)])
+                Htaptl = csc_hstack_numba([csc_zeros(ntapt, npfvar + nsl + nslcap + ntapm), csc_diags_numba(-np.ones(ntapt)),
+                                           csc_zeros(ntapt, ndc)])
 
             else:
-                Htaptu = lil_matrix((0, NV))
-                Htaptl = lil_matrix((0, NV))
+                Htaptu = csc_zeros(0, NV)
+                Htaptl = csc_zeros(0, NV)
 
         else:
-            Sftapm = lil_matrix((M, ntapm))
-            Sttapm = lil_matrix((M, ntapm))
-            Sftapt = lil_matrix((M, ntapt))
-            Sttapt = lil_matrix((M, ntapt))
-            Htapmu = lil_matrix((ntapm, NV))
-            Htapml = lil_matrix((ntapm, NV))
-            Htaptu = lil_matrix((ntapt, NV))
-            Htaptl = lil_matrix((ntapt, NV))
+            Sftapm = csc_zeros(M, ntapm)
+            Sttapm = csc_zeros(M, ntapm)
+            Sftapt = csc_zeros(M, ntapt)
+            Sttapt = csc_zeros(M, ntapt)
+            Htapmu = csc_zeros(ntapm, NV)
+            Htapml = csc_zeros(ntapm, NV)
+            Htaptu = csc_zeros(ntapt, NV)
+            Htaptl = csc_zeros(ntapt, NV)
 
-            SfX = sp.hstack([Sfva, Sfvm, lil_matrix((M, 2 * Ng + nsl + nslcap + ndc))])
-            StX = sp.hstack([Stva, Stvm, lil_matrix((M, 2 * Ng + nsl + nslcap + ndc))])
+            SfX = csc_hstack_numba([Sfva, Sfvm, csc_zeros(M, 2 * Ng + nsl + nslcap + ndc)])
+            StX = csc_hstack_numba([Stva, Stvm, csc_zeros(M, 2 * Ng + nsl + nslcap + ndc)])
 
             if acopf_mode == AcOpfMode.ACOPFslacks:
                 HSf = 2 * (Sfmat.real @ SfX.real + Sfmat.imag @ SfX.imag) + Hslsf
@@ -992,26 +1062,27 @@ def jacobians_and_hessians(x: Vec, c1: Vec, c2: Vec, c_s: Vec, c_v: Vec, Cg: csc
             # tanmax curves (simplified capability curves of generators)
             Hqmaxp = 2 * Pg[:Ng_nosh]
             Hqmaxq = 2 * Qg[:Ng_nosh]
-            Hqmaxv = - 2 * diags(np.power(Inom, 2.0)) * Cg[:, ig[:Ng_nosh]].T @ diags(vm)
-            Hqmax = sp.hstack([lil_matrix((nqct, N)), Hqmaxv, diags(Hqmaxp), lil_matrix((nqct, nsh)), diags(Hqmaxq),
-                               lil_matrix((nqct, nsh)), lil_matrix((nqct, nsl + nslcap + ntapm + ntapt + ndc))])
+            # old: Hqmaxv = - 2 * diags(np.power(Inom, 2.0)) * Cg[:, ig[:Ng_nosh]].T @ diags(vm)
+            Hqmaxv = -2 * csc_diags_numba(np.power(Inom, 2.0)) @ Cg_c[:, ig[:Ng_nosh]].T @ csc_diags_numba(vm)
+            Hqmax = csc_hstack_numba([csc_zeros(nqct, N), Hqmaxv, csc_diags_numba(Hqmaxp), csc_zeros(nqct, nsh), csc_diags_numba(Hqmaxq),
+                                      csc_zeros(nqct, nsh), csc_zeros(nqct, nsl + nslcap + ntapm + ntapt + ndc)])
         else:
-            Hqmax = lil_matrix((nqct, NV))
-            Hqmaxv = lil_matrix((nqct, N))
+            Hqmax = csc_zeros(nqct, NV)
+            Hqmaxv = csc_zeros(nqct, N)
 
-        Hdcu = sp.hstack([lil_matrix((ndc, NV - ndc)), diags(np.ones(ndc))])
-        Hdcl = sp.hstack([lil_matrix((ndc, NV - ndc)), diags(- np.ones(ndc))])
+        Hdcu = csc_hstack_numba([csc_zeros(ndc, NV - ndc), csc_diags_numba(np.ones(ndc))])
+        Hdcl = csc_hstack_numba([csc_zeros(ndc, NV - ndc), csc_diags_numba(-np.ones(ndc))])
 
-        Hx = sp.vstack([HSf, HSt, Hvu, Hpu, Hqu, Hvl, Hpl, Hql, Hslsf, Hslst, Hslvmax,
-                        Hslvmin, Htapmu, Htapml, Htaptu, Htaptl, Hqmax, Hdcu, Hdcl])
-
-        Hx = Hx.tocsc()
+        # old: Hx = sp.vstack([HSf, HSt, Hvu, Hpu, Hqu, Hvl, Hpl, Hql, Hslsf, Hslst, Hslvmax,
+        # old:                 Hslvmin, Htapmu, Htapml, Htaptu, Htaptl, Hqmax, Hdcu, Hdcl]).tocsc()
+        Hx = csc_vstack_numba([HSf, HSt, Hvu, Hpu, Hqu, Hvl, Hpl, Hql, Hslsf, Hslst, Hslvmax,
+                               Hslvmin, Htapmu, Htapml, Htaptu, Htaptl, Hqmax, Hdcu, Hdcl])
         te_hx = timeit.default_timer()
     else:
         # Returns empty structures
         fx = np.zeros(NV)
-        Gx = csc((NV, N))
-        Hx = csc((NV, 2 * M + 2 * N + 4 * Ng + nsl + nqct + 2 * (ntapm + ntapt) + 2 * ndc))
+        Gx = csc_zeros(NV, N)
+        Hx = csc_zeros(NV, 2 * M + 2 * N + 4 * Ng + nsl + nqct + 2 * (ntapm + ntapt) + 2 * ndc)
 
         te_fx = 0
         ts_fx = 0
@@ -1020,19 +1091,19 @@ def jacobians_and_hessians(x: Vec, c1: Vec, c2: Vec, c_s: Vec, c_v: Vec, Cg: csc
         te_hx = 0
         ts_hx = 0
 
-        allSf = lil_matrix((M, 1))
-        allSt = lil_matrix((M, 1))
-        Sfmat = lil_matrix((M, M))
-        Stmat = lil_matrix((M, M))
-        Sfva = lil_matrix((M, N))
-        Stva = lil_matrix((M, N))
-        Sfvm = lil_matrix((M, N))
-        Stvm = lil_matrix((M, N))
-        Sftapm = lil_matrix((M, ntapm))
-        Sttapm = lil_matrix((M, ntapm))
-        Sftapt = lil_matrix((M, ntapt))
-        Sttapt = lil_matrix((M, ntapt))
-        Hqmaxv = lil_matrix((nqct, N))
+        allSf = csc_zeros(M, 1)
+        allSt = csc_zeros(M, 1)
+        Sfmat = csc_zeros(M, M)
+        Stmat = csc_zeros(M, M)
+        Sfva = csc_zeros(M, N)
+        Stva = csc_zeros(M, N)
+        Sfvm = csc_zeros(M, N)
+        Stvm = csc_zeros(M, N)
+        Sftapm = csc_zeros(M, ntapm)
+        Sttapm = csc_zeros(M, ntapm)
+        Sftapt = csc_zeros(M, ntapt)
+        Sttapt = csc_zeros(M, ntapt)
+        Hqmaxv = csc_zeros(nqct, N)
 
     # HESSIANS ---------------------------------------------------------------------------------------------------------
 
@@ -1043,13 +1114,14 @@ def jacobians_and_hessians(x: Vec, c1: Vec, c2: Vec, c_s: Vec, c_v: Vec, Cg: csc
         # OBJECTIVE FUNCTION HESS --------------------------------------------------------------------------------------
         ts_fxx = timeit.default_timer()
         if nslcap == 0:
-            fxx = diags((np.r_[
+            # old: fxx = diags((np.r_[...]) * 1e-4).tocsc()
+            fxx = csc_diags_numba((np.r_[
                 np.zeros(2 * N),
                 2 * c2 * (Sbase * Sbase),
                 np.zeros(Ng + nsl + nslcap + ntapm + ntapt + ndc)
-            ]) * 1e-4).tocsc()
+            ]) * 1e-4)
         else:
-            fxx = csc((NV, NV))
+            fxx = csc_zeros(NV, NV)
 
         te_fxx = timeit.default_timer()
         # EQUALITY CONSTRAINTS HESS ------------------------------------------------------------------------------------
@@ -1080,13 +1152,18 @@ def jacobians_and_hessians(x: Vec, c1: Vec, c2: Vec, c_s: Vec, c_v: Vec, Cg: csc
         ts_gxx = timeit.default_timer()
         # P
         lam_p = lmbda[0:N]
-        lam_diag_p = diags(lam_p)
+        lam_diag_p = csc_diags_numba(lam_p)
 
-        B_p = np.conj(Ybus) @ np.conj(Vmat)
-        D_p = np.conj(Ybus).T @ Vmat
-        Ibus_p = Ybus @ V
-        I_p = np.conj(Vmat) @ (D_p @ lam_diag_p - diags(D_p @ lam_p))
-        F_p = lam_diag_p @ Vmat @ (B_p - diags(np.conj(Ibus_p)))
+        # old: B_p = np.conj(Ybus) @ np.conj(Vmat)
+        # old: D_p = np.conj(Ybus).T @ Vmat
+        # old: Ibus_p = Ybus @ V
+        # old: I_p = np.conj(Vmat) @ (D_p @ lam_diag_p - diags(D_p @ lam_p))
+        # old: F_p = lam_diag_p @ Vmat @ (B_p - diags(np.conj(Ibus_p)))
+        B_p = Ybus_c.conj() @ Vmat.conj()
+        D_p = Ybus_c.conj().T @ Vmat
+        Ibus_p = Ybus_c @ V
+        I_p = Vmat.conj() @ (D_p @ lam_diag_p - csc_diags_numba(D_p @ lam_p))
+        F_p = lam_diag_p @ Vmat @ (B_p - csc_diags_numba(np.conj(Ibus_p)))
         C_p = lam_diag_p @ Vmat @ B_p
 
         Gaa_p = I_p + F_p
@@ -1095,13 +1172,18 @@ def jacobians_and_hessians(x: Vec, c1: Vec, c2: Vec, c_s: Vec, c_v: Vec, Cg: csc
 
         # Q
         lam_q = lmbda[N:2 * N]
-        lam_diag_q = diags(lam_q)
+        lam_diag_q = csc_diags_numba(lam_q)
 
-        B_q = np.conj(Ybus) @ np.conj(Vmat)
-        D_q = np.conj(Ybus).T @ Vmat
-        Ibus_q = Ybus @ V
-        I_q = np.conj(Vmat) @ (D_q @ lam_diag_q - diags(D_q @ lam_q))
-        F_q = lam_diag_q @ Vmat @ (B_q - diags(np.conj(Ibus_q)))
+        # old: B_q = np.conj(Ybus) @ np.conj(Vmat)
+        # old: D_q = np.conj(Ybus).T @ Vmat
+        # old: Ibus_q = Ybus @ V
+        # old: I_q = np.conj(Vmat) @ (D_q @ lam_diag_q - diags(D_q @ lam_q))
+        # old: F_q = lam_diag_q @ Vmat @ (B_q - diags(np.conj(Ibus_q)))
+        B_q = Ybus_c.conj() @ Vmat.conj()
+        D_q = Ybus_c.conj().T @ Vmat
+        Ibus_q = Ybus_c @ V
+        I_q = Vmat.conj() @ (D_q @ lam_diag_q - csc_diags_numba(D_q @ lam_q))
+        F_q = lam_diag_q @ Vmat @ (B_q - csc_diags_numba(np.conj(Ibus_q)))
         C_q = lam_diag_q @ Vmat @ B_q
 
         Gaa_q = I_q + F_q
@@ -1125,19 +1207,21 @@ def jacobians_and_hessians(x: Vec, c1: Vec, c2: Vec, c_s: Vec, c_v: Vec, Cg: csc
                                                                                 allSf, allSt)
 
         if ntapm + ntapt != 0:
-            G1 = sp.hstack([Gaa, Gav, lil_matrix((N, 2 * Ng + nsl + nslcap)), GSdmdva, GSdtdva, lil_matrix((N, ndc))])
-            G2 = sp.hstack([Gva, Gvv, lil_matrix((N, 2 * Ng + nsl + nslcap)), GSdmdvm, GSdtdvm, lil_matrix((N, ndc))])
-            G3 = sp.hstack([GSdmdva.T, GSdmdvm.T, lil_matrix((ntapm, 2 * Ng + nsl + nslcap)),
-                            GSdmdm, GSdmdt.T, lil_matrix((ntapm, ndc))])
-            G4 = sp.hstack([GSdtdva.T, GSdtdvm.T, lil_matrix((ntapt, 2 * Ng + nsl + nslcap)),
-                            GSdmdt, GSdtdt, lil_matrix((ntapt, ndc))])
+            G1 = csc_hstack_numba([Gaa, Gav, csc_zeros(N, 2 * Ng + nsl + nslcap), GSdmdva, GSdtdva, csc_zeros(N, ndc)])
+            G2 = csc_hstack_numba([Gva, Gvv, csc_zeros(N, 2 * Ng + nsl + nslcap), GSdmdvm, GSdtdvm, csc_zeros(N, ndc)])
+            G3 = csc_hstack_numba([GSdmdva.T, GSdmdvm.T, csc_zeros(ntapm, 2 * Ng + nsl + nslcap),
+                                   GSdmdm, GSdmdt.T, csc_zeros(ntapm, ndc)])
+            G4 = csc_hstack_numba([GSdtdva.T, GSdtdvm.T, csc_zeros(ntapt, 2 * Ng + nsl + nslcap),
+                                   GSdmdt, GSdtdt, csc_zeros(ntapt, ndc)])
 
-            Gxx = sp.vstack([G1, G2, lil_matrix((2 * Ng + nsl + nslcap, NV)), G3, G4, lil_matrix((ndc, NV))]).tocsc()
+            # old: Gxx = sp.vstack([G1, G2, lil_matrix((2 * Ng + nsl + nslcap, NV)), G3, G4, lil_matrix((ndc, NV))]).tocsc()
+            Gxx = csc_vstack_numba([G1, G2, csc_zeros(2 * Ng + nsl + nslcap, NV), G3, G4, csc_zeros(ndc, NV)])
 
         else:
-            G1 = sp.hstack([Gaa, Gav, lil_matrix((N, 2 * Ng + nsl + nslcap + ndc))])
-            G2 = sp.hstack([Gva, Gvv, lil_matrix((N, 2 * Ng + nsl + nslcap + ndc))])
-            Gxx = sp.vstack([G1, G2, lil_matrix((2 * Ng + nsl + nslcap + ndc, npfvar + nsl + nslcap + ndc))]).tocsc()
+            G1 = csc_hstack_numba([Gaa, Gav, csc_zeros(N, 2 * Ng + nsl + nslcap + ndc)])
+            G2 = csc_hstack_numba([Gva, Gvv, csc_zeros(N, 2 * Ng + nsl + nslcap + ndc)])
+            # old: Gxx = sp.vstack([G1, G2, lil_matrix((2 * Ng + nsl + nslcap + ndc, npfvar + nsl + nslcap + ndc))]).tocsc()
+            Gxx = csc_vstack_numba([G1, G2, csc_zeros(2 * Ng + nsl + nslcap + ndc, npfvar + nsl + nslcap + ndc)])
 
         te_gxx = timeit.default_timer()
         # INEQUALITY CONSTRAINTS HESS ----------------------------------------------------------------------------------
@@ -1169,15 +1253,19 @@ def jacobians_and_hessians(x: Vec, c1: Vec, c2: Vec, c_s: Vec, c_v: Vec, Cg: csc
 
         muf = mu[0: M]
         mut = mu[M: 2 * M]
-        muf_mat = diags(muf)
-        mut_mat = diags(mut)
-        Smuf_mat = diags(Sfmat.conj() @ muf)
-        Smut_mat = diags(Stmat.conj() @ mut)
+        muf_mat = csc_diags_numba(muf)
+        mut_mat = csc_diags_numba(mut)
+        Smuf_mat = csc_diags_numba(Sfmat.conj() @ muf)
+        Smut_mat = csc_diags_numba(Stmat.conj() @ mut)
 
-        Af = np.conj(Yf[mon_br_idx, :]).T @ Smuf_mat @ Cf[mon_br_idx, :]
-        Bf = np.conj(Vmat) @ Af @ Vmat
-        Df = diags(Af @ V) @ np.conj(Vmat)
-        Ef = diags(Af.T @ np.conj(V)) @ Vmat
+        # old: Af = np.conj(Yf[mon_br_idx, :]).T @ Smuf_mat @ Cf[mon_br_idx, :]
+        # old: Bf = np.conj(Vmat) @ Af @ Vmat
+        # old: Df = diags(Af @ V) @ np.conj(Vmat)
+        # old: Ef = diags(Af.T @ np.conj(V)) @ Vmat
+        Af = Yf_mon.conj().T @ Smuf_mat @ Cf_mon
+        Bf = Vmat.conj() @ Af @ Vmat
+        Df = csc_diags_numba(Af @ V) @ Vmat.conj()
+        Ef = csc_diags_numba(Af.T @ np.conj(V)) @ Vmat
         Ff = Bf + Bf.T
         Sfvava = Ff - Df - Ef
         Sfvmva = 1j * vm_inv @ (Bf - Bf.T - Df + Ef)
@@ -1185,97 +1273,106 @@ def jacobians_and_hessians(x: Vec, c1: Vec, c2: Vec, c_s: Vec, c_v: Vec, Cg: csc
         Sfvmvm = vm_inv @ Ff @ vm_inv
 
         if ctQ:  # using reactive power control
-            Hqpgpg = diags(np.r_[np.array([2] * Ng_nosh) * mu[- Ng_nosh:], np.zeros(nsh)])
-            Hqqgqg = diags(np.r_[np.array([2] * Ng_nosh) * mu[- Ng_nosh:], np.zeros(nsh)])
-            Hqvmvm = (Cg[:, ig[:Ng_nosh]] @ diags(mu[-Ng_nosh:])
-                      @ (- 2 * diags(np.power(Inom, 2.0)) * Cg[:, ig[:Ng_nosh]].T))
+            Hqpgpg = csc_diags_numba(np.r_[np.array([2] * Ng_nosh) * mu[- Ng_nosh:], np.zeros(nsh)])
+            Hqqgqg = csc_diags_numba(np.r_[np.array([2] * Ng_nosh) * mu[- Ng_nosh:], np.zeros(nsh)])
+            # old: Hqvmvm = (Cg[:, ig[:Ng_nosh]] @ diags(mu[-Ng_nosh:])
+            # old:           @ (- 2 * diags(np.power(Inom, 2.0)) * Cg[:, ig[:Ng_nosh]].T))
+            Hqvmvm = (Cg_c[:, ig[:Ng_nosh]] @ csc_diags_numba(mu[-Ng_nosh:])
+                      @ ((-2) * csc_diags_numba(np.power(Inom, 2.0)) @ Cg_c[:, ig[:Ng_nosh]].T))
         else:
-            Hqpgpg = lil_matrix((Ng, Ng))
-            Hqqgqg = lil_matrix((Ng, Ng))
-            Hqvmvm = lil_matrix((N, N))
+            Hqpgpg = csc_zeros(Ng, Ng)
+            Hqqgqg = csc_zeros(Ng, Ng)
+            Hqvmvm = csc_zeros(N, N)
 
-        Hfvava = 2 * (Sfvava + Sfva.T @ muf_mat @ np.conj(Sfva)).real
-        Hfvmva = 2 * (Sfvmva + Sfvm.T @ muf_mat @ np.conj(Sfva)).real
-        Hfvavm = 2 * (Sfvavm + Sfva.T @ muf_mat @ np.conj(Sfvm)).real
-        Hfvmvm = 2 * (Sfvmvm + Sfvm.T @ muf_mat @ np.conj(Sfvm)).real
+        # old: Hfvava = 2 * (Sfvava + Sfva.T @ muf_mat @ np.conj(Sfva)).real
+        Hfvava = 2 * (Sfvava + Sfva.T @ muf_mat @ Sfva.conj()).real
+        Hfvmva = 2 * (Sfvmva + Sfvm.T @ muf_mat @ Sfva.conj()).real
+        Hfvavm = 2 * (Sfvavm + Sfva.T @ muf_mat @ Sfvm.conj()).real
+        Hfvmvm = 2 * (Sfvmvm + Sfvm.T @ muf_mat @ Sfvm.conj()).real
 
-        At = np.conj(Yt[mon_br_idx, :]).T @ Smut_mat @ Ct[mon_br_idx, :]
-        Bt = np.conj(Vmat) @ At @ Vmat
-        Dt = diags(At @ V) @ np.conj(Vmat)
-        Et = diags(At.T @ np.conj(V)) @ Vmat
+        # old: At = np.conj(Yt[mon_br_idx, :]).T @ Smut_mat @ Ct[mon_br_idx, :]
+        # old: Bt = np.conj(Vmat) @ At @ Vmat
+        # old: Dt = diags(At @ V) @ np.conj(Vmat)
+        # old: Et = diags(At.T @ np.conj(V)) @ Vmat
+        At = Yt_mon.conj().T @ Smut_mat @ Ct_mon
+        Bt = Vmat.conj() @ At @ Vmat
+        Dt = csc_diags_numba(At @ V) @ Vmat.conj()
+        Et = csc_diags_numba(At.T @ np.conj(V)) @ Vmat
         Ft = Bt + Bt.T
         Stvava = Ft - Dt - Et
         Stvmva = 1j * vm_inv @ (Bt - Bt.T - Dt + Et)
         Stvavm = Stvmva.T
         Stvmvm = vm_inv @ Ft @ vm_inv
 
-        Htvava = 2 * (Stvava + Stva.T @ mut_mat @ np.conj(Stva)).real
-        Htvmva = 2 * (Stvmva + Stvm.T @ mut_mat @ np.conj(Stva)).real
-        Htvavm = 2 * (Stvavm + Stva.T @ mut_mat @ np.conj(Stvm)).real
-        Htvmvm = 2 * (Stvmvm + Stvm.T @ mut_mat @ np.conj(Stvm)).real
+        Htvava = 2 * (Stvava + Stva.T @ mut_mat @ Stva.conj()).real
+        Htvmva = 2 * (Stvmva + Stvm.T @ mut_mat @ Stva.conj()).real
+        Htvavm = 2 * (Stvavm + Stva.T @ mut_mat @ Stvm.conj()).real
+        Htvmvm = 2 * (Stvmvm + Stvm.T @ mut_mat @ Stvm.conj()).real
 
         if ntapm + ntapt != 0:
 
-            Hftapmva = 2 * (dSfdmdva.T + Sftapm.T @ muf_mat @ np.conj(Sfva)).real
-            Hftapmvm = 2 * (dSfdmdvm.T + Sftapm.T @ muf_mat @ np.conj(Sfvm)).real
-            Hftaptva = 2 * (dSfdtdva.T + Sftapt.T @ muf_mat @ np.conj(Sfva)).real
-            Hftaptvm = 2 * (dSfdtdvm.T + Sftapt.T @ muf_mat @ np.conj(Sfvm)).real
-            Hftapmtapm = 2 * (dSfdmdm.T + Sftapm.T @ muf_mat @ np.conj(Sftapm)).real
-            Hftapttapt = 2 * (dSfdtdt.T + Sftapt.T @ muf_mat @ np.conj(Sftapt)).real
-            Hftapmtapt = 2 * (dSfdmdt.T + Sftapm.T @ muf_mat @ np.conj(Sftapt)).real
+            Hftapmva = 2 * (dSfdmdva.T + Sftapm.T @ muf_mat @ Sfva.conj()).real
+            Hftapmvm = 2 * (dSfdmdvm.T + Sftapm.T @ muf_mat @ Sfvm.conj()).real
+            Hftaptva = 2 * (dSfdtdva.T + Sftapt.T @ muf_mat @ Sfva.conj()).real
+            Hftaptvm = 2 * (dSfdtdvm.T + Sftapt.T @ muf_mat @ Sfvm.conj()).real
+            Hftapmtapm = 2 * (dSfdmdm.T + Sftapm.T @ muf_mat @ Sftapm.conj()).real
+            Hftapttapt = 2 * (dSfdtdt.T + Sftapt.T @ muf_mat @ Sftapt.conj()).real
+            Hftapmtapt = 2 * (dSfdmdt.T + Sftapm.T @ muf_mat @ Sftapt.conj()).real
 
-            Httapmva = 2 * (dStdmdva.T + Sttapm.T @ mut_mat @ np.conj(Stva)).real
-            Httapmvm = 2 * (dStdmdvm.T + Sttapm.T @ mut_mat @ np.conj(Stvm)).real
-            Httaptva = 2 * (dStdtdva.T + Sttapt.T @ mut_mat @ np.conj(Stva)).real
-            Httaptvm = 2 * (dStdtdvm.T + Sttapt.T @ mut_mat @ np.conj(Stvm)).real
-            Httapmtapm = 2 * (dStdmdm.T + Sttapm.T @ mut_mat @ np.conj(Sttapm)).real
-            Httapttapt = 2 * (dStdtdt.T + Sttapt.T @ mut_mat @ np.conj(Sttapt)).real
-            Httapmtapt = 2 * (dStdmdt.T + Sttapm.T @ mut_mat @ np.conj(Sttapt)).real
+            Httapmva = 2 * (dStdmdva.T + Sttapm.T @ mut_mat @ Stva.conj()).real
+            Httapmvm = 2 * (dStdmdvm.T + Sttapm.T @ mut_mat @ Stvm.conj()).real
+            Httaptva = 2 * (dStdtdva.T + Sttapt.T @ mut_mat @ Stva.conj()).real
+            Httaptvm = 2 * (dStdtdvm.T + Sttapt.T @ mut_mat @ Stvm.conj()).real
+            Httapmtapm = 2 * (dStdmdm.T + Sttapm.T @ mut_mat @ Sttapm.conj()).real
+            Httapttapt = 2 * (dStdtdt.T + Sttapt.T @ mut_mat @ Sttapt.conj()).real
+            Httapmtapt = 2 * (dStdmdt.T + Sttapm.T @ mut_mat @ Sttapt.conj()).real
 
-            H1 = sp.hstack([Hfvava + Htvava,
-                            Hfvavm + Htvavm,
-                            lil_matrix((N, 2 * Ng + nsl + nslcap)),
-                            Hftapmva.T + Httapmva.T,
-                            Hftaptva.T + Httaptva.T,
-                            lil_matrix((N, ndc))])
+            H1 = csc_hstack_numba([Hfvava + Htvava,
+                                   Hfvavm + Htvavm,
+                                   csc_zeros(N, 2 * Ng + nsl + nslcap),
+                                   Hftapmva.T + Httapmva.T,
+                                   Hftaptva.T + Httaptva.T,
+                                   csc_zeros(N, ndc)])
 
-            H2 = sp.hstack([Hfvmva + Htvmva,
-                            Hfvmvm + Htvmvm + Hqvmvm,
-                            lil_matrix((N, 2 * Ng + nsl + nslcap)),
-                            Hftapmvm.T + Httapmvm.T,
-                            Hftaptvm.T + Httaptvm.T,
-                            lil_matrix((N, ndc))])
+            H2 = csc_hstack_numba([Hfvmva + Htvmva,
+                                   Hfvmvm + Htvmvm + Hqvmvm,
+                                   csc_zeros(N, 2 * Ng + nsl + nslcap),
+                                   Hftapmvm.T + Httapmvm.T,
+                                   Hftaptvm.T + Httaptvm.T,
+                                   csc_zeros(N, ndc)])
 
-            H3 = sp.hstack([lil_matrix((Ng, 2 * N)), Hqpgpg, lil_matrix((Ng, Ng + nsl + nslcap + ntapm + ntapt + ndc))])
+            H3 = csc_hstack_numba([csc_zeros(Ng, 2 * N), Hqpgpg, csc_zeros(Ng, Ng + nsl + nslcap + ntapm + ntapt + ndc)])
 
-            H4 = sp.hstack([lil_matrix((Ng, 2 * N + Ng)), Hqqgqg, lil_matrix((Ng, nsl + nslcap + ntapm + ntapt + ndc))])
+            H4 = csc_hstack_numba([csc_zeros(Ng, 2 * N + Ng), Hqqgqg, csc_zeros(Ng, nsl + nslcap + ntapm + ntapt + ndc)])
 
-            H5 = sp.hstack([Hftapmva + Httapmva, Hftapmvm + Httapmvm, lil_matrix((ntapm, 2 * Ng + nsl + nslcap)),
-                            Hftapmtapm + Httapmtapm, Hftapmtapt + Httapmtapt, lil_matrix((ntapm, ndc))])
+            H5 = csc_hstack_numba([Hftapmva + Httapmva, Hftapmvm + Httapmvm, csc_zeros(ntapm, 2 * Ng + nsl + nslcap),
+                                   Hftapmtapm + Httapmtapm, Hftapmtapt + Httapmtapt, csc_zeros(ntapm, ndc)])
 
-            H6 = sp.hstack([Hftaptva + Httaptva,
-                            Hftaptvm + Httaptvm,
-                            lil_matrix((ntapt, 2 * Ng + nsl + nslcap)),
-                            Hftapmtapt.T + Httapmtapt.T,
-                            Hftapttapt + Httapttapt,
-                            lil_matrix((ntapt, ndc))])
+            H6 = csc_hstack_numba([Hftaptva + Httaptva,
+                                   Hftaptvm + Httaptvm,
+                                   csc_zeros(ntapt, 2 * Ng + nsl + nslcap),
+                                   Hftapmtapt.T + Httapmtapt.T,
+                                   Hftapttapt + Httapttapt,
+                                   csc_zeros(ntapt, ndc)])
 
-            Hxx = sp.vstack([H1, H2, H3, H4, lil_matrix((nsl + nslcap, NV)), H5, H6, lil_matrix((ndc, NV))]).tocsc()
+            # old: Hxx = sp.vstack([H1, H2, H3, H4, lil_matrix((nsl + nslcap, NV)), H5, H6, lil_matrix((ndc, NV))]).tocsc()
+            Hxx = csc_vstack_numba([H1, H2, H3, H4, csc_zeros(nsl + nslcap, NV), H5, H6, csc_zeros(ndc, NV)])
 
         else:
-            H1 = sp.hstack([Hfvava + Htvava, Hfvavm + Htvavm, lil_matrix((N, 2 * Ng + nsl + nslcap + ndc))])
-            H2 = sp.hstack([Hfvmva + Htvmva, Hfvmvm + Htvmvm + Hqvmvm, lil_matrix((N, 2 * Ng + nsl + nslcap + ndc))])
-            H3 = sp.hstack([lil_matrix((Ng, 2 * N)), Hqpgpg, lil_matrix((Ng, Ng + nsl + nslcap + ndc))])
-            H4 = sp.hstack([lil_matrix((Ng, 2 * N + Ng)), Hqqgqg, lil_matrix((Ng, nsl + nslcap + ndc))])
+            H1 = csc_hstack_numba([Hfvava + Htvava, Hfvavm + Htvavm, csc_zeros(N, 2 * Ng + nsl + nslcap + ndc)])
+            H2 = csc_hstack_numba([Hfvmva + Htvmva, Hfvmvm + Htvmvm + Hqvmvm, csc_zeros(N, 2 * Ng + nsl + nslcap + ndc)])
+            H3 = csc_hstack_numba([csc_zeros(Ng, 2 * N), Hqpgpg, csc_zeros(Ng, Ng + nsl + nslcap + ndc)])
+            H4 = csc_hstack_numba([csc_zeros(Ng, 2 * N + Ng), Hqqgqg, csc_zeros(Ng, nsl + nslcap + ndc)])
 
-            Hxx = sp.vstack([H1, H2, H3, H4, lil_matrix((nsl + nslcap + ndc, NV))]).tocsc()
+            # old: Hxx = sp.vstack([H1, H2, H3, H4, lil_matrix((nsl + nslcap + ndc, NV))]).tocsc()
+            Hxx = csc_vstack_numba([H1, H2, H3, H4, csc_zeros(nsl + nslcap + ndc, NV)])
 
         te_hxx = timeit.default_timer()
     else:
         # Return empty structures
-        fxx = csc((NV, NV))
-        Gxx = csc((NV, NV))
-        Hxx = csc((NV, NV))
+        fxx = csc_zeros(NV, NV)
+        Gxx = csc_zeros(NV, NV)
+        Hxx = csc_zeros(NV, NV)
         ts_fxx = 0
         te_fxx = 0
         ts_gxx = 0

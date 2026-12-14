@@ -16,7 +16,7 @@ import pandas as pd
 # from pypowsybl.network import Network
 from VeraGridEngine.basic_structures import Logger
 
-from VeraGridEngine.IO.others.helper_pow2pp import create_switches, catch_exceptions, set_index_as_column, \
+from tests.FileFormats.PandaPower.helper_pow2pp import create_switches, catch_exceptions, set_index_as_column, \
     find_voltage_levels, drop_irrelevant_columns
 from VeraGridEngine.Utils.Symbolic import log
 

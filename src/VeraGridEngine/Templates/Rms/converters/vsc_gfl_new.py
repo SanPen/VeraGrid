@@ -6,7 +6,7 @@
 import numpy as np
 import math
 
-from VeraGridEngine.Templates.template_catalogue import TemplateDefinition, TemplateProp
+from VeraGridEngine.Templates.template_types import TemplateDefinition, TemplateProp
 from VeraGridEngine.enumerations import DeviceType, VarPowerFlowReferenceType, ParamPowerFlowReferenceType
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Utils.Symbolic.block import (Block, Var)
@@ -252,7 +252,7 @@ def pll_transform(vfactory: VarFactory, v_abc, multilinear:bool = False, name:st
     Kp_pll = vfactory.add_const(0.001)      # proportional gain
     Ki_pll = vfactory.add_const(0.1)      # integral gain
 
-    park_block, v_dq, aux_vars = park_transform_block(vfactory, v_abc, theta, multilinear=multilinear, name = name) 
+    park_block, v_dq, aux_vars = park_transform_block(vfactory, v_abc, theta, multilinear=multilinear, name = name)
     v_d, v_q = v_dq
     res_block = Block()
 
@@ -277,8 +277,8 @@ def pll_transform(vfactory: VarFactory, v_abc, multilinear:bool = False, name:st
     return res_block, v_dq, omega, theta, aux_vars
 
 
-def build_gfl_converter_model(vfactory: VarFactory, inputs, 
-                              control1: ConverterControlType = ConverterControlType.Pac, 
+def build_gfl_converter_model(vfactory: VarFactory, inputs,
+                              control1: ConverterControlType = ConverterControlType.Pac,
                               control2: ConverterControlType = ConverterControlType.Qac,
                               multilinear:bool = False):
     """
@@ -297,8 +297,8 @@ def build_gfl_converter_model(vfactory: VarFactory, inputs,
         P, Q: Active and reactive power measurements
     """
     # to connect variables put the same shared_reference and then we can remove outputs
-    Vm     = inputs[0]  
-    Va     = inputs[1]  
+    Vm     = inputs[0]
+    Va     = inputs[1]
     v_dc   = inputs[2]  # DC voltage for DC voltage control mode
     Pt_vsc = inputs[3]  # DC voltage for DC voltage control mode
     Qt_vsc = inputs[4]  # DC voltage for DC voltage control mode
@@ -307,7 +307,7 @@ def build_gfl_converter_model(vfactory: VarFactory, inputs,
     algebraic_vars = []
     gfl_block = Block()
     control_blocks = []
-    
+
     # ==============================
     # Inputs and variables
     # ==============================
@@ -330,25 +330,25 @@ def build_gfl_converter_model(vfactory: VarFactory, inputs,
     Ki_vdc = vfactory.add_var('Ki_vdc')     # integral gain for DC voltage control
     Kp_vac = vfactory.add_var('Kp_vac')     # proportional gain for AC voltage control
     Ki_vac = vfactory.add_var('Ki_vac')     # integral gain for AC voltage control
-    R = vfactory.add_var('R') 
-    L = vfactory.add_var('L') 
+    R = vfactory.add_var('R')
+    L = vfactory.add_var('L')
 
     # VARS
     i_d = vfactory.add_var('i_d')
     i_q = vfactory.add_var('i_q')
     i_d_ref = vfactory.add_var('i_d_ref')
     i_q_ref = vfactory.add_var('i_q_ref')
-    
-    # POWER LOOP 
+
+    # POWER LOOP
     P = vfactory.add_var('P')
-    Q = vfactory.add_var('Q') 
-    P_ref = vfactory.add_var('P_ref') 
-    Q_ref = vfactory.add_var('Q_ref') 
-    
+    Q = vfactory.add_var('Q')
+    P_ref = vfactory.add_var('P_ref')
+    Q_ref = vfactory.add_var('Q_ref')
+
     # Voltage references for control modes
     Vdc_ref = vfactory.add_var('Vdc_ref')
     Vm_ac_ref = vfactory.add_var('Vm_ac_ref')
-    
+
     v_d_c = vfactory.add_var('v_d_c')
     v_q_c = vfactory.add_var('v_q_c')
 
@@ -377,7 +377,7 @@ def build_gfl_converter_model(vfactory: VarFactory, inputs,
     # CONTROL 1: Active Power Axis (i_q_ref)
     # ==============================
     # Control1 maps to i_q_ref (q-axis current controls active power)
-    
+
     if control1 == ConverterControlType.Pac:
         # Active power control at AC side
         control_block_1, _ = tf_to_block(vfactory,
@@ -388,7 +388,7 @@ def build_gfl_converter_model(vfactory: VarFactory, inputs,
             name='Pac_ctrl'
         )
         control_blocks.append(control_block_1)
-        
+
     elif control1 == ConverterControlType.Pdc:
         # Active power control at DC side (Pdc ~ Pac in steady state)
         # For simplicity, we control Pac which is approximately Pdc
@@ -400,7 +400,7 @@ def build_gfl_converter_model(vfactory: VarFactory, inputs,
             name='Pdc_ctrl'
         )
         control_blocks.append(control_block_1)
-        
+
     elif control1 == ConverterControlType.Vm_dc:
         # DC voltage control - regulates v_dc to Vdc_ref
         # With current sign convention, more negative i_q_ref increases
@@ -421,7 +421,7 @@ def build_gfl_converter_model(vfactory: VarFactory, inputs,
     # CONTROL 2: Reactive Power Axis (i_d_ref)
     # ==============================
     # Control2 maps to i_d_ref (d-axis current controls reactive power)
-    
+
     if control2 == ConverterControlType.Qac:
         # Reactive power control
         control_block_2, _ = tf_to_block(vfactory,
@@ -432,7 +432,7 @@ def build_gfl_converter_model(vfactory: VarFactory, inputs,
             name='Qac_ctrl'
         )
         control_blocks.append(control_block_2)
-        
+
     elif control2 == ConverterControlType.Vm_ac:
         # AC voltage magnitude control
         # Use v_q_g as the measured voltage magnitude in dq frame (vd ~ 0)
@@ -454,7 +454,7 @@ def build_gfl_converter_model(vfactory: VarFactory, inputs,
     I_max = vfactory.add_const(1.2)
     operation = 'normal'
     if operation == 'normal':
-        id_max = sym.sqrt(sym.max(I_max**2 - sym.max(i_q, i_q_ref)**2, vfactory.add_const(1e-5)))     
+        id_max = sym.sqrt(sym.max(I_max**2 - sym.max(i_q, i_q_ref)**2, vfactory.add_const(1e-5)))
         i_d_ref_sat = sym.hard_sat(i_d_ref, -id_max, id_max)
         i_q_ref_sat = sym.hard_sat(i_q_ref, -I_max, I_max)
 
@@ -613,12 +613,12 @@ def VscGflBuild(vfactory: VarFactory, name: str = "",
     """
     VSC GFL (Grid Following) model
     with from side the DC bus and to side the AC bus
-    
+
     Args:
         name: Model name
         control1: First control mode (Pac, Pdc, or Vm_dc)
         control2: Second control mode (Qac or Vm_ac)
-    
+
     Supported control combinations:
         - Pac + Qac: Active and reactive power control
         - Pac + Vm_ac: Active power and AC voltage control
@@ -647,7 +647,7 @@ def VscGflBuild(vfactory: VarFactory, name: str = "",
     a0 = vfactory.add_var('a0')
     a1 = vfactory.add_var('a1')
     a2 = vfactory.add_var('a2')
-    
+
     # Build the converter model with specified control modes
     gfl_block, i_d, i_q, P, Q, internals = build_gfl_converter_model(
         vfactory = vfactory,
@@ -662,7 +662,7 @@ def VscGflBuild(vfactory: VarFactory, name: str = "",
         gt: vfactory.add_const(0.1),
     }
     parameters = {a0: vfactory.add_const(0.0), a1: vfactory.add_const(0.0), a2: vfactory.add_const(0.0)}
-    
+
     Im = sym.sqrt(i_d**2 + i_q**2 + vfactory.add_const(1e-11))
     P_conv = internals["v_q_c"] * i_q + internals["v_d_c"] * i_d
     vsc_block = Block(

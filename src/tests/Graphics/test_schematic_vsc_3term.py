@@ -14,12 +14,13 @@ from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.vsc_graphics_3term import Vs
 from VeraGrid.Gui.Diagrams.SchematicWidget.Substation.bus_graphics import BusGraphicItem
 from VeraGridEngine.Devices.Branches.vsc import VSC
 from VeraGridEngine.Devices.Diagrams.schematic_diagram import SchematicDiagram
+from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Devices.Substation.bus import Bus
 from VeraGridEngine.enumerations import SchematicAutoRouteStyle
 
 
 class _EditorStub:
-    __slots__ = ("diagram_updates", "diagram", "_is_loading_diagram", "_is_batch_refreshing_branches")
+    __slots__ = ("circuit", "diagram_updates", "diagram", "_is_loading_diagram", "_is_batch_refreshing_branches")
 
     def __init__(self) -> None:
         """
@@ -28,6 +29,7 @@ class _EditorStub:
         :return: ``None``.
         """
         self.diagram_updates: list[dict[str, Any]] = list()
+        self.circuit: MultiCircuit = MultiCircuit()
         self.diagram: SchematicDiagram = SchematicDiagram(name="vsc-3term-test")
         self._is_loading_diagram: bool = False
         self._is_batch_refreshing_branches: bool = False
@@ -234,10 +236,10 @@ def test_vsc_3term_context_menu_adds_rotate_entry_with_rotate_icon(override_attr
         :param checkeable: Unused check flag.
         :param checked_value: Unused check value.
         :param font_size: Unused font size.
-        :return: ``None``.
+        :return: Created menu action.
         """
         menu_entries.append((text, icon_path))
-        return None
+        return menu.addAction(text)
 
     def _fake_exec(menu: QtWidgets.QMenu, position: QPointF) -> None:
         """
@@ -254,7 +256,7 @@ def test_vsc_3term_context_menu_adds_rotate_entry_with_rotate_icon(override_attr
 
     graphic.contextMenuEvent(_ContextMenuEventStub())
 
-    assert ("Rotate 90", ":/Icons/icons/rotate.svg") in menu_entries
+    assert ("Rotate 90", ":/Icons/icons/rotate.png") in menu_entries
 
 
 def test_vsc_3term_redraw_preserves_saved_rotation() -> None:

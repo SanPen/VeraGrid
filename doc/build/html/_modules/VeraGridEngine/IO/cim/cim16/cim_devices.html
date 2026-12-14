@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.cim.cim16.cim_devices &mdash; VeraGrid 6.0.20 documentation</title>
+  <title>VeraGridEngine.IO.cim.cim16.cim_devices &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=f001e538"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -44,9 +44,11 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/small_signal_stability.html">🔍 Small-Signal stability analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -54,11 +56,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -67,12 +74,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -106,7 +114,7 @@
 <span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Tuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Any</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.cim.cim16.cim_enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">cgmesProfile</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.base.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnitSymbol</span><span class="p">,</span> <span class="n">UnitMultiplier</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.cim.cim16.cim_enums</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cim_enums</span>
@@ -153,9 +161,43 @@
 
 
 
+<div class="viewcode-block" id="resolve_terminal_bus_node">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.resolve_terminal_bus_node">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_terminal_bus_node</span><span class="p">(</span><span class="n">term</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Resolve the best bus-like topology object attached to a terminal.</span>
+
+<span class="sd">    OpenDSS CIM exports commonly provide ``Terminal.ConnectivityNode`` without</span>
+<span class="sd">    also populating ``Terminal.TopologicalNode``. Prefer the topological node</span>
+<span class="sd">    when available, otherwise fall back to the connectivity node itself.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">term</span><span class="o">.</span><span class="n">TopologicalNode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">term</span><span class="o">.</span><span class="n">TopologicalNode</span>
+
+    <span class="k">if</span> <span class="n">term</span><span class="o">.</span><span class="n">ConnectivityNode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">term</span><span class="o">.</span><span class="n">ConnectivityNode</span><span class="o">.</span><span class="n">TopologicalNode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">term</span><span class="o">.</span><span class="n">ConnectivityNode</span><span class="o">.</span><span class="n">TopologicalNode</span>
+        <span class="k">return</span> <span class="n">term</span><span class="o">.</span><span class="n">ConnectivityNode</span>
+
+    <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
 <div class="viewcode-block" id="CimProperty">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CimProperty">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CimProperty</span><span class="p">:</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;property_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;class_type&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;multiplier&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;unit&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;description&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;max_chars&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;mandatory&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;comment&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;out_of_the_standard&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
                  <span class="n">class_type</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
@@ -236,6 +278,25 @@
 <div class="viewcode-block" id="IdentifiedObject">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IdentifiedObject</span><span class="p">:</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;tpe&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;rdfid&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;uuid&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;class_replacements&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;resources&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;possibleProfileList&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;parsed_properties&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;references_to_me&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;missing_references&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;shortName&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;description&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;energyIdentCodeEic&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;aggregate&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;standard_document&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;declared_properties&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">,</span> <span class="n">resources</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">class_replacements</span><span class="o">=</span><span class="nb">dict</span><span class="p">()):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
@@ -324,8 +385,10 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">rdfid</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="c1"># alternatively, return hash(repr(self))</span>
-        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">uuid</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>  <span class="c1"># hex string to int</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">uuid</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">hash</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">uuid</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__lt__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="fm">__hash__</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">other</span><span class="o">.</span><span class="fm">__hash__</span><span class="p">()</span>
@@ -515,7 +578,7 @@
 
 <div class="viewcode-block" id="IdentifiedObject.get_dict">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.get_dict">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">any</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get dictionary with the data</span>
 <span class="sd">        :return: Dictionary</span>
@@ -534,7 +597,7 @@
 <span class="sd">        Get the list of properties of this object</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">res</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
-        <span class="k">for</span> <span class="n">prop_name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">prop_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">declared_properties</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
             <span class="n">obj</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop_name</span><span class="p">)</span>
             <span class="n">T</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">T</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="nb">list</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]:</span>
@@ -572,7 +635,11 @@
                 <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">rdfid</span> <span class="ow">in</span> <span class="n">visited</span><span class="p">:</span>
                     <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="n">visited</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="n">value</span><span class="o">.</span><span class="n">detect_circular_references</span><span class="p">(</span><span class="n">visited_ids</span><span class="o">=</span><span class="n">visited</span><span class="p">)</span>
+                    <span class="n">found</span><span class="p">,</span> <span class="n">visited</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">detect_circular_references</span><span class="p">(</span><span class="n">visited_ids</span><span class="o">=</span><span class="n">visited</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">found</span><span class="p">:</span>
+                        <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="n">visited</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">pass</span>
 
@@ -584,6 +651,8 @@
 <div class="viewcode-block" id="MonoPole">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.MonoPole">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MonoPole</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -599,7 +668,7 @@
             <span class="n">terminals</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">references_to_me</span><span class="p">[</span><span class="s1">&#39;Terminal&#39;</span><span class="p">])</span>
 
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">terminals</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-                <span class="n">n1</span> <span class="o">=</span> <span class="n">terminals</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">TopologicalNode</span>
+                <span class="n">n1</span> <span class="o">=</span> <span class="n">resolve_terminal_bus_node</span><span class="p">(</span><span class="n">terminals</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
                 <span class="k">return</span> <span class="n">n1</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">return</span> <span class="kc">None</span>
@@ -643,6 +712,8 @@
 <div class="viewcode-block" id="DiPole">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.DiPole">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DiPole</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -658,8 +729,8 @@
             <span class="n">terminals</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">references_to_me</span><span class="p">[</span><span class="s1">&#39;Terminal&#39;</span><span class="p">])</span>
 
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">terminals</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
-                <span class="n">n1</span> <span class="o">=</span> <span class="n">terminals</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">TopologicalNode</span>
-                <span class="n">n2</span> <span class="o">=</span> <span class="n">terminals</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">TopologicalNode</span>
+                <span class="n">n1</span> <span class="o">=</span> <span class="n">resolve_terminal_bus_node</span><span class="p">(</span><span class="n">terminals</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                <span class="n">n2</span> <span class="o">=</span> <span class="n">resolve_terminal_bus_node</span><span class="p">(</span><span class="n">terminals</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
                 <span class="k">return</span> <span class="n">n1</span><span class="p">,</span> <span class="n">n2</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
@@ -692,8 +763,8 @@
             <span class="n">terminals</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">references_to_me</span><span class="p">[</span><span class="s1">&#39;Terminal&#39;</span><span class="p">])</span>
 
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">terminals</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
-                <span class="n">n1</span> <span class="o">=</span> <span class="n">terminals</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">TopologicalNode</span>
-                <span class="n">n2</span> <span class="o">=</span> <span class="n">terminals</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">TopologicalNode</span>
+                <span class="n">n1</span> <span class="o">=</span> <span class="n">resolve_terminal_bus_node</span><span class="p">(</span><span class="n">terminals</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                <span class="n">n2</span> <span class="o">=</span> <span class="n">resolve_terminal_bus_node</span><span class="p">(</span><span class="n">terminals</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
                 <span class="k">return</span> <span class="n">n1</span><span class="p">,</span> <span class="n">n2</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
@@ -707,6 +778,8 @@
 <div class="viewcode-block" id="BaseVoltage">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.BaseVoltage">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BaseVoltage</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;nominalVoltage&quot;</span><span class="p">,)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -732,6 +805,8 @@
 <div class="viewcode-block" id="EquipmentContainer">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquipmentContainer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">EquipmentContainer</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span></div>
@@ -741,6 +816,8 @@
 <div class="viewcode-block" id="PowerSystemResource">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.PowerSystemResource">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PowerSystemResource</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span></div>
@@ -754,6 +831,11 @@
 <div class="viewcode-block" id="Equipment">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.Equipment">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Equipment</span><span class="p">(</span><span class="n">PowerSystemResource</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;EquipmentContainer&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;OperationalLimitSet&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">PowerSystemResource</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -792,6 +874,11 @@
 <div class="viewcode-block" id="ConductingEquipment">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConductingEquipment">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ConductingEquipment</span><span class="p">(</span><span class="n">Equipment</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;BaseVoltage&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Terminals&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">Equipment</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -818,6 +905,8 @@
 <div class="viewcode-block" id="BusNameMarker">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.BusNameMarker">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BusNameMarker</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;priority&quot;</span><span class="p">,)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -844,6 +933,13 @@
 <div class="viewcode-block" id="ACDCTerminal">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACDCTerminal">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ACDCTerminal</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;connected&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BusNameMarker&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;sequenceNumber&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;OperationalLimitSet&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -894,6 +990,13 @@
 <div class="viewcode-block" id="Terminal">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.Terminal">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Terminal</span><span class="p">(</span><span class="n">ACDCTerminal</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;phases&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;TopologicalNode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ConnectivityNode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ConductingEquipment&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">ACDCTerminal</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -1010,6 +1113,8 @@
 <div class="viewcode-block" id="ConnectivityNodeContainer">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConnectivityNodeContainer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ConnectivityNodeContainer</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -1035,6 +1140,18 @@
 <span class="sd">    or in another instance of Line. Consequently there can be instances of Line that contain</span>
 <span class="sd">    only ConnectivityNodes, but no ACLineSegments.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;boundaryPoint&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fromEndIsoCode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fromEndName&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fromEndNameTso&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;toEndIsoCode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;toEndName&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;toEndNameTso&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;TopologicalNode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ConnectivityNodeContainer&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -1220,13 +1337,42 @@
                                <span class="n">class_type</span><span class="o">=</span><span class="n">ConnectivityNodeContainer</span><span class="p">,</span>
                                <span class="n">multiplier</span><span class="o">=</span><span class="n">UnitMultiplier</span><span class="o">.</span><span class="n">none</span><span class="p">,</span>
                                <span class="n">unit</span><span class="o">=</span><span class="n">UnitSymbol</span><span class="o">.</span><span class="n">none</span><span class="p">,</span>
-                               <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Container of this connectivity node&quot;</span><span class="p">)</span></div>
+                               <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Container of this connectivity node&quot;</span><span class="p">)</span>
+
+<div class="viewcode-block" id="ConnectivityNode.get_voltage">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConnectivityNode.get_voltage">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_voltage</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">TopologicalNode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">TopologicalNode</span><span class="o">.</span><span class="n">get_voltage</span><span class="p">()</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="ConnectivityNode.get_bus">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConnectivityNode.get_bus">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_bus</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">TopologicalNode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">TopologicalNode</span><span class="o">.</span><span class="n">get_bus</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+</div>
 
 
 
 <div class="viewcode-block" id="TopologicalNode">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TopologicalNode">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TopologicalNode</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;boundaryPoint&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fromEndIsoCode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fromEndName&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fromEndNameTso&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;toEndIsoCode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;toEndName&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;toEndNameTso&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ResourceOwner&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BaseVoltage&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ConnectivityNodeContainer&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -1437,9 +1583,10 @@
             <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">:</span>
                 <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">term</span><span class="o">.</span><span class="n">ConductingEquipment</span><span class="p">,</span> <span class="n">BusbarSection</span><span class="p">):</span>
                     <span class="k">return</span> <span class="n">term</span><span class="o">.</span><span class="n">ConductingEquipment</span>
-
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
-            <span class="k">return</span> <span class="kc">None</span></div>
+            <span class="k">pass</span>
+
+        <span class="k">return</span> <span class="bp">self</span></div>
 </div>
 
 
@@ -1447,6 +1594,12 @@
 <div class="viewcode-block" id="BusbarSection">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.BusbarSection">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BusbarSection</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;ipMax&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EquipmentContainer&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BaseVoltage&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -1491,7 +1644,7 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">terms</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">references_to_me</span><span class="p">[</span><span class="s1">&#39;Terminal&#39;</span><span class="p">]</span>
-            <span class="k">return</span> <span class="p">[</span><span class="n">term</span><span class="o">.</span><span class="n">TopologicalNode</span> <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">]</span>
+            <span class="k">return</span> <span class="p">[</span><span class="n">node</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="p">(</span><span class="n">resolve_terminal_bus_node</span><span class="p">(</span><span class="n">term</span><span class="p">)</span> <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">)</span> <span class="k">if</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
             <span class="k">return</span> <span class="nb">list</span><span class="p">()</span></div>
 
@@ -1506,7 +1659,7 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="n">terms</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">references_to_me</span><span class="p">[</span><span class="s1">&#39;Terminal&#39;</span><span class="p">]</span>
             <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">term</span><span class="o">.</span><span class="n">TopologicalNode</span>
+                <span class="k">return</span> <span class="n">resolve_terminal_bus_node</span><span class="p">(</span><span class="n">term</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
             <span class="k">return</span> <span class="nb">list</span><span class="p">()</span></div>
 </div>
@@ -1516,6 +1669,8 @@
 <div class="viewcode-block" id="Substation">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.Substation">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Substation</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;Region&quot;</span><span class="p">,)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -1540,6 +1695,11 @@
 <div class="viewcode-block" id="OperationalLimitSet">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.OperationalLimitSet">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">OperationalLimitSet</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;Terminal&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Equipment&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -1571,6 +1731,12 @@
 <div class="viewcode-block" id="OperationalLimitType">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.OperationalLimitType">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">OperationalLimitType</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;limitType&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;direction&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;acceptableDuration&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -1618,6 +1784,8 @@
 <div class="viewcode-block" id="GeographicalRegion">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeographicalRegion">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GeographicalRegion</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -1631,6 +1799,8 @@
 <div class="viewcode-block" id="SubGeographicalRegion">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SubGeographicalRegion">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SubGeographicalRegion</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;Region&quot;</span><span class="p">,)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -1656,6 +1826,13 @@
 <div class="viewcode-block" id="VoltageLevel">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.VoltageLevel">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">VoltageLevel</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;highVoltageLimit&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;lowVoltageLimit&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Substation&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BaseVoltage&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -1705,6 +1882,12 @@
 <div class="viewcode-block" id="VoltageLimit">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.VoltageLimit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">VoltageLimit</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;value&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;OperationalLimitSet&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;OperationalLimitType&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -1742,6 +1925,12 @@
 <div class="viewcode-block" id="CurrentLimit">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CurrentLimit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CurrentLimit</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;value&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;OperationalLimitSet&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;OperationalLimitType&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -1777,6 +1966,8 @@
 <div class="viewcode-block" id="EquivalentNetwork">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentNetwork">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">EquivalentNetwork</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -1790,6 +1981,8 @@
 <div class="viewcode-block" id="EnergyArea">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyArea">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">EnergyArea</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -1803,6 +1996,13 @@
 <div class="viewcode-block" id="ControlArea">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ControlArea">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ControlArea</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;type&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;netInterchange&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pTolerance&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EnergyArea&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -1861,6 +2061,8 @@
 <div class="viewcode-block" id="EquivalentEquipment">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentEquipment">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">EquivalentEquipment</span><span class="p">(</span><span class="n">ConductingEquipment</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">ConductingEquipment</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span></div>
@@ -1869,9 +2071,56 @@
         <span class="c1"># self.EquivalentNetwork = EquivalentNetwork</span>
 
 
+<div class="viewcode-block" id="EnergySource">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergySource">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EnergySource</span><span class="p">(</span><span class="n">MonoPole</span><span class="p">,</span> <span class="n">ConductingEquipment</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;nominalVoltage&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;voltageMagnitude&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;voltageAngle&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;r&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;x&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;r0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;x0&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
+        <span class="n">MonoPole</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
+        <span class="n">ConductingEquipment</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">nominalVoltage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">voltageMagnitude</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">voltageAngle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">r</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">r0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span></div>
+
+
+
 <div class="viewcode-block" id="EquivalentInjection">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">EquivalentInjection</span><span class="p">(</span><span class="n">EquivalentEquipment</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;regulationStatus&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;regulationTarget&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;p&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;q&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maxP&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maxQ&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;minP&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;minQ&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;r&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;r0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;r2&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;x&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;x0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;x2&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;regulationCapability&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ReactiveCapabilityCurve&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">EquivalentEquipment</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -2054,6 +2303,13 @@
 <div class="viewcode-block" id="Switch">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.Switch">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Switch</span><span class="p">(</span><span class="n">DiPole</span><span class="p">,</span> <span class="n">ConductingEquipment</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;open&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;normalOpen&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ratedCurrent&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;retained&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">DiPole</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -2136,8 +2392,8 @@
             <span class="n">terminals</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">references_to_me</span><span class="p">[</span><span class="s1">&#39;Terminal&#39;</span><span class="p">])</span>
 
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">terminals</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
-                <span class="n">n1</span> <span class="o">=</span> <span class="n">terminals</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">TopologicalNode</span>
-                <span class="n">n2</span> <span class="o">=</span> <span class="n">terminals</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">TopologicalNode</span>
+                <span class="n">n1</span> <span class="o">=</span> <span class="n">resolve_terminal_bus_node</span><span class="p">(</span><span class="n">terminals</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                <span class="n">n2</span> <span class="o">=</span> <span class="n">resolve_terminal_bus_node</span><span class="p">(</span><span class="n">terminals</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
                 <span class="k">return</span> <span class="n">n1</span><span class="p">,</span> <span class="n">n2</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
@@ -2151,6 +2407,8 @@
 <div class="viewcode-block" id="Breaker">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.Breaker">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Breaker</span><span class="p">(</span><span class="n">Switch</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">Switch</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -2172,6 +2430,8 @@
 <div class="viewcode-block" id="LoadBreakSwitch">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LoadBreakSwitch">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LoadBreakSwitch</span><span class="p">(</span><span class="n">Switch</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">Switch</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span></div>
@@ -2181,6 +2441,8 @@
 <div class="viewcode-block" id="Line">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.Line">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Line</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;Region&quot;</span><span class="p">,)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -2202,6 +2464,20 @@
 <div class="viewcode-block" id="ACLineSegment">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACLineSegment">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ACLineSegment</span><span class="p">(</span><span class="n">DiPole</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;bch&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;gch&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;r&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;x&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;bch0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;gch0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;r0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;x0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;shortCircuitEndTemperature&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;length&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BaseVoltage&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">DiPole</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -2385,6 +2661,28 @@
 <div class="viewcode-block" id="PowerTransformerEnd">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.PowerTransformerEnd">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PowerTransformerEnd</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;b&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;g&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;r&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;x&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;b0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;g0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;r0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;x0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;rground&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;xground&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;grounded&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ratedS&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ratedU&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;endNumber&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;connectionKind&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;phaseAngleClock&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Terminal&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BaseVoltage&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;PowerTransformer&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -2629,6 +2927,15 @@
 <div class="viewcode-block" id="PowerTransformer">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.PowerTransformer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PowerTransformer</span><span class="p">(</span><span class="n">DiPole</span><span class="p">,</span> <span class="n">ConductingEquipment</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;beforeShCircuitHighestOperatingCurrent&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;beforeShCircuitHighestOperatingVoltage&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;beforeShortCircuitAnglePf&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;highSideMinOperatingU&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;isPartOfGeneratorUnit&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;operationalValuesConsidered&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">DiPole</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -2785,7 +3092,7 @@
 
 <span class="sd">        :return:</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">get_voltage</span><span class="p">(</span><span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_windings</span><span class="p">()]</span></div>
+        <span class="k">return</span> <span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">get_voltage</span><span class="p">()</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_windings</span><span class="p">()]</span></div>
 
 
 <div class="viewcode-block" id="PowerTransformer.get_rate">
@@ -2805,6 +3112,16 @@
 <div class="viewcode-block" id="EnergyConsumer">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyConsumer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">EnergyConsumer</span><span class="p">(</span><span class="n">MonoPole</span><span class="p">,</span> <span class="n">ConductingEquipment</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;pfixed&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pfixedPct&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;qfixed&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;qfixedPct&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;p&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;q&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;LoadResponse&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">MonoPole</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -2882,8 +3199,7 @@
                                <span class="n">class_type</span><span class="o">=</span><span class="n">LoadResponseCharacteristic</span><span class="p">,</span>
                                <span class="n">multiplier</span><span class="o">=</span><span class="n">UnitMultiplier</span><span class="o">.</span><span class="n">none</span><span class="p">,</span>
                                <span class="n">unit</span><span class="o">=</span><span class="n">UnitSymbol</span><span class="o">.</span><span class="n">none</span><span class="p">,</span>
-                               <span class="n">description</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span></div>
-
+                               <span class="n">description</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
 
         <span class="c1"># self.register_property(name=&#39;BaseVoltage&#39;,</span>
         <span class="c1">#                        class_type=BaseVoltage,</span>
@@ -2897,10 +3213,63 @@
         <span class="c1">#                        unit=UnitSymbol.none,</span>
         <span class="c1">#                        description=&quot;&quot;)</span>
 
+<div class="viewcode-block" id="EnergyConsumer.get_pq">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyConsumer.get_pq">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_pq</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">phases</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">references_to_me</span><span class="p">[</span><span class="s1">&#39;EnergyConsumerPhase&#39;</span><span class="p">])</span>
+        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+            <span class="n">phases</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">phases</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">phase</span><span class="o">.</span><span class="n">p</span> <span class="k">for</span> <span class="n">phase</span> <span class="ow">in</span> <span class="n">phases</span><span class="p">),</span> <span class="nb">sum</span><span class="p">(</span><span class="n">phase</span><span class="o">.</span><span class="n">q</span> <span class="k">for</span> <span class="n">phase</span> <span class="ow">in</span> <span class="n">phases</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span> <span class="o">!=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span> <span class="o">!=</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">pfixed</span> <span class="o">!=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">qfixed</span> <span class="o">!=</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pfixed</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">qfixed</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="EnergyConsumerPhase">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyConsumerPhase">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EnergyConsumerPhase</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;phase&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;p&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;q&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EnergyConsumer&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
+        <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">phase</span><span class="p">:</span> <span class="n">cim_enums</span><span class="o">.</span><span class="n">PhaseCode</span> <span class="o">=</span> <span class="n">cim_enums</span><span class="o">.</span><span class="n">PhaseCode</span><span class="o">.</span><span class="n">ABC</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">EnergyConsumer</span><span class="p">:</span> <span class="n">EnergyConsumer</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_property</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;phase&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="n">cim_enums</span><span class="o">.</span><span class="n">PhaseCode</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_property</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;p&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">multiplier</span><span class="o">=</span><span class="n">UnitMultiplier</span><span class="o">.</span><span class="n">M</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="n">UnitSymbol</span><span class="o">.</span><span class="n">W</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_property</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;q&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">multiplier</span><span class="o">=</span><span class="n">UnitMultiplier</span><span class="o">.</span><span class="n">M</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="n">UnitSymbol</span><span class="o">.</span><span class="n">VAr</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_property</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;EnergyConsumer&#39;</span><span class="p">,</span>
+                               <span class="n">class_type</span><span class="o">=</span><span class="n">EnergyConsumer</span><span class="p">,</span>
+                               <span class="n">multiplier</span><span class="o">=</span><span class="n">UnitMultiplier</span><span class="o">.</span><span class="n">none</span><span class="p">,</span>
+                               <span class="n">unit</span><span class="o">=</span><span class="n">UnitSymbol</span><span class="o">.</span><span class="n">none</span><span class="p">,</span>
+                               <span class="n">description</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span></div>
+
+
 
 <div class="viewcode-block" id="ConformLoad">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConformLoad">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ConformLoad</span><span class="p">(</span><span class="n">EnergyConsumer</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;LoadGroup&quot;</span><span class="p">,)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">EnergyConsumer</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -2920,7 +3289,7 @@
 <div class="viewcode-block" id="ConformLoad.get_pq">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConformLoad.get_pq">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_pq</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span></div>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_pq</span><span class="p">()</span></div>
 </div>
 
 
@@ -2928,6 +3297,8 @@
 <div class="viewcode-block" id="ConformLoadGroup">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConformLoadGroup">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ConformLoadGroup</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;SubLoadArea&quot;</span><span class="p">,)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -2950,6 +3321,8 @@
 <div class="viewcode-block" id="SubLoadArea">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SubLoadArea">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SubLoadArea</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;LoadArea&quot;</span><span class="p">,)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -2972,6 +3345,8 @@
 <div class="viewcode-block" id="LoadArea">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LoadArea">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LoadArea</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span></div>
@@ -2981,6 +3356,8 @@
 <div class="viewcode-block" id="NonConformLoad">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.NonConformLoad">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">NonConformLoad</span><span class="p">(</span><span class="n">EnergyConsumer</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;LoadGroup&quot;</span><span class="p">,)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">EnergyConsumer</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -3000,7 +3377,7 @@
 <div class="viewcode-block" id="NonConformLoad.get_pq">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.NonConformLoad.get_pq">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_pq</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span></div>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_pq</span><span class="p">()</span></div>
 </div>
 
 
@@ -3008,6 +3385,8 @@
 <div class="viewcode-block" id="NonConformLoadGroup">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.NonConformLoadGroup">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">NonConformLoadGroup</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;SubLoadArea&quot;</span><span class="p">,)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -3030,6 +3409,8 @@
 <div class="viewcode-block" id="LoadGroup">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LoadGroup">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LoadGroup</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span></div>
@@ -3039,6 +3420,20 @@
 <div class="viewcode-block" id="LoadResponseCharacteristic">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LoadResponseCharacteristic">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LoadResponseCharacteristic</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;exponentModel&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pVoltageExponent&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;qVoltageExponent&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pFrequencyExponent&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;qFrequencyExponent&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pConstantCurrent&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pConstantImpedance&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pConstantPower&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;qConstantCurrent&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;qConstantImpedance&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;qConstantPower&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -3243,6 +3638,16 @@
 <div class="viewcode-block" id="RegulatingControl">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.RegulatingControl">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RegulatingControl</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;mode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;discrete&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;enabled&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;targetDeadband&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;targetValue&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;targetValueUnitMultiplier&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Terminal&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -3332,6 +3737,18 @@
 <div class="viewcode-block" id="TapChanger">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TapChanger">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TapChanger</span><span class="p">(</span><span class="n">PowerSystemResource</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;controlEnabled&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;step&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;highStep&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;lowStep&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ltcFlag&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;neutralStep&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;neutralU&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;normalStep&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;TapChangerControl&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -3438,6 +3855,13 @@
 <div class="viewcode-block" id="RatioTapChanger">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.RatioTapChanger">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RatioTapChanger</span><span class="p">(</span><span class="n">TapChanger</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;tculControlMode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;stepVoltageIncrement&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;TransformerEnd&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RatioTapChangerTable&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">TapChanger</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -3489,6 +3913,26 @@
 <div class="viewcode-block" id="GeneratingUnit">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GeneratingUnit</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;genControlSource&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;governorSCD&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;initialP&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;longPF&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maximumAllowableSpinningReserve&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maxOperatingP&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;minOperatingP&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;nominalP&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ratedGrossMaxP&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ratedGrossMinP&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ratedNetMaxP&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;shortPF&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;startupCost&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;variableCost&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;totalEfficiency&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;normalPF&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EquipmentContainer&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -3677,6 +4121,11 @@
 <div class="viewcode-block" id="HydroPump">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.HydroPump">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">HydroPump</span><span class="p">(</span><span class="n">Equipment</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;HydroPowerPlant&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RotatingMachine&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">Equipment</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -3705,6 +4154,11 @@
 <div class="viewcode-block" id="RegulatingCondEq">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.RegulatingCondEq">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RegulatingCondEq</span><span class="p">(</span><span class="n">ConductingEquipment</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;controlEnabled&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RegulatingControl&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">ConductingEquipment</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -3737,6 +4191,16 @@
 <div class="viewcode-block" id="RotatingMachine">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.RotatingMachine">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RotatingMachine</span><span class="p">(</span><span class="n">RegulatingCondEq</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;p&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;q&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GeneratingUnit&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;HydroPump&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ratedPowerFactor&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ratedS&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ratedU&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">RegulatingCondEq</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -3802,13 +4266,82 @@
                                <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
                                <span class="n">multiplier</span><span class="o">=</span><span class="n">UnitMultiplier</span><span class="o">.</span><span class="n">k</span><span class="p">,</span>
                                <span class="n">unit</span><span class="o">=</span><span class="n">UnitSymbol</span><span class="o">.</span><span class="n">V</span><span class="p">,</span>
-                               <span class="n">description</span><span class="o">=</span><span class="s2">&quot;ratedU&quot;</span><span class="p">,</span> <span class="p">)</span></div>
+                               <span class="n">description</span><span class="o">=</span><span class="s2">&quot;ratedU&quot;</span><span class="p">,</span> <span class="p">)</span>
+
+<div class="viewcode-block" id="RotatingMachine.get_pq">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.RotatingMachine.get_pq">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_pq</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">phases</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">references_to_me</span><span class="p">[</span><span class="s1">&#39;SynchronousMachinePhase&#39;</span><span class="p">])</span>
+        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+            <span class="n">phases</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">phases</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">phase</span><span class="o">.</span><span class="n">p</span> <span class="k">for</span> <span class="n">phase</span> <span class="ow">in</span> <span class="n">phases</span><span class="p">),</span> <span class="nb">sum</span><span class="p">(</span><span class="n">phase</span><span class="o">.</span><span class="n">q</span> <span class="k">for</span> <span class="n">phase</span> <span class="ow">in</span> <span class="n">phases</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="SynchronousMachinePhase">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachinePhase">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SynchronousMachinePhase</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;phase&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;p&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;q&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SynchronousMachine&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
+        <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">phase</span><span class="p">:</span> <span class="n">cim_enums</span><span class="o">.</span><span class="n">PhaseCode</span> <span class="o">=</span> <span class="n">cim_enums</span><span class="o">.</span><span class="n">PhaseCode</span><span class="o">.</span><span class="n">ABC</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">SynchronousMachine</span><span class="p">:</span> <span class="n">SynchronousMachine</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_property</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;phase&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="n">cim_enums</span><span class="o">.</span><span class="n">PhaseCode</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_property</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;p&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">multiplier</span><span class="o">=</span><span class="n">UnitMultiplier</span><span class="o">.</span><span class="n">M</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="n">UnitSymbol</span><span class="o">.</span><span class="n">W</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_property</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;q&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">multiplier</span><span class="o">=</span><span class="n">UnitMultiplier</span><span class="o">.</span><span class="n">M</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="n">UnitSymbol</span><span class="o">.</span><span class="n">VAr</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_property</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;SynchronousMachine&#39;</span><span class="p">,</span>
+                               <span class="n">class_type</span><span class="o">=</span><span class="n">SynchronousMachine</span><span class="p">,</span>
+                               <span class="n">multiplier</span><span class="o">=</span><span class="n">UnitMultiplier</span><span class="o">.</span><span class="n">none</span><span class="p">,</span>
+                               <span class="n">unit</span><span class="o">=</span><span class="n">UnitSymbol</span><span class="o">.</span><span class="n">none</span><span class="p">,</span>
+                               <span class="n">description</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="SynchronousMachine">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SynchronousMachine</span><span class="p">(</span><span class="n">MonoPole</span><span class="p">,</span> <span class="n">RotatingMachine</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;earthing&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;earthingStarPointR&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;earthingStarPointX&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ikk&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maxQ&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;minQ&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;mu&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;qPercent&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;r&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;r0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;r2&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;x0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;x2&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;satDirectSubtransX&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;satDirectSyncX&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;satDirectTransX&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;shortCircuitRotorType&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;type&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;voltageRegulationRange&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;operatingMode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;referencePriority&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;InitialReactiveCapabilityCurve&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">MonoPole</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -4139,6 +4672,11 @@
 <div class="viewcode-block" id="HydroGeneratingUnit">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.HydroGeneratingUnit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">HydroGeneratingUnit</span><span class="p">(</span><span class="n">GeneratingUnit</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;energyConversionCapability&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;HydroPowerPlant&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">GeneratingUnit</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -4171,6 +4709,8 @@
 <div class="viewcode-block" id="HydroPowerPlant">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.HydroPowerPlant">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">HydroPowerPlant</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;hydroPlantStorageType&quot;</span><span class="p">,)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -4195,6 +4735,26 @@
 <div class="viewcode-block" id="LinearShuntCompensator">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensator">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LinearShuntCompensator</span><span class="p">(</span><span class="n">MonoPole</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;bPerSection&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;gPerSection&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;b0PerSection&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;g0PerSection&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;aVRDelay&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;grounded&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maximumSections&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;nomU&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;normalSections&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;switchOnCount&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;switchOnDate&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;voltageSensitivity&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;controlEnabled&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;sections&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RegulatingControl&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;EquipmentContainer&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BaseVoltage&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">MonoPole</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -4383,13 +4943,78 @@
             <span class="n">multiplier</span><span class="o">=</span><span class="n">UnitMultiplier</span><span class="o">.</span><span class="n">none</span><span class="p">,</span>
             <span class="n">unit</span><span class="o">=</span><span class="n">UnitSymbol</span><span class="o">.</span><span class="n">none</span><span class="p">,</span>
             <span class="n">description</span><span class="o">=</span><span class="s2">&quot;&quot;</span>
-        <span class="p">)</span></div>
+        <span class="p">)</span>
+
+<div class="viewcode-block" id="LinearShuntCompensator.get_gb">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensator.get_gb">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_gb</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">phases</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">references_to_me</span><span class="p">[</span><span class="s1">&#39;LinearShuntCompensatorPhase&#39;</span><span class="p">])</span>
+        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+            <span class="n">phases</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">phases</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">phase</span><span class="o">.</span><span class="n">get_gb</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">phase</span> <span class="ow">in</span> <span class="n">phases</span><span class="p">),</span> <span class="nb">sum</span><span class="p">(</span><span class="n">phase</span><span class="o">.</span><span class="n">get_gb</span><span class="p">()[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">phase</span> <span class="ow">in</span> <span class="n">phases</span><span class="p">)</span>
+
+        <span class="n">sections</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sections</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalSections</span>
+        <span class="k">if</span> <span class="n">sections</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gPerSection</span> <span class="o">!=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">bPerSection</span> <span class="o">!=</span> <span class="mf">0.0</span><span class="p">):</span>
+            <span class="n">sections</span> <span class="o">=</span> <span class="mi">1</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">gPerSection</span> <span class="o">*</span> <span class="n">sections</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bPerSection</span> <span class="o">*</span> <span class="n">sections</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="LinearShuntCompensatorPhase">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensatorPhase">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LinearShuntCompensatorPhase</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;phase&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;bPerSection&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;gPerSection&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;sections&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;normalSections&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ShuntCompensator&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
+        <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">phase</span><span class="p">:</span> <span class="n">cim_enums</span><span class="o">.</span><span class="n">PhaseCode</span> <span class="o">=</span> <span class="n">cim_enums</span><span class="o">.</span><span class="n">PhaseCode</span><span class="o">.</span><span class="n">ABC</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bPerSection</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gPerSection</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sections</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">normalSections</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ShuntCompensator</span><span class="p">:</span> <span class="n">LinearShuntCompensator</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_property</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;phase&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="n">cim_enums</span><span class="o">.</span><span class="n">PhaseCode</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_property</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;bPerSection&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">multiplier</span><span class="o">=</span><span class="n">UnitMultiplier</span><span class="o">.</span><span class="n">none</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="n">UnitSymbol</span><span class="o">.</span><span class="n">S</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_property</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;gPerSection&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">multiplier</span><span class="o">=</span><span class="n">UnitMultiplier</span><span class="o">.</span><span class="n">none</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="n">UnitSymbol</span><span class="o">.</span><span class="n">S</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_property</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;sections&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">multiplier</span><span class="o">=</span><span class="n">UnitMultiplier</span><span class="o">.</span><span class="n">none</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="n">UnitSymbol</span><span class="o">.</span><span class="n">none</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_property</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;normalSections&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">multiplier</span><span class="o">=</span><span class="n">UnitMultiplier</span><span class="o">.</span><span class="n">none</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="n">UnitSymbol</span><span class="o">.</span><span class="n">none</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_property</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;ShuntCompensator&#39;</span><span class="p">,</span>
+                               <span class="n">class_type</span><span class="o">=</span><span class="n">LinearShuntCompensator</span><span class="p">,</span>
+                               <span class="n">multiplier</span><span class="o">=</span><span class="n">UnitMultiplier</span><span class="o">.</span><span class="n">none</span><span class="p">,</span>
+                               <span class="n">unit</span><span class="o">=</span><span class="n">UnitSymbol</span><span class="o">.</span><span class="n">none</span><span class="p">,</span>
+                               <span class="n">description</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+
+<div class="viewcode-block" id="LinearShuntCompensatorPhase.get_gb">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensatorPhase.get_gb">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_gb</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">sections</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sections</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalSections</span>
+        <span class="k">if</span> <span class="n">sections</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gPerSection</span> <span class="o">!=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">bPerSection</span> <span class="o">!=</span> <span class="mf">0.0</span><span class="p">):</span>
+            <span class="n">sections</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">gPerSection</span> <span class="o">*</span> <span class="n">sections</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bPerSection</span> <span class="o">*</span> <span class="n">sections</span></div>
+</div>
 
 
 
 <div class="viewcode-block" id="NuclearGeneratingUnit">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.NuclearGeneratingUnit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">NuclearGeneratingUnit</span><span class="p">(</span><span class="n">GeneratingUnit</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">GeneratingUnit</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span></div>
@@ -4402,6 +5027,8 @@
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Describes a curve for how the voltage magnitude and impedance varies with the tap step.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span></div>
@@ -4414,6 +5041,16 @@
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Describes each tap step in the ratio tap changer tabular curve.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;ratio&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;step&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;r&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;x&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;b&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;g&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;RatioTapChangerTable&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -4515,6 +5152,13 @@
 <span class="sd">    such as hydrogen pressure. The Y1 axis values represent reactive minimum and the Y2 axis</span>
 <span class="sd">    values represent reactive maximum.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;curveStyle&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;xUnit&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;y1Unit&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;y2Unit&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -4567,6 +5211,15 @@
 <div class="viewcode-block" id="StaticVarCompensator">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.StaticVarCompensator">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">StaticVarCompensator</span><span class="p">(</span><span class="n">RegulatingCondEq</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;q&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;capacitiveRating&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;inductiveRating&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;slope&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;sVCControlMode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;voltageSetPoint&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">RegulatingCondEq</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -4665,6 +5318,8 @@
 <div class="viewcode-block" id="TapChangerControl">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TapChangerControl">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TapChangerControl</span><span class="p">(</span><span class="n">RegulatingControl</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">RegulatingControl</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span></div>
@@ -4674,6 +5329,8 @@
 <div class="viewcode-block" id="ThermalGeneratingUnit">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ThermalGeneratingUnit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ThermalGeneratingUnit</span><span class="p">(</span><span class="n">GeneratingUnit</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">GeneratingUnit</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span></div>
@@ -4683,6 +5340,8 @@
 <div class="viewcode-block" id="WindGeneratingUnit">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.WindGeneratingUnit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">WindGeneratingUnit</span><span class="p">(</span><span class="n">GeneratingUnit</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;windGenUnitType&quot;</span><span class="p">,)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">GeneratingUnit</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -4705,6 +5364,16 @@
 <div class="viewcode-block" id="FullModel">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.FullModel">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FullModel</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;scenarioTime&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;created&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;version&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;profile&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;modelingAuthoritySet&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;DependentOn&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;longDependentOnPF&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>
@@ -4722,6 +5391,12 @@
 <div class="viewcode-block" id="TieFlow">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TieFlow">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TieFlow</span><span class="p">(</span><span class="n">IdentifiedObject</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;positiveFlowIn&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ControlArea&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Terminal&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">):</span>
         <span class="n">IdentifiedObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rdfid</span><span class="p">,</span> <span class="n">tpe</span><span class="p">)</span>

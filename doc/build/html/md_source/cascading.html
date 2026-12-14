@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🎢 Cascading &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>🎢 Cascading &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -58,9 +59,13 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -68,6 +73,23 @@
 <li class="toctree-l1"><a class="reference internal" href="contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="investment_optimization.html">🏦 Investment optimization</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">🎢 Cascading</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-cascading-outage-simulation-in-veragrid">0. Zero-to-Hero Guide: Cascading Outage Simulation in VeraGrid</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#academic-physical-foundations">0.1 Academic &amp; Physical Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-intuition-why-sequential-outages-cause-blackouts">Level 1 — Intuition: Why Sequential Outages Cause Blackouts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-sequential-propagation-stopping-criterion">Level 2 — Sequential Propagation &amp; Stopping Criterion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-veragrid-implementation-solver-options">Level 3 — VeraGrid Implementation &amp; Solver Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-interpretation-common-pitfalls">Level 4 — Interpretation &amp; Common Pitfalls</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-required-inputs-checklist">Step 1 — Required Inputs Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-path-a-interactive-step-by-step-workflow">Step 2 — Path A: Interactive Step-by-Step Workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-path-b-python-api-snippet-full-automated-stochastic-runs">Step 3 — Path B: Python API Snippet (Full Automated &amp; Stochastic Runs)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-result-interpretation-diagnostics">Step 4 — Result Interpretation &amp; Diagnostics</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#what-the-study-evaluates">What The Study Evaluates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#how-the-cascade-advances">How The Cascade Advances</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#branch-removal-logic">Branch Removal Logic</a><ul>
@@ -92,7 +114,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -126,6 +148,139 @@ study how an overloaded network can deteriorate step by step, potentially splitt
 blackout than the original triggering event.</p>
 <p>At each cascade step, VeraGrid runs a network simulation, identifies the branches to remove, updates the topology, and
 repeats the process until the stopping criterion is reached.</p>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-cascading-outage-simulation-in-veragrid">
+<h2>0. Zero-to-Hero Guide: Cascading Outage Simulation in VeraGrid<a class="headerlink" href="#zero-to-hero-guide-cascading-outage-simulation-in-veragrid" title="Link to this heading"></a></h2>
+<p>This guide explains the physics and algorithmic progression of sequential branch outages and shows how to run full or step-by-step cascading studies in VeraGrid.</p>
+<section id="academic-physical-foundations">
+<h3>0.1 Academic &amp; Physical Foundations<a class="headerlink" href="#academic-physical-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-intuition-why-sequential-outages-cause-blackouts">
+<h4>Level 1 — Intuition: Why Sequential Outages Cause Blackouts<a class="headerlink" href="#level-1-intuition-why-sequential-outages-cause-blackouts" title="Link to this heading"></a></h4>
+<p>A static <img class="math" src="../_images/math/f91e7f01955f0d20f5986c6d91696e7f446f669b.svg" alt="N-1"/> contingency check only inspects the immediate post-disturbance state after a single outage. In stressed networks, tripping one heavily loaded line redistributes its power onto parallel corridors; if those corridors then exceed their thermal ratings and trip sequentially, a localized fault can escalate into widespread topological fragmentation, islanding, and a system blackout.</p>
+</section>
+<section id="level-2-sequential-propagation-stopping-criterion">
+<h4>Level 2 — Sequential Propagation &amp; Stopping Criterion<a class="headerlink" href="#level-2-sequential-propagation-stopping-criterion" title="Link to this heading"></a></h4>
+<p>Starting from an initial network topology (optionally perturbed by an explicit triggering outage set <img class="math" src="../_images/math/6c77e7a0a286bcf221d2745ddc4a247588bd8599.svg" alt="\mathcal{E}_0 = \text{triggering\_idx}"/>), each cascade step <img class="math" src="../_images/math/7ed05df6bbc93e5d56f058dec624cb38ec9afcc4.svg" alt="t = 0, 1, \dots"/> solves the network, identifies the next set of branches <img class="math" src="../_images/math/587e212801b93298c6b9ccbbde7f1bc86c12f39e.svg" alt="\mathcal{E}_t"/> to disconnect, updates the graph topology, and repeats. Let <img class="math" src="../_images/math/6718968d36766694ebdaf8a8fa4303f355fd135b.svg" alt="N_{\text{islands}}(t)"/> denote the number of connected electrical islands at step <img class="math" src="../_images/math/907a4add6d5db5b7f197f7924f1371b8ac404fe6.svg" alt="t"/>. The cascade terminates when topological fragmentation reaches the configured bound or a bus-count safety limit <img class="math" src="../_images/math/d14d4bf0d34572b40ef447f3a473b736539113b1.svg" alt="T_{\max}"/> is hit:</p>
+<div class="math">
+<p><img src="../_images/math/d9472a52b7cd0658c18c2d59617c4bfa85e6ad70.svg" alt="N_{\text{islands}}(t) \ge N_{\text{islands}}(0) + \text{max\_additional\_islands} \qquad \text{or} \qquad t \ge T_{\max}(N_{\text{buses}})"/></p>
+</div><p>At each step, branch selection follows one of two explicit removal policies:</p>
+<ul class="simple">
+<li><p><strong>Step-by-step mode (<code class="docutils literal notranslate"><span class="pre">perform_step_run()</span></code>)</strong>: Removes <code class="docutils literal notranslate"><span class="pre">triggering_idx</span></code> on the first step (if provided); on subsequent steps removes all branches with <code class="docutils literal notranslate"><span class="pre">loading</span> <span class="pre">&gt;</span> <span class="pre">1.0</span></code>, or falls back to the single most-loaded branch if none exceeds <code class="docutils literal notranslate"><span class="pre">1.0</span></code>.</p></li>
+<li><p><strong>Full cascade mode (<code class="docutils literal notranslate"><span class="pre">run()</span></code>)</strong>: When stochastic overload probabilities are available, removes branches exceeding the configured overload-probability threshold; if none passes, falls back to removing the single branch with the most critical loading condition so near-critical cascades still progress.</p></li>
+</ul>
+</section>
+<section id="level-3-veragrid-implementation-solver-options">
+<h4>Level 3 — VeraGrid Implementation &amp; Solver Options<a class="headerlink" href="#level-3-veragrid-implementation-solver-options" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">CascadingDriver</span></code> (in <code class="docutils literal notranslate"><span class="pre">VeraGridEngine.Simulations.Reliability.blackout_driver</span></code>) implements branch-only cascading propagation with two <code class="docutils literal notranslate"><span class="pre">CascadeType</span></code> modes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CascadeType.PowerFlow</span></code>: Evaluates each step deterministically using <code class="docutils literal notranslate"><span class="pre">PowerFlowOptions</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CascadeType.LatinHypercube</span></code>: Evaluates each step using <code class="docutils literal notranslate"><span class="pre">n_lhs_samples_</span></code> Latin Hypercube stochastic power flow samples to compute branch overload probabilities.</p></li>
+<li><p><strong>Execution Patterns</strong>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">run()</span></code>: Executes the full automated cascade loop until <code class="docutils literal notranslate"><span class="pre">max_additional_islands</span></code> or the bus-count safety limit is reached.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">perform_step_run()</span></code>: Executes a single cascade step, enabling interactive inspection after each outage event.</p></li>
+</ul>
+</li>
+<li><p><strong>Results (<code class="docutils literal notranslate"><span class="pre">CascadingResults</span></code>)</strong>: Stores one event per step in <code class="docutils literal notranslate"><span class="pre">results.events</span></code> (each containing the removed branch indices, step simulation results, and applied removal criterion), plus <code class="docutils literal notranslate"><span class="pre">results.get_failed_idx()</span></code> (flat array of all removed branch indices) and <code class="docutils literal notranslate"><span class="pre">results.get_table()</span></code> (step-by-step summary table).</p></li>
+</ul>
+</section>
+<section id="level-4-interpretation-common-pitfalls">
+<h4>Level 4 — Interpretation &amp; Common Pitfalls<a class="headerlink" href="#level-4-interpretation-common-pitfalls" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Short vs. Long Cascades</strong>: A cascade terminating in 1–2 steps indicates the disturbance stays localized; many steps or rapid island formation indicates high topological sensitivity.</p></li>
+<li><p><strong>Fallback-Driven Progression</strong>: Because <code class="docutils literal notranslate"><span class="pre">run()</span></code> falls back to removing the most critically loaded branch when no branch exceeds the threshold, a cascade will continue advancing even in near-critical regimes—check the criterion column in <code class="docutils literal notranslate"><span class="pre">results.get_table()</span></code> to distinguish genuine overloads from fallback steps.</p></li>
+<li><p><strong>Scope</strong>: The driver removes <strong>branches</strong> only and does not model generator trips, protection relays, or post-fault restoration.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="step-1-required-inputs-checklist">
+<h4>Step 1 — Required Inputs Checklist<a class="headerlink" href="#step-1-required-inputs-checklist" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Solvable Base Network (<code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code>)</strong>: A connected grid with branch thermal ratings so loadings can be evaluated at each step.</p></li>
+<li><p><strong>Triggering Outages (<code class="docutils literal notranslate"><span class="pre">triggering_idx</span></code>)</strong>: Optional list of branch indices to trip on the first step; if omitted, the cascade starts from the current network state.</p></li>
+<li><p><strong>Fragmentation Bound (<code class="docutils literal notranslate"><span class="pre">max_additional_islands</span></code>)</strong>: Integer controlling how many new islands must form before <code class="docutils literal notranslate"><span class="pre">run()</span></code> stops.</p></li>
+</ol>
+</section>
+<section id="step-2-path-a-interactive-step-by-step-workflow">
+<h4>Step 2 — Path A: Interactive Step-by-Step Workflow<a class="headerlink" href="#step-2-path-a-interactive-step-by-step-workflow" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Initialize the Driver</strong>: Instantiate <code class="docutils literal notranslate"><span class="pre">CascadingDriver</span></code> with <code class="docutils literal notranslate"><span class="pre">CascadeType.PowerFlow</span></code>, <code class="docutils literal notranslate"><span class="pre">PowerFlowOptions()</span></code>, and your <code class="docutils literal notranslate"><span class="pre">triggering_idx</span></code> list.</p></li>
+<li><p><strong>Advance One Step</strong>: Call <code class="docutils literal notranslate"><span class="pre">drv.perform_step_run()</span></code> to trip <code class="docutils literal notranslate"><span class="pre">triggering_idx</span></code> (step 1) or all branches with <code class="docutils literal notranslate"><span class="pre">loading</span> <span class="pre">&gt;</span> <span class="pre">1.0</span></code> (subsequent steps, with most-loaded fallback).</p></li>
+<li><p><strong>Inspect &amp; Repeat</strong>: Print <code class="docutils literal notranslate"><span class="pre">drv.results.get_table()</span></code> and inspect the per-step simulation results in <code class="docutils literal notranslate"><span class="pre">drv.results.events[-1]</span></code> before calling <code class="docutils literal notranslate"><span class="pre">drv.perform_step_run()</span></code> again.</p></li>
+</ol>
+</section>
+<section id="step-3-path-b-python-api-snippet-full-automated-stochastic-runs">
+<h4>Step 3 — Path B: Python API Snippet (Full Automated &amp; Stochastic Runs)<a class="headerlink" href="#step-3-path-b-python-api-snippet-full-automated-stochastic-runs" title="Link to this heading"></a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">CascadeType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.PowerFlow.power_flow_options</span><span class="w"> </span><span class="kn">import</span> <span class="n">PowerFlowOptions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.Reliability.blackout_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">CascadingDriver</span>
+
+<span class="c1"># 1. Load grid</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_grid.veragrid"</span><span class="p">)</span>
+
+<span class="c1"># 2. Deterministic full cascade from an initiating branch outage</span>
+<span class="n">drv</span> <span class="o">=</span> <span class="n">CascadingDriver</span><span class="p">(</span>
+    <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+    <span class="n">options</span><span class="o">=</span><span class="n">PowerFlowOptions</span><span class="p">(),</span>
+    <span class="n">triggering_idx</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+    <span class="n">max_additional_islands</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">cascade_type_</span><span class="o">=</span><span class="n">CascadeType</span><span class="o">.</span><span class="n">PowerFlow</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="c1"># 3. Inspect cascade summary table and removed branches</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_table</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Failed branch indices:"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_failed_idx</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Number of cascade steps:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">events</span><span class="p">))</span>
+
+<span class="c1"># 4. Stochastic Latin Hypercube cascade (no fixed trigger required)</span>
+<span class="n">drv_lhs</span> <span class="o">=</span> <span class="n">CascadingDriver</span><span class="p">(</span>
+    <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+    <span class="n">options</span><span class="o">=</span><span class="n">PowerFlowOptions</span><span class="p">(),</span>
+    <span class="n">cascade_type_</span><span class="o">=</span><span class="n">CascadeType</span><span class="o">.</span><span class="n">LatinHypercube</span><span class="p">,</span>
+    <span class="n">n_lhs_samples_</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">drv_lhs</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">drv_lhs</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_table</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
+<section id="step-4-result-interpretation-diagnostics">
+<h4>Step 4 — Result Interpretation &amp; Diagnostics<a class="headerlink" href="#step-4-result-interpretation-diagnostics" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Observation</p></th>
+<th class="head text-left"><p>Likely Cause</p></th>
+<th class="head text-left"><p>Recommended Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Immediate stop after 1–2 steps</strong></p></td>
+<td class="text-left"><p>Initiating outage immediately splits an island or leaves remaining grid secure</p></td>
+<td class="text-left"><p>Check <code class="docutils literal notranslate"><span class="pre">max_additional_islands</span></code> and inspect <code class="docutils literal notranslate"><span class="pre">results.events[-1]</span></code> loadings.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Removals marked as fallback criterion</strong></p></td>
+<td class="text-left"><p>No branch crossed <code class="docutils literal notranslate"><span class="pre">loading</span> <span class="pre">&gt;</span> <span class="pre">1.0</span></code> or the overload probability threshold</p></td>
+<td class="text-left"><p>Review underlying power flow loadings in <code class="docutils literal notranslate"><span class="pre">results.events</span></code> to see near-critical lines.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Rapid island growth</strong></p></td>
+<td class="text-left"><p>Radial or weakly meshed corridors</p></td>
+<td class="text-left"><p>Reinforce parallel paths or test alternative <code class="docutils literal notranslate"><span class="pre">triggering_idx</span></code> scenarios.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Noisy stochastic cascade</strong></p></td>
+<td class="text-left"><p>Too few Latin Hypercube samples</p></td>
+<td class="text-left"><p>Increase <code class="docutils literal notranslate"><span class="pre">n_lhs_samples_</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">1000</span></code> or higher).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
 <section id="what-the-study-evaluates">
 <h2>What The Study Evaluates<a class="headerlink" href="#what-the-study-evaluates" title="Link to this heading"></a></h2>
 <p>A cascading simulation is not a long-term reliability Monte Carlo study. It is a sequential contingency propagation
@@ -232,7 +387,7 @@ critical but not necessarily dominated by one obvious branch overload.</p></li>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.PowerFlow.power_flow_options</span><span class="w"> </span><span class="kn">import</span> <span class="n">PowerFlowOptions</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.Reliability.blackout_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">CascadingDriver</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;my_grid.veragrid&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_grid.veragrid"</span><span class="p">)</span>
 
 <span class="n">drv</span> <span class="o">=</span> <span class="n">CascadingDriver</span><span class="p">(</span>
     <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
@@ -246,8 +401,8 @@ critical but not necessarily dominated by one obvious branch overload.</p></li>
 <span class="n">results</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">get_table</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Failed branch indices:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">get_failed_idx</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of cascade steps:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">events</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Failed branch indices:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">get_failed_idx</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Number of cascade steps:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">events</span><span class="p">))</span>
 </pre></div>
 </div>
 <p>Using the Latin Hypercube mode:</p>
@@ -256,7 +411,7 @@ critical but not necessarily dominated by one obvious branch overload.</p></li>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.PowerFlow.power_flow_options</span><span class="w"> </span><span class="kn">import</span> <span class="n">PowerFlowOptions</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.Reliability.blackout_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">CascadingDriver</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;my_grid.veragrid&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_grid.veragrid"</span><span class="p">)</span>
 
 <span class="n">drv</span> <span class="o">=</span> <span class="n">CascadingDriver</span><span class="p">(</span>
     <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
@@ -275,7 +430,7 @@ critical but not necessarily dominated by one obvious branch overload.</p></li>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.PowerFlow.power_flow_options</span><span class="w"> </span><span class="kn">import</span> <span class="n">PowerFlowOptions</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.Reliability.blackout_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">CascadingDriver</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;my_grid.veragrid&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_grid.veragrid"</span><span class="p">)</span>
 
 <span class="n">drv</span> <span class="o">=</span> <span class="n">CascadingDriver</span><span class="p">(</span>
     <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>

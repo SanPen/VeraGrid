@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🏦 Investment optimization &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>🏦 Investment optimization &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -58,15 +59,36 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">🏦 Investment optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-investment-optimization-in-veragrid">0. Zero-to-Hero Guide: Investment Optimization in VeraGrid</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#academic-physical-foundations">0.1 Academic &amp; Physical Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-intuition-why-grid-expansion-uses-black-box-surrogate-search">Level 1 — Intuition: Why Grid Expansion Uses Black-Box &amp; Surrogate Search</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-mathematical-formulation">Level 2 — Mathematical Formulation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-veragrid-implementation-solver-options">Level 3 — VeraGrid Implementation &amp; Solver Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-interpretation-common-pitfalls">Level 4 — Interpretation &amp; Common Pitfalls</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-required-inputs-checklist">Step 1 — Required Inputs Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-path-a-gui-workflow">Step 2 — Path A: GUI Workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-path-b-python-api-snippet">Step 3 — Path B: Python API Snippet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-result-interpretation-diagnostics">Step 4 — Result Interpretation &amp; Diagnostics</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#registered-result-properties">Registered Result Properties</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#investmentsevaluationresults-registered-properties"><code class="docutils literal notranslate"><span class="pre">InvestmentsEvaluationResults</span></code> registered properties</a></li>
 </ul>
@@ -127,7 +149,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -175,6 +197,142 @@ the curse of dimensionality. The methodology we have adopted here consists of:</
 <li><p>Optimizing such a model in a matter of a few seconds.</p></li>
 </ul>
 <p><img alt="" src="../_images/settings-ml.png" /></p>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-investment-optimization-in-veragrid">
+<h2>0. Zero-to-Hero Guide: Investment Optimization in VeraGrid<a class="headerlink" href="#zero-to-hero-guide-investment-optimization-in-veragrid" title="Link to this heading"></a></h2>
+<p>This guide bridges expansion-planning theory and VeraGrid’s black-box multi-objective optimization framework for selecting and timing grid reinforcements.</p>
+<section id="academic-physical-foundations">
+<h3>0.1 Academic &amp; Physical Foundations<a class="headerlink" href="#academic-physical-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-intuition-why-grid-expansion-uses-black-box-surrogate-search">
+<h4>Level 1 — Intuition: Why Grid Expansion Uses Black-Box &amp; Surrogate Search<a class="headerlink" href="#level-1-intuition-why-grid-expansion-uses-black-box-surrogate-search" title="Link to this heading"></a></h4>
+<p>Transmission and generation expansion planning must jointly minimize capital expenditure (<img class="math" src="../_images/math/6daf2d4f555ad0e702e554623546e31308e3b141.svg" alt="\text{CAPEX}"/>), operating cost (<img class="math" src="../_images/math/af0ea55355fa3cc8d4da20bc4f500a57fdaefeba.svg" alt="\text{OPEX}"/>), and technical violations (branch overloads, voltage deviations, losses, and unserved energy). Writing this directly over 8,760 hourly time steps with discrete build decisions yields a massive Mixed-Integer Nonlinear Program (MINLP) that is intractable for exact solvers. VeraGrid resolves this by treating each candidate portfolio <img class="math" src="../_images/math/888f7c323ac0341871e867220ae2d76467d74d6e.svg" alt="x"/> as a black-box simulation call and exploring the trade-off surface (Pareto front) via evolutionary, surrogate, or CBA-ranking search.</p>
+</section>
+<section id="level-2-mathematical-formulation">
+<h4>Level 2 — Mathematical Formulation<a class="headerlink" href="#level-2-mathematical-formulation" title="Link to this heading"></a></h4>
+<p>Let <img class="math" src="../_images/math/a4eae86020353657cd583676f3d5c620c2268b34.svg" alt="x = [x_1, x_2, \dots, x_n]"/> denote the decision vector over <img class="math" src="../_images/math/5a939c5280da7202ca4531f175a7780ad5e1f80a.svg" alt="n"/> candidate investment groups—either binary inclusion (<img class="math" src="../_images/math/98d412d19adefb87b55ebaaad06a0a4e9e21cdf4.svg" alt="x \in \mathbb{Z}_2^n"/>) for snapshot studies or integer entry-year indices (<img class="math" src="../_images/math/bf571362908ff597c151def969a977fa7a349e66.svg" alt="x_i \in \{0, 1, \dots, N\}"/>) for multi-year planning. Depending on the selected problem, VeraGrid evaluates either a scalarized techno-economic objective or a multi-objective vector separating investment costs from technical penalties:</p>
+<div class="math">
+<p><img src="../_images/math/611f919619992b9d19fbb40dfe01d66ed33ddf4e.svg" alt="f_1(x) = \sum_i \left(\text{CAPEX}(x)_i + \text{OPEX}(x)_i\right), \qquad f_2(x) = \sum_{br} C_l(x)_{br} + \sum_{br} C_o(x)_{br} + \sum_{b} C_{vm}(x)_b + \sum_{b} C_{va}(x)_b"/></p>
+</div><p>where branch overloads (<img class="math" src="../_images/math/1ffbd6a9c8c1b0afae3160b543aaff4159aece0c.svg" alt="\text{loading} &gt; 1"/>) and bus voltage limit violations are penalized as:</p>
+<div class="math">
+<p><img src="../_images/math/386a4d901c7143bc325fe446b5a3792842521393.svg" alt="\sum C_o(x)_{br} = \sum_{\text{loading} &gt; 1} P_o \cdot \text{loading}, \qquad C_{vm}(x) = P_{vm} \cdot \left( \max(V_m - V_m^{\max}, 0) + \max(V_m^{\min} - V_m, 0) \right)"/></p>
+</div></section>
+<section id="level-3-veragrid-implementation-solver-options">
+<h4>Level 3 — VeraGrid Implementation &amp; Solver Options<a class="headerlink" href="#level-3-veragrid-implementation-solver-options" title="Link to this heading"></a></h4>
+<p>VeraGrid cleanly separates <strong>what is evaluated</strong> (<code class="docutils literal notranslate"><span class="pre">BlackBoxProblemTemplate</span></code> subclasses) from <strong>how the search proceeds</strong>:</p>
+<ul class="simple">
+<li><p><strong>Problem Definitions</strong>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">PowerFlowInvestmentProblem</span></code>: Binary <img class="math" src="../_images/math/5aa2b134c9a23625eb74469f82a92ce8788fc1c2.svg" alt="x_i \in \{0, 1\}"/>; runs <code class="docutils literal notranslate"><span class="pre">PowerFlowDriver</span></code> and returns 6 metrics (<code class="docutils literal notranslate"><span class="pre">losses</span> <span class="pre">score</span></code>, <code class="docutils literal notranslate"><span class="pre">overload</span> <span class="pre">score</span></code>, <code class="docutils literal notranslate"><span class="pre">voltage</span> <span class="pre">module_score</span></code>, <code class="docutils literal notranslate"><span class="pre">voltage</span> <span class="pre">angle</span> <span class="pre">score</span></code>, <code class="docutils literal notranslate"><span class="pre">CAPEX</span></code>, <code class="docutils literal notranslate"><span class="pre">OPEX</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TimeSeriesPowerFlowInvestmentProblem</span></code>: Entry-year <img class="math" src="../_images/math/a4aa2ec53f1ecc77118673c53fd844397149baaa.svg" alt="x_i \in \{0, \dots, N\}"/>; runs <code class="docutils literal notranslate"><span class="pre">PowerFlowTimeSeriesDriver</span></code> over <code class="docutils literal notranslate"><span class="pre">time_indices</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AdequacyInvestmentProblem</span></code>: Entry-year <img class="math" src="../_images/math/c67734af70861b2bd4dedf5c41c9aad231466f84.svg" alt="x_i"/>; runs Monte Carlo reliability or <code class="docutils literal notranslate"><span class="pre">greedy_dispatch2</span></code> and returns <code class="docutils literal notranslate"><span class="pre">LOLE</span></code>, <code class="docutils literal notranslate"><span class="pre">CAPEX</span></code>, <code class="docutils literal notranslate"><span class="pre">Unitary</span> <span class="pre">electricity</span> <span class="pre">cost</span></code>, <code class="docutils literal notranslate"><span class="pre">Curtailment</span></code> (plus optional <code class="docutils literal notranslate"><span class="pre">Firm</span> <span class="pre">capacity</span> <span class="pre">penalty</span></code> when <code class="docutils literal notranslate"><span class="pre">use_firm_capacity_penalty=True</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TimeSeriesLinearOptimalPowerFlowInvestmentProblem</span></code>: Entry-year <img class="math" src="../_images/math/c67734af70861b2bd4dedf5c41c9aad231466f84.svg" alt="x_i"/>; runs <code class="docutils literal notranslate"><span class="pre">OptimalPowerFlowTimeSeriesDriver</span></code> (<code class="docutils literal notranslate"><span class="pre">SolverType.LINEAR_OPF</span></code>) and returns <code class="docutils literal notranslate"><span class="pre">Average</span> <span class="pre">nodal</span> <span class="pre">price</span></code>, <code class="docutils literal notranslate"><span class="pre">CAPEX</span></code>, <code class="docutils literal notranslate"><span class="pre">OPEX</span></code>, <code class="docutils literal notranslate"><span class="pre">Load</span> <span class="pre">shedding</span></code>, <code class="docutils literal notranslate"><span class="pre">Generation</span> <span class="pre">shedding</span></code>, <code class="docutils literal notranslate"><span class="pre">Fuel</span> <span class="pre">usage</span></code> (or a <code class="docutils literal notranslate"><span class="pre">1e12</span></code> penalty vector on non-convergence).</p></li>
+</ul>
+</li>
+<li><p><strong>Search Methods</strong>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">NSGA_3</span></code>: Reference-direction evolutionary algorithm that actively maps the full multi-objective Pareto front (recommended default; tuned with <code class="docutils literal notranslate"><span class="pre">pop_size</span></code> <img class="math" src="../_images/math/33d5d136e9f34c4ab2174a4cb1f1029f71058834.svg" alt="\approx n_{\text{vars}}/5"/>, binary uniform sampling, <code class="docutils literal notranslate"><span class="pre">crossover_prob=0.8</span></code>, <code class="docutils literal notranslate"><span class="pre">mutation_probability=0.5</span></code>, <code class="docutils literal notranslate"><span class="pre">eta=30</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MVRSM</span></code>: Mixed-Variable ReLU-based Surrogate Modelling for expensive evaluations; runs initial random evaluations (e.g., <img class="math" src="../_images/math/bd9620e7329676b9d916d62b9b2b3c30908c2c8c.svg" alt="1.5 \times n_{\text{vars}}"/>), normalizes objectives via <img class="math" src="../_images/math/d2d3f704e629eb6aeb351e0c5239d2a41e133115.svg" alt="y_{\text{norm}} = (y - y_{\min}) / (y_{\max} - y_{\min})"/>, and updates the surrogate iteratively.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TOOT_PINT_CBA</span></code>: Deterministic ENTSO-e-style Cost-Benefit Analysis ranking sequence comparing <strong>Reference</strong> (lower bound), <strong>PINT</strong> (one project added to reference), and <strong>TOOT</strong> (one project removed from full target) evaluations, followed by cumulative build-out.</p></li>
+</ul>
+</li>
+<li><p><strong>Driver &amp; Results</strong>: <code class="docutils literal notranslate"><span class="pre">InvestmentsEvaluationDriver</span></code> executes the search under <code class="docutils literal notranslate"><span class="pre">InvestmentsEvaluationOptions(max_eval=...)</span></code> and stores <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">f</span></code>, <code class="docutils literal notranslate"><span class="pre">f_best</span></code>, <code class="docutils literal notranslate"><span class="pre">x_names</span></code>, <code class="docutils literal notranslate"><span class="pre">f_names</span></code>, and <code class="docutils literal notranslate"><span class="pre">sorting_indices</span></code> in <code class="docutils literal notranslate"><span class="pre">InvestmentsEvaluationResults</span></code>. For <code class="docutils literal notranslate"><span class="pre">AdequacyInvestmentProblem</span></code>, setting <code class="docutils literal notranslate"><span class="pre">use_firm_capacity_penalty=True</span></code> adds a fifth objective penalizing portfolios below <code class="docutils literal notranslate"><span class="pre">minimum_firm_share</span></code>.</p></li>
+</ul>
+</section>
+<section id="level-4-interpretation-common-pitfalls">
+<h4>Level 4 — Interpretation &amp; Common Pitfalls<a class="headerlink" href="#level-4-interpretation-common-pitfalls" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Low-Regret vs. High-Regret Candidates</strong>: Investments appearing frequently across the Pareto front are robust (“low regret”), whereas candidates appearing rarely are sensitive to specific cost/technical trade-offs (“high regret”).</p></li>
+<li><p><strong>Scale Imbalance</strong>: Unnormalized <code class="docutils literal notranslate"><span class="pre">CAPEX</span></code> (<img class="math" src="../_images/math/62fb997b5b52bf51745b804e31dbcb801f9b4bbd.svg" alt="\sim 10^4"/>) can dominate technical scores (<img class="math" src="../_images/math/a3935a1bec02cd1cff63561b0b10f9614ec2f753.svg" alt="\sim 10^{-1}"/>) in scalarized formulations; multi-objective <code class="docutils literal notranslate"><span class="pre">NSGA_3</span></code> avoids arbitrary weighting by preserving the Pareto front directly.</p></li>
+<li><p><strong>Penalty Saturation</strong>: In <code class="docutils literal notranslate"><span class="pre">TimeSeriesLinearOptimalPowerFlowInvestmentProblem</span></code>, any non-convergent time step triggers a <code class="docutils literal notranslate"><span class="pre">1e12</span></code> penalty vector, so ensure base-case feasibility before launching large searches.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="step-1-required-inputs-checklist">
+<h4>Step 1 — Required Inputs Checklist<a class="headerlink" href="#step-1-required-inputs-checklist" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Grid with Investment Groups</strong>: A <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> model containing candidate investments grouped into investment groups with <code class="docutils literal notranslate"><span class="pre">CAPEX</span></code>, <code class="docutils literal notranslate"><span class="pre">OPEX</span></code>, and technical ratings (<code class="docutils literal notranslate"><span class="pre">Cost</span></code>, <code class="docutils literal notranslate"><span class="pre">Vm_cost</span></code>, <code class="docutils literal notranslate"><span class="pre">angle_cost</span></code> where applicable).</p></li>
+<li><p><strong>Time-Series Profiles</strong>: Hourly or sampled profiles for time-series power flow, linear OPF, or adequacy problems.</p></li>
+<li><p><strong>Evaluation Budget</strong>: A <code class="docutils literal notranslate"><span class="pre">max_eval</span></code> budget appropriate to the number of investment groups and single-evaluation runtime.</p></li>
+</ol>
+</section>
+<section id="step-2-path-a-gui-workflow">
+<h4>Step 2 — Path A: GUI Workflow<a class="headerlink" href="#step-2-path-a-gui-workflow" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Declare Candidates</strong>: Add candidate lines, transformers, generators, or batteries to investment groups in your <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> grid.</p></li>
+<li><p><strong>Configure Investments Settings</strong>: Open the Investments settings panel (shown above) to choose the problem type, search method (<code class="docutils literal notranslate"><span class="pre">NSGA_3</span></code>, <code class="docutils literal notranslate"><span class="pre">MVRSM</span></code>, or <code class="docutils literal notranslate"><span class="pre">TOOT_PINT_CBA</span></code>), and <code class="docutils literal notranslate"><span class="pre">max_eval</span></code>.</p></li>
+<li><p><strong>Run &amp; Inspect</strong>: Launch the Investments Evaluation, review the Pareto scatter plot (<code class="docutils literal notranslate"><span class="pre">CAPEX</span></code> vs. technical/adequacy objectives), and inspect candidate selection frequencies across Pareto-optimal portfolios.</p></li>
+</ol>
+</section>
+<section id="step-3-path-b-python-api-snippet">
+<h4>Step 3 — Path B: Python API Snippet<a class="headerlink" href="#step-3-path-b-python-api-snippet" title="Link to this heading"></a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
+
+<span class="c1"># 1. Load a grid with candidate investment groups declared</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_grid.veragrid"</span><span class="p">)</span>
+
+<span class="c1"># 2. Define the evaluation problem (e.g., AdequacyInvestmentProblem)</span>
+<span class="n">problem</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">AdequacyInvestmentProblem</span><span class="p">(</span>
+    <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+    <span class="n">n_monte_carlo_sim</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+    <span class="n">use_monte_carlo</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">save_file</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># 3. Configure evaluation budget and run InvestmentsEvaluationDriver</span>
+<span class="n">options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">InvestmentsEvaluationOptions</span><span class="p">(</span><span class="n">max_eval</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+<span class="n">drv</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">InvestmentsEvaluationDriver</span><span class="p">(</span>
+    <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+    <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">,</span>
+    <span class="n">problem</span><span class="o">=</span><span class="n">problem</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="c1"># 4. Export Pareto-optimal and all evaluated portfolios</span>
+<span class="n">df_pareto</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span>
+    <span class="n">result_type</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">InvestmentsParetoReportResults</span>
+<span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
+<span class="n">df_all</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span>
+    <span class="n">result_type</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">InvestmentsReportResults</span>
+<span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_pareto</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
+<section id="step-4-result-interpretation-diagnostics">
+<h4>Step 4 — Result Interpretation &amp; Diagnostics<a class="headerlink" href="#step-4-result-interpretation-diagnostics" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Observation</p></th>
+<th class="head text-left"><p>Likely Cause</p></th>
+<th class="head text-left"><p>Recommended Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Sparse or clustered Pareto front</strong></p></td>
+<td class="text-left"><p>Too few evaluations or <code class="docutils literal notranslate"><span class="pre">MVRSM</span></code> stuck near random seed</p></td>
+<td class="text-left"><p>Switch to <code class="docutils literal notranslate"><span class="pre">NSGA_3</span></code> and increase <code class="docutils literal notranslate"><span class="pre">max_eval</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>All <code class="docutils literal notranslate"><span class="pre">f</span></code> entries equal <code class="docutils literal notranslate"><span class="pre">1e12</span></code></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">TimeSeriesLinearOptimalPowerFlowInvestmentProblem</span></code> failed to converge</p></td>
+<td class="text-left"><p>Test <code class="docutils literal notranslate"><span class="pre">OptimalPowerFlowTimeSeriesDriver</span></code> with <code class="docutils literal notranslate"><span class="pre">SolverType.LINEAR_OPF</span></code> on the base grid first.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Zero investments selected in every run</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">CAPEX</span></code> dominates technical penalties in scalarized mode</p></td>
+<td class="text-left"><p>Use multi-objective <code class="docutils literal notranslate"><span class="pre">NSGA_3</span></code> or check branch <code class="docutils literal notranslate"><span class="pre">Cost</span></code> / bus <code class="docutils literal notranslate"><span class="pre">Vm_cost</span></code> penalty weights.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Objective names change between runs</strong></p></td>
+<td class="text-left"><p>Objective labels come from <code class="docutils literal notranslate"><span class="pre">problem.get_objectives_names()</span></code></p></td>
+<td class="text-left"><p>Match post-processing columns to the active <code class="docutils literal notranslate"><span class="pre">BlackBoxProblemTemplate</span></code> subclass.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
 <section id="registered-result-properties">
 <h2>Registered Result Properties<a class="headerlink" href="#registered-result-properties" title="Link to this heading"></a></h2>
 <section id="investmentsevaluationresults-registered-properties">
@@ -370,7 +528,7 @@ alike have a hard time understanding.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
 <span class="c1"># some grid with investments declared</span>
-<span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;my_grid.veragrid&quot;</span><span class="p">)</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_grid.veragrid"</span><span class="p">)</span>
 
 <span class="c1"># run a investment evaluation</span>
 <span class="n">problem</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">AdequacyInvestmentProblem</span><span class="p">(</span>

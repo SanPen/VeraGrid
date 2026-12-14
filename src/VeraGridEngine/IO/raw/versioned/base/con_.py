@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""Typed CON grammar (POM 33 section 8.1.4; DataFormats 36 section 12.4).
+"""Typed CON grammar.
 
 Automatic requests remain requests until a network is supplied. They must never
 be presented as already expanded individual outages.
@@ -463,7 +463,7 @@ class RawCon(RawAuxiliaryData):
                 EquipmentKind.SUBSTATION_NODE, EquipmentKind.BREAKER, EquipmentKind.SWITCH,
                 EquipmentKind.SWITCHING_DEVICE) else self.extended_isolation
             check_feature(support, 'isolation contingency', event, self.logger, self.source)
-        elif event.equipment == EquipmentKind.SWSHUNT:
+        elif event.equipment == EquipmentKind.SWSHUNT and event.action != EventAction.REMOVE:
             check_feature(self.swshunt_control, 'switched-shunt contingency controls (35.2)', event, self.logger, self.source)
         else:
             pass

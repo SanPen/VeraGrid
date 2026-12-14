@@ -125,7 +125,7 @@ class Ui_Dialog(object):
     # setupUi
 
     def retranslateUi(self, Dialog):
-        Dialog.setWindowTitle(QCoreApplication.translate("Dialog", u"Dialog", None))
+        Dialog.setWindowTitle(QCoreApplication.translate("Dialog", u"Models import dialogue", None))
         self.addModelsButton.setText(QCoreApplication.translate("Dialog", u"Add", None))
         self.deleteModelsButton.setText(QCoreApplication.translate("Dialog", u"Clear", None))
         self.reIndexTimeButton.setText(QCoreApplication.translate("Dialog", u"Re-index time", None))
@@ -135,4 +135,3 @@ class Ui_Dialog(object):
         self.matchUsingCodeCheckBox.setText(QCoreApplication.translate("Dialog", u"Match using code", None))
         self.acceptModelsButton.setText(QCoreApplication.translate("Dialog", u"Accept", None))
     # retranslateUi
-

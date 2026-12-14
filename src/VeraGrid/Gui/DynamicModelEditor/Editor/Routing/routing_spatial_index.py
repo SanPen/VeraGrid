@@ -30,9 +30,13 @@ class RoutingSpatialIndex:
     def __init__(
             self,
             connection_geometry: RoutingConnectionGeometry,
-            cell_size: float = 256.0,
+            cell_size: float = 64.0,
     ) -> None:
         """Build one temporary spatial lookup from routing-core geometry.
+
+        Small cells keep the candidates of a short search edge few: an edge
+        only meets the wires of the cells around it, not those of a wide
+        neighbourhood.
 
         :param connection_geometry: Immutable obstacle snapshot to index.
         :param cell_size: Width and height of every spatial bucket.
@@ -94,18 +98,26 @@ class RoutingSpatialIndex:
             self,
             start_position: RoutingPoint,
             end_position: RoutingPoint,
+            margin: float,
     ) -> tuple[RoutingSegmentObstacle, ...]:
-        """Return foreign segments in cells touched by a segment bounding box.
+        """Return foreign segments in cells touched by a widened segment bounding box.
+
+        The margin covers segments that count as touching without sharing a
+        point, such as a parallel wire within the alignment tolerance that
+        lies in the neighbouring cell.
 
         :param start_position: First candidate-segment endpoint.
         :param end_position: Second candidate-segment endpoint.
+        :param margin: Distance by which the bounding box grows on every side.
         :return: Deduplicated candidate segment obstacles.
         """
         candidates_by_identifier: dict[tuple[int, int], RoutingSegmentObstacle] = dict()
         cell_key: tuple[int, int]
-        for cell_key in self._build_cell_keys_for_points(
-                start_position=start_position,
-                end_position=end_position,
+        for cell_key in self._build_cell_keys(
+                minimum_x=min(start_position.get_x(), end_position.get_x()) - margin,
+                maximum_x=max(start_position.get_x(), end_position.get_x()) + margin,
+                minimum_y=min(start_position.get_y(), end_position.get_y()) - margin,
+                maximum_y=max(start_position.get_y(), end_position.get_y()) + margin,
         ):
             cell_segments: list[RoutingSegmentObstacle] | None = self._segments_by_cell.get(cell_key, None)
             if cell_segments is not None:

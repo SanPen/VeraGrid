@@ -11,6 +11,115 @@ a two-phase-to-earth fault. In overhead line systems, about 90% of faults occur 
 phase-to-ground. Weather events such as lightning, wind, ice, and salt pollution are the main causes, followed by
 equipment failures and human error.
 
+---
+
+## 0. Zero-to-Hero Guide: Short-Circuit Analysis
+
+This section takes you from the physics of pre-fault network linearization and Thévenin/Norton equivalents to simulating balanced and unbalanced faults in either the $abc$ phase reference frame or sequence components in VeraGrid.
+
+### 0.1 Academic & Physical Foundations
+
+#### Level 1 — Why Short-Circuit Studies Matter
+Short-circuit calculations determine peak fault currents, short-circuit MVA, and post-fault bus voltages when a fault occurs between phases or between phase(s) and earth (with single line-to-ground faults accounting for ~70% of overhead line faults). These quantities are critical for sizing circuit breakers, verifying thermal/mechanical withstand of transformers and grounding systems, and coordinating protection relays.
+
+#### Level 2 — Pre-Fault Power Flow & Network Linearization
+Rather than running an iterative non-linear solver during a fault, VeraGrid first solves a pre-fault power flow ($\vec{U}_{pf}, \vec{S}_{pf}$) and **linearizes** the entire network into passive admittances so the faulted state is solved directly via Ohm's law:
+- **Loads:** Constant-power ($\vec{S}_0$) and constant-current ($\vec{I}_0$) loads are converted to equivalent admittances using the pre-fault voltage $\vec{U}_{pf}$ and added to constant-admittance loads $\vec{Y}_0$:
+
+$$
+\vec{Y}_{0_S} = \frac{\vec{S}_0^*}{U_{pf}^2}, \qquad \vec{Y}_{0_I} = \frac{\vec{I}_0}{\vec{U}_{pf}}, \qquad \vec{Y}_{\text{loads}} = \vec{Y}_0 + \vec{Y}_{0_S} + \vec{Y}_{0_I}
+$$
+
+- **Generators:** A generator's internal flux—and thus its internal EMF $\vec{E}$—remains constant at the instant of the fault. Using its $3 \times 3$ $abc$ impedance matrix (or sequence impedances $Z_0, Z_1, Z_2$ transformed via Fortescue's matrix with $\vec{a} = e^{j2\pi/3}$), VeraGrid converts the Thévenin source into a bus-referenced **Norton current** $\vec{I}_N = \vec{Y}_{\text{gen}} \vec{E}$:
+
+$$
+\vec{E} = \vec{U}_{pf} + \vec{Z}_{\text{gen}} \cdot \vec{I}_{pf} = \vec{U}_{pf} + \frac{\vec{S}_{pf}^*}{\vec{Y}_{\text{gen}} \cdot \vec{U}_{pf}^*}, \qquad \vec{I}_N = \vec{Y}_{\text{gen}} \cdot \vec{E}
+$$
+
+- **Total Linearized System & Fault Admittance:** Adding the branch admittance $\vec{Y}_b$ and the fault admittance $\vec{Y}_f = 1/\vec{Z}_f$ at the faulted bus/phases gives the post-fault bus voltages non-iteratively:
+
+$$
+\vec{Y}_{\text{linear}} = \vec{Y}_b + \vec{Y}_{\text{loads}} + \vec{Y}_{\text{gen}} + \vec{Y}_f, \qquad \vec{U}_{sc} = \vec{Y}_{\text{linear}}^{-1} \cdot \vec{I}_N
+$$
+
+#### Level 3 — Phase Reference Frame vs. Sequence Components in VeraGrid
+VeraGrid supports two complementary formulations:
+- **Phase Reference Frame (`MethodShortCircuit.phases`):** Models the $3 \times 3$ $abc$ phase network directly without sequence transformations. Sequence generator impedances $Z_0, Z_1, Z_2$ are mapped into the $3 \times 3$ $\vec{Z}_{gen_{abc}}$ matrix via Fortescue's $\vec{a} = e^{j2\pi/3}$, and the fault is stamped directly as $\vec{Y}_f$ on the faulted phase(s) (e.g., only the $(a, a)$ entry $\vec{Y}_f^a$ is nonzero for an `LG` fault on phase `a`). Ideal for unbalanced distribution feeders and arbitrary fault types.
+- **Sequence Components:** Classical symmetrical-component formulation for balanced and unbalanced faults (`FaultType.LG`, `LL`, `DLG`, `LLL`, `LLLG`) using positive ($1$), negative ($2$), and zero ($0$) sequence impedance matrices $\mathbf{Z}$. For a 3-phase fault at bus $i$, the fault current and post-fault voltage vector are:
+
+$$
+\mathbf{I}_i = -\frac{\mathbf{V}_{\text{pre-failure}, i}}{\mathbf{Z}_{i, i} + z_f}, \qquad \mathbf{V}_{\text{post-failure}} = \mathbf{V}_{\text{pre-failure}} + \mathbf{Z} \mathbf{I}
+$$
+
+#### Level 4 — Modeling Requirements & Common Pitfalls
+| Pitfall / Symptom | Root Cause | Fix in VeraGrid |
+| :--- | :--- | :--- |
+| **Unrealistic or singular fault currents** | Missing or zero generator/source $Z_0, Z_1, Z_2$ impedances | Populate sequence or $3 \times 3$ $abc$ impedances on all generators/external grids. |
+| **Zero-sequence current vanishes on `LG` / `DLG` faults** | Missing grounding/neutral path or ungrounded transformer/generator connection | Check zero-sequence connections and grounding impedances on transformers and generators. |
+| **Pre-fault power flow diverges before short-circuit** | Base case is unsolvable or missing `pf_results` | Solve and verify `PowerFlowDriver` first, then pass `pf_results=pf.results` into `ShortCircuitDriver`. |
+| **Wrong phase or fault type simulated** | `ShortCircuitEvent` missing or misconfigured `phases`/`fault_type` | Verify `device`, `fault_type`, `method`, and `phases` on the attached `ShortCircuitEvent`. |
+
+---
+
+### 0.2 Step-by-Step Practical Guide
+
+#### Step 1 — Checklist of Required Grid Elements
+Before running a short-circuit study, verify your `MultiCircuit` contains:
+1. **Solvable Base AC Grid**: At least one Slack bus, valid branch impedances, and loads/generators so the pre-fault power flow converges.
+2. **Generator Short-Circuit Impedances**: Sequence impedances ($Z_0, Z_1, Z_2$) or $3 \times 3$ $abc$ impedance matrices on generators/sources (and zero-sequence branch/transformer parameters for ground faults).
+3. **Fault Definition (`ShortCircuitEvent`)**: Target bus (`device`), `fault_type` (`FaultType.LG`, `LL`, `DLG`, `LLL`, `LLLG`), `method` (`MethodShortCircuit.phases` or sequence), `phases` (e.g., `PhasesShortCircuit.a`), and optional fault impedance $z_f$.
+
+#### Step 2 — Path A: Running Short-Circuit via the VeraGrid GUI
+1. **Attach a Fault Event**: Right-click or select the target bus and attach a **Short-Circuit Event**, specifying the **Fault type** (`LG`, `LL`, `DLG`, `LLL`, `LLLG`), **Method** (phase frame or sequence), affected **Phases**, and fault impedance.
+2. **Run Simulation**: Click **Short-Circuit** on the simulation toolbar (VeraGrid automatically runs the pre-fault power flow if needed).
+3. **Inspect Results**: View post-fault bus voltages, short-circuit power (`SCpower`), and branch fault currents across phases $a, b, c$ or sequences $0, 1, 2$.
+
+#### Step 3 — Path B: Complete Python API Workflow
+```python
+import VeraGridEngine as gce
+
+# 1. Load grid
+grid = gce.open_file("path/to/South Island of New Zealand.veragrid")
+fault_index = 2
+
+# 2. Quick one-liner (auto-runs pre-fault power flow)
+quick_res = gce.short_circuit(grid, fault_index, fault_type=gce.FaultType.LG)
+print("Quick LG Short-Circuit Power:", quick_res.SCpower[fault_index])
+
+# 3. Explicit workflow: pre-fault PowerFlowDriver + ShortCircuitEvent + ShortCircuitDriver
+pf_options = gce.PowerFlowOptions()
+pf = gce.PowerFlowDriver(grid, pf_options)
+pf.run()
+
+grid.add_short_circuit_event(
+    gce.ShortCircuitEvent(
+        device=grid.buses[fault_index],
+        fault_type=gce.FaultType.LG,
+        method=gce.MethodShortCircuit.phases,
+        phases=gce.PhasesShortCircuit.a,
+    )
+)
+
+sc_options = gce.ShortCircuitOptions()
+sc = gce.ShortCircuitDriver(
+    grid,
+    options=sc_options,
+    pf_options=pf_options,
+    pf_results=pf.results,
+)
+sc.run()
+
+print("Short-Circuit Power at faulted bus:", sc.results.SCpower[fault_index])
+print("Positive-sequence bus voltages:", sc.results.voltage1)
+```
+
+#### Step 4 — Interpreting `ShortCircuitResults`
+- **`SCpower`**: Complex short-circuit power at each bus (MVA), used to assess fault level against switchgear interrupting ratings.
+- **Sequence Quantities (`voltage1/2/0`, `If1/2/0`, `It1/2/0`, `Sf1/2/0`)**: Positive-, negative-, and zero-sequence bus voltages and branch currents/flows; balanced 3-phase faults excite only sequence `1`, whereas `LG`/`DLG` faults excite `0`, `1`, and `2`.
+- **Phase Quantities (`voltageN`, etc.)**: Neutral and phase-resolved voltages/currents when running in the phase reference frame.
+
+---
+
 ## Short-Circuit in the Phase Reference Frame
 
 In VeraGrid, modelling the network directly in the phase reference frame allows short-circuit faults of any type to be

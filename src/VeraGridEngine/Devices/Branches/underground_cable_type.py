@@ -276,14 +276,14 @@ class UndergroundCableType(EditableDevice):
                 or not math.isfinite(self.main_insulation_thickness) or self.main_insulation_thickness <= 0.0
                 or not math.isfinite(self.get_sheath_area_m2()) or self.get_sheath_area_m2() <= 0.0):
             raise ValueError('Sheath annular area and its defining dimensions must be finite and positive')
-        for layer in ('core', 'sheath'):
+        for layer, resistance, resistivity, factor in (
+            ('core', self.core_dc_resistance, self.core_resistivity, self.core_filling_factor),
+            ('sheath', self.sheath_dc_resistance, self.sheath_resistivity, self.sheath_filling_factor),
+        ):
             if self.resistance_input == CableResistanceInput.DcResistance:
-                resistance = getattr(self, f'{layer}_dc_resistance')
                 if not math.isfinite(resistance) or resistance <= 0.0:
                     raise ValueError(f'{layer.capitalize()} DC resistance must be finite and positive')
             else:
-                resistivity = getattr(self, f'{layer}_resistivity')
-                factor = getattr(self, f'{layer}_filling_factor')
                 if not math.isfinite(resistivity) or resistivity <= 0.0:
                     raise ValueError(f'{layer.capitalize()} resistivity must be finite and positive')
                 if not math.isfinite(factor) or not 0.0 < factor <= 100.0:
@@ -297,7 +297,7 @@ class UndergroundCableType(EditableDevice):
             return self.resistance_input == CableResistanceInput.Resistivity
         return super().is_property_editable(prop)
 
-    def set_value(self, prop: GCProp, t_idx: int | None, value: Any) -> None:
+    def set_value(self, prop: GCProp, t_idx: int | None, scn_idx: int, value: Any) -> None:
         """Apply GUI edits, preserving resistance when switching input method.
 
         Snapshot setters used by file loading deliberately bypass this UI
@@ -314,13 +314,19 @@ class UndergroundCableType(EditableDevice):
                     self._sheath_dc_resistance = self.sheath_dc_resistance
                 else:
                     # Preserve each layer's R when returning to material inputs.
-                    for layer, properties in (('core', self.get_core_material_properties()),
-                                               ('sheath', self.get_sheath_material_properties())):
-                        factor = getattr(self, f'{layer}_filling_factor')
-                        if not math.isfinite(factor) or not 0.0 < factor <= 100.0:
-                            factor = 100.0
-                        setattr(self, f'{layer}_resistivity', properties[0] * factor / 100.0)
-                        setattr(self, f'{layer}_filling_factor', factor)
+                    core_properties = self.get_core_material_properties()
+                    core_factor: float = self.core_filling_factor
+                    if not math.isfinite(core_factor) or not 0.0 < core_factor <= 100.0:
+                        core_factor = 100.0
+                    self.core_resistivity = core_properties[0] * core_factor / 100.0
+                    self.core_filling_factor = core_factor
+
+                    sheath_properties = self.get_sheath_material_properties()
+                    sheath_factor: float = self.sheath_filling_factor
+                    if not math.isfinite(sheath_factor) or not 0.0 < sheath_factor <= 100.0:
+                        sheath_factor = 100.0
+                    self.sheath_resistivity = sheath_properties[0] * sheath_factor / 100.0
+                    self.sheath_filling_factor = sheath_factor
                 self.resistance_input = mode
             return
         if prop.name in ('core_dc_resistance', 'core_resistivity', 'core_filling_factor', 'core_diameter',
@@ -331,7 +337,7 @@ class UndergroundCableType(EditableDevice):
                 raise ValueError(f'{prop.name} must be finite and positive')
             if prop.name in ('core_filling_factor', 'sheath_filling_factor') and number > 100.0:
                 raise ValueError('Filling factor cannot exceed 100 percent')
-        super().set_value(prop=prop, t_idx=t_idx, value=value)
+        super().set_value(prop=prop, t_idx=t_idx, scn_idx=scn_idx, value=value)
 
     @property
     def core_dc_resistance(self) -> float:

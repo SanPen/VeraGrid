@@ -1,0 +1,82 @@
+{
+  "ElmSind": {
+    "typ_id": null,
+    "systp": {
+      "value": "0",
+      "description": "System Type:AC:DC:AC/BI",
+      "unit": " "
+    },
+    "nphase": null,
+    "ucn": {
+      "value": "6.0",
+      "description": "Ratings: Rated Voltage",
+      "unit": "kV"
+    },
+    "Sn": {
+      "value": "1.0",
+      "description": "Ratings: Rated Power",
+      "unit": "MVA"
+    },
+    "Curn": {
+      "value": "0.09622505307197571",
+      "description": "Ratings: Rated Current",
+      "unit": "kA"
+    },
+    "uk": {
+      "value": "0.0",
+      "description": "Impedance: Short-Circuit Voltage uk",
+      "unit": "%"
+    },
+    "ukr": {
+      "value": "0.0",
+      "description": "Impedance: Short-Circuit Voltage (Re(uk)) ukr",
+      "unit": "%"
+    },
+    "Pcu": {
+      "value": "0.0",
+      "description": "Impedance: Copper Losses",
+      "unit": "kW"
+    },
+    "Zd": {
+      "value": "0.0",
+      "description": "Impedance: Impedance (absolute) Zd",
+      "unit": "Ohm"
+    },
+    "rrea": {
+      "value": "0.0",
+      "description": "Impedance: Resistance, R",
+      "unit": "Ohm"
+    },
+    "xrea": {
+      "value": "0.0",
+      "description": "Impedance: Reactance, X",
+      "unit": "Ohm"
+    },
+    "lrea": {
+      "value": "0.0",
+      "description": "Impedance: Inductance, L",
+      "unit": "mH"
+    },
+    "R0toR1": {
+      "value": "1.0",
+      "description": "Zero sequence impedance: R0/R1 ratio",
+      "unit": " "
+    },
+    "X0toX1": {
+      "value": "1.0",
+      "description": "Zero sequence impedance: X0/X1 ratio",
+      "unit": " "
+    },
+    "outserv": {
+      "value": "0",
+      "description": "Out of Service",
+      "unit": " "
+    },
+    "iopt_z": null,
+    "iopt_input": null,
+    "iopt_rating": null,
+    "iopt_sat": null,
+    "iVariable": null
+  },
+  "TypSind_error": "method call failed"
+}

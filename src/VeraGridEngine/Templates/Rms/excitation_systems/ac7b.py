@@ -12,8 +12,8 @@ from VeraGridEngine.Templates.Rms.common.control_realization import ControlReali
 from VeraGridEngine.Templates.Rms.excitation_systems.cascaded_brushless_circuit import CascadedBrushlessCircuit, CascadedLimiterLocation, CascadedPowerSupply
 from VeraGridEngine.Templates.Rms.excitation_systems.compound_excitation_supply import CompoundSupplyParameters, build_compound_supply
 from VeraGridEngine.Templates.Rms.excitation_systems.st4c import CompoundExcitationSource, CompoundSupplementLocation
-from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _esst3a_fex
-from VeraGridEngine.Templates.Rms.excitation_systems.ieeex1_ieeest_rms_template import _quadratic_saturation_coefficients
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import esst3a_fex
+from VeraGridEngine.Templates.Rms.excitation_systems.ieeex1_ieeest_rms_template import quadratic_saturation_coefficients
 from VeraGridEngine.Templates.Rms.excitation_systems.ac8b import initial_internal_exciter_voltage
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
@@ -227,12 +227,12 @@ def build_cascaded_brushless_exciter(vf: VarFactory, name: str | None = None,
         se2: Var = c.parameter('SE2',p.se2)
         threshold: Expr
         coefficient: Expr
-        threshold,coefficient = _quadratic_saturation_coefficients(e1,se1,e2,se2)
+        threshold,coefficient = quadratic_saturation_coefficients(e1,se1,e2,se2)
         loss = coefficient*sym.max(winding-threshold,Const(0.))**2
         loss0 = coefficient*sym.max(winding0-threshold,Const(0.))**2
     equivalent0: Expr = ke*winding0+loss0+kd*current0
     equivalent: Var = c.algebraic('CurrentEquivalentPu',ke*winding+loss+kd*current,equivalent0)
-    delivered: Expr = winding*_esst3a_fex(sym.safe_divide(kc*current,winding,1.))
+    delivered: Expr = winding*esst3a_fex(sym.safe_divide(kc*current,winding,1.))
     field: Var = c.algebraic('EfdPu',delivered,field0)
     supply0: Expr
     supply: Expr

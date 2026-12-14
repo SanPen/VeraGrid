@@ -876,17 +876,20 @@ class PlotDialogue(QtWidgets.QMainWindow):
         self.ui.seriesTreeWidget.blockSignals(True)
         tree_item_index: int
         for tree_item_index in range(self.ui.seriesTreeWidget.topLevelItemCount()):
-            group_item: QtWidgets.QTreeWidgetItem = self.ui.seriesTreeWidget.topLevelItem(tree_item_index)
-            child_index: int
-            for child_index in range(group_item.childCount()):
-                tree_item: QtWidgets.QTreeWidgetItem = group_item.child(child_index)
-                tree_item.setCheckState(0, QtCore.Qt.CheckState.Checked if visible
-                                        else QtCore.Qt.CheckState.Unchecked)
-                series_index_value: object = tree_item.data(0, QtCore.Qt.ItemDataRole.UserRole)
-                if isinstance(series_index_value, int):
-                    chart.set_series_visible(series_index=series_index_value, visible=visible)
-                else:
-                    pass
+            group_item: QtWidgets.QTreeWidgetItem | None = self.ui.seriesTreeWidget.topLevelItem(tree_item_index)
+            if group_item is not None:
+                child_index: int
+                for child_index in range(group_item.childCount()):
+                    tree_item: QtWidgets.QTreeWidgetItem = group_item.child(child_index)
+                    tree_item.setCheckState(0, QtCore.Qt.CheckState.Checked if visible
+                                            else QtCore.Qt.CheckState.Unchecked)
+                    series_index_value: object = tree_item.data(0, QtCore.Qt.ItemDataRole.UserRole)
+                    if isinstance(series_index_value, int):
+                        chart.set_series_visible(series_index=series_index_value, visible=visible)
+                    else:
+                        pass
+            else:
+                pass
         self.ui.seriesTreeWidget.blockSignals(False)
         chart.update()
         self._filter_series_selector(text=self.ui.seriesSearchLineEdit.text())
@@ -900,26 +903,29 @@ class PlotDialogue(QtWidgets.QMainWindow):
         search_text: str = text.casefold()
         item_index: int
         for item_index in range(self.ui.seriesTreeWidget.topLevelItemCount()):
-            group_item: QtWidgets.QTreeWidgetItem = self.ui.seriesTreeWidget.topLevelItem(item_index)
-            has_visible_child: bool = False
-            child_index: int
-            for child_index in range(group_item.childCount()):
-                parent_item: QtWidgets.QTreeWidgetItem = group_item.child(child_index)
-                if parent_item.childCount() > 0:
-                    has_visible_grandchild: bool = False
-                    grandchild_index: int
-                    for grandchild_index in range(parent_item.childCount()):
-                        tree_item: QtWidgets.QTreeWidgetItem = parent_item.child(grandchild_index)
-                        visible: bool = search_text in tree_item.text(0).casefold()
-                        tree_item.setHidden(not visible)
-                        has_visible_grandchild = has_visible_grandchild or visible
-                    parent_item.setHidden(not has_visible_grandchild)
-                    has_visible_child = has_visible_child or has_visible_grandchild
-                else:
-                    visible = search_text in parent_item.text(0).casefold()
-                    parent_item.setHidden(not visible)
-                    has_visible_child = has_visible_child or visible
-            group_item.setHidden(not has_visible_child)
+            group_item: QtWidgets.QTreeWidgetItem | None = self.ui.seriesTreeWidget.topLevelItem(item_index)
+            if group_item is not None:
+                has_visible_child: bool = False
+                child_index: int
+                for child_index in range(group_item.childCount()):
+                    parent_item: QtWidgets.QTreeWidgetItem = group_item.child(child_index)
+                    if parent_item.childCount() > 0:
+                        has_visible_grandchild: bool = False
+                        grandchild_index: int
+                        for grandchild_index in range(parent_item.childCount()):
+                            tree_item: QtWidgets.QTreeWidgetItem = parent_item.child(grandchild_index)
+                            visible: bool = search_text in tree_item.text(0).casefold()
+                            tree_item.setHidden(not visible)
+                            has_visible_grandchild = has_visible_grandchild or visible
+                        parent_item.setHidden(not has_visible_grandchild)
+                        has_visible_child = has_visible_child or has_visible_grandchild
+                    else:
+                        visible = search_text in parent_item.text(0).casefold()
+                        parent_item.setHidden(not visible)
+                        has_visible_child = has_visible_child or visible
+                group_item.setHidden(not has_visible_child)
+            else:
+                pass
 
     def _set_series_visibility(self, tree_item: QtWidgets.QTreeWidgetItem, column: int) -> None:
         """Apply one tree checkbox change to a chart series or complete group.
@@ -1013,17 +1019,20 @@ class PlotDialogue(QtWidgets.QMainWindow):
         else:
             pass
         for item_index in range(self.ui.seriesTreeWidget.topLevelItemCount()):
-            group_item: QtWidgets.QTreeWidgetItem = self.ui.seriesTreeWidget.topLevelItem(item_index)
-            child_index: int
-            for child_index in range(group_item.childCount()):
-                unit_item = group_item.child(child_index)
-                series_child_index: int
-                for series_child_index in range(unit_item.childCount()):
-                    tree_item = unit_item.child(series_child_index)
-                    series_index_value: object = tree_item.data(0, QtCore.Qt.ItemDataRole.UserRole)
-                    checked: bool = isinstance(series_index_value, int) and series_index_value in selected_indices
-                    tree_item.setCheckState(0, QtCore.Qt.CheckState.Checked if checked
-                                            else QtCore.Qt.CheckState.Unchecked)
+            group_item: QtWidgets.QTreeWidgetItem | None = self.ui.seriesTreeWidget.topLevelItem(item_index)
+            if group_item is not None:
+                child_index: int
+                for child_index in range(group_item.childCount()):
+                    unit_item = group_item.child(child_index)
+                    series_child_index: int
+                    for series_child_index in range(unit_item.childCount()):
+                        tree_item = unit_item.child(series_child_index)
+                        series_index_value: object = tree_item.data(0, QtCore.Qt.ItemDataRole.UserRole)
+                        checked: bool = isinstance(series_index_value, int) and series_index_value in selected_indices
+                        tree_item.setCheckState(0, QtCore.Qt.CheckState.Checked if checked
+                                                else QtCore.Qt.CheckState.Unchecked)
+            else:
+                pass
         self.ui.seriesTreeWidget.blockSignals(False)
         self._filter_series_selector(text=self.ui.seriesSearchLineEdit.text())
 
@@ -1125,9 +1134,11 @@ class PlotDialogue(QtWidgets.QMainWindow):
             file_dialog.destroyed.connect(self._clear_active_save_dialog)
             self._active_save_dialog = file_dialog
             file_dialog.open()
-        else:
+        elif self._active_save_dialog is not None:
             self._active_save_dialog.raise_()
             self._active_save_dialog.activateWindow()
+        else:
+            pass
 
     def _save_selected_image(self, file_name: str) -> None:
         """Export the current chart after the non-modal file chooser selects a path.

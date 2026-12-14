@@ -18,6 +18,16 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.value_curve import SiennaValueCurve
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.emission_basis import parse_sienna_emission_basis
+from VeraGridEngine.IO.sienna.devices.core.common.energy_unit import parse_sienna_energy_unit
+from VeraGridEngine.IO.sienna.devices.core.common.mass_unit import parse_sienna_mass_unit
+from VeraGridEngine.IO.sienna.devices.core.common.pollutant_type import parse_sienna_pollutant_type
+from VeraGridEngine.IO.sienna.devices.core.common.value_curve import parse_sienna_value_curve
+from VeraGridEngine.IO.sienna.devices.core.common.emission_basis import sienna_emission_basis_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.energy_unit import sienna_energy_unit_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.mass_unit import sienna_mass_unit_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.pollutant_type import sienna_pollutant_type_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.value_curve import sienna_value_curve_to_json
 
 class SiennaEmissionsData(SiennaSchemaModel):
     """Expose every declared EmissionsData property through fixed slots."""
@@ -48,11 +58,6 @@ def parse_sienna_emissions_data(data: dict[str, Any]) -> SiennaEmissionsData:
     :return: Typed EmissionsData object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.emission_basis import parse_sienna_emission_basis
-    from VeraGridEngine.IO.sienna.devices.core.common.energy_unit import parse_sienna_energy_unit
-    from VeraGridEngine.IO.sienna.devices.core.common.mass_unit import parse_sienna_mass_unit
-    from VeraGridEngine.IO.sienna.devices.core.common.pollutant_type import parse_sienna_pollutant_type
-    from VeraGridEngine.IO.sienna.devices.core.common.value_curve import parse_sienna_value_curve
     return SiennaEmissionsData(id=get_required_value(data, 'id', 'EmissionsData'), name=get_required_value(data, 'name', 'EmissionsData'), pollutant=parse_sienna_pollutant_type(get_required_value(data, 'pollutant', 'EmissionsData')), emission_rate=parse_sienna_value_curve(get_required_value(data, 'emission_rate', 'EmissionsData')), basis=parse_sienna_emission_basis(get_required_value(data, 'basis', 'EmissionsData')), start_up_adder=data.get('start_up_adder', None), mass_unit=None if data.get('mass_unit', None) is None else parse_sienna_mass_unit(data.get('mass_unit', None)), energy_unit=parse_sienna_energy_unit(get_required_value(data, 'energy_unit', 'EmissionsData')), gwp=data.get('gwp', None), available=data.get('available', None))
 
 def sienna_emissions_data_to_json(value: SiennaEmissionsData) -> dict[str, Any]:
@@ -61,9 +66,4 @@ def sienna_emissions_data_to_json(value: SiennaEmissionsData) -> dict[str, Any]:
     :param value: Typed EmissionsData object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.emission_basis import sienna_emission_basis_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.energy_unit import sienna_energy_unit_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.mass_unit import sienna_mass_unit_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.pollutant_type import sienna_pollutant_type_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.value_curve import sienna_value_curve_to_json
     return {'id': value.id, 'name': value.name, 'pollutant': sienna_pollutant_type_to_json(value.pollutant), 'emission_rate': sienna_value_curve_to_json(value.emission_rate), 'basis': sienna_emission_basis_to_json(value.basis), 'start_up_adder': value.start_up_adder, 'mass_unit': None if value.mass_unit is None else sienna_mass_unit_to_json(value.mass_unit), 'energy_unit': sienna_energy_unit_to_json(value.energy_unit), 'gwp': value.gwp, 'available': value.available}

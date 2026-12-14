@@ -29,12 +29,21 @@ def convert_areas(circuit: MultiCircuit,
         area_idx_dict[m_area.area_i] = (a, m_area.bus_i)
         circuit.add_area(a)
 
+    # BUS_AREA is authoritative even when the optional legacy areas table is absent.
+    for m_bus in m_grid.buses:
+        if m_bus.bus_area not in area_idx_dict:
+            area: dev.Area = dev.Area(name=f"Area {m_bus.bus_area}", code=str(m_bus.bus_area))
+            area_idx_dict[m_bus.bus_area] = (area, -1)
+            circuit.add_area(area)
+        else:
+            pass
+
     return area_idx_dict
 
 
 def convert_buses(circuit: MultiCircuit,
                   m_grid: MatpowerCircuit,
-                  area_idx_dict) -> Dict[int, dev.Bus]:
+                  area_idx_dict: Dict[int, Tuple[dev.Area, int]]) -> Dict[int, dev.Bus]:
     """
     Parse Matpower / FUBM Matpower bus data into VeraGrid
     :param circuit: MultiCircuit instance
@@ -50,6 +59,7 @@ def convert_buses(circuit: MultiCircuit,
 
     # Buses
     bus_dict: Dict[int, dev.Bus] = dict()
+    zone_idx_dict: Dict[int, dev.Zone] = dict()
 
     for i in range(len(m_grid.buses)):
 
@@ -68,6 +78,14 @@ def convert_buses(circuit: MultiCircuit,
             area = None
 
         code = str(m_bus.bus_i)
+        # ZONE is an independent loss-zone label; it need not nest within one area.
+        zone: dev.Zone | None = zone_idx_dict.get(m_bus.zone, None)
+        if zone is None:
+            zone = dev.Zone(name=f"Zone {m_bus.zone}", code=str(m_bus.zone))
+            zone_idx_dict[m_bus.zone] = zone
+            circuit.add_zone(zone)
+        else:
+            pass
 
         bus = dev.Bus(name=m_bus.name,
                       code=code,
@@ -75,6 +93,7 @@ def convert_buses(circuit: MultiCircuit,
                       vmax=m_bus.vmax,
                       vmin=m_bus.vmin,
                       area=area,
+                      zone=zone,
                       is_slack=is_slack,
                       Vm0=m_bus.vm,
                       Va0=np.deg2rad(m_bus.va))
@@ -83,7 +102,7 @@ def convert_buses(circuit: MultiCircuit,
         bus_dict[m_bus.bus_i] = bus
 
         # determine if the bus is set as slack manually
-        bus.set_is_slack_at(t=None, val=m_bus.bus_type == REF)
+        bus.set_is_slack_at(t=None, val=m_bus.bus_type == REF, scn_idx=0)
 
         # Add the bus to the circuit buses
         circuit.add_bus(bus)

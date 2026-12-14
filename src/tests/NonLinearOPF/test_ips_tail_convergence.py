@@ -3,14 +3,20 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 
+import os
 from types import SimpleNamespace
 
 import numpy as np
 
+import VeraGridEngine.api as vg
+from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
+from VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem import NonLinearOptimalPfProblem
 from VeraGridEngine.Simulations.OPF.NumericalMethods.newton_raphson_ips_fx import (
     compute_adaptive_sigma,
     has_tail_converged,
+    interior_point_solver,
 )
+from VeraGridEngine.basic_structures import Logger
 
 
 def test_large_case_damped_tail_accepts_narrow_stalled_tail() -> None:
@@ -77,3 +83,42 @@ def test_compute_adaptive_sigma_caps_aggressive_centering() -> None:
                                    alpha_p=1.0,
                                    alpha_d=1.0)
     assert sigma == 0.5
+
+
+def test_step_control_backtracking_converges_without_matmul_error() -> None:
+    """
+    Ensure step_control=True backtracking evaluates dx1 @ (lxx @ dx1) cleanly.
+    """
+    grid_path: str = os.path.join(
+        os.path.dirname(__file__), '..', 'data', 'grids', 'AC-DC OPF tight VSC.veragrid',
+    )
+    grid = vg.open_file(grid_path)
+    nc = compile_numerical_circuit_at(grid, t_idx=None, scn_idx=0)
+    options = vg.OptimalPowerFlowOptions(
+        solver=vg.SolverType.NONLINEAR_OPF,
+        ips_method=vg.SolverType.NR,
+        ips_tolerance=1e-6,
+        ips_iterations=300,
+        acopf_mode=vg.AcOpfMode.ACOPFslacks,
+        ips_init_with_pf=False,
+    )
+    problem = NonLinearOptimalPfProblem(
+        nc=nc,
+        options=options,
+        pf_init=False,
+        Sbus_pf=nc.get_power_injections_pu(),
+        voltage_pf=nc.bus_data.Vbus,
+        logger=Logger(),
+    )
+    sol = interior_point_solver(
+        problem=problem,
+        max_iter=300,
+        tol=1e-6,
+        pf_init=False,
+        trust=0.2,
+        verbose=0,
+        step_control=True,
+        xi=0.995,
+    )
+    assert np.isfinite(sol.error)
+    assert sol.iterations > 0

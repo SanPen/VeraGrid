@@ -1,0 +1,564 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dgs.writer.common &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dgs.writer.common</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.dgs.writer.common</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.branches.elmsind</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmSind</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.branches.elmtr2</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmTr2</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.branches.staswitch</span><span class="w"> </span><span class="kn">import</span> <span class="n">StaSwitch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.substations.elmterm</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmTerm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.types.typswitch</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypSwitch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.types.typtr2</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypTr2</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.dgs_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">DgsCircuit</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Tuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dev</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">SwitchGraphicType</span><span class="p">,</span> <span class="n">TapChangerTypes</span><span class="p">,</span> <span class="n">TapModuleControl</span><span class="p">,</span> <span class="n">WindingType</span>
+
+
+
+<span class="n">SQRT3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="winding_type_to_pf_code">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.writer.html#VeraGridEngine.IO.dgs.writer.common.winding_type_to_pf_code">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">winding_type_to_pf_code</span><span class="p">(</span><span class="n">winding_type</span><span class="p">:</span> <span class="n">WindingType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Convert a VeraGrid winding connection to the PowerFactory/DGS code.</span>
+
+<span class="sd">    :param winding_type: VeraGrid winding connection</span>
+<span class="sd">    :return: PowerFactory connection code</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">conversion_dict</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">WindingType</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">WindingType</span><span class="o">.</span><span class="n">FloatingStar</span><span class="p">:</span> <span class="s2">&quot;Y&quot;</span><span class="p">,</span>
+        <span class="n">WindingType</span><span class="o">.</span><span class="n">NeutralStar</span><span class="p">:</span> <span class="s2">&quot;Y&quot;</span><span class="p">,</span>
+        <span class="n">WindingType</span><span class="o">.</span><span class="n">GroundedStar</span><span class="p">:</span> <span class="s2">&quot;YN&quot;</span><span class="p">,</span>
+        <span class="n">WindingType</span><span class="o">.</span><span class="n">Delta</span><span class="p">:</span> <span class="s2">&quot;D&quot;</span><span class="p">,</span>
+        <span class="n">WindingType</span><span class="o">.</span><span class="n">FloatingZigZag</span><span class="p">:</span> <span class="s2">&quot;Z&quot;</span><span class="p">,</span>
+        <span class="n">WindingType</span><span class="o">.</span><span class="n">NeutralZigZag</span><span class="p">:</span> <span class="s2">&quot;ZN&quot;</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">conversion_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">winding_type</span><span class="p">,</span> <span class="s2">&quot;Y&quot;</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="switch_graphic_type_to_pf_usage">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.writer.html#VeraGridEngine.IO.dgs.writer.common.switch_graphic_type_to_pf_usage">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">switch_graphic_type_to_pf_usage</span><span class="p">(</span><span class="n">graphic_type</span><span class="p">:</span> <span class="n">SwitchGraphicType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Convert a VeraGrid switch graphic type into PowerFactory usage fields.</span>
+
+<span class="sd">    :param graphic_type: VeraGrid graphic type</span>
+<span class="sd">    :return: Tuple with iUse and aUsage</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">graphic_type</span> <span class="o">==</span> <span class="n">SwitchGraphicType</span><span class="o">.</span><span class="n">Disconnector</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;DIS&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;CBK&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="add_element_cubicles_with_state">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.writer.html#VeraGridEngine.IO.dgs.writer.common.add_element_cubicles_with_state">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_element_cubicles_with_state</span><span class="p">(</span>
+        <span class="n">dgs_grid</span><span class="p">:</span> <span class="n">DgsCircuit</span><span class="p">,</span>
+        <span class="n">element_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">dgs_buses</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ElmTerm</span><span class="p">],</span>
+        <span class="n">switch_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">switch_type_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+        <span class="n">switch_iuse</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="n">switch_usage</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;CBK&quot;</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Add cubicles and patch the generated StaSwitch state metadata.</span>
+
+<span class="sd">    :param dgs_grid: Target DGS circuit</span>
+<span class="sd">    :param element_id: DGS element ID</span>
+<span class="sd">    :param dgs_buses: Connected buses</span>
+<span class="sd">    :param switch_state: Optional cubicle switch state</span>
+<span class="sd">    :param switch_type_id: Optional TypSwitch pointer</span>
+<span class="sd">    :param switch_iuse: StaSwitch use code</span>
+<span class="sd">    :param switch_usage: StaSwitch usage string</span>
+<span class="sd">    :return: None</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">switch_count_before</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">dgs_grid</span><span class="o">.</span><span class="n">staswitchs</span><span class="p">)</span>
+    <span class="n">dgs_grid</span><span class="o">.</span><span class="n">add_element_cubicles</span><span class="p">(</span><span class="n">element_id</span><span class="o">=</span><span class="n">element_id</span><span class="p">,</span> <span class="n">dgs_buses</span><span class="o">=</span><span class="n">dgs_buses</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">switch_state</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">new_switches</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">StaSwitch</span><span class="p">]</span> <span class="o">=</span> <span class="n">dgs_grid</span><span class="o">.</span><span class="n">staswitchs</span><span class="p">[</span><span class="n">switch_count_before</span><span class="p">:]</span>
+    <span class="k">for</span> <span class="n">sta_switch</span> <span class="ow">in</span> <span class="n">new_switches</span><span class="p">:</span>
+        <span class="n">sta_switch</span><span class="o">.</span><span class="n">on_off</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">switch_state</span><span class="p">)</span>
+        <span class="n">sta_switch</span><span class="o">.</span><span class="n">typ_id</span> <span class="o">=</span> <span class="n">switch_type_id</span>
+        <span class="n">sta_switch</span><span class="o">.</span><span class="n">iUse</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">switch_iuse</span><span class="p">)</span>
+        <span class="n">sta_switch</span><span class="o">.</span><span class="n">aUsage</span> <span class="o">=</span> <span class="n">switch_usage</span></div>
+
+
+
+<div class="viewcode-block" id="get_bus_voltage_for_branch">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.writer.html#VeraGridEngine.IO.dgs.writer.common.get_bus_voltage_for_branch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_bus_voltage_for_branch</span><span class="p">(</span><span class="n">bus_from</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">,</span> <span class="n">bus_to</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Return the representative nominal voltage for a two-terminal branch.</span>
+
+<span class="sd">    :param bus_from: From bus</span>
+<span class="sd">    :param bus_to: To bus</span>
+<span class="sd">    :return: Nominal voltage in kV</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">bus_to</span><span class="o">.</span><span class="n">Vnom</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="get_bus_voltage_for_injection">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.writer.html#VeraGridEngine.IO.dgs.writer.common.get_bus_voltage_for_injection">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_bus_voltage_for_injection</span><span class="p">(</span><span class="n">bus</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Return the nominal voltage of an injection bus.</span>
+
+<span class="sd">    :param bus: Connection bus</span>
+<span class="sd">    :return: Nominal voltage in kV</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="get_tap_phase_step_angle">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.writer.html#VeraGridEngine.IO.dgs.writer.common.get_tap_phase_step_angle">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_tap_phase_step_angle</span><span class="p">(</span><span class="n">tc_type</span><span class="p">:</span> <span class="n">TapChangerTypes</span><span class="p">,</span> <span class="n">asymmetry_angle_deg</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Convert a VeraGrid tap changer mode into the PowerFactory ``phitr`` angle.</span>
+
+<span class="sd">    :param tc_type: VeraGrid tap changer type</span>
+<span class="sd">    :param asymmetry_angle_deg: VeraGrid asymmetry angle in degrees</span>
+<span class="sd">    :return: PowerFactory tap phase step angle in degrees</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">tc_type</span> <span class="o">==</span> <span class="n">TapChangerTypes</span><span class="o">.</span><span class="n">Asymmetrical</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">asymmetry_angle_deg</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">tc_type</span> <span class="o">==</span> <span class="n">TapChangerTypes</span><span class="o">.</span><span class="n">Symmetrical</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">180.0</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span></div>
+
+
+
+<div class="viewcode-block" id="set_tr2_type_connections_from_branch">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.writer.html#VeraGridEngine.IO.dgs.writer.common.set_tr2_type_connections_from_branch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_tr2_type_connections_from_branch</span><span class="p">(</span><span class="n">tr</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">,</span> <span class="n">tpe</span><span class="p">:</span> <span class="n">TypTr2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Fill the DGS 2W transformer connection fields from the branch orientation.</span>
+
+<span class="sd">    :param tr: VeraGrid transformer</span>
+<span class="sd">    :param tpe: DGS type to populate</span>
+<span class="sd">    :return: None</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">from_voltage</span><span class="p">,</span> <span class="n">to_voltage</span><span class="p">,</span> <span class="n">hv_at_from</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">get_from_to_nominal_voltages</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">from_voltage</span><span class="p">)</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="n">to_voltage</span><span class="p">))</span> <span class="o">&lt;=</span> <span class="mf">1e-9</span><span class="p">:</span>
+        <span class="n">hv_at_from</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">hv_at_from</span><span class="p">:</span>
+        <span class="n">hv_connection</span><span class="p">:</span> <span class="n">WindingType</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">conn_f</span>
+        <span class="n">lv_connection</span><span class="p">:</span> <span class="n">WindingType</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">conn_t</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">hv_connection</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">conn_t</span>
+        <span class="n">lv_connection</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">conn_f</span>
+
+    <span class="n">tpe</span><span class="o">.</span><span class="n">tr2cn_h</span> <span class="o">=</span> <span class="n">winding_type_to_pf_code</span><span class="p">(</span><span class="n">hv_connection</span><span class="p">)</span>
+    <span class="n">tpe</span><span class="o">.</span><span class="n">tr2cn_l</span> <span class="o">=</span> <span class="n">winding_type_to_pf_code</span><span class="p">(</span><span class="n">lv_connection</span><span class="p">)</span>
+    <span class="n">tpe</span><span class="o">.</span><span class="n">nt2ag</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">vector_group_number</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="set_tr2_tap_control_fields_from_vgrid">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.writer.html#VeraGridEngine.IO.dgs.writer.common.set_tr2_tap_control_fields_from_vgrid">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_tr2_tap_control_fields_from_vgrid</span><span class="p">(</span><span class="n">tr</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">,</span> <span class="n">element</span><span class="p">:</span> <span class="n">ElmTr2</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                                           <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Fill the DGS transformer control fields from the VeraGrid branch control state.</span>
+
+<span class="sd">    :param tr: VeraGrid transformer</span>
+<span class="sd">    :param element: DGS transformer element</span>
+<span class="sd">    :return: None</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">tr</span><span class="o">.</span><span class="n">get_tap_module_control_mode_at</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span> <span class="o">==</span> <span class="n">TapModuleControl</span><span class="o">.</span><span class="n">Vm</span><span class="p">:</span>
+        <span class="n">element</span><span class="o">.</span><span class="n">ntrcn</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">element</span><span class="o">.</span><span class="n">usetp</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">get_vset_at</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">element</span><span class="o">.</span><span class="n">ntrcn</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">element</span><span class="o">.</span><span class="n">usetp</span> <span class="o">=</span> <span class="mf">1.0</span>
+
+    <span class="n">element</span><span class="o">.</span><span class="n">usp_low</span> <span class="o">=</span> <span class="mf">0.99</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">usp_up</span> <span class="o">=</span> <span class="mf">1.01</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">t2ldc</span> <span class="o">=</span> <span class="mi">0</span></div>
+
+
+
+<div class="viewcode-block" id="get_table_tap_law">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.writer.html#VeraGridEngine.IO.dgs.writer.common.get_table_tap_law">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_table_tap_law</span><span class="p">(</span><span class="n">tr</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Recover the PowerFactory law behind an exact tap table: 1 + (position - neutral) * step,</span>
+<span class="sd">    or its reciprocal when the tap sits on the to bus.</span>
+
+<span class="sd">    A table with no such law keeps its current module, which is the operating point, on a line</span>
+<span class="sd">    through the neutral. A neutral whose module is not 1 cannot carry it, so the position beside</span>
+<span class="sd">    becomes the neutral, on the side that keeps the direction of the table when it is in range.</span>
+
+<span class="sd">    :param tr: VeraGrid transformer whose tap changer has an exact table and more than one position</span>
+<span class="sd">    :param logger: Logger of the export</span>
+<span class="sd">    :return: Signed step in per unit, neutral position, and whether the tap sits on the to bus</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">tap_changer</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">TapChanger</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">tap_changer</span>
+    <span class="n">neutral</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">tap_changer</span><span class="o">.</span><span class="n">neutral_position</span><span class="p">)</span>
+    <span class="n">position</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">tap_changer</span><span class="o">.</span><span class="n">tap_position</span><span class="p">)</span>
+    <span class="n">positions</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">tap_changer</span><span class="o">.</span><span class="n">total_positions</span><span class="p">)</span> <span class="o">-</span> <span class="n">neutral</span>
+    <span class="n">modules</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">tap_changer</span><span class="o">.</span><span class="n">tap_modules_array</span>
+    <span class="n">span</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">positions</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">positions</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+    <span class="n">step</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">modules</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">modules</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="n">span</span>
+    <span class="n">inverse</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">modules</span>
+    <span class="n">inverse_step</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">inverse</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">inverse</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="n">span</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">modules</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">positions</span> <span class="o">*</span> <span class="n">step</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">step</span><span class="p">,</span> <span class="n">neutral</span><span class="p">,</span> <span class="kc">False</span>
+    <span class="k">elif</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">inverse</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">positions</span> <span class="o">*</span> <span class="n">inverse_step</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">inverse_step</span><span class="p">,</span> <span class="n">neutral</span><span class="p">,</span> <span class="kc">True</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="s2">&quot;Tap table with no PowerFactory law, only its current module is exported&quot;</span><span class="p">,</span>
+                           <span class="n">device</span><span class="o">=</span><span class="n">tr</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">module</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">modules</span><span class="p">[</span><span class="n">position</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">position</span> <span class="o">!=</span> <span class="n">neutral</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">(</span><span class="n">module</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">position</span> <span class="o">-</span> <span class="n">neutral</span><span class="p">),</span> <span class="n">neutral</span><span class="p">,</span> <span class="kc">False</span>
+        <span class="k">elif</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">step</span><span class="p">,</span> <span class="n">neutral</span><span class="p">,</span> <span class="kc">False</span>
+        <span class="k">elif</span> <span class="n">position</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">module</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="kc">False</span>
+        <span class="k">elif</span> <span class="n">position</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">modules</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="ow">or</span> <span class="p">(</span><span class="n">module</span> <span class="o">&gt;</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">step</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">module</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">position</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">module</span><span class="p">,</span> <span class="n">position</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="kc">False</span></div>
+
+
+
+<div class="viewcode-block" id="get_tr3_winding_tap_fields_from_vgrid">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.writer.html#VeraGridEngine.IO.dgs.writer.common.get_tr3_winding_tap_fields_from_vgrid">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_tr3_winding_tap_fields_from_vgrid</span><span class="p">(</span><span class="n">winding</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Winding</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Export a VeraGrid winding tap changer into PowerFactory 3W winding tap fields.</span>
+
+<span class="sd">    :param winding: VeraGrid internal winding</span>
+<span class="sd">    :return: ``(current_position, minimum_position, maximum_position, neutral_position, step_percent, phase_angle)``</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">total_positions</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">winding</span><span class="o">.</span><span class="n">tap_changer</span><span class="o">.</span><span class="n">total_positions</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">total_positions</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">minimum_position</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">maximum_position</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">neutral_position</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">current_position</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">minimum_position</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">maximum_position</span> <span class="o">=</span> <span class="n">total_positions</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="n">neutral_position</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">winding</span><span class="o">.</span><span class="n">tap_changer</span><span class="o">.</span><span class="n">neutral_position</span><span class="p">)</span>
+        <span class="n">current_position</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">winding</span><span class="o">.</span><span class="n">tap_changer</span><span class="o">.</span><span class="n">tap_position</span><span class="p">)</span>
+
+    <span class="n">step_percent</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">winding</span><span class="o">.</span><span class="n">tap_changer</span><span class="o">.</span><span class="n">dV</span><span class="p">)</span> <span class="o">*</span> <span class="mf">100.0</span>
+    <span class="n">phase_angle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">get_tap_phase_step_angle</span><span class="p">(</span>
+        <span class="n">tc_type</span><span class="o">=</span><span class="n">winding</span><span class="o">.</span><span class="n">tap_changer</span><span class="o">.</span><span class="n">tc_type</span><span class="p">,</span>
+        <span class="n">asymmetry_angle_deg</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">winding</span><span class="o">.</span><span class="n">tap_changer</span><span class="o">.</span><span class="n">asymmetry_angle</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">current_position</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">minimum_position</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">maximum_position</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span>
+        <span class="n">neutral_position</span><span class="p">),</span> <span class="n">step_percent</span><span class="p">,</span> <span class="n">phase_angle</span></div>
+
+
+
+<div class="viewcode-block" id="get_transformer3w_side_sort_key">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.writer.html#VeraGridEngine.IO.dgs.writer.common.get_transformer3w_side_sort_key">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_transformer3w_side_sort_key</span><span class="p">(</span>
+        <span class="n">side_data</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">Winding</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Return the nominal-voltage sort key for a 3W transformer side.</span>
+
+<span class="sd">    :param side_data: 3W side tuple used by the exporter</span>
+<span class="sd">    :return: Connected bus nominal voltage in kV</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">side_data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="get_line_export_length">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.writer.html#VeraGridEngine.IO.dgs.writer.common.get_line_export_length">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_line_export_length</span><span class="p">(</span><span class="n">line</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Line</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Return the DGS-exported line length.</span>
+
+<span class="sd">    :param line: VeraGrid line</span>
+<span class="sd">    :return: Export length in km</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">length</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">length</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">1.0</span></div>
+
+
+
+<div class="viewcode-block" id="get_transformer_export_nominal_power">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.writer.html#VeraGridEngine.IO.dgs.writer.common.get_transformer_export_nominal_power">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_transformer_export_nominal_power</span><span class="p">(</span><span class="n">transformer</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">,</span> <span class="n">sbase_mva</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                                          <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Return the nominal transformer rating to use when exporting short-circuit data.</span>
+
+<span class="sd">    :param transformer: VeraGrid transformer</span>
+<span class="sd">    :param sbase_mva: Circuit base power in MVA</span>
+<span class="sd">    :param t: Optional time index</span>
+<span class="sd">    :return: Nominal transformer power in MVA</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">nominal_power</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">Sn</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">nominal_power</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">nominal_power</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">get_rate_at</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">nominal_power</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">nominal_power</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">sbase_mva</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">return</span> <span class="n">nominal_power</span></div>
+
+
+
+<div class="viewcode-block" id="convert_branch_impedance_to_elm_sind">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.writer.html#VeraGridEngine.IO.dgs.writer.common.convert_branch_impedance_to_elm_sind">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">convert_branch_impedance_to_elm_sind</span><span class="p">(</span>
+        <span class="n">branch</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">SeriesReactance</span><span class="p">,</span>
+        <span class="n">new_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">fold_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">sbase_mva</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">t</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ElmSind</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Convert a VeraGrid series reactance into a DGS ``ElmSind``.</span>
+
+<span class="sd">    :param branch: VeraGrid series reactance</span>
+<span class="sd">    :param new_id: DGS element ID</span>
+<span class="sd">    :param fold_id: Parent folder ID</span>
+<span class="sd">    :param sbase_mva: Circuit base power in MVA</span>
+<span class="sd">    :return: DGS series impedance element</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">element</span> <span class="o">=</span> <span class="n">ElmSind</span><span class="p">()</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">ID</span> <span class="o">=</span> <span class="n">new_id</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">loc_name</span> <span class="o">=</span> <span class="n">branch</span><span class="o">.</span><span class="n">name</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">fold_id</span> <span class="o">=</span> <span class="n">fold_id</span>
+
+    <span class="n">bus_voltage_kv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">get_bus_voltage_for_branch</span><span class="p">(</span><span class="n">branch</span><span class="o">.</span><span class="n">bus_from</span><span class="p">,</span> <span class="n">branch</span><span class="o">.</span><span class="n">bus_to</span><span class="p">)</span>
+    <span class="n">z_pu</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">branch</span><span class="o">.</span><span class="n">R</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">branch</span><span class="o">.</span><span class="n">R</span><span class="p">)</span> <span class="o">+</span> <span class="nb">float</span><span class="p">(</span><span class="n">branch</span><span class="o">.</span><span class="n">X</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">branch</span><span class="o">.</span><span class="n">X</span><span class="p">))</span>
+
+    <span class="n">element</span><span class="o">.</span><span class="n">ucn</span> <span class="o">=</span> <span class="n">bus_voltage_kv</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">Sn</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">sbase_mva</span><span class="p">)</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">uk</span> <span class="o">=</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="n">z_pu</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">Pcu</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">branch</span><span class="o">.</span><span class="n">R</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">sbase_mva</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1000.0</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">outserv</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">branch</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span> <span class="k">else</span> <span class="mi">1</span>
+
+    <span class="k">return</span> <span class="n">element</span></div>
+
+
+
+<div class="viewcode-block" id="convert_switch_to_dgs_type">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.writer.html#VeraGridEngine.IO.dgs.writer.common.convert_switch_to_dgs_type">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">convert_switch_to_dgs_type</span><span class="p">(</span>
+        <span class="n">switch</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Switch</span><span class="p">,</span>
+        <span class="n">new_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">fold_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">sbase_mva</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">t</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TypSwitch</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Convert a VeraGrid switch electrical data into a DGS ``TypSwitch``.</span>
+
+<span class="sd">    :param switch: VeraGrid switch</span>
+<span class="sd">    :param new_id: DGS type ID</span>
+<span class="sd">    :param fold_id: Parent folder ID</span>
+<span class="sd">    :param sbase_mva: Circuit base power in MVA</span>
+<span class="sd">    :param t: Optional time index</span>
+<span class="sd">    :return: DGS switch type</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">typ_switch</span> <span class="o">=</span> <span class="n">TypSwitch</span><span class="p">()</span>
+    <span class="n">typ_switch</span><span class="o">.</span><span class="n">ID</span> <span class="o">=</span> <span class="n">new_id</span>
+    <span class="n">typ_switch</span><span class="o">.</span><span class="n">loc_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">switch</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> type&quot;</span>
+    <span class="n">typ_switch</span><span class="o">.</span><span class="n">fold_id</span> <span class="o">=</span> <span class="n">fold_id</span>
+
+    <span class="n">bus_voltage_kv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">get_bus_voltage_for_branch</span><span class="p">(</span><span class="n">switch</span><span class="o">.</span><span class="n">bus_from</span><span class="p">,</span> <span class="n">switch</span><span class="o">.</span><span class="n">bus_to</span><span class="p">)</span>
+    <span class="n">zbase</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="k">if</span> <span class="n">bus_voltage_kv</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">zbase</span> <span class="o">=</span> <span class="p">(</span><span class="n">bus_voltage_kv</span> <span class="o">*</span> <span class="n">bus_voltage_kv</span><span class="p">)</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">sbase_mva</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">zbase</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="k">if</span> <span class="n">zbase</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">typ_switch</span><span class="o">.</span><span class="n">Ron</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">switch</span><span class="o">.</span><span class="n">R</span><span class="p">)</span> <span class="o">*</span> <span class="n">zbase</span>
+        <span class="n">typ_switch</span><span class="o">.</span><span class="n">Xon</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">switch</span><span class="o">.</span><span class="n">X</span><span class="p">)</span> <span class="o">*</span> <span class="n">zbase</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">typ_switch</span><span class="o">.</span><span class="n">Ron</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">typ_switch</span><span class="o">.</span><span class="n">Xon</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="n">rated_current</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">switch</span><span class="o">.</span><span class="n">rated_current</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rated_current</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">bus_voltage_kv</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">rated_current</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">switch</span><span class="o">.</span><span class="n">get_rate_at</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">SQRT3</span> <span class="o">*</span> <span class="n">bus_voltage_kv</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">typ_switch</span><span class="o">.</span><span class="n">InomA</span> <span class="o">=</span> <span class="n">rated_current</span>
+    <span class="n">typ_switch</span><span class="o">.</span><span class="n">InomB</span> <span class="o">=</span> <span class="n">rated_current</span>
+    <span class="k">return</span> <span class="n">typ_switch</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

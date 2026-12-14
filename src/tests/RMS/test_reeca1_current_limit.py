@@ -23,7 +23,7 @@ from VeraGridEngine.Templates.Rms.renewable_controls.renewable_partial_chain imp
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var, get_expression_vars
 from VeraGridEngine.Utils.procedural_logic import (
-    BlockProceduralLogicUpdater, ProceduralLogicCodec,
+    BlockProceduralLogicUpdater,
     build_boundary_updater_from_block,
 )
 
@@ -107,7 +107,7 @@ def test_reeca1_thld2_retains_faulted_ipmax_until_timer_expiry() -> None:
         event_dict=block.event_dict, mode_dict=block.mode_dict,
         procedural_logic=block.procedural_logic,
     )
-    restored: Block = roundtrip_block(runtime_block, procedural_logic_codec=ProceduralLogicCodec())
+    restored: Block = roundtrip_block(runtime_block)
     problem: ActiveLimitProblem = ActiveLimitProblem(
         sys_block=restored, glob_time=vf.add_var('LimitTime'),
         static_parameter_values_mapping=dict(),
@@ -180,6 +180,40 @@ def test_reeca1_priority_reserves_the_selected_current_channel() -> None:
     assert p_iq == pytest.approx(.6)
     assert q_ip * q_ip + q_iq * q_iq <= 1. + 1e-12
     assert p_ip * p_ip + p_iq * p_iq <= 1. + 1e-12
+
+
+@pytest.mark.parametrize('priority', tuple(Reeca1CurrentPriority))
+@pytest.mark.parametrize('voltage', (0., .5, 1.3))
+def test_reeca1_explicitly_empty_tables_preserve_the_current_circle(
+        priority: Reeca1CurrentPriority, voltage: float) -> None:
+    """An empty table adds no voltage limit while the converter current circle remains.
+
+    :param priority: Reserved current channel.
+    :param voltage: Terminal voltage in per unit.
+    :return: None.
+    """
+    flat: tuple[tuple[float, float], ...] = ((.2, 1.), (1.2, 1.))
+    empty: Block = build_reeca1_current_limit_template(VarFactory(), settings=Reeca1CurrentLimitSettings(
+        imax=1., reactive_curve=(), active_curve=(), priority=priority)).block
+    bounded: Block = build_reeca1_current_limit_template(VarFactory(), settings=Reeca1CurrentLimitSettings(
+        imax=1., reactive_curve=flat, active_curve=flat, priority=priority)).block
+    assert _limited_currents(empty, voltage, .8, .9) == pytest.approx(
+        _limited_currents(bounded, voltage, .8, .9))
+
+
+def test_reeca1_empty_table_is_distinct_from_zero_current_curve() -> None:
+    """An explicitly zero curve imposes zero current instead of bypassing VDL.
+
+    :return: None.
+    """
+    zero: tuple[tuple[float, float], ...] = ((.2, 0.), (1.2, 0.))
+    block: Block = build_reeca1_current_limit_template(VarFactory(), settings=Reeca1CurrentLimitSettings(
+        imax=1., reactive_curve=zero, active_curve=(), priority=Reeca1CurrentPriority.REACTIVE)).block
+    active: float
+    reactive: float
+    active, reactive = _limited_currents(block, 1., .8, .4)
+    assert reactive == pytest.approx(0.)
+    assert active == pytest.approx(.8)
 
 
 def test_reeca1_priority_uses_source_command_for_other_channel_capability() -> None:
@@ -317,7 +351,44 @@ def test_reeca1_source_curve_uses_zero_voltage_terminator() -> None:
         (.2, 0.), (.8, 1.), (0., 0.), (0., 0.),
     )
     assert reeca1_curve_from_source_pairs(supplied) == supplied[:2]
+    zero_origin: tuple[tuple[float, float], ...] = ((0., 0.), (.8, 1.), (0., 0.), (0., 0.))
+    assert reeca1_curve_from_source_pairs(zero_origin) == zero_origin[:2]
+    build_reeca1_current_limit_template(
+        vf=VarFactory(), settings=Reeca1CurrentLimitSettings(reactive_curve=zero_origin[:2]),
+    )
+    with pytest.raises(ValueError, match='curve'):
+        reeca1_curve_from_source_pairs(((0., 0.), (0., 0.), (0., 0.), (0., 0.)))
     with pytest.raises(ValueError, match='after its zero terminator'):
         reeca1_curve_from_source_pairs((
             (.2, 0.), (.8, 1.), (0., 0.), (1.2, 1.1),
         ))
+
+
+def test_ten_point_vdl_interpolates_every_segment_and_endpoints() -> None:
+    """The extended table honors all ten knots in both current channels.
+
+    :return: None.
+    """
+    reactive: tuple[tuple[float, float], ...] = (
+        (.1, .2), (.2, .4), (.3, .3), (.4, .5), (.5, .4),
+        (.6, .6), (.7, .5), (.8, .7), (.9, .6), (1., .8))
+    active: tuple[tuple[float, float], ...] = (
+        (.1, .8), (.2, .6), (.3, .7), (.4, .5), (.5, .6),
+        (.6, .4), (.7, .5), (.8, .3), (.9, .4), (1., .2))
+    block: Block = build_reeca1_current_limit_template(
+        vf=VarFactory(), settings=Reeca1CurrentLimitSettings(
+            imax=2., reactive_curve=reactive, active_curve=active)).block
+    assert _limited_currents(block, 0., 1., 0.)[0] == pytest.approx(active[0][1])
+    assert _limited_currents(block, 1.1, 0., 1.)[1] == pytest.approx(reactive[-1][1])
+    for index in range(9):
+        voltage: float = (reactive[index][0] + reactive[index + 1][0]) / 2.
+        ip: float
+        iq: float
+        ip, iq = _limited_currents(block, voltage, 1., 0.)
+        assert ip == pytest.approx((active[index][1] + active[index + 1][1]) / 2.)
+        ip, iq = _limited_currents(block, voltage, 0., 1.)
+        assert iq == pytest.approx((reactive[index][1] + reactive[index + 1][1]) / 2.)
+    with pytest.raises(ValueError, match='curve'):
+        build_reeca1_current_limit_template(
+            vf=VarFactory(), settings=Reeca1CurrentLimitSettings(
+                reactive_curve=reactive + ((1.1, 1.),)))

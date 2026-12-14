@@ -69,7 +69,7 @@ payloads and compatibility with legacy files that omit matrix fields.
 
 `vsc_import_audit_20261110.json` records the lookup-rich VSC baseline's actual
 RMS import diagnostics. The BESS corpus has a separate
-`../native_options_pf2024/bess_assembly_audit_20261110.json` report.
+`../../../../../../trunk/native_options_pf2024` report.
 
 BESS variants using independent sources (`iVIsource=1`), the integrated current
 controller (`i_ctrl=1`) or the alternate modulation (`i_mod=1`) still require

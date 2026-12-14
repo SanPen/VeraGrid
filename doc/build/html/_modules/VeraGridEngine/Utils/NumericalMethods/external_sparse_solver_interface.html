@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface &mdash; VeraGrid 6.0.20 documentation</title>
+  <title>VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=f001e538"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -44,9 +44,10 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/small_signal_stability.html">🔍 Small-Signal stability analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -59,6 +60,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -67,10 +69,11 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
 </ul>
@@ -109,28 +112,29 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">csc_matrix</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">csc_matrix</span><span class="p">,</span> <span class="n">spmatrix</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">CscMat</span><span class="p">,</span> <span class="n">Vec</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseSolver</span>
 
 
 <div class="viewcode-block" id="SparseLinearFactorizationHandle">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearFactorizationHandle">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SparseLinearFactorizationHandle</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Abstract sparse factorization handle used by EMT sparse backends.</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Abstract sparse factorization handle used by factorisation-reusing sparse backends.</span>
 
 <span class="sd">    The factorization handle owns the solver-specific numeric factorization state</span>
-<span class="sd">    and exposes a uniform solve interface to the EMT sparse factorization manager.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    and exposes a uniform solve interface to the solver's factorization manager.</span>
+<span class="sd">    """</span>
 
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">[]</span>
 
 <div class="viewcode-block" id="SparseLinearFactorizationHandle.solve_into">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearFactorizationHandle.solve_into">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">solve_into</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rhs</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">out_solution</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Solve the factored sparse system into a caller-owned output buffer.</span>
 
 <span class="sd">        :param rhs: Right-hand side vector.</span>
@@ -139,31 +143,31 @@
 <span class="sd">        :type out_solution: Vec</span>
 <span class="sd">        :return: None.</span>
 <span class="sd">        :rtype: None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="SparseLinearFactorizationHandle.get_active_matrix">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearFactorizationHandle.get_active_matrix">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_active_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">csc_matrix</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_active_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CscMat</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the sparse matrix associated with the active factorization path.</span>
 
 <span class="sd">        :return: Active sparse matrix.</span>
 <span class="sd">        :rtype: csc_matrix</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="SparseLinearFactorizationHandle.get_stats">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearFactorizationHandle.get_stats">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_stats</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return factorization-handle statistics.</span>
 
 <span class="sd">        :return: Factorization-handle statistics.</span>
 <span class="sd">        :rtype: Dict[str, float]</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">dict</span><span class="p">()</span></div>
 </div>
 
@@ -172,99 +176,99 @@
 <div class="viewcode-block" id="SparseLinearSolverBackend">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SparseLinearSolverBackend</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Abstract sparse linear solver backend used by EMT solvers.</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Abstract factorisation-reusing sparse LU backend (EMT today; any Newton-based solver).</span>
 
 <span class="sd">    The backend owns solver-specific symbolic and numeric reuse state. VeraGrid</span>
-<span class="sd">    keeps the EMT policy for invalidation and event handling above this layer.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    keeps the solver policy for invalidation and event handling above this layer.</span>
+<span class="sd">    """</span>
 
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">[]</span>
 
 <div class="viewcode-block" id="SparseLinearSolverBackend.get_name">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend.get_name">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the human-readable backend name.</span>
 
 <span class="sd">        :return: Backend name.</span>
 <span class="sd">        :rtype: str</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="SparseLinearSolverBackend.get_solver_type">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend.get_solver_type">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_solver_type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SparseSolver</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the sparse solver type associated with this backend.</span>
 
 <span class="sd">        :return: Sparse solver type.</span>
 <span class="sd">        :rtype: SparseSolver</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="SparseLinearSolverBackend.is_available">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend.is_available">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">is_available</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return whether the backend can be used in the current process.</span>
 
 <span class="sd">        :return: ``True`` when the backend is available.</span>
 <span class="sd">        :rtype: bool</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="SparseLinearSolverBackend.requires_csc">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend.requires_csc">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">requires_csc</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return whether the backend expects CSC matrices.</span>
 
 <span class="sd">        :return: ``True`` when CSC input is required.</span>
 <span class="sd">        :rtype: bool</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="kc">True</span></div>
 
 
 <div class="viewcode-block" id="SparseLinearSolverBackend.supports_symbolic_analysis_reuse">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend.supports_symbolic_analysis_reuse">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">supports_symbolic_analysis_reuse</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return whether the backend exposes reusable symbolic analysis.</span>
 
 <span class="sd">        :return: ``True`` when symbolic analysis can be reused.</span>
 <span class="sd">        :rtype: bool</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="kc">False</span></div>
 
 
 <div class="viewcode-block" id="SparseLinearSolverBackend.supports_numeric_refactorization">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend.supports_numeric_refactorization">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">supports_numeric_refactorization</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return whether the backend supports numeric-only refactorization.</span>
 
 <span class="sd">        :return: ``True`` when numeric-only refactorization is supported.</span>
 <span class="sd">        :rtype: bool</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="kc">False</span></div>
 
 
 <div class="viewcode-block" id="SparseLinearSolverBackend.analyze">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend.analyze">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">analyze</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">matrix</span><span class="p">:</span> <span class="n">csc_matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">analyze</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">matrix</span><span class="p">:</span> <span class="n">CscMat</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Perform reusable symbolic analysis on the sparse matrix if supported.</span>
 
 <span class="sd">        :param matrix: Sparse matrix in EMT solver order.</span>
 <span class="sd">        :type matrix: csc_matrix</span>
 <span class="sd">        :return: Symbolic-analysis handle or ``None``.</span>
 <span class="sd">        :rtype: Any | None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">_unused_matrix</span><span class="p">:</span> <span class="n">csc_matrix</span> <span class="o">=</span> <span class="n">matrix</span>
+<span class="sd">        """</span>
+        <span class="n">_unused_matrix</span><span class="p">:</span> <span class="n">CscMat</span> <span class="o">=</span> <span class="n">matrix</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 
 
@@ -272,10 +276,10 @@
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend.factorize">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">factorize</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span>
-            <span class="n">matrix</span><span class="p">:</span> <span class="n">csc_matrix</span><span class="p">,</span>
+            <span class="n">matrix</span><span class="p">:</span> <span class="n">CscMat</span><span class="p">,</span>
             <span class="n">analysis_handle</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SparseLinearFactorizationHandle</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Build a sparse factorization handle for the current numeric values.</span>
 
 <span class="sd">        :param matrix: Sparse matrix in EMT solver order.</span>
@@ -284,7 +288,7 @@
 <span class="sd">        :type analysis_handle: Any | None</span>
 <span class="sd">        :return: Sparse factorization handle.</span>
 <span class="sd">        :rtype: SparseLinearFactorizationHandle</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span></div>
 
 
@@ -292,11 +296,11 @@
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend.refactor_numeric">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">refactor_numeric</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span>
-            <span class="n">matrix</span><span class="p">:</span> <span class="n">csc_matrix</span><span class="p">,</span>
+            <span class="n">matrix</span><span class="p">:</span> <span class="n">CscMat</span><span class="p">,</span>
             <span class="n">analysis_handle</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
             <span class="n">previous_factorization</span><span class="p">:</span> <span class="n">SparseLinearFactorizationHandle</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SparseLinearFactorizationHandle</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Rebuild only the numeric factorization when supported.</span>
 
 <span class="sd">        :param matrix: Sparse matrix in EMT solver order.</span>
@@ -307,8 +311,8 @@
 <span class="sd">        :type previous_factorization: SparseLinearFactorizationHandle | None</span>
 <span class="sd">        :return: New factorization handle or ``None`` when unsupported.</span>
 <span class="sd">        :rtype: SparseLinearFactorizationHandle | None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">_unused_matrix</span><span class="p">:</span> <span class="n">csc_matrix</span> <span class="o">=</span> <span class="n">matrix</span>
+<span class="sd">        """</span>
+        <span class="n">_unused_matrix</span><span class="p">:</span> <span class="n">CscMat</span> <span class="o">=</span> <span class="n">matrix</span>
         <span class="n">_unused_analysis_handle</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">analysis_handle</span>
         <span class="n">_unused_previous_factorization</span><span class="p">:</span> <span class="n">SparseLinearFactorizationHandle</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">previous_factorization</span>
         <span class="k">return</span> <span class="kc">None</span></div>
@@ -317,12 +321,12 @@
 <div class="viewcode-block" id="SparseLinearSolverBackend.get_backend_stats">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend.get_backend_stats">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_backend_stats</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return backend-specific statistics.</span>
 
 <span class="sd">        :return: Backend-specific statistics.</span>
 <span class="sd">        :rtype: Dict[str, float]</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">dict</span><span class="p">()</span></div>
 </div>
 
@@ -331,52 +335,64 @@
 <div class="viewcode-block" id="SparseLinearSolverBackendProvider">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SparseLinearSolverBackendProvider</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Factory object that creates EMT sparse solver backends.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Factory object that creates factorisation-reusing sparse LU backends.</span>
+<span class="sd">    """</span>
 
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">[]</span>
 
 <div class="viewcode-block" id="SparseLinearSolverBackendProvider.get_name">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider.get_name">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the provider name.</span>
 
 <span class="sd">        :return: Provider name.</span>
 <span class="sd">        :rtype: str</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="SparseLinearSolverBackendProvider.get_solver_type">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider.get_solver_type">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_solver_type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SparseSolver</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the sparse solver type associated with the provider.</span>
 
 <span class="sd">        :return: Sparse solver type.</span>
 <span class="sd">        :rtype: SparseSolver</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="SparseLinearSolverBackendProvider.is_available">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider.is_available">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">is_available</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return whether the provider is available.</span>
 
 <span class="sd">        :return: ``True`` when the provider is available.</span>
 <span class="sd">        :rtype: bool</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="SparseLinearSolverBackendProvider.get_unavailable_reason">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider.get_unavailable_reason">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_unavailable_reason</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return why the provider is unavailable.</span>
+
+<span class="sd">        :return: Reason, or an empty string when available or when the provider gives none.</span>
+<span class="sd">        :rtype: str</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="s2">""</span></div>
 
 
 <div class="viewcode-block" id="SparseLinearSolverBackendProvider.create_backend">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider.create_backend">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">create_backend</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base_matrix</span><span class="p">:</span> <span class="n">csc_matrix</span><span class="p">,</span> <span class="n">base_data</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SparseLinearSolverBackend</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_backend</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base_matrix</span><span class="p">:</span> <span class="n">CscMat</span><span class="p">,</span> <span class="n">base_data</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SparseLinearSolverBackend</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Create one sparse backend bound to the EMT Jacobian buffers.</span>
 
 <span class="sd">        :param base_matrix: Reusable EMT Jacobian CSC shell.</span>
@@ -385,8 +401,34 @@
 <span class="sd">        :type base_data: Vec</span>
 <span class="sd">        :return: Sparse solver backend.</span>
 <span class="sd">        :rtype: SparseLinearSolverBackend</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="SparseLinearSolverBackendProvider.solve_once">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider.solve_once">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">solve_once</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">matrix</span><span class="p">:</span> <span class="n">spmatrix</span><span class="p">,</span> <span class="n">rhs</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vec</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Solve one sparse linear system with this provider, keeping no state.</span>
+
+<span class="sd">        The default factorises a canonical float64 CSC copy (summed duplicates, sorted</span>
+<span class="sd">        indices) through create_backend and factorize, so ``matrix`` is left untouched.</span>
+<span class="sd">        A matrix that cannot be factorised raises RuntimeError. Providers with a cheaper</span>
+<span class="sd">        one-shot path override this method.</span>
+
+<span class="sd">        :param matrix: Square sparse system matrix.</span>
+<span class="sd">        :param rhs: Right-hand side vector.</span>
+<span class="sd">        :return: Solution vector.</span>
+<span class="sd">        """</span>
+        <span class="n">system</span><span class="p">:</span> <span class="n">CscMat</span> <span class="o">=</span> <span class="n">csc_matrix</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">system</span><span class="o">.</span><span class="n">sum_duplicates</span><span class="p">()</span>
+        <span class="n">system</span><span class="o">.</span><span class="n">sort_indices</span><span class="p">()</span>
+        <span class="n">backend</span><span class="p">:</span> <span class="n">SparseLinearSolverBackend</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_backend</span><span class="p">(</span><span class="n">system</span><span class="p">,</span> <span class="n">system</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+        <span class="n">right_hand_side</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">rhs</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+        <span class="n">solution</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">system</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="n">handle</span><span class="p">:</span> <span class="n">SparseLinearFactorizationHandle</span> <span class="o">=</span> <span class="n">backend</span><span class="o">.</span><span class="n">factorize</span><span class="p">(</span><span class="n">system</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">handle</span><span class="o">.</span><span class="n">solve_into</span><span class="p">(</span><span class="n">right_hand_side</span><span class="p">,</span> <span class="n">solution</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">solution</span></div>
 </div>
 
 </pre></div>

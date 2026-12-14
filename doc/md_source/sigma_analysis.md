@@ -16,6 +16,119 @@ formulation used by the HELM power-flow solver.
 The result is shown in the sigma plane and in a table with the bus-wise sigma
 coordinates and distances to the sigma stability boundary.
 
+---
+
+## 0. Zero-to-Hero Guide: Sigma Analysis
+
+This guide connects holomorphic embedding voltage-stability theory to VeraGrid's `Classical HELM` and `DPR HELM` sigma diagnostics for fast, single-point voltage-collapse screening.
+
+### 0.1 Academic & Physical Foundations
+
+#### Level 1 — Intuition & Why Single-Point Stability Screening Matters
+Running full Continuation Power Flow (CPF) sweeps across many contingencies or operating points is computationally expensive. Planners need a **single-operating-point diagnostic** that immediately flags how close each bus is to **saddle-node voltage collapse** and identifies the weakest area of the network. Sigma analysis projects every bus onto a dimensionless complex $\sigma$-plane where proximity to a universal parabolic boundary measures local voltage-stability margin.
+
+#### Level 2 — Core Mathematical Formulation (HELM Series & Sigma Boundary)
+Under the Holomorphic Embedding Load-flow Method (HELM), bus voltages $V(s)$ and reciprocal-conjugate voltages $X(s)$ are expanded as analytic power series in a complex embedding parameter $s$ (where $s=0$ is the germ and $s=1$ is the target operating point):
+
+$$
+V(s) = \sum_{k=0}^{N} U_k s^k, \qquad X(s) = \frac{1}{V^*(s)} = \sum_{k=0}^{N} X_k s^k
+$$
+
+Forming a Padé approximant that relates $V(s)$ and $X(s)$ yields a bus-wise complex parameter $\sigma = \sigma_r + j\sigma_i$. Across any two-bus or multi-bus equivalent, saddle-node bifurcation (loss of voltage solution) occurs precisely when $\sigma$ crosses the universal **sigma stability boundary**:
+
+$$
+\sigma_i = \pm \sqrt{0.25 + \sigma_r}
+$$
+
+The Euclidean distance $d_i$ from bus $i$'s point $(\sigma_{r,i}, \sigma_{i,i})$ to this parabola quantifies its local voltage-stability margin: smaller distances indicate weaker buses closer to collapse.
+
+#### Level 3 — VeraGrid Algorithm & Solver Mechanics (`Classical HELM` vs. `DPR HELM`)
+VeraGrid implements sigma analysis via `SigmaAnalysisDriver` (and `multi_island_sigma`) with two formulations:
+- **`Classical HELM` (`classical_sigma=True`)**: Computes one analytic HELM embedding from the no-load germ to the target loading condition.
+- **`DPR HELM` (`classical_sigma=False`, Dynamic Power Restart)**: Replaces one long embedding with a sequence of shorter, better-conditioned local segments. Each segment chooses an initial germ (`Stored guess` or `Classical no-load`), embeds only the remaining power difference toward the target, evaluates physical candidate voltages along the segment, accepts the candidate that improves the power-flow residual, and restarts from that physical state.
+- **Control-Aware Restarts**: Between fixed-model DPR solves, VeraGrid applies discrete control actions—reactive power limits (`dpr_control_q`), discrete shunts (`dpr_control_discrete_shunts`), generator QV droop (`dpr_control_qv_droop`), and distributed slack (`dpr_distributed_slack`)—restarting the DPR model whenever a control changes the algebraic equations.
+- **Two-Stage DPR Sigma Trick**: Because local correction coefficients after a DPR restart are tiny (making $\sigma$ look artificially close to zero), VeraGrid (1) settles all selected controls across DPR restarts until the final fixed-control model is reached, and (2) builds **one non-restarting DPR continuation embedding** on that final model to compute physically meaningful `sigma_re`, `sigma_im`, and `distances`.
+
+#### Level 4 — Interpretation & Common Pitfalls
+- **Control Discontinuities**: Reactive limits, discrete shunts, QV droop, and distributed slack are model discontinuities applied *between* fixed-model DPR solves, so reported `distances` reflect the final controlled operating point.
+- **Unconverged Underlying Solve**: Always check `results.converged` before interpreting `results.distances`; if `converged` is `False`, the Padé approximant is invalid.
+- **Screening vs. Exact Margin**: Sigma distances provide a fast relative ranking of weak buses; follow up critical buses with continuation power flow for exact MW loadability limits.
+- **Multi-Island Networks**: Use `multi_island_sigma(multi_circuit=grid, options=options, logger=logger, ...)` when the circuit contains multiple islands and you want island-aware sigma results directly.
+
+### 0.2 Step-by-Step Practical Guide
+
+#### Step 1 — Checklist of Required Grid Elements
+Before running Sigma Analysis, ensure your `MultiCircuit` has:
+1. **A Solvable AC Network**: Connected islands with at least one slack bus, valid branch impedances, and realistic load/generation targets.
+2. **Configured `PowerFlowOptions`**: Tight tolerance (e.g., `tolerance=1e-8`, `max_iter=40`) and, if using `Stored guess`, a prior converged voltage state stored on the buses (`use_stored_guess=True`).
+3. **Control Parameters (for `DPR HELM`)**: Generator reactive limits (`Qmin`/`Qmax`), discrete shunts, or droop parameters if enabling control-aware DPR solves.
+
+#### Step 2 — Path A: Running via the VeraGrid GUI
+1. **Load Your Grid**: Open a `.veragrid` case in VeraGrid.
+2. **Run Sigma Analysis**: Trigger **Sigma analysis** to open the interactive $\sigma$-plane plot (showing bus points against the stability boundary $\sigma_i = \pm\sqrt{0.25 + \sigma_r}$) and the bus-wise distance table.
+3. **Tune Options in the Compact Rerun Panel** (without closing the plot window):
+   - **Method**: Choose `DPR HELM` (control-aware Dynamic Power Restart path) or `Classical HELM` (original single-embedding HELM sigma method).
+   - **DPR start**: Select `Stored guess` (warm-start from voltages stored in buses) or `Classical no-load` (HELM no-load germ).
+   - **Q limits**: Enable reactive power limit controls for voltage-controlled buses (restarts DPR if a generator hits a limit).
+   - **Discrete shunts**: Enable discrete shunt controls (treated as fixed-model changes that trigger a DPR restart).
+   - **QV droop**: Enable generator QV droop controls during the DPR solve.
+   - **Distributed slack**: Enable distributed slack active-power redistribution during the DPR solve.
+4. **Re-run**: Click **Re-run** to recompute with the selected options and refresh the $\sigma$-plane plot and bus distance table in place.
+
+#### Step 3 — Path B: End-to-End Python API Workflow
+```python
+from VeraGridEngine.IO.file_open import FileOpen
+from VeraGridEngine.Simulations.PowerFlow.power_flow_options import PowerFlowOptions
+from VeraGridEngine.Simulations.SigmaAnalysis.sigma_analysis_driver import SigmaAnalysisDriver
+
+# 1. Load circuit and configure control-aware PowerFlowOptions
+grid = FileOpen("case.veragrid").open()
+options = PowerFlowOptions(
+    tolerance=1e-8,
+    max_iter=40,
+    control_q=True,
+    distributed_slack=False,
+    use_stored_guess=True,
+)
+
+# 2. Run DPR HELM Sigma Analysis with controls enabled
+driver = SigmaAnalysisDriver(
+    grid=grid,
+    options=options,
+    classical_sigma=False,
+    dpr_use_stored_guess=True,
+    dpr_control_q=True,
+    dpr_control_discrete_shunts=True,
+    dpr_control_qv_droop=True,
+    dpr_distributed_slack=False,
+)
+driver.run()
+
+# 3. Inspect convergence and weakest buses
+results = driver.results
+print("Converged:", results.converged)
+print("Minimum sigma distance:", results.distances.min())
+print("Sigma real/imag:", results.sigma_re, results.sigma_im)
+```
+
+#### Step 4 — Result Interpretation & Diagnostics
+| Observation | Meaning | Action |
+| :--- | :--- | :--- |
+| **`distances` near `0` on specific buses** | Buses lie close to $\sigma_i = \pm\sqrt{0.25 + \sigma_r}$ (low voltage-stability margin) | Prioritize those buses for reactive compensation or CPF verification |
+| **`Classical HELM` fails to converge** | Single no-load embedding struggles on heavily loaded or control-limited grid | Switch to `DPR HELM` (`classical_sigma=False`) with `Stored guess` |
+| **Different margins with `Q limits` enabled** | Generators hit `Qmax`/`Qmin`, switching PV buses to PQ and shrinking stability margin | Inspect generator reactive reserves at the weakest buses |
+| **`results.converged == False`** | Underlying HELM/DPR solve did not converge | Verify base-case solvability, tighten/adjust `max_iter`, or toggle `dpr_use_stored_guess` |
+
+#### Key Output Fields (`SigmaAnalysisResults`)
+| Property | Type | Meaning |
+| :--- | :--- | :--- |
+| `sigma_re` | `Vec` | Real component $\sigma_r$ of each bus in the sigma plane |
+| `sigma_im` | `Vec` | Imaginary component $\sigma_i$ of each bus in the sigma plane |
+| `distances` | `Vec` | Euclidean distance from each bus sigma point to $\sigma_i = \pm\sqrt{0.25 + \sigma_r}$ |
+| `Sbus` | `CxVec` | Complex bus power injection used by the analysis |
+| `converged` | `bool` | `True` when the underlying sigma solve converged |
+
+---
 
 ## Options
 

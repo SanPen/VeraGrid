@@ -177,7 +177,7 @@ def test_simulation_with_event(sparse_solver: SparseSolver) -> None:
         initialize_angles=False,
         generate_report=False,
     )
-    res = gce.power_flow(grid, options=options)
+    res = gce.power_flow(grid, options=options, scn_idx=0)
 
     print(f"Converged: {res.converged}")
     print(res.get_bus_df())

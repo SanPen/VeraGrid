@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.production_variable_cost_curve import SiennaProductionVariableCostCurve
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.production_variable_cost_curve import parse_sienna_production_variable_cost_curve
+from VeraGridEngine.IO.sienna.devices.core.common.production_variable_cost_curve import sienna_production_variable_cost_curve_to_json
 
 class SiennaHydroGenerationCost(SiennaSchemaModel):
     """Expose every declared HydroGenerationCost property through fixed slots."""
@@ -37,7 +39,6 @@ def parse_sienna_hydro_generation_cost(data: dict[str, Any]) -> SiennaHydroGener
     :return: Typed HydroGenerationCost object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.production_variable_cost_curve import parse_sienna_production_variable_cost_curve
     return SiennaHydroGenerationCost(cost_type=data.get('cost_type', None), fixed=data.get('fixed', None), variable_operation_cost=parse_sienna_production_variable_cost_curve(get_required_value(data, 'variable_operation_cost', 'HydroGenerationCost')))
 
 def sienna_hydro_generation_cost_to_json(value: SiennaHydroGenerationCost) -> dict[str, Any]:
@@ -46,5 +47,4 @@ def sienna_hydro_generation_cost_to_json(value: SiennaHydroGenerationCost) -> di
     :param value: Typed HydroGenerationCost object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.production_variable_cost_curve import sienna_production_variable_cost_curve_to_json
     return {'cost_type': value.cost_type, 'fixed': value.fixed, 'variable_operation_cost': sienna_production_variable_cost_curve_to_json(value.variable_operation_cost)}

@@ -23,10 +23,10 @@ class Ac9cPowerStageType(Enum):
     CHOPPER = 2
 
 
-def ac9c_power_stage_type_from_psse(sct: float) -> Ac9cPowerStageType:
+def ac9c_power_stage_type_from_code(sct: float) -> Ac9cPowerStageType:
     """Translate the PSS/E SCT selector to the native power-stage choice.
 
-    PSS/E 35.2 Model Library §6.14 specifies nonzero SCT for the thyristor
+    The AC9C model uses nonzero SCT for the thyristor
     bridge and zero SCT for the chopper converter.
 
     :param sct: Source model SCT value.

@@ -5,7 +5,7 @@
 """Statically typed Sienna PointToPointBid schema object."""
 
 from __future__ import annotations
-from VeraGridEngine.IO.sienna.devices.schema_object import SiennaSchemaModel
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind, SiennaSchemaModel
 
 from enum import Enum
 from typing import TYPE_CHECKING, Any
@@ -16,6 +16,14 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.min_max import SiennaMinMax
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.market_bid_cost import parse_sienna_market_bid_cost
+from VeraGridEngine.IO.sienna.devices.core.common.market_bid_cost import sienna_market_bid_cost_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.market_bid_time_series_cost import parse_sienna_market_bid_time_series_cost
+from VeraGridEngine.IO.sienna.devices.core.common.market_bid_time_series_cost import sienna_market_bid_time_series_cost_to_json
+from VeraGridEngine.IO.sienna.devices.schema_object import try_parse_sienna_union, try_write_sienna_union
 
 class SiennaPointToPointBid(SiennaSchemaModel):
     """Expose every declared PointToPointBid property through fixed slots."""
@@ -45,10 +53,7 @@ def parse_sienna_point_to_point_bid(data: dict[str, Any]) -> SiennaPointToPointB
     :return: Typed PointToPointBid object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
-    from VeraGridEngine.IO.sienna.devices.schema_object import (SiennaObjectKind,
-                                                                parse_sienna_schema_union)
-    return SiennaPointToPointBid(id=get_required_value(data, 'id', 'PointToPointBid'), name=get_required_value(data, 'name', 'PointToPointBid'), available=get_required_value(data, 'available', 'PointToPointBid'), from_id=get_required_value(data, 'from_id', 'PointToPointBid'), to_id=get_required_value(data, 'to_id', 'PointToPointBid'), max_active_power=get_required_value(data, 'max_active_power', 'PointToPointBid'), spread_bid=parse_sienna_schema_union((SiennaObjectKind.MarketBidCost, SiennaObjectKind.MarketBidTimeSeriesCost), get_required_value(data, 'spread_bid', 'PointToPointBid')), price_limits=parse_sienna_min_max(get_required_value(data, 'price_limits', 'PointToPointBid')), linked_crr=data.get('linked_crr', None))
+    return SiennaPointToPointBid(id=get_required_value(data, 'id', 'PointToPointBid'), name=get_required_value(data, 'name', 'PointToPointBid'), available=get_required_value(data, 'available', 'PointToPointBid'), from_id=get_required_value(data, 'from_id', 'PointToPointBid'), to_id=get_required_value(data, 'to_id', 'PointToPointBid'), max_active_power=get_required_value(data, 'max_active_power', 'PointToPointBid'), spread_bid=try_parse_sienna_union((parse_sienna_market_bid_cost, parse_sienna_market_bid_time_series_cost), get_required_value(data, 'spread_bid', 'PointToPointBid')), price_limits=parse_sienna_min_max(get_required_value(data, 'price_limits', 'PointToPointBid')), linked_crr=data.get('linked_crr', None))
 
 def sienna_point_to_point_bid_to_json(value: SiennaPointToPointBid) -> dict[str, Any]:
     """Write every PointToPointBid slot to explicit schema property names.
@@ -56,6 +61,4 @@ def sienna_point_to_point_bid_to_json(value: SiennaPointToPointBid) -> dict[str,
     :param value: Typed PointToPointBid object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
-    from VeraGridEngine.IO.sienna.devices.writer_registry import write_sienna_schema_union
-    return {'id': value.id, 'name': value.name, 'available': value.available, 'from_id': value.from_id, 'to_id': value.to_id, 'max_active_power': value.max_active_power, 'spread_bid': write_sienna_schema_union((SiennaObjectKind.MarketBidCost, SiennaObjectKind.MarketBidTimeSeriesCost), value.spread_bid), 'price_limits': sienna_min_max_to_json(value.price_limits), 'linked_crr': value.linked_crr}
+    return {'id': value.id, 'name': value.name, 'available': value.available, 'from_id': value.from_id, 'to_id': value.to_id, 'max_active_power': value.max_active_power, 'spread_bid': try_write_sienna_union((sienna_market_bid_cost_to_json, sienna_market_bid_time_series_cost_to_json), value.spread_bid), 'price_limits': sienna_min_max_to_json(value.price_limits), 'linked_crr': value.linked_crr}

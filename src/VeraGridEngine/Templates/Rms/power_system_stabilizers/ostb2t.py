@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""Ontario Hydro delta-omega stabilizer from PSS/E OSTB2T data sheets."""
+"""Ontario Hydro delta-omega stabilizer using the PSS/E OSTB2T configuration."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from VeraGridEngine.Utils.procedural_logic import (
 
 
 class Ostb2tParameters:
-    """PSS/E OSTB2T constants in the order used by the 33.10 and 35.2 sheets."""
+    """PSS/E OSTB2T constants in the order used by the 33.10 and 35.2 records."""
 
     __slots__ = (
         'gain', 'washout_time', 'lead1_ratio', 'lag1_time', 'lead2_ratio',

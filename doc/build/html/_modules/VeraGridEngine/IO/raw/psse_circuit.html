@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.raw.psse_circuit &mdash; VeraGrid 6.4.4 documentation</title>
+  <title>VeraGridEngine.IO.raw.psse_circuit &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=f2c0b4ab"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -44,9 +44,11 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -54,11 +56,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -68,15 +75,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/rms_simulations.html">📝 RMS simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/small_signal_stability.html">Small-Signal Stability Analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/emt_simulations.html">🔬 EMT simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -111,16 +115,38 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Tuple</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.psse_object</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawObject</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.psse_property</span><span class="w"> </span><span class="kn">import</span> <span class="n">PsseProperty</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.psse_file_type</span><span class="w"> </span><span class="kn">import</span> <span class="n">PsseFileType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.psse_conversion_report</span><span class="w"> </span><span class="kn">import</span> <span class="n">PsseImportReport</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.psse_auxiliary</span><span class="w"> </span><span class="kn">import</span> <span class="n">BusInputMode</span><span class="p">,</span> <span class="n">PsseVersion</span><span class="p">,</span> <span class="n">resolve_psse_version</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.raw_types</span><span class="w"> </span><span class="kn">import</span> <span class="n">PsseAuxiliaryDocument</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.sub</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawSub</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.mon</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawMon</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.con_</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawCon</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.dyr</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawDyr</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.seq</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawSeq</span><span class="p">,</span> <span class="n">Sequence35Layout</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.rop</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawRop</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.gcp</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawGcp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.loc</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawLoc</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.sub_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_sub</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.mon_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_mon</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.con_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_con</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.dyr_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_dyr</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.seq_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_seq</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.rop_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_rop</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.gcp_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_gcp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.loc_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_loc</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.raw_types</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawAreaLike</span><span class="p">,</span> <span class="n">RawBranchLike</span><span class="p">,</span> <span class="n">RawBusLike</span><span class="p">,</span> <span class="n">RawEquipmentTerminalLike</span><span class="p">,</span> \
     <span class="n">RawFACTSLike</span><span class="p">,</span> <span class="n">RawFixedShuntLike</span><span class="p">,</span> <span class="n">RawGeneratorLike</span><span class="p">,</span> <span class="n">RawGneDeviceLike</span><span class="p">,</span> <span class="n">RawImpedanceCorrectionTableLike</span><span class="p">,</span> \
     <span class="n">RawInductionMachineLike</span><span class="p">,</span> <span class="n">RawInterAreaLike</span><span class="p">,</span> <span class="n">RawLoadLike</span><span class="p">,</span> <span class="n">RawMultiLineSectionLike</span><span class="p">,</span> <span class="n">RawNodeLike</span><span class="p">,</span> <span class="n">RawOwnerLike</span><span class="p">,</span> \
     <span class="n">RawSubstationLike</span><span class="p">,</span> <span class="n">RawSubstationSwitchingDeviceLike</span><span class="p">,</span> <span class="n">RawSwitchedShuntLike</span><span class="p">,</span> <span class="n">RawSystemSwitchingDeviceLike</span><span class="p">,</span> \
     <span class="n">RawTransformerLike</span><span class="p">,</span> <span class="n">RawTwoTerminalDCLineLike</span><span class="p">,</span> <span class="n">RawVscDCLineLike</span><span class="p">,</span> <span class="n">RawZoneLike</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.multi_section_line</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawMultiLineSection</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawMultiTerminalDC</span><span class="p">,</span> <span class="n">RawMultiTerminalDCConverter</span><span class="p">,</span> <span class="n">RawMultiTerminalDCBus</span><span class="p">,</span> <span class="n">RawMultiTerminalDCLink</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.area</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawArea</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.branch</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawBranch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.bus</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawBus</span>
@@ -175,9 +201,71 @@
         <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s1">&#39;gne&#39;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s1">&#39;gne&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="n">RawGneDevice</span><span class="p">),</span>
         <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s1">&#39;indiction_tables&#39;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s1">&#39;impcor&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="n">RawImpedanceCorrectionTable</span><span class="p">),</span>
         <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s1">&#39;multi_line_sections&#39;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s1">&#39;msline&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="n">RawMultiLineSection</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s1">&#39;multi_terminal_dc_networks&#39;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s1">&#39;ntermdc&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="n">RawMultiTerminalDC</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s1">&#39;multi_terminal_dc_converters&#39;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s1">&#39;ntermdcconv&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="n">RawMultiTerminalDCConverter</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s1">&#39;multi_terminal_dc_buses&#39;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s1">&#39;ntermdcbus&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="n">RawMultiTerminalDCBus</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s1">&#39;multi_terminal_dc_links&#39;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s1">&#39;ntermdclink&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="n">RawMultiTerminalDCLink</span><span class="p">),</span>
+        <span class="c1"># Documents are registered circuit collections, but not RAWX network sections.</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s1">&#39;sub_files&#39;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="n">RawSub</span><span class="p">,</span> <span class="n">file_type</span><span class="o">=</span><span class="n">PsseFileType</span><span class="o">.</span><span class="n">SUB</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s1">&#39;mon_files&#39;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="n">RawMon</span><span class="p">,</span> <span class="n">file_type</span><span class="o">=</span><span class="n">PsseFileType</span><span class="o">.</span><span class="n">MON</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s1">&#39;con_files&#39;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="n">RawCon</span><span class="p">,</span> <span class="n">file_type</span><span class="o">=</span><span class="n">PsseFileType</span><span class="o">.</span><span class="n">CON</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s1">&#39;dyr_files&#39;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="n">RawDyr</span><span class="p">,</span> <span class="n">file_type</span><span class="o">=</span><span class="n">PsseFileType</span><span class="o">.</span><span class="n">DYR</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s1">&#39;seq_files&#39;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="n">RawSeq</span><span class="p">,</span> <span class="n">file_type</span><span class="o">=</span><span class="n">PsseFileType</span><span class="o">.</span><span class="n">SEQ</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s1">&#39;rop_files&#39;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="n">RawRop</span><span class="p">,</span> <span class="n">file_type</span><span class="o">=</span><span class="n">PsseFileType</span><span class="o">.</span><span class="n">ROP</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s1">&#39;gcp_files&#39;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="n">RawGcp</span><span class="p">,</span> <span class="n">file_type</span><span class="o">=</span><span class="n">PsseFileType</span><span class="o">.</span><span class="n">GCP</span><span class="p">),</span>
+        <span class="n">PsseProperty</span><span class="p">(</span><span class="n">property_name</span><span class="o">=</span><span class="s1">&#39;loc_files&#39;</span><span class="p">,</span> <span class="n">rawx_key</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">class_type</span><span class="o">=</span><span class="n">RawLoc</span><span class="p">,</span> <span class="n">file_type</span><span class="o">=</span><span class="n">PsseFileType</span><span class="o">.</span><span class="n">LOC</span><span class="p">),</span>
     <span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;IC&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SBASE&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;REV&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;XFRRAT&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;NXFRAT&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;BASFRQ&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;date_time&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;areas&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;inter_areas&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;zones&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;owners&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;buses&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;branches&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;transformers&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;two_terminal_dc_lines&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;vsc_dc_lines&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;facts&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;loads&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;generators&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;induction_machines&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fixed_shunts&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;switched_shunts&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;substations&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;nodes&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;substation_switching_devices&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;equipment_terminals&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;switches&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;gne&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;indiction_tables&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;multi_line_sections&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;multi_terminal_dc_networks&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;multi_terminal_dc_converters&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;multi_terminal_dc_buses&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;multi_terminal_dc_links&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;sub_files&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;mon_files&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;con_files&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dyr_files&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;seq_files&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;rop_files&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;gcp_files&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;loc_files&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;auxiliary_logger&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;conversion_report&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;auxiliary_bus_mode&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize network collections and independent auxiliary document collections.&quot;&quot;&quot;</span>
         <span class="n">RawObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;Circuit&quot;</span><span class="p">)</span>
         <span class="n">BaseCircuit</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
@@ -235,6 +323,189 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">indiction_tables</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">RawImpedanceCorrectionTableLike</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">multi_line_sections</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">RawMultiLineSectionLike</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">multi_terminal_dc_networks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RawMultiTerminalDC</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">multi_terminal_dc_converters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RawMultiTerminalDCConverter</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">multi_terminal_dc_buses</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RawMultiTerminalDCBus</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">multi_terminal_dc_links</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RawMultiTerminalDCLink</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+        <span class="c1"># Preserve complete file semantics instead of flattening away headers and order.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sub_files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RawSub</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mon_files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RawMon</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">con_files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RawCon</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dyr_files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RawDyr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">seq_files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RawSeq</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rop_files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RawRop</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gcp_files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RawGcp</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">loc_files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RawLoc</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span>
+        <span class="c1"># Source-specific provenance belongs to the source circuit, not native devices.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conversion_report</span><span class="p">:</span> <span class="n">PsseImportReport</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_bus_mode</span><span class="p">:</span> <span class="n">BusInputMode</span> <span class="o">=</span> <span class="n">BusInputMode</span><span class="o">.</span><span class="n">NUMBERS</span>
+
+<div class="viewcode-block" id="PsseCircuit.get_auxiliary_properties">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_circuit.PsseCircuit.get_auxiliary_properties">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_auxiliary_properties</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">PsseProperty</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get registered auxiliary collections, including their owning formats.</span>
+
+<span class="sd">        :return: Non-network circuit property descriptors.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">prop</span> <span class="k">for</span> <span class="n">prop</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_properties</span><span class="p">()</span> <span class="k">if</span> <span class="n">prop</span><span class="o">.</span><span class="n">file_type</span> <span class="o">!=</span> <span class="n">PsseFileType</span><span class="o">.</span><span class="n">RAW</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="PsseCircuit.get_rawx_properties">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_circuit.PsseCircuit.get_rawx_properties">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_rawx_properties</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">PsseProperty</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get only properties supported by the RAWX network schema.</span>
+
+<span class="sd">        :return: Network properties, excluding auxiliary documents.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">prop</span> <span class="k">for</span> <span class="n">prop</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_properties</span><span class="p">()</span> <span class="k">if</span> <span class="n">prop</span><span class="o">.</span><span class="n">file_type</span> <span class="o">==</span> <span class="n">PsseFileType</span><span class="o">.</span><span class="n">RAW</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="PsseCircuit.get_rawx_dict">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_circuit.PsseCircuit.get_rawx_dict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_rawx_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">PsseProperty</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Map actual RAWX network keys without inventing auxiliary sections.</span>
+
+<span class="sd">        :return: RAWX network property lookup.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">dict</span><span class="p">((</span><span class="n">prop</span><span class="o">.</span><span class="n">rawx_key</span><span class="p">,</span> <span class="n">prop</span><span class="p">)</span> <span class="k">for</span> <span class="n">prop</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_rawx_properties</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="PsseCircuit.get_auxiliary_documents">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_circuit.PsseCircuit.get_auxiliary_documents">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_auxiliary_documents</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PsseAuxiliaryDocument</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Collect owned documents without copying or rewriting their records.</span>
+
+<span class="sd">        :return: All documents, grouped by registered format and ordered within each format.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">documents</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PsseAuxiliaryDocument</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">prop</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_auxiliary_properties</span><span class="p">():</span>
+            <span class="n">documents</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_prop_value</span><span class="p">(</span><span class="n">prop</span><span class="p">))</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">documents</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PsseCircuit.add_auxiliary">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_circuit.PsseCircuit.add_auxiliary">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_auxiliary</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">document</span><span class="p">:</span> <span class="n">PsseAuxiliaryDocument</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Own a parsed document after checking its selected major revision.</span>
+
+<span class="sd">        Invalid records remain available for inspection with their diagnostics.</span>
+<span class="sd">        No file defaults, contingencies or electrical values are applied to RAW.</span>
+
+<span class="sd">        :param document: Concrete versioned auxiliary data.</span>
+<span class="sd">        :return: Whether the document was accepted into its circuit collection.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">version</span><span class="p">:</span> <span class="n">PsseVersion</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">resolve_psse_version</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">REV</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_logger</span><span class="p">,</span> <span class="s1">&#39;PsseCircuit.REV&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">version</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">document</span><span class="o">.</span><span class="n">version</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">document</span><span class="o">.</span><span class="n">version</span> <span class="o">!=</span> <span class="n">version</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Auxiliary document version does not match circuit REV&#39;</span><span class="p">,</span>
+                                            <span class="n">device</span><span class="o">=</span><span class="n">document</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">document</span><span class="o">.</span><span class="n">version</span><span class="p">,</span>
+                                            <span class="n">expected_value</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">REV</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">elif</span> <span class="nb">any</span><span class="p">(</span><span class="n">owned</span> <span class="ow">is</span> <span class="n">document</span> <span class="k">for</span> <span class="n">owned</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_auxiliary_documents</span><span class="p">()):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Auxiliary document already belongs to this circuit&#39;</span><span class="p">,</span>
+                                            <span class="n">device</span><span class="o">=</span><span class="n">document</span><span class="o">.</span><span class="n">source</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="c1"># Dispatch explicitly: callers keep the concrete version type and every record.</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">RawSub</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sub_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">document</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_bus_mode</span> <span class="o">=</span> <span class="n">document</span><span class="o">.</span><span class="n">bus_mode</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">RawMon</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">mon_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">document</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_bus_mode</span> <span class="o">=</span> <span class="n">document</span><span class="o">.</span><span class="n">bus_mode</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">RawCon</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">con_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">document</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_bus_mode</span> <span class="o">=</span> <span class="n">document</span><span class="o">.</span><span class="n">bus_mode</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">RawDyr</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dyr_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">document</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">RawSeq</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">seq_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">document</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">RawRop</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">rop_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">document</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">RawGcp</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">gcp_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">document</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">RawLoc</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">loc_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">document</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Unsupported auxiliary document type&#39;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="n">document</span><span class="o">.</span><span class="n">logger</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_logger</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_logger</span> <span class="o">+=</span> <span class="n">document</span><span class="o">.</span><span class="n">logger</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">return</span> <span class="kc">True</span></div>
+
+
+<div class="viewcode-block" id="PsseCircuit.read_auxiliary_file">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_circuit.PsseCircuit.read_auxiliary_file">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">read_auxiliary_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+                            <span class="n">bus_mode</span><span class="p">:</span> <span class="n">BusInputMode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                            <span class="n">layout_35</span><span class="p">:</span> <span class="n">Sequence35Layout</span> <span class="o">=</span> <span class="n">Sequence35Layout</span><span class="o">.</span><span class="n">V35_2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PsseAuxiliaryDocument</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read and own one auxiliary file using circuit REV, never RawObject.version.</span>
+
+<span class="sd">        Call in source order: SUB/MON/CON inherit the preceding bus-name mode.</span>
+<span class="sd">        Explicitly supplying bus_mode starts a new command-file interpretation.</span>
+
+<span class="sd">        :param file_name: SUB, MON, CON, DYR, SEQ, ROP, GCP or LOC input path.</span>
+<span class="sd">        :param bus_mode: Optional initial bus-reference mode override.</span>
+<span class="sd">        :param layout_35: Explicit SEQ minor-release layout when REV is 35.</span>
+<span class="sd">        :return: Owned parsed document, or None after a load/version failure.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">file_name</span><span class="p">)</span>
+        <span class="n">version</span><span class="p">:</span> <span class="n">PsseVersion</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">resolve_psse_version</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">REV</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_logger</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">version</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">file_type</span><span class="p">:</span> <span class="n">PsseFileType</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">file_type</span> <span class="o">=</span> <span class="n">PsseFileType</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Unsupported PSS/E auxiliary file extension&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">mode</span><span class="p">:</span> <span class="n">BusInputMode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_bus_mode</span> <span class="k">if</span> <span class="n">bus_mode</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">bus_mode</span>
+        <span class="n">document</span><span class="p">:</span> <span class="n">PsseAuxiliaryDocument</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">file_type</span> <span class="o">==</span> <span class="n">PsseFileType</span><span class="o">.</span><span class="n">SUB</span><span class="p">:</span>
+                <span class="n">document</span> <span class="o">=</span> <span class="n">read_sub</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">version</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">file_type</span> <span class="o">==</span> <span class="n">PsseFileType</span><span class="o">.</span><span class="n">MON</span><span class="p">:</span>
+                <span class="n">document</span> <span class="o">=</span> <span class="n">read_mon</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">version</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">file_type</span> <span class="o">==</span> <span class="n">PsseFileType</span><span class="o">.</span><span class="n">CON</span><span class="p">:</span>
+                <span class="n">document</span> <span class="o">=</span> <span class="n">read_con</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">version</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">file_type</span> <span class="o">==</span> <span class="n">PsseFileType</span><span class="o">.</span><span class="n">DYR</span><span class="p">:</span>
+                <span class="n">document</span> <span class="o">=</span> <span class="n">read_dyr</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">version</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">file_type</span> <span class="o">==</span> <span class="n">PsseFileType</span><span class="o">.</span><span class="n">SEQ</span><span class="p">:</span>
+                <span class="n">document</span> <span class="o">=</span> <span class="n">read_seq</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">version</span><span class="p">,</span> <span class="n">layout_35</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">file_type</span> <span class="o">==</span> <span class="n">PsseFileType</span><span class="o">.</span><span class="n">ROP</span><span class="p">:</span>
+                <span class="n">document</span> <span class="o">=</span> <span class="n">read_rop</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">version</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">file_type</span> <span class="o">==</span> <span class="n">PsseFileType</span><span class="o">.</span><span class="n">GCP</span><span class="p">:</span>
+                <span class="n">document</span> <span class="o">=</span> <span class="n">read_gcp</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">version</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">file_type</span> <span class="o">==</span> <span class="n">PsseFileType</span><span class="o">.</span><span class="n">LOC</span><span class="p">:</span>
+                <span class="n">document</span> <span class="o">=</span> <span class="n">read_loc</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">version</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;RAW is not an auxiliary file&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+                <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">OSError</span><span class="p">,</span> <span class="ne">UnicodeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Could not read PSS/E auxiliary file&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">value</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">))</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_auxiliary</span><span class="p">(</span><span class="n">document</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">document</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="PsseCircuit.warn_auxiliary_omission">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_circuit.PsseCircuit.warn_auxiliary_omission">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">warn_auxiliary_omission</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Report auxiliary data excluded by a network-only RAW/RAWX export.</span>
+
+<span class="sd">        :param logger: Export diagnostics destination.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">document</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_auxiliary_documents</span><span class="p">():</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">&#39;RAW/RAWX output does not contain auxiliary files&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">document</span><span class="o">.</span><span class="n">source</span><span class="p">)</span></div>
+
 
 <div class="viewcode-block" id="PsseCircuit.parse">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_circuit.PsseCircuit.parse">[docs]</a>
@@ -261,11 +532,11 @@
 <div class="viewcode-block" id="PsseCircuit.get_class_properties">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_circuit.PsseCircuit.get_class_properties">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_class_properties</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">PsseProperty</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get RAW network collections used by existing object tools.</span>
 
-<span class="sd">        :return:</span>
+<span class="sd">        :return: Network object descriptors, excluding scalars and auxiliary documents.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_properties</span><span class="p">()</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">class_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span></div>
+        <span class="k">return</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_rawx_properties</span><span class="p">()</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">class_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span></div>
 
 
 <div class="viewcode-block" id="PsseCircuit.check_primary_keys">
@@ -282,7 +553,7 @@
         <span class="k">for</span> <span class="n">prop</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_class_properties</span><span class="p">():</span>
 
             <span class="n">local_index</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-            <span class="n">lst</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">prop</span><span class="o">.</span><span class="n">property_name</span><span class="p">]</span>
+            <span class="n">lst</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="o">.</span><span class="n">property_name</span><span class="p">)</span>
 
             <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span> <span class="n">lst</span><span class="p">:</span>
                 <span class="n">id_</span> <span class="o">=</span> <span class="n">elm</span><span class="o">.</span><span class="n">get_id</span><span class="p">()</span>

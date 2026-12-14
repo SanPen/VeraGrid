@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.ucte.veragrid_to_ucte &mdash; VeraGrid 6.4.4 documentation</title>
+  <title>VeraGridEngine.IO.ucte.veragrid_to_ucte &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=f2c0b4ab"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -44,9 +44,11 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -54,11 +56,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -68,15 +75,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/rms_simulations.html">📝 RMS simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/small_signal_stability.html">Small-Signal Stability Analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/emt_simulations.html">🔬 EMT simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -560,7 +564,8 @@
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.ucte.html#VeraGridEngine.IO.ucte.veragrid_to_ucte.add_generator_like_device">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">add_generator_like_device</span><span class="p">(</span><span class="n">aggregate</span><span class="p">:</span> <span class="n">UcteBusAggregate</span><span class="p">,</span>
                               <span class="n">device</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Generator</span> <span class="o">|</span> <span class="n">dev</span><span class="o">.</span><span class="n">Battery</span> <span class="o">|</span> <span class="n">StaticGenerator</span><span class="p">,</span>
-                              <span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+                              <span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                              <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Add one generator-like device to the bus aggregate using UCTE sign semantics.</span>
 
@@ -569,8 +574,8 @@
 <span class="sd">    :param t_idx: Optional profile index.</span>
 <span class="sd">    :return: None.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">active_power_mw</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">get_P_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span>
-    <span class="n">reactive_power_mvar</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">get_Q_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span>
+    <span class="n">active_power_mw</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">get_P_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span>
+    <span class="n">reactive_power_mvar</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">get_Q_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span>
 
     <span class="c1"># UCTE generation is imported with the opposite sign, so the exporter must</span>
     <span class="c1"># invert VeraGrid generator injections to preserve the same numerical state.</span>
@@ -585,6 +590,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">add_load_like_device</span><span class="p">(</span><span class="n">aggregate</span><span class="p">:</span> <span class="n">UcteBusAggregate</span><span class="p">,</span>
                          <span class="n">device</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Load</span> <span class="o">|</span> <span class="n">ExternalGrid</span><span class="p">,</span>
                          <span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                              <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                          <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Add one load-like device to the bus aggregate.</span>
@@ -595,13 +601,13 @@
 <span class="sd">    :param logger: Export logger.</span>
 <span class="sd">    :return: None.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">aggregate</span><span class="o">.</span><span class="n">active_load_mw</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">get_P_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span>
-    <span class="n">aggregate</span><span class="o">.</span><span class="n">reactive_load_mvar</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">get_Q_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span>
+    <span class="n">aggregate</span><span class="o">.</span><span class="n">active_load_mw</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">get_P_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span>
+    <span class="n">aggregate</span><span class="o">.</span><span class="n">reactive_load_mvar</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">get_Q_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span>
 
-    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">get_G_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">)))</span> <span class="o">&gt;</span> <span class="mf">1e-9</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">get_B_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">)))</span> <span class="o">&gt;</span> <span class="mf">1e-9</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">get_G_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)))</span> <span class="o">&gt;</span> <span class="mf">1e-9</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">get_B_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)))</span> <span class="o">&gt;</span> <span class="mf">1e-9</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;UCTE node export ignores admittance terms on load-like devices&quot;</span><span class="p">,</span>
                            <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-                           <span class="n">value</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;G=</span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">get_G_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">)</span><span class="si">}</span><span class="s2">, B=</span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">get_B_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                           <span class="n">value</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;G=</span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">get_G_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span><span class="w"> </span><span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span><span class="si">}</span><span class="s2">, B=</span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">get_B_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span><span class="w"> </span><span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">pass</span></div>
 
@@ -612,7 +618,8 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">update_aggregate_voltage_control_from_generator</span><span class="p">(</span><span class="n">aggregate</span><span class="p">:</span> <span class="n">UcteBusAggregate</span><span class="p">,</span>
                                                     <span class="n">bus</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">,</span>
                                                     <span class="n">generator</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Generator</span> <span class="o">|</span> <span class="n">dev</span><span class="o">.</span><span class="n">Battery</span><span class="p">,</span>
-                                                    <span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+                                                    <span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                              <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Apply one generator voltage-control mode to the aggregate node state.</span>
 
@@ -627,7 +634,7 @@
             <span class="n">aggregate</span><span class="o">.</span><span class="n">node_type</span> <span class="o">=</span> <span class="mi">2</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">pass</span>
-        <span class="n">aggregate</span><span class="o">.</span><span class="n">voltage_reference_kv</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">generator</span><span class="o">.</span><span class="n">get_Vset_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span>
+        <span class="n">aggregate</span><span class="o">.</span><span class="n">voltage_reference_kv</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">generator</span><span class="o">.</span><span class="n">get_Vset_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">pass</span></div>
 
@@ -639,6 +646,7 @@
                                         <span class="n">bus</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">,</span>
                                         <span class="n">external_grid</span><span class="p">:</span> <span class="n">ExternalGrid</span><span class="p">,</span>
                                         <span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                              <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                                         <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Apply one external-grid device to the UCTE node aggregate.</span>
@@ -654,23 +662,24 @@
         <span class="n">add_load_like_device</span><span class="p">(</span><span class="n">aggregate</span><span class="o">=</span><span class="n">aggregate</span><span class="p">,</span>
                              <span class="n">device</span><span class="o">=</span><span class="n">external_grid</span><span class="p">,</span>
                              <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span>
+                             <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span>
                              <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">external_grid</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">ExternalGridMode</span><span class="o">.</span><span class="n">PV</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">aggregate</span><span class="o">.</span><span class="n">node_type</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
             <span class="n">aggregate</span><span class="o">.</span><span class="n">node_type</span> <span class="o">=</span> <span class="mi">2</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">pass</span>
-        <span class="n">aggregate</span><span class="o">.</span><span class="n">voltage_reference_kv</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">external_grid</span><span class="o">.</span><span class="n">get_Vm_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span>
+        <span class="n">aggregate</span><span class="o">.</span><span class="n">voltage_reference_kv</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">external_grid</span><span class="o">.</span><span class="n">get_Vm_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span>
 
         <span class="c1"># Power values remain important in PQ/PV steady-state exchanges. The</span>
         <span class="c1"># load-parent sign convention is preserved exactly on the UCTE node.</span>
-        <span class="n">aggregate</span><span class="o">.</span><span class="n">active_load_mw</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">external_grid</span><span class="o">.</span><span class="n">get_P_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span>
-        <span class="n">aggregate</span><span class="o">.</span><span class="n">reactive_load_mvar</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">external_grid</span><span class="o">.</span><span class="n">get_Q_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span>
+        <span class="n">aggregate</span><span class="o">.</span><span class="n">active_load_mw</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">external_grid</span><span class="o">.</span><span class="n">get_P_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span>
+        <span class="n">aggregate</span><span class="o">.</span><span class="n">reactive_load_mvar</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">external_grid</span><span class="o">.</span><span class="n">get_Q_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span>
     <span class="k">elif</span> <span class="n">external_grid</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="n">ExternalGridMode</span><span class="o">.</span><span class="n">VD</span><span class="p">:</span>
         <span class="n">aggregate</span><span class="o">.</span><span class="n">node_type</span> <span class="o">=</span> <span class="mi">3</span>
-        <span class="n">aggregate</span><span class="o">.</span><span class="n">voltage_reference_kv</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">external_grid</span><span class="o">.</span><span class="n">get_Vm_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span>
-        <span class="n">aggregate</span><span class="o">.</span><span class="n">active_load_mw</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">external_grid</span><span class="o">.</span><span class="n">get_P_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span>
-        <span class="n">aggregate</span><span class="o">.</span><span class="n">reactive_load_mvar</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">external_grid</span><span class="o">.</span><span class="n">get_Q_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span>
+        <span class="n">aggregate</span><span class="o">.</span><span class="n">voltage_reference_kv</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">external_grid</span><span class="o">.</span><span class="n">get_Vm_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span>
+        <span class="n">aggregate</span><span class="o">.</span><span class="n">active_load_mw</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">external_grid</span><span class="o">.</span><span class="n">get_P_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span>
+        <span class="n">aggregate</span><span class="o">.</span><span class="n">reactive_load_mvar</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">external_grid</span><span class="o">.</span><span class="n">get_Q_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;Unsupported external-grid mode for UCTE export&quot;</span><span class="p">,</span>
                            <span class="n">device</span><span class="o">=</span><span class="n">external_grid</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
@@ -684,6 +693,7 @@
                         <span class="n">bus</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">,</span>
                         <span class="n">bus_injections</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">object</span><span class="p">]]],</span>
                         <span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                              <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                         <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UcteBusAggregate</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Aggregate all supported VeraGrid injections attached to one bus.</span>
@@ -699,12 +709,12 @@
 
     <span class="n">aggregate</span><span class="p">:</span> <span class="n">UcteBusAggregate</span> <span class="o">=</span> <span class="n">UcteBusAggregate</span><span class="p">()</span>
 
-    <span class="k">if</span> <span class="n">bus</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">bus</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">):</span>
         <span class="n">aggregate</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">aggregate</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="mi">1</span>
 
-    <span class="k">if</span> <span class="n">bus</span><span class="o">.</span><span class="n">get_is_slack_at</span><span class="p">(</span><span class="n">t</span><span class="o">=</span><span class="n">t_idx</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">bus</span><span class="o">.</span><span class="n">get_is_slack_at</span><span class="p">(</span><span class="n">t</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">):</span>
         <span class="n">aggregate</span><span class="o">.</span><span class="n">node_type</span> <span class="o">=</span> <span class="mi">3</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">aggregate</span><span class="o">.</span><span class="n">node_type</span> <span class="o">=</span> <span class="mi">0</span>
@@ -722,61 +732,68 @@
         <span class="n">device_obj</span><span class="p">:</span> <span class="nb">object</span>
         <span class="k">for</span> <span class="n">device_obj</span> <span class="ow">in</span> <span class="n">device_list</span><span class="p">:</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">device_obj</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">Load</span><span class="p">):</span>
-                <span class="k">if</span> <span class="n">device_obj</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">device_obj</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">):</span>
                     <span class="n">add_load_like_device</span><span class="p">(</span><span class="n">aggregate</span><span class="o">=</span><span class="n">aggregate</span><span class="p">,</span>
                                          <span class="n">device</span><span class="o">=</span><span class="n">device_obj</span><span class="p">,</span>
                                          <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span>
+                                         <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span>
                                          <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">pass</span>
             <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">device_obj</span><span class="p">,</span> <span class="n">StaticGenerator</span><span class="p">):</span>
-                <span class="k">if</span> <span class="n">device_obj</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">device_obj</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">):</span>
                     <span class="n">add_generator_like_device</span><span class="p">(</span><span class="n">aggregate</span><span class="o">=</span><span class="n">aggregate</span><span class="p">,</span>
                                               <span class="n">device</span><span class="o">=</span><span class="n">device_obj</span><span class="p">,</span>
-                                              <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">)</span>
+                                              <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span>
+                                              <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">pass</span>
             <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">device_obj</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">Generator</span><span class="p">):</span>
-                <span class="k">if</span> <span class="n">device_obj</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">device_obj</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">):</span>
                     <span class="n">add_generator_like_device</span><span class="p">(</span><span class="n">aggregate</span><span class="o">=</span><span class="n">aggregate</span><span class="p">,</span>
                                               <span class="n">device</span><span class="o">=</span><span class="n">device_obj</span><span class="p">,</span>
-                                              <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">)</span>
+                                              <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span>
+                                              <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
                     <span class="n">update_generation_limits_from_generator</span><span class="p">(</span><span class="n">aggregate</span><span class="o">=</span><span class="n">aggregate</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">device_obj</span><span class="p">)</span>
                     <span class="n">update_aggregate_voltage_control_from_generator</span><span class="p">(</span><span class="n">aggregate</span><span class="o">=</span><span class="n">aggregate</span><span class="p">,</span>
                                                                     <span class="n">bus</span><span class="o">=</span><span class="n">bus</span><span class="p">,</span>
                                                                     <span class="n">generator</span><span class="o">=</span><span class="n">device_obj</span><span class="p">,</span>
-                                                                    <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">)</span>
+                                                                    <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span>
+                                                                    <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">pass</span>
             <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">device_obj</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">Battery</span><span class="p">):</span>
-                <span class="k">if</span> <span class="n">device_obj</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">device_obj</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">):</span>
                     <span class="n">add_generator_like_device</span><span class="p">(</span><span class="n">aggregate</span><span class="o">=</span><span class="n">aggregate</span><span class="p">,</span>
                                               <span class="n">device</span><span class="o">=</span><span class="n">device_obj</span><span class="p">,</span>
-                                              <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">)</span>
+                                              <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span>
+                                              <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
                     <span class="n">update_generation_limits_from_generator</span><span class="p">(</span><span class="n">aggregate</span><span class="o">=</span><span class="n">aggregate</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">device_obj</span><span class="p">)</span>
                     <span class="n">update_aggregate_voltage_control_from_generator</span><span class="p">(</span><span class="n">aggregate</span><span class="o">=</span><span class="n">aggregate</span><span class="p">,</span>
                                                                     <span class="n">bus</span><span class="o">=</span><span class="n">bus</span><span class="p">,</span>
                                                                     <span class="n">generator</span><span class="o">=</span><span class="n">device_obj</span><span class="p">,</span>
-                                                                    <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">)</span>
+                                                                    <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span>
+                                                                    <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">pass</span>
             <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">device_obj</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">Shunt</span><span class="p">):</span>
-                <span class="k">if</span> <span class="n">device_obj</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">):</span>
-                    <span class="n">aggregate</span><span class="o">.</span><span class="n">shunt_b_mvar</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">device_obj</span><span class="o">.</span><span class="n">get_B_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span>
-                    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">device_obj</span><span class="o">.</span><span class="n">get_G_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">)))</span> <span class="o">&gt;</span> <span class="mf">1e-9</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">device_obj</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">):</span>
+                    <span class="n">aggregate</span><span class="o">.</span><span class="n">shunt_b_mvar</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">device_obj</span><span class="o">.</span><span class="n">get_B_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span>
+                    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">device_obj</span><span class="o">.</span><span class="n">get_G_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)))</span> <span class="o">&gt;</span> <span class="mf">1e-9</span><span class="p">:</span>
                         <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;UCTE shunt export ignores conductance terms&quot;</span><span class="p">,</span>
                                            <span class="n">device</span><span class="o">=</span><span class="n">device_obj</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-                                           <span class="n">value</span><span class="o">=</span><span class="n">device_obj</span><span class="o">.</span><span class="n">get_G_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span>
+                                           <span class="n">value</span><span class="o">=</span><span class="n">device_obj</span><span class="o">.</span><span class="n">get_G_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span>
                     <span class="k">else</span><span class="p">:</span>
                         <span class="k">pass</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">pass</span>
             <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">device_obj</span><span class="p">,</span> <span class="n">ExternalGrid</span><span class="p">):</span>
-                <span class="k">if</span> <span class="n">device_obj</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">device_obj</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">):</span>
                     <span class="n">update_aggregate_from_external_grid</span><span class="p">(</span><span class="n">aggregate</span><span class="o">=</span><span class="n">aggregate</span><span class="p">,</span>
                                                         <span class="n">bus</span><span class="o">=</span><span class="n">bus</span><span class="p">,</span>
                                                         <span class="n">external_grid</span><span class="o">=</span><span class="n">device_obj</span><span class="p">,</span>
                                                         <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span>
+                                                        <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span>
                                                         <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">pass</span>
@@ -892,7 +909,8 @@
 
 <div class="viewcode-block" id="get_line_current_limit_a">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.ucte.html#VeraGridEngine.IO.ucte.veragrid_to_ucte.get_line_current_limit_a">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">get_line_current_limit_a</span><span class="p">(</span><span class="n">line</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Line</span><span class="p">,</span> <span class="n">vnom_kv</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_line_current_limit_a</span><span class="p">(</span><span class="n">line</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Line</span><span class="p">,</span> <span class="n">vnom_kv</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                              <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Convert one VeraGrid line rate to a UCTE current limit.</span>
 
@@ -901,7 +919,7 @@
 <span class="sd">    :param t_idx: Optional profile index.</span>
 <span class="sd">    :return: Current limit in A or ``nan``.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">rate_mva</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">get_rate_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span>
+    <span class="n">rate_mva</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">get_rate_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">rate_mva</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">vnom_kv</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">(</span><span class="n">rate_mva</span> <span class="o">/</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">3.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">vnom_kv</span><span class="p">))</span> <span class="o">*</span> <span class="mf">1000.0</span>
     <span class="k">else</span><span class="p">:</span>
@@ -911,7 +929,8 @@
 
 <div class="viewcode-block" id="get_transformer_current_limit_a">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.ucte.html#VeraGridEngine.IO.ucte.veragrid_to_ucte.get_transformer_current_limit_a">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">get_transformer_current_limit_a</span><span class="p">(</span><span class="n">transformer</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">,</span> <span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_transformer_current_limit_a</span><span class="p">(</span><span class="n">transformer</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">,</span> <span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                              <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Convert one VeraGrid transformer rate to a UCTE current limit.</span>
 
@@ -920,7 +939,7 @@
 <span class="sd">    :return: Current limit in A or ``nan``.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">rated_voltage_kv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">HV</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">LV</span><span class="p">))</span>
-    <span class="n">rate_mva</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">get_rate_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span>
+    <span class="n">rate_mva</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">get_rate_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">rate_mva</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">rated_voltage_kv</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">(</span><span class="n">rate_mva</span> <span class="o">/</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">3.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">rated_voltage_kv</span><span class="p">))</span> <span class="o">*</span> <span class="mf">1000.0</span>
     <span class="k">else</span><span class="p">:</span>
@@ -1113,6 +1132,7 @@
                      <span class="n">bus_code_map</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
                      <span class="n">aggregate_by_bus</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">,</span> <span class="n">UcteBusAggregate</span><span class="p">],</span>
                      <span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                              <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                      <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">,</span>
                      <span class="n">file_pointer</span><span class="p">:</span> <span class="n">TextIO</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -1142,7 +1162,7 @@
                     <span class="n">node_2</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">bus_code_map</span><span class="p">[</span><span class="n">line</span><span class="o">.</span><span class="n">bus_to</span><span class="p">]</span>
                     <span class="n">order_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">pair_counter</span><span class="o">.</span><span class="n">get_next_code</span><span class="p">(</span><span class="n">node_1</span><span class="o">=</span><span class="n">node_1</span><span class="p">,</span> <span class="n">node_2</span><span class="o">=</span><span class="n">node_2</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
                     <span class="n">status</span><span class="p">:</span> <span class="nb">int</span>
-                    <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">):</span>
                         <span class="n">status</span> <span class="o">=</span> <span class="mi">0</span>
                     <span class="k">else</span><span class="p">:</span>
                         <span class="n">status</span> <span class="o">=</span> <span class="mi">8</span>
@@ -1153,7 +1173,8 @@
                                                                                              <span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">)</span>
                     <span class="n">current_limit_a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">get_line_current_limit_a</span><span class="p">(</span><span class="n">line</span><span class="o">=</span><span class="n">line</span><span class="p">,</span>
                                                                       <span class="n">vnom_kv</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span><span class="p">),</span>
-                                                                      <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">)</span>
+                                                                          <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span>
+                                                                          <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
                     <span class="n">line_row</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">format_line_row</span><span class="p">(</span><span class="n">node_1</span><span class="o">=</span><span class="n">node_1</span><span class="p">,</span>
                                                     <span class="n">node_2</span><span class="o">=</span><span class="n">node_2</span><span class="p">,</span>
                                                     <span class="n">order_code</span><span class="o">=</span><span class="n">order_code</span><span class="p">,</span>
@@ -1181,7 +1202,7 @@
                     <span class="n">node_1</span> <span class="o">=</span> <span class="n">bus_code_map</span><span class="p">[</span><span class="n">switch_obj</span><span class="o">.</span><span class="n">bus_from</span><span class="p">]</span>
                     <span class="n">node_2</span> <span class="o">=</span> <span class="n">bus_code_map</span><span class="p">[</span><span class="n">switch_obj</span><span class="o">.</span><span class="n">bus_to</span><span class="p">]</span>
                     <span class="n">order_code</span> <span class="o">=</span> <span class="n">pair_counter</span><span class="o">.</span><span class="n">get_next_code</span><span class="p">(</span><span class="n">node_1</span><span class="o">=</span><span class="n">node_1</span><span class="p">,</span> <span class="n">node_2</span><span class="o">=</span><span class="n">node_2</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
-                    <span class="k">if</span> <span class="n">switch_obj</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">switch_obj</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">):</span>
                         <span class="n">status</span> <span class="o">=</span> <span class="mi">2</span>
                     <span class="k">else</span><span class="p">:</span>
                         <span class="n">status</span> <span class="o">=</span> <span class="mi">7</span>
@@ -1237,6 +1258,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">write_transformer_block</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
                             <span class="n">bus_code_map</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
                             <span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                              <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                             <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">,</span>
                             <span class="n">file_pointer</span><span class="p">:</span> <span class="n">TextIO</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -1277,7 +1299,7 @@
 
                 <span class="n">order_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">pair_counter</span><span class="o">.</span><span class="n">get_next_code</span><span class="p">(</span><span class="n">node_1</span><span class="o">=</span><span class="n">node_1</span><span class="p">,</span> <span class="n">node_2</span><span class="o">=</span><span class="n">node_2</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
                 <span class="n">status</span><span class="p">:</span> <span class="nb">int</span>
-                <span class="k">if</span> <span class="n">transformer</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">transformer</span><span class="o">.</span><span class="n">get_active_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">):</span>
                     <span class="n">status</span> <span class="o">=</span> <span class="mi">0</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">status</span> <span class="o">=</span> <span class="mi">8</span>
@@ -1285,7 +1307,7 @@
                 <span class="c1"># Without explicit UCTE regulation rows, fixed taps are carried</span>
                 <span class="c1"># by rated_voltage1 in the same way the importer already</span>
                 <span class="c1"># expects.</span>
-                <span class="n">tap_module</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">get_tap_module_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span>
+                <span class="n">tap_module</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">get_tap_module_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span>
                 <span class="n">rated_voltage_1_kv</span><span class="p">:</span> <span class="nb">float</span>
                 <span class="k">if</span> <span class="n">legacy_orientation</span><span class="p">:</span>
                     <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">tap_module</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-9</span><span class="p">:</span>
@@ -1300,10 +1322,10 @@
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">rated_voltage_2_kv</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span>
 
-                <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">get_tap_phase_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">)))</span> <span class="o">&gt;</span> <span class="mf">1e-9</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">get_tap_phase_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)))</span> <span class="o">&gt;</span> <span class="mf">1e-9</span><span class="p">:</span>
                     <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;UCTE export is ignoring transformer phase shifting because no regulation rows are emitted yet&quot;</span><span class="p">,</span>
                                        <span class="n">device</span><span class="o">=</span><span class="n">transformer</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-                                       <span class="n">value</span><span class="o">=</span><span class="n">transformer</span><span class="o">.</span><span class="n">get_tap_phase_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span>
+                                       <span class="n">value</span><span class="o">=</span><span class="n">transformer</span><span class="o">.</span><span class="n">get_tap_phase_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">pass</span>
 
@@ -1333,11 +1355,13 @@
                 <span class="n">nominal_power_mva</span><span class="p">:</span> <span class="nb">float</span>
                 <span class="k">if</span> <span class="nb">float</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">Sn</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
                     <span class="n">nominal_power_mva</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">Sn</span><span class="p">)</span>
-                <span class="k">elif</span> <span class="nb">float</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">get_rate_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
-                    <span class="n">nominal_power_mva</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">get_rate_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">))</span>
+                <span class="k">elif</span> <span class="nb">float</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">get_rate_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="n">nominal_power_mva</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">get_rate_at</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">))</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">nominal_power_mva</span> <span class="o">=</span> <span class="mf">100.0</span>
-                <span class="n">current_limit_a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">get_transformer_current_limit_a</span><span class="p">(</span><span class="n">transformer</span><span class="o">=</span><span class="n">transformer</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">)</span>
+                <span class="n">current_limit_a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">get_transformer_current_limit_a</span><span class="p">(</span><span class="n">transformer</span><span class="o">=</span><span class="n">transformer</span><span class="p">,</span>
+                                                                          <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span>
+                                                                          <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
                 <span class="n">transformer_row</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">format_transformer_row</span><span class="p">(</span><span class="n">node_1</span><span class="o">=</span><span class="n">node_1</span><span class="p">,</span>
                                                               <span class="n">node_2</span><span class="o">=</span><span class="n">node_2</span><span class="p">,</span>
                                                               <span class="n">order_code</span><span class="o">=</span><span class="n">order_code</span><span class="p">,</span>
@@ -1374,6 +1398,7 @@
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.ucte.html#VeraGridEngine.IO.ucte.veragrid_to_ucte.write_ucte">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">write_ucte</span><span class="p">(</span><span class="n">file_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
                <span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+               <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                <span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Logger</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -1400,7 +1425,8 @@
                                                     <span class="n">bus</span><span class="o">=</span><span class="n">bus</span><span class="p">,</span>
                                                     <span class="n">bus_injections</span><span class="o">=</span><span class="n">bus_injections</span><span class="p">,</span>
                                                     <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span>
-                                                    <span class="n">logger</span><span class="o">=</span><span class="n">export_logger</span><span class="p">)</span>
+                                                    <span class="n">logger</span><span class="o">=</span><span class="n">export_logger</span><span class="p">,</span>
+                                                    <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
 
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_pointer</span><span class="p">:</span>
         <span class="n">write_comment_block</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span> <span class="n">file_pointer</span><span class="o">=</span><span class="n">file_pointer</span><span class="p">)</span>
@@ -1413,11 +1439,13 @@
                          <span class="n">aggregate_by_bus</span><span class="o">=</span><span class="n">aggregate_by_bus</span><span class="p">,</span>
                          <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span>
                          <span class="n">logger</span><span class="o">=</span><span class="n">export_logger</span><span class="p">,</span>
+                         <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span>
                          <span class="n">file_pointer</span><span class="o">=</span><span class="n">file_pointer</span><span class="p">)</span>
         <span class="n">write_transformer_block</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span>
                                 <span class="n">bus_code_map</span><span class="o">=</span><span class="n">bus_code_map</span><span class="p">,</span>
                                 <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">,</span>
                                 <span class="n">logger</span><span class="o">=</span><span class="n">export_logger</span><span class="p">,</span>
+                                <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span>
                                 <span class="n">file_pointer</span><span class="o">=</span><span class="n">file_pointer</span><span class="p">)</span>
         <span class="n">write_empty_regulation_blocks</span><span class="p">(</span><span class="n">file_pointer</span><span class="o">=</span><span class="n">file_pointer</span><span class="p">)</span>
 

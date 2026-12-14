@@ -2,11 +2,11 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
-import shiboken6
 from typing import Optional, Callable, List
 from PySide6.QtWidgets import QWidget, QLabel, QVBoxLayout
 from PySide6.QtCore import QTimer, Qt, QPoint
 from PySide6.QtGui import QCloseEvent
+from VeraGrid.Gui.dialog_lifecycle import is_qt_object_available
 
 
 class ToastWidget(QWidget):
@@ -218,7 +218,7 @@ class ToastManager:
         valid_toasts: List[ToastWidget] = list()
         toast: ToastWidget
         for toast in self.active_toasts:
-            if shiboken6.isValid(toast):
+            if is_qt_object_available(toast):
                 valid_toasts.append(toast)
             else:
                 pass
@@ -236,7 +236,7 @@ class ToastManager:
             # Re-stack remaining toasts
             offset_y: int = 0
             for t in self.active_toasts:
-                if shiboken6.isValid(t):
+                if is_qt_object_available(t):
                     t.update_offset(offset_y)
                     offset_y += t.height() + 10
                 else:

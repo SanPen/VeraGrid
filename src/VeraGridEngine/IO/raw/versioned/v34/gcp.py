@@ -3,10 +3,10 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""PSS/E 34 inherits the headerless POM 33 §11.21.1 capability grammar.
+"""PSS/E 34 inherits the headerless version-33 capability grammar.
 
-A version-34-specific capability file specification was not available in the
-local manuals. This inheritance requires verification against native exports.
+A version-34-specific capability file specification remains unverified.
+This inheritance requires verification against native exports.
 """
 from VeraGridEngine.IO.raw.psse_auxiliary import PsseVersion
 from VeraGridEngine.IO.raw.versioned.base.gcp import RawGcp

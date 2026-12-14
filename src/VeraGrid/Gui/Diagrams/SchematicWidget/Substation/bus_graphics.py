@@ -18,7 +18,8 @@ from VeraGrid.Gui.gui_functions import add_menu_entry, translate_context_menu_te
 from VeraGrid.Gui.dialog_lifecycle import exec_dialog_safely
 from VeraGrid.Gui.ShortCircuitEditor.short_circuit_selector import ShortCircuitSelector
 from VeraGrid.Gui.Diagrams.generic_graphics import (GenericDiagramWidget, ACTIVE, DEACTIVATED,
-                                                    FONT_SCALE, TRANSPARENT, DraggableLabelItem)
+                                                    FONT_SCALE, TRANSPARENT, DraggableLabelItem,
+                                                    is_schematic_widget)
 from VeraGrid.Gui.Diagrams.SchematicWidget.terminal_item import BarTerminalItem, HandleItem, RoundTerminalItem
 from VeraGrid.Gui.Diagrams.SchematicWidget.Injections.load_graphics import LoadGraphicItem, Load
 from VeraGrid.Gui.Diagrams.SchematicWidget.Injections.generator_graphics import GeneratorGraphicItem, Generator
@@ -34,6 +35,15 @@ from VeraGrid.Gui.Diagrams.SchematicWidget.Injections.current_injection_graphics
 from VeraGrid.Gui.Diagrams.SchematicWidget.Injections.controllable_shunt_graphics import (
     ControllableShuntGraphicItem,
     ControllableShunt)
+from VeraGrid.Gui.Diagrams.SchematicWidget.Injections.statcom_graphics import (
+    StatcomGraphicItem,
+    STATCOM)
+from VeraGrid.Gui.Diagrams.SchematicWidget.Injections.svc_graphics import (
+    SvcGraphicItem,
+    SVC)
+from VeraGrid.Gui.Diagrams.SchematicWidget.Injections.synchronous_compensator_graphics import (
+    SynchronousCompensatorGraphicItem,
+    SynchronousCompensator)
 from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.slot_geometry import (SchematicAttachmentSlot,
                                                                           build_explicit_slot_key,
                                                                           clamp_attachment_alignment,
@@ -44,19 +54,25 @@ from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.slot_geometry import (Schema
                                                                           parse_attachment_slot,
                                                                           parse_explicit_slot_key)
 from VeraGridEngine.enumerations import DeviceType, BusGraphicType, SchematicBranchEndpoint
-from VeraGridEngine.Devices.types import INJECTION_DEVICE_TYPES
+from VeraGridEngine.Devices.types import ALL_DEV_TYPES, INJECTION_DEVICE_TYPES
+from VeraGridEngine.Devices.Diagrams.graphic_location import GraphicLocation
+from VeraGridEngine.Devices.Diagrams.schematic_diagram import SchematicDiagram
 from VeraGridEngine.Devices.Substation import Bus
 from VeraGridEngine.Devices.Events.short_cirtcuit_event import ShortCircuitEvent
 
 if TYPE_CHECKING:  # Only imports the below statements during type checking
     from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.line_graphics_template import LineGraphicTemplateItem
     from VeraGrid.Gui.Diagrams.SchematicWidget.schematic_widget import SchematicWidget
+    from VeraGrid.Gui.OperatorsView.operator_schematic import OperatorSchematic
 
 INJECTION_GRAPHICS = Union[
     BatteryGraphicItem,
     ShuntGraphicItem,
     ExternalGridGraphicItem,
     ControllableShuntGraphicItem,
+    StatcomGraphicItem,
+    SvcGraphicItem,
+    SynchronousCompensatorGraphicItem,
     LoadGraphicItem,
     GeneratorGraphicItem,
     StaticGeneratorGraphicItem,
@@ -105,7 +121,7 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
     """
 
     def __init__(self,
-                 editor: SchematicWidget,
+                 editor: SchematicWidget | OperatorSchematic,
                  bus: Bus ,
                  parent=None,
                  h: float = 40,
@@ -128,6 +144,8 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         """
         GenericDiagramWidget.__init__(self, parent=parent, api_object=bus, editor=editor, draw_labels=draw_labels)
         QtWidgets.QGraphicsRectItem.__init__(self, parent)
+        self._bus: Bus = bus
+        self._schematic_editor: SchematicWidget | OperatorSchematic = editor
 
         # Label:
         self.label = DraggableLabelItem(self, moved_callback=self.refresh_label_badge_geometry)
@@ -239,15 +257,15 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
 
         :return:
         """
-        return self._api_object
+        return self._bus
 
     @property
-    def editor(self) -> SchematicWidget:
+    def editor(self) -> SchematicWidget | OperatorSchematic:
         """
 
         :return:
         """
-        return self._editor
+        return self._schematic_editor
 
     @property
     def terminal(self):
@@ -278,7 +296,9 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         Get a list of all associated graphics
         :return:
         """
-        conn: List[LineGraphicTemplateItem | INJECTION_GRAPHICS | QGraphicsItem] = self.get_associated_branch_graphics()
+        conn: List[LineGraphicTemplateItem | INJECTION_GRAPHICS | QGraphicsItem] = list(
+            self.get_associated_branch_graphics()
+        )
 
         for graphics in self._child_graphics:
             conn.append(graphics)
@@ -301,7 +321,14 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         """
         Get the connection point for one docked child graphic.
         """
-        dock = self._editor.diagram.get_dock(child_graphic.api_object)
+        dock = (
+            self._schematic_editor.diagram.get_dock(child_graphic.api_object)
+            if (
+                isinstance(self._schematic_editor.diagram, SchematicDiagram)
+                and isinstance(child_graphic.api_object, ALL_DEV_TYPES)
+            )
+            else dict()
+        )
         anchor_x = dock.get("anchor_x", None)
         anchor_y = dock.get("anchor_y", None)
 
@@ -348,7 +375,7 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
 
         # The bus idle colour must follow the active GUI theme unless the user has
         # explicitly requested API/device colours for the whole diagram.
-        if self.editor.diagram.use_api_colors:
+        if self.editor.diagram is not None and self.editor.diagram.use_api_colors:
             color_hex: str = str(self.api_object.color)
             return QBrush(QColor(color_hex))
         else:
@@ -382,14 +409,17 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
             event: QGraphicsSceneMouseEvent inherited
         """
         super().mouseMoveEvent(event)
-        self._editor.update_diagram_element(device=self.api_object,
-                                            x=self.pos().x(),
-                                            y=self.pos().y(),
-                                            w=self.w,
-                                            h=self.h,
-                                            r=self.rotation(),
-                                            draw_labels=self.draw_labels,
-                                            graphic_object=self)
+        if isinstance(self._schematic_editor.diagram, SchematicDiagram):
+            self._schematic_editor.update_diagram_element(device=self.api_object,
+                                                          x=self.pos().x(),
+                                                          y=self.pos().y(),
+                                                          w=self.w,
+                                                          h=self.h,
+                                                          r=self.rotation(),
+                                                          draw_labels=self.draw_labels,
+                                                          graphic_object=self)
+        else:
+            pass
 
     def add_big_marker(self, color: Union[None, QColor] = QColor(255, 0, 0, 255), tool_tip_text: str = ""):
         """
@@ -409,9 +439,11 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         """
         Delete the big marker
         """
-        if self.big_marker is not None:
-            self._editor._remove_from_scene(self.big_marker)
+        if self.big_marker is not None and is_schematic_widget(self._schematic_editor):
+            self._schematic_editor._remove_from_scene(self.big_marker)
             self.big_marker = None
+        else:
+            pass
 
     def set_position(self, x: float, y: float) -> None:
         """
@@ -442,7 +474,7 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         """
         self._child_graphics += other_bus_graphic._child_graphics
 
-    def update(self, rect: Union[QRectF, QRect] = ...):
+    def update(self, rect: Union[QRectF, QRect] = QRectF()):
         """
         Update the object
         :return:
@@ -501,17 +533,19 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
             self.arrange_children()
 
         # update editor diagram position
-        if self.editor.is_loading_diagram():
+        if self._schematic_editor.is_loading_diagram():
             pass
+        elif is_schematic_widget(self._schematic_editor):
+            self._schematic_editor.update_diagram_element(device=self.api_object,
+                                                          x=self.pos().x(),
+                                                          y=self.pos().y(),
+                                                          w=self.w,
+                                                          h=int(self.min_h),
+                                                          r=self.rotation(),
+                                                          draw_labels=self.draw_labels,
+                                                          graphic_object=self)
         else:
-            self._editor.update_diagram_element(device=self.api_object,
-                                                x=self.pos().x(),
-                                                y=self.pos().y(),
-                                                w=self.w,
-                                                h=int(self.min_h),
-                                                r=self.rotation(),
-                                                draw_labels=self.draw_labels,
-                                                graphic_object=self)
+            pass
 
         return self.w, self.min_h
 
@@ -625,15 +659,15 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         self.r = normalized_angle
         self.apply_rotation_state(refresh_geometry=True)
 
-        if persist:
-            self._editor.update_diagram_element(device=self._api_object,
-                                                x=self.pos().x(),
-                                                y=self.pos().y(),
-                                                w=self.w,
-                                                h=self.h,
-                                                r=self.r,
-                                                draw_labels=self.draw_labels,
-                                                graphic_object=self)
+        if persist and is_schematic_widget(self._schematic_editor):
+            self._schematic_editor.update_diagram_element(device=self._bus,
+                                                          x=self.pos().x(),
+                                                          y=self.pos().y(),
+                                                          w=self.w,
+                                                          h=self.h,
+                                                          r=self.r,
+                                                          draw_labels=self.draw_labels,
+                                                          graphic_object=self)
         else:
             pass
 
@@ -653,9 +687,16 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         child_index: int
 
         for child_index, elm in enumerate(self._child_graphics):
-            dock = self._editor.diagram.sync_injection_dock(api_object=elm.api_object,
-                                                            owner_device=self.api_object,
-                                                            side=SchematicAttachmentSlot.BOTTOM)
+            dock = (
+                self._schematic_editor.diagram.sync_injection_dock(api_object=elm.api_object,
+                                                                   owner_device=self.api_object,
+                                                                   side=SchematicAttachmentSlot.BOTTOM.value)
+                if (
+                    isinstance(self._schematic_editor.diagram, SchematicDiagram)
+                    and isinstance(elm.api_object, ALL_DEV_TYPES)
+                )
+                else dict()
+            )
             side = parse_attachment_slot(str(dock.get("side", SchematicAttachmentSlot.BOTTOM.value)))
             order = int(dock.get("order", 0))
             offset = float(dock.get("offset", 0.0))
@@ -700,11 +741,13 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         slot_count: int = len(sorted_entries)
         slot_index: int
 
+        horizontal_span: float = max(self.w, float(slot_count) * 60.0) if self.connectivity_graph else self.w
+
         for slot_index, (_, _, offset, alignment, auto_layout, elm) in enumerate(sorted_entries, start=1):
             if auto_layout:
                 span_fraction: float = float(slot_index) / float(slot_count + 1)
                 if side == SchematicAttachmentSlot.TOP:
-                    x_pos = self.w * span_fraction - elm.w * 0.5
+                    x_pos = self.w * 0.5 + (span_fraction - 0.5) * horizontal_span - elm.w * 0.5
                     y_pos = -elm.h - 40.0 - offset
                 elif side == SchematicAttachmentSlot.LEFT:
                     x_pos = -elm.w - 40.0 - offset
@@ -713,12 +756,19 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
                     x_pos = self.w + 40.0 + offset
                     y_pos = self.rect().height() * span_fraction - elm.h * 0.5
                 else:
-                    x_pos = self.w * span_fraction - elm.w * 0.5
+                    x_pos = self.w * 0.5 + (span_fraction - 0.5) * horizontal_span - elm.w * 0.5
                     y_pos = self.y0 + offset
             else:
-                location = self.editor.diagram.query_point(elm.api_object)
+                location = (
+                    self._schematic_editor.diagram.query_point(elm.api_object)
+                    if (
+                        isinstance(self._schematic_editor.diagram, SchematicDiagram)
+                        and isinstance(elm.api_object, ALL_DEV_TYPES)
+                    )
+                    else None
+                )
 
-                if location is None:
+                if not isinstance(location, GraphicLocation):
                     span_fraction = clamp_attachment_alignment(alignment)
 
                     if side == SchematicAttachmentSlot.TOP:
@@ -738,7 +788,12 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
                     x_pos = float(local_position.x())
                     y_pos = float(local_position.y())
 
-            elm.setPos(x_pos, y_pos)
+            if isinstance(elm, InjectionTemplateGraphicItem):
+                elm._suppress_dock_sync = True
+                elm.setPos(x_pos, y_pos)
+                elm._suppress_dock_sync = False
+            else:
+                elm.setPos(x_pos, y_pos)
 
             if self.editor.is_loading_diagram():
                 pass
@@ -763,35 +818,58 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
 
             if tpe == DeviceType.LoadDevice:
                 for elm in dev_list:
-                    self.add_load(elm)
+                    if isinstance(elm, Load):
+                        self.add_load(elm)
 
             elif tpe == DeviceType.StaticGeneratorDevice:
                 for elm in dev_list:
-                    self.add_static_generator(elm)
+                    if isinstance(elm, StaticGenerator):
+                        self.add_static_generator(elm)
 
             elif tpe == DeviceType.GeneratorDevice:
                 for elm in dev_list:
-                    self.add_generator(elm)
+                    if isinstance(elm, Generator):
+                        self.add_generator(elm)
 
             elif tpe == DeviceType.ShuntDevice:
                 for elm in dev_list:
-                    self.add_shunt(elm)
+                    if isinstance(elm, Shunt):
+                        self.add_shunt(elm)
 
             elif tpe == DeviceType.BatteryDevice:
                 for elm in dev_list:
-                    self.add_battery(elm)
+                    if isinstance(elm, Battery):
+                        self.add_battery(elm)
 
             elif tpe == DeviceType.ExternalGridDevice:
                 for elm in dev_list:
-                    self.add_external_grid(elm)
+                    if isinstance(elm, ExternalGrid):
+                        self.add_external_grid(elm)
 
             elif tpe == DeviceType.CurrentInjectionDevice:
                 for elm in dev_list:
-                    self.add_current_injection(elm)
+                    if isinstance(elm, CurrentInjection):
+                        self.add_current_injection(elm)
 
             elif tpe == DeviceType.ControllableShuntDevice:
                 for elm in dev_list:
-                    self.add_controllable_shunt(elm)
+                    if isinstance(elm, ControllableShunt):
+                        self.add_controllable_shunt(elm)
+
+            elif tpe == DeviceType.StatcomDevice:
+                for elm in dev_list:
+                    if isinstance(elm, STATCOM):
+                        self.add_statcom(elm)
+
+            elif tpe == DeviceType.SvcDevice:
+                for elm in dev_list:
+                    if isinstance(elm, SVC):
+                        self.add_svc(elm)
+
+            elif tpe == DeviceType.SynchronousCompensatorDevice:
+                for elm in dev_list:
+                    if isinstance(elm, SynchronousCompensator):
+                        self.add_synchronous_compensator(elm)
 
             else:
                 raise Exception("Unknown device type:" + str(tpe))
@@ -807,6 +885,17 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         @param event:
         @return:
         """
+        if is_schematic_widget(self._schematic_editor):
+            selected_groups: int = sum(1 for graphic in self._schematic_editor._group_graphics.values()
+                                       if graphic.isVisible() and graphic.isSelected())
+            if self.isSelected() and len(self._schematic_editor.get_selected_buses()) + selected_groups >= 2:
+                self._schematic_editor.show_diagram_context_menu(global_position=event.screenPos())
+                return
+            else:
+                pass
+        else:
+            pass
+
         menu = QMenu()
         menu.addSection(translate_context_menu_text("Bus"))
 
@@ -817,14 +906,14 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
 
         add_menu_entry(menu=menu,
                        text=translate_context_menu_text("Active"),
-                       icon_path="",
+                       icon_path=":/Icons/icons/schematic_active.png",
                        function_ptr=self.enable_disable_toggle,
                        checkeable=True,
                        checked_value=self.api_object.active)
 
         add_menu_entry(menu=menu,
                        text=translate_context_menu_text("Draw labels"),
-                       icon_path="",
+                       icon_path=":/Icons/icons/schematic_labels.png",
                        function_ptr=self.enable_disable_label_drawing,
                        checkeable=True,
                        checked_value=self.draw_labels)
@@ -853,7 +942,7 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
 
         add_menu_entry(menu,
                        text=translate_context_menu_text("Rotate 90"),
-                       icon_path=":/Icons/icons/rotate.svg",
+                       icon_path=":/Icons/icons/rotate.png",
                        function_ptr=self.rotate)
 
         add_menu_entry(menu,
@@ -906,6 +995,21 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
                        icon_path=":/Icons/icons/add_shunt.png",
                        function_ptr=self.add_controllable_shunt)
 
+        add_menu_entry(menu,
+                       text=translate_context_menu_text("STATCOM"),
+                       icon_path=":/Icons/icons/statcom.png",
+                       function_ptr=self.add_statcom)
+
+        add_menu_entry(menu,
+                       text=translate_context_menu_text("SVC"),
+                       icon_path=":/Icons/icons/svc.png",
+                       function_ptr=self.add_svc)
+
+        add_menu_entry(menu,
+                       text=translate_context_menu_text("Synchronous compensator"),
+                       icon_path=":/Icons/icons/synchronous_compensator.png",
+                       function_ptr=self.add_synchronous_compensator)
+
         add_menu_entry(menu, text=translate_context_menu_text("Generator"),
                        icon_path=":/Icons/icons/add_gen.png",
                        function_ptr=self.add_generator)
@@ -929,23 +1033,32 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         """
         Assign the snapshot rate to the profile
         """
-        self._editor.set_active_status_to_profile(self.api_object)
+        if is_schematic_widget(self._schematic_editor):
+            self._schematic_editor.set_active_status_to_profile(self.api_object)
+        else:
+            pass
 
     def delete(self) -> None:
         """
         Remove this element
         @return:
         """
-        deleted, delete_from_db_final = self.editor.delete_with_dialogue(selected=[self], delete_from_db=False)
-        if deleted:
-            self._terminal.clear()
+        if is_schematic_widget(self._schematic_editor):
+            deleted, delete_from_db_final = self._schematic_editor.delete_with_dialogue(selected=[self], delete_from_db=False)
+            if deleted:
+                self._terminal.clear()
+        else:
+            pass
 
     def delete_child(self, obj: INJECTION_GRAPHICS | InjectionTemplateGraphicItem):
         """
         Delete a child object
         :param obj:
         """
-        self._child_graphics.remove(obj)
+        if isinstance(obj, INJECTION_GRAPHICS) and obj in self._child_graphics:
+            self._child_graphics.remove(obj)
+        else:
+            pass
 
     def update_color(self):
         """
@@ -957,30 +1070,39 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         """
         Open the voltage level conversion wizard
         """
-        self.editor.convert_busbar_to_voltage_level(bus_graphics=self)
+        if is_schematic_widget(self._schematic_editor):
+            self._schematic_editor.convert_busbar_to_voltage_level(bus_graphics=self)
+        else:
+            pass
 
     def convert_to_connectivity_grid(self) -> None:
         """
         Transform this bus into a grid of buses to be able to compute the bus currents
         and delete this bus afterward
         """
-        self.editor.transform_busbar_to_connectivity_grid(bus_graphics=self)
+        if is_schematic_widget(self._schematic_editor):
+            self._schematic_editor.transform_busbar_to_connectivity_grid(bus_graphics=self)
+        else:
+            pass
 
     def expand_diagram_from_bus(self) -> None:
         """
         Expands the diagram from this bus
         """
-        self._editor.expand_diagram_from_bus(root_bus=self.api_object)
+        if is_schematic_widget(self._schematic_editor):
+            self._schematic_editor.expand_diagram_from_bus(root_bus=self.api_object)
+        else:
+            pass
 
     def new_vicinity_diagram_from_here(self):
         """
         Create new vicinity diagram
         :return:
         """
-        if self.api_object is not None:
-            self.editor.gui.new_bus_branch_diagram_from_bus(root_bus=self.api_object)
+        if self._schematic_editor.gui is not None:
+            self._schematic_editor.gui.diagrams_tab.new_bus_branch_diagram_from_bus(root_bus=self.api_object)
         else:
-            warning_msg(self.tr("The api object is none :("))
+            pass
 
     def enable_disable_toggle(self):
         """
@@ -1002,18 +1124,22 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
 
             self.update_color()
 
-            if self._editor.circuit.has_time_series:
+            if self._schematic_editor.circuit is not None and self._schematic_editor.circuit.has_time_series:
                 ok = yes_no_question(self.tr('Do you want to update the time series active status accordingly?'),
                                      self.tr('Update time series active status'))
 
-                if ok:
+                if ok and is_schematic_widget(self._schematic_editor):
                     # change the bus state (time series)
-                    self._editor.set_active_status_to_profile(self.api_object, override_question=True)
+                    self._schematic_editor.set_active_status_to_profile(self.api_object, override_question=True)
 
                     # change the Branches state (time series)
                     for host in self._terminal.hosting_connections:
                         if host.api_object is not None:
-                            self._editor.set_active_status_to_profile(host.api_object, override_question=True)
+                            self._schematic_editor.set_active_status_to_profile(host.api_object, override_question=True)
+                else:
+                    pass
+            else:
+                pass
 
     def add_short_circuit(self) -> None:
         """
@@ -1022,8 +1148,8 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         selector = ShortCircuitSelector()
         exec_dialog_safely(dialog=selector)
 
-        if selector.was_accepted:
-            z_pu: complex = selector.get_impedance_pu(Sbase=self.editor.circuit.Sbase,
+        if selector.was_accepted and self._schematic_editor.circuit is not None:
+            z_pu: complex = selector.get_impedance_pu(Sbase=self._schematic_editor.circuit.Sbase,
                                                       Vbase=self.api_object.Vnom)
             sc = ShortCircuitEvent(
                 name=f"{self.api_object.name} {selector.fault.value}",
@@ -1035,16 +1161,18 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
                 x_fault=z_pu.imag
             )
 
-            self.editor.circuit.add_short_circuit_event(sc)
+            self._schematic_editor.circuit.add_short_circuit_event(sc)
+        else:
+            pass
 
     def enable_disable_dc(self):
         """
         Activates or deactivates the bus as a DC bus
         """
-        if self._api_object.is_dc:
-            self._api_object.is_dc = False
+        if self._bus.is_dc:
+            self._bus.is_dc = False
         else:
-            self._api_object.is_dc = True
+            self._bus.is_dc = True
 
     def rotate(self):
         """
@@ -1059,8 +1187,11 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         Plot profiles
         """
         # get the index of this object
-        i = self._editor.circuit.get_buses().index(self._api_object)
-        self._editor.plot_bus(i, self._api_object)
+        if is_schematic_widget(self._schematic_editor):
+            i = self._schematic_editor.circuit.get_buses().index(self._bus)
+            self._schematic_editor.plot_bus(i, self._bus)
+        else:
+            pass
 
     def mousePressEvent(self, event: QtWidgets.QGraphicsSceneMouseEvent):
         """
@@ -1068,8 +1199,14 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         :param event: QGraphicsSceneMouseEvent
         """
 
-        if self._api_object.device_type == DeviceType.BusDevice:
-            self._editor.set_editor_model(api_object=self._api_object)
+        if (
+            event.button() == Qt.MouseButton.LeftButton
+            and self._bus.device_type == DeviceType.BusDevice
+            and is_schematic_widget(self._schematic_editor)
+        ):
+            self._schematic_editor.set_editor_model(api_object=self._bus)
+        else:
+            pass
 
     def mouseDoubleClickEvent(self, event: QtWidgets.QGraphicsSceneMouseEvent):
         """
@@ -1087,9 +1224,12 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
 
         :return: ``True`` when the editor was opened.
         """
-        dialog = TemplateDeviceEditor(api_object=self.api_object, circuit=self.editor.circuit)
-        exec_dialog_safely(dialog=dialog)
-        return True
+        if self._schematic_editor.circuit is not None:
+            dialog = TemplateDeviceEditor(api_object=self.api_object, circuit=self._schematic_editor.circuit)
+            exec_dialog_safely(dialog=dialog)
+            return True
+        else:
+            return False
 
     def edit(self) -> None:
         """
@@ -1099,7 +1239,7 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         """
         self.open_device_editor()
 
-    def get_terminal(self) -> BarTerminalItem:
+    def get_terminal(self) -> BarTerminalItem | RoundTerminalItem:
         """
         Get the hosting terminal of this bus object
         :return: TerminalItem
@@ -1398,7 +1538,7 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
             else:
                 pass
 
-            if should_process_branch:
+            if should_process_branch and endpoint is not None and branch_api_object is not None:
                 attachment = self.editor.get_persisted_attachment(api_object=branch_api_object,
                                                                   endpoint=endpoint.value)
                 has_saved_endpoint_state = any(key in attachment for key in ("side",
@@ -1469,9 +1609,12 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
                     attachment["slot"] = slot_key
                     attachment["terminal_key"] = slot_key
                     attachment["auto_slot"] = True
-                    self.editor.diagram.set_attachment(api_object=branch_api_object,
-                                                       endpoint=endpoint.value,
-                                                       attachment=attachment)
+                    if isinstance(self._schematic_editor.diagram, SchematicDiagram):
+                        self._schematic_editor.diagram.set_attachment(api_object=branch_api_object,
+                                                                      endpoint=endpoint.value,
+                                                                      attachment=attachment)
+                    else:
+                        pass
 
     def add_object(self, api_obj: INJECTION_DEVICE_TYPES):
         """
@@ -1479,43 +1622,47 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         :param api_obj: EditableDevice
         """
 
-        if api_obj.device_type == DeviceType.GeneratorDevice:
+        if isinstance(api_obj, Generator):
             self.add_generator(api_obj=api_obj)
 
-        elif api_obj.device_type == DeviceType.LoadDevice:
+        elif isinstance(api_obj, Load):
             self.add_load(api_obj=api_obj)
 
-        elif api_obj.device_type == DeviceType.StaticGeneratorDevice:
+        elif isinstance(api_obj, StaticGenerator):
             self.add_static_generator(api_obj=api_obj)
 
-        elif api_obj.device_type == DeviceType.ShuntDevice:
+        elif isinstance(api_obj, Shunt):
             self.add_shunt(api_obj=api_obj)
 
-        elif api_obj.device_type == DeviceType.BatteryDevice:
+        elif isinstance(api_obj, Battery):
             self.add_battery(api_obj=api_obj)
 
-        elif api_obj.device_type == DeviceType.ExternalGridDevice:
+        elif isinstance(api_obj, ExternalGrid):
             self.add_external_grid(api_obj=api_obj)
 
-        elif api_obj.device_type == DeviceType.CurrentInjectionDevice:
+        elif isinstance(api_obj, CurrentInjection):
             self.add_current_injection(api_obj=api_obj)
 
-        elif api_obj.device_type == DeviceType.ControllableShuntDevice:
+        elif isinstance(api_obj, ControllableShunt):
             self.add_controllable_shunt(api_obj=api_obj)
 
         else:
             raise Exception("Cannot add device of type {}".format(api_obj.device_type.value))
 
-    def add_child_graphic(self, elm: INJECTION_DEVICE_TYPES, graphic: INJECTION_GRAPHICS):
+    def add_child_graphic(self, elm: INJECTION_DEVICE_TYPES | SVC, graphic: INJECTION_GRAPHICS):
         """
         Add an api object and its graphic to this bus graphics domain
         :param elm:
         :param graphic:
         :return:
         """
-        location = self.editor.diagram.query_point(elm)
+        location = (
+            self._schematic_editor.diagram.query_point(elm)
+            if isinstance(self._schematic_editor.diagram, SchematicDiagram) and isinstance(elm, ALL_DEV_TYPES)
+            else None
+        )
 
-        if location is None:
+        if not isinstance(location, GraphicLocation):
             if self.draw_labels:
                 graphic.enable_label_drawing()
             else:
@@ -1528,7 +1675,7 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
             else:
                 graphic.disable_label_drawing()
 
-            if self.editor.is_loading_diagram():
+            if self._schematic_editor.is_loading_diagram():
                 pass
             else:
                 graphic.update_nexus(graphic.scenePos())
@@ -1537,11 +1684,14 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         # add_to_scene() hook and must normalize their active/theme styling here.
         graphic.recolour_mode()
         self._child_graphics.append(graphic)
-        if self.editor.is_loading_diagram():
+        if self._schematic_editor.is_loading_diagram():
             pass
         else:
             self.arrange_children()
-        self.editor.graphics_manager.add_device(elm=elm, graphic=graphic)
+        if isinstance(elm, ALL_DEV_TYPES):
+            self._schematic_editor.graphics_manager.add_device(elm=elm, graphic=graphic)
+        else:
+            pass
 
     def add_load(self, api_obj: Union[Load, None] = None):
         """
@@ -1550,9 +1700,12 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         :return:
         """
         if api_obj is None or type(api_obj) is bool:
-            api_obj = self._editor.circuit.add_load(bus=self._api_object)
+            if self._schematic_editor.circuit is None:
+                return None
+            else:
+                api_obj = self._schematic_editor.circuit.add_load(bus=self._bus)
 
-        _grph = LoadGraphicItem(parent=self, api_obj=api_obj, editor=self._editor, draw_labels=self.draw_labels)
+        _grph = LoadGraphicItem(parent=self, api_obj=api_obj, editor=self._schematic_editor, draw_labels=self.draw_labels)
         self.add_child_graphic(elm=api_obj, graphic=_grph)
         return _grph
 
@@ -1562,9 +1715,12 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         :param api_obj: If None, a new shunt is created
         """
         if api_obj is None or type(api_obj) is bool:
-            api_obj = self._editor.circuit.add_shunt(bus=self._api_object)
+            if self._schematic_editor.circuit is None:
+                return None
+            else:
+                api_obj = self._schematic_editor.circuit.add_shunt(bus=self._bus)
 
-        _grph = ShuntGraphicItem(parent=self, api_obj=api_obj, editor=self._editor, draw_labels=self.draw_labels)
+        _grph = ShuntGraphicItem(parent=self, api_obj=api_obj, editor=self._schematic_editor, draw_labels=self.draw_labels)
         self.add_child_graphic(elm=api_obj, graphic=_grph)
         return _grph
 
@@ -1574,9 +1730,12 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         :param api_obj: if None, a new generator is created
         """
         if api_obj is None or type(api_obj) is bool:
-            api_obj = self._editor.circuit.add_generator(bus=self._api_object)
+            if self._schematic_editor.circuit is None:
+                return None
+            else:
+                api_obj = self._schematic_editor.circuit.add_generator(bus=self._bus)
 
-        _grph = GeneratorGraphicItem(parent=self, api_obj=api_obj, editor=self._editor, draw_labels=self.draw_labels)
+        _grph = GeneratorGraphicItem(parent=self, api_obj=api_obj, editor=self._schematic_editor, draw_labels=self.draw_labels)
         self.add_child_graphic(elm=api_obj, graphic=_grph)
         return _grph
 
@@ -1587,15 +1746,19 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         :return:
         """
         if api_obj is None or type(api_obj) is bool:
-            api_obj = self._editor.circuit.add_static_generator(bus=self._api_object)
+            if self._schematic_editor.circuit is None:
+                return None
+            else:
+                api_obj = self._schematic_editor.circuit.add_static_generator(bus=self._bus)
 
         _grph = StaticGeneratorGraphicItem(parent=self,
                                            api_obj=api_obj,
-                                           editor=self._editor,
+                                           editor=self._schematic_editor,
                                            draw_labels=self.draw_labels)
         self.add_child_graphic(elm=api_obj, graphic=_grph)
 
         return _grph
+
 
     def add_battery(self, api_obj: Union[Battery, None] = None):
         """
@@ -1604,12 +1767,16 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         :return:
         """
         if api_obj is None or type(api_obj) is bool:
-            api_obj = self._editor.circuit.add_battery(bus=self._api_object)
+            if self._schematic_editor.circuit is None:
+                return None
+            else:
+                api_obj = self._schematic_editor.circuit.add_battery(bus=self._bus)
 
-        _grph = BatteryGraphicItem(parent=self, api_obj=api_obj, editor=self._editor, draw_labels=self.draw_labels)
+        _grph = BatteryGraphicItem(parent=self, api_obj=api_obj, editor=self._schematic_editor, draw_labels=self.draw_labels)
         self.add_child_graphic(elm=api_obj, graphic=_grph)
 
         return _grph
+
 
     def add_external_grid(self, api_obj: Union[ExternalGrid, None] = None):
         """
@@ -1618,11 +1785,14 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         :return:
         """
         if api_obj is None or type(api_obj) is bool:
-            api_obj = self._editor.circuit.add_external_grid(bus=self._api_object)
+            if self._schematic_editor.circuit is None:
+                return None
+            else:
+                api_obj = self._schematic_editor.circuit.add_external_grid(bus=self._bus)
 
         _grph = ExternalGridGraphicItem(parent=self,
                                         api_obj=api_obj,
-                                        editor=self._editor,
+                                        editor=self._schematic_editor,
                                         draw_labels=self.draw_labels)
         self.add_child_graphic(elm=api_obj, graphic=_grph)
         return _grph
@@ -1634,11 +1804,14 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         :return:
         """
         if api_obj is None or type(api_obj) is bool:
-            api_obj = self._editor.circuit.add_current_injection(bus=self._api_object)
+            if self._schematic_editor.circuit is None:
+                return None
+            else:
+                api_obj = self._schematic_editor.circuit.add_current_injection(bus=self._bus)
 
         _grph = CurrentInjectionGraphicItem(parent=self,
                                             api_obj=api_obj,
-                                            editor=self._editor,
+                                            editor=self._schematic_editor,
                                             draw_labels=self.draw_labels)
         self.add_child_graphic(elm=api_obj, graphic=_grph)
         return _grph
@@ -1650,15 +1823,120 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         :return:
         """
         if api_obj is None or type(api_obj) is bool:
-            api_obj = self._editor.circuit.add_controllable_shunt(bus=self._api_object)
+            if self._schematic_editor.circuit is None:
+                return None
+            else:
+                api_obj = self._schematic_editor.circuit.add_controllable_shunt(bus=self._bus)
 
         _grph = ControllableShuntGraphicItem(parent=self,
                                              api_obj=api_obj,
-                                             editor=self._editor,
+                                             editor=self._schematic_editor,
                                              draw_labels=self.draw_labels)
         self.add_child_graphic(elm=api_obj, graphic=_grph)
 
         return _grph
+
+
+    def add_statcom(self, api_obj: Union[STATCOM, None] = None):
+        """
+        Add a STATCOM graphic item to this bus.
+
+        :param api_obj: STATCOM instance (created if None).
+        :return: StatcomGraphicItem
+        """
+        if api_obj is None or type(api_obj) is bool:
+            if self._schematic_editor.circuit is None:
+                return None
+            else:
+                api_obj = self._schematic_editor.circuit.add_statcom(bus=self._bus)
+
+        _grph = StatcomGraphicItem(parent=self,
+                                   api_obj=api_obj,
+                                   editor=self._schematic_editor,
+                                   draw_labels=self.draw_labels)
+        self.add_child_graphic(elm=api_obj, graphic=_grph)
+
+        return _grph
+
+    def add_svc(self, api_obj: Union[SVC, None] = None):
+        """
+        Add an SVC graphic item to this bus.
+
+        :param api_obj: SVC instance (created if None).
+        :return: SvcGraphicItem
+        """
+        if api_obj is None or type(api_obj) is bool:
+            if self._schematic_editor.circuit is None:
+                return None
+            else:
+                api_obj = self._schematic_editor.circuit.add_svc(bus=self._bus)
+
+        _grph = SvcGraphicItem(parent=self,
+                               api_obj=api_obj,
+                               editor=self._schematic_editor,
+                               draw_labels=self.draw_labels)
+        self.add_child_graphic(elm=api_obj, graphic=_grph)
+
+        return _grph
+
+
+    def add_synchronous_compensator(self, api_obj: Union[SynchronousCompensator, None] = None):
+        """
+        Add a SynchronousCompensator graphic item to this bus.
+
+        :param api_obj: SynchronousCompensator instance (created if None).
+        :return: SynchronousCompensatorGraphicItem
+        """
+        if api_obj is None or type(api_obj) is bool:
+            if self._schematic_editor.circuit is None:
+                return None
+            else:
+                api_obj = self._schematic_editor.circuit.add_synchronous_compensator(bus=self._bus)
+        else:
+            pass
+
+        _grph = SynchronousCompensatorGraphicItem(parent=self,
+                                                   api_obj=api_obj,
+                                                   editor=self._schematic_editor,
+                                                   draw_labels=self.draw_labels)
+        self.add_child_graphic(elm=api_obj, graphic=_grph)
+
+        return _grph
+
+    def add_injection_by_type(self, device_type: DeviceType) -> Union[InjectionTemplateGraphicItem, None]:
+        """
+        Add an injection device and its graphic item to this bus by device type.
+
+        :param device_type: Injection device type to create.
+        :return: Created injection graphic item or None if the device type is not a bus injection.
+        """
+        # Dispatch explicitly to the corresponding bus injection creator so each
+        # device is registered in both the circuit and the bus graphic children.
+        if device_type == DeviceType.LoadDevice:
+            return self.add_load()
+        elif device_type == DeviceType.CurrentInjectionDevice:
+            return self.add_current_injection()
+        elif device_type == DeviceType.ShuntDevice:
+            return self.add_shunt()
+        elif device_type == DeviceType.ControllableShuntDevice:
+            return self.add_controllable_shunt()
+        elif device_type == DeviceType.StatcomDevice:
+            return self.add_statcom()
+        elif device_type == DeviceType.SvcDevice:
+            return self.add_svc()
+        elif device_type == DeviceType.SynchronousCompensatorDevice:
+            return self.add_synchronous_compensator()
+        elif device_type == DeviceType.GeneratorDevice:
+            return self.add_generator()
+        elif device_type == DeviceType.StaticGeneratorDevice:
+            return self.add_static_generator()
+        elif device_type == DeviceType.BatteryDevice:
+            return self.add_battery()
+        elif device_type == DeviceType.ExternalGridDevice:
+            return self.add_external_grid()
+        else:
+            return None
+
 
     def set_values(self, i: int, Vm: float, Va: float, P: float | None, Q: float | None,
                    tpe: str, format_str="{:10.2f}", vm_fmt: str = "{:10.4f}"):
@@ -1682,7 +1960,7 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
                 msg += f"[{tpe}]<br>"
 
             vm = vm_fmt.format(Vm)
-            vm_kv = format_str.format(Vm * self._api_object.Vnom)
+            vm_kv = format_str.format(Vm * self._bus.Vnom)
             va = format_str.format(Va)
             msg += f"V={vm_kv} kV<br>  {vm}&lt;{va}º p.u.<br>"
 
@@ -1729,7 +2007,7 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
             for Vm_i, Va_i, ph in zip([VmA, VmB, VmC], [VaA, VaB, VaC], ["a", "b", "c"]):
                 if not (Vm_i == 0.0 and Va_i == 0.0):
                     vm = format_str.format(Vm_i)
-                    vm_kv = format_str.format(Vm_i * self._api_object.Vnom)
+                    vm_kv = format_str.format(Vm_i * self._bus.Vnom)
                     va = format_str.format(Va_i)
                     msg += f"V{ph}={vm_kv} kV / {vm}&lt;{va}º p.u.<br>"
 
@@ -1793,7 +2071,7 @@ class BusGraphicItem(GenericDiagramWidget, QtWidgets.QGraphicsRectItem):
         """
         # https://maps.google.com/?q=<lat>,<lng>
         if self._api_object is not None:
-            url = f"https://www.google.com/maps/?q={self._api_object.latitude},{self._api_object.longitude}"
+            url = f"https://www.google.com/maps/?q={self._bus.latitude},{self._bus.longitude}"
             webbrowser.open(url)
         else:
             warning_msg(self.tr("No API object available :("))

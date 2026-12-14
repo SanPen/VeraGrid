@@ -1,0 +1,990 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.raw.versioned.base.dyr &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.raw.versioned.base.dyr</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.raw.versioned.base.dyr</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Typed dynamic assignments and explicit model schemas.</span>
+
+<span class="sd">User-model payloads are NI ICONs then</span>
+<span class="sd">NC CONs, not NS states or NV variables. Unknown models remain inspectable and</span>
+<span class="sd">are explicitly unsupported until a reviewed schema is supplied.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntEnum</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.psse_auxiliary</span><span class="w"> </span><span class="kn">import</span> <span class="n">PsseToken</span><span class="p">,</span> <span class="n">PsseVersion</span><span class="p">,</span> <span class="n">resolve_psse_version</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.auxiliary</span><span class="w"> </span><span class="kn">import</span> <span class="n">BusIdentifier</span><span class="p">,</span> <span class="n">EquipmentKind</span><span class="p">,</span> <span class="n">FeatureSupport</span><span class="p">,</span> <span class="n">RecordStatus</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.dyr_standard_schemas</span><span class="w"> </span><span class="kn">import</span> <span class="n">standard_dyr_parameters</span>
+
+
+<div class="viewcode-block" id="UserModelType">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.UserModelType">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UserModelType</span><span class="p">(</span><span class="n">IntEnum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;IC calling-sequence codes; unknown codes stay explicit.&quot;&quot;&quot;</span>
+
+    <span class="n">CONET</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">GENERATOR</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">COMPENSATOR</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">STABILIZER</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="n">EXCITER</span> <span class="o">=</span> <span class="mi">4</span>
+    <span class="n">GOVERNOR</span> <span class="o">=</span> <span class="mi">5</span>
+    <span class="n">LEGACY_DC</span> <span class="o">=</span> <span class="mi">7</span>
+    <span class="n">CONEC_OTHER</span> <span class="o">=</span> <span class="mi">8</span>
+    <span class="n">MINIMUM_EXCITATION_LIMITER</span> <span class="o">=</span> <span class="mi">9</span>
+    <span class="n">MAXIMUM_EXCITATION_LIMITER</span> <span class="o">=</span> <span class="mi">10</span>
+    <span class="n">CROSS_COMPOUND_GOVERNOR</span> <span class="o">=</span> <span class="mi">11</span>
+    <span class="n">LOAD</span> <span class="o">=</span> <span class="mi">12</span>
+    <span class="n">LOAD_RELAY</span> <span class="o">=</span> <span class="mi">13</span>
+    <span class="n">LINE_RELAY</span> <span class="o">=</span> <span class="mi">14</span>
+    <span class="n">AUXILIARY_SIGNAL</span> <span class="o">=</span> <span class="mi">17</span>
+    <span class="n">TWO_TERMINAL_DC</span> <span class="o">=</span> <span class="mi">18</span>
+    <span class="n">MULTI_TERMINAL_DC</span> <span class="o">=</span> <span class="mi">19</span>
+    <span class="n">VSC_DC</span> <span class="o">=</span> <span class="mi">20</span>
+    <span class="n">FACTS</span> <span class="o">=</span> <span class="mi">21</span>
+    <span class="n">TURBINE_LOAD_CONTROLLER</span> <span class="o">=</span> <span class="mi">23</span>
+    <span class="n">SWITCHED_SHUNT</span> <span class="o">=</span> <span class="mi">24</span>
+    <span class="n">INDUCTION_MACHINE</span> <span class="o">=</span> <span class="mi">25</span>
+    <span class="n">RENEWABLE_GENERATOR</span> <span class="o">=</span> <span class="mi">101</span>
+    <span class="n">RENEWABLE_ELECTRICAL</span> <span class="o">=</span> <span class="mi">102</span>
+    <span class="n">RENEWABLE_TURBINE</span> <span class="o">=</span> <span class="mi">103</span>
+    <span class="n">RENEWABLE_PITCH</span> <span class="o">=</span> <span class="mi">104</span>
+    <span class="n">RENEWABLE_AERODYNAMIC</span> <span class="o">=</span> <span class="mi">105</span>
+    <span class="n">RENEWABLE_GUST</span> <span class="o">=</span> <span class="mi">106</span>
+    <span class="n">RENEWABLE_AUXILIARY</span> <span class="o">=</span> <span class="mi">107</span>
+    <span class="n">RENEWABLE_TORQUE</span> <span class="o">=</span> <span class="mi">108</span>
+    <span class="n">BRANCH</span> <span class="o">=</span> <span class="mi">301</span>
+    <span class="n">TWO_WINDING</span> <span class="o">=</span> <span class="mi">302</span>
+    <span class="n">THREE_WINDING</span> <span class="o">=</span> <span class="mi">303</span>
+    <span class="n">THREE_WINDING_PROTECTION</span> <span class="o">=</span> <span class="mi">403</span>
+    <span class="n">BUS_PROTECTION</span> <span class="o">=</span> <span class="mi">404</span>
+    <span class="n">MACHINE_PROTECTION</span> <span class="o">=</span> <span class="mi">405</span>
+    <span class="n">TWO_TERMINAL_DC_PROTECTION</span> <span class="o">=</span> <span class="mi">406</span>
+    <span class="n">MULTI_TERMINAL_DC_PROTECTION</span> <span class="o">=</span> <span class="mi">407</span>
+    <span class="n">VSC_DC_PROTECTION</span> <span class="o">=</span> <span class="mi">408</span>
+    <span class="n">FACTS_PROTECTION</span> <span class="o">=</span> <span class="mi">409</span>
+    <span class="n">SHUNT_PROTECTION</span> <span class="o">=</span> <span class="mi">410</span>
+    <span class="n">INDUCTION_MACHINE_PROTECTION</span> <span class="o">=</span> <span class="mi">413</span>
+    <span class="n">BRANCH_OTHER</span> <span class="o">=</span> <span class="mi">501</span>
+    <span class="n">TWO_WINDING_OTHER</span> <span class="o">=</span> <span class="mi">502</span>
+    <span class="n">THREE_WINDING_OTHER</span> <span class="o">=</span> <span class="mi">503</span>
+    <span class="n">BUS_OTHER</span> <span class="o">=</span> <span class="mi">504</span>
+    <span class="n">MACHINE_OTHER</span> <span class="o">=</span> <span class="mi">505</span>
+    <span class="n">TWO_TERMINAL_DC_OTHER</span> <span class="o">=</span> <span class="mi">506</span>
+    <span class="n">MULTI_TERMINAL_DC_OTHER</span> <span class="o">=</span> <span class="mi">507</span>
+    <span class="n">VSC_DC_OTHER</span> <span class="o">=</span> <span class="mi">508</span>
+    <span class="n">FACTS_OTHER</span> <span class="o">=</span> <span class="mi">509</span>
+    <span class="n">SHUNT_OTHER</span> <span class="o">=</span> <span class="mi">510</span>
+    <span class="n">LOAD_OTHER</span> <span class="o">=</span> <span class="mi">511</span>
+    <span class="n">MISCELLANEOUS_OTHER</span> <span class="o">=</span> <span class="mi">512</span>
+    <span class="n">INDUCTION_MACHINE_OTHER</span> <span class="o">=</span> <span class="mi">513</span></div>
+
+
+
+<div class="viewcode-block" id="DynamicParameter">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.DynamicParameter">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DynamicParameter</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A named model constant, defined by a reviewed source schema.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="s1">&#39;value&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store a named constant.</span>
+
+<span class="sd">        :param name: Model parameter name.</span>
+<span class="sd">        :param value: Parsed numeric value.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">value</span></div>
+
+
+
+<div class="viewcode-block" id="DynamicModelSchema">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.DynamicModelSchema">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DynamicModelSchema</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Record layout for a built-in machine or controller, independent of simulation.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="s1">&#39;parameters&#39;</span><span class="p">,</span> <span class="s1">&#39;icon_names&#39;</span><span class="p">,</span> <span class="s1">&#39;character_icon_names&#39;</span><span class="p">,</span> <span class="s1">&#39;signed_icon_names&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;alternative_parameter_counts&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+                 <span class="n">icon_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span> <span class="n">character_icon_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+                 <span class="n">signed_icon_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+                 <span class="n">alternative_parameter_counts</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">())</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Declare a machine or controller&#39;s ordered header and constant schema.</span>
+
+<span class="sd">        :param name: PSS/E model name.</span>
+<span class="sd">        :param parameters: Constant names, in file order.</span>
+<span class="sd">        :param icon_names: Ordered header fields preceding the constants; integers unless explicitly character fields.</span>
+<span class="sd">        :param character_icon_names: Header fields preserving equipment identifiers, including leading zeros.</span>
+<span class="sd">        :param signed_icon_names: Explicit integer fields permitting negative selector codes.</span>
+<span class="sd">        :param alternative_parameter_counts: Other documented leading constant counts for conflicting source examples.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">parameters</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">icon_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">icon_names</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">character_icon_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">character_icon_names</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">signed_icon_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">signed_icon_names</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">alternative_parameter_counts</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">alternative_parameter_counts</span></div>
+
+
+
+<div class="viewcode-block" id="UserModelHeader">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.UserModelHeader">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UserModelHeader</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Allocation counts and calling convention from a user-model record.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="s1">&#39;model_type&#39;</span><span class="p">,</span> <span class="s1">&#39;model_type_code&#39;</span><span class="p">,</span> <span class="s1">&#39;call_type&#39;</span><span class="p">,</span> <span class="s1">&#39;icon_count&#39;</span><span class="p">,</span> <span class="s1">&#39;constant_count&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;state_count&#39;</span><span class="p">,</span> <span class="s1">&#39;variable_count&#39;</span><span class="p">,</span> <span class="s1">&#39;reserved_icon_count&#39;</span><span class="p">,</span> <span class="s1">&#39;references&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">counts</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store a checked six-field allocation header.</span>
+
+<span class="sd">        :param name: User subroutine name.</span>
+<span class="sd">        :param counts: IC, IT, NI, NC, NS and NV.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="n">types</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">UserModelType</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">((</span><span class="n">item</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">UserModelType</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_type</span><span class="p">:</span> <span class="n">UserModelType</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">types</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">counts</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_type_code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">counts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">call_type</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">counts</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">icon_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">counts</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">constant_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">counts</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">counts</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">variable_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">counts</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reserved_icon_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">references</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="UserDynamicModelSchema">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.UserDynamicModelSchema">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UserDynamicModelSchema</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A named user subroutine&#39;s payload and exact calling/allocation contract.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;layout&#39;</span><span class="p">,</span> <span class="s1">&#39;model_type&#39;</span><span class="p">,</span> <span class="s1">&#39;call_type&#39;</span><span class="p">,</span> <span class="s1">&#39;state_count&#39;</span><span class="p">,</span> <span class="s1">&#39;variable_count&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;reserved_icon_count&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layout</span><span class="p">:</span> <span class="n">DynamicModelSchema</span><span class="p">,</span> <span class="n">model_type</span><span class="p">:</span> <span class="n">UserModelType</span><span class="p">,</span>
+                 <span class="n">call_type</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">state_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">variable_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">reserved_icon_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Declare one explicitly reviewed release-specific user-model contract.</span>
+
+<span class="sd">        :param layout: Source subroutine name and ordered ICON/CON payload layout.</span>
+<span class="sd">        :param model_type: Required calling sequence, independent of native attachment.</span>
+<span class="sd">        :param call_type: Exact source IT value.</span>
+<span class="sd">        :param state_count: Exact declared NS allocation.</span>
+<span class="sd">        :param variable_count: Exact declared NV allocation.</span>
+<span class="sd">        :param reserved_icon_count: Exact USRLOD/USRREL reserved ICON allocation, when documented.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="p">:</span> <span class="n">DynamicModelSchema</span> <span class="o">=</span> <span class="n">layout</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_type</span><span class="p">:</span> <span class="n">UserModelType</span> <span class="o">=</span> <span class="n">model_type</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">call_type</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">call_type</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">state_count</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">variable_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">variable_count</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reserved_icon_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reserved_icon_count</span>
+
+<div class="viewcode-block" id="UserDynamicModelSchema.matches">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.UserDynamicModelSchema.matches">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">matches</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">header</span><span class="p">:</span> <span class="n">UserModelHeader</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check the whole calling contract without treating allocation fields as payload.</span>
+
+<span class="sd">        :param header: Parsed source allocation header.</span>
+<span class="sd">        :return: Whether source name, calling sequence and every allocation match.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">header</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">name</span> <span class="ow">and</span> <span class="n">header</span><span class="o">.</span><span class="n">model_type</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_type</span>
+                <span class="ow">and</span> <span class="n">header</span><span class="o">.</span><span class="n">call_type</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">call_type</span> <span class="ow">and</span> <span class="n">header</span><span class="o">.</span><span class="n">icon_count</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">icon_names</span><span class="p">)</span>
+                <span class="ow">and</span> <span class="n">header</span><span class="o">.</span><span class="n">constant_count</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">parameters</span><span class="p">)</span>
+                <span class="ow">and</span> <span class="n">header</span><span class="o">.</span><span class="n">state_count</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">state_count</span> <span class="ow">and</span> <span class="n">header</span><span class="o">.</span><span class="n">variable_count</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">variable_count</span>
+                <span class="ow">and</span> <span class="n">header</span><span class="o">.</span><span class="n">reserved_icon_count</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">reserved_icon_count</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DyrRecord">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.DyrRecord">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DyrRecord</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A typed dynamic assignment with source tokens and explicit schema status.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;identifier&#39;</span><span class="p">,</span> <span class="s1">&#39;model&#39;</span><span class="p">,</span> <span class="s1">&#39;data&#39;</span><span class="p">,</span> <span class="s1">&#39;tokens&#39;</span><span class="p">,</span> <span class="s1">&#39;line_number&#39;</span><span class="p">,</span> <span class="s1">&#39;equipment_id&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;user_header&#39;</span><span class="p">,</span> <span class="s1">&#39;user_schema&#39;</span><span class="p">,</span> <span class="s1">&#39;icons&#39;</span><span class="p">,</span> <span class="s1">&#39;constants&#39;</span><span class="p">,</span> <span class="s1">&#39;parameters&#39;</span><span class="p">,</span> <span class="s1">&#39;status&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;target_kind&#39;</span><span class="p">,</span> <span class="s1">&#39;bus&#39;</span><span class="p">,</span> <span class="s1">&#39;remote_buses&#39;</span><span class="p">,</span> <span class="s1">&#39;relay_side&#39;</span><span class="p">,</span> <span class="s1">&#39;auxiliary_device_type&#39;</span><span class="p">,</span> <span class="s1">&#39;signal_index&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tokens</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PsseToken</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">line_number</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize a record whose identifier/model header has been checked.</span>
+
+<span class="sd">        :param tokens: Entire logical record.</span>
+<span class="sd">        :param line_number: First physical source line.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">identifier</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">parse_dyr_value</span><span class="p">(</span><span class="n">tokens</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">parse_dyr_value</span><span class="p">(</span><span class="n">token</span><span class="p">)</span> <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tokens</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PsseToken</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">tokens</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">line_number</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">line_number</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">equipment_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">user_header</span><span class="p">:</span> <span class="n">UserModelHeader</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">user_schema</span><span class="p">:</span> <span class="n">UserDynamicModelSchema</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">icons</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">constants</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">DynamicParameter</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">status</span><span class="p">:</span> <span class="n">RecordStatus</span> <span class="o">=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">UNSUPPORTED</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">target_kind</span><span class="p">:</span> <span class="n">EquipmentKind</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bus</span><span class="p">:</span> <span class="n">BusIdentifier</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">remote_buses</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">BusIdentifier</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">relay_side</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_device_type</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">signal_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="parse_dyr_value">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.parse_dyr_value">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_dyr_value</span><span class="p">(</span><span class="n">token</span><span class="p">:</span> <span class="n">PsseToken</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert unquoted numbers and preserve quoted identifiers exactly.</span>
+
+<span class="sd">    :param token: Input field with quote information.</span>
+<span class="sd">    :return: Parsed value or original text.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">token</span><span class="o">.</span><span class="n">quoted</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">token</span><span class="o">.</span><span class="n">text</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;D&#39;</span><span class="p">,</span> <span class="s1">&#39;E&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;d&#39;</span><span class="p">,</span> <span class="s1">&#39;e&#39;</span><span class="p">))</span>
+            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">token</span><span class="o">.</span><span class="n">text</span></div>
+
+
+
+<div class="viewcode-block" id="parse_dyr_constant">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.parse_dyr_constant">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_dyr_constant</span><span class="p">(</span><span class="n">token</span><span class="p">:</span> <span class="n">PsseToken</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a finite unquoted real value without overflowing on large integers.</span>
+
+<span class="sd">    :param token: Input constant field.</span>
+<span class="sd">    :return: Finite value, or None for an invalid constant.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">token</span><span class="o">.</span><span class="n">quoted</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;D&#39;</span><span class="p">,</span> <span class="s1">&#39;E&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;d&#39;</span><span class="p">,</span> <span class="s1">&#39;e&#39;</span><span class="p">))</span>
+            <span class="k">return</span> <span class="n">value</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">OverflowError</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="RawDyr">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.RawDyr">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RawDyr</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Versioned dynamic data; tokenization is owned by the standalone reader.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;records&#39;</span><span class="p">,</span> <span class="s1">&#39;logger&#39;</span><span class="p">,</span> <span class="s1">&#39;source&#39;</span><span class="p">,</span> <span class="s1">&#39;version&#39;</span><span class="p">,</span> <span class="s1">&#39;usr_sws2_support&#39;</span><span class="p">,</span> <span class="s1">&#39;torque_model_support&#39;</span><span class="p">,</span> <span class="s1">&#39;rejected&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;&lt;dyr&gt;&#39;</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">PsseVersion</span> <span class="o">=</span> <span class="n">PsseVersion</span><span class="o">.</span><span class="n">V36</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize an independent dynamic-data container.</span>
+
+<span class="sd">        :param source: Diagnostic source label.</span>
+<span class="sd">        :param version: Major version selected by the concrete class.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">records</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">DyrRecord</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">source</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">version</span><span class="p">:</span> <span class="n">PsseVersion</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">resolve_psse_version</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">usr_sws2_support</span><span class="p">:</span> <span class="n">FeatureSupport</span> <span class="o">=</span> <span class="n">FeatureSupport</span><span class="o">.</span><span class="n">UNVERIFIED</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">torque_model_support</span><span class="p">:</span> <span class="n">FeatureSupport</span> <span class="o">=</span> <span class="n">FeatureSupport</span><span class="o">.</span><span class="n">UNVERIFIED</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rejected</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">PsseToken</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+
+<div class="viewcode-block" id="RawDyr.get_model_schema">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.RawDyr.get_model_schema">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_model_schema</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicModelSchema</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get a reviewed layout; subclasses override when a version changes it.</span>
+
+<span class="sd">        :param model: Input model name, case-insensitive.</span>
+<span class="sd">        :return: Schema or None; never infer an unknown model&#39;s attachment type.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">schemas</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">DynamicModelSchema</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
+            <span class="n">ST7B</span><span class="o">=</span><span class="n">DynamicModelSchema</span><span class="p">(</span><span class="s1">&#39;ST7B&#39;</span><span class="p">,(</span><span class="s1">&#39;TR&#39;</span><span class="p">,</span><span class="s1">&#39;TG&#39;</span><span class="p">,</span><span class="s1">&#39;TF&#39;</span><span class="p">,</span><span class="s1">&#39;VMAX&#39;</span><span class="p">,</span><span class="s1">&#39;VMIN&#39;</span><span class="p">,</span><span class="s1">&#39;KPA&#39;</span><span class="p">,</span><span class="s1">&#39;VRMAX&#39;</span><span class="p">,</span><span class="s1">&#39;VRMIN&#39;</span><span class="p">,</span><span class="s1">&#39;KH&#39;</span><span class="p">,</span><span class="s1">&#39;KL&#39;</span><span class="p">,</span><span class="s1">&#39;TC&#39;</span><span class="p">,</span><span class="s1">&#39;TB&#39;</span><span class="p">,</span><span class="s1">&#39;KIA&#39;</span><span class="p">,</span><span class="s1">&#39;TIA&#39;</span><span class="p">),(</span><span class="s1">&#39;OEL&#39;</span><span class="p">,</span><span class="s1">&#39;UEL&#39;</span><span class="p">)),</span>
+            <span class="n">DC4B</span><span class="o">=</span><span class="n">DynamicModelSchema</span><span class="p">(</span><span class="s1">&#39;DC4B&#39;</span><span class="p">,(</span><span class="s1">&#39;TR&#39;</span><span class="p">,</span><span class="s1">&#39;KP&#39;</span><span class="p">,</span><span class="s1">&#39;KI&#39;</span><span class="p">,</span><span class="s1">&#39;KD&#39;</span><span class="p">,</span><span class="s1">&#39;TD&#39;</span><span class="p">,</span><span class="s1">&#39;VRMAX&#39;</span><span class="p">,</span><span class="s1">&#39;VRMIN&#39;</span><span class="p">,</span><span class="s1">&#39;KA&#39;</span><span class="p">,</span><span class="s1">&#39;TA&#39;</span><span class="p">,</span><span class="s1">&#39;KE&#39;</span><span class="p">,</span><span class="s1">&#39;TE&#39;</span><span class="p">,</span><span class="s1">&#39;KF&#39;</span><span class="p">,</span><span class="s1">&#39;TF&#39;</span><span class="p">,</span><span class="s1">&#39;VEMIN&#39;</span><span class="p">,</span><span class="s1">&#39;E1&#39;</span><span class="p">,</span><span class="s1">&#39;SE1&#39;</span><span class="p">,</span><span class="s1">&#39;E2&#39;</span><span class="p">,</span><span class="s1">&#39;SE2&#39;</span><span class="p">),(</span><span class="s1">&#39;OEL&#39;</span><span class="p">,</span><span class="s1">&#39;UEL&#39;</span><span class="p">)),</span>
+            <span class="n">ESST1A</span><span class="o">=</span><span class="n">DynamicModelSchema</span><span class="p">(</span><span class="s1">&#39;ESST1A&#39;</span><span class="p">,(</span><span class="s1">&#39;TR&#39;</span><span class="p">,</span><span class="s1">&#39;VIMAX&#39;</span><span class="p">,</span><span class="s1">&#39;VIMIN&#39;</span><span class="p">,</span><span class="s1">&#39;TC&#39;</span><span class="p">,</span><span class="s1">&#39;TB&#39;</span><span class="p">,</span><span class="s1">&#39;TC1&#39;</span><span class="p">,</span><span class="s1">&#39;TB1&#39;</span><span class="p">,</span><span class="s1">&#39;KA&#39;</span><span class="p">,</span><span class="s1">&#39;TA&#39;</span><span class="p">,</span><span class="s1">&#39;VAMAX&#39;</span><span class="p">,</span><span class="s1">&#39;VAMIN&#39;</span><span class="p">,</span><span class="s1">&#39;VRMAX&#39;</span><span class="p">,</span><span class="s1">&#39;VRMIN&#39;</span><span class="p">,</span><span class="s1">&#39;KC&#39;</span><span class="p">,</span><span class="s1">&#39;KF&#39;</span><span class="p">,</span><span class="s1">&#39;TF&#39;</span><span class="p">,</span><span class="s1">&#39;KLR&#39;</span><span class="p">,</span><span class="s1">&#39;ILR&#39;</span><span class="p">),(</span><span class="s1">&#39;UEL&#39;</span><span class="p">,</span><span class="s1">&#39;VOS&#39;</span><span class="p">)),</span>
+            <span class="n">PSS3B</span><span class="o">=</span><span class="n">DynamicModelSchema</span><span class="p">(</span><span class="s1">&#39;PSS3B&#39;</span><span class="p">,(</span><span class="s1">&#39;KS1&#39;</span><span class="p">,</span><span class="s1">&#39;T1&#39;</span><span class="p">,</span><span class="s1">&#39;TW1&#39;</span><span class="p">,</span><span class="s1">&#39;KS2&#39;</span><span class="p">,</span><span class="s1">&#39;T2&#39;</span><span class="p">,</span><span class="s1">&#39;TW2&#39;</span><span class="p">,</span><span class="s1">&#39;TW3&#39;</span><span class="p">,</span><span class="s1">&#39;A1&#39;</span><span class="p">,</span><span class="s1">&#39;A2&#39;</span><span class="p">,</span><span class="s1">&#39;A3&#39;</span><span class="p">,</span><span class="s1">&#39;A4&#39;</span><span class="p">,</span><span class="s1">&#39;A5&#39;</span><span class="p">,</span><span class="s1">&#39;A6&#39;</span><span class="p">,</span><span class="s1">&#39;A7&#39;</span><span class="p">,</span><span class="s1">&#39;A8&#39;</span><span class="p">,</span><span class="s1">&#39;VSTMAX&#39;</span><span class="p">,</span><span class="s1">&#39;VSTMIN&#39;</span><span class="p">),(</span><span class="s1">&#39;ICS1&#39;</span><span class="p">,</span><span class="s1">&#39;REMBUS1&#39;</span><span class="p">,</span><span class="s1">&#39;ICS2&#39;</span><span class="p">,</span><span class="s1">&#39;REMBUS2&#39;</span><span class="p">)),</span>
+            <span class="n">PIDGOV</span><span class="o">=</span><span class="n">DynamicModelSchema</span><span class="p">(</span><span class="s1">&#39;PIDGOV&#39;</span><span class="p">,(</span><span class="s1">&#39;RPERM&#39;</span><span class="p">,</span><span class="s1">&#39;TREG&#39;</span><span class="p">,</span><span class="s1">&#39;KP&#39;</span><span class="p">,</span><span class="s1">&#39;KI&#39;</span><span class="p">,</span><span class="s1">&#39;KD&#39;</span><span class="p">,</span><span class="s1">&#39;TA&#39;</span><span class="p">,</span><span class="s1">&#39;TB&#39;</span><span class="p">,</span><span class="s1">&#39;DTURB&#39;</span><span class="p">,</span><span class="s1">&#39;G0&#39;</span><span class="p">,</span><span class="s1">&#39;G1&#39;</span><span class="p">,</span><span class="s1">&#39;P1&#39;</span><span class="p">,</span><span class="s1">&#39;G2&#39;</span><span class="p">,</span><span class="s1">&#39;P2&#39;</span><span class="p">,</span><span class="s1">&#39;P3&#39;</span><span class="p">,</span><span class="s1">&#39;GMAX&#39;</span><span class="p">,</span><span class="s1">&#39;GMIN&#39;</span><span class="p">,</span><span class="s1">&#39;ATW&#39;</span><span class="p">,</span><span class="s1">&#39;TW&#39;</span><span class="p">,</span><span class="s1">&#39;VELMAX&#39;</span><span class="p">,</span><span class="s1">&#39;VELMIN&#39;</span><span class="p">),(</span><span class="s1">&#39;FEEDBACK&#39;</span><span class="p">,)),</span>
+            <span class="n">GGOV1</span><span class="o">=</span><span class="n">DynamicModelSchema</span><span class="p">(</span><span class="s1">&#39;GGOV1&#39;</span><span class="p">,</span>
+                <span class="p">(</span><span class="s1">&#39;R&#39;</span><span class="p">,</span> <span class="s1">&#39;TPELEC&#39;</span><span class="p">,</span> <span class="s1">&#39;MAXERR&#39;</span><span class="p">,</span> <span class="s1">&#39;MINERR&#39;</span><span class="p">,</span> <span class="s1">&#39;KPGOV&#39;</span><span class="p">,</span> <span class="s1">&#39;KIGOV&#39;</span><span class="p">,</span> <span class="s1">&#39;KDGOV&#39;</span><span class="p">,</span> <span class="s1">&#39;TDGOV&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;VMAX&#39;</span><span class="p">,</span> <span class="s1">&#39;VMIN&#39;</span><span class="p">,</span> <span class="s1">&#39;TACT&#39;</span><span class="p">,</span> <span class="s1">&#39;KTURB&#39;</span><span class="p">,</span> <span class="s1">&#39;WFNL&#39;</span><span class="p">,</span> <span class="s1">&#39;TB&#39;</span><span class="p">,</span> <span class="s1">&#39;TC&#39;</span><span class="p">,</span> <span class="s1">&#39;TENG&#39;</span><span class="p">,</span> <span class="s1">&#39;TFLOAD&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;KPLOAD&#39;</span><span class="p">,</span> <span class="s1">&#39;KILOAD&#39;</span><span class="p">,</span> <span class="s1">&#39;LDREF&#39;</span><span class="p">,</span> <span class="s1">&#39;DM&#39;</span><span class="p">,</span> <span class="s1">&#39;ROPEN&#39;</span><span class="p">,</span> <span class="s1">&#39;RCLOSE&#39;</span><span class="p">,</span> <span class="s1">&#39;KIMW&#39;</span><span class="p">,</span> <span class="s1">&#39;ASET&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;KA&#39;</span><span class="p">,</span> <span class="s1">&#39;TA&#39;</span><span class="p">,</span> <span class="s1">&#39;TRATE&#39;</span><span class="p">,</span> <span class="s1">&#39;DB&#39;</span><span class="p">,</span> <span class="s1">&#39;TSA&#39;</span><span class="p">,</span> <span class="s1">&#39;TSB&#39;</span><span class="p">,</span> <span class="s1">&#39;RUP&#39;</span><span class="p">,</span> <span class="s1">&#39;RDOWN&#39;</span><span class="p">),</span>
+                <span class="p">(</span><span class="s1">&#39;RSELECT&#39;</span><span class="p">,</span> <span class="s1">&#39;FLAG&#39;</span><span class="p">),</span> <span class="p">(),</span> <span class="p">(</span><span class="s1">&#39;RSELECT&#39;</span><span class="p">,)),</span>
+            <span class="n">LCFB1</span><span class="o">=</span><span class="n">DynamicModelSchema</span><span class="p">(</span><span class="s1">&#39;LCFB1&#39;</span><span class="p">,</span> <span class="p">(</span><span class="s1">&#39;FB&#39;</span><span class="p">,</span> <span class="s1">&#39;TPELEC&#39;</span><span class="p">,</span> <span class="s1">&#39;DB&#39;</span><span class="p">,</span> <span class="s1">&#39;EMAX&#39;</span><span class="p">,</span> <span class="s1">&#39;KP&#39;</span><span class="p">,</span> <span class="s1">&#39;KI&#39;</span><span class="p">,</span> <span class="s1">&#39;LRMAX&#39;</span><span class="p">),</span>
+                <span class="p">(</span><span class="s1">&#39;FREQUENCY_BIAS_FLAG&#39;</span><span class="p">,</span> <span class="s1">&#39;POWER_CONTROL_FLAG&#39;</span><span class="p">)),</span>
+            <span class="n">DEGOV1</span><span class="o">=</span><span class="n">DynamicModelSchema</span><span class="p">(</span><span class="s1">&#39;DEGOV1&#39;</span><span class="p">,</span>
+                <span class="p">(</span><span class="s1">&#39;T1&#39;</span><span class="p">,</span><span class="s1">&#39;T2&#39;</span><span class="p">,</span><span class="s1">&#39;T3&#39;</span><span class="p">,</span><span class="s1">&#39;K&#39;</span><span class="p">,</span><span class="s1">&#39;T4&#39;</span><span class="p">,</span><span class="s1">&#39;T5&#39;</span><span class="p">,</span><span class="s1">&#39;T6&#39;</span><span class="p">,</span><span class="s1">&#39;TD&#39;</span><span class="p">,</span><span class="s1">&#39;TMAX&#39;</span><span class="p">,</span><span class="s1">&#39;TMIN&#39;</span><span class="p">,</span><span class="s1">&#39;DROOP&#39;</span><span class="p">,</span><span class="s1">&#39;TE&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;DROOP_CONTROL&#39;</span><span class="p">,)),</span>
+            <span class="n">IEEEG1</span><span class="o">=</span><span class="n">DynamicModelSchema</span><span class="p">(</span><span class="s1">&#39;IEEEG1&#39;</span><span class="p">,</span>
+                <span class="p">(</span><span class="s1">&#39;K&#39;</span><span class="p">,</span> <span class="s1">&#39;T1&#39;</span><span class="p">,</span> <span class="s1">&#39;T2&#39;</span><span class="p">,</span> <span class="s1">&#39;T3&#39;</span><span class="p">,</span> <span class="s1">&#39;UO&#39;</span><span class="p">,</span> <span class="s1">&#39;UC&#39;</span><span class="p">,</span> <span class="s1">&#39;PMAX&#39;</span><span class="p">,</span> <span class="s1">&#39;PMIN&#39;</span><span class="p">,</span> <span class="s1">&#39;T4&#39;</span><span class="p">,</span> <span class="s1">&#39;K1&#39;</span><span class="p">,</span> <span class="s1">&#39;K2&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;T5&#39;</span><span class="p">,</span> <span class="s1">&#39;K3&#39;</span><span class="p">,</span> <span class="s1">&#39;K4&#39;</span><span class="p">,</span> <span class="s1">&#39;T6&#39;</span><span class="p">,</span> <span class="s1">&#39;K5&#39;</span><span class="p">,</span> <span class="s1">&#39;K6&#39;</span><span class="p">,</span> <span class="s1">&#39;T7&#39;</span><span class="p">,</span> <span class="s1">&#39;K7&#39;</span><span class="p">,</span> <span class="s1">&#39;K8&#39;</span><span class="p">),</span>
+                <span class="p">(</span><span class="s1">&#39;JBUS&#39;</span><span class="p">,</span> <span class="s1">&#39;M&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;M&#39;</span><span class="p">,)),</span>
+            <span class="n">PSS2A</span><span class="o">=</span><span class="n">DynamicModelSchema</span><span class="p">(</span><span class="s1">&#39;PSS2A&#39;</span><span class="p">,</span>
+                <span class="p">(</span><span class="s1">&#39;TW1&#39;</span><span class="p">,</span> <span class="s1">&#39;TW2&#39;</span><span class="p">,</span> <span class="s1">&#39;T6&#39;</span><span class="p">,</span> <span class="s1">&#39;TW3&#39;</span><span class="p">,</span> <span class="s1">&#39;TW4&#39;</span><span class="p">,</span> <span class="s1">&#39;T7&#39;</span><span class="p">,</span> <span class="s1">&#39;KS2&#39;</span><span class="p">,</span> <span class="s1">&#39;KS3&#39;</span><span class="p">,</span> <span class="s1">&#39;T8&#39;</span><span class="p">,</span> <span class="s1">&#39;T9&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;KS1&#39;</span><span class="p">,</span> <span class="s1">&#39;T1&#39;</span><span class="p">,</span> <span class="s1">&#39;T2&#39;</span><span class="p">,</span> <span class="s1">&#39;T3&#39;</span><span class="p">,</span> <span class="s1">&#39;T4&#39;</span><span class="p">,</span> <span class="s1">&#39;VSTMAX&#39;</span><span class="p">,</span> <span class="s1">&#39;VSTMIN&#39;</span><span class="p">),</span>
+                <span class="p">(</span><span class="s1">&#39;IC1&#39;</span><span class="p">,</span> <span class="s1">&#39;IB1&#39;</span><span class="p">,</span> <span class="s1">&#39;IC2&#39;</span><span class="p">,</span> <span class="s1">&#39;IB2&#39;</span><span class="p">,</span> <span class="s1">&#39;M&#39;</span><span class="p">,</span> <span class="s1">&#39;N&#39;</span><span class="p">)),</span>
+            <span class="n">PSS2B</span><span class="o">=</span><span class="n">DynamicModelSchema</span><span class="p">(</span><span class="s1">&#39;PSS2B&#39;</span><span class="p">,</span>
+                <span class="p">(</span><span class="s1">&#39;TW1&#39;</span><span class="p">,</span> <span class="s1">&#39;TW2&#39;</span><span class="p">,</span> <span class="s1">&#39;T6&#39;</span><span class="p">,</span> <span class="s1">&#39;TW3&#39;</span><span class="p">,</span> <span class="s1">&#39;TW4&#39;</span><span class="p">,</span> <span class="s1">&#39;T7&#39;</span><span class="p">,</span> <span class="s1">&#39;KS2&#39;</span><span class="p">,</span> <span class="s1">&#39;KS3&#39;</span><span class="p">,</span> <span class="s1">&#39;T8&#39;</span><span class="p">,</span> <span class="s1">&#39;T9&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;KS1&#39;</span><span class="p">,</span> <span class="s1">&#39;T1&#39;</span><span class="p">,</span> <span class="s1">&#39;T2&#39;</span><span class="p">,</span> <span class="s1">&#39;T3&#39;</span><span class="p">,</span> <span class="s1">&#39;T4&#39;</span><span class="p">,</span> <span class="s1">&#39;T10&#39;</span><span class="p">,</span> <span class="s1">&#39;T11&#39;</span><span class="p">,</span> <span class="s1">&#39;VS1MAX&#39;</span><span class="p">,</span> <span class="s1">&#39;VS1MIN&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;VS2MAX&#39;</span><span class="p">,</span> <span class="s1">&#39;VS2MIN&#39;</span><span class="p">,</span> <span class="s1">&#39;VSTMAX&#39;</span><span class="p">,</span> <span class="s1">&#39;VSTMIN&#39;</span><span class="p">),</span>
+                <span class="p">(</span><span class="s1">&#39;IC1&#39;</span><span class="p">,</span> <span class="s1">&#39;IB1&#39;</span><span class="p">,</span> <span class="s1">&#39;IC2&#39;</span><span class="p">,</span> <span class="s1">&#39;IB2&#39;</span><span class="p">,</span> <span class="s1">&#39;M&#39;</span><span class="p">,</span> <span class="s1">&#39;N&#39;</span><span class="p">)),</span>
+            <span class="n">IEE2ST</span><span class="o">=</span><span class="n">DynamicModelSchema</span><span class="p">(</span><span class="s1">&#39;IEE2ST&#39;</span><span class="p">,</span>
+                <span class="p">(</span><span class="s1">&#39;K1&#39;</span><span class="p">,</span> <span class="s1">&#39;K2&#39;</span><span class="p">,</span> <span class="s1">&#39;T1&#39;</span><span class="p">,</span> <span class="s1">&#39;T2&#39;</span><span class="p">,</span> <span class="s1">&#39;T3&#39;</span><span class="p">,</span> <span class="s1">&#39;T4&#39;</span><span class="p">,</span> <span class="s1">&#39;T5&#39;</span><span class="p">,</span> <span class="s1">&#39;T6&#39;</span><span class="p">,</span> <span class="s1">&#39;T7&#39;</span><span class="p">,</span> <span class="s1">&#39;T8&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;T9&#39;</span><span class="p">,</span> <span class="s1">&#39;T10&#39;</span><span class="p">,</span> <span class="s1">&#39;LSMAX&#39;</span><span class="p">,</span> <span class="s1">&#39;LSMIN&#39;</span><span class="p">,</span> <span class="s1">&#39;VCU&#39;</span><span class="p">,</span> <span class="s1">&#39;VCL&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;IC1&#39;</span><span class="p">,</span> <span class="s1">&#39;IB1&#39;</span><span class="p">,</span> <span class="s1">&#39;IC2&#39;</span><span class="p">,</span> <span class="s1">&#39;IB2&#39;</span><span class="p">)),</span>
+            <span class="n">ST2CUT</span><span class="o">=</span><span class="n">DynamicModelSchema</span><span class="p">(</span><span class="s1">&#39;ST2CUT&#39;</span><span class="p">,</span>
+                <span class="p">(</span><span class="s1">&#39;K1&#39;</span><span class="p">,</span> <span class="s1">&#39;K2&#39;</span><span class="p">,</span> <span class="s1">&#39;T1&#39;</span><span class="p">,</span> <span class="s1">&#39;T2&#39;</span><span class="p">,</span> <span class="s1">&#39;T3&#39;</span><span class="p">,</span> <span class="s1">&#39;T4&#39;</span><span class="p">,</span> <span class="s1">&#39;T5&#39;</span><span class="p">,</span> <span class="s1">&#39;T6&#39;</span><span class="p">,</span> <span class="s1">&#39;T7&#39;</span><span class="p">,</span> <span class="s1">&#39;T8&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;T9&#39;</span><span class="p">,</span> <span class="s1">&#39;T10&#39;</span><span class="p">,</span> <span class="s1">&#39;LSMAX&#39;</span><span class="p">,</span> <span class="s1">&#39;LSMIN&#39;</span><span class="p">,</span> <span class="s1">&#39;VCU&#39;</span><span class="p">,</span> <span class="s1">&#39;VCL&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;MODE&#39;</span><span class="p">,</span> <span class="s1">&#39;BUSR&#39;</span><span class="p">,</span> <span class="s1">&#39;MODE2&#39;</span><span class="p">,</span> <span class="s1">&#39;BUSR2&#39;</span><span class="p">)),</span>
+            <span class="n">REECB1</span><span class="o">=</span><span class="n">DynamicModelSchema</span><span class="p">(</span><span class="s1">&#39;REECB1&#39;</span><span class="p">,</span>
+                <span class="p">(</span><span class="s1">&#39;VDIP&#39;</span><span class="p">,</span> <span class="s1">&#39;VUP&#39;</span><span class="p">,</span> <span class="s1">&#39;TRV&#39;</span><span class="p">,</span> <span class="s1">&#39;DBD1&#39;</span><span class="p">,</span> <span class="s1">&#39;DBD2&#39;</span><span class="p">,</span> <span class="s1">&#39;KQV&#39;</span><span class="p">,</span> <span class="s1">&#39;IQH1&#39;</span><span class="p">,</span> <span class="s1">&#39;IQL1&#39;</span><span class="p">,</span> <span class="s1">&#39;VREF0&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;TP&#39;</span><span class="p">,</span> <span class="s1">&#39;QMAX&#39;</span><span class="p">,</span> <span class="s1">&#39;QMIN&#39;</span><span class="p">,</span> <span class="s1">&#39;VMAX&#39;</span><span class="p">,</span> <span class="s1">&#39;VMIN&#39;</span><span class="p">,</span> <span class="s1">&#39;KQP&#39;</span><span class="p">,</span> <span class="s1">&#39;KQI&#39;</span><span class="p">,</span> <span class="s1">&#39;KVP&#39;</span><span class="p">,</span> <span class="s1">&#39;KVI&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;TIQ&#39;</span><span class="p">,</span> <span class="s1">&#39;DPMAX&#39;</span><span class="p">,</span> <span class="s1">&#39;DPMIN&#39;</span><span class="p">,</span> <span class="s1">&#39;PMAX&#39;</span><span class="p">,</span> <span class="s1">&#39;PMIN&#39;</span><span class="p">,</span> <span class="s1">&#39;IMAX&#39;</span><span class="p">,</span> <span class="s1">&#39;TPORD&#39;</span><span class="p">),</span>
+                <span class="p">(</span><span class="s1">&#39;BUSR&#39;</span><span class="p">,</span> <span class="s1">&#39;PFFLAG&#39;</span><span class="p">,</span> <span class="s1">&#39;VFLAG&#39;</span><span class="p">,</span> <span class="s1">&#39;QFLAG&#39;</span><span class="p">,</span> <span class="s1">&#39;PQFLAG&#39;</span><span class="p">)),</span>
+            <span class="n">IEEEST</span><span class="o">=</span><span class="n">DynamicModelSchema</span><span class="p">(</span><span class="s1">&#39;IEEEST&#39;</span><span class="p">,</span>
+                <span class="p">(</span><span class="s1">&#39;A1&#39;</span><span class="p">,</span> <span class="s1">&#39;A2&#39;</span><span class="p">,</span> <span class="s1">&#39;A3&#39;</span><span class="p">,</span> <span class="s1">&#39;A4&#39;</span><span class="p">,</span> <span class="s1">&#39;A5&#39;</span><span class="p">,</span> <span class="s1">&#39;A6&#39;</span><span class="p">,</span> <span class="s1">&#39;T1&#39;</span><span class="p">,</span> <span class="s1">&#39;T2&#39;</span><span class="p">,</span> <span class="s1">&#39;T3&#39;</span><span class="p">,</span> <span class="s1">&#39;T4&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;T5&#39;</span><span class="p">,</span> <span class="s1">&#39;T6&#39;</span><span class="p">,</span> <span class="s1">&#39;KS&#39;</span><span class="p">,</span> <span class="s1">&#39;LSMAX&#39;</span><span class="p">,</span> <span class="s1">&#39;LSMIN&#39;</span><span class="p">,</span> <span class="s1">&#39;VCU&#39;</span><span class="p">,</span> <span class="s1">&#39;VCL&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;IC&#39;</span><span class="p">,</span> <span class="s1">&#39;IB&#39;</span><span class="p">)),</span>
+            <span class="n">GENCLS</span><span class="o">=</span><span class="n">DynamicModelSchema</span><span class="p">(</span><span class="s1">&#39;GENCLS&#39;</span><span class="p">,</span> <span class="p">(</span><span class="s1">&#39;H&#39;</span><span class="p">,</span> <span class="s1">&#39;D&#39;</span><span class="p">)),</span>
+            <span class="n">GENROU</span><span class="o">=</span><span class="n">DynamicModelSchema</span><span class="p">(</span><span class="s1">&#39;GENROU&#39;</span><span class="p">,</span> <span class="p">(</span><span class="s1">&#39;Tdo1&#39;</span><span class="p">,</span> <span class="s1">&#39;Tdo2&#39;</span><span class="p">,</span> <span class="s1">&#39;Tqo1&#39;</span><span class="p">,</span> <span class="s1">&#39;Tqo2&#39;</span><span class="p">,</span> <span class="s1">&#39;H&#39;</span><span class="p">,</span> <span class="s1">&#39;D&#39;</span><span class="p">,</span>
+                                                <span class="s1">&#39;Xd&#39;</span><span class="p">,</span> <span class="s1">&#39;Xq&#39;</span><span class="p">,</span> <span class="s1">&#39;Xd1&#39;</span><span class="p">,</span> <span class="s1">&#39;Xq1&#39;</span><span class="p">,</span> <span class="s1">&#39;Xd2&#39;</span><span class="p">,</span> <span class="s1">&#39;Xl&#39;</span><span class="p">,</span> <span class="s1">&#39;S10&#39;</span><span class="p">,</span> <span class="s1">&#39;S12&#39;</span><span class="p">)),</span>
+            <span class="n">GENSAL</span><span class="o">=</span><span class="n">DynamicModelSchema</span><span class="p">(</span><span class="s1">&#39;GENSAL&#39;</span><span class="p">,</span> <span class="p">(</span><span class="s1">&#39;Tdo1&#39;</span><span class="p">,</span> <span class="s1">&#39;Tdo2&#39;</span><span class="p">,</span> <span class="s1">&#39;Tqo2&#39;</span><span class="p">,</span> <span class="s1">&#39;H&#39;</span><span class="p">,</span> <span class="s1">&#39;D&#39;</span><span class="p">,</span> <span class="s1">&#39;Xd&#39;</span><span class="p">,</span>
+                                                <span class="s1">&#39;Xq&#39;</span><span class="p">,</span> <span class="s1">&#39;Xd1&#39;</span><span class="p">,</span> <span class="s1">&#39;Xd2&#39;</span><span class="p">,</span> <span class="s1">&#39;Xl&#39;</span><span class="p">,</span> <span class="s1">&#39;S10&#39;</span><span class="p">,</span> <span class="s1">&#39;S12&#39;</span><span class="p">)))</span>
+        <span class="n">schema</span><span class="p">:</span> <span class="n">DynamicModelSchema</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">schemas</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">upper</span><span class="p">(),</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">schema</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">standard_dyr_parameters</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">DynamicModelSchema</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">upper</span><span class="p">(),</span> <span class="n">names</span><span class="p">)</span> <span class="k">if</span> <span class="n">names</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">schema</span></div>
+
+
+<div class="viewcode-block" id="RawDyr.get_auxiliary_signal_schema">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.RawDyr.get_auxiliary_signal_schema">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_auxiliary_signal_schema</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicModelSchema</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Select a record layout whose target is an auxiliary device signal.</span>
+
+<span class="sd">        :param model: Input model name, case-insensitive.</span>
+<span class="sd">        :return: Auxiliary signal schema when documented by the release.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="RawDyr.get_user_model_schema">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.RawDyr.get_user_model_schema">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_user_model_schema</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UserDynamicModelSchema</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Select an explicitly reviewed user-model contract in the concrete release.</span>
+
+<span class="sd">        :param name: Source subroutine identifier, never a native template alias.</span>
+<span class="sd">        :return: Release-owned contract or None, preserving arbitrary user data.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="RawDyr.read_schema_icons">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.RawDyr.read_schema_icons">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">read_schema_icons</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">:</span> <span class="n">DyrRecord</span><span class="p">,</span> <span class="n">schema</span><span class="p">:</span> <span class="n">DynamicModelSchema</span><span class="p">,</span>
+                          <span class="n">tokens</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PsseToken</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Validate declared payload/header ICON kinds without relaxing unrelated fields.</span>
+
+<span class="sd">        :param record: Source record receiving values and diagnostics.</span>
+<span class="sd">        :param schema: Explicit ordered integer/character/signed field declarations.</span>
+<span class="sd">        :param tokens: Exactly the ICON tokens, excluding CON and allocation fields.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">icons</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">header_name</span><span class="p">,</span> <span class="n">token</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">schema</span><span class="o">.</span><span class="n">icon_names</span><span class="p">,</span> <span class="n">tokens</span><span class="p">):</span>
+            <span class="n">icon</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">parse_dyr_value</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">header_name</span> <span class="ow">in</span> <span class="n">schema</span><span class="o">.</span><span class="n">character_icon_names</span><span class="p">:</span>
+                <span class="k">if</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="o">&lt;=</span> <span class="mi">2</span> <span class="ow">and</span> <span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">quoted</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">icon</span><span class="p">,</span> <span class="nb">int</span><span class="p">)):</span>
+                    <span class="n">icons</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Model equipment header identifiers require one or two characters&#39;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">icon</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">icon</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">header_name</span> <span class="ow">in</span> <span class="n">schema</span><span class="o">.</span><span class="n">signed_icon_names</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">token</span><span class="o">.</span><span class="n">quoted</span><span class="p">:</span>
+                <span class="n">icons</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">icon</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Model integer ICONs must be unquoted integers; negative values require an explicit signed field&#39;</span><span class="p">)</span>
+        <span class="n">record</span><span class="o">.</span><span class="n">icons</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">icons</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RawDyr.parse_record">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.RawDyr.parse_record">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_record</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tokens</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PsseToken</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">line_number</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DyrRecord</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Validate header and dispatch a record to its explicit model schema.</span>
+
+<span class="sd">        :param tokens: Entire logical record.</span>
+<span class="sd">        :param line_number: First physical source line.</span>
+<span class="sd">        :return: Typed assignment, or None for an invalid basic header.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">quoted</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="o">&lt;=</span> <span class="mi">16</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;DYR requires an identifier and a quoted model name of 1-16 characters&#39;</span><span class="p">,</span>
+                                  <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">line_number</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">record</span><span class="p">:</span> <span class="n">DyrRecord</span> <span class="o">=</span> <span class="n">DyrRecord</span><span class="p">(</span><span class="n">tokens</span><span class="p">,</span> <span class="n">line_number</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">quoted</span> <span class="ow">and</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="s1">&#39;MINS&#39;</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">parse_mins_record</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">record</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">identifier</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">or</span>
+                <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">identifier</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="n">record</span><span class="o">.</span><span class="n">identifier</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span>
+                <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">identifier</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="ow">not</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">quoted</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">identifier</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">))):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;DYR identifier must be a nonnegative integer or quoted device/name&#39;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">record</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">auxiliary_schema</span><span class="p">:</span> <span class="n">DynamicModelSchema</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_auxiliary_signal_schema</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+        <span class="n">schema</span><span class="p">:</span> <span class="n">DynamicModelSchema</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_model_schema</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">auxiliary_schema</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">parse_auxiliary_signal_record</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">auxiliary_schema</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">schema</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">load_model</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s1">&#39;CIM5&#39;</span><span class="p">,</span> <span class="s1">&#39;CIM6&#39;</span><span class="p">,</span> <span class="s1">&#39;CIMW&#39;</span><span class="p">,</span> <span class="s1">&#39;CMLD&#39;</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">load_model</span><span class="p">:</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">target_kind</span> <span class="o">=</span> <span class="n">EquipmentKind</span><span class="o">.</span><span class="n">LOAD</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">identifier</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;PSS/E CIM load scope identifiers must be integer bus, area, owner, or zone numbers&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">target_kind</span> <span class="o">=</span> <span class="n">EquipmentKind</span><span class="o">.</span><span class="n">MACHINE</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">bus</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">read_bus_reference</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">constant_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">data</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">schema</span><span class="o">.</span><span class="n">icon_names</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+            <span class="n">accepted_constant_counts</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">schema</span><span class="o">.</span><span class="n">parameters</span><span class="p">),)</span> <span class="o">+</span> <span class="n">schema</span><span class="o">.</span><span class="n">alternative_parameter_counts</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">constant_count</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">accepted_constant_counts</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">constant_count</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Incomplete equipment ID or selector fields for &#39;</span> <span class="o">+</span> <span class="n">schema</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Incorrect field count for &#39;</span> <span class="o">+</span> <span class="n">schema</span><span class="o">.</span><span class="n">name</span>
+                              <span class="o">+</span> <span class="s1">&#39;: expected &#39;</span> <span class="o">+</span> <span class="s1">&#39; or &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">count</span><span class="p">)</span> <span class="k">for</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">accepted_constant_counts</span><span class="p">)</span>
+                              <span class="o">+</span> <span class="s1">&#39; constants, got &#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">constant_count</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">equipment_id</span> <span class="o">=</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">text</span>
+                <span class="c1"># Integer signal selectors are not real-valued controller constants.</span>
+                <span class="n">constant_start</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">schema</span><span class="o">.</span><span class="n">icon_names</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">read_schema_icons</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">schema</span><span class="p">,</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">3</span><span class="p">:</span><span class="n">constant_start</span><span class="p">])</span>
+                <span class="n">constants</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                <span class="n">parameters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DynamicParameter</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                <span class="n">source_parameter_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">schema</span><span class="o">.</span><span class="n">parameters</span><span class="p">[:</span><span class="n">constant_count</span><span class="p">]</span>
+                <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">token</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">source_parameter_names</span><span class="p">,</span> <span class="n">tokens</span><span class="p">[</span><span class="n">constant_start</span><span class="p">:]):</span>
+                    <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">parse_dyr_constant</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">constants</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+                        <span class="n">parameters</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">DynamicParameter</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">))</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Model constant &#39;</span> <span class="o">+</span> <span class="n">name</span> <span class="o">+</span> <span class="s1">&#39; must be a finite number; got &#39;</span> <span class="o">+</span> <span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">constants</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">constants</span><span class="p">)</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">parameters</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">parameters</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">INVALID</span><span class="p">:</span>
+                    <span class="n">record</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">VALID</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">if</span> <span class="n">load_model</span> <span class="ow">and</span> <span class="n">record</span><span class="o">.</span><span class="n">equipment_id</span> <span class="o">!=</span> <span class="s1">&#39;*&#39;</span> <span class="ow">and</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">equipment_id</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;PSS/E CIM load identifier must be one or two characters or *&#39;</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="ow">not</span> <span class="n">load_model</span> <span class="ow">and</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">equipment_id</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Machine identifier must contain one or two characters&#39;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+        <span class="k">elif</span> <span class="n">record</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;USR&#39;</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">parse_user_model</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">&#39;DYR model has no reviewed schema; assignment retained&#39;</span><span class="p">,</span>
+                                    <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">record</span></div>
+
+
+<div class="viewcode-block" id="RawDyr.parse_mins_record">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.RawDyr.parse_mins_record">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_mins_record</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">:</span> <span class="n">DyrRecord</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Parse a documented MINS machine-relay record from a DYR stream.</span>
+
+<span class="sd">        :param record: Record whose first token is the MINS keyword.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">schema</span><span class="p">:</span> <span class="n">DynamicModelSchema</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_model_schema</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">schema</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">record</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;FRQTPAT&#39;</span><span class="p">,</span> <span class="s1">&#39;VTGTPAT&#39;</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;MINS record has no reviewed model schema: &#39;</span> <span class="o">+</span> <span class="n">record</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">schema</span><span class="o">.</span><span class="n">icon_names</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">schema</span><span class="o">.</span><span class="n">parameters</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Incorrect MINS field count for &#39;</span> <span class="o">+</span> <span class="n">record</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">monitor_bus</span><span class="p">:</span> <span class="n">BusIdentifier</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">read_bus_reference</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+            <span class="n">generator_bus</span><span class="p">:</span> <span class="n">BusIdentifier</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">read_bus_reference</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+            <span class="n">machine_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">text</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">monitor_bus</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">generator_bus</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">quoted</span>
+                    <span class="ow">or</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">machine_id</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;MINS requires monitored bus, generator bus, and quoted machine ID&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">target_kind</span> <span class="o">=</span> <span class="n">EquipmentKind</span><span class="o">.</span><span class="n">MACHINE</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">bus</span> <span class="o">=</span> <span class="n">generator_bus</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">remote_buses</span> <span class="o">=</span> <span class="p">(</span><span class="n">monitor_bus</span><span class="p">,)</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">equipment_id</span> <span class="o">=</span> <span class="n">machine_id</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">icons</span> <span class="o">=</span> <span class="p">(</span><span class="n">monitor_bus</span><span class="o">.</span><span class="n">number</span> <span class="ow">or</span> <span class="n">monitor_bus</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                <span class="n">generator_bus</span><span class="o">.</span><span class="n">number</span> <span class="ow">or</span> <span class="n">generator_bus</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">machine_id</span><span class="p">)</span>
+                <span class="n">constants</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                <span class="n">parameters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DynamicParameter</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                <span class="k">for</span> <span class="n">parameter_name</span><span class="p">,</span> <span class="n">token</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">schema</span><span class="o">.</span><span class="n">parameters</span><span class="p">,</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="mi">5</span><span class="p">:]):</span>
+                    <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">parse_dyr_constant</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">constants</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+                        <span class="n">parameters</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">DynamicParameter</span><span class="p">(</span><span class="n">parameter_name</span><span class="p">,</span> <span class="n">value</span><span class="p">))</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;MINS constants must be finite numbers&#39;</span><span class="p">)</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">constants</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">constants</span><span class="p">)</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">parameters</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">parameters</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">INVALID</span><span class="p">:</span>
+                    <span class="n">record</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">VALID</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span></div>
+
+
+<div class="viewcode-block" id="RawDyr.parse_auxiliary_signal_record">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.RawDyr.parse_auxiliary_signal_record">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_auxiliary_signal_record</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">:</span> <span class="n">DyrRecord</span><span class="p">,</span> <span class="n">schema</span><span class="p">:</span> <span class="n">DynamicModelSchema</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Preserve an auxiliary-signal header without treating it as a machine.</span>
+
+<span class="sd">        :param record: Assignment with an auxiliary-device identifier.</span>
+<span class="sd">        :param schema: Documented signal constants and ICON declarations.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">schema</span><span class="o">.</span><span class="n">parameters</span><span class="p">)</span> <span class="o">+</span> <span class="mi">5</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Incorrect auxiliary-signal field count for &#39;</span> <span class="o">+</span> <span class="n">schema</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+                <span class="n">parse_dyr_value</span><span class="p">(</span><span class="n">token</span><span class="p">)</span> <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">5</span><span class="p">]</span>
+            <span class="p">)</span>
+            <span class="n">device_type</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">signal_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">values</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">identifier</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">record</span><span class="o">.</span><span class="n">identifier</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Auxiliary signal target must be a quoted DC or FACTS device name&#39;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">device_type</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="n">device_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Auxiliary device type must select a DC or FACTS device (1 through 4)&#39;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">signal_index</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="n">signal_index</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Auxiliary signal index must be a positive integer&#39;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="p">((</span><span class="n">device_type</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">signal_index</span> <span class="o">&gt;</span> <span class="mi">4</span><span class="p">)</span>
+                  <span class="ow">or</span> <span class="p">(</span><span class="n">device_type</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">signal_index</span> <span class="o">&gt;</span> <span class="mi">12</span><span class="p">)</span>
+                  <span class="ow">or</span> <span class="p">(</span><span class="n">device_type</span> <span class="o">==</span> <span class="mi">3</span> <span class="ow">and</span> <span class="n">signal_index</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">)</span>
+                  <span class="ow">or</span> <span class="p">(</span><span class="n">device_type</span> <span class="o">==</span> <span class="mi">4</span> <span class="ow">and</span> <span class="n">signal_index</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Auxiliary signal index exceeds the PSS/E limit for the selected device type&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">bus</span><span class="p">:</span> <span class="n">BusIdentifier</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">read_bus_reference</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span>
+                <span class="k">if</span> <span class="n">bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">record</span><span class="o">.</span><span class="n">auxiliary_device_type</span> <span class="o">=</span> <span class="n">device_type</span>
+                    <span class="n">record</span><span class="o">.</span><span class="n">signal_index</span> <span class="o">=</span> <span class="n">signal_index</span>
+                    <span class="n">record</span><span class="o">.</span><span class="n">remote_buses</span> <span class="o">=</span> <span class="p">(</span><span class="n">bus</span><span class="p">,)</span>
+                    <span class="n">record</span><span class="o">.</span><span class="n">icons</span> <span class="o">=</span> <span class="p">(</span><span class="n">bus</span><span class="o">.</span><span class="n">number</span> <span class="k">if</span> <span class="n">bus</span><span class="o">.</span><span class="n">number</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">bus</span><span class="o">.</span><span class="n">name</span><span class="p">,)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="n">constants</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                <span class="n">parameters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DynamicParameter</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">token</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">schema</span><span class="o">.</span><span class="n">parameters</span><span class="p">,</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="mi">5</span><span class="p">:]):</span>
+                    <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">parse_dyr_constant</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">constants</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+                        <span class="n">parameters</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">DynamicParameter</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">))</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Auxiliary model constants must be finite numbers&#39;</span><span class="p">)</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">constants</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">constants</span><span class="p">)</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">parameters</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">parameters</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">INVALID</span><span class="p">:</span>
+                    <span class="n">record</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">VALID</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span></div>
+
+
+<div class="viewcode-block" id="RawDyr.fail">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.RawDyr.fail">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fail</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">:</span> <span class="n">DyrRecord</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Invalidate an assignment while keeping its complete original payload.</span>
+
+<span class="sd">        :param record: Assignment to invalidate.</span>
+<span class="sd">        :param message: Specific validation failure.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">record</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">INVALID</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">line_number</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RawDyr.parse_user_model">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.RawDyr.parse_user_model">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_user_model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">:</span> <span class="n">DyrRecord</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Decode documented USR headers and check allocation/payload counts.</span>
+
+<span class="sd">        :param record: User assignment with checked leading identifier/model.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">name_offsets</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">USRLOD</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">USRBRN</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">USR2WT</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">USRREL</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+                                            <span class="n">USR3WT</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">USRBUS</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">USRAUX</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">USRDCL</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                                            <span class="n">USRFCT</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">USRSWS</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">USRSWS2</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">USRIMC</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+                                            <span class="n">USRMDL</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">USRMSC</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">keyword</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+        <span class="n">name_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">name_offsets</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">keyword</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name_index</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">&#39;Unknown user-model header retained&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+            <span class="k">return</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="n">name_index</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">name_index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">)</span> <span class="k">else</span> <span class="s1">&#39;&#39;</span>
+        <span class="n">legacy_omitted_icon_count</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">keyword</span> <span class="o">==</span> <span class="s1">&#39;USRMDL&#39;</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">version</span> <span class="o">==</span> <span class="n">PsseVersion</span><span class="o">.</span><span class="n">V33</span>
+            <span class="ow">and</span> <span class="n">name</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;TGOV3DU&#39;</span><span class="p">,</span> <span class="s1">&#39;WESGOVDU&#39;</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">allocation_field_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span> <span class="k">if</span> <span class="n">legacy_omitted_icon_count</span> <span class="k">else</span> <span class="mi">6</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">name_index</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">allocation_field_count</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="n">name_index</span><span class="p">]</span><span class="o">.</span><span class="n">quoted</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Incomplete user-model name/allocation header&#39;</span><span class="p">)</span>
+            <span class="k">return</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">counts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="n">name_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span><span class="n">name_index</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">allocation_field_count</span><span class="p">]:</span>
+            <span class="n">value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">parse_dyr_value</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">counts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;User-model allocation fields must be nonnegative integers&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span> <span class="o">!=</span> <span class="n">allocation_field_count</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">legacy_omitted_icon_count</span><span class="p">:</span>
+            <span class="c1"># These 33.10 governor wrappers omit NI because their wrappers have no ICONs.</span>
+            <span class="n">counts</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">header</span><span class="p">:</span> <span class="n">UserModelHeader</span> <span class="o">=</span> <span class="n">UserModelHeader</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="n">name_index</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">counts</span><span class="p">))</span>
+        <span class="n">record</span><span class="o">.</span><span class="n">user_header</span> <span class="o">=</span> <span class="n">header</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">header</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">16</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;User-model name must contain 1-16 characters&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">header</span><span class="o">.</span><span class="n">references</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">parse_dyr_value</span><span class="p">(</span><span class="n">token</span><span class="p">)</span> <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="n">name_index</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parse_user_target</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+        <span class="n">position</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">name_index</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">allocation_field_count</span>
+        <span class="k">if</span> <span class="n">keyword</span> <span class="o">==</span> <span class="s1">&#39;USRREL&#39;</span> <span class="ow">or</span> <span class="p">(</span><span class="n">keyword</span> <span class="o">==</span> <span class="s1">&#39;USRLOD&#39;</span> <span class="ow">and</span> <span class="n">header</span><span class="o">.</span><span class="n">model_type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">UserModelType</span><span class="o">.</span><span class="n">LOAD</span><span class="p">,</span> <span class="n">UserModelType</span><span class="o">.</span><span class="n">LOAD_RELAY</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="n">position</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">):</span>
+                <span class="n">reserved</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">parse_dyr_value</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="n">position</span><span class="p">])</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">reserved</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="n">reserved</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">header</span><span class="o">.</span><span class="n">reserved_icon_count</span> <span class="o">=</span> <span class="n">reserved</span>
+                    <span class="n">position</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Invalid reserved ICON count&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Missing reserved ICON count&#39;</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">header</span><span class="o">.</span><span class="n">model_type</span> <span class="o">==</span> <span class="n">UserModelType</span><span class="o">.</span><span class="n">CROSS_COMPOUND_GOVERNOR</span><span class="p">:</span>
+            <span class="c1"># LP targets precede payload ICONs. Preserve equipment text such as</span>
+            <span class="c1"># unquoted 01; numeric conversion would silently select another unit.</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">position</span><span class="o">+</span><span class="mi">2</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Cross-compound governor requires an LP bus and machine identifier&#39;</span><span class="p">)</span>
+                <span class="k">return</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">secondary</span><span class="p">:</span> <span class="n">BusIdentifier</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">read_bus_reference</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="n">position</span><span class="p">])</span>
+                <span class="n">identity_token</span><span class="p">:</span> <span class="n">PsseToken</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="n">position</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span>
+                <span class="n">identity</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">parse_dyr_value</span><span class="p">(</span><span class="n">identity_token</span><span class="p">)</span>
+                <span class="n">header</span><span class="o">.</span><span class="n">references</span> <span class="o">=</span> <span class="p">(</span><span class="n">parse_dyr_value</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="n">position</span><span class="p">]),</span> <span class="n">identity_token</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">identity_token</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="o">&lt;=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="ow">not</span> <span class="p">(</span><span class="n">identity_token</span><span class="o">.</span><span class="n">quoted</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">identity</span><span class="p">,</span><span class="nb">int</span><span class="p">)):</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Cross-compound LP machine identifier must contain one or two characters&#39;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">if</span> <span class="n">secondary</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">record</span><span class="o">.</span><span class="n">remote_buses</span> <span class="o">=</span> <span class="p">(</span><span class="n">secondary</span><span class="p">,)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="n">position</span> <span class="o">+=</span> <span class="mi">2</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="n">header</span><span class="o">.</span><span class="n">icon_count</span> <span class="o">&gt;</span> <span class="mi">500</span> <span class="ow">or</span> <span class="n">header</span><span class="o">.</span><span class="n">constant_count</span> <span class="o">&gt;</span> <span class="mi">1000</span>
+                <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">)</span> <span class="o">-</span> <span class="n">position</span> <span class="o">!=</span> <span class="n">header</span><span class="o">.</span><span class="n">icon_count</span> <span class="o">+</span> <span class="n">header</span><span class="o">.</span><span class="n">constant_count</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;User-model payload does not match NI/NC allocation counts&#39;</span><span class="p">)</span>
+            <span class="k">return</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">icons</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">constants</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="n">position</span><span class="p">:</span><span class="n">position</span> <span class="o">+</span> <span class="n">header</span><span class="o">.</span><span class="n">icon_count</span><span class="p">]:</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="n">parse_dyr_value</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">token</span><span class="o">.</span><span class="n">quoted</span><span class="p">):</span>
+                <span class="n">icons</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;ICON fields require integers or quoted character values&#39;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="n">position</span> <span class="o">+</span> <span class="n">header</span><span class="o">.</span><span class="n">icon_count</span><span class="p">:]:</span>
+            <span class="n">constant</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">parse_dyr_constant</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">constant</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">constants</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">constant</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;CON fields require finite numbers&#39;</span><span class="p">)</span>
+        <span class="n">record</span><span class="o">.</span><span class="n">icons</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">icons</span><span class="p">)</span>
+        <span class="n">record</span><span class="o">.</span><span class="n">constants</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">constants</span><span class="p">)</span>
+        <span class="c1"># A reviewed subroutine must satisfy the release&#39;s complete contract.</span>
+        <span class="c1"># Arbitrary user records retain their generic parsed payload unchanged.</span>
+        <span class="n">user_schema</span><span class="p">:</span> <span class="n">UserDynamicModelSchema</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">get_user_model_schema</span><span class="p">(</span><span class="n">header</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="k">if</span> <span class="n">keyword</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;USRMDL&#39;</span><span class="p">,</span> <span class="s1">&#39;USRLOD&#39;</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">user_schema</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">elif</span> <span class="ow">not</span> <span class="n">user_schema</span><span class="o">.</span><span class="n">matches</span><span class="p">(</span><span class="n">header</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;User-model header does not match the reviewed calling/allocation contract: &#39;</span><span class="o">+</span><span class="n">header</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">record</span><span class="o">.</span><span class="n">user_schema</span> <span class="o">=</span> <span class="n">user_schema</span>
+            <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">equipment_id</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">equipment_id</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Reviewed user-model machine identifier must contain one or two characters&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">read_schema_icons</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">user_schema</span><span class="o">.</span><span class="n">layout</span><span class="p">,</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="n">position</span><span class="p">:</span><span class="n">position</span><span class="o">+</span><span class="n">header</span><span class="o">.</span><span class="n">icon_count</span><span class="p">])</span>
+            <span class="n">record</span><span class="o">.</span><span class="n">parameters</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">DynamicParameter</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">user_schema</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">parameters</span><span class="p">,</span> <span class="n">record</span><span class="o">.</span><span class="n">constants</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">keyword</span> <span class="o">==</span> <span class="s1">&#39;USRSWS2&#39;</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">usr_sws2_support</span> <span class="o">!=</span> <span class="n">FeatureSupport</span><span class="o">.</span><span class="n">YES</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">usr_sws2_support</span> <span class="o">==</span> <span class="n">FeatureSupport</span><span class="o">.</span><span class="n">NO</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;USRSWS2 is introduced in PSS/E 35; legacy files use USRSWS&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">&#39;USRSWS2 support is unverified&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">line_number</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">header</span><span class="o">.</span><span class="n">model_type</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">&#39;Unknown user-model IC calling sequence retained&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">line_number</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">header</span><span class="o">.</span><span class="n">model_type</span> <span class="o">==</span> <span class="n">UserModelType</span><span class="o">.</span><span class="n">RENEWABLE_TORQUE</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">torque_model_support</span> <span class="o">!=</span> <span class="n">FeatureSupport</span><span class="o">.</span><span class="n">YES</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">torque_model_support</span> <span class="o">==</span> <span class="n">FeatureSupport</span><span class="o">.</span><span class="n">NO</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;IC=108 is not documented in PSS/E 33&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">&#39;IC=108 support is unverified for this version&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">line_number</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">record</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">INVALID</span><span class="p">:</span>
+            <span class="n">record</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">VALID</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
+
+
+<div class="viewcode-block" id="RawDyr.read_bus_reference">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.RawDyr.read_bus_reference">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">read_bus_reference</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">:</span> <span class="n">DyrRecord</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="n">PsseToken</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BusIdentifier</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read a known bus field, without interpreting generic DYR identifiers.</span>
+
+<span class="sd">        :param record: Assignment receiving diagnostics.</span>
+<span class="sd">        :param token: Field whose schema explicitly declares a bus reference.</span>
+<span class="sd">        :return: Typed bus reference, or None with a validation error.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">parse_dyr_value</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">BusIdentifier</span><span class="p">(</span><span class="n">number</span><span class="o">=</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">token</span><span class="o">.</span><span class="n">quoted</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">BusIdentifier</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Expected a positive bus number or quoted extended bus name&#39;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="RawDyr.parse_user_target">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.dyr.RawDyr.parse_user_target">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_user_target</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">:</span> <span class="n">DyrRecord</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Decode equipment references from each documented user-header layout.</span>
+
+<span class="sd">        :param record: Assignment with an already checked allocation header.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">header</span><span class="p">:</span> <span class="n">UserModelHeader</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">user_header</span>
+        <span class="k">if</span> <span class="n">header</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">keyword</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+        <span class="n">targets</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">EquipmentKind</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
+            <span class="n">USRMDL</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">MACHINE</span><span class="p">,</span> <span class="n">USRIMC</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">INDUCTION_MACHINE</span><span class="p">,</span>
+            <span class="n">USRLOD</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">LOAD</span><span class="p">,</span> <span class="n">USRSWS</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">SWSHUNT</span><span class="p">,</span> <span class="n">USRSWS2</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">SWSHUNT</span><span class="p">,</span>
+            <span class="n">USRBUS</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">BUS</span><span class="p">,</span> <span class="n">USRBRN</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">BRANCH</span><span class="p">,</span>
+            <span class="n">USR2WT</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">BRANCH</span><span class="p">,</span> <span class="n">USR3WT</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">THREE_WINDING</span><span class="p">,</span>
+            <span class="n">USRREL</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">BRANCH</span><span class="p">,</span> <span class="n">USRFCT</span><span class="o">=</span><span class="n">EquipmentKind</span><span class="o">.</span><span class="n">FACTS</span><span class="p">)</span>
+        <span class="n">record</span><span class="o">.</span><span class="n">target_kind</span> <span class="o">=</span> <span class="n">targets</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">keyword</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">keyword</span> <span class="o">==</span> <span class="s1">&#39;USRMSC&#39;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">identifier</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="n">record</span><span class="o">.</span><span class="n">identifier</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Miscellaneous model instance must be a positive integer&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">elif</span> <span class="n">header</span><span class="o">.</span><span class="n">model_type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">UserModelType</span><span class="o">.</span><span class="n">CONET</span><span class="p">,</span> <span class="n">UserModelType</span><span class="o">.</span><span class="n">CONEC_OTHER</span><span class="p">,</span> <span class="n">UserModelType</span><span class="o">.</span><span class="n">LEGACY_DC</span><span class="p">):</span>
+            <span class="n">record</span><span class="o">.</span><span class="n">target_kind</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">elif</span> <span class="n">keyword</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;USRMDL&#39;</span><span class="p">,</span> <span class="s1">&#39;USRIMC&#39;</span><span class="p">,</span> <span class="s1">&#39;USRSWS&#39;</span><span class="p">,</span> <span class="s1">&#39;USRSWS2&#39;</span><span class="p">,</span> <span class="s1">&#39;USRBUS&#39;</span><span class="p">,</span> <span class="s1">&#39;USRBRN&#39;</span><span class="p">,</span> <span class="s1">&#39;USR2WT&#39;</span><span class="p">,</span> <span class="s1">&#39;USR3WT&#39;</span><span class="p">,</span> <span class="s1">&#39;USRREL&#39;</span><span class="p">):</span>
+            <span class="n">record</span><span class="o">.</span><span class="n">bus</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">read_bus_reference</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">keyword</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;USRMDL&#39;</span><span class="p">,</span> <span class="s1">&#39;USRLOD&#39;</span><span class="p">,</span> <span class="s1">&#39;USRIMC&#39;</span><span class="p">,</span> <span class="s1">&#39;USRSWS2&#39;</span><span class="p">):</span>
+            <span class="n">record</span><span class="o">.</span><span class="n">equipment_id</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">text</span>
+        <span class="k">elif</span> <span class="n">keyword</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;USRBRN&#39;</span><span class="p">,</span> <span class="s1">&#39;USR2WT&#39;</span><span class="p">,</span> <span class="s1">&#39;USRREL&#39;</span><span class="p">):</span>
+            <span class="n">record</span><span class="o">.</span><span class="n">equipment_id</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">text</span>
+        <span class="k">elif</span> <span class="n">keyword</span> <span class="o">==</span> <span class="s1">&#39;USR3WT&#39;</span><span class="p">:</span>
+            <span class="n">record</span><span class="o">.</span><span class="n">equipment_id</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">text</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">keyword</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;USRBRN&#39;</span><span class="p">,</span> <span class="s1">&#39;USR2WT&#39;</span><span class="p">,</span> <span class="s1">&#39;USR3WT&#39;</span><span class="p">,</span> <span class="s1">&#39;USRREL&#39;</span><span class="p">):</span>
+            <span class="n">remote</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">BusIdentifier</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="n">count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">keyword</span> <span class="o">==</span> <span class="s1">&#39;USR3WT&#39;</span> <span class="k">else</span> <span class="mi">1</span>
+            <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">2</span> <span class="o">+</span> <span class="n">count</span><span class="p">]:</span>
+                <span class="n">bus</span><span class="p">:</span> <span class="n">BusIdentifier</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">read_bus_reference</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">token</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">remote</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bus</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="n">record</span><span class="o">.</span><span class="n">remote_buses</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">remote</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">keyword</span> <span class="o">==</span> <span class="s1">&#39;USRREL&#39;</span><span class="p">:</span>
+            <span class="n">side</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">parse_dyr_value</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">relay_side</span> <span class="o">=</span> <span class="n">side</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;User relay side must be an integer&#39;</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">keyword</span> <span class="o">==</span> <span class="s1">&#39;USRAUX&#39;</span><span class="p">:</span>
+            <span class="n">device_type</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">parse_dyr_value</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+            <span class="n">signal_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">parse_dyr_value</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">device_type</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">signal_index</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">auxiliary_device_type</span> <span class="o">=</span> <span class="n">device_type</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">signal_index</span> <span class="o">=</span> <span class="n">signal_index</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;User auxiliary device type and signal index must be integers&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">equipment_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">equipment_id</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s1">&#39;Equipment identifier must contain one or two characters&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

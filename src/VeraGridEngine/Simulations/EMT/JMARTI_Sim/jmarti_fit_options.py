@@ -27,6 +27,9 @@ class JMartiFitOptions(OptionsTemplate):
         '_use_frequency_exploration_window',
         '_exploration_low_hz',
         '_exploration_high_hz',
+        '_sweep_low_hz',
+        '_sweep_high_hz',
+        '_sweep_sample_count',
         '_use_delay_fit_window',
         '_delay_fit_low_hz',
         '_delay_fit_high_hz',
@@ -52,6 +55,9 @@ class JMartiFitOptions(OptionsTemplate):
         GCProp(key='use_frequency_exploration_window', tpe=bool),
         GCProp(key='exploration_low_hz', tpe=float),
         GCProp(key='exploration_high_hz', tpe=float),
+        GCProp(key='sweep_low_hz', tpe=float),
+        GCProp(key='sweep_high_hz', tpe=float),
+        GCProp(key='sweep_sample_count', tpe=int),
         GCProp(key='use_delay_fit_window', tpe=bool),
         GCProp(key='delay_fit_low_hz', tpe=float),
         GCProp(key='delay_fit_high_hz', tpe=float),
@@ -77,6 +83,9 @@ class JMartiFitOptions(OptionsTemplate):
                  use_frequency_exploration_window: bool = False,
                  exploration_low_hz: float = 0.0,
                  exploration_high_hz: float = 0.0,
+                 sweep_low_hz: float = 0.1,
+                 sweep_high_hz: float = 1.0e8,
+                 sweep_sample_count: int = 181,
                  use_delay_fit_window: bool = False,
                  delay_fit_low_hz: float = 0.0,
                  delay_fit_high_hz: float = 0.0,
@@ -102,6 +111,11 @@ class JMartiFitOptions(OptionsTemplate):
         :param use_frequency_exploration_window: Whether to restrict the fitting band.
         :param exploration_low_hz: Lower edge of the fitting band in Hz.
         :param exploration_high_hz: Upper edge of the fitting band in Hz.
+        :param sweep_low_hz: Default lower frequency of automatic line sweeps in Hz.
+        :param sweep_high_hz: Default upper frequency of automatic line sweeps in Hz. The
+            0.1 Hz-100 MHz default spans 9 decades as in ATP, so the rational fit is
+            constrained well beyond the frequencies of interest.
+        :param sweep_sample_count: Default number of logarithmic sweep samples (20 per decade).
         :param use_delay_fit_window: Whether to restrict the delay-fit band.
         :param delay_fit_low_hz: Lower delay-fit frequency in Hz.
         :param delay_fit_high_hz: Upper delay-fit frequency in Hz.
@@ -117,8 +131,11 @@ class JMartiFitOptions(OptionsTemplate):
         :param vf_include_constant_term: Whether the rational fit includes one constant term.
         :param vf_include_proportional_term: Whether the rational fit includes one proportional ``s`` term.
         :param passivity_frequency_sample_count: Number of dense frequency samples used for passivity checks.
-        :param passivity_minimum_real_yc_tolerance: Maximum allowed negativity margin for ``Re(Yc(jw))``.
-        :param passivity_maximum_hres_gain_tolerance: Maximum allowed gain slack above unity for ``|Hres(jw)|``.
+        :param passivity_minimum_real_yc_tolerance: Allowed negativity slack of the sampled ``Re(Yc(jw))``
+            check; physical fitting also keeps ``Re Yc >= 2 * tolerance`` as its enforcement margin.
+        :param passivity_maximum_hres_gain_tolerance: Allowed gain slack above unity of the sampled
+            ``|Hres(jw)|`` check; physical fitting also uses it as its enforcement margin below unity
+            (checked at ``1 - tolerance``, targeted at ``1 - 2 * tolerance``).
         :return: None.
         """
         OptionsTemplate.__init__(self, name='JMartiFitOptions')
@@ -127,6 +144,9 @@ class JMartiFitOptions(OptionsTemplate):
         self._use_frequency_exploration_window: bool = False
         self._exploration_low_hz: float = 0.0
         self._exploration_high_hz: float = 0.0
+        self._sweep_low_hz: float = 0.1
+        self._sweep_high_hz: float = 1.0e8
+        self._sweep_sample_count: int = 181
         self._use_delay_fit_window: bool = False
         self._delay_fit_low_hz: float = 0.0
         self._delay_fit_high_hz: float = 0.0
@@ -150,6 +170,9 @@ class JMartiFitOptions(OptionsTemplate):
         self.set_use_frequency_exploration_window(use_frequency_exploration_window)
         self.set_exploration_low_hz(exploration_low_hz)
         self.set_exploration_high_hz(exploration_high_hz)
+        self.set_sweep_low_hz(sweep_low_hz)
+        self.set_sweep_high_hz(sweep_high_hz)
+        self.set_sweep_sample_count(sweep_sample_count)
         self.set_use_delay_fit_window(use_delay_fit_window)
         self.set_delay_fit_low_hz(delay_fit_low_hz)
         self.set_delay_fit_high_hz(delay_fit_high_hz)
@@ -327,6 +350,126 @@ class JMartiFitOptions(OptionsTemplate):
         :return: None.
         """
         self.set_exploration_high_hz(value)
+
+    def get_sweep_low_hz(self) -> float:
+        """
+        Return the default lower frequency of automatic line sweeps.
+
+        :return: Lower sweep frequency in Hz.
+        """
+        return self._sweep_low_hz
+
+    def set_sweep_low_hz(self, value: float) -> None:
+        """
+        Set the default lower frequency of automatic line sweeps.
+
+        :param value: Requested lower frequency in Hz; negative values become 0.
+        :return: None.
+        """
+        sanitized_value: float = float(value)
+        if sanitized_value >= 0.0:
+            self._sweep_low_hz = sanitized_value
+        else:
+            self._sweep_low_hz = 0.0
+
+    @property
+    def sweep_low_hz(self) -> float:
+        """
+        Property wrapper for the default lower sweep frequency.
+
+        :return: Lower sweep frequency in Hz.
+        """
+        return self.get_sweep_low_hz()
+
+    @sweep_low_hz.setter
+    def sweep_low_hz(self, value: float) -> None:
+        """
+        Property wrapper for the default lower sweep frequency.
+
+        :param value: Requested lower frequency in Hz.
+        :return: None.
+        """
+        self.set_sweep_low_hz(value)
+
+    def get_sweep_high_hz(self) -> float:
+        """
+        Return the default upper frequency of automatic line sweeps.
+
+        :return: Upper sweep frequency in Hz.
+        """
+        return self._sweep_high_hz
+
+    def set_sweep_high_hz(self, value: float) -> None:
+        """
+        Set the default upper frequency of automatic line sweeps.
+
+        :param value: Requested upper frequency in Hz; negative values become 0.
+        :return: None.
+        """
+        sanitized_value: float = float(value)
+        if sanitized_value >= 0.0:
+            self._sweep_high_hz = sanitized_value
+        else:
+            self._sweep_high_hz = 0.0
+
+    @property
+    def sweep_high_hz(self) -> float:
+        """
+        Property wrapper for the default upper sweep frequency.
+
+        :return: Upper sweep frequency in Hz.
+        """
+        return self.get_sweep_high_hz()
+
+    @sweep_high_hz.setter
+    def sweep_high_hz(self, value: float) -> None:
+        """
+        Property wrapper for the default upper sweep frequency.
+
+        :param value: Requested upper frequency in Hz.
+        :return: None.
+        """
+        self.set_sweep_high_hz(value)
+
+    def get_sweep_sample_count(self) -> int:
+        """
+        Return the default number of automatic sweep samples.
+
+        :return: Sample count.
+        """
+        return self._sweep_sample_count
+
+    def set_sweep_sample_count(self, value: int) -> None:
+        """
+        Set the default number of automatic sweep samples.
+
+        :param value: Requested count; values below 2 become 2.
+        :return: None.
+        """
+        sanitized_value: int = int(value)
+        if sanitized_value >= 2:
+            self._sweep_sample_count = sanitized_value
+        else:
+            self._sweep_sample_count = 2
+
+    @property
+    def sweep_sample_count(self) -> int:
+        """
+        Property wrapper for the default automatic sweep sample count.
+
+        :return: Sample count.
+        """
+        return self.get_sweep_sample_count()
+
+    @sweep_sample_count.setter
+    def sweep_sample_count(self, value: int) -> None:
+        """
+        Property wrapper for the default automatic sweep sample count.
+
+        :param value: Requested count.
+        :return: None.
+        """
+        self.set_sweep_sample_count(value)
 
     def get_use_delay_fit_window(self) -> bool:
         """

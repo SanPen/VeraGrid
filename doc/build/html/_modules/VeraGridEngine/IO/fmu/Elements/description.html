@@ -1,0 +1,949 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.fmu.Elements.description &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.fmu.Elements.description</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.fmu.Elements.description</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.Elements.inspection</span><span class="w"> </span><span class="kn">import</span> <span class="n">FmuInspectionReceipt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_declared_fmi_version</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">FmiVersion</span><span class="p">,</span> <span class="n">FmuInterfaceMode</span><span class="p">,</span> <span class="n">FmuVariableType</span>
+
+
+<div class="viewcode-block" id="FmiThreeVariableDimension">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.description.FmiThreeVariableDimension">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FmiThreeVariableDimension</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Store one constant or value-reference-controlled FMI 3 dimension.</span>
+
+<span class="sd">    :param constant_size: Positive constant UInt64 size, or ``None``.</span>
+<span class="sd">    :param value_reference: Controlling UInt64 variable reference, or ``None``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;constant_size&quot;</span><span class="p">,</span> <span class="s2">&quot;value_reference&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">constant_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">value_reference</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Validate and store exactly one dimension source.</span>
+
+<span class="sd">        :param constant_size: Positive constant UInt64 size, or ``None``.</span>
+<span class="sd">        :param value_reference: Controlling UInt64 variable reference, or ``None``.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="n">constant_size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">value_reference</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">constant_size</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">constant_size</span> <span class="o">&lt;=</span> <span class="mi">18446744073709551615</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">&quot;FMI 3 constant array dimension must fit positive UInt64&quot;</span>
+                <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">constant_size</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">value_reference</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">value_reference</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">value_reference</span> <span class="o">&lt;=</span> <span class="mi">4294967295</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="s2">&quot;FMI 3 dimension value reference must fit UInt32&quot;</span>
+                    <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">&quot;FMI 3 dimension must own one constant size or value reference&quot;</span>
+                <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">constant_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">constant_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">value_reference</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">value_reference</span></div>
+
+
+
+<div class="viewcode-block" id="FmuVariableDescription">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.description.FmuVariableDescription">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FmuVariableDescription</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Store the metadata for one FMU variable.</span>
+
+<span class="sd">    :param name: FMI variable name.</span>
+<span class="sd">    :param value_reference: FMI value reference.</span>
+<span class="sd">    :param variable_type: FMI primitive element type.</span>
+<span class="sd">    :param causality: FMI causality string.</span>
+<span class="sd">    :param variability: FMI variability string.</span>
+<span class="sd">    :param initial: FMI initial string.</span>
+<span class="sd">    :param start: FMI start value string.</span>
+<span class="sd">    :param derivative_index: FMI 1 or FMI 2 derivative index if available.</span>
+<span class="sd">    :param state_value_reference: FMI 3 state referenced by this derivative.</span>
+<span class="sd">    :param dimensions: Ordered FMI 3 dimensions, or an empty tuple for scalar</span>
+<span class="sd">        and FMI 1/2 variables.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;value_reference&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;variable_type&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;causality&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;variability&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;initial&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;start&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;derivative_index&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;state_value_reference&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dimensions&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">value_reference</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">variable_type</span><span class="p">:</span> <span class="n">FmuVariableType</span><span class="p">,</span>
+        <span class="n">causality</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">variability</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">initial</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">start</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">derivative_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">state_value_reference</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">dimensions</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FmiThreeVariableDimension</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(),</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store the parsed variable metadata.</span>
+
+<span class="sd">        :param name: FMI variable name.</span>
+<span class="sd">        :param value_reference: FMI value reference.</span>
+<span class="sd">        :param variable_type: FMI primitive type.</span>
+<span class="sd">        :param causality: Effective FMI causality.</span>
+<span class="sd">        :param variability: Effective FMI variability.</span>
+<span class="sd">        :param initial: Effective FMI initial condition.</span>
+<span class="sd">        :param start: FMI start value text, when represented by the parser.</span>
+<span class="sd">        :param derivative_index: FMI 1 or FMI 2 derivative index.</span>
+<span class="sd">        :param state_value_reference: FMI 3 state referenced by this derivative.</span>
+<span class="sd">        :param dimensions: Ordered constant or referenced FMI 3 dimensions.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">value_reference</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">value_reference</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">variable_type</span><span class="p">:</span> <span class="n">FmuVariableType</span> <span class="o">=</span> <span class="n">variable_type</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">causality</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">causality</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">variability</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">variability</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">initial</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">initial</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">start</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">derivative_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">derivative_index</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state_value_reference</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">state_value_reference</span>
+        <span class="n">dimension</span><span class="p">:</span> <span class="n">FmiThreeVariableDimension</span>
+        <span class="k">for</span> <span class="n">dimension</span> <span class="ow">in</span> <span class="n">dimensions</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dimension</span><span class="p">,</span> <span class="n">FmiThreeVariableDimension</span><span class="p">):</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMI 3 variable dimension owner is invalid&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dimensions</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FmiThreeVariableDimension</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">dimensions</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="FmiOneCoSimulationCapabilities">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.description.FmiOneCoSimulationCapabilities">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FmiOneCoSimulationCapabilities</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Store FMI 1 Co-Simulation identity and capability values.</span>
+
+<span class="sd">    :param needs_execution_tool: Whether the declaration requires its original tool.</span>
+<span class="sd">    :param can_handle_variable_communication_step_size: Whether step sizes may differ.</span>
+<span class="sd">    :param can_handle_events: Whether the slave can handle events internally.</span>
+<span class="sd">    :param can_reject_steps: Whether ``fmiDoStep`` may reject a step.</span>
+<span class="sd">    :param can_interpolate_inputs: Whether input derivatives can be used.</span>
+<span class="sd">    :param max_output_derivative_order: Maximum output derivative order.</span>
+<span class="sd">    :param can_run_asynchronuously: Whether execution may complete asynchronously.</span>
+<span class="sd">    :param can_signal_events: Whether the slave can signal events.</span>
+<span class="sd">    :param can_be_instantiated_only_once_per_process: Process-local instance limit.</span>
+<span class="sd">    :param can_not_use_memory_management_functions: Callback allocator restriction.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;needs_execution_tool&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;can_handle_variable_communication_step_size&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;can_handle_events&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;can_reject_steps&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;can_interpolate_inputs&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;max_output_derivative_order&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;can_run_asynchronuously&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;can_signal_events&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;can_be_instantiated_only_once_per_process&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;can_not_use_memory_management_functions&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">needs_execution_tool</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">can_handle_variable_communication_step_size</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">can_handle_events</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">can_reject_steps</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">can_interpolate_inputs</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">max_output_derivative_order</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">can_run_asynchronuously</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">can_signal_events</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">can_be_instantiated_only_once_per_process</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">can_not_use_memory_management_functions</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store the validated FMI 1 capability declaration.</span>
+
+<span class="sd">        :param needs_execution_tool: Whether an external tool is required.</span>
+<span class="sd">        :param can_handle_variable_communication_step_size: Variable-step support.</span>
+<span class="sd">        :param can_handle_events: Internal event-handling support.</span>
+<span class="sd">        :param can_reject_steps: Step-rejection support.</span>
+<span class="sd">        :param can_interpolate_inputs: Input-interpolation support.</span>
+<span class="sd">        :param max_output_derivative_order: Maximum output derivative order.</span>
+<span class="sd">        :param can_run_asynchronuously: Asynchronous-execution support.</span>
+<span class="sd">        :param can_signal_events: Event-signalling support.</span>
+<span class="sd">        :param can_be_instantiated_only_once_per_process: Single-instance limit.</span>
+<span class="sd">        :param can_not_use_memory_management_functions: Callback allocator restriction.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">max_output_derivative_order</span> <span class="o">&lt;=</span> <span class="mi">4294967295</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMI 1 maximum output derivative order must fit UInt32&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">needs_execution_tool</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">needs_execution_tool</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">can_handle_variable_communication_step_size</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">can_handle_variable_communication_step_size</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">can_handle_events</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">can_handle_events</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">can_reject_steps</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">can_reject_steps</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">can_interpolate_inputs</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">can_interpolate_inputs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_output_derivative_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">max_output_derivative_order</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">can_run_asynchronuously</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">can_run_asynchronuously</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">can_signal_events</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">can_signal_events</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">can_be_instantiated_only_once_per_process</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">can_be_instantiated_only_once_per_process</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">can_not_use_memory_management_functions</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">can_not_use_memory_management_functions</span>
+        <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="FmiThreeCoSimulationCapabilities">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.description.FmiThreeCoSimulationCapabilities">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FmiThreeCoSimulationCapabilities</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Store FMI 3 Co-Simulation capabilities that control host lifecycle.</span>
+
+<span class="sd">    :param needs_execution_tool: Whether an external execution tool is required.</span>
+<span class="sd">    :param can_be_instantiated_only_once_per_process: Whether one process may</span>
+<span class="sd">        instantiate the FMU only once.</span>
+<span class="sd">    :param can_get_and_set_fmu_state: Whether native state checkpoints are</span>
+<span class="sd">        supported.</span>
+<span class="sd">    :param can_serialize_fmu_state: Whether native state checkpoints can be</span>
+<span class="sd">        serialized.</span>
+<span class="sd">    :param can_handle_variable_communication_step_size: Whether communication</span>
+<span class="sd">        step sizes may vary between calls.</span>
+<span class="sd">    :param provides_intermediate_update: Whether Intermediate Update is provided.</span>
+<span class="sd">    :param might_return_early_from_do_step: Whether ``doStep`` may return early.</span>
+<span class="sd">    :param can_return_early_after_intermediate_update: Whether an intermediate</span>
+<span class="sd">        callback may request an early return.</span>
+<span class="sd">    :param has_event_mode: Whether Co-Simulation Event Mode is available.</span>
+<span class="sd">    :param fixed_internal_step_size: Optional declared fixed internal step size.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;needs_execution_tool&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;can_be_instantiated_only_once_per_process&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;can_get_and_set_fmu_state&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;can_serialize_fmu_state&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;can_handle_variable_communication_step_size&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;provides_intermediate_update&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;might_return_early_from_do_step&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;can_return_early_after_intermediate_update&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;has_event_mode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fixed_internal_step_size&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">needs_execution_tool</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">can_be_instantiated_only_once_per_process</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">can_get_and_set_fmu_state</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">can_serialize_fmu_state</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">can_handle_variable_communication_step_size</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">provides_intermediate_update</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">might_return_early_from_do_step</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">can_return_early_after_intermediate_update</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">has_event_mode</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">fixed_internal_step_size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store the validated lifecycle-relevant capability values.</span>
+
+<span class="sd">        :param needs_execution_tool: Whether an external execution tool is required.</span>
+<span class="sd">        :param can_be_instantiated_only_once_per_process: Whether one process may</span>
+<span class="sd">            instantiate the FMU only once.</span>
+<span class="sd">        :param can_get_and_set_fmu_state: Whether Get/Set/FreeFMUState is</span>
+<span class="sd">            available.</span>
+<span class="sd">        :param can_serialize_fmu_state: Whether FMI state byte serialization is</span>
+<span class="sd">            available.</span>
+<span class="sd">        :param can_handle_variable_communication_step_size: Whether communication</span>
+<span class="sd">            step sizes may vary between calls.</span>
+<span class="sd">        :param provides_intermediate_update: Whether Intermediate Update is provided.</span>
+<span class="sd">        :param might_return_early_from_do_step: Whether ``doStep`` may return early.</span>
+<span class="sd">        :param can_return_early_after_intermediate_update: Whether an intermediate</span>
+<span class="sd">            callback may request an early return.</span>
+<span class="sd">        :param has_event_mode: Whether Co-Simulation Event Mode is available.</span>
+<span class="sd">        :param fixed_internal_step_size: Optional fixed internal step size.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">needs_execution_tool</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">needs_execution_tool</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">can_be_instantiated_only_once_per_process</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">can_be_instantiated_only_once_per_process</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">can_get_and_set_fmu_state</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">can_get_and_set_fmu_state</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">can_serialize_fmu_state</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">can_serialize_fmu_state</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">can_handle_variable_communication_step_size</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">can_handle_variable_communication_step_size</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">provides_intermediate_update</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">provides_intermediate_update</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">might_return_early_from_do_step</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">might_return_early_from_do_step</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">can_return_early_after_intermediate_update</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">can_return_early_after_intermediate_update</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">has_event_mode</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">has_event_mode</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fixed_internal_step_size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">fixed_internal_step_size</span></div>
+
+
+
+<div class="viewcode-block" id="FmiThreeModelExchangeCapabilities">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.description.FmiThreeModelExchangeCapabilities">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FmiThreeModelExchangeCapabilities</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Store FMI 3 Model Exchange capabilities that control host lifecycle.</span>
+
+<span class="sd">    :param needs_execution_tool: Whether an external execution tool is required.</span>
+<span class="sd">    :param can_be_instantiated_only_once_per_process: Whether one process may</span>
+<span class="sd">        instantiate the FMU only once.</span>
+<span class="sd">    :param can_get_and_set_fmu_state: Whether native state checkpoints are</span>
+<span class="sd">        supported.</span>
+<span class="sd">    :param can_serialize_fmu_state: Whether native state checkpoints can be</span>
+<span class="sd">        serialized.</span>
+<span class="sd">    :param needs_completed_integrator_step: Whether the importer must call</span>
+<span class="sd">        ``completedIntegratorStep`` after successful integrator steps.</span>
+<span class="sd">    :param provides_evaluate_discrete_states: Whether the FMU provides the</span>
+<span class="sd">        optional discrete-state evaluation function.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;needs_execution_tool&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;can_be_instantiated_only_once_per_process&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;can_get_and_set_fmu_state&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;can_serialize_fmu_state&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;needs_completed_integrator_step&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;provides_evaluate_discrete_states&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">needs_execution_tool</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">can_be_instantiated_only_once_per_process</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">can_get_and_set_fmu_state</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">can_serialize_fmu_state</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">needs_completed_integrator_step</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">provides_evaluate_discrete_states</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store the validated lifecycle-relevant capability values.</span>
+
+<span class="sd">        :param needs_execution_tool: Whether an external execution tool is required.</span>
+<span class="sd">        :param can_be_instantiated_only_once_per_process: Whether one process may</span>
+<span class="sd">            instantiate the FMU only once.</span>
+<span class="sd">        :param can_get_and_set_fmu_state: Whether Get/Set/FreeFMUState is</span>
+<span class="sd">            available.</span>
+<span class="sd">        :param can_serialize_fmu_state: Whether FMI state byte serialization is</span>
+<span class="sd">            available.</span>
+<span class="sd">        :param needs_completed_integrator_step: Whether completed integrator-step</span>
+<span class="sd">            notification is required.</span>
+<span class="sd">        :param provides_evaluate_discrete_states: Whether direct discrete-state</span>
+<span class="sd">            evaluation is available.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">needs_execution_tool</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">needs_execution_tool</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">can_be_instantiated_only_once_per_process</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">can_be_instantiated_only_once_per_process</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">can_get_and_set_fmu_state</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">can_get_and_set_fmu_state</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">can_serialize_fmu_state</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">can_serialize_fmu_state</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">needs_completed_integrator_step</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">needs_completed_integrator_step</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">provides_evaluate_discrete_states</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">provides_evaluate_discrete_states</span></div>
+
+
+
+<div class="viewcode-block" id="FmuModelDescription">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.description.FmuModelDescription">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FmuModelDescription</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Store validated model-description metadata extracted from an FMU.</span>
+
+<span class="sd">    :param path: Absolute FMU path.</span>
+<span class="sd">    :param fmi_version: FMI version string.</span>
+<span class="sd">    :param model_name: Model name declared in the FMU.</span>
+<span class="sd">    :param guid: FMI 1 or FMI 2 GUID; FMI 3 does not declare this attribute.</span>
+<span class="sd">    :param variable_naming_convention: FMI naming convention.</span>
+<span class="sd">    :param number_of_continuous_states: Validated continuous-state cardinality.</span>
+<span class="sd">    :param number_of_event_indicators: Number of declared event indicators.</span>
+<span class="sd">    :param interface_modes: Interfaces declared by the FMU.</span>
+<span class="sd">    :param model_identifiers: Mapping from declared interface to model identifier.</span>
+<span class="sd">    :param platforms: Available binary platforms.</span>
+<span class="sd">    :param variables: Ordered variables.</span>
+<span class="sd">    :param fmi_version_family: Canonical FMI version family.</span>
+<span class="sd">    :param inspection_receipt: Receipt identifying the inspected source bytes.</span>
+<span class="sd">    :param instantiation_token: Required FMI 3 model-instantiation identity.</span>
+<span class="sd">    :param fmi_one_co_simulation_capabilities: FMI 1 Co-Simulation identity and</span>
+<span class="sd">        capabilities when that interface is declared.</span>
+<span class="sd">    :param fmi_three_co_simulation_capabilities: Lifecycle-relevant FMI 3</span>
+<span class="sd">        Co-Simulation capabilities when that interface is declared.</span>
+<span class="sd">    :param fmi_three_model_exchange_capabilities: Lifecycle-relevant FMI 3</span>
+<span class="sd">        Model Exchange capabilities when that interface is declared.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;path&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fmi_version&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fmi_version_family&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;inspection_receipt&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;model_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;guid&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;variable_naming_convention&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;number_of_continuous_states&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;number_of_event_indicators&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;interface_modes&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;model_identifiers&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;platforms&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;variables&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;instantiation_token&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fmi_one_co_simulation_capabilities&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fmi_three_co_simulation_capabilities&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fmi_three_model_exchange_capabilities&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+        <span class="n">fmi_version</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">guid</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">variable_naming_convention</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">number_of_event_indicators</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">interface_modes</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FmuInterfaceMode</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">model_identifiers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">FmuInterfaceMode</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
+        <span class="n">platforms</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">variables</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FmuVariableDescription</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">fmi_version_family</span><span class="p">:</span> <span class="n">FmiVersion</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">inspection_receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">instantiation_token</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">number_of_continuous_states</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">fmi_one_co_simulation_capabilities</span><span class="p">:</span> <span class="n">FmiOneCoSimulationCapabilities</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">fmi_three_co_simulation_capabilities</span><span class="p">:</span> <span class="n">FmiThreeCoSimulationCapabilities</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">fmi_three_model_exchange_capabilities</span><span class="p">:</span> <span class="n">FmiThreeModelExchangeCapabilities</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store validated model-description metadata.</span>
+
+<span class="sd">        :param path: Absolute FMU path.</span>
+<span class="sd">        :param fmi_version: Exact FMI version declared by the source.</span>
+<span class="sd">        :param model_name: Model name declared by the FMU.</span>
+<span class="sd">        :param guid: FMI 1 or FMI 2 GUID.</span>
+<span class="sd">        :param variable_naming_convention: FMI variable naming convention.</span>
+<span class="sd">        :param number_of_continuous_states: Explicit state cardinality, or</span>
+<span class="sd">            ``None`` to derive it from derivative metadata for FMI 2/3.</span>
+<span class="sd">        :param number_of_event_indicators: Number of declared event indicators.</span>
+<span class="sd">        :param interface_modes: Interfaces declared by the FMU.</span>
+<span class="sd">        :param model_identifiers: Model identifier for each declared interface.</span>
+<span class="sd">        :param platforms: Binary platforms discovered during archive inspection.</span>
+<span class="sd">        :param variables: Ordered variables.</span>
+<span class="sd">        :param fmi_version_family: Canonical FMI version family.</span>
+<span class="sd">        :param inspection_receipt: Content-bound archive inspection receipt.</span>
+<span class="sd">        :param instantiation_token: FMI 3 instantiation token.</span>
+<span class="sd">        :param fmi_one_co_simulation_capabilities: FMI 1 Co-Simulation</span>
+<span class="sd">            capabilities, or ``None`` for FMI 1 ME and other families.</span>
+<span class="sd">        :param fmi_three_co_simulation_capabilities: FMI 3 Co-Simulation</span>
+<span class="sd">            capabilities, or ``None`` when that interface is not declared.</span>
+<span class="sd">        :param fmi_three_model_exchange_capabilities: FMI 3 Model Exchange</span>
+<span class="sd">            capabilities, or ``None`` when that interface is not declared.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        :raises ValueError: If version, receipt, GUID, or instantiation-token</span>
+<span class="sd">            metadata conflicts with the declared FMI family.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fmi_version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">fmi_version</span>
+        <span class="n">declared_family</span><span class="p">:</span> <span class="n">FmiVersion</span> <span class="o">=</span> <span class="n">parse_declared_fmi_version</span><span class="p">(</span><span class="n">fmi_version</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">fmi_version_family</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fmi_version_family</span><span class="p">:</span> <span class="n">FmiVersion</span> <span class="o">=</span> <span class="n">declared_family</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">declared_family</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">=</span> <span class="n">fmi_version_family</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">&quot;The FMI version family conflicts with the source declaration&quot;</span>
+                <span class="p">)</span>
+        <span class="k">if</span> <span class="n">inspection_receipt</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">inspection_receipt</span><span class="o">.</span><span class="n">path</span> <span class="o">==</span> <span class="n">path</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">inspection_receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">inspection_receipt</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;The FMI inspection receipt belongs to a different source path&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">model_name</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_3_0</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">guid</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">guid</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMI 3 metadata cannot declare an FMI 1 or FMI 2 GUID&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">guid</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">guid</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">guid</span> <span class="o">=</span> <span class="n">guid</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMI 1 and FMI 2 metadata require a GUID&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">variable_naming_convention</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">variable_naming_convention</span>
+        <span class="k">if</span> <span class="n">number_of_continuous_states</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">derived_state_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">declared_variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span>
+            <span class="k">for</span> <span class="n">declared_variable</span> <span class="ow">in</span> <span class="n">variables</span><span class="p">:</span>
+                <span class="k">if</span> <span class="p">(</span>
+                    <span class="n">declared_variable</span><span class="o">.</span><span class="n">derivative_index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                    <span class="ow">or</span> <span class="n">declared_variable</span><span class="o">.</span><span class="n">state_value_reference</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="p">):</span>
+                    <span class="n">derived_state_count</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">number_of_continuous_states</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">derived_state_count</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">number_of_continuous_states</span> <span class="o">&lt;=</span> <span class="mi">4294967295</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">number_of_continuous_states</span> <span class="o">=</span> <span class="n">number_of_continuous_states</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMI continuous-state count must fit UInt32&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">number_of_event_indicators</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">number_of_event_indicators</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">interface_modes</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FmuInterfaceMode</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">interface_modes</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_identifiers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">FmuInterfaceMode</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">model_identifiers</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">platforms</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">platforms</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FmuVariableDescription</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">variables</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_3_0</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span>
+            <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">dimensions</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="s2">&quot;FMI 1 and FMI 2 variables cannot declare FMI 3 array dimensions&quot;</span>
+                    <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fmi_three_co_simulation_capabilities</span><span class="p">:</span> <span class="p">(</span>
+            <span class="n">FmiThreeCoSimulationCapabilities</span> <span class="o">|</span> <span class="kc">None</span>
+        <span class="p">)</span> <span class="o">=</span> <span class="n">fmi_three_co_simulation_capabilities</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fmi_three_model_exchange_capabilities</span><span class="p">:</span> <span class="p">(</span>
+            <span class="n">FmiThreeModelExchangeCapabilities</span> <span class="o">|</span> <span class="kc">None</span>
+        <span class="p">)</span> <span class="o">=</span> <span class="n">fmi_three_model_exchange_capabilities</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fmi_one_co_simulation_capabilities</span><span class="p">:</span> <span class="p">(</span>
+            <span class="n">FmiOneCoSimulationCapabilities</span> <span class="o">|</span> <span class="kc">None</span>
+        <span class="p">)</span> <span class="o">=</span> <span class="n">fmi_one_co_simulation_capabilities</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_1_0</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">interface_modes</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fmi_one_co_simulation_capabilities</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="s2">&quot;FMI 1 Co-Simulation metadata requires its capability declaration&quot;</span>
+                    <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fmi_one_co_simulation_capabilities</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="s2">&quot;FMI 1 Co-Simulation capabilities require that interface&quot;</span>
+                    <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fmi_one_co_simulation_capabilities</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">&quot;Only FMI 1 may declare FMI 1 Co-Simulation capabilities&quot;</span>
+                <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_3_0</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">instantiation_token</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">instantiation_token</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">instantiation_token</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">instantiation_token</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMI 3 metadata requires an instantiation token&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">interface_modes</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fmi_three_co_simulation_capabilities</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="s2">&quot;FMI 3 Co-Simulation metadata requires its capability declaration&quot;</span>
+                    <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fmi_three_co_simulation_capabilities</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="s2">&quot;FMI 3 Co-Simulation capabilities require that interface&quot;</span>
+                    <span class="p">)</span>
+            <span class="k">if</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">interface_modes</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fmi_three_model_exchange_capabilities</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="s2">&quot;FMI 3 Model Exchange metadata requires its capability declaration&quot;</span>
+                    <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fmi_three_model_exchange_capabilities</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="s2">&quot;FMI 3 Model Exchange capabilities require that interface&quot;</span>
+                    <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">instantiation_token</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">instantiation_token</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMI 1 and FMI 2 metadata cannot declare an instantiation token&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">fmi_three_co_simulation_capabilities</span> <span class="ow">is</span> <span class="kc">None</span>
+                <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">fmi_three_model_exchange_capabilities</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="p">):</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">&quot;FMI 1 and FMI 2 metadata cannot declare FMI 3 capabilities&quot;</span>
+                <span class="p">)</span>
+
+<div class="viewcode-block" id="FmuModelDescription.get_model_identifier">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.description.FmuModelDescription.get_model_identifier">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_model_identifier</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="n">FmuInterfaceMode</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the FMI `modelIdentifier` for the requested mode.</span>
+
+<span class="sd">        :param mode: Requested FMI execution mode.</span>
+<span class="sd">        :return: The FMI model identifier.</span>
+<span class="sd">        :raises RuntimeError: If the FMU does not declare the requested interface.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">model_identifier</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_identifiers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">model_identifier</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;The FMU does not support mode </span><span class="si">{</span><span class="n">mode</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">model_identifier</span></div>
+
+
+<div class="viewcode-block" id="FmuModelDescription.get_supports_co_simulation">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.description.FmuModelDescription.get_supports_co_simulation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_supports_co_simulation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether the FMU declares the Co-Simulation interface.</span>
+
+<span class="sd">        :return: `True` when Co-Simulation is declared.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">interface_modes</span></div>
+
+
+<div class="viewcode-block" id="FmuModelDescription.get_supports_model_exchange">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.description.FmuModelDescription.get_supports_model_exchange">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_supports_model_exchange</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether the FMU declares the Model Exchange interface.</span>
+
+<span class="sd">        :return: `True` when Model Exchange is declared.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">interface_modes</span></div>
+
+
+<div class="viewcode-block" id="FmuModelDescription.get_variable_names">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.description.FmuModelDescription.get_variable_names">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_variable_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the ordered variable names.</span>
+
+<span class="sd">        :return: Tuple with the FMU variable names.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">variable_names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span>
+        <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
+            <span class="n">variable_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">variable_names</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuModelDescription.get_variable">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.description.FmuModelDescription.get_variable">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_variable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmuVariableDescription</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the variable metadata for the requested name.</span>
+
+<span class="sd">        :param name: Requested FMU variable name.</span>
+<span class="sd">        :return: Matching variable metadata.</span>
+<span class="sd">        :raises KeyError: If no declared variable has the requested name.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">matching_variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">declared_variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span>
+        <span class="k">for</span> <span class="n">declared_variable</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">declared_variable</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">name</span><span class="p">:</span>
+                <span class="n">matching_variable</span> <span class="o">=</span> <span class="n">declared_variable</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+        <span class="k">if</span> <span class="n">matching_variable</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">matching_variable</span></div>
+
+
+<div class="viewcode-block" id="FmuModelDescription.get_state_variables">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.description.FmuModelDescription.get_state_variables">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_state_variables</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FmuVariableDescription</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the FMI variables representing continuous states.</span>
+
+<span class="sd">        :return: Tuple with the continuous-state variables.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">state_variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">FmuVariableDescription</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_3_0</span><span class="p">:</span>
+            <span class="n">variables_by_value_reference</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">FmuVariableDescription</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+            <span class="n">declared_variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span>
+            <span class="k">for</span> <span class="n">declared_variable</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
+                <span class="n">variables_by_value_reference</span><span class="p">[</span><span class="n">declared_variable</span><span class="o">.</span><span class="n">value_reference</span><span class="p">]</span> <span class="o">=</span> <span class="n">declared_variable</span>
+
+            <span class="n">derivative_variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span>
+            <span class="k">for</span> <span class="n">derivative_variable</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
+                <span class="n">state_value_reference</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">derivative_variable</span><span class="o">.</span><span class="n">state_value_reference</span>
+                <span class="k">if</span> <span class="n">state_value_reference</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">state_variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span> <span class="o">=</span> <span class="n">variables_by_value_reference</span><span class="p">[</span>
+                        <span class="n">state_value_reference</span>
+                    <span class="p">]</span>
+                    <span class="n">state_variables</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">state_variable</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span>
+            <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">causality</span> <span class="o">==</span> <span class="s2">&quot;output&quot;</span> <span class="ow">and</span> <span class="n">variable</span><span class="o">.</span><span class="n">variability</span> <span class="o">==</span> <span class="s2">&quot;continuous&quot;</span><span class="p">:</span>
+                    <span class="n">state_variables</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">variable</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">state_variables</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuModelDescription.get_derivative_variables">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.description.FmuModelDescription.get_derivative_variables">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_derivative_variables</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FmuVariableDescription</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the FMI variables representing continuous derivatives.</span>
+
+<span class="sd">        :return: Tuple with the derivative variables.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">derivative_variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">FmuVariableDescription</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span>
+        <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_3_0</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">state_value_reference</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">derivative_variables</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">variable</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">derivative_index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">derivative_variables</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">variable</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">derivative_variables</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuModelDescription.select_declared_interface">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.description.FmuModelDescription.select_declared_interface">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">select_declared_interface</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">preferred_interface</span><span class="p">:</span> <span class="n">FmuInterfaceMode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmuInterfaceMode</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Select one interface declared by the FMU.</span>
+
+<span class="sd">        This method only resolves model-description metadata. Runtime consumers</span>
+<span class="sd">        must use ``FmuImportConfig.resolve_execution_mode`` before staging or</span>
+<span class="sd">        allocating simulation state.</span>
+
+<span class="sd">        :param preferred_interface: Preferred FMI interface, when specified.</span>
+<span class="sd">        :return: Declared interface selected from the metadata.</span>
+<span class="sd">        :raises RuntimeError: If the preferred interface is absent or no supported</span>
+<span class="sd">            interface is declared.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="n">preferred_interface</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">preferred_interface</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">interface_modes</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">preferred_interface</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;The FMU does not declare preferred interface </span><span class="si">{</span><span class="n">preferred_interface</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">interface_modes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">interface_modes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">interface_modes</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">interface_modes</span><span class="p">:</span>
+                        <span class="k">return</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;The FMU does not declare Co-Simulation or Model Exchange&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuModelDescription.resolve_mode">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.description.FmuModelDescription.resolve_mode">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">resolve_mode</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">preferred_mode</span><span class="p">:</span> <span class="n">FmuInterfaceMode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmuInterfaceMode</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Select a declared interface through the deprecated method name.</span>
+
+<span class="sd">        This compatibility method does not approve runtime execution. New code</span>
+<span class="sd">        must call ``select_declared_interface`` for metadata selection or</span>
+<span class="sd">        ``FmuImportConfig.resolve_execution_mode`` at an execution boundary.</span>
+
+<span class="sd">        :param preferred_mode: Preferred FMI interface, when specified.</span>
+<span class="sd">        :return: Declared interface selected from the metadata.</span>
+<span class="sd">        :raises RuntimeError: If the preferred interface is absent or no supported</span>
+<span class="sd">            interface is declared.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+            <span class="s2">&quot;FmuModelDescription.resolve_mode() is deprecated; use &quot;</span>
+            <span class="s2">&quot;select_declared_interface()&quot;</span><span class="p">,</span>
+            <span class="ne">DeprecationWarning</span><span class="p">,</span>
+            <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">select_declared_interface</span><span class="p">(</span><span class="n">preferred_mode</span><span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

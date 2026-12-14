@@ -9,7 +9,7 @@ from VeraGridEngine.enumerations import SimulationTypes, ReliabilityMode
 from VeraGridEngine.basic_structures import Vec, BoolVec, Mat
 from VeraGridEngine.Simulations.PowerFlow.power_flow_worker import PowerFlowOptions
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
-from VeraGridEngine.Simulations.driver_template import DriverTemplate
+from VeraGridEngine.Simulations.driver_template import SimulationDriverTemplate
 from VeraGridEngine.Simulations.OPF.simple_dispatch_ts import GreedyDispatchInputs
 from VeraGridEngine.Simulations.Reliability.reliability import (reliability_simulation, generate_states_matrix,
                                                                 find_time_blocks)
@@ -72,14 +72,14 @@ def count_device_incidences(active_states: Mat) -> int:
 
 
 
-class ReliabilityStudyDriver(DriverTemplate):
+class ReliabilityStudyDriver(SimulationDriverTemplate):
     __slots__ = (
         "pf_options",
         "reliability_mode",
         "n_sim",
+        "scn_idx",
         "time_indices",
         "greedy_dispatch_inputs",
-        "__cancel__",
     )
 
     name = 'Reliability analysis'
@@ -88,6 +88,7 @@ class ReliabilityStudyDriver(DriverTemplate):
     def __init__(self,
                  grid: MultiCircuit,
                  pf_options: PowerFlowOptions,
+                 scn_idx: int,
                  reliability_mode: ReliabilityMode = ReliabilityMode.GenerationAdequacy,
                  time_indices=None,
                  n_sim: int = 1000000):
@@ -98,8 +99,9 @@ class ReliabilityStudyDriver(DriverTemplate):
         :param reliability_mode: ReliabilityMode
         :param time_indices:
         :param n_sim: Number of Monte-Carlo simulations
+        :param scn_idx: Stochastic scenario column to simulate.
         """
-        DriverTemplate.__init__(self, grid=grid)
+        SimulationDriverTemplate.__init__(self, grid=grid)
 
         # voltage stability options
         self.pf_options = pf_options
@@ -107,6 +109,7 @@ class ReliabilityStudyDriver(DriverTemplate):
         self.reliability_mode = reliability_mode
 
         self.n_sim = n_sim
+        self.scn_idx = scn_idx
 
         if time_indices is None:
             self.time_indices = self.grid.get_all_time_indices()
@@ -117,7 +120,8 @@ class ReliabilityStudyDriver(DriverTemplate):
 
         self.greedy_dispatch_inputs = GreedyDispatchInputs(grid=self.grid,
                                                            time_indices=self.time_indices,
-                                                           logger=self.logger)
+                                                           logger=self.logger,
+                                                           scn_idx=self.scn_idx)
 
         self.__cancel__ = False
 
@@ -209,7 +213,7 @@ class ReliabilityStudyDriver(DriverTemplate):
 
         horizon = self.grid.get_time_number()
 
-        nc = compile_numerical_circuit_at(self.grid)
+        nc = compile_numerical_circuit_at(self.grid, scn_idx=self.scn_idx)
 
         nc2 = nc.copy()
 
@@ -341,7 +345,7 @@ class ReliabilityStudyDriver(DriverTemplate):
                         LOLF_arr[sim_idx] += 1
             self.report_progress2(current=sim_idx, total=self.n_sim)
 
-        # TODO: Check if the +1 is correct we should divide at the end by N-1
+        # Running sample counts 1..n_sim for the cumulative Monte Carlo mean.
         sim_array = np.arange(self.n_sim) + 1
         self.results.LOLE_evolution = np.cumsum(LOLE_arr) / sim_array
         self.results.ENS_evolution = np.cumsum(ENS_arr) / sim_array

@@ -284,9 +284,9 @@ def get_issues_tree_view_model(issues: List[SyncIssue]):
                 check.isCheckable()
 
                 if issue_item.__accept__:
-                    check.setCheckState(Qt.Checked)
+                    check.setCheckState(Qt.CheckState.Checked)
                 else:
-                    check.setCheckState(Qt.Unchecked)
+                    check.setCheckState(Qt.CheckState.Unchecked)
 
                 items.append(check)
 

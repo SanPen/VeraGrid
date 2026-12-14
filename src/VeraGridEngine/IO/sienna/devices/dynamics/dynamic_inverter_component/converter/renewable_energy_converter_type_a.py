@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.min_max import SiennaMinMax
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
 
 class SiennaRenewableEnergyConverterTypeA(SiennaSchemaModel):
     """Expose every declared RenewableEnergyConverterTypeA property through fixed slots."""
@@ -50,7 +52,6 @@ def parse_sienna_renewable_energy_converter_type_a(data: dict[str, Any]) -> Sien
     :return: Typed RenewableEnergyConverterTypeA object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
     return SiennaRenewableEnergyConverterTypeA(T_g=get_required_value(data, 'T_g', 'RenewableEnergyConverterTypeA'), Rrpwr=get_required_value(data, 'Rrpwr', 'RenewableEnergyConverterTypeA'), Brkpt=get_required_value(data, 'Brkpt', 'RenewableEnergyConverterTypeA'), Zerox=get_required_value(data, 'Zerox', 'RenewableEnergyConverterTypeA'), Lvpl1=get_required_value(data, 'Lvpl1', 'RenewableEnergyConverterTypeA'), Vo_lim=get_required_value(data, 'Vo_lim', 'RenewableEnergyConverterTypeA'), Lv_pnts=parse_sienna_min_max(get_required_value(data, 'Lv_pnts', 'RenewableEnergyConverterTypeA')), Io_lim=get_required_value(data, 'Io_lim', 'RenewableEnergyConverterTypeA'), T_fltr=get_required_value(data, 'T_fltr', 'RenewableEnergyConverterTypeA'), K_hv=get_required_value(data, 'K_hv', 'RenewableEnergyConverterTypeA'), Iqr_lims=parse_sienna_min_max(get_required_value(data, 'Iqr_lims', 'RenewableEnergyConverterTypeA')), Accel=get_required_value(data, 'Accel', 'RenewableEnergyConverterTypeA'), Lvpl_sw=get_required_value(data, 'Lvpl_sw', 'RenewableEnergyConverterTypeA'), Q_ref=data.get('Q_ref', None), R_source=data.get('R_source', None), X_source=data.get('X_source', None))
 
 def sienna_renewable_energy_converter_type_a_to_json(value: SiennaRenewableEnergyConverterTypeA) -> dict[str, Any]:
@@ -59,5 +60,4 @@ def sienna_renewable_energy_converter_type_a_to_json(value: SiennaRenewableEnerg
     :param value: Typed RenewableEnergyConverterTypeA object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
     return {'T_g': value.T_g, 'Rrpwr': value.Rrpwr, 'Brkpt': value.Brkpt, 'Zerox': value.Zerox, 'Lvpl1': value.Lvpl1, 'Vo_lim': value.Vo_lim, 'Lv_pnts': sienna_min_max_to_json(value.Lv_pnts), 'Io_lim': value.Io_lim, 'T_fltr': value.T_fltr, 'K_hv': value.K_hv, 'Iqr_lims': sienna_min_max_to_json(value.Iqr_lims), 'Accel': value.Accel, 'Lvpl_sw': value.Lvpl_sw, 'Q_ref': value.Q_ref, 'R_source': value.R_source, 'X_source': value.X_source}

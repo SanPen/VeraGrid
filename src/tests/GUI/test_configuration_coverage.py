@@ -9,16 +9,37 @@ from typing import Any, Dict
 
 from PySide6 import QtWidgets
 
+from VeraGrid.Gui.DataBase.database_tab import DataBaseTabWidget
+from VeraGrid.Gui.Diagrams.diagrams_tab import DiagramsTabWidget
 from VeraGrid.Gui.Main.MainWindow import Ui_mainWindow
-from VeraGrid.Gui.Main.SubClasses.Settings.configuration import (
+from VeraGridEngine.Devices.multi_circuit import MultiCircuit
+from VeraGridEngine.Devices.multiverse import MultiVerse
+from VeraGrid.Gui.scenario_tree_model import ScenarioTreeModel
+from VeraGrid.Gui.DynamicModelEditor.Workspace.dynamic_editor_workspace_session import DynamicEditorWorkspaceSession
+from VeraGrid.Gui.Settings.configuration import (
     ConfigurationMain, config_data_to_struct, gui_struct_to_data,
 )
+from VeraGrid.Gui.Results.results_tab import ResultsTabWidget
+from VeraGrid.Gui.Server.server_window import ServerWindow
+from VeraGrid.Gui.Settings.settings_window import SettingsWindow
 
 
-class ConfigurationTestWindow(ConfigurationMain):
+class ConfigurationTestWindow(QtWidgets.QMainWindow):
     """Use the real generated controls without loading user files or starting services."""
 
-    __slots__ = ()
+    __slots__ = (
+        "ui",
+        "circuit",
+        "multiverse",
+        "scenario_tree_model",
+        "dynamic_editor_workspace_session",
+        "diagrams_tab",
+        "database_tab",
+        "results_tab",
+        "settings_window",
+        "server_window",
+        "configuration_main",
+    )
 
     def __init__(self) -> None:
         """Build the GUI controls required by the production configuration method.
@@ -28,6 +49,24 @@ class ConfigurationTestWindow(ConfigurationMain):
         QtWidgets.QMainWindow.__init__(self)
         self.ui: Ui_mainWindow = Ui_mainWindow()
         self.ui.setupUi(self)
+        self.multiverse: MultiVerse = MultiVerse(current_model=MultiCircuit())
+        self.circuit: MultiCircuit = self.multiverse.current_model
+        self.scenario_tree_model: ScenarioTreeModel = ScenarioTreeModel(multiverse=self.multiverse)
+        self.dynamic_editor_workspace_session: DynamicEditorWorkspaceSession = DynamicEditorWorkspaceSession()
+        self.database_tab: DataBaseTabWidget = DataBaseTabWidget(main_gui=self, parent=self)
+        self.diagrams_tab: DiagramsTabWidget = DiagramsTabWidget(main_gui=self, parent=self)
+        self.results_tab: ResultsTabWidget = ResultsTabWidget(main_gui=self, parent=self)
+        self.settings_window: SettingsWindow = SettingsWindow(main_gui=self, parent=self)
+        self.server_window: ServerWindow = ServerWindow(main_gui=self, parent=self)
+        self.configuration_main: ConfigurationMain = ConfigurationMain(main=self)
+
+    def get_config_structure(self) -> Dict[str, Dict[str, Any]]:
+        """
+        Delegate to the production ConfigurationMain controller.
+
+        :return: Settings sections mapped to GUI widgets.
+        """
+        return self.configuration_main.get_config_structure()
 
 
 def collect_configuration_widgets(structure: Dict[str, Any]) -> Dict[str, QtWidgets.QWidget]:
@@ -71,39 +110,45 @@ def test_every_gui_preference_has_a_persistence_path(qt_app: QtWidgets.QApplicat
         snapshot_dateTimeEdit="Circuit snapshot time stored in the project",
         comments_textEdit="Circuit comments stored in the project",
         resultsReportTextEdit="Generated study report",
-        diagram_step_slider="Selected time point in the current circuit",
+        instructions_edit="Generated AI connection instructions for the current session",
         db_step_slider="Selected time point in the current circuit",
-        compiled_arrays_step_slider="Selected time point in the compiled circuit",
-        sourceCodeNameLineEdit="Current script name",
         diagramSearchLineEdit="Transient diagram search",
         device_tree_search_lineEdit="Transient device search",
         smart_search_lineEdit="Transient data search",
         search_results_lineEdit="Transient results search",
         search_dynamic_objects_lineEdit="Transient dynamic-object search",
-        available_results_to_color_comboBox="Current study result selection",
         dbFilterComboBox="Current data view selection",
         associationsComboBox="Current device association selection",
         device_type_magnitude_comboBox="Magnitude selection depends on the selected device type",
         device_type_magnitude_comboBox_2="Magnitude selection depends on the selected device type",
         goToTsPointComboBox="Time points depend on the current circuit",
-        simulation_data_island_comboBox="Islands depend on the compiled circuit",
+        time_series_scenario_comboBox="Scenarios depend on the current circuit",
         fromComboBox="Transfer source depends on current circuit aggregations",
         toComboBox="Transfer destination depends on current circuit aggregations",
     )
     editable: Dict[str, QtWidgets.QWidget] = dict()
-    for widget in window.findChildren(QtWidgets.QWidget):
-        if isinstance(widget, (QtWidgets.QComboBox, QtWidgets.QSpinBox, QtWidgets.QDoubleSpinBox,
-                               QtWidgets.QCheckBox, QtWidgets.QRadioButton, QtWidgets.QLineEdit,
-                               QtWidgets.QDateTimeEdit, QtWidgets.QSlider, QtWidgets.QTextEdit,
-                               QtWidgets.QPlainTextEdit)) or (
-                isinstance(widget, QtWidgets.QGroupBox) and widget.isCheckable()):
-            # Spin boxes and editable combos contain private line-edit children.
-            if widget.objectName() and not widget.objectName().startswith("qt_"):
-                editable[widget.objectName()] = widget
+    root_window: QtWidgets.QWidget
+    for root_window in (
+        window,
+        window.diagrams_tab,
+        window.database_tab,
+        window.results_tab,
+        window.settings_window,
+        window.server_window,
+    ):
+        for widget in root_window.findChildren(QtWidgets.QWidget):
+            if isinstance(widget, (QtWidgets.QComboBox, QtWidgets.QSpinBox, QtWidgets.QDoubleSpinBox,
+                                   QtWidgets.QCheckBox, QtWidgets.QRadioButton, QtWidgets.QLineEdit,
+                                   QtWidgets.QDateTimeEdit, QtWidgets.QSlider, QtWidgets.QTextEdit,
+                                   QtWidgets.QPlainTextEdit)) or (
+                    isinstance(widget, (QtWidgets.QGroupBox, QtWidgets.QPushButton)) and widget.isCheckable()):
+                # Spin boxes and editable combos contain private line-edit children.
+                if widget.objectName() and not widget.objectName().startswith("qt_"):
+                    editable[widget.objectName()] = widget
+                else:
+                    pass
             else:
                 pass
-        else:
-            pass
     assert not set(widgets).intersection(excluded)
     assert set(excluded).issubset(editable), "Remove obsolete exclusions when controls disappear"
     assert set(editable) == set(widgets).union(excluded), sorted(set(editable).difference(widgets, excluded))
@@ -134,7 +179,7 @@ def test_all_mapped_preferences_round_trip_through_json(qt_app: QtWidgets.QAppli
         elif isinstance(widget, QtWidgets.QRadioButton):
             widget.setAutoExclusive(False)
             widget.setChecked(True)
-        elif isinstance(widget, QtWidgets.QCheckBox):
+        elif isinstance(widget, (QtWidgets.QCheckBox, QtWidgets.QPushButton)):
             widget.setChecked(True)
         else:
             raise AssertionError(widget.objectName())
@@ -146,7 +191,7 @@ def test_all_mapped_preferences_round_trip_through_json(qt_app: QtWidgets.QAppli
             widget.setCurrentIndex(0)
         elif isinstance(widget, (QtWidgets.QSpinBox, QtWidgets.QDoubleSpinBox)):
             widget.setValue(widget.minimum())
-        elif isinstance(widget, (QtWidgets.QCheckBox, QtWidgets.QRadioButton)):
+        elif isinstance(widget, (QtWidgets.QCheckBox, QtWidgets.QRadioButton, QtWidgets.QPushButton)):
             widget.setChecked(False)
         else:
             raise AssertionError(widget.objectName())
@@ -164,8 +209,8 @@ def test_old_configuration_keeps_new_control_defaults(qt_app: QtWidgets.QApplica
     :return: None.
     """
     window: ConfigurationTestWindow = ConfigurationTestWindow()
-    window.ui.emt_sim_time_spinBox.setValue(2.5)
+    window.settings_window.emt_ui.emt_sim_time_spinBox.setValue(2.5)
     config_data_to_struct(dict(power_flow=dict(max_iterations=17)), window.get_config_structure())
-    assert window.ui.max_iterations_spinBox.value() == 17
-    assert window.ui.emt_sim_time_spinBox.value() == 2.5
+    assert window.settings_window.power_flow_ui.max_iterations_spinBox.value() == 17
+    assert window.settings_window.emt_ui.emt_sim_time_spinBox.value() == 2.5
     window.close()

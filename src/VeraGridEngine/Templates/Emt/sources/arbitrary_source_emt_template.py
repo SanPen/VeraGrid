@@ -9,13 +9,13 @@ from typing import Dict, List, Sequence, Type
 
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
-from VeraGridEngine.Templates.Emt.load_characteristics.load_RLC_emt_template import _get_phase_count_name
+from VeraGridEngine.Templates.Emt.load_characteristics.load_RLC_emt_template import get_phase_count_name
 from VeraGridEngine.Utils.Symbolic.block import Expr, Var
 from VeraGridEngine.Utils.Symbolic import symbolic as sym
 from VeraGridEngine.Utils.Symbolic.symbolic import CmpOp
 from VeraGridEngine.Utils.Symbolic.symbolic import Comparison
 from VeraGridEngine.enumerations import DeviceType, VarPowerFlowReferenceType, WaveformSequenceType
-from VeraGridEngine.Templates.template_catalogue import TemplateDefinition, TemplateProp
+from VeraGridEngine.Templates.template_types import TemplateDefinition, TemplateProp
 from VeraGridEngine.basic_structures import Vec
 
 
@@ -84,7 +84,7 @@ def _build_template_name(base_name: str,
                          phC: bool,
                          requested_name: str | None) -> str:
     phase_count: int = int(phN) + int(phA) + int(phB) + int(phC)
-    return _get_phase_count_name(base_name=base_name, phase_count=phase_count, requested_name=requested_name)
+    return get_phase_count_name(base_name=base_name, phase_count=phase_count, requested_name=requested_name)
 
 
 def _build_lookup_comparison(lhs: Expr, op: CmpOp, rhs: Expr) -> Expr:
@@ -122,7 +122,7 @@ def _validate_waveform_points(time_points: Sequence[float], value_points: Sequen
             raise ValueError("Arbitrary source waveform times must be strictly increasing")
 
 
-def _build_clipped_lookup_expression(coord_var: Var, x_vars: Sequence[Var], y_vars: Sequence[Var]) -> Expr:
+def build_clipped_lookup_expression(coord_var: Var, x_vars: Sequence[Var], y_vars: Sequence[Var]) -> Expr:
     point_count: int = len(x_vars)
     result_expr: Expr = y_vars[0] * _build_lookup_comparison(coord_var, CmpOp.LT, x_vars[0])
     segment_index: int
@@ -242,7 +242,7 @@ def get_arbitrary_waveform_current_source_emt_template(vf: VarFactory,
     tau_var: Var = vf.add_var(name=f"t_src")
     d_tau_var: Var = vf.add_diff_var(name=f"d_t_src", base_var=tau_var)
     x_vars, y_vars = _build_waveform_parameters(vf=vf, template=template, time_points=time_points, value_points=value_points, name=resolved_name)
-    waveform_expr: Expr = _build_clipped_lookup_expression(coord_var=tau_var, x_vars=x_vars, y_vars=y_vars)
+    waveform_expr: Expr = build_clipped_lookup_expression(coord_var=tau_var, x_vars=x_vars, y_vars=y_vars)
 
     voltage_vars: Dict[str, Var] = dict()
     current_vars: Dict[str, Var] = dict()
@@ -353,7 +353,7 @@ def get_arbitrary_waveform_voltage_source_emt_template(vf: VarFactory,
     conductance_var: Var = vf.add_var(name=f"g_src")
     template.block.event_dict[conductance_var] = vf.add_const(float(source_conductance_value))
     x_vars, y_vars = _build_waveform_parameters(vf=vf, template=template, time_points=time_points, value_points=value_points, name=resolved_name)
-    waveform_expr: Expr = _build_clipped_lookup_expression(coord_var=tau_var, x_vars=x_vars, y_vars=y_vars)
+    waveform_expr: Expr = build_clipped_lookup_expression(coord_var=tau_var, x_vars=x_vars, y_vars=y_vars)
 
     voltage_vars: Dict[str, Var] = dict()
     current_vars: Dict[str, Var] = dict()

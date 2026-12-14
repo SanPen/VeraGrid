@@ -26,7 +26,8 @@ from VeraGridEngine.Devices.Parents.editable_device import GCProp, EditableDevic
 from VeraGridEngine.Devices.Parents.pointer_device_parent import PointerDeviceParent
 from VeraGridEngine.Devices.Profiles import AnyProfile
 from VeraGridEngine.Utils.Symbolic.symbolic_io import BlockSaver, BlockParser, Block
-from VeraGridEngine.Utils.procedural_logic import ProceduralLogicCodec
+from VeraGridEngine.Utils.Symbolic.block_record_store import (SymbolicBlockStore, StoredBlockInfo,
+                                                              build_symbolic_block_store)
 from VeraGridEngine.Devices.types import ALL_DEV_TYPES, VERAGRID_FILE_TYPE
 from VeraGridEngine.Devices.Diagrams.base_diagram import copy_diagrams
 from VeraGridEngine.enumerations import (DiagramType, DeviceType, SubObjectType, TapModuleControl,
@@ -47,10 +48,12 @@ def get_objects_dictionary() -> Dict[str, ALL_DEV_TYPES]:
     # loading algorithm is able to find the object substitutions
 
     return {
+        'scenario': dev.StochasticScenario(),
         'modelling_authority': dev.ModellingAuthority(),
 
         'area': dev.Area(),
         'zone': dev.Zone(),
+        'bidding_zone': dev.BiddingZone(),
 
         'country': dev.Country(),
         'community': dev.Community(),
@@ -62,7 +65,10 @@ def get_objects_dictionary() -> Dict[str, ALL_DEV_TYPES]:
         'substation': dev.Substation(),
         'voltage_level': dev.VoltageLevel(),
 
+        'technology_group': dev.TechnologyGroup(),
         'technology': dev.Technology(),
+        'ancillary_service': dev.AncillaryService(),
+        'ancillary_service_offer': dev.AncillaryServiceOffer(),
 
         'fuel': dev.Fuel(),
 
@@ -77,6 +83,8 @@ def get_objects_dictionary() -> Dict[str, ALL_DEV_TYPES]:
         'rms_model_template': dev.RmsModelTemplate(),
         'emt_model_template': dev.EmtModelTemplate(),
         'fmu_template': dev.FmuTemplate(),
+
+        'harmonic_spectra': dev.HarmonicSpectrum(),
 
         'bus': dev.Bus(),
 
@@ -93,6 +101,9 @@ def get_objects_dictionary() -> Dict[str, ALL_DEV_TYPES]:
         'shunt': dev.Shunt(),
 
         'linear_shunt': dev.ControllableShunt(),
+        'statcom': dev.STATCOM(),
+        'svc': dev.SVC(),
+        'synchronous_compensator': dev.SynchronousCompensator(),
 
         'external_grid': dev.ExternalGrid(),
 
@@ -107,7 +118,7 @@ def get_objects_dictionary() -> Dict[str, ALL_DEV_TYPES]:
 
         'branch_group': dev.BranchGroup(),
 
-        'branch': dev.Branch(),
+        'branch': dev.Line(),
         'transformer2w': dev.Transformer2W(),
 
         'windings': dev.Winding(),
@@ -120,7 +131,11 @@ def get_objects_dictionary() -> Dict[str, ALL_DEV_TYPES]:
         'hvdc': dev.HvdcLine(),
 
         'vsc': dev.VSC(),
+        'lcc': dev.LCC(),
         'upfc': dev.UPFC(),
+        'tcsc': dev.TCSC(),
+        'sssc': dev.SSSC(),
+        'ipfc': dev.IPFC(),
 
         'series_reactance': dev.SeriesReactance(),
 
@@ -129,6 +144,13 @@ def get_objects_dictionary() -> Dict[str, ALL_DEV_TYPES]:
         'contingency_group': dev.ContingencyGroup(),
         'contingency': dev.Contingency(),
         'short_circuit_definition': dev.ShortCircuitEvent(),
+        'overcurrent_relay': dev.OvercurrentRelayDevice(),
+        'fuse': dev.FuseDevice(),
+        'recloser': dev.RecloserDevice(),
+        'protection_coordination_pair': dev.ProtectionCoordinationPair(),
+        'protection_device_group': dev.ProtectionDeviceGroup(),
+        'protection_group_member': dev.ProtectionGroupMember(),
+        'protection_sequence_case': dev.ProtectionSequenceCase(),
 
         'remedial_action_group': dev.RemedialActionGroup(),
         'remedial_action': dev.RemedialAction(),
@@ -404,7 +426,7 @@ def gather_model_as_data_frames(circuit: MultiCircuit,
 
         for object_type_name, object_sample in object_types.items():
 
-            headers = object_sample.registered_properties.keys()
+            headers: list[str] = [prop.name for prop in object_sample.registered_properties.values()]
 
             lists_of_objects: List[ALL_DEV_TYPES] = circuit.get_elements_by_type(object_sample.device_type)
 
@@ -415,7 +437,6 @@ def gather_model_as_data_frames(circuit: MultiCircuit,
 
                 for k, elm in enumerate(lists_of_objects):
 
-                    # get the object normal information
                     obj.append(elm.get_save_data())
                     object_idtags.append(elm.idtag)
 
@@ -483,34 +504,67 @@ def profile_todict(profile: AnyProfile) -> ProfileDictionary:
     Get a dictionary representation of the profile
     :return:
     """
-    s = profile.size()
+    if profile.n_cols == 1:
+        s: int = profile.size()
 
-    if s > 0:
-        if profile.is_sparse:
+        if s > 0:
+            if profile.is_sparse:
+                return {
+                    'is_sparse': True,
+                    'size': s,
+                    'default': profile.sparse_array.default_value,
+                    'sparse_data': {
+                        'map': profile.sparse_array.get_map()
+                    }
+                }
+            else:
+                return {
+                    'is_sparse': False,
+                    'size': s,
+                    'default': profile.default_value,
+                    'dense_data': profile.dense_array.tolist(),
+                }
+        else:
             return {
                 'is_sparse': True,
                 'size': s,
-                'default': profile.sparse_array.default_value,
+                'default': profile.default_value if profile.sparse_array is None else profile.sparse_array.default_value,
                 'sparse_data': {
-                    'map': profile.sparse_array.get_map()
+                    'map': dict()
                 }
             }
+    else:
+        s: int = profile.size()
+
+        if s > 0:
+            if profile.is_sparse:
+                return {
+                    'is_sparse': True,
+                    'size': s,
+                    'cols': profile.n_cols,
+                    'default': profile.default_value,
+                    'sparse_data': {
+                        'maps': [array.get_map() for array in profile.sparse_arrays]
+                    }
+                }
+            else:
+                return {
+                    'is_sparse': False,
+                    'size': s,
+                    'cols': profile.n_cols,
+                    'default': profile.default_value,
+                    'dense_data': profile.dense_array.tolist(),
+                }
         else:
             return {
-                'is_sparse': False,
+                'is_sparse': True,
                 'size': s,
+                'cols': profile.n_cols,
                 'default': profile.default_value,
-                'dense_data': profile.dense_array.tolist(),
+                'sparse_data': {
+                    'maps': [dict() for _ in range(profile.n_cols)]
+                }
             }
-    else:
-        return {
-            'is_sparse': True,
-            'size': s,
-            'default': profile.default_value if profile.sparse_array is None else profile.sparse_array.default_value,
-            'sparse_data': {
-                'map': dict()
-            }
-        }
 
 
 def profile_todict_idtag(profile: AnyProfile) -> ProfileDictionary:
@@ -518,27 +572,57 @@ def profile_todict_idtag(profile: AnyProfile) -> ProfileDictionary:
     Get a dictionary representation of the profile
     :return:
     """
-    default = profile.default_value.idtag if hasattr(profile.default_value, 'idtag') else "None"
+    default = profile.default_value.idtag if isinstance(profile.default_value, EditableDevice) else "None"
 
-    if profile.is_sparse:
-        return {
-            'is_sparse': profile.is_sparse,
-            'size': profile.size(),
-            'default': default,
-            'sparse_data': {
-                'map': {key: val.idtag if hasattr(val, 'idtag') else None
-                        for key, val in profile.sparse_array.get_map().items()}
-                if profile.sparse_array is not None else dict()
+    # The scenario count selects the legacy idtag vector or current matrix.
+    if profile.n_cols == 1:
+        if profile.is_sparse:
+            return {
+                'is_sparse': True,
+                'size': profile.size(),
+                'default': default,
+                'sparse_data': {
+                    'map': {key: val.idtag if isinstance(val, EditableDevice) else None
+                            for key, val in profile.sparse_array.get_map().items()}
+                    if profile.sparse_array is not None else dict()
+                }
             }
-        }
+        else:
+            return {
+                'is_sparse': False,
+                'size': profile.size(),
+                'default': default,
+                'dense_data': [e.idtag if isinstance(e, EditableDevice) else None for e in profile.toarray()],
+            }
     else:
-        return {
-            'is_sparse': profile.is_sparse,
-            'size': profile.size(),
-            'default': default,
-            'dense_data': [e.idtag if hasattr(e, 'idtag') else None for e in profile.dense_array]
-            if profile.dense_array is not None else list(),
-        }
+        s: int = profile.size()
+        if s > 0 and profile.is_sparse:
+            return {
+                'is_sparse': True,
+                'size': profile.size(),
+                'cols': profile.n_cols,
+                'default': default,
+                'sparse_data': {'maps': [{key: val.idtag if isinstance(val, EditableDevice) else None
+                                          for key, val in array.get_map().items()}
+                                         for array in profile.sparse_arrays]},
+            }
+        elif s > 0:
+            return {
+                'is_sparse': False,
+                'size': profile.size(),
+                'cols': profile.n_cols,
+                'default': default,
+                'dense_data': [[e.idtag if isinstance(e, EditableDevice) else None for e in row]
+                               for row in profile.toarray()],
+            }
+        else:
+            return {
+                'is_sparse': True,
+                'size': s,
+                'cols': profile.n_cols,
+                'default': default,
+                'sparse_data': {'maps': [dict() for _ in range(profile.n_cols)]},
+            }
 
 
 def profile_todict_str(profile: AnyProfile) -> ProfileDictionary:
@@ -548,33 +632,62 @@ def profile_todict_str(profile: AnyProfile) -> ProfileDictionary:
     """
     s = profile.size()
 
-    if s > 0:
-        if profile.is_sparse:
+    # Keep the original deterministic serializer intact. The two-dimensional
+    # representation begins only in the separate branch below.
+    if profile.n_cols == 1:
+        if s > 0:
+            if profile.is_sparse:
+                return {
+                    'is_sparse': True,
+                    'size': s,
+                    'default': str(profile.default_value),
+                    'sparse_data': {
+                        'map': {key: str(val) for key, val in profile.sparse_array.get_map().items()}
+                    }
+                }
+            else:
+                return {
+                    'is_sparse': False,
+                    'size': s,
+                    'default': str(profile.default_value),
+                    'dense_data': [str(element) for element in profile.dense_array],
+                }
+        else:
             return {
                 'is_sparse': True,
                 'size': s,
                 'default': str(profile.default_value),
                 'sparse_data': {
-                    'map': {key: str(val) for key, val in profile.sparse_array.get_map().items()}
+                    'map': dict()
                 }
             }
-        else:
+    else:
+        s: int = profile.size()
+        if s > 0 and profile.is_sparse:
+            return {
+                'is_sparse': True,
+                'size': s,
+                'cols': profile.n_cols,
+                'default': str(profile.default_value),
+                'sparse_data': {'maps': [{key: str(value) for key, value in array.get_map().items()}
+                                         for array in profile.sparse_arrays]},
+            }
+        elif s > 0:
             return {
                 'is_sparse': False,
                 'size': s,
+                'cols': profile.n_cols,
                 'default': str(profile.default_value),
-                'dense_data': [str(e) for e in profile.dense_array],
+                'dense_data': profile.toarray().tolist(),
             }
-    else:
-        # empty profile
-        return {
-            'is_sparse': True,
-            'size': s,
-            'default': str(profile.default_value),
-            'sparse_data': {
-                'map': dict()
+        else:
+            return {
+                'is_sparse': True,
+                'size': s,
+                'cols': profile.n_cols,
+                'default': str(profile.default_value),
+                'sparse_data': {'maps': [dict() for _ in range(profile.n_cols)]},
             }
-        }
 
 
 def cast_profile_value(
@@ -633,43 +746,78 @@ def get_profile_from_dict(profile: AnyProfile,
     :param collection: if the collection is provided, it will be used to convert idtags into objects
     :return: None
     """
-    raw_default_value = data['default']
-    is_sparse = bool(data['is_sparse'])
-
-    try:
-        default_value: Any = cast_profile_value(profile=profile, value=raw_default_value, collection=collection)
-    except (TypeError, ValueError):
-        default_value = profile.default_value
-
-    if isinstance(profile.dtype, DeviceType) and default_value == "None":
-        default_value = profile.default_value
-
-    if is_sparse:
-        sp_data = data['sparse_data']
-
-        if collection is None:
-            map_data = {
-                int(key): cast_profile_value(profile=profile, value=val, collection=collection)
-                for key, val in sp_data['map'].items()
-            }
+    cols_value: Any | None = data.get('cols', None)
+    if cols_value is not None:
+        raw_default_value: Any = data['default']
+        is_sparse: bool = bool(data['is_sparse'])
+        try:
+            default_value: Any = cast_profile_value(profile=profile, value=raw_default_value, collection=collection)
+        except (TypeError, ValueError):
+            default_value = profile.default_value
+        if isinstance(profile.dtype, DeviceType) and default_value == "None":
+            default_value = profile.default_value
+        n_cols: int = int(cols_value)
+        n_rows: int = int(data['size'])
+        profile.clear()
+        profile.set_n_cols(n_cols=n_cols)
+        if is_sparse:
+            maps_data: list[dict[Any, Any]] = data['sparse_data']['maps']
+            if len(maps_data) != n_cols:
+                raise ValueError("Scenario sparse map count does not match cols")
+            else:
+                profile.create_sparse(default_value=default_value, size=n_rows)
+                for column_index, column_map in enumerate(maps_data):
+                    for key, value in column_map.items():
+                        profile.set_at(time_index=int(key), scn_idx=column_index,
+                                       value=cast_profile_value(profile=profile, value=value, collection=collection))
         else:
-            map_data = {
-                int(key): cast_profile_value(profile=profile, value=val, collection=collection)
-                for key, val in sp_data['map'].items()
-            }
-
-        profile.create_sparse(default_value=default_value,
-                              size=data['size'], map_data=map_data)
+            raw_array: np.ndarray = np.array(data['dense_data'])
+            if raw_array.shape != (n_rows, n_cols):
+                raise ValueError("Scenario profile matrix shape does not match size and cols")
+            else:
+                converted_values: list[Any] = list()
+                for raw_value in raw_array.flat:
+                    converted_values.append(cast_profile_value(profile=profile, value=raw_value, collection=collection))
+                scenario_array: np.ndarray = np.array(converted_values).reshape(n_rows, n_cols)
+                profile.set(scenario_array)
+        profile.set_initialized()
     else:
+        raw_default_value = data['default']
+        is_sparse = bool(data['is_sparse'])
 
-        if collection is None:
-            arr = [cast_profile_value(profile=profile, value=i, collection=collection) for i in data['dense_data']]
+        try:
+            default_value: Any = cast_profile_value(profile=profile, value=raw_default_value, collection=collection)
+        except (TypeError, ValueError):
+            default_value = profile.default_value
+
+        if isinstance(profile.dtype, DeviceType) and default_value == "None":
+            default_value = profile.default_value
+
+        if is_sparse:
+            sp_data = data['sparse_data']
+
+            if collection is None:
+                map_data = {
+                    int(key): cast_profile_value(profile=profile, value=val, collection=collection)
+                    for key, val in sp_data['map'].items()
+                }
+            else:
+                map_data = {
+                    int(key): cast_profile_value(profile=profile, value=val, collection=collection)
+                    for key, val in sp_data['map'].items()
+                }
+            profile.create_sparse(default_value=default_value,
+                                  size=data['size'], map_data=map_data)
         else:
-            arr = [cast_profile_value(profile=profile, value=i, collection=collection) for i in data['dense_data']]
-        profile.set(np.array(arr))
 
-    # mark as initialized
-    profile.set_initialized()
+            if collection is None:
+                arr = [cast_profile_value(profile=profile, value=i, collection=collection) for i in data['dense_data']]
+            else:
+                arr = [cast_profile_value(profile=profile, value=i, collection=collection) for i in data['dense_data']]
+            profile.set(np.array(arr))
+
+        # mark as initialized
+        profile.set_initialized()
 
 
 def veragrid_object_to_json(elm: ALL_DEV_TYPES,
@@ -715,6 +863,9 @@ def veragrid_object_to_json(elm: ALL_DEV_TYPES,
             data[name] = obj.to_dict()
 
         elif prop.tpe == SubObjectType.GeneratorQCurve:
+            data[name] = obj.to_list()
+
+        elif prop.tpe in (SubObjectType.TimeCurrentCurve, SubObjectType.TimeVoltageCurve):
             data[name] = obj.to_list()
 
         elif prop.tpe == SubObjectType.LineLocations:
@@ -943,6 +1094,10 @@ def valid_value(val) -> bool:
     :param val:
     :return:
     """
+    if val is None:
+        return False
+    else:
+        pass
     if isinstance(val, str):
         if val == 'nan':
             return False
@@ -1194,6 +1349,8 @@ def parse_object_type_from_dataframe(
                                                          value=ref_idtag)
                             elif gc_prop.reflexive:
                                 reflexive_references.append((elm, gc_prop, str(property_value)))
+                            elif gc_prop.tpe == DeviceType.BranchDevice:
+                                physical_device_references.append((elm, gc_prop, str(property_value)))
                             elif gc_prop.tpe == DeviceType.PhysicalDeviceType:
                                 if isinstance(elm, PointerDeviceParent):
                                     # PointerDeviceParent resolves this after parsing its concrete tpe.
@@ -1234,7 +1391,7 @@ def parse_object_type_from_dataframe(
 
                         elif isinstance(gc_prop.tpe, SubObjectType):
 
-                            if gc_prop.tpe == SubObjectType.GeneratorQCurve:
+                            if gc_prop.tpe in (SubObjectType.GeneratorQCurve, SubObjectType.TimeCurrentCurve, SubObjectType.TimeVoltageCurve):
                                 q_curve: devices.GeneratorQCurve = elm.get_snapshot_value(gc_prop)
 
                                 if isinstance(property_value, str):
@@ -1351,7 +1508,7 @@ def parse_object_type_from_dataframe(
         # Legacy voltage control uses the to-bus when no regulation bus was saved.
         if isinstance(elm, dev.Transformer2W) and 'control_mode' in row and elm.regulation_bus is None:
             for t_idx in range(nt):
-                if elm.get_tap_module_control_mode_at(t_idx) == TapModuleControl.Vm:
+                if elm.get_tap_module_control_mode_at(t_idx, 0) == TapModuleControl.Vm:
                     elm.regulation_bus = elm.bus_to
                 else:
                     pass
@@ -1487,6 +1644,7 @@ def parse_object_type_from_json(template_elm: ALL_DEV_TYPES,
     # dictionary to be filled with this type of objects
     devices_dict: Dict[str, ALL_DEV_TYPES] = dict()
     parsed_devices: List[ALL_DEV_TYPES] = list()
+    deferred_associations: list[tuple[ALL_DEV_TYPES, GCProp, list]] = list()
     tpe_key = template_elm.device_type.value
     obj_num = len(data_list)
     for obj_i, json_entry in enumerate(data_list):
@@ -1564,6 +1722,8 @@ def parse_object_type_from_json(template_elm: ALL_DEV_TYPES,
                                                          device_class=template_elm.device_type.value,
                                                          device_property=gc_prop.name,
                                                          value=ref_idtag)
+                                elif gc_prop.tpe == DeviceType.BranchDevice and physical_device_references is not None:
+                                    physical_device_references.append((elm, gc_prop, ref_idtag))
                                 elif gc_prop.tpe == DeviceType.PhysicalDeviceType:
                                     if isinstance(elm, PointerDeviceParent):
                                         # PointerDeviceParent resolves this after parsing its concrete tpe.
@@ -1635,6 +1795,13 @@ def parse_object_type_from_json(template_elm: ALL_DEV_TYPES,
                                         q_curve.parse(json.loads(property_value))
                                     else:
                                         q_curve.parse(data=property_value)
+
+                                elif gc_prop.tpe in (SubObjectType.TimeCurrentCurve, SubObjectType.TimeVoltageCurve):
+                                    curve = elm.get_snapshot_value(prop=gc_prop)
+                                    if isinstance(property_value, str):
+                                        curve.parse(json.loads(property_value))
+                                    else:
+                                        curve.parse(property_value)
 
                                 elif gc_prop.tpe == SubObjectType.LineLocations:
 
@@ -1723,12 +1890,15 @@ def parse_object_type_from_json(template_elm: ALL_DEV_TYPES,
 
                                     # get the list of associations
                                     associations = elm.get_snapshot_value(gc_prop)
-                                    associations.parse(
-                                        data=property_value,
-                                        elements_dict=elements_dict_by_type.get(associations.device_type, {}),
-                                        logger=logger,
-                                        elm_name=elm.name
-                                    )
+                                    if associations.device_type == template_elm.device_type:
+                                        deferred_associations.append((elm, gc_prop, property_value))
+                                    else:
+                                        associations.parse(
+                                            data=property_value,
+                                            elements_dict=elements_dict_by_type.get(associations.device_type, {}),
+                                            logger=logger,
+                                            elm_name=elm.name
+                                        )
 
                                 elif gc_prop.tpe == SubObjectType.MergeInformation:
                                     # set the value directly
@@ -1903,6 +2073,12 @@ def parse_object_type_from_json(template_elm: ALL_DEV_TYPES,
         # save the element in the dictionary for later
         devices_dict[elm.idtag] = elm
         parsed_devices.append(elm)
+    # Same-type targets are available only after every object has been created.
+    same_type_devices = dict(elements_dict_by_type.get(template_elm.device_type, {}))
+    same_type_devices.update(devices_dict)
+    for owner, prop, association_data in deferred_associations:
+        associations = owner.get_snapshot_value(prop)
+        associations.parse(data=association_data, elements_dict=same_type_devices, logger=logger, elm_name=owner.name)
     return parsed_devices, devices_dict
 
 
@@ -1971,205 +2147,221 @@ def handle_legacy_jsons(model_data: Dict[str, List],
 
 
 
-def normalize_dynamic_legacy(data: VERAGRID_FILE_TYPE,
-                             logger: Logger) -> Dict[str, Any] | None:
+def _descendant_parameter_uids(blocks: SymbolicBlockStore, children: List[int]) -> set[int]:
+    """Find the parameters declared anywhere below a wrapper block.
+
+    The walk reads only the indexed links of each block, not its equations. It
+    is iterative because historical templates nest several levels and nested
+    functions are forbidden.
+
+    :param blocks: Persisted block records.
+    :param children: First descendants of the wrapper being migrated.
+    :return: Parameter identities declared below that wrapper.
+    """
+    parameters: set[int] = set()
+    visited: set[int] = set()
+    pending: List[int] = list(children)
+    while len(pending) > 0:
+        uid: int = pending.pop()
+        # A block reached twice (shared child or cycle) is walked only once.
+        links: StoredBlockInfo | None = None if uid in visited else blocks.get_info(uid)
+        visited.add(uid)
+        if links is not None:
+            parameters.update(links.parameter_uids)
+            pending.extend(links.children)
+        else:
+            pass
+    return parameters
+
+
+def _get_mapping_migration_uids(blocks: SymbolicBlockStore, mapping_names: List[str]) -> List[int]:
+    """List the blocks a static-mapping migration has to decode.
+
+    Only records using one of ``mapping_names``, or with a malformed mapping
+    container (reported by the migration), can change, so only those are
+    decoded.
+
+    :param blocks: Persisted block records.
+    :param mapping_names: Static mapping names the migration acts on.
+    :return: Block identities to decode and migrate.
+    """
+    uids: List[int] = list()
+    uid: int
+    for uid in blocks.get_uids():
+        info: StoredBlockInfo | None = blocks.get_info(uid)
+        if info is not None and (info.mapping_names is None or not info.mapping_names.isdisjoint(mapping_names)):
+            uids.append(uid)
+        else:
+            pass
+    return uids
+
+
+def normalize_dynamic_legacy(blocks: SymbolicBlockStore, logger: Logger) -> None:
     """
     Normalize previous VeraGrid versions which used different mappings in the dynamic symbolism:
     - Some static mapping ParamPowerFlowReferenceType are now named differently.
     - Duplicated mapping of some parameters both in the parent block and the child block.
 
-    :param data: veragrid file data
+    Migrated records are stored back into ``blocks``.
+
+    :param blocks: Persisted block records keyed by UID.
     :param logger: logger object used
-    :return symbolic_data: symbolic dictionary or None, if there's no symbolic data.
+    :return: None.
     """
+    # Transformer static mappings written by the first dynamic editor used
+    # transformer-specific names. Those enum members were later replaced by
+    # the generic branch names. Rename the persisted keys while preserving
+    # their symbolic target UID so the current enum can rebuild the mapping.
+    legacy_mapping_names: List[Tuple[str, str]] = list()
+    legacy_mapping_names.append(("transformer_tap_module", "tap_module"))
+    legacy_mapping_names.append(("transformer_tap_phase", "tap_phase"))
+    converted_mapping_count: int = 0
+    legacy_names: List[str] = [legacy_name for legacy_name, _current_name in legacy_mapping_names]
 
-    symbolic_data: Dict[str, Any] | None = data.get('symbolic_data', None)
-
-    if symbolic_data is not None:
-        if len(symbolic_data) > 0:
-            # The record UID is the persistent identity. Build the local lookup
-            # required by the semantic migrations without rewriting the original
-            # JSON-keyed table consumed later by BlockParser.
-            persisted_blocks_data: Dict[int | str, Dict[str, Any]] = symbolic_data.get(
-                "blocks",
-                dict(),
-            )
-            blocks_data: Dict[int, Dict[str, Any]] = dict()
-            block_data: Dict[str, Any]
-            for block_data in persisted_blocks_data.values():
-                block_uid: int = block_data["uid"]
-                blocks_data[block_uid] = block_data
-
-            # Transformer static mappings written by the first dynamic editor used
-            # transformer-specific names. Those enum members were later replaced by
-            # the generic branch names. Rename the persisted keys while preserving
-            # their symbolic target UID so the current enum can rebuild the mapping.
-            legacy_mapping_names: List[Tuple[str, str]] = list()
-            legacy_mapping_names.append(("transformer_tap_module", "tap_module"))
-            legacy_mapping_names.append(("transformer_tap_phase", "tap_phase"))
-            converted_mapping_count: int = 0
-
-            for block_uid, block_data in blocks_data.items():
-                raw_api_obj_mapping: Any = block_data.get("api_obj_mapping", dict())
-                if isinstance(raw_api_obj_mapping, dict):
-                    api_obj_mapping: Dict[str, Any] = raw_api_obj_mapping
-                    legacy_mapping_name: str
-                    current_mapping_name: str
-                    for legacy_mapping_name, current_mapping_name in legacy_mapping_names:
-                        if legacy_mapping_name in api_obj_mapping:
-                            legacy_target_uid: Any = api_obj_mapping[legacy_mapping_name]
-                            if current_mapping_name in api_obj_mapping:
-                                current_target_uid: Any = api_obj_mapping[current_mapping_name]
-                                if current_target_uid != legacy_target_uid:
-                                    logger.add_warning(
-                                        msg="Conflicting legacy dynamic static mapping",
-                                        device=block_data.get("name", ""),
-                                        value=legacy_target_uid,
-                                        expected_value=current_target_uid,
-                                        device_property=legacy_mapping_name,
-                                        device_class=f"Block:{block_uid}",
-                                    )
-                                else:
-                                    pass
-                            else:
-                                api_obj_mapping[current_mapping_name] = legacy_target_uid
-
-                            # The legacy key must not reach ParamPowerFlowReferenceType,
-                            # even when both representations were present in the file.
-                            del api_obj_mapping[legacy_mapping_name]
-                            converted_mapping_count += 1
+    block_uid: int
+    block_data: Dict[str, Any]
+    for block_uid in _get_mapping_migration_uids(blocks, legacy_names):
+        block_data = blocks.get_record(block_uid)
+        record_conversion_count: int = converted_mapping_count
+        raw_api_obj_mapping: Any = block_data.get("api_obj_mapping", dict())
+        if isinstance(raw_api_obj_mapping, dict):
+            api_obj_mapping: Dict[str, Any] = raw_api_obj_mapping
+            legacy_mapping_name: str
+            current_mapping_name: str
+            for legacy_mapping_name, current_mapping_name in legacy_mapping_names:
+                if legacy_mapping_name in api_obj_mapping:
+                    legacy_target_uid: Any = api_obj_mapping[legacy_mapping_name]
+                    if current_mapping_name in api_obj_mapping:
+                        current_target_uid: Any = api_obj_mapping[current_mapping_name]
+                        if current_target_uid != legacy_target_uid:
+                            logger.add_warning(
+                                msg="Conflicting legacy dynamic static mapping",
+                                device=block_data.get("name", ""),
+                                value=legacy_target_uid,
+                                expected_value=current_target_uid,
+                                device_property=legacy_mapping_name,
+                                device_class=f"Block:{block_uid}",
+                            )
                         else:
                             pass
+                    else:
+                        api_obj_mapping[current_mapping_name] = legacy_target_uid
+
+                    # The legacy key must not reach ParamPowerFlowReferenceType,
+                    # even when both representations were present in the file.
+                    del api_obj_mapping[legacy_mapping_name]
+                    converted_mapping_count += 1
                 else:
-                    logger.add_warning(
-                        msg="Invalid dynamic static mapping container",
-                        device=block_data.get("name", ""),
-                        value=str(type(raw_api_obj_mapping)),
-                        expected_value="dictionary",
-                        device_property="api_obj_mapping",
-                        device_class=f"Block:{block_uid}",
-                    )
+                    pass
+        else:
+            logger.add_warning(
+                msg="Invalid dynamic static mapping container",
+                device=block_data.get("name", ""),
+                value=str(type(raw_api_obj_mapping)),
+                expected_value="dictionary",
+                device_property="api_obj_mapping",
+                device_class=f"Block:{block_uid}",
+            )
 
-            if converted_mapping_count > 0:
-                logger.add_info(
-                    msg="Converted legacy transformer dynamic static mappings",
-                    value=converted_mapping_count,
-                )
-            else:
-                pass
+        if converted_mapping_count != record_conversion_count:
+            # Every read is an independent copy, so a migrated record is stored again.
+            blocks.set_record(uid=block_uid, record=block_data)
+        else:
+            pass
 
-            # Dynamic-editor files from the affected releases persisted the line
-            # admittance constants both on the device wrapper and on its template
-            # child. The wrapper owns the static-device mapping, while the child is
-            # the semantic owner of the parameter declaration. Removing only the
-            # duplicate wrapper declaration reproduces the current persisted form
-            # without losing the authoritative static mapping.
-            legacy_static_mapping_names: List[str] = list()
-            legacy_static_mapping_names.append("g")
-            legacy_static_mapping_names.append("b")
-            legacy_static_mapping_names.append("bsh")
-            removed_wrapper_parameter_count: int = 0
+    if converted_mapping_count > 0:
+        logger.add_info(
+            msg="Converted legacy transformer dynamic static mappings",
+            value=converted_mapping_count,
+        )
+    else:
+        pass
 
-            for block_uid, block_data in blocks_data.items():
-                raw_api_obj_mapping = block_data.get("api_obj_mapping", dict())
-                raw_root_parameters: Any = block_data.get("parameters", list())
-                if isinstance(raw_api_obj_mapping, dict) and isinstance(raw_root_parameters, list):
-                    api_obj_mapping = raw_api_obj_mapping
-                    root_parameters: List[Any] = raw_root_parameters
+    # Dynamic-editor files from the affected releases persisted the line
+    # admittance constants both on the device wrapper and on its template
+    # child. The wrapper owns the static-device mapping, while the child is
+    # the semantic owner of the parameter declaration. Removing only the
+    # duplicate wrapper declaration reproduces the current persisted form
+    # without losing the authoritative static mapping.
+    legacy_static_mapping_names: List[str] = list()
+    legacy_static_mapping_names.append("g")
+    legacy_static_mapping_names.append("b")
+    legacy_static_mapping_names.append("bsh")
+    removed_wrapper_parameter_count: int = 0
 
-                    # Gather parameter ownership from the complete descendant tree.
-                    # This is intentionally iterative because nested functions are
-                    # forbidden and historical templates can contain several levels.
-                    descendant_parameter_uids: set[int] = set()
-                    pending_child_uids: List[int] = list()
-                    visited_child_uids: set[int] = set()
-                    child_uid: int
-                    for child_uid in block_data.get("children", list()):
-                        pending_child_uids.append(child_uid)
+    # Listed after the renames above, which may have changed mapping names.
+    for block_uid in _get_mapping_migration_uids(blocks, legacy_static_mapping_names):
+        block_data = blocks.get_record(block_uid)
+        raw_api_obj_mapping = block_data.get("api_obj_mapping", dict())
+        raw_root_parameters: Any = block_data.get("parameters", list())
+        if (isinstance(raw_api_obj_mapping, dict) and isinstance(raw_root_parameters, list)
+                and any(name in raw_api_obj_mapping for name in legacy_static_mapping_names)):
+            api_obj_mapping = raw_api_obj_mapping
+            root_parameters: List[Any] = raw_root_parameters
 
-                    while len(pending_child_uids) > 0:
-                        child_uid = pending_child_uids.pop()
-                        if child_uid not in visited_child_uids:
-                            visited_child_uids.add(child_uid)
-                            child_block_data: Dict[str, Any] | None = blocks_data.get(child_uid, None)
-                            if child_block_data is not None:
-                                raw_child_parameters: Any = child_block_data.get("parameters", list())
-                                if isinstance(raw_child_parameters, list):
-                                    child_parameter_entry: Any
-                                    for child_parameter_entry in raw_child_parameters:
-                                        if isinstance(child_parameter_entry, dict):
-                                            child_parameter_uid: int | None = child_parameter_entry.get(
-                                                "var",
-                                                None,
-                                            )
-                                            if child_parameter_uid is not None:
-                                                descendant_parameter_uids.add(child_parameter_uid)
-                                            else:
-                                                pass
-                                        else:
-                                            pass
-                                else:
-                                    pass
+            # Gather parameter ownership from the complete descendant tree.
+            descendant_parameter_uids: set[int] = _descendant_parameter_uids(
+                blocks=blocks, children=block_data.get("children", list()))
 
-                                grandchild_uid: int
-                                for grandchild_uid in child_block_data.get("children", list()):
-                                    if grandchild_uid not in visited_child_uids:
-                                        pending_child_uids.append(grandchild_uid)
-                                    else:
-                                        pass
-                            else:
-                                pass
+            duplicate_wrapper_parameter_uids: set[int] = set()
+            static_mapping_name: str
+            for static_mapping_name in legacy_static_mapping_names:
+                if static_mapping_name in api_obj_mapping:
+                    mapped_parameter_uid: int | None = api_obj_mapping[static_mapping_name]
+                    if mapped_parameter_uid is not None:
+                        if mapped_parameter_uid in descendant_parameter_uids:
+                            duplicate_wrapper_parameter_uids.add(mapped_parameter_uid)
                         else:
                             pass
-
-                    duplicate_wrapper_parameter_uids: set[int] = set()
-                    static_mapping_name: str
-                    for static_mapping_name in legacy_static_mapping_names:
-                        if static_mapping_name in api_obj_mapping:
-                            mapped_parameter_uid: int | None = api_obj_mapping[static_mapping_name]
-                            if mapped_parameter_uid is not None:
-                                if mapped_parameter_uid in descendant_parameter_uids:
-                                    duplicate_wrapper_parameter_uids.add(mapped_parameter_uid)
-                                else:
-                                    pass
-                            else:
-                                pass
-                        else:
-                            pass
-
-                    if len(duplicate_wrapper_parameter_uids) > 0:
-                        filtered_root_parameters: List[Any] = list()
-                        root_parameter_entry: Any
-                        for root_parameter_entry in root_parameters:
-                            if isinstance(root_parameter_entry, dict):
-                                root_parameter_uid: int | None = root_parameter_entry.get("var", None)
-                                if root_parameter_uid in duplicate_wrapper_parameter_uids:
-                                    removed_wrapper_parameter_count += 1
-                                else:
-                                    filtered_root_parameters.append(root_parameter_entry)
-                            else:
-                                filtered_root_parameters.append(root_parameter_entry)
-
-                        block_data["parameters"] = filtered_root_parameters
                     else:
                         pass
                 else:
                     pass
 
-            if removed_wrapper_parameter_count > 0:
-                logger.add_info(
-                    msg="Removed duplicate legacy wrapper static parameters",
-                    value=removed_wrapper_parameter_count,
-                    device_property="g, b, bsh",
-                )
+            if len(duplicate_wrapper_parameter_uids) > 0:
+                filtered_root_parameters: List[Any] = list()
+                root_parameter_entry: Any
+                for root_parameter_entry in root_parameters:
+                    if isinstance(root_parameter_entry, dict):
+                        root_parameter_uid: int | None = root_parameter_entry.get("var", None)
+                        if root_parameter_uid in duplicate_wrapper_parameter_uids:
+                            removed_wrapper_parameter_count += 1
+                        else:
+                            filtered_root_parameters.append(root_parameter_entry)
+                    else:
+                        filtered_root_parameters.append(root_parameter_entry)
+
+                block_data["parameters"] = filtered_root_parameters
+                blocks.set_record(uid=block_uid, record=block_data)
             else:
                 pass
         else:
             pass
+
+    if removed_wrapper_parameter_count > 0:
+        logger.add_info(
+            msg="Removed duplicate legacy wrapper static parameters",
+            value=removed_wrapper_parameter_count,
+            device_property="g, b, bsh",
+        )
     else:
         pass
 
-    return symbolic_data
+
+def _convert_legacy_dc_cable_record(record: dict, omega: float) -> dict:
+    """
+    Convert one legacy DC cable record to Cable System schema at 50 Hz.
+
+    :param record: Legacy DC cable record dictionary.
+    :param omega: Angular frequency in rad/s.
+    :return: Converted record dictionary.
+    """
+    result = dict(record)
+    result['freq'] = 50.0
+    result['X'] = float(result.pop('L', 0.0)) * omega
+    result['C'] = float(result.get('C', 0.0)) * 1.0e6
+    result['B'] = result['C'] * omega
+    return result
 
 
 def migrate_dc_cable_types(data: VERAGRID_FILE_TYPE, logger: Logger) -> None:
@@ -2182,14 +2374,6 @@ def migrate_dc_cable_types(data: VERAGRID_FILE_TYPE, logger: Logger) -> None:
     """
     omega = 2.0 * np.pi * 50.0
 
-    def convert(record: dict) -> dict:
-        result = dict(record)
-        result['freq'] = 50.0
-        result['X'] = float(result.pop('L', 0.0)) * omega
-        result['C'] = float(result.get('C', 0.0)) * 1.0e6
-        result['B'] = result['C'] * omega
-        return result
-
     model_data = data.get('model_data')
     if model_data is not None and 'dc_cable_types' in model_data:
         legacy = model_data.pop('dc_cable_types')
@@ -2200,14 +2384,14 @@ def migrate_dc_cable_types(data: VERAGRID_FILE_TYPE, logger: Logger) -> None:
                 logger.add_warning('Duplicate legacy DC cable identifier; keeping Cable System',
                                    device=record.get('idtag'))
             else:
-                existing.append(convert(record))
+                existing.append(_convert_legacy_dc_cable_record(record, omega))
                 existing_ids.add(record.get('idtag'))
         if legacy:
             logger.add_info('Migrated DC cable types to Cable System', value=len(legacy))
 
     legacy_df = data.pop('dc_cable_types', None)
     if legacy_df is not None and not legacy_df.empty:
-        converted = pd.DataFrame([convert(row) for row in legacy_df.to_dict('records')])
+        converted = pd.DataFrame([_convert_legacy_dc_cable_record(row, omega) for row in legacy_df.to_dict('records')])
         existing_df = data.get('underground_cable_types')
         if existing_df is not None and not existing_df.empty:
             converted = pd.concat([existing_df, converted], ignore_index=True)
@@ -2416,19 +2600,31 @@ def parse_veragrid_data(data: VERAGRID_FILE_TYPE,
 
     model_data: Dict[str, Any] | None = data.get('model_data', None)
 
-    # Allow compatibility with old VeraGrid versions
-    symbolic_data = normalize_dynamic_legacy(data=data, logger=logger)
+    symbolic_data: Dict[str, Any] | None = data.get('symbolic_data', None)
 
     block_parser = BlockParser(
         var_factory=circuit.var_factory,
         logger=logger,
-        procedural_logic_codec=ProceduralLogicCodec(),
     )
     if symbolic_data is not None:
         if len(symbolic_data) > 0:
-            # BlockParser owns symbolic dependency ordering and compatibility
-            # with historical dynamics containers.
-            block_parser.parse(data=symbolic_data)
+            # Archives give the block table as a streamed store; a table held in
+            # memory (other loaders) is wrapped into one so both read the same way.
+            symbolic_blocks: SymbolicBlockStore = build_symbolic_block_store(
+                blocks=symbolic_data.get("blocks", dict()), logger=logger)
+
+            try:
+                # Allow compatibility with old VeraGrid versions
+                normalize_dynamic_legacy(blocks=symbolic_blocks, logger=logger)
+
+                # BlockParser owns symbolic dependency ordering and compatibility
+                # with historical dynamics containers. Each record is decoded once
+                # more here, while its block is built.
+                block_parser.parse_store(data=symbolic_data, blocks=symbolic_blocks)
+            finally:
+                # The store keeps its records in a temporary file; every block is
+                # built now, so the file is released instead of waiting for the GC.
+                symbolic_blocks.close()
         else:
             pass  # the symbolic data is empty
     else:
@@ -2555,7 +2751,11 @@ def parse_veragrid_data(data: VERAGRID_FILE_TYPE,
         DeviceType.RemedialActionDevice,
         DeviceType.RmsEventDevice,
         DeviceType.EmtEventDevice,
-        DeviceType.ShortCircuitEvent
+        DeviceType.ShortCircuitEvent,
+        DeviceType.OvercurrentRelayDevice,
+        DeviceType.FuseDevice,
+        DeviceType.RecloserDevice,
+        DeviceType.AncillaryServiceOfferDevice
     ]:
         elms = circuit.get_elements_by_type(device_type=dtype)
 
@@ -2634,7 +2834,7 @@ def parse_veragrid_data(data: VERAGRID_FILE_TYPE,
                     print('unrecognized diagram', diagram_dict['type'])
 
             diagram_tree_data = data.get('diagram_tree', None)
-            if diagram_tree_data is not None and hasattr(circuit.diagrams, 'parse_data'):
+            if diagram_tree_data is not None and isinstance(circuit.diagrams, dev.DiagramTree):
                 circuit.diagrams.parse_data(diagram_tree_data, diagrams_by_id)
 
     if text_func is not None:
@@ -2664,6 +2864,23 @@ def parse_veragrid_data(data: VERAGRID_FILE_TYPE,
     else:
         resolved_project_directory = Path(project_directory)
     _resolve_circuit_fmu_paths(circuit, resolved_project_directory)
+
+    # Migrate files saved with separate scenario transition devices.
+    if model_data is not None:
+        legacy_transitions = model_data.get("scenario_transition", list())
+        scenario_by_id = {scenario.idtag: scenario for scenario in circuit.scenarios}
+        for transition in legacy_transitions:
+            source = scenario_by_id.get(transition.get("scenario_from"), None)
+            destination = scenario_by_id.get(transition.get("scenario_to"), None)
+            if source is not None and destination is not None:
+                if source.transition_probabilities.at_key(destination.idtag) is None:
+                    source.transition_probabilities.add_object(destination, float(transition.get("probability", 0.0)))
+                else:
+                    logger.add_error("Duplicate legacy scenario transition", device=source.idtag, value=destination.idtag)
+            else:
+                logger.add_error("Legacy scenario transition references a missing scenario", value=str(transition))
+    else:
+        pass
 
     # Enable auto updates internally only after everything has been filled
     for elm in circuit.get_all_elements_iter():
@@ -2804,7 +3021,7 @@ def parse_multiverse_data(data: Dict[str, VERAGRID_FILE_TYPE],
                     diagrams_by_id[diagram.idtag] = diagram
 
             node_tree_data = diagram_tree_dict.get(circuit_idtag, None)
-            if node_tree_data is not None and hasattr(parsed_diagrams, 'parse_data'):
+            if node_tree_data is not None and isinstance(parsed_diagrams, dev.DiagramTree):
                 parsed_diagrams.parse_data(node_tree_data, diagrams_by_id)
 
             node.diagrams = parsed_diagrams

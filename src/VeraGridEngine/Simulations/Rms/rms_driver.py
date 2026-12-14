@@ -10,7 +10,7 @@ import numpy as np
 from typing import Dict
 
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
-from VeraGridEngine.Simulations.driver_template import DriverTemplate
+from VeraGridEngine.Simulations.driver_template import SimulationDriverTemplate
 from VeraGridEngine.Simulations.Rms.rms_options import RmsOptions
 from VeraGridEngine.Simulations.Rms.rms_results import RmsResults
 from VeraGridEngine.Simulations.Rms.rms_problem_factory import build_rms_problem, RMS_POWER_BALANCE_DAE_TYPES
@@ -26,7 +26,7 @@ from VeraGridEngine.Simulations.dynamic_parameter_results import collect_declare
 from VeraGridEngine.enumerations import DynamicSimulationMode, EngineType, SimulationTypes, DynamicIntegrationMethod
 from VeraGridEngine.Simulations.PowerFlow.power_flow_driver import PowerFlowResults
 from VeraGridEngine.basic_structures import Vec, StrVec
-from VeraGridEngine.enumerations import PlotSimulationType, RmsProblemTypes
+from VeraGridEngine.enumerations import PlotSimulationType, RmsProblemTypes, ImplicitDiscretization
 from VeraGridEngine.IO.manufacturer_native.runtime_session import ManufacturerNativeRuntimeSession
 from VeraGridEngine.IO.native_runtime import NativeWorkerLimits
 
@@ -68,8 +68,10 @@ def _collect_rms_group_parameter_values(problem: RmsProblemDae | RmsProblemDaeVe
     return parameter_values
 
 
-class RmsSimulationDriver(DriverTemplate):
+class RmsSimulationDriver(SimulationDriverTemplate):
     __slots__ = (
+        "t_idx",
+        "scn_idx",
         "pf_results",
         "options",
         "simulation_mode",
@@ -87,16 +89,22 @@ class RmsSimulationDriver(DriverTemplate):
                  grid: MultiCircuit,
                  options: RmsOptions,
                  pf_results: PowerFlowResults,
-                 engine: EngineType = EngineType.VeraGrid):
+                 engine: EngineType = EngineType.VeraGrid,
+                 t_idx: int | None = None,
+                 scn_idx: int = 0):
         """
         DynamicDriver class constructor
         :param grid: MultiCircuit instance
         :param options: RmsOptions instance
         :param pf_results: PowerFlowResults
+        :param t_idx: Profile row matching the power-flow result, or None for the snapshot.
+        :param scn_idx: Scenario column matching the power-flow result.
         :param engine: EngineType (i.e., EngineType.VeraGrid) (optional)
         """
 
-        DriverTemplate.__init__(self, grid=grid, engine=engine)
+        SimulationDriverTemplate.__init__(self, grid=grid, engine=engine)
+        self.t_idx: int | None = t_idx
+        self.scn_idx: int = scn_idx
 
         self.simulation_mode: DynamicSimulationMode = DynamicSimulationMode.RMS
 
@@ -122,12 +130,14 @@ class RmsSimulationDriver(DriverTemplate):
 
     def _build_back_euler_solver(self,
                                  problem: RmsProblemTemplate,
-                                 provider: SparseLinearSolverBackendProvider) -> BackEulerImplicitIntegration:
+                                 provider: SparseLinearSolverBackendProvider,
+                                 discretization: ImplicitDiscretization) -> BackEulerImplicitIntegration:
         """
-        Build the shared Backward Euler solver for the configured RMS problem type.
+        Build the shared fixed-step implicit solver for the configured RMS problem type.
 
         :param problem: RMS problem built for the configured problem type.
         :param provider: Sparse LU provider used by the Newton corrections.
+        :param discretization: Backward Euler, trapezoidal or midpoint discretization.
         :return: Backward Euler solver for the problem.
         :raises ValueError: When the problem type has no Backward Euler solver.
         """
@@ -135,6 +145,13 @@ class RmsSimulationDriver(DriverTemplate):
             raise ValueError("Backward Euler uses the residual norm for every RMS problem type")
         if self.options.problem_type not in RMS_POWER_BALANCE_DAE_TYPES:
             raise ValueError("The RMS problem type " + self.options.problem_type.value + " has no Backward Euler solver")
+        # Procedural logic conditions place step boundaries where they change; only the
+        # scalar DAE problem exposes its procedural logic to the solver.
+        discrete_event_time_tolerance: float | None
+        if isinstance(problem, RmsProblemDae) and self.options.locate_logic_events:
+            discrete_event_time_tolerance = self.options.logic_event_time_tolerance
+        else:
+            discrete_event_time_tolerance = None
         return BackEulerImplicitIntegration(
             problem=problem,
             t0=0,
@@ -144,6 +161,9 @@ class RmsSimulationDriver(DriverTemplate):
             tolerance=self.options.tolerance,
             cancel_checker=self.is_cancel,
             sparse_solver_backend_provider=provider,
+            discretization=discretization,
+            discrete_event_time_tolerance=discrete_event_time_tolerance,
+            limit_newton_correction=self.options.limit_newton_correction,
         )
 
     def run_time_simulation(self):
@@ -177,6 +197,8 @@ class RmsSimulationDriver(DriverTemplate):
             pf_results=self.pf_results,
             progress_signal=self.progress_signal,
             logger=self.logger,
+            t_idx=self.t_idx,
+            scn_idx=self.scn_idx,
         )
         self.problem = problem
 
@@ -238,29 +260,38 @@ class RmsSimulationDriver(DriverTemplate):
                                                        DynamicIntegrationMethod.DaeAdaptiveBdf15):
                     if self.options.problem_type not in RMS_POWER_BALANCE_DAE_TYPES:
                         raise ValueError("Adaptive BDF requires a PowerBalance RMS problem")
-                    bdf15 = self.options.integration_method == DynamicIntegrationMethod.DaeAdaptiveBdf15
-                    solver_class = AdaptiveBdf15Integration if bdf15 else AdaptiveBdf12Integration
-                    self.report_text(f"Simulating RMS event group {rms_events_group.name} with adaptive BDF1/{5 if bdf15 else 2}")
-                    bdf_controls = dict(
-                        initial_step=self.options.bdf_initial_step or None,
-                        minimum_step=self.options.bdf_min_step,
-                        maximum_step=self.options.bdf_max_step,
-                        maximum_order=self.options.bdf_max_order,
-                        maximum_steps=self.options.bdf_max_steps,
-                        maximum_failures=self.options.bdf_max_failures,
-                        suppress_algebraic=self.options.bdf_suppress_algebraic,
-                        linear_solver=self.options.bdf_linear_solver,
-                        sparse_solver_backend_provider=sparse_solver_backend_provider,
-                    ) if bdf15 else dict(sparse_solver_backend_provider=sparse_solver_backend_provider)
-                    solver = solver_class(
-                        problem=problem, t0=0, t_end=self.options.simulation_time,
-                        h=self.options.time_step, max_iter=self.options.max_iter,
-                        tolerance=self.options.tolerance,
-                        absolute_tolerance=self.options.bdf_absolute_tolerance,
-                        relative_tolerance=self.options.bdf_relative_tolerance,
-                        cancel_checker=self.is_cancel,
-                        **bdf_controls,
-                    )
+                    else:
+                        pass
+                    if self.options.integration_method == DynamicIntegrationMethod.DaeAdaptiveBdf15:
+                        self.report_text(f"Simulating RMS event group {rms_events_group.name} with adaptive BDF1/5")
+                        solver = AdaptiveBdf15Integration(
+                            problem=problem, t0=0, t_end=self.options.simulation_time,
+                            h=self.options.time_step, max_iter=self.options.max_iter,
+                            tolerance=self.options.tolerance,
+                            absolute_tolerance=self.options.bdf_absolute_tolerance,
+                            relative_tolerance=self.options.bdf_relative_tolerance,
+                            cancel_checker=self.is_cancel,
+                            initial_step=self.options.bdf_initial_step or None,
+                            minimum_step=self.options.bdf_min_step,
+                            maximum_step=self.options.bdf_max_step,
+                            maximum_order=self.options.bdf_max_order,
+                            maximum_steps=self.options.bdf_max_steps,
+                            maximum_failures=self.options.bdf_max_failures,
+                            suppress_algebraic=self.options.bdf_suppress_algebraic,
+                            linear_solver=self.options.bdf_linear_solver,
+                            sparse_solver_backend_provider=sparse_solver_backend_provider,
+                        )
+                    else:
+                        self.report_text(f"Simulating RMS event group {rms_events_group.name} with adaptive BDF1/2")
+                        solver = AdaptiveBdf12Integration(
+                            problem=problem, t0=0, t_end=self.options.simulation_time,
+                            h=self.options.time_step, max_iter=self.options.max_iter,
+                            tolerance=self.options.tolerance,
+                            absolute_tolerance=self.options.bdf_absolute_tolerance,
+                            relative_tolerance=self.options.bdf_relative_tolerance,
+                            cancel_checker=self.is_cancel,
+                            sparse_solver_backend_provider=sparse_solver_backend_provider,
+                        )
                 elif self.options.integration_method == DynamicIntegrationMethod.DaeBackEuler:
 
                     self.report_text(
@@ -269,7 +300,30 @@ class RmsSimulationDriver(DriverTemplate):
                     )
 
                     solver: BackEulerImplicitIntegration = (
-                        self._build_back_euler_solver(problem=problem, provider=sparse_solver_backend_provider))
+                        self._build_back_euler_solver(problem=problem, provider=sparse_solver_backend_provider,
+                                                      discretization=ImplicitDiscretization.BackwardEuler))
+
+                elif self.options.integration_method == DynamicIntegrationMethod.DaeTrapezoidal:
+
+                    self.report_text(
+                        f"Simulating RMS event group  {rms_events_group.name} with "
+                        f"{self.options.integration_method.value}"
+                    )
+
+                    # The trapezoidal rule runs on the same event-aware Newton solver.
+                    solver = self._build_back_euler_solver(problem=problem, provider=sparse_solver_backend_provider,
+                                                           discretization=ImplicitDiscretization.Trapezoidal)
+
+                elif self.options.integration_method == DynamicIntegrationMethod.DaeMidpoint:
+
+                    self.report_text(
+                        f"Simulating RMS event group  {rms_events_group.name} with "
+                        f"{self.options.integration_method.value}"
+                    )
+
+                    # The implicit midpoint rule runs on the same event-aware Newton solver.
+                    solver = self._build_back_euler_solver(problem=problem, provider=sparse_solver_backend_provider,
+                                                           discretization=ImplicitDiscretization.Midpoint)
 
                 else:
                     self.logger.add_info("Falling back to DAE-BackEuler method")
@@ -278,7 +332,8 @@ class RmsSimulationDriver(DriverTemplate):
                         f"Simulating RMS event group  {rms_events_group.name} with back euler as fallback"
                     )
 
-                    solver = self._build_back_euler_solver(problem=problem, provider=sparse_solver_backend_provider)
+                    solver = self._build_back_euler_solver(problem=problem, provider=sparse_solver_backend_provider,
+                                                           discretization=ImplicitDiscretization.BackwardEuler)
 
                 native_session: ManufacturerNativeRuntimeSession | None = None
                 if len(self.grid.manufacturer_native_models) > 0:

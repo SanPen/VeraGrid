@@ -391,7 +391,10 @@ class DynamicDevice(PhysicalDevice):
                     # Duplicating the template avoids mutating shared library blocks,
                     # and bus variables are rebound to this specific device instance.
                     rms_mdl: Block = duplicate_block(
-                        val.block, var_factory, preserve_external_network_connections=True,
+                        block=val.block,
+                        var_factory=var_factory,
+                        preserve_external_network_connections=True,
+                        copy_diagram=True,
                     )
                     rms_mdl.name = val.name
                     connect_bus_variables_rms(self, rms_mdl, var_factory)
@@ -443,7 +446,11 @@ class DynamicDevice(PhysicalDevice):
                     # The attachment normalizers read ``self.emt_model`` while they
                     # rebuild the saved root contract, so publish the new block
                     # before attaching it to the buses.
-                    emt_mdl: Block = duplicate_block(val.block, var_factory)
+                    emt_mdl: Block = duplicate_block(
+                        block=val.block,
+                        var_factory=var_factory,
+                        copy_diagram=True,
+                    )
                     emt_mdl.name = val.name
                     self.emt_model = emt_mdl
                     connect_bus_variables_emt(self,

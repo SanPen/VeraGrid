@@ -36,6 +36,7 @@ from VeraGridEngine.IO.raw.raw_types import RawAreaLike, RawBranchLike, RawBusLi
     RawSubstationLike, RawSubstationSwitchingDeviceLike, RawSwitchedShuntLike, RawSystemSwitchingDeviceLike, \
     RawTransformerLike, RawTwoTerminalDCLineLike, RawVscDCLineLike, RawZoneLike
 from VeraGridEngine.IO.raw.versioned.base.multi_section_line import RawMultiLineSection
+from VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc import RawMultiTerminalDC, RawMultiTerminalDCConverter, RawMultiTerminalDCBus, RawMultiTerminalDCLink
 from VeraGridEngine.IO.raw.versioned.base.area import RawArea
 from VeraGridEngine.IO.raw.versioned.base.branch import RawBranch
 from VeraGridEngine.IO.raw.versioned.base.bus import RawBus
@@ -88,6 +89,10 @@ class PsseCircuit(RawObject, BaseCircuit):
         PsseProperty(property_name='gne', rawx_key='gne', class_type=RawGneDevice),
         PsseProperty(property_name='indiction_tables', rawx_key='impcor', class_type=RawImpedanceCorrectionTable),
         PsseProperty(property_name='multi_line_sections', rawx_key='msline', class_type=RawMultiLineSection),
+        PsseProperty(property_name='multi_terminal_dc_networks', rawx_key='ntermdc', class_type=RawMultiTerminalDC),
+        PsseProperty(property_name='multi_terminal_dc_converters', rawx_key='ntermdcconv', class_type=RawMultiTerminalDCConverter),
+        PsseProperty(property_name='multi_terminal_dc_buses', rawx_key='ntermdcbus', class_type=RawMultiTerminalDCBus),
+        PsseProperty(property_name='multi_terminal_dc_links', rawx_key='ntermdclink', class_type=RawMultiTerminalDCLink),
         # Documents are registered circuit collections, but not RAWX network sections.
         PsseProperty(property_name='sub_files', rawx_key='', class_type=RawSub, file_type=PsseFileType.SUB),
         PsseProperty(property_name='mon_files', rawx_key='', class_type=RawMon, file_type=PsseFileType.MON),
@@ -130,6 +135,10 @@ class PsseCircuit(RawObject, BaseCircuit):
         "gne",
         "indiction_tables",
         "multi_line_sections",
+        "multi_terminal_dc_networks",
+        "multi_terminal_dc_converters",
+        "multi_terminal_dc_buses",
+        "multi_terminal_dc_links",
         "sub_files",
         "mon_files",
         "con_files",
@@ -202,6 +211,10 @@ class PsseCircuit(RawObject, BaseCircuit):
         self.indiction_tables: List[RawImpedanceCorrectionTableLike] = list()
 
         self.multi_line_sections: List[RawMultiLineSectionLike] = list()
+        self.multi_terminal_dc_networks: list[RawMultiTerminalDC] = list()
+        self.multi_terminal_dc_converters: list[RawMultiTerminalDCConverter] = list()
+        self.multi_terminal_dc_buses: list[RawMultiTerminalDCBus] = list()
+        self.multi_terminal_dc_links: list[RawMultiTerminalDCLink] = list()
 
         # Preserve complete file semantics instead of flattening away headers and order.
         self.sub_files: list[RawSub] = list()

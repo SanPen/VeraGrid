@@ -15,6 +15,10 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.unit_system import SiennaUnitSystem
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import parse_sienna_operational_flow_limit
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
+from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import sienna_operational_flow_limit_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
 
 class SiennaDiscreteControlledACBranch(SiennaSchemaModel):
     """Expose every declared DiscreteControlledACBranch property through fixed slots."""
@@ -52,8 +56,6 @@ def parse_sienna_discrete_controlled_ac_branch(data: dict[str, Any]) -> SiennaDi
     :return: Typed DiscreteControlledACBranch object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import parse_sienna_operational_flow_limit
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
     return SiennaDiscreteControlledACBranch(id=get_required_value(data, 'id', 'DiscreteControlledACBranch'), name=get_required_value(data, 'name', 'DiscreteControlledACBranch'), available=get_required_value(data, 'available', 'DiscreteControlledACBranch'), active_power_flow=get_required_value(data, 'active_power_flow', 'DiscreteControlledACBranch'), reactive_power_flow=get_required_value(data, 'reactive_power_flow', 'DiscreteControlledACBranch'), arc=get_required_value(data, 'arc', 'DiscreteControlledACBranch'), base_power=get_required_value(data, 'base_power', 'DiscreteControlledACBranch'), power_units=parse_sienna_unit_system(get_required_value(data, 'power_units', 'DiscreteControlledACBranch')), r=get_required_value(data, 'r', 'DiscreteControlledACBranch'), x=get_required_value(data, 'x', 'DiscreteControlledACBranch'), rating=get_required_value(data, 'rating', 'DiscreteControlledACBranch'), rating_b=data.get('rating_b', None), rating_c=data.get('rating_c', None), operational_flow_limit=None if data.get('operational_flow_limit', None) is None else parse_sienna_operational_flow_limit(data.get('operational_flow_limit', None)), discrete_branch_type=data.get('discrete_branch_type', None), branch_status=data.get('branch_status', None), normal_branch_status=data.get('normal_branch_status', None))
 
 def sienna_discrete_controlled_ac_branch_to_json(value: SiennaDiscreteControlledACBranch) -> dict[str, Any]:
@@ -62,6 +64,4 @@ def sienna_discrete_controlled_ac_branch_to_json(value: SiennaDiscreteControlled
     :param value: Typed DiscreteControlledACBranch object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import sienna_operational_flow_limit_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
     return {'id': value.id, 'name': value.name, 'available': value.available, 'active_power_flow': value.active_power_flow, 'reactive_power_flow': value.reactive_power_flow, 'arc': value.arc, 'base_power': value.base_power, 'power_units': sienna_unit_system_to_json(value.power_units), 'r': value.r, 'x': value.x, 'rating': value.rating, 'rating_b': value.rating_b, 'rating_c': value.rating_c, 'operational_flow_limit': None if value.operational_flow_limit is None else sienna_operational_flow_limit_to_json(value.operational_flow_limit), 'discrete_branch_type': value.discrete_branch_type, 'branch_status': value.branch_status, 'normal_branch_status': value.normal_branch_status}

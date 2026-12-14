@@ -47,6 +47,7 @@ Profile-enabled properties: `active`, `is_slack`, `Vm0`, `Va0`, `Vmin`, `Vmax`.
 |country            |Country            |      |False    |         |Country of the bus                                      |False      |       |
 |area               |Area               |      |False    |         |Area of the bus                                         |False      |       |
 |zone               |Zone               |      |False    |         |Zone of the bus                                         |False      |       |
+|bidding_zone       |Bidding zone       |      |False    |         |Market bidding zone of the bus                          |False      |       |
 |substation         |Substation         |      |False    |         |Substation of the bus.                                  |False      |       |
 |voltage_level      |Voltage level      |      |False    |         |Voltage level of the bus.                               |False      |       |
 |bus_bar            |BusBar             |      |False    |         |Busbar associated to the bus.                           |False      |       |

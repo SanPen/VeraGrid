@@ -1,0 +1,85 @@
+{
+  "files": 92,
+  "unique_explicit_setting_records": 92,
+  "values": {
+    "i_mot": [
+      0,
+      1
+    ],
+    "idfig": [
+      0,
+      1,
+      2
+    ],
+    "bustp": [
+      "AS",
+      "PQ"
+    ],
+    "pmode": [
+      0,
+      1,
+      2
+    ],
+    "ngnum": [
+      1,
+      2,
+      3
+    ],
+    "iAstabint": [
+      0,
+      1
+    ],
+    "i_mode": [
+      0,
+      1,
+      2
+    ],
+    "i_cage": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "i_sat": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "nslty": [
+      0,
+      1,
+      2
+    ],
+    "nphase": [
+      1,
+      3
+    ],
+    "i_cdisp": [
+      0,
+      1
+    ],
+    "i_trans": [
+      0,
+      1
+    ],
+    "i_freqVar": [
+      0,
+      1
+    ],
+    "iconfed": [
+      0,
+      1
+    ],
+    "iopt_slip": [
+      0,
+      1
+    ],
+    "i_1pModel": [
+      0,
+      1,
+      2
+    ]
+  },
+  "verification": "SHA256, native return codes, DGS selector columns and referenced TypAsmo checked"
+}

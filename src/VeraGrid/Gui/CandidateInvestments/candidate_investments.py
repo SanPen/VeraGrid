@@ -19,13 +19,14 @@ from VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candid
     ReinforcementCandidate,
 )
 from VeraGrid.Gui.Diagrams.SchematicWidget.schematic_widget import SchematicWidget
+from VeraGrid.Gui.Diagrams.SchematicWidget.Substation.bus_graphics import BusGraphicItem
 from VeraGrid.Gui.Diagrams.MapWidget.grid_map_widget import GridMapWidget
 from VeraGrid.Gui.general_dialogues import LogsDialogue
 from VeraGrid.Gui.dialog_lifecycle import exec_dialog_safely
 from VeraGrid.Gui.messages import warning_msg
 
 if TYPE_CHECKING:
-    from VeraGrid.Gui.Main.SubClasses.simulations import SimulationsMain
+    from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
 
 
 class CandidateInvestmentsWindow(QtWidgets.QDialog):
@@ -39,9 +40,9 @@ class CandidateInvestmentsWindow(QtWidgets.QDialog):
     as investments, mirroring the ``ProceduralGridWindow`` accept flow.
     """
 
-    def __init__(self, app: SimulationsMain, parent=None):
+    def __init__(self, app: VeraGridMainGUI, parent=None):
         """
-        :param app: The main application (SimulationsMain).
+        :param app: The main application (VeraGridMainGUI).
         :param parent: Optional Qt parent.
         """
         QtWidgets.QDialog.__init__(self, parent)
@@ -143,7 +144,8 @@ class CandidateInvestmentsWindow(QtWidgets.QDialog):
 
         driver = CandidateGenerationDriver(grid=self.app.circuit,
                                            options=options,
-                                           pf_options=pf_options)
+                                           pf_options=pf_options,
+                                           scn_idx=self.app.database_tab.get_time_series_scn_idx())
 
         QtWidgets.QApplication.setOverrideCursor(QtGui.QCursor(QtCore.Qt.CursorShape.WaitCursor))
         try:
@@ -185,7 +187,7 @@ class CandidateInvestmentsWindow(QtWidgets.QDialog):
             return
 
         logger = Logger()
-        new_devices: List[dev.EditableDevice] = list()
+        new_devices: List[dev.Line | dev.ControllableShunt | dev.StaticGenerator | dev.Battery] = list()
 
         for candidate in self._candidates:
             group = dev.InvestmentsGroup(idtag=None,
@@ -216,7 +218,10 @@ class CandidateInvestmentsWindow(QtWidgets.QDialog):
 
         self.close()
 
-    def _draw_new_devices(self, new_devices: List[dev.EditableDevice]) -> None:
+    def _draw_new_devices(
+            self,
+            new_devices: List[dev.Line | dev.ControllableShunt | dev.StaticGenerator | dev.Battery],
+    ) -> None:
         """
         Draw newly created devices on the currently selected diagram widget, if any. A new line
         connects two existing buses and uses the line-drawing path; an injection device (shunt
@@ -229,7 +234,7 @@ class CandidateInvestmentsWindow(QtWidgets.QDialog):
         else:
             pass
 
-        diagram = self.app.get_selected_diagram_widget()
+        diagram = self.app.diagrams_tab.get_selected_diagram_widget()
         if diagram is None:
             return
         else:
@@ -241,13 +246,15 @@ class CandidateInvestmentsWindow(QtWidgets.QDialog):
                     pass  # already drawn
                 elif isinstance(device, dev.Line):
                     diagram.add_api_line(branch=device)
-                else:
+                elif device.bus is not None:
                     # Injection device: attach to its host bus's existing graphic item, if drawn.
                     bus_graphic = diagram.graphics_manager.query(elm=device.bus)
-                    if bus_graphic is not None:
+                    if isinstance(bus_graphic, BusGraphicItem):
                         bus_graphic.add_object(api_obj=device)
                     else:
                         pass  # host bus not on this diagram; nothing to attach to
+                else:
+                    pass
         elif isinstance(diagram, GridMapWidget):
             for device in new_devices:
                 if diagram.graphics_manager.query(elm=device) is not None:

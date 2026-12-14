@@ -466,54 +466,44 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
 <context>
     <name>AiChatDialog</name>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="14"/>
         <source>AI dialogue</source>
-        <translation>AI ダイアログ</translation>
+        <translation type="vanished">AI ダイアログ</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="36"/>
         <source>Dialogue</source>
-        <translation>対話</translation>
+        <translation type="vanished">対話</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="135"/>
         <source>Ask about the active VeraGrid project, the selected study or the current network model.</source>
-        <translation>アクティブな VeraGrid プロジェクト、選択したスタディ、または現在のネットワーク モデルについて質問します。</translation>
+        <translation type="vanished">アクティブな VeraGrid プロジェクト、選択したスタディ、または現在のネットワーク モデルについて質問します。</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="167"/>
         <source>Clear chat</source>
-        <translation>クリアチャット</translation>
+        <translation type="vanished">クリアチャット</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="180"/>
         <source>Ready.</source>
-        <translation>準備ができて。</translation>
+        <translation type="vanished">準備ができて。</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="190"/>
         <source>Send</source>
-        <translation>送信</translation>
+        <translation type="vanished">送信</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="201"/>
         <source>Settings</source>
-        <translation>設定</translation>
+        <translation type="vanished">設定</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="213"/>
         <source>Ollama</source>
-        <translation>Ollama</translation>
+        <translation type="vanished">Ollama</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="219"/>
         <source>Status</source>
-        <translation>ステータス</translation>
+        <translation type="vanished">ステータス</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="226"/>
         <source>Checked automatically when the chat opens.</source>
-        <translation>チャットを開くと自動的にチェックされます。</translation>
+        <translation type="vanished">チャットを開くと自動的にチェックされます。</translation>
     </message>
     <message>
         <source>Local AI</source>
@@ -540,9 +530,8 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
         <translation type="vanished">モデルパス</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="274"/>
         <source>Timeout [s]</source>
-        <translation>タイムアウト[秒]</translation>
+        <translation type="vanished">タイムアウト[秒]</translation>
     </message>
     <message>
         <source>Context tokens</source>
@@ -597,35 +586,31 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
         <translation type="vanished">APIプロバイダー</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="250"/>
         <source>Model</source>
-        <translation>モデル</translation>
+        <translation type="vanished">モデル</translation>
     </message>
     <message>
         <source>API AI settings</source>
         <translation type="vanished">API AI 設定</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="236"/>
         <source>Base URL</source>
-        <translation>ベースURL</translation>
+        <translation type="vanished">ベースURL</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="243"/>
         <source>http://localhost:11434/v1</source>
-        <translation>http://localhost:11434/v1</translation>
+        <translation type="vanished">http://localhost:11434/v1</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="267"/>
         <source>Refresh</source>
-        <translation>リフレッシュ</translation>
+        <translation type="vanished">リフレッシュ</translation>
     </message>
 </context>
 <context>
     <name>AiChatDialogue</name>
     <message>
         <source>VeraGrid AI dialogue</source>
-        <translation>VeraGrid AI ダイアログ</translation>
+        <translation type="vanished">VeraGrid AI ダイアログ</translation>
     </message>
     <message>
         <source>Pick or type a GGUF file name</source>
@@ -637,7 +622,7 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
     </message>
     <message>
         <source>VeraGrid AI</source>
-        <translation>VeraGrid AI</translation>
+        <translation type="vanished">VeraGrid AI</translation>
     </message>
     <message>
         <source>Scan the configured path for GGUF files.</source>
@@ -657,167 +642,210 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
     </message>
     <message>
         <source>Type a message before sending.</source>
-        <translation>送信する前にメッセージを入力してください。</translation>
+        <translation type="vanished">送信する前にメッセージを入力してください。</translation>
     </message>
     <message>
         <source>Resolve the pending tool approval or clear the chat first.</source>
-        <translation>まず保留中のツールの承認を解決するか、チャットをクリアしてください。</translation>
+        <translation type="vanished">まず保留中のツールの承認を解決するか、チャットをクリアしてください。</translation>
     </message>
     <message>
         <source>Stopping AI turn...</source>
-        <translation>AI ターンを停止しています...</translation>
+        <translation type="vanished">AI ターンを停止しています...</translation>
     </message>
     <message>
         <source>There is no running AI turn to stop.</source>
-        <translation>実行中の AI に停止するターンはありません。</translation>
+        <translation type="vanished">実行中の AI に停止するターンはありません。</translation>
     </message>
     <message>
         <source>Running simulation and analyzing the results...</source>
-        <translation>シミュレーションを実行して結果を分析しています...</translation>
+        <translation type="vanished">シミュレーションを実行して結果を分析しています...</translation>
     </message>
     <message>
         <source>There is no pending tool call to approve.</source>
-        <translation>承認が必要な保留中のツール呼び出しはありません。</translation>
+        <translation type="vanished">承認が必要な保留中のツール呼び出しはありません。</translation>
     </message>
     <message>
         <source>Wait for the current AI turn to finish.</source>
-        <translation>現在の AI ターンが終了するまで待ちます。</translation>
+        <translation type="vanished">現在の AI ターンが終了するまで待ちます。</translation>
     </message>
     <message>
         <source>Running AI turn...</source>
-        <translation>AI ターンを実行中...</translation>
+        <translation type="vanished">AI ターンを実行中...</translation>
     </message>
     <message>
         <source>Generating response</source>
-        <translation>応答の生成</translation>
+        <translation type="vanished">応答の生成</translation>
     </message>
     <message>
         <source>Running AI turn</source>
-        <translation>AI ターンを実行中</translation>
+        <translation type="vanished">AI ターンを実行中</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation>停止</translation>
+        <translation type="vanished">停止</translation>
     </message>
     <message>
         <source>Send</source>
-        <translation>送信</translation>
+        <translation type="vanished">送信</translation>
     </message>
     <message>
         <source>You</source>
-        <translation>あなた</translation>
+        <translation type="vanished">あなた</translation>
     </message>
     <message>
         <source>Tool</source>
-        <translation>道具</translation>
+        <translation type="vanished">道具</translation>
     </message>
     <message>
         <source>AI turn failed: {error_message}</source>
-        <translation>AIのターンが失敗しました: {error_message}</translation>
+        <translation type="vanished">AIのターンが失敗しました: {error_message}</translation>
     </message>
     <message>
         <source>Checking automatically when the chat opens.</source>
-        <translation>チャットを開くと自動的にチェックします。</translation>
+        <translation type="vanished">チャットを開くと自動的にチェックします。</translation>
     </message>
     <message>
         <source>Could not refresh models: {error_message}</source>
-        <translation>モデルを更新できませんでした: {error_message}</translation>
+        <translation type="vanished">モデルを更新できませんでした: {error_message}</translation>
     </message>
     <message>
         <source>Loaded {model_count} models from the backend.</source>
-        <translation>バックエンドから{model_count}個のモデルを読み込みました。</translation>
+        <translation type="vanished">バックエンドから{model_count}個のモデルを読み込みました。</translation>
     </message>
     <message>
         <source>Not ready. {error_message}</source>
-        <translation>準備ができていません。{error_message}</translation>
+        <translation type="vanished">準備ができていません。{error_message}</translation>
     </message>
     <message>
         <source>Ollama base URL</source>
-        <translation>OllamaベースURL</translation>
+        <translation type="vanished">OllamaベースURL</translation>
     </message>
     <message>
         <source>Ollama did not report models: {error_message}</source>
-        <translation>Ollamaがモデルを報告しませんでした: {error_message}</translation>
+        <translation type="vanished">Ollamaがモデルを報告しませんでした: {error_message}</translation>
     </message>
     <message>
         <source>Ollama is ready.</source>
-        <translation>Ollamaは準備ができています。</translation>
+        <translation type="vanished">Ollamaは準備ができています。</translation>
     </message>
     <message>
         <source>Ollama is running, but it reported no installed models.</source>
-        <translation>Ollamaは実行されていますが、インストールされているモデルは報告されていません。</translation>
+        <translation type="vanished">Ollamaは実行されていますが、インストールされているモデルは報告されていません。</translation>
     </message>
     <message>
         <source>Ollama is running. Loaded {model_count} models.</source>
-        <translation>Ollamaは実行中です。{model_count}個のモデルを読み込みました。</translation>
+        <translation type="vanished">Ollamaは実行中です。{model_count}個のモデルを読み込みました。</translation>
     </message>
     <message>
         <source>Ollama model</source>
-        <translation>Ollamaモデル</translation>
+        <translation type="vanished">Ollamaモデル</translation>
     </message>
     <message>
         <source>Ollama reports installed models automatically</source>
-        <translation>Ollamaがインストール済みモデルを自動的に報告します</translation>
+        <translation type="vanished">Ollamaがインストール済みモデルを自動的に報告します</translation>
     </message>
     <message>
         <source>Ollama will be detected and checked automatically when the chat opens.</source>
-        <translation>チャットを開くと、Ollamaが自動的に検出され、チェックされます。</translation>
+        <translation type="vanished">チャットを開くと、Ollamaが自動的に検出され、チェックされます。</translation>
     </message>
     <message>
         <source>Pick or type an Ollama model</source>
-        <translation>Ollamaモデルを選択または入力してください</translation>
+        <translation type="vanished">Ollamaモデルを選択または入力してください</translation>
     </message>
     <message>
         <source>Query Ollama for models.</source>
-        <translation>Ollamaにモデルを問い合わせます。</translation>
+        <translation type="vanished">Ollamaにモデルを問い合わせます。</translation>
     </message>
     <message>
         <source>Refreshing models from Ollama...</source>
-        <translation>Ollamaからモデルを更新中...</translation>
+        <translation type="vanished">Ollamaからモデルを更新中...</translation>
     </message>
     <message>
         <source>Refreshing models from the configured backend...</source>
-        <translation>設定されたバックエンドからモデルを更新中...</translation>
+        <translation type="vanished">設定されたバックエンドからモデルを更新中...</translation>
     </message>
     <message>
         <source>Reply with one short greeting sentence. Say that VeraGrid AI is ready and Ollama is working with model {model_name}. Do not ask a question.</source>
-        <translation>短い挨拶文で返信してください。VeraGrid AIが準備完了であり、Ollamaがモデル {model_name} で動作していると述べてください。質問はしないでください。</translation>
+        <translation type="vanished">短い挨拶文で返信してください。VeraGrid AIが準備完了であり、Ollamaがモデル {model_name} で動作していると述べてください。質問はしないでください。</translation>
     </message>
     <message>
         <source>Running, but no installed models were reported.</source>
-        <translation>実行中ですが、インストールされているモデルは報告されていません。</translation>
+        <translation type="vanished">実行中ですが、インストールされているモデルは報告されていません。</translation>
     </message>
     <message>
         <source>Running. Using {model_name}.</source>
-        <translation>実行中。{model_name} を使用しています。</translation>
+        <translation type="vanished">実行中。{model_name} を使用しています。</translation>
     </message>
     <message>
         <source>Running. {model_count} installed models reported.</source>
-        <translation>実行中。{model_count}個のインストール済みモデルが報告されました。</translation>
+        <translation type="vanished">実行中。{model_count}個のインストール済みモデルが報告されました。</translation>
     </message>
     <message>
         <source>The Ollama base URL field is empty.</source>
-        <translation>OllamaベースURLフィールドが空です。</translation>
+        <translation type="vanished">OllamaベースURLフィールドが空です。</translation>
     </message>
     <message>
         <source>The base URL field is empty.</source>
-        <translation>ベースURLフィールドが空です。</translation>
+        <translation type="vanished">ベースURLフィールドが空です。</translation>
     </message>
     <message>
         <source>The model field is empty.</source>
-        <translation>モデルフィールドが空です。</translation>
+        <translation type="vanished">モデルフィールドが空です。</translation>
     </message>
     <message>
         <source>Turn completed.</source>
-        <translation>ターンが完了しました。</translation>
+        <translation type="vanished">ターンが完了しました。</translation>
     </message>
     <message>
         <source>VeraGrid checks Ollama automatically and uses the model reported by the local server.</source>
-        <translation>VeraGridはOllamaを自動的にチェックし、ローカルサーバーによって報告されたモデルを使用します。</translation>
+        <translation type="vanished">VeraGridはOllamaを自動的にチェックし、ローカルサーバーによって報告されたモデルを使用します。</translation>
     </message>
     <message>
         <source>http://localhost:11434/v1</source>
-        <translation>http://localhost:11434/v1</translation>
+        <translation type="vanished">http://localhost:11434/v1</translation>
+    </message>
+</context>
+<context>
+    <name>AiConnectionSettingsWidget</name>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="13"/>
+        <source>AI connection</source>
+        <translation>AI接続</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="16"/>
+        <source>Local agent access</source>
+        <translation>ローカルエージェントへのアクセス</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="18"/>
+        <source>Connect a trusted coding agent to this open VeraGrid window. The agent can run Python with your permissions and change the project and files.</source>
+        <translation>信頼できるコーディングエージェントをこの開いているVeraGridウィンドウに接続します。エージェントは、お客様の権限でPythonを実行し、プロジェクトやファイルを変更できます。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="19"/>
+        <source>Disconnected</source>
+        <translation>切断済み</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="21"/>
+        <source>Enable AI agent connection</source>
+        <translation>AIエージェント接続を有効にする</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="22"/>
+        <source>Copy connection instructions</source>
+        <translation>接続手順をコピー</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="23"/>
+        <source>Disconnect AI agent</source>
+        <translation>AIエージェントから切断</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="26"/>
+        <source>Enable the connection to see instructions for your agent.</source>
+        <translation>接続を有効にすると、エージェントの指示が表示されます。</translation>
     </message>
 </context>
 <context>
@@ -873,16 +901,60 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
         <source>{device_name} plot</source>
         <translation>{device_name}のプロット</translation>
     </message>
+    <message>
+        <source>Center view</source>
+        <translation type="vanished">中央ビュー</translation>
+    </message>
+    <message>
+        <source>Consolidate coordinates</source>
+        <translation type="vanished">座標を統合する</translation>
+    </message>
+    <message>
+        <source>Delete selected</source>
+        <translation type="vanished">選択したものを削除</translation>
+    </message>
+    <message>
+        <source>Record video</source>
+        <translation type="vanished">ビデオを録画する</translation>
+    </message>
+    <message>
+        <source>Take picture</source>
+        <translation type="vanished">写真を撮る</translation>
+    </message>
+    <message>
+        <source>Zoom in</source>
+        <translation type="vanished">ズームイン</translation>
+    </message>
+    <message>
+        <source>Zoom out</source>
+        <translation type="vanished">ズームアウト</translation>
+    </message>
+    <message>
+        <source>Element in use</source>
+        <translation>使用中の要素</translation>
+    </message>
+    <message>
+        <source>The element is still referenced by: {names}</source>
+        <translation>この要素は、以下の要素から参照されています: {names}</translation>
+    </message>
 </context>
 <context>
     <name>BaseMainGui</name>
     <message>
         <source>Are you sure that you want to cancel the simulation?</source>
-        <translation>シミュレーションをキャンセルしますか？よろしいですか？</translation>
+        <translation type="vanished">シミュレーションをキャンセルしますか？よろしいですか？</translation>
     </message>
     <message>
         <source>Unlocking the UI may cause crash depending on the conditions. Are you sure?</source>
-        <translation>UIのロック解除は、状況によってはクラッシュを引き起こす可能性があります。よろしいですか？</translation>
+        <translation type="vanished">UIのロック解除は、状況によってはクラッシュを引き起こす可能性があります。よろしいですか？</translation>
+    </message>
+    <message>
+        <source>Could not convert referenced lines: {names}</source>
+        <translation type="vanished">参照されたラインの変換に失敗しました: {names}</translation>
+    </message>
+    <message>
+        <source>Harmonics 3ph</source>
+        <translation type="vanished">3相高調波</translation>
     </message>
 </context>
 <context>
@@ -908,54 +980,77 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
         <translation>toolBar</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="237"/>
         <source>CheckModel</source>
-        <translation>CheckModel</translation>
+        <translation type="vanished">CheckModel</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="240"/>
         <source>Inspect model</source>
-        <translation>モデルの検査</translation>
+        <translation type="vanished">モデルの検査</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="252"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="238"/>
         <source>Center</source>
         <translation>中心</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="264"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="250"/>
         <source>Zoom in</source>
         <translation>ズームイン</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="276"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="262"/>
         <source>Zoom out</source>
         <translation>ズームアウト</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="291"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="277"/>
+        <source>Grid and snapping</source>
+        <translation>グリッドとスナップ</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="292"/>
         <source>Delete all</source>
         <translation>すべて削除</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="294"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="295"/>
         <source>Delete all blocks to start from scratch.</source>
         <translation>すべてのブロックを削除して最初から始めます。</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="306"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="307"/>
         <source>Validate</source>
         <translation>検証する</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="318"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="310"/>
+        <source>Validate and inspect the model</source>
+        <translation>モデルの検証と検査</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="322"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="321"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="325"/>
+        <source>Accept and save the model changes</source>
+        <translation>モデルの変更を承認して保存</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="328"/>
         <source>Ctrl+S</source>
         <translation>Ctrl+S</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="340"/>
+        <source>Export selected models</source>
+        <translation>選択したモデルのエクスポート</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="343"/>
+        <source>Export the selected block models as a user symbolic VeraGrid archive.</source>
+        <translation>選択したブロックモデルをユーザーシンボリックなVeraGridアーカイブとしてエクスポートします。</translation>
     </message>
     <message>
         <source>Variables</source>
@@ -1059,6 +1154,29 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
     </message>
 </context>
 <context>
+    <name>BranchRatingSettingsWidget</name>
+    <message>
+        <location filename="../Settings/branch_rating_settings_ui.ui" line="100"/>
+        <source>Branch rating</source>
+        <translation>ブランチの評価</translation>
+    </message>
+    <message>
+        <location filename="../Settings/branch_rating_settings_ui.ui" line="172"/>
+        <source>Branch rating factor</source>
+        <translation>ブランチ評価係数</translation>
+    </message>
+    <message>
+        <location filename="../Settings/branch_rating_settings_ui.ui" line="179"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Factor to aply to the branch calculated power to use as rating&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;定格として使用するブランチ計算電力に適用する係数&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/branch_rating_settings_ui.ui" line="198"/>
+        <source>override values</source>
+        <translation>値を上書きする</translation>
+    </message>
+</context>
+<context>
     <name>BusGraphicItem</name>
     <message>
         <source>Do you want to update the time series active status accordingly?</source>
@@ -1070,7 +1188,7 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
     </message>
     <message>
         <source>The api object is none :(</source>
-        <translation>APIオブジェクトがNoneです :(</translation>
+        <translation type="vanished">APIオブジェクトがNoneです :(</translation>
     </message>
     <message>
         <source>Update time series active status</source>
@@ -1085,26 +1203,69 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
     </message>
 </context>
 <context>
+    <name>CascadingSettingsWidget</name>
+    <message>
+        <location filename="../Settings/cascading_settings_ui.ui" line="9"/>
+        <source>Number of islands produced until the analysis stops</source>
+        <translation>解析が停止するまでに生成される島の数</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cascading_settings_ui.ui" line="67"/>
+        <source>Cascading</source>
+        <translation>カスケード</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cascading_settings_ui.ui" line="77"/>
+        <source>Aditional islands until stop</source>
+        <translation>停留所までの追加の島</translation>
+    </message>
+</context>
+<context>
     <name>CatalogueElementsDialog</name>
     <message>
-        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="6"/>
+        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="14"/>
         <source>Add catalogue elements</source>
         <translation>カタログ要素を追加する</translation>
     </message>
     <message>
-        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="18"/>
+        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="32"/>
         <source>Select the catalogue elements to add</source>
         <translation>追加するカタログ要素を選択してください</translation>
     </message>
     <message>
-        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="46"/>
+        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="60"/>
         <source>Select all</source>
         <translation>すべて選択</translation>
     </message>
     <message>
-        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="53"/>
+        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="74"/>
         <source>Select none</source>
         <translation>何も選択しない</translation>
+    </message>
+    <message>
+        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="101"/>
+        <source>Import selected models</source>
+        <translation>選択したモデルをインポート</translation>
+    </message>
+    <message>
+        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="104"/>
+        <source>Import models</source>
+        <translation>モデルをインポート</translation>
+    </message>
+</context>
+<context>
+    <name>CatalogueExportDialogue</name>
+    <message>
+        <source>Custom Catalogue Export</source>
+        <translation>カスタムカタログのエクスポート</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>輸出</translation>
+    </message>
+    <message>
+        <source>Save the circuit equipment catalogue to a reusable custom catalogue file.</source>
+        <translation>回路機器カタログを再利用可能なカスタムカタログファイルに保存します。</translation>
     </message>
 </context>
 <context>
@@ -1206,7 +1367,7 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_export_gui.ui" line="283"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_export_gui.ui" line="296"/>
         <source>Export</source>
         <translation>輸出</translation>
     </message>
@@ -1226,41 +1387,57 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
     <name>CgmesImportDialog</name>
     <message>
         <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="14"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="45"/>
         <source>CGMES Import</source>
         <translation>CGMES インポート</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="26"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="70"/>
+        <source>Select CGMES files...</source>
+        <translation>CGMESファイルを...選択</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="81"/>
+        <source>Add files...</source>
+        <translation>ファイルを追加...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="92"/>
+        <source>Clear</source>
+        <translation>クリア</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="108"/>
         <source>CGMES Version</source>
         <translation>CGMES バージョン</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="36"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="118"/>
         <source>Topology Mode</source>
         <translation>トポロジーモード</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="46"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="128"/>
         <source>Recovery Mode</source>
         <translation>リカバリーモード</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="56"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="138"/>
         <source>Map areas like RAW (Region→Area, SubRegion→Zone)</source>
         <translation>RAW のようなエリアをマップ (リージョン→エリア、SubRegion→ゾーン)</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="63"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="145"/>
         <source>Try mapping DC network to HVDC line devices</source>
         <translation>DC ネットワークを HVDC 回線デバイスにマッピングしてみてください</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="70"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="152"/>
         <source>Create one busbar section per connectivity node</source>
         <translation>接続ノードごとに 1 つのバスバー セクションを作成します</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="90"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="194"/>
         <source>Import</source>
         <translation>輸入</translation>
     </message>
@@ -1270,6 +1447,26 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
     <message>
         <source>CGMES import</source>
         <translation>CGMESインポート</translation>
+    </message>
+    <message>
+        <source>1. Import Options</source>
+        <translation>1. インポートオプション</translation>
+    </message>
+    <message>
+        <source>2. CGMES Explorer</source>
+        <translation>2. CGMESエクスプローラー</translation>
+    </message>
+    <message>
+        <source>CGMES files (*.zip *.xml *.rdf);;All files (*)</source>
+        <translation>CGMESファイル (*.zip *.xml *.rdf);;すべてのファイル (*)</translation>
+    </message>
+    <message>
+        <source>Select CGMES files</source>
+        <translation>CGMESファイルをすべて選択</translation>
+    </message>
+    <message>
+        <source>Select CGMES files first.</source>
+        <translation>まずCGMESファイルをすべて選択してください。</translation>
     </message>
 </context>
 <context>
@@ -1288,54 +1485,221 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
     </message>
 </context>
 <context>
+    <name>CimExportDialogue</name>
+    <message>
+        <source>CIM (*.xml)</source>
+        <translation>CIM (*.xml)</translation>
+    </message>
+    <message>
+        <source>CIM Export</source>
+        <translation>CIMエクスポート</translation>
+    </message>
+    <message>
+        <source>Export the active circuit to a CIM XML file (.xml).</source>
+        <translation>アクティブな回路をCIM XMLファイル（.xml）にエクスポートします。</translation>
+    </message>
+</context>
+<context>
+    <name>CimImportDialogue</name>
+    <message>
+        <source>CIM (*.xml *.zip)</source>
+        <translation>CIM (*.xml *.zip)</translation>
+    </message>
+    <message>
+        <source>CIM Import</source>
+        <translation>CIMインポート</translation>
+    </message>
+    <message>
+        <source>CIM XML files must have different names, even when selected from different folders.</source>
+        <translation>CIM XMLファイルは、異なるフォルダから選択された場合でも、名前が異なる必要があります。</translation>
+    </message>
+    <message>
+        <source>CIM ZIP archives must use the lowercase .xml extension for every XML file.</source>
+        <translation>CIM ZIPアーカイブは、すべてのXMLファイルに対して小文字の.xml拡張子を使用する必要があります。</translation>
+    </message>
+    <message>
+        <source>Import CIM XML files (.xml) or ZIP archives (.zip) into VeraGrid.</source>
+        <translation>CIM XMLファイル（.xml）またはZIPアーカイブ（.zip）をVeraGridにインポートします。</translation>
+    </message>
+    <message>
+        <source>No CIM XML files found in {file_name}.</source>
+        <translation>{file_name} に CIM XML ファイルが見つかりません。</translation>
+    </message>
+    <message>
+        <source>Select CIM files first.</source>
+        <translation>まず CIM ファイルを選択してください。</translation>
+    </message>
+    <message>
+        <source>Selected CIM files contain XML entries with the same path. Choose files with distinct XML paths.</source>
+        <translation>選択された CIM ファイルには、同じパスを持つ XML エントリが含まれています。異なる XML パスを持つファイルを選択してください。</translation>
+    </message>
+</context>
+<context>
+    <name>ClusteringSettingsWidget</name>
+    <message>
+        <location filename="../Settings/clustering_settings_ui.ui" line="122"/>
+        <source>Clustering</source>
+        <translation>クラスタリング</translation>
+    </message>
+    <message>
+        <location filename="../Settings/clustering_settings_ui.ui" line="135"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of clusters, this affects all the simulations that deal with clustering&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;クラスターの数。これはクラスター化を扱うすべてのシミュレーションに影響します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/clustering_settings_ui.ui" line="138"/>
+        <source> Clusters</source>
+        <translation>クラスター</translation>
+    </message>
+    <message>
+        <location filename="../Settings/clustering_settings_ui.ui" line="154"/>
+        <source>Number of clusters</source>
+        <translation>クラスターの数</translation>
+    </message>
+</context>
+<context>
     <name>CompiledArraysMain</name>
+    <message>
+        <source>Array plot</source>
+        <translation type="vanished">配列プロット</translation>
+    </message>
+    <message>
+        <source>Array sparsity pattern</source>
+        <translation type="vanished">配列のスパースパターン</translation>
+    </message>
+    <message>
+        <source>Array values</source>
+        <translation type="vanished">配列の値</translation>
+    </message>
+    <message>
+        <source>Column index</source>
+        <translation type="vanished">列インデックス</translation>
+    </message>
+    <message>
+        <source>Complex array values</source>
+        <translation type="vanished">複素配列の値</translation>
+    </message>
+    <message>
+        <source>Imaginary</source>
+        <translation type="vanished">虚数部</translation>
+    </message>
+    <message>
+        <source>Nonzero entries</source>
+        <translation type="vanished">非ゼロ要素</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation type="vanished">位置</translation>
+    </message>
+    <message>
+        <source>Real</source>
+        <translation type="vanished">実数部</translation>
+    </message>
+    <message>
+        <source>Row index</source>
+        <translation type="vanished">行インデックス</translation>
+    </message>
+    <message>
+        <source>The selected array has no nonzero entries to plot.</source>
+        <translation type="vanished">選択された配列にプロットする非ゼロ要素がありません。</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation type="vanished">値</translation>
+    </message>
+</context>
+<context>
+    <name>CompiledArraysWindow</name>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="14"/>
+        <source>Compiled arrays</source>
+        <translation>コンパイルされた配列</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="59"/>
+        <source>Export simulation data</source>
+        <translation>シミュレーションデータのエクスポート</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="82"/>
+        <source>Update the islands dispayed</source>
+        <translation>表示された島を更新する</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="101"/>
+        <source>Snapshot</source>
+        <translation>スナップショット</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="108"/>
+        <source>Time slider</source>
+        <translation>時間スライダー</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="146"/>
+        <source>Copy to data frame to clipboard in array format</source>
+        <translation>データフレームを配列形式でクリップボードにコピー</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="166"/>
+        <source>Copy array to clipboard</source>
+        <translation>配列をクリップボードにコピー</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="189"/>
+        <source>Plot values</source>
+        <translation>値をプロットする</translation>
+    </message>
     <message>
         <source>Array plot</source>
         <translation>配列プロット</translation>
     </message>
     <message>
-        <source>Array sparsity pattern</source>
-        <translation>配列のスパースパターン</translation>
-    </message>
-    <message>
         <source>Array values</source>
-        <translation>配列の値</translation>
+        <translation>配列値</translation>
     </message>
     <message>
-        <source>Column index</source>
-        <translation>列インデックス</translation>
+        <source>Done!</source>
+        <translation>完了！</translation>
     </message>
     <message>
-        <source>Complex array values</source>
-        <translation>複素配列の値</translation>
+        <source>Excel file (*.xlsx)</source>
+        <translation>Excelファイル(*.xlsx)</translation>
     </message>
     <message>
-        <source>Imaginary</source>
-        <translation>虚数部</translation>
+        <source>Save file</source>
+        <translation>ファイルの保存</translation>
+    </message>
+</context>
+<context>
+    <name>ComponentCatalogueImportDialogue</name>
+    <message>
+        <source>Catalogue (*.xlsx)</source>
+        <translation>カタログ (*.xlsx)</translation>
     </message>
     <message>
-        <source>Nonzero entries</source>
-        <translation>非ゼロ要素</translation>
+        <source>Component Catalogue Import</source>
+        <translation>コンポーネントカタログのインポート</translation>
     </message>
     <message>
-        <source>Position</source>
-        <translation>位置</translation>
+        <source>Could not import catalogue: {error}</source>
+        <translation>カタログをインポートできませんでした: {error}</translation>
     </message>
     <message>
-        <source>Real</source>
-        <translation>実数部</translation>
+        <source>Import a custom component catalogue from an Excel workbook.</source>
+        <translation>Excelワークブックからカスタムコンポーネントカタログをインポートします。</translation>
     </message>
     <message>
-        <source>Row index</source>
-        <translation>行インデックス</translation>
+        <source>Select a catalogue workbook first.</source>
+        <translation>まずカタログワークブックを選択してください。</translation>
     </message>
     <message>
-        <source>The selected array has no nonzero entries to plot.</source>
-        <translation>選択された配列にプロットする非ゼロ要素がありません。</translation>
+        <source>Select component catalogue</source>
+        <translation>コンポーネントカタログを選択</translation>
     </message>
     <message>
-        <source>Value</source>
-        <translation>値</translation>
+        <source>The catalogue file does not exist.</source>
+        <translation>カタログファイルが存在しません。</translation>
     </message>
 </context>
 <context>
@@ -1932,6 +2296,168 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
     </message>
 </context>
 <context>
+    <name>ContingenciesExportDialogue</name>
+    <message>
+        <source>Contingencies Export</source>
+        <translation>偶発事象のエクスポート</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>輸出</translation>
+    </message>
+    <message>
+        <source>Export the circuit contingencies and contingency groups to a JSON file (.json).</source>
+        <translation>回路の偶発事象と偶発事象グループをJSONファイル（.json）にエクスポートします。</translation>
+    </message>
+</context>
+<context>
+    <name>ContingenciesImportDialogue</name>
+    <message>
+        <source>Contingencies Import</source>
+        <translation>偶発事象のインポート</translation>
+    </message>
+    <message>
+        <source>Import contingencies and contingency groups from a JSON file.</source>
+        <translation>JSONファイルから偶発事象と偶発事象グループをインポートします。</translation>
+    </message>
+    <message>
+        <source>JSON (*.json)</source>
+        <translation>JSON (*.json)</translation>
+    </message>
+    <message>
+        <source>Select a contingencies file first.</source>
+        <translation>まず偶発事象ファイルを選択してください。</translation>
+    </message>
+    <message>
+        <source>Select contingencies</source>
+        <translation>偶発事象を選択</translation>
+    </message>
+</context>
+<context>
+    <name>ContingenciesSettingsWidget</name>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="14"/>
+        <source>Contingencies settings</source>
+        <translation>緊急事態の設定</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="207"/>
+        <source>Contingencies</source>
+        <translation>不測の事態</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="229"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Amount of contingency loading with respect to the base situation loading that triggers the report of the contingency. This is specially useful when we want to avoig reporting contingencies that are not significant with respect to the base situation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;偶発事態のレポートをトリガーする基本状況負荷に対する偶発負荷の量。これは、基本状況に関して重要ではない偶発事象の報告を回避したい場合に特に役立ちます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="232"/>
+        <source>Contingency dead band</source>
+        <translation>不測の事態による不感帯</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="239"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dead band over the SRAP rating.&lt;/p&gt;&lt;p&gt;If greater than zero, the SRAP is investigated for values over the branch protections rating until the specified value.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SRAP 定格を超える不感帯。&lt;/p&gt;&lt;p&gt;ゼロより大きい場合、指定された値に達するまで、分岐保護定格を超える値がないか SRAP が調査されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="242"/>
+        <source>SRAP dead band</source>
+        <translation>SRAP デッドバンド</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="249"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked the SRAP objective solution is the branch nominal rate. Otherwise, the objective rating is the contingency rating.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると、SRAP 目標解はブランチの名目レートになります。それ以外の場合、客観的格付けは緊急時格付けとなります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="252"/>
+        <source>Revert to nominal rating</source>
+        <translation>公称定格に戻す</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="265"/>
+        <source>Base power flow</source>
+        <translation>ベース電力潮流</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="295"/>
+        <source>Contingency power flow</source>
+        <translation>偶発事象電力潮流</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="302"/>
+        <source>Contingency engine</source>
+        <translation>緊急事態対応エンジン</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="309"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, a massive posibly intractable report is generated.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると、おそらく手に負えないほど大量のレポートが生成されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="312"/>
+        <source>Detailed report</source>
+        <translation>詳細レポート</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="319"/>
+        <source>SRAP limit</source>
+        <translation>SRAP制限</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="326"/>
+        <source>Maximum number of generation nodes to participate in the SRAP</source>
+        <translation>SRAP に参加する生成ノードの最大数</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="329"/>
+        <source>SRAP top N</source>
+        <translation>SRAPトップN</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="349"/>
+        <source>Filter contingencies by</source>
+        <translation>偶発事象をフィルタリングする基準</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="359"/>
+        <source>Distributed slack</source>
+        <translation>分散スラック</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="366"/>
+        <source>Maximum overload power that is solvable using the SRAP technique.</source>
+        <translation>SRAP 技術を使用して解決できる最大過負荷電力。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="369"/>
+        <source> MW</source>
+        <translation>MW</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="385"/>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="398"/>
+        <source> %</source>
+        <translation> %</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="414"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Activate SRAP (Sistema de reducción automática de potencia)&lt;/p&gt;&lt;p&gt;It is a mechanism that helps avoiding considering a contingency if it would be eventually resolved by nearby generation shifting.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SRAP (可能性自動削減システム) をアクティブ化します。&lt;/p&gt;&lt;p&gt;これは、近くの世代交代によって最終的に解決される不測の事態を考慮することを避けるのに役立つメカニズムです。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="417"/>
+        <source>Use SRAP</source>
+        <translation>SRAP を使用する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="430"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Filter contingencies&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This option allows you to only consider the contingencies that fall in ceratain groupings such as Area, Zone or Country. The filtering is performed based on the information stored in the Buses.&lt;/p&gt;&lt;p&gt;This is highly discouraged. We trully advise you to not to filter the contingencies and select All Contingencies. Use this feature at your own risk.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;不測の事態をフィルタリングする&lt;/span&gt;&lt;/p&gt;&lt;p&gt;このオプションを使用すると、エリア、ゾーン、国などの特定のグループに該当する緊急事態のみを考慮できます。フィルタリングは、バスに格納されている情報に基づいて実行されます。&lt;/p&gt;&lt;p&gt;これはあまりお勧めできません。緊急事態をフィルタリングせずに、すべての緊急事態を選択することを強くお勧めします。この機能はご自身の責任で使用してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
     <name>ContingencyPlannerGUI</name>
     <message>
         <source>Contingency planner</source>
@@ -1997,6 +2523,30 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
         <source>The file type {file_extension} is not accepted :(</source>
         <translation>ファイルタイプ {file_extension} は受け入れられません:(</translation>
     </message>
+    <message>
+        <source>Could not read coordinates: {error}</source>
+        <translation>座標を読み込めませんでした: {error}</translation>
+    </message>
+    <message>
+        <source>Invalid coordinate for {name}. Enter finite numbers in the selected columns.</source>
+        <translation>{name}の座標が無効です。選択した列に有限の数値を入力してください。</translation>
+    </message>
+    <message>
+        <source>No grid objects match the selected names or codes.</source>
+        <translation>選択された名前またはコードに一致するグリッドオブジェクトがありません。</translation>
+    </message>
+    <message>
+        <source>Select a CSV or Excel coordinates file.</source>
+        <translation>CSVまたはExcelの座標ファイルを選択してください。</translation>
+    </message>
+    <message>
+        <source>Select a coordinates file first.</source>
+        <translation>まず座標ファイルを選択してください。</translation>
+    </message>
+    <message>
+        <source>Select at least one coordinate field to import.</source>
+        <translation>インポートする座標フィールドを少なくとも1つ選択してください。</translation>
+    </message>
 </context>
 <context>
     <name>CorrectInconsistenciesDialogue</name>
@@ -2022,7 +2572,260 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
     </message>
 </context>
 <context>
-    <name>DataBaseTableMain</name>
+    <name>CpfSettingsWidget</name>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="6"/>
+        <source>Continuation power flow settings</source>
+        <translation>継続電力流設定</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="37"/>
+        <source>Stop at</source>
+        <translation>に立ち寄ります</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="44"/>
+        <source>Refer to the NTC areas (Linear tab)</source>
+        <translation>NTC エリア ([線形] タブ) を参照してください。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="124"/>
+        <source>Now</source>
+        <translation>今</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="131"/>
+        <source>Use departure and target points from time series</source>
+        <translation>時系列からの出発点と目標点を使用する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="141"/>
+        <source>Available transfer capacity</source>
+        <translation>利用可能な転送容量</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="155"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lambda factor&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ラムダ係数&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="162"/>
+        <source>Max. Iterations</source>
+        <translation>最大。反復</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="169"/>
+        <source>Target</source>
+        <translation>ターゲット</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="271"/>
+        <source>Continuation power flow</source>
+        <translation>継続電力の流れ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="289"/>
+        <source>Simulation mode</source>
+        <translation>シミュレーションモード</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="296"/>
+        <source>Increase system loading</source>
+        <translation>システム負荷を増やす</translation>
+    </message>
+</context>
+<context>
+    <name>DataBaseTabWidget</name>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="70"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type anything to search the device. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type anything to search the device. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="73"/>
+        <source>Search device type</source>
+        <translation>デバイスタイプを検索</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="138"/>
+        <source>Objects</source>
+        <translation>オブジェクト</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="189"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type anything to search on the name property. &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;For more advanced searches you can compose a filter expression:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Subjects:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj and idxobj allow accessing the objects that may be represented at the index or the columns. With these you can access their internal properties for filtering.&lt;/p&gt;&lt;p&gt;If none is specified idxobj is taken&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Operators:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;gt;, &amp;lt;, &amp;gt;=, &amp;lt;=, !=, =, like, notlike, starts, ends&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Examples:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Filter all object names that are similar to &apos;alba&apos; and their Vnom property &amp;gt; 200&lt;/p&gt;&lt;p&gt;-&amp;gt; idx&lt;span style=&quot; font-style:italic;&quot;&gt;obj.name like alba and idxobj.Vnom &amp;gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Equivalently:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;-&amp;gt; name like alba and Vnom &amp;gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;[Enter] to search &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;name プロパティで検索するものを入力します。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;より高度な検索を行うには、フィルター式を作成できます。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;主題:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;列、idx、val、colobj、idxobj&lt;/p&gt;&lt;p&gt;colorobj と idxobj を使用すると、インデックスまたは列で表されるオブジェクトにアクセスできます。これらを使用すると、フィルタリングのために内部プロパティにアクセスできます。&lt;/p&gt;&lt;p&gt;何も指定されていない場合は、idxobj が取得されます&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;オペレーター:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&gt;、&lt;、&gt;=、&lt;=、!=、=、好き、嫌い、開始、終了&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;例:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;「alba」とその Vnom プロパティ &gt; 200 に類似するすべてのオブジェクト名をフィルタリングします。&lt;/p&gt;&lt;p&gt;-&gt; idx&lt;span style=&quot; font-style:italic;&quot;&gt;obj.name (alba および idxobj.Vnom など) &gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;同様に:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;-&gt; alba や Vnom のような名前 &gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;[Enter]を押して検索します&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="192"/>
+        <source>Device smart search</source>
+        <translation>デバイススマート検索</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="199"/>
+        <source>Smart filter</source>
+        <translation>スマートフィルター</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="232"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Histogram&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run the histogram analysis of the selected data structure&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;ヒストグラム&lt;/span&gt;&lt;/p&gt;&lt;p&gt;選択したデータ構造のヒストグラム分析を実行します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="282"/>
+        <source>Select the time series point to search</source>
+        <translation>検索する時系列ポイントを選択します</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="289"/>
+        <source>Search and navigate to the selected time series point</source>
+        <translation>選択した時系列ポイントを検索して移動します</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="306"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Snapshot&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Assign the values of the selected time step into the snapshot&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;スナップショット&lt;/span&gt;&lt;/p&gt;&lt;p&gt;選択したタイムステップの値をスナップショットに割り当てます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="323"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Time slider&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Move this time slider to select the appropriate time slot to view.&lt;/p&gt;&lt;p&gt;The first position sets the snapshot values, the rest attend to the time series values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;タイムスライダー&lt;/span&gt;&lt;/p&gt;&lt;p&gt;このタイム スライダを移動して、表示する適切なタイムスロットを選択します。&lt;/p&gt;&lt;p&gt;最初の位置はスナップショット値を設定し、残りは時系列値に対応します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="339"/>
+        <source>Snapshot</source>
+        <translation>スナップショット</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="362"/>
+        <source>Add new object</source>
+        <translation>新しいオブジェクトを追加する</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="379"/>
+        <source>Delete selection</source>
+        <translation>選択範囲を削除</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="404"/>
+        <source>Associations</source>
+        <translation>協会</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="459"/>
+        <source>...</source>
+        <translation>...</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="514"/>
+        <source>Time series</source>
+        <translation>時系列</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="559"/>
+        <source>Scenario selection</source>
+        <translation>シナリオ選択</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="572"/>
+        <source>Magnitude with profile</source>
+        <translation>プロファイル付きの大きさ</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="579"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Create profiles&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This will create all the object&apos;s profiles&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;プロファイルの作成&lt;/span&gt;&lt;/p&gt;&lt;p&gt;これにより、すべてのオブジェクトのプロファイルが作成されます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="596"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Delete profiles&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This will delete all the profiles and leave the snapshot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;プロファイルの削除&lt;/span&gt;&lt;/p&gt;&lt;p&gt;これにより、すべてのプロファイルが削除され、スナップショットが残ります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="613"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Import profiles&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Import from data in CSV or Excel files&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;プロファイルをインポートする&lt;/span&gt;&lt;/p&gt;&lt;p&gt;CSV または Excel ファイルのデータからインポート&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="630"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Import profiles from grid models. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;This is, load many individual grids in any of the supported VeraGrid formats and take the operational data from them, aplying them to all the profiles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;グリッド モデルからプロファイルをインポートします。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;つまり、サポートされている VeraGrid 形式のいずれかで多くの個別のグリッドをロードし、そこから運用データを取得して、すべてのプロファイルに適用します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="647"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Time series  crop to the selected time interval&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;時系列を選択した時間間隔にクロップします&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="664"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Time series crop to the clusteres time indices.&lt;/p&gt;&lt;p&gt;For that you need cluster simulation in memory&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;時系列はクラスターの時間インデックスにクロップされます。&lt;/p&gt;&lt;p&gt;そのためにはメモリ内でのクラスター シミュレーションが必要です&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="694"/>
+        <source>Plot the selected object&apos;s profile</source>
+        <translation>選択したオブジェクトのプロファイルをプロットします</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="748"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Copy data&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Copy displayed profile&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;データをコピーする&lt;/span&gt;&lt;/p&gt;&lt;p&gt;表示されているプロファイルをコピーする&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="768"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Paste data&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Paste clipboard into the displayed profile&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;データの貼り付け&lt;/span&gt;&lt;/p&gt;&lt;p&gt;表示されたプロファイルにクリップボードを貼り付けます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="785"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Copy profile&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Copy the current profile into the profile selected by the drop-down selector&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;プロファイルをコピーする&lt;/span&gt;&lt;/p&gt;&lt;p&gt;現在のプロファイルをドロップダウン セレクターで選択したプロファイルにコピーします&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="808"/>
+        <source>Profile where to copy the current profile</source>
+        <translation>現在のプロファイルをコピーするプロファイル</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="828"/>
+        <source>Add value to the profile</source>
+        <translation>プロフィールに価値を加える</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="845"/>
+        <source>Subtract value from the profile</source>
+        <translation>プロファイルから値を減算します</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="862"/>
+        <source>Multiply the profile by a value</source>
+        <translation>プロファイルに値を乗算します</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="879"/>
+        <source>Divide the profile by a value</source>
+        <translation>プロファイルを値で除算する</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="896"/>
+        <source>Set the value to all or to the selection</source>
+        <translation>値をすべてまたは選択範囲に設定します</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="934"/>
+        <source>Comments</source>
+        <translation>コメント</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="940"/>
+        <source>Write here some comments about the grid</source>
+        <translation>ここにグリッドに関するコメントを書いてください</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="943"/>
+        <source>Type here your comments about the model</source>
+        <translation>モデルに関するコメントをここに入力してください</translation>
+    </message>
     <message>
         <source>Add</source>
         <translation>追加</translation>
@@ -2056,12 +2859,32 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
         <translation>消去</translation>
     </message>
     <message>
+        <source>Delete inconsistencies</source>
+        <translation>不一致を削除する</translation>
+    </message>
+    <message>
+        <source>Detect facilities</source>
+        <translation>施設の検出</translation>
+    </message>
+    <message>
+        <source>Detect substations</source>
+        <translation>変電所の検出</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>重複</translation>
+    </message>
+    <message>
         <source>Duplicate object</source>
         <translation>オブジェクトの複製</translation>
     </message>
     <message>
         <source>Edit</source>
         <translation>編集</translation>
+    </message>
+    <message>
+        <source>Element in use</source>
+        <translation>使用中の要素</translation>
     </message>
     <message>
         <source>Grid reduction</source>
@@ -2076,8 +2899,16 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
         <translation>母線選択を強調表示</translation>
     </message>
     <message>
+        <source>Match</source>
+        <translation>マッチ</translation>
+    </message>
+    <message>
         <source>Merge</source>
         <translation>マージ</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>メッセージ</translation>
     </message>
     <message>
         <source>New diagram from selection</source>
@@ -2092,64 +2923,102 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
         <translation>新しい周辺図</translation>
     </message>
     <message>
+        <source>Restore investments</source>
+        <translation>投資を回復する</translation>
+    </message>
+    <message>
         <source>Set value to column</source>
         <translation>列に値を設定します</translation>
     </message>
     <message>
-        <source>Type the object name or a smart filter expression ...</source>
-        <translation>オブジェクト名またはスマートフィルター式を入力...</translation>
+        <source>The element is still referenced by: {names}</source>
+        <translation>この要素は、以下の要素から参照されています: {names}</translation>
+    </message>
+    <message>
+        <source>The grid has no fluid nodes to generate inflow scenarios</source>
+        <translation>グリッドに流入シナリオを生成するための流体ノードがありません</translation>
+    </message>
+    <message>
+        <source>The grid has no time series to fit PAR(p) scenarios</source>
+        <translation>グリッドにPAR(p)シナリオを適合させるための時系列データがありません</translation>
+    </message>
+    <message>
+        <source>The number of clusters in the stored results is different from the specified :(
+Run another clustering analysis.</source>
+        <translation>保存された結果のクラスター数が指定された数と異なります :( 
+別のクラスタリング解析を実行してください。</translation>
+    </message>
+    <message>
+        <source>A circuit must retain at least one deterministic scenario.</source>
+        <translation>回路は少なくとも1つの決定論的シナリオを保持する必要があります。</translation>
     </message>
     <message>
         <source>Add selected DB objects to current diagram</source>
-        <translation>選択したDBオブジェクトを現在のダイアグラムに追加</translation>
+        <translation>選択したDBオブジェクトを現在の図に追加</translation>
     </message>
     <message>
-        <source>Are you sure that you want to delete_with_dialogue the selected elements?</source>
-        <translation type="vanished">選択した要素を削除_with_dialogueしますか？</translation>
+        <source>Are you sure that you want to crop the profiles to the clustered results?
+This cannot be undone.
+Also, the clustering will be removed after this.</source>
+        <translation>プロファイルをクラスター化された結果に切り取りますか？
+元に戻すことはできません。
+また、クラスター化はこれ以降削除されます。</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to delete the selected elements?</source>
+        <translation>選択した要素を削除しますか？</translation>
     </message>
     <message>
         <source>Are you sure that you want to duplicate the selected elements?</source>
-        <translation>選択した要素を複製_with_dialogueしますか？</translation>
+        <translation>選択した要素を複製しますか？</translation>
     </message>
     <message>
         <source>Are you sure that you want to merge the selected substations?</source>
-        <translation>選択した変電所をマージ_with_dialogueしますか？</translation>
+        <translation>選択した変電所をマージしますか？</translation>
+    </message>
+    <message>
+        <source>Cannot crop buses referenced by protection devices: {names}</source>
+        <translation>保護装置によって参照されているバスを切り取ることができません: {names}</translation>
     </message>
     <message>
         <source>Choose an element from the table</source>
         <translation>テーブルから要素を選択してください</translation>
     </message>
     <message>
+        <source>Converters need one AC bus, one DC bus, and an optional DC bus.</source>
+        <translation>コンバータには、ACバス1つ、DCバス1つ、およびオプションのDCバスが必要です。</translation>
+    </message>
+    <message>
         <source>Copy profile to clipboard</source>
         <translation>プロファイルをクリップボードにコピー</translation>
     </message>
     <message>
+        <source>Count</source>
+        <translation>カウント</translation>
+    </message>
+    <message>
         <source>Create new diagram</source>
-        <translation>新しい図を作成する</translation>
+        <translation>新しい図を作成</translation>
     </message>
     <message>
         <source>Crop model to buses selection?</source>
-        <translation>モデルをバスの選択範囲に切り取りますか？</translation>
+        <translation>モデルをバス選択範囲に切り取りますか？</translation>
     </message>
     <message>
         <source>DB clean</source>
-        <translation>DBクリーンアップ</translation>
+        <translation>DBクリーン</translation>
     </message>
     <message>
         <source>DB clean logger</source>
-        <translation>DBクリーンアップロガー</translation>
+        <translation>DBクリーンロガー</translation>
     </message>
     <message>
-        <source>Delete inconsistencies</source>
-        <translation>不一致を削除する</translation>
+        <source>Delete profiles</source>
+        <translation>プロファイルを削除</translation>
     </message>
     <message>
-        <source>Detect facilities</source>
-        <translation>施設の検出</translation>
-    </message>
-    <message>
-        <source>Detect substations</source>
-        <translation>変電所の検出</translation>
+        <source>Do you want to correct the loads active profile based on the active power profile?</source>
+        <translation>有効電力プロファイルに基づいて負荷の有効プロファイルを修正しますか？</translation>
     </message>
     <message>
         <source>Do you want to try to detect facilities in the grid model?</source>
@@ -2160,8 +3029,20 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
         <translation>グリッドモデル内の変電所と電圧レベルを検出してみますか？</translation>
     </message>
     <message>
-        <source>Duplicate</source>
-        <translation>重複</translation>
+        <source>Edit coordination pairs and plots</source>
+        <translation>協調ペアとプロットを編集</translation>
+    </message>
+    <message>
+        <source>Generate PAR(p) inflow scenarios</source>
+        <translation>PAR(p)流入シナリオを生成</translation>
+    </message>
+    <message>
+        <source>Generate PAR(p) scenarios</source>
+        <translation>PAR(p)シナリオを生成</translation>
+    </message>
+    <message>
+        <source>Generated {} PAR(1) hydro inflow scenarios</source>
+        <translation>{} PAR(1)水力流入シナリオが生成されました</translation>
     </message>
     <message>
         <source>Highlight</source>
@@ -2169,11 +3050,19 @@ li.checked::マーカー { content: &quot;\2612&quot;; }&lt;/style&gt;&lt;/head&
     </message>
     <message>
         <source>How do you want to represent the merged grid?</source>
-        <translation>結合されたグリッドをどのように表現したいですか?</translation>
+        <translation>マージされたグリッドをどのように表現しますか？</translation>
+    </message>
+    <message>
+        <source>Index column width</source>
+        <translation>インデックス列の幅</translation>
+    </message>
+    <message>
+        <source>Island connections and repairs</source>
+        <translation>アイランド接続と修復</translation>
     </message>
     <message>
         <source>New substation</source>
-        <translation>新規変電所</translation>
+        <translation>新しい変電所</translation>
     </message>
     <message>
         <source>No editor available.
@@ -2186,8 +3075,32 @@ The values can be changed from the table or via context menus in the graphical i
         <translation>オブジェクトが見つかりません :(</translation>
     </message>
     <message>
-        <source>Restore investments</source>
-        <translation>投資を回復する</translation>
+        <source>Nothing to paste</source>
+        <translation>貼り付けるものがありません</translation>
+    </message>
+    <message>
+        <source>Number of scenarios. Existing scenarios, transitions and scenario profiles will be replaced.</source>
+        <translation>シナリオ数。既存のシナリオ、遷移、およびシナリオプロファイルが置き換えられます。</translation>
+    </message>
+    <message>
+        <source>Paste column</source>
+        <translation>列を貼り付け</translation>
+    </message>
+    <message>
+        <source>Paste data</source>
+        <translation>データを貼り付け</translation>
+    </message>
+    <message>
+        <source>Paste profile to clipboard</source>
+        <translation>クリップボードにプロファイルを貼り付け</translation>
+    </message>
+    <message>
+        <source>Pasted!</source>
+        <translation>貼り付けました！</translation>
+    </message>
+    <message>
+        <source>Profiles plot</source>
+        <translation>プロファイルプロット</translation>
     </message>
     <message>
         <source>Select a catalogue element and then a catalogue object</source>
@@ -2195,23 +3108,51 @@ The values can be changed from the table or via context menus in the graphical i
     </message>
     <message>
         <source>Select a cell or a column first</source>
-        <translation>最初にセルまたは列を選択してください</translation>
+        <translation>まずセルまたは列を選択してください</translation>
     </message>
     <message>
         <source>Select a data structure</source>
-        <translation>データ構造を選択してください</translation>
+        <translation>データ構造を選択</translation>
+    </message>
+    <message>
+        <source>Select a time series step to copy to the snapshot</source>
+        <translation>スナップショットにコピーするタイムシリーズステップを選択</translation>
     </message>
     <message>
         <source>Select some element to serve as source to copy</source>
-        <translation>コピー元の要素をいくつか選択してください</translation>
+        <translation>コピー元の要素を選択</translation>
     </message>
     <message>
         <source>Select some elements to highlight</source>
-        <translation>ハイライトする要素をいくつか選択してください</translation>
+        <translation>ハイライトする要素を選択</translation>
+    </message>
+    <message>
+        <source>Selected profile values are not numeric</source>
+        <translation>選択されたプロファイル値は数値ではありません</translation>
+    </message>
+    <message>
+        <source>Selected profiles cannot be charted</source>
+        <translation>選択されたプロファイルはグラフ化できません</translation>
+    </message>
+    <message>
+        <source>Series reactance layout</source>
+        <translation>直列リアクタンスレイアウト</translation>
+    </message>
+    <message>
+        <source>Set index width</source>
+        <translation>インデックスの幅を設定</translation>
+    </message>
+    <message>
+        <source>Set snapshot</source>
+        <translation>スナップショットの設定</translation>
     </message>
     <message>
         <source>Setting the database buses x,y position from their latitude and longitude values will change the buses values but not the current diagrams. New diagrams will use the new values</source>
-        <translation>データベースのバスのx,y座標を緯度と経度値から設定すると、バスの値は変更されますが、現在のダイアグラムは変更されません。新しいダイアグラムが新しい値を使用します。</translation>
+        <translation>データベースのバスの緯度および経度値からx,y座標を設定すると、バスの値は変更されますが、現在のダイアグラムは変更されません。新しいダイアグラムは新しい値を使用します。</translation>
+    </message>
+    <message>
+        <source>The import of profiles from many grid models can only be done if the grid has not profiles :/</source>
+        <translation>多くのグリッドモデルからのプロファイルインポートは、グリッドにプロファイルがない場合にのみ実行できます :/</translation>
     </message>
     <message>
         <source>The maximum value is 0, so the coloring cannot be applied</source>
@@ -2226,22 +3167,56 @@ The values can be changed from the table or via context menus in the graphical i
         <translation>選択されたプロパティは数値型である必要があります</translation>
     </message>
     <message>
+        <source>There are no branches to monitor.</source>
+        <translation>モニタリングする分岐がありません。</translation>
+    </message>
+    <message>
+        <source>There are no buses to connect this device.</source>
+        <translation>このデバイスを接続するバスがありません。</translation>
+    </message>
+    <message>
+        <source>There are no devices to target.</source>
+        <translation>対象となるデバイスがありません。</translation>
+    </message>
+    <message>
+        <source>There are no objects to which to assign a profile. 
+You need to load or create a grid!</source>
+        <translation>プロファイルを割り当てるオブジェクトがありません。
+グリッドをロードするか作成する必要があります！</translation>
+    </message>
+    <message>
+        <source>There are no profiles</source>
+        <translation>プロファイルがありません</translation>
+    </message>
+    <message>
+        <source>There are no supported devices to target.</source>
+        <translation>対象となるサポートされているデバイスがありません。</translation>
+    </message>
+    <message>
         <source>There is no data displayed, please display one</source>
-        <translation>表示データがありません。データを表示してください</translation>
+        <translation>表示されているデータがありません。データを表示してください。</translation>
+    </message>
+    <message>
+        <source>There is no profile displayed, please display one</source>
+        <translation>表示されているプロファイルがありません。プロファイルを表示してください。</translation>
     </message>
     <message>
         <source>This action may delete_with_dialogue unused objects and references, 
 Are you sure?</source>
-        <translation>この操作により、未使用のオブジェクトや参照が削除_with_dialogueされる可能性があります。
+        <translation>この操作により、未使用のオブジェクトや参照が削除される可能性があります。
 よろしいですか？</translation>
     </message>
     <message>
         <source>This action removes all disconnected devices with no active profile and delete all small islands</source>
-        <translation>アクティブなプロファイルを持たないすべての切断されたデバイスを削除し、すべての小島を削除します。</translation>
+        <translation>この操作により、アクティブなプロファイルを持たないすべての切断されたデバイスと、すべての小島が削除されます。</translation>
     </message>
     <message>
         <source>This action will restore the circuit to the state before the last investment modification. Do you want to proceed?</source>
         <translation>この操作により、回路は前回の投資変更前の状態に復元されます。続行しますか？</translation>
+    </message>
+    <message>
+        <source>This device type has no numeric histogram data.</source>
+        <translation>このデバイスタイプには数値ヒストグラムデータがありません。</translation>
     </message>
     <message>
         <source>This object does not support table-like addition.
@@ -2252,72 +3227,16 @@ Use the schematic instead.</source>
     <message>
         <source>This will delete all buses and their connected elements that were not selected.This cannot be undone and it is dangerous if you don&apos;t knowwhat you are doing. 
 Are you sure?</source>
-        <translation>選択されなかったすべてのバスとその接続要素が削除されます。これは元に戻すことができず、何をしているか分からない場合、危険です。
+        <translation>これにより、選択されなかったすべてのバスとその接続要素が削除されます。これは元に戻せません。何をしているか分からない場合は危険です。
 よろしいですか？</translation>
     </message>
     <message>
-        <source>There are no buses to connect this device.</source>
-        <translation>このデバイスを接続するバスがありません。</translation>
-    </message>
-    <message>
-        <source>VSC devices need one AC bus and two DC buses.</source>
-        <translation type="vanished">VSCデバイスにはACバスが1つ、DCバスが2つ必要です。</translation>
-    </message>
-    <message>
-        <source>There are no devices to target.</source>
-        <translation>ターゲットとなるデバイスがありません。</translation>
-    </message>
-    <message>
-        <source>There are no supported devices to target.</source>
-        <translation>サポートされているターゲットデバイスがありません。</translation>
-    </message>
-    <message>
-        <source>VSC devices need one AC bus, one DC bus, and an optional DC bus.</source>
-        <translation>VSCデバイスには、ACバス1つ、DCバス1つ、およびオプションのDCバスが必要です。</translation>
-    </message>
-    <message>
-        <source>Nothing to paste</source>
-        <translation>貼り付けるものなし</translation>
-    </message>
-    <message>
-        <source>Paste</source>
-        <translation type="vanished">貼り付け</translation>
-    </message>
-    <message>
-        <source>Paste data</source>
-        <translation>データを貼り付け</translation>
-    </message>
-    <message>
-        <source>Pasted!</source>
-        <translation>貼り付けました！</translation>
-    </message>
-    <message>
-        <source>Paste column</source>
-        <translation>列を貼り付け</translation>
-    </message>
-    <message>
-        <source>Index column width</source>
-        <translation>インデックス列の幅</translation>
-    </message>
-    <message>
-        <source>Set index width</source>
-        <translation>インデックス幅の設定</translation>
+        <source>Type the object name or a smart filter expression ...</source>
+        <translation>オブジェクト名またはスマートフィルター式を入力...</translation>
     </message>
     <message>
         <source>Width in pixels</source>
         <translation>ピクセル単位の幅</translation>
-    </message>
-    <message>
-        <source>Object histogram</source>
-        <translation type="vanished">オブジェクトヒストグラム</translation>
-    </message>
-    <message>
-        <source>Count</source>
-        <translation>カウント</translation>
-    </message>
-    <message>
-        <source>This device type has no numeric histogram data.</source>
-        <translation>このデバイスタイプには数値ヒストグラムデータがありません。</translation>
     </message>
     <message>
         <source>{device_type} distributions</source>
@@ -2325,19 +3244,370 @@ Are you sure?</source>
     </message>
     <message>
         <source>{device_type} {property_name} distribution</source>
-        <translation>{device_type}の{property_name}分布</translation>
+        <translation>{device_type} {property_name} の分布</translation>
+    </message>
+</context>
+<context>
+    <name>DataBaseTableMain</name>
+    <message>
+        <source>Add</source>
+        <translation type="vanished">追加</translation>
+    </message>
+    <message>
+        <source>Add to current diagram</source>
+        <translation type="vanished">現在の図に追加</translation>
+    </message>
+    <message>
+        <source>Assign to profile</source>
+        <translation type="vanished">プロファイルに割り当てる</translation>
+    </message>
+    <message>
+        <source>Colour branches like this</source>
+        <translation type="vanished">こんな感じで枝に色を付けます</translation>
+    </message>
+    <message>
+        <source>Copy idtag</source>
+        <translation type="vanished">idtag をコピーします</translation>
+    </message>
+    <message>
+        <source>Copy table</source>
+        <translation type="vanished">テーブルのコピー</translation>
+    </message>
+    <message>
+        <source>Crop model to buses selection</source>
+        <translation type="vanished">母線選択に合わせてモデルを切り抜く</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation type="vanished">消去</translation>
+    </message>
+    <message>
+        <source>Duplicate object</source>
+        <translation type="vanished">オブジェクトの複製</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation type="vanished">編集</translation>
+    </message>
+    <message>
+        <source>Grid reduction</source>
+        <translation type="vanished">グリッド削減</translation>
+    </message>
+    <message>
+        <source>Highlight based on property</source>
+        <translation type="vanished">プロパティに基づいたハイライト</translation>
+    </message>
+    <message>
+        <source>Highlight buses selection</source>
+        <translation type="vanished">母線選択を強調表示</translation>
+    </message>
+    <message>
+        <source>Merge</source>
+        <translation type="vanished">マージ</translation>
+    </message>
+    <message>
+        <source>New diagram from selection</source>
+        <translation type="vanished">選択範囲からの新しい図</translation>
+    </message>
+    <message>
+        <source>New map from selection</source>
+        <translation type="vanished">選択範囲からの新しいマップ</translation>
+    </message>
+    <message>
+        <source>New vicinity diagram</source>
+        <translation type="vanished">新しい周辺図</translation>
+    </message>
+    <message>
+        <source>Set value to column</source>
+        <translation type="vanished">列に値を設定します</translation>
+    </message>
+    <message>
+        <source>Type the object name or a smart filter expression ...</source>
+        <translation type="vanished">オブジェクト名またはスマートフィルター式を入力...</translation>
+    </message>
+    <message>
+        <source>Add selected DB objects to current diagram</source>
+        <translation type="vanished">選択したDBオブジェクトを現在のダイアグラムに追加</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to delete_with_dialogue the selected elements?</source>
+        <translation type="vanished">選択した要素を削除_with_dialogueしますか？</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to duplicate the selected elements?</source>
+        <translation type="vanished">選択した要素を複製_with_dialogueしますか？</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to merge the selected substations?</source>
+        <translation type="vanished">選択した変電所をマージ_with_dialogueしますか？</translation>
+    </message>
+    <message>
+        <source>Choose an element from the table</source>
+        <translation type="vanished">テーブルから要素を選択してください</translation>
+    </message>
+    <message>
+        <source>Copy profile to clipboard</source>
+        <translation type="vanished">プロファイルをクリップボードにコピー</translation>
+    </message>
+    <message>
+        <source>Create new diagram</source>
+        <translation type="vanished">新しい図を作成する</translation>
+    </message>
+    <message>
+        <source>Crop model to buses selection?</source>
+        <translation type="vanished">モデルをバスの選択範囲に切り取りますか？</translation>
+    </message>
+    <message>
+        <source>DB clean</source>
+        <translation type="vanished">DBクリーンアップ</translation>
+    </message>
+    <message>
+        <source>DB clean logger</source>
+        <translation type="vanished">DBクリーンアップロガー</translation>
+    </message>
+    <message>
+        <source>Delete inconsistencies</source>
+        <translation type="vanished">不一致を削除する</translation>
+    </message>
+    <message>
+        <source>Detect facilities</source>
+        <translation type="vanished">施設の検出</translation>
+    </message>
+    <message>
+        <source>Detect substations</source>
+        <translation type="vanished">変電所の検出</translation>
+    </message>
+    <message>
+        <source>Do you want to try to detect facilities in the grid model?</source>
+        <translation type="vanished">グリッドモデル内の設備を検出してみますか？</translation>
+    </message>
+    <message>
+        <source>Do you want to try to detect substations and voltage levels in the grid model?</source>
+        <translation type="vanished">グリッドモデル内の変電所と電圧レベルを検出してみますか？</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation type="vanished">重複</translation>
+    </message>
+    <message>
+        <source>Highlight</source>
+        <translation type="vanished">ハイライト</translation>
+    </message>
+    <message>
+        <source>How do you want to represent the merged grid?</source>
+        <translation type="vanished">結合されたグリッドをどのように表現したいですか?</translation>
+    </message>
+    <message>
+        <source>New substation</source>
+        <translation type="vanished">新規変電所</translation>
+    </message>
+    <message>
+        <source>No editor available.
+The values can be changed from the table or via context menus in the graphical interface.</source>
+        <translation type="vanished">エディタが利用できません。
+値はテーブル、またはグラフィカルインターフェースのコンテキストメニューから変更できます。</translation>
+    </message>
+    <message>
+        <source>No object found :(</source>
+        <translation type="vanished">オブジェクトが見つかりません :(</translation>
+    </message>
+    <message>
+        <source>Restore investments</source>
+        <translation type="vanished">投資を回復する</translation>
+    </message>
+    <message>
+        <source>Select a catalogue element and then a catalogue object</source>
+        <translation type="vanished">カタログ要素を選択してから、カタログオブジェクトを選択してください</translation>
+    </message>
+    <message>
+        <source>Select a cell or a column first</source>
+        <translation type="vanished">最初にセルまたは列を選択してください</translation>
+    </message>
+    <message>
+        <source>Select a data structure</source>
+        <translation type="vanished">データ構造を選択してください</translation>
+    </message>
+    <message>
+        <source>Select some element to serve as source to copy</source>
+        <translation type="vanished">コピー元の要素をいくつか選択してください</translation>
+    </message>
+    <message>
+        <source>Select some elements to highlight</source>
+        <translation type="vanished">ハイライトする要素をいくつか選択してください</translation>
+    </message>
+    <message>
+        <source>Setting the database buses x,y position from their latitude and longitude values will change the buses values but not the current diagrams. New diagrams will use the new values</source>
+        <translation type="vanished">データベースのバスのx,y座標を緯度と経度値から設定すると、バスの値は変更されますが、現在のダイアグラムは変更されません。新しいダイアグラムが新しい値を使用します。</translation>
+    </message>
+    <message>
+        <source>The maximum value is 0, so the coloring cannot be applied</source>
+        <translation type="vanished">最大値が0のため、色付けを適用できません</translation>
+    </message>
+    <message>
+        <source>The proprty {property_name} cannot be found :(</source>
+        <translation type="vanished">プロパティ {property_name} が見つかりません :(</translation>
+    </message>
+    <message>
+        <source>The selected property must be of a numeric type</source>
+        <translation type="vanished">選択されたプロパティは数値型である必要があります</translation>
+    </message>
+    <message>
+        <source>There is no data displayed, please display one</source>
+        <translation type="vanished">表示データがありません。データを表示してください</translation>
+    </message>
+    <message>
+        <source>This action may delete_with_dialogue unused objects and references, 
+Are you sure?</source>
+        <translation type="vanished">この操作により、未使用のオブジェクトや参照が削除_with_dialogueされる可能性があります。
+よろしいですか？</translation>
+    </message>
+    <message>
+        <source>This action removes all disconnected devices with no active profile and delete all small islands</source>
+        <translation type="vanished">アクティブなプロファイルを持たないすべての切断されたデバイスを削除し、すべての小島を削除します。</translation>
+    </message>
+    <message>
+        <source>This action will restore the circuit to the state before the last investment modification. Do you want to proceed?</source>
+        <translation type="vanished">この操作により、回路は前回の投資変更前の状態に復元されます。続行しますか？</translation>
+    </message>
+    <message>
+        <source>This object does not support table-like addition.
+Use the schematic instead.</source>
+        <translation type="vanished">このオブジェクトは表形式の追加をサポートしていません。
+代わりに回路図を使用してください。</translation>
+    </message>
+    <message>
+        <source>This will delete all buses and their connected elements that were not selected.This cannot be undone and it is dangerous if you don&apos;t knowwhat you are doing. 
+Are you sure?</source>
+        <translation type="vanished">選択されなかったすべてのバスとその接続要素が削除されます。これは元に戻すことができず、何をしているか分からない場合、危険です。
+よろしいですか？</translation>
+    </message>
+    <message>
+        <source>There are no buses to connect this device.</source>
+        <translation type="vanished">このデバイスを接続するバスがありません。</translation>
+    </message>
+    <message>
+        <source>VSC devices need one AC bus and two DC buses.</source>
+        <translation type="vanished">VSCデバイスにはACバスが1つ、DCバスが2つ必要です。</translation>
+    </message>
+    <message>
+        <source>There are no devices to target.</source>
+        <translation type="vanished">ターゲットとなるデバイスがありません。</translation>
+    </message>
+    <message>
+        <source>There are no supported devices to target.</source>
+        <translation type="vanished">サポートされているターゲットデバイスがありません。</translation>
+    </message>
+    <message>
+        <source>VSC devices need one AC bus, one DC bus, and an optional DC bus.</source>
+        <translation type="vanished">VSCデバイスには、ACバス1つ、DCバス1つ、およびオプションのDCバスが必要です。</translation>
+    </message>
+    <message>
+        <source>Nothing to paste</source>
+        <translation type="vanished">貼り付けるものなし</translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation type="vanished">貼り付け</translation>
+    </message>
+    <message>
+        <source>Paste data</source>
+        <translation type="vanished">データを貼り付け</translation>
+    </message>
+    <message>
+        <source>Pasted!</source>
+        <translation type="vanished">貼り付けました！</translation>
+    </message>
+    <message>
+        <source>Paste column</source>
+        <translation type="vanished">列を貼り付け</translation>
+    </message>
+    <message>
+        <source>Index column width</source>
+        <translation type="vanished">インデックス列の幅</translation>
+    </message>
+    <message>
+        <source>Set index width</source>
+        <translation type="vanished">インデックス幅の設定</translation>
+    </message>
+    <message>
+        <source>Width in pixels</source>
+        <translation type="vanished">ピクセル単位の幅</translation>
+    </message>
+    <message>
+        <source>Object histogram</source>
+        <translation type="vanished">オブジェクトヒストグラム</translation>
+    </message>
+    <message>
+        <source>Count</source>
+        <translation type="vanished">カウント</translation>
+    </message>
+    <message>
+        <source>This device type has no numeric histogram data.</source>
+        <translation type="vanished">このデバイスタイプには数値ヒストグラムデータがありません。</translation>
+    </message>
+    <message>
+        <source>{device_type} distributions</source>
+        <translation type="vanished">{device_type}の分布</translation>
+    </message>
+    <message>
+        <source>{device_type} {property_name} distribution</source>
+        <translation type="vanished">{device_type}の{property_name}分布</translation>
     </message>
     <message>
         <source>Are you sure that you want to delete the selected elements?</source>
-        <translation>選択した要素を削除してもよろしいですか？</translation>
+        <translation type="vanished">選択した要素を削除してもよろしいですか？</translation>
     </message>
     <message>
         <source>Element in use</source>
-        <translation>使用中の要素</translation>
+        <translation type="vanished">使用中の要素</translation>
     </message>
     <message>
         <source>The element is still referenced by: {names}</source>
-        <translation>この要素は、以下の要素から参照されています: {names}</translation>
+        <translation type="vanished">この要素は、以下の要素から参照されています: {names}</translation>
+    </message>
+    <message>
+        <source>Generate PAR(p) inflow scenarios</source>
+        <translation type="vanished">PAR(p)流入シナリオを生成</translation>
+    </message>
+    <message>
+        <source>Generate PAR(p) scenarios</source>
+        <translation type="vanished">PAR(p)シナリオを生成</translation>
+    </message>
+    <message>
+        <source>Generated {} PAR(1) hydro inflow scenarios</source>
+        <translation type="vanished">{} PAR(1)水力流入シナリオを生成</translation>
+    </message>
+    <message>
+        <source>Number of scenarios. Existing scenarios, transitions and scenario profiles will be replaced.</source>
+        <translation type="vanished">シナリオ数。既存のシナリオ、遷移、およびシナリオプロファイルは置き換えられます。</translation>
+    </message>
+    <message>
+        <source>The grid has no fluid nodes to generate inflow scenarios</source>
+        <translation type="vanished">グリッドに流入シナリオを生成するための流体ノードがありません</translation>
+    </message>
+    <message>
+        <source>The grid has no time series to fit PAR(p) scenarios</source>
+        <translation type="vanished">グリッドにPAR(p)シナリオを適合させるための時系列データがありません</translation>
+    </message>
+    <message>
+        <source>Cannot crop buses referenced by protection devices: {names}</source>
+        <translation type="vanished">保護装置によって参照されているバスを切り抜くことはできません: {names}</translation>
+    </message>
+    <message>
+        <source>Edit coordination pairs and plots</source>
+        <translation type="vanished">協調ペアとプロットの編集</translation>
+    </message>
+    <message>
+        <source>There are no branches to monitor.</source>
+        <translation type="vanished">モニタリングする分岐はありません。</translation>
+    </message>
+    <message>
+        <source>A circuit must retain at least one deterministic scenario.</source>
+        <translation type="vanished">回路には少なくとも1つの決定論的シナリオを維持する必要があります。</translation>
+    </message>
+    <message>
+        <source>Converters need one AC bus, one DC bus, and an optional DC bus.</source>
+        <translation type="vanished">コンバータには、ACバス1つ、DCバス1つ、およびオプションのDCバスが必要です。</translation>
     </message>
 </context>
 <context>
@@ -2393,6 +3663,10 @@ Are you sure?</source>
         <source>Use Cable System</source>
         <translation>ケーブルシステムを使用</translation>
     </message>
+    <message>
+        <source>No template selected</source>
+        <translation>テンプレートが選択されていません</translation>
+    </message>
 </context>
 <context>
     <name>DcLineEditorDialog</name>
@@ -2430,6 +3704,25 @@ Are you sure?</source>
         <location filename="../DeviceEditors/DcLineEditor/dc_line_editor_gui.ui" line="98"/>
         <source>Accept</source>
         <translation>受け入れる</translation>
+    </message>
+</context>
+<context>
+    <name>DeltaImportDialogue</name>
+    <message>
+        <source>Select a differential file first.</source>
+        <translation>まず差分ファイルを選択してください。</translation>
+    </message>
+    <message>
+        <source>Select changes to merge into the current base circuit.</source>
+        <translation>現在のベース回路にマージする変更を選択します。</translation>
+    </message>
+    <message>
+        <source>VeraGrid Differential Import</source>
+        <translation>VeraGrid差分インポート</translation>
+    </message>
+    <message>
+        <source>VeraGrid differential (*.dveragrid *.DVERAGRID *.dgridcal *.DGRIDCAL)</source>
+        <translation>VeraGrid差分 (*.dveragrid *.DVERAGRID *.dgridcal *.DGRIDCAL)</translation>
     </message>
 </context>
 <context>
@@ -2505,22 +3798,37 @@ Are you sure?</source>
         <translation>DGS インポート</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="26"/>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="39"/>
+        <source>PowerFactory DGS Import</source>
+        <translation>PowerFactory DGSインポート</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="64"/>
+        <source>Select a DGS file...</source>
+        <translation>DGSファイルを選択...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="75"/>
+        <source>Select file...</source>
+        <translation>ファイルを選択...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="91"/>
         <source>Use VSC model for controllable injections</source>
         <translation>制御可能な噴射には VSC モデルを使用する</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="33"/>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="98"/>
         <source>Use dynamic information (when available)</source>
         <translation>動的情報を使用する (利用可能な場合)</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="40"/>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="105"/>
         <source>Dynamic simulation mode</source>
         <translation>動的シミュレーションモード</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="63"/>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="150"/>
         <source>Import</source>
         <translation>輸入</translation>
     </message>
@@ -2539,6 +3847,18 @@ Are you sure?</source>
         <source>RMS</source>
         <translation>RMS</translation>
     </message>
+    <message>
+        <source>PowerFactory DGS (*.dgs *.DGS)</source>
+        <translation>PowerFactory DGS (*.dgs *.DGS)</translation>
+    </message>
+    <message>
+        <source>Select DGS file</source>
+        <translation>DGSファイルを選択</translation>
+    </message>
+    <message>
+        <source>Select a DGS file first.</source>
+        <translation>まずDGSファイルを選択してください。</translation>
+    </message>
 </context>
 <context>
     <name>DiagramBusSelectorDialogue</name>
@@ -2549,6 +3869,104 @@ Are you sure?</source>
     <message>
         <source>Select</source>
         <translation>選択</translation>
+    </message>
+</context>
+<context>
+    <name>DiagramColouring</name>
+    <message>
+        <source> only has values for the snapshot</source>
+        <translation>スナップショットの値のみを持つ</translation>
+    </message>
+    <message>
+        <source>Final switch state: A {0}, B {1}, C {2}</source>
+        <translation>最終スイッチ状態: A {0}, B {1}, C {2}</translation>
+    </message>
+    <message>
+        <source>No NTC time series values to show :/</source>
+        <translation>表示するNTC時系列データがありません :/</translation>
+    </message>
+    <message>
+        <source>No OPF time series values to show :/</source>
+        <translation>表示するOPF時系列データがありません :/</translation>
+    </message>
+    <message>
+        <source>No contingencies to show :/</source>
+        <translation>表示する事象がありません :/</translation>
+    </message>
+    <message>
+        <source>No contingency time series values to show :/</source>
+        <translation>表示する事象時系列データがありません :/</translation>
+    </message>
+    <message>
+        <source>No continuation power flow values to show :/</source>
+        <translation>表示する継続潮流データがありません :/</translation>
+    </message>
+    <message>
+        <source>No linear analysis time series values to show :/</source>
+        <translation>表示する線形解析時系列データがありません :/</translation>
+    </message>
+    <message>
+        <source>No nodal capacity time series values to show :/</source>
+        <translation>表示するノード容量時系列データがありません :/</translation>
+    </message>
+    <message>
+        <source>No stochastic power flow values to show :/</source>
+        <translation>表示する確率的潮流データがありません :/</translation>
+    </message>
+    <message>
+        <source>No time series values to show :/</source>
+        <translation>表示する時系列データがありません :/</translation>
+    </message>
+    <message>
+        <source>closed</source>
+        <translation>閉</translation>
+    </message>
+    <message>
+        <source>does not have values for the snapshot</source>
+        <translation>スナップショットの値がありません</translation>
+    </message>
+    <message>
+        <source>only has values for the snapshot</source>
+        <translation>スナップショットの値のみがあります</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>開</translation>
+    </message>
+</context>
+<context>
+    <name>DiagramGroupGraphic</name>
+    <message>
+        <source>Change colour</source>
+        <translation>色の変更</translation>
+    </message>
+    <message>
+        <source>Group colour</source>
+        <translation>グループの色</translation>
+    </message>
+    <message>
+        <source>Group name:</source>
+        <translation>グループ名:</translation>
+    </message>
+    <message>
+        <source>New diagram from group</source>
+        <translation>グループから新しい図表を作成</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>名前変更</translation>
+    </message>
+    <message>
+        <source>Rename group</source>
+        <translation>グループ名の変更</translation>
+    </message>
+    <message>
+        <source>Ungroup</source>
+        <translation>グループ解除</translation>
+    </message>
+    <message>
+        <source>Use theme colour</source>
+        <translation>テーマカラーを使用</translation>
     </message>
 </context>
 <context>
@@ -2597,84 +4015,127 @@ Are you sure?</source>
         <source>Add to plot...</source>
         <translation>プロットに追加...</translation>
     </message>
+    <message>
+        <source>Copy</source>
+        <translation>コピー</translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation>貼り付け</translation>
+    </message>
+</context>
+<context>
+    <name>DiagramSettingsWindow</name>
+    <message>
+        <location filename="../Diagrams/DiagramSettings/diagram_settings.ui" line="2"/>
+        <source>Schematic settings</source>
+        <translation>回路図の設定</translation>
+    </message>
+    <message>
+        <source>Palette</source>
+        <translation type="vanished">パレット</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/DiagramSettings/diagram_settings.ui" line="2"/>
+        <source>Default bus voltage (kV)</source>
+        <translation>デフォルトのバス電圧 (kV)</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/DiagramSettings/diagram_settings.ui" line="2"/>
+        <source>Expansion factor</source>
+        <translation>拡大係数</translation>
+    </message>
+    <message>
+        <source>Use the objects&apos; color</source>
+        <translation type="vanished">オブジェクトの色を使用する</translation>
+    </message>
+    <message>
+        <source>Orthogonal grid and snapping</source>
+        <translation type="vanished">直交グリッドとスナップ</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/DiagramSettings/diagram_settings.ui" line="2"/>
+        <source>Grid spacing</source>
+        <translation>グリッド間隔</translation>
+    </message>
 </context>
 <context>
     <name>DiagramsMain</name>
     <message>
         <source>Are you sure that you want to try an automatic layout?</source>
-        <translation>自動レイアウトを試行してもよろしいですか？</translation>
+        <translation type="vanished">自動レイアウトを試行してもよろしいですか？</translation>
     </message>
     <message>
         <source>Duplicate</source>
-        <translation>重複</translation>
+        <translation type="vanished">重複</translation>
     </message>
     <message>
         <source>Message</source>
-        <translation>メッセージ</translation>
+        <translation type="vanished">メッセージ</translation>
     </message>
     <message>
         <source>New map</source>
-        <translation>新しい地図</translation>
+        <translation type="vanished">新しい地図</translation>
     </message>
     <message>
         <source>New schematic</source>
-        <translation>新しい回路図</translation>
+        <translation type="vanished">新しい回路図</translation>
     </message>
     <message>
         <source>New schematic from selection</source>
-        <translation>選択したものからの新しい回路図</translation>
+        <translation type="vanished">選択したものからの新しい回路図</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation>取り除く</translation>
+        <translation type="vanished">取り除く</translation>
     </message>
     <message>
         <source>Save image file</source>
-        <translation>画像ファイルを保存</translation>
+        <translation type="vanished">画像ファイルを保存</translation>
     </message>
     <message>
         <source>Save video file</source>
-        <translation>ビデオファイルを保存</translation>
+        <translation type="vanished">ビデオファイルを保存</translation>
     </message>
     <message>
         <source>Type to search in the current diagram</source>
-        <translation>現在のダイアグラムで検索するには入力してください</translation>
+        <translation type="vanished">現在のダイアグラムで検索するには入力してください</translation>
     </message>
     <message>
         <source>Add selected to contingency</source>
-        <translation>選択したものを偶発事象に追加</translation>
+        <translation type="vanished">選択したものを偶発事象に追加</translation>
     </message>
     <message>
         <source>Add selected to investment</source>
-        <translation>選択したものを投資に追加</translation>
+        <translation type="vanished">選択したものを投資に追加</translation>
     </message>
     <message>
         <source>Add selected to remedial action</source>
-        <translation>選択したものを対策に追加</translation>
+        <translation type="vanished">選択したものを対策に追加</translation>
     </message>
     <message>
         <source>All buses will be positioned to a 2D plane projection of their latitude and longitude. This updates the current diagram and the stored bus x, y, so diagrams created afterwards use the new positions. Are you sure of this?</source>
-        <translation>すべてのバスが緯度と経度の2D平面投影に配置されます。これにより、現在の図と保存されているバスのx, yが更新され、以降に作成される図は新しい位置を使用します。よろしいですか？</translation>
+        <translation type="vanished">すべてのバスが緯度と経度の2D平面投影に配置されます。これにより、現在の図と保存されているバスのx, yが更新され、以降に作成される図は新しい位置を使用します。よろしいですか？</translation>
     </message>
     <message>
         <source>Choose some elements from the schematic</source>
-        <translation>回路図から要素を選択してください</translation>
+        <translation type="vanished">回路図から要素を選択してください</translation>
     </message>
     <message>
         <source>Consolidate diagram coordinates into the DB</source>
-        <translation>図の座標をDBに統合</translation>
+        <translation type="vanished">図の座標をDBに統合</translation>
     </message>
     <message>
         <source>Duplicate diagram</source>
-        <translation>図を複製</translation>
+        <translation type="vanished">図を複製</translation>
     </message>
     <message>
         <source>Fix buses locations</source>
-        <translation>バス位置を固定</translation>
+        <translation type="vanished">バス位置を固定</translation>
     </message>
     <message>
         <source>New schematic from substation</source>
-        <translation>変電所から新しい回路図を作成</translation>
+        <translation type="vanished">変電所から新しい回路図を作成</translation>
     </message>
     <message>
         <source>No EMT Events Group</source>
@@ -2694,23 +4155,295 @@ Are you sure?</source>
     </message>
     <message>
         <source>No buses were found associated with the substation {substation_name}</source>
-        <translation>変電所 {substation_name} に関連付けられたバスは見つかりませんでした</translation>
+        <translation type="vanished">変電所 {substation_name} に関連付けられたバスは見つかりませんでした</translation>
     </message>
     <message>
         <source>No buses were found associated with the substations</source>
-        <translation>変電所に関連付けられたバスは見つかりませんでした</translation>
+        <translation type="vanished">変電所に関連付けられたバスは見つかりませんでした</translation>
     </message>
     <message>
         <source>No substations selected. Please select some substations</source>
-        <translation>変電所が選択されていません。変電所をいくつか選択してください</translation>
+        <translation type="vanished">変電所が選択されていません。変電所をいくつか選択してください</translation>
     </message>
     <message>
         <source>Remove diagram</source>
-        <translation>図を削除</translation>
+        <translation type="vanished">図を削除</translation>
     </message>
     <message>
         <source>Reset diagram coordinates using the DB</source>
-        <translation>DBを使用して図の座標をリセット</translation>
+        <translation type="vanished">DBを使用して図の座標をリセット</translation>
+    </message>
+    <message>
+        <source>Rotate diagram</source>
+        <translation type="vanished">図を回転</translation>
+    </message>
+    <message>
+        <source>Rotation angle (degrees)</source>
+        <translation type="vanished">回転角度（度）</translation>
+    </message>
+    <message>
+        <source>Select a valid diagram</source>
+        <translation type="vanished">有効な図を選択してください</translation>
+    </message>
+    <message>
+        <source>Select some cells</source>
+        <translation type="vanished">セルをいくつか選択してください</translation>
+    </message>
+    <message>
+        <source>Select some elements in the schematic first</source>
+        <translation type="vanished">まず回路図内の要素をいくつか選択してください</translation>
+    </message>
+    <message>
+        <source>Select the expansion level</source>
+        <translation type="vanished">拡張レベルを選択してください</translation>
+    </message>
+    <message>
+        <source>Set the expansion level from {bus_name}</source>
+        <translation type="vanished">{bus_name} から拡張レベルを設定</translation>
+    </message>
+    <message>
+        <source>Substations schematic</source>
+        <translation type="vanished">変電所スキーム図</translation>
+    </message>
+    <message>
+        <source>The current diagram cannot be automatically layed out</source>
+        <translation type="vanished">現在の図面は自動レイアウトできません</translation>
+    </message>
+    <message>
+        <source>The diagram coordinates will be reset to its database values. Do you want to do this?</source>
+        <translation type="vanished">図面の座標はデータベースの値にリセットされます。実行しますか？</translation>
+    </message>
+    <message>
+        <source>The diagram coordinates will be saved into the corresponding properties of the database, overwriting the existing ones. Do you want to do this?</source>
+        <translation type="vanished">図面の座標は、既存の値を上書きして、データベースの対応するプロパティに保存されます。実行しますか？</translation>
+    </message>
+    <message>
+        <source>Unrecognized option {option_name}</source>
+        <translation type="vanished">未認識のオプション {option_name}</translation>
+    </message>
+    <message>
+        <source>Vicinity diagram</source>
+        <translation type="vanished">周辺図</translation>
+    </message>
+    <message>
+        <source> only has values for the snapshot</source>
+        <translation type="vanished">スナップショットの値のみがあります</translation>
+    </message>
+    <message>
+        <source>No NTC time series values to show :/</source>
+        <translation type="vanished">NTC時系列値がありません :/</translation>
+    </message>
+    <message>
+        <source>No OPF time series values to show :/</source>
+        <translation type="vanished">OPF時系列値がありません :/</translation>
+    </message>
+    <message>
+        <source>No contingencies to show :/</source>
+        <translation type="vanished">偶発事象がありません :/</translation>
+    </message>
+    <message>
+        <source>No contingency time series values to show :/</source>
+        <translation type="vanished">偶発事象の時系列値がありません :/</translation>
+    </message>
+    <message>
+        <source>No continuation power flow values to show :/</source>
+        <translation type="vanished">継続潮流値がありません :/</translation>
+    </message>
+    <message>
+        <source>No linear analysis time series values to show :/</source>
+        <translation type="vanished">線形解析の時系列値がありません :/</translation>
+    </message>
+    <message>
+        <source>No nodal capacity time series values to show :/</source>
+        <translation type="vanished">ノード容量の時系列値がありません :/</translation>
+    </message>
+    <message>
+        <source>No stochastic power flow values to show :/</source>
+        <translation type="vanished">確率的潮流値がありません :/</translation>
+    </message>
+    <message>
+        <source>No time series values to show :/</source>
+        <translation type="vanished">時系列値がありません :/</translation>
+    </message>
+    <message>
+        <source>does not have values for the snapshot</source>
+        <translation type="vanished">スナップショットの値がありません</translation>
+    </message>
+    <message>
+        <source>only has values for the snapshot</source>
+        <translation type="vanished">スナップショットの値のみがあります</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to delete folder &apos;{0}&apos; and all its contents?</source>
+        <translation type="vanished">フォルダ「{0}」とその内容をすべて削除してもよろしいですか？</translation>
+    </message>
+    <message>
+        <source>Folder name:</source>
+        <translation type="vanished">フォルダ名:</translation>
+    </message>
+    <message>
+        <source>New Folder</source>
+        <translation type="vanished">新しいフォルダ</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation type="vanished">新しいフォルダ</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation type="vanished">名前変更</translation>
+    </message>
+    <message>
+        <source>Select a time series simulation to record a video.</source>
+        <translation type="vanished">ビデオを記録する時系列シミュレーションを選択してください。</translation>
+    </message>
+    <message>
+        <source>There are no time series.</source>
+        <translation type="vanished">時系列データがありません。</translation>
+    </message>
+    <message>
+        <source>Voltage-level colouring is available for schematic diagrams.</source>
+        <translation type="vanished">回路図には電圧レベルによる色付けが利用可能です。</translation>
+    </message>
+    <message>
+        <source>Final switch state: A {0}, B {1}, C {2}</source>
+        <translation type="vanished">最終スイッチ状態: A {0}, B {1}, C {2}</translation>
+    </message>
+    <message>
+        <source>closed</source>
+        <translation type="vanished">閉</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation type="vanished">開</translation>
+    </message>
+    <message>
+        <source>Cannot group: no buses have the selected association.</source>
+        <translation type="vanished">グループ化できません：選択された関連付けを持つバスがありません。</translation>
+    </message>
+    <message>
+        <source>Cannot group: the selected category has no database entries.</source>
+        <translation type="vanished">グループ化できません：選択されたカテゴリにデータベースのエントリがありません。</translation>
+    </message>
+    <message>
+        <source>Group buses by:</source>
+        <translation type="vanished">バスを次の基準でグループ化:</translation>
+    </message>
+    <message>
+        <source>Grouped schematic</source>
+        <translation type="vanished">グループ化された回路図</translation>
+    </message>
+    <message>
+        <source>No buses have the selected grouping association.</source>
+        <translation type="vanished">選択されたグループ化関連付けを持つバスがありません。</translation>
+    </message>
+    <message>
+        <source>No grouping</source>
+        <translation type="vanished">グループ化なし</translation>
+    </message>
+</context>
+<context>
+    <name>DiagramsTabWidget</name>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="140"/>
+        <source>Diagrams settings and control</source>
+        <translation>ダイアグラムの設定と制御</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="147"/>
+        <source>Diagrams</source>
+        <translation>図表</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="195"/>
+        <source>Search diagram by name</source>
+        <translation>名前で図を検索</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="219"/>
+        <source>Tree of available diagrams and categories</source>
+        <translation>利用可能な図表とカテゴリのツリー</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="274"/>
+        <source>Scenarios selection and control</source>
+        <translation>シナリオの選択と制御</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="281"/>
+        <source>Multiverse</source>
+        <translation>マルチバース</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="340"/>
+        <source>...</source>
+        <translation>...</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="359"/>
+        <source>Results variations control</source>
+        <translation>結果変動の制御</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="366"/>
+        <source>Results variations</source>
+        <translation>結果のバリエーション</translation>
+    </message>
+    <message>
+        <source>Add child scenario</source>
+        <translation>子シナリオの追加</translation>
+    </message>
+    <message>
+        <source>All buses will be positioned to a 2D plane projection of their latitude and longitude. This updates the current diagram and the stored bus x, y, so diagrams created afterwards use the new positions. Are you sure of this?</source>
+        <translation>すべてのバスが緯度と経度の2D平面投影に配置されます。これにより、現在の図と保存されているバスのx, yが更新され、以降に作成される図は新しい位置を使用します。よろしいですか？</translation>
+    </message>
+    <message>
+        <source>Choose some elements from the schematic</source>
+        <translation>回路図から要素を選択してください</translation>
+    </message>
+    <message>
+        <source>Commit scenario</source>
+        <translation>コミットシナリオ</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>重複</translation>
+    </message>
+    <message>
+        <source>Fix buses locations</source>
+        <translation>バス位置を固定</translation>
+    </message>
+    <message>
+        <source>Merge children into scenario</source>
+        <translation>子をシナリオに結合する</translation>
+    </message>
+    <message>
+        <source>New map</source>
+        <translation>新しい地図</translation>
+    </message>
+    <message>
+        <source>New schematic</source>
+        <translation>新しい回路図</translation>
+    </message>
+    <message>
+        <source>New schematic from selection</source>
+        <translation>選択したものからの新しい回路図</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>取り除く</translation>
+    </message>
+    <message>
+        <source>Remove scenario</source>
+        <translation>シナリオの削除</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>名前変更</translation>
+    </message>
+    <message>
+        <source>Rename scenario</source>
+        <translation>シナリオ名の変更</translation>
     </message>
     <message>
         <source>Rotate diagram</source>
@@ -2721,104 +4454,96 @@ Are you sure?</source>
         <translation>回転角度（度）</translation>
     </message>
     <message>
-        <source>Select a valid diagram</source>
-        <translation>有効な図を選択してください</translation>
+        <source>Set as current scenario</source>
+        <translation>現在のシナリオとして設定</translation>
     </message>
     <message>
-        <source>Select some cells</source>
-        <translation>セルをいくつか選択してください</translation>
+        <source>There are no time series.</source>
+        <translation>時系列データがありません。</translation>
     </message>
     <message>
-        <source>Select some elements in the schematic first</source>
-        <translation>まず回路図内の要素をいくつか選択してください</translation>
+        <source>Add Child Scenario</source>
+        <translation>子シナリオを追加</translation>
     </message>
     <message>
-        <source>Select the expansion level</source>
-        <translation>拡張レベルを選択してください</translation>
+        <source>Add selected to contingency</source>
+        <translation>選択を偶発事象に追加</translation>
     </message>
     <message>
-        <source>Set the expansion level from {bus_name}</source>
-        <translation>{bus_name} から拡張レベルを設定</translation>
+        <source>Add selected to investment</source>
+        <translation>選択を投資に追加</translation>
     </message>
     <message>
-        <source>Substations schematic</source>
-        <translation>変電所スキーム図</translation>
-    </message>
-    <message>
-        <source>The current diagram cannot be automatically layed out</source>
-        <translation>現在の図面は自動レイアウトできません</translation>
-    </message>
-    <message>
-        <source>The diagram coordinates will be reset to its database values. Do you want to do this?</source>
-        <translation>図面の座標はデータベースの値にリセットされます。実行しますか？</translation>
-    </message>
-    <message>
-        <source>The diagram coordinates will be saved into the corresponding properties of the database, overwriting the existing ones. Do you want to do this?</source>
-        <translation>図面の座標は、既存の値を上書きして、データベースの対応するプロパティに保存されます。実行しますか？</translation>
-    </message>
-    <message>
-        <source>Unrecognized option {option_name}</source>
-        <translation>未認識のオプション {option_name}</translation>
-    </message>
-    <message>
-        <source>Vicinity diagram</source>
-        <translation>周辺図</translation>
-    </message>
-    <message>
-        <source> only has values for the snapshot</source>
-        <translation>スナップショットの値のみがあります</translation>
-    </message>
-    <message>
-        <source>No NTC time series values to show :/</source>
-        <translation>NTC時系列値がありません :/</translation>
-    </message>
-    <message>
-        <source>No OPF time series values to show :/</source>
-        <translation>OPF時系列値がありません :/</translation>
-    </message>
-    <message>
-        <source>No contingencies to show :/</source>
-        <translation>偶発事象がありません :/</translation>
-    </message>
-    <message>
-        <source>No contingency time series values to show :/</source>
-        <translation>偶発事象の時系列値がありません :/</translation>
-    </message>
-    <message>
-        <source>No continuation power flow values to show :/</source>
-        <translation>継続潮流値がありません :/</translation>
-    </message>
-    <message>
-        <source>No linear analysis time series values to show :/</source>
-        <translation>線形解析の時系列値がありません :/</translation>
-    </message>
-    <message>
-        <source>No nodal capacity time series values to show :/</source>
-        <translation>ノード容量の時系列値がありません :/</translation>
-    </message>
-    <message>
-        <source>No stochastic power flow values to show :/</source>
-        <translation>確率的潮流値がありません :/</translation>
-    </message>
-    <message>
-        <source>No time series values to show :/</source>
-        <translation>時系列値がありません :/</translation>
-    </message>
-    <message>
-        <source>does not have values for the snapshot</source>
-        <translation>スナップショットの値がありません</translation>
-    </message>
-    <message>
-        <source>only has values for the snapshot</source>
-        <translation>スナップショットの値のみがあります</translation>
+        <source>Add selected to remedial action</source>
+        <translation>選択を補修措置に追加</translation>
     </message>
     <message>
         <source>Are you sure that you want to delete folder &apos;{0}&apos; and all its contents?</source>
-        <translation>フォルダ「{0}」とその内容をすべて削除してもよろしいですか？</translation>
+        <translation>フォルダ &apos;{0}&apos; とそのすべての内容を削除してもよろしいですか？</translation>
+    </message>
+    <message>
+        <source>Cannot group: no buses have the selected association.</source>
+        <translation>グループ化できません：選択された関連付けを持つバスがありません。</translation>
+    </message>
+    <message>
+        <source>Cannot group: the selected category has no database entries.</source>
+        <translation>グループ化できません：選択されたカテゴリにデータベースのエントリがありません。</translation>
+    </message>
+    <message>
+        <source>Commit Scenario</source>
+        <translation>シナリオをコミット</translation>
+    </message>
+    <message>
+        <source>Consolidate diagram coordinates into the DB</source>
+        <translation>図の座標をDBに統合</translation>
+    </message>
+    <message>
+        <source>Duplicate diagram</source>
+        <translation>図を複製</translation>
+    </message>
+    <message>
+        <source>Enter scenario name:</source>
+        <translation>シナリオ名を入力:</translation>
+    </message>
+    <message>
+        <source>Failed to merge child scenarios</source>
+        <translation>子シナリオの結合に失敗しました</translation>
+    </message>
+    <message>
+        <source>Failed to remove scenario</source>
+        <translation>シナリオの削除に失敗しました</translation>
     </message>
     <message>
         <source>Folder name:</source>
         <translation>フォルダ名:</translation>
+    </message>
+    <message>
+        <source>Group buses by:</source>
+        <translation>バスを以下の基準でグループ化:</translation>
+    </message>
+    <message>
+        <source>Grouped schematic</source>
+        <translation>グループ化された回路図</translation>
+    </message>
+    <message>
+        <source>Invalid parent scenario selected</source>
+        <translation>無効な親シナリオが選択されています</translation>
+    </message>
+    <message>
+        <source>Invalid scenario selected</source>
+        <translation>無効なシナリオが選択されています</translation>
+    </message>
+    <message>
+        <source>Merge Children</source>
+        <translation>子をマージ</translation>
+    </message>
+    <message>
+        <source>Merge {child_count} child scenario(s) into &apos;{scenario_name}&apos;?
+
+This will remove the direct child scenarios after their changes are applied.</source>
+        <translation>&apos;{scenario_name}&apos;に{child_count}個の子シナリオをマージしますか？
+
+これにより、変更が適用された後、直接の子シナリオが削除されます。</translation>
     </message>
     <message>
         <source>New Folder</source>
@@ -2829,8 +4554,144 @@ Are you sure?</source>
         <translation>新しいフォルダ</translation>
     </message>
     <message>
-        <source>Rename</source>
-        <translation>名前変更</translation>
+        <source>New schematic from substation</source>
+        <translation>変電所からの新しい回路図</translation>
+    </message>
+    <message>
+        <source>No buses have the selected grouping association.</source>
+        <translation>選択されたグループ化の関連付けを持つバスがありません。</translation>
+    </message>
+    <message>
+        <source>No buses were found associated with the substation {substation_name}</source>
+        <translation>変電所 {substation_name} に関連付けられたバスが見つかりませんでした</translation>
+    </message>
+    <message>
+        <source>No buses were found associated with the substations</source>
+        <translation>変電所に関連付けられたバスが見つかりませんでした</translation>
+    </message>
+    <message>
+        <source>No grouping</source>
+        <translation>グループ化なし</translation>
+    </message>
+    <message>
+        <source>No substations selected. Please select some substations</source>
+        <translation>変電所が選択されていません。変電所をいくつか選択してください</translation>
+    </message>
+    <message>
+        <source>Only the current scenario can be committed. Activate it first.</source>
+        <translation>コミットできるのは現在のシナリオのみです。先にアクティブにしてください。</translation>
+    </message>
+    <message>
+        <source>Please select a parent scenario first</source>
+        <translation>まず親シナリオを選択してください</translation>
+    </message>
+    <message>
+        <source>Please select a scenario to commit</source>
+        <translation>コミットするシナリオを選択してください</translation>
+    </message>
+    <message>
+        <source>Please select a scenario to merge into</source>
+        <translation>マージ先のシナリオを選択してください</translation>
+    </message>
+    <message>
+        <source>Please select a scenario to remove</source>
+        <translation>削除するシナリオを選択してください</translation>
+    </message>
+    <message>
+        <source>Please select a scenario to rename</source>
+        <translation>名前を変更するシナリオを選択してください</translation>
+    </message>
+    <message>
+        <source>Please select a scenario to set as current</source>
+        <translation>現在のシナリオとして設定するシナリオを選択してください</translation>
+    </message>
+    <message>
+        <source>Remove Scenario</source>
+        <translation>シナリオを削除</translation>
+    </message>
+    <message>
+        <source>Remove diagram</source>
+        <translation>図を削除</translation>
+    </message>
+    <message>
+        <source>Rename Scenario</source>
+        <translation>シナリオの名前変更</translation>
+    </message>
+    <message>
+        <source>Reset diagram coordinates using the DB</source>
+        <translation>DBを使用して図の座標をリセット</translation>
+    </message>
+    <message>
+        <source>Save image file</source>
+        <translation>画像ファイルを保存</translation>
+    </message>
+    <message>
+        <source>Save video file</source>
+        <translation>ビデオファイルを保存</translation>
+    </message>
+    <message>
+        <source>Scenario name cannot be empty</source>
+        <translation>シナリオ名は空にできません</translation>
+    </message>
+    <message>
+        <source>Select a time series simulation to record a video.</source>
+        <translation>ビデオを記録する時間軸シミュレーションを選択してください。</translation>
+    </message>
+    <message>
+        <source>Select a valid diagram</source>
+        <translation>有効な図を選択してください</translation>
+    </message>
+    <message>
+        <source>Select some cells</source>
+        <translation>いくつかのセルを選択してください</translation>
+    </message>
+    <message>
+        <source>Select some elements in the schematic first</source>
+        <translation>まず回路図内のいくつかの要素を選択してください</translation>
+    </message>
+    <message>
+        <source>Select the expansion level</source>
+        <translation>拡張レベルを選択</translation>
+    </message>
+    <message>
+        <source>Set Current Scenario</source>
+        <translation>現在のシナリオを設定</translation>
+    </message>
+    <message>
+        <source>Set the expansion level from {bus_name}</source>
+        <translation>{bus_name} から拡張レベルを設定</translation>
+    </message>
+    <message>
+        <source>Substations schematic</source>
+        <translation>変電所回路図</translation>
+    </message>
+    <message>
+        <source>The current diagram cannot be automatically layed out</source>
+        <translation>現在の図は自動レイアウトできません</translation>
+    </message>
+    <message>
+        <source>The diagram coordinates will be reset to its database values. Do you want to do this?</source>
+        <translation>図の座標はデータベースの値にリセットされます。実行しますか？</translation>
+    </message>
+    <message>
+        <source>The diagram coordinates will be saved into the corresponding properties of the database, overwriting the existing ones. Do you want to do this?</source>
+        <translation>図の座標はデータベースの対応するプロパティに保存され、既存の値を上書きします。実行しますか？</translation>
+    </message>
+    <message>
+        <source>Type to search in the current diagram</source>
+        <translation>現在の図で検索するには入力してください</translation>
+    </message>
+    <message>
+        <source>Unrecognized option {option_name}</source>
+        <translation>未認識のオプション {option_name}</translation>
+    </message>
+    <message>
+        <source>Vicinity diagram</source>
+        <translation>周辺図</translation>
+    </message>
+    <message>
+        <source>Wait until the running operations finish before changing scenario.</source>
+        <translation>シナリオを変更する前に、実行中の操作が完了するまで待ってください。</translation>
     </message>
 </context>
 <context>
@@ -2886,97 +4747,105 @@ Are you sure?</source>
         <translation>データポイントによる定義</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="131"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="166"/>
         <source>Bus longitude</source>
         <translation>バスの経度</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="206"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="245"/>
         <source>Load file</source>
         <translation>ファイルをロードする</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="115"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="150"/>
         <location filename="../SubstationDesigner/substation_designer_gui.ui" line="133"/>
         <source>Name</source>
         <translation>名前</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="165"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="200"/>
         <source>Bus y position</source>
         <translation>バスの位置</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="98"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="133"/>
         <location filename="../SubstationDesigner/substation_designer_gui.ui" line="40"/>
         <source>Code</source>
         <translation>コード</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="70"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="39"/>
+        <source>Bus Coordinates Import</source>
+        <translation>母線座標インポート</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="105"/>
         <source>Buses</source>
         <translation>バス</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="75"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="110"/>
         <source>Substations</source>
         <translation>変電所</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="80"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="115"/>
         <source>Injections</source>
         <translation>注入</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="108"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="143"/>
         <source>Target</source>
         <translation>ターゲット</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="141"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="176"/>
         <source>Also update associated buses latitude and longitude</source>
         <translation>関連するバスの緯度と経度も更新します</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="155"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="190"/>
         <source>Match method:</source>
         <translation>マッチ方法:</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="179"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="214"/>
         <source>Bus latitude</source>
         <translation>バスの緯度</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="186"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="221"/>
         <source>Bus x position</source>
         <translation>バス x 位置</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="367"/>
+        <source>Import</source>
+        <translation>輸入</translation>
     </message>
     <message>
         <source>Match mathod:</source>
         <translation type="vanished">一致方法:</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="172"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="207"/>
         <source>Assigning magnitudes</source>
         <translation>大きさの割り当て</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="282"/>
         <location filename="../FileDialogues/ProfilesInput/profiles_from_data_gui.ui" line="390"/>
         <source>Do it!</source>
         <translation>やってみろ！</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="288"/>
         <location filename="../FileDialogues/ProfilesInput/profiles_from_data_gui.ui" line="396"/>
         <location filename="../FileDialogues/ProfilesInput/profiles_from_models_gui.ui" line="180"/>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="233"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="276"/>
         <source>Accept</source>
         <translation>受け入れる</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="299"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="317"/>
         <source>Match</source>
         <translation>マッチ</translation>
     </message>
@@ -3148,48 +5017,48 @@ Are you sure?</source>
         <translation>手続き型グリッド拡張</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="55"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="83"/>
         <source>Procedural grid method</source>
         <translation>プロシージャルグリッドメソッド</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="65"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="97"/>
         <source>Substation to connect</source>
         <translation>接続する変電所</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="75"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="114"/>
         <source> Substations</source>
         <translation>変電所</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="91"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="130"/>
         <source>Compute the N closest candiate substations</source>
         <translation>N 個の最も近い変電所の候補を計算する</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="94"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="133"/>
         <source>Get candiates</source>
         <translation>候補者を取得する</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="101"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="140"/>
         <source>Connection substation candidates</source>
         <translation>接続変電所候補</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="108"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="147"/>
         <source>List of subations that can be connected to the selected substations</source>
         <translation>選択した変電所に接続可能な変電所の一覧</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="197"/>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="200"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="240"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="243"/>
         <source>Preview</source>
         <translation>プレビュー</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="230"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="273"/>
         <source>Create Grid</source>
         <translation>グリッドの作成</translation>
     </message>
@@ -3289,6 +5158,25 @@ Are you sure?</source>
         <location filename="../SystemScaler/system_scaler_ui.ui" line="174"/>
         <source>Plot the proposed scaling</source>
         <translation>提案されたスケーリングをプロットする</translation>
+    </message>
+</context>
+<context>
+    <name>DpxImportDialogue</name>
+    <message>
+        <source>DPX (*.dpx *.DPX)</source>
+        <translation>DPX (*.dpx *.DPX)</translation>
+    </message>
+    <message>
+        <source>DPX Import</source>
+        <translation>DPXインポート</translation>
+    </message>
+    <message>
+        <source>Import a DPX file into VeraGrid.</source>
+        <translation>DPXファイルをVeraGridにインポートします。</translation>
+    </message>
+    <message>
+        <source>Select a DPX file first.</source>
+        <translation>まずDPXファイルを選択してください。</translation>
     </message>
 </context>
 <context>
@@ -3501,6 +5389,46 @@ Reference: {status}</source>
         <source>variables: {variable_names}</source>
         <translation>変数: {variable_names}</translation>
     </message>
+    <message>
+        <source>Export user symbolic block models</source>
+        <translation>ユーザーシンボリックブロックモデルのエクスポート</translation>
+    </message>
+    <message>
+        <source>Exported one user symbolic model containing {count} block(s).</source>
+        <translation>{count}個のブロックを含むユーザーシンボリックモデルを1つエクスポートしました。</translation>
+    </message>
+    <message>
+        <source>Select at least one reusable block to export.</source>
+        <translation>エクスポートするには、少なくとも1つの再利用可能なブロックを選択してください。</translation>
+    </message>
+    <message>
+        <source>The selected models could not be exported: {message}</source>
+        <translation>選択したモデルをエクスポートできませんでした：{message}</translation>
+    </message>
+    <message>
+        <source>User symbolic templates require an RMS or EMT editor.</source>
+        <translation>ユーザーシンボリックテンプレートには、RMSまたはEMTエディタが必要です。</translation>
+    </message>
+    <message>
+        <source>VeraGrid user block archives (*.vgblock)</source>
+        <translation>VeraGridユーザーブロックアーカイブ (*.vgblock)</translation>
+    </message>
+    <message>
+        <source>The selected measurement cannot be built from the available bus and power variables.</source>
+        <translation>選択された測定値は、利用可能なバスおよび電力変数から構築できません。</translation>
+    </message>
+    <message>
+        <source>Input and output ports can only be added inside a block</source>
+        <translation>入力および出力ポートは、ブロック内部でのみ追加できます。</translation>
+    </message>
+    <message>
+        <source>The ports of this block are defined by its network terminals</source>
+        <translation>このブロックのポートは、そのネットワーク端子によって定義されます。</translation>
+    </message>
+    <message>
+        <source>{port_name} is used by the equations of this block. Remove it from the equations first.</source>
+        <translation>{port_name} はこのブロックの式で使用されています。先に式から削除してください。</translation>
+    </message>
 </context>
 <context>
     <name>DynamicBlockPropertiesDialog</name>
@@ -3657,7 +5585,17 @@ Reference: {status}</source>
         <translation>LaTeXソース</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="529"/>
+        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="455"/>
+        <source>Interconnections</source>
+        <translation>相互接続</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="461"/>
+        <source>Devices whose Interconnection out blocks receive the variables published by this block. Read from the models stored in the grid.</source>
+        <translation>相互接続の出力ブロックが、このブロックによって公開された変数を受信するデバイス。グリッドに保存されているモデルから読み取ります。</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="572"/>
         <source>Accept changes</source>
         <translation>変更を承認</translation>
     </message>
@@ -3839,7 +5777,7 @@ Reference: {status}</source>
         <translation type="vanished">オンラインブロックドキュメントをシステムブラウザで開けませんでした。</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="457"/>
+        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="500"/>
         <source>These settings contain structured data used to regenerate the block. Edit sequences with valid Python tuple/list syntax.</source>
         <translation>これらの設定には、ブロックを再生成するために使用される構造化データが含まれています。有効なPythonタプル/リスト構文でシーケンスを編集してください。</translation>
     </message>
@@ -3914,7 +5852,7 @@ Reference: {status}</source>
         <translation type="vanished">PythonコードとLaTeXレンダリングツールの表示/非表示</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="451"/>
+        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="494"/>
         <source>Special configuration</source>
         <translation>特別な設定</translation>
     </message>
@@ -3927,7 +5865,7 @@ Reference: {status}</source>
         <translation>選択された所有者にPythonコードバッファがありません。</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="502"/>
+        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="545"/>
         <source>Validate model</source>
         <translation>モデルを検証</translation>
     </message>
@@ -3974,6 +5912,22 @@ Reference: {status}</source>
     <message>
         <source>Manufacturer model bindings are read-only in Block Properties.</source>
         <translation>メーカーモデルバインディングはブロックプロパティでは読み取り専用です。</translation>
+    </message>
+    <message>
+        <source>This block has predefined behavior. Its DAE equations can be inspected but not edited because changing them would alter the meaning of the block.</source>
+        <translation>このブロックは定義済みの動作をしています。そのDAE方程式は確認できますが、変更するとブロックの意味が変わってしまうため、編集することはできません。</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>デバイス</translation>
+    </message>
+    <message>
+        <source>Not received by any device</source>
+        <translation>どのデバイスからも受信されていません</translation>
+    </message>
+    <message>
+        <source>Published variable</source>
+        <translation>公開された変数</translation>
     </message>
 </context>
 <context>
@@ -4054,6 +6008,21 @@ Reference: {status}</source>
     <message>
         <source>Type</source>
         <translation>種類</translation>
+    </message>
+</context>
+<context>
+    <name>DynamicEditorTab</name>
+    <message>
+        <source>Generate internal block diagram?</source>
+        <translation>内部ブロック図を生成しますか？</translation>
+    </message>
+    <message>
+        <source>No internal block structure exists for this block. VeraGrid must decompose its DAE equations into an automatically generated network of operation blocks before opening it. The model behavior will remain unchanged, but the original equation organization and formatting will be lost. This action cannot be undone within the current editing session.
+
+Do you want to continue?</source>
+        <translation>このブロックには内部ブロック構造が存在しません。VeraGridは、開く前にそのDAE方程式を自動生成された操作ブロックのネットワークに分解する必要があります。モデルの動作は変更されませんが、元の方程式の構成と書式は失われます。この操作は現在の編集セッション内では元に戻せません。
+
+続行しますか？</translation>
     </message>
 </context>
 <context>
@@ -5074,6 +7043,181 @@ Reference: {status}</source>
     </message>
 </context>
 <context>
+    <name>EmtSettingsWidget</name>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="122"/>
+        <source>EMT</source>
+        <translation>EMT</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="169"/>
+        <location filename="../Settings/emt_settings_ui.ui" line="303"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;シミュレーションの初期時間。&lt;/p&gt;&lt;p&gt;実際には、これは問題のある解決策を遅くするために使用されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="172"/>
+        <location filename="../Settings/emt_settings_ui.ui" line="306"/>
+        <source> s</source>
+        <translation>s</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="194"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;メソッドのエラー許容度&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="197"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="213"/>
+        <source>Problem</source>
+        <translation>問題</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="220"/>
+        <source>Tolerance</source>
+        <translation>許容範囲</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="236"/>
+        <location filename="../Settings/emt_settings_ui.ui" line="240"/>
+        <source>trapezoid</source>
+        <translation>台形</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="245"/>
+        <source>implicit euler</source>
+        <translation>暗黙的なオイラー</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="250"/>
+        <source>bdf2</source>
+        <translation>bdf2</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="261"/>
+        <source>Solver</source>
+        <translation>ソルバー</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="268"/>
+        <source>Integration</source>
+        <translation>統合</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="275"/>
+        <source>Simulation time</source>
+        <translation>シミュレーション時間</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="282"/>
+        <source>Time step</source>
+        <translation>時間ステップ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="290"/>
+        <source>standard</source>
+        <translation>標準</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="295"/>
+        <source>vectorized</source>
+        <translation>ベクトル化された</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="328"/>
+        <source>Initialization</source>
+        <translation>初期化</translation>
+    </message>
+</context>
+<context>
+    <name>EmtSmallSignalSettingsWidget</name>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="97"/>
+        <source>EMT Small-Signal</source>
+        <translation>EMT 小信号</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="172"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Subspace build type. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;サブスペースの構築タイプ。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="175"/>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="179"/>
+        <source>Arnoldi</source>
+        <translation>アーノルディ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="184"/>
+        <source>Hybrid Arnoldi</source>
+        <translation>ハイブリッド・アーノルディ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="192"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;シミュレーションの初期時間。&lt;/p&gt;&lt;p&gt;実際には、これは問題のある解決策を遅くするために使用されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="195"/>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="258"/>
+        <source> s</source>
+        <translation>s</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="217"/>
+        <source>Build type</source>
+        <translation>ビルドタイプ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="224"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of modes.&lt;br/&gt;If zero, all modes are included and the calculation is done using dense matrices.&lt;br/&gt;If a number of modes greater than zero is given the calculation is sparse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;モードの数。&lt;br/&gt;ゼロの場合、すべてのモードが含まれ、計算は密行列を使用して行われます。&lt;br/&gt;ゼロより大きいモードの数が指定された場合、計算は疎になります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="234"/>
+        <source>Target period</source>
+        <translation>目標周期</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="241"/>
+        <source>Assessment time</source>
+        <translation>評価時間</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="248"/>
+        <source>Modes</source>
+        <translation>モード</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="255"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Period of the periodic orbit. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;周期軌道の周期。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>EpcImportDialogue</name>
+    <message>
+        <source>GE PSLF EPC (*.epc *.EPC)</source>
+        <translation>GE PSLF EPC (*.epc *.EPC)</translation>
+    </message>
+    <message>
+        <source>GE PSLF EPC Import</source>
+        <translation>GE PSLF EPCインポート</translation>
+    </message>
+    <message>
+        <source>Import a General Electric PSLF EPC file into VeraGrid.</source>
+        <translation>General Electric PSLF EPCファイルをVeraGridにインポートします。</translation>
+    </message>
+    <message>
+        <source>Select a GE PSLF EPC file first.</source>
+        <translation>最初にGE PSLF EPCファイルを選択してください。</translation>
+    </message>
+</context>
+<context>
     <name>EquationLatexModel</name>
     <message>
         <source>Equation</source>
@@ -5085,11 +7229,84 @@ Reference: {status}</source>
     </message>
 </context>
 <context>
+    <name>EurostagImportDialogue</name>
+    <message>
+        <source>Eurostag Import</source>
+        <translation>Eurostagインポート</translation>
+    </message>
+    <message>
+        <source>Eurostag dynamic data (*.dta *.DTA)</source>
+        <translation>Eurostag動的データ (*.dta *.DTA)</translation>
+    </message>
+    <message>
+        <source>Eurostag network (*.ech *.ECH)</source>
+        <translation>Eurostagネットワーク (*.ech *.ECH)</translation>
+    </message>
+    <message>
+        <source>Select Eurostag dynamic data</source>
+        <translation>Eurostag動的データを選択</translation>
+    </message>
+    <message>
+        <source>Select Eurostag network</source>
+        <translation>Eurostagネットワークを選択</translation>
+    </message>
+    <message>
+        <source>Select one .ech file and one .dta file.</source>
+        <translation>1つの.echファイルと1つの.dtaファイルを選択してください。</translation>
+    </message>
+    <message>
+        <source>Select the Eurostag network (.ech) and dynamic (.dta) files.</source>
+        <translation>Eurostagネットワーク（.ech）と動的データ（.dta）ファイルを選択してください。</translation>
+    </message>
+</context>
+<context>
+    <name>ExcelExportDialogue</name>
+    <message>
+        <source>Excel (*.xlsx)</source>
+        <translation>エクセル (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Export the active circuit to a VeraGrid Excel workbook (.xlsx).</source>
+        <translation>アクティブ回路をVeraGrid Excelワークブック（.xlsx）にエクスポートします。</translation>
+    </message>
+    <message>
+        <source>Microsoft Excel Export</source>
+        <translation>Microsoft Excelエクスポート</translation>
+    </message>
+</context>
+<context>
+    <name>ExcelImportDialogue</name>
+    <message>
+        <source>Excel (*.xlsx *.xls)</source>
+        <translation>Excel (*.xlsx *.xls)</translation>
+    </message>
+    <message>
+        <source>Import a VeraGrid Excel workbook (.xlsx, .xls) into VeraGrid.</source>
+        <translation>VeraGrid Excelワークブック（.xlsx, .xls）をVeraGridにインポートします。</translation>
+    </message>
+    <message>
+        <source>Microsoft Excel Import</source>
+        <translation>Microsoft Excelインポート</translation>
+    </message>
+    <message>
+        <source>Select an Excel file first.</source>
+        <translation>最初にExcelファイルを選択してください。</translation>
+    </message>
+</context>
+<context>
     <name>ExcelSelectionDialog</name>
     <message>
         <location filename="../FileDialogues/ProfilesInput/excel_sheet_selection.ui" line="20"/>
         <source>Excel sheet selection</source>
         <translation>Excelシートの選択</translation>
+    </message>
+</context>
+<context>
+    <name>ExportShell</name>
+    <message>
+        <location filename="../FileDialogues/export_shell_ui.ui" line="14"/>
+        <source>Export</source>
+        <translation>輸出</translation>
     </message>
 </context>
 <context>
@@ -5147,6 +7364,85 @@ select the expected processing format</source>
     <message>
         <source>Convert fluid path</source>
         <translation>流体経路を変換</translation>
+    </message>
+</context>
+<context>
+    <name>FmuImportDialogue</name>
+    <message>
+        <source>Could not import {file}: {error}</source>
+        <translation>{file}をインポートできませんでした: {error}</translation>
+    </message>
+    <message>
+        <source>Could not inspect FMU: {error}</source>
+        <translation>FMUを検査できませんでした: {error}</translation>
+    </message>
+    <message>
+        <source>FMU Model Import</source>
+        <translation>FMUモデルインポート</translation>
+    </message>
+    <message>
+        <source>FMUs and libraries (*.fmu *.FMU *.so *.SO *.dll *.DLL *.dylib *.DYLIB)</source>
+        <translation>FMUとライブラリ (*.fmu *.FMU *.so *.SO *.dll *.DLL *.dylib *.DYLIB)</translation>
+    </message>
+    <message>
+        <source>More than one library matches the same FMU platform.</source>
+        <translation>同じFMUプラットフォームに一致するライブラリが複数あります。</translation>
+    </message>
+    <message>
+        <source>Select FMU archives and optional matching libraries (.so, .dll, .dylib). Paired archives are stored in VeraGrid&apos;s data folder and referenced by the project.</source>
+        <translation>Select FMU archives and optional matching libraries (.so, .dll, .dylib). Paired archives are stored in VeraGrid&apos;s data folder and referenced by the project.</translation>
+    </message>
+    <message>
+        <source>Select FMUs and libraries</source>
+        <translation>FMUとライブラリを選択</translation>
+    </message>
+    <message>
+        <source>Select an FMU file first.</source>
+        <translation>最初にFMUファイルを選択してください。</translation>
+    </message>
+    <message>
+        <source>Select an FMU for each library.</source>
+        <translation>各ライブラリに対応するFMUを選択してください。</translation>
+    </message>
+    <message>
+        <source>The FMU model identifier is invalid.</source>
+        <translation>FMUモデル識別子が無効です。</translation>
+    </message>
+    <message>
+        <source>The library name must identify one FMU interface.</source>
+        <translation>ライブラリ名は1つのFMUインターフェースを識別する必要があります。</translation>
+    </message>
+    <message>
+        <source>The selected Linux library is not a valid ELF file.</source>
+        <translation>選択されたLinuxライブラリは有効なELFファイルではありません。</translation>
+    </message>
+    <message>
+        <source>The selected macOS library has an invalid Mach-O header.</source>
+        <translation>選択されたmacOSライブラリは無効なMach-Oヘッダーを持っています。</translation>
+    </message>
+    <message>
+        <source>The universal macOS library has an invalid architecture table.</source>
+        <translation>ユニバーサルmacOSライブラリは無効なアーキテクチャテーブルを持っています。</translation>
+    </message>
+    <message>
+        <source>Unsupported Linux library architecture.</source>
+        <translation>サポートされていないLinuxライブラリアーキテクチャ。</translation>
+    </message>
+    <message>
+        <source>Unsupported Windows library architecture.</source>
+        <translation>サポートされていないWindowsライブラリアーキテクチャ。</translation>
+    </message>
+    <message>
+        <source>Unsupported library type.</source>
+        <translation>サポートされていないライブラリタイプ。</translation>
+    </message>
+    <message>
+        <source>Unsupported macOS library architecture.</source>
+        <translation>サポートされていないmacOSライブラリアーキテクチャ。</translation>
+    </message>
+    <message>
+        <source>{file} must match exactly one FMU name or model identifier.</source>
+        <translation>{file}は正確に1つのFMU名またはモデル識別子と一致する必要があります。</translation>
     </message>
 </context>
 <context>
@@ -5263,6 +7559,328 @@ select the expected processing format</source>
     <message>
         <source>Initial numeric value</source>
         <translation type="vanished">初期数値</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CimDialogue/cim_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/ComponentCatalogueImportDialogue/component_catalogue_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/ContingenciesImportDialogue/contingencies_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/DeltaDialogue/delta_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/DpxDialogue/dpx_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/EpcDialogue/epc_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/EurostagDialogue/eurostag_import_gui.ui" line="96"/>
+        <location filename="../FileDialogues/EurostagDialogue/eurostag_import_gui.ui" line="123"/>
+        <location filename="../FileDialogues/ExcelDialogue/excel_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/ExcelDialogue/excel_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/H5Dialogue/h5_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/H5Dialogue/h5_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/IidmDialogue/iidm_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/JsonDialogue/json_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/JsonDialogue/json_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/MatpowerDialogue/matpower_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/OpenDssDialogue/opendss_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/PandapowerDialogue/pandapower_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/PgmDialogue/pgm_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="96"/>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="123"/>
+        <location filename="../FileDialogues/PwfDialogue/pwf_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/PypsaDialogue/pypsa_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/ScenarioDialogue/scenario_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/SqliteDialogue/sqlite_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/SqliteDialogue/sqlite_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/UcteDialogue/ucte_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/VeraGridDialogue/veragrid_import_gui.ui" line="92"/>
+        <source>Browse...</source>
+        <translation>ブラウズ...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CimDialogue/cim_export_gui.ui" line="93"/>
+        <location filename="../FileDialogues/ExcelDialogue/excel_export_gui.ui" line="93"/>
+        <location filename="../FileDialogues/H5Dialogue/h5_export_gui.ui" line="93"/>
+        <location filename="../FileDialogues/JsonDialogue/json_export_gui.ui" line="93"/>
+        <location filename="../FileDialogues/PgmDialogue/pgm_export_gui.ui" line="93"/>
+        <location filename="../FileDialogues/ScenarioDialogue/scenario_export_gui.ui" line="93"/>
+        <location filename="../FileDialogues/SqliteDialogue/sqlite_export_gui.ui" line="93"/>
+        <source>Export</source>
+        <translation>輸出</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CimDialogue/cim_import_gui.ui" line="96"/>
+        <location filename="../FileDialogues/FmuImportDialogue/fmu_import_gui.ui" line="96"/>
+        <location filename="../FileDialogues/NativeDllImportDialogue/native_dll_import_gui.ui" line="96"/>
+        <location filename="../FileDialogues/SymbolicBlocksImportDialogue/symbolic_blocks_import_gui.ui" line="96"/>
+        <source>Add files...</source>
+        <translation>ファイルを追加...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CimDialogue/cim_import_gui.ui" line="107"/>
+        <location filename="../FileDialogues/FmuImportDialogue/fmu_import_gui.ui" line="107"/>
+        <location filename="../FileDialogues/NativeDllImportDialogue/native_dll_import_gui.ui" line="107"/>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="137"/>
+        <location filename="../FileDialogues/SymbolicBlocksImportDialogue/symbolic_blocks_import_gui.ui" line="107"/>
+        <source>Clear</source>
+        <translation>クリア</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CimDialogue/cim_import_gui.ui" line="117"/>
+        <location filename="../FileDialogues/ComponentCatalogueImportDialogue/component_catalogue_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/ContingenciesImportDialogue/contingencies_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/DeltaDialogue/delta_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/DpxDialogue/dpx_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/EpcDialogue/epc_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/EurostagDialogue/eurostag_import_gui.ui" line="133"/>
+        <location filename="../FileDialogues/ExcelDialogue/excel_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/FmuImportDialogue/fmu_import_gui.ui" line="117"/>
+        <location filename="../FileDialogues/H5Dialogue/h5_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/IidmDialogue/iidm_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/JsonDialogue/json_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/MatpowerDialogue/matpower_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/NativeDllImportDialogue/native_dll_import_gui.ui" line="117"/>
+        <location filename="../FileDialogues/OpenDssDialogue/opendss_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/PandapowerDialogue/pandapower_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="117"/>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="147"/>
+        <location filename="../FileDialogues/PwfDialogue/pwf_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/PypsaDialogue/pypsa_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/SqliteDialogue/sqlite_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/SymbolicBlocksImportDialogue/symbolic_blocks_import_gui.ui" line="117"/>
+        <location filename="../FileDialogues/UcteDialogue/ucte_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/VeraGridDialogue/veragrid_import_gui.ui" line="102"/>
+        <source>Merge into current circuit instead of replacing it</source>
+        <translation>置換する代わりに現在の回路にマージする</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CimDialogue/cim_import_gui.ui" line="156"/>
+        <location filename="../FileDialogues/ComponentCatalogueImportDialogue/component_catalogue_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/ContingenciesImportDialogue/contingencies_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/DeltaDialogue/delta_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/DpxDialogue/dpx_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/EpcDialogue/epc_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/EurostagDialogue/eurostag_import_gui.ui" line="172"/>
+        <location filename="../FileDialogues/ExcelDialogue/excel_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/FmuImportDialogue/fmu_import_gui.ui" line="156"/>
+        <location filename="../FileDialogues/H5Dialogue/h5_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/IidmDialogue/iidm_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/JsonDialogue/json_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/MatpowerDialogue/matpower_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/NativeDllImportDialogue/native_dll_import_gui.ui" line="156"/>
+        <location filename="../FileDialogues/OpenDssDialogue/opendss_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/PandapowerDialogue/pandapower_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="156"/>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="186"/>
+        <location filename="../FileDialogues/PwfDialogue/pwf_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/PypsaDialogue/pypsa_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/SqliteDialogue/sqlite_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/SymbolicBlocksImportDialogue/symbolic_blocks_import_gui.ui" line="156"/>
+        <location filename="../FileDialogues/UcteDialogue/ucte_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/VeraGridDialogue/veragrid_import_gui.ui" line="141"/>
+        <source>Import</source>
+        <translation>輸入</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/EurostagDialogue/eurostag_import_gui.ui" line="85"/>
+        <source>Network file (.ech)</source>
+        <translation>ネットワークファイル (.ech)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/EurostagDialogue/eurostag_import_gui.ui" line="112"/>
+        <source>Dynamic file (.dta)</source>
+        <translation>動的ファイル (.dta)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="103"/>
+        <source>Base power (MVA)</source>
+        <translation>ベース電力 (MVA)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="105"/>
+        <source>Frequency (Hz)</source>
+        <translation>周波数 (Hz)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="107"/>
+        <source>Profile start time</source>
+        <translation>プロファイル開始時刻</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="108"/>
+        <source>yyyy-MM-dd HH:mm:ss</source>
+        <translation>yyyy-MM-dd HH:mm:ss</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="109"/>
+        <source>Profile interval (minutes)</source>
+        <translation>プロファイル間隔 (分)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="85"/>
+        <source>PLEXOS project (.xml, .zip, .xlsx)</source>
+        <translation>PLEXOSプロジェクト (.xml, .zip, .xlsx)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="112"/>
+        <source>PLEXOS results folder (optional)</source>
+        <translation>PLEXOS結果フォルダ (オプション)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="130"/>
+        <source>Remove the optional results folder</source>
+        <translation>オプションの結果フォルダを削除</translation>
+    </message>
+</context>
+<context>
+    <name>FuseDeviceEditor</name>
+    <message>
+        <source>Choose a preset.</source>
+        <translation>プリセットを選択してください。</translation>
+    </message>
+    <message>
+        <source>Time-current curves</source>
+        <translation>時間-電流曲線</translation>
+    </message>
+</context>
+<context>
+    <name>FuseDeviceEditorForm</name>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="14"/>
+        <source>Protection curves</source>
+        <translation>保護曲線</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="20"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter increasing rated-current multiples and positive operating times in seconds. &lt;/p&gt;&lt;p&gt;Enter minimum melting and optional total clearing curves. &lt;/p&gt;&lt;p&gt;The total clearing curve must cover the melting curve and cannot be faster. &lt;/p&gt;&lt;p&gt;After melting, the sequence uses the difference between the curves at that current as the clearing interval. &lt;/p&gt;&lt;p&gt;Presets are editable reference curves.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;増加する定格電流倍率と正の動作時間（秒）を入力してください。 &lt;/p&gt;&lt;p&gt;最小溶断曲線とオプションの全開曲線を入力してください。 &lt;/p&gt;&lt;p&gt;全開曲線は溶断曲線をカバーし、それよりも速くすることはできません。 &lt;/p&gt;&lt;p&gt;溶断後、シーケンスは、その電流における曲線間の差を開断間隔として使用します。 &lt;/p&gt;&lt;p&gt;プリセットは編集可能な参照曲線です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="27"/>
+        <source>Minimum melting</source>
+        <translation>最小溶断</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="32"/>
+        <source>Total clearing</source>
+        <translation>全開</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="44"/>
+        <source>Replace selected curve with preset</source>
+        <translation>選択した曲線をプリセットで置き換える</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="78"/>
+        <source>Add point</source>
+        <translation>ポイントを追加</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="85"/>
+        <source>Remove selected</source>
+        <translation>選択を削除</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="105"/>
+        <source>Apply curves</source>
+        <translation>曲線適用</translation>
+    </message>
+</context>
+<context>
+    <name>GeneralSettingsWidget</name>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="123"/>
+        <source>General settings</source>
+        <translation>一般設定</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="213"/>
+        <source>Snapshot time</source>
+        <translation>スナップショット時間</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="227"/>
+        <source>Base power</source>
+        <translation>ベースパワー</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="234"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;System frequency&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This only has an effect in the program when computing lines&apos; per-unit impedance from ohm values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;システム周波数&lt;/span&gt;&lt;/p&gt;&lt;p&gt;これは、オーム値からラインの単位当たりのインピーダンスを計算する場合にプログラム内でのみ影響します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="237"/>
+        <source> Hz</source>
+        <translation>Hz</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="256"/>
+        <source>Engine</source>
+        <translation>エンジン</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="263"/>
+        <source>Name of the grid model</source>
+        <translation>グリッドモデルの名前</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="266"/>
+        <source>Name of the grid</source>
+        <translation>グリッド名</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="273"/>
+        <source>Language</source>
+        <translation>言語</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="304"/>
+        <source>Frequency</source>
+        <translation>頻度</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="311"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Base power&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Despite all the bibliography, changing this number to anything other than 100 MVA, might change the meaning of what sensible per-unit voltage are.&lt;/p&gt;&lt;p&gt;So, don&apos;t touch it. To have power in kW, use the option at the loads, geneerators, etc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;ベースパワー&lt;/span&gt;&lt;/p&gt;&lt;p&gt;あらゆる参考文献にもかかわらず、この数値を 100 MVA 以外に変更すると、適切なユニットあたりの電圧の意味が変わる可能性があります。&lt;/p&gt;&lt;p&gt;だから、触らないでください。 kW で電力を供給するには、負荷、発電機などでオプションを使用します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="314"/>
+        <source> MVA</source>
+        <translation>MVA</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="340"/>
+        <source>Engine to be used when available</source>
+        <translation>利用可能な場合に使用されるエンジン</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="350"/>
+        <source>Grid name</source>
+        <translation>グリッド名</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="357"/>
+        <source>Dark mode</source>
+        <translation>ダークモード</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="364"/>
+        <source>If checked, the results are stored inside the VeraGrid file in a compressed format.</source>
+        <translation>チェックすると、結果は圧縮形式で VeraGrid ファイル内に保存されます。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="367"/>
+        <source>Save results in .veragrid files</source>
+        <translation>結果を .veragrid ファイルに保存</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="374"/>
+        <source>File path</source>
+        <translation>ファイルパス</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="381"/>
+        <location filename="../Settings/general_settings_ui.ui" line="394"/>
+        <location filename="../Settings/general_settings_ui.ui" line="401"/>
+        <location filename="../Settings/general_settings_ui.ui" line="408"/>
+        <source>...</source>
+        <translation>...</translation>
     </message>
 </context>
 <context>
@@ -5658,6 +8276,222 @@ IMPORTANT: This will take into account every movement of substation and line loc
         <source>Voltage</source>
         <translation>電圧</translation>
     </message>
+    <message>
+        <source>Color substations by...</source>
+        <translation type="vanished">変電所を...で色付け</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="130"/>
+        <source>Map settings</source>
+        <translation>マップ設定</translation>
+    </message>
+    <message>
+        <source>New schematic from selection</source>
+        <translation>選択したものからの新しい回路図</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="280"/>
+        <source>Reset diagram coordinates to database values</source>
+        <translation>図の座標をデータベースの値にリセット</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="237"/>
+        <source>Center view</source>
+        <translation>中央ビュー</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="250"/>
+        <source>Color map by association or voltage...</source>
+        <translation>関連性または電圧による色分け...</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="260"/>
+        <source>Color lines by voltage level</source>
+        <translation>電圧レベルによるラインの色分け</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="270"/>
+        <source>Consolidate coordinates</source>
+        <translation>座標を統合する</translation>
+    </message>
+    <message>
+        <source>Delete selected</source>
+        <translation>選択したものを削除</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="300"/>
+        <source>Record video</source>
+        <translation>ビデオを録画する</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="290"/>
+        <source>Take picture</source>
+        <translation>写真を撮る</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="31"/>
+        <source>Library</source>
+        <translation>図書館</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="65"/>
+        <source>Properties</source>
+        <translation>プロパティ</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="211"/>
+        <source>Zoom in</source>
+        <translation>ズームイン</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="224"/>
+        <source>Zoom out</source>
+        <translation>ズームアウト</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="373"/>
+        <source>Color palette</source>
+        <translation>カラーパレット</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="380"/>
+        <source>Available results</source>
+        <translation>利用可能な結果</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="387"/>
+        <source>Color the grid with the selected study</source>
+        <translation>選択したスタディでグリッドに色を付けます</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="408"/>
+        <source>Snapshot</source>
+        <translation>スナップショット</translation>
+    </message>
+    <message>
+        <source>Element in use</source>
+        <translation>使用中の要素</translation>
+    </message>
+    <message>
+        <source>The element is still referenced by: {names}</source>
+        <translation>この要素は、以下の要素から参照されています: {names}</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="185"/>
+        <source>Automatically scale grid elements</source>
+        <translation>グリッド要素を自動的にスケーリング</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="240"/>
+        <source>Center view (Ctrl+E)</source>
+        <translation>ビューを中央に移動 (Ctrl+E)</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="145"/>
+        <source>Country scale</source>
+        <translation>国スケール</translation>
+    </message>
+    <message>
+        <source>Map actions</source>
+        <translation type="vanished">マップアクション</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="135"/>
+        <source>Map tile provider</source>
+        <translation>マップタイルプロバイダー</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="165"/>
+        <source>Municipality scale</source>
+        <translation>市町村スケール</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="155"/>
+        <source>Region scale</source>
+        <translation>地域スケール</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="198"/>
+        <source>Show substation names</source>
+        <translation>変電所名を表示</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="175"/>
+        <source>Street scale</source>
+        <translation>道路スケール</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="214"/>
+        <source>Zoom in (Ctrl++)</source>
+        <translation>ズームイン (Ctrl++)</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="227"/>
+        <source>Zoom out (Ctrl+-)</source>
+        <translation>Zoom out (Ctrl+-)</translation>
+    </message>
+    <message>
+        <source>An OSM power import is already running.</source>
+        <translation>OSM電力インポートがすでに実行中です。</translation>
+    </message>
+    <message>
+        <source>Drag on the map to select an area; press Escape to cancel.</source>
+        <translation>マップ上でドラッグしてエリアを選択し、Escキーを押してキャンセルします。</translation>
+    </message>
+    <message>
+        <source>Import OSM power infrastructure</source>
+        <translation>OSM電力インフラをインポート</translation>
+    </message>
+    <message>
+        <source>Importing OSM power infrastructure…</source>
+        <translation>OSM電力インフラをインポート中…</translation>
+    </message>
+    <message>
+        <source>Island connections and repairs</source>
+        <translation type="vanished">アイランド接続と修復</translation>
+    </message>
+    <message>
+        <source>No mapped devices have a known nominal voltage.</source>
+        <translation>マッピングされたデバイスに既知の公称電圧がありません。</translation>
+    </message>
+    <message>
+        <source>No mapped lines have a known nominal voltage.</source>
+        <translation>マッピングされたラインに既知の公称電圧がありません。</translation>
+    </message>
+    <message>
+        <source>No power infrastructure was found in the visible area.</source>
+        <translation>可視エリア内に電力インフラが見つかりませんでした。</translation>
+    </message>
+    <message>
+        <source>OSM import and repairs</source>
+        <translation type="vanished">OSMインポートと修復</translation>
+    </message>
+    <message>
+        <source>OSM power import failed: </source>
+        <translation>OSM電力インポートが失敗しました:</translation>
+    </message>
+    <message>
+        <source>OSM power import log</source>
+        <translation>OSM電力インポートログ</translation>
+    </message>
+    <message>
+        <source>OSM power imported. Equipment is inactive; see the map&apos;s OSM import log for details.</source>
+        <translation>OSM電力がインポートされました。機器は非アクティブです。詳細はマップのOSMインポートログを参照してください。</translation>
+    </message>
+    <message>
+        <source>Show OSM import log</source>
+        <translation>OSMインポートログを表示</translation>
+    </message>
+    <message>
+        <source>The circuit changed while the OSM import was running.</source>
+        <translation>OSMインポート中に回路が変更されました。</translation>
+    </message>
+    <message>
+        <source>West: {0:.4f}  South: {1:.4f}
+East: {2:.4f}  North: {3:.4f}</source>
+        <translation>西: {0:.4f}  南: {1:.4f}
+東: {2:.4f}  北: {3:.4f}</translation>
+    </message>
 </context>
 <context>
     <name>GridMergeDialogue</name>
@@ -5698,6 +8532,180 @@ IMPORTANT: This will take into account every movement of substation and line loc
     </message>
 </context>
 <context>
+    <name>GridReductionSettingsWidget</name>
+    <message>
+        <location filename="../Settings/grid_reduction_settings_ui.ui" line="100"/>
+        <source>Grid reduction</source>
+        <translation>グリッド削減</translation>
+    </message>
+    <message>
+        <location filename="../Settings/grid_reduction_settings_ui.ui" line="163"/>
+        <source>Select branch types to reduce</source>
+        <translation>削減するブランチ タイプを選択してください</translation>
+    </message>
+    <message>
+        <location filename="../Settings/grid_reduction_settings_ui.ui" line="173"/>
+        <source>Filter by r+x under threshold</source>
+        <translation>しきい値の下で r+x によるフィルタリング</translation>
+    </message>
+    <message>
+        <location filename="../Settings/grid_reduction_settings_ui.ui" line="183"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Exponent of the threshold to use.&lt;/p&gt;&lt;p&gt;threshold = 1x10^-factor&lt;/p&gt;&lt;p&gt;i.e.&lt;/p&gt;&lt;p&gt;factor=3&lt;/p&gt;&lt;p&gt;threshold = 1e-3&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用するしきい値の指数。&lt;/p&gt;&lt;p&gt;しきい値 = 1x10^ 係数&lt;/p&gt;&lt;p&gt;つまり&lt;/p&gt;&lt;p&gt;係数=3&lt;/p&gt;&lt;p&gt;しきい値 = 1e-3&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/grid_reduction_settings_ui.ui" line="186"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+</context>
+<context>
+    <name>GroupResizeHandle</name>
+    <message>
+        <source>Drag to resize</source>
+        <translation>ドラッグしてサイズ変更</translation>
+    </message>
+</context>
+<context>
+    <name>GroupingDistanceDialog</name>
+    <message>
+        <source>Automatically group buses</source>
+        <translation>バスを自動的にグループ化</translation>
+    </message>
+    <message>
+        <source>Neighbour distance (schematic units):</source>
+        <translation>隣接距離（図式単位）:</translation>
+    </message>
+</context>
+<context>
+    <name>H5ExportDialogue</name>
+    <message>
+        <source>Export the active circuit to a VeraGrid HDF5 file (.gch5).</source>
+        <translation>アクティブ回路をVeraGrid HDF5ファイル（.gch5）にエクスポートします。</translation>
+    </message>
+    <message>
+        <source>HDF5 Export</source>
+        <translation>HDF5エクスポート</translation>
+    </message>
+    <message>
+        <source>VeraGrid HDF5 (*.gch5)</source>
+        <translation>VeraGrid HDF5 (*.gch5)</translation>
+    </message>
+</context>
+<context>
+    <name>H5ImportDialogue</name>
+    <message>
+        <source>HDF5 Import</source>
+        <translation>HDF5インポート</translation>
+    </message>
+    <message>
+        <source>Import a VeraGrid HDF5 file (.gch5, .h5) into VeraGrid. Requires PyTables.</source>
+        <translation>VeraGrid HDF5ファイル（.gch5, .h5）をVeraGridにインポートします。PyTablesが必要です。</translation>
+    </message>
+    <message>
+        <source>Select a VeraGrid HDF5 file first.</source>
+        <translation>最初にVeraGrid HDF5ファイルを選択してください。</translation>
+    </message>
+    <message>
+        <source>VeraGrid HDF5 (*.gch5 *.GCH5 *.h5 *.H5)</source>
+        <translation>VeraGrid HDF5 (*.gch5 *.GCH5 *.h5 *.H5)</translation>
+    </message>
+</context>
+<context>
+    <name>HarmonicSpectrumEditor</name>
+    <message>
+        <source>Harmonic order</source>
+        <translation>高調波次数</translation>
+    </message>
+    <message>
+        <source>Harmonic spectrum: </source>
+        <translation>高調波スペクトル:</translation>
+    </message>
+    <message>
+        <source>Invalid spectrum</source>
+        <translation>無効なスペクトル</translation>
+    </message>
+    <message>
+        <source>Magnitude (pu)</source>
+        <translation>大きさ (pu)</translation>
+    </message>
+    <message>
+        <source>Spectrum</source>
+        <translation>スペクトル</translation>
+    </message>
+</context>
+<context>
+    <name>HarmonicSpectrumEditorDialog</name>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="14"/>
+        <source>Harmonic spectrum</source>
+        <translation>高調波スペクトル</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="21"/>
+        <source>Order</source>
+        <translation>次数</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="26"/>
+        <source>Magnitude (pu)</source>
+        <translation>大きさ (pu)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="31"/>
+        <source>Angle (degrees)</source>
+        <translation>角度 (度)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="44"/>
+        <source>Add row</source>
+        <translation>行を追加</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="58"/>
+        <source>Remove selected rows</source>
+        <translation>選択した行を削除</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="85"/>
+        <source>OK</source>
+        <translation>わかりました</translation>
+    </message>
+</context>
+<context>
+    <name>HarmonicsSettingsWidget</name>
+    <message>
+        <location filename="../Settings/harmonics_settings_ui.ui" line="96"/>
+        <source>Harmonics</source>
+        <translation>高調波</translation>
+    </message>
+    <message>
+        <location filename="../Settings/harmonics_settings_ui.ui" line="156"/>
+        <source>If selected the harmonic orders will be taken from the harmonic spectra objects assigned to the devices</source>
+        <translation>選択された場合、高調波次数はデバイスに割り当てられた高調波スペクトルオブジェクトから取得されます。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/harmonics_settings_ui.ui" line="159"/>
+        <source>Use orders from device spectra</source>
+        <translation>デバイススペクトルからの次数を使用</translation>
+    </message>
+    <message>
+        <location filename="../Settings/harmonics_settings_ui.ui" line="187"/>
+        <source>Harmonic orders to simulate</source>
+        <translation>シミュレーションする高調波次数</translation>
+    </message>
+    <message>
+        <location filename="../Settings/harmonics_settings_ui.ui" line="238"/>
+        <source>Add</source>
+        <translation>追加</translation>
+    </message>
+    <message>
+        <location filename="../Settings/harmonics_settings_ui.ui" line="252"/>
+        <source>Remove selected</source>
+        <translation>選択を削除</translation>
+    </message>
+</context>
+<context>
     <name>HvdcGraphicItem</name>
     <message>
         <source>Change by a VSC system</source>
@@ -5706,6 +8714,33 @@ IMPORTANT: This will take into account every movement of substation and line loc
     <message>
         <source>Do you want to change the HvdcLine by 2 VSC converters + 1 DC Line?</source>
         <translation>HvdcLineを2つのVSCコンバータと1つのDCラインで変更しますか？</translation>
+    </message>
+</context>
+<context>
+    <name>IidmImportDialogue</name>
+    <message>
+        <source>IIDM (*.xiidm *.xiidm.bz2 *.iidm *.xml)</source>
+        <translation>IIDM (*.xiidm *.xiidm.bz2 *.iidm *.xml)</translation>
+    </message>
+    <message>
+        <source>IIDM Import</source>
+        <translation>IIDMインポート</translation>
+    </message>
+    <message>
+        <source>Import a PowSyBl grid file (.xiidm, .xiidm.bz2, .iidm, .xml) into VeraGrid.</source>
+        <translation>PowSyBlグリッドファイル（.xiidm, .xiidm.bz2, .iidm, .xml）をVeraGridにインポートします。</translation>
+    </message>
+    <message>
+        <source>Select an IIDM file first.</source>
+        <translation>最初にIIDMファイルを選択してください。</translation>
+    </message>
+</context>
+<context>
+    <name>ImportShell</name>
+    <message>
+        <location filename="../FileDialogues/import_shell_ui.ui" line="14"/>
+        <source>Import</source>
+        <translation>輸入</translation>
     </message>
 </context>
 <context>
@@ -5735,106 +8770,159 @@ IMPORTANT: This will take into account every movement of substation and line loc
     </message>
 </context>
 <context>
+    <name>InvestmentsSettingsWidget</name>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="29"/>
+        <source>Method</source>
+        <translation>方法</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="39"/>
+        <source>Select the investment evaluation method</source>
+        <translation>投資評価方法の選択</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="46"/>
+        <source>In adequecy and simple dispatch indicated the minimum share of total firm capacity of the system to be in desirable, less is penalized</source>
+        <translation>適切性と単純なディスパッチでは、システムの総企業能力の最小シェアが望ましいことが示され、ペナルティはより少なくなります。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="49"/>
+        <source> %</source>
+        <translation> %</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="65"/>
+        <source>Minimum form capacity</source>
+        <translation>フォームの最小容量</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="72"/>
+        <source>Number of maximum evaluations for the optimization methods</source>
+        <translation>最適化手法の最大評価数</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="75"/>
+        <source> x number of investments</source>
+        <translation>x 投資数</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="154"/>
+        <source>Maximum evaluations</source>
+        <translation>最大評価数</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="161"/>
+        <source>Objective function</source>
+        <translation>目的関数</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="223"/>
+        <source>Investment evaluation</source>
+        <translation>投資評価</translation>
+    </message>
+</context>
+<context>
     <name>IoMain</name>
     <message>
         <source>The file type {file_extension} is not accepted :(</source>
-        <translation>ファイルタイプ {file_extension} は受け入れられません:(</translation>
+        <translation type="vanished">ファイルタイプ {file_extension} は受け入れられません:(</translation>
     </message>
     <message>
         <source>Message</source>
-        <translation>メッセージ</translation>
+        <translation type="vanished">メッセージ</translation>
     </message>
     <message>
         <source>Are you sure that you want to quit the current grid and open a new one?
  If the process is cancelled the grid will remain.</source>
-        <translation>現在のグリッドを終了して、新しいグリッドを開きますか?
+        <translation type="vanished">現在のグリッドを終了して、新しいグリッドを開きますか?
  プロセスがキャンセルされた場合、グリッドは残ります。</translation>
     </message>
     <message>
         <source>Are you sure that you want to quit the current grid and create a new one?</source>
-        <translation>現在のグリッドを終了して、新しいグリッドを作成してもよろしいですか?</translation>
+        <translation type="vanished">現在のグリッドを終了して、新しいグリッドを作成してもよろしいですか?</translation>
     </message>
     <message>
         <source>There is a file being processed now.</source>
-        <translation>現在処理中のファイルがあります。</translation>
+        <translation type="vanished">現在処理中のファイルがあります。</translation>
     </message>
     <message>
         <source>Formats ({files_types})</source>
-        <translation>フォーマット ({files_types})</translation>
+        <translation type="vanished">フォーマット ({files_types})</translation>
     </message>
     <message>
         <source>The file does not exist :( 
  {file_name}</source>
-        <translation>ファイルは存在しません:( 
+        <translation type="vanished">ファイルは存在しません:( 
  {file_name}</translation>
     </message>
     <message>
         <source>File opening</source>
-        <translation>ファイルを開く</translation>
+        <translation type="vanished">ファイルを開く</translation>
     </message>
     <message>
         <source>No grid to load :(</source>
-        <translation>ロードするグリッドがありません:(</translation>
+        <translation type="vanished">ロードするグリッドがありません:(</translation>
     </message>
     <message>
         <source>Current: {circuit_name}</source>
-        <translation>現在: {circuit_name}</translation>
+        <translation type="vanished">現在: {circuit_name}</translation>
     </message>
     <message>
         <source>The grid is quite big, no diagram is automatically created</source>
-        <translation>グリッドが非常に大きいため、図は自動的に作成されません</translation>
+        <translation type="vanished">グリッドが非常に大きいため、図は自動的に作成されません</translation>
     </message>
     <message>
         <source>Sessions</source>
-        <translation>セッション</translation>
+        <translation type="vanished">セッション</translation>
     </message>
     <message>
         <source>Show Rosetta</source>
-        <translation>ロゼッタを表示する</translation>
+        <translation type="vanished">ロゼッタを表示する</translation>
     </message>
     <message>
         <source>Do you want to open the Rosetta CGMES browser?</source>
-        <translation>Rosetta CGMES ブラウザを開きますか?</translation>
+        <translation type="vanished">Rosetta CGMES ブラウザを開きますか?</translation>
     </message>
     <message>
         <source>Open CGMES file logger</source>
-        <translation>CGMES ファイルロガーを開く</translation>
+        <translation type="vanished">CGMES ファイルロガーを開く</translation>
     </message>
     <message>
         <source>Open file logger</source>
-        <translation>ファイルロガーを開く</translation>
+        <translation type="vanished">ファイルロガーを開く</translation>
     </message>
     <message>
         <source>Error while loading the file(s)</source>
-        <translation>ファイルのロード中にエラーが発生しました</translation>
+        <translation type="vanished">ファイルのロード中にエラーが発生しました</translation>
     </message>
     <message>
         <source>{name} {version} requires VeraGrid {veragrid_version}</source>
-        <translation>{name} {version} には VeraGrid {veragrid_version} が必要です</translation>
+        <translation type="vanished">{name} {version} には VeraGrid {veragrid_version} が必要です</translation>
     </message>
     <message>
         <source>Plugin install</source>
-        <translation>プラグインのインストール</translation>
+        <translation type="vanished">プラグインのインストール</translation>
     </message>
     <message>
         <source>There is already a plugin: {plugin_name} {plugin_version}. The new plugin is {new_version}. Install?</source>
-        <translation>すでにプラグインがあります: {plugin_name} {plugin_version}。新しいプラグインは {new_version} です。インストール？</translation>
+        <translation type="vanished">すでにプラグインがあります: {plugin_name} {plugin_version}。新しいプラグインは {new_version} です。インストール？</translation>
     </message>
     <message>
         <source>{name} {version} installed!</source>
-        <translation>{name} {version} がインストールされました!</translation>
+        <translation type="vanished">{name} {version} がインストールされました!</translation>
     </message>
     <message>
         <source>There is no manifest :(</source>
-        <translation>マニフェストがありません:(</translation>
+        <translation type="vanished">マニフェストがありません:(</translation>
     </message>
     <message>
         <source>Does not seem to be a plugin :/</source>
-        <translation>プラグインではないようです:/</translation>
+        <translation type="vanished">プラグインではないようです:/</translation>
     </message>
     <message>
         <source>CSV (*.csv)</source>
-        <translation>CSV (*.csv)</translation>
+        <translation type="vanished">CSV (*.csv)</translation>
     </message>
     <message>
         <source>Open CSV file</source>
@@ -5842,31 +8930,31 @@ IMPORTANT: This will take into account every movement of substation and line loc
     </message>
     <message>
         <source>Grid merge</source>
-        <translation>グリッドのマージ</translation>
+        <translation type="vanished">グリッドのマージ</translation>
     </message>
     <message>
         <source>How do you want to represent the merged grid?</source>
-        <translation>結合されたグリッドをどのように表現したいですか?</translation>
+        <translation type="vanished">結合されたグリッドをどのように表現したいですか?</translation>
     </message>
     <message>
         <source>Create new diagram</source>
-        <translation>新しい図を作成する</translation>
+        <translation type="vanished">新しい図を作成する</translation>
     </message>
     <message>
         <source>Add to current diagram</source>
-        <translation>現在の図に追加</translation>
+        <translation type="vanished">現在の図に追加</translation>
     </message>
     <message>
         <source>No schematic diagram was selected...</source>
-        <translation>回路図が選択されていません...</translation>
+        <translation type="vanished">回路図が選択されていません...</translation>
     </message>
     <message>
         <source>Save file</source>
-        <translation>ファイルの保存</translation>
+        <translation type="vanished">ファイルの保存</translation>
     </message>
     <message>
         <source>VeraGrid zip (*.veragrid)</source>
-        <translation>VeraGrid ジップ (*.veragrid)</translation>
+        <translation type="vanished">VeraGrid ジップ (*.veragrid)</translation>
     </message>
     <message>
         <source>There is a saving procedure running.
@@ -5876,155 +8964,155 @@ Cancel and retry?</source>
     </message>
     <message>
         <source>There is a file being processed..</source>
-        <translation>処理中のファイルがあります。</translation>
+        <translation type="vanished">処理中のファイルがあります。</translation>
     </message>
     <message>
         <source>Save file logger</source>
-        <translation>保存ファイルロガー</translation>
+        <translation type="vanished">保存ファイルロガー</translation>
     </message>
     <message>
         <source>Are you sure that you want to delete the current grid and replace it?</source>
-        <translation>現在のグリッドを削除して置き換えてもよろしいですか?</translation>
+        <translation type="vanished">現在のグリッドを削除して置き換えてもよろしいですか?</translation>
     </message>
     <message>
         <source>Model v. {model_version}</source>
-        <translation>モデルと{model_version}</translation>
+        <translation type="vanished">モデルと{model_version}</translation>
     </message>
     <message>
         <source>idtag. {idtag}</source>
-        <translation>IDタグ。 {idtag}</translation>
+        <translation type="vanished">IDタグ。 {idtag}</translation>
     </message>
     <message>
         <source>Random grid {bus_count} buses</source>
-        <translation>ランダム グリッド {bus_count} バス</translation>
+        <translation type="vanished">ランダム グリッド {bus_count} バス</translation>
     </message>
     <message>
         <source>Grid generated randomly using the RPGM algorithm.</source>
-        <translation>RPGM アルゴリズムを使用してランダムに生成されたグリッド。</translation>
+        <translation type="vanished">RPGM アルゴリズムを使用してランダムに生成されたグリッド。</translation>
     </message>
     <message>
         <source>Excel file (*.xlsx)</source>
-        <translation>Excelファイル(*.xlsx)</translation>
+        <translation type="vanished">Excelファイル(*.xlsx)</translation>
     </message>
     <message>
         <source>profiles of </source>
-        <translation>のプロフィール</translation>
+        <translation type="vanished">のプロフィール</translation>
     </message>
     <message>
         <source>There are no profiles!</source>
-        <translation>プロフィールはありません！</translation>
+        <translation type="vanished">プロフィールはありません！</translation>
     </message>
     <message>
         <source>Export object profiles</source>
-        <translation>オブジェクトプロファイルのエクスポート</translation>
+        <translation type="vanished">オブジェクトプロファイルのエクスポート</translation>
     </message>
     <message>
         <source>Zip file (*.zip)</source>
-        <translation>ZIP ファイル (*.zip)</translation>
+        <translation type="vanished">ZIP ファイル (*.zip)</translation>
     </message>
     <message>
         <source>Results of </source>
-        <translation>の結果</translation>
+        <translation type="vanished">の結果</translation>
     </message>
     <message>
         <source>There are no results available :/</source>
-        <translation>利用可能な結果はありません:/</translation>
+        <translation type="vanished">利用可能な結果はありません:/</translation>
     </message>
     <message>
         <source>Export all</source>
-        <translation>すべてエクスポート</translation>
+        <translation type="vanished">すべてエクスポート</translation>
     </message>
     <message>
         <source>Done!</source>
-        <translation>終わり！</translation>
+        <translation type="vanished">終わり！</translation>
     </message>
     <message>
         <source>Results parsing</source>
-        <translation>結果の解析</translation>
+        <translation type="vanished">結果の解析</translation>
     </message>
     <message>
         <source>Loaded &apos;{study_name}&apos; results from disk</source>
-        <translation>ディスクからロードされた「{study_name}」の結果</translation>
+        <translation type="vanished">ディスクからロードされた「{study_name}」の結果</translation>
     </message>
     <message>
         <source>No file driver declared :/</source>
-        <translation>ファイルドライバーが宣言されていません:/</translation>
+        <translation type="vanished">ファイルドライバーが宣言されていません:/</translation>
     </message>
     <message>
         <source>Select a driver inside a session</source>
-        <translation>セッション内でドライバーを選択する</translation>
+        <translation type="vanished">セッション内でドライバーを選択する</translation>
     </message>
     <message>
         <source>Driver load from disk</source>
-        <translation>ディスクからのドライバーのロード</translation>
+        <translation type="vanished">ディスクからのドライバーのロード</translation>
     </message>
     <message>
         <source>Load results from disk</source>
-        <translation>ディスクから結果をロードする</translation>
+        <translation type="vanished">ディスクから結果をロードする</translation>
     </message>
     <message>
         <source>Formats (*.json)</source>
-        <translation>フォーマット (*.json)</translation>
+        <translation type="vanished">フォーマット (*.json)</translation>
     </message>
     <message>
         <source>Open file</source>
-        <translation>ファイルを開く</translation>
+        <translation type="vanished">ファイルを開く</translation>
     </message>
     <message>
         <source>Contingencies import</source>
-        <translation>緊急事態のインポート</translation>
+        <translation type="vanished">緊急事態のインポート</translation>
     </message>
     <message>
         <source>JSON file (*.json)</source>
-        <translation>JSON ファイル (*.json)</translation>
+        <translation type="vanished">JSON ファイル (*.json)</translation>
     </message>
     <message>
         <source>Catalogue added!</source>
-        <translation>カタログ追加しました！</translation>
+        <translation type="vanished">カタログ追加しました！</translation>
     </message>
     <message>
         <source>Load catalogue</source>
-        <translation>カタログをロードする</translation>
+        <translation type="vanished">カタログをロードする</translation>
     </message>
     <message>
         <source>Open catalogue logger</source>
-        <translation>カタログロガーを開く</translation>
+        <translation type="vanished">カタログロガーを開く</translation>
     </message>
     <message>
         <source>Catalogue loaded!</source>
-        <translation>カタログが読み込まれました！</translation>
+        <translation type="vanished">カタログが読み込まれました！</translation>
     </message>
     <message>
         <source>Catalogue file (*.xlsx)</source>
-        <translation>カタログファイル(*.xlsx)</translation>
+        <translation type="vanished">カタログファイル(*.xlsx)</translation>
     </message>
     <message>
         <source>Catalogue Excel file (*.xlsx)</source>
-        <translation>カタログExcelファイル(*.xlsx)</translation>
+        <translation type="vanished">カタログExcelファイル(*.xlsx)</translation>
     </message>
     <message>
         <source>Save catalogue</source>
-        <translation>カタログの保存</translation>
+        <translation type="vanished">カタログの保存</translation>
     </message>
     <message>
         <source>Catalogue saved!</source>
-        <translation>カタログ保存しました！</translation>
+        <translation type="vanished">カタログ保存しました！</translation>
     </message>
     <message>
         <source>CIM (*.xml)</source>
-        <translation>CIM (*.xml)</translation>
+        <translation type="vanished">CIM (*.xml)</translation>
     </message>
     <message>
         <source>Export to CIM</source>
-        <translation>CIM にエクスポート</translation>
+        <translation type="vanished">CIM にエクスポート</translation>
     </message>
     <message>
         <source>Power Grid Models (*.pgm)</source>
-        <translation>パワーグリッドモデル (*.pgm)</translation>
+        <translation type="vanished">パワーグリッドモデル (*.pgm)</translation>
     </message>
     <message>
         <source>Export to Power Grid Models</source>
-        <translation>パワーグリッドモデルへのエクスポート</translation>
+        <translation type="vanished">パワーグリッドモデルへのエクスポート</translation>
     </message>
     <message>
         <source>Power Grid Models not installed :/</source>
@@ -6032,75 +9120,248 @@ Cancel and retry?</source>
     </message>
     <message>
         <source>Electrical Json V3 (*.ejson3)</source>
-        <translation>電気 Json V3 (*.ejson3)</translation>
+        <translation type="vanished">電気 Json V3 (*.ejson3)</translation>
     </message>
     <message>
         <source>Export to JSON</source>
-        <translation>JSON にエクスポート</translation>
+        <translation type="vanished">JSON にエクスポート</translation>
     </message>
     <message>
         <source>VeraGrid HDF5 (*.gch5)</source>
-        <translation>VeraGrid HDF5 (*.gch5)</translation>
+        <translation type="vanished">VeraGrid HDF5 (*.gch5)</translation>
     </message>
     <message>
         <source>Export to VeraGrid HDF5</source>
-        <translation>VeraGrid HDF5 にエクスポート</translation>
+        <translation type="vanished">VeraGrid HDF5 にエクスポート</translation>
     </message>
     <message>
         <source>Excel (*.xlsx)</source>
-        <translation>エクセル (*.xlsx)</translation>
+        <translation type="vanished">エクセル (*.xlsx)</translation>
     </message>
     <message>
         <source>Export to Microsoft Excel</source>
-        <translation>Microsoft Excelにエクスポート</translation>
+        <translation type="vanished">Microsoft Excelにエクスポート</translation>
     </message>
     <message>
         <source>Sqlite (*.sqlite)</source>
-        <translation>スクライト (*.sqlite)</translation>
+        <translation type="vanished">スクライト (*.sqlite)</translation>
     </message>
     <message>
         <source>Export to Sqlite</source>
-        <translation>Sqlite にエクスポート</translation>
+        <translation type="vanished">Sqlite にエクスポート</translation>
     </message>
     <message>
         <source>VeraGrid (*.veragrid)</source>
-        <translation>VeraGrid (*.veragrid)</translation>
+        <translation type="vanished">VeraGrid (*.veragrid)</translation>
     </message>
     <message>
         <source>Export VeraGrid scenario</source>
-        <translation>VeraGrid シナリオのエクスポート</translation>
+        <translation type="vanished">VeraGrid シナリオのエクスポート</translation>
     </message>
     <message>
         <source>Server file deleted.</source>
-        <translation>サーバーファイルが削除されました。</translation>
+        <translation type="vanished">サーバーファイルが削除されました。</translation>
     </message>
     <message>
         <source>Server file saved.</source>
-        <translation>サーバーファイルが保存されました。</translation>
+        <translation type="vanished">サーバーファイルが保存されました。</translation>
     </message>
     <message>
         <source>Server model deleted.</source>
-        <translation>サーバーモデルが削除されました。</translation>
+        <translation type="vanished">サーバーモデルが削除されました。</translation>
     </message>
     <message>
         <source>Server save cancelled.</source>
-        <translation>サーバーの保存がキャンセルされました。</translation>
+        <translation type="vanished">サーバーの保存がキャンセルされました。</translation>
     </message>
     <message>
         <source>The file was loaded but the current project was kept because closing a dynamic editor was cancelled.</source>
-        <translation>ファイルは読み込まれましたが、動的エディタを閉じる操作がキャンセルされたため、現在のプロジェクトが保持されました。</translation>
+        <translation type="vanished">ファイルは読み込まれましたが、動的エディタを閉じる操作がキャンセルされたため、現在のプロジェクトが保持されました。</translation>
     </message>
     <message>
         <source>Some operations are still stopping. Try again after they finish.</source>
-        <translation>いくつかの操作がまだ停止中です。完了後に再試行してください。</translation>
+        <translation type="vanished">いくつかの操作がまだ停止中です。完了後に再試行してください。</translation>
     </message>
     <message>
         <source>The current save is still finishing. Please retry when it is done.</source>
-        <translation>現在の保存がまだ完了していません。完了後に再試行してください。</translation>
+        <translation type="vanished">現在の保存がまだ完了していません。完了後に再試行してください。</translation>
     </message>
     <message>
         <source>Power Grid Model unavailable: {reason}</source>
-        <translation>電力網モデルが利用できません: {reason}</translation>
+        <translation type="vanished">電力網モデルが利用できません: {reason}</translation>
+    </message>
+    <message>
+        <source>A file is already being opened. Wait until it finishes.</source>
+        <translation type="vanished">ファイルがすでに開かれています。完了するまでお待ちください。</translation>
+    </message>
+    <message>
+        <source>A results export is already running.</source>
+        <translation type="vanished">結果のエクスポートがすでに実行中です。</translation>
+    </message>
+    <message>
+        <source>The file was loaded but the current project was kept.</source>
+        <translation type="vanished">ファイルは読み込まれましたが、現在のプロジェクトが保持されました。</translation>
+    </message>
+    <message>
+        <source>Wait until file operations finish before replacing the project.</source>
+        <translation type="vanished">プロジェクトを置き換える前に、ファイル操作が完了するまでお待ちください。</translation>
+    </message>
+    <message>
+        <source>Wait until the AI operation finishes before replacing the project.</source>
+        <translation type="vanished">プロジェクトを置き換える前に、AI操作が完了するまでお待ちください。</translation>
+    </message>
+</context>
+<context>
+    <name>IpfcDeviceEditor</name>
+    <message>
+        <source>IPFC editor</source>
+        <translation>IPFCエディタ</translation>
+    </message>
+</context>
+<context>
+    <name>IpfcEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="8"/>
+        <source>IPFC Control</source>
+        <translation>IPFC制御</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="12"/>
+        <source>IPFC Parameters &amp; Limits</source>
+        <translation>IPFCパラメータと制限</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="14"/>
+        <source>Converter role</source>
+        <translation>コンバータの役割</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="15"/>
+        <source>Master converter</source>
+        <translation>マスターコンバータ</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="16"/>
+        <source>Pfset (MW)</source>
+        <translation>Pfset (MW)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="18"/>
+        <source>Qfset (MVAr)</source>
+        <translation>Qfset (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="20"/>
+        <source>Vcr_max (p.u.)</source>
+        <translation>Vcr_max (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="22"/>
+        <source>R (p.u.)</source>
+        <translation>R (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="24"/>
+        <source>X (p.u.)</source>
+        <translation>X (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="33"/>
+        <source>Apply</source>
+        <translation>適用</translation>
+    </message>
+</context>
+<context>
+    <name>IslandRepairDialog</name>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="26"/>
+        <source>Connect geographic islands</source>
+        <translation>地理的アイランドを接続</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="50"/>
+        <source>Repair snapshot data, merge nearby fragments, and optionally remove unmerged small garbage islands while keeping compact independent systems.</source>
+        <translation>スナップショットデータを修復し、近隣の断片をマージし、コンパクトな独立システムを維持しながら、オプションで未マージの小さなゴミアイランドを削除します。</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="60"/>
+        <source>Maximum connection distance:</source>
+        <translation>最大接続距離:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="70"/>
+        <source> km</source>
+        <translation>km</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="89"/>
+        <source>Line / cable template:</source>
+        <translation>線路 / ケーブルテンプレート:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="99"/>
+        <source>Only candidates compatible with the selected catalogue template can use it.</source>
+        <translation>選択されたカタログテンプレートと互換性のある候補のみが使用できます。</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="106"/>
+        <source>After merging nearby fragments, delete remaining tiny disconnected fragments while keeping compact independent power systems and the largest grid.</source>
+        <translation>近隣の断片をマージした後、コンパクトな独立送電システムと最大のグリッドを維持しながら、残りの小さな切断された断片を削除します。</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="109"/>
+        <source>Remove remaining small islands (OSM garbage)</source>
+        <translation>残りの小さなアイランドを削除 (OSMゴミ)</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="119"/>
+        <source>Minimum buses to keep an island:</source>
+        <translation>アイランドを維持するための最小母線数:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="129"/>
+        <source>Disconnected components with fewer buses than this threshold are removed when pruning is enabled.</source>
+        <translation>母線数がこのしきい値未満の切断されたコンポーネントは、枝刈り（pruning）が有効な場合に削除されます。</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="145"/>
+        <source>Prevent separate power systems with at least the minimum bus count from being merged with each other.</source>
+        <translation>最小母線数以上の独立した送電システム同士がマージされるのを防ぎます。</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="148"/>
+        <source>Keep compact power systems independent</source>
+        <translation>コンパクトな送電システムを独立に維持</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="158"/>
+        <source>Useful for OSM imports, whose equipment is initially inactive.</source>
+        <translation>設備が初期状態で非稼働であるOSMインポートに有用です。</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="161"/>
+        <source>Include inactive lines and substations</source>
+        <translation>非稼働の送電線および変電所を含める</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="171"/>
+        <source>Clear this to keep separate AC synchronous islands distinct across HVDC and VSC links.</source>
+        <translation>これをクリアすると、HVDCおよびVSCリンクを介して独立したAC同期アイランドを維持できます。</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="174"/>
+        <source>Treat controllable links as connected</source>
+        <translation>制御可能なリンクを接続として扱う</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="184"/>
+        <source>New lines and transformers remain inactive until reviewed.</source>
+        <translation>新しいラインと変圧器は、レビューされるまで非稼働のままです。</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="207"/>
+        <source>Accept</source>
+        <translation>受け入れる</translation>
     </message>
 </context>
 <context>
@@ -6148,6 +9409,63 @@ Cancel and retry?</source>
     <message>
         <source>The {window_name} window must stay inside the configured sweep band.</source>
         <translation type="vanished">{window_name} のウィンドウは、設定されたスイープバンド内に留まらなければなりません。</translation>
+    </message>
+</context>
+<context>
+    <name>JsonExportDialogue</name>
+    <message>
+        <source>Electrical Json V3 (*.ejson3)</source>
+        <translation>Electrical Json V3 (*.ejson3)</translation>
+    </message>
+    <message>
+        <source>Export the active circuit to an Electrical Json V3 file (.ejson3).</source>
+        <translation>アクティブ回路をElectrical Json V3ファイル（.ejson3）にエクスポートします。</translation>
+    </message>
+    <message>
+        <source>JSON Export</source>
+        <translation>JSONエクスポート</translation>
+    </message>
+</context>
+<context>
+    <name>JsonImportDialogue</name>
+    <message>
+        <source>Electrical Json (*.ejson3 *.json)</source>
+        <translation>Electrical Json (*.ejson3 *.json)</translation>
+    </message>
+    <message>
+        <source>Import an Electrical JSON v3 (.ejson3) or legacy JSON (.json) file.</source>
+        <translation>Electrical JSON v3（.ejson3）またはレガシーJSON（.json）ファイルをインポートします。</translation>
+    </message>
+    <message>
+        <source>JSON Import</source>
+        <translation>JSONインポート</translation>
+    </message>
+    <message>
+        <source>Select a JSON file first.</source>
+        <translation>最初にJSONファイルを選択してください。</translation>
+    </message>
+</context>
+<context>
+    <name>LayoutSettingsWindow</name>
+    <message>
+        <location filename="../Diagrams/LayoutSettings/layout_settings.ui" line="1"/>
+        <source>Automatic layout</source>
+        <translation>自動レイアウト</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/LayoutSettings/layout_settings.ui" line="1"/>
+        <source>Layout algorithm</source>
+        <translation>レイアウトアルゴリズム</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/LayoutSettings/layout_settings.ui" line="1"/>
+        <source>Apply</source>
+        <translation>適用</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/LayoutSettings/layout_settings.ui" line="1"/>
+        <source>Close</source>
+        <translation>近い</translation>
     </message>
 </context>
 <context>
@@ -6331,6 +9649,26 @@ Do you want to continue without a template?</source>
         <source>Unable to convert to VSC. One of the buses must be DC and the other AC.</source>
         <translation>VSCに変換できません。バスのいずれか一方はDC、もう一方はACである必要があります。</translation>
     </message>
+    <message>
+        <source>Are you sure that you want to convert this line into a TCSC device?</source>
+        <translation>このラインをTCSCデバイスに変換してもよろしいですか？</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to convert this line into an IPFC device?</source>
+        <translation>このラインをIPFCデバイスに変換してもよろしいですか？</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to convert this line into an SSSC device?</source>
+        <translation>このラインをSSSCデバイスに変換してもよろしいですか？</translation>
+    </message>
+    <message>
+        <source>Convert this line to an LCC? The LCC will use default bridge parameters; line impedance is not transferred.</source>
+        <translation>このラインをLCCに変換しますか？LCCはデフォルトのブリッジパラメータを使用します。ラインインピーダンスは引き継がれません。</translation>
+    </message>
+    <message>
+        <source>Unable to convert to LCC. One bus must be DC and the other AC.</source>
+        <translation>LCCへの変換ができません。バスのいずれか一つはDC、もう一つはACである必要があります。</translation>
+    </message>
 </context>
 <context>
     <name>LineGraphicTemplateItem</name>
@@ -6341,6 +9679,107 @@ Do you want to continue without a template?</source>
     <message>
         <source>Update time series active status</source>
         <translation>時系列アクティブステータスの更新</translation>
+    </message>
+    <message>
+        <source>
+Inactive</source>
+        <translation>非アクティブ</translation>
+    </message>
+    <message>
+        <source>Add fuse</source>
+        <translation>ヒューズを追加</translation>
+    </message>
+    <message>
+        <source>Add overcurrent relay</source>
+        <translation>過電流リレーを追加</translation>
+    </message>
+    <message>
+        <source>Add recloser</source>
+        <translation>再閉路器を追加</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>消去</translation>
+    </message>
+    <message>
+        <source>Delete protection device</source>
+        <translation>保護装置を削除</translation>
+    </message>
+    <message>
+        <source>Delete {name}?</source>
+        <translation>{name}を削除しますか？</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>デバイス</translation>
+    </message>
+    <message>
+        <source>Device: {name}
+Monitors: {branch} ({terminal})
+Controlled switch: {breaker}{inactive}</source>
+        <translation>装置: {name}
+監視対象: {branch} ({terminal})
+制御開閉器: {breaker}{inactive}</translation>
+    </message>
+    <message>
+        <source>Edit fuse</source>
+        <translation>ヒューズの編集</translation>
+    </message>
+    <message>
+        <source>Edit overcurrent relay</source>
+        <translation>過電流リレーの編集</translation>
+    </message>
+    <message>
+        <source>Edit recloser</source>
+        <translation>再閉路器の編集</translation>
+    </message>
+    <message>
+        <source>Element in use</source>
+        <translation>使用中の要素</translation>
+    </message>
+    <message>
+        <source>Fuse</source>
+        <translation>ヒューズ</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>未割り当て</translation>
+    </message>
+    <message>
+        <source>Recloser</source>
+        <translation>再閉路器</translation>
+    </message>
+    <message>
+        <source>Relay</source>
+        <translation>リレー</translation>
+    </message>
+    <message>
+        <source>Select fuse</source>
+        <translation>ヒューズを選択</translation>
+    </message>
+    <message>
+        <source>Select protection device</source>
+        <translation>保護装置を選択</translation>
+    </message>
+    <message>
+        <source>Select recloser</source>
+        <translation>再閉路器を選択</translation>
+    </message>
+    <message>
+        <source>Select relay</source>
+        <translation>リレーを選択</translation>
+    </message>
+    <message>
+        <source>The element is still referenced by: {names}</source>
+        <translation>この要素は、以下の要素から参照されています: {names}</translation>
+    </message>
+    <message>
+        <source>from</source>
+        <translation>から</translation>
+    </message>
+    <message>
+        <source>to</source>
+        <translation>まで</translation>
     </message>
 </context>
 <context>
@@ -6405,6 +9844,64 @@ Do you want to continue without a template?</source>
     <message>
         <source>Locations</source>
         <translation>場所</translation>
+    </message>
+</context>
+<context>
+    <name>LinearSettingsWidget</name>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="97"/>
+        <source>Linear / PTDF</source>
+        <translation>線形 / PTDF</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="173"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Theoretically PTDF and LODF values should be in the range (-1, 1)&lt;br/&gt;However, this is not true in general for any grid due to the existence of antennas.&lt;br/&gt;With this option the values are truncated to the range (-1, 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;理論的には、PTDF と LODF の値は (-1, 1) の範囲内にある必要があります。&lt;br/&gt;ただし、アンテナが存在するため、これは一般にどのグリッドにも当てはまりません。&lt;br/&gt;このオプションを使用すると、値は範囲 (-1, 1) に切り捨てられます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="176"/>
+        <source>Correct nonsense values</source>
+        <translation>ナンセンスな値を修正する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="186"/>
+        <source>Threshold under which sensitivities are ignored when the PTDF is converted to sparse</source>
+        <translation>PTDF がスパースに変換されるときに感度が無視されるしきい値</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="229"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;With this option, the PTDF is computed such that the slack effects are distributed&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このオプションを使用すると、スラック効果が分散されるように PTDF が計算されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="232"/>
+        <source>Distributed slack</source>
+        <translation>分散スラック</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="242"/>
+        <source>Threshold under which sensitivities are ignored when the LODF is converted to sparse</source>
+        <translation>LODF がスパースに変換されるときに感度が無視されるしきい値</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="261"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, the PTDF will be computed using the Jacobian matricex instead of the Susceptance matrices, hence taking into account the initial voltage&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックを入れると、PTDFはサセプタンス行列ではなくヤコビ行列を使用して計算され、初期電圧が考慮されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="264"/>
+        <source>Use Jacobian based PTDF</source>
+        <translation>ヤコビベースのPTDFを使用</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="274"/>
+        <source>PTDF threshold</source>
+        <translation>PTDF しきい値</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="281"/>
+        <source>LODF threshold</source>
+        <translation>LODF しきい値</translation>
     </message>
 </context>
 <context>
@@ -8258,6 +11755,58 @@ EMT templates created: {emt}</source>
         <source>Substation</source>
         <translation>変電所</translation>
     </message>
+    <message>
+        <source>Battery</source>
+        <translation>バッテリー</translation>
+    </message>
+    <message>
+        <source>Branches</source>
+        <translation>Branches</translation>
+    </message>
+    <message>
+        <source>DC line</source>
+        <translation>DC回線</translation>
+    </message>
+    <message>
+        <source>Drag &amp; drop {name} onto a substation</source>
+        <translation>{name}を変電所にドラッグ＆ドロップ</translation>
+    </message>
+    <message>
+        <source>Drag &amp; drop {name} onto a substation, then click a second substation</source>
+        <translation>{name}を変電所にドラッグ＆ドロップし、次に別の変電所をクリックしてください</translation>
+    </message>
+    <message>
+        <source>External grid</source>
+        <translation>外部系統</translation>
+    </message>
+    <message>
+        <source>Generator</source>
+        <translation>ジェネレータ</translation>
+    </message>
+    <message>
+        <source>HVDC line</source>
+        <translation>HVDC 線路</translation>
+    </message>
+    <message>
+        <source>Injections</source>
+        <translation>注入</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>ライン</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>負荷</translation>
+    </message>
+    <message>
+        <source>Nodes</source>
+        <translation>ノード</translation>
+    </message>
+    <message>
+        <source>Static generator</source>
+        <translation>静的発電機</translation>
+    </message>
 </context>
 <context>
     <name>MapLineContainer</name>
@@ -8287,6 +11836,118 @@ EMT templates created: {emt}</source>
     <message>
         <source>Update time series active status</source>
         <translation>時系列アクティブステータスの更新</translation>
+    </message>
+</context>
+<context>
+    <name>MapSettingsWindow</name>
+    <message>
+        <location filename="../Diagrams/MapSettings/map_settings.ui" line="5"/>
+        <source>Map settings</source>
+        <translation>マップ設定</translation>
+    </message>
+    <message>
+        <source>Palette</source>
+        <translation type="vanished">パレット</translation>
+    </message>
+    <message>
+        <source>Map tile provider</source>
+        <translation type="vanished">マップタイルプロバイダー</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapSettings/map_settings.ui" line="7"/>
+        <source>Redraw</source>
+        <translation>再描画</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation type="vanished">プリセット</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapSettings/map_settings.ui" line="8"/>
+        <source>Node size</source>
+        <translation>ノードサイズ</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapSettings/map_settings.ui" line="10"/>
+        <source>Branch size</source>
+        <translation>枝のサイズ</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapSettings/map_settings.ui" line="13"/>
+        <source>Width based on flow</source>
+        <translation>流れに基づく幅</translation>
+    </message>
+    <message>
+        <source>Automatically scale grid elements</source>
+        <translation type="vanished">グリッド要素を自動的にスケーリング</translation>
+    </message>
+    <message>
+        <source>Borders</source>
+        <translation>国境</translation>
+    </message>
+    <message>
+        <source>Buildings</source>
+        <translation>建物</translation>
+    </message>
+    <message>
+        <source>Labels</source>
+        <translation>ラベル</translation>
+    </message>
+    <message>
+        <source>Land cover</source>
+        <translation>土地被覆</translation>
+    </message>
+    <message>
+        <source>Layer selection is unavailable for raster maps.</source>
+        <translation>ラスタマップではレイヤー選択は利用できません。</translation>
+    </message>
+    <message>
+        <source>Map layers</source>
+        <translation>マップレイヤー</translation>
+    </message>
+    <message>
+        <source>Maritime routes and borders</source>
+        <translation>海上ルートと国境</translation>
+    </message>
+    <message>
+        <source>Roads</source>
+        <translation>道路</translation>
+    </message>
+    <message>
+        <source>This layer is not drawn in the selected map style.</source>
+        <translation>このレイヤーは選択されたマップスタイルでは描画されていません。</translation>
+    </message>
+    <message>
+        <source>Water</source>
+        <translation>水域</translation>
+    </message>
+    <message>
+        <source>Oil and gas infrastructure</source>
+        <translation>石油・ガスインフラ</translation>
+    </message>
+    <message>
+        <source>Other pipelines</source>
+        <translation>その他のパイプライン</translation>
+    </message>
+    <message>
+        <source>Power lines and towers</source>
+        <translation>送電線および鉄塔</translation>
+    </message>
+    <message>
+        <source>Railways</source>
+        <translation>鉄道</translation>
+    </message>
+    <message>
+        <source>Substations and power plants</source>
+        <translation>変電所および発電所</translation>
+    </message>
+    <message>
+        <source>Telecommunications infrastructure</source>
+        <translation>電気通信インフラ</translation>
+    </message>
+    <message>
+        <source>Water infrastructure</source>
+        <translation>水インフラ</translation>
     </message>
 </context>
 <context>
@@ -8340,6 +12001,25 @@ EMT templates created: {emt}</source>
     <message>
         <source>MATPOWER export</source>
         <translation>MATPOWERエクスポート</translation>
+    </message>
+</context>
+<context>
+    <name>MatpowerImportDialogue</name>
+    <message>
+        <source>Import a MATPOWER case file (.m) into VeraGrid.</source>
+        <translation>MATPOWERケースファイル（.m）をVeraGridにインポートします。</translation>
+    </message>
+    <message>
+        <source>MATPOWER (*.m *.M *.matpower *.MATPOWER)</source>
+        <translation>MATPOWER (*.m *.M *.matpower *.MATPOWER)</translation>
+    </message>
+    <message>
+        <source>MATPOWER Import</source>
+        <translation>MATPOWER インポート</translation>
+    </message>
+    <message>
+        <source>Select a MATPOWER file first.</source>
+        <translation>まずMATPOWERファイルを選択してください。</translation>
     </message>
 </context>
 <context>
@@ -8406,6 +12086,29 @@ Cancel it and close the window?</source>
     </message>
 </context>
 <context>
+    <name>NativeDllImportDialogue</name>
+    <message>
+        <source>IEEE / CIGRE DLL Import</source>
+        <translation>IEEE / CIGRE DLL インポート</translation>
+    </message>
+    <message>
+        <source>Import manufacturer dynamic models for Windows (.dll) or Linux (.so).</source>
+        <translation>Windows用 (.dll) または Linux用 (.so) のメーカー製動的モデルをインポートします。</translation>
+    </message>
+    <message>
+        <source>Native libraries (*.dll *.DLL *.so *.SO)</source>
+        <translation>ネイティブライブラリ (*.dll *.DLL *.so *.SO)</translation>
+    </message>
+    <message>
+        <source>Select a native library first.</source>
+        <translation>まずネイティブライブラリを選択してください。</translation>
+    </message>
+    <message>
+        <source>Select manufacturer library</source>
+        <translation>メーカーライブラリを選択</translation>
+    </message>
+</context>
+<context>
     <name>NewConnectedDeviceDialogue</name>
     <message>
         <source>Name</source>
@@ -8451,6 +12154,232 @@ Cancel it and close the window?</source>
     </message>
 </context>
 <context>
+    <name>NodalCapacitySettingsWidget</name>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="6"/>
+        <source>Nodal capacity hosting options</source>
+        <translation>ノード容量ホスティング オプション</translation>
+    </message>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="25"/>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="43"/>
+        <source>If the sense is positive, the algorithm will assess the maximum generation capacity in the selected nodes. If it is negative it will asses the maximum loading capacity in the selected nodes.</source>
+        <translation>センスが正の場合、アルゴリズムは選択したノードの最大発電容量を評価します。負の場合は、選択したノードの最大積載量が評価されます。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="31"/>
+        <source>Sense</source>
+        <translation>センス</translation>
+    </message>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="64"/>
+        <source>Method</source>
+        <translation>方法</translation>
+    </message>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="76"/>
+        <source>Optimization method to use</source>
+        <translation>使用する最適化手法</translation>
+    </message>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="244"/>
+        <source>Select the solver in the OPF tab and the areas in the areas tab</source>
+        <translation>[OPF] タブでソルバーを選択し、[エリア] タブでエリアを選択します。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="247"/>
+        <source>Nodal hosting capacity</source>
+        <translation>ノードのホスティング容量</translation>
+    </message>
+</context>
+<context>
+    <name>NodeGroupingSettingsWidget</name>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="29"/>
+        <source>Minimum size of the group</source>
+        <translation>グループの最小サイズ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="35"/>
+        <source> elements</source>
+        <translation>要素</translation>
+    </message>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="51"/>
+        <source>Máximum standard deviation to determine the groups</source>
+        <translation>グループを決定するための最大標準偏差</translation>
+    </message>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="54"/>
+        <source> σ</source>
+        <translation> σ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="70"/>
+        <source>Nodal distances</source>
+        <translation>節点距離</translation>
+    </message>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="126"/>
+        <source>Node grouping</source>
+        <translation>ノードのグループ化</translation>
+    </message>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="237"/>
+        <source>Min. group size</source>
+        <translation>分。グループサイズ</translation>
+    </message>
+</context>
+<context>
+    <name>NtcLinearSettingsWidget</name>
+    <message>
+        <location filename="../Settings/ntc_linear_settings_ui.ui" line="97"/>
+        <source>Linear NTC</source>
+        <translation>線形 NTC</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_linear_settings_ui.ui" line="179"/>
+        <source>Transfer sensitivity threshold</source>
+        <translation>転送感度閾値</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_linear_settings_ui.ui" line="191"/>
+        <source>n-1 sensibility consideration</source>
+        <translation>n-1 の感性の考慮</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_linear_settings_ui.ui" line="219"/>
+        <source>Threshold used to discard insensitive branches</source>
+        <translation>鈍感なブランチを破棄するために使用されるしきい値</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_linear_settings_ui.ui" line="243"/>
+        <source>Use existing power flow values for the contingency initialization in the net transfer capacity and contingency simulations</source>
+        <translation>正味送電容量および緊急事態シミュレーションにおける緊急事態の初期化に既存の電力潮流値を使用する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_linear_settings_ui.ui" line="246"/>
+        <source>Use power flow values for initialization</source>
+        <translation>初期化に電力潮流値を使用する</translation>
+    </message>
+</context>
+<context>
+    <name>NtcOptimizationSettingsWidget</name>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="130"/>
+        <source>NTC Optimization</source>
+        <translation>NTC最適化</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="242"/>
+        <source>Loading threshold to report</source>
+        <translation>レポートする読み込みしきい値</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="254"/>
+        <source>Transfer method</source>
+        <translation>転送方法</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="266"/>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="269"/>
+        <source>Transmission reliability margin (TRM)</source>
+        <translation>伝送信頼性マージン (TRM)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="281"/>
+        <source>Include HVDC/VSC converter flows in the exchange sensitivity (α) calculation (union with AC-only α). Unchecked uses converters as fixed setpoints (validated default).</source>
+        <translation>交換感度 (α) の計算にHVDC/VSCコンバータの潮流を含める（ACのみのαとの和集合）。チェックを外すと、コンバータを固定設定点として使用する（検証済みデフォルト）。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="284"/>
+        <source>Include HVDC/VSC in exchange sensitivity (α)</source>
+        <translation>交換感度 (α) にHVDC/VSCを含める</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="299"/>
+        <source>Minimum exchange contribution (Alpha)</source>
+        <translation>最小為替貢献額（アルファ）</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="302"/>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="378"/>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="414"/>
+        <source>%</source>
+        <translation>%</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="320"/>
+        <source> MW</source>
+        <translation>MW</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="348"/>
+        <source>Branch monitoring selection criteria</source>
+        <translation>ブランチ監視の選択基準</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="360"/>
+        <source>If activated, the generation limits are not considered</source>
+        <translation>アクティブ化すると、世代制限は考慮されません。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="363"/>
+        <source>Skip generation limits</source>
+        <translation>スキップ世代制限</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="396"/>
+        <source>If checked, the NTC optimization will use the system declared contingencies</source>
+        <translation>チェックすると、NTC 最適化ではシステムで宣言された緊急事態が使用されます。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="399"/>
+        <source>Consider contingencies</source>
+        <translation>偶発事象を考慮する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="432"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A branch is monitored solely based on its contribution to the inter-area excahge sensitivity. Therefore a branch is selected if it&apos;s alpha value is greater than the set alpha %&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ブランチは、エリア間エクスチェンジ感度への寄与のみに基づいて監視されます。したがって、アルファ値が設定されたアルファ % より大きい場合、ブランチが選択されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="435"/>
+        <source>Branch exchange sensitivity (α)</source>
+        <translation>分岐交換感度（α）</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="450"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This criteria springs from the ACER (Agency for the Cooperation for Energy Regulators).&lt;/p&gt;&lt;p&gt;It determines that a branch is only relevant to be considered in a NTC calculation if the flow due to the exchange is over a percentage (70%) &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;A branch is monitored only if:&lt;/p&gt;&lt;p&gt;(branch_rate * 70%) / branch_alpha &amp;lt;= total exchange rating&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;この基準は ACER (エネルギー規制当局協力機関) に基づいています。&lt;/p&gt;&lt;p&gt;交換によるフローが一定の割合 (70%) を超えている場合にのみ、分岐が NTC 計算で考慮されると判断されます。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;ブランチは次の場合にのみ監視されます。&lt;/p&gt;&lt;p&gt;(支店レート * 70%) / 支店アルファ &lt;= 合計為替レート&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="453"/>
+        <source>Branch rating contribution (ACER)</source>
+        <translation>支店評価への貢献 (ACER)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="465"/>
+        <source>More strict NTC Formulation: No slacks of any type and specific monitoring criteria</source>
+        <translation>より厳格な NTC 処方: いかなるタイプの緩みも含まず、特定の監視基準もありません</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="468"/>
+        <source>Strict formulation</source>
+        <translation>厳密な定式化</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="483"/>
+        <source>Allow corrective post-contingency re-dispatch of VSC/HVDC converters in N-1. Unchecked enforces preventive N-1 security (validated default).</source>
+        <translation>N-1におけるVSC/HVDCコンバータの是正的な事後偶発事象再配電を許可する。チェックを外すと予防的なN-1セキュリティが強制される（検証済みデフォルト）。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="486"/>
+        <source>Corrective contingencies (post-contingency HVDC/VSC redispatch)</source>
+        <translation>是正的な偶発事象（事後偶発事象HVDC/VSC再配電）</translation>
+    </message>
+</context>
+<context>
     <name>ObjectColumnFilterDialog</name>
     <message>
         <source>Apply</source>
@@ -8483,6 +12412,551 @@ Cancel it and close the window?</source>
     <message>
         <source>Sort Z to A</source>
         <translation>ZからAへ並べ替え</translation>
+    </message>
+</context>
+<context>
+    <name>OpenDssImportDialogue</name>
+    <message>
+        <source>Import an OpenDSS master file into VeraGrid. Requires OpenDSSDirect.py.</source>
+        <translation>OpenDSSマスターファイルをVeraGridにインポートします。OpenDSSDirect.pyが必要です。</translation>
+    </message>
+    <message>
+        <source>OpenDSS (*.dss)</source>
+        <translation>OpenDSS (*.dss)</translation>
+    </message>
+    <message>
+        <source>OpenDSS Import</source>
+        <translation>OpenDSS インポート</translation>
+    </message>
+    <message>
+        <source>Select an OpenDSS master file first.</source>
+        <translation>まずOpenDSSマスターファイルを選択してください。</translation>
+    </message>
+</context>
+<context>
+    <name>OperatorView</name>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="14"/>
+        <source>Operator View</source>
+        <translation>オペレータービュー</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="75"/>
+        <source>Search devices</source>
+        <translation>デバイスを検索</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="108"/>
+        <source>Operator diagrams</source>
+        <translation>オペレーター図</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="150"/>
+        <source>Selection information</source>
+        <translation>選択情報</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="170"/>
+        <source>toolBar</source>
+        <translation>toolBar</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="189"/>
+        <source>Power Flow</source>
+        <translation>パワーフロー</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="192"/>
+        <source>Run a power flow analysis</source>
+        <translation>電力潮流計算を実行</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="201"/>
+        <source>Short Circuit</source>
+        <translation>短絡</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="204"/>
+        <source>Run a short circuit study over the snapshot data</source>
+        <translation>スナップショットデータで短絡計算を実行</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="213"/>
+        <source>Dynamic RMS Simulation</source>
+        <translation>動的RMSシミュレーション</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="216"/>
+        <source>Run a dynamic RMS simulation</source>
+        <translation>動的RMSシミュレーションを実行</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="225"/>
+        <source>Optimal Power Flow</source>
+        <translation>最適なパワーフロー</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="228"/>
+        <source>Run an optimal power flow analysis</source>
+        <translation>最適潮流計算を実行</translation>
+    </message>
+    <message>
+        <source>Angle</source>
+        <translation>位相角</translation>
+    </message>
+    <message>
+        <source>Available simulation results to show on the operator diagram</source>
+        <translation>オペレーター図に表示可能なシミュレーション結果</translation>
+    </message>
+    <message>
+        <source>Element</source>
+        <translation>要素</translation>
+    </message>
+    <message>
+        <source>Loading</source>
+        <translation>負荷</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <source>No results</source>
+        <translation>結果なし</translation>
+    </message>
+    <message>
+        <source>Operator diagram: {0}</source>
+        <translation>オペレーター図: {0}</translation>
+    </message>
+    <message>
+        <source>P</source>
+        <translation>P</translation>
+    </message>
+    <message>
+        <source>Q</source>
+        <translation>Q</translation>
+    </message>
+    <message>
+        <source>Voltage</source>
+        <translation>電圧</translation>
+    </message>
+</context>
+<context>
+    <name>OpfGeneralSettingsWidget</name>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="97"/>
+        <source>OPF General</source>
+        <translation>OPF一般</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="181"/>
+        <source>Verbosity level</source>
+        <translation>冗長レベル</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="194"/>
+        <source>Skip generation limits</source>
+        <translation>スキップ世代制限</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="207"/>
+        <source>Verbose</source>
+        <translation>冗長</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="227"/>
+        <source>Choose the optimal power flow method</source>
+        <translation>最適な電力潮流方式を選択する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="240"/>
+        <source>Method</source>
+        <translation>方法</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="253"/>
+        <source>Add a results report in the logs</source>
+        <translation>結果レポートをログに追加する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="256"/>
+        <source>Add report</source>
+        <translation>レポートの追加</translation>
+    </message>
+</context>
+<context>
+    <name>OpfLinearSettingsWidget</name>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="117"/>
+        <source>OPF Linear</source>
+        <translation>OPF線形</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="231"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the zonal grouping.&lt;br/&gt;When All (Copper plate) is selected, the branch restrictions are ignored&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ゾーンのグループ化を選択します。&lt;br/&gt;All (Copper plate) を選択すると分岐制限は無視されます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="244"/>
+        <source>Time grouping</source>
+        <translation>時間のグループ化</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="291"/>
+        <source>Consider per-area generation spinning reserve</source>
+        <translation>エリアごとの発電予備力を考慮する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="294"/>
+        <source>Spinning reserve</source>
+        <translation>スピニングリザーブ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="307"/>
+        <source>Consider generation minimum up/down time</source>
+        <translation>世代の最小アップ/ダウンタイムを考慮する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="310"/>
+        <source>Consider min up/down time</source>
+        <translation>最小アップ/ダウンタイムを考慮する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="323"/>
+        <source>Consider the contingencies when dispatching</source>
+        <translation>派遣時には不測の事態を考慮する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="326"/>
+        <source>Compute contingencies</source>
+        <translation>不測の事態を計算する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="339"/>
+        <source>LODF matrix tolerance choosing contingencies</source>
+        <translation>偶発性を選択する LODF マトリックスの許容誤差</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="361"/>
+        <source>Consider generation ramps</source>
+        <translation>生成ランプの検討</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="364"/>
+        <source>Consider ramps</source>
+        <translation>スロープを検討する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="377"/>
+        <source>Contingency tolerance</source>
+        <translation>不測の事態への耐性</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="393"/>
+        <source>MIP framework</source>
+        <translation>MIPフレームワーク</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="406"/>
+        <source>When checked, co-optimize AncillaryService reserve products in Linear OPF</source>
+        <translation>チェックした場合、線形OPFで予備力製品の系統支援サービスを共同最適化する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="409"/>
+        <source>Consider ancillary services</source>
+        <translation>系統支援サービスを考慮する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="422"/>
+        <source>Zone grouping</source>
+        <translation>ゾーンのグループ化</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="435"/>
+        <source>Fix infeasible problems and rey with the relaxed problem. Applies to OPF and NTC</source>
+        <translation>実行不可能な問題を修正し、リラックスした問題を解決します。 OPF および NTC に適用</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="438"/>
+        <source>Fix infeasibilities and retry</source>
+        <translation>実行不可能性を修正して再試行する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="451"/>
+        <source>Choose the external mixed integer framework</source>
+        <translation>外部混合整数フレームワークを選択する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="464"/>
+        <source>Dispatch mode</source>
+        <translation>ディスパッチモード</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="477"/>
+        <source>Instead of using the generation, loads cost for dispatching, use the GLSK (Generation, Load Shift Keys)</source>
+        <translation>生成を使用する代わりに、ディスパッチングのコストをロードし、GLSK (生成、シフト キーのロード) を使用します。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="480"/>
+        <source>Use GSLK as costs</source>
+        <translation>GSLKをコストとして使用する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="493"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the time grouping to possibly shorten the solution time.&lt;/p&gt;&lt;p&gt;This splits the time series by week, month, etc. and the subproblems are solved sequentially.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;解決時間を短縮できる可能性がある場合は、時間グループを選択します。&lt;/p&gt;&lt;p&gt;これにより、時系列が週、月などごとに分割され、部分問題が順番に解決されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="506"/>
+        <source>When checked, the branch losses will be aproximated by a factor r * rate / (V^2)</source>
+        <translation>チェックすると、分岐損失は係数 r * rate / (V^2) で近似されます。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="509"/>
+        <source>Approximate losses</source>
+        <translation>おおよその損失額</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="522"/>
+        <source>Choose the external mixed integer programming solver</source>
+        <translation>外部混合整数計画法ソルバーを選択する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="535"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select how the generation dispatch should behave&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;生成ディスパッチがどのように動作するかを選択します&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="548"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The program will save the MIP formulation and be displayed in the text tab of the results&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;プログラムは MIP 配合を保存し、結果のテキスト タブに表示します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="551"/>
+        <source>Report MIP formulation</source>
+        <translation>MIPの定式化を報告する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="564"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked, the generation costs will use the quadratic coefficients cost, which will trigger a more complex formulation to approximate the quadratic thermal generation curve. Otherwise a linear model is used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると、発電コストは二次コスト係数を使用し、二次の火力発電コスト曲線を近似するための、より複雑な定式化が有効になります。チェックしない場合は線形モデルが使用されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="567"/>
+        <source>Use quadratic costs</source>
+        <translation>二次コストを使用</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="580"/>
+        <source>When checked, enforce branch phase angle difference limits (angle_min &lt;= theta_i - theta_j + phi_k &lt;= angle_max)</source>
+        <translation>チェックした場合、分岐の位相角差制限を強制する (angle_min &lt;= theta_i - theta_j + phi_k &lt;= angle_max)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="583"/>
+        <source>Consider branch angle limits</source>
+        <translation>分岐の角度制限を考慮する</translation>
+    </message>
+    <message>
+        <source>Include fixed transformer tap magnitudes in linear OPF power flows. This does not optimize tap positions.</source>
+        <translation type="vanished">線形OPFの電力潮流に固定変圧器タップの大きさを含める。これはタップ位置を最適化しません。</translation>
+    </message>
+    <message>
+        <source>Consider tap magnitude</source>
+        <translation type="vanished">タップの大きさを考慮する</translation>
+    </message>
+</context>
+<context>
+    <name>OpfNonlinearSettingsWidget</name>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="97"/>
+        <source>OPF Nonlinear</source>
+        <translation>OPF非線形</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="194"/>
+        <source>Interior point solver maximum number of iterations</source>
+        <translation>内点ソルバーの最大反復回数</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="197"/>
+        <source>Iterations</source>
+        <translation>反復</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="210"/>
+        <source>Initialize the interior point OPF with the power flow solution</source>
+        <translation>パワー フロー ソリューションを使用して内部点 OPF を初期化します。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="213"/>
+        <source>Initialize with power flow</source>
+        <translation>パワーフローによる初期化</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="236"/>
+        <source>Number of iterations of the method</source>
+        <translation>メソッドの反復回数</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="265"/>
+        <source>Interior point solver tolerance</source>
+        <translation>内点ソルバー許容差</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="268"/>
+        <source>Tolerance</source>
+        <translation>許容範囲</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="281"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;メソッドのエラー許容度&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="284"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="306"/>
+        <source>Interior point solver method</source>
+        <translation>内点ソルバー法</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="309"/>
+        <source>IPS method</source>
+        <translation>IPS方式</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="322"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Factor that multiplies each increment solution. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;各増分ソリューションを乗算する係数。&lt;/p&gt;&lt;p&gt;実際には、これは問題のある解決策を遅くするために使用されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="344"/>
+        <source>Interior point trust radius</source>
+        <translation>内点の信頼半径</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="347"/>
+        <source>Trust radius</source>
+        <translation>信頼半径</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="360"/>
+        <source>General switch for reactive power limits control in the nonlinear optimal power flow</source>
+        <translation>非線形最適電力潮流における無効電力制限制御用の一般的なスイッチ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="363"/>
+        <source>Control Q limits</source>
+        <translation>Q リミットを制御する</translation>
+    </message>
+</context>
+<context>
+    <name>PandapowerImportDialogue</name>
+    <message>
+        <source>Import a pandapower network file (.json, .p, .sqlite, .xlsx) into VeraGrid.</source>
+        <translation>pandapowerネットワークファイル (.json, .p, .sqlite, .xlsx) をVeraGridにインポートします。</translation>
+    </message>
+    <message>
+        <source>Pandapower (*.json *.p *.sqlite *.xlsx)</source>
+        <translation>Pandapower (*.json *.p *.sqlite *.xlsx)</translation>
+    </message>
+    <message>
+        <source>Pandapower Import</source>
+        <translation>Pandapower インポート</translation>
+    </message>
+    <message>
+        <source>Select a pandapower file first.</source>
+        <translation>まずpandapowerファイルを選択してください。</translation>
+    </message>
+</context>
+<context>
+    <name>PgmExportDialogue</name>
+    <message>
+        <source>Export the active circuit to a Power Grid Model file (.pgm).</source>
+        <translation>アクティブな回路をPower Grid Modelファイル (.pgm) としてエクスポートします。</translation>
+    </message>
+    <message>
+        <source>Power Grid Model unavailable: {reason}</source>
+        <translation>電力系統モデルが利用できません: {reason}</translation>
+    </message>
+    <message>
+        <source>Power Grid Models (*.pgm)</source>
+        <translation>電力系統モデル (*.pgm)</translation>
+    </message>
+    <message>
+        <source>Power Grid Models Export</source>
+        <translation>Power Grid Model エクスポート</translation>
+    </message>
+</context>
+<context>
+    <name>PgmImportDialogue</name>
+    <message>
+        <source>Import a VeraGrid-exported Power Grid Model file (.pgm). The file does not contain base power, frequency or profile timestamps; enter those values below.</source>
+        <translation>VeraGridからエクスポートされたPower Grid Modelファイル (.pgm) をインポートします。このファイルにはベース電力、周波数、またはプロファイルタイムスタンプは含まれていません。以下の値を入力してください。</translation>
+    </message>
+    <message>
+        <source>Power Grid Models (*.pgm *.PGM)</source>
+        <translation>Power Grid Model (*.pgm *.PGM)</translation>
+    </message>
+    <message>
+        <source>Power Grid Models Import</source>
+        <translation>Power Grid Model インポート</translation>
+    </message>
+    <message>
+        <source>Select a Power Grid Model file first.</source>
+        <translation>まずPower Grid Modelファイルを選択してください。</translation>
+    </message>
+</context>
+<context>
+    <name>PictureSettingsWindow</name>
+    <message>
+        <location filename="../Diagrams/PictureSettings/picture_settings.ui" line="1"/>
+        <source>Take picture</source>
+        <translation>写真を撮る</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PictureSettings/picture_settings.ui" line="1"/>
+        <source>Export resolution</source>
+        <translation>エクスポート解像度</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PictureSettings/picture_settings.ui" line="1"/>
+        <source>Colour results</source>
+        <translation>結果の色付け</translation>
+    </message>
+</context>
+<context>
+    <name>PlexosImportDialogue</name>
+    <message>
+        <source>PLEXOS Import</source>
+        <translation>PLEXOS インポート</translation>
+    </message>
+    <message>
+        <source>PLEXOS project (*.xml *.zip *.xlsx)</source>
+        <translation>PLEXOSプロジェクト (*.xml *.zip *.xlsx)</translation>
+    </message>
+    <message>
+        <source>Select PLEXOS project</source>
+        <translation>PLEXOSプロジェクトを選択</translation>
+    </message>
+    <message>
+        <source>Select PLEXOS results folder</source>
+        <translation>PLEXOS結果フォルダを選択</translation>
+    </message>
+    <message>
+        <source>Select a PLEXOS project. An exported results folder is optional; if provided, it must contain interval generation and node-load CSV files.</source>
+        <translation>PLEXOSプロジェクトを選択します。エクスポートされた結果フォルダはオプションです。提供される場合は、インターバル生成およびノード負荷のCSVファイルを含んでいる必要があります。</translation>
+    </message>
+    <message>
+        <source>Select an existing PLEXOS project file.</source>
+        <translation>既存のPLEXOSプロジェクトファイルを選択します。</translation>
+    </message>
+    <message>
+        <source>The results folder must contain the generation and node-load CSV files.</source>
+        <translation>結果フォルダには、生成およびノード負荷のCSVファイルが含まれている必要があります。</translation>
     </message>
 </context>
 <context>
@@ -8696,6 +13170,394 @@ Cancel it and close the window?</source>
     </message>
 </context>
 <context>
+    <name>PowerFlowSettingsWidget</name>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="76"/>
+        <source>Power flow</source>
+        <translation>パワーフロー</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="145"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum numberof iterations to use.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Tipical values: &lt;/p&gt;&lt;p&gt;Newton Raphson: 5&lt;/p&gt;&lt;p&gt;Levenberg-Marquards: 20&lt;/p&gt;&lt;p&gt;Fast decoupled: 10&lt;/p&gt;&lt;p&gt;Others: 20&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用する反復の最大数。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;一般的な値:&lt;/p&gt;&lt;p&gt;ニュートン・ラフソン: 5&lt;/p&gt;&lt;p&gt;レーベンバーグ・マルカールズ: 20&lt;/p&gt;&lt;p&gt;高速デカップリング: 10&lt;/p&gt;&lt;p&gt;その他：20&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="148"/>
+        <source> iterations</source>
+        <translation>反復</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="170"/>
+        <source>Find the tolerance that best represents the load values for power flow</source>
+        <translation>電力潮流の負荷値を最もよく表す許容誤差を見つけます</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="200"/>
+        <source>Max. iterations</source>
+        <translation>最大。反復</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="216"/>
+        <source>General switch for generators remote voltage control</source>
+        <translation>発電機のリモート電圧制御用の一般的なスイッチ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="219"/>
+        <source>Control remote voltage</source>
+        <translation>リモート電圧を制御する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="226"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If the selected method does not converge, try a list of methods that may help&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;選択した方法が収束しない場合は、役立つ可能性のある方法のリストを試してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="229"/>
+        <source>Retry with other methods</source>
+        <translation>他の方法で再試行してください</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="239"/>
+        <source>General switch for branches tap module control</source>
+        <translation>分岐タップモジュール制御用汎用スイッチ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="242"/>
+        <source>Control tap module</source>
+        <translation>制御タップモジュール</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="249"/>
+        <source>Apply impedance tolerances</source>
+        <translation>インピーダンス許容差を適用する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="256"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If active, the slack power is distributed among the generators according to their installed power &amp;quot;Snom&amp;quot;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;アクティブな場合、スラック電力は、設置された電力「Snom」に従って発電機間で分配されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="259"/>
+        <source>Distributed slack</source>
+        <translation>分散スラック</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="266"/>
+        <source>If checked, the power flow solution is initialized with a linear (so called DC) power flow first</source>
+        <translation>チェックすると、電力潮流ソリューションは最初に線形 (いわゆる DC) 電力潮流で初期化されます。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="269"/>
+        <source>Initialize angles</source>
+        <translation>角度を初期化する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="276"/>
+        <source>If active, the islands of a single node are ignored.</source>
+        <translation>アクティブな場合、単一ノードのアイランドは無視されます。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="279"/>
+        <source>Ignore single node islands</source>
+        <translation>単一ノードのアイランドを無視する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="289"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If active, the Vm0 and Va0 properties of the bus objects are used to initialize the power flow simulation.&lt;/p&gt;&lt;p&gt;If you need this it is a sign of grid ill conditioning by something else like incorrect impedances of too much loading, specially reactive power that cannot be transported.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;アクティブな場合、バス オブジェクトの Vm0 プロパティと Va0 プロパティを使用して電力潮流シミュレーションが初期化されます。&lt;/p&gt;&lt;p&gt;これが必要な場合は、過大な負荷による不正なインピーダンス、特に輸送できない無効電力など、他の要因によるグリッドの状態異常の兆候です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="292"/>
+        <source>Use voltage guess</source>
+        <translation>電圧推測を使用する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="299"/>
+        <source>Add a results report in the logs</source>
+        <translation>結果レポートをログに追加する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="302"/>
+        <source>Add report</source>
+        <translation>レポートの追加</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="309"/>
+        <source>General switch for reactive power limits control</source>
+        <translation>無効電力制限制御用の汎用スイッチ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="312"/>
+        <source>Control Q limits</source>
+        <translation>Q リミットを制御する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="319"/>
+        <source>General switch for branches tap phase control</source>
+        <translation>分岐タップ位相制御用汎用スイッチ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="322"/>
+        <source>Control tap phase</source>
+        <translation>制御タップ位相</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="329"/>
+        <source>If checked, the controls are adjusted to their closest tap</source>
+        <translation>チェックすると、コントロールは最も近いタップに調整されます。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="332"/>
+        <source>Orthogonalize controls</source>
+        <translation>コントロールを直交化する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="339"/>
+        <source>Correct the branches resistance using the temperature</source>
+        <translation>温度を使用して分岐抵抗を補正する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="342"/>
+        <source>Apply temperature correction</source>
+        <translation>温度補正を適用する</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="364"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Factor that multiplies each increment solution. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;各増分ソリューションを乗算する係数。&lt;/p&gt;&lt;p&gt;実際には、これは問題のある解決策を遅くするために使用されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="367"/>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="416"/>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="469"/>
+        <source> p.u.</source>
+        <translation>ぷー。</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="389"/>
+        <source>Level of console information. 0: None, 1: some information, 2: all the information</source>
+        <translation>コンソール情報のレベル。 0: なし、1: 一部の情報、2: すべての情報</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="399"/>
+        <source>Solver</source>
+        <translation>ソルバー</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="406"/>
+        <source>Trust radius</source>
+        <translation>信頼半径</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="413"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;メソッドのエラー許容度&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="419"/>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="472"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="445"/>
+        <source>Verbosity</source>
+        <translation>冗長性</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="452"/>
+        <source>Tolerance</source>
+        <translation>許容範囲</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="459"/>
+        <source>Controls apply after</source>
+        <translation>コントロールは次の後に適用されます</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="466"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;VeraGrid does not have an &amp;quot;outer loop&amp;quot;&lt;br/&gt;Instead, in iterative numerical methods (Newton-Raphson, Levenberg-Marquardt, Powell Dog Leg) the controls apply after a certain error threshold has been reached.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;VeraGrid には「外側ループ」がありません&lt;br/&gt;代わりに、反復数値法 (Newton-Raphson、Levenberg-Marquardt、Powell Dog Leg) では、特定の誤差しきい値に達した後に制御が適用されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>PowerImportDialog</name>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="26"/>
+        <source>Import OSM power infrastructure</source>
+        <translation>OSM電力インフラをインポート</translation>
+    </message>
+    <message>
+        <source>Import power infrastructure into the current circuit. The initial area is the visible map.</source>
+        <translation type="vanished">現在の回路に電力インフラをインポートします。初期エリアは可視マップです。</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="60"/>
+        <source>Selected map area</source>
+        <translation>選択された地図エリア</translation>
+    </message>
+    <message>
+        <source>Edit area</source>
+        <translation type="vanished">編集エリア</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="50"/>
+        <source>Import OSM power infrastructure into the current circuit.</source>
+        <translation>OSMの電力インフラを現在の回路にインポートします。</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="70"/>
+        <source>Select the import area on the map.</source>
+        <translation>地図上でインポートエリアを選択してください。</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="73"/>
+        <source>Select area</source>
+        <translation>エリアを選択</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="84"/>
+        <source>Vector tile zoom:</source>
+        <translation>ベクタータイルズのズーム:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="94"/>
+        <source>Higher zoom levels include more detail and may require more tiles.</source>
+        <translation>ズームレベルが高いほど詳細になり、より多くのタイルが必要になる場合があります。</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="104"/>
+        <source>Skip intermediate waypoints:</source>
+        <translation>中間ウェイポイントをスキップ:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="114"/>
+        <source> %</source>
+        <translation> %</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="124"/>
+        <source>Connection aggressiveness:</source>
+        <translation>接続の積極性:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="134"/>
+        <source>Matching OSM lines: connect fragments sharing an ID. Conservative: also connect to a unique compatible substation. Nearest: connect to the nearest compatible station or line endpoint. Exact mapped connections are always kept.</source>
+        <translation>OSMラインのマッチング: IDを共有する断片を接続します。保守的: ユニークで互換性のある変電所にも接続します。最寄点: 最も近い互換性のあるステーションまたはライン終端に接続します。正確にマッピングされた接続は常に保持されます。</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="141"/>
+        <source>Matching OSM lines only</source>
+        <translation>OSMラインのみをマッチング</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="146"/>
+        <source>Conservative</source>
+        <translation>保守的</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="151"/>
+        <source>Nearest compatible endpoints</source>
+        <translation>最も近い互換性のある終端点</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="159"/>
+        <source>Maximum endpoint connection distance:</source>
+        <translation>最大終端点接続距離:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="169"/>
+        <source>Maximum distance for the selected connection policy. Set to zero to disable proximity matching.</source>
+        <translation>選択された接続ポリシーの最大距離。ゼロに設定すると近接マッチングが無効になります。</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="172"/>
+        <source> m</source>
+        <translation>メートル</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="198"/>
+        <source>Accept</source>
+        <translation>受け入れる</translation>
+    </message>
+    <message>
+        <source>Maximum connection distance:</source>
+        <translation type="vanished">最大接続距離:</translation>
+    </message>
+    <message>
+        <source> km</source>
+        <translation type="vanished">km</translation>
+    </message>
+    <message>
+        <source>Line or cable template:</source>
+        <translation type="vanished">ラインまたはケーブルテンプレート:</translation>
+    </message>
+    <message>
+        <source>Only candidates compatible with the selected catalogue template can use it.</source>
+        <translation type="vanished">選択されたカタログテンプレートと互換性のある候補のみが使用できます。</translation>
+    </message>
+    <message>
+        <source>Include inactive equipment when identifying islands</source>
+        <translation type="vanished">アイランド特定時に非稼働設備を含める</translation>
+    </message>
+    <message>
+        <source>Useful for OSM imports, whose equipment is initially inactive.</source>
+        <translation type="vanished">設備が初期状態で非稼働であるOSMインポートに有用です。</translation>
+    </message>
+    <message>
+        <source>Treat HVDC and converter links as connections</source>
+        <translation type="vanished">HVDCおよびコンバータリンクを接続として扱う</translation>
+    </message>
+    <message>
+        <source>Clear this to keep separate AC synchronous islands distinct across HVDC and VSC links.</source>
+        <translation type="vanished">これをクリアすると、HVDCおよびVSCリンクを介して独立したAC同期アイランドを維持できます。</translation>
+    </message>
+    <message>
+        <source>Connect islands and repair data after import</source>
+        <translation type="vanished">インポート後のアイランド接続とデータ修復</translation>
+    </message>
+    <message>
+        <source>Repairs apply to the current circuit; inferred equipment is inactive until reviewed.</source>
+        <translation type="vanished">修復は現在の回路に適用されます。推論された設備はレビューされるまで非稼働です。</translation>
+    </message>
+    <message>
+        <source>Connect and repair current circuit</source>
+        <translation type="vanished">現在の回路を接続し、修復する</translation>
+    </message>
+    <message>
+        <source>New lines and transformers remain inactive until reviewed.</source>
+        <translation type="vanished">新しいラインと変圧器は、レビューされるまで非稼働のままです。</translation>
+    </message>
+    <message>
+        <source>Also connect to a unique nearby compatible substation.</source>
+        <translation>ユニークで近くの互換性のある変電所にも接続します。</translation>
+    </message>
+    <message>
+        <source>Connect nearby fragments only when they share an OSM line ID.</source>
+        <translation>OSMラインIDを共有する場合にのみ、近くの断片を接続します。</translation>
+    </message>
+    <message>
+        <source>Connect to the nearest compatible substation or line endpoint, even for different OSM lines.</source>
+        <translation>異なるOSMラインであっても、最も近い互換性のある変電所またはライン終端点に接続します。</translation>
+    </message>
+    <message>
+        <source>No template (unparameterised line)</source>
+        <translation type="vanished">テンプレートなし（未パラメータ化ライン）</translation>
+    </message>
+    <message>
+        <source>Overhead line</source>
+        <translation type="vanished">架空送電線</translation>
+    </message>
+    <message>
+        <source>Sequence line</source>
+        <translation type="vanished">直列線</translation>
+    </message>
+    <message>
+        <source>Underground cable</source>
+        <translation type="vanished">地中ケーブル</translation>
+    </message>
+</context>
+<context>
     <name>ProceduralGridWindow</name>
     <message>
         <source>Procedural grid expansion</source>
@@ -8724,6 +13586,38 @@ Cancel it and close the window?</source>
     <message>
         <source>Procedural grid preview</source>
         <translation>手順によるグリッドプレビュー</translation>
+    </message>
+    <message>
+        <source>CAPEX (M€)</source>
+        <translation>CAPEX (M€)</translation>
+    </message>
+    <message>
+        <source>Dominated</source>
+        <translation>支配</translation>
+    </message>
+    <message>
+        <source>Generate</source>
+        <translation>生成する</translation>
+    </message>
+    <message>
+        <source>Losses (MW)</source>
+        <translation>損失 (MW)</translation>
+    </message>
+    <message>
+        <source>No alternative could be generated.</source>
+        <translation>代替案を生成できませんでした。</translation>
+    </message>
+    <message>
+        <source>Pareto front</source>
+        <translation>パレートフロント</translation>
+    </message>
+    <message>
+        <source>Pareto set</source>
+        <translation>パレート集合</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>プレビュー</translation>
     </message>
 </context>
 <context>
@@ -8777,6 +13671,521 @@ Consider loading a valid source of data.</source>
     <message>
         <source>Profile data cannot be charted</source>
         <translation>プロファイルデータをチャート化できません</translation>
+    </message>
+</context>
+<context>
+    <name>ProfilesExportDialogue</name>
+    <message>
+        <source>Device Profiles Export</source>
+        <translation>デバイスプロファイルエクスポート</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>輸出</translation>
+    </message>
+    <message>
+        <source>Export all device time-series profiles to an Excel workbook (.xlsx).</source>
+        <translation>すべてのデバイス時系列プロファイルをExcelワークブック (.xlsx) にエクスポートします。</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionCoordinationDialog</name>
+    <message>
+        <source>Add at least one pair.</source>
+        <translation>少なくとも1組ペアを追加してください。</translation>
+    </message>
+    <message>
+        <source>Choose different primary and backup relays.</source>
+        <translation>異なる主およびバックアップリレーを選択してください。</translation>
+    </message>
+    <message>
+        <source>Select a pair to plot.</source>
+        <translation>プロットするペアを選択してください。</translation>
+    </message>
+    <message>
+        <source>Select a pair to update.</source>
+        <translation>更新するペアを選択してください。</translation>
+    </message>
+    <message>
+        <source>Select two active protection devices.</source>
+        <translation>2つのアクティブな保護装置を選択してください。</translation>
+    </message>
+    <message>
+        <source>This pair is already in the study.</source>
+        <translation>このペアはすでに解析に含まれています。</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionCoordinationForm</name>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="14"/>
+        <source>Protection coordination</source>
+        <translation>保護協調</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="26"/>
+        <source>Primary</source>
+        <translation>主</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="39"/>
+        <source>Backup</source>
+        <translation>バックアップ</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="52"/>
+        <source>Minimum margin</source>
+        <translation>最小マージン</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="62"/>
+        <source> s</source>
+        <translation>s</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="80"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Static grading assumes unchanged fault currents. &lt;/p&gt;&lt;p&gt;Fuse pairs at the same terminal are graded by phase; &lt;/p&gt;&lt;p&gt;other pairs use the most conservative clearing and operating times. &lt;/p&gt;&lt;p&gt;Use an operation sequence to study current changes after switching.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;静的グレーディングは、故障電流が変化しないことを前提としています。 &lt;/p&gt;&lt;p&gt;同じ端子にあるヒューズペアは相ごとにグレーディングされます。 &lt;/p&gt;&lt;p&gt;その他のペアは、最も保守的な開断時間と動作時間を使用します。 &lt;/p&gt;&lt;p&gt;スイッチング後の電流変化を調べるには、操作シーケンスを使用してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="89"/>
+        <source>Add pair</source>
+        <translation>ペアを追加</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="103"/>
+        <source>Update selected</source>
+        <translation>選択を更新</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="117"/>
+        <source>Remove selected</source>
+        <translation>選択を削除</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="154"/>
+        <source>Plot current</source>
+        <translation>電流をプロット</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="168"/>
+        <source>Plot voltage</source>
+        <translation>電圧をプロット</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="182"/>
+        <source>Plot directional</source>
+        <translation>方向性（方向）をプロット</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="196"/>
+        <source>Plot distance</source>
+        <translation>距離をプロット</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="223"/>
+        <source>Run protection coordination</source>
+        <translation>保護協調を実行</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionCurveDialog</name>
+    <message>
+        <source>All fault markers</source>
+        <translation>すべての故障マーカー</translation>
+    </message>
+    <message>
+        <source>Current referred to {voltage:g} kV (A)</source>
+        <translation>{voltage:g} kVに換算された電流 (A)</translation>
+    </message>
+    <message>
+        <source>Primary clearing and backup trip</source>
+        <translation>主クリアリングおよびバックアップトリップ</translation>
+    </message>
+    <message>
+        <source>Time (s)</source>
+        <translation>時間 (s)</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionCurveForm</name>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCurve/protection_curve_dialog_gui.ui" line="14"/>
+        <source>Protection time-current curves</source>
+        <translation>保護時間-電流曲線</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCurve/protection_curve_dialog_gui.ui" line="18"/>
+        <source>Currents are referred using nominal voltages. Phase, ground, and negative-sequence curves use their own measured current; markers show operating stages for solved faults, using the first recloser shot. Use Plot voltage for voltage elements.</source>
+        <translation>電流は公称電圧を使用して換算されています。相、地、負相系列曲線は独自の測定電流を使用し、マーカーは最初の再閉路器のショットを使用して解決された故障の動作段階を示します。電圧要素については、電圧をプロットしてください。</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionDirectionalDialog</name>
+    <message>
+        <source>All fault markers</source>
+        <translation>すべての故障マーカー</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>バックアップ</translation>
+    </message>
+    <message>
+        <source>Current in phase with voltage (A)</source>
+        <translation>電圧と同相の電流 (A)</translation>
+    </message>
+    <message>
+        <source>High trip line</source>
+        <translation>高電圧トリップライン</translation>
+    </message>
+    <message>
+        <source>Low trip line</source>
+        <translation>低電圧トリップライン</translation>
+    </message>
+    <message>
+        <source>Magnitude boundary</source>
+        <translation>大きさの境界</translation>
+    </message>
+    <message>
+        <source>P1 blocking disabled</source>
+        <translation>P1ブロッキング無効</translation>
+    </message>
+    <message>
+        <source>P1 blocking enabled</source>
+        <translation>P1ブロッキング有効</translation>
+    </message>
+    <message>
+        <source>Primary</source>
+        <translation>主</translation>
+    </message>
+    <message>
+        <source>Quadrature current (A)</source>
+        <translation>直交電流 (A)</translation>
+    </message>
+    <message>
+        <source>backup</source>
+        <translation>バックアップ</translation>
+    </message>
+    <message>
+        <source>no trip</source>
+        <translation>トリップなし</translation>
+    </message>
+    <message>
+        <source>primary</source>
+        <translation>主</translation>
+    </message>
+    <message>
+        <source>trip {time:g} s</source>
+        <translation>{time:g} sでトリップ</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionDirectionalForm</name>
+    <message>
+        <location filename="../DeviceEditors/ProtectionDirectional/protection_directional_dialog_gui.ui" line="14"/>
+        <source>Directional overcurrent characteristics</source>
+        <translation>方向性過電流特性</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionDirectional/protection_directional_dialog_gui.ui" line="18"/>
+        <source>Currents are rotated to each phase-voltage reference. The low line is the pickup boundary; the high line and circle separate timing regions. Pickup is left of a vertical low line or below a tilted low line. Markers show the first recloser shot. Forward positive-sequence power can block operation; a collapsed phase voltage cannot polarize it.</source>
+        <translation>電流は各相電圧基準に回転されます。ローラインはピックアップ境界であり、ハイラインと円がタイミング領域を分離します。ピックアップは垂直なローラインの左側、または傾いたローラインの下側です。マーカーは最初の再閉路器のショットを示します。順方向の正相系列電力は動作をブロックする可能性があり、崩壊した相電圧では極性を帯びることができません。</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionDistanceDialog</name>
+    <message>
+        <source>All fault markers</source>
+        <translation>すべての故障マーカー</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>バックアップ</translation>
+    </message>
+    <message>
+        <source>Ground</source>
+        <translation>地絡</translation>
+    </message>
+    <message>
+        <source>Phase</source>
+        <translation>相</translation>
+    </message>
+    <message>
+        <source>Primary</source>
+        <translation>主</translation>
+    </message>
+    <message>
+        <source>Reactance (Ω)</source>
+        <translation>リアクタンス (Ω)</translation>
+    </message>
+    <message>
+        <source>Resistance (Ω)</source>
+        <translation>抵抗 (Ω)</translation>
+    </message>
+    <message>
+        <source>Zone {zone} {label} reach</source>
+        <translation>{zone} {label}到達ゾーン</translation>
+    </message>
+    <message>
+        <source>Z{zone}: {time:g} s</source>
+        <translation>Z{zone}: {time:g} s</translation>
+    </message>
+    <message>
+        <source>backup</source>
+        <translation>バックアップ</translation>
+    </message>
+    <message>
+        <source>forward</source>
+        <translation>フォワード</translation>
+    </message>
+    <message>
+        <source>no trip</source>
+        <translation>トリップなし</translation>
+    </message>
+    <message>
+        <source>primary</source>
+        <translation>主</translation>
+    </message>
+    <message>
+        <source>reverse</source>
+        <translation>リバース</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionDistanceForm</name>
+    <message>
+        <location filename="../DeviceEditors/ProtectionDistance/protection_distance_dialog_gui.ui" line="14"/>
+        <source>Distance protection characteristics</source>
+        <translation>距離保護特性</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionDistance/protection_distance_dialog_gui.ui" line="18"/>
+        <source>Ground loops include zero-sequence compensation. Points are shown in primary ohms at each relay terminal; reverse direction reverses the measured current. Markers show trip time before breaker delay. Reversed zones appear on the opposite side of the zone 1 reference.</source>
+        <translation>Ground loops include zero-sequence compensation. Points are shown in primary ohms at each relay terminal; reverse direction reverses the measured current. Markers show trip time before breaker delay. Reversed zones appear on the opposite side of the zone 1 reference.</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionMarkerItem</name>
+    <message>
+        <source>Delete protection device</source>
+        <translation>保護装置を削除</translation>
+    </message>
+    <message>
+        <source>Edit protection device</source>
+        <translation>保護装置を編集</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionResultsPlot</name>
+    <message>
+        <source> · no saved operating points</source>
+        <translation>· 保存された運転点なし</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>バックアップ</translation>
+    </message>
+    <message>
+        <source>Current referred to {voltage:g} kV (A)</source>
+        <translation>{voltage:g} kVに換算された電流 (A)</translation>
+    </message>
+    <message>
+        <source>Device identifiers were not saved; rerun this study</source>
+        <translation>デバイス識別子が保存されていません。この解析を再実行してください。</translation>
+    </message>
+    <message>
+        <source>Fault</source>
+        <translation>Fault</translation>
+    </message>
+    <message>
+        <source>Fault inception
+0 s</source>
+        <translation>故障発生
+0 s</translation>
+    </message>
+    <message>
+        <source>No events recorded for this case</source>
+        <translation>このケースではイベントが記録されていません。</translation>
+    </message>
+    <message>
+        <source>No positive current and time values to plot</source>
+        <translation>プロットする正の電流および時間値がありません。</translation>
+    </message>
+    <message>
+        <source>No unique successful result for this case; rerun the study</source>
+        <translation>このケースに固有の成功した結果がありません。解析を再実行してください。</translation>
+    </message>
+    <message>
+        <source>Primary</source>
+        <translation>主</translation>
+    </message>
+    <message>
+        <source>Protection operation sequence</source>
+        <translation>Protection operation sequence</translation>
+    </message>
+    <message>
+        <source>Select a protection case</source>
+        <translation>保護ケースを選択してください</translation>
+    </message>
+    <message>
+        <source>Study curves were not saved and a device is no longer available</source>
+        <translation>解析曲線が保存されておらず、デバイスが利用できません。</translation>
+    </message>
+    <message>
+        <source>Time (s)</source>
+        <translation>時間 (s)</translation>
+    </message>
+    <message>
+        <source>Time from fault inception (s)</source>
+        <translation>故障発生からの時間 (s)</translation>
+    </message>
+    <message>
+        <source>Time-current coordination · {margin} · {source}</source>
+        <translation>時間-電流協調 · {margin} · {source}</translation>
+    </message>
+    <message>
+        <source>Unknown device</source>
+        <translation>未知のデバイス</translation>
+    </message>
+    <message>
+        <source>current device settings; study curves unavailable</source>
+        <translation>現在のデバイス設定。解析曲線は利用できません。</translation>
+    </message>
+    <message>
+        <source>fault inception</source>
+        <translation>故障発生</translation>
+    </message>
+    <message>
+        <source>margin not determined</source>
+        <translation>マージンが決定されていません</translation>
+    </message>
+    <message>
+        <source>margin {actual:.3g} s; required {required:.3g} s</source>
+        <translation>margin {actual:.3g} s; required {required:.3g} s</translation>
+    </message>
+    <message>
+        <source>saved study curves</source>
+        <translation>保存された解析曲線</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionSequenceDialog</name>
+    <message>
+        <source>All faults in a sequence must use the same calculation method.</source>
+        <translation>シーケンス内のすべての故障は同じ計算方法を使用する必要があります。</translation>
+    </message>
+    <message>
+        <source>Each controlled switch needs finite impedance.</source>
+        <translation>各制御開閉器は有限のインピーダンスが必要です。</translation>
+    </message>
+    <message>
+        <source>Each fuse switch needs nonzero impedance and Reducible disabled.</source>
+        <translation>各ヒューズ開閉器はゼロではないインピーダンスが必要で、Reducibleが無効になっている必要があります。</translation>
+    </message>
+    <message>
+        <source>Every selected device needs a controlled breaker.</source>
+        <translation>選択されたすべてのデバイスに制御開閉器が必要です。</translation>
+    </message>
+    <message>
+        <source>Fuse pole operation requires a phase-domain fault study.</source>
+        <translation>ヒューズ極の動作には、相領域の故障解析が必要です。</translation>
+    </message>
+    <message>
+        <source>Select a fault.</source>
+        <translation>故障を選択してください。</translation>
+    </message>
+    <message>
+        <source>Select at least one protection device.</source>
+        <translation>少なくとも1つの保護デバイスを選択してください。</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionSequenceForm</name>
+    <message>
+        <location filename="../DeviceEditors/ProtectionSequence/protection_sequence_dialog_gui.ui" line="14"/>
+        <source>Protection operation sequence</source>
+        <translation>Protection operation sequence</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionSequence/protection_sequence_dialog_gui.ui" line="20"/>
+        <source>Fault</source>
+        <translation>Fault</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionSequence/protection_sequence_dialog_gui.ui" line="35"/>
+        <source>Fault disappears at</source>
+        <translation>Fault disappears at</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionSequence/protection_sequence_dialog_gui.ui" line="51"/>
+        <source> s</source>
+        <translation>s</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionSequence/protection_sequence_dialog_gui.ui" line="62"/>
+        <source>Select relays, reclosers, or fuses to simulate</source>
+        <translation>Select relays, reclosers, or fuses to simulate</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionSequence/protection_sequence_dialog_gui.ui" line="81"/>
+        <source>Run protection operation sequence</source>
+        <translation>Run protection operation sequence</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionVoltageCurveDialog</name>
+    <message>
+        <source>All fault markers</source>
+        <translation>すべての故障マーカー</translation>
+    </message>
+    <message>
+        <source>Negative-sequence voltage</source>
+        <translation>負相電圧</translation>
+    </message>
+    <message>
+        <source>Negative-sequence voltage (p.u.)</source>
+        <translation>負相電圧 (p.u.)</translation>
+    </message>
+    <message>
+        <source>Negative-sequence voltage: primary clearing and backup trip</source>
+        <translation>負相電圧：主復閉およびバックアップトリップ</translation>
+    </message>
+    <message>
+        <source>Phase voltage</source>
+        <translation>相電圧</translation>
+    </message>
+    <message>
+        <source>Phase voltage (p.u.)</source>
+        <translation>相電圧 (p.u.)</translation>
+    </message>
+    <message>
+        <source>Primary clearing and backup trip</source>
+        <translation>主クリアリングおよびバックアップトリップ</translation>
+    </message>
+    <message>
+        <source>Time (s)</source>
+        <translation>時間 (s)</translation>
+    </message>
+    <message>
+        <source>backup trip</source>
+        <translation>バックアップトリップ</translation>
+    </message>
+    <message>
+        <source>primary clearing</source>
+        <translation>主復閉</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionVoltageCurveForm</name>
+    <message>
+        <location filename="../DeviceEditors/ProtectionVoltageCurve/protection_voltage_curve_dialog_gui.ui" line="14"/>
+        <source>Protection voltage-time curves</source>
+        <translation>Protection voltage-time curves</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionVoltageCurve/protection_voltage_curve_dialog_gui.ui" line="18"/>
+        <source>Undervoltage uses the lowest phase voltage; overvoltage uses the highest. The 47 tab uses negative-sequence voltage. Primary curves include breaker time. Each device is shown on its own voltage base.</source>
+        <translation>Undervoltage uses the lowest phase voltage; overvoltage uses the highest. The 47 tab uses negative-sequence voltage. Primary curves include breaker time. Each device is shown on its own voltage base.</translation>
     </message>
 </context>
 <context>
@@ -8842,41 +14251,52 @@ Consider loading a valid source of data.</source>
     <name>PsseImportDialog</name>
     <message>
         <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="14"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="39"/>
         <source>PSS/e Import</source>
         <translation>PSS/e インポート</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="35"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="64"/>
+        <source>Select a RAW or RAWX file...</source>
+        <translation>RAWまたはRAWXファイルを選択...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="75"/>
+        <source>Select file...</source>
+        <translation>ファイルを選択...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="100"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use &amp;quot;I_J_ckt&amp;quot; insetad of &lt;/p&gt;&lt;p&gt;&amp;quot;I_Iname_VI_J_Jname_VJ_ckt&amp;quot;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;「I_J_ckt」を挿入して使用します&lt;/p&gt;&lt;p&gt;「I_Iname_VI_J_Jname_VJ_ckt」&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="38"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="103"/>
         <source>Use short branch names</source>
         <translation>短いブランチ名を使用する</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="45"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="110"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PSS/e taps might not come adjusted &lt;/p&gt;&lt;p&gt;to the specified tap positions, &lt;/p&gt;&lt;p&gt;Do you want to adjust them?&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PSS/e タップは調整されていない可能性があります&lt;/p&gt;&lt;p&gt;指定されたタップ位置まで、&lt;/p&gt;&lt;p&gt;調整しますか?&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="48"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="113"/>
         <source>Adjust taps to integer positions</source>
         <translation>タップを整数の位置に調整する</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="55"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="165"/>
         <source>Import</source>
         <translation>輸入</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="75"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="120"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PSS/e does not handle the difference of nominal &lt;/p&gt;&lt;p&gt;voltage between the bus and the transformer (the vitual tap) &lt;/p&gt;&lt;p&gt;If checked, this will make the transformer nominal voltages &lt;/p&gt;&lt;p&gt;equal to the buses nominal voltage to behave like PSS/e&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PSS/e は公称値の差を処理しません&lt;/p&gt;&lt;p&gt;バスと変圧器（仮想タップ）間の電圧&lt;/p&gt;&lt;p&gt;チェックすると、変圧器の公称電圧が決まります。&lt;/p&gt;&lt;p&gt;PSS/e のように動作するバスの公称電圧に等しい&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="78"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="123"/>
         <source>Flatten virtual taps</source>
         <translation>バイアチュアルタップを平らにする</translation>
     </message>
@@ -8886,6 +14306,56 @@ Consider loading a valid source of data.</source>
     <message>
         <source>PSS/e import</source>
         <translation>PSS/eインポート</translation>
+    </message>
+    <message>
+        <source>PSS/e files (*.raw *.RAW *.rawx *.RAWX)</source>
+        <translation>PSS/eファイル (*.raw *.RAW *.rawx *.RAWX)</translation>
+    </message>
+    <message>
+        <source>Select PSS/e file</source>
+        <translation>PSS/eファイルを選択</translation>
+    </message>
+    <message>
+        <source>Select a PSS/e file first.</source>
+        <translation>まずPSS/eファイルを選択してください。</translation>
+    </message>
+</context>
+<context>
+    <name>PwfImportDialogue</name>
+    <message>
+        <source>ANAREDE PWF (*.pwf *.PWF)</source>
+        <translation>ANAREDE PWF (*.pwf *.PWF)</translation>
+    </message>
+    <message>
+        <source>ANAREDE PWF Import</source>
+        <translation>ANAREDE PWF インポート</translation>
+    </message>
+    <message>
+        <source>Import a ANAREDE PWF file into VeraGrid.</source>
+        <translation>ANAREDE PWFファイルをVeraGridにインポートします。</translation>
+    </message>
+    <message>
+        <source>Select an ANAREDE PWF file first.</source>
+        <translation>まずANAREDE PWFファイルを選択してください。</translation>
+    </message>
+</context>
+<context>
+    <name>PypsaImportDialogue</name>
+    <message>
+        <source>Import a PyPSA NetCDF or HDF5 network. HDF5 requires PyTables.</source>
+        <translation>PyPSA NetCDFまたはHDF5ネットワークをインポートします。HDF5にはPyTablesが必要です。</translation>
+    </message>
+    <message>
+        <source>PyPSA Import</source>
+        <translation>PyPSA インポート</translation>
+    </message>
+    <message>
+        <source>PyPSA networks (*.nc *.NC *.hdf5 *.HDF5 *.h5 *.H5 *.hdf *.HDF)</source>
+        <translation>PyPSAネットワーク (*.nc *.NC *.hdf5 *.HDF5 *.h5 *.H5 *.hdf *.HDF)</translation>
+    </message>
+    <message>
+        <source>Select a PyPSA NetCDF or HDF5 file.</source>
+        <translation>PyPSA NetCDFまたはHDF5ファイルを選択します。</translation>
     </message>
 </context>
 <context>
@@ -8929,10 +14399,657 @@ Consider loading a valid source of data.</source>
     </message>
 </context>
 <context>
+    <name>RelayDeviceEditor</name>
+    <message>
+        <source>Choose a curve</source>
+        <translation>曲線を選択してください</translation>
+    </message>
+    <message>
+        <source>Choose a curve.</source>
+        <translation>曲線を選択してください。</translation>
+    </message>
+    <message>
+        <source>Choose a preset.</source>
+        <translation>プリセットを選択してください。</translation>
+    </message>
+    <message>
+        <source>Current / pickup</source>
+        <translation>電流 / ピックアップ</translation>
+    </message>
+    <message>
+        <source>Current presets cannot be applied to voltage curves.</source>
+        <translation>電流プリセットを電圧曲線に適用することはできません。</translation>
+    </message>
+    <message>
+        <source>Delayed curve tables are unavailable.</source>
+        <translation>遅延曲線テーブルは利用できません。</translation>
+    </message>
+    <message>
+        <source>Directional inner</source>
+        <translation>方向性内部</translation>
+    </message>
+    <message>
+        <source>Enter valid curve points to preview</source>
+        <translation>プレビューのために有効な曲線点を入力してください</translation>
+    </message>
+    <message>
+        <source>Ground</source>
+        <translation>地絡</translation>
+    </message>
+    <message>
+        <source>Ground delayed</source>
+        <translation>地絡遅延</translation>
+    </message>
+    <message>
+        <source>Ground fast</source>
+        <translation>地絡高速</translation>
+    </message>
+    <message>
+        <source>Ground reset</source>
+        <translation>地絡リセット</translation>
+    </message>
+    <message>
+        <source>No curve points</source>
+        <translation>曲線点なし</translation>
+    </message>
+    <message>
+        <source>Operating presets cannot be applied to reset curves.</source>
+        <translation>動作プリセットをリセット曲線に適用することはできません。</translation>
+    </message>
+    <message>
+        <source>Overvoltage</source>
+        <translation>過電圧</translation>
+    </message>
+    <message>
+        <source>Phase</source>
+        <translation>相</translation>
+    </message>
+    <message>
+        <source>Phase delayed</source>
+        <translation>相遅延</translation>
+    </message>
+    <message>
+        <source>Phase fast</source>
+        <translation>相高速</translation>
+    </message>
+    <message>
+        <source>Phase reset</source>
+        <translation>相リセット</translation>
+    </message>
+    <message>
+        <source>Preview of the selected table, including unapplied edits. Analytical timing modes are not shown.</source>
+        <translation>適用されていない編集を含む選択されたテーブルのプレビュー。解析的なタイミングモードは表示されません。</translation>
+    </message>
+    <message>
+        <source>Protection curves</source>
+        <translation>保護曲線</translation>
+    </message>
+    <message>
+        <source>Tabulated characteristic</source>
+        <translation>表記特性</translation>
+    </message>
+    <message>
+        <source>Time (s)</source>
+        <translation>時間 (s)</translation>
+    </message>
+    <message>
+        <source>Undervoltage</source>
+        <translation>低電圧</translation>
+    </message>
+    <message>
+        <source>Voltage (p.u.)</source>
+        <translation>電圧 (p.u.)</translation>
+    </message>
+</context>
+<context>
+    <name>RelayDeviceEditorForm</name>
+    <message>
+        <location filename="../DeviceEditors/RelayDeviceEditor/relay_device_editor_gui.ui" line="14"/>
+        <source>Protection curves</source>
+        <translation>保護曲線</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/RelayDeviceEditor/relay_device_editor_gui.ui" line="54"/>
+        <source>Enter increasing pickup multiples and positive operating times in seconds. Presets are editable reference curves; check them against equipment data and apply after loading. Select inverse timing to use current tables, or an IEC/IEEE mode for analytical curves. Reset tables use current multiples below 1 and full-travel times; outside the table, the nearest endpoint is held until pickup. An empty table uses the zero-current reset time or the IEC/IEEE default. Voltage curves use stepped thresholds and override the voltage pickup and delay when populated.</source>
+        <translation>Enter increasing pickup multiples and positive operating times in seconds. Presets are editable reference curves; check them against equipment data and apply after loading. Select inverse timing to use current tables, or an IEC/IEEE mode for analytical curves. Reset tables use current multiples below 1 and full-travel times; outside the table, the nearest endpoint is held until pickup. An empty table uses the zero-current reset time or the IEC/IEEE default. Voltage curves use stepped thresholds and override the voltage pickup and delay when populated.</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/RelayDeviceEditor/relay_device_editor_gui.ui" line="76"/>
+        <source>Add point</source>
+        <translation>ポイントを追加</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/RelayDeviceEditor/relay_device_editor_gui.ui" line="90"/>
+        <source>Remove selected</source>
+        <translation>選択を削除</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/RelayDeviceEditor/relay_device_editor_gui.ui" line="107"/>
+        <source>Replace selected curve with preset</source>
+        <translation>選択した曲線をプリセットで置き換える</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/RelayDeviceEditor/relay_device_editor_gui.ui" line="144"/>
+        <source>Apply curves</source>
+        <translation>曲線適用</translation>
+    </message>
+</context>
+<context>
+    <name>ReliabilitySettingsWidget</name>
+    <message>
+        <location filename="../Settings/reliability_settings_ui.ui" line="9"/>
+        <source>Reliability evaluation method</source>
+        <translation>信頼性評価方法</translation>
+    </message>
+    <message>
+        <location filename="../Settings/reliability_settings_ui.ui" line="58"/>
+        <source>Reliability</source>
+        <translation>信頼性</translation>
+    </message>
+    <message>
+        <location filename="../Settings/reliability_settings_ui.ui" line="68"/>
+        <source>Samples</source>
+        <translation>サンプル</translation>
+    </message>
+    <message>
+        <location filename="../Settings/reliability_settings_ui.ui" line="150"/>
+        <source>Maximum number of Monte Carlo samples</source>
+        <translation>モンテカルロサンプルの最大数</translation>
+    </message>
+    <message>
+        <location filename="../Settings/reliability_settings_ui.ui" line="166"/>
+        <source>Method</source>
+        <translation>方法</translation>
+    </message>
+</context>
+<context>
+    <name>ResultsExportDialogue</name>
+    <message>
+        <source>Export</source>
+        <translation>輸出</translation>
+    </message>
+    <message>
+        <source>Export all available simulation results into a single ZIP archive (.zip).</source>
+        <translation>利用可能なすべてのシミュレーション結果を単一のZIPアーカイブ (.zip) にエクスポートします。</translation>
+    </message>
+    <message>
+        <source>Simulation Results Export</source>
+        <translation>シミュレーション結果エクスポート</translation>
+    </message>
+</context>
+<context>
     <name>ResultsMain</name>
     <message>
         <source>Delete driver</source>
-        <translation>ドライバーの削除</translation>
+        <translation type="vanished">ドライバーの削除</translation>
+    </message>
+    <message>
+        <source>Rename group</source>
+        <translation type="vanished">グループ名の変更</translation>
+    </message>
+    <message>
+        <source>Rename variable</source>
+        <translation type="vanished">変数の名前を変更する</translation>
+    </message>
+    <message>
+        <source>Rename dynamic plot</source>
+        <translation type="vanished">動的プロットの名前を変更する</translation>
+    </message>
+    <message>
+        <source>Plot name</source>
+        <translation type="vanished">プロット名</translation>
+    </message>
+    <message>
+        <source>The plot group name is empty or already exists.</source>
+        <translation type="vanished">印刷グループ名が空であるか、すでに存在します。</translation>
+    </message>
+    <message>
+        <source>Select a plot group first.</source>
+        <translation type="vanished">最初にプロット グループを選択します。</translation>
+    </message>
+    <message>
+        <source>There are no RMS dynamics results loaded.</source>
+        <translation type="vanished">RMS ダイナミクス結果がロードされていません。</translation>
+    </message>
+    <message>
+        <source>Rename dynamic variable</source>
+        <translation type="vanished">動的変数の名前を変更する</translation>
+    </message>
+    <message>
+        <source>Variable name</source>
+        <translation type="vanished">変数名</translation>
+    </message>
+    <message>
+        <source>The variable name is empty or could not be changed.</source>
+        <translation type="vanished">変数名が空であるか、変更できませんでした。</translation>
+    </message>
+    <message>
+        <source>New dynamic plot</source>
+        <translation type="vanished">新しい動的プロット</translation>
+    </message>
+    <message>
+        <source>Plot mode</source>
+        <translation type="vanished">プロットモード</translation>
+    </message>
+    <message>
+        <source>Time Series (Y vs Time)</source>
+        <translation type="vanished">時系列 (Y 対 時間)</translation>
+    </message>
+    <message>
+        <source>X-Y Plot (Y vs X)</source>
+        <translation type="vanished">X-Y プロット (Y 対 X)</translation>
+    </message>
+    <message>
+        <source>The selected dynamic plot entry could not be deleted.</source>
+        <translation type="vanished">選択した動的プロット エントリを削除できませんでした。</translation>
+    </message>
+    <message>
+        <source>Select a plot group or variable first.</source>
+        <translation type="vanished">最初にプロット グループまたは変数を選択します。</translation>
+    </message>
+    <message>
+        <source>The selected dynamic plot entry could not be plotted.</source>
+        <translation type="vanished">選択した動的プロット エントリをプロットできませんでした。</translation>
+    </message>
+    <message>
+        <source>There are {columns} columns, the plot might take a lot to render.
+Are you ok with potentially waiting a lot?</source>
+        <translation type="vanished">{columns} 列があるため、プロットのレンダリングに時間がかかる可能性があります。
+かなり待たされる可能性がありますが、大丈夫ですか?</translation>
+    </message>
+    <message>
+        <source>Plot</source>
+        <translation type="vanished">プロット</translation>
+    </message>
+    <message>
+        <source>Export results</source>
+        <translation type="vanished">結果のエクスポート</translation>
+    </message>
+    <message>
+        <source>CSV (*.csv);;Excel files (*.xlsx)</source>
+        <translation type="vanished">CSV (*.csv);;Excel ファイル (*.xlsx)</translation>
+    </message>
+    <message>
+        <source> is not valid :(</source>
+        <translation type="vanished">は無効です:(</translation>
+    </message>
+    <message>
+        <source>There is no profile displayed, please display one</source>
+        <translation type="vanished">プロフィールが表示されていません。プロフィールを表示してください</translation>
+    </message>
+    <message>
+        <source>Copy profile to clipboard</source>
+        <translation type="vanished">プロファイルをクリップボードにコピー</translation>
+    </message>
+    <message>
+        <source>Copied!</source>
+        <translation type="vanished">コピーしました！</translation>
+    </message>
+    <message>
+        <source>Filter parse</source>
+        <translation type="vanished">フィルター解析</translation>
+    </message>
+    <message>
+        <source>Do you want to delete the results driver {study_name}?</source>
+        <translation type="vanished">結果ドライバー {study_name} を削除しますか?</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation type="vanished">メッセージ</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to overwrite the generation, batteries and load snapshot values with the OPF results?</source>
+        <translation type="vanished">世代、バッテリー、ロード スナップショットの値を OPF の結果で上書きしてもよろしいですか?</translation>
+    </message>
+    <message>
+        <source>Overwrite profiles with OPF results</source>
+        <translation type="vanished">OPF の結果でプロファイルを上書きする</translation>
+    </message>
+    <message>
+        <source>P snapshot set from the OPF results</source>
+        <translation type="vanished">OPF の結果から設定された P スナップショット</translation>
+    </message>
+    <message>
+        <source>The OPF time series has no results :(</source>
+        <translation type="vanished">OPF 時系列には結果がありません:(</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to overwrite the generation, batteries and load profiles with the OPF time series results?</source>
+        <translation type="vanished">発電、バッテリー、負荷プロファイルを OPF 時系列結果で上書きしてもよろしいですか?</translation>
+    </message>
+    <message>
+        <source>P profiles set from the OPF results</source>
+        <translation type="vanished">OPF の結果から設定された P プロファイル</translation>
+    </message>
+    <message>
+        <source>Export logs</source>
+        <translation type="vanished">ログのエクスポート</translation>
+    </message>
+    <message>
+        <source>Plot results</source>
+        <translation type="vanished">結果をプロット</translation>
+    </message>
+    <message>
+        <source>Select a variable first.</source>
+        <translation type="vanished">最初に変数を選択してください。</translation>
+    </message>
+    <message>
+        <source>There are no results available to plot.</source>
+        <translation type="vanished">プロットできる結果がありません。</translation>
+    </message>
+    <message>
+        <source>{file_name} is not valid :(</source>
+        <translation type="vanished">{file_name} は無効です :(</translation>
+    </message>
+    <message>
+        <source>Results plot</source>
+        <translation type="vanished">結果プロット</translation>
+    </message>
+    <message>
+        <source>Components</source>
+        <translation type="vanished">コンポーネント</translation>
+    </message>
+    <message>
+        <source>Dynamic parameter unavailable</source>
+        <translation type="vanished">動的パラメータが利用できません</translation>
+    </message>
+    <message>
+        <source>Imaginary</source>
+        <translation type="vanished">虚数部</translation>
+    </message>
+    <message>
+        <source>Modes</source>
+        <translation type="vanished">モード</translation>
+    </message>
+    <message>
+        <source>Plotting error</source>
+        <translation type="vanished">プロットエラー</translation>
+    </message>
+    <message>
+        <source>Real</source>
+        <translation type="vanished">実数部</translation>
+    </message>
+    <message>
+        <source>Select at least one valid mode column and state row.</source>
+        <translation type="vanished">有効なモード列と状態行を少なくとも1つ選択してください。</translation>
+    </message>
+    <message>
+        <source>Select at least one valid result row and column.</source>
+        <translation type="vanished">有効な結果行と列を少なくとも1つ選択してください。</translation>
+    </message>
+    <message>
+        <source>Select the Real column and one configured Imaginary column.</source>
+        <translation type="vanished">実数列と設定された虚数列を1つ選択してください。</translation>
+    </message>
+    <message>
+        <source>Select valid mode rows to plot.</source>
+        <translation type="vanished">プロットするのに有効なモード行を選択してください。</translation>
+    </message>
+    <message>
+        <source>Select valid rows and a complete magnitude-angle table.</source>
+        <translation type="vanished">有効な行と完全な大きさ-角度テーブルを選択してください。</translation>
+    </message>
+    <message>
+        <source>The selected modes have no finite complex coordinates.</source>
+        <translation type="vanished">選択されたモードには有限の複素座標がありません。</translation>
+    </message>
+    <message>
+        <source>The selected parameter has no numerical value in these dynamic results.</source>
+        <translation type="vanished">選択されたパラメータは、これらの動的結果に数値を持っていません。</translation>
+    </message>
+    <message>
+        <source>The selected polar values cannot be plotted.</source>
+        <translation type="vanished">選択された極座標値はプロットできません。</translation>
+    </message>
+    <message>
+        <source>The selected results no longer contain a complex coordinate pair.</source>
+        <translation type="vanished">選択された結果には、もはや複素座標ペアが含まれていません。</translation>
+    </message>
+    <message>
+        <source>The selected values cannot be plotted.</source>
+        <translation type="vanished">選択された値はプロットできません。</translation>
+    </message>
+    <message>
+        <source>This results table has no supported native plot mode.</source>
+        <translation type="vanished">この結果テーブルにはサポートされているネイティブなプロットモードがありません。</translation>
+    </message>
+    <message>
+        <source>Unit circle</source>
+        <translation type="vanished">単位円</translation>
+    </message>
+    <message>
+        <source>5% damping ratio</source>
+        <translation type="vanished">減衰比 5%</translation>
+    </message>
+    <message>
+        <source>Select at least one valid X and Y column.</source>
+        <translation type="vanished">有効なXおよびY列を少なくとも1つ選択してください。</translation>
+    </message>
+    <message>
+        <source>Unstable modes</source>
+        <translation type="vanished">不安定モード</translation>
+    </message>
+    <message>
+        <source>Could not save the protection plot.</source>
+        <translation type="vanished">Could not save the protection plot.</translation>
+    </message>
+    <message>
+        <source>PNG image (*.png);;SVG image (*.svg)</source>
+        <translation type="vanished">PNG image (*.png);;SVG image (*.svg)</translation>
+    </message>
+    <message>
+        <source>Save protection plot</source>
+        <translation type="vanished">Save protection plot</translation>
+    </message>
+</context>
+<context>
+    <name>ResultsModel</name>
+    <message>
+        <source>Plotting error</source>
+        <translation type="vanished">プロットエラー</translation>
+    </message>
+</context>
+<context>
+    <name>ResultsTabWidget</name>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="68"/>
+        <source>Results</source>
+        <translation>結果</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="124"/>
+        <source>Saved results in this file</source>
+        <translation>このファイルに保存された結果</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="180"/>
+        <source>Tables</source>
+        <translation>テーブル</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="276"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Subjects:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj and idxobj allow accessing the objects that may be represented at the index or the columns. With these you can access their internal properties for filtering.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Operators:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;gt;, &amp;lt;, &amp;gt;=, &amp;lt;=, !=, =, like, notlike, starts, ends&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Examples:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The columns should not be column1 or column2, the values should be &amp;gt; 5 and the index be like ab of mn&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&amp;gt; &lt;span style=&quot; font-style:italic;&quot;&gt;col != [column1, column2] and val &amp;gt; 5 or idx like [ab, mn]&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Filter the table values that are between 0.5 and 20&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&amp;gt; &lt;span style=&quot; font-style:italic;&quot;&gt;val &amp;gt; 0.5 and val &amp;lt; 20.0&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;主題:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;列、idx、val、colobj、idxobj&lt;/p&gt;&lt;p&gt;colorobj と idxobj を使用すると、インデックスまたは列で表されるオブジェクトにアクセスできます。これらを使用すると、フィルタリングのために内部プロパティにアクセスできます。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;オペレーター:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&gt;、&lt;、&gt;=、&lt;=、!=、=、好き、嫌い、開始、終了&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;例:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;列は column1 または column2 であってはなりません。値は &gt; 5 であり、インデックスは ab of mn のようにする必要があります。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Col != [column1, column2] および val &gt; 5 または idx like [ab, mn]&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;0.5 ～ 20 の範囲のテーブル値をフィルターします。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;val &gt; 0.5 および val &lt; 20.0&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="279"/>
+        <source>Results smart query</source>
+        <translation>スマートクエリの結果</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="298"/>
+        <location filename="../Results/results_tab_ui.ui" line="727"/>
+        <source>Smart search</source>
+        <translation>スマート検索</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="328"/>
+        <source>...</source>
+        <translation>...</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="335"/>
+        <source>Transpose the results</source>
+        <translation>結果を転置する</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="349"/>
+        <source>Results as cummulative density functions</source>
+        <translation>累積密度関数としての結果</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="366"/>
+        <source>Results as absolute values</source>
+        <translation>絶対値としての結果</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="383"/>
+        <source>Stacked plot</source>
+        <translation>積み上げプロット</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="400"/>
+        <source>Copy to data frame to clipboard</source>
+        <translation>データ フレームにクリップボードにコピー</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="417"/>
+        <source>Copy data in numpy format to clipboard</source>
+        <translation>データをnumpy形式でクリップボードにコピーします</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="434"/>
+        <source>Export data</source>
+        <translation>データのエクスポート</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="451"/>
+        <source>Plot the data in a separated window</source>
+        <translation>別のウィンドウにデータをプロットする</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="492"/>
+        <source>Protections</source>
+        <translation>Protections</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="502"/>
+        <source>Select a case or report to inspect its results</source>
+        <translation>結果を検査するケースまたはレポートを選択</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="534"/>
+        <source>Save plot as PNG or SVG</source>
+        <translation>グラフをPNGまたはSVGとして保存</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="545"/>
+        <source>Zoom in</source>
+        <translation>ズームイン</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="556"/>
+        <source>Zoom out</source>
+        <translation>ズームアウト</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="567"/>
+        <source>Reset zoom and show the full plot</source>
+        <translation>ズームをリセットし、完全なグラフを表示</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="634"/>
+        <source>Details of the selected protection result</source>
+        <translation>選択された保護結果の詳細</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="654"/>
+        <source>Dynamics</source>
+        <translation>ダイナミクス</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="708"/>
+        <source>Type the search term</source>
+        <translation>検索語を入力してください</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="757"/>
+        <source>Add new plot</source>
+        <translation>新しいプロットを追加</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="774"/>
+        <source>Remove selected plot</source>
+        <translation>選択したプロットを削除する</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="791"/>
+        <source>Display selected plot</source>
+        <translation>選択したプロットを表示する</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="839"/>
+        <source>Drag and drop the Var to the desired plot. Double click to plot directly.</source>
+        <translation>Var を目的のプロットにドラッグ アンド ドロップします。ダブルクリックして直接プロットします。</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="921"/>
+        <source>Logs</source>
+        <translation>ログ</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="964"/>
+        <source>Save the logs to a file</source>
+        <translation>ログをファイルに保存する</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="996"/>
+        <source>Report</source>
+        <translation>報告</translation>
+    </message>
+    <message>
+        <source>CSV (*.csv);;Excel files (*.xlsx)</source>
+        <translation>CSV (*.csv);;Excel ファイル (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Export logs</source>
+        <translation>ログのエクスポート</translation>
+    </message>
+    <message>
+        <source>Export results</source>
+        <translation>結果のエクスポート</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>メッセージ</translation>
+    </message>
+    <message>
+        <source>Modes</source>
+        <translation>モード</translation>
+    </message>
+    <message>
+        <source>New dynamic plot</source>
+        <translation>新しい動的プロット</translation>
+    </message>
+    <message>
+        <source>Plot</source>
+        <translation>プロット</translation>
+    </message>
+    <message>
+        <source>Plot mode</source>
+        <translation>プロットモード</translation>
+    </message>
+    <message>
+        <source>Plot name</source>
+        <translation>プロット名</translation>
+    </message>
+    <message>
+        <source>Rename dynamic plot</source>
+        <translation>動的プロットの名前を変更する</translation>
+    </message>
+    <message>
+        <source>Rename dynamic variable</source>
+        <translation>動的変数の名前を変更する</translation>
     </message>
     <message>
         <source>Rename group</source>
@@ -8943,174 +15060,108 @@ Consider loading a valid source of data.</source>
         <translation>変数の名前を変更する</translation>
     </message>
     <message>
-        <source>Rename dynamic plot</source>
-        <translation>動的プロットの名前を変更する</translation>
-    </message>
-    <message>
-        <source>Plot name</source>
-        <translation>プロット名</translation>
-    </message>
-    <message>
-        <source>The plot group name is empty or already exists.</source>
-        <translation>印刷グループ名が空であるか、すでに存在します。</translation>
-    </message>
-    <message>
         <source>Select a plot group first.</source>
         <translation>最初にプロット グループを選択します。</translation>
-    </message>
-    <message>
-        <source>There are no RMS dynamics results loaded.</source>
-        <translation>RMS ダイナミクス結果がロードされていません。</translation>
-    </message>
-    <message>
-        <source>Rename dynamic variable</source>
-        <translation>動的変数の名前を変更する</translation>
-    </message>
-    <message>
-        <source>Variable name</source>
-        <translation>変数名</translation>
-    </message>
-    <message>
-        <source>The variable name is empty or could not be changed.</source>
-        <translation>変数名が空であるか、変更できませんでした。</translation>
-    </message>
-    <message>
-        <source>New dynamic plot</source>
-        <translation>新しい動的プロット</translation>
-    </message>
-    <message>
-        <source>Plot mode</source>
-        <translation>プロットモード</translation>
-    </message>
-    <message>
-        <source>Time Series (Y vs Time)</source>
-        <translation>時系列 (Y 対 時間)</translation>
-    </message>
-    <message>
-        <source>X-Y Plot (Y vs X)</source>
-        <translation>X-Y プロット (Y 対 X)</translation>
-    </message>
-    <message>
-        <source>The selected dynamic plot entry could not be deleted.</source>
-        <translation>選択した動的プロット エントリを削除できませんでした。</translation>
     </message>
     <message>
         <source>Select a plot group or variable first.</source>
         <translation>最初にプロット グループまたは変数を選択します。</translation>
     </message>
     <message>
-        <source>The selected dynamic plot entry could not be plotted.</source>
-        <translation>選択した動的プロット エントリをプロットできませんでした。</translation>
-    </message>
-    <message>
-        <source>There are {columns} columns, the plot might take a lot to render.
-Are you ok with potentially waiting a lot?</source>
-        <translation>{columns} 列があるため、プロットのレンダリングに時間がかかる可能性があります。
-かなり待たされる可能性がありますが、大丈夫ですか?</translation>
-    </message>
-    <message>
-        <source>Plot</source>
-        <translation>プロット</translation>
-    </message>
-    <message>
-        <source>Export results</source>
-        <translation>結果のエクスポート</translation>
-    </message>
-    <message>
-        <source>CSV (*.csv);;Excel files (*.xlsx)</source>
-        <translation>CSV (*.csv);;Excel ファイル (*.xlsx)</translation>
-    </message>
-    <message>
-        <source> is not valid :(</source>
-        <translation type="vanished">は無効です:(</translation>
-    </message>
-    <message>
-        <source>There is no profile displayed, please display one</source>
-        <translation>プロフィールが表示されていません。プロフィールを表示してください</translation>
-    </message>
-    <message>
-        <source>Copy profile to clipboard</source>
-        <translation>プロファイルをクリップボードにコピー</translation>
-    </message>
-    <message>
-        <source>Copied!</source>
-        <translation>コピーしました！</translation>
-    </message>
-    <message>
-        <source>Filter parse</source>
-        <translation>フィルター解析</translation>
-    </message>
-    <message>
-        <source>Do you want to delete the results driver {study_name}?</source>
-        <translation>結果ドライバー {study_name} を削除しますか?</translation>
-    </message>
-    <message>
-        <source>Message</source>
-        <translation>メッセージ</translation>
-    </message>
-    <message>
-        <source>Are you sure that you want to overwrite the generation, batteries and load snapshot values with the OPF results?</source>
-        <translation>世代、バッテリー、ロード スナップショットの値を OPF の結果で上書きしてもよろしいですか?</translation>
-    </message>
-    <message>
-        <source>Overwrite profiles with OPF results</source>
-        <translation>OPF の結果でプロファイルを上書きする</translation>
-    </message>
-    <message>
-        <source>P snapshot set from the OPF results</source>
-        <translation>OPF の結果から設定された P スナップショット</translation>
-    </message>
-    <message>
-        <source>The OPF time series has no results :(</source>
-        <translation>OPF 時系列には結果がありません:(</translation>
-    </message>
-    <message>
-        <source>Are you sure that you want to overwrite the generation, batteries and load profiles with the OPF time series results?</source>
-        <translation>発電、バッテリー、負荷プロファイルを OPF 時系列結果で上書きしてもよろしいですか?</translation>
-    </message>
-    <message>
-        <source>P profiles set from the OPF results</source>
-        <translation>OPF の結果から設定された P プロファイル</translation>
-    </message>
-    <message>
-        <source>Export logs</source>
-        <translation>ログのエクスポート</translation>
-    </message>
-    <message>
-        <source>Plot results</source>
-        <translation>結果をプロット</translation>
-    </message>
-    <message>
         <source>Select a variable first.</source>
         <translation>最初に変数を選択してください。</translation>
     </message>
     <message>
-        <source>There are no results available to plot.</source>
-        <translation>プロットできる結果がありません。</translation>
+        <source>The plot group name is empty or already exists.</source>
+        <translation>印刷グループ名が空であるか、すでに存在します。</translation>
+    </message>
+    <message>
+        <source>The selected dynamic plot entry could not be deleted.</source>
+        <translation>選択した動的プロット エントリを削除できませんでした。</translation>
+    </message>
+    <message>
+        <source>The variable name is empty or could not be changed.</source>
+        <translation>変数名が空であるか、変更できませんでした。</translation>
+    </message>
+    <message>
+        <source>Time Series (Y vs Time)</source>
+        <translation>時系列 (Y 対 時間)</translation>
+    </message>
+    <message>
+        <source>Variable name</source>
+        <translation>変数名</translation>
+    </message>
+    <message>
+        <source>X-Y Plot (Y vs X)</source>
+        <translation>X-Y プロット (Y 対 X)</translation>
     </message>
     <message>
         <source>{file_name} is not valid :(</source>
         <translation>{file_name} は無効です :(</translation>
     </message>
     <message>
-        <source>Results plot</source>
-        <translation>結果プロット</translation>
+        <source>5% damping ratio</source>
+        <translation>5%の減衰比</translation>
     </message>
     <message>
-        <source>Components</source>
-        <translation type="vanished">コンポーネント</translation>
+        <source>Are you sure that you want to overwrite the generation, batteries and load profiles with the OPF time series results?</source>
+        <translation>発電、バッテリー、負荷プロファイルをOPFの時系列結果で上書きしてもよろしいですか？</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to overwrite the generation, batteries and load snapshot values with the OPF results?</source>
+        <translation>発電、バッテリー、負荷のスナップショット値をOPFの結果で上書きしてもよろしいですか？</translation>
+    </message>
+    <message>
+        <source>Copied!</source>
+        <translation>コピーされました！</translation>
+    </message>
+    <message>
+        <source>Copy profile to clipboard</source>
+        <translation>プロファイルをクリップボードにコピー</translation>
+    </message>
+    <message>
+        <source>Could not save the protection plot.</source>
+        <translation>保護図を保存できませんでした。</translation>
+    </message>
+    <message>
+        <source>Delete driver</source>
+        <translation>ドライバの削除</translation>
+    </message>
+    <message>
+        <source>Do you want to delete the results driver {study_name}?</source>
+        <translation>Do you want to delete the results driver {study_name}?</translation>
     </message>
     <message>
         <source>Dynamic parameter unavailable</source>
         <translation>動的パラメータが利用できません</translation>
     </message>
     <message>
-        <source>Imaginary</source>
-        <translation>虚数部</translation>
+        <source>Filter parse</source>
+        <translation>フィルター解析</translation>
     </message>
     <message>
-        <source>Modes</source>
-        <translation>モード</translation>
+        <source>Imaginary</source>
+        <translation>虚数</translation>
+    </message>
+    <message>
+        <source>Overwrite profiles with OPF results</source>
+        <translation>OPF結果でプロファイルを上書き</translation>
+    </message>
+    <message>
+        <source>P profiles set from the OPF results</source>
+        <translation>PプロファイルはOPF結果から設定されました</translation>
+    </message>
+    <message>
+        <source>P snapshot set from the OPF results</source>
+        <translation>PスナップショットはOPF結果から設定されました</translation>
+    </message>
+    <message>
+        <source>PNG image (*.png);;SVG image (*.svg)</source>
+        <translation>PNG画像 (*.png);;SVG画像 (*.svg)</translation>
+    </message>
+    <message>
+        <source>Plot results</source>
+        <translation>結果をプロット</translation>
     </message>
     <message>
         <source>Plotting error</source>
@@ -9118,7 +15169,19 @@ Are you ok with potentially waiting a lot?</source>
     </message>
     <message>
         <source>Real</source>
-        <translation>実数部</translation>
+        <translation>実数</translation>
+    </message>
+    <message>
+        <source>Results plot</source>
+        <translation>結果のプロット</translation>
+    </message>
+    <message>
+        <source>Save protection plot</source>
+        <translation>保護プロットを保存</translation>
+    </message>
+    <message>
+        <source>Select at least one valid X and Y column.</source>
+        <translation>有効なX列とY列を少なくとも1つ選択してください。</translation>
     </message>
     <message>
         <source>Select at least one valid mode column and state row.</source>
@@ -9141,24 +15204,50 @@ Are you ok with potentially waiting a lot?</source>
         <translation>有効な行と完全な大きさ-角度テーブルを選択してください。</translation>
     </message>
     <message>
+        <source>The OPF time series has no results :(</source>
+        <translation>OPFの時系列に結果がありません :(</translation>
+    </message>
+    <message>
+        <source>The selected dynamic plot entry could not be plotted.</source>
+        <translation>選択された動的プロット項目をプロットできませんでした。</translation>
+    </message>
+    <message>
         <source>The selected modes have no finite complex coordinates.</source>
-        <translation>選択されたモードには有限の複素座標がありません。</translation>
+        <translation>選択されたモードに有限の複素座標がありません。</translation>
     </message>
     <message>
         <source>The selected parameter has no numerical value in these dynamic results.</source>
-        <translation>選択されたパラメータは、これらの動的結果に数値を持っていません。</translation>
+        <translation>選択されたパラメータがこれらの動的結果に数値を持っていません。</translation>
     </message>
     <message>
         <source>The selected polar values cannot be plotted.</source>
-        <translation>選択された極座標値はプロットできません。</translation>
+        <translation>選択された極座標値をプロットできません。</translation>
     </message>
     <message>
         <source>The selected results no longer contain a complex coordinate pair.</source>
-        <translation>選択された結果には、もはや複素座標ペアが含まれていません。</translation>
+        <translation>選択された結果に複素座標ペアが含まれていません。</translation>
     </message>
     <message>
         <source>The selected values cannot be plotted.</source>
-        <translation>選択された値はプロットできません。</translation>
+        <translation>選択された値をプロットできません。</translation>
+    </message>
+    <message>
+        <source>There are no RMS dynamics results loaded.</source>
+        <translation>RMSダイナミクス結果が読み込まれていません。</translation>
+    </message>
+    <message>
+        <source>There are no results available to plot.</source>
+        <translation>プロット可能な結果がありません。</translation>
+    </message>
+    <message>
+        <source>There are {columns} columns, the plot might take a lot to render.
+Are you ok with potentially waiting a lot?</source>
+        <translation>{columns} 列あります。レンダリングに時間がかかる場合があります。
+長時間待機してもよろしいですか？</translation>
+    </message>
+    <message>
+        <source>There is no profile displayed, please display one</source>
+        <translation>表示されているプロファイルがありません。プロファイルを表示してください。</translation>
     </message>
     <message>
         <source>This results table has no supported native plot mode.</source>
@@ -9169,23 +15258,8 @@ Are you ok with potentially waiting a lot?</source>
         <translation>単位円</translation>
     </message>
     <message>
-        <source>5% damping ratio</source>
-        <translation>減衰比 5%</translation>
-    </message>
-    <message>
-        <source>Select at least one valid X and Y column.</source>
-        <translation>有効なXおよびY列を少なくとも1つ選択してください。</translation>
-    </message>
-    <message>
         <source>Unstable modes</source>
         <translation>不安定モード</translation>
-    </message>
-</context>
-<context>
-    <name>ResultsModel</name>
-    <message>
-        <source>Plotting error</source>
-        <translation type="vanished">プロットエラー</translation>
     </message>
 </context>
 <context>
@@ -9240,6 +15314,134 @@ Are you ok with potentially waiting a lot?</source>
     <message>
         <source>RMS variables</source>
         <translation>RMS変数</translation>
+    </message>
+</context>
+<context>
+    <name>RmsSettingsWidget</name>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="122"/>
+        <source>RMS</source>
+        <translation>RMS</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="179"/>
+        <source>implicit euler</source>
+        <translation>暗黙的なオイラー</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="184"/>
+        <source>trapezoid</source>
+        <translation>台形</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="189"/>
+        <source>bdf2</source>
+        <translation>bdf2</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="194"/>
+        <source>euler</source>
+        <translation>euler</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="199"/>
+        <source>adaptive bdf1-5</source>
+        <translation>adaptive bdf1-5</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="207"/>
+        <source>Initialization</source>
+        <translation>初期化</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="214"/>
+        <source>Integration</source>
+        <translation>統合</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="222"/>
+        <source>standard</source>
+        <translation>標準</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="227"/>
+        <source>vectorized</source>
+        <translation>ベクトル化された</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="235"/>
+        <location filename="../Settings/rms_settings_ui.ui" line="279"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;シミュレーションの初期時間。&lt;/p&gt;&lt;p&gt;実際には、これは問題のある解決策を遅くするために使用されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="238"/>
+        <location filename="../Settings/rms_settings_ui.ui" line="282"/>
+        <source> s</source>
+        <translation>s</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="260"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;メソッドのエラー許容度&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="263"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="307"/>
+        <source>Simulation time</source>
+        <translation>シミュレーション時間</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="314"/>
+        <source>Tolerance</source>
+        <translation>許容範囲</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="321"/>
+        <source>Time step</source>
+        <translation>時間ステップ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="328"/>
+        <source>Problem</source>
+        <translation>問題</translation>
+    </message>
+</context>
+<context>
+    <name>RmsSmallSignalSettingsWidget</name>
+    <message>
+        <location filename="../Settings/rms_small_signal_settings_ui.ui" line="97"/>
+        <source>RMS Small-Signal</source>
+        <translation>RMS 小信号</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_small_signal_settings_ui.ui" line="166"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;シミュレーションの初期時間。&lt;/p&gt;&lt;p&gt;実際には、これは問題のある解決策を遅くするために使用されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_small_signal_settings_ui.ui" line="169"/>
+        <source>s</source>
+        <translation>s</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_small_signal_settings_ui.ui" line="191"/>
+        <source>Modes</source>
+        <translation>モード</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_small_signal_settings_ui.ui" line="198"/>
+        <source>Assessment time</source>
+        <translation>評価時間</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_small_signal_settings_ui.ui" line="205"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of modes.&lt;br/&gt;If zero, all modes are included and the calculation is done using dense matrices.&lt;br/&gt;If a number of modes greater than zero is given the calculation is sparse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;モードの数。&lt;br/&gt;ゼロの場合、すべてのモードが含まれ、計算は密行列を使用して行われます。&lt;br/&gt;ゼロより大きいモードの数が指定された場合、計算は疎になります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -9436,118 +15638,133 @@ Are you ok with potentially waiting a lot?</source>
     </message>
 </context>
 <context>
+    <name>ScenarioExportDialogue</name>
+    <message>
+        <source>Export the selected stochastic scenario to a standalone .veragrid file.</source>
+        <translation>選択された確率的シナリオをスタンドアロンの .veragrid ファイルにエクスポートします。</translation>
+    </message>
+    <message>
+        <source>VeraGrid (*.veragrid)</source>
+        <translation>VeraGrid (*.veragrid)</translation>
+    </message>
+    <message>
+        <source>VeraGrid Scenario Export</source>
+        <translation>VeraGridシナリオエクスポート</translation>
+    </message>
+</context>
+<context>
     <name>ScenariosMain</name>
     <message>
         <source>Add child scenario</source>
-        <translation>子シナリオの追加</translation>
+        <translation type="vanished">子シナリオの追加</translation>
     </message>
     <message>
         <source>Commit scenario</source>
-        <translation>コミットシナリオ</translation>
+        <translation type="vanished">コミットシナリオ</translation>
     </message>
     <message>
         <source>Merge children into scenario</source>
-        <translation>子をシナリオに結合する</translation>
+        <translation type="vanished">子をシナリオに結合する</translation>
     </message>
     <message>
         <source>Remove scenario</source>
-        <translation>シナリオの削除</translation>
+        <translation type="vanished">シナリオの削除</translation>
     </message>
     <message>
         <source>Rename scenario</source>
-        <translation>シナリオ名の変更</translation>
+        <translation type="vanished">シナリオ名の変更</translation>
     </message>
     <message>
         <source>Set as current scenario</source>
-        <translation>現在のシナリオとして設定</translation>
+        <translation type="vanished">現在のシナリオとして設定</translation>
     </message>
     <message>
         <source>Add Child Scenario</source>
-        <translation>子シナリオを追加</translation>
+        <translation type="vanished">子シナリオを追加</translation>
     </message>
     <message>
         <source>Commit Scenario</source>
-        <translation>シナリオをコミット</translation>
+        <translation type="vanished">シナリオをコミット</translation>
     </message>
     <message>
         <source>Enter scenario name:</source>
-        <translation>シナリオ名を入力:</translation>
+        <translation type="vanished">シナリオ名を入力:</translation>
     </message>
     <message>
         <source>Failed to merge child scenarios</source>
-        <translation>子シナリオのマージに失敗しました</translation>
+        <translation type="vanished">子シナリオのマージに失敗しました</translation>
     </message>
     <message>
         <source>Failed to remove scenario</source>
-        <translation>シナリオの削除に失敗しました</translation>
+        <translation type="vanished">シナリオの削除に失敗しました</translation>
     </message>
     <message>
         <source>Invalid parent scenario selected</source>
-        <translation>無効な親シナリオが選択されました</translation>
+        <translation type="vanished">無効な親シナリオが選択されました</translation>
     </message>
     <message>
         <source>Invalid scenario selected</source>
-        <translation>無効なシナリオが選択されました</translation>
+        <translation type="vanished">無効なシナリオが選択されました</translation>
     </message>
     <message>
         <source>Merge Children</source>
-        <translation>子をマージ</translation>
+        <translation type="vanished">子をマージ</translation>
     </message>
     <message>
         <source>Merge {child_count} child scenario(s) into &apos;{scenario_name}&apos;?
 
 This will remove the direct child scenarios after their changes are applied.</source>
-        <translation>{child_count}個の子シナリオを&apos;{scenario_name}&apos;にマージしますか？
+        <translation type="vanished">{child_count}個の子シナリオを&apos;{scenario_name}&apos;にマージしますか？
 
 これにより、変更が適用された後、直接の子シナリオが削除されます。</translation>
     </message>
     <message>
         <source>Only the current scenario can be committed. Activate it first.</source>
-        <translation>コミットできるのは現在のシナリオのみです。先にアクティブにしてください。</translation>
+        <translation type="vanished">コミットできるのは現在のシナリオのみです。先にアクティブにしてください。</translation>
     </message>
     <message>
         <source>Please select a parent scenario first</source>
-        <translation>先に親シナリオを選択してください</translation>
+        <translation type="vanished">先に親シナリオを選択してください</translation>
     </message>
     <message>
         <source>Please select a scenario to commit</source>
-        <translation>コミットするシナリオを選択してください</translation>
+        <translation type="vanished">コミットするシナリオを選択してください</translation>
     </message>
     <message>
         <source>Please select a scenario to merge into</source>
-        <translation>マージ先のシナリオを選択してください</translation>
+        <translation type="vanished">マージ先のシナリオを選択してください</translation>
     </message>
     <message>
         <source>Please select a scenario to remove</source>
-        <translation>削除するシナリオを選択してください</translation>
+        <translation type="vanished">削除するシナリオを選択してください</translation>
     </message>
     <message>
         <source>Please select a scenario to rename</source>
-        <translation>名前を変更するシナリオを選択してください</translation>
+        <translation type="vanished">名前を変更するシナリオを選択してください</translation>
     </message>
     <message>
         <source>Please select a scenario to set as current</source>
-        <translation>現在のシナリオとして設定するシナリオを選択してください</translation>
+        <translation type="vanished">現在のシナリオとして設定するシナリオを選択してください</translation>
     </message>
     <message>
         <source>Remove Scenario</source>
-        <translation>シナリオを削除</translation>
+        <translation type="vanished">シナリオを削除</translation>
     </message>
     <message>
         <source>Rename Scenario</source>
-        <translation>シナリオの名前変更</translation>
+        <translation type="vanished">シナリオの名前変更</translation>
     </message>
     <message>
         <source>Scenario name cannot be empty</source>
-        <translation>シナリオ名は空にできません</translation>
+        <translation type="vanished">シナリオ名は空にできません</translation>
     </message>
     <message>
         <source>Set Current Scenario</source>
-        <translation>現在のシナリオとして設定</translation>
+        <translation type="vanished">現在のシナリオとして設定</translation>
     </message>
     <message>
         <source>Wait until the running operations finish before changing scenario.</source>
-        <translation>シナリオを変更する前に、実行中の操作が完了するまで待ってください。</translation>
+        <translation type="vanished">シナリオを変更する前に、実行中の操作が完了するまで待ってください。</translation>
     </message>
 </context>
 <context>
@@ -9579,6 +15796,162 @@ This will remove the direct child scenarios after their changes are applied.</so
     <message>
         <source>VSC</source>
         <translation>VSC</translation>
+    </message>
+    <message>
+        <source>2W-Transformer</source>
+        <translation>2W変圧器</translation>
+    </message>
+    <message>
+        <source>Battery</source>
+        <translation>バッテリー</translation>
+    </message>
+    <message>
+        <source>Branches</source>
+        <translation>Branches</translation>
+    </message>
+    <message>
+        <source>Controllable shunt</source>
+        <translation>制御可能なシャント</translation>
+    </message>
+    <message>
+        <source>Current injection</source>
+        <translation>電流注入</translation>
+    </message>
+    <message>
+        <source>DC bus</source>
+        <translation>DCバス</translation>
+    </message>
+    <message>
+        <source>DC line</source>
+        <translation>DC回線</translation>
+    </message>
+    <message>
+        <source>Drag &amp; drop {name} onto a bus</source>
+        <translation>{name}をバスにドラッグ＆ドロップ</translation>
+    </message>
+    <message>
+        <source>Drag &amp; drop {name} onto a bus, then click a second bus</source>
+        <translation>{name}をバスにドラッグ＆ドロップし、次に別のバスをクリックします</translation>
+    </message>
+    <message>
+        <source>Drag &amp; drop {name} onto a fluid node</source>
+        <translation>{name}を流体ノードにドラッグ＆ドロップ</translation>
+    </message>
+    <message>
+        <source>External grid</source>
+        <translation>外部系統</translation>
+    </message>
+    <message>
+        <source>Fluid injections</source>
+        <translation>流体注入</translation>
+    </message>
+    <message>
+        <source>Fluid path</source>
+        <translation>流体経路</translation>
+    </message>
+    <message>
+        <source>Generator</source>
+        <translation>ジェネレータ</translation>
+    </message>
+    <message>
+        <source>HVDC line</source>
+        <translation>HVDC 線路</translation>
+    </message>
+    <message>
+        <source>IPFC</source>
+        <translation>IPFC</translation>
+    </message>
+    <message>
+        <source>Injections</source>
+        <translation>注入</translation>
+    </message>
+    <message>
+        <source>LCC</source>
+        <translation>LCC</translation>
+    </message>
+    <message>
+        <source>LCC (bipolar)</source>
+        <translation>LCC (バイポーラ)</translation>
+    </message>
+    <message>
+        <source>LCC (monopole)</source>
+        <translation>LCC (モノポール)</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>ライン</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>負荷</translation>
+    </message>
+    <message>
+        <source>Nodes</source>
+        <translation>ノード</translation>
+    </message>
+    <message>
+        <source>P2X</source>
+        <translation>P2X</translation>
+    </message>
+    <message>
+        <source>Pump</source>
+        <translation>ポンプ</translation>
+    </message>
+    <message>
+        <source>SSSC</source>
+        <translation>SSSC</translation>
+    </message>
+    <message>
+        <source>STATCOM</source>
+        <translation>STATCOM</translation>
+    </message>
+    <message>
+        <source>SVC</source>
+        <translation>SVC</translation>
+    </message>
+    <message>
+        <source>Search components...</source>
+        <translation>コンポーネントを検索...</translation>
+    </message>
+    <message>
+        <source>Series reactance</source>
+        <translation>直列リアクタンス</translation>
+    </message>
+    <message>
+        <source>Shunt</source>
+        <translation>シャント</translation>
+    </message>
+    <message>
+        <source>Static generator</source>
+        <translation>静的発電機</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>開閉器</translation>
+    </message>
+    <message>
+        <source>Synchronous compensator</source>
+        <translation>同期コンデンサ</translation>
+    </message>
+    <message>
+        <source>TCSC</source>
+        <translation>TCSC</translation>
+    </message>
+    <message>
+        <source>Turbine</source>
+        <translation>タービン</translation>
+    </message>
+    <message>
+        <source>UPFC</source>
+        <translation>UPFC</translation>
+    </message>
+    <message>
+        <source>VSC (bipolar)</source>
+        <translation>VSC (バイポーラ)</translation>
+    </message>
+    <message>
+        <source>VSC (monopole)</source>
+        <translation>VSC (モノポール)</translation>
     </message>
 </context>
 <context>
@@ -9715,6 +16088,301 @@ Did you change the number of devices? If so, re-run the simulation.</source>
     <message>
         <source>There are no finite time-series values to plot.</source>
         <translation>プロットする有限の時間系列値がありません。</translation>
+    </message>
+    <message>
+        <source>All buses will be positioned to a 2D plane projection of their latitude and longitude. This updates the current diagram and the stored bus x, y, so diagrams created afterwards use the new positions. Are you sure of this?</source>
+        <translation>すべてのバスが緯度と経度の2D平面投影に配置されます。これにより、現在の図と保存されているバスのx, yが更新され、以降に作成される図は新しい位置を使用します。よろしいですか？</translation>
+    </message>
+    <message>
+        <source>Branches drawing style</source>
+        <translation type="vanished">枝の描画スタイル</translation>
+    </message>
+    <message>
+        <source>Choose some elements from the schematic</source>
+        <translation>回路図から要素を選択してください</translation>
+    </message>
+    <message>
+        <source>Fix buses locations</source>
+        <translation>バス位置を固定</translation>
+    </message>
+    <message>
+        <source>Rotate diagram</source>
+        <translation>図を回転</translation>
+    </message>
+    <message>
+        <source>Rotation angle (degrees)</source>
+        <translation>回転角度（度）</translation>
+    </message>
+    <message>
+        <source>The circuit is not valid for simulation.</source>
+        <translation>回路はシミュレーションに適していません。</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="216"/>
+        <source>Automatic grid layout</source>
+        <translation>自動グリッドレイアウト</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="333"/>
+        <source>Clear highlights</source>
+        <translation>ハイライトをクリア</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="306"/>
+        <source>Color buses by...</source>
+        <translation>母線（バス）を...で色付け</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="315"/>
+        <source>Color lines by...</source>
+        <translation>線路（ライン）を...で色付け</translation>
+    </message>
+    <message>
+        <source>Correct buses location</source>
+        <translation>母線の位置を修正</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="297"/>
+        <source>Disable all results tags</source>
+        <translation>すべての結果タグを無効化</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="288"/>
+        <source>Enable all results tags</source>
+        <translation>すべての結果タグを有効化</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="198"/>
+        <source>Expand</source>
+        <translation>展開</translation>
+    </message>
+    <message>
+        <source>New schematic from selection</source>
+        <translation>選択したものからの新しい回路図</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="243"/>
+        <source>Repair diagram</source>
+        <translation>図の修復</translation>
+    </message>
+    <message>
+        <source>Reticular</source>
+        <translation type="vanished">網状</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="225"/>
+        <source>Rotate</source>
+        <translation>回転</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="129"/>
+        <source>Schematic settings</source>
+        <translation>回路図の設定</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="324"/>
+        <source>Select buses by...</source>
+        <translation>母線を...で選択</translation>
+    </message>
+    <message>
+        <source>Set schematic (x,y) from (lat,lon)</source>
+        <translation type="vanished">(lat,lon)からスキーム図 (x,y) を設定</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="207"/>
+        <source>Shrink</source>
+        <translation>縮小</translation>
+    </message>
+    <message>
+        <source>Straight</source>
+        <translation type="vanished">真っ直ぐ</translation>
+    </message>
+    <message>
+        <source>A bus can only belong to one diagram group.</source>
+        <translation>バスは一つの図表グループにのみ属することができます。</translation>
+    </message>
+    <message>
+        <source>At least two ungrouped buses are needed.</source>
+        <translation>グループ化されていないバスが少なくとも2つ必要です。</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="252"/>
+        <source>Automatically group buses</source>
+        <translation>バスを自動的にグループ化</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="186"/>
+        <source>Center view</source>
+        <translation>中央ビュー</translation>
+    </message>
+    <message>
+        <source>Consolidate coordinates</source>
+        <translation>座標を統合する</translation>
+    </message>
+    <message>
+        <source>Could not create the group because its members are already grouped.</source>
+        <translation>メンバーがすでにグループ化されているため、グループを作成できませんでした。</translation>
+    </message>
+    <message>
+        <source>Delete selected</source>
+        <translation>選択したものを削除</translation>
+    </message>
+    <message>
+        <source>Group buses</source>
+        <translation>バスをグループ化</translation>
+    </message>
+    <message>
+        <source>Group name:</source>
+        <translation>グループ名:</translation>
+    </message>
+    <message>
+        <source>Group selected buses</source>
+        <translation>選択したバスをグループ化</translation>
+    </message>
+    <message>
+        <source>Group {number}</source>
+        <translation>{number}をグループ化</translation>
+    </message>
+    <message>
+        <source>No ungrouped buses are close enough to form a group.</source>
+        <translation>グループを形成するのに十分近くに位置する未グループ化のバスがありません。</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="351"/>
+        <source>Record video</source>
+        <translation>ビデオを録画する</translation>
+    </message>
+    <message>
+        <source>Select at least two buses or groups to create a group.</source>
+        <translation>グループを作成するには、バスまたはグループを少なくとも2つ選択してください。</translation>
+    </message>
+    <message>
+        <source>Select buses belonging to one expanded group.</source>
+        <translation>1つの展開されたグループに属するバスを選択してください。</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="342"/>
+        <source>Take picture</source>
+        <translation>写真を撮る</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="261"/>
+        <source>Ungroup all groups</source>
+        <translation>すべてのグループを解除</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="31"/>
+        <source>Library</source>
+        <translation>図書館</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="65"/>
+        <source>Properties</source>
+        <translation>プロパティ</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="162"/>
+        <source>Zoom in</source>
+        <translation>ズームイン</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="174"/>
+        <source>Zoom out</source>
+        <translation>ズームアウト</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="433"/>
+        <source>Color palette</source>
+        <translation>カラーパレット</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="440"/>
+        <source>Available results</source>
+        <translation>利用可能な結果</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="447"/>
+        <source>Color the grid with the selected study</source>
+        <translation>選択したスタディでグリッドに色を付けます</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="468"/>
+        <source>Snapshot</source>
+        <translation>スナップショット</translation>
+    </message>
+    <message>
+        <source>Cannot convert line</source>
+        <translation>Cannot convert line</translation>
+    </message>
+    <message>
+        <source>Element in use</source>
+        <translation>使用中の要素</translation>
+    </message>
+    <message>
+        <source>The line is no longer in the circuit.</source>
+        <translation>The line is no longer in the circuit.</translation>
+    </message>
+    <message>
+        <source>The line is still referenced by: {names}</source>
+        <translation>The line is still referenced by: {names}</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="189"/>
+        <source>Center view (Ctrl+E)</source>
+        <translation>ビューを中央に移動 (Ctrl+E)</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="141"/>
+        <source>Orthogonal grid and snapping</source>
+        <translation>直交グリッドとスナップ</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="270"/>
+        <source>Reticular branches</source>
+        <translation>網状枝</translation>
+    </message>
+    <message>
+        <source>Schematic actions</source>
+        <translation type="vanished">回路図アクション</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="234"/>
+        <source>Set schematic coordinates from geography</source>
+        <translation>地理情報から回路図座標を設定</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="279"/>
+        <source>Straight branches</source>
+        <translation>直線枝</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="153"/>
+        <source>Use object colors</source>
+        <translation>オブジェクトの色を使用</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="165"/>
+        <source>Zoom in (Ctrl++)</source>
+        <translation>ズームイン (Ctrl++)</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="177"/>
+        <source>Zoom out (Ctrl+-)</source>
+        <translation>Zoom out (Ctrl+-)</translation>
+    </message>
+    <message>
+        <source>Cannot convert converter</source>
+        <translation>コンバータを変換できません</translation>
+    </message>
+    <message>
+        <source>Converter results length differs from the number of converters. 
+Did you change the number of devices? If so, re-run the simulation.</source>
+        <translation>コンバータの結果の長さがコンバータの数と異なります。
+デバイスの数を変更しましたか？変更した場合は、シミュレーションを再実行してください。</translation>
+    </message>
+    <message>
+        <source>The converter is no longer in the circuit or is referenced by other objects.</source>
+        <translation>コンバータが回路に存在しないか、他のオブジェクトから参照されています。</translation>
     </message>
 </context>
 <context>
@@ -9992,39 +16660,321 @@ Monte Carlo power flow results:</source>
     </message>
     <message>
         <source>Open script</source>
-        <translation>スクリプトを開く</translation>
+        <translation type="vanished">スクリプトを開く</translation>
     </message>
     <message>
         <source>Are you sure you want to clear source code?</source>
-        <translation>ソースコードをクリアしてもよろしいですか?</translation>
+        <translation type="vanished">ソースコードをクリアしてもよろしいですか?</translation>
     </message>
     <message>
         <source>Clear source code</source>
-        <translation>明確なソースコード</translation>
+        <translation type="vanished">明確なソースコード</translation>
     </message>
     <message>
         <source>Please enter a name for the script</source>
-        <translation>スクリプトの名前を入力してください</translation>
+        <translation type="vanished">スクリプトの名前を入力してください</translation>
     </message>
     <message>
         <source>Save script</source>
-        <translation>スクリプトの保存</translation>
+        <translation type="vanished">スクリプトの保存</translation>
     </message>
     <message>
         <source>Do you want to delete {path}?</source>
-        <translation>{path} を削除しますか?</translation>
+        <translation type="vanished">{path} を削除しますか?</translation>
     </message>
     <message>
         <source>Delete source code file</source>
-        <translation>ソースコードファイルを削除する</translation>
+        <translation type="vanished">ソースコードファイルを削除する</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation type="vanished">消去</translation>
+    </message>
+    <message>
+        <source>{path} does not exist :/</source>
+        <translation type="vanished">{path} は存在しません :/</translation>
+    </message>
+</context>
+<context>
+    <name>ScriptingWindow</name>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="6"/>
+        <source>Scripting</source>
+        <translation>スクリプト作成</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="90"/>
+        <source>New script, will delete the existing code.</source>
+        <translation>新しいスクリプトは既存のコードを削除します。</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="107"/>
+        <source>Save the current source code</source>
+        <translation>現在のソースコードを保存します</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="131"/>
+        <source>Name of the source code file</source>
+        <translation>ソースコードファイルの名前</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="145"/>
+        <source>Run the source code in the console</source>
+        <translation>コンソールでソースコードを実行する</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="214"/>
+        <source>Python console</source>
+        <translation>Python コンソール</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="274"/>
+        <source>Reset console</source>
+        <translation>コンソールをリセットする</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="304"/>
+        <source>Clear the console</source>
+        <translation>コンソールをクリアする</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="335"/>
+        <source>Source code</source>
+        <translation>ソースコード</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to clear source code?</source>
+        <translation>ソースコードをクリアしてもよろしいですか？</translation>
+    </message>
+    <message>
+        <source>Clear source code</source>
+        <translation>ソースコードをクリア</translation>
     </message>
     <message>
         <source>Delete</source>
         <translation>消去</translation>
     </message>
     <message>
+        <source>Delete source code file</source>
+        <translation>ソースコードファイルを削除</translation>
+    </message>
+    <message>
+        <source>Do you want to delete {path}?</source>
+        <translation>Do you want to delete {path}?</translation>
+    </message>
+    <message>
+        <source>Open script</source>
+        <translation>スクリプトを開く</translation>
+    </message>
+    <message>
+        <source>Please enter a name for the script</source>
+        <translation>スクリプト名を入力してください</translation>
+    </message>
+    <message>
+        <source>Save script</source>
+        <translation>スクリプトを保存</translation>
+    </message>
+    <message>
         <source>{path} does not exist :/</source>
-        <translation>{path} は存在しません :/</translation>
+        <translation>{path}は存在しません :/</translation>
+    </message>
+</context>
+<context>
+    <name>SddpSettingsWidget</name>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="97"/>
+        <source>SDDP</source>
+        <translation>SDDP</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="181"/>
+        <source>Convergence tol.</source>
+        <translation>Convergence tol.</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="194"/>
+        <source>Relative convergence tolerance on lower bound stabilization</source>
+        <translation>Relative convergence tolerance on lower bound stabilization</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="197"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="219"/>
+        <source>Stage length (0=Auto)</source>
+        <translation>Stage length (0=Auto)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="245"/>
+        <source>Maximum number of forward-backward SDDP iterations</source>
+        <translation>Maximum number of forward-backward SDDP iterations</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="267"/>
+        <source>Time grouping</source>
+        <translation>時間のグループ化</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="280"/>
+        <source>Select how the generation dispatch should behave inside each SDDP stage</source>
+        <translation>Select how the generation dispatch should behave inside each SDDP stage</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="293"/>
+        <source>Fixed number of time steps per stage (0 uses Time grouping above)</source>
+        <translation>Fixed number of time steps per stage (0 uses Time grouping above)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="296"/>
+        <source> steps</source>
+        <translation> steps</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="318"/>
+        <source>Max iterations</source>
+        <translation>Max iterations</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="331"/>
+        <source>Discount factor (γ)</source>
+        <translation>Discount factor (γ)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="344"/>
+        <source>Number of Monte Carlo scenario paths sampled per forward pass</source>
+        <translation>Number of Monte Carlo scenario paths sampled per forward pass</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="366"/>
+        <source>Calendar stage grouping (Daily, Weekly, Monthly, Hourly, or NoGrouping)</source>
+        <translation>Calendar stage grouping (Daily, Weekly, Monthly, Hourly, or NoGrouping)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="379"/>
+        <source>Zone grouping</source>
+        <translation>ゾーンのグループ化</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="392"/>
+        <source>Dispatch mode</source>
+        <translation>ディスパッチモード</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="405"/>
+        <source>Forward samples</source>
+        <translation>Forward samples</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="418"/>
+        <source>Network nodal/zonal representation for stage subproblems</source>
+        <translation>Network nodal/zonal representation for stage subproblems</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="431"/>
+        <source>Inject learned SDDP Benders cuts into the terminal step of OPF Time Series runs</source>
+        <translation>Inject learned SDDP Benders cuts into the terminal step of OPF Time Series runs</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="434"/>
+        <source>Use SDDP cuts in OPF TS</source>
+        <translation>Use SDDP cuts in OPF TS</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="447"/>
+        <source>Per-stage discount factor γ in (0, 1]</source>
+        <translation>Per-stage discount factor γ in (0, 1]</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="475"/>
+        <source>Random seed</source>
+        <translation>Random seed</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="488"/>
+        <source>Random number generator seed for reproducible Monte Carlo sampling</source>
+        <translation>Random number generator seed for reproducible Monte Carlo sampling</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="564"/>
+        <source>Risk aversion (λ)</source>
+        <translation>Risk aversion (λ)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="577"/>
+        <source>Weight λ in [0, 1] blending Risk-Neutral expectation (0) and CVaR_α (1)</source>
+        <translation>Weight λ in [0, 1] blending Risk-Neutral expectation (0) and CVaR_α (1)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="605"/>
+        <source>CVaR quantile (α)</source>
+        <translation>CVaR quantile (α)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="618"/>
+        <source>Tail probability quantile α in (0, 1] for Conditional Value-at-Risk</source>
+        <translation>Tail probability quantile α in (0, 1] for Conditional Value-at-Risk</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="646"/>
+        <source>Terminal water value</source>
+        <translation>Terminal water value</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="659"/>
+        <source>Marginal terminal water value slope appended after the final stage</source>
+        <translation>Marginal terminal water value slope appended after the final stage</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="662"/>
+        <source> LP/m3</source>
+        <translation> LP/m3</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="690"/>
+        <source>Terminal battery value</source>
+        <translation>終端バッテリー値</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="703"/>
+        <source>Marginal terminal battery energy value slope appended after the final stage</source>
+        <translation>最終ステージの後に付加される限界終端バッテリーエネルギー値の勾配</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="706"/>
+        <source> curr/MWh</source>
+        <translation>curr/MWh</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="734"/>
+        <source>Max cuts/stage (0=All)</source>
+        <translation>ステージあたりの最大カット数 (0=すべて)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="747"/>
+        <source>Maximum number of Benders cuts retained per stage after pruning (0 keeps all non-dominated cuts)</source>
+        <translation>プルーニング後のステージあたりの保持するBendersカットの最大数 (0=非支配カットをすべて保持)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="769"/>
+        <source>Wrap Stage-0 storage subgradients around to the final stage to prevent end-of-horizon storage depletion</source>
+        <translation>ホライゾン末期のストレージ枯渇を防ぐため、ステージ-0のストレージサブ勾配を最終ステージに巻き戻す</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="772"/>
+        <source>Cyclic horizon</source>
+        <translation>周期的なホライゾン</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="785"/>
+        <source>Periodically prune dominated Benders cuts across visited trial states</source>
+        <translation>訪問された試行状態全体にわたって、支配的なBendersカットを定期的にプルーニングする</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="788"/>
+        <source>Prune dominated cuts</source>
+        <translation>支配的なカットをプルーニングする</translation>
     </message>
 </context>
 <context>
@@ -10294,6 +17244,219 @@ Monte Carlo power flow results:</source>
     <message>
         <source>Could not connect to the server: {error}</source>
         <translation>サーバーに接続できませんでした: {error}</translation>
+    </message>
+</context>
+<context>
+    <name>ServerWindow</name>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="14"/>
+        <source>Server</source>
+        <translation>サーバ</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="25"/>
+        <source>Server jobs currently on cue</source>
+        <translation>現在キューにあるサーバー ジョブ</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="53"/>
+        <source>Url</source>
+        <translation>URL</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="60"/>
+        <source>Type here the VeraGrid server URL (ask your IT team)</source>
+        <translation>ここに VeraGrid サーバー URL を入力します (IT チームに問い合わせてください)。</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="67"/>
+        <source>Port</source>
+        <translation>ポート</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="74"/>
+        <source>Type here the VeraGrid server Port (ask your IT team)</source>
+        <translation>ここに VeraGrid サーバー ポートを入力します (IT チームに問い合わせてください)。</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="87"/>
+        <source>Password</source>
+        <translation>パスワード</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="94"/>
+        <source>Type here the VeraGrid server password (ask your IT team)</source>
+        <translation>ここに VeraGrid サーバーのパスワードを入力します (IT チームに問い合わせてください)。</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="104"/>
+        <source>Secure</source>
+        <translation>安全な</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="124"/>
+        <source>...</source>
+        <translation>...</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsWindow</name>
+    <message>
+        <location filename="../Settings/settings_window_ui.ui" line="14"/>
+        <source>Settings</source>
+        <translation>設定</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>言語</translation>
+    </message>
+    <message>
+        <source>The &quot;from&quot; aggregation has no buses!</source>
+        <translation>「from」集計にバスがありません！</translation>
+    </message>
+    <message>
+        <source>The area &quot;from&quot; has no buses!</source>
+        <translation>エリア「from」にバスがありません！</translation>
+    </message>
+    <message>
+        <source>The area &quot;to&quot; has no buses!</source>
+        <translation>エリア「to」にバスがありません！</translation>
+    </message>
+    <message>
+        <source>There are no compatible areas</source>
+        <translation>互換性のあるエリアがありません</translation>
+    </message>
+    <message>
+        <source>There are no inter-area Branches!</source>
+        <translation>間エリアのブランチがありません！</translation>
+    </message>
+    <message>
+        <source>Cascading</source>
+        <translation>カスケード</translation>
+    </message>
+    <message>
+        <source>Clustering</source>
+        <translation>クラスタリング</translation>
+    </message>
+    <message>
+        <source>Contingencies</source>
+        <translation>不測の事態</translation>
+    </message>
+    <message>
+        <source>Dynamics</source>
+        <translation>ダイナミクス</translation>
+    </message>
+    <message>
+        <source>EMT Small-Signal</source>
+        <translation>EMT 小信号</translation>
+    </message>
+    <message>
+        <source>Harmonics</source>
+        <translation>高調波</translation>
+    </message>
+    <message>
+        <source>Investments</source>
+        <translation>投資</translation>
+    </message>
+    <message>
+        <source>Optimal Power Flow</source>
+        <translation>最適なパワーフロー</translation>
+    </message>
+    <message>
+        <source>Power Flow</source>
+        <translation>パワーフロー</translation>
+    </message>
+    <message>
+        <source>RMS Small-Signal</source>
+        <translation>RMS 小信号</translation>
+    </message>
+    <message>
+        <source>Reliability</source>
+        <translation>信頼性</translation>
+    </message>
+    <message>
+        <source>Area / Zone Transfer</source>
+        <translation>エリア/ゾーン送電</translation>
+    </message>
+    <message>
+        <source>Branch Rating</source>
+        <translation>枝定格</translation>
+    </message>
+    <message>
+        <source>Continuation PF</source>
+        <translation>継続PF</translation>
+    </message>
+    <message>
+        <source>EMT Dynamics</source>
+        <translation>EMTダイナミクス</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>一般</translation>
+    </message>
+    <message>
+        <source>Grid Reduction</source>
+        <translation>グリッド削減</translation>
+    </message>
+    <message>
+        <source>Linear</source>
+        <translation>線形</translation>
+    </message>
+    <message>
+        <source>Linear / PTDF</source>
+        <translation>線形 / PTDF</translation>
+    </message>
+    <message>
+        <source>Net Transfer Capacity</source>
+        <translation>純送電容量</translation>
+    </message>
+    <message>
+        <source>Nodal Hosting Capacity</source>
+        <translation>ノードホスティング容量</translation>
+    </message>
+    <message>
+        <source>Node Grouping</source>
+        <translation>ノードグループ化</translation>
+    </message>
+    <message>
+        <source>Nonlinear</source>
+        <translation>非線形</translation>
+    </message>
+    <message>
+        <source>Optimization</source>
+        <translation>最適化</translation>
+    </message>
+    <message>
+        <source>RMS Dynamics</source>
+        <translation>RMSダイナミクス</translation>
+    </message>
+    <message>
+        <source>SDDP</source>
+        <translation>SDDP</translation>
+    </message>
+    <message>
+        <source>State Estimation</source>
+        <translation>状態推定</translation>
+    </message>
+    <message>
+        <source>Stochastic PF</source>
+        <translation>確率的PF</translation>
+    </message>
+    <message>
+        <source>Topology</source>
+        <translation>トポロジー</translation>
+    </message>
+    <message>
+        <source>AI connection</source>
+        <translation>AI接続</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>接続済み</translation>
+    </message>
+    <message>
+        <source>Disconnected</source>
+        <translation>切断済み</translation>
     </message>
 </context>
 <context>
@@ -11213,6 +18376,146 @@ ML設定でクラスター数を変更してください。</translation>
         <source>There are no OPF or NTC results, therefore this operation will not use optimization information.</source>
         <translation>OPFまたはNTCの結果がないため、この操作では最適化情報を使用しません。</translation>
     </message>
+    <message>
+        <source>Another SDDP simulation is running already...</source>
+        <translation>別のSDDPシミュレーションがすでに実行中です...</translation>
+    </message>
+    <message>
+        <source>Compiling SDDP stages...</source>
+        <translation>SDDPステージをコンパイル中...</translation>
+    </message>
+    <message>
+        <source>Export SDDP Benders Cuts</source>
+        <translation>SDDPベンダーカットのエクスポート</translation>
+    </message>
+    <message>
+        <source>Exported SDDP Benders cuts to JSON</source>
+        <translation>SDDPベンダーカットをJSONにエクスポートしました</translation>
+    </message>
+    <message>
+        <source>Import SDDP Benders Cuts</source>
+        <translation>SDDPベンダーカットのインポート</translation>
+    </message>
+    <message>
+        <source>Imported SDDP Benders cuts from JSON</source>
+        <translation>JSONからSDDPベンダーカットをインポートしました</translation>
+    </message>
+    <message>
+        <source>JSON Files (*.json)</source>
+        <translation>JSONファイル (*.json)</translation>
+    </message>
+    <message>
+        <source>No SDDP Benders cuts available to export</source>
+        <translation>エクスポート可能なSDDPベンダーカットがありません</translation>
+    </message>
+    <message>
+        <source>Running SDDP with only one time step in range</source>
+        <translation>範囲内に時間ステップが1つのみのSDDPを実行中</translation>
+    </message>
+    <message>
+        <source>SDDP completed :)</source>
+        <translation>SDDPが完了しました :)</translation>
+    </message>
+    <message>
+        <source>SDDP converged :)</source>
+        <translation>SDDPが収束しました :)</translation>
+    </message>
+    <message>
+        <source>SDDP failed to start</source>
+        <translation>SDDPの開始に失敗しました</translation>
+    </message>
+    <message>
+        <source>SDDP logs</source>
+        <translation>SDDPログ</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no SDDP results.</source>
+        <translation>何らかの問題が発生しました。SDDPの結果がありません。</translation>
+    </message>
+    <message>
+        <source>The grid has no fluid nodes to generate inflow scenarios</source>
+        <translation>グリッドに流入シナリオを生成するための流体ノードがありません</translation>
+    </message>
+    <message>
+        <source>The grid has no time series to fit PAR(p) scenarios</source>
+        <translation>グリッドにPAR(p)シナリオを適合させるための時系列データがありません</translation>
+    </message>
+    <message>
+        <source>A protection coordination study is already running.</source>
+        <translation>A protection coordination study is already running.</translation>
+    </message>
+    <message>
+        <source>A protection sequence is already running.</source>
+        <translation>A protection sequence is already running.</translation>
+    </message>
+    <message>
+        <source>Add at least one active protection coordination pair in the database.</source>
+        <translation>Add at least one active protection coordination pair in the database.</translation>
+    </message>
+    <message>
+        <source>Add at least one active protection sequence case in the database.</source>
+        <translation>Add at least one active protection sequence case in the database.</translation>
+    </message>
+    <message>
+        <source>Add at least one short-circuit event in the database.</source>
+        <translation>Add at least one short-circuit event in the database.</translation>
+    </message>
+    <message>
+        <source>All cases</source>
+        <translation>All cases</translation>
+    </message>
+    <message>
+        <source>Protection coordination</source>
+        <translation>保護協調</translation>
+    </message>
+    <message>
+        <source>Protection coordination failed. Check the simulation log.</source>
+        <translation>Protection coordination failed. Check the simulation log.</translation>
+    </message>
+    <message>
+        <source>Protection operation sequence</source>
+        <translation>Protection operation sequence</translation>
+    </message>
+    <message>
+        <source>Protection sequence cases</source>
+        <translation>Protection sequence cases</translation>
+    </message>
+    <message>
+        <source>Protection sequence failed. Check the simulation log.</source>
+        <translation>Protection sequence failed. Check the simulation log.</translation>
+    </message>
+    <message>
+        <source>Protection sequence failed: </source>
+        <translation>Protection sequence failed: </translation>
+    </message>
+    <message>
+        <source>Some coordination cases could not be evaluated. Check the case report and simulation log.</source>
+        <translation>Some coordination cases could not be evaluated. Check the case report and simulation log.</translation>
+    </message>
+    <message>
+        <source>Some protection sequence cases failed. Check the case report and simulation log.</source>
+        <translation>Some protection sequence cases failed. Check the case report and simulation log.</translation>
+    </message>
+    <message>
+        <source>Another harmonics study is running.</source>
+        <translation>別の高調波解析が実行中です。</translation>
+    </message>
+    <message>
+        <source>Harmonics 3ph failed</source>
+        <translation>3相高調波解析が失敗しました</translation>
+    </message>
+    <message>
+        <source>No harmonic results are available.</source>
+        <translation>高調波の結果が利用できません。</translation>
+    </message>
+    <message>
+        <source>Select at least one harmonic order.</source>
+        <translation>少なくとも1つの高調波次数を選択してください。</translation>
+    </message>
+    <message>
+        <source>The spectrum on a slack generator was ignored.</source>
+        <translation>スラックジェネレータのスペクトルが無視されました。</translation>
+    </message>
 </context>
 <context>
     <name>SolarPvWizard</name>
@@ -11227,6 +18530,273 @@ ML設定でクラスター数を変更してください。</translation>
     <message>
         <source>Power (MW)</source>
         <translation>電力 (MW)</translation>
+    </message>
+</context>
+<context>
+    <name>SpecialConfigTabs</name>
+    <message>
+        <source>Core saturation</source>
+        <translation>コア飽和</translation>
+    </message>
+    <message>
+        <source>JMarti line configuration</source>
+        <translation>JMartiライン設定</translation>
+    </message>
+    <message>
+        <source>Special configuration</source>
+        <translation>特別な設定</translation>
+    </message>
+    <message>
+        <source>Table configuration</source>
+        <translation>テーブル設定</translation>
+    </message>
+    <message>
+        <source>V-I curve</source>
+        <translation>V-Iカーブ</translation>
+    </message>
+    <message>
+        <source>Waveform configuration</source>
+        <translation>波形設定</translation>
+    </message>
+</context>
+<context>
+    <name>SqliteExportDialogue</name>
+    <message>
+        <source>Export the active circuit to a VeraGrid SQLite database (.sqlite).</source>
+        <translation>アクティブな回路をVeraGrid SQLiteデータベース (.sqlite) にエクスポートします。</translation>
+    </message>
+    <message>
+        <source>SQLite Export</source>
+        <translation>SQLite エクスポート</translation>
+    </message>
+    <message>
+        <source>Sqlite (*.sqlite)</source>
+        <translation>Sqlite (*.sqlite)</translation>
+    </message>
+</context>
+<context>
+    <name>SqliteImportDialogue</name>
+    <message>
+        <source>Import a VeraGrid SQLite database (.sqlite) into VeraGrid.</source>
+        <translation>VeraGrid SQLiteデータベース (.sqlite) をVeraGridにインポートします。</translation>
+    </message>
+    <message>
+        <source>SQLite Import</source>
+        <translation>SQLite インポート</translation>
+    </message>
+    <message>
+        <source>Select a VeraGrid SQLite file first.</source>
+        <translation>まずVeraGrid SQLiteファイルを選択してください。</translation>
+    </message>
+    <message>
+        <source>Sqlite (*.sqlite)</source>
+        <translation>Sqlite (*.sqlite)</translation>
+    </message>
+</context>
+<context>
+    <name>SsscDeviceEditor</name>
+    <message>
+        <source>SSSC editor</source>
+        <translation>SSSCエディタ</translation>
+    </message>
+</context>
+<context>
+    <name>SsscEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="8"/>
+        <source>SSSC Control</source>
+        <translation>SSSC制御</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="12"/>
+        <source>SSSC Parameters &amp; Limits</source>
+        <translation>SSSCパラメータと制限</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="14"/>
+        <source>Pfset (MW)</source>
+        <translation>Pfset (MW)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="16"/>
+        <source>Vcr_max (p.u.)</source>
+        <translation>Vcr_max (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="18"/>
+        <source>R (p.u.)</source>
+        <translation>R (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="20"/>
+        <source>X (p.u.)</source>
+        <translation>X (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="29"/>
+        <source>Apply</source>
+        <translation>適用</translation>
+    </message>
+</context>
+<context>
+    <name>StatcomDeviceEditor</name>
+    <message>
+        <source>STATCOM editor</source>
+        <translation>STATCOMエディタ</translation>
+    </message>
+</context>
+<context>
+    <name>StatcomEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="8"/>
+        <source>STATCOM Control</source>
+        <translation>STATCOM制御</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="12"/>
+        <source>STATCOM Control &amp; Ratings</source>
+        <translation>STATCOM制御と定格</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="14"/>
+        <source>Voltage control</source>
+        <translation>電圧制御</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="15"/>
+        <source>Regulate Vset</source>
+        <translation>Vsetを調整</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="16"/>
+        <source>Vset (p.u.)</source>
+        <translation>Vset (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="18"/>
+        <source>Qset (MVAr)</source>
+        <translation>Qset (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="20"/>
+        <source>Qmin (MVAr)</source>
+        <translation>Qmin (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="22"/>
+        <source>Qmax (MVAr)</source>
+        <translation>Qmax (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="24"/>
+        <source>Snom (MVA)</source>
+        <translation>Snom (MVA)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="33"/>
+        <source>Apply</source>
+        <translation>適用</translation>
+    </message>
+</context>
+<context>
+    <name>StateEstimationSettingsWidget</name>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="21"/>
+        <source>Max. Iterations</source>
+        <translation>最大。反復</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="31"/>
+        <source>Observability analysis</source>
+        <translation>可観測性分析</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="101"/>
+        <source>Fixed slack</source>
+        <translation>固定スラック</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="108"/>
+        <source>Solver</source>
+        <translation>ソルバー</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="203"/>
+        <source>State estimation</source>
+        <translation>状態推定</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="216"/>
+        <source>Tolerance</source>
+        <translation>許容範囲</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="236"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;メソッドのエラー許容度&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="239"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="255"/>
+        <source>Prefer correct</source>
+        <translation>正しいほうがいい</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="262"/>
+        <source>Add pseudo measurements</source>
+        <translation>疑似測定の追加</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="269"/>
+        <source>Measurements profiling</source>
+        <translation>測定プロファイリング</translation>
+    </message>
+</context>
+<context>
+    <name>StochasticSettingsWidget</name>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="34"/>
+        <source>Maximum number of samples</source>
+        <translation>最大サンプル数</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="149"/>
+        <source>Stochastic power flow</source>
+        <translation>確率的パワーフロー</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="159"/>
+        <source>Voltage variance</source>
+        <translation>電圧変動</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="166"/>
+        <source>Samples</source>
+        <translation>サンプル</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="173"/>
+        <source>Stochastic power flow method</source>
+        <translation>確率的パワーフロー法</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="180"/>
+        <source>Monte Carlo variance until stop</source>
+        <translation>停止までのモンテカルロ分散</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="183"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="199"/>
+        <source>Method</source>
+        <translation>方法</translation>
     </message>
 </context>
 <context>
@@ -11281,6 +18851,73 @@ ML設定でクラスター数を変更してください。</translation>
     <message>
         <source>Voltage (kV)</source>
         <translation>電圧 (kV)</translation>
+    </message>
+    <message>
+        <source>Missing nominal voltage</source>
+        <translation>定格電圧がありません</translation>
+    </message>
+    <message>
+        <source>Nominal voltage for bus {0}:</source>
+        <translation>バス {0}の定格電圧:</translation>
+    </message>
+    <message>
+        <source>Nominal voltage for voltage level {0} at {1} (also updates its buses):</source>
+        <translation>{1}における電圧レベル {0} の定格電圧（バスも更新されます）：</translation>
+    </message>
+</context>
+<context>
+    <name>SvcDeviceEditor</name>
+    <message>
+        <source>SVC editor</source>
+        <translation>SVCエディタ</translation>
+    </message>
+</context>
+<context>
+    <name>SvcEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="8"/>
+        <source>SVC Control</source>
+        <translation>SVC制御</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="12"/>
+        <source>SVC Control &amp; Susceptance Limits</source>
+        <translation>SVC制御とサセプタンス制限</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="14"/>
+        <source>Voltage control</source>
+        <translation>電圧制御</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="15"/>
+        <source>Regulate Vset</source>
+        <translation>Vsetを調整</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="16"/>
+        <source>Vset (p.u.)</source>
+        <translation>Vset (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="18"/>
+        <source>Bset (MVAr @ 1 p.u.)</source>
+        <translation>Bset (MVAr @ 1 p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="20"/>
+        <source>Bmin (MVAr @ 1 p.u.)</source>
+        <translation>Bmin (MVAr @ 1 p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="22"/>
+        <source>Bmax (MVAr @ 1 p.u.)</source>
+        <translation>Bmax (MVAr @ 1 p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="31"/>
+        <source>Apply</source>
+        <translation>適用</translation>
     </message>
 </context>
 <context>
@@ -11343,10 +18980,305 @@ ML設定でクラスター数を変更してください。</translation>
     </message>
 </context>
 <context>
+    <name>SymbolicBlockTemplateEditor</name>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="14"/>
+        <source>Symbolic Block Template Editor</source>
+        <translation>シンボリックブロックテンプレートエディタ</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="26"/>
+        <source>Import source</source>
+        <translation>ソースのインポート</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="32"/>
+        <source>File</source>
+        <translation>ファイル</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="46"/>
+        <source>Browse...</source>
+        <translation>ブラウズ...</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="53"/>
+        <source>Source type</source>
+        <translation>ソースタイプ</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="60"/>
+        <source>No file selected</source>
+        <translation>ファイルが選択されていません</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="83"/>
+        <source>Domain</source>
+        <translation>ドメイン</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="88"/>
+        <source>Name</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="93"/>
+        <source>Device type</source>
+        <translation>デバイスの種類</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="98"/>
+        <source>Comment</source>
+        <translation>コメント</translation>
+    </message>
+</context>
+<context>
+    <name>SymbolicBlockTemplateEditorDialog</name>
+    <message>
+        <source>EMT</source>
+        <translation>EMT</translation>
+    </message>
+    <message>
+        <source>Every symbolic template requires a name.</source>
+        <translation>すべてのシンボリックテンプレートには名前が必要です。</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>輸入</translation>
+    </message>
+    <message>
+        <source>Import symbolic block templates</source>
+        <translation>シンボリックブロックテンプレートのインポート</translation>
+    </message>
+    <message>
+        <source>No file selected</source>
+        <translation>ファイルが選択されていません</translation>
+    </message>
+    <message>
+        <source>No symbolic templates were imported.</source>
+        <translation>シンボリックテンプレートはインポートされませんでした。</translation>
+    </message>
+    <message>
+        <source>Non-device</source>
+        <translation>非デバイス</translation>
+    </message>
+    <message>
+        <source>Non-device templates remain available from the dynamic library. A device type also makes the template available to compatible device template selectors.</source>
+        <translation>非デバイステンプレートはダイナミックライブラリから引き続き利用可能です。デバイスタイプを指定すると、互換性のあるデバイステンプレートセレクタからもテンプレートが利用可能になります。</translation>
+    </message>
+    <message>
+        <source>RMS</source>
+        <translation>RMS</translation>
+    </message>
+    <message>
+        <source>Select a .vgblock or .veragrid file.</source>
+        <translation>.vgblock または .veragrid ファイルを選択してください。</translation>
+    </message>
+    <message>
+        <source>Select a symbolic source before importing.</source>
+        <translation>インポートする前にシンボリックソースを選択してください。</translation>
+    </message>
+    <message>
+        <source>Select a valid domain and device type for every template.</source>
+        <translation>すべてのテンプレートについて、有効なドメインとデバイスタイプを選択してください。</translation>
+    </message>
+    <message>
+        <source>Symbolic block archive</source>
+        <translation>シンボリックブロックアーカイブ</translation>
+    </message>
+    <message>
+        <source>Symbolic template import</source>
+        <translation>シンボリックテンプレートのインポート</translation>
+    </message>
+    <message>
+        <source>The VeraGrid project could not be loaded: {message}</source>
+        <translation>VeraGridプロジェクトをロードできませんでした: {message}</translation>
+    </message>
+    <message>
+        <source>The graphical importer requires one packaged root block per .vgblock file.</source>
+        <translation type="vanished">グラフィカルインポーターは、.vgblock ファイルごとに1つのパッケージ化されたルートブロックを必要とします。</translation>
+    </message>
+    <message>
+        <source>The selected VeraGrid project contains no RMS or EMT templates.</source>
+        <translation>選択されたVeraGridプロジェクトには、RMSまたはEMTテンプレートが含まれていません。</translation>
+    </message>
+    <message>
+        <source>The symbolic template table contains an invalid row.</source>
+        <translation>シンボリックテンプレートテーブルに無効な行があります。</translation>
+    </message>
+    <message>
+        <source>The symbolic template table is inconsistent with its source.</source>
+        <translation>シンボリックテンプレートテーブルがソースと矛盾しています。</translation>
+    </message>
+    <message>
+        <source>Unsupported symbolic source</source>
+        <translation>サポートされていないシンボリックソース</translation>
+    </message>
+    <message>
+        <source>VeraGrid project templates</source>
+        <translation>VeraGridプロジェクトテンプレート</translation>
+    </message>
+    <message>
+        <source>VeraGrid symbolic sources (*.vgblock *.veragrid)</source>
+        <translation>VeraGridシンボリックソース (*.vgblock *.veragrid)</translation>
+    </message>
+    <message>
+        <source>VeraGrid symbolic template archive</source>
+        <translation>VeraGridシンボリックテンプレートアーカイブ</translation>
+    </message>
+    <message>
+        <source>VeraGrid symbolic templates</source>
+        <translation>VeraGridシンボリックテンプレート</translation>
+    </message>
+    <message>
+        <source>{rms_count} RMS templates and {emt_count} EMT templates will be imported.</source>
+        <translation>{rms_count} 個のRMSテンプレートと {emt_count} 個のEMTテンプレートがインポートされます。</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to change the Template domain?</source>
+        <translation>テンプレートドメインを変更してもよろしいですか？</translation>
+    </message>
+    <message>
+        <source>This action changes the template classification from {source_domain} to {target_domain} without adapting its mathematical model or network interface.
+
+RMS phasor connections are not equivalent to EMT instantaneous three-phase ABC connections. This conversion is intended only for domain-independent blocks, such as controllers.
+
+Continue with the conversion?</source>
+        <translation>この操作は、数学モデルまたはネットワークインターフェースを適応させることなく、テンプレート分類を{source_domain}から{target_domain}に変更します。
+
+RMSフェーザ接続は、EMT瞬時三相ABC接続とは同等ではありません。この変換は、コントローラーなどのドメイン非依存ブロックのみを対象としています。
+
+変換を続行しますか？</translation>
+    </message>
+</context>
+<context>
+    <name>SymbolicBlocksImportDialogue</name>
+    <message>
+        <source>Import symbolic templates from .vgblock or .veragrid files.</source>
+        <translation>.vgblock または .veragrid ファイルからシンボリックテンプレートをインポートします。</translation>
+    </message>
+    <message>
+        <source>Select a symbolic source first.</source>
+        <translation>まずシンボリックソースを選択してください。</translation>
+    </message>
+    <message>
+        <source>Select symbolic templates</source>
+        <translation>シンボリックテンプレートを選択</translation>
+    </message>
+    <message>
+        <source>Symbolic Blocks Import</source>
+        <translation>シンボリックブロックのインポート</translation>
+    </message>
+    <message>
+        <source>Symbolic sources (*.vgblock *.VGBLOCK *.veragrid *.VERAGRID)</source>
+        <translation>シンボリックソース (*.vgblock *.VGBLOCK *.veragrid *.VERAGRID)</translation>
+    </message>
+</context>
+<context>
     <name>SyncDialogueWindow</name>
     <message>
         <source>Sync conflicts</source>
         <translation>同期競合</translation>
+    </message>
+</context>
+<context>
+    <name>SynchronousCompensatorDeviceEditor</name>
+    <message>
+        <source>Synchronous compensator editor</source>
+        <translation>同期コンペンセータエディタ</translation>
+    </message>
+</context>
+<context>
+    <name>SynchronousCompensatorEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="8"/>
+        <source>Synchronous Compensator</source>
+        <translation>同期コンデンサ</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="12"/>
+        <source>Control &amp; Ratings</source>
+        <translation>制御と定格</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="14"/>
+        <source>Voltage control</source>
+        <translation>電圧制御</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="15"/>
+        <source>Regulate Vset</source>
+        <translation>Vsetを調整</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="16"/>
+        <source>Vset (p.u.)</source>
+        <translation>Vset (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="18"/>
+        <source>Qset (MVAr)</source>
+        <translation>Qset (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="20"/>
+        <source>Qmin (MVAr)</source>
+        <translation>Qmin (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="22"/>
+        <source>Qmax (MVAr)</source>
+        <translation>Qmax (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="24"/>
+        <source>Snom (MVA)</source>
+        <translation>Snom (MVA)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="26"/>
+        <source>Inertia H (s)</source>
+        <translation>慣性H (s)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="33"/>
+        <source>Sequence Impedances (p.u. on Snom)</source>
+        <translation>順序インピーダンス (Snomに対するp.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="35"/>
+        <source>R1</source>
+        <translation>R1</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="37"/>
+        <source>X1</source>
+        <translation>X1</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="39"/>
+        <source>R0</source>
+        <translation>R0</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="41"/>
+        <source>X0</source>
+        <translation>X0</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="43"/>
+        <source>R2</source>
+        <translation>R2</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="45"/>
+        <source>X2</source>
+        <translation>X2</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="54"/>
+        <source>Apply</source>
+        <translation>適用</translation>
     </message>
 </context>
 <context>
@@ -11423,6 +19355,61 @@ Are you sure?</source>
     </message>
 </context>
 <context>
+    <name>TcscDeviceEditor</name>
+    <message>
+        <source>TCSC editor</source>
+        <translation>TCSCエディタ</translation>
+    </message>
+</context>
+<context>
+    <name>TcscEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="8"/>
+        <source>TCSC Control</source>
+        <translation>TCSC制御</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="12"/>
+        <source>TCSC Parameters &amp; Limits</source>
+        <translation>TCSCパラメータと制限</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="14"/>
+        <source>Control mode</source>
+        <translation>制御モード</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="16"/>
+        <source>Pfset (MW)</source>
+        <translation>Pfset (MW)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="18"/>
+        <source>R (p.u.)</source>
+        <translation>R (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="20"/>
+        <source>X (p.u.)</source>
+        <translation>X (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="22"/>
+        <source>X_min (p.u.)</source>
+        <translation>X_min (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="24"/>
+        <source>X_max (p.u.)</source>
+        <translation>X_max (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="33"/>
+        <source>Apply</source>
+        <translation>適用</translation>
+    </message>
+</context>
+<context>
     <name>TemplateDeviceEditor</name>
     <message>
         <source>Device editor</source>
@@ -11466,17 +19453,17 @@ Are you sure?</source>
         <translation>プロフィール</translation>
     </message>
     <message>
-        <location filename="../DeviceEditors/TemplateDeviceEditor/template_device_editor_gui.ui" line="208"/>
+        <location filename="../DeviceEditors/TemplateDeviceEditor/template_device_editor_gui.ui" line="218"/>
         <source>Associations</source>
         <translation>協会</translation>
     </message>
     <message>
-        <location filename="../DeviceEditors/TemplateDeviceEditor/template_device_editor_gui.ui" line="223"/>
+        <location filename="../DeviceEditors/TemplateDeviceEditor/template_device_editor_gui.ui" line="233"/>
         <source>Association</source>
         <translation>協会</translation>
     </message>
     <message>
-        <location filename="../DeviceEditors/TemplateDeviceEditor/template_device_editor_gui.ui" line="240"/>
+        <location filename="../DeviceEditors/TemplateDeviceEditor/template_device_editor_gui.ui" line="250"/>
         <source>Units</source>
         <translation>単位</translation>
     </message>
@@ -11487,77 +19474,77 @@ Are you sure?</source>
         <source>Are you sure that you want to crop the profiles to the clustered results?
 This cannot be undone.
 Also, the clustering will be removed after this.</source>
-        <translation>プロファイルをクラスター化された結果に切り取りますか？
+        <translation type="vanished">プロファイルをクラスター化された結果に切り取りますか？
 この操作は元に戻せません。
 また、クラスター化も削除されます。</translation>
     </message>
     <message>
         <source>Copy profile to clipboard</source>
-        <translation>プロファイルをクリップボードにコピー</translation>
+        <translation type="vanished">プロファイルをクリップボードにコピー</translation>
     </message>
     <message>
         <source>Delete profiles</source>
-        <translation>プロファイルを削除</translation>
+        <translation type="vanished">プロファイルを削除</translation>
     </message>
     <message>
         <source>Do you want to correct the loads active profile based on the active power profile?</source>
-        <translation>アクティブ電力プロファイルに基づいて負荷のアクティブプロファイルを修正しますか？</translation>
+        <translation type="vanished">アクティブ電力プロファイルに基づいて負荷のアクティブプロファイルを修正しますか？</translation>
     </message>
     <message>
         <source>Match</source>
-        <translation>マッチ</translation>
+        <translation type="vanished">マッチ</translation>
     </message>
     <message>
         <source>Message</source>
-        <translation>メッセージ</translation>
+        <translation type="vanished">メッセージ</translation>
     </message>
     <message>
         <source>Paste profile to clipboard</source>
-        <translation>プロファイルをクリップボードに貼り付け</translation>
+        <translation type="vanished">プロファイルをクリップボードに貼り付け</translation>
     </message>
     <message>
         <source>Select a time series step to copy to the snapshot</source>
-        <translation>スナップショットにコピーするタイムシリーズステップを選択してください</translation>
+        <translation type="vanished">スナップショットにコピーするタイムシリーズステップを選択してください</translation>
     </message>
     <message>
         <source>Set snapshot</source>
-        <translation>スナップショットを設定</translation>
+        <translation type="vanished">スナップショットを設定</translation>
     </message>
     <message>
         <source>The import of profiles from many grid models can only be done if the grid has not profiles :/</source>
-        <translation>複数のグリッドモデルからのプロファイルインポートは、グリッドにプロファイルがない場合にのみ実行できます :/</translation>
+        <translation type="vanished">複数のグリッドモデルからのプロファイルインポートは、グリッドにプロファイルがない場合にのみ実行できます :/</translation>
     </message>
     <message>
         <source>The number of clusters in the stored results is different from the specified :(
 Run another clustering analysis.</source>
-        <translation>保存された結果のクラスター数が指定された数と異なります :( 
+        <translation type="vanished">保存された結果のクラスター数が指定された数と異なります :( 
 別のクラスタリング解析を実行してください。</translation>
     </message>
     <message>
         <source>There are no objects to which to assign a profile. 
 You need to load or create a grid!</source>
-        <translation>プロファイルを割り当てるオブジェクトがありません。
+        <translation type="vanished">プロファイルを割り当てるオブジェクトがありません。
 グリッドをロードまたは作成する必要があります！</translation>
     </message>
     <message>
         <source>There are no profiles</source>
-        <translation>プロファイルがありません</translation>
+        <translation type="vanished">プロファイルがありません</translation>
     </message>
     <message>
         <source>There is no profile displayed, please display one</source>
-        <translation>プロフィールが表示されていません。プロフィールを表示してください</translation>
+        <translation type="vanished">プロフィールが表示されていません。プロフィールを表示してください</translation>
     </message>
     <message>
         <source>Profiles plot</source>
-        <translation>プロファイルプロット</translation>
+        <translation type="vanished">プロファイルプロット</translation>
     </message>
     <message>
         <source>Selected profile values are not numeric</source>
-        <translation>選択されたプロファイル値は数値ではありません</translation>
+        <translation type="vanished">選択されたプロファイル値は数値ではありません</translation>
     </message>
     <message>
         <source>Selected profiles cannot be charted</source>
-        <translation>選択されたプロファイルはチャート化できません</translation>
+        <translation type="vanished">選択されたプロファイルはチャート化できません</translation>
     </message>
 </context>
 <context>
@@ -11691,6 +19678,29 @@ You need to load or create a grid!</source>
     <message>
         <source>Wire positions</source>
         <translation>ワイヤー位置</translation>
+    </message>
+</context>
+<context>
+    <name>TransferSettingsWidget</name>
+    <message>
+        <location filename="../Settings/transfer_settings_ui.ui" line="6"/>
+        <source>Area transfer settings</source>
+        <translation>エリア転送設定</translation>
+    </message>
+    <message>
+        <location filename="../Settings/transfer_settings_ui.ui" line="113"/>
+        <source>Transfer configuration</source>
+        <translation>転送設定</translation>
+    </message>
+    <message>
+        <location filename="../Settings/transfer_settings_ui.ui" line="158"/>
+        <source>From</source>
+        <translation>から</translation>
+    </message>
+    <message>
+        <location filename="../Settings/transfer_settings_ui.ui" line="193"/>
+        <source>To</source>
+        <translation>に</translation>
     </message>
 </context>
 <context>
@@ -11940,6 +19950,33 @@ You need to load or create a grid!</source>
     </message>
 </context>
 <context>
+    <name>TransformerNWDeviceEditor</name>
+    <message>
+        <source>Complete every impedance row before applying it.</source>
+        <translation>適用する前に、すべてのインピーダンス行を完了してください。</translation>
+    </message>
+    <message>
+        <source>Impedance rows require integer indices and numeric R and X values.</source>
+        <translation>インピーダンス行には、整数インデックスと数値のRおよびX値が必要です。</translation>
+    </message>
+    <message>
+        <source>Internal impedances</source>
+        <translation>内部インピーダンス</translation>
+    </message>
+    <message>
+        <source>Internal impedances applied.</source>
+        <translation>内部インピーダンスが適用されました。</translation>
+    </message>
+    <message>
+        <source>Select an impedance row to remove.</source>
+        <translation>削除するインピーダンス行を選択してください。</translation>
+    </message>
+    <message>
+        <source>Transformer NW editor</source>
+        <translation>変圧器NWエディタ</translation>
+    </message>
+</context>
+<context>
     <name>TransformerNWGraphicItem</name>
     <message>
         <source>Do you want to update the time series active status accordingly?</source>
@@ -11948,6 +19985,49 @@ You need to load or create a grid!</source>
     <message>
         <source>Update time series active status</source>
         <translation>時系列アクティブステータスの更新</translation>
+    </message>
+</context>
+<context>
+    <name>TransformerNWImpedancesWidget</name>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="9"/>
+        <source>Each row defines the impedance between winding indices i and j in p.u.</source>
+        <translation>各行は、p.u.における巻線インデックス i と j の間のインピーダンスを定義します。</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="26"/>
+        <source>i</source>
+        <translation>i</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="31"/>
+        <source>j</source>
+        <translation>j</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="36"/>
+        <source>R (p.u.)</source>
+        <translation>R (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="41"/>
+        <source>X (p.u.)</source>
+        <translation>X (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="51"/>
+        <source>Add row</source>
+        <translation>行を追加</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="58"/>
+        <source>Remove row</source>
+        <translation>行を削除</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="78"/>
+        <source>Apply</source>
+        <translation>適用</translation>
     </message>
 </context>
 <context>
@@ -11987,6 +20067,25 @@ You need to load or create a grid!</source>
     <message>
         <source>UCTE export</source>
         <translation>UCTEエクスポート</translation>
+    </message>
+</context>
+<context>
+    <name>UcteImportDialogue</name>
+    <message>
+        <source>Import a UCTE grid exchange file (.uct) into VeraGrid.</source>
+        <translation>UCTEグリッド交換ファイル（.uct）をVeraGridにインポートします。</translation>
+    </message>
+    <message>
+        <source>Select a UCTE file first.</source>
+        <translation>まずUCTEファイルを選択してください。</translation>
+    </message>
+    <message>
+        <source>UCTE (*.uct *.UCT *.ucte *.UCTE)</source>
+        <translation>UCTE (*.uct *.UCT *.ucte *.UCTE)</translation>
+    </message>
+    <message>
+        <source>UCTE Import</source>
+        <translation>UCTEインポート</translation>
     </message>
 </context>
 <context>
@@ -12138,45 +20237,169 @@ You need to load or create a grid!</source>
     </message>
 </context>
 <context>
+    <name>UpfcDeviceEditor</name>
+    <message>
+        <source>UPFC editor</source>
+        <translation>UPFCエディタ</translation>
+    </message>
+</context>
+<context>
+    <name>UpfcEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="8"/>
+        <source>UPFC Control</source>
+        <translation>UPFC制御</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="12"/>
+        <source>UPFC Control &amp; Limits</source>
+        <translation>UPFC制御と制限</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="14"/>
+        <source>Control mode</source>
+        <translation>制御モード</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="16"/>
+        <source>Vsh (p.u.)</source>
+        <translation>Vsh (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="18"/>
+        <source>Pfset (MW)</source>
+        <translation>Pfset (MW)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="20"/>
+        <source>Qfset (MVAr)</source>
+        <translation>Qfset (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="22"/>
+        <source>Qsh_min (MVAr)</source>
+        <translation>Qsh_min (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="24"/>
+        <source>Qsh_max (MVAr)</source>
+        <translation>Qsh_max (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="26"/>
+        <source>Vcr_max (p.u.)</source>
+        <translation>Vcr_max (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="28"/>
+        <source>Vcr_mag (p.u.)</source>
+        <translation>Vcr_mag (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="30"/>
+        <source>Vcr_angle (deg)</source>
+        <translation>Vcr_angle (deg)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="39"/>
+        <source>Apply</source>
+        <translation>適用</translation>
+    </message>
+</context>
+<context>
+    <name>UserSymbolicTemplateExportDialog</name>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/user_symbolic_template_export_dialog.ui" line="14"/>
+        <source>Export Symbolic Template</source>
+        <translation>シンボリックテンプレートのエクスポート</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/user_symbolic_template_export_dialog.ui" line="22"/>
+        <source>Device type</source>
+        <translation>デバイスの種類</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/user_symbolic_template_export_dialog.ui" line="29"/>
+        <source>Non-device templates remain available from the dynamic library. A device type also makes the template available to compatible device template selectors.</source>
+        <translation>非デバイステンプレートはダイナミックライブラリから引き続き利用可能です。デバイスタイプを指定すると、互換性のあるデバイステンプレートセレクタからもテンプレートが利用可能になります。</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/user_symbolic_template_export_dialog.ui" line="36"/>
+        <source>Comment</source>
+        <translation>コメント</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/user_symbolic_template_export_dialog.ui" line="43"/>
+        <source>Optional description of the symbolic template</source>
+        <translation>シンボリックテンプレートのオプションの説明</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>輸出</translation>
+    </message>
+    <message>
+        <source>Non-device</source>
+        <translation>非デバイス</translation>
+    </message>
+    <message>
+        <source>This symbolic block has no physical-device boundary and will remain available from the dynamic library.</source>
+        <translation>このシンボリックブロックは物理デバイスの境界を持たないため、ダイナミックライブラリから引き続き利用可能です。</translation>
+    </message>
+</context>
+<context>
     <name>ValidationSectionDialog</name>
     <message>
         <source>Issues found in this section</source>
         <translation type="vanished">このセクションで問題が見つかりました</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="20"/>
         <source>Model Consistency Validation</source>
-        <translation>モデル整合性検証</translation>
+        <translation type="vanished">モデル整合性検証</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="31"/>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="20"/>
+        <source>Model Validation and Inspection</source>
+        <translation>モデル検証と検査</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="32"/>
+        <source>Validate</source>
+        <translation>検証する</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="42"/>
         <source>Check the edited model&apos;s equation counts, variable names, parameter mappings, and variable initialization. This report is informational and does not block saving the model.</source>
         <translation>編集されたモデルの方程式数、変数名、パラメータマッピング、変数初期化を確認してください。このレポートは情報提供のみであり、モデルの保存を妨げるものではありません。</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="53"/>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="64"/>
         <source>Show:</source>
         <translation>表示:</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="60"/>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="71"/>
         <source>Filter validation results by check</source>
         <translation>チェックごとに検証結果をフィルタリング</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="85"/>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="96"/>
         <source>No validation results match this filter.</source>
         <translation>このフィルターに一致する検証結果はありません。</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="95"/>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="106"/>
         <source>Show issues in the model</source>
         <translation>モデル内の問題をすべて表示</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="96"/>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="107"/>
         <source>Show Issues</source>
         <translation>問題を表示</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="121"/>
+        <source>Inspect model</source>
+        <translation>モデルの検査</translation>
     </message>
     <message>
         <source>Run an informational validation of the edited model structure, mappings, initialization, and port connectivity. This check reports issues but does not block saving the model.</source>
@@ -12232,6 +20455,25 @@ You need to load or create a grid!</source>
     </message>
 </context>
 <context>
+    <name>VeraGridImportDialogue</name>
+    <message>
+        <source>Import a VeraGrid or legacy GridCal project.</source>
+        <translation>VeraGridまたはレガシーなGridCalプロジェクトをインポートします。</translation>
+    </message>
+    <message>
+        <source>Select a VeraGrid project first.</source>
+        <translation>まずVeraGridプロジェクトを選択してください。</translation>
+    </message>
+    <message>
+        <source>VeraGrid Project Import</source>
+        <translation>VeraGridプロジェクトのインポート</translation>
+    </message>
+    <message>
+        <source>VeraGrid projects (*.veragrid *.VERAGRID *.gridcal *.GRIDCAL)</source>
+        <translation>VeraGridプロジェクト (*.veragrid *.VERAGRID *.gridcal *.GRIDCAL)</translation>
+    </message>
+</context>
+<context>
     <name>VeraGridMainGUI</name>
     <message>
         <source>VeraGrid {version}</source>
@@ -12260,6 +20502,1112 @@ You need to load or create a grid!</source>
     <message>
         <source>Some operations are still stopping. Try again after they finish.</source>
         <translation>いくつかの操作がまだ停止中です。完了後に再試行してください。</translation>
+    </message>
+    <message>
+        <source>A protection coordination study is already running.</source>
+        <translation>A protection coordination study is already running.</translation>
+    </message>
+    <message>
+        <source>A protection sequence is already running.</source>
+        <translation>A protection sequence is already running.</translation>
+    </message>
+    <message>
+        <source>Add at least one active protection coordination pair in the database.</source>
+        <translation>Add at least one active protection coordination pair in the database.</translation>
+    </message>
+    <message>
+        <source>Add at least one active protection sequence case in the database.</source>
+        <translation>Add at least one active protection sequence case in the database.</translation>
+    </message>
+    <message>
+        <source>Add at least one short-circuit event in the database.</source>
+        <translation>Add at least one short-circuit event in the database.</translation>
+    </message>
+    <message>
+        <source>Add to current diagram</source>
+        <translation>現在の図に追加</translation>
+    </message>
+    <message>
+        <source>Adequacy studies need time data...</source>
+        <translation>適切性研究には時間データが必要です...</translation>
+    </message>
+    <message>
+        <source>All cases</source>
+        <translation>All cases</translation>
+    </message>
+    <message>
+        <source>An EMT simulation cannot run without an EMT Events Group. Go to Events -&gt; Add EMT event and add a group, even if it contains no events.</source>
+        <translation>EMTイベントグループなしではEMTシミュレーションを実行できません。イベント -&gt; EMTイベントを追加し、イベントが含まれていなくてもグループを追加してください。</translation>
+    </message>
+    <message>
+        <source>An RMS simulation cannot run without an RMS Events Group. Go to Events -&gt; Add RMS event and add a group, even if it contains no events.</source>
+        <translation>RMSイベントグループなしではRMSシミュレーションを実行できません。イベント -&gt; RMSイベントを追加し、イベントが含まれていなくてもグループを追加してください。</translation>
+    </message>
+    <message>
+        <source>Another ATC time series is being executed now...</source>
+        <translation>別のATC時系列が実行中です...</translation>
+    </message>
+    <message>
+        <source>Another EMT simulation is running already...</source>
+        <translation>別のEMTシミュレーションがすでに実行中です...</translation>
+    </message>
+    <message>
+        <source>Another LODF is being executed now...</source>
+        <translation>別のLODFが実行中です...</translation>
+    </message>
+    <message>
+        <source>Another Monte Carlo simulation is running...</source>
+        <translation>別のモンテカルロシミュレーションが実行中です...</translation>
+    </message>
+    <message>
+        <source>Another OPF is being run...</source>
+        <translation>別のOPFが実行中です...</translation>
+    </message>
+    <message>
+        <source>Another OPF time series is running already...</source>
+        <translation>別のOPF時系列がすでに実行中です...</translation>
+    </message>
+    <message>
+        <source>Another Optimal NCT time series is being run...</source>
+        <translation>別の最適なNCT時系列が実行中です...</translation>
+    </message>
+    <message>
+        <source>Another PTDF is being executed now...</source>
+        <translation>別のPTDFが実行中です...</translation>
+    </message>
+    <message>
+        <source>Another PTDF time series is being executed now...</source>
+        <translation>別のPTDF時系列が実行中です...</translation>
+    </message>
+    <message>
+        <source>Another SDDP simulation is running already...</source>
+        <translation>別のSDDPシミュレーションがすでに実行中です...</translation>
+    </message>
+    <message>
+        <source>Another Small-Signal stability analysis EMT simulation is running already...</source>
+        <translation>別の小信号安定度解析EMTシミュレーションがすでに実行中です...</translation>
+    </message>
+    <message>
+        <source>Another Small-Signal stability analysis simulation is running already...</source>
+        <translation>別の小信号安定度解析シミュレーションがすでに実行中です...</translation>
+    </message>
+    <message>
+        <source>Another catalogue optimization is already running...</source>
+        <translation>別のカタログ最適化がすでに実行中です...</translation>
+    </message>
+    <message>
+        <source>Another clustering is being executed now...</source>
+        <translation>別のクラスタリングが実行中です...</translation>
+    </message>
+    <message>
+        <source>Another contingency analysis is being executed now...</source>
+        <translation>別の偶発事象解析が実行中です...</translation>
+    </message>
+    <message>
+        <source>Another harmonics study is running.</source>
+        <translation>別の高調波解析が実行中です。</translation>
+    </message>
+    <message>
+        <source>Another inputs analysis is being run...</source>
+        <translation>別の入力解析が実行中です...</translation>
+    </message>
+    <message>
+        <source>Another nodal capacity study is being run...</source>
+        <translation>別のノード容量研究が実行中です...</translation>
+    </message>
+    <message>
+        <source>Another reliability study is running already...</source>
+        <translation>別の信頼性研究がすでに実行中です...</translation>
+    </message>
+    <message>
+        <source>Another rms simulation is running already...</source>
+        <translation>別のRMSシミュレーションがすでに実行中です...</translation>
+    </message>
+    <message>
+        <source>Another short circuit is being executed now...</source>
+        <translation>別の短絡計算が実行中です...</translation>
+    </message>
+    <message>
+        <source>Another simulation of the same type is running...</source>
+        <translation>同種の別のシミュレーションが実行中です...</translation>
+    </message>
+    <message>
+        <source>Another three-phase time series power flow is being executed now...</source>
+        <translation>別の三相時系列潮流計算が実行中です...</translation>
+    </message>
+    <message>
+        <source>Another time series power flow is being executed now...</source>
+        <translation>別の時系列潮流計算が実行中です...</translation>
+    </message>
+    <message>
+        <source>Another voltage collapse simulation is running...</source>
+        <translation>別の電圧崩壊シミュレーションが実行中です...</translation>
+    </message>
+    <message>
+        <source>Cannot colour because the PTDF results have zero time steps :/</source>
+        <translation>PTDFの結果に時間ステップがゼロのため色付けできません :/</translation>
+    </message>
+    <message>
+        <source>Catalogue optimization</source>
+        <translation>カタログ最適化</translation>
+    </message>
+    <message>
+        <source>Catalogue optimization requires an active schematic diagram with a selection.</source>
+        <translation>カタログ最適化には、選択されたアクティブな回路図が必要です。</translation>
+    </message>
+    <message>
+        <source>Check the selected start and finnish time series indices.</source>
+        <translation>選択された開始および終了の時系列インデックスを確認してください。</translation>
+    </message>
+    <message>
+        <source>Clustering</source>
+        <translation>クラスタリング</translation>
+    </message>
+    <message>
+        <source>Compiling the grid...</source>
+        <translation>グリッドをコンパイル中...</translation>
+    </message>
+    <message>
+        <source>Continuation Power Flow</source>
+        <translation>継続潮流計算</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation>データ</translation>
+    </message>
+    <message>
+        <source>Emt simulation</source>
+        <translation>EMTシミュレーション</translation>
+    </message>
+    <message>
+        <source>Excel (*.xlsx)</source>
+        <translation>エクセル (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Excel file (*.xlsx)</source>
+        <translation>Excelファイル(*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Fluid nodes are ignored for nonlinear OPF</source>
+        <translation>非線形OPFでは流体ノードは無視されます</translation>
+    </message>
+    <message>
+        <source>Fluid nodes are ignored for this simulation</source>
+        <translation>このシミュレーションでは流体ノードは無視されます</translation>
+    </message>
+    <message>
+        <source>For this simulation, you need to select some buses from the interface</source>
+        <translation>このシミュレーションには、インターフェースからいくつかのバスを選択する必要があります</translation>
+    </message>
+    <message>
+        <source>Fuse devices</source>
+        <translation>ヒューズ装置</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>グリッド</translation>
+    </message>
+    <message>
+        <source>Harmonics 3ph</source>
+        <translation>3相高調波</translation>
+    </message>
+    <message>
+        <source>Harmonics 3ph failed</source>
+        <translation>3相高調波解析が失敗しました</translation>
+    </message>
+    <message>
+        <source>Investments evaluation failed. Check the logs for details.</source>
+        <translation>設備投資評価に失敗しました。詳細はログを確認してください。</translation>
+    </message>
+    <message>
+        <source>Investments evaluation finished without results.</source>
+        <translation>設備投資評価は結果なしで完了しました。</translation>
+    </message>
+    <message>
+        <source>Linear OPF and power flow investment studies need time data...</source>
+        <translation>線形OPFおよび電力潮流投資スタディには時間データが必要です...</translation>
+    </message>
+    <message>
+        <source>Linear OPF investment studies need time data...</source>
+        <translation>線形OPF投資研究には時間データが必要です...</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>メッセージ</translation>
+    </message>
+    <message>
+        <source>Model v. {model_version}</source>
+        <translation>モデルと{model_version}</translation>
+    </message>
+    <message>
+        <source>No from areas!</source>
+        <translation>送電エリアがありません！</translation>
+    </message>
+    <message>
+        <source>No harmonic results are available.</source>
+        <translation>高調波の結果が利用できません。</translation>
+    </message>
+    <message>
+        <source>No problems were detected, therefore no storage is suggested</source>
+        <translation>問題は検出されなかったため、ストレージは提案されません</translation>
+    </message>
+    <message>
+        <source>No results for the three-phase time series simulation.</source>
+        <translation>三相時系列シミュレーションの結果がありません。</translation>
+    </message>
+    <message>
+        <source>No results for the time series simulation.</source>
+        <translation>時系列シミュレーションの結果がありません。</translation>
+    </message>
+    <message>
+        <source>No to areas!</source>
+        <translation>受電エリアがありません！</translation>
+    </message>
+    <message>
+        <source>Nodal capacity failed to start</source>
+        <translation>ノード容量の開始に失敗しました</translation>
+    </message>
+    <message>
+        <source>Nodal capacity logs</source>
+        <translation>ノード容量ログ</translation>
+    </message>
+    <message>
+        <source>Nodal capacity time series failed to start</source>
+        <translation>ノード容量時系列の開始に失敗しました</translation>
+    </message>
+    <message>
+        <source>Nodal capacity time series logs</source>
+        <translation>ノード容量時系列ログ</translation>
+    </message>
+    <message>
+        <source>Nodal hosting capacity</source>
+        <translation>ノードのホスティング容量</translation>
+    </message>
+    <message>
+        <source>Nothing to simulate...</source>
+        <translation>シミュレーションするものがありません...</translation>
+    </message>
+    <message>
+        <source>OPF results to power flow</source>
+        <translation>OPF結果を潮流計算へ</translation>
+    </message>
+    <message>
+        <source>OPF time series failed to start</source>
+        <translation>OPF時系列の開始に失敗しました</translation>
+    </message>
+    <message>
+        <source>OPF time series logs</source>
+        <translation>OPF時系列ログ</translation>
+    </message>
+    <message>
+        <source>Objective not supported yet :/</source>
+        <translation>目標がまだサポートされていません :/</translation>
+    </message>
+    <message>
+        <source>Open file</source>
+        <translation>ファイルを開く</translation>
+    </message>
+    <message>
+        <source>Optimal power flow converged :)</source>
+        <translation>最適潮流が収束しました :)</translation>
+    </message>
+    <message>
+        <source>Optimal power flow failed to start</source>
+        <translation>最適潮流の開始に失敗しました</translation>
+    </message>
+    <message>
+        <source>Optimal power flow logs</source>
+        <translation>最適潮流ログ</translation>
+    </message>
+    <message>
+        <source>Optimal power flow not converged :/
+Check that all Branches have rating and 
+that the generator bounds are ok.
+You may also use the diagnostic tool (F8)</source>
+        <translation>最適潮流が収束しませんでした :/
+すべての分岐に定格があり、
+発電機の境界が適切であることを確認してください。
+診断ツール（F8）を使用することもできます。</translation>
+    </message>
+    <message>
+        <source>Power flow</source>
+        <translation>パワーフロー</translation>
+    </message>
+    <message>
+        <source>Power flow 3ph converged :)</source>
+        <translation>3相潮流が収束しました :)</translation>
+    </message>
+    <message>
+        <source>Power flow 3ph failed</source>
+        <translation>3相の潮流計算が失敗しました</translation>
+    </message>
+    <message>
+        <source>Power flow 3ph not converged :/</source>
+        <translation>3相潮流が収束しませんでした :/</translation>
+    </message>
+    <message>
+        <source>Power flow converged :)</source>
+        <translation>潮流が収束しました :)</translation>
+    </message>
+    <message>
+        <source>Power flow not converged :/</source>
+        <translation>潮流が収束しませんでした :/</translation>
+    </message>
+    <message>
+        <source>Protection coordination</source>
+        <translation>保護協調</translation>
+    </message>
+    <message>
+        <source>Protection coordination failed. Check the simulation log.</source>
+        <translation>Protection coordination failed. Check the simulation log.</translation>
+    </message>
+    <message>
+        <source>Protection operation sequence</source>
+        <translation>Protection operation sequence</translation>
+    </message>
+    <message>
+        <source>Protection sequence cases</source>
+        <translation>Protection sequence cases</translation>
+    </message>
+    <message>
+        <source>Protection sequence failed. Check the simulation log.</source>
+        <translation>Protection sequence failed. Check the simulation log.</translation>
+    </message>
+    <message>
+        <source>Protection sequence failed: </source>
+        <translation>Protection sequence failed: </translation>
+    </message>
+    <message>
+        <source>RMS pre simulation check</source>
+        <translation>RMS事前シミュレーションチェック</translation>
+    </message>
+    <message>
+        <source>Reliability studies need time data...</source>
+        <translation>信頼性研究には時間データが必要です...</translation>
+    </message>
+    <message>
+        <source>Remote results received!</source>
+        <translation>リモートの結果を受信しました！</translation>
+    </message>
+    <message>
+        <source>Results</source>
+        <translation>結果</translation>
+    </message>
+    <message>
+        <source>Results to set into the power flow:</source>
+        <translation>潮流計算に設定する結果:</translation>
+    </message>
+    <message>
+        <source>Rms simulation</source>
+        <translation>RMSシミュレーション</translation>
+    </message>
+    <message>
+        <source>Run a linear analysis to enable filter contingencies by sensitivity</source>
+        <translation>感度分析によりフィルター偶発事象を有効にするために線形解析を実行してください。</translation>
+    </message>
+    <message>
+        <source>Run a power flow simulation first.
+The results are needed to initialize this simulation.</source>
+        <translation>最初に潮流計算シミュレーションを実行してください。
+このシミュレーションを初期化するために結果が必要です。</translation>
+    </message>
+    <message>
+        <source>Running OPF time series with only one time step in range</source>
+        <translation>範囲内に時間ステップが1つのみのOPF時系列を実行中</translation>
+    </message>
+    <message>
+        <source>Running SDDP with only one time step in range</source>
+        <translation>範囲内に時間ステップが1つのみのSDDPを実行中</translation>
+    </message>
+    <message>
+        <source>SDDP completed :)</source>
+        <translation>SDDPが完了しました :)</translation>
+    </message>
+    <message>
+        <source>SDDP converged :)</source>
+        <translation>SDDPが収束しました :)</translation>
+    </message>
+    <message>
+        <source>SDDP failed to start</source>
+        <translation>SDDPの開始に失敗しました</translation>
+    </message>
+    <message>
+        <source>SDDP logs</source>
+        <translation>SDDPログ</translation>
+    </message>
+    <message>
+        <source>Save file</source>
+        <translation>ファイルの保存</translation>
+    </message>
+    <message>
+        <source>Scripting</source>
+        <translation>スクリプト作成</translation>
+    </message>
+    <message>
+        <source>Select at least one AC line or two-winding transformer in the schematic before running the catalogue optimization.</source>
+        <translation>カタログ最適化を実行する前に、回路図で少なくとも1本のACラインまたは2巻線変圧器を選択してください。</translation>
+    </message>
+    <message>
+        <source>Select at least one harmonic order.</source>
+        <translation>少なくとも1つの高調波次数を選択してください。</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>設定</translation>
+    </message>
+    <message>
+        <source>Short circuit failed:
+</source>
+        <translation>短絡計算が失敗しました:</translation>
+    </message>
+    <message>
+        <source>Simulation converged for all active simulation groups :)</source>
+        <translation>すべてのアクティブなシミュレーショングループでシミュレーションが収束しました :)</translation>
+    </message>
+    <message>
+        <source>Simulation well initialized for all active simulation groups :)</source>
+        <translation>すべてのアクティブなシミュレーショングループでシミュレーションが正常に初期化されました :)</translation>
+    </message>
+    <message>
+        <source>Small-Signal Stability analysis EMT</source>
+        <translation>小信号安定度解析 EMT</translation>
+    </message>
+    <message>
+        <source>Small-Signal Stability analysis RMS</source>
+        <translation>小信号安定度解析 RMS</translation>
+    </message>
+    <message>
+        <source>Small-Signal stability analysis EMT has finished correctly!</source>
+        <translation>小信号安定度解析EMTが正常に完了しました！</translation>
+    </message>
+    <message>
+        <source>Small-signal stability EMT pre simulation check</source>
+        <translation>小信号安定度EMT事前シミュレーションチェック</translation>
+    </message>
+    <message>
+        <source>Small-signal stability RMS pre simulation check</source>
+        <translation>小信号安定度RMS事前シミュレーションチェック</translation>
+    </message>
+    <message>
+        <source>Small-signal stability analysis RMS has finished correctly!</source>
+        <translation>小信号安定度解析RMSが正常に完了しました！</translation>
+    </message>
+    <message>
+        <source>Some coordination cases could not be evaluated. Check the case report and simulation log.</source>
+        <translation>Some coordination cases could not be evaluated. Check the case report and simulation log.</translation>
+    </message>
+    <message>
+        <source>Some protection sequence cases failed. Check the case report and simulation log.</source>
+        <translation>Some protection sequence cases failed. Check the case report and simulation log.</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no ATC results.</source>
+        <translation>何か問題が発生しました。ATCの結果がありません。</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no ATC time series results.</source>
+        <translation>何か問題が発生しました。ATCの時系列結果がありません。</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no PTDF Time series results.</source>
+        <translation>何か問題が発生しました。PTDFの時系列結果がありません。</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no PTDF results.</source>
+        <translation>何か問題が発生しました。PTDFの結果がありません。</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no contingency analysis results.</source>
+        <translation>何らかのエラーが発生しました。コンティンジェンシー解析の結果がありません。</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no contingency time series results.</source>
+        <translation>何らかのエラーが発生しました。コンティンジェンシー時系列の結果がありません。</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no voltage stability results.</source>
+        <translation>何らかのエラーが発生しました。電圧安定性の結果がありません。</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no OPF results.</source>
+        <translation>何らかのエラーが発生しました。OPFの結果がありません。</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no OPF time series results.</source>
+        <translation>何らかのエラーが発生しました。OPF時系列の結果がありません。</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no SDDP results.</source>
+        <translation>何らかの問題が発生しました。SDDPの結果がありません。</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no clustering results.</source>
+        <translation>何らかの問題が発生しました。クラスタリング結果がありません。</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no nodal capacity results.</source>
+        <translation>何らかのエラーが発生しました。ノード容量の結果がありません。</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no nodal capacity time series results.</source>
+        <translation>何らかのエラーが発生しました。ノード容量時系列の結果がありません。</translation>
+    </message>
+    <message>
+        <source>State estimation</source>
+        <translation>状態推定</translation>
+    </message>
+    <message>
+        <source>State estimation converged :)</source>
+        <translation>状態推定が収束しました :)</translation>
+    </message>
+    <message>
+        <source>State estimation not converged :/</source>
+        <translation>状態推定が収束しませんでした :/</translation>
+    </message>
+    <message>
+        <source>Stochastic power flow needs at least one time-series sample.</source>
+        <translation>確率的潮流計算には、少なくとも1つの時系列サンプルが必要です。</translation>
+    </message>
+    <message>
+        <source>Storage location</source>
+        <translation>保存場所</translation>
+    </message>
+    <message>
+        <source>The area &quot;from&quot; has no buses!</source>
+        <translation>エリア「from」にバスがありません！</translation>
+    </message>
+    <message>
+        <source>The area &quot;to&quot; has no buses!</source>
+        <translation>エリア「to」にバスがありません！</translation>
+    </message>
+    <message>
+        <source>The file type {file_extension} is not accepted :(</source>
+        <translation>ファイルタイプ {file_extension} は受け入れられません:(</translation>
+    </message>
+    <message>
+        <source>The grid doesn&apos;t have time series :/</source>
+        <translation>グリッドに時系列データがありません :/</translation>
+    </message>
+    <message>
+        <source>The number of clusters in the stored results is different from the specified :(
+Run another clustering analysis.</source>
+        <translation>保存された結果のクラスター数が指定された数と異なります :( 
+別のクラスタリング解析を実行してください。</translation>
+    </message>
+    <message>
+        <source>The power flow did not converge.
+Resolve the operating point before running this RMS simulation.</source>
+        <translation>潮流が収束しませんでした。
+このRMSシミュレーションを実行する前に、運転点を解決してください。</translation>
+    </message>
+    <message>
+        <source>The short-circuit worker finished without results.</source>
+        <translation>短絡計算ワーカーは結果なしで終了しました。</translation>
+    </message>
+    <message>
+        <source>The simulation time is 0. Change it to a proper time in settings.</source>
+        <translation>シミュレーション時間が0です。設定で適切な時間に変更してください。</translation>
+    </message>
+    <message>
+        <source>The spectrum on a slack generator was ignored.</source>
+        <translation>スラックジェネレータのスペクトルが無視されました。</translation>
+    </message>
+    <message>
+        <source>The voltage stability did not converge.
+Is this case already at the collapse limit?</source>
+        <translation>電圧安定性が収束しませんでした。
+このケースはすでに崩壊限界に達していますか？</translation>
+    </message>
+    <message>
+        <source>There are no OPF or NTC results, therefore this operation will not use optimization information.</source>
+        <translation>OPFまたはNTCの結果がないため、この操作では最適化情報を使用しません。</translation>
+    </message>
+    <message>
+        <source>There are no PTDF results :/</source>
+        <translation>PTDFの結果がありません :/</translation>
+    </message>
+    <message>
+        <source>There are no Small-Signal Stability analysis EMT results.</source>
+        <translation>小信号安定度EMTの結果がありません。</translation>
+    </message>
+    <message>
+        <source>There are no Small-Signal Stability analysis RMS results.</source>
+        <translation>小信号安定度RMSの結果がありません。</translation>
+    </message>
+    <message>
+        <source>There are no active RMS event groups to report.</source>
+        <translation>報告するアクティブなRMSイベントグループがありません。</translation>
+    </message>
+    <message>
+        <source>There are no contingency groups declared...</source>
+        <translation>宣言されたコンティンジェンシーグループがありません...</translation>
+    </message>
+    <message>
+        <source>There are no emt simulation results.</source>
+        <translation>EMTシミュレーションの結果がありません。</translation>
+    </message>
+    <message>
+        <source>There are no inter-area Branches!</source>
+        <translation>間エリアのブランチがありません！</translation>
+    </message>
+    <message>
+        <source>There are no investment groups, you need to create some so that VeraGrid can evaluate them ;)</source>
+        <translation>投資グループがありません。VeraGridが評価できるように、いくつか作成する必要があります ;)</translation>
+    </message>
+    <message>
+        <source>There are no power flow results.
+Is there any slack bus or generator?</source>
+        <translation>電力潮流の結果がありません。
+スラックバスまたは発電機はありますか？</translation>
+    </message>
+    <message>
+        <source>There are no rms simulation results.</source>
+        <translation>RMSシミュレーションの結果がありません。</translation>
+    </message>
+    <message>
+        <source>There are no state estimation results.
+Is there any slack bus or generator?</source>
+        <translation>状態推定の結果がありません。
+スラックバスまたは発電機はありますか？</translation>
+    </message>
+    <message>
+        <source>There are no time series!</source>
+        <translation>時系列データがありません！</translation>
+    </message>
+    <message>
+        <source>There are no time series.</source>
+        <translation>時系列データがありません。</translation>
+    </message>
+    <message>
+        <source>There are no time series...</source>
+        <translation>時系列データがありません...</translation>
+    </message>
+    <message>
+        <source>There is no time series simulation.
+ It is needed for this functionality.</source>
+        <translation>時系列シミュレーションがありません。
+この機能には必要です。</translation>
+    </message>
+    <message>
+        <source>There were no power flow values available. Linear flows will be used.</source>
+        <translation>利用可能な電力潮流値がありません。線形フローが使用されます。</translation>
+    </message>
+    <message>
+        <source>This action will fuse all the devices per node and per category. Are you sure?</source>
+        <translation>この操作により、ノードごと、カテゴリごとのすべてのデバイスが融合されます。よろしいですか？</translation>
+    </message>
+    <message>
+        <source>Voltage stability failed to start</source>
+        <translation>電圧安定度の開始に失敗しました</translation>
+    </message>
+    <message>
+        <source>Voltage stability logs</source>
+        <translation>電圧安定度ログ</translation>
+    </message>
+    <message>
+        <source>Wait until the running simulations finish before clearing results.</source>
+        <translation>結果をクリアする前に、実行中のシミュレーションが完了するまで待ってください。</translation>
+    </message>
+    <message>
+        <source>You cannot find {0} clusters for {1} time steps.
+Modify the number of clusters in the ML settings.</source>
+        <translation>{1}のタイムステップに対して{0}のクラスターを見つけることができません。
+ML設定でクラスター数を変更してください。</translation>
+    </message>
+    <message>
+        <source>You have selected a group of buses with no power injection.
+this will result in an infinite continuation, since the loading variation of buses with zero injection will be infinite.</source>
+        <translation>電力注入のないバスのグループが選択されました。
+これは、注入がゼロのバスの負荷変動が無限になるため、無限の継続を招きます。</translation>
+    </message>
+    <message>
+        <source>You need to define short circuits in the Database.
+Add them by right click on a bus and selecting on the context menu.</source>
+        <translation>データベースに短絡回路を定義する必要があります。
+バスを右クリックし、コンテキストメニューから追加してください。</translation>
+    </message>
+    <message>
+        <source>idtag. {idtag}</source>
+        <translation>IDタグ。 {idtag}</translation>
+    </message>
+    <message>
+        <source>{missing_results}
+The results are needed to initialize this simulation.</source>
+        <translation>{missing_results} このシミュレーションを初期化するには、結果が必要です。</translation>
+    </message>
+    <message>
+        <source>A file is already being opened. Wait until it finishes.</source>
+        <translation>ファイルが既に開かれています。完了するまでお待ちください。</translation>
+    </message>
+    <message>
+        <source>A results export is already running.</source>
+        <translation>結果のエクスポートが既に実行中です。</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to cancel the simulation?</source>
+        <translation>シミュレーションをキャンセルしますか？</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to delete the current grid and replace it?</source>
+        <translation>現在のグリッドを削除し、置き換えますか？</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to quit the current grid and create a new one?</source>
+        <translation>現在のグリッドを終了し、新しいグリッドを作成しますか？</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to quit the current grid and open a new one?
+ If the process is cancelled the grid will remain.</source>
+        <translation>現在のグリッドを終了し、新しいグリッドを開きますか？
+ プロセスをキャンセルした場合、グリッドは保持されます。</translation>
+    </message>
+    <message>
+        <source>CGMES import logger</source>
+        <translation>CGMESインポートログ</translation>
+    </message>
+    <message>
+        <source>CIM (*.xml)</source>
+        <translation>CIM (*.xml)</translation>
+    </message>
+    <message>
+        <source>CSV (*.csv)</source>
+        <translation>CSV (*.csv)</translation>
+    </message>
+    <message>
+        <source>Catalogue Excel file (*.xlsx)</source>
+        <translation>カタログExcelファイル (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Catalogue added!</source>
+        <translation>カタログが追加されました！</translation>
+    </message>
+    <message>
+        <source>Catalogue file (*.xlsx)</source>
+        <translation>カタログファイル (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Catalogue loaded!</source>
+        <translation>カタログが読み込まれました！</translation>
+    </message>
+    <message>
+        <source>Catalogue saved!</source>
+        <translation>カタログが保存されました！</translation>
+    </message>
+    <message>
+        <source>Contingencies import</source>
+        <translation>偶発事象のインポート</translation>
+    </message>
+    <message>
+        <source>Contingencies imported.</source>
+        <translation>偶発事象がインポートされました。</translation>
+    </message>
+    <message>
+        <source>Could not convert referenced lines: {names}</source>
+        <translation>参照されたラインを変換できませんでした: {names}</translation>
+    </message>
+    <message>
+        <source>Could not import contingencies: {error}</source>
+        <translation>偶発事象をインポートできませんでした: {error}</translation>
+    </message>
+    <message>
+        <source>Create new diagram</source>
+        <translation>新しい図を作成</translation>
+    </message>
+    <message>
+        <source>Current: {circuit_name}</source>
+        <translation>現在の回路: {circuit_name}</translation>
+    </message>
+    <message>
+        <source>Do you want to open the Rosetta CGMES browser?</source>
+        <translation>Rosetta CGMESブラウザを開きますか？</translation>
+    </message>
+    <message>
+        <source>Does not seem to be a plugin :/</source>
+        <translation>プラグインではないようです :/</translation>
+    </message>
+    <message>
+        <source>Driver load from disk</source>
+        <translation>ディスクからのドライバロード</translation>
+    </message>
+    <message>
+        <source>Dynamic Editor</source>
+        <translation>ダイナミックエディタ</translation>
+    </message>
+    <message>
+        <source>Electrical Json V3 (*.ejson3)</source>
+        <translation>Electrical Json V3 (*.ejson3)</translation>
+    </message>
+    <message>
+        <source>Error while loading the file(s)</source>
+        <translation>ファイルの読み込み中にエラーが発生しました</translation>
+    </message>
+    <message>
+        <source>Export VeraGrid scenario</source>
+        <translation>VeraGridシナリオのエクスポート</translation>
+    </message>
+    <message>
+        <source>Export all</source>
+        <translation>すべてのエクスポート</translation>
+    </message>
+    <message>
+        <source>Export object profiles</source>
+        <translation>オブジェクトプロファイルのエクスポート</translation>
+    </message>
+    <message>
+        <source>Export to CIM</source>
+        <translation>CIM形式でエクスポート</translation>
+    </message>
+    <message>
+        <source>Export to JSON</source>
+        <translation>JSON形式でエクスポート</translation>
+    </message>
+    <message>
+        <source>Export to Microsoft Excel</source>
+        <translation>Microsoft Excel形式でエクスポート</translation>
+    </message>
+    <message>
+        <source>Export to Power Grid Models</source>
+        <translation>電力網モデル形式でエクスポート</translation>
+    </message>
+    <message>
+        <source>Export to Sqlite</source>
+        <translation>Sqlite形式でエクスポート</translation>
+    </message>
+    <message>
+        <source>Export to VeraGrid HDF5</source>
+        <translation>VeraGrid HDF5形式でエクスポート</translation>
+    </message>
+    <message>
+        <source>File import cancelled.</source>
+        <translation>ファイルのインポートがキャンセルされました。</translation>
+    </message>
+    <message>
+        <source>Formats (*.json)</source>
+        <translation>フォーマット (*.json)</translation>
+    </message>
+    <message>
+        <source>Formats ({files_types})</source>
+        <translation>フォーマット ({files_types})</translation>
+    </message>
+    <message>
+        <source>Grid generated randomly using the RPGM algorithm.</source>
+        <translation>RPGMアルゴリズムを使用してグリッドがランダムに生成されました。</translation>
+    </message>
+    <message>
+        <source>Grid imported.</source>
+        <translation>グリッドがインポートされました。</translation>
+    </message>
+    <message>
+        <source>Grid merge</source>
+        <translation>グリッドの結合</translation>
+    </message>
+    <message>
+        <source>How do you want to represent the merged grid?</source>
+        <translation>マージされたグリッドをどのように表現しますか？</translation>
+    </message>
+    <message>
+        <source>JSON file (*.json)</source>
+        <translation>JSONファイル (*.json)</translation>
+    </message>
+    <message>
+        <source>Load catalogue</source>
+        <translation>カタログの読み込み</translation>
+    </message>
+    <message>
+        <source>Load results from disk</source>
+        <translation>ディスクから結果を読み込む</translation>
+    </message>
+    <message>
+        <source>Loaded &apos;{study_name}&apos; results from disk</source>
+        <translation>ディスクから&apos;{study_name}&apos;の結果を読み込みました</translation>
+    </message>
+    <message>
+        <source>No file driver declared :/</source>
+        <translation>ファイルドライバが宣言されていません :/</translation>
+    </message>
+    <message>
+        <source>No grid to load :(</source>
+        <translation>ロードするグリッドがありません :(</translation>
+    </message>
+    <message>
+        <source>No schematic diagram was selected...</source>
+        <translation>回路図が選択されていません...</translation>
+    </message>
+    <message>
+        <source>Open catalogue logger</source>
+        <translation>カタログログを開く</translation>
+    </message>
+    <message>
+        <source>Open file logger</source>
+        <translation>ファイルログを開く</translation>
+    </message>
+    <message>
+        <source>Plugin install</source>
+        <translation>プラグインのインストール</translation>
+    </message>
+    <message>
+        <source>Power Grid Model unavailable: {reason}</source>
+        <translation>電力系統モデルが利用できません: {reason}</translation>
+    </message>
+    <message>
+        <source>Power Grid Models (*.pgm)</source>
+        <translation>電力系統モデル (*.pgm)</translation>
+    </message>
+    <message>
+        <source>Random grid {bus_count} buses</source>
+        <translation>ランダムグリッド {bus_count}バス</translation>
+    </message>
+    <message>
+        <source>Results of </source>
+        <translation>の結果</translation>
+    </message>
+    <message>
+        <source>Results parsing</source>
+        <translation>結果の解析</translation>
+    </message>
+    <message>
+        <source>Save catalogue</source>
+        <translation>カタログの保存</translation>
+    </message>
+    <message>
+        <source>Save file logger</source>
+        <translation>ロガーファイルの保存</translation>
+    </message>
+    <message>
+        <source>Select a driver inside a session</source>
+        <translation>セッション内でドライバを選択</translation>
+    </message>
+    <message>
+        <source>Server file deleted.</source>
+        <translation>サーバーファイルが削除されました。</translation>
+    </message>
+    <message>
+        <source>Server file saved.</source>
+        <translation>サーバーファイルが保存されました。</translation>
+    </message>
+    <message>
+        <source>Server model deleted.</source>
+        <translation>サーバーモデルが削除されました。</translation>
+    </message>
+    <message>
+        <source>Server save cancelled.</source>
+        <translation>サーバーの保存がキャンセルされました。</translation>
+    </message>
+    <message>
+        <source>Sessions</source>
+        <translation>セッション</translation>
+    </message>
+    <message>
+        <source>Show Rosetta</source>
+        <translation>ロゼッタを表示</translation>
+    </message>
+    <message>
+        <source>Sqlite (*.sqlite)</source>
+        <translation>Sqlite (*.sqlite)</translation>
+    </message>
+    <message>
+        <source>The current save is still finishing. Please retry when it is done.</source>
+        <translation>現在の保存はまだ完了していません。完了後に再試行してください。</translation>
+    </message>
+    <message>
+        <source>The file does not exist: {file_name}</source>
+        <translation>ファイルが存在しません: {file_name}</translation>
+    </message>
+    <message>
+        <source>The file was loaded but the current project was kept.</source>
+        <translation>ファイルは読み込まれましたが、現在のプロジェクトが保持されました。</translation>
+    </message>
+    <message>
+        <source>The grid is quite big, no diagram is automatically created</source>
+        <translation>グリッドが非常に大きいため、ダイアグラムは自動的に作成されません</translation>
+    </message>
+    <message>
+        <source>There are no profiles!</source>
+        <translation>プロファイルがありません！</translation>
+    </message>
+    <message>
+        <source>There are no results available :/</source>
+        <translation>利用可能な結果がありません :/</translation>
+    </message>
+    <message>
+        <source>There is a file being processed now.</source>
+        <translation>ファイルを現在処理中です。</translation>
+    </message>
+    <message>
+        <source>There is a file being processed..</source>
+        <translation>ファイルを現在処理中です..</translation>
+    </message>
+    <message>
+        <source>There is already a plugin: {plugin_name} {plugin_version}. The new plugin is {new_version}. Install?</source>
+        <translation>すでにプラグインがあります: {plugin_name} {plugin_version}。新しいプラグインは {new_version} です。インストールしますか？</translation>
+    </message>
+    <message>
+        <source>There is no manifest :(</source>
+        <translation>マニフェストがありません :(</translation>
+    </message>
+    <message>
+        <source>Unlocking the UI may cause crash depending on the conditions. Are you sure?</source>
+        <translation>UIのロック解除は、状況によってはクラッシュを引き起こす可能性があります。よろしいですか？</translation>
+    </message>
+    <message>
+        <source>VeraGrid (*.veragrid)</source>
+        <translation>VeraGrid (*.veragrid)</translation>
+    </message>
+    <message>
+        <source>VeraGrid HDF5 (*.gch5)</source>
+        <translation>VeraGrid HDF5 (*.gch5)</translation>
+    </message>
+    <message>
+        <source>VeraGrid zip (*.veragrid)</source>
+        <translation>VeraGrid zip (*.veragrid)</translation>
+    </message>
+    <message>
+        <source>VeraGrid {version} - {file_name}</source>
+        <translation>VeraGrid {version} - {file_name}</translation>
+    </message>
+    <message>
+        <source>Wait until file operations finish before replacing the project.</source>
+        <translation>プロジェクトを置き換える前に、ファイル操作が完了するまでお待ちください。</translation>
+    </message>
+    <message>
+        <source>Wait until the AI operation finishes before replacing the project.</source>
+        <translation type="vanished">プロジェクトを置き換える前に、AI操作が完了するまでお待ちください。</translation>
+    </message>
+    <message>
+        <source>Zip file (*.zip)</source>
+        <translation>zipファイル (*.zip)</translation>
+    </message>
+    <message>
+        <source>profiles of </source>
+        <translation>のプロファイル</translation>
+    </message>
+    <message>
+        <source>{name} {version} installed!</source>
+        <translation>{name} {version} がインストールされました！</translation>
+    </message>
+    <message>
+        <source>{name} {version} requires VeraGrid {veragrid_version}</source>
+        <translation>{name} {version} は VeraGrid {veragrid_version} を必要とします</translation>
+    </message>
+    <message>
+        <source>AI connection</source>
+        <translation>AI接続</translation>
+    </message>
+    <message>
+        <source>Allow a local AI agent to run Python in this VeraGrid session? It will have your user permissions and can change the open project and files.</source>
+        <translation>ローカルのAIエージェントにこのVeraGridセッションでPythonを実行させますか？お客様のユーザー権限を持ち、開いているプロジェクトやファイルを変更できます。</translation>
+    </message>
+    <message>
+        <source>Connect AI agent</source>
+        <translation>AIエージェントを接続</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>接続済み</translation>
+    </message>
+    <message>
+        <source>Disconnected</source>
+        <translation>切断済み</translation>
     </message>
 </context>
 <context>
@@ -14504,12 +23852,644 @@ You need to load or create a grid!</source>
         <source>Manufacturer native model</source>
         <translation>メーカーネイティブモデル</translation>
     </message>
+    <message>
+        <source>Scenario</source>
+        <translation>シナリオ</translation>
+    </message>
+    <message>
+        <source>Scenarios</source>
+        <translation>シナリオ</translation>
+    </message>
+    <message>
+        <source>VABC: Voltage module ABC</source>
+        <translation>VABC: 電圧モジュール ABC</translation>
+    </message>
+    <message>
+        <source>Battery energy value</source>
+        <translation>バッテリーエネルギー値</translation>
+    </message>
+    <message>
+        <source>SDDP Benders cuts</source>
+        <translation>SDDP Benders cuts</translation>
+    </message>
+    <message>
+        <source>SDDP bid curves</source>
+        <translation>SDDP bid curves</translation>
+    </message>
+    <message>
+        <source>SDDP convergence</source>
+        <translation>SDDP convergence</translation>
+    </message>
+    <message>
+        <source>SDDP scenario battery energy fan (P10/P50/P90)</source>
+        <translation>SDDP scenario battery energy fan (P10/P50/P90)</translation>
+    </message>
+    <message>
+        <source>SDDP scenario fluid level fan (P10/P50/P90)</source>
+        <translation>SDDP scenario fluid level fan (P10/P50/P90)</translation>
+    </message>
+    <message>
+        <source>SDDP scenario water value fan (P10/P50/P90)</source>
+        <translation>SDDP scenario water value fan (P10/P50/P90)</translation>
+    </message>
+    <message>
+        <source>SDDP stage battery value</source>
+        <translation>SDDP stage battery value</translation>
+    </message>
+    <message>
+        <source>SDDP stage water value</source>
+        <translation>SDDP stage water value</translation>
+    </message>
+    <message>
+        <source>Sddp</source>
+        <translation>Sddp</translation>
+    </message>
+    <message>
+        <source>Stochastic Dual Dynamic Programming</source>
+        <translation>Stochastic Dual Dynamic Programming</translation>
+    </message>
+    <message>
+        <source>Directional overcurrent protection</source>
+        <translation>Directional overcurrent protection</translation>
+    </message>
+    <message>
+        <source>Distance protection</source>
+        <translation>Distance protection</translation>
+    </message>
+    <message>
+        <source>Distance zone operation</source>
+        <translation>Distance zone operation</translation>
+    </message>
+    <message>
+        <source>Fuse</source>
+        <translation>ヒューズ</translation>
+    </message>
+    <message>
+        <source>Fuse phase predictions (unchanged fault)</source>
+        <translation>Fuse phase predictions (unchanged fault)</translation>
+    </message>
+    <message>
+        <source>Fuse-pair phase coordination</source>
+        <translation>Fuse-pair phase coordination</translation>
+    </message>
+    <message>
+        <source>Negative-sequence protection</source>
+        <translation>Negative-sequence protection</translation>
+    </message>
+    <message>
+        <source>Negative-sequence voltage protection</source>
+        <translation>Negative-sequence voltage protection</translation>
+    </message>
+    <message>
+        <source>Overcurrent relay</source>
+        <translation>Overcurrent relay</translation>
+    </message>
+    <message>
+        <source>Protection</source>
+        <translation>Protection</translation>
+    </message>
+    <message>
+        <source>Protection coordination</source>
+        <translation>保護協調</translation>
+    </message>
+    <message>
+        <source>Protection coordination cases</source>
+        <translation>Protection coordination cases</translation>
+    </message>
+    <message>
+        <source>Protection coordination pair</source>
+        <translation>Protection coordination pair</translation>
+    </message>
+    <message>
+        <source>Protection coordination report</source>
+        <translation>Protection coordination report</translation>
+    </message>
+    <message>
+        <source>Protection device group</source>
+        <translation>Protection device group</translation>
+    </message>
+    <message>
+        <source>Protection group member</source>
+        <translation>Protection group member</translation>
+    </message>
+    <message>
+        <source>Protection operation sequence</source>
+        <translation>Protection operation sequence</translation>
+    </message>
+    <message>
+        <source>Protection pickup assessment</source>
+        <translation>Protection pickup assessment</translation>
+    </message>
+    <message>
+        <source>Protection sequence case</source>
+        <translation>Protection sequence case</translation>
+    </message>
+    <message>
+        <source>Protection sequence cases</source>
+        <translation>Protection sequence cases</translation>
+    </message>
+    <message>
+        <source>Protection sequence final fault state</source>
+        <translation>Protection sequence final fault state</translation>
+    </message>
+    <message>
+        <source>Protection sequence final switch states</source>
+        <translation>Protection sequence final switch states</translation>
+    </message>
+    <message>
+        <source>ProtectionCoordination</source>
+        <translation>ProtectionCoordination</translation>
+    </message>
+    <message>
+        <source>ProtectionSequence</source>
+        <translation>ProtectionSequence</translation>
+    </message>
+    <message>
+        <source>Recloser</source>
+        <translation>再閉路器</translation>
+    </message>
+    <message>
+        <source>Reverse power protection</source>
+        <translation>Reverse power protection</translation>
+    </message>
+    <message>
+        <source>Voltage protection</source>
+        <translation>Voltage protection</translation>
+    </message>
+    <message>
+        <source>Ancillary service</source>
+        <translation>予備力サービス</translation>
+    </message>
+    <message>
+        <source>Ancillary service allocation</source>
+        <translation>予備力配分</translation>
+    </message>
+    <message>
+        <source>Ancillary service offer</source>
+        <translation>予備力提供</translation>
+    </message>
+    <message>
+        <source>Ancillary service prices</source>
+        <translation>予備力価格</translation>
+    </message>
+    <message>
+        <source>Ancillary service shortage</source>
+        <translation>予備力不足</translation>
+    </message>
+    <message>
+        <source>Bidding zone</source>
+        <translation>入札エリア</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD from</source>
+        <translation>高調波枝電流のTHD (源)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD from (A)</source>
+        <translation>高調波枝電流のTHD (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD from (B)</source>
+        <translation>高調波枝電流のTHD (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD from (C)</source>
+        <translation>高調波枝電流のTHD (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD from (N)</source>
+        <translation>高調波枝電流のTHD (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD to</source>
+        <translation>高調波枝電流のTHD (終端)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD to (A)</source>
+        <translation>高調波枝電流のTHD (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD to (B)</source>
+        <translation>高調波枝電流のTHD (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD to (C)</source>
+        <translation>高調波枝電流のTHD (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD to (N)</source>
+        <translation>高調波枝電流のTHD (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle from</source>
+        <translation>高調波枝電流の角度 (源)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle from (A)</source>
+        <translation>高調波枝電流の角度 (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle from (B)</source>
+        <translation>高調波枝電流の角度 (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle from (C)</source>
+        <translation>高調波枝電流の角度 (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle from (N)</source>
+        <translation>高調波枝電流の角度 (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle to</source>
+        <translation>高調波枝電流の角度 (終端)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle to (A)</source>
+        <translation>高調波枝電流の角度 (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle to (B)</source>
+        <translation>高調波枝電流の角度 (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle to (C)</source>
+        <translation>高調波枝電流の角度 (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle to (N)</source>
+        <translation>高調波枝電流の角度 (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current from</source>
+        <translation>高調波枝電流 (源)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current from (A)</source>
+        <translation>高調波枝電流 (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current from (B)</source>
+        <translation>高調波枝電流 (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current from (C)</source>
+        <translation>高調波枝電流 (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current from (N)</source>
+        <translation>高調波枝電流 (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current to</source>
+        <translation>高調波枝電流 (終端)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current to (A)</source>
+        <translation>高調波枝電流 (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current to (B)</source>
+        <translation>高調波枝電流 (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current to (C)</source>
+        <translation>高調波枝電流 (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current to (N)</source>
+        <translation>高調波枝電流 (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic spectrum</source>
+        <translation>高調波スペクトル</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage THD</source>
+        <translation>高調波電圧のTHD</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage THD (A)</source>
+        <translation>高調波電圧のTHD (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage THD (B)</source>
+        <translation>高調波電圧のTHD (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage THD (C)</source>
+        <translation>高調波電圧のTHD (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage angle</source>
+        <translation>高調波電圧の角度</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage angle (A)</source>
+        <translation>高調波電圧の角度 (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage angle (B)</source>
+        <translation>高調波電圧の角度 (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage angle (C)</source>
+        <translation>高調波電圧の角度 (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage angle (N)</source>
+        <translation>高調波電圧の角度 (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage magnitude</source>
+        <translation>高調波電圧の大きさ</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage magnitude (A)</source>
+        <translation>A相の高調波電圧の大きさ</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage magnitude (B)</source>
+        <translation>B相の高調波電圧の大きさ</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage magnitude (C)</source>
+        <translation>C相の高調波電圧の大きさ</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage magnitude (N)</source>
+        <translation>N相の高調波電圧の大きさ</translation>
+    </message>
+    <message>
+        <source>Harmonics 3ph</source>
+        <translation>3相高調波</translation>
+    </message>
+    <message>
+        <source>Harmonics3phase</source>
+        <translation>3相高調波</translation>
+    </message>
+    <message>
+        <source>IPFC</source>
+        <translation>IPFC</translation>
+    </message>
+    <message>
+        <source>Inter-Spatial grouping exchange</source>
+        <translation>空間間グループ交換</translation>
+    </message>
+    <message>
+        <source>LCC</source>
+        <translation>LCC</translation>
+    </message>
+    <message>
+        <source>LCC Pdc</source>
+        <translation>LCC直流電力</translation>
+    </message>
+    <message>
+        <source>LCC Vdc</source>
+        <translation>LCC直流電圧</translation>
+    </message>
+    <message>
+        <source>LCC extinction angle</source>
+        <translation>LCC消滅角</translation>
+    </message>
+    <message>
+        <source>LCC firing angle</source>
+        <translation>LCC印加角</translation>
+    </message>
+    <message>
+        <source>LCC loading</source>
+        <translation>LCC負荷</translation>
+    </message>
+    <message>
+        <source>LCC losses</source>
+        <translation>LCC損失</translation>
+    </message>
+    <message>
+        <source>LCC overlap angle</source>
+        <translation>LCC重複角</translation>
+    </message>
+    <message>
+        <source>LCC power &quot;from&quot; negative pole</source>
+        <translation>LCC負極からの電力</translation>
+    </message>
+    <message>
+        <source>LCC power &quot;from&quot; positive pole</source>
+        <translation>LCC正極からの電力</translation>
+    </message>
+    <message>
+        <source>LCC power &quot;to&quot;</source>
+        <translation>LCCへの電力</translation>
+    </message>
+    <message>
+        <source>LCC transformer tap</source>
+        <translation>LCC変圧器タップ</translation>
+    </message>
+    <message>
+        <source>SDDP scenario battery energy Mean</source>
+        <translation>SDDPシナリオバッテリーエネルギー平均</translation>
+    </message>
+    <message>
+        <source>SDDP scenario battery energy P10</source>
+        <translation>SDDPシナリオバッテリーエネルギー P10</translation>
+    </message>
+    <message>
+        <source>SDDP scenario battery energy P50</source>
+        <translation>SDDPシナリオバッテリーエネルギー P50</translation>
+    </message>
+    <message>
+        <source>SDDP scenario battery energy P90</source>
+        <translation>SDDPシナリオバッテリーエネルギー P90</translation>
+    </message>
+    <message>
+        <source>SDDP scenario fluid level Mean</source>
+        <translation>SDDPシナリオ流体レベル平均</translation>
+    </message>
+    <message>
+        <source>SDDP scenario fluid level P10</source>
+        <translation>SDDPシナリオ流体レベル P10</translation>
+    </message>
+    <message>
+        <source>SDDP scenario fluid level P50</source>
+        <translation>SDDPシナリオ流体レベル P50</translation>
+    </message>
+    <message>
+        <source>SDDP scenario fluid level P90</source>
+        <translation>SDDPシナリオ流体レベル P90</translation>
+    </message>
+    <message>
+        <source>SDDP scenario water value Mean</source>
+        <translation>SDDPシナリオ水値平均</translation>
+    </message>
+    <message>
+        <source>SDDP scenario water value P10</source>
+        <translation>SDDPシナリオ水値 P10</translation>
+    </message>
+    <message>
+        <source>SDDP scenario water value P50</source>
+        <translation>SDDPシナリオ水値 P50</translation>
+    </message>
+    <message>
+        <source>SDDP scenario water value P90</source>
+        <translation>SDDPシナリオ水値 P90</translation>
+    </message>
+    <message>
+        <source>SSSC</source>
+        <translation>SSSC</translation>
+    </message>
+    <message>
+        <source>STATCOM</source>
+        <translation>STATCOM</translation>
+    </message>
+    <message>
+        <source>SVC</source>
+        <translation>SVC</translation>
+    </message>
+    <message>
+        <source>Synchronous compensator</source>
+        <translation>同期コンデンサ</translation>
+    </message>
+    <message>
+        <source>TCSC</source>
+        <translation>TCSC</translation>
+    </message>
+    <message>
+        <source>Branch current angle &quot;from&quot; (0)</source>
+        <translation>分岐電流角「from」 (0)</translation>
+    </message>
+    <message>
+        <source>Branch current angle &quot;from&quot; (1)</source>
+        <translation>分岐電流角「from」 (1)</translation>
+    </message>
+    <message>
+        <source>Branch current angle &quot;from&quot; (2)</source>
+        <translation>分岐電流角「from」 (2)</translation>
+    </message>
+    <message>
+        <source>Branch current module &quot;from&quot; (0)</source>
+        <translation>分岐電流モジュール「from」 (0)</translation>
+    </message>
+    <message>
+        <source>Branch current module &quot;from&quot; (1)</source>
+        <translation>分岐電流モジュール「from」 (1)</translation>
+    </message>
+    <message>
+        <source>Branch current module &quot;from&quot; (2)</source>
+        <translation>分岐電流モジュール「from」 (2)</translation>
+    </message>
+    <message>
+        <source>Imf: Current module &quot;from&quot;</source>
+        <translation>Imf: 電流モジュール「from」</translation>
+    </message>
+    <message>
+        <source>Imf: Current module &quot;from&quot; A</source>
+        <translation>Imf: 電流モジュール「from」 A</translation>
+    </message>
+    <message>
+        <source>Imf: Current module &quot;from&quot; B</source>
+        <translation>Imf: 電流モジュール「from」 B</translation>
+    </message>
+    <message>
+        <source>Imf: Current module &quot;from&quot; C</source>
+        <translation>Imf: 電流モジュール「from」 C</translation>
+    </message>
+    <message>
+        <source>Imt: Current module &quot;to&quot;</source>
+        <translation>Imt: 電流モジュール「to」</translation>
+    </message>
+    <message>
+        <source>Short circuit current angle</source>
+        <translation>短絡電流角</translation>
+    </message>
+    <message>
+        <source>Short circuit current angle A</source>
+        <translation>短絡電流角 A</translation>
+    </message>
+    <message>
+        <source>Short circuit current angle B</source>
+        <translation>短絡電流角 B</translation>
+    </message>
+    <message>
+        <source>Short circuit current angle C</source>
+        <translation>短絡電流角 C</translation>
+    </message>
+    <message>
+        <source>Short circuit current module</source>
+        <translation>短絡電流モジュール</translation>
+    </message>
+    <message>
+        <source>Short circuit current module A</source>
+        <translation>短絡電流モジュール A</translation>
+    </message>
+    <message>
+        <source>Short circuit current module B</source>
+        <translation>短絡電流モジュール B</translation>
+    </message>
+    <message>
+        <source>Short circuit current module C</source>
+        <translation>短絡電流モジュール C</translation>
+    </message>
+    <message>
+        <source>θIf: Current angle &quot;from&quot;</source>
+        <translation>θIf: 「からの」電流角</translation>
+    </message>
+    <message>
+        <source>θIf: Current angle &quot;from&quot; A</source>
+        <translation>θIf: 「からの」電流角 A</translation>
+    </message>
+    <message>
+        <source>θIf: Current angle &quot;from&quot; B</source>
+        <translation>θIf: 「からの」電流角 B</translation>
+    </message>
+    <message>
+        <source>θIf: Current angle &quot;from&quot; C</source>
+        <translation>θIf: 「からの」電流角 C</translation>
+    </message>
+    <message>
+        <source>θIt: Current angle &quot;to&quot;</source>
+        <translation>θIt: 「への」電流角</translation>
+    </message>
 </context>
 <context>
     <name>VerticalHeaderWidthResizer</name>
     <message>
         <source>Resize index column</source>
         <translation>インデックス列のサイズ変更</translation>
+    </message>
+</context>
+<context>
+    <name>VideoSettingsWindow</name>
+    <message>
+        <location filename="../Diagrams/VideoSettings/video_settings.ui" line="1"/>
+        <source>Record video</source>
+        <translation>ビデオを録画する</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/VideoSettings/video_settings.ui" line="1"/>
+        <source>Video FPS</source>
+        <translation>ビデオFPS</translation>
+    </message>
+</context>
+<context>
+    <name>VirtualNodeGraphic</name>
+    <message>
+        <source>Expand schematic</source>
+        <translation>回路図を展開する</translation>
+    </message>
+    <message>
+        <source>New diagram from here</source>
+        <translation>ここから新しいダイアグラムを作成</translation>
+    </message>
+    <message>
+        <source>Open source diagram</source>
+        <translation>ソースダイアグラムを開く</translation>
+    </message>
+    <message>
+        <source>The represented bus is no longer available.</source>
+        <translation>表現されたバスは利用できなくなりました。</translation>
+    </message>
+    <message>
+        <source>The source diagram is no longer available.</source>
+        <translation>ソースダイアグラムは利用できなくなりました。</translation>
     </message>
 </context>
 <context>
@@ -14596,6 +24576,13 @@ You need to load or create a grid!</source>
 </context>
 <context>
     <name>VscDeviceEditor</name>
+    <message>
+        <source>VSC editor</source>
+        <translation type="vanished">VSCエディタ</translation>
+    </message>
+</context>
+<context>
+    <name>VscDeviceEditorDialog</name>
     <message>
         <source>VSC editor</source>
         <translation>VSCエディタ</translation>
@@ -14708,6 +24695,13 @@ You need to load or create a grid!</source>
     </message>
 </context>
 <context>
+    <name>WindowManager</name>
+    <message>
+        <source>Detach tab</source>
+        <translation>タブを分離</translation>
+    </message>
+</context>
+<context>
     <name>mainWindow</name>
     <message>
         <location filename="../Main/MainWindow.ui" line="31"/>
@@ -14715,235 +24709,183 @@ You need to load or create a grid!</source>
         <translation>VeraGrid</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="86"/>
-        <location filename="../Main/MainWindow.ui" line="11255"/>
+        <location filename="../Main/MainWindow.ui" line="286"/>
         <source>Model</source>
         <translation>モデル</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="127"/>
-        <location filename="../Main/MainWindow.ui" line="257"/>
-        <location filename="../Main/MainWindow.ui" line="294"/>
         <source>Diagrams</source>
-        <translation>図表</translation>
+        <translation type="vanished">図表</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="260"/>
         <source>Diagrams settings and control</source>
-        <translation>ダイアグラムの設定と制御</translation>
+        <translation type="vanished">ダイアグラムの設定と制御</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="330"/>
         <source>Search diagram by name</source>
-        <translation>名前で図を検索</translation>
+        <translation type="vanished">名前で図を検索</translation>
     </message>
     <message>
         <source>List of available diagrams</source>
         <translation type="vanished">利用可能な図のリスト</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="389"/>
         <source>Map settings</source>
-        <translation>マップ設定</translation>
+        <translation type="vanished">マップ設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="416"/>
         <source>Map tile provider</source>
-        <translation>マップタイルプロバイダー</translation>
+        <translation type="vanished">マップタイルプロバイダー</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="423"/>
         <source>Map tile provides (map background)</source>
-        <translation>マップ タイルが提供する (マップの背景)</translation>
+        <translation type="vanished">マップ タイルが提供する (マップの背景)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="436"/>
         <source>Preset</source>
-        <translation>プリセット</translation>
+        <translation type="vanished">プリセット</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="464"/>
         <source>Apply country meaningful sizes</source>
-        <translation>国に意味のあるサイズを適用する</translation>
+        <translation type="vanished">国に意味のあるサイズを適用する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="478"/>
         <source>Apply region meaningful sizes</source>
-        <translation>領域に意味のあるサイズを適用する</translation>
+        <translation type="vanished">領域に意味のあるサイズを適用する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="492"/>
         <source>Apply municipality meaningful sizes</source>
-        <translation>自治体に意味のあるサイズを適用する</translation>
+        <translation type="vanished">自治体に意味のあるサイズを適用する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="506"/>
         <source>Apply street meaningful sizes</source>
-        <translation>通りに意味のあるサイズを適用する</translation>
+        <translation type="vanished">通りに意味のあるサイズを適用する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="529"/>
         <source>Node size</source>
-        <translation>ノードサイズ</translation>
+        <translation type="vanished">ノードサイズ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="557"/>
         <source>Maximum node / substation sizes</source>
-        <translation>ノード/変電所の最大サイズ</translation>
+        <translation type="vanished">ノード/変電所の最大サイズ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="560"/>
-        <location filename="../Main/MainWindow.ui" line="585"/>
-        <location filename="../Main/MainWindow.ui" line="647"/>
-        <location filename="../Main/MainWindow.ui" line="672"/>
-        <location filename="../Main/MainWindow.ui" line="713"/>
         <source> px</source>
-        <translation>ピクセル</translation>
+        <translation type="vanished">ピクセル</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="582"/>
         <source>Minimum node / substation sizes</source>
-        <translation>ノード/変電所の最小サイズ</translation>
+        <translation type="vanished">ノード/変電所の最小サイズ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="616"/>
         <source>Branch size</source>
-        <translation>枝のサイズ</translation>
+        <translation type="vanished">枝のサイズ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="644"/>
         <source>Minimum branch sizes</source>
-        <translation>最小ブランチサイズ</translation>
+        <translation type="vanished">最小ブランチサイズ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="669"/>
         <source>Maximum branch sizes</source>
-        <translation>最大ブランチサイズ</translation>
+        <translation type="vanished">最大ブランチサイズ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="703"/>
         <source>Arrow size</source>
-        <translation>矢印のサイズ</translation>
+        <translation type="vanished">矢印のサイズ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="710"/>
         <source>Branch arrow sizes</source>
-        <translation>分岐矢印のサイズ</translation>
+        <translation type="vanished">分岐矢印のサイズ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="735"/>
         <source>Width based on flow</source>
-        <translation>流れに基づく幅</translation>
+        <translation type="vanished">流れに基づく幅</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="745"/>
         <source>Redraw the map or schematic with the new parameters</source>
-        <translation>新しいパラメータを使用してマップまたは回路図を再描画します</translation>
+        <translation type="vanished">新しいパラメータを使用してマップまたは回路図を再描画します</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="748"/>
         <source>Redraw</source>
-        <translation>再描画</translation>
+        <translation type="vanished">再描画</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="784"/>
         <source>Schematic settings</source>
-        <translation>回路図の設定</translation>
+        <translation type="vanished">回路図の設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="811"/>
         <source>Default voltage</source>
-        <translation>デフォルト電圧</translation>
+        <translation type="vanished">デフォルト電圧</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="818"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Bus default voltage&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This is the voltage that drag&amp;amp;drop buses have when they are created from the schematic.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;バスのデフォルト電圧&lt;/span&gt;&lt;/p&gt;&lt;p&gt;これは、ドラッグ アンド ドロップ バスが回路図から作成されたときの電圧です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;バスのデフォルト電圧&lt;/span&gt;&lt;/p&gt;&lt;p&gt;これは、ドラッグ アンド ドロップ バスが回路図から作成されたときの電圧です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="821"/>
         <source> kV</source>
-        <translation>kV</translation>
+        <translation type="vanished">kV</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="837"/>
         <source>Node expansion factor</source>
-        <translation>ノード拡張率</translation>
+        <translation type="vanished">ノード拡張率</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="844"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When expanding or contracting the distances between nodes, this is the factor that applies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ノード間の距離を拡大または縮小する場合、これが適用される係数です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ノード間の距離を拡大または縮小する場合、これが適用される係数です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="866"/>
-        <location filename="../Main/MainWindow.ui" line="890"/>
         <source>Ask before running the automatic grid layout. This is because you might have a layout already and ruin it accidentally.</source>
-        <translation>自動グリッド レイアウトを実行する前に確認してください。これは、すでにレイアウトがあり、誤ってそれを台無しにしてしまう可能性があるためです。</translation>
+        <translation type="vanished">自動グリッド レイアウトを実行する前に確認してください。これは、すでにレイアウトがあり、誤ってそれを台無しにしてしまう可能性があるためです。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="869"/>
         <source>Layout algorithm 
 (mark to ask)</source>
-        <translation>レイアウトアルゴリズム 
+        <translation type="vanished">レイアウトアルゴリズム 
 (質問するにはマークを付けてください)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="883"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Algorithm to use for the automatic &lt;/p&gt;&lt;p&gt;layout of the grid nodes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;自動処理に使用するアルゴリズム&lt;/p&gt;&lt;p&gt;グリッドノードのレイアウト&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;自動処理に使用するアルゴリズム&lt;/p&gt;&lt;p&gt;グリッドノードのレイアウト&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="893"/>
         <source>Use the objects&apos; color</source>
-        <translation>オブジェクトの色を使用する</translation>
+        <translation type="vanished">オブジェクトの色を使用する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="935"/>
-        <location filename="../Main/MainWindow.ui" line="3694"/>
-        <location filename="../Main/MainWindow.ui" line="5989"/>
         <source>General settings</source>
-        <translation>一般設定</translation>
+        <translation type="vanished">一般設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="968"/>
         <source>Palette</source>
-        <translation>パレット</translation>
+        <translation type="vanished">パレット</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="975"/>
         <source>Select the colour palette</source>
-        <translation>カラーパレットを選択してください</translation>
+        <translation type="vanished">カラーパレットを選択してください</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="982"/>
         <source>Export resolution</source>
-        <translation>エクスポート解像度</translation>
+        <translation type="vanished">エクスポート解像度</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="989"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Resolution factor.&lt;/p&gt;&lt;p&gt;1K = 1920 x 1080 pixels&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;解像度係数。&lt;/p&gt;&lt;p&gt;1K = 1920 x 1080 ピクセル&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;解像度係数。&lt;/p&gt;&lt;p&gt;1K = 1920 x 1080 ピクセル&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="992"/>
         <source> K</source>
-        <translation>K</translation>
+        <translation type="vanished">K</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1008"/>
         <source>Video FPS</source>
-        <translation>ビデオFPS</translation>
+        <translation type="vanished">ビデオFPS</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1015"/>
         <source>Video frames per second</source>
-        <translation>1 秒あたりのビデオ フレーム数</translation>
+        <translation type="vanished">1 秒あたりのビデオ フレーム数</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1018"/>
         <source> FPS</source>
-        <translation>FPS</translation>
+        <translation type="vanished">FPS</translation>
     </message>
     <message>
         <source>Plotting style</source>
@@ -14954,395 +24896,391 @@ You need to load or create a grid!</source>
         <translation type="vanished">MatPlotlib から選択できる印刷スタイル</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1081"/>
         <source>Available results</source>
-        <translation>利用可能な結果</translation>
+        <translation type="vanished">利用可能な結果</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1094"/>
         <source>Color the grid with the selected study</source>
-        <translation>選択したスタディでグリッドに色を付けます</translation>
+        <translation type="vanished">選択したスタディでグリッドに色を付けます</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1135"/>
-        <location filename="../Main/MainWindow.ui" line="1588"/>
-        <location filename="../Main/MainWindow.ui" line="2278"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Time slider&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Move this time slider to select the appropriate time slot to view.&lt;/p&gt;&lt;p&gt;The first position sets the snapshot values, the rest attend to the time series values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;タイムスライダー&lt;/span&gt;&lt;/p&gt;&lt;p&gt;このタイム スライダを移動して、表示する適切なタイムスロットを選択します。&lt;/p&gt;&lt;p&gt;最初の位置はスナップショット値を設定し、残りは時系列値に対応します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;タイムスライダー&lt;/span&gt;&lt;/p&gt;&lt;p&gt;このタイム スライダを移動して、表示する適切なタイムスロットを選択します。&lt;/p&gt;&lt;p&gt;最初の位置はスナップショット値を設定し、残りは時系列値に対応します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1150"/>
-        <location filename="../Main/MainWindow.ui" line="1604"/>
-        <location filename="../Main/MainWindow.ui" line="2347"/>
         <source>Snapshot</source>
-        <translation>スナップショット</translation>
+        <translation type="vanished">スナップショット</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1171"/>
         <source>Scenarios</source>
-        <translation>シナリオ</translation>
+        <translation type="vanished">シナリオ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1174"/>
         <source>Scenarios selection and control</source>
-        <translation>シナリオの選択と制御</translation>
+        <translation type="vanished">シナリオの選択と制御</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1221"/>
-        <location filename="../Main/MainWindow.ui" line="1718"/>
-        <location filename="../Main/MainWindow.ui" line="2716"/>
-        <location filename="../Main/MainWindow.ui" line="10698"/>
-        <location filename="../Main/MainWindow.ui" line="10712"/>
-        <location filename="../Main/MainWindow.ui" line="10719"/>
-        <location filename="../Main/MainWindow.ui" line="10782"/>
-        <location filename="../Main/MainWindow.ui" line="10984"/>
         <source>...</source>
-        <translation>...</translation>
+        <translation type="vanished">...</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1236"/>
         <source>Variations</source>
-        <translation>バリエーション</translation>
+        <translation type="vanished">バリエーション</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1239"/>
         <source>Results variations control</source>
-        <translation>結果変動の制御</translation>
+        <translation type="vanished">結果変動の制御</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1280"/>
         <source>Database</source>
-        <translation>データベース</translation>
+        <translation type="vanished">データベース</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1347"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type anything to search the device. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type anything to search the device. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type anything to search the device. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1350"/>
         <source>Search device type</source>
-        <translation>デバイスタイプを検索</translation>
+        <translation type="vanished">デバイスタイプを検索</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1415"/>
         <source>Objects</source>
-        <translation>オブジェクト</translation>
+        <translation type="vanished">オブジェクト</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1466"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type anything to search on the name property. &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;For more advanced searches you can compose a filter expression:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Subjects:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj and idxobj allow accessing the objects that may be represented at the index or the columns. With these you can access their internal properties for filtering.&lt;/p&gt;&lt;p&gt;If none is specified idxobj is taken&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Operators:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;gt;, &amp;lt;, &amp;gt;=, &amp;lt;=, !=, =, like, notlike, starts, ends&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Examples:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Filter all object names that are similar to &apos;alba&apos; and their Vnom property &amp;gt; 200&lt;/p&gt;&lt;p&gt;-&amp;gt; idx&lt;span style=&quot; font-style:italic;&quot;&gt;obj.name like alba and idxobj.Vnom &amp;gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Equivalently:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;-&amp;gt; name like alba and Vnom &amp;gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;[Enter] to search &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;name プロパティで検索するものを入力します。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;より高度な検索を行うには、フィルター式を作成できます。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;主題:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;列、idx、val、colobj、idxobj&lt;/p&gt;&lt;p&gt;colorobj と idxobj を使用すると、インデックスまたは列で表されるオブジェクトにアクセスできます。これらを使用すると、フィルタリングのために内部プロパティにアクセスできます。&lt;/p&gt;&lt;p&gt;何も指定されていない場合は、idxobj が取得されます&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;オペレーター:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&gt;、&lt;、&gt;=、&lt;=、!=、=、好き、嫌い、開始、終了&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;例:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;「alba」とその Vnom プロパティ &gt; 200 に類似するすべてのオブジェクト名をフィルタリングします。&lt;/p&gt;&lt;p&gt;-&gt; idx&lt;span style=&quot; font-style:italic;&quot;&gt;obj.name (alba および idxobj.Vnom など) &gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;同様に:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;-&gt; alba や Vnom のような名前 &gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;[Enter]を押して検索します&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;name プロパティで検索するものを入力します。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;より高度な検索を行うには、フィルター式を作成できます。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;主題:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;列、idx、val、colobj、idxobj&lt;/p&gt;&lt;p&gt;colorobj と idxobj を使用すると、インデックスまたは列で表されるオブジェクトにアクセスできます。これらを使用すると、フィルタリングのために内部プロパティにアクセスできます。&lt;/p&gt;&lt;p&gt;何も指定されていない場合は、idxobj が取得されます&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;オペレーター:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&gt;、&lt;、&gt;=、&lt;=、!=、=、好き、嫌い、開始、終了&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;例:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;「alba」とその Vnom プロパティ &gt; 200 に類似するすべてのオブジェクト名をフィルタリングします。&lt;/p&gt;&lt;p&gt;-&gt; idx&lt;span style=&quot; font-style:italic;&quot;&gt;obj.name (alba および idxobj.Vnom など) &gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;同様に:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;-&gt; alba や Vnom のような名前 &gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;[Enter]を押して検索します&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1469"/>
         <source>Device smart search</source>
-        <translation>デバイススマート検索</translation>
+        <translation type="vanished">デバイススマート検索</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1476"/>
         <source>Smart filter</source>
-        <translation>スマートフィルター</translation>
+        <translation type="vanished">スマートフィルター</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1506"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Histogram&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run the histogram analysis of the selected data structure&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;ヒストグラム&lt;/span&gt;&lt;/p&gt;&lt;p&gt;選択したデータ構造のヒストグラム分析を実行します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;ヒストグラム&lt;/span&gt;&lt;/p&gt;&lt;p&gt;選択したデータ構造のヒストグラム分析を実行します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1553"/>
         <source>Select the time series point to search</source>
-        <translation>検索する時系列ポイントを選択します</translation>
+        <translation type="vanished">検索する時系列ポイントを選択します</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1560"/>
         <source>Search and navigate to the selected time series point</source>
-        <translation>選択した時系列ポイントを検索して移動します</translation>
+        <translation type="vanished">選択した時系列ポイントを検索して移動します</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1574"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Snapshot&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Assign the values of the selected time step into the snapshot&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;スナップショット&lt;/span&gt;&lt;/p&gt;&lt;p&gt;選択したタイムステップの値をスナップショットに割り当てます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;スナップショット&lt;/span&gt;&lt;/p&gt;&lt;p&gt;選択したタイムステップの値をスナップショットに割り当てます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1627"/>
         <source>Add new object</source>
-        <translation>新しいオブジェクトを追加する</translation>
+        <translation type="vanished">新しいオブジェクトを追加する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1641"/>
         <source>Delete selection</source>
-        <translation>選択範囲を削除</translation>
+        <translation type="vanished">選択範囲を削除</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1663"/>
         <source>Associations</source>
-        <translation>協会</translation>
+        <translation type="vanished">協会</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1773"/>
         <source>Time series</source>
-        <translation>時系列</translation>
+        <translation type="vanished">時系列</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1818"/>
         <source>Magnitude with profile</source>
-        <translation>プロファイル付きの大きさ</translation>
+        <translation type="vanished">プロファイル付きの大きさ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1825"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Create profiles&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This will create all the object&apos;s profiles&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;プロファイルの作成&lt;/span&gt;&lt;/p&gt;&lt;p&gt;これにより、すべてのオブジェクトのプロファイルが作成されます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;プロファイルの作成&lt;/span&gt;&lt;/p&gt;&lt;p&gt;これにより、すべてのオブジェクトのプロファイルが作成されます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1839"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Delete profiles&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This will delete all the profiles and leave the snapshot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;プロファイルの削除&lt;/span&gt;&lt;/p&gt;&lt;p&gt;これにより、すべてのプロファイルが削除され、スナップショットが残ります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;プロファイルの削除&lt;/span&gt;&lt;/p&gt;&lt;p&gt;これにより、すべてのプロファイルが削除され、スナップショットが残ります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1853"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Import profiles&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Import from data in CSV or Excel files&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;プロファイルをインポートする&lt;/span&gt;&lt;/p&gt;&lt;p&gt;CSV または Excel ファイルのデータからインポート&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;プロファイルをインポートする&lt;/span&gt;&lt;/p&gt;&lt;p&gt;CSV または Excel ファイルのデータからインポート&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1870"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Import profiles from grid models. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;This is, load many individual grids in any of the supported VeraGrid formats and take the operational data from them, aplying them to all the profiles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;グリッド モデルからプロファイルをインポートします。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;つまり、サポートされている VeraGrid 形式のいずれかで多くの個別のグリッドをロードし、そこから運用データを取得して、すべてのプロファイルに適用します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;グリッド モデルからプロファイルをインポートします。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;つまり、サポートされている VeraGrid 形式のいずれかで多くの個別のグリッドをロードし、そこから運用データを取得して、すべてのプロファイルに適用します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1887"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Time series  crop to the selected time interval&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;時系列を選択した時間間隔にクロップします&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;時系列を選択した時間間隔にクロップします&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1904"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Time series crop to the clusteres time indices.&lt;/p&gt;&lt;p&gt;For that you need cluster simulation in memory&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;時系列はクラスターの時間インデックスにクロップされます。&lt;/p&gt;&lt;p&gt;そのためにはメモリ内でのクラスター シミュレーションが必要です&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;時系列はクラスターの時間インデックスにクロップされます。&lt;/p&gt;&lt;p&gt;そのためにはメモリ内でのクラスター シミュレーションが必要です&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1934"/>
         <source>Plot the selected object&apos;s profile</source>
-        <translation>選択したオブジェクトのプロファイルをプロットします</translation>
+        <translation type="vanished">選択したオブジェクトのプロファイルをプロットします</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1985"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Copy data&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Copy displayed profile&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;データをコピーする&lt;/span&gt;&lt;/p&gt;&lt;p&gt;表示されているプロファイルをコピーする&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;データをコピーする&lt;/span&gt;&lt;/p&gt;&lt;p&gt;表示されているプロファイルをコピーする&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2002"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Paste data&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Paste clipboard into the displayed profile&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;データの貼り付け&lt;/span&gt;&lt;/p&gt;&lt;p&gt;表示されたプロファイルにクリップボードを貼り付けます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;データの貼り付け&lt;/span&gt;&lt;/p&gt;&lt;p&gt;表示されたプロファイルにクリップボードを貼り付けます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2016"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Copy profile&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Copy the current profile into the profile selected by the drop-down selector&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;プロファイルをコピーする&lt;/span&gt;&lt;/p&gt;&lt;p&gt;現在のプロファイルをドロップダウン セレクターで選択したプロファイルにコピーします&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;プロファイルをコピーする&lt;/span&gt;&lt;/p&gt;&lt;p&gt;現在のプロファイルをドロップダウン セレクターで選択したプロファイルにコピーします&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2036"/>
         <source>Profile where to copy the current profile</source>
-        <translation>現在のプロファイルをコピーするプロファイル</translation>
+        <translation type="vanished">現在のプロファイルをコピーするプロファイル</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2056"/>
         <source>Add value to the profile</source>
-        <translation>プロフィールに価値を加える</translation>
+        <translation type="vanished">プロフィールに価値を加える</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2070"/>
         <source>Subtract value from the profile</source>
-        <translation>プロファイルから値を減算します</translation>
+        <translation type="vanished">プロファイルから値を減算します</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2084"/>
         <source>Multiply the profile by a value</source>
-        <translation>プロファイルに値を乗算します</translation>
+        <translation type="vanished">プロファイルに値を乗算します</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2098"/>
         <source>Divide the profile by a value</source>
-        <translation>プロファイルを値で除算する</translation>
+        <translation type="vanished">プロファイルを値で除算する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2112"/>
         <source>Set the value to all or to the selection</source>
-        <translation>値をすべてまたは選択範囲に設定します</translation>
+        <translation type="vanished">値をすべてまたは選択範囲に設定します</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2155"/>
+        <source>Use orders from device spectra</source>
+        <translation type="vanished">デバイススペクトルからの次数を使用</translation>
+    </message>
+    <message>
+        <source>Harmonic orders to simulate</source>
+        <translation type="vanished">シミュレーションする高調波次数</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation type="vanished">追加</translation>
+    </message>
+    <message>
+        <source>Remove selected</source>
+        <translation type="vanished">選択を削除</translation>
+    </message>
+    <message>
+        <source>Harmonics</source>
+        <translation type="vanished">高調波</translation>
+    </message>
+    <message>
+        <source>When checked, enforce branch phase angle difference limits (angle_min &lt;= theta_i - theta_j + phi_k &lt;= angle_max)</source>
+        <translation type="vanished">チェックした場合、分岐の位相角差制限を強制する (angle_min &lt;= theta_i - theta_j + phi_k &lt;= angle_max)</translation>
+    </message>
+    <message>
+        <source>Consider branch angle limits</source>
+        <translation type="vanished">分岐の角度制限を考慮する</translation>
+    </message>
+    <message>
+        <source>When checked, co-optimize AncillaryService reserve products in Linear OPF</source>
+        <translation type="vanished">チェックした場合、線形OPFで予備力製品の系統支援サービスを共同最適化する</translation>
+    </message>
+    <message>
+        <source>Consider ancillary services</source>
+        <translation type="vanished">系統支援サービスを考慮する</translation>
+    </message>
+    <message>
+        <source>Include fixed transformer tap magnitudes in linear OPF power flows. This does not optimize tap positions.</source>
+        <translation type="vanished">線形OPFの電力潮流に固定変圧器タップの大きさを含める。これはタップ位置を最適化しません。</translation>
+    </message>
+    <message>
+        <source>Consider tap magnitude</source>
+        <translation type="vanished">タップの大きさを考慮する</translation>
+    </message>
+    <message>
+        <source>Consider contingencies</source>
+        <translation type="vanished">偶発事象を考慮する</translation>
+    </message>
+    <message>
+        <source>Allow corrective post-contingency re-dispatch of VSC/HVDC converters in N-1. Unchecked enforces preventive N-1 security (validated default).</source>
+        <translation type="vanished">N-1におけるVSC/HVDCコンバータの是正的な事後偶発事象再配電を許可する。チェックを外すと予防的なN-1セキュリティが強制される（検証済みデフォルト）。</translation>
+    </message>
+    <message>
+        <source>Corrective contingencies (post-contingency HVDC/VSC redispatch)</source>
+        <translation type="vanished">是正的な偶発事象（事後偶発事象HVDC/VSC再配電）</translation>
+    </message>
+    <message>
+        <source>Include HVDC/VSC converter flows in the exchange sensitivity (α) calculation (union with AC-only α). Unchecked uses converters as fixed setpoints (validated default).</source>
+        <translation type="vanished">交換感度 (α) の計算にHVDC/VSCコンバータの潮流を含める（ACのみのαとの和集合）。チェックを外すと、コンバータを固定設定点として使用する（検証済みデフォルト）。</translation>
+    </message>
+    <message>
+        <source>Include HVDC/VSC in exchange sensitivity (α)</source>
+        <translation type="vanished">交換感度 (α) にHVDC/VSCを含める</translation>
+    </message>
+    <message>
+        <source>Open scripting window</source>
+        <translation type="vanished">スクリプトウィンドウを開く</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="673"/>
         <source>Compiled arrays</source>
         <translation>コンパイルされた配列</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2204"/>
         <source>Export simulation data</source>
-        <translation>シミュレーションデータのエクスポート</translation>
+        <translation type="vanished">シミュレーションデータのエクスポート</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2224"/>
         <source>Update the islands dispayed</source>
-        <translation>表示された島を更新する</translation>
+        <translation type="vanished">表示された島を更新する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2264"/>
         <source>Copy to data frame to clipboard in array format</source>
-        <translation>データフレームを配列形式でクリップボードにコピー</translation>
+        <translation type="vanished">データフレームを配列形式でクリップボードにコピー</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2307"/>
         <source>Plot values</source>
-        <translation>値をプロットする</translation>
+        <translation type="vanished">値をプロットする</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2330"/>
         <source>Copy array to clipboard</source>
-        <translation>配列をクリップボードにコピー</translation>
+        <translation type="vanished">配列をクリップボードにコピー</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2366"/>
         <source>Comments</source>
-        <translation>コメント</translation>
+        <translation type="vanished">コメント</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2372"/>
         <source>Write here some comments about the grid</source>
-        <translation>ここにグリッドに関するコメントを書いてください</translation>
+        <translation type="vanished">ここにグリッドに関するコメントを書いてください</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2375"/>
         <source>Type here your comments about the model</source>
-        <translation>モデルに関するコメントをここに入力してください</translation>
+        <translation type="vanished">モデルに関するコメントをここに入力してください</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2391"/>
-        <location filename="../Main/MainWindow.ui" line="2456"/>
-        <location filename="../Main/MainWindow.ui" line="13051"/>
+        <location filename="../Main/MainWindow.ui" line="1666"/>
         <source>Results</source>
         <translation>結果</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2512"/>
         <source>Saved results in this file</source>
-        <translation>このファイルに保存された結果</translation>
+        <translation type="vanished">このファイルに保存された結果</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2568"/>
         <source>Tables</source>
-        <translation>テーブル</translation>
+        <translation type="vanished">テーブル</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2664"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Subjects:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj and idxobj allow accessing the objects that may be represented at the index or the columns. With these you can access their internal properties for filtering.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Operators:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;gt;, &amp;lt;, &amp;gt;=, &amp;lt;=, !=, =, like, notlike, starts, ends&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Examples:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The columns should not be column1 or column2, the values should be &amp;gt; 5 and the index be like ab of mn&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&amp;gt; &lt;span style=&quot; font-style:italic;&quot;&gt;col != [column1, column2] and val &amp;gt; 5 or idx like [ab, mn]&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Filter the table values that are between 0.5 and 20&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&amp;gt; &lt;span style=&quot; font-style:italic;&quot;&gt;val &amp;gt; 0.5 and val &amp;lt; 20.0&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;主題:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;列、idx、val、colobj、idxobj&lt;/p&gt;&lt;p&gt;colorobj と idxobj を使用すると、インデックスまたは列で表されるオブジェクトにアクセスできます。これらを使用すると、フィルタリングのために内部プロパティにアクセスできます。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;オペレーター:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&gt;、&lt;、&gt;=、&lt;=、!=、=、好き、嫌い、開始、終了&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;例:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;列は column1 または column2 であってはなりません。値は &gt; 5 であり、インデックスは ab of mn のようにする必要があります。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Col != [column1, column2] および val &gt; 5 または idx like [ab, mn]&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;0.5 ～ 20 の範囲のテーブル値をフィルターします。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;val &gt; 0.5 および val &lt; 20.0&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;主題:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;列、idx、val、colobj、idxobj&lt;/p&gt;&lt;p&gt;colorobj と idxobj を使用すると、インデックスまたは列で表されるオブジェクトにアクセスできます。これらを使用すると、フィルタリングのために内部プロパティにアクセスできます。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;オペレーター:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&gt;、&lt;、&gt;=、&lt;=、!=、=、好き、嫌い、開始、終了&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;例:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;列は column1 または column2 であってはなりません。値は &gt; 5 であり、インデックスは ab of mn のようにする必要があります。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Col != [column1, column2] および val &gt; 5 または idx like [ab, mn]&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;0.5 ～ 20 の範囲のテーブル値をフィルターします。&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;val &gt; 0.5 および val &lt; 20.0&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2667"/>
         <source>Results smart query</source>
-        <translation>スマートクエリの結果</translation>
+        <translation type="vanished">スマートクエリの結果</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2686"/>
-        <location filename="../Main/MainWindow.ui" line="2941"/>
         <source>Smart search</source>
-        <translation>スマート検索</translation>
+        <translation type="vanished">スマート検索</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2723"/>
         <source>Transpose the results</source>
-        <translation>結果を転置する</translation>
+        <translation type="vanished">結果を転置する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2737"/>
         <source>Results as cummulative density functions</source>
-        <translation>累積密度関数としての結果</translation>
+        <translation type="vanished">累積密度関数としての結果</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2754"/>
         <source>Results as absolute values</source>
-        <translation>絶対値としての結果</translation>
+        <translation type="vanished">絶対値としての結果</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2771"/>
         <source>Stacked plot</source>
-        <translation>積み上げプロット</translation>
+        <translation type="vanished">積み上げプロット</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2788"/>
         <source>Copy to data frame to clipboard</source>
-        <translation>データ フレームにクリップボードにコピー</translation>
+        <translation type="vanished">データ フレームにクリップボードにコピー</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2802"/>
         <source>Copy data in numpy format to clipboard</source>
-        <translation>データをnumpy形式でクリップボードにコピーします</translation>
+        <translation type="vanished">データをnumpy形式でクリップボードにコピーします</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2816"/>
-        <location filename="../Main/MainWindow.ui" line="11154"/>
         <source>Export data</source>
-        <translation>データのエクスポート</translation>
+        <translation type="vanished">データのエクスポート</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2830"/>
         <source>Plot the data in a separated window</source>
-        <translation>別のウィンドウにデータをプロットする</translation>
+        <translation type="vanished">別のウィンドウにデータをプロットする</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2868"/>
         <source>Dynamics</source>
-        <translation>ダイナミクス</translation>
+        <translation type="vanished">ダイナミクス</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2922"/>
         <source>Type the search term</source>
-        <translation>検索語を入力してください</translation>
+        <translation type="vanished">検索語を入力してください</translation>
     </message>
     <message>
         <source>Open the RMS pre-simulation dynamic plot editor</source>
         <translation type="vanished">RMS プレシミュレーション動的プロット エディターを開きます。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3880"/>
         <source>Name of the grid</source>
-        <translation>グリッド名</translation>
+        <translation type="vanished">グリッド名</translation>
     </message>
     <message>
         <source>Unlock the Interface</source>
         <translation type="vanished">インターフェースのロックを解除</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12877"/>
+        <location filename="../Main/MainWindow.ui" line="1585"/>
         <source>Add RMS event</source>
         <translation>RMSイベントの追加</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12880"/>
+        <location filename="../Main/MainWindow.ui" line="1588"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Add RMS event&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Open the Dynamic events editor preferring RMS events&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;RMSイベントの追加&lt;/span&gt;&lt;/p&gt;&lt;p&gt;RMSイベントを優先する動的イベントエディタを開きます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13102"/>
+        <location filename="../Main/MainWindow.ui" line="1717"/>
         <source>Candidate investment generator</source>
         <translation>候補投資ジェネレーター</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13105"/>
+        <location filename="../Main/MainWindow.ui" line="1720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Candidate investment generator&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Generate candidate reinforcements (new lines and upgrades) for N-1 violations via LODF/PTDF screening&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Candidate investment generator&lt;/span&gt;&lt;/p&gt;&lt;p&gt;候補の補強（新規送電線およびアップグレード）をN-1違反に対してLODF/PTDFスクリーニング経由で生成します&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13208"/>
+        <source>AI Chat</source>
+        <translation type="vanished">AIチャット</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1798"/>
         <source>Add EMT event</source>
         <translation>EMTイベントの追加</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13211"/>
+        <location filename="../Main/MainWindow.ui" line="1801"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Add EMT event&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Open the Dynamic events editor preferring EMT events&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;EMTイベントの追加&lt;/span&gt;&lt;/p&gt;&lt;p&gt;EMTイベントを優先する動的イベントエディタを開きます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13283"/>
+        <source>Dynamic models editor</source>
+        <translation type="vanished">動的モデルエディタ</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1840"/>
         <source>Community chat</source>
         <translation>コミュニティチャット</translation>
     </message>
@@ -15359,2086 +25297,2002 @@ You need to load or create a grid!</source>
         <translation type="vanished">EMT プロット</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2971"/>
         <source>Add new plot</source>
-        <translation>新しいプロットを追加</translation>
+        <translation type="vanished">新しいプロットを追加</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2985"/>
         <source>Remove selected plot</source>
-        <translation>選択したプロットを削除する</translation>
+        <translation type="vanished">選択したプロットを削除する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2999"/>
         <source>Display selected plot</source>
-        <translation>選択したプロットを表示する</translation>
+        <translation type="vanished">選択したプロットを表示する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3044"/>
         <source>Drag and drop the Var to the desired plot. Double click to plot directly.</source>
-        <translation>Var を目的のプロットにドラッグ アンド ドロップします。ダブルクリックして直接プロットします。</translation>
+        <translation type="vanished">Var を目的のプロットにドラッグ アンド ドロップします。ダブルクリックして直接プロットします。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3115"/>
         <source>Logs</source>
-        <translation>ログ</translation>
+        <translation type="vanished">ログ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3158"/>
         <source>Save the logs to a file</source>
-        <translation>ログをファイルに保存する</translation>
+        <translation type="vanished">ログをファイルに保存する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3187"/>
         <source>Report</source>
-        <translation>報告</translation>
+        <translation type="vanished">報告</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3212"/>
         <source>Scripting</source>
-        <translation>スクリプト作成</translation>
+        <translation type="vanished">スクリプト作成</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3297"/>
         <source>New script, will delete the existing code.</source>
-        <translation>新しいスクリプトは既存のコードを削除します。</translation>
+        <translation type="vanished">新しいスクリプトは既存のコードを削除します。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3311"/>
         <source>Save the current source code</source>
-        <translation>現在のソースコードを保存します</translation>
+        <translation type="vanished">現在のソースコードを保存します</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3332"/>
         <source>Name of the source code file</source>
-        <translation>ソースコードファイルの名前</translation>
+        <translation type="vanished">ソースコードファイルの名前</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3346"/>
         <source>Run the source code in the console</source>
-        <translation>コンソールでソースコードを実行する</translation>
+        <translation type="vanished">コンソールでソースコードを実行する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3412"/>
         <source>Python console</source>
-        <translation>Python コンソール</translation>
+        <translation type="vanished">Python コンソール</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3485"/>
         <source>Clear the console</source>
-        <translation>コンソールをクリアする</translation>
+        <translation type="vanished">コンソールをクリアする</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3513"/>
         <source>Source code</source>
-        <translation>ソースコード</translation>
+        <translation type="vanished">ソースコード</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3555"/>
         <source>Settings</source>
-        <translation>設定</translation>
+        <translation type="vanished">設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3894"/>
         <source>Frequency</source>
-        <translation>頻度</translation>
+        <translation type="vanished">頻度</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3784"/>
         <source>Snapshot time</source>
-        <translation>スナップショット時間</translation>
+        <translation type="vanished">スナップショット時間</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;System frequency&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This only has an effect in the program when computing lines&apos; per-unit impedance from ohm values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;システム周波数&lt;/span&gt;&lt;/p&gt;&lt;p&gt;これは、オーム値からラインの単位当たりのインピーダンスを計算する場合にプログラム内でのみ影響します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;システム周波数&lt;/span&gt;&lt;/p&gt;&lt;p&gt;これは、オーム値からラインの単位当たりのインピーダンスを計算する場合にプログラム内でのみ影響します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3844"/>
         <source> Hz</source>
-        <translation>Hz</translation>
+        <translation type="vanished">Hz</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3812"/>
         <source>Base power</source>
-        <translation>ベースパワー</translation>
+        <translation type="vanished">ベースパワー</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3877"/>
         <source>Name of the grid model</source>
-        <translation>グリッドモデルの名前</translation>
+        <translation type="vanished">グリッドモデルの名前</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3798"/>
         <source>Grid name</source>
-        <translation>グリッド名</translation>
+        <translation type="vanished">グリッド名</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3819"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Base power&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Despite all the bibliography, changing this number to anything other than 100 MVA, might change the meaning of what sensible per-unit voltage are.&lt;/p&gt;&lt;p&gt;So, don&apos;t touch it. To have power in kW, use the option at the loads, geneerators, etc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;ベースパワー&lt;/span&gt;&lt;/p&gt;&lt;p&gt;あらゆる参考文献にもかかわらず、この数値を 100 MVA 以外に変更すると、適切なユニットあたりの電圧の意味が変わる可能性があります。&lt;/p&gt;&lt;p&gt;だから、触らないでください。 kW で電力を供給するには、負荷、発電機などでオプションを使用します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;ベースパワー&lt;/span&gt;&lt;/p&gt;&lt;p&gt;あらゆる参考文献にもかかわらず、この数値を 100 MVA 以外に変更すると、適切なユニットあたりの電圧の意味が変わる可能性があります。&lt;/p&gt;&lt;p&gt;だから、触らないでください。 kW で電力を供給するには、負荷、発電機などでオプションを使用します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3822"/>
         <source> MVA</source>
-        <translation>MVA</translation>
+        <translation type="vanished">MVA</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3928"/>
         <source>Engine to be used when available</source>
-        <translation>利用可能な場合に使用されるエンジン</translation>
+        <translation type="vanished">利用可能な場合に使用されるエンジン</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3863"/>
         <source>Engine</source>
-        <translation>エンジン</translation>
+        <translation type="vanished">エンジン</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3887"/>
         <source>Language</source>
-        <translation>言語</translation>
+        <translation type="vanished">言語</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3870"/>
         <source>Dark mode</source>
-        <translation>ダークモード</translation>
+        <translation type="vanished">ダークモード</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3957"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Settings for state estimation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;状態推定の設定。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;状態推定の設定。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3994"/>
-        <location filename="../Main/MainWindow.ui" line="4004"/>
         <source>Power flow settings</source>
-        <translation>パワーフロー設定</translation>
+        <translation type="vanished">パワーフロー設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4001"/>
         <source>Pf</source>
-        <translation>Pf</translation>
+        <translation type="vanished">Pf</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4077"/>
         <source>Power flow</source>
-        <translation>パワーフロー</translation>
+        <translation type="vanished">パワーフロー</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4217"/>
         <source>PTDF / LODF</source>
-        <translation>PTDF / LODF</translation>
+        <translation type="vanished">PTDF / LODF</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4289"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Theoretically PTDF and LODF values should be in the range (-1, 1)&lt;br/&gt;However, this is not true in general for any grid due to the existence of antennas.&lt;br/&gt;With this option the values are truncated to the range (-1, 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;理論的には、PTDF と LODF の値は (-1, 1) の範囲内にある必要があります。&lt;br/&gt;ただし、アンテナが存在するため、これは一般にどのグリッドにも当てはまりません。&lt;br/&gt;このオプションを使用すると、値は範囲 (-1, 1) に切り捨てられます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;理論的には、PTDF と LODF の値は (-1, 1) の範囲内にある必要があります。&lt;br/&gt;ただし、アンテナが存在するため、これは一般にどのグリッドにも当てはまりません。&lt;br/&gt;このオプションを使用すると、値は範囲 (-1, 1) に切り捨てられます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4292"/>
         <source>Correct nonsense values</source>
-        <translation>ナンセンスな値を修正する</translation>
+        <translation type="vanished">ナンセンスな値を修正する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4302"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;With this option, the PTDF is computed such that the slack effects are distributed&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このオプションを使用すると、スラック効果が分散されるように PTDF が計算されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このオプションを使用すると、スラック効果が分散されるように PTDF が計算されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4305"/>
-        <location filename="../Main/MainWindow.ui" line="4547"/>
         <source>Distributed slack</source>
-        <translation>分散スラック</translation>
+        <translation type="vanished">分散スラック</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4315"/>
         <source>Threshold under which sensitivities are ignored when the PTDF is converted to sparse</source>
-        <translation>PTDF がスパースに変換されるときに感度が無視されるしきい値</translation>
+        <translation type="vanished">PTDF がスパースに変換されるときに感度が無視されるしきい値</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4334"/>
         <source>LODF threshold</source>
-        <translation>LODF しきい値</translation>
+        <translation type="vanished">LODF しきい値</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4378"/>
         <source>Threshold under which sensitivities are ignored when the LODF is converted to sparse</source>
-        <translation>LODF がスパースに変換されるときに感度が無視されるしきい値</translation>
+        <translation type="vanished">LODF がスパースに変換されるときに感度が無視されるしきい値</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4397"/>
         <source>PTDF threshold</source>
-        <translation>PTDF しきい値</translation>
+        <translation type="vanished">PTDF しきい値</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4436"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum numberof iterations to use.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Tipical values: &lt;/p&gt;&lt;p&gt;Newton Raphson: 5&lt;/p&gt;&lt;p&gt;Levenberg-Marquards: 20&lt;/p&gt;&lt;p&gt;Fast decoupled: 10&lt;/p&gt;&lt;p&gt;Others: 20&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用する反復の最大数。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;一般的な値:&lt;/p&gt;&lt;p&gt;ニュートン・ラフソン: 5&lt;/p&gt;&lt;p&gt;レーベンバーグ・マルカールズ: 20&lt;/p&gt;&lt;p&gt;高速デカップリング: 10&lt;/p&gt;&lt;p&gt;その他：20&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用する反復の最大数。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;一般的な値:&lt;/p&gt;&lt;p&gt;ニュートン・ラフソン: 5&lt;/p&gt;&lt;p&gt;レーベンバーグ・マルカールズ: 20&lt;/p&gt;&lt;p&gt;高速デカップリング: 10&lt;/p&gt;&lt;p&gt;その他：20&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4439"/>
         <source> iterations</source>
-        <translation>反復</translation>
+        <translation type="vanished">反復</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4461"/>
         <source>Find the tolerance that best represents the load values for power flow</source>
-        <translation>電力潮流の負荷値を最もよく表す許容誤差を見つけます</translation>
+        <translation type="vanished">電力潮流の負荷値を最もよく表す許容誤差を見つけます</translation>
     </message>
     <message>
         <source>Find</source>
         <translation type="vanished">探す</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4488"/>
         <source>Max. iterations</source>
-        <translation>最大。反復</translation>
+        <translation type="vanished">最大。反復</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4504"/>
         <source>General switch for generators remote voltage control</source>
-        <translation>発電機のリモート電圧制御用の一般的なスイッチ</translation>
+        <translation type="vanished">発電機のリモート電圧制御用の一般的なスイッチ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4507"/>
         <source>Control remote voltage</source>
-        <translation>リモート電圧を制御する</translation>
+        <translation type="vanished">リモート電圧を制御する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4514"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If the selected method does not converge, try a list of methods that may help&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;選択した方法が収束しない場合は、役立つ可能性のある方法のリストを試してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;選択した方法が収束しない場合は、役立つ可能性のある方法のリストを試してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4517"/>
         <source>Retry with other methods</source>
-        <translation>他の方法で再試行してください</translation>
+        <translation type="vanished">他の方法で再試行してください</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4527"/>
         <source>General switch for branches tap module control</source>
-        <translation>分岐タップモジュール制御用汎用スイッチ</translation>
+        <translation type="vanished">分岐タップモジュール制御用汎用スイッチ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4530"/>
         <source>Control tap module</source>
-        <translation>制御タップモジュール</translation>
+        <translation type="vanished">制御タップモジュール</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4537"/>
         <source>Apply impedance tolerances</source>
-        <translation>インピーダンス許容差を適用する</translation>
+        <translation type="vanished">インピーダンス許容差を適用する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4544"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If active, the slack power is distributed among the generators according to their installed power &amp;quot;Snom&amp;quot;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;アクティブな場合、スラック電力は、設置された電力「Snom」に従って発電機間で分配されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;アクティブな場合、スラック電力は、設置された電力「Snom」に従って発電機間で分配されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4554"/>
         <source>If checked, the power flow solution is initialized with a linear (so called DC) power flow first</source>
-        <translation>チェックすると、電力潮流ソリューションは最初に線形 (いわゆる DC) 電力潮流で初期化されます。</translation>
+        <translation type="vanished">チェックすると、電力潮流ソリューションは最初に線形 (いわゆる DC) 電力潮流で初期化されます。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4557"/>
         <source>Initialize angles</source>
-        <translation>角度を初期化する</translation>
+        <translation type="vanished">角度を初期化する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4564"/>
         <source>If active, the islands of a single node are ignored.</source>
-        <translation>アクティブな場合、単一ノードのアイランドは無視されます。</translation>
+        <translation type="vanished">アクティブな場合、単一ノードのアイランドは無視されます。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4567"/>
         <source>Ignore single node islands</source>
-        <translation>単一ノードのアイランドを無視する</translation>
+        <translation type="vanished">単一ノードのアイランドを無視する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4577"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If active, the Vm0 and Va0 properties of the bus objects are used to initialize the power flow simulation.&lt;/p&gt;&lt;p&gt;If you need this it is a sign of grid ill conditioning by something else like incorrect impedances of too much loading, specially reactive power that cannot be transported.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;アクティブな場合、バス オブジェクトの Vm0 プロパティと Va0 プロパティを使用して電力潮流シミュレーションが初期化されます。&lt;/p&gt;&lt;p&gt;これが必要な場合は、過大な負荷による不正なインピーダンス、特に輸送できない無効電力など、他の要因によるグリッドの状態異常の兆候です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;アクティブな場合、バス オブジェクトの Vm0 プロパティと Va0 プロパティを使用して電力潮流シミュレーションが初期化されます。&lt;/p&gt;&lt;p&gt;これが必要な場合は、過大な負荷による不正なインピーダンス、特に輸送できない無効電力など、他の要因によるグリッドの状態異常の兆候です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4580"/>
         <source>Use voltage guess</source>
-        <translation>電圧推測を使用する</translation>
+        <translation type="vanished">電圧推測を使用する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4587"/>
-        <location filename="../Main/MainWindow.ui" line="6073"/>
         <source>Add a results report in the logs</source>
-        <translation>結果レポートをログに追加する</translation>
+        <translation type="vanished">結果レポートをログに追加する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4590"/>
-        <location filename="../Main/MainWindow.ui" line="6076"/>
         <source>Add report</source>
-        <translation>レポートの追加</translation>
+        <translation type="vanished">レポートの追加</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4597"/>
         <source>General switch for reactive power limits control</source>
-        <translation>無効電力制限制御用の汎用スイッチ</translation>
+        <translation type="vanished">無効電力制限制御用の汎用スイッチ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4600"/>
-        <location filename="../Main/MainWindow.ui" line="5973"/>
         <source>Control Q limits</source>
-        <translation>Q リミットを制御する</translation>
+        <translation type="vanished">Q リミットを制御する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4607"/>
         <source>General switch for branches tap phase control</source>
-        <translation>分岐タップ位相制御用汎用スイッチ</translation>
+        <translation type="vanished">分岐タップ位相制御用汎用スイッチ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4610"/>
         <source>Control tap phase</source>
-        <translation>制御タップ位相</translation>
+        <translation type="vanished">制御タップ位相</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4617"/>
         <source>If checked, the controls are adjusted to their closest tap</source>
-        <translation>チェックすると、コントロールは最も近いタップに調整されます。</translation>
+        <translation type="vanished">チェックすると、コントロールは最も近いタップに調整されます。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4620"/>
         <source>Orthogonalize controls</source>
-        <translation>コントロールを直交化する</translation>
+        <translation type="vanished">コントロールを直交化する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4627"/>
         <source>Correct the branches resistance using the temperature</source>
-        <translation>温度を使用して分岐抵抗を補正する</translation>
+        <translation type="vanished">温度を使用して分岐抵抗を補正する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4630"/>
         <source>Apply temperature correction</source>
-        <translation>温度補正を適用する</translation>
+        <translation type="vanished">温度補正を適用する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4640"/>
-        <location filename="../Main/MainWindow.ui" line="5932"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Factor that multiplies each increment solution. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;各増分ソリューションを乗算する係数。&lt;/p&gt;&lt;p&gt;実際には、これは問題のある解決策を遅くするために使用されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;各増分ソリューションを乗算する係数。&lt;/p&gt;&lt;p&gt;実際には、これは問題のある解決策を遅くするために使用されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4643"/>
-        <location filename="../Main/MainWindow.ui" line="4692"/>
-        <location filename="../Main/MainWindow.ui" line="4745"/>
         <source> p.u.</source>
-        <translation>ぷー。</translation>
+        <translation type="vanished">ぷー。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4665"/>
         <source>Level of console information. 0: None, 1: some information, 2: all the information</source>
-        <translation>コンソール情報のレベル。 0: なし、1: 一部の情報、2: すべての情報</translation>
+        <translation type="vanished">コンソール情報のレベル。 0: なし、1: 一部の情報、2: すべての情報</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4675"/>
-        <location filename="../Main/MainWindow.ui" line="5217"/>
-        <location filename="../Main/MainWindow.ui" line="8681"/>
         <source>Solver</source>
-        <translation>ソルバー</translation>
+        <translation type="vanished">ソルバー</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4682"/>
-        <location filename="../Main/MainWindow.ui" line="5957"/>
         <source>Trust radius</source>
-        <translation>信頼半径</translation>
+        <translation type="vanished">信頼半径</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4689"/>
-        <location filename="../Main/MainWindow.ui" line="5345"/>
-        <location filename="../Main/MainWindow.ui" line="5891"/>
-        <location filename="../Main/MainWindow.ui" line="8160"/>
-        <location filename="../Main/MainWindow.ui" line="8584"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;メソッドのエラー許容度&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;メソッドのエラー許容度&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4695"/>
-        <location filename="../Main/MainWindow.ui" line="4748"/>
-        <location filename="../Main/MainWindow.ui" line="5348"/>
-        <location filename="../Main/MainWindow.ui" line="5894"/>
-        <location filename="../Main/MainWindow.ui" line="8163"/>
-        <location filename="../Main/MainWindow.ui" line="8587"/>
-        <location filename="../Main/MainWindow.ui" line="10119"/>
-        <location filename="../Main/MainWindow.ui" line="10381"/>
         <source>1e-</source>
-        <translation>1e-</translation>
+        <translation type="vanished">1e-</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4721"/>
         <source>Verbosity</source>
-        <translation>冗長性</translation>
+        <translation type="vanished">冗長性</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4728"/>
-        <location filename="../Main/MainWindow.ui" line="5325"/>
-        <location filename="../Main/MainWindow.ui" line="5878"/>
-        <location filename="../Main/MainWindow.ui" line="8240"/>
-        <location filename="../Main/MainWindow.ui" line="8623"/>
         <source>Tolerance</source>
-        <translation>許容範囲</translation>
+        <translation type="vanished">許容範囲</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4735"/>
         <source>Controls apply after</source>
-        <translation>コントロールは次の後に適用されます</translation>
+        <translation type="vanished">コントロールは次の後に適用されます</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4742"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;VeraGrid does not have an &amp;quot;outer loop&amp;quot;&lt;br/&gt;Instead, in iterative numerical methods (Newton-Raphson, Levenberg-Marquardt, Powell Dog Leg) the controls apply after a certain error threshold has been reached.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;VeraGrid には「外側ループ」がありません&lt;br/&gt;代わりに、反復数値法 (Newton-Raphson、Levenberg-Marquardt、Powell Dog Leg) では、特定の誤差しきい値に達した後に制御が適用されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;VeraGrid には「外側ループ」がありません&lt;br/&gt;代わりに、反復数値法 (Newton-Raphson、Levenberg-Marquardt、Powell Dog Leg) では、特定の誤差しきい値に達した後に制御が適用されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4768"/>
+        <source>Filter contingencies by</source>
+        <translation type="vanished">偶発事象をフィルタリングする基準</translation>
+    </message>
+    <message>
+        <source>Contingency power flow</source>
+        <translation type="vanished">偶発事象電力潮流</translation>
+    </message>
+    <message>
+        <source>Base power flow</source>
+        <translation type="vanished">ベース電力潮流</translation>
+    </message>
+    <message>
         <source>Continuation power flow settings</source>
-        <translation>継続電力流設定</translation>
+        <translation type="vanished">継続電力流設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4775"/>
         <source>Cpf</source>
-        <translation>CPF</translation>
+        <translation type="vanished">CPF</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4778"/>
         <source>Continuation power flow related settings</source>
-        <translation>継続電力潮流関連の設定</translation>
+        <translation type="vanished">継続電力潮流関連の設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4809"/>
         <source>Stop at</source>
-        <translation>に立ち寄ります</translation>
+        <translation type="vanished">に立ち寄ります</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4816"/>
         <source>Refer to the NTC areas (Linear tab)</source>
-        <translation>NTC エリア ([線形] タブ) を参照してください。</translation>
+        <translation type="vanished">NTC エリア ([線形] タブ) を参照してください。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4896"/>
         <source>Now</source>
-        <translation>今</translation>
+        <translation type="vanished">今</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4903"/>
         <source>Use departure and target points from time series</source>
-        <translation>時系列からの出発点と目標点を使用する</translation>
+        <translation type="vanished">時系列からの出発点と目標点を使用する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4913"/>
         <source>Available transfer capacity</source>
-        <translation>利用可能な転送容量</translation>
+        <translation type="vanished">利用可能な転送容量</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4927"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lambda factor&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ラムダ係数&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ラムダ係数&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4934"/>
-        <location filename="../Main/MainWindow.ui" line="5130"/>
         <source>Max. Iterations</source>
-        <translation>最大。反復</translation>
+        <translation type="vanished">最大。反復</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4941"/>
         <source>Target</source>
-        <translation>ターゲット</translation>
+        <translation type="vanished">ターゲット</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5043"/>
-        <location filename="../Main/MainWindow.ui" line="11569"/>
+        <location filename="../Main/MainWindow.ui" line="511"/>
         <source>Continuation power flow</source>
         <translation>継続電力の流れ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5061"/>
         <source>Simulation mode</source>
-        <translation>シミュレーションモード</translation>
+        <translation type="vanished">シミュレーションモード</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5068"/>
         <source>Increase system loading</source>
-        <translation>システム負荷を増やす</translation>
+        <translation type="vanished">システム負荷を増やす</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5112"/>
         <source>SE</source>
-        <translation>SE</translation>
+        <translation type="vanished">SE</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5140"/>
         <source>Observability analysis</source>
-        <translation>可観測性分析</translation>
+        <translation type="vanished">可観測性分析</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5210"/>
         <source>Fixed slack</source>
-        <translation>固定スラック</translation>
+        <translation type="vanished">固定スラック</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5312"/>
-        <location filename="../Main/MainWindow.ui" line="12907"/>
+        <location filename="../Main/MainWindow.ui" line="1603"/>
         <source>State estimation</source>
         <translation>状態推定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5364"/>
         <source>Prefer correct</source>
-        <translation>正しいほうがいい</translation>
+        <translation type="vanished">正しいほうがいい</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5371"/>
         <source>Add pseudo measurements</source>
-        <translation>疑似測定の追加</translation>
+        <translation type="vanished">疑似測定の追加</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5378"/>
         <source>Measurements profiling</source>
-        <translation>測定プロファイリング</translation>
+        <translation type="vanished">測定プロファイリング</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5402"/>
-        <location filename="../Main/MainWindow.ui" line="5412"/>
         <source>Optimal power flow settings</source>
-        <translation>最適なパワーフロー設定</translation>
+        <translation type="vanished">最適なパワーフロー設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5409"/>
         <source>Opf</source>
-        <translation>オプフ</translation>
+        <translation type="vanished">オプフ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5424"/>
         <source>Linear settings</source>
-        <translation>リニア設定</translation>
+        <translation type="vanished">リニア設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5560"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the time grouping to possibly shorten the solution time.&lt;/p&gt;&lt;p&gt;This splits the time series by week, month, etc. and the subproblems are solved sequentially.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;解決時間を短縮できる可能性がある場合は、時間グループを選択します。&lt;/p&gt;&lt;p&gt;これにより、時系列が週、月などごとに分割され、部分問題が順番に解決されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;解決時間を短縮できる可能性がある場合は、時間グループを選択します。&lt;/p&gt;&lt;p&gt;これにより、時系列が週、月などごとに分割され、部分問題が順番に解決されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5594"/>
         <source>Consider per-area generation spinning reserve</source>
-        <translation>エリアごとの発電予備力を考慮する</translation>
+        <translation type="vanished">エリアごとの発電予備力を考慮する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5597"/>
         <source>Spinning reserve</source>
-        <translation>スピニングリザーブ</translation>
+        <translation type="vanished">スピニングリザーブ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5709"/>
         <source>Instead of using the generation, loads cost for dispatching, use the GLSK (Generation, Load Shift Keys)</source>
-        <translation>生成を使用する代わりに、ディスパッチングのコストをロードし、GLSK (生成、シフト キーのロード) を使用します。</translation>
+        <translation type="vanished">生成を使用する代わりに、ディスパッチングのコストをロードし、GLSK (生成、シフト キーのロード) を使用します。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5712"/>
         <source>Use GSLK as costs</source>
-        <translation>GSLKをコストとして使用する</translation>
+        <translation type="vanished">GSLKをコストとして使用する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5475"/>
         <source>MIP framework</source>
-        <translation>MIPフレームワーク</translation>
+        <translation type="vanished">MIPフレームワーク</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5693"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked, the generation costs will use the quadratic coefficients cost, which will trigger a more complex formulation to approximate the quadratic thermal generation curve. Otherwise a linear model is used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると、発電コストは二次コスト係数を使用し、二次の火力発電コスト曲線を近似するための、より複雑な定式化が有効になります。チェックしない場合は線形モデルが使用されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると、発電コストは二次コスト係数を使用し、二次の火力発電コスト曲線を近似するための、より複雑な定式化が有効になります。チェックしない場合は線形モデルが使用されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5696"/>
         <source>Use quadratic costs</source>
-        <translation>二次コストを使用</translation>
+        <translation type="vanished">二次コストを使用</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5521"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the zonal grouping.&lt;br/&gt;When All (Copper plate) is selected, the branch restrictions are ignored&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ゾーンのグループ化を選択します。&lt;br/&gt;All (Copper plate) を選択すると分岐制限は無視されます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ゾーンのグループ化を選択します。&lt;br/&gt;All (Copper plate) を選択すると分岐制限は無視されます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5534"/>
         <source>Choose the external mixed integer framework</source>
-        <translation>外部混合整数フレームワークを選択する</translation>
+        <translation type="vanished">外部混合整数フレームワークを選択する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5501"/>
         <source>Time grouping</source>
-        <translation>時間のグループ化</translation>
+        <translation type="vanished">時間のグループ化</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5610"/>
         <source>Consider generation minimum up/down time</source>
-        <translation>世代の最小アップ/ダウンタイムを考慮する</translation>
+        <translation type="vanished">世代の最小アップ/ダウンタイムを考慮する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5613"/>
         <source>Consider min up/down time</source>
-        <translation>最小アップ/ダウンタイムを考慮する</translation>
+        <translation type="vanished">最小アップ/ダウンタイムを考慮する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5725"/>
         <source>When checked, the branch losses will be aproximated by a factor r * rate / (V^2)</source>
-        <translation>チェックすると、分岐損失は係数 r * rate / (V^2) で近似されます。</translation>
+        <translation type="vanished">チェックすると、分岐損失は係数 r * rate / (V^2) で近似されます。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5728"/>
         <source>Approximate losses</source>
-        <translation>おおよその損失額</translation>
+        <translation type="vanished">おおよその損失額</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5449"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select how the generation dispatch should behave&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;生成ディスパッチがどのように動作するかを選択します&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;生成ディスパッチがどのように動作するかを選択します&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5680"/>
         <source>Contingency tolerance</source>
-        <translation>不測の事態への耐性</translation>
+        <translation type="vanished">不測の事態への耐性</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5642"/>
         <source>LODF matrix tolerance choosing contingencies</source>
-        <translation>偶発性を選択する LODF マトリックスの許容誤差</translation>
+        <translation type="vanished">偶発性を選択する LODF マトリックスの許容誤差</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5626"/>
         <source>Consider the contingencies when dispatching</source>
-        <translation>派遣時には不測の事態を考慮する</translation>
+        <translation type="vanished">派遣時には不測の事態を考慮する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5629"/>
         <source>Compute contingencies</source>
-        <translation>不測の事態を計算する</translation>
+        <translation type="vanished">不測の事態を計算する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5757"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The program will save the MIP formulation and be displayed in the text tab of the results&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;プログラムは MIP 配合を保存し、結果のテキスト タブに表示します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;プログラムは MIP 配合を保存し、結果のテキスト タブに表示します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5760"/>
         <source>Report MIP formulation</source>
-        <translation>MIPの定式化を報告する</translation>
+        <translation type="vanished">MIPの定式化を報告する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5741"/>
         <source>Fix infeasible problems and rey with the relaxed problem. Applies to OPF and NTC</source>
-        <translation>実行不可能な問題を修正し、リラックスした問題を解決します。 OPF および NTC に適用</translation>
+        <translation type="vanished">実行不可能な問題を修正し、リラックスした問題を解決します。 OPF および NTC に適用</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5744"/>
         <source>Fix infeasibilities and retry</source>
-        <translation>実行不可能性を修正して再試行する</translation>
+        <translation type="vanished">実行不可能性を修正して再試行する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5664"/>
         <source>Consider generation ramps</source>
-        <translation>生成ランプの検討</translation>
+        <translation type="vanished">生成ランプの検討</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5667"/>
         <source>Consider ramps</source>
-        <translation>スロープを検討する</translation>
+        <translation type="vanished">スロープを検討する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5462"/>
         <source>Dispatch mode</source>
-        <translation>ディスパッチモード</translation>
+        <translation type="vanished">ディスパッチモード</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5488"/>
         <source>Choose the external mixed integer programming solver</source>
-        <translation>外部混合整数計画法ソルバーを選択する</translation>
+        <translation type="vanished">外部混合整数計画法ソルバーを選択する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5436"/>
         <source>Zone grouping</source>
-        <translation>ゾーンのグループ化</translation>
+        <translation type="vanished">ゾーンのグループ化</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="354"/>
         <source>Tree of available diagrams and categories</source>
-        <translation>利用可能な図表とカテゴリのツリー</translation>
+        <translation type="vanished">利用可能な図表とカテゴリのツリー</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4411"/>
+        <source>Scenario selection</source>
+        <translation type="vanished">シナリオ選択</translation>
+    </message>
+    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, the PTDF will be computed using the Jacobian matricex instead of the Susceptance matrices, hence taking into account the initial voltage&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックを入れると、PTDFはサセプタンス行列ではなくヤコビ行列を使用して計算され、初期電圧が考慮されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックを入れると、PTDFはサセプタンス行列ではなくヤコビ行列を使用して計算され、初期電圧が考慮されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4414"/>
         <source>Use Jacobian based PTDF</source>
-        <translation>ヤコビベースのPTDFを使用</translation>
+        <translation type="vanished">ヤコビベースのPTDFを使用</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5779"/>
         <source>Nonlinear settings</source>
-        <translation>非線形設定</translation>
+        <translation type="vanished">非線形設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5804"/>
         <source>Interior point solver maximum number of iterations</source>
-        <translation>内点ソルバーの最大反復回数</translation>
+        <translation type="vanished">内点ソルバーの最大反復回数</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5807"/>
         <source>Iterations</source>
-        <translation>反復</translation>
+        <translation type="vanished">反復</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5820"/>
         <source>Initialize the interior point OPF with the power flow solution</source>
-        <translation>パワー フロー ソリューションを使用して内部点 OPF を初期化します。</translation>
+        <translation type="vanished">パワー フロー ソリューションを使用して内部点 OPF を初期化します。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5823"/>
         <source>Initialize with power flow</source>
-        <translation>パワーフローによる初期化</translation>
+        <translation type="vanished">パワーフローによる初期化</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5846"/>
         <source>Number of iterations of the method</source>
-        <translation>メソッドの反復回数</translation>
+        <translation type="vanished">メソッドの反復回数</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5875"/>
         <source>Interior point solver tolerance</source>
-        <translation>内点ソルバー許容差</translation>
+        <translation type="vanished">内点ソルバー許容差</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5916"/>
         <source>Interior point solver method</source>
-        <translation>内点ソルバー法</translation>
+        <translation type="vanished">内点ソルバー法</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5919"/>
         <source>IPS method</source>
-        <translation>IPS方式</translation>
+        <translation type="vanished">IPS方式</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5954"/>
         <source>Interior point trust radius</source>
-        <translation>内点の信頼半径</translation>
+        <translation type="vanished">内点の信頼半径</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5970"/>
         <source>General switch for reactive power limits control in the nonlinear optimal power flow</source>
-        <translation>非線形最適電力潮流における無効電力制限制御用の一般的なスイッチ</translation>
+        <translation type="vanished">非線形最適電力潮流における無効電力制限制御用の一般的なスイッチ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6001"/>
         <source>Verbosity level</source>
-        <translation>冗長レベル</translation>
+        <translation type="vanished">冗長レベル</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6014"/>
-        <location filename="../Main/MainWindow.ui" line="6290"/>
         <source>Skip generation limits</source>
-        <translation>スキップ世代制限</translation>
+        <translation type="vanished">スキップ世代制限</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6027"/>
         <source>Verbose</source>
-        <translation>冗長</translation>
+        <translation type="vanished">冗長</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6047"/>
         <source>Choose the optimal power flow method</source>
-        <translation>最適な電力潮流方式を選択する</translation>
+        <translation type="vanished">最適な電力潮流方式を選択する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6060"/>
-        <location filename="../Main/MainWindow.ui" line="6947"/>
-        <location filename="../Main/MainWindow.ui" line="9172"/>
-        <location filename="../Main/MainWindow.ui" line="10077"/>
-        <location filename="../Main/MainWindow.ui" line="10142"/>
         <source>Method</source>
-        <translation>方法</translation>
+        <translation type="vanished">方法</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6229"/>
         <source>Optimal Power Flow</source>
-        <translation>最適なパワーフロー</translation>
+        <translation type="vanished">最適なパワーフロー</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6240"/>
+        <source>Stochastic Dual Dynamic Programming settings</source>
+        <translation type="vanished">Stochastic Dual Dynamic Programming settings</translation>
+    </message>
+    <message>
+        <source>Sddp</source>
+        <translation type="vanished">Sddp</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1867"/>
+        <source>Stochastic Dual Dynamic Programming (SDDP)</source>
+        <translation>Stochastic Dual Dynamic Programming (SDDP)</translation>
+    </message>
+    <message>
+        <source>Stage and solver settings</source>
+        <translation type="vanished">Stage and solver settings</translation>
+    </message>
+    <message>
+        <source>Calendar stage grouping (Daily, Weekly, Monthly, Hourly, or NoGrouping)</source>
+        <translation type="vanished">Calendar stage grouping (Daily, Weekly, Monthly, Hourly, or NoGrouping)</translation>
+    </message>
+    <message>
+        <source>Stage length (0=Auto)</source>
+        <translation type="vanished">Stage length (0=Auto)</translation>
+    </message>
+    <message>
+        <source>Fixed number of time steps per stage (0 uses Time grouping above)</source>
+        <translation type="vanished">Fixed number of time steps per stage (0 uses Time grouping above)</translation>
+    </message>
+    <message>
+        <source> steps</source>
+        <translation type="vanished"> steps</translation>
+    </message>
+    <message>
+        <source>Network nodal/zonal representation for stage subproblems</source>
+        <translation type="vanished">Network nodal/zonal representation for stage subproblems</translation>
+    </message>
+    <message>
+        <source>Select how the generation dispatch should behave inside each SDDP stage</source>
+        <translation type="vanished">Select how the generation dispatch should behave inside each SDDP stage</translation>
+    </message>
+    <message>
+        <source>Inject learned SDDP Benders cuts into the terminal step of OPF Time Series runs</source>
+        <translation type="vanished">Inject learned SDDP Benders cuts into the terminal step of OPF Time Series runs</translation>
+    </message>
+    <message>
+        <source>Use SDDP cuts in OPF TS</source>
+        <translation type="vanished">Use SDDP cuts in OPF TS</translation>
+    </message>
+    <message>
+        <source>OPF cut stage</source>
+        <translation type="vanished">OPF cut stage</translation>
+    </message>
+    <message>
+        <source>Stage index whose learned Benders cuts are injected into OPF Time Series</source>
+        <translation type="vanished">Stage index whose learned Benders cuts are injected into OPF Time Series</translation>
+    </message>
+    <message>
+        <source>Export learned SDDP Benders cuts to a JSON file</source>
+        <translation type="vanished">Export learned SDDP Benders cuts to a JSON file</translation>
+    </message>
+    <message>
+        <source>Export cuts...</source>
+        <translation type="vanished">Export cuts...</translation>
+    </message>
+    <message>
+        <source>Import SDDP Benders cuts from a JSON file for warm-starting SDDP or OPF TS</source>
+        <translation type="vanished">Import SDDP Benders cuts from a JSON file for warm-starting SDDP or OPF TS</translation>
+    </message>
+    <message>
+        <source>Import cuts...</source>
+        <translation type="vanished">Import cuts...</translation>
+    </message>
+    <message>
+        <source>PAR(p) scenarios</source>
+        <translation type="vanished">PAR(p) scenarios</translation>
+    </message>
+    <message>
+        <source>Number of hydrological inflow regimes to generate with the PAR(p) generator</source>
+        <translation type="vanished">Number of hydrological inflow regimes to generate with the PAR(p) generator</translation>
+    </message>
+    <message>
+        <source>Fit a Periodic Autoregressive PAR(p) model to reservoir inflows and generate stochastic scenarios</source>
+        <translation type="vanished">Fit a Periodic Autoregressive PAR(p) model to reservoir inflows and generate stochastic scenarios</translation>
+    </message>
+    <message>
+        <source>Generate PAR(p) inflow scenarios</source>
+        <translation type="vanished">Generate PAR(p) inflow scenarios</translation>
+    </message>
+    <message>
+        <source>Algorithm and convergence</source>
+        <translation type="vanished">Algorithm and convergence</translation>
+    </message>
+    <message>
+        <source>Max iterations</source>
+        <translation type="vanished">Max iterations</translation>
+    </message>
+    <message>
+        <source>Maximum number of forward-backward SDDP iterations</source>
+        <translation type="vanished">Maximum number of forward-backward SDDP iterations</translation>
+    </message>
+    <message>
+        <source>Forward samples</source>
+        <translation type="vanished">Forward samples</translation>
+    </message>
+    <message>
+        <source>Number of Monte Carlo scenario paths sampled per forward pass</source>
+        <translation type="vanished">Number of Monte Carlo scenario paths sampled per forward pass</translation>
+    </message>
+    <message>
+        <source>Convergence tol.</source>
+        <translation type="vanished">Convergence tol.</translation>
+    </message>
+    <message>
+        <source>Relative convergence tolerance on lower bound stabilization</source>
+        <translation type="vanished">Relative convergence tolerance on lower bound stabilization</translation>
+    </message>
+    <message>
+        <source>Discount factor (γ)</source>
+        <translation type="vanished">Discount factor (γ)</translation>
+    </message>
+    <message>
+        <source>Per-stage discount factor γ in (0, 1]</source>
+        <translation type="vanished">Per-stage discount factor γ in (0, 1]</translation>
+    </message>
+    <message>
+        <source>Random seed</source>
+        <translation type="vanished">Random seed</translation>
+    </message>
+    <message>
+        <source>Random number generator seed for reproducible Monte Carlo sampling</source>
+        <translation type="vanished">Random number generator seed for reproducible Monte Carlo sampling</translation>
+    </message>
+    <message>
+        <source>Risk, boundary and cut pruning</source>
+        <translation type="vanished">Risk, boundary and cut pruning</translation>
+    </message>
+    <message>
+        <source>Multiverse</source>
+        <translation type="vanished">マルチバース</translation>
+    </message>
+    <message>
+        <source>Results variations</source>
+        <translation type="vanished">結果のバリエーション</translation>
+    </message>
+    <message>
+        <source>Protections</source>
+        <translation type="vanished">Protections</translation>
+    </message>
+    <message>
+        <source>Select a case or report to inspect its results</source>
+        <translation type="vanished">結果を検査するケースまたはレポートを選択</translation>
+    </message>
+    <message>
+        <source>Save plot as PNG or SVG</source>
+        <translation type="vanished">グラフをPNGまたはSVGとして保存</translation>
+    </message>
+    <message>
+        <source>Reset zoom and show the full plot</source>
+        <translation type="vanished">ズームをリセットし、完全なグラフを表示</translation>
+    </message>
+    <message>
+        <source>Details of the selected protection result</source>
+        <translation type="vanished">選択された保護結果の詳細</translation>
+    </message>
+    <message>
+        <source>Risk aversion (λ)</source>
+        <translation type="vanished">Risk aversion (λ)</translation>
+    </message>
+    <message>
+        <source>Weight λ in [0, 1] blending Risk-Neutral expectation (0) and CVaR_α (1)</source>
+        <translation type="vanished">Weight λ in [0, 1] blending Risk-Neutral expectation (0) and CVaR_α (1)</translation>
+    </message>
+    <message>
+        <source>CVaR quantile (α)</source>
+        <translation type="vanished">CVaR quantile (α)</translation>
+    </message>
+    <message>
+        <source>Tail probability quantile α in (0, 1] for Conditional Value-at-Risk</source>
+        <translation type="vanished">Tail probability quantile α in (0, 1] for Conditional Value-at-Risk</translation>
+    </message>
+    <message>
+        <source>Terminal water value</source>
+        <translation type="vanished">Terminal water value</translation>
+    </message>
+    <message>
+        <source>Marginal terminal water value slope appended after the final stage</source>
+        <translation type="vanished">Marginal terminal water value slope appended after the final stage</translation>
+    </message>
+    <message>
+        <source> LP/m3</source>
+        <translation type="vanished"> LP/m3</translation>
+    </message>
+    <message>
+        <source>Terminal battery value</source>
+        <translation type="vanished">終端バッテリー値</translation>
+    </message>
+    <message>
+        <source>Marginal terminal battery energy value slope appended after the final stage</source>
+        <translation type="vanished">最終ステージの後に付加される限界終端バッテリーエネルギー値の勾配</translation>
+    </message>
+    <message>
+        <source> curr/MWh</source>
+        <translation type="vanished">curr/MWh</translation>
+    </message>
+    <message>
+        <source>Max cuts/stage (0=All)</source>
+        <translation type="vanished">ステージあたりの最大カット数 (0=すべて)</translation>
+    </message>
+    <message>
+        <source>Maximum number of Benders cuts retained per stage after pruning (0 keeps all non-dominated cuts)</source>
+        <translation type="vanished">プルーニング後のステージあたりの保持するBendersカットの最大数 (0=非支配カットをすべて保持)</translation>
+    </message>
+    <message>
+        <source>Wrap Stage-0 storage subgradients around to the final stage to prevent end-of-horizon storage depletion</source>
+        <translation type="vanished">ホライゾン末期のストレージ枯渇を防ぐため、ステージ-0のストレージサブ勾配を最終ステージに巻き戻す</translation>
+    </message>
+    <message>
+        <source>Cyclic horizon</source>
+        <translation type="vanished">周期的なホライゾン</translation>
+    </message>
+    <message>
+        <source>Periodically prune dominated Benders cuts across visited trial states</source>
+        <translation type="vanished">訪問された試行状態全体にわたって、支配的なBendersカットを定期的にプルーニングする</translation>
+    </message>
+    <message>
+        <source>Prune dominated cuts</source>
+        <translation type="vanished">支配的なカットをプルーニングする</translation>
+    </message>
+    <message>
         <source>Net transfer capacity settings</source>
-        <translation>ネット転送容量の設定</translation>
+        <translation type="vanished">ネット転送容量の設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6247"/>
         <source>Ntc</source>
-        <translation>NTC</translation>
+        <translation type="vanished">NTC</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6250"/>
         <source>Network transfer capacity related settings</source>
-        <translation>ネットワーク転送容量関連の設定</translation>
+        <translation type="vanished">ネットワーク転送容量関連の設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6261"/>
         <source>Optimization</source>
-        <translation>最適化</translation>
+        <translation type="vanished">最適化</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6272"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This criteria springs from the ACER (Agency for the Cooperation for Energy Regulators).&lt;/p&gt;&lt;p&gt;It determines that a branch is only relevant to be considered in a NTC calculation if the flow due to the exchange is over a percentage (70%) &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;A branch is monitored only if:&lt;/p&gt;&lt;p&gt;(branch_rate * 70%) / branch_alpha &amp;lt;= total exchange rating&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;この基準は ACER (エネルギー規制当局協力機関) に基づいています。&lt;/p&gt;&lt;p&gt;交換によるフローが一定の割合 (70%) を超えている場合にのみ、分岐が NTC 計算で考慮されると判断されます。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;ブランチは次の場合にのみ監視されます。&lt;/p&gt;&lt;p&gt;(支店レート * 70%) / 支店アルファ &lt;= 合計為替レート&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;この基準は ACER (エネルギー規制当局協力機関) に基づいています。&lt;/p&gt;&lt;p&gt;交換によるフローが一定の割合 (70%) を超えている場合にのみ、分岐が NTC 計算で考慮されると判断されます。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;ブランチは次の場合にのみ監視されます。&lt;/p&gt;&lt;p&gt;(支店レート * 70%) / 支店アルファ &lt;= 合計為替レート&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6275"/>
         <source>Branch rating contribution (ACER)</source>
-        <translation>支店評価への貢献 (ACER)</translation>
+        <translation type="vanished">支店評価への貢献 (ACER)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6287"/>
         <source>If activated, the generation limits are not considered</source>
-        <translation>アクティブ化すると、世代制限は考慮されません。</translation>
+        <translation type="vanished">アクティブ化すると、世代制限は考慮されません。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6305"/>
-        <location filename="../Main/MainWindow.ui" line="7645"/>
         <source> MW</source>
-        <translation>MW</translation>
+        <translation type="vanished">MW</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6329"/>
         <source>If checked, the NTC optimization will use the system declared contingencies</source>
-        <translation>チェックすると、NTC 最適化ではシステムで宣言された緊急事態が使用されます。</translation>
+        <translation type="vanished">チェックすると、NTC 最適化ではシステムで宣言された緊急事態が使用されます。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6332"/>
         <source>Consider constingencies</source>
-        <translation>不測の事態を考慮する</translation>
+        <translation type="vanished">不測の事態を考慮する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6344"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A branch is monitored solely based on its contribution to the inter-area excahge sensitivity. Therefore a branch is selected if it&apos;s alpha value is greater than the set alpha %&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ブランチは、エリア間エクスチェンジ感度への寄与のみに基づいて監視されます。したがって、アルファ値が設定されたアルファ % より大きい場合、ブランチが選択されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ブランチは、エリア間エクスチェンジ感度への寄与のみに基づいて監視されます。したがって、アルファ値が設定されたアルファ % より大きい場合、ブランチが選択されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6347"/>
         <source>Branch exchange sensitivity (α)</source>
-        <translation>分岐交換感度（α）</translation>
+        <translation type="vanished">分岐交換感度（α）</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6362"/>
-        <location filename="../Main/MainWindow.ui" line="6512"/>
-        <location filename="../Main/MainWindow.ui" line="6611"/>
         <source>%</source>
-        <translation>%</translation>
+        <translation type="vanished">%</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6445"/>
         <source>Determine the branches that enter the optimization</source>
-        <translation>最適化に入るブランチを決定する</translation>
+        <translation type="vanished">最適化に入るブランチを決定する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6448"/>
         <source>Branch monitoring selection criteria</source>
-        <translation>ブランチ監視の選択基準</translation>
+        <translation type="vanished">ブランチ監視の選択基準</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6497"/>
-        <location filename="../Main/MainWindow.ui" line="7566"/>
-        <location filename="../Main/MainWindow.ui" line="13042"/>
-        <location filename="../Main/MainWindow.ui" line="13069"/>
+        <location filename="../Main/MainWindow.ui" line="1657"/>
+        <location filename="../Main/MainWindow.ui" line="1684"/>
         <source>Contingencies</source>
         <translation>不測の事態</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6509"/>
         <source>Minimum exchange contribution (Alpha)</source>
-        <translation>最小為替貢献額（アルファ）</translation>
+        <translation type="vanished">最小為替貢献額（アルファ）</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6530"/>
-        <location filename="../Main/MainWindow.ui" line="6533"/>
         <source>Transmission reliability margin (TRM)</source>
-        <translation>伝送信頼性マージン (TRM)</translation>
+        <translation type="vanished">伝送信頼性マージン (TRM)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6545"/>
         <source>More strict NTC Formulation: No slacks of any type and specific monitoring criteria</source>
-        <translation>より厳格な NTC 処方: いかなるタイプの緩みも含まず、特定の監視基準もありません</translation>
+        <translation type="vanished">より厳格な NTC 処方: いかなるタイプの緩みも含まず、特定の監視基準もありません</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6548"/>
         <source>Strict formulation</source>
-        <translation>厳密な定式化</translation>
+        <translation type="vanished">厳密な定式化</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6563"/>
-        <location filename="../Main/MainWindow.ui" line="6897"/>
         <source>General</source>
-        <translation>一般的な</translation>
+        <translation type="vanished">一般的な</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6587"/>
         <source>Loading threshold to report</source>
-        <translation>レポートする読み込みしきい値</translation>
+        <translation type="vanished">レポートする読み込みしきい値</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6599"/>
         <source>Transfer method</source>
-        <translation>転送方法</translation>
+        <translation type="vanished">転送方法</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6729"/>
         <source>Linear</source>
-        <translation>リニア</translation>
+        <translation type="vanished">リニア</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6746"/>
         <source>Transfer sensitivity threshold</source>
-        <translation>転送感度閾値</translation>
+        <translation type="vanished">転送感度閾値</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6758"/>
         <source>n-1 sensibility consideration</source>
-        <translation>n-1 の感性の考慮</translation>
+        <translation type="vanished">n-1 の感性の考慮</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6786"/>
         <source>Threshold used to discard insensitive branches</source>
-        <translation>鈍感なブランチを破棄するために使用されるしきい値</translation>
+        <translation type="vanished">鈍感なブランチを破棄するために使用されるしきい値</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6810"/>
         <source>Use existing power flow values for the contingency initialization in the net transfer capacity and contingency simulations</source>
-        <translation>正味送電容量および緊急事態シミュレーションにおける緊急事態の初期化に既存の電力潮流値を使用する</translation>
+        <translation type="vanished">正味送電容量および緊急事態シミュレーションにおける緊急事態の初期化に既存の電力潮流値を使用する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6813"/>
         <source>Use power flow values for initialization</source>
-        <translation>初期化に電力潮流値を使用する</translation>
+        <translation type="vanished">初期化に電力潮流値を使用する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6865"/>
-        <location filename="../Main/MainWindow.ui" line="7109"/>
         <source>Select the solver in the OPF tab and the areas in the areas tab</source>
-        <translation>[OPF] タブでソルバーを選択し、[エリア] タブでエリアを選択します。</translation>
+        <translation type="vanished">[OPF] タブでソルバーを選択し、[エリア] タブでエリアを選択します。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6868"/>
         <source>Net transfer capacity</source>
-        <translation>正味転送容量</translation>
+        <translation type="vanished">正味転送容量</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6876"/>
         <source>Nodal capacity hosting options</source>
-        <translation>ノード容量ホスティング オプション</translation>
+        <translation type="vanished">ノード容量ホスティング オプション</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6883"/>
         <source>Nhc</source>
-        <translation>NHC</translation>
+        <translation type="vanished">NHC</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6886"/>
         <source>Nodal hosting capacity related settings</source>
-        <translation>ノードホスティング容量関連の設定</translation>
+        <translation type="vanished">ノードホスティング容量関連の設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6908"/>
-        <location filename="../Main/MainWindow.ui" line="6926"/>
         <source>If the sense is positive, the algorithm will assess the maximum generation capacity in the selected nodes. If it is negative it will asses the maximum loading capacity in the selected nodes.</source>
-        <translation>センスが正の場合、アルゴリズムは選択したノードの最大発電容量を評価します。負の場合は、選択したノードの最大積載量が評価されます。</translation>
+        <translation type="vanished">センスが正の場合、アルゴリズムは選択したノードの最大発電容量を評価します。負の場合は、選択したノードの最大積載量が評価されます。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6914"/>
         <source>Sense</source>
-        <translation>センス</translation>
+        <translation type="vanished">センス</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6959"/>
         <source>Optimization method to use</source>
-        <translation>使用する最適化手法</translation>
+        <translation type="vanished">使用する最適化手法</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7112"/>
         <source>Nodal hosting capacity</source>
-        <translation>ノードのホスティング容量</translation>
+        <translation type="vanished">ノードのホスティング容量</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7133"/>
         <source>Area transfer settings</source>
-        <translation>エリア転送設定</translation>
+        <translation type="vanished">エリア転送設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7140"/>
         <source>Txfr</source>
-        <translation>送信</translation>
+        <translation type="vanished">送信</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7143"/>
         <source>Area, Zone, etc related settings</source>
-        <translation>エリア、ゾーンなど関連の設定</translation>
+        <translation type="vanished">エリア、ゾーンなど関連の設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7250"/>
         <source>Transfer configuration</source>
-        <translation>転送設定</translation>
+        <translation type="vanished">転送設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7295"/>
         <source>From</source>
-        <translation>から</translation>
+        <translation type="vanished">から</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7318"/>
         <source>To</source>
-        <translation>に</translation>
+        <translation type="vanished">に</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7339"/>
         <source>Contingencies settings</source>
-        <translation>緊急事態の設定</translation>
+        <translation type="vanished">緊急事態の設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7346"/>
         <source>Con</source>
-        <translation>コン</translation>
+        <translation type="vanished">コン</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7349"/>
         <source>Contingencies related settings</source>
-        <translation>緊急事態関連の設定</translation>
+        <translation type="vanished">緊急事態関連の設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7376"/>
         <source>Contingency filter</source>
-        <translation>偶発性フィルター</translation>
+        <translation type="vanished">偶発性フィルター</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7389"/>
         <source>Filter by</source>
-        <translation>フィルター条件</translation>
+        <translation type="vanished">フィルター条件</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7405"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Filter contingencies&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This option allows you to only consider the contingencies that fall in ceratain groupings such as Area, Zone or Country. The filtering is performed based on the information stored in the Buses.&lt;/p&gt;&lt;p&gt;This is highly discouraged. We trully advise you to not to filter the contingencies and select All Contingencies. Use this feature at your own risk.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;不測の事態をフィルタリングする&lt;/span&gt;&lt;/p&gt;&lt;p&gt;このオプションを使用すると、エリア、ゾーン、国などの特定のグループに該当する緊急事態のみを考慮できます。フィルタリングは、バスに格納されている情報に基づいて実行されます。&lt;/p&gt;&lt;p&gt;これはあまりお勧めできません。緊急事態をフィルタリングせずに、すべての緊急事態を選択することを強くお勧めします。この機能はご自身の責任で使用してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;不測の事態をフィルタリングする&lt;/span&gt;&lt;/p&gt;&lt;p&gt;このオプションを使用すると、エリア、ゾーン、国などの特定のグループに該当する緊急事態のみを考慮できます。フィルタリングは、バスに格納されている情報に基づいて実行されます。&lt;/p&gt;&lt;p&gt;これはあまりお勧めできません。緊急事態をフィルタリングせずに、すべての緊急事態を選択することを強くお勧めします。この機能はご自身の責任で使用してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7588"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dead band over the SRAP rating.&lt;/p&gt;&lt;p&gt;If greater than zero, the SRAP is investigated for values over the branch protections rating until the specified value.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SRAP 定格を超える不感帯。&lt;/p&gt;&lt;p&gt;ゼロより大きい場合、指定された値に達するまで、分岐保護定格を超える値がないか SRAP が調査されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SRAP 定格を超える不感帯。&lt;/p&gt;&lt;p&gt;ゼロより大きい場合、指定された値に達するまで、分岐保護定格を超える値がないか SRAP が調査されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7591"/>
         <source>SRAP dead band</source>
-        <translation>SRAP デッドバンド</translation>
+        <translation type="vanished">SRAP デッドバンド</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7605"/>
         <source>SRAP limit</source>
-        <translation>SRAP制限</translation>
+        <translation type="vanished">SRAP制限</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7612"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked the SRAP objective solution is the branch nominal rate. Otherwise, the objective rating is the contingency rating.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると、SRAP 目標解はブランチの名目レートになります。それ以外の場合、客観的格付けは緊急時格付けとなります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると、SRAP 目標解はブランチの名目レートになります。それ以外の場合、客観的格付けは緊急時格付けとなります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7615"/>
         <source>Revert to nominal rating</source>
-        <translation>公称定格に戻す</translation>
+        <translation type="vanished">公称定格に戻す</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7622"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Activate SRAP (Sistema de reducción automática de potencia)&lt;/p&gt;&lt;p&gt;It is a mechanism that helps avoiding considering a contingency if it would be eventually resolved by nearby generation shifting.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SRAP (可能性自動削減システム) をアクティブ化します。&lt;/p&gt;&lt;p&gt;これは、近くの世代交代によって最終的に解決される不測の事態を考慮することを避けるのに役立つメカニズムです。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SRAP (可能性自動削減システム) をアクティブ化します。&lt;/p&gt;&lt;p&gt;これは、近くの世代交代によって最終的に解決される不測の事態を考慮することを避けるのに役立つメカニズムです。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7625"/>
         <source>Use SRAP</source>
-        <translation>SRAP を使用する</translation>
+        <translation type="vanished">SRAP を使用する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7632"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, a massive posibly intractable report is generated.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると、おそらく手に負えないほど大量のレポートが生成されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると、おそらく手に負えないほど大量のレポートが生成されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7635"/>
         <source>Detailed report</source>
-        <translation>詳細レポート</translation>
+        <translation type="vanished">詳細レポート</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7642"/>
         <source>Maximum overload power that is solvable using the SRAP technique.</source>
-        <translation>SRAP 技術を使用して解決できる最大過負荷電力。</translation>
+        <translation type="vanished">SRAP 技術を使用して解決できる最大過負荷電力。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7674"/>
-        <location filename="../Main/MainWindow.ui" line="7714"/>
-        <location filename="../Main/MainWindow.ui" line="9234"/>
         <source> %</source>
-        <translation> %</translation>
+        <translation type="vanished"> %</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7687"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Amount of contingency loading with respect to the base situation loading that triggers the report of the contingency. This is specially useful when we want to avoig reporting contingencies that are not significant with respect to the base situation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;偶発事態のレポートをトリガーする基本状況負荷に対する偶発負荷の量。これは、基本状況に関して重要ではない偶発事象の報告を回避したい場合に特に役立ちます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;偶発事態のレポートをトリガーする基本状況負荷に対する偶発負荷の量。これは、基本状況に関して重要ではない偶発事象の報告を回避したい場合に特に役立ちます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7690"/>
         <source>Contingency dead band</source>
-        <translation>不測の事態による不感帯</translation>
+        <translation type="vanished">不測の事態による不感帯</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7697"/>
         <source>Maximum number of generation nodes to participate in the SRAP</source>
-        <translation>SRAP に参加する生成ノードの最大数</translation>
+        <translation type="vanished">SRAP に参加する生成ノードの最大数</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7700"/>
         <source>SRAP top N</source>
-        <translation>SRAPトップN</translation>
+        <translation type="vanished">SRAPトップN</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7707"/>
         <source>Contingency engine</source>
-        <translation>緊急事態対応エンジン</translation>
+        <translation type="vanished">緊急事態対応エンジン</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7757"/>
         <source>Dyn</source>
-        <translation>ディン</translation>
+        <translation type="vanished">ディン</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7760"/>
         <source>Rms simulation settings</source>
-        <translation>RMSシミュレーション設定</translation>
+        <translation type="vanished">RMSシミュレーション設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7888"/>
         <source>RMS</source>
-        <translation>RMS</translation>
+        <translation type="vanished">RMS</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7986"/>
-        <location filename="../Main/MainWindow.ui" line="8653"/>
         <source>bdf2</source>
-        <translation>bdf2</translation>
+        <translation type="vanished">bdf2</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7991"/>
         <source>euler</source>
-        <translation>euler</translation>
+        <translation type="vanished">euler</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8006"/>
-        <location filename="../Main/MainWindow.ui" line="8052"/>
-        <location filename="../Main/MainWindow.ui" line="8179"/>
-        <location filename="../Main/MainWindow.ui" line="8527"/>
-        <location filename="../Main/MainWindow.ui" line="8552"/>
-        <location filename="../Main/MainWindow.ui" line="8905"/>
+        <source>adaptive bdf1-5</source>
+        <translation type="vanished">adaptive bdf1-5</translation>
+    </message>
+    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;シミュレーションの初期時間。&lt;/p&gt;&lt;p&gt;実際には、これは問題のある解決策を遅くするために使用されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;シミュレーションの初期時間。&lt;/p&gt;&lt;p&gt;実際には、これは問題のある解決策を遅くするために使用されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8055"/>
-        <location filename="../Main/MainWindow.ui" line="8182"/>
-        <location filename="../Main/MainWindow.ui" line="8530"/>
-        <location filename="../Main/MainWindow.ui" line="8555"/>
-        <location filename="../Main/MainWindow.ui" line="8892"/>
-        <location filename="../Main/MainWindow.ui" line="8908"/>
         <source> s</source>
-        <translation>s</translation>
+        <translation type="vanished">s</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8153"/>
-        <location filename="../Main/MainWindow.ui" line="8752"/>
         <source>Assessment time</source>
-        <translation>評価時間</translation>
+        <translation type="vanished">評価時間</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7999"/>
-        <location filename="../Main/MainWindow.ui" line="8930"/>
+        <location filename="../Main/MainWindow.ui" line="676"/>
+        <source>Inspect compiled circuit arrays</source>
+        <translation>コンパイルされた回路配列を検査する</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="781"/>
+        <source>Add circuit</source>
+        <translation>回路を追加</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="811"/>
+        <source>Symbolic blocks...</source>
+        <translation>シンボリックブロック...</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="814"/>
+        <source>Import symbolic block templates from a .vgblock or .veragrid file</source>
+        <translation>.vgblock または .veragrid ファイルからシンボリックブロックテンプレートをインポート</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="919"/>
+        <source>Grid generator</source>
+        <translation>グリッドジェネレーター</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1393"/>
+        <source>Scale wizard</source>
+        <translation>スケールウィザード</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1519"/>
+        <source>Connect geographic islands</source>
+        <translation>地理的アイランドを接続</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1522"/>
+        <source>Repair snapshot data and connect nearby geographic islands</source>
+        <translation>スナップショットデータを修復し、近くの地理的アイランドを接続します</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1630"/>
+        <source>Export</source>
+        <translation>輸出</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1639"/>
+        <source>Import</source>
+        <translation>輸入</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1852"/>
+        <source>Operator View</source>
+        <translation>オペレータービュー</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1855"/>
+        <source>Window to see information in a way familiar for Grid Operators</source>
+        <translation>グリッドオペレーターにとって馴染みのある方法で情報を見るウィンドウ</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1870"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Stochastic Dual Dynamic Programming (SDDP)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run multi-stage SDDP to compute water values, battery electricity values, and optimal hydrothermal-storage dispatch&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;確率的双対動的計画法 (SDDP)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;水の価値、バッテリー電力の価値、および最適な水熱貯蔵ディスパッチを計算するために、マルチステージSDDPを実行します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Initialization</source>
-        <translation>初期化</translation>
+        <translation type="vanished">初期化</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8260"/>
-        <location filename="../Main/MainWindow.ui" line="8759"/>
         <source>Time step</source>
-        <translation>時間ステップ</translation>
+        <translation type="vanished">時間ステップ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8031"/>
-        <location filename="../Main/MainWindow.ui" line="8688"/>
         <source>Integration</source>
-        <translation>統合</translation>
+        <translation type="vanished">統合</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8009"/>
         <source>s</source>
-        <translation>s</translation>
+        <translation type="vanished">s</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8214"/>
-        <location filename="../Main/MainWindow.ui" line="8695"/>
         <source>Simulation time</source>
-        <translation>シミュレーション時間</translation>
+        <translation type="vanished">シミュレーション時間</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8316"/>
         <source>RMS Small-Signal</source>
-        <translation>RMS 小信号</translation>
+        <translation type="vanished">RMS 小信号</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7981"/>
-        <location filename="../Main/MainWindow.ui" line="8639"/>
-        <location filename="../Main/MainWindow.ui" line="8643"/>
         <source>trapezoid</source>
-        <translation>台形</translation>
+        <translation type="vanished">台形</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7976"/>
-        <location filename="../Main/MainWindow.ui" line="8648"/>
         <source>implicit euler</source>
-        <translation>暗黙的なオイラー</translation>
+        <translation type="vanished">暗黙的なオイラー</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8207"/>
-        <location filename="../Main/MainWindow.ui" line="8664"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of modes.&lt;br/&gt;If zero, all modes are included and the calculation is done using dense matrices.&lt;br/&gt;If a number of modes greater than zero is given the calculation is sparse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;モードの数。&lt;br/&gt;ゼロの場合、すべてのモードが含まれ、計算は密行列を使用して行われます。&lt;br/&gt;ゼロより大きいモードの数が指定された場合、計算は疎になります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;モードの数。&lt;br/&gt;ゼロの場合、すべてのモードが含まれ、計算は密行列を使用して行われます。&lt;br/&gt;ゼロより大きいモードの数が指定された場合、計算は疎になります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8077"/>
-        <location filename="../Main/MainWindow.ui" line="8785"/>
         <source>Modes</source>
-        <translation>モード</translation>
+        <translation type="vanished">モード</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8039"/>
-        <location filename="../Main/MainWindow.ui" line="8876"/>
         <source>standard</source>
-        <translation>標準</translation>
+        <translation type="vanished">標準</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8044"/>
-        <location filename="../Main/MainWindow.ui" line="8881"/>
         <source>vectorized</source>
-        <translation>ベクトル化された</translation>
+        <translation type="vanished">ベクトル化された</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8267"/>
-        <location filename="../Main/MainWindow.ui" line="8616"/>
         <source>Problem</source>
-        <translation>問題</translation>
+        <translation type="vanished">問題</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8454"/>
         <source>EMT</source>
-        <translation>EMT</translation>
+        <translation type="vanished">EMT</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8507"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Subspace build type. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;サブスペースの構築タイプ。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;サブスペースの構築タイプ。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8510"/>
-        <location filename="../Main/MainWindow.ui" line="8514"/>
         <source>Arnoldi</source>
-        <translation>アーノルディ</translation>
+        <translation type="vanished">アーノルディ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8519"/>
         <source>Hybrid Arnoldi</source>
-        <translation>ハイブリッド・アーノルディ</translation>
+        <translation type="vanished">ハイブリッド・アーノルディ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8577"/>
         <source>Build type</source>
-        <translation>ビルドタイプ</translation>
+        <translation type="vanished">ビルドタイプ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8674"/>
         <source>Target period</source>
-        <translation>目標周期</translation>
+        <translation type="vanished">目標周期</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8834"/>
         <source>EMT Small-Signal</source>
-        <translation>EMT 小信号</translation>
+        <translation type="vanished">EMT 小信号</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8889"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Period of the periodic orbit. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;周期軌道の周期。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;周期軌道の周期。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Hz</source>
         <translation type="vanished">Hz</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8973"/>
         <source>Machine-learning related settings</source>
-        <translation>機械学習関連の設定</translation>
+        <translation type="vanished">機械学習関連の設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8980"/>
         <source>ML</source>
-        <translation>ML</translation>
+        <translation type="vanished">ML</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8983"/>
         <source>Machine learning related settings</source>
-        <translation>機械学習関連の設定</translation>
+        <translation type="vanished">機械学習関連の設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9001"/>
         <source>Objective function</source>
-        <translation>目的関数</translation>
+        <translation type="vanished">目的関数</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9165"/>
         <source>Minimum form capacity</source>
-        <translation>フォームの最小容量</translation>
+        <translation type="vanished">フォームの最小容量</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9221"/>
         <source>Node grouping</source>
-        <translation>ノードのグループ化</translation>
+        <translation type="vanished">ノードのグループ化</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9231"/>
         <source>In adequecy and simple dispatch indicated the minimum share of total firm capacity of the system to be in desirable, less is penalized</source>
-        <translation>適切性と単純なディスパッチでは、システムの総企業能力の最小シェアが望ましいことが示され、ペナルティはより少なくなります。</translation>
+        <translation type="vanished">適切性と単純なディスパッチでは、システムの総企業能力の最小シェアが望ましいことが示され、ペナルティはより少なくなります。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9250"/>
         <source>Number of maximum evaluations for the optimization methods</source>
-        <translation>最適化手法の最大評価数</translation>
+        <translation type="vanished">最適化手法の最大評価数</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9253"/>
         <source> x number of investments</source>
-        <translation>x 投資数</translation>
+        <translation type="vanished">x 投資数</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9332"/>
-        <location filename="../Main/MainWindow.ui" line="12397"/>
+        <location filename="../Main/MainWindow.ui" line="1243"/>
         <source>Clustering</source>
         <translation>クラスタリング</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9345"/>
         <source>Nodal distances</source>
-        <translation>節点距離</translation>
+        <translation type="vanished">節点距離</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9352"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of clusters, this affects all the simulations that deal with clustering&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;クラスターの数。これはクラスター化を扱うすべてのシミュレーションに影響します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;クラスターの数。これはクラスター化を扱うすべてのシミュレーションに影響します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9355"/>
         <source> Clusters</source>
-        <translation>クラスター</translation>
+        <translation type="vanished">クラスター</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9371"/>
         <source>Maximum evaluations</source>
-        <translation>最大評価数</translation>
+        <translation type="vanished">最大評価数</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9405"/>
         <source>Máximum standard deviation to determine the groups</source>
-        <translation>グループを決定するための最大標準偏差</translation>
+        <translation type="vanished">グループを決定するための最大標準偏差</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9408"/>
         <source> σ</source>
-        <translation> σ</translation>
+        <translation type="vanished"> σ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9424"/>
         <source>Min. group size</source>
-        <translation>分。グループサイズ</translation>
+        <translation type="vanished">分。グループサイズ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9431"/>
         <source>Select the investment evaluation method</source>
-        <translation>投資評価方法の選択</translation>
+        <translation type="vanished">投資評価方法の選択</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9438"/>
         <source>Minimum size of the group</source>
-        <translation>グループの最小サイズ</translation>
+        <translation type="vanished">グループの最小サイズ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9444"/>
         <source> elements</source>
-        <translation>要素</translation>
+        <translation type="vanished">要素</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9502"/>
         <source>Investment evaluation</source>
-        <translation>投資評価</translation>
+        <translation type="vanished">投資評価</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9512"/>
         <source>Number of clusters</source>
-        <translation>クラスターの数</translation>
+        <translation type="vanished">クラスターの数</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9618"/>
         <source>Number of islands produced until the analysis stops</source>
-        <translation>解析が停止するまでに生成される島の数</translation>
+        <translation type="vanished">解析が停止するまでに生成される島の数</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9659"/>
         <source>Reliability evaluation method</source>
-        <translation>信頼性評価方法</translation>
+        <translation type="vanished">信頼性評価方法</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9666"/>
         <source>Maximum number of samples</source>
-        <translation>最大サンプル数</translation>
+        <translation type="vanished">最大サンプル数</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9724"/>
         <source>Reliability</source>
-        <translation>信頼性</translation>
+        <translation type="vanished">信頼性</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9734"/>
-        <location filename="../Main/MainWindow.ui" line="10070"/>
         <source>Samples</source>
-        <translation>サンプル</translation>
+        <translation type="vanished">サンプル</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9783"/>
         <source>Cascading</source>
-        <translation>カスケード</translation>
+        <translation type="vanished">カスケード</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9980"/>
-        <location filename="../Main/MainWindow.ui" line="11554"/>
+        <location filename="../Main/MainWindow.ui" line="496"/>
         <source>Stochastic power flow</source>
         <translation>確率的パワーフロー</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9990"/>
         <source>Maximum number of Monte Carlo samples</source>
-        <translation>モンテカルロサンプルの最大数</translation>
+        <translation type="vanished">モンテカルロサンプルの最大数</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10006"/>
         <source>Aditional islands until stop</source>
-        <translation>停留所までの追加の島</translation>
+        <translation type="vanished">停留所までの追加の島</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10013"/>
         <source>Voltage variance</source>
-        <translation>電圧変動</translation>
+        <translation type="vanished">電圧変動</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10084"/>
         <source>Stochastic power flow method</source>
-        <translation>確率的パワーフロー法</translation>
+        <translation type="vanished">確率的パワーフロー法</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10116"/>
         <source>Monte Carlo variance until stop</source>
-        <translation>停止までのモンテカルロ分散</translation>
+        <translation type="vanished">停止までのモンテカルロ分散</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10166"/>
         <source>Topology settings</source>
-        <translation>トポロジ設定</translation>
+        <translation type="vanished">トポロジ設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10173"/>
         <source>Tplgy</source>
-        <translation>ツプギ</translation>
+        <translation type="vanished">ツプギ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10176"/>
         <source>Topology related settings</source>
-        <translation>トポロジ関連の設定</translation>
+        <translation type="vanished">トポロジ関連の設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10295"/>
-        <location filename="../Main/MainWindow.ui" line="12814"/>
+        <location filename="../Main/MainWindow.ui" line="1507"/>
         <source>Grid reduction</source>
         <translation>グリッド削減</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10358"/>
         <source>Select branch types to reduce</source>
-        <translation>削減するブランチ タイプを選択してください</translation>
+        <translation type="vanished">削減するブランチ タイプを選択してください</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10368"/>
         <source>Filter by r+x under threshold</source>
-        <translation>しきい値の下で r+x によるフィルタリング</translation>
+        <translation type="vanished">しきい値の下で r+x によるフィルタリング</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10378"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Exponent of the threshold to use.&lt;/p&gt;&lt;p&gt;threshold = 1x10^-factor&lt;/p&gt;&lt;p&gt;i.e.&lt;/p&gt;&lt;p&gt;factor=3&lt;/p&gt;&lt;p&gt;threshold = 1e-3&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用するしきい値の指数。&lt;/p&gt;&lt;p&gt;しきい値 = 1x10^ 係数&lt;/p&gt;&lt;p&gt;つまり&lt;/p&gt;&lt;p&gt;係数=3&lt;/p&gt;&lt;p&gt;しきい値 = 1e-3&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用するしきい値の指数。&lt;/p&gt;&lt;p&gt;しきい値 = 1x10^ 係数&lt;/p&gt;&lt;p&gt;つまり&lt;/p&gt;&lt;p&gt;係数=3&lt;/p&gt;&lt;p&gt;しきい値 = 1e-3&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10507"/>
         <source>Branch rating</source>
-        <translation>ブランチの評価</translation>
+        <translation type="vanished">ブランチの評価</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10579"/>
         <source>Branch rating factor</source>
-        <translation>ブランチ評価係数</translation>
+        <translation type="vanished">ブランチ評価係数</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10586"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Factor to aply to the branch calculated power to use as rating&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;定格として使用するブランチ計算電力に適用する係数&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;定格として使用するブランチ計算電力に適用する係数&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10605"/>
         <source>override values</source>
-        <translation>値を上書きする</translation>
+        <translation type="vanished">値を上書きする</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10632"/>
         <source>File settings</source>
-        <translation>ファイル設定</translation>
+        <translation type="vanished">ファイル設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10639"/>
-        <location filename="../Main/MainWindow.ui" line="11133"/>
+        <location filename="../Main/MainWindow.ui" line="206"/>
         <source>File</source>
         <translation>ファイル</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10642"/>
         <source>File related settings</source>
-        <translation>ファイル関連の設定</translation>
+        <translation type="vanished">ファイル関連の設定</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10663"/>
         <source>If checked, the results are stored inside the VeraGrid file in a compressed format.</source>
-        <translation>チェックすると、結果は圧縮形式で VeraGrid ファイル内に保存されます。</translation>
+        <translation type="vanished">チェックすると、結果は圧縮形式で VeraGrid ファイル内に保存されます。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10666"/>
         <source>Save results in .veragrid files</source>
-        <translation>結果を .veragrid ファイルに保存</translation>
+        <translation type="vanished">結果を .veragrid ファイルに保存</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10705"/>
         <source>File path</source>
-        <translation>ファイルパス</translation>
+        <translation type="vanished">ファイルパス</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10831"/>
         <source>File Information</source>
-        <translation>ファイル情報</translation>
+        <translation type="vanished">ファイル情報</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10879"/>
+        <location filename="../Main/MainWindow.ui" line="1885"/>
         <source>Server</source>
         <translation>サーバ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10885"/>
         <source>Server jobs currently on cue</source>
-        <translation>現在キューにあるサーバー ジョブ</translation>
+        <translation type="vanished">現在キューにあるサーバー ジョブ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10913"/>
         <source>Url</source>
-        <translation>URL</translation>
+        <translation type="vanished">URL</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10920"/>
         <source>Type here the VeraGrid server URL (ask your IT team)</source>
-        <translation>ここに VeraGrid サーバー URL を入力します (IT チームに問い合わせてください)。</translation>
+        <translation type="vanished">ここに VeraGrid サーバー URL を入力します (IT チームに問い合わせてください)。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10927"/>
         <source>Port</source>
-        <translation>ポート</translation>
+        <translation type="vanished">ポート</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10934"/>
         <source>Type here the VeraGrid server Port (ask your IT team)</source>
-        <translation>ここに VeraGrid サーバー ポートを入力します (IT チームに問い合わせてください)。</translation>
+        <translation type="vanished">ここに VeraGrid サーバー ポートを入力します (IT チームに問い合わせてください)。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10947"/>
         <source>Password</source>
-        <translation>パスワード</translation>
+        <translation type="vanished">パスワード</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10954"/>
         <source>Type here the VeraGrid server password (ask your IT team)</source>
-        <translation>ここに VeraGrid サーバーのパスワードを入力します (IT チームに問い合わせてください)。</translation>
+        <translation type="vanished">ここに VeraGrid サーバーのパスワードを入力します (IT チームに問い合わせてください)。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10964"/>
         <source>Secure</source>
-        <translation>安全な</translation>
+        <translation type="vanished">安全な</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11098"/>
+        <location filename="../Main/MainWindow.ui" line="134"/>
         <source>Cancel process</source>
         <translation>キャンセル処理</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11137"/>
         <source>Export grid</source>
-        <translation>グリッドのエクスポート</translation>
+        <translation type="vanished">グリッドのエクスポート</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11163"/>
         <source>Import data</source>
-        <translation>データのインポート</translation>
+        <translation type="vanished">データのインポート</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11186"/>
+        <location filename="../Main/MainWindow.ui" line="221"/>
         <source>Help</source>
         <translation>ヘルプ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11195"/>
         <source>Actions</source>
-        <translation>アクション</translation>
+        <translation type="vanished">アクション</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11208"/>
+        <location filename="../Main/MainWindow.ui" line="238"/>
         <source>Simulations</source>
         <translation>シミュレーション</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11285"/>
         <source>Diagram</source>
-        <translation>ダイアグラム</translation>
+        <translation type="vanished">ダイアグラム</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11289"/>
         <source>Branches drawing style</source>
-        <translation>枝の描画スタイル</translation>
+        <translation type="vanished">枝の描画スタイル</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11329"/>
+        <location filename="../Main/MainWindow.ui" line="309"/>
         <source>plugins</source>
         <translation>プラグイン</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11334"/>
+        <location filename="../Main/MainWindow.ui" line="314"/>
         <source>Events</source>
         <translation>イベント</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11355"/>
+        <location filename="../Main/MainWindow.ui" line="326"/>
+        <source>Utils</source>
+        <translation>ユーティリティ</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="351"/>
         <source>toolBar</source>
         <translation>toolBar</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11422"/>
+        <location filename="../Main/MainWindow.ui" line="412"/>
         <source>Open file</source>
         <translation>ファイルを開く</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11428"/>
+        <location filename="../Main/MainWindow.ui" line="418"/>
         <source>Ctrl+O</source>
         <translation>Ctrl+O</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11437"/>
+        <location filename="../Main/MainWindow.ui" line="427"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11443"/>
-        <location filename="../Main/MainWindow.ui" line="13265"/>
+        <location filename="../Main/MainWindow.ui" line="433"/>
         <source>Ctrl+S</source>
         <translation>Ctrl+S</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11452"/>
         <source>Take picture</source>
-        <translation>写真を撮る</translation>
+        <translation type="vanished">写真を撮る</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11464"/>
+        <location filename="../Main/MainWindow.ui" line="442"/>
         <source>New project</source>
         <translation>新しいプロジェクト</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11470"/>
+        <location filename="../Main/MainWindow.ui" line="448"/>
         <source>Ctrl+N</source>
         <translation>Ctrl+N</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11479"/>
+        <location filename="../Main/MainWindow.ui" line="457"/>
         <source>Power Flow</source>
         <translation>パワーフロー</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11482"/>
+        <location filename="../Main/MainWindow.ui" line="460"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Power Flow&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run a power flow analysis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;パワーフロー&lt;/span&gt;&lt;/p&gt;&lt;p&gt;電力潮流解析を実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11488"/>
+        <location filename="../Main/MainWindow.ui" line="466"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11500"/>
+        <location filename="../Main/MainWindow.ui" line="478"/>
         <source>Power flow time series</source>
         <translation>電力潮流時系列</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11503"/>
+        <location filename="../Main/MainWindow.ui" line="481"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Power flow&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run the power flow study with time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;パワーフロー&lt;/span&gt;&lt;/p&gt;&lt;p&gt;時系列データを使用して電力潮流解析を実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11509"/>
+        <location filename="../Main/MainWindow.ui" line="487"/>
         <source>Ctrl+F5</source>
         <translation>Ctrl+F5</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11518"/>
         <source>Expand</source>
-        <translation>拡大する</translation>
+        <translation type="vanished">拡大する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11521"/>
         <source>Expand distances</source>
-        <translation>距離を拡大する</translation>
+        <translation type="vanished">距離を拡大する</translation>
     </message>
     <message>
         <source>Ctrl+Alt++</source>
         <translation type="vanished">Ctrl+Alt++</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11536"/>
         <source>Shrink</source>
-        <translation>縮む</translation>
+        <translation type="vanished">縮む</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11539"/>
         <source>Shrink distances</source>
-        <translation>距離の縮小</translation>
+        <translation type="vanished">距離の縮小</translation>
     </message>
     <message>
         <source>Ctrl+Alt+-</source>
         <translation type="vanished">Ctrl+Alt+-</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11527"/>
         <source>Ctrl+Shift++</source>
-        <translation>Ctrl+Shift++</translation>
+        <translation type="vanished">Ctrl+Shift++</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11545"/>
         <source>Ctrl+Shift+-</source>
-        <translation>Ctrl+Shift+-</translation>
+        <translation type="vanished">Ctrl+Shift+-</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11557"/>
+        <location filename="../Main/MainWindow.ui" line="499"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Stochastic power flow&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform a stochastic power flow over the time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;確率的パワーフロー&lt;/span&gt;&lt;/p&gt;&lt;p&gt;時系列データに対して確率的パワーフローを実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11572"/>
+        <location filename="../Main/MainWindow.ui" line="514"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Continuation power flow&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run a continuation power flow over the snapshot data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;継続電力の流れ&lt;/span&gt;&lt;/p&gt;&lt;p&gt;スナップショット データに対して継続電力フローを実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11584"/>
+        <location filename="../Main/MainWindow.ui" line="526"/>
         <source>About</source>
         <translation>について</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11596"/>
         <source>center view</source>
-        <translation>中央ビュー</translation>
+        <translation type="vanished">中央ビュー</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11599"/>
         <source>Center view</source>
-        <translation>中央ビュー</translation>
+        <translation type="vanished">中央ビュー</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11605"/>
         <source>Ctrl+E</source>
-        <translation>Ctrl+E</translation>
+        <translation type="vanished">Ctrl+E</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11614"/>
+        <location filename="../Main/MainWindow.ui" line="538"/>
         <source>Short Circuit</source>
         <translation>短絡</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11617"/>
+        <location filename="../Main/MainWindow.ui" line="541"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Short Circuit&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run a short circuit study over the snapshot data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;短絡&lt;/span&gt;&lt;/p&gt;&lt;p&gt;スナップショット データに対して短絡調査を実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11629"/>
         <source>Automatic grid layout</source>
-        <translation>自動グリッドレイアウト</translation>
+        <translation type="vanished">自動グリッドレイアウト</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11632"/>
         <source>Automatic layout the of the grid</source>
-        <translation>グリッドの自動レイアウト</translation>
+        <translation type="vanished">グリッドの自動レイアウト</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11647"/>
+        <location filename="../Main/MainWindow.ui" line="556"/>
         <source>Blackout cascade</source>
         <translation>停電カスケード</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11650"/>
+        <location filename="../Main/MainWindow.ui" line="559"/>
         <source>Run a simulation or step by step blackout cascade</source>
         <translation>シミュレーションまたは段階的なブラックアウト カスケードを実行する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11662"/>
+        <location filename="../Main/MainWindow.ui" line="571"/>
         <source>Optimal power flow</source>
         <translation>最適なパワーフロー</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11665"/>
+        <location filename="../Main/MainWindow.ui" line="574"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Optimal power flow&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This runs an optimal power flow&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;最適なパワーフロー&lt;/span&gt;&lt;/p&gt;&lt;p&gt;これにより最適なパワーフローが実行されます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11671"/>
+        <location filename="../Main/MainWindow.ui" line="580"/>
         <source>F6</source>
         <translation>F6</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11680"/>
+        <location filename="../Main/MainWindow.ui" line="589"/>
         <source>Optimal power flow time series</source>
         <translation>最適な電力潮流時系列</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11683"/>
+        <location filename="../Main/MainWindow.ui" line="592"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Optimal power flow&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This runs an optimal power flow for the time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;最適なパワーフロー&lt;/span&gt;&lt;/p&gt;&lt;p&gt;これにより、時系列データに最適な電力の流れが実行されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11689"/>
+        <location filename="../Main/MainWindow.ui" line="598"/>
         <source>Ctrl+F6</source>
         <translation>Ctrl+F6</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11698"/>
+        <location filename="../Main/MainWindow.ui" line="607"/>
         <source>Detect transformers</source>
         <translation>変圧器の検出</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11701"/>
+        <location filename="../Main/MainWindow.ui" line="610"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Detect transformers.&lt;/p&gt;&lt;p&gt;Use the nodes nominal voltage to determine which branches should be a transformer.&lt;/p&gt;&lt;p&gt;If a branch joins two nodes with different voltage levels, the branch should be a transformer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;変圧器を検出します。&lt;/p&gt;&lt;p&gt;ノードの公称電圧を使用して、どの分岐を変圧器にするかを決定します。&lt;/p&gt;&lt;p&gt;電圧レベルが異なる 2 つのノードを分岐が接続する場合、その分岐は変圧器である必要があります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11713"/>
+        <location filename="../Main/MainWindow.ui" line="622"/>
         <source>Auto rate branches</source>
         <translation>自動レートブランチ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11716"/>
+        <location filename="../Main/MainWindow.ui" line="625"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Automatic rating of the branches.&lt;/p&gt;&lt;p&gt;Use the branches calculated power to establish a rate, if the branch rate is unknown. A factor is available in the settings.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ブランチの自動評価。&lt;/p&gt;&lt;p&gt;分岐レートが不明な場合は、分岐で計算されたパワーを使用してレートを確立します。設定で係数を使用できます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11731"/>
+        <location filename="../Main/MainWindow.ui" line="640"/>
         <source>Storage location suggestion</source>
         <translation>保管場所の提案</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11734"/>
+        <location filename="../Main/MainWindow.ui" line="643"/>
         <source>Suggest places where storage devices are useful</source>
         <translation>ストレージデバイスが役立つ場所を提案する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11746"/>
+        <location filename="../Main/MainWindow.ui" line="655"/>
         <source>Launch data analysis tool</source>
         <translation>データ分析ツールを起動する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11749"/>
+        <location filename="../Main/MainWindow.ui" line="658"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Data analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Launch the data analysis tool that finds and tries to repair common grid modelling issues&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;データ分析&lt;/span&gt;&lt;/p&gt;&lt;p&gt;一般的なグリッド モデリングの問題を検出して修復を試みるデータ分析ツールを起動します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11755"/>
+        <location filename="../Main/MainWindow.ui" line="664"/>
         <source>F12</source>
         <translation>F12</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11764"/>
+        <location filename="../Main/MainWindow.ui" line="685"/>
         <source>Online documentation</source>
         <translation>オンラインドキュメント</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11770"/>
+        <location filename="../Main/MainWindow.ui" line="691"/>
         <source>F1</source>
         <translation>F1</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11779"/>
+        <location filename="../Main/MainWindow.ui" line="700"/>
         <source>Save as</source>
         <translation>名前を付けて保存</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11791"/>
         <source>Delete selected</source>
-        <translation>選択したものを削除</translation>
+        <translation type="vanished">選択したものを削除</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11794"/>
         <source>Delete selected objects from the diagrams and optionally from the database</source>
-        <translation>選択したオブジェクトをダイアグラムから削除し、必要に応じてデータベースからも削除します。</translation>
+        <translation type="vanished">選択したオブジェクトをダイアグラムから削除し、必要に応じてデータベースからも削除します。</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11800"/>
         <source>Del</source>
-        <translation>デル</translation>
+        <translation type="vanished">デル</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11809"/>
+        <location filename="../Main/MainWindow.ui" line="712"/>
         <source>Linear analysis</source>
         <translation>線形解析</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11812"/>
+        <location filename="../Main/MainWindow.ui" line="715"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Linear analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform linear analysis with distribution factors (PTDF, LODF)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;線形解析&lt;/span&gt;&lt;/p&gt;&lt;p&gt;分布係数を使用した線形解析の実行 (PTDF、LODF)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11818"/>
+        <location filename="../Main/MainWindow.ui" line="721"/>
         <source>F7</source>
         <translation>F7</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11827"/>
         <source>Reset console</source>
-        <translation>コンソールをリセットする</translation>
+        <translation type="vanished">コンソールをリセットする</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11842"/>
+        <location filename="../Main/MainWindow.ui" line="733"/>
         <source>Set OPF results to power flow (non destructive)</source>
         <translation>OPF の結果をパワー フローに設定します (非破壊的)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11845"/>
+        <location filename="../Main/MainWindow.ui" line="736"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Copy OPF data&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Set the OPF results into the power flow or time series simulations (non destructive)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;OPF データをコピー&lt;/span&gt;&lt;/p&gt;&lt;p&gt;OPF の結果を電力潮流または時系列シミュレーションに設定します (非破壊)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11857"/>
         <source>Correct buses location</source>
-        <translation>正しいバスの位置</translation>
+        <translation type="vanished">正しいバスの位置</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11860"/>
         <source>Set selected buses location closer to their neighbours</source>
-        <translation>選択したバスの位置を隣接するバスの近くに設定します</translation>
+        <translation type="vanished">選択したバスの位置を隣接するバスの近くに設定します</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11872"/>
+        <location filename="../Main/MainWindow.ui" line="748"/>
         <source>Copy OPF generation to database (destructive)</source>
         <translation>OPF 世代をデータベースにコピー (破壊的)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11875"/>
+        <location filename="../Main/MainWindow.ui" line="751"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Copy OPF data&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Destructive copy of the OPF generation results to the input profiles&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;OPF データをコピー&lt;/span&gt;&lt;/p&gt;&lt;p&gt;OPF 生成結果の入力プロファイルへの破壊コピー&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11887"/>
+        <location filename="../Main/MainWindow.ui" line="763"/>
         <source>Linear analysis time series power flow</source>
         <translation>線形解析時系列電力潮流</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11890"/>
+        <location filename="../Main/MainWindow.ui" line="766"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Linear analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;PTDF based time series power flow&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;線形解析&lt;/span&gt;&lt;/p&gt;&lt;p&gt;PTDF ベースの時系列電力潮流&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11896"/>
+        <location filename="../Main/MainWindow.ui" line="772"/>
         <source>Ctrl+F7</source>
         <translation>Ctrl+F7</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11905"/>
         <source>Import circuit</source>
-        <translation>インポート回路</translation>
+        <translation type="vanished">インポート回路</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11908"/>
+        <location filename="../Main/MainWindow.ui" line="784"/>
         <source>Add circuit to the current circuit</source>
         <translation>現在の回路に回路を追加</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11914"/>
+        <location filename="../Main/MainWindow.ui" line="790"/>
         <source>Ctrl+N, Ctrl+O</source>
         <translation>Ctrl+N、Ctrl+O</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11923"/>
+        <location filename="../Main/MainWindow.ui" line="799"/>
         <source>FMU</source>
         <translation>FMU</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11926"/>
+        <location filename="../Main/MainWindow.ui" line="802"/>
         <source>Import a manufacturer FMU as a reusable dynamic model</source>
         <translation>再利用可能な動的モデルとしてメーカーFMUをインポート</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11935"/>
+        <location filename="../Main/MainWindow.ui" line="823"/>
         <source>Native library (IEEE/CIGRE or IEC ESE)...</source>
         <translation>ネイティブライブラリ (IEEE/CIGREまたはIEC ESE)...</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11938"/>
+        <location filename="../Main/MainWindow.ui" line="826"/>
         <source>Import a manufacturer supplied native model library</source>
         <translation>メーカー提供のネイティブモデルライブラリをインポート</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11950"/>
+        <location filename="../Main/MainWindow.ui" line="838"/>
         <source>Sync</source>
         <translation>同期</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11953"/>
+        <location filename="../Main/MainWindow.ui" line="841"/>
         <source>Sync with the file for colaborative editing of the grid</source>
         <translation>ファイルと同期してグリッドを共同編集します</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11962"/>
+        <location filename="../Main/MainWindow.ui" line="850"/>
         <source>Draw schematic</source>
         <translation>回路図を描く</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11971"/>
+        <location filename="../Main/MainWindow.ui" line="859"/>
         <source>Sigma analysis</source>
         <translation>シグマ解析</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11974"/>
+        <location filename="../Main/MainWindow.ui" line="862"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Sigma analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform HELM-Sigma analysis over the snapshot data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;シグマ解析&lt;/span&gt;&lt;/p&gt;&lt;p&gt;スナップショット データに対して HELM-Sigma 分析を実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -17447,72 +27301,71 @@ You need to load or create a grid!</source>
         <translation type="vanished">「現在実行中のもの」をクリアします</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12001"/>
+        <location filename="../Main/MainWindow.ui" line="889"/>
         <source>Add default catalogue</source>
         <translation>デフォルトのカタログを追加する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12016"/>
+        <location filename="../Main/MainWindow.ui" line="904"/>
         <source>Find node groups</source>
         <translation>ノードグループの検索</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12019"/>
+        <location filename="../Main/MainWindow.ui" line="907"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finds the electrically related nodes by using their electrical distance and the DBSCAN clustering method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;電気的距離と DBSCAN クラスタリング手法を使用して、電気的に関連するノードを見つけます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12031"/>
         <source>Grid Generator</source>
-        <translation>グリッドジェネレータ</translation>
+        <translation type="vanished">グリッドジェネレータ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12037"/>
+        <location filename="../Main/MainWindow.ui" line="925"/>
         <source>Ctrl+G</source>
         <translation>Ctrl+G</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12046"/>
+        <location filename="../Main/MainWindow.ui" line="934"/>
         <source>Node load</source>
         <translation>ノード負荷</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12055"/>
+        <location filename="../Main/MainWindow.ui" line="943"/>
         <source>Generator generation</source>
         <translation>ジェネレータの生成</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12064"/>
+        <location filename="../Main/MainWindow.ui" line="952"/>
         <source>Contingency analysis time series</source>
         <translation>不測の事態分析の時系列</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12067"/>
+        <location filename="../Main/MainWindow.ui" line="955"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Contingency analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Per form a contingency analysis with the selected method over the time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;不測の事態の分析&lt;/span&gt;&lt;/p&gt;&lt;p&gt;時系列データに対して選択した方法で偶発事象分析を実行します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12073"/>
+        <location filename="../Main/MainWindow.ui" line="961"/>
         <source>Ctrl+F8</source>
         <translation>Ctrl+F8</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12082"/>
+        <location filename="../Main/MainWindow.ui" line="970"/>
         <source>Branch rates</source>
         <translation>支店料金</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12091"/>
+        <location filename="../Main/MainWindow.ui" line="979"/>
         <source>Set selected buses&apos; Area</source>
         <translation>選択したバスのエリアを設定する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12103"/>
+        <location filename="../Main/MainWindow.ui" line="991"/>
         <source>Set selected buses&apos; Zone</source>
         <translation>選択したバスのゾーンを設定する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12115"/>
+        <location filename="../Main/MainWindow.ui" line="1003"/>
         <source>Set seleted buses&apos; Country</source>
         <translation>選択したバスの国を設定します</translation>
     </message>
@@ -17521,420 +27374,401 @@ You need to load or create a grid!</source>
         <translation type="vanished">バス座標をインポートする</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11986"/>
-        <location filename="../Main/MainWindow.ui" line="11989"/>
+        <location filename="../Main/MainWindow.ui" line="874"/>
+        <location filename="../Main/MainWindow.ui" line="877"/>
         <source>Stop &quot;stuff running right now&quot;</source>
         <translation>&quot;現在実行中の処理&quot;を停止</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12127"/>
+        <location filename="../Main/MainWindow.ui" line="1015"/>
         <source>Coordinates</source>
         <translation>座標</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12139"/>
+        <location filename="../Main/MainWindow.ui" line="1027"/>
         <source>Available Transfer Capacity</source>
         <translation>利用可能な転送容量</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12142"/>
+        <location filename="../Main/MainWindow.ui" line="1030"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Net Transfer Capacity&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform a linear net transfer capacity assesment for the snapshot data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;正味転送容量&lt;/span&gt;&lt;/p&gt;&lt;p&gt;スナップショット データの線形ネット転送容量評価を実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12154"/>
+        <location filename="../Main/MainWindow.ui" line="1042"/>
         <source>Available Transfer Capacity Time Series</source>
         <translation>利用可能な転送容量の時系列</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12157"/>
+        <location filename="../Main/MainWindow.ui" line="1045"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Net Transfer Capacity&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform a linear net transfer capacity assesment for the time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;正味転送容量&lt;/span&gt;&lt;/p&gt;&lt;p&gt;時系列データの線形正味転送容量評価を実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12169"/>
+        <location filename="../Main/MainWindow.ui" line="1057"/>
         <source>Contingency analysis</source>
         <translation>不測の事態の分析</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12172"/>
+        <location filename="../Main/MainWindow.ui" line="1060"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Contingency analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform a contingency analysis with the selected method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;不測の事態の分析&lt;/span&gt;&lt;/p&gt;&lt;p&gt;選択した方法で偶発事象分析を実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12178"/>
+        <location filename="../Main/MainWindow.ui" line="1066"/>
         <source>F8</source>
         <translation>F8</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12187"/>
+        <location filename="../Main/MainWindow.ui" line="1075"/>
         <source>Optimal net transfer capacity</source>
         <translation>最適な正味転送容量</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12190"/>
+        <location filename="../Main/MainWindow.ui" line="1078"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Optimal Net Transfer Capacity&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform an optimal net transfer capacity optimization&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;最適なネット転送容量&lt;/span&gt;&lt;/p&gt;&lt;p&gt;最適なネット転送容量の最適化を実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12202"/>
         <source>Set schematic (x,y) from (lat,lon)</source>
-        <translation>(lat,lon) から回路図 (x,y) を設定します</translation>
+        <translation type="vanished">(lat,lon) から回路図 (x,y) を設定します</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12214"/>
+        <location filename="../Main/MainWindow.ui" line="1090"/>
         <source>Inputs analysis</source>
         <translation>入力分析</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12217"/>
+        <location filename="../Main/MainWindow.ui" line="1093"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Inputs analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform an analysis of the inputs for both the snapshot and time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;入力分析&lt;/span&gt;&lt;/p&gt;&lt;p&gt;スナップショットと時系列データの両方の入力の分析を実行します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12223"/>
+        <location filename="../Main/MainWindow.ui" line="1099"/>
         <source>F11</source>
         <translation>F11</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12232"/>
+        <location filename="../Main/MainWindow.ui" line="1108"/>
         <source>Fuse devices</source>
         <translation>ヒューズ装置</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12235"/>
+        <location filename="../Main/MainWindow.ui" line="1111"/>
         <source>Fuse devices into a single device of each category per node</source>
         <translation>デバイスをノードごとに各カテゴリの単一のデバイスに融合する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12247"/>
-        <location filename="../Main/MainWindow.ui" line="12250"/>
+        <location filename="../Main/MainWindow.ui" line="1123"/>
+        <location filename="../Main/MainWindow.ui" line="1126"/>
         <source>Delete inconsistencies</source>
         <translation>不一致を削除する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12262"/>
+        <location filename="../Main/MainWindow.ui" line="1138"/>
         <source>Optimal NTC time series</source>
         <translation>最適な NTC 時系列</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12265"/>
+        <location filename="../Main/MainWindow.ui" line="1141"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Net Transfer Capacity&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform a net transfer capacity optimization over the time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;正味転送容量&lt;/span&gt;&lt;/p&gt;&lt;p&gt;時系列データに対して正味転送容量の最適化を実行します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12277"/>
+        <location filename="../Main/MainWindow.ui" line="1153"/>
         <source>re-index time</source>
         <translation>再インデックス時間</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12289"/>
+        <location filename="../Main/MainWindow.ui" line="1165"/>
         <source>Fix generators active based on the power</source>
         <translation>電力に基づいてアクティブな発電機を修正する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12301"/>
-        <location filename="../Main/MainWindow.ui" line="12304"/>
+        <location filename="../Main/MainWindow.ui" line="1177"/>
+        <location filename="../Main/MainWindow.ui" line="1180"/>
         <source>Fix loads active based on the power</source>
         <translation>電力に基づいてアクティブな負荷を修正します</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12316"/>
+        <location filename="../Main/MainWindow.ui" line="1192"/>
         <source>Initialize contingencies</source>
         <translation>不測の事態を初期化する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12319"/>
+        <location filename="../Main/MainWindow.ui" line="1195"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Contingencies wizard&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Launch the contingencies wizard to automatically set up the contingency objects&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;緊急事態ウィザード&lt;/span&gt;&lt;/p&gt;&lt;p&gt;緊急時ウィザードを起動して、緊急時オブジェクトを自動的に設定します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12331"/>
+        <location filename="../Main/MainWindow.ui" line="1207"/>
         <source>Add selected as new contingency</source>
         <translation>選択したものを新しい緊急事態として追加</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12334"/>
+        <location filename="../Main/MainWindow.ui" line="1210"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Add contingency&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Create a new contingency from the schematic selection&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;緊急事態を追加する&lt;/span&gt;&lt;/p&gt;&lt;p&gt;回路図の選択から新しい緊急事態を作成します&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12340"/>
+        <location filename="../Main/MainWindow.ui" line="1216"/>
         <source>Ctrl+A, Ctrl+C</source>
         <translation>Ctrl+A、Ctrl+C</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12349"/>
+        <location filename="../Main/MainWindow.ui" line="1225"/>
         <source>Add selected as new investment</source>
         <translation>選択したものを新しい投資として追加</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12352"/>
+        <location filename="../Main/MainWindow.ui" line="1228"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Investments&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Create new investment with the schematic selection&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;投資&lt;/span&gt;&lt;/p&gt;&lt;p&gt;回路図を選択して新しい投資を作成する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12358"/>
+        <location filename="../Main/MainWindow.ui" line="1234"/>
         <source>Ctrl+A, Ctrl+I</source>
         <translation>Ctrl+A、Ctrl+I</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12367"/>
         <source>Zoom in</source>
-        <translation>ズームイン</translation>
+        <translation type="vanished">ズームイン</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12373"/>
         <source>Ctrl++</source>
-        <translation>Ctrl++</translation>
+        <translation type="vanished">Ctrl++</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12382"/>
         <source>Zoom out</source>
-        <translation>ズームアウト</translation>
+        <translation type="vanished">ズームアウト</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12388"/>
         <source>Ctrl+-</source>
-        <translation>Ctrl+-</translation>
+        <translation type="vanished">Ctrl+-</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12400"/>
+        <location filename="../Main/MainWindow.ui" line="1246"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Clustering&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform a clustering study of the time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;クラスタリング&lt;/span&gt;&lt;/p&gt;&lt;p&gt;時系列データのクラスタリング調査を実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12418"/>
+        <location filename="../Main/MainWindow.ui" line="1264"/>
         <source>Use clustering</source>
         <translation>クラスタリングを使用する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12421"/>
+        <location filename="../Main/MainWindow.ui" line="1267"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Clustering&lt;/span&gt;&lt;/p&gt;&lt;p&gt;If active, the available clustering results are used in all the simulations that handle time series data non-destructivelly&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;クラスタリング&lt;/span&gt;&lt;/p&gt;&lt;p&gt;アクティブな場合、利用可能なクラスタリング結果は、時系列データを非破壊的に処理するすべてのシミュレーションで使用されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12433"/>
+        <location filename="../Main/MainWindow.ui" line="1279"/>
         <source>Investments evaluation</source>
         <translation>投資評価</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12436"/>
+        <location filename="../Main/MainWindow.ui" line="1282"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Investments&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform the investments evaluation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;投資&lt;/span&gt;&lt;/p&gt;&lt;p&gt;投資評価を実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12442"/>
+        <location filename="../Main/MainWindow.ui" line="1288"/>
         <source>Ctrl+I, Ctrl+E</source>
         <translation>Ctrl+I、Ctrl+E</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12451"/>
         <source>New schematic from selection</source>
-        <translation>選択したものからの新しい回路図</translation>
+        <translation type="vanished">選択したものからの新しい回路図</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12463"/>
         <source>New schematic</source>
-        <translation>新しい回路図</translation>
+        <translation type="vanished">新しい回路図</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12475"/>
         <source>New map</source>
-        <translation>新しい地図</translation>
+        <translation type="vanished">新しい地図</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12487"/>
+        <location filename="../Main/MainWindow.ui" line="1297"/>
         <source>Remove selected diagram</source>
         <translation>選択した図を削除する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12496"/>
+        <location filename="../Main/MainWindow.ui" line="1306"/>
         <source>Report a bug or feature</source>
         <translation>バグまたは機能を報告する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12508"/>
+        <location filename="../Main/MainWindow.ui" line="1318"/>
         <source>Search</source>
         <translation>検索</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12520"/>
+        <location filename="../Main/MainWindow.ui" line="1330"/>
         <source>Process topology</source>
         <translation>プロセストポロジ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12532"/>
+        <location filename="../Main/MainWindow.ui" line="1342"/>
         <source>Edit simulation time limits</source>
         <translation>シミュレーション時間制限を編集する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12535"/>
+        <location filename="../Main/MainWindow.ui" line="1345"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Time series&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Edit simulation time limits&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;時系列&lt;/span&gt;&lt;/p&gt;&lt;p&gt;シミュレーション時間制限を編集する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12550"/>
+        <location filename="../Main/MainWindow.ui" line="1360"/>
         <source>activate time series</source>
         <translation>時系列をアクティブにする</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12553"/>
+        <location filename="../Main/MainWindow.ui" line="1363"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Time series mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;When activated, the simulations run their time series version&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;時系列モード&lt;/span&gt;&lt;/p&gt;&lt;p&gt;アクティブ化すると、シミュレーションは時系列バージョンを実行します&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12559"/>
+        <location filename="../Main/MainWindow.ui" line="1369"/>
         <source>Ctrl+T</source>
         <translation>Ctrl+T</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12568"/>
+        <location filename="../Main/MainWindow.ui" line="1378"/>
         <source>Clean database</source>
         <translation>クリーンなデータベース</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12574"/>
+        <location filename="../Main/MainWindow.ui" line="1384"/>
         <source>Ctrl+C, Ctrl+D</source>
         <translation>Ctrl+C、Ctrl+D</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12583"/>
         <source>Scale</source>
-        <translation>規模</translation>
+        <translation type="vanished">規模</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12586"/>
+        <location filename="../Main/MainWindow.ui" line="1396"/>
         <source>Scale the system load and or generation</source>
         <translation>システムの負荷や生成をスケーリングする</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12598"/>
         <source>Disable all results tags</source>
-        <translation>すべての結果タグを無効にする</translation>
+        <translation type="vanished">すべての結果タグを無効にする</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12610"/>
         <source>Enable all results tags</source>
-        <translation>すべての結果タグを有効にする</translation>
+        <translation type="vanished">すべての結果タグを有効にする</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12622"/>
+        <location filename="../Main/MainWindow.ui" line="1408"/>
         <source>Detect substations</source>
         <translation>変電所の検出</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12634"/>
+        <location filename="../Main/MainWindow.ui" line="1420"/>
         <source>Optimal hosting capacity</source>
         <translation>最適なホスティング容量</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12637"/>
+        <location filename="../Main/MainWindow.ui" line="1423"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Nodal hosting capacity&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run the nodal hosting capacity calculation using the selected optimization method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;ノードのホスティング容量&lt;/span&gt;&lt;/p&gt;&lt;p&gt;選択した最適化方法を使用してノード ホスティング キャパシティの計算を実行します&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12652"/>
+        <location filename="../Main/MainWindow.ui" line="1438"/>
         <source>Enable server mode</source>
         <translation>サーバーモードを有効にする</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12664"/>
         <source>Record video</source>
-        <translation>ビデオを録画する</translation>
+        <translation type="vanished">ビデオを録画する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12667"/>
         <source>Record video of the schematic</source>
-        <translation>回路図のビデオを録画する</translation>
+        <translation type="vanished">回路図のビデオを録画する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12679"/>
+        <location filename="../Main/MainWindow.ui" line="1450"/>
         <source>Save  differential</source>
         <translation>差分を保存</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12691"/>
         <source>Consolidate coordinates</source>
-        <translation>座標を統合する</translation>
+        <translation type="vanished">座標を統合する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12703"/>
+        <location filename="../Main/MainWindow.ui" line="1462"/>
         <source>Add selected as new remedial action</source>
         <translation>選択したものを新しい修復アクションとして追加</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12706"/>
+        <location filename="../Main/MainWindow.ui" line="1465"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Add remedial action&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Create a new remedial action from the schematic selection&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;是正措置を追加する&lt;/span&gt;&lt;/p&gt;&lt;p&gt;回路図の選択から新しい修復アクションを作成します&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12712"/>
+        <location filename="../Main/MainWindow.ui" line="1471"/>
         <source>Ctrl+A, Ctrl+R</source>
         <translation>Ctrl+A、Ctrl+R</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12721"/>
+        <location filename="../Main/MainWindow.ui" line="1480"/>
         <source>Detect facilities</source>
         <translation>施設の検出</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12730"/>
         <source>Rotate</source>
-        <translation>回転</translation>
+        <translation type="vanished">回転</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12742"/>
         <source>Reset diagram coordinates to database values</source>
-        <translation>図の座標をデータベースの値にリセットします</translation>
+        <translation type="vanished">図の座標をデータベースの値にリセットします</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12754"/>
+        <location filename="../Main/MainWindow.ui" line="1489"/>
         <source>Reliability analysis</source>
         <translation>信頼性解析</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12757"/>
+        <location filename="../Main/MainWindow.ui" line="1492"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Reliability study&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run the reliability calculation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;信頼性の調査&lt;/span&gt;&lt;/p&gt;&lt;p&gt;信頼性計算を実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12772"/>
         <source>Color buses by...</source>
-        <translation>カラーバスによる...</translation>
+        <translation type="vanished">カラーバスによる...</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12784"/>
         <source>Color substations by...</source>
-        <translation>変電所をカラー化する...</translation>
+        <translation type="vanished">変電所をカラー化する...</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12799"/>
         <source>Select buses by...</source>
-        <translation>バスを選択してください...</translation>
+        <translation type="vanished">バスを選択してください...</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12826"/>
+        <location filename="../Main/MainWindow.ui" line="1534"/>
         <source>Substation wizard</source>
         <translation>変電所ウィザード</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12829"/>
+        <location filename="../Main/MainWindow.ui" line="1537"/>
         <source>Add substation with a wizard form</source>
         <translation>ウィザードフォームで変電所を追加する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12832"/>
+        <location filename="../Main/MainWindow.ui" line="1540"/>
         <source>Ctrl+A, Ctrl+S</source>
         <translation>Ctrl+A、Ctrl+S</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12844"/>
+        <location filename="../Main/MainWindow.ui" line="1552"/>
         <source>Dynamic RMS Simulation</source>
         <translation>動的RMSシミュレーション</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12847"/>
+        <location filename="../Main/MainWindow.ui" line="1555"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;RMS Simulation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run a dynamic RMS simulation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;RMS シミュレーション&lt;/span&gt;&lt;/p&gt;&lt;p&gt;動的 RMS シミュレーションを実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -17947,13 +27781,13 @@ You need to load or create a grid!</source>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;RMS 動的プロットを準備する&lt;/span&gt;&lt;/p&gt;&lt;p&gt;シミュレーションを実行する前に、RMS 動的プロット エディターを開きます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12859"/>
-        <location filename="../Main/MainWindow.ui" line="12862"/>
+        <location filename="../Main/MainWindow.ui" line="1567"/>
+        <location filename="../Main/MainWindow.ui" line="1570"/>
         <source>Small-Signal RMS Simulation</source>
         <translation>小信号 RMS シミュレーション</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12865"/>
+        <location filename="../Main/MainWindow.ui" line="1573"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Small Signal Simulation (RMS)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run an RMS Small Signal stability analysis simulation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;小信号シミュレーション (RMS)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;RMS 小信号安定性解析シミュレーションを実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -17966,115 +27800,108 @@ You need to load or create a grid!</source>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;RMSイベントを追加&lt;/span&gt;&lt;/p&gt;&lt;p&gt;回路図選択に新しい RMS イベントを作成します&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12895"/>
         <source>Clear highlights</source>
-        <translation>クリアなハイライト</translation>
+        <translation type="vanished">クリアなハイライト</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12910"/>
+        <location filename="../Main/MainWindow.ui" line="1606"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;State estimation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run a state estimation analysis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;状態推定&lt;/span&gt;&lt;/p&gt;&lt;p&gt;状態推定分析を実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12922"/>
+        <location filename="../Main/MainWindow.ui" line="1618"/>
         <source>Add short circuit events</source>
         <translation>短絡イベントを追加する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12934"/>
         <source>PSS/e Raw / Rawx</source>
-        <translation>PSS/e 生/生x</translation>
+        <translation type="vanished">PSS/e 生/生x</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12943"/>
         <source>Power Factory DGS</source>
-        <translation>パワーファクトリー DGS</translation>
+        <translation type="vanished">パワーファクトリー DGS</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12952"/>
         <source>Matpower</source>
-        <translation>マットパワー</translation>
+        <translation type="vanished">マットパワー</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12961"/>
         <source>UCTE</source>
-        <translation>UCTE</translation>
+        <translation type="vanished">UCTE</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12970"/>
         <source>CGMES</source>
-        <translation>CGMES</translation>
+        <translation type="vanished">CGMES</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12979"/>
         <source>Power Grid Models</source>
-        <translation>電力網モデル</translation>
+        <translation type="vanished">電力網モデル</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12988"/>
         <source>CIM</source>
-        <translation>CIM</translation>
+        <translation type="vanished">CIM</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12997"/>
         <source>H5</source>
-        <translation>H5</translation>
+        <translation type="vanished">H5</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13006"/>
         <source>JSON</source>
-        <translation>JSON</translation>
+        <translation type="vanished">JSON</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13015"/>
         <source>Microsoft Excel</source>
-        <translation>マイクロソフトエクセル</translation>
+        <translation type="vanished">マイクロソフトエクセル</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13024"/>
         <source>SQLite</source>
-        <translation>SQLite</translation>
+        <translation type="vanished">SQLite</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13033"/>
+        <location filename="../Main/MainWindow.ui" line="1648"/>
         <source>Profiles</source>
         <translation>プロフィール</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13060"/>
-        <location filename="../Main/MainWindow.ui" line="13078"/>
+        <location filename="../Main/MainWindow.ui" line="1675"/>
+        <location filename="../Main/MainWindow.ui" line="1693"/>
         <source>Catalogue</source>
         <translation>カタログ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13087"/>
+        <location filename="../Main/MainWindow.ui" line="1702"/>
         <source>Clean Room</source>
         <translation>クリーンルーム</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13090"/>
+        <location filename="../Main/MainWindow.ui" line="1705"/>
         <source>Cleam room utility to produce an machine learning statistical representation of the static time series</source>
         <translation>静的時系列の機械学習統計表現を生成するクリーンルームユーティリティ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13114"/>
+        <location filename="../Main/MainWindow.ui" line="1729"/>
         <source>Procedural grid expansion</source>
         <translation>手続き型グリッド拡張</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13123"/>
+        <location filename="../Main/MainWindow.ui" line="1738"/>
         <source>Catalogue element optimization</source>
         <translation>カタログ要素の最適化</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13132"/>
+        <location filename="../Main/MainWindow.ui" line="1747"/>
         <source>Dynamic EMT Simulation</source>
         <translation>動的EMTシミュレーション</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13135"/>
+        <location filename="../Main/MainWindow.ui" line="1750"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;EMT Simulation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run a dynamic EMT simulation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;EMT シミュレーション&lt;/span&gt;&lt;/p&gt;&lt;p&gt;動的 EMT シミュレーションを実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1888"/>
+        <source>Show or hide server window</source>
+        <translation>サーバーウィンドウの表示/非表示</translation>
     </message>
     <message>
         <source>Prepare EMT dynamic plots</source>
@@ -18085,43 +27912,39 @@ You need to load or create a grid!</source>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;EMT 動的プロットを準備する&lt;/span&gt;&lt;/p&gt;&lt;p&gt;シミュレーションを実行する前に、EMT 動的プロット エディターを開きます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13147"/>
-        <location filename="../Main/MainWindow.ui" line="13150"/>
+        <location filename="../Main/MainWindow.ui" line="1762"/>
+        <location filename="../Main/MainWindow.ui" line="1765"/>
         <source>Small-Signal EMT Simulation</source>
         <translation>小信号 EMT シミュレーション</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13153"/>
+        <location filename="../Main/MainWindow.ui" line="1768"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Small Signal Simulation (EMT)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run an EMT Small Signal stability analysis simulation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;小信号シミュレーション (EMT)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;EMT 小信号安定性解析シミュレーションを実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13161"/>
         <source>Reticular</source>
-        <translation>網状</translation>
+        <translation type="vanished">網状</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13166"/>
         <source>Straight</source>
-        <translation>真っ直ぐ</translation>
+        <translation type="vanished">真っ直ぐ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13175"/>
         <source>ai_chat</source>
-        <translation>ai_チャット</translation>
+        <translation type="vanished">ai_チャット</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13178"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;VeraGrid AI &lt;/span&gt;&lt;/p&gt;&lt;p&gt;Show the VeraGrid AI chat&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;VeraGrid AI&lt;/span&gt;&lt;/p&gt;&lt;p&gt;VeraGrid AI チャットを表示する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;VeraGrid AI&lt;/span&gt;&lt;/p&gt;&lt;p&gt;VeraGrid AI チャットを表示する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13190"/>
+        <location filename="../Main/MainWindow.ui" line="1780"/>
         <source>Power Flow 3-phase</source>
         <translation>パワーフロー三相</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13193"/>
+        <location filename="../Main/MainWindow.ui" line="1783"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Power Flow 3-phase&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run an unbalanced 3-phase power flow analysis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;パワーフロー三相&lt;/span&gt;&lt;/p&gt;&lt;p&gt;不平衡三相潮流解析を実行する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -18134,32 +27957,29 @@ You need to load or create a grid!</source>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;EMTイベントを追加&lt;/span&gt;&lt;/p&gt;&lt;p&gt;回路図選択に新しい EMT イベントを作成します&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13220"/>
+        <location filename="../Main/MainWindow.ui" line="1810"/>
         <source>Set model (x,y) based on (lat, lon)</source>
         <translation>(緯度、経度) に基づいてモデル (x、y) を設定します</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13229"/>
+        <location filename="../Main/MainWindow.ui" line="1819"/>
         <source>Restore investments</source>
         <translation>投資を回復する</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13241"/>
         <source>Veragrid Scenario</source>
-        <translation>ベラグリッドのシナリオ</translation>
+        <translation type="vanished">ベラグリッドのシナリオ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13250"/>
         <source>Show dynamic models editor</source>
-        <translation>動的モデルエディターを表示</translation>
+        <translation type="vanished">動的モデルエディターを表示</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13262"/>
         <source>Repair diagram</source>
-        <translation>修理図</translation>
+        <translation type="vanished">修理図</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13274"/>
+        <location filename="../Main/MainWindow.ui" line="1831"/>
         <source>Clear cache</source>
         <translation>キャッシュをクリア</translation>
     </message>
@@ -18181,33 +28001,6 @@ You need to load or create a grid!</source>
     <message>
         <source>Question</source>
         <translation>質問</translation>
-    </message>
-</context>
-<context>
-    <name>SpecialConfigTabs</name>
-    <message>
-        <source>Core saturation</source>
-        <translation>コア飽和</translation>
-    </message>
-    <message>
-        <source>JMarti line configuration</source>
-        <translation>JMartiライン設定</translation>
-    </message>
-    <message>
-        <source>Special configuration</source>
-        <translation>特別な設定</translation>
-    </message>
-    <message>
-        <source>Table configuration</source>
-        <translation>テーブル設定</translation>
-    </message>
-    <message>
-        <source>V-I curve</source>
-        <translation>V-Iカーブ</translation>
-    </message>
-    <message>
-        <source>Waveform configuration</source>
-        <translation>波形設定</translation>
     </message>
 </context>
 </TS>

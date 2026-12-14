@@ -68,10 +68,10 @@ def propagate_controls(chosen_idx: int,
     )
     for idx in other_idx:
         priority = _control_priority(
-            is_p=is_p_controlled[idx],
-            is_q=is_q_controlled[idx],
-            is_vm=is_vm_controlled[idx],
-            is_va=is_va_controlled[idx],
+            is_p=bool(is_p_controlled[idx]),
+            is_q=bool(is_q_controlled[idx]),
+            is_vm=bool(is_vm_controlled[idx]),
+            is_va=bool(is_va_controlled[idx]),
         )
 
         # Replace the donor when the reduced bus carries a stronger control role.
@@ -108,6 +108,8 @@ class BusData:
         "idtag",
         "names",
         "active",
+        "declared_reference",
+        "energised",
         "Vbus",
         "Vmin",
         "Vmax",
@@ -130,7 +132,10 @@ class BusData:
         "q_fixed",
         "ii_fixed",
         "b_fixed",
+        "Y_shunt",
+        "I_norton",
         "original_idx",
+        "root_bus_idx",
     )
 
     def __init__(self, nbus: int):
@@ -142,6 +147,8 @@ class BusData:
         self.idtag: StrVec = np.empty(nbus, dtype=object)
         self.names: StrVec = np.empty(nbus, dtype=object)
         self.active: IntVec = np.ones(nbus, dtype=int)
+        self.declared_reference: BoolVec = np.zeros(nbus, dtype=bool)
+        self.energised: BoolVec = np.ones(nbus, dtype=bool)
         self.Vbus: CxVec = np.ones(nbus, dtype=complex)
         self.Vmin: Vec = np.ones(nbus, dtype=float)
         self.Vmax: Vec = np.ones(nbus, dtype=float)
@@ -169,8 +176,13 @@ class BusData:
         self.q_fixed = np.zeros(nbus, dtype=float)
         self.ii_fixed = np.zeros(nbus, dtype=float)  # same concept, but imag current from loads
         self.b_fixed = np.zeros(nbus, dtype=float)  # same concept, but susceptance from shunts
+        # Per-bus Norton equivalent shunt admittance and current injection in p.u.
+        self.Y_shunt: CxVec = np.zeros(nbus, dtype=complex)
+        self.I_norton: CxVec = np.zeros(nbus, dtype=complex)
 
         self.original_idx: IntVec = np.zeros(nbus, dtype=int)
+        # The unsliced circuit has identity root coordinates and needs no extra array.
+        self.root_bus_idx: IntVec | None = None
 
     def slice(self, elm_idx: IntVec) -> "BusData":
         """
@@ -186,6 +198,8 @@ class BusData:
         data.active = self.active[elm_idx]
 
         data.Vbus = self.Vbus[elm_idx]
+        data.declared_reference = self.declared_reference[elm_idx]
+        data.energised = self.energised[elm_idx]
         data.Vmin = self.Vmin[elm_idx]
         data.Vmax = self.Vmax[elm_idx]
         data.Vnom = self.Vnom[elm_idx]
@@ -209,8 +223,15 @@ class BusData:
         data.q_fixed = self.q_fixed[elm_idx]
         data.ii_fixed = self.ii_fixed[elm_idx]
         data.b_fixed = self.b_fixed[elm_idx]
+        data.Y_shunt = self.Y_shunt[elm_idx]
+        data.I_norton = self.I_norton[elm_idx]
 
+        # Solver assembly uses parent-local positions; reports need the root coordinates.
         data.original_idx = elm_idx
+        if self.root_bus_idx is None:
+            data.root_bus_idx = elm_idx.copy()
+        else:
+            data.root_bus_idx = self.root_bus_idx[elm_idx]
 
         return data
 
@@ -233,6 +254,8 @@ class BusData:
         data.names = self.names.copy()
         data.idtag = self.idtag.copy()
         data.active = self.active.copy()
+        data.declared_reference = self.declared_reference.copy()
+        data.energised = self.energised.copy()
 
         data.Vbus = self.Vbus.copy()
         data.Vmin = self.Vmin.copy()
@@ -258,8 +281,14 @@ class BusData:
         data.q_fixed = self.q_fixed.copy()
         data.ii_fixed = self.ii_fixed.copy()
         data.b_fixed = self.b_fixed.copy()
+        data.Y_shunt = self.Y_shunt.copy()
+        data.I_norton = self.I_norton.copy()
 
         data.original_idx = self.original_idx.copy()
+        if self.root_bus_idx is None:
+            data.root_bus_idx = None
+        else:
+            data.root_bus_idx = self.root_bus_idx.copy()
 
         return data
 
@@ -287,11 +316,17 @@ class BusData:
         compare_arr(self.Vbus.real, other.Vbus.real, tol, 'BusData', 'V0', logger)
         compare_arr(self.installed_power, other.installed_power, tol, 'BusData', 'installed power', logger)
         compare_arr(self.bus_types, other.bus_types, tol, 'BusData', 'bus_types', logger)
+        compare_arr(self.Y_shunt.real, other.Y_shunt.real, tol, 'BusData', 'Y_shunt (real)', logger)
+        compare_arr(self.Y_shunt.imag, other.Y_shunt.imag, tol, 'BusData', 'Y_shunt (imag)', logger)
+        compare_arr(self.I_norton.real, other.I_norton.real, tol, 'BusData', 'I_norton (real)', logger)
+        compare_arr(self.I_norton.imag, other.I_norton.imag, tol, 'BusData', 'I_norton (imag)', logger)
 
     def propagate_controls(self, chosen_idx: int, other_idx: IntVec) -> None:
         """
         Propagate the strongest control status of the reduced buses into ``chosen_idx``.
         """
+        # Folding a switch does not remove a physical declaration on its donor bus.
+        self.declared_reference[chosen_idx] |= np.any(self.declared_reference[other_idx])
         propagate_controls(
             chosen_idx=chosen_idx,
             other_idx=other_idx,

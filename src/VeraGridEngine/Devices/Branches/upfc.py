@@ -9,7 +9,8 @@ import pandas as pd
 import numpy as np
 
 from VeraGridEngine.Devices.Substation.bus import Bus
-from VeraGridEngine.enumerations import BuildStatus, PrpCat
+from VeraGridEngine.Devices.Profiles import ProfileFloat
+from VeraGridEngine.enumerations import BuildStatus, PrpCat, TapModuleControl, TapPhaseControl, UpfcControlMode
 from VeraGridEngine.Devices.Parents.branch_parent import BranchParent
 from VeraGridEngine.Devices.Parents.editable_device import DeviceType, GCProp
 
@@ -31,6 +32,15 @@ class UPFC(BranchParent):
         '_Vsh',
         '_Pfset',
         '_Qfset',
+        '_Qsh_min',
+        '_Qsh_max',
+        '_Vcr_max',
+        '_control_mode',
+        '_Vcr_mag',
+        '_Vcr_angle',
+        '_Vsh_prof',
+        '_Pfset_prof',
+        '_Qfset_prof',
     )
 
     LOCAL_PROPERTY_DECLARATIONS: Tuple[GCProp, ...] = (
@@ -129,6 +139,7 @@ class UPFC(BranchParent):
             units='p.u.',
             tpe=float,
             definition='Shunt voltage set point.',
+            profile_name='Vsh_prof',
             cat=[PrpCat.PF],
         ),
         GCProp(
@@ -136,13 +147,57 @@ class UPFC(BranchParent):
             units='MW',
             tpe=float,
             definition='Active power set point.',
+            profile_name='Pfset_prof',
             cat=[PrpCat.PF],
         ),
         GCProp(
             prop_name='Qfset',
             units='MVAr',
             tpe=float,
-            definition='Active power set point.',
+            definition='Reactive power set point.',
+            profile_name='Qfset_prof',
+            cat=[PrpCat.PF],
+        ),
+        GCProp(
+            prop_name='Qsh_min',
+            units='MVAr',
+            tpe=float,
+            definition='Minimum shunt converter reactive power.',
+            cat=[PrpCat.PF],
+        ),
+        GCProp(
+            prop_name='Qsh_max',
+            units='MVAr',
+            tpe=float,
+            definition='Maximum shunt converter reactive power.',
+            cat=[PrpCat.PF],
+        ),
+        GCProp(
+            prop_name='Vcr_max',
+            units='p.u.',
+            tpe=float,
+            definition='Maximum series converter injected voltage magnitude.',
+            cat=[PrpCat.PF],
+        ),
+        GCProp(
+            prop_name='control_mode',
+            units='',
+            tpe=UpfcControlMode,
+            definition='Series converter steady-state control mode.',
+            cat=[PrpCat.PF],
+        ),
+        GCProp(
+            prop_name='Vcr_mag',
+            units='p.u.',
+            tpe=float,
+            definition='Series converter injected voltage magnitude setpoint (SeriesVoltage mode).',
+            cat=[PrpCat.PF],
+        ),
+        GCProp(
+            prop_name='Vcr_angle',
+            units='deg',
+            tpe=float,
+            definition='Series converter injected voltage angle setpoint (SeriesVoltage mode).',
             cat=[PrpCat.PF],
         ),
     )
@@ -158,6 +213,12 @@ class UPFC(BranchParent):
                  rp=0.0, xp=0.0,
                  vp=1.0,
                  Pset=0.0, Qset=0.0,
+                 Qsh_min: float = -9999.0,
+                 Qsh_max: float = 9999.0,
+                 Vcr_max: float = 9999.0,
+                 control_mode: UpfcControlMode = UpfcControlMode.PowerFlow,
+                 Vcr_mag: float = 0.0,
+                 Vcr_angle: float = 0.0,
                  design_rate: float = 9999,
                  rate=9999,
                  mttf=0, mttr=0, cost=100,
@@ -251,6 +312,15 @@ class UPFC(BranchParent):
         self.Vsh = float(vp)
         self.Pfset = float(Pset)
         self.Qfset = float(Qset)
+        self.Qsh_min = float(Qsh_min)
+        self.Qsh_max = float(Qsh_max)
+        self.Vcr_max = float(Vcr_max)
+        self.control_mode = control_mode
+        self.Vcr_mag = float(Vcr_mag)
+        self.Vcr_angle = float(Vcr_angle)
+        self._Vsh_prof: ProfileFloat = ProfileFloat(default_value=self._Vsh)
+        self._Pfset_prof: ProfileFloat = ProfileFloat(default_value=self._Pfset)
+        self._Qfset_prof: ProfileFloat = ProfileFloat(default_value=self._Qfset)
 
     def get_ysh1(self):
         """
@@ -580,3 +650,313 @@ class UPFC(BranchParent):
         :return: None
         """
         self._Qfset = float(val)
+
+    @property
+    def regulation_bus(self) -> Bus | None:
+        """
+        Get the controlled bus for compiler compatibility.
+
+        :return: From-side bus.
+        """
+        return self.bus_from
+
+    @property
+    def vset(self) -> float:
+        """
+        Get the shunt voltage set point for compiler compatibility.
+
+        :return: Shunt voltage set point in p.u.
+        """
+        return self._Vsh
+
+    @property
+    def tap_module_min(self) -> float:
+        """
+        Get minimum tap module for compiler compatibility.
+
+        :return: Minimum tap module in p.u.
+        """
+        return 1.0
+
+    @property
+    def tap_module_max(self) -> float:
+        """
+        Get maximum tap module for compiler compatibility.
+
+        :return: Maximum tap module in p.u.
+        """
+        return 1.0
+
+    @property
+    def tap_phase_min(self) -> float:
+        """
+        Get minimum tap phase angle for compiler compatibility.
+
+        :return: Minimum tap phase angle in rad.
+        """
+        return 0.0
+
+    @property
+    def tap_phase_max(self) -> float:
+        """
+        Get maximum tap phase angle for compiler compatibility.
+
+        :return: Maximum tap phase angle in rad.
+        """
+        return 0.0
+
+    def get_tap_phase_control_mode_at(self, t: int | None = None, scn_idx: int = 0) -> TapPhaseControl:
+        """
+        Get tap phase control mode at time ``t`` and scenario ``scn_idx``.
+
+        :param t: Time index (unused for UPFC).
+        :param scn_idx: Scenario index (unused for UPFC).
+        :return: Fixed tap phase control mode.
+        """
+        return TapPhaseControl.fixed
+
+    def get_tap_module_control_mode_at(self, t: int | None = None, scn_idx: int = 0) -> TapModuleControl:
+        """
+        Get tap module control mode at time ``t`` and scenario ``scn_idx``.
+
+        :param t: Time index (unused for UPFC).
+        :param scn_idx: Scenario index (unused for UPFC).
+        :return: Fixed tap module control mode.
+        """
+        return TapModuleControl.fixed
+
+    @property
+    def Qsh_min(self) -> float:
+        """
+        Get ``Qsh_min``.
+
+        :return: float
+        """
+        return self._Qsh_min
+
+    @Qsh_min.setter
+    def Qsh_min(self, val: float) -> None:
+        """
+        Set ``Qsh_min``.
+
+        :param val: Value to assign.
+        :return: None
+        """
+        self._Qsh_min = float(val)
+
+    @property
+    def Qsh_max(self) -> float:
+        """
+        Get ``Qsh_max``.
+
+        :return: float
+        """
+        return self._Qsh_max
+
+    @Qsh_max.setter
+    def Qsh_max(self, val: float) -> None:
+        """
+        Set ``Qsh_max``.
+
+        :param val: Value to assign.
+        :return: None
+        """
+        self._Qsh_max = float(val)
+
+    @property
+    def Vcr_max(self) -> float:
+        """
+        Get ``Vcr_max``.
+
+        :return: float
+        """
+        return self._Vcr_max
+
+    @Vcr_max.setter
+    def Vcr_max(self, val: float) -> None:
+        """
+        Set ``Vcr_max``.
+
+        :param val: Value to assign.
+        :return: None
+        """
+        self._Vcr_max = float(val)
+
+    @property
+    def control_mode(self) -> UpfcControlMode:
+        """
+        Get ``control_mode``.
+
+        :return: UpfcControlMode
+        """
+        return self._control_mode
+
+    @control_mode.setter
+    def control_mode(self, val: UpfcControlMode) -> None:
+        """
+        Set ``control_mode``.
+
+        :param val: Value to assign.
+        :return: None
+        """
+        self._control_mode = val
+
+    @property
+    def Vcr_mag(self) -> float:
+        """
+        Get ``Vcr_mag``.
+
+        :return: float
+        """
+        return self._Vcr_mag
+
+    @Vcr_mag.setter
+    def Vcr_mag(self, val: float) -> None:
+        """
+        Set ``Vcr_mag``.
+
+        :param val: Value to assign.
+        :return: None
+        """
+        self._Vcr_mag = float(val)
+
+    @property
+    def Vcr_angle(self) -> float:
+        """
+        Get ``Vcr_angle``.
+
+        :return: float
+        """
+        return self._Vcr_angle
+
+    @Vcr_angle.setter
+    def Vcr_angle(self, val: float) -> None:
+        """
+        Set ``Vcr_angle``.
+
+        :param val: Value to assign.
+        :return: None
+        """
+        self._Vcr_angle = float(val)
+
+    @property
+    def Vsh_prof(self) -> ProfileFloat:
+        """
+        Get ``Vsh_prof``.
+
+        :return: ProfileFloat
+        """
+        return self._Vsh_prof
+
+    @Vsh_prof.setter
+    def Vsh_prof(self, val: ProfileFloat | np.ndarray) -> None:
+        """
+        Set ``Vsh_prof``.
+
+        :param val: Profile or array to assign.
+        :return: None
+        """
+        if isinstance(val, ProfileFloat):
+            self._Vsh_prof = val
+        elif isinstance(val, np.ndarray):
+            self._Vsh_prof.set(arr=val)
+        else:
+            raise Exception(str(type(val)) + 'not supported to be set into a Vsh_prof')
+
+    @property
+    def Pfset_prof(self) -> ProfileFloat:
+        """
+        Get ``Pfset_prof``.
+
+        :return: ProfileFloat
+        """
+        return self._Pfset_prof
+
+    @Pfset_prof.setter
+    def Pfset_prof(self, val: ProfileFloat | np.ndarray) -> None:
+        """
+        Set ``Pfset_prof``.
+
+        :param val: Profile or array to assign.
+        :return: None
+        """
+        if isinstance(val, ProfileFloat):
+            self._Pfset_prof = val
+        elif isinstance(val, np.ndarray):
+            self._Pfset_prof.set(arr=val)
+        else:
+            raise Exception(str(type(val)) + 'not supported to be set into a Pfset_prof')
+
+    @property
+    def Qfset_prof(self) -> ProfileFloat:
+        """
+        Get ``Qfset_prof``.
+
+        :return: ProfileFloat
+        """
+        return self._Qfset_prof
+
+    @Qfset_prof.setter
+    def Qfset_prof(self, val: ProfileFloat | np.ndarray) -> None:
+        """
+        Set ``Qfset_prof``.
+
+        :param val: Profile or array to assign.
+        :return: None
+        """
+        if isinstance(val, ProfileFloat):
+            self._Qfset_prof = val
+        elif isinstance(val, np.ndarray):
+            self._Qfset_prof.set(arr=val)
+        else:
+            raise Exception(str(type(val)) + 'not supported to be set into a Qfset_prof')
+
+    def get_Pset_at(self, t: int | None = None, scn_idx: int = 0) -> float:
+        """
+        Get active power set point at time ``t`` and scenario ``scn_idx``.
+
+        :param t: Time index.
+        :param scn_idx: Scenario index.
+        :return: Active power set point in MW.
+        """
+        return self._Pfset if t is None else float(self._Pfset_prof.at(time_index=t, scn_idx=scn_idx))
+
+    def get_Qset_at(self, t: int | None = None, scn_idx: int = 0) -> float:
+        """
+        Get reactive power set point at time ``t`` and scenario ``scn_idx``.
+
+        :param t: Time index.
+        :param scn_idx: Scenario index.
+        :return: Reactive power set point in MVAr.
+        """
+        return self._Qfset if t is None else float(self._Qfset_prof.at(time_index=t, scn_idx=scn_idx))
+
+    def get_vset_at(self, t: int | None = None, scn_idx: int = 0) -> float:
+        """
+        Get shunt voltage set point at time ``t`` and scenario ``scn_idx``.
+
+        :param t: Time index.
+        :param scn_idx: Scenario index.
+        :return: Shunt voltage set point in p.u.
+        """
+        return self._Vsh if t is None else float(self._Vsh_prof.at(time_index=t, scn_idx=scn_idx))
+
+    def get_tap_module_at(self, t: int | None = None, scn_idx: int = 0) -> float:
+        """
+        Get tap module at time ``t`` and scenario ``scn_idx``.
+
+        :param t: Time index (unused for UPFC).
+        :param scn_idx: Scenario index (unused for UPFC).
+        :return: Nominal tap module (1.0 p.u.).
+        """
+        return 1.0
+
+    def get_tap_phase_at(self, t: int | None = None, scn_idx: int = 0) -> float:
+        """
+        Get tap phase angle at time ``t`` and scenario ``scn_idx``.
+
+        :param t: Time index (unused for UPFC).
+        :param scn_idx: Scenario index (unused for UPFC).
+        :return: Nominal tap phase angle (0.0 rad).
+        """
+        return 0.0

@@ -11,6 +11,16 @@ from VeraGridEngine.enumerations import TapChangerTypes
 from VeraGridEngine.basic_structures import Logger
 
 
+def _are_numbers(values: list) -> bool:
+    """
+    Check that every stored value is a real number (a saved table may hold nulls).
+
+    :param values: Stored values.
+    :return: True when all of them are int or float.
+    """
+    return all(isinstance(value, (int, float)) and not isinstance(value, bool) for value in values)
+
+
 class TapChanger:
     """
     Tap changer
@@ -396,9 +406,26 @@ class TapChanger:
         tap_data["tap_module_table"] = self._m_array.tolist()
         tap_data["tap_phase_table"] = self._tau_array.tolist()
         tap_data["uses_explicit_table"] = self._uses_explicit_table
-        tap_data["impedance_correction_real"] = self._k_re_array.tolist()
-        tap_data["impedance_correction_imag"] = self._k_im_array.tolist()
+        tap_data["impedance_factor_real"] = self._k_re_array.tolist()
+        tap_data["impedance_factor_imag"] = self._k_im_array.tolist()
         return tap_data
+
+    def _parse_impedance_factors(self, values: list | None, logger: Logger) -> np.ndarray:
+        """
+        Read one array of impedance multipliers per position, or ones when absent or malformed.
+
+        :param values: Stored multipliers, one per position, or None.
+        :param logger: Logger receiving a table that does not match the positions.
+        :return: Multipliers per position.
+        """
+        if values is None:
+            factors: np.ndarray = np.ones(self._total_positions)
+        elif len(values) == self._total_positions and _are_numbers(values):
+            factors = np.array(values, dtype=float)
+        else:
+            factors = np.ones(self._total_positions)
+            logger.add_warning("Incorrect impedance table")
+        return factors
 
     def parse(self, data: Dict[str, Union[str, float]], logger: Logger = Logger()) -> None:
         """
@@ -421,23 +448,22 @@ class TapChanger:
             self._low_step = int(low_step)
         self._negative_low = self._low_step < 0
 
-        # parse the impedance correction factors
-
-        _k_re_array = data.get("impedance_correction_real", None)
-        if _k_re_array is not None:
-            if len(_k_re_array) == self.total_positions:
-                self._k_re_array = np.array(_k_re_array)
-            else:
-                self._k_re_array = np.ones(self._total_positions)
-                logger.add_warning("Incorrect impedance table length")
-
-        _k_im_array = data.get("impedance_correction_imag", None)
-        if _k_im_array is not None:
-            if len(_k_im_array) == self.total_positions:
-                self._k_im_array = np.array(_k_im_array)
-            else:
-                self._k_im_array = np.ones(self._total_positions)
-                logger.add_warning("Incorrect impedance table length")
+        # Impedance factors per position are multipliers stored under impedance_factor_*. Older files stored
+        # impedance_correction_*, which held multipliers from UCTE but raw CIM percent deviations from CGMES and
+        # was never applied; it cannot be read safely, so it is ignored and the neutral impedance stays.
+        self._k_re_array = self._parse_impedance_factors(values=data.get("impedance_factor_real", None),
+                                                         logger=logger)
+        self._k_im_array = self._parse_impedance_factors(values=data.get("impedance_factor_imag", None),
+                                                         logger=logger)
+        legacy_values: list = list(data.get("impedance_correction_real", None) or list())
+        legacy_values += list(data.get("impedance_correction_imag", None) or list())
+        legacy_is_neutral: bool = _are_numbers(legacy_values) and bool(np.all(np.isclose(
+            np.asarray(legacy_values, dtype=float), 1.0)))
+        has_factors: bool = "impedance_factor_real" in data or "impedance_factor_imag" in data
+        if not has_factors and not legacy_is_neutral:
+            logger.add_warning("Legacy per-tap impedance correction ignored; re-import the source to apply it")
+        else:
+            pass
 
         self.recalc()
 
@@ -501,8 +527,8 @@ class TapChanger:
             'Steps': self._ndv,
             'tau': self._tau_array,
             'm': self._m_array,
-            'impedance_correction_real': self._k_re_array,
-            'impedance_correction_imag': self._k_im_array,
+            'impedance_factor_real': self._k_re_array,
+            'impedance_factor_imag': self._k_im_array,
         })
 
     def reset(self) -> None:

@@ -468,54 +468,44 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>AiChatDialog</name>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="14"/>
         <source>AI dialogue</source>
-        <translation>AI संवाद</translation>
+        <translation type="vanished">AI संवाद</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="36"/>
         <source>Dialogue</source>
-        <translation>संवाद</translation>
+        <translation type="vanished">संवाद</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="135"/>
         <source>Ask about the active VeraGrid project, the selected study or the current network model.</source>
-        <translation>सक्रिय VeraGrid प्रोजेक्ट, चयनित अध्ययन या वर्तमान नेटवर्क मॉडल के बारे में पूछें।</translation>
+        <translation type="vanished">सक्रिय VeraGrid प्रोजेक्ट, चयनित अध्ययन या वर्तमान नेटवर्क मॉडल के बारे में पूछें।</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="167"/>
         <source>Clear chat</source>
-        <translation>चैट साफ़ करें</translation>
+        <translation type="vanished">चैट साफ़ करें</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="180"/>
         <source>Ready.</source>
-        <translation>तैयार।</translation>
+        <translation type="vanished">तैयार।</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="190"/>
         <source>Send</source>
-        <translation>भेजें</translation>
+        <translation type="vanished">भेजें</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="201"/>
         <source>Settings</source>
-        <translation>सेटिंग्स</translation>
+        <translation type="vanished">सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="213"/>
         <source>Ollama</source>
-        <translation>Ollama</translation>
+        <translation type="vanished">Ollama</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="219"/>
         <source>Status</source>
-        <translation>स्थिति</translation>
+        <translation type="vanished">स्थिति</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="226"/>
         <source>Checked automatically when the chat opens.</source>
-        <translation>चैट खुलने पर स्वचालित रूप से जांचा गया।</translation>
+        <translation type="vanished">चैट खुलने पर स्वचालित रूप से जांचा गया।</translation>
     </message>
     <message>
         <source>Local AI</source>
@@ -542,9 +532,8 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation type="vanished">मॉडल पथ</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="274"/>
         <source>Timeout [s]</source>
-        <translation>समय-सीमा [s]</translation>
+        <translation type="vanished">समय-सीमा [s]</translation>
     </message>
     <message>
         <source>Context tokens</source>
@@ -599,28 +588,24 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation type="vanished">API प्रदाता</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="250"/>
         <source>Model</source>
-        <translation>मॉडल</translation>
+        <translation type="vanished">मॉडल</translation>
     </message>
     <message>
         <source>API AI settings</source>
         <translation type="vanished">API AI सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="236"/>
         <source>Base URL</source>
-        <translation>Base URL</translation>
+        <translation type="vanished">Base URL</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="243"/>
         <source>http://localhost:11434/v1</source>
-        <translation>http://localhost:11434/v1</translation>
+        <translation type="vanished">http://localhost:11434/v1</translation>
     </message>
     <message>
-        <location filename="../AiAgent/ai_chat_gui.ui" line="267"/>
         <source>Refresh</source>
-        <translation>ताज़ा करें</translation>
+        <translation type="vanished">ताज़ा करें</translation>
     </message>
 </context>
 <context>
@@ -631,7 +616,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
     <message>
         <source>Generating response</source>
-        <translation>प्रतिक्रिया उत्पन्न कर रहा है</translation>
+        <translation type="vanished">प्रतिक्रिया उत्पन्न कर रहा है</translation>
     </message>
     <message>
         <source>Leave empty for unauthenticated endpoints</source>
@@ -651,19 +636,19 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
     <message>
         <source>Resolve the pending tool approval or clear the chat first.</source>
-        <translation>लंबित टूल अनुमोदन को हल करें या पहले चैट साफ़ करें।</translation>
+        <translation type="vanished">लंबित टूल अनुमोदन को हल करें या पहले चैट साफ़ करें।</translation>
     </message>
     <message>
         <source>Running AI turn</source>
-        <translation>AI टर्न चल रहा है</translation>
+        <translation type="vanished">AI टर्न चल रहा है</translation>
     </message>
     <message>
         <source>Running AI turn...</source>
-        <translation>AI टर्न चल रहा है...</translation>
+        <translation type="vanished">AI टर्न चल रहा है...</translation>
     </message>
     <message>
         <source>Running simulation and analyzing the results...</source>
-        <translation>सिमुलेशन चला रहा है और परिणाम का विश्लेषण कर रहा है...</translation>
+        <translation type="vanished">सिमुलेशन चला रहा है और परिणाम का विश्लेषण कर रहा है...</translation>
     </message>
     <message>
         <source>Scan the configured path for GGUF files.</source>
@@ -671,155 +656,198 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
     <message>
         <source>Send</source>
-        <translation>भेजें</translation>
+        <translation type="vanished">भेजें</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation>रोकें</translation>
+        <translation type="vanished">रोकें</translation>
     </message>
     <message>
         <source>Stopping AI turn...</source>
-        <translation>AI टर्न रोक रहा है...</translation>
+        <translation type="vanished">AI टर्न रोक रहा है...</translation>
     </message>
     <message>
         <source>There is no pending tool call to approve.</source>
-        <translation>अनुमोदन के लिए कोई लंबित टूल कॉल नहीं है।</translation>
+        <translation type="vanished">अनुमोदन के लिए कोई लंबित टूल कॉल नहीं है।</translation>
     </message>
     <message>
         <source>There is no running AI turn to stop.</source>
-        <translation>रोकने के लिए कोई चल रहा AI टर्न नहीं है।</translation>
+        <translation type="vanished">रोकने के लिए कोई चल रहा AI टर्न नहीं है।</translation>
     </message>
     <message>
         <source>Tool</source>
-        <translation>टूल</translation>
+        <translation type="vanished">टूल</translation>
     </message>
     <message>
         <source>Type a message before sending.</source>
-        <translation>भेजने से पहले एक संदेश टाइप करें।</translation>
+        <translation type="vanished">भेजने से पहले एक संदेश टाइप करें।</translation>
     </message>
     <message>
         <source>VeraGrid AI</source>
-        <translation>VeraGrid AI</translation>
+        <translation type="vanished">VeraGrid AI</translation>
     </message>
     <message>
         <source>VeraGrid AI dialogue</source>
-        <translation>VeraGrid AI संवाद</translation>
+        <translation type="vanished">VeraGrid AI संवाद</translation>
     </message>
     <message>
         <source>Wait for the current AI turn to finish.</source>
-        <translation>वर्तमान AI टर्न के समाप्त होने का इंतज़ार करें।</translation>
+        <translation type="vanished">वर्तमान AI टर्न के समाप्त होने का इंतज़ार करें।</translation>
     </message>
     <message>
         <source>You</source>
-        <translation>आप</translation>
+        <translation type="vanished">आप</translation>
     </message>
     <message>
         <source>AI turn failed: {error_message}</source>
-        <translation>एआई टर्न विफल: {error_message}</translation>
+        <translation type="vanished">एआई टर्न विफल: {error_message}</translation>
     </message>
     <message>
         <source>Checking automatically when the chat opens.</source>
-        <translation>चैट खुलने पर स्वचालित रूप से जांच की जा रही है।</translation>
+        <translation type="vanished">चैट खुलने पर स्वचालित रूप से जांच की जा रही है।</translation>
     </message>
     <message>
         <source>Could not refresh models: {error_message}</source>
-        <translation>मॉडल को ताज़ा नहीं किया जा सका: {error_message}</translation>
+        <translation type="vanished">मॉडल को ताज़ा नहीं किया जा सका: {error_message}</translation>
     </message>
     <message>
         <source>Loaded {model_count} models from the backend.</source>
-        <translation>बैकएंड से {model_count} मॉडल लोड किए गए।</translation>
+        <translation type="vanished">बैकएंड से {model_count} मॉडल लोड किए गए।</translation>
     </message>
     <message>
         <source>Not ready. {error_message}</source>
-        <translation>तैयार नहीं है। {error_message}</translation>
+        <translation type="vanished">तैयार नहीं है। {error_message}</translation>
     </message>
     <message>
         <source>Ollama base URL</source>
-        <translation>Ollama बेस URL</translation>
+        <translation type="vanished">Ollama बेस URL</translation>
     </message>
     <message>
         <source>Ollama did not report models: {error_message}</source>
-        <translation>Ollama ने मॉडल की रिपोर्ट नहीं की: {error_message}</translation>
+        <translation type="vanished">Ollama ने मॉडल की रिपोर्ट नहीं की: {error_message}</translation>
     </message>
     <message>
         <source>Ollama is ready.</source>
-        <translation>Ollama तैयार है।</translation>
+        <translation type="vanished">Ollama तैयार है।</translation>
     </message>
     <message>
         <source>Ollama is running, but it reported no installed models.</source>
-        <translation>Ollama चल रहा है, लेकिन इसने कोई स्थापित मॉडल रिपोर्ट नहीं किया।</translation>
+        <translation type="vanished">Ollama चल रहा है, लेकिन इसने कोई स्थापित मॉडल रिपोर्ट नहीं किया।</translation>
     </message>
     <message>
         <source>Ollama is running. Loaded {model_count} models.</source>
-        <translation>Ollama चल रहा है। {model_count} मॉडल लोड किए गए।</translation>
+        <translation type="vanished">Ollama चल रहा है। {model_count} मॉडल लोड किए गए।</translation>
     </message>
     <message>
         <source>Ollama model</source>
-        <translation>Ollama मॉडल</translation>
+        <translation type="vanished">Ollama मॉडल</translation>
     </message>
     <message>
         <source>Ollama reports installed models automatically</source>
-        <translation>Ollama स्वचालित रूप से स्थापित मॉडल रिपोर्ट करता है</translation>
+        <translation type="vanished">Ollama स्वचालित रूप से स्थापित मॉडल रिपोर्ट करता है</translation>
     </message>
     <message>
         <source>Ollama will be detected and checked automatically when the chat opens.</source>
-        <translation>चैट खुलने पर Ollama का स्वचालित रूप से पता लगाया और जांच की जाएगी।</translation>
+        <translation type="vanished">चैट खुलने पर Ollama का स्वचालित रूप से पता लगाया और जांच की जाएगी।</translation>
     </message>
     <message>
         <source>Pick or type an Ollama model</source>
-        <translation>एक Ollama मॉडल चुनें या टाइप करें</translation>
+        <translation type="vanished">एक Ollama मॉडल चुनें या टाइप करें</translation>
     </message>
     <message>
         <source>Query Ollama for models.</source>
-        <translation>मॉडल के लिए Ollama पर क्वेरी करें।</translation>
+        <translation type="vanished">मॉडल के लिए Ollama पर क्वेरी करें।</translation>
     </message>
     <message>
         <source>Refreshing models from Ollama...</source>
-        <translation>Ollama से मॉडल ताज़ा किए जा रहे हैं...</translation>
+        <translation type="vanished">Ollama से मॉडल ताज़ा किए जा रहे हैं...</translation>
     </message>
     <message>
         <source>Refreshing models from the configured backend...</source>
-        <translation>कॉन्फ़िगर किए गए बैकएंड से मॉडल ताज़ा किए जा रहे हैं...</translation>
+        <translation type="vanished">कॉन्फ़िगर किए गए बैकएंड से मॉडल ताज़ा किए जा रहे हैं...</translation>
     </message>
     <message>
         <source>Reply with one short greeting sentence. Say that VeraGrid AI is ready and Ollama is working with model {model_name}. Do not ask a question.</source>
-        <translation>एक छोटा अभिवादन वाक्य के साथ उत्तर दें। कहें कि VeraGrid AI तैयार है और Ollama मॉडल {model_name} के साथ काम कर रहा है। कोई प्रश्न न पूछें।</translation>
+        <translation type="vanished">एक छोटा अभिवादन वाक्य के साथ उत्तर दें। कहें कि VeraGrid AI तैयार है और Ollama मॉडल {model_name} के साथ काम कर रहा है। कोई प्रश्न न पूछें।</translation>
     </message>
     <message>
         <source>Running, but no installed models were reported.</source>
-        <translation>चल रहा है, लेकिन कोई स्थापित मॉडल रिपोर्ट नहीं किया गया।</translation>
+        <translation type="vanished">चल रहा है, लेकिन कोई स्थापित मॉडल रिपोर्ट नहीं किया गया।</translation>
     </message>
     <message>
         <source>Running. Using {model_name}.</source>
-        <translation>चल रहा है। {model_name} का उपयोग कर रहा है।</translation>
+        <translation type="vanished">चल रहा है। {model_name} का उपयोग कर रहा है।</translation>
     </message>
     <message>
         <source>Running. {model_count} installed models reported.</source>
-        <translation>चल रहा है। {model_count} स्थापित मॉडल रिपोर्ट किए गए।</translation>
+        <translation type="vanished">चल रहा है। {model_count} स्थापित मॉडल रिपोर्ट किए गए।</translation>
     </message>
     <message>
         <source>The Ollama base URL field is empty.</source>
-        <translation>Ollama बेस URL फ़ील्ड खाली है।</translation>
+        <translation type="vanished">Ollama बेस URL फ़ील्ड खाली है।</translation>
     </message>
     <message>
         <source>The base URL field is empty.</source>
-        <translation>बेस URL फ़ील्ड खाली है।</translation>
+        <translation type="vanished">बेस URL फ़ील्ड खाली है।</translation>
     </message>
     <message>
         <source>The model field is empty.</source>
-        <translation>मॉडल फ़ील्ड खाली है।</translation>
+        <translation type="vanished">मॉडल फ़ील्ड खाली है।</translation>
     </message>
     <message>
         <source>Turn completed.</source>
-        <translation>टर्न पूरा हुआ।</translation>
+        <translation type="vanished">टर्न पूरा हुआ।</translation>
     </message>
     <message>
         <source>VeraGrid checks Ollama automatically and uses the model reported by the local server.</source>
-        <translation>VeraGrid स्वचालित रूप से Ollama की जांच करता है और स्थानीय सर्वर द्वारा रिपोर्ट किए गए मॉडल का उपयोग करता है।</translation>
+        <translation type="vanished">VeraGrid स्वचालित रूप से Ollama की जांच करता है और स्थानीय सर्वर द्वारा रिपोर्ट किए गए मॉडल का उपयोग करता है।</translation>
     </message>
     <message>
         <source>http://localhost:11434/v1</source>
-        <translation>http://localhost:11434/v1</translation>
+        <translation type="vanished">http://localhost:11434/v1</translation>
+    </message>
+</context>
+<context>
+    <name>AiConnectionSettingsWidget</name>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="13"/>
+        <source>AI connection</source>
+        <translation>AI कनेक्शन</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="16"/>
+        <source>Local agent access</source>
+        <translation>स्थानीय एजेंट एक्सेस</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="18"/>
+        <source>Connect a trusted coding agent to this open VeraGrid window. The agent can run Python with your permissions and change the project and files.</source>
+        <translation>इस खुली VeraGrid विंडो से एक विश्वसनीय कोडिंग एजेंट कनेक्ट करें। एजेंट आपकी अनुमतियों के साथ Python चला सकता है और प्रोजेक्ट और फ़ाइलों को बदल सकता है।</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="19"/>
+        <source>Disconnected</source>
+        <translation>डिस्कनेक्टेड</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="21"/>
+        <source>Enable AI agent connection</source>
+        <translation>AI एजेंट कनेक्शन सक्षम करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="22"/>
+        <source>Copy connection instructions</source>
+        <translation>कनेक्शन निर्देश कॉपी करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="23"/>
+        <source>Disconnect AI agent</source>
+        <translation>AI एजेंट डिस्कनेक्ट करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ai_connection_settings_ui.ui" line="26"/>
+        <source>Enable the connection to see instructions for your agent.</source>
+        <translation>अपने एजेंट के लिए निर्देश देखने के लिए कनेक्शन सक्षम करें।</translation>
     </message>
 </context>
 <context>
@@ -875,16 +903,60 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <source>{device_name} plot</source>
         <translation>{device_name} प्लॉट</translation>
     </message>
+    <message>
+        <source>Center view</source>
+        <translation type="vanished">केंद्र दृश्य</translation>
+    </message>
+    <message>
+        <source>Consolidate coordinates</source>
+        <translation type="vanished">निर्देशांक समेकित करें</translation>
+    </message>
+    <message>
+        <source>Delete selected</source>
+        <translation type="vanished">चयनित हटाएँ</translation>
+    </message>
+    <message>
+        <source>Record video</source>
+        <translation type="vanished">वीडियो रिकॉर्ड करें</translation>
+    </message>
+    <message>
+        <source>Take picture</source>
+        <translation type="vanished">चित्र लें</translation>
+    </message>
+    <message>
+        <source>Zoom in</source>
+        <translation type="vanished">ज़ूम इन</translation>
+    </message>
+    <message>
+        <source>Zoom out</source>
+        <translation type="vanished">ज़ूम आउट</translation>
+    </message>
+    <message>
+        <source>Element in use</source>
+        <translation>उपयोग में तत्व</translation>
+    </message>
+    <message>
+        <source>The element is still referenced by: {names}</source>
+        <translation>तत्व अभी भी निम्न द्वारा संदर्भित है: {names}</translation>
+    </message>
 </context>
 <context>
     <name>BaseMainGui</name>
     <message>
         <source>Are you sure that you want to cancel the simulation?</source>
-        <translation>क्या आप निश्चित हैं कि आप सिमुलेशन रद्द करना चाहते हैं?</translation>
+        <translation type="vanished">क्या आप निश्चित हैं कि आप सिमुलेशन रद्द करना चाहते हैं?</translation>
     </message>
     <message>
         <source>Unlocking the UI may cause crash depending on the conditions. Are you sure?</source>
-        <translation>UI को अनलॉक करने से स्थितियों के आधार पर क्रैश हो सकता है। क्या आप निश्चित हैं?</translation>
+        <translation type="vanished">UI को अनलॉक करने से स्थितियों के आधार पर क्रैश हो सकता है। क्या आप निश्चित हैं?</translation>
+    </message>
+    <message>
+        <source>Could not convert referenced lines: {names}</source>
+        <translation type="vanished">संदर्भ रेखाओं को परिवर्तित नहीं किया जा सका: {names}</translation>
+    </message>
+    <message>
+        <source>Harmonics 3ph</source>
+        <translation type="vanished">हार्मोनिक्स 3ph</translation>
     </message>
 </context>
 <context>
@@ -910,54 +982,77 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>उपकरण पट्टी</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="237"/>
         <source>CheckModel</source>
-        <translation>चेकमॉडल</translation>
+        <translation type="vanished">चेकमॉडल</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="240"/>
         <source>Inspect model</source>
-        <translation>मॉडल निरीक्षण करें</translation>
+        <translation type="vanished">मॉडल निरीक्षण करें</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="252"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="238"/>
         <source>Center</source>
         <translation>केंद्र</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="264"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="250"/>
         <source>Zoom in</source>
         <translation>ज़ूम इन</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="276"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="262"/>
         <source>Zoom out</source>
         <translation>ज़ूम आउट</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="291"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="277"/>
+        <source>Grid and snapping</source>
+        <translation>ग्रिड और स्नैपिंग</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="292"/>
         <source>Delete all</source>
         <translation>सभी हटाएँ</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="294"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="295"/>
         <source>Delete all blocks to start from scratch.</source>
         <translation>शुरू से काम शुरू करने के लिए सभी ब्लॉक हटाएँ।</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="306"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="307"/>
         <source>Validate</source>
         <translation>सत्यापित करें</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="318"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="310"/>
+        <source>Validate and inspect the model</source>
+        <translation>मॉडल को मान्य करें और निरीक्षण करें</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="322"/>
         <source>Save</source>
         <translation>सहेजें</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="321"/>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="325"/>
+        <source>Accept and save the model changes</source>
+        <translation>मॉडल में बदलाव स्वीकार करें और सहेजें</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="328"/>
         <source>Ctrl+S</source>
         <translation>Ctrl+S</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="340"/>
+        <source>Export selected models</source>
+        <translation>चयनित मॉडल निर्यात करें</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/block_editor.ui" line="343"/>
+        <source>Export the selected block models as a user symbolic VeraGrid archive.</source>
+        <translation>चयनित ब्लॉक मॉडल को उपयोगकर्ता प्रतीकात्मक VeraGrid संग्रह के रूप में निर्यात करें।</translation>
     </message>
     <message>
         <source>Variables</source>
@@ -1061,6 +1156,29 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
 </context>
 <context>
+    <name>BranchRatingSettingsWidget</name>
+    <message>
+        <location filename="../Settings/branch_rating_settings_ui.ui" line="100"/>
+        <source>Branch rating</source>
+        <translation>शाखा रेटिंग</translation>
+    </message>
+    <message>
+        <location filename="../Settings/branch_rating_settings_ui.ui" line="172"/>
+        <source>Branch rating factor</source>
+        <translation>शाखा रेटिंग कारक</translation>
+    </message>
+    <message>
+        <location filename="../Settings/branch_rating_settings_ui.ui" line="179"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Factor to aply to the branch calculated power to use as rating&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;रेटिंग के रूप में उपयोग करने के लिए शाखा की गणना की गई शक्ति को लागू करने का कारक&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/branch_rating_settings_ui.ui" line="198"/>
+        <source>override values</source>
+        <translation>मूल्यों को ओवरराइड करें</translation>
+    </message>
+</context>
+<context>
     <name>BusGraphicItem</name>
     <message>
         <source>Do you want to update the time series active status accordingly?</source>
@@ -1068,7 +1186,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
     <message>
         <source>The api object is none :(</source>
-        <translation>एपीआई ऑब्जेक्ट None है :(</translation>
+        <translation type="vanished">एपीआई ऑब्जेक्ट None है :(</translation>
     </message>
     <message>
         <source>Update time series active status</source>
@@ -1087,26 +1205,69 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
 </context>
 <context>
+    <name>CascadingSettingsWidget</name>
+    <message>
+        <location filename="../Settings/cascading_settings_ui.ui" line="9"/>
+        <source>Number of islands produced until the analysis stops</source>
+        <translation>विश्लेषण बंद होने तक निर्मित द्वीपों की संख्या</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cascading_settings_ui.ui" line="67"/>
+        <source>Cascading</source>
+        <translation>प्रपात</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cascading_settings_ui.ui" line="77"/>
+        <source>Aditional islands until stop</source>
+        <translation>रुकने तक अतिरिक्त द्वीप</translation>
+    </message>
+</context>
+<context>
     <name>CatalogueElementsDialog</name>
     <message>
-        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="6"/>
+        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="14"/>
         <source>Add catalogue elements</source>
         <translation>कैटलॉग तत्व जोड़ें</translation>
     </message>
     <message>
-        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="18"/>
+        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="32"/>
         <source>Select the catalogue elements to add</source>
         <translation>जोड़ने के लिए कैटलॉग तत्व चुनें</translation>
     </message>
     <message>
-        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="46"/>
+        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="60"/>
         <source>Select all</source>
         <translation>सभी चुनें</translation>
     </message>
     <message>
-        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="53"/>
+        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="74"/>
         <source>Select none</source>
         <translation>कोई नहीं चुनें</translation>
+    </message>
+    <message>
+        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="101"/>
+        <source>Import selected models</source>
+        <translation>चयनित मॉडल आयात करें</translation>
+    </message>
+    <message>
+        <location filename="../CatalogueElementsDialogue/catalogue_elements_gui.ui" line="104"/>
+        <source>Import models</source>
+        <translation>मॉडल आयात करें</translation>
+    </message>
+</context>
+<context>
+    <name>CatalogueExportDialogue</name>
+    <message>
+        <source>Custom Catalogue Export</source>
+        <translation>कस्टम कैटलॉग निर्यात</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>निर्यात</translation>
+    </message>
+    <message>
+        <source>Save the circuit equipment catalogue to a reusable custom catalogue file.</source>
+        <translation>सर्किट उपकरण कैटलॉग को एक पुन: प्रयोज्य कस्टम कैटलॉग फ़ाइल में सहेजें।</translation>
     </message>
 </context>
 <context>
@@ -1208,7 +1369,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_export_gui.ui" line="283"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_export_gui.ui" line="296"/>
         <source>Export</source>
         <translation>निर्यात</translation>
     </message>
@@ -1228,41 +1389,57 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <name>CgmesImportDialog</name>
     <message>
         <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="14"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="45"/>
         <source>CGMES Import</source>
         <translation>CGMES आयात</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="26"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="70"/>
+        <source>Select CGMES files...</source>
+        <translation>CGMES फ़ाइलें चुनें...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="81"/>
+        <source>Add files...</source>
+        <translation>फ़ाइलें जोड़ें...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="92"/>
+        <source>Clear</source>
+        <translation>साफ़ करें</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="108"/>
         <source>CGMES Version</source>
         <translation>CGMES संस्करण</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="36"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="118"/>
         <source>Topology Mode</source>
         <translation>टोपोलॉजी मोड</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="46"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="128"/>
         <source>Recovery Mode</source>
         <translation>रिकवरी मोड</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="56"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="138"/>
         <source>Map areas like RAW (Region→Area, SubRegion→Zone)</source>
         <translation>क्षेत्रों को RAW की तरह मैप करें (Region→Area, SubRegion→Zone)</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="63"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="145"/>
         <source>Try mapping DC network to HVDC line devices</source>
         <translation>DC नेटवर्क को HVDC लाइन डिवाइसों से मैप करने का प्रयास करें</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="70"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="152"/>
         <source>Create one busbar section per connectivity node</source>
         <translation>प्रति कनेक्टिविटी नोड एक बसबार सेक्शन बनाएँ</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="90"/>
+        <location filename="../FileDialogues/CGMESDialogue/cgmes_import_gui.ui" line="194"/>
         <source>Import</source>
         <translation>आयात</translation>
     </message>
@@ -1272,6 +1449,26 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <message>
         <source>CGMES import</source>
         <translation>CGMES आयात</translation>
+    </message>
+    <message>
+        <source>1. Import Options</source>
+        <translation>1. आयात विकल्प</translation>
+    </message>
+    <message>
+        <source>2. CGMES Explorer</source>
+        <translation>2. CGMES एक्सप्लोरर</translation>
+    </message>
+    <message>
+        <source>CGMES files (*.zip *.xml *.rdf);;All files (*)</source>
+        <translation>CGMES फ़ाइलें (*.zip *.xml *.rdf);;सभी फ़ाइलें (*)</translation>
+    </message>
+    <message>
+        <source>Select CGMES files</source>
+        <translation>CGMES फ़ाइलें चुनें</translation>
+    </message>
+    <message>
+        <source>Select CGMES files first.</source>
+        <translation>पहले CGMES फ़ाइलें चुनें।</translation>
     </message>
 </context>
 <context>
@@ -1290,54 +1487,221 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
 </context>
 <context>
+    <name>CimExportDialogue</name>
+    <message>
+        <source>CIM (*.xml)</source>
+        <translation>CIM (*.xml)</translation>
+    </message>
+    <message>
+        <source>CIM Export</source>
+        <translation>CIM निर्यात</translation>
+    </message>
+    <message>
+        <source>Export the active circuit to a CIM XML file (.xml).</source>
+        <translation>सक्रिय सर्किट को एक CIM XML फ़ाइल (.xml) में निर्यात करें।</translation>
+    </message>
+</context>
+<context>
+    <name>CimImportDialogue</name>
+    <message>
+        <source>CIM (*.xml *.zip)</source>
+        <translation>CIM (*.xml *.zip)</translation>
+    </message>
+    <message>
+        <source>CIM Import</source>
+        <translation>CIM आयात</translation>
+    </message>
+    <message>
+        <source>CIM XML files must have different names, even when selected from different folders.</source>
+        <translation>CIM XML फ़ाइलों के नाम अलग होने चाहिए, भले ही वे विभिन्न फ़ोल्डरों से चयनित हों।</translation>
+    </message>
+    <message>
+        <source>CIM ZIP archives must use the lowercase .xml extension for every XML file.</source>
+        <translation>CIM ZIP संग्रहों को प्रत्येक XML फ़ाइल के लिए लोअरकेस .xml एक्सटेंशन का उपयोग करना चाहिए।</translation>
+    </message>
+    <message>
+        <source>Import CIM XML files (.xml) or ZIP archives (.zip) into VeraGrid.</source>
+        <translation>VeraGrid में CIM XML फ़ाइलें (.xml) या ZIP संग्रह (.zip) आयात करें।</translation>
+    </message>
+    <message>
+        <source>No CIM XML files found in {file_name}.</source>
+        <translation>{file_name} में कोई CIM XML फ़ाइल नहीं मिली।</translation>
+    </message>
+    <message>
+        <source>Select CIM files first.</source>
+        <translation>पहले CIM फ़ाइलें चुनें।</translation>
+    </message>
+    <message>
+        <source>Selected CIM files contain XML entries with the same path. Choose files with distinct XML paths.</source>
+        <translation>चयनित CIM फ़ाइलों में एक ही पथ वाली XML प्रविष्टियाँ हैं। अलग XML पथ वाली फ़ाइलें चुनें।</translation>
+    </message>
+</context>
+<context>
+    <name>ClusteringSettingsWidget</name>
+    <message>
+        <location filename="../Settings/clustering_settings_ui.ui" line="122"/>
+        <source>Clustering</source>
+        <translation>क्लस्टरिंग</translation>
+    </message>
+    <message>
+        <location filename="../Settings/clustering_settings_ui.ui" line="135"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of clusters, this affects all the simulations that deal with clustering&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;समूहों की संख्या, यह क्लस्टरिंग से निपटने वाले सभी सिमुलेशन को प्रभावित करती है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/clustering_settings_ui.ui" line="138"/>
+        <source> Clusters</source>
+        <translation> क्लस्टर</translation>
+    </message>
+    <message>
+        <location filename="../Settings/clustering_settings_ui.ui" line="154"/>
+        <source>Number of clusters</source>
+        <translation>समूहों की संख्या</translation>
+    </message>
+</context>
+<context>
     <name>CompiledArraysMain</name>
     <message>
         <source>Array plot</source>
-        <translation>ऐरे प्लॉट</translation>
+        <translation type="vanished">ऐरे प्लॉट</translation>
     </message>
     <message>
         <source>Array sparsity pattern</source>
-        <translation>ऐरे स्पार्सिटी पैटर्न</translation>
+        <translation type="vanished">ऐरे स्पार्सिटी पैटर्न</translation>
+    </message>
+    <message>
+        <source>Array values</source>
+        <translation type="vanished">ऐरे मान</translation>
+    </message>
+    <message>
+        <source>Column index</source>
+        <translation type="vanished">कॉलम इंडेक्स</translation>
+    </message>
+    <message>
+        <source>Complex array values</source>
+        <translation type="vanished">जटिल ऐरे मान</translation>
+    </message>
+    <message>
+        <source>Imaginary</source>
+        <translation type="vanished">काल्पनिक</translation>
+    </message>
+    <message>
+        <source>Nonzero entries</source>
+        <translation type="vanished">गैर-शून्य प्रविष्टियाँ</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation type="vanished">स्थिति</translation>
+    </message>
+    <message>
+        <source>Real</source>
+        <translation type="vanished">वास्तविक</translation>
+    </message>
+    <message>
+        <source>Row index</source>
+        <translation type="vanished">पंक्ति इंडेक्स</translation>
+    </message>
+    <message>
+        <source>The selected array has no nonzero entries to plot.</source>
+        <translation type="vanished">चयनित ऐरे में प्लॉट करने के लिए कोई गैर-शून्य प्रविष्टियाँ नहीं हैं।</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation type="vanished">मान</translation>
+    </message>
+</context>
+<context>
+    <name>CompiledArraysWindow</name>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="14"/>
+        <source>Compiled arrays</source>
+        <translation>संकलित सारणियाँ</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="59"/>
+        <source>Export simulation data</source>
+        <translation>सिमुलेशन डेटा निर्यात करें</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="82"/>
+        <source>Update the islands dispayed</source>
+        <translation>द्वीपों को अद्यतन करें</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="101"/>
+        <source>Snapshot</source>
+        <translation>स्नैपशॉट</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="108"/>
+        <source>Time slider</source>
+        <translation>समय स्लाइडर</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="146"/>
+        <source>Copy to data frame to clipboard in array format</source>
+        <translation>सरणी प्रारूप में डेटा फ़्रेम को क्लिपबोर्ड पर कॉपी करें</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="166"/>
+        <source>Copy array to clipboard</source>
+        <translation>सरणी को क्लिपबोर्ड पर कॉपी करें</translation>
+    </message>
+    <message>
+        <location filename="../CompiledArraysWindow/compiled_arrays_window.ui" line="189"/>
+        <source>Plot values</source>
+        <translation>प्लॉट मान</translation>
+    </message>
+    <message>
+        <source>Array plot</source>
+        <translation>ऐरे प्लॉट</translation>
     </message>
     <message>
         <source>Array values</source>
         <translation>ऐरे मान</translation>
     </message>
     <message>
-        <source>Column index</source>
-        <translation>कॉलम इंडेक्स</translation>
+        <source>Done!</source>
+        <translation>हो गया!</translation>
     </message>
     <message>
-        <source>Complex array values</source>
-        <translation>जटिल ऐरे मान</translation>
+        <source>Excel file (*.xlsx)</source>
+        <translation>एक्सेल फ़ाइल (*.xlsx)</translation>
     </message>
     <message>
-        <source>Imaginary</source>
-        <translation>काल्पनिक</translation>
+        <source>Save file</source>
+        <translation>फ़ाइल सहेजें</translation>
+    </message>
+</context>
+<context>
+    <name>ComponentCatalogueImportDialogue</name>
+    <message>
+        <source>Catalogue (*.xlsx)</source>
+        <translation>कैटलॉग (*.xlsx)</translation>
     </message>
     <message>
-        <source>Nonzero entries</source>
-        <translation>गैर-शून्य प्रविष्टियाँ</translation>
+        <source>Component Catalogue Import</source>
+        <translation>घटक कैटलॉग आयात</translation>
     </message>
     <message>
-        <source>Position</source>
-        <translation>स्थिति</translation>
+        <source>Could not import catalogue: {error}</source>
+        <translation>कैटलॉग आयात नहीं किया जा सका: {error}</translation>
     </message>
     <message>
-        <source>Real</source>
-        <translation>वास्तविक</translation>
+        <source>Import a custom component catalogue from an Excel workbook.</source>
+        <translation>एक एक्सेल वर्कबुक से एक कस्टम घटक कैटलॉग आयात करें।</translation>
     </message>
     <message>
-        <source>Row index</source>
-        <translation>पंक्ति इंडेक्स</translation>
+        <source>Select a catalogue workbook first.</source>
+        <translation>पहले एक कैटलॉग वर्कबुक चुनें।</translation>
     </message>
     <message>
-        <source>The selected array has no nonzero entries to plot.</source>
-        <translation>चयनित ऐरे में प्लॉट करने के लिए कोई गैर-शून्य प्रविष्टियाँ नहीं हैं।</translation>
+        <source>Select component catalogue</source>
+        <translation>घटक कैटलॉग चुनें</translation>
     </message>
     <message>
-        <source>Value</source>
-        <translation>मान</translation>
+        <source>The catalogue file does not exist.</source>
+        <translation>कैटलॉग फ़ाइल मौजूद नहीं है।</translation>
     </message>
 </context>
 <context>
@@ -1371,6 +1735,168 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <message>
         <source>Reload</source>
         <translation>पुनः लोड करें</translation>
+    </message>
+</context>
+<context>
+    <name>ContingenciesExportDialogue</name>
+    <message>
+        <source>Contingencies Export</source>
+        <translation>आकस्मिकता निर्यात</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>निर्यात</translation>
+    </message>
+    <message>
+        <source>Export the circuit contingencies and contingency groups to a JSON file (.json).</source>
+        <translation>सर्किट आकस्मिकताओं और आकस्मिकता समूहों को एक JSON फ़ाइल (.json) में निर्यात करें।</translation>
+    </message>
+</context>
+<context>
+    <name>ContingenciesImportDialogue</name>
+    <message>
+        <source>Contingencies Import</source>
+        <translation>आकस्मिकता आयात</translation>
+    </message>
+    <message>
+        <source>Import contingencies and contingency groups from a JSON file.</source>
+        <translation>JSON फ़ाइल से आकस्मिकताओं और आकस्मिकता समूहों को आयात करें।</translation>
+    </message>
+    <message>
+        <source>JSON (*.json)</source>
+        <translation>JSON (*.json)</translation>
+    </message>
+    <message>
+        <source>Select a contingencies file first.</source>
+        <translation>पहले एक आकस्मिकता फ़ाइल चुनें।</translation>
+    </message>
+    <message>
+        <source>Select contingencies</source>
+        <translation>आकस्मिकता चुनें</translation>
+    </message>
+</context>
+<context>
+    <name>ContingenciesSettingsWidget</name>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="14"/>
+        <source>Contingencies settings</source>
+        <translation>आकस्मिकता सेटिंग्स</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="207"/>
+        <source>Contingencies</source>
+        <translation>आकस्मिकताएँ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="229"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Amount of contingency loading with respect to the base situation loading that triggers the report of the contingency. This is specially useful when we want to avoig reporting contingencies that are not significant with respect to the base situation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;आधार स्थिति लोडिंग के संबंध में आकस्मिक लोडिंग की मात्रा जो आकस्मिकता की रिपोर्ट को ट्रिगर करती है। यह विशेष रूप से तब उपयोगी होता है जब हम उन रिपोर्टिंग आकस्मिकताओं से बचना चाहते हैं जो आधार स्थिति के संबंध में महत्वपूर्ण नहीं हैं।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="232"/>
+        <source>Contingency dead band</source>
+        <translation>आकस्मिकता मृत बैंड</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="239"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dead band over the SRAP rating.&lt;/p&gt;&lt;p&gt;If greater than zero, the SRAP is investigated for values over the branch protections rating until the specified value.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SRAP रेटिंग पर डेड बैंड।&lt;/p&gt;&lt;p&gt;यदि शून्य से अधिक है, तो निर्दिष्ट मूल्य तक शाखा सुरक्षा रेटिंग से अधिक मूल्यों के लिए SRAP की जांच की जाती है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="242"/>
+        <source>SRAP dead band</source>
+        <translation>SRAP डेड बैंड</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="249"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked the SRAP objective solution is the branch nominal rate. Otherwise, the objective rating is the contingency rating.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;यदि जाँच की जाए तो SRAP उद्देश्य समाधान शाखा नाममात्र दर है। अन्यथा, वस्तुनिष्ठ रेटिंग आकस्मिकता रेटिंग है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="252"/>
+        <source>Revert to nominal rating</source>
+        <translation>नाममात्र रेटिंग पर वापस लौटें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="265"/>
+        <source>Base power flow</source>
+        <translation>आधार शक्ति प्रवाह</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="295"/>
+        <source>Contingency power flow</source>
+        <translation>आकस्मिक शक्ति प्रवाह</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="302"/>
+        <source>Contingency engine</source>
+        <translation>आकस्मिकता इंजन</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="309"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, a massive posibly intractable report is generated.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;यदि जाँच की जाती है, तो एक विशाल संभावित रूप से कठिन रिपोर्ट तैयार की जाती है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="312"/>
+        <source>Detailed report</source>
+        <translation>विस्तृत रिपोर्ट</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="319"/>
+        <source>SRAP limit</source>
+        <translation>SRAP सीमा</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="326"/>
+        <source>Maximum number of generation nodes to participate in the SRAP</source>
+        <translation>SRAP में भाग लेने के लिए जेनरेशन नोड्स की अधिकतम संख्या</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="329"/>
+        <source>SRAP top N</source>
+        <translation>SRAP शीर्ष एन</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="349"/>
+        <source>Filter contingencies by</source>
+        <translation>आकस्मिकताओं को फ़िल्टर करें द्वारा</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="359"/>
+        <source>Distributed slack</source>
+        <translation>स्लैक वितरित किया गया</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="366"/>
+        <source>Maximum overload power that is solvable using the SRAP technique.</source>
+        <translation>अधिकतम अधिभार शक्ति जिसे SRAP तकनीक का उपयोग करके हल किया जा सकता है।</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="369"/>
+        <source> MW</source>
+        <translation> MW</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="385"/>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="398"/>
+        <source> %</source>
+        <translation> %</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="414"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Activate SRAP (Sistema de reducción automática de potencia)&lt;/p&gt;&lt;p&gt;It is a mechanism that helps avoiding considering a contingency if it would be eventually resolved by nearby generation shifting.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SRAP सक्रिय करें (ऑटोमैटिक क्षमता कम करने की प्रणाली)&lt;/p&gt;&lt;p&gt;यह एक ऐसा तंत्र है जो आकस्मिकता पर विचार करने से बचने में मदद करता है यदि इसे अंततः निकटवर्ती पीढ़ी परिवर्तन द्वारा हल किया जाएगा।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="417"/>
+        <source>Use SRAP</source>
+        <translation>SRAP का प्रयोग करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/contingencies_settings_ui.ui" line="430"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Filter contingencies&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This option allows you to only consider the contingencies that fall in ceratain groupings such as Area, Zone or Country. The filtering is performed based on the information stored in the Buses.&lt;/p&gt;&lt;p&gt;This is highly discouraged. We trully advise you to not to filter the contingencies and select All Contingencies. Use this feature at your own risk.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;आकस्मिकताओं को फ़िल्टर करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;यह विकल्प आपको केवल उन आकस्मिकताओं पर विचार करने की अनुमति देता है जो क्षेत्र, क्षेत्र या देश जैसे कुछ समूहों में आती हैं। फ़िल्टरिंग बसों में संग्रहीत जानकारी के आधार पर की जाती है।&lt;/p&gt;&lt;p&gt;यह बेहद हतोत्साहित करने वाला है. हम आपको सचमुच सलाह देते हैं कि आकस्मिकताओं को फ़िल्टर न करें और सभी आकस्मिकताओं का चयन करें। इस सुविधा का उपयोग अपने जोखिम पर करें।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -1439,6 +1965,30 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <source>The file type {file_extension} is not accepted :(</source>
         <translation>फ़ाइल प्रकार {file_extension} स्वीकार नहीं किया गया :(</translation>
     </message>
+    <message>
+        <source>Could not read coordinates: {error}</source>
+        <translation>निर्देशांक नहीं पढ़ा जा सका: {error}</translation>
+    </message>
+    <message>
+        <source>Invalid coordinate for {name}. Enter finite numbers in the selected columns.</source>
+        <translation>{name} के लिए अमान्य निर्देशांक। चयनित कॉलम में सीमित संख्याएँ दर्ज करें।</translation>
+    </message>
+    <message>
+        <source>No grid objects match the selected names or codes.</source>
+        <translation>कोई ग्रिड ऑब्जेक्ट चयनित नामों या कोड से मेल नहीं खाता।</translation>
+    </message>
+    <message>
+        <source>Select a CSV or Excel coordinates file.</source>
+        <translation>एक CSV या एक्सेल निर्देशांक फ़ाइल चुनें।</translation>
+    </message>
+    <message>
+        <source>Select a coordinates file first.</source>
+        <translation>पहले एक निर्देशांक फ़ाइल चुनें।</translation>
+    </message>
+    <message>
+        <source>Select at least one coordinate field to import.</source>
+        <translation>आयात करने के लिए कम से कम एक निर्देशांक फ़ील्ड चुनें।</translation>
+    </message>
 </context>
 <context>
     <name>CorrectInconsistenciesDialogue</name>
@@ -1464,122 +2014,267 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
 </context>
 <context>
-    <name>DataBaseTableMain</name>
+    <name>CpfSettingsWidget</name>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="6"/>
+        <source>Continuation power flow settings</source>
+        <translation>निरंतरता विद्युत प्रवाह सेटिंग्स</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="37"/>
+        <source>Stop at</source>
+        <translation>पर रुकें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="44"/>
+        <source>Refer to the NTC areas (Linear tab)</source>
+        <translation>NTC क्षेत्रों का संदर्भ लें (रैखिक टैब)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="124"/>
+        <source>Now</source>
+        <translation>अभी</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="131"/>
+        <source>Use departure and target points from time series</source>
+        <translation>समय श्रृंखला से प्रस्थान और लक्ष्य बिंदुओं का उपयोग करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="141"/>
+        <source>Available transfer capacity</source>
+        <translation>उपलब्ध स्थानांतरण क्षमता</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="155"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lambda factor&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;लैम्ब्डा कारक&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="162"/>
+        <source>Max. Iterations</source>
+        <translation>अधिकतम. पुनरावृत्तियाँ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="169"/>
+        <source>Target</source>
+        <translation>लक्ष्य</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="271"/>
+        <source>Continuation power flow</source>
+        <translation>सतत शक्ति प्रवाह</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="289"/>
+        <source>Simulation mode</source>
+        <translation>सिमुलेशन मोड</translation>
+    </message>
+    <message>
+        <location filename="../Settings/cpf_settings_ui.ui" line="296"/>
+        <source>Increase system loading</source>
+        <translation>सिस्टम लोडिंग बढ़ाएँ</translation>
+    </message>
+</context>
+<context>
+    <name>DataBaseTabWidget</name>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="70"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type anything to search the device. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type anything to search the device. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="73"/>
+        <source>Search device type</source>
+        <translation>उपकरण प्रकार खोजें</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="138"/>
+        <source>Objects</source>
+        <translation>वस्तुएँ</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="189"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type anything to search on the name property. &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;For more advanced searches you can compose a filter expression:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Subjects:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj and idxobj allow accessing the objects that may be represented at the index or the columns. With these you can access their internal properties for filtering.&lt;/p&gt;&lt;p&gt;If none is specified idxobj is taken&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Operators:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;gt;, &amp;lt;, &amp;gt;=, &amp;lt;=, !=, =, like, notlike, starts, ends&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Examples:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Filter all object names that are similar to &apos;alba&apos; and their Vnom property &amp;gt; 200&lt;/p&gt;&lt;p&gt;-&amp;gt; idx&lt;span style=&quot; font-style:italic;&quot;&gt;obj.name like alba and idxobj.Vnom &amp;gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Equivalently:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;-&amp;gt; name like alba and Vnom &amp;gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;[Enter] to search &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;name प्रॉपर्टी पर खोजने के लिए कुछ भी टाइप करें। &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;अधिक उन्नत खोजों के लिए आप एक फ़िल्टर अभिव्यक्ति बना सकते हैं:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;विषय:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj और idxobj उन ऑब्जेक्ट्स तक पहुँचने देते हैं जिन्हें index या columns पर दर्शाया जा सकता है। इनके माध्यम से आप फ़िल्टरिंग के लिए उनकी आंतरिक प्रॉपर्टीज़ तक पहुँच सकते हैं।&lt;/p&gt;&lt;p&gt;यदि कुछ भी निर्दिष्ट न हो तो idxobj लिया जाता है&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;ऑपरेटर:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;gt;, &amp;lt;, &amp;gt;=, &amp;lt;=, !=, =, like, notlike, starts, ends&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;उदाहरण:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;उन सभी ऑब्जेक्ट नामों को फ़िल्टर करें जो &apos;alba&apos; जैसे हों और जिनकी Vnom प्रॉपर्टी &amp;gt; 200 हो&lt;/p&gt;&lt;p&gt;-&amp;gt; idx&lt;span style=&quot; font-style:italic;&quot;&gt;obj.name like alba and idxobj.Vnom &amp;gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;समकक्ष:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;-&amp;gt; name like alba and Vnom &amp;gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;[Enter] खोजने के लिए &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="192"/>
+        <source>Device smart search</source>
+        <translation>उपकरण स्मार्ट खोज</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="199"/>
+        <source>Smart filter</source>
+        <translation>स्मार्ट फिल्टर</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="232"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Histogram&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run the histogram analysis of the selected data structure&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;हिस्टोग्राम&lt;/span&gt;&lt;/p&gt;&lt;p&gt;चयनित डेटा संरचना का हिस्टोग्राम विश्लेषण चलाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="282"/>
+        <source>Select the time series point to search</source>
+        <translation>खोजने के लिए समय श्रृंखला बिंदु का चयन करें</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="289"/>
+        <source>Search and navigate to the selected time series point</source>
+        <translation>चयनित समय श्रृंखला बिंदु को खोजें और नेविगेट करें</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="306"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Snapshot&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Assign the values of the selected time step into the snapshot&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;स्नैपशॉट&lt;/span&gt;&lt;/p&gt;&lt;p&gt;स्नैपशॉट में चयनित समय चरण के मान निर्दिष्ट करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="323"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Time slider&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Move this time slider to select the appropriate time slot to view.&lt;/p&gt;&lt;p&gt;The first position sets the snapshot values, the rest attend to the time series values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;समय स्लाइडर&lt;/span&gt;&lt;/p&gt;&lt;p&gt;देखने के लिए उपयुक्त समय स्लॉट का चयन करने के लिए इस समय स्लाइडर को स्थानांतरित करें।&lt;/p&gt;&lt;p&gt;पहली स्थिति स्नैपशॉट मान सेट करती है, बाकी समय श्रृंखला मानों पर ध्यान देती है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="339"/>
+        <source>Snapshot</source>
+        <translation>स्नैपशॉट</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="362"/>
+        <source>Add new object</source>
+        <translation>नई वस्तु जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="379"/>
+        <source>Delete selection</source>
+        <translation>चयन हटाएँ</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="404"/>
+        <source>Associations</source>
+        <translation>संबद्धताएँ</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="459"/>
+        <source>...</source>
+        <translation>...</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="514"/>
+        <source>Time series</source>
+        <translation>समय शृंखला</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="559"/>
+        <source>Scenario selection</source>
+        <translation>परिदृश्य चयन</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="572"/>
+        <source>Magnitude with profile</source>
+        <translation>प्रोफ़ाइल के साथ परिमाण</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="579"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Create profiles&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This will create all the object&apos;s profiles&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;प्रोफ़ाइल बनाएं&lt;/span&gt;&lt;/p&gt;&lt;p&gt;इससे सभी ऑब्जेक्ट की प्रोफ़ाइल बन जाएंगी&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="596"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Delete profiles&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This will delete all the profiles and leave the snapshot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;प्रोफ़ाइल हटाएं&lt;/span&gt;&lt;/p&gt;&lt;p&gt;इससे सभी प्रोफ़ाइल हटा दी जाएंगी और स्नैपशॉट छोड़ दिया जाएगा.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="613"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Import profiles&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Import from data in CSV or Excel files&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;प्रोफ़ाइल आयात करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;CSV या एक्सेल फ़ाइलों में डेटा से आयात करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="630"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Import profiles from grid models. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;This is, load many individual grids in any of the supported VeraGrid formats and take the operational data from them, aplying them to all the profiles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;ग्रिड मॉडल से प्रोफ़ाइल आयात करें. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;इसका मतलब है, किसी भी समर्थित VeraGrid प्रारूप में कई व्यक्तिगत ग्रिड लोड करना और उनसे परिचालन डेटा लेना, उन्हें सभी प्रोफाइलों पर लागू करना।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="647"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Time series  crop to the selected time interval&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;समय श्रृंखला को चयनित समय अंतराल पर क्रॉप करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="664"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Time series crop to the clusteres time indices.&lt;/p&gt;&lt;p&gt;For that you need cluster simulation in memory&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;क्लस्टर समय सूचकांकों के लिए समय श्रृंखला फसल।&lt;/p&gt;&lt;p&gt;इसके लिए आपको मेमोरी में क्लस्टर सिमुलेशन की आवश्यकता है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="694"/>
+        <source>Plot the selected object&apos;s profile</source>
+        <translation>चयनित ऑब्जेक्ट की प्रोफ़ाइल प्लॉट करें</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="748"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Copy data&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Copy displayed profile&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;डेटा कॉपी करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;प्रदर्शित प्रोफ़ाइल की प्रतिलिपि बनाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="768"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Paste data&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Paste clipboard into the displayed profile&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;डेटा चिपकाएँ&lt;/span&gt;&lt;/p&gt;&lt;p&gt;प्रदर्शित प्रोफ़ाइल में क्लिपबोर्ड चिपकाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="785"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Copy profile&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Copy the current profile into the profile selected by the drop-down selector&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;प्रोफ़ाइल कॉपी करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;वर्तमान प्रोफ़ाइल को ड्रॉप-डाउन चयनकर्ता द्वारा चयनित प्रोफ़ाइल में कॉपी करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="808"/>
+        <source>Profile where to copy the current profile</source>
+        <translation>प्रोफ़ाइल जहां वर्तमान प्रोफ़ाइल को कॉपी करना है</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="828"/>
+        <source>Add value to the profile</source>
+        <translation>प्रोफ़ाइल में मान जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="845"/>
+        <source>Subtract value from the profile</source>
+        <translation>प्रोफ़ाइल से मान घटाएँ</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="862"/>
+        <source>Multiply the profile by a value</source>
+        <translation>प्रोफ़ाइल को किसी मान से गुणा करें</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="879"/>
+        <source>Divide the profile by a value</source>
+        <translation>प्रोफ़ाइल को मान से विभाजित करें</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="896"/>
+        <source>Set the value to all or to the selection</source>
+        <translation>मान को सभी या चयन पर सेट करें</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="934"/>
+        <source>Comments</source>
+        <translation>टिप्पणियाँ</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="940"/>
+        <source>Write here some comments about the grid</source>
+        <translation>ग्रिड के बारे में कुछ टिप्पणियाँ यहाँ लिखें</translation>
+    </message>
+    <message>
+        <location filename="../DataBase/database_tab_ui.ui" line="943"/>
+        <source>Type here your comments about the model</source>
+        <translation>मॉडल के बारे में अपनी टिप्पणियाँ यहाँ टाइप करें</translation>
+    </message>
     <message>
         <source>Add</source>
         <translation>जोड़ें</translation>
     </message>
     <message>
-        <source>Add to current diagram</source>
-        <translation>वर्तमान आरेख में जोड़ें</translation>
-    </message>
-    <message>
-        <source>Assign to profile</source>
-        <translation>प्रोफ़ाइल को असाइन करें</translation>
-    </message>
-    <message>
-        <source>Colour branches like this</source>
-        <translation>शाखाओं को इस प्रकार रंगें</translation>
-    </message>
-    <message>
-        <source>Copy idtag</source>
-        <translation>idtag कॉपी करें</translation>
-    </message>
-    <message>
-        <source>Copy table</source>
-        <translation>तालिका कॉपी करें</translation>
-    </message>
-    <message>
-        <source>Crop model to buses selection</source>
-        <translation>बस चयन तक मॉडल क्रॉप करें</translation>
-    </message>
-    <message>
         <source>Delete</source>
         <translation>हटाएँ</translation>
-    </message>
-    <message>
-        <source>Duplicate object</source>
-        <translation>ऑब्जेक्ट डुप्लिकेट करें</translation>
-    </message>
-    <message>
-        <source>Edit</source>
-        <translation>संपादित करें</translation>
-    </message>
-    <message>
-        <source>Grid reduction</source>
-        <translation>ग्रिड में कमी</translation>
-    </message>
-    <message>
-        <source>Highlight based on property</source>
-        <translation>संपत्ति के आधार पर हाइलाइट करें</translation>
-    </message>
-    <message>
-        <source>Highlight buses selection</source>
-        <translation>बस चयन को हाइलाइट करें</translation>
-    </message>
-    <message>
-        <source>Merge</source>
-        <translation>विलय करें</translation>
-    </message>
-    <message>
-        <source>New diagram from selection</source>
-        <translation>चयन से नया आरेख</translation>
-    </message>
-    <message>
-        <source>New map from selection</source>
-        <translation>चयन से नया मैप</translation>
-    </message>
-    <message>
-        <source>New vicinity diagram</source>
-        <translation>नया निकटता आरेख</translation>
-    </message>
-    <message>
-        <source>Set value to column</source>
-        <translation>कॉलम में मान सेट करें</translation>
-    </message>
-    <message>
-        <source>Type the object name or a smart filter expression ...</source>
-        <translation>ऑब्जेक्ट का नाम या एक स्मार्ट फ़िल्टर अभिव्यक्ति टाइप करें...</translation>
-    </message>
-    <message>
-        <source>Add selected DB objects to current diagram</source>
-        <translation>वर्तमान आरेख में चयनित DB ऑब्जेक्ट जोड़ें</translation>
-    </message>
-    <message>
-        <source>Are you sure that you want to delete_with_dialogue the selected elements?</source>
-        <translation type="vanished">क्या आप चयनित तत्वों को delete_with_dialogue करना चाहते हैं?</translation>
-    </message>
-    <message>
-        <source>Are you sure that you want to duplicate the selected elements?</source>
-        <translation>क्या आप चयनित तत्वों को डुप्लिकेट करना चाहते हैं?</translation>
-    </message>
-    <message>
-        <source>Are you sure that you want to merge the selected substations?</source>
-        <translation>क्या आप चयनित सबस्टेशनों को मर्ज करना चाहते हैं?</translation>
-    </message>
-    <message>
-        <source>Choose an element from the table</source>
-        <translation>तालिका से एक तत्व चुनें</translation>
-    </message>
-    <message>
-        <source>Copy profile to clipboard</source>
-        <translation>प्रोफ़ाइल को क्लिपबोर्ड पर कॉपी करें</translation>
-    </message>
-    <message>
-        <source>Create new diagram</source>
-        <translation>नया आरेख बनाएं</translation>
-    </message>
-    <message>
-        <source>Crop model to buses selection?</source>
-        <translation>मॉडल को बस चयन तक क्रॉप करें?</translation>
-    </message>
-    <message>
-        <source>DB clean</source>
-        <translation>DB साफ़ करें</translation>
-    </message>
-    <message>
-        <source>DB clean logger</source>
-        <translation>DB साफ़ करने का लॉग</translation>
     </message>
     <message>
         <source>Delete inconsistencies</source>
@@ -1594,6 +2289,151 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>सबस्टेशनों का पता लगाएं</translation>
     </message>
     <message>
+        <source>Duplicate</source>
+        <translation>डुप्लिकेट करें</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>संपादित करें</translation>
+    </message>
+    <message>
+        <source>Element in use</source>
+        <translation>उपयोग में तत्व</translation>
+    </message>
+    <message>
+        <source>Grid reduction</source>
+        <translation>ग्रिड में कमी</translation>
+    </message>
+    <message>
+        <source>Match</source>
+        <translation>मिलान</translation>
+    </message>
+    <message>
+        <source>Merge</source>
+        <translation>विलय करें</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>संदेश</translation>
+    </message>
+    <message>
+        <source>Restore investments</source>
+        <translation>निवेश बहाल करें</translation>
+    </message>
+    <message>
+        <source>The element is still referenced by: {names}</source>
+        <translation>तत्व अभी भी निम्न द्वारा संदर्भित है: {names}</translation>
+    </message>
+    <message>
+        <source>The grid has no fluid nodes to generate inflow scenarios</source>
+        <translation>ग्रिड में इनफ्लो परिदृश्य उत्पन्न करने के लिए कोई द्रव नोड नहीं है</translation>
+    </message>
+    <message>
+        <source>The grid has no time series to fit PAR(p) scenarios</source>
+        <translation>ग्रिड में PAR(p) परिदृश्य फिट करने के लिए कोई समय श्रृंखला नहीं है</translation>
+    </message>
+    <message>
+        <source>The number of clusters in the stored results is different from the specified :(
+Run another clustering analysis.</source>
+        <translation>संग्रहीत परिणामों में क्लस्टरों की संख्या निर्दिष्ट से अलग है :( एक और क्लस्टरिंग विश्लेषण चलाएँ।</translation>
+    </message>
+    <message>
+        <source>A circuit must retain at least one deterministic scenario.</source>
+        <translation>एक सर्किट में कम से कम एक नियतात्मक परिदृश्य बनाए रखना चाहिए।</translation>
+    </message>
+    <message>
+        <source>Add selected DB objects to current diagram</source>
+        <translation>चयनित DB ऑब्जेक्ट्स को वर्तमान आरेख में जोड़ें</translation>
+    </message>
+    <message>
+        <source>Add to current diagram</source>
+        <translation>वर्तमान आरेख में जोड़ें</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to crop the profiles to the clustered results?
+This cannot be undone.
+Also, the clustering will be removed after this.</source>
+        <translation>क्या आप सुनिश्चित हैं कि आप प्रोफाइल को क्लस्टर किए गए परिणामों तक काटना चाहते हैं?
+इसे पूर्ववत नहीं किया जा सकता है।
+इसके अलावा, क्लस्टरिंग इसके बाद हटा दी जाएगी।</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to delete the selected elements?</source>
+        <translation>क्या आप सुनिश्चित हैं कि आप चयनित तत्वों को हटाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to duplicate the selected elements?</source>
+        <translation>क्या आप सुनिश्चित हैं कि आप चयनित तत्वों को डुप्लिकेट करना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to merge the selected substations?</source>
+        <translation>क्या आप सुनिश्चित हैं कि आप चयनित सबस्टेशनों को मर्ज करना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Assign to profile</source>
+        <translation>प्रोफाइल को असाइन करें</translation>
+    </message>
+    <message>
+        <source>Cannot crop buses referenced by protection devices: {names}</source>
+        <translation>सुरक्षा उपकरणों द्वारा संदर्भित बस को काटा नहीं जा सकता: {names}</translation>
+    </message>
+    <message>
+        <source>Choose an element from the table</source>
+        <translation>तालिका से एक तत्व चुनें</translation>
+    </message>
+    <message>
+        <source>Colour branches like this</source>
+        <translation>शाखाओं को इस प्रकार रंगें</translation>
+    </message>
+    <message>
+        <source>Converters need one AC bus, one DC bus, and an optional DC bus.</source>
+        <translation>कन्वर्टर्स को एक AC बस, एक DC बस और एक वैकल्पिक DC बस की आवश्यकता होती है।</translation>
+    </message>
+    <message>
+        <source>Copy idtag</source>
+        <translation>idtag कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Copy profile to clipboard</source>
+        <translation>प्रोफाइल को क्लिपबोर्ड पर कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Copy table</source>
+        <translation>तालिका कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Count</source>
+        <translation>गणना</translation>
+    </message>
+    <message>
+        <source>Create new diagram</source>
+        <translation>नया आरेख बनाएं</translation>
+    </message>
+    <message>
+        <source>Crop model to buses selection</source>
+        <translation>बस चयन तक मॉडल को काटा करें</translation>
+    </message>
+    <message>
+        <source>Crop model to buses selection?</source>
+        <translation>क्या बस चयन तक मॉडल को काटा जाए?</translation>
+    </message>
+    <message>
+        <source>DB clean</source>
+        <translation>DB साफ़ करें</translation>
+    </message>
+    <message>
+        <source>DB clean logger</source>
+        <translation>DB साफ़ करने का लॉग</translation>
+    </message>
+    <message>
+        <source>Delete profiles</source>
+        <translation>प्रोफाइल हटाएं</translation>
+    </message>
+    <message>
+        <source>Do you want to correct the loads active profile based on the active power profile?</source>
+        <translation>क्या आप सक्रिय पावर प्रोफाइल के आधार पर लोड सक्रिय प्रोफाइल को सही करना चाहते हैं?</translation>
+    </message>
+    <message>
         <source>Do you want to try to detect facilities in the grid model?</source>
         <translation>क्या आप ग्रिड मॉडल में सुविधाओं का पता लगाने का प्रयास करना चाहते हैं?</translation>
     </message>
@@ -1602,20 +2442,64 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>क्या आप ग्रिड मॉडल में सबस्टेशनों और वोल्टेज स्तरों का पता लगाने का प्रयास करना चाहते हैं?</translation>
     </message>
     <message>
-        <source>Duplicate</source>
-        <translation>डुप्लिकेट करें</translation>
+        <source>Duplicate object</source>
+        <translation>ऑब्जेक्ट डुप्लिकेट करें</translation>
+    </message>
+    <message>
+        <source>Edit coordination pairs and plots</source>
+        <translation>समन्वय जोड़े और प्लॉट संपादित करें</translation>
+    </message>
+    <message>
+        <source>Generate PAR(p) inflow scenarios</source>
+        <translation>PAR(p) इनफ्लो परिदृश्य उत्पन्न करें</translation>
+    </message>
+    <message>
+        <source>Generate PAR(p) scenarios</source>
+        <translation>PAR(p) परिदृश्य उत्पन्न करें</translation>
+    </message>
+    <message>
+        <source>Generated {} PAR(1) hydro inflow scenarios</source>
+        <translation>{} PAR(1) हाइड्रो इनफ्लो परिदृश्य उत्पन्न हुए</translation>
     </message>
     <message>
         <source>Highlight</source>
         <translation>हाइलाइट करें</translation>
     </message>
     <message>
+        <source>Highlight based on property</source>
+        <translation>संपत्ति के आधार पर हाइलाइट करें</translation>
+    </message>
+    <message>
+        <source>Highlight buses selection</source>
+        <translation>बस चयन को हाइलाइट करें</translation>
+    </message>
+    <message>
         <source>How do you want to represent the merged grid?</source>
-        <translation>आप विलय किए गए ग्रिड को कैसे दर्शाना चाहते हैं?</translation>
+        <translation>आप मर्ज किए गए ग्रिड को कैसे दर्शाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Index column width</source>
+        <translation>इंडेक्स कॉलम चौड़ाई</translation>
+    </message>
+    <message>
+        <source>Island connections and repairs</source>
+        <translation>द्वीप कनेक्शन और मरम्मत</translation>
+    </message>
+    <message>
+        <source>New diagram from selection</source>
+        <translation>चयन से नया आरेख</translation>
+    </message>
+    <message>
+        <source>New map from selection</source>
+        <translation>चयन से नया नक्शा</translation>
     </message>
     <message>
         <source>New substation</source>
         <translation>नया सबस्टेशन</translation>
+    </message>
+    <message>
+        <source>New vicinity diagram</source>
+        <translation>नया निकटता आरेख</translation>
     </message>
     <message>
         <source>No editor available.
@@ -1627,8 +2511,32 @@ The values can be changed from the table or via context menus in the graphical i
         <translation>कोई ऑब्जेक्ट नहीं मिला :(</translation>
     </message>
     <message>
-        <source>Restore investments</source>
-        <translation>निवेश बहाल करें</translation>
+        <source>Nothing to paste</source>
+        <translation>पेस्ट करने के लिए कुछ नहीं</translation>
+    </message>
+    <message>
+        <source>Number of scenarios. Existing scenarios, transitions and scenario profiles will be replaced.</source>
+        <translation>परिदृश्यों की संख्या। मौजूदा परिदृश्य, संक्रमण और परिदृश्य प्रोफाइल बदल दिए जाएंगे।</translation>
+    </message>
+    <message>
+        <source>Paste column</source>
+        <translation>कॉलम पेस्ट करें</translation>
+    </message>
+    <message>
+        <source>Paste data</source>
+        <translation>डेटा पेस्ट करें</translation>
+    </message>
+    <message>
+        <source>Paste profile to clipboard</source>
+        <translation>प्रोफ़ाइल क्लिपबोर्ड पर पेस्ट करें</translation>
+    </message>
+    <message>
+        <source>Pasted!</source>
+        <translation>पेस्ट किया गया!</translation>
+    </message>
+    <message>
+        <source>Profiles plot</source>
+        <translation>प्रोफ़ाइल प्लॉट</translation>
     </message>
     <message>
         <source>Select a catalogue element and then a catalogue object</source>
@@ -1643,121 +2551,132 @@ The values can be changed from the table or via context menus in the graphical i
         <translation>एक डेटा संरचना चुनें</translation>
     </message>
     <message>
+        <source>Select a time series step to copy to the snapshot</source>
+        <translation>स्नैपशॉट में कॉपी करने के लिए एक समय श्रृंखला चरण चुनें</translation>
+    </message>
+    <message>
         <source>Select some element to serve as source to copy</source>
-        <translation>कॉपी करने के स्रोत के रूप में कुछ तत्व चुनें</translation>
+        <translation>कॉपी करने के लिए स्रोत के रूप में कुछ तत्व चुनें</translation>
     </message>
     <message>
         <source>Select some elements to highlight</source>
         <translation>हाइलाइट करने के लिए कुछ तत्व चुनें</translation>
     </message>
     <message>
+        <source>Selected profile values are not numeric</source>
+        <translation>चयनित प्रोफ़ाइल मान संख्यात्मक नहीं हैं</translation>
+    </message>
+    <message>
+        <source>Selected profiles cannot be charted</source>
+        <translation>चयनित प्रोफ़ाइल को चार्ट नहीं किया जा सकता</translation>
+    </message>
+    <message>
+        <source>Series reactance layout</source>
+        <translation>श्रृंखला रिएक्टेंस लेआउट</translation>
+    </message>
+    <message>
+        <source>Set index width</source>
+        <translation>इंडेक्स चौड़ाई सेट करें</translation>
+    </message>
+    <message>
+        <source>Set snapshot</source>
+        <translation>स्नैपशॉट सेट करें</translation>
+    </message>
+    <message>
+        <source>Set value to column</source>
+        <translation>कॉलम में मान सेट करें</translation>
+    </message>
+    <message>
         <source>Setting the database buses x,y position from their latitude and longitude values will change the buses values but not the current diagrams. New diagrams will use the new values</source>
-        <translation>डेटाबेस बस के अक्षांश और देशांतर मानों से x,y स्थिति सेट करने से बस मान बदल जाएंगे लेकिन वर्तमान आरेख नहीं। नए आरेख नए मानों का उपयोग करेंगे</translation>
+        <translation>डेटाबेस बसों की अक्षांश और देशांतर मानों से x,y स्थिति सेट करने से बसों के मान बदल जाएंगे लेकिन वर्तमान आरेख नहीं। नए आरेख नए मानों का उपयोग करेंगे</translation>
+    </message>
+    <message>
+        <source>The import of profiles from many grid models can only be done if the grid has not profiles :/</source>
+        <translation>कई ग्रिड मॉडल से प्रोफ़ाइल का आयात केवल तभी किया जा सकता है जब ग्रिड में प्रोफ़ाइल न हों :/</translation>
     </message>
     <message>
         <source>The maximum value is 0, so the coloring cannot be applied</source>
         <translation>अधिकतम मान 0 है, इसलिए रंगाई लागू नहीं की जा सकती</translation>
     </message>
     <message>
-        <source>The selected property must be of a numeric type</source>
-        <translation>चयनित गुण संख्यात्मक प्रकार का होना चाहिए</translation>
-    </message>
-    <message>
-        <source>There is no data displayed, please display one</source>
-        <translation>कोई डेटा प्रदर्शित नहीं है, कृपया एक प्रदर्शित करें</translation>
-    </message>
-    <message>
-        <source>This action may delete_with_dialogue unused objects and references, 
-Are you sure?</source>
-        <translation>यह क्रिया unused ऑब्जेक्ट्स और संदर्भों को delete_with_dialogue कर सकती है, 
-क्या आप निश्चित हैं?</translation>
-    </message>
-    <message>
-        <source>This action removes all disconnected devices with no active profile and delete all small islands</source>
-        <translation>यह क्रिया सभी डिस्कनेक्टेड उपकरणों को हटा देती है जिनका कोई सक्रिय प्रोफ़ाइल नहीं है और सभी छोटे द्वीपों को हटा देती है</translation>
-    </message>
-    <message>
-        <source>This action will restore the circuit to the state before the last investment modification. Do you want to proceed?</source>
-        <translation>यह क्रिया सर्किट को अंतिम निवेश संशोधन से पहले की स्थिति में बहाल कर देगी। क्या आप आगे बढ़ना चाहते हैं?</translation>
-    </message>
-    <message>
-        <source>This object does not support table-like addition.
-Use the schematic instead.</source>
-        <translation>यह ऑब्जेक्ट तालिका-जैसे जोड़ का समर्थन नहीं करता है। इसके बजाय योजनाबद्ध (schematic) का उपयोग करें।</translation>
-    </message>
-    <message>
-        <source>This will delete all buses and their connected elements that were not selected.This cannot be undone and it is dangerous if you don&apos;t knowwhat you are doing. 
-Are you sure?</source>
-        <translation>यह सभी बसों और उनके जुड़े तत्वों को हटा देगा जो चयनित नहीं थे। इसे पूर्ववत नहीं किया जा सकता और यदि आप नहीं जानते कि आप क्या कर रहे हैं तो यह खतरनाक है। 
-क्या आप निश्चित हैं?</translation>
-    </message>
-    <message>
         <source>The proprty {property_name} cannot be found :(</source>
         <translation>प्रॉपर्टी {property_name} नहीं मिल सकती :(</translation>
     </message>
     <message>
-        <source>There are no buses to connect this device.</source>
-        <translation>इस उपकरण को जोड़ने के लिए कोई बस (bus) नहीं है।</translation>
+        <source>The selected property must be of a numeric type</source>
+        <translation>चयनित प्रॉपर्टी संख्यात्मक प्रकार की होनी चाहिए</translation>
     </message>
     <message>
-        <source>VSC devices need one AC bus and two DC buses.</source>
-        <translation type="vanished">VSC उपकरणों को एक AC बस और दो DC बस की आवश्यकता होती है।</translation>
+        <source>There are no branches to monitor.</source>
+        <translation>मॉनिटर करने के लिए कोई शाखा नहीं है।</translation>
+    </message>
+    <message>
+        <source>There are no buses to connect this device.</source>
+        <translation>इस डिवाइस को कनेक्ट करने के लिए कोई बस नहीं है।</translation>
     </message>
     <message>
         <source>There are no devices to target.</source>
         <translation>लक्ष्य करने के लिए कोई डिवाइस नहीं है।</translation>
     </message>
     <message>
+        <source>There are no objects to which to assign a profile. 
+You need to load or create a grid!</source>
+        <translation>कोई ऑब्जेक्ट नहीं है जिसे प्रोफ़ाइल असाइन किया जा सके।
+आपको एक ग्रिड लोड या बनाना होगा!</translation>
+    </message>
+    <message>
+        <source>There are no profiles</source>
+        <translation>कोई प्रोफ़ाइल नहीं है</translation>
+    </message>
+    <message>
         <source>There are no supported devices to target.</source>
         <translation>लक्ष्य करने के लिए कोई समर्थित डिवाइस नहीं है।</translation>
     </message>
     <message>
-        <source>VSC devices need one AC bus, one DC bus, and an optional DC bus.</source>
-        <translation>VSC उपकरणों को एक AC बस, एक DC बस और एक वैकल्पिक DC बस की आवश्यकता होती है।</translation>
+        <source>There is no data displayed, please display one</source>
+        <translation>कोई डेटा प्रदर्शित नहीं है, कृपया एक प्रदर्शित करें</translation>
     </message>
     <message>
-        <source>Nothing to paste</source>
-        <translation>पेस्ट करने के लिए कुछ नहीं</translation>
+        <source>There is no profile displayed, please display one</source>
+        <translation>कोई प्रोफ़ाइल प्रदर्शित नहीं है, कृपया एक प्रदर्शित करें</translation>
     </message>
     <message>
-        <source>Paste</source>
-        <translation type="vanished">पेस्ट करें</translation>
+        <source>This action may delete_with_dialogue unused objects and references, 
+Are you sure?</source>
+        <translation>यह क्रिया अप्रयुक्त ऑब्जेक्ट्स और संदर्भों को हटा सकती है, 
+क्या आप निश्चित हैं?</translation>
     </message>
     <message>
-        <source>Paste data</source>
-        <translation>डेटा पेस्ट करें</translation>
+        <source>This action removes all disconnected devices with no active profile and delete all small islands</source>
+        <translation>यह क्रिया सभी डिस्कनेक्टेड डिवाइस को हटा देगी जिनमें कोई सक्रिय प्रोफ़ाइल नहीं है और सभी छोटे द्वीपों को हटा देगी</translation>
     </message>
     <message>
-        <source>Pasted!</source>
-        <translation>पेस्ट किया!</translation>
-    </message>
-    <message>
-        <source>Paste column</source>
-        <translation>कॉलम पेस्ट करें</translation>
-    </message>
-    <message>
-        <source>Index column width</source>
-        <translation>सूचकांक कॉलम चौड़ाई</translation>
-    </message>
-    <message>
-        <source>Set index width</source>
-        <translation>सूचकांक चौड़ाई सेट करें</translation>
-    </message>
-    <message>
-        <source>Width in pixels</source>
-        <translation>पिक्सल में चौड़ाई</translation>
-    </message>
-    <message>
-        <source>Object histogram</source>
-        <translation type="vanished">ऑब्जेक्ट हिस्टोग्राम</translation>
-    </message>
-    <message>
-        <source>Count</source>
-        <translation>गणना</translation>
+        <source>This action will restore the circuit to the state before the last investment modification. Do you want to proceed?</source>
+        <translation>यह क्रिया सर्किट को अंतिम निवेश संशोधन से पहले की स्थिति में बहाल कर देगी। क्या आप आगे बढ़ना चाहते हैं?</translation>
     </message>
     <message>
         <source>This device type has no numeric histogram data.</source>
         <translation>इस डिवाइस प्रकार में कोई संख्यात्मक हिस्टोग्राम डेटा नहीं है।</translation>
+    </message>
+    <message>
+        <source>This object does not support table-like addition.
+Use the schematic instead.</source>
+        <translation>यह ऑब्जेक्ट तालिका-जैसे जोड़ का समर्थन नहीं करता है।
+इसके बजाय योजनाबद्ध (schematic) का उपयोग करें।</translation>
+    </message>
+    <message>
+        <source>This will delete all buses and their connected elements that were not selected.This cannot be undone and it is dangerous if you don&apos;t knowwhat you are doing. 
+Are you sure?</source>
+        <translation>यह सभी बसों और उनके जुड़े तत्वों को हटा देगा जो चयनित नहीं थे। इसे पूर्ववत नहीं किया जा सकता और यह खतरनाक है यदि आप नहीं जानते कि आप क्या कर रहे हैं। 
+क्या आप निश्चित हैं?</translation>
+    </message>
+    <message>
+        <source>Type the object name or a smart filter expression ...</source>
+        <translation>ऑब्जेक्ट का नाम या एक स्मार्ट फ़िल्टर एक्सप्रेशन टाइप करें ...</translation>
+    </message>
+    <message>
+        <source>Width in pixels</source>
+        <translation>पिक्सेल में चौड़ाई</translation>
     </message>
     <message>
         <source>{device_type} distributions</source>
@@ -1767,17 +2686,366 @@ Are you sure?</source>
         <source>{device_type} {property_name} distribution</source>
         <translation>{device_type} {property_name} वितरण</translation>
     </message>
+</context>
+<context>
+    <name>DataBaseTableMain</name>
+    <message>
+        <source>Add</source>
+        <translation type="vanished">जोड़ें</translation>
+    </message>
+    <message>
+        <source>Add to current diagram</source>
+        <translation type="vanished">वर्तमान आरेख में जोड़ें</translation>
+    </message>
+    <message>
+        <source>Assign to profile</source>
+        <translation type="vanished">प्रोफ़ाइल को असाइन करें</translation>
+    </message>
+    <message>
+        <source>Colour branches like this</source>
+        <translation type="vanished">शाखाओं को इस प्रकार रंगें</translation>
+    </message>
+    <message>
+        <source>Copy idtag</source>
+        <translation type="vanished">idtag कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Copy table</source>
+        <translation type="vanished">तालिका कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Crop model to buses selection</source>
+        <translation type="vanished">बस चयन तक मॉडल क्रॉप करें</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation type="vanished">हटाएँ</translation>
+    </message>
+    <message>
+        <source>Duplicate object</source>
+        <translation type="vanished">ऑब्जेक्ट डुप्लिकेट करें</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation type="vanished">संपादित करें</translation>
+    </message>
+    <message>
+        <source>Grid reduction</source>
+        <translation type="vanished">ग्रिड में कमी</translation>
+    </message>
+    <message>
+        <source>Highlight based on property</source>
+        <translation type="vanished">संपत्ति के आधार पर हाइलाइट करें</translation>
+    </message>
+    <message>
+        <source>Highlight buses selection</source>
+        <translation type="vanished">बस चयन को हाइलाइट करें</translation>
+    </message>
+    <message>
+        <source>Merge</source>
+        <translation type="vanished">विलय करें</translation>
+    </message>
+    <message>
+        <source>New diagram from selection</source>
+        <translation type="vanished">चयन से नया आरेख</translation>
+    </message>
+    <message>
+        <source>New map from selection</source>
+        <translation type="vanished">चयन से नया मैप</translation>
+    </message>
+    <message>
+        <source>New vicinity diagram</source>
+        <translation type="vanished">नया निकटता आरेख</translation>
+    </message>
+    <message>
+        <source>Set value to column</source>
+        <translation type="vanished">कॉलम में मान सेट करें</translation>
+    </message>
+    <message>
+        <source>Type the object name or a smart filter expression ...</source>
+        <translation type="vanished">ऑब्जेक्ट का नाम या एक स्मार्ट फ़िल्टर अभिव्यक्ति टाइप करें...</translation>
+    </message>
+    <message>
+        <source>Add selected DB objects to current diagram</source>
+        <translation type="vanished">वर्तमान आरेख में चयनित DB ऑब्जेक्ट जोड़ें</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to delete_with_dialogue the selected elements?</source>
+        <translation type="vanished">क्या आप चयनित तत्वों को delete_with_dialogue करना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to duplicate the selected elements?</source>
+        <translation type="vanished">क्या आप चयनित तत्वों को डुप्लिकेट करना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to merge the selected substations?</source>
+        <translation type="vanished">क्या आप चयनित सबस्टेशनों को मर्ज करना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Choose an element from the table</source>
+        <translation type="vanished">तालिका से एक तत्व चुनें</translation>
+    </message>
+    <message>
+        <source>Copy profile to clipboard</source>
+        <translation type="vanished">प्रोफ़ाइल को क्लिपबोर्ड पर कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Create new diagram</source>
+        <translation type="vanished">नया आरेख बनाएं</translation>
+    </message>
+    <message>
+        <source>Crop model to buses selection?</source>
+        <translation type="vanished">मॉडल को बस चयन तक क्रॉप करें?</translation>
+    </message>
+    <message>
+        <source>DB clean</source>
+        <translation type="vanished">DB साफ़ करें</translation>
+    </message>
+    <message>
+        <source>DB clean logger</source>
+        <translation type="vanished">DB साफ़ करने का लॉग</translation>
+    </message>
+    <message>
+        <source>Delete inconsistencies</source>
+        <translation type="vanished">विसंगतियों को दूर करें</translation>
+    </message>
+    <message>
+        <source>Detect facilities</source>
+        <translation type="vanished">सुविधाओं का पता लगाएं</translation>
+    </message>
+    <message>
+        <source>Detect substations</source>
+        <translation type="vanished">सबस्टेशनों का पता लगाएं</translation>
+    </message>
+    <message>
+        <source>Do you want to try to detect facilities in the grid model?</source>
+        <translation type="vanished">क्या आप ग्रिड मॉडल में सुविधाओं का पता लगाने का प्रयास करना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Do you want to try to detect substations and voltage levels in the grid model?</source>
+        <translation type="vanished">क्या आप ग्रिड मॉडल में सबस्टेशनों और वोल्टेज स्तरों का पता लगाने का प्रयास करना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation type="vanished">डुप्लिकेट करें</translation>
+    </message>
+    <message>
+        <source>Highlight</source>
+        <translation type="vanished">हाइलाइट करें</translation>
+    </message>
+    <message>
+        <source>How do you want to represent the merged grid?</source>
+        <translation type="vanished">आप विलय किए गए ग्रिड को कैसे दर्शाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>New substation</source>
+        <translation type="vanished">नया सबस्टेशन</translation>
+    </message>
+    <message>
+        <source>No editor available.
+The values can be changed from the table or via context menus in the graphical interface.</source>
+        <translation type="vanished">कोई एडिटर उपलब्ध नहीं है। मान तालिका से या ग्राफिकल इंटरफ़ेस में संदर्भ मेनू के माध्यम से बदले जा सकते हैं।</translation>
+    </message>
+    <message>
+        <source>No object found :(</source>
+        <translation type="vanished">कोई ऑब्जेक्ट नहीं मिला :(</translation>
+    </message>
+    <message>
+        <source>Restore investments</source>
+        <translation type="vanished">निवेश बहाल करें</translation>
+    </message>
+    <message>
+        <source>Select a catalogue element and then a catalogue object</source>
+        <translation type="vanished">एक कैटलॉग तत्व और फिर एक कैटलॉग ऑब्जेक्ट चुनें</translation>
+    </message>
+    <message>
+        <source>Select a cell or a column first</source>
+        <translation type="vanished">पहले एक सेल या एक कॉलम चुनें</translation>
+    </message>
+    <message>
+        <source>Select a data structure</source>
+        <translation type="vanished">एक डेटा संरचना चुनें</translation>
+    </message>
+    <message>
+        <source>Select some element to serve as source to copy</source>
+        <translation type="vanished">कॉपी करने के स्रोत के रूप में कुछ तत्व चुनें</translation>
+    </message>
+    <message>
+        <source>Select some elements to highlight</source>
+        <translation type="vanished">हाइलाइट करने के लिए कुछ तत्व चुनें</translation>
+    </message>
+    <message>
+        <source>Setting the database buses x,y position from their latitude and longitude values will change the buses values but not the current diagrams. New diagrams will use the new values</source>
+        <translation type="vanished">डेटाबेस बस के अक्षांश और देशांतर मानों से x,y स्थिति सेट करने से बस मान बदल जाएंगे लेकिन वर्तमान आरेख नहीं। नए आरेख नए मानों का उपयोग करेंगे</translation>
+    </message>
+    <message>
+        <source>The maximum value is 0, so the coloring cannot be applied</source>
+        <translation type="vanished">अधिकतम मान 0 है, इसलिए रंगाई लागू नहीं की जा सकती</translation>
+    </message>
+    <message>
+        <source>The selected property must be of a numeric type</source>
+        <translation type="vanished">चयनित गुण संख्यात्मक प्रकार का होना चाहिए</translation>
+    </message>
+    <message>
+        <source>There is no data displayed, please display one</source>
+        <translation type="vanished">कोई डेटा प्रदर्शित नहीं है, कृपया एक प्रदर्शित करें</translation>
+    </message>
+    <message>
+        <source>This action may delete_with_dialogue unused objects and references, 
+Are you sure?</source>
+        <translation type="vanished">यह क्रिया unused ऑब्जेक्ट्स और संदर्भों को delete_with_dialogue कर सकती है, 
+क्या आप निश्चित हैं?</translation>
+    </message>
+    <message>
+        <source>This action removes all disconnected devices with no active profile and delete all small islands</source>
+        <translation type="vanished">यह क्रिया सभी डिस्कनेक्टेड उपकरणों को हटा देती है जिनका कोई सक्रिय प्रोफ़ाइल नहीं है और सभी छोटे द्वीपों को हटा देती है</translation>
+    </message>
+    <message>
+        <source>This action will restore the circuit to the state before the last investment modification. Do you want to proceed?</source>
+        <translation type="vanished">यह क्रिया सर्किट को अंतिम निवेश संशोधन से पहले की स्थिति में बहाल कर देगी। क्या आप आगे बढ़ना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>This object does not support table-like addition.
+Use the schematic instead.</source>
+        <translation type="vanished">यह ऑब्जेक्ट तालिका-जैसे जोड़ का समर्थन नहीं करता है। इसके बजाय योजनाबद्ध (schematic) का उपयोग करें।</translation>
+    </message>
+    <message>
+        <source>This will delete all buses and their connected elements that were not selected.This cannot be undone and it is dangerous if you don&apos;t knowwhat you are doing. 
+Are you sure?</source>
+        <translation type="vanished">यह सभी बसों और उनके जुड़े तत्वों को हटा देगा जो चयनित नहीं थे। इसे पूर्ववत नहीं किया जा सकता और यदि आप नहीं जानते कि आप क्या कर रहे हैं तो यह खतरनाक है। 
+क्या आप निश्चित हैं?</translation>
+    </message>
+    <message>
+        <source>The proprty {property_name} cannot be found :(</source>
+        <translation type="vanished">प्रॉपर्टी {property_name} नहीं मिल सकती :(</translation>
+    </message>
+    <message>
+        <source>There are no buses to connect this device.</source>
+        <translation type="vanished">इस उपकरण को जोड़ने के लिए कोई बस (bus) नहीं है।</translation>
+    </message>
+    <message>
+        <source>VSC devices need one AC bus and two DC buses.</source>
+        <translation type="vanished">VSC उपकरणों को एक AC बस और दो DC बस की आवश्यकता होती है।</translation>
+    </message>
+    <message>
+        <source>There are no devices to target.</source>
+        <translation type="vanished">लक्ष्य करने के लिए कोई डिवाइस नहीं है।</translation>
+    </message>
+    <message>
+        <source>There are no supported devices to target.</source>
+        <translation type="vanished">लक्ष्य करने के लिए कोई समर्थित डिवाइस नहीं है।</translation>
+    </message>
+    <message>
+        <source>VSC devices need one AC bus, one DC bus, and an optional DC bus.</source>
+        <translation type="vanished">VSC उपकरणों को एक AC बस, एक DC बस और एक वैकल्पिक DC बस की आवश्यकता होती है।</translation>
+    </message>
+    <message>
+        <source>Nothing to paste</source>
+        <translation type="vanished">पेस्ट करने के लिए कुछ नहीं</translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation type="vanished">पेस्ट करें</translation>
+    </message>
+    <message>
+        <source>Paste data</source>
+        <translation type="vanished">डेटा पेस्ट करें</translation>
+    </message>
+    <message>
+        <source>Pasted!</source>
+        <translation type="vanished">पेस्ट किया!</translation>
+    </message>
+    <message>
+        <source>Paste column</source>
+        <translation type="vanished">कॉलम पेस्ट करें</translation>
+    </message>
+    <message>
+        <source>Index column width</source>
+        <translation type="vanished">सूचकांक कॉलम चौड़ाई</translation>
+    </message>
+    <message>
+        <source>Set index width</source>
+        <translation type="vanished">सूचकांक चौड़ाई सेट करें</translation>
+    </message>
+    <message>
+        <source>Width in pixels</source>
+        <translation type="vanished">पिक्सल में चौड़ाई</translation>
+    </message>
+    <message>
+        <source>Object histogram</source>
+        <translation type="vanished">ऑब्जेक्ट हिस्टोग्राम</translation>
+    </message>
+    <message>
+        <source>Count</source>
+        <translation type="vanished">गणना</translation>
+    </message>
+    <message>
+        <source>This device type has no numeric histogram data.</source>
+        <translation type="vanished">इस डिवाइस प्रकार में कोई संख्यात्मक हिस्टोग्राम डेटा नहीं है।</translation>
+    </message>
+    <message>
+        <source>{device_type} distributions</source>
+        <translation type="vanished">{device_type} वितरण</translation>
+    </message>
+    <message>
+        <source>{device_type} {property_name} distribution</source>
+        <translation type="vanished">{device_type} {property_name} वितरण</translation>
+    </message>
     <message>
         <source>Are you sure that you want to delete the selected elements?</source>
-        <translation>क्या आप निश्चित हैं कि आप चयनित तत्वों को हटाना चाहते हैं?</translation>
+        <translation type="vanished">क्या आप निश्चित हैं कि आप चयनित तत्वों को हटाना चाहते हैं?</translation>
     </message>
     <message>
         <source>Element in use</source>
-        <translation>उपयोग में तत्व</translation>
+        <translation type="vanished">उपयोग में तत्व</translation>
     </message>
     <message>
         <source>The element is still referenced by: {names}</source>
-        <translation>तत्व अभी भी निम्न द्वारा संदर्भित है: {names}</translation>
+        <translation type="vanished">तत्व अभी भी निम्न द्वारा संदर्भित है: {names}</translation>
+    </message>
+    <message>
+        <source>Generate PAR(p) inflow scenarios</source>
+        <translation type="vanished">PAR(p) प्रवाह परिदृश्य उत्पन्न करें</translation>
+    </message>
+    <message>
+        <source>Generate PAR(p) scenarios</source>
+        <translation type="vanished">PAR(p) परिदृश्य उत्पन्न करें</translation>
+    </message>
+    <message>
+        <source>Generated {} PAR(1) hydro inflow scenarios</source>
+        <translation type="vanished">उत्पन्न {} PAR(1) जल प्रवाह परिदृश्य</translation>
+    </message>
+    <message>
+        <source>Number of scenarios. Existing scenarios, transitions and scenario profiles will be replaced.</source>
+        <translation type="vanished">परिदृश्यों की संख्या। मौजूदा परिदृश्य, संक्रमण और परिदृश्य प्रोफाइल बदल दिए जाएंगे।</translation>
+    </message>
+    <message>
+        <source>The grid has no fluid nodes to generate inflow scenarios</source>
+        <translation type="vanished">ग्रिड में इनफ्लो परिदृश्य उत्पन्न करने के लिए कोई द्रव नोड नहीं है</translation>
+    </message>
+    <message>
+        <source>The grid has no time series to fit PAR(p) scenarios</source>
+        <translation type="vanished">ग्रिड में PAR(p) परिदृश्य फिट करने के लिए कोई समय श्रृंखला नहीं है</translation>
+    </message>
+    <message>
+        <source>Cannot crop buses referenced by protection devices: {names}</source>
+        <translation type="vanished">सुरक्षा उपकरणों द्वारा संदर्भित बस को काटा नहीं जा सकता: {names}</translation>
+    </message>
+    <message>
+        <source>Edit coordination pairs and plots</source>
+        <translation type="vanished">समन्वय जोड़े और प्लॉट संपादित करें</translation>
+    </message>
+    <message>
+        <source>There are no branches to monitor.</source>
+        <translation type="vanished">निगरानी के लिए कोई शाखा नहीं है।</translation>
+    </message>
+    <message>
+        <source>A circuit must retain at least one deterministic scenario.</source>
+        <translation type="vanished">एक सर्किट में कम से कम एक नियतात्मक परिदृश्य बनाए रखना आवश्यक है।</translation>
+    </message>
+    <message>
+        <source>Converters need one AC bus, one DC bus, and an optional DC bus.</source>
+        <translation type="vanished">कन्वर्टर्स को एक AC बस, एक DC बस और एक वैकल्पिक DC बस की आवश्यकता होती है।</translation>
     </message>
 </context>
 <context>
@@ -1833,6 +3101,10 @@ Are you sure?</source>
         <source>Use Cable System</source>
         <translation>केबल सिस्टम का उपयोग करें</translation>
     </message>
+    <message>
+        <source>No template selected</source>
+        <translation>कोई टेम्पलेट चयनित नहीं</translation>
+    </message>
 </context>
 <context>
     <name>DcLineEditorDialog</name>
@@ -1870,6 +3142,25 @@ Are you sure?</source>
         <location filename="../DeviceEditors/DcLineEditor/dc_line_editor_gui.ui" line="98"/>
         <source>Accept</source>
         <translation>स्वीकार करें</translation>
+    </message>
+</context>
+<context>
+    <name>DeltaImportDialogue</name>
+    <message>
+        <source>Select a differential file first.</source>
+        <translation>पहले एक डिफरेंशियल फ़ाइल चुनें।</translation>
+    </message>
+    <message>
+        <source>Select changes to merge into the current base circuit.</source>
+        <translation>वर्तमान बेस सर्किट में मर्ज करने के लिए परिवर्तन चुनें।</translation>
+    </message>
+    <message>
+        <source>VeraGrid Differential Import</source>
+        <translation>वेराग्रिड डिफरेंशियल आयात</translation>
+    </message>
+    <message>
+        <source>VeraGrid differential (*.dveragrid *.DVERAGRID *.dgridcal *.DGRIDCAL)</source>
+        <translation>वेराग्रिड डिफरेंशियल (*.dveragrid *.DVERAGRID *.dgridcal *.DGRIDCAL)</translation>
     </message>
 </context>
 <context>
@@ -1945,22 +3236,37 @@ Are you sure?</source>
         <translation>DGS आयात</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="26"/>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="39"/>
+        <source>PowerFactory DGS Import</source>
+        <translation>पावरफ़ैक्टरी DGS आयात</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="64"/>
+        <source>Select a DGS file...</source>
+        <translation>एक DGS फ़ाइल चुनें...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="75"/>
+        <source>Select file...</source>
+        <translation>फ़ाइल चुनें...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="91"/>
         <source>Use VSC model for controllable injections</source>
         <translation>नियंत्रणीय इंजेक्शन के लिए VSC मॉडल का उपयोग करें</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="33"/>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="98"/>
         <source>Use dynamic information (when available)</source>
         <translation>गतिशील जानकारी का उपयोग करें (जब उपलब्ध हो)</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="40"/>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="105"/>
         <source>Dynamic simulation mode</source>
         <translation>गतिशील सिमुलेशन मोड</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="63"/>
+        <location filename="../FileDialogues/DgsDialogue/dgs_import_gui.ui" line="150"/>
         <source>Import</source>
         <translation>आयात</translation>
     </message>
@@ -1979,6 +3285,18 @@ Are you sure?</source>
         <source>RMS</source>
         <translation>RMS</translation>
     </message>
+    <message>
+        <source>PowerFactory DGS (*.dgs *.DGS)</source>
+        <translation>पावरफ़ैक्टरी DGS (*.dgs *.DGS)</translation>
+    </message>
+    <message>
+        <source>Select DGS file</source>
+        <translation>DGS फ़ाइल चुनें</translation>
+    </message>
+    <message>
+        <source>Select a DGS file first.</source>
+        <translation>पहले एक DGS फ़ाइल चुनें।</translation>
+    </message>
 </context>
 <context>
     <name>DiagramBusSelectorDialogue</name>
@@ -1989,6 +3307,104 @@ Are you sure?</source>
     <message>
         <source>Select</source>
         <translation>चुनें</translation>
+    </message>
+</context>
+<context>
+    <name>DiagramColouring</name>
+    <message>
+        <source> only has values for the snapshot</source>
+        <translation>केवल स्नैपशॉट के लिए मान हैं</translation>
+    </message>
+    <message>
+        <source>Final switch state: A {0}, B {1}, C {2}</source>
+        <translation>अंतिम स्विच स्थिति: A {0}, B {1}, C {2}</translation>
+    </message>
+    <message>
+        <source>No NTC time series values to show :/</source>
+        <translation>दिखाने के लिए कोई NTC समय श्रृंखला मान नहीं :/</translation>
+    </message>
+    <message>
+        <source>No OPF time series values to show :/</source>
+        <translation>दिखाने के लिए कोई OPF समय श्रृंखला मान नहीं :/</translation>
+    </message>
+    <message>
+        <source>No contingencies to show :/</source>
+        <translation>दिखाने के लिए कोई आकस्मिकता नहीं :/</translation>
+    </message>
+    <message>
+        <source>No contingency time series values to show :/</source>
+        <translation>दिखाने के लिए कोई आकस्मिकता समय श्रृंखला मान नहीं :/</translation>
+    </message>
+    <message>
+        <source>No continuation power flow values to show :/</source>
+        <translation>दिखाने के लिए कोई निरंतर शक्ति प्रवाह मान नहीं :/</translation>
+    </message>
+    <message>
+        <source>No linear analysis time series values to show :/</source>
+        <translation>दिखाने के लिए कोई रैखिक विश्लेषण समय श्रृंखला मान नहीं :/</translation>
+    </message>
+    <message>
+        <source>No nodal capacity time series values to show :/</source>
+        <translation>दिखाने के लिए कोई नोडल क्षमता समय श्रृंखला मान नहीं :/</translation>
+    </message>
+    <message>
+        <source>No stochastic power flow values to show :/</source>
+        <translation>दिखाने के लिए कोई स्टोकेस्टिक शक्ति प्रवाह मान नहीं :/</translation>
+    </message>
+    <message>
+        <source>No time series values to show :/</source>
+        <translation>दिखाने के लिए कोई समय श्रृंखला मान नहीं :/</translation>
+    </message>
+    <message>
+        <source>closed</source>
+        <translation>बंद</translation>
+    </message>
+    <message>
+        <source>does not have values for the snapshot</source>
+        <translation>स्नैपशॉट के लिए मान नहीं है</translation>
+    </message>
+    <message>
+        <source>only has values for the snapshot</source>
+        <translation>केवल स्नैपशॉट के लिए मान हैं</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>खुला</translation>
+    </message>
+</context>
+<context>
+    <name>DiagramGroupGraphic</name>
+    <message>
+        <source>Change colour</source>
+        <translation>रंग बदलें</translation>
+    </message>
+    <message>
+        <source>Group colour</source>
+        <translation>समूह रंग</translation>
+    </message>
+    <message>
+        <source>Group name:</source>
+        <translation>समूह का नाम:</translation>
+    </message>
+    <message>
+        <source>New diagram from group</source>
+        <translation>समूह से नया आरेख</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Rename group</source>
+        <translation>समूह का नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Ungroup</source>
+        <translation>अलग करें</translation>
+    </message>
+    <message>
+        <source>Use theme colour</source>
+        <translation>थीम रंग का उपयोग करें</translation>
     </message>
 </context>
 <context>
@@ -2037,84 +3453,127 @@ Are you sure?</source>
         <source>Add to plot...</source>
         <translation>प्लॉट में जोड़ें...</translation>
     </message>
+    <message>
+        <source>Copy</source>
+        <translation>कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation>पेस्ट करें</translation>
+    </message>
+</context>
+<context>
+    <name>DiagramSettingsWindow</name>
+    <message>
+        <location filename="../Diagrams/DiagramSettings/diagram_settings.ui" line="2"/>
+        <source>Schematic settings</source>
+        <translation>योजनाबद्ध सेटिंग्स</translation>
+    </message>
+    <message>
+        <source>Palette</source>
+        <translation type="vanished">पैलेट</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/DiagramSettings/diagram_settings.ui" line="2"/>
+        <source>Default bus voltage (kV)</source>
+        <translation>डिफ़ॉल्ट बस वोल्टेज (kV)</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/DiagramSettings/diagram_settings.ui" line="2"/>
+        <source>Expansion factor</source>
+        <translation>विस्तार कारक</translation>
+    </message>
+    <message>
+        <source>Use the objects&apos; color</source>
+        <translation type="vanished">वस्तुओं के रंग का प्रयोग करें</translation>
+    </message>
+    <message>
+        <source>Orthogonal grid and snapping</source>
+        <translation type="vanished">ऑर्थोगोनल ग्रिड और स्नैपिंग</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/DiagramSettings/diagram_settings.ui" line="2"/>
+        <source>Grid spacing</source>
+        <translation>ग्रिड रिक्ति</translation>
+    </message>
 </context>
 <context>
     <name>DiagramsMain</name>
     <message>
         <source>Are you sure that you want to try an automatic layout?</source>
-        <translation>क्या आप स्वचालित लेआउट आज़माना चाहते हैं?</translation>
+        <translation type="vanished">क्या आप स्वचालित लेआउट आज़माना चाहते हैं?</translation>
     </message>
     <message>
         <source>Duplicate</source>
-        <translation>डुप्लिकेट करें</translation>
+        <translation type="vanished">डुप्लिकेट करें</translation>
     </message>
     <message>
         <source>Message</source>
-        <translation>संदेश</translation>
+        <translation type="vanished">संदेश</translation>
     </message>
     <message>
         <source>New map</source>
-        <translation>नया नक्शा</translation>
+        <translation type="vanished">नया नक्शा</translation>
     </message>
     <message>
         <source>New schematic</source>
-        <translation>नया योजनाबद्ध</translation>
+        <translation type="vanished">नया योजनाबद्ध</translation>
     </message>
     <message>
         <source>New schematic from selection</source>
-        <translation>चयन से नई योजना</translation>
+        <translation type="vanished">चयन से नई योजना</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation>हटाएँ</translation>
+        <translation type="vanished">हटाएँ</translation>
     </message>
     <message>
         <source>Save image file</source>
-        <translation>छवि फ़ाइल सहेजें</translation>
+        <translation type="vanished">छवि फ़ाइल सहेजें</translation>
     </message>
     <message>
         <source>Save video file</source>
-        <translation>वीडियो फ़ाइल सहेजें</translation>
+        <translation type="vanished">वीडियो फ़ाइल सहेजें</translation>
     </message>
     <message>
         <source>Type to search in the current diagram</source>
-        <translation>वर्तमान आरेख में खोजने के लिए टाइप करें</translation>
+        <translation type="vanished">वर्तमान आरेख में खोजने के लिए टाइप करें</translation>
     </message>
     <message>
         <source>Add selected to contingency</source>
-        <translation>चयनित को आकस्मिकता (contingency) में जोड़ें</translation>
+        <translation type="vanished">चयनित को आकस्मिकता (contingency) में जोड़ें</translation>
     </message>
     <message>
         <source>Add selected to investment</source>
-        <translation>चयनित को निवेश (investment) में जोड़ें</translation>
+        <translation type="vanished">चयनित को निवेश (investment) में जोड़ें</translation>
     </message>
     <message>
         <source>Add selected to remedial action</source>
-        <translation>चयनित को उपचारात्मक कार्रवाई (remedial action) में जोड़ें</translation>
+        <translation type="vanished">चयनित को उपचारात्मक कार्रवाई (remedial action) में जोड़ें</translation>
     </message>
     <message>
         <source>All buses will be positioned to a 2D plane projection of their latitude and longitude. This updates the current diagram and the stored bus x, y, so diagrams created afterwards use the new positions. Are you sure of this?</source>
-        <translation>सभी बसों को उनके अक्षांश और देशांतर के 2D प्लेन प्रोजेक्शन पर रखा जाएगा। यह वर्तमान आरेख और संग्रहीत बस x, y को अपडेट करता है, ताकि बाद में बनाए गए आरेख नई स्थिति का उपयोग करें। क्या आप इसके बारे में निश्चित हैं?</translation>
+        <translation type="vanished">सभी बसों को उनके अक्षांश और देशांतर के 2D प्लेन प्रोजेक्शन पर रखा जाएगा। यह वर्तमान आरेख और संग्रहीत बस x, y को अपडेट करता है, ताकि बाद में बनाए गए आरेख नई स्थिति का उपयोग करें। क्या आप इसके बारे में निश्चित हैं?</translation>
     </message>
     <message>
         <source>Choose some elements from the schematic</source>
-        <translation>योजनाबद्ध (schematic) से कुछ तत्व चुनें</translation>
+        <translation type="vanished">योजनाबद्ध (schematic) से कुछ तत्व चुनें</translation>
     </message>
     <message>
         <source>Consolidate diagram coordinates into the DB</source>
-        <translation>आरेख निर्देशांक को DB में समेकित करें</translation>
+        <translation type="vanished">आरेख निर्देशांक को DB में समेकित करें</translation>
     </message>
     <message>
         <source>Duplicate diagram</source>
-        <translation>आरेख डुप्लिकेट करें</translation>
+        <translation type="vanished">आरेख डुप्लिकेट करें</translation>
     </message>
     <message>
         <source>Fix buses locations</source>
-        <translation>बस स्थानों को ठीक करें</translation>
+        <translation type="vanished">बस स्थानों को ठीक करें</translation>
     </message>
     <message>
         <source>New schematic from substation</source>
-        <translation>सबस्टेशन से नया योजनाबद्ध</translation>
+        <translation type="vanished">सबस्टेशन से नया योजनाबद्ध</translation>
     </message>
     <message>
         <source>No EMT Events Group</source>
@@ -2134,19 +3593,483 @@ Are you sure?</source>
     </message>
     <message>
         <source>No substations selected. Please select some substations</source>
+        <translation type="vanished">कोई सबस्टेशन चयनित नहीं है। कृपया कुछ सबस्टेशन चुनें</translation>
+    </message>
+    <message>
+        <source>Remove diagram</source>
+        <translation type="vanished">आरेख हटाएं</translation>
+    </message>
+    <message>
+        <source>Reset diagram coordinates using the DB</source>
+        <translation type="vanished">DB का उपयोग करके आरेख निर्देशांक रीसेट करें</translation>
+    </message>
+    <message>
+        <source>Rotate diagram</source>
+        <translation type="vanished">आरेख घुमाएं</translation>
+    </message>
+    <message>
+        <source>Select a valid diagram</source>
+        <translation type="vanished">एक वैध आरेख चुनें</translation>
+    </message>
+    <message>
+        <source>Select some cells</source>
+        <translation type="vanished">कुछ सेल चुनें</translation>
+    </message>
+    <message>
+        <source>Select some elements in the schematic first</source>
+        <translation type="vanished">पहले योजनाबद्ध में कुछ तत्व चुनें</translation>
+    </message>
+    <message>
+        <source>Select the expansion level</source>
+        <translation type="vanished">विस्तार स्तर चुनें</translation>
+    </message>
+    <message>
+        <source>Substations schematic</source>
+        <translation type="vanished">सबस्टेशनों का योजनाबद्ध</translation>
+    </message>
+    <message>
+        <source>The current diagram cannot be automatically layed out</source>
+        <translation type="vanished">वर्तमान आरेख को स्वचालित रूप से लेआउट नहीं किया जा सकता है</translation>
+    </message>
+    <message>
+        <source>The diagram coordinates will be reset to its database values. Do you want to do this?</source>
+        <translation type="vanished">आरेख निर्देशांक को इसके डेटाबेस मानों पर रीसेट किया जाएगा। क्या आप यह करना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>The diagram coordinates will be saved into the corresponding properties of the database, overwriting the existing ones. Do you want to do this?</source>
+        <translation type="vanished">आरेख निर्देशांक को डेटाबेस के संबंधित गुणों में सहेजा जाएगा, मौजूदा मानों को ओवरराइट करते हुए। क्या आप यह करना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Vicinity diagram</source>
+        <translation type="vanished">निकटता आरेख</translation>
+    </message>
+    <message>
+        <source>No buses were found associated with the substation {substation_name}</source>
+        <translation type="vanished">उप-स्टेशन {substation_name} से जुड़े कोई बस नहीं मिले</translation>
+    </message>
+    <message>
+        <source>No buses were found associated with the substations</source>
+        <translation type="vanished">उप-स्टेशनों से जुड़े कोई बस नहीं मिले</translation>
+    </message>
+    <message>
+        <source>Rotation angle (degrees)</source>
+        <translation type="vanished">घूर्णन कोण (डिग्री)</translation>
+    </message>
+    <message>
+        <source>Set the expansion level from {bus_name}</source>
+        <translation type="vanished">{bus_name} से विस्तार स्तर सेट करें</translation>
+    </message>
+    <message>
+        <source>Unrecognized option {option_name}</source>
+        <translation type="vanished">पहचाना न गया विकल्प {option_name}</translation>
+    </message>
+    <message>
+        <source> only has values for the snapshot</source>
+        <translation type="vanished">केवल स्नैपशॉट के लिए मान हैं</translation>
+    </message>
+    <message>
+        <source>No NTC time series values to show :/</source>
+        <translation type="vanished">दिखाने के लिए कोई NTC समय श्रृंखला मान नहीं :/</translation>
+    </message>
+    <message>
+        <source>No OPF time series values to show :/</source>
+        <translation type="vanished">दिखाने के लिए कोई OPF समय श्रृंखला मान नहीं :/</translation>
+    </message>
+    <message>
+        <source>No contingencies to show :/</source>
+        <translation type="vanished">दिखाने के लिए कोई आकस्मिकता नहीं :/</translation>
+    </message>
+    <message>
+        <source>No contingency time series values to show :/</source>
+        <translation type="vanished">दिखाने के लिए कोई आकस्मिकता समय श्रृंखला मान नहीं :/</translation>
+    </message>
+    <message>
+        <source>No continuation power flow values to show :/</source>
+        <translation type="vanished">दिखाने के लिए कोई निरंतर पावर फ्लो मान नहीं :/</translation>
+    </message>
+    <message>
+        <source>No linear analysis time series values to show :/</source>
+        <translation type="vanished">दिखाने के लिए कोई रैखिक विश्लेषण समय श्रृंखला मान नहीं :/</translation>
+    </message>
+    <message>
+        <source>No nodal capacity time series values to show :/</source>
+        <translation type="vanished">दिखाने के लिए कोई नोडल क्षमता समय श्रृंखला मान नहीं :/</translation>
+    </message>
+    <message>
+        <source>No stochastic power flow values to show :/</source>
+        <translation type="vanished">दिखाने के लिए कोई स्टोकेस्टिक पावर फ्लो मान नहीं :/</translation>
+    </message>
+    <message>
+        <source>No time series values to show :/</source>
+        <translation type="vanished">दिखाने के लिए कोई समय श्रृंखला मान नहीं :/</translation>
+    </message>
+    <message>
+        <source>does not have values for the snapshot</source>
+        <translation type="vanished">स्नैपशॉट के लिए मान नहीं है</translation>
+    </message>
+    <message>
+        <source>only has values for the snapshot</source>
+        <translation type="vanished">केवल स्नैपशॉट के लिए मान हैं</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to delete folder &apos;{0}&apos; and all its contents?</source>
+        <translation type="vanished">क्या आप वाकई फ़ोल्डर &apos;{0}&apos; और उसकी सभी सामग्री को हटाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Folder name:</source>
+        <translation type="vanished">फ़ोल्डर का नाम:</translation>
+    </message>
+    <message>
+        <source>New Folder</source>
+        <translation type="vanished">नया फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation type="vanished">नया फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation type="vanished">नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Select a time series simulation to record a video.</source>
+        <translation type="vanished">वीडियो रिकॉर्ड करने के लिए एक टाइम सीरीज़ सिमुलेशन चुनें।</translation>
+    </message>
+    <message>
+        <source>There are no time series.</source>
+        <translation type="vanished">कोई समय श्रृंखला नहीं है।</translation>
+    </message>
+    <message>
+        <source>Voltage-level colouring is available for schematic diagrams.</source>
+        <translation type="vanished">स्कीमेटिक डायग्राम के लिए वोल्टेज-स्तर रंगाई उपलब्ध है।</translation>
+    </message>
+    <message>
+        <source>Final switch state: A {0}, B {1}, C {2}</source>
+        <translation type="vanished">अंतिम स्विच स्थिति: A {0}, B {1}, C {2}</translation>
+    </message>
+    <message>
+        <source>closed</source>
+        <translation type="vanished">बंद</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation type="vanished">खुला</translation>
+    </message>
+    <message>
+        <source>Cannot group: no buses have the selected association.</source>
+        <translation type="vanished">समूह नहीं किया जा सकता: कोई बस चयनित एसोसिएशन नहीं रखती है।</translation>
+    </message>
+    <message>
+        <source>Cannot group: the selected category has no database entries.</source>
+        <translation type="vanished">समूह नहीं किया जा सकता: चयनित श्रेणी में कोई डेटाबेस प्रविष्टि नहीं है।</translation>
+    </message>
+    <message>
+        <source>Group buses by:</source>
+        <translation type="vanished">बस को किसके द्वारा समूहित करें:</translation>
+    </message>
+    <message>
+        <source>Grouped schematic</source>
+        <translation type="vanished">समूहीकृत योजनाबद्ध</translation>
+    </message>
+    <message>
+        <source>No buses have the selected grouping association.</source>
+        <translation type="vanished">कोई बस चयनित समूहन एसोसिएशन नहीं रखती है।</translation>
+    </message>
+    <message>
+        <source>No grouping</source>
+        <translation type="vanished">कोई समूहन नहीं</translation>
+    </message>
+</context>
+<context>
+    <name>DiagramsTabWidget</name>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="140"/>
+        <source>Diagrams settings and control</source>
+        <translation>आरेख सेटिंग्स और नियंत्रण</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="147"/>
+        <source>Diagrams</source>
+        <translation>आरेख</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="195"/>
+        <source>Search diagram by name</source>
+        <translation>नाम से आरेख खोजें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="219"/>
+        <source>Tree of available diagrams and categories</source>
+        <translation>उपलब्ध आरेखों और श्रेणियों का वृक्ष</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="274"/>
+        <source>Scenarios selection and control</source>
+        <translation>परिदृश्य चयन और नियंत्रण</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="281"/>
+        <source>Multiverse</source>
+        <translation>मल्टीवर्स</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="340"/>
+        <source>...</source>
+        <translation>...</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="359"/>
+        <source>Results variations control</source>
+        <translation>परिणाम भिन्नता नियंत्रण</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/diagrams_tab_ui.ui" line="366"/>
+        <source>Results variations</source>
+        <translation>परिणाम भिन्नताएं</translation>
+    </message>
+    <message>
+        <source>All buses will be positioned to a 2D plane projection of their latitude and longitude. This updates the current diagram and the stored bus x, y, so diagrams created afterwards use the new positions. Are you sure of this?</source>
+        <translation>सभी बसों को उनके अक्षांश और देशांतर के 2D प्लेन प्रोजेक्शन पर रखा जाएगा। यह वर्तमान आरेख और संग्रहीत बस x, y को अपडेट करता है, ताकि बाद में बनाए गए आरेख नई स्थिति का उपयोग करें। क्या आप इसके बारे में निश्चित हैं?</translation>
+    </message>
+    <message>
+        <source>Choose some elements from the schematic</source>
+        <translation>योजनाबद्ध (schematic) से कुछ तत्व चुनें</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>डुप्लिकेट करें</translation>
+    </message>
+    <message>
+        <source>Fix buses locations</source>
+        <translation>बस स्थानों को ठीक करें</translation>
+    </message>
+    <message>
+        <source>New schematic from selection</source>
+        <translation>चयन से नई योजना</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>हटाएँ</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Rotate diagram</source>
+        <translation>आरेख घुमाएं</translation>
+    </message>
+    <message>
+        <source>Rotation angle (degrees)</source>
+        <translation>घूर्णन कोण (डिग्री)</translation>
+    </message>
+    <message>
+        <source>There are no time series.</source>
+        <translation>कोई समय श्रृंखला नहीं है।</translation>
+    </message>
+    <message>
+        <source>Add Child Scenario</source>
+        <translation>चाइल्ड सिनेरियो जोड़ें</translation>
+    </message>
+    <message>
+        <source>Add child scenario</source>
+        <translation>चाइल्ड सिनेरियो जोड़ें</translation>
+    </message>
+    <message>
+        <source>Add selected to contingency</source>
+        <translation>चयनित को आकस्मिकता में जोड़ें</translation>
+    </message>
+    <message>
+        <source>Add selected to investment</source>
+        <translation>चयनित को निवेश में जोड़ें</translation>
+    </message>
+    <message>
+        <source>Add selected to remedial action</source>
+        <translation>चयनित को उपचारात्मक कार्रवाई में जोड़ें</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to delete folder &apos;{0}&apos; and all its contents?</source>
+        <translation>क्या आप वाकई फ़ोल्डर &apos;{0}&apos; और उसकी सभी सामग्री हटाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Cannot group: no buses have the selected association.</source>
+        <translation>समूह नहीं किया जा सकता: कोई बस चयनित एसोसिएशन नहीं रखती है।</translation>
+    </message>
+    <message>
+        <source>Cannot group: the selected category has no database entries.</source>
+        <translation>समूह नहीं किया जा सकता: चयनित श्रेणी में कोई डेटाबेस प्रविष्टि नहीं है।</translation>
+    </message>
+    <message>
+        <source>Commit Scenario</source>
+        <translation>सिनेरियो प्रतिबद्ध करें</translation>
+    </message>
+    <message>
+        <source>Commit scenario</source>
+        <translation>सिनेरियो प्रतिबद्ध करें</translation>
+    </message>
+    <message>
+        <source>Consolidate diagram coordinates into the DB</source>
+        <translation>आरेख निर्देशांक को डेटाबेस में समेकित करें</translation>
+    </message>
+    <message>
+        <source>Duplicate diagram</source>
+        <translation>आरेख डुप्लिकेट करें</translation>
+    </message>
+    <message>
+        <source>Enter scenario name:</source>
+        <translation>सिनेरियो का नाम दर्ज करें:</translation>
+    </message>
+    <message>
+        <source>Failed to merge child scenarios</source>
+        <translation>चाइल्ड सिनेरियो को मर्ज करने में विफल</translation>
+    </message>
+    <message>
+        <source>Failed to remove scenario</source>
+        <translation>सिनेरियो हटाने में विफल</translation>
+    </message>
+    <message>
+        <source>Folder name:</source>
+        <translation>फ़ोल्डर का नाम:</translation>
+    </message>
+    <message>
+        <source>Group buses by:</source>
+        <translation>बसों को किसके द्वारा समूहित करें:</translation>
+    </message>
+    <message>
+        <source>Grouped schematic</source>
+        <translation>समूहित आरेख</translation>
+    </message>
+    <message>
+        <source>Invalid parent scenario selected</source>
+        <translation>अमान्य पैरेंट सिनेरियो चयनित</translation>
+    </message>
+    <message>
+        <source>Invalid scenario selected</source>
+        <translation>अमान्य सिनेरियो चयनित</translation>
+    </message>
+    <message>
+        <source>Merge Children</source>
+        <translation>बच्चों को मर्ज करें</translation>
+    </message>
+    <message>
+        <source>Merge children into scenario</source>
+        <translation>बच्चों को सिनेरियो में मर्ज करें</translation>
+    </message>
+    <message>
+        <source>Merge {child_count} child scenario(s) into &apos;{scenario_name}&apos;?
+
+This will remove the direct child scenarios after their changes are applied.</source>
+        <translation>क्या {child_count} चाइल्ड सिनेरियो(एस) को &apos;{scenario_name}&apos; में मर्ज करें?
+
+यह उनके परिवर्तन लागू होने के बाद सीधे चाइल्ड सिनेरियो को हटा देगा।</translation>
+    </message>
+    <message>
+        <source>New Folder</source>
+        <translation>नया फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>नया फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>New map</source>
+        <translation>नया नक्शा</translation>
+    </message>
+    <message>
+        <source>New schematic</source>
+        <translation>नया आरेख</translation>
+    </message>
+    <message>
+        <source>New schematic from substation</source>
+        <translation>सबस्टेशन से नया आरेख</translation>
+    </message>
+    <message>
+        <source>No buses have the selected grouping association.</source>
+        <translation>कोई बस चयनित समूहन एसोसिएशन नहीं रखती है।</translation>
+    </message>
+    <message>
+        <source>No buses were found associated with the substation {substation_name}</source>
+        <translation>सबस्टेशन {substation_name} से कोई बस नहीं मिली</translation>
+    </message>
+    <message>
+        <source>No buses were found associated with the substations</source>
+        <translation>सबस्टेशनों से कोई बस नहीं मिली</translation>
+    </message>
+    <message>
+        <source>No grouping</source>
+        <translation>कोई समूहन नहीं</translation>
+    </message>
+    <message>
+        <source>No substations selected. Please select some substations</source>
         <translation>कोई सबस्टेशन चयनित नहीं है। कृपया कुछ सबस्टेशन चुनें</translation>
+    </message>
+    <message>
+        <source>Only the current scenario can be committed. Activate it first.</source>
+        <translation>केवल वर्तमान सिनेरियो को प्रतिबद्ध किया जा सकता है। पहले इसे सक्रिय करें।</translation>
+    </message>
+    <message>
+        <source>Please select a parent scenario first</source>
+        <translation>कृपया पहले एक पैरेंट सिनेरियो चुनें</translation>
+    </message>
+    <message>
+        <source>Please select a scenario to commit</source>
+        <translation>कृपया प्रतिबद्ध करने के लिए एक सिनेरियो चुनें</translation>
+    </message>
+    <message>
+        <source>Please select a scenario to merge into</source>
+        <translation>कृपया मर्ज करने के लिए एक सिनेरियो चुनें</translation>
+    </message>
+    <message>
+        <source>Please select a scenario to remove</source>
+        <translation>कृपया हटाने के लिए एक सिनेरियो चुनें</translation>
+    </message>
+    <message>
+        <source>Please select a scenario to rename</source>
+        <translation>कृपया नाम बदलने के लिए एक सिनेरियो चुनें</translation>
+    </message>
+    <message>
+        <source>Please select a scenario to set as current</source>
+        <translation>कृपया वर्तमान के रूप में सेट करने के लिए एक सिनेरियो चुनें</translation>
+    </message>
+    <message>
+        <source>Remove Scenario</source>
+        <translation>सिनेरियो हटाएं</translation>
     </message>
     <message>
         <source>Remove diagram</source>
         <translation>आरेख हटाएं</translation>
     </message>
     <message>
+        <source>Remove scenario</source>
+        <translation>सिनेरियो हटाएं</translation>
+    </message>
+    <message>
+        <source>Rename Scenario</source>
+        <translation>परिदृश्य का नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Rename scenario</source>
+        <translation>परिदृश्य का नाम बदलें</translation>
+    </message>
+    <message>
         <source>Reset diagram coordinates using the DB</source>
         <translation>DB का उपयोग करके आरेख निर्देशांक रीसेट करें</translation>
     </message>
     <message>
-        <source>Rotate diagram</source>
-        <translation>आरेख घुमाएं</translation>
+        <source>Save image file</source>
+        <translation>छवि फ़ाइल सहेजें</translation>
+    </message>
+    <message>
+        <source>Save video file</source>
+        <translation>वीडियो फ़ाइल सहेजें</translation>
+    </message>
+    <message>
+        <source>Scenario name cannot be empty</source>
+        <translation>परिदृश्य का नाम खाली नहीं हो सकता</translation>
+    </message>
+    <message>
+        <source>Select a time series simulation to record a video.</source>
+        <translation>वीडियो रिकॉर्ड करने के लिए एक समय श्रृंखला सिमुलेशन चुनें।</translation>
     </message>
     <message>
         <source>Select a valid diagram</source>
@@ -2158,119 +4081,55 @@ Are you sure?</source>
     </message>
     <message>
         <source>Select some elements in the schematic first</source>
-        <translation>पहले योजनाबद्ध में कुछ तत्व चुनें</translation>
+        <translation>पहले स्कीमैटिक में कुछ तत्व चुनें</translation>
     </message>
     <message>
         <source>Select the expansion level</source>
         <translation>विस्तार स्तर चुनें</translation>
     </message>
     <message>
-        <source>Substations schematic</source>
-        <translation>सबस्टेशनों का योजनाबद्ध</translation>
+        <source>Set Current Scenario</source>
+        <translation>वर्तमान परिदृश्य सेट करें</translation>
     </message>
     <message>
-        <source>The current diagram cannot be automatically layed out</source>
-        <translation>वर्तमान आरेख को स्वचालित रूप से लेआउट नहीं किया जा सकता है</translation>
-    </message>
-    <message>
-        <source>The diagram coordinates will be reset to its database values. Do you want to do this?</source>
-        <translation>आरेख निर्देशांक को इसके डेटाबेस मानों पर रीसेट किया जाएगा। क्या आप यह करना चाहते हैं?</translation>
-    </message>
-    <message>
-        <source>The diagram coordinates will be saved into the corresponding properties of the database, overwriting the existing ones. Do you want to do this?</source>
-        <translation>आरेख निर्देशांक को डेटाबेस के संबंधित गुणों में सहेजा जाएगा, मौजूदा मानों को ओवरराइट करते हुए। क्या आप यह करना चाहते हैं?</translation>
-    </message>
-    <message>
-        <source>Vicinity diagram</source>
-        <translation>निकटता आरेख</translation>
-    </message>
-    <message>
-        <source>No buses were found associated with the substation {substation_name}</source>
-        <translation>उप-स्टेशन {substation_name} से जुड़े कोई बस नहीं मिले</translation>
-    </message>
-    <message>
-        <source>No buses were found associated with the substations</source>
-        <translation>उप-स्टेशनों से जुड़े कोई बस नहीं मिले</translation>
-    </message>
-    <message>
-        <source>Rotation angle (degrees)</source>
-        <translation>घूर्णन कोण (डिग्री)</translation>
+        <source>Set as current scenario</source>
+        <translation>वर्तमान परिदृश्य के रूप में सेट करें</translation>
     </message>
     <message>
         <source>Set the expansion level from {bus_name}</source>
         <translation>{bus_name} से विस्तार स्तर सेट करें</translation>
     </message>
     <message>
+        <source>Substations schematic</source>
+        <translation>सबस्टेशन स्कीमैटिक</translation>
+    </message>
+    <message>
+        <source>The current diagram cannot be automatically layed out</source>
+        <translation>वर्तमान आरेख को स्वचालित रूप से लेआउट नहीं किया जा सकता</translation>
+    </message>
+    <message>
+        <source>The diagram coordinates will be reset to its database values. Do you want to do this?</source>
+        <translation>आरेख निर्देशांक को इसके डेटाबेस मानों पर रीसेट किया जाएगा। क्या आप ऐसा करना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>The diagram coordinates will be saved into the corresponding properties of the database, overwriting the existing ones. Do you want to do this?</source>
+        <translation>आरेख निर्देशांक को डेटाबेस के संबंधित गुणों में सहेजा जाएगा, मौजूदा मानों को ओवरराइट करते हुए। क्या आप ऐसा करना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Type to search in the current diagram</source>
+        <translation>वर्तमान आरेख में खोजने के लिए टाइप करें</translation>
+    </message>
+    <message>
         <source>Unrecognized option {option_name}</source>
-        <translation>पहचाना न गया विकल्प {option_name}</translation>
+        <translation>{option_name} अपरिचित विकल्प है</translation>
     </message>
     <message>
-        <source> only has values for the snapshot</source>
-        <translation>केवल स्नैपशॉट के लिए मान हैं</translation>
+        <source>Vicinity diagram</source>
+        <translation>निकटता आरेख</translation>
     </message>
     <message>
-        <source>No NTC time series values to show :/</source>
-        <translation>दिखाने के लिए कोई NTC समय श्रृंखला मान नहीं :/</translation>
-    </message>
-    <message>
-        <source>No OPF time series values to show :/</source>
-        <translation>दिखाने के लिए कोई OPF समय श्रृंखला मान नहीं :/</translation>
-    </message>
-    <message>
-        <source>No contingencies to show :/</source>
-        <translation>दिखाने के लिए कोई आकस्मिकता नहीं :/</translation>
-    </message>
-    <message>
-        <source>No contingency time series values to show :/</source>
-        <translation>दिखाने के लिए कोई आकस्मिकता समय श्रृंखला मान नहीं :/</translation>
-    </message>
-    <message>
-        <source>No continuation power flow values to show :/</source>
-        <translation>दिखाने के लिए कोई निरंतर पावर फ्लो मान नहीं :/</translation>
-    </message>
-    <message>
-        <source>No linear analysis time series values to show :/</source>
-        <translation>दिखाने के लिए कोई रैखिक विश्लेषण समय श्रृंखला मान नहीं :/</translation>
-    </message>
-    <message>
-        <source>No nodal capacity time series values to show :/</source>
-        <translation>दिखाने के लिए कोई नोडल क्षमता समय श्रृंखला मान नहीं :/</translation>
-    </message>
-    <message>
-        <source>No stochastic power flow values to show :/</source>
-        <translation>दिखाने के लिए कोई स्टोकेस्टिक पावर फ्लो मान नहीं :/</translation>
-    </message>
-    <message>
-        <source>No time series values to show :/</source>
-        <translation>दिखाने के लिए कोई समय श्रृंखला मान नहीं :/</translation>
-    </message>
-    <message>
-        <source>does not have values for the snapshot</source>
-        <translation>स्नैपशॉट के लिए मान नहीं है</translation>
-    </message>
-    <message>
-        <source>only has values for the snapshot</source>
-        <translation>केवल स्नैपशॉट के लिए मान हैं</translation>
-    </message>
-    <message>
-        <source>Are you sure that you want to delete folder &apos;{0}&apos; and all its contents?</source>
-        <translation>क्या आप वाकई फ़ोल्डर &apos;{0}&apos; और उसकी सभी सामग्री को हटाना चाहते हैं?</translation>
-    </message>
-    <message>
-        <source>Folder name:</source>
-        <translation>फ़ोल्डर का नाम:</translation>
-    </message>
-    <message>
-        <source>New Folder</source>
-        <translation>नया फ़ोल्डर</translation>
-    </message>
-    <message>
-        <source>New folder</source>
-        <translation>नया फ़ोल्डर</translation>
-    </message>
-    <message>
-        <source>Rename</source>
-        <translation>नाम बदलें</translation>
+        <source>Wait until the running operations finish before changing scenario.</source>
+        <translation>परिदृश्य बदलने से पहले चल रहे ऑपरेशनों के समाप्त होने तक प्रतीक्षा करें।</translation>
     </message>
 </context>
 <context>
@@ -2326,97 +4185,105 @@ Are you sure?</source>
         <translation>डेटा बिंदुओं द्वारा परिभाषा</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="131"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="166"/>
         <source>Bus longitude</source>
         <translation>बस देशांतर</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="206"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="245"/>
         <source>Load file</source>
         <translation>फ़ाइल लोड करें</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="115"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="150"/>
         <location filename="../SubstationDesigner/substation_designer_gui.ui" line="133"/>
         <source>Name</source>
         <translation>नाम</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="165"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="200"/>
         <source>Bus y position</source>
         <translation>बस वाई स्थिति</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="98"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="133"/>
         <location filename="../SubstationDesigner/substation_designer_gui.ui" line="40"/>
         <source>Code</source>
         <translation>कोड</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="70"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="39"/>
+        <source>Bus Coordinates Import</source>
+        <translation>बस निर्देशांक आयात</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="105"/>
         <source>Buses</source>
         <translation>बसें</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="75"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="110"/>
         <source>Substations</source>
         <translation>उप-स्टेशन</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="80"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="115"/>
         <source>Injections</source>
         <translation>इंजेक्शन</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="108"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="143"/>
         <source>Target</source>
         <translation>लक्ष्य</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="141"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="176"/>
         <source>Also update associated buses latitude and longitude</source>
         <translation>संबंधित बसों के अक्षांश और देशांतर को भी अपडेट करें</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="155"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="190"/>
         <source>Match method:</source>
         <translation>मिलान विधि:</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="179"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="214"/>
         <source>Bus latitude</source>
         <translation>बस अक्षांश</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="186"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="221"/>
         <source>Bus x position</source>
         <translation>बस x स्थिति</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="367"/>
+        <source>Import</source>
+        <translation>आयात</translation>
     </message>
     <message>
         <source>Match mathod:</source>
         <translation type="vanished">मिलान विधि:</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="172"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="207"/>
         <source>Assigning magnitudes</source>
         <translation>परिमाण असाइन करना</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="282"/>
         <location filename="../FileDialogues/ProfilesInput/profiles_from_data_gui.ui" line="390"/>
         <source>Do it!</source>
         <translation>करें!</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="288"/>
         <location filename="../FileDialogues/ProfilesInput/profiles_from_data_gui.ui" line="396"/>
         <location filename="../FileDialogues/ProfilesInput/profiles_from_models_gui.ui" line="180"/>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="233"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="276"/>
         <source>Accept</source>
         <translation>स्वीकार करें</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="299"/>
+        <location filename="../FileDialogues/CoordinatesInput/coordinates_input_gui.ui" line="317"/>
         <source>Match</source>
         <translation>मिलान</translation>
     </message>
@@ -2588,48 +4455,48 @@ Are you sure?</source>
         <translation>प्रक्रियात्मक ग्रिड विस्तार</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="55"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="83"/>
         <source>Procedural grid method</source>
         <translation>प्रक्रियात्मक ग्रिड विधि</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="65"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="97"/>
         <source>Substation to connect</source>
         <translation>कनेक्ट करने के लिए सबस्टेशन</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="75"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="114"/>
         <source> Substations</source>
         <translation> सबस्टेशन</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="91"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="130"/>
         <source>Compute the N closest candiate substations</source>
         <translation>एन निकटतम उम्मीदवार सबस्टेशनों की गणना करें</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="94"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="133"/>
         <source>Get candiates</source>
         <translation>उम्मीदवार प्राप्त करें</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="101"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="140"/>
         <source>Connection substation candidates</source>
         <translation>कनेक्शन सबस्टेशन उम्मीदवार</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="108"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="147"/>
         <source>List of subations that can be connected to the selected substations</source>
         <translation>उन सबस्टेशनों की सूची जिन्हें चयनित सबस्टेशनों से जोड़ा जा सकता है</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="197"/>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="200"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="240"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="243"/>
         <source>Preview</source>
         <translation>पूर्वावलोकन</translation>
     </message>
     <message>
-        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="230"/>
+        <location filename="../ProceduralGrid/procedural_grid_ui.ui" line="273"/>
         <source>Create Grid</source>
         <translation>ग्रिड बनाएँ</translation>
     </message>
@@ -2729,6 +4596,25 @@ Are you sure?</source>
         <location filename="../SystemScaler/system_scaler_ui.ui" line="174"/>
         <source>Plot the proposed scaling</source>
         <translation>प्रस्तावित स्केलिंग को प्लॉट करें</translation>
+    </message>
+</context>
+<context>
+    <name>DpxImportDialogue</name>
+    <message>
+        <source>DPX (*.dpx *.DPX)</source>
+        <translation>DPX (*.dpx *.DPX)</translation>
+    </message>
+    <message>
+        <source>DPX Import</source>
+        <translation>DPX आयात</translation>
+    </message>
+    <message>
+        <source>Import a DPX file into VeraGrid.</source>
+        <translation>वेराग्रिड में एक DPX फ़ाइल आयात करें।</translation>
+    </message>
+    <message>
+        <source>Select a DPX file first.</source>
+        <translation>पहले एक DPX फ़ाइल चुनें।</translation>
     </message>
 </context>
 <context>
@@ -2941,6 +4827,46 @@ Reference: {status}</source>
         <source>variables: {variable_names}</source>
         <translation>चर: {variable_names}</translation>
     </message>
+    <message>
+        <source>Export user symbolic block models</source>
+        <translation>उपयोगकर्ता प्रतीकात्मक ब्लॉक मॉडल निर्यात करें</translation>
+    </message>
+    <message>
+        <source>Exported one user symbolic model containing {count} block(s).</source>
+        <translation>एक उपयोगकर्ता प्रतीकात्मक मॉडल निर्यात किया गया जिसमें {count} ब्लॉक हैं।</translation>
+    </message>
+    <message>
+        <source>Select at least one reusable block to export.</source>
+        <translation>निर्यात करने के लिए कम से कम एक पुन: प्रयोज्य ब्लॉक चुनें।</translation>
+    </message>
+    <message>
+        <source>The selected models could not be exported: {message}</source>
+        <translation>चयनित मॉडल निर्यात नहीं किए जा सके: {message}</translation>
+    </message>
+    <message>
+        <source>User symbolic templates require an RMS or EMT editor.</source>
+        <translation>उपयोगकर्ता प्रतीकात्मक टेम्पलेट्स के लिए RMS या EMT संपादक की आवश्यकता होती है।</translation>
+    </message>
+    <message>
+        <source>VeraGrid user block archives (*.vgblock)</source>
+        <translation>VeraGrid उपयोगकर्ता ब्लॉक संग्रह (*.vgblock)</translation>
+    </message>
+    <message>
+        <source>The selected measurement cannot be built from the available bus and power variables.</source>
+        <translation>उपलब्ध बस और पावर वेरिएबल्स से चयनित माप का निर्माण नहीं किया जा सकता है।</translation>
+    </message>
+    <message>
+        <source>Input and output ports can only be added inside a block</source>
+        <translation>इनपुट और आउटपुट पोर्ट केवल एक ब्लॉक के अंदर जोड़े जा सकते हैं</translation>
+    </message>
+    <message>
+        <source>The ports of this block are defined by its network terminals</source>
+        <translation>इस ब्लॉक के पोर्ट इसके नेटवर्क टर्मिनलों द्वारा परिभाषित होते हैं</translation>
+    </message>
+    <message>
+        <source>{port_name} is used by the equations of this block. Remove it from the equations first.</source>
+        <translation>{port_name} का उपयोग इस ब्लॉक के समीकरणों द्वारा किया जाता है। पहले इसे समीकरणों से हटा दें।</translation>
+    </message>
 </context>
 <context>
     <name>DynamicBlockPropertiesDialog</name>
@@ -3093,7 +5019,17 @@ Reference: {status}</source>
         <translation>LaTeX स्रोत</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="529"/>
+        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="455"/>
+        <source>Interconnections</source>
+        <translation>इंटरकनेक्शन</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="461"/>
+        <source>Devices whose Interconnection out blocks receive the variables published by this block. Read from the models stored in the grid.</source>
+        <translation>डिवाइस जिनके इंटरकनेक्शन आउट ब्लॉक इस ब्लॉक द्वारा प्रकाशित चर प्राप्त करते हैं। ग्रिड में संग्रहीत मॉडल से पढ़ें।</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="572"/>
         <source>Accept changes</source>
         <translation>परिवर्तन स्वीकार करें</translation>
     </message>
@@ -3275,7 +5211,7 @@ Reference: {status}</source>
         <translation type="vanished">ऑनलाइन ब्लॉक दस्तावेज़ीकरण को सिस्टम ब्राउज़र में नहीं खोला जा सका।</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="457"/>
+        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="500"/>
         <source>These settings contain structured data used to regenerate the block. Edit sequences with valid Python tuple/list syntax.</source>
         <translation>इन सेटिंग्स में ब्लॉक को पुनर्जीवित करने के लिए उपयोग किया जाने वाला संरचित डेटा होता है। वैध Python टपल/सूची सिंटैक्स के साथ अनुक्रम संपादित करें।</translation>
     </message>
@@ -3350,7 +5286,7 @@ Reference: {status}</source>
         <translation type="vanished">पायथन कोड और LaTeX रेंडरिंग टूल दिखाएं या छिपाएं</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="451"/>
+        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="494"/>
         <source>Special configuration</source>
         <translation>विशेष विन्यास</translation>
     </message>
@@ -3363,7 +5299,7 @@ Reference: {status}</source>
         <translation>चयनित मालिक के पास कोई पायथन-कोड बफर नहीं है।</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="502"/>
+        <location filename="../DynamicModelEditor/Editor/BlockProperties/dynamic_block_properties.ui" line="545"/>
         <source>Validate model</source>
         <translation>मॉडल मान्य करें</translation>
     </message>
@@ -3410,6 +5346,22 @@ Reference: {status}</source>
     <message>
         <source>Manufacturer model bindings are read-only in Block Properties.</source>
         <translation>निर्माता मॉडल बाइंडिंग ब्लॉक गुणों में केवल पढ़ने योग्य होती हैं।</translation>
+    </message>
+    <message>
+        <source>This block has predefined behavior. Its DAE equations can be inspected but not edited because changing them would alter the meaning of the block.</source>
+        <translation>इस ब्लॉक का पूर्वनिर्धारित व्यवहार है। इसके DAE समीकरणों का निरीक्षण किया जा सकता है लेकिन संपादित नहीं किया जा सकता क्योंकि उन्हें बदलने से ब्लॉक का अर्थ बदल जाएगा।</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>उपकरण</translation>
+    </message>
+    <message>
+        <source>Not received by any device</source>
+        <translation>किसी डिवाइस द्वारा प्राप्त नहीं</translation>
+    </message>
+    <message>
+        <source>Published variable</source>
+        <translation>प्रकाशित चर</translation>
     </message>
 </context>
 <context>
@@ -3490,6 +5442,21 @@ Reference: {status}</source>
     <message>
         <source>Type</source>
         <translation>प्रकार</translation>
+    </message>
+</context>
+<context>
+    <name>DynamicEditorTab</name>
+    <message>
+        <source>Generate internal block diagram?</source>
+        <translation>आंतरिक ब्लॉक आरेख उत्पन्न करें?</translation>
+    </message>
+    <message>
+        <source>No internal block structure exists for this block. VeraGrid must decompose its DAE equations into an automatically generated network of operation blocks before opening it. The model behavior will remain unchanged, but the original equation organization and formatting will be lost. This action cannot be undone within the current editing session.
+
+Do you want to continue?</source>
+        <translation>इस ब्लॉक के लिए कोई आंतरिक ब्लॉक संरचना मौजूद नहीं है। इसे खोलने से पहले VeraGrid को इसके DAE समीकरणों को ऑपरेशन ब्लॉकों के स्वचालित रूप से उत्पन्न नेटवर्क में विघटित करना होगा। मॉडल व्यवहार अपरिवर्तित रहेगा, लेकिन मूल समीकरण संगठन और स्वरूपण खो जाएगा। इस कार्रवाई को वर्तमान संपादन सत्र के भीतर पूर्ववत नहीं किया जा सकता है।
+
+क्या आप जारी रखना चाहते हैं?</translation>
     </message>
 </context>
 <context>
@@ -4510,6 +6477,181 @@ Reference: {status}</source>
     </message>
 </context>
 <context>
+    <name>EmtSettingsWidget</name>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="122"/>
+        <source>EMT</source>
+        <translation>EMT</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="169"/>
+        <location filename="../Settings/emt_settings_ui.ui" line="303"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;अनुकरण के लिए प्रारंभिक समय. &lt;/p&gt;&lt;p&gt;व्यवहार में इसका उपयोग परेशानी वाले समाधानों को धीमा करने के लिए किया जाता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="172"/>
+        <location filename="../Settings/emt_settings_ui.ui" line="306"/>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="194"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;विधि की त्रुटि सहनशीलता&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="197"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="213"/>
+        <source>Problem</source>
+        <translation>समस्या</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="220"/>
+        <source>Tolerance</source>
+        <translation>सहनशीलता</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="236"/>
+        <location filename="../Settings/emt_settings_ui.ui" line="240"/>
+        <source>trapezoid</source>
+        <translation>समलम्बाकार</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="245"/>
+        <source>implicit euler</source>
+        <translation>निहित यूलर</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="250"/>
+        <source>bdf2</source>
+        <translation>bdf2</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="261"/>
+        <source>Solver</source>
+        <translation>सॉल्वर</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="268"/>
+        <source>Integration</source>
+        <translation>एकीकरण</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="275"/>
+        <source>Simulation time</source>
+        <translation>अनुकरण का समय</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="282"/>
+        <source>Time step</source>
+        <translation>समय चरण</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="290"/>
+        <source>standard</source>
+        <translation>मानक</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="295"/>
+        <source>vectorized</source>
+        <translation>वेक्टराइज्ड</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_settings_ui.ui" line="328"/>
+        <source>Initialization</source>
+        <translation>आरंभीकरण</translation>
+    </message>
+</context>
+<context>
+    <name>EmtSmallSignalSettingsWidget</name>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="97"/>
+        <source>EMT Small-Signal</source>
+        <translation>EMT छोटा-सिग्नल</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="172"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Subspace build type. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;सबस्पेस बिल्ड प्रकार। &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="175"/>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="179"/>
+        <source>Arnoldi</source>
+        <translation>अर्नोल्डी</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="184"/>
+        <source>Hybrid Arnoldi</source>
+        <translation>हाइब्रिड अर्नोल्डी</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="192"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;अनुकरण के लिए प्रारंभिक समय. &lt;/p&gt;&lt;p&gt;व्यवहार में इसका उपयोग परेशानी वाले समाधानों को धीमा करने के लिए किया जाता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="195"/>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="258"/>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="217"/>
+        <source>Build type</source>
+        <translation>बिल्ड प्रकार</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="224"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of modes.&lt;br/&gt;If zero, all modes are included and the calculation is done using dense matrices.&lt;br/&gt;If a number of modes greater than zero is given the calculation is sparse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;मोड की संख्या.&lt;br/&gt;यदि शून्य है, तो सभी मोड शामिल किए जाते हैं और गणना घने मैट्रिक्स का उपयोग करके की जाती है।&lt;br/&gt;यदि शून्य से अधिक मोड की संख्या दी गई है तो गणना विरल है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="234"/>
+        <source>Target period</source>
+        <translation>लक्ष्य अवधि</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="241"/>
+        <source>Assessment time</source>
+        <translation>मूल्यांकन का समय</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="248"/>
+        <source>Modes</source>
+        <translation>मोड</translation>
+    </message>
+    <message>
+        <location filename="../Settings/emt_small_signal_settings_ui.ui" line="255"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Period of the periodic orbit. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;आवर्ती कक्ष की अवधि। &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>EpcImportDialogue</name>
+    <message>
+        <source>GE PSLF EPC (*.epc *.EPC)</source>
+        <translation>GE PSLF EPC (*.epc *.EPC)</translation>
+    </message>
+    <message>
+        <source>GE PSLF EPC Import</source>
+        <translation>GE PSLF EPC आयात</translation>
+    </message>
+    <message>
+        <source>Import a General Electric PSLF EPC file into VeraGrid.</source>
+        <translation>वेराग्रिड में एक जनरल इलेक्ट्रिक PSLF EPC फ़ाइल आयात करें।</translation>
+    </message>
+    <message>
+        <source>Select a GE PSLF EPC file first.</source>
+        <translation>पहले एक GE PSLF EPC फ़ाइल चुनें।</translation>
+    </message>
+</context>
+<context>
     <name>EquationLatexModel</name>
     <message>
         <source>Equation</source>
@@ -4521,11 +6663,84 @@ Reference: {status}</source>
     </message>
 </context>
 <context>
+    <name>EurostagImportDialogue</name>
+    <message>
+        <source>Eurostag Import</source>
+        <translation>यूरोस्टैग आयात</translation>
+    </message>
+    <message>
+        <source>Eurostag dynamic data (*.dta *.DTA)</source>
+        <translation>यूरोस्टैग डायनेमिक डेटा (*.dta *.DTA)</translation>
+    </message>
+    <message>
+        <source>Eurostag network (*.ech *.ECH)</source>
+        <translation>यूरोस्टैग नेटवर्क (*.ech *.ECH)</translation>
+    </message>
+    <message>
+        <source>Select Eurostag dynamic data</source>
+        <translation>यूरोस्टैग डायनेमिक डेटा चुनें</translation>
+    </message>
+    <message>
+        <source>Select Eurostag network</source>
+        <translation>यूरोस्टैग नेटवर्क चुनें</translation>
+    </message>
+    <message>
+        <source>Select one .ech file and one .dta file.</source>
+        <translation>एक .ech फ़ाइल और एक .dta फ़ाइल चुनें।</translation>
+    </message>
+    <message>
+        <source>Select the Eurostag network (.ech) and dynamic (.dta) files.</source>
+        <translation>यूरोस्टैग नेटवर्क (.ech) और डायनेमिक (.dta) फ़ाइलें चुनें।</translation>
+    </message>
+</context>
+<context>
+    <name>ExcelExportDialogue</name>
+    <message>
+        <source>Excel (*.xlsx)</source>
+        <translation>Excel (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Export the active circuit to a VeraGrid Excel workbook (.xlsx).</source>
+        <translation>सक्रिय सर्किट को एक वेराग्रिड एक्सेल वर्कबुक (.xlsx) में निर्यात करें।</translation>
+    </message>
+    <message>
+        <source>Microsoft Excel Export</source>
+        <translation>माइक्रोसॉफ्ट एक्सेल निर्यात</translation>
+    </message>
+</context>
+<context>
+    <name>ExcelImportDialogue</name>
+    <message>
+        <source>Excel (*.xlsx *.xls)</source>
+        <translation>एक्सेल (*.xlsx *.xls)</translation>
+    </message>
+    <message>
+        <source>Import a VeraGrid Excel workbook (.xlsx, .xls) into VeraGrid.</source>
+        <translation>वेराग्रिड में एक वेराग्रिड एक्सेल वर्कबुक (.xlsx, .xls) आयात करें।</translation>
+    </message>
+    <message>
+        <source>Microsoft Excel Import</source>
+        <translation>माइक्रोसॉफ्ट एक्सेल आयात</translation>
+    </message>
+    <message>
+        <source>Select an Excel file first.</source>
+        <translation>पहले एक एक्सेल फ़ाइल चुनें।</translation>
+    </message>
+</context>
+<context>
     <name>ExcelSelectionDialog</name>
     <message>
         <location filename="../FileDialogues/ProfilesInput/excel_sheet_selection.ui" line="20"/>
         <source>Excel sheet selection</source>
         <translation>Excel शीट चयन</translation>
+    </message>
+</context>
+<context>
+    <name>ExportShell</name>
+    <message>
+        <location filename="../FileDialogues/export_shell_ui.ui" line="14"/>
+        <source>Export</source>
+        <translation>निर्यात</translation>
     </message>
 </context>
 <context>
@@ -4583,6 +6798,85 @@ select the expected processing format</source>
     <message>
         <source>Convert fluid path</source>
         <translation>द्रव पथ रूपांतरित करें</translation>
+    </message>
+</context>
+<context>
+    <name>FmuImportDialogue</name>
+    <message>
+        <source>Could not import {file}: {error}</source>
+        <translation>{file}: {error} को आयात नहीं किया जा सका</translation>
+    </message>
+    <message>
+        <source>Could not inspect FMU: {error}</source>
+        <translation>FMU का निरीक्षण नहीं किया जा सका: {error}</translation>
+    </message>
+    <message>
+        <source>FMU Model Import</source>
+        <translation>FMU मॉडल आयात</translation>
+    </message>
+    <message>
+        <source>FMUs and libraries (*.fmu *.FMU *.so *.SO *.dll *.DLL *.dylib *.DYLIB)</source>
+        <translation>FMUs और लाइब्रेरीज़ (*.fmu *.FMU *.so *.SO *.dll *.DLL *.dylib *.DYLIB)</translation>
+    </message>
+    <message>
+        <source>More than one library matches the same FMU platform.</source>
+        <translation>एक से अधिक लाइब्रेरी एक ही FMU प्लेटफ़ॉर्म से मेल खाती हैं।</translation>
+    </message>
+    <message>
+        <source>Select FMU archives and optional matching libraries (.so, .dll, .dylib). Paired archives are stored in VeraGrid&apos;s data folder and referenced by the project.</source>
+        <translation>FMU आर्काइव और वैकल्पिक मिलान करने वाली लाइब्रेरीज़ (.so, .dll, .dylib) चुनें। जोड़े गए आर्काइव वेराग्रिड के डेटा फ़ोल्डर में संग्रहीत होते हैं और परियोजना द्वारा संदर्भित होते हैं।</translation>
+    </message>
+    <message>
+        <source>Select FMUs and libraries</source>
+        <translation>FMUs और लाइब्रेरीज़ चुनें</translation>
+    </message>
+    <message>
+        <source>Select an FMU file first.</source>
+        <translation>पहले एक FMU फ़ाइल चुनें।</translation>
+    </message>
+    <message>
+        <source>Select an FMU for each library.</source>
+        <translation>प्रत्येक लाइब्रेरी के लिए एक FMU चुनें।</translation>
+    </message>
+    <message>
+        <source>The FMU model identifier is invalid.</source>
+        <translation>FMU मॉडल पहचानकर्ता अमान्य है।</translation>
+    </message>
+    <message>
+        <source>The library name must identify one FMU interface.</source>
+        <translation>लाइब्रेरी का नाम एक FMU इंटरफ़ेस की पहचान करना चाहिए।</translation>
+    </message>
+    <message>
+        <source>The selected Linux library is not a valid ELF file.</source>
+        <translation>चयनित Linux लाइब्रेरी एक वैध ELF फ़ाइल नहीं है।</translation>
+    </message>
+    <message>
+        <source>The selected macOS library has an invalid Mach-O header.</source>
+        <translation>चयनित macOS लाइब्रेरी में एक अमान्य Mach-O हेडर है।</translation>
+    </message>
+    <message>
+        <source>The universal macOS library has an invalid architecture table.</source>
+        <translation>सार्वभौमिक macOS लाइब्रेरी में एक अमान्य आर्किटेक्चर तालिका है।</translation>
+    </message>
+    <message>
+        <source>Unsupported Linux library architecture.</source>
+        <translation>असमर्थित Linux लाइब्रेरी आर्किटेक्चर।</translation>
+    </message>
+    <message>
+        <source>Unsupported Windows library architecture.</source>
+        <translation>असमर्थित Windows लाइब्रेरी आर्किटेक्चर।</translation>
+    </message>
+    <message>
+        <source>Unsupported library type.</source>
+        <translation>असमर्थित लाइब्रेरी प्रकार।</translation>
+    </message>
+    <message>
+        <source>Unsupported macOS library architecture.</source>
+        <translation>असमर्थित macOS लाइब्रेरी आर्किटेक्चर।</translation>
+    </message>
+    <message>
+        <source>{file} must match exactly one FMU name or model identifier.</source>
+        <translation>{file} को ठीक एक FMU नाम या मॉडल पहचानकर्ता से मेल खाना चाहिए।</translation>
     </message>
 </context>
 <context>
@@ -4699,6 +6993,328 @@ select the expected processing format</source>
     <message>
         <source>Initial numeric value</source>
         <translation type="vanished">प्रारंभिक संख्यात्मक मान</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CimDialogue/cim_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/ComponentCatalogueImportDialogue/component_catalogue_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/ContingenciesImportDialogue/contingencies_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/DeltaDialogue/delta_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/DpxDialogue/dpx_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/EpcDialogue/epc_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/EurostagDialogue/eurostag_import_gui.ui" line="96"/>
+        <location filename="../FileDialogues/EurostagDialogue/eurostag_import_gui.ui" line="123"/>
+        <location filename="../FileDialogues/ExcelDialogue/excel_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/ExcelDialogue/excel_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/H5Dialogue/h5_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/H5Dialogue/h5_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/IidmDialogue/iidm_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/JsonDialogue/json_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/JsonDialogue/json_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/MatpowerDialogue/matpower_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/OpenDssDialogue/opendss_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/PandapowerDialogue/pandapower_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/PgmDialogue/pgm_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="96"/>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="123"/>
+        <location filename="../FileDialogues/PwfDialogue/pwf_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/PypsaDialogue/pypsa_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/ScenarioDialogue/scenario_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/SqliteDialogue/sqlite_export_gui.ui" line="56"/>
+        <location filename="../FileDialogues/SqliteDialogue/sqlite_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/UcteDialogue/ucte_import_gui.ui" line="92"/>
+        <location filename="../FileDialogues/VeraGridDialogue/veragrid_import_gui.ui" line="92"/>
+        <source>Browse...</source>
+        <translation>ब्राउज़...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CimDialogue/cim_export_gui.ui" line="93"/>
+        <location filename="../FileDialogues/ExcelDialogue/excel_export_gui.ui" line="93"/>
+        <location filename="../FileDialogues/H5Dialogue/h5_export_gui.ui" line="93"/>
+        <location filename="../FileDialogues/JsonDialogue/json_export_gui.ui" line="93"/>
+        <location filename="../FileDialogues/PgmDialogue/pgm_export_gui.ui" line="93"/>
+        <location filename="../FileDialogues/ScenarioDialogue/scenario_export_gui.ui" line="93"/>
+        <location filename="../FileDialogues/SqliteDialogue/sqlite_export_gui.ui" line="93"/>
+        <source>Export</source>
+        <translation>निर्यात</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CimDialogue/cim_import_gui.ui" line="96"/>
+        <location filename="../FileDialogues/FmuImportDialogue/fmu_import_gui.ui" line="96"/>
+        <location filename="../FileDialogues/NativeDllImportDialogue/native_dll_import_gui.ui" line="96"/>
+        <location filename="../FileDialogues/SymbolicBlocksImportDialogue/symbolic_blocks_import_gui.ui" line="96"/>
+        <source>Add files...</source>
+        <translation>फ़ाइलें जोड़ें...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CimDialogue/cim_import_gui.ui" line="107"/>
+        <location filename="../FileDialogues/FmuImportDialogue/fmu_import_gui.ui" line="107"/>
+        <location filename="../FileDialogues/NativeDllImportDialogue/native_dll_import_gui.ui" line="107"/>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="137"/>
+        <location filename="../FileDialogues/SymbolicBlocksImportDialogue/symbolic_blocks_import_gui.ui" line="107"/>
+        <source>Clear</source>
+        <translation>साफ़ करें</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CimDialogue/cim_import_gui.ui" line="117"/>
+        <location filename="../FileDialogues/ComponentCatalogueImportDialogue/component_catalogue_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/ContingenciesImportDialogue/contingencies_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/DeltaDialogue/delta_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/DpxDialogue/dpx_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/EpcDialogue/epc_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/EurostagDialogue/eurostag_import_gui.ui" line="133"/>
+        <location filename="../FileDialogues/ExcelDialogue/excel_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/FmuImportDialogue/fmu_import_gui.ui" line="117"/>
+        <location filename="../FileDialogues/H5Dialogue/h5_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/IidmDialogue/iidm_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/JsonDialogue/json_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/MatpowerDialogue/matpower_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/NativeDllImportDialogue/native_dll_import_gui.ui" line="117"/>
+        <location filename="../FileDialogues/OpenDssDialogue/opendss_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/PandapowerDialogue/pandapower_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="117"/>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="147"/>
+        <location filename="../FileDialogues/PwfDialogue/pwf_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/PypsaDialogue/pypsa_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/SqliteDialogue/sqlite_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/SymbolicBlocksImportDialogue/symbolic_blocks_import_gui.ui" line="117"/>
+        <location filename="../FileDialogues/UcteDialogue/ucte_import_gui.ui" line="102"/>
+        <location filename="../FileDialogues/VeraGridDialogue/veragrid_import_gui.ui" line="102"/>
+        <source>Merge into current circuit instead of replacing it</source>
+        <translation>इसे बदलने के बजाय वर्तमान सर्किट में मर्ज करें</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/CimDialogue/cim_import_gui.ui" line="156"/>
+        <location filename="../FileDialogues/ComponentCatalogueImportDialogue/component_catalogue_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/ContingenciesImportDialogue/contingencies_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/DeltaDialogue/delta_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/DpxDialogue/dpx_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/EpcDialogue/epc_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/EurostagDialogue/eurostag_import_gui.ui" line="172"/>
+        <location filename="../FileDialogues/ExcelDialogue/excel_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/FmuImportDialogue/fmu_import_gui.ui" line="156"/>
+        <location filename="../FileDialogues/H5Dialogue/h5_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/IidmDialogue/iidm_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/JsonDialogue/json_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/MatpowerDialogue/matpower_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/NativeDllImportDialogue/native_dll_import_gui.ui" line="156"/>
+        <location filename="../FileDialogues/OpenDssDialogue/opendss_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/PandapowerDialogue/pandapower_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="156"/>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="186"/>
+        <location filename="../FileDialogues/PwfDialogue/pwf_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/PypsaDialogue/pypsa_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/SqliteDialogue/sqlite_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/SymbolicBlocksImportDialogue/symbolic_blocks_import_gui.ui" line="156"/>
+        <location filename="../FileDialogues/UcteDialogue/ucte_import_gui.ui" line="141"/>
+        <location filename="../FileDialogues/VeraGridDialogue/veragrid_import_gui.ui" line="141"/>
+        <source>Import</source>
+        <translation>आयात</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/EurostagDialogue/eurostag_import_gui.ui" line="85"/>
+        <source>Network file (.ech)</source>
+        <translation>नेटवर्क फ़ाइल (.ech)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/EurostagDialogue/eurostag_import_gui.ui" line="112"/>
+        <source>Dynamic file (.dta)</source>
+        <translation>डायनेमिक फ़ाइल (.dta)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="103"/>
+        <source>Base power (MVA)</source>
+        <translation>आधार शक्ति (MVA)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="105"/>
+        <source>Frequency (Hz)</source>
+        <translation>आवृत्ति (Hz)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="107"/>
+        <source>Profile start time</source>
+        <translation>प्रोफ़ाइल प्रारंभ समय</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="108"/>
+        <source>yyyy-MM-dd HH:mm:ss</source>
+        <translation>yyyy-MM-dd HH:mm:ss</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PgmDialogue/pgm_import_gui.ui" line="109"/>
+        <source>Profile interval (minutes)</source>
+        <translation>प्रोफ़ाइल अंतराल (मिनट)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="85"/>
+        <source>PLEXOS project (.xml, .zip, .xlsx)</source>
+        <translation>PLEXOS प्रोजेक्ट (.xml, .zip, .xlsx)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="112"/>
+        <source>PLEXOS results folder (optional)</source>
+        <translation>PLEXOS परिणाम फ़ोल्डर (वैकल्पिक)</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PlexosDialogue/plexos_import_gui.ui" line="130"/>
+        <source>Remove the optional results folder</source>
+        <translation>वैकल्पिक परिणाम फ़ोल्डर हटाएँ</translation>
+    </message>
+</context>
+<context>
+    <name>FuseDeviceEditor</name>
+    <message>
+        <source>Choose a preset.</source>
+        <translation>एक प्रीसेट चुनें।</translation>
+    </message>
+    <message>
+        <source>Time-current curves</source>
+        <translation>समय-करंट वक्र।</translation>
+    </message>
+</context>
+<context>
+    <name>FuseDeviceEditorForm</name>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="14"/>
+        <source>Protection curves</source>
+        <translation>सुरक्षा वक्र</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="20"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter increasing rated-current multiples and positive operating times in seconds. &lt;/p&gt;&lt;p&gt;Enter minimum melting and optional total clearing curves. &lt;/p&gt;&lt;p&gt;The total clearing curve must cover the melting curve and cannot be faster. &lt;/p&gt;&lt;p&gt;After melting, the sequence uses the difference between the curves at that current as the clearing interval. &lt;/p&gt;&lt;p&gt;Presets are editable reference curves.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;सेकंड में बढ़ते रेटेड-करंट गुणकों और सकारात्मक ऑपरेटिंग समय दर्ज करें। &lt;/p&gt;&lt;p&gt;न्यूनतम पिघलने और वैकल्पिक कुल क्लियरिंग वक्र दर्ज करें। &lt;/p&gt;&lt;p&gt;कुल क्लियरिंग वक्र को पिघलने के वक्र को कवर करना चाहिए और यह तेज़ नहीं हो सकता। &lt;/p&gt;&lt;p&gt;पिघलने के बाद, अनुक्रम उस करंट पर वक्रों के बीच के अंतर का उपयोग क्लियरिंग अंतराल के रूप में करता है। &lt;/p&gt;&lt;p&gt;प्रीसेट संपादन योग्य संदर्भ वक्र हैं।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="27"/>
+        <source>Minimum melting</source>
+        <translation>न्यूनतम पिघलना</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="32"/>
+        <source>Total clearing</source>
+        <translation>कुल क्लियरिंग</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="44"/>
+        <source>Replace selected curve with preset</source>
+        <translation>चयनित वक्र को प्रीसेट से बदलें</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="78"/>
+        <source>Add point</source>
+        <translation>बिंदु जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="85"/>
+        <source>Remove selected</source>
+        <translation>चयनित को हटाएं</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/FuseDeviceEditor/fuse_device_editor_gui.ui" line="105"/>
+        <source>Apply curves</source>
+        <translation>वक्र लागू करें</translation>
+    </message>
+</context>
+<context>
+    <name>GeneralSettingsWidget</name>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="123"/>
+        <source>General settings</source>
+        <translation>सामान्य सेटिंग्स</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="213"/>
+        <source>Snapshot time</source>
+        <translation>स्नैपशॉट समय</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="227"/>
+        <source>Base power</source>
+        <translation>आधार शक्ति</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="234"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;System frequency&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This only has an effect in the program when computing lines&apos; per-unit impedance from ohm values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;सिस्टम आवृत्ति&lt;/span&gt;&lt;/p&gt;&lt;p&gt;इसका प्रोग्राम में केवल तभी प्रभाव पड़ता है जब ओम मानों से लाइनों की प्रति-इकाई प्रतिबाधा की गणना की जाती है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="237"/>
+        <source> Hz</source>
+        <translation> Hz</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="256"/>
+        <source>Engine</source>
+        <translation>इंजन</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="263"/>
+        <source>Name of the grid model</source>
+        <translation>ग्रिड मॉडल का नाम</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="266"/>
+        <source>Name of the grid</source>
+        <translation>ग्रिड का नाम</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="273"/>
+        <source>Language</source>
+        <translation>भाषा</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="304"/>
+        <source>Frequency</source>
+        <translation>आवृत्ति</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="311"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Base power&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Despite all the bibliography, changing this number to anything other than 100 MVA, might change the meaning of what sensible per-unit voltage are.&lt;/p&gt;&lt;p&gt;So, don&apos;t touch it. To have power in kW, use the option at the loads, geneerators, etc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;आधार शक्ति&lt;/span&gt;&lt;/p&gt;&lt;p&gt;सभी ग्रंथसूची के बावजूद, इस संख्या को 100 MVA के अलावा किसी अन्य में बदलने से, प्रति यूनिट वोल्टेज क्या हैं इसका अर्थ बदल सकता है।&lt;/p&gt;&lt;p&gt;तो, इसे मत छुओ. kW में बिजली पाने के लिए, लोड, जेनरेटर आदि पर विकल्प का उपयोग करें।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="314"/>
+        <source> MVA</source>
+        <translation> MVA</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="340"/>
+        <source>Engine to be used when available</source>
+        <translation>उपलब्ध होने पर इंजन का उपयोग किया जाएगा</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="350"/>
+        <source>Grid name</source>
+        <translation>ग्रिड name</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="357"/>
+        <source>Dark mode</source>
+        <translation>डार्क मोड</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="364"/>
+        <source>If checked, the results are stored inside the VeraGrid file in a compressed format.</source>
+        <translation>यदि जाँच की जाती है, तो परिणाम VeraGrid फ़ाइल के अंदर एक संपीड़ित प्रारूप में संग्रहीत होते हैं।</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="367"/>
+        <source>Save results in .veragrid files</source>
+        <translation>परिणामों को .veragrid फ़ाइलों में सहेजें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="374"/>
+        <source>File path</source>
+        <translation>फ़ाइल पथ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/general_settings_ui.ui" line="381"/>
+        <location filename="../Settings/general_settings_ui.ui" line="394"/>
+        <location filename="../Settings/general_settings_ui.ui" line="401"/>
+        <location filename="../Settings/general_settings_ui.ui" line="408"/>
+        <source>...</source>
+        <translation>...</translation>
     </message>
 </context>
 <context>
@@ -5094,6 +7710,222 @@ IMPORTANT: This will take into account every movement of substation and line loc
         <source>Voltage</source>
         <translation>वोल्टेज</translation>
     </message>
+    <message>
+        <source>Color substations by...</source>
+        <translation type="vanished">... के अनुसार सबस्टेशनों को रंग दें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="130"/>
+        <source>Map settings</source>
+        <translation>मानचित्र सेटिंग</translation>
+    </message>
+    <message>
+        <source>New schematic from selection</source>
+        <translation>चयन से नई योजना</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="280"/>
+        <source>Reset diagram coordinates to database values</source>
+        <translation>आरेख निर्देशांक को डेटाबेस मानों पर रीसेट करें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="237"/>
+        <source>Center view</source>
+        <translation>केंद्र दृश्य</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="250"/>
+        <source>Color map by association or voltage...</source>
+        <translation>एसोसिएशन या वोल्टेज द्वारा रंग मानचित्रण...</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="260"/>
+        <source>Color lines by voltage level</source>
+        <translation>वोल्टेज स्तर के अनुसार लाइनों को रंग दें।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="270"/>
+        <source>Consolidate coordinates</source>
+        <translation>निर्देशांक समेकित करें</translation>
+    </message>
+    <message>
+        <source>Delete selected</source>
+        <translation>चयनित हटाएँ</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="300"/>
+        <source>Record video</source>
+        <translation>वीडियो रिकॉर्ड करें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="290"/>
+        <source>Take picture</source>
+        <translation>चित्र लें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="31"/>
+        <source>Library</source>
+        <translation>लाइब्रेरी</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="65"/>
+        <source>Properties</source>
+        <translation>गुण</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="211"/>
+        <source>Zoom in</source>
+        <translation>ज़ूम इन</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="224"/>
+        <source>Zoom out</source>
+        <translation>ज़ूम आउट</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="373"/>
+        <source>Color palette</source>
+        <translation>रंग पैलेट</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="380"/>
+        <source>Available results</source>
+        <translation>उपलब्ध परिणाम</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="387"/>
+        <source>Color the grid with the selected study</source>
+        <translation>चयनित अध्ययन से ग्रिड को रंगें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="408"/>
+        <source>Snapshot</source>
+        <translation>स्नैपशॉट</translation>
+    </message>
+    <message>
+        <source>Element in use</source>
+        <translation>उपयोग में तत्व</translation>
+    </message>
+    <message>
+        <source>The element is still referenced by: {names}</source>
+        <translation>तत्व अभी भी निम्न द्वारा संदर्भित है: {names}</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="185"/>
+        <source>Automatically scale grid elements</source>
+        <translation>ग्रिड तत्वों को स्वचालित रूप से स्केल करें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="240"/>
+        <source>Center view (Ctrl+E)</source>
+        <translation>दृश्य केंद्र करें (Ctrl+E)</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="145"/>
+        <source>Country scale</source>
+        <translation>देश का पैमाना</translation>
+    </message>
+    <message>
+        <source>Map actions</source>
+        <translation type="vanished">मानचित्र क्रियाएं</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="135"/>
+        <source>Map tile provider</source>
+        <translation>मानचित्र टाइल प्रदाता</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="165"/>
+        <source>Municipality scale</source>
+        <translation>नगरपालिका पैमाना</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="155"/>
+        <source>Region scale</source>
+        <translation>क्षेत्र पैमाना</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="198"/>
+        <source>Show substation names</source>
+        <translation>उप-स्टेशन के नाम दिखाएं</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="175"/>
+        <source>Street scale</source>
+        <translation>सड़क पैमाना</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="214"/>
+        <source>Zoom in (Ctrl++)</source>
+        <translation>ज़ूम इन करें (Ctrl++)</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapWidget/grid_map_widget.ui" line="227"/>
+        <source>Zoom out (Ctrl+-)</source>
+        <translation>ज़ूम आउट करें (Ctrl+-)</translation>
+    </message>
+    <message>
+        <source>An OSM power import is already running.</source>
+        <translation>एक OSM पावर आयात पहले से चल रहा है।</translation>
+    </message>
+    <message>
+        <source>Drag on the map to select an area; press Escape to cancel.</source>
+        <translation>क्षेत्र का चयन करने के लिए मानचित्र पर खींचें; रद्द करने के लिए Escape दबाएं।</translation>
+    </message>
+    <message>
+        <source>Import OSM power infrastructure</source>
+        <translation>OSM पावर इंफ्रास्ट्रक्चर आयात करें</translation>
+    </message>
+    <message>
+        <source>Importing OSM power infrastructure…</source>
+        <translation>OSM पावर इंफ्रास्ट्रक्चर आयात किया जा रहा है…</translation>
+    </message>
+    <message>
+        <source>Island connections and repairs</source>
+        <translation type="vanished">द्वीप कनेक्शन और मरम्मत</translation>
+    </message>
+    <message>
+        <source>No mapped devices have a known nominal voltage.</source>
+        <translation>कोई भी मैप किया गया उपकरण ज्ञात नाममात्र वोल्टेज नहीं रखता है।</translation>
+    </message>
+    <message>
+        <source>No mapped lines have a known nominal voltage.</source>
+        <translation>कोई भी मैप की गई लाइन ज्ञात नाममात्र वोल्टेज नहीं रखती है।</translation>
+    </message>
+    <message>
+        <source>No power infrastructure was found in the visible area.</source>
+        <translation>दृश्य क्षेत्र में कोई पावर इंफ्रास्ट्रक्चर नहीं मिला।</translation>
+    </message>
+    <message>
+        <source>OSM import and repairs</source>
+        <translation type="vanished">OSM आयात और मरम्मत</translation>
+    </message>
+    <message>
+        <source>OSM power import failed: </source>
+        <translation>OSM पावर आयात विफल रहा:</translation>
+    </message>
+    <message>
+        <source>OSM power import log</source>
+        <translation>OSM पावर आयात लॉग</translation>
+    </message>
+    <message>
+        <source>OSM power imported. Equipment is inactive; see the map&apos;s OSM import log for details.</source>
+        <translation>OSM पावर आयात किया गया। उपकरण निष्क्रिय है; विवरण के लिए मानचित्र के OSM आयात लॉग देखें।</translation>
+    </message>
+    <message>
+        <source>Show OSM import log</source>
+        <translation>OSM आयात लॉग दिखाएं</translation>
+    </message>
+    <message>
+        <source>The circuit changed while the OSM import was running.</source>
+        <translation>OSM आयात के दौरान सर्किट बदल गया।</translation>
+    </message>
+    <message>
+        <source>West: {0:.4f}  South: {1:.4f}
+East: {2:.4f}  North: {3:.4f}</source>
+        <translation>West: {0:.4f}  South: {1:.4f}
+East: {2:.4f}  North: {3:.4f}</translation>
+    </message>
 </context>
 <context>
     <name>GridMergeDialogue</name>
@@ -5134,6 +7966,180 @@ IMPORTANT: This will take into account every movement of substation and line loc
     </message>
 </context>
 <context>
+    <name>GridReductionSettingsWidget</name>
+    <message>
+        <location filename="../Settings/grid_reduction_settings_ui.ui" line="100"/>
+        <source>Grid reduction</source>
+        <translation>ग्रिड में कमी</translation>
+    </message>
+    <message>
+        <location filename="../Settings/grid_reduction_settings_ui.ui" line="163"/>
+        <source>Select branch types to reduce</source>
+        <translation>कम करने के लिए शाखा प्रकार चुनें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/grid_reduction_settings_ui.ui" line="173"/>
+        <source>Filter by r+x under threshold</source>
+        <translation>थ्रेशोल्ड के अंतर्गत r+x द्वारा फ़िल्टर करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/grid_reduction_settings_ui.ui" line="183"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Exponent of the threshold to use.&lt;/p&gt;&lt;p&gt;threshold = 1x10^-factor&lt;/p&gt;&lt;p&gt;i.e.&lt;/p&gt;&lt;p&gt;factor=3&lt;/p&gt;&lt;p&gt;threshold = 1e-3&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;उपयोग करने की सीमा का प्रतिपादक.&lt;/p&gt;&lt;p&gt;दहलीज = 1x10^-कारक&lt;/p&gt;&lt;p&gt;i.e.&lt;/p&gt;&lt;p&gt;कारक=3&lt;/p&gt;&lt;p&gt;दहलीज = 1e-3&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/grid_reduction_settings_ui.ui" line="186"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+</context>
+<context>
+    <name>GroupResizeHandle</name>
+    <message>
+        <source>Drag to resize</source>
+        <translation>आकार बदलने के लिए खींचें</translation>
+    </message>
+</context>
+<context>
+    <name>GroupingDistanceDialog</name>
+    <message>
+        <source>Automatically group buses</source>
+        <translation>बसों को स्वचालित रूप से समूहित करें</translation>
+    </message>
+    <message>
+        <source>Neighbour distance (schematic units):</source>
+        <translation>पड़ोसी दूरी (आरेखीय इकाइयाँ):</translation>
+    </message>
+</context>
+<context>
+    <name>H5ExportDialogue</name>
+    <message>
+        <source>Export the active circuit to a VeraGrid HDF5 file (.gch5).</source>
+        <translation>सक्रिय सर्किट को एक VeraGrid HDF5 फ़ाइल (.gch5) में निर्यात करें।</translation>
+    </message>
+    <message>
+        <source>HDF5 Export</source>
+        <translation>HDF5 निर्यात</translation>
+    </message>
+    <message>
+        <source>VeraGrid HDF5 (*.gch5)</source>
+        <translation>VeraGrid HDF5 (*.gch5)</translation>
+    </message>
+</context>
+<context>
+    <name>H5ImportDialogue</name>
+    <message>
+        <source>HDF5 Import</source>
+        <translation>HDF5 आयात</translation>
+    </message>
+    <message>
+        <source>Import a VeraGrid HDF5 file (.gch5, .h5) into VeraGrid. Requires PyTables.</source>
+        <translation>VeraGrid में एक VeraGrid HDF5 फ़ाइल (.gch5, .h5) आयात करें। PyTables की आवश्यकता है।</translation>
+    </message>
+    <message>
+        <source>Select a VeraGrid HDF5 file first.</source>
+        <translation>पहले एक VeraGrid HDF5 फ़ाइल चुनें।</translation>
+    </message>
+    <message>
+        <source>VeraGrid HDF5 (*.gch5 *.GCH5 *.h5 *.H5)</source>
+        <translation>VeraGrid HDF5 (*.gch5 *.GCH5 *.h5 *.H5)</translation>
+    </message>
+</context>
+<context>
+    <name>HarmonicSpectrumEditor</name>
+    <message>
+        <source>Harmonic order</source>
+        <translation>हार्मोनिक क्रम</translation>
+    </message>
+    <message>
+        <source>Harmonic spectrum: </source>
+        <translation>हार्मोनिक स्पेक्ट्रम:</translation>
+    </message>
+    <message>
+        <source>Invalid spectrum</source>
+        <translation>अमान्य स्पेक्ट्रम</translation>
+    </message>
+    <message>
+        <source>Magnitude (pu)</source>
+        <translation>परिमाण (pu)</translation>
+    </message>
+    <message>
+        <source>Spectrum</source>
+        <translation>स्पेक्ट्रम</translation>
+    </message>
+</context>
+<context>
+    <name>HarmonicSpectrumEditorDialog</name>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="14"/>
+        <source>Harmonic spectrum</source>
+        <translation>हार्मोनिक स्पेक्ट्रम</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="21"/>
+        <source>Order</source>
+        <translation>क्रम</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="26"/>
+        <source>Magnitude (pu)</source>
+        <translation>परिमाण (pu)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="31"/>
+        <source>Angle (degrees)</source>
+        <translation>कोण (डिग्री)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="44"/>
+        <source>Add row</source>
+        <translation>पंक्ति जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="58"/>
+        <source>Remove selected rows</source>
+        <translation>चयनित पंक्तियाँ हटाएँ</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/HarmonicSpectrumEditor/harmonic_spectrum_editor_ui.ui" line="85"/>
+        <source>OK</source>
+        <translation>ठीक है</translation>
+    </message>
+</context>
+<context>
+    <name>HarmonicsSettingsWidget</name>
+    <message>
+        <location filename="../Settings/harmonics_settings_ui.ui" line="96"/>
+        <source>Harmonics</source>
+        <translation>हार्मोनिक्स</translation>
+    </message>
+    <message>
+        <location filename="../Settings/harmonics_settings_ui.ui" line="156"/>
+        <source>If selected the harmonic orders will be taken from the harmonic spectra objects assigned to the devices</source>
+        <translation>यदि चुना जाता है तो हार्मोनिक ऑर्डर उपकरणों को सौंपे गए हार्मोनिक स्पेक्ट्रा ऑब्जेक्ट से लिए जाएंगे</translation>
+    </message>
+    <message>
+        <location filename="../Settings/harmonics_settings_ui.ui" line="159"/>
+        <source>Use orders from device spectra</source>
+        <translation>डिवाइस स्पेक्ट्रा से आदेश का उपयोग करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/harmonics_settings_ui.ui" line="187"/>
+        <source>Harmonic orders to simulate</source>
+        <translation>सिमुलेट करने के लिए हार्मोनिक क्रम</translation>
+    </message>
+    <message>
+        <location filename="../Settings/harmonics_settings_ui.ui" line="238"/>
+        <source>Add</source>
+        <translation>जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/harmonics_settings_ui.ui" line="252"/>
+        <source>Remove selected</source>
+        <translation>चयनित को हटाएं</translation>
+    </message>
+</context>
+<context>
     <name>HvdcGraphicItem</name>
     <message>
         <source>Change by a VSC system</source>
@@ -5142,6 +8148,33 @@ IMPORTANT: This will take into account every movement of substation and line loc
     <message>
         <source>Do you want to change the HvdcLine by 2 VSC converters + 1 DC Line?</source>
         <translation>क्या आप HvdcLine को 2 VSC कन्वर्टर्स + 1 DC लाइन से बदलना चाहते हैं?</translation>
+    </message>
+</context>
+<context>
+    <name>IidmImportDialogue</name>
+    <message>
+        <source>IIDM (*.xiidm *.xiidm.bz2 *.iidm *.xml)</source>
+        <translation>IIDM (*.xiidm *.xiidm.bz2 *.iidm *.xml)</translation>
+    </message>
+    <message>
+        <source>IIDM Import</source>
+        <translation>IIDM आयात</translation>
+    </message>
+    <message>
+        <source>Import a PowSyBl grid file (.xiidm, .xiidm.bz2, .iidm, .xml) into VeraGrid.</source>
+        <translation>VeraGrid में एक PowSyBl ग्रिड फ़ाइल (.xiidm, .xiidm.bz2, .iidm, .xml) आयात करें।</translation>
+    </message>
+    <message>
+        <source>Select an IIDM file first.</source>
+        <translation>पहले एक IIDM फ़ाइल चुनें।</translation>
+    </message>
+</context>
+<context>
+    <name>ImportShell</name>
+    <message>
+        <location filename="../FileDialogues/import_shell_ui.ui" line="14"/>
+        <source>Import</source>
+        <translation>आयात</translation>
     </message>
 </context>
 <context>
@@ -5171,216 +8204,269 @@ IMPORTANT: This will take into account every movement of substation and line loc
     </message>
 </context>
 <context>
+    <name>InvestmentsSettingsWidget</name>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="29"/>
+        <source>Method</source>
+        <translation>विधि</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="39"/>
+        <source>Select the investment evaluation method</source>
+        <translation>निवेश मूल्यांकन पद्धति का चयन करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="46"/>
+        <source>In adequecy and simple dispatch indicated the minimum share of total firm capacity of the system to be in desirable, less is penalized</source>
+        <translation>पर्याप्तता और सरल प्रेषण में सिस्टम की कुल फर्म क्षमता का न्यूनतम हिस्सा वांछनीय होने का संकेत मिलता है, कम दंडित किया जाता है</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="49"/>
+        <source> %</source>
+        <translation> %</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="65"/>
+        <source>Minimum form capacity</source>
+        <translation>न्यूनतम फॉर्म क्षमता</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="72"/>
+        <source>Number of maximum evaluations for the optimization methods</source>
+        <translation>अनुकूलन विधियों के लिए अधिकतम मूल्यांकन की संख्या</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="75"/>
+        <source> x number of investments</source>
+        <translation> x निवेश की संख्या</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="154"/>
+        <source>Maximum evaluations</source>
+        <translation>अधिकतम मूल्यांकन</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="161"/>
+        <source>Objective function</source>
+        <translation>वस्तुनिष्ठ कार्य</translation>
+    </message>
+    <message>
+        <location filename="../Settings/investments_settings_ui.ui" line="223"/>
+        <source>Investment evaluation</source>
+        <translation>निवेश मूल्यांकन</translation>
+    </message>
+</context>
+<context>
     <name>IoMain</name>
     <message>
         <source>Add to current diagram</source>
-        <translation>वर्तमान आरेख में जोड़ें</translation>
+        <translation type="vanished">वर्तमान आरेख में जोड़ें</translation>
     </message>
     <message>
         <source>Are you sure that you want to delete the current grid and replace it?</source>
-        <translation>क्या आप वर्तमान ग्रिड को हटाना और उसे बदलना चाहते हैं?</translation>
+        <translation type="vanished">क्या आप वर्तमान ग्रिड को हटाना और उसे बदलना चाहते हैं?</translation>
     </message>
     <message>
         <source>Are you sure that you want to quit the current grid and create a new one?</source>
-        <translation>क्या आप वर्तमान ग्रिड छोड़ना और एक नया बनाना चाहते हैं?</translation>
+        <translation type="vanished">क्या आप वर्तमान ग्रिड छोड़ना और एक नया बनाना चाहते हैं?</translation>
     </message>
     <message>
         <source>Are you sure that you want to quit the current grid and open a new one?
  If the process is cancelled the grid will remain.</source>
-        <translation>क्या आप वर्तमान ग्रिड छोड़ना और एक नया खोलना चाहते हैं?
+        <translation type="vanished">क्या आप वर्तमान ग्रिड छोड़ना और एक नया खोलना चाहते हैं?
  यदि प्रक्रिया रद्द की जाती है तो ग्रिड बना रहेगा।</translation>
     </message>
     <message>
         <source>CIM (*.xml)</source>
-        <translation>CIM (*.xml)</translation>
+        <translation type="vanished">CIM (*.xml)</translation>
     </message>
     <message>
         <source>CSV (*.csv)</source>
-        <translation>CSV (*.csv)</translation>
+        <translation type="vanished">CSV (*.csv)</translation>
     </message>
     <message>
         <source>Catalogue Excel file (*.xlsx)</source>
-        <translation>कैटलॉग एक्सेल फ़ाइल (*.xlsx)</translation>
+        <translation type="vanished">कैटलॉग एक्सेल फ़ाइल (*.xlsx)</translation>
     </message>
     <message>
         <source>Catalogue added!</source>
-        <translation>कैटलॉग जोड़ा गया!</translation>
+        <translation type="vanished">कैटलॉग जोड़ा गया!</translation>
     </message>
     <message>
         <source>Catalogue file (*.xlsx)</source>
-        <translation>कैटलॉग फ़ाइल (*.xlsx)</translation>
+        <translation type="vanished">कैटलॉग फ़ाइल (*.xlsx)</translation>
     </message>
     <message>
         <source>Catalogue loaded!</source>
-        <translation>कैटलॉग लोड हो गया!</translation>
+        <translation type="vanished">कैटलॉग लोड हो गया!</translation>
     </message>
     <message>
         <source>Catalogue saved!</source>
-        <translation>कैटलॉग सहेजा गया!</translation>
+        <translation type="vanished">कैटलॉग सहेजा गया!</translation>
     </message>
     <message>
         <source>Contingencies import</source>
-        <translation>आकस्मिकताओं का आयात</translation>
+        <translation type="vanished">आकस्मिकताओं का आयात</translation>
     </message>
     <message>
         <source>Create new diagram</source>
-        <translation>नया आरेख बनाएं</translation>
+        <translation type="vanished">नया आरेख बनाएं</translation>
     </message>
     <message>
         <source>Current: {circuit_name}</source>
-        <translation>वर्तमान: {circuit_name}</translation>
+        <translation type="vanished">वर्तमान: {circuit_name}</translation>
     </message>
     <message>
         <source>Do you want to open the Rosetta CGMES browser?</source>
-        <translation>क्या आप रोसेटा CGMES ब्राउज़र खोलना चाहते हैं?</translation>
+        <translation type="vanished">क्या आप रोसेटा CGMES ब्राउज़र खोलना चाहते हैं?</translation>
     </message>
     <message>
         <source>Does not seem to be a plugin :/</source>
-        <translation>प्लगइन नहीं लगता :/</translation>
+        <translation type="vanished">प्लगइन नहीं लगता :/</translation>
     </message>
     <message>
         <source>Done!</source>
-        <translation>हो गया!</translation>
+        <translation type="vanished">हो गया!</translation>
     </message>
     <message>
         <source>Driver load from disk</source>
-        <translation>डिस्क से ड्राइवर लोड करें</translation>
+        <translation type="vanished">डिस्क से ड्राइवर लोड करें</translation>
     </message>
     <message>
         <source>Electrical Json V3 (*.ejson3)</source>
-        <translation>इलेक्ट्रिकल Json V3 (*.ejson3)</translation>
+        <translation type="vanished">इलेक्ट्रिकल Json V3 (*.ejson3)</translation>
     </message>
     <message>
         <source>Error while loading the file(s)</source>
-        <translation>फ़ाइल(फ़ाइलें) लोड करते समय त्रुटि</translation>
+        <translation type="vanished">फ़ाइल(फ़ाइलें) लोड करते समय त्रुटि</translation>
     </message>
     <message>
         <source>Excel (*.xlsx)</source>
-        <translation>Excel (*.xlsx)</translation>
+        <translation type="vanished">Excel (*.xlsx)</translation>
     </message>
     <message>
         <source>Excel file (*.xlsx)</source>
-        <translation>एक्सेल फ़ाइल (*.xlsx)</translation>
+        <translation type="vanished">एक्सेल फ़ाइल (*.xlsx)</translation>
     </message>
     <message>
         <source>Export VeraGrid scenario</source>
-        <translation>वेराग्रिड परिदृश्य निर्यात करें</translation>
+        <translation type="vanished">वेराग्रिड परिदृश्य निर्यात करें</translation>
     </message>
     <message>
         <source>Export all</source>
-        <translation>सभी निर्यात करें</translation>
+        <translation type="vanished">सभी निर्यात करें</translation>
     </message>
     <message>
         <source>Export object profiles</source>
-        <translation>ऑब्जेक्ट प्रोफाइल निर्यात करें</translation>
+        <translation type="vanished">ऑब्जेक्ट प्रोफाइल निर्यात करें</translation>
     </message>
     <message>
         <source>Export to CIM</source>
-        <translation>CIM में निर्यात करें</translation>
+        <translation type="vanished">CIM में निर्यात करें</translation>
     </message>
     <message>
         <source>Export to JSON</source>
-        <translation>JSON में निर्यात करें</translation>
+        <translation type="vanished">JSON में निर्यात करें</translation>
     </message>
     <message>
         <source>Export to Microsoft Excel</source>
-        <translation>माइक्रोसॉफ्ट एक्सेल में निर्यात करें</translation>
+        <translation type="vanished">माइक्रोसॉफ्ट एक्सेल में निर्यात करें</translation>
     </message>
     <message>
         <source>Export to Power Grid Models</source>
-        <translation>पावर ग्रिड मॉडल में निर्यात करें</translation>
+        <translation type="vanished">पावर ग्रिड मॉडल में निर्यात करें</translation>
     </message>
     <message>
         <source>Export to Sqlite</source>
-        <translation>Sqlite में निर्यात करें</translation>
+        <translation type="vanished">Sqlite में निर्यात करें</translation>
     </message>
     <message>
         <source>Export to VeraGrid HDF5</source>
-        <translation>वेराग्रिड HDF5 में निर्यात करें</translation>
+        <translation type="vanished">वेराग्रिड HDF5 में निर्यात करें</translation>
     </message>
     <message>
         <source>File opening</source>
-        <translation>फ़ाइल खोलना</translation>
+        <translation type="vanished">फ़ाइल खोलना</translation>
     </message>
     <message>
         <source>Formats (*.json)</source>
-        <translation>फ़ॉर्मेट (*.json)</translation>
+        <translation type="vanished">फ़ॉर्मेट (*.json)</translation>
     </message>
     <message>
         <source>Formats ({files_types})</source>
-        <translation>फ़ॉर्मेट ({files_types})</translation>
+        <translation type="vanished">फ़ॉर्मेट ({files_types})</translation>
     </message>
     <message>
         <source>Grid generated randomly using the RPGM algorithm.</source>
-        <translation>RPGM एल्गोरिथम का उपयोग करके ग्रिड यादृच्छिक रूप से उत्पन्न किया गया।</translation>
+        <translation type="vanished">RPGM एल्गोरिथम का उपयोग करके ग्रिड यादृच्छिक रूप से उत्पन्न किया गया।</translation>
     </message>
     <message>
         <source>Grid merge</source>
-        <translation>ग्रिड विलय</translation>
+        <translation type="vanished">ग्रिड विलय</translation>
     </message>
     <message>
         <source>How do you want to represent the merged grid?</source>
-        <translation>आप विलय किए गए ग्रिड को कैसे दर्शाना चाहते हैं?</translation>
+        <translation type="vanished">आप विलय किए गए ग्रिड को कैसे दर्शाना चाहते हैं?</translation>
     </message>
     <message>
         <source>JSON file (*.json)</source>
-        <translation>JSON फ़ाइल (*.json)</translation>
+        <translation type="vanished">JSON फ़ाइल (*.json)</translation>
     </message>
     <message>
         <source>Load catalogue</source>
-        <translation>कैटलॉग लोड करें</translation>
+        <translation type="vanished">कैटलॉग लोड करें</translation>
     </message>
     <message>
         <source>Load results from disk</source>
-        <translation>डिस्क से परिणाम लोड करें</translation>
+        <translation type="vanished">डिस्क से परिणाम लोड करें</translation>
     </message>
     <message>
         <source>Loaded &apos;{study_name}&apos; results from disk</source>
-        <translation>डिस्क से &apos;{study_name}&apos; परिणाम लोड किए गए</translation>
+        <translation type="vanished">डिस्क से &apos;{study_name}&apos; परिणाम लोड किए गए</translation>
     </message>
     <message>
         <source>Message</source>
-        <translation>संदेश</translation>
+        <translation type="vanished">संदेश</translation>
     </message>
     <message>
         <source>Model v. {model_version}</source>
-        <translation>मॉडल सं. {model_version}</translation>
+        <translation type="vanished">मॉडल सं. {model_version}</translation>
     </message>
     <message>
         <source>No file driver declared :/</source>
-        <translation>कोई फ़ाइल ड्राइवर घोषित नहीं है :/</translation>
+        <translation type="vanished">कोई फ़ाइल ड्राइवर घोषित नहीं है :/</translation>
     </message>
     <message>
         <source>No grid to load :(</source>
-        <translation>लोड करने के लिए कोई ग्रिड नहीं :(</translation>
+        <translation type="vanished">लोड करने के लिए कोई ग्रिड नहीं :(</translation>
     </message>
     <message>
         <source>No schematic diagram was selected...</source>
-        <translation>कोई योजनाबद्ध आरेख (schematic diagram) नहीं चुना गया...</translation>
+        <translation type="vanished">कोई योजनाबद्ध आरेख (schematic diagram) नहीं चुना गया...</translation>
     </message>
     <message>
         <source>Open CGMES file logger</source>
-        <translation>CGMES फ़ाइल लॉगर खोलें</translation>
+        <translation type="vanished">CGMES फ़ाइल लॉगर खोलें</translation>
     </message>
     <message>
         <source>Open catalogue logger</source>
-        <translation>कैटलॉग लॉगर खोलें</translation>
+        <translation type="vanished">कैटलॉग लॉगर खोलें</translation>
     </message>
     <message>
         <source>Open file</source>
-        <translation>फ़ाइल खोलें</translation>
+        <translation type="vanished">फ़ाइल खोलें</translation>
     </message>
     <message>
         <source>Open file logger</source>
-        <translation>फ़ाइल लॉगर खोलें</translation>
+        <translation type="vanished">फ़ाइल लॉगर खोलें</translation>
     </message>
     <message>
         <source>Plugin install</source>
-        <translation>प्लगइन स्थापित करें</translation>
+        <translation type="vanished">प्लगइन स्थापित करें</translation>
     </message>
     <message>
         <source>Power Grid Models (*.pgm)</source>
-        <translation>पावर ग्रिड मॉडल (*.pgm)</translation>
+        <translation type="vanished">पावर ग्रिड मॉडल (*.pgm)</translation>
     </message>
     <message>
         <source>Power Grid Models not installed :/</source>
@@ -5388,93 +8474,93 @@ IMPORTANT: This will take into account every movement of substation and line loc
     </message>
     <message>
         <source>Random grid {bus_count} buses</source>
-        <translation>{bus_count} बसों वाला यादृच्छिक ग्रिड</translation>
+        <translation type="vanished">{bus_count} बसों वाला यादृच्छिक ग्रिड</translation>
     </message>
     <message>
         <source>Results of </source>
-        <translation>के परिणाम</translation>
+        <translation type="vanished">के परिणाम</translation>
     </message>
     <message>
         <source>Results parsing</source>
-        <translation>परिणाम पार्सिंग</translation>
+        <translation type="vanished">परिणाम पार्सिंग</translation>
     </message>
     <message>
         <source>Save catalogue</source>
-        <translation>कैटलॉग सहेजें</translation>
+        <translation type="vanished">कैटलॉग सहेजें</translation>
     </message>
     <message>
         <source>Save file</source>
-        <translation>फ़ाइल सहेजें</translation>
+        <translation type="vanished">फ़ाइल सहेजें</translation>
     </message>
     <message>
         <source>Save file logger</source>
-        <translation>फ़ाइल लॉगर सहेजें</translation>
+        <translation type="vanished">फ़ाइल लॉगर सहेजें</translation>
     </message>
     <message>
         <source>Select a driver inside a session</source>
-        <translation>एक सत्र के अंदर एक ड्राइवर चुनें</translation>
+        <translation type="vanished">एक सत्र के अंदर एक ड्राइवर चुनें</translation>
     </message>
     <message>
         <source>Server file deleted.</source>
-        <translation>सर्वर फ़ाइल हटा दी गई।</translation>
+        <translation type="vanished">सर्वर फ़ाइल हटा दी गई।</translation>
     </message>
     <message>
         <source>Server file saved.</source>
-        <translation>सर्वर फ़ाइल सहेजी गई।</translation>
+        <translation type="vanished">सर्वर फ़ाइल सहेजी गई।</translation>
     </message>
     <message>
         <source>Server model deleted.</source>
-        <translation>सर्वर मॉडल हटा दिया गया।</translation>
+        <translation type="vanished">सर्वर मॉडल हटा दिया गया।</translation>
     </message>
     <message>
         <source>Server save cancelled.</source>
-        <translation>सर्वर सहेजना रद्द कर दिया गया।</translation>
+        <translation type="vanished">सर्वर सहेजना रद्द कर दिया गया।</translation>
     </message>
     <message>
         <source>Sessions</source>
-        <translation>सत्र</translation>
+        <translation type="vanished">सत्र</translation>
     </message>
     <message>
         <source>Show Rosetta</source>
-        <translation>रोसेटा दिखाएं</translation>
+        <translation type="vanished">रोसेटा दिखाएं</translation>
     </message>
     <message>
         <source>Sqlite (*.sqlite)</source>
-        <translation>Sqlite (*.sqlite)</translation>
+        <translation type="vanished">Sqlite (*.sqlite)</translation>
     </message>
     <message>
         <source>The file does not exist :( 
  {file_name}</source>
-        <translation>फ़ाइल मौजूद नहीं है :( 
+        <translation type="vanished">फ़ाइल मौजूद नहीं है :( 
  {file_name}</translation>
     </message>
     <message>
         <source>The file type {file_extension} is not accepted :(</source>
-        <translation>फ़ाइल प्रकार {file_extension} स्वीकार नहीं किया गया :(</translation>
+        <translation type="vanished">फ़ाइल प्रकार {file_extension} स्वीकार नहीं किया गया :(</translation>
     </message>
     <message>
         <source>The file was loaded but the current project was kept because closing a dynamic editor was cancelled.</source>
-        <translation>फ़ाइल लोड की गई लेकिन वर्तमान प्रोजेक्ट रखा गया क्योंकि एक गतिशील संपादक (dynamic editor) बंद करना रद्द कर दिया गया था।</translation>
+        <translation type="vanished">फ़ाइल लोड की गई लेकिन वर्तमान प्रोजेक्ट रखा गया क्योंकि एक गतिशील संपादक (dynamic editor) बंद करना रद्द कर दिया गया था।</translation>
     </message>
     <message>
         <source>The grid is quite big, no diagram is automatically created</source>
-        <translation>ग्रिड काफी बड़ा है, कोई आरेख स्वचालित रूप से नहीं बनाया गया।</translation>
+        <translation type="vanished">ग्रिड काफी बड़ा है, कोई आरेख स्वचालित रूप से नहीं बनाया गया।</translation>
     </message>
     <message>
         <source>There are no profiles!</source>
-        <translation>कोई प्रोफ़ाइल नहीं है!</translation>
+        <translation type="vanished">कोई प्रोफ़ाइल नहीं है!</translation>
     </message>
     <message>
         <source>There are no results available :/</source>
-        <translation>कोई परिणाम उपलब्ध नहीं है :/</translation>
+        <translation type="vanished">कोई परिणाम उपलब्ध नहीं है :/</translation>
     </message>
     <message>
         <source>There is a file being processed now.</source>
-        <translation>एक फ़ाइल संसाधित की जा रही है।</translation>
+        <translation type="vanished">एक फ़ाइल संसाधित की जा रही है।</translation>
     </message>
     <message>
         <source>There is a file being processed..</source>
-        <translation>एक फ़ाइल संसाधित की जा रही है..</translation>
+        <translation type="vanished">एक फ़ाइल संसाधित की जा रही है..</translation>
     </message>
     <message>
         <source>There is a saving procedure running.
@@ -5484,55 +8570,228 @@ Cancel and retry?</source>
     </message>
     <message>
         <source>There is already a plugin: {plugin_name} {plugin_version}. The new plugin is {new_version}. Install?</source>
-        <translation>पहले से ही एक प्लगइन है: {plugin_name} {plugin_version}। नया प्लगइन {new_version} है। स्थापित करें?</translation>
+        <translation type="vanished">पहले से ही एक प्लगइन है: {plugin_name} {plugin_version}। नया प्लगइन {new_version} है। स्थापित करें?</translation>
     </message>
     <message>
         <source>There is no manifest :(</source>
-        <translation>कोई मैनिफेस्ट नहीं है :(</translation>
+        <translation type="vanished">कोई मैनिफेस्ट नहीं है :(</translation>
     </message>
     <message>
         <source>VeraGrid (*.veragrid)</source>
-        <translation>VeraGrid (*.veragrid)</translation>
+        <translation type="vanished">VeraGrid (*.veragrid)</translation>
     </message>
     <message>
         <source>VeraGrid HDF5 (*.gch5)</source>
-        <translation>VeraGrid HDF5 (*.gch5)</translation>
+        <translation type="vanished">VeraGrid HDF5 (*.gch5)</translation>
     </message>
     <message>
         <source>VeraGrid zip (*.veragrid)</source>
-        <translation>VeraGrid zip (*.veragrid)</translation>
+        <translation type="vanished">VeraGrid zip (*.veragrid)</translation>
     </message>
     <message>
         <source>Zip file (*.zip)</source>
-        <translation>ज़िप फ़ाइल (*.zip)</translation>
+        <translation type="vanished">ज़िप फ़ाइल (*.zip)</translation>
     </message>
     <message>
         <source>idtag. {idtag}</source>
-        <translation>आईडीटैग. {idtag}</translation>
+        <translation type="vanished">आईडीटैग. {idtag}</translation>
     </message>
     <message>
         <source>profiles of </source>
-        <translation>के प्रोफ़ाइल</translation>
+        <translation type="vanished">के प्रोफ़ाइल</translation>
     </message>
     <message>
         <source>{name} {version} installed!</source>
-        <translation>{name} {version} स्थापित!</translation>
+        <translation type="vanished">{name} {version} स्थापित!</translation>
     </message>
     <message>
         <source>{name} {version} requires VeraGrid {veragrid_version}</source>
-        <translation>{name} {version} के लिए VeraGrid {veragrid_version} आवश्यक है</translation>
+        <translation type="vanished">{name} {version} के लिए VeraGrid {veragrid_version} आवश्यक है</translation>
     </message>
     <message>
         <source>Some operations are still stopping. Try again after they finish.</source>
-        <translation>कुछ ऑपरेशन अभी भी रुक रहे हैं। कृपया समाप्त होने के बाद पुनः प्रयास करें।</translation>
+        <translation type="vanished">कुछ ऑपरेशन अभी भी रुक रहे हैं। कृपया समाप्त होने के बाद पुनः प्रयास करें।</translation>
     </message>
     <message>
         <source>The current save is still finishing. Please retry when it is done.</source>
-        <translation>वर्तमान सेव अभी भी समाप्त हो रहा है। कृपया जब यह पूरा हो जाए तो पुनः प्रयास करें।</translation>
+        <translation type="vanished">वर्तमान सेव अभी भी समाप्त हो रहा है। कृपया जब यह पूरा हो जाए तो पुनः प्रयास करें।</translation>
     </message>
     <message>
         <source>Power Grid Model unavailable: {reason}</source>
-        <translation>पावर ग्रिड मॉडल अनुपलब्ध: {reason}</translation>
+        <translation type="vanished">पावर ग्रिड मॉडल अनुपलब्ध: {reason}</translation>
+    </message>
+    <message>
+        <source>A file is already being opened. Wait until it finishes.</source>
+        <translation type="vanished">एक फ़ाइल पहले से ही खोली जा रही है। समाप्त होने तक प्रतीक्षा करें।</translation>
+    </message>
+    <message>
+        <source>A results export is already running.</source>
+        <translation type="vanished">एक परिणाम निर्यात पहले से ही चल रहा है।</translation>
+    </message>
+    <message>
+        <source>The file was loaded but the current project was kept.</source>
+        <translation type="vanished">फ़ाइल लोड की गई लेकिन वर्तमान प्रोजेक्ट रखा गया।</translation>
+    </message>
+    <message>
+        <source>Wait until file operations finish before replacing the project.</source>
+        <translation type="vanished">प्रोजेक्ट को बदलने से पहले फ़ाइल संचालन समाप्त होने तक प्रतीक्षा करें।</translation>
+    </message>
+    <message>
+        <source>Wait until the AI operation finishes before replacing the project.</source>
+        <translation type="vanished">प्रोजेक्ट को बदलने से पहले एआई ऑपरेशन समाप्त होने तक प्रतीक्षा करें।</translation>
+    </message>
+</context>
+<context>
+    <name>IpfcDeviceEditor</name>
+    <message>
+        <source>IPFC editor</source>
+        <translation>IPFC संपादक</translation>
+    </message>
+</context>
+<context>
+    <name>IpfcEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="8"/>
+        <source>IPFC Control</source>
+        <translation>IPFC नियंत्रण</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="12"/>
+        <source>IPFC Parameters &amp; Limits</source>
+        <translation>IPFC पैरामीटर और सीमाएँ</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="14"/>
+        <source>Converter role</source>
+        <translation>कन्वर्टर की भूमिका</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="15"/>
+        <source>Master converter</source>
+        <translation>मास्टर कन्वर्टर</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="16"/>
+        <source>Pfset (MW)</source>
+        <translation>Pfset (MW)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="18"/>
+        <source>Qfset (MVAr)</source>
+        <translation>Qfset (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="20"/>
+        <source>Vcr_max (p.u.)</source>
+        <translation>Vcr_max (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="22"/>
+        <source>R (p.u.)</source>
+        <translation>R (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="24"/>
+        <source>X (p.u.)</source>
+        <translation>X (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/IpfcEditor/ipfc_editor_gui.ui" line="33"/>
+        <source>Apply</source>
+        <translation>लागू करें</translation>
+    </message>
+</context>
+<context>
+    <name>IslandRepairDialog</name>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="26"/>
+        <source>Connect geographic islands</source>
+        <translation>भौगोलिक द्वीपों को जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="50"/>
+        <source>Repair snapshot data, merge nearby fragments, and optionally remove unmerged small garbage islands while keeping compact independent systems.</source>
+        <translation>स्नैपशॉट डेटा की मरम्मत करें, आस-पास के टुकड़ों को मर्ज करें, और कॉम्पैक्ट स्वतंत्र सिस्टम को बनाए रखते हुए वैकल्पिक रूप से अनमर्ज छोटे कचरा द्वीपों को हटा दें।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="60"/>
+        <source>Maximum connection distance:</source>
+        <translation>अधिकतम कनेक्शन दूरी:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="70"/>
+        <source> km</source>
+        <translation> किमी</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="89"/>
+        <source>Line / cable template:</source>
+        <translation>लाइन / केबल टेम्पलेट:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="99"/>
+        <source>Only candidates compatible with the selected catalogue template can use it.</source>
+        <translation>केवल वे उम्मीदवार जो चयनित कैटलॉग टेम्पलेट के साथ संगत हैं, उनका उपयोग कर सकते हैं।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="106"/>
+        <source>After merging nearby fragments, delete remaining tiny disconnected fragments while keeping compact independent power systems and the largest grid.</source>
+        <translation>आस-पास के टुकड़ों को मर्ज करने के बाद, कॉम्पैक्ट स्वतंत्र बिजली प्रणालियों और सबसे बड़े ग्रिड को बनाए रखते हुए शेष छोटे डिस्कनेक्टेड टुकड़ों को हटा दें।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="109"/>
+        <source>Remove remaining small islands (OSM garbage)</source>
+        <translation>शेष छोटे द्वीपों को हटाएँ (OSM कचरा)</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="119"/>
+        <source>Minimum buses to keep an island:</source>
+        <translation>एक द्वीप को बनाए रखने के लिए न्यूनतम बसें:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="129"/>
+        <source>Disconnected components with fewer buses than this threshold are removed when pruning is enabled.</source>
+        <translation>जब प्रूनिंग सक्षम होता है तो इस सीमा से कम बसों वाले डिस्कनेक्टेड घटकों को हटा दिया जाता है।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="145"/>
+        <source>Prevent separate power systems with at least the minimum bus count from being merged with each other.</source>
+        <translation>कम से कम न्यूनतम बस गणना वाले अलग-अलग पावर सिस्टम को एक साथ मर्ज होने से रोकें।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="148"/>
+        <source>Keep compact power systems independent</source>
+        <translation>संक्षिप्त पावर सिस्टम को स्वतंत्र रखें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="158"/>
+        <source>Useful for OSM imports, whose equipment is initially inactive.</source>
+        <translation>OSM आयात के लिए उपयोगी, जिसका उपकरण शुरू में निष्क्रिय होता है।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="161"/>
+        <source>Include inactive lines and substations</source>
+        <translation>निष्क्रिय लाइनों और सबस्टेशनों को शामिल करें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="171"/>
+        <source>Clear this to keep separate AC synchronous islands distinct across HVDC and VSC links.</source>
+        <translation>HVDC और VSC लिंक पर अलग AC सिंक्रोनस द्वीपों को अलग रखने के लिए इसे साफ़ करें।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="174"/>
+        <source>Treat controllable links as connected</source>
+        <translation>नियंत्रणीय लिंक को जुड़ा हुआ मानें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="184"/>
+        <source>New lines and transformers remain inactive until reviewed.</source>
+        <translation>नई लाइनें और ट्रांसफार्मर तब तक निष्क्रिय रहते हैं जब तक समीक्षा नहीं की जाती।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/island_repair_dialog.ui" line="207"/>
+        <source>Accept</source>
+        <translation>स्वीकार करें</translation>
     </message>
 </context>
 <context>
@@ -5580,6 +8839,63 @@ Cancel and retry?</source>
     <message>
         <source>The {window_name} window must stay inside the configured sweep band.</source>
         <translation type="vanished">{window_name} विंडो कॉन्फ़िगर किए गए स्वीप बैंड के अंदर रहनी चाहिए।</translation>
+    </message>
+</context>
+<context>
+    <name>JsonExportDialogue</name>
+    <message>
+        <source>Electrical Json V3 (*.ejson3)</source>
+        <translation>इलेक्ट्रिकल Json V3 (*.ejson3)</translation>
+    </message>
+    <message>
+        <source>Export the active circuit to an Electrical Json V3 file (.ejson3).</source>
+        <translation>सक्रिय सर्किट को एक Electrical Json V3 फ़ाइल (.ejson3) में निर्यात करें।</translation>
+    </message>
+    <message>
+        <source>JSON Export</source>
+        <translation>JSON निर्यात</translation>
+    </message>
+</context>
+<context>
+    <name>JsonImportDialogue</name>
+    <message>
+        <source>Electrical Json (*.ejson3 *.json)</source>
+        <translation>Electrical Json (*.ejson3 *.json)</translation>
+    </message>
+    <message>
+        <source>Import an Electrical JSON v3 (.ejson3) or legacy JSON (.json) file.</source>
+        <translation>एक Electrical JSON v3 (.ejson3) या लेगेसी JSON (.json) फ़ाइल आयात करें।</translation>
+    </message>
+    <message>
+        <source>JSON Import</source>
+        <translation>JSON आयात</translation>
+    </message>
+    <message>
+        <source>Select a JSON file first.</source>
+        <translation>पहले एक JSON फ़ाइल चुनें।</translation>
+    </message>
+</context>
+<context>
+    <name>LayoutSettingsWindow</name>
+    <message>
+        <location filename="../Diagrams/LayoutSettings/layout_settings.ui" line="1"/>
+        <source>Automatic layout</source>
+        <translation>स्वचालित लेआउट</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/LayoutSettings/layout_settings.ui" line="1"/>
+        <source>Layout algorithm</source>
+        <translation>लेआउट एल्गोरिथम</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/LayoutSettings/layout_settings.ui" line="1"/>
+        <source>Apply</source>
+        <translation>लागू करें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/LayoutSettings/layout_settings.ui" line="1"/>
+        <source>Close</source>
+        <translation>बंद करें</translation>
     </message>
 </context>
 <context>
@@ -5763,6 +9079,26 @@ Please correct the data and try again.</source>
         <source>Unable to convert to VSC. One of the buses must be DC and the other AC.</source>
         <translation>VSC में परिवर्तित नहीं किया जा सकता। बसबार में से एक DC और दूसरा AC होना चाहिए।</translation>
     </message>
+    <message>
+        <source>Are you sure that you want to convert this line into a TCSC device?</source>
+        <translation>क्या आप निश्चित हैं कि आप इस लाइन को TCSC डिवाइस में बदलना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to convert this line into an IPFC device?</source>
+        <translation>क्या आप निश्चित हैं कि आप इस लाइन को IPFC डिवाइस में बदलना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to convert this line into an SSSC device?</source>
+        <translation>क्या आप निश्चित हैं कि आप इस लाइन को SSSC डिवाइस में बदलना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Convert this line to an LCC? The LCC will use default bridge parameters; line impedance is not transferred.</source>
+        <translation>क्या आप इस लाइन को LCC में बदलना चाहते हैं? LCC डिफ़ॉल्ट ब्रिज पैरामीटर का उपयोग करेगा; लाइन प्रतिबाधा स्थानांतरित नहीं की जाती है।</translation>
+    </message>
+    <message>
+        <source>Unable to convert to LCC. One bus must be DC and the other AC.</source>
+        <translation>LCC में परिवर्तित नहीं किया जा सकता। एक बस DC और दूसरी AC होनी चाहिए।</translation>
+    </message>
 </context>
 <context>
     <name>LineGraphicTemplateItem</name>
@@ -5773,6 +9109,107 @@ Please correct the data and try again.</source>
     <message>
         <source>Update time series active status</source>
         <translation>समय श्रृंखला सक्रिय स्थिति अपडेट करें</translation>
+    </message>
+    <message>
+        <source>
+Inactive</source>
+        <translation>निष्क्रिय</translation>
+    </message>
+    <message>
+        <source>Add fuse</source>
+        <translation>फ्यूज जोड़ें</translation>
+    </message>
+    <message>
+        <source>Add overcurrent relay</source>
+        <translation>ओवरकरंट रिले जोड़ें</translation>
+    </message>
+    <message>
+        <source>Add recloser</source>
+        <translation>रीक्लोजर जोड़ें</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>हटाएँ</translation>
+    </message>
+    <message>
+        <source>Delete protection device</source>
+        <translation>सुरक्षा उपकरण हटाएं</translation>
+    </message>
+    <message>
+        <source>Delete {name}?</source>
+        <translation>{name} हटाएं?</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>उपकरण</translation>
+    </message>
+    <message>
+        <source>Device: {name}
+Monitors: {branch} ({terminal})
+Controlled switch: {breaker}{inactive}</source>
+        <translation>उपकरण: {name}
+निगरानी करता है: {branch} ({terminal})
+नियंत्रित स्विच: {breaker}{inactive}</translation>
+    </message>
+    <message>
+        <source>Edit fuse</source>
+        <translation>फ्यूज संपादित करें</translation>
+    </message>
+    <message>
+        <source>Edit overcurrent relay</source>
+        <translation>ओवरकरंट रिले संपादित करें</translation>
+    </message>
+    <message>
+        <source>Edit recloser</source>
+        <translation>रीक्लोजर संपादित करें</translation>
+    </message>
+    <message>
+        <source>Element in use</source>
+        <translation>उपयोग में तत्व</translation>
+    </message>
+    <message>
+        <source>Fuse</source>
+        <translation>फ्यूज</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>असाइन नहीं किया गया</translation>
+    </message>
+    <message>
+        <source>Recloser</source>
+        <translation>रीक्लोजर</translation>
+    </message>
+    <message>
+        <source>Relay</source>
+        <translation>रिले</translation>
+    </message>
+    <message>
+        <source>Select fuse</source>
+        <translation>फ्यूज चुनें</translation>
+    </message>
+    <message>
+        <source>Select protection device</source>
+        <translation>सुरक्षा उपकरण चुनें</translation>
+    </message>
+    <message>
+        <source>Select recloser</source>
+        <translation>रीक्लोजर चुनें</translation>
+    </message>
+    <message>
+        <source>Select relay</source>
+        <translation>रिले चुनें</translation>
+    </message>
+    <message>
+        <source>The element is still referenced by: {names}</source>
+        <translation>तत्व अभी भी निम्न द्वारा संदर्भित है: {names}</translation>
+    </message>
+    <message>
+        <source>from</source>
+        <translation>से</translation>
+    </message>
+    <message>
+        <source>to</source>
+        <translation>तक</translation>
     </message>
 </context>
 <context>
@@ -5837,6 +9274,64 @@ Please correct the data and try again.</source>
     <message>
         <source>Locations</source>
         <translation>स्थान</translation>
+    </message>
+</context>
+<context>
+    <name>LinearSettingsWidget</name>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="97"/>
+        <source>Linear / PTDF</source>
+        <translation>रैखिक / PTDF</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="173"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Theoretically PTDF and LODF values should be in the range (-1, 1)&lt;br/&gt;However, this is not true in general for any grid due to the existence of antennas.&lt;br/&gt;With this option the values are truncated to the range (-1, 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;सैद्धांतिक रूप से PTDF और LODF मान (-1, 1) की सीमा में होने चाहिए&lt;br/&gt;हालाँकि, एंटेना के अस्तित्व के कारण यह किसी भी ग्रिड के लिए सामान्य रूप से सत्य नहीं है।&lt;br/&gt;इस विकल्प के साथ मानों को सीमा (-1, 1) तक छोटा कर दिया जाता है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="176"/>
+        <source>Correct nonsense values</source>
+        <translation>बकवास मूल्यों को ठीक करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="186"/>
+        <source>Threshold under which sensitivities are ignored when the PTDF is converted to sparse</source>
+        <translation>वह सीमा जिसके अंतर्गत PTDF को विरल में परिवर्तित करने पर संवेदनशीलता को नजरअंदाज कर दिया जाता है</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="229"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;With this option, the PTDF is computed such that the slack effects are distributed&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;इस विकल्प के साथ, PTDF की गणना इस प्रकार की जाती है कि सुस्त प्रभाव वितरित किए जाते हैं&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="232"/>
+        <source>Distributed slack</source>
+        <translation>स्लैक वितरित किया गया</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="242"/>
+        <source>Threshold under which sensitivities are ignored when the LODF is converted to sparse</source>
+        <translation>वह सीमा जिसके अंतर्गत LODF को विरल में परिवर्तित करने पर संवेदनशीलता को नजरअंदाज कर दिया जाता है</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="261"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, the PTDF will be computed using the Jacobian matricex instead of the Susceptance matrices, hence taking into account the initial voltage&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;यदि चेक किया गया है, तो PTDF की गणना ससेप्टेंस मैट्रिक्स के बजाय जैकोबियन मैट्रिक्स का उपयोग करके की जाएगी, जिससे प्रारंभिक वोल्टेज को ध्यान में रखा जाएगा।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="264"/>
+        <source>Use Jacobian based PTDF</source>
+        <translation>जैकोबियन आधारित PTDF का उपयोग करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="274"/>
+        <source>PTDF threshold</source>
+        <translation>PTDF दहलीज</translation>
+    </message>
+    <message>
+        <location filename="../Settings/linear_settings_ui.ui" line="281"/>
+        <source>LODF threshold</source>
+        <translation>LODF दहलीज</translation>
     </message>
 </context>
 <context>
@@ -7690,6 +11185,58 @@ EMT टेम्पलेट बनाए गए: {emt}</translation>
         <source>Substation</source>
         <translation>सबस्टेशन</translation>
     </message>
+    <message>
+        <source>Battery</source>
+        <translation>बैटरी</translation>
+    </message>
+    <message>
+        <source>Branches</source>
+        <translation>शाखाएँ</translation>
+    </message>
+    <message>
+        <source>DC line</source>
+        <translation>डीसी लाइन</translation>
+    </message>
+    <message>
+        <source>Drag &amp; drop {name} onto a substation</source>
+        <translation>एक सबस्टेशन पर {name} को ड्रैग और ड्रॉप करें</translation>
+    </message>
+    <message>
+        <source>Drag &amp; drop {name} onto a substation, then click a second substation</source>
+        <translation>एक सबस्टेशन पर {name} को ड्रैग और ड्रॉप करें, फिर एक दूसरा सबस्टेशन क्लिक करें</translation>
+    </message>
+    <message>
+        <source>External grid</source>
+        <translation>बाहरी ग्रिड</translation>
+    </message>
+    <message>
+        <source>Generator</source>
+        <translation>जेनरेटर</translation>
+    </message>
+    <message>
+        <source>HVDC line</source>
+        <translation>HVDC लाइन</translation>
+    </message>
+    <message>
+        <source>Injections</source>
+        <translation>इंजेक्शन</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>रेखा</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>भार</translation>
+    </message>
+    <message>
+        <source>Nodes</source>
+        <translation>नोड्स</translation>
+    </message>
+    <message>
+        <source>Static generator</source>
+        <translation>स्टैटिक जनरेटर</translation>
+    </message>
 </context>
 <context>
     <name>MapLineContainer</name>
@@ -7719,6 +11266,118 @@ EMT टेम्पलेट बनाए गए: {emt}</translation>
     <message>
         <source>Update time series active status</source>
         <translation>समय श्रृंखला सक्रिय स्थिति अपडेट करें</translation>
+    </message>
+</context>
+<context>
+    <name>MapSettingsWindow</name>
+    <message>
+        <location filename="../Diagrams/MapSettings/map_settings.ui" line="5"/>
+        <source>Map settings</source>
+        <translation>मानचित्र सेटिंग</translation>
+    </message>
+    <message>
+        <source>Palette</source>
+        <translation type="vanished">पैलेट</translation>
+    </message>
+    <message>
+        <source>Map tile provider</source>
+        <translation type="vanished">मानचित्र टाइल प्रदाता</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapSettings/map_settings.ui" line="7"/>
+        <source>Redraw</source>
+        <translation>पुनः बनाएं</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation type="vanished">पूर्व निर्धारित</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapSettings/map_settings.ui" line="8"/>
+        <source>Node size</source>
+        <translation>नोड का आकार</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapSettings/map_settings.ui" line="10"/>
+        <source>Branch size</source>
+        <translation>शाखा का आकार</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/MapSettings/map_settings.ui" line="13"/>
+        <source>Width based on flow</source>
+        <translation>प्रवाह के आधार पर चौड़ाई</translation>
+    </message>
+    <message>
+        <source>Automatically scale grid elements</source>
+        <translation type="vanished">ग्रिड तत्वों को स्वचालित रूप से स्केल करें</translation>
+    </message>
+    <message>
+        <source>Borders</source>
+        <translation>सीमाएं</translation>
+    </message>
+    <message>
+        <source>Buildings</source>
+        <translation>इमारतें</translation>
+    </message>
+    <message>
+        <source>Labels</source>
+        <translation>लेबल</translation>
+    </message>
+    <message>
+        <source>Land cover</source>
+        <translation>भूमि आवरण</translation>
+    </message>
+    <message>
+        <source>Layer selection is unavailable for raster maps.</source>
+        <translation>रैस्टर मानचित्रों के लिए परत चयन अनुपलब्ध है।</translation>
+    </message>
+    <message>
+        <source>Map layers</source>
+        <translation>मानचित्र परतें</translation>
+    </message>
+    <message>
+        <source>Maritime routes and borders</source>
+        <translation>समुद्री मार्ग और सीमाएं</translation>
+    </message>
+    <message>
+        <source>Roads</source>
+        <translation>सड़कें</translation>
+    </message>
+    <message>
+        <source>This layer is not drawn in the selected map style.</source>
+        <translation>यह परत चयनित मानचित्र शैली में नहीं खींची गई है।</translation>
+    </message>
+    <message>
+        <source>Water</source>
+        <translation>पानी</translation>
+    </message>
+    <message>
+        <source>Oil and gas infrastructure</source>
+        <translation>तेल और गैस इंफ्रास्ट्रक्चर</translation>
+    </message>
+    <message>
+        <source>Other pipelines</source>
+        <translation>अन्य पाइपलाइनें</translation>
+    </message>
+    <message>
+        <source>Power lines and towers</source>
+        <translation>पावर लाइनें और टावर</translation>
+    </message>
+    <message>
+        <source>Railways</source>
+        <translation>रेलवे</translation>
+    </message>
+    <message>
+        <source>Substations and power plants</source>
+        <translation>सबस्टेशन और पावर प्लांट</translation>
+    </message>
+    <message>
+        <source>Telecommunications infrastructure</source>
+        <translation>दूरसंचार इंफ्रास्ट्रक्चर</translation>
+    </message>
+    <message>
+        <source>Water infrastructure</source>
+        <translation>जल बुनियादी ढाँचा</translation>
     </message>
 </context>
 <context>
@@ -7772,6 +11431,25 @@ EMT टेम्पलेट बनाए गए: {emt}</translation>
     <message>
         <source>MATPOWER export</source>
         <translation>MATPOWER निर्यात</translation>
+    </message>
+</context>
+<context>
+    <name>MatpowerImportDialogue</name>
+    <message>
+        <source>Import a MATPOWER case file (.m) into VeraGrid.</source>
+        <translation>VeraGrid में एक MATPOWER केस फ़ाइल (.m) आयात करें।</translation>
+    </message>
+    <message>
+        <source>MATPOWER (*.m *.M *.matpower *.MATPOWER)</source>
+        <translation>MATPOWER (*.m *.M *.matpower *.MATPOWER)</translation>
+    </message>
+    <message>
+        <source>MATPOWER Import</source>
+        <translation>MATPOWER आयात</translation>
+    </message>
+    <message>
+        <source>Select a MATPOWER file first.</source>
+        <translation>पहले एक MATPOWER फ़ाइल चुनें।</translation>
     </message>
 </context>
 <context>
@@ -7838,6 +11516,29 @@ Cancel it and close the window?</source>
     </message>
 </context>
 <context>
+    <name>NativeDllImportDialogue</name>
+    <message>
+        <source>IEEE / CIGRE DLL Import</source>
+        <translation>IEEE / CIGRE DLL आयात</translation>
+    </message>
+    <message>
+        <source>Import manufacturer dynamic models for Windows (.dll) or Linux (.so).</source>
+        <translation>Windows (.dll) या Linux (.so) के लिए निर्माता गतिशील मॉडल आयात करें।</translation>
+    </message>
+    <message>
+        <source>Native libraries (*.dll *.DLL *.so *.SO)</source>
+        <translation>नेटिव लाइब्रेरी (*.dll *.DLL *.so *.SO)</translation>
+    </message>
+    <message>
+        <source>Select a native library first.</source>
+        <translation>पहले एक नेटिव लाइब्रेरी चुनें।</translation>
+    </message>
+    <message>
+        <source>Select manufacturer library</source>
+        <translation>निर्माता लाइब्रेरी चुनें</translation>
+    </message>
+</context>
+<context>
     <name>NewConnectedDeviceDialogue</name>
     <message>
         <source>Name</source>
@@ -7883,6 +11584,232 @@ Cancel it and close the window?</source>
     </message>
 </context>
 <context>
+    <name>NodalCapacitySettingsWidget</name>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="6"/>
+        <source>Nodal capacity hosting options</source>
+        <translation>नोडल क्षमता होस्टिंग विकल्प</translation>
+    </message>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="25"/>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="43"/>
+        <source>If the sense is positive, the algorithm will assess the maximum generation capacity in the selected nodes. If it is negative it will asses the maximum loading capacity in the selected nodes.</source>
+        <translation>यदि भाव सकारात्मक है, तो एल्गोरिदम चयनित नोड्स में अधिकतम उत्पादन क्षमता का आकलन करेगा। यदि यह नकारात्मक है तो यह चयनित नोड्स में अधिकतम लोडिंग क्षमता का आकलन करेगा।</translation>
+    </message>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="31"/>
+        <source>Sense</source>
+        <translation>भावना</translation>
+    </message>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="64"/>
+        <source>Method</source>
+        <translation>विधि</translation>
+    </message>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="76"/>
+        <source>Optimization method to use</source>
+        <translation>उपयोग हेतु अनुकूलन विधि</translation>
+    </message>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="244"/>
+        <source>Select the solver in the OPF tab and the areas in the areas tab</source>
+        <translation>OPF टैब में सॉल्वर और क्षेत्र टैब में क्षेत्रों का चयन करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/nodal_capacity_settings_ui.ui" line="247"/>
+        <source>Nodal hosting capacity</source>
+        <translation>नोडल होस्टिंग क्षमता</translation>
+    </message>
+</context>
+<context>
+    <name>NodeGroupingSettingsWidget</name>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="29"/>
+        <source>Minimum size of the group</source>
+        <translation>समूह का न्यूनतम आकार</translation>
+    </message>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="35"/>
+        <source> elements</source>
+        <translation> तत्व</translation>
+    </message>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="51"/>
+        <source>Máximum standard deviation to determine the groups</source>
+        <translation>समूहों को निर्धारित करने के लिए अधिकतम मानक विचलन</translation>
+    </message>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="54"/>
+        <source> σ</source>
+        <translation> σ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="70"/>
+        <source>Nodal distances</source>
+        <translation>नोडल दूरियाँ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="126"/>
+        <source>Node grouping</source>
+        <translation>नोड समूहन</translation>
+    </message>
+    <message>
+        <location filename="../Settings/node_grouping_settings_ui.ui" line="237"/>
+        <source>Min. group size</source>
+        <translation>न्यूनतम. समूह का आकार</translation>
+    </message>
+</context>
+<context>
+    <name>NtcLinearSettingsWidget</name>
+    <message>
+        <location filename="../Settings/ntc_linear_settings_ui.ui" line="97"/>
+        <source>Linear NTC</source>
+        <translation>रैखिक NTC</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_linear_settings_ui.ui" line="179"/>
+        <source>Transfer sensitivity threshold</source>
+        <translation>स्थानांतरण संवेदनशीलता सीमा</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_linear_settings_ui.ui" line="191"/>
+        <source>n-1 sensibility consideration</source>
+        <translation>n-1 संवेदनशीलता पर विचार</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_linear_settings_ui.ui" line="219"/>
+        <source>Threshold used to discard insensitive branches</source>
+        <translation>असंवेदनशील शाखाओं को हटाने के लिए दहलीज का उपयोग किया जाता है</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_linear_settings_ui.ui" line="243"/>
+        <source>Use existing power flow values for the contingency initialization in the net transfer capacity and contingency simulations</source>
+        <translation>शुद्ध स्थानांतरण क्षमता और आकस्मिक सिमुलेशन में आकस्मिकता आरंभीकरण के लिए मौजूदा बिजली प्रवाह मूल्यों का उपयोग करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_linear_settings_ui.ui" line="246"/>
+        <source>Use power flow values for initialization</source>
+        <translation>आरंभीकरण के लिए शक्ति प्रवाह मानों का उपयोग करें</translation>
+    </message>
+</context>
+<context>
+    <name>NtcOptimizationSettingsWidget</name>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="130"/>
+        <source>NTC Optimization</source>
+        <translation>NTC ऑप्टिमाइज़ेशन</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="242"/>
+        <source>Loading threshold to report</source>
+        <translation>रिपोर्ट करने के लिए सीमा लोड हो रही है</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="254"/>
+        <source>Transfer method</source>
+        <translation>स्थानांतरण विधि</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="266"/>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="269"/>
+        <source>Transmission reliability margin (TRM)</source>
+        <translation>ट्रांसमिशन विश्वसनीयता मार्जिन (TRM)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="281"/>
+        <source>Include HVDC/VSC converter flows in the exchange sensitivity (α) calculation (union with AC-only α). Unchecked uses converters as fixed setpoints (validated default).</source>
+        <translation>विनिमय संवेदनशीलता (α) गणना में HVDC/VSC कन्वर्टर प्रवाह शामिल करें (AC-केवल α के साथ संघ)। अनचेक करने पर कन्वर्टर्स को निश्चित सेटपॉइंट के रूप में उपयोग किया जाता है (सत्यापित डिफ़ॉल्ट)।</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="284"/>
+        <source>Include HVDC/VSC in exchange sensitivity (α)</source>
+        <translation>विनिमय संवेदनशीलता (α) में HVDC/VSC शामिल करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="299"/>
+        <source>Minimum exchange contribution (Alpha)</source>
+        <translation>न्यूनतम विनिमय योगदान (अल्फा)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="302"/>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="378"/>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="414"/>
+        <source>%</source>
+        <translation>%</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="320"/>
+        <source> MW</source>
+        <translation> MW</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="348"/>
+        <source>Branch monitoring selection criteria</source>
+        <translation>शाखा निगरानी चयन मानदंड</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="360"/>
+        <source>If activated, the generation limits are not considered</source>
+        <translation>सक्रिय होने पर, उत्पादन सीमा पर विचार नहीं किया जाता है</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="363"/>
+        <source>Skip generation limits</source>
+        <translation>पीढ़ी सीमा छोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="396"/>
+        <source>If checked, the NTC optimization will use the system declared contingencies</source>
+        <translation>यदि जाँच की जाती है, तो NTC अनुकूलन सिस्टम द्वारा घोषित आकस्मिकताओं का उपयोग करेगा</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="399"/>
+        <source>Consider contingencies</source>
+        <translation>आकस्मिकताओं पर विचार करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="432"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A branch is monitored solely based on its contribution to the inter-area excahge sensitivity. Therefore a branch is selected if it&apos;s alpha value is greater than the set alpha %&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;किसी शाखा की निगरानी केवल अंतर-क्षेत्रीय विनिमय संवेदनशीलता में उसके योगदान के आधार पर की जाती है। इसलिए एक शाखा का चयन किया जाता है यदि इसका अल्फा मान निर्धारित अल्फा% से अधिक है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="435"/>
+        <source>Branch exchange sensitivity (α)</source>
+        <translation>शाखा विनिमय संवेदनशीलता (α)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="450"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This criteria springs from the ACER (Agency for the Cooperation for Energy Regulators).&lt;/p&gt;&lt;p&gt;It determines that a branch is only relevant to be considered in a NTC calculation if the flow due to the exchange is over a percentage (70%) &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;A branch is monitored only if:&lt;/p&gt;&lt;p&gt;(branch_rate * 70%) / branch_alpha &amp;lt;= total exchange rating&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;यह मानदंड ACER (ऊर्जा नियामकों के लिए सहयोग एजेंसी) से आता है।&lt;/p&gt;&lt;p&gt;यह निर्धारित करता है कि एक शाखा केवल NTC गणना में विचार करने के लिए प्रासंगिक है यदि विनिमय के कारण प्रवाह एक प्रतिशत (70%) से अधिक है &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;किसी शाखा की निगरानी तभी की जाती है जब:&lt;/p&gt;&lt;p&gt;(शाखा_दर * 70%) / शाखा_अल्फा &amp;lt;= कुल विनिमय रेटिंग&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="453"/>
+        <source>Branch rating contribution (ACER)</source>
+        <translation>शाखा रेटिंग योगदान (ACER)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="465"/>
+        <source>More strict NTC Formulation: No slacks of any type and specific monitoring criteria</source>
+        <translation>अधिक सख्त NTC फॉर्मूलेशन: किसी भी प्रकार की कोई कमी नहीं और विशिष्ट निगरानी मानदंड</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="468"/>
+        <source>Strict formulation</source>
+        <translation>सख्त सूत्रीकरण</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="483"/>
+        <source>Allow corrective post-contingency re-dispatch of VSC/HVDC converters in N-1. Unchecked enforces preventive N-1 security (validated default).</source>
+        <translation>N-1 में VSC/HVDC कन्वर्टर्स के उपचारात्मक पोस्ट-आकस्मिकता पुन:डिस्पैच की अनुमति दें। अनचेक करने पर निवारक N-1 सुरक्षा लागू होती है (सत्यापित डिफ़ॉल्ट)।</translation>
+    </message>
+    <message>
+        <location filename="../Settings/ntc_optimization_settings_ui.ui" line="486"/>
+        <source>Corrective contingencies (post-contingency HVDC/VSC redispatch)</source>
+        <translation>उपचारात्मक आकस्मिकताएं (पोस्ट-आकस्मिकता HVDC/VSC पुन:डिस्पैच)</translation>
+    </message>
+</context>
+<context>
     <name>ObjectColumnFilterDialog</name>
     <message>
         <source>Apply</source>
@@ -7915,6 +11842,551 @@ Cancel it and close the window?</source>
     <message>
         <source>Sort Z to A</source>
         <translation>Z से A तक क्रमबद्ध करें</translation>
+    </message>
+</context>
+<context>
+    <name>OpenDssImportDialogue</name>
+    <message>
+        <source>Import an OpenDSS master file into VeraGrid. Requires OpenDSSDirect.py.</source>
+        <translation>VeraGrid में एक OpenDSS मास्टर फ़ाइल आयात करें। OpenDSSDirect.py की आवश्यकता है।</translation>
+    </message>
+    <message>
+        <source>OpenDSS (*.dss)</source>
+        <translation>OpenDSS (*.dss)</translation>
+    </message>
+    <message>
+        <source>OpenDSS Import</source>
+        <translation>OpenDSS आयात</translation>
+    </message>
+    <message>
+        <source>Select an OpenDSS master file first.</source>
+        <translation>पहले एक OpenDSS मास्टर फ़ाइल चुनें।</translation>
+    </message>
+</context>
+<context>
+    <name>OperatorView</name>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="14"/>
+        <source>Operator View</source>
+        <translation>ऑपरेटर दृश्य</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="75"/>
+        <source>Search devices</source>
+        <translation>उपकरण खोजें</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="108"/>
+        <source>Operator diagrams</source>
+        <translation>ऑपरेटर आरेख</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="150"/>
+        <source>Selection information</source>
+        <translation>चयन जानकारी</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="170"/>
+        <source>toolBar</source>
+        <translation>उपकरण पट्टी</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="189"/>
+        <source>Power Flow</source>
+        <translation>शक्ति प्रवाह</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="192"/>
+        <source>Run a power flow analysis</source>
+        <translation>पावर फ्लो विश्लेषण चलाएँ</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="201"/>
+        <source>Short Circuit</source>
+        <translation>शॉर्ट सर्किट</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="204"/>
+        <source>Run a short circuit study over the snapshot data</source>
+        <translation>स्नैपशॉट डेटा पर शॉर्ट सर्किट अध्ययन चलाएँ</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="213"/>
+        <source>Dynamic RMS Simulation</source>
+        <translation>गतिशील RMS सिमुलेशन</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="216"/>
+        <source>Run a dynamic RMS simulation</source>
+        <translation>डायनेमिक RMS सिमुलेशन चलाएँ</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="225"/>
+        <source>Optimal Power Flow</source>
+        <translation>इष्टतम विद्युत प्रवाह</translation>
+    </message>
+    <message>
+        <location filename="../OperatorsView/operator_view.ui" line="228"/>
+        <source>Run an optimal power flow analysis</source>
+        <translation>इष्टतम पावर फ्लो विश्लेषण चलाएँ</translation>
+    </message>
+    <message>
+        <source>Angle</source>
+        <translation>कोण</translation>
+    </message>
+    <message>
+        <source>Available simulation results to show on the operator diagram</source>
+        <translation>ऑपरेटर आरेख पर दिखाने के लिए उपलब्ध सिमुलेशन परिणाम</translation>
+    </message>
+    <message>
+        <source>Element</source>
+        <translation>तत्व</translation>
+    </message>
+    <message>
+        <source>Loading</source>
+        <translation>लोडिंग</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>नाम</translation>
+    </message>
+    <message>
+        <source>No results</source>
+        <translation>कोई परिणाम नहीं</translation>
+    </message>
+    <message>
+        <source>Operator diagram: {0}</source>
+        <translation>ऑपरेटर आरेख: {0}</translation>
+    </message>
+    <message>
+        <source>P</source>
+        <translation>P</translation>
+    </message>
+    <message>
+        <source>Q</source>
+        <translation>Q</translation>
+    </message>
+    <message>
+        <source>Voltage</source>
+        <translation>वोल्टेज</translation>
+    </message>
+</context>
+<context>
+    <name>OpfGeneralSettingsWidget</name>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="97"/>
+        <source>OPF General</source>
+        <translation>OPF सामान्य</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="181"/>
+        <source>Verbosity level</source>
+        <translation>वाचालता स्तर</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="194"/>
+        <source>Skip generation limits</source>
+        <translation>पीढ़ी सीमा छोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="207"/>
+        <source>Verbose</source>
+        <translation>वाचाल</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="227"/>
+        <source>Choose the optimal power flow method</source>
+        <translation>इष्टतम विद्युत प्रवाह विधि चुनें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="240"/>
+        <source>Method</source>
+        <translation>विधि</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="253"/>
+        <source>Add a results report in the logs</source>
+        <translation>लॉग में परिणाम रिपोर्ट जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_general_settings_ui.ui" line="256"/>
+        <source>Add report</source>
+        <translation>रिपोर्ट जोड़ें</translation>
+    </message>
+</context>
+<context>
+    <name>OpfLinearSettingsWidget</name>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="117"/>
+        <source>OPF Linear</source>
+        <translation>OPF रैखिक</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="231"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the zonal grouping.&lt;br/&gt;When All (Copper plate) is selected, the branch restrictions are ignored&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;जोनल ग्रुपिंग चुनें.&lt;br/&gt;जब ऑल (कॉपर प्लेट) का चयन किया जाता है, तो शाखा प्रतिबंधों को नजरअंदाज कर दिया जाता है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="244"/>
+        <source>Time grouping</source>
+        <translation>समय समूहन</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="291"/>
+        <source>Consider per-area generation spinning reserve</source>
+        <translation>प्रति-क्षेत्र पीढ़ी कताई रिजर्व पर विचार करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="294"/>
+        <source>Spinning reserve</source>
+        <translation>कताई आरक्षित</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="307"/>
+        <source>Consider generation minimum up/down time</source>
+        <translation>जेनरेशन के न्यूनतम up/down समय पर विचार करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="310"/>
+        <source>Consider min up/down time</source>
+        <translation>न्यूनतम up/down समय पर विचार करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="323"/>
+        <source>Consider the contingencies when dispatching</source>
+        <translation>प्रेषण करते समय आकस्मिकताओं पर विचार करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="326"/>
+        <source>Compute contingencies</source>
+        <translation>आकस्मिकताओं की गणना करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="339"/>
+        <source>LODF matrix tolerance choosing contingencies</source>
+        <translation>LODF मैट्रिक्स सहिष्णुता आकस्मिकताओं का चयन</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="361"/>
+        <source>Consider generation ramps</source>
+        <translation>जनरेशन रैंप पर विचार करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="364"/>
+        <source>Consider ramps</source>
+        <translation>रैंप पर विचार करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="377"/>
+        <source>Contingency tolerance</source>
+        <translation>आकस्मिकता सहनशीलता</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="393"/>
+        <source>MIP framework</source>
+        <translation>MIP ढांचा</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="406"/>
+        <source>When checked, co-optimize AncillaryService reserve products in Linear OPF</source>
+        <translation>चेक करने पर, लीनियर OPF में सहायक सेवा आरक्षित उत्पादों का सह-इष्टतमीकरण करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="409"/>
+        <source>Consider ancillary services</source>
+        <translation>सहायक सेवाओं पर विचार करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="422"/>
+        <source>Zone grouping</source>
+        <translation>ज़ोन समूहन</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="435"/>
+        <source>Fix infeasible problems and rey with the relaxed problem. Applies to OPF and NTC</source>
+        <translation>असाध्य समस्याओं को ठीक करें और आरामदेह समस्या से निपटें। OPF और NTC पर लागू होता है</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="438"/>
+        <source>Fix infeasibilities and retry</source>
+        <translation>अव्यवहार्यताओं को ठीक करें और पुनः प्रयास करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="451"/>
+        <source>Choose the external mixed integer framework</source>
+        <translation>बाहरी मिश्रित पूर्णांक ढाँचा चुनें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="464"/>
+        <source>Dispatch mode</source>
+        <translation>प्रेषण मोड</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="477"/>
+        <source>Instead of using the generation, loads cost for dispatching, use the GLSK (Generation, Load Shift Keys)</source>
+        <translation>प्रेषण के लिए जेनरेशन, लोड लागत का उपयोग करने के बजाय, GLSK (जेनरेशन, लोड शिफ्ट कुंजी) का उपयोग करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="480"/>
+        <source>Use GSLK as costs</source>
+        <translation>लागत के रूप में GSLK का उपयोग करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="493"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the time grouping to possibly shorten the solution time.&lt;/p&gt;&lt;p&gt;This splits the time series by week, month, etc. and the subproblems are solved sequentially.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;समाधान समय को संभवतः कम करने के लिए समय समूहन चुनें।&lt;/p&gt;&lt;p&gt;यह समय श्रृंखला को सप्ताह, महीने आदि के अनुसार विभाजित करता है और उप-समस्याएँ क्रमिक रूप से हल हो जाती हैं।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="506"/>
+        <source>When checked, the branch losses will be aproximated by a factor r * rate / (V^2)</source>
+        <translation>जब जांच की जाती है, तो शाखा हानि एक कारक r * दर / (V^2) द्वारा अनुमानित की जाएगी</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="509"/>
+        <source>Approximate losses</source>
+        <translation>अनुमानित हानि</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="522"/>
+        <source>Choose the external mixed integer programming solver</source>
+        <translation>बाहरी मिश्रित पूर्णांक प्रोग्रामिंग सॉल्वर चुनें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="535"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select how the generation dispatch should behave&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;चयन करें कि जनरेशन डिस्पैच को कैसे व्यवहार करना चाहिए&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="548"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The program will save the MIP formulation and be displayed in the text tab of the results&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;प्रोग्राम MIP फॉर्मूलेशन को सहेजेगा और परिणामों के टेक्स्ट टैब में प्रदर्शित किया जाएगा&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="551"/>
+        <source>Report MIP formulation</source>
+        <translation>MIP फॉर्मूलेशन की रिपोर्ट करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="564"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked, the generation costs will use the quadratic coefficients cost, which will trigger a more complex formulation to approximate the quadratic thermal generation curve. Otherwise a linear model is used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;चयनित होने पर, उत्पादन लागतें द्विघात गुणांक लागत का उपयोग करेंगी, जिससे द्विघात तापीय उत्पादन वक्र का सन्निकटन करने के लिए अधिक जटिल फॉर्मुलेशन सक्रिय होगा। अन्यथा एक रैखिक मॉडल उपयोग किया जाएगा।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="567"/>
+        <source>Use quadratic costs</source>
+        <translation>द्विघात लागतों का उपयोग करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="580"/>
+        <source>When checked, enforce branch phase angle difference limits (angle_min &lt;= theta_i - theta_j + phi_k &lt;= angle_max)</source>
+        <translation>चेक करने पर, शाखा चरण कोण अंतर सीमाओं को लागू करें (angle_min &lt;= theta_i - theta_j + phi_k &lt;= angle_max)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_linear_settings_ui.ui" line="583"/>
+        <source>Consider branch angle limits</source>
+        <translation>शाखा कोण सीमाओं पर विचार करें</translation>
+    </message>
+    <message>
+        <source>Include fixed transformer tap magnitudes in linear OPF power flows. This does not optimize tap positions.</source>
+        <translation type="vanished">लीनियर OPF पावर फ्लो में निश्चित ट्रांसफार्मर टैप परिमाण शामिल करें। यह टैप स्थानों का इष्टतमीकरण नहीं करता है।</translation>
+    </message>
+    <message>
+        <source>Consider tap magnitude</source>
+        <translation type="vanished">टैप परिमाण पर विचार करें</translation>
+    </message>
+</context>
+<context>
+    <name>OpfNonlinearSettingsWidget</name>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="97"/>
+        <source>OPF Nonlinear</source>
+        <translation>OPF गैर-रैखिक</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="194"/>
+        <source>Interior point solver maximum number of iterations</source>
+        <translation>आंतरिक बिंदु सॉल्वर पुनरावृत्तियों की अधिकतम संख्या</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="197"/>
+        <source>Iterations</source>
+        <translation>पुनरावृत्तियाँ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="210"/>
+        <source>Initialize the interior point OPF with the power flow solution</source>
+        <translation>विद्युत प्रवाह समाधान के साथ आंतरिक बिंदु OPF को प्रारंभ करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="213"/>
+        <source>Initialize with power flow</source>
+        <translation>शक्ति प्रवाह के साथ आरंभ करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="236"/>
+        <source>Number of iterations of the method</source>
+        <translation>विधि के पुनरावृत्तियों की संख्या</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="265"/>
+        <source>Interior point solver tolerance</source>
+        <translation>आंतरिक बिंदु सॉल्वर सहिष्णुता</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="268"/>
+        <source>Tolerance</source>
+        <translation>सहनशीलता</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="281"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;विधि की त्रुटि सहनशीलता&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="284"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="306"/>
+        <source>Interior point solver method</source>
+        <translation>आंतरिक बिंदु सॉल्वर विधि</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="309"/>
+        <source>IPS method</source>
+        <translation>IPS विधि</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="322"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Factor that multiplies each increment solution. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;कारक जो प्रत्येक वृद्धि समाधान को गुणा करता है। &lt;/p&gt;&lt;p&gt;व्यवहार में इसका उपयोग परेशानी वाले समाधानों को धीमा करने के लिए किया जाता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="344"/>
+        <source>Interior point trust radius</source>
+        <translation>आंतरिक बिंदु विश्वास त्रिज्या</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="347"/>
+        <source>Trust radius</source>
+        <translation>विश्वास का दायरा</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="360"/>
+        <source>General switch for reactive power limits control in the nonlinear optimal power flow</source>
+        <translation>नॉनलाइनियर इष्टतम पावर प्रवाह में प्रतिक्रियाशील पावर सीमा नियंत्रण के लिए सामान्य स्विच</translation>
+    </message>
+    <message>
+        <location filename="../Settings/opf_nonlinear_settings_ui.ui" line="363"/>
+        <source>Control Q limits</source>
+        <translation>क्यू सीमा को नियंत्रित करें</translation>
+    </message>
+</context>
+<context>
+    <name>PandapowerImportDialogue</name>
+    <message>
+        <source>Import a pandapower network file (.json, .p, .sqlite, .xlsx) into VeraGrid.</source>
+        <translation>VeraGrid में एक pandapower नेटवर्क फ़ाइल (.json, .p, .sqlite, .xlsx) आयात करें।</translation>
+    </message>
+    <message>
+        <source>Pandapower (*.json *.p *.sqlite *.xlsx)</source>
+        <translation>Pandapower (*.json *.p *.sqlite *.xlsx)</translation>
+    </message>
+    <message>
+        <source>Pandapower Import</source>
+        <translation>Pandapower आयात</translation>
+    </message>
+    <message>
+        <source>Select a pandapower file first.</source>
+        <translation>पहले एक pandapower फ़ाइल चुनें।</translation>
+    </message>
+</context>
+<context>
+    <name>PgmExportDialogue</name>
+    <message>
+        <source>Export the active circuit to a Power Grid Model file (.pgm).</source>
+        <translation>सक्रिय सर्किट को एक पावर ग्रिड मॉडल फ़ाइल (.pgm) में निर्यात करें।</translation>
+    </message>
+    <message>
+        <source>Power Grid Model unavailable: {reason}</source>
+        <translation>पावर ग्रिड मॉडल अनुपलब्ध है: {reason}</translation>
+    </message>
+    <message>
+        <source>Power Grid Models (*.pgm)</source>
+        <translation>पावर ग्रिड मॉडल (*.pgm)</translation>
+    </message>
+    <message>
+        <source>Power Grid Models Export</source>
+        <translation>पावर ग्रिड मॉडल निर्यात</translation>
+    </message>
+</context>
+<context>
+    <name>PgmImportDialogue</name>
+    <message>
+        <source>Import a VeraGrid-exported Power Grid Model file (.pgm). The file does not contain base power, frequency or profile timestamps; enter those values below.</source>
+        <translation>एक VeraGrid-निर्यातित पावर ग्रिड मॉडल फ़ाइल (.pgm) आयात करें। फ़ाइल में आधार शक्ति, आवृत्ति या प्रोफ़ाइल टाइमस्टैम्प शामिल नहीं हैं; वे मान नीचे दर्ज करें।</translation>
+    </message>
+    <message>
+        <source>Power Grid Models (*.pgm *.PGM)</source>
+        <translation>पावर ग्रिड मॉडल (*.pgm *.PGM)</translation>
+    </message>
+    <message>
+        <source>Power Grid Models Import</source>
+        <translation>पावर ग्रिड मॉडल आयात</translation>
+    </message>
+    <message>
+        <source>Select a Power Grid Model file first.</source>
+        <translation>पहले एक पावर ग्रिड मॉडल फ़ाइल चुनें।</translation>
+    </message>
+</context>
+<context>
+    <name>PictureSettingsWindow</name>
+    <message>
+        <location filename="../Diagrams/PictureSettings/picture_settings.ui" line="1"/>
+        <source>Take picture</source>
+        <translation>चित्र लें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PictureSettings/picture_settings.ui" line="1"/>
+        <source>Export resolution</source>
+        <translation>निर्यात समाधान</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PictureSettings/picture_settings.ui" line="1"/>
+        <source>Colour results</source>
+        <translation>परिणाम रंगें</translation>
+    </message>
+</context>
+<context>
+    <name>PlexosImportDialogue</name>
+    <message>
+        <source>PLEXOS Import</source>
+        <translation>PLEXOS आयात</translation>
+    </message>
+    <message>
+        <source>PLEXOS project (*.xml *.zip *.xlsx)</source>
+        <translation>PLEXOS प्रोजेक्ट (*.xml *.zip *.xlsx)</translation>
+    </message>
+    <message>
+        <source>Select PLEXOS project</source>
+        <translation>PLEXOS प्रोजेक्ट चुनें</translation>
+    </message>
+    <message>
+        <source>Select PLEXOS results folder</source>
+        <translation>PLEXOS परिणाम फ़ोल्डर चुनें</translation>
+    </message>
+    <message>
+        <source>Select a PLEXOS project. An exported results folder is optional; if provided, it must contain interval generation and node-load CSV files.</source>
+        <translation>एक PLEXOS प्रोजेक्ट चुनें। एक निर्यात किया गया परिणाम फ़ोल्डर वैकल्पिक है; यदि प्रदान किया जाता है, तो इसमें अंतराल उत्पादन और नोड-लोड CSV फ़ाइलें होनी चाहिए।</translation>
+    </message>
+    <message>
+        <source>Select an existing PLEXOS project file.</source>
+        <translation>एक मौजूदा PLEXOS प्रोजेक्ट फ़ाइल चुनें।</translation>
+    </message>
+    <message>
+        <source>The results folder must contain the generation and node-load CSV files.</source>
+        <translation>परिणाम फ़ोल्डर में उत्पादन और नोड-लोड CSV फ़ाइलें होनी चाहिए।</translation>
     </message>
 </context>
 <context>
@@ -8128,6 +12600,394 @@ Cancel it and close the window?</source>
     </message>
 </context>
 <context>
+    <name>PowerFlowSettingsWidget</name>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="76"/>
+        <source>Power flow</source>
+        <translation>शक्ति प्रवाह</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="145"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum numberof iterations to use.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Tipical values: &lt;/p&gt;&lt;p&gt;Newton Raphson: 5&lt;/p&gt;&lt;p&gt;Levenberg-Marquards: 20&lt;/p&gt;&lt;p&gt;Fast decoupled: 10&lt;/p&gt;&lt;p&gt;Others: 20&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;उपयोग करने के लिए पुनरावृत्तियों की अधिकतम संख्या.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;विशिष्ट मूल्य: &lt;/p&gt;&lt;p&gt;न्यूटन रैफसन: 5&lt;/p&gt;&lt;p&gt;लेवेनबर्ग-मार्क्वार्ड्स: 20&lt;/p&gt;&lt;p&gt;तेजी से वियुग्मित: 10&lt;/p&gt;&lt;p&gt;अन्य: 20&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="148"/>
+        <source> iterations</source>
+        <translation> पुनरावृत्तियाँ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="170"/>
+        <source>Find the tolerance that best represents the load values for power flow</source>
+        <translation>वह सहनशीलता ज्ञात करें जो विद्युत प्रवाह के लिए लोड मानों का सबसे अच्छा प्रतिनिधित्व करती है</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="200"/>
+        <source>Max. iterations</source>
+        <translation>अधिकतम. पुनरावृत्तियाँ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="216"/>
+        <source>General switch for generators remote voltage control</source>
+        <translation>जेनरेटर के रिमोट वोल्टेज नियंत्रण के लिए सामान्य स्विच</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="219"/>
+        <source>Control remote voltage</source>
+        <translation>रिमोट वोल्टेज को नियंत्रित करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="226"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If the selected method does not converge, try a list of methods that may help&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;यदि चयनित विधि अभिसरण नहीं करती है, तो उन विधियों की सूची आज़माएँ जो मदद कर सकती हैं&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="229"/>
+        <source>Retry with other methods</source>
+        <translation>अन्य तरीकों से पुनः प्रयास करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="239"/>
+        <source>General switch for branches tap module control</source>
+        <translation>शाखाओं के लिए सामान्य स्विच टैप मॉड्यूल नियंत्रण</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="242"/>
+        <source>Control tap module</source>
+        <translation>नियंत्रण टैप मॉड्यूल</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="249"/>
+        <source>Apply impedance tolerances</source>
+        <translation>प्रतिबाधा सहनशीलता लागू करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="256"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If active, the slack power is distributed among the generators according to their installed power &amp;quot;Snom&amp;quot;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;सक्रिय होने पर, सुस्त शक्ति को जनरेटरों के बीच उनकी स्थापित शक्ति &amp;quot;Snom&amp;quot; के अनुसार वितरित किया जाता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="259"/>
+        <source>Distributed slack</source>
+        <translation>स्लैक वितरित किया गया</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="266"/>
+        <source>If checked, the power flow solution is initialized with a linear (so called DC) power flow first</source>
+        <translation>यदि जाँच की जाती है, तो विद्युत प्रवाह समाधान को पहले एक रैखिक (तथाकथित DC) विद्युत प्रवाह के साथ प्रारंभ किया जाता है</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="269"/>
+        <source>Initialize angles</source>
+        <translation>कोणों को आरंभ करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="276"/>
+        <source>If active, the islands of a single node are ignored.</source>
+        <translation>यदि सक्रिय है, तो एकल नोड के द्वीपों को नजरअंदाज कर दिया जाता है।</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="279"/>
+        <source>Ignore single node islands</source>
+        <translation>एकल नोड द्वीपों पर ध्यान न दें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="289"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If active, the Vm0 and Va0 properties of the bus objects are used to initialize the power flow simulation.&lt;/p&gt;&lt;p&gt;If you need this it is a sign of grid ill conditioning by something else like incorrect impedances of too much loading, specially reactive power that cannot be transported.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;सक्रिय होने पर, बस ऑब्जेक्ट के Vm0 और Va0 गुणों का उपयोग पावर फ्लो सिमुलेशन को आरंभ करने के लिए किया जाता है।&lt;/p&gt;&lt;p&gt;यदि आपको इसकी आवश्यकता है तो यह किसी अन्य चीज़ द्वारा ग्रिड बीमार कंडीशनिंग का संकेत है like बहुत अधिक लोडिंग की गलत बाधाएं, विशेष रूप से प्रतिक्रियाशील शक्ति जिसे परिवहन नहीं किया जा सकता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="292"/>
+        <source>Use voltage guess</source>
+        <translation>वोल्टेज अनुमान का प्रयोग करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="299"/>
+        <source>Add a results report in the logs</source>
+        <translation>लॉग में परिणाम रिपोर्ट जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="302"/>
+        <source>Add report</source>
+        <translation>रिपोर्ट जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="309"/>
+        <source>General switch for reactive power limits control</source>
+        <translation>प्रतिक्रियाशील शक्ति सीमा नियंत्रण के लिए सामान्य स्विच</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="312"/>
+        <source>Control Q limits</source>
+        <translation>क्यू सीमा को नियंत्रित करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="319"/>
+        <source>General switch for branches tap phase control</source>
+        <translation>शाखाओं के लिए सामान्य स्विच टैप चरण नियंत्रण</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="322"/>
+        <source>Control tap phase</source>
+        <translation>नल चरण को नियंत्रित करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="329"/>
+        <source>If checked, the controls are adjusted to their closest tap</source>
+        <translation>यदि जाँच की जाती है, तो नियंत्रणों को उनके निकटतम टैप पर समायोजित किया जाता है</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="332"/>
+        <source>Orthogonalize controls</source>
+        <translation>नियंत्रणों को ओर्थोगोनलाइज़ करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="339"/>
+        <source>Correct the branches resistance using the temperature</source>
+        <translation>तापमान का उपयोग करके शाखाओं के प्रतिरोध को ठीक करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="342"/>
+        <source>Apply temperature correction</source>
+        <translation>तापमान सुधार लागू करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="364"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Factor that multiplies each increment solution. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;कारक जो प्रत्येक वृद्धि समाधान को गुणा करता है। &lt;/p&gt;&lt;p&gt;व्यवहार में इसका उपयोग परेशानी वाले समाधानों को धीमा करने के लिए किया जाता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="367"/>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="416"/>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="469"/>
+        <source> p.u.</source>
+        <translation> p.u.</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="389"/>
+        <source>Level of console information. 0: None, 1: some information, 2: all the information</source>
+        <translation>कंसोल जानकारी का स्तर. 0: कोई नहीं, 1: कुछ जानकारी, 2: सारी जानकारी</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="399"/>
+        <source>Solver</source>
+        <translation>सॉल्वर</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="406"/>
+        <source>Trust radius</source>
+        <translation>विश्वास का दायरा</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="413"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;विधि की त्रुटि सहनशीलता&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="419"/>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="472"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="445"/>
+        <source>Verbosity</source>
+        <translation>वाचालता</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="452"/>
+        <source>Tolerance</source>
+        <translation>सहनशीलता</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="459"/>
+        <source>Controls apply after</source>
+        <translation>नियंत्रण बाद में लागू होते हैं</translation>
+    </message>
+    <message>
+        <location filename="../Settings/power_flow_settings_ui.ui" line="466"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;VeraGrid does not have an &amp;quot;outer loop&amp;quot;&lt;br/&gt;Instead, in iterative numerical methods (Newton-Raphson, Levenberg-Marquardt, Powell Dog Leg) the controls apply after a certain error threshold has been reached.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;VeraGrid में &quot;बाहरी लूप&quot; नहीं है&lt;br/&gt;इसके बजाय, पुनरावृत्त संख्यात्मक तरीकों (न्यूटन-राफसन, लेवेनबर्ग-मार्क्वार्ड, पॉवेल डॉग लेग) में नियंत्रण एक निश्चित त्रुटि सीमा तक पहुंचने के बाद लागू होते हैं।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>PowerImportDialog</name>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="26"/>
+        <source>Import OSM power infrastructure</source>
+        <translation>OSM पावर इंफ्रास्ट्रक्चर आयात करें</translation>
+    </message>
+    <message>
+        <source>Import power infrastructure into the current circuit. The initial area is the visible map.</source>
+        <translation type="vanished">वर्तमान सर्किट में बिजली का बुनियादी ढाँचा आयात करें। प्रारंभिक क्षेत्र दिखाई देने वाला नक्शा है।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="60"/>
+        <source>Selected map area</source>
+        <translation>चयनित नक्शा क्षेत्र</translation>
+    </message>
+    <message>
+        <source>Edit area</source>
+        <translation type="vanished">क्षेत्र संपादित करें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="50"/>
+        <source>Import OSM power infrastructure into the current circuit.</source>
+        <translation>OSM पावर इंफ्रास्ट्रक्चर को वर्तमान सर्किट में आयात करें।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="70"/>
+        <source>Select the import area on the map.</source>
+        <translation>नक्शे पर आयात क्षेत्र चुनें।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="73"/>
+        <source>Select area</source>
+        <translation>क्षेत्र चुनें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="84"/>
+        <source>Vector tile zoom:</source>
+        <translation>वेक्टर टाइल ज़ूम:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="94"/>
+        <source>Higher zoom levels include more detail and may require more tiles.</source>
+        <translation>उच्च ज़ूम स्तर में अधिक विवरण शामिल होता है और इसके लिए अधिक टाइलों की आवश्यकता हो सकती है।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="104"/>
+        <source>Skip intermediate waypoints:</source>
+        <translation>मध्यवर्ती वेपॉइंट छोड़ें:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="114"/>
+        <source> %</source>
+        <translation> %</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="124"/>
+        <source>Connection aggressiveness:</source>
+        <translation>कनेक्शन आक्रामकता:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="134"/>
+        <source>Matching OSM lines: connect fragments sharing an ID. Conservative: also connect to a unique compatible substation. Nearest: connect to the nearest compatible station or line endpoint. Exact mapped connections are always kept.</source>
+        <translation>OSM लाइनों का मिलान: ID साझा करने वाले खंडों को जोड़ें। रूढ़िवादी: एक अद्वितीय संगत सबस्टेशन से भी जोड़ें। निकटतम: निकटतम संगत स्टेशन या लाइन एंडपॉइंट से जोड़ें। सटीक मैप किए गए कनेक्शन हमेशा रखे जाते हैं।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="141"/>
+        <source>Matching OSM lines only</source>
+        <translation>केवल OSM लाइनों का मिलान</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="146"/>
+        <source>Conservative</source>
+        <translation>रूढ़िवादी</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="151"/>
+        <source>Nearest compatible endpoints</source>
+        <translation>निकटतम संगत एंडपॉइंट</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="159"/>
+        <source>Maximum endpoint connection distance:</source>
+        <translation>अधिकतम एंडपॉइंट कनेक्शन दूरी:</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="169"/>
+        <source>Maximum distance for the selected connection policy. Set to zero to disable proximity matching.</source>
+        <translation>चयनित कनेक्शन नीति के लिए अधिकतम दूरी। निकटता मिलान को अक्षम करने के लिए शून्य पर सेट करें।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="172"/>
+        <source> m</source>
+        <translation> एम</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/PowerInfrastructure/power_import_dialog.ui" line="198"/>
+        <source>Accept</source>
+        <translation>स्वीकार करें</translation>
+    </message>
+    <message>
+        <source>Maximum connection distance:</source>
+        <translation type="vanished">अधिकतम कनेक्शन दूरी:</translation>
+    </message>
+    <message>
+        <source> km</source>
+        <translation type="vanished"> किमी</translation>
+    </message>
+    <message>
+        <source>Line or cable template:</source>
+        <translation type="vanished">लाइन या केबल टेम्पलेट:</translation>
+    </message>
+    <message>
+        <source>Only candidates compatible with the selected catalogue template can use it.</source>
+        <translation type="vanished">केवल वे उम्मीदवार जो चयनित कैटलॉग टेम्पलेट के साथ संगत हैं, उनका उपयोग कर सकते हैं।</translation>
+    </message>
+    <message>
+        <source>Include inactive equipment when identifying islands</source>
+        <translation type="vanished">द्वीपों की पहचान करते समय निष्क्रिय उपकरण शामिल करें</translation>
+    </message>
+    <message>
+        <source>Useful for OSM imports, whose equipment is initially inactive.</source>
+        <translation type="vanished">OSM आयात के लिए उपयोगी, जिसका उपकरण शुरू में निष्क्रिय होता है।</translation>
+    </message>
+    <message>
+        <source>Treat HVDC and converter links as connections</source>
+        <translation type="vanished">HVDC और कनवर्टर लिंक को कनेक्शन मानें</translation>
+    </message>
+    <message>
+        <source>Clear this to keep separate AC synchronous islands distinct across HVDC and VSC links.</source>
+        <translation type="vanished">HVDC और VSC लिंक पर अलग AC सिंक्रोनस द्वीपों को अलग रखने के लिए इसे साफ़ करें।</translation>
+    </message>
+    <message>
+        <source>Connect islands and repair data after import</source>
+        <translation type="vanished">आयात के बाद द्वीपों को कनेक्ट करें और डेटा की मरम्मत करें</translation>
+    </message>
+    <message>
+        <source>Repairs apply to the current circuit; inferred equipment is inactive until reviewed.</source>
+        <translation type="vanished">मरम्मत वर्तमान सर्किट पर लागू होती है; अनुमानित उपकरण तब तक निष्क्रिय रहता है जब तक समीक्षा नहीं की जाती।</translation>
+    </message>
+    <message>
+        <source>Connect and repair current circuit</source>
+        <translation type="vanished">वर्तमान सर्किट कनेक्ट करें और मरम्मत करें</translation>
+    </message>
+    <message>
+        <source>New lines and transformers remain inactive until reviewed.</source>
+        <translation type="vanished">नई लाइनें और ट्रांसफार्मर तब तक निष्क्रिय रहते हैं जब तक समीक्षा नहीं की जाती।</translation>
+    </message>
+    <message>
+        <source>Also connect to a unique nearby compatible substation.</source>
+        <translation>एक अद्वितीय निकटवर्ती संगत सबस्टेशन से भी कनेक्ट करें।</translation>
+    </message>
+    <message>
+        <source>Connect nearby fragments only when they share an OSM line ID.</source>
+        <translation>केवल तभी निकटवर्ती खंडों को कनेक्ट करें जब वे एक OSM लाइन ID साझा करते हों।</translation>
+    </message>
+    <message>
+        <source>Connect to the nearest compatible substation or line endpoint, even for different OSM lines.</source>
+        <translation>निकटतम संगत सबस्टेशन या लाइन एंडपॉइंट से कनेक्ट करें, भले ही वे अलग-अलग OSM लाइनें हों।</translation>
+    </message>
+    <message>
+        <source>No template (unparameterised line)</source>
+        <translation type="vanished">कोई टेम्पलेट नहीं (अ-पैरामीटरीकृत लाइन)</translation>
+    </message>
+    <message>
+        <source>Overhead line</source>
+        <translation type="vanished">ओवरहेड लाइन</translation>
+    </message>
+    <message>
+        <source>Sequence line</source>
+        <translation type="vanished">अनुक्रम लाइन</translation>
+    </message>
+    <message>
+        <source>Underground cable</source>
+        <translation type="vanished">भूमिगत केबल</translation>
+    </message>
+</context>
+<context>
     <name>ProceduralGridWindow</name>
     <message>
         <source>Procedural grid expansion</source>
@@ -8156,6 +13016,38 @@ Cancel it and close the window?</source>
     <message>
         <source>Procedural grid preview</source>
         <translation>प्रक्रियात्मक ग्रिड पूर्वावलोकन</translation>
+    </message>
+    <message>
+        <source>CAPEX (M€)</source>
+        <translation>CAPEX (M€)</translation>
+    </message>
+    <message>
+        <source>Dominated</source>
+        <translation>हावी</translation>
+    </message>
+    <message>
+        <source>Generate</source>
+        <translation>उत्पन्न करें</translation>
+    </message>
+    <message>
+        <source>Losses (MW)</source>
+        <translation>नुकसान (MW)</translation>
+    </message>
+    <message>
+        <source>No alternative could be generated.</source>
+        <translation>कोई वैकल्पिक समाधान उत्पन्न नहीं किया जा सका।</translation>
+    </message>
+    <message>
+        <source>Pareto front</source>
+        <translation>पैरेटो फ्रंट</translation>
+    </message>
+    <message>
+        <source>Pareto set</source>
+        <translation>पैरेटो सेट</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>पूर्वावलोकन</translation>
     </message>
 </context>
 <context>
@@ -8209,6 +13101,521 @@ Consider loading a valid source of data.</source>
     <message>
         <source>Profile data cannot be charted</source>
         <translation>प्रोफ़ाइल डेटा को चार्ट नहीं किया जा सकता</translation>
+    </message>
+</context>
+<context>
+    <name>ProfilesExportDialogue</name>
+    <message>
+        <source>Device Profiles Export</source>
+        <translation>डिवाइस प्रोफाइल निर्यात</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>निर्यात</translation>
+    </message>
+    <message>
+        <source>Export all device time-series profiles to an Excel workbook (.xlsx).</source>
+        <translation>सभी डिवाइस टाइम-सीरीज़ प्रोफाइल को एक एक्सेल वर्कबुक (.xlsx) में निर्यात करें।</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionCoordinationDialog</name>
+    <message>
+        <source>Add at least one pair.</source>
+        <translation>कम से कम एक जोड़ी जोड़ें।</translation>
+    </message>
+    <message>
+        <source>Choose different primary and backup relays.</source>
+        <translation>प्राथमिक और बैकअप रिले चुनें।</translation>
+    </message>
+    <message>
+        <source>Select a pair to plot.</source>
+        <translation>प्लॉट करने के लिए एक जोड़ी चुनें।</translation>
+    </message>
+    <message>
+        <source>Select a pair to update.</source>
+        <translation>अपडेट करने के लिए एक जोड़ी चुनें।</translation>
+    </message>
+    <message>
+        <source>Select two active protection devices.</source>
+        <translation>दो सक्रिय सुरक्षा उपकरण चुनें।</translation>
+    </message>
+    <message>
+        <source>This pair is already in the study.</source>
+        <translation>यह जोड़ी पहले से ही अध्ययन में है।</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionCoordinationForm</name>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="14"/>
+        <source>Protection coordination</source>
+        <translation>सुरक्षा समन्वय</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="26"/>
+        <source>Primary</source>
+        <translation>प्राथमिक</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="39"/>
+        <source>Backup</source>
+        <translation>बैकअप</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="52"/>
+        <source>Minimum margin</source>
+        <translation>न्यूनतम मार्जिन</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="62"/>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="80"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Static grading assumes unchanged fault currents. &lt;/p&gt;&lt;p&gt;Fuse pairs at the same terminal are graded by phase; &lt;/p&gt;&lt;p&gt;other pairs use the most conservative clearing and operating times. &lt;/p&gt;&lt;p&gt;Use an operation sequence to study current changes after switching.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;स्थैतिक ग्रेडिंग मानती है कि दोष धाराएँ अपरिवर्तित हैं। &lt;/p&gt;&lt;p&gt;एक ही टर्मिनल पर फ्यूज जोड़े चरण द्वारा ग्रेड किए जाते हैं; &lt;/p&gt;&lt;p&gt;अन्य जोड़े सबसे रूढ़िवादी क्लियरिंग और संचालन समय का उपयोग करते हैं। &lt;/p&gt;&lt;p&gt;स्विचिंग के बाद धारा परिवर्तनों का अध्ययन करने के लिए एक संचालन अनुक्रम का उपयोग करें।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="89"/>
+        <source>Add pair</source>
+        <translation>जोड़ा जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="103"/>
+        <source>Update selected</source>
+        <translation>चयनित अपडेट करें</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="117"/>
+        <source>Remove selected</source>
+        <translation>चयनित को हटाएं</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="154"/>
+        <source>Plot current</source>
+        <translation>धारा प्लॉट करें</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="168"/>
+        <source>Plot voltage</source>
+        <translation>वोल्टेज प्लॉट करें</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="182"/>
+        <source>Plot directional</source>
+        <translation>दिशात्मक प्लॉट करें</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="196"/>
+        <source>Plot distance</source>
+        <translation>दूरी प्लॉट करें</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCoordination/protection_coordination_dialog_gui.ui" line="223"/>
+        <source>Run protection coordination</source>
+        <translation>सुरक्षा समन्वय चलाएँ</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionCurveDialog</name>
+    <message>
+        <source>All fault markers</source>
+        <translation>सभी फॉल्ट मार्कर।</translation>
+    </message>
+    <message>
+        <source>Current referred to {voltage:g} kV (A)</source>
+        <translation>{voltage:g} kV में संदर्भित करंट (A)।</translation>
+    </message>
+    <message>
+        <source>Primary clearing and backup trip</source>
+        <translation>प्राथमिक क्लियरिंग और बैकअप ट्रिप।</translation>
+    </message>
+    <message>
+        <source>Time (s)</source>
+        <translation>समय (सेकंड)।</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionCurveForm</name>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCurve/protection_curve_dialog_gui.ui" line="14"/>
+        <source>Protection time-current curves</source>
+        <translation>सुरक्षा समय-धारा वक्र</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionCurve/protection_curve_dialog_gui.ui" line="18"/>
+        <source>Currents are referred using nominal voltages. Phase, ground, and negative-sequence curves use their own measured current; markers show operating stages for solved faults, using the first recloser shot. Use Plot voltage for voltage elements.</source>
+        <translation>धाराओं को नाममात्र वोल्टेज का उपयोग करके संदर्भित किया जाता है। चरण, ग्राउंड और नकारात्मक-अनुक्रम वक्र अपनी मापी गई धारा का उपयोग करते हैं; मार्कर पहले रीक्लोजर शॉट का उपयोग करके हल किए गए दोषों के लिए संचालन चरण दिखाते हैं। वोल्टेज तत्वों के लिए वोल्टेज प्लॉट का उपयोग करें।</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionDirectionalDialog</name>
+    <message>
+        <source>All fault markers</source>
+        <translation>सभी फॉल्ट मार्कर।</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>बैकअप</translation>
+    </message>
+    <message>
+        <source>Current in phase with voltage (A)</source>
+        <translation>वोल्टेज के साथ चरण में करंट (A)।</translation>
+    </message>
+    <message>
+        <source>High trip line</source>
+        <translation>उच्च ट्रिप लाइन।</translation>
+    </message>
+    <message>
+        <source>Low trip line</source>
+        <translation>निम्न ट्रिप लाइन।</translation>
+    </message>
+    <message>
+        <source>Magnitude boundary</source>
+        <translation>परिमाण सीमा।</translation>
+    </message>
+    <message>
+        <source>P1 blocking disabled</source>
+        <translation>P1 ब्लॉकिंग अक्षम।</translation>
+    </message>
+    <message>
+        <source>P1 blocking enabled</source>
+        <translation>P1 ब्लॉकिंग सक्षम।</translation>
+    </message>
+    <message>
+        <source>Primary</source>
+        <translation>प्राथमिक</translation>
+    </message>
+    <message>
+        <source>Quadrature current (A)</source>
+        <translation>क्वाड्रैचर करंट (A)।</translation>
+    </message>
+    <message>
+        <source>backup</source>
+        <translation>बैकअप।</translation>
+    </message>
+    <message>
+        <source>no trip</source>
+        <translation>कोई ट्रिप नहीं।</translation>
+    </message>
+    <message>
+        <source>primary</source>
+        <translation>प्राथमिक।</translation>
+    </message>
+    <message>
+        <source>trip {time:g} s</source>
+        <translation>{time:g} सेकंड पर ट्रिप।</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionDirectionalForm</name>
+    <message>
+        <location filename="../DeviceEditors/ProtectionDirectional/protection_directional_dialog_gui.ui" line="14"/>
+        <source>Directional overcurrent characteristics</source>
+        <translation>दिशात्मक अतिधारा विशेषताएँ</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionDirectional/protection_directional_dialog_gui.ui" line="18"/>
+        <source>Currents are rotated to each phase-voltage reference. The low line is the pickup boundary; the high line and circle separate timing regions. Pickup is left of a vertical low line or below a tilted low line. Markers show the first recloser shot. Forward positive-sequence power can block operation; a collapsed phase voltage cannot polarize it.</source>
+        <translation>धाराओं को प्रत्येक चरण-वोल्टेज संदर्भ में घुमाया जाता है। निम्न रेखा पिकअप सीमा है; उच्च रेखा और वृत्त समय क्षेत्रों को अलग करते हैं। पिकअप एक ऊर्ध्वाधर निम्न रेखा के बाईं ओर या एक झुकी हुई निम्न रेखा के नीचे होता है। मार्कर पहले रीक्लोजर शॉट दिखाते हैं। फॉरवर्ड पॉजिटिव-सीक्वेंस पावर संचालन को रोक सकती है; एक ढहने वाला चरण वोल्टेज इसे ध्रुवीकृत नहीं कर सकता।</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionDistanceDialog</name>
+    <message>
+        <source>All fault markers</source>
+        <translation>सभी फॉल्ट मार्कर।</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>बैकअप</translation>
+    </message>
+    <message>
+        <source>Ground</source>
+        <translation>ग्राउंड।</translation>
+    </message>
+    <message>
+        <source>Phase</source>
+        <translation>चरण।</translation>
+    </message>
+    <message>
+        <source>Primary</source>
+        <translation>प्राथमिक</translation>
+    </message>
+    <message>
+        <source>Reactance (Ω)</source>
+        <translation>रिएक्टेंस (Ω)।</translation>
+    </message>
+    <message>
+        <source>Resistance (Ω)</source>
+        <translation>प्रतिरोध (Ω)।</translation>
+    </message>
+    <message>
+        <source>Zone {zone} {label} reach</source>
+        <translation>ज़ोन {zone} {label} की पहुँच।</translation>
+    </message>
+    <message>
+        <source>Z{zone}: {time:g} s</source>
+        <translation>Z{zone}: {time:g} सेकंड।</translation>
+    </message>
+    <message>
+        <source>backup</source>
+        <translation>बैकअप।</translation>
+    </message>
+    <message>
+        <source>forward</source>
+        <translation>फॉरवर्ड।</translation>
+    </message>
+    <message>
+        <source>no trip</source>
+        <translation>कोई ट्रिप नहीं।</translation>
+    </message>
+    <message>
+        <source>primary</source>
+        <translation>प्राथमिक।</translation>
+    </message>
+    <message>
+        <source>reverse</source>
+        <translation>रिवर्स।</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionDistanceForm</name>
+    <message>
+        <location filename="../DeviceEditors/ProtectionDistance/protection_distance_dialog_gui.ui" line="14"/>
+        <source>Distance protection characteristics</source>
+        <translation>दूरी सुरक्षा विशेषताएँ</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionDistance/protection_distance_dialog_gui.ui" line="18"/>
+        <source>Ground loops include zero-sequence compensation. Points are shown in primary ohms at each relay terminal; reverse direction reverses the measured current. Markers show trip time before breaker delay. Reversed zones appear on the opposite side of the zone 1 reference.</source>
+        <translation>Ground loops include zero-sequence compensation. Points are shown in primary ohms at each relay terminal; reverse direction reverses the measured current. Markers show trip time before breaker delay. Reversed zones appear on the opposite side of the zone 1 reference.</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionMarkerItem</name>
+    <message>
+        <source>Delete protection device</source>
+        <translation>सुरक्षा उपकरण हटाएं</translation>
+    </message>
+    <message>
+        <source>Edit protection device</source>
+        <translation>सुरक्षा उपकरण संपादित करें।</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionResultsPlot</name>
+    <message>
+        <source> · no saved operating points</source>
+        <translation>· कोई सहेजे गए ऑपरेटिंग पॉइंट नहीं।</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>बैकअप</translation>
+    </message>
+    <message>
+        <source>Current referred to {voltage:g} kV (A)</source>
+        <translation>{voltage:g} kV में संदर्भित करंट (A)।</translation>
+    </message>
+    <message>
+        <source>Device identifiers were not saved; rerun this study</source>
+        <translation>उपकरण पहचानकर्ता सहेजे नहीं गए थे; इस अध्ययन को पुनः चलाएं।</translation>
+    </message>
+    <message>
+        <source>Fault</source>
+        <translation>Fault</translation>
+    </message>
+    <message>
+        <source>Fault inception
+0 s</source>
+        <translation>फॉल्ट इनसेप्शन
+0 सेकंड।</translation>
+    </message>
+    <message>
+        <source>No events recorded for this case</source>
+        <translation>इस केस के लिए कोई इवेंट रिकॉर्ड नहीं किया गया।</translation>
+    </message>
+    <message>
+        <source>No positive current and time values to plot</source>
+        <translation>प्लॉट करने के लिए कोई सकारात्मक करंट और समय मान नहीं।</translation>
+    </message>
+    <message>
+        <source>No unique successful result for this case; rerun the study</source>
+        <translation>इस केस के लिए कोई अद्वितीय सफल परिणाम नहीं; अध्ययन को पुनः चलाएं।</translation>
+    </message>
+    <message>
+        <source>Primary</source>
+        <translation>प्राथमिक</translation>
+    </message>
+    <message>
+        <source>Protection operation sequence</source>
+        <translation>Protection operation sequence</translation>
+    </message>
+    <message>
+        <source>Select a protection case</source>
+        <translation>एक सुरक्षा केस चुनें।</translation>
+    </message>
+    <message>
+        <source>Study curves were not saved and a device is no longer available</source>
+        <translation>अध्ययन वक्र सहेजे नहीं गए थे और कोई उपकरण अब उपलब्ध नहीं है।</translation>
+    </message>
+    <message>
+        <source>Time (s)</source>
+        <translation>समय (सेकंड)।</translation>
+    </message>
+    <message>
+        <source>Time from fault inception (s)</source>
+        <translation>फॉल्ट इनसेप्शन से समय (सेकंड)।</translation>
+    </message>
+    <message>
+        <source>Time-current coordination · {margin} · {source}</source>
+        <translation>समय-करंट समन्वय · {margin} · {source}।</translation>
+    </message>
+    <message>
+        <source>Unknown device</source>
+        <translation>अज्ञात उपकरण।</translation>
+    </message>
+    <message>
+        <source>current device settings; study curves unavailable</source>
+        <translation>वर्तमान उपकरण सेटिंग्स; अध्ययन वक्र अनुपलब्ध।</translation>
+    </message>
+    <message>
+        <source>fault inception</source>
+        <translation>फॉल्ट इनसेप्शन।</translation>
+    </message>
+    <message>
+        <source>margin not determined</source>
+        <translation>मार्जिन निर्धारित नहीं किया गया।</translation>
+    </message>
+    <message>
+        <source>margin {actual:.3g} s; required {required:.3g} s</source>
+        <translation>margin {actual:.3g} s; required {required:.3g} s</translation>
+    </message>
+    <message>
+        <source>saved study curves</source>
+        <translation>सहेरी गई अध्ययन वक्र</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionSequenceDialog</name>
+    <message>
+        <source>All faults in a sequence must use the same calculation method.</source>
+        <translation>किसी भी अनुक्रम में सभी दोषों को एक ही गणना विधि का उपयोग करना चाहिए।</translation>
+    </message>
+    <message>
+        <source>Each controlled switch needs finite impedance.</source>
+        <translation>प्रत्येक नियंत्रित स्विच को सीमित प्रतिबाधा की आवश्यकता है।</translation>
+    </message>
+    <message>
+        <source>Each fuse switch needs nonzero impedance and Reducible disabled.</source>
+        <translation>प्रत्येक फ्यूज स्विच को गैर-शून्य प्रतिबाधा और Reducible अक्षम करने की आवश्यकता है।</translation>
+    </message>
+    <message>
+        <source>Every selected device needs a controlled breaker.</source>
+        <translation>प्रत्येक चयनित उपकरण को एक नियंत्रित ब्रेकर की आवश्यकता है।</translation>
+    </message>
+    <message>
+        <source>Fuse pole operation requires a phase-domain fault study.</source>
+        <translation>फ्यूज पोल ऑपरेशन के लिए चरण-डोमेन दोष अध्ययन की आवश्यकता होती है।</translation>
+    </message>
+    <message>
+        <source>Select a fault.</source>
+        <translation>एक दोष चुनें।</translation>
+    </message>
+    <message>
+        <source>Select at least one protection device.</source>
+        <translation>कम से कम एक सुरक्षा उपकरण चुनें।</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionSequenceForm</name>
+    <message>
+        <location filename="../DeviceEditors/ProtectionSequence/protection_sequence_dialog_gui.ui" line="14"/>
+        <source>Protection operation sequence</source>
+        <translation>Protection operation sequence</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionSequence/protection_sequence_dialog_gui.ui" line="20"/>
+        <source>Fault</source>
+        <translation>Fault</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionSequence/protection_sequence_dialog_gui.ui" line="35"/>
+        <source>Fault disappears at</source>
+        <translation>Fault disappears at</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionSequence/protection_sequence_dialog_gui.ui" line="51"/>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionSequence/protection_sequence_dialog_gui.ui" line="62"/>
+        <source>Select relays, reclosers, or fuses to simulate</source>
+        <translation>Select relays, reclosers, or fuses to simulate</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionSequence/protection_sequence_dialog_gui.ui" line="81"/>
+        <source>Run protection operation sequence</source>
+        <translation>Run protection operation sequence</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionVoltageCurveDialog</name>
+    <message>
+        <source>All fault markers</source>
+        <translation>सभी फॉल्ट मार्कर।</translation>
+    </message>
+    <message>
+        <source>Negative-sequence voltage</source>
+        <translation>ऋणात्मक-अनुक्रम वोल्टेज</translation>
+    </message>
+    <message>
+        <source>Negative-sequence voltage (p.u.)</source>
+        <translation>ऋणात्मक-अनुक्रम वोल्टेज (p.u.)</translation>
+    </message>
+    <message>
+        <source>Negative-sequence voltage: primary clearing and backup trip</source>
+        <translation>ऋणात्मक-अनुक्रम वोल्टेज: प्राथमिक क्लियरिंग और बैकअप ट्रिप</translation>
+    </message>
+    <message>
+        <source>Phase voltage</source>
+        <translation>चरण वोल्टेज</translation>
+    </message>
+    <message>
+        <source>Phase voltage (p.u.)</source>
+        <translation>चरण वोल्टेज (p.u.)</translation>
+    </message>
+    <message>
+        <source>Primary clearing and backup trip</source>
+        <translation>प्राथमिक क्लियरिंग और बैकअप ट्रिप।</translation>
+    </message>
+    <message>
+        <source>Time (s)</source>
+        <translation>समय (सेकंड)।</translation>
+    </message>
+    <message>
+        <source>backup trip</source>
+        <translation>बैकअप ट्रिप</translation>
+    </message>
+    <message>
+        <source>primary clearing</source>
+        <translation>प्राथमिक क्लियरिंग</translation>
+    </message>
+</context>
+<context>
+    <name>ProtectionVoltageCurveForm</name>
+    <message>
+        <location filename="../DeviceEditors/ProtectionVoltageCurve/protection_voltage_curve_dialog_gui.ui" line="14"/>
+        <source>Protection voltage-time curves</source>
+        <translation>Protection voltage-time curves</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/ProtectionVoltageCurve/protection_voltage_curve_dialog_gui.ui" line="18"/>
+        <source>Undervoltage uses the lowest phase voltage; overvoltage uses the highest. The 47 tab uses negative-sequence voltage. Primary curves include breaker time. Each device is shown on its own voltage base.</source>
+        <translation>Undervoltage uses the lowest phase voltage; overvoltage uses the highest. The 47 tab uses negative-sequence voltage. Primary curves include breaker time. Each device is shown on its own voltage base.</translation>
     </message>
 </context>
 <context>
@@ -8274,41 +13681,52 @@ Consider loading a valid source of data.</source>
     <name>PsseImportDialog</name>
     <message>
         <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="14"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="39"/>
         <source>PSS/e Import</source>
         <translation>PSS/e आयात</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="35"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="64"/>
+        <source>Select a RAW or RAWX file...</source>
+        <translation>एक RAW या RAWX फ़ाइल चुनें...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="75"/>
+        <source>Select file...</source>
+        <translation>फ़ाइल चुनें...</translation>
+    </message>
+    <message>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="100"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use &amp;quot;I_J_ckt&amp;quot; insetad of &lt;/p&gt;&lt;p&gt;&amp;quot;I_Iname_VI_J_Jname_VJ_ckt&amp;quot;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&amp;quot;I_Iname_VI_J_Jname_VJ_ckt&amp;quot; के बजाय &amp;quot;I_J_ckt&amp;quot; का उपयोग करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="38"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="103"/>
         <source>Use short branch names</source>
         <translation>संक्षिप्त शाखा नामों का प्रयोग करें</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="45"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="110"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PSS/e taps might not come adjusted &lt;/p&gt;&lt;p&gt;to the specified tap positions, &lt;/p&gt;&lt;p&gt;Do you want to adjust them?&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PSS/e नल समायोजित नहीं हो सकते हैं &lt;/p&gt;&lt;p&gt;निर्दिष्ट नल स्थिति के लिए, &lt;/p&gt;&lt;p&gt;क्या आप उन्हें समायोजित करना चाहते हैं?&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="48"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="113"/>
         <source>Adjust taps to integer positions</source>
         <translation>नल को पूर्णांक स्थिति में समायोजित करें</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="55"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="165"/>
         <source>Import</source>
         <translation>आयात</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="75"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="120"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PSS/e does not handle the difference of nominal &lt;/p&gt;&lt;p&gt;voltage between the bus and the transformer (the vitual tap) &lt;/p&gt;&lt;p&gt;If checked, this will make the transformer nominal voltages &lt;/p&gt;&lt;p&gt;equal to the buses nominal voltage to behave like PSS/e&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PSS/e नाममात्र के अंतर को संभाल नहीं पाता है &lt;/p&gt;&lt;p&gt;बस और ट्रांसफार्मर के बीच वोल्टेज (विज़ुअल टैप) &lt;/p&gt;&lt;p&gt;यदि जाँच की जाए, तो यह ट्रांसफार्मर को नाममात्र वोल्टेज बना देगा &lt;/p&gt;&lt;p&gt;व्यवहार करने के लिए बस नाममात्र वोल्टेज के बराबर like PSS/e&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="78"/>
+        <location filename="../FileDialogues/PsseDialogue/psse_import_gui.ui" line="123"/>
         <source>Flatten virtual taps</source>
         <translation>आभासी नल को समतल करें</translation>
     </message>
@@ -8318,6 +13736,56 @@ Consider loading a valid source of data.</source>
     <message>
         <source>PSS/e import</source>
         <translation>PSS/e आयात</translation>
+    </message>
+    <message>
+        <source>PSS/e files (*.raw *.RAW *.rawx *.RAWX)</source>
+        <translation>PSS/e फ़ाइलें (*.raw *.RAW *.rawx *.RAWX)</translation>
+    </message>
+    <message>
+        <source>Select PSS/e file</source>
+        <translation>PSS/e फ़ाइल चुनें</translation>
+    </message>
+    <message>
+        <source>Select a PSS/e file first.</source>
+        <translation>पहले एक PSS/e फ़ाइल चुनें।</translation>
+    </message>
+</context>
+<context>
+    <name>PwfImportDialogue</name>
+    <message>
+        <source>ANAREDE PWF (*.pwf *.PWF)</source>
+        <translation>ANAREDE PWF (*.pwf *.PWF)</translation>
+    </message>
+    <message>
+        <source>ANAREDE PWF Import</source>
+        <translation>ANAREDE PWF आयात</translation>
+    </message>
+    <message>
+        <source>Import a ANAREDE PWF file into VeraGrid.</source>
+        <translation>VeraGrid में एक ANAREDE PWF फ़ाइल आयात करें।</translation>
+    </message>
+    <message>
+        <source>Select an ANAREDE PWF file first.</source>
+        <translation>पहले एक ANAREDE PWF फ़ाइल चुनें।</translation>
+    </message>
+</context>
+<context>
+    <name>PypsaImportDialogue</name>
+    <message>
+        <source>Import a PyPSA NetCDF or HDF5 network. HDF5 requires PyTables.</source>
+        <translation>एक PyPSA NetCDF या HDF5 नेटवर्क आयात करें। HDF5 के लिए PyTables की आवश्यकता है।</translation>
+    </message>
+    <message>
+        <source>PyPSA Import</source>
+        <translation>PyPSA आयात</translation>
+    </message>
+    <message>
+        <source>PyPSA networks (*.nc *.NC *.hdf5 *.HDF5 *.h5 *.H5 *.hdf *.HDF)</source>
+        <translation>PyPSA नेटवर्क (*.nc *.NC *.hdf5 *.HDF5 *.h5 *.H5 *.hdf *.HDF)</translation>
+    </message>
+    <message>
+        <source>Select a PyPSA NetCDF or HDF5 file.</source>
+        <translation>एक PyPSA NetCDF या HDF5 फ़ाइल चुनें।</translation>
     </message>
 </context>
 <context>
@@ -8361,6 +13829,185 @@ Consider loading a valid source of data.</source>
     </message>
 </context>
 <context>
+    <name>RelayDeviceEditor</name>
+    <message>
+        <source>Choose a curve</source>
+        <translation>एक वक्र चुनें</translation>
+    </message>
+    <message>
+        <source>Choose a curve.</source>
+        <translation>एक वक्र चुनें।</translation>
+    </message>
+    <message>
+        <source>Choose a preset.</source>
+        <translation>एक प्रीसेट चुनें।</translation>
+    </message>
+    <message>
+        <source>Current / pickup</source>
+        <translation>करंट / पिकअप</translation>
+    </message>
+    <message>
+        <source>Current presets cannot be applied to voltage curves.</source>
+        <translation>करंट प्रीसेट को वोल्टेज वक्रों पर लागू नहीं किया जा सकता है।</translation>
+    </message>
+    <message>
+        <source>Delayed curve tables are unavailable.</source>
+        <translation>विलंबित वक्र तालिकाएँ अनुपलब्ध हैं।</translation>
+    </message>
+    <message>
+        <source>Directional inner</source>
+        <translation>दिशात्मक आंतरिक</translation>
+    </message>
+    <message>
+        <source>Enter valid curve points to preview</source>
+        <translation>पूर्वावलोकन के लिए वैध वक्र बिंदु दर्ज करें</translation>
+    </message>
+    <message>
+        <source>Ground</source>
+        <translation>ग्राउंड।</translation>
+    </message>
+    <message>
+        <source>Ground delayed</source>
+        <translation>ग्राउंड विलंबित</translation>
+    </message>
+    <message>
+        <source>Ground fast</source>
+        <translation>ग्राउंड तेज़</translation>
+    </message>
+    <message>
+        <source>Ground reset</source>
+        <translation>ग्राउंड रीसेट</translation>
+    </message>
+    <message>
+        <source>No curve points</source>
+        <translation>कोई वक्र बिंदु नहीं</translation>
+    </message>
+    <message>
+        <source>Operating presets cannot be applied to reset curves.</source>
+        <translation>ऑपरेटिंग प्रीसेट को रीसेट वक्रों पर लागू नहीं किया जा सकता है।</translation>
+    </message>
+    <message>
+        <source>Overvoltage</source>
+        <translation>अतिवोल्टेज</translation>
+    </message>
+    <message>
+        <source>Phase</source>
+        <translation>चरण।</translation>
+    </message>
+    <message>
+        <source>Phase delayed</source>
+        <translation>चरण विलंबित</translation>
+    </message>
+    <message>
+        <source>Phase fast</source>
+        <translation>चरण तेज़</translation>
+    </message>
+    <message>
+        <source>Phase reset</source>
+        <translation>चरण रीसेट</translation>
+    </message>
+    <message>
+        <source>Preview of the selected table, including unapplied edits. Analytical timing modes are not shown.</source>
+        <translation>चयनित तालिका का पूर्वावलोकन, जिसमें लागू नहीं किए गए संपादन शामिल हैं। विश्लेषणात्मक समय मोड नहीं दिखाए गए हैं।</translation>
+    </message>
+    <message>
+        <source>Protection curves</source>
+        <translation>सुरक्षा वक्र</translation>
+    </message>
+    <message>
+        <source>Tabulated characteristic</source>
+        <translation>सारणीबद्ध विशेषता</translation>
+    </message>
+    <message>
+        <source>Time (s)</source>
+        <translation>समय (सेकंड)।</translation>
+    </message>
+    <message>
+        <source>Undervoltage</source>
+        <translation>अल्पवोल्टेज</translation>
+    </message>
+    <message>
+        <source>Voltage (p.u.)</source>
+        <translation>वोल्टेज (p.u.)</translation>
+    </message>
+</context>
+<context>
+    <name>RelayDeviceEditorForm</name>
+    <message>
+        <location filename="../DeviceEditors/RelayDeviceEditor/relay_device_editor_gui.ui" line="14"/>
+        <source>Protection curves</source>
+        <translation>सुरक्षा वक्र</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/RelayDeviceEditor/relay_device_editor_gui.ui" line="54"/>
+        <source>Enter increasing pickup multiples and positive operating times in seconds. Presets are editable reference curves; check them against equipment data and apply after loading. Select inverse timing to use current tables, or an IEC/IEEE mode for analytical curves. Reset tables use current multiples below 1 and full-travel times; outside the table, the nearest endpoint is held until pickup. An empty table uses the zero-current reset time or the IEC/IEEE default. Voltage curves use stepped thresholds and override the voltage pickup and delay when populated.</source>
+        <translation>Enter increasing pickup multiples and positive operating times in seconds. Presets are editable reference curves; check them against equipment data and apply after loading. Select inverse timing to use current tables, or an IEC/IEEE mode for analytical curves. Reset tables use current multiples below 1 and full-travel times; outside the table, the nearest endpoint is held until pickup. An empty table uses the zero-current reset time or the IEC/IEEE default. Voltage curves use stepped thresholds and override the voltage pickup and delay when populated.</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/RelayDeviceEditor/relay_device_editor_gui.ui" line="76"/>
+        <source>Add point</source>
+        <translation>बिंदु जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/RelayDeviceEditor/relay_device_editor_gui.ui" line="90"/>
+        <source>Remove selected</source>
+        <translation>चयनित को हटाएं</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/RelayDeviceEditor/relay_device_editor_gui.ui" line="107"/>
+        <source>Replace selected curve with preset</source>
+        <translation>चयनित वक्र को प्रीसेट से बदलें</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/RelayDeviceEditor/relay_device_editor_gui.ui" line="144"/>
+        <source>Apply curves</source>
+        <translation>वक्र लागू करें</translation>
+    </message>
+</context>
+<context>
+    <name>ReliabilitySettingsWidget</name>
+    <message>
+        <location filename="../Settings/reliability_settings_ui.ui" line="9"/>
+        <source>Reliability evaluation method</source>
+        <translation>विश्वसनीयता मूल्यांकन पद्धति</translation>
+    </message>
+    <message>
+        <location filename="../Settings/reliability_settings_ui.ui" line="58"/>
+        <source>Reliability</source>
+        <translation>विश्वसनीयता</translation>
+    </message>
+    <message>
+        <location filename="../Settings/reliability_settings_ui.ui" line="68"/>
+        <source>Samples</source>
+        <translation>नमूने</translation>
+    </message>
+    <message>
+        <location filename="../Settings/reliability_settings_ui.ui" line="150"/>
+        <source>Maximum number of Monte Carlo samples</source>
+        <translation>मोंटे कार्लो नमूनों की अधिकतम संख्या</translation>
+    </message>
+    <message>
+        <location filename="../Settings/reliability_settings_ui.ui" line="166"/>
+        <source>Method</source>
+        <translation>विधि</translation>
+    </message>
+</context>
+<context>
+    <name>ResultsExportDialogue</name>
+    <message>
+        <source>Export</source>
+        <translation>निर्यात</translation>
+    </message>
+    <message>
+        <source>Export all available simulation results into a single ZIP archive (.zip).</source>
+        <translation>सभी उपलब्ध सिमुलेशन परिणामों को एक एकल ZIP संग्रह (.zip) में निर्यात करें।</translation>
+    </message>
+    <message>
+        <source>Simulation Results Export</source>
+        <translation>सिमुलेशन परिणाम निर्यात</translation>
+    </message>
+</context>
+<context>
     <name>ResultsMain</name>
     <message>
         <source> is not valid :(</source>
@@ -8368,31 +14015,431 @@ Consider loading a valid source of data.</source>
     </message>
     <message>
         <source>Are you sure that you want to overwrite the generation, batteries and load profiles with the OPF time series results?</source>
-        <translation>क्या आप सुनिश्चित हैं कि आप OPF समय श्रृंखला परिणामों से जनरेशन, बैटरी और लोड प्रोफ़ाइल को ओवरराइट करना चाहते हैं?</translation>
+        <translation type="vanished">क्या आप सुनिश्चित हैं कि आप OPF समय श्रृंखला परिणामों से जनरेशन, बैटरी और लोड प्रोफ़ाइल को ओवरराइट करना चाहते हैं?</translation>
     </message>
     <message>
         <source>Are you sure that you want to overwrite the generation, batteries and load snapshot values with the OPF results?</source>
-        <translation>क्या आप सुनिश्चित हैं कि आप OPF परिणामों से जनरेशन, बैटरी और लोड स्नैपशॉट मानों को ओवरराइट करना चाहते हैं?</translation>
+        <translation type="vanished">क्या आप सुनिश्चित हैं कि आप OPF परिणामों से जनरेशन, बैटरी और लोड स्नैपशॉट मानों को ओवरराइट करना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>CSV (*.csv);;Excel files (*.xlsx)</source>
+        <translation type="vanished">CSV (*.csv);;Excel फ़ाइलें (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Copied!</source>
+        <translation type="vanished">कॉपी किया गया!</translation>
+    </message>
+    <message>
+        <source>Copy profile to clipboard</source>
+        <translation type="vanished">प्रोफ़ाइल को क्लिपबोर्ड पर कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Delete driver</source>
+        <translation type="vanished">ड्राइवर हटाएं</translation>
+    </message>
+    <message>
+        <source>Do you want to delete the results driver {study_name}?</source>
+        <translation type="vanished">Do you want to delete the results driver {study_name}?</translation>
+    </message>
+    <message>
+        <source>Export logs</source>
+        <translation type="vanished">लॉग निर्यात करें</translation>
+    </message>
+    <message>
+        <source>Export results</source>
+        <translation type="vanished">परिणाम निर्यात करें</translation>
+    </message>
+    <message>
+        <source>Filter parse</source>
+        <translation type="vanished">फ़िल्टर पार्स</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation type="vanished">संदेश</translation>
+    </message>
+    <message>
+        <source>New dynamic plot</source>
+        <translation type="vanished">नया गतिशील प्लॉट</translation>
+    </message>
+    <message>
+        <source>Overwrite profiles with OPF results</source>
+        <translation type="vanished">OPF परिणामों से प्रोफ़ाइल ओवरराइट करें</translation>
+    </message>
+    <message>
+        <source>P profiles set from the OPF results</source>
+        <translation type="vanished">OPF परिणामों से P प्रोफ़ाइल सेट</translation>
+    </message>
+    <message>
+        <source>P snapshot set from the OPF results</source>
+        <translation type="vanished">OPF परिणामों से P स्नैपशॉट सेट</translation>
+    </message>
+    <message>
+        <source>Plot</source>
+        <translation type="vanished">कथानक</translation>
+    </message>
+    <message>
+        <source>Plot mode</source>
+        <translation type="vanished">प्लॉट मोड</translation>
+    </message>
+    <message>
+        <source>Plot name</source>
+        <translation type="vanished">प्लॉट का नाम</translation>
+    </message>
+    <message>
+        <source>Plot results</source>
+        <translation type="vanished">प्लॉट परिणाम</translation>
+    </message>
+    <message>
+        <source>Rename dynamic plot</source>
+        <translation type="vanished">गतिशील प्लॉट का नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Rename dynamic variable</source>
+        <translation type="vanished">गतिशील चर का नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Rename group</source>
+        <translation type="vanished">समूह का नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Rename variable</source>
+        <translation type="vanished">चर का नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Select a plot group first.</source>
+        <translation type="vanished">पहले एक प्लॉट समूह चुनें।</translation>
+    </message>
+    <message>
+        <source>Select a plot group or variable first.</source>
+        <translation type="vanished">पहले एक प्लॉट समूह या चर चुनें।</translation>
+    </message>
+    <message>
+        <source>Select a variable first.</source>
+        <translation type="vanished">पहले एक चर चुनें।</translation>
+    </message>
+    <message>
+        <source>The OPF time series has no results :(</source>
+        <translation type="vanished">OPF समय श्रृंखला में कोई परिणाम नहीं है :(</translation>
+    </message>
+    <message>
+        <source>The plot group name is empty or already exists.</source>
+        <translation type="vanished">प्लॉट समूह का नाम खाली है या पहले से मौजूद है।</translation>
+    </message>
+    <message>
+        <source>The selected dynamic plot entry could not be deleted.</source>
+        <translation type="vanished">चयनित गतिशील प्लॉट प्रविष्टि को हटाया नहीं जा सका।</translation>
+    </message>
+    <message>
+        <source>The selected dynamic plot entry could not be plotted.</source>
+        <translation type="vanished">चयनित गतिशील प्लॉट प्रविष्टि को प्लॉट नहीं किया जा सका।</translation>
+    </message>
+    <message>
+        <source>The variable name is empty or could not be changed.</source>
+        <translation type="vanished">चर का नाम खाली है या इसे बदला नहीं जा सका।</translation>
+    </message>
+    <message>
+        <source>There are no RMS dynamics results loaded.</source>
+        <translation type="vanished">कोई RMS डायनेमिक्स परिणाम लोड नहीं किया गया है।</translation>
+    </message>
+    <message>
+        <source>There are no results available to plot.</source>
+        <translation type="vanished">प्लॉट करने के लिए कोई परिणाम उपलब्ध नहीं है।</translation>
+    </message>
+    <message>
+        <source>There are {columns} columns, the plot might take a lot to render.
+Are you ok with potentially waiting a lot?</source>
+        <translation type="vanished">इसमें {columns} कॉलम हैं, प्लॉट को रेंडर करने में बहुत समय लग सकता है।
+क्या आप संभावित रूप से बहुत देर तक इंतजार करने के लिए ठीक हैं?</translation>
+    </message>
+    <message>
+        <source>There is no profile displayed, please display one</source>
+        <translation type="vanished">कोई प्रोफ़ाइल प्रदर्शित नहीं है, कृपया एक प्रदर्शित करें</translation>
+    </message>
+    <message>
+        <source>Time Series (Y vs Time)</source>
+        <translation type="vanished">समय श्रृंखला (Y बनाम समय)</translation>
+    </message>
+    <message>
+        <source>Variable name</source>
+        <translation type="vanished">चर का नाम</translation>
+    </message>
+    <message>
+        <source>X-Y Plot (Y vs X)</source>
+        <translation type="vanished">X-Y प्लॉट (Y बनाम X)</translation>
+    </message>
+    <message>
+        <source>{file_name} is not valid :(</source>
+        <translation type="vanished">{file_name} मान्य नहीं है :(</translation>
+    </message>
+    <message>
+        <source>Results plot</source>
+        <translation type="vanished">परिणाम प्लॉट</translation>
+    </message>
+    <message>
+        <source>Components</source>
+        <translation type="vanished">घटक</translation>
+    </message>
+    <message>
+        <source>Dynamic parameter unavailable</source>
+        <translation type="vanished">गतिशील पैरामीटर अनुपलब्ध</translation>
+    </message>
+    <message>
+        <source>Imaginary</source>
+        <translation type="vanished">काल्पनिक</translation>
+    </message>
+    <message>
+        <source>Modes</source>
+        <translation type="vanished">मोड</translation>
+    </message>
+    <message>
+        <source>Plotting error</source>
+        <translation type="vanished">प्लॉटिंग त्रुटि</translation>
+    </message>
+    <message>
+        <source>Real</source>
+        <translation type="vanished">वास्तविक</translation>
+    </message>
+    <message>
+        <source>Select at least one valid mode column and state row.</source>
+        <translation type="vanished">कम से कम एक वैध मोड कॉलम और स्थिति पंक्ति का चयन करें।</translation>
+    </message>
+    <message>
+        <source>Select at least one valid result row and column.</source>
+        <translation type="vanished">कम से कम एक वैध परिणाम पंक्ति और कॉलम का चयन करें।</translation>
+    </message>
+    <message>
+        <source>Select the Real column and one configured Imaginary column.</source>
+        <translation type="vanished">वास्तविक कॉलम और एक कॉन्फ़िगर किया गया काल्पनिक कॉलम चुनें।</translation>
+    </message>
+    <message>
+        <source>Select valid mode rows to plot.</source>
+        <translation type="vanished">प्लॉट करने के लिए वैध मोड पंक्तियाँ चुनें।</translation>
+    </message>
+    <message>
+        <source>Select valid rows and a complete magnitude-angle table.</source>
+        <translation type="vanished">वैध पंक्तियाँ और एक पूर्ण परिमाण-कोण तालिका चुनें।</translation>
+    </message>
+    <message>
+        <source>The selected modes have no finite complex coordinates.</source>
+        <translation type="vanished">चयनित मोड में कोई परिमित जटिल निर्देशांक नहीं हैं।</translation>
+    </message>
+    <message>
+        <source>The selected parameter has no numerical value in these dynamic results.</source>
+        <translation type="vanished">चयनित पैरामीटर में इन गतिशील परिणामों में कोई संख्यात्मक मान नहीं है।</translation>
+    </message>
+    <message>
+        <source>The selected polar values cannot be plotted.</source>
+        <translation type="vanished">चयनित ध्रुवीय मानों को प्लॉट नहीं किया जा सकता।</translation>
+    </message>
+    <message>
+        <source>The selected results no longer contain a complex coordinate pair.</source>
+        <translation type="vanished">चयनित परिणामों में अब कोई जटिल निर्देशांक जोड़ा नहीं है।</translation>
+    </message>
+    <message>
+        <source>The selected values cannot be plotted.</source>
+        <translation type="vanished">चयनित मानों को प्लॉट नहीं किया जा सकता।</translation>
+    </message>
+    <message>
+        <source>This results table has no supported native plot mode.</source>
+        <translation type="vanished">इस परिणाम तालिका में कोई समर्थित देशी प्लॉट मोड नहीं है।</translation>
+    </message>
+    <message>
+        <source>Unit circle</source>
+        <translation type="vanished">इकाई वृत्त</translation>
+    </message>
+    <message>
+        <source>5% damping ratio</source>
+        <translation type="vanished">5% डैम्पिंग अनुपात</translation>
+    </message>
+    <message>
+        <source>Select at least one valid X and Y column.</source>
+        <translation type="vanished">कम से कम एक वैध X और Y कॉलम का चयन करें।</translation>
+    </message>
+    <message>
+        <source>Unstable modes</source>
+        <translation type="vanished">अस्थिर मोड</translation>
+    </message>
+    <message>
+        <source>Could not save the protection plot.</source>
+        <translation type="vanished">Could not save the protection plot.</translation>
+    </message>
+    <message>
+        <source>PNG image (*.png);;SVG image (*.svg)</source>
+        <translation type="vanished">PNG image (*.png);;SVG image (*.svg)</translation>
+    </message>
+    <message>
+        <source>Save protection plot</source>
+        <translation type="vanished">Save protection plot</translation>
+    </message>
+</context>
+<context>
+    <name>ResultsModel</name>
+    <message>
+        <source>Plotting error</source>
+        <translation type="vanished">प्लॉटिंग त्रुटि</translation>
+    </message>
+</context>
+<context>
+    <name>ResultsTabWidget</name>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="68"/>
+        <source>Results</source>
+        <translation>परिणाम</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="124"/>
+        <source>Saved results in this file</source>
+        <translation>इस फ़ाइल में परिणाम सहेजे गए</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="180"/>
+        <source>Tables</source>
+        <translation>टेबल्स</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="276"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Subjects:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj and idxobj allow accessing the objects that may be represented at the index or the columns. With these you can access their internal properties for filtering.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Operators:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;gt;, &amp;lt;, &amp;gt;=, &amp;lt;=, !=, =, like, notlike, starts, ends&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Examples:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The columns should not be column1 or column2, the values should be &amp;gt; 5 and the index be like ab of mn&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&amp;gt; &lt;span style=&quot; font-style:italic;&quot;&gt;col != [column1, column2] and val &amp;gt; 5 or idx like [ab, mn]&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Filter the table values that are between 0.5 and 20&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&amp;gt; &lt;span style=&quot; font-style:italic;&quot;&gt;val &amp;gt; 0.5 and val &amp;lt; 20.0&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;विषय:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj और idxobj उन ऑब्जेक्ट्स तक पहुँचने देते हैं जिन्हें index या columns पर दर्शाया जा सकता है। इनके माध्यम से आप फ़िल्टरिंग के लिए उनकी आंतरिक प्रॉपर्टीज़ तक पहुँच सकते हैं।&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;ऑपरेटर:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;gt;, &amp;lt;, &amp;gt;=, &amp;lt;=, !=, =, like, notlike, starts, ends&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;उदाहरण:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;columns column1 या column2 नहीं होने चाहिए, values &amp;gt; 5 होनी चाहिए और index ab या mn जैसा होना चाहिए&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&amp;gt; &lt;span style=&quot; font-style:italic;&quot;&gt;col != [column1, column2] and val &amp;gt; 5 or idx like [ab, mn]&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;0.5 और 20 के बीच के table values फ़िल्टर करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&amp;gt; &lt;span style=&quot; font-style:italic;&quot;&gt;val &amp;gt; 0.5 and val &amp;lt; 20.0&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="279"/>
+        <source>Results smart query</source>
+        <translation>परिणाम स्मार्ट क्वेरी</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="298"/>
+        <location filename="../Results/results_tab_ui.ui" line="727"/>
+        <source>Smart search</source>
+        <translation>स्मार्ट खोज</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="328"/>
+        <source>...</source>
+        <translation>...</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="335"/>
+        <source>Transpose the results</source>
+        <translation>परिणाम स्थानांतरित करें</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="349"/>
+        <source>Results as cummulative density functions</source>
+        <translation>संचयी घनत्व कार्यों के रूप में परिणाम</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="366"/>
+        <source>Results as absolute values</source>
+        <translation>परिणाम निरपेक्ष मान के रूप में</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="383"/>
+        <source>Stacked plot</source>
+        <translation>ढेर सारा प्लॉट</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="400"/>
+        <source>Copy to data frame to clipboard</source>
+        <translation>डेटा फ़्रेम को क्लिपबोर्ड पर कॉपी करें</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="417"/>
+        <source>Copy data in numpy format to clipboard</source>
+        <translation>numpy प्रारूप में डेटा को क्लिपबोर्ड पर कॉपी करें</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="434"/>
+        <source>Export data</source>
+        <translation>डेटा निर्यात करें</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="451"/>
+        <source>Plot the data in a separated window</source>
+        <translation>डेटा को एक अलग विंडो में प्लॉट करें</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="492"/>
+        <source>Protections</source>
+        <translation>Protections</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="502"/>
+        <source>Select a case or report to inspect its results</source>
+        <translation>परिणाम जांचने के लिए एक केस या रिपोर्ट चुनें।</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="534"/>
+        <source>Save plot as PNG or SVG</source>
+        <translation>प्लॉट को PNG या SVG के रूप में सहेजें।</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="545"/>
+        <source>Zoom in</source>
+        <translation>ज़ूम इन</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="556"/>
+        <source>Zoom out</source>
+        <translation>ज़ूम आउट</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="567"/>
+        <source>Reset zoom and show the full plot</source>
+        <translation>ज़ूम रीसेट करें और पूरा प्लॉट दिखाएं।</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="634"/>
+        <source>Details of the selected protection result</source>
+        <translation>चयनित सुरक्षा परिणाम का विवरण।</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="654"/>
+        <source>Dynamics</source>
+        <translation>गतिशीलता</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="708"/>
+        <source>Type the search term</source>
+        <translation>खोज शब्द टाइप करें</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="757"/>
+        <source>Add new plot</source>
+        <translation>नया कथानक जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="774"/>
+        <source>Remove selected plot</source>
+        <translation>चयनित प्लॉट हटाएँ</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="791"/>
+        <source>Display selected plot</source>
+        <translation>चयनित प्लॉट प्रदर्शित करें</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="839"/>
+        <source>Drag and drop the Var to the desired plot. Double click to plot directly.</source>
+        <translation>वार को वांछित प्लॉट पर खींचें और छोड़ें। सीधे प्लॉट करने के लिए डबल क्लिक करें।</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="921"/>
+        <source>Logs</source>
+        <translation>लॉग</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="964"/>
+        <source>Save the logs to a file</source>
+        <translation>लॉग को किसी फ़ाइल में सहेजें</translation>
+    </message>
+    <message>
+        <location filename="../Results/results_tab_ui.ui" line="996"/>
+        <source>Report</source>
+        <translation>रिपोर्ट करें</translation>
     </message>
     <message>
         <source>CSV (*.csv);;Excel files (*.xlsx)</source>
         <translation>CSV (*.csv);;Excel फ़ाइलें (*.xlsx)</translation>
-    </message>
-    <message>
-        <source>Copied!</source>
-        <translation>कॉपी किया गया!</translation>
-    </message>
-    <message>
-        <source>Copy profile to clipboard</source>
-        <translation>प्रोफ़ाइल को क्लिपबोर्ड पर कॉपी करें</translation>
-    </message>
-    <message>
-        <source>Delete driver</source>
-        <translation>ड्राइवर हटाएं</translation>
-    </message>
-    <message>
-        <source>Do you want to delete the results driver {study_name}?</source>
-        <translation>Do you want to delete the results driver {study_name}?</translation>
     </message>
     <message>
         <source>Export logs</source>
@@ -8403,28 +14450,16 @@ Consider loading a valid source of data.</source>
         <translation>परिणाम निर्यात करें</translation>
     </message>
     <message>
-        <source>Filter parse</source>
-        <translation>फ़िल्टर पार्स</translation>
-    </message>
-    <message>
         <source>Message</source>
         <translation>संदेश</translation>
     </message>
     <message>
+        <source>Modes</source>
+        <translation>मोड</translation>
+    </message>
+    <message>
         <source>New dynamic plot</source>
         <translation>नया गतिशील प्लॉट</translation>
-    </message>
-    <message>
-        <source>Overwrite profiles with OPF results</source>
-        <translation>OPF परिणामों से प्रोफ़ाइल ओवरराइट करें</translation>
-    </message>
-    <message>
-        <source>P profiles set from the OPF results</source>
-        <translation>OPF परिणामों से P प्रोफ़ाइल सेट</translation>
-    </message>
-    <message>
-        <source>P snapshot set from the OPF results</source>
-        <translation>OPF परिणामों से P स्नैपशॉट सेट</translation>
     </message>
     <message>
         <source>Plot</source>
@@ -8437,10 +14472,6 @@ Consider loading a valid source of data.</source>
     <message>
         <source>Plot name</source>
         <translation>प्लॉट का नाम</translation>
-    </message>
-    <message>
-        <source>Plot results</source>
-        <translation>प्लॉट परिणाम</translation>
     </message>
     <message>
         <source>Rename dynamic plot</source>
@@ -8471,10 +14502,6 @@ Consider loading a valid source of data.</source>
         <translation>पहले एक चर चुनें।</translation>
     </message>
     <message>
-        <source>The OPF time series has no results :(</source>
-        <translation>OPF समय श्रृंखला में कोई परिणाम नहीं है :(</translation>
-    </message>
-    <message>
         <source>The plot group name is empty or already exists.</source>
         <translation>प्लॉट समूह का नाम खाली है या पहले से मौजूद है।</translation>
     </message>
@@ -8483,30 +14510,8 @@ Consider loading a valid source of data.</source>
         <translation>चयनित गतिशील प्लॉट प्रविष्टि को हटाया नहीं जा सका।</translation>
     </message>
     <message>
-        <source>The selected dynamic plot entry could not be plotted.</source>
-        <translation>चयनित गतिशील प्लॉट प्रविष्टि को प्लॉट नहीं किया जा सका।</translation>
-    </message>
-    <message>
         <source>The variable name is empty or could not be changed.</source>
         <translation>चर का नाम खाली है या इसे बदला नहीं जा सका।</translation>
-    </message>
-    <message>
-        <source>There are no RMS dynamics results loaded.</source>
-        <translation>कोई RMS डायनेमिक्स परिणाम लोड नहीं किया गया है।</translation>
-    </message>
-    <message>
-        <source>There are no results available to plot.</source>
-        <translation>प्लॉट करने के लिए कोई परिणाम उपलब्ध नहीं है।</translation>
-    </message>
-    <message>
-        <source>There are {columns} columns, the plot might take a lot to render.
-Are you ok with potentially waiting a lot?</source>
-        <translation>इसमें {columns} कॉलम हैं, प्लॉट को रेंडर करने में बहुत समय लग सकता है।
-क्या आप संभावित रूप से बहुत देर तक इंतजार करने के लिए ठीक हैं?</translation>
-    </message>
-    <message>
-        <source>There is no profile displayed, please display one</source>
-        <translation>कोई प्रोफ़ाइल प्रदर्शित नहीं है, कृपया एक प्रदर्शित करें</translation>
     </message>
     <message>
         <source>Time Series (Y vs Time)</source>
@@ -8525,24 +14530,68 @@ Are you ok with potentially waiting a lot?</source>
         <translation>{file_name} मान्य नहीं है :(</translation>
     </message>
     <message>
-        <source>Results plot</source>
-        <translation>परिणाम प्लॉट</translation>
+        <source>5% damping ratio</source>
+        <translation>5% डैम्पिंग अनुपात</translation>
     </message>
     <message>
-        <source>Components</source>
-        <translation type="vanished">घटक</translation>
+        <source>Are you sure that you want to overwrite the generation, batteries and load profiles with the OPF time series results?</source>
+        <translation>क्या आप निश्चित हैं कि आप जनरेशन, बैटरी और लोड प्रोफाइल को OPF टाइम सीरीज़ परिणामों से ओवरराइट करना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to overwrite the generation, batteries and load snapshot values with the OPF results?</source>
+        <translation>क्या आप निश्चित हैं कि आप जनरेशन, बैटरी और लोड स्नैपशॉट मानों को OPF परिणामों से ओवरराइट करना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Copied!</source>
+        <translation>कॉपी किया गया!</translation>
+    </message>
+    <message>
+        <source>Copy profile to clipboard</source>
+        <translation>प्रोफाइल को क्लिपबोर्ड पर कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Could not save the protection plot.</source>
+        <translation>सुरक्षा प्लॉट सहेजा नहीं जा सका।</translation>
+    </message>
+    <message>
+        <source>Delete driver</source>
+        <translation>ड्राइवर हटाएं</translation>
+    </message>
+    <message>
+        <source>Do you want to delete the results driver {study_name}?</source>
+        <translation>Do you want to delete the results driver {study_name}?</translation>
     </message>
     <message>
         <source>Dynamic parameter unavailable</source>
-        <translation>गतिशील पैरामीटर अनुपलब्ध</translation>
+        <translation>डायनामिक पैरामीटर अनुपलब्ध</translation>
+    </message>
+    <message>
+        <source>Filter parse</source>
+        <translation>फ़िल्टर पार्स</translation>
     </message>
     <message>
         <source>Imaginary</source>
         <translation>काल्पनिक</translation>
     </message>
     <message>
-        <source>Modes</source>
-        <translation>मोड</translation>
+        <source>Overwrite profiles with OPF results</source>
+        <translation>प्रोफाइल को OPF परिणामों से ओवरराइट करें</translation>
+    </message>
+    <message>
+        <source>P profiles set from the OPF results</source>
+        <translation>P प्रोफाइल OPF परिणामों से सेट हैं</translation>
+    </message>
+    <message>
+        <source>P snapshot set from the OPF results</source>
+        <translation>P स्नैपशॉट OPF परिणामों से सेट हैं</translation>
+    </message>
+    <message>
+        <source>PNG image (*.png);;SVG image (*.svg)</source>
+        <translation>PNG छवि (*.png);;SVG छवि (*.svg)</translation>
+    </message>
+    <message>
+        <source>Plot results</source>
+        <translation>परिणाम प्लॉट करें</translation>
     </message>
     <message>
         <source>Plotting error</source>
@@ -8553,12 +14602,24 @@ Are you ok with potentially waiting a lot?</source>
         <translation>वास्तविक</translation>
     </message>
     <message>
+        <source>Results plot</source>
+        <translation>परिणाम प्लॉट</translation>
+    </message>
+    <message>
+        <source>Save protection plot</source>
+        <translation>सुरक्षा प्लॉट सहेजें</translation>
+    </message>
+    <message>
+        <source>Select at least one valid X and Y column.</source>
+        <translation>कम से कम एक वैध X और Y कॉलम चुनें।</translation>
+    </message>
+    <message>
         <source>Select at least one valid mode column and state row.</source>
-        <translation>कम से कम एक वैध मोड कॉलम और स्थिति पंक्ति का चयन करें।</translation>
+        <translation>कम से कम एक वैध मोड कॉलम और स्टेट पंक्ति चुनें।</translation>
     </message>
     <message>
         <source>Select at least one valid result row and column.</source>
-        <translation>कम से कम एक वैध परिणाम पंक्ति और कॉलम का चयन करें।</translation>
+        <translation>कम से कम एक वैध परिणाम पंक्ति और कॉलम चुनें।</translation>
     </message>
     <message>
         <source>Select the Real column and one configured Imaginary column.</source>
@@ -8573,12 +14634,20 @@ Are you ok with potentially waiting a lot?</source>
         <translation>वैध पंक्तियाँ और एक पूर्ण परिमाण-कोण तालिका चुनें।</translation>
     </message>
     <message>
+        <source>The OPF time series has no results :(</source>
+        <translation>OPF टाइम सीरीज़ में कोई परिणाम नहीं है :(</translation>
+    </message>
+    <message>
+        <source>The selected dynamic plot entry could not be plotted.</source>
+        <translation>चयनित डायनामिक प्लॉट प्रविष्टि को प्लॉट नहीं किया जा सका।</translation>
+    </message>
+    <message>
         <source>The selected modes have no finite complex coordinates.</source>
         <translation>चयनित मोड में कोई परिमित जटिल निर्देशांक नहीं हैं।</translation>
     </message>
     <message>
         <source>The selected parameter has no numerical value in these dynamic results.</source>
-        <translation>चयनित पैरामीटर में इन गतिशील परिणामों में कोई संख्यात्मक मान नहीं है।</translation>
+        <translation>चयनित पैरामीटर में इन डायनामिक परिणामों में कोई संख्यात्मक मान नहीं है।</translation>
     </message>
     <message>
         <source>The selected polar values cannot be plotted.</source>
@@ -8593,6 +14662,24 @@ Are you ok with potentially waiting a lot?</source>
         <translation>चयनित मानों को प्लॉट नहीं किया जा सकता।</translation>
     </message>
     <message>
+        <source>There are no RMS dynamics results loaded.</source>
+        <translation>कोई RMS डायनामिक्स परिणाम लोड नहीं हैं।</translation>
+    </message>
+    <message>
+        <source>There are no results available to plot.</source>
+        <translation>प्लॉट करने के लिए कोई परिणाम उपलब्ध नहीं है।</translation>
+    </message>
+    <message>
+        <source>There are {columns} columns, the plot might take a lot to render.
+Are you ok with potentially waiting a lot?</source>
+        <translation>इसमें {columns} कॉलम हैं, प्लॉट को रेंडर करने में बहुत समय लग सकता है।
+क्या आप संभावित रूप से बहुत देर तक इंतजार करने के लिए ठीक हैं?</translation>
+    </message>
+    <message>
+        <source>There is no profile displayed, please display one</source>
+        <translation>कोई प्रोफ़ाइल प्रदर्शित नहीं है, कृपया एक प्रदर्शित करें</translation>
+    </message>
+    <message>
         <source>This results table has no supported native plot mode.</source>
         <translation>इस परिणाम तालिका में कोई समर्थित देशी प्लॉट मोड नहीं है।</translation>
     </message>
@@ -8601,23 +14688,8 @@ Are you ok with potentially waiting a lot?</source>
         <translation>इकाई वृत्त</translation>
     </message>
     <message>
-        <source>5% damping ratio</source>
-        <translation>5% डैम्पिंग अनुपात</translation>
-    </message>
-    <message>
-        <source>Select at least one valid X and Y column.</source>
-        <translation>कम से कम एक वैध X और Y कॉलम का चयन करें।</translation>
-    </message>
-    <message>
         <source>Unstable modes</source>
         <translation>अस्थिर मोड</translation>
-    </message>
-</context>
-<context>
-    <name>ResultsModel</name>
-    <message>
-        <source>Plotting error</source>
-        <translation type="vanished">प्लॉटिंग त्रुटि</translation>
     </message>
 </context>
 <context>
@@ -8672,6 +14744,134 @@ Are you ok with potentially waiting a lot?</source>
     <message>
         <source>RMS variables</source>
         <translation>RMS चर</translation>
+    </message>
+</context>
+<context>
+    <name>RmsSettingsWidget</name>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="122"/>
+        <source>RMS</source>
+        <translation>RMS</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="179"/>
+        <source>implicit euler</source>
+        <translation>निहित यूलर</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="184"/>
+        <source>trapezoid</source>
+        <translation>समलम्बाकार</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="189"/>
+        <source>bdf2</source>
+        <translation>bdf2</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="194"/>
+        <source>euler</source>
+        <translation>euler</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="199"/>
+        <source>adaptive bdf1-5</source>
+        <translation>adaptive bdf1-5</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="207"/>
+        <source>Initialization</source>
+        <translation>आरंभीकरण</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="214"/>
+        <source>Integration</source>
+        <translation>एकीकरण</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="222"/>
+        <source>standard</source>
+        <translation>मानक</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="227"/>
+        <source>vectorized</source>
+        <translation>वेक्टराइज्ड</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="235"/>
+        <location filename="../Settings/rms_settings_ui.ui" line="279"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;अनुकरण के लिए प्रारंभिक समय. &lt;/p&gt;&lt;p&gt;व्यवहार में इसका उपयोग परेशानी वाले समाधानों को धीमा करने के लिए किया जाता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="238"/>
+        <location filename="../Settings/rms_settings_ui.ui" line="282"/>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="260"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;विधि की त्रुटि सहनशीलता&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="263"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="307"/>
+        <source>Simulation time</source>
+        <translation>अनुकरण का समय</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="314"/>
+        <source>Tolerance</source>
+        <translation>सहनशीलता</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="321"/>
+        <source>Time step</source>
+        <translation>समय चरण</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_settings_ui.ui" line="328"/>
+        <source>Problem</source>
+        <translation>समस्या</translation>
+    </message>
+</context>
+<context>
+    <name>RmsSmallSignalSettingsWidget</name>
+    <message>
+        <location filename="../Settings/rms_small_signal_settings_ui.ui" line="97"/>
+        <source>RMS Small-Signal</source>
+        <translation>RMS छोटा-सिग्नल</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_small_signal_settings_ui.ui" line="166"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;अनुकरण के लिए प्रारंभिक समय. &lt;/p&gt;&lt;p&gt;व्यवहार में इसका उपयोग परेशानी वाले समाधानों को धीमा करने के लिए किया जाता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_small_signal_settings_ui.ui" line="169"/>
+        <source>s</source>
+        <translation>s</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_small_signal_settings_ui.ui" line="191"/>
+        <source>Modes</source>
+        <translation>मोड</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_small_signal_settings_ui.ui" line="198"/>
+        <source>Assessment time</source>
+        <translation>मूल्यांकन का समय</translation>
+    </message>
+    <message>
+        <location filename="../Settings/rms_small_signal_settings_ui.ui" line="205"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of modes.&lt;br/&gt;If zero, all modes are included and the calculation is done using dense matrices.&lt;br/&gt;If a number of modes greater than zero is given the calculation is sparse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;मोड की संख्या.&lt;br/&gt;यदि शून्य है, तो सभी मोड शामिल किए जाते हैं और गणना घने मैट्रिक्स का उपयोग करके की जाती है।&lt;br/&gt;यदि शून्य से अधिक मोड की संख्या दी गई है तो गणना विरल है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -8868,118 +15068,133 @@ Are you ok with potentially waiting a lot?</source>
     </message>
 </context>
 <context>
+    <name>ScenarioExportDialogue</name>
+    <message>
+        <source>Export the selected stochastic scenario to a standalone .veragrid file.</source>
+        <translation>चयनित स्टोकेस्टिक परिदृश्य को एक स्टैंडअलोन .veragrid फ़ाइल में निर्यात करें।</translation>
+    </message>
+    <message>
+        <source>VeraGrid (*.veragrid)</source>
+        <translation>VeraGrid (*.veragrid)</translation>
+    </message>
+    <message>
+        <source>VeraGrid Scenario Export</source>
+        <translation>VeraGrid परिदृश्य निर्यात</translation>
+    </message>
+</context>
+<context>
     <name>ScenariosMain</name>
     <message>
         <source>Add child scenario</source>
-        <translation>उप परिदृश्य जोड़ें</translation>
+        <translation type="vanished">उप परिदृश्य जोड़ें</translation>
     </message>
     <message>
         <source>Commit scenario</source>
-        <translation>परिदृश्य प्रतिबद्ध करें</translation>
+        <translation type="vanished">परिदृश्य प्रतिबद्ध करें</translation>
     </message>
     <message>
         <source>Merge children into scenario</source>
-        <translation>बच्चों को परिदृश्य में मर्ज करें</translation>
+        <translation type="vanished">बच्चों को परिदृश्य में मर्ज करें</translation>
     </message>
     <message>
         <source>Remove scenario</source>
-        <translation>परिदृश्य हटाएं</translation>
+        <translation type="vanished">परिदृश्य हटाएं</translation>
     </message>
     <message>
         <source>Rename scenario</source>
-        <translation>परिदृश्य का नाम बदलें</translation>
+        <translation type="vanished">परिदृश्य का नाम बदलें</translation>
     </message>
     <message>
         <source>Set as current scenario</source>
-        <translation>वर्तमान परिदृश्य के रूप में सेट करें</translation>
+        <translation type="vanished">वर्तमान परिदृश्य के रूप में सेट करें</translation>
     </message>
     <message>
         <source>Add Child Scenario</source>
-        <translation>चाइल्ड परिदृश्य जोड़ें</translation>
+        <translation type="vanished">चाइल्ड परिदृश्य जोड़ें</translation>
     </message>
     <message>
         <source>Commit Scenario</source>
-        <translation>परिदृश्य प्रतिबद्ध करें</translation>
+        <translation type="vanished">परिदृश्य प्रतिबद्ध करें</translation>
     </message>
     <message>
         <source>Enter scenario name:</source>
-        <translation>परिदृश्य का नाम दर्ज करें:</translation>
+        <translation type="vanished">परिदृश्य का नाम दर्ज करें:</translation>
     </message>
     <message>
         <source>Failed to merge child scenarios</source>
-        <translation>चाइल्ड परिदृश्यों को मर्ज करने में विफल</translation>
+        <translation type="vanished">चाइल्ड परिदृश्यों को मर्ज करने में विफल</translation>
     </message>
     <message>
         <source>Failed to remove scenario</source>
-        <translation>परिदृश्य हटाने में विफल</translation>
+        <translation type="vanished">परिदृश्य हटाने में विफल</translation>
     </message>
     <message>
         <source>Invalid parent scenario selected</source>
-        <translation>अमान्य पैरेंट परिदृश्य चुना गया</translation>
+        <translation type="vanished">अमान्य पैरेंट परिदृश्य चुना गया</translation>
     </message>
     <message>
         <source>Invalid scenario selected</source>
-        <translation>अमान्य परिदृश्य चुना गया</translation>
+        <translation type="vanished">अमान्य परिदृश्य चुना गया</translation>
     </message>
     <message>
         <source>Merge Children</source>
-        <translation>बच्चों को मर्ज करें</translation>
+        <translation type="vanished">बच्चों को मर्ज करें</translation>
     </message>
     <message>
         <source>Only the current scenario can be committed. Activate it first.</source>
-        <translation>केवल वर्तमान परिदृश्य को प्रतिबद्ध किया जा सकता है। पहले इसे सक्रिय करें।</translation>
+        <translation type="vanished">केवल वर्तमान परिदृश्य को प्रतिबद्ध किया जा सकता है। पहले इसे सक्रिय करें।</translation>
     </message>
     <message>
         <source>Please select a parent scenario first</source>
-        <translation>कृपया पहले एक पैरेंट परिदृश्य चुनें</translation>
+        <translation type="vanished">कृपया पहले एक पैरेंट परिदृश्य चुनें</translation>
     </message>
     <message>
         <source>Please select a scenario to commit</source>
-        <translation>कृपया प्रतिबद्ध करने के लिए एक परिदृश्य चुनें</translation>
+        <translation type="vanished">कृपया प्रतिबद्ध करने के लिए एक परिदृश्य चुनें</translation>
     </message>
     <message>
         <source>Please select a scenario to merge into</source>
-        <translation>कृपया मर्ज करने के लिए एक परिदृश्य चुनें</translation>
+        <translation type="vanished">कृपया मर्ज करने के लिए एक परिदृश्य चुनें</translation>
     </message>
     <message>
         <source>Please select a scenario to remove</source>
-        <translation>कृपया हटाने के लिए एक परिदृश्य चुनें</translation>
+        <translation type="vanished">कृपया हटाने के लिए एक परिदृश्य चुनें</translation>
     </message>
     <message>
         <source>Please select a scenario to rename</source>
-        <translation>कृपया नाम बदलने के लिए एक परिदृश्य चुनें</translation>
+        <translation type="vanished">कृपया नाम बदलने के लिए एक परिदृश्य चुनें</translation>
     </message>
     <message>
         <source>Please select a scenario to set as current</source>
-        <translation>कृपया वर्तमान के रूप में सेट करने के लिए एक परिदृश्य चुनें</translation>
+        <translation type="vanished">कृपया वर्तमान के रूप में सेट करने के लिए एक परिदृश्य चुनें</translation>
     </message>
     <message>
         <source>Remove Scenario</source>
-        <translation>परिदृश्य हटाएं</translation>
+        <translation type="vanished">परिदृश्य हटाएं</translation>
     </message>
     <message>
         <source>Rename Scenario</source>
-        <translation>परिदृश्य का नाम बदलें</translation>
+        <translation type="vanished">परिदृश्य का नाम बदलें</translation>
     </message>
     <message>
         <source>Scenario name cannot be empty</source>
-        <translation>परिदृश्य का नाम खाली नहीं हो सकता</translation>
+        <translation type="vanished">परिदृश्य का नाम खाली नहीं हो सकता</translation>
     </message>
     <message>
         <source>Set Current Scenario</source>
-        <translation>वर्तमान परिदृश्य सेट करें</translation>
+        <translation type="vanished">वर्तमान परिदृश्य सेट करें</translation>
     </message>
     <message>
         <source>Merge {child_count} child scenario(s) into &apos;{scenario_name}&apos;?
 
 This will remove the direct child scenarios after their changes are applied.</source>
-        <translation>क्या {child_count} चाइल्ड परिदृश्य(ओं) को &apos;{scenario_name}&apos; में मर्ज करें?
+        <translation type="vanished">क्या {child_count} चाइल्ड परिदृश्य(ओं) को &apos;{scenario_name}&apos; में मर्ज करें?
 
 ऐसा करने से उनके परिवर्तन लागू होने के बाद सीधे चाइल्ड परिदृश्य हटा दिए जाएंगे।</translation>
     </message>
     <message>
         <source>Wait until the running operations finish before changing scenario.</source>
-        <translation>परिदृश्य बदलने से पहले चल रहे ऑपरेशनों के समाप्त होने का इंतजार करें।</translation>
+        <translation type="vanished">परिदृश्य बदलने से पहले चल रहे ऑपरेशनों के समाप्त होने का इंतजार करें।</translation>
     </message>
 </context>
 <context>
@@ -9011,6 +15226,162 @@ This will remove the direct child scenarios after their changes are applied.</so
     <message>
         <source>VSC</source>
         <translation>VSC</translation>
+    </message>
+    <message>
+        <source>2W-Transformer</source>
+        <translation>2W-ट्रांसफार्मर</translation>
+    </message>
+    <message>
+        <source>Battery</source>
+        <translation>बैटरी</translation>
+    </message>
+    <message>
+        <source>Branches</source>
+        <translation>शाखाएँ</translation>
+    </message>
+    <message>
+        <source>Controllable shunt</source>
+        <translation>नियंत्रणीय शंट</translation>
+    </message>
+    <message>
+        <source>Current injection</source>
+        <translation>करंट इंजेक्शन</translation>
+    </message>
+    <message>
+        <source>DC bus</source>
+        <translation>डीसी बस</translation>
+    </message>
+    <message>
+        <source>DC line</source>
+        <translation>डीसी लाइन</translation>
+    </message>
+    <message>
+        <source>Drag &amp; drop {name} onto a bus</source>
+        <translation>{name} को बस पर ड्रैग और ड्रॉप करें</translation>
+    </message>
+    <message>
+        <source>Drag &amp; drop {name} onto a bus, then click a second bus</source>
+        <translation>{name} को बस पर ड्रैग और ड्रॉप करें, फिर एक दूसरी बस पर क्लिक करें</translation>
+    </message>
+    <message>
+        <source>Drag &amp; drop {name} onto a fluid node</source>
+        <translation>{name} को फ्लुइड नोड पर ड्रैग और ड्रॉप करें</translation>
+    </message>
+    <message>
+        <source>External grid</source>
+        <translation>बाहरी ग्रिड</translation>
+    </message>
+    <message>
+        <source>Fluid injections</source>
+        <translation>द्रव इंजेक्शन</translation>
+    </message>
+    <message>
+        <source>Fluid path</source>
+        <translation>द्रव पथ</translation>
+    </message>
+    <message>
+        <source>Generator</source>
+        <translation>जेनरेटर</translation>
+    </message>
+    <message>
+        <source>HVDC line</source>
+        <translation>HVDC लाइन</translation>
+    </message>
+    <message>
+        <source>IPFC</source>
+        <translation>IPFC</translation>
+    </message>
+    <message>
+        <source>Injections</source>
+        <translation>इंजेक्शन</translation>
+    </message>
+    <message>
+        <source>LCC</source>
+        <translation>LCC</translation>
+    </message>
+    <message>
+        <source>LCC (bipolar)</source>
+        <translation>LCC (द्विध्रुवी)</translation>
+    </message>
+    <message>
+        <source>LCC (monopole)</source>
+        <translation>LCC (एकध्रुवी)</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>रेखा</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>भार</translation>
+    </message>
+    <message>
+        <source>Nodes</source>
+        <translation>नोड्स</translation>
+    </message>
+    <message>
+        <source>P2X</source>
+        <translation>P2X</translation>
+    </message>
+    <message>
+        <source>Pump</source>
+        <translation>पंप</translation>
+    </message>
+    <message>
+        <source>SSSC</source>
+        <translation>SSSC</translation>
+    </message>
+    <message>
+        <source>STATCOM</source>
+        <translation>STATCOM</translation>
+    </message>
+    <message>
+        <source>SVC</source>
+        <translation>SVC</translation>
+    </message>
+    <message>
+        <source>Search components...</source>
+        <translation>घटक खोजें...</translation>
+    </message>
+    <message>
+        <source>Series reactance</source>
+        <translation>श्रृंखला प्रतिघात</translation>
+    </message>
+    <message>
+        <source>Shunt</source>
+        <translation>शंट</translation>
+    </message>
+    <message>
+        <source>Static generator</source>
+        <translation>स्टैटिक जनरेटर</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>स्विच</translation>
+    </message>
+    <message>
+        <source>Synchronous compensator</source>
+        <translation>सिंक्रोनस कंपेंसेटर</translation>
+    </message>
+    <message>
+        <source>TCSC</source>
+        <translation>TCSC</translation>
+    </message>
+    <message>
+        <source>Turbine</source>
+        <translation>टरबाइन</translation>
+    </message>
+    <message>
+        <source>UPFC</source>
+        <translation>UPFC</translation>
+    </message>
+    <message>
+        <source>VSC (bipolar)</source>
+        <translation>VSC (द्विध्रुवी)</translation>
+    </message>
+    <message>
+        <source>VSC (monopole)</source>
+        <translation>VSC (एकध्रुवी)</translation>
     </message>
 </context>
 <context>
@@ -9147,6 +15518,301 @@ Did you change the number of devices? If so, re-run the simulation.</source>
     <message>
         <source>There are no finite time-series values to plot.</source>
         <translation>प्लॉट करने के लिए कोई सीमित समय-श्रृंखला मान नहीं हैं।</translation>
+    </message>
+    <message>
+        <source>All buses will be positioned to a 2D plane projection of their latitude and longitude. This updates the current diagram and the stored bus x, y, so diagrams created afterwards use the new positions. Are you sure of this?</source>
+        <translation>सभी बसों को उनके अक्षांश और देशांतर के 2D प्लेन प्रोजेक्शन पर रखा जाएगा। यह वर्तमान आरेख और संग्रहीत बस x, y को अपडेट करता है, ताकि बाद में बनाए गए आरेख नई स्थिति का उपयोग करें। क्या आप इसके बारे में निश्चित हैं?</translation>
+    </message>
+    <message>
+        <source>Branches drawing style</source>
+        <translation type="vanished">शाखा ड्राइंग शैली</translation>
+    </message>
+    <message>
+        <source>Choose some elements from the schematic</source>
+        <translation>योजनाबद्ध (schematic) से कुछ तत्व चुनें</translation>
+    </message>
+    <message>
+        <source>Fix buses locations</source>
+        <translation>बस स्थानों को ठीक करें</translation>
+    </message>
+    <message>
+        <source>Rotate diagram</source>
+        <translation>आरेख घुमाएं</translation>
+    </message>
+    <message>
+        <source>Rotation angle (degrees)</source>
+        <translation>घूर्णन कोण (डिग्री)</translation>
+    </message>
+    <message>
+        <source>The circuit is not valid for simulation.</source>
+        <translation>सर्किट सिमुलेशन के लिए मान्य नहीं है।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="216"/>
+        <source>Automatic grid layout</source>
+        <translation>स्वचालित ग्रिड लेआउट</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="333"/>
+        <source>Clear highlights</source>
+        <translation>हाइलाइट्स साफ़ करें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="306"/>
+        <source>Color buses by...</source>
+        <translation>... के अनुसार बसबार को रंग दें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="315"/>
+        <source>Color lines by...</source>
+        <translation>... के अनुसार लाइनों को रंग दें</translation>
+    </message>
+    <message>
+        <source>Correct buses location</source>
+        <translation>बसबार स्थान सही करें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="297"/>
+        <source>Disable all results tags</source>
+        <translation>सभी परिणाम टैग अक्षम करें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="288"/>
+        <source>Enable all results tags</source>
+        <translation>सभी परिणाम टैग सक्षम करें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="198"/>
+        <source>Expand</source>
+        <translation>विस्तार करें</translation>
+    </message>
+    <message>
+        <source>New schematic from selection</source>
+        <translation>चयन से नई योजना</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="243"/>
+        <source>Repair diagram</source>
+        <translation>आरेख की मरम्मत करें</translation>
+    </message>
+    <message>
+        <source>Reticular</source>
+        <translation type="vanished">रेटिकुलर</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="225"/>
+        <source>Rotate</source>
+        <translation>घुमाएँ</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="129"/>
+        <source>Schematic settings</source>
+        <translation>योजनाबद्ध सेटिंग्स</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="324"/>
+        <source>Select buses by...</source>
+        <translation>... के अनुसार बसबार चुनें</translation>
+    </message>
+    <message>
+        <source>Set schematic (x,y) from (lat,lon)</source>
+        <translation type="vanished">(lat,lon) से स्कीमैटिक (x,y) सेट करें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="207"/>
+        <source>Shrink</source>
+        <translation>सिकोड़ें</translation>
+    </message>
+    <message>
+        <source>Straight</source>
+        <translation type="vanished">सीधा</translation>
+    </message>
+    <message>
+        <source>A bus can only belong to one diagram group.</source>
+        <translation>एक बस केवल एक आरेख समूह से संबंधित हो सकती है।</translation>
+    </message>
+    <message>
+        <source>At least two ungrouped buses are needed.</source>
+        <translation>कम से कम दो समूह रहित बसें आवश्यक हैं।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="252"/>
+        <source>Automatically group buses</source>
+        <translation>बसों को स्वचालित रूप से समूहित करें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="186"/>
+        <source>Center view</source>
+        <translation>केंद्र दृश्य</translation>
+    </message>
+    <message>
+        <source>Consolidate coordinates</source>
+        <translation>निर्देशांक समेकित करें</translation>
+    </message>
+    <message>
+        <source>Could not create the group because its members are already grouped.</source>
+        <translation>समूह नहीं बनाया जा सका क्योंकि इसके सदस्य पहले से ही समूहित हैं।</translation>
+    </message>
+    <message>
+        <source>Delete selected</source>
+        <translation>चयनित हटाएँ</translation>
+    </message>
+    <message>
+        <source>Group buses</source>
+        <translation>बसों को समूहित करें</translation>
+    </message>
+    <message>
+        <source>Group name:</source>
+        <translation>समूह का नाम:</translation>
+    </message>
+    <message>
+        <source>Group selected buses</source>
+        <translation>चयनित बसों को समूहित करें</translation>
+    </message>
+    <message>
+        <source>Group {number}</source>
+        <translation>{number} बसों को समूहित करें</translation>
+    </message>
+    <message>
+        <source>No ungrouped buses are close enough to form a group.</source>
+        <translation>समूह बनाने के लिए कोई समूह रहित बसें पर्याप्त करीब नहीं हैं।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="351"/>
+        <source>Record video</source>
+        <translation>वीडियो रिकॉर्ड करें</translation>
+    </message>
+    <message>
+        <source>Select at least two buses or groups to create a group.</source>
+        <translation>समूह बनाने के लिए कम से कम दो बसें या समूह चुनें।</translation>
+    </message>
+    <message>
+        <source>Select buses belonging to one expanded group.</source>
+        <translation>एक विस्तारित समूह से संबंधित बसों का चयन करें।</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="342"/>
+        <source>Take picture</source>
+        <translation>चित्र लें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="261"/>
+        <source>Ungroup all groups</source>
+        <translation>सभी समूहों को अलग करें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="31"/>
+        <source>Library</source>
+        <translation>लाइब्रेरी</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="65"/>
+        <source>Properties</source>
+        <translation>गुण</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="162"/>
+        <source>Zoom in</source>
+        <translation>ज़ूम इन</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="174"/>
+        <source>Zoom out</source>
+        <translation>ज़ूम आउट</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="433"/>
+        <source>Color palette</source>
+        <translation>रंग पैलेट</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="440"/>
+        <source>Available results</source>
+        <translation>उपलब्ध परिणाम</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="447"/>
+        <source>Color the grid with the selected study</source>
+        <translation>चयनित अध्ययन से ग्रिड को रंगें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="468"/>
+        <source>Snapshot</source>
+        <translation>स्नैपशॉट</translation>
+    </message>
+    <message>
+        <source>Cannot convert line</source>
+        <translation>Cannot convert line</translation>
+    </message>
+    <message>
+        <source>Element in use</source>
+        <translation>उपयोग में तत्व</translation>
+    </message>
+    <message>
+        <source>The line is no longer in the circuit.</source>
+        <translation>The line is no longer in the circuit.</translation>
+    </message>
+    <message>
+        <source>The line is still referenced by: {names}</source>
+        <translation>The line is still referenced by: {names}</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="189"/>
+        <source>Center view (Ctrl+E)</source>
+        <translation>दृश्य केंद्र करें (Ctrl+E)</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="141"/>
+        <source>Orthogonal grid and snapping</source>
+        <translation>ऑर्थोगोनल ग्रिड और स्नैपिंग</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="270"/>
+        <source>Reticular branches</source>
+        <translation>जालदार शाखाएं</translation>
+    </message>
+    <message>
+        <source>Schematic actions</source>
+        <translation type="vanished">योजनाबद्ध क्रियाएं</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="234"/>
+        <source>Set schematic coordinates from geography</source>
+        <translation>भूगोल से योजनाबद्ध निर्देशांक सेट करें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="279"/>
+        <source>Straight branches</source>
+        <translation>सीधी शाखाएं</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="153"/>
+        <source>Use object colors</source>
+        <translation>ऑब्जेक्ट रंगों का उपयोग करें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="165"/>
+        <source>Zoom in (Ctrl++)</source>
+        <translation>ज़ूम इन करें (Ctrl++)</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/SchematicWidget/schematic_widget.ui" line="177"/>
+        <source>Zoom out (Ctrl+-)</source>
+        <translation>ज़ूम आउट करें (Ctrl+-)</translation>
+    </message>
+    <message>
+        <source>Cannot convert converter</source>
+        <translation>कनवर्टर को परिवर्तित नहीं किया जा सकता</translation>
+    </message>
+    <message>
+        <source>Converter results length differs from the number of converters. 
+Did you change the number of devices? If so, re-run the simulation.</source>
+        <translation>कनवर्टर परिणाम की लंबाई कनवर्टर की संख्या से भिन्न है। 
+क्या आपने उपकरणों की संख्या बदल दी है? यदि हाँ, तो सिमुलेशन को पुनः चलाएँ।</translation>
+    </message>
+    <message>
+        <source>The converter is no longer in the circuit or is referenced by other objects.</source>
+        <translation>कनवर्टर अब सर्किट में नहीं है या अन्य ऑब्जेक्ट्स द्वारा संदर्भित है।</translation>
     </message>
 </context>
 <context>
@@ -9411,7 +16077,104 @@ clc():	clear the console.</source>
     </message>
     <message>
         <source>Are you sure you want to clear source code?</source>
-        <translation>क्या आप स्रोत कोड साफ़ करना चाहते हैं?</translation>
+        <translation type="vanished">क्या आप स्रोत कोड साफ़ करना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Clear source code</source>
+        <translation type="vanished">स्रोत कोड साफ़ करें</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation type="vanished">हटाएँ</translation>
+    </message>
+    <message>
+        <source>Delete source code file</source>
+        <translation type="vanished">स्रोत कोड फ़ाइल हटाएं</translation>
+    </message>
+    <message>
+        <source>Do you want to delete {path}?</source>
+        <translation type="vanished">क्या आप {path} हटाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>If a command is unavailable is because the study has not been executed yet.</source>
+        <translation type="vanished">यदि कोई कमांड अनुपलब्ध है तो इसका मतलब है कि अध्ययन अभी तक निष्पादित नहीं किया गया है।</translation>
+    </message>
+    <message>
+        <source>Open script</source>
+        <translation type="vanished">स्क्रिप्ट खोलें</translation>
+    </message>
+    <message>
+        <source>Please enter a name for the script</source>
+        <translation type="vanished">कृपया स्क्रिप्ट के लिए एक नाम दर्ज करें</translation>
+    </message>
+    <message>
+        <source>Save script</source>
+        <translation type="vanished">स्क्रिप्ट सहेजें</translation>
+    </message>
+    <message>
+        <source>The same for app.latin_hypercube_sampling</source>
+        <translation type="vanished">app.latin_hypercube_sampling के लिए भी यही।</translation>
+    </message>
+    <message>
+        <source>VeraGrid internal commands.
+</source>
+        <translation type="vanished">VeraGrid आंतरिक कमांड।</translation>
+    </message>
+    <message>
+        <source>{path} does not exist :/</source>
+        <translation type="vanished">{path} मौजूद नहीं है :/</translation>
+    </message>
+</context>
+<context>
+    <name>ScriptingWindow</name>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="6"/>
+        <source>Scripting</source>
+        <translation>स्क्रिप्टिंग</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="90"/>
+        <source>New script, will delete the existing code.</source>
+        <translation>नई स्क्रिप्ट, मौजूदा कोड को हटा देगी.</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="107"/>
+        <source>Save the current source code</source>
+        <translation>वर्तमान स्रोत कोड सहेजें</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="131"/>
+        <source>Name of the source code file</source>
+        <translation>स्रोत कोड फ़ाइल का नाम</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="145"/>
+        <source>Run the source code in the console</source>
+        <translation>कंसोल में सोर्स कोड चलाएँ</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="214"/>
+        <source>Python console</source>
+        <translation>पायथन कंसोल</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="274"/>
+        <source>Reset console</source>
+        <translation>कंसोल रीसेट करें</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="304"/>
+        <source>Clear the console</source>
+        <translation>कंसोल साफ़ करें</translation>
+    </message>
+    <message>
+        <location filename="../Scripting/scripting_window.ui" line="335"/>
+        <source>Source code</source>
+        <translation>स्रोत कोड</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to clear source code?</source>
+        <translation>क्या आप निश्चित हैं कि आप स्रोत कोड साफ़ करना चाहते हैं?</translation>
     </message>
     <message>
         <source>Clear source code</source>
@@ -9423,15 +16186,11 @@ clc():	clear the console.</source>
     </message>
     <message>
         <source>Delete source code file</source>
-        <translation>स्रोत कोड फ़ाइल हटाएं</translation>
+        <translation>स्रोत कोड फ़ाइल हटाएँ</translation>
     </message>
     <message>
         <source>Do you want to delete {path}?</source>
-        <translation>क्या आप {path} हटाना चाहते हैं?</translation>
-    </message>
-    <message>
-        <source>If a command is unavailable is because the study has not been executed yet.</source>
-        <translation type="vanished">यदि कोई कमांड अनुपलब्ध है तो इसका मतलब है कि अध्ययन अभी तक निष्पादित नहीं किया गया है।</translation>
+        <translation>Do you want to delete {path}?</translation>
     </message>
     <message>
         <source>Open script</source>
@@ -9446,17 +16205,206 @@ clc():	clear the console.</source>
         <translation>स्क्रिप्ट सहेजें</translation>
     </message>
     <message>
-        <source>The same for app.latin_hypercube_sampling</source>
-        <translation type="vanished">app.latin_hypercube_sampling के लिए भी यही।</translation>
-    </message>
-    <message>
-        <source>VeraGrid internal commands.
-</source>
-        <translation type="vanished">VeraGrid आंतरिक कमांड।</translation>
-    </message>
-    <message>
         <source>{path} does not exist :/</source>
         <translation>{path} मौजूद नहीं है :/</translation>
+    </message>
+</context>
+<context>
+    <name>SddpSettingsWidget</name>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="97"/>
+        <source>SDDP</source>
+        <translation>SDDP</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="181"/>
+        <source>Convergence tol.</source>
+        <translation>अभिसरण सहिष्णुता।</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="194"/>
+        <source>Relative convergence tolerance on lower bound stabilization</source>
+        <translation>निचली सीमा स्थिरीकरण पर सापेक्ष अभिसरण सहिष्णुता</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="197"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="219"/>
+        <source>Stage length (0=Auto)</source>
+        <translation>चरण लंबाई (0=स्वचालित)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="245"/>
+        <source>Maximum number of forward-backward SDDP iterations</source>
+        <translation>आगे-पीछे SDDP पुनरावृत्तियों की अधिकतम संख्या</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="267"/>
+        <source>Time grouping</source>
+        <translation>समय समूहन</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="280"/>
+        <source>Select how the generation dispatch should behave inside each SDDP stage</source>
+        <translation>चुनें कि प्रत्येक SDDP चरण के अंदर बिजली उत्पादन का वितरण कैसे व्यवहार करना चाहिए</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="293"/>
+        <source>Fixed number of time steps per stage (0 uses Time grouping above)</source>
+        <translation>प्रति चरण समय चरणों की निश्चित संख्या (0 ऊपर दिए गए समय समूहन का उपयोग करता है)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="296"/>
+        <source> steps</source>
+        <translation>चरण</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="318"/>
+        <source>Max iterations</source>
+        <translation>अधिकतम पुनरावृत्तियाँ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="331"/>
+        <source>Discount factor (γ)</source>
+        <translation>छूट कारक (γ)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="344"/>
+        <source>Number of Monte Carlo scenario paths sampled per forward pass</source>
+        <translation>प्रत्येक आगे के पास पर नमूना लिए गए मोंटे कार्लो परिदृश्य पथों की संख्या</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="366"/>
+        <source>Calendar stage grouping (Daily, Weekly, Monthly, Hourly, or NoGrouping)</source>
+        <translation>कैलेंडर चरण समूहन (दैनिक, साप्ताहिक, मासिक, प्रति घंटा, या कोई समूहन नहीं)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="379"/>
+        <source>Zone grouping</source>
+        <translation>ज़ोन समूहन</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="392"/>
+        <source>Dispatch mode</source>
+        <translation>प्रेषण मोड</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="405"/>
+        <source>Forward samples</source>
+        <translation>आगे के नमूने</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="418"/>
+        <source>Network nodal/zonal representation for stage subproblems</source>
+        <translation>चरण उप-समस्याओं के लिए नेटवर्क नोडल/ज़ोनल प्रतिनिधित्व</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="431"/>
+        <source>Inject learned SDDP Benders cuts into the terminal step of OPF Time Series runs</source>
+        <translation>OPF समय श्रृंखला रन के अंतिम चरण में सीखे गए SDDP बेंडर्स कट डालें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="434"/>
+        <source>Use SDDP cuts in OPF TS</source>
+        <translation>OPF TS में SDDP कट का उपयोग करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="447"/>
+        <source>Per-stage discount factor γ in (0, 1]</source>
+        <translation>प्रति-चरण छूट कारक γ in (0, 1]</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="475"/>
+        <source>Random seed</source>
+        <translation>यादृच्छिक बीज</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="488"/>
+        <source>Random number generator seed for reproducible Monte Carlo sampling</source>
+        <translation>पुनरुत्पादित मोंटे कार्लो नमूनाकरण के लिए यादृच्छिक संख्या जनरेटर बीज</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="564"/>
+        <source>Risk aversion (λ)</source>
+        <translation>जोखिम से बचना (λ)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="577"/>
+        <source>Weight λ in [0, 1] blending Risk-Neutral expectation (0) and CVaR_α (1)</source>
+        <translation>जोखिम-तटस्थ अपेक्षा (0) और CVaR_α (1) को मिलाने वाला भार λ in [0, 1]</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="605"/>
+        <source>CVaR quantile (α)</source>
+        <translation>CVaR क्वांटाइल (α)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="618"/>
+        <source>Tail probability quantile α in (0, 1] for Conditional Value-at-Risk</source>
+        <translation>Conditional Value-at-Risk के लिए पूंछ संभाव्यता क्वांटाइल α in (0, 1]</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="646"/>
+        <source>Terminal water value</source>
+        <translation>टर्मिनल जल मान</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="659"/>
+        <source>Marginal terminal water value slope appended after the final stage</source>
+        <translation>अंतिम चरण के बाद जोड़ा गया सीमांत टर्मिनल जल मान ढलान</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="662"/>
+        <source> LP/m3</source>
+        <translation>LP/m3</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="690"/>
+        <source>Terminal battery value</source>
+        <translation>टर्मिनल बैटरी मान</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="703"/>
+        <source>Marginal terminal battery energy value slope appended after the final stage</source>
+        <translation>अंतिम चरण के बाद जोड़ा गया सीमांत टर्मिनल बैटरी ऊर्जा मान ढलान</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="706"/>
+        <source> curr/MWh</source>
+        <translation>curr/MWh</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="734"/>
+        <source>Max cuts/stage (0=All)</source>
+        <translation>अधिकतम कट/चरण (0=सभी)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="747"/>
+        <source>Maximum number of Benders cuts retained per stage after pruning (0 keeps all non-dominated cuts)</source>
+        <translation>छँटाई के बाद प्रति चरण बनाए रखा गया Benders कट की अधिकतम संख्या (0 सभी गैर-प्रभुत्वकारी कट रखता है)</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="769"/>
+        <source>Wrap Stage-0 storage subgradients around to the final stage to prevent end-of-horizon storage depletion</source>
+        <translation>क्षितिज के अंत में भंडारण की कमी को रोकने के लिए चरण-0 भंडारण उप-ढाल को अंतिम चरण तक लपेटें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="772"/>
+        <source>Cyclic horizon</source>
+        <translation>चक्रीय क्षितिज</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="785"/>
+        <source>Periodically prune dominated Benders cuts across visited trial states</source>
+        <translation>विज़िट किए गए परीक्षण अवस्थाओं में फैले प्रभुत्वकारी Benders कट को समय-समय पर छँटाई करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/sddp_settings_ui.ui" line="788"/>
+        <source>Prune dominated cuts</source>
+        <translation>प्रभुत्वकारी कट को छँटाई करें</translation>
     </message>
 </context>
 <context>
@@ -9726,6 +16674,219 @@ clc():	clear the console.</source>
     <message>
         <source>The server connection is running, are you sure that you want to stop it?</source>
         <translation>सर्वर कनेक्शन चल रहा है, क्या आप निश्चित हैं कि आप इसे रोकना चाहते हैं?</translation>
+    </message>
+</context>
+<context>
+    <name>ServerWindow</name>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="14"/>
+        <source>Server</source>
+        <translation>सर्वर</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="25"/>
+        <source>Server jobs currently on cue</source>
+        <translation>सर्वर नौकरियां वर्तमान में संकेत पर हैं</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="53"/>
+        <source>Url</source>
+        <translation>यूआरएल</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="60"/>
+        <source>Type here the VeraGrid server URL (ask your IT team)</source>
+        <translation>यहां VeraGrid सर्वर URL टाइप करें (अपनी IT टीम से पूछें)</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="67"/>
+        <source>Port</source>
+        <translation>बंदरगाह</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="74"/>
+        <source>Type here the VeraGrid server Port (ask your IT team)</source>
+        <translation>यहां VeraGrid सर्वर पोर्ट टाइप करें (अपनी IT टीम से पूछें)</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="87"/>
+        <source>Password</source>
+        <translation>पासवर्ड</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="94"/>
+        <source>Type here the VeraGrid server password (ask your IT team)</source>
+        <translation>यहां VeraGrid सर्वर पासवर्ड टाइप करें (अपनी IT टीम से पूछें)</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="104"/>
+        <source>Secure</source>
+        <translation>सुरक्षित</translation>
+    </message>
+    <message>
+        <location filename="../Server/server_window_ui.ui" line="124"/>
+        <source>...</source>
+        <translation>...</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsWindow</name>
+    <message>
+        <location filename="../Settings/settings_window_ui.ui" line="14"/>
+        <source>Settings</source>
+        <translation>सेटिंग्स</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>भाषा</translation>
+    </message>
+    <message>
+        <source>The &quot;from&quot; aggregation has no buses!</source>
+        <translation>&quot;से&quot; एग्रीगेशन में कोई बस नहीं है!</translation>
+    </message>
+    <message>
+        <source>The area &quot;from&quot; has no buses!</source>
+        <translation>क्षेत्र &quot;से&quot; में कोई बस नहीं है!</translation>
+    </message>
+    <message>
+        <source>The area &quot;to&quot; has no buses!</source>
+        <translation>क्षेत्र &quot;को&quot; में कोई बस नहीं है!</translation>
+    </message>
+    <message>
+        <source>There are no compatible areas</source>
+        <translation>कोई संगत क्षेत्र नहीं है</translation>
+    </message>
+    <message>
+        <source>There are no inter-area Branches!</source>
+        <translation>कोई इंटर-एरिया शाखाएँ नहीं हैं!</translation>
+    </message>
+    <message>
+        <source>Cascading</source>
+        <translation>प्रपात</translation>
+    </message>
+    <message>
+        <source>Clustering</source>
+        <translation>क्लस्टरिंग</translation>
+    </message>
+    <message>
+        <source>Contingencies</source>
+        <translation>आकस्मिकताएँ</translation>
+    </message>
+    <message>
+        <source>Dynamics</source>
+        <translation>गतिशीलता</translation>
+    </message>
+    <message>
+        <source>EMT Small-Signal</source>
+        <translation>EMT छोटा-सिग्नल</translation>
+    </message>
+    <message>
+        <source>Harmonics</source>
+        <translation>हार्मोनिक्स</translation>
+    </message>
+    <message>
+        <source>Investments</source>
+        <translation>निवेश</translation>
+    </message>
+    <message>
+        <source>Optimal Power Flow</source>
+        <translation>इष्टतम विद्युत प्रवाह</translation>
+    </message>
+    <message>
+        <source>Power Flow</source>
+        <translation>शक्ति प्रवाह</translation>
+    </message>
+    <message>
+        <source>RMS Small-Signal</source>
+        <translation>RMS छोटा-सिग्नल</translation>
+    </message>
+    <message>
+        <source>Reliability</source>
+        <translation>विश्वसनीयता</translation>
+    </message>
+    <message>
+        <source>Area / Zone Transfer</source>
+        <translation>क्षेत्र / ज़ोन स्थानांतरण</translation>
+    </message>
+    <message>
+        <source>Branch Rating</source>
+        <translation>शाखा रेटिंग</translation>
+    </message>
+    <message>
+        <source>Continuation PF</source>
+        <translation>कंटीन्यूएशन PF</translation>
+    </message>
+    <message>
+        <source>EMT Dynamics</source>
+        <translation>EMT डायनेमिक्स</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>सामान्य</translation>
+    </message>
+    <message>
+        <source>Grid Reduction</source>
+        <translation>ग्रिड न्यूनीकरण</translation>
+    </message>
+    <message>
+        <source>Linear</source>
+        <translation>रैखिक</translation>
+    </message>
+    <message>
+        <source>Linear / PTDF</source>
+        <translation>रैखिक / PTDF</translation>
+    </message>
+    <message>
+        <source>Net Transfer Capacity</source>
+        <translation>नेट ट्रांसफर क्षमता</translation>
+    </message>
+    <message>
+        <source>Nodal Hosting Capacity</source>
+        <translation>नोडल होस्टिंग क्षमता</translation>
+    </message>
+    <message>
+        <source>Node Grouping</source>
+        <translation>नोड समूहीकरण</translation>
+    </message>
+    <message>
+        <source>Nonlinear</source>
+        <translation>गैर-रैखिक</translation>
+    </message>
+    <message>
+        <source>Optimization</source>
+        <translation>इष्टतमीकरण</translation>
+    </message>
+    <message>
+        <source>RMS Dynamics</source>
+        <translation>RMS डायनेमिक्स</translation>
+    </message>
+    <message>
+        <source>SDDP</source>
+        <translation>SDDP</translation>
+    </message>
+    <message>
+        <source>State Estimation</source>
+        <translation>स्टेट एस्टीमेशन</translation>
+    </message>
+    <message>
+        <source>Stochastic PF</source>
+        <translation>स्टोकेस्टिक PF</translation>
+    </message>
+    <message>
+        <source>Topology</source>
+        <translation>टोपोलॉजी</translation>
+    </message>
+    <message>
+        <source>AI connection</source>
+        <translation>AI कनेक्शन</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>कनेक्टेड</translation>
+    </message>
+    <message>
+        <source>Disconnected</source>
+        <translation>डिस्कनेक्टेड</translation>
     </message>
 </context>
 <context>
@@ -10475,6 +17636,146 @@ Modify the number of clusters in the ML settings.</source>
         <source>There are no OPF or NTC results, therefore this operation will not use optimization information.</source>
         <translation>कोई OPF या NTC परिणाम नहीं हैं, इसलिए यह ऑपरेशन अनुकूलन जानकारी का उपयोग नहीं करेगा।</translation>
     </message>
+    <message>
+        <source>Another SDDP simulation is running already...</source>
+        <translation>पहले से ही एक और SDDP सिमुलेशन चल रहा है...</translation>
+    </message>
+    <message>
+        <source>Compiling SDDP stages...</source>
+        <translation>SDDP चरण संकलित किए जा रहे हैं...</translation>
+    </message>
+    <message>
+        <source>Export SDDP Benders Cuts</source>
+        <translation>SDDP बेंडर्स कट निर्यात करें</translation>
+    </message>
+    <message>
+        <source>Exported SDDP Benders cuts to JSON</source>
+        <translation>SDDP बेंडर्स कट JSON में निर्यात किए गए</translation>
+    </message>
+    <message>
+        <source>Import SDDP Benders Cuts</source>
+        <translation>SDDP बेंडर्स कट आयात करें</translation>
+    </message>
+    <message>
+        <source>Imported SDDP Benders cuts from JSON</source>
+        <translation>JSON से SDDP बेंडर्स कट आयात किए गए</translation>
+    </message>
+    <message>
+        <source>JSON Files (*.json)</source>
+        <translation>JSON फ़ाइलें (*.json)</translation>
+    </message>
+    <message>
+        <source>No SDDP Benders cuts available to export</source>
+        <translation>निर्यात करने के लिए कोई SDDP बेंडर्स कट उपलब्ध नहीं है</translation>
+    </message>
+    <message>
+        <source>Running SDDP with only one time step in range</source>
+        <translation>रेंज में केवल एक समय चरण के साथ SDDP चल रहा है</translation>
+    </message>
+    <message>
+        <source>SDDP completed :)</source>
+        <translation>SDDP पूरा हुआ :)</translation>
+    </message>
+    <message>
+        <source>SDDP converged :)</source>
+        <translation>SDDP अभिसरित हुआ :)</translation>
+    </message>
+    <message>
+        <source>SDDP failed to start</source>
+        <translation>SDDP शुरू करने में विफल रहा</translation>
+    </message>
+    <message>
+        <source>SDDP logs</source>
+        <translation>SDDP लॉग</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no SDDP results.</source>
+        <translation>कुछ गलत हो गया, कोई SDDP परिणाम नहीं है।</translation>
+    </message>
+    <message>
+        <source>The grid has no fluid nodes to generate inflow scenarios</source>
+        <translation>ग्रिड में इनफ्लो परिदृश्य उत्पन्न करने के लिए कोई द्रव नोड नहीं है</translation>
+    </message>
+    <message>
+        <source>The grid has no time series to fit PAR(p) scenarios</source>
+        <translation>ग्रिड में PAR(p) परिदृश्य फिट करने के लिए कोई समय श्रृंखला नहीं है</translation>
+    </message>
+    <message>
+        <source>A protection coordination study is already running.</source>
+        <translation>A protection coordination study is already running.</translation>
+    </message>
+    <message>
+        <source>A protection sequence is already running.</source>
+        <translation>A protection sequence is already running.</translation>
+    </message>
+    <message>
+        <source>Add at least one active protection coordination pair in the database.</source>
+        <translation>Add at least one active protection coordination pair in the database.</translation>
+    </message>
+    <message>
+        <source>Add at least one active protection sequence case in the database.</source>
+        <translation>Add at least one active protection sequence case in the database.</translation>
+    </message>
+    <message>
+        <source>Add at least one short-circuit event in the database.</source>
+        <translation>Add at least one short-circuit event in the database.</translation>
+    </message>
+    <message>
+        <source>All cases</source>
+        <translation>All cases</translation>
+    </message>
+    <message>
+        <source>Protection coordination</source>
+        <translation>सुरक्षा समन्वय</translation>
+    </message>
+    <message>
+        <source>Protection coordination failed. Check the simulation log.</source>
+        <translation>Protection coordination failed. Check the simulation log.</translation>
+    </message>
+    <message>
+        <source>Protection operation sequence</source>
+        <translation>Protection operation sequence</translation>
+    </message>
+    <message>
+        <source>Protection sequence cases</source>
+        <translation>Protection sequence cases</translation>
+    </message>
+    <message>
+        <source>Protection sequence failed. Check the simulation log.</source>
+        <translation>Protection sequence failed. Check the simulation log.</translation>
+    </message>
+    <message>
+        <source>Protection sequence failed: </source>
+        <translation>Protection sequence failed: </translation>
+    </message>
+    <message>
+        <source>Some coordination cases could not be evaluated. Check the case report and simulation log.</source>
+        <translation>Some coordination cases could not be evaluated. Check the case report and simulation log.</translation>
+    </message>
+    <message>
+        <source>Some protection sequence cases failed. Check the case report and simulation log.</source>
+        <translation>Some protection sequence cases failed. Check the case report and simulation log.</translation>
+    </message>
+    <message>
+        <source>Another harmonics study is running.</source>
+        <translation>एक और हार्मोनिक्स अध्ययन चल रहा है।</translation>
+    </message>
+    <message>
+        <source>Harmonics 3ph failed</source>
+        <translation>हार्मोनिक्स 3ph विफल</translation>
+    </message>
+    <message>
+        <source>No harmonic results are available.</source>
+        <translation>कोई हार्मोनिक परिणाम उपलब्ध नहीं है।</translation>
+    </message>
+    <message>
+        <source>Select at least one harmonic order.</source>
+        <translation>कम से कम एक हार्मोनिक क्रम चुनें।</translation>
+    </message>
+    <message>
+        <source>The spectrum on a slack generator was ignored.</source>
+        <translation>स्लैक जनरेटर पर स्पेक्ट्रम को अनदेखा किया गया।</translation>
+    </message>
 </context>
 <context>
     <name>SolarPvWizard</name>
@@ -10489,6 +17790,273 @@ Modify the number of clusters in the ML settings.</source>
     <message>
         <source>Power (MW)</source>
         <translation>शक्ति (MW)</translation>
+    </message>
+</context>
+<context>
+    <name>SpecialConfigTabs</name>
+    <message>
+        <source>Core saturation</source>
+        <translation>कोर संतृप्ति</translation>
+    </message>
+    <message>
+        <source>JMarti line configuration</source>
+        <translation>JMarti लाइन विन्यास</translation>
+    </message>
+    <message>
+        <source>Special configuration</source>
+        <translation>विशेष विन्यास</translation>
+    </message>
+    <message>
+        <source>Table configuration</source>
+        <translation>तालिका विन्यास</translation>
+    </message>
+    <message>
+        <source>V-I curve</source>
+        <translation>V-I वक्र</translation>
+    </message>
+    <message>
+        <source>Waveform configuration</source>
+        <translation>वेवफॉर्म विन्यास</translation>
+    </message>
+</context>
+<context>
+    <name>SqliteExportDialogue</name>
+    <message>
+        <source>Export the active circuit to a VeraGrid SQLite database (.sqlite).</source>
+        <translation>सक्रिय सर्किट को एक VeraGrid SQLite डेटाबेस (.sqlite) में निर्यात करें।</translation>
+    </message>
+    <message>
+        <source>SQLite Export</source>
+        <translation>SQLite निर्यात</translation>
+    </message>
+    <message>
+        <source>Sqlite (*.sqlite)</source>
+        <translation>Sqlite (*.sqlite)</translation>
+    </message>
+</context>
+<context>
+    <name>SqliteImportDialogue</name>
+    <message>
+        <source>Import a VeraGrid SQLite database (.sqlite) into VeraGrid.</source>
+        <translation>VeraGrid में एक VeraGrid SQLite डेटाबेस (.sqlite) आयात करें।</translation>
+    </message>
+    <message>
+        <source>SQLite Import</source>
+        <translation>SQLite आयात</translation>
+    </message>
+    <message>
+        <source>Select a VeraGrid SQLite file first.</source>
+        <translation>पहले एक VeraGrid SQLite फ़ाइल चुनें।</translation>
+    </message>
+    <message>
+        <source>Sqlite (*.sqlite)</source>
+        <translation>Sqlite (*.sqlite)</translation>
+    </message>
+</context>
+<context>
+    <name>SsscDeviceEditor</name>
+    <message>
+        <source>SSSC editor</source>
+        <translation>SSSC संपादक</translation>
+    </message>
+</context>
+<context>
+    <name>SsscEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="8"/>
+        <source>SSSC Control</source>
+        <translation>SSSC नियंत्रण</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="12"/>
+        <source>SSSC Parameters &amp; Limits</source>
+        <translation>SSSC पैरामीटर और सीमाएँ</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="14"/>
+        <source>Pfset (MW)</source>
+        <translation>Pfset (MW)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="16"/>
+        <source>Vcr_max (p.u.)</source>
+        <translation>Vcr_max (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="18"/>
+        <source>R (p.u.)</source>
+        <translation>R (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="20"/>
+        <source>X (p.u.)</source>
+        <translation>X (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SsscEditor/sssc_editor_gui.ui" line="29"/>
+        <source>Apply</source>
+        <translation>लागू करें</translation>
+    </message>
+</context>
+<context>
+    <name>StatcomDeviceEditor</name>
+    <message>
+        <source>STATCOM editor</source>
+        <translation>STATCOM संपादक</translation>
+    </message>
+</context>
+<context>
+    <name>StatcomEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="8"/>
+        <source>STATCOM Control</source>
+        <translation>STATCOM नियंत्रण</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="12"/>
+        <source>STATCOM Control &amp; Ratings</source>
+        <translation>STATCOM नियंत्रण और रेटिंग</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="14"/>
+        <source>Voltage control</source>
+        <translation>वोल्टेज नियंत्रण</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="15"/>
+        <source>Regulate Vset</source>
+        <translation>Vset को विनियमित करें</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="16"/>
+        <source>Vset (p.u.)</source>
+        <translation>Vset (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="18"/>
+        <source>Qset (MVAr)</source>
+        <translation>Qset (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="20"/>
+        <source>Qmin (MVAr)</source>
+        <translation>Qmin (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="22"/>
+        <source>Qmax (MVAr)</source>
+        <translation>Qmax (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="24"/>
+        <source>Snom (MVA)</source>
+        <translation>Snom (MVA)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/StatcomEditor/statcom_editor_gui.ui" line="33"/>
+        <source>Apply</source>
+        <translation>लागू करें</translation>
+    </message>
+</context>
+<context>
+    <name>StateEstimationSettingsWidget</name>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="21"/>
+        <source>Max. Iterations</source>
+        <translation>अधिकतम. पुनरावृत्तियाँ</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="31"/>
+        <source>Observability analysis</source>
+        <translation>अवलोकनीयता विश्लेषण</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="101"/>
+        <source>Fixed slack</source>
+        <translation>निश्चित सुस्ती</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="108"/>
+        <source>Solver</source>
+        <translation>सॉल्वर</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="203"/>
+        <source>State estimation</source>
+        <translation>राज्य का अनुमान</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="216"/>
+        <source>Tolerance</source>
+        <translation>सहनशीलता</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="236"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;विधि की त्रुटि सहनशीलता&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="239"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="255"/>
+        <source>Prefer correct</source>
+        <translation>सही पसंद करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="262"/>
+        <source>Add pseudo measurements</source>
+        <translation>छद्म माप जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/state_estimation_settings_ui.ui" line="269"/>
+        <source>Measurements profiling</source>
+        <translation>माप प्रोफ़ाइल</translation>
+    </message>
+</context>
+<context>
+    <name>StochasticSettingsWidget</name>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="34"/>
+        <source>Maximum number of samples</source>
+        <translation>नमूनों की अधिकतम संख्या</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="149"/>
+        <source>Stochastic power flow</source>
+        <translation>स्टोकेस्टिक शक्ति प्रवाह</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="159"/>
+        <source>Voltage variance</source>
+        <translation>वोल्टेज विचरण</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="166"/>
+        <source>Samples</source>
+        <translation>नमूने</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="173"/>
+        <source>Stochastic power flow method</source>
+        <translation>स्टोकेस्टिक पावर प्रवाह विधि</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="180"/>
+        <source>Monte Carlo variance until stop</source>
+        <translation>रुकने तक मोंटे कार्लो विचरण</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="183"/>
+        <source>1e-</source>
+        <translation>1e-</translation>
+    </message>
+    <message>
+        <location filename="../Settings/stochastic_settings_ui.ui" line="199"/>
+        <source>Method</source>
+        <translation>विधि</translation>
     </message>
 </context>
 <context>
@@ -10543,6 +18111,73 @@ Modify the number of clusters in the ML settings.</source>
     <message>
         <source>Voltage (kV)</source>
         <translation>वोल्टेज (kV)</translation>
+    </message>
+    <message>
+        <source>Missing nominal voltage</source>
+        <translation>नाममात्र वोल्टेज गुम</translation>
+    </message>
+    <message>
+        <source>Nominal voltage for bus {0}:</source>
+        <translation>बस {0} के लिए नाममात्र वोल्टेज:</translation>
+    </message>
+    <message>
+        <source>Nominal voltage for voltage level {0} at {1} (also updates its buses):</source>
+        <translation>{1} पर वोल्टेज स्तर {0} के लिए नाममात्र वोल्टेज (इसके बस को भी अपडेट करता है):</translation>
+    </message>
+</context>
+<context>
+    <name>SvcDeviceEditor</name>
+    <message>
+        <source>SVC editor</source>
+        <translation>SVC संपादक</translation>
+    </message>
+</context>
+<context>
+    <name>SvcEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="8"/>
+        <source>SVC Control</source>
+        <translation>SVC नियंत्रण</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="12"/>
+        <source>SVC Control &amp; Susceptance Limits</source>
+        <translation>SVC नियंत्रण और ससेप्टेंस सीमाएँ</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="14"/>
+        <source>Voltage control</source>
+        <translation>वोल्टेज नियंत्रण</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="15"/>
+        <source>Regulate Vset</source>
+        <translation>Vset को विनियमित करें</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="16"/>
+        <source>Vset (p.u.)</source>
+        <translation>Vset (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="18"/>
+        <source>Bset (MVAr @ 1 p.u.)</source>
+        <translation>Bset (MVAr @ 1 p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="20"/>
+        <source>Bmin (MVAr @ 1 p.u.)</source>
+        <translation>Bmin (MVAr @ 1 p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="22"/>
+        <source>Bmax (MVAr @ 1 p.u.)</source>
+        <translation>Bmax (MVAr @ 1 p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SvcEditor/svc_editor_gui.ui" line="31"/>
+        <source>Apply</source>
+        <translation>लागू करें</translation>
     </message>
 </context>
 <context>
@@ -10605,10 +18240,305 @@ Modify the number of clusters in the ML settings.</source>
     </message>
 </context>
 <context>
+    <name>SymbolicBlockTemplateEditor</name>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="14"/>
+        <source>Symbolic Block Template Editor</source>
+        <translation>प्रतीकात्मक ब्लॉक टेम्पलेट संपादक</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="26"/>
+        <source>Import source</source>
+        <translation>स्रोत आयात करें</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="32"/>
+        <source>File</source>
+        <translation>फ़ाइल</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="46"/>
+        <source>Browse...</source>
+        <translation>ब्राउज़...</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="53"/>
+        <source>Source type</source>
+        <translation>स्रोत प्रकार</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="60"/>
+        <source>No file selected</source>
+        <translation>कोई फ़ाइल चयनित नहीं</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="83"/>
+        <source>Domain</source>
+        <translation>डोमेन</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="88"/>
+        <source>Name</source>
+        <translation>नाम</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="93"/>
+        <source>Device type</source>
+        <translation>उपकरण प्रकार</translation>
+    </message>
+    <message>
+        <location filename="../SymbolicBlockTemplateEditor/symbolic_block_template_editor.ui" line="98"/>
+        <source>Comment</source>
+        <translation>टिप्पणी</translation>
+    </message>
+</context>
+<context>
+    <name>SymbolicBlockTemplateEditorDialog</name>
+    <message>
+        <source>EMT</source>
+        <translation>EMT</translation>
+    </message>
+    <message>
+        <source>Every symbolic template requires a name.</source>
+        <translation>प्रत्येक प्रतीकात्मक टेम्पलेट के लिए एक नाम आवश्यक है।</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>आयात</translation>
+    </message>
+    <message>
+        <source>Import symbolic block templates</source>
+        <translation>प्रतीकात्मक ब्लॉक टेम्पलेट आयात करें</translation>
+    </message>
+    <message>
+        <source>No file selected</source>
+        <translation>कोई फ़ाइल चयनित नहीं</translation>
+    </message>
+    <message>
+        <source>No symbolic templates were imported.</source>
+        <translation>कोई प्रतीकात्मक टेम्पलेट आयात नहीं किया गया।</translation>
+    </message>
+    <message>
+        <source>Non-device</source>
+        <translation>गैर-डिवाइस</translation>
+    </message>
+    <message>
+        <source>Non-device templates remain available from the dynamic library. A device type also makes the template available to compatible device template selectors.</source>
+        <translation>गैर-डिवाइस टेम्पलेट डायनेमिक लाइब्रेरी से उपलब्ध रहते हैं। एक डिवाइस प्रकार भी टेम्पलेट को संगत डिवाइस टेम्पलेट चयनकर्ताओं के लिए उपलब्ध कराता है।</translation>
+    </message>
+    <message>
+        <source>RMS</source>
+        <translation>RMS</translation>
+    </message>
+    <message>
+        <source>Select a .vgblock or .veragrid file.</source>
+        <translation>एक .vgblock या .veragrid फ़ाइल चुनें।</translation>
+    </message>
+    <message>
+        <source>Select a symbolic source before importing.</source>
+        <translation>आयात करने से पहले एक प्रतीकात्मक स्रोत चुनें।</translation>
+    </message>
+    <message>
+        <source>Select a valid domain and device type for every template.</source>
+        <translation>प्रत्येक टेम्पलेट के लिए एक वैध डोमेन और डिवाइस प्रकार चुनें।</translation>
+    </message>
+    <message>
+        <source>Symbolic block archive</source>
+        <translation>प्रतीकात्मक ब्लॉक संग्रह</translation>
+    </message>
+    <message>
+        <source>Symbolic template import</source>
+        <translation>प्रतीकात्मक टेम्पलेट आयात</translation>
+    </message>
+    <message>
+        <source>The VeraGrid project could not be loaded: {message}</source>
+        <translation>VeraGrid प्रोजेक्ट लोड नहीं किया जा सका: {message}</translation>
+    </message>
+    <message>
+        <source>The graphical importer requires one packaged root block per .vgblock file.</source>
+        <translation type="vanished">ग्राफ़िकल इंपोर्टर को .vgblock फ़ाइल प्रति एक पैकेज्ड रूट ब्लॉक की आवश्यकता होती है।</translation>
+    </message>
+    <message>
+        <source>The selected VeraGrid project contains no RMS or EMT templates.</source>
+        <translation>चयनित VeraGrid प्रोजेक्ट में कोई RMS या EMT टेम्पलेट नहीं है।</translation>
+    </message>
+    <message>
+        <source>The symbolic template table contains an invalid row.</source>
+        <translation>प्रतीकात्मक टेम्पलेट तालिका में एक अमान्य पंक्ति है।</translation>
+    </message>
+    <message>
+        <source>The symbolic template table is inconsistent with its source.</source>
+        <translation>प्रतीकात्मक टेम्पलेट तालिका अपने स्रोत के साथ असंगत है।</translation>
+    </message>
+    <message>
+        <source>Unsupported symbolic source</source>
+        <translation>असमर्थित प्रतीकात्मक स्रोत</translation>
+    </message>
+    <message>
+        <source>VeraGrid project templates</source>
+        <translation>VeraGrid प्रोजेक्ट टेम्पलेट</translation>
+    </message>
+    <message>
+        <source>VeraGrid symbolic sources (*.vgblock *.veragrid)</source>
+        <translation>VeraGrid प्रतीकात्मक स्रोत (*.vgblock *.veragrid)</translation>
+    </message>
+    <message>
+        <source>VeraGrid symbolic template archive</source>
+        <translation>VeraGrid प्रतीकात्मक टेम्पलेट संग्रह</translation>
+    </message>
+    <message>
+        <source>VeraGrid symbolic templates</source>
+        <translation>VeraGrid प्रतीकात्मक टेम्पलेट</translation>
+    </message>
+    <message>
+        <source>{rms_count} RMS templates and {emt_count} EMT templates will be imported.</source>
+        <translation>{rms_count} RMS टेम्पलेट और {emt_count} EMT टेम्पलेट आयात किए जाएंगे।</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to change the Template domain?</source>
+        <translation>क्या आप टेम्पलेट डोमेन बदलना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>This action changes the template classification from {source_domain} to {target_domain} without adapting its mathematical model or network interface.
+
+RMS phasor connections are not equivalent to EMT instantaneous three-phase ABC connections. This conversion is intended only for domain-independent blocks, such as controllers.
+
+Continue with the conversion?</source>
+        <translation>यह क्रिया टेम्पलेट वर्गीकरण को {source_domain} से {target_domain} में बदल देती है, बिना इसके गणितीय मॉडल या नेटवर्क इंटरफ़ेस को अनुकूलित किए।
+
+RMS फेज़र कनेक्शन EMT तात्कालिक तीन-फेज ABC कनेक्शन के समतुल्य नहीं हैं। यह रूपांतरण केवल डोमेन-स्वतंत्र ब्लॉकों, जैसे नियंत्रकों के लिए अभिप्रेत है।
+
+रूपांतरण के साथ जारी रखें?</translation>
+    </message>
+</context>
+<context>
+    <name>SymbolicBlocksImportDialogue</name>
+    <message>
+        <source>Import symbolic templates from .vgblock or .veragrid files.</source>
+        <translation>.vgblock या .veragrid फ़ाइलों से प्रतीकात्मक टेम्पलेट आयात करें।</translation>
+    </message>
+    <message>
+        <source>Select a symbolic source first.</source>
+        <translation>पहले एक प्रतीकात्मक स्रोत चुनें।</translation>
+    </message>
+    <message>
+        <source>Select symbolic templates</source>
+        <translation>प्रतीकात्मक टेम्पलेट चुनें</translation>
+    </message>
+    <message>
+        <source>Symbolic Blocks Import</source>
+        <translation>प्रतीकात्मक ब्लॉक आयात</translation>
+    </message>
+    <message>
+        <source>Symbolic sources (*.vgblock *.VGBLOCK *.veragrid *.VERAGRID)</source>
+        <translation>प्रतीकात्मक स्रोत (*.vgblock *.VGBLOCK *.veragrid *.VERAGRID)</translation>
+    </message>
+</context>
+<context>
     <name>SyncDialogueWindow</name>
     <message>
         <source>Sync conflicts</source>
         <translation>सिंक्रनाइज़ेशन संघर्ष</translation>
+    </message>
+</context>
+<context>
+    <name>SynchronousCompensatorDeviceEditor</name>
+    <message>
+        <source>Synchronous compensator editor</source>
+        <translation>सिंक्रोनस कंपेंसेटर संपादक</translation>
+    </message>
+</context>
+<context>
+    <name>SynchronousCompensatorEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="8"/>
+        <source>Synchronous Compensator</source>
+        <translation>सिंक्रोनस कंपेंसेटर</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="12"/>
+        <source>Control &amp; Ratings</source>
+        <translation>नियंत्रण और रेटिंग</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="14"/>
+        <source>Voltage control</source>
+        <translation>वोल्टेज नियंत्रण</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="15"/>
+        <source>Regulate Vset</source>
+        <translation>Vset को विनियमित करें</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="16"/>
+        <source>Vset (p.u.)</source>
+        <translation>Vset (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="18"/>
+        <source>Qset (MVAr)</source>
+        <translation>Qset (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="20"/>
+        <source>Qmin (MVAr)</source>
+        <translation>Qmin (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="22"/>
+        <source>Qmax (MVAr)</source>
+        <translation>Qmax (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="24"/>
+        <source>Snom (MVA)</source>
+        <translation>Snom (MVA)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="26"/>
+        <source>Inertia H (s)</source>
+        <translation>जड़ता H (s)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="33"/>
+        <source>Sequence Impedances (p.u. on Snom)</source>
+        <translation>सीक्वेंस प्रतिबाधाएँ (Snom पर p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="35"/>
+        <source>R1</source>
+        <translation>R1</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="37"/>
+        <source>X1</source>
+        <translation>X1</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="39"/>
+        <source>R0</source>
+        <translation>R0</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="41"/>
+        <source>X0</source>
+        <translation>X0</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="43"/>
+        <source>R2</source>
+        <translation>R2</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="45"/>
+        <source>X2</source>
+        <translation>X2</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/SynchronousCompensatorEditor/synchronous_compensator_editor_gui.ui" line="54"/>
+        <source>Apply</source>
+        <translation>लागू करें</translation>
     </message>
 </context>
 <context>
@@ -10685,6 +18615,61 @@ Are you sure?</source>
     </message>
 </context>
 <context>
+    <name>TcscDeviceEditor</name>
+    <message>
+        <source>TCSC editor</source>
+        <translation>TCSC संपादक</translation>
+    </message>
+</context>
+<context>
+    <name>TcscEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="8"/>
+        <source>TCSC Control</source>
+        <translation>TCSC नियंत्रण</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="12"/>
+        <source>TCSC Parameters &amp; Limits</source>
+        <translation>TCSC पैरामीटर और सीमाएँ</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="14"/>
+        <source>Control mode</source>
+        <translation>नियंत्रण मोड</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="16"/>
+        <source>Pfset (MW)</source>
+        <translation>Pfset (MW)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="18"/>
+        <source>R (p.u.)</source>
+        <translation>R (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="20"/>
+        <source>X (p.u.)</source>
+        <translation>X (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="22"/>
+        <source>X_min (p.u.)</source>
+        <translation>X_min (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="24"/>
+        <source>X_max (p.u.)</source>
+        <translation>X_max (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TcscEditor/tcsc_editor_gui.ui" line="33"/>
+        <source>Apply</source>
+        <translation>लागू करें</translation>
+    </message>
+</context>
+<context>
     <name>TemplateDeviceEditor</name>
     <message>
         <source>Device editor</source>
@@ -10728,17 +18713,17 @@ Are you sure?</source>
         <translation>प्रोफ़ाइल</translation>
     </message>
     <message>
-        <location filename="../DeviceEditors/TemplateDeviceEditor/template_device_editor_gui.ui" line="208"/>
+        <location filename="../DeviceEditors/TemplateDeviceEditor/template_device_editor_gui.ui" line="218"/>
         <source>Associations</source>
         <translation>संबद्धताएँ</translation>
     </message>
     <message>
-        <location filename="../DeviceEditors/TemplateDeviceEditor/template_device_editor_gui.ui" line="223"/>
+        <location filename="../DeviceEditors/TemplateDeviceEditor/template_device_editor_gui.ui" line="233"/>
         <source>Association</source>
         <translation>एसोसिएशन</translation>
     </message>
     <message>
-        <location filename="../DeviceEditors/TemplateDeviceEditor/template_device_editor_gui.ui" line="240"/>
+        <location filename="../DeviceEditors/TemplateDeviceEditor/template_device_editor_gui.ui" line="250"/>
         <source>Units</source>
         <translation>इकाइयाँ</translation>
     </message>
@@ -10747,78 +18732,78 @@ Are you sure?</source>
     <name>TimeEventsMain</name>
     <message>
         <source>Copy profile to clipboard</source>
-        <translation>प्रोफ़ाइल को क्लिपबोर्ड पर कॉपी करें</translation>
+        <translation type="vanished">प्रोफ़ाइल को क्लिपबोर्ड पर कॉपी करें</translation>
     </message>
     <message>
         <source>Match</source>
-        <translation>मिलान</translation>
+        <translation type="vanished">मिलान</translation>
     </message>
     <message>
         <source>Message</source>
-        <translation>संदेश</translation>
+        <translation type="vanished">संदेश</translation>
     </message>
     <message>
         <source>The number of clusters in the stored results is different from the specified :(
 Run another clustering analysis.</source>
-        <translation>संग्रहीत परिणामों में क्लस्टरों की संख्या निर्दिष्ट से अलग है :( एक और क्लस्टरिंग विश्लेषण चलाएँ।</translation>
+        <translation type="vanished">संग्रहीत परिणामों में क्लस्टरों की संख्या निर्दिष्ट से अलग है :( एक और क्लस्टरिंग विश्लेषण चलाएँ।</translation>
     </message>
     <message>
         <source>There is no profile displayed, please display one</source>
-        <translation>कोई प्रोफ़ाइल प्रदर्शित नहीं है, कृपया एक प्रदर्शित करें</translation>
+        <translation type="vanished">कोई प्रोफ़ाइल प्रदर्शित नहीं है, कृपया एक प्रदर्शित करें</translation>
     </message>
     <message>
         <source>Are you sure that you want to crop the profiles to the clustered results?
 This cannot be undone.
 Also, the clustering will be removed after this.</source>
-        <translation>क्या आप निश्चित हैं कि आप प्रोफाइल को क्लस्टर्ड परिणामों तक क्रॉप करना चाहते हैं?
+        <translation type="vanished">क्या आप निश्चित हैं कि आप प्रोफाइल को क्लस्टर्ड परिणामों तक क्रॉप करना चाहते हैं?
 इसे पूर्ववत नहीं किया जा सकता है।
 इसके अलावा, क्लस्टरिंग इसके बाद हटा दी जाएगी।</translation>
     </message>
     <message>
         <source>Delete profiles</source>
-        <translation>प्रोफाइल हटाएं</translation>
+        <translation type="vanished">प्रोफाइल हटाएं</translation>
     </message>
     <message>
         <source>Do you want to correct the loads active profile based on the active power profile?</source>
-        <translation>क्या आप सक्रिय पावर प्रोफाइल के आधार पर लोड सक्रिय प्रोफाइल को सही करना चाहते हैं?</translation>
+        <translation type="vanished">क्या आप सक्रिय पावर प्रोफाइल के आधार पर लोड सक्रिय प्रोफाइल को सही करना चाहते हैं?</translation>
     </message>
     <message>
         <source>Paste profile to clipboard</source>
-        <translation>प्रोफाइल को क्लिपबोर्ड पर पेस्ट करें</translation>
+        <translation type="vanished">प्रोफाइल को क्लिपबोर्ड पर पेस्ट करें</translation>
     </message>
     <message>
         <source>Select a time series step to copy to the snapshot</source>
-        <translation>स्नैपशॉट में कॉपी करने के लिए एक टाइम सीरीज़ स्टेप चुनें</translation>
+        <translation type="vanished">स्नैपशॉट में कॉपी करने के लिए एक टाइम सीरीज़ स्टेप चुनें</translation>
     </message>
     <message>
         <source>Set snapshot</source>
-        <translation>स्नैपशॉट सेट करें</translation>
+        <translation type="vanished">स्नैपशॉट सेट करें</translation>
     </message>
     <message>
         <source>The import of profiles from many grid models can only be done if the grid has not profiles :/</source>
-        <translation>कई ग्रिड मॉडल से प्रोफाइल का आयात तभी किया जा सकता है जब ग्रिड में कोई प्रोफाइल न हो :/</translation>
+        <translation type="vanished">कई ग्रिड मॉडल से प्रोफाइल का आयात तभी किया जा सकता है जब ग्रिड में कोई प्रोफाइल न हो :/</translation>
     </message>
     <message>
         <source>There are no objects to which to assign a profile. 
 You need to load or create a grid!</source>
-        <translation>प्रोफाइल असाइन करने के लिए कोई ऑब्जेक्ट नहीं है।
+        <translation type="vanished">प्रोफाइल असाइन करने के लिए कोई ऑब्जेक्ट नहीं है।
 आपको एक ग्रिड लोड या बनाना होगा!</translation>
     </message>
     <message>
         <source>There are no profiles</source>
-        <translation>कोई प्रोफाइल नहीं है</translation>
+        <translation type="vanished">कोई प्रोफाइल नहीं है</translation>
     </message>
     <message>
         <source>Profiles plot</source>
-        <translation>प्रोफाइल प्लॉट</translation>
+        <translation type="vanished">प्रोफाइल प्लॉट</translation>
     </message>
     <message>
         <source>Selected profile values are not numeric</source>
-        <translation>चयनित प्रोफ़ाइल मान संख्यात्मक नहीं हैं</translation>
+        <translation type="vanished">चयनित प्रोफ़ाइल मान संख्यात्मक नहीं हैं</translation>
     </message>
     <message>
         <source>Selected profiles cannot be charted</source>
-        <translation>चयनित प्रोफ़ाइल को चार्ट नहीं किया जा सकता</translation>
+        <translation type="vanished">चयनित प्रोफ़ाइल को चार्ट नहीं किया जा सकता</translation>
     </message>
 </context>
 <context>
@@ -10952,6 +18937,29 @@ You need to load or create a grid!</source>
     <message>
         <source>Wire positions</source>
         <translation>तार की स्थिति</translation>
+    </message>
+</context>
+<context>
+    <name>TransferSettingsWidget</name>
+    <message>
+        <location filename="../Settings/transfer_settings_ui.ui" line="6"/>
+        <source>Area transfer settings</source>
+        <translation>क्षेत्र स्थानांतरण सेटिंग्स</translation>
+    </message>
+    <message>
+        <location filename="../Settings/transfer_settings_ui.ui" line="113"/>
+        <source>Transfer configuration</source>
+        <translation>कॉन्फ़िगरेशन स्थानांतरित करें</translation>
+    </message>
+    <message>
+        <location filename="../Settings/transfer_settings_ui.ui" line="158"/>
+        <source>From</source>
+        <translation>से</translation>
+    </message>
+    <message>
+        <location filename="../Settings/transfer_settings_ui.ui" line="193"/>
+        <source>To</source>
+        <translation>को</translation>
     </message>
 </context>
 <context>
@@ -11201,6 +19209,33 @@ You need to load or create a grid!</source>
     </message>
 </context>
 <context>
+    <name>TransformerNWDeviceEditor</name>
+    <message>
+        <source>Complete every impedance row before applying it.</source>
+        <translation>इसे लागू करने से पहले प्रत्येक प्रतिबाधा पंक्ति पूरी करें।</translation>
+    </message>
+    <message>
+        <source>Impedance rows require integer indices and numeric R and X values.</source>
+        <translation>प्रतिबाधा पंक्तियों के लिए पूर्णांक सूचकांक और संख्यात्मक R और X मान आवश्यक हैं।</translation>
+    </message>
+    <message>
+        <source>Internal impedances</source>
+        <translation>आंतरिक प्रतिबाधाएँ</translation>
+    </message>
+    <message>
+        <source>Internal impedances applied.</source>
+        <translation>आंतरिक प्रतिबाधाएँ लागू की गईं।</translation>
+    </message>
+    <message>
+        <source>Select an impedance row to remove.</source>
+        <translation>हटाने के लिए एक प्रतिबाधा पंक्ति चुनें।</translation>
+    </message>
+    <message>
+        <source>Transformer NW editor</source>
+        <translation>ट्रांसफार्मर NW संपादक</translation>
+    </message>
+</context>
+<context>
     <name>TransformerNWGraphicItem</name>
     <message>
         <source>Do you want to update the time series active status accordingly?</source>
@@ -11209,6 +19244,49 @@ You need to load or create a grid!</source>
     <message>
         <source>Update time series active status</source>
         <translation>समय श्रृंखला सक्रिय स्थिति अपडेट करें</translation>
+    </message>
+</context>
+<context>
+    <name>TransformerNWImpedancesWidget</name>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="9"/>
+        <source>Each row defines the impedance between winding indices i and j in p.u.</source>
+        <translation>प्रत्येक पंक्ति p.u. में वाइंडिंग इंडेक्स i और j के बीच प्रतिबाधा को परिभाषित करती है।</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="26"/>
+        <source>i</source>
+        <translation>i</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="31"/>
+        <source>j</source>
+        <translation>j</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="36"/>
+        <source>R (p.u.)</source>
+        <translation>R (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="41"/>
+        <source>X (p.u.)</source>
+        <translation>X (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="51"/>
+        <source>Add row</source>
+        <translation>पंक्ति जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="58"/>
+        <source>Remove row</source>
+        <translation>पंक्ति हटाएँ</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/TransformerNWEditor/transformer_nw_impedances_editor.ui" line="78"/>
+        <source>Apply</source>
+        <translation>लागू करें</translation>
     </message>
 </context>
 <context>
@@ -11248,6 +19326,25 @@ You need to load or create a grid!</source>
     <message>
         <source>UCTE export</source>
         <translation>UCTE निर्यात</translation>
+    </message>
+</context>
+<context>
+    <name>UcteImportDialogue</name>
+    <message>
+        <source>Import a UCTE grid exchange file (.uct) into VeraGrid.</source>
+        <translation>VeraGrid में एक UCTE ग्रिड एक्सचेंज फ़ाइल (.uct) आयात करें।</translation>
+    </message>
+    <message>
+        <source>Select a UCTE file first.</source>
+        <translation>पहले एक UCTE फ़ाइल चुनें।</translation>
+    </message>
+    <message>
+        <source>UCTE (*.uct *.UCT *.ucte *.UCTE)</source>
+        <translation>UCTE (*.uct *.UCT *.ucte *.UCTE)</translation>
+    </message>
+    <message>
+        <source>UCTE Import</source>
+        <translation>UCTE आयात</translation>
     </message>
 </context>
 <context>
@@ -11399,45 +19496,169 @@ You need to load or create a grid!</source>
     </message>
 </context>
 <context>
+    <name>UpfcDeviceEditor</name>
+    <message>
+        <source>UPFC editor</source>
+        <translation>UPFC संपादक</translation>
+    </message>
+</context>
+<context>
+    <name>UpfcEditorWidget</name>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="8"/>
+        <source>UPFC Control</source>
+        <translation>UPFC नियंत्रण</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="12"/>
+        <source>UPFC Control &amp; Limits</source>
+        <translation>UPFC नियंत्रण और सीमाएँ</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="14"/>
+        <source>Control mode</source>
+        <translation>नियंत्रण मोड</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="16"/>
+        <source>Vsh (p.u.)</source>
+        <translation>Vsh (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="18"/>
+        <source>Pfset (MW)</source>
+        <translation>Pfset (MW)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="20"/>
+        <source>Qfset (MVAr)</source>
+        <translation>Qfset (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="22"/>
+        <source>Qsh_min (MVAr)</source>
+        <translation>Qsh_min (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="24"/>
+        <source>Qsh_max (MVAr)</source>
+        <translation>Qsh_max (MVAr)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="26"/>
+        <source>Vcr_max (p.u.)</source>
+        <translation>Vcr_max (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="28"/>
+        <source>Vcr_mag (p.u.)</source>
+        <translation>Vcr_mag (p.u.)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="30"/>
+        <source>Vcr_angle (deg)</source>
+        <translation>Vcr_angle (deg)</translation>
+    </message>
+    <message>
+        <location filename="../DeviceEditors/UpfcEditor/upfc_editor_gui.ui" line="39"/>
+        <source>Apply</source>
+        <translation>लागू करें</translation>
+    </message>
+</context>
+<context>
+    <name>UserSymbolicTemplateExportDialog</name>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/user_symbolic_template_export_dialog.ui" line="14"/>
+        <source>Export Symbolic Template</source>
+        <translation>प्रतीकात्मक टेम्पलेट निर्यात करें</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/user_symbolic_template_export_dialog.ui" line="22"/>
+        <source>Device type</source>
+        <translation>उपकरण प्रकार</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/user_symbolic_template_export_dialog.ui" line="29"/>
+        <source>Non-device templates remain available from the dynamic library. A device type also makes the template available to compatible device template selectors.</source>
+        <translation>गैर-डिवाइस टेम्पलेट डायनेमिक लाइब्रेरी से उपलब्ध रहते हैं। एक डिवाइस प्रकार भी टेम्पलेट को संगत डिवाइस टेम्पलेट चयनकर्ताओं के लिए उपलब्ध कराता है।</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/user_symbolic_template_export_dialog.ui" line="36"/>
+        <source>Comment</source>
+        <translation>टिप्पणी</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/user_symbolic_template_export_dialog.ui" line="43"/>
+        <source>Optional description of the symbolic template</source>
+        <translation>प्रतीकात्मक टेम्पलेट का वैकल्पिक विवरण</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>निर्यात</translation>
+    </message>
+    <message>
+        <source>Non-device</source>
+        <translation>गैर-डिवाइस</translation>
+    </message>
+    <message>
+        <source>This symbolic block has no physical-device boundary and will remain available from the dynamic library.</source>
+        <translation>इस प्रतीकात्मक ब्लॉक की कोई भौतिक-डिवाइस सीमा नहीं है और यह डायनेमिक लाइब्रेरी से उपलब्ध रहेगा।</translation>
+    </message>
+</context>
+<context>
     <name>ValidationSectionDialog</name>
     <message>
         <source>Issues found in this section</source>
         <translation type="vanished">इस अनुभाग में समस्याएँ मिलीं</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="20"/>
         <source>Model Consistency Validation</source>
-        <translation>मॉडल स्थिरता सत्यापन</translation>
+        <translation type="vanished">मॉडल स्थिरता सत्यापन</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="31"/>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="20"/>
+        <source>Model Validation and Inspection</source>
+        <translation>मॉडल सत्यापन और निरीक्षण</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="32"/>
+        <source>Validate</source>
+        <translation>सत्यापित करें</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="42"/>
         <source>Check the edited model&apos;s equation counts, variable names, parameter mappings, and variable initialization. This report is informational and does not block saving the model.</source>
         <translation>संपादित मॉडल के समीकरणों की संख्या, चर नामों, पैरामीटर मैपिंग और चर आरंभीकरण की जाँच करें। यह रिपोर्ट केवल सूचनात्मक है और मॉडल को सहेजने को नहीं रोकती है।</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="53"/>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="64"/>
         <source>Show:</source>
         <translation>दिखाएँ:</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="60"/>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="71"/>
         <source>Filter validation results by check</source>
         <translation>जाँच द्वारा सत्यापन परिणामों को फ़िल्टर करें</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="85"/>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="96"/>
         <source>No validation results match this filter.</source>
         <translation>कोई सत्यापन परिणाम इस फ़िल्टर से मेल नहीं खाता।</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="95"/>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="106"/>
         <source>Show issues in the model</source>
         <translation>मॉडल में समस्याएँ दिखाएँ</translation>
     </message>
     <message>
-        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="96"/>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="107"/>
         <source>Show Issues</source>
         <translation>समस्याएँ दिखाएँ</translation>
+    </message>
+    <message>
+        <location filename="../DynamicModelEditor/Editor/dynamic_editor_validation_dialog.ui" line="121"/>
+        <source>Inspect model</source>
+        <translation>मॉडल निरीक्षण करें</translation>
     </message>
     <message>
         <source>Run an informational validation of the edited model structure, mappings, initialization, and port connectivity. This check reports issues but does not block saving the model.</source>
@@ -11493,6 +19714,25 @@ You need to load or create a grid!</source>
     </message>
 </context>
 <context>
+    <name>VeraGridImportDialogue</name>
+    <message>
+        <source>Import a VeraGrid or legacy GridCal project.</source>
+        <translation>एक VeraGrid या लेगेसी GridCal प्रोजेक्ट आयात करें।</translation>
+    </message>
+    <message>
+        <source>Select a VeraGrid project first.</source>
+        <translation>पहले एक VeraGrid प्रोजेक्ट चुनें।</translation>
+    </message>
+    <message>
+        <source>VeraGrid Project Import</source>
+        <translation>VeraGrid प्रोजेक्ट आयात</translation>
+    </message>
+    <message>
+        <source>VeraGrid projects (*.veragrid *.VERAGRID *.gridcal *.GRIDCAL)</source>
+        <translation>VeraGrid प्रोजेक्ट्स (*.veragrid *.VERAGRID *.gridcal *.GRIDCAL)</translation>
+    </message>
+</context>
+<context>
     <name>VeraGridMainGUI</name>
     <message>
         <source>Are you sure that you want to exit VeraGrid?</source>
@@ -11521,6 +19761,1106 @@ You need to load or create a grid!</source>
     <message>
         <source>Some operations are still stopping. Try again after they finish.</source>
         <translation>कुछ ऑपरेशन अभी भी रुक रहे हैं। कृपया समाप्त होने के बाद पुनः प्रयास करें।</translation>
+    </message>
+    <message>
+        <source>A protection coordination study is already running.</source>
+        <translation>A protection coordination study is already running.</translation>
+    </message>
+    <message>
+        <source>A protection sequence is already running.</source>
+        <translation>A protection sequence is already running.</translation>
+    </message>
+    <message>
+        <source>Add at least one active protection coordination pair in the database.</source>
+        <translation>Add at least one active protection coordination pair in the database.</translation>
+    </message>
+    <message>
+        <source>Add at least one active protection sequence case in the database.</source>
+        <translation>Add at least one active protection sequence case in the database.</translation>
+    </message>
+    <message>
+        <source>Add at least one short-circuit event in the database.</source>
+        <translation>Add at least one short-circuit event in the database.</translation>
+    </message>
+    <message>
+        <source>Adequacy studies need time data...</source>
+        <translation>पर्याप्तता अध्ययन (Adequacy studies) के लिए समय डेटा की आवश्यकता है...</translation>
+    </message>
+    <message>
+        <source>All cases</source>
+        <translation>All cases</translation>
+    </message>
+    <message>
+        <source>An EMT simulation cannot run without an EMT Events Group. Go to Events -&gt; Add EMT event and add a group, even if it contains no events.</source>
+        <translation>EMT इवेंट ग्रुप के बिना EMT सिमुलेशन नहीं चल सकता। इवेंट्स -&gt; EMT इवेंट जोड़ें पर जाएं और एक समूह जोड़ें, भले ही इसमें कोई इवेंट न हो।</translation>
+    </message>
+    <message>
+        <source>An RMS simulation cannot run without an RMS Events Group. Go to Events -&gt; Add RMS event and add a group, even if it contains no events.</source>
+        <translation>RMS इवेंट ग्रुप के बिना RMS सिमुलेशन नहीं चल सकता। इवेंट्स -&gt; RMS इवेंट जोड़ें पर जाएं और एक समूह जोड़ें, भले ही इसमें कोई इवेंट न हो।</translation>
+    </message>
+    <message>
+        <source>Another ATC time series is being executed now...</source>
+        <translation>एक अन्य ATC समय श्रृंखला (time series) निष्पादित की जा रही है...</translation>
+    </message>
+    <message>
+        <source>Another EMT simulation is running already...</source>
+        <translation>एक अन्य EMT सिमुलेशन पहले से चल रहा है...</translation>
+    </message>
+    <message>
+        <source>Another LODF is being executed now...</source>
+        <translation>एक अन्य LODF निष्पादित किया जा रहा है...</translation>
+    </message>
+    <message>
+        <source>Another Monte Carlo simulation is running...</source>
+        <translation>एक अन्य मोंटे कार्लो सिमुलेशन चल रहा है...</translation>
+    </message>
+    <message>
+        <source>Another OPF is being run...</source>
+        <translation>एक अन्य OPF चलाया जा रहा है...</translation>
+    </message>
+    <message>
+        <source>Another OPF time series is running already...</source>
+        <translation>एक अन्य OPF समय श्रृंखला पहले से चल रही है...</translation>
+    </message>
+    <message>
+        <source>Another Optimal NCT time series is being run...</source>
+        <translation>एक अन्य Optimal NCT समय श्रृंखला चलाई जा रही है...</translation>
+    </message>
+    <message>
+        <source>Another PTDF is being executed now...</source>
+        <translation>एक अन्य PTDF निष्पादित किया जा रहा है...</translation>
+    </message>
+    <message>
+        <source>Another PTDF time series is being executed now...</source>
+        <translation>एक अन्य PTDF समय श्रृंखला अभी चल रही है...</translation>
+    </message>
+    <message>
+        <source>Another SDDP simulation is running already...</source>
+        <translation>पहले से ही एक और SDDP सिमुलेशन चल रहा है...</translation>
+    </message>
+    <message>
+        <source>Another Small-Signal stability analysis EMT simulation is running already...</source>
+        <translation>एक अन्य Small-Signal stability analysis EMT सिमुलेशन पहले से चल रहा है...</translation>
+    </message>
+    <message>
+        <source>Another Small-Signal stability analysis simulation is running already...</source>
+        <translation>एक अन्य Small-Signal stability analysis सिमुलेशन पहले से चल रहा है...</translation>
+    </message>
+    <message>
+        <source>Another catalogue optimization is already running...</source>
+        <translation>एक अन्य कैटलॉग ऑप्टिमाइज़ेशन पहले से चल रहा है...</translation>
+    </message>
+    <message>
+        <source>Another clustering is being executed now...</source>
+        <translation>एक अन्य क्लस्टरिंग निष्पादित की जा रही है...</translation>
+    </message>
+    <message>
+        <source>Another contingency analysis is being executed now...</source>
+        <translation>एक अन्य आकस्मिकता विश्लेषण (contingency analysis) निष्पादित किया जा रहा है...</translation>
+    </message>
+    <message>
+        <source>Another harmonics study is running.</source>
+        <translation>एक और हार्मोनिक्स अध्ययन चल रहा है।</translation>
+    </message>
+    <message>
+        <source>Another inputs analysis is being run...</source>
+        <translation>एक अन्य इनपुट विश्लेषण चलाया जा रहा है...</translation>
+    </message>
+    <message>
+        <source>Another nodal capacity study is being run...</source>
+        <translation>एक अन्य नोडल क्षमता अध्ययन (nodal capacity study) चलाया जा रहा है...</translation>
+    </message>
+    <message>
+        <source>Another reliability study is running already...</source>
+        <translation>एक अन्य विश्वसनीयता अध्ययन (reliability study) पहले से चल रहा है...</translation>
+    </message>
+    <message>
+        <source>Another rms simulation is running already...</source>
+        <translation>एक अन्य rms सिमुलेशन पहले से चल रहा है...</translation>
+    </message>
+    <message>
+        <source>Another short circuit is being executed now...</source>
+        <translation>एक अन्य शॉर्ट सर्किट अभी चल रहा है...</translation>
+    </message>
+    <message>
+        <source>Another simulation of the same type is running...</source>
+        <translation>इसी प्रकार का एक अन्य सिमुलेशन चल रहा है...</translation>
+    </message>
+    <message>
+        <source>Another three-phase time series power flow is being executed now...</source>
+        <translation>एक अन्य तीन-फेज समय श्रृंखला पावर फ्लो निष्पादित किया जा रहा है...</translation>
+    </message>
+    <message>
+        <source>Another time series power flow is being executed now...</source>
+        <translation>एक अन्य समय श्रृंखला पावर फ्लो निष्पादित किया जा रहा है...</translation>
+    </message>
+    <message>
+        <source>Another voltage collapse simulation is running...</source>
+        <translation>एक अन्य वोल्टेज कोलैप्स सिमुलेशन चल रहा है...</translation>
+    </message>
+    <message>
+        <source>Cannot colour because the PTDF results have zero time steps :/</source>
+        <translation>रंग नहीं किया जा सकता क्योंकि PTDF परिणामों में शून्य समय चरण हैं :/</translation>
+    </message>
+    <message>
+        <source>Catalogue optimization</source>
+        <translation>कैटलॉग अनुकूलन</translation>
+    </message>
+    <message>
+        <source>Catalogue optimization requires an active schematic diagram with a selection.</source>
+        <translation>कैटलॉग ऑप्टिमाइज़ेशन के लिए चयन के साथ एक सक्रिय योजनाबद्ध आरेख की आवश्यकता है।</translation>
+    </message>
+    <message>
+        <source>Check the selected start and finnish time series indices.</source>
+        <translation>चयनित प्रारंभ और समाप्ति समय श्रृंखला सूचकांक (indices) की जाँच करें।</translation>
+    </message>
+    <message>
+        <source>Clustering</source>
+        <translation>क्लस्टरिंग</translation>
+    </message>
+    <message>
+        <source>Compiling the grid...</source>
+        <translation>ग्रिड को संकलित किया जा रहा है...</translation>
+    </message>
+    <message>
+        <source>Continuation Power Flow</source>
+        <translation>निरंतर पावर फ्लो</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation>डेटा</translation>
+    </message>
+    <message>
+        <source>Emt simulation</source>
+        <translation>EMT सिमुलेशन</translation>
+    </message>
+    <message>
+        <source>Excel (*.xlsx)</source>
+        <translation>Excel (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Excel file (*.xlsx)</source>
+        <translation>एक्सेल फ़ाइल (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Fluid nodes are ignored for nonlinear OPF</source>
+        <translation>नॉनलीनियर OPF के लिए फ्लुइड नोड्स को अनदेखा किया जाता है</translation>
+    </message>
+    <message>
+        <source>Fluid nodes are ignored for this simulation</source>
+        <translation>इस सिमुलेशन के लिए फ्लुइड नोड्स को अनदेखा किया जाता है</translation>
+    </message>
+    <message>
+        <source>For this simulation, you need to select some buses from the interface</source>
+        <translation>इस सिमुलेशन के लिए, आपको इंटरफ़ेस से कुछ बसें चुननी होंगी।</translation>
+    </message>
+    <message>
+        <source>Fuse devices</source>
+        <translation>फ़्यूज़ डिवाइस</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>ग्रिड</translation>
+    </message>
+    <message>
+        <source>Harmonics 3ph</source>
+        <translation>हार्मोनिक्स 3ph</translation>
+    </message>
+    <message>
+        <source>Harmonics 3ph failed</source>
+        <translation>हार्मोनिक्स 3ph विफल</translation>
+    </message>
+    <message>
+        <source>Investments evaluation failed. Check the logs for details.</source>
+        <translation>निवेश मूल्यांकन विफल रहा। विवरण के लिए लॉग जांचें।</translation>
+    </message>
+    <message>
+        <source>Investments evaluation finished without results.</source>
+        <translation>निवेश मूल्यांकन बिना परिणामों के समाप्त हुआ।</translation>
+    </message>
+    <message>
+        <source>Linear OPF and power flow investment studies need time data...</source>
+        <translation>लीनियर OPF और पावर फ्लो निवेश अध्ययन को समय डेटा की आवश्यकता होती है...</translation>
+    </message>
+    <message>
+        <source>Linear OPF investment studies need time data...</source>
+        <translation>रैखिक OPF निवेश अध्ययन (investment studies) के लिए समय डेटा की आवश्यकता है...</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>संदेश</translation>
+    </message>
+    <message>
+        <source>Model v. {model_version}</source>
+        <translation>मॉडल सं. {model_version}</translation>
+    </message>
+    <message>
+        <source>No from areas!</source>
+        <translation>कोई स्रोत क्षेत्र नहीं!</translation>
+    </message>
+    <message>
+        <source>No harmonic results are available.</source>
+        <translation>कोई हार्मोनिक परिणाम उपलब्ध नहीं है।</translation>
+    </message>
+    <message>
+        <source>No problems were detected, therefore no storage is suggested</source>
+        <translation>कोई समस्या का पता नहीं चला, इसलिए कोई स्टोरेज सुझाया नहीं गया है।</translation>
+    </message>
+    <message>
+        <source>No results for the three-phase time series simulation.</source>
+        <translation>तीन-फेज समय श्रृंखला सिमुलेशन के लिए कोई परिणाम नहीं।</translation>
+    </message>
+    <message>
+        <source>No results for the time series simulation.</source>
+        <translation>समय श्रृंखला सिमुलेशन के लिए कोई परिणाम नहीं।</translation>
+    </message>
+    <message>
+        <source>No to areas!</source>
+        <translation>कोई गंतव्य क्षेत्र नहीं!</translation>
+    </message>
+    <message>
+        <source>Nodal capacity failed to start</source>
+        <translation>नोडल क्षमता शुरू नहीं हो सकी</translation>
+    </message>
+    <message>
+        <source>Nodal capacity logs</source>
+        <translation>नोडल क्षमता लॉग</translation>
+    </message>
+    <message>
+        <source>Nodal capacity time series failed to start</source>
+        <translation>नोडल क्षमता टाइम सीरीज़ शुरू नहीं हो सकी</translation>
+    </message>
+    <message>
+        <source>Nodal capacity time series logs</source>
+        <translation>नोडल क्षमता टाइम सीरीज़ लॉग</translation>
+    </message>
+    <message>
+        <source>Nodal hosting capacity</source>
+        <translation>नोडल होस्टिंग क्षमता</translation>
+    </message>
+    <message>
+        <source>Nothing to simulate...</source>
+        <translation>सिमुलेट करने के लिए कुछ नहीं...</translation>
+    </message>
+    <message>
+        <source>OPF results to power flow</source>
+        <translation>पावर फ्लो में OPF परिणाम</translation>
+    </message>
+    <message>
+        <source>OPF time series failed to start</source>
+        <translation>OPF टाइम सीरीज़ शुरू नहीं हो सकी</translation>
+    </message>
+    <message>
+        <source>OPF time series logs</source>
+        <translation>OPF टाइम सीरीज़ लॉग</translation>
+    </message>
+    <message>
+        <source>Objective not supported yet :/</source>
+        <translation>उद्देश्य अभी समर्थित नहीं है :/</translation>
+    </message>
+    <message>
+        <source>Open file</source>
+        <translation>फ़ाइल खोलें</translation>
+    </message>
+    <message>
+        <source>Optimal power flow converged :)</source>
+        <translation>इष्टतम पावर फ्लो अभिसरण (converged) हो गया :)</translation>
+    </message>
+    <message>
+        <source>Optimal power flow failed to start</source>
+        <translation>ऑप्टिमल पावर फ्लो शुरू नहीं हो सका</translation>
+    </message>
+    <message>
+        <source>Optimal power flow logs</source>
+        <translation>ऑप्टिमल पावर फ्लो लॉग</translation>
+    </message>
+    <message>
+        <source>Optimal power flow not converged :/
+Check that all Branches have rating and 
+that the generator bounds are ok.
+You may also use the diagnostic tool (F8)</source>
+        <translation>इष्टतम पावर फ्लो अभिसरण नहीं हुआ :/
+जाँच करें कि सभी शाखाओं (Branches) की रेटिंग है और
+कि जनरेटर सीमाएँ (generator bounds) ठीक हैं। आप डायग्नोस्टिक टूल (F8) का भी उपयोग कर सकते हैं।</translation>
+    </message>
+    <message>
+        <source>Power flow</source>
+        <translation>शक्ति प्रवाह</translation>
+    </message>
+    <message>
+        <source>Power flow 3ph converged :)</source>
+        <translation>पावर फ्लो 3फेज अभिसरण हो गया :)</translation>
+    </message>
+    <message>
+        <source>Power flow 3ph failed</source>
+        <translation>3-फेज पावर फ्लो विफल</translation>
+    </message>
+    <message>
+        <source>Power flow 3ph not converged :/</source>
+        <translation>पावर फ्लो 3फेज अभिसरण नहीं हुआ :/</translation>
+    </message>
+    <message>
+        <source>Power flow converged :)</source>
+        <translation>पावर फ्लो अभिसरण हो गया :)</translation>
+    </message>
+    <message>
+        <source>Power flow not converged :/</source>
+        <translation>पावर फ्लो अभिसरण नहीं हुआ :/</translation>
+    </message>
+    <message>
+        <source>Protection coordination</source>
+        <translation>सुरक्षा समन्वय</translation>
+    </message>
+    <message>
+        <source>Protection coordination failed. Check the simulation log.</source>
+        <translation>Protection coordination failed. Check the simulation log.</translation>
+    </message>
+    <message>
+        <source>Protection operation sequence</source>
+        <translation>Protection operation sequence</translation>
+    </message>
+    <message>
+        <source>Protection sequence cases</source>
+        <translation>Protection sequence cases</translation>
+    </message>
+    <message>
+        <source>Protection sequence failed. Check the simulation log.</source>
+        <translation>Protection sequence failed. Check the simulation log.</translation>
+    </message>
+    <message>
+        <source>Protection sequence failed: </source>
+        <translation>Protection sequence failed: </translation>
+    </message>
+    <message>
+        <source>RMS pre simulation check</source>
+        <translation>RMS प्री-सिमुलेशन जांच</translation>
+    </message>
+    <message>
+        <source>Reliability studies need time data...</source>
+        <translation>विश्वसनीयता अध्ययन (Reliability studies) के लिए समय डेटा की आवश्यकता है...</translation>
+    </message>
+    <message>
+        <source>Remote results received!</source>
+        <translation>दूरस्थ परिणाम प्राप्त हुए!</translation>
+    </message>
+    <message>
+        <source>Results</source>
+        <translation>परिणाम</translation>
+    </message>
+    <message>
+        <source>Results to set into the power flow:</source>
+        <translation>पावर फ्लो में सेट करने के लिए परिणाम:</translation>
+    </message>
+    <message>
+        <source>Rms simulation</source>
+        <translation>RMS सिमुलेशन</translation>
+    </message>
+    <message>
+        <source>Run a linear analysis to enable filter contingencies by sensitivity</source>
+        <translation>संवेदनशीलता (sensitivity) द्वारा फ़िल्टर आकस्मिकताओं (filter contingencies) को सक्षम करने के लिए एक रैखिक विश्लेषण चलाएँ।</translation>
+    </message>
+    <message>
+        <source>Run a power flow simulation first.
+The results are needed to initialize this simulation.</source>
+        <translation>पहले एक पावर फ्लो सिमुलेशन चलाएँ। इस सिमुलेशन को शुरू करने के लिए परिणामों की आवश्यकता है।</translation>
+    </message>
+    <message>
+        <source>Running OPF time series with only one time step in range</source>
+        <translation>रेंज में केवल एक टाइम स्टेप के साथ OPF टाइम सीरीज़ चल रही है</translation>
+    </message>
+    <message>
+        <source>Running SDDP with only one time step in range</source>
+        <translation>रेंज में केवल एक समय चरण के साथ SDDP चल रहा है</translation>
+    </message>
+    <message>
+        <source>SDDP completed :)</source>
+        <translation>SDDP पूरा हुआ :)</translation>
+    </message>
+    <message>
+        <source>SDDP converged :)</source>
+        <translation>SDDP अभिसरित हुआ :)</translation>
+    </message>
+    <message>
+        <source>SDDP failed to start</source>
+        <translation>SDDP शुरू करने में विफल रहा</translation>
+    </message>
+    <message>
+        <source>SDDP logs</source>
+        <translation>SDDP लॉग</translation>
+    </message>
+    <message>
+        <source>Save file</source>
+        <translation>फ़ाइल सहेजें</translation>
+    </message>
+    <message>
+        <source>Scripting</source>
+        <translation>स्क्रिप्टिंग</translation>
+    </message>
+    <message>
+        <source>Select at least one AC line or two-winding transformer in the schematic before running the catalogue optimization.</source>
+        <translation>कैटलॉग ऑप्टिमाइज़ेशन चलाने से पहले योजनाबद्ध में कम से कम एक AC लाइन या दो-वाइंडिंग ट्रांसफार्मर चुनें।</translation>
+    </message>
+    <message>
+        <source>Select at least one harmonic order.</source>
+        <translation>कम से कम एक हार्मोनिक क्रम चुनें।</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>सेटिंग्स</translation>
+    </message>
+    <message>
+        <source>Short circuit failed:
+</source>
+        <translation>शॉर्ट सर्किट विफल:</translation>
+    </message>
+    <message>
+        <source>Simulation converged for all active simulation groups :)</source>
+        <translation>सभी सक्रिय सिमुलेशन समूहों के लिए सिमुलेशन अभिसरण हो गया :)</translation>
+    </message>
+    <message>
+        <source>Simulation well initialized for all active simulation groups :)</source>
+        <translation>सभी सक्रिय सिमुलेशन समूहों के लिए सिमुलेशन ठीक से आरंभ (initialized) हो गया :)</translation>
+    </message>
+    <message>
+        <source>Small-Signal Stability analysis EMT</source>
+        <translation>स्मॉल-सिग्नल स्टेबिलिटी एनालिसिस EMT</translation>
+    </message>
+    <message>
+        <source>Small-Signal Stability analysis RMS</source>
+        <translation>स्मॉल-सिग्नल स्टेबिलिटी एनालिसिस RMS</translation>
+    </message>
+    <message>
+        <source>Small-Signal stability analysis EMT has finished correctly!</source>
+        <translation>Small-Signal stability analysis EMT सफलतापूर्वक समाप्त हो गया!</translation>
+    </message>
+    <message>
+        <source>Small-signal stability EMT pre simulation check</source>
+        <translation>स्मॉल-सिग्नल स्टेबिलिटी EMT प्री-सिमुलेशन जांच</translation>
+    </message>
+    <message>
+        <source>Small-signal stability RMS pre simulation check</source>
+        <translation>स्मॉल-सिग्नल स्टेबिलिटी RMS प्री-सिमुलेशन जांच</translation>
+    </message>
+    <message>
+        <source>Small-signal stability analysis RMS has finished correctly!</source>
+        <translation>Small-signal stability analysis RMS सफलतापूर्वक समाप्त हो गया!</translation>
+    </message>
+    <message>
+        <source>Some coordination cases could not be evaluated. Check the case report and simulation log.</source>
+        <translation>Some coordination cases could not be evaluated. Check the case report and simulation log.</translation>
+    </message>
+    <message>
+        <source>Some protection sequence cases failed. Check the case report and simulation log.</source>
+        <translation>Some protection sequence cases failed. Check the case report and simulation log.</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no ATC results.</source>
+        <translation>कुछ गलत हो गया, कोई ATC परिणाम नहीं है।</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no ATC time series results.</source>
+        <translation>कुछ गलत हो गया, कोई ATC समय श्रृंखला परिणाम नहीं है।</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no PTDF Time series results.</source>
+        <translation>कुछ गलत हो गया, कोई PTDF समय श्रृंखला परिणाम नहीं है।</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no PTDF results.</source>
+        <translation>कुछ गलत हो गया, कोई PTDF परिणाम नहीं है।</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no contingency analysis results.</source>
+        <translation>कुछ गलत हो गया, कोई आकस्मिकता विश्लेषण परिणाम नहीं है।</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no contingency time series results.</source>
+        <translation>कुछ गलत हो गया, कोई आकस्मिकता समय श्रृंखला परिणाम नहीं है।</translation>
+    </message>
+    <message>
+        <source>Something went wrong, There are no voltage stability results.</source>
+        <translation>कुछ गलत हो गया, कोई वोल्टेज स्थिरता परिणाम नहीं है।</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no OPF results.</source>
+        <translation>कुछ गलत हो गया, कोई OPF परिणाम नहीं हैं।</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no OPF time series results.</source>
+        <translation>कुछ गलत हो गया, कोई OPF टाइम सीरीज़ परिणाम नहीं हैं।</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no SDDP results.</source>
+        <translation>कुछ गलत हो गया, कोई SDDP परिणाम नहीं है।</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no clustering results.</source>
+        <translation>कुछ गलत हो गया, कोई क्लस्टरिंग परिणाम नहीं है।</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no nodal capacity results.</source>
+        <translation>कुछ गलत हो गया, कोई नोडल क्षमता परिणाम नहीं हैं।</translation>
+    </message>
+    <message>
+        <source>Something went wrong, there are no nodal capacity time series results.</source>
+        <translation>कुछ गलत हो गया, कोई नोडल क्षमता टाइम सीरीज़ परिणाम नहीं हैं।</translation>
+    </message>
+    <message>
+        <source>State estimation</source>
+        <translation>राज्य का अनुमान</translation>
+    </message>
+    <message>
+        <source>State estimation converged :)</source>
+        <translation>अवस्था अनुमान अभिसरित हुआ :)</translation>
+    </message>
+    <message>
+        <source>State estimation not converged :/</source>
+        <translation>अवस्था अनुमान अभिसरित नहीं हुआ :/</translation>
+    </message>
+    <message>
+        <source>Stochastic power flow needs at least one time-series sample.</source>
+        <translation>स्टोकेस्टिक पावर फ्लो के लिए कम से कम एक समय-श्रृंखला नमूने की आवश्यकता है।</translation>
+    </message>
+    <message>
+        <source>Storage location</source>
+        <translation>स्टोरेज स्थान</translation>
+    </message>
+    <message>
+        <source>The area &quot;from&quot; has no buses!</source>
+        <translation>क्षेत्र &quot;से&quot; में कोई बस नहीं है!</translation>
+    </message>
+    <message>
+        <source>The area &quot;to&quot; has no buses!</source>
+        <translation>क्षेत्र &quot;को&quot; में कोई बस नहीं है!</translation>
+    </message>
+    <message>
+        <source>The file type {file_extension} is not accepted :(</source>
+        <translation>फ़ाइल प्रकार {file_extension} स्वीकार नहीं किया गया :(</translation>
+    </message>
+    <message>
+        <source>The grid doesn&apos;t have time series :/</source>
+        <translation>ग्रिड में समय श्रृंखला नहीं है :/</translation>
+    </message>
+    <message>
+        <source>The number of clusters in the stored results is different from the specified :(
+Run another clustering analysis.</source>
+        <translation>संग्रहीत परिणामों में क्लस्टरों की संख्या निर्दिष्ट से अलग है :( एक और क्लस्टरिंग विश्लेषण चलाएँ।</translation>
+    </message>
+    <message>
+        <source>The power flow did not converge.
+Resolve the operating point before running this RMS simulation.</source>
+        <translation>पावर फ्लो अभिसरण नहीं हुआ।
+इस RMS सिमुलेशन को चलाने से पहले ऑपरेटिंग पॉइंट हल करें।</translation>
+    </message>
+    <message>
+        <source>The short-circuit worker finished without results.</source>
+        <translation>शॉर्ट-सर्किट वर्कर बिना परिणामों के समाप्त हो गया।</translation>
+    </message>
+    <message>
+        <source>The simulation time is 0. Change it to a proper time in settings.</source>
+        <translation>सिमुलेशन समय 0 है। इसे सेटिंग्स में उचित समय में बदलें।</translation>
+    </message>
+    <message>
+        <source>The spectrum on a slack generator was ignored.</source>
+        <translation>स्लैक जनरेटर पर स्पेक्ट्रम को अनदेखा किया गया।</translation>
+    </message>
+    <message>
+        <source>The voltage stability did not converge.
+Is this case already at the collapse limit?</source>
+        <translation>वोल्टेज स्थिरता अभिसरित नहीं हुई।
+क्या यह मामला पहले से ही पतन सीमा पर है?</translation>
+    </message>
+    <message>
+        <source>There are no OPF or NTC results, therefore this operation will not use optimization information.</source>
+        <translation>कोई OPF या NTC परिणाम नहीं हैं, इसलिए यह ऑपरेशन अनुकूलन जानकारी का उपयोग नहीं करेगा।</translation>
+    </message>
+    <message>
+        <source>There are no PTDF results :/</source>
+        <translation>कोई PTDF परिणाम नहीं है :/</translation>
+    </message>
+    <message>
+        <source>There are no Small-Signal Stability analysis EMT results.</source>
+        <translation>कोई स्मॉल-सिग्नल स्टेबिलिटी एनालिसिस EMT परिणाम नहीं है।</translation>
+    </message>
+    <message>
+        <source>There are no Small-Signal Stability analysis RMS results.</source>
+        <translation>कोई स्मॉल-सिग्नल स्टेबिलिटी एनालिसिस RMS परिणाम नहीं है।</translation>
+    </message>
+    <message>
+        <source>There are no active RMS event groups to report.</source>
+        <translation>रिपोर्ट करने के लिए कोई सक्रिय RMS इवेंट समूह नहीं है।</translation>
+    </message>
+    <message>
+        <source>There are no contingency groups declared...</source>
+        <translation>कोई आकस्मिकता समूह घोषित नहीं किया गया...</translation>
+    </message>
+    <message>
+        <source>There are no emt simulation results.</source>
+        <translation>कोई emt सिमुलेशन परिणाम नहीं है।</translation>
+    </message>
+    <message>
+        <source>There are no inter-area Branches!</source>
+        <translation>कोई इंटर-एरिया शाखाएँ नहीं हैं!</translation>
+    </message>
+    <message>
+        <source>There are no investment groups, you need to create some so that VeraGrid can evaluate them ;)</source>
+        <translation>कोई निवेश समूह नहीं है, आपको कुछ बनाने की आवश्यकता है ताकि VeraGrid उनका मूल्यांकन कर सके ;)</translation>
+    </message>
+    <message>
+        <source>There are no power flow results.
+Is there any slack bus or generator?</source>
+        <translation>कोई पावर फ्लो परिणाम नहीं है। क्या कोई स्लैक बस या जनरेटर है?</translation>
+    </message>
+    <message>
+        <source>There are no rms simulation results.</source>
+        <translation>कोई rms सिमुलेशन परिणाम नहीं है।</translation>
+    </message>
+    <message>
+        <source>There are no state estimation results.
+Is there any slack bus or generator?</source>
+        <translation>कोई स्टेट एस्टीमेशन परिणाम नहीं है। क्या कोई स्लैक बस या जनरेटर है?</translation>
+    </message>
+    <message>
+        <source>There are no time series!</source>
+        <translation>कोई समय श्रृंखला नहीं है!</translation>
+    </message>
+    <message>
+        <source>There are no time series.</source>
+        <translation>कोई समय श्रृंखला नहीं है।</translation>
+    </message>
+    <message>
+        <source>There are no time series...</source>
+        <translation>कोई समय श्रृंखला नहीं है...</translation>
+    </message>
+    <message>
+        <source>There is no time series simulation.
+ It is needed for this functionality.</source>
+        <translation>कोई समय श्रृंखला सिमुलेशन नहीं है। यह कार्यक्षमता के लिए आवश्यक है।</translation>
+    </message>
+    <message>
+        <source>There were no power flow values available. Linear flows will be used.</source>
+        <translation>कोई पावर फ्लो मान उपलब्ध नहीं थे। रैखिक प्रवाह का उपयोग किया जाएगा।</translation>
+    </message>
+    <message>
+        <source>This action will fuse all the devices per node and per category. Are you sure?</source>
+        <translation>यह क्रिया प्रत्येक नोड और प्रत्येक श्रेणी के सभी उपकरणों को फ्यूज कर देगी। क्या आप निश्चित हैं?</translation>
+    </message>
+    <message>
+        <source>Voltage stability failed to start</source>
+        <translation>वोल्टेज स्थिरता शुरू नहीं हो सकी</translation>
+    </message>
+    <message>
+        <source>Voltage stability logs</source>
+        <translation>वोल्टेज स्थिरता लॉग</translation>
+    </message>
+    <message>
+        <source>Wait until the running simulations finish before clearing results.</source>
+        <translation>परिणाम साफ़ करने से पहले चल रहे सिमुलेशन के समाप्त होने का इंतजार करें।</translation>
+    </message>
+    <message>
+        <source>You cannot find {0} clusters for {1} time steps.
+Modify the number of clusters in the ML settings.</source>
+        <translation>{1} समय चरणों के लिए {0} क्लस्टर नहीं मिल सकते।
+कृपया ML सेटिंग्स में क्लस्टरों की संख्या संशोधित करें।</translation>
+    </message>
+    <message>
+        <source>You have selected a group of buses with no power injection.
+this will result in an infinite continuation, since the loading variation of buses with zero injection will be infinite.</source>
+        <translation>आपने बिना पावर इंजेक्शन वाली बसों का एक समूह चुना है। यह एक अनंत निरंतरता का परिणाम देगा, क्योंकि शून्य इंजेक्शन वाली बसों का लोडिंग भिन्नता अनंत होगा।</translation>
+    </message>
+    <message>
+        <source>You need to define short circuits in the Database.
+Add them by right click on a bus and selecting on the context menu.</source>
+        <translation>आपको डेटाबेस में शॉर्ट सर्किट परिभाषित करने की आवश्यकता है।
+उन्हें एक बस पर राइट क्लिक करके और संदर्भ मेनू में चयन करके जोड़ें।</translation>
+    </message>
+    <message>
+        <source>idtag. {idtag}</source>
+        <translation>आईडीटैग. {idtag}</translation>
+    </message>
+    <message>
+        <source>{missing_results}
+The results are needed to initialize this simulation.</source>
+        <translation>{missing_results}
+इस सिमुलेशन को आरंभ करने के लिए परिणामों की आवश्यकता है।</translation>
+    </message>
+    <message>
+        <source>A file is already being opened. Wait until it finishes.</source>
+        <translation>एक फ़ाइल पहले से ही खोली जा रही है। कृपया इसके पूरा होने तक प्रतीक्षा करें।</translation>
+    </message>
+    <message>
+        <source>A results export is already running.</source>
+        <translation>एक परिणाम निर्यात पहले से ही चल रहा है।</translation>
+    </message>
+    <message>
+        <source>Add to current diagram</source>
+        <translation>वर्तमान आरेख में जोड़ें</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to cancel the simulation?</source>
+        <translation>क्या आप निश्चित हैं कि आप सिमुलेशन रद्द करना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to delete the current grid and replace it?</source>
+        <translation>क्या आप निश्चित हैं कि आप वर्तमान ग्रिड को हटाना और उसे बदलना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to quit the current grid and create a new one?</source>
+        <translation>क्या आप निश्चित हैं कि आप वर्तमान ग्रिड छोड़ना और एक नया बनाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Are you sure that you want to quit the current grid and open a new one?
+ If the process is cancelled the grid will remain.</source>
+        <translation>क्या आप निश्चित हैं कि आप वर्तमान ग्रिड छोड़ना और एक नया खोलना चाहते हैं?
+ यदि प्रक्रिया रद्द की जाती है तो ग्रिड बना रहेगा।</translation>
+    </message>
+    <message>
+        <source>CGMES import logger</source>
+        <translation>CGMES आयात लॉग</translation>
+    </message>
+    <message>
+        <source>CIM (*.xml)</source>
+        <translation>CIM (*.xml)</translation>
+    </message>
+    <message>
+        <source>CSV (*.csv)</source>
+        <translation>CSV (*.csv)</translation>
+    </message>
+    <message>
+        <source>Catalogue Excel file (*.xlsx)</source>
+        <translation>कैटलॉग एक्सेल फ़ाइल (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Catalogue added!</source>
+        <translation>कैटलॉग जोड़ा गया!</translation>
+    </message>
+    <message>
+        <source>Catalogue file (*.xlsx)</source>
+        <translation>कैटलॉग फ़ाइल (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>Catalogue loaded!</source>
+        <translation>कैटलॉग लोड हो गया!</translation>
+    </message>
+    <message>
+        <source>Catalogue saved!</source>
+        <translation>कैटलॉग सहेजा गया!</translation>
+    </message>
+    <message>
+        <source>Contingencies import</source>
+        <translation>आकस्मिकताओं का आयात</translation>
+    </message>
+    <message>
+        <source>Contingencies imported.</source>
+        <translation>आकस्मिकताएँ आयात की गईं।</translation>
+    </message>
+    <message>
+        <source>Could not convert referenced lines: {names}</source>
+        <translation>संदर्भित लाइनें परिवर्तित नहीं की जा सकीं: {names}</translation>
+    </message>
+    <message>
+        <source>Could not import contingencies: {error}</source>
+        <translation>आकस्मिकताएँ आयात नहीं की जा सकीं: {error}</translation>
+    </message>
+    <message>
+        <source>Create new diagram</source>
+        <translation>नया आरेख बनाएं</translation>
+    </message>
+    <message>
+        <source>Current: {circuit_name}</source>
+        <translation>वर्तमान: {circuit_name}</translation>
+    </message>
+    <message>
+        <source>Do you want to open the Rosetta CGMES browser?</source>
+        <translation>क्या आप रोसेटा CGMES ब्राउज़र खोलना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Does not seem to be a plugin :/</source>
+        <translation>यह प्लगइन नहीं लगता :/</translation>
+    </message>
+    <message>
+        <source>Driver load from disk</source>
+        <translation>डिस्क से ड्राइवर लोड हो रहा है</translation>
+    </message>
+    <message>
+        <source>Dynamic Editor</source>
+        <translation>डायनामिक एडिटर</translation>
+    </message>
+    <message>
+        <source>Electrical Json V3 (*.ejson3)</source>
+        <translation>इलेक्ट्रिकल Json V3 (*.ejson3)</translation>
+    </message>
+    <message>
+        <source>Error while loading the file(s)</source>
+        <translation>फ़ाइल(फ़ाइलें) लोड करते समय त्रुटि</translation>
+    </message>
+    <message>
+        <source>Export VeraGrid scenario</source>
+        <translation>वेराग्रिड परिदृश्य निर्यात करें</translation>
+    </message>
+    <message>
+        <source>Export all</source>
+        <translation>सभी निर्यात करें</translation>
+    </message>
+    <message>
+        <source>Export object profiles</source>
+        <translation>ऑब्जेक्ट प्रोफाइल निर्यात करें</translation>
+    </message>
+    <message>
+        <source>Export to CIM</source>
+        <translation>CIM में निर्यात करें</translation>
+    </message>
+    <message>
+        <source>Export to JSON</source>
+        <translation>JSON में निर्यात करें</translation>
+    </message>
+    <message>
+        <source>Export to Microsoft Excel</source>
+        <translation>Microsoft Excel में निर्यात करें</translation>
+    </message>
+    <message>
+        <source>Export to Power Grid Models</source>
+        <translation>पावर ग्रिड मॉडलों में निर्यात करें</translation>
+    </message>
+    <message>
+        <source>Export to Sqlite</source>
+        <translation>Sqlite में निर्यात करें</translation>
+    </message>
+    <message>
+        <source>Export to VeraGrid HDF5</source>
+        <translation>VeraGrid HDF5 में निर्यात करें</translation>
+    </message>
+    <message>
+        <source>File import cancelled.</source>
+        <translation>फ़ाइल आयात रद्द कर दी गई।</translation>
+    </message>
+    <message>
+        <source>Formats (*.json)</source>
+        <translation>प्रारूप (*.json)</translation>
+    </message>
+    <message>
+        <source>Formats ({files_types})</source>
+        <translation>प्रारूप ({files_types})</translation>
+    </message>
+    <message>
+        <source>Grid generated randomly using the RPGM algorithm.</source>
+        <translation>RPGM एल्गोरिथम का उपयोग करके ग्रिड यादृच्छिक रूप से उत्पन्न किया गया।</translation>
+    </message>
+    <message>
+        <source>Grid imported.</source>
+        <translation>ग्रिड आयात किया गया।</translation>
+    </message>
+    <message>
+        <source>Grid merge</source>
+        <translation>ग्रिड मर्ज करें</translation>
+    </message>
+    <message>
+        <source>How do you want to represent the merged grid?</source>
+        <translation>आप मर्ज किए गए ग्रिड को कैसे दर्शाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>JSON file (*.json)</source>
+        <translation>JSON फ़ाइल (*.json)</translation>
+    </message>
+    <message>
+        <source>Load catalogue</source>
+        <translation>कैटलॉग लोड करें</translation>
+    </message>
+    <message>
+        <source>Load results from disk</source>
+        <translation>डिस्क से परिणाम लोड करें</translation>
+    </message>
+    <message>
+        <source>Loaded &apos;{study_name}&apos; results from disk</source>
+        <translation>डिस्क से &apos;{study_name}&apos; परिणाम लोड किए गए</translation>
+    </message>
+    <message>
+        <source>No file driver declared :/</source>
+        <translation>कोई फ़ाइल ड्राइवर घोषित नहीं है :/</translation>
+    </message>
+    <message>
+        <source>No grid to load :(</source>
+        <translation>लोड करने के लिए कोई ग्रिड नहीं :(</translation>
+    </message>
+    <message>
+        <source>No schematic diagram was selected...</source>
+        <translation>कोई योजनाबद्ध आरेख (schematic diagram) नहीं चुना गया...</translation>
+    </message>
+    <message>
+        <source>Open catalogue logger</source>
+        <translation>कैटलॉग लॉगर खोलें</translation>
+    </message>
+    <message>
+        <source>Open file logger</source>
+        <translation>फ़ाइल लॉगर खोलें</translation>
+    </message>
+    <message>
+        <source>Plugin install</source>
+        <translation>प्लगइन स्थापित करें</translation>
+    </message>
+    <message>
+        <source>Power Grid Model unavailable: {reason}</source>
+        <translation>पावर ग्रिड मॉडल अनुपलब्ध है: {reason}</translation>
+    </message>
+    <message>
+        <source>Power Grid Models (*.pgm)</source>
+        <translation>पावर ग्रिड मॉडल (*.pgm)</translation>
+    </message>
+    <message>
+        <source>Random grid {bus_count} buses</source>
+        <translation>{bus_count} बसों वाला यादृच्छिक ग्रिड</translation>
+    </message>
+    <message>
+        <source>Results of </source>
+        <translation>के परिणाम</translation>
+    </message>
+    <message>
+        <source>Results parsing</source>
+        <translation>परिणाम पार्सिंग</translation>
+    </message>
+    <message>
+        <source>Save catalogue</source>
+        <translation>कैटलॉग सहेजें</translation>
+    </message>
+    <message>
+        <source>Save file logger</source>
+        <translation>फ़ाइल लॉगर सहेजें</translation>
+    </message>
+    <message>
+        <source>Select a driver inside a session</source>
+        <translation>एक सत्र के अंदर एक ड्राइवर चुनें</translation>
+    </message>
+    <message>
+        <source>Server file deleted.</source>
+        <translation>सर्वर फ़ाइल हटा दी गई।</translation>
+    </message>
+    <message>
+        <source>Server file saved.</source>
+        <translation>सर्वर फ़ाइल सहेजी गई।</translation>
+    </message>
+    <message>
+        <source>Server model deleted.</source>
+        <translation>सर्वर मॉडल हटा दिया गया।</translation>
+    </message>
+    <message>
+        <source>Server save cancelled.</source>
+        <translation>सर्वर सहेजना रद्द किया गया।</translation>
+    </message>
+    <message>
+        <source>Sessions</source>
+        <translation>सत्र</translation>
+    </message>
+    <message>
+        <source>Show Rosetta</source>
+        <translation>रोसेटा दिखाएं</translation>
+    </message>
+    <message>
+        <source>Sqlite (*.sqlite)</source>
+        <translation>Sqlite (*.sqlite)</translation>
+    </message>
+    <message>
+        <source>The current save is still finishing. Please retry when it is done.</source>
+        <translation>वर्तमान सहेजना अभी भी समाप्त हो रहा है। कृपया जब यह पूरा हो जाए तो पुनः प्रयास करें।</translation>
+    </message>
+    <message>
+        <source>The file does not exist: {file_name}</source>
+        <translation>फ़ाइल मौजूद नहीं है: {file_name}</translation>
+    </message>
+    <message>
+        <source>The file was loaded but the current project was kept.</source>
+        <translation>फ़ाइल लोड की गई लेकिन वर्तमान प्रोजेक्ट रखा गया।</translation>
+    </message>
+    <message>
+        <source>The grid is quite big, no diagram is automatically created</source>
+        <translation>ग्रिड काफी बड़ा है, कोई आरेख स्वचालित रूप से नहीं बनाया गया</translation>
+    </message>
+    <message>
+        <source>There are no profiles!</source>
+        <translation>कोई प्रोफ़ाइल नहीं है!</translation>
+    </message>
+    <message>
+        <source>There are no results available :/</source>
+        <translation>कोई परिणाम उपलब्ध नहीं है :/</translation>
+    </message>
+    <message>
+        <source>There is a file being processed now.</source>
+        <translation>एक फ़ाइल संसाधित की जा रही है।</translation>
+    </message>
+    <message>
+        <source>There is a file being processed..</source>
+        <translation>एक फ़ाइल संसाधित की जा रही है..</translation>
+    </message>
+    <message>
+        <source>There is already a plugin: {plugin_name} {plugin_version}. The new plugin is {new_version}. Install?</source>
+        <translation>पहले से ही एक प्लगइन है: {plugin_name} {plugin_version}। नया प्लगइन {new_version} है। स्थापित करें?</translation>
+    </message>
+    <message>
+        <source>There is no manifest :(</source>
+        <translation>कोई मैनिफेस्ट नहीं है :(</translation>
+    </message>
+    <message>
+        <source>Unlocking the UI may cause crash depending on the conditions. Are you sure?</source>
+        <translation>UI को अनलॉक करने से स्थितियों के आधार पर क्रैश हो सकता है। क्या आप निश्चित हैं?</translation>
+    </message>
+    <message>
+        <source>VeraGrid (*.veragrid)</source>
+        <translation>VeraGrid (*.veragrid)</translation>
+    </message>
+    <message>
+        <source>VeraGrid HDF5 (*.gch5)</source>
+        <translation>VeraGrid HDF5 (*.gch5)</translation>
+    </message>
+    <message>
+        <source>VeraGrid zip (*.veragrid)</source>
+        <translation>VeraGrid zip (*.veragrid)</translation>
+    </message>
+    <message>
+        <source>VeraGrid {version} - {file_name}</source>
+        <translation>VeraGrid {version} - {file_name}</translation>
+    </message>
+    <message>
+        <source>Wait until file operations finish before replacing the project.</source>
+        <translation>परियोजना को बदलने से पहले फ़ाइल संचालन समाप्त होने तक प्रतीक्षा करें।</translation>
+    </message>
+    <message>
+        <source>Wait until the AI operation finishes before replacing the project.</source>
+        <translation type="vanished">परियोजना को बदलने से पहले एआई ऑपरेशन समाप्त होने तक प्रतीक्षा करें।</translation>
+    </message>
+    <message>
+        <source>Zip file (*.zip)</source>
+        <translation>Zip फ़ाइल (*.zip)</translation>
+    </message>
+    <message>
+        <source>profiles of </source>
+        <translation>के प्रोफ़ाइल</translation>
+    </message>
+    <message>
+        <source>{name} {version} installed!</source>
+        <translation>{name} {version} स्थापित!</translation>
+    </message>
+    <message>
+        <source>{name} {version} requires VeraGrid {veragrid_version}</source>
+        <translation>{name} {version} के लिए VeraGrid {veragrid_version} आवश्यक है</translation>
+    </message>
+    <message>
+        <source>AI connection</source>
+        <translation>AI कनेक्शन</translation>
+    </message>
+    <message>
+        <source>Allow a local AI agent to run Python in this VeraGrid session? It will have your user permissions and can change the open project and files.</source>
+        <translation>क्या एक स्थानीय AI एजेंट को इस VeraGrid सत्र में Python चलाने की अनुमति दें? इसके पास आपकी उपयोगकर्ता अनुमतियाँ होंगी और यह खुली परियोजना और फ़ाइलों को बदल सकता है।</translation>
+    </message>
+    <message>
+        <source>Connect AI agent</source>
+        <translation>AI एजेंट कनेक्ट करें</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>कनेक्टेड</translation>
+    </message>
+    <message>
+        <source>Disconnected</source>
+        <translation>डिस्कनेक्टेड</translation>
     </message>
 </context>
 <context>
@@ -13765,12 +23105,644 @@ You need to load or create a grid!</source>
         <source>Manufacturer native model</source>
         <translation>निर्माता मूल मॉडल</translation>
     </message>
+    <message>
+        <source>Scenario</source>
+        <translation>परिदृश्य</translation>
+    </message>
+    <message>
+        <source>Scenarios</source>
+        <translation>परिदृश्य</translation>
+    </message>
+    <message>
+        <source>VABC: Voltage module ABC</source>
+        <translation>VABC: वोल्टेज मॉड्यूल ABC</translation>
+    </message>
+    <message>
+        <source>Battery energy value</source>
+        <translation>बैटरी ऊर्जा मान</translation>
+    </message>
+    <message>
+        <source>SDDP Benders cuts</source>
+        <translation>SDDP बेंडर्स कट</translation>
+    </message>
+    <message>
+        <source>SDDP bid curves</source>
+        <translation>SDDP बोली वक्र</translation>
+    </message>
+    <message>
+        <source>SDDP convergence</source>
+        <translation>SDDP अभिसरण</translation>
+    </message>
+    <message>
+        <source>SDDP scenario battery energy fan (P10/P50/P90)</source>
+        <translation>SDDP परिदृश्य बैटरी ऊर्जा फैन (P10/P50/P90)</translation>
+    </message>
+    <message>
+        <source>SDDP scenario fluid level fan (P10/P50/P90)</source>
+        <translation>SDDP परिदृश्य द्रव स्तर फैन (P10/P50/P90)</translation>
+    </message>
+    <message>
+        <source>SDDP scenario water value fan (P10/P50/P90)</source>
+        <translation>SDDP परिदृश्य जल मान फैन (P10/P50/P90)</translation>
+    </message>
+    <message>
+        <source>SDDP stage battery value</source>
+        <translation>SDDP चरण बैटरी मान</translation>
+    </message>
+    <message>
+        <source>SDDP stage water value</source>
+        <translation>SDDP चरण जल मान</translation>
+    </message>
+    <message>
+        <source>Sddp</source>
+        <translation>Sddp</translation>
+    </message>
+    <message>
+        <source>Stochastic Dual Dynamic Programming</source>
+        <translation>स्टोकेस्टिक ड्यूअल डायनेमिक प्रोग्रामिंग</translation>
+    </message>
+    <message>
+        <source>Directional overcurrent protection</source>
+        <translation>Directional overcurrent protection</translation>
+    </message>
+    <message>
+        <source>Distance protection</source>
+        <translation>Distance protection</translation>
+    </message>
+    <message>
+        <source>Distance zone operation</source>
+        <translation>Distance zone operation</translation>
+    </message>
+    <message>
+        <source>Fuse</source>
+        <translation>फ्यूज</translation>
+    </message>
+    <message>
+        <source>Fuse phase predictions (unchanged fault)</source>
+        <translation>Fuse phase predictions (unchanged fault)</translation>
+    </message>
+    <message>
+        <source>Fuse-pair phase coordination</source>
+        <translation>Fuse-pair phase coordination</translation>
+    </message>
+    <message>
+        <source>Negative-sequence protection</source>
+        <translation>Negative-sequence protection</translation>
+    </message>
+    <message>
+        <source>Negative-sequence voltage protection</source>
+        <translation>Negative-sequence voltage protection</translation>
+    </message>
+    <message>
+        <source>Overcurrent relay</source>
+        <translation>Overcurrent relay</translation>
+    </message>
+    <message>
+        <source>Protection</source>
+        <translation>Protection</translation>
+    </message>
+    <message>
+        <source>Protection coordination</source>
+        <translation>सुरक्षा समन्वय</translation>
+    </message>
+    <message>
+        <source>Protection coordination cases</source>
+        <translation>Protection coordination cases</translation>
+    </message>
+    <message>
+        <source>Protection coordination pair</source>
+        <translation>Protection coordination pair</translation>
+    </message>
+    <message>
+        <source>Protection coordination report</source>
+        <translation>Protection coordination report</translation>
+    </message>
+    <message>
+        <source>Protection device group</source>
+        <translation>Protection device group</translation>
+    </message>
+    <message>
+        <source>Protection group member</source>
+        <translation>Protection group member</translation>
+    </message>
+    <message>
+        <source>Protection operation sequence</source>
+        <translation>Protection operation sequence</translation>
+    </message>
+    <message>
+        <source>Protection pickup assessment</source>
+        <translation>Protection pickup assessment</translation>
+    </message>
+    <message>
+        <source>Protection sequence case</source>
+        <translation>Protection sequence case</translation>
+    </message>
+    <message>
+        <source>Protection sequence cases</source>
+        <translation>Protection sequence cases</translation>
+    </message>
+    <message>
+        <source>Protection sequence final fault state</source>
+        <translation>Protection sequence final fault state</translation>
+    </message>
+    <message>
+        <source>Protection sequence final switch states</source>
+        <translation>Protection sequence final switch states</translation>
+    </message>
+    <message>
+        <source>ProtectionCoordination</source>
+        <translation>ProtectionCoordination</translation>
+    </message>
+    <message>
+        <source>ProtectionSequence</source>
+        <translation>ProtectionSequence</translation>
+    </message>
+    <message>
+        <source>Recloser</source>
+        <translation>रीक्लोजर</translation>
+    </message>
+    <message>
+        <source>Reverse power protection</source>
+        <translation>Reverse power protection</translation>
+    </message>
+    <message>
+        <source>Voltage protection</source>
+        <translation>Voltage protection</translation>
+    </message>
+    <message>
+        <source>Ancillary service</source>
+        <translation>सहायक सेवा</translation>
+    </message>
+    <message>
+        <source>Ancillary service allocation</source>
+        <translation>सहायक सेवा आवंटन</translation>
+    </message>
+    <message>
+        <source>Ancillary service offer</source>
+        <translation>सहायक सेवा प्रस्ताव</translation>
+    </message>
+    <message>
+        <source>Ancillary service prices</source>
+        <translation>सहायक सेवा मूल्य</translation>
+    </message>
+    <message>
+        <source>Ancillary service shortage</source>
+        <translation>सहायक सेवा की कमी</translation>
+    </message>
+    <message>
+        <source>Bidding zone</source>
+        <translation>बोली क्षेत्र</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD from</source>
+        <translation>हार्मोनिक शाखा धारा THD से</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD from (A)</source>
+        <translation>हार्मोनिक शाखा धारा THD से (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD from (B)</source>
+        <translation>हार्मोनिक शाखा धारा THD से (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD from (C)</source>
+        <translation>हार्मोनिक शाखा धारा THD से (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD from (N)</source>
+        <translation>हार्मोनिक शाखा धारा THD से (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD to</source>
+        <translation>हार्मोनिक शाखा धारा THD तक</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD to (A)</source>
+        <translation>हार्मोनिक शाखा धारा THD तक (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD to (B)</source>
+        <translation>हार्मोनिक शाखा धारा THD तक (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD to (C)</source>
+        <translation>हार्मोनिक शाखा धारा THD तक (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current THD to (N)</source>
+        <translation>हार्मोनिक शाखा धारा THD तक (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle from</source>
+        <translation>हार्मोनिक शाखा धारा कोण से</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle from (A)</source>
+        <translation>हार्मोनिक शाखा धारा कोण से (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle from (B)</source>
+        <translation>हार्मोनिक शाखा धारा कोण से (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle from (C)</source>
+        <translation>हार्मोनिक शाखा धारा कोण से (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle from (N)</source>
+        <translation>हार्मोनिक शाखा धारा कोण से (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle to</source>
+        <translation>हार्मोनिक शाखा धारा कोण तक</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle to (A)</source>
+        <translation>हार्मोनिक शाखा धारा कोण तक (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle to (B)</source>
+        <translation>हार्मोनिक शाखा धारा कोण तक (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle to (C)</source>
+        <translation>हार्मोनिक शाखा धारा कोण तक (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current angle to (N)</source>
+        <translation>हार्मोनिक शाखा धारा कोण तक (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current from</source>
+        <translation>हार्मोनिक शाखा धारा से</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current from (A)</source>
+        <translation>हार्मोनिक शाखा धारा से (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current from (B)</source>
+        <translation>हार्मोनिक शाखा धारा से (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current from (C)</source>
+        <translation>हार्मोनिक शाखा धारा से (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current from (N)</source>
+        <translation>हार्मोनिक शाखा धारा से (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current to</source>
+        <translation>हार्मोनिक शाखा धारा तक</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current to (A)</source>
+        <translation>हार्मोनिक शाखा धारा तक (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current to (B)</source>
+        <translation>हार्मोनिक शाखा धारा तक (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current to (C)</source>
+        <translation>हार्मोनिक शाखा धारा तक (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic branch current to (N)</source>
+        <translation>हार्मोनिक शाखा धारा तक (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic spectrum</source>
+        <translation>हार्मोनिक स्पेक्ट्रम</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage THD</source>
+        <translation>हार्मोनिक वोल्टेज THD</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage THD (A)</source>
+        <translation>हार्मोनिक वोल्टेज THD (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage THD (B)</source>
+        <translation>हार्मोनिक वोल्टेज THD (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage THD (C)</source>
+        <translation>हार्मोनिक वोल्टेज THD (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage angle</source>
+        <translation>हार्मोनिक वोल्टेज कोण</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage angle (A)</source>
+        <translation>हार्मोनिक वोल्टेज कोण (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage angle (B)</source>
+        <translation>हार्मोनिक वोल्टेज कोण (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage angle (C)</source>
+        <translation>हार्मोनिक वोल्टेज कोण (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage angle (N)</source>
+        <translation>हार्मोनिक वोल्टेज कोण (N)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage magnitude</source>
+        <translation>हार्मोनिक वोल्टेज परिमाण</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage magnitude (A)</source>
+        <translation>हार्मोनिक वोल्टेज परिमाण (A)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage magnitude (B)</source>
+        <translation>हार्मोनिक वोल्टेज परिमाण (B)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage magnitude (C)</source>
+        <translation>हार्मोनिक वोल्टेज परिमाण (C)</translation>
+    </message>
+    <message>
+        <source>Harmonic voltage magnitude (N)</source>
+        <translation>हार्मोनिक वोल्टेज परिमाण (N)</translation>
+    </message>
+    <message>
+        <source>Harmonics 3ph</source>
+        <translation>हार्मोनिक्स 3ph</translation>
+    </message>
+    <message>
+        <source>Harmonics3phase</source>
+        <translation>हार्मोनिक्स3फेज</translation>
+    </message>
+    <message>
+        <source>IPFC</source>
+        <translation>IPFC</translation>
+    </message>
+    <message>
+        <source>Inter-Spatial grouping exchange</source>
+        <translation>अंतर-स्थानिक समूहन विनिमय</translation>
+    </message>
+    <message>
+        <source>LCC</source>
+        <translation>LCC</translation>
+    </message>
+    <message>
+        <source>LCC Pdc</source>
+        <translation>LCC Pdc</translation>
+    </message>
+    <message>
+        <source>LCC Vdc</source>
+        <translation>LCC Vdc</translation>
+    </message>
+    <message>
+        <source>LCC extinction angle</source>
+        <translation>LCC विलुप्ति कोण</translation>
+    </message>
+    <message>
+        <source>LCC firing angle</source>
+        <translation>LCC फायरिंग कोण</translation>
+    </message>
+    <message>
+        <source>LCC loading</source>
+        <translation>LCC लोडिंग</translation>
+    </message>
+    <message>
+        <source>LCC losses</source>
+        <translation>LCC नुकसान</translation>
+    </message>
+    <message>
+        <source>LCC overlap angle</source>
+        <translation>LCC ओवरलैप कोण</translation>
+    </message>
+    <message>
+        <source>LCC power &quot;from&quot; negative pole</source>
+        <translation>LCC शक्ति &quot;ऋणात्मक&quot; ध्रुव से</translation>
+    </message>
+    <message>
+        <source>LCC power &quot;from&quot; positive pole</source>
+        <translation>LCC शक्ति &quot;धनात्मक&quot; ध्रुव से</translation>
+    </message>
+    <message>
+        <source>LCC power &quot;to&quot;</source>
+        <translation>LCC शक्ति &quot;को&quot;</translation>
+    </message>
+    <message>
+        <source>LCC transformer tap</source>
+        <translation>LCC ट्रांसफार्मर टैप</translation>
+    </message>
+    <message>
+        <source>SDDP scenario battery energy Mean</source>
+        <translation>SDDP परिदृश्य बैटरी ऊर्जा माध्य</translation>
+    </message>
+    <message>
+        <source>SDDP scenario battery energy P10</source>
+        <translation>SDDP परिदृश्य बैटरी ऊर्जा P10</translation>
+    </message>
+    <message>
+        <source>SDDP scenario battery energy P50</source>
+        <translation>SDDP परिदृश्य बैटरी ऊर्जा P50</translation>
+    </message>
+    <message>
+        <source>SDDP scenario battery energy P90</source>
+        <translation>SDDP परिदृश्य बैटरी ऊर्जा P90</translation>
+    </message>
+    <message>
+        <source>SDDP scenario fluid level Mean</source>
+        <translation>SDDP परिदृश्य द्रव स्तर माध्य</translation>
+    </message>
+    <message>
+        <source>SDDP scenario fluid level P10</source>
+        <translation>SDDP परिदृश्य द्रव स्तर P10</translation>
+    </message>
+    <message>
+        <source>SDDP scenario fluid level P50</source>
+        <translation>SDDP परिदृश्य द्रव स्तर P50</translation>
+    </message>
+    <message>
+        <source>SDDP scenario fluid level P90</source>
+        <translation>SDDP परिदृश्य द्रव स्तर P90</translation>
+    </message>
+    <message>
+        <source>SDDP scenario water value Mean</source>
+        <translation>SDDP परिदृश्य जल मान माध्य</translation>
+    </message>
+    <message>
+        <source>SDDP scenario water value P10</source>
+        <translation>SDDP परिदृश्य जल मान P10</translation>
+    </message>
+    <message>
+        <source>SDDP scenario water value P50</source>
+        <translation>SDDP परिदृश्य जल मान P50</translation>
+    </message>
+    <message>
+        <source>SDDP scenario water value P90</source>
+        <translation>SDDP परिदृश्य जल मान P90</translation>
+    </message>
+    <message>
+        <source>SSSC</source>
+        <translation>SSSC</translation>
+    </message>
+    <message>
+        <source>STATCOM</source>
+        <translation>STATCOM</translation>
+    </message>
+    <message>
+        <source>SVC</source>
+        <translation>SVC</translation>
+    </message>
+    <message>
+        <source>Synchronous compensator</source>
+        <translation>सिंक्रोनस कंपेंसेटर</translation>
+    </message>
+    <message>
+        <source>TCSC</source>
+        <translation>TCSC</translation>
+    </message>
+    <message>
+        <source>Branch current angle &quot;from&quot; (0)</source>
+        <translation>शाखा धारा कोण &quot;से&quot; (0)</translation>
+    </message>
+    <message>
+        <source>Branch current angle &quot;from&quot; (1)</source>
+        <translation>शाखा धारा कोण &quot;से&quot; (1)</translation>
+    </message>
+    <message>
+        <source>Branch current angle &quot;from&quot; (2)</source>
+        <translation>शाखा धारा कोण &quot;से&quot; (2)</translation>
+    </message>
+    <message>
+        <source>Branch current module &quot;from&quot; (0)</source>
+        <translation>शाखा धारा मॉड्यूल &quot;से&quot; (0)</translation>
+    </message>
+    <message>
+        <source>Branch current module &quot;from&quot; (1)</source>
+        <translation>शाखा धारा मॉड्यूल &quot;से&quot; (1)</translation>
+    </message>
+    <message>
+        <source>Branch current module &quot;from&quot; (2)</source>
+        <translation>शाखा धारा मॉड्यूल &quot;से&quot; (2)</translation>
+    </message>
+    <message>
+        <source>Imf: Current module &quot;from&quot;</source>
+        <translation>Imf: धारा मॉड्यूल &quot;से&quot;</translation>
+    </message>
+    <message>
+        <source>Imf: Current module &quot;from&quot; A</source>
+        <translation>Imf: धारा मॉड्यूल &quot;से&quot; A</translation>
+    </message>
+    <message>
+        <source>Imf: Current module &quot;from&quot; B</source>
+        <translation>Imf: धारा मॉड्यूल &quot;से&quot; B</translation>
+    </message>
+    <message>
+        <source>Imf: Current module &quot;from&quot; C</source>
+        <translation>Imf: धारा मॉड्यूल &quot;से&quot; C</translation>
+    </message>
+    <message>
+        <source>Imt: Current module &quot;to&quot;</source>
+        <translation>Imt: धारा मॉड्यूल &quot;तक&quot;</translation>
+    </message>
+    <message>
+        <source>Short circuit current angle</source>
+        <translation>अल्प-परिपथ धारा कोण</translation>
+    </message>
+    <message>
+        <source>Short circuit current angle A</source>
+        <translation>अल्प-परिपथ धारा कोण A</translation>
+    </message>
+    <message>
+        <source>Short circuit current angle B</source>
+        <translation>अल्प-परिपथ धारा कोण B</translation>
+    </message>
+    <message>
+        <source>Short circuit current angle C</source>
+        <translation>अल्प-परिपथ धारा कोण C</translation>
+    </message>
+    <message>
+        <source>Short circuit current module</source>
+        <translation>अल्प-परिपथ धारा मॉड्यूल</translation>
+    </message>
+    <message>
+        <source>Short circuit current module A</source>
+        <translation>अल्प-परिपथ धारा मॉड्यूल A</translation>
+    </message>
+    <message>
+        <source>Short circuit current module B</source>
+        <translation>अल्प-परिपथ धारा मॉड्यूल B</translation>
+    </message>
+    <message>
+        <source>Short circuit current module C</source>
+        <translation>अल्प-परिपथ धारा मॉड्यूल C</translation>
+    </message>
+    <message>
+        <source>θIf: Current angle &quot;from&quot;</source>
+        <translation>θIf: धारा कोण &quot;से&quot;</translation>
+    </message>
+    <message>
+        <source>θIf: Current angle &quot;from&quot; A</source>
+        <translation>θIf: धारा कोण &quot;से&quot; A</translation>
+    </message>
+    <message>
+        <source>θIf: Current angle &quot;from&quot; B</source>
+        <translation>θIf: धारा कोण &quot;से&quot; B</translation>
+    </message>
+    <message>
+        <source>θIf: Current angle &quot;from&quot; C</source>
+        <translation>θIf: धारा कोण &quot;से&quot; C</translation>
+    </message>
+    <message>
+        <source>θIt: Current angle &quot;to&quot;</source>
+        <translation>θIt: धारा कोण &quot;तक&quot;</translation>
+    </message>
 </context>
 <context>
     <name>VerticalHeaderWidthResizer</name>
     <message>
         <source>Resize index column</source>
         <translation>इंडेक्स कॉलम का आकार बदलें</translation>
+    </message>
+</context>
+<context>
+    <name>VideoSettingsWindow</name>
+    <message>
+        <location filename="../Diagrams/VideoSettings/video_settings.ui" line="1"/>
+        <source>Record video</source>
+        <translation>वीडियो रिकॉर्ड करें</translation>
+    </message>
+    <message>
+        <location filename="../Diagrams/VideoSettings/video_settings.ui" line="1"/>
+        <source>Video FPS</source>
+        <translation>वीडियो FPS</translation>
+    </message>
+</context>
+<context>
+    <name>VirtualNodeGraphic</name>
+    <message>
+        <source>Expand schematic</source>
+        <translation>योजनाबद्ध का विस्तार करें</translation>
+    </message>
+    <message>
+        <source>New diagram from here</source>
+        <translation>यहाँ से नया आरेख</translation>
+    </message>
+    <message>
+        <source>Open source diagram</source>
+        <translation>स्रोत आरेख खोलें</translation>
+    </message>
+    <message>
+        <source>The represented bus is no longer available.</source>
+        <translation>दर्शाया गया बस अब उपलब्ध नहीं है।</translation>
+    </message>
+    <message>
+        <source>The source diagram is no longer available.</source>
+        <translation>स्रोत आरेख अब उपलब्ध नहीं है।</translation>
     </message>
 </context>
 <context>
@@ -13857,6 +23829,13 @@ You need to load or create a grid!</source>
 </context>
 <context>
     <name>VscDeviceEditor</name>
+    <message>
+        <source>VSC editor</source>
+        <translation type="vanished">VSC संपादक</translation>
+    </message>
+</context>
+<context>
+    <name>VscDeviceEditorDialog</name>
     <message>
         <source>VSC editor</source>
         <translation>VSC संपादक</translation>
@@ -13969,6 +23948,13 @@ You need to load or create a grid!</source>
     </message>
 </context>
 <context>
+    <name>WindowManager</name>
+    <message>
+        <source>Detach tab</source>
+        <translation>टैब अलग करें</translation>
+    </message>
+</context>
+<context>
     <name>mainWindow</name>
     <message>
         <location filename="../Main/MainWindow.ui" line="31"/>
@@ -13976,235 +23962,183 @@ You need to load or create a grid!</source>
         <translation>VeraGrid</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="86"/>
-        <location filename="../Main/MainWindow.ui" line="11255"/>
+        <location filename="../Main/MainWindow.ui" line="286"/>
         <source>Model</source>
         <translation>मॉडल</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="127"/>
-        <location filename="../Main/MainWindow.ui" line="257"/>
-        <location filename="../Main/MainWindow.ui" line="294"/>
         <source>Diagrams</source>
-        <translation>आरेख</translation>
+        <translation type="vanished">आरेख</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="260"/>
         <source>Diagrams settings and control</source>
-        <translation>आरेख सेटिंग्स और नियंत्रण</translation>
+        <translation type="vanished">आरेख सेटिंग्स और नियंत्रण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="330"/>
         <source>Search diagram by name</source>
-        <translation>नाम से आरेख खोजें</translation>
+        <translation type="vanished">नाम से आरेख खोजें</translation>
     </message>
     <message>
         <source>List of available diagrams</source>
         <translation type="vanished">उपलब्ध आरेखों की सूची</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="389"/>
         <source>Map settings</source>
-        <translation>मानचित्र सेटिंग</translation>
+        <translation type="vanished">मानचित्र सेटिंग</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="416"/>
         <source>Map tile provider</source>
-        <translation>मानचित्र टाइल प्रदाता</translation>
+        <translation type="vanished">मानचित्र टाइल प्रदाता</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="423"/>
         <source>Map tile provides (map background)</source>
-        <translation>मानचित्र टाइल प्रदान करता है (मानचित्र पृष्ठभूमि)</translation>
+        <translation type="vanished">मानचित्र टाइल प्रदान करता है (मानचित्र पृष्ठभूमि)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="436"/>
         <source>Preset</source>
-        <translation>पूर्व निर्धारित</translation>
+        <translation type="vanished">पूर्व निर्धारित</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="464"/>
         <source>Apply country meaningful sizes</source>
-        <translation>देश सार्थक आकार लागू करें</translation>
+        <translation type="vanished">देश सार्थक आकार लागू करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="478"/>
         <source>Apply region meaningful sizes</source>
-        <translation>क्षेत्र सार्थक आकार लागू करें</translation>
+        <translation type="vanished">क्षेत्र सार्थक आकार लागू करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="492"/>
         <source>Apply municipality meaningful sizes</source>
-        <translation>नगर पालिका सार्थक आकार लागू करें</translation>
+        <translation type="vanished">नगर पालिका सार्थक आकार लागू करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="506"/>
         <source>Apply street meaningful sizes</source>
-        <translation>सड़क के सार्थक आकार लागू करें</translation>
+        <translation type="vanished">सड़क के सार्थक आकार लागू करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="529"/>
         <source>Node size</source>
-        <translation>नोड का आकार</translation>
+        <translation type="vanished">नोड का आकार</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="557"/>
         <source>Maximum node / substation sizes</source>
-        <translation>अधिकतम नोड/सबस्टेशन आकार</translation>
+        <translation type="vanished">अधिकतम नोड/सबस्टेशन आकार</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="560"/>
-        <location filename="../Main/MainWindow.ui" line="585"/>
-        <location filename="../Main/MainWindow.ui" line="647"/>
-        <location filename="../Main/MainWindow.ui" line="672"/>
-        <location filename="../Main/MainWindow.ui" line="713"/>
         <source> px</source>
-        <translation> पीएक्स</translation>
+        <translation type="vanished"> पीएक्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="582"/>
         <source>Minimum node / substation sizes</source>
-        <translation>न्यूनतम नोड/सबस्टेशन आकार</translation>
+        <translation type="vanished">न्यूनतम नोड/सबस्टेशन आकार</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="616"/>
         <source>Branch size</source>
-        <translation>शाखा का आकार</translation>
+        <translation type="vanished">शाखा का आकार</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="644"/>
         <source>Minimum branch sizes</source>
-        <translation>न्यूनतम शाखा आकार</translation>
+        <translation type="vanished">न्यूनतम शाखा आकार</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="669"/>
         <source>Maximum branch sizes</source>
-        <translation>अधिकतम शाखा आकार</translation>
+        <translation type="vanished">अधिकतम शाखा आकार</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="703"/>
         <source>Arrow size</source>
-        <translation>तीर का आकार</translation>
+        <translation type="vanished">तीर का आकार</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="710"/>
         <source>Branch arrow sizes</source>
-        <translation>शाखा तीर का आकार</translation>
+        <translation type="vanished">शाखा तीर का आकार</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="735"/>
         <source>Width based on flow</source>
-        <translation>प्रवाह के आधार पर चौड़ाई</translation>
+        <translation type="vanished">प्रवाह के आधार पर चौड़ाई</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="745"/>
         <source>Redraw the map or schematic with the new parameters</source>
-        <translation>नए मापदंडों के साथ मानचित्र या योजनाबद्ध को फिर से बनाएं</translation>
+        <translation type="vanished">नए मापदंडों के साथ मानचित्र या योजनाबद्ध को फिर से बनाएं</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="748"/>
         <source>Redraw</source>
-        <translation>पुनः बनाएं</translation>
+        <translation type="vanished">पुनः बनाएं</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="784"/>
         <source>Schematic settings</source>
-        <translation>योजनाबद्ध सेटिंग्स</translation>
+        <translation type="vanished">योजनाबद्ध सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="811"/>
         <source>Default voltage</source>
-        <translation>डिफ़ॉल्ट वोल्टेज</translation>
+        <translation type="vanished">डिफ़ॉल्ट वोल्टेज</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="818"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Bus default voltage&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This is the voltage that drag&amp;amp;drop buses have when they are created from the schematic.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;बस डिफ़ॉल्ट वोल्टेज&lt;/span&gt;&lt;/p&gt;&lt;p&gt;स्कीमैटिक से बनाई गई drag&amp;amp;drop बसों का यही वोल्टेज होता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;बस डिफ़ॉल्ट वोल्टेज&lt;/span&gt;&lt;/p&gt;&lt;p&gt;स्कीमैटिक से बनाई गई drag&amp;amp;drop बसों का यही वोल्टेज होता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="821"/>
         <source> kV</source>
-        <translation> kV</translation>
+        <translation type="vanished"> kV</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="837"/>
         <source>Node expansion factor</source>
-        <translation>नोड विस्तार कारक</translation>
+        <translation type="vanished">नोड विस्तार कारक</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="844"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When expanding or contracting the distances between nodes, this is the factor that applies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;नोड्स के बीच की दूरी को विस्तारित या अनुबंधित करते समय, यही कारक लागू होता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;नोड्स के बीच की दूरी को विस्तारित या अनुबंधित करते समय, यही कारक लागू होता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="866"/>
-        <location filename="../Main/MainWindow.ui" line="890"/>
         <source>Ask before running the automatic grid layout. This is because you might have a layout already and ruin it accidentally.</source>
-        <translation>स्वचालित ग्रिड लेआउट चलाने से पहले पूछें. ऐसा इसलिए है क्योंकि हो सकता है कि आपके पास पहले से ही एक लेआउट हो और वह गलती से बर्बाद हो जाए।</translation>
+        <translation type="vanished">स्वचालित ग्रिड लेआउट चलाने से पहले पूछें. ऐसा इसलिए है क्योंकि हो सकता है कि आपके पास पहले से ही एक लेआउट हो और वह गलती से बर्बाद हो जाए।</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="869"/>
         <source>Layout algorithm 
 (mark to ask)</source>
-        <translation>लेआउट एल्गोरिथ्म 
+        <translation type="vanished">लेआउट एल्गोरिथ्म 
 (पूछने के लिए चिन्हित करें)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="883"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Algorithm to use for the automatic &lt;/p&gt;&lt;p&gt;layout of the grid nodes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;स्वचालित के लिए उपयोग करने के लिए एल्गोरिदम &lt;/p&gt;&lt;p&gt;ग्रिड नोड्स का लेआउट&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;स्वचालित के लिए उपयोग करने के लिए एल्गोरिदम &lt;/p&gt;&lt;p&gt;ग्रिड नोड्स का लेआउट&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="893"/>
         <source>Use the objects&apos; color</source>
-        <translation>वस्तुओं के रंग का प्रयोग करें</translation>
+        <translation type="vanished">वस्तुओं के रंग का प्रयोग करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="935"/>
-        <location filename="../Main/MainWindow.ui" line="3694"/>
-        <location filename="../Main/MainWindow.ui" line="5989"/>
         <source>General settings</source>
-        <translation>सामान्य सेटिंग्स</translation>
+        <translation type="vanished">सामान्य सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="968"/>
         <source>Palette</source>
-        <translation>पैलेट</translation>
+        <translation type="vanished">पैलेट</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="975"/>
         <source>Select the colour palette</source>
-        <translation>रंग पैलेट का चयन करें</translation>
+        <translation type="vanished">रंग पैलेट का चयन करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="982"/>
         <source>Export resolution</source>
-        <translation>निर्यात समाधान</translation>
+        <translation type="vanished">निर्यात समाधान</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="989"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Resolution factor.&lt;/p&gt;&lt;p&gt;1K = 1920 x 1080 pixels&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;संकल्प कारक.&lt;/p&gt;&lt;p&gt;1K = 1920 x 1080 पिक्सेल&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;संकल्प कारक.&lt;/p&gt;&lt;p&gt;1K = 1920 x 1080 पिक्सेल&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="992"/>
         <source> K</source>
-        <translation> के</translation>
+        <translation type="vanished"> के</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1008"/>
         <source>Video FPS</source>
-        <translation>वीडियो FPS</translation>
+        <translation type="vanished">वीडियो FPS</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1015"/>
         <source>Video frames per second</source>
-        <translation>वीडियो फ़्रेम प्रति सेकंड</translation>
+        <translation type="vanished">वीडियो फ़्रेम प्रति सेकंड</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1018"/>
         <source> FPS</source>
-        <translation> FPS</translation>
+        <translation type="vanished"> FPS</translation>
     </message>
     <message>
         <source>Plotting style</source>
@@ -14215,395 +24149,371 @@ You need to load or create a grid!</source>
         <translation type="vanished">चुनने के लिए MatPlotlib प्लॉट शैलियाँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1081"/>
         <source>Available results</source>
-        <translation>उपलब्ध परिणाम</translation>
+        <translation type="vanished">उपलब्ध परिणाम</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1094"/>
         <source>Color the grid with the selected study</source>
-        <translation>चयनित अध्ययन से ग्रिड को रंगें</translation>
+        <translation type="vanished">चयनित अध्ययन से ग्रिड को रंगें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1135"/>
-        <location filename="../Main/MainWindow.ui" line="1588"/>
-        <location filename="../Main/MainWindow.ui" line="2278"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Time slider&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Move this time slider to select the appropriate time slot to view.&lt;/p&gt;&lt;p&gt;The first position sets the snapshot values, the rest attend to the time series values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;समय स्लाइडर&lt;/span&gt;&lt;/p&gt;&lt;p&gt;देखने के लिए उपयुक्त समय स्लॉट का चयन करने के लिए इस समय स्लाइडर को स्थानांतरित करें।&lt;/p&gt;&lt;p&gt;पहली स्थिति स्नैपशॉट मान सेट करती है, बाकी समय श्रृंखला मानों पर ध्यान देती है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;समय स्लाइडर&lt;/span&gt;&lt;/p&gt;&lt;p&gt;देखने के लिए उपयुक्त समय स्लॉट का चयन करने के लिए इस समय स्लाइडर को स्थानांतरित करें।&lt;/p&gt;&lt;p&gt;पहली स्थिति स्नैपशॉट मान सेट करती है, बाकी समय श्रृंखला मानों पर ध्यान देती है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1150"/>
-        <location filename="../Main/MainWindow.ui" line="1604"/>
-        <location filename="../Main/MainWindow.ui" line="2347"/>
         <source>Snapshot</source>
-        <translation>स्नैपशॉट</translation>
+        <translation type="vanished">स्नैपशॉट</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1171"/>
         <source>Scenarios</source>
-        <translation>परिदृश्य</translation>
+        <translation type="vanished">परिदृश्य</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1174"/>
         <source>Scenarios selection and control</source>
-        <translation>परिदृश्य चयन और नियंत्रण</translation>
+        <translation type="vanished">परिदृश्य चयन और नियंत्रण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1221"/>
-        <location filename="../Main/MainWindow.ui" line="1718"/>
-        <location filename="../Main/MainWindow.ui" line="2716"/>
-        <location filename="../Main/MainWindow.ui" line="10698"/>
-        <location filename="../Main/MainWindow.ui" line="10712"/>
-        <location filename="../Main/MainWindow.ui" line="10719"/>
-        <location filename="../Main/MainWindow.ui" line="10782"/>
-        <location filename="../Main/MainWindow.ui" line="10984"/>
         <source>...</source>
-        <translation>...</translation>
+        <translation type="vanished">...</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1236"/>
         <source>Variations</source>
-        <translation>विविधताएँ</translation>
+        <translation type="vanished">विविधताएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1239"/>
         <source>Results variations control</source>
-        <translation>परिणाम भिन्नता नियंत्रण</translation>
+        <translation type="vanished">परिणाम भिन्नता नियंत्रण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1280"/>
         <source>Database</source>
-        <translation>डेटाबेस</translation>
+        <translation type="vanished">डेटाबेस</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1347"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type anything to search the device. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type anything to search the device. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type anything to search the device. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1350"/>
         <source>Search device type</source>
-        <translation>उपकरण प्रकार खोजें</translation>
+        <translation type="vanished">उपकरण प्रकार खोजें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1415"/>
         <source>Objects</source>
-        <translation>वस्तुएँ</translation>
+        <translation type="vanished">वस्तुएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1466"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type anything to search on the name property. &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;For more advanced searches you can compose a filter expression:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Subjects:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj and idxobj allow accessing the objects that may be represented at the index or the columns. With these you can access their internal properties for filtering.&lt;/p&gt;&lt;p&gt;If none is specified idxobj is taken&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Operators:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;gt;, &amp;lt;, &amp;gt;=, &amp;lt;=, !=, =, like, notlike, starts, ends&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Examples:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Filter all object names that are similar to &apos;alba&apos; and their Vnom property &amp;gt; 200&lt;/p&gt;&lt;p&gt;-&amp;gt; idx&lt;span style=&quot; font-style:italic;&quot;&gt;obj.name like alba and idxobj.Vnom &amp;gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Equivalently:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;-&amp;gt; name like alba and Vnom &amp;gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;[Enter] to search &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;name प्रॉपर्टी पर खोजने के लिए कुछ भी टाइप करें। &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;अधिक उन्नत खोजों के लिए आप एक फ़िल्टर अभिव्यक्ति बना सकते हैं:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;विषय:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj और idxobj उन ऑब्जेक्ट्स तक पहुँचने देते हैं जिन्हें index या columns पर दर्शाया जा सकता है। इनके माध्यम से आप फ़िल्टरिंग के लिए उनकी आंतरिक प्रॉपर्टीज़ तक पहुँच सकते हैं।&lt;/p&gt;&lt;p&gt;यदि कुछ भी निर्दिष्ट न हो तो idxobj लिया जाता है&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;ऑपरेटर:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;gt;, &amp;lt;, &amp;gt;=, &amp;lt;=, !=, =, like, notlike, starts, ends&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;उदाहरण:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;उन सभी ऑब्जेक्ट नामों को फ़िल्टर करें जो &apos;alba&apos; जैसे हों और जिनकी Vnom प्रॉपर्टी &amp;gt; 200 हो&lt;/p&gt;&lt;p&gt;-&amp;gt; idx&lt;span style=&quot; font-style:italic;&quot;&gt;obj.name like alba and idxobj.Vnom &amp;gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;समकक्ष:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;-&amp;gt; name like alba and Vnom &amp;gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;[Enter] खोजने के लिए &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;name प्रॉपर्टी पर खोजने के लिए कुछ भी टाइप करें। &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;अधिक उन्नत खोजों के लिए आप एक फ़िल्टर अभिव्यक्ति बना सकते हैं:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;विषय:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj और idxobj उन ऑब्जेक्ट्स तक पहुँचने देते हैं जिन्हें index या columns पर दर्शाया जा सकता है। इनके माध्यम से आप फ़िल्टरिंग के लिए उनकी आंतरिक प्रॉपर्टीज़ तक पहुँच सकते हैं।&lt;/p&gt;&lt;p&gt;यदि कुछ भी निर्दिष्ट न हो तो idxobj लिया जाता है&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;ऑपरेटर:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;gt;, &amp;lt;, &amp;gt;=, &amp;lt;=, !=, =, like, notlike, starts, ends&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;उदाहरण:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;उन सभी ऑब्जेक्ट नामों को फ़िल्टर करें जो &apos;alba&apos; जैसे हों और जिनकी Vnom प्रॉपर्टी &amp;gt; 200 हो&lt;/p&gt;&lt;p&gt;-&amp;gt; idx&lt;span style=&quot; font-style:italic;&quot;&gt;obj.name like alba and idxobj.Vnom &amp;gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;समकक्ष:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;-&amp;gt; name like alba and Vnom &amp;gt; 200&lt;/span&gt;&lt;/p&gt;&lt;p&gt;[Enter] खोजने के लिए &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1469"/>
         <source>Device smart search</source>
-        <translation>उपकरण स्मार्ट खोज</translation>
+        <translation type="vanished">उपकरण स्मार्ट खोज</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1476"/>
         <source>Smart filter</source>
-        <translation>स्मार्ट फिल्टर</translation>
+        <translation type="vanished">स्मार्ट फिल्टर</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1506"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Histogram&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run the histogram analysis of the selected data structure&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;हिस्टोग्राम&lt;/span&gt;&lt;/p&gt;&lt;p&gt;चयनित डेटा संरचना का हिस्टोग्राम विश्लेषण चलाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;हिस्टोग्राम&lt;/span&gt;&lt;/p&gt;&lt;p&gt;चयनित डेटा संरचना का हिस्टोग्राम विश्लेषण चलाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1553"/>
         <source>Select the time series point to search</source>
-        <translation>खोजने के लिए समय श्रृंखला बिंदु का चयन करें</translation>
+        <translation type="vanished">खोजने के लिए समय श्रृंखला बिंदु का चयन करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1560"/>
         <source>Search and navigate to the selected time series point</source>
-        <translation>चयनित समय श्रृंखला बिंदु को खोजें और नेविगेट करें</translation>
+        <translation type="vanished">चयनित समय श्रृंखला बिंदु को खोजें और नेविगेट करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1574"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Snapshot&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Assign the values of the selected time step into the snapshot&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;स्नैपशॉट&lt;/span&gt;&lt;/p&gt;&lt;p&gt;स्नैपशॉट में चयनित समय चरण के मान निर्दिष्ट करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;स्नैपशॉट&lt;/span&gt;&lt;/p&gt;&lt;p&gt;स्नैपशॉट में चयनित समय चरण के मान निर्दिष्ट करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1627"/>
         <source>Add new object</source>
-        <translation>नई वस्तु जोड़ें</translation>
+        <translation type="vanished">नई वस्तु जोड़ें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1641"/>
         <source>Delete selection</source>
-        <translation>चयन हटाएँ</translation>
+        <translation type="vanished">चयन हटाएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1663"/>
         <source>Associations</source>
-        <translation>संबद्धताएँ</translation>
+        <translation type="vanished">संबद्धताएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1773"/>
         <source>Time series</source>
-        <translation>समय शृंखला</translation>
+        <translation type="vanished">समय शृंखला</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1818"/>
         <source>Magnitude with profile</source>
-        <translation>प्रोफ़ाइल के साथ परिमाण</translation>
+        <translation type="vanished">प्रोफ़ाइल के साथ परिमाण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1825"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Create profiles&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This will create all the object&apos;s profiles&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;प्रोफ़ाइल बनाएं&lt;/span&gt;&lt;/p&gt;&lt;p&gt;इससे सभी ऑब्जेक्ट की प्रोफ़ाइल बन जाएंगी&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;प्रोफ़ाइल बनाएं&lt;/span&gt;&lt;/p&gt;&lt;p&gt;इससे सभी ऑब्जेक्ट की प्रोफ़ाइल बन जाएंगी&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1839"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Delete profiles&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This will delete all the profiles and leave the snapshot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;प्रोफ़ाइल हटाएं&lt;/span&gt;&lt;/p&gt;&lt;p&gt;इससे सभी प्रोफ़ाइल हटा दी जाएंगी और स्नैपशॉट छोड़ दिया जाएगा.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;प्रोफ़ाइल हटाएं&lt;/span&gt;&lt;/p&gt;&lt;p&gt;इससे सभी प्रोफ़ाइल हटा दी जाएंगी और स्नैपशॉट छोड़ दिया जाएगा.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1853"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Import profiles&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Import from data in CSV or Excel files&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;प्रोफ़ाइल आयात करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;CSV या एक्सेल फ़ाइलों में डेटा से आयात करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;प्रोफ़ाइल आयात करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;CSV या एक्सेल फ़ाइलों में डेटा से आयात करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1870"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Import profiles from grid models. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;This is, load many individual grids in any of the supported VeraGrid formats and take the operational data from them, aplying them to all the profiles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;ग्रिड मॉडल से प्रोफ़ाइल आयात करें. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;इसका मतलब है, किसी भी समर्थित VeraGrid प्रारूप में कई व्यक्तिगत ग्रिड लोड करना और उनसे परिचालन डेटा लेना, उन्हें सभी प्रोफाइलों पर लागू करना।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;ग्रिड मॉडल से प्रोफ़ाइल आयात करें. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;इसका मतलब है, किसी भी समर्थित VeraGrid प्रारूप में कई व्यक्तिगत ग्रिड लोड करना और उनसे परिचालन डेटा लेना, उन्हें सभी प्रोफाइलों पर लागू करना।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1887"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Time series  crop to the selected time interval&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;समय श्रृंखला को चयनित समय अंतराल पर क्रॉप करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;समय श्रृंखला को चयनित समय अंतराल पर क्रॉप करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1904"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Time series crop to the clusteres time indices.&lt;/p&gt;&lt;p&gt;For that you need cluster simulation in memory&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;क्लस्टर समय सूचकांकों के लिए समय श्रृंखला फसल।&lt;/p&gt;&lt;p&gt;इसके लिए आपको मेमोरी में क्लस्टर सिमुलेशन की आवश्यकता है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;क्लस्टर समय सूचकांकों के लिए समय श्रृंखला फसल।&lt;/p&gt;&lt;p&gt;इसके लिए आपको मेमोरी में क्लस्टर सिमुलेशन की आवश्यकता है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1934"/>
         <source>Plot the selected object&apos;s profile</source>
-        <translation>चयनित ऑब्जेक्ट की प्रोफ़ाइल प्लॉट करें</translation>
+        <translation type="vanished">चयनित ऑब्जेक्ट की प्रोफ़ाइल प्लॉट करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="1985"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Copy data&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Copy displayed profile&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;डेटा कॉपी करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;प्रदर्शित प्रोफ़ाइल की प्रतिलिपि बनाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;डेटा कॉपी करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;प्रदर्शित प्रोफ़ाइल की प्रतिलिपि बनाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2002"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Paste data&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Paste clipboard into the displayed profile&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;डेटा चिपकाएँ&lt;/span&gt;&lt;/p&gt;&lt;p&gt;प्रदर्शित प्रोफ़ाइल में क्लिपबोर्ड चिपकाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;डेटा चिपकाएँ&lt;/span&gt;&lt;/p&gt;&lt;p&gt;प्रदर्शित प्रोफ़ाइल में क्लिपबोर्ड चिपकाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2016"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Copy profile&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Copy the current profile into the profile selected by the drop-down selector&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;प्रोफ़ाइल कॉपी करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;वर्तमान प्रोफ़ाइल को ड्रॉप-डाउन चयनकर्ता द्वारा चयनित प्रोफ़ाइल में कॉपी करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;प्रोफ़ाइल कॉपी करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;वर्तमान प्रोफ़ाइल को ड्रॉप-डाउन चयनकर्ता द्वारा चयनित प्रोफ़ाइल में कॉपी करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2036"/>
         <source>Profile where to copy the current profile</source>
-        <translation>प्रोफ़ाइल जहां वर्तमान प्रोफ़ाइल को कॉपी करना है</translation>
+        <translation type="vanished">प्रोफ़ाइल जहां वर्तमान प्रोफ़ाइल को कॉपी करना है</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2056"/>
         <source>Add value to the profile</source>
-        <translation>प्रोफ़ाइल में मान जोड़ें</translation>
+        <translation type="vanished">प्रोफ़ाइल में मान जोड़ें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2070"/>
         <source>Subtract value from the profile</source>
-        <translation>प्रोफ़ाइल से मान घटाएँ</translation>
+        <translation type="vanished">प्रोफ़ाइल से मान घटाएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2084"/>
         <source>Multiply the profile by a value</source>
-        <translation>प्रोफ़ाइल को किसी मान से गुणा करें</translation>
+        <translation type="vanished">प्रोफ़ाइल को किसी मान से गुणा करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2098"/>
         <source>Divide the profile by a value</source>
-        <translation>प्रोफ़ाइल को मान से विभाजित करें</translation>
+        <translation type="vanished">प्रोफ़ाइल को मान से विभाजित करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2112"/>
         <source>Set the value to all or to the selection</source>
-        <translation>मान को सभी या चयन पर सेट करें</translation>
+        <translation type="vanished">मान को सभी या चयन पर सेट करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2155"/>
+        <source>When checked, enforce branch phase angle difference limits (angle_min &lt;= theta_i - theta_j + phi_k &lt;= angle_max)</source>
+        <translation type="vanished">चेक करने पर, शाखा चरण कोण अंतर सीमाओं को लागू करें (angle_min &lt;= theta_i - theta_j + phi_k &lt;= angle_max)</translation>
+    </message>
+    <message>
+        <source>Consider branch angle limits</source>
+        <translation type="vanished">शाखा कोण सीमाओं पर विचार करें</translation>
+    </message>
+    <message>
+        <source>When checked, co-optimize AncillaryService reserve products in Linear OPF</source>
+        <translation type="vanished">चेक करने पर, लीनियर OPF में सहायक सेवा आरक्षित उत्पादों का सह-इष्टतमीकरण करें</translation>
+    </message>
+    <message>
+        <source>Consider ancillary services</source>
+        <translation type="vanished">सहायक सेवाओं पर विचार करें</translation>
+    </message>
+    <message>
+        <source>Include fixed transformer tap magnitudes in linear OPF power flows. This does not optimize tap positions.</source>
+        <translation type="vanished">लीनियर OPF पावर फ्लो में निश्चित ट्रांसफार्मर टैप परिमाण शामिल करें। यह टैप स्थानों का इष्टतमीकरण नहीं करता है।</translation>
+    </message>
+    <message>
+        <source>Consider tap magnitude</source>
+        <translation type="vanished">टैप परिमाण पर विचार करें</translation>
+    </message>
+    <message>
+        <source>Consider contingencies</source>
+        <translation type="vanished">आकस्मिकताओं पर विचार करें</translation>
+    </message>
+    <message>
+        <source>Allow corrective post-contingency re-dispatch of VSC/HVDC converters in N-1. Unchecked enforces preventive N-1 security (validated default).</source>
+        <translation type="vanished">N-1 में VSC/HVDC कन्वर्टर्स के उपचारात्मक पोस्ट-आकस्मिकता पुन:डिस्पैच की अनुमति दें। अनचेक करने पर निवारक N-1 सुरक्षा लागू होती है (सत्यापित डिफ़ॉल्ट)।</translation>
+    </message>
+    <message>
+        <source>Corrective contingencies (post-contingency HVDC/VSC redispatch)</source>
+        <translation type="vanished">उपचारात्मक आकस्मिकताएं (पोस्ट-आकस्मिकता HVDC/VSC पुन:डिस्पैच)</translation>
+    </message>
+    <message>
+        <source>Include HVDC/VSC converter flows in the exchange sensitivity (α) calculation (union with AC-only α). Unchecked uses converters as fixed setpoints (validated default).</source>
+        <translation type="vanished">विनिमय संवेदनशीलता (α) गणना में HVDC/VSC कन्वर्टर प्रवाह शामिल करें (AC-केवल α के साथ संघ)। अनचेक करने पर कन्वर्टर्स को निश्चित सेटपॉइंट के रूप में उपयोग किया जाता है (सत्यापित डिफ़ॉल्ट)।</translation>
+    </message>
+    <message>
+        <source>Include HVDC/VSC in exchange sensitivity (α)</source>
+        <translation type="vanished">विनिमय संवेदनशीलता (α) में HVDC/VSC शामिल करें</translation>
+    </message>
+    <message>
+        <source>Open scripting window</source>
+        <translation type="vanished">स्क्रिप्टिंग विंडो खोलें</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="673"/>
         <source>Compiled arrays</source>
         <translation>संकलित सारणियाँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2204"/>
         <source>Export simulation data</source>
-        <translation>सिमुलेशन डेटा निर्यात करें</translation>
+        <translation type="vanished">सिमुलेशन डेटा निर्यात करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2224"/>
         <source>Update the islands dispayed</source>
-        <translation>द्वीपों को अद्यतन करें</translation>
+        <translation type="vanished">द्वीपों को अद्यतन करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2264"/>
         <source>Copy to data frame to clipboard in array format</source>
-        <translation>सरणी प्रारूप में डेटा फ़्रेम को क्लिपबोर्ड पर कॉपी करें</translation>
+        <translation type="vanished">सरणी प्रारूप में डेटा फ़्रेम को क्लिपबोर्ड पर कॉपी करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2307"/>
         <source>Plot values</source>
-        <translation>प्लॉट मान</translation>
+        <translation type="vanished">प्लॉट मान</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2330"/>
         <source>Copy array to clipboard</source>
-        <translation>सरणी को क्लिपबोर्ड पर कॉपी करें</translation>
+        <translation type="vanished">सरणी को क्लिपबोर्ड पर कॉपी करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2366"/>
         <source>Comments</source>
-        <translation>टिप्पणियाँ</translation>
+        <translation type="vanished">टिप्पणियाँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2372"/>
         <source>Write here some comments about the grid</source>
-        <translation>ग्रिड के बारे में कुछ टिप्पणियाँ यहाँ लिखें</translation>
+        <translation type="vanished">ग्रिड के बारे में कुछ टिप्पणियाँ यहाँ लिखें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2375"/>
         <source>Type here your comments about the model</source>
-        <translation>मॉडल के बारे में अपनी टिप्पणियाँ यहाँ टाइप करें</translation>
+        <translation type="vanished">मॉडल के बारे में अपनी टिप्पणियाँ यहाँ टाइप करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2391"/>
-        <location filename="../Main/MainWindow.ui" line="2456"/>
-        <location filename="../Main/MainWindow.ui" line="13051"/>
+        <location filename="../Main/MainWindow.ui" line="1666"/>
         <source>Results</source>
         <translation>परिणाम</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2512"/>
         <source>Saved results in this file</source>
-        <translation>इस फ़ाइल में परिणाम सहेजे गए</translation>
+        <translation type="vanished">इस फ़ाइल में परिणाम सहेजे गए</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2568"/>
         <source>Tables</source>
-        <translation>टेबल्स</translation>
+        <translation type="vanished">टेबल्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2664"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Subjects:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj and idxobj allow accessing the objects that may be represented at the index or the columns. With these you can access their internal properties for filtering.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Operators:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;gt;, &amp;lt;, &amp;gt;=, &amp;lt;=, !=, =, like, notlike, starts, ends&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Examples:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The columns should not be column1 or column2, the values should be &amp;gt; 5 and the index be like ab of mn&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&amp;gt; &lt;span style=&quot; font-style:italic;&quot;&gt;col != [column1, column2] and val &amp;gt; 5 or idx like [ab, mn]&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Filter the table values that are between 0.5 and 20&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&amp;gt; &lt;span style=&quot; font-style:italic;&quot;&gt;val &amp;gt; 0.5 and val &amp;lt; 20.0&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;विषय:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj और idxobj उन ऑब्जेक्ट्स तक पहुँचने देते हैं जिन्हें index या columns पर दर्शाया जा सकता है। इनके माध्यम से आप फ़िल्टरिंग के लिए उनकी आंतरिक प्रॉपर्टीज़ तक पहुँच सकते हैं।&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;ऑपरेटर:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;gt;, &amp;lt;, &amp;gt;=, &amp;lt;=, !=, =, like, notlike, starts, ends&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;उदाहरण:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;columns column1 या column2 नहीं होने चाहिए, values &amp;gt; 5 होनी चाहिए और index ab या mn जैसा होना चाहिए&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&amp;gt; &lt;span style=&quot; font-style:italic;&quot;&gt;col != [column1, column2] and val &amp;gt; 5 or idx like [ab, mn]&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;0.5 और 20 के बीच के table values फ़िल्टर करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&amp;gt; &lt;span style=&quot; font-style:italic;&quot;&gt;val &amp;gt; 0.5 and val &amp;lt; 20.0&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;विषय:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;col, idx, val, colobj, idxobj&lt;/p&gt;&lt;p&gt;colobj और idxobj उन ऑब्जेक्ट्स तक पहुँचने देते हैं जिन्हें index या columns पर दर्शाया जा सकता है। इनके माध्यम से आप फ़िल्टरिंग के लिए उनकी आंतरिक प्रॉपर्टीज़ तक पहुँच सकते हैं।&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;ऑपरेटर:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;gt;, &amp;lt;, &amp;gt;=, &amp;lt;=, !=, =, like, notlike, starts, ends&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;उदाहरण:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;columns column1 या column2 नहीं होने चाहिए, values &amp;gt; 5 होनी चाहिए और index ab या mn जैसा होना चाहिए&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&amp;gt; &lt;span style=&quot; font-style:italic;&quot;&gt;col != [column1, column2] and val &amp;gt; 5 or idx like [ab, mn]&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;0.5 और 20 के बीच के table values फ़िल्टर करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;-&amp;gt; &lt;span style=&quot; font-style:italic;&quot;&gt;val &amp;gt; 0.5 and val &amp;lt; 20.0&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2667"/>
         <source>Results smart query</source>
-        <translation>परिणाम स्मार्ट क्वेरी</translation>
+        <translation type="vanished">परिणाम स्मार्ट क्वेरी</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2686"/>
-        <location filename="../Main/MainWindow.ui" line="2941"/>
         <source>Smart search</source>
-        <translation>स्मार्ट खोज</translation>
+        <translation type="vanished">स्मार्ट खोज</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2723"/>
         <source>Transpose the results</source>
-        <translation>परिणाम स्थानांतरित करें</translation>
+        <translation type="vanished">परिणाम स्थानांतरित करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2737"/>
         <source>Results as cummulative density functions</source>
-        <translation>संचयी घनत्व कार्यों के रूप में परिणाम</translation>
+        <translation type="vanished">संचयी घनत्व कार्यों के रूप में परिणाम</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2754"/>
         <source>Results as absolute values</source>
-        <translation>परिणाम निरपेक्ष मान के रूप में</translation>
+        <translation type="vanished">परिणाम निरपेक्ष मान के रूप में</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2771"/>
         <source>Stacked plot</source>
-        <translation>ढेर सारा प्लॉट</translation>
+        <translation type="vanished">ढेर सारा प्लॉट</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2788"/>
         <source>Copy to data frame to clipboard</source>
-        <translation>डेटा फ़्रेम को क्लिपबोर्ड पर कॉपी करें</translation>
+        <translation type="vanished">डेटा फ़्रेम को क्लिपबोर्ड पर कॉपी करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2802"/>
         <source>Copy data in numpy format to clipboard</source>
-        <translation>numpy प्रारूप में डेटा को क्लिपबोर्ड पर कॉपी करें</translation>
+        <translation type="vanished">numpy प्रारूप में डेटा को क्लिपबोर्ड पर कॉपी करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2816"/>
-        <location filename="../Main/MainWindow.ui" line="11154"/>
         <source>Export data</source>
-        <translation>डेटा निर्यात करें</translation>
+        <translation type="vanished">डेटा निर्यात करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2830"/>
         <source>Plot the data in a separated window</source>
-        <translation>डेटा को एक अलग विंडो में प्लॉट करें</translation>
+        <translation type="vanished">डेटा को एक अलग विंडो में प्लॉट करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2868"/>
         <source>Dynamics</source>
-        <translation>गतिशीलता</translation>
+        <translation type="vanished">गतिशीलता</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2922"/>
         <source>Type the search term</source>
-        <translation>खोज शब्द टाइप करें</translation>
+        <translation type="vanished">खोज शब्द टाइप करें</translation>
     </message>
     <message>
         <source>Open the RMS pre-simulation dynamic plot editor</source>
         <translation type="vanished">RMS प्री-सिमुलेशन डायनेमिक प्लॉट एडिटर खोलें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3880"/>
         <source>Name of the grid</source>
-        <translation>ग्रिड का नाम</translation>
+        <translation type="vanished">ग्रिड का नाम</translation>
     </message>
     <message>
         <source>Unlock the Interface</source>
         <translation type="vanished">इंटरफ़ेस अनलॉक करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12877"/>
+        <location filename="../Main/MainWindow.ui" line="1585"/>
         <source>Add RMS event</source>
         <translation>RMS इवेंट जोड़ें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12880"/>
+        <location filename="../Main/MainWindow.ui" line="1588"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Add RMS event&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Open the Dynamic events editor preferring RMS events&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;RMS इवेंट जोड़ें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;RMS इवेंट को प्राथमिकता देते हुए डायनेमिक इवेंट्स संपादक खोलें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13102"/>
+        <location filename="../Main/MainWindow.ui" line="1717"/>
         <source>Candidate investment generator</source>
         <translation>उम्मीदवार निवेश जनरेटर</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13105"/>
+        <location filename="../Main/MainWindow.ui" line="1720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Candidate investment generator&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Generate candidate reinforcements (new lines and upgrades) for N-1 violations via LODF/PTDF screening&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Candidate investment generator&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Generate candidate reinforcements (new lines and upgrades) for N-1 violations via LODF/PTDF screening&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13208"/>
+        <source>AI Chat</source>
+        <translation type="vanished">AI चैट</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1798"/>
         <source>Add EMT event</source>
         <translation>EMT इवेंट जोड़ें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13211"/>
+        <location filename="../Main/MainWindow.ui" line="1801"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Add EMT event&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Open the Dynamic events editor preferring EMT events&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;EMT इवेंट जोड़ें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;EMT इवेंट को प्राथमिकता देते हुए डायनेमिक इवेंट्स संपादक खोलें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13283"/>
+        <source>Dynamic models editor</source>
+        <translation type="vanished">डायनेमिक मॉडल संपादक</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1840"/>
         <source>Community chat</source>
         <translation>सामुदायिक चैट</translation>
     </message>
@@ -14620,2082 +24530,2018 @@ You need to load or create a grid!</source>
         <translation type="vanished">EMT प्लॉट</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2971"/>
         <source>Add new plot</source>
-        <translation>नया कथानक जोड़ें</translation>
+        <translation type="vanished">नया कथानक जोड़ें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2985"/>
         <source>Remove selected plot</source>
-        <translation>चयनित प्लॉट हटाएँ</translation>
+        <translation type="vanished">चयनित प्लॉट हटाएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="2999"/>
         <source>Display selected plot</source>
-        <translation>चयनित प्लॉट प्रदर्शित करें</translation>
+        <translation type="vanished">चयनित प्लॉट प्रदर्शित करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3044"/>
         <source>Drag and drop the Var to the desired plot. Double click to plot directly.</source>
-        <translation>वार को वांछित प्लॉट पर खींचें और छोड़ें। सीधे प्लॉट करने के लिए डबल क्लिक करें।</translation>
+        <translation type="vanished">वार को वांछित प्लॉट पर खींचें और छोड़ें। सीधे प्लॉट करने के लिए डबल क्लिक करें।</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3115"/>
         <source>Logs</source>
-        <translation>लॉग</translation>
+        <translation type="vanished">लॉग</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3158"/>
         <source>Save the logs to a file</source>
-        <translation>लॉग को किसी फ़ाइल में सहेजें</translation>
+        <translation type="vanished">लॉग को किसी फ़ाइल में सहेजें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3187"/>
         <source>Report</source>
-        <translation>रिपोर्ट करें</translation>
+        <translation type="vanished">रिपोर्ट करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3212"/>
         <source>Scripting</source>
-        <translation>स्क्रिप्टिंग</translation>
+        <translation type="vanished">स्क्रिप्टिंग</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3297"/>
         <source>New script, will delete the existing code.</source>
-        <translation>नई स्क्रिप्ट, मौजूदा कोड को हटा देगी.</translation>
+        <translation type="vanished">नई स्क्रिप्ट, मौजूदा कोड को हटा देगी.</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3311"/>
         <source>Save the current source code</source>
-        <translation>वर्तमान स्रोत कोड सहेजें</translation>
+        <translation type="vanished">वर्तमान स्रोत कोड सहेजें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3332"/>
         <source>Name of the source code file</source>
-        <translation>स्रोत कोड फ़ाइल का नाम</translation>
+        <translation type="vanished">स्रोत कोड फ़ाइल का नाम</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3346"/>
         <source>Run the source code in the console</source>
-        <translation>कंसोल में सोर्स कोड चलाएँ</translation>
+        <translation type="vanished">कंसोल में सोर्स कोड चलाएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3412"/>
         <source>Python console</source>
-        <translation>पायथन कंसोल</translation>
+        <translation type="vanished">पायथन कंसोल</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3485"/>
         <source>Clear the console</source>
-        <translation>कंसोल साफ़ करें</translation>
+        <translation type="vanished">कंसोल साफ़ करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3513"/>
         <source>Source code</source>
-        <translation>स्रोत कोड</translation>
+        <translation type="vanished">स्रोत कोड</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3555"/>
         <source>Settings</source>
-        <translation>सेटिंग्स</translation>
+        <translation type="vanished">सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3894"/>
         <source>Frequency</source>
-        <translation>आवृत्ति</translation>
+        <translation type="vanished">आवृत्ति</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3784"/>
         <source>Snapshot time</source>
-        <translation>स्नैपशॉट समय</translation>
+        <translation type="vanished">स्नैपशॉट समय</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;System frequency&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This only has an effect in the program when computing lines&apos; per-unit impedance from ohm values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;सिस्टम आवृत्ति&lt;/span&gt;&lt;/p&gt;&lt;p&gt;इसका प्रोग्राम में केवल तभी प्रभाव पड़ता है जब ओम मानों से लाइनों की प्रति-इकाई प्रतिबाधा की गणना की जाती है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;सिस्टम आवृत्ति&lt;/span&gt;&lt;/p&gt;&lt;p&gt;इसका प्रोग्राम में केवल तभी प्रभाव पड़ता है जब ओम मानों से लाइनों की प्रति-इकाई प्रतिबाधा की गणना की जाती है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3844"/>
         <source> Hz</source>
-        <translation> Hz</translation>
+        <translation type="vanished"> Hz</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3812"/>
         <source>Base power</source>
-        <translation>आधार शक्ति</translation>
+        <translation type="vanished">आधार शक्ति</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3877"/>
         <source>Name of the grid model</source>
-        <translation>ग्रिड मॉडल का नाम</translation>
+        <translation type="vanished">ग्रिड मॉडल का नाम</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3798"/>
         <source>Grid name</source>
-        <translation>ग्रिड name</translation>
+        <translation type="vanished">ग्रिड name</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3819"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Base power&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Despite all the bibliography, changing this number to anything other than 100 MVA, might change the meaning of what sensible per-unit voltage are.&lt;/p&gt;&lt;p&gt;So, don&apos;t touch it. To have power in kW, use the option at the loads, geneerators, etc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;आधार शक्ति&lt;/span&gt;&lt;/p&gt;&lt;p&gt;सभी ग्रंथसूची के बावजूद, इस संख्या को 100 MVA के अलावा किसी अन्य में बदलने से, प्रति यूनिट वोल्टेज क्या हैं इसका अर्थ बदल सकता है।&lt;/p&gt;&lt;p&gt;तो, इसे मत छुओ. kW में बिजली पाने के लिए, लोड, जेनरेटर आदि पर विकल्प का उपयोग करें।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;आधार शक्ति&lt;/span&gt;&lt;/p&gt;&lt;p&gt;सभी ग्रंथसूची के बावजूद, इस संख्या को 100 MVA के अलावा किसी अन्य में बदलने से, प्रति यूनिट वोल्टेज क्या हैं इसका अर्थ बदल सकता है।&lt;/p&gt;&lt;p&gt;तो, इसे मत छुओ. kW में बिजली पाने के लिए, लोड, जेनरेटर आदि पर विकल्प का उपयोग करें।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3822"/>
         <source> MVA</source>
-        <translation> MVA</translation>
+        <translation type="vanished"> MVA</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3928"/>
         <source>Engine to be used when available</source>
-        <translation>उपलब्ध होने पर इंजन का उपयोग किया जाएगा</translation>
+        <translation type="vanished">उपलब्ध होने पर इंजन का उपयोग किया जाएगा</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3863"/>
         <source>Engine</source>
-        <translation>इंजन</translation>
+        <translation type="vanished">इंजन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3887"/>
         <source>Language</source>
-        <translation>भाषा</translation>
+        <translation type="vanished">भाषा</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3870"/>
         <source>Dark mode</source>
-        <translation>डार्क मोड</translation>
+        <translation type="vanished">डार्क मोड</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3957"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Settings for state estimation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;राज्य अनुमान के लिए सेटिंग्स.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;राज्य अनुमान के लिए सेटिंग्स.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="3994"/>
-        <location filename="../Main/MainWindow.ui" line="4004"/>
         <source>Power flow settings</source>
-        <translation>विद्युत प्रवाह सेटिंग्स</translation>
+        <translation type="vanished">विद्युत प्रवाह सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4001"/>
         <source>Pf</source>
-        <translation>पी.एफ</translation>
+        <translation type="vanished">पी.एफ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4077"/>
         <source>Power flow</source>
-        <translation>शक्ति प्रवाह</translation>
+        <translation type="vanished">शक्ति प्रवाह</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4217"/>
         <source>PTDF / LODF</source>
-        <translation>PTDF / LODF</translation>
+        <translation type="vanished">PTDF / LODF</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4289"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Theoretically PTDF and LODF values should be in the range (-1, 1)&lt;br/&gt;However, this is not true in general for any grid due to the existence of antennas.&lt;br/&gt;With this option the values are truncated to the range (-1, 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;सैद्धांतिक रूप से PTDF और LODF मान (-1, 1) की सीमा में होने चाहिए&lt;br/&gt;हालाँकि, एंटेना के अस्तित्व के कारण यह किसी भी ग्रिड के लिए सामान्य रूप से सत्य नहीं है।&lt;br/&gt;इस विकल्प के साथ मानों को सीमा (-1, 1) तक छोटा कर दिया जाता है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;सैद्धांतिक रूप से PTDF और LODF मान (-1, 1) की सीमा में होने चाहिए&lt;br/&gt;हालाँकि, एंटेना के अस्तित्व के कारण यह किसी भी ग्रिड के लिए सामान्य रूप से सत्य नहीं है।&lt;br/&gt;इस विकल्प के साथ मानों को सीमा (-1, 1) तक छोटा कर दिया जाता है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4292"/>
         <source>Correct nonsense values</source>
-        <translation>बकवास मूल्यों को ठीक करें</translation>
+        <translation type="vanished">बकवास मूल्यों को ठीक करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4302"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;With this option, the PTDF is computed such that the slack effects are distributed&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;इस विकल्प के साथ, PTDF की गणना इस प्रकार की जाती है कि सुस्त प्रभाव वितरित किए जाते हैं&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;इस विकल्प के साथ, PTDF की गणना इस प्रकार की जाती है कि सुस्त प्रभाव वितरित किए जाते हैं&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4305"/>
-        <location filename="../Main/MainWindow.ui" line="4547"/>
         <source>Distributed slack</source>
-        <translation>स्लैक वितरित किया गया</translation>
+        <translation type="vanished">स्लैक वितरित किया गया</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4315"/>
         <source>Threshold under which sensitivities are ignored when the PTDF is converted to sparse</source>
-        <translation>वह सीमा जिसके अंतर्गत PTDF को विरल में परिवर्तित करने पर संवेदनशीलता को नजरअंदाज कर दिया जाता है</translation>
+        <translation type="vanished">वह सीमा जिसके अंतर्गत PTDF को विरल में परिवर्तित करने पर संवेदनशीलता को नजरअंदाज कर दिया जाता है</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4334"/>
         <source>LODF threshold</source>
-        <translation>LODF दहलीज</translation>
+        <translation type="vanished">LODF दहलीज</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4378"/>
         <source>Threshold under which sensitivities are ignored when the LODF is converted to sparse</source>
-        <translation>वह सीमा जिसके अंतर्गत LODF को विरल में परिवर्तित करने पर संवेदनशीलता को नजरअंदाज कर दिया जाता है</translation>
+        <translation type="vanished">वह सीमा जिसके अंतर्गत LODF को विरल में परिवर्तित करने पर संवेदनशीलता को नजरअंदाज कर दिया जाता है</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4397"/>
+        <source>Use orders from device spectra</source>
+        <translation type="vanished">डिवाइस स्पेक्ट्रा से आदेश का उपयोग करें</translation>
+    </message>
+    <message>
+        <source>Harmonic orders to simulate</source>
+        <translation type="vanished">सिमुलेट करने के लिए हार्मोनिक क्रम</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation type="vanished">जोड़ें</translation>
+    </message>
+    <message>
+        <source>Remove selected</source>
+        <translation type="vanished">चयनित को हटाएं</translation>
+    </message>
+    <message>
+        <source>Harmonics</source>
+        <translation type="vanished">हार्मोनिक्स</translation>
+    </message>
+    <message>
         <source>PTDF threshold</source>
-        <translation>PTDF दहलीज</translation>
+        <translation type="vanished">PTDF दहलीज</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4436"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum numberof iterations to use.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Tipical values: &lt;/p&gt;&lt;p&gt;Newton Raphson: 5&lt;/p&gt;&lt;p&gt;Levenberg-Marquards: 20&lt;/p&gt;&lt;p&gt;Fast decoupled: 10&lt;/p&gt;&lt;p&gt;Others: 20&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;उपयोग करने के लिए पुनरावृत्तियों की अधिकतम संख्या.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;विशिष्ट मूल्य: &lt;/p&gt;&lt;p&gt;न्यूटन रैफसन: 5&lt;/p&gt;&lt;p&gt;लेवेनबर्ग-मार्क्वार्ड्स: 20&lt;/p&gt;&lt;p&gt;तेजी से वियुग्मित: 10&lt;/p&gt;&lt;p&gt;अन्य: 20&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;उपयोग करने के लिए पुनरावृत्तियों की अधिकतम संख्या.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;विशिष्ट मूल्य: &lt;/p&gt;&lt;p&gt;न्यूटन रैफसन: 5&lt;/p&gt;&lt;p&gt;लेवेनबर्ग-मार्क्वार्ड्स: 20&lt;/p&gt;&lt;p&gt;तेजी से वियुग्मित: 10&lt;/p&gt;&lt;p&gt;अन्य: 20&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4439"/>
         <source> iterations</source>
-        <translation> पुनरावृत्तियाँ</translation>
+        <translation type="vanished"> पुनरावृत्तियाँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4461"/>
         <source>Find the tolerance that best represents the load values for power flow</source>
-        <translation>वह सहनशीलता ज्ञात करें जो विद्युत प्रवाह के लिए लोड मानों का सबसे अच्छा प्रतिनिधित्व करती है</translation>
+        <translation type="vanished">वह सहनशीलता ज्ञात करें जो विद्युत प्रवाह के लिए लोड मानों का सबसे अच्छा प्रतिनिधित्व करती है</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4488"/>
         <source>Max. iterations</source>
-        <translation>अधिकतम. पुनरावृत्तियाँ</translation>
+        <translation type="vanished">अधिकतम. पुनरावृत्तियाँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4504"/>
         <source>General switch for generators remote voltage control</source>
-        <translation>जेनरेटर के रिमोट वोल्टेज नियंत्रण के लिए सामान्य स्विच</translation>
+        <translation type="vanished">जेनरेटर के रिमोट वोल्टेज नियंत्रण के लिए सामान्य स्विच</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4507"/>
         <source>Control remote voltage</source>
-        <translation>रिमोट वोल्टेज को नियंत्रित करें</translation>
+        <translation type="vanished">रिमोट वोल्टेज को नियंत्रित करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4514"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If the selected method does not converge, try a list of methods that may help&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;यदि चयनित विधि अभिसरण नहीं करती है, तो उन विधियों की सूची आज़माएँ जो मदद कर सकती हैं&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;यदि चयनित विधि अभिसरण नहीं करती है, तो उन विधियों की सूची आज़माएँ जो मदद कर सकती हैं&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4517"/>
         <source>Retry with other methods</source>
-        <translation>अन्य तरीकों से पुनः प्रयास करें</translation>
+        <translation type="vanished">अन्य तरीकों से पुनः प्रयास करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4527"/>
         <source>General switch for branches tap module control</source>
-        <translation>शाखाओं के लिए सामान्य स्विच टैप मॉड्यूल नियंत्रण</translation>
+        <translation type="vanished">शाखाओं के लिए सामान्य स्विच टैप मॉड्यूल नियंत्रण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4530"/>
         <source>Control tap module</source>
-        <translation>नियंत्रण टैप मॉड्यूल</translation>
+        <translation type="vanished">नियंत्रण टैप मॉड्यूल</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4537"/>
         <source>Apply impedance tolerances</source>
-        <translation>प्रतिबाधा सहनशीलता लागू करें</translation>
+        <translation type="vanished">प्रतिबाधा सहनशीलता लागू करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4544"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If active, the slack power is distributed among the generators according to their installed power &amp;quot;Snom&amp;quot;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;सक्रिय होने पर, सुस्त शक्ति को जनरेटरों के बीच उनकी स्थापित शक्ति &amp;quot;Snom&amp;quot; के अनुसार वितरित किया जाता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;सक्रिय होने पर, सुस्त शक्ति को जनरेटरों के बीच उनकी स्थापित शक्ति &amp;quot;Snom&amp;quot; के अनुसार वितरित किया जाता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4554"/>
         <source>If checked, the power flow solution is initialized with a linear (so called DC) power flow first</source>
-        <translation>यदि जाँच की जाती है, तो विद्युत प्रवाह समाधान को पहले एक रैखिक (तथाकथित DC) विद्युत प्रवाह के साथ प्रारंभ किया जाता है</translation>
+        <translation type="vanished">यदि जाँच की जाती है, तो विद्युत प्रवाह समाधान को पहले एक रैखिक (तथाकथित DC) विद्युत प्रवाह के साथ प्रारंभ किया जाता है</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4557"/>
         <source>Initialize angles</source>
-        <translation>कोणों को आरंभ करें</translation>
+        <translation type="vanished">कोणों को आरंभ करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4564"/>
         <source>If active, the islands of a single node are ignored.</source>
-        <translation>यदि सक्रिय है, तो एकल नोड के द्वीपों को नजरअंदाज कर दिया जाता है।</translation>
+        <translation type="vanished">यदि सक्रिय है, तो एकल नोड के द्वीपों को नजरअंदाज कर दिया जाता है।</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4567"/>
         <source>Ignore single node islands</source>
-        <translation>एकल नोड द्वीपों पर ध्यान न दें</translation>
+        <translation type="vanished">एकल नोड द्वीपों पर ध्यान न दें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4577"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If active, the Vm0 and Va0 properties of the bus objects are used to initialize the power flow simulation.&lt;/p&gt;&lt;p&gt;If you need this it is a sign of grid ill conditioning by something else like incorrect impedances of too much loading, specially reactive power that cannot be transported.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;सक्रिय होने पर, बस ऑब्जेक्ट के Vm0 और Va0 गुणों का उपयोग पावर फ्लो सिमुलेशन को आरंभ करने के लिए किया जाता है।&lt;/p&gt;&lt;p&gt;यदि आपको इसकी आवश्यकता है तो यह किसी अन्य चीज़ द्वारा ग्रिड बीमार कंडीशनिंग का संकेत है like बहुत अधिक लोडिंग की गलत बाधाएं, विशेष रूप से प्रतिक्रियाशील शक्ति जिसे परिवहन नहीं किया जा सकता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;सक्रिय होने पर, बस ऑब्जेक्ट के Vm0 और Va0 गुणों का उपयोग पावर फ्लो सिमुलेशन को आरंभ करने के लिए किया जाता है।&lt;/p&gt;&lt;p&gt;यदि आपको इसकी आवश्यकता है तो यह किसी अन्य चीज़ द्वारा ग्रिड बीमार कंडीशनिंग का संकेत है like बहुत अधिक लोडिंग की गलत बाधाएं, विशेष रूप से प्रतिक्रियाशील शक्ति जिसे परिवहन नहीं किया जा सकता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4580"/>
         <source>Use voltage guess</source>
-        <translation>वोल्टेज अनुमान का प्रयोग करें</translation>
+        <translation type="vanished">वोल्टेज अनुमान का प्रयोग करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4587"/>
-        <location filename="../Main/MainWindow.ui" line="6073"/>
         <source>Add a results report in the logs</source>
-        <translation>लॉग में परिणाम रिपोर्ट जोड़ें</translation>
+        <translation type="vanished">लॉग में परिणाम रिपोर्ट जोड़ें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4590"/>
-        <location filename="../Main/MainWindow.ui" line="6076"/>
         <source>Add report</source>
-        <translation>रिपोर्ट जोड़ें</translation>
+        <translation type="vanished">रिपोर्ट जोड़ें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4597"/>
         <source>General switch for reactive power limits control</source>
-        <translation>प्रतिक्रियाशील शक्ति सीमा नियंत्रण के लिए सामान्य स्विच</translation>
+        <translation type="vanished">प्रतिक्रियाशील शक्ति सीमा नियंत्रण के लिए सामान्य स्विच</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4600"/>
-        <location filename="../Main/MainWindow.ui" line="5973"/>
         <source>Control Q limits</source>
-        <translation>क्यू सीमा को नियंत्रित करें</translation>
+        <translation type="vanished">क्यू सीमा को नियंत्रित करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4607"/>
         <source>General switch for branches tap phase control</source>
-        <translation>शाखाओं के लिए सामान्य स्विच टैप चरण नियंत्रण</translation>
+        <translation type="vanished">शाखाओं के लिए सामान्य स्विच टैप चरण नियंत्रण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4610"/>
         <source>Control tap phase</source>
-        <translation>नल चरण को नियंत्रित करें</translation>
+        <translation type="vanished">नल चरण को नियंत्रित करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4617"/>
         <source>If checked, the controls are adjusted to their closest tap</source>
-        <translation>यदि जाँच की जाती है, तो नियंत्रणों को उनके निकटतम टैप पर समायोजित किया जाता है</translation>
+        <translation type="vanished">यदि जाँच की जाती है, तो नियंत्रणों को उनके निकटतम टैप पर समायोजित किया जाता है</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4620"/>
         <source>Orthogonalize controls</source>
-        <translation>नियंत्रणों को ओर्थोगोनलाइज़ करें</translation>
+        <translation type="vanished">नियंत्रणों को ओर्थोगोनलाइज़ करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4627"/>
         <source>Correct the branches resistance using the temperature</source>
-        <translation>तापमान का उपयोग करके शाखाओं के प्रतिरोध को ठीक करें</translation>
+        <translation type="vanished">तापमान का उपयोग करके शाखाओं के प्रतिरोध को ठीक करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4630"/>
         <source>Apply temperature correction</source>
-        <translation>तापमान सुधार लागू करें</translation>
+        <translation type="vanished">तापमान सुधार लागू करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4640"/>
-        <location filename="../Main/MainWindow.ui" line="5932"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Factor that multiplies each increment solution. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;कारक जो प्रत्येक वृद्धि समाधान को गुणा करता है। &lt;/p&gt;&lt;p&gt;व्यवहार में इसका उपयोग परेशानी वाले समाधानों को धीमा करने के लिए किया जाता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;कारक जो प्रत्येक वृद्धि समाधान को गुणा करता है। &lt;/p&gt;&lt;p&gt;व्यवहार में इसका उपयोग परेशानी वाले समाधानों को धीमा करने के लिए किया जाता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4643"/>
-        <location filename="../Main/MainWindow.ui" line="4692"/>
-        <location filename="../Main/MainWindow.ui" line="4745"/>
         <source> p.u.</source>
-        <translation> p.u.</translation>
+        <translation type="vanished"> p.u.</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4665"/>
         <source>Level of console information. 0: None, 1: some information, 2: all the information</source>
-        <translation>कंसोल जानकारी का स्तर. 0: कोई नहीं, 1: कुछ जानकारी, 2: सारी जानकारी</translation>
+        <translation type="vanished">कंसोल जानकारी का स्तर. 0: कोई नहीं, 1: कुछ जानकारी, 2: सारी जानकारी</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4675"/>
-        <location filename="../Main/MainWindow.ui" line="5217"/>
-        <location filename="../Main/MainWindow.ui" line="8681"/>
         <source>Solver</source>
-        <translation>सॉल्वर</translation>
+        <translation type="vanished">सॉल्वर</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4682"/>
-        <location filename="../Main/MainWindow.ui" line="5957"/>
         <source>Trust radius</source>
-        <translation>विश्वास का दायरा</translation>
+        <translation type="vanished">विश्वास का दायरा</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4689"/>
-        <location filename="../Main/MainWindow.ui" line="5345"/>
-        <location filename="../Main/MainWindow.ui" line="5891"/>
-        <location filename="../Main/MainWindow.ui" line="8160"/>
-        <location filename="../Main/MainWindow.ui" line="8584"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;विधि की त्रुटि सहनशीलता&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;विधि की त्रुटि सहनशीलता&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4695"/>
-        <location filename="../Main/MainWindow.ui" line="4748"/>
-        <location filename="../Main/MainWindow.ui" line="5348"/>
-        <location filename="../Main/MainWindow.ui" line="5894"/>
-        <location filename="../Main/MainWindow.ui" line="8163"/>
-        <location filename="../Main/MainWindow.ui" line="8587"/>
-        <location filename="../Main/MainWindow.ui" line="10119"/>
-        <location filename="../Main/MainWindow.ui" line="10381"/>
         <source>1e-</source>
-        <translation>1e-</translation>
+        <translation type="vanished">1e-</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4721"/>
         <source>Verbosity</source>
-        <translation>वाचालता</translation>
+        <translation type="vanished">वाचालता</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4728"/>
-        <location filename="../Main/MainWindow.ui" line="5325"/>
-        <location filename="../Main/MainWindow.ui" line="5878"/>
-        <location filename="../Main/MainWindow.ui" line="8240"/>
-        <location filename="../Main/MainWindow.ui" line="8623"/>
         <source>Tolerance</source>
-        <translation>सहनशीलता</translation>
+        <translation type="vanished">सहनशीलता</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4735"/>
         <source>Controls apply after</source>
-        <translation>नियंत्रण बाद में लागू होते हैं</translation>
+        <translation type="vanished">नियंत्रण बाद में लागू होते हैं</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4742"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;VeraGrid does not have an &amp;quot;outer loop&amp;quot;&lt;br/&gt;Instead, in iterative numerical methods (Newton-Raphson, Levenberg-Marquardt, Powell Dog Leg) the controls apply after a certain error threshold has been reached.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;VeraGrid में &quot;बाहरी लूप&quot; नहीं है&lt;br/&gt;इसके बजाय, पुनरावृत्त संख्यात्मक तरीकों (न्यूटन-राफसन, लेवेनबर्ग-मार्क्वार्ड, पॉवेल डॉग लेग) में नियंत्रण एक निश्चित त्रुटि सीमा तक पहुंचने के बाद लागू होते हैं।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;VeraGrid में &quot;बाहरी लूप&quot; नहीं है&lt;br/&gt;इसके बजाय, पुनरावृत्त संख्यात्मक तरीकों (न्यूटन-राफसन, लेवेनबर्ग-मार्क्वार्ड, पॉवेल डॉग लेग) में नियंत्रण एक निश्चित त्रुटि सीमा तक पहुंचने के बाद लागू होते हैं।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4768"/>
+        <source>Filter contingencies by</source>
+        <translation type="vanished">आकस्मिकताओं को फ़िल्टर करें द्वारा</translation>
+    </message>
+    <message>
+        <source>Contingency power flow</source>
+        <translation type="vanished">आकस्मिक शक्ति प्रवाह</translation>
+    </message>
+    <message>
+        <source>Base power flow</source>
+        <translation type="vanished">आधार शक्ति प्रवाह</translation>
+    </message>
+    <message>
         <source>Continuation power flow settings</source>
-        <translation>निरंतरता विद्युत प्रवाह सेटिंग्स</translation>
+        <translation type="vanished">निरंतरता विद्युत प्रवाह सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4775"/>
         <source>Cpf</source>
-        <translation>सी.पी.एफ</translation>
+        <translation type="vanished">सी.पी.एफ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4778"/>
         <source>Continuation power flow related settings</source>
-        <translation>निरंतरता विद्युत प्रवाह संबंधी सेटिंग्स</translation>
+        <translation type="vanished">निरंतरता विद्युत प्रवाह संबंधी सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4809"/>
         <source>Stop at</source>
-        <translation>पर रुकें</translation>
+        <translation type="vanished">पर रुकें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4816"/>
         <source>Refer to the NTC areas (Linear tab)</source>
-        <translation>NTC क्षेत्रों का संदर्भ लें (रैखिक टैब)</translation>
+        <translation type="vanished">NTC क्षेत्रों का संदर्भ लें (रैखिक टैब)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4896"/>
         <source>Now</source>
-        <translation>अभी</translation>
+        <translation type="vanished">अभी</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4903"/>
         <source>Use departure and target points from time series</source>
-        <translation>समय श्रृंखला से प्रस्थान और लक्ष्य बिंदुओं का उपयोग करें</translation>
+        <translation type="vanished">समय श्रृंखला से प्रस्थान और लक्ष्य बिंदुओं का उपयोग करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4913"/>
         <source>Available transfer capacity</source>
-        <translation>उपलब्ध स्थानांतरण क्षमता</translation>
+        <translation type="vanished">उपलब्ध स्थानांतरण क्षमता</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4927"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lambda factor&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;लैम्ब्डा कारक&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;लैम्ब्डा कारक&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4934"/>
-        <location filename="../Main/MainWindow.ui" line="5130"/>
         <source>Max. Iterations</source>
-        <translation>अधिकतम. पुनरावृत्तियाँ</translation>
+        <translation type="vanished">अधिकतम. पुनरावृत्तियाँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4941"/>
         <source>Target</source>
-        <translation>लक्ष्य</translation>
+        <translation type="vanished">लक्ष्य</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5043"/>
-        <location filename="../Main/MainWindow.ui" line="11569"/>
+        <location filename="../Main/MainWindow.ui" line="511"/>
         <source>Continuation power flow</source>
         <translation>सतत शक्ति प्रवाह</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5061"/>
         <source>Simulation mode</source>
-        <translation>सिमुलेशन मोड</translation>
+        <translation type="vanished">सिमुलेशन मोड</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5068"/>
         <source>Increase system loading</source>
-        <translation>सिस्टम लोडिंग बढ़ाएँ</translation>
+        <translation type="vanished">सिस्टम लोडिंग बढ़ाएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5112"/>
         <source>SE</source>
-        <translation>SE</translation>
+        <translation type="vanished">SE</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5140"/>
         <source>Observability analysis</source>
-        <translation>अवलोकनीयता विश्लेषण</translation>
+        <translation type="vanished">अवलोकनीयता विश्लेषण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5210"/>
         <source>Fixed slack</source>
-        <translation>निश्चित सुस्ती</translation>
+        <translation type="vanished">निश्चित सुस्ती</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5312"/>
-        <location filename="../Main/MainWindow.ui" line="12907"/>
+        <location filename="../Main/MainWindow.ui" line="1603"/>
         <source>State estimation</source>
         <translation>राज्य का अनुमान</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5364"/>
         <source>Prefer correct</source>
-        <translation>सही पसंद करें</translation>
+        <translation type="vanished">सही पसंद करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5371"/>
         <source>Add pseudo measurements</source>
-        <translation>छद्म माप जोड़ें</translation>
+        <translation type="vanished">छद्म माप जोड़ें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5378"/>
         <source>Measurements profiling</source>
-        <translation>माप प्रोफ़ाइल</translation>
+        <translation type="vanished">माप प्रोफ़ाइल</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5402"/>
-        <location filename="../Main/MainWindow.ui" line="5412"/>
         <source>Optimal power flow settings</source>
-        <translation>इष्टतम विद्युत प्रवाह सेटिंग्स</translation>
+        <translation type="vanished">इष्टतम विद्युत प्रवाह सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5409"/>
         <source>Opf</source>
-        <translation>ओफ़्फ़</translation>
+        <translation type="vanished">ओफ़्फ़</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5424"/>
         <source>Linear settings</source>
-        <translation>रैखिक सेटिंग्स</translation>
+        <translation type="vanished">रैखिक सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5560"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the time grouping to possibly shorten the solution time.&lt;/p&gt;&lt;p&gt;This splits the time series by week, month, etc. and the subproblems are solved sequentially.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;समाधान समय को संभवतः कम करने के लिए समय समूहन चुनें।&lt;/p&gt;&lt;p&gt;यह समय श्रृंखला को सप्ताह, महीने आदि के अनुसार विभाजित करता है और उप-समस्याएँ क्रमिक रूप से हल हो जाती हैं।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;समाधान समय को संभवतः कम करने के लिए समय समूहन चुनें।&lt;/p&gt;&lt;p&gt;यह समय श्रृंखला को सप्ताह, महीने आदि के अनुसार विभाजित करता है और उप-समस्याएँ क्रमिक रूप से हल हो जाती हैं।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5594"/>
         <source>Consider per-area generation spinning reserve</source>
-        <translation>प्रति-क्षेत्र पीढ़ी कताई रिजर्व पर विचार करें</translation>
+        <translation type="vanished">प्रति-क्षेत्र पीढ़ी कताई रिजर्व पर विचार करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5597"/>
         <source>Spinning reserve</source>
-        <translation>कताई आरक्षित</translation>
+        <translation type="vanished">कताई आरक्षित</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5709"/>
         <source>Instead of using the generation, loads cost for dispatching, use the GLSK (Generation, Load Shift Keys)</source>
-        <translation>प्रेषण के लिए जेनरेशन, लोड लागत का उपयोग करने के बजाय, GLSK (जेनरेशन, लोड शिफ्ट कुंजी) का उपयोग करें</translation>
+        <translation type="vanished">प्रेषण के लिए जेनरेशन, लोड लागत का उपयोग करने के बजाय, GLSK (जेनरेशन, लोड शिफ्ट कुंजी) का उपयोग करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5712"/>
         <source>Use GSLK as costs</source>
-        <translation>लागत के रूप में GSLK का उपयोग करें</translation>
+        <translation type="vanished">लागत के रूप में GSLK का उपयोग करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5475"/>
         <source>MIP framework</source>
-        <translation>MIP ढांचा</translation>
+        <translation type="vanished">MIP ढांचा</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5693"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked, the generation costs will use the quadratic coefficients cost, which will trigger a more complex formulation to approximate the quadratic thermal generation curve. Otherwise a linear model is used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;चयनित होने पर, उत्पादन लागतें द्विघात गुणांक लागत का उपयोग करेंगी, जिससे द्विघात तापीय उत्पादन वक्र का सन्निकटन करने के लिए अधिक जटिल फॉर्मुलेशन सक्रिय होगा। अन्यथा एक रैखिक मॉडल उपयोग किया जाएगा।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;चयनित होने पर, उत्पादन लागतें द्विघात गुणांक लागत का उपयोग करेंगी, जिससे द्विघात तापीय उत्पादन वक्र का सन्निकटन करने के लिए अधिक जटिल फॉर्मुलेशन सक्रिय होगा। अन्यथा एक रैखिक मॉडल उपयोग किया जाएगा।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5696"/>
         <source>Use quadratic costs</source>
-        <translation>द्विघात लागतों का उपयोग करें</translation>
+        <translation type="vanished">द्विघात लागतों का उपयोग करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5521"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the zonal grouping.&lt;br/&gt;When All (Copper plate) is selected, the branch restrictions are ignored&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;जोनल ग्रुपिंग चुनें.&lt;br/&gt;जब ऑल (कॉपर प्लेट) का चयन किया जाता है, तो शाखा प्रतिबंधों को नजरअंदाज कर दिया जाता है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;जोनल ग्रुपिंग चुनें.&lt;br/&gt;जब ऑल (कॉपर प्लेट) का चयन किया जाता है, तो शाखा प्रतिबंधों को नजरअंदाज कर दिया जाता है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5534"/>
         <source>Choose the external mixed integer framework</source>
-        <translation>बाहरी मिश्रित पूर्णांक ढाँचा चुनें</translation>
+        <translation type="vanished">बाहरी मिश्रित पूर्णांक ढाँचा चुनें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5501"/>
         <source>Time grouping</source>
-        <translation>समय समूहन</translation>
+        <translation type="vanished">समय समूहन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5610"/>
         <source>Consider generation minimum up/down time</source>
-        <translation>जेनरेशन के न्यूनतम up/down समय पर विचार करें</translation>
+        <translation type="vanished">जेनरेशन के न्यूनतम up/down समय पर विचार करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5613"/>
         <source>Consider min up/down time</source>
-        <translation>न्यूनतम up/down समय पर विचार करें</translation>
+        <translation type="vanished">न्यूनतम up/down समय पर विचार करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5725"/>
         <source>When checked, the branch losses will be aproximated by a factor r * rate / (V^2)</source>
-        <translation>जब जांच की जाती है, तो शाखा हानि एक कारक r * दर / (V^2) द्वारा अनुमानित की जाएगी</translation>
+        <translation type="vanished">जब जांच की जाती है, तो शाखा हानि एक कारक r * दर / (V^2) द्वारा अनुमानित की जाएगी</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5728"/>
         <source>Approximate losses</source>
-        <translation>अनुमानित हानि</translation>
+        <translation type="vanished">अनुमानित हानि</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5449"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select how the generation dispatch should behave&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;चयन करें कि जनरेशन डिस्पैच को कैसे व्यवहार करना चाहिए&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;चयन करें कि जनरेशन डिस्पैच को कैसे व्यवहार करना चाहिए&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5680"/>
         <source>Contingency tolerance</source>
-        <translation>आकस्मिकता सहनशीलता</translation>
+        <translation type="vanished">आकस्मिकता सहनशीलता</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5642"/>
         <source>LODF matrix tolerance choosing contingencies</source>
-        <translation>LODF मैट्रिक्स सहिष्णुता आकस्मिकताओं का चयन</translation>
+        <translation type="vanished">LODF मैट्रिक्स सहिष्णुता आकस्मिकताओं का चयन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5626"/>
         <source>Consider the contingencies when dispatching</source>
-        <translation>प्रेषण करते समय आकस्मिकताओं पर विचार करें</translation>
+        <translation type="vanished">प्रेषण करते समय आकस्मिकताओं पर विचार करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5629"/>
         <source>Compute contingencies</source>
-        <translation>आकस्मिकताओं की गणना करें</translation>
+        <translation type="vanished">आकस्मिकताओं की गणना करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5757"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The program will save the MIP formulation and be displayed in the text tab of the results&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;प्रोग्राम MIP फॉर्मूलेशन को सहेजेगा और परिणामों के टेक्स्ट टैब में प्रदर्शित किया जाएगा&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;प्रोग्राम MIP फॉर्मूलेशन को सहेजेगा और परिणामों के टेक्स्ट टैब में प्रदर्शित किया जाएगा&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5760"/>
         <source>Report MIP formulation</source>
-        <translation>MIP फॉर्मूलेशन की रिपोर्ट करें</translation>
+        <translation type="vanished">MIP फॉर्मूलेशन की रिपोर्ट करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5741"/>
         <source>Fix infeasible problems and rey with the relaxed problem. Applies to OPF and NTC</source>
-        <translation>असाध्य समस्याओं को ठीक करें और आरामदेह समस्या से निपटें। OPF और NTC पर लागू होता है</translation>
+        <translation type="vanished">असाध्य समस्याओं को ठीक करें और आरामदेह समस्या से निपटें। OPF और NTC पर लागू होता है</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5744"/>
         <source>Fix infeasibilities and retry</source>
-        <translation>अव्यवहार्यताओं को ठीक करें और पुनः प्रयास करें</translation>
+        <translation type="vanished">अव्यवहार्यताओं को ठीक करें और पुनः प्रयास करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5664"/>
         <source>Consider generation ramps</source>
-        <translation>जनरेशन रैंप पर विचार करें</translation>
+        <translation type="vanished">जनरेशन रैंप पर विचार करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5667"/>
         <source>Consider ramps</source>
-        <translation>रैंप पर विचार करें</translation>
+        <translation type="vanished">रैंप पर विचार करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5462"/>
         <source>Dispatch mode</source>
-        <translation>प्रेषण मोड</translation>
+        <translation type="vanished">प्रेषण मोड</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5488"/>
         <source>Choose the external mixed integer programming solver</source>
-        <translation>बाहरी मिश्रित पूर्णांक प्रोग्रामिंग सॉल्वर चुनें</translation>
+        <translation type="vanished">बाहरी मिश्रित पूर्णांक प्रोग्रामिंग सॉल्वर चुनें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5436"/>
         <source>Zone grouping</source>
-        <translation>ज़ोन समूहन</translation>
+        <translation type="vanished">ज़ोन समूहन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="354"/>
         <source>Tree of available diagrams and categories</source>
-        <translation>उपलब्ध आरेखों और श्रेणियों का वृक्ष</translation>
+        <translation type="vanished">उपलब्ध आरेखों और श्रेणियों का वृक्ष</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4411"/>
+        <source>Scenario selection</source>
+        <translation type="vanished">परिदृश्य चयन</translation>
+    </message>
+    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, the PTDF will be computed using the Jacobian matricex instead of the Susceptance matrices, hence taking into account the initial voltage&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;यदि चेक किया गया है, तो PTDF की गणना ससेप्टेंस मैट्रिक्स के बजाय जैकोबियन मैट्रिक्स का उपयोग करके की जाएगी, जिससे प्रारंभिक वोल्टेज को ध्यान में रखा जाएगा।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;यदि चेक किया गया है, तो PTDF की गणना ससेप्टेंस मैट्रिक्स के बजाय जैकोबियन मैट्रिक्स का उपयोग करके की जाएगी, जिससे प्रारंभिक वोल्टेज को ध्यान में रखा जाएगा।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="4414"/>
         <source>Use Jacobian based PTDF</source>
-        <translation>जैकोबियन आधारित PTDF का उपयोग करें</translation>
+        <translation type="vanished">जैकोबियन आधारित PTDF का उपयोग करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5779"/>
         <source>Nonlinear settings</source>
-        <translation>अरेखीय सेटिंग्स</translation>
+        <translation type="vanished">अरेखीय सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5804"/>
         <source>Interior point solver maximum number of iterations</source>
-        <translation>आंतरिक बिंदु सॉल्वर पुनरावृत्तियों की अधिकतम संख्या</translation>
+        <translation type="vanished">आंतरिक बिंदु सॉल्वर पुनरावृत्तियों की अधिकतम संख्या</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5807"/>
         <source>Iterations</source>
-        <translation>पुनरावृत्तियाँ</translation>
+        <translation type="vanished">पुनरावृत्तियाँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5820"/>
         <source>Initialize the interior point OPF with the power flow solution</source>
-        <translation>विद्युत प्रवाह समाधान के साथ आंतरिक बिंदु OPF को प्रारंभ करें</translation>
+        <translation type="vanished">विद्युत प्रवाह समाधान के साथ आंतरिक बिंदु OPF को प्रारंभ करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5823"/>
         <source>Initialize with power flow</source>
-        <translation>शक्ति प्रवाह के साथ आरंभ करें</translation>
+        <translation type="vanished">शक्ति प्रवाह के साथ आरंभ करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5846"/>
         <source>Number of iterations of the method</source>
-        <translation>विधि के पुनरावृत्तियों की संख्या</translation>
+        <translation type="vanished">विधि के पुनरावृत्तियों की संख्या</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5875"/>
         <source>Interior point solver tolerance</source>
-        <translation>आंतरिक बिंदु सॉल्वर सहिष्णुता</translation>
+        <translation type="vanished">आंतरिक बिंदु सॉल्वर सहिष्णुता</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5916"/>
         <source>Interior point solver method</source>
-        <translation>आंतरिक बिंदु सॉल्वर विधि</translation>
+        <translation type="vanished">आंतरिक बिंदु सॉल्वर विधि</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5919"/>
         <source>IPS method</source>
-        <translation>IPS विधि</translation>
+        <translation type="vanished">IPS विधि</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5954"/>
         <source>Interior point trust radius</source>
-        <translation>आंतरिक बिंदु विश्वास त्रिज्या</translation>
+        <translation type="vanished">आंतरिक बिंदु विश्वास त्रिज्या</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="5970"/>
         <source>General switch for reactive power limits control in the nonlinear optimal power flow</source>
-        <translation>नॉनलाइनियर इष्टतम पावर प्रवाह में प्रतिक्रियाशील पावर सीमा नियंत्रण के लिए सामान्य स्विच</translation>
+        <translation type="vanished">नॉनलाइनियर इष्टतम पावर प्रवाह में प्रतिक्रियाशील पावर सीमा नियंत्रण के लिए सामान्य स्विच</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6001"/>
         <source>Verbosity level</source>
-        <translation>वाचालता स्तर</translation>
+        <translation type="vanished">वाचालता स्तर</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6014"/>
-        <location filename="../Main/MainWindow.ui" line="6290"/>
         <source>Skip generation limits</source>
-        <translation>पीढ़ी सीमा छोड़ें</translation>
+        <translation type="vanished">पीढ़ी सीमा छोड़ें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6027"/>
         <source>Verbose</source>
-        <translation>वाचाल</translation>
+        <translation type="vanished">वाचाल</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6047"/>
         <source>Choose the optimal power flow method</source>
-        <translation>इष्टतम विद्युत प्रवाह विधि चुनें</translation>
+        <translation type="vanished">इष्टतम विद्युत प्रवाह विधि चुनें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6060"/>
-        <location filename="../Main/MainWindow.ui" line="6947"/>
-        <location filename="../Main/MainWindow.ui" line="9172"/>
-        <location filename="../Main/MainWindow.ui" line="10077"/>
-        <location filename="../Main/MainWindow.ui" line="10142"/>
         <source>Method</source>
-        <translation>विधि</translation>
+        <translation type="vanished">विधि</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6229"/>
         <source>Optimal Power Flow</source>
-        <translation>इष्टतम विद्युत प्रवाह</translation>
+        <translation type="vanished">इष्टतम विद्युत प्रवाह</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6240"/>
+        <source>Stochastic Dual Dynamic Programming settings</source>
+        <translation type="vanished">स्टोकेस्टिक ड्यूअल डायनेमिक प्रोग्रामिंग सेटिंग्स</translation>
+    </message>
+    <message>
+        <source>Sddp</source>
+        <translation type="vanished">Sddp</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1867"/>
+        <source>Stochastic Dual Dynamic Programming (SDDP)</source>
+        <translation>स्टोकेस्टिक ड्यूअल डायनेमिक प्रोग्रामिंग (SDDP)</translation>
+    </message>
+    <message>
+        <source>Stage and solver settings</source>
+        <translation type="vanished">चरण और सॉल्वर सेटिंग्स</translation>
+    </message>
+    <message>
+        <source>Calendar stage grouping (Daily, Weekly, Monthly, Hourly, or NoGrouping)</source>
+        <translation type="vanished">कैलेंडर चरण समूहन (दैनिक, साप्ताहिक, मासिक, प्रति घंटा, या कोई समूहन नहीं)</translation>
+    </message>
+    <message>
+        <source>Stage length (0=Auto)</source>
+        <translation type="vanished">चरण लंबाई (0=स्वचालित)</translation>
+    </message>
+    <message>
+        <source>Fixed number of time steps per stage (0 uses Time grouping above)</source>
+        <translation type="vanished">प्रति चरण समय चरणों की निश्चित संख्या (0 ऊपर दिए गए समय समूहन का उपयोग करता है)</translation>
+    </message>
+    <message>
+        <source> steps</source>
+        <translation type="vanished">चरण</translation>
+    </message>
+    <message>
+        <source>Network nodal/zonal representation for stage subproblems</source>
+        <translation type="vanished">चरण उप-समस्याओं के लिए नेटवर्क नोडल/ज़ोनल प्रतिनिधित्व</translation>
+    </message>
+    <message>
+        <source>Select how the generation dispatch should behave inside each SDDP stage</source>
+        <translation type="vanished">चुनें कि प्रत्येक SDDP चरण के अंदर बिजली उत्पादन का वितरण कैसे व्यवहार करना चाहिए</translation>
+    </message>
+    <message>
+        <source>Inject learned SDDP Benders cuts into the terminal step of OPF Time Series runs</source>
+        <translation type="vanished">OPF समय श्रृंखला रन के अंतिम चरण में सीखे गए SDDP बेंडर्स कट डालें</translation>
+    </message>
+    <message>
+        <source>Use SDDP cuts in OPF TS</source>
+        <translation type="vanished">OPF TS में SDDP कट का उपयोग करें</translation>
+    </message>
+    <message>
+        <source>OPF cut stage</source>
+        <translation type="vanished">OPF कट चरण</translation>
+    </message>
+    <message>
+        <source>Stage index whose learned Benders cuts are injected into OPF Time Series</source>
+        <translation type="vanished">चरण सूचकांक जिसमें सीखे गए बेंडर्स कट OPF समय श्रृंखला में डाले जाते हैं</translation>
+    </message>
+    <message>
+        <source>Export learned SDDP Benders cuts to a JSON file</source>
+        <translation type="vanished">सीखे गए SDDP बेंडर्स कट को JSON फ़ाइल में निर्यात करें</translation>
+    </message>
+    <message>
+        <source>Export cuts...</source>
+        <translation type="vanished">कट निर्यात करें...</translation>
+    </message>
+    <message>
+        <source>Import SDDP Benders cuts from a JSON file for warm-starting SDDP or OPF TS</source>
+        <translation type="vanished">SDDP या OPF TS के लिए वार्म-स्टार्टिंग हेतु JSON फ़ाइल से SDDP बेंडर्स कट आयात करें</translation>
+    </message>
+    <message>
+        <source>Import cuts...</source>
+        <translation type="vanished">कट आयात करें...</translation>
+    </message>
+    <message>
+        <source>PAR(p) scenarios</source>
+        <translation type="vanished">PAR(p) परिदृश्य</translation>
+    </message>
+    <message>
+        <source>Number of hydrological inflow regimes to generate with the PAR(p) generator</source>
+        <translation type="vanished">PAR(p) जनरेटर के साथ उत्पन्न करने के लिए जल विज्ञान प्रवाह शासनों की संख्या</translation>
+    </message>
+    <message>
+        <source>Fit a Periodic Autoregressive PAR(p) model to reservoir inflows and generate stochastic scenarios</source>
+        <translation type="vanished">जलाशय प्रवाहों पर एक आवधिक ऑटोरेग्रेसिव PAR(p) मॉडल फिट करें और स्टोकेस्टिक परिदृश्य उत्पन्न करें</translation>
+    </message>
+    <message>
+        <source>Generate PAR(p) inflow scenarios</source>
+        <translation type="vanished">PAR(p) प्रवाह परिदृश्य उत्पन्न करें</translation>
+    </message>
+    <message>
+        <source>Algorithm and convergence</source>
+        <translation type="vanished">एल्गोरिथम और अभिसरण</translation>
+    </message>
+    <message>
+        <source>Max iterations</source>
+        <translation type="vanished">अधिकतम पुनरावृत्तियाँ</translation>
+    </message>
+    <message>
+        <source>Maximum number of forward-backward SDDP iterations</source>
+        <translation type="vanished">आगे-पीछे SDDP पुनरावृत्तियों की अधिकतम संख्या</translation>
+    </message>
+    <message>
+        <source>Forward samples</source>
+        <translation type="vanished">आगे के नमूने</translation>
+    </message>
+    <message>
+        <source>Number of Monte Carlo scenario paths sampled per forward pass</source>
+        <translation type="vanished">प्रत्येक आगे के पास पर नमूना लिए गए मोंटे कार्लो परिदृश्य पथों की संख्या</translation>
+    </message>
+    <message>
+        <source>Convergence tol.</source>
+        <translation type="vanished">अभिसरण सहिष्णुता।</translation>
+    </message>
+    <message>
+        <source>Relative convergence tolerance on lower bound stabilization</source>
+        <translation type="vanished">निचली सीमा स्थिरीकरण पर सापेक्ष अभिसरण सहिष्णुता</translation>
+    </message>
+    <message>
+        <source>Discount factor (γ)</source>
+        <translation type="vanished">छूट कारक (γ)</translation>
+    </message>
+    <message>
+        <source>Per-stage discount factor γ in (0, 1]</source>
+        <translation type="vanished">प्रति-चरण छूट कारक γ in (0, 1]</translation>
+    </message>
+    <message>
+        <source>Random seed</source>
+        <translation type="vanished">यादृच्छिक बीज</translation>
+    </message>
+    <message>
+        <source>Random number generator seed for reproducible Monte Carlo sampling</source>
+        <translation type="vanished">पुनरुत्पादित मोंटे कार्लो नमूनाकरण के लिए यादृच्छिक संख्या जनरेटर बीज</translation>
+    </message>
+    <message>
+        <source>Risk, boundary and cut pruning</source>
+        <translation type="vanished">जोखिम, सीमा और कट छँटाई</translation>
+    </message>
+    <message>
+        <source>Multiverse</source>
+        <translation type="vanished">मल्टीवर्स</translation>
+    </message>
+    <message>
+        <source>Results variations</source>
+        <translation type="vanished">परिणाम भिन्नताएं</translation>
+    </message>
+    <message>
+        <source>Protections</source>
+        <translation type="vanished">Protections</translation>
+    </message>
+    <message>
+        <source>Select a case or report to inspect its results</source>
+        <translation type="vanished">परिणाम जांचने के लिए एक केस या रिपोर्ट चुनें।</translation>
+    </message>
+    <message>
+        <source>Save plot as PNG or SVG</source>
+        <translation type="vanished">प्लॉट को PNG या SVG के रूप में सहेजें।</translation>
+    </message>
+    <message>
+        <source>Reset zoom and show the full plot</source>
+        <translation type="vanished">ज़ूम रीसेट करें और पूरा प्लॉट दिखाएं।</translation>
+    </message>
+    <message>
+        <source>Details of the selected protection result</source>
+        <translation type="vanished">चयनित सुरक्षा परिणाम का विवरण।</translation>
+    </message>
+    <message>
+        <source>Risk aversion (λ)</source>
+        <translation type="vanished">जोखिम से बचना (λ)</translation>
+    </message>
+    <message>
+        <source>Weight λ in [0, 1] blending Risk-Neutral expectation (0) and CVaR_α (1)</source>
+        <translation type="vanished">जोखिम-तटस्थ अपेक्षा (0) और CVaR_α (1) को मिलाने वाला भार λ in [0, 1]</translation>
+    </message>
+    <message>
+        <source>CVaR quantile (α)</source>
+        <translation type="vanished">CVaR क्वांटाइल (α)</translation>
+    </message>
+    <message>
+        <source>Tail probability quantile α in (0, 1] for Conditional Value-at-Risk</source>
+        <translation type="vanished">Conditional Value-at-Risk के लिए पूंछ संभाव्यता क्वांटाइल α in (0, 1]</translation>
+    </message>
+    <message>
+        <source>Terminal water value</source>
+        <translation type="vanished">टर्मिनल जल मान</translation>
+    </message>
+    <message>
+        <source>Marginal terminal water value slope appended after the final stage</source>
+        <translation type="vanished">अंतिम चरण के बाद जोड़ा गया सीमांत टर्मिनल जल मान ढलान</translation>
+    </message>
+    <message>
+        <source> LP/m3</source>
+        <translation type="vanished">LP/m3</translation>
+    </message>
+    <message>
+        <source>Terminal battery value</source>
+        <translation type="vanished">टर्मिनल बैटरी मान</translation>
+    </message>
+    <message>
+        <source>Marginal terminal battery energy value slope appended after the final stage</source>
+        <translation type="vanished">अंतिम चरण के बाद जोड़ा गया सीमांत टर्मिनल बैटरी ऊर्जा मान ढलान</translation>
+    </message>
+    <message>
+        <source> curr/MWh</source>
+        <translation type="vanished">curr/MWh</translation>
+    </message>
+    <message>
+        <source>Max cuts/stage (0=All)</source>
+        <translation type="vanished">अधिकतम कट/चरण (0=सभी)</translation>
+    </message>
+    <message>
+        <source>Maximum number of Benders cuts retained per stage after pruning (0 keeps all non-dominated cuts)</source>
+        <translation type="vanished">छँटाई के बाद प्रति चरण बनाए रखा गया Benders कट की अधिकतम संख्या (0 सभी गैर-प्रभुत्वकारी कट रखता है)</translation>
+    </message>
+    <message>
+        <source>Wrap Stage-0 storage subgradients around to the final stage to prevent end-of-horizon storage depletion</source>
+        <translation type="vanished">क्षितिज के अंत में भंडारण की कमी को रोकने के लिए चरण-0 भंडारण उप-ढाल को अंतिम चरण तक लपेटें</translation>
+    </message>
+    <message>
+        <source>Cyclic horizon</source>
+        <translation type="vanished">चक्रीय क्षितिज</translation>
+    </message>
+    <message>
+        <source>Periodically prune dominated Benders cuts across visited trial states</source>
+        <translation type="vanished">विज़िट किए गए परीक्षण अवस्थाओं में फैले प्रभुत्वकारी Benders कट को समय-समय पर छँटाई करें</translation>
+    </message>
+    <message>
+        <source>Prune dominated cuts</source>
+        <translation type="vanished">प्रभुत्वकारी कट को छँटाई करें</translation>
+    </message>
+    <message>
         <source>Net transfer capacity settings</source>
-        <translation>नेट स्थानांतरण क्षमता सेटिंग्स</translation>
+        <translation type="vanished">नेट स्थानांतरण क्षमता सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6247"/>
         <source>Ntc</source>
-        <translation>एनटीसी</translation>
+        <translation type="vanished">एनटीसी</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6250"/>
         <source>Network transfer capacity related settings</source>
-        <translation>नेटवर्क स्थानांतरण क्षमता संबंधी सेटिंग्स</translation>
+        <translation type="vanished">नेटवर्क स्थानांतरण क्षमता संबंधी सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6261"/>
         <source>Optimization</source>
-        <translation>अनुकूलन</translation>
+        <translation type="vanished">अनुकूलन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6272"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This criteria springs from the ACER (Agency for the Cooperation for Energy Regulators).&lt;/p&gt;&lt;p&gt;It determines that a branch is only relevant to be considered in a NTC calculation if the flow due to the exchange is over a percentage (70%) &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;A branch is monitored only if:&lt;/p&gt;&lt;p&gt;(branch_rate * 70%) / branch_alpha &amp;lt;= total exchange rating&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;यह मानदंड ACER (ऊर्जा नियामकों के लिए सहयोग एजेंसी) से आता है।&lt;/p&gt;&lt;p&gt;यह निर्धारित करता है कि एक शाखा केवल NTC गणना में विचार करने के लिए प्रासंगिक है यदि विनिमय के कारण प्रवाह एक प्रतिशत (70%) से अधिक है &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;किसी शाखा की निगरानी तभी की जाती है जब:&lt;/p&gt;&lt;p&gt;(शाखा_दर * 70%) / शाखा_अल्फा &amp;lt;= कुल विनिमय रेटिंग&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;यह मानदंड ACER (ऊर्जा नियामकों के लिए सहयोग एजेंसी) से आता है।&lt;/p&gt;&lt;p&gt;यह निर्धारित करता है कि एक शाखा केवल NTC गणना में विचार करने के लिए प्रासंगिक है यदि विनिमय के कारण प्रवाह एक प्रतिशत (70%) से अधिक है &lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;किसी शाखा की निगरानी तभी की जाती है जब:&lt;/p&gt;&lt;p&gt;(शाखा_दर * 70%) / शाखा_अल्फा &amp;lt;= कुल विनिमय रेटिंग&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6275"/>
         <source>Branch rating contribution (ACER)</source>
-        <translation>शाखा रेटिंग योगदान (ACER)</translation>
+        <translation type="vanished">शाखा रेटिंग योगदान (ACER)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6287"/>
         <source>If activated, the generation limits are not considered</source>
-        <translation>सक्रिय होने पर, उत्पादन सीमा पर विचार नहीं किया जाता है</translation>
+        <translation type="vanished">सक्रिय होने पर, उत्पादन सीमा पर विचार नहीं किया जाता है</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6305"/>
-        <location filename="../Main/MainWindow.ui" line="7645"/>
         <source> MW</source>
-        <translation> MW</translation>
+        <translation type="vanished"> MW</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6329"/>
         <source>If checked, the NTC optimization will use the system declared contingencies</source>
-        <translation>यदि जाँच की जाती है, तो NTC अनुकूलन सिस्टम द्वारा घोषित आकस्मिकताओं का उपयोग करेगा</translation>
+        <translation type="vanished">यदि जाँच की जाती है, तो NTC अनुकूलन सिस्टम द्वारा घोषित आकस्मिकताओं का उपयोग करेगा</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6332"/>
         <source>Consider constingencies</source>
-        <translation>आकस्मिकताओं पर विचार करें</translation>
+        <translation type="vanished">आकस्मिकताओं पर विचार करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6344"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A branch is monitored solely based on its contribution to the inter-area excahge sensitivity. Therefore a branch is selected if it&apos;s alpha value is greater than the set alpha %&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;किसी शाखा की निगरानी केवल अंतर-क्षेत्रीय विनिमय संवेदनशीलता में उसके योगदान के आधार पर की जाती है। इसलिए एक शाखा का चयन किया जाता है यदि इसका अल्फा मान निर्धारित अल्फा% से अधिक है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;किसी शाखा की निगरानी केवल अंतर-क्षेत्रीय विनिमय संवेदनशीलता में उसके योगदान के आधार पर की जाती है। इसलिए एक शाखा का चयन किया जाता है यदि इसका अल्फा मान निर्धारित अल्फा% से अधिक है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6347"/>
         <source>Branch exchange sensitivity (α)</source>
-        <translation>शाखा विनिमय संवेदनशीलता (α)</translation>
+        <translation type="vanished">शाखा विनिमय संवेदनशीलता (α)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6362"/>
-        <location filename="../Main/MainWindow.ui" line="6512"/>
-        <location filename="../Main/MainWindow.ui" line="6611"/>
         <source>%</source>
-        <translation>%</translation>
+        <translation type="vanished">%</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6445"/>
         <source>Determine the branches that enter the optimization</source>
-        <translation>अनुकूलन में प्रवेश करने वाली शाखाएँ निर्धारित करें</translation>
+        <translation type="vanished">अनुकूलन में प्रवेश करने वाली शाखाएँ निर्धारित करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6448"/>
         <source>Branch monitoring selection criteria</source>
-        <translation>शाखा निगरानी चयन मानदंड</translation>
+        <translation type="vanished">शाखा निगरानी चयन मानदंड</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6497"/>
-        <location filename="../Main/MainWindow.ui" line="7566"/>
-        <location filename="../Main/MainWindow.ui" line="13042"/>
-        <location filename="../Main/MainWindow.ui" line="13069"/>
+        <location filename="../Main/MainWindow.ui" line="1657"/>
+        <location filename="../Main/MainWindow.ui" line="1684"/>
         <source>Contingencies</source>
         <translation>आकस्मिकताएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6509"/>
         <source>Minimum exchange contribution (Alpha)</source>
-        <translation>न्यूनतम विनिमय योगदान (अल्फा)</translation>
+        <translation type="vanished">न्यूनतम विनिमय योगदान (अल्फा)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6530"/>
-        <location filename="../Main/MainWindow.ui" line="6533"/>
         <source>Transmission reliability margin (TRM)</source>
-        <translation>ट्रांसमिशन विश्वसनीयता मार्जिन (TRM)</translation>
+        <translation type="vanished">ट्रांसमिशन विश्वसनीयता मार्जिन (TRM)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6545"/>
         <source>More strict NTC Formulation: No slacks of any type and specific monitoring criteria</source>
-        <translation>अधिक सख्त NTC फॉर्मूलेशन: किसी भी प्रकार की कोई कमी नहीं और विशिष्ट निगरानी मानदंड</translation>
+        <translation type="vanished">अधिक सख्त NTC फॉर्मूलेशन: किसी भी प्रकार की कोई कमी नहीं और विशिष्ट निगरानी मानदंड</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6548"/>
         <source>Strict formulation</source>
-        <translation>सख्त सूत्रीकरण</translation>
+        <translation type="vanished">सख्त सूत्रीकरण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6563"/>
-        <location filename="../Main/MainWindow.ui" line="6897"/>
         <source>General</source>
-        <translation>सामान्य</translation>
+        <translation type="vanished">सामान्य</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6587"/>
         <source>Loading threshold to report</source>
-        <translation>रिपोर्ट करने के लिए सीमा लोड हो रही है</translation>
+        <translation type="vanished">रिपोर्ट करने के लिए सीमा लोड हो रही है</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6599"/>
         <source>Transfer method</source>
-        <translation>स्थानांतरण विधि</translation>
+        <translation type="vanished">स्थानांतरण विधि</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6729"/>
         <source>Linear</source>
-        <translation>रैखिक</translation>
+        <translation type="vanished">रैखिक</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6746"/>
         <source>Transfer sensitivity threshold</source>
-        <translation>स्थानांतरण संवेदनशीलता सीमा</translation>
+        <translation type="vanished">स्थानांतरण संवेदनशीलता सीमा</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6758"/>
         <source>n-1 sensibility consideration</source>
-        <translation>n-1 संवेदनशीलता पर विचार</translation>
+        <translation type="vanished">n-1 संवेदनशीलता पर विचार</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6786"/>
         <source>Threshold used to discard insensitive branches</source>
-        <translation>असंवेदनशील शाखाओं को हटाने के लिए दहलीज का उपयोग किया जाता है</translation>
+        <translation type="vanished">असंवेदनशील शाखाओं को हटाने के लिए दहलीज का उपयोग किया जाता है</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6810"/>
         <source>Use existing power flow values for the contingency initialization in the net transfer capacity and contingency simulations</source>
-        <translation>शुद्ध स्थानांतरण क्षमता और आकस्मिक सिमुलेशन में आकस्मिकता आरंभीकरण के लिए मौजूदा बिजली प्रवाह मूल्यों का उपयोग करें</translation>
+        <translation type="vanished">शुद्ध स्थानांतरण क्षमता और आकस्मिक सिमुलेशन में आकस्मिकता आरंभीकरण के लिए मौजूदा बिजली प्रवाह मूल्यों का उपयोग करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6813"/>
         <source>Use power flow values for initialization</source>
-        <translation>आरंभीकरण के लिए शक्ति प्रवाह मानों का उपयोग करें</translation>
+        <translation type="vanished">आरंभीकरण के लिए शक्ति प्रवाह मानों का उपयोग करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6865"/>
-        <location filename="../Main/MainWindow.ui" line="7109"/>
         <source>Select the solver in the OPF tab and the areas in the areas tab</source>
-        <translation>OPF टैब में सॉल्वर और क्षेत्र टैब में क्षेत्रों का चयन करें</translation>
+        <translation type="vanished">OPF टैब में सॉल्वर और क्षेत्र टैब में क्षेत्रों का चयन करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6868"/>
         <source>Net transfer capacity</source>
-        <translation>शुद्ध अंतरण क्षमता</translation>
+        <translation type="vanished">शुद्ध अंतरण क्षमता</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6876"/>
         <source>Nodal capacity hosting options</source>
-        <translation>नोडल क्षमता होस्टिंग विकल्प</translation>
+        <translation type="vanished">नोडल क्षमता होस्टिंग विकल्प</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6883"/>
         <source>Nhc</source>
-        <translation>एनएचसी</translation>
+        <translation type="vanished">एनएचसी</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6886"/>
         <source>Nodal hosting capacity related settings</source>
-        <translation>नोडल होस्टिंग क्षमता संबंधी सेटिंग्स</translation>
+        <translation type="vanished">नोडल होस्टिंग क्षमता संबंधी सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6908"/>
-        <location filename="../Main/MainWindow.ui" line="6926"/>
         <source>If the sense is positive, the algorithm will assess the maximum generation capacity in the selected nodes. If it is negative it will asses the maximum loading capacity in the selected nodes.</source>
-        <translation>यदि भाव सकारात्मक है, तो एल्गोरिदम चयनित नोड्स में अधिकतम उत्पादन क्षमता का आकलन करेगा। यदि यह नकारात्मक है तो यह चयनित नोड्स में अधिकतम लोडिंग क्षमता का आकलन करेगा।</translation>
+        <translation type="vanished">यदि भाव सकारात्मक है, तो एल्गोरिदम चयनित नोड्स में अधिकतम उत्पादन क्षमता का आकलन करेगा। यदि यह नकारात्मक है तो यह चयनित नोड्स में अधिकतम लोडिंग क्षमता का आकलन करेगा।</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6914"/>
         <source>Sense</source>
-        <translation>भावना</translation>
+        <translation type="vanished">भावना</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="6959"/>
         <source>Optimization method to use</source>
-        <translation>उपयोग हेतु अनुकूलन विधि</translation>
+        <translation type="vanished">उपयोग हेतु अनुकूलन विधि</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7112"/>
         <source>Nodal hosting capacity</source>
-        <translation>नोडल होस्टिंग क्षमता</translation>
+        <translation type="vanished">नोडल होस्टिंग क्षमता</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7133"/>
         <source>Area transfer settings</source>
-        <translation>क्षेत्र स्थानांतरण सेटिंग्स</translation>
+        <translation type="vanished">क्षेत्र स्थानांतरण सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7140"/>
         <source>Txfr</source>
-        <translation>टीएक्सएफआर</translation>
+        <translation type="vanished">टीएक्सएफआर</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7143"/>
         <source>Area, Zone, etc related settings</source>
-        <translation>क्षेत्र, ज़ोन, आदि संबंधित सेटिंग्स</translation>
+        <translation type="vanished">क्षेत्र, ज़ोन, आदि संबंधित सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7250"/>
         <source>Transfer configuration</source>
-        <translation>कॉन्फ़िगरेशन स्थानांतरित करें</translation>
+        <translation type="vanished">कॉन्फ़िगरेशन स्थानांतरित करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7295"/>
         <source>From</source>
-        <translation>से</translation>
+        <translation type="vanished">से</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7318"/>
         <source>To</source>
-        <translation>को</translation>
+        <translation type="vanished">को</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7339"/>
         <source>Contingencies settings</source>
-        <translation>आकस्मिकता सेटिंग्स</translation>
+        <translation type="vanished">आकस्मिकता सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7346"/>
         <source>Con</source>
-        <translation>कोन</translation>
+        <translation type="vanished">कोन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7349"/>
         <source>Contingencies related settings</source>
-        <translation>आकस्मिकताओं से संबंधित सेटिंग्स</translation>
+        <translation type="vanished">आकस्मिकताओं से संबंधित सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7376"/>
         <source>Contingency filter</source>
-        <translation>आकस्मिकता फ़िल्टर</translation>
+        <translation type="vanished">आकस्मिकता फ़िल्टर</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7389"/>
         <source>Filter by</source>
-        <translation>द्वारा फ़िल्टर करें</translation>
+        <translation type="vanished">द्वारा फ़िल्टर करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7405"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Filter contingencies&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This option allows you to only consider the contingencies that fall in ceratain groupings such as Area, Zone or Country. The filtering is performed based on the information stored in the Buses.&lt;/p&gt;&lt;p&gt;This is highly discouraged. We trully advise you to not to filter the contingencies and select All Contingencies. Use this feature at your own risk.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;आकस्मिकताओं को फ़िल्टर करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;यह विकल्प आपको केवल उन आकस्मिकताओं पर विचार करने की अनुमति देता है जो क्षेत्र, क्षेत्र या देश जैसे कुछ समूहों में आती हैं। फ़िल्टरिंग बसों में संग्रहीत जानकारी के आधार पर की जाती है।&lt;/p&gt;&lt;p&gt;यह बेहद हतोत्साहित करने वाला है. हम आपको सचमुच सलाह देते हैं कि आकस्मिकताओं को फ़िल्टर न करें और सभी आकस्मिकताओं का चयन करें। इस सुविधा का उपयोग अपने जोखिम पर करें।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;आकस्मिकताओं को फ़िल्टर करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;यह विकल्प आपको केवल उन आकस्मिकताओं पर विचार करने की अनुमति देता है जो क्षेत्र, क्षेत्र या देश जैसे कुछ समूहों में आती हैं। फ़िल्टरिंग बसों में संग्रहीत जानकारी के आधार पर की जाती है।&lt;/p&gt;&lt;p&gt;यह बेहद हतोत्साहित करने वाला है. हम आपको सचमुच सलाह देते हैं कि आकस्मिकताओं को फ़िल्टर न करें और सभी आकस्मिकताओं का चयन करें। इस सुविधा का उपयोग अपने जोखिम पर करें।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7588"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dead band over the SRAP rating.&lt;/p&gt;&lt;p&gt;If greater than zero, the SRAP is investigated for values over the branch protections rating until the specified value.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SRAP रेटिंग पर डेड बैंड।&lt;/p&gt;&lt;p&gt;यदि शून्य से अधिक है, तो निर्दिष्ट मूल्य तक शाखा सुरक्षा रेटिंग से अधिक मूल्यों के लिए SRAP की जांच की जाती है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SRAP रेटिंग पर डेड बैंड।&lt;/p&gt;&lt;p&gt;यदि शून्य से अधिक है, तो निर्दिष्ट मूल्य तक शाखा सुरक्षा रेटिंग से अधिक मूल्यों के लिए SRAP की जांच की जाती है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7591"/>
         <source>SRAP dead band</source>
-        <translation>SRAP डेड बैंड</translation>
+        <translation type="vanished">SRAP डेड बैंड</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7605"/>
         <source>SRAP limit</source>
-        <translation>SRAP सीमा</translation>
+        <translation type="vanished">SRAP सीमा</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7612"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked the SRAP objective solution is the branch nominal rate. Otherwise, the objective rating is the contingency rating.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;यदि जाँच की जाए तो SRAP उद्देश्य समाधान शाखा नाममात्र दर है। अन्यथा, वस्तुनिष्ठ रेटिंग आकस्मिकता रेटिंग है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;यदि जाँच की जाए तो SRAP उद्देश्य समाधान शाखा नाममात्र दर है। अन्यथा, वस्तुनिष्ठ रेटिंग आकस्मिकता रेटिंग है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7615"/>
         <source>Revert to nominal rating</source>
-        <translation>नाममात्र रेटिंग पर वापस लौटें</translation>
+        <translation type="vanished">नाममात्र रेटिंग पर वापस लौटें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7622"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Activate SRAP (Sistema de reducción automática de potencia)&lt;/p&gt;&lt;p&gt;It is a mechanism that helps avoiding considering a contingency if it would be eventually resolved by nearby generation shifting.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SRAP सक्रिय करें (ऑटोमैटिक क्षमता कम करने की प्रणाली)&lt;/p&gt;&lt;p&gt;यह एक ऐसा तंत्र है जो आकस्मिकता पर विचार करने से बचने में मदद करता है यदि इसे अंततः निकटवर्ती पीढ़ी परिवर्तन द्वारा हल किया जाएगा।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SRAP सक्रिय करें (ऑटोमैटिक क्षमता कम करने की प्रणाली)&lt;/p&gt;&lt;p&gt;यह एक ऐसा तंत्र है जो आकस्मिकता पर विचार करने से बचने में मदद करता है यदि इसे अंततः निकटवर्ती पीढ़ी परिवर्तन द्वारा हल किया जाएगा।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7625"/>
         <source>Use SRAP</source>
-        <translation>SRAP का प्रयोग करें</translation>
+        <translation type="vanished">SRAP का प्रयोग करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7632"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, a massive posibly intractable report is generated.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;यदि जाँच की जाती है, तो एक विशाल संभावित रूप से कठिन रिपोर्ट तैयार की जाती है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;यदि जाँच की जाती है, तो एक विशाल संभावित रूप से कठिन रिपोर्ट तैयार की जाती है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7635"/>
         <source>Detailed report</source>
-        <translation>विस्तृत रिपोर्ट</translation>
+        <translation type="vanished">विस्तृत रिपोर्ट</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7642"/>
         <source>Maximum overload power that is solvable using the SRAP technique.</source>
-        <translation>अधिकतम अधिभार शक्ति जिसे SRAP तकनीक का उपयोग करके हल किया जा सकता है।</translation>
+        <translation type="vanished">अधिकतम अधिभार शक्ति जिसे SRAP तकनीक का उपयोग करके हल किया जा सकता है।</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7674"/>
-        <location filename="../Main/MainWindow.ui" line="7714"/>
-        <location filename="../Main/MainWindow.ui" line="9234"/>
         <source> %</source>
-        <translation> %</translation>
+        <translation type="vanished"> %</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7687"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Amount of contingency loading with respect to the base situation loading that triggers the report of the contingency. This is specially useful when we want to avoig reporting contingencies that are not significant with respect to the base situation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;आधार स्थिति लोडिंग के संबंध में आकस्मिक लोडिंग की मात्रा जो आकस्मिकता की रिपोर्ट को ट्रिगर करती है। यह विशेष रूप से तब उपयोगी होता है जब हम उन रिपोर्टिंग आकस्मिकताओं से बचना चाहते हैं जो आधार स्थिति के संबंध में महत्वपूर्ण नहीं हैं।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;आधार स्थिति लोडिंग के संबंध में आकस्मिक लोडिंग की मात्रा जो आकस्मिकता की रिपोर्ट को ट्रिगर करती है। यह विशेष रूप से तब उपयोगी होता है जब हम उन रिपोर्टिंग आकस्मिकताओं से बचना चाहते हैं जो आधार स्थिति के संबंध में महत्वपूर्ण नहीं हैं।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7690"/>
         <source>Contingency dead band</source>
-        <translation>आकस्मिकता मृत बैंड</translation>
+        <translation type="vanished">आकस्मिकता मृत बैंड</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7697"/>
         <source>Maximum number of generation nodes to participate in the SRAP</source>
-        <translation>SRAP में भाग लेने के लिए जेनरेशन नोड्स की अधिकतम संख्या</translation>
+        <translation type="vanished">SRAP में भाग लेने के लिए जेनरेशन नोड्स की अधिकतम संख्या</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7700"/>
         <source>SRAP top N</source>
-        <translation>SRAP शीर्ष एन</translation>
+        <translation type="vanished">SRAP शीर्ष एन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7707"/>
         <source>Contingency engine</source>
-        <translation>आकस्मिकता इंजन</translation>
+        <translation type="vanished">आकस्मिकता इंजन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7757"/>
         <source>Dyn</source>
-        <translation>दीन</translation>
+        <translation type="vanished">दीन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7760"/>
         <source>Rms simulation settings</source>
-        <translation>आरएमएस सिमुलेशन सेटिंग्स</translation>
+        <translation type="vanished">आरएमएस सिमुलेशन सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7888"/>
         <source>RMS</source>
-        <translation>RMS</translation>
+        <translation type="vanished">RMS</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7986"/>
-        <location filename="../Main/MainWindow.ui" line="8653"/>
         <source>bdf2</source>
-        <translation>bdf2</translation>
+        <translation type="vanished">bdf2</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7991"/>
         <source>euler</source>
-        <translation>euler</translation>
+        <translation type="vanished">euler</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8006"/>
-        <location filename="../Main/MainWindow.ui" line="8052"/>
-        <location filename="../Main/MainWindow.ui" line="8179"/>
-        <location filename="../Main/MainWindow.ui" line="8527"/>
-        <location filename="../Main/MainWindow.ui" line="8552"/>
-        <location filename="../Main/MainWindow.ui" line="8905"/>
+        <source>adaptive bdf1-5</source>
+        <translation type="vanished">adaptive bdf1-5</translation>
+    </message>
+    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;अनुकरण के लिए प्रारंभिक समय. &lt;/p&gt;&lt;p&gt;व्यवहार में इसका उपयोग परेशानी वाले समाधानों को धीमा करने के लिए किया जाता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;अनुकरण के लिए प्रारंभिक समय. &lt;/p&gt;&lt;p&gt;व्यवहार में इसका उपयोग परेशानी वाले समाधानों को धीमा करने के लिए किया जाता है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8055"/>
-        <location filename="../Main/MainWindow.ui" line="8182"/>
-        <location filename="../Main/MainWindow.ui" line="8530"/>
-        <location filename="../Main/MainWindow.ui" line="8555"/>
-        <location filename="../Main/MainWindow.ui" line="8892"/>
-        <location filename="../Main/MainWindow.ui" line="8908"/>
         <source> s</source>
-        <translation> s</translation>
+        <translation type="vanished"> s</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8153"/>
-        <location filename="../Main/MainWindow.ui" line="8752"/>
         <source>Assessment time</source>
-        <translation>मूल्यांकन का समय</translation>
+        <translation type="vanished">मूल्यांकन का समय</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7999"/>
-        <location filename="../Main/MainWindow.ui" line="8930"/>
+        <location filename="../Main/MainWindow.ui" line="676"/>
+        <source>Inspect compiled circuit arrays</source>
+        <translation>संकलित सर्किट ऐरे का निरीक्षण करें</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="781"/>
+        <source>Add circuit</source>
+        <translation>सर्किट जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="811"/>
+        <source>Symbolic blocks...</source>
+        <translation>प्रतीकात्मक ब्लॉक...</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="814"/>
+        <source>Import symbolic block templates from a .vgblock or .veragrid file</source>
+        <translation>एक .vgblock या .veragrid फ़ाइल से प्रतीकात्मक ब्लॉक टेम्पलेट आयात करें</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="919"/>
+        <source>Grid generator</source>
+        <translation>ग्रिड जनरेटर</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1393"/>
+        <source>Scale wizard</source>
+        <translation>स्केल विज़ार्ड</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1519"/>
+        <source>Connect geographic islands</source>
+        <translation>भौगोलिक द्वीपों को जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1522"/>
+        <source>Repair snapshot data and connect nearby geographic islands</source>
+        <translation>स्नैपशॉट डेटा की मरम्मत करें और आस-पास के भौगोलिक द्वीपों को कनेक्ट करें</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1630"/>
+        <source>Export</source>
+        <translation>निर्यात</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1639"/>
+        <source>Import</source>
+        <translation>आयात</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1852"/>
+        <source>Operator View</source>
+        <translation>ऑपरेटर दृश्य</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1855"/>
+        <source>Window to see information in a way familiar for Grid Operators</source>
+        <translation>ग्रिड ऑपरेटरों के लिए परिचित तरीके से जानकारी देखने के लिए विंडो</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1870"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Stochastic Dual Dynamic Programming (SDDP)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run multi-stage SDDP to compute water values, battery electricity values, and optimal hydrothermal-storage dispatch&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Stochastic Dual Dynamic Programming (SDDP)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;पानी के मान, बैटरी बिजली के मान और इष्टतम हाइड्रोथर्मल-भंडारण डिस्पैच की गणना करने के लिए बहु-चरणीय SDDP चलाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Initialization</source>
-        <translation>आरंभीकरण</translation>
+        <translation type="vanished">आरंभीकरण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8260"/>
-        <location filename="../Main/MainWindow.ui" line="8759"/>
         <source>Time step</source>
-        <translation>समय चरण</translation>
+        <translation type="vanished">समय चरण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8031"/>
-        <location filename="../Main/MainWindow.ui" line="8688"/>
         <source>Integration</source>
-        <translation>एकीकरण</translation>
+        <translation type="vanished">एकीकरण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8009"/>
         <source>s</source>
-        <translation>s</translation>
+        <translation type="vanished">s</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8214"/>
-        <location filename="../Main/MainWindow.ui" line="8695"/>
         <source>Simulation time</source>
-        <translation>अनुकरण का समय</translation>
+        <translation type="vanished">अनुकरण का समय</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8316"/>
         <source>RMS Small-Signal</source>
-        <translation>RMS छोटा-सिग्नल</translation>
+        <translation type="vanished">RMS छोटा-सिग्नल</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7981"/>
-        <location filename="../Main/MainWindow.ui" line="8639"/>
-        <location filename="../Main/MainWindow.ui" line="8643"/>
         <source>trapezoid</source>
-        <translation>समलम्बाकार</translation>
+        <translation type="vanished">समलम्बाकार</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="7976"/>
-        <location filename="../Main/MainWindow.ui" line="8648"/>
         <source>implicit euler</source>
-        <translation>निहित यूलर</translation>
+        <translation type="vanished">निहित यूलर</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8207"/>
-        <location filename="../Main/MainWindow.ui" line="8664"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of modes.&lt;br/&gt;If zero, all modes are included and the calculation is done using dense matrices.&lt;br/&gt;If a number of modes greater than zero is given the calculation is sparse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;मोड की संख्या.&lt;br/&gt;यदि शून्य है, तो सभी मोड शामिल किए जाते हैं और गणना घने मैट्रिक्स का उपयोग करके की जाती है।&lt;br/&gt;यदि शून्य से अधिक मोड की संख्या दी गई है तो गणना विरल है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;मोड की संख्या.&lt;br/&gt;यदि शून्य है, तो सभी मोड शामिल किए जाते हैं और गणना घने मैट्रिक्स का उपयोग करके की जाती है।&lt;br/&gt;यदि शून्य से अधिक मोड की संख्या दी गई है तो गणना विरल है।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8077"/>
-        <location filename="../Main/MainWindow.ui" line="8785"/>
         <source>Modes</source>
-        <translation>मोड</translation>
+        <translation type="vanished">मोड</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8039"/>
-        <location filename="../Main/MainWindow.ui" line="8876"/>
         <source>standard</source>
-        <translation>मानक</translation>
+        <translation type="vanished">मानक</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8044"/>
-        <location filename="../Main/MainWindow.ui" line="8881"/>
         <source>vectorized</source>
-        <translation>वेक्टराइज्ड</translation>
+        <translation type="vanished">वेक्टराइज्ड</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8267"/>
-        <location filename="../Main/MainWindow.ui" line="8616"/>
         <source>Problem</source>
-        <translation>समस्या</translation>
+        <translation type="vanished">समस्या</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8454"/>
         <source>EMT</source>
-        <translation>EMT</translation>
+        <translation type="vanished">EMT</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8507"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Subspace build type. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;सबस्पेस बिल्ड प्रकार। &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;सबस्पेस बिल्ड प्रकार। &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8510"/>
-        <location filename="../Main/MainWindow.ui" line="8514"/>
         <source>Arnoldi</source>
-        <translation>अर्नोल्डी</translation>
+        <translation type="vanished">अर्नोल्डी</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8519"/>
         <source>Hybrid Arnoldi</source>
-        <translation>हाइब्रिड अर्नोल्डी</translation>
+        <translation type="vanished">हाइब्रिड अर्नोल्डी</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8577"/>
         <source>Build type</source>
-        <translation>बिल्ड प्रकार</translation>
+        <translation type="vanished">बिल्ड प्रकार</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8674"/>
         <source>Target period</source>
-        <translation>लक्ष्य अवधि</translation>
+        <translation type="vanished">लक्ष्य अवधि</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8834"/>
         <source>EMT Small-Signal</source>
-        <translation>EMT छोटा-सिग्नल</translation>
+        <translation type="vanished">EMT छोटा-सिग्नल</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8889"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Period of the periodic orbit. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;आवर्ती कक्ष की अवधि। &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;आवर्ती कक्ष की अवधि। &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Hz</source>
         <translation type="vanished">Hz</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8973"/>
         <source>Machine-learning related settings</source>
-        <translation>मशीन-लर्निंग संबंधी सेटिंग्स</translation>
+        <translation type="vanished">मशीन-लर्निंग संबंधी सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8980"/>
         <source>ML</source>
-        <translation>ML</translation>
+        <translation type="vanished">ML</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="8983"/>
         <source>Machine learning related settings</source>
-        <translation>मशीन लर्निंग से संबंधित सेटिंग्स</translation>
+        <translation type="vanished">मशीन लर्निंग से संबंधित सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9001"/>
         <source>Objective function</source>
-        <translation>वस्तुनिष्ठ कार्य</translation>
+        <translation type="vanished">वस्तुनिष्ठ कार्य</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9165"/>
         <source>Minimum form capacity</source>
-        <translation>न्यूनतम फॉर्म क्षमता</translation>
+        <translation type="vanished">न्यूनतम फॉर्म क्षमता</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9221"/>
         <source>Node grouping</source>
-        <translation>नोड समूहन</translation>
+        <translation type="vanished">नोड समूहन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9231"/>
         <source>In adequecy and simple dispatch indicated the minimum share of total firm capacity of the system to be in desirable, less is penalized</source>
-        <translation>पर्याप्तता और सरल प्रेषण में सिस्टम की कुल फर्म क्षमता का न्यूनतम हिस्सा वांछनीय होने का संकेत मिलता है, कम दंडित किया जाता है</translation>
+        <translation type="vanished">पर्याप्तता और सरल प्रेषण में सिस्टम की कुल फर्म क्षमता का न्यूनतम हिस्सा वांछनीय होने का संकेत मिलता है, कम दंडित किया जाता है</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9250"/>
         <source>Number of maximum evaluations for the optimization methods</source>
-        <translation>अनुकूलन विधियों के लिए अधिकतम मूल्यांकन की संख्या</translation>
+        <translation type="vanished">अनुकूलन विधियों के लिए अधिकतम मूल्यांकन की संख्या</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9253"/>
         <source> x number of investments</source>
-        <translation> x निवेश की संख्या</translation>
+        <translation type="vanished"> x निवेश की संख्या</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9332"/>
-        <location filename="../Main/MainWindow.ui" line="12397"/>
+        <location filename="../Main/MainWindow.ui" line="1243"/>
         <source>Clustering</source>
         <translation>क्लस्टरिंग</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9345"/>
         <source>Nodal distances</source>
-        <translation>नोडल दूरियाँ</translation>
+        <translation type="vanished">नोडल दूरियाँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9352"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of clusters, this affects all the simulations that deal with clustering&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;समूहों की संख्या, यह क्लस्टरिंग से निपटने वाले सभी सिमुलेशन को प्रभावित करती है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;समूहों की संख्या, यह क्लस्टरिंग से निपटने वाले सभी सिमुलेशन को प्रभावित करती है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9355"/>
         <source> Clusters</source>
-        <translation> क्लस्टर</translation>
+        <translation type="vanished"> क्लस्टर</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9371"/>
         <source>Maximum evaluations</source>
-        <translation>अधिकतम मूल्यांकन</translation>
+        <translation type="vanished">अधिकतम मूल्यांकन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9405"/>
         <source>Máximum standard deviation to determine the groups</source>
-        <translation>समूहों को निर्धारित करने के लिए अधिकतम मानक विचलन</translation>
+        <translation type="vanished">समूहों को निर्धारित करने के लिए अधिकतम मानक विचलन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9408"/>
         <source> σ</source>
-        <translation> σ</translation>
+        <translation type="vanished"> σ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9424"/>
         <source>Min. group size</source>
-        <translation>न्यूनतम. समूह का आकार</translation>
+        <translation type="vanished">न्यूनतम. समूह का आकार</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9431"/>
         <source>Select the investment evaluation method</source>
-        <translation>निवेश मूल्यांकन पद्धति का चयन करें</translation>
+        <translation type="vanished">निवेश मूल्यांकन पद्धति का चयन करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9438"/>
         <source>Minimum size of the group</source>
-        <translation>समूह का न्यूनतम आकार</translation>
+        <translation type="vanished">समूह का न्यूनतम आकार</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9444"/>
         <source> elements</source>
-        <translation> तत्व</translation>
+        <translation type="vanished"> तत्व</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9502"/>
         <source>Investment evaluation</source>
-        <translation>निवेश मूल्यांकन</translation>
+        <translation type="vanished">निवेश मूल्यांकन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9512"/>
         <source>Number of clusters</source>
-        <translation>समूहों की संख्या</translation>
+        <translation type="vanished">समूहों की संख्या</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9618"/>
         <source>Number of islands produced until the analysis stops</source>
-        <translation>विश्लेषण बंद होने तक निर्मित द्वीपों की संख्या</translation>
+        <translation type="vanished">विश्लेषण बंद होने तक निर्मित द्वीपों की संख्या</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9659"/>
         <source>Reliability evaluation method</source>
-        <translation>विश्वसनीयता मूल्यांकन पद्धति</translation>
+        <translation type="vanished">विश्वसनीयता मूल्यांकन पद्धति</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9666"/>
         <source>Maximum number of samples</source>
-        <translation>नमूनों की अधिकतम संख्या</translation>
+        <translation type="vanished">नमूनों की अधिकतम संख्या</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9724"/>
         <source>Reliability</source>
-        <translation>विश्वसनीयता</translation>
+        <translation type="vanished">विश्वसनीयता</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9734"/>
-        <location filename="../Main/MainWindow.ui" line="10070"/>
         <source>Samples</source>
-        <translation>नमूने</translation>
+        <translation type="vanished">नमूने</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9783"/>
         <source>Cascading</source>
-        <translation>प्रपात</translation>
+        <translation type="vanished">प्रपात</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9980"/>
-        <location filename="../Main/MainWindow.ui" line="11554"/>
+        <location filename="../Main/MainWindow.ui" line="496"/>
         <source>Stochastic power flow</source>
         <translation>स्टोकेस्टिक शक्ति प्रवाह</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="9990"/>
         <source>Maximum number of Monte Carlo samples</source>
-        <translation>मोंटे कार्लो नमूनों की अधिकतम संख्या</translation>
+        <translation type="vanished">मोंटे कार्लो नमूनों की अधिकतम संख्या</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10006"/>
         <source>Aditional islands until stop</source>
-        <translation>रुकने तक अतिरिक्त द्वीप</translation>
+        <translation type="vanished">रुकने तक अतिरिक्त द्वीप</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10013"/>
         <source>Voltage variance</source>
-        <translation>वोल्टेज विचरण</translation>
+        <translation type="vanished">वोल्टेज विचरण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10084"/>
         <source>Stochastic power flow method</source>
-        <translation>स्टोकेस्टिक पावर प्रवाह विधि</translation>
+        <translation type="vanished">स्टोकेस्टिक पावर प्रवाह विधि</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10116"/>
         <source>Monte Carlo variance until stop</source>
-        <translation>रुकने तक मोंटे कार्लो विचरण</translation>
+        <translation type="vanished">रुकने तक मोंटे कार्लो विचरण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10166"/>
         <source>Topology settings</source>
-        <translation>टोपोलॉजी सेटिंग्स</translation>
+        <translation type="vanished">टोपोलॉजी सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10173"/>
         <source>Tplgy</source>
-        <translation>Tplgy</translation>
+        <translation type="vanished">Tplgy</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10176"/>
         <source>Topology related settings</source>
-        <translation>टोपोलॉजी संबंधित सेटिंग्स</translation>
+        <translation type="vanished">टोपोलॉजी संबंधित सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10295"/>
-        <location filename="../Main/MainWindow.ui" line="12814"/>
+        <location filename="../Main/MainWindow.ui" line="1507"/>
         <source>Grid reduction</source>
         <translation>ग्रिड में कमी</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10358"/>
         <source>Select branch types to reduce</source>
-        <translation>कम करने के लिए शाखा प्रकार चुनें</translation>
+        <translation type="vanished">कम करने के लिए शाखा प्रकार चुनें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10368"/>
         <source>Filter by r+x under threshold</source>
-        <translation>थ्रेशोल्ड के अंतर्गत r+x द्वारा फ़िल्टर करें</translation>
+        <translation type="vanished">थ्रेशोल्ड के अंतर्गत r+x द्वारा फ़िल्टर करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10378"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Exponent of the threshold to use.&lt;/p&gt;&lt;p&gt;threshold = 1x10^-factor&lt;/p&gt;&lt;p&gt;i.e.&lt;/p&gt;&lt;p&gt;factor=3&lt;/p&gt;&lt;p&gt;threshold = 1e-3&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;उपयोग करने की सीमा का प्रतिपादक.&lt;/p&gt;&lt;p&gt;दहलीज = 1x10^-कारक&lt;/p&gt;&lt;p&gt;i.e.&lt;/p&gt;&lt;p&gt;कारक=3&lt;/p&gt;&lt;p&gt;दहलीज = 1e-3&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;उपयोग करने की सीमा का प्रतिपादक.&lt;/p&gt;&lt;p&gt;दहलीज = 1x10^-कारक&lt;/p&gt;&lt;p&gt;i.e.&lt;/p&gt;&lt;p&gt;कारक=3&lt;/p&gt;&lt;p&gt;दहलीज = 1e-3&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10507"/>
         <source>Branch rating</source>
-        <translation>शाखा रेटिंग</translation>
+        <translation type="vanished">शाखा रेटिंग</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10579"/>
         <source>Branch rating factor</source>
-        <translation>शाखा रेटिंग कारक</translation>
+        <translation type="vanished">शाखा रेटिंग कारक</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10586"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Factor to aply to the branch calculated power to use as rating&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;रेटिंग के रूप में उपयोग करने के लिए शाखा की गणना की गई शक्ति को लागू करने का कारक&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;रेटिंग के रूप में उपयोग करने के लिए शाखा की गणना की गई शक्ति को लागू करने का कारक&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10605"/>
         <source>override values</source>
-        <translation>मूल्यों को ओवरराइड करें</translation>
+        <translation type="vanished">मूल्यों को ओवरराइड करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10632"/>
         <source>File settings</source>
-        <translation>फ़ाइल सेटिंग्स</translation>
+        <translation type="vanished">फ़ाइल सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10639"/>
-        <location filename="../Main/MainWindow.ui" line="11133"/>
+        <location filename="../Main/MainWindow.ui" line="206"/>
         <source>File</source>
         <translation>फ़ाइल</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10642"/>
         <source>File related settings</source>
-        <translation>फ़ाइल संबंधी सेटिंग्स</translation>
+        <translation type="vanished">फ़ाइल संबंधी सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10663"/>
         <source>If checked, the results are stored inside the VeraGrid file in a compressed format.</source>
-        <translation>यदि जाँच की जाती है, तो परिणाम VeraGrid फ़ाइल के अंदर एक संपीड़ित प्रारूप में संग्रहीत होते हैं।</translation>
+        <translation type="vanished">यदि जाँच की जाती है, तो परिणाम VeraGrid फ़ाइल के अंदर एक संपीड़ित प्रारूप में संग्रहीत होते हैं।</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10666"/>
         <source>Save results in .veragrid files</source>
-        <translation>परिणामों को .veragrid फ़ाइलों में सहेजें</translation>
+        <translation type="vanished">परिणामों को .veragrid फ़ाइलों में सहेजें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10705"/>
         <source>File path</source>
-        <translation>फ़ाइल पथ</translation>
+        <translation type="vanished">फ़ाइल पथ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10831"/>
         <source>File Information</source>
-        <translation>फ़ाइल जानकारी</translation>
+        <translation type="vanished">फ़ाइल जानकारी</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10879"/>
+        <location filename="../Main/MainWindow.ui" line="1885"/>
         <source>Server</source>
         <translation>सर्वर</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10885"/>
         <source>Server jobs currently on cue</source>
-        <translation>सर्वर नौकरियां वर्तमान में संकेत पर हैं</translation>
+        <translation type="vanished">सर्वर नौकरियां वर्तमान में संकेत पर हैं</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10913"/>
         <source>Url</source>
-        <translation>यूआरएल</translation>
+        <translation type="vanished">यूआरएल</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10920"/>
         <source>Type here the VeraGrid server URL (ask your IT team)</source>
-        <translation>यहां VeraGrid सर्वर URL टाइप करें (अपनी IT टीम से पूछें)</translation>
+        <translation type="vanished">यहां VeraGrid सर्वर URL टाइप करें (अपनी IT टीम से पूछें)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10927"/>
         <source>Port</source>
-        <translation>बंदरगाह</translation>
+        <translation type="vanished">बंदरगाह</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10934"/>
         <source>Type here the VeraGrid server Port (ask your IT team)</source>
-        <translation>यहां VeraGrid सर्वर पोर्ट टाइप करें (अपनी IT टीम से पूछें)</translation>
+        <translation type="vanished">यहां VeraGrid सर्वर पोर्ट टाइप करें (अपनी IT टीम से पूछें)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10947"/>
         <source>Password</source>
-        <translation>पासवर्ड</translation>
+        <translation type="vanished">पासवर्ड</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10954"/>
         <source>Type here the VeraGrid server password (ask your IT team)</source>
-        <translation>यहां VeraGrid सर्वर पासवर्ड टाइप करें (अपनी IT टीम से पूछें)</translation>
+        <translation type="vanished">यहां VeraGrid सर्वर पासवर्ड टाइप करें (अपनी IT टीम से पूछें)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="10964"/>
         <source>Secure</source>
-        <translation>सुरक्षित</translation>
+        <translation type="vanished">सुरक्षित</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11098"/>
+        <location filename="../Main/MainWindow.ui" line="134"/>
         <source>Cancel process</source>
         <translation>प्रक्रिया रद्द करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11137"/>
         <source>Export grid</source>
-        <translation>निर्यात ग्रिड</translation>
+        <translation type="vanished">निर्यात ग्रिड</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11163"/>
         <source>Import data</source>
-        <translation>डेटा आयात करें</translation>
+        <translation type="vanished">डेटा आयात करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11186"/>
+        <location filename="../Main/MainWindow.ui" line="221"/>
         <source>Help</source>
         <translation>मदद</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11195"/>
         <source>Actions</source>
-        <translation>क्रियाएँ</translation>
+        <translation type="vanished">क्रियाएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11208"/>
+        <location filename="../Main/MainWindow.ui" line="238"/>
         <source>Simulations</source>
         <translation>सिमुलेशन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11285"/>
         <source>Diagram</source>
-        <translation>आरेख</translation>
+        <translation type="vanished">आरेख</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11289"/>
         <source>Branches drawing style</source>
-        <translation>शाखाएँ रेखांकन शैली</translation>
+        <translation type="vanished">शाखाएँ रेखांकन शैली</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11329"/>
+        <location filename="../Main/MainWindow.ui" line="309"/>
         <source>plugins</source>
         <translation>प्लगइन्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11334"/>
+        <location filename="../Main/MainWindow.ui" line="314"/>
         <source>Events</source>
         <translation>घटनाएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11355"/>
+        <location filename="../Main/MainWindow.ui" line="326"/>
+        <source>Utils</source>
+        <translation>यूटिलिटीज</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="351"/>
         <source>toolBar</source>
         <translation>उपकरण पट्टी</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11422"/>
+        <location filename="../Main/MainWindow.ui" line="412"/>
         <source>Open file</source>
         <translation>फ़ाइल खोलें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11428"/>
+        <location filename="../Main/MainWindow.ui" line="418"/>
         <source>Ctrl+O</source>
         <translation>Ctrl+O</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11437"/>
+        <location filename="../Main/MainWindow.ui" line="427"/>
         <source>Save</source>
         <translation>सहेजें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11443"/>
-        <location filename="../Main/MainWindow.ui" line="13265"/>
+        <location filename="../Main/MainWindow.ui" line="433"/>
         <source>Ctrl+S</source>
         <translation>Ctrl+S</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11452"/>
         <source>Take picture</source>
-        <translation>चित्र लें</translation>
+        <translation type="vanished">चित्र लें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11464"/>
+        <location filename="../Main/MainWindow.ui" line="442"/>
         <source>New project</source>
         <translation>नया प्रोजेक्ट</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11470"/>
+        <location filename="../Main/MainWindow.ui" line="448"/>
         <source>Ctrl+N</source>
         <translation>Ctrl+N</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11479"/>
+        <location filename="../Main/MainWindow.ui" line="457"/>
         <source>Power Flow</source>
         <translation>शक्ति प्रवाह</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11482"/>
+        <location filename="../Main/MainWindow.ui" line="460"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Power Flow&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run a power flow analysis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;शक्ति प्रवाह&lt;/span&gt;&lt;/p&gt;&lt;p&gt;विद्युत प्रवाह विश्लेषण चलाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11488"/>
+        <location filename="../Main/MainWindow.ui" line="466"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11500"/>
+        <location filename="../Main/MainWindow.ui" line="478"/>
         <source>Power flow time series</source>
         <translation>विद्युत प्रवाह समय श्रृंखला</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11503"/>
+        <location filename="../Main/MainWindow.ui" line="481"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Power flow&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run the power flow study with time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;शक्ति प्रवाह&lt;/span&gt;&lt;/p&gt;&lt;p&gt;समय श्रृंखला डेटा के साथ विद्युत प्रवाह अध्ययन चलाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11509"/>
+        <location filename="../Main/MainWindow.ui" line="487"/>
         <source>Ctrl+F5</source>
         <translation>Ctrl+F5</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11518"/>
         <source>Expand</source>
-        <translation>विस्तार करें</translation>
+        <translation type="vanished">विस्तार करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11521"/>
         <source>Expand distances</source>
-        <translation>दूरियां बढ़ाओ</translation>
+        <translation type="vanished">दूरियां बढ़ाओ</translation>
     </message>
     <message>
         <source>Ctrl+Alt++</source>
         <translation type="vanished">Ctrl+Alt++</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11536"/>
         <source>Shrink</source>
-        <translation>सिकुड़ना</translation>
+        <translation type="vanished">सिकुड़ना</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11539"/>
         <source>Shrink distances</source>
-        <translation>दूरियाँ कम करें</translation>
+        <translation type="vanished">दूरियाँ कम करें</translation>
     </message>
     <message>
         <source>Ctrl+Alt+-</source>
         <translation type="vanished">Ctrl+Alt+-</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11527"/>
         <source>Ctrl+Shift++</source>
-        <translation>Ctrl+Shift++</translation>
+        <translation type="vanished">Ctrl+Shift++</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11545"/>
         <source>Ctrl+Shift+-</source>
-        <translation>Ctrl+Shift+-</translation>
+        <translation type="vanished">Ctrl+Shift+-</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11557"/>
+        <location filename="../Main/MainWindow.ui" line="499"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Stochastic power flow&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform a stochastic power flow over the time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;स्टोकेस्टिक शक्ति प्रवाह&lt;/span&gt;&lt;/p&gt;&lt;p&gt;समय श्रृंखला डेटा पर स्टोकेस्टिक पावर प्रवाह निष्पादित करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11572"/>
+        <location filename="../Main/MainWindow.ui" line="514"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Continuation power flow&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run a continuation power flow over the snapshot data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;सतत शक्ति प्रवाह&lt;/span&gt;&lt;/p&gt;&lt;p&gt;स्नैपशॉट डेटा पर एक सतत शक्ति प्रवाह चलाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11584"/>
+        <location filename="../Main/MainWindow.ui" line="526"/>
         <source>About</source>
         <translation>परिचय</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11596"/>
         <source>center view</source>
-        <translation>केंद्र दृश्य</translation>
+        <translation type="vanished">केंद्र दृश्य</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11599"/>
         <source>Center view</source>
-        <translation>केंद्र का दृश्य</translation>
+        <translation type="vanished">केंद्र का दृश्य</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11605"/>
         <source>Ctrl+E</source>
-        <translation>Ctrl+E</translation>
+        <translation type="vanished">Ctrl+E</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11614"/>
+        <location filename="../Main/MainWindow.ui" line="538"/>
         <source>Short Circuit</source>
         <translation>शॉर्ट सर्किट</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11617"/>
+        <location filename="../Main/MainWindow.ui" line="541"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Short Circuit&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run a short circuit study over the snapshot data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;शॉर्ट सर्किट&lt;/span&gt;&lt;/p&gt;&lt;p&gt;स्नैपशॉट डेटा पर शॉर्ट सर्किट अध्ययन चलाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11629"/>
         <source>Automatic grid layout</source>
-        <translation>स्वचालित ग्रिड लेआउट</translation>
+        <translation type="vanished">स्वचालित ग्रिड लेआउट</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11632"/>
         <source>Automatic layout the of the grid</source>
-        <translation>ग्रिड का स्वचालित लेआउट</translation>
+        <translation type="vanished">ग्रिड का स्वचालित लेआउट</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11647"/>
+        <location filename="../Main/MainWindow.ui" line="556"/>
         <source>Blackout cascade</source>
         <translation>ब्लैकआउट कैस्केड</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11650"/>
+        <location filename="../Main/MainWindow.ui" line="559"/>
         <source>Run a simulation or step by step blackout cascade</source>
         <translation>एक सिमुलेशन या चरण दर चरण ब्लैकआउट कैस्केड चलाएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11662"/>
+        <location filename="../Main/MainWindow.ui" line="571"/>
         <source>Optimal power flow</source>
         <translation>इष्टतम विद्युत प्रवाह</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11665"/>
+        <location filename="../Main/MainWindow.ui" line="574"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Optimal power flow&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This runs an optimal power flow&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;इष्टतम विद्युत प्रवाह&lt;/span&gt;&lt;/p&gt;&lt;p&gt;यह एक इष्टतम विद्युत प्रवाह चलाता है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11671"/>
+        <location filename="../Main/MainWindow.ui" line="580"/>
         <source>F6</source>
         <translation>F6</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11680"/>
+        <location filename="../Main/MainWindow.ui" line="589"/>
         <source>Optimal power flow time series</source>
         <translation>इष्टतम विद्युत प्रवाह समय श्रृंखला</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11683"/>
+        <location filename="../Main/MainWindow.ui" line="592"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Optimal power flow&lt;/span&gt;&lt;/p&gt;&lt;p&gt;This runs an optimal power flow for the time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;इष्टतम विद्युत प्रवाह&lt;/span&gt;&lt;/p&gt;&lt;p&gt;यह समय श्रृंखला डेटा के लिए एक इष्टतम विद्युत प्रवाह चलाता है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11689"/>
+        <location filename="../Main/MainWindow.ui" line="598"/>
         <source>Ctrl+F6</source>
         <translation>Ctrl+F6</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11698"/>
+        <location filename="../Main/MainWindow.ui" line="607"/>
         <source>Detect transformers</source>
         <translation>ट्रांसफार्मर का पता लगाएं</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11701"/>
+        <location filename="../Main/MainWindow.ui" line="610"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Detect transformers.&lt;/p&gt;&lt;p&gt;Use the nodes nominal voltage to determine which branches should be a transformer.&lt;/p&gt;&lt;p&gt;If a branch joins two nodes with different voltage levels, the branch should be a transformer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ट्रांसफार्मर का पता लगाएं.&lt;/p&gt;&lt;p&gt;यह निर्धारित करने के लिए कि कौन सी शाखाएं ट्रांसफार्मर होनी चाहिए, नोड्स नाममात्र वोल्टेज का उपयोग करें।&lt;/p&gt;&lt;p&gt;यदि एक शाखा विभिन्न वोल्टेज स्तरों के साथ दो नोड्स को जोड़ती है, तो शाखा एक ट्रांसफार्मर होनी चाहिए।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11713"/>
+        <location filename="../Main/MainWindow.ui" line="622"/>
         <source>Auto rate branches</source>
         <translation>ऑटो दर शाखाएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11716"/>
+        <location filename="../Main/MainWindow.ui" line="625"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Automatic rating of the branches.&lt;/p&gt;&lt;p&gt;Use the branches calculated power to establish a rate, if the branch rate is unknown. A factor is available in the settings.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;शाखाओं की स्वचालित रेटिंग.&lt;/p&gt;&lt;p&gt;यदि शाखा दर अज्ञात है, तो दर स्थापित करने के लिए शाखाओं की गणना की गई शक्ति का उपयोग करें। सेटिंग्स में एक कारक उपलब्ध है.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11731"/>
+        <location filename="../Main/MainWindow.ui" line="640"/>
         <source>Storage location suggestion</source>
         <translation>भंडारण स्थान का सुझाव</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11734"/>
+        <location filename="../Main/MainWindow.ui" line="643"/>
         <source>Suggest places where storage devices are useful</source>
         <translation>उन स्थानों का सुझाव दें जहां भंडारण उपकरण उपयोगी हों</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11746"/>
+        <location filename="../Main/MainWindow.ui" line="655"/>
         <source>Launch data analysis tool</source>
         <translation>डेटा विश्लेषण उपकरण लॉन्च करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11749"/>
+        <location filename="../Main/MainWindow.ui" line="658"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Data analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Launch the data analysis tool that finds and tries to repair common grid modelling issues&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;डेटा विश्लेषण&lt;/span&gt;&lt;/p&gt;&lt;p&gt;डेटा विश्लेषण टूल लॉन्च करें जो सामान्य ग्रिड मॉडलिंग समस्याओं का पता लगाता है और उन्हें सुधारने का प्रयास करता है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11755"/>
+        <location filename="../Main/MainWindow.ui" line="664"/>
         <source>F12</source>
         <translation>F12</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11764"/>
+        <location filename="../Main/MainWindow.ui" line="685"/>
         <source>Online documentation</source>
         <translation>ऑनलाइन दस्तावेज़ीकरण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11770"/>
+        <location filename="../Main/MainWindow.ui" line="691"/>
         <source>F1</source>
         <translation>F1</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11779"/>
+        <location filename="../Main/MainWindow.ui" line="700"/>
         <source>Save as</source>
         <translation>के रूप में सहेजें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11791"/>
         <source>Delete selected</source>
-        <translation>चयनित हटाएँ</translation>
+        <translation type="vanished">चयनित हटाएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11794"/>
         <source>Delete selected objects from the diagrams and optionally from the database</source>
-        <translation>चयनित ऑब्जेक्ट को आरेख से और वैकल्पिक रूप से डेटाबेस से हटाएं</translation>
+        <translation type="vanished">चयनित ऑब्जेक्ट को आरेख से और वैकल्पिक रूप से डेटाबेस से हटाएं</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11800"/>
         <source>Del</source>
-        <translation>हटाएँ</translation>
+        <translation type="vanished">हटाएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11809"/>
+        <location filename="../Main/MainWindow.ui" line="712"/>
         <source>Linear analysis</source>
         <translation>रेखीय विश्लेषण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11812"/>
+        <location filename="../Main/MainWindow.ui" line="715"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Linear analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform linear analysis with distribution factors (PTDF, LODF)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;रेखीय विश्लेषण&lt;/span&gt;&lt;/p&gt;&lt;p&gt;वितरण कारकों के साथ रैखिक विश्लेषण करें (PTDF, LODF)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11818"/>
+        <location filename="../Main/MainWindow.ui" line="721"/>
         <source>F7</source>
         <translation>F7</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11827"/>
         <source>Reset console</source>
-        <translation>कंसोल रीसेट करें</translation>
+        <translation type="vanished">कंसोल रीसेट करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11842"/>
+        <location filename="../Main/MainWindow.ui" line="733"/>
         <source>Set OPF results to power flow (non destructive)</source>
         <translation>OPF परिणामों को विद्युत प्रवाह (गैर विनाशकारी) पर सेट करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11845"/>
+        <location filename="../Main/MainWindow.ui" line="736"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Copy OPF data&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Set the OPF results into the power flow or time series simulations (non destructive)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;OPF डेटा कॉपी करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;OPF परिणामों को विद्युत प्रवाह या समय श्रृंखला सिमुलेशन (गैर विनाशकारी) में सेट करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11857"/>
         <source>Correct buses location</source>
-        <translation>बसों का सही स्थान</translation>
+        <translation type="vanished">बसों का सही स्थान</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11860"/>
         <source>Set selected buses location closer to their neighbours</source>
-        <translation>चयनित बसों का स्थान उनके पड़ोसियों के निकट निर्धारित करें</translation>
+        <translation type="vanished">चयनित बसों का स्थान उनके पड़ोसियों के निकट निर्धारित करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11872"/>
+        <location filename="../Main/MainWindow.ui" line="748"/>
         <source>Copy OPF generation to database (destructive)</source>
         <translation>OPF पीढ़ी को डेटाबेस में कॉपी करें (विनाशकारी)</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11875"/>
+        <location filename="../Main/MainWindow.ui" line="751"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Copy OPF data&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Destructive copy of the OPF generation results to the input profiles&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;OPF डेटा कॉपी करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;OPF पीढ़ी की विनाशकारी प्रतिलिपि इनपुट प्रोफाइल पर परिणाम देती है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11887"/>
+        <location filename="../Main/MainWindow.ui" line="763"/>
         <source>Linear analysis time series power flow</source>
         <translation>रैखिक विश्लेषण समय श्रृंखला शक्ति प्रवाह</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11890"/>
+        <location filename="../Main/MainWindow.ui" line="766"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Linear analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;PTDF based time series power flow&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;रेखीय विश्लेषण&lt;/span&gt;&lt;/p&gt;&lt;p&gt;PTDF आधारित समय श्रृंखला विद्युत प्रवाह&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11896"/>
+        <location filename="../Main/MainWindow.ui" line="772"/>
         <source>Ctrl+F7</source>
         <translation>Ctrl+F7</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11905"/>
         <source>Import circuit</source>
-        <translation>सर्किट आयात करें</translation>
+        <translation type="vanished">सर्किट आयात करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11908"/>
+        <location filename="../Main/MainWindow.ui" line="784"/>
         <source>Add circuit to the current circuit</source>
         <translation>वर्तमान सर्किट में सर्किट जोड़ें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11914"/>
+        <location filename="../Main/MainWindow.ui" line="790"/>
         <source>Ctrl+N, Ctrl+O</source>
         <translation>Ctrl+N, Ctrl+O</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11923"/>
+        <location filename="../Main/MainWindow.ui" line="799"/>
         <source>FMU</source>
         <translation>FMU</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11926"/>
+        <location filename="../Main/MainWindow.ui" line="802"/>
         <source>Import a manufacturer FMU as a reusable dynamic model</source>
         <translation>पुन: प्रयोज्य गतिशील मॉडल के रूप में एक निर्माता FMU आयात करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11935"/>
+        <location filename="../Main/MainWindow.ui" line="823"/>
         <source>Native library (IEEE/CIGRE or IEC ESE)...</source>
         <translation>नेटिव लाइब्रेरी (IEEE/CIGRE या IEC ESE)...</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11938"/>
+        <location filename="../Main/MainWindow.ui" line="826"/>
         <source>Import a manufacturer supplied native model library</source>
         <translation>निर्माता द्वारा प्रदान की गई मूल मॉडल लाइब्रेरी आयात करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11950"/>
+        <location filename="../Main/MainWindow.ui" line="838"/>
         <source>Sync</source>
         <translation>सिंक करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11953"/>
+        <location filename="../Main/MainWindow.ui" line="841"/>
         <source>Sync with the file for colaborative editing of the grid</source>
         <translation>ग्रिड के सहयोगात्मक संपादन के लिए फ़ाइल के साथ सिंक करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11962"/>
+        <location filename="../Main/MainWindow.ui" line="850"/>
         <source>Draw schematic</source>
         <translation>स्कीमैटिक बनाएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11971"/>
+        <location filename="../Main/MainWindow.ui" line="859"/>
         <source>Sigma analysis</source>
         <translation>Sigma विश्लेषण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11974"/>
+        <location filename="../Main/MainWindow.ui" line="862"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Sigma analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform HELM-Sigma analysis over the snapshot data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Sigma विश्लेषण&lt;/span&gt;&lt;/p&gt;&lt;p&gt;स्नैपशॉट डेटा पर HELM-Sigma विश्लेषण करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -16704,72 +26550,71 @@ You need to load or create a grid!</source>
         <translation type="vanished">अभी चल रही प्रक्रियाएँ साफ़ करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12001"/>
+        <location filename="../Main/MainWindow.ui" line="889"/>
         <source>Add default catalogue</source>
         <translation>डिफ़ॉल्ट कैटलॉग जोड़ें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12016"/>
+        <location filename="../Main/MainWindow.ui" line="904"/>
         <source>Find node groups</source>
         <translation>नोड समूह खोजें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12019"/>
+        <location filename="../Main/MainWindow.ui" line="907"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finds the electrically related nodes by using their electrical distance and the DBSCAN clustering method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;उनकी विद्युतीय दूरी और DBSCAN क्लस्टरिंग विधि का उपयोग करके विद्युतीय रूप से संबंधित नोड्स का पता लगाता है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12031"/>
         <source>Grid Generator</source>
-        <translation>ग्रिड जेनरेटर</translation>
+        <translation type="vanished">ग्रिड जेनरेटर</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12037"/>
+        <location filename="../Main/MainWindow.ui" line="925"/>
         <source>Ctrl+G</source>
         <translation>Ctrl+G</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12046"/>
+        <location filename="../Main/MainWindow.ui" line="934"/>
         <source>Node load</source>
         <translation>नोड लोड</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12055"/>
+        <location filename="../Main/MainWindow.ui" line="943"/>
         <source>Generator generation</source>
         <translation>जेनरेटर पीढ़ी</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12064"/>
+        <location filename="../Main/MainWindow.ui" line="952"/>
         <source>Contingency analysis time series</source>
         <translation>आकस्मिकता विश्लेषण समय श्रृंखला</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12067"/>
+        <location filename="../Main/MainWindow.ui" line="955"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Contingency analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Per form a contingency analysis with the selected method over the time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;आकस्मिकता विश्लेषण&lt;/span&gt;&lt;/p&gt;&lt;p&gt;समय श्रृंखला डेटा पर चयनित विधि के साथ एक आकस्मिक विश्लेषण तैयार करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12073"/>
+        <location filename="../Main/MainWindow.ui" line="961"/>
         <source>Ctrl+F8</source>
         <translation>Ctrl+F8</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12082"/>
+        <location filename="../Main/MainWindow.ui" line="970"/>
         <source>Branch rates</source>
         <translation>शाखा दरें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12091"/>
+        <location filename="../Main/MainWindow.ui" line="979"/>
         <source>Set selected buses&apos; Area</source>
         <translation>चयनित बसों का क्षेत्र निर्धारित करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12103"/>
+        <location filename="../Main/MainWindow.ui" line="991"/>
         <source>Set selected buses&apos; Zone</source>
         <translation>चयनित बसों का क्षेत्र निर्धारित करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12115"/>
+        <location filename="../Main/MainWindow.ui" line="1003"/>
         <source>Set seleted buses&apos; Country</source>
         <translation>चयनित बसों का देश निर्धारित करें</translation>
     </message>
@@ -16778,420 +26623,401 @@ You need to load or create a grid!</source>
         <translation type="vanished">बस निर्देशांक आयात करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="11986"/>
-        <location filename="../Main/MainWindow.ui" line="11989"/>
+        <location filename="../Main/MainWindow.ui" line="874"/>
+        <location filename="../Main/MainWindow.ui" line="877"/>
         <source>Stop &quot;stuff running right now&quot;</source>
         <translation>&quot;अभी चल रही चीज़ें&quot; रोकें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12127"/>
+        <location filename="../Main/MainWindow.ui" line="1015"/>
         <source>Coordinates</source>
         <translation>निर्देशांक</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12139"/>
+        <location filename="../Main/MainWindow.ui" line="1027"/>
         <source>Available Transfer Capacity</source>
         <translation>उपलब्ध स्थानांतरण क्षमता</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12142"/>
+        <location filename="../Main/MainWindow.ui" line="1030"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Net Transfer Capacity&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform a linear net transfer capacity assesment for the snapshot data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;शुद्ध अंतरण क्षमता&lt;/span&gt;&lt;/p&gt;&lt;p&gt;स्नैपशॉट डेटा के लिए एक रैखिक शुद्ध स्थानांतरण क्षमता आकलन करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12154"/>
+        <location filename="../Main/MainWindow.ui" line="1042"/>
         <source>Available Transfer Capacity Time Series</source>
         <translation>उपलब्ध स्थानांतरण क्षमता समय श्रृंखला</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12157"/>
+        <location filename="../Main/MainWindow.ui" line="1045"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Net Transfer Capacity&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform a linear net transfer capacity assesment for the time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;शुद्ध अंतरण क्षमता&lt;/span&gt;&lt;/p&gt;&lt;p&gt;समय श्रृंखला डेटा के लिए एक रैखिक शुद्ध स्थानांतरण क्षमता आकलन करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12169"/>
+        <location filename="../Main/MainWindow.ui" line="1057"/>
         <source>Contingency analysis</source>
         <translation>आकस्मिकता विश्लेषण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12172"/>
+        <location filename="../Main/MainWindow.ui" line="1060"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Contingency analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform a contingency analysis with the selected method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;आकस्मिकता विश्लेषण&lt;/span&gt;&lt;/p&gt;&lt;p&gt;चयनित विधि से आकस्मिकता विश्लेषण करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12178"/>
+        <location filename="../Main/MainWindow.ui" line="1066"/>
         <source>F8</source>
         <translation>F8</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12187"/>
+        <location filename="../Main/MainWindow.ui" line="1075"/>
         <source>Optimal net transfer capacity</source>
         <translation>इष्टतम शुद्ध अंतरण क्षमता</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12190"/>
+        <location filename="../Main/MainWindow.ui" line="1078"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Optimal Net Transfer Capacity&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform an optimal net transfer capacity optimization&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;इष्टतम शुद्ध अंतरण क्षमता&lt;/span&gt;&lt;/p&gt;&lt;p&gt;इष्टतम शुद्ध अंतरण क्षमता अनुकूलन निष्पादित करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12202"/>
         <source>Set schematic (x,y) from (lat,lon)</source>
-        <translation>(lat,lon) से योजनाबद्ध (x,y) सेट करें</translation>
+        <translation type="vanished">(lat,lon) से योजनाबद्ध (x,y) सेट करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12214"/>
+        <location filename="../Main/MainWindow.ui" line="1090"/>
         <source>Inputs analysis</source>
         <translation>इनपुट विश्लेषण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12217"/>
+        <location filename="../Main/MainWindow.ui" line="1093"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Inputs analysis&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform an analysis of the inputs for both the snapshot and time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;इनपुट विश्लेषण&lt;/span&gt;&lt;/p&gt;&lt;p&gt;स्नैपशॉट और समय श्रृंखला डेटा दोनों के लिए इनपुट का विश्लेषण करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12223"/>
+        <location filename="../Main/MainWindow.ui" line="1099"/>
         <source>F11</source>
         <translation>F11</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12232"/>
+        <location filename="../Main/MainWindow.ui" line="1108"/>
         <source>Fuse devices</source>
         <translation>फ़्यूज़ डिवाइस</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12235"/>
+        <location filename="../Main/MainWindow.ui" line="1111"/>
         <source>Fuse devices into a single device of each category per node</source>
         <translation>प्रत्येक श्रेणी के प्रत्येक नोड के एक डिवाइस में डिवाइसों को फ्यूज करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12247"/>
-        <location filename="../Main/MainWindow.ui" line="12250"/>
+        <location filename="../Main/MainWindow.ui" line="1123"/>
+        <location filename="../Main/MainWindow.ui" line="1126"/>
         <source>Delete inconsistencies</source>
         <translation>विसंगतियों को दूर करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12262"/>
+        <location filename="../Main/MainWindow.ui" line="1138"/>
         <source>Optimal NTC time series</source>
         <translation>इष्टतम NTC समय श्रृंखला</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12265"/>
+        <location filename="../Main/MainWindow.ui" line="1141"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Net Transfer Capacity&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform a net transfer capacity optimization over the time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;शुद्ध अंतरण क्षमता&lt;/span&gt;&lt;/p&gt;&lt;p&gt;समय श्रृंखला डेटा पर शुद्ध स्थानांतरण क्षमता अनुकूलन करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12277"/>
+        <location filename="../Main/MainWindow.ui" line="1153"/>
         <source>re-index time</source>
         <translation>पुनः अनुक्रमणिका समय</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12289"/>
+        <location filename="../Main/MainWindow.ui" line="1165"/>
         <source>Fix generators active based on the power</source>
         <translation>बिजली के आधार पर सक्रिय जनरेटर ठीक करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12301"/>
-        <location filename="../Main/MainWindow.ui" line="12304"/>
+        <location filename="../Main/MainWindow.ui" line="1177"/>
+        <location filename="../Main/MainWindow.ui" line="1180"/>
         <source>Fix loads active based on the power</source>
         <translation>शक्ति के आधार पर सक्रिय लोड ठीक करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12316"/>
+        <location filename="../Main/MainWindow.ui" line="1192"/>
         <source>Initialize contingencies</source>
         <translation>आकस्मिकताओं को आरंभ करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12319"/>
+        <location filename="../Main/MainWindow.ui" line="1195"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Contingencies wizard&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Launch the contingencies wizard to automatically set up the contingency objects&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;आकस्मिकता विज़ार्ड&lt;/span&gt;&lt;/p&gt;&lt;p&gt;आकस्मिक वस्तुओं को स्वचालित रूप से सेट करने के लिए आकस्मिकता विज़ार्ड लॉन्च करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12331"/>
+        <location filename="../Main/MainWindow.ui" line="1207"/>
         <source>Add selected as new contingency</source>
         <translation>नई आकस्मिकता के रूप में चयनित जोड़ें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12334"/>
+        <location filename="../Main/MainWindow.ui" line="1210"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Add contingency&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Create a new contingency from the schematic selection&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;आकस्मिकता जोड़ें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;योजनाबद्ध चयन से एक नई आकस्मिकता बनाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12340"/>
+        <location filename="../Main/MainWindow.ui" line="1216"/>
         <source>Ctrl+A, Ctrl+C</source>
         <translation>Ctrl+A, Ctrl+C</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12349"/>
+        <location filename="../Main/MainWindow.ui" line="1225"/>
         <source>Add selected as new investment</source>
         <translation>नए निवेश के रूप में चयनित जोड़ें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12352"/>
+        <location filename="../Main/MainWindow.ui" line="1228"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Investments&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Create new investment with the schematic selection&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;निवेश&lt;/span&gt;&lt;/p&gt;&lt;p&gt;योजनाबद्ध चयन के साथ नया निवेश बनाएं&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12358"/>
+        <location filename="../Main/MainWindow.ui" line="1234"/>
         <source>Ctrl+A, Ctrl+I</source>
         <translation>Ctrl+A, Ctrl+I</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12367"/>
         <source>Zoom in</source>
-        <translation>ज़ूम इन</translation>
+        <translation type="vanished">ज़ूम इन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12373"/>
         <source>Ctrl++</source>
-        <translation>Ctrl++</translation>
+        <translation type="vanished">Ctrl++</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12382"/>
         <source>Zoom out</source>
-        <translation>ज़ूम आउट</translation>
+        <translation type="vanished">ज़ूम आउट</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12388"/>
         <source>Ctrl+-</source>
-        <translation>Ctrl+-</translation>
+        <translation type="vanished">Ctrl+-</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12400"/>
+        <location filename="../Main/MainWindow.ui" line="1246"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Clustering&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform a clustering study of the time series data&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;क्लस्टरिंग&lt;/span&gt;&lt;/p&gt;&lt;p&gt;समय श्रृंखला डेटा का क्लस्टरिंग अध्ययन करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12418"/>
+        <location filename="../Main/MainWindow.ui" line="1264"/>
         <source>Use clustering</source>
         <translation>क्लस्टरिंग का प्रयोग करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12421"/>
+        <location filename="../Main/MainWindow.ui" line="1267"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Clustering&lt;/span&gt;&lt;/p&gt;&lt;p&gt;If active, the available clustering results are used in all the simulations that handle time series data non-destructivelly&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;क्लस्टरिंग&lt;/span&gt;&lt;/p&gt;&lt;p&gt;यदि सक्रिय है, तो उपलब्ध क्लस्टरिंग परिणाम उन सभी सिमुलेशन में उपयोग किए जाते हैं जो समय श्रृंखला डेटा को गैर-विनाशकारी तरीके से संभालते हैं&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12433"/>
+        <location filename="../Main/MainWindow.ui" line="1279"/>
         <source>Investments evaluation</source>
         <translation>निवेश मूल्यांकन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12436"/>
+        <location filename="../Main/MainWindow.ui" line="1282"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Investments&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Perform the investments evaluation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;निवेश&lt;/span&gt;&lt;/p&gt;&lt;p&gt;निवेश मूल्यांकन करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12442"/>
+        <location filename="../Main/MainWindow.ui" line="1288"/>
         <source>Ctrl+I, Ctrl+E</source>
         <translation>Ctrl+I, Ctrl+E</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12451"/>
         <source>New schematic from selection</source>
-        <translation>चयन से नई योजना</translation>
+        <translation type="vanished">चयन से नई योजना</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12463"/>
         <source>New schematic</source>
-        <translation>नया योजनाबद्ध</translation>
+        <translation type="vanished">नया योजनाबद्ध</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12475"/>
         <source>New map</source>
-        <translation>नया नक्शा</translation>
+        <translation type="vanished">नया नक्शा</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12487"/>
+        <location filename="../Main/MainWindow.ui" line="1297"/>
         <source>Remove selected diagram</source>
         <translation>चयनित आरेख हटाएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12496"/>
+        <location filename="../Main/MainWindow.ui" line="1306"/>
         <source>Report a bug or feature</source>
         <translation>किसी बग या सुविधा की रिपोर्ट करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12508"/>
+        <location filename="../Main/MainWindow.ui" line="1318"/>
         <source>Search</source>
         <translation>खोजें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12520"/>
+        <location filename="../Main/MainWindow.ui" line="1330"/>
         <source>Process topology</source>
         <translation>प्रक्रिया टोपोलॉजी</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12532"/>
+        <location filename="../Main/MainWindow.ui" line="1342"/>
         <source>Edit simulation time limits</source>
         <translation>सिमुलेशन समय सीमा संपादित करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12535"/>
+        <location filename="../Main/MainWindow.ui" line="1345"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Time series&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Edit simulation time limits&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;समय शृंखला&lt;/span&gt;&lt;/p&gt;&lt;p&gt;सिमुलेशन समय सीमा संपादित करें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12550"/>
+        <location filename="../Main/MainWindow.ui" line="1360"/>
         <source>activate time series</source>
         <translation>समय श्रृंखला सक्रिय करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12553"/>
+        <location filename="../Main/MainWindow.ui" line="1363"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Time series mode&lt;/span&gt;&lt;/p&gt;&lt;p&gt;When activated, the simulations run their time series version&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;समय श्रृंखला मोड&lt;/span&gt;&lt;/p&gt;&lt;p&gt;सक्रिय होने पर, सिमुलेशन अपना समय श्रृंखला संस्करण चलाते हैं&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12559"/>
+        <location filename="../Main/MainWindow.ui" line="1369"/>
         <source>Ctrl+T</source>
         <translation>Ctrl+T</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12568"/>
+        <location filename="../Main/MainWindow.ui" line="1378"/>
         <source>Clean database</source>
         <translation>स्वच्छ डेटाबेस</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12574"/>
+        <location filename="../Main/MainWindow.ui" line="1384"/>
         <source>Ctrl+C, Ctrl+D</source>
         <translation>Ctrl+C, Ctrl+D</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12583"/>
         <source>Scale</source>
-        <translation>पैमाना</translation>
+        <translation type="vanished">पैमाना</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12586"/>
+        <location filename="../Main/MainWindow.ui" line="1396"/>
         <source>Scale the system load and or generation</source>
         <translation>सिस्टम लोड और या जेनरेशन को स्केल करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12598"/>
         <source>Disable all results tags</source>
-        <translation>सभी परिणाम टैग अक्षम करें</translation>
+        <translation type="vanished">सभी परिणाम टैग अक्षम करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12610"/>
         <source>Enable all results tags</source>
-        <translation>सभी परिणाम टैग सक्षम करें</translation>
+        <translation type="vanished">सभी परिणाम टैग सक्षम करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12622"/>
+        <location filename="../Main/MainWindow.ui" line="1408"/>
         <source>Detect substations</source>
         <translation>सबस्टेशनों का पता लगाएं</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12634"/>
+        <location filename="../Main/MainWindow.ui" line="1420"/>
         <source>Optimal hosting capacity</source>
         <translation>इष्टतम होस्टिंग क्षमता</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12637"/>
+        <location filename="../Main/MainWindow.ui" line="1423"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Nodal hosting capacity&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run the nodal hosting capacity calculation using the selected optimization method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;नोडल होस्टिंग क्षमता&lt;/span&gt;&lt;/p&gt;&lt;p&gt;चयनित अनुकूलन विधि का उपयोग करके नोडल होस्टिंग क्षमता गणना चलाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12652"/>
+        <location filename="../Main/MainWindow.ui" line="1438"/>
         <source>Enable server mode</source>
         <translation>सर्वर मोड सक्षम करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12664"/>
         <source>Record video</source>
-        <translation>वीडियो रिकॉर्ड करें</translation>
+        <translation type="vanished">वीडियो रिकॉर्ड करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12667"/>
         <source>Record video of the schematic</source>
-        <translation>योजनाबद्ध का वीडियो रिकॉर्ड करें</translation>
+        <translation type="vanished">योजनाबद्ध का वीडियो रिकॉर्ड करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12679"/>
+        <location filename="../Main/MainWindow.ui" line="1450"/>
         <source>Save  differential</source>
         <translation>अंतर सहेजें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12691"/>
         <source>Consolidate coordinates</source>
-        <translation>निर्देशांक समेकित करें</translation>
+        <translation type="vanished">निर्देशांक समेकित करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12703"/>
+        <location filename="../Main/MainWindow.ui" line="1462"/>
         <source>Add selected as new remedial action</source>
         <translation>नई उपचारात्मक कार्रवाई के रूप में चयनित जोड़ें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12706"/>
+        <location filename="../Main/MainWindow.ui" line="1465"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Add remedial action&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Create a new remedial action from the schematic selection&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;उपचारात्मक कार्रवाई जोड़ें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;योजनाबद्ध चयन से एक नई उपचारात्मक कार्रवाई बनाएं&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12712"/>
+        <location filename="../Main/MainWindow.ui" line="1471"/>
         <source>Ctrl+A, Ctrl+R</source>
         <translation>Ctrl+A, Ctrl+R</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12721"/>
+        <location filename="../Main/MainWindow.ui" line="1480"/>
         <source>Detect facilities</source>
         <translation>सुविधाओं का पता लगाएं</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12730"/>
         <source>Rotate</source>
-        <translation>घुमाएँ</translation>
+        <translation type="vanished">घुमाएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12742"/>
         <source>Reset diagram coordinates to database values</source>
-        <translation>आरेख निर्देशांक को डेटाबेस मानों पर रीसेट करें</translation>
+        <translation type="vanished">आरेख निर्देशांक को डेटाबेस मानों पर रीसेट करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12754"/>
+        <location filename="../Main/MainWindow.ui" line="1489"/>
         <source>Reliability analysis</source>
         <translation>विश्वसनीयता विश्लेषण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12757"/>
+        <location filename="../Main/MainWindow.ui" line="1492"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Reliability study&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run the reliability calculation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;विश्वसनीयता अध्ययन&lt;/span&gt;&lt;/p&gt;&lt;p&gt;विश्वसनीयता गणना चलाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12772"/>
         <source>Color buses by...</source>
-        <translation>रंग बसों द्वारा...</translation>
+        <translation type="vanished">रंग बसों द्वारा...</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12784"/>
         <source>Color substations by...</source>
-        <translation>रंग सबस्टेशन द्वारा...</translation>
+        <translation type="vanished">रंग सबस्टेशन द्वारा...</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12799"/>
         <source>Select buses by...</source>
-        <translation>बसों का चयन करें...</translation>
+        <translation type="vanished">बसों का चयन करें...</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12826"/>
+        <location filename="../Main/MainWindow.ui" line="1534"/>
         <source>Substation wizard</source>
         <translation>सबस्टेशन विज़ार्ड</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12829"/>
+        <location filename="../Main/MainWindow.ui" line="1537"/>
         <source>Add substation with a wizard form</source>
         <translation>विज़ार्ड फॉर्म के साथ सबस्टेशन जोड़ें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12832"/>
+        <location filename="../Main/MainWindow.ui" line="1540"/>
         <source>Ctrl+A, Ctrl+S</source>
         <translation>Ctrl+A, Ctrl+S</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12844"/>
+        <location filename="../Main/MainWindow.ui" line="1552"/>
         <source>Dynamic RMS Simulation</source>
         <translation>गतिशील RMS सिमुलेशन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12847"/>
+        <location filename="../Main/MainWindow.ui" line="1555"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;RMS Simulation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run a dynamic RMS simulation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;RMS सिमुलेशन&lt;/span&gt;&lt;/p&gt;&lt;p&gt;एक गतिशील RMS सिमुलेशन चलाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -17204,13 +27030,13 @@ You need to load or create a grid!</source>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;RMS गतिशील प्लॉट तैयार करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;सिमुलेशन चलाने से पहले RMS डायनेमिक प्लॉट एडिटर खोलें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12859"/>
-        <location filename="../Main/MainWindow.ui" line="12862"/>
+        <location filename="../Main/MainWindow.ui" line="1567"/>
+        <location filename="../Main/MainWindow.ui" line="1570"/>
         <source>Small-Signal RMS Simulation</source>
         <translation>लघु-सिग्नल RMS सिमुलेशन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12865"/>
+        <location filename="../Main/MainWindow.ui" line="1573"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Small Signal Simulation (RMS)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run an RMS Small Signal stability analysis simulation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;लघु सिग्नल सिमुलेशन (RMS)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;एक RMS छोटा सिग्नल स्थिरता विश्लेषण सिमुलेशन चलाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -17223,115 +27049,108 @@ You need to load or create a grid!</source>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;RMS ईवेंट जोड़ें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;योजनाबद्ध चयन के लिए एक नया RMS ईवेंट बनाएं&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12895"/>
         <source>Clear highlights</source>
-        <translation>स्पष्ट हाइलाइट्स</translation>
+        <translation type="vanished">स्पष्ट हाइलाइट्स</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12910"/>
+        <location filename="../Main/MainWindow.ui" line="1606"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;State estimation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run a state estimation analysis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;राज्य का अनुमान&lt;/span&gt;&lt;/p&gt;&lt;p&gt;राज्य अनुमान विश्लेषण चलाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12922"/>
+        <location filename="../Main/MainWindow.ui" line="1618"/>
         <source>Add short circuit events</source>
         <translation>शॉर्ट सर्किट घटनाएँ जोड़ें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12934"/>
         <source>PSS/e Raw / Rawx</source>
-        <translation>PSS/e Raw / Rawx</translation>
+        <translation type="vanished">PSS/e Raw / Rawx</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12943"/>
         <source>Power Factory DGS</source>
-        <translation>पावर फ़ैक्टरी DGS</translation>
+        <translation type="vanished">पावर फ़ैक्टरी DGS</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12952"/>
         <source>Matpower</source>
-        <translation>Matpower</translation>
+        <translation type="vanished">Matpower</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12961"/>
         <source>UCTE</source>
-        <translation>UCTE</translation>
+        <translation type="vanished">UCTE</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12970"/>
         <source>CGMES</source>
-        <translation>CGMES</translation>
+        <translation type="vanished">CGMES</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12979"/>
         <source>Power Grid Models</source>
-        <translation>पावर ग्रिड मॉडल</translation>
+        <translation type="vanished">पावर ग्रिड मॉडल</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12988"/>
         <source>CIM</source>
-        <translation>CIM</translation>
+        <translation type="vanished">CIM</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="12997"/>
         <source>H5</source>
-        <translation>H5</translation>
+        <translation type="vanished">H5</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13006"/>
         <source>JSON</source>
-        <translation>JSON</translation>
+        <translation type="vanished">JSON</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13015"/>
         <source>Microsoft Excel</source>
-        <translation>Microsoft Excel</translation>
+        <translation type="vanished">Microsoft Excel</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13024"/>
         <source>SQLite</source>
-        <translation>SQLite</translation>
+        <translation type="vanished">SQLite</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13033"/>
+        <location filename="../Main/MainWindow.ui" line="1648"/>
         <source>Profiles</source>
         <translation>प्रोफ़ाइल</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13060"/>
-        <location filename="../Main/MainWindow.ui" line="13078"/>
+        <location filename="../Main/MainWindow.ui" line="1675"/>
+        <location filename="../Main/MainWindow.ui" line="1693"/>
         <source>Catalogue</source>
         <translation>कैटलॉग</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13087"/>
+        <location filename="../Main/MainWindow.ui" line="1702"/>
         <source>Clean Room</source>
         <translation>साफ़ कमरा</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13090"/>
+        <location filename="../Main/MainWindow.ui" line="1705"/>
         <source>Cleam room utility to produce an machine learning statistical representation of the static time series</source>
         <translation>स्थैतिक समय श्रृंखला का एक मशीन लर्निंग सांख्यिकीय प्रतिनिधित्व तैयार करने के लिए क्लीम रूम उपयोगिता</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13114"/>
+        <location filename="../Main/MainWindow.ui" line="1729"/>
         <source>Procedural grid expansion</source>
         <translation>प्रक्रियात्मक ग्रिड विस्तार</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13123"/>
+        <location filename="../Main/MainWindow.ui" line="1738"/>
         <source>Catalogue element optimization</source>
         <translation>कैटलॉग तत्व अनुकूलन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13132"/>
+        <location filename="../Main/MainWindow.ui" line="1747"/>
         <source>Dynamic EMT Simulation</source>
         <translation>गतिशील EMT सिमुलेशन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13135"/>
+        <location filename="../Main/MainWindow.ui" line="1750"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;EMT Simulation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run a dynamic EMT simulation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;EMT सिमुलेशन&lt;/span&gt;&lt;/p&gt;&lt;p&gt;एक गतिशील EMT सिमुलेशन चलाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Main/MainWindow.ui" line="1888"/>
+        <source>Show or hide server window</source>
+        <translation>सर्वर विंडो दिखाएं या छिपाएं</translation>
     </message>
     <message>
         <source>Prepare EMT dynamic plots</source>
@@ -17342,43 +27161,39 @@ You need to load or create a grid!</source>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;EMT गतिशील प्लॉट तैयार करें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;सिमुलेशन चलाने से पहले EMT डायनेमिक प्लॉट एडिटर खोलें&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13147"/>
-        <location filename="../Main/MainWindow.ui" line="13150"/>
+        <location filename="../Main/MainWindow.ui" line="1762"/>
+        <location filename="../Main/MainWindow.ui" line="1765"/>
         <source>Small-Signal EMT Simulation</source>
         <translation>लघु-सिग्नल EMT सिमुलेशन</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13153"/>
+        <location filename="../Main/MainWindow.ui" line="1768"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Small Signal Simulation (EMT)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run an EMT Small Signal stability analysis simulation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;लघु सिग्नल सिमुलेशन (EMT)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;एक EMT छोटा सिग्नल स्थिरता विश्लेषण सिमुलेशन चलाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13161"/>
         <source>Reticular</source>
-        <translation>जालीदार</translation>
+        <translation type="vanished">जालीदार</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13166"/>
         <source>Straight</source>
-        <translation>सीधा</translation>
+        <translation type="vanished">सीधा</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13175"/>
         <source>ai_chat</source>
-        <translation>ai_चैट</translation>
+        <translation type="vanished">ai_चैट</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13178"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;VeraGrid AI &lt;/span&gt;&lt;/p&gt;&lt;p&gt;Show the VeraGrid AI chat&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;VeraGrid AI &lt;/span&gt;&lt;/p&gt;&lt;p&gt;VeraGrid AI चैट दिखाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;VeraGrid AI &lt;/span&gt;&lt;/p&gt;&lt;p&gt;VeraGrid AI चैट दिखाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13190"/>
+        <location filename="../Main/MainWindow.ui" line="1780"/>
         <source>Power Flow 3-phase</source>
         <translation>विद्युत प्रवाह 3-चरण</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13193"/>
+        <location filename="../Main/MainWindow.ui" line="1783"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Power Flow 3-phase&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Run an unbalanced 3-phase power flow analysis&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;विद्युत प्रवाह 3-चरण&lt;/span&gt;&lt;/p&gt;&lt;p&gt;असंतुलित 3-चरण विद्युत प्रवाह विश्लेषण चलाएँ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -17391,32 +27206,29 @@ You need to load or create a grid!</source>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;EMT ईवेंट जोड़ें&lt;/span&gt;&lt;/p&gt;&lt;p&gt;योजनाबद्ध चयन के लिए एक नया EMT ईवेंट बनाएं&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13220"/>
+        <location filename="../Main/MainWindow.ui" line="1810"/>
         <source>Set model (x,y) based on (lat, lon)</source>
         <translation>(अक्षांश, देशांतर) के आधार पर मॉडल (x,y) सेट करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13229"/>
+        <location filename="../Main/MainWindow.ui" line="1819"/>
         <source>Restore investments</source>
         <translation>निवेश बहाल करें</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13241"/>
         <source>Veragrid Scenario</source>
-        <translation>वेराग्रिड परिदृश्य</translation>
+        <translation type="vanished">वेराग्रिड परिदृश्य</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13250"/>
         <source>Show dynamic models editor</source>
-        <translation>गतिशील मॉडल संपादक दिखाएँ</translation>
+        <translation type="vanished">गतिशील मॉडल संपादक दिखाएँ</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13262"/>
         <source>Repair diagram</source>
-        <translation>मरम्मत आरेख</translation>
+        <translation type="vanished">मरम्मत आरेख</translation>
     </message>
     <message>
-        <location filename="../Main/MainWindow.ui" line="13274"/>
+        <location filename="../Main/MainWindow.ui" line="1831"/>
         <source>Clear cache</source>
         <translation>कैश साफ़ करें</translation>
     </message>
@@ -17438,33 +27250,6 @@ You need to load or create a grid!</source>
     <message>
         <source>Question</source>
         <translation>प्रश्न</translation>
-    </message>
-</context>
-<context>
-    <name>SpecialConfigTabs</name>
-    <message>
-        <source>Core saturation</source>
-        <translation>कोर संतृप्ति</translation>
-    </message>
-    <message>
-        <source>JMarti line configuration</source>
-        <translation>JMarti लाइन विन्यास</translation>
-    </message>
-    <message>
-        <source>Special configuration</source>
-        <translation>विशेष विन्यास</translation>
-    </message>
-    <message>
-        <source>Table configuration</source>
-        <translation>तालिका विन्यास</translation>
-    </message>
-    <message>
-        <source>V-I curve</source>
-        <translation>V-I वक्र</translation>
-    </message>
-    <message>
-        <source>Waveform configuration</source>
-        <translation>वेवफॉर्म विन्यास</translation>
     </message>
 </context>
 </TS>

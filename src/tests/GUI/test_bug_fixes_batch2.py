@@ -21,11 +21,10 @@ from VeraGridEngine.enumerations import DeviceType
 
 from VeraGrid.Gui.Diagrams.SchematicWidget.schematic_widget import SchematicWidget
 from VeraGrid.Gui.Diagrams.SchematicWidget.Fluid.fluid_node_graphics import FluidNodeGraphicItem
-from VeraGrid.Gui.Main.SubClasses.Model.diagrams import DiagramsMain
+from VeraGrid.Gui.Diagrams.diagrams_tab import DiagramsTabWidget
 from VeraGrid.Gui.Diagrams.SchematicWidget.Injections.injections_template_graphics import InjectionTemplateGraphicItem
 from VeraGrid.Gui.DeviceEditors.TowerBuilder.LineBuilderDialogue import TowerBuilderGUI
 from VeraGrid.Gui.FileDialogues.CoordinatesInput.coordinates_dialogue import CoordinatesInputGUI
-import VeraGrid.Gui.FileDialogues.CoordinatesInput.coordinates_dialogue as coordinates_dialogue_module
 from VeraGrid.Gui.FileDialogues.ProfilesInput.profile_dialogue import ProfileInputGUI, StringSubstitutions
 
 
@@ -50,6 +49,10 @@ class CenterNodesSceneStub:
 
         :return: Scene bounding rect
         """
+        return QRectF(self._rect)
+
+    def sceneRect(self) -> QRectF:
+        """Return the current scene bounds for centering fallback."""
         return QRectF(self._rect)
 
     def setSceneRect(self, rect: QRectF) -> None:
@@ -105,7 +108,7 @@ class CenterNodesWidgetStub:
     """
     Schematic widget stub wrapping scene and view stubs.
     """
-    __slots__ = ("diagram_scene", "editor_graphics_view")
+    __slots__ = ("diagram", "diagram_scene", "editor_graphics_view")
 
     def __init__(self, rect: QRectF) -> None:
         """
@@ -113,6 +116,7 @@ class CenterNodesWidgetStub:
 
         :param rect: Initial scene bounding rect
         """
+        self.diagram: CenterNodesDiagramStub = CenterNodesDiagramStub()
         self.diagram_scene: CenterNodesSceneStub = CenterNodesSceneStub(rect=rect)
         self.editor_graphics_view: CenterNodesViewStub = CenterNodesViewStub()
 
@@ -126,26 +130,13 @@ class CenterNodesWidgetStub:
         SchematicWidget.center_nodes(self, margin_factor=margin_factor, elements=elements)
 
 
-class ErrorMessageRecorder:
-    """
-    Helper to record error messages without blocking UI.
-    """
-    __slots__ = ("messages",)
+class CenterNodesDiagramStub:
+    """Diagram stub with no collapsed groups."""
+    __slots__ = ("groups",)
 
     def __init__(self) -> None:
-        """
-        Initialize error message recorder.
-        """
-        self.messages: List[str] = list()
-
-    def record(self, msg: str, parent: object = None) -> None:
-        """
-        Record an error message.
-
-        :param msg: Error message text
-        :param parent: Optional Qt parent widget
-        """
-        self.messages.append(msg)
+        """Initialize an empty group collection."""
+        self.groups: List[object] = list()
 
 
 def test_bug_07_center_nodes_unmatched_elements() -> None:
@@ -207,14 +198,14 @@ def test_bug_10_type_annotations_runtime_eval() -> None:
     th_fluid: dict[str, object] = typing.get_type_hints(FluidNodeGraphicItem.auto_assign_branch_slots)
     assert "return" in th_fluid
 
-    th_diagrams: dict[str, object] = typing.get_type_hints(DiagramsMain._on_diagram_tree_item_dropped)
+    th_diagrams: dict[str, object] = typing.get_type_hints(DiagramsTabWidget._on_diagram_tree_item_dropped)
     assert th_diagrams.get("item") is typing.Any
 
     th_injections: dict[str, object] = typing.get_type_hints(InjectionTemplateGraphicItem.get_associated_widgets)
     assert "return" in th_injections
 
 
-def test_bug_11_coordinates_input_case_insensitive_and_unsupported(qt_app: object, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_bug_11_coordinates_input_case_insensitive_and_unsupported(qt_app: object) -> None:
     """
     Test that CoordinatesInputGUI handles uppercase extensions and unsupported formats properly.
     """
@@ -234,15 +225,14 @@ def test_bug_11_coordinates_input_case_insensitive_and_unsupported(qt_app: objec
         # Unsupported extension
         txt_file: Path = Path(td) / "coords.txt"
         txt_file.write_text("irrelevant content")
-        recorder: ErrorMessageRecorder = ErrorMessageRecorder()
-        monkeypatch.setattr(coordinates_dialogue_module, "error_msg", recorder.record)
-
         dialogue2: CoordinatesInputGUI = CoordinatesInputGUI(grid=grid)
         dialogue2.open_file_now(str(txt_file))
 
         assert dialogue2.original_data_frame is None
-        assert len(recorder.messages) == 1
-        assert "Unsupported file format" in recorder.messages[0]
+        assert len(dialogue2.toast_manager.active_toasts) == 1
+        label: QtWidgets.QLabel | None = dialogue2.toast_manager.active_toasts[0].findChild(QtWidgets.QLabel)
+        assert label is not None
+        assert label.text() == "Select a CSV or Excel coordinates file."
 
 
 def test_bug_14_profile_dialogue_transform_names(qt_app: object) -> None:

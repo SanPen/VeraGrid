@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "label": "rated_voltage_120",
+      "uk_percent": 5.0,
+      "Pcu_kw": 500.0,
+      "Sn_mva": 100.0,
+      "ucn_kv": 120.0,
+      "outserv": 0,
+      "switch_on": 1,
+      "line_outserv": 1,
+      "load_flow_code": 0,
+      "initialization_code": 0,
+      "export_code": 0,
+      "sha256": "2a36a7c62b9620c458b7837871ff7335ab3f727cb7e0c5da9f69d2c37368b239",
+      "simulation_code": 0,
+      "trace_sha256": "bca4396e6baa3cf0c4c5a14214cab7f28ae16a9bc401f99fa612f423cee5223c"
+    },
+    {
+      "label": "rated_power_50",
+      "uk_percent": 5.0,
+      "Pcu_kw": 500.0,
+      "Sn_mva": 50.0,
+      "ucn_kv": 110.0,
+      "outserv": 0,
+      "switch_on": 1,
+      "line_outserv": 1,
+      "load_flow_code": 0,
+      "initialization_code": 0,
+      "export_code": 0,
+      "sha256": "4e1209ba8e169444e4bdd490671a1f8ce92f2be926851748b029848f5db2208e",
+      "simulation_code": 0,
+      "trace_sha256": "2468482afc65ce2feedbb4b6a8e017c3254b04b93789305e429ea855f8f8e9cf"
+    },
+    {
+      "label": "out_of_service",
+      "uk_percent": 5.0,
+      "Pcu_kw": 500.0,
+      "Sn_mva": 100.0,
+      "ucn_kv": 110.0,
+      "outserv": 1,
+      "switch_on": 1,
+      "line_outserv": 0,
+      "load_flow_code": 0,
+      "initialization_code": 0,
+      "export_code": 0,
+      "sha256": "78fc6325ca006ce49181d6ef068b93aab74554b0a2a26a09ec2d17dcb5580d32",
+      "simulation_code": 0,
+      "trace_sha256": "583a1a0fd72f84b00593080dcda3b435b80b03d900430a5bdf4d1e2df99b89d3"
+    },
+    {
+      "label": "switch_open",
+      "uk_percent": 5.0,
+      "Pcu_kw": 500.0,
+      "Sn_mva": 100.0,
+      "ucn_kv": 110.0,
+      "outserv": 0,
+      "switch_on": 0,
+      "line_outserv": 0,
+      "load_flow_code": 0,
+      "initialization_code": 0,
+      "export_code": 0,
+      "sha256": "a7275b67f41f6dfd9229bc341e7213e10028a47992e8d2eb3c0f0801da7712db",
+      "simulation_code": 0,
+      "trace_sha256": "b0250d7e3f13271bc148635db0e2491af584312e803ad0bbacb5bb231bc2b9b4"
+    }
+  ]
+}

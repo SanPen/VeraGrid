@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.two_dimensional_function_point import SiennaTwoDimensionalFunctionPoint
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.two_dimensional_function_point import parse_sienna_two_dimensional_function_point
+from VeraGridEngine.IO.sienna.devices.core.common.two_dimensional_function_point import sienna_two_dimensional_function_point_to_json
 
 class SiennaPiecewiseLinearData(SiennaSchemaModel):
     """Expose every declared PiecewiseLinearData property through fixed slots."""
@@ -36,7 +38,6 @@ def parse_sienna_piecewise_linear_data(data: dict[str, Any]) -> SiennaPiecewiseL
     :return: Typed PiecewiseLinearData object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.two_dimensional_function_point import parse_sienna_two_dimensional_function_point
     return SiennaPiecewiseLinearData(function_type=get_required_value(data, 'function_type', 'PiecewiseLinearData'), points=[parse_sienna_two_dimensional_function_point(item) for item in get_required_value(data, 'points', 'PiecewiseLinearData')])
 
 def sienna_piecewise_linear_data_to_json(value: SiennaPiecewiseLinearData) -> dict[str, Any]:
@@ -45,5 +46,4 @@ def sienna_piecewise_linear_data_to_json(value: SiennaPiecewiseLinearData) -> di
     :param value: Typed PiecewiseLinearData object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.two_dimensional_function_point import sienna_two_dimensional_function_point_to_json
     return {'function_type': value.function_type, 'points': [sienna_two_dimensional_function_point_to_json(item) for item in value.points]}

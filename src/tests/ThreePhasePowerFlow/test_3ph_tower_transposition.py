@@ -1,9 +1,13 @@
 """Perfect transposition must reach the actual branch matrices, not just the catalogue."""
+
+from VeraGridEngine.IO.dgs.parser.equipment.dgs_network_conversions import convert_dgs_to_overhead_line_type_geometrical_parameters
+
+
 import numpy as np
 import pytest
 import VeraGridEngine.api as vge
-from VeraGridEngine.IO.dgs.dgs_objects import TypTow
-from VeraGridEngine.IO.dgs.dgs_to_veragrid import convert_dgs_to_overhead_line_type_geometrical_parameters
+import VeraGridEngine.IO.dgs.devices as dgs_dev
+
 
 
 @pytest.mark.parametrize('earth_wire', (False, True))
@@ -45,10 +49,10 @@ def test_transposed_tower_matrices_and_roundtrip(earth_wire, tmp_path):
 
 
 def test_dgs_transposition_is_explicit_and_defaults_to_none():
-    source = TypTow.parse_line('tower;3', {'FID': 0, 'iTransMode': 1})
+    source = dgs_dev.TypTow.parse_line('tower;3', {'FID': 0, 'iTransMode': 1})
     tower = convert_dgs_to_overhead_line_type_geometrical_parameters(source, {}, {}, 50)
     assert tower.transposed
-    assert not convert_dgs_to_overhead_line_type_geometrical_parameters(TypTow(), {}, {}, 50).transposed
+    assert not convert_dgs_to_overhead_line_type_geometrical_parameters(dgs_dev.TypTow(), {}, {}, 50).transposed
     for mode, circuits in ((1, 1), (2, 1), (3, 2)):
         source.iTransMode, source.nlcir = mode, circuits
         with pytest.raises(ValueError, match='unsupported TypTow transposition'):

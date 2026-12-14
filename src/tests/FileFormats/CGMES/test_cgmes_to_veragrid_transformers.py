@@ -4,13 +4,16 @@
 # SPDX-License-Identifier: MPL-2.0
 """Tests for CGMES transformer conversion into VeraGrid devices."""
 
+from types import SimpleNamespace
 from typing import Dict, List
+import pytest
 import VeraGridEngine.Devices as gcdev
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.DataStructures import BusData
 from VeraGridEngine.IO.cim.cgmes.cgmes_circuit import CgmesCircuit
 from VeraGridEngine.IO.cim.cgmes import cgmes_enums
-from VeraGridEngine.IO.cim.cgmes.cgmes_to_veragrid import (get_gcdev_ac_transformers,
+from VeraGridEngine.IO.cim.cgmes.cgmes_to_veragrid import (apply_ratio_tap_changer_table_points,
+                                                           get_gcdev_ac_transformers,
                                                             get_gcdev_device_to_terminal_dict,
                                                             get_transformer_tap_changers)
 from VeraGridEngine.IO.cim.cgmes.cgmes_v2_4_15.devices.connectivity_node import ConnectivityNode
@@ -472,3 +475,21 @@ def test_ratio_tap_changer_voltage_control_sets_regulation_bus_when_available() 
     assert converted_transformer.regulation_bus is not None
     assert converted_transformer.regulation_bus.idtag == "tn1"
     assert converted_transformer.tap_changer.tc_type == TapChangerTypes.VoltageRegulation
+
+
+def test_ratio_tap_changer_table_point_deviation_becomes_a_multiplier() -> None:
+    """CIM table r and x are percent deviations: r(nominal) * (1 + r/100), stored as TapChanger multipliers.
+
+    :return: None.
+    """
+    table: SimpleNamespace = SimpleNamespace()
+    cgmes_tap_changer: SimpleNamespace = SimpleNamespace(lowStep=1, normalStep=3, neutralStep=3, step=2,
+                                                         RatioTapChangerTable=table)
+    point: SimpleNamespace = SimpleNamespace(RatioTapChangerTable=table, step=2, ratio=0.98, r=0.0, x=18.56)
+    model: SimpleNamespace = SimpleNamespace(cgmes_assets=SimpleNamespace(RatioTapChangerTablePoint_list=[point]))
+    tap_changer: gcdev.TapChanger = gcdev.TapChanger(total_positions=5, neutral_position=2, dV=0.01)
+
+    assert apply_ratio_tap_changer_table_points(tap_changer=cgmes_tap_changer, gcdev_tap_changer=tap_changer,
+                                                cgmes_model=model)
+    assert tap_changer.get_impedance_correction() == (1.0, pytest.approx(1.1856))
+    assert tap_changer.impedance_correction_real_array[0] == 1.0

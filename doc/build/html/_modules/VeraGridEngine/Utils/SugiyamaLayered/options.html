@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Utils.SugiyamaLayered.options &mdash; VeraGrid 6.5.26 documentation</title>
+  <title>VeraGridEngine.Utils.SugiyamaLayered.options &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=c62e3d9e"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -55,9 +56,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -70,11 +75,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -170,6 +176,7 @@
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Supported cycle-breaking strategies.&quot;&quot;&quot;</span>
 
     <span class="n">GREEDY</span> <span class="o">=</span> <span class="s2">&quot;GREEDY&quot;</span>
+    <span class="n">DEPTH_FIRST</span> <span class="o">=</span> <span class="s2">&quot;DEPTH_FIRST&quot;</span>
     <span class="n">NONE</span> <span class="o">=</span> <span class="s2">&quot;NONE&quot;</span></div>
 
 
@@ -180,7 +187,23 @@
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Supported node-placement strategies.&quot;&quot;&quot;</span>
 
     <span class="n">BRANDES_KOEPF</span> <span class="o">=</span> <span class="s2">&quot;BRANDES_KOEPF&quot;</span>
+    <span class="n">NETWORK_SIMPLEX</span> <span class="o">=</span> <span class="s2">&quot;NETWORK_SIMPLEX&quot;</span>
     <span class="n">NONE</span> <span class="o">=</span> <span class="s2">&quot;NONE&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="LayerConstraint">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.SugiyamaLayered.html#VeraGridEngine.Utils.SugiyamaLayered.options.LayerConstraint">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LayerConstraint</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Layer a node is pinned to, read from the ``layer_constraint`` node property.</span>
+
+<span class="sd">    ``FIRST`` and ``LAST`` layers are exclusive: they hold only the nodes</span>
+<span class="sd">    pinned to them, like the inports and outports of a block diagram.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">NONE</span> <span class="o">=</span> <span class="s2">&quot;NONE&quot;</span>
+    <span class="n">FIRST</span> <span class="o">=</span> <span class="s2">&quot;FIRST&quot;</span>
+    <span class="n">LAST</span> <span class="o">=</span> <span class="s2">&quot;LAST&quot;</span></div>
 
 
 
@@ -475,6 +498,18 @@
         <span class="n">value_type</span><span class="o">=</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span>
         <span class="n">applies_to</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;graph&quot;</span><span class="p">,),</span>
     <span class="p">)</span>
+    <span class="n">registry</span><span class="p">[</span><span class="s2">&quot;org.vera.sugiyama.spacing.edgeEdge&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">OptionDefinition</span><span class="p">(</span>
+        <span class="n">identifier</span><span class="o">=</span><span class="s2">&quot;org.vera.sugiyama.spacing.edgeEdge&quot;</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span>
+        <span class="n">value_type</span><span class="o">=</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span>
+        <span class="n">applies_to</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;graph&quot;</span><span class="p">,),</span>
+    <span class="p">)</span>
+    <span class="n">registry</span><span class="p">[</span><span class="s2">&quot;org.vera.sugiyama.spacing.edgeNode&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">OptionDefinition</span><span class="p">(</span>
+        <span class="n">identifier</span><span class="o">=</span><span class="s2">&quot;org.vera.sugiyama.spacing.edgeNode&quot;</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span>
+        <span class="n">value_type</span><span class="o">=</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span>
+        <span class="n">applies_to</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;graph&quot;</span><span class="p">,),</span>
+    <span class="p">)</span>
     <span class="n">registry</span><span class="p">[</span><span class="s2">&quot;org.vera.sugiyama.layered.spacing.nodeNodeBetweenLayers&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">OptionDefinition</span><span class="p">(</span>
         <span class="n">identifier</span><span class="o">=</span><span class="s2">&quot;org.vera.sugiyama.layered.spacing.nodeNodeBetweenLayers&quot;</span><span class="p">,</span>
         <span class="n">default</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span>
@@ -515,6 +550,18 @@
         <span class="n">value_type</span><span class="o">=</span><span class="p">(</span><span class="n">CrossingMinimizationStrategy</span><span class="p">,</span> <span class="nb">str</span><span class="p">),</span>
         <span class="n">applies_to</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;graph&quot;</span><span class="p">,),</span>
         <span class="n">enum_tpe</span><span class="o">=</span><span class="n">CrossingMinimizationStrategy</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">registry</span><span class="p">[</span><span class="s2">&quot;org.vera.sugiyama.layered.crossingMinimization.flexibleInterfaceOrder&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">OptionDefinition</span><span class="p">(</span>
+        <span class="n">identifier</span><span class="o">=</span><span class="s2">&quot;org.vera.sugiyama.layered.crossingMinimization.flexibleInterfaceOrder&quot;</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">value_type</span><span class="o">=</span><span class="p">(</span><span class="nb">bool</span><span class="p">,),</span>
+        <span class="n">applies_to</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;graph&quot;</span><span class="p">,),</span>
+    <span class="p">)</span>
+    <span class="n">registry</span><span class="p">[</span><span class="s2">&quot;org.vera.sugiyama.layered.channelRouting&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">OptionDefinition</span><span class="p">(</span>
+        <span class="n">identifier</span><span class="o">=</span><span class="s2">&quot;org.vera.sugiyama.layered.channelRouting&quot;</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">value_type</span><span class="o">=</span><span class="p">(</span><span class="nb">bool</span><span class="p">,),</span>
+        <span class="n">applies_to</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;graph&quot;</span><span class="p">,),</span>
     <span class="p">)</span>
     <span class="n">registry</span><span class="p">[</span><span class="s2">&quot;org.vera.sugiyama.portConstraints&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">OptionDefinition</span><span class="p">(</span>
         <span class="n">identifier</span><span class="o">=</span><span class="s2">&quot;org.vera.sugiyama.portConstraints&quot;</span><span class="p">,</span>

@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>ProtectionDirectionalForm</class>
+  <widget class="QDialog" name="ProtectionDirectionalForm">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>850</width>
+        <height>600</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>Directional overcurrent characteristics</string>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout">
+      <item>
+        <widget class="QComboBox" name="fault_filter"><property name="toolTip"><string>Currents are rotated to each phase-voltage reference. The low line is the pickup boundary; the high line and circle separate timing regions. Pickup is left of a vertical low line or below a tilted low line. Markers show the first recloser shot. Forward positive-sequence power can block operation; a collapsed phase voltage cannot polarize it.</string></property></widget>
+      </item>
+      <item>
+        <layout class="QVBoxLayout" name="content_layout">
+          <item>
+            <widget class="QTabWidget" name="chart_tabs" />
+          </item>
+        </layout>
+      </item>
+    </layout>
+    <property name="windowIcon">
+      <iconset resource="../../Icons/icons.qrc">
+        <normaloff>:/Icons/icons/protection_directional.png</normaloff>
+      </iconset>
+    </property>
+  </widget>
+  <resources>
+    <include location="../../Icons/icons.qrc" />
+  </resources>
+  <connections />
+</ui>

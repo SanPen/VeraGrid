@@ -1,0 +1,8 @@
+clear
+new circuit.protection basekv=12.47 bus1=source pu=1 mvasc3=200 mvasc1=200
+new line.feeder bus1=source bus2=load phases=3 r1=0.1 x1=0.3 r0=0.2 x0=0.6 c1=0 c0=0 length=1 units=km
+new load.normal bus1=load phases=3 kv=12.47 kw=100 kvar=20
+new tcc_curve.fast npts=2 c_array=[1 1000] t_array=[0.2 0.2]
+new tcc_curve.slow npts=2 c_array=[1 1000] t_array=[0.4 0.4]
+new recloser.rec monitoredobj=line.feeder switchedobj=line.feeder phasefast=fast phasedelayed=slow phasetrip=100 numfast=1 shots=2 recloseintervals=[0.2] delay=0
+new fault.test bus1=load.1.2.3 phases=3 r=0.01 ontime=0

@@ -2,7 +2,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
-from VeraGrid.Gui.Main.SubClasses.simulations import get_valid_controls_start_tolerance_index
+from VeraGrid.Gui.Settings.settings_window import get_valid_controls_start_tolerance_index
 
 
 def test_controls_start_tolerance_is_adjusted_when_it_is_below_solver_tolerance() -> None:

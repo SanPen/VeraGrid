@@ -2,6 +2,9 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
+
+from VeraGridEngine.IO.dgs.parser.equipment.dgs_network_conversions import tr3_zero_sequence_impedance
+from VeraGridEngine.IO.dgs.writer.equipment import build_typtr3_and_elmtr3
 from pathlib import Path
 import numpy as np
 import pytest
@@ -9,8 +12,9 @@ import VeraGridEngine.api as vge
 from VeraGridEngine.basic_structures import Logger, Mat
 from VeraGridEngine.Devices.Branches.winding import Winding
 from VeraGridEngine.enumerations import WindingType
-from VeraGridEngine.IO.dgs.dgs_to_veragrid import _tr3_zero_sequence_impedance
-from VeraGridEngine.IO.dgs.veragrid_to_dgs import _build_typtr3_and_elmtr3
+from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
+
+
 
 
 def make_grid() -> tuple[vge.MultiCircuit, vge.Transformer3W]:
@@ -31,6 +35,34 @@ def make_grid() -> tuple[vge.MultiCircuit, vge.Transformer3W]:
     tr.fill_zero_sequence(0.03 + 0.3j, 0.05 + 0.5j, 0.04 + 0.4j)
     grid.add_transformer3w(tr)
     return grid, tr
+
+
+@pytest.mark.parametrize("scenario", (0, 1))
+def test_three_winding_profile_changes_compiled_primitive(scenario: int) -> None:
+    """Compile the selected winding taps with its zero-sequence and clock data.
+
+    :param scenario: Selected scenario column.
+    :return: None.
+    """
+    grid, transformer = make_grid()
+    grid.set_unix_time(np.array([0, 3600], dtype=np.int64))
+    grid.add_scenario(vge.StochasticScenario(name="alternative"))
+    winding: Winding = transformer.winding2
+    winding.vector_group_number = 1
+    modules: np.ndarray = np.array([[1.0, 1.03], [0.98, 1.07]])
+    angles: np.ndarray = np.array([[0.01, -0.02], [0.04, -0.06]])
+    winding.tap_module_prof = modules
+    winding.tap_phase_prof = angles
+    nc = compile_numerical_circuit_at(grid, t_idx=1, scn_idx=scenario, fill_three_phase=True)
+    branch: int = int(np.flatnonzero(nc.passive_branch_data.idtag == winding.idtag)[0])
+    winding.tap_module = modules[1, scenario]
+    winding.tap_phase = angles[1, scenario]
+    expected: tuple = winding.transformer_admittance(nc.passive_branch_data.virtual_tap_f[branch],
+                                                      nc.passive_branch_data.virtual_tap_t[branch], Logger())
+    rows: slice = slice(4 * branch, 4 * branch + 4)
+    for actual, reference in zip((nc.passive_branch_data.Yff3[rows], nc.passive_branch_data.Yft3[rows],
+                                  nc.passive_branch_data.Ytf3[rows], nc.passive_branch_data.Ytt3[rows]), expected):
+        np.testing.assert_allclose(actual, reference, atol=1e-12, rtol=0.0)
 
 
 @pytest.mark.parametrize('clock', (0, 1, 11))
@@ -186,14 +218,14 @@ def test_pf_zero_sequence_bases_and_dgs_export() -> None:
     grid.Sbase = 50
     # Native PF TORN SGT1 data, retaining its negative equivalent MV resistance.
     tr.fill_zero_sequence(
-        _tr3_zero_sequence_impedance(16.21, 0.4052, 240, grid.Sbase),
-        _tr3_zero_sequence_impedance(5.79, 0.1013, 60, grid.Sbase),
-        _tr3_zero_sequence_impedance(9.25, 0.3039, 60, grid.Sbase))
+        tr3_zero_sequence_impedance(16.21, 0.4052, 240, grid.Sbase),
+        tr3_zero_sequence_impedance(5.79, 0.1013, 60, grid.Sbase),
+        tr3_zero_sequence_impedance(9.25, 0.3039, 60, grid.Sbase))
     np.testing.assert_allclose(tr.winding2.R0, -0.0004220833333333333, atol=1e-14)
     tr.winding1.rate, tr.winding2.rate, tr.winding3.rate = 240, 240, 60
     tr.rate1, tr.rate2, tr.rate3 = 240, 240, 60
     tr.winding3.conn_f = WindingType.Delta
-    tpe, _, _ = _build_typtr3_and_elmtr3(tr, 'type', 'element', 'folder', None, grid.Sbase)
+    tpe, _, _ = build_typtr3_and_elmtr3(tr, 'type', 'element', 'folder', None, grid.Sbase)
     np.testing.assert_allclose((tpe.uk0hm, tpe.uk0ml, tpe.uk0hl), (16.21, 5.79, 9.25), atol=1e-12)
     np.testing.assert_allclose((tpe.ur0hm, tpe.ur0ml, tpe.ur0hl), (0.4052, 0.1013, 0.3039), atol=1e-12)
     assert (tpe.tr3cn_h, tpe.tr3cn_m, tpe.tr3cn_l) == ('YN', 'YN', 'D')

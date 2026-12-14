@@ -15,6 +15,10 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.unit_system import SiennaUnitSystem
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
 
 class SiennaMotorLoad(SiennaSchemaModel):
     """Expose every declared MotorLoad property through fixed slots."""
@@ -48,8 +52,6 @@ def parse_sienna_motor_load(data: dict[str, Any]) -> SiennaMotorLoad:
     :return: Typed MotorLoad object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
     return SiennaMotorLoad(id=get_required_value(data, 'id', 'MotorLoad'), name=get_required_value(data, 'name', 'MotorLoad'), available=get_required_value(data, 'available', 'MotorLoad'), bus=get_required_value(data, 'bus', 'MotorLoad'), active_power=get_required_value(data, 'active_power', 'MotorLoad'), reactive_power=get_required_value(data, 'reactive_power', 'MotorLoad'), base_power=get_required_value(data, 'base_power', 'MotorLoad'), power_units=parse_sienna_unit_system(get_required_value(data, 'power_units', 'MotorLoad')), rating=get_required_value(data, 'rating', 'MotorLoad'), max_active_power=get_required_value(data, 'max_active_power', 'MotorLoad'), reactive_power_limits=None if data.get('reactive_power_limits', None) is None else parse_sienna_min_max(data.get('reactive_power_limits', None)), motor_technology=data.get('motor_technology', None), dynamic_injector=data.get('dynamic_injector', None))
 
 def sienna_motor_load_to_json(value: SiennaMotorLoad) -> dict[str, Any]:
@@ -58,6 +60,4 @@ def sienna_motor_load_to_json(value: SiennaMotorLoad) -> dict[str, Any]:
     :param value: Typed MotorLoad object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
     return {'id': value.id, 'name': value.name, 'available': value.available, 'bus': value.bus, 'active_power': value.active_power, 'reactive_power': value.reactive_power, 'base_power': value.base_power, 'power_units': sienna_unit_system_to_json(value.power_units), 'rating': value.rating, 'max_active_power': value.max_active_power, 'reactive_power_limits': None if value.reactive_power_limits is None else sienna_min_max_to_json(value.reactive_power_limits), 'motor_technology': value.motor_technology, 'dynamic_injector': value.dynamic_injector}

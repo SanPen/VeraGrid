@@ -44,6 +44,14 @@ VeraGridEngine.Devices.Profiles.profile\_int module
    :show-inheritance:
    :undoc-members:
 
+VeraGridEngine.Devices.Profiles.scenario module
+-----------------------------------------------
+
+.. automodule:: VeraGridEngine.Devices.Profiles.scenario
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.Devices.Profiles.sparse\_array\_bool module
 ----------------------------------------------------------
 

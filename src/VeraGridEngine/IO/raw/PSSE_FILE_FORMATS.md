@@ -39,8 +39,7 @@ branch outages inside it, and MON can select its tie lines for loading checks.
 The monitored set does not have to equal the outaged set.
 
 PSS/E's DFAX activity builds a distribution-factor data file from the SUB, MON
-and CON inputs; contingency analysis then uses that study data. See POM 33.10,
-chapter 8, especially sections 8.1.2–8.1.5. DFAX construction is not currently
+and CON inputs; contingency analysis then uses that study data. DFAX construction is not currently
 implemented here.
 
 The current converter resolves SUB first, then MON and CON using shared subsystem
@@ -73,6 +72,31 @@ RAW and RAWX use [raw_parser_writer.py](raw_parser_writer.py) and
 by [raw_to_veragrid.py](raw_to_veragrid.py) and
 [veragrid_to_raw.py](veragrid_to_raw.py).
 
+Version 30 and newer two-terminal DC records with positive rectifier power or current orders and
+inverter-voltage control convert to two native LCC stations and a resistive DC
+line when the primary base equals the corresponding AC bus base. Compounded
+voltage, inverter-end power orders, fixed-angle operation, non-default meter or
+capacitor settings, and remote commutating or transformer controls retain the legacy HVDC equivalent;
+blocked records remain inactive. Isolated two-terminal LCC links imported from
+PSS/E can be exported to RAW or RAWX version 33 and newer when their controls and topology remain
+representable. Other native LCC topologies and batch exports are rejected until
+they can be written without losing equipment.
+
+Multi-terminal DC network headers, converters, DC buses and links are shared
+`PsseCircuit` records. RAW uses count-delimited groups; RAWX uses the `ntermdc`,
+`ntermdcconv`, `ntermdcbus` and `ntermdclink` tables used in PSS/E 35. The SAV reader can attach saved operating-point values to
+these records; those extra values are not part of RAW or RAWX and do not survive
+export to those formats. Supported networks convert to DC buses, DC lines and
+native LCC stations, including negative poles and grounded returns. DC
+undervoltage mode switching changes linked power orders to current orders at
+their scheduled pole voltages. Angle-limited rectifier order reductions within
+their margins are redistributed by participation on the same pole. Margin
+exhaustion transfers the pole's voltage-control equation to the limiting
+rectifier's current or power margin, including on meshed DC networks. One
+limiting rectifier per pole is enforced at a time; multiple simultaneous
+constraints may be infeasible.
+Incomplete networks are not converted.
+
 ### Version support and evidence gaps
 
 Auxiliary documents have explicit classes under `versioned/v33`, `v34`, `v35`
@@ -89,8 +113,7 @@ Important distinctions:
   `STATUS,CTYP` in 35/36. Nested member terminators and counted cost points also
   require format-aware parsing.
 - **GCP 34 is provisional.** It currently inherits the legacy 33 profile and is
-  marked `FeatureSupport.UNVERIFIED`; the supplied manuals did not establish a
-  separate 34 specification. Versions 35/36 use a revision/change header and
+  marked `FeatureSupport.UNVERIFIED`; a separate 34 specification remains unverified. Versions 35/36 use a revision/change header and
   explicit points, unlike legacy 33.
 - **LOC branch layouts in 34/35 are provisional.** Optional endpoint conventions
   follow the documented legacy layout and are marked unverified. Version 36
@@ -100,9 +123,8 @@ Important distinctions:
   its numeric payload does not establish equation equivalence. A native binding
   requires reviewed constant order, units, ports, structural variants and initialization.
 
-The detailed manual paths, version differences and evidence are maintained in
-[versioned/auxiliary_formats.rst](versioned/auxiliary_formats.rst). Primary manuals
-are under [trunk/File_formats_docs/PSSE docs](../../../../trunk/File_formats_docs/PSSE%20docs).
+The version differences and remaining validation gaps are described in
+[versioned/auxiliary_formats.rst](versioned/auxiliary_formats.rst).
 
 ## Current conversion to native objects
 
@@ -132,7 +154,7 @@ incremental auxiliary files.
 ### Reviewed DYR bindings
 
 The five ordinary CMLD suffixes parse as `USRLOD` wrappers with the PSS/E 35.2
-§9.6 allocation (`IC=12`, `NI=2`, `NC=133`, `NS=27`, `NV=146`, reserved
+allocation (`IC=12`, `NI=2`, `NC=133`, `NS=27`, `NV=146`, reserved
 `ICON=48`). Their bus/owner/zone/area/all `IT` selectors and explicit or
 wildcard load IDs are preserved. The five ACMT `USRLOD` contracts are also
 parsed, but remain unbound. A restricted static-only CMLD binding
@@ -155,7 +177,7 @@ not modified by import.
 | GENTRA | Field-transient salient-pole machine | Three states, direct-axis transient-flux saturation and explicit stator saliency. Saturation requires two positive factors or two zeros; a single-zero pair remains unsupported. `AF` is retained as source network-iteration data; it does not alter the native coupled DAE. |
 | GENSAL | Salient-pole synchronous machine | Uses the native five-state machine with an explicit network bridge; it is not replaced by GENROU. |
 | GENSAE | Salient-pole machine with two-axis power-law saturation | Five genuine differential states. A single quadrature subtransient-flux state consumes the resultant-flux saturation factor; no quadrature transient circuit or small replacement time constant. Both zeros disable saturation; single-zero pairs are rejected. |
-| GAST2A | Detailed gas turbine-governor | Matching 33.10 and 35.2 direct records have 31 ordered CONs. A native 13-state template follows the documented paths; its paired-lag delay approximation and machine operating point still need validation before binding. Profiles 34/36 are gated; see the [GAST2A source review](../../../../trunk/dynamics/model_research/GAST2A.md). |
+| GAST2A | Detailed gas turbine-governor | Matching 33.10 and 35.2 records with nonnegative transport delays and temperature-independent equilibrium import with symbolic initial shaft power. Delay outputs hold accepted samples without interpolation, with accuracy dependent on integration step size. A connected transient exercises all three paths but has pre-event drift. Other temperature equilibria remain rejected; takeover timing is not localized within a step. Profiles 34/36 are gated; see the [GAST2A source review](../../../../trunk/dynamics/model_research/GAST2A.md). |
 | PSS7C | IEEE 421.5-2016 dual-input stabilizer | Native 19-state ramp-tracking/canonical realization and restricted 35.2 `USRMDL` binding. Supports selectors 1/3/5 (speed, machine-base power, bus voltage); frequency, accelerating-power, voltage-derivative and compensated-frequency selector 7 remain rejected. Profiles 33/34/36 are gated. |
 | OSTB2T / OSTB5T | Ontario Hydro delta-omega stabilizers | Matching 33.10 and 35.2 records preserve 20 ordered CONs. The native filter and timed S1 switching behavior remain pending; profiles 34/36 are gated. |
 | DEGOV, DEGOV1 | Delayed engine governors | Matching 33/35 records, inherited 34 and provisional 36. Electronic control box, bounded fuel actuator and combustion transport history. Separate throttle/electrical feedback, machine torque output and equilibrium seeds. Positive denominator times and TD required; delay resolution depends on accepted solver steps. |
@@ -177,8 +199,8 @@ not modified by import.
 | EXST1 | Static exciter | Supports reviewed zero-lag cases by using algebraic equations instead of arbitrary small time constants. |
 | EXST2 / EXST2A / ESST2A | Distinct compound-source static exciters | EXST2 **adds** bridge forcing to regulator output; EXST2A multiplies them; ESST2A adds a pre-regulator high-value UEL gate to the multiplicative structure. Five-region rectifier loading, bounded field and exact zero-time stages. KP=KI=0 selects unit independent supply; KI=0 with nonzero KP requests unreviewed initialization calibration and blocks activation. |
 | BBSEX1 | Static excitation with bounded regulator feedback | Explicit zero/nonzero supplementary routing, positive-feedback realization of regulator lead/lag, fixed internal limits and actual terminal-voltage-scaled field limits. Uses the supplied 33.10/35.2 diagrams; an independent simulator diagram with different routing/filtering is not substituted. Native fresh construction now has an explicit terminal-voltage port; saved graphs retain their own equations. |
-| BUDCZT | Independently limited parallel PI excitation | Separate integral/total-PI limits and actuator/exciter states. Explicit release-owned TA/TE orders: 33 J+5=TA/J+6=TE; 35 J+5=TE/J+6=TA. Profile 34 stays unsupported because its order is unverified; 36 provisionally inherits 35. Ordering follows supplied sheets; native export confirmation remains pending. |
-| ESST1A | Terminal-fed static excitation with selectable gates | Two explicit UEL/VOS ICONs and eighteen constants match the supplied 33/35 sheets. Three UEL locations, two stabilizer summations, two phase compensators, field-current limiting, delivered-field rate feedback and actual terminal-voltage capability. Source OEL conversion remains pending; an absent gate uses exact bypass. Native crossed-capability convention applies the commutation ceiling last; source-runtime priority in that region is unverified. |
+| BUDCZT | Independently limited parallel PI excitation | Separate integral/total-PI limits and actuator/exciter states. Explicit release-owned TA/TE orders: 33 J+5=TA/J+6=TE; 35 J+5=TE/J+6=TA. Profile 34 stays unsupported because its order is unverified; 36 provisionally inherits 35. Ordering follows reviewed records; native export confirmation remains pending. |
+| ESST1A | Terminal-fed static excitation with selectable gates | Two explicit UEL/VOS ICONs and eighteen constants match the versions 33/35. Three UEL locations, two stabilizer summations, two phase compensators, field-current limiting, delivered-field rate feedback and actual terminal-voltage capability. Source OEL conversion remains pending; an absent gate uses exact bypass. Native crossed-capability convention applies the commutation ceiling last; source-runtime priority in that region is unverified. |
 | PSS2C | Four-phase dual-input ramp tracking | Six ICONs and twenty-nine CONs are reviewed in 35, provisionally inherited by 36; earlier layouts remain unsupported. Four phase stages and actual M*N ramp memories. Machine-base PSSON/PSSOFF hysteresis is supported; compensated-frequency input and unreviewed selectors remain unsupported. |
 | PSS3B | Quadratic dual-input stabilizer | Four ICONs and seventeen CONs match both supplied releases. Independent signed input gains/lags/washouts, optional common washout and two exact quadratic phase ratios. Zero-time bypasses preserve actual constant bias. Uses reviewed selected-measurement infrastructure; other measurement types remain unsupported. |
 | DC1C / DC2C | Bounded rotating excitation with selectable limiter routing | Explicit profile-35 seventeen-CON/two-ICON layouts; provisional 36 inheritance, earlier profiles unsupported. Separate field-memory upper/lower stops, quadratic saturation, phase compensation and field-rate feedback. DC2C scales regulator capability with terminal voltage. Either saturation-sample order is accepted for explicit capability. Automatic KE/capability selectors remain unsupported. |
@@ -199,11 +221,11 @@ not modified by import.
 | EXNI | Bidirectional controlled-bridge excitation | Ten constants match supplied 33/35 layouts. Reviewed R=0 realization supports terminal/independent supply, externally clipped amplifier with windup, and two-stage rate feedback sensing bounded regulator voltage before terminal multiplication. R!=0 reverse-current logic is explicitly unsupported; it is never discarded. |
 | ESST4B | Compound-source cascaded PI excitation | Seventeen constants agree in supplied 33/35 layouts, with matching 34 inheritance and provisional 36 support. Separate bounded voltage/field PI loops, optional regulator lag, compound transformer phase/leakage, loaded rectifier and OEL low gate. Zero proportional/integral gains select supported pure-integral/proportional variants; each loop requires nonzero regulation. Potential-only KI=0 is explicit for this source, without borrowing unrelated calibration rules. |
 | ST1C | Static excitation with independently selected maximum/minimum limiters | Explicit profile-35 three-ICON/eighteen-CON layout, provisional 36 inheritance. Three UEL choices, two stabilizer summations and three OEL choices retain their physical locations. Independent regulator/terminal-field capabilities, current limiting and delivered-field feedback. Absent gates bypass exact preceding demand; source OEL controllers remain unreviewed. |
-| ST7B / ST7C | Static excitation with output-feedback capability | ST7B fourteen-CON/two-ICON contract agrees in supplied 33/35 sheets; ST7C has explicit profile-35 fifteen-CON/two-ICON layout. Reference additions or takeover and output gates are independent. Measurement/regulator phase shapers, independent KH/KL moving capabilities and KIA/(1+s*TIA) delivered-field feedback. ST7C adds positive firing-control lag; terminal-dependent caps apply immediately. |
+| ST7B / ST7C | Static excitation with output-feedback capability | ST7B fourteen-CON/two-ICON contract agrees in versions 33/35; ST7C has explicit profile-35 fifteen-CON/two-ICON layout. Reference additions or takeover and output gates are independent. Measurement/regulator phase shapers, independent KH/KL moving capabilities and KIA/(1+s*TIA) delivered-field feedback. ST7C adds positive firing-control lag; terminal-dependent caps apply immediately. |
 | AC1C / AC2C / AC5C | Selectable brushless excitation with field-current ceiling | Release-35 layouts explicitly preserve two OEL/UEL ICONs and 21/23/19 constants; 36 provisional, 33/34 unsupported. AC1C has forward phase compensation, AC2C adds inner field-current feedback, AC5C shapes field-loss feedback and excludes demagnetization from that sensor. Signed additive inputs or downstream high/low gates, independent amplifier/forcing bounds where specified, loaded diode bridge and directional field-current ceiling. Reviewed source domain requires positive physical lags/resistance/loading, VEMIN=0; automatic calibration is not inferred. |
 | AC4C | Controlled bridge with selectable limiter routing | Explicit profile-35 ten-CON/two-ICON layout, provisional 36 inheritance. Error clipping precedes phase compensation, then selectable UEL high/OEL low gates. Non-windup amplifier capability is VRMIN to VRMAX-KC*Ifd. Absent gates bypass their exact pre-gate demand; source OEL controllers remain unreviewed. |
 | DC4B | Bounded PID rotating excitation | Eighteen constants and OEL/UEL selectors match supplied 33/35 layouts. Limited total PID demand stops only outward integral motion; derivative/proportional paths remain responsive. High/low takeover gates precede terminal-powered non-windup amplification, saturated rotating field, lower field stop and delivered-field washout. Initial actual terminal supply is stored independently from compensated sensing. |
-| DC3A | Motor-driven rheostat excitation | Twelve ordered constants agree in supplied 33/35 sheets. Range-normalized bounded rheostat travel and parallel strict-threshold rapid forcing feed a saturated rotating field with a separate VEMIN memory stop. Positive sensing time adds a third state; TR=0 removes sensing memory exactly. |
+| DC3A | Motor-driven rheostat excitation | Twelve ordered constants agree in versions 33/35. Range-normalized bounded rheostat travel and parallel strict-threshold rapid forcing feed a saturated rotating field with a separate VEMIN memory stop. Positive sensing time adds a third state; TR=0 removes sensing memory exactly. |
 | IEEET3 / IEEEX3 | Loaded compound-transformer excitation | Twelve constants with explicit KP/KI, the phasor transformer source and square-root field-current loading. IEEET3 clips total forcing; IEEEX3 clips transformer supply before adding regulator forcing. Four states with positive sensing/regulator times; exact zero-time stages, field washout and lower field stop. Source KI=0 requests unreviewed design calibration and remains unsupported. |
 | ESAC8B | PID-controlled rotating exciter | Fifteen ordered constants; parallel PID, limited amplifier, saturated nonnegative field circuit, explicit KE/VRMAX only. Zero KE/VRMAX source calibration selectors remain unsupported. PID integral windup is retained; zero KI/KD/TR/TA select exact structural bypasses. This is distinct from native AC8B. |
 | SCRX | Controlled-rectifier exciter | Live terminal-bus or independent supply and reverse-current crowbar discharge, with separate sensed/terminal voltages. Zero TE removes the regulator state exactly; TB must remain positive. |
@@ -242,6 +264,7 @@ not modified by import.
 | STABNI | Power stabilizer | Double reset and fourth-order shaping; zero transducer time removes that state. |
 | IEEEST | Single-input stabilizer | Full quadratic-over-fourth-order input filter, two phase stages, reset or unity-numerator mode, output saturation and compensated-voltage supervision. Reviewed selectors: rotor speed deviation, machine-base electrical power, local/remote bus voltage. |
 | IEE2ST | Dual-input stabilizer | Two signed-gain transducers add before reset and three phase stages. Each selector independently supports the reviewed measurements above, including two remote bus voltages. |
+| ST2CUT | Dual-input stabilizer | Revisions 33–36 import both selected transducers, three phase stages and cutoffs relative to initialized terminal voltage. Each input supports disabled, local speed, machine-base electromagnetic torque or accelerating power, and local/remote AC voltage; frequency and voltage derivative remain rejected. A loaded-network disturbance has been exercised. |
 | OSTB2T | Ontario Hydro delta-omega stabilizer | Speed washout and two lead-lag stages, TANG-filtered terminal-voltage path, output limits and TSEAL/T-ON/T-OFF S1 switching. Reviewed 33.10/35.2 local speed, terminal-voltage and field-voltage host inputs. |
 | COMP | Reactive voltage compensator | Uses the signed convention `Vc = abs(Vt - j*Xe*It)` with machine-base current. |
 | IEEEVC | Complex voltage compensator | Uses the existing rectangular `abs(Vt + (Rc+j*Xc)*It)` component with explicit machine-base current conversion. |
@@ -287,7 +310,7 @@ retain their saved equations; this work does not rewrite saved native models.
 User-model records are data, not permission to execute external model code.
 
 IEEEST and IEE2ST have explicit named integer-header schemas, separately from
-their real-valued constants. The 33.10 and 35.2 sheets agree on both layouts and
+their real-valued constants. The 33.10 and 35.2 records agree on both layouts and
 transfer diagrams; versioned parser/adapter tests also exercise 34 and 36, whose
 library inventories remain unverified. Malformed integer headers invalidate the
 record. Input selectors for bus frequency, accelerating power and voltage
@@ -296,24 +319,23 @@ they prevent partial host activation rather than selecting an approximate signal
 Supervision uses the host excitation system's compensated voltage independently
 of remote stabilizer signal selection. Either IEE2ST input can be disabled with
 selector zero; a direct IEEEST zero selector is not documented.
-The PSS1A sheet specifies an IEEEST parameter correspondence and writes an
+PSS1A specifies an IEEEST parameter correspondence and writes an
 IEEEST record; it is not evidence for a direct `PSS1A` record grammar. The
 native PSS1A catalogue template uses that exact coefficient map and the existing
 IEEEST physical equations. Source DYR assignments therefore remain IEEEST.
-The AC8BBU2 sheet specifies a 35.2 `USRMDL` allocation of `4,0,5,35,7,9` and
+AC8BBU2 uses a 35.2 `USRMDL` allocation of `4,0,5,35,7,9` and
 lists five ICONs, 35 CONs, seven states and nine VARs. That release-owned source
-layout is parsed and validated. Its sheet does not provide the vendor exciter's
+layout is parsed and validated. The available record does not provide the vendor exciter's
 equations or control diagram, so no native binding is enabled; profiles 33, 34
 and 36 remain unreviewed.
-PSS4B has matching 75-CON direct schemas in the supplied 33.10 section 3.11
-and 35.2 section 3.12 sheets. Its native 32-state template follows the three
+PSS4B has matching 75-CON direct schemas in versions 33.10 and 35.2. Its native 32-state template follows the three
 band diagram: local rotor-speed deviation feeds low/intermediate filters, and
 generator electrical power on MBASE feeds the high-frequency path. Those two
 signals connect to the native stabilizer and the output enters the exciter's
 supplementary-voltage sum. Stored and runtime operating-point checks pass in
 both releases. Profiles 34 and 36 remain gated pending their own layout evidence.
 
-ST9C has a restricted direct binding for the supplied 35.2 §6.84 layout. The
+ST9C has a restricted direct binding for the 35.2 layout. The
 import converts THETAP to radians, connects live machine terminal phasors and
 the optional PSS output, and initializes from machine field voltage and the
 loaded compound supply. Separate OEL/UEL records are rejected because the
@@ -326,42 +348,40 @@ native ST9C template lacks their selected takeover gates; releases 33, 34 and
 
 Parameter lists establish record layout, not controller behavior. Each activated
 binding also needs equations, signal/base conventions, initialization and limit
-semantics. Public references below supplement the supplied manuals; a generic
+semantics. Public references below are useful for cross-checks; a generic
 model or an older manufacturer revision does not establish equivalence to a
 particular vendor-library identifier. Updated 2026-10-21.
 
 | Reference | Evidence obtained | Consequence for implementation |
 | --- | --- | --- |
-| Supplied ModelLibrary 35.2 / MODELS 33.10, sections 3.8–3.9; archived PowerWorld diagrams and WECC tuning guide | PSS2A/PSS2B parameterized ramp tracker, distinct raw input clips, two/three output phase stages and six-ICON header. | Independent two-input complex responses and order-dependent state counts verify the native kernel; parser/adapter tests exercise measured-signal selection, exact bypasses, persistence and connected initialization. |
-| Supplied ModelLibrary 35.2, sections 7.24–7.25; archived IEEE PES-TR1 turbine-governor report | IEEEG1 steam stages, valve rates/stops, separate shaft fractions and IEEEG1D deadband/rating additions. | Native checks cover individual/total shaft responses, zero steam lags, stops and recovery; source checks preserve character IDs and inhibit both machines in unsupported cross-compound records. |
-| Supplied ModelLibrary 35.2, section 8.1; MODELS 33.10 load-controller sheet; archived governor reports and simulator diagrams | LCFB1 measured-power/frequency-biased outer reference correction with separate error and PI-output bounds. | Enabled measured-power operation is connected to single-shaft IEEEG1. Independent native responses and coupled initialization distinguish electrical setpoint from loss-adjusted valve reference and nonunit stage fractions. Disabled-power flag semantics remain unreviewed. |
-| Supplied [PAGV2 35.2](../../../../trunk/File_formats_docs/PSSE%20docs/DOCS%2035/PAGV2.pdf), figure 15.5 and sections 15.4.3–15.4.5, printed pp. 133–139 | Field-transient rotor diagram, saturation conventions, GENTRA iteration acceleration, and the network-switch dependence of DC-offset torque. | Supports the three-state GENTRA realization. AF belongs to source iteration rather than native physics. GENDCO requires the pre/post-switch network state; an arbitrary extra torque lag would not reproduce it. |
-| Supplied ModelLibrary 35.2, sections 3.2–3.3, printed pp. 53–56; MODELS 33.10, sections 3.2–3.3 | Matching integer selector/remote-bus headers and full single/dual-input stabilizer diagrams. PAGV2 35.2 sections 17.7.2 and 17.7.5 define compensated-voltage blocking and the dual-input zero selector. Section 3.7 describes PSS1A through an IEEEST record. | Supports exact filter reductions and separate live measurement ports. Independent complex transfer tests exercise both dual-input paths; connected-template/runtime tests cover remote sensing and nonzero steady reset output. Unreviewed measurements remain explicit gaps. |
-| Supplied ModelLibrary 35.2, section 6.29, printed p. 193; MODELS 33.10, section 6.13; PAGV2 35.2 sections 17.2.4 and 17.5.15 | Matching ESAC5A constant order and brushless-exciter diagram, loaded saturation convention, zero-TF2 bypass and operating-point calibration rules. | Reuses the field-circuit realization with a distinct internal-field-current feedback structure. Tests independently evaluate the complex closed-loop transfer, field lower stop, exact feedback bypass and connected calibrated equilibrium. |
-| Supplied ModelLibrary 35.2, sections 6.28 and 6.44, printed pp. 192 and 223; MODELS 33.10, sections 6.12 and 6.28; PAGV2 35.2 section 17.5.11 | Matching EXAC4/ESAC4A constant orders but different limiter diagrams and UEL locations. | Separate native structures preserve external clipping versus internal non-windup regulation, different current-dependent lower limits, and additive versus gated UEL. Frequency-response, windup, commutation-limit and connected equilibrium tests cover both variants. |
-| Supplied ModelLibrary 35.2, sections 6.40–6.41, printed pp. 215–218; MODELS 33.10, sections 6.24–6.25; [PowerWorld block diagrams](https://www.powerworld.com/files/Block-Diagrams-17.pdf), EXAC1A sheet | Matching forward circuits and seventeen constants, but EXAC1A returns rectified field voltage to the rate-feedback block. | The native variant changes that measurement and its initialization while retaining field-circuit losses. Independent complex-response tests use KE different from unity to distinguish the two feedback paths; connected tests also exercise nonzero commutation, saturation and additive controls. |
-| Supplied ModelLibrary 35.2, section 6.25, printed pp. 186–187; MODELS 33.10, section 6.9 | Matching nineteen-constant ESAC1A layout and separate amplifier/gate/forcing-limit diagram. | Native tests distinguish amplifier bounds from downstream forcing bounds and verify that the OEL low-value gate follows the UEL high-value gate. Direct native-catalogue initialization, parameter-dependent port guesses, persistence and connected import equilibrium are tested independently. |
-| Supplied ModelLibrary 35.2, section 6.42, printed pp. 219–220; MODELS 33.10, section 6.26; PAGV2 35.2 section 17.5.9 | Matching twenty-three-constant EXAC2 layout, proportional inner field-current feedback and finite-gain current override before high gain and forcing clipping. | Native amplifier/reference initialization includes KH and 1/KB. Independent complex responses exercise both feedback loops; separate tests cover current-override selection, forcing limits and saturated-host equilibrium. This does not activate the distinct ESAC2A field-voltage-bound implementation. |
-| Supplied ModelLibrary 35.2, section 6.43, printed pp. 221–222; MODELS 33.10, section 6.27; PAGV2 35.2 section 17.5.10 | Matching twenty-two-constant EXAC3 layout, regulator power from rectified Efd, minimum-voltage gate and continuous KF/KN feedback characteristic. | Independent responses distinguish both feedback slopes and supply gains; a nonzero-commutation case distinguishes rectified Efd from internal VE. Native and connected initialization use the self-excited amplifier operating point. The zero-field black-start reference remains outside this realization. |
-| Supplied ModelLibrary 35.2, section 6.64, printed p. 255; MODELS 33.10, section 6.48; PAGV2 35.2 section 17.5.1 referring to 17.2.4 | Matching thirteen-constant IEET1A layout. The diagram separates internal field integration, externally limited output, pre-limit rate feedback and post-limit field losses. | Native tests distinguish all four signals, including internal windup behind a clipped output. Zero-TA, explicit/calibrated coefficients and connected-host initialization are covered. Zero calibration follows the model-specific section 17.5.1; the overview table 17.1 omits this identifier. |
-| Supplied ModelLibrary 35.2 sections 6.58, 6.59, 6.63 and 6.66; MODELS 33.10 sections 6.42, 6.43, 6.47 and 6.50; PAGV2 section 17.5.4 and calibration section 17.2.4 | IEEET4/IEEET5/IEEEX4/IEET5A have distinct reset rates, threshold conventions and quick-action paths. IEET5A explicitly specifies KA/s when TRH=0. PAGV2 text says “IEEEX5” in its normalization comparison; the actual IEEEX4 data-sheet diagram is the authority. | Independent frequency responses, exact threshold tests, directional stops, external field clipping and biased-reference initialization are covered. Versioned parsing and saturated-host template/runtime tests include automatic calibration and zero-time cases. Zero-KR IEEET4 remains unreviewed; no equivalence is inferred from conversion recommendations. |
-| Supplied ModelLibrary 35.2 sections 6.26–6.27, printed pp. 188–191; MODELS 33.10 sections 6.10–6.11 | Both ESAC2A/ESAC3A layouts contain 22 constants. Their internal field-voltage ceiling is specified through VFEMAX, generator field current and saturation. | Positive KE and nonnegative saturation/KD permit division-free ceiling detection by Vfe≥VFEMAX. Directional stops retain continuous field memory when current moves the ceiling. Independent transfer functions, gate location/units, stop/recovery, native catalogue initialization, versioned layouts and connected template/runtime equilibria are covered. [Public simulator diagrams](https://www.powerworld.com/files/Block-Diagrams-15.pdf) corroborate the circuit; supplied sheets determine the source-specific port choices. |
-| Supplied ModelLibrary 35.2 sections 7.27–7.28, printed pp. 372–374; MODELS 33.10 sections 7.24–7.25 | IEEEG3 has the same fourteen-constant layout in both snapshots. The deadband variant changes from USRMDL/IEEEG3DU in 33.10 to direct IEEEG3D in 35.2. | Explicit version-35 schema override preserves that distinction. Native four-state graphs retain pilot/gate stops, transient droop and the potentially negative hydraulic lead. Independent closed-loop frequency response, inverse initial power response, asymmetric thresholds, persistence, coupled initialization and separate machine/turbine/network bases are tested. The profile-33 wrapper now has a separate exact allocation contract; the contradictory older figure is documented in the legacy research note. |
-| Supplied ModelLibrary 35.2 section 6.45, printed pp. 224–225; MODELS 33.10 section 6.29; PAGV2 35.2 section 17.5.19 | EXBAS has matching 21-constant layouts and a PI stage before forward phase compensation. Stabilization applies a lead-lag to Vfe before filtered derivative feedback. | Native seven-state equilibrium, independent closed-loop frequency response, integral-only/PI cases, persistence, versioned parsing and saturated-host initialization are covered. PI memory retains steady forcing while corrected voltage error starts at zero. A focused test also exposed and corrected the common amplifier's exact-boundary directional stop; all eight brushless variants have boundary/recovery regressions. |
-| Supplied PAGV2 35.2 sections 15.4.3 and 17.2.4, plus the individual DC-exciter model sheets | Resultant subtransient-flux power-law saturation for GENROE; frozen field-coefficient and symmetric regulator-capability calibration for the rotating exciter family. | Supports the GENROE saturation law and explicit automatic-calibration options in the eight DC bindings and ESAC5A. |
-| Supplied PAGV2 35.2 figure 15.3, printed p. 131, and section 15.4.3; ModelLibrary 35.2 section 1.20; MODELS 33.10 section 1.20; [OPAL-RT synchronous-machine documentation](https://opal-rt.atlassian.net/wiki/spaces/PEUD/pages/144536247/Synchronous%2BMachine) | The original rotor diagram explicitly supplies GENSAE's direct-axis winding and single quadrature damper with saturation on both axes. Independent simulator-vendor documentation confirms the five-state/two-axis classification. | Native GENSAE retains shared stator/direct-axis equations and saturated initialization but replaces the round-rotor quadrature circuits with the documented flux equation. Tests verify the independent quadrature RHS, both saturation samples, absence of transient quadrature states/parameters, and connected saturated/unsaturated equilibrium. No direct-axis-only GENSAL alias is used. |
+| archived PowerWorld diagrams and WECC tuning guide | PSS2A/PSS2B parameterized ramp tracker, distinct raw input clips, two/three output phase stages and six-ICON header. | Independent two-input complex responses and order-dependent state counts verify the native kernel; parser/adapter tests exercise measured-signal selection, exact bypasses, persistence and connected initialization. |
+| archived IEEE PES-TR1 turbine-governor report | IEEEG1 steam stages, valve rates/stops, separate shaft fractions and IEEEG1D deadband/rating additions. | Native checks cover individual/total shaft responses, zero steam lags, stops and recovery; source checks preserve character IDs and inhibit both machines in unsupported cross-compound records. |
+| archived governor reports and simulator diagrams | LCFB1 measured-power/frequency-biased outer reference correction with separate error and PI-output bounds. | Enabled measured-power operation is connected to single-shaft IEEEG1. Independent native responses and coupled initialization distinguish electrical setpoint from loss-adjusted valve reference and nonunit stage fractions. Disabled-power flag semantics remain unreviewed. |
+| Model and implementation review | Field-transient rotor diagram, saturation conventions, GENTRA iteration acceleration, and the network-switch dependence of DC-offset torque. | Supports the three-state GENTRA realization. AF belongs to source iteration rather than native physics. GENDCO requires the pre/post-switch network state; an arbitrary extra torque lag would not reproduce it. |
+| Model and implementation review | Matching integer selector/remote-bus headers and full single/dual-input stabilizer diagrams, including compensated-voltage blocking and the dual-input zero selector. PSS1A can use an IEEEST record. | Supports exact filter reductions and separate live measurement ports. Independent complex transfer tests exercise both dual-input paths; connected-template/runtime tests cover remote sensing and nonzero steady reset output. Unreviewed measurements remain explicit gaps. |
+| Model and implementation review | Matching ESAC5A constant order and brushless-exciter diagram, loaded saturation convention, zero-TF2 bypass and operating-point calibration rules. | Reuses the field-circuit realization with a distinct internal-field-current feedback structure. Tests independently evaluate the complex closed-loop transfer, field lower stop, exact feedback bypass and connected calibrated equilibrium. |
+| Model and implementation review | Matching EXAC4/ESAC4A constant orders but different limiter diagrams and UEL locations. | Separate native structures preserve external clipping versus internal non-windup regulation, different current-dependent lower limits, and additive versus gated UEL. Frequency-response, windup, commutation-limit and connected equilibrium tests cover both variants. |
+| [PowerWorld block diagrams](https://www.powerworld.com/files/Block-Diagrams-17.pdf), EXAC1A sheet | Matching forward circuits and seventeen constants, but EXAC1A returns rectified field voltage to the rate-feedback block. | The native variant changes that measurement and its initialization while retaining field-circuit losses. Independent complex-response tests use KE different from unity to distinguish the two feedback paths; connected tests also exercise nonzero commutation, saturation and additive controls. |
+| Model and implementation review | Matching nineteen-constant ESAC1A layout and separate amplifier/gate/forcing-limit diagram. | Native tests distinguish amplifier bounds from downstream forcing bounds and verify that the OEL low-value gate follows the UEL high-value gate. Direct native-catalogue initialization, parameter-dependent port guesses, persistence and connected import equilibrium are tested independently. |
+| Model and implementation review | Matching twenty-three-constant EXAC2 layout, proportional inner field-current feedback and finite-gain current override before high gain and forcing clipping. | Native amplifier/reference initialization includes KH and 1/KB. Independent complex responses exercise both feedback loops; separate tests cover current-override selection, forcing limits and saturated-host equilibrium. This does not activate the distinct ESAC2A field-voltage-bound implementation. |
+| Model and implementation review | Matching twenty-two-constant EXAC3 layout, regulator power from rectified Efd, minimum-voltage gate and continuous KF/KN feedback characteristic. | Independent responses distinguish both feedback slopes and supply gains; a nonzero-commutation case distinguishes rectified Efd from internal VE. Native and connected initialization use the self-excited amplifier operating point. The zero-field black-start reference remains outside this realization. |
+| Model and implementation review | Matching thirteen-constant IEET1A layout. The diagram separates internal field integration, externally limited output, pre-limit rate feedback and post-limit field losses. | Native tests distinguish all four signals, including internal windup behind a clipped output. Zero-TA, explicit/calibrated coefficients and connected-host initialization are covered. Zero calibration follows the model-specific behavior. |
+| Model and implementation review | IEEET4/IEEET5/IEEEX4/IEET5A have distinct reset rates, threshold conventions and quick-action paths. IEET5A explicitly specifies KA/s when TRH=0. | Independent frequency responses, exact threshold tests, directional stops, external field clipping and biased-reference initialization are covered. Versioned parsing and saturated-host template/runtime tests include automatic calibration and zero-time cases. Zero-KR IEEET4 remains unreviewed; no equivalence is inferred from conversion recommendations. |
+| Model and implementation review | Both ESAC2A/ESAC3A layouts contain 22 constants. Their internal field-voltage ceiling is specified through VFEMAX, generator field current and saturation. | Positive KE and nonnegative saturation/KD permit division-free ceiling detection by Vfe≥VFEMAX. Directional stops retain continuous field memory when current moves the ceiling. Independent transfer functions, gate location/units, stop/recovery, native catalogue initialization, versioned layouts and connected template/runtime equilibria are covered. [Public simulator diagrams](https://www.powerworld.com/files/Block-Diagrams-15.pdf) corroborate the circuit. |
+| Model and implementation review | IEEEG3 has the same fourteen-constant layout in both snapshots. The deadband variant changes from USRMDL/IEEEG3DU in 33.10 to direct IEEEG3D in 35.2. | Explicit version-35 schema override preserves that distinction. Native four-state graphs retain pilot/gate stops, transient droop and the potentially negative hydraulic lead. Independent closed-loop frequency response, inverse initial power response, asymmetric thresholds, persistence, coupled initialization and separate machine/turbine/network bases are tested. The profile-33 wrapper now has a separate exact allocation contract; the contradictory older figure is documented in the legacy research note. |
+| Model and implementation review | EXBAS has matching 21-constant layouts and a PI stage before forward phase compensation. Stabilization applies a lead-lag to Vfe before filtered derivative feedback. | Native seven-state equilibrium, independent closed-loop frequency response, integral-only/PI cases, persistence, versioned parsing and saturated-host initialization are covered. PI memory retains steady forcing while corrected voltage error starts at zero. A focused test also exposed and corrected the common amplifier's exact-boundary directional stop; all eight brushless variants have boundary/recovery regressions. |
+| Model and implementation review | Resultant subtransient-flux power-law saturation for GENROE; frozen field-coefficient and symmetric regulator-capability calibration for the rotating exciter family. | Supports the GENROE saturation law and explicit automatic-calibration options in the eight DC bindings and ESAC5A. |
+| [OPAL-RT synchronous-machine documentation](https://opal-rt.atlassian.net/wiki/spaces/PEUD/pages/144536247/Synchronous%2BMachine) | The original rotor diagram explicitly supplies GENSAE's direct-axis winding and single quadrature damper with saturation on both axes. Independent simulator-vendor documentation confirms the five-state/two-axis classification. | Native GENSAE retains shared stator/direct-axis equations and saturated initialization but replaces the round-rotor quadrature circuits with the documented flux equation. Tests verify the independent quadrature RHS, both saturation samples, absence of transient quadrature states/parameters, and connected saturated/unsaturated equilibrium. No direct-axis-only GENSAL alias is used. |
 | [PowerWorld GENTRA documentation](https://www.powerworld.com/WebHelp/Content/TransientModels_HTML/Machine%20Model%20GENTRA.htm) | Public simulator-vendor parameter table and linked diagram; AF has no textual explanation. | Cross-check only. Its parameter table alone does not resolve the source iteration behavior. |
 | Clark, Miller and Sanchez-Gasca, *Modeling of GE Wind Turbine-Generators for Grid Studies*, revision 4.5, 2010, [author-uploaded manufacturer report](https://www.researchgate.net/publication/267218696_Modeling_of_GE_Wind_Turbine-Generators_for_Grid_Studies_Prepared_by) | Original manufacturer report identified, with revision/date and generator/converter, turbine and control model coverage. | A specification candidate for the GE family. Exact correspondence to each supplied vendor-library revision still needs an equation-by-equation review; no vendor binding is activated from this discovery alone. |
 | [NREL/SR-5500-52780, *Dynamic Models for Wind Turbines and Wind Power Plants*](https://docs.nrel.gov/docs/fy12osti/52780.pdf), 2011 | Public laboratory report developing manufacturer-independent wind models and documenting measured-data validation of a doubly-fed model. | Reference for generic wind physics and validation scenarios; not evidence that a proprietary vendor model is interchangeable with a generic template. |
 | Eisa, Stone and Wedeward, [*Mathematical analysis of wind turbines dynamics under control limits*](https://doi.org/10.1007/s40435-017-0356-0), 2017 online | Original research identified on time-domain DAEs, control limits and well-posedness; the publisher full text was not accessible during this check. | Research lead for deriving and checking wind-model DAEs. No exact vendor-model compatibility is inferred from the abstract. |
-| [OPAL-RT SCRX documentation](https://opal-rt.atlassian.net/wiki/spaces/PDOCHS/pages/149882253), plus supplied PAGV2 35.2 section 17.5.6 | Independent simulator-vendor description of supply selection and the reverse-current crowbar equation; identifies de Mello, Leuzinger and Mills, *Load rejection overvoltages as affected by excitation system control*, DOI [10.1109/T-PAS.1975.31853](https://doi.org/10.1109/T-PAS.1975.31853), as the original research. | Supports live supply and reverse-current terms in the existing native SCRX template. Its imported parameter aliases had replaced these live signals; the native equations now retain them, with branch tests and connected-import equilibrium checks. |
+| [OPAL-RT SCRX documentation](https://opal-rt.atlassian.net/wiki/spaces/PDOCHS/pages/149882253) | Independent simulator-vendor description of supply selection and the reverse-current crowbar equation; identifies de Mello, Leuzinger and Mills, *Load rejection overvoltages as affected by excitation system control*, DOI [10.1109/T-PAS.1975.31853](https://doi.org/10.1109/T-PAS.1975.31853), as the original research. | Supports live supply and reverse-current terms in the existing native SCRX template. Its imported parameter aliases had replaced these live signals; the native equations now retain them, with branch tests and connected-import equilibrium checks. |
 
-The supplied model-library sheets remain the primary record-layout authority.
-The nine GENTRA constants have been checked against both the 33.10 and 35.2
-model-library sheets; the 33 application guide also describes its independent
-network iteration. Tests exercise this common layout through the versioned
+The nine GENTRA constants use the same order in versions 33.10 and 35.2.
+The model also has an independent network iteration. Tests exercise this common layout through the versioned
 33/34/35/36 document classes. Such tests establish parser/adapter behavior, not
-an independently verified 34 or 36 model-library inventory.
+an independently verified 34 or 36 model inventory.
 Research references and source-specific compatibility decisions stay here in the
 import layer; native template docstrings describe the physical model. Missing
 equations, ambiguous switching/reset logic, or unverified version differences
@@ -370,38 +390,30 @@ remain explicit coverage gaps rather than silently chosen behavior.
 This is the mapping backlog, not a list of implemented VeraGrid bindings. It
 covers **407 distinct model identifiers in the supplied PSS/E 35.2 main Model
 Library**, plus **38 additional legacy identifiers in the supplied 33.10 library**:
-**445 identifiers across those two main-library snapshots**. The 118 reviewed
-bindings are included in those totals. A native template may already exist for a
+**445 identifiers across those two main-library snapshots**. Reviewed bindings
+are included in those totals. A native template may already exist for a
 pending model; it still needs its PSS/E schema, parameter/base mapping, connections
 and validation before moving to the reviewed column.
 
-Sources:
-
-- [PSS/E 35.2 ModelLibrary.pdf](../../../../trunk/File_formats_docs/PSSE%20docs/DOCS%2035/ModelLibrary.pdf), model families/data sheets, excluding the final Model Functions chapter.
-- [PSS/E 33.10 MODELS.pdf](../../../../trunk/File_formats_docs/PSSE%20docs/DOCS%2033/MODELS.pdf), including names absent from the 35.2 inventory.
-- [PSS/E 35.2 Vendor_Specific_Models.pdf](../../../../trunk/File_formats_docs/PSSE%20docs/DOCS%2035/Vendor_Specific_Models.pdf), listed separately below.
-
 These are versioned documentation inventories, not evidence that every identifier
-is available in every installed PSS/E release or license. No 34/36 Model Library
-manuals are supplied here, so completeness for those releases remains unverified.
+is available in every installed PSS/E release or license. Completeness for versions 34 and 36 remains unverified.
 The 35.2 main library also documents supplied user-model interfaces such as
 `USRMDL`; inclusion here does not mean the name always appears directly in the
 simple `BUS, MODEL, ID, CON...` DYR grammar. Header/ICON layouts must be mapped too.
 
-`MAXEX2` has matching direct-record schemas in PSS/E 33.10 section 5.2 and
-35.2 section 5.3: one mode ICON and ten ordered CONs. Its reviewed binding maps
+`MAXEX2` has matching direct-record schemas in PSS/E 33.10 and 35.2: one mode ICON and ten ordered CONs. Its reviewed binding maps
 the documented EFD/IFD selector and constants to the native reset integrator,
 then connects the selected field measurement and voltage offset for AC6A/ESAC6A
 hosts. Other exciter hosts and the 34/36 layouts remain unreviewed.
 
 `MAXEX1` has matching ten-CON EFD-only calling sequences in PSS/E 33.10
-section 5.1 and 35.2 section 5.2. Although both sheets list an ICON status,
+and 35.2. Although an ICON status is specified,
 their DYR invocation omits ICONs; the parser therefore follows the explicit
 ten-CON call syntax. The binding uses the shared inverse-time template in fixed
 EFD mode and connects to AC6A/ESAC6A hosts. Other host exciters and profiles
 34/36 remain unreviewed.
 
-`ST6B` has direct 33.10 section 6.60 and 35.2 section 6.79 schemas with one
+`ST6B` has direct 33.10 and 35.2 schemas with one
 OEL ICON and sixteen CONs, plus a connected four-state native template. The
 restricted importer uses terminal voltage for sensed voltage and `VB`, because
 the DYR records have no independent-supply selector. It rejects external OEL2C
@@ -418,20 +430,20 @@ bindings. Comma-separated variants are listed individually;
 their different bus/owner/zone/area/all scopes must not be collapsed into one
 unconditional per-device assignment.
 
-AC3C's 35.2 sheet has a 28-CON PID table and a 22-CON sample record. The parser
+AC3C's 35.2 record has a 28-CON PID table and a 22-CON sample record. The parser
 retains either documented length; the native template is not bound because
-the manual's PID state allocation and active record contract remain unresolved.
+the PID state allocation and active record contract remain unresolved.
 
 `CPAAUT` now has a native two-state washout/lag template and a 33.10/35.2
 auxiliary DYR schema. Its source header identifies a target device type, signal
 slot and bus; the generator-only DYR assembler cannot attach that signal yet.
 The native template and parsed record therefore remain unbound until an
 auxiliary-device signal connection path exists. The parser validates the
-POM-defined quoted DC/FACTS device name, DVTYP 1–4, and SGNDX limits of 4 for
+quoted DC/FACTS device name, DVTYP 1–4, and SGNDX limits of 4 for
 two-terminal DC, 12 for multi-terminal DC, 2 for VSC DC, and 1 for FACTS.
 Those selectors are source-contract checks, not an implemented DC/FACTS host.
 
-`CGEN1` has matching 33.10 and 35.2 source sheets with 27 direct CONs and no
+`CGEN1` has matching 33.10 and 35.2 source layouts with 27 direct CONs and no
 ICONs. The parser preserves the three d-axis rotor branches, three q-axis rotor
 branches, and their source order. PSS/E 34 and 36 remain gated; native
 equivalent-circuit equations, operating-point initialization and machine-host
@@ -443,9 +455,9 @@ diagram's `SW1` selects fixed versus inverse ramp rates, and the native template
 already carries that selector. Its measured-signal input was disconnected from
 the filter equation; this is now corrected and covered by a focused regression.
 
-`UEL2C` now has a PSS/E 35.2 section 4.6 schema with four ICONs and 47 ordered
+`UEL2C` now has a PSS/E 35.2 schema with four ICONs and 47 ordered
 CONs. The 33.10 inventory does not contain this identifier, and profile 36 is
-left unsupported without its own source sheet. The reviewed 35.2 binding
+left unsupported without its own source layout. The reviewed 35.2 binding
 requires one ST7C exciter, connects its post-gate `Vref_FBs` output to UEL2C's
 VFB input, and initializes the voltage/power filter states from the live
 machine operating point. The native template expresses the source's
@@ -458,7 +470,7 @@ Its gain-reduction selector exposes fixed KFIX for ICON M+3 position A (1) and
 live KADJ for position B (2). The connected template/runtime assembly passes
 power-flow residual checks. Zero filter and lead-lag times and VBIAS=0 are
 rejected by the current graph realization. Release 36 remains unreviewed.
-The 35.2 sheet distinguishes the DYR ICON encoding (1=fixed, 2=inverse) from
+Version 35.2 distinguishes the DYR ICON encoding (1=fixed, 2=inverse) from
 the block's internal `SW1` encoding (0=fixed, nonzero=inverse), as shown in
 the equation note and diagram. The adapter must translate ICON 1/2 to native
 0/1 rather than copy the source integer. `IFDRATED` is an additional PSS/E
@@ -486,7 +498,7 @@ with the same TGOV3 fast-valving and curve limitations.
 `TGOV2` now has a four-state native template and matching 33.10/35.2
 eleven-CON parser layouts. Its steam stages, speed damping, absolute TI-relative
 fast-valving boundaries, and generator-base conversion are connected by the
-DYR importer. The source DYR record provides the eleven CONs; the model-library
+DYR importer. The source DYR record provides the eleven CONs; the internal
 `TI` VAR defaults to zero because it is not part of that record.
 
 WESGOV is bound to the sampled native governor for 33.10 and 35.2 direct
@@ -497,8 +509,7 @@ per-sample `ALIM`, and passes the command through the two mechanical lags.
 Conversion and focused sample/hold tests cover these three layouts. PSS/E 34
 and 36 layouts remain unverified and are not inferred.
 
-`BBGOV1` now has exact 17-CON schemas for PSS/E 33.10 section 7.1 and 35.2
-section 7.1, plus a native seven-state governor template. The source diagram's
+`BBGOV1` now has exact 17-CON schemas for PSS/E 33.10 and 35.2, plus a native seven-state governor template. The source diagram's
 `SWITCH` selects filtered electrical-power feedback at zero and valve-output
 feedback when nonzero. Both feedback routes bind to the governor input and pass
 stored/runtime generator-equilibrium checks with nonzero machine losses.
@@ -515,7 +526,7 @@ output clip; AC6A uses the revised output-tracking limiter. PSS/E 33/34
 contracts remain unverified.
 
 The 35.2 `OEL2C` record parses the two ICON selectors and 41 ordered CONs
-listed in ModelLibrary section 5.4 and maps every CON to the native template.
+and maps every CON to the native template.
 Its importer translates `SW1` from 1/2 to 0/1, connects the selected Efd, Ifd,
 or VFE signal, and sums VOEL with the AC6A/ESAC6A supplementary-voltage input.
 The binding is restricted to those two exciters. `IFDRATED` is retained as a
@@ -552,7 +563,7 @@ from live machine phasors and solved field current. Chopper initialization
 selects among its three documented voltage regions and seeds the consistent
 PI operating point. Position 3, separate external OEL/UEL records, and profiles
 33/34/36 remain unsupported.
-The AC11C data sheet repeats the `J+11` label for `VRMIN`; the parser preserves
+The AC11C source index repeats the `J+11` label for `VRMIN`; the parser preserves
 the listed row order and this source-index typo remains documented for review.
 AC9C's seven-state native controller connects the compensated-voltage
 transducer, PID and limiter gates, field-current PI, controlled bridge, dual
@@ -568,15 +579,25 @@ sources and thyristor/chopper stages are mapped. Chopper records require
 external OEL/UEL records are rejected because their active takeover
 initialization is not represented.
 
+Direct `ST8C` records parse for revisions 33–36. Revision 34 uses the shared
+revision-33/35 field order; no separate revision-34 source record has been
+verified. Parsing does not establish a runnable model: the binding remains
+restricted to the reviewed revision-35 configuration shown below.
+
+ST8C's current regulator subtracts filtered field current from its reference,
+consistent with the independent PowerSimulationsDynamics implementation and
+the [ST8C diagram in Nikkilä's study](https://trepo.tuni.fi/bitstream/handle/10024/141077/978-952-03-2507-7.pdf?isAllowed=y&sequence=2#page=116).
+The binding has not yet been validated against an independent trajectory.
+
 | Model family | Reviewed bindings | Pending bindings |
 | --- | --- | --- |
-| Generator Models | `GENCLS`, `GENROE`, `GENROU`, `GENSAE`, `GENSAL`, `GENTRA`, `CIMTR1` (35.2; unsaturated double cage; zero GSU impedance), `CIMTR2` (35.2; unsaturated double cage; zero GSU impedance), `CIMTR3` (35.2; in-service only), `CIMTR4` (35.2; in-service only) | `CBEST`, `CDSMS1`, `CGEN1`, `CSMEST`, `CSTATT`, `CSVGN1`, `CSVGN3`, `CSVGN4`, `CSVGN5`, `CSVGN6`, `FRECHG`, `GENDCO`, `GENTPJ1`, `PLBVF1` |
-| Compensator Models | `COMP`, `IEEEVC`, `REMCMP`, `CCOMP4A` (35.2 linked-machine current feedback; requires four active DYR machine templates and zero GSU impedance) | `COMPCC` (native template; import pending) |
-| Stabilizer Models | `BEPSST` (33.10/35.2 PSS path; ITS=0; selectors 1/3/5), `IEE2ST`, `IEEEST` (reviewed selectors only), `OSTB2T` (33.10/35.2), `OSTB5T` (33.10/35.2), `PSS2A`, `PSS2B` (reviewed selectors only), `PSS4B` (33.10/35.2), `STAB1`, `STAB2A`, `STAB3`, `STAB4`, `STABNI`, `PSS2C`, `PSS3B`, `IVOST`, `PSS6C` (35.2; restricted), `PSS7C` (35.2; selectors 1/3/5) | `PSS1A` (documented through IEEEST), `PTIST1`, `PTIST3`, `ST2CUT`, `STBSVC`, `SYNAXBU1` |
-| Minimum Excitation Limiter Models | `MNLEX1`, `MNLEX2`, `MNLEX3`, `UEL1` (33.10/35.2 direct layout; restricted host initialization) | `UEL2`, `UEL2C` |
-| Maximum Excitation Limiter Models | `MAXEX1` (33.10/35.2 EFD-only; AC6A/ESAC6A host), `MAXEX2` (reviewed selectors; AC6A/ESAC6A host) | `BASOELU2`, `OEL2C`, `OEL5CU1` |
-| Excitation System Models | `ESAC1A`, `ESAC2A`, `ESAC3A`, `ESAC4A`, `ESAC5A`, `ESDC1A`, `ESDC2A`, `ESST3A`, `EXAC1`, `EXAC1A`, `EXAC2`, `EXAC3`, `EXAC4`, `EXBAS`, `EXDC2`, `EXST1`, `EXST2`, `IEEET1`, `IEEET2`, `IEET1A`, `IEEEX1`, `IEEEX2`, `IEEX2A`, `SCRX`, `SEXS`, `IEEET4`, `IEEET5`, `IEEEX4`, `IEET5A`, `ESAC8B`, `EXST2A`, `ESST2A`, `BBSEX1`, `BUDCZT`, `ESST1A`, `IEEET3`, `IEEEX3`, `DC1C`, `DC2C`, `AC4C`, `DC3A`, `DC4B`, `AC1C`, `AC2C`, `AC5C`, `ST1C`, `ST7B`, `ST7C`, `ESST4B`, `IEET1B`, `EXNI`, `EXPIC1`, `ST4C`, `AC8B`, `ST5B`, `ST5C`, `AC8C`, `DC4C`, `ST6C`, `AC6C`, `AC6C2`, `AC6A`, `AC7B`, `AC7C`, `ST9C` (35.2 without separate OEL/UEL records), `AC11C` (restricted 35.2 nine-state/dual-source binding), `AC9C` (restricted 35.2 dual power-stage/direct-selector binding), `ST8C` (restricted 35.2 dual-channel field-current binding), `ST10C` (restricted 35.2 all-summation/terminal-fed binding) | `AC3C`, `AC8BBU2`, `CELIN`, `EMAC1T`, `ESAC6A`, `ESURRY`, `EX2000`, `EXELI`, `EXNEBB`, `EXST3`, `IVOEX`, `OEX12T`, `OEX3T`, `REXSY1`, `REXSYS`, `ST6B`, `URHIDT`, `URST5T` |
-| Turbine-Governor Models | `IVOGO`, `DEGOV`, `DEGOV1`, `DEGOV1D`, `GASTD`, `IEESGOD`, `HYGOVD`, `TGOV1D`, `GAST`, `GGOV1`, `GGOV1D` (restricted configurations), `HYGOV`, `IEEEG1`, `IEEEG1D`, `IEEEG2`, `IEEEG3`, `IEEEG3D`, `IEESGO`, `TGOV1`, `TGOV2`, `TGOV3`, `TGOV3D` (chart-interpolated flow; TI event defaults disabled), `HYGOV2`, `HYGOV2D`, `HYGOVR1` (35.2; identity gate curve; positive PMIN restriction), `PIDGOV`, `PIDGOVD` | `BBGOV1`, `CRCMGV`, `GAST2A`, `GAST2ADU`, `GASTWD`, `GASTWDD`, `GOVSTEAMEUU`, `HYGOVM`, `HYGOVT`, `HYG3`, `H6E1`, `PWTBD1`, `SGT8HM1`, `SGT8HS1`, `SGT2E1`, `SITGT1`, `SHAF25`, `TGOV4`, `TGOV5`, `TURCZT`, `TWDM1T`, `TWDM2T`, `URCSCT`, `URGS3T`, `WEHGOV`, `WESGOV`, `WESGOVD`, `WPIDHY`, `WPIDHYDU`, `WSHYDD`, `WSHYGP`, `WSIEG1` |
+| Generator Models | `GENCLS`, `GENROE`, `GENROU`, `GENSAE`, `GENSAL`, `GENTRA`, `CSVGN1` (33; standalone or supported STBSVC assembly), `CIMTR1` (35.2; unsaturated double cage; zero GSU impedance), `CIMTR2` (35.2; unsaturated double cage; zero GSU impedance), `CIMTR3` (35.2; in-service only), `CIMTR4` (35.2; in-service only) | `CBEST`, `CDSMS1`, `CGEN1`, `CSMEST`, `CSTATT`, `CSVGN3`, `CSVGN4`, `CSVGN5`, `CSVGN6`, `FRECHG`, `GENDCO`, `GENTPJ1`, `PLBVF1` |
+| Compensator Models | `COMP`, `IEEEVC`, `REMCMP`, `COMPCC` (same-bus pair; second machine requires explicit SEXS), `CCOMP4A` (35.2 linked-machine current feedback; requires four active DYR machine templates and zero GSU impedance) | — |
+| Stabilizer Models | `BEPSST` (33.10/35.2 PSS path; ITS=0; selectors 1/3/5), `IEE2ST`, `IEEEST` (reviewed selectors only), `OSTB2T` (33.10/35.2), `OSTB5T` (33.10/35.2), `PSS2A`, `PSS2B` (reviewed selectors only), `PSS4B` (33.10/35.2), `STAB1`, `STAB2A`, `STAB3`, `STAB4`, `STABNI`, `ST2CUT` (33–36; reviewed selectors), `STBSVC` (33; restricted CSVGN1 host and signals), `PSS2C`, `PSS3B`, `IVOST`, `PSS6C` (35.2; restricted), `PSS7C` (35.2; selectors 1/3/5) | `PSS1A` (documented through IEEEST), `PTIST1`, `PTIST3`, `SYNAXBU1` |
+| Minimum Excitation Limiter Models | `MNLEX1`, `MNLEX2`, `MNLEX3`, `UEL1` (33.10/35.2 direct layout; restricted host initialization), `UEL2C` (35.2; restricted host/curve configurations) | `UEL2` |
+| Maximum Excitation Limiter Models | `MAXEX1` (33.10/35.2 EFD-only; AC6A/ESAC6A host), `MAXEX2` (reviewed selectors; AC6A/ESAC6A host), `OEL2C` (35.2; AC6A/ESAC6A host) | `BASOELU2`, `OEL5CU1` |
+| Excitation System Models | `ESAC1A`, `ESAC2A`, `ESAC3A`, `ESAC4A`, `ESAC5A`, `ESAC6A` (33 and 35.2; reviewed host/limiters), `URST5T` (33; without external excitation limiters), `ESDC1A`, `ESDC2A`, `ESST3A`, `EXAC1`, `EXAC1A`, `EXAC2`, `EXAC3`, `EXAC4`, `EXBAS`, `EXDC2`, `EXST1`, `EXST2`, `IEEET1`, `IEEET2`, `IEET1A`, `IEEEX1`, `IEEEX2`, `IEEX2A`, `SCRX`, `SEXS`, `IEEET4`, `IEEET5`, `IEEEX4`, `IEET5A`, `ESAC8B`, `EXST2A`, `ESST2A`, `BBSEX1`, `BUDCZT`, `ESST1A`, `IEEET3`, `IEEEX3`, `DC1C`, `DC2C`, `AC4C`, `DC3A`, `DC4B`, `AC1C`, `AC2C`, `AC5C`, `ST1C`, `ST7B`, `ST7C`, `ESST4B`, `IEET1B`, `EXNI`, `EXPIC1`, `ST4C`, `ST6B` (without external OEL/UEL), `AC8B`, `ST5B`, `ST5C`, `AC8C`, `DC4C`, `ST6C`, `AC6C`, `AC6C2`, `AC6A`, `AC7B`, `AC7C`, `ST9C` (35.2 without separate OEL/UEL records), `AC11C` (restricted 35.2 nine-state/dual-source binding), `AC9C` (restricted 35.2 dual power-stage/direct-selector binding), `ST8C` (restricted 35.2 dual-channel field-current binding), `ST10C` (restricted 35.2 all-summation/terminal-fed binding) | `AC3C`, `AC8BBU2`, `CELIN`, `EMAC1T`, `ESURRY`, `EX2000`, `EXELI`, `EXNEBB`, `EXST3`, `IVOEX`, `OEX12T`, `OEX3T`, `REXSY1`, `REXSYS`, `URHIDT` |
+| Turbine-Governor Models | `IVOGO`, `DEGOV`, `DEGOV1`, `DEGOV1D`, `GASTD`, `IEESGOD`, `HYGOVD`, `TGOV1D`, `GAST`, `GAST2A` (33/35; restricted temperature equilibrium, sampled delays), `GGOV1`, `GGOV1D` (restricted configurations), `HYGOV`, `IEEEG1`, `IEEEG1D`, `IEEEG2`, `IEEEG3`, `IEEEG3D`, `IEESGO`, `TGOV1`, `TGOV2`, `TGOV3`, `TGOV3D` (chart-interpolated flow; TI event defaults disabled), `HYGOV2`, `HYGOV2D`, `HYGOVR1` (35.2; identity gate curve; positive PMIN restriction), `PIDGOV`, `PIDGOVD`, `WESGOV`, `WESGOVD` (reviewed sampled variants), `WPIDHY` (single shaft), `WSIEG1` (single shaft; no second-shaft contribution) | `BBGOV1`, `CRCMGV`, `GAST2ADU`, `GASTWD`, `GASTWDD`, `GOVSTEAMEUU`, `HYGOVM`, `HYGOVT`, `HYG3`, `H6E1`, `PWTBD1`, `SGT8HM1`, `SGT8HS1`, `SGT2E1`, `SITGT1`, `SHAF25`, `TGOV4`, `TGOV5`, `TURCZT`, `TWDM1T`, `TWDM2T`, `URCSCT`, `URGS3T`, `WEHGOV`, `WPIDHYDU`, `WSHYDD`, `WSHYGP` |
 | Turbine Load Controller Models | `LCFB1` (enabled measured-power loop with single-shaft IEEEG1) | — |
 | Load Characteristic Models | — | `ACMTBLU1`, `ACMTOWU1`, `ACMTZNU1`, `ACMTARU1`, `ACMTALU1`, `CIM5BL`, `CIM5OW`, `CIM5ZN`, `CIM5AR`, `CIM5AL`, `CIM6BL`, `CIM6OW`, `CIM6ZN`, `CIM6AR`, `CIM6AL`, `CIMWBL`, `CIMWOW`, `CIMWZN`, `CIMWAR`, `CIMWAL`, `CLODBL`, `CLODOW`, `CLODZN`, `CLODAR`, `CLODAL`, `CMLDBLU2`, `CMLDOWU2`, `CMLDZNU2`, `CMLDARU2`, `CMLDALU2`, `CMLDBLDGU2`, `CMLDOWDGU2`, `CMLDZNDGU2`, `CMLDARDGU2`, `CMLDALDGU2`, `EXTLBL`, `EXTLOW`, `EXTLZN`, `EXTLAR`, `EXTLAL`, `IEELBL`, `IEELOW`, `IEELZN`, `IEELAR`, `IEELAL`, `LDFRBL`, `LDFROW`, `LDFRZN`, `LDFRAR`, `LDFRAL` |
 | Load Relay Models | — | `DLSHBL`, `DLSHOW`, `DLSHZN`, `DLSHAR`, `DLSHAL`, `LDS3BL`, `LDS3OW`, `LDS3ZN`, `LDS3AR`, `LDS3AL`, `LDSHBL`, `LDSHOW`, `LDSHZN`, `LDSHAR`, `LDSHAL`, `LDSTBL`, `LDSTOW`, `LDSTZN`, `LDSTAR`, `LDSTAL`, `LVS3BL`, `LVS3OW`, `LVS3ZN`, `LVS3AR`, `LVS3AL`, `LVSHBL`, `LVSHOW`, `LVSHZN`, `LVSHAR`, `LVSHAL`, `UVUFBLU1`, `UVUFOWU1`, `UVUFZNU1`, `UVUFARU1`, `UVUFALU1` |
@@ -586,12 +607,12 @@ initialization is not represented.
 | Multi-Terminal dc Line Models | — | `MTDC1T`, `MTDC2T`, `MTDC3T` |
 | VSC dc Line Models | — | `HVDCPL1`, `VSCDCT` |
 | FACTS Device Models | — | `CSTCNT`, `SVSMO3T2` |
-| Generic Renewable Generator Models | — | `DERA1`, `PVGU1`, `REGCA1`, `REGCAU2`, `REGCBU1`, `WT1G1`, `WT2G1`, `WT3G1`, `WT3G2`, `WT4G1`, `WT4G2` |
-| Generic Renewable Electrical Control Models | — | `PVEU1`, `REECA1`, `REECB1`, `REECC1`, `REECDU1`, `WT2E1`, `WT3E1`, `WT4E1`, `WT4E2` |
-| Generic Renewable Drive Train Models | — | `PANELU1`, `WT12T1`, `WT3T1`, `WTDTA1` |
-| Generic Renewable Pitch Control Models | — | `IRRADU1`, `WT3P1`, `WTPTA1` |
-| Generic Renewable Aerodynamic Models | — | `WT12A1`, `WT12A1U_B`, `WTARA1` |
-| Generic Renewable Torque Control Models | — | `WTTQA1` |
+| Generic Renewable Generator Models | `REGCA1` (restricted paired assemblies), `DERA1` (35.2; reviewed local configuration), `WT3G1` (33; restricted four-record single-turbine assembly), `WT4G1` (33; restricted WT4G1/WT4E1 pair) | `PVGU1`, `REGCAU2`, `REGCBU1`, `WT1G1`, `WT2G1`, `WT3G2`, `WT4G2` |
+| Generic Renewable Electrical Control Models | `REECA1` (restricted REGCA1 pair; ambiguous zero VDL curves unresolved), `REECB1`/`REECBU1` (33; restricted local REGCA1/REGCAU1 pair), `REECC1` (35.2) / `REECCU1` (33; restricted local converter pair), `WT3E1` (33; restricted WT3 assembly), `WT4E1` (33; restricted WT4 pair) | `PVEU1`, `REECDU1`, `WT2E1`, `WT4E2` |
+| Generic Renewable Drive Train Models | `WT3T1` (33; restricted WT3 assembly), `WTDTA1` (35.2; restricted renewable assembly) | `PANELU1`, `WT12T1` |
+| Generic Renewable Pitch Control Models | `WT3P1` (33; restricted WT3 assembly), `WTPTA1` (35.2; restricted renewable assembly) | `IRRADU1` |
+| Generic Renewable Aerodynamic Models | `WTARA1` (35.2; restricted renewable assembly) | `WT12A1`, `WT12A1U_B` |
+| Generic Renewable Torque Control Models | `WTTQA1` (35.2; restricted renewable assembly) | — |
 | Generic Renewable Plant Control Models | — | `REAX4BU1`, `REAX3BU1`, `REPCA1`, `REPCTA1` |
 | Switched Shunt Models | — | `ABBSVC1`, `ABBSVC2`, `CHSVCT`, `CHSVCT2`, `CSSCST`, `SVSMO1T2`, `SVSMO1T3`, `SVSMO2T2`, `SVSMO2T3`, `SWSHNT`, `SWSHNT2` |
 | Branch Device Models | — | `CRANIT` |
@@ -613,15 +634,37 @@ relay-stage templates are registered.
 Conversion remains pending because remote-bus measurement and generator-trip
 action semantics are not yet connected to the PSS/E machine host.
 
-PSS/E 35.2 `REECC1` uses five ICONs and 45 CONs for battery electrical control.
-The importer connects it with a same-machine `REGCA1` record and the native SOC
+`REECB1` and version-33 direct or reviewed `USRMDL` `REECBU1` records retain five ICONs and 25 CONs. A restricted version-33 local
+`REGCA1` or `REGCAU1` / `REECB1` or `REECBU1` assembly supports local fixed-Q or power-factor mode with
+`VFLAG=QFLAG=0` and all PI gains zero, and proportional voltage mode with
+`VFLAG=QFLAG=1`, `PFFLAG=0`, nonnegative `KQP,KQI,KVI` and live `KVP`,
+with either current priority. Nonzero integral states use hard-clamped WECC-style
+nonwindup bounds and linked antiwindup; active priority uses the moving reactive
+current-circle bounds. Both modes require
+`BUSR=0` and binary current priority. Power-factor mode requires positive source
+active power. `TRV` must be nonnegative, and nonzero `KQV`
+requires automatic initial voltage reference (`VREF0=0`). The injection deadband and limits must contain zero; `TIQ`, `TPORD`
+and `IMAX` must be positive, `VDIP` must be below `VUP`, and power-order rate
+limits must contain zero. The DYR path uses WECC derivative-rate limits and
+has a connected reference-step test. The fixed-Q path also accepts local
+`REPCAU1` Q control with `VCFLAG=REFFLAG=FFLAG=0`, no remote measurement and
+`KI=KPG=KIG=0`; its connected reactive-reference step has been exercised.
+Other settings, mechanical controls and other conversion profiles remain
+unresolved. Both current priorities and Q signs have equilibrium coverage; a
+connected load-change test exercises the current response. A separate connected
+voltage excursion, reactive-reference reversal and active-power changes exercise individual
+and linked saturation, moving bounds and release on backward Euler; other
+integrator backends and source-specific saturation trajectories remain unverified.
+
+PSS/E 35.2 `REECC1` and version-33 direct or reviewed `USRMDL` `REECCU1` use five ICONs and 45 CONs for battery electrical control.
+The importer connects either with a same-machine `REGCA1` or `REGCAU1` record and the native SOC
 stage for local Q, PF or voltage control. It requires positive `T` (corrected
 from the 35.2 table's `<0` typo in the 35.3 Release Notes), local measurement,
 and no wind mechanical controls. Remote measurements and `Paux` auxiliary
-signal routing are not covered; profiles 33/34/36 remain unreviewed.
+signal routing are not covered. `REECCU1` is supported only in profile 33; other `REECC1` profiles remain unreviewed. Connected scalar and vectorized tests cover a solved PV operating point; independent trajectory comparison remains needed.
 
 The 35.2 composite-load chapter's overview names `CMLDOWDGU2`, while its contents
-and some sheet headings repeat `CMLDOWU2` in that DER family. The inventory uses
+and some source names repeat `CMLDOWU2` in that DER family. The inventory uses
 `CMLDOWDGU2` from the overview and retains `CMLDOWU2` in the ordinary composite-load
 family. Confirm the actual accepted spelling from a native export before binding
 the DER owner-scoped model; do not silently treat this documentation discrepancy
@@ -635,7 +678,7 @@ renewable converter/plant wrappers, and the Type 3 wind wrappers have reviewed
 profile-33 bindings; the generated MODEL_COVERAGE.csv carries the live status
 for every listed name. Similar modern names are not proof of an alias or
 identical ICON/CON layout; any rename/equivalence must be established from the
-applicable data sheets and source exports.
+reviewed model equations and source exports.
 
 Reviewed legacy names: `GGOV1DU`, `IEEEG1SDU`, `IEEEG3DU`, `GASTDU`, `IEESGODU`, `HYGOVDU`, `TGOV1DU`, `HYGOV2DU`, `PIDGOVDU`, `TGOV3DU` (explicit profile-33 wrappers).
 
@@ -659,7 +702,7 @@ Reviewed legacy names: `GGOV1DU`, `IEEEG1SDU`, `IEEEG3DU`, `GASTDU`, `IEESGODU`,
 
 #### Supplied vendor libraries: PSS/E 35.2
 
-The separate vendor manual documents another **10 model identifiers**, all pending
+There are another **10 vendor model identifiers**, all pending
 native import bindings. Keep these distinct from the main-library count and from
 arbitrary third-party DLL models. Availability and redistribution of a vendor
 library cannot be inferred from a generic PSS/E model name.
@@ -672,7 +715,7 @@ library cannot be inferred from a generic PSS/E model name.
 
 #### Model functions are a different backlog
 
-Both main-library manuals also describe these **18 functions**: `BSDSCN`, `FLOW`,
+The model inventory also includes these **18 functions**: `BSDSCN`, `FLOW`,
 `FLOW1`, `FLOW2`, `FLOW3`, `GENTMC`, `GENTMZ`, `GENTRP`, `LINESW`, `LINRCL`,
 `LINTRP`, `PTOTOW`, `PTOTZN`, `PTOTAR`, `PTOTAL`, `RELAY2`, `RELAY3`, `VOLMAG`.
 They are not additional DYR model bindings. Their channel, measurement, switching
@@ -772,12 +815,13 @@ base mapping remain restricted. The
 `REPCA1`/`REPCTA1` (7 ICONs, 27 CONs,
 including a quoted branch circuit ID). The separate 33.10 `USRMDL` wrappers
 have schemas for `REGCAU1` (101,1,1,14,3,4), `REECAU1`
-(102,0,6,45,6,9), `WTDTAU1` (103,0,0,5,4,3), `WTARAU1`
+(102,0,6,45,6,9), `REECBU1` (102,0,5,25,6,4),
+`REECCU1` (102,0,5,45,7,6), `WTDTAU1` (103,0,0,5,4,3), `WTARAU1`
 (105,0,0,2,0,1), `WTPTAU1` (104,0,0,10,3,1),
 `WTTQAU1` (505,0,1,15,3,3), and
-`REPCAU1`/`REPCTAU1` (107,0,7,27,7,9); supported REGCAU1, REECAU1 and
+`REPCAU1`/`REPCTAU1` (107,0,7,27,7,9); supported REGCAU1, REECAU1, REECBU1, REECCU1 and
 REPCAU1 subsets now activate through the connected source assembly. Other
-listed wind records remain parse-only.
+listed wind wrappers remain parse-only. The version-33 `REECBU1` and `REECCU1` direct records and reviewed wrappers have restricted conversion support. Other allocations remain unresolved. The wrapper allocations are evidenced by [PJM REECBU1 data](https://www.pjm.com/pjmfiles/pub/planning/project-queues/impact_studies/ac2023_imp.pdf#page=33) and [SPP REECCU1 data](https://opsportal.spp.org/documents/studies/files/2025_Generation_Studies/REP2253_SPP_Surplus_Interconnection_Service_Impact_Study_GEN-2025-SR1_TechnicalReport_r1.pdf#page=60).
 The distinct 35.2 `WT12A1U_B` active-stall `USRMDL` wrapper is also
 parse-only under its 105,0,1,14,3,2 allocation; it is not an alias of
 direct `WT12A1`. Its native ramp/filter component now owns a sampled-duration
@@ -930,3 +974,10 @@ PSS/E 33.10 and 35.2 TGOV4 now have matching parser schemas for three ICONs and
 machine header in both profiles. This is parse-only coverage; neither model has
 a native template or connected import binding. Profiles 34/36 remain gated.
 See [the steam-governor source review](../../../../trunk/dynamics/model_research/STEAM_GOVERNORS.md).
+
+The v34/v35 `USRMDL` layouts for `REGCBU1` (101,1,2,7,5,8) and
+`REECDU1` (102,0,6,77,7,20) preserve the full ordered flags and constants
+in the [annotated interconnection study](https://cmatowmaenergy.com/pdf/Appendix%202-2%20-%20Group%203%20Cluster%20Study_Redacted%20%203-13-25.pdf#page=116).
+These records are parsed only: their voltage-source converter and electrical-control
+assemblies are not wired for RMS simulation. Other releases and allocations remain
+unreviewed.

@@ -10,17 +10,19 @@ from PySide6.QtCore import Qt
 
 from VeraGrid.Gui.Diagrams.MapWidget.Tiles.TileProviders.mercator import MercatorTiles
 from VeraGrid.Gui.Diagrams.MapWidget.Tiles.tiles import TileCallbackBridge, Tiles
-from VeraGrid.Gui.Diagrams.MapWidget.Tiles.vector_tile_renderer import MapStyle
+from VeraGridEngine.enumerations import Colormaps
+from VeraGrid.Gui.Diagrams.MapWidget.Tiles.vector_tile_renderer import MapStyle, MapLayer
 from VeraGrid.Gui.Diagrams.MapWidget.Tiles.vector_tile_worker import VectorTileWorker
 
 
 class OpenFreeMapTiles(MercatorTiles):
     """Use Mercator coordinates and cached Qt-rendered PNGs from vector data."""
 
-    __slots__ = ('style',)
+    __slots__ = ('style', 'layers', 'base_tiles_dir', 'palette')
 
     def __init__(self, tiles_dir: str, style: MapStyle,
-                 start_workers: bool = True) -> None:
+                 start_workers: bool = True, layers: MapLayer = MapLayer(63),
+                 palette: Colormaps = Colormaps.VeraGrid) -> None:
         """
         Configure a palette-specific PNG cache and background vector workers.
 
@@ -29,12 +31,15 @@ class OpenFreeMapTiles(MercatorTiles):
         :param start_workers: False for provider prototypes and isolated tests.
         """
         self.style: MapStyle = style
+        self.layers: MapLayer = layers
+        self.palette: Colormaps = palette
+        self.base_tiles_dir: str = tiles_dir
         # Keep vector-rendered PNGs separate from obsolete CARTO watermark tiles.
-        super().__init__(tiles_dir=tiles_dir,
+        super().__init__(tiles_dir=tiles_dir + f'_layers_{int(layers):x}_voltage_{palette.name}',
                          name='OpenFreeMap ' + style.name,
                          tile_set_short_name='OpenFreeMap ' + style.name,
                          tile_servers=list(('https://tiles.openfreemap.org',)),
-                         attribution='© OpenMapTiles © OpenStreetMap contributors',
+                         attribution='© OpenMapTiles © OpenInfraMap © OpenStreetMap contributors',
                          start_workers=False)
         bridge: TileCallbackBridge | None = self.tile_callback_bridge
         if start_workers and bridge is not None:
@@ -42,7 +47,7 @@ class OpenFreeMapTiles(MercatorTiles):
             for index in range(2):
                 worker: VectorTileWorker = VectorTileWorker(
                     id_num=index, requests_cue=self.request_queue,
-                    cache_dir=os.path.join(os.path.dirname(tiles_dir), 'openfreemap_vectors'), style=style)
+                    cache_dir=os.path.join(os.path.dirname(tiles_dir), 'openfreemap_vectors'), style=style, layers=layers, palette=palette)
                 worker.tile_available.connect(bridge.tile_is_available, Qt.ConnectionType.QueuedConnection)
                 self.workers.append(worker)
                 worker.start()
@@ -55,7 +60,7 @@ class OpenFreeMapTiles(MercatorTiles):
 
         :return: New source with the same palette and cache location.
         """
-        source: OpenFreeMapTiles = OpenFreeMapTiles(tiles_dir=self.tiles_dir, style=self.style)
+        source: OpenFreeMapTiles = OpenFreeMapTiles(tiles_dir=self.base_tiles_dir, style=self.style, layers=self.layers, palette=self.palette)
         source.set_level(self.level)
         return source
 
@@ -65,12 +70,14 @@ def create_map_tile_sources(cache_dir: str) -> list[Tiles]:
     Build the keyless desktop provider choices without starting network workers.
 
     :param cache_dir: Existing map cache root.
-    :return: Colour, light, dark and OpenStreetMap provider prototypes.
+    :return: Vector palette and OpenStreetMap raster provider prototypes.
     """
     return list((
-        OpenFreeMapTiles(os.path.join(cache_dir, 'openfreemap_colour'), MapStyle.Colour, False),
+        # Avoid reusing colour tiles rendered with maritime lines.
+        OpenFreeMapTiles(os.path.join(cache_dir, 'openfreemap_colour_no_maritime'), MapStyle.Colour, False),
         # Separate rendered caches so existing detailed tiles cannot mask the cleaner style.
         OpenFreeMapTiles(os.path.join(cache_dir, 'openfreemap_light_clean'), MapStyle.Light, False),
         OpenFreeMapTiles(os.path.join(cache_dir, 'openfreemap_dark_clean'), MapStyle.Dark, False),
         MercatorTiles(tiles_dir=os.path.join(cache_dir, 'osm'), max_zoom=20, start_workers=False),
+        OpenFreeMapTiles(os.path.join(cache_dir, 'openfreemap_osm'), MapStyle.OSM, False),
     ))

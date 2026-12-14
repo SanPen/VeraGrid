@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="48"
+   height="48"
+   viewBox="0 0 48 48"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg">
+  <g
+     fill="none"
+     stroke="#aeaeae"
+     stroke-width="2.4"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="g1">
+    <!-- Upward reserve arrow -->
+    <path d="M9 35 V13" id="up_shaft" />
+    <path d="M5 17 L9 13 L13 17" id="up_head" />
+    <!-- Central power bolt -->
+    <path
+       d="M26 10 L19 24 H25 L22 38 L30 22 H24 Z"
+       fill="#aeaeae"
+       stroke-width="1.6"
+       id="bolt" />
+    <!-- Downward reserve arrow -->
+    <path d="M39 13 V35" id="down_shaft" />
+    <path d="M35 31 L39 35 L43 31" id="down_head" />
+  </g>
+</svg>

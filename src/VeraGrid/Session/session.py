@@ -6,10 +6,12 @@ from __future__ import annotations
 from uuid import uuid4
 import pandas as pd
 import numpy as np
-from PySide6.QtCore import QThread, Signal
-from typing import Dict, Union, List, Tuple, Any, Generator
+from PySide6.QtCore import QObject, QThread, Signal, Slot
+from typing import Dict, Union, List, Tuple, Generator, TypeVar
 from collections.abc import Callable
 from warnings import warn
+
+from VeraGridEngine.Simulations.driver_template import DriverTemplate
 
 from VeraGridEngine.Simulations.ATC.available_transfer_capacity_driver import (AvailableTransferCapacityDriver,
                                                                                AvailableTransferCapacityResults)
@@ -30,6 +32,8 @@ from VeraGridEngine.Simulations.LinearFactors.linear_analysis_ts_driver import (
 from VeraGridEngine.Simulations.OPF.opf_driver import OptimalPowerFlowDriver, OptimalPowerFlowResults
 from VeraGridEngine.Simulations.OPF.opf_ts_driver import (OptimalPowerFlowTimeSeriesDriver,
                                                           OptimalPowerFlowTimeSeriesResults)
+from VeraGridEngine.Simulations.Sddp.sddp_driver import SddpDriver
+from VeraGridEngine.Simulations.Sddp.sddp_results import SddpResults
 from VeraGridEngine.Simulations.PowerFlow.power_flow_driver import PowerFlowDriver, PowerFlowResults
 from VeraGridEngine.Simulations.PowerFlow3ph.power_flow_driver_3ph import PowerFlowDriver3Ph, PowerFlowResults3Ph
 from VeraGridEngine.Simulations.PowerFlow3ph.power_flow_ts_driver_3ph import (
@@ -47,10 +51,12 @@ from VeraGridEngine.Simulations.InvestmentsEvaluation.investments_evaluation_dri
 from VeraGridEngine.Simulations.CatalogueOptimization.catalogue_optimization_driver import (
     CatalogueOptimizationDriver,
 )
-from VeraGridEngine.Simulations.SigmaAnalysis.sigma_analysis_driver import SigmaAnalysisResults
+from VeraGridEngine.Simulations.SigmaAnalysis.sigma_analysis_driver import (SigmaAnalysisDriver,
+                                                                          SigmaAnalysisResults)
 from VeraGridEngine.Simulations.NTC.ntc_driver import (OptimalNetTransferCapacityResults,
                                                        OptimalNetTransferCapacityDriver)
 from VeraGridEngine.Simulations.NTC.ntc_ts_driver import (
+    OptimalNetTransferCapacityTimeSeriesDriver,
     OptimalNetTransferCapacityTimeSeriesResults,
 )
 from VeraGridEngine.Simulations.NodalCapacity.nodal_capacity_driver import (NodalCapacityDriver,
@@ -67,6 +73,7 @@ from VeraGridEngine.Simulations.EMT.emt_driver import EmtSimulationDriver, EmtRe
 from VeraGridEngine.Simulations.Topology.node_groups_driver import NodeGroupsDriver
 from VeraGridEngine.Simulations.Topology.node_groups_results import NodeGroupsResults
 from VeraGridEngine.Simulations.driver_template import DriverTemplate, DriverToSave
+from VeraGridEngine.Simulations.results_template import ResultsTemplate
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.enumerations import ResultTypes, SimulationTypes
 from VeraGridEngine.Simulations.driver_handler import create_driver
@@ -77,6 +84,8 @@ from VeraGrid.Gui.results_model import ResultsModel
 
 # Qt threads must have at least 16 MB, or they'll crash on some systems like OSX
 QT_WORKER_STACK_SIZE_BYTES: int = 16 * 1024 * 1024
+_TDriver = TypeVar("_TDriver", bound=DriverTemplate)
+_TResults = TypeVar("_TResults")
 
 
 class GcThread(QThread):
@@ -86,6 +95,7 @@ class GcThread(QThread):
     """
     progress_signal = Signal(float)
     progress_text = Signal(str)
+    completed_signal = Signal()
 
     def __init__(self, driver: DriverTemplate):
         QThread.__init__(self)
@@ -106,7 +116,7 @@ class GcThread(QThread):
 
         self.__cancel__ = False
 
-    def get_steps(self) -> List[Any]:
+    def get_steps(self) -> List[str]:
         """
 
         :return:
@@ -164,13 +174,42 @@ class GcThread(QThread):
         self.driver.cancel()
 
 
+class SimulationCompletion(QObject):
+    """Deliver completion only while the worker still belongs to its session."""
+
+    __slots__ = ('session', 'thread')
+
+    def __init__(self, session: SimulationSession, thread: GcThread) -> None:
+        """Bind a GUI-thread completion to its originating worker.
+
+        :param session: Session that owns the worker.
+        :param thread: Worker whose result is ready.
+        :return: None.
+        """
+        super().__init__(thread)
+        self.session: SimulationSession = session
+        self.thread: GcThread = thread
+
+    @Slot()
+    def deliver(self) -> None:
+        """Ignore completion queued before a session or driver was replaced.
+
+        :return: None.
+        """
+        if (self.session.threads.get(self.thread.tpe, None) is self.thread
+                and self.session.drivers.get(self.thread.tpe, None) is self.thread.driver):
+            self.thread.completed_signal.emit()
+        else:
+            pass
+
+
 class SimulationSession:
     """
     The simulation session is the simulation manager
     it serves to orchestrate the threads and to store the drivers and their results
     """
 
-    def __init__(self, name: str = 'Session', idtag: str = None):
+    def __init__(self, name: str = 'Session', idtag: str | None = None):
         """
         Constructor
         :param name: Session name
@@ -254,7 +293,9 @@ class SimulationSession:
             pass
 
         if post_func is not None:
-            thr.finished.connect(post_func)
+            completion: SimulationCompletion = SimulationCompletion(session=self, thread=thr)
+            thr.completed_signal.connect(post_func)
+            thr.finished.connect(completion.deliver)
         else:
             pass
 
@@ -348,7 +389,7 @@ class SimulationSession:
         :return: driver, result (both can be None)
         """
         for driver_type, drv in self.drivers.items():
-            if hasattr(drv, 'results'):
+            if isinstance(drv, DriverTemplate):
                 yield drv, drv.results
             else:
                 yield drv, None
@@ -371,10 +412,10 @@ class SimulationSession:
         :return: driver, results (None, None if not found)
         """
 
-        drv: DRIVER_OBJECTS = self.drivers.get(driver_type, None)
+        drv: DRIVER_OBJECTS | None = self.drivers.get(driver_type, None)
 
         if drv is not None:
-            if hasattr(drv, 'results'):
+            if isinstance(drv, DriverTemplate):
                 return drv, drv.results
             else:
                 return drv, None
@@ -389,7 +430,7 @@ class SimulationSession:
         """
         if driver_type in self.drivers.keys():
             drv = self.drivers[driver_type]
-            if hasattr(drv, 'results'):
+            if isinstance(drv, DriverTemplate):
                 return drv.results
             else:
                 return None
@@ -458,7 +499,7 @@ class SimulationSession:
                 result_is_available = True
 
             if result_is_available:
-                if drv.results is not None:
+                if isinstance(drv.results, ResultsTemplate):
                     tbl = drv.results.mdl(result_type=result_type)
                     if tbl is None:
                         return None
@@ -492,7 +533,7 @@ class SimulationSession:
                 # A registered driver owns a placeholder while it is running.
                 # Do not let a stale results-tree entry expose that placeholder.
                 if result_is_available:
-                    if drv.results is not None:
+                    if isinstance(drv.results, ResultsTemplate):
                         tbl = drv.results.mdl(result_type=study_type)
                         if tbl is None:
                             return None
@@ -509,7 +550,7 @@ class SimulationSession:
     def register_driver_from_disk_data(self,
                                        grid: MultiCircuit,
                                        study_name: str,
-                                       data_dict: Dict[str, pd.DataFrame]) -> Logger:
+                                       data_dict: Dict[str, Union[pd.DataFrame, np.ndarray]]) -> Logger:
         """
         Create driver with the results
         :param grid: MultiCircuit instance
@@ -545,12 +586,13 @@ class SimulationSession:
             grid=grid,
             driver_tpe=driver_tpe,
             time_indices=time_indices,
+            scn_idx=0,
             pf_results=pf_results,
         )
 
         if drv is not None:
             if drv.results is None:
-                if driver_tpe == SimulationTypes.RmsDynamic_run:
+                if isinstance(drv, RmsSimulationDriver):
                     drv.results = RmsResults(
                         time_array=pd.DatetimeIndex([]),
                         rms_events_group_names=np.array([], dtype=str),
@@ -562,7 +604,7 @@ class SimulationSession:
                         parameter_value_maps=list(),
                         has_event_group_results=np.array([], dtype=bool),
                     )
-                elif driver_tpe == SimulationTypes.EmtDynamic_run:
+                elif isinstance(drv, EmtSimulationDriver):
                     drv.results = EmtResults(
                         time_array=pd.DatetimeIndex([]),
                         emt_events_group_names=np.array([], dtype=str),
@@ -576,7 +618,7 @@ class SimulationSession:
                         parameter_value_maps=list(),
                         has_event_group_results=np.array([], dtype=bool),
                     )
-                elif driver_tpe == SimulationTypes.StateEstimation_run:
+                elif isinstance(drv, StateEstimationDriver):
                     drv.results = StateEstimationResults(
                         n=grid.get_bus_number(),
                         m=grid.get_branch_number(add_hvdc=False, add_vsc=False, add_switch=True),
@@ -594,9 +636,9 @@ class SimulationSession:
                         sh_names=grid.get_shunt_like_devices_names(),
                         bus_types=np.ones(grid.get_bus_number(), dtype=int),
                     )
-                elif driver_tpe == SimulationTypes.SigmaAnalysis_run:
+                elif isinstance(drv, SigmaAnalysisDriver):
                     drv.results = SigmaAnalysisResults(n=grid.get_bus_number())
-                elif driver_tpe == SimulationTypes.OPF_NTC_run:
+                elif isinstance(drv, OptimalNetTransferCapacityDriver):
                     drv.results = OptimalNetTransferCapacityResults(
                         bus_names=grid.get_bus_names(),
                         branch_names=grid.get_branch_names(add_hvdc=False, add_vsc=False, add_switch=True),
@@ -604,10 +646,7 @@ class SimulationSession:
                         vsc_names=grid.get_vsc_names(),
                         contingency_group_names=grid.get_contingency_group_names(),
                     )
-                elif (
-                        driver_tpe == SimulationTypes.OptimalNetTransferCapacityTimeSeries_run
-                        or driver_tpe == SimulationTypes.OPF_NTC_TS_run
-                ):
+                elif isinstance(drv, OptimalNetTransferCapacityTimeSeriesDriver):
                     drv.results = OptimalNetTransferCapacityTimeSeriesResults(
                         branch_names=grid.get_branch_names(add_hvdc=False, add_vsc=False, add_switch=True),
                         bus_names=grid.get_bus_names(),
@@ -622,22 +661,25 @@ class SimulationSession:
                     pass
 
             # fill in the saved results
-            drv.results.parse_saved_data(grid=grid, data_dict=data_dict, logger=logger)
+            if isinstance(drv.results, ResultsTemplate):
+                drv.results.parse_saved_data(grid=grid, data_dict=data_dict, logger=logger)
 
-            if driver_tpe == SimulationTypes.RmsDynamic_run:
-                drv.results.restore_dynamic_metadata(grid=grid)
-            elif driver_tpe == SimulationTypes.EmtDynamic_run:
-                drv.results.restore_dynamic_metadata(grid=grid)
+                if isinstance(drv.results, (RmsResults, EmtResults)):
+                    drv.results.restore_dynamic_metadata(grid=grid)
+                else:
+                    pass
+
+                # perform whatever operations are needed after loading
+                drv.results.consolidate_after_loading()
             else:
                 pass
 
-            # perform whatever operations are needed after loading
-            drv.results.consolidate_after_loading()
-
             # parse the logger if available
             logger_data = data_dict.get('logger', None)
-            if logger_data is not None:
+            if isinstance(logger_data, pd.DataFrame):
                 drv.logger.parse_df(df=logger_data)
+            else:
+                pass
 
             # register the driver
             self.register(drv)
@@ -671,286 +713,428 @@ class SimulationSession:
                     return True
         return False
 
+    def _get_typed_driver_results(
+        self,
+        driver_type: SimulationTypes,
+        driver_cls: type[_TDriver],
+        results_cls: type[_TResults],
+    ) -> Tuple[_TDriver | None, _TResults | None]:
+        """
+        Retrieve and type-narrow the driver and results pair for a simulation type.
+
+        :param driver_type: SimulationTypes entry to look up.
+        :param driver_cls: Expected driver class.
+        :param results_cls: Expected results class.
+        :return: Narrowed (driver, results) pair or (None, None).
+        """
+        drv, results = self.get_driver_results(driver_type)
+        typed_drv: _TDriver | None = drv if isinstance(drv, driver_cls) else None
+        typed_res: _TResults | None = results if isinstance(results, results_cls) else None
+        return typed_drv, typed_res
+
     @property
-    def clustering(self) -> Tuple[ClusteringDriver, ClusteringResults]:
+    def clustering(self) -> Tuple[ClusteringDriver | None, ClusteringResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.ClusteringAnalysis_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.ClusteringAnalysis_run,
+            ClusteringDriver,
+            ClusteringResults,
+        )
 
     @property
-    def power_flow(self) -> Tuple[PowerFlowDriver, PowerFlowResults]:
+    def power_flow(self) -> Tuple[PowerFlowDriver | None, PowerFlowResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.PowerFlow_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.PowerFlow_run,
+            PowerFlowDriver,
+            PowerFlowResults,
+        )
 
     @property
-    def power_flow_3ph(self) -> Tuple[PowerFlowDriver3Ph, PowerFlowResults3Ph]:
+    def power_flow_3ph(self) -> Tuple[PowerFlowDriver3Ph | None, PowerFlowResults3Ph | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.PowerFlow3ph_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.PowerFlow3ph_run,
+            PowerFlowDriver3Ph,
+            PowerFlowResults3Ph,
+        )
 
     @property
-    def power_flow_3ph_ts(self) -> Tuple[PowerFlowTimeSeriesDriver3Ph, PowerFlowTimeSeriesResults3Ph]:
+    def power_flow_3ph_ts(self) -> Tuple[PowerFlowTimeSeriesDriver3Ph | None, PowerFlowTimeSeriesResults3Ph | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.PowerFlowTimeSeries3ph_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.PowerFlowTimeSeries3ph_run,
+            PowerFlowTimeSeriesDriver3Ph,
+            PowerFlowTimeSeriesResults3Ph,
+        )
 
     @property
-    def state_estimation(self) -> Tuple[StateEstimationDriver, StateEstimationResults]:
+    def state_estimation(self) -> Tuple[StateEstimationDriver | None, StateEstimationResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.StateEstimation_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.StateEstimation_run,
+            StateEstimationDriver,
+            StateEstimationResults,
+        )
 
     @property
-    def power_flow_ts(self) -> Tuple[PowerFlowTimeSeriesDriver, PowerFlowTimeSeriesResults]:
+    def power_flow_ts(self) -> Tuple[PowerFlowTimeSeriesDriver | None, PowerFlowTimeSeriesResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.PowerFlowTimeSeries_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.PowerFlowTimeSeries_run,
+            PowerFlowTimeSeriesDriver,
+            PowerFlowTimeSeriesResults,
+        )
 
     @property
-    def optimal_power_flow(self) -> Tuple[OptimalPowerFlowDriver, OptimalPowerFlowResults]:
+    def optimal_power_flow(self) -> Tuple[OptimalPowerFlowDriver | None, OptimalPowerFlowResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.OPF_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.OPF_run,
+            OptimalPowerFlowDriver,
+            OptimalPowerFlowResults,
+        )
 
     @property
-    def optimal_power_flow_ts(self) -> Tuple[OptimalPowerFlowTimeSeriesDriver, OptimalPowerFlowTimeSeriesResults]:
+    def optimal_power_flow_ts(
+        self,
+    ) -> Tuple[OptimalPowerFlowTimeSeriesDriver | None, OptimalPowerFlowTimeSeriesResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.OPFTimeSeries_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.OPFTimeSeries_run,
+            OptimalPowerFlowTimeSeriesDriver,
+            OptimalPowerFlowTimeSeriesResults,
+        )
 
     @property
-    def short_circuit(self) -> Tuple[ShortCircuitDriver, ShortCircuitResults]:
+    def sddp(self) -> Tuple[SddpDriver | None, SddpResults | None]:
+        """
+        Get SDDP driver and results pair.
+
+        :return: Tuple of (SddpDriver, SddpResults)
+        """
+        return self._get_typed_driver_results(
+            SimulationTypes.SDDP_run,
+            SddpDriver,
+            SddpResults,
+        )
+
+    @property
+    def short_circuit(self) -> Tuple[ShortCircuitDriver | None, ShortCircuitResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.ShortCircuit_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.ShortCircuit_run,
+            ShortCircuitDriver,
+            ShortCircuitResults,
+        )
 
     @property
-    def linear_power_flow(self) -> Tuple[LinearAnalysisDriver, LinearAnalysisResults]:
+    def linear_power_flow(self) -> Tuple[LinearAnalysisDriver | None, LinearAnalysisResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.LinearAnalysis_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.LinearAnalysis_run,
+            LinearAnalysisDriver,
+            LinearAnalysisResults,
+        )
 
     @property
-    def linear_power_flow_ts(self) -> Tuple[LinearAnalysisTimeSeriesDriver, LinearAnalysisTimeSeriesResults]:
+    def linear_power_flow_ts(
+        self,
+    ) -> Tuple[LinearAnalysisTimeSeriesDriver | None, LinearAnalysisTimeSeriesResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.LinearAnalysis_TS_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.LinearAnalysis_TS_run,
+            LinearAnalysisTimeSeriesDriver,
+            LinearAnalysisTimeSeriesResults,
+        )
 
     @property
-    def contingency(self) -> Tuple[ContingencyAnalysisDriver, ContingencyAnalysisResults]:
+    def contingency(self) -> Tuple[ContingencyAnalysisDriver | None, ContingencyAnalysisResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.ContingencyAnalysis_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.ContingencyAnalysis_run,
+            ContingencyAnalysisDriver,
+            ContingencyAnalysisResults,
+        )
 
     @property
-    def contingency_ts(self) -> Tuple[ContingencyAnalysisTimeSeriesDriver, ContingencyAnalysisTimeSeriesResults]:
+    def contingency_ts(
+        self,
+    ) -> Tuple[ContingencyAnalysisTimeSeriesDriver | None, ContingencyAnalysisTimeSeriesResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.ContingencyAnalysisTS_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.ContingencyAnalysisTS_run,
+            ContingencyAnalysisTimeSeriesDriver,
+            ContingencyAnalysisTimeSeriesResults,
+        )
 
     @property
-    def continuation_power_flow(self) -> Tuple[ContinuationPowerFlowDriver, ContinuationPowerFlowResults]:
+    def continuation_power_flow(
+        self,
+    ) -> Tuple[ContinuationPowerFlowDriver | None, ContinuationPowerFlowResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.ContinuationPowerFlow_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.ContinuationPowerFlow_run,
+            ContinuationPowerFlowDriver,
+            ContinuationPowerFlowResults,
+        )
 
     @property
-    def net_transfer_capacity(self) -> Tuple[AvailableTransferCapacityDriver, AvailableTransferCapacityResults]:
+    def net_transfer_capacity(
+        self,
+    ) -> Tuple[AvailableTransferCapacityDriver | None, AvailableTransferCapacityResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.NetTransferCapacity_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.NetTransferCapacity_run,
+            AvailableTransferCapacityDriver,
+            AvailableTransferCapacityResults,
+        )
 
     @property
-    def net_transfer_capacity_ts(self) -> Tuple[AvailableTransferCapacityTimeSeriesDriver,
-    AvailableTransferCapacityTimeSeriesResults]:
+    def net_transfer_capacity_ts(
+        self,
+    ) -> Tuple[AvailableTransferCapacityTimeSeriesDriver | None, AvailableTransferCapacityTimeSeriesResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.NetTransferCapacityTS_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.NetTransferCapacityTS_run,
+            AvailableTransferCapacityTimeSeriesDriver,
+            AvailableTransferCapacityTimeSeriesResults,
+        )
 
     @property
-    def optimal_net_transfer_capacity(self) -> Tuple[
-        OptimalNetTransferCapacityDriver, OptimalNetTransferCapacityResults]:
+    def optimal_net_transfer_capacity(
+        self,
+    ) -> Tuple[OptimalNetTransferCapacityDriver | None, OptimalNetTransferCapacityResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.OPF_NTC_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.OPF_NTC_run,
+            OptimalNetTransferCapacityDriver,
+            OptimalNetTransferCapacityResults,
+        )
 
     @property
-    def optimal_net_transfer_capacity_ts(self) -> Tuple[
-        OptimalNetTransferCapacityDriver, OptimalNetTransferCapacityResults]:
+    def optimal_net_transfer_capacity_ts(
+        self,
+    ) -> Tuple[OptimalNetTransferCapacityTimeSeriesDriver | None, OptimalNetTransferCapacityTimeSeriesResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.OPF_NTC_TS_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.OPF_NTC_TS_run,
+            OptimalNetTransferCapacityTimeSeriesDriver,
+            OptimalNetTransferCapacityTimeSeriesResults,
+        )
 
     @property
-    def nodal_capacity_optimization_ts(self) -> Tuple[NodalCapacityTimeSeriesDriver, NodalCapacityTimeSeriesResults]:
+    def nodal_capacity_optimization_ts(
+        self,
+    ) -> Tuple[NodalCapacityTimeSeriesDriver | None, NodalCapacityTimeSeriesResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.NodalCapacityTimeSeries_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.NodalCapacityTimeSeries_run,
+            NodalCapacityTimeSeriesDriver,
+            NodalCapacityTimeSeriesResults,
+        )
 
     @property
-    def nodal_capacity_optimization(self) -> Tuple[NodalCapacityDriver, NodalCapacityResults]:
+    def nodal_capacity_optimization(self) -> Tuple[NodalCapacityDriver | None, NodalCapacityResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.NodalCapacity_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.NodalCapacity_run,
+            NodalCapacityDriver,
+            NodalCapacityResults,
+        )
 
     @property
-    def reliability_analysis(self) -> Tuple[ReliabilityStudyDriver, ReliabilityResults]:
+    def reliability_analysis(self) -> Tuple[ReliabilityStudyDriver | None, ReliabilityResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.Reliability_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.Reliability_run,
+            ReliabilityStudyDriver,
+            ReliabilityResults,
+        )
 
     @property
-    def rms_dynamic_simulation(self) -> Tuple[RmsSimulationDriver, RmsResults]:
+    def rms_dynamic_simulation(self) -> Tuple[RmsSimulationDriver | None, RmsResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.RmsDynamic_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.RmsDynamic_run,
+            RmsSimulationDriver,
+            RmsResults,
+        )
 
     @property
-    def emt_dynamic_simulation(self) -> Tuple[EmtSimulationDriver, EmtResults]:
+    def emt_dynamic_simulation(self) -> Tuple[EmtSimulationDriver | None, EmtResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.EmtDynamic_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.EmtDynamic_run,
+            EmtSimulationDriver,
+            EmtResults,
+        )
 
     @property
-    def stochastic_power_flow(self) -> Tuple[StochasticPowerFlowDriver, StochasticPowerFlowResults]:
+    def stochastic_power_flow(self) -> Tuple[StochasticPowerFlowDriver | None, StochasticPowerFlowResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.StochasticPowerFlow)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.StochasticPowerFlow,
+            StochasticPowerFlowDriver,
+            StochasticPowerFlowResults,
+        )
 
     @property
-    def sigma_analysis(self) -> Tuple[ShortCircuitDriver, SigmaAnalysisResults]:
+    def sigma_analysis(self) -> Tuple[ShortCircuitDriver | None, SigmaAnalysisResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.SigmaAnalysis_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.SigmaAnalysis_run,
+            ShortCircuitDriver,
+            SigmaAnalysisResults,
+        )
 
     @property
-    def cascade(self) -> Tuple[CascadingDriver, CascadingResults]:
+    def cascade(self) -> Tuple[CascadingDriver | None, CascadingResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.Cascade_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.Cascade_run,
+            CascadingDriver,
+            CascadingResults,
+        )
 
     @property
-    def inputs_analysis(self) -> Tuple[InputsAnalysisDriver, InputsAnalysisResults]:
+    def inputs_analysis(self) -> Tuple[InputsAnalysisDriver | None, InputsAnalysisResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.InputsAnalysis_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.InputsAnalysis_run,
+            InputsAnalysisDriver,
+            InputsAnalysisResults,
+        )
 
     @property
-    def investments_evaluation(self) -> Tuple[InvestmentsEvaluationDriver, InvestmentsEvaluationResults]:
+    def investments_evaluation(self) -> Tuple[InvestmentsEvaluationDriver | None, InvestmentsEvaluationResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.InvestmentsEvaluation_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.InvestmentsEvaluation_run,
+            InvestmentsEvaluationDriver,
+            InvestmentsEvaluationResults,
+        )
 
     @property
-    def catalogue_optimization(self) -> Tuple[CatalogueOptimizationDriver, InvestmentsEvaluationResults]:
+    def catalogue_optimization(self) -> Tuple[CatalogueOptimizationDriver | None, InvestmentsEvaluationResults | None]:
         """
         Catalogue optimization driver / results pair (results reuse the InvestmentsEvaluationResults
         container because both produce the same Pareto-front shape).
 
         :return: tuple (driver, results) or (None, None) if the simulation has not run.
         """
-        drv, results = self.get_driver_results(SimulationTypes.CatalogueOptimization_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.CatalogueOptimization_run,
+            CatalogueOptimizationDriver,
+            InvestmentsEvaluationResults,
+        )
 
     @property
-    def node_groups_driver(self) -> Tuple[NodeGroupsDriver, NodeGroupsResults | None]:
+    def node_groups_driver(self) -> Tuple[NodeGroupsDriver | None, NodeGroupsResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.NodeGrouping_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.NodeGrouping_run,
+            NodeGroupsDriver,
+            NodeGroupsResults,
+        )
 
     @property
-    def small_signal_stability_simulation(self) -> Tuple[SmallSignalStabilityRmsDriver, SmallSignalStabilityRmsResults]:
+    def small_signal_stability_simulation(
+        self,
+    ) -> Tuple[SmallSignalStabilityRmsDriver | None, SmallSignalStabilityRmsResults | None]:
         """
 
         :return:
         """
-        drv, results = self.get_driver_results(SimulationTypes.RmsSmallSignal_run)
-        return drv, results
+        return self._get_typed_driver_results(
+            SimulationTypes.RmsSmallSignal_run,
+            SmallSignalStabilityRmsDriver,
+            SmallSignalStabilityRmsResults,
+        )

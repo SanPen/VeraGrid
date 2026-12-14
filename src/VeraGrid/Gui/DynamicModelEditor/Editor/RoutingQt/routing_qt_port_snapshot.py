@@ -117,8 +117,9 @@ def build_qt_routing_port_snapshot(port_item: PortItem) -> QtRoutingPortSnapshot
     # plain snapshot so the routing engine never depends on mutable Qt items.
     scene_position: QPointF = port_item.scenePos()
     routing_point: RoutingPoint = RoutingPoint(scene_position.x(), scene_position.y())
+    subsys = port_item.subsystem.subsys
     port_snapshot: QtRoutingPortSnapshot = QtRoutingPortSnapshot(
-        block_uid=int(port_item.subsystem.subsys.uid),
+        block_uid=int(subsys.uid) if subsys is not None else 0,
         port_index=int(port_item.index),
         is_input=bool(port_item.is_input),
         position=routing_point,

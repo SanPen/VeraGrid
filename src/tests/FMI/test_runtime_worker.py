@@ -77,7 +77,8 @@ def _stop_fmi_three_worker_process(process: BaseProcess) -> None:
     :return: None.
     """
 
-    process.join(timeout=10.0)
+    # Allow the same suite-load tolerance as the worker response deadline.
+    process.join(timeout=60.0)
     if process.is_alive():
         process.terminate()
         process.join(timeout=5.0)

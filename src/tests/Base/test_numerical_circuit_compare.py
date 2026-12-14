@@ -17,7 +17,7 @@ DATA_ROOT: Path = TESTS_ROOT / "data"
 
 def _build_case14_numerical_circuit():
     grid = FileOpen(file_name=str(DATA_ROOT / "grids" / "Matpower" / "case14.matpower")).open()
-    return compile_numerical_circuit_at(circuit=grid)
+    return compile_numerical_circuit_at(circuit=grid, scn_idx=0)
 
 
 def test_compare_mode_idtag_ignores_branch_order() -> None:

@@ -1,0 +1,450 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Simulations.ProtectionCoordination.time_current_characteristics &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Simulations.ProtectionCoordination.time_current_characteristics</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Simulations.ProtectionCoordination.time_current_characteristics</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Time-current characteristics referred to one network voltage level.&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Parents.branch_parent</span><span class="w"> </span><span class="kn">import</span> <span class="n">BranchParent</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Protection.fuse</span><span class="w"> </span><span class="kn">import</span> <span class="n">FuseDevice</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.ProtectionCoordination.overcurrent</span><span class="w"> </span><span class="kn">import</span> <span class="n">OvercurrentElement</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.ProtectionCoordination.fuse_protection</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_fuse_curves</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.ProtectionCoordination.negative_sequence</span><span class="w"> </span><span class="kn">import</span> <span class="n">NegativeSequenceElement</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Protection.recloser</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecloserDevice</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Protection.relay_device</span><span class="w"> </span><span class="kn">import</span> <span class="n">OvercurrentRelayDevice</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.ProtectionCoordination.protection_coordination</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FuseFaultResult</span><span class="p">,</span> <span class="n">RelayFaultResult</span><span class="p">,</span> <span class="n">device_overcurrent_elements</span><span class="p">,</span> <span class="n">device_negative_element</span><span class="p">,</span>
+    <span class="n">evaluate_device_fault</span><span class="p">,</span> <span class="n">evaluate_fuse_fault</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.ShortCircuitStudies.short_circuit_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShortCircuitDriver</span>
+
+
+<div class="viewcode-block" id="ProtectionCharacteristic">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.ProtectionCoordination.html#VeraGridEngine.Simulations.ProtectionCoordination.time_current_characteristics.ProtectionCharacteristic">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ProtectionCharacteristic</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A protection element with its current referred to a common voltage.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;label&#39;</span><span class="p">,</span> <span class="s1">&#39;element&#39;</span><span class="p">,</span> <span class="s1">&#39;current_scale&#39;</span><span class="p">,</span> <span class="s1">&#39;delay&#39;</span><span class="p">,</span> <span class="s1">&#39;pickup_element&#39;</span><span class="p">,</span> <span class="s1">&#39;primary&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">element</span><span class="p">:</span> <span class="n">OvercurrentElement</span> <span class="o">|</span> <span class="n">NegativeSequenceElement</span><span class="p">,</span>
+                 <span class="n">current_scale</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">delay</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">pickup_element</span><span class="p">:</span> <span class="n">OvercurrentElement</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">primary</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Record the element and its current and time conversions.</span>
+
+<span class="sd">        :param label: Identification for the graph legend.</span>
+<span class="sd">        :param element: Actual protection element used by the fault study.</span>
+<span class="sd">        :param current_scale: Device current divided by reference-side current.</span>
+<span class="sd">        :param delay: Breaker or fuse clearing time to add to the operating time.</span>
+<span class="sd">        :param pickup_element: Optional melting element that gates clearing.</span>
+<span class="sd">        :param primary: Whether the element belongs to the primary device.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">label</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">:</span> <span class="n">OvercurrentElement</span> <span class="o">|</span> <span class="n">NegativeSequenceElement</span> <span class="o">=</span> <span class="n">element</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">current_scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">current_scale</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">delay</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">delay</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pickup_element</span><span class="p">:</span> <span class="n">OvercurrentElement</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">pickup_element</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">primary</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">primary</span>
+
+<div class="viewcode-block" id="ProtectionCharacteristic.operating_time">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.ProtectionCoordination.html#VeraGridEngine.Simulations.ProtectionCoordination.time_current_characteristics.ProtectionCharacteristic.operating_time">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">operating_time</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reference_current</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Evaluate a current on the reference side using the study algorithm.</span>
+
+<span class="sd">        :param reference_current: Current in amperes at the reference voltage.</span>
+<span class="sd">        :return: Operating or clearing time in seconds, or None below pickup.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pickup_element</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">pickup_element</span><span class="o">.</span><span class="n">operating_time</span><span class="p">(</span><span class="n">reference_current</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_scale</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">operating_time</span><span class="p">(</span><span class="n">reference_current</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_scale</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">time</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">time</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">delay</span></div>
+
+
+<div class="viewcode-block" id="ProtectionCharacteristic.current_points">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.ProtectionCoordination.html#VeraGridEngine.Simulations.ProtectionCoordination.time_current_characteristics.ProtectionCharacteristic.current_points">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">current_points</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return reference-side currents at characteristic discontinuities and points.</span>
+
+<span class="sd">        :return: Positive currents in amperes.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">points</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">pickup</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_scale</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">OvercurrentElement</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">instantaneous_pickup</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">points</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">instantaneous_pickup</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_scale</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">OvercurrentElement</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">curve</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">curve</span><span class="o">.</span><span class="n">to_list</span><span class="p">():</span>
+                <span class="n">points</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">point</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">pickup</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_scale</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">pickup_element</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">points</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pickup_element</span><span class="o">.</span><span class="n">pickup</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_scale</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">pickup_element</span><span class="o">.</span><span class="n">curve</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">pickup_element</span><span class="o">.</span><span class="n">curve</span><span class="o">.</span><span class="n">to_list</span><span class="p">():</span>
+                    <span class="n">points</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">point</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">pickup_element</span><span class="o">.</span><span class="n">pickup</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_scale</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">points</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ProtectionFaultPoint">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.ProtectionCoordination.html#VeraGridEngine.Simulations.ProtectionCoordination.time_current_characteristics.ProtectionFaultPoint">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ProtectionFaultPoint</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;One device-stage operation on a solved fault, referred to the plot voltage.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;label&#39;</span><span class="p">,</span> <span class="s1">&#39;current&#39;</span><span class="p">,</span> <span class="s1">&#39;time&#39;</span><span class="p">,</span> <span class="s1">&#39;fault_index&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">current</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">time</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">fault_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Record an operating point.</span>
+
+<span class="sd">        :param label: Fault, device, and protection stage.</span>
+<span class="sd">        :param current: Referred current magnitude in amperes.</span>
+<span class="sd">        :param time: Trip or clearing time in seconds.</span>
+<span class="sd">        :param fault_index: Index of the corresponding short-circuit event.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">label</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">current</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fault_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">fault_index</span></div>
+
+
+
+<div class="viewcode-block" id="coordination_fault_points">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.ProtectionCoordination.html#VeraGridEngine.Simulations.ProtectionCoordination.time_current_characteristics.coordination_fault_points">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">coordination_fault_points</span><span class="p">(</span><span class="n">driver</span><span class="p">:</span> <span class="n">ShortCircuitDriver</span><span class="p">,</span> <span class="n">primary</span><span class="p">:</span> <span class="n">OvercurrentRelayDevice</span> <span class="o">|</span> <span class="n">FuseDevice</span><span class="p">,</span>
+                              <span class="n">backup</span><span class="p">:</span> <span class="n">OvercurrentRelayDevice</span> <span class="o">|</span> <span class="n">FuseDevice</span><span class="p">,</span>
+                              <span class="n">reference_voltage</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">ProtectionFaultPoint</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Evaluate each fault for both devices and refer the currents to the plot base.</span>
+
+<span class="sd">    Fuse phases are recorded separately; relay phase and ground elements are</span>
+<span class="sd">    recorded separately. Recloser points correspond to their first shot.</span>
+
+<span class="sd">    :param driver: Completed short-circuit study.</span>
+<span class="sd">    :param primary: Primary protection device.</span>
+<span class="sd">    :param backup: Backup protection device.</span>
+<span class="sd">    :param reference_voltage: Plot reference voltage in kV.</span>
+<span class="sd">    :return: Points for stages which operate at positive current and time.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">reference_voltage</span><span class="p">)</span> <span class="ow">or</span> <span class="n">reference_voltage</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;The plot requires a positive reference voltage&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">points</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ProtectionFaultPoint</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">device</span><span class="p">,</span> <span class="n">clearing</span> <span class="ow">in</span> <span class="p">((</span><span class="n">primary</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="p">(</span><span class="n">backup</span><span class="p">,</span> <span class="kc">False</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">BranchParent</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Both protection devices need a monitored branch&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">bus</span> <span class="o">=</span> <span class="n">device</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">bus_to</span> <span class="k">if</span> <span class="n">device</span><span class="o">.</span><span class="n">terminal_to</span> <span class="k">else</span> <span class="n">device</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">bus_from</span>
+                <span class="k">if</span> <span class="n">bus</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span> <span class="ow">or</span> <span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Both monitored terminals need a positive nominal voltage&#39;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">/</span> <span class="n">reference_voltage</span>
+                    <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;clearing&#39;</span> <span class="k">if</span> <span class="n">clearing</span> <span class="k">else</span> <span class="s1">&#39;trip&#39;</span>
+                    <span class="k">for</span> <span class="n">fault_index</span><span class="p">,</span> <span class="n">fault</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">driver</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">short_circuit_event</span><span class="p">):</span>
+                        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">device</span><span class="p">,</span> <span class="n">FuseDevice</span><span class="p">):</span>
+                            <span class="n">fuse_result</span><span class="p">:</span> <span class="n">FuseFaultResult</span> <span class="o">=</span> <span class="n">evaluate_fuse_fault</span><span class="p">(</span><span class="n">driver</span><span class="p">,</span> <span class="n">device</span><span class="p">,</span> <span class="n">fault_index</span><span class="p">)</span>
+                            <span class="n">times</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">fuse_result</span><span class="o">.</span><span class="n">clearing_times</span> <span class="k">if</span> <span class="n">clearing</span>
+                                                               <span class="k">else</span> <span class="n">fuse_result</span><span class="o">.</span><span class="n">melting_times</span><span class="p">)</span>
+                            <span class="k">for</span> <span class="n">phase</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">((</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="s1">&#39;B&#39;</span><span class="p">,</span> <span class="s1">&#39;C&#39;</span><span class="p">)):</span>
+                                <span class="n">current</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">fuse_result</span><span class="o">.</span><span class="n">phase_currents_a</span><span class="p">[</span><span class="n">phase</span><span class="p">]</span> <span class="o">*</span> <span class="n">ratio</span>
+                                <span class="n">time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">times</span><span class="p">[</span><span class="n">phase</span><span class="p">]</span>
+                                <span class="k">if</span> <span class="n">time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">time</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">current</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                                    <span class="n">points</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ProtectionFaultPoint</span><span class="p">(</span>
+                                        <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">fault</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1"> | </span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1"> phase </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">current</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span>
+                                        <span class="n">fault_index</span><span class="p">))</span>
+                                <span class="k">else</span><span class="p">:</span>
+                                    <span class="k">pass</span>
+                                <span class="k">if</span> <span class="n">device</span><span class="o">.</span><span class="n">clearing_curve</span><span class="o">.</span><span class="n">to_list</span><span class="p">():</span>
+                                    <span class="n">other_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span><span class="n">fuse_result</span><span class="o">.</span><span class="n">melting_times</span><span class="p">[</span><span class="n">phase</span><span class="p">]</span> <span class="k">if</span> <span class="n">clearing</span>
+                                                                <span class="k">else</span> <span class="n">fuse_result</span><span class="o">.</span><span class="n">clearing_times</span><span class="p">[</span><span class="n">phase</span><span class="p">])</span>
+                                    <span class="n">other_role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;minimum melting&#39;</span> <span class="k">if</span> <span class="n">clearing</span> <span class="k">else</span> <span class="s1">&#39;total clearing&#39;</span>
+                                    <span class="k">if</span> <span class="n">other_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">other_time</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">current</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                                        <span class="n">points</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ProtectionFaultPoint</span><span class="p">(</span>
+                                            <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">fault</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1"> | </span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1"> phase </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">other_role</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+                                            <span class="n">current</span><span class="p">,</span> <span class="n">other_time</span><span class="p">,</span> <span class="n">fault_index</span><span class="p">))</span>
+                                    <span class="k">else</span><span class="p">:</span>
+                                        <span class="k">pass</span>
+                                <span class="k">else</span><span class="p">:</span>
+                                    <span class="k">pass</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">relay_result</span><span class="p">:</span> <span class="n">RelayFaultResult</span> <span class="o">=</span> <span class="n">evaluate_device_fault</span><span class="p">(</span><span class="n">driver</span><span class="p">,</span> <span class="n">device</span><span class="p">,</span> <span class="n">fault_index</span><span class="p">)</span>
+                            <span class="n">extra</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">device</span><span class="o">.</span><span class="n">breaker_time</span> <span class="k">if</span> <span class="n">clearing</span> <span class="k">else</span> <span class="mf">0.0</span>
+                            <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">current</span><span class="p">,</span> <span class="n">time</span> <span class="ow">in</span> <span class="p">((</span><span class="s1">&#39;phase&#39;</span><span class="p">,</span> <span class="n">relay_result</span><span class="o">.</span><span class="n">phase_current_a</span><span class="p">,</span> <span class="n">relay_result</span><span class="o">.</span><span class="n">phase_time</span><span class="p">),</span>
+                                                         <span class="p">(</span><span class="s1">&#39;ground&#39;</span><span class="p">,</span> <span class="n">relay_result</span><span class="o">.</span><span class="n">ground_current_a</span><span class="p">,</span> <span class="n">relay_result</span><span class="o">.</span><span class="n">ground_time</span><span class="p">),</span>
+                                                         <span class="p">(</span><span class="s1">&#39;negative sequence&#39;</span><span class="p">,</span> <span class="n">relay_result</span><span class="o">.</span><span class="n">negative_current_a</span><span class="p">,</span>
+                                                          <span class="n">relay_result</span><span class="o">.</span><span class="n">negative_time</span><span class="p">)):</span>
+                                <span class="k">if</span> <span class="n">time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">time</span> <span class="o">+</span> <span class="n">extra</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">current</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                                    <span class="n">points</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ProtectionFaultPoint</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">fault</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1"> | </span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+                                                                       <span class="n">current</span> <span class="o">*</span> <span class="n">ratio</span><span class="p">,</span> <span class="n">time</span> <span class="o">+</span> <span class="n">extra</span><span class="p">,</span> <span class="n">fault_index</span><span class="p">))</span>
+                                <span class="k">else</span><span class="p">:</span>
+                                    <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">points</span></div>
+
+
+
+<div class="viewcode-block" id="coordination_characteristics">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.ProtectionCoordination.html#VeraGridEngine.Simulations.ProtectionCoordination.time_current_characteristics.coordination_characteristics">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">coordination_characteristics</span><span class="p">(</span><span class="n">primary</span><span class="p">:</span> <span class="n">OvercurrentRelayDevice</span> <span class="o">|</span> <span class="n">FuseDevice</span><span class="p">,</span>
+                                 <span class="n">backup</span><span class="p">:</span> <span class="n">OvercurrentRelayDevice</span> <span class="o">|</span> <span class="n">FuseDevice</span>
+                                 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">ProtectionCharacteristic</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build trip and clearing curves on the primary device&#39;s voltage base.</span>
+
+<span class="sd">    Current is referred by nominal voltage, preserving equal three-phase MVA.</span>
+<span class="sd">    Phase and ground stages use their respective measured current magnitudes;</span>
+<span class="sd">    the graph does not assume a relationship between them during a fault.</span>
+
+<span class="sd">    :param primary: Primary device; its clearing time is shown.</span>
+<span class="sd">    :param backup: Backup device; its trip time is shown.</span>
+<span class="sd">    :return: Reference voltage in kV and graph characteristics.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">primary</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">BranchParent</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">backup</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">BranchParent</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Both protection devices need a monitored branch&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">primary_bus</span> <span class="o">=</span> <span class="n">primary</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">bus_to</span> <span class="k">if</span> <span class="n">primary</span><span class="o">.</span><span class="n">terminal_to</span> <span class="k">else</span> <span class="n">primary</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">bus_from</span>
+        <span class="n">backup_bus</span> <span class="o">=</span> <span class="n">backup</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">bus_to</span> <span class="k">if</span> <span class="n">backup</span><span class="o">.</span><span class="n">terminal_to</span> <span class="k">else</span> <span class="n">backup</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">bus_from</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">primary_bus</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">backup_bus</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">primary_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">backup_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span> <span class="ow">or</span> <span class="n">primary_bus</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">backup_bus</span><span class="o">.</span><span class="n">Vnom</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Both monitored terminals need a positive nominal voltage&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">reference</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">primary_bus</span><span class="o">.</span><span class="n">Vnom</span>
+            <span class="n">characteristics</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ProtectionCharacteristic</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">device</span><span class="p">,</span> <span class="n">voltage</span><span class="p">,</span> <span class="n">clearing</span> <span class="ow">in</span> <span class="p">((</span><span class="n">primary</span><span class="p">,</span> <span class="n">primary_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+                                               <span class="p">(</span><span class="n">backup</span><span class="p">,</span> <span class="n">backup_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">,</span> <span class="kc">False</span><span class="p">)):</span>
+                <span class="n">current_scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">reference</span> <span class="o">/</span> <span class="n">voltage</span>
+                <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;primary clearing&#39;</span> <span class="k">if</span> <span class="n">clearing</span> <span class="k">else</span> <span class="s1">&#39;backup trip&#39;</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">device</span><span class="p">,</span> <span class="n">FuseDevice</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">curve</span><span class="o">.</span><span class="n">to_list</span><span class="p">())</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Fuse time-current curve has no points: &#39;</span> <span class="o">+</span> <span class="n">device</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">validate_fuse_curves</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">curve</span><span class="p">,</span> <span class="n">device</span><span class="o">.</span><span class="n">clearing_curve</span><span class="p">)</span>
+                        <span class="n">fuse_curve</span> <span class="o">=</span> <span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">clearing_curve</span> <span class="k">if</span> <span class="n">clearing</span> <span class="ow">and</span> <span class="n">device</span><span class="o">.</span><span class="n">clearing_curve</span><span class="o">.</span><span class="n">to_list</span><span class="p">()</span>
+                                      <span class="k">else</span> <span class="n">device</span><span class="o">.</span><span class="n">curve</span><span class="p">)</span>
+                        <span class="n">fuse_element</span><span class="p">:</span> <span class="n">OvercurrentElement</span> <span class="o">=</span> <span class="n">OvercurrentElement</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">rated_current</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="n">fuse_curve</span><span class="p">)</span>
+                        <span class="n">pickup_element</span><span class="p">:</span> <span class="n">OvercurrentElement</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span><span class="n">OvercurrentElement</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">rated_current</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="n">device</span><span class="o">.</span><span class="n">curve</span><span class="p">)</span>
+                                                                    <span class="k">if</span> <span class="n">clearing</span> <span class="ow">and</span> <span class="n">device</span><span class="o">.</span><span class="n">clearing_curve</span><span class="o">.</span><span class="n">to_list</span><span class="p">()</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+                        <span class="n">characteristics</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ProtectionCharacteristic</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">fuse_element</span><span class="p">,</span> <span class="n">current_scale</span><span class="p">,</span> <span class="n">device</span><span class="o">.</span><span class="n">delay</span> <span class="k">if</span> <span class="n">clearing</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span>
+                            <span class="n">pickup_element</span><span class="p">,</span> <span class="n">primary</span><span class="o">=</span><span class="n">clearing</span><span class="p">))</span>
+                        <span class="k">if</span> <span class="n">device</span><span class="o">.</span><span class="n">clearing_curve</span><span class="o">.</span><span class="n">to_list</span><span class="p">():</span>
+                            <span class="n">other_curve</span> <span class="o">=</span> <span class="n">device</span><span class="o">.</span><span class="n">curve</span> <span class="k">if</span> <span class="n">clearing</span> <span class="k">else</span> <span class="n">device</span><span class="o">.</span><span class="n">clearing_curve</span>
+                            <span class="n">other_element</span><span class="p">:</span> <span class="n">OvercurrentElement</span> <span class="o">=</span> <span class="n">OvercurrentElement</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">rated_current</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="n">other_curve</span><span class="p">)</span>
+                            <span class="n">other_pickup</span><span class="p">:</span> <span class="n">OvercurrentElement</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span><span class="kc">None</span> <span class="k">if</span> <span class="n">clearing</span> <span class="k">else</span>
+                                <span class="n">OvercurrentElement</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">rated_current</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="n">device</span><span class="o">.</span><span class="n">curve</span><span class="p">))</span>
+                            <span class="n">other_role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;minimum melting&#39;</span> <span class="k">if</span> <span class="n">clearing</span> <span class="k">else</span> <span class="s1">&#39;total clearing&#39;</span>
+                            <span class="n">characteristics</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ProtectionCharacteristic</span><span class="p">(</span>
+                                <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">other_role</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">other_element</span><span class="p">,</span> <span class="n">current_scale</span><span class="p">,</span>
+                                <span class="mf">0.0</span> <span class="k">if</span> <span class="n">clearing</span> <span class="k">else</span> <span class="n">device</span><span class="o">.</span><span class="n">delay</span><span class="p">,</span> <span class="n">other_pickup</span><span class="p">,</span> <span class="n">primary</span><span class="o">=</span><span class="n">clearing</span><span class="p">))</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">shots</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)]</span>
+                    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">device</span><span class="p">,</span> <span class="n">RecloserDevice</span><span class="p">)</span> <span class="ow">and</span> <span class="n">device</span><span class="o">.</span><span class="n">fast_shots</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                        <span class="n">shots</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39; delayed&#39;</span><span class="p">)]</span>
+                    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">device</span><span class="p">,</span> <span class="n">RecloserDevice</span><span class="p">):</span>
+                        <span class="n">shots</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39; fast&#39;</span><span class="p">)]</span>
+                        <span class="k">if</span> <span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">fast_shots</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">device</span><span class="o">.</span><span class="n">fast_shots</span> <span class="o">&lt;=</span> <span class="n">device</span><span class="o">.</span><span class="n">reclose_count</span> <span class="o">+</span> <span class="mi">1</span>
+                                <span class="ow">and</span> <span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">phase_instantaneous</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">device</span><span class="o">.</span><span class="n">ground_instantaneous</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">)):</span>
+                            <span class="n">shots</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="s1">&#39; fast, later shots&#39;</span><span class="p">))</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                        <span class="k">if</span> <span class="n">device</span><span class="o">.</span><span class="n">fast_shots</span> <span class="o">&lt;=</span> <span class="n">device</span><span class="o">.</span><span class="n">reclose_count</span><span class="p">:</span>
+                            <span class="n">shots</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">device</span><span class="o">.</span><span class="n">fast_shots</span><span class="p">,</span> <span class="s1">&#39; delayed&#39;</span><span class="p">))</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="k">for</span> <span class="n">shot</span><span class="p">,</span> <span class="n">suffix</span> <span class="ow">in</span> <span class="n">shots</span><span class="p">:</span>
+                        <span class="n">phase</span><span class="p">,</span> <span class="n">ground</span> <span class="o">=</span> <span class="n">device_overcurrent_elements</span><span class="p">(</span><span class="n">device</span><span class="p">,</span> <span class="n">shot</span><span class="p">)</span>
+                        <span class="k">for</span> <span class="n">stage</span><span class="p">,</span> <span class="n">element</span> <span class="ow">in</span> <span class="p">((</span><span class="s1">&#39;phase&#39;</span><span class="p">,</span> <span class="n">phase</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;ground&#39;</span><span class="p">,</span> <span class="n">ground</span><span class="p">)):</span>
+                            <span class="k">if</span> <span class="n">element</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                                <span class="n">characteristics</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ProtectionCharacteristic</span><span class="p">(</span>
+                                    <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">stage</span><span class="si">}{</span><span class="n">suffix</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">element</span><span class="p">,</span> <span class="n">current_scale</span><span class="p">,</span>
+                                    <span class="n">device</span><span class="o">.</span><span class="n">breaker_time</span> <span class="k">if</span> <span class="n">clearing</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">primary</span><span class="o">=</span><span class="n">clearing</span><span class="p">))</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="k">pass</span>
+                    <span class="n">negative</span><span class="p">:</span> <span class="n">NegativeSequenceElement</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">device_negative_element</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">negative</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">characteristics</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ProtectionCharacteristic</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1"> negative sequence </span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">negative</span><span class="p">,</span> <span class="n">current_scale</span><span class="p">,</span>
+                            <span class="n">device</span><span class="o">.</span><span class="n">breaker_time</span> <span class="k">if</span> <span class="n">clearing</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">primary</span><span class="o">=</span><span class="n">clearing</span><span class="p">))</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">characteristics</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Neither protection device has an enabled current characteristic; use Plot voltage for voltage elements&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">reference</span><span class="p">,</span> <span class="n">characteristics</span></div>
+
+
+
+<div class="viewcode-block" id="characteristic_currents">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.ProtectionCoordination.html#VeraGridEngine.Simulations.ProtectionCoordination.time_current_characteristics.characteristic_currents">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">characteristic_currents</span><span class="p">(</span><span class="n">characteristics</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ProtectionCharacteristic</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generate logarithmic currents including both sides of every pickup step.</span>
+
+<span class="sd">    :param characteristics: Curves to include in the graph.</span>
+<span class="sd">    :return: Ascending positive reference-side currents in amperes.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">points</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">characteristic</span> <span class="ow">in</span> <span class="n">characteristics</span><span class="p">:</span>
+        <span class="n">points</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">characteristic</span><span class="o">.</span><span class="n">current_points</span><span class="p">())</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;No characteristic currents are available&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">minimum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">points</span><span class="p">)</span> <span class="o">/</span> <span class="mf">10.0</span>
+        <span class="n">maximum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">points</span><span class="p">)</span> <span class="o">*</span> <span class="mf">100.0</span>
+        <span class="n">samples</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">geomspace</span><span class="p">(</span><span class="n">minimum</span><span class="p">,</span> <span class="n">maximum</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+        <span class="n">boundaries</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="c1"># A point immediately before each pickup preserves the instantaneous step.</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">samples</span><span class="p">,</span> <span class="n">boundaries</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nextafter</span><span class="p">(</span><span class="n">boundaries</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))))</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -16,6 +16,31 @@ from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 from VeraGridEngine.enumerations import DeviceType
 
 
+def _find_plant_var(plant_lookup: Dict[str, Var], var_name: str) -> Var | None:
+    """
+    Return one plant variable by exact name or by soft-bridge suffix.
+
+    :param plant_lookup: Mapping of plant variable names to Var objects.
+    :param var_name: Unsuffixed production plant variable name.
+    :return: Matching variable or ``None``.
+    """
+    variable: Var | None = plant_lookup.get(var_name, None)
+    if variable is not None:
+        return variable
+    else:
+        pass
+
+    candidate_name: str
+    candidate_var: Var
+    for candidate_name, candidate_var in plant_lookup.items():
+        if candidate_name.startswith(f"{var_name}_"):
+            return candidate_var
+        else:
+            pass
+
+    return None
+
+
 def _build_bridge_filter_current_control_block(vf: VarFactory, name: str) -> Block:
     """
     Build one dq0 current controller matched to the switched bridge + filter plant.
@@ -384,46 +409,21 @@ def get_bridge_filter_control_2level_3ph_soft_emt_template(vf: VarFactory, name:
     pll_input_filter_lookup: Dict[str, Var] = build_name_to_var_lookup(pll_input_filter_block)
     pll_lookup: Dict[str, Var] = build_name_to_var_lookup(pll_block)
     current_ctrl_lookup: Dict[str, Var] = build_name_to_var_lookup(current_ctrl_block)
-
-    def plant_var(var_name: str) -> Var | None:
-        """
-        Return one plant variable by exact name or by soft-bridge suffix.
-
-        :param var_name: Unsuffixed production plant variable name.
-        :return: Matching variable or ``None``.
-        """
-        variable: Var | None = plant_lookup.get(var_name, None)
-        candidate_name: str
-        candidate_var: Var
-
-        if variable is not None:
-            return variable
-        else:
-            pass
-
-        for candidate_name, candidate_var in plant_lookup.items():
-            if candidate_name.startswith(f"{var_name}_"):
-                return candidate_var
-            else:
-                pass
-
-        return None
-
-    plant_i_A: Var | None = plant_var("i_A")
-    plant_i_B: Var | None = plant_var("i_B")
-    plant_i_C: Var | None = plant_var("i_C")
-    plant_i_d: Var | None = plant_var("i_d")
-    plant_i_q: Var | None = plant_var("i_q")
-    plant_i_0: Var | None = plant_var("i_0")
-    plant_v_d: Var | None = plant_var("v_d")
-    plant_v_q: Var | None = plant_var("v_q")
-    plant_v_0: Var | None = plant_var("v_0")
-    plant_gate_a: Var | None = plant_var("gate_a")
-    plant_gate_b: Var | None = plant_var("gate_b")
-    plant_gate_c: Var | None = plant_var("gate_c")
-    plant_v_conv_a: Var | None = plant_var("v_conv_a")
-    plant_v_conv_b: Var | None = plant_var("v_conv_b")
-    plant_v_conv_c: Var | None = plant_var("v_conv_c")
+    plant_i_A: Var | None = _find_plant_var(plant_lookup, "i_A")
+    plant_i_B: Var | None = _find_plant_var(plant_lookup, "i_B")
+    plant_i_C: Var | None = _find_plant_var(plant_lookup, "i_C")
+    plant_i_d: Var | None = _find_plant_var(plant_lookup, "i_d")
+    plant_i_q: Var | None = _find_plant_var(plant_lookup, "i_q")
+    plant_i_0: Var | None = _find_plant_var(plant_lookup, "i_0")
+    plant_v_d: Var | None = _find_plant_var(plant_lookup, "v_d")
+    plant_v_q: Var | None = _find_plant_var(plant_lookup, "v_q")
+    plant_v_0: Var | None = _find_plant_var(plant_lookup, "v_0")
+    plant_gate_a: Var | None = _find_plant_var(plant_lookup, "gate_a")
+    plant_gate_b: Var | None = _find_plant_var(plant_lookup, "gate_b")
+    plant_gate_c: Var | None = _find_plant_var(plant_lookup, "gate_c")
+    plant_v_conv_a: Var | None = _find_plant_var(plant_lookup, "v_conv_a")
+    plant_v_conv_b: Var | None = _find_plant_var(plant_lookup, "v_conv_b")
+    plant_v_conv_c: Var | None = _find_plant_var(plant_lookup, "v_conv_c")
     meas_v_d_f: Var | None = measurement_filter_lookup.get(f"v_d_meas_f", None)
     meas_v_q_f: Var | None = measurement_filter_lookup.get(f"v_q_meas_f", None)
     meas_v_0_f: Var | None = measurement_filter_lookup.get(f"v_0_meas_f", None)

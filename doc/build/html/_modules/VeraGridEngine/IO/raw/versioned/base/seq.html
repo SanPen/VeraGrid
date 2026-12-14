@@ -1,0 +1,571 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.raw.versioned.base.seq &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.raw.versioned.base.seq</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.raw.versioned.base.seq</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Sequence data framing.</span>
+
+<span class="sd">Version 35 defaults to the documented 35.2 layout; Sequence35Layout selects</span>
+<span class="sd">35.0/35.1 explicitly because REV=35 alone cannot identify the NCS layout.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.psse_auxiliary</span><span class="w"> </span><span class="kn">import</span> <span class="n">PsseToken</span><span class="p">,</span> <span class="n">PsseVersion</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.psse_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataMarker</span><span class="p">,</span> <span class="n">DataReader</span><span class="p">,</span> <span class="n">DataRow</span><span class="p">,</span> <span class="n">RawDataFile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.auxiliary</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordStatus</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.seq_records</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">SequenceEntry</span><span class="p">,</span> <span class="n">SequenceGenerator</span><span class="p">,</span> <span class="n">SequenceLoad</span><span class="p">,</span> <span class="n">SequenceBranch</span><span class="p">,</span> <span class="n">SequenceMutual</span><span class="p">,</span>
+    <span class="n">SequenceTransformer</span><span class="p">,</span> <span class="n">SequenceFixedShunt</span><span class="p">,</span> <span class="n">SequenceInduction</span><span class="p">,</span> <span class="n">SequenceNcsGenerator</span><span class="p">,</span>
+    <span class="n">FaultCharacteristicKind</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="SequenceSection">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.seq.SequenceSection">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SequenceSection</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Ordered section identities, independent of their version-specific indices.&quot;&quot;&quot;</span>
+    <span class="n">SYSTEM</span> <span class="o">=</span> <span class="s1">&#39;system&#39;</span>
+    <span class="n">GENERATOR</span> <span class="o">=</span> <span class="s1">&#39;generator&#39;</span>
+    <span class="n">LOAD</span> <span class="o">=</span> <span class="s1">&#39;load&#39;</span>
+    <span class="n">BRANCH</span> <span class="o">=</span> <span class="s1">&#39;branch&#39;</span>
+    <span class="n">MUTUAL</span> <span class="o">=</span> <span class="s1">&#39;mutual&#39;</span>
+    <span class="n">TRANSFORMER</span> <span class="o">=</span> <span class="s1">&#39;transformer&#39;</span>
+    <span class="n">SWITCHED_SHUNT</span> <span class="o">=</span> <span class="s1">&#39;switched_shunt&#39;</span>
+    <span class="n">FIXED_SHUNT</span> <span class="o">=</span> <span class="s1">&#39;fixed_shunt&#39;</span>
+    <span class="n">INDUCTION</span> <span class="o">=</span> <span class="s1">&#39;induction&#39;</span>
+    <span class="n">LEGACY_NCS</span> <span class="o">=</span> <span class="s1">&#39;legacy_ncs&#39;</span>
+    <span class="n">NCS_CHARACTERISTICS</span> <span class="o">=</span> <span class="s1">&#39;ncs_characteristics&#39;</span>
+    <span class="n">NCS_GENERATOR</span> <span class="o">=</span> <span class="s1">&#39;ncs_generator&#39;</span></div>
+
+
+
+<div class="viewcode-block" id="Sequence35Layout">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.seq.Sequence35Layout">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Sequence35Layout</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;35.0/35.1 embedded curves versus the 35.2 named-table revision.&quot;&quot;&quot;</span>
+    <span class="n">V35_0</span> <span class="o">=</span> <span class="s1">&#39;35.0/35.1&#39;</span>
+    <span class="n">V35_2</span> <span class="o">=</span> <span class="s1">&#39;35.2&#39;</span></div>
+
+
+
+<div class="viewcode-block" id="SequenceSwitchedShunt">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.seq.SequenceSwitchedShunt">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SequenceSwitchedShunt</span><span class="p">(</span><span class="n">SequenceEntry</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Zero-sequence block susceptances; block counts belong to the RAW case.&quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;bus&#39;</span><span class="p">,</span> <span class="s1">&#39;shunt_id&#39;</span><span class="p">,</span> <span class="s1">&#39;susceptances&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reader</span><span class="p">:</span> <span class="n">DataReader</span><span class="p">,</span> <span class="n">has_id</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read eight optional block susceptances.</span>
+
+<span class="sd">        :param reader: Checked cursor.</span>
+<span class="sd">        :param has_id: Whether the version includes a shunt identifier.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">row</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bus</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">positive_integer</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">shunt_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="s1">&#39;1&#39;</span><span class="p">,</span> <span class="n">maximum</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="n">has_id</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">susceptances</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">real</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">reader</span><span class="o">.</span><span class="n">finish</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">INVALID</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="SequenceSystemOption">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.seq.SequenceSystemOption">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SequenceSystemOption</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Documented system-wide short-circuit option names.&quot;&quot;&quot;</span>
+    <span class="n">AMPOUT</span> <span class="o">=</span> <span class="s1">&#39;AMPOUT&#39;</span>
+    <span class="n">POLROU</span> <span class="o">=</span> <span class="s1">&#39;POLROU&#39;</span>
+    <span class="n">AMPOUTZ</span> <span class="o">=</span> <span class="s1">&#39;AMPOUTZ&#39;</span>
+    <span class="n">POLROUZ</span> <span class="o">=</span> <span class="s1">&#39;POLROUZ&#39;</span>
+    <span class="n">ITERATIONS</span> <span class="o">=</span> <span class="s1">&#39;ITERATIONS&#39;</span>
+    <span class="n">TOLERANCE</span> <span class="o">=</span> <span class="s1">&#39;TOLERANCE&#39;</span>
+    <span class="n">MOVALPHA</span> <span class="o">=</span> <span class="s1">&#39;MOVALPHA&#39;</span>
+    <span class="n">SCNRML</span> <span class="o">=</span> <span class="s1">&#39;SCNRML&#39;</span></div>
+
+
+
+<div class="viewcode-block" id="SequenceSystemKind">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.seq.SequenceSystemKind">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SequenceSystemKind</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;System option record names.&quot;&quot;&quot;</span>
+    <span class="n">REPORT</span> <span class="o">=</span> <span class="s1">&#39;RPTFORMAT&#39;</span>
+    <span class="n">MOV</span> <span class="o">=</span> <span class="s1">&#39;MOV&#39;</span>
+    <span class="n">MODEL</span> <span class="o">=</span> <span class="s1">&#39;SCMODEL&#39;</span></div>
+
+
+
+<div class="viewcode-block" id="SequenceOption">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.seq.SequenceOption">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SequenceOption</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;One named option, retaining numeric values rather than applying defaults.&quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="s1">&#39;value&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="n">SequenceSystemOption</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store a checked option.</span>
+
+<span class="sd">        :param name: Documented option identity.</span>
+<span class="sd">        :param value: Parsed setting.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">SequenceSystemOption</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">value</span></div>
+
+
+
+<div class="viewcode-block" id="SequenceSystem">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.seq.SequenceSystem">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SequenceSystem</span><span class="p">(</span><span class="n">SequenceEntry</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Named options in any order, including whitespace around equals signs.&quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;kind&#39;</span><span class="p">,</span> <span class="s1">&#39;options&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reader</span><span class="p">:</span> <span class="n">DataReader</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Validate named option membership and numeric domains.</span>
+
+<span class="sd">        :param reader: Checked source cursor.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">row</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="p">:</span> <span class="n">SequenceSystemKind</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">SequenceOption</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">=</span> <span class="n">SequenceSystemKind</span><span class="p">(</span><span class="n">name</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s1">&#39;&#39;</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="n">reader</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Unknown sequence system record&#39;</span><span class="p">)</span>
+        <span class="c1"># Token joining handles both NAME=VALUE and NAME = VALUE without losing source.</span>
+        <span class="n">tail</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">text</span> <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">reader</span><span class="o">.</span><span class="n">row</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="n">reader</span><span class="o">.</span><span class="n">position</span><span class="p">:])</span>
+        <span class="n">matches</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">re</span><span class="o">.</span><span class="n">Match</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;([A-Za-z]+)=([^=]*?)(?=[A-Za-z]+=|$)&#39;</span><span class="p">,</span> <span class="n">tail</span><span class="p">))</span>
+        <span class="n">options</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">SequenceOption</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">seen</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">SequenceSystemOption</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">if</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">matches</span><span class="p">)</span> <span class="o">!=</span> <span class="n">tail</span><span class="p">:</span>
+            <span class="n">reader</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Expected named sequence options&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">matches</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">option</span><span class="p">:</span> <span class="n">SequenceSystemOption</span> <span class="o">=</span> <span class="n">SequenceSystemOption</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
+                <span class="n">allowed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">SequenceSystemKind</span><span class="o">.</span><span class="n">REPORT</span> <span class="ow">and</span> <span class="n">option</span> <span class="ow">in</span> <span class="p">(</span><span class="n">SequenceSystemOption</span><span class="o">.</span><span class="n">AMPOUT</span><span class="p">,</span> <span class="n">SequenceSystemOption</span><span class="o">.</span><span class="n">POLROU</span><span class="p">,</span> <span class="n">SequenceSystemOption</span><span class="o">.</span><span class="n">AMPOUTZ</span><span class="p">,</span> <span class="n">SequenceSystemOption</span><span class="o">.</span><span class="n">POLROUZ</span><span class="p">)</span>
+                    <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">SequenceSystemKind</span><span class="o">.</span><span class="n">MOV</span> <span class="ow">and</span> <span class="n">option</span> <span class="ow">in</span> <span class="p">(</span><span class="n">SequenceSystemOption</span><span class="o">.</span><span class="n">ITERATIONS</span><span class="p">,</span> <span class="n">SequenceSystemOption</span><span class="o">.</span><span class="n">TOLERANCE</span><span class="p">,</span> <span class="n">SequenceSystemOption</span><span class="o">.</span><span class="n">MOVALPHA</span><span class="p">)</span>
+                    <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">SequenceSystemKind</span><span class="o">.</span><span class="n">MODEL</span> <span class="ow">and</span> <span class="n">option</span> <span class="o">==</span> <span class="n">SequenceSystemOption</span><span class="o">.</span><span class="n">SCNRML</span><span class="p">)</span>
+                <span class="n">value_row</span><span class="p">:</span> <span class="n">DataRow</span> <span class="o">=</span> <span class="n">DataRow</span><span class="p">((</span><span class="n">PsseToken</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)),),</span> <span class="n">reader</span><span class="o">.</span><span class="n">row</span><span class="o">.</span><span class="n">line_number</span><span class="p">,</span> <span class="n">reader</span><span class="o">.</span><span class="n">row</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+                <span class="n">value_reader</span><span class="p">:</span> <span class="n">DataReader</span> <span class="o">=</span> <span class="n">DataReader</span><span class="p">(</span><span class="n">value_row</span><span class="p">,</span> <span class="n">reader</span><span class="o">.</span><span class="n">logger</span><span class="p">,</span> <span class="n">reader</span><span class="o">.</span><span class="n">source</span><span class="p">)</span>
+                <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">value_reader</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">value_reader</span><span class="o">.</span><span class="n">valid</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">allowed</span> <span class="ow">or</span> <span class="n">option</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+                    <span class="n">reader</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Invalid, misplaced or repeated sequence option&#39;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">option</span> <span class="ow">in</span> <span class="p">(</span><span class="n">SequenceSystemOption</span><span class="o">.</span><span class="n">AMPOUT</span><span class="p">,</span> <span class="n">SequenceSystemOption</span><span class="o">.</span><span class="n">POLROU</span><span class="p">,</span> <span class="n">SequenceSystemOption</span><span class="o">.</span><span class="n">AMPOUTZ</span><span class="p">,</span> <span class="n">SequenceSystemOption</span><span class="o">.</span><span class="n">POLROUZ</span><span class="p">,</span> <span class="n">SequenceSystemOption</span><span class="o">.</span><span class="n">SCNRML</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+                        <span class="n">reader</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Sequence flag must be 0 or 1&#39;</span><span class="p">)</span>
+                    <span class="k">elif</span> <span class="n">option</span> <span class="o">==</span> <span class="n">SequenceSystemOption</span><span class="o">.</span><span class="n">ITERATIONS</span> <span class="ow">and</span> <span class="p">(</span><span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">!=</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)):</span>
+                        <span class="n">reader</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;MOV iteration count must be a positive integer&#39;</span><span class="p">)</span>
+                    <span class="k">elif</span> <span class="n">option</span> <span class="ow">in</span> <span class="p">(</span><span class="n">SequenceSystemOption</span><span class="o">.</span><span class="n">TOLERANCE</span><span class="p">,</span> <span class="n">SequenceSystemOption</span><span class="o">.</span><span class="n">MOVALPHA</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                        <span class="n">reader</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;MOV setting must be positive&#39;</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">option</span><span class="p">)</span>
+                <span class="n">options</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SequenceOption</span><span class="p">(</span><span class="n">option</span><span class="p">,</span> <span class="n">value</span><span class="p">))</span>
+            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+                <span class="n">reader</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Unknown sequence system option&#39;</span><span class="p">)</span>
+        <span class="n">reader</span><span class="o">.</span><span class="n">position</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">row</span><span class="o">.</span><span class="n">tokens</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">options</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">reader</span><span class="o">.</span><span class="n">finish</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">INVALID</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="SequenceFaultPoint">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.seq.SequenceFaultPoint">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SequenceFaultPoint</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Time/voltage abscissa and positive-sequence active/reactive current.&quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;active&#39;</span><span class="p">,</span> <span class="s1">&#39;reactive&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">active</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">reactive</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store explicit point values.</span>
+
+<span class="sd">        :param x: Time in seconds or voltage in pu.</span>
+<span class="sd">        :param active: Active current in pu.</span>
+<span class="sd">        :param reactive: Reactive current in pu.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">x</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">active</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">active</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reactive</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reactive</span></div>
+
+
+
+<div class="viewcode-block" id="SequenceCharacteristic">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.seq.SequenceCharacteristic">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SequenceCharacteristic</span><span class="p">(</span><span class="n">SequenceEntry</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A continued converter characteristic with all contributing source lines.&quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;bus&#39;</span><span class="p">,</span> <span class="s1">&#39;machine_id&#39;</span><span class="p">,</span> <span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="s1">&#39;kind&#39;</span><span class="p">,</span> <span class="s1">&#39;points&#39;</span><span class="p">,</span> <span class="s1">&#39;rows&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">row</span><span class="p">:</span> <span class="n">DataRow</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize a characteristic before consuming its continuation lines.</span>
+
+<span class="sd">        :param row: First physical row.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bus</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">machine_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="p">:</span> <span class="n">FaultCharacteristicKind</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">points</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">SequenceFaultPoint</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">DataRow</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="SequenceRecord">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.seq.SequenceRecord">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SequenceRecord</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A section-tagged typed record for ordered iteration without dictionaries.&quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;section&#39;</span><span class="p">,</span> <span class="s1">&#39;data&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">section</span><span class="p">:</span> <span class="n">SequenceSection</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">SequenceEntry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Associate a typed record with its section.</span>
+
+<span class="sd">        :param section: Section identity.</span>
+<span class="sd">        :param data: Parsed entry.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">section</span><span class="p">:</span> <span class="n">SequenceSection</span> <span class="o">=</span> <span class="n">section</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">:</span> <span class="n">SequenceEntry</span> <span class="o">=</span> <span class="n">data</span></div>
+
+
+
+<div class="viewcode-block" id="RawSeq">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.seq.RawSeq">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RawSeq</span><span class="p">(</span><span class="n">RawDataFile</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Shared framing; version classes specify section order and field extensions.&quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;sections&#39;</span><span class="p">,</span> <span class="s1">&#39;records&#39;</span><span class="p">,</span> <span class="s1">&#39;reference_angle&#39;</span><span class="p">,</span> <span class="s1">&#39;expanded_induction&#39;</span><span class="p">,</span> <span class="s1">&#39;shunt_ids&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;&lt;seq&gt;&#39;</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">PsseVersion</span> <span class="o">=</span> <span class="n">PsseVersion</span><span class="o">.</span><span class="n">V36</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize sequence data.</span>
+
+<span class="sd">        :param source: Diagnostic source label.</span>
+<span class="sd">        :param version: Selected major version.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">version</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sections</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">SequenceSection</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">records</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">SequenceRecord</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reference_angle</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">expanded_induction</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">shunt_ids</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+
+<div class="viewcode-block" id="RawSeq.parse">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.seq.RawSeq.parse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Parse sections, retaining invalid and unknown records with diagnostics.</span>
+
+<span class="sd">        :param text: Complete SEQ input.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">records</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">load_rows</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+            <span class="k">return</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">read_change_header</span><span class="p">(</span><span class="n">revision</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">unsupported</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span>
+            <span class="k">return</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">records</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">SequenceRecord</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">section_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="k">while</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">ended</span><span class="p">:</span>
+            <span class="n">row</span><span class="p">:</span> <span class="n">DataRow</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">marker</span> <span class="o">==</span> <span class="n">DataMarker</span><span class="o">.</span><span class="n">QUIT</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">finish_input</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+                <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">elif</span> <span class="n">row</span><span class="o">.</span><span class="n">marker</span> <span class="o">==</span> <span class="n">DataMarker</span><span class="o">.</span><span class="n">ZERO</span><span class="p">:</span>
+                <span class="n">section_index</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="k">if</span> <span class="n">section_index</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sections</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">marker</span> <span class="o">==</span> <span class="n">DataMarker</span><span class="o">.</span><span class="n">QUIT</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">finish_input</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">finish_input</span><span class="p">(</span><span class="n">index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">elif</span> <span class="n">section_index</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sections</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">unsupported</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">index</span><span class="p">:]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;SEQ has no selected section grammar&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">row</span><span class="o">.</span><span class="n">line_number</span><span class="p">)</span>
+                <span class="k">break</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">section</span><span class="p">:</span> <span class="n">SequenceSection</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sections</span><span class="p">[</span><span class="n">section_index</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">section</span> <span class="ow">in</span> <span class="p">(</span><span class="n">SequenceSection</span><span class="o">.</span><span class="n">LEGACY_NCS</span><span class="p">,</span> <span class="n">SequenceSection</span><span class="o">.</span><span class="n">NCS_CHARACTERISTICS</span><span class="p">):</span>
+                    <span class="n">characteristic</span><span class="p">:</span> <span class="n">SequenceCharacteristic</span>
+                    <span class="n">characteristic</span><span class="p">,</span> <span class="n">index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">read_characteristic</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">section</span> <span class="o">==</span> <span class="n">SequenceSection</span><span class="o">.</span><span class="n">LEGACY_NCS</span><span class="p">)</span>
+                    <span class="n">records</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SequenceRecord</span><span class="p">(</span><span class="n">section</span><span class="p">,</span> <span class="n">characteristic</span><span class="p">))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">records</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SequenceRecord</span><span class="p">(</span><span class="n">section</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">read_record</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">section</span><span class="p">)))</span>
+                    <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">records</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">records</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">ended</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;SEQ input ended before section termination&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
+
+
+<div class="viewcode-block" id="RawSeq.read_record">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.seq.RawSeq.read_record">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">read_record</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">row</span><span class="p">:</span> <span class="n">DataRow</span><span class="p">,</span> <span class="n">section</span><span class="p">:</span> <span class="n">SequenceSection</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SequenceEntry</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Dispatch a fixed record using explicit semantic section identities.</span>
+
+<span class="sd">        :param row: Source row.</span>
+<span class="sd">        :param section: Current section.</span>
+<span class="sd">        :return: Typed record with checked field consumption.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">reader</span><span class="p">:</span> <span class="n">DataReader</span> <span class="o">=</span> <span class="n">DataReader</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">section</span> <span class="o">==</span> <span class="n">SequenceSection</span><span class="o">.</span><span class="n">SYSTEM</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">SequenceSystem</span><span class="p">(</span><span class="n">reader</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">section</span> <span class="o">==</span> <span class="n">SequenceSection</span><span class="o">.</span><span class="n">GENERATOR</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">SequenceGenerator</span><span class="p">(</span><span class="n">reader</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">reference_angle</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">section</span> <span class="o">==</span> <span class="n">SequenceSection</span><span class="o">.</span><span class="n">LOAD</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">SequenceLoad</span><span class="p">(</span><span class="n">reader</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">section</span> <span class="o">==</span> <span class="n">SequenceSection</span><span class="o">.</span><span class="n">BRANCH</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">SequenceBranch</span><span class="p">(</span><span class="n">reader</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">section</span> <span class="o">==</span> <span class="n">SequenceSection</span><span class="o">.</span><span class="n">MUTUAL</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">SequenceMutual</span><span class="p">(</span><span class="n">reader</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">section</span> <span class="o">==</span> <span class="n">SequenceSection</span><span class="o">.</span><span class="n">TRANSFORMER</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">SequenceTransformer</span><span class="p">(</span><span class="n">reader</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">section</span> <span class="o">==</span> <span class="n">SequenceSection</span><span class="o">.</span><span class="n">SWITCHED_SHUNT</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">SequenceSwitchedShunt</span><span class="p">(</span><span class="n">reader</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">shunt_ids</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">section</span> <span class="o">==</span> <span class="n">SequenceSection</span><span class="o">.</span><span class="n">FIXED_SHUNT</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">SequenceFixedShunt</span><span class="p">(</span><span class="n">reader</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">section</span> <span class="o">==</span> <span class="n">SequenceSection</span><span class="o">.</span><span class="n">INDUCTION</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">SequenceInduction</span><span class="p">(</span><span class="n">reader</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">expanded_induction</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">section</span> <span class="o">==</span> <span class="n">SequenceSection</span><span class="o">.</span><span class="n">NCS_GENERATOR</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">SequenceNcsGenerator</span><span class="p">(</span><span class="n">reader</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">entry</span><span class="p">:</span> <span class="n">SequenceEntry</span> <span class="o">=</span> <span class="n">SequenceEntry</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+            <span class="n">entry</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">UNSUPPORTED</span>
+            <span class="n">reader</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Unsupported sequence section&#39;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">entry</span></div>
+
+
+<div class="viewcode-block" id="RawSeq.read_characteristic">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.raw.versioned.base.html#VeraGridEngine.IO.raw.versioned.base.seq.RawSeq.read_characteristic">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">read_characteristic</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">legacy</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">SequenceCharacteristic</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read triplet continuations without consuming the outer section marker.</span>
+
+<span class="sd">        :param index: Index of header row.</span>
+<span class="sd">        :param legacy: Whether header identifies a machine instead of a table.</span>
+<span class="sd">        :return: Characteristic and next unconsumed row index.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">result</span><span class="p">:</span> <span class="n">SequenceCharacteristic</span> <span class="o">=</span> <span class="n">SequenceCharacteristic</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+        <span class="n">reader</span><span class="p">:</span> <span class="n">DataReader</span> <span class="o">=</span> <span class="n">DataReader</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">legacy</span><span class="p">:</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">bus</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">positive_integer</span><span class="p">()</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">machine_id</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="s1">&#39;1&#39;</span><span class="p">,</span> <span class="n">maximum</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">kind</span> <span class="o">=</span> <span class="n">FaultCharacteristicKind</span><span class="o">.</span><span class="n">TIME</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">maximum</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">name</span> <span class="ow">or</span> <span class="n">result</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;-&#39;</span><span class="p">):</span>
+                <span class="n">reader</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Characteristic name must be nonblank and cannot start with minus&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">kind</span> <span class="o">=</span> <span class="n">FaultCharacteristicKind</span><span class="p">(</span><span class="n">kind</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">if</span> <span class="n">kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s1">&#39;&#39;</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+                <span class="n">reader</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;Characteristic type must be TIM or VLT&#39;</span><span class="p">)</span>
+        <span class="n">points</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">SequenceFaultPoint</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DataRow</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">terminated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">while</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">terminated</span><span class="p">:</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+            <span class="n">count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="k">while</span> <span class="n">reader</span><span class="o">.</span><span class="n">position</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">row</span><span class="o">.</span><span class="n">tokens</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">terminated</span><span class="p">:</span>
+                <span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="n">active</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="n">reactive</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">legacy</span> <span class="ow">and</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">active</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">reactive</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">terminated</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">points</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SequenceFaultPoint</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">active</span><span class="p">,</span> <span class="n">reactive</span><span class="p">))</span>
+                    <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="mi">6</span><span class="p">:</span>
+                <span class="n">reader</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s1">&#39;At most six characteristic points per physical row&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="c1"># Versions 34 and 35.0 use one six-point row.</span>
+            <span class="c1"># Only the named tables introduced in 35.2 have continuation/sentinels.</span>
+            <span class="k">if</span> <span class="n">legacy</span><span class="p">:</span>
+                <span class="n">terminated</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">reader</span><span class="o">.</span><span class="n">finish</span><span class="p">():</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">INVALID</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">terminated</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">index</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">)</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">marker</span> <span class="o">==</span> <span class="n">DataMarker</span><span class="o">.</span><span class="n">QUIT</span> <span class="ow">or</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">marker</span> <span class="o">==</span> <span class="n">DataMarker</span><span class="o">.</span><span class="n">ZERO</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">tokens</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">):</span>
+                    <span class="n">result</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">INVALID</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Missing characteristic zero triplet&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">result</span><span class="o">.</span><span class="n">row</span><span class="o">.</span><span class="n">line_number</span><span class="p">)</span>
+                    <span class="k">break</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">reader</span> <span class="o">=</span> <span class="n">DataReader</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">points</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">points</span><span class="p">)</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">rows</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="p">(</span><span class="mi">6</span> <span class="k">if</span> <span class="n">legacy</span> <span class="k">else</span> <span class="mi">20</span><span class="p">):</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">INVALID</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Characteristic point count outside version limits&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">result</span><span class="o">.</span><span class="n">row</span><span class="o">.</span><span class="n">line_number</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">for</span> <span class="n">previous</span><span class="p">,</span> <span class="n">current</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">points</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>
+            <span class="k">if</span> <span class="n">previous</span><span class="o">.</span><span class="n">x</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">current</span><span class="o">.</span><span class="n">x</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">current</span><span class="o">.</span><span class="n">x</span> <span class="o">&lt;=</span> <span class="n">previous</span><span class="o">.</span><span class="n">x</span><span class="p">:</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">RecordStatus</span><span class="o">.</span><span class="n">INVALID</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Characteristic abscissas must increase&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">result</span><span class="o">.</span><span class="n">row</span><span class="o">.</span><span class="n">line_number</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">result</span><span class="p">,</span> <span class="n">index</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

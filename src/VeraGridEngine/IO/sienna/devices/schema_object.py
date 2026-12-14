@@ -5,6 +5,7 @@
 """Lossless object representation for every SiennaSchemas v0.4 selector type."""
 
 from enum import Enum
+from typing import Callable
 
 
 class SiennaSchemaModel:
@@ -298,30 +299,43 @@ class SiennaObjectKind(Enum):
     ZeroOrderBESS = "ZeroOrderBESS"
 
 
-def parse_sienna_schema_object(kind: SiennaObjectKind, data: dict[str, object]) -> SiennaSchemaModel:
-    """Parse one object through its fixed-slot registered model.
+def try_parse_sienna_union(
+    parsers: tuple[Callable[[dict[str, object]], object], ...],
+    data: dict[str, object],
+) -> object:
+    """Parse one discriminated nested object through its candidate parser callables.
 
-    :param kind: Declared Sienna schema type.
-    :param data: Raw schema-validated JSON object.
-    :return: Concrete typed Sienna schema model.
-    """
-    from VeraGridEngine.IO.sienna.devices.schema_registry import get_sienna_object_parser
-    parser = get_sienna_object_parser(kind)
-    return parser(data)
-
-
-def parse_sienna_schema_union(kinds: tuple[SiennaObjectKind, ...], data: dict[str, object]) -> object:
-    """Parse one discriminated nested object through its declared candidate kinds.
-
-    :param kinds: Schema kinds permitted by the enclosing ``oneOf`` field.
+    :param parsers: Candidate parser functions for the enclosing ``oneOf`` field.
     :param data: Nested JSON object.
     :return: The first concrete fixed-slot model accepting the object.
-    :raises ValueError: When no declared candidate accepts the nested object.
+    :raises ValueError: When no candidate parser accepts the nested object.
     """
     errors: list[str] = list()
-    for kind in kinds:
+    parser: Callable[[dict[str, object]], object]
+    for parser in parsers:
         try:
-            return parse_sienna_schema_object(kind=kind, data=data)
+            return parser(data)
         except ValueError as error:
             errors.append(str(error))
-    raise ValueError(f"Nested Sienna union does not match declared kinds {kinds}: {errors}")
+    raise ValueError(f"Nested Sienna union does not match candidate parsers: {errors}")
+
+
+def try_write_sienna_union(
+    writers: tuple[Callable[[object], object], ...],
+    value: object,
+) -> object:
+    """Write one nested union through its candidate JSON writer callables.
+
+    :param writers: Candidate writer functions for the enclosing ``oneOf`` field.
+    :param value: Typed nested object.
+    :return: JSON-compatible nested value.
+    :raises ValueError: When no candidate writer accepts the object.
+    """
+    errors: list[str] = list()
+    writer: Callable[[object], object]
+    for writer in writers:
+        try:
+            return writer(value)
+        except (AttributeError, TypeError, ValueError) as error:
+            errors.append(str(error))
+    raise ValueError(f"Nested Sienna union has no matching writer: {errors}")

@@ -13,7 +13,9 @@ from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.power_system_stabilizers.ieeest import (
     IeeestParameters, build_ieeest_template,
 )
+from VeraGridEngine.Templates.Rms.power_system_stabilizers.iee2st import Iee2stParameters, build_iee2st_template
 from VeraGridEngine.Utils.Symbolic.block import Block
+from VeraGridEngine.Utils.Symbolic.symbolic import Var
 from tests.RMS.test_native_turbine_governors import initialized_values, linearized_response, evaluate_controller
 
 
@@ -59,6 +61,25 @@ def test_voltage_supervision_preserves_memory(voltage: float, upper: float, lowe
     derivative, output = evaluate_controller(block, values, np.array([.2]), .5)
     assert output == pytest.approx(expected)
     assert derivative[0] == pytest.approx(.3/5)
+
+
+@pytest.mark.parametrize('voltage,expected', ((1.05, .1), (.94, 0.), (1.16, 0.)))
+def test_relative_voltage_cutoff_uses_initial_voltage(voltage: float, expected: float) -> None:
+    """Both cutoff thresholds move with the initial terminal voltage."""
+    block: Block = build_iee2st_template(VarFactory(), parameters=Iee2stParameters(
+        gains=(1., 0.), transducer_times=(0., 0.), reset_numerator=0.,
+        phase_times=((0., 0.), (0., 0.), (0., 0.)), voltage_upper=.1, voltage_lower=-.1),
+        relative_voltage=True).block
+    values: dict[int, float] = initialized_values(block)
+    reference: Var = next(variable for variable in block.event_dict
+                          if variable.name.startswith('InitialTerminalVoltagePu_'))
+    values[reference.uid] = 1.05
+    values[block.in_vars[2].uid] = voltage
+    derivative: np.ndarray
+    output: float
+    derivative, output = evaluate_controller(block, values, np.array([.2]), .5)
+    assert output == pytest.approx(expected)
+    assert derivative[0] == pytest.approx(.3 / 5.)
 
 
 @pytest.mark.parametrize('coefficients', ((0, 0, 0, 0, 1, 0), (.1, 0, 0, 0, 0, .1), (-.1, 0, 0, 0, 0, 0)))

@@ -11,7 +11,9 @@ from enum import IntEnum
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
+from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
+from VeraGridEngine.Utils.procedural_logic import delay, sampled_value
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
 
@@ -38,7 +40,8 @@ class TrackedGovernorParameters:
                  'governor_gains', 'derivative_time', 'valve_limits', 'actuator_time',
                  'valve_rates', 'turbine_gain', 'no_load_fuel', 'turbine_times',
                  'load_time', 'load_gains', 'load_reference', 'damping', 'reset_gain',
-                 'deadband', 'temperature_times', 'speed_deadband', 'load_rates')
+                 'deadband', 'temperature_times', 'speed_deadband', 'load_rates', 'transport_delay',
+                 'acceleration')
 
     def __init__(self, feedback: GovernorDroopFeedback = GovernorDroopFeedback.ELECTRICAL_POWER,
                  fuel_characteristic: FuelFlowCharacteristic = FuelFlowCharacteristic.INDEPENDENT,
@@ -53,7 +56,8 @@ class TrackedGovernorParameters:
                  damping: float = 0., reset_gain: float = 0., deadband: float = 0.,
                  temperature_times: tuple[float, float] = (0., 1.),
                  speed_deadband: tuple[float, float] = (0., 0.),
-                 load_rates: tuple[float, float] = (-99., 99.)) -> None:
+                 load_rates: tuple[float, float] = (-99., 99.), transport_delay: float = 0.,
+                 acceleration: tuple[float, float, float] = (0., .1, .01)) -> None:
         """Store one governor's settings on a declared turbine power base.
 
         :param feedback: Selected permanent-droop measurement.
@@ -78,6 +82,8 @@ class TrackedGovernorParameters:
         :param temperature_times: Nonnegative fuel-measurement lead/lag times in seconds.
         :param speed_deadband: Nonpositive underspeed/nonnegative overspeed thresholds.
         :param load_rates: Negative/positive continuous load-demand slew limits.
+        :param transport_delay: Fuel-to-torque transport delay in seconds.
+        :param acceleration: Acceleration limiter gain, filter time and setpoint.
         """
         self.feedback: GovernorDroopFeedback = feedback
         self.fuel_characteristic: FuelFlowCharacteristic = fuel_characteristic
@@ -101,6 +107,39 @@ class TrackedGovernorParameters:
         self.temperature_times: tuple[float, float] = temperature_times
         self.speed_deadband: tuple[float, float] = speed_deadband
         self.load_rates: tuple[float, float] = load_rates
+        self.transport_delay: float = transport_delay
+        self.acceleration: tuple[float, float, float] = acceleration
+
+
+def bind_ggov1_acceleration_samples(block: Block, vf: VarFactory) -> None:
+    """Bind the limiter's host inputs to the previous solver state and trial clocks.
+
+    The solver must prepare procedural samples from its previous accepted state
+    before each trial, including retries and internal error-estimator steps.
+
+    :param block: GGOV1 block with acceleration limiting enabled.
+    :param vf: Shared variable factory.
+    :return: None.
+    :raises ValueError: The block does not have the acceleration input ports.
+    """
+    if len(block.in_vars) != 6 or len(block.out_vars) != 3:
+        raise ValueError('GGOV1 acceleration sampling requires the enabled six-input template')
+    else:
+        pass
+    previous_port: Var = block.in_vars[4]
+    interval_port: Var = block.in_vars[5]
+    previous: Var = vf.add_var(previous_port.name + '_sample')
+    interval: Var = vf.add_var(interval_port.name + '_sample')
+    block.mode_dict[previous] = block.init_eqs[previous_port]
+    block.mode_dict[interval] = Const(0.)
+    block.init_eqs[previous] = block.init_eqs[previous_port]
+    block.init_eqs[interval] = Const(0.)
+    block.algebraic_vars.extend((previous_port, interval_port))
+    block.algebraic_eqs.extend((previous_port - previous, interval_port - interval))
+    target_time: Var = vf.add_var('glob_time')
+    accepted_time: Var = vf.add_var('time')
+    block.procedural_logic.append(sampled_value(previous, block.out_vars[2], name='PreviousSelectedFuel', trial_dependent=True))
+    block.procedural_logic.append(sampled_value(interval, target_time - accepted_time, name='TrialInterval', trial_dependent=True))
 
 
 def build_ggov1_template(vf: VarFactory, name: str | None = None,
@@ -125,8 +164,9 @@ def build_ggov1_template(vf: VarFactory, name: str | None = None,
     closing/opening slew limits. The load power reference is a fixed construction
     coefficient; its derivative is exactly zero. Positive measurement time is
     required for enabled load control, so its error derivative is explicit even
-    when the measured fuel changes rapidly. There is no acceleration override
-    or fuel transport delay.
+    when the measured fuel changes rapidly. When enabled, the acceleration
+    limiter uses the previous accepted selected command and the trial interval
+    supplied by two additional host inputs.
 
     Valve travel velocity is clipped before integration. Independent position
     stops block outward travel and permit immediate inward recovery. Fuel flow
@@ -139,6 +179,8 @@ def build_ggov1_template(vf: VarFactory, name: str | None = None,
     and supervisory power setpoint. Outputs are
     mechanical power, valve stroke and selected fuel demand. All powers use the
     declared turbine base; speed/stroke/fuel are per unit and times are seconds.
+    An enabled acceleration limiter adds previous selected command and trial
+    interval inputs; the host must update them for every solver attempt.
     ``InitialMechanicalPowerPu`` is a frozen operating-point parameter, distinct
     from measured electrical power when machine losses are nonzero. Valve,
     turbine and tracking memories initialize from that mechanical operating
@@ -149,19 +191,21 @@ def build_ggov1_template(vf: VarFactory, name: str | None = None,
     :param vf: Shared symbolic variable factory.
     :param name: Optional instance label.
     :param parameters: Physical coefficients and structural feedback selections.
-    :return: Four-input, three-output native controller.
+    :return: Three-output controller with four inputs, or six with acceleration limiting.
     :raises ValueError: Nonfinite, physically invalid or unreviewed gain combinations.
     """
     p: TrackedGovernorParameters = TrackedGovernorParameters() if parameters is None else parameters
     scalar_values: tuple[float, ...] = (p.droop, p.power_time, p.derivative_time, p.actuator_time,
-        p.turbine_gain, p.no_load_fuel, p.load_time, p.load_reference, p.damping, p.reset_gain, p.deadband)
+        p.turbine_gain, p.no_load_fuel, p.load_time, p.load_reference, p.damping, p.reset_gain, p.deadband,
+        p.transport_delay)
     groups: tuple[tuple[float, ...], ...] = (scalar_values, p.error_limits, p.governor_gains,
-        p.valve_limits, p.valve_rates, p.turbine_times, p.load_gains, p.temperature_times, p.speed_deadband, p.load_rates)
+        p.valve_limits, p.valve_rates, p.turbine_times, p.load_gains, p.temperature_times, p.speed_deadband, p.load_rates,
+        p.acceleration)
     if not all(math.isfinite(value) for group in groups for value in group):
         raise ValueError('Governor coefficients must be finite')
     elif not isinstance(p.feedback, GovernorDroopFeedback) or not isinstance(p.fuel_characteristic, FuelFlowCharacteristic):
         raise ValueError('Governor feedback and fuel characteristic require explicit enum selections')
-    elif min(p.droop, p.power_time, p.no_load_fuel, p.load_time, p.load_reference, p.reset_gain, p.deadband,
+    elif min(p.droop, p.power_time, p.no_load_fuel, p.load_time, p.load_reference, p.reset_gain, p.deadband, p.transport_delay,
              p.derivative_time, p.governor_gains[1], p.governor_gains[2], *p.turbine_times, *p.temperature_times) < 0:
         raise ValueError('Governor times, gains and fuel quantities must be nonnegative')
     elif min(p.actuator_time, p.turbine_gain, p.governor_gains[0]) <= 0:
@@ -172,6 +216,8 @@ def build_ggov1_template(vf: VarFactory, name: str | None = None,
         raise ValueError('Governor error/deadband limits must straddle zero')
     elif p.governor_gains[2] > 0 and p.derivative_time <= 0:
         raise ValueError('Enabled derivative control requires a positive filter time')
+    elif min(p.acceleration) < 0 or (p.acceleration[0] > 0 and p.acceleration[1] <= 0):
+        raise ValueError('Acceleration limiting requires nonnegative settings and a positive enabled filter time')
     elif not p.load_rates[0] < 0 < p.load_rates[1]:
         raise ValueError('Load-demand slew limits must straddle zero')
     elif p.load_gains != (0., 0.) and p.load_time <= 0:
@@ -273,13 +319,37 @@ def build_ggov1_template(vf: VarFactory, name: str | None = None,
         c.differential(load_demand, load_rate, klp*(ldref/kt+wfnl-fuel0)+fuel0)
         load_limit = c.algebraic('LimitedLoadDemandPu', sym.hard_sat(load_demand, vmin, Const(1.)),
             sym.hard_sat(klp*(ldref/kt+wfnl-fuel0)+fuel0, vmin, Const(1.)))
+    candidate: Expr = sym.min(demand, load_limit)
+    if p.acceleration[0] > 0:
+        acceleration_gain: Var = c.parameter('AccelerationGain', p.acceleration[0])
+        acceleration_time: Var = c.parameter('AccelerationTime', p.acceleration[1])
+        acceleration_setpoint: Var = c.parameter('AccelerationSetpoint', p.acceleration[2])
+        previous_fuel: Var = c.input('PreviousSelectedFuelPu', fuel0)
+        step: Var = c.input('TrialIntervalSeconds', Const(0.))
+        measured_acceleration: Var = c.washout('MeasuredAcceleration', omega-Const(1.),
+            acceleration_time, p.acceleration[1], Const(1.)/acceleration_time, Const(0.))
+        acceleration_limit: Expr = previous_fuel + step * acceleration_gain * (acceleration_setpoint-measured_acceleration)
+        candidate = sym.min(candidate, acceleration_limit)
+    else:
+        pass
     # The same bounded selection drives both controller tracking and the actuator.
     c.block.algebraic_vars.append(selected)
-    c.block.algebraic_eqs.append(selected-sym.hard_sat(sym.min(demand, load_limit), vmin, vmax))
+    c.block.algebraic_eqs.append(selected-sym.hard_sat(candidate, vmin, vmax))
     c.block.init_eqs[selected] = fuel0
     velocity: Expr = sym.hard_sat((selected-valve)/tact, close, opening)
     c.differential(valve, velocity, fuel0, vmin, vmax)
-    turbine: Var = c.lead_lag('TurbinePowerPu', kt*(flow-wfnl), tc, tb,
+    turbine_input: Expr = kt * (flow - wfnl)
+    if p.transport_delay > 0:
+        transport_time: Var = c.parameter('TransportDelay', p.transport_delay)
+        undelayed_torque: Var = c.algebraic('UndelayedTorquePu', turbine_input, pm0)
+        delayed_torque: Var = vf.add_var('DelayedTorquePu_' + c.name)
+        c.block.mode_dict[delayed_torque] = pm0
+        c.block.init_eqs[delayed_torque] = pm0
+        c.block.procedural_logic.append(delay(undelayed_torque, transport_time, delayed_torque, name='FuelTransportDelay'))
+        turbine_input = delayed_torque
+    else:
+        pass
+    turbine: Var = c.lead_lag('TurbinePowerPu', turbine_input, tc, tb,
                             p.turbine_times[0], p.turbine_times[1], pm0)
     pm: Var = c.algebraic('PmPu', turbine-dm*(omega-Const(1.)) if p.damping > 0 else turbine, pm0)
     return c.finish((pm, valve, selected), 'Tracked fuel-valve speed/power governor and turbine')

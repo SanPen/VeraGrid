@@ -1,0 +1,47 @@
+{
+  "source_job": "9ca943b245664d7fa4c713ff278070ee",
+  "powerfactory_version": "24.0.2.0",
+  "dgs_version": "7.0",
+  "project": "VeraGrid Native HVDC_Offshore_Wind 20261",
+  "baseline": "vsc_two_level_mod_baseline.dgs",
+  "scope": "Native modulation input selection and startup; no trajectory parity claim",
+  "files": [
+    {
+      "file": "vsc_two_level_mod_baseline.dgs",
+      "change": null,
+      "sha256": "ea9e4cecf4a845c14a1351dff1a20d6556dc785bc9a36a02d98f422c407a6400",
+      "export_code": 0,
+      "initialization_code": 0
+    },
+    {
+      "file": "vsc_two_level_mod_variant_1.dgs",
+      "change": {
+        "field": "i_mod",
+        "before": 0,
+        "after": 1
+      },
+      "sha256": "b0fdab1b74015680d0089f8546e3af7d7d169f6c4cfd4872a1c38674d64a18c6",
+      "export_code": 0,
+      "initialization_code": 0
+    },
+    {
+      "file": "vsc_two_level_mod_variant_2.dgs",
+      "change": {
+        "field": "i_mod",
+        "before": 0,
+        "after": 2
+      },
+      "sha256": "bc05a0879bce179ee8b789fb86025c2b3e2026ee446ad649b3d628d75bf9b6dc",
+      "export_code": 0,
+      "initialization_code": 1,
+      "automatic_changes": [
+        {
+          "class": "ElmVsc",
+          "field": "i_acdc",
+          "before": 3,
+          "after": 2
+        }
+      ]
+    }
+  ]
+}

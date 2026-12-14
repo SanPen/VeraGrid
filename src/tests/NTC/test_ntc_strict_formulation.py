@@ -59,7 +59,7 @@ def test_ntc_ultra_simple() -> None:
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -105,7 +105,7 @@ def test_ntc_ieee_14() -> None:
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -178,7 +178,7 @@ def test_issue_372_1():
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -280,7 +280,7 @@ def test_issue_372_2():
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -394,7 +394,7 @@ def test_issue_372_3():
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -520,7 +520,7 @@ def test_issue_372_4():
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -619,7 +619,7 @@ def test_issue_372_5():
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -744,7 +744,7 @@ def test_ntc_pmode_saturation() -> None:
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -822,7 +822,7 @@ def test_ntc_areas_connected_only_through_hvdc() -> None:
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -889,7 +889,7 @@ def test_ntc_vsc():
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -944,7 +944,7 @@ def test_ntc_vsc_contingencies():
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -1032,7 +1032,7 @@ def test_2_node_several_conditions_ntc():
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -1071,7 +1071,7 @@ def test_2_node_several_conditions_ntc():
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -1108,7 +1108,7 @@ def test_2_node_several_conditions_ntc():
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -1147,7 +1147,7 @@ def test_2_node_several_conditions_ntc():
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -1187,7 +1187,7 @@ def test_2_node_several_conditions_ntc():
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -1230,7 +1230,7 @@ def test_hvdc_lines_tests():
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -1281,7 +1281,7 @@ def test_activs_2000():
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -1310,7 +1310,7 @@ def test_activs_2000():
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -1395,7 +1395,7 @@ def test_activs_2000_acdc():
         lin_options=lin_options
     )
 
-    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options)
+    drv = gce.OptimalNetTransferCapacityDriver(grid, ntc_options, scn_idx=0)
 
     drv.run()
 
@@ -1446,7 +1446,7 @@ def test_activs_2000_acdc_ts():
     )
 
     drv = gce.OptimalNetTransferCapacityTimeSeriesDriver(grid, ntc_options,
-                                                         time_indices=grid.get_all_time_indices())
+                                                         time_indices=grid.get_all_time_indices(), scn_idx=0)
 
     drv.run()
 
@@ -1487,7 +1487,7 @@ def _run_issue_372_congested_case(fname: str,
         opf_options=gce.OptimalPowerFlowOptions(contingency_groups_used=grid.contingency_groups),
         lin_options=gce.LinearAnalysisOptions()
     )
-    drv: gce.OptimalNetTransferCapacityDriver = gce.OptimalNetTransferCapacityDriver(grid, opts)
+    drv: gce.OptimalNetTransferCapacityDriver = gce.OptimalNetTransferCapacityDriver(grid, opts, scn_idx=0)
     drv.run()
     return grid, drv.results
 
@@ -1634,7 +1634,7 @@ def test_vsc_pmode3_passive_n1_droop_matches_hvdc() -> None:
             opf_options=gce.OptimalPowerFlowOptions(contingency_groups_used=grid.contingency_groups),
             lin_options=gce.LinearAnalysisOptions(),
         )
-        drv: gce.OptimalNetTransferCapacityDriver = gce.OptimalNetTransferCapacityDriver(grid, opts)
+        drv: gce.OptimalNetTransferCapacityDriver = gce.OptimalNetTransferCapacityDriver(grid, opts, scn_idx=0)
         drv.run()
         res: gce.OptimalNetTransferCapacityResults = drv.results
         assert bool(np.all(res.converged)), f"{variant} did not converge"
@@ -1763,7 +1763,7 @@ def test_vsc_parallel_dcline_pole_outage_matches_hvdc() -> None:
                 opf_options=gce.OptimalPowerFlowOptions(contingency_groups_used=grid.contingency_groups),
                 lin_options=gce.LinearAnalysisOptions(),
             )
-            drv: gce.OptimalNetTransferCapacityDriver = gce.OptimalNetTransferCapacityDriver(grid, opts)
+            drv: gce.OptimalNetTransferCapacityDriver = gce.OptimalNetTransferCapacityDriver(grid, opts, scn_idx=0)
             drv.run()
             res: gce.OptimalNetTransferCapacityResults = drv.results
             assert bool(np.all(res.converged)), f"pmode3={pmode3} {variant} did not converge"

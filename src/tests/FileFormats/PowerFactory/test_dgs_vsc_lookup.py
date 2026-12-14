@@ -3,22 +3,20 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 """Native VSC lookup decoding and instance-specific symbolic specialization."""
+
+from VeraGridEngine.IO.dgs.devices.dgs_circuit import DgsCircuit
+from VeraGridEngine.IO.dgs.parser.blocks.dgs_to_blocks import DgsLookupTable, bind_graphical_reference_lookup_tables, build_dgs_lookup_table, expand_dgs_lookup_calls, get_elmdsl_lookup_tables, parse_blkdef
+
+
 from pathlib import Path
 
 import pytest
 
-from VeraGridEngine.IO.dgs.dgs_circuit import DgsCircuit
-from VeraGridEngine.IO.dgs.dgs_objects import BlkDef
-from VeraGridEngine.IO.dgs.dgs_to_blocks import (
-    DgsLookupTable,
-    _bind_graphical_reference_lookup_tables,
-    _build_dgs_lookup_table,
-    _expand_dgs_lookup_calls,
-    _parse_blkdef,
-    get_elmdsl_lookup_tables,
-)
+
+import VeraGridEngine.IO.dgs.devices as dgs_dev
+
 from VeraGridEngine.Templates.basic_block_runtime import (
-    _build_clipped_lookup_expression,
+    build_clipped_lookup_expression,
 )
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 from VeraGridEngine.enumerations import DynamicSimulationMode
@@ -45,7 +43,7 @@ def test_linear_lookup_interpolates_and_clamps(value, expected):
     argument = Var('u')
     x_vars = [Var(f'x{i}') for i in range(3)]
     y_vars = [Var(f'y{i}') for i in range(3)]
-    expression = _build_clipped_lookup_expression(argument, x_vars, y_vars)
+    expression = build_clipped_lookup_expression(argument, x_vars, y_vars)
     values = {argument.uid: value}
     values.update((x.uid, xv) for x, xv in zip(x_vars, (0., 1., 3.)))
     values.update((y.uid, yv) for y, yv in zip(y_vars, (1., 3., 1.)))
@@ -55,7 +53,7 @@ def test_linear_lookup_interpolates_and_clamps(value, expected):
 @pytest.mark.parametrize('points', [[], [[0., 1.]], [[0., 1.], [0., 2.]],
                                    [[1., 1.], [0., 2.]], [[0., 1.], [1., float('nan')]]])
 def test_ambiguous_or_invalid_tables_fail_explicitly(points):
-    assert _build_dgs_lookup_table(points) is None
+    assert build_dgs_lookup_table(points) is None
 
 
 def test_native_vsc_arrays_bind_through_reference_aliases():
@@ -72,43 +70,43 @@ def test_native_vsc_arrays_bind_through_reference_aliases():
         assert len(tables[array_name].x_points) == count
         reference = next(ref for ref in circuit.blkrefs if ref.cdisName == reference_name)
         child = types[reference.typ_id]
-        parsed = _parse_blkdef(child, {})
-        bound = _bind_graphical_reference_lookup_tables(reference, parsed, tables)
+        parsed = parse_blkdef(child, {})
+        bound = bind_graphical_reference_lookup_tables(reference, parsed, tables)
         assert bound[array_name] is tables[array_name]
         assert not any('lapprox' in line for line in parsed.unsupported_lines)
-        _expand_dgs_lookup_calls(parsed, bound, dict())
+        expand_dgs_lookup_calls(parsed, bound, dict())
 
 
 def test_shared_definition_keeps_instance_curves_and_domain_separate():
-    definition = BlkDef()
+    definition = dgs_dev.BlkDef()
     definition.ID = 'lookup'
     definition.inputs = ['u']
     definition.outputs = ['y']
     definition.params = ['array_curve']
     definition.equations_raw = ['y=lapprox(u,array_curve)']
-    parsed = _parse_blkdef(definition, {}, simulation_domain=DynamicSimulationMode.EMT)
+    parsed = parse_blkdef(definition, {}, simulation_domain=DynamicSimulationMode.EMT)
     assert not parsed.unsupported_lines
     assert parsed.simulation_domain == DynamicSimulationMode.EMT
     results = list()
     for slope in (2., 4.):
         mapping: dict = dict()
-        points = _expand_dgs_lookup_calls(parsed, {'array_curve': DgsLookupTable((0., 1.), (0., slope))}, mapping)
+        points = expand_dgs_lookup_calls(parsed, {'array_curve': DgsLookupTable((0., 1.), (0., slope))}, mapping)
         results.append(_evaluate(parsed.algebraic_rhs['y'].subs(mapping), {parsed.symbol_table['u'].uid: .5}, points))
     assert results == [1., 2.]
 
 
 @pytest.mark.parametrize('enabled,expected', [(0., 2.), (1., 1.)])
 def test_native_menu_selector_chooses_the_instance_table(enabled, expected):
-    definition = BlkDef()
+    definition = dgs_dev.BlkDef()
     definition.ID = 'select_lookup'
     definition.inputs = ['u']
     definition.outputs = ['y']
     definition.params = ['enabled', 'array_a', 'array_b']
     definition.equations_raw = ['y=lapprox(u,select_const(enabled,array_a,array_b))']
-    parsed = _parse_blkdef(definition, {})
+    parsed = parse_blkdef(definition, {})
     assert not parsed.unsupported_lines
     mapping: dict = dict()
-    points = _expand_dgs_lookup_calls(parsed, {'array_a': DgsLookupTable((0., 1.), (0., 2.)),
+    points = expand_dgs_lookup_calls(parsed, {'array_a': DgsLookupTable((0., 1.), (0., 2.)),
                                                'array_b': DgsLookupTable((0., 1.), (0., 4.))}, mapping)
     values = {parsed.symbol_table['u'].uid: .5, parsed.symbol_table['enabled'].uid: enabled}
     assert len(parsed.procedural_logic) == 1

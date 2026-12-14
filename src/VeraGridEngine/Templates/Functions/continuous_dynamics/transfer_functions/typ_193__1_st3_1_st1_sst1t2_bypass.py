@@ -104,7 +104,7 @@ def build_typ_193__1_st3_1_st1_sst1t2_bypass_template(vf: VarFactory, name: str 
     procedural_logic_entries.append(selfix(sym.Comparison(lhs=v_1_sT3_1_sT1_ssT1T2_bypass_T1, op=sym.CmpOp.GT, rhs=0.0), output=v_1_sT3_1_sT1_ssT1T2_bypass_proc_selfix_0))
     procedural_logic_entries.append(selfix(sym.Comparison(lhs=v_1_sT3_1_sT1_ssT1T2_bypass_T2, op=sym.CmpOp.GT, rhs=0.0), output=v_1_sT3_1_sT1_ssT1T2_bypass_proc_selfix_1))
     procedural_logic_entries.append(selfix(sym.Comparison(lhs=v_1_sT3_1_sT1_ssT1T2_bypass_T2, op=sym.CmpOp.GT, rhs=0.0), output=v_1_sT3_1_sT1_ssT1T2_bypass_proc_selfix_2))
-    procedural_logic_entries.append(selfix((1.0 - ((1.0 - sym.heaviside(((v_1_sT3_1_sT1_ssT1T2_bypass_T1 - 0.0) - 1e-06))) * (1.0 - sym.heaviside(((v_1_sT3_1_sT1_ssT1T2_bypass_T2 - 0.0) - 1e-06))))), output=v_1_sT3_1_sT1_ssT1T2_bypass_proc_selfix_3))
+    procedural_logic_entries.append(selfix((1.0 - ((1.0 - sym.heaviside(v_1_sT3_1_sT1_ssT1T2_bypass_T1 - 0.0)) * (1.0 - sym.heaviside(v_1_sT3_1_sT1_ssT1T2_bypass_T2 - 0.0)))), output=v_1_sT3_1_sT1_ssT1T2_bypass_proc_selfix_3))
 
     # Assemble the final block from the explicit typed collections above.
     template.block = Block(

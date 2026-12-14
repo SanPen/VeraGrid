@@ -6,7 +6,7 @@ from __future__ import annotations
 import numpy as np
 from typing import Dict, List, Union
 from PySide6 import QtCore, QtWidgets
-from enum import EnumMeta
+from enum import Enum, EnumMeta
 from VeraGrid.Gui.gui_functions import (ComboDelegate, FloatDelegate, ComplexDelegate)
 from VeraGridEngine.Devices.types import ALL_DEV_TYPES
 
@@ -37,7 +37,7 @@ class RosetaObjectsModel(QtCore.QAbstractTableModel):
         """
         QtCore.QAbstractTableModel.__init__(self, parent)
 
-        self.parent: QtWidgets.QTableView = parent
+        self.parent: QtWidgets.QTableView | None = parent
 
         self.attributes = list(editable_headers.keys())
 
@@ -72,6 +72,10 @@ class RosetaObjectsModel(QtCore.QAbstractTableModel):
         Set the cell editor types depending on the attribute_types array
         :return:
         """
+        if self.parent is None:
+            return
+        else:
+            pass
 
         if self.transposed:
             F = self.parent.setItemDelegateForRow
@@ -94,12 +98,12 @@ class RosetaObjectsModel(QtCore.QAbstractTableModel):
                 F(i, delegate)
 
             elif tpe is None:
-                F(i, None)
+                F(i, QtWidgets.QStyledItemDelegate(self.parent))
                 if len(self.non_editable_attributes) == 0:
                     self.non_editable_attributes.append(self.attributes[i])
 
-            elif isinstance(tpe, EnumMeta):
-                objects = list(tpe)
+            elif isinstance(tpe, type) and issubclass(tpe, Enum):
+                objects: list[Enum] = list(tpe)
                 values = [x.value for x in objects]
                 delegate = ComboDelegate(self.parent, objects, values)
                 F(i, delegate)
@@ -112,7 +116,7 @@ class RosetaObjectsModel(QtCore.QAbstractTableModel):
             #     F(i, delegate)
 
             else:
-                F(i, None)
+                F(i, QtWidgets.QStyledItemDelegate(self.parent))
 
     def update(self):
         """
@@ -356,7 +360,8 @@ class RosetaObjectsModel(QtCore.QAbstractTableModel):
             data = data.astype(str)
 
             # header first
-            txt = '\t' + '\t'.join(columns) + '\n'
+            header_strs: list[str] = [str(col) if col is not None else "" for col in columns]
+            txt = '\t' + '\t'.join(header_strs) + '\n'
 
             # data
             for t, index_value in enumerate(index):

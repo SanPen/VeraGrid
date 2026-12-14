@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "mode": 0,
+      "Inom": 2.0,
+      "initialization_code": 0,
+      "outputs": {
+        "s:i1r": -1.7667107766874066,
+        "s:i1i": -1.0200109425070194
+      }
+    },
+    {
+      "mode": 1,
+      "Inom": 2.0,
+      "initialization_code": 0,
+      "outputs": {
+        "s:i1r": -0.7480080245005039,
+        "s:i1i": -0.4318626343040472
+      }
+    },
+    {
+      "mode": 2,
+      "Inom": 2.0,
+      "initialization_code": 0,
+      "outputs": {
+        "s:i1r": -0.8833553883437033,
+        "s:i1i": -0.5100054712535097
+      }
+    }
+  ],
+  "converter_rating": {
+    "Snom": 450.0,
+    "Unom": 110.0,
+    "terminal_voltage": 110.0
+  },
+  "restored": {
+    "i_mode": 0,
+    "Inom": 1.0
+  },
+  "temporary_meter_deleted": true
+}

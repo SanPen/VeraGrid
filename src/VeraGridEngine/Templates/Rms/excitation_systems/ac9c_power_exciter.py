@@ -44,6 +44,8 @@ def substitute_component_input(block: Block, port: Var, signal: Expr) -> None:
     substitution: dict[Var, Expr] = dict(((port, signal),))
     block.state_eqs = [equation.subs(substitution) for equation in block.state_eqs]
     block.algebraic_eqs = [equation.subs(substitution) for equation in block.algebraic_eqs]
+    block.state_limits = {variable: tuple(expression.subs(substitution) for expression in limits)
+                          for variable, limits in block.state_limits.items()}
     block.inequalities = [equation.subs(substitution) for equation in block.inequalities]
     block.event_dict = dict(
         (parameter, expression.subs(substitution))

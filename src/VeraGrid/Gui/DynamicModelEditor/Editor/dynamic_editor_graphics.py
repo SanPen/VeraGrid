@@ -11,7 +11,7 @@ from typing import Dict, List, Optional, TYPE_CHECKING, Tuple, TypeAlias
 
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QPointF, Qt
-from PySide6.QtGui import QColor, QBrush, QPainter, QPainterPath, QPen, QAction, QPolygonF
+from PySide6.QtGui import QColor, QBrush, QPainter, QPainterPath, QPainterPathStroker, QPen, QAction, QPolygonF
 from PySide6.QtWidgets import QAbstractGraphicsShapeItem, QApplication, QColorDialog, QGraphicsEllipseItem, \
     QGraphicsItem, \
     QGraphicsPathItem, QGraphicsPolygonItem, QGraphicsRectItem, QGraphicsScene, \
@@ -21,7 +21,11 @@ from PySide6.QtCore import Signal
 
 import VeraGrid.Gui.gui_functions as gf
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
-from VeraGridEngine.Devices.Diagrams.block_diagram import BlockDiagram, BlockDiagramNode
+from VeraGridEngine.Devices.Diagrams.block_diagram import (
+    BlockDiagram,
+    BlockDiagramNode,
+    BlockDiagramSignalPair,
+)
 from VeraGridEngine.Devices.types import ALL_DEV_TYPES
 from VeraGridEngine.enumerations import (
     BlockType,
@@ -37,6 +41,7 @@ from VeraGridEngine.enumerations import (
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import Var, Expr, BinOp, UnOp
 from VeraGridEngine.enumerations import DynamicSimulationMode
+from VeraGrid.Gui.DynamicModelEditor.Editor.interface_port_roles import get_root_input_display_name
 if TYPE_CHECKING:
     from VeraGrid.Gui.DynamicModelEditor.Editor.dynamic_block_editor import DynamicBlockEditorGUI
 else:
@@ -64,14 +69,16 @@ def get_signal_pair_suffix(
         is_signal_input: bool,
 ) -> str | None:
     """
-    Return the persistent suffix used to associate one From/To signal pair.
+    Return the legacy-compatible suffix encoded in a From/To block name.
 
     Both historical names (``From_1``/``To_1``) and current names
-    (``From1``/``To1``) are accepted. The visible PairedItem label is not
-    used because it follows the propagated variable name and therefore changes
-    whenever the signal is reconnected.
+    (``From1``/``To1``) are accepted. Current signal-pair ownership never
+    depends on this suffix; it is retained for legacy migration, counter
+    recovery, and readable names for duplicated To blocks. The visible
+    PairedItem label is not used because it follows the propagated variable
+    name and therefore changes whenever the signal is reconnected.
 
-    :param block_name: Persistent symbolic block name.
+    :param block_name: Symbolic block name stored in the diagram.
     :param is_signal_input: ``True`` for the From/input block.
     :return: Pair suffix, or ``None`` when the block name is not recognizable.
     """
@@ -105,33 +112,37 @@ def duplicate_paired_item(original: PairedItem) -> PairedItem | None:
     :return: Newly created output item, or ``None`` when duplication is invalid.
     """
     editor: DynamicBlockEditorGUI
-    paired_items: List[PairedItem]
-    paired_item: PairedItem
-    signal_input_item: PairedItem | None = None
+    signal_pair: BlockDiagramSignalPair | None
+    signal_input_candidate: QGraphicsItem | None
+    signal_input_item: PairedItem
     canonical_var: Var | None
     pair_suffix: str | None
     block_name: str
     block_model: Block
     new_item: PairedItem
 
-    if original.editor is None or original.is_signal_in or original.paired_items is None:
+    if original.editor is None or original.is_signal_in or original.subsys is None:
         return None
     else:
         editor = original.editor
-        paired_items = original.paired_items
 
-    # A To tag must be associated with exactly one From-side owner. Ignore any
-    # malformed same-side entries that may survive from an older editor session.
-    for paired_item in paired_items:
-        if paired_item.is_signal_in and signal_input_item is None:
-            signal_input_item = paired_item
-        else:
-            pass
-
-    if signal_input_item is None:
+    # Resolve the From owner from persistent structure rather than from the
+    # runtime paired-items cache. Ambiguous or absent ownership cannot be
+    # duplicated safely.
+    signal_pair = editor.diagram.get_signal_pair_by_to_block_uid(
+        to_block_uid=original.subsys.uid,
+    )
+    if signal_pair is None:
         return None
     else:
-        pass
+        signal_input_candidate = editor.get_scene_item_by_block_uid(
+            block_uid=signal_pair.get_from_block_uid(),
+        )
+
+    if isinstance(signal_input_candidate, PairedItem) and signal_input_candidate.is_signal_in:
+        signal_input_item = signal_input_candidate
+    else:
+        return None
 
     canonical_var = signal_input_item.get_signal_var()
     if canonical_var is None or signal_input_item.subsys is None:
@@ -139,8 +150,9 @@ def duplicate_paired_item(original: PairedItem) -> PairedItem | None:
     else:
         pass
 
-    # The symbolic block name is the persistent pair key. The visible item name
-    # follows the connected variable and must never be used for reconstruction.
+    # Preserve the historical FromN/ToN naming convention for readability and
+    # legacy compatibility. Persistent ownership itself is resolved exclusively
+    # from the diagram relation above.
     pair_suffix = get_signal_pair_suffix(
         block_name=signal_input_item.subsys.name,
         is_signal_input=True,
@@ -167,9 +179,13 @@ def duplicate_paired_item(original: PairedItem) -> PairedItem | None:
         paired_items=list((signal_input_item,)),
         position_changed_callback=editor.build_position_changed_callback(block_model.uid),
     )
+    new_item.recolour()
 
     new_item.setPos(original.pos() + QPointF(0.0, 80.0))
-    editor.scene.add_block_item(block_uid=block_model.uid, item=new_item)
+    if editor.scene is not None:
+        editor.scene.add_block_item(block_uid=block_model.uid, item=new_item)
+    else:
+        pass
     editor.diagram.add_node(
         name=block_model.name,
         x=new_item.pos().x(),
@@ -178,36 +194,45 @@ def duplicate_paired_item(original: PairedItem) -> PairedItem | None:
         device_uid=block_model.uid,
     )
 
-    # The editor normalizes the symbolic variable object and migrates any
-    # VarFactory propagation edges owned by a legacy output identity.
+    # The graphical family is persisted independently from the symbolic Var.
+    # This keeps duplication stable even when subsequent wire connections
+    # propagate a different mutable variable identity through the signal.
+    signal_pair_registered: bool = editor.diagram.add_signal_pair(
+        signal_pair_uid=signal_input_item.subsys.uid,
+        from_block_uid=signal_input_item.subsys.uid,
+        to_block_uid=block_model.uid,
+    )
+    if signal_pair_registered:
+        pass
+    else:
+        # A conflicting owner means that the diagram relation is malformed.
+        # Remove only the just-created output so the existing family remains
+        # intact and no unpersisted To tag is left on the canvas.
+        editor.remove_block_item(new_item)
+        return None
 
-    # Not necessary at all
-    ################################################################################3
-    # editor._bind_signal_pair_items(
-    #     signal_input_item=signal_input_item,
-    #     signal_output_items=list((new_item,)),
-    # )
-
-    #####################################################################################
-    # we only need this:
-
+    # Keep the runtime presentation cache symmetric after the structural
+    # relation has been registered successfully.
     signal_input_item.set_paired_item(new_item)
     new_item.set_paired_item(signal_input_item)
 
-
-
     editor.mark_unapplied_changes()
     return new_item
+
 
 def bind_signal_pair_items(
         signal_input_item: PairedItem,
         signal_output_items: List[PairedItem],
 ) -> None:
     """
-    Bind one From tag and its To tags to one authoritative signal variable.
+    Populate the runtime presentation cache for one resolved signal family.
 
-    :param signal_input_item: From/input tag that owns the canonical variable.
-    :param signal_output_items: To/output tags exposing the same signal.
+    The persistent ``BlockDiagramSignalPair`` relation must already have
+    resolved ownership before this function is called. This helper does not
+    compare, replace, or otherwise infer symbolic-variable identities.
+
+    :param signal_input_item: Structurally resolved From/input tag.
+    :param signal_output_items: Structurally resolved To/output tags.
     :return: None.
     """
 
@@ -270,7 +295,7 @@ def _is_dynamic_block_item(item: QGraphicsItem) -> bool:
     :param item: Graphics item being inspected.
     :return: Value produced by the graphics operation.
     """
-    return item.__class__.__name__ in set(("GenericBlockItem", "PairedItem", "BlockItem", "ProtectedConnectionBlockItem", "UnOpItem", "RoundBaseArithmeticOpItem", "RectBaseArithmeticOpItem", "MeasurementsItem",))
+    return item.__class__.__name__ in set(("GenericBlockItem", "PairedItem", "BlockItem", "ProtectedConnectionBlockItem", "InterfacePortItem", "UnOpItem", "RoundBaseArithmeticOpItem", "RectBaseArithmeticOpItem", "MeasurementsItem",))
 
 
 def _expanded_item_scene_rect(item: QGraphicsItem, pos: QPointF, margin: float) -> QtCore.QRectF:
@@ -359,12 +384,16 @@ def _connection_collides_with_block_position(
     return candidate_path.intersects(connection_obstacle_path)
 
 
-def _position_collides_with_blocks(item: QGraphicsItem, pos: QPointF, margin: float) -> bool:
+def _position_collides_with_blocks(item: QGraphicsItem,
+                                   pos: QPointF,
+                                   block_margin: float,
+                                   connection_margin: float) -> bool:
     """Return whether a proposed item overlaps a block or foreign connection.
 
     :param item: Item being positioned.
     :param pos: Proposed scene position.
-    :param margin: Minimum clearance required between both block rectangles.
+    :param block_margin: Minimum clearance required between block rectangles.
+    :param connection_margin: Minimum clearance required from foreign connections.
     :return: ``True`` when any scene obstacle violates the required clearance.
     """
     scene = item.scene()
@@ -373,19 +402,24 @@ def _position_collides_with_blocks(item: QGraphicsItem, pos: QPointF, margin: fl
     else:
         pass
 
-    # Expanding only the moving rectangle makes ``margin`` equal to the real
-    # minimum distance between items. Expanding both rectangles would silently
-    # double the configured clearance.
-    candidate_rect: QtCore.QRectF = _expanded_item_scene_rect(item, pos, margin)
+    # Query the scene with the largest clearance so neither obstacle category
+    # is missed when the two policies use different distances.
+    query_margin: float = max(block_margin, connection_margin)
+    scene_query_rect: QtCore.QRectF = _expanded_item_scene_rect(item, pos, query_margin)
+
+    # Expanding only the moving rectangle makes ``block_margin`` equal to the
+    # real minimum distance between items. Expanding both rectangles would
+    # silently double the configured clearance.
+    block_candidate_rect: QtCore.QRectF = _expanded_item_scene_rect(item, pos, block_margin)
     other: QGraphicsItem
-    for other in scene.items(candidate_rect):
+    for other in scene.items(scene_query_rect):
         is_distinct_root_block: bool = (
             other is not item
             and _is_dynamic_block_item(other)
             and other.parentItem() is None
         )
         if is_distinct_root_block:
-            if candidate_rect.intersects(other.sceneBoundingRect()):
+            if block_candidate_rect.intersects(other.sceneBoundingRect()):
                 return True
             else:
                 pass
@@ -394,7 +428,7 @@ def _position_collides_with_blocks(item: QGraphicsItem, pos: QPointF, margin: fl
                     connection=other,
                     item=item,
                     pos=pos,
-                    margin=margin,
+                    margin=connection_margin,
             ):
                 return True
             else:
@@ -408,13 +442,15 @@ def _resolve_non_overlapping_position(item: GenericBlockItem | PairedItem | Bloc
                                       | RoundBaseArithmeticOpItem | RectBaseArithmeticOpItem | MeasurementsItem,
                                       proposed_pos: QPointF,
                                       reference_pos: QPointF,
-                                      margin: float = 30.0) -> QPointF:
+                                      block_margin: float,
+                                      connection_margin: float) -> QPointF:
     """Resolve a collision-free final position from one drag transaction.
 
     :param item: Movable dynamic block item.
     :param proposed_pos: Position requested by the drag operation.
     :param reference_pos: Authoritative position captured before the drag.
-    :param margin: Clearance maintained between block rectangles.
+    :param block_margin: Clearance maintained between block rectangles.
+    :param connection_margin: Clearance maintained from foreign connections.
     :return: Accepted proposal, an axis-only alternative, or the drag origin.
     """
     if item.scene() is None:
@@ -422,7 +458,12 @@ def _resolve_non_overlapping_position(item: GenericBlockItem | PairedItem | Bloc
     else:
         pass
 
-    if not _position_collides_with_blocks(item, proposed_pos, margin):
+    if not _position_collides_with_blocks(
+            item=item,
+            pos=proposed_pos,
+            block_margin=block_margin,
+            connection_margin=connection_margin,
+    ):
         return proposed_pos
     else:
         pass
@@ -446,7 +487,12 @@ def _resolve_non_overlapping_position(item: GenericBlockItem | PairedItem | Bloc
 
     candidate: QPointF
     for candidate in axis_candidates:
-        if not _position_collides_with_blocks(item, candidate, margin):
+        if not _position_collides_with_blocks(
+                item=item,
+                pos=candidate,
+                block_margin=block_margin,
+                connection_margin=connection_margin,
+        ):
             return candidate
         else:
             pass
@@ -461,19 +507,39 @@ def _handle_block_item_change(item: GenericBlockItem | PairedItem | BlockItem
                               | RoundBaseArithmeticOpItem | RectBaseArithmeticOpItem | MeasurementsItem,
                               change: QGraphicsItem.GraphicsItemChange,
                               value: object) -> object:
-    """Persist the latest collision-free position reported by Qt.
+    """Snap mouse-driven moves to the grid and persist the latest collision-free position.
 
     :param item: Dynamic block item reporting the change.
     :param change: Qt graphics-item change kind.
-    :param value: Opaque Qt change payload returned unchanged.
-    :return: Original Qt change payload.
+    :param value: Qt change payload; a proposed position may be snapped to the grid.
+    :return: Qt change payload to apply.
     """
+    scene_of_item: QGraphicsScene | None = item.scene()
+    if (change == QGraphicsItem.GraphicsItemChange.ItemPositionChange
+            and isinstance(value, QPointF)
+            and scene_of_item is not None
+            and scene_of_item.mouseGrabberItem() is not None
+            and (scene_of_item.mouseGrabberItem() is item or item.isSelected())
+            and item.editor.diagram.grid_enabled):
+        # Like the schematic editor, a block dragged with the mouse jumps from
+        # grid point to grid point, so its wires preview on the grid too. The
+        # grabber check leaves programmatic moves (loading, creation) untouched;
+        # every selected block of a multi-block drag snaps the same way.
+        value = item.editor.snap_scene_position(value)
+    else:
+        pass
+
     position_was_committed: bool = change in (
         QGraphicsItem.GraphicsItemChange.ItemPositionHasChanged,
         QGraphicsItem.GraphicsItemChange.ItemScenePositionHasChanged,
     )
     if position_was_committed:
-        if not _position_collides_with_blocks(item, item.pos(), 30.0):
+        if not _position_collides_with_blocks(
+                item=item,
+                pos=item.pos(),
+                block_margin=EditorGraphicsCommonFeatures.BLOCK_BLOCK_CLEARANCE,
+                connection_margin=EditorGraphicsCommonFeatures.BLOCK_WIRE_CLEARANCE,
+        ):
             item._last_valid_pos = QPointF(item.pos())
         else:
             pass
@@ -554,12 +620,14 @@ def _notify_block_item_manual_route_drag(item: GenericBlockItem | PairedItem | B
 def _finalize_block_drop(item: GenericBlockItem | PairedItem | BlockItem
                          | RoundBaseArithmeticOpItem | RectBaseArithmeticOpItem | MeasurementsItem,
                          reference_pos: QPointF,
-                         margin: float = 30.0) -> None:
+                         block_margin: float,
+                         connection_margin: float) -> None:
     """Resolve a final block position and update its incident paths.
 
     :param item: Dynamic block completing a drag operation.
     :param reference_pos: Authoritative item position captured before the drag.
-    :param margin: Minimum clearance maintained from neighbouring blocks.
+    :param block_margin: Minimum clearance maintained from neighbouring blocks.
+    :param connection_margin: Minimum clearance maintained from foreign connections.
     :return: None.
     """
     if item.scene() is None:
@@ -567,11 +635,14 @@ def _finalize_block_drop(item: GenericBlockItem | PairedItem | BlockItem
     else:
         pass
     current_pos: QPointF = QPointF(item.pos())
+    # The released position snaps to the grid before overlap resolution, so
+    # an accepted drop lands on the grid together with its ports.
     corrected_pos: QPointF = _resolve_non_overlapping_position(
         item=item,
-        proposed_pos=current_pos,
+        proposed_pos=item.editor.snap_scene_position(current_pos),
         reference_pos=reference_pos,
-        margin=margin,
+        block_margin=block_margin,
+        connection_margin=connection_margin,
     )
     if corrected_pos != current_pos:
         item.setPos(corrected_pos)
@@ -602,7 +673,12 @@ def _complete_block_drag(item: GenericBlockItem | PairedItem | BlockItem
         # Resolve only the released position. Movement remains unrestricted
         # during the drag, while an invalid drop returns to the authoritative
         # transaction origin when neither axis-only alternative is available.
-        _finalize_block_drop(item=item, reference_pos=drag_start_position)
+        _finalize_block_drop(
+            item=item,
+            reference_pos=drag_start_position,
+            block_margin=EditorGraphicsCommonFeatures.BLOCK_BLOCK_CLEARANCE,
+            connection_margin=EditorGraphicsCommonFeatures.BLOCK_WIRE_CLEARANCE,
+        )
         _notify_block_item_manual_route_drag(item, started=False)
 
         # Every connection is synchronized exactly once at the final endpoint
@@ -645,6 +721,7 @@ class EditorGraphicsDefaultsDark:
     BLOCK_COMPACT_PORT_ROW_HEIGHT: float = 14.0
     BLOCK_COMPACT_PORT_SECTION_PADDING: float = 6.0
     PORT_ITEM_COLOR: QColor = QColor("#e1f7ff")
+    GRID_DOT_COLOR: QColor = QColor(225, 247, 255, 90)
     VALIDATION_HICHLIGHTED_BORDER = QColor("#b42318")
 
 
@@ -671,6 +748,7 @@ class EditorGraphicsDefaultsLight:
     BLOCK_COMPACT_PORT_ROW_HEIGHT: float = 14.0
     BLOCK_COMPACT_PORT_SECTION_PADDING: float = 6.0
     PORT_ITEM_COLOR: QColor = QColor("#03384f")
+    GRID_DOT_COLOR: QColor = QColor(170, 170, 170, 180)
     VALIDATION_HICHLIGHTED_BORDER = QColor("#b42318")
 
 
@@ -682,12 +760,23 @@ class EditorGraphicsCommonFeatures:
     dirtyStateChanged = Signal(bool)
     WIRE_ELBOW_OFFSET: float = 36.0
     WIRE_TERMINAL_STUB_LENGTH: float = 18.0
-    WIRE_BLOCK_CLEARANCE: float = 18.0
-    WIRE_BLOCK_MARGIN: float = 8.0
+    BLOCK_BLOCK_CLEARANCE: float = 20.0
+    BLOCK_WIRE_CLEARANCE: float = 12.0
     PORT_LABEL_MAX_CHARS: int = 12
     BLOCK_HEADER_HEIGHT: float = 30.0
     BLOCK_PORT_ROW_HEIGHT: float = 20.0
     BLOCK_PORT_SECTION_PADDING: float = 10.0
+    # The grid is not configurable: its spacing comes from the port layout.
+    # Half a port row lets ports, which sit on full or half rows, land on it.
+    GRID_SPACING: float = BLOCK_PORT_ROW_HEIGHT / 2.0
+    # Distance, in scene units, at which a dragged segment snaps onto the line
+    # of a parallel segment of its route. Half the grid spacing keeps one of
+    # the two nearest grid lines always within reach of an off-grid line.
+    SEGMENT_ALIGNMENT_DISTANCE: float = GRID_SPACING / 2.0
+    # Distance, in screen pixels, at which a free input attracts a new wire.
+    PORT_ATTRACTION_RADIUS: float = 20.0
+    # Distance, in scene units, at which a wire reacts to the pointer.
+    WIRE_HIT_TOLERANCE: float = 12.0
     BLOCK_MIN_WIDTH: float = 160.0
     BLOCK_MIN_HEIGHT: float = 70.0
     BLOCK_COMPACT_MIN_WIDTH: float = 100.0
@@ -703,6 +792,26 @@ class EditorGraphicsCommonFeatures:
     PARAMETER_EDITABLE_ROLE: int = int(QtCore.Qt.ItemDataRole.UserRole) + 501
     LIBRARY_SEARCH_TEXT_ROLE: int = int(QtCore.Qt.ItemDataRole.UserRole) + 502
     BLOCK_SEARCH_ROLE: int = int(QtCore.Qt.ItemDataRole.UserRole) + 503
+
+
+def fit_block_size_to_grid(width: float, height: float) -> tuple[float, float]:
+    """Round block dimensions up so the block edges and its centre fall on the grid.
+
+    The width becomes a whole number of grid steps, so the ports on the right
+    edge share the grid columns of the left edge. The height becomes a whole
+    number of port rows (two grid steps), so a single centred side port also
+    lands on a grid row. The grid is fixed by the port rows, so every block
+    follows this rule whether or not the grid is displayed.
+
+    :param width: Width required by the block content.
+    :param height: Height required by the block content.
+    :return: Grid-compatible ``(width, height)``, never smaller than requested.
+    """
+    width_step: float = EditorGraphicsCommonFeatures.GRID_SPACING
+    height_step: float = 2.0 * EditorGraphicsCommonFeatures.GRID_SPACING
+    # The small tolerance keeps exact multiples unchanged despite float noise.
+    return (math.ceil(width / width_step - 1e-9) * width_step,
+            math.ceil(height / height_step - 1e-9) * height_step)
 
 
 class BlockPositionChangedCallback:
@@ -860,7 +969,7 @@ class ResizeHandle(QGraphicsItem):
         :param value: Opaque Qt value, normally a proposed position.
         :return: Bounded position or the base-class result.
         """
-        if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange:
+        if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange and isinstance(value, QPointF):
             if self.block.resizing_from_handle:
                 new_pos: QPointF = value
                 min_width: float
@@ -890,12 +999,14 @@ class PortItem(QAbstractGraphicsShapeItem):
         "index",
         "total",
         "base_var",
+        "_hovered",
+        "_attracting",
     )
 
     _CORNER_RADIUS: float = 2.0
 
     def __init__(self,
-                 subsystem: BlockItem | GenericBlockItem | PairedItem | RoundBaseArithmeticOpItem | RectBaseArithmeticOpItem,
+                 subsystem: BlockItem | GenericBlockItem | PairedItem | RoundBaseArithmeticOpItem | RectBaseArithmeticOpItem | MeasurementsItem,
                  editor: DynamicBlockEditorGUI,
                  is_input: bool,
                  index: int,
@@ -925,6 +1036,12 @@ class PortItem(QAbstractGraphicsShapeItem):
         self.index: int = index
         self.total: int = total
         self.base_var: Var | None = None
+
+        # A connected output is drawn only under the pointer; the flag is the
+        # only state paint() needs to make that decision.
+        self._hovered: bool = False
+        # An input attracting the wire being drawn is highlighted.
+        self._attracting: bool = False
 
         self.setPos(0, 0)
 
@@ -1002,10 +1119,20 @@ class PortItem(QAbstractGraphicsShapeItem):
         :param widget: Optional target widget.
         :return: None.
         """
-        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        painter.setBrush(self.brush())
-        painter.setPen(self.pen())
-        painter.drawPath(self._path)
+        if not self.is_input and self.is_connected() and not self._hovered:
+            # A connected output stays visible to Qt, so it can still be found
+            # and dragged for fan-out, but it is only drawn under the pointer.
+            pass
+        else:
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            painter.setBrush(self.brush())
+            if self._attracting:
+                # The input that will receive the wire being drawn stands out
+                # with the selection colour of the active palette.
+                painter.setPen(QPen(self.editor.colors_palet.BLOCK_BORDER_SELECTED, 2))
+            else:
+                painter.setPen(self.pen())
+            painter.drawPath(self._path)
 
     def hoverEnterEvent(self, event: QtWidgets.QGraphicsSceneHoverEvent) -> None:
         """Apply the hover interaction state when the pointer enters the item.
@@ -1014,6 +1141,9 @@ class PortItem(QAbstractGraphicsShapeItem):
         :return: None.
         """
         QApplication.setOverrideCursor(Qt.CursorShape.PointingHandCursor)
+        # Reveal a connected output while the pointer is over it.
+        self._hovered = True
+        self.update()
 
     def hoverLeaveEvent(self, event: QtWidgets.QGraphicsSceneHoverEvent) -> None:
         """Restore the normal interaction state when the pointer leaves the item.
@@ -1022,6 +1152,18 @@ class PortItem(QAbstractGraphicsShapeItem):
         :return: None.
         """
         QApplication.restoreOverrideCursor()
+        # Conceal a connected output again once the pointer leaves it.
+        self._hovered = False
+        self.update()
+
+    def set_attracting(self, attracting: bool) -> None:
+        """Mark whether this input attracts the wire being drawn.
+
+        :param attracting: Whether the port is the current attraction target.
+        :return: None.
+        """
+        self._attracting = attracting
+        self.update()
 
     def is_connected(self) -> bool:
         """Return whether this endpoint owns at least one connection.
@@ -1033,15 +1175,47 @@ class PortItem(QAbstractGraphicsShapeItem):
         else:
             return False
 
+    def set_block_position(self, x_pos: float, y_pos: float) -> None:
+        """Place the port in its block's coordinates, on a grid line of the block.
+
+        Only the coordinate along the block edge snaps, so the port never leaves
+        the edge: ``y`` for side ports and ``x`` for the rotated top and bottom
+        ports. Block sizes are whole grid steps, so the edges are grid lines
+        too. With the block itself on the grid the port lands on a grid point,
+        which keeps the wire leaving it, and the router elbows on that wire,
+        on the grid as well. The layout does not depend on whether the grid is
+        displayed, so enabling it never resizes or relays out a block.
+
+        :param x_pos: Requested x in the block's coordinates.
+        :param y_pos: Requested y in the block's coordinates.
+        :return: None.
+        """
+        spacing: float = EditorGraphicsCommonFeatures.GRID_SPACING
+        if self.rotation() == 0.0:
+            y_pos = round(y_pos / spacing) * spacing
+        else:
+            x_pos = round(x_pos / spacing) * spacing
+        self.setPos(x_pos, y_pos)
+
     def update_port_visibility(self) -> None:
-        """Hide connected interface tags and show disconnected ones.
+        """Hide connected inputs and keep outputs available for more connections.
+
+        An input admits a single connection, so it is hidden once connected.
+        An output may feed several inputs: it stays visible to Qt, so the scene
+        still finds it under the pointer, and paint() only draws it on hover
+        while it is connected.
 
         :return: None.
         """
-        if self.connections is not None and len(self.connections) > 0:
-            self.setVisible(False)
+        if self.is_input:
+            if self.connections is not None and len(self.connections) > 0:
+                self.setVisible(False)
+            else:
+                self.setVisible(True)
         else:
             self.setVisible(True)
+            # The connection state changed, so the drawing decision must be repainted.
+            self.update()
 
 class BranchingItem(QGraphicsEllipseItem):
     """Movable junction used to branch one visible dynamic connection."""
@@ -1304,7 +1478,7 @@ class ConnectionItem(QGraphicsPathItem):
     def find_segment_at_scene_position(
             self,
             pos: QPointF,
-            threshold: float = 12.0,
+            threshold: float = EditorGraphicsCommonFeatures.WIRE_HIT_TOLERANCE,
             editable_only: bool = True,
     ) -> tuple[int, bool]:
         """
@@ -1411,7 +1585,28 @@ class ConnectionItem(QGraphicsPathItem):
 
         return -1, False
 
-    def _segment_hit_test(self, pos: QPointF, threshold: float = 12.0) -> tuple:
+    def shape(self) -> QPainterPath:
+        """Return the area where the wire reacts to the pointer: a band along its segments.
+
+        The default shape of an open path also contains the polygon that closes
+        it, so a bent wire would capture clicks over the whole area between its
+        segments and steal them from other wires below.
+
+        :return: Band of the hit tolerance around every segment.
+        """
+        stroker: QPainterPathStroker = QPainterPathStroker()
+        stroker.setWidth(2.0 * EditorGraphicsCommonFeatures.WIRE_HIT_TOLERANCE)
+        return stroker.createStroke(self.path())
+
+    def boundingRect(self) -> QtCore.QRectF:
+        """Return a rectangle that contains the whole interaction band of the wire.
+
+        :return: Path bounds enlarged by the hit tolerance.
+        """
+        tolerance: float = EditorGraphicsCommonFeatures.WIRE_HIT_TOLERANCE
+        return super().boundingRect().adjusted(-tolerance, -tolerance, tolerance, tolerance)
+
+    def _segment_hit_test(self, pos: QPointF, threshold: float = EditorGraphicsCommonFeatures.WIRE_HIT_TOLERANCE) -> tuple:
         """
         Return the editable segment under one scene position.
 
@@ -1470,15 +1665,30 @@ class ConnectionItem(QGraphicsPathItem):
                     engine_delta_x: float = 0.0
                     engine_delta_y: float = 0.0
 
-                    if abs(segment_end.x() - segment_start.x()) < 1.0:
-                        engine_delta_x = new_pos_for_engine.x() - self._drag_start_scene_pos.x()
-                    else:
-                        pass
+                    if self.editor.diagram.grid_enabled:
+                        # With the grid the segment follows the pointer snapped
+                        # to the grid, measured from the segment itself: small
+                        # incremental deltas would otherwise round to zero.
+                        snapped_pos: QPointF = self.editor.snap_scene_position(new_pos_for_engine)
+                        if abs(segment_end.x() - segment_start.x()) < 1.0:
+                            engine_delta_x = snapped_pos.x() - segment_start.x()
+                        else:
+                            pass
 
-                    if abs(segment_end.y() - segment_start.y()) < 1.0:
-                        engine_delta_y = new_pos_for_engine.y() - self._drag_start_scene_pos.y()
+                        if abs(segment_end.y() - segment_start.y()) < 1.0:
+                            engine_delta_y = snapped_pos.y() - segment_start.y()
+                        else:
+                            pass
                     else:
-                        pass
+                        if abs(segment_end.x() - segment_start.x()) < 1.0:
+                            engine_delta_x = new_pos_for_engine.x() - self._drag_start_scene_pos.x()
+                        else:
+                            pass
+
+                        if abs(segment_end.y() - segment_start.y()) < 1.0:
+                            engine_delta_y = new_pos_for_engine.y() - self._drag_start_scene_pos.y()
+                        else:
+                            pass
 
                     if self.editor.move_connection_segment_with_routing_graph(
                             self,
@@ -1486,7 +1696,15 @@ class ConnectionItem(QGraphicsPathItem):
                             delta_x=engine_delta_x,
                             delta_y=engine_delta_y,
                     ):
-                        self._drag_start_scene_pos = QPointF(new_pos_for_engine)
+                        if self.path().elementCount() == len(original_elements_for_engine):
+                            self._drag_start_scene_pos = QPointF(new_pos_for_engine)
+                        else:
+                            # The segment snapped onto a parallel one and the
+                            # router removed the elbows that no longer bend:
+                            # the dragged segment no longer exists, so the
+                            # drag ends at the aligned position.
+                            self._dragging_segment = -1
+                            self._drag_start_scene_pos = None
                         event.accept()
                         return
                     else:
@@ -1663,7 +1881,7 @@ class ElbowItem(QGraphicsEllipseItem):
         :param value: Opaque value associated with the Qt change.
         :return: Value produced by the graphics operation.
         """
-        if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange:
+        if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange and isinstance(value, QPointF):
             scene = self.connection_item.scene()
             if scene is not None:
                 rect = scene.sceneRect()
@@ -1719,6 +1937,20 @@ class ElbowItem(QGraphicsEllipseItem):
         :return: None.
         """
         super().contextMenuEvent(event)
+
+
+def show_menu_shortcut(action: QAction, key_sequence: QtGui.QKeySequence) -> None:
+    """Display the keyboard shortcut of one context-menu entry.
+
+    Every canvas shortcut also has a menu entry; showing the keys next to the
+    entry tells the user both ways of running the same action.
+
+    :param action: Context-menu entry.
+    :param key_sequence: Shortcut that runs the same action on the canvas.
+    :return: None.
+    """
+    action.setShortcut(key_sequence)
+    action.setShortcutVisibleInContextMenu(True)
 
 
 class EditableBlockNameItem(QGraphicsTextItem):
@@ -1845,7 +2077,9 @@ class GenericBlockItem(QGraphicsRectItem):
                  api_object: ALL_DEV_TYPES,
                  mode: DynamicSimulationMode,
                  name: str,
-                 position_changed_callback: BlockPositionChangedCallback | None = None) -> None:
+                 position_changed_callback: BlockPositionChangedCallback | None = None,
+                 show_inputs: bool = True,
+                 show_outputs: bool = True) -> None:
         """
         Create one resizable graphics item for a symbolic block.
 
@@ -1856,6 +2090,8 @@ class GenericBlockItem(QGraphicsRectItem):
         :param mode: RMS or EMT editing mode used to configure the item.
         :param name: Display name written below the block.
         :param position_changed_callback: Optional callback used to persist position changes.
+        :param show_inputs: Whether symbolic inputs receive visible ports.
+        :param show_outputs: Whether symbolic outputs receive visible ports.
         :return: None.
         """
         super().__init__(0, 0, 100, 60)
@@ -1892,8 +2128,8 @@ class GenericBlockItem(QGraphicsRectItem):
 
         self.update_name_position()
 
-        n_inputs = len(self.subsys.in_vars)
-        n_outputs = len(self.subsys.out_vars)
+        n_inputs: int = len(self.subsys.in_vars) if show_inputs else 0
+        n_outputs: int = len(self.subsys.out_vars) if show_outputs else 0
         self.inputs = [PortItem(self, self.editor, True, i, n_inputs) for i in range(n_inputs)]
         self.outputs = [PortItem(self, self.editor, False, i, n_outputs) for i in range(n_outputs)]
         for port_item in self.inputs:
@@ -2039,7 +2275,10 @@ class GenericBlockItem(QGraphicsRectItem):
         min_width: float
         min_height: float
         min_width, min_height = self.get_minimum_block_size()
-        QGraphicsRectItem.setRect(self, 0, 0, max(width, min_width), max(height, min_height))
+        grid_width: float
+        grid_height: float
+        grid_width, grid_height = fit_block_size_to_grid(width=max(width, min_width), height=max(height, min_height))
+        QGraphicsRectItem.setRect(self, 0, 0, grid_width, grid_height)
         self.update_ports()
         self.update_handle_position()
         self.update_name_position()
@@ -2051,7 +2290,10 @@ class GenericBlockItem(QGraphicsRectItem):
         """
         rect = self.rect()
         self.resizing_from_handle = False
-        self.resize_handle.setPos(rect.width() - 9, rect.height() - 9)
+        if self.resize_handle is not None:
+            self.resize_handle.setPos(rect.width() - 9, rect.height() - 9)
+        else:
+            pass
         self.resizing_from_handle = True
 
     def update_name_position(self) -> None:
@@ -2125,10 +2367,13 @@ class GenericBlockItem(QGraphicsRectItem):
         :return: Value produced by the graphics operation.
         """
         port_rows: int = max(len(self.inputs), len(self.outputs), 1)
+        # Generic blocks define the canonical vertical grid followed by every
+        # other rectangular multi-port representation.
         min_height: float = max(
             EditorGraphicsCommonFeatures.BLOCK_MIN_HEIGHT,
-            EditorGraphicsCommonFeatures.BLOCK_HEADER_HEIGHT + EditorGraphicsCommonFeatures.BLOCK_PORT_SECTION_PADDING +
-            port_rows * EditorGraphicsCommonFeatures.BLOCK_PORT_ROW_HEIGHT
+            EditorGraphicsCommonFeatures.BLOCK_HEADER_HEIGHT
+            + EditorGraphicsCommonFeatures.BLOCK_PORT_SECTION_PADDING
+            + float(port_rows) * EditorGraphicsCommonFeatures.BLOCK_PORT_ROW_HEIGHT,
         )
 
         input_label_width = 0.0
@@ -2156,7 +2401,10 @@ class GenericBlockItem(QGraphicsRectItem):
         min_width: float
         min_height: float
         min_width, min_height = self.get_minimum_block_size()
-        QGraphicsRectItem.setRect(self, 0, 0, min_width, min_height)
+        grid_width: float
+        grid_height: float
+        grid_width, grid_height = fit_block_size_to_grid(width=min_width, height=min_height)
+        QGraphicsRectItem.setRect(self, 0, 0, grid_width, grid_height)
         self.update_ports()
         self.update_handle_position()
         self.update_name_position()
@@ -2209,10 +2457,10 @@ class GenericBlockItem(QGraphicsRectItem):
         port: PortItem
         for i, port in enumerate(self.inputs):
             spacing = self.rect().height() / (len(self.inputs) + 1)
-            port.setPos(0, spacing * (i + 1))
+            port.set_block_position(0, spacing * (i + 1))
         for i, port in enumerate(self.outputs):
             spacing = self.rect().height() / (len(self.outputs) + 1)
-            port.setPos(self.rect().width(), spacing * (i + 1))
+            port.set_block_position(self.rect().width(), spacing * (i + 1))
 
         label_item: QGraphicsTextItem
         for i, label_item in enumerate(self.input_labels):
@@ -2289,7 +2537,7 @@ class GenericBlockItem(QGraphicsRectItem):
         :return: Value produced by the graphics operation.
         """
         value = _handle_block_item_change(self, change, value)
-        if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange:
+        if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange and isinstance(value, QPointF):
             if self.position_changed_callback is not None:
                 self.position_changed_callback(value.x(), value.y())
             else:
@@ -2310,12 +2558,12 @@ class GenericBlockItem(QGraphicsRectItem):
 
 
 class PairedItem(QGraphicsPolygonItem):
-    """Named From/To signal tag paired with equivalent tags in the scene."""
+    """Named From/To tag with a structural owner and a runtime display cache."""
 
     __slots__ = ()
 
     _LABEL_W: float = 70.0
-    _LABEL_H: float = 28.0
+    _LABEL_H: float = 40.0
     _NOTCH_DEPTH: float = 6.0
     _TIP_BASE: float = 20.0
 
@@ -2336,7 +2584,7 @@ class PairedItem(QGraphicsPolygonItem):
         :param mode: Dynamic simulation mode.
         :param name: Visible block name.
         :param editor: Owning dynamic editor.
-        :param paired_items: Other graphics items sharing the same signal identity.
+        :param paired_items: Related graphics items cached for display refreshes.
         :param position_changed_callback: Typed callback used to persist movement.
         :return: None.
         """
@@ -2434,7 +2682,7 @@ class PairedItem(QGraphicsPolygonItem):
         if self.is_signal_in:
             if self.inputs:
                 port = self.inputs[0]
-                port.setPos(0.0, half)
+                port.set_block_position(0.0, half)
             else:
                 pass
             body_left = tip
@@ -2442,7 +2690,7 @@ class PairedItem(QGraphicsPolygonItem):
         else:
             if self.outputs:
                 port = self.outputs[0]
-                port.setPos(w, half)
+                port.set_block_position(w, half)
             else:
                 pass
             body_left = notch
@@ -2622,7 +2870,7 @@ class PairedItem(QGraphicsPolygonItem):
         :return: Value produced by the graphics operation.
         """
         value = _handle_block_item_change(self, change, value)
-        if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange:
+        if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange and isinstance(value, QPointF):
             if self.position_changed_callback is not None:
                 self.position_changed_callback(value.x(), value.y())
             else:
@@ -2646,23 +2894,49 @@ class PairedItem(QGraphicsPolygonItem):
 
         :return: None.
         """
-        scene = self.scene()
-        if scene is None:
+        scene: QGraphicsScene | None = self.scene()
+        signal_pair: BlockDiagramSignalPair | None
+        signal_pair_item: QGraphicsItem | None
+        to_block_uid: int
+
+        if scene is None or self.editor is None or self.subsys is None:
             return
         else:
             pass
 
         scene.clearSelection()
-        self.setSelected(True)
 
-        if self.paired_items:
-            for item in self.paired_items:
-                if item is not None:
-                    item.setSelected(True)
+        # The persisted diagram relation is authoritative. Runtime Python
+        # references are only a presentation cache and may be stale after a
+        # rebuild, so they must not decide which tags are highlighted.
+        if self.is_signal_in:
+            signal_pair = self.editor.diagram.get_signal_pair(
+                signal_pair_uid=self.subsys.uid,
+            )
+        else:
+            signal_pair = self.editor.diagram.get_signal_pair_by_to_block_uid(
+                to_block_uid=self.subsys.uid,
+            )
+
+        if signal_pair is None:
+            self.setSelected(True)
+        else:
+            signal_pair_item = self.editor.get_scene_item_by_block_uid(
+                block_uid=signal_pair.get_from_block_uid(),
+            )
+            if isinstance(signal_pair_item, PairedItem):
+                signal_pair_item.setSelected(True)
+            else:
+                pass
+
+            for to_block_uid in signal_pair.get_to_block_uids():
+                signal_pair_item = self.editor.get_scene_item_by_block_uid(
+                    block_uid=to_block_uid,
+                )
+                if isinstance(signal_pair_item, PairedItem):
+                    signal_pair_item.setSelected(True)
                 else:
                     pass
-        else:
-            pass
 
 
 class BlockItem(QGraphicsRectItem):
@@ -2799,11 +3073,24 @@ class BlockItem(QGraphicsRectItem):
         :return: Value produced by the graphics operation.
         """
         port_rows: int = max(len(self.inputs), len(self.outputs), 1)
-        min_height: float = max(
-            EditorGraphicsCommonFeatures.BLOCK_COMPACT_MIN_HEIGHT,
-            EditorGraphicsCommonFeatures.BLOCK_COMPACT_HEADER_HEIGHT + EditorGraphicsCommonFeatures.BLOCK_COMPACT_PORT_SECTION_PADDING +
-            port_rows * EditorGraphicsCommonFeatures.BLOCK_COMPACT_PORT_ROW_HEIGHT
-        )
+        if port_rows > 1:
+            # Multi-port compact blocks must share the generic vertical grid
+            # so port-to-port bundles remain horizontally aligned.
+            min_height: float = max(
+                EditorGraphicsCommonFeatures.BLOCK_MIN_HEIGHT,
+                EditorGraphicsCommonFeatures.BLOCK_HEADER_HEIGHT
+                + EditorGraphicsCommonFeatures.BLOCK_PORT_SECTION_PADDING
+                + float(port_rows) * EditorGraphicsCommonFeatures.BLOCK_PORT_ROW_HEIGHT,
+            )
+        else:
+            # Single-port interface ovals retain their compact silhouette
+            # because there is no inter-port spacing to synchronize.
+            min_height = max(
+                EditorGraphicsCommonFeatures.BLOCK_COMPACT_MIN_HEIGHT,
+                EditorGraphicsCommonFeatures.BLOCK_COMPACT_HEADER_HEIGHT
+                + EditorGraphicsCommonFeatures.BLOCK_COMPACT_PORT_SECTION_PADDING
+                + port_rows * EditorGraphicsCommonFeatures.BLOCK_COMPACT_PORT_ROW_HEIGHT
+            )
         name_width = len(self.name) * 5
         max_label_length = 0
         if self.subsys:
@@ -2827,7 +3114,10 @@ class BlockItem(QGraphicsRectItem):
         min_width: float
         min_height: float
         min_width, min_height = self.get_minimum_block_size()
-        QGraphicsRectItem.setRect(self, 0, 0, min_width, min_height)
+        grid_width: float
+        grid_height: float
+        grid_width, grid_height = fit_block_size_to_grid(width=min_width, height=min_height)
+        QGraphicsRectItem.setRect(self, 0, 0, grid_width, grid_height)
         self.update_ports()
         # self.update_handle_position()
         self._center_name()
@@ -2948,11 +3238,11 @@ class BlockItem(QGraphicsRectItem):
         port: PortItem
         for i, port in enumerate(self.inputs):
             input_spacing = block_height / (len(self.inputs) + 1)
-            port.setPos(0, input_spacing * (i + 1))
+            port.set_block_position(0, input_spacing * (i + 1))
 
         for i, port in enumerate(self.outputs):
             output_spacing = block_height / (len(self.outputs) + 1)
-            port.setPos(self.rect().width(), output_spacing * (i + 1))
+            port.set_block_position(self.rect().width(), output_spacing * (i + 1))
 
         label_item: QGraphicsTextItem
         for i, label_item in enumerate(self.input_labels):
@@ -3034,7 +3324,7 @@ class BlockItem(QGraphicsRectItem):
         :return: Value produced by the graphics operation.
         """
         value = _handle_block_item_change(self, change, value)
-        if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange:
+        if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange and isinstance(value, QPointF):
             if self.position_changed_callback is not None:
                 self.position_changed_callback(value.x(), value.y())
             else:
@@ -3064,6 +3354,7 @@ class MeasurementsItem(QGraphicsRectItem):
                  editor: DynamicBlockEditorGUI,
                  mode: DynamicSimulationMode,
                  api_object: ALL_DEV_TYPES,
+                 center_label: str | None = None,
                  position_changed_callback: BlockPositionChangedCallback | None = None
                  ) -> None:
         """Initialize the graphics object and its interaction state.
@@ -3073,6 +3364,8 @@ class MeasurementsItem(QGraphicsRectItem):
         :param editor: Owning dynamic editor.
         :param mode: Dynamic simulation mode.
         :param api_object: Static network device associated with the model.
+        :param center_label: Optional text displayed inside the block body, such as the
+            measured bus or the source device of an interconnection.
         :param position_changed_callback: Typed callback used to persist movement.
         :return: None.
         """
@@ -3083,6 +3376,15 @@ class MeasurementsItem(QGraphicsRectItem):
         self.mode = mode
         self.name: str = name
         self.name_item = QGraphicsTextItem(self.name, self)
+        self.center_label: str | None = center_label
+        self.center_label_item: QGraphicsTextItem | None = None
+        if self.center_label is not None and self.center_label != "":
+            # The centre text is presentation context rather than part of the
+            # symbolic block name, so it receives its own non-interactive text item.
+            self.center_label_item = QGraphicsTextItem(self.center_label, self)
+            self.center_label_item.setZValue(4)
+        else:
+            pass
         self.position_changed_callback = position_changed_callback
         self.resize_handle: ResizeHandle | None = None
         self.resizing_from_handle: bool = False
@@ -3108,6 +3410,10 @@ class MeasurementsItem(QGraphicsRectItem):
         :return: None.
         """
         self.name_item.setDefaultTextColor(self.editor.colors_palet.BLOCK_TITLE)
+        if self.center_label_item is not None:
+            self.center_label_item.setDefaultTextColor(self.editor.colors_palet.BLOCK_TITLE)
+        else:
+            pass
         self.setBrush(QBrush(self.editor.colors_palet.BLOCK_FILL))
         self.setPen(QPen(self.editor.colors_palet.BLOCK_BORDER, 1))
         for input_label_item in self.input_labels:
@@ -3206,23 +3512,66 @@ class MeasurementsItem(QGraphicsRectItem):
         :return: Value produced by the graphics operation.
         """
         port_rows: int = max(len(self.inputs), len(self.outputs), 1)
-        min_height: float = max(
-            EditorGraphicsCommonFeatures.BLOCK_COMPACT_MIN_HEIGHT,
-            EditorGraphicsCommonFeatures.BLOCK_COMPACT_HEADER_HEIGHT + EditorGraphicsCommonFeatures.BLOCK_COMPACT_PORT_SECTION_PADDING +
-            port_rows * EditorGraphicsCommonFeatures.BLOCK_COMPACT_PORT_ROW_HEIGHT
-        )
+        if port_rows > 1:
+            # Measurements and interconnections use the same vertical grid as
+            # generic blocks so equivalent port indexes line up exactly.
+            min_height: float = max(
+                EditorGraphicsCommonFeatures.BLOCK_MIN_HEIGHT,
+                EditorGraphicsCommonFeatures.BLOCK_HEADER_HEIGHT
+                + EditorGraphicsCommonFeatures.BLOCK_PORT_SECTION_PADDING
+                + float(port_rows) * EditorGraphicsCommonFeatures.BLOCK_PORT_ROW_HEIGHT,
+            )
+        else:
+            # A single measurement port remains compact because its only
+            # attachment is already centred on the block body.
+            min_height = max(
+                EditorGraphicsCommonFeatures.BLOCK_COMPACT_MIN_HEIGHT,
+                EditorGraphicsCommonFeatures.BLOCK_COMPACT_HEADER_HEIGHT
+                + EditorGraphicsCommonFeatures.BLOCK_COMPACT_PORT_SECTION_PADDING
+                + port_rows * EditorGraphicsCommonFeatures.BLOCK_COMPACT_PORT_ROW_HEIGHT
+            )
         name_width = len(self.name) * 5
         max_label_length = 0
         if self.subsys:
             var: Var
             for var in self.subsys.in_vars:
                 max_label_length = max(max_label_length, len(var.name))
+            # Size the body for the text that is drawn, which for a bound
+            # device input is its terminal label rather than the bus name.
+            root_block: Block = self.editor.get_main_block()
             for var in self.subsys.out_vars:
-                max_label_length = max(max_label_length, len(var.name))
+                max_label_length = max(
+                    max_label_length,
+                    len(get_root_input_display_name(variable=var, root_block=root_block)),
+                )
         else:
             pass
-        port_width = max_label_length * 5
-        min_width = max(EditorGraphicsCommonFeatures.BLOCK_COMPACT_MIN_WIDTH, name_width + 10, port_width + 20)
+        port_width: float = float(max_label_length * 5)
+        min_width: float = max(
+            EditorGraphicsCommonFeatures.BLOCK_COMPACT_MIN_WIDTH,
+            float(name_width + 10),
+            port_width + 20.0,
+        )
+        if self.center_label_item is not None:
+            # Reserve independent horizontal bands for the left ports, centre
+            # label, and right ports. This keeps the central label readable for
+            # one-row measurements where all three labels share the same y.
+            input_label_width: float = 0.0
+            output_label_width: float = 0.0
+            label_item: QGraphicsTextItem
+            for label_item in self.input_labels:
+                input_label_width = max(input_label_width, label_item.boundingRect().width())
+            for label_item in self.output_labels:
+                output_label_width = max(output_label_width, label_item.boundingRect().width())
+            center_label_width: float = self.center_label_item.boundingRect().width()
+            center_content_width: float = (
+                40.0
+                + center_label_width
+                + 2.0 * max(input_label_width, output_label_width)
+            )
+            min_width = max(min_width, center_content_width)
+        else:
+            pass
         return min_width, min_height
 
     def resize_to_content(self) -> None:
@@ -3234,10 +3583,31 @@ class MeasurementsItem(QGraphicsRectItem):
         min_width: float
         min_height: float
         min_width, min_height = self.get_minimum_block_size()
-        QGraphicsRectItem.setRect(self, 0, 0, min_width, min_height)
+        grid_width: float
+        grid_height: float
+        grid_width, grid_height = fit_block_size_to_grid(width=min_width, height=min_height)
+        QGraphicsRectItem.setRect(self, 0, 0, grid_width, grid_height)
         self.update_ports()
         # self.update_handle_position()
+        self._center_center_label()
         self._center_name()
+
+    def _center_center_label(self) -> None:
+        """Centre the optional centre label inside the block body.
+
+        :return: None.
+        """
+        if self.center_label_item is not None:
+            # Centre against the final content-derived rectangle so the label
+            # remains stable for measurement types with different port counts.
+            rect: QtCore.QRectF = self.rect()
+            text_rect: QtCore.QRectF = self.center_label_item.boundingRect()
+            self.center_label_item.setPos(
+                (rect.width() - text_rect.width()) / 2.0,
+                (rect.height() - text_rect.height()) / 2.0,
+            )
+        else:
+            pass
 
     def _center_name(self) -> None:
         """Centre the block title below the current body rectangle.
@@ -3276,9 +3646,14 @@ class MeasurementsItem(QGraphicsRectItem):
                 else:
                     pass
 
+            # The outputs of the input boundary are the public inputs of the
+            # device. Once bound they carry the bus variable name, so their
+            # label is resolved against the device terminals instead.
+            root_block: Block = self.editor.get_main_block()
             for i, port in enumerate(self.outputs):
                 port.base_var = self.subsys.out_vars[i]
-                variable_name = self.subsys.out_vars[i].name
+                variable_name = get_root_input_display_name(variable=self.subsys.out_vars[i],
+                                                            root_block=root_block)
                 port.setToolTip(_build_port_tooltip("Output", i, variable_name))
                 if i < len(self.output_labels):
                     label_item = self.output_labels[i]
@@ -3356,11 +3731,11 @@ class MeasurementsItem(QGraphicsRectItem):
         port: PortItem
         for i, port in enumerate(self.inputs):
             input_spacing = block_height / (len(self.inputs) + 1)
-            port.setPos(0, input_spacing * (i + 1))
+            port.set_block_position(0, input_spacing * (i + 1))
 
         for i, port in enumerate(self.outputs):
             output_spacing = block_height / (len(self.outputs) + 1)
-            port.setPos(self.rect().width(), output_spacing * (i + 1))
+            port.set_block_position(self.rect().width(), output_spacing * (i + 1))
 
         label_item: QGraphicsTextItem
         for i, label_item in enumerate(self.input_labels):
@@ -3457,7 +3832,7 @@ class MeasurementsItem(QGraphicsRectItem):
         :return: Value produced by the graphics operation.
         """
         value = _handle_block_item_change(self, change, value)
-        if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange:
+        if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange and isinstance(value, QPointF):
             if self.position_changed_callback is not None:
                 self.position_changed_callback(value.x(), value.y())
             else:
@@ -3479,7 +3854,13 @@ class MeasurementsItem(QGraphicsRectItem):
 
 
 class InterconnectionItem(MeasurementsItem):
-    """Display device-to-device references with the measurement port mechanics."""
+    """Display device-to-device references with the measurement port mechanics.
+
+    Like a library measurement, the source device name is shown inside the
+    block and the block name below it. Each output variable already carries
+    the published signal name (the paired input name plus ``_out``), so the
+    ports show the variable names directly, exactly as every other block does.
+    """
 
     __slots__ = ()
 
@@ -3503,6 +3884,156 @@ class ProtectedConnectionBlockItem(BlockItem):
             return block_model.out_vars[0]
         else:
             return None
+
+
+class InterfacePortItem(ProtectedConnectionBlockItem):
+    """Public port of a composite block, seen from inside that block.
+
+    It is drawn as a capsule so it reads as a connection to the parent
+    diagram, not as a block with equations. The position of the port on the
+    block is written below the capsule, like the name of a block. Double
+    clicking it renames the port variable.
+    """
+
+    __slots__ = ()
+
+    PORT_HEIGHT: float = 26.0
+    MIN_WIDTH: float = 72.0
+    NAME_PADDING: float = 24.0
+    NUMBER_GAP: float = 2.0
+
+    def __init__(self,
+                 var_factory: VarFactory,
+                 name: str,
+                 editor: DynamicBlockEditorGUI,
+                 mode: DynamicSimulationMode,
+                 api_object: ALL_DEV_TYPES,
+                 port_number: int = 1,
+                 position_changed_callback: BlockPositionChangedCallback | None = None
+                 ) -> None:
+        """Create the port shell graphics.
+
+        :param var_factory: Factory that owns symbolic variables.
+        :param name: Visible port name.
+        :param editor: Owning dynamic editor.
+        :param mode: Dynamic simulation mode.
+        :param api_object: Static network device associated with the model.
+        :param port_number: One-based position of the port on its side.
+        :param position_changed_callback: Typed callback used to persist movement.
+        :return: None.
+        """
+        super().__init__(var_factory=var_factory,
+                         name=name,
+                         editor=editor,
+                         mode=mode,
+                         api_object=api_object,
+                         position_changed_callback=position_changed_callback)
+        self.port_number: int = port_number
+        # The port position is a caption below the capsule, as block names are.
+        self.number_item: QGraphicsTextItem = QGraphicsTextItem(str(port_number), self)
+        self.number_item.setDefaultTextColor(self.editor.colors_palet.BLOCK_TITLE)
+
+    def is_input_port(self) -> bool:
+        """Return whether this shell represents a public input of the block.
+
+        :return: ``True`` for an input port (the shell feeds the inside diagram).
+        """
+        if self.subsys is None:
+            return True
+        else:
+            return len(self.subsys.out_vars) == 1 and len(self.subsys.in_vars) == 0
+
+    def set_port_number(self, port_number: int) -> None:
+        """Update the displayed one-based port number.
+
+        :param port_number: One-based position of the port on its side.
+        :return: None.
+        """
+        self.port_number = port_number
+        if self.is_input_port():
+            direction: str = "Input"
+        else:
+            direction = "Output"
+        self.setToolTip(f"{direction} port {port_number}: {self.name}")
+        self.number_item.setPlainText(str(port_number))
+        self._center_name()
+
+    def recolour_mode(self) -> None:
+        """Apply the active editor palette, including the port number caption.
+
+        :return: None.
+        """
+        super().recolour_mode()
+        self.number_item.setDefaultTextColor(self.editor.colors_palet.BLOCK_TITLE)
+
+    def get_minimum_block_size(self) -> tuple[float, float]:
+        """Compute a compact capsule size that fits the port name.
+
+        :return: Minimum ``(width, height)``.
+        """
+        name_width: float = 0.0
+        if self.name_item is not None:
+            name_width = self.name_item.boundingRect().width()
+        else:
+            pass
+        width: float = max(self.MIN_WIDTH, name_width + self.NAME_PADDING)
+        return width, self.PORT_HEIGHT
+
+    def _center_name(self) -> None:
+        """Centre the port name in the capsule and the port number below it.
+
+        :return: None.
+        """
+        if self.name_item is None:
+            return
+        else:
+            pass
+        rect: QtCore.QRectF = self.rect()
+        text_width: float = self.name_item.boundingRect().width()
+        text_height: float = self.name_item.boundingRect().height()
+        self.name_item.setPos((rect.width() - text_width) / 2.0,
+                              (rect.height() - text_height) / 2.0)
+        number_width: float = self.number_item.boundingRect().width()
+        self.number_item.setPos((rect.width() - number_width) / 2.0,
+                                rect.height() + self.NUMBER_GAP)
+
+    def paint(self,
+              painter: QPainter,
+              option: QtWidgets.QStyleOptionGraphicsItem,
+              widget: Optional[QWidget] = None) -> None:
+        """Paint a solid capsule.
+
+        :param painter: Painter supplied by Qt.
+        :param option: Qt style options for the item.
+        :param widget: Optional target widget.
+        :return: None.
+        """
+        body_rect: QtCore.QRectF = self.rect().adjusted(1, 1, -1, -1)
+        radius: float = body_rect.height() / 2.0
+
+        if self._validation_highlighted:
+            border_color: QColor = EditorGraphicsCommonFeatures.VALIDATION_HICHLIGHTED_BORDER
+        elif self.isSelected():
+            border_color = EditorGraphicsCommonFeatures.BLOCK_BORDER_SELECTED
+        else:
+            border_color = self.pen().color()
+
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+        painter.setBrush(self.brush())
+        painter.setPen(QPen(border_color, self.pen().widthF()))
+        painter.drawRoundedRect(body_rect, radius, radius)
+
+    def mouseDoubleClickEvent(self, event: QtWidgets.QGraphicsSceneMouseEvent) -> None:
+        """Rename the port variable on a left-button double click.
+
+        :param event: Incoming Qt event.
+        :return: None.
+        """
+        if event.button() == Qt.MouseButton.LeftButton and self.subsys is not None:
+            self.editor.rename_variable_item(self)
+            event.accept()
+        else:
+            super().mouseDoubleClickEvent(event)
 
 
 class IntegratorItem(BlockItem):
@@ -3662,11 +4193,23 @@ class IntegratorItem(BlockItem):
 
         :return: Width and height required by the current structure.
         """
-        input_count: int = max(len(self.inputs), 1)
-        height: float = max(
-            self.MINIMUM_HEIGHT,
-            18.0 + float(input_count) * self.PORT_ROW_HEIGHT,
-        )
+        port_rows: int = max(len(self.inputs), len(self.outputs), 1)
+        if port_rows > 1:
+            # Configurable hold, reset and bound inputs form a normal vertical
+            # port bundle and therefore follow the generic grid contract.
+            height: float = max(
+                EditorGraphicsCommonFeatures.BLOCK_MIN_HEIGHT,
+                EditorGraphicsCommonFeatures.BLOCK_HEADER_HEIGHT
+                + EditorGraphicsCommonFeatures.BLOCK_PORT_SECTION_PADDING
+                + float(port_rows) * EditorGraphicsCommonFeatures.BLOCK_PORT_ROW_HEIGHT,
+            )
+        else:
+            # The ordinary one-input integrator keeps its compact transfer-
+            # function symbol because its centred ports cannot drift apart.
+            height = max(
+                self.MINIMUM_HEIGHT,
+                18.0 + float(port_rows) * self.PORT_ROW_HEIGHT,
+            )
         return self.WIDTH, height
 
     def _draw_input_annotations(self, painter: QPainter) -> None:
@@ -4118,7 +4661,7 @@ class UnOpItem(BlockItem):
 
     __slots__ = ()
 
-    SIZE: float = 38.0
+    SIZE: float = 40.0
     RADIUS: float = 4.0
 
     _SYMBOL_TEXT: Dict[BlockType, str] = dict(((BlockType.CONST, "k"), (BlockType.ABS, "|x|"), (BlockType.POWER, "x^y"), (BlockType.SIN, "sin"), (BlockType.COS, "cos"), (BlockType.TAN, "tan"), (BlockType.EXP, "exp"), (BlockType.LOG, "ln"), (BlockType.LOG10, "log"), (BlockType.SQRT, "√"), (BlockType.ASIN, "asin"), (BlockType.ACOS, "acos"), (BlockType.ATAN, "atan"), (BlockType.SINH, "sinh"), (BlockType.COSH, "cosh"), (BlockType.TANH, "tanh"), (BlockType.REAL, "Re"), (BlockType.IMAG, "Im"), (BlockType.CONJ, "z*"), (BlockType.ANGLE, "∠"),))
@@ -4203,18 +4746,18 @@ class UnOpItem(BlockItem):
         center_y = rect.height() / 2.0
 
         if self.inputs:
-            self.inputs[0].setPos(0.0, center_y)
+            self.inputs[0].set_block_position(0.0, center_y)
         else:
             pass
         for port in self.inputs[1:]:
-            port.setPos(0.0, center_y)
+            port.set_block_position(0.0, center_y)
 
         if self.outputs:
-            self.outputs[0].setPos(rect.width(), center_y)
+            self.outputs[0].set_block_position(rect.width(), center_y)
         else:
             pass
         for port in self.outputs[1:]:
-            port.setPos(rect.width(), center_y)
+            port.set_block_position(rect.width(), center_y)
 
         port_collection: List[PortItem]
         for port_collection in (self.inputs, self.outputs):
@@ -4308,12 +4851,15 @@ class RoundBaseArithmeticOpItem(QGraphicsEllipseItem):
         :param position_changed_callback: Typed callback used to persist movement.
         :return: None.
         """
-        size = 35.0
+        # A diameter of two port rows puts the four ports, at the centre
+        # height and width, on the grid when the centre is on it.
+        size = 2.0 * EditorGraphicsCommonFeatures.BLOCK_PORT_ROW_HEIGHT
         super().__init__(-size / 2, -size / 2, size, size)
         self.block_type: BlockType = block_type
         self.subsys: Block = subsys
         self.var_factory: VarFactory = var_factory
         self.editor: DynamicBlockEditorGUI = editor
+        self.position_changed_callback: BlockPositionChangedCallback | None = position_changed_callback
         self.inputs: List[PortItem] = list()
         self.outputs: List[PortItem] = list()
         self.input_labels: List[QGraphicsTextItem] = list()
@@ -4521,25 +5067,25 @@ class RoundBaseArithmeticOpItem(QGraphicsEllipseItem):
 
         if n_inputs == 1:
             self.inputs[0].setRotation(0)
-            self.inputs[0].setPos(left, cy)
+            self.inputs[0].set_block_position(left, cy)
         elif n_inputs == 2:
             self.inputs[0].setRotation(90)
-            self.inputs[0].setPos(cx, top)
+            self.inputs[0].set_block_position(cx, top)
             self.inputs[1].setRotation(0)
-            self.inputs[1].setPos(left, cy)
+            self.inputs[1].set_block_position(left, cy)
         elif n_inputs == 3:
             self.inputs[0].setRotation(90)
-            self.inputs[0].setPos(cx, top)
+            self.inputs[0].set_block_position(cx, top)
             self.inputs[1].setRotation(0)
-            self.inputs[1].setPos(left, cy)
+            self.inputs[1].set_block_position(left, cy)
             self.inputs[2].setRotation(-90)
-            self.inputs[2].setPos(cx, bottom)
+            self.inputs[2].set_block_position(cx, bottom)
         else:
             pass
 
         for i, port in enumerate(self.outputs):
             port.setRotation(0)
-            port.setPos(right, cy)
+            port.set_block_position(right, cy)
 
         for i, label in enumerate(self.input_labels):
             if i < len(self._input_signs):
@@ -4622,7 +5168,11 @@ class RoundBaseArithmeticOpItem(QGraphicsEllipseItem):
         :return: Value produced by the graphics operation.
         """
         value = _handle_block_item_change(self, change, value)
-        if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange:
+        if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange and isinstance(value, QPointF):
+            if self.position_changed_callback is not None:
+                self.position_changed_callback(value.x(), value.y())
+            else:
+                pass
             port_collection: List[PortItem]
             for port_collection in (self.inputs, self.outputs):
                 for port in port_collection:
@@ -4656,15 +5206,25 @@ class RectBaseArithmeticOpItem(QGraphicsRectItem):
         :param position_changed_callback: Typed callback used to persist movement.
         :return: None.
         """
-        n_inputs = len(subsys.in_vars)
-        n_outputs = len(subsys.out_vars)
-        width = 50.0
-        height = max(60.0, n_inputs * 28.0)
+        n_inputs: int = len(subsys.in_vars)
+        n_outputs: int = len(subsys.out_vars)
+        width: float = 50.0
+        canonical_port_grid_height: float = max(
+            EditorGraphicsCommonFeatures.BLOCK_MIN_HEIGHT,
+            EditorGraphicsCommonFeatures.BLOCK_HEADER_HEIGHT
+            + EditorGraphicsCommonFeatures.BLOCK_PORT_SECTION_PADDING
+            + float(max(n_inputs, 1)) * EditorGraphicsCommonFeatures.BLOCK_PORT_ROW_HEIGHT,
+        )
+        # Arithmetic blocks may need extra room for their operator labels, but
+        # they must never be shorter than the canonical multi-port grid.
+        height: float = max(60.0, float(n_inputs) * 28.0, canonical_port_grid_height)
+        width, height = fit_block_size_to_grid(width=width, height=height)
         super().__init__(0, 0, width, height)
         self.block_type: BlockType = block_type
         self.subsys: Block = subsys
         self.var_factory: VarFactory = var_factory
         self.editor: DynamicBlockEditorGUI = editor
+        self.position_changed_callback: BlockPositionChangedCallback | None = position_changed_callback
         self.inputs: List[PortItem] = list()
         self.outputs: List[PortItem] = list()
         self.input_labels: List[QGraphicsTextItem] = list()
@@ -4837,19 +5397,28 @@ class RectBaseArithmeticOpItem(QGraphicsRectItem):
 
         :return: None.
         """
-        rect = self.rect()
-        w = rect.width()
-        h = rect.height()
-        n_inputs = len(self.inputs)
+        rect: QtCore.QRectF = self.rect()
+        w: float = rect.width()
+        h: float = rect.height()
+        n_inputs: int = len(self.inputs)
+        canonical_port_grid_height: float = max(
+            EditorGraphicsCommonFeatures.BLOCK_MIN_HEIGHT,
+            EditorGraphicsCommonFeatures.BLOCK_HEADER_HEIGHT
+            + EditorGraphicsCommonFeatures.BLOCK_PORT_SECTION_PADDING
+            + float(max(n_inputs, 1)) * EditorGraphicsCommonFeatures.BLOCK_PORT_ROW_HEIGHT,
+        )
+        port_grid_top: float = (h - canonical_port_grid_height) / 2.0
 
         for i, port in enumerate(self.inputs):
-            spacing = h / (n_inputs + 1)
+            # Centre the canonical grid inside a potentially taller arithmetic
+            # body so the port ordinates still match a generic peer block.
+            spacing: float = canonical_port_grid_height / float(n_inputs + 1)
             port.setRotation(0)
-            port.setPos(0, spacing * (i + 1))
+            port.set_block_position(0, port_grid_top + spacing * float(i + 1))
 
         for i, port in enumerate(self.outputs):
             port.setRotation(0)
-            port.setPos(w, h / 2)
+            port.set_block_position(w, h / 2)
 
         for i, label in enumerate(self.input_labels):
             if i < len(self._input_signs):
@@ -4928,7 +5497,11 @@ class RectBaseArithmeticOpItem(QGraphicsRectItem):
         :return: Value produced by the graphics operation.
         """
         value = _handle_block_item_change(self, change, value)
-        if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange:
+        if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange and isinstance(value, QPointF):
+            if self.position_changed_callback is not None:
+                self.position_changed_callback(value.x(), value.y())
+            else:
+                pass
             port_collection: List[PortItem]
             for port_collection in (self.inputs, self.outputs):
                 for port in port_collection:
@@ -5204,7 +5777,7 @@ class GraphicsView(QGraphicsView):
 class DiagramScene(QGraphicsScene):
     """Scene coordinating block selection, wiring, and context actions."""
 
-    __slots__ = ("_block_items_by_uid",)
+    __slots__ = ("_block_items_by_uid", "_attracting_port")
 
     def __init__(self, editor: "DynamicBlockEditorGUI") -> None:
         """Initialize the graphics object and its interaction state.
@@ -5216,12 +5789,60 @@ class DiagramScene(QGraphicsScene):
         self.editor: DynamicBlockEditorGUI | None = editor
         self.temp_line: QGraphicsPathItem | None = None
         self.source_port: PortItem | BranchingItem | None = None
+        # Free input that the wire being drawn snaps to, if any.
+        self._attracting_port: PortItem | None = None
         self.context_item: BlockItem | GenericBlockItem | ConnectionItem | RoundBaseArithmeticOpItem | RectBaseArithmeticOpItem | PairedItem | None = None
+        self.context_item: BlockItem | GenericBlockItem | ConnectionItem | RoundBaseArithmeticOpItem | RectBaseArithmeticOpItem | PairedItem | UnOpItem | MeasurementsItem | None = None
         # Qt owns the native scene items, while this index deliberately owns
         # their Python wrappers.  Keeping both ownership paths explicit avoids
         # collection of Python-defined QGraphicsItem subclasses while their
         # native counterparts are still expected to be visible in the scene.
         self._block_items_by_uid: Dict[int, QGraphicsItem] = dict()
+
+    def drawBackground(self, painter: QPainter, rect: QtCore.QRectF) -> None:
+        """Draw the diagram grid, when enabled, over the exposed part of the scene.
+
+        Only the exposed rectangle is painted, so the grid costs nothing outside
+        the viewport. When zoomed out the drawn spacing doubles until dots are
+        at least 8 px apart on screen; snapping keeps the configured spacing.
+
+        :param painter: Scene painter.
+        :param rect: Exposed scene rectangle.
+        :return: None.
+        """
+        super().drawBackground(painter, rect)
+        if self.editor is not None and self.editor.diagram.grid_enabled:
+            spacing: float = EditorGraphicsCommonFeatures.GRID_SPACING
+            level: float = QtWidgets.QStyleOptionGraphicsItem.levelOfDetailFromTransform(painter.worldTransform())
+            if level > 0.0:
+                # Thin the drawn grid so dots never merge into a solid tone.
+                while spacing * level < 8.0:
+                    spacing *= 2.0
+
+                # Grid indices whose points fall inside the exposed rectangle.
+                first_x: int = math.ceil(rect.left() / spacing)
+                last_x: int = math.floor(rect.right() / spacing)
+                first_y: int = math.ceil(rect.top() / spacing)
+                last_y: int = math.floor(rect.bottom() / spacing)
+                points: List[QPointF] = list()
+                x_index: int
+                y_index: int
+                for x_index in range(first_x, last_x + 1):
+                    for y_index in range(first_y, last_y + 1):
+                        points.append(QPointF(x_index * spacing, y_index * spacing))
+
+                # A cosmetic pen keeps every dot the same size at any zoom.
+                painter.save()
+                pen: QPen = QPen(self.editor.colors_palet.GRID_DOT_COLOR)
+                pen.setCosmetic(True)
+                pen.setWidth(2)
+                painter.setPen(pen)
+                painter.drawPoints(points)
+                painter.restore()
+            else:
+                pass
+        else:
+            pass
 
     def add_block_item(self, block_uid: int, item: QGraphicsItem) -> None:
         """Add one root block item and retain its Python wrapper.
@@ -5304,31 +5925,18 @@ class DiagramScene(QGraphicsScene):
 
         for item in scene_items:
             if isinstance(item, ConnectionItem):
-                item.editor = None
                 item.diagram = None
-                item.source_port = None
-                item.target_port = None
                 item._drag_start_scene_pos = None
-            elif isinstance(item, ElbowItem):
-                item.connection_item = None
             elif isinstance(item, BranchingItem):
-                item.editor = None
-                item.subsystem = None
                 item.owner_connection = None
                 item.base_var = None
             elif isinstance(item, PortItem):
-                item.editor = None
-                item.subsystem = None
                 item.base_var = None
-            elif isinstance(item, ResizeHandle):
-                item.editor = None
-                item.block = None
             elif isinstance(item, (BlockItem,
                                    GenericBlockItem,
                                    PairedItem,
                                    RoundBaseArithmeticOpItem,
                                    RectBaseArithmeticOpItem)):
-                item.editor = None
                 item.inputs.clear()
                 item.outputs.clear()
                 item.position_changed_callback = None
@@ -5345,13 +5953,14 @@ class DiagramScene(QGraphicsScene):
 
         self.temp_line = None
         self.source_port = None
+        self._attracting_port = None
         self.context_item = None
         self.editor = None
         self.clear_block_items()
 
     def change_item_fill_color(self,
                                item: BlockItem | MeasurementsItem | GenericBlockItem | ConnectionItem |
-                                     RoundBaseArithmeticOpItem | RectBaseArithmeticOpItem | PairedItem) -> None:
+                                     RoundBaseArithmeticOpItem | RectBaseArithmeticOpItem | PairedItem | UnOpItem) -> None:
         """Open the colour picker and apply a custom fill to the context item.
 
         :param item: Graphics item being inspected.
@@ -5401,8 +6010,44 @@ class DiagramScene(QGraphicsScene):
 
         :return: None.
         """
-        if self.context_item is not None:
+        if self.context_item is not None and self.editor is not None:
             self.editor.remove_item(self.context_item)
+        else:
+            pass
+
+    def add_paste_menu_entry(self, menu: QMenu) -> QAction:
+        """Add the Paste entry, enabled only when something was copied.
+
+        :param menu: Context menu receiving the entry.
+        :return: Created entry.
+        """
+        paste_action: QAction = gf.add_menu_entry(
+            menu=menu,
+            text=self.tr("Paste"),
+            icon_path=":/Icons/icons/paste.png",
+        )
+        show_menu_shortcut(paste_action, QtGui.QKeySequence(QtGui.QKeySequence.StandardKey.Paste))
+        paste_action.setEnabled(self.editor is not None and self.editor.has_copied_blocks())
+        return paste_action
+
+    def copy_context_item(self) -> None:
+        """Copy the item under the context menu, as Ctrl+C does.
+
+        When the item is part of the current selection the whole selection is
+        copied; otherwise only the item is selected and copied.
+
+        :return: None.
+        """
+        if self.context_item is not None:
+            if not self.context_item.isSelected():
+                self.clearSelection()
+                self.context_item.setSelected(True)
+            else:
+                pass
+            if self.editor is not None:
+                self.editor.copy_selected_blocks()
+            else:
+                pass
         else:
             pass
 
@@ -5423,6 +6068,10 @@ class DiagramScene(QGraphicsScene):
 
         :return: None.
         """
+        if self.editor is None:
+            return
+        else:
+            pass
         if isinstance(self.context_item, ProtectedConnectionBlockItem):
             interface_var: Var | None = self.context_item.get_interface_var()
             if interface_var is not None:
@@ -5453,10 +6102,21 @@ class DiagramScene(QGraphicsScene):
             ):
                 self.context_item = item
                 menu: QMenu = QMenu()
+                # Ports of the opened block behave as ordinary blocks in the
+                # menu; only the device interface ovals keep a reduced menu.
                 is_variable_item: bool = (
                     isinstance(item, ProtectedConnectionBlockItem)
+                    and not isinstance(item, InterfacePortItem)
                     and item.get_interface_var() is not None
                 )
+                is_copyable_item: bool = (
+                    isinstance(item, (InterfacePortItem, InterconnectionItem))
+                    or (isinstance(item, (GenericBlockItem, BlockItem, RoundBaseArithmeticOpItem,
+                                          RectBaseArithmeticOpItem, UnOpItem))
+                        and not isinstance(item, ProtectedConnectionBlockItem))
+                )
+                copy_action: QAction | None
+                paste_action: QAction | None
                 remove_action: QAction | None
                 color_action: QAction | None
                 rename_action: QAction | None
@@ -5483,7 +6143,7 @@ class DiagramScene(QGraphicsScene):
                         and not isinstance(item, ProtectedConnectionBlockItem)
                         and not isinstance(item, MeasurementsItem)
                 )
-                if is_editable_block:
+                if is_editable_block and not isinstance(item, ConnectionItem):
                     context_block = item.subsys
 
                     edit_action = gf.add_menu_entry(
@@ -5529,6 +6189,20 @@ class DiagramScene(QGraphicsScene):
                 else:
                     add_to_plot_action = None
 
+                # The clipboard entries run the same actions as Ctrl+C and Ctrl+V.
+                if is_copyable_item:
+                    copy_action = gf.add_menu_entry(
+                        menu=menu,
+                        text=self.tr("Copy"),
+                        icon_path=":/Icons/icons/copy.png",
+                    )
+                    show_menu_shortcut(copy_action, QtGui.QKeySequence(QtGui.QKeySequence.StandardKey.Copy))
+                    paste_action = self.add_paste_menu_entry(menu)
+                    menu.addSeparator()
+                else:
+                    copy_action = None
+                    paste_action = None
+
                 # Root interface ovals are part of the device contract and can
                 # only be renamed from this menu.
                 if is_variable_item:
@@ -5540,6 +6214,7 @@ class DiagramScene(QGraphicsScene):
                         text=self.tr("Remove"),
                         icon_path=":/Icons/icons/delete.png",
                     )
+                    show_menu_shortcut(remove_action, QtGui.QKeySequence(Qt.Key.Key_Delete))
                     color_action = gf.add_menu_entry(
                         menu=menu,
                         text=self.tr("Change Color"),
@@ -5565,7 +6240,11 @@ class DiagramScene(QGraphicsScene):
 
 
                 selected_action: QAction | None = menu.exec(event.screenPos())
-                if remove_action is not None and selected_action is remove_action:
+                if copy_action is not None and selected_action is copy_action:
+                    self.copy_context_item()
+                elif paste_action is not None and selected_action is paste_action and self.editor is not None:
+                    self.editor.paste_copied_blocks()
+                elif remove_action is not None and selected_action is remove_action:
                     self.remove_context_item()
                 elif color_action is not None and selected_action is color_action:
                     self.recolor_context_item()
@@ -5581,15 +6260,18 @@ class DiagramScene(QGraphicsScene):
                     )
                 elif (edit_action is not None
                       and selected_action is edit_action
-                      and context_block is not None):
+                      and context_block is not None
+                      and self.editor is not None):
                     self.editor.request_open_block_properties(context_block)
                 elif (internals_action is not None
                       and selected_action is internals_action
-                      and context_block is not None):
+                      and context_block is not None
+                      and self.editor is not None):
                     self.editor.request_navigate_to_block(context_block)
                 elif (measurement_edit_action is not None
                       and selected_action is measurement_edit_action
-                      and context_measurement_item is not None):
+                      and context_measurement_item is not None
+                      and self.editor is not None):
                     item_position: QPointF = context_measurement_item.scenePos()
                     self.editor.open_measurements_editor(
                         source_item=context_measurement_item,
@@ -5598,7 +6280,8 @@ class DiagramScene(QGraphicsScene):
                     )
                 elif (block_info_action is not None
                       and selected_action is block_info_action
-                      and context_block is not None):
+                      and context_block is not None
+                      and self.editor is not None):
                     self.editor.request_open_block_documentation(context_block)
                 else:
                     pass
@@ -5613,6 +6296,7 @@ class DiagramScene(QGraphicsScene):
                     text=self.tr("Remove"),
                     icon_path=":/Icons/icons/delete.png",
                 )
+                show_menu_shortcut(remove_action, QtGui.QKeySequence(Qt.Key.Key_Delete))
                 duplicate_action: QAction | None
                 if item.is_signal_in:
                     duplicate_action = None
@@ -5643,7 +6327,17 @@ class DiagramScene(QGraphicsScene):
             else:
                 pass
 
-        super().contextMenuEvent(event)
+        # An empty area of the canvas offers Paste, the only canvas shortcut
+        # that does not act on an item.
+        if len(self.items(event.scenePos())) == 0 and self.editor is not None:
+            canvas_menu: QMenu = QMenu()
+            canvas_paste_action: QAction = self.add_paste_menu_entry(canvas_menu)
+            if canvas_menu.exec(event.screenPos()) is canvas_paste_action:
+                self.editor.paste_copied_blocks()
+            else:
+                pass
+        else:
+            super().contextMenuEvent(event)
 
     def mousePressEvent(self, event: QtWidgets.QGraphicsSceneMouseEvent) -> None:
         """Handle a graphics-scene mouse press for this item.
@@ -5655,7 +6349,7 @@ class DiagramScene(QGraphicsScene):
 
         for item in self.items(event.scenePos()):
             if isinstance(item, PortItem):
-                if not item.is_input:
+                if not item.is_input and self.editor is not None:
                     self.source_port = item
                     path: QPainterPath = QPainterPath(item.scenePos())
                     pen: QPen = QPen(QColor(self.editor.colors_palet.WIRE_COLOR), 1, Qt.PenStyle.DashLine)
@@ -5677,8 +6371,15 @@ class DiagramScene(QGraphicsScene):
         """
         if self.temp_line is not None:
             if self.source_port is not None:
+                # A free input near the pointer attracts the wire: the preview
+                # ends on that input, and releasing the button connects to it.
+                self._set_attracting_port(port=self._find_attracting_input_port(scene_pos=event.scenePos()))
                 start: QPointF = self.source_port.scenePos()
-                end: QPointF = event.scenePos()
+                end: QPointF
+                if self._attracting_port is not None:
+                    end = self._attracting_port.scenePos()
+                else:
+                    end = event.scenePos()
                 path: QPainterPath = build_orthogonal_connection_path(
                     start,
                     end,
@@ -5697,26 +6398,131 @@ class DiagramScene(QGraphicsScene):
         :return: None.
         """
         if self.temp_line is not None:
+            drop_target_item: GenericBlockItem | BlockItem | None = None
+            drop_source_port: PortItem | None = None
             if self.source_port is not None:
+                connected: bool = False
+                # The attracting input takes precedence over everything under
+                # the pointer, so the wire lands where the preview showed it.
+                attracting_port: PortItem | None = self._find_attracting_input_port(scene_pos=event.scenePos())
+                self._set_attracting_port(port=None)
+                if attracting_port is not None:
+                    self.connect_ports(self.source_port, attracting_port)
+                    connected = True
+                else:
+                    pass
+
                 item: QGraphicsItem
-                for item in self.items(event.scenePos()):
-                    if isinstance(item, PortItem):
-                        if item.is_input and not item.is_connected():
-                            self.connect_ports(self.source_port, item)
+                if not connected:
+                    for item in self.items(event.scenePos()):
+                        if isinstance(item, PortItem):
+                            if item.is_input and not item.is_connected():
+                                self.connect_ports(self.source_port, item)
+                                connected = True
+                                break
+                            else:
+                                pass
+                        else:
+                            pass
+                else:
+                    pass
+
+                # Dropping the wire on the left half of a composite block adds
+                # a new input to that block and connects the wire to it.
+                if not connected and self.editor is not None:
+                    for item in self.items(event.scenePos()):
+                        if isinstance(item, (GenericBlockItem, BlockItem)) and not isinstance(
+                                item, ProtectedConnectionBlockItem):
+                            local_position: QPointF = item.mapFromScene(event.scenePos())
+                            if local_position.x() <= item.rect().width() / 2.0 and isinstance(self.source_port, PortItem):
+                                drop_target_item = item
+                                drop_source_port = self.source_port
+                            else:
+                                pass
                             break
                         else:
                             pass
-                    else:
-                        pass
+                else:
+                    pass
             else:
                 pass
 
+            # The temporary wire is removed before any scene rebuild, which
+            # would otherwise delete it while this handler still owns it.
             self.removeItem(self.temp_line)
             self.temp_line = None
             self.source_port = None
-            self.editor.mark_unapplied_changes()
+            if drop_target_item is not None and drop_source_port is not None and self.editor is not None:
+                self.editor.add_input_port_by_wire_drop(target_item=drop_target_item,
+                                                        source_port=drop_source_port)
+            else:
+                pass
+            if self.editor is not None:
+                self.editor.mark_unapplied_changes()
+            else:
+                pass
         else:
             super().mouseReleaseEvent(event)
+
+    def _find_attracting_input_port(self, scene_pos: QPointF) -> PortItem | None:
+        """Return the free input closest to one scene point within the attraction radius.
+
+        The radius is defined in screen pixels, so the attraction feels the
+        same at every zoom level.
+
+        :param scene_pos: Pointer position in scene coordinates.
+        :return: Nearest free input port, or ``None`` when none is close enough.
+        """
+        view_scale: float = 1.0
+        if len(self.views()) > 0:
+            view_scale = abs(self.views()[0].transform().m11())
+        else:
+            pass
+        if view_scale <= 0.0:
+            view_scale = 1.0
+        else:
+            pass
+        radius: float = EditorGraphicsCommonFeatures.PORT_ATTRACTION_RADIUS / view_scale
+
+        nearest_port: PortItem | None = None
+        nearest_distance_squared: float = radius * radius
+        search_area: QtCore.QRectF = QtCore.QRectF(scene_pos.x() - radius, scene_pos.y() - radius,
+                                                   2.0 * radius, 2.0 * radius)
+        item: QGraphicsItem
+        for item in self.items(search_area):
+            if isinstance(item, PortItem) and item.is_input and not item.is_connected() and item.isVisible():
+                # Distance to the wire endpoint of the input, which is where the
+                # preview and the final connection attach.
+                offset_x: float = item.scenePos().x() - scene_pos.x()
+                offset_y: float = item.scenePos().y() - scene_pos.y()
+                distance_squared: float = offset_x * offset_x + offset_y * offset_y
+                if distance_squared <= nearest_distance_squared:
+                    nearest_port = item
+                    nearest_distance_squared = distance_squared
+                else:
+                    pass
+            else:
+                pass
+        return nearest_port
+
+    def _set_attracting_port(self, port: PortItem | None) -> None:
+        """Move the attraction highlight to one input, or clear it.
+
+        :param port: New attracting input, or ``None`` to clear the highlight.
+        :return: None.
+        """
+        if port is self._attracting_port:
+            pass
+        else:
+            if self._attracting_port is not None:
+                self._attracting_port.set_attracting(False)
+            else:
+                pass
+            if port is not None:
+                port.set_attracting(True)
+            else:
+                pass
+            self._attracting_port = port
 
     def mouseDoubleClickEvent(self, event: QtWidgets.QGraphicsSceneMouseEvent) -> None:
         """Open the properties editor for the block under a double click.

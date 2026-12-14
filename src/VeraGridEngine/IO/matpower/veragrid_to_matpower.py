@@ -164,7 +164,8 @@ def _append_missing_group_number(group_number_map: Dict[Area | Zone, int], group
 
 def _collect_bus_controller_data(
         circuit: MultiCircuit,
-        t_idx: int | None
+        t_idx: int | None,
+        scn_idx: int,
 ) -> tuple[Dict[dev.Bus, ExternalGrid], Dict[dev.Bus, ExternalGrid], Dict[dev.Bus, dev.Generator | dev.Battery]]:
     """
     Gather the bus-level control devices that affect MATPOWER bus typing.
@@ -181,7 +182,7 @@ def _collect_bus_controller_data(
     for external_grid in circuit.get_external_grids():
         if external_grid.bus is None:
             pass
-        elif not external_grid.get_active_at(t_idx):
+        elif not external_grid.get_active_at(t_idx, scn_idx=scn_idx):
             pass
         elif external_grid.mode == ExternalGridMode.VD:
             if external_grid.bus not in slack_external_grid_by_bus:
@@ -200,7 +201,7 @@ def _collect_bus_controller_data(
     for generator in circuit.get_generators():
         if generator.bus is None:
             pass
-        elif not generator.get_active_at(t_idx):
+        elif not generator.get_active_at(t_idx, scn_idx=scn_idx):
             pass
         elif generator.control_mode == GeneratorControlMode.V:
             if generator.bus not in controlled_generation_by_bus:
@@ -214,7 +215,7 @@ def _collect_bus_controller_data(
     for battery in circuit.get_batteries():
         if battery.bus is None:
             pass
-        elif not battery.get_active_at(t_idx):
+        elif not battery.get_active_at(t_idx, scn_idx=scn_idx):
             pass
         elif battery.control_mode == GeneratorControlMode.V:
             if battery.bus not in controlled_generation_by_bus:
@@ -232,7 +233,8 @@ def _get_bus_type(
         t_idx: int | None,
         slack_external_grid_by_bus: Dict[dev.Bus, ExternalGrid],
         pv_external_grid_by_bus: Dict[dev.Bus, ExternalGrid],
-        controlled_generation_by_bus: Dict[dev.Bus, dev.Generator | dev.Battery]
+        controlled_generation_by_bus: Dict[dev.Bus, dev.Generator | dev.Battery],
+        scn_idx: int
 ) -> int:
     """
     Compute the MATPOWER bus type for one VeraGrid bus.
@@ -244,9 +246,9 @@ def _get_bus_type(
     :param controlled_generation_by_bus: Controlled generation lookup.
     :return: MATPOWER bus type code.
     """
-    if not bus.get_active_at(t_idx):
+    if not bus.get_active_at(t_idx, scn_idx=scn_idx):
         return 4
-    elif bus.get_is_slack_at(t_idx) or bus in slack_external_grid_by_bus:
+    elif bus.get_is_slack_at(t_idx, scn_idx=scn_idx) or bus in slack_external_grid_by_bus:
         return int(BusMode.Slack_tpe.value)
     elif bus in pv_external_grid_by_bus or bus in controlled_generation_by_bus:
         return int(BusMode.PV_tpe.value)
@@ -259,7 +261,8 @@ def _get_bus_vm_value(
         slack_external_grid_by_bus: Dict[dev.Bus, ExternalGrid],
         pv_external_grid_by_bus: Dict[dev.Bus, ExternalGrid],
         controlled_generation_by_bus: Dict[dev.Bus, dev.Generator | dev.Battery],
-        t_idx: int | None
+        t_idx: int | None,
+        scn_idx: int
 ) -> float:
     """
     Compute the MATPOWER bus voltage magnitude seed.
@@ -272,16 +275,17 @@ def _get_bus_vm_value(
     :return: Voltage magnitude in p.u.
     """
     if bus in slack_external_grid_by_bus:
-        return float(slack_external_grid_by_bus[bus].get_Vm_at(t_idx))
+        return float(slack_external_grid_by_bus[bus].get_Vm_at(t_idx, scn_idx=scn_idx))
     elif bus in pv_external_grid_by_bus:
-        return float(pv_external_grid_by_bus[bus].get_Vm_at(t_idx))
+        return float(pv_external_grid_by_bus[bus].get_Vm_at(t_idx, scn_idx=scn_idx))
     elif bus in controlled_generation_by_bus:
-        return float(controlled_generation_by_bus[bus].get_Vset_at(t_idx))
+        return float(controlled_generation_by_bus[bus].get_Vset_at(t_idx, scn_idx=scn_idx))
     else:
         return float(bus.Vm0)
 
 
-def _get_bus_va_value(bus: dev.Bus, slack_external_grid_by_bus: Dict[dev.Bus, ExternalGrid], t_idx: int | None) -> float:
+def _get_bus_va_value(bus: dev.Bus, slack_external_grid_by_bus: Dict[dev.Bus, ExternalGrid], t_idx: int | None,
+                      scn_idx: int) -> float:
     """
     Compute the MATPOWER bus voltage angle seed in degrees.
 
@@ -291,7 +295,7 @@ def _get_bus_va_value(bus: dev.Bus, slack_external_grid_by_bus: Dict[dev.Bus, Ex
     :return: Voltage angle in degrees.
     """
     if bus in slack_external_grid_by_bus:
-        return float(np.rad2deg(slack_external_grid_by_bus[bus].get_Va_at(t_idx)))
+        return float(np.rad2deg(slack_external_grid_by_bus[bus].get_Va_at(t_idx, scn_idx=scn_idx)))
     else:
         return float(np.rad2deg(bus.Va0))
 
@@ -301,7 +305,8 @@ def _append_bus_rows(
         case_export: MatpowerCaseExport,
         bus_number_by_bus: Dict[dev.Bus, int],
         t_idx: int | None,
-        logger: Logger
+        logger: Logger,
+        scn_idx: int
 ) -> None:
     """
     Fill the MATPOWER bus table and bus-name list.
@@ -324,6 +329,7 @@ def _append_bus_rows(
     slack_external_grid_by_bus, pv_external_grid_by_bus, controlled_generation_by_bus = _collect_bus_controller_data(
         circuit=circuit,
         t_idx=t_idx,
+        scn_idx=scn_idx,
     )
 
     bus: dev.Bus
@@ -345,23 +351,23 @@ def _append_bus_rows(
 
         injection_device: InjectionParent
         for injection_device in injection_device_list:
-            if not injection_device.get_active_at(t_idx):
+            if not injection_device.get_active_at(t_idx, scn_idx=scn_idx):
                 pass
             elif isinstance(injection_device, dev.Load):
-                pd_value += _scale_power_value(injection_device, injection_device.get_P_at(t_idx))
-                qd_value += _scale_power_value(injection_device, injection_device.get_Q_at(t_idx))
-                gs_value += _scale_power_value(injection_device, injection_device.get_G_at(t_idx))
-                bs_value += _scale_power_value(injection_device, injection_device.get_B_at(t_idx))
+                pd_value += _scale_power_value(injection_device, injection_device.get_P_at(t_idx, scn_idx=scn_idx))
+                qd_value += _scale_power_value(injection_device, injection_device.get_Q_at(t_idx, scn_idx=scn_idx))
+                gs_value += _scale_power_value(injection_device, injection_device.get_G_at(t_idx, scn_idx=scn_idx))
+                bs_value += _scale_power_value(injection_device, injection_device.get_B_at(t_idx, scn_idx=scn_idx))
             elif isinstance(injection_device, dev.StaticGenerator):
-                pd_value -= _scale_power_value(injection_device, injection_device.get_P_at(t_idx))
-                qd_value -= _scale_power_value(injection_device, injection_device.get_Q_at(t_idx))
+                pd_value -= _scale_power_value(injection_device, injection_device.get_P_at(t_idx, scn_idx=scn_idx))
+                qd_value -= _scale_power_value(injection_device, injection_device.get_Q_at(t_idx, scn_idx=scn_idx))
             elif isinstance(injection_device, dev.Shunt):
-                gs_value += _scale_power_value(injection_device, injection_device.get_G_at(t_idx))
-                bs_value += _scale_power_value(injection_device, injection_device.get_B_at(t_idx))
+                gs_value += _scale_power_value(injection_device, injection_device.get_G_at(t_idx, scn_idx=scn_idx))
+                bs_value += _scale_power_value(injection_device, injection_device.get_B_at(t_idx, scn_idx=scn_idx))
             elif isinstance(injection_device, dev.ExternalGrid):
                 if injection_device.mode == ExternalGridMode.PQ:
-                    pd_value += _scale_power_value(injection_device, injection_device.get_P_at(t_idx))
-                    qd_value += _scale_power_value(injection_device, injection_device.get_Q_at(t_idx))
+                    pd_value += _scale_power_value(injection_device, injection_device.get_P_at(t_idx, scn_idx=scn_idx))
+                    qd_value += _scale_power_value(injection_device, injection_device.get_Q_at(t_idx, scn_idx=scn_idx))
                 else:
                     pass
             else:
@@ -373,15 +379,18 @@ def _append_bus_rows(
                                       t_idx=t_idx,
                                       slack_external_grid_by_bus=slack_external_grid_by_bus,
                                       pv_external_grid_by_bus=pv_external_grid_by_bus,
-                                      controlled_generation_by_bus=controlled_generation_by_bus)
+                                      controlled_generation_by_bus=controlled_generation_by_bus,
+                                      scn_idx=scn_idx)
         vm_value: float = _get_bus_vm_value(bus=bus,
                                             slack_external_grid_by_bus=slack_external_grid_by_bus,
                                             pv_external_grid_by_bus=pv_external_grid_by_bus,
                                             controlled_generation_by_bus=controlled_generation_by_bus,
-                                            t_idx=t_idx)
+                                            t_idx=t_idx,
+                                            scn_idx=scn_idx)
         va_value: float = _get_bus_va_value(bus=bus,
                                             slack_external_grid_by_bus=slack_external_grid_by_bus,
-                                            t_idx=t_idx)
+                                            t_idx=t_idx,
+                                            scn_idx=scn_idx)
 
         case_export.bus_table.append([
             int(bus_number_by_bus[bus]),
@@ -395,8 +404,8 @@ def _append_bus_rows(
             float(va_value),
             float(bus.Vnom),
             int(zone_number),
-            float(bus.get_Vmax_at(t_idx)),
-            float(bus.get_Vmin_at(t_idx)),
+            float(bus.get_Vmax_at(t_idx, scn_idx=scn_idx)),
+            float(bus.get_Vmin_at(t_idx, scn_idx=scn_idx)),
         ])
         case_export.bus_names.append(str(bus.name))
 
@@ -478,7 +487,8 @@ def _append_generator_rows(
         circuit: MultiCircuit,
         case_export: MatpowerCaseExport,
         bus_number_by_bus: Dict[dev.Bus, int],
-        t_idx: int | None
+        t_idx: int | None,
+        scn_idx: int
 ) -> None:
     """
     Fill the MATPOWER generator and gencost tables.
@@ -505,20 +515,20 @@ def _append_generator_rows(
             _append_generator_row(
                 case_export=case_export,
                 bus_number=bus_number,
-                pg_value=_scale_power_value(generator, generator.get_P_at(t_idx)),
-                qg_value=_scale_power_value(generator, generator.get_Q_at(t_idx)),
-                qmax_value=_scale_power_value(generator, generator.get_Qmax_at(t_idx)),
-                qmin_value=_scale_power_value(generator, generator.get_Qmin_at(t_idx)),
-                vg_value=float(generator.get_Vset_at(t_idx)),
+                pg_value=_scale_power_value(generator, generator.get_P_at(t_idx, scn_idx=scn_idx)),
+                qg_value=_scale_power_value(generator, generator.get_Q_at(t_idx, scn_idx=scn_idx)),
+                qmax_value=_scale_power_value(generator, generator.get_Qmax_at(t_idx, scn_idx=scn_idx)),
+                qmin_value=_scale_power_value(generator, generator.get_Qmin_at(t_idx, scn_idx=scn_idx)),
+                vg_value=float(generator.get_Vset_at(t_idx, scn_idx=scn_idx)),
                 mbase_value=mbase_value,
-                status_value=1 if generator.get_active_at(t_idx) else 0,
-                pmax_value=_scale_power_value(generator, generator.get_Pmax_at(t_idx)),
-                pmin_value=_scale_power_value(generator, generator.get_Pmin_at(t_idx)),
+                status_value=1 if generator.get_active_at(t_idx, scn_idx=scn_idx) else 0,
+                pmax_value=_scale_power_value(generator, generator.get_Pmax_at(t_idx, scn_idx=scn_idx)),
+                pmin_value=_scale_power_value(generator, generator.get_Pmin_at(t_idx, scn_idx=scn_idx)),
                 startup_cost=float(generator.startup_cost),
                 shutdown_cost=float(generator.shutdown_cost),
-                cost_2=float(generator.get_Cost2_at(t_idx)),
-                cost_1=float(generator.get_Cost_at(t_idx)),
-                cost_0=float(generator.get_Cost0_at(t_idx)),
+                cost_2=float(generator.get_Cost2_at(t_idx, scn_idx=scn_idx)),
+                cost_1=float(generator.get_Cost_at(t_idx, scn_idx=scn_idx)),
+                cost_0=float(generator.get_Cost0_at(t_idx, scn_idx=scn_idx)),
             )
 
     battery: dev.Battery
@@ -537,38 +547,38 @@ def _append_generator_rows(
             _append_generator_row(
                 case_export=case_export,
                 bus_number=bus_number,
-                pg_value=_scale_power_value(battery, battery.get_P_at(t_idx)),
-                qg_value=_scale_power_value(battery, battery.get_Q_at(t_idx)),
-                qmax_value=_scale_power_value(battery, battery.get_Qmax_at(t_idx)),
-                qmin_value=_scale_power_value(battery, battery.get_Qmin_at(t_idx)),
-                vg_value=float(battery.get_Vset_at(t_idx)),
+                pg_value=_scale_power_value(battery, battery.get_P_at(t_idx, scn_idx=scn_idx)),
+                qg_value=_scale_power_value(battery, battery.get_Q_at(t_idx, scn_idx=scn_idx)),
+                qmax_value=_scale_power_value(battery, battery.get_Qmax_at(t_idx, scn_idx=scn_idx)),
+                qmin_value=_scale_power_value(battery, battery.get_Qmin_at(t_idx, scn_idx=scn_idx)),
+                vg_value=float(battery.get_Vset_at(t_idx, scn_idx=scn_idx)),
                 mbase_value=mbase_value,
-                status_value=1 if battery.get_active_at(t_idx) else 0,
-                pmax_value=_scale_power_value(battery, battery.get_Pmax_at(t_idx)),
-                pmin_value=_scale_power_value(battery, battery.get_Pmin_at(t_idx)),
+                status_value=1 if battery.get_active_at(t_idx, scn_idx=scn_idx) else 0,
+                pmax_value=_scale_power_value(battery, battery.get_Pmax_at(t_idx, scn_idx=scn_idx)),
+                pmin_value=_scale_power_value(battery, battery.get_Pmin_at(t_idx, scn_idx=scn_idx)),
                 startup_cost=float(battery.startup_cost),
                 shutdown_cost=float(battery.shutdown_cost),
-                cost_2=float(battery.get_Cost2_at(t_idx)),
-                cost_1=float(battery.get_Cost_at(t_idx)),
-                cost_0=float(battery.get_Cost0_at(t_idx)),
+                cost_2=float(battery.get_Cost2_at(t_idx, scn_idx=scn_idx)),
+                cost_1=float(battery.get_Cost_at(t_idx, scn_idx=scn_idx)),
+                cost_0=float(battery.get_Cost0_at(t_idx, scn_idx=scn_idx)),
             )
 
     external_grid: ExternalGrid
     for external_grid in circuit.get_external_grids():
         if external_grid.bus is None:
             pass
-        elif not external_grid.get_active_at(t_idx):
+        elif not external_grid.get_active_at(t_idx, scn_idx=scn_idx):
             pass
         elif external_grid.mode == ExternalGridMode.VD or external_grid.mode == ExternalGridMode.PV:
             bus_number = int(bus_number_by_bus[external_grid.bus])
             _append_generator_row(
                 case_export=case_export,
                 bus_number=bus_number,
-                pg_value=-_scale_power_value(external_grid, external_grid.get_P_at(t_idx)),
-                qg_value=-_scale_power_value(external_grid, external_grid.get_Q_at(t_idx)),
+                pg_value=-_scale_power_value(external_grid, external_grid.get_P_at(t_idx, scn_idx=scn_idx)),
+                qg_value=-_scale_power_value(external_grid, external_grid.get_Q_at(t_idx, scn_idx=scn_idx)),
                 qmax_value=MATPOWER_EXTERNAL_GRID_LIMIT,
                 qmin_value=-MATPOWER_EXTERNAL_GRID_LIMIT,
-                vg_value=float(external_grid.get_Vm_at(t_idx)),
+                vg_value=float(external_grid.get_Vm_at(t_idx, scn_idx=scn_idx)),
                 mbase_value=float(circuit.Sbase),
                 status_value=1,
                 pmax_value=MATPOWER_EXTERNAL_GRID_LIMIT,
@@ -587,7 +597,8 @@ def _append_branch_rows(
         circuit: MultiCircuit,
         case_export: MatpowerCaseExport,
         bus_number_by_bus: Dict[dev.Bus, int],
-        t_idx: int | None
+        t_idx: int | None,
+        scn_idx: int
 ) -> None:
     """
     Fill the MATPOWER branch table.
@@ -602,9 +613,9 @@ def _append_branch_rows(
 
     branch: dev.Branch
     for branch in branch_list:
-        rate_a_value: float = float(branch.get_rate_at(t_idx))
-        contingency_factor_value: float = float(branch.get_contingency_factor_at(t_idx))
-        protection_factor_value: float = float(branch.get_protection_rating_factor_at(t_idx))
+        rate_a_value: float = float(branch.get_rate_at(t_idx, scn_idx=scn_idx))
+        contingency_factor_value: float = float(branch.get_contingency_factor_at(t_idx, scn_idx=scn_idx))
+        protection_factor_value: float = float(branch.get_protection_rating_factor_at(t_idx, scn_idx=scn_idx))
 
         if rate_a_value <= 0.0:
             rate_b_value: float = 0.0
@@ -614,8 +625,8 @@ def _append_branch_rows(
             rate_c_value = rate_a_value * protection_factor_value
 
         if isinstance(branch, dev.Transformer2W):
-            tap_ratio_value: float = float(branch.get_tap_module_at(t_idx))
-            phase_shift_value: float = float(np.rad2deg(branch.get_tap_phase_at(t_idx)))
+            tap_ratio_value: float = float(branch.get_tap_module_at(t_idx, scn_idx=scn_idx))
+            phase_shift_value: float = float(np.rad2deg(branch.get_tap_phase_at(t_idx, scn_idx=scn_idx)))
         else:
             tap_ratio_value = 0.0
             phase_shift_value = 0.0
@@ -631,13 +642,14 @@ def _append_branch_rows(
             float(rate_c_value),
             float(tap_ratio_value),
             float(phase_shift_value),
-            1 if branch.get_active_at(t_idx) else 0,
+            1 if branch.get_active_at(t_idx, scn_idx=scn_idx) else 0,
             0.0,
             0.0,
         ])
 
 
 def build_matpower_case(circuit: MultiCircuit,
+                        scn_idx: int,
                         t_idx: int | None = None,
                         logger: Logger | None = None) -> MatpowerCaseExport:
     """
@@ -670,20 +682,24 @@ def build_matpower_case(circuit: MultiCircuit,
                      case_export=case_export,
                      bus_number_by_bus=bus_number_by_bus,
                      t_idx=t_idx,
-                     logger=export_logger)
+                     logger=export_logger,
+                     scn_idx=scn_idx)
     _append_generator_rows(circuit=circuit,
                            case_export=case_export,
                            bus_number_by_bus=bus_number_by_bus,
-                           t_idx=t_idx)
+                           t_idx=t_idx,
+                           scn_idx=scn_idx)
     _append_branch_rows(circuit=circuit,
                         case_export=case_export,
                         bus_number_by_bus=bus_number_by_bus,
-                        t_idx=t_idx)
+                        t_idx=t_idx,
+                        scn_idx=scn_idx)
 
     return case_export
 
 
 def build_matpower_case_dict(circuit: MultiCircuit,
+                             scn_idx: int,
                              t_idx: int | None = None,
                              logger: Logger | None = None) -> dict[str, float | List[List[MatpowerScalar]] | List[str]]:
     """
@@ -694,7 +710,8 @@ def build_matpower_case_dict(circuit: MultiCircuit,
     :param logger: Optional export logger.
     :return: Dictionary with MATPOWER case data.
     """
-    case_export: MatpowerCaseExport = build_matpower_case(circuit=circuit, t_idx=t_idx, logger=logger)
+    case_export: MatpowerCaseExport = build_matpower_case(circuit=circuit, t_idx=t_idx, logger=logger,
+                                                           scn_idx=scn_idx)
     case_dict: dict[str, float | List[List[MatpowerScalar]] | List[str]] = dict()
     case_dict["baseMVA"] = case_export.base_mva
     case_dict["bus"] = case_export.bus_table
@@ -807,6 +824,7 @@ def compose_matpower_case_lines(case_export: MatpowerCaseExport, case_name: str)
 
 def write_matpower_case_file(file_name: str,
                              circuit: MultiCircuit,
+                             scn_idx: int,
                              t_idx: int | None = None,
                              logger: Logger | None = None,
                              case_name: str | None = None) -> Logger:
@@ -835,7 +853,8 @@ def write_matpower_case_file(file_name: str,
     else:
         normalized_file_name = file_name
 
-    case_export: MatpowerCaseExport = build_matpower_case(circuit=circuit, t_idx=t_idx, logger=export_logger)
+    case_export: MatpowerCaseExport = build_matpower_case(circuit=circuit, t_idx=t_idx, logger=export_logger,
+                                                           scn_idx=scn_idx)
     output_lines: List[str] = compose_matpower_case_lines(case_export=case_export, case_name=selected_case_name)
     output_text: str = "\n".join(output_lines) + "\n"
 

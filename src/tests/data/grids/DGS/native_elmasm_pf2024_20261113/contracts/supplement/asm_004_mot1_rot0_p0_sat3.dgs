@@ -1,0 +1,54 @@
+﻿********************************************************************************
+*
+* DIgSILENT (R) DGS Export V1.8.4
+* Copyright (C) DIgSILENT GmbH 2026. All rights reserved.
+*
+* DIgSILENT (C) PowerFactory V24.0.2.0
+*
+* Date:     11/13/2026 06:55
+* Project:  VeraGrid ASM Contracts 20261113 (Study Case: Genstat protection)
+*
+********************************************************************************
+
+
+$$General;FID(a:40);Descr(a:40);Val(a:255)
+  1;Version;7.0
+
+
+$$ElmAsm;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);typ_id(p);ngnum(i);i_mot(i);outserv(i);pgini(r);qgini(r);chr_name(a:40);idfig(i);bustp(a:4);cCategory(a);pmode(i);iAstabint(i);iconfed(i);iopt_slip(i);iUseStart(i);iStartMethod(i)
+  2;C;Native asynchronous machine;4;15;1;1;0;5;0;;0;AS;Others;0;0;0;0;0;0
+
+
+$$ElmLne;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);typ_id(p);dline(r);fline(r);GPScoords:MATRIX(a);nlnum(i);inAir(i);outserv(i);i_dist(i);chr_name(a:40);pStoch(p);for_name(a:100);GPScoords:SIZEROW:SIZEROW(i);GPScoords:SIZECOL:SIZEROW(i)
+  3;C;Line;4;16;10;1;;1;0;0;0;;;;0;0
+
+
+$$ElmNet;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);frnom(r);pDiagram(p);for_name(a:100)
+  4;C;Bench;;50;;
+
+
+$$ElmTerm;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);typ_id(p);systype(i);iUsage(i);uknom(r);unknom(r);iminus(i);outserv(i);GPSlat(r);GPSlon(r);vtarget(r);cpZone(p);cpSubstat(p);ivpriority(i);dvmin(r);dvmax(r);chr_name(a:40);cpArea(p);cpGrid(p);cpSite(p);phtech(i);for_name(a:100)
+  5;C;Generator bus;4;;0;0;110;63.50853;0;0;0;0;1;;;-1;-5;5;;;4;;0;
+  6;C;Grid bus;4;;0;0;110;63.50853;0;0;0;0;1;;;-1;-5;5;;;4;;0;
+
+
+$$ElmVac;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);outserv(i);itype(i);Unom(r);usetp(r);phisetp(r);R1(r);X1(r)
+  7;C;Voltage source;4;0;0;110;0.97;0;0;0
+
+
+$$StaCubic;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);obj_bus(i);obj_id(p);it2p1(i);it2p2(i);it2p3(i);cPhInfo(a);chr_name(a:40);for_name(a:100)
+  8;C;Load cubicle;5;0;;0;1;2;abc;;
+  9;C;Machine cubicle;5;0;2;0;1;2;abc;;
+  10;C;generator;5;0;;0;1;2;abc;;
+  11;C;line;5;1;3;0;1;2;abc;;
+  12;C;Voltage source cubicle;6;0;7;0;1;2;abc;;
+  13;C;grid;6;0;;0;1;2;abc;;
+  14;C;line;6;0;3;0;1;2;abc;;
+
+
+$$TypAsmo;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);i_mode(i);aiazn(r);amazn(r);amkzn(r);anend(r);cosn(r);effic(r);frequ(r);i_cage(i);nppol(i);pgn(r);sgn(r);nslty(i);rstr(r);xm(r);ugn(r);xmrtr(r);xstr(r);rrtrA(r);xrtrA(r);i_sat(i);rrtrB(r);xrtrB(r);rrtrA0(r);xrtrA0(r);sg10(r);sg12(r);nphase(i);satV:SIZEROW(i);satV:0(r);satV:1(r);satV:2(r);satV:3(r);satV:4(r);satIm:SIZEROW(i);satIm:0(r);satIm:1(r);satIm:2(r);satIm:3(r);satIm:4(r);satSmoothFac(r);i_1pModel(i);i_cdisp(i);i_freqVar(i);i_trans(i);i_optpn(i);puSI(i);n_cdisp(i)
+  15;C;Contract type;;1;5.02563;0.546519;2.621076;2941.485;0.875578;96.92969;50;0;1;20000;23565.59;0;0.01;3;110;0;0.1;0.02;0.1;3;0.1;0.1;0;0;0;0;3;5;0.5;0.8;1;1.1;1.2;5;0.16666666666666;0.26666666666666;0.36666666666666;0.46666666666666;0.6;1;0;0;1;0;1;0;2
+
+
+$$TypLne;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);uline(r);sline(r);InomAir(r);cohl_(i);rline(r);xline(r);rline0(r);xline0(r);Ithr(r);tmax(r);rtemp(r);systp(i);nlnph(i);nneutral(i);frnom(r);mlei(a:4);bline(r);bline0(r);c:rline(r);c:xline(r);c:bline(r);gline(r);gline0(r);aohl_(a:6);cline(r);cline0(r);chr_name(a:40);for_name(a:100)
+  16;C;Bench line;;110;1;1;0;0.1;1;0;0;0;80;80;0;3;0;50;Cu;0;0;0.1;1;0;0;0;cab;0;0;;

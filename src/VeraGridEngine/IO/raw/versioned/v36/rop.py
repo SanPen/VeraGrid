@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""PSS/E 36 OPF layout: POM 33 §14.9 / DataFormats OPF chapters.
+"""PSS/E 36 OPF layout.
 
 33/34: BCOST,CTYP,STATUS,CTBL; 35/36: BCOST,STATUS,CTYP,CTBL.
 """

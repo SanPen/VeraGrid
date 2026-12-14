@@ -57,6 +57,17 @@ def parse_dyr(text: str, source: str = '<dyr>',
             elif len(pending) > 0 and trailing_comma and stripped.startswith(','):
                 # A missing comma field must not shift every subsequent parameter.
                 pending.append(PsseToken(''))
+            elif len(pending) > 0 and trailing_comma and slash and len(tokens) == 0:
+                # The slash may be on its own physical line, but the prior
+                # comma still declares a final empty field before it.
+                pending.append(PsseToken(''))
+            else:
+                pass
+            if len(pending) == 0 and stripped.startswith(','):
+                # The leading separator denotes a missing bus or equipment
+                # identifier, not a quoted model name promoted to that field.
+                start_line = line_number
+                pending.append(PsseToken(''))
             else:
                 pass
             pending.extend(tokens)
@@ -67,6 +78,18 @@ def parse_dyr(text: str, source: str = '<dyr>',
             if not balanced:
                 result.logger.add_error('Unterminated or malformed quoted DYR field', device=source, value=line_number)
                 invalid = True
+                # The lexer cannot recognize a terminator consumed by an
+                # unterminated quote. A slash at the line end, or preceded by
+                # whitespace before a trailing comment, lets us discard the
+                # damaged record without consuming the next one.
+                recovery_slash: int = stripped.rfind('/')
+                if (not slash and recovery_slash >= 0 and len(tokens) > 0
+                        and tokens[-1].quoted and '/' in tokens[-1].text
+                        and (stripped[recovery_slash + 1:].strip() == ''
+                             or (recovery_slash > 0 and stripped[recovery_slash - 1].isspace()))):
+                    slash = True
+                else:
+                    pass
             else:
                 pass
             if slash and len(pending) > 0:

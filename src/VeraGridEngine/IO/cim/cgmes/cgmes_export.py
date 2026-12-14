@@ -17,6 +17,7 @@ import xml.dom.minidom
 from enum import Enum
 import json
 import os
+from VeraGridEngine.IO.cim.cgmes.base import Base
 
 from VeraGridEngine.IO.cim.cgmes.cgmes_circuit import CgmesCircuit
 from VeraGridEngine.IO.cim.cgmes.rdfs_serializations import RDFS_serialization_2_4_15, RDFS_serialization_3_0_0
@@ -546,7 +547,7 @@ class CimExporter:
                         prop_text = "cim:" + class_name + "." + attr_name
                         if isinstance(attr_value, list):
                             attr_type = "Association"
-                        elif hasattr(attr_value, "rdfid"):
+                        elif isinstance(attr_value, Base):
                             attr_type = "Association"
                         elif isinstance(attr_value, Enum):
                             attr_type = "Enumeration"
@@ -570,7 +571,7 @@ class CimExporter:
                     if attr_type == "Association":
                         if isinstance(attr_value, list):
                             for v in attr_value:
-                                if v is not None and hasattr(v, "rdfid") and v.rdfid is not None:
+                                if isinstance(v, Base) and v.rdfid is not None:
                                     child = Et.Element(prop_text)
                                     child.attrib = {"rdf:resource": "#_" + v.rdfid}
                                     element.append(child)
@@ -579,7 +580,7 @@ class CimExporter:
                                     pass
                             continue
                         else:
-                            if attr_value is not None and hasattr(attr_value, "rdfid") and attr_value.rdfid is not None:
+                            if isinstance(attr_value, Base) and attr_value.rdfid is not None:
                                 child.attrib = {"rdf:resource": "#_" + attr_value.rdfid}
                             else:
                                 continue

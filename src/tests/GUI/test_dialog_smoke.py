@@ -22,7 +22,6 @@ from PySide6 import QtWidgets
 import VeraGridEngine as vge
 import VeraGrid.Gui.GridReduce.grid_reduce as grid_reduce_module
 from VeraGrid.Gui.AboutDialogue.about_dialogue import AboutDialogueGuiGUI
-from VeraGrid.Gui.AiAgent.ai_chat_dialogue import AiChatDialogue
 from VeraGrid.Gui.Analysis.AnalysisDialogue import GridAnalysisGUI
 from VeraGrid.Gui.CatalogueElementsDialogue.catalogue_elements_dialogue import CatalogueElementsSelectionDialogue
 from VeraGrid.Gui.ContingencyPlanner.contingency_planner_dialogue import ContingencyPlannerGUI
@@ -80,8 +79,8 @@ from VeraGrid.Gui.GridGenerator.grid_generator_dialogue import GridGeneratorGUI
 from VeraGrid.Gui.GridMerge.grid_diff import GridDiffDialogue
 from VeraGrid.Gui.GridMerge.grid_merge import GridMergeDialogue
 from VeraGrid.Gui.GridReduce.grid_reduce import GridReduceDialogue
-from VeraGrid.Gui.Main.SubClasses.Model.diagrams import DiagramsMain
-from VeraGrid.Gui.Main.SubClasses.io import IoMain
+from VeraGrid.Gui.Diagrams.diagrams_tab import DiagramsTabWidget
+from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
 from VeraGrid.Gui.Main.object_select_window import ListSelectWindow
 from VeraGrid.Gui.Main.object_select_window import ObjectSelectWindow
 from VeraGrid.Gui.ProceduralGrid.map_warning import MapWarningDialog
@@ -146,7 +145,6 @@ class DialogSmokeTarget(Enum):
     """
 
     ABOUT_DIALOGUE = "AboutDialogueGuiGUI"
-    AI_CHAT_DIALOGUE = "AiChatDialogue"
     GRID_ANALYSIS = "GridAnalysisGUI"
     CATALOGUE_ELEMENTS = "CatalogueElementsSelectionDialogue"
     CONTINGENCY_PLANNER = "ContingencyPlannerGUI"
@@ -404,6 +402,7 @@ class FakeIoApp:
         "server_driver",
         "session",
         "ui",
+        "diagrams_tab",
         "operator_view_visible",
     )
 
@@ -426,6 +425,7 @@ class FakeIoApp:
         self.server_driver: FakeServerDriver = FakeServerDriver()
         self.session: SimulationSession = SimulationSession()
         self.ui: FakeMainUi = FakeMainUi()
+        self.diagrams_tab: FakeIoApp = self
         self.operator_view_visible: bool = False
 
     def set_operator_view_action_checked(self, is_checked: bool) -> None:
@@ -459,6 +459,14 @@ class FakeIoApp:
         :return: None.
         """
         return None
+
+    def get_default_voltage(self) -> float:
+        """
+        Return the same fallback voltage used when no diagram is selected.
+
+        :return: Default bus voltage in kV.
+        """
+        return 10.0
 
     def add_complete_bus_branch_diagram_now(self, name: str = "") -> None:
         """
@@ -495,6 +503,15 @@ class FakeIoApp:
         :return: None.
         """
         del widget
+
+    def configure_diagram_controls(self, diagram: object) -> None:
+        """
+        Accept diagram control configuration requests from smoke constructors.
+
+        :param diagram: Diagram widget.
+        :return: None.
+        """
+        del diagram
 
     def save_file_as(self, *args: object, **kwargs: object) -> None:
         """
@@ -621,7 +638,7 @@ class FakeReductionMain:
     Minimal main-window facade exposing the active circuit.
     """
 
-    __slots__ = ("circuit",)
+    __slots__ = ("circuit", "main_gui")
 
     def __init__(self, circuit: vge.MultiCircuit) -> None:
         """
@@ -631,6 +648,7 @@ class FakeReductionMain:
         :return: None.
         """
         self.circuit: vge.MultiCircuit = circuit
+        self.main_gui: FakeReductionMain = self
 
 
 class FakeDiagramListView:
@@ -665,22 +683,30 @@ class FakeDiagramListView:
         """
         return self._current_index
 
+    def model(self) -> QtCore.QAbstractItemModel | None:
+        """
+        Return the model associated with the current index.
+
+        :return: Model or None.
+        """
+        return self._current_index.model()
+
 
 class FakeDiagramMainUi:
     """
-    Minimal UI facade exposing the diagrams list view.
+    Minimal UI facade exposing the diagrams tree view.
     """
 
-    __slots__ = ("diagramsListView",)
+    __slots__ = ("diagramsTreeView",)
 
-    def __init__(self, diagrams_list_view: FakeDiagramListView) -> None:
+    def __init__(self, diagrams_tree_view: FakeDiagramListView) -> None:
         """
-        Store the diagrams list view.
+        Store the diagrams tree view.
 
-        :param diagrams_list_view: Diagram list view facade.
+        :param diagrams_tree_view: Diagram tree view facade.
         :return: None.
         """
-        self.diagramsListView: FakeDiagramListView = diagrams_list_view
+        self.diagramsTreeView: FakeDiagramListView = diagrams_tree_view
 
 
 class FakeDiagramMain:
@@ -699,7 +725,7 @@ class FakeDiagramMain:
         """
         self.diagram_widgets_list: List[object] = [object()]
         self.ui: FakeDiagramMainUi = FakeDiagramMainUi(
-            diagrams_list_view=FakeDiagramListView(current_index=current_index)
+            diagrams_tree_view=FakeDiagramListView(current_index=current_index)
         )
 
     def _ensure_diagram_widget_at_index(self, index: int) -> object | None:
@@ -925,6 +951,7 @@ def build_object_filter_dialog() -> ObjectColumnFilterDialog:
         objects=objects,
         property_list=properties,
         time_index=None,
+        scn_idx=0,
         parent=table_view,
         editable=True,
     )
@@ -964,8 +991,6 @@ def build_dialog_for_smoke(target: DialogSmokeTarget, context: DialogSmokeContex
 
     if target == DialogSmokeTarget.ABOUT_DIALOGUE:
         dialog: QtWidgets.QWidget = AboutDialogueGuiGUI()
-    elif target == DialogSmokeTarget.AI_CHAT_DIALOGUE:
-        dialog = AiChatDialogue()
     elif target == DialogSmokeTarget.GRID_ANALYSIS:
         dialog = GridAnalysisGUI(circuit=circuit)
     elif target == DialogSmokeTarget.CATALOGUE_ELEMENTS:
@@ -1091,7 +1116,7 @@ def build_dialog_for_smoke(target: DialogSmokeTarget, context: DialogSmokeContex
     elif target == DialogSmokeTarget.DYNAMIC_EDITOR_WORKSPACE:
         dialog = DynamicEditorWorkspaceWindow(session=DynamicEditorWorkspaceSession())
     elif target == DialogSmokeTarget.VALIDATION_SECTION:
-        dialog = ValidationSectionDialog(section_results=list())
+        dialog = ValidationSectionDialog(section_results=list(), block=Block(name="Inspected block"))
     elif target == DialogSmokeTarget.CGMES_EXPORT:
         dialog = CgmesExportDialogue(app=fake_app)
     elif target == DialogSmokeTarget.CGMES_IMPORT:
@@ -1169,7 +1194,7 @@ def build_dialog_for_smoke(target: DialogSmokeTarget, context: DialogSmokeContex
     elif target == DialogSmokeTarget.SHORT_CIRCUIT_SELECTOR:
         dialog = ShortCircuitSelector()
     elif target == DialogSmokeTarget.SIGMA_ANALYSIS:
-        dialog = SigmaAnalysisGUI(grid=circuit, options=PowerFlowOptions(), classical_sigma=True)
+        dialog = SigmaAnalysisGUI(grid=circuit, options=PowerFlowOptions(), scn_idx=0, classical_sigma=True)
     elif target == DialogSmokeTarget.SUBSTATION_DESIGNER:
         dialog = SubstationDesigner(grid=circuit)
     elif target == DialogSmokeTarget.VOLTAGE_LEVEL_CONVERSION:
@@ -1238,11 +1263,7 @@ def close_dialog_for_smoke(dialog: QtWidgets.QWidget,
     :return: None.
     """
     if is_dialog_available(dialog=dialog):
-        if isinstance(dialog, AiChatDialogue):
-            dialog.prepare_for_shutdown()
-            dialog.shutdown_turn_thread()
-            dialog.close()
-        elif isinstance(dialog, QtWidgets.QDialog):
+        if isinstance(dialog, QtWidgets.QDialog):
             dialog.reject()
         else:
             dialog.close()
@@ -1272,11 +1293,7 @@ def close_extra_top_level_widgets(app: QtWidgets.QApplication, primary_dialog: Q
         if widget is primary_dialog:
             pass
         elif is_dialog_available(dialog=widget):
-            if isinstance(widget, AiChatDialogue):
-                widget.prepare_for_shutdown()
-                widget.shutdown_turn_thread()
-                widget.close()
-            elif isinstance(widget, QtWidgets.QDialog):
+            if isinstance(widget, QtWidgets.QDialog):
                 widget.reject()
             else:
                 widget.close()
@@ -1825,6 +1842,7 @@ def test_validation_dialogue_releases_each_modal_instance(
         _unused_dialog_index: int = dialog_index
         dialog: ValidationSectionDialog = ValidationSectionDialog(
             section_results=list(),
+            block=Block(name="Inspected block"),
             parent=owner_dialog,
         )
         table_model: QtGui.QStandardItemModel = dialog._table_model
@@ -1863,6 +1881,7 @@ def test_validation_dialogue_preserves_uuid_block_identity(
     add_validation_detail(section=section, block=block, detail="Example issue")
     dialog: ValidationSectionDialog = ValidationSectionDialog(
         section_results=list((section,)),
+        block=block,
     )
 
     # Qt item data receives a decimal string because QVariant cannot represent
@@ -1971,7 +1990,7 @@ def test_grid_reduction_cleanup_removes_indirect_dead_graphics(qt_app: QtWidgets
     fake_diagram.graphics_manager.add_device(elm=line, graphic=graphic)
     circuit.delete_line(obj=line)
 
-    DiagramsMain.remove_dead_graphics_from_diagram(fake_main, diagram_widget=fake_diagram)
+    DiagramsTabWidget.remove_dead_graphics_from_diagram(fake_main, diagram_widget=fake_diagram)
     app.processEvents()
 
     assert fake_diagram.graphics_manager.query(elm=line) is None
@@ -2013,7 +2032,7 @@ def test_selected_diagram_uses_current_index_when_selection_is_empty() -> None:
     model.appendRow(QtGui.QStandardItem("Diagram"))
     current_index: QtCore.QModelIndex = model.index(0, 0)
     fake_main: FakeDiagramMain = FakeDiagramMain(current_index=current_index)
-    selected_diagram: object | None = DiagramsMain.get_selected_diagram_widget(fake_main)
+    selected_diagram: object | None = DiagramsTabWidget.get_selected_diagram_widget(fake_main)
 
     assert selected_diagram is fake_main.diagram_widgets_list[0]
 
@@ -2030,43 +2049,43 @@ def test_modeless_export_dialogues_reuse_live_windows(qt_app: QtWidgets.QApplica
     gui: FakeIoApp = FakeIoApp(circuit=vge.MultiCircuit())
 
     try:
-        IoMain.export_psse(gui)
+        VeraGridMainGUI.export_psse(gui)
         app.processEvents()
         psse_dialog: PsseExportDialogue | None = gui.psse_export_dialogue
         assert is_dialog_available(dialog=psse_dialog)
-        IoMain.export_psse(gui)
+        VeraGridMainGUI.export_psse(gui)
         app.processEvents()
         assert gui.psse_export_dialogue is psse_dialog
 
-        IoMain.export_power_factory(gui)
+        VeraGridMainGUI.export_power_factory(gui)
         app.processEvents()
         dgs_dialog: DgsExportDialogue | None = gui.dgs_export_dialogue
         assert is_dialog_available(dialog=dgs_dialog)
-        IoMain.export_power_factory(gui)
+        VeraGridMainGUI.export_power_factory(gui)
         app.processEvents()
         assert gui.dgs_export_dialogue is dgs_dialog
 
-        IoMain.export_matpower(gui)
+        VeraGridMainGUI.export_matpower(gui)
         app.processEvents()
         matpower_dialog: MatpowerExportDialogue | None = gui.matpower_export_dialogue
         assert is_dialog_available(dialog=matpower_dialog)
-        IoMain.export_matpower(gui)
+        VeraGridMainGUI.export_matpower(gui)
         app.processEvents()
         assert gui.matpower_export_dialogue is matpower_dialog
 
-        IoMain.export_ucte(gui)
+        VeraGridMainGUI.export_ucte(gui)
         app.processEvents()
         ucte_dialog: UcteExportDialogue | None = gui.ucte_export_dialogue
         assert is_dialog_available(dialog=ucte_dialog)
-        IoMain.export_ucte(gui)
+        VeraGridMainGUI.export_ucte(gui)
         app.processEvents()
         assert gui.ucte_export_dialogue is ucte_dialog
 
-        IoMain.export_cgmes(gui)
+        VeraGridMainGUI.export_cgmes(gui)
         app.processEvents()
         cgmes_dialog: CgmesExportDialogue | None = gui.cgmes_dialogue
         assert is_dialog_available(dialog=cgmes_dialog)
-        IoMain.export_cgmes(gui)
+        VeraGridMainGUI.export_cgmes(gui)
         app.processEvents()
         assert gui.cgmes_dialogue is cgmes_dialog
     finally:

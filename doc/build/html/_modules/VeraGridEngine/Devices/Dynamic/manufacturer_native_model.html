@@ -1,0 +1,599 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Devices.Dynamic.manufacturer_native_model &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Devices.Dynamic.manufacturer_native_model</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Devices.Dynamic.manufacturer_native_model</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tuple</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Parents.editable_device</span><span class="w"> </span><span class="kn">import</span> <span class="n">EditableDevice</span><span class="p">,</span> <span class="n">GCProp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">DeviceType</span><span class="p">,</span>
+    <span class="n">IeeeCigreDllPlatform</span><span class="p">,</span>
+    <span class="n">IeeeCigreDllVerificationStatus</span><span class="p">,</span>
+    <span class="n">NativeModelInterface</span><span class="p">,</span>
+    <span class="n">SubObjectType</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="ManufacturerNativeBinaryVariant">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.manufacturer_native_model.ManufacturerNativeBinaryVariant">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeBinaryVariant</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Persistent identity and verification state of one platform binary."""</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">"platform"</span><span class="p">,</span> <span class="s2">"extension"</span><span class="p">,</span> <span class="s2">"content_sha256"</span><span class="p">,</span> <span class="s2">"byte_size"</span><span class="p">,</span> <span class="s2">"zip_member"</span><span class="p">,</span> <span class="s2">"verification_status"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">,</span>
+                 <span class="n">extension</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">content_sha256</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">byte_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">zip_member</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">verification_status</span><span class="p">:</span> <span class="n">IeeeCigreDllVerificationStatus</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Create a complete platform variant record.</span>
+
+<span class="sd">        :param platform: Exact operating-system and architecture pair.</span>
+<span class="sd">        :param extension: Native filename suffix including its leading dot.</span>
+<span class="sd">        :param content_sha256: Lowercase SHA-256 of the exact manufacturer bytes.</span>
+<span class="sd">        :param byte_size: Exact binary size in bytes.</span>
+<span class="sd">        :param zip_member: Content-addressed member owned by the VeraGrid archive.</span>
+<span class="sd">        :param verification_status: Import and instance-isolation qualification status.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        """</span>
+        <span class="n">expected_extension</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">if</span> <span class="n">platform</span> <span class="ow">in</span> <span class="p">(</span><span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">,</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span><span class="p">):</span>
+            <span class="n">expected_extension</span> <span class="o">=</span> <span class="s2">".dll"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">LINUX_X64</span><span class="p">:</span>
+                <span class="n">expected_extension</span> <span class="o">=</span> <span class="s2">".so"</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unsupported manufacturer native platform"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">extension</span> <span class="o">!=</span> <span class="n">expected_extension</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Platform </span><span class="si">{</span><span class="n">platform</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2"> requires </span><span class="si">{</span><span class="n">expected_extension</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">normalized_sha256</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">content_sha256</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">normalized_sha256</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">64</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">char</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s2">"0123456789abcdef"</span> <span class="k">for</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">normalized_sha256</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Manufacturer native binary SHA-256 is invalid"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">byte_size</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">byte_size</span> <span class="o">&gt;</span> <span class="mi">512</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Manufacturer native binary size is outside 1..512 MiB"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">expected_member</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="s2">"native_models/manufacturer/by_sha256/"</span>
+            <span class="o">+</span> <span class="n">normalized_sha256</span>
+            <span class="o">+</span> <span class="n">expected_extension</span>
+        <span class="p">)</span>
+        <span class="n">platform_member</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="s2">"native_models/manufacturer/"</span>
+            <span class="o">+</span> <span class="n">platform</span><span class="o">.</span><span class="n">value</span>
+            <span class="o">+</span> <span class="s2">"/"</span>
+            <span class="o">+</span> <span class="n">normalized_sha256</span>
+            <span class="o">+</span> <span class="n">expected_extension</span>
+        <span class="p">)</span>
+        <span class="n">legacy_member</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="s2">"native_models/manufacturer/ieee_cigre_v1_1/"</span>
+            <span class="o">+</span> <span class="n">platform</span><span class="o">.</span><span class="n">value</span>
+            <span class="o">+</span> <span class="s2">"/"</span>
+            <span class="o">+</span> <span class="n">normalized_sha256</span>
+            <span class="o">+</span> <span class="n">expected_extension</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">zip_member</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">expected_member</span><span class="p">,</span> <span class="n">platform_member</span><span class="p">,</span> <span class="n">legacy_member</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Manufacturer native ZIP member is not canonical"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span> <span class="o">=</span> <span class="n">platform</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extension</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">extension</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">content_sha256</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">normalized_sha256</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">byte_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">byte_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">zip_member</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">zip_member</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">verification_status</span><span class="p">:</span> <span class="n">IeeeCigreDllVerificationStatus</span> <span class="o">=</span> <span class="n">verification_status</span></div>
+
+
+
+<div class="viewcode-block" id="ManufacturerNativeBinarySource">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.manufacturer_native_model.ManufacturerNativeBinarySource">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeBinarySource</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Nonpersistent locator from which FileSave can stream one verified variant."""</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"platform"</span><span class="p">,</span> <span class="s2">"file_path"</span><span class="p">,</span> <span class="s2">"archive_path"</span><span class="p">,</span> <span class="s2">"archive_member"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">,</span>
+                 <span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+                 <span class="n">archive_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+                 <span class="n">archive_member</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Create a source locator for a file or one archive member.</span>
+
+<span class="sd">        :param platform: Platform variant provided by this source.</span>
+<span class="sd">        :param file_path: Imported manufacturer file, when source bytes are external.</span>
+<span class="sd">        :param archive_path: VeraGrid archive containing the source bytes.</span>
+<span class="sd">        :param archive_member: Member inside ``archive_path``.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        """</span>
+        <span class="n">has_file</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+        <span class="n">has_archive</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">archive_path</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">archive_member</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="n">has_file</span> <span class="o">==</span> <span class="n">has_archive</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Binary source must select exactly one file or archive member"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">has_archive</span> <span class="ow">and</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">archive_path</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">archive_member</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Archive binary source requires both archive path and member"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span> <span class="o">=</span> <span class="n">platform</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">file_path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">archive_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">archive_path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">archive_member</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">archive_member</span></div>
+
+
+
+<div class="viewcode-block" id="ManufacturerNativeModel">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.manufacturer_native_model.ManufacturerNativeModel">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeModel</span><span class="p">(</span><span class="n">EditableDevice</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Canonical provider for one manufacturer model and its platform binaries."""</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">"_native_interface"</span><span class="p">,</span>
+        <span class="s2">"_model_info_schema_version"</span><span class="p">,</span>
+        <span class="s2">"_model_info"</span><span class="p">,</span>
+        <span class="s2">"_model_info_sha256"</span><span class="p">,</span>
+        <span class="s2">"_windows_x86_variant"</span><span class="p">,</span>
+        <span class="s2">"_windows_x64_variant"</span><span class="p">,</span>
+        <span class="s2">"_linux_x64_variant"</span><span class="p">,</span>
+        <span class="s2">"_windows_x86_source"</span><span class="p">,</span>
+        <span class="s2">"_windows_x64_source"</span><span class="p">,</span>
+        <span class="s2">"_linux_x64_source"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">LOCAL_PROPERTY_DECLARATIONS</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">GCProp</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">GCProp</span><span class="p">(</span>
+            <span class="n">prop_name</span><span class="o">=</span><span class="s2">"native_interface"</span><span class="p">,</span>
+            <span class="n">units</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+            <span class="n">tpe</span><span class="o">=</span><span class="n">NativeModelInterface</span><span class="p">,</span>
+            <span class="n">definition</span><span class="o">=</span><span class="s2">"Native manufacturer interface contract"</span><span class="p">,</span>
+            <span class="n">editable</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">GCProp</span><span class="p">(</span>
+            <span class="n">prop_name</span><span class="o">=</span><span class="s2">"model_info_schema_version"</span><span class="p">,</span>
+            <span class="n">units</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+            <span class="n">tpe</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span>
+            <span class="n">definition</span><span class="o">=</span><span class="s2">"VeraGrid canonical ModelInfo schema version"</span><span class="p">,</span>
+            <span class="n">editable</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">display</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">GCProp</span><span class="p">(</span>
+            <span class="n">prop_name</span><span class="o">=</span><span class="s2">"model_info"</span><span class="p">,</span>
+            <span class="n">units</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+            <span class="n">tpe</span><span class="o">=</span><span class="n">SubObjectType</span><span class="o">.</span><span class="n">ManufacturerNativeModelInfo</span><span class="p">,</span>
+            <span class="n">definition</span><span class="o">=</span><span class="s2">"Exact canonical IEEE/CIGRE ModelInfo bytes"</span><span class="p">,</span>
+            <span class="n">editable</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">display</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">GCProp</span><span class="p">(</span>
+            <span class="n">prop_name</span><span class="o">=</span><span class="s2">"model_info_sha256"</span><span class="p">,</span>
+            <span class="n">units</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+            <span class="n">tpe</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span>
+            <span class="n">definition</span><span class="o">=</span><span class="s2">"SHA-256 of the exact canonical ModelInfo bytes"</span><span class="p">,</span>
+            <span class="n">editable</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idtag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Create an empty manufacturer native provider.</span>
+
+<span class="sd">        :param idtag: Stable provider identifier.</span>
+<span class="sd">        :param name: Display name.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        """</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">idtag</span><span class="o">=</span><span class="n">idtag</span><span class="p">,</span>
+            <span class="n">code</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+            <span class="n">device_type</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">ManufacturerNativeModelDevice</span><span class="p">,</span>
+            <span class="n">comment</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_native_interface</span><span class="p">:</span> <span class="n">NativeModelInterface</span> <span class="o">=</span> <span class="n">NativeModelInterface</span><span class="o">.</span><span class="n">IEEE_CIGRE_V1_1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_model_info_schema_version</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_model_info</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_model_info_sha256</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_windows_x86_variant</span><span class="p">:</span> <span class="n">ManufacturerNativeBinaryVariant</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_windows_x64_variant</span><span class="p">:</span> <span class="n">ManufacturerNativeBinaryVariant</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_linux_x64_variant</span><span class="p">:</span> <span class="n">ManufacturerNativeBinaryVariant</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_windows_x86_source</span><span class="p">:</span> <span class="n">ManufacturerNativeBinarySource</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_windows_x64_source</span><span class="p">:</span> <span class="n">ManufacturerNativeBinarySource</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_linux_x64_source</span><span class="p">:</span> <span class="n">ManufacturerNativeBinarySource</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__deepcopy__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">memo</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="s2">"ManufacturerNativeModel"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Copy provider data while retaining immutable content identities.</span>
+
+<span class="sd">        :param memo: Standard deepcopy memo table.</span>
+<span class="sd">        :return: Independent provider copy without consumer changes.</span>
+<span class="sd">        """</span>
+        <span class="n">result</span><span class="p">:</span> <span class="n">ManufacturerNativeModel</span> <span class="o">=</span> <span class="n">ManufacturerNativeModel</span><span class="p">(</span><span class="n">idtag</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">memo</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="bp">self</span><span class="p">)]</span> <span class="o">=</span> <span class="n">result</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">code</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">code</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">rdfid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rdfid</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">comment</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">action</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">action</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">selected_to_merge</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">selected_to_merge</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">diff_changes</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">diff_changes</span><span class="p">,</span> <span class="n">memo</span><span class="p">)</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">_native_interface</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_native_interface</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">_model_info_schema_version</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_info_schema_version</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">_model_info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_info</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">_model_info_sha256</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_info_sha256</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">_windows_x86_variant</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_windows_x86_variant</span><span class="p">,</span> <span class="n">memo</span><span class="p">)</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">_windows_x64_variant</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_windows_x64_variant</span><span class="p">,</span> <span class="n">memo</span><span class="p">)</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">_linux_x64_variant</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_linux_x64_variant</span><span class="p">,</span> <span class="n">memo</span><span class="p">)</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">_windows_x86_source</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_windows_x86_source</span><span class="p">,</span> <span class="n">memo</span><span class="p">)</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">_windows_x64_source</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_windows_x64_source</span><span class="p">,</span> <span class="n">memo</span><span class="p">)</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">_linux_x64_source</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_linux_x64_source</span><span class="p">,</span> <span class="n">memo</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span>
+
+<div class="viewcode-block" id="ManufacturerNativeModel.copy">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.manufacturer_native_model.ManufacturerNativeModel.copy">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">forced_new_idtag</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"ManufacturerNativeModel"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Copy the complete provider through the ordinary asset contract.</span>
+
+<span class="sd">        :param forced_new_idtag: Generate an independent provider identity when true.</span>
+<span class="sd">        :return: Complete provider copy with independent variant and source records.</span>
+<span class="sd">        """</span>
+        <span class="n">result</span><span class="p">:</span> <span class="n">ManufacturerNativeModel</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">forced_new_idtag</span><span class="p">:</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">generate_uuid</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">result</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">native_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NativeModelInterface</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the ABI identity.</span>
+
+<span class="sd">        :return: Native model interface.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_native_interface</span>
+
+    <span class="nd">@native_interface</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">native_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">NativeModelInterface</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Set the ABI identity.</span>
+
+<span class="sd">        :param value: Native model interface.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span>
+                <span class="n">NativeModelInterface</span><span class="o">.</span><span class="n">IEEE_CIGRE_V1_1</span><span class="p">,</span>
+                <span class="n">NativeModelInterface</span><span class="o">.</span><span class="n">IEEE_CIGRE_V1_0</span><span class="p">,</span>
+                <span class="n">NativeModelInterface</span><span class="o">.</span><span class="n">IEC_ESE</span><span class="p">,</span>
+        <span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_native_interface</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unsupported manufacturer native interface"</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">model_info_schema_version</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the canonical metadata schema version.</span>
+
+<span class="sd">        :return: Metadata schema version.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_info_schema_version</span>
+
+    <span class="nd">@model_info_schema_version</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">model_info_schema_version</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Set the canonical metadata schema version.</span>
+
+<span class="sd">        :param value: Required schema version.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_model_info_schema_version</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unsupported canonical ModelInfo schema version"</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">model_info</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the exact canonical ModelInfo bytes.</span>
+
+<span class="sd">        :return: Immutable canonical bytes.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_info</span>
+
+    <span class="nd">@model_info</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">model_info</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Store exact canonical bytes and derive their content digest.</span>
+
+<span class="sd">        :param value: Canonical metadata bytes validated by the IO codec.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Canonical ModelInfo bytes cannot be empty"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">b</span><span class="s2">"veragrid-manufacturer-native-model-info-v2</span><span class="se">\n</span><span class="s2">"</span><span class="p">):</span>
+            <span class="n">schema_version</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">b</span><span class="s2">"veragrid-ieee-cigre-model-info-v1</span><span class="se">\n</span><span class="s2">"</span><span class="p">):</span>
+                <span class="n">schema_version</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Canonical ModelInfo schema prefix is unsupported"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_model_info_schema_version</span> <span class="o">=</span> <span class="n">schema_version</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_model_info</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_model_info_sha256</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">model_info_sha256</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the canonical metadata SHA-256.</span>
+
+<span class="sd">        :return: Lowercase hexadecimal digest.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_info_sha256</span>
+
+    <span class="nd">@model_info_sha256</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">model_info_sha256</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Verify a persisted metadata digest against the stored bytes.</span>
+
+<span class="sd">        :param value: Persisted lowercase hexadecimal digest.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_info_sha256</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Persisted ModelInfo SHA-256 does not match canonical bytes"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_model_info_sha256</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+<div class="viewcode-block" id="ManufacturerNativeModel.get_platform_variant">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.manufacturer_native_model.ManufacturerNativeModel.get_platform_variant">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_platform_variant</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                             <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ManufacturerNativeBinaryVariant</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the binary variant for one exact host platform.</span>
+
+<span class="sd">        :param platform: Exact host platform.</span>
+<span class="sd">        :return: Platform variant or ``None`` when unavailable.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_windows_x86_variant</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_windows_x64_variant</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">LINUX_X64</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_linux_x64_variant</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unsupported manufacturer native platform"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ManufacturerNativeModel.set_platform_variant">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.manufacturer_native_model.ManufacturerNativeModel.set_platform_variant">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_platform_variant</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">variant</span><span class="p">:</span> <span class="n">ManufacturerNativeBinaryVariant</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Store one complete verified platform variant.</span>
+
+<span class="sd">        :param variant: Complete typed variant record.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">variant</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_windows_x86_variant</span> <span class="o">=</span> <span class="n">variant</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">variant</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_windows_x64_variant</span> <span class="o">=</span> <span class="n">variant</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">variant</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">LINUX_X64</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_linux_x64_variant</span> <span class="o">=</span> <span class="n">variant</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unsupported manufacturer native platform"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ManufacturerNativeModel.clear_platform_variant">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.manufacturer_native_model.ManufacturerNativeModel.clear_platform_variant">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">clear_platform_variant</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Remove one platform variant and its operational source.</span>
+
+<span class="sd">        :param platform: Exact platform to remove.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_windows_x86_variant</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_windows_x86_source</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_windows_x64_variant</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_windows_x64_source</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">LINUX_X64</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_linux_x64_variant</span> <span class="o">=</span> <span class="kc">None</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_linux_x64_source</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unsupported manufacturer native platform"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ManufacturerNativeModel.set_binary_source">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.manufacturer_native_model.ManufacturerNativeModel.set_binary_source">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_binary_source</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">ManufacturerNativeBinarySource</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Assign the nonpersistent source for one stored platform variant.</span>
+
+<span class="sd">        :param source: File or archive-member locator.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_platform_variant</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">platform</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Cannot assign a source without its platform variant"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">source</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_windows_x86_source</span> <span class="o">=</span> <span class="n">source</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">source</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_windows_x64_source</span> <span class="o">=</span> <span class="n">source</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">source</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">LINUX_X64</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_linux_x64_source</span> <span class="o">=</span> <span class="n">source</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unsupported manufacturer native platform"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ManufacturerNativeModel.get_binary_source">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.manufacturer_native_model.ManufacturerNativeModel.get_binary_source">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_binary_source</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                          <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ManufacturerNativeBinarySource</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the nonpersistent byte source for one platform.</span>
+
+<span class="sd">        :param platform: Exact platform variant.</span>
+<span class="sd">        :return: Source locator or ``None`` when it has not been bound.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_windows_x86_source</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_windows_x64_source</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">LINUX_X64</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_linux_x64_source</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unsupported manufacturer native platform"</span><span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

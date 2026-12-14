@@ -3,9 +3,13 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 from __future__ import annotations
+import math
 from typing import Any, Dict, Iterable, List, TYPE_CHECKING, Tuple
 from VeraGridEngine.Devices.Diagrams.base_diagram import BaseDiagram
+from VeraGridEngine.Devices.Diagrams.diagram_group import DiagramGroup
+from VeraGridEngine.Devices.Diagrams.diagram_virtual_node import DiagramVirtualNode
 from VeraGridEngine.Devices.Diagrams.graphic_location import GraphicLocation
+from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.Devices.Diagrams.schematic_layout import (build_default_branch_route,
                                                               build_explicit_attachment_slot_key,
                                                               copy_layout_metadata, get_attachment,
@@ -36,7 +40,27 @@ from VeraGridEngine.enumerations import (DeviceType,
                                          SchematicRouteKind)
 
 if TYPE_CHECKING:
+    from VeraGridEngine.Devices.multi_circuit import MultiCircuit
+    from VeraGridEngine.Devices.Substation.bus import Bus
     from VeraGridEngine.Devices.types import ALL_DEV_TYPES
+    from VeraGridEngine.Devices.Parents.branch_parent import BranchParent
+    from VeraGridEngine.Devices.Fluid.fluid_path import FluidPath
+
+BRANCH_PARENT_DEVICE_TYPES: frozenset[DeviceType] = frozenset({
+    DeviceType.LineDevice,
+    DeviceType.DCLineDevice,
+    DeviceType.Transformer2WDevice,
+    DeviceType.WindingDevice,
+    DeviceType.SwitchDevice,
+    DeviceType.SeriesReactanceDevice,
+    DeviceType.HVDCLineDevice,
+    DeviceType.VscDevice,
+    DeviceType.LccDevice,
+    DeviceType.UpfcDevice,
+    DeviceType.TcscDevice,
+    DeviceType.SsscDevice,
+    DeviceType.IpfcDevice,
+})
 
 
 def get_attachment_owner_kind(owner_device: ALL_DEV_TYPES | None) -> SchematicAttachmentOwnerKind | None:
@@ -111,7 +135,7 @@ class SchematicDiagram(BaseDiagram):
     Diagram
     """
 
-    __slots__ = ()
+    __slots__ = ('_groups', '_grouped_overview', '_virtual_nodes', 'orthogonal_grid_enabled', 'orthogonal_grid_spacing')
 
     def __init__(self, idtag=None, name=''):
         """
@@ -124,6 +148,461 @@ class SchematicDiagram(BaseDiagram):
             name=name,
             diagram_type=DiagramType.Schematic
         )
+        self._groups: List[DiagramGroup] = list()
+        self._virtual_nodes: List[DiagramVirtualNode] = list()
+        self._grouped_overview: bool = False
+        self.orthogonal_grid_enabled: bool = False
+        self.orthogonal_grid_spacing: float = 20.0
+
+    @property
+    def grouped_overview(self) -> bool:
+        """Return whether collapsed groups are rendered without their member graphics.
+
+        :return: Whether this schematic uses a grouped overview.
+        """
+        return self._grouped_overview
+
+    @grouped_overview.setter
+    def grouped_overview(self, value: bool) -> None:
+        """Set whether the schematic uses a grouped overview.
+
+        :param value: Whether to render collapsed groups directly.
+        :return: None.
+        """
+        self._grouped_overview = value
+
+    @property
+    def groups(self) -> Tuple[DiagramGroup, ...]:
+        """Return the group collection without exposing its mutable container."""
+        return tuple(self._groups)
+
+    @property
+    def virtual_nodes(self) -> Tuple[DiagramVirtualNode, ...]:
+        """Return the diagram-owned external endpoint records.
+
+        :return: Virtual nodes in this schematic.
+        """
+        return tuple(self._virtual_nodes)
+
+    def add_virtual_node(self, node: DiagramVirtualNode) -> bool:
+        """Add an external endpoint if its buses are not already represented.
+
+        :param node: Virtual endpoint to add.
+        :return: Whether the node was added.
+        """
+        ids: set[str] = {item.idtag for item in self._virtual_nodes}
+        assigned: set[str] = {bus_id for item in self._virtual_nodes for bus_id in item.bus_ids}
+        buses: set[str] = set(node.bus_ids)
+        if node.idtag not in ids and buses and len(buses) == len(node.bus_ids) and not buses.intersection(assigned):
+            self._virtual_nodes.append(node)
+            return True
+        else:
+            return False
+
+    def remove_virtual_node(self, node: DiagramVirtualNode) -> None:
+        """Remove a diagram endpoint after its represented buses become visible.
+
+        :param node: Virtual endpoint to remove.
+        :return: None.
+        """
+        if node in self._virtual_nodes:
+            self._virtual_nodes.remove(node)
+        else:
+            pass
+
+    def add_virtual_nodes(self, nodes: List[DiagramVirtualNode]) -> List[DiagramVirtualNode]:
+        """Add valid virtual endpoints using one membership lookup.
+
+        :param nodes: Endpoints to add.
+        :return: Endpoints accepted into this schematic.
+        """
+        ids: set[str] = {item.idtag for item in self._virtual_nodes}
+        assigned: set[str] = {bus_id for item in self._virtual_nodes for bus_id in item.bus_ids}
+        accepted: List[DiagramVirtualNode] = list()
+        for node in nodes:
+            buses: set[str] = set(node.bus_ids)
+            if node.idtag not in ids and buses and len(buses) == len(node.bus_ids) and not buses.intersection(assigned):
+                self._virtual_nodes.append(node)
+                accepted.append(node)
+                ids.add(node.idtag)
+                assigned.update(buses)
+            else:
+                pass
+        return accepted
+
+    def add_boundary_branches(self, circuit: MultiCircuit) -> None:
+        """Include circuit branches that cross the boundary of a partial schematic.
+
+        :param circuit: Circuit containing their electrical connections.
+        :return: None.
+        """
+        # Only add crossings: unrelated branches and deliberately absent buses remain absent.
+        for branch_list in circuit.get_branch_lists(add_vsc=True, add_hvdc=True, add_switch=True):
+            for branch in branch_list:
+                if branch.bus_from is not None and branch.bus_to is not None:
+                    buses: list[Bus] = [branch.bus_from, branch.bus_to]
+                    if branch.device_type in (DeviceType.VscDevice, DeviceType.LccDevice) and branch.bus_dc_n is not None:
+                        buses.append(branch.bus_dc_n)
+                    else:
+                        pass
+                    present: list[bool] = [self.query_point(bus) is not None for bus in buses]
+                    if any(present) and not all(present) and self.query_point(branch) is None:
+                        self.set_point(branch, GraphicLocation(api_object=branch))
+                    else:
+                        pass
+                else:
+                    pass
+        # Multi-winding transformers need their symbol and all winding records to show a boundary.
+        for transformers in (circuit.get_transformers3w(), circuit.get_transformers_nw()):
+            for transformer in transformers:
+                if transformer.device_type == DeviceType.Transformer3WDevice:
+                    terminals: list[Bus | None] = [transformer.bus1, transformer.bus2, transformer.bus3]
+                    windings = [transformer.winding1, transformer.winding2, transformer.winding3]
+                else:
+                    terminals = list(transformer.buses)
+                    windings = transformer.windings
+                present: list[bool] = [bus is not None and self.query_point(bus) is not None for bus in terminals]
+                if any(present) and not all(present):
+                    if self.query_point(transformer) is None:
+                        anchor: GraphicLocation | None = None
+                        for bus in terminals:
+                            if bus is not None:
+                                location = self.query_point(bus)
+                                if isinstance(location, GraphicLocation):
+                                    anchor = location
+                                else:
+                                    pass
+                            else:
+                                pass
+                        if anchor is not None:
+                            self.set_point(transformer, GraphicLocation(api_object=transformer,
+                                                                           x=anchor.x + 200.0, y=anchor.y))
+                        else:
+                            pass
+                    else:
+                        pass
+                    for winding in windings:
+                        if self.query_point(winding) is None:
+                            self.set_point(winding, GraphicLocation(api_object=winding))
+                        else:
+                            pass
+                else:
+                    pass
+
+
+    def ensure_virtual_nodes(self) -> None:
+        """Represent missing bus endpoints of branches already present in a schematic.
+
+        :return: None.
+        """
+        represented: set[str] = {bus_id for node in self.virtual_nodes for bus_id in node.bus_ids}
+        next_offset: int = 0
+        pending: list[DiagramVirtualNode] = list()
+        # Missing terminals of a displayed multi-winding transformer share its visible anchor.
+        for points in self.data.values():
+            for location in points.locations.values():
+                transformer = location.api_object
+                if transformer is not None and transformer.device_type == DeviceType.Transformer3WDevice:
+                    terminals: list[Bus | None] = [transformer.bus1, transformer.bus2, transformer.bus3]
+                elif transformer is not None and transformer.device_type == DeviceType.TransformerNwDevice:
+                    terminals = list(transformer.buses)
+                else:
+                    terminals = list()
+                if isinstance(location, GraphicLocation):
+                    for bus in terminals:
+                        if (bus is not None and self.query_point(bus) is None and bus.idtag not in represented):
+                            pending.append(DiagramVirtualNode(name=bus.name, bus_ids=[bus.idtag],
+                                                              x=location.x + 300.0 * math.cos(next_offset * 2.4),
+                                                              y=location.y + 300.0 * math.sin(next_offset * 2.4)))
+                            represented.add(bus.idtag)
+                            next_offset += 1
+                        else:
+                            pass
+                else:
+                    pass
+        # Branch locations determine which external connections are intended to appear.
+        for points in self.data.values():
+            for location in points.locations.values():
+                branch = location.api_object
+                if branch is not None and branch.device_type in (DeviceType.BranchDevice, DeviceType.LineDevice,
+                                                              DeviceType.DCLineDevice, DeviceType.Transformer2WDevice,
+                                                              DeviceType.WindingDevice, DeviceType.HVDCLineDevice,
+                                                              DeviceType.VscDevice, DeviceType.LccDevice, DeviceType.UpfcDevice,
+                                                              DeviceType.SeriesReactanceDevice, DeviceType.SwitchDevice):
+                    buses: list[Bus | None] = [branch.bus_from, branch.bus_to]
+                    if branch.device_type in (DeviceType.VscDevice, DeviceType.LccDevice) and branch.is_3term():
+                        buses.append(branch.bus_dc_n)
+                    else:
+                        pass
+                    anchor: GraphicLocation | None = None
+                    for bus in buses:
+                        if bus is not None:
+                            candidate = self.query_point(bus)
+                            if isinstance(candidate, GraphicLocation):
+                                anchor = candidate
+                            else:
+                                pass
+                        else:
+                            pass
+                    if anchor is not None:
+                        for bus in buses:
+                            if (bus is not None and not bus.internal and self.query_point(bus) is None
+                                    and bus.idtag not in represented):
+                                node: DiagramVirtualNode = DiagramVirtualNode(name=bus.name, bus_ids=[bus.idtag],
+                                                                               x=anchor.x + 300.0 * math.cos(next_offset * 2.4),
+                                                                               y=anchor.y + 300.0 * math.sin(next_offset * 2.4))
+                                pending.append(node)
+                                represented.add(bus.idtag)
+                                next_offset += 1
+                            else:
+                                pass
+                    else:
+                        pass
+                else:
+                    pass
+        self.add_virtual_nodes(pending)
+
+    def add_group(self, group: DiagramGroup) -> bool:
+        """
+        Add a group to this diagram.
+
+        :param group: Group to add.
+        :return: Whether the group was added.
+        """
+        ids: set[str] = {item.idtag for item in self._groups}
+        assigned: set[str] = {child_id for item in self._groups for child_id in item.child_group_ids}
+        existing_buses: set[str] = {bus_id for item in self._groups for bus_id in item.bus_ids}
+        children: set[str] = set(group.child_group_ids)
+        if (group.idtag not in ids and len(children) == len(group.child_group_ids)
+                and children.issubset(ids) and not children.intersection(assigned)
+                and not existing_buses.intersection(group.bus_ids) and len(set(group.bus_ids)) == len(group.bus_ids)):
+            self._groups.append(group)
+            return True
+        else:
+            return False
+
+    def add_groups(self, groups: List[DiagramGroup]) -> List[DiagramGroup]:
+        """Add valid groups while building membership lookups only once.
+
+        :param groups: Groups in child-before-parent order.
+        :return: Groups accepted into the diagram.
+        """
+        # Maintain the same uniqueness and parent rules as individual additions.
+        ids: set[str] = {item.idtag for item in self._groups}
+        assigned: set[str] = {child_id for item in self._groups for child_id in item.child_group_ids}
+        existing_buses: set[str] = {bus_id for item in self._groups for bus_id in item.bus_ids}
+        accepted: List[DiagramGroup] = list()
+        for group in groups:
+            children: set[str] = set(group.child_group_ids)
+            buses: set[str] = set(group.bus_ids)
+            if (group.idtag not in ids and len(children) == len(group.child_group_ids)
+                    and children.issubset(ids) and not children.intersection(assigned)
+                    and not existing_buses.intersection(buses) and len(buses) == len(group.bus_ids)):
+                self._groups.append(group)
+                accepted.append(group)
+                ids.add(group.idtag)
+                assigned.update(children)
+                existing_buses.update(buses)
+            else:
+                pass
+        return accepted
+
+    def get_group_bus_ids(self, group: DiagramGroup) -> set[str]:
+        """
+        Resolve the buses in a group and all of its descendants.
+
+        :param group: Root group.
+        :return: Bus identifiers belonging to its subtree.
+        """
+        by_id: Dict[str, DiagramGroup] = {item.idtag: item for item in self._groups}
+        pending: List[DiagramGroup] = [group]
+        visited: set[str] = set()
+        buses: set[str] = set()
+        while pending:
+            current: DiagramGroup = pending.pop()
+            if current.idtag not in visited:
+                visited.add(current.idtag)
+                buses.update(current.bus_ids)
+                for child_id in current.child_group_ids:
+                    child: DiagramGroup | None = by_id.get(child_id, None)
+                    if child is not None:
+                        pending.append(child)
+                    else:
+                        pass
+            else:
+                pass
+        return buses
+
+    def remove_group(self, group: DiagramGroup) -> None:
+        """
+        Remove a group from this diagram if it is present.
+
+        :param group: Group to remove.
+        :return: None.
+        """
+        if group in self._groups:
+            # Ungrouping an inner group promotes its immediate contents to its parent.
+            for parent in self._groups:
+                if group.idtag in parent.child_group_ids:
+                    parent.child_group_ids.remove(group.idtag)
+                    parent.child_group_ids.extend(group.child_group_ids)
+                    parent.bus_ids.extend(group.bus_ids)
+                else:
+                    pass
+            self._groups.remove(group)
+        else:
+            pass
+
+    def copy(self, obj_dict: Dict[str, Dict[str, ALL_DEV_TYPES]] | None = None) -> "SchematicDiagram":
+        """
+        Copy the diagram and its independent group records.
+
+        :param obj_dict: Optional device lookup for the copied diagram.
+        :return: Diagram copy.
+        """
+        copied: SchematicDiagram = super().copy(obj_dict=obj_dict)
+        copied._groups = [group.copy() for group in self._groups]
+        copied._virtual_nodes = [node.copy() for node in self._virtual_nodes]
+        copied._grouped_overview = self._grouped_overview
+        copied.orthogonal_grid_enabled = self.orthogonal_grid_enabled
+        copied.orthogonal_grid_spacing = self.orthogonal_grid_spacing
+        return copied
+
+    def get_data_dict(self) -> Dict[str, Any]:
+        """Return the diagram and its group records for serialization."""
+        data: Dict[str, Any] = super().get_data_dict()
+        data['groups'] = [group.get_data_dict() for group in self.groups]
+        data['virtual_nodes'] = [node.get_data_dict() for node in self.virtual_nodes]
+        data['grouped_overview'] = self._grouped_overview
+        data['orthogonal_grid_enabled'] = self.orthogonal_grid_enabled
+        data['orthogonal_grid_spacing'] = self.orthogonal_grid_spacing
+        return data
+
+    def delete_device(self, device: ALL_DEV_TYPES) -> object | None:
+        """
+        Remove a bus from groups when its diagram location is deleted.
+
+        :param device: Device being removed from this diagram.
+        :return: Result of the underlying location removal.
+        """
+        if device is not None and device.device_type == DeviceType.BusDevice:
+            for group in list(self.groups):
+                if device.idtag in group.bus_ids:
+                    group.bus_ids.remove(device.idtag)
+                    if len(group.bus_ids) + len(group.child_group_ids) < 2:
+                        # A diagram can be edited without an open widget, so materialize
+                        # the remaining member's displacement before discarding its group.
+                        dx: float = group.x - group.anchor_x if group.collapsed else 0.0
+                        dy: float = group.y - group.anchor_y if group.collapsed else 0.0
+                        for child in self._groups:
+                            if child.idtag in group.child_group_ids:
+                                child.x += dx
+                                child.y += dy
+                            else:
+                                pass
+                        for category, points_group in self.data.items():
+                            for idtag, location in points_group.locations.items():
+                                if isinstance(location, GraphicLocation):
+                                    if category == DeviceType.BusDevice.value and idtag in group.bus_ids:
+                                        location.x += dx
+                                        location.y += dy
+                                    elif 'dock' in location.layout_metadata:
+                                        dock: Dict[str, Any] = get_dock(location)
+                                        if dock.get('owner_device_id', None) in group.bus_ids:
+                                            location.x += dx
+                                            location.y += dy
+                                            nexus_points: Any = dock.get('nexus_route_points', None)
+                                            if isinstance(nexus_points, list):
+                                                dock['nexus_route_points'] = [(point[0] + dx, point[1] + dy)
+                                                                              for point in nexus_points]
+                                                set_dock(location, dock)
+                                            else:
+                                                pass
+                                        else:
+                                            pass
+                                    else:
+                                        pass
+                                else:
+                                    pass
+                        self.remove_group(group)
+                    else:
+                        pass
+                else:
+                    pass
+        else:
+            pass
+        return super().delete_device(device)
+
+    def parse_data(self, data: Dict[str, Any], obj_dict: Dict[str, Dict[str, ALL_DEV_TYPES]],
+                   logger: Logger) -> None:
+        """
+        Restore groups after the ordinary device locations have been resolved.
+
+        :param data: Serialized diagram.
+        :param obj_dict: Circuit objects indexed by device type and identifier.
+        :param logger: Destination for missing member warnings.
+        """
+        super().parse_data(data=data, obj_dict=obj_dict, logger=logger)
+        self._grouped_overview = data.get('grouped_overview', False)
+        enabled: object = data.get('orthogonal_grid_enabled', False)
+        spacing: object = data.get('orthogonal_grid_spacing', 20.0)
+        self.orthogonal_grid_enabled = enabled if isinstance(enabled, bool) else False
+        if isinstance(spacing, (int, float)) and not isinstance(spacing, bool) and math.isfinite(spacing) and 1 <= spacing <= 1000:
+            self.orthogonal_grid_spacing = float(spacing)
+        else:
+            self.orthogonal_grid_spacing = 20.0
+        self._groups = list()
+        self._virtual_nodes = list()
+        buses: Dict[str, ALL_DEV_TYPES] = obj_dict.get(DeviceType.BusDevice.value, dict())
+        for record in data.get('virtual_nodes', list()):
+            node: DiagramVirtualNode = DiagramVirtualNode(name=record['name'], bus_ids=record['bus_ids'],
+                                                          x=record['x'], y=record['y'], idtag=record['idtag'],
+                                                          target_diagram_id=record.get('target_diagram_id', None),
+                                                          target_group_id=record.get('target_group_id', None))
+            if self.add_virtual_node(node):
+                for bus_id in node.bus_ids:
+                    if buses.get(bus_id, None) is None:
+                        logger.add_warning('Virtual node could not find bus', device=bus_id, comment=node.name)
+                    else:
+                        pass
+            else:
+                logger.add_warning('Invalid virtual node', device=node.idtag, comment=node.name)
+        for record in data.get('groups', list()):
+            group: DiagramGroup = DiagramGroup(name=record['name'], bus_ids=record['bus_ids'],
+                                               x=record['x'], y=record['y'],
+                                               diameter=record.get('diameter', 120.0),
+                                               collapsed=record.get('collapsed', True),
+                                               idtag=record['idtag'],
+                                               anchor_x=record.get('anchor_x', record['x']),
+                                               anchor_y=record.get('anchor_y', record['y']),
+                                               color=record.get('color', None),
+                                               child_group_ids=record.get('child_group_ids', None))
+            self._groups.append(group)
+            for bus_id in group.bus_ids:
+                if buses.get(bus_id, None) is None:
+                    logger.add_warning('Diagram group could not find bus', device=bus_id,
+                                       device_class=DeviceType.BusDevice.value, comment=group.name)
+                else:
+                    pass
+
+        # Validate links after all records are loaded, regardless of file order.
+        groups_by_id: Dict[str, DiagramGroup] = {group.idtag: group for group in self._groups}
+        parents: Dict[str, str] = dict()
+        for group in self._groups:
+            valid_children: List[str] = list()
+            for child_id in group.child_group_ids:
+                child: DiagramGroup | None = groups_by_id.get(child_id, None)
+                ancestor: str | None = group.idtag
+                seen: set[str] = set()
+                while ancestor is not None and ancestor not in seen and ancestor != child_id:
+                    seen.add(ancestor)
+                    ancestor = parents.get(ancestor, None)
+                if child is None or child_id in parents or ancestor == child_id:
+                    logger.add_warning('Invalid diagram group child', device=child_id, comment=group.name)
+                else:
+                    parents[child_id] = group.idtag
+                    valid_children.append(child_id)
+            group.child_group_ids = valid_children
 
     def update_xy(self, api_object: ALL_DEV_TYPES, x: int, y: int) -> None:
         """
@@ -476,7 +955,6 @@ class SchematicDiagram(BaseDiagram):
         """
         # Import branch base lazily to keep the diagram layer light and avoid circular imports
         # during module initialization. The check is only needed when attachment metadata is updated.
-        from VeraGridEngine.Devices.Parents.branch_parent import BranchParent
 
         attachment_record: SchematicAttachmentRecord = self.get_attachment_record(api_object=api_object,
                                                                                   endpoint=endpoint)
@@ -519,7 +997,7 @@ class SchematicDiagram(BaseDiagram):
         if attachment_record.order is not None:
             attachment_record.order = int(attachment_record.order)
         else:
-            if isinstance(api_object, BranchParent) and owner_device is not None:
+            if api_object.device_type in BRANCH_PARENT_DEVICE_TYPES and owner_device is not None:
                 inferred_order: int = api_object.get_bus_pos(owner_device)
 
                 if inferred_order != 0:
@@ -663,10 +1141,8 @@ class SchematicDiagram(BaseDiagram):
         """
         # Import concrete branch families lazily so diagram persistence does not force eager initialization
         # of the full engine graph while tests import isolated schematic modules.
-        from VeraGridEngine.Devices.Fluid.fluid_path import FluidPath
-        from VeraGridEngine.Devices.Parents.branch_parent import BranchParent
 
-        if not isinstance(api_object, (BranchParent, FluidPath)):
+        if api_object.device_type not in BRANCH_PARENT_DEVICE_TYPES and api_object.device_type != DeviceType.FluidPathDevice:
             return dict()
         else:
             obj_from, obj_to, ok = api_object.get_from_and_to_objects()

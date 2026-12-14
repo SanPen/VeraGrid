@@ -1,0 +1,343 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.governors.pidgov &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.governors.pidgov</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.governors.pidgov</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Electrohydraulic PID gate control with selectable droop feedback and a calibrated turbine characteristic.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Const</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="HydroDroopFeedback">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.pidgov.HydroDroopFeedback">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">HydroDroopFeedback</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Physical quantity used by the permanent-droop reference loop.&quot;&quot;&quot;</span>
+    <span class="n">ELECTRICAL_POWER</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">GATE_POSITION</span> <span class="o">=</span> <span class="mi">1</span></div>
+
+
+
+<div class="viewcode-block" id="PidHydroGovernorParameters">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.pidgov.PidHydroGovernorParameters">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PidHydroGovernorParameters</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Physical PID, servo, gate-characteristic, water-column and damping coefficients.&quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;droop&#39;</span><span class="p">,</span><span class="s1">&#39;detector_time&#39;</span><span class="p">,</span><span class="s1">&#39;kp&#39;</span><span class="p">,</span><span class="s1">&#39;ki&#39;</span><span class="p">,</span><span class="s1">&#39;kd&#39;</span><span class="p">,</span><span class="s1">&#39;controller_time&#39;</span><span class="p">,</span><span class="s1">&#39;servo_time&#39;</span><span class="p">,</span><span class="s1">&#39;damping&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;g0&#39;</span><span class="p">,</span><span class="s1">&#39;g1&#39;</span><span class="p">,</span><span class="s1">&#39;p1&#39;</span><span class="p">,</span><span class="s1">&#39;g2&#39;</span><span class="p">,</span><span class="s1">&#39;p2&#39;</span><span class="p">,</span><span class="s1">&#39;p3&#39;</span><span class="p">,</span><span class="s1">&#39;gate_max&#39;</span><span class="p">,</span><span class="s1">&#39;gate_min&#39;</span><span class="p">,</span><span class="s1">&#39;water_factor&#39;</span><span class="p">,</span><span class="s1">&#39;water_time&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;opening_rate&#39;</span><span class="p">,</span><span class="s1">&#39;closing_rate&#39;</span><span class="p">,</span><span class="s1">&#39;feedback&#39;</span><span class="p">,</span><span class="s1">&#39;deadband_low&#39;</span><span class="p">,</span><span class="s1">&#39;deadband_high&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">droop</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.05</span><span class="p">,</span> <span class="n">detector_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.02</span><span class="p">,</span>
+                 <span class="n">kp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.</span><span class="p">,</span> <span class="n">ki</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.</span><span class="p">,</span> <span class="n">kd</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.1</span><span class="p">,</span>
+                 <span class="n">controller_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.1</span><span class="p">,</span> <span class="n">servo_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.2</span><span class="p">,</span> <span class="n">damping</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.5</span><span class="p">,</span>
+                 <span class="n">g0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.08</span><span class="p">,</span> <span class="n">g1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.4</span><span class="p">,</span> <span class="n">p1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.3</span><span class="p">,</span>
+                 <span class="n">g2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.7</span><span class="p">,</span> <span class="n">p2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.65</span><span class="p">,</span> <span class="n">p3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.</span><span class="p">,</span>
+                 <span class="n">gate_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.</span><span class="p">,</span> <span class="n">gate_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.</span><span class="p">,</span>
+                 <span class="n">water_factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.</span><span class="p">,</span> <span class="n">water_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.</span><span class="p">,</span>
+                 <span class="n">opening_rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.2</span><span class="p">,</span> <span class="n">closing_rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">.15</span><span class="p">,</span>
+                 <span class="n">feedback</span><span class="p">:</span> <span class="n">HydroDroopFeedback</span> <span class="o">=</span> <span class="n">HydroDroopFeedback</span><span class="o">.</span><span class="n">GATE_POSITION</span><span class="p">,</span>
+                 <span class="n">deadband_low</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.</span><span class="p">,</span> <span class="n">deadband_high</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store the physical controller and turbine settings.</span>
+
+<span class="sd">        :param droop: Nonnegative permanent droop gain.</span>
+<span class="sd">        :param detector_time: Nonnegative droop-error measurement lag in seconds.</span>
+<span class="sd">        :param kp: Nonnegative proportional gain.</span>
+<span class="sd">        :param ki: Nonnegative integral gain in inverse seconds.</span>
+<span class="sd">        :param kd: Nonnegative derivative gain in seconds.</span>
+<span class="sd">        :param controller_time: Positive shared controller-filter time in seconds.</span>
+<span class="sd">        :param servo_time: Positive gate-servo time in seconds.</span>
+<span class="sd">        :param damping: Nonnegative raw-speed turbine damping.</span>
+<span class="sd">        :param g0: Nonnegative no-load gate opening at zero turbine power.</span>
+<span class="sd">        :param g1: First intermediate gate coordinate.</span>
+<span class="sd">        :param p1: Positive power at the first intermediate gate coordinate.</span>
+<span class="sd">        :param g2: Second intermediate gate coordinate.</span>
+<span class="sd">        :param p2: Increasing power at the second intermediate gate coordinate.</span>
+<span class="sd">        :param p3: Increasing power at full gate, whose coordinate is one.</span>
+<span class="sd">        :param gate_max: Upper gate travel stop.</span>
+<span class="sd">        :param gate_min: Nonnegative lower gate travel stop.</span>
+<span class="sd">        :param water_factor: Positive multiplier of water inertia time.</span>
+<span class="sd">        :param water_time: Positive water inertia time in seconds.</span>
+<span class="sd">        :param opening_rate: Positive gate opening capability in per unit per second.</span>
+<span class="sd">        :param closing_rate: Negative gate closing capability in per unit per second.</span>
+<span class="sd">        :param feedback: Electrical-power or actual-gate permanent-droop feedback.</span>
+<span class="sd">        :param deadband_low: Nonpositive continuous underspeed threshold.</span>
+<span class="sd">        :param deadband_high: Nonnegative continuous overspeed threshold.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">droop</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">droop</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">detector_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">detector_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kp</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ki</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ki</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kd</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kd</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">controller_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">controller_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">servo_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">servo_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">damping</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">damping</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">g0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">g0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">g1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">g1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">p1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">p1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">g2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">g2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">p2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">p2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">p3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">p3</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gate_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">gate_max</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gate_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">gate_min</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">water_factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">water_factor</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">water_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">water_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">opening_rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">opening_rate</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">closing_rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">closing_rate</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">feedback</span><span class="p">:</span> <span class="n">HydroDroopFeedback</span> <span class="o">=</span> <span class="n">feedback</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">deadband_low</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">deadband_low</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">deadband_high</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">deadband_high</span></div>
+
+
+
+<div class="viewcode-block" id="build_pidgov_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.pidgov.build_pidgov_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_pidgov_template</span><span class="p">(</span><span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                          <span class="n">parameters</span><span class="p">:</span> <span class="n">PidHydroGovernorParameters</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build PID hydraulic regulation with distinct droop sensing, controller and gate memories.</span>
+
+<span class="sd">    Permanent droop filters reference minus selected electrical power or actual</span>
+<span class="sd">    gate position; shaft-speed deviation opposes that filtered droop error.</span>
+<span class="sd">    Parallel PI and derivative channels form the regulator: the PI channel is</span>
+<span class="sd">    filtered once, derivative action has its own identical filter, and their</span>
+<span class="sd">    sum is filtered again. The controller transfer is therefore</span>
+<span class="sd">    ``(KP+KI/s+KD*s)/(1+TA*s)**2``. The measurement time TREG belongs to the</span>
+<span class="sd">    droop-error path, not the raw shaft-speed path.</span>
+
+<span class="sd">    A gate-position servo applies separate opening/closing rate capabilities</span>
+<span class="sd">    before integrating into gate position, with directional travel stops.</span>
+<span class="sd">    Upstream PI memory has no invented antiwindup path. The gate/power</span>
+<span class="sd">    characteristic interpolates the four physical points ``(G0,0)``,</span>
+<span class="sd">    ``(G1,P1)``, ``(G2,P2)`` and ``(1,P3)``. Its outer linear segments extend</span>
+<span class="sd">    beyond the first/last point, including negative power below no-load gate.</span>
+<span class="sd">    The monotone inverse initializes gate from actual initial turbine power.</span>
+<span class="sd">    Water dynamics follow ``(1-TZ*s)/(1+TZ*s/2)`` with ``TZ=ATW*TW``. Raw-speed</span>
+<span class="sd">    mechanical damping remains outside any control deadband. This fixed water</span>
+<span class="sd">    model does not vary inertia with operating gate/head.</span>
+
+<span class="sd">    Inputs are absolute per-unit shaft speed, droop reference and electrical</span>
+<span class="sd">    power on the declared turbine base. Reference units are electrical power</span>
+<span class="sd">    or gate position according to the explicit feedback selection. Outputs are</span>
+<span class="sd">    turbine-base mechanical power, actual gate and bounded gate velocity.</span>
+<span class="sd">    Initialization independently freezes initial mechanical and electrical</span>
+<span class="sd">    power, derives gate from the characteristic, sets zero droop error and</span>
+<span class="sd">    initializes all actuator/filter memories consistently. Seven states exist</span>
+<span class="sd">    with positive measurement time; zero TREG removes that state exactly.</span>
+<span class="sd">    Controller, servo and water times remain positive. All times use seconds.</span>
+
+<span class="sd">    :param vf: Shared native symbolic variable factory.</span>
+<span class="sd">    :param name: Optional unique instance label.</span>
+<span class="sd">    :param parameters: Physical control, gate-characteristic and water coefficients.</span>
+<span class="sd">    :return: Native hydraulic governor with explicit feedback selection and bases.</span>
+<span class="sd">    :raises ValueError: Invalid coefficients, nonmonotone characteristic or feedback selection.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">p</span><span class="p">:</span> <span class="n">PidHydroGovernorParameters</span> <span class="o">=</span> <span class="n">PidHydroGovernorParameters</span><span class="p">()</span> <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">parameters</span>
+    <span class="n">coefficients</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span><span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">droop</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">detector_time</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">kp</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">ki</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">kd</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">controller_time</span><span class="p">,</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">servo_time</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">damping</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">g0</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">g1</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">p1</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">g2</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">p2</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">p3</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">gate_max</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">gate_min</span><span class="p">,</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">water_factor</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">water_time</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">opening_rate</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">closing_rate</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">coefficients</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;PID hydraulic governor coefficients must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">controller_time</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">servo_time</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">water_factor</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">water_time</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">opening_rate</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">closing_rate</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;PID hydraulic governor times and signed motion rates are invalid&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">droop</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">detector_time</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">kp</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">ki</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">kd</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">damping</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">g0</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">gate_min</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;PID hydraulic governor gains and minimum gate must be nonnegative&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">g0</span> <span class="o">&lt;</span> <span class="n">p</span><span class="o">.</span><span class="n">g1</span> <span class="o">&lt;</span> <span class="n">p</span><span class="o">.</span><span class="n">g2</span> <span class="o">&lt;</span> <span class="mf">1.</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">p</span><span class="o">.</span><span class="n">p1</span> <span class="o">&lt;</span> <span class="n">p</span><span class="o">.</span><span class="n">p2</span> <span class="o">&lt;</span> <span class="n">p</span><span class="o">.</span><span class="n">p3</span><span class="p">)</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">gate_max</span> <span class="o">&lt;=</span> <span class="n">p</span><span class="o">.</span><span class="n">gate_min</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Hydraulic gate/power characteristic and travel limits must be strictly ordered&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">feedback</span><span class="p">,</span><span class="n">HydroDroopFeedback</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Hydraulic droop feedback requires an explicit physical selection&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">c</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vf</span><span class="p">,</span><span class="s1">&#39;PIDGOV&#39;</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">droop</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;RPERM&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">droop</span><span class="p">)</span>
+    <span class="n">detector_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TREG&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">detector_time</span><span class="p">)</span>
+    <span class="n">kp</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KP&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">kp</span><span class="p">)</span>
+    <span class="n">ki</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KI&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">ki</span><span class="p">)</span>
+    <span class="n">kd</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KD&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">kd</span><span class="p">)</span>
+    <span class="n">ta</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TA&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">controller_time</span><span class="p">)</span>
+    <span class="n">tb</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TB&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">servo_time</span><span class="p">)</span>
+    <span class="n">damping</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DTURB&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">damping</span><span class="p">)</span>
+    <span class="n">g0</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;G0&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">g0</span><span class="p">)</span>
+    <span class="n">g1</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;G1&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">g1</span><span class="p">)</span>
+    <span class="n">p1</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;P1&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">p1</span><span class="p">)</span>
+    <span class="n">g2</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;G2&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">g2</span><span class="p">)</span>
+    <span class="n">p2</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;P2&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">p2</span><span class="p">)</span>
+    <span class="n">p3</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;P3&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">p3</span><span class="p">)</span>
+    <span class="n">gate_upper</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;GMAX&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">gate_max</span><span class="p">)</span>
+    <span class="n">gate_lower</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;GMIN&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">gate_min</span><span class="p">)</span>
+    <span class="n">water_factor</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;ATW&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">water_factor</span><span class="p">)</span>
+    <span class="n">water_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TW&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">water_time</span><span class="p">)</span>
+    <span class="n">opening</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VELMAX&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">opening_rate</span><span class="p">)</span>
+    <span class="n">closing</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VELMIN&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">closing_rate</span><span class="p">)</span>
+    <span class="n">initial_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;Pm0Pu&#39;</span><span class="p">,</span><span class="mf">.5</span><span class="p">)</span>
+    <span class="n">initial_electrical</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;Pe0Pu&#39;</span><span class="p">,</span><span class="mf">.5</span><span class="p">)</span>
+    <span class="n">slope1</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">p1</span><span class="o">/</span><span class="p">(</span><span class="n">g1</span><span class="o">-</span><span class="n">g0</span><span class="p">)</span>
+    <span class="n">slope2</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">p2</span><span class="o">-</span><span class="n">p1</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">g2</span><span class="o">-</span><span class="n">g1</span><span class="p">)</span>
+    <span class="n">slope3</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">p3</span><span class="o">-</span><span class="n">p2</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">)</span><span class="o">-</span><span class="n">g2</span><span class="p">)</span>
+    <span class="c1"># The same piecewise-linear characteristic supplies an exact monotone inverse.</span>
+    <span class="n">gate0</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">g0</span><span class="o">+</span><span class="n">initial_power</span><span class="o">/</span><span class="n">slope1</span><span class="o">+</span><span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">)</span><span class="o">/</span><span class="n">slope2</span><span class="o">-</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">)</span><span class="o">/</span><span class="n">slope1</span><span class="p">)</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">initial_power</span><span class="o">-</span><span class="n">p1</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span><span class="o">+</span><span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">)</span><span class="o">/</span><span class="n">slope3</span><span class="o">-</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">)</span><span class="o">/</span><span class="n">slope2</span><span class="p">)</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">initial_power</span><span class="o">-</span><span class="n">p2</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+    <span class="n">speed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;OmegaPu&#39;</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">))</span>
+    <span class="n">reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;ReferencePu&#39;</span><span class="p">,</span><span class="n">gate0</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">feedback</span> <span class="o">==</span> <span class="n">HydroDroopFeedback</span><span class="o">.</span><span class="n">GATE_POSITION</span> <span class="k">else</span> <span class="n">initial_electrical</span><span class="p">)</span>
+    <span class="n">electrical</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;ElectricalPowerPu&#39;</span><span class="p">,</span><span class="n">initial_electrical</span><span class="p">)</span>
+    <span class="n">gate</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;GatePu_&#39;</span><span class="o">+</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">selected</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">gate</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">feedback</span> <span class="o">==</span> <span class="n">HydroDroopFeedback</span><span class="o">.</span><span class="n">GATE_POSITION</span> <span class="k">else</span> <span class="n">electrical</span>
+    <span class="n">droop_error</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="s1">&#39;DroopErrorPu&#39;</span><span class="p">,</span><span class="n">droop</span><span class="o">*</span><span class="p">(</span><span class="n">reference</span><span class="o">-</span><span class="n">selected</span><span class="p">),</span><span class="n">detector_time</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">detector_time</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+    <span class="n">deviation</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">speed_deviation</span><span class="p">(</span><span class="n">speed</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">deadband_low</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">deadband_high</span><span class="p">)</span>
+    <span class="n">error</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">droop_error</span><span class="o">-</span><span class="n">deviation</span>
+    <span class="n">integral</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;IntegralPu_&#39;</span><span class="o">+</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="p">),</span><span class="n">ki</span><span class="o">*</span><span class="n">error</span><span class="p">,</span><span class="n">gate0</span><span class="p">)</span>
+    <span class="n">first</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="s1">&#39;FirstRegulatorPu&#39;</span><span class="p">,</span><span class="n">kp</span><span class="o">*</span><span class="n">error</span><span class="o">+</span><span class="n">integral</span><span class="p">,</span><span class="n">ta</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">controller_time</span><span class="p">,</span><span class="n">gate0</span><span class="p">)</span>
+    <span class="n">derivative</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">washout</span><span class="p">(</span><span class="s1">&#39;DerivativePu&#39;</span><span class="p">,</span><span class="n">error</span><span class="p">,</span><span class="n">ta</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">controller_time</span><span class="p">,</span><span class="n">kd</span><span class="o">/</span><span class="n">ta</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+    <span class="n">second</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="s1">&#39;SecondRegulatorPu&#39;</span><span class="p">,</span><span class="n">first</span><span class="o">+</span><span class="n">derivative</span><span class="p">,</span><span class="n">ta</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">controller_time</span><span class="p">,</span><span class="n">gate0</span><span class="p">)</span>
+    <span class="n">velocity</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;GateVelocityPu&#39;</span><span class="p">,</span><span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">((</span><span class="n">second</span><span class="o">-</span><span class="n">gate</span><span class="p">)</span><span class="o">/</span><span class="n">tb</span><span class="p">,</span><span class="n">closing</span><span class="p">,</span><span class="n">opening</span><span class="p">),</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+    <span class="n">c</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span><span class="n">velocity</span><span class="p">,</span><span class="n">gate0</span><span class="p">,</span><span class="n">gate_lower</span><span class="p">,</span><span class="n">gate_upper</span><span class="p">)</span>
+    <span class="n">turbine</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;StaticPowerPu&#39;</span><span class="p">,</span><span class="n">slope1</span><span class="o">*</span><span class="p">(</span><span class="n">gate</span><span class="o">-</span><span class="n">g0</span><span class="p">)</span><span class="o">+</span><span class="p">(</span><span class="n">slope2</span><span class="o">-</span><span class="n">slope1</span><span class="p">)</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">gate</span><span class="o">-</span><span class="n">g1</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span><span class="o">+</span><span class="p">(</span><span class="n">slope3</span><span class="o">-</span><span class="n">slope2</span><span class="p">)</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">gate</span><span class="o">-</span><span class="n">g2</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">)),</span><span class="n">initial_power</span><span class="p">)</span>
+    <span class="n">tz</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">water_factor</span><span class="o">*</span><span class="n">water_time</span>
+    <span class="n">water</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">lead_lag</span><span class="p">(</span><span class="s1">&#39;WaterPowerPu&#39;</span><span class="p">,</span><span class="n">turbine</span><span class="p">,</span><span class="o">-</span><span class="n">tz</span><span class="p">,</span><span class="n">tz</span><span class="o">/</span><span class="n">Const</span><span class="p">(</span><span class="mf">2.</span><span class="p">),</span><span class="o">-</span><span class="n">p</span><span class="o">.</span><span class="n">water_factor</span><span class="o">*</span><span class="n">p</span><span class="o">.</span><span class="n">water_time</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">water_factor</span><span class="o">*</span><span class="n">p</span><span class="o">.</span><span class="n">water_time</span><span class="o">/</span><span class="mf">2.</span><span class="p">,</span><span class="n">initial_power</span><span class="p">)</span>
+    <span class="n">power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;PmPu&#39;</span><span class="p">,</span><span class="n">water</span><span class="o">-</span><span class="n">damping</span><span class="o">*</span><span class="p">(</span><span class="n">speed</span><span class="o">-</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">)),</span><span class="n">initial_power</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">c</span><span class="o">.</span><span class="n">finish</span><span class="p">((</span><span class="n">power</span><span class="p">,</span><span class="n">gate</span><span class="p">,</span><span class="n">velocity</span><span class="p">),</span><span class="s1">&#39;Electrohydraulic PID gate regulation with selectable droop feedback and calibrated turbine characteristic&#39;</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

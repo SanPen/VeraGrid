@@ -1,0 +1,102 @@
+{
+  "cases": [
+    {
+      "label": "variable_m0_slip2_sat0",
+      "runs": [
+        {
+          "disturbance": false,
+          "bus": "Generator bus",
+          "fault_x_ohm": 50.0,
+          "network_mode": "sym",
+          "lf_code": 0,
+          "inc_code": 0,
+          "sim_code": 0,
+          "trace": "variable_m0_slip2_sat0_baseline_powerfactory.csv",
+          "samples": 3202,
+          "messages": [
+            "info - Element 'Voltage source' is local reference in separated area of 'Grid bus'",
+            "info - Calculating load flow...",
+            "info - -------------------------------------------------------------------------------------",
+            "info - Start Newton-Raphson Algorithm...",
+            "info - Load flow iteration: 0",
+            "info - Load flow iteration: 1",
+            "info - Load flow iteration: 2",
+            "info - Newton-Raphson converged with 2 iterations.",
+            "info - Load flow calculation successful.",
+            "info - Element 'Voltage source' is local reference in separated area of 'Grid bus'",
+            "info - Element 'Voltage source' is reference in 50.0 Hz-system",
+            "info - (t=000:000 ms) Initial conditions calculated.",
+            "info - DGS-Export started...",
+            "warn - Attribute 'TypSym:q_min' specified multiple times. Only first one is considered.",
+            "warn - Attribute 'TypSym:q_max' specified multiple times. Only first one is considered.",
+            "warn - The identifier attribute 'e:for_name' of Equipment Type Library\\Bench line.TypLne is empty.",
+            "warn - The identifier attribute 'e:for_name' of Bench\\Native asynchronous machine.ElmAsm is empty.",
+            "warn - The identifier attribute 'e:for_name' of Network Model\\Network Data\\Bench.ElmNet is empty.",
+            "warn - Could not found the attribute 'c:R1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+            "warn - Could not found the attribute 'c:X1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+            "warn - Could not found the attribute 'c:B1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+            "warn - Could not found the attribute 'c:R0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+            "warn - Could not found the attribute 'c:X0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+            "warn - Could not found the attribute 'c:B0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+            "warn - Could not found the attribute 'c:G1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+            "warn - Could not found the attribute 'c:G0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+            "warn - The identifier attribute 'e:for_name' of Bench\\Line.ElmLne is empty.",
+            "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus.ElmTerm is empty.",
+            "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus.ElmTerm is empty.",
+            "warn - The identifier attribute 'e:for_name' of Bench\\Voltage source.ElmVac is empty.",
+            "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\Load cubicle.StaCubic is empty.",
+            "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\Machine cubicle.StaCubic is empty.",
+            "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\generator.StaCubic is empty.",
+            "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\line.StaCubic is empty.",
+            "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\Voltage source cubicle.StaCubic is empty.",
+            "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\grid.StaCubic is empty.",
+            "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\line.StaCubic is empty.",
+            "warn - The identifier attribute 'e:for_name' of Equipment Type Library\\Native asynchronous type.TypAsmo is empty.",
+            "info - Writing tables...",
+            "info - Done. Data has been successfully exported to 'C:\\ProgramData\\eRoots\\ComputeGateway\\jobs\\0bac05a6d65e4657951a8ad76a0365f5\\output\\variable_m0_slip2_sat0.dgs'.",
+            "info - (t=400:000 ms) Simulation successfully executed."
+          ]
+        },
+        {
+          "disturbance": true,
+          "bus": "Generator bus",
+          "fault_x_ohm": 50.0,
+          "network_mode": "sym",
+          "lf_code": 0,
+          "inc_code": 0,
+          "sim_code": 0,
+          "trace": "variable_m0_slip2_sat0_fault_powerfactory.csv",
+          "samples": 3203,
+          "messages": [
+            "info - Element 'Voltage source' is local reference in separated area of 'Grid bus'",
+            "info - Calculating load flow...",
+            "info - -------------------------------------------------------------------------------------",
+            "info - Start Newton-Raphson Algorithm...",
+            "info - Load flow iteration: 0",
+            "info - Load flow iteration: 1",
+            "info - Load flow iteration: 2",
+            "info - Newton-Raphson converged with 2 iterations.",
+            "info - Load flow calculation successful.",
+            "info - Element 'Voltage source' is local reference in separated area of 'Grid bus'",
+            "info - Element 'Voltage source' is reference in 50.0 Hz-system",
+            "info - (t=000:000 ms) Initial conditions calculated.",
+            "evt  - (t=100:000 ms) Bench\\Generator bus.ElmTerm:\n                      Short-circuit with Fault Impedance Rf = 0.000000 Ohm Xf = 50.000000 Ohm",
+            "evt  - (t=200:000 ms) Bench\\Generator bus.ElmTerm:\n                      Clear Short-Circuit. ",
+            "info - (t=400:000 ms) Simulation successfully executed."
+          ]
+        }
+      ],
+      "initial_signals": {
+        "s:rradd": 0.06165500865386574,
+        "s:xspeed": 1.02,
+        "s:pt": 0.2568367878161797,
+        "slipset": 2.0,
+        "cOperSpeed": 1.0199999809265137
+      },
+      "export_code": 0,
+      "sha256": "2460a5439f1df85b22d10ca9e2e09ca909b544d57623bb7780877a25c25aaa6a"
+    }
+  ],
+  "step_s": 0.001,
+  "stop_s": 0.4
+}

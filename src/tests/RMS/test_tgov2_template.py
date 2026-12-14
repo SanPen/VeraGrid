@@ -15,7 +15,6 @@ from VeraGridEngine.Templates.Rms.governors.tgov2 import (
 )
 from VeraGridEngine.Utils.procedural_logic import (
     BlockProceduralLogicUpdater,
-    ProceduralLogicCodec,
     StartupHandoverLogic,
     build_boundary_updater_from_block,
 )
@@ -57,7 +56,7 @@ def test_tgov2_valve_schedule_switches_at_ti_relative_boundaries() -> None:
     """
     vf: VarFactory = VarFactory()
     template = build_tgov2_template(vf, parameters=TGOV2Parameters(ta=0.1, tb=0.2, tc=0.4))
-    runtime_block: Block = roundtrip_block(template.block, ProceduralLogicCodec())
+    runtime_block: Block = roundtrip_block(template.block)
     problem: Tgov2Problem = Tgov2Problem(
         sys_block=runtime_block,
         glob_time=vf.add_var('Tgov2GlobalTime'),

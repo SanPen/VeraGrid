@@ -52,6 +52,8 @@ def _merge_component(
     """
     host.state_vars.extend(component.state_vars)
     host.diff_vars.extend(component.diff_vars)
+    host.state_limits.update({state: tuple(expr.subs(input_mapping) for expr in limits)
+                              for state, limits in component.state_limits.items()})
     host.algebraic_vars.extend(component.algebraic_vars)
     equation: Expr
     for equation in component.state_eqs:
@@ -83,6 +85,7 @@ def build_dera1_controller_template(
         imax: float = 1.0,
         active_current_priority: bool = False,
         generator: bool = True,
+        frequency_control: bool = True,
 ) -> RmsModelTemplate:
     """Build the connected DERA1 current-control template through Id/Iq.
 
@@ -147,7 +150,7 @@ def build_dera1_controller_template(
     filtered_voltage: Var = measurement.out_vars[0]
 
     active_block: Block = build_dera1_active_power_template(
-        vf, name + ' active power', active,
+        vf, name + ' active power', active, frequency_control=frequency_control,
     ).block
     _merge_component(
         control.block, active_block,

@@ -20,13 +20,13 @@ import numpy as np
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Emt.load_characteristics.load_RLC_emt_template import (
-    _get_active_phases,
-    _get_delta_branch_specs,
-    _get_phase_count_name,
+    get_active_phases,
+    get_delta_branch_specs,
+    get_phase_count_name,
     wrap_delta_referenced_load_emt_template,
     wrap_ground_referenced_load_emt_template,
 )
-from VeraGridEngine.Templates.Emt.load_characteristics.load_zip_emt_template import _get_api_power_references, _get_current_reference, _get_voltage_reference
+from VeraGridEngine.Templates.Emt.load_characteristics.load_zip_emt_template import get_api_power_references, get_current_reference, get_voltage_reference
 from VeraGridEngine.Utils.Symbolic.block import Expr, Var
 from VeraGridEngine.Utils.Symbolic import symbolic as sym
 from VeraGridEngine.enumerations import DeviceType, ParamPowerFlowReferenceType, ShuntConnectionType, VarPowerFlowReferenceType
@@ -51,22 +51,22 @@ def get_load_ZIP_emt_multilinear_template(
     Initialization equations still use direct analytic expressions to seed the
     auxiliaries.
     """
-    bus_active_phases: List[str] = _get_active_phases(phA=phA, phB=phB, phC=phC)
+    bus_active_phases: List[str] = get_active_phases(phA=phA, phB=phB, phC=phC)
     core_ph_a: bool = phA
     core_ph_b: bool = phB
     core_ph_c: bool = phC
 
     if connection_type == ShuntConnectionType.Delta:
-        branch_specs = _get_delta_branch_specs(bus_active_phases)
+        branch_specs = get_delta_branch_specs(bus_active_phases)
         if len(branch_specs) == 0:
             raise ValueError("Delta EMT ZIP loads require at least one active delta branch")
         core_ph_a = any(branch_label == "AB" for branch_label, _, _ in branch_specs)
         core_ph_b = any(branch_label == "BC" for branch_label, _, _ in branch_specs)
         core_ph_c = any(branch_label == "CA" for branch_label, _, _ in branch_specs)
 
-    active_phases: List[str] = _get_active_phases(phA=core_ph_a, phB=core_ph_b, phC=core_ph_c)
+    active_phases: List[str] = get_active_phases(phA=core_ph_a, phB=core_ph_b, phC=core_ph_c)
     phase_count: int = len(bus_active_phases)
-    resolved_name: str = _get_phase_count_name(base_name="ZIP_Load_EMT_ML", phase_count=phase_count, requested_name=name)
+    resolved_name: str = get_phase_count_name(base_name="ZIP_Load_EMT_ML", phase_count=phase_count, requested_name=name)
 
     templ: EmtModelTemplate = EmtModelTemplate()
     templ.tpe = DeviceType.LoadDevice
@@ -116,7 +116,7 @@ def get_load_ZIP_emt_multilinear_template(
     diff_init_eqs: Dict[Var, Expr] = dict()
 
     for phase_label in active_phases:
-        voltage_var: Var = vf.add_var(name=f"v_{phase_label}", reference=_get_voltage_reference(phase_label))
+        voltage_var: Var = vf.add_var(name=f"v_{phase_label}", reference=get_voltage_reference(phase_label))
         voltage_derivative_var: Var = vf.add_var(name=f"d_v_{phase_label}")
         p0_var: Var = vf.add_var(name=f"P0_{phase_label}")
         q0_var: Var = vf.add_var(name=f"Q0_{phase_label}")
@@ -151,7 +151,7 @@ def get_load_ZIP_emt_multilinear_template(
         p_var: Var = vf.add_var(name=f"P_{phase_label}")
         q_load_var: Var = vf.add_var(name=f"Q_{phase_label}")
         v2_inv_var: Var = vf.add_var(name=f"V{phase_label}2_inv")
-        current_var: Var = vf.add_var(name=f"i_{phase_label}", reference=_get_current_reference(phase_label))
+        current_var: Var = vf.add_var(name=f"i_{phase_label}", reference=get_current_reference(phase_label))
 
         p_vars[phase_label] = p_var
         q_load_vars[phase_label] = q_load_var
@@ -224,7 +224,7 @@ def get_load_ZIP_emt_multilinear_template(
     for phase_label in active_phases:
         p_reference: ParamPowerFlowReferenceType
         q_reference: ParamPowerFlowReferenceType
-        p_reference, q_reference = _get_api_power_references(phase_label=phase_label)
+        p_reference, q_reference = get_api_power_references(phase_label=phase_label)
         api_obj_mapping[p_reference] = p0_vars[phase_label]
         api_obj_mapping[q_reference] = q0_vars[phase_label]
     templ.block.api_obj_mapping = api_obj_mapping

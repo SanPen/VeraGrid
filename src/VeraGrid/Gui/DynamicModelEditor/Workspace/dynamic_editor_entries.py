@@ -8,6 +8,9 @@ from __future__ import annotations
 from itertools import chain
 from typing import Iterable
 
+from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
+from VeraGridEngine.Devices.Dynamic.fmu_template import FmuTemplate
+from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Parents.dynamic_bus_parent import DynamicBusDevice
 from VeraGridEngine.Devices.Parents.dynamic_parent import DynamicDevice
 from VeraGridEngine.Devices.Parents.editable_device import EditableDevice
@@ -138,43 +141,29 @@ def iter_dynamic_editor_entries(circuit: MultiCircuit) -> Iterable[DynamicEditor
 def get_templates_for_entry(
         entry: DynamicEditorEntry,
         mode: DynamicSimulationMode,
-) -> list[ALL_DEV_TYPES]:
+) -> list[RmsModelTemplate | EmtModelTemplate | FmuTemplate]:
     """
-    Return the template list exposed in the editor library for one entry.
+    Return every circuit template in the editor simulation domain.
 
     :param entry: Entry being edited.
     :param mode: Dynamic simulation mode being opened.
-    :return: Template list for the editor library.
+    :return: All RMS or EMT templates exposed in the editor library.
     """
-    api_object: ALL_DEV_TYPES = entry.api_object
-    device_type: DeviceType = api_object.device_type
-    templates: list[ALL_DEV_TYPES]
-
-    if device_type == DeviceType.RmsModelTemplateDevice:
-        templates = list(
-            entry.circuit.get_dynamic_templates_by_domain(FmuTemplateDomain.RMS)
-        )
+    domain: FmuTemplateDomain
+    if mode == DynamicSimulationMode.RMS:
+        domain = FmuTemplateDomain.RMS
     else:
-        if device_type == DeviceType.EmtModelTemplateDevice:
-            templates = list(
-                entry.circuit.get_dynamic_templates_by_domain(FmuTemplateDomain.EMT)
-            )
+        domain = FmuTemplateDomain.EMT
+
+    # The dynamic library is a domain catalogue rather than a property selector.
+    # Therefore every editor in the same mode exposes the same native and FMU
+    # templates, regardless of the physical device that owns the workspace.
+    templates: list[RmsModelTemplate | EmtModelTemplate | FmuTemplate] = list()
+    for tpl in entry.circuit.get_dynamic_templates_by_domain(domain):
+        if isinstance(tpl, (RmsModelTemplate, EmtModelTemplate, FmuTemplate)):
+            templates.append(tpl)
         else:
-            if mode == DynamicSimulationMode.RMS:
-                domain: FmuTemplateDomain = FmuTemplateDomain.RMS
-            else:
-                domain = FmuTemplateDomain.EMT
-
-            # Assets owns the native-plus-FMU compatibility rule. Both initial
-            # page construction and later session refresh therefore consume the
-            # same ordered catalogue without duplicating filters in the GUI.
-            templates = list(
-                entry.circuit.get_dynamic_templates_by_device_type_and_domain(
-                    tpe=device_type,
-                    domain=domain,
-                )
-            )
-
+            pass
     return templates
 
 
@@ -187,16 +176,16 @@ def get_block_for_entry(entry: DynamicEditorEntry, mode: DynamicSimulationMode) 
     :return: Backing block object for the editor page.
     """
     api_object = entry.api_object
-    device_type = api_object.device_type
 
-    if (
-        device_type == DeviceType.RmsModelTemplateDevice
-        or device_type == DeviceType.EmtModelTemplateDevice
-    ):
+    if isinstance(api_object, (RmsModelTemplate, EmtModelTemplate)):
         return api_object.block
-    if mode == DynamicSimulationMode.RMS:
-        return api_object.rms_model
-    return api_object.emt_model
+    elif isinstance(api_object, (DynamicDevice, DynamicBusDevice)):
+        if mode == DynamicSimulationMode.RMS:
+            return api_object.rms_model
+        else:
+            return api_object.emt_model
+    else:
+        return Block()
 
 
 class DynamicEditorEntry:

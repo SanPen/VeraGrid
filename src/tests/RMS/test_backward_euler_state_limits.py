@@ -1,0 +1,277 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+# SPDX-License-Identifier: MPL-2.0
+"""Projected implicit state constraints and sparse Jacobian rows."""
+
+import numpy as np
+import pytest
+from scipy import sparse
+
+from VeraGridEngine.Simulations.Rms.numerical.adaptive_bdf12 import AdaptiveBdf12Integration
+from VeraGridEngine.Simulations.Rms.numerical.adaptive_bdf15 import AdaptiveBdf15Integration
+from VeraGridEngine.Simulations.Rms.numerical.state_limit_residual import StateLimitResidual, StateLimitRow
+from VeraGridEngine.Utils.Sparse.csc_numba import Csc, csc_from_coo
+from tests.RMS.test_adaptive_bdf15 import DecayDae
+
+
+class LimitProblem:
+    """Provide runtime parameters to the compiled limit callbacks."""
+
+    variable_parameters_values: np.ndarray = np.zeros(1)
+
+
+def slope(x: np.ndarray, runtime: np.ndarray, fixed: np.ndarray, sample: float, target: float) -> float:
+    """Return the unconstrained derivative driven by the second state."""
+    return float(x[1])
+
+
+def lower(x: np.ndarray, runtime: np.ndarray, fixed: np.ndarray, sample: float, target: float) -> float:
+    """Return a lower bound coupled to the second state."""
+    return float(.25 * x[1])
+
+
+def upper(x: np.ndarray, runtime: np.ndarray, fixed: np.ndarray, sample: float, target: float) -> float:
+    """Return a fixed upper bound."""
+    return 1.
+
+
+@pytest.mark.parametrize('previous,velocity,candidate,expected', (
+    (.3, -.4, .1, 0.),
+    (.3, .4, .5, 0.),
+    (.9, .8, 1., 0.),
+    (0., .4, .2, 0.),
+))
+def test_state_constraint_projection_and_release(previous: float, velocity: float,
+                                                 candidate: float, expected: float) -> None:
+    """Project crossing steps and let an inward derivative leave the boundary."""
+    binding: StateLimitResidual = StateLimitResidual.__new__(StateLimitResidual)
+    binding.problem = LimitProblem()
+    binding.fixed_values = np.zeros(0)
+    row: StateLimitRow = StateLimitRow(0, 0, (0, 1), slope, lower, upper)
+    binding.rows = [row]
+    result: float = binding.residual(row, np.array([candidate, velocity]), np.array([previous, velocity]), .5, .5)
+    assert result == pytest.approx(expected)
+
+
+def test_dynamic_bound_jacobian_preserves_other_rows() -> None:
+    """A coupled active bound contributes its derivative to the sparse row."""
+    binding: StateLimitResidual = StateLimitResidual.__new__(StateLimitResidual)
+    binding.problem = LimitProblem()
+    binding.fixed_values = np.zeros(0)
+    binding.rows = [StateLimitRow(0, 0, (0, 1), slope, lower, upper)]
+    original: Csc = csc_from_coo(2, 2, np.array([0, 1], dtype=np.int32),
+                                 np.array([0, 1], dtype=np.int32), np.array([9., 7.]))
+    matrix: Csc = binding.apply_jacobian(original, np.array([-.1, -.4]), np.array([.01, -.4]), .5, .5)
+    entries: dict[tuple[int, int], float] = {}
+    column: int
+    for column in range(2):
+        entry: int
+        for entry in range(matrix.indptr[column], matrix.indptr[column + 1]):
+            entries[(int(matrix.indices[entry]), column)] = float(matrix.data[entry])
+    assert entries[(0, 0)] == pytest.approx(1., abs=1e-7)
+    assert entries[(0, 1)] == pytest.approx(-.25, abs=1e-7)
+    assert entries[(1, 1)] == 7.
+
+
+def test_variable_order_bdf_history_and_scaled_jacobian() -> None:
+    """Use the BDF history term and leading coefficient in the projected defect."""
+    binding: StateLimitResidual = StateLimitResidual.__new__(StateLimitResidual)
+    binding.problem = LimitProblem()
+    binding.fixed_values = np.zeros(0)
+    binding.rows = [StateLimitRow(0, 0, (0, 1), slope, lower, upper)]
+    alpha: float = 3.
+    history: np.ndarray = np.array([-.9, 0.])
+    candidate: np.ndarray = np.array([.4, .3])
+    residual: np.ndarray = np.zeros(2)
+    binding.apply_residual(residual, candidate, -history / alpha, 1. / alpha, 1., alpha)
+    assert residual[0] == pytest.approx(0.)
+    matrix: Csc = csc_from_coo(2, 2, np.array([0, 1], dtype=np.int32),
+                               np.array([0, 1], dtype=np.int32), np.array([9., 7.]))
+    projected: Csc = binding.apply_jacobian(matrix, candidate, -history / alpha, 1. / alpha, 1., alpha)
+    dense: np.ndarray = projected.toarray()
+    assert dense[0, 0] == pytest.approx(3., abs=1e-7)
+    assert dense[0, 1] == pytest.approx(-1., abs=1e-7)
+    assert dense[1, 1] == 7.
+
+
+def test_reversed_dynamic_bounds_are_rejected() -> None:
+    """Reject an invalid moving interval instead of silently choosing a side."""
+    binding: StateLimitResidual = StateLimitResidual.__new__(StateLimitResidual)
+    binding.problem = LimitProblem()
+    binding.fixed_values = np.zeros(0)
+    row: StateLimitRow = StateLimitRow(0, 0, (0, 1), slope, lower, upper)
+    with pytest.raises(ValueError, match='lower limit exceeds upper limit'):
+        binding.residual(row, np.array([0., 8.]), np.array([0., 8.]), .5, .5)
+
+
+def test_nonfinite_derivative_is_not_hidden_by_projection() -> None:
+    """Propagate a nonfinite slope to the solver's nonfinite-residual check."""
+    binding: StateLimitResidual = StateLimitResidual.__new__(StateLimitResidual)
+    binding.problem = LimitProblem()
+    binding.fixed_values = np.zeros(0)
+    row: StateLimitRow = StateLimitRow(0, 0, (0, 1), slope, lower, upper)
+    assert np.isnan(binding.residual(row, np.array([0., np.nan]), np.array([0., 0.]), .5, .5))
+
+
+def negative_one(x: np.ndarray, runtime: np.ndarray, fixed: np.ndarray, sample: float, target: float) -> float:
+    """Return a constant closing derivative."""
+    return -1.
+
+
+def half_bound(x: np.ndarray, runtime: np.ndarray, fixed: np.ndarray, sample: float, target: float) -> float:
+    """Return a fixed lower bound."""
+    return .5
+
+
+def high_bound(x: np.ndarray, runtime: np.ndarray, fixed: np.ndarray, sample: float, target: float) -> float:
+    """Return a fixed upper bound."""
+    return 2.
+
+
+class BoundedLinearDae(DecayDae):
+    """Linear decay with one algebraic equation and an absorbing lower stop."""
+
+    def evaluate_equations(self, y: np.ndarray, dx: np.ndarray) -> np.ndarray:
+        """Evaluate the gated differential equation and the algebraic relation."""
+        derivative: float = -1. if y[0] > .5 else 0.
+        return np.array([derivative, y[1] - y[0]])
+
+    def evaluate_jacobian_blocks(self, y: np.ndarray, dx: np.ndarray, h: float) -> tuple:
+        """Return continuous equation Jacobian blocks away from the stop."""
+        return (sparse.csc_matrix([[0.]]), sparse.csc_matrix([[0.]]),
+                sparse.csc_matrix([[-1.]]), sparse.csc_matrix([[1.]]))
+
+    def rhs_algebraic(self, y: np.ndarray, dx: np.ndarray) -> np.ndarray:
+        """Return the same algebraic constraint during zero-time projection."""
+        return np.array([y[1] - y[0]])
+
+
+class RejectFirstBdf(AdaptiveBdf12Integration):
+    """Force one rejected candidate after evaluating the normal trial."""
+
+    def __init__(self, problem: BoundedLinearDae) -> None:
+        """Construct the adaptive solver and arm its one-time rejection."""
+        super().__init__(problem, 0., .8, .2, 20, tolerance=1e-8,
+                         absolute_tolerance=1e-8, relative_tolerance=1e-6)
+        self.reject_once: bool = True
+
+    def _candidate(self, current: np.ndarray, previous: np.ndarray | None,
+                   previous_h: float | None, step: float, now: float,
+                   target_time: float) -> tuple[np.ndarray | None, float, int]:
+        """Reject the first otherwise computed candidate without committing it."""
+        candidate, error, order = super()._candidate(current, previous, previous_h, step, now, target_time)
+        if self.reject_once:
+            self.reject_once = False
+            return None, np.inf, order
+        else:
+            return candidate, error, order
+
+
+def test_adaptive_bdf_retains_limits_through_rejected_trials() -> None:
+    """Resolve the crossing despite adaptive rejection and preserve the DAE relation."""
+    problem: BoundedLinearDae = BoundedLinearDae()
+    solver: RejectFirstBdf = RejectFirstBdf(problem)
+    binding: StateLimitResidual = StateLimitResidual.__new__(StateLimitResidual)
+    binding.problem = problem
+    binding.fixed_values = np.zeros(0)
+    binding.rows = [StateLimitRow(0, 0, (0,), negative_one, half_bound, high_bound)]
+    solver._state_limit_residual = binding
+    times, values, initialized, converged = solver.simulate()
+    assert initialized and converged
+    assert np.min(values[:, 0]) >= .5 - 1e-7
+    assert values[-1, 0] == pytest.approx(.5, abs=1e-7)
+    np.testing.assert_allclose(values[:, 0], np.maximum(1. - times, .5), atol=1e-7)
+    np.testing.assert_allclose(values[:, 1], values[:, 0], atol=1e-7)
+    assert times[-1] == pytest.approx(.8)
+    assert solver.rejected_steps > 0
+
+
+class RejectFirstBdf15(AdaptiveBdf15Integration):
+    """Inject an error-test rejection before accepting any state changes."""
+
+    def __init__(self, problem: BoundedLinearDae) -> None:
+        super().__init__(problem, 0., .8, .2, 20, tolerance=1e-8,
+                         absolute_tolerance=1e-8, relative_tolerance=1e-6)
+        self.reject_once: bool = True
+
+    def _test_error(self, correction: np.ndarray, ck: float) -> tuple[float, float, float, int]:
+        tested, error, lower, order = super()._test_error(correction, ck)
+        if self.reject_once:
+            self.reject_once = False
+            return 2., max(error, 2.), lower, order
+        else:
+            return tested, error, lower, order
+
+
+@pytest.mark.parametrize('reject_first', (False, True))
+def test_variable_order_bdf_localizes_state_stop(reject_first: bool) -> None:
+    """Reach a lower stop and preserve the DAE relation through retries.
+
+    :param reject_first: Reject one trial before the limit crossing.
+    :return: None.
+    """
+    problem: BoundedLinearDae = BoundedLinearDae()
+    solver: AdaptiveBdf15Integration
+    if reject_first:
+        solver = RejectFirstBdf15(problem)
+    else:
+        solver = AdaptiveBdf15Integration(problem, 0., .8, .2, 20, tolerance=1e-8,
+                                          absolute_tolerance=1e-8, relative_tolerance=1e-6)
+    binding: StateLimitResidual = StateLimitResidual.__new__(StateLimitResidual)
+    binding.problem = problem
+    binding.fixed_values = np.zeros(0)
+    binding.rows = [StateLimitRow(0, 0, (0,), negative_one, half_bound, high_bound)]
+    solver._state_limit_residual = binding
+    times, values, initialized, converged = solver.simulate()
+    assert initialized and converged, solver.stop_reason
+    assert np.min(values[:, 0]) >= .5 - 1e-7
+    np.testing.assert_allclose(values[:, 0], np.maximum(1. - times, .5), atol=1e-7)
+    np.testing.assert_allclose(values[:, 1], values[:, 0], atol=1e-7)
+    assert solver.rejected_steps > 0
+
+
+def switched_slope(x: np.ndarray, runtime: np.ndarray, fixed: np.ndarray,
+                   sample: float, target: float) -> float:
+    """Return the externally scheduled closing or opening derivative."""
+    return float(runtime[0])
+
+
+class ReleasingLinearDae(BoundedLinearDae):
+    """A limited state that reverses direction at a scheduled event."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self._variable_parameters_values = np.array([-1.])
+
+    def get_forced_event_times(self) -> list[float]:
+        return [.6]
+
+    def update_variable_params(self, time: float, x_snapshot: np.ndarray | None = None,
+                               scheduled_t: float | None = None) -> None:
+        self._variable_parameters_values[0] = 1. if time >= .6 else -1.
+
+    def evaluate_equations(self, y: np.ndarray, dx: np.ndarray) -> np.ndarray:
+        velocity: float = float(self._variable_parameters_values[0])
+        return np.array([velocity if y[0] > .5 or velocity > 0. else 0., y[1] - y[0]])
+
+
+def test_variable_order_bdf_releases_stop_after_scheduled_reversal() -> None:
+    """The state holds its stop then immediately follows an inward command.
+
+    :return: None.
+    """
+    problem: ReleasingLinearDae = ReleasingLinearDae()
+    solver: AdaptiveBdf15Integration = AdaptiveBdf15Integration(
+        problem, 0., .9, .1, 20, tolerance=1e-8, absolute_tolerance=1e-8,
+        relative_tolerance=1e-6)
+    binding: StateLimitResidual = StateLimitResidual.__new__(StateLimitResidual)
+    binding.problem = problem
+    binding.fixed_values = np.zeros(0)
+    binding.rows = [StateLimitRow(0, 0, (0,), switched_slope, half_bound, high_bound)]
+    solver._state_limit_residual = binding
+    times, values, initialized, converged = solver.simulate()
+    assert initialized and converged, solver.stop_reason
+    expected: np.ndarray = np.where(times <= .6, np.maximum(1. - times, .5), .5 + times - .6)
+    np.testing.assert_allclose(values[:, 0], expected, atol=1e-7)
+    np.testing.assert_allclose(values[:, 1], values[:, 0], atol=1e-7)

@@ -15,7 +15,7 @@ from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.enumerations import DeviceType, DynamicSimulationMode
 
 
-def _emit_dynamic_model_import_progress(progress_callback: Callable[[int, str], None] | None,
+def emit_dynamic_model_import_progress(progress_callback: Callable[[int, str], None] | None,
                                         progress_value: int,
                                         progress_text: str) -> None:
     """

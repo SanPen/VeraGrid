@@ -37,7 +37,8 @@ def test_cpf():
     vc = ContinuationPowerFlowDriver(grid=main_circuit,
                                      options=vc_options,
                                      inputs=vc_inputs,
-                                     pf_options=pf_options)
+                                     pf_options=pf_options,
+                                     scn_idx=0)
     vc.run()
 
     data = open_data_frame_from_zip(file_name_zip=os.path.join('data', 'results', 'Results_IEEE39_1W.zip'),

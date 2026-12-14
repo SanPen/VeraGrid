@@ -141,6 +141,121 @@ def test_dyr_multiline_models_and_typed_values() -> None:
     assert result.records[3].data[:2] == ('1', 'vendor_model')
 
 
+def test_dyr_recovers_after_unterminated_quote_on_terminated_line() -> None:
+    """Reject a malformed record without losing the following valid assignment.
+
+    :return: None.
+    """
+    result: DyrFile = parse_dyr(
+        "101 'GENCLS' 'bad 3.5 0 /\n"
+        "102 'GENCLS' '1' 4.0 0 /\n"
+        "'DC / name' 'CUSTOM' 7 /\n",
+        version=33,
+    )
+    assert result.logger.error_count() == 1
+    assert len(result.rejected) == 1
+    assert len(result.records) == 2
+    assert result.records[0].identifier == 102
+    assert result.records[0].line_number == 2
+    assert result.records[1].identifier == 'DC / name'
+
+
+def test_dyr_recovers_after_malformed_quote_with_trailing_comment() -> None:
+    """Recover the next record when a damaged line has a post-slash comment.
+
+    :return: None.
+    """
+    result: DyrFile = parse_dyr(
+        "101 'GENCLS' 'bad 3.5 0 / generator comment\n"
+        "102 'GENCLS' '1' 4.0 0 /\n",
+        version=33,
+    )
+    assert result.logger.error_count() == 1
+    assert len(result.rejected) == 1
+    assert len(result.records) == 1
+    assert result.records[0].identifier == 102
+
+
+def test_dyr_quote_recovery_ignores_slash_in_earlier_closed_field() -> None:
+    """A slash in a valid earlier identifier cannot end a later damaged field.
+
+    :return: None.
+    """
+    result: DyrFile = parse_dyr(
+        "'DC / name' 'GENCLS' 'broken\n"
+        "3.5 0 /\n"
+        "102 'GENCLS' '1' 4.0 0 /\n",
+        version=33,
+    )
+    assert result.logger.error_count() == 1
+    assert len(result.rejected) == 1
+    assert len(result.records) == 1
+    assert result.records[0].identifier == 102
+
+
+def test_dyr_leading_missing_bus_does_not_shift_the_model_header() -> None:
+    """An omitted first field remains invalid instead of becoming a device name.
+
+    :return: None.
+    """
+    result: DyrFile = parse_dyr(
+        ", 'GENCLS', '1', 3.5, 0 /\n"
+        "102 'GENCLS' '1' 4.0\n, 0 /\n",
+        version=33,
+    )
+    assert result.logger.error_count() > 0
+    assert len(result.records) == 2
+    assert result.records[0].identifier != 'GENCLS'
+    assert result.records[1].identifier == 102
+    assert result.records[1].data == ('1', 4.0, 0)
+
+
+def test_dyr_missing_fields_across_leading_and_continued_commas() -> None:
+    """Retain multiple missing fields and distinguish them from valid separators.
+
+    :return: None.
+    """
+    result: DyrFile = parse_dyr(
+        ",, 'GENCLS', '1', 3.5, 0 /\n"
+        "102 'GENCLS' '1' 4.0,\n, 0 /\n"
+        "103 'GENCLS' '1' 5.0\n, 0 /\n",
+        version=33,
+    )
+    assert len(result.rejected) == 1
+    assert tuple(token.text for token in result.rejected[0][:2]) == ('', '')
+    assert len(result.records) == 2
+    assert result.records[0].identifier == 102
+    assert result.records[0].data == ('1', 4.0, '', 0)
+    assert result.records[1].identifier == 103
+    assert result.records[1].data == ('1', 5.0, 0)
+
+
+def test_dyr_omitted_final_field_survives_slash_on_following_line() -> None:
+    """Keep the blank field after a trailing comma when the slash is on the next line.
+
+    :return: None.
+    """
+    result: DyrFile = parse_dyr(
+        "101 'GENCLS' '1' 3.5,\n / comment\n"
+        "102 'GENCLS' '1' 4.0,\n, /\n"
+        "103 'GENCLS' '1' 5.0,\n 0 /\n",
+        version=33,
+    )
+    assert len(result.records) == 3
+    assert result.records[0].data == ('1', 3.5, '')
+    assert result.records[1].data == ('1', 4.0, '', '')
+    assert result.records[2].data == ('1', 5.0, 0)
+
+
+def test_dyr_incomplete_record_reports_missing_fields() -> None:
+    """Report incomplete headers and expected and actual constant counts."""
+    result: DyrFile = parse_dyr("1 'GENCLS' /\n2 'GENCLS' '1' 3.5 /\n", version=33)
+    messages: list[str] = [entry.msg for entry in result.logger.entries]
+    assert any('Incomplete equipment ID or selector fields for GENCLS' in msg for msg in messages)
+    assert any('expected 2 constants, got 1' in msg for msg in messages)
+    assert len(result.records) == 2
+
+
 def test_malformed_input_has_diagnostics_and_keeps_partial_tree() -> None:
     """Incomplete or unsupported input must be visible to the caller."""
     subsystem: PsseAuxiliaryFile = parse_sub("SUBSYSTEM 'broken'\nJOIN\nAREA\n")
@@ -211,7 +326,7 @@ END
 
 @pytest.mark.parametrize('version', (33, 34, 35, 36))
 def test_shared_legacy_grammar_across_versions(version: int) -> None:
-    """POM 33 section 8.1 examples remain readable by each major version."""
+    """Legacy examples remain readable by each major version."""
     subsystem: PsseAuxiliaryFile = parse_sub("""SUBSYSTEM 'MY COMPANY'
 AREA 5
 JOIN 'GROUP 1'
@@ -290,7 +405,7 @@ def test_enum_versions_and_initial_bus_name_mode(version: PsseVersion) -> None:
 
 @pytest.mark.parametrize('version', (33, 34, 35, 36))
 def test_versioned_bus_mode_directives(version: int) -> None:
-    """ReleaseNotes 35.2 introduced dynamic bus input mode commands."""
+    """Version 35.2 supports dynamic bus input mode commands."""
     result: PsseAuxiliaryFile = parse_sub("BUSNAMES\nSYSTEM names\nBUS 'A 345'\nEND\n", version=version)
     assert len(result.records) == 2
     if version in (33, 34):
@@ -367,7 +482,7 @@ def test_unsupported_versions_do_not_silently_fall_back(version: int) -> None:
 
 @pytest.mark.parametrize('version', (33, 34))
 def test_legacy_all_buses_and_primary_kv_selector(version: int) -> None:
-    """POM 33 section 8.1.3 permits ALL BUSES and KV as primary selectors."""
+    """Legacy syntax permits ALL BUSES and KV as primary selectors."""
     result: PsseAuxiliaryFile = parse_mon("""MONITOR VOLTAGE RANGE ALL BUSES .95 1.05
 VOLTAGE RANGE KV 345 .95 1.05
 MONITOR VOLTAGE LIMIT ALL BUSES

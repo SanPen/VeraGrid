@@ -1,0 +1,135 @@
+{
+  "ok": true,
+  "converters": [
+    {
+      "name": "Conv_Offshore",
+      "values": {
+        "vsctype": 1,
+        "i_mod": 0,
+        "i_acdc": 0,
+        "i_ctrl": 0,
+        "Unom": 155.0,
+        "Snom": 450.0,
+        "Unomdc": 300.0,
+        "Psetp": {
+          "unavailable": "'DataObject' object has no attribute 'Psetp'"
+        },
+        "Qsetp": {
+          "unavailable": "'DataObject' object has no attribute 'Qsetp'"
+        },
+        "Pmod": {
+          "unavailable": "'DataObject' object has no attribute 'Pmod'"
+        },
+        "dphiu": {
+          "unavailable": "'DataObject' object has no attribute 'dphiu'"
+        },
+        "f0": {
+          "unavailable": "'DataObject' object has no attribute 'f0'"
+        },
+        "s:Pm_in": 0.8775803346076706,
+        "s:Pm": 0.8775803346076706,
+        "s:f0": 1.0,
+        "s:F0Hz": 50.0,
+        "s:cosref": 1.0,
+        "s:sinref": 0.0,
+        "s:Pmr": 0.8519919577022331,
+        "s:Pmi": -0.2103733531036587,
+        "s:Pmd": 0.8519919577022331,
+        "s:Pmq": -0.2103733531036587,
+        "s:id": -0.8863956817382019,
+        "s:iq": 0.023768493460150118,
+        "s:uAC_r": 0.9925896605642258,
+        "s:uAC_i": -0.24508965520294054,
+        "s:uDC": 0.9829446455982137,
+        "s:yUcell": 294.88339367946406,
+        "m:P:busac": -398.87805678458903,
+        "m:Q:busac": -10.69582205713186,
+        "m:u:busac": 1.0000000000060123,
+        "m:phiu:busac": 0.0
+      }
+    },
+    {
+      "name": "Conv_Onshore",
+      "values": {
+        "vsctype": 1,
+        "i_mod": 0,
+        "i_acdc": 3,
+        "i_ctrl": 0,
+        "Unom": 110.0,
+        "Snom": 450.0,
+        "Unomdc": 300.0,
+        "Psetp": {
+          "unavailable": "'DataObject' object has no attribute 'Psetp'"
+        },
+        "Qsetp": {
+          "unavailable": "'DataObject' object has no attribute 'Qsetp'"
+        },
+        "Pmod": {
+          "unavailable": "'DataObject' object has no attribute 'Pmod'"
+        },
+        "dphiu": {
+          "unavailable": "'DataObject' object has no attribute 'dphiu'"
+        },
+        "f0": {
+          "unavailable": "'DataObject' object has no attribute 'f0'"
+        },
+        "s:Pm_in": 0.6957094688917685,
+        "s:Pm": 0.6957094689045624,
+        "s:f0": 1.0,
+        "s:F0Hz": 50.0,
+        "s:cosref": -0.8148778778458158,
+        "s:sinref": -0.5796326804084647,
+        "s:Pmr": -0.3710219122768822,
+        "s:Pmi": -0.588518823586869,
+        "s:Pmd": 0.643462291713201,
+        "s:Pmq": 0.2645145445276378,
+        "s:id": 0.8598568879147901,
+        "s:iq": -0.08165458936077749,
+        "s:uAC_r": -0.6035353459973163,
+        "s:uAC_i": -0.9573340550875323,
+        "s:uDC": 0.9739999771130343,
+        "s:yUcell": 292.19999313391025,
+        "m:P:busac": 388.8628762039889,
+        "m:Q:busac": 36.92758517909974,
+        "m:u:busac": 1.0049808718662832,
+        "m:phiu:busac": -2.617993877991495
+      }
+    }
+  ],
+  "initialization_code": 0,
+  "messages": [
+    "info - Element 'Conv_Onshore' is local reference in separated area of 'T_DC_Onshore_pos'",
+    "info - Element 'External Grid' is local reference in separated area of 'Onshore Slack'",
+    "info - Element 'Conv_Onshore' is local reference in separated area of 'T_DC_Onshore_neg'",
+    "info - Element 'Conv_Offshore' is local reference in separated area of 'T_AC  Offshore'",
+    "info - Grid split into 4 isolated areas",
+    "info - Calculating load flow...",
+    "info - -------------------------------------------------------------------------------------",
+    "info - Start Newton-Raphson Algorithm...",
+    "info - Load flow iteration: 0",
+    "info - Load flow iteration: 1",
+    "info - Load flow iteration: 2",
+    "info - Load flow iteration: 3",
+    "info - Newton-Raphson converged with 3 iterations.",
+    "info - -------------------------------------------------------------------------------------",
+    "info - Switching to 'Rounding Mode': Continuous controls are discretised.",
+    "info - -------------------------------------------------------------------------------------",
+    "info - Outer Loop: Iteration 1",
+    "info - Load flow iteration: 0",
+    "info - Load flow iteration: 1",
+    "info - Load flow iteration: 2",
+    "info - Newton-Raphson converged with 2 iterations.",
+    "info - Load flow calculation successful.",
+    "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+    "info - Control conditions for all controllers of interest are fulfilled.",
+    "info - Element 'Conv_Onshore' is local reference in separated area of 'T_DC_Onshore_pos'",
+    "info - Element 'External Grid' is local reference in separated area of 'Onshore Slack'",
+    "info - Element 'Conv_Onshore' is local reference in separated area of 'T_DC_Onshore_neg'",
+    "info - Element 'Conv_Offshore' is local reference in separated area of 'T_AC  Offshore'",
+    "info - Grid split into 4 isolated areas",
+    "info - Element 'Conv_Onshore' is reference in  0.0 Hz-system",
+    "info - Element 'External Grid' is reference in 50.0 Hz-system",
+    "info - Element 'Conv_Offshore' is reference in 50.0 Hz-system",
+    "info - (t=-100:000 ms) Initial conditions calculated."
+  ]
+}

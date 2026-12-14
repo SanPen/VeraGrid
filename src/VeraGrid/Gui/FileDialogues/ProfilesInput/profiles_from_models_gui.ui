@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>Dialog</class>
  <widget class="QDialog" name="Dialog">
@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Dialog</string>
+   <string>Models import dialogue</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout_2">
    <item>
@@ -191,7 +191,7 @@
   </layout>
  </widget>
  <resources>
-  <include location="../../Icons/icons.qrc"/>
+  <include location="../../Icons/icons.qrc" />
  </resources>
- <connections/>
+ <connections />
 </ui>

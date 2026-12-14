@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import keyword
 
+from VeraGridEngine.enumerations import DeviceType, VarPowerFlowReferenceType
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.template_catalogue import (
@@ -19,6 +20,7 @@ from VeraGrid.Gui.DynamicModelEditor.Editor.DynamicLibrary.dynamic_editor_librar
 )
 from VeraGridEngine.Templates.Rms import InternationalStandardModel
 from VeraGridEngine.Templates.Rms import build_international_standard_template
+from VeraGridEngine.Templates.Rms.openipsl_models import get_model_builders
 def test_psse_mins_trip_relays_have_distinct_native_templates() -> None:
     """Materialize source-specific FRQTPAT and VTGTPAT relay templates.
 
@@ -94,6 +96,11 @@ def test_imported_model_interfaces_and_symbol_names_are_editor_safe() -> None:
         (InternationalStandardModel.AC6C2, 7, 3),
         (InternationalStandardModel.PSS2B, 3, 1),
         (InternationalStandardModel.PSS2C, 3, 1),
+        (InternationalStandardModel.WT3G1, 4, 11),
+        (InternationalStandardModel.WT3E1, 7, 3),
+        (InternationalStandardModel.WT3P1, 3, 1),
+        (InternationalStandardModel.WT4G1, 4, 10),
+        (InternationalStandardModel.WT4E1, 3, 2),
     )
     descriptors: list[InternationalStandardTemplateDescriptor] = list(
         get_dynamic_library_international_standard_descriptors()
@@ -151,3 +158,46 @@ def test_every_international_standard_exposes_inputs_and_outputs() -> None:
         assert template.block is not None
         assert len(template.block.in_vars) > 0, descriptor.display_label
         assert len(template.block.out_vars) > 0, descriptor.display_label
+
+
+def test_openipsl_control_catalogue_registers_every_builder_once() -> None:
+    """Materialize all registered OpenIPSL controls through the shared catalogue.
+
+    :return: None.
+    """
+    builders: dict[InternationalStandardModel, object] = get_model_builders()
+    descriptors: list[InternationalStandardTemplateDescriptor] = list(
+        get_dynamic_library_international_standard_descriptors())
+    identifiers: list[InternationalStandardModel] = list(descriptor.model for descriptor in descriptors)
+    for model in builders:
+        assert identifiers.count(model) == 1, model
+        template: RmsModelTemplate = build_international_standard_template(model, VarFactory(), 'openipsl_catalogue')
+        assert template.name == 'openipsl_catalogue'
+        assert len(template.block.in_vars) > 0, model
+        assert len(template.block.out_vars) > 0, model
+        assert len(template.block.state_vars) == len(template.block.state_eqs), model
+        assert len(template.block.algebraic_vars) == len(template.block.algebraic_eqs), model
+
+
+def test_openipsl_load_catalogue_entries_are_constructible() -> None:
+    """The three OpenIPSL load entries resolve to network-compatible templates."""
+    descriptors: list[InternationalStandardTemplateDescriptor] = list(
+        get_dynamic_library_international_standard_descriptors()
+    )
+    models: tuple[InternationalStandardModel, ...] = (
+        InternationalStandardModel.LoadGenericNonLinear,
+        InternationalStandardModel.OpenIPSL_PSAT_FREQUENCY_DEPENDENT_LOAD,
+        InternationalStandardModel.OpenIPSL_PSAT_ZIP_LOAD,
+        InternationalStandardModel.OpenIPSL_PSAT_MIXED_LOAD,
+        InternationalStandardModel.OpenIPSL_PSAT_PQ_LIMITED_LOAD,
+        InternationalStandardModel.OpenIPSL_PSAT_VOLTAGE_DEPENDENT_LOAD,
+        InternationalStandardModel.OpenIPSL_PSSE_LOAD,
+        InternationalStandardModel.OpenIPSL_PSSE_LOAD_SWITCH,
+        InternationalStandardModel.OpenIPSL_PSSE_LOAD_VARIATION,
+    )
+    for model in models:
+        descriptor: InternationalStandardTemplateDescriptor = next(item for item in descriptors if item.model == model)
+        template: RmsModelTemplate = load_international_standard_template(descriptor, VarFactory())
+        assert template.tpe == DeviceType.LoadDevice
+        assert VarPowerFlowReferenceType.P in template.block.external_mapping
+        assert VarPowerFlowReferenceType.Q in template.block.external_mapping

@@ -5,7 +5,7 @@
 """Statically typed Sienna InterruptiblePowerLoad schema object."""
 
 from __future__ import annotations
-from VeraGridEngine.IO.sienna.devices.schema_object import SiennaSchemaModel
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind, SiennaSchemaModel
 
 from enum import Enum
 from typing import TYPE_CHECKING, Any
@@ -19,6 +19,20 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.operations.common.load_conformity import SiennaLoadConformity
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
+from VeraGridEngine.IO.sienna.devices.operations.common.load_conformity import parse_sienna_load_conformity
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
+from VeraGridEngine.IO.sienna.devices.operations.common.load_conformity import sienna_load_conformity_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.import_export_time_series_cost import parse_sienna_import_export_time_series_cost
+from VeraGridEngine.IO.sienna.devices.core.common.import_export_time_series_cost import sienna_import_export_time_series_cost_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.load_cost import parse_sienna_load_cost
+from VeraGridEngine.IO.sienna.devices.core.common.load_cost import sienna_load_cost_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.market_bid_cost import parse_sienna_market_bid_cost
+from VeraGridEngine.IO.sienna.devices.core.common.market_bid_cost import sienna_market_bid_cost_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.market_bid_time_series_cost import parse_sienna_market_bid_time_series_cost
+from VeraGridEngine.IO.sienna.devices.core.common.market_bid_time_series_cost import sienna_market_bid_time_series_cost_to_json
+from VeraGridEngine.IO.sienna.devices.schema_object import try_parse_sienna_union, try_write_sienna_union
 
 class SiennaInterruptiblePowerLoad(SiennaSchemaModel):
     """Expose every declared InterruptiblePowerLoad property through fixed slots."""
@@ -52,11 +66,7 @@ def parse_sienna_interruptible_power_load(data: dict[str, Any]) -> SiennaInterru
     :return: Typed InterruptiblePowerLoad object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
-    from VeraGridEngine.IO.sienna.devices.operations.common.load_conformity import parse_sienna_load_conformity
-    from VeraGridEngine.IO.sienna.devices.schema_object import (SiennaObjectKind,
-                                                                parse_sienna_schema_union)
-    return SiennaInterruptiblePowerLoad(id=get_required_value(data, 'id', 'InterruptiblePowerLoad'), name=get_required_value(data, 'name', 'InterruptiblePowerLoad'), available=get_required_value(data, 'available', 'InterruptiblePowerLoad'), bus=get_required_value(data, 'bus', 'InterruptiblePowerLoad'), active_power=get_required_value(data, 'active_power', 'InterruptiblePowerLoad'), reactive_power=get_required_value(data, 'reactive_power', 'InterruptiblePowerLoad'), max_active_power=get_required_value(data, 'max_active_power', 'InterruptiblePowerLoad'), max_reactive_power=get_required_value(data, 'max_reactive_power', 'InterruptiblePowerLoad'), base_power=get_required_value(data, 'base_power', 'InterruptiblePowerLoad'), power_units=parse_sienna_unit_system(get_required_value(data, 'power_units', 'InterruptiblePowerLoad')), operation_cost=parse_sienna_schema_union((SiennaObjectKind.LoadCost, SiennaObjectKind.MarketBidCost, SiennaObjectKind.MarketBidTimeSeriesCost, SiennaObjectKind.ImportExportTimeSeriesCost), get_required_value(data, 'operation_cost', 'InterruptiblePowerLoad')), conformity=None if data.get('conformity', None) is None else parse_sienna_load_conformity(data.get('conformity', None)), dynamic_injector=data.get('dynamic_injector', None))
+    return SiennaInterruptiblePowerLoad(id=get_required_value(data, 'id', 'InterruptiblePowerLoad'), name=get_required_value(data, 'name', 'InterruptiblePowerLoad'), available=get_required_value(data, 'available', 'InterruptiblePowerLoad'), bus=get_required_value(data, 'bus', 'InterruptiblePowerLoad'), active_power=get_required_value(data, 'active_power', 'InterruptiblePowerLoad'), reactive_power=get_required_value(data, 'reactive_power', 'InterruptiblePowerLoad'), max_active_power=get_required_value(data, 'max_active_power', 'InterruptiblePowerLoad'), max_reactive_power=get_required_value(data, 'max_reactive_power', 'InterruptiblePowerLoad'), base_power=get_required_value(data, 'base_power', 'InterruptiblePowerLoad'), power_units=parse_sienna_unit_system(get_required_value(data, 'power_units', 'InterruptiblePowerLoad')), operation_cost=try_parse_sienna_union((parse_sienna_load_cost, parse_sienna_market_bid_cost, parse_sienna_market_bid_time_series_cost, parse_sienna_import_export_time_series_cost), get_required_value(data, 'operation_cost', 'InterruptiblePowerLoad')), conformity=None if data.get('conformity', None) is None else parse_sienna_load_conformity(data.get('conformity', None)), dynamic_injector=data.get('dynamic_injector', None))
 
 def sienna_interruptible_power_load_to_json(value: SiennaInterruptiblePowerLoad) -> dict[str, Any]:
     """Write every InterruptiblePowerLoad slot to explicit schema property names.
@@ -64,7 +74,4 @@ def sienna_interruptible_power_load_to_json(value: SiennaInterruptiblePowerLoad)
     :param value: Typed InterruptiblePowerLoad object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
-    from VeraGridEngine.IO.sienna.devices.operations.common.load_conformity import sienna_load_conformity_to_json
-    from VeraGridEngine.IO.sienna.devices.writer_registry import write_sienna_schema_union
-    return {'id': value.id, 'name': value.name, 'available': value.available, 'bus': value.bus, 'active_power': value.active_power, 'reactive_power': value.reactive_power, 'max_active_power': value.max_active_power, 'max_reactive_power': value.max_reactive_power, 'base_power': value.base_power, 'power_units': sienna_unit_system_to_json(value.power_units), 'operation_cost': write_sienna_schema_union((SiennaObjectKind.LoadCost, SiennaObjectKind.MarketBidCost, SiennaObjectKind.MarketBidTimeSeriesCost, SiennaObjectKind.ImportExportTimeSeriesCost), value.operation_cost), 'conformity': None if value.conformity is None else sienna_load_conformity_to_json(value.conformity), 'dynamic_injector': value.dynamic_injector}
+    return {'id': value.id, 'name': value.name, 'available': value.available, 'bus': value.bus, 'active_power': value.active_power, 'reactive_power': value.reactive_power, 'max_active_power': value.max_active_power, 'max_reactive_power': value.max_reactive_power, 'base_power': value.base_power, 'power_units': sienna_unit_system_to_json(value.power_units), 'operation_cost': try_write_sienna_union((sienna_load_cost_to_json, sienna_market_bid_cost_to_json, sienna_market_bid_time_series_cost_to_json, sienna_import_export_time_series_cost_to_json), value.operation_cost), 'conformity': None if value.conformity is None else sienna_load_conformity_to_json(value.conformity), 'dynamic_injector': value.dynamic_injector}

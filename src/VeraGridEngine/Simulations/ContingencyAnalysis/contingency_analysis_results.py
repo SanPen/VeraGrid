@@ -101,7 +101,7 @@ class ContingencyAnalysisResults(ResultsTemplate):
         Apply new rates
         :param nc: NumericalCircuit
         """
-        rates = nc.Rates
+        rates = nc.passive_branch_data.rates
         self.loading = self.Sf / (rates + 1e-9)
 
     @staticmethod

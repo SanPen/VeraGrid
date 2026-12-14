@@ -1,0 +1,21 @@
+{
+  "return_code": 0,
+  "messages": [
+    "info - DGS-Import started...",
+    "info - Reading tables...",
+    "info - Creating new project...",
+    "info - Study Case Study Case activated.",
+    "info - Check all foreign keys...",
+    "info - Deleting objects...",
+    "info - Creating data objects...",
+    "info - Creating graphic objects...",
+    "err  - Could not extract the format of graphic '\\PC.IntUser\\Import.IntPrj\\Network Model.IntPrjfolder\\Diagrams.IntPrjfolder\\Grid.IntGrfnet', because the coordinates of its graphic elements could not convert to a double.",
+    "info - Hint: Specify your decimal separator in the PowerFactory settings or in the General table with the description 'DecimalSeparator'.",
+    "info - DGS-Import successfully executed."
+  ],
+  "new_projects": [
+    "Import"
+  ],
+  "active_project": "VeraGrid Native ElmTr3 20261120",
+  "tr3_count": 1
+}

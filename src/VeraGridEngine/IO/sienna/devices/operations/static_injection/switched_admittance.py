@@ -17,6 +17,14 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode import SiennaSwitchedAdmittanceControlMode
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.complex_number import parse_sienna_complex_number
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.shunt_admittance_unit_basis import parse_sienna_shunt_admittance_unit_basis
+from VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode import parse_sienna_switched_admittance_control_mode
+from VeraGridEngine.IO.sienna.devices.core.common.complex_number import sienna_complex_number_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.shunt_admittance_unit_basis import sienna_shunt_admittance_unit_basis_to_json
+from VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode import sienna_switched_admittance_control_mode_to_json
 
 class SiennaSwitchedAdmittance(SiennaSchemaModel):
     """Expose every declared SwitchedAdmittance property through fixed slots."""
@@ -51,10 +59,6 @@ def parse_sienna_switched_admittance(data: dict[str, Any]) -> SiennaSwitchedAdmi
     :return: Typed SwitchedAdmittance object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.complex_number import parse_sienna_complex_number
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
-    from VeraGridEngine.IO.sienna.devices.core.common.shunt_admittance_unit_basis import parse_sienna_shunt_admittance_unit_basis
-    from VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode import parse_sienna_switched_admittance_control_mode
     return SiennaSwitchedAdmittance(id=get_required_value(data, 'id', 'SwitchedAdmittance'), name=get_required_value(data, 'name', 'SwitchedAdmittance'), available=get_required_value(data, 'available', 'SwitchedAdmittance'), bus=get_required_value(data, 'bus', 'SwitchedAdmittance'), admittance_units=None if data.get('admittance_units', None) is None else parse_sienna_shunt_admittance_unit_basis(data.get('admittance_units', None)), number_engaged=data.get('number_engaged', None), number_of_steps=data.get('number_of_steps', None), Y_increase=None if data.get('Y_increase', None) is None else [parse_sienna_complex_number(item) for item in data.get('Y_increase', None)], solved_admittance=data.get('solved_admittance', None), voltage_limits=None if data.get('voltage_limits', None) is None else parse_sienna_min_max(data.get('voltage_limits', None)), reactive_power_range_limits=None if data.get('reactive_power_range_limits', None) is None else parse_sienna_min_max(data.get('reactive_power_range_limits', None)), control_mode=None if data.get('control_mode', None) is None else parse_sienna_switched_admittance_control_mode(data.get('control_mode', None)), regulated_bus_number=data.get('regulated_bus_number', None), dynamic_injector=data.get('dynamic_injector', None))
 
 def sienna_switched_admittance_to_json(value: SiennaSwitchedAdmittance) -> dict[str, Any]:
@@ -63,8 +67,4 @@ def sienna_switched_admittance_to_json(value: SiennaSwitchedAdmittance) -> dict[
     :param value: Typed SwitchedAdmittance object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.complex_number import sienna_complex_number_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.shunt_admittance_unit_basis import sienna_shunt_admittance_unit_basis_to_json
-    from VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode import sienna_switched_admittance_control_mode_to_json
     return {'id': value.id, 'name': value.name, 'available': value.available, 'bus': value.bus, 'admittance_units': None if value.admittance_units is None else sienna_shunt_admittance_unit_basis_to_json(value.admittance_units), 'number_engaged': value.number_engaged, 'number_of_steps': value.number_of_steps, 'Y_increase': None if value.Y_increase is None else [sienna_complex_number_to_json(item) for item in value.Y_increase], 'solved_admittance': value.solved_admittance, 'voltage_limits': None if value.voltage_limits is None else sienna_min_max_to_json(value.voltage_limits), 'reactive_power_range_limits': None if value.reactive_power_range_limits is None else sienna_min_max_to_json(value.reactive_power_range_limits), 'control_mode': None if value.control_mode is None else sienna_switched_admittance_control_mode_to_json(value.control_mode), 'regulated_bus_number': value.regulated_bus_number, 'dynamic_injector': value.dynamic_injector}

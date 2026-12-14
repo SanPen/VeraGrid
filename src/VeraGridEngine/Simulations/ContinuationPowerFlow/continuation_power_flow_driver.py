@@ -16,19 +16,20 @@ from VeraGridEngine.Simulations.ContinuationPowerFlow.continuation_power_flow_in
 from VeraGridEngine.Simulations.ContinuationPowerFlow.continuation_power_flow_results import \
     ContinuationPowerFlowResults
 from VeraGridEngine.enumerations import SimulationTypes
-from VeraGridEngine.Simulations.driver_template import DriverTemplate
+from VeraGridEngine.Simulations.driver_template import SimulationDriverTemplate
 
 if TYPE_CHECKING:  # Only imports the below statements during type checking
     from VeraGridEngine.Simulations.OPF.opf_results import OptimalPowerFlowResults
 
 
-class ContinuationPowerFlowDriver(DriverTemplate):
+class ContinuationPowerFlowDriver(SimulationDriverTemplate):
     __slots__ = (
         "options",
         "inputs",
         "pf_options",
         "opf_results",
         "t_idx",
+        "scn_idx",
     )
 
     name = 'Continuation Power Flow'
@@ -38,6 +39,7 @@ class ContinuationPowerFlowDriver(DriverTemplate):
                  options: ContinuationPowerFlowOptions,
                  inputs: ContinuationPowerFlowInput,
                  pf_options: PowerFlowOptions,
+                 scn_idx: int,
                  opf_results: OptimalPowerFlowResults | None = None,
                  t: int | None = None):
         """
@@ -47,9 +49,10 @@ class ContinuationPowerFlowDriver(DriverTemplate):
         :param inputs: ContinuationPowerFlowInput instance
         :param pf_options: PowerFlowOptions instance
         :param opf_results:
+        :param scn_idx: Stochastic scenario column to compile.
         """
 
-        DriverTemplate.__init__(self, grid=grid)
+        SimulationDriverTemplate.__init__(self, grid=grid)
 
         # voltage stability options
         self.options = options
@@ -61,6 +64,7 @@ class ContinuationPowerFlowDriver(DriverTemplate):
         self.opf_results = opf_results
 
         self.t_idx = t
+        self.scn_idx: int = scn_idx
 
         self.results = ContinuationPowerFlowResults(nval=0,
                                                     nbus=self.grid.get_bus_number(),
@@ -95,13 +99,24 @@ class ContinuationPowerFlowDriver(DriverTemplate):
         @return: ContinuationPowerFlowResults
         """
         self.tic()
-        nc = compile_numerical_circuit_at(circuit=self.grid,
+        nc = compile_numerical_circuit_at(circuit=self.grid, scn_idx=self.scn_idx,
                                           t_idx=t_idx,
                                           apply_temperature=self.pf_options.apply_temperature_correction,
                                           branch_tolerance_mode=self.pf_options.branch_impedance_tolerance_mode,
                                           opf_results=self.opf_results,
                                           control_remote_voltage=self.pf_options.control_remote_voltage,
                                           logger=self.logger)
+
+        if np.any((nc.converter_data.active != 0) & (nc.converter_data.lcc_mode != 0)):
+            self.logger.add_error("Continuation power flow does not support LCC converters yet")
+            self.results = ContinuationPowerFlowResults(nval=0,
+                                                        nbus=nc.nbus,
+                                                        nbr=nc.nbr,
+                                                        bus_names=nc.bus_data.names,
+                                                        branch_names=nc.passive_branch_data.names,
+                                                        bus_types=nc.bus_data.bus_types)
+            self.toc()
+            return self.results
 
         islands = nc.split_into_islands(ignore_single_node_islands=self.pf_options.ignore_single_node_islands)
 
@@ -187,7 +202,7 @@ class ContinuationPowerFlowDriver(DriverTemplate):
                                                islands[i].passive_branch_data.original_idx)
 
         if nc.topology_performed:
-            self.results.voltage = nc.propagate_bus_result_mat(self.results.voltage)
+            self.results.voltages = nc.propagate_bus_result_mat(self.results.voltages)
 
         self.toc()
         return self.results

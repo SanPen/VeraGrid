@@ -5,7 +5,7 @@
 """Tests for contextual EMT parameter diagnostics."""
 
 from __future__ import annotations
-from typing import Dict
+from typing import Dict, Callable
 import numpy as np
 import pytest
 from VeraGridEngine.Devices.Branches.dc_line import DcLine
@@ -21,6 +21,7 @@ from VeraGridEngine.Templates.Emt.synchronous_machines.thevenin_equivalent_emt_g
 )
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Var, Expr
+from VeraGridEngine.Utils.Symbolic.jit_compiler import RuntimeParameterCompiler
 from VeraGridEngine.enumerations import (
     DynamicSimulationMode,
     EmtInitializationMethod,
@@ -443,6 +444,7 @@ def test_unresolved_emt_runtime_parameter_reports_required_source() -> None:
     problem._runtime_parameter_devices = dict(((parameter.uid, device),))
     problem._temp_init_guess = dict()
     problem._temp_post_init_guess = dict()
+    problem._emt_equivalent_models = dict()
     problem.event_params_init_dict = dict()
     problem._runtime_mode_uids = set()
 
@@ -471,6 +473,7 @@ def test_emt_runtime_parameter_accepts_power_flow_seed() -> None:
     problem._runtime_parameter_devices = dict(((parameter.uid, device),))
     problem._temp_init_guess = dict(((parameter.uid, 0.0),))
     problem._temp_post_init_guess = dict()
+    problem._emt_equivalent_models = dict()
     problem.event_params_init_dict = dict()
     problem._runtime_mode_uids = set()
 
@@ -485,7 +488,7 @@ def _build_shunt_sizing_case(
 
     :param kind: Built-in R, L or C family to dimension from nonzero scheduled power.
     :param nominal: Current owner-declared nominal, including an unusable null fixture.
-    :return: Grid, load, declared source and unchanged zero-voltage PF handoff.
+    :return: Grid, load, declared source and an explicitly de-energized PF handoff.
     """
     grid: MultiCircuit = MultiCircuit(Sbase=100.0, fbase=50.0)
     bus: Bus = grid.add_bus(Bus(name="Cold bus", Vnom=10.0, is_slack=True))
@@ -519,7 +522,11 @@ def _build_shunt_sizing_case(
         tolerance=1e-10, max_iter=50, control_q=False,
     ))
     flow.run()
-    assert np.all(flow.results.voltage == 0.0)
+    # The isolated slack bus keeps its setpoint. This fixture then hands EMT
+    # initialization an explicitly de-energized operating point.
+    assert flow.results.converged
+    assert np.allclose(flow.results.voltage, 1.0)
+    flow.results.voltage[:] = 0.0
     return grid, load, source, flow.results
 
 
@@ -651,3 +658,31 @@ def test_emt_zero_start_energizes_after_source_event() -> None:
     assert initialized and converged and times.size > 1
     assert np.all(np.isfinite(values)) and np.all(np.isfinite(derivatives))
     assert float(np.max(np.abs(values[:, voltage_indices]))) > 1e-3
+
+
+@pytest.mark.parametrize("use_jit", [False, True, None])
+def test_runtime_update_preserves_sequential_reads_for_each_backend(use_jit: bool | None) -> None:
+    """Update dependencies in declaration order for Python and JIT kernels.
+
+    :param use_jit: Explicit backend selection or the automatic policy.
+    :return: None.
+    """
+    count: int = 300 if use_jit is None else 8
+    parameters: list[Var] = list(Var(f"parameter_{index}") for index in range(count))
+    time_var: Var = Var("time")
+    equations: list[Expr] = list((parameters[0] + Const(1.0),))
+    index: int
+    for index in range(1, count):
+        equations.append(parameters[index - 1] + time_var)
+    compiler: RuntimeParameterCompiler = RuntimeParameterCompiler(
+        runtime_map=dict((var.uid, index) for index, var in enumerate(parameters)),
+        fixed_map=dict(), time_uids=set((time_var.uid,)))
+    kernel: Callable = compiler.compile(equations, use_jit=use_jit)
+    values: np.ndarray = np.zeros(count)
+    fixed: np.ndarray = np.empty(0)
+    kernel(values, fixed, 2.0)
+    np.testing.assert_allclose(values, 1.0 + 2.0 * np.arange(count))
+    # Self references consume the incoming value; earlier references observe
+    # writes made during this same sweep.
+    kernel(values, fixed, 2.0)
+    np.testing.assert_allclose(values, 2.0 + 2.0 * np.arange(count))

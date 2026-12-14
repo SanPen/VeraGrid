@@ -1,0 +1,166 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+# SPDX-License-Identifier: MPL-2.0
+# Model structure derived from OpenIPSL Order2, copyright 2016-2026 Luigi
+# Vanfretti, ALSETLab and contributors; see ../OPENIPSL_LICENSE.txt.
+"""PSAT second-order (classical) synchronous machine RMS model."""
+from __future__ import annotations
+
+import math
+
+from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
+from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
+from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
+from VeraGridEngine.Utils.Symbolic.block import Block
+from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
+import VeraGridEngine.Utils.Symbolic.symbolic as sym
+from VeraGridEngine.enumerations import DeviceType, ParamPowerFlowReferenceType, VarPowerFlowReferenceType
+
+
+def build_order2_template(
+    vf: VarFactory,
+    name: str | None = None,
+    sn: float = 100e6,
+    vn: float = 400e3,
+    ra: float = 0.0,
+    x1d: float = 0.3,
+    m: float = 6.0,
+    d: float = 0.0,
+    s_b: float = 100e6,
+    v_b: float = 400e3,
+    fn: float = 50.0,
+) -> RmsModelTemplate:
+    """Build the PSAT Order2 synchronous machine template.
+
+    Implements the second-order synchronous machine from ``Order2.mo`` and
+    ``BaseClasses.baseMachine`` with rotor angle ``delta`` and per-unit speed
+    ``w`` as differential states. Inputs are terminal ``Vm``, ``Va``,
+    mechanical power ``pm`` (system base) and field voltage ``vf`` (system base).
+
+    :param vf: Shared symbolic variable factory.
+    :param name: Optional instance name.
+    :param sn: Machine apparent power rating in VA.
+    :param vn: Machine rated voltage in V.
+    :param ra: Armature resistance in per unit (machine base).
+    :param x1d: Direct-axis transient reactance in per unit (machine base).
+    :param m: Mechanical starting time ``2H`` in seconds.
+    :param d: Damping coefficient in per unit.
+    :param s_b: System base apparent power in VA.
+    :param v_b: System base voltage in V.
+    :param fn: System frequency in hertz.
+    :return: Network-ready GeneratorDevice RMS template.
+    :raises ValueError: Nonfinite or physically invalid machine parameters.
+    """
+    values: tuple[float, ...] = (sn, vn, ra, x1d, m, d, s_b, v_b, fn)
+    if not all(math.isfinite(value) for value in values):
+        raise ValueError('Order2 parameters must be finite')
+    elif sn <= 0.0 or vn <= 0.0 or x1d <= 0.0 or m <= 0.0 or s_b <= 0.0 or v_b <= 0.0 or fn <= 0.0 or ra < 0.0 or d < 0.0:
+        raise ValueError('Order2 ratings, reactances, inertia and frequency must be positive; ra and d nonnegative')
+    else:
+        pass
+
+    label: str = 'Order2' if name is None else name
+    realization: ControlRealization = ControlRealization(vf, label)
+    block: Block = realization.block
+
+    # Declare machine and base-conversion parameters.
+    sn_p: Var = realization.parameter('Sn', sn)
+    vn_p: Var = realization.parameter('Vn', vn)
+    ra_p: Var = realization.parameter('ra', ra)
+    x1d_p: Var = realization.parameter('x1d', x1d)
+    m_p: Var = realization.parameter('M', m)
+    d_p: Var = realization.parameter('D', d)
+    sb_p: Var = realization.parameter('S_b', s_b)
+    vb_p: Var = realization.parameter('V_b', v_b)
+    fn_p: Var = realization.parameter('fn', fn)
+    block.api_obj_mapping[ParamPowerFlowReferenceType.freq] = fn_p
+
+    # Base conversions between system base (SB) and machine base (MB).
+    s_sb_to_mb: Expr = sb_p / sn_p
+    i_mb_to_sb: Expr = (sn_p * vb_p) / (sb_p * vn_p)
+    v_mb_to_sb: Expr = vn_p / vb_p
+    z_mb_to_sb: Expr = (sb_p * vn_p * vn_p) / (sn_p * vb_p * vb_p)
+    w_b: Expr = Const(2.0 * math.pi) * fn_p
+
+    # Ports: network boundary (Vm, Va, P, Q) and controller inputs (pm, vf).
+    vm: Var = vf.add_var('Vm_' + label, reference=VarPowerFlowReferenceType.Vm)
+    va: Var = vf.add_var('Va_' + label, reference=VarPowerFlowReferenceType.Va)
+    pg: Var = vf.add_var('Pg_' + label, reference=VarPowerFlowReferenceType.P)
+    qg: Var = vf.add_var('Qg_' + label, reference=VarPowerFlowReferenceType.Q)
+    pm_in: Var = vf.add_var('pm_' + label)
+    vf_in: Var = vf.add_var('vf_' + label)
+    block.in_vars = list((vm, va, pm_in, vf_in))
+
+    delta: Var = vf.add_var('delta_' + label)
+    w: Var = vf.add_var('w_' + label)
+
+    # Initialization from terminal power flow (Vm, Va, Pg, Qg).
+    block.init_eqs[vm] = Const(1.0)
+    block.init_eqs[va] = Const(0.0)
+    block.init_eqs[pg] = Const(0.8)
+    block.init_eqs[qg] = Const(0.2)
+
+    voltage_complex: Expr = vm * sym.exp(Const(1j) * va)
+    current_complex: Expr = sym.conj((pg + Const(1j) * qg) / voltage_complex)
+    internal_complex: Expr = voltage_complex + (ra_p + Const(1j) * x1d_p) * z_mb_to_sb * current_complex
+    delta0: Expr = sym.imag(sym.log(internal_complex))
+
+    dq_rot: Expr = sym.exp(Const(1j) * (-delta + Const(math.pi / 2.0)))
+    vd0: Expr = sym.real(voltage_complex * dq_rot / v_mb_to_sb)
+    vq0: Expr = sym.imag(voltage_complex * dq_rot / v_mb_to_sb)
+    id0: Expr = sym.real(current_complex * dq_rot / i_mb_to_sb)
+    iq0: Expr = sym.imag(current_complex * dq_rot / i_mb_to_sb)
+
+    # Stator dq voltages (machine base).
+    vd_expr: Expr = vm * sym.sin(delta - va) / v_mb_to_sb
+    vq_expr: Expr = vm * sym.cos(delta - va) / v_mb_to_sb
+    vd: Var = realization.algebraic('vd', vd_expr, vd0)
+    vq: Var = realization.algebraic('vq', vq_expr, vq0)
+
+    # Order2 stator algebraic equations for id, iq.
+    vf_mb: Expr = vf_in / v_mb_to_sb
+    k_scale: Expr = Const(1.0) / (ra_p * ra_p + x1d_p * x1d_p)
+    c1: Expr = ra_p * k_scale
+    c2: Expr = x1d_p * k_scale
+    c3: Expr = x1d_p * k_scale
+
+    id_var: Var = realization.algebraic('id', -c1 * vd - c3 * vq + vf_mb * c3, id0)
+    iq_var: Var = realization.algebraic('iq', c2 * vd - c1 * vq + vf_mb * c1, iq0)
+
+    # Air-gap electrical power (machine base) and terminal power (system base).
+    pe_expr: Expr = (vq + ra_p * iq_var) * iq_var + (vd + ra_p * id_var) * id_var
+    pe: Var = realization.algebraic('pe', pe_expr, pe_expr)
+    pg_expr: Expr = (vd * id_var + vq * iq_var) / s_sb_to_mb
+    qg_expr: Expr = (vq * id_var - vd * iq_var) / s_sb_to_mb
+    block.algebraic_vars.extend(list((pg, qg)))
+    block.algebraic_eqs.extend(list((pg - pg_expr, qg - qg_expr)))
+
+    vf0_expr: Expr = v_mb_to_sb * (vq0 + ra_p * iq0 + x1d_p * id0)
+    pm0_expr: Expr = ((vq0 + ra_p * iq0) * iq0 + (vd0 + ra_p * id0) * id0) / s_sb_to_mb
+    vf0_var: Var = realization.algebraic('vf0', vf0_expr, vf0_expr)
+    pm0_var: Var = realization.algebraic('pm0', pm0_expr, pm0_expr)
+
+    # Swing equations.
+    realization.differential(delta, w_b * (w - Const(1.0)), delta0)
+    realization.differential(w, (pm_in * s_sb_to_mb - pe - d_p * (w - Const(1.0))) / m_p, Const(1.0))
+
+    block.init_eqs[pm_in] = pm0_expr
+    block.init_eqs[vf_in] = vf0_expr
+
+    block.out_vars = list((pg, qg, delta, w, vm, vf0_var, pm0_var))
+    block.external_mapping = dict((
+        (VarPowerFlowReferenceType.Vm, vm),
+        (VarPowerFlowReferenceType.Va, va),
+        (VarPowerFlowReferenceType.P, pg),
+        (VarPowerFlowReferenceType.Q, qg),
+    ))
+
+    template: RmsModelTemplate = RmsModelTemplate(name=label)
+    template.tpe = DeviceType.GeneratorDevice
+    template.comment = 'OpenIPSL PSAT Order2 second-order synchronous machine'
+    template.block.children = list((block,))
+    template.block.in_vars = list((vm, va))
+    template.block.out_vars = list((pg, qg))
+    template.block.external_mapping = dict(block.external_mapping)
+    return template

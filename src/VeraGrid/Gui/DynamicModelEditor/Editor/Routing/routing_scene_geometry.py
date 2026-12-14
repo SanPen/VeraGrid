@@ -246,6 +246,7 @@ class RoutingConnectionGeometry:
     :param destination_owner: Geometry of the destination port owner when available.
     :param other_blocks: Geometry of every unrelated block obstacle.
     :param other_connection_segments: Segments belonging to other routing graphs.
+    :param grid_spacing: Diagram grid spacing for elbows, or ``None`` without a grid.
     :return: None.
     """
 
@@ -254,6 +255,7 @@ class RoutingConnectionGeometry:
         "_destination_owner",
         "_other_blocks",
         "_other_connection_segments",
+        "_grid_spacing",
     )
 
     def __init__(
@@ -262,6 +264,7 @@ class RoutingConnectionGeometry:
             destination_owner: RoutingBlockGeometry | None,
             other_blocks: tuple[RoutingBlockGeometry, ...],
             other_connection_segments: tuple[RoutingSegmentObstacle, ...] = tuple(),
+            grid_spacing: float | None = None,
     ) -> None:
         """
         Build one point-in-time connection geometry snapshot.
@@ -270,6 +273,7 @@ class RoutingConnectionGeometry:
         :param destination_owner: Geometry of the destination port owner when available.
         :param other_blocks: Geometry of every unrelated block obstacle.
         :param other_connection_segments: Segments belonging to other routing graphs.
+        :param grid_spacing: Diagram grid spacing for elbows, or ``None`` without a grid.
         :return: None.
         """
         self._source_owner: RoutingBlockGeometry | None = source_owner
@@ -278,6 +282,7 @@ class RoutingConnectionGeometry:
         self._other_connection_segments: tuple[RoutingSegmentObstacle, ...] = tuple(
             other_connection_segments,
         )
+        self._grid_spacing: float | None = grid_spacing
 
     def get_source_owner(self) -> RoutingBlockGeometry | None:
         """
@@ -310,3 +315,11 @@ class RoutingConnectionGeometry:
         :return: Immutable sequence of foreign connection segments.
         """
         return self._other_connection_segments
+
+    def get_grid_spacing(self) -> float | None:
+        """
+        Return the grid spacing that router elbows must follow.
+
+        :return: Grid spacing, or ``None`` when the diagram has no grid.
+        """
+        return self._grid_spacing

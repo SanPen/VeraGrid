@@ -25,13 +25,15 @@ from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.slot_geometry import (Schema
                                                                           )
 from VeraGridEngine.Devices.Diagrams.schematic_layout import (build_default_branch_route,
                                                               parse_schematic_route_kind)
-from VeraGridEngine.enumerations import SchematicRouteKind, DynamicSimulationMode
+from VeraGridEngine.enumerations import BusGraphicType, SchematicRouteKind, DynamicSimulationMode
+from VeraGridEngine.Devices.Substation.bus import Bus
 
 
 from VeraGridEngine.Devices.types import INJECTION_DEVICE_TYPES
 
 if TYPE_CHECKING:  # Only imports the below statements during type checking
     from VeraGrid.Gui.Diagrams.SchematicWidget.schematic_widget import SchematicWidget
+    from VeraGrid.Gui.OperatorsView.operator_schematic import OperatorSchematic
     from VeraGrid.Gui.Diagrams.SchematicWidget.Substation.bus_graphics import BusGraphicItem
     from VeraGrid.Gui.Diagrams.SchematicWidget.Fluid.fluid_node_graphics import FluidNodeGraphicItem
 
@@ -251,6 +253,8 @@ class NexusSegmentHandleItem(QGraphicsEllipseItem):
             event.accept()
         else:
             delta = event.scenePos() - self._drag_origin_scene_pos
+            delta = self.parent_item.editor.snap_route_segment_delta(self._drag_origin_route_points,
+                                                                      self.segment_index, delta)
             self.parent_item.move_nexus_segment(segment_index=self.segment_index,
                                                 original_points=self._drag_origin_route_points,
                                                 delta_x=delta.x(),
@@ -322,7 +326,8 @@ class NexusVertexHandleItem(QGraphicsRectItem):
         :param event: Mouse event.
         :return: ``None``.
         """
-        self.parent_item.move_nexus_vertex(vertex_index=self.vertex_index, scene_pos=event.scenePos())
+        self.parent_item.move_nexus_vertex(vertex_index=self.vertex_index,
+                                          scene_pos=self.parent_item.editor.snap_scene_position(event.scenePos()))
         event.accept()
 
     def mouseReleaseEvent(self, event: QGraphicsSceneMouseEvent) -> None:
@@ -379,7 +384,8 @@ class NexusEndpointHandleItem(QGraphicsEllipseItem):
         :param event: Mouse event.
         :return: ``None``.
         """
-        self.parent_item.move_nexus_endpoint_alignment(endpoint=self.endpoint, scene_pos=event.scenePos())
+        self.parent_item.move_nexus_endpoint_alignment(endpoint=self.endpoint,
+                                                       scene_pos=self.parent_item.editor.snap_scene_position(event.scenePos()))
         event.accept()
 
     def mouseReleaseEvent(self, event: QGraphicsSceneMouseEvent) -> None:
@@ -403,7 +409,7 @@ class InjectionTemplateGraphicItem(GenericDiagramWidget, QGraphicsItemGroup):
                  device_type_name: str,
                  w: int,
                  h: int,
-                 editor: SchematicWidget,
+                 editor: SchematicWidget | OperatorSchematic,
                  draw_labels: bool = True):
         """
 
@@ -434,6 +440,7 @@ class InjectionTemplateGraphicItem(GenericDiagramWidget, QGraphicsItemGroup):
 
         self.width = 4
         self._is_hovered: bool = False
+        self._suppress_dock_sync: bool = False
         self._result_color: QColor | None = None
         self._result_lines: list[str] = list()
         self._default_tooltip: str = self.api_object.name if self.api_object is not None else ""
@@ -492,13 +499,17 @@ class InjectionTemplateGraphicItem(GenericDiagramWidget, QGraphicsItemGroup):
         self.glyph = glyph
         self.addToGroup(self.glyph)
 
+        self._suppress_dock_sync = True
         self.setPos(0.0, 100.0)
+        self._suppress_dock_sync = False
         self.clear_result_visuals()
         self.refresh_visual_style()
         self.refresh_result_label_layout()
         self.update_nexus(self.scenePos())
 
         self._editor.add_to_scene(self.nexus)
+        # The nexus is a separate scene item, so it must follow a hidden owner.
+        self.nexus.setVisible(self.isVisible())
 
     def get_rotation_origin_local_point(self) -> QPointF:
         """
@@ -818,7 +829,7 @@ class InjectionTemplateGraphicItem(GenericDiagramWidget, QGraphicsItemGroup):
         Keep the nexus line synchronized with scene-position changes.
         """
         if change == QGraphicsItem.GraphicsItemChange.ItemScenePositionHasChanged:
-            if self.editor.is_loading_diagram():
+            if self.editor.is_loading_diagram() or self._suppress_dock_sync:
                 pass
             elif self.nexus.isSelected():
                 pass
@@ -978,8 +989,12 @@ class InjectionTemplateGraphicItem(GenericDiagramWidget, QGraphicsItemGroup):
         else:
             child_side = SchematicAttachmentSlot.TOP
 
-        if child_side == SchematicAttachmentSlot.TOP or child_side == SchematicAttachmentSlot.BOTTOM:
-            alignment: float = clamp_alignment(float(local_reference_point.x()) / max(float(self.w), 1e-9))
+        if isinstance(self.parent.api_object, Bus) and self.parent.api_object.graphic_type == BusGraphicType.Connectivity:
+            # Connectivity buses connect all children to a single central terminal,
+            # so keep each child's nexus anchor centered on its facing edge.
+            alignment: float = 0.5
+        elif child_side == SchematicAttachmentSlot.TOP or child_side == SchematicAttachmentSlot.BOTTOM:
+            alignment = clamp_alignment(float(local_reference_point.x()) / max(float(self.w), 1e-9))
         else:
             alignment = clamp_alignment(float(local_reference_point.y()) / max(float(self.h), 1e-9))
 
@@ -1574,6 +1589,7 @@ class InjectionTemplateGraphicItem(GenericDiagramWidget, QGraphicsItemGroup):
 
         add_menu_entry(menu=menu,
                        text=translate_context_menu_text("Active"),
+                       icon_path=":/Icons/icons/schematic_active.png",
                        function_ptr=self.enable_disable_toggle,
                        checkeable=True,
                        checked_value=self.api_object.active)
@@ -1585,6 +1601,7 @@ class InjectionTemplateGraphicItem(GenericDiagramWidget, QGraphicsItemGroup):
 
         add_menu_entry(menu=menu,
                        text=translate_context_menu_text("Draw labels"),
+                       icon_path=":/Icons/icons/schematic_labels.png",
                        function_ptr=self.enable_disable_label_drawing,
                        checkeable=True,
                        checked_value=self.draw_labels)
@@ -1619,7 +1636,7 @@ class InjectionTemplateGraphicItem(GenericDiagramWidget, QGraphicsItemGroup):
         add_menu_entry(menu=menu,
                        text=translate_context_menu_text("Rotate 90"),
                        function_ptr=self.rotate_90,
-                       icon_path=":/Icons/icons/rotate.svg")
+                       icon_path=":/Icons/icons/rotate.png")
 
         menu.addSeparator()
 

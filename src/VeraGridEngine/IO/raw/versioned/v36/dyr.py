@@ -26,7 +26,7 @@ class RawDyrV36(RawDyrV35):
         """Leave unverified ST6B, WESGOV, ST9C and UEL2C 36 layouts unavailable.
 
         :param model: Source model identifier, case insensitive.
-        :return: Inherited schema except records lacking a release-specific sheet.
+        :return: Inherited schema except records lacking a release-specific layout.
         """
         if model.upper() in (
                 'AC3C', 'AC11C', 'BBGOV1', 'BEPSST', 'CGEN1', 'MAXEX1', 'MAXEX2', 'PSS4B',
@@ -41,7 +41,7 @@ class RawDyrV36(RawDyrV35):
             return super().get_model_schema(model)
 
     def get_auxiliary_signal_schema(self, model: str) -> DynamicModelSchema | None:
-        """Keep the inherited CPAAUT layout gated without a 36.1 source sheet.
+        """Keep the inherited CPAAUT layout gated without a 36.1 source layout.
 
         :param model: Source model identifier, case-insensitive.
         :return: None for unreviewed CPAAUT, otherwise an inherited layout.

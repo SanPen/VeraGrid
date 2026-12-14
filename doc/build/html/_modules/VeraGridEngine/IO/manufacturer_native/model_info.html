@@ -1,0 +1,644 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.manufacturer_native.model_info &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.manufacturer_native.model_info</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.manufacturer_native.model_info</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tuple</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">IeeeCigreDllDataType</span><span class="p">,</span>
+    <span class="n">IeeeCigreDllModelMode</span><span class="p">,</span>
+    <span class="n">NativeModelInterface</span><span class="p">,</span>
+    <span class="n">NativeSampleTimeSource</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.procedural_logic</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">IeeeCigreDllParameterOverride</span><span class="p">,</span>
+    <span class="n">IeeeCigreDllSignalBinding</span><span class="p">,</span>
+    <span class="n">ManufacturerNativeControllerLogic</span><span class="p">,</span>
+    <span class="n">ManufacturerNativeRebindPlan</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Var</span>
+
+
+<div class="viewcode-block" id="ManufacturerNativeSignalInfo">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.model_info.ManufacturerNativeSignalInfo">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeSignalInfo</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Platform-neutral description of one manufacturer signal port.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="s2">&quot;description&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">,</span> <span class="s2">&quot;data_type&quot;</span><span class="p">,</span> <span class="s2">&quot;width&quot;</span><span class="p">,</span> <span class="s2">&quot;source_path&quot;</span><span class="p">,</span> <span class="s2">&quot;semantic_type&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">description</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">data_type</span><span class="p">:</span> <span class="n">IeeeCigreDllDataType</span><span class="p">,</span>
+                 <span class="n">width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">source_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                 <span class="n">semantic_type</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create one signal description.</span>
+
+<span class="sd">        :param name: Stable signal name supplied by the manufacturer.</span>
+<span class="sd">        :param description: Human-readable signal description.</span>
+<span class="sd">        :param unit: Engineering unit text.</span>
+<span class="sd">        :param data_type: Primitive canonical data type.</span>
+<span class="sd">        :param width: Number of scalar elements in the signal.</span>
+<span class="sd">        :param source_path: Optional source-model block path.</span>
+<span class="sd">        :param semantic_type: Optional legacy signal semantic identifier.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">description</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">description</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">unit</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data_type</span><span class="p">:</span> <span class="n">IeeeCigreDllDataType</span> <span class="o">=</span> <span class="n">data_type</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">width</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">source_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">source_path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">semantic_type</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">semantic_type</span></div>
+
+
+
+<div class="viewcode-block" id="ManufacturerNativeParameterInfo">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.model_info.ManufacturerNativeParameterInfo">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeParameterInfo</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Platform-neutral description of one manufacturer parameter.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="s2">&quot;group_name&quot;</span><span class="p">,</span> <span class="s2">&quot;description&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">,</span> <span class="s2">&quot;data_type&quot;</span><span class="p">,</span> <span class="s2">&quot;fixed_value&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;default_value&quot;</span><span class="p">,</span> <span class="s2">&quot;minimum_value&quot;</span><span class="p">,</span> <span class="s2">&quot;maximum_value&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">group_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">description</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">data_type</span><span class="p">:</span> <span class="n">IeeeCigreDllDataType</span><span class="p">,</span>
+                 <span class="n">fixed_value</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+                 <span class="n">default_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">minimum_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">maximum_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create one scalar parameter description.</span>
+
+<span class="sd">        :param name: Stable parameter name supplied by the manufacturer.</span>
+<span class="sd">        :param group_name: Manufacturer parameter group.</span>
+<span class="sd">        :param description: Human-readable parameter description.</span>
+<span class="sd">        :param unit: Engineering unit text.</span>
+<span class="sd">        :param data_type: Primitive canonical data type.</span>
+<span class="sd">        :param fixed_value: Whether initialization fixes the value.</span>
+<span class="sd">        :param default_value: Declared default value.</span>
+<span class="sd">        :param minimum_value: Declared numeric minimum, or ``None`` for text.</span>
+<span class="sd">        :param maximum_value: Declared numeric maximum, or ``None`` for text.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">group_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">group_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">description</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">description</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">unit</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data_type</span><span class="p">:</span> <span class="n">IeeeCigreDllDataType</span> <span class="o">=</span> <span class="n">data_type</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fixed_value</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">fixed_value</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">default_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">default_value</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">minimum_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">minimum_value</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">maximum_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">maximum_value</span></div>
+
+
+
+<div class="viewcode-block" id="ManufacturerNativeModelInfo">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.model_info.ManufacturerNativeModelInfo">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeModelInfo</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Canonical metadata shared by all supported manufacturer ABIs.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;native_interface&quot;</span><span class="p">,</span> <span class="s2">&quot;interface_version&quot;</span><span class="p">,</span> <span class="s2">&quot;model_name&quot;</span><span class="p">,</span> <span class="s2">&quot;model_version&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;model_description&quot;</span><span class="p">,</span> <span class="s2">&quot;version_control_info&quot;</span><span class="p">,</span> <span class="s2">&quot;general_information&quot;</span><span class="p">,</span> <span class="s2">&quot;model_created&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;model_creator&quot;</span><span class="p">,</span> <span class="s2">&quot;model_last_modified_date&quot;</span><span class="p">,</span> <span class="s2">&quot;model_last_modified_by&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;model_modified_comment&quot;</span><span class="p">,</span> <span class="s2">&quot;model_modified_history&quot;</span><span class="p">,</span> <span class="s2">&quot;code_generated_on&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;included_solver&quot;</span><span class="p">,</span> <span class="s2">&quot;fixed_step_base_sample_time&quot;</span><span class="p">,</span> <span class="s2">&quot;effective_sample_time&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;sample_time_source&quot;</span><span class="p">,</span> <span class="s2">&quot;model_mode&quot;</span><span class="p">,</span> <span class="s2">&quot;input_ports&quot;</span><span class="p">,</span> <span class="s2">&quot;output_ports&quot;</span><span class="p">,</span> <span class="s2">&quot;parameters&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;num_cont_states&quot;</span><span class="p">,</span> <span class="s2">&quot;sizeof_misc_states&quot;</span><span class="p">,</span> <span class="s2">&quot;loadflow_flag&quot;</span><span class="p">,</span> <span class="s2">&quot;num_int_states&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;num_float_states&quot;</span><span class="p">,</span> <span class="s2">&quot;num_double_states&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">interface_version</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span>
+                 <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">model_version</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">model_description</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">general_information</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">model_created</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">model_creator</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">model_last_modified_date</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">model_last_modified_by</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">model_modified_comment</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">model_modified_history</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">fixed_step_base_sample_time</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                 <span class="n">model_mode</span><span class="p">:</span> <span class="n">IeeeCigreDllModelMode</span><span class="p">,</span>
+                 <span class="n">input_ports</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ManufacturerNativeSignalInfo</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+                 <span class="n">output_ports</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ManufacturerNativeSignalInfo</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+                 <span class="n">parameters</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ManufacturerNativeParameterInfo</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+                 <span class="n">num_int_states</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">num_float_states</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">num_double_states</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">native_interface</span><span class="p">:</span> <span class="n">NativeModelInterface</span> <span class="o">=</span> <span class="n">NativeModelInterface</span><span class="o">.</span><span class="n">IEEE_CIGRE_V1_1</span><span class="p">,</span>
+                 <span class="n">version_control_info</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                 <span class="n">code_generated_on</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                 <span class="n">included_solver</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                 <span class="n">effective_sample_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">sample_time_source</span><span class="p">:</span> <span class="n">NativeSampleTimeSource</span> <span class="o">=</span> <span class="n">NativeSampleTimeSource</span><span class="o">.</span><span class="n">MANUFACTURER_DECLARED</span><span class="p">,</span>
+                 <span class="n">num_cont_states</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+                 <span class="n">sizeof_misc_states</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+                 <span class="n">loadflow_flag</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create one immutable-shape canonical metadata snapshot.</span>
+
+<span class="sd">        :param interface_version: Four-byte manufacturer ABI version.</span>
+<span class="sd">        :param model_name: Manufacturer model name.</span>
+<span class="sd">        :param model_version: Manufacturer model version.</span>
+<span class="sd">        :param model_description: Model description.</span>
+<span class="sd">        :param general_information: General model information.</span>
+<span class="sd">        :param model_created: Creation date text.</span>
+<span class="sd">        :param model_creator: Model creator text.</span>
+<span class="sd">        :param model_last_modified_date: Last modification date text.</span>
+<span class="sd">        :param model_last_modified_by: Last modifier text.</span>
+<span class="sd">        :param model_modified_comment: Last modification comment.</span>
+<span class="sd">        :param model_modified_history: Modification history.</span>
+<span class="sd">        :param fixed_step_base_sample_time: Sample time declared by ModelInfo.</span>
+<span class="sd">        :param model_mode: Supported RMS/EMT domain.</span>
+<span class="sd">        :param input_ports: Ordered input port descriptions.</span>
+<span class="sd">        :param output_ports: Ordered output port descriptions.</span>
+<span class="sd">        :param parameters: Ordered scalar parameter descriptions.</span>
+<span class="sd">        :param num_int_states: Host-visible signed 32-bit state count.</span>
+<span class="sd">        :param num_float_states: Host-visible float32 state count.</span>
+<span class="sd">        :param num_double_states: Host-visible float64 state count.</span>
+<span class="sd">        :param native_interface: Exact persisted ABI family.</span>
+<span class="sd">        :param version_control_info: Optional source version-control description.</span>
+<span class="sd">        :param code_generated_on: Optional code-generation date.</span>
+<span class="sd">        :param included_solver: Optional solver declaration.</span>
+<span class="sd">        :param effective_sample_time: Runtime sample time, or the declared value when omitted.</span>
+<span class="sd">        :param sample_time_source: Origin of the effective sample time.</span>
+<span class="sd">        :param num_cont_states: Continuous-state count.</span>
+<span class="sd">        :param sizeof_misc_states: Opaque miscellaneous-state byte count.</span>
+<span class="sd">        :param loadflow_flag: Whether the ABI advertises a load-flow function.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">resolved_sample_time</span><span class="p">:</span> <span class="nb">float</span>
+        <span class="k">if</span> <span class="n">effective_sample_time</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">resolved_sample_time</span> <span class="o">=</span> <span class="n">fixed_step_base_sample_time</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">resolved_sample_time</span> <span class="o">=</span> <span class="n">effective_sample_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">native_interface</span><span class="p">:</span> <span class="n">NativeModelInterface</span> <span class="o">=</span> <span class="n">native_interface</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">interface_version</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">interface_version</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">model_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">model_version</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_description</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">model_description</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">version_control_info</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">version_control_info</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">general_information</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">general_information</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_created</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">model_created</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_creator</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">model_creator</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_last_modified_date</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">model_last_modified_date</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_last_modified_by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">model_last_modified_by</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_modified_comment</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">model_modified_comment</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_modified_history</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">model_modified_history</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">code_generated_on</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">code_generated_on</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">included_solver</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">included_solver</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fixed_step_base_sample_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">fixed_step_base_sample_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">effective_sample_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">resolved_sample_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sample_time_source</span><span class="p">:</span> <span class="n">NativeSampleTimeSource</span> <span class="o">=</span> <span class="n">sample_time_source</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_mode</span><span class="p">:</span> <span class="n">IeeeCigreDllModelMode</span> <span class="o">=</span> <span class="n">model_mode</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">input_ports</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ManufacturerNativeSignalInfo</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">input_ports</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output_ports</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ManufacturerNativeSignalInfo</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">output_ports</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ManufacturerNativeParameterInfo</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">parameters</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">num_cont_states</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">num_cont_states</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sizeof_misc_states</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">sizeof_misc_states</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">loadflow_flag</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">loadflow_flag</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">num_int_states</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">num_int_states</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">num_float_states</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">num_float_states</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">num_double_states</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">num_double_states</span></div>
+
+
+<div class="viewcode-block" id="build_manufacturer_native_rebind_plan">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.model_info.build_manufacturer_native_rebind_plan">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_manufacturer_native_rebind_plan</span><span class="p">(</span>
+        <span class="n">consumer_idtag</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">source_provider_idtag</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">destination_provider_idtag</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">source_model_info_sha256</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">destination_model_info_sha256</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">source_model_info</span><span class="p">:</span> <span class="n">ManufacturerNativeModelInfo</span><span class="p">,</span>
+        <span class="n">destination_model_info</span><span class="p">:</span> <span class="n">ManufacturerNativeModelInfo</span><span class="p">,</span>
+        <span class="n">occurrences</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span>
+            <span class="n">Tuple</span><span class="p">[</span><span class="n">IeeeCigreDllModelMode</span><span class="p">,</span> <span class="n">ManufacturerNativeControllerLogic</span><span class="p">],</span> <span class="o">...</span>
+        <span class="p">],</span>
+        <span class="n">input_port_mapping</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">output_port_mapping</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">parameter_mapping</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ManufacturerNativeRebindPlan</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate and build one complete different-digest consumer rebind.</span>
+
+<span class="sd">    Mappings are explicit permutations from each source ordinal to one</span>
+<span class="sd">    destination ordinal. Signal names are deliberately irrelevant.</span>
+
+<span class="sd">    :param consumer_idtag: Stable identity of the affected template.</span>
+<span class="sd">    :param source_provider_idtag: Current provider identity.</span>
+<span class="sd">    :param destination_provider_idtag: Replacement provider identity.</span>
+<span class="sd">    :param source_model_info_sha256: Current canonical metadata digest.</span>
+<span class="sd">    :param destination_model_info_sha256: Replacement metadata digest.</span>
+<span class="sd">    :param source_model_info: Decoded current metadata.</span>
+<span class="sd">    :param destination_model_info: Decoded replacement metadata.</span>
+<span class="sd">    :param occurrences: Every affected logic occurrence and its template domain.</span>
+<span class="sd">    :param input_port_mapping: Complete source-to-destination input permutation.</span>
+<span class="sd">    :param output_port_mapping: Complete source-to-destination output permutation.</span>
+<span class="sd">    :param parameter_mapping: Complete source-to-destination parameter permutation.</span>
+<span class="sd">    :return: Transient plan containing only primitive preconditions and replacements.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">occurrences</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Different-digest rebind requires at least one occurrence&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="p">(</span>
+            <span class="nb">len</span><span class="p">(</span><span class="n">source_model_info</span><span class="o">.</span><span class="n">input_ports</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">destination_model_info</span><span class="o">.</span><span class="n">input_ports</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">source_model_info</span><span class="o">.</span><span class="n">output_ports</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">destination_model_info</span><span class="o">.</span><span class="n">output_ports</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">source_model_info</span><span class="o">.</span><span class="n">parameters</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">destination_model_info</span><span class="o">.</span><span class="n">parameters</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Different-digest rebind requires equal metadata cardinality&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="p">(</span>
+            <span class="nb">len</span><span class="p">(</span><span class="n">input_port_mapping</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">source_model_info</span><span class="o">.</span><span class="n">input_ports</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="nb">set</span><span class="p">(</span><span class="n">input_port_mapping</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">destination_model_info</span><span class="o">.</span><span class="n">input_ports</span><span class="p">)))</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Input mapping must be a complete collision-free permutation&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="p">(</span>
+            <span class="nb">len</span><span class="p">(</span><span class="n">output_port_mapping</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">source_model_info</span><span class="o">.</span><span class="n">output_ports</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="nb">set</span><span class="p">(</span><span class="n">output_port_mapping</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">destination_model_info</span><span class="o">.</span><span class="n">output_ports</span><span class="p">)))</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Output mapping must be a complete collision-free permutation&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="p">(</span>
+            <span class="nb">len</span><span class="p">(</span><span class="n">parameter_mapping</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">source_model_info</span><span class="o">.</span><span class="n">parameters</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="nb">set</span><span class="p">(</span><span class="n">parameter_mapping</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">destination_model_info</span><span class="o">.</span><span class="n">parameters</span><span class="p">)))</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Parameter mapping must be a complete collision-free permutation&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">source_ordinal</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">destination_ordinal</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">source_ordinal</span><span class="p">,</span> <span class="n">destination_ordinal</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">input_port_mapping</span><span class="p">):</span>
+        <span class="n">source_signal</span><span class="p">:</span> <span class="n">ManufacturerNativeSignalInfo</span> <span class="o">=</span> <span class="n">source_model_info</span><span class="o">.</span><span class="n">input_ports</span><span class="p">[</span><span class="n">source_ordinal</span><span class="p">]</span>
+        <span class="n">destination_signal</span><span class="p">:</span> <span class="n">ManufacturerNativeSignalInfo</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">destination_model_info</span><span class="o">.</span><span class="n">input_ports</span><span class="p">[</span><span class="n">destination_ordinal</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+                <span class="n">source_signal</span><span class="o">.</span><span class="n">data_type</span> <span class="o">!=</span> <span class="n">destination_signal</span><span class="o">.</span><span class="n">data_type</span>
+                <span class="ow">or</span> <span class="n">source_signal</span><span class="o">.</span><span class="n">width</span> <span class="o">!=</span> <span class="n">destination_signal</span><span class="o">.</span><span class="n">width</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Mapped input DataType or Width is incompatible&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">for</span> <span class="n">source_ordinal</span><span class="p">,</span> <span class="n">destination_ordinal</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">output_port_mapping</span><span class="p">):</span>
+        <span class="n">source_signal</span> <span class="o">=</span> <span class="n">source_model_info</span><span class="o">.</span><span class="n">output_ports</span><span class="p">[</span><span class="n">source_ordinal</span><span class="p">]</span>
+        <span class="n">destination_signal</span> <span class="o">=</span> <span class="n">destination_model_info</span><span class="o">.</span><span class="n">output_ports</span><span class="p">[</span><span class="n">destination_ordinal</span><span class="p">]</span>
+        <span class="k">if</span> <span class="p">(</span>
+                <span class="n">source_signal</span><span class="o">.</span><span class="n">data_type</span> <span class="o">!=</span> <span class="n">destination_signal</span><span class="o">.</span><span class="n">data_type</span>
+                <span class="ow">or</span> <span class="n">source_signal</span><span class="o">.</span><span class="n">width</span> <span class="o">!=</span> <span class="n">destination_signal</span><span class="o">.</span><span class="n">width</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Mapped output DataType or Width is incompatible&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">for</span> <span class="n">source_ordinal</span><span class="p">,</span> <span class="n">destination_ordinal</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">parameter_mapping</span><span class="p">):</span>
+        <span class="n">source_parameter</span><span class="p">:</span> <span class="n">ManufacturerNativeParameterInfo</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">source_model_info</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="n">source_ordinal</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="n">destination_parameter</span><span class="p">:</span> <span class="n">ManufacturerNativeParameterInfo</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">destination_model_info</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="n">destination_ordinal</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+                <span class="n">source_parameter</span><span class="o">.</span><span class="n">data_type</span> <span class="o">!=</span> <span class="n">destination_parameter</span><span class="o">.</span><span class="n">data_type</span>
+                <span class="ow">or</span> <span class="n">source_parameter</span><span class="o">.</span><span class="n">fixed_value</span> <span class="o">!=</span> <span class="n">destination_parameter</span><span class="o">.</span><span class="n">fixed_value</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Mapped parameter DataType or FixedValue is incompatible&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="n">fingerprints</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">signal_record_groups</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">override_record_groups</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span>
+        <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span>
+    <span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">occurrence_mode</span><span class="p">:</span> <span class="n">IeeeCigreDllModelMode</span>
+    <span class="n">logic</span><span class="p">:</span> <span class="n">ManufacturerNativeControllerLogic</span>
+    <span class="k">for</span> <span class="n">occurrence_mode</span><span class="p">,</span> <span class="n">logic</span> <span class="ow">in</span> <span class="n">occurrences</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">occurrence_mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">IeeeCigreDllModelMode</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">IeeeCigreDllModelMode</span><span class="o">.</span><span class="n">EMT</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Rebind occurrence domain must be RMS or EMT&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="p">(</span>
+                <span class="n">source_model_info</span><span class="o">.</span><span class="n">model_mode</span>
+                <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">occurrence_mode</span><span class="p">,</span> <span class="n">IeeeCigreDllModelMode</span><span class="o">.</span><span class="n">EMT_AND_RMS</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="n">destination_model_info</span><span class="o">.</span><span class="n">model_mode</span>
+                <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">occurrence_mode</span><span class="p">,</span> <span class="n">IeeeCigreDllModelMode</span><span class="o">.</span><span class="n">EMT_AND_RMS</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Source or destination model mode does not support the consumer&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="p">(</span>
+                <span class="n">logic</span><span class="o">.</span><span class="n">provider_idtag</span> <span class="o">!=</span> <span class="n">source_provider_idtag</span>
+                <span class="ow">or</span> <span class="n">logic</span><span class="o">.</span><span class="n">model_info_sha256</span> <span class="o">!=</span> <span class="n">source_model_info_sha256</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Rebind occurrence does not match the source provider&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="n">expected_bindings</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">source_ordinal</span><span class="p">,</span> <span class="n">source_signal</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">source_model_info</span><span class="o">.</span><span class="n">input_ports</span><span class="p">):</span>
+            <span class="n">element_ordinal</span><span class="p">:</span> <span class="nb">int</span>
+            <span class="k">for</span> <span class="n">element_ordinal</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">source_signal</span><span class="o">.</span><span class="n">width</span><span class="p">):</span>
+                <span class="n">expected_bindings</span><span class="o">.</span><span class="n">add</span><span class="p">((</span><span class="kc">True</span><span class="p">,</span> <span class="n">source_ordinal</span><span class="p">,</span> <span class="n">element_ordinal</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">source_ordinal</span><span class="p">,</span> <span class="n">source_signal</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">source_model_info</span><span class="o">.</span><span class="n">output_ports</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">element_ordinal</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">source_signal</span><span class="o">.</span><span class="n">width</span><span class="p">):</span>
+                <span class="n">expected_bindings</span><span class="o">.</span><span class="n">add</span><span class="p">((</span><span class="kc">False</span><span class="p">,</span> <span class="n">source_ordinal</span><span class="p">,</span> <span class="n">element_ordinal</span><span class="p">))</span>
+        <span class="n">actual_bindings</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">signal_records</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">binding</span><span class="p">:</span> <span class="n">IeeeCigreDllSignalBinding</span>
+        <span class="k">for</span> <span class="n">binding</span> <span class="ow">in</span> <span class="n">logic</span><span class="o">.</span><span class="n">signal_bindings</span><span class="p">:</span>
+            <span class="n">binding_variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">binding</span><span class="o">.</span><span class="n">get_variable</span><span class="p">()</span>
+            <span class="n">binding_key</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">binding</span><span class="o">.</span><span class="n">is_input</span><span class="p">,</span>
+                <span class="n">binding</span><span class="o">.</span><span class="n">port_ordinal</span><span class="p">,</span>
+                <span class="n">binding</span><span class="o">.</span><span class="n">element_ordinal</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">binding_key</span> <span class="ow">in</span> <span class="n">actual_bindings</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Rebind occurrence contains a duplicate signal binding&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">actual_bindings</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">binding_key</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">binding</span><span class="o">.</span><span class="n">is_input</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">binding</span><span class="o">.</span><span class="n">port_ordinal</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">binding</span><span class="o">.</span><span class="n">port_ordinal</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">input_port_mapping</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Input binding ordinal is outside source ModelInfo&quot;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">mapped_port</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">input_port_mapping</span><span class="p">[</span><span class="n">binding</span><span class="o">.</span><span class="n">port_ordinal</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">binding</span><span class="o">.</span><span class="n">port_ordinal</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">binding</span><span class="o">.</span><span class="n">port_ordinal</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">output_port_mapping</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Output binding ordinal is outside source ModelInfo&quot;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">mapped_port</span> <span class="o">=</span> <span class="n">output_port_mapping</span><span class="p">[</span><span class="n">binding</span><span class="o">.</span><span class="n">port_ordinal</span><span class="p">]</span>
+            <span class="n">signal_records</span><span class="o">.</span><span class="n">append</span><span class="p">((</span>
+                <span class="n">binding</span><span class="o">.</span><span class="n">is_input</span><span class="p">,</span>
+                <span class="n">mapped_port</span><span class="p">,</span>
+                <span class="n">binding</span><span class="o">.</span><span class="n">element_ordinal</span><span class="p">,</span>
+                <span class="n">binding_variable</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                <span class="n">binding_variable</span><span class="o">.</span><span class="n">non_mutable_uid</span><span class="p">,</span>
+            <span class="p">))</span>
+        <span class="k">if</span> <span class="n">actual_bindings</span> <span class="o">!=</span> <span class="n">expected_bindings</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Rebind occurrence does not bind every signal element exactly once&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="n">override_records</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">override</span><span class="p">:</span> <span class="n">IeeeCigreDllParameterOverride</span>
+        <span class="n">seen_parameters</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">override</span> <span class="ow">in</span> <span class="n">logic</span><span class="o">.</span><span class="n">parameter_overrides</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span>
+                    <span class="n">override</span><span class="o">.</span><span class="n">parameter_ordinal</span> <span class="o">&lt;</span> <span class="mi">0</span>
+                    <span class="ow">or</span> <span class="n">override</span><span class="o">.</span><span class="n">parameter_ordinal</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">parameter_mapping</span><span class="p">)</span>
+                    <span class="ow">or</span> <span class="n">override</span><span class="o">.</span><span class="n">parameter_ordinal</span> <span class="ow">in</span> <span class="n">seen_parameters</span>
+            <span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Rebind occurrence has an invalid parameter override ordinal&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">seen_parameters</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">override</span><span class="o">.</span><span class="n">parameter_ordinal</span><span class="p">)</span>
+                <span class="n">mapped_parameter_ordinal</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">parameter_mapping</span><span class="p">[</span>
+                    <span class="n">override</span><span class="o">.</span><span class="n">parameter_ordinal</span>
+                <span class="p">]</span>
+                <span class="n">destination_parameter</span> <span class="o">=</span> <span class="n">destination_model_info</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span>
+                    <span class="n">mapped_parameter_ordinal</span>
+                <span class="p">]</span>
+            <span class="k">if</span> <span class="p">(</span>
+                    <span class="n">override</span><span class="o">.</span><span class="n">data_type</span> <span class="o">!=</span> <span class="nb">int</span><span class="p">(</span><span class="n">destination_parameter</span><span class="o">.</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+                    <span class="ow">or</span> <span class="n">override</span><span class="o">.</span><span class="n">fixed_value</span> <span class="o">!=</span> <span class="n">destination_parameter</span><span class="o">.</span><span class="n">fixed_value</span>
+            <span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Rebind override type or FixedValue is incompatible&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">override_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">override</span><span class="o">.</span><span class="n">value</span>
+            <span class="k">if</span> <span class="n">destination_parameter</span><span class="o">.</span><span class="n">data_type</span> <span class="o">==</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">C_STRING</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">override_value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Rebind string override must remain text&quot;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">override_value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Rebind numeric override cannot become text&quot;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">numeric_value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">override_value</span><span class="p">)</span>
+                <span class="n">minimum_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">destination_parameter</span><span class="o">.</span><span class="n">minimum_value</span>
+                <span class="n">maximum_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">destination_parameter</span><span class="o">.</span><span class="n">maximum_value</span>
+                <span class="k">if</span> <span class="p">(</span>
+                        <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">minimum_value</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>
+                        <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">maximum_value</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>
+                        <span class="ow">or</span> <span class="n">numeric_value</span> <span class="o">&lt;</span> <span class="nb">float</span><span class="p">(</span><span class="n">minimum_value</span><span class="p">)</span>
+                        <span class="ow">or</span> <span class="n">numeric_value</span> <span class="o">&gt;</span> <span class="nb">float</span><span class="p">(</span><span class="n">maximum_value</span><span class="p">)</span>
+                <span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Rebind override is outside destination minimum or maximum&quot;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="n">override_records</span><span class="o">.</span><span class="n">append</span><span class="p">((</span>
+                <span class="n">mapped_parameter_ordinal</span><span class="p">,</span>
+                <span class="n">override</span><span class="o">.</span><span class="n">data_type</span><span class="p">,</span>
+                <span class="n">override</span><span class="o">.</span><span class="n">fixed_value</span><span class="p">,</span>
+                <span class="n">override_value</span><span class="p">,</span>
+            <span class="p">))</span>
+
+        <span class="n">fingerprint_payload</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="nb">int</span><span class="p">(</span><span class="n">occurrence_mode</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+            <span class="n">logic</span><span class="o">.</span><span class="n">provider_idtag</span><span class="p">,</span>
+            <span class="n">logic</span><span class="o">.</span><span class="n">model_info_sha256</span><span class="p">,</span>
+            <span class="nb">tuple</span><span class="p">(</span>
+                <span class="p">(</span>
+                    <span class="n">binding</span><span class="o">.</span><span class="n">is_input</span><span class="p">,</span>
+                    <span class="n">binding</span><span class="o">.</span><span class="n">port_ordinal</span><span class="p">,</span>
+                    <span class="n">binding</span><span class="o">.</span><span class="n">element_ordinal</span><span class="p">,</span>
+                    <span class="n">binding</span><span class="o">.</span><span class="n">get_variable</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="n">binding</span><span class="o">.</span><span class="n">get_variable</span><span class="p">()</span><span class="o">.</span><span class="n">non_mutable_uid</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="k">for</span> <span class="n">binding</span> <span class="ow">in</span> <span class="n">logic</span><span class="o">.</span><span class="n">signal_bindings</span>
+            <span class="p">),</span>
+            <span class="nb">tuple</span><span class="p">(</span>
+                <span class="p">(</span>
+                    <span class="n">override</span><span class="o">.</span><span class="n">parameter_ordinal</span><span class="p">,</span>
+                    <span class="n">override</span><span class="o">.</span><span class="n">data_type</span><span class="p">,</span>
+                    <span class="n">override</span><span class="o">.</span><span class="n">fixed_value</span><span class="p">,</span>
+                    <span class="n">override</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="k">for</span> <span class="n">override</span> <span class="ow">in</span> <span class="n">logic</span><span class="o">.</span><span class="n">parameter_overrides</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">fingerprint_bytes</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span>
+            <span class="n">fingerprint_payload</span><span class="p">,</span>
+            <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">allow_nan</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">,</span> <span class="s2">&quot;:&quot;</span><span class="p">),</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
+        <span class="n">fingerprints</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">fingerprint_bytes</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">())</span>
+        <span class="n">signal_record_groups</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">signal_records</span><span class="p">))</span>
+        <span class="n">override_record_groups</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">override_records</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">ManufacturerNativeRebindPlan</span><span class="p">(</span>
+        <span class="n">consumer_idtag</span><span class="o">=</span><span class="n">consumer_idtag</span><span class="p">,</span>
+        <span class="n">source_provider_idtag</span><span class="o">=</span><span class="n">source_provider_idtag</span><span class="p">,</span>
+        <span class="n">destination_provider_idtag</span><span class="o">=</span><span class="n">destination_provider_idtag</span><span class="p">,</span>
+        <span class="n">source_model_info_sha256</span><span class="o">=</span><span class="n">source_model_info_sha256</span><span class="p">,</span>
+        <span class="n">destination_model_info_sha256</span><span class="o">=</span><span class="n">destination_model_info_sha256</span><span class="p">,</span>
+        <span class="n">source_occurrence_fingerprints</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">fingerprints</span><span class="p">),</span>
+        <span class="n">replacement_signal_records</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">signal_record_groups</span><span class="p">),</span>
+        <span class="n">replacement_override_records</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">override_record_groups</span><span class="p">),</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

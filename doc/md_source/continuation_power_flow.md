@@ -24,6 +24,124 @@ Use departure and target points from time series
     This allows that the base and the final situations to have non even relationships while evolving
     from the base situation to the target situation.
 
+---
+
+## 0. Zero-to-Hero Guide: Continuation Power Flow (CPF)
+
+This section takes you from the saddle-node bifurcation physics of voltage collapse to tracing complete P-V curves with predictor-corrector continuation and adaptive step control in VeraGrid.
+
+### 0.1 Academic & Physical Foundations
+
+#### Level 1 — Why Standard Power Flow Fails Near Voltage Collapse
+As grid loading increases toward its maximum transfer limit, bus voltages drop and the power-flow Jacobian $J$ becomes increasingly ill-conditioned until it turns **singular** at the **voltage collapse point** (the "nose" of the P-V curve, $\lambda_{\max}$). Standard Newton-Raphson diverges near this nose point and cannot trace the unstable lower branch of the equilibrium curve. **Continuation Power Flow (CPF)** overcomes this singularity by treating the loading factor $\lambda$ as an additional unknown alongside $(\theta, V)$, allowing the solver to smoothly round the nose point and quantify the exact **loadability margin** to collapse.
+
+#### Level 2 — Parameterized Power Flow & Predictor-Corrector Scheme
+Starting from a solved base operating point $(S_{\text{base}}, V_{\text{base}})$ at $\lambda = 0$, bus power injections are parameterized toward a target direction $S_{\text{target}}$ (for example, $S_{\text{target}} = \alpha S_{\text{base}}$):
+
+$$
+S(\lambda) = S_{\text{base}} + \lambda \, (S_{\text{target}} - S_{\text{base}})
+$$
+
+Each continuation step alternates two stages:
+1. **Predictor Step:** Computes a tangent vector using the augmented Jacobian (with step size $\sigma$) to estimate the next point along the solution manifold:
+
+$$
+\begin{bmatrix} \theta \\ V \\ \lambda \end{bmatrix}^{\text{predicted}} = \begin{bmatrix} \theta \\ V \\ \lambda \end{bmatrix}^{i} + \sigma \begin{bmatrix} J_{11} & J_{12} & P_{\text{base}} \\ J_{21} & J_{22} & Q_{\text{base}} \\ 0 & 0 & 1 \end{bmatrix}^{-1} \begin{bmatrix} \hat{0} \\ \hat{0} \\ 1 \end{bmatrix}
+$$
+
+2. **Corrector Step:** Solves the augmented power-flow equations plus a parametrization constraint (such as **Arc-Length**, `CpfParametrization.ArcLength`) so the augmented matrix remains non-singular even right at the nose point where $J$ itself is singular:
+
+$$
+\begin{bmatrix} d\theta \\ dV \\ d\lambda \end{bmatrix} = \begin{bmatrix} d\theta_0 \\ dV_0 \\ d\lambda_0 \end{bmatrix} + \sigma \begin{bmatrix} J_{11} & J_{12} & P_{\text{base}} \\ J_{21} & J_{22} & Q_{\text{base}} \\ 0 & -1 & 0 \end{bmatrix}^{-1} \begin{bmatrix} \hat{0} \\ \hat{0} \\ 1 \end{bmatrix}
+$$
+
+#### Level 3 — VeraGrid Options, Step Adaptation & Stopping Modes
+In `ContinuationPowerFlowOptions`, you control:
+- **`approximation_order`**: Parametrization scheme (e.g., `CpfParametrization.ArcLength`).
+- **Adaptive Step Control (`adapt_step`, `step`, `step_min`, `step_max`)**: Shrinks $\sigma$ automatically near the curved nose point for accuracy and expands it along flatter segments for speed.
+- **Tolerances (`tol`, `error_tol`, `max_it`)**: Corrector convergence tolerance and per-stage iteration cap.
+- **Stopping Criterion (`stop_at`)**: `CpfStopAt.Nose` stops at the voltage collapse point $\lambda_{\max}$; `CpfStopAt.Full` traces both the upper (stable) and lower (unstable) branches back down.
+
+#### Level 4 — Interpretation & Common Pitfalls
+| Pitfall / Symptom | Root Cause | Fix in VeraGrid |
+| :--- | :--- | :--- |
+| **CPF stops immediately at $\lambda = 0$** | Base-case `PowerFlowDriver` failed to converge | Verify the base grid solves cleanly with `PowerFlowDriver` before launching CPF. |
+| **Curve stalls or skips around the nose point** | Fixed or oversized step $\sigma$ | Enable `adapt_step=True` with small `step_min` (e.g., `1e-5`) and moderate `step_max` (e.g., `0.2`). |
+| **Uniform scaling doesn't match realistic growth** | `factor` scales all buses identically | Use **Use departure and target points from time series** in the GUI or build a custom `Starget` vector in `ContinuationPowerFlowInput`. |
+| **Branch overloads occur before $\lambda_{\max}$** | Voltage collapse limit exceeds thermal limits | Inspect `results.loading` alongside `results.voltages` to find whichever limit binds first. |
+
+---
+
+### 0.2 Step-by-Step Practical Guide
+
+#### Step 1 — Checklist of Required Grid Elements
+Before running CPF, ensure your `MultiCircuit` contains:
+1. **Convergent Base AC Grid**: At least one Slack bus, loads, generators, and branches with valid impedances and ratings.
+2. **Initial Operating Point**: Either let `gce.continuation_power_flow(...)` run the base power flow automatically, or solve `PowerFlowDriver` first to supply `Sbase` and `Vbase`.
+3. **Target Direction**: Either a scalar multiplier (`factor` / **Use alpha target from the base situation**) or two time-series points (**Use departure and target points from time series**) defining `Starget`.
+
+#### Step 2 — Path A: Running CPF via the VeraGrid GUI
+1. **Open CPF Settings**: Open the **Continuation power flow** settings page (`Settings` $\rightarrow$ `Continuation power flow`).
+2. **Configure Trajectory & Stopping**:
+   - Set **Max. Iterations** per predictor-corrector stage.
+   - Choose **Stop at**: `Nose` (stop at collapse) or `Full` (trace the complete curve).
+   - Select the target mode: **Use alpha target from the base situation** (uniform scaling) or **Use departure and target points from time series** (non-uniform stress direction).
+3. **Run & Inspect**: Run **Continuation Power Flow** from the toolbar and plot the resulting P-V curves (`BusVoltageModule` vs. `BusActivePower` or $\lambda$).
+
+#### Step 3 — Path B: Complete Python API Workflow
+```python
+import VeraGridEngine as gce
+
+# 1. Load grid and solve initial power flow
+grid = gce.open_file("path/to/South Island of New Zealand.veragrid")
+pf_options = gce.PowerFlowOptions()
+pf = gce.PowerFlowDriver(grid=grid, options=pf_options)
+pf.run()
+
+# 2. Configure ContinuationPowerFlowOptions
+cpf_options = gce.ContinuationPowerFlowOptions(
+    step=0.001,
+    approximation_order=gce.CpfParametrization.ArcLength,
+    adapt_step=True,
+    step_min=1e-5,
+    step_max=0.2,
+    error_tol=1e-3,
+    tol=1e-6,
+    max_it=20,
+    stop_at=gce.CpfStopAt.Full,
+    verbose=False,
+)
+
+# 3. Define base and target power injections
+factor = 2.0
+base_power = pf.results.Sbus / grid.Sbase
+cpf_inputs = gce.ContinuationPowerFlowInput(
+    Sbase=base_power,
+    Vbase=pf.results.voltage,
+    Starget=base_power * factor,
+)
+
+# 4. Run ContinuationPowerFlowDriver
+cpf = gce.ContinuationPowerFlowDriver(
+    grid=grid,
+    options=cpf_options,
+    inputs=cpf_inputs,
+    pf_options=pf_options,
+)
+cpf.run()
+
+print("Max loading factor lambda_max:", cpf.results.lambdas.max())
+cpf.results.mdl(gce.ResultTypes.BusVoltageModule).plot()
+```
+
+#### Step 4 — Interpreting `ContinuationPowerFlowResults`
+- **`lambdas`**: Sequence of loading parameters $\lambda$ along the continuation path; `lambdas.max()` gives the critical loadability margin to voltage collapse.
+- **`voltages` & `Sbus`**: Complex bus voltages and power injections at every continuation step—plotting $|V|$ against $P$ or $\lambda$ produces the classic P-V nose curve.
+- **`loading`, `Sf`, `St`, `losses`**: Branch thermal loading and losses along the stress trajectory, revealing whether thermal limits are hit before voltage collapse.
+- **`converged` & `error`**: Per-step convergence flags and residuals verifying numerical accuracy around the nose point.
+
+---
+
 <!-- BEGIN RESULTS REGISTERED PROPERTIES -->
 
 ## Registered Result Properties

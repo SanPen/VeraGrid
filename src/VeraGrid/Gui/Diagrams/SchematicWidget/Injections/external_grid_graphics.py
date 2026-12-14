@@ -14,6 +14,7 @@ from VeraGrid.Gui.Diagrams.SchematicWidget.Injections.injections_template_graphi
 
 if TYPE_CHECKING:  # Only imports the below statements during type checking
     from VeraGrid.Gui.Diagrams.SchematicWidget.schematic_widget import SchematicWidget
+    from VeraGrid.Gui.OperatorsView.operator_schematic import OperatorSchematic
 
 
 class ExternalGridGraphicItem(InjectionTemplateGraphicItem):
@@ -21,7 +22,7 @@ class ExternalGridGraphicItem(InjectionTemplateGraphicItem):
     ExternalGrid graphic item
     """
 
-    def __init__(self, parent, api_obj: ExternalGrid, editor: SchematicWidget, draw_labels: bool = True):
+    def __init__(self, parent, api_obj: ExternalGrid, editor: SchematicWidget | OperatorSchematic, draw_labels: bool = True):
         """
 
         :param parent:

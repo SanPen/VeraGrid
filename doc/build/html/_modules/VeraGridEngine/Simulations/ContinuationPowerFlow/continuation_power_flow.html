@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Simulations.ContinuationPowerFlow.continuation_power_flow &mdash; VeraGrid 6.0.20 documentation</title>
+  <title>VeraGridEngine.Simulations.ContinuationPowerFlow.continuation_power_flow &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=f001e538"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -44,9 +44,11 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/small_signal_stability.html">🔍 Small-Signal stability analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -54,11 +56,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -67,12 +74,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -403,7 +411,11 @@
     <span class="c1"># nj = npv + npq * 2</span>
 
     <span class="c1"># compute Jacobian for the power flow equations</span>
-    <span class="n">J</span> <span class="o">=</span> <span class="n">AC_jacobianVc</span><span class="p">(</span><span class="n">Ybus</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">idx_dtheta</span><span class="p">,</span> <span class="n">idx_dVm</span><span class="p">,</span> <span class="n">idx_dQ</span><span class="p">)</span>
+    <span class="n">empty_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+    <span class="n">empty_cx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span>
+    <span class="n">empty_fl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">J</span> <span class="o">=</span> <span class="n">AC_jacobianVc</span><span class="p">(</span><span class="n">Ybus</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">idx_dtheta</span><span class="p">,</span> <span class="n">idx_dVm</span><span class="p">,</span> <span class="n">idx_dQ</span><span class="p">,</span>
+                      <span class="n">empty_idx</span><span class="p">,</span> <span class="n">empty_cx</span><span class="p">,</span> <span class="n">empty_fl</span><span class="p">,</span> <span class="n">empty_fl</span><span class="p">)</span>
 
     <span class="n">dF_dlam</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span>
         <span class="n">Sxfr</span><span class="p">[</span><span class="n">idx_dP</span><span class="p">]</span><span class="o">.</span><span class="n">real</span><span class="p">,</span>
@@ -562,7 +574,11 @@
         <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
 
         <span class="c1"># evaluate Jacobian</span>
-        <span class="n">J</span> <span class="o">=</span> <span class="n">AC_jacobianVc</span><span class="p">(</span><span class="n">Ybus</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">idx_dtheta</span><span class="p">,</span> <span class="n">idx_dVm</span><span class="p">,</span> <span class="n">idx_dQ</span><span class="p">)</span>
+        <span class="n">empty_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+        <span class="n">empty_cx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span>
+        <span class="n">empty_fl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">J</span> <span class="o">=</span> <span class="n">AC_jacobianVc</span><span class="p">(</span><span class="n">Ybus</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">idx_dtheta</span><span class="p">,</span> <span class="n">idx_dVm</span><span class="p">,</span> <span class="n">idx_dQ</span><span class="p">,</span>
+                          <span class="n">empty_idx</span><span class="p">,</span> <span class="n">empty_cx</span><span class="p">,</span> <span class="n">empty_fl</span><span class="p">,</span> <span class="n">empty_fl</span><span class="p">)</span>
 
         <span class="n">dP_dV</span><span class="p">,</span> <span class="n">dP_dlam</span> <span class="o">=</span> <span class="n">cpf_p_jac</span><span class="p">(</span><span class="n">parametrization</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">lam</span><span class="p">,</span> <span class="n">Vprv</span><span class="p">,</span> <span class="n">lamprv</span><span class="p">,</span> <span class="n">idx_dtheta</span><span class="p">,</span> <span class="n">idx_dVm</span><span class="p">)</span>
 
@@ -827,6 +843,8 @@
                 <span class="c1"># also, initialize with the last voltage</span>
                 <span class="n">V</span><span class="p">,</span> <span class="n">success</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">lam</span><span class="p">,</span> <span class="n">normF</span><span class="p">,</span> <span class="n">Scalc</span> <span class="o">=</span> <span class="n">corrector</span><span class="p">(</span><span class="n">Ybus</span><span class="o">=</span><span class="n">Ybus</span><span class="p">,</span>
                                                              <span class="n">S0</span><span class="o">=</span><span class="n">Sbus_base</span> <span class="o">+</span> <span class="n">delta</span><span class="p">,</span>
+                                                             <span class="n">I0</span><span class="o">=</span><span class="n">I0</span><span class="p">,</span>
+                                                             <span class="n">Y0</span><span class="o">=</span><span class="n">Y0</span><span class="p">,</span>
                                                              <span class="n">V0</span><span class="o">=</span><span class="n">V</span><span class="p">,</span>
                                                              <span class="n">idx_dtheta</span><span class="o">=</span><span class="n">idx_dtheta</span><span class="p">,</span>
                                                              <span class="n">idx_dVm</span><span class="o">=</span><span class="n">idx_dVm</span><span class="p">,</span>

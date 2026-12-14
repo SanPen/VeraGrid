@@ -4,17 +4,22 @@
 # SPDX-License-Identifier: MPL-2.0
 from __future__ import annotations
 
-from PySide6 import QtWidgets
+from typing import TYPE_CHECKING
+
+from PySide6 import QtGui, QtWidgets
 
 from VeraGrid.Gui.FileDialogues.DgsDialogue.dgs_import_gui import Ui_DgsImportDialog
 from VeraGridEngine.IO.file_open import FileOpenOptions
-from VeraGridEngine.enumerations import DynamicSimulationMode
+from VeraGridEngine.enumerations import DynamicSimulationMode, FileType
+
+if TYPE_CHECKING:
+    from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
 
 
 class DgsImportDialogue(QtWidgets.QDialog):
     """DGS import options dialogue bound to :class:`FileOpenOptions`."""
 
-    def __init__(self, options: FileOpenOptions) -> None:
+    def __init__(self, options: FileOpenOptions, app: VeraGridMainGUI | None = None) -> None:
         """Initialize the DGS import options dialogue.
 
         :param options: Mutable file-open options object.
@@ -24,6 +29,9 @@ class DgsImportDialogue(QtWidgets.QDialog):
         self.ui = Ui_DgsImportDialog()
         self.ui.setupUi(self)
         self.setWindowTitle(self.tr('DGS import'))
+        self.ui.selectionFrame.setVisible(app is not None)
+        self.ui.selectFileButton.clicked.connect(self._select_file)
+        self.app: VeraGridMainGUI | None = app
         self.setModal(True)
 
         self.options: FileOpenOptions = options
@@ -58,6 +66,25 @@ class DgsImportDialogue(QtWidgets.QDialog):
         )
         self.ui.importButton.clicked.connect(self.do_it)
 
+    def _select_file(self) -> None:
+        """Select a PowerFactory DGS file.
+
+        :return: None.
+        """
+        if self.app is not None:
+            filename: str
+            selected_filter: str
+            filename, selected_filter = QtWidgets.QFileDialog.getOpenFileName(
+                self, self.tr("Select DGS file"), self.app.project_directory or "",
+                self.tr("PowerFactory DGS (*.dgs *.DGS)"),
+            )
+            if filename:
+                self.ui.fileLineEdit.setText(filename)
+            else:
+                pass
+        else:
+            pass
+
     def do_it(self) -> None:
         """Store GUI values into :class:`FileOpenOptions` and close.
 
@@ -75,4 +102,16 @@ class DgsImportDialogue(QtWidgets.QDialog):
                 self.options.dgs_dynamic_simulation_mode = DynamicSimulationMode.EMT
             else:
                 self.options.dgs_dynamic_simulation_mode = None
-        self.close()
+        if self.app is not None:
+            filename: str = self.ui.fileLineEdit.text()
+            if filename:
+                self.options.file_type = FileType.DGS
+                started: bool = self.app.open_file_now(filenames=filename, options=self.options)
+                if started:
+                    self.accept()
+                else:
+                    pass
+            else:
+                self.app.show_warning_toast(self.tr("Select a DGS file first."))
+        else:
+            self.accept()

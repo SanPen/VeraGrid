@@ -1,0 +1,1461 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.fmu.Elements.session &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.fmu.Elements.session</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.fmu.Elements.session</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Bound consumer operations for one isolated FMI 3 numeric worker.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">cast</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.Elements.bindings</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FmiThreeFloat64SessionValueSelector</span><span class="p">,</span>
+    <span class="n">FmiThreeFloat64BindingLayout</span><span class="p">,</span>
+    <span class="n">FmiThreeFloat64VariableCardinalityPlan</span><span class="p">,</span>
+    <span class="n">FmuImportConfig</span><span class="p">,</span>
+    <span class="n">resolve_fmi_three_configurable_float64_binding_layouts</span><span class="p">,</span>
+    <span class="n">resolve_fmi_three_configured_float64_binding_layout</span><span class="p">,</span>
+    <span class="n">resolve_fmi_three_configuration_float64_binding_layout</span><span class="p">,</span>
+    <span class="n">resolve_fmi_three_configuration_uint64_binding_references</span><span class="p">,</span>
+    <span class="n">resolve_fmi_three_initialization_float64_binding_layout</span><span class="p">,</span>
+    <span class="n">resolve_fmi_three_constant_float64_binding_layouts</span><span class="p">,</span>
+    <span class="n">resolve_fmi_three_scalar_binding_references</span><span class="p">,</span>
+    <span class="n">resolve_fmi_three_scalar_int32_binding_references</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.model_description</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FmuModelDescription</span><span class="p">,</span>
+    <span class="n">read_fmu_model_description</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.profile</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FmiThreeWorkerFloat64Profile</span><span class="p">,</span>
+    <span class="n">validate_fmi_three_co_simulation_worker_profile</span><span class="p">,</span>
+    <span class="n">validate_fmi_three_model_exchange_worker_profile</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.Elements.protocol</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FmiThreeWorkerCompletedIntegratorStepResult</span><span class="p">,</span>
+    <span class="n">FmiThreeWorkerDiscreteStatesResult</span><span class="p">,</span>
+    <span class="n">FmiThreeWorkerDoStepResult</span><span class="p">,</span>
+    <span class="n">FmiThreeWorkerFloat64Values</span><span class="p">,</span>
+    <span class="n">FmiThreeWorkerRequestKind</span><span class="p">,</span>
+    <span class="n">FmiThreeWorkerSetFloat64Request</span><span class="p">,</span>
+    <span class="n">FmiThreeWorkerSetInt32Request</span><span class="p">,</span>
+    <span class="n">validate_fmi_three_worker_float64_frame_capacity</span><span class="p">,</span>
+    <span class="n">validate_fmi_three_worker_initialization_frame_capacity</span><span class="p">,</span>
+    <span class="n">validate_fmi_three_worker_int32_frame_capacity</span><span class="p">,</span>
+    <span class="n">validate_fmi_three_worker_minimum_start_frame_capacity</span><span class="p">,</span>
+    <span class="n">validate_fmi_three_worker_uint64_configuration_frame_capacity</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.worker_host</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FmiThreeWorkerHost</span><span class="p">,</span>
+    <span class="n">FmiThreeWorkerHostLimits</span><span class="p">,</span>
+    <span class="n">prepare_fmi_three_worker_host</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">FmuInterfaceMode</span>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FmiThreeNumericSession</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Bind Float64 layouts and scalar Int32 references to one FMI 3 worker.</span>
+
+<span class="sd">    The session retains only ordered value references and the worker owner.</span>
+<span class="sd">    Model-description names are resolved once by</span>
+<span class="sd">    :func:`open_fmi_three_numeric_session` and are not carried</span>
+<span class="sd">    into the numerical loop.</span>
+
+<span class="sd">    :param worker_host: Prepared worker host that owns process and staging state.</span>
+<span class="sd">    :param configuration_layout: Ordered structural values applied before initialization.</span>
+<span class="sd">    :param initialization_layout: Ordered parameters and inputs applied only during initialization.</span>
+<span class="sd">    :param readable_layout: Ordered values sampled after stable transitions.</span>
+<span class="sd">    :param readable_value_selectors: Optional device selections from the full</span>
+<span class="sd">        readable vector.</span>
+<span class="sd">    :param writable_layout: Ordered values applied before each step.</span>
+<span class="sd">    :param initialization_int32_value_references: Ordered scalar Int32</span>
+<span class="sd">        references applied during Initialization Mode.</span>
+<span class="sd">    :param readable_int32_value_references: Ordered scalar Int32 references</span>
+<span class="sd">        sampled in readable lifecycle states.</span>
+<span class="sd">    :param writable_int32_value_references: Ordered scalar Int32 references</span>
+<span class="sd">        applied before Co-Simulation steps or in Model Exchange Event Mode.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;_worker_host&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_configuration_layout&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_initialization_layout&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_configuration_uint64_value_references&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_readable_layout&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_readable_value_selectors&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_writable_layout&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_initialization_int32_value_references&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_readable_int32_value_references&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_writable_int32_value_references&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_maximum_serialized_value_count&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">worker_host</span><span class="p">:</span> <span class="n">FmiThreeWorkerHost</span><span class="p">,</span>
+        <span class="n">configuration_layout</span><span class="p">:</span> <span class="n">FmiThreeFloat64BindingLayout</span><span class="p">,</span>
+        <span class="n">initialization_layout</span><span class="p">:</span> <span class="n">FmiThreeFloat64BindingLayout</span><span class="p">,</span>
+        <span class="n">configuration_uint64_value_references</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">readable_layout</span><span class="p">:</span> <span class="n">FmiThreeFloat64BindingLayout</span><span class="p">,</span>
+        <span class="n">readable_value_selectors</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span>
+            <span class="n">FmiThreeFloat64SessionValueSelector</span><span class="p">,</span> <span class="o">...</span>
+        <span class="p">],</span>
+        <span class="n">writable_layout</span><span class="p">:</span> <span class="n">FmiThreeFloat64BindingLayout</span><span class="p">,</span>
+        <span class="n">maximum_serialized_value_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">initialization_int32_value_references</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(),</span>
+        <span class="n">readable_int32_value_references</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(),</span>
+        <span class="n">writable_int32_value_references</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(),</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store one bound worker without duplicating model metadata.</span>
+
+<span class="sd">        :param worker_host: Worker host that owns process and staging state.</span>
+<span class="sd">        :param configuration_layout: Ordered Configuration Mode write layout.</span>
+<span class="sd">        :param initialization_layout: Ordered Initialization Mode write layout.</span>
+<span class="sd">        :param configuration_uint64_value_references: Ordered structural UInt64</span>
+<span class="sd">            references applied before initialization.</span>
+<span class="sd">        :param readable_layout: Ordered scalar or array read layout.</span>
+<span class="sd">        :param readable_value_selectors: Optional device value selectors aligned with</span>
+<span class="sd">            the values returned to the consumer.</span>
+<span class="sd">        :param writable_layout: Ordered scalar or array step-write layout.</span>
+<span class="sd">        :param maximum_serialized_value_count: Maximum values in one native call.</span>
+<span class="sd">        :param initialization_int32_value_references: Ordered scalar Int32</span>
+<span class="sd">            initialization references.</span>
+<span class="sd">        :param readable_int32_value_references: Ordered scalar Int32 read</span>
+<span class="sd">            references.</span>
+<span class="sd">        :param writable_int32_value_references: Ordered scalar Int32 runtime</span>
+<span class="sd">            write references.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="p">:</span> <span class="n">FmiThreeWorkerHost</span> <span class="o">=</span> <span class="n">worker_host</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_configuration_layout</span><span class="p">:</span> <span class="n">FmiThreeFloat64BindingLayout</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">configuration_layout</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_initialization_layout</span><span class="p">:</span> <span class="n">FmiThreeFloat64BindingLayout</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">initialization_layout</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_configuration_uint64_value_references</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+            <span class="n">configuration_uint64_value_references</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_readable_layout</span><span class="p">:</span> <span class="n">FmiThreeFloat64BindingLayout</span> <span class="o">=</span> <span class="n">readable_layout</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_readable_value_selectors</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span>
+            <span class="n">FmiThreeFloat64SessionValueSelector</span><span class="p">,</span> <span class="o">...</span>
+        <span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">readable_value_selectors</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_writable_layout</span><span class="p">:</span> <span class="n">FmiThreeFloat64BindingLayout</span> <span class="o">=</span> <span class="n">writable_layout</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_initialization_int32_value_references</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+            <span class="n">initialization_int32_value_references</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_readable_int32_value_references</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+            <span class="n">readable_int32_value_references</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_writable_int32_value_references</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+            <span class="n">writable_int32_value_references</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_maximum_serialized_value_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">maximum_serialized_value_count</span>
+        <span class="p">)</span>
+
+<div class="viewcode-block" id="FmiThreeNumericSession.supports_fmu_state_checkpoint">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.supports_fmu_state_checkpoint">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">supports_fmu_state_checkpoint</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether this session can save and restore native FMU state.</span>
+
+<span class="sd">        :return: ``True`` when Get/Set/FreeFMUState is authenticated.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">supports_fmu_state_checkpoint</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.supports_serialized_fmu_state">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.supports_serialized_fmu_state">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">supports_serialized_fmu_state</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether this session declares FMI state serialization.</span>
+
+<span class="sd">        :return: ``True`` when state byte serialization is authenticated.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">supports_serialized_fmu_state</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.needs_completed_integrator_step">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.needs_completed_integrator_step">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">needs_completed_integrator_step</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the Model Exchange completed-step notification requirement.</span>
+
+<span class="sd">        :return: Whether every accepted integrator step needs notification.</span>
+<span class="sd">        :raises RuntimeError: If this session owns Co-Simulation.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">needs_completed_integrator_step</span><span class="p">()</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate_readable_value_selectors</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">readable_layout</span><span class="p">:</span> <span class="n">FmiThreeFloat64BindingLayout</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Validate every selector against one prospective readable layout.</span>
+
+<span class="sd">        :param readable_layout: Current or prospective complete session layout.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">selector_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">selector_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_readable_value_selectors</span><span class="p">)):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_readable_value_selectors</span><span class="p">[</span>
+                <span class="n">selector_index</span>
+            <span class="p">]</span><span class="o">.</span><span class="n">resolve_serialized_index</span><span class="p">(</span><span class="n">readable_layout</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_read_bound_values</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the fixed consumer layout after a stable transition.</span>
+
+<span class="sd">        :return: Ordered finite Float64 values, or an empty tuple when the</span>
+<span class="sd">            consumer declared no readable bindings.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_readable_layout</span><span class="o">.</span><span class="n">value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">serialized_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">get_float64</span><span class="p">(</span>
+                <span class="n">value_references</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_readable_layout</span><span class="o">.</span><span class="n">value_references</span><span class="p">,</span>
+                <span class="n">serialized_value_count</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_readable_layout</span><span class="o">.</span><span class="n">serialized_value_count</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">serialized_values</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_select_bound_readable_values</span><span class="p">(</span><span class="n">serialized_values</span><span class="p">)</span>
+
+<div class="viewcode-block" id="FmiThreeNumericSession.read_int32_values">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.read_int32_values">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">read_int32_values</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the ordered scalar Int32 bindings from the shared worker.</span>
+
+<span class="sd">        :return: Signed Int32 values in configured consumer order, or an empty</span>
+<span class="sd">            tuple when the session has no readable Int32 binding.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_readable_int32_value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">get_int32</span><span class="p">(</span>
+                <span class="n">value_references</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_readable_int32_value_references</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">tuple</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.write_int32_values">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.write_int32_values">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">write_int32_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Write the complete ordered scalar Int32 binding batch.</span>
+
+<span class="sd">        The worker host enforces Co-Simulation Step Mode or Model Exchange</span>
+<span class="sd">        Event Mode. Empty bindings accept only an empty value tuple.</span>
+
+<span class="sd">        :param values: Signed values aligned with the bound writable Int32</span>
+<span class="sd">            references.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_writable_int32_value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">validated_write</span><span class="p">:</span> <span class="n">FmiThreeWorkerSetInt32Request</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">FmiThreeWorkerSetInt32Request</span><span class="p">(</span>
+                    <span class="n">value_references</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_writable_int32_value_references</span><span class="p">,</span>
+                    <span class="n">values</span><span class="o">=</span><span class="n">values</span><span class="p">,</span>
+                    <span class="n">maximum_value_count</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_maximum_serialized_value_count</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">set_int32</span><span class="p">(</span>
+                <span class="n">value_references</span><span class="o">=</span><span class="n">validated_write</span><span class="o">.</span><span class="n">value_references</span><span class="p">,</span>
+                <span class="n">values</span><span class="o">=</span><span class="n">validated_write</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">&quot;FMI 3 session has no writable scalar Int32 bindings&quot;</span>
+                <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_select_bound_readable_values</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">serialized_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Apply configured consumer selectors to one complete native read.</span>
+
+<span class="sd">        :param serialized_values: Values aligned with the readable layout.</span>
+<span class="sd">        :return: Complete values or the configured selected subset.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">serialized_values</span><span class="p">)</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">_readable_layout</span><span class="o">.</span><span class="n">serialized_value_count</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 readable value count differs from the bound layout&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_readable_value_selectors</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">selected_values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_readable_value_selectors</span>
+            <span class="p">)</span>
+            <span class="n">selector_index</span><span class="p">:</span> <span class="nb">int</span>
+            <span class="k">for</span> <span class="n">selector_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_readable_value_selectors</span><span class="p">)):</span>
+                <span class="n">serialized_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_readable_value_selectors</span><span class="p">[</span>
+                    <span class="n">selector_index</span>
+                <span class="p">]</span><span class="o">.</span><span class="n">resolve_serialized_index</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_readable_layout</span><span class="p">)</span>
+                <span class="n">selected_values</span><span class="p">[</span><span class="n">selector_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">serialized_values</span><span class="p">[</span>
+                    <span class="n">serialized_index</span>
+                <span class="p">]</span>
+            <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">selected_values</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">serialized_values</span>
+
+<div class="viewcode-block" id="FmiThreeNumericSession.configure">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.configure">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">configure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">configuration_float64_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Apply bound structural values before initialization.</span>
+
+<span class="sd">        :param configuration_float64_values: Values aligned with the bound</span>
+<span class="sd">            structural-parameter references.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_configuration_layout</span><span class="o">.</span><span class="n">value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">configure_float64</span><span class="p">(</span>
+                <span class="n">value_references</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_configuration_layout</span><span class="o">.</span><span class="n">value_references</span><span class="p">,</span>
+                <span class="n">values</span><span class="o">=</span><span class="n">configuration_float64_values</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">configuration_float64_values</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">&quot;FMI 3 session has no configured structural Float64 bindings&quot;</span>
+                <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.configure_uint64">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.configure_uint64">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">configure_uint64</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">configuration_uint64_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Apply bound scalar UInt64 structural values before initialization.</span>
+
+<span class="sd">        :param configuration_uint64_values: Values aligned with the bound</span>
+<span class="sd">            structural UInt64 references.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_configuration_uint64_value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="c1"># Resolve every consumer layout before entering native Configuration</span>
+            <span class="c1"># Mode so an oversized requested shape cannot partially change the FMU.</span>
+            <span class="n">configured_configuration_layout</span><span class="p">:</span> <span class="n">FmiThreeFloat64BindingLayout</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">resolve_fmi_three_configured_float64_binding_layout</span><span class="p">(</span>
+                    <span class="n">layout</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_configuration_layout</span><span class="p">,</span>
+                    <span class="n">configuration_uint64_value_references</span><span class="o">=</span><span class="p">(</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_configuration_uint64_value_references</span>
+                    <span class="p">),</span>
+                    <span class="n">configuration_uint64_values</span><span class="o">=</span><span class="n">configuration_uint64_values</span><span class="p">,</span>
+                    <span class="n">maximum_serialized_value_count</span><span class="o">=</span><span class="p">(</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_maximum_serialized_value_count</span>
+                    <span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">configured_readable_layout</span><span class="p">:</span> <span class="n">FmiThreeFloat64BindingLayout</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">resolve_fmi_three_configured_float64_binding_layout</span><span class="p">(</span>
+                    <span class="n">layout</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_readable_layout</span><span class="p">,</span>
+                    <span class="n">configuration_uint64_value_references</span><span class="o">=</span><span class="p">(</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_configuration_uint64_value_references</span>
+                    <span class="p">),</span>
+                    <span class="n">configuration_uint64_values</span><span class="o">=</span><span class="n">configuration_uint64_values</span><span class="p">,</span>
+                    <span class="n">maximum_serialized_value_count</span><span class="o">=</span><span class="p">(</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_maximum_serialized_value_count</span>
+                    <span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">configured_initialization_layout</span><span class="p">:</span> <span class="n">FmiThreeFloat64BindingLayout</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">resolve_fmi_three_configured_float64_binding_layout</span><span class="p">(</span>
+                    <span class="n">layout</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_initialization_layout</span><span class="p">,</span>
+                    <span class="n">configuration_uint64_value_references</span><span class="o">=</span><span class="p">(</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_configuration_uint64_value_references</span>
+                    <span class="p">),</span>
+                    <span class="n">configuration_uint64_values</span><span class="o">=</span><span class="n">configuration_uint64_values</span><span class="p">,</span>
+                    <span class="n">maximum_serialized_value_count</span><span class="o">=</span><span class="p">(</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_maximum_serialized_value_count</span>
+                    <span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">configured_writable_layout</span><span class="p">:</span> <span class="n">FmiThreeFloat64BindingLayout</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">resolve_fmi_three_configured_float64_binding_layout</span><span class="p">(</span>
+                    <span class="n">layout</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_writable_layout</span><span class="p">,</span>
+                    <span class="n">configuration_uint64_value_references</span><span class="o">=</span><span class="p">(</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_configuration_uint64_value_references</span>
+                    <span class="p">),</span>
+                    <span class="n">configuration_uint64_values</span><span class="o">=</span><span class="n">configuration_uint64_values</span><span class="p">,</span>
+                    <span class="n">maximum_serialized_value_count</span><span class="o">=</span><span class="p">(</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_maximum_serialized_value_count</span>
+                    <span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_validate_readable_value_selectors</span><span class="p">(</span><span class="n">configured_readable_layout</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">configure_uint64</span><span class="p">(</span>
+                <span class="n">value_references</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_configuration_uint64_value_references</span><span class="p">,</span>
+                <span class="n">values</span><span class="o">=</span><span class="n">configuration_uint64_values</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="c1"># Publish the prospective layouts only after the child confirms that</span>
+            <span class="c1"># native exit from Configuration Mode completed successfully.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_configuration_layout</span> <span class="o">=</span> <span class="n">configured_configuration_layout</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_initialization_layout</span> <span class="o">=</span> <span class="n">configured_initialization_layout</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_readable_layout</span> <span class="o">=</span> <span class="n">configured_readable_layout</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_writable_layout</span> <span class="o">=</span> <span class="n">configured_writable_layout</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">configuration_uint64_values</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">&quot;FMI 3 session has no configured structural UInt64 bindings&quot;</span>
+                <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate_bound_writable_values</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">writable_float64_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Validate a complete bound write before any native side effect.</span>
+
+<span class="sd">        :param writable_float64_values: Values aligned with the writable layout.</span>
+<span class="sd">        :return: Finite values approved by the shared protocol body validator.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="nb">len</span><span class="p">(</span><span class="n">writable_float64_values</span><span class="p">)</span>
+            <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">_writable_layout</span><span class="o">.</span><span class="n">serialized_value_count</span>
+        <span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 session writable Float64 values do not match the bound layout&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_writable_layout</span><span class="o">.</span><span class="n">value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">validated_write</span><span class="p">:</span> <span class="n">FmiThreeWorkerSetFloat64Request</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">FmiThreeWorkerSetFloat64Request</span><span class="p">(</span>
+                    <span class="n">value_references</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_writable_layout</span><span class="o">.</span><span class="n">value_references</span><span class="p">,</span>
+                    <span class="n">values</span><span class="o">=</span><span class="n">writable_float64_values</span><span class="p">,</span>
+                    <span class="n">maximum_value_count</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_maximum_serialized_value_count</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">validated_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">validated_write</span><span class="o">.</span><span class="n">values</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">validated_values</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">validated_values</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_initialize_bound_values</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">start_time</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">stop_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">relative_tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">initial_writable_float64_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">initial_writable_int32_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Enter the selected stable mode with prevalidated bound values.</span>
+
+<span class="sd">        :param start_time: Finite simulation start time.</span>
+<span class="sd">        :param stop_time: Optional finite stop time greater than start time.</span>
+<span class="sd">        :param relative_tolerance: Optional finite positive relative tolerance.</span>
+<span class="sd">        :param initial_writable_float64_values: Values aligned with writable bindings.</span>
+<span class="sd">        :param initial_writable_int32_values: Signed values aligned with the</span>
+<span class="sd">            initialization Int32 bindings.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">validated_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validate_initialization_values</span><span class="p">(</span>
+            <span class="n">initial_writable_float64_values</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_initialization_int32_value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">validated_int32_write</span><span class="p">:</span> <span class="n">FmiThreeWorkerSetInt32Request</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">FmiThreeWorkerSetInt32Request</span><span class="p">(</span>
+                    <span class="n">value_references</span><span class="o">=</span><span class="p">(</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_initialization_int32_value_references</span>
+                    <span class="p">),</span>
+                    <span class="n">values</span><span class="o">=</span><span class="n">initial_writable_int32_values</span><span class="p">,</span>
+                    <span class="n">maximum_value_count</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_maximum_serialized_value_count</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">validated_int32_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">validated_int32_write</span><span class="o">.</span><span class="n">values</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">initial_writable_int32_values</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">validated_int32_values</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">&quot;FMI 3 session has no initialization scalar Int32 bindings&quot;</span>
+                <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span>
+            <span class="n">start_time</span><span class="o">=</span><span class="n">start_time</span><span class="p">,</span>
+            <span class="n">stop_time</span><span class="o">=</span><span class="n">stop_time</span><span class="p">,</span>
+            <span class="n">relative_tolerance</span><span class="o">=</span><span class="n">relative_tolerance</span><span class="p">,</span>
+            <span class="n">initial_float64_value_references</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_initialization_layout</span><span class="o">.</span><span class="n">value_references</span><span class="p">,</span>
+            <span class="n">initial_float64_values</span><span class="o">=</span><span class="n">validated_values</span><span class="p">,</span>
+            <span class="n">initial_int32_value_references</span><span class="o">=</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_initialization_int32_value_references</span>
+            <span class="p">),</span>
+            <span class="n">initial_int32_values</span><span class="o">=</span><span class="n">validated_int32_values</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate_initialization_values</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">initial_float64_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Validate the complete Initialization Mode vector before native work.</span>
+
+<span class="sd">        :param initial_float64_values: Parameters followed by initial inputs,</span>
+<span class="sd">            aligned with the dedicated initialization layout.</span>
+<span class="sd">        :return: Finite values approved by the shared protocol validator.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="nb">len</span><span class="p">(</span><span class="n">initial_float64_values</span><span class="p">)</span>
+            <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">_initialization_layout</span><span class="o">.</span><span class="n">serialized_value_count</span>
+        <span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 session initialization values do not match the bound layout&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_initialization_layout</span><span class="o">.</span><span class="n">value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">validated_request</span><span class="p">:</span> <span class="n">FmiThreeWorkerSetFloat64Request</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">FmiThreeWorkerSetFloat64Request</span><span class="p">(</span>
+                    <span class="n">value_references</span><span class="o">=</span><span class="p">(</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_initialization_layout</span><span class="o">.</span><span class="n">value_references</span>
+                    <span class="p">),</span>
+                    <span class="n">values</span><span class="o">=</span><span class="n">initial_float64_values</span><span class="p">,</span>
+                    <span class="n">maximum_value_count</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_maximum_serialized_value_count</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="n">validated_request</span><span class="o">.</span><span class="n">values</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">tuple</span><span class="p">()</span>
+
+<div class="viewcode-block" id="FmiThreeNumericSession.initialize_co_simulation_and_read">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.initialize_co_simulation_and_read">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize_co_simulation_and_read</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">start_time</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">stop_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">relative_tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">initial_writable_float64_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">initial_writable_int32_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(),</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize Co-Simulation and return the initial readable sample.</span>
+
+<span class="sd">        :param start_time: Finite simulation start time.</span>
+<span class="sd">        :param stop_time: Optional finite stop time greater than start time.</span>
+<span class="sd">        :param relative_tolerance: Optional finite positive relative tolerance.</span>
+<span class="sd">        :param initial_writable_float64_values: Values aligned with the bound</span>
+<span class="sd">            writable references.</span>
+<span class="sd">        :param initial_writable_int32_values: Signed values aligned with the</span>
+<span class="sd">            initialization Int32 references.</span>
+<span class="sd">        :return: Initial readable values in consumer binding order.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">get_interface_mode</span><span class="p">()</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 session Co-Simulation initialization requires Co-Simulation&quot;</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_initialize_bound_values</span><span class="p">(</span>
+            <span class="n">start_time</span><span class="o">=</span><span class="n">start_time</span><span class="p">,</span>
+            <span class="n">stop_time</span><span class="o">=</span><span class="n">stop_time</span><span class="p">,</span>
+            <span class="n">relative_tolerance</span><span class="o">=</span><span class="n">relative_tolerance</span><span class="p">,</span>
+            <span class="n">initial_writable_float64_values</span><span class="o">=</span><span class="n">initial_writable_float64_values</span><span class="p">,</span>
+            <span class="n">initial_writable_int32_values</span><span class="o">=</span><span class="n">initial_writable_int32_values</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_bound_values</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.initialize_model_exchange_and_read">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.initialize_model_exchange_and_read">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize_model_exchange_and_read</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">start_time</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">stop_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">relative_tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">initial_writable_float64_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">initial_writable_int32_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(),</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize Model Exchange and return states plus bound readings.</span>
+
+<span class="sd">        :param start_time: Finite simulation start time.</span>
+<span class="sd">        :param stop_time: Optional finite stop time greater than start time.</span>
+<span class="sd">        :param relative_tolerance: Optional finite positive relative tolerance.</span>
+<span class="sd">        :param initial_writable_float64_values: Values aligned with writable bindings.</span>
+<span class="sd">        :param initial_writable_int32_values: Signed values aligned with the</span>
+<span class="sd">            initialization Int32 references.</span>
+<span class="sd">        :return: Continuous states followed by readable consumer values.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">initialize_model_exchange</span><span class="p">(</span>
+            <span class="n">start_time</span><span class="o">=</span><span class="n">start_time</span><span class="p">,</span>
+            <span class="n">stop_time</span><span class="o">=</span><span class="n">stop_time</span><span class="p">,</span>
+            <span class="n">relative_tolerance</span><span class="o">=</span><span class="n">relative_tolerance</span><span class="p">,</span>
+            <span class="n">initial_writable_float64_values</span><span class="o">=</span><span class="n">initial_writable_float64_values</span><span class="p">,</span>
+            <span class="n">initial_writable_int32_values</span><span class="o">=</span><span class="n">initial_writable_int32_values</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="c1"># Preserve the historical continuous-only convenience API with one</span>
+        <span class="c1"># mandatory initial update. Consumers that opt into bounded Event Mode</span>
+        <span class="c1"># use the unit operations below and own the complete iteration.</span>
+        <span class="n">discrete_states_result</span><span class="p">:</span> <span class="n">FmiThreeWorkerDiscreteStatesResult</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">update_model_exchange_discrete_states</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">discrete_states_result</span><span class="o">.</span><span class="n">terminate_simulation</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 Model Exchange requested termination during initialization&quot;</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">discrete_states_result</span><span class="o">.</span><span class="n">discrete_states_need_update</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 Model Exchange requires multiple initial discrete-state iterations&quot;</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">discrete_states_result</span><span class="o">.</span><span class="n">next_event_time_defined</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 Model Exchange scheduled an unsupported time event&quot;</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">enter_model_exchange_continuous_time_mode</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">read_model_exchange_state_and_values</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.initialize_model_exchange">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.initialize_model_exchange">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize_model_exchange</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">start_time</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">stop_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">relative_tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">initial_writable_float64_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">initial_writable_int32_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(),</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize Model Exchange and remain in its initial Event Mode.</span>
+
+<span class="sd">        :param start_time: Finite simulation start time.</span>
+<span class="sd">        :param stop_time: Optional finite stop time greater than start time.</span>
+<span class="sd">        :param relative_tolerance: Optional finite positive relative tolerance.</span>
+<span class="sd">        :param initial_writable_float64_values: Values aligned with writable bindings.</span>
+<span class="sd">        :param initial_writable_int32_values: Signed values aligned with the</span>
+<span class="sd">            initialization Int32 references.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">get_interface_mode</span><span class="p">()</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 session Model Exchange initialization requires Model Exchange&quot;</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_initialize_bound_values</span><span class="p">(</span>
+            <span class="n">start_time</span><span class="o">=</span><span class="n">start_time</span><span class="p">,</span>
+            <span class="n">stop_time</span><span class="o">=</span><span class="n">stop_time</span><span class="p">,</span>
+            <span class="n">relative_tolerance</span><span class="o">=</span><span class="n">relative_tolerance</span><span class="p">,</span>
+            <span class="n">initial_writable_float64_values</span><span class="o">=</span><span class="n">initial_writable_float64_values</span><span class="p">,</span>
+            <span class="n">initial_writable_int32_values</span><span class="o">=</span><span class="n">initial_writable_int32_values</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.read_model_exchange_state_and_values">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.read_model_exchange_state_and_values">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">read_model_exchange_state_and_values</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read accepted states and bound values in Continuous-Time Mode.</span>
+
+<span class="sd">        :return: Continuous states followed by readable consumer values.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">get_interface_mode</span><span class="p">()</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;FMI 3 session state read requires Model Exchange&quot;</span><span class="p">)</span>
+        <span class="n">state_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">get_continuous_states</span><span class="p">()</span>
+        <span class="n">readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_bound_values</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">state_values</span><span class="p">,</span> <span class="n">readable_values</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.enter_model_exchange_event_mode">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.enter_model_exchange_event_mode">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">enter_model_exchange_event_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Enter Event Mode for an event detected by the owning coordinator.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">get_interface_mode</span><span class="p">()</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">enter_event_mode</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;FMI 3 session Event Mode requires Model Exchange&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.get_model_exchange_event_indicators">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.get_model_exchange_event_indicators">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_model_exchange_event_indicators</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read event indicators for sign-change localization.</span>
+
+<span class="sd">        :return: Ordered event-indicator values in model-description order.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">get_interface_mode</span><span class="p">()</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">get_event_indicators</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 session event-indicator read requires Model Exchange&quot;</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.get_model_exchange_continuous_state_nominals">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.get_model_exchange_continuous_state_nominals">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_model_exchange_continuous_state_nominals</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read continuous-state nominals for solver error scaling.</span>
+
+<span class="sd">        :return: Ordered state nominal values.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">get_interface_mode</span><span class="p">()</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">get_nominals_of_continuous_states</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 session state-nominal read requires Model Exchange&quot;</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.update_model_exchange_discrete_states">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.update_model_exchange_discrete_states">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_model_exchange_discrete_states</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmiThreeWorkerDiscreteStatesResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Execute one exact discrete-state transition in Event Mode.</span>
+
+<span class="sd">        :return: Six-field native transition result.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">get_interface_mode</span><span class="p">()</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">update_discrete_states</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 session discrete-state update requires Model Exchange&quot;</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.enter_model_exchange_continuous_time_mode">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.enter_model_exchange_continuous_time_mode">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">enter_model_exchange_continuous_time_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Leave Model Exchange Event Mode after discrete-state convergence.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">get_interface_mode</span><span class="p">()</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">enter_continuous_time_mode</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 session Continuous-Time Mode requires Model Exchange&quot;</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.evaluate_model_exchange">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.evaluate_model_exchange">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate_model_exchange</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">time_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">continuous_state_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">writable_float64_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Evaluate derivatives and bound readings at one external solver point.</span>
+
+<span class="sd">        This method does not advance time or integrate states. The caller owns</span>
+<span class="sd">        the numerical method and supplies the complete accepted state vector.</span>
+
+<span class="sd">        :param time_value: Finite time presented to the Model Exchange FMU.</span>
+<span class="sd">        :param continuous_state_values: Complete continuous-state vector.</span>
+<span class="sd">        :param writable_float64_values: Values aligned with writable bindings.</span>
+<span class="sd">        :return: Derivatives followed by readable consumer values.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">get_interface_mode</span><span class="p">()</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 session evaluation requires Model Exchange&quot;</span>
+            <span class="p">)</span>
+        <span class="n">validated_states</span><span class="p">:</span> <span class="n">FmiThreeWorkerFloat64Values</span> <span class="o">=</span> <span class="n">FmiThreeWorkerFloat64Values</span><span class="p">(</span>
+            <span class="n">values</span><span class="o">=</span><span class="n">continuous_state_values</span><span class="p">,</span>
+            <span class="n">maximum_value_count</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_maximum_serialized_value_count</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">validated_writable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_validate_bound_writable_values</span><span class="p">(</span><span class="n">writable_float64_values</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="c1"># One child transaction preserves the native order while removing four</span>
+        <span class="c1"># avoidable transport acknowledgements from every solver evaluation.</span>
+        <span class="n">derivative_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">serialized_readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">derivative_values</span><span class="p">,</span> <span class="n">serialized_readable_values</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">evaluate_model_exchange</span><span class="p">(</span>
+                <span class="n">time_value</span><span class="o">=</span><span class="n">time_value</span><span class="p">,</span>
+                <span class="n">continuous_state_values</span><span class="o">=</span><span class="n">validated_states</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+                <span class="n">writable_value_references</span><span class="o">=</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_writable_layout</span><span class="o">.</span><span class="n">value_references</span>
+                <span class="p">),</span>
+                <span class="n">writable_values</span><span class="o">=</span><span class="n">validated_writable_values</span><span class="p">,</span>
+                <span class="n">readable_value_references</span><span class="o">=</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_readable_layout</span><span class="o">.</span><span class="n">value_references</span>
+                <span class="p">),</span>
+                <span class="n">readable_value_count</span><span class="o">=</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_readable_layout</span><span class="o">.</span><span class="n">serialized_value_count</span>
+                <span class="p">),</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_select_bound_readable_values</span><span class="p">(</span>
+            <span class="n">serialized_readable_values</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">derivative_values</span><span class="p">,</span> <span class="n">readable_values</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.complete_model_exchange_integrator_step">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.complete_model_exchange_integrator_step">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">complete_model_exchange_integrator_step</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">no_set_fmu_state_prior_to_current_point</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmiThreeWorkerCompletedIntegratorStepResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Forward one completed-step notification from the external solver.</span>
+
+<span class="sd">        :param no_set_fmu_state_prior_to_current_point: FMI rollback guarantee.</span>
+<span class="sd">        :return: Exact event-mode and termination requests from the FMU.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">get_interface_mode</span><span class="p">()</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI 3 session integrator notification requires Model Exchange&quot;</span>
+            <span class="p">)</span>
+        <span class="n">completed_result</span><span class="p">:</span> <span class="n">FmiThreeWorkerCompletedIntegratorStepResult</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">completed_integrator_step</span><span class="p">(</span>
+                <span class="n">no_set_fmu_state_prior_to_current_point</span><span class="o">=</span><span class="p">(</span>
+                    <span class="n">no_set_fmu_state_prior_to_current_point</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">completed_result</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.advance_co_simulation">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.advance_co_simulation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">advance_co_simulation</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">current_communication_point</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">communication_step_size</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">writable_float64_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">no_set_fmu_state_prior_to_current_point</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">writable_int32_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(),</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FmiThreeWorkerDoStepResult</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Write bound values, complete one step, and return readable values.</span>
+
+<span class="sd">        The native termination flag remains in the returned step result. This</span>
+<span class="sd">        session deliberately does not decide whether one device request should</span>
+<span class="sd">        stop the containing RMS or EMT simulation.</span>
+
+<span class="sd">        :param current_communication_point: Exact accepted consumer time.</span>
+<span class="sd">        :param communication_step_size: Positive requested communication step.</span>
+<span class="sd">        :param writable_float64_values: Values aligned with writable bindings.</span>
+<span class="sd">        :param writable_int32_values: Signed values aligned with the scalar</span>
+<span class="sd">            Int32 writable bindings.</span>
+<span class="sd">        :param no_set_fmu_state_prior_to_current_point: Consumer rollback</span>
+<span class="sd">            guarantee passed unchanged to ``fmi3DoStep``.</span>
+<span class="sd">        :return: Exact step result and readable values after the transition.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">validated_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validate_bound_writable_values</span><span class="p">(</span>
+            <span class="n">writable_float64_values</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_writable_int32_value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">validated_int32_write</span><span class="p">:</span> <span class="n">FmiThreeWorkerSetInt32Request</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">FmiThreeWorkerSetInt32Request</span><span class="p">(</span>
+                    <span class="n">value_references</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_writable_int32_value_references</span><span class="p">,</span>
+                    <span class="n">values</span><span class="o">=</span><span class="n">writable_int32_values</span><span class="p">,</span>
+                    <span class="n">maximum_value_count</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_maximum_serialized_value_count</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">validated_int32_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">validated_int32_write</span><span class="o">.</span><span class="n">values</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">writable_int32_values</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">validated_int32_values</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">&quot;FMI 3 session has no writable scalar Int32 bindings&quot;</span>
+                <span class="p">)</span>
+        <span class="n">step_result</span><span class="p">:</span> <span class="n">FmiThreeWorkerDoStepResult</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">set_numeric_values_and_do_step</span><span class="p">(</span>
+                <span class="n">float64_value_references</span><span class="o">=</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_writable_layout</span><span class="o">.</span><span class="n">value_references</span>
+                <span class="p">),</span>
+                <span class="n">float64_values</span><span class="o">=</span><span class="n">validated_values</span><span class="p">,</span>
+                <span class="n">int32_value_references</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_writable_int32_value_references</span><span class="p">,</span>
+                <span class="n">int32_values</span><span class="o">=</span><span class="n">validated_int32_values</span><span class="p">,</span>
+                <span class="n">current_communication_point</span><span class="o">=</span><span class="n">current_communication_point</span><span class="p">,</span>
+                <span class="n">communication_step_size</span><span class="o">=</span><span class="n">communication_step_size</span><span class="p">,</span>
+                <span class="n">no_set_fmu_state_prior_to_current_point</span><span class="o">=</span><span class="p">(</span>
+                    <span class="n">no_set_fmu_state_prior_to_current_point</span>
+                <span class="p">),</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">readable_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_bound_values</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">step_result</span><span class="p">,</span> <span class="n">readable_values</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.close">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.close">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Release the worker process and private staging idempotently.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.save_checkpoint">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.save_checkpoint">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save_checkpoint</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Replace the sole native checkpoint at the accepted stable point.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">save_checkpoint</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.restore_checkpoint">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.restore_checkpoint">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">restore_checkpoint</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Restore the sole native checkpoint without consuming it.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">restore_checkpoint</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="FmiThreeNumericSession.discard_checkpoint">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.FmiThreeNumericSession.discard_checkpoint">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">discard_checkpoint</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Free the sole native checkpoint without changing live FMU state.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_worker_host</span><span class="o">.</span><span class="n">discard_checkpoint</span><span class="p">()</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="open_fmi_three_numeric_session">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.session.open_fmi_three_numeric_session">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">open_fmi_three_numeric_session</span><span class="p">(</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">FmuImportConfig</span><span class="p">,</span>
+    <span class="n">instance_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">readable_variable_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="n">writable_variable_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="n">limits</span><span class="p">:</span> <span class="n">FmiThreeWorkerHostLimits</span><span class="p">,</span>
+    <span class="n">float64_profile</span><span class="p">:</span> <span class="n">FmiThreeWorkerFloat64Profile</span><span class="p">,</span>
+    <span class="n">initialization_variable_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">configuration_variable_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(),</span>
+    <span class="n">configuration_uint64_variable_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(),</span>
+    <span class="n">early_return_allowed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">readable_value_selectors</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span>
+        <span class="n">FmiThreeFloat64SessionValueSelector</span><span class="p">,</span> <span class="o">...</span>
+    <span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(),</span>
+    <span class="n">readable_int32_variable_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(),</span>
+    <span class="n">writable_int32_variable_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(),</span>
+    <span class="n">initialization_int32_variable_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmiThreeNumericSession</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolve, stage, and start one bound FMI 3 numeric session.</span>
+
+<span class="sd">    Binding validation completes before private staging is allocated. The same</span>
+<span class="sd">    authoritative metadata instance is used for binding resolution and worker</span>
+<span class="sd">    preparation, then discarded when only the ordered references remain.</span>
+
+<span class="sd">    :param config: Source, interface preference, staging, and native options.</span>
+<span class="sd">    :param instance_name: Non-empty identity passed to native instantiation.</span>
+<span class="sd">    :param readable_variable_names: Ordered names sampled after transitions.</span>
+<span class="sd">    :param writable_variable_names: Ordered input or tunable-parameter names.</span>
+<span class="sd">    :param limits: Explicit finite worker supervision policy.</span>
+<span class="sd">    :param float64_profile: Scalar, constant-array, or configurable-array</span>
+<span class="sd">        profile.</span>
+<span class="sd">    :param initialization_variable_names: Ordered parameters followed by inputs;</span>
+<span class="sd">        ``None`` preserves the historical input-only initialization behavior.</span>
+<span class="sd">    :param configuration_variable_names: Ordered structural Float64 names to</span>
+<span class="sd">        assign through Configuration Mode before initialization.</span>
+<span class="sd">    :param configuration_uint64_variable_names: Ordered structural UInt64 names</span>
+<span class="sd">        to assign through Configuration Mode before initialization.</span>
+<span class="sd">    :param early_return_allowed: Whether the session consumer can resume from</span>
+<span class="sd">        a partial Co-Simulation step. Model Exchange must leave this disabled.</span>
+<span class="sd">    :param readable_value_selectors: Optional selectors applied to the complete</span>
+<span class="sd">        readable vector before it is returned to a device consumer.</span>
+<span class="sd">    :param readable_int32_variable_names: Ordered scalar Int32 names sampled</span>
+<span class="sd">        from the same native instance.</span>
+<span class="sd">    :param writable_int32_variable_names: Ordered scalar Int32 input or tunable</span>
+<span class="sd">        parameter names.</span>
+<span class="sd">    :param initialization_int32_variable_names: Ordered scalar Int32 names for</span>
+<span class="sd">        Initialization Mode; ``None`` reuses the writable Int32 names.</span>
+<span class="sd">    :return: Started session in READY state. Any acquired worker ownership is</span>
+<span class="sd">        closed before a START failure is propagated.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">metadata</span><span class="p">:</span> <span class="n">FmuModelDescription</span> <span class="o">=</span> <span class="n">read_fmu_model_description</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">fmu_path</span><span class="p">)</span>
+    <span class="n">interface_mode</span><span class="p">:</span> <span class="n">FmuInterfaceMode</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">resolve_execution_mode</span><span class="p">(</span><span class="n">metadata</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">interface_mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span><span class="p">:</span>
+        <span class="n">validate_fmi_three_co_simulation_worker_profile</span><span class="p">(</span>
+            <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span>
+            <span class="n">preferred_mode</span><span class="o">=</span><span class="n">interface_mode</span><span class="p">,</span>
+            <span class="n">float64_profile</span><span class="o">=</span><span class="n">float64_profile</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">interface_mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+            <span class="n">validate_fmi_three_model_exchange_worker_profile</span><span class="p">(</span>
+                <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span>
+                <span class="n">preferred_mode</span><span class="o">=</span><span class="n">interface_mode</span><span class="p">,</span>
+                <span class="n">float64_profile</span><span class="o">=</span><span class="n">float64_profile</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;FMI 3 session interface mode is unsupported&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">metadata</span><span class="o">.</span><span class="n">instantiation_token</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">instantiation_token</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">instantiation_token</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMI 3 worker metadata has no instantiation token&quot;</span><span class="p">)</span>
+    <span class="n">model_identifier</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">get_model_identifier</span><span class="p">(</span>
+        <span class="n">interface_mode</span>
+    <span class="p">)</span>
+    <span class="n">validate_fmi_three_worker_minimum_start_frame_capacity</span><span class="p">(</span>
+        <span class="n">instantiation_token</span><span class="o">=</span><span class="n">instantiation_token</span><span class="p">,</span>
+        <span class="n">model_identifier</span><span class="o">=</span><span class="n">model_identifier</span><span class="p">,</span>
+        <span class="n">instance_name</span><span class="o">=</span><span class="n">instance_name</span><span class="p">,</span>
+        <span class="n">interface_mode</span><span class="o">=</span><span class="n">interface_mode</span><span class="p">,</span>
+        <span class="n">maximum_frame_size</span><span class="o">=</span><span class="n">limits</span><span class="o">.</span><span class="n">maximum_frame_size</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">readable_layout</span><span class="p">:</span> <span class="n">FmiThreeFloat64BindingLayout</span>
+    <span class="n">writable_layout</span><span class="p">:</span> <span class="n">FmiThreeFloat64BindingLayout</span>
+    <span class="n">configuration_layout</span><span class="p">:</span> <span class="n">FmiThreeFloat64BindingLayout</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">resolve_fmi_three_configuration_float64_binding_layout</span><span class="p">(</span>
+            <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span>
+            <span class="n">configuration_variable_names</span><span class="o">=</span><span class="n">configuration_variable_names</span><span class="p">,</span>
+            <span class="n">maximum_serialized_value_count</span><span class="o">=</span><span class="p">(</span>
+                <span class="n">limits</span><span class="o">.</span><span class="n">maximum_float64_values_per_request</span>
+            <span class="p">),</span>
+            <span class="n">float64_profile</span><span class="o">=</span><span class="n">float64_profile</span><span class="p">,</span>
+            <span class="n">interface_mode</span><span class="o">=</span><span class="n">interface_mode</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">configuration_uint64_value_references</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">resolve_fmi_three_configuration_uint64_binding_references</span><span class="p">(</span>
+            <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span>
+            <span class="n">configuration_variable_names</span><span class="o">=</span><span class="n">configuration_uint64_variable_names</span><span class="p">,</span>
+            <span class="n">float64_profile</span><span class="o">=</span><span class="n">float64_profile</span><span class="p">,</span>
+            <span class="n">interface_mode</span><span class="o">=</span><span class="n">interface_mode</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">initialization_variable_names</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">resolved_initialization_variable_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">writable_variable_names</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">resolved_initialization_variable_names</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+            <span class="n">initialization_variable_names</span>
+        <span class="p">)</span>
+    <span class="n">initialization_layout</span><span class="p">:</span> <span class="n">FmiThreeFloat64BindingLayout</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">resolve_fmi_three_initialization_float64_binding_layout</span><span class="p">(</span>
+            <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span>
+            <span class="n">initialization_variable_names</span><span class="o">=</span><span class="p">(</span>
+                <span class="n">resolved_initialization_variable_names</span>
+            <span class="p">),</span>
+            <span class="n">maximum_serialized_value_count</span><span class="o">=</span><span class="p">(</span>
+                <span class="n">limits</span><span class="o">.</span><span class="n">maximum_float64_values_per_request</span>
+            <span class="p">),</span>
+            <span class="n">float64_profile</span><span class="o">=</span><span class="n">float64_profile</span><span class="p">,</span>
+            <span class="n">interface_mode</span><span class="o">=</span><span class="n">interface_mode</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">initialization_int32_variable_names</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">resolved_initialization_int32_variable_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">writable_int32_variable_names</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">resolved_initialization_int32_variable_names</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+            <span class="n">initialization_int32_variable_names</span>
+        <span class="p">)</span>
+    <span class="n">initialization_int32_value_references</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">readable_int32_value_references</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">writable_int32_value_references</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="p">(</span>
+        <span class="n">initialization_int32_value_references</span><span class="p">,</span>
+        <span class="n">readable_int32_value_references</span><span class="p">,</span>
+        <span class="n">writable_int32_value_references</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">=</span> <span class="n">resolve_fmi_three_scalar_int32_binding_references</span><span class="p">(</span>
+        <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span>
+        <span class="n">initialization_variable_names</span><span class="o">=</span><span class="p">(</span>
+            <span class="n">resolved_initialization_int32_variable_names</span>
+        <span class="p">),</span>
+        <span class="n">readable_variable_names</span><span class="o">=</span><span class="n">readable_int32_variable_names</span><span class="p">,</span>
+        <span class="n">writable_variable_names</span><span class="o">=</span><span class="n">writable_int32_variable_names</span><span class="p">,</span>
+        <span class="n">float64_profile</span><span class="o">=</span><span class="n">float64_profile</span><span class="p">,</span>
+        <span class="n">interface_mode</span><span class="o">=</span><span class="n">interface_mode</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">float64_profile</span> <span class="o">==</span> <span class="n">FmiThreeWorkerFloat64Profile</span><span class="o">.</span><span class="n">SCALAR</span><span class="p">:</span>
+        <span class="n">readable_value_references</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">writable_value_references</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">readable_value_references</span><span class="p">,</span> <span class="n">writable_value_references</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">resolve_fmi_three_scalar_binding_references</span><span class="p">(</span>
+                <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span>
+                <span class="n">readable_variable_names</span><span class="o">=</span><span class="n">readable_variable_names</span><span class="p">,</span>
+                <span class="n">writable_variable_names</span><span class="o">=</span><span class="n">writable_variable_names</span><span class="p">,</span>
+                <span class="n">interface_mode</span><span class="o">=</span><span class="n">interface_mode</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">readable_cardinality_plans</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span>
+            <span class="n">FmiThreeFloat64VariableCardinalityPlan</span> <span class="o">|</span> <span class="kc">None</span>
+        <span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">readable_value_references</span><span class="p">)</span>
+        <span class="n">readable_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">readable_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">readable_value_references</span><span class="p">)):</span>
+            <span class="n">readable_cardinality_plans</span><span class="p">[</span><span class="n">readable_index</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">FmiThreeFloat64VariableCardinalityPlan</span><span class="p">(</span>
+                    <span class="n">value_reference</span><span class="o">=</span><span class="n">readable_value_references</span><span class="p">[</span><span class="n">readable_index</span><span class="p">],</span>
+                    <span class="n">dimension_sizes</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(),</span>
+                    <span class="n">dimension_value_references</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(),</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="n">writable_cardinality_plans</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span>
+            <span class="n">FmiThreeFloat64VariableCardinalityPlan</span> <span class="o">|</span> <span class="kc">None</span>
+        <span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">writable_value_references</span><span class="p">)</span>
+        <span class="n">writable_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">writable_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">writable_value_references</span><span class="p">)):</span>
+            <span class="n">writable_cardinality_plans</span><span class="p">[</span><span class="n">writable_index</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">FmiThreeFloat64VariableCardinalityPlan</span><span class="p">(</span>
+                    <span class="n">value_reference</span><span class="o">=</span><span class="n">writable_value_references</span><span class="p">[</span><span class="n">writable_index</span><span class="p">],</span>
+                    <span class="n">dimension_sizes</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(),</span>
+                    <span class="n">dimension_value_references</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(),</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="n">readable_layout</span> <span class="o">=</span> <span class="n">FmiThreeFloat64BindingLayout</span><span class="p">(</span>
+            <span class="n">value_references</span><span class="o">=</span><span class="n">readable_value_references</span><span class="p">,</span>
+            <span class="n">variable_cardinality_plans</span><span class="o">=</span><span class="n">cast</span><span class="p">(</span>
+                <span class="nb">tuple</span><span class="p">[</span><span class="n">FmiThreeFloat64VariableCardinalityPlan</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+                <span class="nb">tuple</span><span class="p">(</span><span class="n">readable_cardinality_plans</span><span class="p">),</span>
+            <span class="p">),</span>
+            <span class="n">serialized_value_counts</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,)</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">readable_value_references</span><span class="p">),</span>
+            <span class="n">serialized_value_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">readable_value_references</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">writable_layout</span> <span class="o">=</span> <span class="n">FmiThreeFloat64BindingLayout</span><span class="p">(</span>
+            <span class="n">value_references</span><span class="o">=</span><span class="n">writable_value_references</span><span class="p">,</span>
+            <span class="n">variable_cardinality_plans</span><span class="o">=</span><span class="n">cast</span><span class="p">(</span>
+                <span class="nb">tuple</span><span class="p">[</span><span class="n">FmiThreeFloat64VariableCardinalityPlan</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+                <span class="nb">tuple</span><span class="p">(</span><span class="n">writable_cardinality_plans</span><span class="p">),</span>
+            <span class="p">),</span>
+            <span class="n">serialized_value_counts</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,)</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">writable_value_references</span><span class="p">),</span>
+            <span class="n">serialized_value_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">writable_value_references</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">float64_profile</span> <span class="o">==</span> <span class="n">FmiThreeWorkerFloat64Profile</span><span class="o">.</span><span class="n">CONSTANT_ARRAY</span><span class="p">:</span>
+            <span class="n">readable_layout</span><span class="p">,</span> <span class="n">writable_layout</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">resolve_fmi_three_constant_float64_binding_layouts</span><span class="p">(</span>
+                    <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span>
+                    <span class="n">readable_variable_names</span><span class="o">=</span><span class="n">readable_variable_names</span><span class="p">,</span>
+                    <span class="n">writable_variable_names</span><span class="o">=</span><span class="n">writable_variable_names</span><span class="p">,</span>
+                    <span class="n">maximum_serialized_value_count</span><span class="o">=</span><span class="p">(</span>
+                        <span class="n">limits</span><span class="o">.</span><span class="n">maximum_float64_values_per_request</span>
+                    <span class="p">),</span>
+                    <span class="n">interface_mode</span><span class="o">=</span><span class="n">interface_mode</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">float64_profile</span> <span class="o">==</span> <span class="n">FmiThreeWorkerFloat64Profile</span><span class="o">.</span><span class="n">CONFIGURABLE_ARRAY</span><span class="p">:</span>
+                <span class="n">readable_layout</span><span class="p">,</span> <span class="n">writable_layout</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="n">resolve_fmi_three_configurable_float64_binding_layouts</span><span class="p">(</span>
+                        <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span>
+                        <span class="n">readable_variable_names</span><span class="o">=</span><span class="n">readable_variable_names</span><span class="p">,</span>
+                        <span class="n">writable_variable_names</span><span class="o">=</span><span class="n">writable_variable_names</span><span class="p">,</span>
+                        <span class="n">maximum_serialized_value_count</span><span class="o">=</span><span class="p">(</span>
+                            <span class="n">limits</span><span class="o">.</span><span class="n">maximum_float64_values_per_request</span>
+                        <span class="p">),</span>
+                        <span class="n">interface_mode</span><span class="o">=</span><span class="n">interface_mode</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Unsupported FMI 3 worker Float64 profile&quot;</span><span class="p">)</span>
+    <span class="n">validate_fmi_three_worker_initialization_frame_capacity</span><span class="p">(</span>
+        <span class="n">float64_value_reference_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span>
+            <span class="n">initialization_layout</span><span class="o">.</span><span class="n">value_references</span>
+        <span class="p">),</span>
+        <span class="n">float64_serialized_value_count</span><span class="o">=</span><span class="p">(</span>
+            <span class="n">initialization_layout</span><span class="o">.</span><span class="n">serialized_value_count</span>
+        <span class="p">),</span>
+        <span class="n">int32_value_reference_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span>
+            <span class="n">initialization_int32_value_references</span>
+        <span class="p">),</span>
+        <span class="n">int32_value_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">initialization_int32_value_references</span><span class="p">),</span>
+        <span class="n">maximum_frame_size</span><span class="o">=</span><span class="n">limits</span><span class="o">.</span><span class="n">maximum_frame_size</span><span class="p">,</span>
+        <span class="n">maximum_value_count</span><span class="o">=</span><span class="n">limits</span><span class="o">.</span><span class="n">maximum_float64_values_per_request</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">configuration_layout</span><span class="o">.</span><span class="n">value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">validate_fmi_three_worker_float64_frame_capacity</span><span class="p">(</span>
+            <span class="n">request_kind</span><span class="o">=</span><span class="n">FmiThreeWorkerRequestKind</span><span class="o">.</span><span class="n">CONFIGURE_FLOAT64</span><span class="p">,</span>
+            <span class="n">value_reference_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">configuration_layout</span><span class="o">.</span><span class="n">value_references</span><span class="p">),</span>
+            <span class="n">serialized_value_count</span><span class="o">=</span><span class="n">configuration_layout</span><span class="o">.</span><span class="n">serialized_value_count</span><span class="p">,</span>
+            <span class="n">maximum_frame_size</span><span class="o">=</span><span class="n">limits</span><span class="o">.</span><span class="n">maximum_frame_size</span><span class="p">,</span>
+            <span class="n">maximum_value_count</span><span class="o">=</span><span class="n">limits</span><span class="o">.</span><span class="n">maximum_float64_values_per_request</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">configuration_uint64_value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">validate_fmi_three_worker_uint64_configuration_frame_capacity</span><span class="p">(</span>
+            <span class="n">value_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">configuration_uint64_value_references</span><span class="p">),</span>
+            <span class="n">maximum_frame_size</span><span class="o">=</span><span class="n">limits</span><span class="o">.</span><span class="n">maximum_frame_size</span><span class="p">,</span>
+            <span class="n">maximum_value_count</span><span class="o">=</span><span class="n">limits</span><span class="o">.</span><span class="n">maximum_float64_values_per_request</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">writable_layout</span><span class="o">.</span><span class="n">value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">validate_fmi_three_worker_float64_frame_capacity</span><span class="p">(</span>
+            <span class="n">request_kind</span><span class="o">=</span><span class="n">FmiThreeWorkerRequestKind</span><span class="o">.</span><span class="n">SET_FLOAT64</span><span class="p">,</span>
+            <span class="n">value_reference_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">writable_layout</span><span class="o">.</span><span class="n">value_references</span><span class="p">),</span>
+            <span class="n">serialized_value_count</span><span class="o">=</span><span class="n">writable_layout</span><span class="o">.</span><span class="n">serialized_value_count</span><span class="p">,</span>
+            <span class="n">maximum_frame_size</span><span class="o">=</span><span class="n">limits</span><span class="o">.</span><span class="n">maximum_frame_size</span><span class="p">,</span>
+            <span class="n">maximum_value_count</span><span class="o">=</span><span class="n">limits</span><span class="o">.</span><span class="n">maximum_float64_values_per_request</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">readable_layout</span><span class="o">.</span><span class="n">value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">validate_fmi_three_worker_float64_frame_capacity</span><span class="p">(</span>
+            <span class="n">request_kind</span><span class="o">=</span><span class="n">FmiThreeWorkerRequestKind</span><span class="o">.</span><span class="n">GET_FLOAT64</span><span class="p">,</span>
+            <span class="n">value_reference_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">readable_layout</span><span class="o">.</span><span class="n">value_references</span><span class="p">),</span>
+            <span class="n">serialized_value_count</span><span class="o">=</span><span class="n">readable_layout</span><span class="o">.</span><span class="n">serialized_value_count</span><span class="p">,</span>
+            <span class="n">maximum_frame_size</span><span class="o">=</span><span class="n">limits</span><span class="o">.</span><span class="n">maximum_frame_size</span><span class="p">,</span>
+            <span class="n">maximum_value_count</span><span class="o">=</span><span class="n">limits</span><span class="o">.</span><span class="n">maximum_float64_values_per_request</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">writable_int32_value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">validate_fmi_three_worker_int32_frame_capacity</span><span class="p">(</span>
+            <span class="n">request_kind</span><span class="o">=</span><span class="n">FmiThreeWorkerRequestKind</span><span class="o">.</span><span class="n">SET_INT32</span><span class="p">,</span>
+            <span class="n">value_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">writable_int32_value_references</span><span class="p">),</span>
+            <span class="n">maximum_frame_size</span><span class="o">=</span><span class="n">limits</span><span class="o">.</span><span class="n">maximum_frame_size</span><span class="p">,</span>
+            <span class="n">maximum_value_count</span><span class="o">=</span><span class="n">limits</span><span class="o">.</span><span class="n">maximum_float64_values_per_request</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">readable_int32_value_references</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">validate_fmi_three_worker_int32_frame_capacity</span><span class="p">(</span>
+            <span class="n">request_kind</span><span class="o">=</span><span class="n">FmiThreeWorkerRequestKind</span><span class="o">.</span><span class="n">GET_INT32</span><span class="p">,</span>
+            <span class="n">value_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">readable_int32_value_references</span><span class="p">),</span>
+            <span class="n">maximum_frame_size</span><span class="o">=</span><span class="n">limits</span><span class="o">.</span><span class="n">maximum_frame_size</span><span class="p">,</span>
+            <span class="n">maximum_value_count</span><span class="o">=</span><span class="n">limits</span><span class="o">.</span><span class="n">maximum_float64_values_per_request</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">configuration_uint64_value_references</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">selector_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">selector_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">readable_value_selectors</span><span class="p">)):</span>
+            <span class="n">readable_value_selectors</span><span class="p">[</span><span class="n">selector_index</span><span class="p">]</span><span class="o">.</span><span class="n">resolve_serialized_index</span><span class="p">(</span>
+                <span class="n">readable_layout</span>
+            <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Referenced dimensions can make a currently invalid selector valid.</span>
+        <span class="c1"># The session validates the resized layout before the native write.</span>
+        <span class="k">pass</span>
+    <span class="n">worker_host</span><span class="p">:</span> <span class="n">FmiThreeWorkerHost</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">prepare_fmi_three_worker_host</span><span class="p">(</span>
+            <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span>
+            <span class="n">interface_mode</span><span class="o">=</span><span class="n">interface_mode</span><span class="p">,</span>
+            <span class="n">staging_parent</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">extraction_root</span><span class="p">,</span>
+            <span class="n">limits</span><span class="o">=</span><span class="n">limits</span><span class="p">,</span>
+            <span class="n">float64_profile</span><span class="o">=</span><span class="n">float64_profile</span><span class="p">,</span>
+            <span class="n">early_return_allowed</span><span class="o">=</span><span class="n">early_return_allowed</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">session</span><span class="p">:</span> <span class="n">FmiThreeNumericSession</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">FmiThreeNumericSession</span><span class="p">(</span>
+            <span class="n">worker_host</span><span class="o">=</span><span class="n">worker_host</span><span class="p">,</span>
+            <span class="n">configuration_layout</span><span class="o">=</span><span class="n">configuration_layout</span><span class="p">,</span>
+            <span class="n">initialization_layout</span><span class="o">=</span><span class="n">initialization_layout</span><span class="p">,</span>
+            <span class="n">configuration_uint64_value_references</span><span class="o">=</span><span class="p">(</span>
+                <span class="n">configuration_uint64_value_references</span>
+            <span class="p">),</span>
+            <span class="n">readable_layout</span><span class="o">=</span><span class="n">readable_layout</span><span class="p">,</span>
+            <span class="n">readable_value_selectors</span><span class="o">=</span><span class="n">readable_value_selectors</span><span class="p">,</span>
+            <span class="n">writable_layout</span><span class="o">=</span><span class="n">writable_layout</span><span class="p">,</span>
+            <span class="n">initialization_int32_value_references</span><span class="o">=</span><span class="p">(</span>
+                <span class="n">initialization_int32_value_references</span>
+            <span class="p">),</span>
+            <span class="n">readable_int32_value_references</span><span class="o">=</span><span class="n">readable_int32_value_references</span><span class="p">,</span>
+            <span class="n">writable_int32_value_references</span><span class="o">=</span><span class="n">writable_int32_value_references</span><span class="p">,</span>
+            <span class="n">maximum_serialized_value_count</span><span class="o">=</span><span class="p">(</span>
+                <span class="n">limits</span><span class="o">.</span><span class="n">maximum_float64_values_per_request</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">worker_host</span><span class="o">.</span><span class="n">start</span><span class="p">(</span>
+            <span class="n">instance_name</span><span class="o">=</span><span class="n">instance_name</span><span class="p">,</span>
+            <span class="n">visible</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">visible</span><span class="p">,</span>
+            <span class="n">debug_logging</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">debug_logging</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">session</span>
+    <span class="k">except</span> <span class="ne">BaseException</span><span class="p">:</span>
+        <span class="c1"># A close failure means process death or staging cleanup is uncertain.</span>
+        <span class="c1"># Let that diagnostic replace the START error instead of reporting a</span>
+        <span class="c1"># clean factory rollback that the parent could not actually prove.</span>
+        <span class="n">session</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="k">raise</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

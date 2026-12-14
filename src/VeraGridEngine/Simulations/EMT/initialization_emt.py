@@ -22,7 +22,7 @@ import scipy.sparse.linalg as spla
 from VeraGridEngine.Utils.Sparse.sparse_solve import SparseProviderLinearSolver, solve_sparse_system_once
 from VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface import SparseLinearSolverBackendProvider
 from VeraGridEngine.Utils.NumericalMethods.emt_sparse_solver_registry import resolve_emt_sparse_solver_backend_provider
-from VeraGridEngine.enumerations import EmtInitializationMethod, EmtInitializationStatus
+from VeraGridEngine.enumerations import EmtInitializationMethod, EmtInitializationStatus, VarPowerFlowReferenceType
 from VeraGridEngine.Simulations.EMT.emt_options import EmtOptions
 from VeraGridEngine.Simulations.EMT.problems.emt_problem_template import EmtProblemTemplate
 from VeraGridEngine.Simulations.Rms.numerical.pseudo_transient import PseudoTransient
@@ -31,6 +31,12 @@ from VeraGridEngine.Utils.Symbolic.compiled_functions import SymbolicJacobian, S
 from VeraGridEngine.Utils.Symbolic.symbolic import expression2numba, get_expression_vars, heaviside_num
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import Var, Const, Expr
+from VeraGridEngine.Simulations.Rms.initialization import build_reference_update_from_residual
+from VeraGridEngine.Simulations.EMT.periodic_initialization_emt import (
+    emt_is_absolute_angle,
+    emt_phase_groups,
+    solve_periodic_initialization,
+)
 
 
 InitializationStatus = EmtInitializationStatus
@@ -427,7 +433,7 @@ def _build_hierarchical_event_equation_lookup(mdl: Block) -> Dict[int, Union[Exp
     return event_equation_lookup
 
 
-def _build_hierarchical_event_equation_list(
+def build_hierarchical_event_equation_list(
         mdl: Block,
         variable_parameters: List[Var],
         fallback_event_parameters_eqs: List[Union[Expr, Const]],
@@ -463,7 +469,7 @@ def _build_hierarchical_event_equation_list(
     return ordered_equations
 
 
-def _build_event_equation_lookup_from_problem_order(
+def build_event_equation_lookup_from_problem_order(
         variable_parameters: List[Var],
         event_parameters_eqs: List[Union[Expr, Const]],
 ) -> Dict[int, Union[Expr, Const]]:
@@ -604,10 +610,10 @@ def _load_or_build_state_rhs_vector(
     else:
         pass
 
-    if len(missing_state_eqs) <= 16:
-        use_jit_for_state_rhs: bool = False
-    else:
-        use_jit_for_state_rhs = True
+    # Initial derivative completion evaluates this vector only a few times.
+    # Avoid compiling a network-sized kernel just for those initial values;
+    # the integration solvers retain their independently compiled kernels.
+    use_jit_for_state_rhs: bool = False
 
     source_code: str = _build_state_rhs_source(
         missing_state_eqs,
@@ -1064,7 +1070,7 @@ def _build_state_rhs_cache_key(problem: EmtProblemTemplate, state_eqs: List[Expr
         index += 1
 
     payload: str = "|".join([
-        "state-rhs-vector",
+        "state-rhs-vector-python-v2",
         problem.VARS_NAME,
         problem.DIFF_NAME,
         problem.VARIABLE_PARAMS_NAME,
@@ -1216,25 +1222,6 @@ def _build_constant_param_array(problem: EmtProblemTemplate) -> np.ndarray:
     return np.asarray([float(item.value) for item in const_values], dtype=np.float64)
 
 
-def _emt_phase_groups(variables: List[Var]) -> List[Tuple[Var, Var, Var]]:
-    """Find the template convention ``<quantity>_A/B/C`` within one block.
-
-    These groups represent balanced fundamental quantities. Their rotating-frame
-    derivative is omega/sqrt(3) * (x_C-x_B, x_A-x_C, x_B-x_A).
-    """
-    families: Dict[str, Dict[str, Var]] = {}
-    for var in variables:
-        if var.name.endswith(("_A", "_B", "_C")):
-            families.setdefault(var.name[:-1], {})[var.name[-1]] = var
-    return [(phases["A"], phases["B"], phases["C"])
-            for phases in families.values() if all(phase in phases for phase in "ABC")]
-
-
-def _emt_is_absolute_angle(var: Var) -> bool:
-    """Identify absolute machine/PLL phase states in the EMT templates."""
-    return var.name.rstrip("_") in ("theta_abs", "theta", "theta_pll")
-
-
 def _emt_periodic_derivatives(
         states: List[Var], groups: List[Tuple[Var, Var, Var]], omega: float,
 ) -> Dict[int, Expr]:
@@ -1243,7 +1230,7 @@ def _emt_periodic_derivatives(
     for var in states:
         # Absolute electrical rotor angles advance once per fundamental cycle;
         # rotor-relative angles and dq/controller quantities remain constant.
-        if _emt_is_absolute_angle(var):
+        if emt_is_absolute_angle(var):
             derivatives[var.uid] = Const(omega)
     for a, b, c in groups:
         if a.uid in derivatives and b.uid in derivatives and c.uid in derivatives:
@@ -1285,8 +1272,6 @@ def run_emt_device_pseudo_transient_initialization(
     absolute rotor angles advance at grid frequency. This balanced fundamental
     approximation is checked against the assembled DAE at four cycle phases.
     """
-    from VeraGridEngine.enumerations import VarPowerFlowReferenceType
-    from VeraGridEngine.Simulations.Rms.initialization import _build_reference_update_from_residual
 
     report = EmtInitializationReport(method_requested=EmtInitializationMethod.PseudoTransient)
     report.method_used = EmtInitializationMethod.PseudoTransient
@@ -1299,7 +1284,7 @@ def run_emt_device_pseudo_transient_initialization(
     for index, bus in enumerate(problem.grid.buses):
         if not bus.is_dc:
             bus_vars = [var for block in bus.emt_model.get_all_blocks() for var in block.algebraic_vars]
-            if not _emt_phase_groups(bus_vars):
+            if not emt_phase_groups(bus_vars):
                 report.status = InitializationStatus.FAILED
                 report.message = f"Periodic initialization requires an ABC voltage group at bus {bus.name!r}."
                 return report
@@ -1367,7 +1352,7 @@ def run_emt_device_pseudo_transient_initialization(
             report.message = "Pseudo-transient device roots overlap."
             break
         covered_uids.update(owned_uids)
-        groups = [group for block in children for group in _emt_phase_groups(block.state_vars)]
+        groups = [group for block in children for group in emt_phase_groups(block.state_vars)]
         derivatives = _emt_periodic_derivatives(states, groups, omega)
         # Positive mass on target-rhs gives the usual pseudo-time equation
         # M dx/dtau = rhs - target. Algebraic and PF rows have zero mass.
@@ -1386,7 +1371,7 @@ def run_emt_device_pseudo_transient_initialization(
                             report.message = f"Reference {var.name!r} has no dynamic equation in {label!r}."
                             break
                         inferred = next((update for eq in residual_eqs
-                                         if (update := _build_reference_update_from_residual(eq, var)) is not None), None)
+                                         if (update := build_reference_update_from_residual(eq, var)) is not None), None)
                         if inferred is not None:
                             inferred_references[var.uid] = inferred
                         else:
@@ -1452,7 +1437,7 @@ def run_emt_device_pseudo_transient_initialization(
                     positive = evaluate(trial)
                     trial[column] -= 2.0 * epsilon
                     jacobian[:, column] = (positive - evaluate(trial)) / (2.0 * epsilon)
-                if references or inferred_references or any(_emt_is_absolute_angle(var) for var in states):
+                if references or inferred_references or any(emt_is_absolute_angle(var) for var in states):
                     # Reference inference can eliminate a state residual and PF
                     # anchors make the system rectangular. Relax J.T F with a
                     # positive artificial mass in scaled local coordinates.
@@ -1546,9 +1531,8 @@ def run_emt_device_pseudo_transient_initialization(
     if report.status != InitializationStatus.FAILED:
         problem.init_guess.update(solved_values)
         problem.diff_init_guess.update(solved_derivatives)
-        if hasattr(problem, "_temp_post_init_guess"):
-            problem._temp_post_init_guess.update(solved_values)
-            problem._temp_post_diff_init_guess.update(solved_derivatives)
+        problem._temp_post_init_guess.update(solved_values)
+        problem._temp_post_diff_init_guess.update(solved_derivatives)
         for uid, value in solved_references.items():
             problem.event_params_init_dict[uid] = value
             problem._set_runtime_parameter_value_by_uid(uid=uid, value=value)
@@ -1573,7 +1557,7 @@ def validate_emt_periodic_initialization(
     # with the fundamental waveform. Restrict the phase transform to the
     # lower-case waveform families used by EMT voltages, currents and states.
     groups = [group for block in children
-              for group in _emt_phase_groups(block.state_vars + block.algebraic_vars)
+              for group in emt_phase_groups(block.state_vars + block.algebraic_vars)
               if group[0].name[0].islower()]
     states = problem.get_state_vars()
     derivatives = _emt_periodic_derivatives(states, groups, omega)
@@ -1589,7 +1573,7 @@ def validate_emt_periodic_initialization(
                         + (baseline[plus.uid] - baseline[minus.uid]) / np.sqrt(3.0) * np.sin(phase)
                     )
             for var in states:
-                if _emt_is_absolute_angle(var):
+                if emt_is_absolute_angle(var):
                     bindings[var.uid] = baseline[var.uid] + phase
             bindings[problem.glob_time.uid] = phase / omega
             for derivative in problem.get_diff_vars():
@@ -2718,7 +2702,7 @@ def _apply_solution_to_problem(problem: EmtProblemTemplate, x: np.ndarray) -> No
         problem.init_guess[var.uid] = float(x[problem.uid2idx_vars[var.uid]])
 
 
-def _compute_missing_dx0(problem: EmtProblemTemplate,
+def compute_missing_dx0(problem: EmtProblemTemplate,
                          report: EmtInitializationReport,
                          x_full: Optional[np.ndarray] = None,
                          dx_full: Optional[np.ndarray] = None,
@@ -2863,7 +2847,6 @@ def run_emt_native_initialization(problem: EmtProblemTemplate, options: EmtOptio
     if options.init_periodic_samples:
         if options.initialization_method == EmtInitializationMethod.Explicit:
             raise ValueError("Periodic constraints require ConsistentNewton, PseudoTransient or Auto")
-        from VeraGridEngine.Simulations.EMT.periodic_initialization_emt import solve_periodic_initialization
 
         # Seed assignments are not equations in this formulation. The original
         # DAE and cycle differentiation supply independent state constraints.
@@ -2968,7 +2951,7 @@ def run_emt_native_initialization(problem: EmtProblemTemplate, options: EmtOptio
                         report_payload: Dict[str, object] = cast(Dict[str, object], cached_payload["report"])
                         problem.init_guess = _restore_problem_guess_map(problem, dict(init_guess_payload), False)
                         problem.diff_init_guess = dict()
-                        _compute_missing_dx0(
+                        compute_missing_dx0(
                             problem,
                             report,
                             runtime_params=runtime_params,
@@ -3080,7 +3063,7 @@ def run_emt_native_initialization(problem: EmtProblemTemplate, options: EmtOptio
     solution_apply_s: float = float(time.perf_counter() - phase_t0)
     report.solution_apply_s = solution_apply_s
     phase_t0 = time.perf_counter()
-    _compute_missing_dx0(
+    compute_missing_dx0(
         problem,
         report,
         x_full=x,

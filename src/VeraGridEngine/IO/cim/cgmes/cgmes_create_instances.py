@@ -465,11 +465,12 @@ def create_cgmes_regulating_control(cgmes_elm,
     :param logger:
     :return:
     """
-    if isinstance(mc_gen, gcdev.Generator) or isinstance(mc_gen, gcdev.ControllableShunt):
+    if isinstance(mc_gen, (gcdev.Generator, gcdev.ControllableShunt, gcdev.SynchronousCompensator, gcdev.SVC, gcdev.STATCOM)):
         pass
     else:
         raise TypeError(
-            "create_cgmes_regulating_control() only supports Generator or ControllableShunt; "
+            "create_cgmes_regulating_control() only supports Generator, ControllableShunt, "
+            "SynchronousCompensator, SVC, or STATCOM; "
             f"got {mc_gen.__class__.__name__}"
         )
 
@@ -802,7 +803,11 @@ def create_cgmes_vsc_converter(cgmes_model: CgmesCircuit,
     # <cim:VsConverter.maxModulationIndex>1.000000</cim:VsConverter.maxModulationIndex>
     vs_converter.numberOfValves = 1
     vs_converter.switchingLoss = 0.00308
-    vs_converter.maxValveCurrent = 99999
+    # This property exists only in the CGMES 2.4.15 converter schema.
+    if isinstance(vs_converter, cgmes24.VsConverter):
+        vs_converter.maxValveCurrent = 99999
+    else:
+        pass
 
     # SSH
     vs_converter.p = p_set  # hvdc_line.Pset or VSC.Pset
@@ -918,6 +923,7 @@ def create_cgmes_dc_line(cgmes_model: CgmesCircuit,
 
 def create_cgmes_dc_line_segment(cgmes_model: CgmesCircuit,
                                  mc_elm: Union[gcdev.HvdcLine, gcdev.DcLine],
+                                 sbase: float,
                                  dc_tp_1: CGMES_DC_TOPOLOGICAL_NODE,
                                  dc_node_1: CGMES_CONNECTIVITY_NODE,
                                  dc_tp_2: CGMES_DC_TOPOLOGICAL_NODE,
@@ -930,6 +936,7 @@ def create_cgmes_dc_line_segment(cgmes_model: CgmesCircuit,
 
     :param cgmes_model:
     :param mc_elm:
+    :param sbase: System power base in MVA.
     :param dc_tp_1:
     :param dc_node_1:
     :param dc_tp_2:
@@ -950,7 +957,11 @@ def create_cgmes_dc_line_segment(cgmes_model: CgmesCircuit,
     dc_line_segment.description = mc_elm.code
 
     dc_line_segment.length = mc_elm.length if mc_elm.length is not None else 1.0
-    dc_line_segment.resistance = mc_elm.r
+    # Native DC lines use per-unit resistance; simplified HVDC lines use ohms.
+    if isinstance(mc_elm, gcdev.DcLine):
+        dc_line_segment.resistance = mc_elm.R * mc_elm.bus_from.Vnom ** 2 / sbase
+    else:
+        dc_line_segment.resistance = mc_elm.r
     dc_line_segment.inductance = 0.0
     dc_line_segment.capacitance = 0.0
     dc_line_segment.aggregate = False

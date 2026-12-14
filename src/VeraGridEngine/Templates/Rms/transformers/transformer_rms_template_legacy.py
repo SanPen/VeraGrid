@@ -307,7 +307,7 @@ def initialize_trafo_rms(trafo: Transformer2W, vf: VarFactory, Sbase: float = 10
     :param Sbase:
     :return:
     """
-    
+
     if not trafo.bus_from.rms_model.empty():
         use_phasor_template = any(v.ref == VarPowerFlowReferenceType.Vr for v in trafo.bus_from.rms_model.out_vars)
 

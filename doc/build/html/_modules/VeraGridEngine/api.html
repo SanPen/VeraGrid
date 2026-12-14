@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.api &mdash; VeraGrid 6.4.4 documentation</title>
+  <title>VeraGridEngine.api &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=f2c0b4ab"></script>
+      <script src="../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -44,9 +44,11 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/topology.html">🌵 Topology</a></li>
@@ -54,11 +56,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -68,15 +75,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../md_source/rms_simulations.html">📝 RMS simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../md_source/small_signal_stability.html">Small-Signal Stability Analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../md_source/emt_simulations.html">🔬 EMT simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -123,7 +127,6 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.DataStructures</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Topology</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Compilers</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.file_open</span><span class="w"> </span><span class="kn">import</span> <span class="n">FileOpen</span><span class="p">,</span> <span class="n">FileOpenOptions</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.file_save</span><span class="w"> </span><span class="kn">import</span> <span class="n">FileSave</span><span class="p">,</span> <span class="n">FileSavingOptions</span><span class="p">,</span> <span class="n">save_veragrid_multiverse</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.veragrid.remote</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">gather_model_as_jsons_for_communication</span><span class="p">,</span> <span class="n">RemoteInstruction</span><span class="p">,</span>
@@ -183,6 +186,7 @@
         <span class="n">file_name</span><span class="o">=</span><span class="n">filename</span><span class="p">,</span>
         <span class="n">options</span><span class="o">=</span><span class="n">FileSavingOptions</span><span class="p">(</span>
             <span class="n">sessions_data</span><span class="o">=</span><span class="nb">list</span><span class="p">()</span> <span class="k">if</span> <span class="n">drivers_to_save</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">drivers_to_save</span><span class="p">,</span>
+            <span class="n">scn_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
         <span class="p">),</span>
     <span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span></div>
 
@@ -201,6 +205,7 @@
         <span class="n">file_name</span><span class="o">=</span><span class="n">filename</span><span class="p">,</span>
         <span class="n">options</span><span class="o">=</span><span class="n">FileSavingOptions</span><span class="p">(</span>
             <span class="n">sessions_data</span><span class="o">=</span><span class="nb">list</span><span class="p">()</span> <span class="k">if</span> <span class="n">drivers_to_save</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">drivers_to_save</span><span class="p">,</span>
+            <span class="n">scn_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
         <span class="p">),</span>
         <span class="n">multiverse</span><span class="o">=</span><span class="n">mv</span>
     <span class="p">)</span></div>
@@ -246,7 +251,7 @@
     <span class="n">logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span>
 
     <span class="c1"># define the export options</span>
-    <span class="n">options</span> <span class="o">=</span> <span class="n">FileSavingOptions</span><span class="p">(</span><span class="n">file_type</span><span class="o">=</span><span class="n">FileType</span><span class="o">.</span><span class="n">CGMES</span><span class="p">)</span>
+    <span class="n">options</span> <span class="o">=</span> <span class="n">FileSavingOptions</span><span class="p">(</span><span class="n">file_type</span><span class="o">=</span><span class="n">FileType</span><span class="o">.</span><span class="n">CGMES</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">options</span><span class="o">.</span><span class="n">cgmes_one_file_per_profile</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">options</span><span class="o">.</span><span class="n">cgmes_profiles</span> <span class="o">=</span> <span class="p">[</span><span class="n">CgmesProfileType</span><span class="o">.</span><span class="n">EQ</span><span class="p">,</span>
                               <span class="n">CgmesProfileType</span><span class="o">.</span><span class="n">OP</span><span class="p">,</span>
@@ -280,18 +285,26 @@
 <a class="viewcode-back" href="../../rst_source/api/auto/VeraGridEngine.html#VeraGridEngine.api.power_flow">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">power_flow</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
                <span class="n">options</span><span class="p">:</span> <span class="n">PowerFlowOptions</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-               <span class="n">engine</span><span class="o">=</span><span class="n">EngineType</span><span class="o">.</span><span class="n">VeraGrid</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PowerFlowResults</span><span class="p">:</span>
+               <span class="n">engine</span><span class="p">:</span> <span class="n">EngineType</span> <span class="o">=</span> <span class="n">EngineType</span><span class="o">.</span><span class="n">VeraGrid</span><span class="p">,</span>
+               <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">apply_snapshot_reference_policy</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PowerFlowResults</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Run power flow on the snapshot</span>
+
 <span class="sd">    :param grid: MultiCircuit instance</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column to compile</span>
 <span class="sd">    :param options: PowerFlowOptions instance</span>
 <span class="sd">    :param engine: Engine to run with</span>
+<span class="sd">    :param apply_snapshot_reference_policy: Apply the grid&#39;s declared-reference policy for standalone VeraGrid</span>
+<span class="sd">        snapshots; shared precursor calculations can retain legacy PV promotion by passing ``False``.</span>
 <span class="sd">    :return: PowerFlowResults instance</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">options</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">options</span> <span class="o">=</span> <span class="n">PowerFlowOptions</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
 
-    <span class="n">driver</span> <span class="o">=</span> <span class="n">PowerFlowDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="n">engine</span><span class="p">)</span>
+    <span class="n">driver</span><span class="p">:</span> <span class="n">PowerFlowDriver</span> <span class="o">=</span> <span class="n">PowerFlowDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="n">engine</span><span class="p">,</span>
+                                             <span class="n">apply_snapshot_reference_policy</span><span class="o">=</span><span class="n">apply_snapshot_reference_policy</span><span class="p">)</span>
 
     <span class="n">driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
@@ -303,10 +316,12 @@
 <a class="viewcode-back" href="../../rst_source/api/auto/VeraGridEngine.html#VeraGridEngine.api.power_flow3ph">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">power_flow3ph</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
                   <span class="n">options</span><span class="p">:</span> <span class="n">PowerFlowOptions</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-                  <span class="n">engine</span><span class="o">=</span><span class="n">EngineType</span><span class="o">.</span><span class="n">VeraGrid</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PowerFlowResults3Ph</span><span class="p">:</span>
+                  <span class="n">engine</span><span class="o">=</span><span class="n">EngineType</span><span class="o">.</span><span class="n">VeraGrid</span><span class="p">,</span>
+                  <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PowerFlowResults3Ph</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Run power flow on the snapshot</span>
 <span class="sd">    :param grid: MultiCircuit instance</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column to compile</span>
 <span class="sd">    :param options: PowerFlowOptions instance</span>
 <span class="sd">    :param engine: Engine to run with</span>
 <span class="sd">    :return: PowerFlowResults instance</span>
@@ -325,6 +340,7 @@
 <div class="viewcode-block" id="power_flow3ph_ts">
 <a class="viewcode-back" href="../../rst_source/api/auto/VeraGridEngine.html#VeraGridEngine.api.power_flow3ph_ts">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">power_flow3ph_ts</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+                     <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                      <span class="n">options</span><span class="p">:</span> <span class="n">PowerFlowOptions</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                      <span class="n">time_indices</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">IntVec</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                      <span class="n">clustering_results</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">ClusteringResults</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -334,6 +350,7 @@
 <span class="sd">    Run three-phase power flow on the time series.</span>
 
 <span class="sd">    :param grid: MultiCircuit instance.</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column to compile.</span>
 <span class="sd">    :param options: PowerFlowOptions instance (optional).</span>
 <span class="sd">    :param time_indices: Array of time indices to simulate, if ``None`` all are used.</span>
 <span class="sd">    :param clustering_results: ClusteringResults (optional).</span>
@@ -349,6 +366,7 @@
     <span class="n">ti</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_all_time_indices</span><span class="p">()</span> <span class="k">if</span> <span class="n">time_indices</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">time_indices</span>
 
     <span class="n">driver</span> <span class="o">=</span> <span class="n">PowerFlowTimeSeriesDriver3Ph</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+                                          <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span>
                                           <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">,</span>
                                           <span class="n">time_indices</span><span class="o">=</span><span class="n">ti</span><span class="p">,</span>
                                           <span class="n">clustering_results</span><span class="o">=</span><span class="n">clustering_results</span><span class="p">,</span>
@@ -367,6 +385,7 @@
 <div class="viewcode-block" id="power_flow_ts">
 <a class="viewcode-back" href="../../rst_source/api/auto/VeraGridEngine.html#VeraGridEngine.api.power_flow_ts">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">power_flow_ts</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+                  <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                   <span class="n">options</span><span class="p">:</span> <span class="n">PowerFlowOptions</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                   <span class="n">time_indices</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">IntVec</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                   <span class="n">clustering_results</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">ClusteringResults</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -375,6 +394,7 @@
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Run power flow on the time series</span>
 <span class="sd">    :param grid: MultiCircuit instance</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column to compile</span>
 <span class="sd">    :param options: PowerFlowOptions instance (optional)</span>
 <span class="sd">    :param time_indices: Array of time indices to simulate, if None all are used (optional)</span>
 <span class="sd">    :param clustering_results: ClusteringResults (optional)</span>
@@ -390,6 +410,7 @@
 
     <span class="c1"># create the driver</span>
     <span class="n">driver</span> <span class="o">=</span> <span class="n">PowerFlowTimeSeriesDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+                                       <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span>
                                        <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">,</span>
                                        <span class="n">time_indices</span><span class="o">=</span><span class="n">ti</span><span class="p">,</span>
                                        <span class="n">clustering_results</span><span class="o">=</span><span class="n">clustering_results</span><span class="p">,</span>
@@ -407,6 +428,7 @@
 <div class="viewcode-block" id="linear_power_flow">
 <a class="viewcode-back" href="../../rst_source/api/auto/VeraGridEngine.html#VeraGridEngine.api.linear_power_flow">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">linear_power_flow</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+                      <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                       <span class="n">options</span><span class="p">:</span> <span class="n">LinearAnalysisOptions</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LinearAnalysisResults</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Run linear power flow on the snapshot</span>
@@ -418,7 +440,7 @@
         <span class="n">options</span> <span class="o">=</span> <span class="n">LinearAnalysisOptions</span><span class="p">()</span>
 
     <span class="c1"># snapshot</span>
-    <span class="n">sn_driver</span> <span class="o">=</span> <span class="n">LinearAnalysisDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span>
+    <span class="n">sn_driver</span> <span class="o">=</span> <span class="n">LinearAnalysisDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>  <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span>
     <span class="n">sn_driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
     <span class="k">return</span> <span class="n">sn_driver</span><span class="o">.</span><span class="n">results</span></div>
@@ -428,6 +450,7 @@
 <div class="viewcode-block" id="linear_power_flow_ts">
 <a class="viewcode-back" href="../../rst_source/api/auto/VeraGridEngine.html#VeraGridEngine.api.linear_power_flow_ts">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">linear_power_flow_ts</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+                         <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                          <span class="n">options</span><span class="p">:</span> <span class="n">LinearAnalysisOptions</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LinearAnalysisTimeSeriesResults</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Run linear power flow time series</span>
@@ -439,7 +462,7 @@
         <span class="n">options</span> <span class="o">=</span> <span class="n">LinearAnalysisOptions</span><span class="p">()</span>
 
     <span class="c1"># snapshot</span>
-    <span class="n">sn_driver</span> <span class="o">=</span> <span class="n">LinearAnalysisTimeSeriesDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span>
+    <span class="n">sn_driver</span> <span class="o">=</span> <span class="n">LinearAnalysisTimeSeriesDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span>
     <span class="n">sn_driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
     <span class="k">return</span> <span class="n">sn_driver</span><span class="o">.</span><span class="n">results</span></div>
@@ -449,6 +472,7 @@
 <div class="viewcode-block" id="short_circuit">
 <a class="viewcode-back" href="../../rst_source/api/auto/VeraGridEngine.html#VeraGridEngine.api.short_circuit">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">short_circuit</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+                  <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                   <span class="n">fault_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                   <span class="n">fault_type</span><span class="o">=</span><span class="n">FaultType</span><span class="o">.</span><span class="n">LG</span><span class="p">,</span>
                   <span class="n">pf_options</span><span class="p">:</span> <span class="n">PowerFlowOptions</span> <span class="o">=</span> <span class="n">PowerFlowOptions</span><span class="p">(),</span>
@@ -457,6 +481,7 @@
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Run short circuit</span>
 <span class="sd">    :param grid: MultiCircuit instance</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column to compile</span>
 <span class="sd">    :param fault_index: Bus fault index</span>
 <span class="sd">    :param fault_type: Short circuit FaultType</span>
 <span class="sd">    :param pf_options: Power Flow Options instance (optional)</span>
@@ -466,7 +491,11 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">pf_results</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">pf_results</span> <span class="o">=</span> <span class="n">power_flow</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
-                                <span class="n">options</span><span class="o">=</span><span class="n">pf_options</span><span class="p">)</span>
+                                <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span>
+                                <span class="n">options</span><span class="o">=</span><span class="n">pf_options</span><span class="p">,</span>
+                                <span class="n">apply_snapshot_reference_policy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
 
     <span class="n">sc_options</span> <span class="o">=</span> <span class="n">ShortCircuitOptions</span><span class="p">()</span>
 
@@ -493,6 +522,7 @@
 <div class="viewcode-block" id="continuation_power_flow">
 <a class="viewcode-back" href="../../rst_source/api/auto/VeraGridEngine.html#VeraGridEngine.api.continuation_power_flow">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">continuation_power_flow</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+                            <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                             <span class="n">options</span><span class="p">:</span> <span class="n">ContinuationPowerFlowOptions</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                             <span class="n">pf_options</span><span class="p">:</span> <span class="n">PowerFlowOptions</span> <span class="o">=</span> <span class="n">PowerFlowOptions</span><span class="p">(),</span>
                             <span class="n">pf_results</span><span class="p">:</span> <span class="n">PowerFlowResults</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -500,18 +530,22 @@
                             <span class="n">stop_at</span><span class="o">=</span><span class="n">CpfStopAt</span><span class="o">.</span><span class="n">Full</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ShortCircuitResults</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Run continuation power flow circuit</span>
+
 <span class="sd">    :param grid: MultiCircuit instance</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column to compile</span>
 <span class="sd">    :param options: ContinuationPowerFlowOptions instance (optional)</span>
 <span class="sd">    :param pf_options: Power Flow Options instance (optional)</span>
 <span class="sd">    :param pf_results: PowerFlowResults (optional, if none, a power flow is run)</span>
 <span class="sd">    :param factor: number or vector to multiply the base power injection to provide the loading direction.</span>
-<span class="sd">                    If a vector, it must be the same size as Sbus  (optional)</span>
+<span class="sd">        If a vector, it must be the same size as Sbus (optional).</span>
 <span class="sd">    :param stop_at: Where to stop [CpfStopAt.Full, Nose, ExtraOverloads] (optional)</span>
 <span class="sd">    :return: Short circuit results</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">pf_results</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">pf_results2</span> <span class="o">=</span> <span class="n">power_flow</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
-                                 <span class="n">options</span><span class="o">=</span><span class="n">pf_options</span><span class="p">)</span>
+                                 <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span>
+                                 <span class="n">options</span><span class="o">=</span><span class="n">pf_options</span><span class="p">,</span>
+                                 <span class="n">apply_snapshot_reference_policy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">pf_results2</span> <span class="o">=</span> <span class="n">pf_results</span>
 
@@ -540,7 +574,8 @@
     <span class="n">vc</span> <span class="o">=</span> <span class="n">ContinuationPowerFlowDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
                                      <span class="n">options</span><span class="o">=</span><span class="n">options2</span><span class="p">,</span>
                                      <span class="n">inputs</span><span class="o">=</span><span class="n">vc_inputs</span><span class="p">,</span>
-                                     <span class="n">pf_options</span><span class="o">=</span><span class="n">pf_options</span><span class="p">)</span>
+                                     <span class="n">pf_options</span><span class="o">=</span><span class="n">pf_options</span><span class="p">,</span>
+                                     <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
     <span class="n">vc</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
     <span class="k">return</span> <span class="n">vc</span><span class="o">.</span><span class="n">results</span></div>
@@ -550,6 +585,7 @@
 <div class="viewcode-block" id="nonlinear_opf">
 <a class="viewcode-back" href="../../rst_source/api/auto/VeraGridEngine.html#VeraGridEngine.api.nonlinear_opf">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">nonlinear_opf</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+                  <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                   <span class="n">opf_options</span><span class="p">:</span> <span class="n">OptimalPowerFlowOptions</span> <span class="o">=</span> <span class="n">OptimalPowerFlowOptions</span><span class="p">(),</span>
                   <span class="n">plot_error</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NonlinearOPFResults</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -557,12 +593,14 @@
 <span class="sd">    :param grid: MultiCircuit instance</span>
 <span class="sd">    :param opf_options: Optimal Power Flow Options instance (optional)</span>
 <span class="sd">    :param plot_error: Boolean that selects to plot error</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column to compile</span>
 <span class="sd">    :return: AC Optimal Power Flow results</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="n">acopf_res</span> <span class="o">=</span> <span class="n">run_nonlinear_opf</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
                                   <span class="n">opf_options</span><span class="o">=</span><span class="n">opf_options</span><span class="p">,</span>
-                                  <span class="n">plot_error</span><span class="o">=</span><span class="n">plot_error</span><span class="p">)</span>
+                                  <span class="n">plot_error</span><span class="o">=</span><span class="n">plot_error</span><span class="p">,</span>
+                                  <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">acopf_res</span></div>
 
@@ -571,11 +609,13 @@
 <div class="viewcode-block" id="linear_opf">
 <a class="viewcode-back" href="../../rst_source/api/auto/VeraGridEngine.html#VeraGridEngine.api.linear_opf">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">linear_opf</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+               <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                <span class="n">options</span><span class="p">:</span> <span class="n">OptimalPowerFlowOptions</span> <span class="o">=</span> <span class="n">OptimalPowerFlowOptions</span><span class="p">())</span> <span class="o">-&gt;</span> <span class="n">OptimalPowerFlowResults</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Run Linear Optimal Power Flow</span>
 <span class="sd">    :param grid: MultiCircuit instance</span>
 <span class="sd">    :param options: Optimal Power Flow Options instance (optional)</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column to compile</span>
 <span class="sd">    :return: Linear Optimal Power Flow results</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
@@ -590,6 +630,7 @@
 <div class="viewcode-block" id="simple_opf">
 <a class="viewcode-back" href="../../rst_source/api/auto/VeraGridEngine.html#VeraGridEngine.api.simple_opf">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">simple_opf</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+               <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                <span class="n">options</span><span class="p">:</span> <span class="n">OptimalPowerFlowOptions</span> <span class="o">=</span> <span class="n">OptimalPowerFlowOptions</span><span class="p">(</span>
                    <span class="n">solver</span><span class="o">=</span><span class="n">SolverType</span><span class="o">.</span><span class="n">GREEDY_DISPATCH_OPF</span><span class="p">,</span>
                <span class="p">))</span> <span class="o">-&gt;</span> <span class="n">OptimalPowerFlowResults</span><span class="p">:</span>
@@ -597,6 +638,7 @@
 <span class="sd">    Run Linear Optimal Power Flow</span>
 <span class="sd">    :param grid: MultiCircuit instance</span>
 <span class="sd">    :param options: Optimal Power Flow Options instance (optional)</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column to compile</span>
 <span class="sd">    :return: Linear Optimal Power Flow results</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
@@ -611,6 +653,7 @@
 <div class="viewcode-block" id="balanced_pf">
 <a class="viewcode-back" href="../../rst_source/api/auto/VeraGridEngine.html#VeraGridEngine.api.balanced_pf">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">balanced_pf</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+                <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                 <span class="n">options</span><span class="p">:</span> <span class="n">PowerFlowOptions</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                 <span class="n">opf_options</span><span class="p">:</span> <span class="n">OptimalPowerFlowOptions</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                 <span class="n">engine</span><span class="o">=</span><span class="n">EngineType</span><span class="o">.</span><span class="n">VeraGrid</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PowerFlowResults</span><span class="p">:</span>
@@ -620,6 +663,7 @@
 <span class="sd">    :param options: PowerFlowOptions (optional)</span>
 <span class="sd">    :param opf_options: Optimal Power Flow Options instance (optional)</span>
 <span class="sd">    :param engine: EngineType (optional)</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column to compile</span>
 <span class="sd">    :return: PowerFlowResults instance</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">opf_options</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -635,7 +679,8 @@
     <span class="n">driver_</span> <span class="o">=</span> <span class="n">PowerFlowDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
                              <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">,</span>
                              <span class="n">opf_results</span><span class="o">=</span><span class="n">opf_driver_</span><span class="o">.</span><span class="n">results</span><span class="p">,</span>
-                             <span class="n">engine</span><span class="o">=</span><span class="n">engine</span><span class="p">)</span>
+                             <span class="n">engine</span><span class="o">=</span><span class="n">engine</span><span class="p">,</span>
+<span class="p">)</span>
 
     <span class="n">driver_</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
@@ -646,6 +691,7 @@
 <div class="viewcode-block" id="contingencies_ts">
 <a class="viewcode-back" href="../../rst_source/api/auto/VeraGridEngine.html#VeraGridEngine.api.contingencies_ts">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">contingencies_ts</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+                     <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                      <span class="n">use_clustering</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
                      <span class="n">n_points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
                      <span class="n">use_srap</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
@@ -674,7 +720,10 @@
 
     <span class="k">if</span> <span class="n">use_clustering</span><span class="p">:</span>
         <span class="n">options_clustering</span> <span class="o">=</span> <span class="n">ClusteringAnalysisOptions</span><span class="p">(</span><span class="n">n_points</span><span class="o">=</span><span class="n">n_points</span><span class="p">)</span>
-        <span class="n">driver_clustering</span> <span class="o">=</span> <span class="n">ClusteringDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options_clustering</span><span class="p">)</span>
+        <span class="n">driver_clustering</span> <span class="o">=</span> <span class="n">ClusteringDriver</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span>
+            <span class="n">options</span><span class="o">=</span><span class="n">options_clustering</span><span class="p">,</span>
+            <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
         <span class="n">driver_clustering</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
         <span class="n">clustering_results_</span> <span class="o">=</span> <span class="n">driver_clustering</span><span class="o">.</span><span class="n">results</span>
     <span class="k">else</span><span class="p">:</span>
@@ -698,6 +747,7 @@
     <span class="c1"># declare the contingency drivers</span>
     <span class="n">driver_contingencies</span> <span class="o">=</span> <span class="n">ContingencyAnalysisTimeSeriesDriver</span><span class="p">(</span>
         <span class="n">grid</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span>
+        <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span>
         <span class="n">options</span><span class="o">=</span><span class="n">options_contingencies</span><span class="p">,</span>
         <span class="n">time_indices</span><span class="o">=</span><span class="n">circuit</span><span class="o">.</span><span class="n">get_all_time_indices</span><span class="p">(),</span>
         <span class="n">clustering_results</span><span class="o">=</span><span class="n">clustering_results_</span>
@@ -717,11 +767,13 @@
 <div class="viewcode-block" id="contingency_analysis">
 <a class="viewcode-back" href="../../rst_source/api/auto/VeraGridEngine.html#VeraGridEngine.api.contingency_analysis">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">contingency_analysis</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+                         <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                          <span class="n">options</span><span class="p">:</span> <span class="n">ContingencyAnalysisOptions</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ContingencyAnalysisResults</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 
 <span class="sd">    :param grid:</span>
 <span class="sd">    :param options:</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column to analyze.</span>
 <span class="sd">    :return:</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">pf_options</span> <span class="o">=</span> <span class="n">PowerFlowOptions</span><span class="p">(</span><span class="n">solver_type</span><span class="o">=</span><span class="n">SolverType</span><span class="o">.</span><span class="n">NR</span><span class="p">)</span>
@@ -750,7 +802,8 @@
 
     <span class="n">simulation</span> <span class="o">=</span> <span class="n">ContingencyAnalysisDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
                                            <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">,</span>
-                                           <span class="n">linear_multiple_contingencies</span><span class="o">=</span><span class="n">linear_multiple_contingencies</span><span class="p">)</span>
+                                           <span class="n">linear_multiple_contingencies</span><span class="o">=</span><span class="n">linear_multiple_contingencies</span><span class="p">,</span>
+                                           <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
 
     <span class="n">simulation</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
@@ -760,17 +813,53 @@
 
 <div class="viewcode-block" id="clustering">
 <a class="viewcode-back" href="../../rst_source/api/auto/VeraGridEngine.html#VeraGridEngine.api.clustering">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">clustering</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">n_points</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ClusteringResults</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">clustering</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n_points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ClusteringResults</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Perform a clustering analysis for time series</span>
 <span class="sd">    This will analyze the loads and non dispatchable generation to get the time</span>
 <span class="sd">    indices that best represent the whole time series. It included each sample probability</span>
 <span class="sd">    :param circuit: MultiCircuit</span>
 <span class="sd">    :param n_points: number of clustering points</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column to cluster.</span>
 <span class="sd">    :return: ClusteringResults</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">opts</span> <span class="o">=</span> <span class="n">ClusteringAnalysisOptions</span><span class="p">(</span><span class="n">n_points</span><span class="p">)</span>
-    <span class="n">drv</span> <span class="o">=</span> <span class="n">ClusteringDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">opts</span><span class="p">)</span>
+    <span class="n">drv</span> <span class="o">=</span> <span class="n">ClusteringDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">opts</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
+    <span class="n">drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span></div>
+
+
+
+<div class="viewcode-block" id="sddp">
+<a class="viewcode-back" href="../../rst_source/api/auto/VeraGridEngine.html#VeraGridEngine.api.sddp">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sddp</span><span class="p">(</span>
+    <span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+    <span class="n">options</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">SddpOptions</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">time_indices</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">IntVec</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">clustering_results</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">ClusteringResults</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SddpResults</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Run Stochastic Dual Dynamic Programming (SDDP) to compute future water values,</span>
+<span class="sd">    battery electricity values, and multi-stage stochastic dispatch.</span>
+
+<span class="sd">    :param grid: MultiCircuit instance with time series and optional stochastic scenarios.</span>
+<span class="sd">    :param options: SddpOptions configuration (optional).</span>
+<span class="sd">    :param time_indices: Optional subset of time indices to simulate.</span>
+<span class="sd">    :param clustering_results: Optional clustering results.</span>
+<span class="sd">    :return: SddpResults instance.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">opts</span><span class="p">:</span> <span class="n">SddpOptions</span>
+    <span class="k">if</span> <span class="n">options</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">opts</span> <span class="o">=</span> <span class="n">SddpOptions</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">opts</span> <span class="o">=</span> <span class="n">options</span>
+
+    <span class="n">drv</span><span class="p">:</span> <span class="n">SddpDriver</span> <span class="o">=</span> <span class="n">SddpDriver</span><span class="p">(</span>
+        <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+        <span class="n">options</span><span class="o">=</span><span class="n">opts</span><span class="p">,</span>
+        <span class="n">time_indices</span><span class="o">=</span><span class="n">time_indices</span><span class="p">,</span>
+        <span class="n">clustering_results</span><span class="o">=</span><span class="n">clustering_results</span><span class="p">,</span>
+    <span class="p">)</span>
     <span class="n">drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span></div>
 

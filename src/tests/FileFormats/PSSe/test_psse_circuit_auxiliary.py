@@ -26,7 +26,7 @@ from VeraGridEngine.IO.raw.versioned.v35.bus import RawBusV35
 
 
 def write_auxiliary_inputs(directory: Path, version: int) -> tuple[Path, ...]:
-    """Create one nonempty manual-derived input per auxiliary format.
+    """Create one nonempty format-specific input per auxiliary format.
 
     :param directory: Temporary fixture directory.
     :param version: Explicit PSS/E major revision.
@@ -254,7 +254,9 @@ def test_raw_and_rawx_export_preserve_network_schema_and_report_omission(tmp_pat
     logger: Logger = Logger()
     write_rawx(str(rawx_path), circuit, logger)
     payload: dict = json.loads(rawx_path.read_text())
-    assert set(payload['network']) == set(circuit.get_rawx_dict())
+    expected_fields: set[str] = set(circuit.get_rawx_dict())
+    expected_fields.add('caseid')
+    assert set(payload['network']) == expected_fields
     assert 'sub_files' not in payload['network'] and '' not in payload['network']
     assert payload['network']['bus']['data'][0][1] == 1
     assert any(entry.device == 'case.sub' for entry in logger.entries)

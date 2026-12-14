@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SynchronousCompensatorEditorWidget</class>
+ <widget class="QWidget" name="SynchronousCompensatorEditorWidget">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>440</width><height>460</height></rect>
+  </property>
+  <property name="windowTitle"><string>Synchronous Compensator</string></property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="controlGroupBox">
+     <property name="title"><string>Control &amp; Ratings</string></property>
+     <layout class="QFormLayout" name="controlFormLayout">
+      <item row="0" column="0"><widget class="QLabel" name="isControlledLabel"><property name="text"><string>Voltage control</string></property></widget></item>
+      <item row="0" column="1"><widget class="QCheckBox" name="isControlledCheckBox"><property name="text"><string>Regulate Vset</string></property></widget></item>
+      <item row="1" column="0"><widget class="QLabel" name="vsetLabel"><property name="text"><string>Vset (p.u.)</string></property></widget></item>
+      <item row="1" column="1"><widget class="QDoubleSpinBox" name="vsetSpinBox"><property name="decimals"><number>4</number></property><property name="minimum"><double>0.0</double></property><property name="maximum"><double>2.0</double></property><property name="singleStep"><double>0.01</double></property></widget></item>
+      <item row="2" column="0"><widget class="QLabel" name="qsetLabel"><property name="text"><string>Qset (MVAr)</string></property></widget></item>
+      <item row="2" column="1"><widget class="QDoubleSpinBox" name="qsetSpinBox"><property name="decimals"><number>3</number></property><property name="minimum"><double>-99999.0</double></property><property name="maximum"><double>99999.0</double></property></widget></item>
+      <item row="3" column="0"><widget class="QLabel" name="qminLabel"><property name="text"><string>Qmin (MVAr)</string></property></widget></item>
+      <item row="3" column="1"><widget class="QDoubleSpinBox" name="qminSpinBox"><property name="decimals"><number>3</number></property><property name="minimum"><double>-99999.0</double></property><property name="maximum"><double>99999.0</double></property></widget></item>
+      <item row="4" column="0"><widget class="QLabel" name="qmaxLabel"><property name="text"><string>Qmax (MVAr)</string></property></widget></item>
+      <item row="4" column="1"><widget class="QDoubleSpinBox" name="qmaxSpinBox"><property name="decimals"><number>3</number></property><property name="minimum"><double>-99999.0</double></property><property name="maximum"><double>99999.0</double></property></widget></item>
+      <item row="5" column="0"><widget class="QLabel" name="snomLabel"><property name="text"><string>Snom (MVA)</string></property></widget></item>
+      <item row="5" column="1"><widget class="QDoubleSpinBox" name="snomSpinBox"><property name="decimals"><number>3</number></property><property name="minimum"><double>0.0</double></property><property name="maximum"><double>99999.0</double></property></widget></item>
+      <item row="6" column="0"><widget class="QLabel" name="hLabel"><property name="text"><string>Inertia H (s)</string></property></widget></item>
+      <item row="6" column="1"><widget class="QDoubleSpinBox" name="hSpinBox"><property name="decimals"><number>3</number></property><property name="minimum"><double>0.0</double></property><property name="maximum"><double>1000.0</double></property></widget></item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="seqGroupBox">
+     <property name="title"><string>Sequence Impedances (p.u. on Snom)</string></property>
+     <layout class="QFormLayout" name="seqFormLayout">
+      <item row="0" column="0"><widget class="QLabel" name="r1Label"><property name="text"><string>R1</string></property></widget></item>
+      <item row="0" column="1"><widget class="QDoubleSpinBox" name="r1SpinBox"><property name="decimals"><number>5</number></property><property name="maximum"><double>100.0</double></property></widget></item>
+      <item row="1" column="0"><widget class="QLabel" name="x1Label"><property name="text"><string>X1</string></property></widget></item>
+      <item row="1" column="1"><widget class="QDoubleSpinBox" name="x1SpinBox"><property name="decimals"><number>5</number></property><property name="maximum"><double>100.0</double></property></widget></item>
+      <item row="2" column="0"><widget class="QLabel" name="r0Label"><property name="text"><string>R0</string></property></widget></item>
+      <item row="2" column="1"><widget class="QDoubleSpinBox" name="r0SpinBox"><property name="decimals"><number>5</number></property><property name="maximum"><double>100.0</double></property></widget></item>
+      <item row="3" column="0"><widget class="QLabel" name="x0Label"><property name="text"><string>X0</string></property></widget></item>
+      <item row="3" column="1"><widget class="QDoubleSpinBox" name="x0SpinBox"><property name="decimals"><number>5</number></property><property name="maximum"><double>100.0</double></property></widget></item>
+      <item row="4" column="0"><widget class="QLabel" name="r2Label"><property name="text"><string>R2</string></property></widget></item>
+      <item row="4" column="1"><widget class="QDoubleSpinBox" name="r2SpinBox"><property name="decimals"><number>5</number></property><property name="maximum"><double>100.0</double></property></widget></item>
+      <item row="5" column="0"><widget class="QLabel" name="x2Label"><property name="text"><string>X2</string></property></widget></item>
+      <item row="5" column="1"><widget class="QDoubleSpinBox" name="x2SpinBox"><property name="decimals"><number>5</number></property><property name="maximum"><double>100.0</double></property></widget></item>
+     </layout>
+    </widget>
+   </item>
+   <item><spacer name="verticalSpacer"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item>
+   <item>
+    <layout class="QHBoxLayout" name="buttonLayout">
+     <item><spacer name="horizontalSpacer"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+     <item><widget class="QPushButton" name="acceptButton"><property name="text"><string>Apply</string></property></widget></item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

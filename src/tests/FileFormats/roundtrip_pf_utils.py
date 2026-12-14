@@ -83,6 +83,7 @@ def build_branch_active_power_map(circuit: MultiCircuit,
 def run_export_roundtrip_power_flow_test(import_file_name: str,
                                          export_file_name: str,
                                          export_func: Callable[[MultiCircuit, str], None],
+                                         scn_idx: int,
                                          voltage_atol: float = 1e-4,
                                          flow_atol: float = 1e-2) -> None:
     """
@@ -98,13 +99,15 @@ def run_export_roundtrip_power_flow_test(import_file_name: str,
     source_grid: MultiCircuit = gce.open_file(import_file_name)
     power_flow_options: PowerFlowOptions = create_roundtrip_power_flow_options()
 
-    source_results: PowerFlowResults = gce.power_flow(source_grid, power_flow_options)
+    source_results: PowerFlowResults = gce.power_flow(source_grid, power_flow_options,
+                                                       scn_idx=scn_idx)
     assert source_results.converged
 
     export_func(source_grid, export_file_name)
 
     roundtrip_grid: MultiCircuit = gce.open_file(export_file_name)
-    roundtrip_results: PowerFlowResults = gce.power_flow(roundtrip_grid, power_flow_options)
+    roundtrip_results: PowerFlowResults = gce.power_flow(roundtrip_grid, power_flow_options,
+                                                          scn_idx=scn_idx)
     assert roundtrip_results.converged
 
     source_voltage_map: Dict[Tuple[str, int], float] = build_bus_voltage_map(circuit=source_grid,

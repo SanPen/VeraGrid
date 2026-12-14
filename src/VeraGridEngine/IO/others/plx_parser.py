@@ -9,8 +9,9 @@ import numpy as np
 from enum import Enum
 import zipfile
 from xml.etree import cElementTree as ElementTree
-from VeraGridEngine.Devices import Bus, Generator, Load, Transformer2W, Line
+from VeraGridEngine.Devices import Bus, Generator, Load, Transformer2W, Line, Area, Zone
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
+from VeraGridEngine.basic_structures import Logger
 
 
 class XmlDictConfig(dict):
@@ -434,7 +435,7 @@ class PlxModel:
             if ':' in path:
                 final_path = path
             else:
-                final_path = os.path.join(self.directory, path)
+                final_path = os.path.join(self.directory, path.replace('\\', os.sep))
 
             if os.path.exists(final_path):
                 df = pd.read_csv(final_path)
@@ -508,7 +509,10 @@ class PlxModel:
 
         print('Reading Properties...')
         properties = excel.parse(sheet_name='Properties')
-        properties.rename(columns={'filename': 'path'})
+        if 'path' not in properties.columns and 'filename' in properties.columns:
+            properties['path'] = properties['filename']
+        else:
+            pass
         excel.close()
 
         # file_dict = {row['child_object']: row['filename'] for i, row in properties.iterrows()}
@@ -710,10 +714,10 @@ class PlxModel:
                     self.branches_by_type[cls][name].units = float(row['value'])
 
                 elif prop == 'Resistance':
-                    self.branches_by_type[cls][name].R = float(row['value'])
+                    self.branches_by_type[cls][name].r = float(row['value'])
 
                 elif prop == 'Reactance':
-                    self.branches_by_type[cls][name].X = float(row['value'])
+                    self.branches_by_type[cls][name].x = float(row['value'])
 
                 elif prop == 'Max Flow':
                     self.branches_by_type[cls][name].rate_max = float(row['value'])
@@ -789,7 +793,7 @@ class PlxModel:
         z.update(self.transformers)
         return z
 
-    def get_branch_ratings(self, n=None):
+    def get_branch_ratings(self, n=None, timestamps=None):
         """
         Get DataFrame with the dynamic branch ratings
         :param n: number of time steps to extrapolate the profile
@@ -822,17 +826,30 @@ class PlxModel:
 
         if n is None:
             return df
+        elif df is None:
+            return pd.DataFrame(index=range(n))
+        else:
+            pass
 
         # generate dates from the stupid plexos index
-        for i, val in enumerate(df.index.values):
-            m = val.replace('M', '').split('-')[0]
-            df.index.values[i] = datetime(2000, int(m), 1)
+        df.index = pd.DatetimeIndex([datetime(2000, int(str(val).replace('M', '').split('-')[0]), 1)
+                                     for val in df.index])
 
-        # generate new index according to the number of elements n
-        new_index = [datetime(2000, 1, 1) + timedelta(hours=i) for i in range(n)]
+        # Map recurring monthly patterns onto the actual results calendar.
+        if timestamps is not None:
+            new_index = [datetime(2000, timestamp.month, timestamp.day, timestamp.hour,
+                                  timestamp.minute, timestamp.second) for timestamp in timestamps]
+        else:
+            new_index = [datetime(2000, 1, 1) + timedelta(hours=i) for i in range(n)]
 
         # forward fill...
-        df2 = df.reindex(new_index).ffill()
+        if timestamps is not None:
+            previous = df.copy()
+            previous.index = previous.index - pd.DateOffset(years=1)
+            expanded = pd.concat([previous, df]).sort_index()
+            df2 = expanded.reindex(expanded.index.union(pd.DatetimeIndex(new_index))).sort_index().ffill().reindex(new_index)
+        else:
+            df2 = df.reindex(new_index).ffill()
 
         return df2
 
@@ -845,7 +862,6 @@ def get_st_generation_sent_out(plexos_results_folder):
     """
     fname = os.path.join(plexos_results_folder, 'Interval', 'ST Generator.Generation Sent Out.csv')
 
-    df = pd.read_csv(fname, index_col='DATETIME')
     df = pd.read_csv(fname, index_col='DATETIME')
 
     return df
@@ -868,7 +884,8 @@ def get_st_node_load(plexos_results_folder, parse_dates=False):
     return df
 
 
-def plx_to_veragrid(mdl: PlxModel, plexos_results_folder, time_indices=None, text_func=None, prog_func=None):
+def plx_to_veragrid(mdl: PlxModel, plexos_results_folder, time_indices=None, text_func=None, prog_func=None,
+                   logger: Logger | None = None):
     """
     Reads plexos model with results and creates a VeraGrid model
     :param mdl: Plexos model instance
@@ -876,21 +893,29 @@ def plx_to_veragrid(mdl: PlxModel, plexos_results_folder, time_indices=None, tex
     :param time_indices: time indices to sample
     :param text_func:
     :param prog_func:
+    :param logger: Optional destination for conversion warnings.
     :return: MultiCircuit instance
     """
     gen_df = get_st_generation_sent_out(plexos_results_folder=plexos_results_folder)
     load_df = get_st_node_load(plexos_results_folder=plexos_results_folder)
-    rating_df = mdl.get_branch_ratings(n=load_df.shape[0])
+    generation_times = pd.to_datetime(gen_df.index)
+    load_times = pd.to_datetime(load_df.index)
+    if not generation_times.equals(load_times):
+        raise ValueError('PLEXOS generation and load result timestamps do not match')
+    else:
+        pass
+    rating_df = mdl.get_branch_ratings(n=load_df.shape[0], timestamps=load_times)
+    if logger is not None and rating_df is not None and len(rating_df.columns) > 0:
+        logger.add_warning('PLEXOS branch rating patterns are interpreted as monthly values; day and period distinctions are not preserved')
+    else:
+        pass
 
     circuit = MultiCircuit()
     circuit.name = 'Grid from PLEXOS model'
     circuit.comments = 'Grid from PLEXOS model'
     # keep the time profile
 
-    if 'DATETIME' in gen_df.columns.values:
-        t = pd.to_datetime(gen_df['DATETIME']).values
-    else:
-        t = gen_df.index.values
+    t = generation_times
 
     if time_indices is not None:
         circuit.time_profile = t[time_indices]
@@ -902,12 +927,34 @@ def plx_to_veragrid(mdl: PlxModel, plexos_results_folder, time_indices=None, tex
 
     # add the buses and the loads (in plexos there is only one load per bus)
     bus_dict = dict()
+    areas: dict[str, Area] = dict()
+    zones: dict[str, Zone] = dict()
+    if logger is not None:
+        logger.add_warning('PLEXOS load results contain no reactive power; Q is estimated as 0.8 times P')
+    else:
+        pass
     for name, elm in mdl.nodes.items():
+        region_name: str = elm.region.name if isinstance(elm.region, PlxRegion) else str(elm.region)
+        zone_name: str = elm.zone.name if isinstance(elm.zone, PlxZone) else str(elm.zone)
+        area: Area | None = areas.get(region_name, None)
+        if area is None and region_name:
+            area = Area(name=region_name)
+            areas[region_name] = area
+            circuit.add_area(area)
+        else:
+            pass
+        zone: Zone | None = zones.get(zone_name, None)
+        if zone is None and zone_name:
+            zone = Zone(name=zone_name)
+            zones[zone_name] = zone
+            circuit.add_zone(zone)
+        else:
+            pass
         bus = Bus(name=name, Vnom=elm.voltage,
-                  latitude=elm.longitude,
-                  longitude=-elm.latitude,
-                  area=elm.region.name,
-                  zone=elm.zone.name)
+                  latitude=elm.latitude,
+                  longitude=elm.longitude,
+                  area=area,
+                  zone=zone)
 
         # add the bus to the buses dictionary
         bus_dict[name] = bus
@@ -970,6 +1017,10 @@ def plx_to_veragrid(mdl: PlxModel, plexos_results_folder, time_indices=None, tex
 
         if name in rating_df.columns.values:
             profile = rating_df[name].values
+            if time_indices is not None:
+                profile = profile[time_indices]
+            else:
+                pass
             rating = profile.max()
         else:
             profile = None
@@ -979,10 +1030,13 @@ def plx_to_veragrid(mdl: PlxModel, plexos_results_folder, time_indices=None, tex
                   bus_to=bus_t,
                   name=name,
                   active=elm.units,
-                  r=elm.R,
-                  x=elm.X,
+                  r=elm.r,
+                  x=elm.x,
                   rate=rating)
-        br.rate_prof = profile
+        if profile is not None:
+            br.rate_prof = profile
+        else:
+            pass
         br.ensure_profiles_exist(circuit.time_profile)
         circuit.add_line(br)
 
@@ -1000,6 +1054,10 @@ def plx_to_veragrid(mdl: PlxModel, plexos_results_folder, time_indices=None, tex
 
         if name in rating_df.columns.values:
             profile = rating_df[name].values
+            if time_indices is not None:
+                profile = profile[time_indices]
+            else:
+                pass
             rating = profile.max()
         else:
             profile = None
@@ -1009,10 +1067,13 @@ def plx_to_veragrid(mdl: PlxModel, plexos_results_folder, time_indices=None, tex
                            bus_to=bus_t,
                            name=name,
                            active=elm.units,
-                           r=elm.R,
-                           x=elm.X,
+                           r=elm.r,
+                           x=elm.x,
                            rate=rating)
-        br.rate_prof = profile
+        if profile is not None:
+            br.rate_prof = profile
+        else:
+            pass
         br.ensure_profiles_exist(circuit.time_profile)
         circuit.add_transformer2w(br)
 

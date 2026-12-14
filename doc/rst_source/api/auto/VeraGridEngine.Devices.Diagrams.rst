@@ -20,6 +20,22 @@ VeraGridEngine.Devices.Diagrams.block\_diagram module
    :show-inheritance:
    :undoc-members:
 
+VeraGridEngine.Devices.Diagrams.diagram\_group module
+-----------------------------------------------------
+
+.. automodule:: VeraGridEngine.Devices.Diagrams.diagram_group
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Devices.Diagrams.diagram\_tree module
+----------------------------------------------------
+
+.. automodule:: VeraGridEngine.Devices.Diagrams.diagram_tree
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.Devices.Diagrams.graphic\_location module
 --------------------------------------------------------
 

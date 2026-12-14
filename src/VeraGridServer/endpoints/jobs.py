@@ -72,7 +72,12 @@ async def process_json_data(json_data: Dict[str, Dict[str, Dict[str, str]]]):
           f'nbr{grid.get_branch_number(add_vsc=False, add_hvdc=False, add_switch=True)}')
 
     if 'instruction' in json_data:
-        instruction = RemoteInstruction(data=json_data['instruction'])
+        instruction_data: Dict[str, str] = json_data['instruction']
+        instruction = RemoteInstruction(
+            operation=None,
+            scn_idx=int(instruction_data['scn_idx']),
+            data=instruction_data,
+        )
 
         job = RemoteJob(grid=grid, instruction=instruction)
 
@@ -133,7 +138,12 @@ async def upload_job(json_data: dict, background_tasks: BackgroundTasks):
           f'nbr{grid.get_branch_number(add_vsc=False, add_hvdc=False, add_switch=True)}')
 
     if 'instruction' in json_data:
-        instruction = RemoteInstruction(data=json_data['instruction'])
+        instruction_data: Dict[str, str] = json_data['instruction']
+        instruction = RemoteInstruction(
+            operation=None,
+            scn_idx=int(instruction_data['scn_idx']),
+            data=instruction_data,
+        )
 
         job = RemoteJob(grid=grid, instruction=instruction)
 

@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""PSS/E 36 SEQ layout: POM 33 §5.5.1 / DataFormats sequence chapters.
+"""PSS/E 36 SEQ layout.
 
 35 profile targets 35.2; converter sections differ from earlier minor releases.
 """

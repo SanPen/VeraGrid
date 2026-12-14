@@ -17,7 +17,7 @@ from VeraGridEngine.IO.sienna.devices.format_version import (SiennaFormatProfile
 from VeraGridEngine.IO.sienna.devices.operations.branch.line import SiennaLine, parse_sienna_line
 from VeraGridEngine.IO.sienna.devices.core.topology.load_zone import SiennaLoadZone, parse_sienna_load_zone
 from VeraGridEngine.IO.sienna.devices.operations.static_injection.power_load import SiennaPowerLoad, parse_sienna_power_load
-from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind, parse_sienna_schema_object
-from VeraGridEngine.IO.sienna.devices.schema_registry import get_sienna_object_parser, get_sienna_object_parsers
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind
+from VeraGridEngine.IO.sienna.devices.schema_registry import get_sienna_object_parser, get_sienna_object_parsers, parse_sienna_schema_object
 from VeraGridEngine.IO.sienna.devices.writer_registry import get_sienna_object_writers, write_sienna_schema_object
 from VeraGridEngine.IO.sienna.devices.system_document import SiennaSystemDocument, sienna_system_document_to_json

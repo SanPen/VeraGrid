@@ -12,7 +12,7 @@ import pytest
 
 from VeraGridEngine.enumerations import IeeeCigreDllPlatform, NativeModelInterface
 from VeraGridEngine.IO.manufacturer_native.binary_validation import (
-    _inspect_native_binary,
+    inspect_native_binary,
     inspect_windows_pe_machine,
 )
 from VeraGridEngine.IO.manufacturer_native.inspection import (
@@ -38,7 +38,7 @@ def test_pe32_fixture_matches_only_windows_x86() -> None:
     assert inspect_windows_pe_machine(data) == 0x014c
     byte_size: int
     imports: tuple[str, ...]
-    byte_size, imports = _inspect_native_binary(
+    byte_size, imports = inspect_native_binary(
         fixture,
         IeeeCigreDllPlatform.WINDOWS_X86,
         64 * 1024 * 1024,
@@ -46,7 +46,7 @@ def test_pe32_fixture_matches_only_windows_x86() -> None:
     assert byte_size == len(data)
     assert "kernel32.dll" in imports
     with pytest.raises(ValueError, match="machine does not match"):
-        _inspect_native_binary(
+        inspect_native_binary(
             fixture,
             IeeeCigreDllPlatform.WINDOWS_X64,
             64 * 1024 * 1024,

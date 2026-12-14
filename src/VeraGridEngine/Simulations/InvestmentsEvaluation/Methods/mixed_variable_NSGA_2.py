@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: MPL-2.0
 from typing import Callable, List, Dict, Union
 import numpy as np
+import pandas as pd
 from pymoo.core.mixed import MixedVariableGA
 from pymoo.algorithms.moo.nsga2 import RankAndCrowding
 # from pymoo.decomposition.asf import ASF
@@ -204,7 +205,6 @@ def NSGA_2(grid: MultiCircuit,
     # decomp = ASF()
     # I = decomp(res.F, weights).argmin()
 
-    import pandas as pd
     dff = pd.DataFrame(res.F)
     dff.to_excel('nsga.xlsx')
     return res.X, res.F

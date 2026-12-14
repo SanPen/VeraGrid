@@ -1,0 +1,262 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>ExportShell</class>
+ <widget class="QDialog" name="ExportShell">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>920</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Export</string>
+  </property>
+  <property name="windowIcon">
+   <iconset resource="../Icons/icons.qrc">
+    <normaloff>:/Icons/icons/export_pickle.png</normaloff>:/Icons/icons/export_pickle.png</iconset>
+  </property>
+  <layout class="QHBoxLayout" name="horizontalLayout">
+   <item>
+    <widget class="QSplitter" name="exportSplitter">
+     <property name="orientation">
+      <enum>Qt::Orientation::Horizontal</enum>
+     </property>
+     <widget class="QTreeWidget" name="exportTreeWidget">
+      <property name="minimumSize">
+       <size>
+        <width>180</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="iconSize">
+       <size>
+        <width>20</width>
+        <height>20</height>
+       </size>
+      </property>
+      <property name="headerHidden">
+       <bool>true</bool>
+      </property>
+      <column>
+       <property name="text">
+        <string>1</string>
+       </property>
+      </column>
+      <item>
+       <property name="text">
+        <string>Grid Formats</string>
+       </property>
+       <property name="icon">
+        <iconset resource="../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/export_pickle.png</normaloff>:/Icons/icons/export_pickle.png</iconset>
+       </property>
+       <item>
+        <property name="text">
+         <string>CGMES</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/cgmes.png</normaloff>:/Icons/icons/cgmes.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>UCTE</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/cgmes.png</normaloff>:/Icons/icons/cgmes.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>CIM</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/cim.png</normaloff>:/Icons/icons/cim.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>PSS/e (RAW / RAWX)</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/psse.png</normaloff>:/Icons/icons/psse.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>PowerFactory (DGS)</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/pfdgs.png</normaloff>:/Icons/icons/pfdgs.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>MATPOWER</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/matpower.png</normaloff>:/Icons/icons/matpower.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Power Grid Models</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/pgm.png</normaloff>:/Icons/icons/pgm.png</iconset>
+        </property>
+       </item>
+      </item>
+      <item>
+       <property name="text">
+        <string>VeraGrid Formats</string>
+       </property>
+       <property name="icon">
+        <iconset resource="../Icons/icons.qrc">
+         <normaloff>:/Program icon/icons/VeraGrid_icon.png</normaloff>:/Program icon/icons/VeraGrid_icon.png</iconset>
+       </property>
+       <item>
+        <property name="text">
+         <string>JSON (ejson3)</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/json.png</normaloff>:/Icons/icons/json.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>HDF5 (gch5)</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/h5.png</normaloff>:/Icons/icons/h5.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Microsoft Excel</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/excel.png</normaloff>:/Icons/icons/excel.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>SQLite</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/sqlite.png</normaloff>:/Icons/icons/sqlite.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>VeraGrid Scenario</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Program icon/icons/VeraGrid_icon.png</normaloff>:/Program icon/icons/VeraGrid_icon.png</iconset>
+        </property>
+       </item>
+      </item>
+      <item>
+       <property name="text">
+        <string>Data &amp; Results</string>
+       </property>
+       <property name="icon">
+        <iconset resource="../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/save.png</normaloff>:/Icons/icons/save.png</iconset>
+       </property>
+       <item>
+        <property name="text">
+         <string>Simulation Results (ZIP)</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/save.png</normaloff>:/Icons/icons/save.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Device Profiles (Excel)</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/array.png</normaloff>:/Icons/icons/array.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Contingencies (JSON)</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/contingency.png</normaloff>:/Icons/icons/contingency.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Custom Catalogue</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/Catalogue.png</normaloff>:/Icons/icons/Catalogue.png</iconset>
+        </property>
+       </item>
+      </item>
+     </widget>
+     <widget class="QScrollArea" name="exportScrollArea">
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
+      <widget class="QWidget" name="exportScrollAreaWidgetContents">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>0</y>
+         <width>700</width>
+         <height>580</height>
+        </rect>
+       </property>
+       <layout class="QVBoxLayout" name="exportScrollLayout">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QStackedWidget" name="exportStackedWidget" />
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources>
+  <include location="../Icons/icons.qrc" />
+ </resources>
+ <connections />
+</ui>

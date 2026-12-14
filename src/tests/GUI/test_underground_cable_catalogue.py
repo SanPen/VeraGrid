@@ -59,6 +59,7 @@ def test_cable_layer_fields_editable_in_both_tables(qt_app: object) -> None:
         objects=list((cable,)),
         property_list=list(cable.property_list),
         time_index=None,
+        scn_idx=0,
         parent=view,
         editable=True,
     )
@@ -87,7 +88,7 @@ def test_resistance_selector_controls_both_tables(qt_app: object, transposed: bo
     names = [prop.name for prop in builder.properties]
     view = QtWidgets.QTableView()
     database = ObjectsModel(objects=[cable, other], property_list=list(cable.property_list),
-                            time_index=None, parent=view, editable=True, transposed=transposed)
+                            time_index=None, scn_idx=0, parent=view, editable=True, transposed=transposed)
 
     def db_index(name: str, obj: int = 0) -> QtCore.QModelIndex:
         attr = database.attributes.index(name)
@@ -166,7 +167,7 @@ def test_copy_resistance_column_respects_each_cables_input_mode(qt_app: object, 
     material_r = getattr(material, name)
     view = QtWidgets.QTableView()
     model = ObjectsModel(objects=[source, material, direct], property_list=list(source.property_list),
-                         time_index=None, parent=view, editable=True)
+                         time_index=None, scn_idx=0, parent=view, editable=True)
     model.copy_to_column(model.index(0, model.attributes.index(name)))
     assert getattr(direct, name) == 0.4
     assert getattr(material, name) == material_r

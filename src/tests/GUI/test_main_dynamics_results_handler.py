@@ -16,9 +16,9 @@ from VeraGrid.Gui.DynamicModelEditor.Plots.dynamic_plots_handler import (
     DynamicsPlotsTreeModel,
     TreeStateNodeKind,
     TreeStateSnapshot,
-    _build_tree_state_key,
-    _capture_tree_view_state,
-    _restore_tree_view_state,
+    build_tree_state_key,
+    capture_tree_view_state,
+    restore_tree_view_state,
     build_dynamics_tree_model,
 )
 from VeraGridEngine.Utils.Symbolic.symbolic import Var
@@ -276,8 +276,11 @@ def test_dynamics_tree_model_exports_only_variable_leaf_mime_data(qt_app: object
     mime_data: QtCore.QMimeData = model.mimeData(indexes=[variable_item.index()])
     device_mime_data: QtCore.QMimeData = model.mimeData(indexes=[device_item.index()])
 
-    assert model.horizontalHeaderItem(0).text() == "Dynamics results"
+    assert model.horizontalHeaderItem(0).text() == QtCore.QCoreApplication.translate(
+        "DynamicsResultsHandler", "Dynamics results"
+    )
     assert device_type_item.text() == str(DeviceType.GeneratorDevice.value)
+    assert not device_type_item.icon().isNull()
     assert device_item.text() == "Generator 1"
     assert variable_item.text() == "omega"
     assert bool(device_flags & QtCore.Qt.ItemFlag.ItemIsDragEnabled) is False
@@ -361,12 +364,12 @@ def test_tree_state_helpers_restore_expansion_by_semantic_key(qt_app: object) ->
     root_item: QtGui.QStandardItem = model.invisibleRootItem()
 
     group_item: QtGui.QStandardItem = QtGui.QStandardItem("Plot 1")
-    group_key: str = _build_tree_state_key(node_kind=TreeStateNodeKind.PLOT_GROUP, parts=["Plot 1"])
+    group_key: str = build_tree_state_key(node_kind=TreeStateNodeKind.PLOT_GROUP, parts=["Plot 1"])
     group_item.setData(group_key, state_key_role)
     root_item.appendRow(group_item)
 
     entry_item: QtGui.QStandardItem = QtGui.QStandardItem("omega")
-    entry_key: str = _build_tree_state_key(node_kind=TreeStateNodeKind.PLOT_ENTRY,
+    entry_key: str = build_tree_state_key(node_kind=TreeStateNodeKind.PLOT_ENTRY,
                                            parts=["Plot 1", "entry-1"])
     entry_item.setData(entry_key, state_key_role)
     group_item.appendRow(entry_item)
@@ -375,7 +378,7 @@ def test_tree_state_helpers_restore_expansion_by_semantic_key(qt_app: object) ->
     view.setExpanded(group_item.index(), True)
     view.setCurrentIndex(entry_item.index())
 
-    snapshot: TreeStateSnapshot = _capture_tree_view_state(view=view, model=model, key_role=state_key_role)
+    snapshot: TreeStateSnapshot = capture_tree_view_state(view=view, model=model, key_role=state_key_role)
 
     rebuilt_model: QtGui.QStandardItemModel = QtGui.QStandardItemModel()
     rebuilt_root_item: QtGui.QStandardItem = rebuilt_model.invisibleRootItem()
@@ -387,7 +390,7 @@ def test_tree_state_helpers_restore_expansion_by_semantic_key(qt_app: object) ->
     rebuilt_group_item.appendRow(rebuilt_entry_item)
 
     view.setModel(rebuilt_model)
-    _restore_tree_view_state(view=view, model=rebuilt_model, key_role=state_key_role, snapshot=snapshot)
+    restore_tree_view_state(view=view, model=rebuilt_model, key_role=state_key_role, snapshot=snapshot)
 
     assert view.isExpanded(rebuilt_group_item.index()) is True
     assert view.currentIndex() == rebuilt_entry_item.index()

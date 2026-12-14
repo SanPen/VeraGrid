@@ -22,7 +22,7 @@ from VeraGridEngine.enumerations import CGMESVersions, SimulationTypes, SolverTy
 
 def create_file_save_options(boundary_zip_path: str) -> FileSavingOptions:
     """Create CGMES export options for the RAW-to-CGMES roundtrip tests."""
-    options = FileSavingOptions(file_type=FileType.CGMES)
+    options = FileSavingOptions(file_type=FileType.CGMES, scn_idx=0)
     options.cgmes_one_file_per_profile = False
     options.cgmes_profiles = [
         CgmesProfileType.EQ,
@@ -70,7 +70,7 @@ def run_raw_to_cgmes(import_path: str | list[str],
     circuit_1 = file_open_1.open()
 
     power_flow_options = get_power_flow_options()
-    power_flow_results_1 = gce.power_flow(circuit_1, power_flow_options)
+    power_flow_results_1 = gce.power_flow(circuit_1, power_flow_options, scn_idx=0)
     assert power_flow_results_1.converged
 
     logger_saving = Logger()
@@ -95,15 +95,15 @@ def run_raw_to_cgmes(import_path: str | list[str],
 
     file_open_2 = FileOpen(file_name=[export_fname, boundary_zip_path], options=cgmes_open_options)
     circuit_2 = file_open_2.open()
-    power_flow_results_2 = gce.power_flow(circuit_2, power_flow_options)
+    power_flow_results_2 = gce.power_flow(circuit_2, power_flow_options, scn_idx=0)
 
     circuits_match, circuit_logger = circuit_1.compare_circuits(circuit_2)
     if not circuits_match:
         print("\nMulti Circuits are not equal!\n")
         circuit_logger.print()
 
-    numerical_circuit_1 = gce.compile_numerical_circuit_at(circuit_1)
-    numerical_circuit_2 = gce.compile_numerical_circuit_at(circuit_2)
+    numerical_circuit_1 = gce.compile_numerical_circuit_at(circuit_1, scn_idx=0)
+    numerical_circuit_2 = gce.compile_numerical_circuit_at(circuit_2, scn_idx=0)
 
     numerical_match, numerical_logger = numerical_circuit_1.compare(nc_2=numerical_circuit_2, tol=1e-6)
     if numerical_match:

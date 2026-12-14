@@ -1,0 +1,280 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntVec</span>
+
+<span class="c1"># Standard grid-scale battery duration class for peak-shaving/overload-relief use cases (as opposed</span>
+<span class="c1"># to ~1h frequency-response or 8h+ long-duration storage). A default, not a domain-calibrated figure.</span>
+<span class="n">DEFAULT_BATTERY_DURATION_HOURS</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">4.0</span>
+
+<span class="c1"># Headroom multiplier applied to the shunt reactor&#39;s upfront Bmax sizing estimate (a network-</span>
+<span class="c1"># decoupled proxy, see CandidateGenerationDriver._make_shunt_reactor_candidates), to guard against</span>
+<span class="c1"># that proxy underestimating the true, network-coupled reactive power requirement.</span>
+<span class="n">DEFAULT_SHUNT_BMAX_MARGIN</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.5</span>
+
+<span class="c1"># Safety cap (MW) on Static Generator / Battery sizing, playing the same bounding role a reference</span>
+<span class="c1"># branch&#39;s own rating plays for a CandidateKind.NewLine candidate.</span>
+<span class="n">DEFAULT_MAX_INJECTION_MW</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">50.0</span>
+
+<span class="c1"># CAPEX unit costs (EUR). Sources noted where an internet-sourced figure was used; otherwise this</span>
+<span class="c1"># is a planning-tool placeholder, not a domain-calibrated figure - see the CAPEX proxies previously</span>
+<span class="c1"># used (rate**2-style) for context on why a linear-in-size model replaced them.</span>
+<span class="c1">#</span>
+<span class="c1"># Shunt reactor: MISO Transmission Cost Estimation Guide, 2023 revision, 500kV shunt reactors.</span>
+<span class="n">DEFAULT_SHUNT_COST_PER_MVAR</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">23625.0</span>
+<span class="c1"># Static generator: not internet-sourced - midpoint of a ~EUR0.7M-1.2M/MW simple-cycle-peaker-class</span>
+<span class="c1"># estimate, kept as a placeholder since &quot;static generator&quot; is a generic non-wires-alternative</span>
+<span class="c1"># abstraction rather than one specific technology.</span>
+<span class="n">DEFAULT_STATIC_GEN_COST_PER_MW</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1_000_000.0</span>
+<span class="c1"># Battery: NREL &quot;Cost Projections for Utility-Scale Battery Storage&quot; (2025 update), mid case,</span>
+<span class="c1"># 4-hour duration, 2035 - a single bundled EUR/MWh figure (power conversion + BOS + cells), applied</span>
+<span class="c1"># to Enom rather than split into separate power/energy terms, matching NREL&#39;s own costing convention</span>
+<span class="c1"># now that Enom already encodes both Pmax and duration.</span>
+<span class="n">DEFAULT_BATTERY_COST_PER_MWH</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">247000.0</span>
+<span class="c1"># New line / upgrade: NOT sourced from a cost guide - unlike the three costs above, published</span>
+<span class="c1"># transmission-line cost data (including the MISO guide cited for the shunt reactor) is inherently</span>
+<span class="c1"># EUR/MVA-mile, not EUR/MVA alone, because line cost scales with corridor length. This flat</span>
+<span class="c1"># EUR/MVA figure is a planning-tool placeholder derived by dividing a typical 345kV AC line&#39;s</span>
+<span class="c1"># cost (~EUR1-2M/mile, ~1000-1800 MVA rating, i.e. roughly EUR1,000-1,500/MVA-mile) by a</span>
+<span class="c1"># representative short corridor length (~10 km), landing in the same order of magnitude as the</span>
+<span class="c1"># shunt-reactor EUR/MVAr figure above so no single candidate kind dominates CAPEX by construction.</span>
+<span class="c1"># Revisit with an explicit EUR/MVA-km term (distance already computed for corridor selection, see</span>
+<span class="c1"># ``CandidateGenerationDriver._nearest_buses``) if a distance-aware model is wanted later.</span>
+<span class="n">DEFAULT_LINE_COST_PER_MVA</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">13000.0</span>
+
+
+<div class="viewcode-block" id="CandidateGenerationOptions">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.html#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options.CandidateGenerationOptions">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CandidateGenerationOptions</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Options for the candidate-investment generator.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;top_n_corridors&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;base_overload_threshold&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;n1_overload_threshold&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ptdf_threshold&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;verify_top_k&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;use_time_series&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;time_indices&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;battery_duration_hours&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;shunt_bmax_margin&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;max_injection_mw&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;shunt_cost_per_mvar&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;static_gen_cost_per_mw&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;battery_cost_per_mwh&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;line_cost_per_mva&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">top_n_corridors</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+                 <span class="n">base_overload_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+                 <span class="n">n1_overload_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+                 <span class="n">ptdf_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-4</span><span class="p">,</span>
+                 <span class="n">verify_top_k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                 <span class="n">use_time_series</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                 <span class="n">time_indices</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">IntVec</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">battery_duration_hours</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_BATTERY_DURATION_HOURS</span><span class="p">,</span>
+                 <span class="n">shunt_bmax_margin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_SHUNT_BMAX_MARGIN</span><span class="p">,</span>
+                 <span class="n">max_injection_mw</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_MAX_INJECTION_MW</span><span class="p">,</span>
+                 <span class="n">shunt_cost_per_mvar</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_SHUNT_COST_PER_MVAR</span><span class="p">,</span>
+                 <span class="n">static_gen_cost_per_mw</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_STATIC_GEN_COST_PER_MW</span><span class="p">,</span>
+                 <span class="n">battery_cost_per_mwh</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_BATTERY_COST_PER_MWH</span><span class="p">,</span>
+                 <span class="n">line_cost_per_mva</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_LINE_COST_PER_MVA</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        :param top_n_corridors: Number of nearby-substation corridors enumerated as new-line</span>
+<span class="sd">                                candidates for each flagged violation (in addition to the parallel</span>
+<span class="sd">                                duplicate of the overloaded branch itself).</span>
+<span class="sd">        :param base_overload_threshold: Base-case loading fraction above which a branch is flagged</span>
+<span class="sd">                                        (1.0 = 100% of ``rate``).</span>
+<span class="sd">        :param n1_overload_threshold: N-1 loading fraction above which a branch is flagged</span>
+<span class="sd">                                      (1.0 = 100% of ``rate * contingency_factor``).</span>
+<span class="sd">        :param ptdf_threshold: Sensitivities with absolute value below this are treated as zero.</span>
+<span class="sd">        :param verify_top_k: Number of top-ranked candidates to verify with a fresh AC power flow</span>
+<span class="sd">                             plus N-1 and voltage screening (step 5). Applied independently to the</span>
+<span class="sd">                             overload-relief candidates and to the voltage-relief candidates.</span>
+<span class="sd">        :param use_time_series: If True, scan ``time_indices`` for the most critical snapshot</span>
+<span class="sd">                                (most base-case branch overloads plus bus voltage violations) and</span>
+<span class="sd">                                run the whole pipeline at that snapshot instead of today&#39;s grid</span>
+<span class="sd">                                state.</span>
+<span class="sd">        :param time_indices: Time steps to scan when ``use_time_series`` is True. ``None`` means</span>
+<span class="sd">                             every time step in the grid (``grid.get_all_time_indices()``).</span>
+<span class="sd">        :param battery_duration_hours: Hours of ``Pmax`` used to size a battery candidate&#39;s</span>
+<span class="sd">                                       ``Enom`` (``Enom = Pmax * battery_duration_hours``).</span>
+<span class="sd">        :param shunt_bmax_margin: Headroom multiplier on a shunt-reactor candidate&#39;s upfront</span>
+<span class="sd">                                  ``Bmax`` sizing estimate.</span>
+<span class="sd">        :param max_injection_mw: Upper bound (MW) on a static-generator or battery candidate&#39;s</span>
+<span class="sd">                                 sized real-power output.</span>
+<span class="sd">        :param shunt_cost_per_mvar: CAPEX unit cost (EUR/MVAr) for a shunt-reactor candidate,</span>
+<span class="sd">                                    applied to its sized ``Bmax``.</span>
+<span class="sd">        :param static_gen_cost_per_mw: CAPEX unit cost (EUR/MW) for a static-generator candidate,</span>
+<span class="sd">                                       applied to its sized ``P``.</span>
+<span class="sd">        :param battery_cost_per_mwh: CAPEX unit cost (EUR/MWh) for a battery candidate, applied to</span>
+<span class="sd">                                     its sized ``Enom`` (which already encodes both ``Pmax`` and</span>
+<span class="sd">                                     ``battery_duration_hours``).</span>
+<span class="sd">        :param line_cost_per_mva: CAPEX unit cost (EUR/MVA) for a new-line or upgrade candidate,</span>
+<span class="sd">                                  applied to the candidate&#39;s rating (``rate`` for a new line,</span>
+<span class="sd">                                  ``new_rate`` for an upgrade - the full post-upgrade rating, since</span>
+<span class="sd">                                  an upgrade is modelled as replacing the branch with one built to</span>
+<span class="sd">                                  the new rating, not adding incremental capacity).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">top_n_corridors</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">top_n_corridors</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">base_overload_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">base_overload_threshold</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n1_overload_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">n1_overload_threshold</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ptdf_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ptdf_threshold</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">verify_top_k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">verify_top_k</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">use_time_series</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">use_time_series</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">time_indices</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">IntVec</span><span class="p">]</span> <span class="o">=</span> <span class="n">time_indices</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">battery_duration_hours</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">battery_duration_hours</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">shunt_bmax_margin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">shunt_bmax_margin</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_injection_mw</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">max_injection_mw</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">shunt_cost_per_mvar</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">shunt_cost_per_mvar</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">static_gen_cost_per_mw</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">static_gen_cost_per_mw</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">battery_cost_per_mwh</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">battery_cost_per_mwh</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">line_cost_per_mva</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line_cost_per_mva</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

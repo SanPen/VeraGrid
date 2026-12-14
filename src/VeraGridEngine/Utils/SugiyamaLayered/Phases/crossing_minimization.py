@@ -3,215 +3,29 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 
+"""Port-aware crossing minimization for the Sugiyama layered pipeline.
+
+Blocks have several ordered ports, so two wires entering the same block cross
+when their sources are ordered against the port order. Every position used
+here is therefore a port position: the index of the node in its layer plus
+the relative height of the port on the node. Connected components stay
+contiguous in every layer so they can be drawn as separate bands, and the
+exclusive input and output layers keep their port order. With a flexible
+interface order those layers may leave port order, but only when that saves
+crossings, and only as far as needed.
+"""
+
 from __future__ import annotations
 
 from typing import Any
 
+from VeraGridEngine.Utils.SugiyamaLayered.Phases.cycle_breaking import FlatEdge
+from VeraGridEngine.Utils.SugiyamaLayered.Phases.geometry import EdgeEndpointGeometry, component_bands
 from VeraGridEngine.Utils.SugiyamaLayered.Phases.long_edges import VirtualNode
+from VeraGridEngine.Utils.SugiyamaLayered.Phases.node_roles import node_layer_constraint, node_model_order
 from VeraGridEngine.Utils.SugiyamaLayered.model import SugiyamaNode
-from VeraGridEngine.Utils.SugiyamaLayered.options import ConsiderModelOrderStrategy, CrossingMinimizationStrategy
+from VeraGridEngine.Utils.SugiyamaLayered.options import CrossingMinimizationStrategy, LayerConstraint
 from VeraGridEngine.Utils.SugiyamaLayered.pipeline import LayoutContext, LayoutPhaseBase
-
-
-def _barycenter(values: list[float], fallback: float) -> float:
-    """Return the barycenter of a list of positions.
-
-    :param values: Reference positions.
-    :param fallback: Fallback value when the list is empty.
-    :returns: Barycenter or fallback value.
-    """
-    result: float = fallback
-
-    if values:
-        result = sum(values) / len(values)
-    else:
-        result = fallback
-
-    return result
-
-
-def _median(values: list[float], fallback: float) -> float:
-    """Return the median of a list of positions.
-
-    :param values: Reference positions.
-    :param fallback: Fallback value when the list is empty.
-    :returns: Median or fallback value.
-    """
-    result: float = fallback
-
-    if values:
-        ordered_values: list[float] = sorted(values)
-        middle_index: int = len(ordered_values) // 2
-        if len(ordered_values) % 2 == 1:
-            result = ordered_values[middle_index]
-        else:
-            result = (ordered_values[middle_index - 1] + ordered_values[middle_index]) / 2.0
-    else:
-        result = fallback
-
-    return result
-
-
-def _neighbor_positions(
-    node_id: str,
-    neighbors: dict[str, set[str]],
-    reference_order: dict[str, int],
-) -> list[float]:
-    """Collect neighbor positions from the reference layer.
-
-    :param node_id: Node whose neighbors are inspected.
-    :param neighbors: Adjacency mapping used for the sweep direction.
-    :param reference_order: Position of nodes in the adjacent layer.
-    :returns: Neighbor positions as floats.
-    """
-    positions: list[float] = list()
-    neighbor_id: str
-
-    # The sweep heuristics require positions in the adjacent layer so each node can be
-    # moved towards the center of its incident edges.
-    for neighbor_id in sorted(neighbors.get(node_id, set())):
-        if neighbor_id in reference_order:
-            positions.append(float(reference_order[neighbor_id]))
-        else:
-            positions = positions
-
-    return positions
-
-
-def _crossings_between(
-    upper: list[str],
-    lower: list[str],
-    successors: dict[str, set[str]],
-) -> int:
-    """Count edge crossings between two consecutive layers.
-
-    :param upper: Ordered nodes in the upper layer.
-    :param lower: Ordered nodes in the lower layer.
-    :param successors: Expanded successor adjacency.
-    :returns: Number of crossings between both layers.
-    """
-    lower_position: dict[str, int] = dict()
-    count: int = 0
-    left_index: int
-    left_node: str
-
-    for lower_index, lower_node in enumerate(lower):
-        lower_position[lower_node] = lower_index
-
-    # Crossing count is the optimization target of the phase, so we measure every
-    # pair of edges induced by every pair of upper-layer nodes.
-    for left_index, left_node in enumerate(upper):
-        left_targets: list[str] = list()
-        for candidate_target in successors.get(left_node, set()):
-            if candidate_target in lower_position:
-                left_targets.append(candidate_target)
-            else:
-                left_targets = left_targets
-
-        if left_targets:
-            for right_node in upper[left_index + 1:]:
-                right_targets: list[str] = list()
-                for candidate_target in successors.get(right_node, set()):
-                    if candidate_target in lower_position:
-                        right_targets.append(candidate_target)
-                    else:
-                        right_targets = right_targets
-
-                if right_targets:
-                    for left_target in left_targets:
-                        left_target_position: int = lower_position[left_target]
-                        for right_target in right_targets:
-                            if lower_position[right_target] < left_target_position:
-                                count += 1
-                            else:
-                                count = count
-                else:
-                    count = count
-        else:
-            count = count
-
-    return count
-
-
-def _read_integer_candidate(value: Any) -> int | None:
-    """Parse an optional integer candidate.
-
-    :param value: Raw value to parse.
-    :returns: Parsed integer or ``None``.
-    """
-    parsed_value: int | None = None
-
-    if value is not None:
-        try:
-            parsed_value = int(value)
-        except (TypeError, ValueError):
-            parsed_value = None
-    else:
-        parsed_value = None
-
-    return parsed_value
-
-
-def _node_model_order(
-    node_id: str,
-    fallback: int,
-    expanded_nodes: dict[str, VirtualNode],
-    node_by_id: dict[str, SugiyamaNode],
-) -> int:
-    """Resolve the stable model-order key for one node.
-
-    :param node_id: Node identifier.
-    :param fallback: Fallback ordering key.
-    :param expanded_nodes: Expanded-node lookup.
-    :param node_by_id: Original graph node lookup.
-    :returns: Stable model-order key.
-    """
-    node_info: VirtualNode | None = expanded_nodes.get(node_id, None)
-    resolved_order: int = fallback
-
-    if node_info is not None:
-        resolved_order = node_info.model_order
-    else:
-        node: SugiyamaNode | None = node_by_id.get(node_id, None)
-        if node is not None:
-            candidates: tuple[Any, Any, Any, Any] = (
-                node.get_property("modelOrder", None),
-                node.get_property("model_order", None),
-                node.get_layout_option(
-                    "org.vera.sugiyama.layered.considerModelOrder.groupModelOrder.crossingMinimizationId",
-                    None,
-                ),
-                node.get_layout_option(
-                    "org.vera.sugiyama.layered.considerModelOrder.groupModelOrder.cycleBreakingId",
-                    None,
-                ),
-            )
-            for candidate in candidates:
-                parsed_candidate: int | None = _read_integer_candidate(candidate)
-                if parsed_candidate is not None:
-                    resolved_order = parsed_candidate
-                    break
-                else:
-                    resolved_order = resolved_order
-        else:
-            resolved_order = fallback
-
-    return resolved_order
-
-
-def _consider_model_order_enabled(context: LayoutContext) -> bool:
-    """Return whether model-order hints must affect crossing minimization.
-
-    :param context: Shared pipeline context.
-    :returns: ``True`` when the feature is enabled.
-    """
-    options: dict[str, Any] = context.option_resolver.resolve_for_element(context.graph.layout_options)
-    strategy_value: ConsiderModelOrderStrategy = options.get(
-        "org.vera.sugiyama.layered.considerModelOrder.strategy",
-        ConsiderModelOrderStrategy.NONE,
-    )
-    is_enabled: bool = strategy_value is not ConsiderModelOrderStrategy.NONE
-    return is_enabled
 
 
 def _crossing_strategy(context: LayoutContext) -> CrossingMinimizationStrategy:
@@ -221,487 +35,482 @@ def _crossing_strategy(context: LayoutContext) -> CrossingMinimizationStrategy:
     :returns: Configured strategy.
     """
     options: dict[str, Any] = context.option_resolver.resolve_for_element(context.graph.layout_options)
-    strategy_value: CrossingMinimizationStrategy = options.get(
-        "org.vera.sugiyama.layered.crossingMinimization.strategy",
-        CrossingMinimizationStrategy.LAYER_SWEEP,
-    )
-    return strategy_value
-
-
-def _dummy_bias(node_id: str, expanded_nodes: dict[str, VirtualNode]) -> float:
-    """Return the bias that keeps dummy nodes stable during ordering.
-
-    :param node_id: Expanded node identifier.
-    :param expanded_nodes: Expanded-node lookup.
-    :returns: Bias applied to the primary heuristic score.
-    """
-    bias: float = 0.0
-    node_info: VirtualNode | None = expanded_nodes.get(node_id, None)
-
-    if node_info is not None and node_info.is_dummy:
-        bias = -0.25
+    strategy_value: Any = options.get("org.vera.sugiyama.layered.crossingMinimization.strategy",
+                                      CrossingMinimizationStrategy.LAYER_SWEEP)
+    strategy: CrossingMinimizationStrategy = CrossingMinimizationStrategy.LAYER_SWEEP
+    if isinstance(strategy_value, CrossingMinimizationStrategy):
+        strategy = strategy_value
     else:
-        bias = 0.0
+        strategy = CrossingMinimizationStrategy.LAYER_SWEEP
+    return strategy
 
-    return bias
 
+def _flexible_interface_order(context: LayoutContext) -> bool:
+    """Return whether the interface layers may leave their port order.
 
-def _sweep_score(
-    node_id: str,
-    current_order: dict[str, int],
-    reference_order: dict[str, int],
-    neighbors: dict[str, set[str]],
-    chain_order: dict[str, int],
-    expanded_nodes: dict[str, VirtualNode],
-    model_order: dict[str, int],
-    prefer_model_order: bool,
-    use_median: bool,
-) -> tuple[float, float, int, int, int, str]:
-    """Compute the ordering score for one node during one sweep.
-
-    :param node_id: Node to rank.
-    :param current_order: Current positions in the active layer.
-    :param reference_order: Positions in the adjacent reference layer.
-    :param neighbors: Adjacency used by the sweep direction.
-    :param chain_order: Order inside dummy-node chains.
-    :param expanded_nodes: Expanded-node lookup.
-    :param model_order: Stable model-order mapping.
-    :param prefer_model_order: Whether model-order must affect ranking.
-    :param use_median: Whether the median should be the primary score.
-    :returns: Deterministic ranking key.
+    :param context: Shared pipeline context.
+    :returns: Whether the input and output columns are reordered to save crossings.
     """
-    fallback_position: float = float(current_order.get(node_id, 0))
-    neighbor_values: list[float] = _neighbor_positions(node_id, neighbors, reference_order)
-    primary_score: float = fallback_position
-    secondary_score: float = fallback_position
-    stable_model_order: int = current_order.get(node_id, 0)
-
-    if use_median:
-        primary_score = _median(neighbor_values, fallback_position)
-        secondary_score = _barycenter(neighbor_values, fallback_position)
+    options: dict[str, Any] = context.option_resolver.resolve_for_element(context.graph.layout_options)
+    value: Any = options.get("org.vera.sugiyama.layered.crossingMinimization.flexibleInterfaceOrder", False)
+    flexible: bool = False
+    if isinstance(value, bool):
+        flexible = value
     else:
-        primary_score = _barycenter(neighbor_values, fallback_position)
-        secondary_score = _median(neighbor_values, fallback_position)
-
-    if prefer_model_order:
-        stable_model_order = model_order.get(node_id, current_order.get(node_id, 0))
-    else:
-        stable_model_order = current_order.get(node_id, 0)
-
-    return (
-        primary_score + _dummy_bias(node_id, expanded_nodes),
-        secondary_score,
-        chain_order.get(node_id, 0),
-        stable_model_order,
-        current_order.get(node_id, 0),
-        node_id,
-    )
-
-
-def _sweep_order(
-    layer: list[str],
-    reference_layer: list[str],
-    neighbors: dict[str, set[str]],
-    chain_order: dict[str, int],
-    expanded_nodes: dict[str, VirtualNode],
-    model_order: dict[str, int],
-    prefer_model_order: bool,
-    use_median: bool,
-) -> list[str]:
-    """Reorder one layer using barycenter or median sweeps.
-
-    :param layer: Layer being reordered.
-    :param reference_layer: Adjacent layer used as reference.
-    :param neighbors: Adjacency used by the sweep direction.
-    :param chain_order: Order inside dummy-node chains.
-    :param expanded_nodes: Expanded-node lookup.
-    :param model_order: Stable model-order mapping.
-    :param prefer_model_order: Whether model-order must affect ranking.
-    :param use_median: Whether the median should be the primary score.
-    :returns: Reordered layer.
-    """
-    reference_order: dict[str, int] = dict()
-    current_order: dict[str, int] = dict()
-    decorated_items: list[tuple[tuple[float, float, int, int, int, str], str]] = list()
-    sorted_layer: list[str] = list()
-    node_id: str
-
-    # Reference positions are materialized once per sweep so every node can measure
-    # its preferred location relative to the adjacent layer.
-    for index, reference_node_id in enumerate(reference_layer):
-        reference_order[reference_node_id] = index
-
-    for index, current_node_id in enumerate(layer):
-        current_order[current_node_id] = index
-
-    for node_id in layer:
-        score: tuple[float, float, int, int, int, str] = _sweep_score(
-            node_id,
-            current_order,
-            reference_order,
-            neighbors,
-            chain_order,
-            expanded_nodes,
-            model_order,
-            prefer_model_order,
-            use_median,
-        )
-        decorated_items.append((score, node_id))
-
-    decorated_items.sort()
-
-    for _, resolved_node_id in decorated_items:
-        sorted_layer.append(resolved_node_id)
-
-    return sorted_layer
-
-
-def _crossings_for_upper_pair(
-    left: str,
-    right: str,
-    lower_position: dict[str, int],
-    successors: dict[str, set[str]],
-) -> tuple[int, int]:
-    """Count crossings before and after swapping two upper-layer nodes.
-
-    :param left: Left node in the upper layer.
-    :param right: Right node in the upper layer.
-    :param lower_position: Position of nodes in the lower layer.
-    :param successors: Expanded successor adjacency.
-    :returns: Crossing count before and after the swap.
-    """
-    left_targets: list[int] = list()
-    right_targets: list[int] = list()
-    before: int = 0
-    after: int = 0
-
-    for node_id in successors.get(left, set()):
-        if node_id in lower_position:
-            left_targets.append(lower_position[node_id])
-        else:
-            left_targets = left_targets
-
-    for node_id in successors.get(right, set()):
-        if node_id in lower_position:
-            right_targets.append(lower_position[node_id])
-        else:
-            right_targets = right_targets
-
-    for left_position in left_targets:
-        for right_position in right_targets:
-            if right_position < left_position:
-                before += 1
-            else:
-                before = before
-
-            if left_position < right_position:
-                after += 1
-            else:
-                after = after
-
-    return before, after
-
-
-def _crossings_for_lower_pair(
-    left: str,
-    right: str,
-    upper_position: dict[str, int],
-    predecessors: dict[str, set[str]],
-) -> tuple[int, int]:
-    """Count crossings before and after swapping two lower-layer nodes.
-
-    :param left: Left node in the lower layer.
-    :param right: Right node in the lower layer.
-    :param upper_position: Position of nodes in the upper layer.
-    :param predecessors: Expanded predecessor adjacency.
-    :returns: Crossing count before and after the swap.
-    """
-    left_sources: list[int] = list()
-    right_sources: list[int] = list()
-    before: int = 0
-    after: int = 0
-
-    for node_id in predecessors.get(left, set()):
-        if node_id in upper_position:
-            left_sources.append(upper_position[node_id])
-        else:
-            left_sources = left_sources
-
-    for node_id in predecessors.get(right, set()):
-        if node_id in upper_position:
-            right_sources.append(upper_position[node_id])
-        else:
-            right_sources = right_sources
-
-    for left_position in left_sources:
-        for right_position in right_sources:
-            if right_position < left_position:
-                before += 1
-            else:
-                before = before
-
-            if left_position < right_position:
-                after += 1
-            else:
-                after = after
-
-    return before, after
-
-
-def _prefer_swap_tie_break(
-    left: str,
-    right: str,
-    chain_order: dict[str, int],
-    model_order: dict[str, int],
-    prefer_model_order: bool,
-) -> bool:
-    """Return whether a tie should prefer swapping two nodes.
-
-    :param left: Left node in the current order.
-    :param right: Right node in the current order.
-    :param chain_order: Order inside dummy-node chains.
-    :param model_order: Stable model-order mapping.
-    :param prefer_model_order: Whether model-order must affect ranking.
-    :returns: ``True`` when the swap is preferred on ties.
-    """
-    should_swap: bool = False
-
-    if prefer_model_order:
-        left_model: int = model_order.get(left, 0)
-        right_model: int = model_order.get(right, 0)
-        if left_model != right_model:
-            should_swap = left_model > right_model
-        else:
-            should_swap = should_swap
-    else:
-        should_swap = should_swap
-
-    if not should_swap:
-        left_chain: int = chain_order.get(left, 0)
-        right_chain: int = chain_order.get(right, 0)
-        if left_chain != right_chain:
-            should_swap = left_chain > right_chain
-        else:
-            should_swap = left > right
-    else:
-        should_swap = should_swap
-
-    return should_swap
-
-
-def _transpose_layer_pair_local(
-    upper: list[str],
-    lower: list[str],
-    successors: dict[str, set[str]],
-    predecessors: dict[str, set[str]],
-    chain_order: dict[str, int],
-    model_order: dict[str, int],
-    prefer_model_order: bool,
-) -> None:
-    """Run local adjacent transpositions on one layer pair.
-
-    :param upper: Upper layer, modified in place.
-    :param lower: Lower layer, modified in place.
-    :param successors: Expanded successor adjacency.
-    :param predecessors: Expanded predecessor adjacency.
-    :param chain_order: Order inside dummy-node chains.
-    :param model_order: Stable model-order mapping.
-    :param prefer_model_order: Whether model-order must affect ranking.
-    :returns: ``None``.
-    """
-    changed: bool = True
-    iteration: int = 0
-
-    # Local transposition repairs crossing patterns that barycenter and median sweeps
-    # alone cannot remove because they depend on pairwise interactions.
-    while changed and iteration < 4:
-        changed = False
-        iteration += 1
-
-        lower_position: dict[str, int] = dict()
-        for index, node_id in enumerate(lower):
-            lower_position[node_id] = index
-
-        upper_index: int = 0
-        while upper_index < len(upper) - 1:
-            left_node: str = upper[upper_index]
-            right_node: str = upper[upper_index + 1]
-            before_count: int
-            after_count: int
-            before_count, after_count = _crossings_for_upper_pair(left_node, right_node, lower_position, successors)
-
-            if after_count < before_count:
-                upper[upper_index], upper[upper_index + 1] = upper[upper_index + 1], upper[upper_index]
-                changed = True
-            else:
-                if after_count == before_count and _prefer_swap_tie_break(
-                    left_node,
-                    right_node,
-                    chain_order,
-                    model_order,
-                    prefer_model_order,
-                ):
-                    upper[upper_index], upper[upper_index + 1] = upper[upper_index + 1], upper[upper_index]
-                    changed = True
-                else:
-                    changed = changed
-
-            upper_index += 1
-
-        upper_position: dict[str, int] = dict()
-        for index, node_id in enumerate(upper):
-            upper_position[node_id] = index
-
-        lower_index: int = 0
-        while lower_index < len(lower) - 1:
-            left_node = lower[lower_index]
-            right_node = lower[lower_index + 1]
-            before_count, after_count = _crossings_for_lower_pair(left_node, right_node, upper_position, predecessors)
-
-            if after_count < before_count:
-                lower[lower_index], lower[lower_index + 1] = lower[lower_index + 1], lower[lower_index]
-                changed = True
-            else:
-                if after_count == before_count and _prefer_swap_tie_break(
-                    left_node,
-                    right_node,
-                    chain_order,
-                    model_order,
-                    prefer_model_order,
-                ):
-                    lower[lower_index], lower[lower_index + 1] = lower[lower_index + 1], lower[lower_index]
-                    changed = True
-                else:
-                    changed = changed
-
-            lower_index += 1
-
-
-def _total_crossings(layers: dict[int, list[str]], successors: dict[str, set[str]]) -> int:
-    """Return the total number of crossings in the expanded graph.
-
-    :param layers: Ordered nodes per layer.
-    :param successors: Expanded successor adjacency.
-    :returns: Total crossing count.
-    """
-    layer_ids: list[int] = sorted(layers)
-    total_count: int = 0
-    pair_index: int
-
-    for pair_index in range(len(layer_ids) - 1):
-        upper_layer_id: int = layer_ids[pair_index]
-        lower_layer_id: int = layer_ids[pair_index + 1]
-        total_count += _crossings_between(layers[upper_layer_id], layers[lower_layer_id], successors)
-
-    return total_count
+        flexible = False
+    return flexible
 
 
 def _copy_layers(layers: dict[int, list[str]]) -> dict[int, list[str]]:
-    """Deep-copy ordered layers.
+    """Return an independent copy of a layer ordering.
 
-    :param layers: Layer mapping to copy.
-    :returns: Copied layer mapping.
+    :param layers: Layer ordering to copy.
+    :returns: Copied ordering.
     """
     copied_layers: dict[int, list[str]] = dict()
     layer_id: int
     nodes: list[str]
-
     for layer_id, nodes in layers.items():
         copied_layers[layer_id] = list(nodes)
-
     return copied_layers
 
 
 def _build_expanded_adjacency(
-    expanded_edges: list[tuple[str, str, str, int]],
+        expanded_edges: list[tuple[str, str, str, int]],
 ) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
     """Build successor and predecessor tables for the expanded graph.
 
-    :param expanded_edges: Expanded edges generated by the long-edge phase.
-    :returns: Successor and predecessor adjacency tables.
+    :param expanded_edges: Expanded segments ``(edge id, source, target, hop)``.
+    :returns: Successor and predecessor tables.
     """
     successors: dict[str, set[str]] = dict()
     predecessors: dict[str, set[str]] = dict()
-    edge_id: str
     source_id: str
     target_id: str
-    segment_index: int
-
-    for edge_id, source_id, target_id, segment_index in expanded_edges:
-        edge_id = edge_id
-        segment_index = segment_index
-        source_successors: set[str] = successors.get(source_id, None) or set()
-        target_predecessors: set[str] = predecessors.get(target_id, None) or set()
-        source_successors.add(target_id)
-        target_predecessors.add(source_id)
-        successors[source_id] = source_successors
-        predecessors[target_id] = target_predecessors
-
+    for _, source_id, target_id, _ in expanded_edges:
+        if source_id in successors:
+            successors[source_id].add(target_id)
+        else:
+            successors[source_id] = set((target_id,))
+        if target_id in predecessors:
+            predecessors[target_id].add(source_id)
+        else:
+            predecessors[target_id] = set((source_id,))
     return successors, predecessors
 
 
-def _build_chain_order(edge_paths: dict[str, list[str]]) -> dict[str, int]:
-    """Build the order of nodes inside each dummy chain.
-
-    :param edge_paths: Expanded edge paths.
-    :returns: Best-known chain position per node.
-    """
-    chain_order: dict[str, int] = dict()
-    path: list[str]
-
-    for path in edge_paths.values():
-        for index, node_id in enumerate(path):
-            previous_index: int | None = chain_order.get(node_id, None)
-            if previous_index is None or index < previous_index:
-                chain_order[node_id] = index
-            else:
-                chain_order = chain_order
-
-    return chain_order
-
-
-def _build_model_order(
-    layers: dict[int, list[str]],
-    expanded_nodes: dict[str, VirtualNode],
-    node_by_id: dict[str, SugiyamaNode],
-) -> dict[str, int]:
-    """Build the stable model-order key for every expanded node.
-
-    :param layers: Ordered nodes per layer.
-    :param expanded_nodes: Expanded-node lookup.
-    :param node_by_id: Original graph node lookup.
-    :returns: Stable model-order mapping.
-    """
-    model_order: dict[str, int] = dict()
-    layer_id: int
-    nodes: list[str]
-
-    for layer_id, nodes in layers.items():
-        for index, node_id in enumerate(nodes):
-            fallback: int = layer_id * 1000 + index
-            model_order[node_id] = _node_model_order(node_id, fallback, expanded_nodes, node_by_id)
-
-    return model_order
-
-
 def _build_order_in_layer(layers: dict[int, list[str]]) -> dict[str, int]:
-    """Build the final index of every node inside its layer.
+    """Build the index of every node inside its layer.
 
-    :param layers: Ordered nodes per layer.
-    :returns: Position mapping for every expanded node.
+    :param layers: Layer ordering.
+    :returns: Index of every node.
     """
     order_in_layer: dict[str, int] = dict()
     nodes: list[str]
-
     for nodes in layers.values():
+        index: int
+        node_id: str
         for index, node_id in enumerate(nodes):
             order_in_layer[node_id] = index
-
     return order_in_layer
 
 
+class _Segment:
+    """One expanded edge segment between two adjacent layers.
+
+    :param upper: Node on the lower-index layer.
+    :param lower: Node on the next layer.
+    :param upper_fraction: Relative height of the port on ``upper``.
+    :param lower_fraction: Relative height of the port on ``lower``.
+    """
+
+    __slots__ = ("upper", "lower", "upper_fraction", "lower_fraction")
+
+    def __init__(self, upper: str, lower: str, upper_fraction: float, lower_fraction: float) -> None:
+        """Store one segment.
+
+        :param upper: Node on the lower-index layer.
+        :param lower: Node on the next layer.
+        :param upper_fraction: Relative height of the port on ``upper``.
+        :param lower_fraction: Relative height of the port on ``lower``.
+        :return: None.
+        """
+        self.upper: str = upper
+        self.lower: str = lower
+        self.upper_fraction: float = upper_fraction
+        self.lower_fraction: float = lower_fraction
+
+
+class _OrderingProblem:
+    """Static data of the ordering problem: segments, components and fixed layers."""
+
+    __slots__ = ("_layer_ids", "_segments_below", "_component_rank", "_interface_layers", "_fixed_layers",
+                 "_static_key")
+
+    def __init__(self, context: LayoutContext, layers: dict[int, list[str]], keep_interface_order: bool) -> None:
+        """Collect segments, component ranks and fixed layers.
+
+        :param context: Shared pipeline context after the long-edge phase.
+        :param layers: Initial layer ordering.
+        :param keep_interface_order: Whether the interface layers are fixed in port order;
+            otherwise they are reordered like any other layer.
+        :return: None.
+        """
+        expanded_nodes: dict[str, VirtualNode] = context.phase_state.expanded_nodes
+        node_by_id: dict[str, SugiyamaNode] = context.graph.node_by_id()
+        flat_edges: list[FlatEdge] = context.phase_state.flat_edges
+        geometry: EdgeEndpointGeometry = EdgeEndpointGeometry(context.graph, flat_edges)
+        layer_of: dict[str, int] = dict()
+        layer_id: int
+        nodes: list[str]
+        node_id: str
+        for layer_id, nodes in layers.items():
+            for node_id in nodes:
+                layer_of[node_id] = layer_id
+
+        self._layer_ids: list[int] = sorted(layers)
+        self._segments_below: dict[int, list[_Segment]] = dict()
+        for layer_id in self._layer_ids:
+            self._segments_below[layer_id] = list()
+
+        # Only segments joining adjacent layers take part in crossings; self
+        # loops are routed separately.
+        edge_id: str
+        source_id: str
+        target_id: str
+        for edge_id, source_id, target_id, _ in context.phase_state.expanded_edges:
+            source_layer: int | None = layer_of.get(source_id, None)
+            target_layer: int | None = layer_of.get(target_id, None)
+            if source_layer is not None and target_layer is not None and target_layer == source_layer + 1:
+                self._segments_below[source_layer].append(_Segment(
+                    upper=source_id,
+                    lower=target_id,
+                    upper_fraction=_port_fraction(edge_id, source_id, geometry, expanded_nodes, node_by_id),
+                    lower_fraction=_port_fraction(edge_id, target_id, geometry, expanded_nodes, node_by_id),
+                ))
+            else:
+                pass
+
+        self._component_rank: dict[str, int] = component_bands(context)
+        self._interface_layers: set[int] = _fixed_layers(layers, node_by_id)
+        self._fixed_layers: set[int] = set(self._interface_layers) if keep_interface_order else set()
+
+        # Static key of every node: component band first, then model order.
+        self._static_key: dict[str, tuple[int, int]] = dict()
+        index: int
+        for layer_id in self._layer_ids:
+            for index, node_id in enumerate(layers[layer_id]):
+                self._static_key[node_id] = (self._component_rank.get(node_id, 0),
+                                             node_model_order(node_by_id.get(node_id, None), index))
+
+    def layer_ids(self) -> list[int]:
+        """Return the layer identifiers in flow order.
+
+        :return: Sorted layer identifiers.
+        """
+        return self._layer_ids
+
+    def has_interface_layers(self) -> bool:
+        """Return whether some layer holds only interface nodes.
+
+        :return: Whether there is an input or output column.
+        """
+        return len(self._interface_layers) > 0
+
+    def is_fixed(self, layer_id: int) -> bool:
+        """Return whether a layer keeps its model order.
+
+        :param layer_id: Layer identifier.
+        :return: Whether the layer is an exclusive input or output layer.
+        """
+        return layer_id in self._fixed_layers
+
+    def component_rank(self, node_id: str) -> int:
+        """Return the band of the component owning a node.
+
+        :param node_id: Real or dummy node.
+        :return: Component rank.
+        """
+        return self._component_rank.get(node_id, 0)
+
+    def initial_order(self, layers: dict[int, list[str]]) -> dict[int, list[str]]:
+        """Group every layer by component band, keeping the incoming order inside each band.
+
+        Fixed layers are sorted by model order inside each band.
+
+        :param layers: Incoming ordering.
+        :return: Grouped ordering.
+        """
+        grouped: dict[int, list[str]] = dict()
+        layer_id: int
+        for layer_id in self._layer_ids:
+            keyed: list[tuple[int, int, int, str]] = list()
+            index: int
+            node_id: str
+            for index, node_id in enumerate(layers[layer_id]):
+                static_key: tuple[int, int] = self._static_key[node_id]
+                if layer_id in self._interface_layers:
+                    keyed.append((static_key[0], static_key[1], index, node_id))
+                else:
+                    keyed.append((static_key[0], index, index, node_id))
+            keyed.sort()
+            grouped[layer_id] = list(entry[3] for entry in keyed)
+        return grouped
+
+    def crossings_below(self, layer_id: int, order_in_layer: dict[str, int]) -> int:
+        """Count the port-level crossings between one layer and the next.
+
+        Two segments cross when their port positions are ordered differently
+        on the two layers. Segments sharing a port position do not cross.
+
+        :param layer_id: Upper layer of the pair.
+        :param order_in_layer: Current index of every node.
+        :return: Number of crossings.
+        """
+        segments: list[_Segment] = self._segments_below.get(layer_id, list())
+        upper_positions: list[float] = list()
+        lower_positions: list[float] = list()
+        segment: _Segment
+        for segment in segments:
+            upper_positions.append(order_in_layer[segment.upper] + segment.upper_fraction)
+            lower_positions.append(order_in_layer[segment.lower] + segment.lower_fraction)
+        crossings: int = 0
+        first: int
+        second: int
+        for first in range(len(segments)):
+            for second in range(first + 1, len(segments)):
+                if (upper_positions[first] - upper_positions[second]) * \
+                        (lower_positions[first] - lower_positions[second]) < 0.0:
+                    crossings += 1
+                else:
+                    pass
+        return crossings
+
+    def total_crossings(self, layers: dict[int, list[str]]) -> int:
+        """Count all port-level crossings of an ordering.
+
+        :param layers: Ordering to evaluate.
+        :return: Number of crossings.
+        """
+        order_in_layer: dict[str, int] = _build_order_in_layer(layers)
+        total: int = 0
+        layer_id: int
+        for layer_id in self._layer_ids:
+            total += self.crossings_below(layer_id, order_in_layer)
+        return total
+
+    def sweep_layer(self, layers: dict[int, list[str]], layer_id: int, downward: bool) -> None:
+        """Reorder one free layer by the barycenter of its neighbour ports.
+
+        Downward sweeps look at the previous layer and upward sweeps at the
+        next one. A node without neighbours there keeps its position.
+
+        :param layers: Ordering, modified in place.
+        :param layer_id: Layer to reorder.
+        :param downward: Whether the fixed neighbour layer is the previous one.
+        :return: None.
+        """
+        order_in_layer: dict[str, int] = _build_order_in_layer(layers)
+        sums: dict[str, float] = dict()
+        counts: dict[str, int] = dict()
+        segments: list[_Segment]
+        if downward:
+            segments = self._segments_below.get(layer_id - 1, list())
+        else:
+            segments = self._segments_below.get(layer_id, list())
+        segment: _Segment
+        for segment in segments:
+            own: str
+            neighbour_position: float
+            if downward:
+                own = segment.lower
+                neighbour_position = order_in_layer[segment.upper] + segment.upper_fraction
+            else:
+                own = segment.upper
+                neighbour_position = order_in_layer[segment.lower] + segment.lower_fraction
+            sums[own] = sums.get(own, 0.0) + neighbour_position
+            counts[own] = counts.get(own, 0) + 1
+
+        keyed: list[tuple[int, float, int, str]] = list()
+        index: int
+        node_id: str
+        for index, node_id in enumerate(layers[layer_id]):
+            count: int = counts.get(node_id, 0)
+            barycenter: float = sums[node_id] / count if count > 0 else float(index)
+            keyed.append((self.component_rank(node_id), barycenter, index, node_id))
+        keyed.sort()
+        layers[layer_id] = list(entry[3] for entry in keyed)
+
+    def local_crossings(self, layer_id: int, order_in_layer: dict[str, int]) -> int:
+        """Count the crossings on both sides of one layer.
+
+        :param layer_id: Layer whose neighbourhood is evaluated.
+        :param order_in_layer: Current index of every node.
+        :return: Number of crossings above and below the layer.
+        """
+        return (self.crossings_below(layer_id - 1, order_in_layer)
+                + self.crossings_below(layer_id, order_in_layer))
+
+    def transpose(self, layers: dict[int, list[str]]) -> None:
+        """Swap adjacent nodes of one band while that removes crossings.
+
+        :param layers: Ordering, modified in place.
+        :return: None.
+        """
+        improved: bool = True
+        passes: int = 0
+        while improved and passes < 12:
+            improved = False
+            passes += 1
+            layer_id: int
+            for layer_id in self._layer_ids:
+                if self.is_fixed(layer_id):
+                    pass
+                else:
+                    nodes: list[str] = layers[layer_id]
+                    position: int
+                    for position in range(len(nodes) - 1):
+                        first: str = nodes[position]
+                        second: str = nodes[position + 1]
+                        if self.component_rank(first) == self.component_rank(second):
+                            order_in_layer: dict[str, int] = _build_order_in_layer(layers)
+                            before: int = self.local_crossings(layer_id, order_in_layer)
+                            nodes[position] = second
+                            nodes[position + 1] = first
+                            order_in_layer[first] = position + 1
+                            order_in_layer[second] = position
+                            after: int = self.local_crossings(layer_id, order_in_layer)
+                            if after < before:
+                                improved = True
+                            else:
+                                nodes[position] = first
+                                nodes[position + 1] = second
+                        else:
+                            pass
+
+    def restore_interface_order(self, layers: dict[int, list[str]]) -> None:
+        """Move interface nodes back towards port order wherever that adds no crossing.
+
+        A reordered column is only worth its crossings: every adjacent pair out
+        of port order is swapped back when the swap keeps the crossing count,
+        so the column leaves port order only where it pays.
+
+        :param layers: Ordering, modified in place.
+        :return: None.
+        """
+        improved: bool = True
+        while improved:
+            improved = False
+            layer_id: int
+            for layer_id in sorted(self._interface_layers):
+                nodes: list[str] = layers[layer_id]
+                position: int
+                for position in range(len(nodes) - 1):
+                    first: str = nodes[position]
+                    second: str = nodes[position + 1]
+                    same_band: bool = self.component_rank(first) == self.component_rank(second)
+                    if same_band and self._static_key[second][1] < self._static_key[first][1]:
+                        order_in_layer: dict[str, int] = _build_order_in_layer(layers)
+                        before: int = self.local_crossings(layer_id, order_in_layer)
+                        order_in_layer[first] = position + 1
+                        order_in_layer[second] = position
+                        after: int = self.local_crossings(layer_id, order_in_layer)
+                        if after <= before:
+                            nodes[position] = second
+                            nodes[position + 1] = first
+                            improved = True
+                        else:
+                            pass
+                    else:
+                        pass
+
+
+def _minimize_crossings(problem: _OrderingProblem, initial: dict[int, list[str]]) -> tuple[int, dict[int, list[str]]]:
+    """Run the layer sweeps from one initial ordering and keep the best ordering seen.
+
+    :param problem: Ordering problem.
+    :param initial: Initial ordering, not modified.
+    :return: Crossings and layers of the best ordering.
+    """
+    layers: dict[int, list[str]] = _copy_layers(initial)
+    best_layers: dict[int, list[str]] = _copy_layers(layers)
+    best_crossings: int = problem.total_crossings(layers)
+    layer_ids: list[int] = problem.layer_ids()
+    sweep_index: int = 0
+    # Alternate downward and upward sweeps; the best ordering seen is kept
+    # because a sweep can make the total worse.
+    while sweep_index < 16 and best_crossings > 0:
+        layer_id: int
+        for layer_id in layer_ids[1:]:
+            if problem.is_fixed(layer_id):
+                pass
+            else:
+                problem.sweep_layer(layers, layer_id, downward=True)
+        for layer_id in reversed(layer_ids[:-1]):
+            if problem.is_fixed(layer_id):
+                pass
+            else:
+                problem.sweep_layer(layers, layer_id, downward=False)
+        problem.transpose(layers)
+
+        current_crossings: int = problem.total_crossings(layers)
+        if current_crossings < best_crossings:
+            best_crossings = current_crossings
+            best_layers = _copy_layers(layers)
+        else:
+            pass
+        sweep_index += 1
+    return best_crossings, best_layers
+
+
+def _port_fraction(edge_id: str, node_id: str, geometry: EdgeEndpointGeometry,
+                   expanded_nodes: dict[str, VirtualNode], node_by_id: dict[str, SugiyamaNode]) -> float:
+    """Return the relative height, in ``[0, 1]``, of the port where an edge touches a node.
+
+    :param edge_id: Original edge identifier.
+    :param node_id: Real or dummy node.
+    :param geometry: Endpoint port geometry.
+    :param expanded_nodes: Expanded node lookup.
+    :param node_by_id: Real node lookup.
+    :returns: Relative port height; one half for a dummy node.
+    """
+    fraction: float = 0.5
+    virtual_node: VirtualNode | None = expanded_nodes.get(node_id, None)
+    node: SugiyamaNode | None = node_by_id.get(node_id, None)
+    if virtual_node is not None and not virtual_node.is_dummy and node is not None and node.height > 0.0:
+        fraction = min(1.0, max(0.0, geometry.offset(edge_id, node_id, node.height) / node.height))
+    else:
+        fraction = 0.5
+    return fraction
+
+
+def _fixed_layers(layers: dict[int, list[str]], node_by_id: dict[str, SugiyamaNode]) -> set[int]:
+    """Return the exclusive input and output layers, which keep their model order.
+
+    :param layers: Layer ordering.
+    :param node_by_id: Real node lookup.
+    :returns: Identifiers of the layers holding only pinned nodes.
+    """
+    fixed: set[int] = set()
+    layer_id: int
+    nodes: list[str]
+    for layer_id, nodes in layers.items():
+        pinned_count: int = 0
+        node_id: str
+        for node_id in nodes:
+            if node_layer_constraint(node_by_id.get(node_id, None)) is not LayerConstraint.NONE:
+                pinned_count += 1
+            else:
+                pass
+        if len(nodes) > 0 and pinned_count == len(nodes):
+            fixed.add(layer_id)
+        else:
+            pass
+    return fixed
+
+
 class CrossingMinimizationPhase(LayoutPhaseBase):
-    """Reduce edge crossings by alternating layer sweeps and local transpositions."""
+    """Reduce port-level edge crossings by layer sweeps and adjacent transpositions."""
 
     __slots__ = ()
     name: str = "crossing-minimization"
@@ -713,104 +522,49 @@ class CrossingMinimizationPhase(LayoutPhaseBase):
         :returns: ``None``.
         """
         expanded_layers: dict[int, list[str]] = context.phase_state.expanded_layers
-        expanded_edges: list[tuple[str, str, str, int]] = context.phase_state.expanded_edges
-        expanded_nodes: dict[str, VirtualNode] = context.phase_state.expanded_nodes
-        edge_paths: dict[str, list[str]] = context.phase_state.edge_paths
-        node_by_id: dict[str, SugiyamaNode] = context.graph.node_by_id()
-        prefer_model_order: bool = _consider_model_order_enabled(context)
-        strategy: str = _crossing_strategy(context)
+        successors: dict[str, set[str]]
+        predecessors: dict[str, set[str]]
+        successors, predecessors = _build_expanded_adjacency(context.phase_state.expanded_edges)
+        best_layers: dict[int, list[str]] = _copy_layers(expanded_layers)
+        best_crossings: int = 0
 
-        if expanded_layers:
-            layers: dict[int, list[str]] = _copy_layers(expanded_layers)
-            successors: dict[str, set[str]]
-            predecessors: dict[str, set[str]]
-            successors, predecessors = _build_expanded_adjacency(expanded_edges)
-            chain_order: dict[str, int] = _build_chain_order(edge_paths)
-            model_order: dict[str, int] = _build_model_order(layers, expanded_nodes, node_by_id)
-            best_layers: dict[int, list[str]] = _copy_layers(layers)
-            best_crossings: int = _total_crossings(best_layers, successors)
-            layer_ids: list[int] = sorted(layers)
+        if len(expanded_layers) > 0:
+            problem: _OrderingProblem = _OrderingProblem(context, expanded_layers, keep_interface_order=True)
+            initial: dict[int, list[str]] = problem.initial_order(expanded_layers)
+            best_layers = _copy_layers(initial)
+            best_crossings = problem.total_crossings(initial)
 
-            if strategy is CrossingMinimizationStrategy.NONE:
-                order_in_layer: dict[str, int] = _build_order_in_layer(best_layers)
-                context.phase_state.ordered_layers.clear()
-                context.phase_state.ordered_layers.update(best_layers)
-                context.phase_state.expanded_successors.clear()
-                context.phase_state.expanded_successors.update(successors)
-                context.phase_state.expanded_predecessors.clear()
-                context.phase_state.expanded_predecessors.update(predecessors)
-                context.phase_state.order_in_layer.clear()
-                context.phase_state.order_in_layer.update(order_in_layer)
+            if _crossing_strategy(context) is CrossingMinimizationStrategy.NONE:
                 context.report.add_note("Crossing minimization disabled by strategy option.")
             else:
-                sweep_index: int
-                for sweep_index in range(8):
-                    use_median: bool = sweep_index % 2 == 1
-                    layer_id: int
+                best_crossings, best_layers = _minimize_crossings(problem, initial)
 
-                    # Downward sweeps place each layer relative to its predecessors so
-                    # the ordering follows the current shape of incoming edges.
-                    for layer_id in layer_ids[1:]:
-                        layers[layer_id] = _sweep_order(
-                            layers[layer_id],
-                            layers[layer_id - 1],
-                            predecessors,
-                            chain_order,
-                            expanded_nodes,
-                            model_order,
-                            prefer_model_order,
-                            use_median,
-                        )
-
-                    # Upward sweeps mirror the process with successors to avoid biasing
-                    # the solution toward only one traversal direction.
-                    for layer_id in reversed(layer_ids[:-1]):
-                        layers[layer_id] = _sweep_order(
-                            layers[layer_id],
-                            layers[layer_id + 1],
-                            successors,
-                            chain_order,
-                            expanded_nodes,
-                            model_order,
-                            prefer_model_order,
-                            use_median,
-                        )
-
-                    # Local transposition repairs residual inversions between adjacent
-                    # nodes once the coarse sweep position has been chosen.
-                    pair_index: int
-                    for pair_index in range(len(layer_ids) - 1):
-                        upper_layer_id: int = layer_ids[pair_index]
-                        lower_layer_id: int = layer_ids[pair_index + 1]
-                        _transpose_layer_pair_local(
-                            layers[upper_layer_id],
-                            layers[lower_layer_id],
-                            successors,
-                            predecessors,
-                            chain_order,
-                            model_order,
-                            prefer_model_order,
-                        )
-
-                    current_crossings: int = _total_crossings(layers, successors)
-                    if current_crossings < best_crossings:
-                        best_crossings = current_crossings
-                        best_layers = _copy_layers(layers)
+                # The interface columns leave port order only when that saves
+                # crossings, and then return to it wherever it costs nothing.
+                if _flexible_interface_order(context) and problem.has_interface_layers() and best_crossings > 0:
+                    flexible_problem: _OrderingProblem = _OrderingProblem(context, expanded_layers,
+                                                                          keep_interface_order=False)
+                    flexible_crossings: int
+                    flexible_layers: dict[int, list[str]]
+                    flexible_crossings, flexible_layers = _minimize_crossings(flexible_problem, initial)
+                    if flexible_crossings < best_crossings:
+                        flexible_problem.restore_interface_order(flexible_layers)
+                        best_crossings = flexible_problem.total_crossings(flexible_layers)
+                        best_layers = flexible_layers
+                        context.report.add_note("Interface order relaxed to save crossings.")
                     else:
-                        best_crossings = best_crossings
-
-                order_in_layer = _build_order_in_layer(best_layers)
-                context.phase_state.ordered_layers.clear()
-                context.phase_state.ordered_layers.update(best_layers)
-                context.phase_state.expanded_successors.clear()
-                context.phase_state.expanded_successors.update(successors)
-                context.phase_state.expanded_predecessors.clear()
-                context.phase_state.expanded_predecessors.update(predecessors)
-                context.phase_state.order_in_layer.clear()
-                context.phase_state.order_in_layer.update(order_in_layer)
-                context.report.add_note(
-                    "Crossing minimization runs alternating barycenter/median sweeps with "
-                    f"local transpose; best crossing count={best_crossings}.",
-                )
+                        pass
+                else:
+                    pass
+                context.report.add_note(f"Port-level crossing minimization kept {best_crossings} crossing(s).")
         else:
-            context.phase_state.ordered_layers.clear()
+            pass
+
+        context.phase_state.ordered_layers.clear()
+        context.phase_state.ordered_layers.update(best_layers)
+        context.phase_state.expanded_successors.clear()
+        context.phase_state.expanded_successors.update(successors)
+        context.phase_state.expanded_predecessors.clear()
+        context.phase_state.expanded_predecessors.update(predecessors)
+        context.phase_state.order_in_layer.clear()
+        context.phase_state.order_in_layer.update(_build_order_in_layer(best_layers))

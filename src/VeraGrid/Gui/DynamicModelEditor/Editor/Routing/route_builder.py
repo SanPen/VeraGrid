@@ -12,6 +12,8 @@ from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_graph import Routing
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_geometry import RoutingGeometry
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.automatic_route_builder import AutomaticRouteBuilder
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_constraint_engine import RoutingConstraintEngine
+from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_policy import AutomaticRoutingPolicy
+from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_policy import RoutingGridRounding
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_graph import RoutingGraph
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_geometry import RoutingGeometry
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_scene_geometry import RoutingBlockGeometry
@@ -34,6 +36,7 @@ class RouteBuilder:
         "_destination_port_side",
         "_connection_geometry",
         "_geometry",
+        "_planned_route",
     )
 
     def __init__(
@@ -43,6 +46,7 @@ class RouteBuilder:
             source_port_side: RoutingPortSide,
             destination_port_side: RoutingPortSide,
             connection_geometry: RoutingConnectionGeometry | None = None,
+            planned_route: list[RoutingPoint] | None = None,
     ) -> None:
         """
         Build one route builder.
@@ -52,8 +56,12 @@ class RouteBuilder:
         :param source_port_side: Physical side of the source port on its block.
         :param destination_port_side: Physical side of the destination port on its block.
         :param connection_geometry: Point-in-time non-Qt block geometry for the connection.
+        :param planned_route: Bend points proposed by the automatic layout between the
+            two port continuations, or ``None`` to build the default route.
         :return: None.
         """
+        self._planned_route: list[RoutingPoint] | None = None if planned_route is None else list(
+            point.copy() for point in planned_route)
         self._source_position: RoutingPoint = source_position.copy()
         self._destination_position: RoutingPoint = destination_position.copy()
         self._source_port_side: RoutingPortSide = source_port_side
@@ -86,27 +94,167 @@ class RouteBuilder:
         routing_graph._add_node(source_node)
         routing_graph._add_node(destination_node)
 
+        # A route planned by the automatic layout is only a proposal: it is
+        # kept when it respects every block, only crosses other wires cleanly
+        # and is not worse than the route built without it.
+        planned_graph: RoutingGraph | None = self._build_planned_graph(source_node, destination_node)
+
         self._build_stub_topology(routing_graph)
 
-        if self._is_built_graph_valid(routing_graph=routing_graph):
-            return routing_graph
+        # The default route has the fewest bends in free space. Like in
+        # Simulink it may cross other wires cleanly: only blocks, touching or
+        # overlapping another wire send it to the automatic search.
+        default_graph: RoutingGraph | None = None
+        if self._is_built_graph_valid(routing_graph=routing_graph,
+                                      routing_policy=AutomaticRoutingPolicy.ALLOW_PROPER_CROSSINGS):
+            default_graph = routing_graph
         elif self._connection_geometry is not None:
             automatic_builder: AutomaticRouteBuilder = AutomaticRouteBuilder(
                 graph=routing_graph,
                 connection_geometry=self._connection_geometry,
             )
-            alternative_graph: RoutingGraph | None = automatic_builder.build_alternative()
-            if alternative_graph is not None:
-                return alternative_graph
-            else:
-                raise ValueError("RouteBuilder could not find a valid automatic routing alternative.")
+            # The default shape was placed by no user, so the search may
+            # replace all of it to reach the fewest bends.
+            default_graph = automatic_builder.build_simplest_alternative()
+        else:
+            default_graph = None
+
+        if planned_graph is not None and (default_graph is None
+                                          or self._is_not_worse_route(planned_graph, default_graph)):
+            return planned_graph
+        elif default_graph is not None:
+            return default_graph
+        elif self._connection_geometry is not None:
+            raise ValueError("RouteBuilder could not find a valid automatic routing alternative.")
         else:
             # A deterministic builder failure is a programming error rather
             # than a recoverable edit. The invalid graph is never accepted by
             # the caller or exposed to the Qt routing session.
             raise ValueError("RouteBuilder produced an invalid routing graph.")
 
-    def _is_built_graph_valid(self, routing_graph: RoutingGraph) -> bool:
+    def is_default_route_unblocked(self) -> bool:
+        """
+        Return whether the default route respects every hard constraint.
+
+        Wire crossings, contacts and overlaps are all allowed here, as in the
+        most permissive phase of the automatic search: only blocks and the
+        route's own geometry can reject it. A rejected default shape can
+        therefore never be returned by ``build``, and checking it costs no
+        search.
+
+        :return: ``True`` when blocks and the route's own geometry accept the default route.
+        """
+        routing_graph: RoutingGraph = RoutingGraph(source_node_id=1, destination_node_id=2)
+        routing_graph._add_node(RoutingNode(node_id=1, kind=RoutingNodeKind.PORT,
+                                            position=self._source_position.copy(),
+                                            port_side=self._source_port_side))
+        routing_graph._add_node(RoutingNode(node_id=2, kind=RoutingNodeKind.PORT,
+                                            position=self._destination_position.copy(),
+                                            port_side=self._destination_port_side))
+        self._build_stub_topology(routing_graph)
+        return self._is_built_graph_valid(
+            routing_graph=routing_graph,
+            routing_policy=AutomaticRoutingPolicy.ALLOW_WIRE_CROSSINGS,
+        )
+
+    def _is_not_worse_route(self, candidate_graph: RoutingGraph, reference_graph: RoutingGraph) -> bool:
+        """
+        Return whether one route bends and crosses no more than another one.
+
+        Bends weigh first: an unnecessary bend reads worse than a clean
+        crossing of another wire.
+
+        :param candidate_graph: Route to accept.
+        :param reference_graph: Route it must not be worse than.
+        :return: ``True`` when the candidate has no more bends, and no more
+            crossings for equal bends.
+        """
+        candidate_bends: int = candidate_graph.count_bends()
+        reference_bends: int = reference_graph.count_bends()
+        if candidate_bends != reference_bends:
+            return candidate_bends < reference_bends
+        else:
+            return self._count_crossings(candidate_graph) <= self._count_crossings(reference_graph)
+
+    def _count_crossings(self, routing_graph: RoutingGraph) -> int:
+        """
+        Count the segments of other wires that one route touches or crosses.
+
+        :param routing_graph: Route to inspect.
+        :return: Number of intersected foreign segments.
+        """
+        constraint_engine: RoutingConstraintEngine = RoutingConstraintEngine(graph=routing_graph)
+        crossings: int = 0
+        route_segment: RoutingSegment
+        for route_segment in routing_graph.get_segments():
+            crossings += constraint_engine.count_other_connection_intersections(
+                segment=route_segment,
+                connection_geometry=self._connection_geometry,
+            )
+        return crossings
+
+    def _build_planned_graph(self, source_node: RoutingNode, destination_node: RoutingNode) -> RoutingGraph | None:
+        """
+        Build the graph of the planned route, when there is one and it is valid.
+
+        :param source_node: Source port node.
+        :param destination_node: Destination port node.
+        :return: Valid planned graph, or ``None`` to build the default route.
+        """
+        if self._planned_route is None or len(self._planned_route) == 0:
+            return None
+        else:
+            pass
+        source_stub: RoutingPoint = self._build_stub_point(self._source_position, self._source_port_side)
+        destination_stub: RoutingPoint = self._build_stub_point(self._destination_position,
+                                                                self._destination_port_side)
+        grid_spacing: float | None = self._get_grid_spacing()
+        source_continuation: RoutingPoint = self._geometry.build_stub_continuation_point(
+            stub_position=source_stub, port_side=self._source_port_side, grid_spacing=grid_spacing)
+        destination_continuation: RoutingPoint = self._geometry.build_stub_continuation_point(
+            stub_position=destination_stub, port_side=self._destination_port_side, grid_spacing=grid_spacing)
+
+        # The layout plans in its own coordinates; the first and last bends
+        # take the exact height of the live ports, and tracks follow the grid.
+        inner_points: list[RoutingPoint] = list((source_continuation.copy(),))
+        point_index: int
+        for point_index in range(len(self._planned_route)):
+            planned_point: RoutingPoint = self._planned_route[point_index]
+            x_pos: float = self._geometry.snap_to_grid(value=planned_point.get_x(), grid_spacing=grid_spacing,
+                                                       rounding=RoutingGridRounding.NEAREST)
+            y_pos: float = planned_point.get_y()
+            if point_index == 0:
+                y_pos = source_continuation.get_y()
+            elif point_index == len(self._planned_route) - 1:
+                y_pos = destination_continuation.get_y()
+            else:
+                pass
+            inner_points.append(RoutingPoint(x_pos=x_pos, y_pos=y_pos))
+        inner_points.append(destination_continuation.copy())
+
+        route_points: list[RoutingPoint] = list((self._source_position.copy(), source_stub.copy()))
+        inner_point: RoutingPoint
+        for inner_point in _without_redundant_points(inner_points):
+            route_points.append(inner_point)
+        route_points.append(destination_stub.copy())
+        route_points.append(self._destination_position.copy())
+
+        planned_graph: RoutingGraph = RoutingGraph(source_node_id=1, destination_node_id=2)
+        planned_graph._add_node(RoutingNode(node_id=1, kind=RoutingNodeKind.PORT,
+                                            position=source_node.get_position().copy(),
+                                            port_side=self._source_port_side))
+        planned_graph._add_node(RoutingNode(node_id=2, kind=RoutingNodeKind.PORT,
+                                            position=destination_node.get_position().copy(),
+                                            port_side=self._destination_port_side))
+        self._build_graph_from_route_points(planned_graph, route_points)
+        if self._is_built_graph_valid(routing_graph=planned_graph,
+                                      routing_policy=AutomaticRoutingPolicy.ALLOW_PROPER_CROSSINGS):
+            return planned_graph
+        else:
+            return None
+
+    def _is_built_graph_valid(self, routing_graph: RoutingGraph,
+                              routing_policy: AutomaticRoutingPolicy = AutomaticRoutingPolicy.STRICT) -> bool:
         """
         Validate one newly constructed graph before exposing it to callers.
 
@@ -115,6 +263,7 @@ class RouteBuilder:
         Pure-core callers remain supported by omitting that optional snapshot.
 
         :param routing_graph: Newly materialized graph.
+        :param routing_policy: Policy applied to other connections.
         :return: ``True`` when topology and active constraints are valid.
         """
         if routing_graph.validate().is_valid():
@@ -142,6 +291,7 @@ class RouteBuilder:
                 if constraint_engine.validate_segment(
                         segment=route_segment,
                         connection_geometry=self._connection_geometry,
+                        routing_policy=routing_policy,
                 ):
                     pass
                 else:
@@ -160,6 +310,7 @@ class RouteBuilder:
                         segment=route_segment,
                         block_bounds=start_owner_bounds,
                         connection_geometry=self._connection_geometry,
+                        routing_policy=routing_policy,
                 ):
                     pass
                 else:
@@ -178,6 +329,7 @@ class RouteBuilder:
                         segment=route_segment,
                         block_bounds=end_owner_bounds,
                         connection_geometry=self._connection_geometry,
+                        routing_policy=routing_policy,
                 ):
                     pass
                 else:
@@ -237,13 +389,16 @@ class RouteBuilder:
             port_position=self._destination_position,
             port_side=self._destination_port_side,
         )
+        grid_spacing: float | None = self._get_grid_spacing()
         source_continuation: RoutingPoint = self._geometry.build_stub_continuation_point(
             stub_position=source_stub,
             port_side=self._source_port_side,
+            grid_spacing=grid_spacing,
         )
         destination_continuation: RoutingPoint = self._geometry.build_stub_continuation_point(
             stub_position=destination_stub,
             port_side=self._destination_port_side,
+            grid_spacing=grid_spacing,
         )
         # The central route keeps the legacy minimal dogleg algorithm. Only the
         # effective endpoints change from the ports themselves to the endpoint
@@ -289,14 +444,21 @@ class RouteBuilder:
         else:
             # The minimal non-aligned route still uses one deterministic elbow.
             # More advanced path construction belongs to future routing phases,
-            # not to this foundational builder.
+            # not to this foundational builder. With a grid the middle line
+            # moves to the nearest grid line; both endpoints are on the grid,
+            # so the rounded line stays between them.
+            middle_x: float = self._geometry.snap_to_grid(
+                value=((end_position.get_x() - start_position.get_x())/2)+start_position.get_x(),
+                grid_spacing=self._get_grid_spacing(),
+                rounding=RoutingGridRounding.NEAREST,
+            )
             elbow_point1: RoutingPoint = RoutingPoint(
-                x_pos=((end_position.get_x() - start_position.get_x())/2)+start_position.get_x(),
+                x_pos=middle_x,
                 y_pos=start_position.get_y(),
             )
 
             elbow_point2: RoutingPoint = RoutingPoint(
-                x_pos=((end_position.get_x() - start_position.get_x())/2)+start_position.get_x(),
+                x_pos=middle_x,
                 y_pos=end_position.get_y(),
             )
 
@@ -305,6 +467,17 @@ class RouteBuilder:
             route_points.append(end_position.copy())
 
         return route_points
+
+    def _get_grid_spacing(self) -> float | None:
+        """
+        Return the grid spacing that the built elbows must follow.
+
+        :return: Grid spacing, or ``None`` without scene geometry or grid.
+        """
+        if self._connection_geometry is None:
+            return None
+        else:
+            return self._connection_geometry.get_grid_spacing()
 
     def _build_stub_point(self, port_position: RoutingPoint, port_side: RoutingPortSide) -> RoutingPoint:
         """
@@ -379,3 +552,37 @@ class RouteBuilder:
             end_node_id=end_node_id,
         )
         return route_segment
+
+
+def _without_redundant_points(points: list[RoutingPoint]) -> list[RoutingPoint]:
+    """Drop repeated points and points in the middle of a straight run.
+
+    A planned route lists two bends per vertical segment; joining them with
+    the port continuations can leave points that do not bend the route.
+
+    :param points: Ordered route points.
+    :return: Ordered points where every interior point is a real bend.
+    """
+    distinct: list[RoutingPoint] = list()
+    point: RoutingPoint
+    for point in points:
+        if len(distinct) > 0 and distinct[-1].get_x() == point.get_x() and distinct[-1].get_y() == point.get_y():
+            pass
+        else:
+            distinct.append(point.copy())
+    bends: list[RoutingPoint] = list()
+    index: int
+    for index in range(len(distinct)):
+        if 0 < index < len(distinct) - 1:
+            previous_point: RoutingPoint = distinct[index - 1]
+            next_point: RoutingPoint = distinct[index + 1]
+            same_x: bool = previous_point.get_x() == distinct[index].get_x() == next_point.get_x()
+            same_y: bool = previous_point.get_y() == distinct[index].get_y() == next_point.get_y()
+            if same_x or same_y:
+                pass
+            else:
+                bends.append(distinct[index])
+        else:
+            bends.append(distinct[index])
+    return bends
+

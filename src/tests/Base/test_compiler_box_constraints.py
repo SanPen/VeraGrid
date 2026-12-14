@@ -158,7 +158,7 @@ def test_compile_numerical_circuit_clamps_reversed_box_constraints() -> None:
     grid: MultiCircuit = build_grid_with_reversed_box_constraints()
     logger: Logger = Logger()
 
-    nc = compile_numerical_circuit_at(circuit=grid, t_idx=None, logger=logger)
+    nc = compile_numerical_circuit_at(circuit=grid, scn_idx=0, t_idx=None, logger=logger)
 
     assert nc.bus_data.angle_min[0] == 0.5
     assert nc.bus_data.angle_max[0] == 0.5

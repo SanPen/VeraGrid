@@ -1,0 +1,531 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.governors.gov_steam_fv3 &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.governors.gov_steam_fv3</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.governors.gov_steam_fv3</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="sd">&quot;&quot;&quot;Equation-backed CGMES GovSteamFV3 governor with fast valving.&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.governors.gov_steam1</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">build_gov_steam1_valve_curve</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Func2</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="GovSteamFV3Parameters">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.gov_steam_fv3.GovSteamFV3Parameters">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">GovSteamFV3Parameters</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Construction values for the exact scalar fields in CGMES GovSteamFV3.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s1">&#39;mwbase&#39;</span><span class="p">,</span> <span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="s1">&#39;t1&#39;</span><span class="p">,</span> <span class="s1">&#39;t2&#39;</span><span class="p">,</span> <span class="s1">&#39;t3&#39;</span><span class="p">,</span> <span class="s1">&#39;uo&#39;</span><span class="p">,</span> <span class="s1">&#39;uc&#39;</span><span class="p">,</span> <span class="s1">&#39;pmax&#39;</span><span class="p">,</span> <span class="s1">&#39;pmin&#39;</span><span class="p">,</span> <span class="s1">&#39;t4&#39;</span><span class="p">,</span> <span class="s1">&#39;k1&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;t5&#39;</span><span class="p">,</span> <span class="s1">&#39;k2&#39;</span><span class="p">,</span> <span class="s1">&#39;t6&#39;</span><span class="p">,</span> <span class="s1">&#39;k3&#39;</span><span class="p">,</span> <span class="s1">&#39;ta&#39;</span><span class="p">,</span> <span class="s1">&#39;tb&#39;</span><span class="p">,</span> <span class="s1">&#39;tc&#39;</span><span class="p">,</span> <span class="s1">&#39;prmax&#39;</span><span class="p">,</span> <span class="s1">&#39;gv1&#39;</span><span class="p">,</span> <span class="s1">&#39;pgv1&#39;</span><span class="p">,</span> <span class="s1">&#39;gv2&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;pgv2&#39;</span><span class="p">,</span> <span class="s1">&#39;gv3&#39;</span><span class="p">,</span> <span class="s1">&#39;pgv3&#39;</span><span class="p">,</span> <span class="s1">&#39;gv4&#39;</span><span class="p">,</span> <span class="s1">&#39;pgv4&#39;</span><span class="p">,</span> <span class="s1">&#39;gv5&#39;</span><span class="p">,</span> <span class="s1">&#39;pgv5&#39;</span><span class="p">,</span> <span class="s1">&#39;gv6&#39;</span><span class="p">,</span> <span class="s1">&#39;pgv6&#39;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">mwbase</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">100.0</span><span class="p">,</span>
+            <span class="n">k</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">20.0</span><span class="p">,</span>
+            <span class="n">t1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">t2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">t3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+            <span class="n">uo</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+            <span class="n">uc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span>
+            <span class="n">pmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+            <span class="n">pmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">t4</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span>
+            <span class="n">k1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span>
+            <span class="n">t5</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+            <span class="n">k2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span>
+            <span class="n">t6</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+            <span class="n">k3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">,</span>
+            <span class="n">ta</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+            <span class="n">tb</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span>
+            <span class="n">tc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+            <span class="n">prmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+            <span class="n">gv1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">pgv1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">gv2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span>
+            <span class="n">pgv2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span>
+            <span class="n">gv3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+            <span class="n">pgv3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+            <span class="n">gv4</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.75</span><span class="p">,</span>
+            <span class="n">pgv4</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.75</span><span class="p">,</span>
+            <span class="n">gv5</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+            <span class="n">pgv5</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+            <span class="n">gv6</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.25</span><span class="p">,</span>
+            <span class="n">pgv6</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.25</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store governor, fast-valving, and optional valve-curve values.</span>
+
+<span class="sd">        :param mwbase: Mechanical-power base in MW.</span>
+<span class="sd">        :param k: Reciprocal speed droop gain.</span>
+<span class="sd">        :param t1: Lead time in the speed compensator, seconds.</span>
+<span class="sd">        :param t2: Lag time in the speed compensator, seconds.</span>
+<span class="sd">        :param t3: Valve positioner time, seconds.</span>
+<span class="sd">        :param uo: Maximum valve opening rate, pu/s.</span>
+<span class="sd">        :param uc: Maximum valve closing rate, pu/s; negative.</span>
+<span class="sd">        :param pmax: Maximum valve position, pu.</span>
+<span class="sd">        :param pmin: Minimum valve position, pu.</span>
+<span class="sd">        :param t4: Steam chest time, seconds.</span>
+<span class="sd">        :param k1: First turbine power fraction.</span>
+<span class="sd">        :param t5: Reheater time, seconds.</span>
+<span class="sd">        :param k2: Reheater power fraction.</span>
+<span class="sd">        :param t6: Crossover time, seconds.</span>
+<span class="sd">        :param k3: Crossover power fraction.</span>
+<span class="sd">        :param ta: Intercept-valve closure duration, seconds.</span>
+<span class="sd">        :param tb: Time until reopening starts, seconds.</span>
+<span class="sd">        :param tc: Time until reopening completes, seconds.</span>
+<span class="sd">        :param prmax: Maximum reheater pressure, pu.</span>
+<span class="sd">        :param gv1: First optional governor-valve curve point.</span>
+<span class="sd">        :param pgv1: First optional governor-power curve point.</span>
+<span class="sd">        :param gv2: Second optional governor-valve curve point.</span>
+<span class="sd">        :param pgv2: Second optional governor-power curve point.</span>
+<span class="sd">        :param gv3: Third optional governor-valve curve point.</span>
+<span class="sd">        :param pgv3: Third optional governor-power curve point.</span>
+<span class="sd">        :param gv4: Fourth optional governor-valve curve point.</span>
+<span class="sd">        :param pgv4: Fourth optional governor-power curve point.</span>
+<span class="sd">        :param gv5: Fifth optional governor-valve curve point.</span>
+<span class="sd">        :param pgv5: Fifth optional governor-power curve point.</span>
+<span class="sd">        :param gv6: Sixth optional governor-valve curve point.</span>
+<span class="sd">        :param pgv6: Sixth optional governor-power curve point.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mwbase</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">mwbase</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">k</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">t1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">t1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">t2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">t2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">t3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">t3</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">uo</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">uo</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">uc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">uc</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">pmax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">pmin</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">t4</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">t4</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">k1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">k1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">t5</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">t5</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">k2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">k2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">t6</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">t6</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">k3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">k3</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ta</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ta</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tb</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tb</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tc</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">prmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">prmax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gv1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">gv1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pgv1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">pgv1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gv2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">gv2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pgv2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">pgv2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gv3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">gv3</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pgv3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">pgv3</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gv4</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">gv4</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pgv4</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">pgv4</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gv5</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">gv5</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pgv5</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">pgv5</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gv6</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">gv6</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pgv6</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">pgv6</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">gv_points</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the six CGMES valve positions in curve order.</span>
+
+<span class="sd">        :return: Valve positions paired with ``pgv_points``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">gv1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">gv2</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">gv3</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">gv4</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">gv5</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">gv6</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pgv_points</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the six CGMES valve-power points in curve order.</span>
+
+<span class="sd">        :return: Power values paired with ``gv_points``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pgv1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pgv2</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pgv3</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pgv4</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pgv5</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pgv6</span></div>
+
+
+
+<div class="viewcode-block" id="build_gov_steam_f_v3_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.gov_steam_fv3.build_gov_steam_f_v3_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_gov_steam_f_v3_template</span><span class="p">(</span>
+        <span class="n">vfactory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="p">:</span> <span class="n">GovSteamFV3Parameters</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the rate-limited governor, pressure stages, and fast-valving equations.</span>
+
+<span class="sd">    :param vfactory: Factory that owns all symbolic variables.</span>
+<span class="sd">    :param name: Optional unique runtime-template name.</span>
+<span class="sd">    :param parameters: Canonical GovSteamFV3 scalar values.</span>
+<span class="sd">    :return: Equation-backed CGMES template with one speed and power reference.</span>
+<span class="sd">    :raises ValueError: Invalid domains, limits, valve fractions, or curve timing.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="n">GovSteamFV3Parameters</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">GovSteamFV3Parameters</span><span class="p">()</span> <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">parameters</span>
+    <span class="p">)</span>
+    <span class="n">values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">mwbase</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">k</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t1</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t2</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t3</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">uo</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">uc</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pmax</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pmin</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t4</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">k1</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t5</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">k2</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t6</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">k3</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">ta</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tb</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tc</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">prmax</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">gv1</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pgv1</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">gv2</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pgv2</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">gv3</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">pgv3</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">gv4</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pgv4</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">gv5</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pgv5</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">gv6</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pgv6</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES GovSteamFV3 parameters must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">mwbase</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">settings</span><span class="o">.</span><span class="n">k</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES GovSteamFV3 requires positive mwbase and nonnegative droop gain&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">t1</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t2</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t3</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t4</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t5</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t6</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES GovSteamFV3 time constants must be nonnegative&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">t2</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">settings</span><span class="o">.</span><span class="n">t1</span> <span class="o">!=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES GovSteamFV3 zero speed lag requires zero lead&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">t3</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES GovSteamFV3 requires positive valve positioner time t3&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">uo</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">settings</span><span class="o">.</span><span class="n">uc</span> <span class="o">&gt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">settings</span><span class="o">.</span><span class="n">pmin</span> <span class="o">&gt;=</span> <span class="n">settings</span><span class="o">.</span><span class="n">pmax</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES GovSteamFV3 requires signed rate limits and ordered valve limits&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">k1</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">k2</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">k3</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES GovSteamFV3 turbine fractions must be nonnegative&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">k1</span> <span class="o">+</span> <span class="n">settings</span><span class="o">.</span><span class="n">k2</span> <span class="o">+</span> <span class="n">settings</span><span class="o">.</span><span class="n">k3</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">settings</span><span class="o">.</span><span class="n">prmax</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES GovSteamFV3 needs positive turbine gain and reheater pressure limit&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="mf">0.0</span> <span class="o">&lt;=</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta</span> <span class="o">&lt;</span> <span class="n">settings</span><span class="o">.</span><span class="n">tb</span> <span class="o">&lt;</span> <span class="n">settings</span><span class="o">.</span><span class="n">tc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES GovSteamFV3 requires 0 &lt;= ta &lt; tb &lt; tc&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span>
+            <span class="n">settings</span><span class="o">.</span><span class="n">gv_points</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">settings</span><span class="o">.</span><span class="n">gv_points</span><span class="p">[</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES GovSteamFV3 valve positions must increase strictly&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;GovSteamFV3&#39;</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span>
+    <span class="n">control</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vfactory</span><span class="p">,</span> <span class="n">template_name</span><span class="p">)</span>
+    <span class="n">curve_gate_variables</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+        <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;GovSteamFV3.gv</span><span class="si">{</span><span class="n">index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">curve_power_variables</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+        <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;GovSteamFV3.pgv</span><span class="si">{</span><span class="n">index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">curve_gate_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">gv1</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">gv2</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">gv3</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">gv4</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">gv5</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">gv6</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">curve_power_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">pgv1</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pgv2</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pgv3</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">pgv4</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pgv5</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pgv6</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">point_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">):</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">curve_gate_variables</span><span class="p">[</span><span class="n">point_index</span><span class="p">]]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span>
+            <span class="n">curve_gate_values</span><span class="p">[</span><span class="n">point_index</span><span class="p">],</span>
+            <span class="n">name</span><span class="o">=</span><span class="n">curve_gate_variables</span><span class="p">[</span><span class="n">point_index</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">curve_power_variables</span><span class="p">[</span><span class="n">point_index</span><span class="p">]]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span>
+            <span class="n">curve_power_values</span><span class="p">[</span><span class="n">point_index</span><span class="p">],</span>
+            <span class="n">name</span><span class="o">=</span><span class="n">curve_power_variables</span><span class="p">[</span><span class="n">point_index</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="n">speed_gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">k</span><span class="p">)</span>
+    <span class="n">speed_lead</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;t1&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t1</span><span class="p">)</span>
+    <span class="n">speed_lag</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;t2&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t2</span><span class="p">)</span>
+    <span class="n">valve_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;t3&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t3</span><span class="p">)</span>
+    <span class="n">opening_rate</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;uo&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">uo</span><span class="p">)</span>
+    <span class="n">closing_rate</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;uc&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">uc</span><span class="p">)</span>
+    <span class="n">valve_maximum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;pmax&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pmax</span><span class="p">)</span>
+    <span class="n">valve_minimum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;pmin&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pmin</span><span class="p">)</span>
+    <span class="n">chest_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;t4&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t4</span><span class="p">)</span>
+    <span class="n">reheater_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;t5&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t5</span><span class="p">)</span>
+    <span class="n">crossover_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;t6&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t6</span><span class="p">)</span>
+    <span class="n">first_fraction</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;k1&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">k1</span><span class="p">)</span>
+    <span class="n">second_fraction</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;k2&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">k2</span><span class="p">)</span>
+    <span class="n">third_fraction</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;k3&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">k3</span><span class="p">)</span>
+    <span class="n">power_base</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;mwbase&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">mwbase</span><span class="p">)</span>
+    <span class="n">pressure_limit</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;prmax&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">prmax</span><span class="p">)</span>
+    <span class="n">close_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;ta&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta</span><span class="p">)</span>
+    <span class="n">reopen_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;tb&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tb</span><span class="p">)</span>
+    <span class="n">full_open_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;tc&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tc</span><span class="p">)</span>
+    <span class="n">omega</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;OmegaPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+    <span class="n">omega_reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;OmegaRefPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+    <span class="n">power_reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;PmRefPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="c1"># The canonical class omits the event time even though its diagram defines a relative schedule.</span>
+    <span class="n">fast_valving_start_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;FastValvingStartTimeSec&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+
+    <span class="c1"># Normalize reference power by the stage fractions, then invert the valve curve.</span>
+    <span class="n">total_fraction</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">first_fraction</span> <span class="o">+</span> <span class="n">second_fraction</span> <span class="o">+</span> <span class="n">third_fraction</span>
+    <span class="n">maximum_flow</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">curve_power_variables</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+    <span class="n">initial_flow</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">Func2</span><span class="p">(</span>
+        <span class="s1">&#39;min&#39;</span><span class="p">,</span>
+        <span class="n">Func2</span><span class="p">(</span><span class="s1">&#39;max&#39;</span><span class="p">,</span> <span class="n">power_reference</span> <span class="o">/</span> <span class="n">total_fraction</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)),</span>
+        <span class="n">maximum_flow</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">initial_valve</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">curve_gate_variables</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">initial_curve_delta</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">initial_flow</span> <span class="o">-</span> <span class="n">curve_power_variables</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">point_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+        <span class="n">power_increment</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">Func2</span><span class="p">(</span>
+            <span class="s1">&#39;min&#39;</span><span class="p">,</span>
+            <span class="n">Func2</span><span class="p">(</span><span class="s1">&#39;max&#39;</span><span class="p">,</span> <span class="n">initial_curve_delta</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)),</span>
+            <span class="n">curve_power_variables</span><span class="p">[</span><span class="n">point_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">curve_power_variables</span><span class="p">[</span><span class="n">point_index</span><span class="p">],</span>
+        <span class="p">)</span>
+        <span class="n">gate_increment</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="p">(</span><span class="n">curve_gate_variables</span><span class="p">[</span><span class="n">point_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">curve_gate_variables</span><span class="p">[</span><span class="n">point_index</span><span class="p">])</span>
+            <span class="o">/</span> <span class="p">(</span><span class="n">curve_power_variables</span><span class="p">[</span><span class="n">point_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">curve_power_variables</span><span class="p">[</span><span class="n">point_index</span><span class="p">])</span>
+        <span class="p">)</span> <span class="o">*</span> <span class="n">power_increment</span>
+        <span class="n">initial_valve</span> <span class="o">=</span> <span class="n">initial_valve</span> <span class="o">+</span> <span class="n">gate_increment</span>
+        <span class="n">initial_curve_delta</span> <span class="o">=</span> <span class="n">initial_curve_delta</span> <span class="o">-</span> <span class="n">power_increment</span>
+    <span class="n">speed_error</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">omega</span> <span class="o">-</span> <span class="n">omega_reference</span>
+    <span class="n">compensated_speed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lead_lag</span><span class="p">(</span>
+        <span class="s1">&#39;GovSteamFV3SpeedCompensatedPu&#39;</span><span class="p">,</span>
+        <span class="n">speed_error</span><span class="p">,</span>
+        <span class="n">speed_lead</span><span class="p">,</span>
+        <span class="n">speed_lag</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">t1</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">t2</span><span class="p">,</span>
+        <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">valve</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;GovSteamFV3ValvePu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">valve_error</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">initial_valve</span> <span class="o">-</span> <span class="n">speed_gain</span> <span class="o">*</span> <span class="n">compensated_speed</span> <span class="o">-</span> <span class="n">valve</span>
+    <span class="n">valve_velocity</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span>
+        <span class="n">valve_error</span> <span class="o">/</span> <span class="n">valve_time</span><span class="p">,</span>
+        <span class="n">closing_rate</span><span class="p">,</span>
+        <span class="n">opening_rate</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">valve_velocity_signal</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;GovSteamFV3ValveVelocityPu&#39;</span><span class="p">,</span>
+        <span class="n">valve_velocity</span><span class="p">,</span>
+        <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span>
+        <span class="n">valve</span><span class="p">,</span>
+        <span class="n">valve_velocity_signal</span><span class="p">,</span>
+        <span class="n">initial_valve</span><span class="p">,</span>
+        <span class="n">valve_minimum</span><span class="p">,</span>
+        <span class="n">valve_maximum</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">valve_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;GovSteamFV3ValvePowerPu&#39;</span><span class="p">,</span>
+        <span class="n">build_gov_steam1_valve_curve</span><span class="p">(</span>
+            <span class="n">gate</span><span class="o">=</span><span class="n">valve</span><span class="p">,</span>
+            <span class="n">gv_points</span><span class="o">=</span><span class="n">curve_gate_variables</span><span class="p">,</span>
+            <span class="n">pgv_points</span><span class="o">=</span><span class="n">curve_power_variables</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">initial_flow</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">chest_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span>
+        <span class="s1">&#39;GovSteamFV3SteamChestPu&#39;</span><span class="p">,</span> <span class="n">valve_power</span><span class="p">,</span> <span class="n">chest_time</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t4</span><span class="p">,</span> <span class="n">initial_flow</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">reheater_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span>
+        <span class="s1">&#39;GovSteamFV3ReheaterPu&#39;</span><span class="p">,</span> <span class="n">chest_power</span><span class="p">,</span> <span class="n">reheater_time</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t5</span><span class="p">,</span> <span class="n">initial_flow</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">simulation_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;glob_time&#39;</span><span class="p">)</span>
+    <span class="n">elapsed_time</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">simulation_time</span> <span class="o">-</span> <span class="n">fast_valving_start_time</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">close_fraction</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span>
+            <span class="n">elapsed_time</span> <span class="o">/</span> <span class="n">close_time</span><span class="p">,</span>
+            <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+            <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">close_fraction</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">elapsed_time</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">tc</span> <span class="o">&gt;</span> <span class="n">settings</span><span class="o">.</span><span class="n">tb</span><span class="p">:</span>
+        <span class="n">reopen_fraction</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">elapsed_time</span> <span class="o">-</span> <span class="n">reopen_time</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">full_open_time</span> <span class="o">-</span> <span class="n">reopen_time</span><span class="p">),</span>
+            <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+            <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">reopen_fraction</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">elapsed_time</span> <span class="o">-</span> <span class="n">reopen_time</span><span class="p">)</span>
+    <span class="n">intercept_position</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">close_fraction</span> <span class="o">+</span> <span class="n">reopen_fraction</span>
+    <span class="n">intercept_position</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">intercept_position</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+    <span class="n">pressure</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;GovSteamFV3ReheaterPressurePu&#39;</span><span class="p">,</span>
+        <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">reheater_power</span> <span class="o">*</span> <span class="n">intercept_position</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">pressure_limit</span><span class="p">),</span>
+        <span class="n">initial_flow</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">crossover_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span>
+        <span class="s1">&#39;GovSteamFV3CrossoverPu&#39;</span><span class="p">,</span> <span class="n">pressure</span><span class="p">,</span> <span class="n">crossover_time</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t6</span><span class="p">,</span> <span class="n">initial_flow</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">mechanical_power_pu</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;gov.PmPu&#39;</span><span class="p">,</span>
+        <span class="n">first_fraction</span> <span class="o">*</span> <span class="n">chest_power</span> <span class="o">+</span> <span class="n">second_fraction</span> <span class="o">*</span> <span class="n">pressure</span> <span class="o">+</span> <span class="n">third_fraction</span> <span class="o">*</span> <span class="n">crossover_power</span><span class="p">,</span>
+        <span class="n">power_reference</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">mechanical_power_mw</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;gov.PmMW&#39;</span><span class="p">,</span> <span class="n">power_base</span> <span class="o">*</span> <span class="n">mechanical_power_pu</span><span class="p">,</span> <span class="n">power_base</span> <span class="o">*</span> <span class="n">power_reference</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">finish</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">mechanical_power_pu</span><span class="p">,</span> <span class="n">mechanical_power_mw</span><span class="p">),</span>
+        <span class="s1">&#39;CGMES GovSteamFV3 pressure-limited turbine with fast valving&#39;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s1">&#39;CGMES GovSteamFV3 equations from its diagram: rate-limited valve, three &#39;</span>
+        <span class="s1">&#39;turbine sections, reheater pressure cap, and fast-valving schedule.&#39;</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Keep every RDF scalar directly inspectable on the CGMES-owned template.</span>
+    <span class="n">rdf_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="s1">&#39;mwbase&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">mwbase</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">k</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;t1&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t1</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;t2&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t2</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;t3&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t3</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;uo&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">uo</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;uc&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">uc</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;pmax&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pmax</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;pmin&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pmin</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;t4&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t4</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;k1&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">k1</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;t5&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t5</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;k2&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">k2</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;t6&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">t6</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;k3&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">k3</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;ta&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;tb&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tb</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;tc&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tc</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;prmax&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">prmax</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;gv1&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">gv1</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;pgv1&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pgv1</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;gv2&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">gv2</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;pgv2&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pgv2</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;gv3&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">gv3</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;pgv3&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pgv3</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;gv4&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">gv4</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;pgv4&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pgv4</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;gv5&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">gv5</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;pgv5&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pgv5</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;gv6&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">gv6</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;pgv6&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">pgv6</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">property_name</span><span class="p">,</span> <span class="n">property_value</span> <span class="ow">in</span> <span class="n">rdf_values</span><span class="p">:</span>
+        <span class="n">parameter_variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s1">&#39;GovSteamFV3.</span><span class="si">{</span><span class="n">property_name</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span>
+        <span class="p">)</span>
+        <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">parameter_variable</span><span class="p">]</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span>
+            <span class="n">value</span><span class="o">=</span><span class="n">property_value</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="n">parameter_variable</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">template</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

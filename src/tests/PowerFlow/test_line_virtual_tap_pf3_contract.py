@@ -37,7 +37,7 @@ def test_line_pf3_terminal_stamp_si_equivalence(reverse: bool, conductance: floa
                                                  B=120.0, B0=60.0, G=conductance, G0=conductance / 2.0)
     line: Line = grid.add_line(Line(bus_from=source, bus_to=target, length=3.7))
     line.apply_template(provider, grid.Sbase, grid.fBase, decimals_rounding=16)
-    numerical: NumericalCircuit = compile_numerical_circuit_at(circuit=grid, fill_three_phase=True)
+    numerical: NumericalCircuit = compile_numerical_circuit_at(circuit=grid, scn_idx=0, fill_three_phase=True)
     zero: np.ndarray = np.ones((3, 3), dtype=complex) / 3.0
     positive: np.ndarray = np.eye(3) - zero
     ys_si: np.ndarray = positive / (2.22 + 4.07j) + zero / (6.66 + 12.21j)
@@ -85,8 +85,8 @@ def test_line_solved_pf_pf3_known_reference(reverse: bool, conductance: float) -
                       Q1=1.0 / 3.0, Q2=1.0 / 3.0, Q3=1.0 / 3.0)
     load.conn = ShuntConnectionType.GroundedStar
     grid.add_load(bus=target, api_obj=load)
-    pf: PowerFlowResults = power_flow(grid)
-    pf3: PowerFlowResults3Ph = power_flow3ph(grid)
+    pf: PowerFlowResults = power_flow(grid, scn_idx=0)
+    pf3: PowerFlowResults3Ph = power_flow3ph(grid, scn_idx=0)
     assert pf.converged and pf3.converged
     np.testing.assert_allclose(pf3.voltage_A, pf.voltage, rtol=2e-8, atol=2e-8)
     np.testing.assert_allclose(pf3.Sf_A * 3.0, pf.Sf, rtol=2e-8, atol=2e-8)

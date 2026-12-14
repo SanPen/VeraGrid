@@ -20,21 +20,22 @@ from VeraGridEngine.Utils.Symbolic.block import Block
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 import VeraGridEngine.Utils.Symbolic.symbolic_ml as sym_ml
 from VeraGridEngine.Utils.Symbolic.block_helpers import to_implicit
+from VeraGridEngine.Templates.Rms.wind_generation.generation_tensygrid_ml import GovernorBuild, StabilizerBuild, ExciterBuild
 
 
 def get_genqec_phasor(vfactory: VarFactory, name: str = "GENQEC phasor RMS template") -> RmsModelTemplate:
     """
     Generator with quadratic saturation for phasor-based RMS simulation.
-    
+
     This version accepts Vr, Vi (phasor voltage components) as inputs instead of Vm, Va.
     The dq-frame voltages are computed directly from Vr, Vi using Park transformation:
     - Vd = Vr * sin(delta) - Vi * cos(delta)
     - Vq = Vr * cos(delta) + Vi * sin(delta)
-    
+
     Args:
         vfactory: VarFactory instance for creating variables
         name: Name suffix for the template
-        
+
     Returns:
         RmsModelTemplate: Generator model template for phasor simulation
     """
@@ -87,7 +88,7 @@ def get_genqec_phasor(vfactory: VarFactory, name: str = "GENQEC phasor RMS templ
     V_dag_aux = vfactory.add_var('V_dag_aux')
     Psi_sqrt1 = vfactory.add_var('Psi_sqrt1')
     Psi_sqrt2 = vfactory.add_var('Psi_sqrt2')
-    
+
     # Phasor current outputs for current balance formulation
     Irg = vfactory.add_var('Irg')  # Real current injection
     Iig = vfactory.add_var('Iig')  # Imaginary current injection
@@ -190,10 +191,10 @@ def get_genqec_phasor(vfactory: VarFactory, name: str = "GENQEC phasor RMS templ
     # Multilinear blocks (from generation_tensygrid_ml.py)
     # We call trig_transform only on delta to get cos(delta) and sin(delta)
     ml_trig_block, cos_delta, sin_delta = sym_ml.trig_transform(vfactory, delta)
-    
+
     # We call ml_positive_part to get (Psi_ag-B)^+ := max(Psi_ag-B, 0)
     ml_positive_part, Psi_plus, Psi_minus = sym_ml.ml_positive_part(vfactory, Psi_ag - B)
-    
+
     # Get multilinear block internal variables for initialization
     u_plus1_ml = ml_positive_part.algebraic_vars[0]  # u_plus1
     u_plus2_ml = ml_positive_part.algebraic_vars[1]  # u_plus2
@@ -214,7 +215,7 @@ def get_genqec_phasor(vfactory: VarFactory, name: str = "GENQEC phasor RMS templ
             # Park transformation from Vr, Vi to Vd, Vq using multilinear trig_transform on delta only
             Vd - ( Vr * sin_delta - Vi * cos_delta),
             Vq - ( Vr * cos_delta + Vi * sin_delta),
-            
+
             Pg - (Vd * Id + Vq * Iq),  # active power
             Qg - (Vq * Id - Vd * Iq),  # reactive power
             Vd - (omega * Ed_2prime_expr + Iq * Xq_2prime_sat - Id * Ra),
@@ -248,7 +249,7 @@ def get_genqec_phasor(vfactory: VarFactory, name: str = "GENQEC phasor RMS templ
 
             # Eq1, Eq2, Ed1, Ed2 exciter
             IRPu - Eq1 * Sat,
-            
+
             # Phasor current outputs (inverse Park transformation)
             # Ir = Id*sin(delta) + Iq*cos(delta)
             # Ii = -Id*cos(delta) + Iq*sin(delta)
@@ -286,7 +287,7 @@ def get_genqec_phasor(vfactory: VarFactory, name: str = "GENQEC phasor RMS templ
                     sym.conj(Pg + 1j * Qg) / sym.conj(Vm_init * sym.exp(1j * Va_init))) * Ra - sym.imag(
                     sym.conj(Pg + 1j * Qg) / sym.conj(Vm_init * sym.exp(1j * Va_init))) *
                  ((Xq - Xl) / (vfactory.add_const(1) + Sa) + Xl))),
-            
+
             # Multilinear block variables (depend on delta and Psi_ag)
 
             # Saturated Resistances
@@ -377,22 +378,21 @@ def get_complete_generator_template_phasor(vfactory: VarFactory,
                                            hard_sat_type: str = "ml") -> RmsModelTemplate:
     """
     Complete generator template with governor, exciter, and stabilizer for phasor-based RMS simulation.
-    
+
     This is the phasor version that accepts Vr, Vi (phasor voltage components) as inputs instead of Vm, Va.
     The governor, exciter, and stabilizer models are internally connected to the generator.
     The exciter's Vm input is computed internally as Vm = sqrt(Vr^2 + Vi^2).
-    
+
     Uses models from generation_tensygrid_ml.py (GenqecBuild, GovernorBuild, StabilizerBuild, ExciterBuild).
-    
+
     Args:
         vfactory: VarFactory instance for creating variables
         name: Name of the template
-        
+
     Returns:
         RmsModelTemplate: Complete generator model template for phasor simulation
     """
-    from VeraGridEngine.Templates.Rms.wind_generation.generation_tensygrid_ml import GovernorBuild, StabilizerBuild, ExciterBuild
-    
+
     templ = RmsModelTemplate(name=name)
     templ.tpe = DeviceType.GeneratorDevice
     templ.name = name
@@ -422,7 +422,7 @@ def get_complete_generator_template_phasor(vfactory: VarFactory,
         init_eqs={
                 Vr_aux: Vr_input,
                 Vi_aux: Vi_input,
-                Vm_calc: sym.sqrt(Vr_input * Vr_input + Vi_input * Vi_input),  
+                Vm_calc: sym.sqrt(Vr_input * Vr_input + Vi_input * Vi_input),
                 Vm_calc_aux: Vm_calc,
         },
         name=f"vm_calc_{name}"
@@ -473,7 +473,7 @@ def get_complete_generator_template_phasor(vfactory: VarFactory,
 
     # Flatten all blocks before converting to implicit form
     templ.block.unify_blocks()
-    # 
+    #
     templ.block = to_implicit(templ.block, vfactory)
     # External mapping for phasor coordinates (current balance)
     templ.block.external_mapping = {

@@ -1,0 +1,244 @@
+{
+  "purpose": "Native ElmLod export read by test_dgs_optional_parameters so src/tests never reads trunk/.",
+  "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024/load_nonlinear_delay.dgs",
+  "source_commit": "bfad699150 (PabloDJ, 2026-11-11, Integrate native DGS load, machine, and Genstat validation)",
+  "read_by_commit": "19a6ee4975 (test_dgs_optional_parameters)",
+  "native_bytes_unmodified": true,
+  "powerfactory_version": "24.0.2.0",
+  "source_manifest_sha256": "8c6cdd259466fb6170b83c8cd600a1053b61a333b1f7049ac9a8eb651a35a4ff",
+  "source_manifest_record": {
+    "file": "load_nonlinear_delay.dgs",
+    "label": "nonlinear_delay",
+    "parameters": {
+      "lodst": 0,
+      "loddy": 100,
+      "i_nln": 1,
+      "systp": 0,
+      "phtech": 0,
+      "t1": 0.05000000074505806,
+      "tpu": 0.0,
+      "tqu": 0.0,
+      "tpf": 0.0,
+      "tqf": 0.0,
+      "kpf": 0.0,
+      "kqf": 0.0,
+      "udmin": 0.8,
+      "udmax": 1.2,
+      "aP": 0.0,
+      "bP": 0.0,
+      "kpu0": 0.0,
+      "kpu1": 1.0,
+      "kpu": 1.2999999523162842,
+      "aQ": 0.0,
+      "bQ": 0.0,
+      "kqu0": 0.0,
+      "kqu1": 1.0,
+      "kqu": 2.700000047683716
+    },
+    "native_load_flow_code": 0,
+    "native_initialization_code": 0,
+    "initialization_messages": [
+      "info - Element 'Voltage source' is local reference in separated area of 'Grid bus'",
+      "info - Calculating load flow...",
+      "info - -------------------------------------------------------------------------------------",
+      "info - Start Newton-Raphson Algorithm...",
+      "info - Load flow iteration: 0",
+      "info - Load flow iteration: 1",
+      "info - Load flow iteration: 2",
+      "info - Newton-Raphson converged with 2 iterations.",
+      "info - Load flow calculation successful.",
+      "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+      "info - Control conditions for all controllers of interest are fulfilled.",
+      "info - Element 'Voltage source' is local reference in separated area of 'Grid bus'",
+      "info - Element 'Voltage source' is reference in 50.0 Hz-system",
+      "info - (t=000:000 ms) Initial conditions calculated."
+    ],
+    "code": 0,
+    "export_messages": [
+      "info - DGS-Export started...",
+      "warn - Attribute 'TypSym:q_min' specified multiple times. Only first one is considered.",
+      "warn - Attribute 'TypSym:q_max' specified multiple times. Only first one is considered.",
+      "warn - Could not found the attribute 'c:R1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+      "warn - Could not found the attribute 'c:X1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+      "warn - Could not found the attribute 'c:B1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+      "warn - Could not found the attribute 'c:R0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+      "warn - Could not found the attribute 'c:X0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+      "warn - Could not found the attribute 'c:B0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+      "warn - Could not found the attribute 'c:G1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+      "warn - Could not found the attribute 'c:G0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Line.ElmLne is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\ElmLod bench.ElmLod is empty.",
+      "warn - The identifier attribute 'e:for_name' of Network Model\\Network Data\\Bench.ElmNet is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus.ElmTerm is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus.ElmTerm is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Voltage source.ElmVac is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\Load cubicle.StaCubic is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\generator.StaCubic is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\line.StaCubic is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\Voltage source cubicle.StaCubic is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\grid.StaCubic is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\line.StaCubic is empty.",
+      "warn - The identifier attribute 'e:for_name' of Equipment Type Library\\ElmLod bench type.TypLod is empty.",
+      "warn - The identifier attribute 'e:for_name' of Equipment Type Library\\Bench line.TypLne is empty.",
+      "info - Writing tables...",
+      "info - Done. Data has been successfully exported to 'C:\\ProgramData\\eRoots\\ComputeGateway\\jobs\\b9a93db6cb22479abd5d2f12bea0717f\\output\\load_nonlinear_delay.dgs'."
+    ],
+    "sha256": "f273723bbcadb6a4e4fc5e2f3e86d43d44e0da083f8357287bd76c3a57a1d6f8",
+    "simulation_code": 0,
+    "simulation_messages": [
+      "info - DGS-Export started...",
+      "warn - Attribute 'TypSym:q_min' specified multiple times. Only first one is considered.",
+      "warn - Attribute 'TypSym:q_max' specified multiple times. Only first one is considered.",
+      "warn - Could not found the attribute 'c:R1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+      "warn - Could not found the attribute 'c:X1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+      "warn - Could not found the attribute 'c:B1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+      "warn - Could not found the attribute 'c:R0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+      "warn - Could not found the attribute 'c:X0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+      "warn - Could not found the attribute 'c:B0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+      "warn - Could not found the attribute 'c:G1' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+      "warn - Could not found the attribute 'c:G0' in table 'ElmLne'. (Note: export of results requires a calculation.) Ignore the corresponding column. [EXPORT_ATTRIBUTE_INVALID]",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Line.ElmLne is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\ElmLod bench.ElmLod is empty.",
+      "warn - The identifier attribute 'e:for_name' of Network Model\\Network Data\\Bench.ElmNet is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus.ElmTerm is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus.ElmTerm is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Voltage source.ElmVac is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\Load cubicle.StaCubic is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\generator.StaCubic is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Generator bus\\line.StaCubic is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\Voltage source cubicle.StaCubic is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\grid.StaCubic is empty.",
+      "warn - The identifier attribute 'e:for_name' of Bench\\Grid bus\\line.StaCubic is empty.",
+      "warn - The identifier attribute 'e:for_name' of Equipment Type Library\\ElmLod bench type.TypLod is empty.",
+      "warn - The identifier attribute 'e:for_name' of Equipment Type Library\\Bench line.TypLne is empty.",
+      "info - Writing tables...",
+      "info - Done. Data has been successfully exported to 'C:\\ProgramData\\eRoots\\ComputeGateway\\jobs\\b9a93db6cb22479abd5d2f12bea0717f\\output\\load_nonlinear_delay.dgs'.",
+      "evt  - (t=100:000 ms) Bench\\Voltage source.ElmVac:\n                      Variable of calculation object: s:u0            0.8          p.u.  (Voltage-Input)",
+      "evt  - (t=200:000 ms) Bench\\Voltage source.ElmVac:\n                      Variable of calculation object: s:u0            0.97         p.u.  (Voltage-Input)",
+      "info - (t=400:000 ms) Simulation successfully executed."
+    ],
+    "trace": "load_nonlinear_delay.csv"
+  },
+  "files": [
+    {
+      "file": "load_nonlinear_delay.dgs",
+      "bytes": 2722,
+      "sha256": "f273723bbcadb6a4e4fc5e2f3e86d43d44e0da083f8357287bd76c3a57a1d6f8"
+    }
+  ],
+  "excluded": "No NIDEC data.",
+  "test_dgs_load_rms": {
+    "purpose": "Native ElmLod option exports and their manifest so src/tests never reads trunk/.",
+    "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024",
+    "source_commit": "bfad699150 (PabloDJ, 2026-11-11, Integrate native DGS load, machine, and Genstat validation)",
+    "read_by": [
+      "FileFormats/PowerFactory/test_dgs_load_rms.py"
+    ],
+    "native_bytes_unmodified": true,
+    "excluded": "Files not read by these tests stay in trunk/; no IP-restricted data.",
+    "files": [
+      {
+        "file": "manifest.json",
+        "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024/manifest.json",
+        "bytes": 148433,
+        "sha256": "8c6cdd259466fb6170b83c8cd600a1053b61a333b1f7049ac9a8eb651a35a4ff"
+      },
+      {
+        "file": "load_typeless.dgs",
+        "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024/load_typeless.dgs",
+        "bytes": 2437,
+        "sha256": "dad315f5e834cae04caeed5c3fa202eb52e994b6579c2e0c342628410646372a"
+      },
+      {
+        "file": "load_static_typed.dgs",
+        "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024/load_static_typed.dgs",
+        "bytes": 2715,
+        "sha256": "bc1eb19672879936804512635949d8a69c42b1689584a8ba8e63d22529407713"
+      },
+      {
+        "file": "load_constant_power.dgs",
+        "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024/load_constant_power.dgs",
+        "bytes": 2715,
+        "sha256": "54fc8704ab8546a4195efe489fa6ac93f8702fe884523d7fa3775a453d4be6cf"
+      },
+      {
+        "file": "load_constant_current.dgs",
+        "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024/load_constant_current.dgs",
+        "bytes": 2715,
+        "sha256": "88d64363f40c2103a237228f60f12323ed3b56e90e59bceeeb295582b43ca028"
+      },
+      {
+        "file": "load_constant_impedance.dgs",
+        "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024/load_constant_impedance.dgs",
+        "bytes": 2715,
+        "sha256": "3bc432b1aeba40c7ffb06cf5bfc8c33675b486097d205ad9a77bd9569f9bb01a"
+      },
+      {
+        "file": "load_mixed_zip.dgs",
+        "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024/load_mixed_zip.dgs",
+        "bytes": 2723,
+        "sha256": "08a69791339b3cc6b0315d38e015b0305851759124de4324f8c164306f34ba79"
+      },
+      {
+        "file": "load_split_pq.dgs",
+        "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024/load_split_pq.dgs",
+        "bytes": 2719,
+        "sha256": "bb2558986686a9fe10dfa25d1b85a923721e3c2a114de2e24ab0e20789bac1c5"
+      },
+      {
+        "file": "load_mixed_static_dynamic.dgs",
+        "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024/load_mixed_static_dynamic.dgs",
+        "bytes": 2715,
+        "sha256": "e292d9e362c33c8dd133f52aa01a68ce45b5f0717a586b3b2cbdaafb48db63a3"
+      },
+      {
+        "file": "load_linear.dgs",
+        "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024/load_linear.dgs",
+        "bytes": 2719,
+        "sha256": "606ea42774fb8d6f01d0ee3f65cb604d4624317b6b6554951ded93cf71ad3745"
+      },
+      {
+        "file": "load_linear_delay.dgs",
+        "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024/load_linear_delay.dgs",
+        "bytes": 2722,
+        "sha256": "dbc28d4b22fd6c8d2011465ae2329ebc3fba129d8420b008158934f680769caa"
+      },
+      {
+        "file": "load_linear_lead_lag.dgs",
+        "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024/load_linear_lead_lag.dgs",
+        "bytes": 2728,
+        "sha256": "d41b88ca882497b17f35a5edf4e59d860eba53c223f71fa9547e5fd8d96655a8"
+      },
+      {
+        "file": "load_nonlinear_delay.dgs",
+        "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024/load_nonlinear_delay.dgs",
+        "bytes": 2722,
+        "sha256": "f273723bbcadb6a4e4fc5e2f3e86d43d44e0da083f8357287bd76c3a57a1d6f8"
+      },
+      {
+        "file": "load_nonlinear_lead_lag.dgs",
+        "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024/load_nonlinear_lead_lag.dgs",
+        "bytes": 2728,
+        "sha256": "78d4b506d17f182a71eea503cd9facdfbdc1ad2de1a440395f85b7ea59a6faaa"
+      },
+      {
+        "file": "load_nonlinear_frequency.dgs",
+        "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024/load_nonlinear_frequency.dgs",
+        "bytes": 2733,
+        "sha256": "bda127f32a3f90de50c65c68563954410d7e5e0aa35c4942e12b6acadc0a092e"
+      },
+      {
+        "file": "load_regulated.dgs",
+        "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024/load_regulated.dgs",
+        "bytes": 2717,
+        "sha256": "8056a05a698ff5e81585dcec4186fa01393e6d4ad7385c2c60a3f097009d8a5a"
+      },
+      {
+        "file": "load_low_voltage.dgs",
+        "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_elmlod_pf2024/load_low_voltage.dgs",
+        "bytes": 2716,
+        "sha256": "7278c6ff490f80431d977fba0b719a11f62b200ce893fb15c1364ac8851c43c3"
+      }
+    ]
+  }
+}

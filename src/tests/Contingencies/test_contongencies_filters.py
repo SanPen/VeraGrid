@@ -33,7 +33,7 @@ def test_contingency_filtes() -> None:
     # NO filter
     con_drv = ContingencyAnalysisDriver(grid=grid,
                                         options=con_options,
-                                        engine=EngineType.VeraGrid)
+                                        engine=EngineType.VeraGrid, scn_idx=0)
 
     con_drv.run()
     all_conting_loading = con_drv.results.loading
@@ -49,7 +49,7 @@ def test_contingency_filtes() -> None:
 
     con_drv = ContingencyAnalysisDriver(grid=grid,
                                         options=con_options,
-                                        engine=EngineType.VeraGrid)
+                                        engine=EngineType.VeraGrid, scn_idx=0)
 
     con_drv.run()
     conting_loading = con_drv.results.loading
@@ -68,7 +68,7 @@ def test_contingency_filtes() -> None:
 
     con_drv = ContingencyAnalysisDriver(grid=grid,
                                         options=con_options,
-                                        engine=EngineType.VeraGrid)
+                                        engine=EngineType.VeraGrid, scn_idx=0)
 
     con_drv.run()
     conting_loading = con_drv.results.loading

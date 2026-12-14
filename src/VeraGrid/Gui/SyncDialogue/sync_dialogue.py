@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: MPL-2.0
 
 import sys
-from PySide6 import QtWidgets
+from PySide6 import QtGui, QtWidgets
 from PySide6.QtCore import Qt
 from VeraGrid.Gui.SyncDialogue.sync_gui import Ui_Dialog
 from VeraGrid.Gui.dialog_lifecycle import exec_dialog_safely
@@ -86,12 +86,18 @@ class SyncDialogueWindow(QtWidgets.QDialog):
                         self.file_sync_thread.issues[issue_idx].__accept__ = value
 
                     elif c == 5:   # if it is the status column, process the status
-
-                        item = self.ui.treeView.model().itemFromIndex(i)
-                        if value:
-                            item.setCheckState(Qt.Checked)
+                        tree_mdl = self.ui.treeView.model()
+                        if isinstance(tree_mdl, QtGui.QStandardItemModel):
+                            item = tree_mdl.itemFromIndex(i)
+                            if item is not None:
+                                if value:
+                                    item.setCheckState(Qt.CheckState.Checked)
+                                else:
+                                    item.setCheckState(Qt.CheckState.Unchecked)
+                            else:
+                                pass
                         else:
-                            item.setCheckState(Qt.Unchecked)
+                            pass
 
     def accept_changes(self):
         """

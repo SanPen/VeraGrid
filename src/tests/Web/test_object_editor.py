@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+from fastapi.routing import APIRoute
 import pytest
 from fastapi import Depends, FastAPI
 from fastapi.testclient import TestClient
@@ -178,7 +179,7 @@ def test_typed_edits_references_and_stale_revisions(editor_client: TestClient) -
     response = editor_client.patch(url, json=dict(revision=table["revision"], edits=[
         dict(idtag=circuit.buses[0].idtag, property=enum_column["name"], value=choice)]))
     assert response.status_code == 200, response.text
-    assert circuit.buses[0].get_value(circuit.buses[0].registered_properties[enum_column["name"]], None).name == choice
+    assert circuit.buses[0].get_value(circuit.buses[0].registered_properties[enum_column["name"]], None, 0).name == choice
     assert columns["idtag"]["editable"] is False
 
 
@@ -335,7 +336,8 @@ async def test_gateway_uses_server_model(editor_client: TestClient) -> None:
                 session: Any = editor_client.app.state.circuit_sessions.get_session(session_id)
                 assert session.get_circuit().buses[0].name == "Server bus"
                 assert "circuit_sessions" not in gateway.state._state
-                assert not any(route.path == "/api/circuits/new" for route in gateway.routes)
+                assert not any(isinstance(route, APIRoute) and route.path == "/api/circuits/new"
+                               for route in gateway.routes)
         finally:
             gateway.state.http_client = previous_client
             gateway_settings.server_api_key = previous_key

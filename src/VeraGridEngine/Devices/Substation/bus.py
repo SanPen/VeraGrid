@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from VeraGridEngine.enumerations import BusMode, DeviceType, BusGraphicType, BuildStatus, PrpCat
 
-from VeraGridEngine.Devices.Aggregation import Area, Zone, Country, Community, Region, Municipality
+from VeraGridEngine.Devices.Aggregation import Area, Zone, BiddingZone, Country, Community, Region, Municipality
 from VeraGridEngine.Devices.Substation.substation import Substation
 from VeraGridEngine.Devices.Substation.busbar import BusBar
 from VeraGridEngine.Devices.Substation.voltage_level import VoltageLevel
@@ -43,6 +43,7 @@ class Bus(DynamicBusDevice):
         'country',
         'area',
         'zone',
+        'bidding_zone',
         'substation',
         '_voltage_level',
         '_bus_type',
@@ -233,6 +234,14 @@ class Bus(DynamicBusDevice):
             cat=[PrpCat.TP],
         ),
         GCProp(
+            prop_name='bidding_zone',
+            units='',
+            tpe=DeviceType.BiddingZoneDevice,
+            definition='Market bidding zone of the bus',
+            profile_name='',
+            cat=[PrpCat.TP],
+        ),
+        GCProp(
             prop_name='substation',
             units='',
             tpe=DeviceType.SubstationDevice,
@@ -251,6 +260,7 @@ class Bus(DynamicBusDevice):
             units='',
             tpe=DeviceType.BusBarDevice,
             definition='Busbar associated to the bus.',
+            reflexive=True,
             cat=[PrpCat.TP],
         ),
         GCProp(
@@ -282,25 +292,26 @@ class Bus(DynamicBusDevice):
     def __init__(self, name="Bus",
                  idtag=None,
                  code='',
-                 Vnom=10,
-                 vmin=0.9,
-                 vmax=1.1,
-                 angle_min=-6.28,
-                 angle_max=6.28,
-                 xpos=0,
-                 ypos=0,
-                 height=0,
-                 width=0,
-                 active=True,
-                 is_slack=False,
-                 is_dc=False,
-                 is_internal=False,
-                 is_grounded=False,
-                 area: Area = None,
-                 zone: Zone = None,
-                 substation: Substation = None,
-                 voltage_level: VoltageLevel = None,
-                 country: Country = None,
+                 Vnom: float = 10,
+                 vmin: float = 0.9,
+                 vmax: float = 1.1,
+                 angle_min: float = -6.28,
+                 angle_max: float = 6.28,
+                 xpos: float = 0,
+                 ypos: float = 0,
+                 height: float = 0,
+                 width: float = 0,
+                 active: bool = True,
+                 is_slack: bool = False,
+                 is_dc: bool = False,
+                 is_internal: bool = False,
+                 is_grounded: bool = False,
+                 area: Area | None = None,
+                 zone: Zone | None = None,
+                 bidding_zone: BiddingZone | None = None,
+                 substation: Substation | None = None,
+                 voltage_level: VoltageLevel | None = None,
+                 country: Country | None = None,
                  longitude=0.0,
                  latitude=0.0,
                  Vm0=1,
@@ -334,13 +345,17 @@ class Bus(DynamicBusDevice):
         :param is_grounded: Is this bus grounded, i.e., at V=0? Sometimes used for DC buses connected to a VSC
         :param area: Area object
         :param zone: Zone object
+        :param bidding_zone: BiddingZone object
         :param substation: Substation object
+        :param voltage_level: VoltageLevel object
         :param country: Country object
         :param longitude: longitude (deg)
         :param latitude: latitude (deg)
         :param Vm0: initial solution for the voltage module (p.u.)
         :param Va0: initial solution for the voltage angle (rad)
         :param graphic_type: BusGraphicType to represent the bus in the schematic
+        :param bus_bar: BusBar object
+        :param build_status: BuildStatus enum
         :param color: Bus color mark
         """
 
@@ -390,6 +405,8 @@ class Bus(DynamicBusDevice):
         self.area: Area | None = area
 
         self.zone: Zone | None = zone
+
+        self.bidding_zone: BiddingZone | None = bidding_zone
 
         self.substation: Substation | None = substation
 
@@ -457,12 +474,13 @@ class Bus(DynamicBusDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a active_prof')
 
-    def get_active_at(self, t: int | None) -> float:
+    def get_active_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return get_at(self.active, self.active_prof, t)
+        return get_at(self.active, self.active_prof, t, scn_idx)
 
     @property
     def Vmin_prof(self) -> ProfileFloat:
@@ -481,12 +499,12 @@ class Bus(DynamicBusDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Vmin_prof')
 
-    def get_Vmin_at(self, t: int | None) -> float:
+    def get_Vmin_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Vmin, self.Vmin_prof, t)
+        return get_at(self.Vmin, self.Vmin_prof, t, scn_idx)
 
     @property
     def Vmax_prof(self) -> ProfileFloat:
@@ -505,12 +523,12 @@ class Bus(DynamicBusDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Vmax_prof')
 
-    def get_Vmax_at(self, t: int | None) -> float:
+    def get_Vmax_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Vmax, self.Vmax_prof, t)
+        return get_at(self.Vmax, self.Vmax_prof, t, scn_idx)
 
     @property
     def Vm0_prof(self) -> ProfileFloat:
@@ -529,12 +547,12 @@ class Bus(DynamicBusDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Vm0_prof')
 
-    def get_Vm0_at(self, t: int | None) -> float:
+    def get_Vm0_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Vm0, self.Vm0_prof, t)
+        return get_at(self.Vm0, self.Vm0_prof, t, scn_idx)
 
     @property
     def Va0_prof(self) -> ProfileFloat:
@@ -553,12 +571,12 @@ class Bus(DynamicBusDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Va0_prof')
 
-    def get_Va0_at(self, t: int | None) -> float:
+    def get_Va0_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Va0, self.Va0_prof, t)
+        return get_at(self.Va0, self.Va0_prof, t, scn_idx)
 
     @property
     def voltage_level(self) -> Union[VoltageLevel, None]:
@@ -671,6 +689,24 @@ class Bus(DynamicBusDevice):
             else:
                 return None
 
+    def get_bidding_zone(self) -> BiddingZone | None:
+        """
+        Get the bidding zone associated to this bus.
+
+        The bus-level reference has priority; if it is not set, falls back
+        to the parent substation's bidding zone.
+
+        :return: BiddingZone object or ``None``
+        """
+        if self.bidding_zone is not None:
+            return self.bidding_zone
+        else:
+            substation: Substation | None = self.get_substation()
+            if substation is not None:
+                return substation.bidding_zone
+            else:
+                return None
+
     def get_substation(self) -> Substation | None:
         """
         Get the substation associated to this bus.
@@ -748,7 +784,8 @@ class Bus(DynamicBusDevice):
         else:
             return None
 
-    def get_voltage_guess_at(self, t_idx: int | None, use_stored_guess=False) -> complex:
+    def get_voltage_guess_at(self, t_idx: int | None, scn_idx: int,
+                             use_stored_guess: bool = False) -> complex:
         """
         Determine the voltage initial guess
         :param t_idx: time step
@@ -756,7 +793,7 @@ class Bus(DynamicBusDevice):
         :return: voltage guess
         """
         if use_stored_guess:
-            return self.get_Vm0_at(t_idx) * np.exp(1j * self.get_Va0_at(t_idx))
+            return self.get_Vm0_at(t_idx, scn_idx) * np.exp(1j * self.get_Va0_at(t_idx, scn_idx))
         else:
             return complex(1, 0)
 
@@ -879,19 +916,20 @@ class Bus(DynamicBusDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a active_prof')
 
-    def get_is_slack_at(self, t: int | None) -> bool:
+    def get_is_slack_at(self, t: int | None, scn_idx: int) -> bool:
         """
         :param t:
+        :param scn_idx: Stochastic scenario-column index.
         :return:
         """
-        return get_at(self.is_slack, self.is_slack_prof, t)
+        return get_at(self.is_slack, self.is_slack_prof, t, scn_idx)
 
-    def set_is_slack_at(self, t: int | None, val: bool):
+    def set_is_slack_at(self, t: int | None, val: bool, scn_idx: int) -> None:
 
         if t is None:
             self.is_slack = val
         else:
-            self.is_slack_prof[t] = val
+            self.is_slack_prof[t, scn_idx] = val
 
     @property
     def is_dc(self) -> bool:

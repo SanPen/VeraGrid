@@ -105,7 +105,7 @@ class LoadComponentModel(QtCore.QAbstractTableModel):
     Editable model for load profile composition components.
     """
 
-    def __init__(self, data: pd.DataFrame, parent: QtCore.QObject = None) -> None:
+    def __init__(self, data: pd.DataFrame, parent: QtCore.QObject | None = None) -> None:
         """
         :param data: Component data table.
         :param parent: Parent object.
@@ -160,7 +160,10 @@ class LoadComponentModel(QtCore.QAbstractTableModel):
                 new_value: object = normalized_value in ["1", "true", "yes", "y"]
             else:
                 if column_name in ["scale", "power_factor", "annual_growth"]:
-                    new_value = float(value)
+                    if isinstance(value, (int, float, str)):
+                        new_value = float(value)
+                    else:
+                        return False
                 else:
                     new_value = str(value)
 
@@ -201,14 +204,19 @@ class LoadComponentModel(QtCore.QAbstractTableModel):
             return None
 
 
-def parse_load_time_array(time_array: Sequence[Union[str, datetime, pd.Timestamp]]) -> Tuple[bool, pd.DatetimeIndex, str]:
+def parse_load_time_array(
+    time_array: pd.DatetimeIndex | Sequence[Union[str, datetime, pd.Timestamp]],
+) -> Tuple[bool, pd.DatetimeIndex, str]:
     """
     Convert the MultiCircuit time profile to a validated datetime index.
 
     :param time_array: MultiCircuit time profile.
     :return: Validity flag, datetime index and message.
     """
-    time_index: pd.DatetimeIndex = pd.DatetimeIndex(pd.to_datetime(time_array, errors="coerce"))
+    if isinstance(time_array, pd.DatetimeIndex):
+        time_index: pd.DatetimeIndex = time_array
+    else:
+        time_index = pd.DatetimeIndex(pd.to_datetime([str(v) for v in time_array], errors="coerce"))
     message: str = ""
 
     if len(time_index) > 0:
@@ -486,10 +494,13 @@ def interpolate_load_weather_to_requested_time(weather_df: pd.DataFrame,
     :return: Success flag and interpolated weather frame.
     """
     source_df: pd.DataFrame = weather_df.copy()
-    source_df.index = source_df.index.asi8
+    dt_source_index: pd.DatetimeIndex = (
+        source_df.index if isinstance(source_df.index, pd.DatetimeIndex) else pd.DatetimeIndex(source_df.index)
+    )
+    source_df.index = pd.Index(dt_source_index.asi8)
     source_df.sort_index(inplace=True)
     requested_index: np.ndarray = mapped_time_index.asi8
-    interpolation_index: np.ndarray = np.union1d(source_df.index.values, requested_index)
+    interpolation_index: np.ndarray = np.union1d(source_df.index.to_numpy(), requested_index)
     interpolated_df: pd.DataFrame = source_df.reindex(interpolation_index).interpolate(method="index")
     result_df: pd.DataFrame = interpolated_df.ffill().bfill().reindex(requested_index)
 
@@ -538,7 +549,7 @@ class LoadDesigner(QtWidgets.QDialog):
     """
 
     def __init__(self,
-                 time_array: Sequence[Union[str, datetime, pd.Timestamp]] | None = None,
+                 time_array: pd.DatetimeIndex | Sequence[Union[str, datetime, pd.Timestamp]] | None = None,
                  active_power: float = 0.0,
                  reactive_power: float = 0.0,
                  latitude: Union[float, None] = None,
@@ -565,7 +576,11 @@ class LoadDesigner(QtWidgets.QDialog):
             start_time: datetime = datetime(year=2026, month=1, day=1)
             self.time_array: pd.DatetimeIndex = pd.to_datetime([start_time + timedelta(hours=i) for i in range(24)])
         else:
-            self.time_array = pd.DatetimeIndex(pd.to_datetime(time_array, errors="coerce"))
+            self.time_array = (
+                time_array
+                if isinstance(time_array, pd.DatetimeIndex)
+                else pd.DatetimeIndex(pd.to_datetime([str(v) for v in time_array], errors="coerce"))
+            )
 
         self.P: np.ndarray = np.zeros(len(self.time_array), dtype=float)
         self.Q: np.ndarray = np.zeros(len(self.time_array), dtype=float)
@@ -797,6 +812,6 @@ if __name__ == "__main__":
     demo_start: datetime = datetime(year=2026, month=1, day=1)
     demo_time: pd.DatetimeIndex = pd.to_datetime([demo_start + timedelta(hours=i) for i in range(24 * 14)])
     window = LoadDesigner(time_array=demo_time, active_power=20.0, reactive_power=5.0)
-    window.resize(1.61 * 700.0, 600.0)
+    window.resize(int(1.61 * 700.0), 600)
     window.show()
     sys.exit(app.exec())

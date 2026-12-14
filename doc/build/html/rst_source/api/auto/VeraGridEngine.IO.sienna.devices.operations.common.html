@@ -1,0 +1,1305 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.sienna.devices.operations.common package &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.IO.sienna.devices.operations.market package" href="VeraGridEngine.IO.sienna.devices.operations.market.html" />
+    <link rel="prev" title="VeraGridEngine.IO.sienna.devices.operations.branch package" href="VeraGridEngine.IO.sienna.devices.operations.branch.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#veragridengine-setup-module">VeraGridEngine.setup module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.sienna.html">VeraGridEngine.IO.sienna package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.sienna.devices.html">VeraGridEngine.IO.sienna.devices package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.sienna.devices.operations.html">VeraGridEngine.IO.sienna.devices.operations package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.sienna.devices.operations.common package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.IO.sienna.devices.operations.common.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-io-sienna-devices-operations-common-package">
+<h1>VeraGridEngine.IO.sienna.devices.operations.common package<a class="headerlink" href="#veragridengine-io-sienna-devices-operations-common-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation">
+<span id="veragridengine-io-sienna-devices-operations-common-bilateral-confirmation-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna BilateralConfirmation schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.SiennaBilateralConfirmation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.</span></span><span class="sig-name descname"><span class="pre">SiennaBilateralConfirmation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/bilateral_confirmation.html#SiennaBilateralConfirmation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.SiennaBilateralConfirmation" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna BilateralConfirmation schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.SiennaBilateralConfirmation.DUAL_CONFIRM">
+<span class="sig-name descname"><span class="pre">DUAL_CONFIRM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DUAL_CONFIRM'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.SiennaBilateralConfirmation.DUAL_CONFIRM" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.SiennaBilateralConfirmation.EXACT_MATCH_OR_REJECT">
+<span class="sig-name descname"><span class="pre">EXACT_MATCH_OR_REJECT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'EXACT_MATCH_OR_REJECT'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.SiennaBilateralConfirmation.EXACT_MATCH_OR_REJECT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.SiennaBilateralConfirmation.FIRST_REPORTER_DEEMED">
+<span class="sig-name descname"><span class="pre">FIRST_REPORTER_DEEMED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'FIRST_REPORTER_DEEMED'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.SiennaBilateralConfirmation.FIRST_REPORTER_DEEMED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.SiennaBilateralConfirmation.UNILATERAL_BUYER">
+<span class="sig-name descname"><span class="pre">UNILATERAL_BUYER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'UNILATERAL_BUYER'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.SiennaBilateralConfirmation.UNILATERAL_BUYER" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.SiennaBilateralConfirmation.UNILATERAL_SELLER">
+<span class="sig-name descname"><span class="pre">UNILATERAL_SELLER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'UNILATERAL_SELLER'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.SiennaBilateralConfirmation.UNILATERAL_SELLER" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.parse_sienna_bilateral_confirmation">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_bilateral_confirmation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.SiennaBilateralConfirmation" title="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.SiennaBilateralConfirmation"><span class="pre">SiennaBilateralConfirmation</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/bilateral_confirmation.html#parse_sienna_bilateral_confirmation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.parse_sienna_bilateral_confirmation" title="Link to this definition"></a></dt>
+<dd><p>Parse one BilateralConfirmation enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.sienna_bilateral_confirmation_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.</span></span><span class="sig-name descname"><span class="pre">sienna_bilateral_confirmation_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.SiennaBilateralConfirmation" title="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.SiennaBilateralConfirmation"><span class="pre">SiennaBilateralConfirmation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/bilateral_confirmation.html#sienna_bilateral_confirmation_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_confirmation.sienna_bilateral_confirmation_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one BilateralConfirmation enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product">
+<span id="veragridengine-io-sienna-devices-operations-common-bilateral-product-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna BilateralProduct schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.SiennaBilateralProduct">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.</span></span><span class="sig-name descname"><span class="pre">SiennaBilateralProduct</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/bilateral_product.html#SiennaBilateralProduct"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.SiennaBilateralProduct" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna BilateralProduct schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.SiennaBilateralProduct.ANCILLARY_SERVICE">
+<span class="sig-name descname"><span class="pre">ANCILLARY_SERVICE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ANCILLARY_SERVICE'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.SiennaBilateralProduct.ANCILLARY_SERVICE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.SiennaBilateralProduct.CAPACITY">
+<span class="sig-name descname"><span class="pre">CAPACITY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'CAPACITY'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.SiennaBilateralProduct.CAPACITY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.SiennaBilateralProduct.ENERGY">
+<span class="sig-name descname"><span class="pre">ENERGY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ENERGY'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.SiennaBilateralProduct.ENERGY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.SiennaBilateralProduct.LOAD_OBLIGATION">
+<span class="sig-name descname"><span class="pre">LOAD_OBLIGATION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'LOAD_OBLIGATION'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.SiennaBilateralProduct.LOAD_OBLIGATION" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.parse_sienna_bilateral_product">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_bilateral_product</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.SiennaBilateralProduct" title="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.SiennaBilateralProduct"><span class="pre">SiennaBilateralProduct</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/bilateral_product.html#parse_sienna_bilateral_product"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.parse_sienna_bilateral_product" title="Link to this definition"></a></dt>
+<dd><p>Parse one BilateralProduct enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.sienna_bilateral_product_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.</span></span><span class="sig-name descname"><span class="pre">sienna_bilateral_product_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.SiennaBilateralProduct" title="VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.SiennaBilateralProduct"><span class="pre">SiennaBilateralProduct</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/bilateral_product.html#sienna_bilateral_product_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.bilateral_product.sienna_bilateral_product_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one BilateralProduct enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration">
+<span id="veragridengine-io-sienna-devices-operations-common-combined-cycle-configuration-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna CombinedCycleConfiguration schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.SiennaCombinedCycleConfiguration">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.</span></span><span class="sig-name descname"><span class="pre">SiennaCombinedCycleConfiguration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/combined_cycle_configuration.html#SiennaCombinedCycleConfiguration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.SiennaCombinedCycleConfiguration" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna CombinedCycleConfiguration schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.SiennaCombinedCycleConfiguration.DOUBLECOMBUSTIONONESTEAM">
+<span class="sig-name descname"><span class="pre">DOUBLECOMBUSTIONONESTEAM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DoubleCombustionOneSteam'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.SiennaCombinedCycleConfiguration.DOUBLECOMBUSTIONONESTEAM" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.SiennaCombinedCycleConfiguration.OTHER">
+<span class="sig-name descname"><span class="pre">OTHER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Other'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.SiennaCombinedCycleConfiguration.OTHER" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.SiennaCombinedCycleConfiguration.SEPARATESHAFTCOMBUSTIONSTEAM">
+<span class="sig-name descname"><span class="pre">SEPARATESHAFTCOMBUSTIONSTEAM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'SeparateShaftCombustionSteam'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.SiennaCombinedCycleConfiguration.SEPARATESHAFTCOMBUSTIONSTEAM" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.SiennaCombinedCycleConfiguration.SINGLESHAFTCOMBUSTIONSTEAM">
+<span class="sig-name descname"><span class="pre">SINGLESHAFTCOMBUSTIONSTEAM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'SingleShaftCombustionSteam'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.SiennaCombinedCycleConfiguration.SINGLESHAFTCOMBUSTIONSTEAM" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.SiennaCombinedCycleConfiguration.TRIPLECOMBUSTIONONESTEAM">
+<span class="sig-name descname"><span class="pre">TRIPLECOMBUSTIONONESTEAM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'TripleCombustionOneSteam'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.SiennaCombinedCycleConfiguration.TRIPLECOMBUSTIONONESTEAM" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.parse_sienna_combined_cycle_configuration">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_combined_cycle_configuration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.SiennaCombinedCycleConfiguration" title="VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.SiennaCombinedCycleConfiguration"><span class="pre">SiennaCombinedCycleConfiguration</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/combined_cycle_configuration.html#parse_sienna_combined_cycle_configuration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.parse_sienna_combined_cycle_configuration" title="Link to this definition"></a></dt>
+<dd><p>Parse one CombinedCycleConfiguration enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.sienna_combined_cycle_configuration_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.</span></span><span class="sig-name descname"><span class="pre">sienna_combined_cycle_configuration_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.SiennaCombinedCycleConfiguration" title="VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.SiennaCombinedCycleConfiguration"><span class="pre">SiennaCombinedCycleConfiguration</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/combined_cycle_configuration.html#sienna_combined_cycle_configuration_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.combined_cycle_configuration.sienna_combined_cycle_configuration_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one CombinedCycleConfiguration enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes">
+<span id="veragridengine-io-sienna-devices-operations-common-commitment-modes-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna CommitmentModes schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.SiennaCommitmentModes">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.</span></span><span class="sig-name descname"><span class="pre">SiennaCommitmentModes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/commitment_modes.html#SiennaCommitmentModes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.SiennaCommitmentModes" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna CommitmentModes schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.SiennaCommitmentModes.COMMITTED">
+<span class="sig-name descname"><span class="pre">COMMITTED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'COMMITTED'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.SiennaCommitmentModes.COMMITTED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.SiennaCommitmentModes.MUST_RUN">
+<span class="sig-name descname"><span class="pre">MUST_RUN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'MUST_RUN'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.SiennaCommitmentModes.MUST_RUN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.SiennaCommitmentModes.RELIABILITY">
+<span class="sig-name descname"><span class="pre">RELIABILITY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'RELIABILITY'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.SiennaCommitmentModes.RELIABILITY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.SiennaCommitmentModes.SELF_SCHEDULED">
+<span class="sig-name descname"><span class="pre">SELF_SCHEDULED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'SELF_SCHEDULED'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.SiennaCommitmentModes.SELF_SCHEDULED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.SiennaCommitmentModes.UNCOMMITTED">
+<span class="sig-name descname"><span class="pre">UNCOMMITTED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'UNCOMMITTED'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.SiennaCommitmentModes.UNCOMMITTED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.parse_sienna_commitment_modes">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_commitment_modes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.SiennaCommitmentModes" title="VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.SiennaCommitmentModes"><span class="pre">SiennaCommitmentModes</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/commitment_modes.html#parse_sienna_commitment_modes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.parse_sienna_commitment_modes" title="Link to this definition"></a></dt>
+<dd><p>Parse one CommitmentModes enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.sienna_commitment_modes_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.</span></span><span class="sig-name descname"><span class="pre">sienna_commitment_modes_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.SiennaCommitmentModes" title="VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.SiennaCommitmentModes"><span class="pre">SiennaCommitmentModes</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/commitment_modes.html#sienna_commitment_modes_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.commitment_modes.sienna_commitment_modes_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one CommitmentModes enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode">
+<span id="veragridengine-io-sienna-devices-operations-common-facts-control-device-control-mode-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna FACTSControlDeviceControlMode schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.SiennaFACTSControlDeviceControlMode">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.</span></span><span class="sig-name descname"><span class="pre">SiennaFACTSControlDeviceControlMode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/facts_control_device_control_mode.html#SiennaFACTSControlDeviceControlMode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.SiennaFACTSControlDeviceControlMode" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna FACTSControlDeviceControlMode schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.SiennaFACTSControlDeviceControlMode.BYP">
+<span class="sig-name descname"><span class="pre">BYP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'BYP'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.SiennaFACTSControlDeviceControlMode.BYP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.SiennaFACTSControlDeviceControlMode.NML">
+<span class="sig-name descname"><span class="pre">NML</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'NML'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.SiennaFACTSControlDeviceControlMode.NML" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.SiennaFACTSControlDeviceControlMode.OOS">
+<span class="sig-name descname"><span class="pre">OOS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'OOS'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.SiennaFACTSControlDeviceControlMode.OOS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.parse_sienna_facts_control_device_control_mode">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_facts_control_device_control_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.SiennaFACTSControlDeviceControlMode" title="VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.SiennaFACTSControlDeviceControlMode"><span class="pre">SiennaFACTSControlDeviceControlMode</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/facts_control_device_control_mode.html#parse_sienna_facts_control_device_control_mode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.parse_sienna_facts_control_device_control_mode" title="Link to this definition"></a></dt>
+<dd><p>Parse one FACTSControlDeviceControlMode enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.sienna_facts_control_device_control_mode_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.</span></span><span class="sig-name descname"><span class="pre">sienna_facts_control_device_control_mode_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.SiennaFACTSControlDeviceControlMode" title="VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.SiennaFACTSControlDeviceControlMode"><span class="pre">SiennaFACTSControlDeviceControlMode</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/facts_control_device_control_mode.html#sienna_facts_control_device_control_mode_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.facts_control_device_control_mode.sienna_facts_control_device_control_mode_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one FACTSControlDeviceControlMode enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode">
+<span id="veragridengine-io-sienna-devices-operations-common-lcc-control-mode-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna LCCControlMode schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.SiennaLCCControlMode">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.</span></span><span class="sig-name descname"><span class="pre">SiennaLCCControlMode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/lcc_control_mode.html#SiennaLCCControlMode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.SiennaLCCControlMode" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna LCCControlMode schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.SiennaLCCControlMode.BLOCKED">
+<span class="sig-name descname"><span class="pre">BLOCKED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'BLOCKED'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.SiennaLCCControlMode.BLOCKED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.SiennaLCCControlMode.CURRENT">
+<span class="sig-name descname"><span class="pre">CURRENT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'CURRENT'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.SiennaLCCControlMode.CURRENT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.SiennaLCCControlMode.POWER">
+<span class="sig-name descname"><span class="pre">POWER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'POWER'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.SiennaLCCControlMode.POWER" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.parse_sienna_lcc_control_mode">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_lcc_control_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.SiennaLCCControlMode" title="VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.SiennaLCCControlMode"><span class="pre">SiennaLCCControlMode</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/lcc_control_mode.html#parse_sienna_lcc_control_mode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.parse_sienna_lcc_control_mode" title="Link to this definition"></a></dt>
+<dd><p>Parse one LCCControlMode enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.sienna_lcc_control_mode_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.</span></span><span class="sig-name descname"><span class="pre">sienna_lcc_control_mode_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.SiennaLCCControlMode" title="VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.SiennaLCCControlMode"><span class="pre">SiennaLCCControlMode</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/lcc_control_mode.html#sienna_lcc_control_mode_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.lcc_control_mode.sienna_lcc_control_mode_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one LCCControlMode enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.load_conformity">
+<span id="veragridengine-io-sienna-devices-operations-common-load-conformity-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.load_conformity module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.load_conformity" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna LoadConformity schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.SiennaLoadConformity">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.</span></span><span class="sig-name descname"><span class="pre">SiennaLoadConformity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/load_conformity.html#SiennaLoadConformity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.SiennaLoadConformity" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna LoadConformity schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.SiennaLoadConformity.CONFORMING">
+<span class="sig-name descname"><span class="pre">CONFORMING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'CONFORMING'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.SiennaLoadConformity.CONFORMING" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.SiennaLoadConformity.NON_CONFORMING">
+<span class="sig-name descname"><span class="pre">NON_CONFORMING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'NON_CONFORMING'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.SiennaLoadConformity.NON_CONFORMING" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.SiennaLoadConformity.UNDEFINED">
+<span class="sig-name descname"><span class="pre">UNDEFINED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'UNDEFINED'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.SiennaLoadConformity.UNDEFINED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.parse_sienna_load_conformity">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_load_conformity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.SiennaLoadConformity" title="VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.SiennaLoadConformity"><span class="pre">SiennaLoadConformity</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/load_conformity.html#parse_sienna_load_conformity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.parse_sienna_load_conformity" title="Link to this definition"></a></dt>
+<dd><p>Parse one LoadConformity enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.sienna_load_conformity_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.</span></span><span class="sig-name descname"><span class="pre">sienna_load_conformity_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.SiennaLoadConformity" title="VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.SiennaLoadConformity"><span class="pre">SiennaLoadConformity</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/load_conformity.html#sienna_load_conformity_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.load_conformity.sienna_load_conformity_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one LoadConformity enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.market_stage">
+<span id="veragridengine-io-sienna-devices-operations-common-market-stage-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.market_stage module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.market_stage" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna MarketStage schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.market_stage.SiennaMarketStage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.market_stage.</span></span><span class="sig-name descname"><span class="pre">SiennaMarketStage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/market_stage.html#SiennaMarketStage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.market_stage.SiennaMarketStage" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna MarketStage schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.market_stage.SiennaMarketStage.DAY_AHEAD">
+<span class="sig-name descname"><span class="pre">DAY_AHEAD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DAY_AHEAD'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.market_stage.SiennaMarketStage.DAY_AHEAD" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.market_stage.SiennaMarketStage.REAL_TIME">
+<span class="sig-name descname"><span class="pre">REAL_TIME</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'REAL_TIME'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.market_stage.SiennaMarketStage.REAL_TIME" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.market_stage.parse_sienna_market_stage">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.market_stage.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_market_stage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.market_stage.SiennaMarketStage" title="VeraGridEngine.IO.sienna.devices.operations.common.market_stage.SiennaMarketStage"><span class="pre">SiennaMarketStage</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/market_stage.html#parse_sienna_market_stage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.market_stage.parse_sienna_market_stage" title="Link to this definition"></a></dt>
+<dd><p>Parse one MarketStage enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.market_stage.sienna_market_stage_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.market_stage.</span></span><span class="sig-name descname"><span class="pre">sienna_market_stage_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.market_stage.SiennaMarketStage" title="VeraGridEngine.IO.sienna.devices.operations.common.market_stage.SiennaMarketStage"><span class="pre">SiennaMarketStage</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/market_stage.html#sienna_market_stage_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.market_stage.sienna_market_stage_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one MarketStage enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.operational_states">
+<span id="veragridengine-io-sienna-devices-operations-common-operational-states-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.operational_states module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.operational_states" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna OperationalStates schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.operational_states.SiennaOperationalStates">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.operational_states.</span></span><span class="sig-name descname"><span class="pre">SiennaOperationalStates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/operational_states.html#SiennaOperationalStates"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.operational_states.SiennaOperationalStates" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna OperationalStates schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.operational_states.SiennaOperationalStates.OFFLINE">
+<span class="sig-name descname"><span class="pre">OFFLINE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'OFFLINE'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.operational_states.SiennaOperationalStates.OFFLINE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.operational_states.SiennaOperationalStates.ONLINE">
+<span class="sig-name descname"><span class="pre">ONLINE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ONLINE'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.operational_states.SiennaOperationalStates.ONLINE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.operational_states.SiennaOperationalStates.SHUTDOWN">
+<span class="sig-name descname"><span class="pre">SHUTDOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'SHUTDOWN'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.operational_states.SiennaOperationalStates.SHUTDOWN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.operational_states.SiennaOperationalStates.STARTUP">
+<span class="sig-name descname"><span class="pre">STARTUP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'STARTUP'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.operational_states.SiennaOperationalStates.STARTUP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.operational_states.parse_sienna_operational_states">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.operational_states.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_operational_states</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.operational_states.SiennaOperationalStates" title="VeraGridEngine.IO.sienna.devices.operations.common.operational_states.SiennaOperationalStates"><span class="pre">SiennaOperationalStates</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/operational_states.html#parse_sienna_operational_states"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.operational_states.parse_sienna_operational_states" title="Link to this definition"></a></dt>
+<dd><p>Parse one OperationalStates enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.operational_states.sienna_operational_states_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.operational_states.</span></span><span class="sig-name descname"><span class="pre">sienna_operational_states_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.operational_states.SiennaOperationalStates" title="VeraGridEngine.IO.sienna.devices.operations.common.operational_states.SiennaOperationalStates"><span class="pre">SiennaOperationalStates</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/operational_states.html#sienna_operational_states_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.operational_states.sienna_operational_states_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one OperationalStates enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction">
+<span id="veragridengine-io-sienna-devices-operations-common-reserve-direction-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna ReserveDirection schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.SiennaReserveDirection">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.</span></span><span class="sig-name descname"><span class="pre">SiennaReserveDirection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/reserve_direction.html#SiennaReserveDirection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.SiennaReserveDirection" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna ReserveDirection schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.SiennaReserveDirection.DOWN">
+<span class="sig-name descname"><span class="pre">DOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DOWN'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.SiennaReserveDirection.DOWN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.SiennaReserveDirection.SYMMETRIC">
+<span class="sig-name descname"><span class="pre">SYMMETRIC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'SYMMETRIC'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.SiennaReserveDirection.SYMMETRIC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.SiennaReserveDirection.UP">
+<span class="sig-name descname"><span class="pre">UP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'UP'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.SiennaReserveDirection.UP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.parse_sienna_reserve_direction">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_reserve_direction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.SiennaReserveDirection" title="VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.SiennaReserveDirection"><span class="pre">SiennaReserveDirection</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/reserve_direction.html#parse_sienna_reserve_direction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.parse_sienna_reserve_direction" title="Link to this definition"></a></dt>
+<dd><p>Parse one ReserveDirection enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.sienna_reserve_direction_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.</span></span><span class="sig-name descname"><span class="pre">sienna_reserve_direction_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.SiennaReserveDirection" title="VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.SiennaReserveDirection"><span class="pre">SiennaReserveDirection</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/reserve_direction.html#sienna_reserve_direction_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.reserve_direction.sienna_reserve_direction_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one ReserveDirection enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode">
+<span id="veragridengine-io-sienna-devices-operations-common-series-compensator-control-mode-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna SeriesCompensatorControlMode schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.SiennaSeriesCompensatorControlMode">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.</span></span><span class="sig-name descname"><span class="pre">SiennaSeriesCompensatorControlMode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/series_compensator_control_mode.html#SiennaSeriesCompensatorControlMode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.SiennaSeriesCompensatorControlMode" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna SeriesCompensatorControlMode schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.SiennaSeriesCompensatorControlMode.ACTIVE_POWER_FLOW">
+<span class="sig-name descname"><span class="pre">ACTIVE_POWER_FLOW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ACTIVE_POWER_FLOW'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.SiennaSeriesCompensatorControlMode.ACTIVE_POWER_FLOW" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.SiennaSeriesCompensatorControlMode.BYPASSED">
+<span class="sig-name descname"><span class="pre">BYPASSED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'BYPASSED'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.SiennaSeriesCompensatorControlMode.BYPASSED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.SiennaSeriesCompensatorControlMode.DISPATCHABLE">
+<span class="sig-name descname"><span class="pre">DISPATCHABLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DISPATCHABLE'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.SiennaSeriesCompensatorControlMode.DISPATCHABLE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.SiennaSeriesCompensatorControlMode.FIXED">
+<span class="sig-name descname"><span class="pre">FIXED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'FIXED'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.SiennaSeriesCompensatorControlMode.FIXED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.parse_sienna_series_compensator_control_mode">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_series_compensator_control_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.SiennaSeriesCompensatorControlMode" title="VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.SiennaSeriesCompensatorControlMode"><span class="pre">SiennaSeriesCompensatorControlMode</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/series_compensator_control_mode.html#parse_sienna_series_compensator_control_mode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.parse_sienna_series_compensator_control_mode" title="Link to this definition"></a></dt>
+<dd><p>Parse one SeriesCompensatorControlMode enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.sienna_series_compensator_control_mode_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.</span></span><span class="sig-name descname"><span class="pre">sienna_series_compensator_control_mode_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.SiennaSeriesCompensatorControlMode" title="VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.SiennaSeriesCompensatorControlMode"><span class="pre">SiennaSeriesCompensatorControlMode</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/series_compensator_control_mode.html#sienna_series_compensator_control_mode_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.series_compensator_control_mode.sienna_series_compensator_control_mode_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one SeriesCompensatorControlMode enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode">
+<span id="veragridengine-io-sienna-devices-operations-common-switched-admittance-control-mode-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna SwitchedAdmittanceControlMode schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.</span></span><span class="sig-name descname"><span class="pre">SiennaSwitchedAdmittanceControlMode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/switched_admittance_control_mode.html#SiennaSwitchedAdmittanceControlMode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna SwitchedAdmittanceControlMode schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode.CONTINUOUS_VOLTAGE">
+<span class="sig-name descname"><span class="pre">CONTINUOUS_VOLTAGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'CONTINUOUS_VOLTAGE'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode.CONTINUOUS_VOLTAGE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode.DISCRETE_ADMITTANCE_REMOTE">
+<span class="sig-name descname"><span class="pre">DISCRETE_ADMITTANCE_REMOTE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DISCRETE_ADMITTANCE_REMOTE'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode.DISCRETE_ADMITTANCE_REMOTE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode.DISCRETE_REACTIVE_FACTS">
+<span class="sig-name descname"><span class="pre">DISCRETE_REACTIVE_FACTS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DISCRETE_REACTIVE_FACTS'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode.DISCRETE_REACTIVE_FACTS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode.DISCRETE_REACTIVE_PLANT">
+<span class="sig-name descname"><span class="pre">DISCRETE_REACTIVE_PLANT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DISCRETE_REACTIVE_PLANT'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode.DISCRETE_REACTIVE_PLANT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode.DISCRETE_REACTIVE_VSC">
+<span class="sig-name descname"><span class="pre">DISCRETE_REACTIVE_VSC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DISCRETE_REACTIVE_VSC'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode.DISCRETE_REACTIVE_VSC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode.DISCRETE_VOLTAGE">
+<span class="sig-name descname"><span class="pre">DISCRETE_VOLTAGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DISCRETE_VOLTAGE'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode.DISCRETE_VOLTAGE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode.FIXED">
+<span class="sig-name descname"><span class="pre">FIXED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'FIXED'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode.FIXED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode.UNDEFINED">
+<span class="sig-name descname"><span class="pre">UNDEFINED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'UNDEFINED'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode.UNDEFINED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.parse_sienna_switched_admittance_control_mode">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_switched_admittance_control_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode" title="VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode"><span class="pre">SiennaSwitchedAdmittanceControlMode</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/switched_admittance_control_mode.html#parse_sienna_switched_admittance_control_mode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.parse_sienna_switched_admittance_control_mode" title="Link to this definition"></a></dt>
+<dd><p>Parse one SwitchedAdmittanceControlMode enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.sienna_switched_admittance_control_mode_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.</span></span><span class="sig-name descname"><span class="pre">sienna_switched_admittance_control_mode_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode" title="VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.SiennaSwitchedAdmittanceControlMode"><span class="pre">SiennaSwitchedAdmittanceControlMode</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/switched_admittance_control_mode.html#sienna_switched_admittance_control_mode_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.switched_admittance_control_mode.sienna_switched_admittance_control_mode_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one SwitchedAdmittanceControlMode enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location">
+<span id="veragridengine-io-sienna-devices-operations-common-three-winding-transformer-shunt-location-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna ThreeWindingTransformerShuntLocation schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location.SiennaThreeWindingTransformerShuntLocation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location.</span></span><span class="sig-name descname"><span class="pre">SiennaThreeWindingTransformerShuntLocation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/three_winding_transformer_shunt_location.html#SiennaThreeWindingTransformerShuntLocation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location.SiennaThreeWindingTransformerShuntLocation" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna ThreeWindingTransformerShuntLocation schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location.SiennaThreeWindingTransformerShuntLocation.PRIMARY">
+<span class="sig-name descname"><span class="pre">PRIMARY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'PRIMARY'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location.SiennaThreeWindingTransformerShuntLocation.PRIMARY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location.SiennaThreeWindingTransformerShuntLocation.STAR">
+<span class="sig-name descname"><span class="pre">STAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'STAR'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location.SiennaThreeWindingTransformerShuntLocation.STAR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location.parse_sienna_three_winding_transformer_shunt_location">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_three_winding_transformer_shunt_location</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location.SiennaThreeWindingTransformerShuntLocation" title="VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location.SiennaThreeWindingTransformerShuntLocation"><span class="pre">SiennaThreeWindingTransformerShuntLocation</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/three_winding_transformer_shunt_location.html#parse_sienna_three_winding_transformer_shunt_location"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location.parse_sienna_three_winding_transformer_shunt_location" title="Link to this definition"></a></dt>
+<dd><p>Parse one ThreeWindingTransformerShuntLocation enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location.sienna_three_winding_transformer_shunt_location_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location.</span></span><span class="sig-name descname"><span class="pre">sienna_three_winding_transformer_shunt_location_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location.SiennaThreeWindingTransformerShuntLocation" title="VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location.SiennaThreeWindingTransformerShuntLocation"><span class="pre">SiennaThreeWindingTransformerShuntLocation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/three_winding_transformer_shunt_location.html#sienna_three_winding_transformer_shunt_location_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.three_winding_transformer_shunt_location.sienna_three_winding_transformer_shunt_location_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one ThreeWindingTransformerShuntLocation enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective">
+<span id="veragridengine-io-sienna-devices-operations-common-transformer-control-objective-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna TransformerControlObjective schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.</span></span><span class="sig-name descname"><span class="pre">SiennaTransformerControlObjective</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/transformer_control_objective.html#SiennaTransformerControlObjective"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna TransformerControlObjective schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.ACTIVE_POWER_FLOW">
+<span class="sig-name descname"><span class="pre">ACTIVE_POWER_FLOW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ACTIVE_POWER_FLOW'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.ACTIVE_POWER_FLOW" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.ACTIVE_POWER_FLOW_DISABLED">
+<span class="sig-name descname"><span class="pre">ACTIVE_POWER_FLOW_DISABLED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ACTIVE_POWER_FLOW_DISABLED'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.ACTIVE_POWER_FLOW_DISABLED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.ASYMMETRIC_ACTIVE_POWER_FLOW">
+<span class="sig-name descname"><span class="pre">ASYMMETRIC_ACTIVE_POWER_FLOW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ASYMMETRIC_ACTIVE_POWER_FLOW'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.ASYMMETRIC_ACTIVE_POWER_FLOW" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.ASYMMETRIC_ACTIVE_POWER_FLOW_DISABLED">
+<span class="sig-name descname"><span class="pre">ASYMMETRIC_ACTIVE_POWER_FLOW_DISABLED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ASYMMETRIC_ACTIVE_POWER_FLOW_DISABLED'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.ASYMMETRIC_ACTIVE_POWER_FLOW_DISABLED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.CONTROL_OF_DC_LINE">
+<span class="sig-name descname"><span class="pre">CONTROL_OF_DC_LINE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'CONTROL_OF_DC_LINE'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.CONTROL_OF_DC_LINE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.CONTROL_OF_DC_LINE_DISABLED">
+<span class="sig-name descname"><span class="pre">CONTROL_OF_DC_LINE_DISABLED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'CONTROL_OF_DC_LINE_DISABLED'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.CONTROL_OF_DC_LINE_DISABLED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.FIXED">
+<span class="sig-name descname"><span class="pre">FIXED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'FIXED'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.FIXED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.REACTIVE_POWER_FLOW">
+<span class="sig-name descname"><span class="pre">REACTIVE_POWER_FLOW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'REACTIVE_POWER_FLOW'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.REACTIVE_POWER_FLOW" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.REACTIVE_POWER_FLOW_DISABLED">
+<span class="sig-name descname"><span class="pre">REACTIVE_POWER_FLOW_DISABLED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'REACTIVE_POWER_FLOW_DISABLED'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.REACTIVE_POWER_FLOW_DISABLED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.UNDEFINED">
+<span class="sig-name descname"><span class="pre">UNDEFINED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'UNDEFINED'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.UNDEFINED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.VOLTAGE">
+<span class="sig-name descname"><span class="pre">VOLTAGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'VOLTAGE'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.VOLTAGE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.VOLTAGE_DISABLED">
+<span class="sig-name descname"><span class="pre">VOLTAGE_DISABLED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'VOLTAGE_DISABLED'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective.VOLTAGE_DISABLED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.parse_sienna_transformer_control_objective">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_transformer_control_objective</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective" title="VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective"><span class="pre">SiennaTransformerControlObjective</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/transformer_control_objective.html#parse_sienna_transformer_control_objective"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.parse_sienna_transformer_control_objective" title="Link to this definition"></a></dt>
+<dd><p>Parse one TransformerControlObjective enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.sienna_transformer_control_objective_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.</span></span><span class="sig-name descname"><span class="pre">sienna_transformer_control_objective_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective" title="VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.SiennaTransformerControlObjective"><span class="pre">SiennaTransformerControlObjective</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/transformer_control_objective.html#sienna_transformer_control_objective_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective.sienna_transformer_control_objective_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one TransformerControlObjective enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location">
+<span id="veragridengine-io-sienna-devices-operations-common-two-winding-transformer-shunt-location-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna TwoWindingTransformerShuntLocation schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.SiennaTwoWindingTransformerShuntLocation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.</span></span><span class="sig-name descname"><span class="pre">SiennaTwoWindingTransformerShuntLocation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/two_winding_transformer_shunt_location.html#SiennaTwoWindingTransformerShuntLocation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.SiennaTwoWindingTransformerShuntLocation" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna TwoWindingTransformerShuntLocation schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.SiennaTwoWindingTransformerShuntLocation.PRIMARY">
+<span class="sig-name descname"><span class="pre">PRIMARY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'PRIMARY'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.SiennaTwoWindingTransformerShuntLocation.PRIMARY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.SiennaTwoWindingTransformerShuntLocation.SECONDARY">
+<span class="sig-name descname"><span class="pre">SECONDARY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'SECONDARY'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.SiennaTwoWindingTransformerShuntLocation.SECONDARY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.SiennaTwoWindingTransformerShuntLocation.SPLIT">
+<span class="sig-name descname"><span class="pre">SPLIT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'SPLIT'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.SiennaTwoWindingTransformerShuntLocation.SPLIT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.parse_sienna_two_winding_transformer_shunt_location">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_two_winding_transformer_shunt_location</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.SiennaTwoWindingTransformerShuntLocation" title="VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.SiennaTwoWindingTransformerShuntLocation"><span class="pre">SiennaTwoWindingTransformerShuntLocation</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/two_winding_transformer_shunt_location.html#parse_sienna_two_winding_transformer_shunt_location"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.parse_sienna_two_winding_transformer_shunt_location" title="Link to this definition"></a></dt>
+<dd><p>Parse one TwoWindingTransformerShuntLocation enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.sienna_two_winding_transformer_shunt_location_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.</span></span><span class="sig-name descname"><span class="pre">sienna_two_winding_transformer_shunt_location_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.SiennaTwoWindingTransformerShuntLocation" title="VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.SiennaTwoWindingTransformerShuntLocation"><span class="pre">SiennaTwoWindingTransformerShuntLocation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/two_winding_transformer_shunt_location.html#sienna_two_winding_transformer_shunt_location_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location.sienna_two_winding_transformer_shunt_location_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one TwoWindingTransformerShuntLocation enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal">
+<span id="veragridengine-io-sienna-devices-operations-common-voltage-control-terminal-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna VoltageControlTerminal schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.SiennaVoltageControlTerminal">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.</span></span><span class="sig-name descname"><span class="pre">SiennaVoltageControlTerminal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/voltage_control_terminal.html#SiennaVoltageControlTerminal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.SiennaVoltageControlTerminal" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna VoltageControlTerminal schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.SiennaVoltageControlTerminal.FROM">
+<span class="sig-name descname"><span class="pre">FROM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'FROM'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.SiennaVoltageControlTerminal.FROM" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.SiennaVoltageControlTerminal.TO">
+<span class="sig-name descname"><span class="pre">TO</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'TO'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.SiennaVoltageControlTerminal.TO" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.SiennaVoltageControlTerminal.UNDEFINED">
+<span class="sig-name descname"><span class="pre">UNDEFINED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'UNDEFINED'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.SiennaVoltageControlTerminal.UNDEFINED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.parse_sienna_voltage_control_terminal">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_voltage_control_terminal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.SiennaVoltageControlTerminal" title="VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.SiennaVoltageControlTerminal"><span class="pre">SiennaVoltageControlTerminal</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/voltage_control_terminal.html#parse_sienna_voltage_control_terminal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.parse_sienna_voltage_control_terminal" title="Link to this definition"></a></dt>
+<dd><p>Parse one VoltageControlTerminal enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.sienna_voltage_control_terminal_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.</span></span><span class="sig-name descname"><span class="pre">sienna_voltage_control_terminal_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.SiennaVoltageControlTerminal" title="VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.SiennaVoltageControlTerminal"><span class="pre">SiennaVoltageControlTerminal</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/voltage_control_terminal.html#sienna_voltage_control_terminal_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.voltage_control_terminal.sienna_voltage_control_terminal_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one VoltageControlTerminal enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis">
+<span id="veragridengine-io-sienna-devices-operations-common-voltage-unit-basis-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna VoltageUnitBasis schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis.SiennaVoltageUnitBasis">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis.</span></span><span class="sig-name descname"><span class="pre">SiennaVoltageUnitBasis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/voltage_unit_basis.html#SiennaVoltageUnitBasis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis.SiennaVoltageUnitBasis" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna VoltageUnitBasis schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis.SiennaVoltageUnitBasis.COMPONENT_BASE">
+<span class="sig-name descname"><span class="pre">COMPONENT_BASE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'COMPONENT_BASE'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis.SiennaVoltageUnitBasis.COMPONENT_BASE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis.SiennaVoltageUnitBasis.NATURAL_UNITS">
+<span class="sig-name descname"><span class="pre">NATURAL_UNITS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'NATURAL_UNITS'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis.SiennaVoltageUnitBasis.NATURAL_UNITS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis.parse_sienna_voltage_unit_basis">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_voltage_unit_basis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis.SiennaVoltageUnitBasis" title="VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis.SiennaVoltageUnitBasis"><span class="pre">SiennaVoltageUnitBasis</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/voltage_unit_basis.html#parse_sienna_voltage_unit_basis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis.parse_sienna_voltage_unit_basis" title="Link to this definition"></a></dt>
+<dd><p>Parse one VoltageUnitBasis enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis.sienna_voltage_unit_basis_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis.</span></span><span class="sig-name descname"><span class="pre">sienna_voltage_unit_basis_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis.SiennaVoltageUnitBasis" title="VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis.SiennaVoltageUnitBasis"><span class="pre">SiennaVoltageUnitBasis</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/voltage_unit_basis.html#sienna_voltage_unit_basis_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis.sienna_voltage_unit_basis_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one VoltageUnitBasis enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes">
+<span id="veragridengine-io-sienna-devices-operations-common-vscac-control-modes-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna VSCACControlModes schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes.SiennaVSCACControlModes">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes.</span></span><span class="sig-name descname"><span class="pre">SiennaVSCACControlModes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/vscac_control_modes.html#SiennaVSCACControlModes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes.SiennaVSCACControlModes" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna VSCACControlModes schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes.SiennaVSCACControlModes.AC_REACTIVE_POWER">
+<span class="sig-name descname"><span class="pre">AC_REACTIVE_POWER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'AC_REACTIVE_POWER'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes.SiennaVSCACControlModes.AC_REACTIVE_POWER" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes.SiennaVSCACControlModes.AC_VOLTAGE">
+<span class="sig-name descname"><span class="pre">AC_VOLTAGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'AC_VOLTAGE'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes.SiennaVSCACControlModes.AC_VOLTAGE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes.parse_sienna_vscac_control_modes">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_vscac_control_modes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes.SiennaVSCACControlModes" title="VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes.SiennaVSCACControlModes"><span class="pre">SiennaVSCACControlModes</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/vscac_control_modes.html#parse_sienna_vscac_control_modes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes.parse_sienna_vscac_control_modes" title="Link to this definition"></a></dt>
+<dd><p>Parse one VSCACControlModes enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes.sienna_vscac_control_modes_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes.</span></span><span class="sig-name descname"><span class="pre">sienna_vscac_control_modes_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes.SiennaVSCACControlModes" title="VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes.SiennaVSCACControlModes"><span class="pre">SiennaVSCACControlModes</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/vscac_control_modes.html#sienna_vscac_control_modes_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.vscac_control_modes.sienna_vscac_control_modes_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one VSCACControlModes enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes">
+<span id="veragridengine-io-sienna-devices-operations-common-vscdc-control-modes-module"></span><h2>VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna VSCDCControlModes schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.SiennaVSCDCControlModes">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.</span></span><span class="sig-name descname"><span class="pre">SiennaVSCDCControlModes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/vscdc_control_modes.html#SiennaVSCDCControlModes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.SiennaVSCDCControlModes" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Values declared by the Sienna VSCDCControlModes schema.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.SiennaVSCDCControlModes.DC_POWER">
+<span class="sig-name descname"><span class="pre">DC_POWER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DC_POWER'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.SiennaVSCDCControlModes.DC_POWER" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.SiennaVSCDCControlModes.DC_VOLTAGE">
+<span class="sig-name descname"><span class="pre">DC_VOLTAGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DC_VOLTAGE'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.SiennaVSCDCControlModes.DC_VOLTAGE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.SiennaVSCDCControlModes.DC_VOLTAGE_DROOP">
+<span class="sig-name descname"><span class="pre">DC_VOLTAGE_DROOP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DC_VOLTAGE_DROOP'</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.SiennaVSCDCControlModes.DC_VOLTAGE_DROOP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.parse_sienna_vscdc_control_modes">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_vscdc_control_modes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.SiennaVSCDCControlModes" title="VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.SiennaVSCDCControlModes"><span class="pre">SiennaVSCDCControlModes</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/vscdc_control_modes.html#parse_sienna_vscdc_control_modes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.parse_sienna_vscdc_control_modes" title="Link to this definition"></a></dt>
+<dd><p>Parse one VSCDCControlModes enum value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Declared enum wire value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.sienna_vscdc_control_modes_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.</span></span><span class="sig-name descname"><span class="pre">sienna_vscdc_control_modes_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.SiennaVSCDCControlModes" title="VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.SiennaVSCDCControlModes"><span class="pre">SiennaVSCDCControlModes</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/operations/common/vscdc_control_modes.html#sienna_vscdc_control_modes_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.operations.common.vscdc_control_modes.sienna_vscdc_control_modes_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write one VSCDCControlModes enum value to its wire representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Declared enum wire value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.operations.common">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.operations.common" title="Link to this heading"></a></h2>
+<p>Sienna schema package: operations.common.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.IO.sienna.devices.operations.branch.html" class="btn btn-neutral float-left" title="VeraGridEngine.IO.sienna.devices.operations.branch package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.IO.sienna.devices.operations.market.html" class="btn btn-neutral float-right" title="VeraGridEngine.IO.sienna.devices.operations.market package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

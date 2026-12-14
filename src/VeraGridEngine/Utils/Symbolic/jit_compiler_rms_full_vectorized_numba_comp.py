@@ -14,11 +14,16 @@ import numpy as np
 from numba.core.registry import CPUDispatcher
 from numba.core.typing.templates import Signature
 
-from VeraGridEngine.Utils.Symbolic.jit_compiler_rms_numba_comp import (
-    RmsEagerEquationCompiler, _compile_to_file,
-)
+from VeraGridEngine.Utils.Symbolic.jit_compiler import compile_to_file
+from VeraGridEngine.Utils.Symbolic.jit_compiler_rms_numba_comp import RmsEagerEquationCompiler
+from VeraGridEngine.Utils.Symbolic.native_kernel_call import call_native_kernel
 from VeraGridEngine.Utils.Symbolic.sparse_ad_jacobian import greedy_color_columns
 from VeraGridEngine.Utils.Symbolic.symbolic import BinOp, Expr, Func, Func2, UnOp, Var
+
+
+_CATEGORY_BODY_CACHE: dict[tuple[str, int], list[str]] = dict()
+_CATEGORY_RESIDUAL_KERNEL_CACHE: dict[str, CPUDispatcher] = dict()
+_CATEGORY_AD_KERNEL_CACHE: dict[str, CPUDispatcher] = dict()
 
 
 class CategoryAdArrayBindings(ast.NodeTransformer):
@@ -73,6 +78,12 @@ def build_category_instance_body(python_function: FunctionType, runtime_count: i
     :param runtime_count: Boundary between variable and constant parameter slots.
     :return: Statements accessing the current instance's input column.
     """
+    cache_key: tuple[str, int] = (python_function.__name__, runtime_count)
+    cached_body: list[str] | None = _CATEGORY_BODY_CACHE.get(cache_key, None)
+    if cached_body is not None:
+        return cached_body
+    else:
+        pass
     definition: ast.stmt = ast.parse(inspect.getsource(python_function)).body[0]
     if isinstance(definition, ast.FunctionDef):
         pass
@@ -85,6 +96,7 @@ def build_category_instance_body(python_function: FunctionType, runtime_count: i
     for statement in definition.body:
         transformed: ast.AST = transformer.visit(statement)
         body.append(ast.unparse(ast.fix_missing_locations(transformed)))
+    _CATEGORY_BODY_CACHE[cache_key] = body
     return body
 
 
@@ -120,9 +132,14 @@ def compile_category_residual(compiler: RmsEagerEquationCompiler,
     ))
     source = "\n".join(lines)
     digest: str = hashlib.sha256(source.encode()).hexdigest()[:16]
+    cached_kernel: CPUDispatcher | None = _CATEGORY_RESIDUAL_KERNEL_CACHE.get(digest, None)
+    if cached_kernel is not None:
+        return cached_kernel
+    else:
+        pass
     name: str = f"rms_category_rhs_{digest}"
     source = source.replace("def category_residual(", f"def {name}(", 1)
-    python_kernel: FunctionType = _compile_to_file(source, name)
+    python_kernel: FunctionType = compile_to_file(source, name)
     vector: nb.types.Array = nb.float64[::1]
     matrix: nb.types.Array = nb.float64[:, ::1]
     integers: nb.types.Array = nb.int64[::1]
@@ -130,6 +147,7 @@ def compile_category_residual(compiler: RmsEagerEquationCompiler,
                               integers, integers, integers, vector, vector, vector)
     # NumPy error semantics allow the existing solver guards to reject invalid candidates.
     native_kernel: CPUDispatcher = nb.njit(signature, cache=True, fastmath=False, error_model="numpy")(python_kernel)
+    _CATEGORY_RESIDUAL_KERNEL_CACHE[digest] = native_kernel
     return native_kernel
 
 
@@ -244,87 +262,153 @@ class RmsCategoryAdCompiler:
         ))
         source: str = "\n".join(lines)
         digest: str = hashlib.sha256(source.encode()).hexdigest()[:16]
-        name: str = f"rms_category_ad_{digest}"
-        source = source.replace("def category_kernel(", f"def {name}(", 1)
-        python_kernel: FunctionType = _compile_to_file(source, name)
-        vector: nb.types.Array = nb.float64[::1]
-        matrix: nb.types.Array = nb.float64[:, ::1]
-        integers: nb.types.Array = nb.int64[::1]
-        signature: Signature = nb.void(
-            matrix, matrix, matrix, matrix, nb.float64, matrix, nb.int64[:, ::1],
-            integers, nb.int8[::1], integers, vector, vector, vector, vector, vector, vector,
-        )
-        self.kernel: CPUDispatcher = nb.njit(signature, cache=True, fastmath=False, error_model="numpy")(python_kernel)
+        cached_ad_kernel: CPUDispatcher | None = _CATEGORY_AD_KERNEL_CACHE.get(digest, None)
+        if cached_ad_kernel is not None:
+            self.kernel: CPUDispatcher = cached_ad_kernel
+        else:
+            name: str = f"rms_category_ad_{digest}"
+            source = source.replace("def category_kernel(", f"def {name}(", 1)
+            python_kernel: FunctionType = compile_to_file(source, name)
+            vector: nb.types.Array = nb.float64[::1]
+            matrix: nb.types.Array = nb.float64[:, ::1]
+            integers: nb.types.Array = nb.int64[::1]
+            signature: Signature = nb.void(
+                matrix, matrix, matrix, matrix, nb.float64, matrix, nb.int64[:, ::1],
+                integers, nb.int8[::1], integers, vector, vector, vector, vector, vector, vector,
+            )
+            self.kernel = nb.njit(signature, cache=True, fastmath=False, error_model="numpy")(python_kernel)
+            _CATEGORY_AD_KERNEL_CACHE[digest] = self.kernel
         self.residual_kernel: CPUDispatcher = compile_category_residual(compiler, equations, len(runtime))
 
 
-def compile_category_coordinator(kernels: tuple[CPUDispatcher, ...]) -> CPUDispatcher:
-    """Generate explicit native calls while retaining each category's own kernel.
+@nb.njit(cache=True, fastmath=False, error_model="numpy")
+def category_residual_coordinator(addresses: np.ndarray, values: np.ndarray, derivatives: np.ndarray,
+                                  previous: np.ndarray, h: float, categories: tuple, runtime_global: np.ndarray,
+                                  raw: np.ndarray, output: np.ndarray, fixed_rows: np.ndarray,
+                                  fixed_columns: np.ndarray, fixed_weights: np.ndarray, constant_rhs: np.ndarray,
+                                  state_count: int, refresh_runtime: bool, gather_values: bool,
+                                  evaluate_values: bool, implicit: bool) -> None:
+    """Gather persistent category inputs and evaluate the requested equations.
 
-    :param kernels: Prepared category residual dispatchers in stable order.
-    :return: Numba coordinator; specialized once when its fixed buffers are bound.
+    One binary serves every grid: each category kernel is called through its
+    address (``call_native_kernel``) instead of being compiled into this function,
+    so a new set of categories compiles only its new kernels, never the coordinator.
+
+    :param addresses: Native address of each category residual kernel, in category order.
+    :param values: Candidate global variables.
+    :param derivatives: Candidate global derivatives.
+    :param previous: Previous accepted variables (implicit residual only).
+    :param h: Effective step size.
+    :param categories: One record of input buffers and gather maps per category.
+    :param runtime_global: Current global runtime parameters.
+    :param raw: Raw equation accumulator.
+    :param output: Backward Euler residual output.
+    :param fixed_rows: Rows of direct nodal terms.
+    :param fixed_columns: Columns of direct nodal terms.
+    :param fixed_weights: Weights of direct nodal terms.
+    :param constant_rhs: Constant equation offsets.
+    :param state_count: Number of differential states.
+    :param refresh_runtime: Whether to gather runtime parameters again.
+    :param gather_values: Whether to gather variables and derivatives.
+    :param evaluate_values: Whether to evaluate the equations.
+    :param implicit: Whether to form the Backward Euler residual.
+    :return: None.
     """
-    # Each category remains a separately compiled function; no global symbolic expansion occurs.
-    lines: list[str] = list(("import numba as nb",))
-    index: int
-    kernel: CPUDispatcher
-    for index, kernel in enumerate(kernels):
-        source: str = inspect.getsource(kernel.py_func)
-        source = source.replace("def " + kernel.py_func.__name__ + "(", f"def category_{index}(", 1)
-        lines.append('@nb.njit(cache=True, fastmath=False, error_model="numpy")')
-        lines.append(source)
-    lines.extend((
-        "def category_coordinator(values, derivatives, previous, h, categories, runtime_global,",
-        "                         raw, output, fixed_rows, fixed_columns, fixed_weights, constant_rhs, state_count,",
-        "                         refresh_runtime, gather_values, evaluate_values, implicit):",
-        '    """Gather persistent category inputs and evaluate the requested equations."""',
-        "    if evaluate_values:",
-        "        raw[:] = constant_rhs",
-        "    else:",
-        "        pass",
-    ))
-    for index in range(len(kernels)):
-        # Literal tuple indexing lets Numba resolve every category statically.
-        lines.extend((
-            f"    data = categories[{index}]",
-            "    if gather_values:",
-            "        for row in range(data[4].shape[0]):",
-            "            for instance in range(data[4].shape[1]):",
-            "                data[0][row, instance] = values[data[4][row, instance]]",
-            "        for row in range(data[5].shape[0]):",
-            "            for instance in range(data[5].shape[1]):",
-            "                data[1][row, instance] = derivatives[data[5][row, instance]]",
-            "    else:",
-            "        pass",
-            "    if refresh_runtime:",
-            "        for row in range(data[6].shape[0]):",
-            "            for instance in range(data[6].shape[1]):",
-            "                data[2][row, instance] = runtime_global[data[6][row, instance]]",
-            "    else:",
-            "        pass",
-            "    if evaluate_values:",
-            f"        category_{index}(data[0], data[1], data[2], data[3], h,",
-            "                         data[7], data[8], data[9], data[10], data[11], raw)",
-            "    else:",
-            "        pass",
-        ))
-    lines.extend((
-        "    if evaluate_values:",
-        "        for entry in range(fixed_rows.size):",
-        "            raw[fixed_rows[entry]] += fixed_weights[entry] * values[fixed_columns[entry]]",
-        "        if implicit:",
-        "            for row in range(state_count):",
-        "                output[row] = values[row] - previous[row] - h * raw[row]",
-        "            for row in range(state_count, raw.size):",
-        "                output[row] = raw[row]",
-        "        else:",
-        "            pass",
-        "    else:",
-        "        pass",
-    ))
-    source = "\n".join(lines)
-    digest: str = hashlib.sha256(source.encode()).hexdigest()[:16]
-    name: str = f"rms_category_coordinator_{digest}"
-    source = source.replace("def category_coordinator(", f"def {name}(", 1)
-    function: FunctionType = _compile_to_file(source, name)
-    return nb.njit(cache=True, fastmath=False, error_model="numpy")(function)
+    # The kernels are compiled for a float64 step; never pass them an integer.
+    step: float = float(h)
+    if evaluate_values:
+        raw[:] = constant_rhs
+    else:
+        pass
+    # Records share one type, so the tuple can be indexed with the loop counter.
+    for index in range(addresses.size):
+        data = categories[index]
+        if gather_values:
+            for row in range(data[4].shape[0]):
+                for instance in range(data[4].shape[1]):
+                    data[0][row, instance] = values[data[4][row, instance]]
+            for row in range(data[5].shape[0]):
+                for instance in range(data[5].shape[1]):
+                    data[1][row, instance] = derivatives[data[5][row, instance]]
+        else:
+            pass
+        if refresh_runtime:
+            for row in range(data[6].shape[0]):
+                for instance in range(data[6].shape[1]):
+                    data[2][row, instance] = runtime_global[data[6][row, instance]]
+        else:
+            pass
+        if evaluate_values:
+            call_native_kernel(addresses[index], (data[0], data[1], data[2], data[3], step,
+                                                  data[7], data[8], data[9], data[10], data[11], raw))
+        else:
+            pass
+    if evaluate_values:
+        for entry in range(fixed_rows.size):
+            raw[fixed_rows[entry]] += fixed_weights[entry] * values[fixed_columns[entry]]
+        if implicit:
+            for row in range(state_count):
+                output[row] = values[row] - previous[row] - h * raw[row]
+            for row in range(state_count, raw.size):
+                output[row] = raw[row]
+        else:
+            pass
+    else:
+        pass
+
+
+@nb.njit(cache=True, fastmath=False, error_model="numpy")
+def category_jacobian_coordinator(addresses: np.ndarray, categories: tuple, blocks: tuple,
+                                  fixed_blocks: np.ndarray, fixed_positions: np.ndarray,
+                                  fixed_weights: np.ndarray, h: float, assemble: bool, positions: np.ndarray,
+                                  offsets: np.ndarray, diagonal: np.ndarray, output: np.ndarray) -> None:
+    """Evaluate all category AD sweeps and optionally assemble the Newton CSC matrix.
+
+    Like ``category_residual_coordinator``, the category kernels are called by
+    address, so this binary is compiled once and reused for every grid.
+
+    :param addresses: Native address of each category AD kernel, in category order.
+    :param categories: One record of inputs, seeds and scatter maps per category.
+    :param blocks: J11, J12, J21 and J22 value arrays.
+    :param fixed_blocks: Block of each direct nodal derivative.
+    :param fixed_positions: Position of each direct nodal derivative in its block.
+    :param fixed_weights: Value of each direct nodal derivative.
+    :param h: Effective integration step.
+    :param assemble: Whether to fill the Newton matrix.
+    :param positions: Newton CSC position of every block entry.
+    :param offsets: Start of each block in ``positions``.
+    :param diagonal: Newton CSC positions of the identity diagonal.
+    :param output: Newton CSC values.
+    :return: None.
+    """
+    # The kernels are compiled for a float64 step; never pass them an integer.
+    step: float = float(h)
+    # Clear persistent derivative arrays before accumulating.
+    blocks[0][:] = 0.0
+    blocks[1][:] = 0.0
+    blocks[2][:] = 0.0
+    blocks[3][:] = 0.0
+    # Add direct nodal derivative terms (e.g. fixed-voltage / capacitive DC).
+    for entry in range(fixed_weights.size):
+        blocks[fixed_blocks[entry]][fixed_positions[entry]] += fixed_weights[entry]
+    # Evaluate each category through its kernel address.
+    for index in range(addresses.size):
+        data = categories[index]
+        call_native_kernel(addresses[index], (data[0], data[1], data[2], data[3], step, data[4], data[5],
+                                              data[6], data[7], data[8], data[9], data[10],
+                                              blocks[0], blocks[1], blocks[2], blocks[3]))
+    # Assemble global Backward Euler Newton CSC storage when requested.
+    if assemble:
+        output[:] = 0.0
+        for entry in range(blocks[0].size):
+            output[positions[offsets[0] + entry]] = -h * blocks[0][entry]
+        for entry in range(blocks[1].size):
+            output[positions[offsets[1] + entry]] = -h * blocks[1][entry]
+        for entry in range(blocks[2].size):
+            output[positions[offsets[2] + entry]] = blocks[2][entry]
+        for entry in range(blocks[3].size):
+            output[positions[offsets[3] + entry]] = blocks[3][entry]
+        for entry in range(diagonal.size):
+            output[diagonal[entry]] += 1.0
+    else:
+        pass

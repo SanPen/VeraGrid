@@ -3,9 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.  
 # SPDX-License-Identifier: MPL-2.0
 
-import os
 import numpy as np
-import time
 from typing import List, Tuple
 from sklearn.cluster import KMeans
 from sklearn.cluster import SpectralClustering
@@ -21,9 +19,7 @@ def kmeans_sampling(x_input: Mat, n_points: int = 10) -> Tuple[IntVec, Vec, IntV
              deviation of the closest representatives,
              array signifying to which cluster does each simulation belong
     """
-    os.environ['OPENBLAS_NUM_THREADS'] = '12'
-
-    # # declare the model
+    # declare the model
     model = KMeans(n_clusters=n_points, random_state=0, n_init=10)
 
     # model fitting

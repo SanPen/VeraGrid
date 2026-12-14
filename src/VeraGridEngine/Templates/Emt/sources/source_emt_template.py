@@ -9,14 +9,14 @@ from typing import Dict, List
 
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
-from VeraGridEngine.Templates.Emt.load_characteristics.load_RLC_emt_template import _get_phase_count_name
+from VeraGridEngine.Templates.Emt.load_characteristics.load_RLC_emt_template import get_phase_count_name
 from VeraGridEngine.Utils.Symbolic.block import Expr, Var
 from VeraGridEngine.Utils.Symbolic import symbolic as sym
-from VeraGridEngine.Templates.template_catalogue import TemplateDefinition, TemplateProp
+from VeraGridEngine.Templates.template_types import TemplateDefinition, TemplateProp
 from VeraGridEngine.enumerations import DeviceType, VarPowerFlowReferenceType
 
 
-def _get_active_nabc_labels(phN: bool, phA: bool, phB: bool, phC: bool) -> List[str]:
+def get_active_nabc_labels(phN: bool, phA: bool, phB: bool, phC: bool) -> List[str]:
     """
     Return the enabled NABC labels in deterministic order.
 
@@ -55,7 +55,7 @@ def _get_active_nabc_labels(phN: bool, phA: bool, phB: bool, phC: bool) -> List[
         raise ValueError("At least one source terminal must be enabled for an EMT source template")
 
 
-def _get_voltage_reference(phase_label: str) -> VarPowerFlowReferenceType:
+def get_voltage_reference(phase_label: str) -> VarPowerFlowReferenceType:
     """
     Return the EMT voltage reference enum for one NABC label.
 
@@ -74,7 +74,7 @@ def _get_voltage_reference(phase_label: str) -> VarPowerFlowReferenceType:
         raise ValueError(f"Unsupported source phase label '{phase_label}'")
 
 
-def _get_current_reference(phase_label: str) -> VarPowerFlowReferenceType:
+def get_current_reference(phase_label: str) -> VarPowerFlowReferenceType:
     """
     Return the EMT injected-current reference enum for one NABC label.
 
@@ -93,7 +93,7 @@ def _get_current_reference(phase_label: str) -> VarPowerFlowReferenceType:
         raise ValueError(f"Unsupported source phase label '{phase_label}'")
 
 
-def _build_external_mapping(voltage_vars: Dict[str, Var], current_vars: Dict[str, Var]) -> Dict[VarPowerFlowReferenceType, Var | None]:
+def build_external_mapping(voltage_vars: Dict[str, Var], current_vars: Dict[str, Var]) -> Dict[VarPowerFlowReferenceType, Var | None]:
     """
     Build one full EMT external mapping with inactive entries set to ``None``.
 
@@ -113,7 +113,7 @@ def _build_external_mapping(voltage_vars: Dict[str, Var], current_vars: Dict[str
     })
 
 
-def _build_source_template_name(base_name: str,
+def build_source_template_name(base_name: str,
                                 phN: bool,
                                 phA: bool,
                                 phB: bool,
@@ -131,7 +131,7 @@ def _build_source_template_name(base_name: str,
     :return: Resolved template name.
     """
     phase_count: int = int(phN) + int(phA) + int(phB) + int(phC)
-    return _get_phase_count_name(base_name=base_name, phase_count=phase_count, requested_name=requested_name)
+    return get_phase_count_name(base_name=base_name, phase_count=phase_count, requested_name=requested_name)
 
 
 def _resolve_phase_value(phase_values: Dict[str, float] | None,
@@ -232,8 +232,8 @@ def get_current_source_emt_template(vf: VarFactory,
     :param name: Optional symbolic block name.
     :return: Configured EMT template.
     """
-    active_labels: List[str] = _get_active_nabc_labels(phN=phN, phA=phA, phB=phB, phC=phC)
-    resolved_name: str = _build_source_template_name("current_source_emt", phN, phA, phB, phC, name)
+    active_labels: List[str] = get_active_nabc_labels(phN=phN, phA=phA, phB=phB, phC=phC)
+    resolved_name: str = build_source_template_name("current_source_emt", phN, phA, phB, phC, name)
     template: EmtModelTemplate = EmtModelTemplate()
     template.tpe = DeviceType.GeneratorDevice
     template.name = resolved_name
@@ -253,8 +253,8 @@ def get_current_source_emt_template(vf: VarFactory,
     phase_label: str
 
     for phase_label in active_labels:
-        voltage_var: Var = vf.add_var(name=f"v_{phase_label}", reference=_get_voltage_reference(phase_label))
-        current_var: Var = vf.add_var(name=f"i_{phase_label}", reference=_get_current_reference(phase_label))
+        voltage_var: Var = vf.add_var(name=f"v_{phase_label}", reference=get_voltage_reference(phase_label))
+        current_var: Var = vf.add_var(name=f"i_{phase_label}", reference=get_current_reference(phase_label))
         amplitude_var: Var = vf.add_var(name=f"I_amp_{phase_label}")
         phase_deg_var: Var = vf.add_var(name=f"phi_deg_{phase_label}")
         offset_var: Var = vf.add_var(name=f"I_offset_{phase_label}")
@@ -278,7 +278,7 @@ def get_current_source_emt_template(vf: VarFactory,
     template.block.algebraic_vars = algebraic_vars
     template.block.algebraic_eqs = algebraic_eqs
     template.block.out_vars = out_vars
-    template.block.external_mapping = _build_external_mapping(voltage_vars, current_vars)
+    template.block.external_mapping = build_external_mapping(voltage_vars, current_vars)
     template.block.init_eqs[theta_var] = sym.Const(0.0)
     return template
 
@@ -342,8 +342,8 @@ def get_controlled_current_source_emt_template(vf: VarFactory,
     :param name: Optional symbolic block name.
     :return: Configured EMT template.
     """
-    active_labels: List[str] = _get_active_nabc_labels(phN=phN, phA=phA, phB=phB, phC=phC)
-    resolved_name: str = _build_source_template_name("controlled_current_source_emt", phN, phA, phB, phC, name)
+    active_labels: List[str] = get_active_nabc_labels(phN=phN, phA=phA, phB=phB, phC=phC)
+    resolved_name: str = build_source_template_name("controlled_current_source_emt", phN, phA, phB, phC, name)
     template: EmtModelTemplate = EmtModelTemplate()
     template.tpe = DeviceType.GeneratorDevice
     template.name = resolved_name
@@ -363,8 +363,8 @@ def get_controlled_current_source_emt_template(vf: VarFactory,
     phase_label: str
 
     for phase_label in active_labels:
-        voltage_var: Var = vf.add_var(name=f"v_{phase_label}", reference=_get_voltage_reference(phase_label))
-        current_var: Var = vf.add_var(name=f"i_{phase_label}", reference=_get_current_reference(phase_label))
+        voltage_var: Var = vf.add_var(name=f"v_{phase_label}", reference=get_voltage_reference(phase_label))
+        current_var: Var = vf.add_var(name=f"i_{phase_label}", reference=get_current_reference(phase_label))
         amplitude_command_var: Var = vf.add_var(name=f"i_amp_cmd_{phase_label}")
         phase_deg_var: Var = vf.add_var(name=f"phi_deg_{phase_label}")
         offset_var: Var = vf.add_var(name=f"I_offset_{phase_label}")
@@ -388,7 +388,7 @@ def get_controlled_current_source_emt_template(vf: VarFactory,
     template.block.algebraic_vars = algebraic_vars
     template.block.algebraic_eqs = algebraic_eqs
     template.block.out_vars = out_vars
-    template.block.external_mapping = _build_external_mapping(voltage_vars, current_vars)
+    template.block.external_mapping = build_external_mapping(voltage_vars, current_vars)
     template.block.init_eqs[theta_var] = sym.Const(0.0)
     return template
 
@@ -461,8 +461,8 @@ def get_voltage_source_emt_template(vf: VarFactory,
     :param name: Optional symbolic block name.
     :return: Configured EMT template.
     """
-    active_labels: List[str] = _get_active_nabc_labels(phN=phN, phA=phA, phB=phB, phC=phC)
-    resolved_name: str = _build_source_template_name("voltage_source_emt", phN, phA, phB, phC, name)
+    active_labels: List[str] = get_active_nabc_labels(phN=phN, phA=phA, phB=phB, phC=phC)
+    resolved_name: str = build_source_template_name("voltage_source_emt", phN, phA, phB, phC, name)
     template: EmtModelTemplate = EmtModelTemplate()
     template.tpe = DeviceType.GeneratorDevice
     template.name = resolved_name
@@ -484,8 +484,8 @@ def get_voltage_source_emt_template(vf: VarFactory,
     phase_label: str
 
     for phase_label in active_labels:
-        voltage_var: Var = vf.add_var(name=f"v_{phase_label}", reference=_get_voltage_reference(phase_label))
-        current_var: Var = vf.add_var(name=f"i_{phase_label}", reference=_get_current_reference(phase_label))
+        voltage_var: Var = vf.add_var(name=f"v_{phase_label}", reference=get_voltage_reference(phase_label))
+        current_var: Var = vf.add_var(name=f"i_{phase_label}", reference=get_current_reference(phase_label))
         amplitude_var: Var = vf.add_var(name=f"V_amp_{phase_label}")
         phase_deg_var: Var = vf.add_var(name=f"phi_deg_{phase_label}")
         offset_var: Var = vf.add_var(name=f"V_offset_{phase_label}")
@@ -510,7 +510,7 @@ def get_voltage_source_emt_template(vf: VarFactory,
     template.block.algebraic_vars = algebraic_vars
     template.block.algebraic_eqs = algebraic_eqs
     template.block.out_vars = out_vars
-    template.block.external_mapping = _build_external_mapping(voltage_vars, current_vars)
+    template.block.external_mapping = build_external_mapping(voltage_vars, current_vars)
     template.block.init_eqs[theta_var] = sym.Const(0.0)
     return template
 
@@ -579,8 +579,8 @@ def get_controlled_voltage_source_emt_template(vf: VarFactory,
     :param name: Optional symbolic block name.
     :return: Configured EMT template.
     """
-    active_labels: List[str] = _get_active_nabc_labels(phN=phN, phA=phA, phB=phB, phC=phC)
-    resolved_name: str = _build_source_template_name("controlled_voltage_source_emt", phN, phA, phB, phC, name)
+    active_labels: List[str] = get_active_nabc_labels(phN=phN, phA=phA, phB=phB, phC=phC)
+    resolved_name: str = build_source_template_name("controlled_voltage_source_emt", phN, phA, phB, phC, name)
     template: EmtModelTemplate = EmtModelTemplate()
     template.tpe = DeviceType.GeneratorDevice
     template.name = resolved_name
@@ -602,8 +602,8 @@ def get_controlled_voltage_source_emt_template(vf: VarFactory,
     phase_label: str
 
     for phase_label in active_labels:
-        voltage_var: Var = vf.add_var(name=f"v_{phase_label}", reference=_get_voltage_reference(phase_label))
-        current_var: Var = vf.add_var(name=f"i_{phase_label}", reference=_get_current_reference(phase_label))
+        voltage_var: Var = vf.add_var(name=f"v_{phase_label}", reference=get_voltage_reference(phase_label))
+        current_var: Var = vf.add_var(name=f"i_{phase_label}", reference=get_current_reference(phase_label))
         amplitude_command_var: Var = vf.add_var(name=f"v_amp_cmd_{phase_label}")
         phase_deg_var: Var = vf.add_var(name=f"phi_deg_{phase_label}")
         offset_var: Var = vf.add_var(name=f"V_offset_{phase_label}")
@@ -628,6 +628,6 @@ def get_controlled_voltage_source_emt_template(vf: VarFactory,
     template.block.algebraic_vars = algebraic_vars
     template.block.algebraic_eqs = algebraic_eqs
     template.block.out_vars = out_vars
-    template.block.external_mapping = _build_external_mapping(voltage_vars, current_vars)
+    template.block.external_mapping = build_external_mapping(voltage_vars, current_vars)
     template.block.init_eqs[theta_var] = sym.Const(0.0)
     return template

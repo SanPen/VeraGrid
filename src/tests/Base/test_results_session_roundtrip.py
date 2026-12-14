@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 import VeraGridEngine.api as vg
-from VeraGridEngine.enumerations import ResultTypes
+from VeraGridEngine.enumerations import EngineType, ResultTypes
 from VeraGrid.Session.session import SimulationSession
 from VeraGridEngine.IO.veragrid.zip_interface import get_session_tree
 from VeraGridEngine.IO.veragrid.zip_interface import load_session_driver_objects
@@ -40,6 +40,8 @@ def test_investments_results_session_save_load_roundtrip(tmp_path: Path) -> None
         grid=grid,
         options=InvestmentsEvaluationOptions(max_eval=3),
         problem=None,
+        engine=EngineType.VeraGrid,
+        scn_idx=0,
     )
     driver.results = InvestmentsEvaluationResults(
         f_names=np.array(["capex", "losses"], dtype=str),

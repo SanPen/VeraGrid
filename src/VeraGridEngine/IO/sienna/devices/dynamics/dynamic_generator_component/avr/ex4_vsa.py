@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.min_max import SiennaMinMax
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
 
 class SiennaEX4VSA(SiennaSchemaModel):
     """Expose every declared EX4VSA property through fixed slots."""
@@ -48,7 +50,6 @@ def parse_sienna_ex4_vsa(data: dict[str, Any]) -> SiennaEX4VSA:
     :return: Typed EX4VSA object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
     return SiennaEX4VSA(id=get_required_value(data, 'id', 'EX4VSA'), Iflim=get_required_value(data, 'Iflim', 'EX4VSA'), d=get_required_value(data, 'd', 'EX4VSA'), f=get_required_value(data, 'f', 'EX4VSA'), Spar=get_required_value(data, 'Spar', 'EX4VSA'), K1=get_required_value(data, 'K1', 'EX4VSA'), K2=get_required_value(data, 'K2', 'EX4VSA'), Oel_lim=parse_sienna_min_max(get_required_value(data, 'Oel_lim', 'EX4VSA')), G=get_required_value(data, 'G', 'EX4VSA'), Ta=get_required_value(data, 'Ta', 'EX4VSA'), Tb=get_required_value(data, 'Tb', 'EX4VSA'), Te=get_required_value(data, 'Te', 'EX4VSA'), E_lim=parse_sienna_min_max(get_required_value(data, 'E_lim', 'EX4VSA')), V_ref=data.get('V_ref', None))
 
 def sienna_ex4_vsa_to_json(value: SiennaEX4VSA) -> dict[str, Any]:
@@ -57,5 +58,4 @@ def sienna_ex4_vsa_to_json(value: SiennaEX4VSA) -> dict[str, Any]:
     :param value: Typed EX4VSA object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
     return {'id': value.id, 'Iflim': value.Iflim, 'd': value.d, 'f': value.f, 'Spar': value.Spar, 'K1': value.K1, 'K2': value.K2, 'Oel_lim': sienna_min_max_to_json(value.Oel_lim), 'G': value.G, 'Ta': value.Ta, 'Tb': value.Tb, 'Te': value.Te, 'E_lim': sienna_min_max_to_json(value.E_lim), 'V_ref': value.V_ref}

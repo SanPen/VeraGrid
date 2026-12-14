@@ -21,7 +21,7 @@ from VeraGridEngine.enumerations import (
     IeeeCigreDllVerificationStatus,
     NativeModelInterface,
 )
-from VeraGridEngine.IO.manufacturer_native.binary_validation import _inspect_native_binary
+from VeraGridEngine.IO.manufacturer_native.binary_validation import inspect_native_binary
 from VeraGridEngine.IO.manufacturer_native.model_info import ManufacturerNativeModelInfo
 from VeraGridEngine.IO.manufacturer_native.model_info_codec import (
     decode_manufacturer_native_model_info,
@@ -440,7 +440,7 @@ def inspect_manufacturer_native(source_path: str | Path,
     path: Path = Path(source_path).resolve()
     binary_size: int
     dependencies: Tuple[str, ...]
-    binary_size, dependencies = _inspect_native_binary(
+    binary_size, dependencies = inspect_native_binary(
         path=path,
         platform=platform,
         maximum_size=selected_limits.worker_limits.maximum_binary_bytes,

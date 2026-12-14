@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.value_curve import SiennaValueCurve
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.value_curve import parse_sienna_value_curve
+from VeraGridEngine.IO.sienna.devices.core.common.value_curve import sienna_value_curve_to_json
 
 class SiennaRetirementPotential(SiennaSchemaModel):
     """Expose every declared RetirementPotential property through fixed slots."""
@@ -39,7 +41,6 @@ def parse_sienna_retirement_potential(data: dict[str, Any]) -> SiennaRetirementP
     :return: Typed RetirementPotential object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.value_curve import parse_sienna_value_curve
     return SiennaRetirementPotential(id=get_required_value(data, 'id', 'RetirementPotential'), eligible_generators=get_required_value(data, 'eligible_generators', 'RetirementPotential'), planned_retirement_year=data.get('planned_retirement_year', None), build_year=data.get('build_year', None), retirement_cost=parse_sienna_value_curve(get_required_value(data, 'retirement_cost', 'RetirementPotential')))
 
 def sienna_retirement_potential_to_json(value: SiennaRetirementPotential) -> dict[str, Any]:
@@ -48,5 +49,4 @@ def sienna_retirement_potential_to_json(value: SiennaRetirementPotential) -> dic
     :param value: Typed RetirementPotential object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.value_curve import sienna_value_curve_to_json
     return {'id': value.id, 'eligible_generators': value.eligible_generators, 'planned_retirement_year': value.planned_retirement_year, 'build_year': value.build_year, 'retirement_cost': sienna_value_curve_to_json(value.retirement_cost)}

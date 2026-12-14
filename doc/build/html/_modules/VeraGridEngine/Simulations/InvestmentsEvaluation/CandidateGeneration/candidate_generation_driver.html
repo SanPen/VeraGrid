@@ -1,0 +1,1044 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">operator</span><span class="w"> </span><span class="kn">import</span> <span class="n">attrgetter</span><span class="p">,</span> <span class="n">itemgetter</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Set</span><span class="p">,</span> <span class="n">Tuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dev</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">IntVec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.multi_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiCircuit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Compilers.circuit_to_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">compile_numerical_circuit_at</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.DataStructures.numerical_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumericalCircuit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShuntControlMode</span><span class="p">,</span> <span class="n">GeneratorControlMode</span><span class="p">,</span> <span class="n">CandidateKind</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.driver_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimulationDriverTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.PowerFlow.power_flow_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">PowerFlowDriver</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.PowerFlow.power_flow_options</span><span class="w"> </span><span class="kn">import</span> <span class="n">PowerFlowOptions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.PowerFlow.power_flow_ts_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">PowerFlowTimeSeriesDriver</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.LinearFactors.linear_analysis</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearAnalysis</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.GeographicalMethods.haversine_distance</span><span class="w"> </span><span class="kn">import</span> <span class="n">haversine_distance</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_options</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CandidateGenerationOptions</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CandidateGenerationResults</span><span class="p">,</span> <span class="n">ViolationRecord</span><span class="p">,</span> <span class="n">VoltageViolationRecord</span><span class="p">,</span> <span class="n">ReinforcementCandidate</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="CandidateGenerationDriver">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.html#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_driver.CandidateGenerationDriver">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CandidateGenerationDriver</span><span class="p">(</span><span class="n">SimulationDriverTemplate</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Candidate-investment generator for transmission expansion planning.</span>
+
+<span class="sd">    Pipeline:</span>
+<span class="sd">      1. Fresh AC power flow (base case): per-branch loading and bus voltage, base-case feasibility.</span>
+<span class="sd">      2. LODF N-1 screening (branches) + base-case voltage screening (buses): flag branches</span>
+<span class="sd">         overloaded under each single branch outage, and buses outside their voltage limits.</span>
+<span class="sd">         Voltage screening is base case only - no linear voltage-sensitivity (&quot;QTDF&quot;) utility</span>
+<span class="sd">         exists in this codebase to make an N-1 pass cheap, and over-voltage is predominantly a</span>
+<span class="sd">         light-load/base-case phenomenon, so an N solve per contingency would be disproportionate.</span>
+<span class="sd">      3. PTDF-ranked reinforcements, kept as three independently ranked tracks (see ``run()``):</span>
+<span class="sd">         new-line corridors and rating upgrades (line/branch-scale MW relief), static generators</span>
+<span class="sd">         and batteries (injection-scale MW relief, capped by ``max_injection_mw`` - orders of</span>
+<span class="sd">         magnitude below a transmission line&#39;s implicit capacity, so mixing them into one ranked</span>
+<span class="sd">         list would starve the smaller-scale kinds of verification slots), and shunt reactors</span>
+<span class="sd">         (p.u. of voltage excess, an entirely different unit).</span>
+<span class="sd">      4. Shortlist: each track&#39;s candidates ranked by its own relief score, annotated with the</span>
+<span class="sd">         violations they relieve.</span>
+<span class="sd">      5. Fresh AC power flow verification of the top candidate(s) of each track, re-checking both</span>
+<span class="sd">         branch and voltage violations regardless of which kind is being verified.</span>
+
+<span class="sd">    With ``options.use_time_series`` set, step 0 first scans the grid&#39;s time series for the</span>
+<span class="sd">    hour with the most combined branch overloads and bus voltage violations, and the whole</span>
+<span class="sd">    pipeline above then runs at that single hour instead of the grid&#39;s current snapshot values.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;options&quot;</span><span class="p">,</span> <span class="s2">&quot;pf_options&quot;</span><span class="p">,</span> <span class="s2">&quot;scn_idx&quot;</span><span class="p">)</span>
+
+    <span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;Candidate investment generator&#39;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+                 <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">options</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">CandidateGenerationOptions</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">pf_options</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">PowerFlowOptions</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        :param grid: MultiCircuit to analyse.</span>
+<span class="sd">        :param options: Candidate-generation options.</span>
+<span class="sd">        :param pf_options: Power-flow options for the base case and verification.</span>
+<span class="sd">        :param scn_idx: Stochastic scenario column to compile.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">SimulationDriverTemplate</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">:</span> <span class="n">CandidateGenerationOptions</span> <span class="o">=</span> <span class="n">options</span> <span class="k">if</span> <span class="n">options</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">CandidateGenerationOptions</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pf_options</span><span class="p">:</span> <span class="n">PowerFlowOptions</span> <span class="o">=</span> <span class="n">pf_options</span> <span class="k">if</span> <span class="n">pf_options</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">PowerFlowOptions</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">scn_idx</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">:</span> <span class="n">CandidateGenerationResults</span> <span class="o">=</span> <span class="n">CandidateGenerationResults</span><span class="p">()</span>
+
+    <span class="c1"># ----------------------------------------------------------------------------------------------</span>
+    <span class="c1"># Low-level helpers</span>
+    <span class="c1"># ----------------------------------------------------------------------------------------------</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_run_ac_pf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">t_idx</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">Vec</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Run a fresh AC power flow and return (converged, active-power branch flows in MW, bus</span>
+<span class="sd">        voltage magnitudes in p.u.).</span>
+
+<span class="sd">        :param grid: The grid to solve.</span>
+<span class="sd">        :param t_idx: Time index to solve at, or None for the grid&#39;s snapshot values.</span>
+<span class="sd">        :return: (converged, Sf.real, |voltage|), Sf and voltage in compiled branch/bus order.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">pf</span> <span class="o">=</span> <span class="n">PowerFlowDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pf_options</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">)</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+        <span class="k">return</span> <span class="p">(</span><span class="nb">bool</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">),</span>
+               <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">Sf</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+               <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">voltage</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_find_critical_snapshot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time_indices</span><span class="p">:</span> <span class="n">IntVec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Scan a base-case-only (N-0) AC power-flow time series and locate the single most critical</span>
+<span class="sd">        hour: the one with the most combined branch overloads and bus voltage violations.</span>
+
+<span class="sd">        :param time_indices: Time steps to scan.</span>
+<span class="sd">        :return: (critical time index (global axis), overloaded-branch count at that hour,</span>
+<span class="sd">                 voltage-violated-bus count at that hour, per-bus voltage violation report).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">ts_driver</span> <span class="o">=</span> <span class="n">PowerFlowTimeSeriesDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">scn_idx</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pf_options</span><span class="p">,</span>
+                                              <span class="n">time_indices</span><span class="o">=</span><span class="n">time_indices</span><span class="p">)</span>
+        <span class="n">ts_driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+        <span class="c1"># Topology/limits are assumed static across the scanned window, so one structural</span>
+        <span class="c1"># compilation is enough to get rates, monitorable branches and bus voltage limits.</span>
+        <span class="n">nc</span> <span class="o">=</span> <span class="n">compile_numerical_circuit_at</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">scn_idx</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">time_indices</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+        <span class="n">pbd</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span>
+        <span class="n">monitorable</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">pbd</span><span class="o">.</span><span class="n">active</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="ow">and</span> <span class="n">pbd</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nc</span><span class="o">.</span><span class="n">nbr</span><span class="p">)],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+
+        <span class="n">loading</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">ts_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">loading</span><span class="p">)</span>
+        <span class="n">n_overload</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">loading</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">base_overload_threshold</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">monitorable</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="n">vm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">ts_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">voltage</span><span class="p">)</span>
+        <span class="n">vmin</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span><span class="o">.</span><span class="n">Vmin</span>
+        <span class="n">vmax</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span><span class="o">.</span><span class="n">Vmax</span>
+        <span class="n">voltage_violated</span> <span class="o">=</span> <span class="p">(</span><span class="n">vm</span> <span class="o">&lt;</span> <span class="n">vmin</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])</span> <span class="o">|</span> <span class="p">(</span><span class="n">vm</span> <span class="o">&gt;</span> <span class="n">vmax</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])</span>
+        <span class="n">n_voltage</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">voltage_violated</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="n">criticality</span> <span class="o">=</span> <span class="n">n_overload</span> <span class="o">+</span> <span class="n">n_voltage</span>
+        <span class="n">local_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">criticality</span><span class="p">))</span>
+        <span class="n">t_critical</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">time_indices</span><span class="p">[</span><span class="n">local_idx</span><span class="p">])</span>
+
+        <span class="n">voltage_report</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">bus_names</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span><span class="o">.</span><span class="n">names</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nc</span><span class="o">.</span><span class="n">nbus</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">voltage_violated</span><span class="p">[</span><span class="n">local_idx</span><span class="p">,</span> <span class="n">i</span><span class="p">]:</span>
+                <span class="n">bound</span> <span class="o">=</span> <span class="s2">&quot;Vmax&quot;</span> <span class="k">if</span> <span class="n">vm</span><span class="p">[</span><span class="n">local_idx</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">vmax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">else</span> <span class="s2">&quot;Vmin&quot;</span>
+                <span class="n">limit</span> <span class="o">=</span> <span class="n">vmax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">if</span> <span class="n">bound</span> <span class="o">==</span> <span class="s2">&quot;Vmax&quot;</span> <span class="k">else</span> <span class="n">vmin</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="n">voltage_report</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">bus_names</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">vm</span><span class="p">[</span><span class="n">local_idx</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> pu &quot;</span>
+                                     <span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="s1">&#39;&gt;&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">bound</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;Vmax&#39;</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;&lt;&#39;</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">bound</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">limit</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> pu)&quot;</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">t_critical</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_overload</span><span class="p">[</span><span class="n">local_idx</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_voltage</span><span class="p">[</span><span class="n">local_idx</span><span class="p">]),</span> <span class="n">voltage_report</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_screen</span><span class="p">(</span><span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span><span class="p">,</span>
+                <span class="n">lodf</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                <span class="n">base_flow</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+                <span class="n">base_threshold</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                <span class="n">n1_threshold</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">ViolationRecord</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Base-case + N-1 (LODF) overload screening.</span>
+
+<span class="sd">        :param nc: Numerical circuit (source of names, rates, contingency rates, active flags).</span>
+<span class="sd">        :param lodf: LODF matrix (branches x branches), LODF[m, c] = effect on m of outaging c.</span>
+<span class="sd">        :param base_flow: Base-case active-power flows in MW (compiled branch order).</span>
+<span class="sd">        :param base_threshold: Base-case loading fraction that flags a branch.</span>
+<span class="sd">        :param n1_threshold: N-1 loading fraction that flags a branch.</span>
+<span class="sd">        :return: List of violations.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">pbd</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="n">pbd</span><span class="o">.</span><span class="n">names</span>
+        <span class="n">rates</span> <span class="o">=</span> <span class="n">pbd</span><span class="o">.</span><span class="n">rates</span>
+        <span class="n">cont_rates</span> <span class="o">=</span> <span class="n">pbd</span><span class="o">.</span><span class="n">contingency_rates</span>
+        <span class="n">active</span> <span class="o">=</span> <span class="n">pbd</span><span class="o">.</span><span class="n">active</span>
+
+        <span class="n">n_br</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">nbr</span>
+        <span class="n">violations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ViolationRecord</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+        <span class="c1"># Branches worth monitoring / outaging: active with a positive rating.</span>
+        <span class="n">monitorable</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">active</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="ow">and</span> <span class="n">rates</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_br</span><span class="p">)],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+
+        <span class="c1"># --- base case ---</span>
+        <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_br</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">monitorable</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">base_flow</span><span class="p">[</span><span class="n">m</span><span class="p">])</span> <span class="o">&gt;</span> <span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">*</span> <span class="n">base_threshold</span><span class="p">:</span>
+                <span class="n">violations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ViolationRecord</span><span class="p">(</span><span class="n">monitored_idx</span><span class="o">=</span><span class="n">m</span><span class="p">,</span>
+                                                  <span class="n">monitored_name</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="n">m</span><span class="p">]),</span>
+                                                  <span class="n">flow</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">base_flow</span><span class="p">[</span><span class="n">m</span><span class="p">]),</span>
+                                                  <span class="n">limit</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">])))</span>
+
+        <span class="c1"># --- N-1 ---</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_br</span><span class="p">):</span>
+            <span class="c1"># Outaging a branch that carries ~no flow redistributes nothing.</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">monitorable</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">base_flow</span><span class="p">[</span><span class="n">c</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">1e-9</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_br</span><span class="p">):</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">monitorable</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="ow">or</span> <span class="n">m</span> <span class="o">==</span> <span class="n">c</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">flow_after</span> <span class="o">=</span> <span class="n">base_flow</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">+</span> <span class="n">lodf</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="n">c</span><span class="p">]</span> <span class="o">*</span> <span class="n">base_flow</span><span class="p">[</span><span class="n">c</span><span class="p">]</span>
+                <span class="n">limit</span> <span class="o">=</span> <span class="n">cont_rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">*</span> <span class="n">n1_threshold</span>
+                <span class="k">if</span> <span class="n">limit</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">flow_after</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">limit</span><span class="p">:</span>
+                    <span class="n">violations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ViolationRecord</span><span class="p">(</span><span class="n">monitored_idx</span><span class="o">=</span><span class="n">m</span><span class="p">,</span>
+                                                      <span class="n">monitored_name</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="n">m</span><span class="p">]),</span>
+                                                      <span class="n">flow</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">flow_after</span><span class="p">),</span>
+                                                      <span class="n">limit</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">cont_rates</span><span class="p">[</span><span class="n">m</span><span class="p">]),</span>
+                                                      <span class="n">outage_idx</span><span class="o">=</span><span class="n">c</span><span class="p">,</span>
+                                                      <span class="n">outage_name</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="n">c</span><span class="p">])))</span>
+        <span class="k">return</span> <span class="n">violations</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_violation_key</span><span class="p">(</span><span class="n">v</span><span class="p">:</span> <span class="n">ViolationRecord</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Identity of a violation independent of branch indexing (survives adding a line).&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">outage_name</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">v</span><span class="o">.</span><span class="n">is_base_case</span> <span class="k">else</span> <span class="s2">&quot;__base__&quot;</span><span class="p">,</span> <span class="n">v</span><span class="o">.</span><span class="n">monitored_name</span><span class="p">)</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_screen_voltage</span><span class="p">(</span><span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span><span class="p">,</span> <span class="n">vm</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">VoltageViolationRecord</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Base-case bus-voltage screening: flag every active bus whose voltage magnitude falls</span>
+<span class="sd">        outside its own [Vmin, Vmax]. No N-1 (post-contingency) pass is performed - see the class</span>
+<span class="sd">        docstring for why.</span>
+
+<span class="sd">        :param nc: Numerical circuit (source of bus names, active flags, Vmin/Vmax).</span>
+<span class="sd">        :param vm: Bus voltage magnitudes in p.u. (compiled bus order), from a converged AC PF.</span>
+<span class="sd">        :return: List of voltage violations.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">bus_data</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span>
+        <span class="n">violations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">VoltageViolationRecord</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nc</span><span class="o">.</span><span class="n">nbus</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">bus_data</span><span class="o">.</span><span class="n">active</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">v</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">vm</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+                <span class="n">vmin_i</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">bus_data</span><span class="o">.</span><span class="n">Vmin</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+                <span class="n">vmax_i</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">bus_data</span><span class="o">.</span><span class="n">Vmax</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+                <span class="k">if</span> <span class="n">v</span> <span class="o">&lt;</span> <span class="n">vmin_i</span> <span class="ow">or</span> <span class="n">v</span> <span class="o">&gt;</span> <span class="n">vmax_i</span><span class="p">:</span>
+                    <span class="n">violations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">VoltageViolationRecord</span><span class="p">(</span><span class="n">bus_idx</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">bus_name</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">bus_data</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                                                              <span class="n">vm</span><span class="o">=</span><span class="n">v</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin_i</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax_i</span><span class="p">))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+
+        <span class="k">return</span> <span class="n">violations</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_voltage_violation_key</span><span class="p">(</span><span class="n">v</span><span class="p">:</span> <span class="n">VoltageViolationRecord</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Identity of a voltage violation independent of bus indexing (survives adding a device).&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">v</span><span class="o">.</span><span class="n">bus_name</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_nearest_buses</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">buses</span><span class="p">:</span> <span class="n">List</span><span class="p">,</span> <span class="n">bus_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Indices of the k nearest buses to ``bus_idx`` by haversine distance. Buses without</span>
+<span class="sd">        coordinates (0, 0) are skipped, as is the bus itself.</span>
+
+<span class="sd">        :param buses: List of Bus devices (compiled bus order).</span>
+<span class="sd">        :param bus_idx: Reference bus index.</span>
+<span class="sd">        :param k: How many neighbours to return.</span>
+<span class="sd">        :return: List of bus indices.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">ref</span> <span class="o">=</span> <span class="n">buses</span><span class="p">[</span><span class="n">bus_idx</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">ref</span><span class="o">.</span><span class="n">latitude</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">ref</span><span class="o">.</span><span class="n">longitude</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">list</span><span class="p">()</span>
+
+        <span class="n">dists</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">buses</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">j</span> <span class="o">==</span> <span class="n">bus_idx</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">latitude</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">b</span><span class="o">.</span><span class="n">longitude</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="n">haversine_distance</span><span class="p">(</span><span class="n">lat1</span><span class="o">=</span><span class="n">ref</span><span class="o">.</span><span class="n">latitude</span><span class="p">,</span> <span class="n">lon1</span><span class="o">=</span><span class="n">ref</span><span class="o">.</span><span class="n">longitude</span><span class="p">,</span>
+                                   <span class="n">lat2</span><span class="o">=</span><span class="n">b</span><span class="o">.</span><span class="n">latitude</span><span class="p">,</span> <span class="n">lon2</span><span class="o">=</span><span class="n">b</span><span class="o">.</span><span class="n">longitude</span><span class="p">)</span>
+            <span class="n">dists</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">d</span><span class="p">,</span> <span class="n">j</span><span class="p">))</span>
+
+        <span class="n">dists</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="n">itemgetter</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">j</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">dists</span><span class="p">[:</span><span class="n">k</span><span class="p">]]</span>
+
+    <span class="c1"># ----------------------------------------------------------------------------------------------</span>
+    <span class="c1"># Candidate generation</span>
+    <span class="c1"># ----------------------------------------------------------------------------------------------</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_make_upgrade_candidates</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                                 <span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span><span class="p">,</span>
+                                 <span class="n">branch_by_idtag</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
+                                 <span class="n">violations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ViolationRecord</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">ReinforcementCandidate</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        One upgrade candidate per overloaded branch: raise its rate to the smallest value that</span>
+<span class="sd">        clears every violation on that branch (base and N-1).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">pbd</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span>
+        <span class="n">rates</span> <span class="o">=</span> <span class="n">pbd</span><span class="o">.</span><span class="n">rates</span>
+        <span class="n">cont_rates</span> <span class="o">=</span> <span class="n">pbd</span><span class="o">.</span><span class="n">contingency_rates</span>
+        <span class="n">idtags</span> <span class="o">=</span> <span class="n">pbd</span><span class="o">.</span><span class="n">idtag</span>
+
+        <span class="c1"># Group violations by the monitored branch.</span>
+        <span class="n">by_branch</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">ViolationRecord</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">violations</span><span class="p">:</span>
+            <span class="n">by_branch</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">monitored_idx</span><span class="p">,</span> <span class="nb">list</span><span class="p">())</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+
+        <span class="n">candidates</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ReinforcementCandidate</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="n">vlist</span> <span class="ow">in</span> <span class="n">by_branch</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">old_rate</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">old_rate</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">factor</span> <span class="o">=</span> <span class="n">cont_rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">old_rate</span> <span class="k">if</span> <span class="n">old_rate</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="mf">1.0</span>
+
+            <span class="c1"># Rate needed to clear each violation on this branch.</span>
+            <span class="n">needed</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vlist</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">v</span><span class="o">.</span><span class="n">is_base_case</span><span class="p">:</span>
+                    <span class="n">needed</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">needed</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">flow</span><span class="p">))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">needed</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">needed</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">flow</span><span class="p">)</span> <span class="o">/</span> <span class="n">factor</span> <span class="k">if</span> <span class="n">factor</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="nb">abs</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">flow</span><span class="p">))</span>
+
+            <span class="n">new_rate</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">needed</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">new_rate</span> <span class="o">&lt;=</span> <span class="n">old_rate</span><span class="p">:</span>
+                <span class="k">continue</span>
+
+            <span class="n">cand</span> <span class="o">=</span> <span class="n">ReinforcementCandidate</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">CandidateKind</span><span class="o">.</span><span class="n">Upgrade</span><span class="p">)</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">target_branch</span> <span class="o">=</span> <span class="n">branch_by_idtag</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">idtags</span><span class="p">[</span><span class="n">m</span><span class="p">])]</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">branch_idx</span> <span class="o">=</span> <span class="n">m</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">old_rate</span> <span class="o">=</span> <span class="n">old_rate</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">new_rate</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">new_rate</span><span class="p">)</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">relieved_violations</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">vlist</span><span class="p">)</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">score</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">excess</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vlist</span><span class="p">))</span>
+            <span class="c1"># Priced as replacing the branch with one built to the new rating (see</span>
+            <span class="c1"># CandidateGenerationOptions.line_cost_per_mva), not the incremental capacity added.</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">capex</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">line_cost_per_mva</span> <span class="o">*</span> <span class="n">cand</span><span class="o">.</span><span class="n">new_rate</span>
+            <span class="n">candidates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cand</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">candidates</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_make_new_line_candidates</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                                  <span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span><span class="p">,</span>
+                                  <span class="n">buses</span><span class="p">:</span> <span class="n">List</span><span class="p">,</span>
+                                  <span class="n">branch_by_idtag</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
+                                  <span class="n">ptdf</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                  <span class="n">violations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ViolationRecord</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">ReinforcementCandidate</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Enumerate new-line corridors (parallel duplicate of each overloaded branch, plus corridors</span>
+<span class="sd">        to nearby buses) and score each by the PTDF-estimated relief it provides across violations.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">pbd</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span>
+        <span class="n">F</span> <span class="o">=</span> <span class="n">pbd</span><span class="o">.</span><span class="n">F</span>
+        <span class="n">T</span> <span class="o">=</span> <span class="n">pbd</span><span class="o">.</span><span class="n">T</span>
+        <span class="n">idtags</span> <span class="o">=</span> <span class="n">pbd</span><span class="o">.</span><span class="n">idtag</span>
+        <span class="n">thr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">ptdf_threshold</span>
+
+        <span class="c1"># Enumerate candidate corridors, keyed by unordered bus pair. Each carries a reference</span>
+        <span class="c1"># branch (for impedance/rate/naming) taken from the overloaded branch that spawned it.</span>
+        <span class="n">corridors</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">frozenset</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+
+        <span class="n">monitored_branches</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">v</span><span class="o">.</span><span class="n">monitored_idx</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">violations</span><span class="p">})</span>
+        <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">monitored_branches</span><span class="p">:</span>
+            <span class="n">f</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="n">m</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">T</span><span class="p">[</span><span class="n">m</span><span class="p">])</span>
+            <span class="n">ref</span> <span class="o">=</span> <span class="n">branch_by_idtag</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">idtags</span><span class="p">[</span><span class="n">m</span><span class="p">])]</span>
+
+            <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">a</span> <span class="o">==</span> <span class="n">b</span><span class="p">:</span>
+                    <span class="k">return</span>
+                <span class="c1"># A new AC line must connect buses of the same nominal voltage; otherwise the</span>
+                <span class="c1"># circuit would turn it into a transformer (leaving the investment pointing at an</span>
+                <span class="c1"># orphan line). Cross-voltage branches are covered by upgrade candidates instead.</span>
+                <span class="n">va</span><span class="p">,</span> <span class="n">vb</span> <span class="o">=</span> <span class="n">buses</span><span class="p">[</span><span class="n">a</span><span class="p">]</span><span class="o">.</span><span class="n">Vnom</span><span class="p">,</span> <span class="n">buses</span><span class="p">[</span><span class="n">b</span><span class="p">]</span><span class="o">.</span><span class="n">Vnom</span>
+                <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">va</span> <span class="o">-</span> <span class="n">vb</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="n">va</span><span class="p">,</span> <span class="n">vb</span><span class="p">,</span> <span class="mf">1e-9</span><span class="p">):</span>
+                    <span class="k">return</span>
+                <span class="n">key</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
+                <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">corridors</span><span class="p">:</span>
+                    <span class="n">corridors</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">ref</span><span class="p">)</span>
+
+            <span class="c1"># Parallel duplicate of the overloaded corridor.</span>
+            <span class="n">register</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+
+            <span class="c1"># Corridors from each endpoint to nearby buses.</span>
+            <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_nearest_buses</span><span class="p">(</span><span class="n">buses</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">top_n_corridors</span><span class="p">):</span>
+                <span class="n">register</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_nearest_buses</span><span class="p">(</span><span class="n">buses</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">top_n_corridors</span><span class="p">):</span>
+                <span class="n">register</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+
+        <span class="n">candidates</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ReinforcementCandidate</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">ref</span><span class="p">)</span> <span class="ow">in</span> <span class="n">corridors</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="n">rate</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ref</span><span class="o">.</span><span class="n">rate</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">rate</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="k">continue</span>
+
+            <span class="n">relieved</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ViolationRecord</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="n">score</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">violations</span><span class="p">:</span>
+                <span class="n">mm</span> <span class="o">=</span> <span class="n">v</span><span class="o">.</span><span class="n">monitored_idx</span>
+                <span class="n">sens</span> <span class="o">=</span> <span class="n">ptdf</span><span class="p">[</span><span class="n">mm</span><span class="p">,</span> <span class="n">a</span><span class="p">]</span> <span class="o">-</span> <span class="n">ptdf</span><span class="p">[</span><span class="n">mm</span><span class="p">,</span> <span class="n">b</span><span class="p">]</span>
+                <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">sens</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">thr</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="c1"># Max achievable flow change on the monitored branch if the new line carries</span>
+                <span class="c1"># up to its rating (first-order PTDF estimate).</span>
+                <span class="n">delta</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">sens</span><span class="p">)</span> <span class="o">*</span> <span class="n">rate</span>
+                <span class="n">relief_v</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">delta</span><span class="p">,</span> <span class="n">v</span><span class="o">.</span><span class="n">excess</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">relief_v</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">score</span> <span class="o">+=</span> <span class="n">relief_v</span>
+                <span class="k">if</span> <span class="n">delta</span> <span class="o">&gt;=</span> <span class="n">v</span><span class="o">.</span><span class="n">excess</span><span class="p">:</span>  <span class="c1"># estimated to fully clear this violation</span>
+                    <span class="n">relieved</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">score</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">relieved</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">continue</span>
+
+            <span class="n">cand</span> <span class="o">=</span> <span class="n">ReinforcementCandidate</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">CandidateKind</span><span class="o">.</span><span class="n">NewLine</span><span class="p">)</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">bus_from</span> <span class="o">=</span> <span class="n">buses</span><span class="p">[</span><span class="n">a</span><span class="p">]</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">bus_to</span> <span class="o">=</span> <span class="n">buses</span><span class="p">[</span><span class="n">b</span><span class="p">]</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">bus_from_idx</span> <span class="o">=</span> <span class="n">a</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">bus_to_idx</span> <span class="o">=</span> <span class="n">b</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">r</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ref</span><span class="o">.</span><span class="n">R</span><span class="p">)</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ref</span><span class="o">.</span><span class="n">X</span><span class="p">)</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">b</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ref</span><span class="o">.</span><span class="n">B</span><span class="p">)</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">rate</span> <span class="o">=</span> <span class="n">rate</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">buses</span><span class="p">[</span><span class="n">a</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">buses</span><span class="p">[</span><span class="n">b</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">relieved_violations</span> <span class="o">=</span> <span class="n">relieved</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">score</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">score</span><span class="p">)</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">capex</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">line_cost_per_mva</span> <span class="o">*</span> <span class="n">cand</span><span class="o">.</span><span class="n">rate</span>
+            <span class="n">candidates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cand</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">candidates</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_make_shunt_reactor_candidates</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                                       <span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span><span class="p">,</span>
+                                       <span class="n">buses</span><span class="p">:</span> <span class="n">List</span><span class="p">,</span>
+                                       <span class="n">voltage_violations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">VoltageViolationRecord</span><span class="p">]</span>
+                                       <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">ReinforcementCandidate</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        One shunt-reactor candidate per over-voltage bus. Under-voltage buses are left unaddressed:</span>
+<span class="sd">        a reactor only absorbs reactive power (Bmin=0), so it cannot relieve Vm &lt; Vmin.</span>
+
+<span class="sd">        Sizing avoids hand-building a full Ybus/Thevenin voltage sensitivity: ``Bmax`` is bounded</span>
+<span class="sd">        by a network-strength proxy (total MVA rating of active, monitorable branches incident to</span>
+<span class="sd">        the bus, standing in for short-circuit stiffness) and the standard decoupled</span>
+<span class="sd">        ``dQ ~= Sk * dV`` approximation, margined for headroom. The actual required B is sized by</span>
+<span class="sd">        the AC power flow&#39;s own continuous shunt-control logic during verification (step 5), within</span>
+<span class="sd">        [0, Bmax] - this estimate only bounds that search and seeds the CAPEX proxy used for ranking.</span>
+
+<span class="sd">        :param nc: Numerical circuit (source of branch endpoints/ratings and bus data).</span>
+<span class="sd">        :param buses: List of Bus devices (compiled bus order).</span>
+<span class="sd">        :param voltage_violations: Base-case voltage violations from ``_screen_voltage``.</span>
+<span class="sd">        :return: List of shunt-reactor candidates.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">pbd</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span>
+        <span class="n">candidates</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ReinforcementCandidate</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">voltage_violations</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">v</span><span class="o">.</span><span class="n">is_overvoltage</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">i</span> <span class="o">=</span> <span class="n">v</span><span class="o">.</span><span class="n">bus_idx</span>
+
+                <span class="c1"># Local network-strength proxy standing in for short-circuit stiffness (Sk).</span>
+                <span class="n">sk_proxy</span> <span class="o">=</span> <span class="mf">0.0</span>
+                <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nc</span><span class="o">.</span><span class="n">nbr</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">pbd</span><span class="o">.</span><span class="n">active</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="ow">and</span> <span class="n">pbd</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">pbd</span><span class="o">.</span><span class="n">F</span><span class="p">[</span><span class="n">m</span><span class="p">])</span> <span class="o">==</span> <span class="n">i</span> <span class="ow">or</span> <span class="nb">int</span><span class="p">(</span><span class="n">pbd</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">m</span><span class="p">])</span> <span class="o">==</span> <span class="n">i</span><span class="p">):</span>
+                        <span class="n">sk_proxy</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">pbd</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">])</span>
+                <span class="k">if</span> <span class="n">sk_proxy</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="n">sk_proxy</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+
+                <span class="c1"># Classic decoupled sizing estimate: dQ ~= Sk * dV, margined for solver headroom.</span>
+                <span class="n">q_needed</span> <span class="o">=</span> <span class="n">v</span><span class="o">.</span><span class="n">excess</span> <span class="o">*</span> <span class="n">sk_proxy</span>
+                <span class="n">bmax</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">shunt_bmax_margin</span> <span class="o">*</span> <span class="n">q_needed</span>
+
+                <span class="n">cand</span> <span class="o">=</span> <span class="n">ReinforcementCandidate</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">CandidateKind</span><span class="o">.</span><span class="n">ShuntReactor</span><span class="p">)</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">target_bus</span> <span class="o">=</span> <span class="n">buses</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">target_bus_idx</span> <span class="o">=</span> <span class="n">i</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">shunt_vset</span> <span class="o">=</span> <span class="n">v</span><span class="o">.</span><span class="n">vmax</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">shunt_bmax</span> <span class="o">=</span> <span class="n">bmax</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">relieved_voltage_violations</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="p">]</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">score</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">excess</span><span class="p">)</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">capex</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">shunt_cost_per_mvar</span> <span class="o">*</span> <span class="n">bmax</span>
+                <span class="n">candidates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cand</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">candidates</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_find_injection_sites</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                              <span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span><span class="p">,</span>
+                              <span class="n">buses</span><span class="p">:</span> <span class="n">List</span><span class="p">,</span>
+                              <span class="n">violations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ViolationRecord</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Candidate bus indices for a real-power injection device: the endpoints of every overloaded</span>
+<span class="sd">        branch plus their nearest neighbours, mirroring the corridor enumeration in</span>
+<span class="sd">        ``_make_new_line_candidates`` (single buses here, not bus pairs).</span>
+
+<span class="sd">        :param nc: Numerical circuit (source of branch endpoints).</span>
+<span class="sd">        :param buses: List of Bus devices (compiled bus order).</span>
+<span class="sd">        :param violations: Branch-overload violations.</span>
+<span class="sd">        :return: Sorted, de-duplicated bus indices.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">pbd</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span>
+        <span class="n">sites</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+        <span class="n">monitored_branches</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">v</span><span class="o">.</span><span class="n">monitored_idx</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">violations</span><span class="p">})</span>
+        <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">monitored_branches</span><span class="p">:</span>
+            <span class="n">f</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">pbd</span><span class="o">.</span><span class="n">F</span><span class="p">[</span><span class="n">m</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">pbd</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">m</span><span class="p">])</span>
+            <span class="n">sites</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+            <span class="n">sites</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_nearest_buses</span><span class="p">(</span><span class="n">buses</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">top_n_corridors</span><span class="p">):</span>
+                <span class="n">sites</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_nearest_buses</span><span class="p">(</span><span class="n">buses</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">top_n_corridors</span><span class="p">):</span>
+                <span class="n">sites</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">sites</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_size_injection_candidate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                                  <span class="n">site</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                                  <span class="n">ptdf</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                  <span class="n">violations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ViolationRecord</span><span class="p">]</span>
+                                  <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">ViolationRecord</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Size a real-power injection at ``site`` against every branch-overload violation it can</span>
+<span class="sd">        validly relieve, capped by ``options.max_injection_mw``.</span>
+
+<span class="sd">        Unlike a new line, a single-direction injection cannot reroute flow both ways: a site only</span>
+<span class="sd">        validly helps a violation when its PTDF sensitivity has the sign that makes positive</span>
+<span class="sd">        generation reduce, not worsen, |flow| there (``sens * flow &lt; 0``); the wrong-sign case is</span>
+<span class="sd">        excluded rather than mis-scored.</span>
+
+<span class="sd">        :param site: Candidate bus index.</span>
+<span class="sd">        :param ptdf: PTDF matrix (branches x buses).</span>
+<span class="sd">        :param violations: Branch-overload violations.</span>
+<span class="sd">        :return: (sized P in MW, total relief score in MW, violations estimated fully relieved).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">thr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">ptdf_threshold</span>
+
+        <span class="c1"># Pass 1: size P to fully clear the worst violation this site can validly help with.</span>
+        <span class="n">p_needed</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">violations</span><span class="p">:</span>
+            <span class="n">sens</span> <span class="o">=</span> <span class="n">ptdf</span><span class="p">[</span><span class="n">v</span><span class="o">.</span><span class="n">monitored_idx</span><span class="p">,</span> <span class="n">site</span><span class="p">]</span>
+            <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">sens</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">thr</span> <span class="ow">or</span> <span class="n">sens</span> <span class="o">*</span> <span class="n">v</span><span class="o">.</span><span class="n">flow</span> <span class="o">&gt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">p_needed</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">p_needed</span><span class="p">,</span> <span class="n">v</span><span class="o">.</span><span class="n">excess</span> <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="n">sens</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">p_needed</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">p_size</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">p_needed</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">max_injection_mw</span><span class="p">)</span>
+
+            <span class="c1"># Pass 2: score exactly like the new-line corridor scoring - capped partial relief per</span>
+            <span class="c1"># violation, full credit only when the sized injection is estimated to fully clear it.</span>
+            <span class="n">relieved</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ViolationRecord</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="n">score</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">violations</span><span class="p">:</span>
+                <span class="n">sens</span> <span class="o">=</span> <span class="n">ptdf</span><span class="p">[</span><span class="n">v</span><span class="o">.</span><span class="n">monitored_idx</span><span class="p">,</span> <span class="n">site</span><span class="p">]</span>
+                <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">sens</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">thr</span> <span class="ow">or</span> <span class="n">sens</span> <span class="o">*</span> <span class="n">v</span><span class="o">.</span><span class="n">flow</span> <span class="o">&gt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">delta</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">sens</span><span class="p">)</span> <span class="o">*</span> <span class="n">p_size</span>
+                    <span class="n">relief_v</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">delta</span><span class="p">,</span> <span class="n">v</span><span class="o">.</span><span class="n">excess</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">relief_v</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                        <span class="n">score</span> <span class="o">+=</span> <span class="n">relief_v</span>
+                        <span class="k">if</span> <span class="n">delta</span> <span class="o">&gt;=</span> <span class="n">v</span><span class="o">.</span><span class="n">excess</span><span class="p">:</span>
+                            <span class="n">relieved</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+
+            <span class="k">return</span> <span class="n">p_size</span><span class="p">,</span> <span class="n">score</span><span class="p">,</span> <span class="n">relieved</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_make_static_generator_candidates</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                                          <span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span><span class="p">,</span>
+                                          <span class="n">buses</span><span class="p">:</span> <span class="n">List</span><span class="p">,</span>
+                                          <span class="n">ptdf</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                          <span class="n">violations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ViolationRecord</span><span class="p">]</span>
+                                          <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">ReinforcementCandidate</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        One static-generator candidate per viable injection site: real-power overload relief only,</span>
+<span class="sd">        a non-wires alternative to a new line or upgrade.</span>
+
+<span class="sd">        :param nc: Numerical circuit.</span>
+<span class="sd">        :param buses: List of Bus devices (compiled bus order).</span>
+<span class="sd">        :param ptdf: PTDF matrix (branches x buses).</span>
+<span class="sd">        :param violations: Branch-overload violations.</span>
+<span class="sd">        :return: List of static-generator candidates.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">candidates</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ReinforcementCandidate</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+        <span class="k">for</span> <span class="n">site</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find_injection_sites</span><span class="p">(</span><span class="n">nc</span><span class="o">=</span><span class="n">nc</span><span class="p">,</span> <span class="n">buses</span><span class="o">=</span><span class="n">buses</span><span class="p">,</span> <span class="n">violations</span><span class="o">=</span><span class="n">violations</span><span class="p">):</span>
+            <span class="n">p_size</span><span class="p">,</span> <span class="n">score</span><span class="p">,</span> <span class="n">relieved</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size_injection_candidate</span><span class="p">(</span><span class="n">site</span><span class="p">,</span> <span class="n">ptdf</span><span class="p">,</span> <span class="n">violations</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">score</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">relieved</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">cand</span> <span class="o">=</span> <span class="n">ReinforcementCandidate</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">CandidateKind</span><span class="o">.</span><span class="n">StaticGenerator</span><span class="p">)</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">injection_bus</span> <span class="o">=</span> <span class="n">buses</span><span class="p">[</span><span class="n">site</span><span class="p">]</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">injection_bus_idx</span> <span class="o">=</span> <span class="n">site</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">injection_p</span> <span class="o">=</span> <span class="n">p_size</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">injection_snom</span> <span class="o">=</span> <span class="n">p_size</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">relieved_violations</span> <span class="o">=</span> <span class="n">relieved</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">score</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">score</span><span class="p">)</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">capex</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">static_gen_cost_per_mw</span> <span class="o">*</span> <span class="n">p_size</span>
+                <span class="n">candidates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cand</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">candidates</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_make_battery_candidates</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                                 <span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span><span class="p">,</span>
+                                 <span class="n">buses</span><span class="p">:</span> <span class="n">List</span><span class="p">,</span>
+                                 <span class="n">ptdf</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                 <span class="n">violations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ViolationRecord</span><span class="p">],</span>
+                                 <span class="n">voltage_violations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">VoltageViolationRecord</span><span class="p">]</span>
+                                 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">ReinforcementCandidate</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        One battery candidate per viable injection site, sized identically to the static generator</span>
+<span class="sd">        for real-power relief (single-snapshot sizing, no multi-period dispatch in v1). Voltage</span>
+<span class="sd">        support is a free side effect of the default voltage-controlled behaviour applied in</span>
+<span class="sd">        ``ReinforcementCandidate.apply()`` - not separately sized here; if a site happens to</span>
+<span class="sd">        coincide with a screened over-voltage bus, that violation is attached purely for reporting</span>
+<span class="sd">        and does not affect targeting/score.</span>
+
+<span class="sd">        :param nc: Numerical circuit.</span>
+<span class="sd">        :param buses: List of Bus devices (compiled bus order).</span>
+<span class="sd">        :param ptdf: PTDF matrix (branches x buses).</span>
+<span class="sd">        :param violations: Branch-overload violations.</span>
+<span class="sd">        :param voltage_violations: Base-case voltage violations, for informational attachment only.</span>
+<span class="sd">        :return: List of battery candidates.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">voltage_by_bus</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">VoltageViolationRecord</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="o">.</span><span class="n">bus_idx</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">voltage_violations</span><span class="p">}</span>
+        <span class="n">candidates</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ReinforcementCandidate</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+        <span class="k">for</span> <span class="n">site</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find_injection_sites</span><span class="p">(</span><span class="n">nc</span><span class="o">=</span><span class="n">nc</span><span class="p">,</span> <span class="n">buses</span><span class="o">=</span><span class="n">buses</span><span class="p">,</span> <span class="n">violations</span><span class="o">=</span><span class="n">violations</span><span class="p">):</span>
+            <span class="n">p_size</span><span class="p">,</span> <span class="n">score</span><span class="p">,</span> <span class="n">relieved</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size_injection_candidate</span><span class="p">(</span><span class="n">site</span><span class="p">,</span> <span class="n">ptdf</span><span class="p">,</span> <span class="n">violations</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">score</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">relieved</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">cand</span> <span class="o">=</span> <span class="n">ReinforcementCandidate</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">CandidateKind</span><span class="o">.</span><span class="n">Battery</span><span class="p">)</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">injection_bus</span> <span class="o">=</span> <span class="n">buses</span><span class="p">[</span><span class="n">site</span><span class="p">]</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">injection_bus_idx</span> <span class="o">=</span> <span class="n">site</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">injection_p</span> <span class="o">=</span> <span class="n">p_size</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">battery_pmax</span> <span class="o">=</span> <span class="n">p_size</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">battery_enom</span> <span class="o">=</span> <span class="n">p_size</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">battery_duration_hours</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">injection_snom</span> <span class="o">=</span> <span class="n">p_size</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">relieved_violations</span> <span class="o">=</span> <span class="n">relieved</span>
+                <span class="k">if</span> <span class="n">site</span> <span class="ow">in</span> <span class="n">voltage_by_bus</span><span class="p">:</span>
+                    <span class="n">cand</span><span class="o">.</span><span class="n">relieved_voltage_violations</span> <span class="o">=</span> <span class="p">[</span><span class="n">voltage_by_bus</span><span class="p">[</span><span class="n">site</span><span class="p">]]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">score</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">score</span><span class="p">)</span>
+                <span class="c1"># Priced by Enom (which already encodes Pmax x duration), not by P alone - matches</span>
+                <span class="c1"># the bundled power+energy costing convention the source figure uses (see options).</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">capex</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">battery_cost_per_mwh</span> <span class="o">*</span> <span class="n">cand</span><span class="o">.</span><span class="n">battery_enom</span>
+                <span class="n">candidates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cand</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">candidates</span>
+
+    <span class="c1"># ----------------------------------------------------------------------------------------------</span>
+    <span class="c1"># Verification (step 5)</span>
+    <span class="c1"># ----------------------------------------------------------------------------------------------</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_verify</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                <span class="n">candidate</span><span class="p">:</span> <span class="n">ReinforcementCandidate</span><span class="p">,</span>
+                <span class="n">original_keys</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]],</span>
+                <span class="n">original_voltage_keys</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+                <span class="n">t_idx</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Apply the candidate to a copy of the grid, re-run AC PF + N-1 + voltage screening, and</span>
+<span class="sd">        report whether its targeted violations are cleared and whether any new violations appeared.</span>
+<span class="sd">        Both the branch and voltage checks run for every kind: a static-generator/battery injection</span>
+<span class="sd">        could in principle nudge a nearby bus&#39;s voltage via network coupling, and a shunt reactor&#39;s</span>
+<span class="sd">        Bmax cap could saturate without fully correcting voltage - either direction is caught here.</span>
+
+<span class="sd">        :param candidate: Candidate to verify.</span>
+<span class="sd">        :param original_keys: Identities of all branch violations found in the original screening.</span>
+<span class="sd">        :param original_voltage_keys: Identities of all voltage violations found in the original</span>
+<span class="sd">                                      screening.</span>
+<span class="sd">        :param t_idx: Time index to verify at, or None for the grid&#39;s snapshot values.</span>
+<span class="sd">        :return: One-line verification report.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">candidate</span><span class="o">.</span><span class="n">verified</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">candidate</span><span class="o">.</span><span class="n">n_targeted</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidate</span><span class="o">.</span><span class="n">relieved_violations</span><span class="p">)</span>
+        <span class="n">candidate</span><span class="o">.</span><span class="n">n_voltage_targeted</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidate</span><span class="o">.</span><span class="n">relieved_voltage_violations</span><span class="p">)</span>
+
+        <span class="n">cpy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">cpy_buses</span> <span class="o">=</span> <span class="n">cpy</span><span class="o">.</span><span class="n">get_buses</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">NewLine</span><span class="p">:</span>
+            <span class="n">line</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">bus_from</span><span class="o">=</span><span class="n">cpy_buses</span><span class="p">[</span><span class="n">candidate</span><span class="o">.</span><span class="n">bus_from_idx</span><span class="p">],</span>
+                            <span class="n">bus_to</span><span class="o">=</span><span class="n">cpy_buses</span><span class="p">[</span><span class="n">candidate</span><span class="o">.</span><span class="n">bus_to_idx</span><span class="p">],</span>
+                            <span class="n">name</span><span class="o">=</span><span class="n">candidate</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                            <span class="n">r</span><span class="o">=</span><span class="n">candidate</span><span class="o">.</span><span class="n">r</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">candidate</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="n">candidate</span><span class="o">.</span><span class="n">b</span><span class="p">,</span>
+                            <span class="n">rate</span><span class="o">=</span><span class="n">candidate</span><span class="o">.</span><span class="n">rate</span><span class="p">)</span>
+            <span class="n">cpy</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">candidate</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">Upgrade</span><span class="p">:</span>
+            <span class="n">target_idtag</span> <span class="o">=</span> <span class="n">candidate</span><span class="o">.</span><span class="n">target_branch</span><span class="o">.</span><span class="n">idtag</span>
+            <span class="k">for</span> <span class="n">br</span> <span class="ow">in</span> <span class="n">cpy</span><span class="o">.</span><span class="n">get_branches</span><span class="p">(</span><span class="n">add_switch</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">br</span><span class="o">.</span><span class="n">idtag</span> <span class="o">==</span> <span class="n">target_idtag</span><span class="p">:</span>
+                    <span class="n">br</span><span class="o">.</span><span class="n">rate</span> <span class="o">=</span> <span class="n">candidate</span><span class="o">.</span><span class="n">new_rate</span>
+                    <span class="c1"># A t_idx-based compile (time-series mode) resolves rate through rate_prof,</span>
+                    <span class="c1"># not the scalar - without this the verification PF would still see old_rate.</span>
+                    <span class="n">br_rate_prof</span> <span class="o">=</span> <span class="n">br</span><span class="o">.</span><span class="n">get_profile</span><span class="p">(</span><span class="s1">&#39;rate&#39;</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">br_rate_prof</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">br_rate_prof</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="n">candidate</span><span class="o">.</span><span class="n">new_rate</span><span class="p">)</span>
+                    <span class="k">break</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+        <span class="k">elif</span> <span class="n">candidate</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">ShuntReactor</span><span class="p">:</span>
+            <span class="c1"># Added directly active (no Investment wrapper) - testing &quot;what if this existed&quot;,</span>
+            <span class="c1"># mirroring how a new-line candidate&#39;s verification copy adds an active Line.</span>
+            <span class="n">shunt</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">ControllableShunt</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;verify-shunt&quot;</span><span class="p">,</span>
+                                          <span class="n">Bmin</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">Bmax</span><span class="o">=</span><span class="n">candidate</span><span class="o">.</span><span class="n">shunt_bmax</span><span class="p">,</span>
+                                          <span class="n">Gmin</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">Gmax</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                                          <span class="n">number_of_steps</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                                          <span class="n">vset</span><span class="o">=</span><span class="n">candidate</span><span class="o">.</span><span class="n">shunt_vset</span><span class="p">,</span>
+                                          <span class="n">control_mode</span><span class="o">=</span><span class="n">ShuntControlMode</span><span class="o">.</span><span class="n">Continuous</span><span class="p">,</span>
+                                          <span class="n">active</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">cpy</span><span class="o">.</span><span class="n">add_controllable_shunt</span><span class="p">(</span><span class="n">cpy_buses</span><span class="p">[</span><span class="n">candidate</span><span class="o">.</span><span class="n">target_bus_idx</span><span class="p">],</span> <span class="n">shunt</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">candidate</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">StaticGenerator</span><span class="p">:</span>
+            <span class="n">static_gen</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">StaticGenerator</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;verify-staticgen&quot;</span><span class="p">,</span>
+                                             <span class="n">P</span><span class="o">=</span><span class="n">candidate</span><span class="o">.</span><span class="n">injection_p</span><span class="p">,</span> <span class="n">Q</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                                             <span class="n">Snom</span><span class="o">=</span><span class="n">candidate</span><span class="o">.</span><span class="n">injection_snom</span><span class="p">,</span> <span class="n">active</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">cpy</span><span class="o">.</span><span class="n">add_static_generator</span><span class="p">(</span><span class="n">cpy_buses</span><span class="p">[</span><span class="n">candidate</span><span class="o">.</span><span class="n">injection_bus_idx</span><span class="p">],</span> <span class="n">static_gen</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">candidate</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">Battery</span><span class="p">:</span>
+            <span class="n">battery</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">Battery</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;verify-battery&quot;</span><span class="p">,</span>
+                                  <span class="n">P</span><span class="o">=</span><span class="n">candidate</span><span class="o">.</span><span class="n">injection_p</span><span class="p">,</span> <span class="n">Pmin</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">Pmax</span><span class="o">=</span><span class="n">candidate</span><span class="o">.</span><span class="n">battery_pmax</span><span class="p">,</span>
+                                  <span class="n">Enom</span><span class="o">=</span><span class="n">candidate</span><span class="o">.</span><span class="n">battery_enom</span><span class="p">,</span>
+                                  <span class="n">control_mode</span><span class="o">=</span><span class="n">GeneratorControlMode</span><span class="o">.</span><span class="n">V</span><span class="p">,</span> <span class="n">vset</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">active</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">cpy</span><span class="o">.</span><span class="n">add_battery</span><span class="p">(</span><span class="n">cpy_buses</span><span class="p">[</span><span class="n">candidate</span><span class="o">.</span><span class="n">injection_bus_idx</span><span class="p">],</span> <span class="n">battery</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unhandled candidate kind: </span><span class="si">{</span><span class="n">candidate</span><span class="o">.</span><span class="n">kind</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+        <span class="n">converged</span><span class="p">,</span> <span class="n">base_flow</span><span class="p">,</span> <span class="n">vm</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_ac_pf</span><span class="p">(</span><span class="n">cpy</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">converged</span><span class="p">:</span>
+            <span class="n">candidate</span><span class="o">.</span><span class="n">verification_converged</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">candidate</span><span class="o">.</span><span class="n">label</span><span class="p">()</span><span class="si">}</span><span class="s2">: verification power flow did NOT converge.&quot;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">candidate</span><span class="o">.</span><span class="n">verification_converged</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="n">nc</span> <span class="o">=</span> <span class="n">compile_numerical_circuit_at</span><span class="p">(</span><span class="n">cpy</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">scn_idx</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">base_flow</span><span class="p">)</span> <span class="o">!=</span> <span class="n">nc</span><span class="o">.</span><span class="n">nbr</span><span class="p">:</span>
+            <span class="c1"># Cannot map flows onto branches reliably; treat as not verifiable.</span>
+            <span class="n">candidate</span><span class="o">.</span><span class="n">verification_converged</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">candidate</span><span class="o">.</span><span class="n">label</span><span class="p">()</span><span class="si">}</span><span class="s2">: verification skipped (branch count changed).&quot;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="n">lin</span> <span class="o">=</span> <span class="n">LinearAnalysis</span><span class="p">(</span><span class="n">nc</span><span class="o">=</span><span class="n">nc</span><span class="p">)</span>
+        <span class="n">new_violations</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_screen</span><span class="p">(</span><span class="n">nc</span><span class="o">=</span><span class="n">nc</span><span class="p">,</span> <span class="n">lodf</span><span class="o">=</span><span class="n">lin</span><span class="o">.</span><span class="n">LODF</span><span class="p">,</span> <span class="n">base_flow</span><span class="o">=</span><span class="n">base_flow</span><span class="p">,</span>
+                                      <span class="n">base_threshold</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">base_overload_threshold</span><span class="p">,</span>
+                                      <span class="n">n1_threshold</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">n1_overload_threshold</span><span class="p">)</span>
+        <span class="n">new_voltage_violations</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_screen_voltage</span><span class="p">(</span><span class="n">nc</span><span class="o">=</span><span class="n">nc</span><span class="p">,</span> <span class="n">vm</span><span class="o">=</span><span class="n">vm</span><span class="p">)</span>
+
+        <span class="n">new_keys</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_violation_key</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">new_violations</span><span class="p">}</span>
+        <span class="n">new_voltage_keys</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_voltage_violation_key</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">new_voltage_violations</span><span class="p">}</span>
+
+        <span class="n">targeted</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_violation_key</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">candidate</span><span class="o">.</span><span class="n">relieved_violations</span><span class="p">}</span>
+        <span class="n">resolved</span> <span class="o">=</span> <span class="n">targeted</span> <span class="o">-</span> <span class="n">new_keys</span>
+        <span class="n">introduced</span> <span class="o">=</span> <span class="n">new_keys</span> <span class="o">-</span> <span class="n">original_keys</span>
+
+        <span class="n">targeted_v</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_voltage_violation_key</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">candidate</span><span class="o">.</span><span class="n">relieved_voltage_violations</span><span class="p">}</span>
+        <span class="n">resolved_v</span> <span class="o">=</span> <span class="n">targeted_v</span> <span class="o">-</span> <span class="n">new_voltage_keys</span>
+        <span class="n">introduced_v</span> <span class="o">=</span> <span class="n">new_voltage_keys</span> <span class="o">-</span> <span class="n">original_voltage_keys</span>
+
+        <span class="n">candidate</span><span class="o">.</span><span class="n">n_resolved</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">resolved</span><span class="p">)</span>
+        <span class="n">candidate</span><span class="o">.</span><span class="n">n_new_violations</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">introduced</span><span class="p">)</span>
+        <span class="n">candidate</span><span class="o">.</span><span class="n">n_voltage_resolved</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">resolved_v</span><span class="p">)</span>
+        <span class="n">candidate</span><span class="o">.</span><span class="n">n_new_voltage_violations</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">introduced_v</span><span class="p">)</span>
+
+        <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">candidate</span><span class="o">.</span><span class="n">label</span><span class="p">()</span><span class="si">}</span><span class="s2">: resolved </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">resolved</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">targeted</span><span class="p">)</span><span class="si">}</span><span class="s2"> targeted violation(s); &quot;</span>
+              <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">introduced</span><span class="p">)</span><span class="si">}</span><span class="s2"> new violation(s).&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">targeted_v</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">introduced_v</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">+=</span> <span class="p">(</span><span class="sa">f</span><span class="s2">&quot; Voltage: resolved </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">resolved_v</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">targeted_v</span><span class="p">)</span><span class="si">}</span><span class="s2"> targeted; &quot;</span>
+                   <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">introduced_v</span><span class="p">)</span><span class="si">}</span><span class="s2"> new.&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="k">return</span> <span class="n">msg</span>
+
+    <span class="c1"># ----------------------------------------------------------------------------------------------</span>
+    <span class="c1"># Main pipeline</span>
+    <span class="c1"># ----------------------------------------------------------------------------------------------</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Execute the full candidate-generation pipeline and populate ``self.results``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tic</span><span class="p">()</span>
+        <span class="n">results</span> <span class="o">=</span> <span class="n">CandidateGenerationResults</span><span class="p">()</span>
+
+        <span class="c1"># --- Step 0: locate the critical snapshot (time-series mode only) ---</span>
+        <span class="n">t_idx</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">use_time_series</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">has_time_series</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s2">&quot;Time-series mode requested but the grid has no time series; &quot;</span>
+                                      <span class="s2">&quot;aborting.&quot;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="n">results</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">toc</span><span class="p">()</span>
+                <span class="k">return</span>
+
+            <span class="n">time_indices</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">time_indices</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">time_indices</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                            <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">get_all_time_indices</span><span class="p">())</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">report_text</span><span class="p">(</span><span class="s2">&quot;Scanning time series for the critical snapshot...&quot;</span><span class="p">)</span>
+            <span class="n">t_critical</span><span class="p">,</span> <span class="n">n_overload</span><span class="p">,</span> <span class="n">n_voltage</span><span class="p">,</span> <span class="n">voltage_report</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find_critical_snapshot</span><span class="p">(</span><span class="n">time_indices</span><span class="p">)</span>
+
+            <span class="n">t_idx</span> <span class="o">=</span> <span class="n">t_critical</span>
+            <span class="n">results</span><span class="o">.</span><span class="n">critical_time_idx</span> <span class="o">=</span> <span class="n">t_critical</span>
+            <span class="n">time_array</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">get_time_array</span><span class="p">()</span>
+            <span class="n">results</span><span class="o">.</span><span class="n">critical_time_label</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">time_array</span><span class="p">[</span><span class="n">t_critical</span><span class="p">])</span> <span class="k">if</span> <span class="n">time_array</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+            <span class="n">results</span><span class="o">.</span><span class="n">n_overloaded_at_critical</span> <span class="o">=</span> <span class="n">n_overload</span>
+            <span class="n">results</span><span class="o">.</span><span class="n">n_voltage_violated_at_critical</span> <span class="o">=</span> <span class="n">n_voltage</span>
+            <span class="n">results</span><span class="o">.</span><span class="n">voltage_violation_report</span> <span class="o">=</span> <span class="n">voltage_report</span>
+
+        <span class="c1"># --- Step 1: base case AC power flow ---</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">report_text</span><span class="p">(</span><span class="s2">&quot;Base case AC power flow...&quot;</span><span class="p">)</span>
+        <span class="n">converged</span><span class="p">,</span> <span class="n">base_flow</span><span class="p">,</span> <span class="n">vm</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_ac_pf</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">)</span>
+        <span class="n">results</span><span class="o">.</span><span class="n">base_case_converged</span> <span class="o">=</span> <span class="n">converged</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">converged</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s2">&quot;Base case power flow did not converge; aborting.&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="n">results</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">toc</span><span class="p">()</span>
+            <span class="k">return</span>
+
+        <span class="c1"># Compile once for screening + linear factors (own bus ordering == circuit.get_buses()).</span>
+        <span class="n">buses</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">get_buses</span><span class="p">()</span>
+        <span class="n">bus_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">bus</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">bus</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">buses</span><span class="p">)}</span>
+        <span class="n">nc</span> <span class="o">=</span> <span class="n">compile_numerical_circuit_at</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">scn_idx</span><span class="p">,</span> <span class="n">bus_dict</span><span class="o">=</span><span class="n">bus_dict</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">base_flow</span><span class="p">)</span> <span class="o">!=</span> <span class="n">nc</span><span class="o">.</span><span class="n">nbr</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s2">&quot;Branch count mismatch between power flow and compilation; aborting.&quot;</span><span class="p">,</span>
+                                  <span class="n">value</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;pf=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">base_flow</span><span class="p">)</span><span class="si">}</span><span class="s2"> nc=</span><span class="si">{</span><span class="n">nc</span><span class="o">.</span><span class="n">nbr</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="n">results</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">toc</span><span class="p">()</span>
+            <span class="k">return</span>
+
+        <span class="n">branch_by_idtag</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">br</span><span class="o">.</span><span class="n">idtag</span><span class="p">:</span> <span class="n">br</span> <span class="k">for</span> <span class="n">br</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">get_branches</span><span class="p">(</span><span class="n">add_switch</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="p">}</span>
+
+        <span class="c1"># Per-branch base-case loading report.</span>
+        <span class="n">pbd</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span>
+        <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nc</span><span class="o">.</span><span class="n">nbr</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">pbd</span><span class="o">.</span><span class="n">active</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="ow">and</span> <span class="n">pbd</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">loading</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">base_flow</span><span class="p">[</span><span class="n">m</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">pbd</span><span class="o">.</span><span class="n">rates</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">)</span> <span class="o">*</span> <span class="mf">100.0</span>
+                <span class="n">results</span><span class="o">.</span><span class="n">base_loading_report</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">pbd</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="n">m</span><span class="p">])</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">loading</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">)</span>
+
+        <span class="c1"># --- Step 2: LODF N-1 screening + base-case voltage screening ---</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">report_text</span><span class="p">(</span><span class="s2">&quot;LODF N-1 screening...&quot;</span><span class="p">)</span>
+        <span class="n">lin</span> <span class="o">=</span> <span class="n">LinearAnalysis</span><span class="p">(</span><span class="n">nc</span><span class="o">=</span><span class="n">nc</span><span class="p">)</span>
+        <span class="n">violations</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_screen</span><span class="p">(</span><span class="n">nc</span><span class="o">=</span><span class="n">nc</span><span class="p">,</span> <span class="n">lodf</span><span class="o">=</span><span class="n">lin</span><span class="o">.</span><span class="n">LODF</span><span class="p">,</span> <span class="n">base_flow</span><span class="o">=</span><span class="n">base_flow</span><span class="p">,</span>
+                                  <span class="n">base_threshold</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">base_overload_threshold</span><span class="p">,</span>
+                                  <span class="n">n1_threshold</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">n1_overload_threshold</span><span class="p">)</span>
+        <span class="n">results</span><span class="o">.</span><span class="n">violations</span> <span class="o">=</span> <span class="n">violations</span>
+        <span class="n">results</span><span class="o">.</span><span class="n">base_case_feasible</span> <span class="o">=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">base_violations</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">report_text</span><span class="p">(</span><span class="s2">&quot;Voltage screening...&quot;</span><span class="p">)</span>
+        <span class="n">voltage_violations</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_screen_voltage</span><span class="p">(</span><span class="n">nc</span><span class="o">=</span><span class="n">nc</span><span class="p">,</span> <span class="n">vm</span><span class="o">=</span><span class="n">vm</span><span class="p">)</span>
+        <span class="n">results</span><span class="o">.</span><span class="n">voltage_violations</span> <span class="o">=</span> <span class="n">voltage_violations</span>
+
+        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">violations</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">voltage_violations</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">violations</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">voltage_violations</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span><span class="s2">&quot;No base-case or N-1 violations, and no voltage violations found; &quot;</span>
+                                 <span class="s2">&quot;no candidates needed.&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="n">results</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">toc</span><span class="p">()</span>
+            <span class="k">return</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="c1"># --- Steps 3-4: line/branch-scale overload-relief candidates (new line, upgrade) ---</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">report_text</span><span class="p">(</span><span class="s2">&quot;Ranking reinforcements (PTDF)...&quot;</span><span class="p">)</span>
+        <span class="n">candidates</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ReinforcementCandidate</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">candidates</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_upgrade_candidates</span><span class="p">(</span><span class="n">nc</span><span class="o">=</span><span class="n">nc</span><span class="p">,</span> <span class="n">branch_by_idtag</span><span class="o">=</span><span class="n">branch_by_idtag</span><span class="p">,</span>
+                                                    <span class="n">violations</span><span class="o">=</span><span class="n">violations</span><span class="p">)</span>
+        <span class="n">candidates</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_new_line_candidates</span><span class="p">(</span><span class="n">nc</span><span class="o">=</span><span class="n">nc</span><span class="p">,</span> <span class="n">buses</span><span class="o">=</span><span class="n">buses</span><span class="p">,</span>
+                                                     <span class="n">branch_by_idtag</span><span class="o">=</span><span class="n">branch_by_idtag</span><span class="p">,</span>
+                                                     <span class="n">ptdf</span><span class="o">=</span><span class="n">lin</span><span class="o">.</span><span class="n">PTDF</span><span class="p">,</span> <span class="n">violations</span><span class="o">=</span><span class="n">violations</span><span class="p">)</span>
+        <span class="n">candidates</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="n">attrgetter</span><span class="p">(</span><span class="s2">&quot;score&quot;</span><span class="p">),</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">results</span><span class="o">.</span><span class="n">candidates</span> <span class="o">=</span> <span class="n">candidates</span>
+
+        <span class="c1"># --- Steps 3-4: injection-scale overload-relief candidates (static generator, battery) -</span>
+        <span class="c1"># own track, separate from the line/branch-scale one above: capped at max_injection_mw</span>
+        <span class="c1"># (tens of MW), these always score far below a transmission line&#39;s implicit capacity</span>
+        <span class="c1"># (hundreds-thousands of MW), so sharing one ranked list would starve them of verification</span>
+        <span class="c1"># slots regardless of how good a fit they are (see CandidateGenerationResults docstring) ---</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">report_text</span><span class="p">(</span><span class="s2">&quot;Ranking injection-relief reinforcements (static generator, battery)...&quot;</span><span class="p">)</span>
+        <span class="n">injection_candidates</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ReinforcementCandidate</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">injection_candidates</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_static_generator_candidates</span><span class="p">(</span><span class="n">nc</span><span class="o">=</span><span class="n">nc</span><span class="p">,</span> <span class="n">buses</span><span class="o">=</span><span class="n">buses</span><span class="p">,</span>
+                                                                        <span class="n">ptdf</span><span class="o">=</span><span class="n">lin</span><span class="o">.</span><span class="n">PTDF</span><span class="p">,</span>
+                                                                        <span class="n">violations</span><span class="o">=</span><span class="n">violations</span><span class="p">)</span>
+        <span class="n">injection_candidates</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_battery_candidates</span><span class="p">(</span><span class="n">nc</span><span class="o">=</span><span class="n">nc</span><span class="p">,</span> <span class="n">buses</span><span class="o">=</span><span class="n">buses</span><span class="p">,</span> <span class="n">ptdf</span><span class="o">=</span><span class="n">lin</span><span class="o">.</span><span class="n">PTDF</span><span class="p">,</span>
+                                                               <span class="n">violations</span><span class="o">=</span><span class="n">violations</span><span class="p">,</span>
+                                                               <span class="n">voltage_violations</span><span class="o">=</span><span class="n">voltage_violations</span><span class="p">)</span>
+        <span class="n">injection_candidates</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="n">attrgetter</span><span class="p">(</span><span class="s2">&quot;score&quot;</span><span class="p">),</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">results</span><span class="o">.</span><span class="n">injection_candidates</span> <span class="o">=</span> <span class="n">injection_candidates</span>
+
+        <span class="c1"># --- Steps 3-4: voltage-relief candidate generation + ranking (own track, see</span>
+        <span class="c1"># CandidateGenerationResults.voltage_candidates docstring for why it&#39;s kept separate) ---</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">report_text</span><span class="p">(</span><span class="s2">&quot;Ranking voltage-relief reinforcements...&quot;</span><span class="p">)</span>
+        <span class="n">voltage_candidates</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_shunt_reactor_candidates</span><span class="p">(</span><span class="n">nc</span><span class="o">=</span><span class="n">nc</span><span class="p">,</span> <span class="n">buses</span><span class="o">=</span><span class="n">buses</span><span class="p">,</span>
+                                                                  <span class="n">voltage_violations</span><span class="o">=</span><span class="n">voltage_violations</span><span class="p">)</span>
+        <span class="n">voltage_candidates</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="n">attrgetter</span><span class="p">(</span><span class="s2">&quot;score&quot;</span><span class="p">),</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">results</span><span class="o">.</span><span class="n">voltage_candidates</span> <span class="o">=</span> <span class="n">voltage_candidates</span>
+
+        <span class="c1"># --- Step 5: verify top-k candidates of each of the three tracks ---</span>
+        <span class="n">original_keys</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_violation_key</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">violations</span><span class="p">}</span>
+        <span class="n">original_voltage_keys</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_voltage_violation_key</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">voltage_violations</span><span class="p">}</span>
+        <span class="k">for</span> <span class="n">cand</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">[:</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">verify_top_k</span><span class="p">)]:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">report_text</span><span class="p">(</span><span class="s2">&quot;Verifying top overload-relief candidate(s)...&quot;</span><span class="p">)</span>
+            <span class="n">results</span><span class="o">.</span><span class="n">verification_report</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_verify</span><span class="p">(</span><span class="n">cand</span><span class="p">,</span> <span class="n">original_keys</span><span class="p">,</span> <span class="n">original_voltage_keys</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">cand</span> <span class="ow">in</span> <span class="n">injection_candidates</span><span class="p">[:</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">verify_top_k</span><span class="p">)]:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">report_text</span><span class="p">(</span><span class="s2">&quot;Verifying top injection-relief candidate(s)...&quot;</span><span class="p">)</span>
+            <span class="n">results</span><span class="o">.</span><span class="n">verification_report</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_verify</span><span class="p">(</span><span class="n">cand</span><span class="p">,</span> <span class="n">original_keys</span><span class="p">,</span> <span class="n">original_voltage_keys</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">cand</span> <span class="ow">in</span> <span class="n">voltage_candidates</span><span class="p">[:</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">verify_top_k</span><span class="p">)]:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">report_text</span><span class="p">(</span><span class="s2">&quot;Verifying top voltage-relief candidate(s)...&quot;</span><span class="p">)</span>
+            <span class="n">results</span><span class="o">.</span><span class="n">verification_report</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_verify</span><span class="p">(</span><span class="n">cand</span><span class="p">,</span> <span class="n">original_keys</span><span class="p">,</span> <span class="n">original_voltage_keys</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">t_idx</span><span class="p">))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="n">results</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">toc</span><span class="p">()</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

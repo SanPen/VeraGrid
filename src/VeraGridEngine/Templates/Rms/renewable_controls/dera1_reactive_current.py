@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""DERA1 voltage support and reactive current order from PSS/E 35.2 §17.1."""
+"""DERA1 voltage support and reactive current order for the PSS/E 35.2 model."""
 from __future__ import annotations
 
 import math
@@ -104,7 +104,7 @@ def build_dera1_reactive_current_template(
     else:
         pass
 
-    # PSS/E initializes a missing or out-of-deadband reference to terminal
+    # Initialize a missing or out-of-deadband reference to terminal
     # voltage so voltage support contributes zero at the solved operating point.
     voltage_reference: float = selected.vref0
     initial_voltage_error: float = voltage_reference - selected.initial_voltage
@@ -141,13 +141,14 @@ def build_dera1_reactive_current_template(
     active_order: Var = control.input('ActivePowerOrderPu', Const(selected.initial_active_power))
     reactive_reference: Var = control.input('ReactivePowerReferencePu', Const(initial_q_reference))
     reference_parameter: Var = control.parameter('VREF0', voltage_reference)
+    pf_tangent: Var = control.parameter('PowerFactorTangent', math.tan(selected.pf_angle))
     lower_deadband: Var = control.parameter('DBD1', selected.dbd1)
     upper_deadband: Var = control.parameter('DBD2', selected.dbd2)
     gain: Var = control.parameter('KQV', selected.kqv)
     current_high: Var = control.parameter('IQHL', selected.iqhl)
     current_low: Var = control.parameter('IQLL', selected.iqll)
     q_reference: Expr = (
-        active_order * Const(math.tan(selected.pf_angle))
+        active_order * pf_tangent
         if selected.pf_control else reactive_reference
     )
     voltage_error: Expr = reference_parameter - voltage

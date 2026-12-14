@@ -169,14 +169,18 @@ class Area(GenericAreaGroup):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a spinning_reserve_requirement_prof')
 
-    def get_spinning_reserve_requirement_at(self, t: int | None) -> float:
+    def get_spinning_reserve_requirement_at(self, t: int | None, scn_idx: int) -> float:
         """
         Get the spinning reserve requirement at one time index.
 
+        :param scn_idx:
         :param t: Time index or ``None`` for snapshot value.
         :return: Requirement in MW.
         """
-        return float(get_at(self.spinning_reserve_requirement, self.spinning_reserve_requirement_prof, t))
+        return float(get_at(self.spinning_reserve_requirement,
+                            self.spinning_reserve_requirement_prof,
+                            t,
+                            scn_idx))
 
     @property
     def spinning_reserve_requirement(self) -> float:

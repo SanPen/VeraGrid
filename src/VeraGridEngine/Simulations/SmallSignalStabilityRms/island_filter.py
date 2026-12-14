@@ -63,7 +63,7 @@ def exclude_single_node_islands(
     Island sizes are measured after reducible switches have merged their buses.
     All connected islands are retained, including those smaller than the main one.
     """
-    nc = compile_numerical_circuit_at(grid)
+    nc = compile_numerical_circuit_at(grid, scn_idx=0)
     islands = nc.split_into_islands(consider_hvdc_as_island_links=True)
     retained_representatives = {
         int(idx)

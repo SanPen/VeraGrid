@@ -154,7 +154,7 @@ def test_create_driver_supports_additional_disk_retrieval_types(driver_tpe: Simu
     :return: None.
     """
     grid = vg.open_file(str(GRID_FOLDER / "lynn5node.gridcal"))
-    driver = create_driver(grid=grid, driver_tpe=driver_tpe, time_indices=grid.get_all_time_indices())
+    driver = create_driver(grid=grid, driver_tpe=driver_tpe, time_indices=grid.get_all_time_indices(), scn_idx=0)
 
     assert driver is not None
 
@@ -167,7 +167,7 @@ def test_power_flow_3ph_results_register_from_disk_data(tmp_path: Path) -> None:
     :return: None.
     """
     grid = vg.open_file(str(GRID_FOLDER / "lynn5node.gridcal"))
-    driver = create_driver(grid=grid, driver_tpe=SimulationTypes.PowerFlow3ph_run, time_indices=None)
+    driver = create_driver(grid=grid, driver_tpe=SimulationTypes.PowerFlow3ph_run, time_indices=None, scn_idx=0)
     assert driver is not None
 
     file_name = tmp_path / "pf3_disk_driver.veragrid"
@@ -202,6 +202,7 @@ def test_power_flow_3ph_time_series_results_register_from_disk_data(tmp_path: Pa
         grid=grid,
         driver_tpe=SimulationTypes.PowerFlowTimeSeries3ph_run,
         time_indices=grid.get_all_time_indices(),
+        scn_idx=0,
     )
     assert driver is not None
 
@@ -233,7 +234,7 @@ def test_state_estimation_results_register_from_disk_data(tmp_path: Path) -> Non
     :return: None.
     """
     grid = vg.open_file(str(GRID_FOLDER / "lynn5node.gridcal"))
-    driver = create_driver(grid=grid, driver_tpe=SimulationTypes.StateEstimation_run, time_indices=None)
+    driver = create_driver(grid=grid, driver_tpe=SimulationTypes.StateEstimation_run, time_indices=None, scn_idx=0)
     assert driver is not None
 
     driver.results = StateEstimationResults(
@@ -282,7 +283,7 @@ def test_sigma_results_register_from_disk_data(tmp_path: Path) -> None:
     :return: None.
     """
     grid = vg.open_file(str(GRID_FOLDER / "lynn5node.gridcal"))
-    driver = create_driver(grid=grid, driver_tpe=SimulationTypes.SigmaAnalysis_run, time_indices=None)
+    driver = create_driver(grid=grid, driver_tpe=SimulationTypes.SigmaAnalysis_run, time_indices=None, scn_idx=0)
     assert driver is not None
 
     driver.results = SigmaAnalysisResults(n=grid.get_bus_number())
@@ -315,13 +316,14 @@ def test_rms_small_signal_results_register_from_disk_data(tmp_path: Path) -> Non
     :return: None.
     """
     grid = vg.open_file(str(GRID_FOLDER / "lynn5node.gridcal"))
-    pf_driver = create_driver(grid=grid, driver_tpe=SimulationTypes.PowerFlow_run, time_indices=None)
+    pf_driver = create_driver(grid=grid, driver_tpe=SimulationTypes.PowerFlow_run, time_indices=None, scn_idx=0)
     assert pf_driver is not None
 
     driver = create_driver(
         grid=grid,
         driver_tpe=SimulationTypes.RmsSmallSignal_run,
         time_indices=None,
+        scn_idx=0,
         pf_results=pf_driver.results,
     )
     assert driver is not None
@@ -392,13 +394,14 @@ def test_rms_small_signal_results_warn_when_power_flow_is_not_loaded(tmp_path: P
     :return: None.
     """
     grid = vg.open_file(str(GRID_FOLDER / "lynn5node.gridcal"))
-    pf_driver = create_driver(grid=grid, driver_tpe=SimulationTypes.PowerFlow_run, time_indices=None)
+    pf_driver = create_driver(grid=grid, driver_tpe=SimulationTypes.PowerFlow_run, time_indices=None, scn_idx=0)
     assert pf_driver is not None
 
     driver = create_driver(
         grid=grid,
         driver_tpe=SimulationTypes.RmsSmallSignal_run,
         time_indices=None,
+        scn_idx=0,
         pf_results=pf_driver.results,
     )
     assert driver is not None
@@ -432,7 +435,7 @@ def test_ntc_results_register_from_disk_data(tmp_path: Path) -> None:
     :return: None.
     """
     grid = vg.open_file(str(GRID_FOLDER / "lynn5node.gridcal"))
-    driver = create_driver(grid=grid, driver_tpe=SimulationTypes.OPF_NTC_run, time_indices=None)
+    driver = create_driver(grid=grid, driver_tpe=SimulationTypes.OPF_NTC_run, time_indices=None, scn_idx=0)
     assert driver is not None
 
     driver.results = OptimalNetTransferCapacityResults(
@@ -478,7 +481,6 @@ def test_session_run_replaces_existing_driver_without_registered_thread(monkeypa
 
     session.run(
         driver=next_driver,
-        post_func=lambda: None,
         prog_func=lambda _value: None,
         text_func=lambda _text: None,
     )

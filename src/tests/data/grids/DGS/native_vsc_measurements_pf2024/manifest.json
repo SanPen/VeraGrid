@@ -1,0 +1,770 @@
+{
+  "job_id": "84ddcf4110384625b8e98231bff4a6ce",
+  "source_project": "VeraGrid Native HVDC_Offshore_Wind 20261",
+  "study_case": "01_Base_Case",
+  "date": "2026-11-10",
+  "format": "Native DGS 7.0 ASCII /external",
+  "files": [
+    {
+      "file": "vsc_complete_measurements.dgs",
+      "sha256": "87ed7b5d5d452543dcb6914486429a199def047ef3b79ab59553cdc84b87998b",
+      "bytes": 1187868,
+      "code": 0,
+      "errors": [],
+      "export_warnings": [],
+      "empty_identifier_warnings": 1733,
+      "tables": {
+        "General": 1,
+        "BlkDef": 69,
+        "BlkMul": 5,
+        "BlkRef": 55,
+        "BlkSig": 263,
+        "BlkSlot": 36,
+        "BlkSum": 25,
+        "ElmAsm": 14,
+        "ElmComp": 16,
+        "ElmCoup": 50,
+        "ElmDsl": 172,
+        "ElmLne": 12,
+        "ElmNet": 3,
+        "ElmPhi__pll": 30,
+        "ElmSind": 2,
+        "ElmSubstat": 2,
+        "ElmTerm": 86,
+        "ElmTr2": 15,
+        "ElmTr3": 2,
+        "ElmVsc": 2,
+        "ElmXnet": 1,
+        "IntFolder": 27,
+        "IntGrf": 228,
+        "IntGrfcon": 227,
+        "IntGrfnet": 5,
+        "IntTemplate": 1,
+        "StaCt": 1,
+        "StaCubic": 193,
+        "StaImea": 1,
+        "StaPqmea": 16,
+        "StaSwitch": 39,
+        "StaVmea": 34,
+        "TypAsmo": 1,
+        "TypLne": 3,
+        "TypTr2": 2,
+        "TypTr3": 1
+      }
+    }
+  ],
+  "measurement_settings": [
+    {
+      "name": "PLL Onshore",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "PLL Onshore",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\HVDC.ElmNet\\Onshore Controller.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\HVDC.ElmNet\\T_AC Onshore.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 30.0,
+        "Ki": 3.0
+      }
+    },
+    {
+      "name": "PLL_Offshore_for_EMT",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "PLL_Offshore_for_EMT",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\HVDC.ElmNet\\Offshore Controller.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\150-33kV Offshore Station.ElmNet\\T_AC  Offshore.ElmTerm</l3>",
+        "outserv": 1,
+        "Kp": 1.0,
+        "Ki": 0.10000000149011612
+      }
+    },
+    {
+      "name": "PLL WT1",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "PLL WT1",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_1.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 1.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 50.0,
+        "Ki": 10.0
+      }
+    },
+    {
+      "name": "SlowFrequ Measurement",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "SlowFrequ Measurement",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_1.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 1.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 1.0,
+        "Ki": 0.10000000149011612
+      }
+    },
+    {
+      "name": "PLL WT1",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "PLL WT1",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_10.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 10.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 50.0,
+        "Ki": 10.0
+      }
+    },
+    {
+      "name": "SlowFrequ Measurement",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "SlowFrequ Measurement",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_10.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 10.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 1.0,
+        "Ki": 0.10000000149011612
+      }
+    },
+    {
+      "name": "PLL WT1",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "PLL WT1",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_11.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 11.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 50.0,
+        "Ki": 10.0
+      }
+    },
+    {
+      "name": "SlowFrequ Measurement",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "SlowFrequ Measurement",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_11.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 11.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 1.0,
+        "Ki": 0.10000000149011612
+      }
+    },
+    {
+      "name": "PLL WT1",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "PLL WT1",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_12.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 12.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 50.0,
+        "Ki": 10.0
+      }
+    },
+    {
+      "name": "SlowFrequ Measurement",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "SlowFrequ Measurement",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_12.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 12.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 1.0,
+        "Ki": 0.10000000149011612
+      }
+    },
+    {
+      "name": "PLL WT1",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "PLL WT1",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_13.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 13.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 50.0,
+        "Ki": 10.0
+      }
+    },
+    {
+      "name": "SlowFrequ Measurement",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "SlowFrequ Measurement",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_13.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 13.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 1.0,
+        "Ki": 0.10000000149011612
+      }
+    },
+    {
+      "name": "PLL WT1",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "PLL WT1",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_14.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 14.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 50.0,
+        "Ki": 10.0
+      }
+    },
+    {
+      "name": "SlowFrequ Measurement",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "SlowFrequ Measurement",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_14.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 14.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 1.0,
+        "Ki": 0.10000000149011612
+      }
+    },
+    {
+      "name": "PLL WT1",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "PLL WT1",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_2.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 2.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 50.0,
+        "Ki": 10.0
+      }
+    },
+    {
+      "name": "SlowFrequ Measurement",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "SlowFrequ Measurement",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_2.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 2.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 1.0,
+        "Ki": 0.10000000149011612
+      }
+    },
+    {
+      "name": "PLL WT1",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "PLL WT1",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_3.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 3.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 50.0,
+        "Ki": 10.0
+      }
+    },
+    {
+      "name": "SlowFrequ Measurement",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "SlowFrequ Measurement",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_3.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 3.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 1.0,
+        "Ki": 0.10000000149011612
+      }
+    },
+    {
+      "name": "PLL WT1",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "PLL WT1",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_4.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 4.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 50.0,
+        "Ki": 10.0
+      }
+    },
+    {
+      "name": "SlowFrequ Measurement",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "SlowFrequ Measurement",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_4.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 4.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 1.0,
+        "Ki": 0.10000000149011612
+      }
+    },
+    {
+      "name": "PLL WT1",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "PLL WT1",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_5.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 5.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 50.0,
+        "Ki": 10.0
+      }
+    },
+    {
+      "name": "SlowFrequ Measurement",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "SlowFrequ Measurement",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_5.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 5.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 1.0,
+        "Ki": 0.10000000149011612
+      }
+    },
+    {
+      "name": "PLL WT1",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "PLL WT1",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_6.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 6.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 50.0,
+        "Ki": 10.0
+      }
+    },
+    {
+      "name": "SlowFrequ Measurement",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "SlowFrequ Measurement",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_6.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 6.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 1.0,
+        "Ki": 0.10000000149011612
+      }
+    },
+    {
+      "name": "PLL WT1",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "PLL WT1",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_7.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 7.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 50.0,
+        "Ki": 10.0
+      }
+    },
+    {
+      "name": "SlowFrequ Measurement",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "SlowFrequ Measurement",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_7.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 7.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 1.0,
+        "Ki": 0.10000000149011612
+      }
+    },
+    {
+      "name": "PLL WT1",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "PLL WT1",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_8.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 8.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 50.0,
+        "Ki": 10.0
+      }
+    },
+    {
+      "name": "SlowFrequ Measurement",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "SlowFrequ Measurement",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_8.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 8.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 1.0,
+        "Ki": 0.10000000149011612
+      }
+    },
+    {
+      "name": "PLL WT1",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "PLL WT1",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_9.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 9.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 50.0,
+        "Ki": 10.0
+      }
+    },
+    {
+      "name": "SlowFrequ Measurement",
+      "class": "ElmPhi__pll",
+      "fields": {
+        "loc_name": "SlowFrequ Measurement",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_9.ElmComp</l3>",
+        "pbusbar": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 9.ElmTerm</l3>",
+        "outserv": 0,
+        "Kp": 1.0,
+        "Ki": 0.10000000149011612
+      }
+    },
+    {
+      "name": "PQ Onshore",
+      "class": "StaPqmea",
+      "fields": {
+        "loc_name": "PQ Onshore",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\HVDC.ElmNet\\Onshore Controller.ElmComp</l3>",
+        "pcubic": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\HVDC.ElmNet\\T_AC Onshore.ElmTerm\\Cub_3.StaCubic</l3>",
+        "outserv": 0,
+        "i_mode": 2,
+        "i_orient": 1,
+        "Snom": 400.0,
+        "nominalFreq": 50.0,
+        "nphase": 3,
+        "it2p": 0,
+        "samplingFreq": 1000.0,
+        "samplesPerPeriod": 20,
+        "samplesPerWindow": 100,
+        "windowLength": 0.10000000149011612,
+        "rateLim": 100.0,
+        "clockPeriod": 0.019999999552965164
+      }
+    },
+    {
+      "name": "PQ Offshore",
+      "class": "StaPqmea",
+      "fields": {
+        "loc_name": "PQ Offshore",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\HVDC.ElmNet\\Onshore Controller.ElmComp</l3>",
+        "pcubic": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\150-33kV Offshore Station.ElmNet\\T_AC  Offshore.ElmTerm\\Cub_2.StaCubic</l3>",
+        "outserv": 0,
+        "i_mode": 2,
+        "i_orient": 0,
+        "Snom": 400.0,
+        "nominalFreq": 50.0,
+        "nphase": 3,
+        "it2p": 0,
+        "samplingFreq": 1000.0,
+        "samplesPerPeriod": 20,
+        "samplesPerWindow": 100,
+        "windowLength": 0.10000000149011612,
+        "rateLim": 100.0,
+        "clockPeriod": 0.019999999552965164
+      }
+    },
+    {
+      "name": "PQ_tot",
+      "class": "StaPqmea",
+      "fields": {
+        "loc_name": "PQ_tot",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_1.ElmComp</l3>",
+        "pcubic": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 1.ElmTerm\\Cub_1.StaCubic</l3>",
+        "outserv": 0,
+        "i_mode": 2,
+        "i_orient": 1,
+        "Snom": 5.0,
+        "nominalFreq": 50.0,
+        "nphase": 3,
+        "it2p": 0,
+        "samplingFreq": 1000.0,
+        "samplesPerPeriod": 20,
+        "samplesPerWindow": 100,
+        "windowLength": 0.10000000149011612,
+        "rateLim": 100.0,
+        "clockPeriod": 0.019999999552965164
+      }
+    },
+    {
+      "name": "PQ_tot",
+      "class": "StaPqmea",
+      "fields": {
+        "loc_name": "PQ_tot",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_10.ElmComp</l3>",
+        "pcubic": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 10.ElmTerm\\Cub_1.StaCubic</l3>",
+        "outserv": 0,
+        "i_mode": 2,
+        "i_orient": 1,
+        "Snom": 5.0,
+        "nominalFreq": 50.0,
+        "nphase": 3,
+        "it2p": 0,
+        "samplingFreq": 1000.0,
+        "samplesPerPeriod": 20,
+        "samplesPerWindow": 100,
+        "windowLength": 0.10000000149011612,
+        "rateLim": 100.0,
+        "clockPeriod": 0.019999999552965164
+      }
+    },
+    {
+      "name": "PQ_tot",
+      "class": "StaPqmea",
+      "fields": {
+        "loc_name": "PQ_tot",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_11.ElmComp</l3>",
+        "pcubic": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 11.ElmTerm\\Cub_1.StaCubic</l3>",
+        "outserv": 0,
+        "i_mode": 2,
+        "i_orient": 1,
+        "Snom": 50.0,
+        "nominalFreq": 50.0,
+        "nphase": 3,
+        "it2p": 0,
+        "samplingFreq": 1000.0,
+        "samplesPerPeriod": 20,
+        "samplesPerWindow": 100,
+        "windowLength": 0.10000000149011612,
+        "rateLim": 100.0,
+        "clockPeriod": 0.019999999552965164
+      }
+    },
+    {
+      "name": "PQ_tot",
+      "class": "StaPqmea",
+      "fields": {
+        "loc_name": "PQ_tot",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_12.ElmComp</l3>",
+        "pcubic": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 12.ElmTerm\\Cub_1.StaCubic</l3>",
+        "outserv": 0,
+        "i_mode": 2,
+        "i_orient": 1,
+        "Snom": 100.0,
+        "nominalFreq": 50.0,
+        "nphase": 3,
+        "it2p": 0,
+        "samplingFreq": 1000.0,
+        "samplesPerPeriod": 20,
+        "samplesPerWindow": 100,
+        "windowLength": 0.10000000149011612,
+        "rateLim": 100.0,
+        "clockPeriod": 0.019999999552965164
+      }
+    },
+    {
+      "name": "PQ_tot",
+      "class": "StaPqmea",
+      "fields": {
+        "loc_name": "PQ_tot",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_13.ElmComp</l3>",
+        "pcubic": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 13.ElmTerm\\Cub_1.StaCubic</l3>",
+        "outserv": 0,
+        "i_mode": 2,
+        "i_orient": 1,
+        "Snom": 100.0,
+        "nominalFreq": 50.0,
+        "nphase": 3,
+        "it2p": 0,
+        "samplingFreq": 1000.0,
+        "samplesPerPeriod": 20,
+        "samplesPerWindow": 100,
+        "windowLength": 0.10000000149011612,
+        "rateLim": 100.0,
+        "clockPeriod": 0.019999999552965164
+      }
+    },
+    {
+      "name": "PQ_tot",
+      "class": "StaPqmea",
+      "fields": {
+        "loc_name": "PQ_tot",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_14.ElmComp</l3>",
+        "pcubic": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 14.ElmTerm\\Cub_1.StaCubic</l3>",
+        "outserv": 0,
+        "i_mode": 2,
+        "i_orient": 1,
+        "Snom": 100.0,
+        "nominalFreq": 50.0,
+        "nphase": 3,
+        "it2p": 0,
+        "samplingFreq": 1000.0,
+        "samplesPerPeriod": 20,
+        "samplesPerWindow": 100,
+        "windowLength": 0.10000000149011612,
+        "rateLim": 100.0,
+        "clockPeriod": 0.019999999552965164
+      }
+    },
+    {
+      "name": "PQ_tot",
+      "class": "StaPqmea",
+      "fields": {
+        "loc_name": "PQ_tot",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_2.ElmComp</l3>",
+        "pcubic": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 2.ElmTerm\\Cub_1.StaCubic</l3>",
+        "outserv": 0,
+        "i_mode": 2,
+        "i_orient": 1,
+        "Snom": 5.0,
+        "nominalFreq": 50.0,
+        "nphase": 3,
+        "it2p": 0,
+        "samplingFreq": 1000.0,
+        "samplesPerPeriod": 20,
+        "samplesPerWindow": 100,
+        "windowLength": 0.10000000149011612,
+        "rateLim": 100.0,
+        "clockPeriod": 0.019999999552965164
+      }
+    },
+    {
+      "name": "PQ_tot",
+      "class": "StaPqmea",
+      "fields": {
+        "loc_name": "PQ_tot",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_3.ElmComp</l3>",
+        "pcubic": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 3.ElmTerm\\Cub_1.StaCubic</l3>",
+        "outserv": 0,
+        "i_mode": 2,
+        "i_orient": 1,
+        "Snom": 5.0,
+        "nominalFreq": 50.0,
+        "nphase": 3,
+        "it2p": 0,
+        "samplingFreq": 1000.0,
+        "samplesPerPeriod": 20,
+        "samplesPerWindow": 100,
+        "windowLength": 0.10000000149011612,
+        "rateLim": 100.0,
+        "clockPeriod": 0.019999999552965164
+      }
+    },
+    {
+      "name": "PQ_tot",
+      "class": "StaPqmea",
+      "fields": {
+        "loc_name": "PQ_tot",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_4.ElmComp</l3>",
+        "pcubic": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 4.ElmTerm\\Cub_1.StaCubic</l3>",
+        "outserv": 0,
+        "i_mode": 2,
+        "i_orient": 1,
+        "Snom": 5.0,
+        "nominalFreq": 50.0,
+        "nphase": 3,
+        "it2p": 0,
+        "samplingFreq": 1000.0,
+        "samplesPerPeriod": 20,
+        "samplesPerWindow": 100,
+        "windowLength": 0.10000000149011612,
+        "rateLim": 100.0,
+        "clockPeriod": 0.019999999552965164
+      }
+    },
+    {
+      "name": "PQ_tot",
+      "class": "StaPqmea",
+      "fields": {
+        "loc_name": "PQ_tot",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_5.ElmComp</l3>",
+        "pcubic": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 5.ElmTerm\\Cub_1.StaCubic</l3>",
+        "outserv": 0,
+        "i_mode": 2,
+        "i_orient": 1,
+        "Snom": 5.0,
+        "nominalFreq": 50.0,
+        "nphase": 3,
+        "it2p": 0,
+        "samplingFreq": 1000.0,
+        "samplesPerPeriod": 20,
+        "samplesPerWindow": 100,
+        "windowLength": 0.10000000149011612,
+        "rateLim": 100.0,
+        "clockPeriod": 0.019999999552965164
+      }
+    },
+    {
+      "name": "PQ_tot",
+      "class": "StaPqmea",
+      "fields": {
+        "loc_name": "PQ_tot",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_6.ElmComp</l3>",
+        "pcubic": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 6.ElmTerm\\Cub_1.StaCubic</l3>",
+        "outserv": 0,
+        "i_mode": 2,
+        "i_orient": 1,
+        "Snom": 5.0,
+        "nominalFreq": 50.0,
+        "nphase": 3,
+        "it2p": 0,
+        "samplingFreq": 1000.0,
+        "samplesPerPeriod": 20,
+        "samplesPerWindow": 100,
+        "windowLength": 0.10000000149011612,
+        "rateLim": 100.0,
+        "clockPeriod": 0.019999999552965164
+      }
+    },
+    {
+      "name": "PQ_tot",
+      "class": "StaPqmea",
+      "fields": {
+        "loc_name": "PQ_tot",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_7.ElmComp</l3>",
+        "pcubic": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 7.ElmTerm\\Cub_1.StaCubic</l3>",
+        "outserv": 0,
+        "i_mode": 2,
+        "i_orient": 1,
+        "Snom": 5.0,
+        "nominalFreq": 50.0,
+        "nphase": 3,
+        "it2p": 0,
+        "samplingFreq": 1000.0,
+        "samplesPerPeriod": 20,
+        "samplesPerWindow": 100,
+        "windowLength": 0.10000000149011612,
+        "rateLim": 100.0,
+        "clockPeriod": 0.019999999552965164
+      }
+    },
+    {
+      "name": "PQ_tot",
+      "class": "StaPqmea",
+      "fields": {
+        "loc_name": "PQ_tot",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_8.ElmComp</l3>",
+        "pcubic": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 8.ElmTerm\\Cub_1.StaCubic</l3>",
+        "outserv": 0,
+        "i_mode": 2,
+        "i_orient": 1,
+        "Snom": 5.0,
+        "nominalFreq": 50.0,
+        "nphase": 3,
+        "it2p": 0,
+        "samplingFreq": 1000.0,
+        "samplesPerPeriod": 20,
+        "samplesPerWindow": 100,
+        "windowLength": 0.10000000149011612,
+        "rateLim": 100.0,
+        "clockPeriod": 0.019999999552965164
+      }
+    },
+    {
+      "name": "PQ_tot",
+      "class": "StaPqmea",
+      "fields": {
+        "loc_name": "PQ_tot",
+        "fold_id": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\WTG_Ctrl_9.ElmComp</l3>",
+        "pcubic": "<l3>\\PC.IntUser\\VeraGrid Native HVDC_Offshore_Wind 20261.IntPrj\\Network Model.IntPrjfolder\\Network Data.IntPrjfolder\\Windpark.ElmNet\\LV 9.ElmTerm\\Cub_1.StaCubic</l3>",
+        "outserv": 0,
+        "i_mode": 2,
+        "i_orient": 1,
+        "Snom": 5.0,
+        "nominalFreq": 50.0,
+        "nphase": 3,
+        "it2p": 0,
+        "samplingFreq": 1000.0,
+        "samplesPerPeriod": 20,
+        "samplesPerWindow": 100,
+        "windowLength": 0.10000000149011612,
+        "rateLim": 100.0,
+        "clockPeriod": 0.019999999552965164
+      }
+    }
+  ]
+}

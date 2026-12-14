@@ -12,7 +12,7 @@ from enum import Enum
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
-from VeraGridEngine.Templates.Rms.excitation_systems.ieeex1_ieeest_rms_template import _quadratic_saturation_coefficients
+from VeraGridEngine.Templates.Rms.excitation_systems.ieeex1_ieeest_rms_template import quadratic_saturation_coefficients
 from VeraGridEngine.Utils.Symbolic.symbolic import Expr, Var, Const
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
@@ -145,7 +145,12 @@ def build_dc_exciter(vf: VarFactory, name: str, kind: DcExciterKind,
     """
     p: DcExciterParameters = DcExciterParameters() if parameters is None else parameters
     bounded_field: bool = kind in (DcExciterKind.BOUNDED_FIXED_SUPPLY,DcExciterKind.BOUNDED_TERMINAL_SUPPLY)
-    samples_ordered: bool = (p.e1 > 0 and p.e2 > 0 and (p.e2-p.e1)*(p.se2*p.e2-p.se1*p.e1) > 0) if bounded_field else (p.e2 > p.e1 > 0 and p.se2*p.e2 > p.se1*p.e1)
+    source_order_independent: bool = kind in (DcExciterKind.TYPE1, DcExciterKind.TYPE2,
+                                              DcExciterKind.COMPENSATED_TYPE1,
+                                              DcExciterKind.DC1A, DcExciterKind.DC2A)
+    samples_ordered: bool = ((p.e1 > 0 and p.e2 > 0 and (p.e2-p.e1)*(p.se2*p.e2-p.se1*p.e1) > 0)
+                             if bounded_field or source_order_independent
+                             else (p.e2 > p.e1 > 0 and p.se2*p.e2 > p.se1*p.e1))
     coefficients: tuple[float, ...] = (p.tr,p.ka,p.ta,p.tb,p.tc,p.vrmin,p.te,p.kf,
         p.tf,p.e1,p.se1,p.e2,p.se2,p.initial_field_voltage,p.tf2,p.tf3,p.field_min,p.field_max)
     if not all(math.isfinite(value) for value in coefficients):
@@ -215,11 +220,16 @@ def build_dc_exciter(vf: VarFactory, name: str, kind: DcExciterKind,
         gain: Expr
         if bounded_field and p.e1 > p.e2:
             # The physical fit accepts either sample order while retaining named coefficients.
-            threshold,gain = _quadratic_saturation_coefficients(e2,s2,e1,s1)
+            threshold,gain = quadratic_saturation_coefficients(e2,s2,e1,s1)
         else:
-            threshold,gain = _quadratic_saturation_coefficients(e1,s1,e2,s2)
+            threshold,gain = quadratic_saturation_coefficients(e1,s1,e2,s2)
         loss = gain*sym.max(field_voltage-threshold,Const(0.0))**2
         initial_loss = gain*sym.max(initial_field-threshold,Const(0.0))**2
+        if source_order_independent:
+            loss = sym.heaviside(field_voltage) * loss
+            initial_loss = sym.heaviside(initial_field) * initial_loss
+        else:
+            pass
     ke: Var = vf.add_var('KE_'+name)
     if p.ke is None:
         # The rheostat is adjusted once at the operating point, not continuously.

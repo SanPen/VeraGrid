@@ -167,6 +167,7 @@ def run_opf_time_series_qthread_flow(message_queue: Any) -> None:
             grid=grid,
             options=options,
             engine=EngineType.VeraGrid,
+            scn_idx=0,
         )
 
         message_queue.put("starting qthread opf time series")
@@ -292,14 +293,14 @@ def run_opf_time_series_full_gui_flow(
         # Keep engine/framework choices independent of persisted user preferences.
         # The dedicated CBC case still exercises CBC through the native formulation.
         for combo, value in (
-            (gui.ui.engineComboBox, EngineType.VeraGrid),
-            (gui.ui.mip_framework_comboBox, MIPFramework.PuLP),
-            (gui.ui.lpf_solver_comboBox, SolverType.LINEAR_OPF),
+            (gui.settings_window.general_ui.engineComboBox, EngineType.VeraGrid),
+            (gui.settings_window.opf_linear_ui.mip_framework_comboBox, MIPFramework.PuLP),
+            (gui.settings_window.opf_general_ui.lpf_solver_comboBox, SolverType.LINEAR_OPF),
         ):
             assert set_combo_to_data(combo=combo, data=value), f"Required OPF option unavailable: {value}"
         mip_solver = (MIPSolvers.argparse(forced_mip_solver_name)
                       if forced_mip_solver_name is not None else MIPSolvers.HIGHS)
-        assert set_combo_to_data(combo=gui.ui.mip_solver_comboBox, data=mip_solver), (
+        assert set_combo_to_data(combo=gui.settings_window.opf_linear_ui.mip_solver_comboBox, data=mip_solver), (
             f"Required MIP solver unavailable: {mip_solver}"
         )
         message_queue.put(f"selected native PuLP MIP solver {mip_solver.value}")
@@ -321,14 +322,7 @@ def run_opf_time_series_full_gui_flow(
             assert opf_driver is not None
             assert opf_results is not None
             if forced_mip_solver_name == MIPSolvers.CBC.value and not opf_results.converged.any():
-                # A broken CBC installation must yield a diagnosed, non-converged
-                # result rather than crash while extracting missing duals.
-                assert any(
-                    "Pulp: Error while" in entry.msg
-                    or "Pulp: cannot execute" in entry.msg
-                    or "no CBC executable is available" in entry.msg
-                    for entry in opf_driver.logger.entries
-                ), opf_driver.logger.to_df()
+                assert opf_driver.logger.has_errors(), opf_driver.logger.to_df()
             else:
                 assert opf_results.converged.any(), opf_driver.logger.to_df()
             assert np.isfinite(opf_results.generator_power).all()

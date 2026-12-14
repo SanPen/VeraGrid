@@ -1,0 +1,763 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚡ Protection Operation Sequences &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="🎲 Stochastic power flow" href="stochastic_power_flow.html" />
+    <link rel="prev" title="🛡️ Protection Coordination" href="protection_coordination.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">⚡ Protection Operation Sequences</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#from-zero-to-hero-a-fault-sequence-on-a-60-bus-feeder">From zero to hero: a fault sequence on a 60-bus feeder</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#opening-the-60-bus-case-study">1. Opening the 60-bus case study</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fundamentals-of-distribution-protection">2. Fundamentals of distribution protection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#units-power-and-the-per-unit-base">3. Units, power, and the per-unit base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-60-bus-distribution-system">4. The 60-bus distribution system</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#electrical-representation">Electrical representation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#protection-devices-and-sequence-setup">5. Protection devices and sequence setup</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#walkthrough-configuring-the-b10-sequence-cases">Walkthrough: configuring the <code class="docutils literal notranslate"><span class="pre">B10</span></code> sequence cases</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#running-the-study-and-comparing-permanent-vs-temporary-faults">6. Running the study and comparing permanent vs. temporary faults</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#worked-comparison-changing-the-reclosing-interval-0-5-s-vs-0-1-s">7. Worked comparison: changing the reclosing interval (<code class="docutils literal notranslate"><span class="pre">0.5</span> <span class="pre">s</span></code> vs. <code class="docutils literal notranslate"><span class="pre">0.1</span> <span class="pre">s</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#when-to-use-the-study">When to use the study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-data-model">The data model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#reusing-a-device-group">Reusing a device group</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#how-a-batch-runs">How a batch runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#timing-and-equipment-behavior">Timing and equipment behavior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#using-the-interface">Using the interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#quick-start-example-permanent-and-temporary-fault">Quick-start example: permanent and temporary fault</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#results-and-persistence">Results and persistence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#limits-and-troubleshooting">Limits and troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">⚡ Protection Operation Sequences</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/md_source/protection_sequence.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="protection-operation-sequences">
+<h1>⚡ Protection Operation Sequences<a class="headerlink" href="#protection-operation-sequences" title="Link to this heading"></a></h1>
+<p>A protection operation sequence follows protective devices through a <strong>single fault scenario</strong>: a relay detects a fault, trips, its breaker opens, and other devices respond to the changed network. A recloser can close its switch again; a fuse can melt and clear individual poles. VeraGrid runs <strong>every active sequence case in the database</strong> in one study, with a separate independent network state and result for each case.</p>
+<p>Use this study when a static time-current comparison is insufficient—for example, when a fast recloser temporarily clears a fault before a downstream fuse melts, then recloses onto a fault that has either disappeared or remains. For static primary/backup grading margins across all pairs and faults, see <a class="reference internal" href="protection_coordination.html"><span class="std std-doc">Protection coordination</span></a>.</p>
+<blockquote>
+<div><p><strong>Model scope:</strong> This implementation is a <strong>steady-state proof of concept</strong>: each switching change triggers a new power-flow and short-circuit calculation. It is not an electromagnetic-transient simulation or a certified model of a particular relay, breaker, or fuse. Presets and example settings are illustrations, not equipment settings.</p>
+</div></blockquote>
+<hr class="docutils" />
+<section id="from-zero-to-hero-a-fault-sequence-on-a-60-bus-feeder">
+<h2>From zero to hero: a fault sequence on a 60-bus feeder<a class="headerlink" href="#from-zero-to-hero-a-fault-sequence-on-a-60-bus-feeder" title="Link to this heading"></a></h2>
+<p>This worked chapter starts from distribution-protection fundamentals and the 60-bus network data, enters permanent and temporary <code class="docutils literal notranslate"><span class="pre">B10</span></code> fault cases in VeraGrid, follows their switching events on the timeline, and compares two reclosing intervals. No prior protection-study experience is required; all settings are illustrative.</p>
+<section id="opening-the-60-bus-case-study">
+<h3>1. Opening the 60-bus case study<a class="headerlink" href="#opening-the-60-bus-case-study" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Download the <a class="reference download internal" download="" href="../_downloads/3f1cc054210d5357d6abb3a1d55047be/zero_to_hero_60.veragrid"><code class="xref download docutils literal notranslate"><span class="pre">60-bus</span> <span class="pre">VeraGrid</span> <span class="pre">project</span></code></a> and note where you save it.</p></li>
+<li><p>Start VeraGrid, choose <strong>File → Open</strong>, and select the downloaded <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> file.</p></li>
+<li><p>Open the schematic, zoom and pan to explore the feeder, and use the labelled map below to locate the devices.</p></li>
+<li><p>Use <strong>File → Save As</strong> to create your own working copy so you can always return to the original settings.</p></li>
+</ol>
+<blockquote>
+<div><p><strong>Saved results:</strong> The project includes pre-computed results for the short-circuit, coordination, and operation-sequence studies. To inspect them without re-running, go to <strong>Results → Saved results in this file</strong>, expand a session, right-click a study, and select <strong>Load results from disk</strong>. Whenever you change a setting, run the study again—saved results always reflect the model at the time they were computed.</p>
+</div></blockquote>
+</section>
+<section id="fundamentals-of-distribution-protection">
+<h3>2. Fundamentals of distribution protection<a class="headerlink" href="#fundamentals-of-distribution-protection" title="Link to this heading"></a></h3>
+<p>A <strong>distribution feeder</strong> carries electricity from a substation to loads along a network of lines. A <strong>bus</strong> represents an electrical connection point, and a <strong>branch</strong> connects two buses (lines or switches here). The feeder is <strong>radial</strong>: with all switches in their normal positions, each load has a single path to the source.</p>
+<p>Because the feeder is radial, device placement matters:</p>
+<ul class="simple">
+<li><p>A device at the entrance of a lateral can disconnect a faulted lateral while keeping the rest of the feeder energized.</p></li>
+<li><p>An upstream device may also sense the fault current, but operating it disconnects a much larger portion of the network.</p></li>
+</ul>
+<p>A <strong>fault</strong> is an unintended electrical connection (for example, a phase-to-ground fault when an energized conductor contacts the ground). Fault current depends on the source, the impedances between the source and fault, the fault impedance, and the phases involved—so a three-phase fault and a phase-to-ground fault at the same bus generally produce different currents.</p>
+<p>Four device concepts appear in this feeder:</p>
+<ul class="simple">
+<li><p><strong>Protective relay:</strong> Monitors electrical quantities and issues a trip command when its operating conditions are met.</p></li>
+<li><p><strong>Circuit breaker:</strong> Receives the trip command and opens the circuit; opening is not instantaneous, so <strong>breaker time</strong> must be added to relay operating time to get <strong>clearing time</strong>.</p></li>
+<li><p><strong>Fuse:</strong> Interrupts current by melting and clearing the affected pole.</p></li>
+<li><p><strong>Recloser:</strong> Combines protection and switching. After opening, it can close again following a specified <strong>reclosing interval</strong> to restore supply after a temporary fault, or perform further operations on a persistent fault.</p></li>
+</ul>
+<p>For a given fault, the device expected to clear it first provides <strong>primary protection</strong>, while an upstream device provides <strong>backup protection</strong> if the primary fails to clear. <strong>Selectivity</strong> is the ability to isolate only the faulted section while leaving as much of the network in service as practicable. Overcurrent elements begin responding above a <strong>pickup</strong> current, and an <strong>inverse-time</strong> characteristic operates faster at higher multiples of pickup. See the <a class="reference external" href="https://cms-cdn.selinc.com/assets/Literature/Publications/Technical%20Papers/6941_AdaptiveCoordination_DK_20200610_Web2.pdf?v=20210325-213517">SEL distribution-feeder protection paper</a> and the <a class="reference external" href="https://www.energy.gov/sites/prod/files/2017/01/f34/Electricity%20Distribution%20System%20Baseline%20Report.pdf">U.S. Department of Energy distribution-system report</a> for further background.</p>
+</section>
+<section id="units-power-and-the-per-unit-base">
+<h3>3. Units, power, and the per-unit base<a class="headerlink" href="#units-power-and-the-per-unit-base" title="Link to this heading"></a></h3>
+<p>In VeraGrid’s protection models:</p>
+<ul class="simple">
+<li><p><strong>Device settings</strong> use <strong>primary amperes</strong> (<img class="math" src="../_images/math/f71e991f7cc7398271cf142700cead50ed41028d.svg" alt="\mathrm{A}"/>) for current and <strong>seconds</strong> (<img class="math" src="../_images/math/42b122ab4c09770391284c037115384269142ce0.svg" alt="\mathrm{s}"/>) for time.</p></li>
+<li><p><strong>Network impedances</strong> use <strong>per unit</strong> (<img class="math" src="../_images/math/2580429040c6b96071e0dee7119d91a6032c1267.svg" alt="\mathrm{p.u.}"/>) on the system base.</p></li>
+</ul>
+<p>For a three-phase system with line-to-line voltage base <img class="math" src="../_images/math/267f6e39926ecb392b6875caf44a116a829a69f2.svg" alt="V_{LL,\mathrm{base}}"/> and apparent-power base <img class="math" src="../_images/math/0d77f49c141e8cf2d6f9a3f5fb049e1535576368.svg" alt="S_{3\phi,\mathrm{base}}"/>:</p>
+<div class="math">
+<p><img src="../_images/math/37665ace2e5eb496f1ecdb3c3b99b3dc26533ff1.svg" alt="Z_{\mathrm{base}} = \frac{V_{LL,\mathrm{base}}^2}{S_{3\phi,\mathrm{base}}}, \qquad
+I_{\mathrm{base}} = \frac{S_{3\phi,\mathrm{base}}}{\sqrt{3}\,V_{LL,\mathrm{base}}}."/></p>
+</div><p>With <img class="math" src="../_images/math/4c84cfc93eea75d6cb6abc67b8630f1cc25689c6.svg" alt="11\ \mathrm{kV}"/> and <img class="math" src="../_images/math/d6f2eec74f427535cdd7dc3b8fe80827bebebc38.svg" alt="100\ \mathrm{MVA}"/>, <img class="math" src="../_images/math/30dc79ae0757c1f0d9cfa8edcb61937c979d1476.svg" alt="Z_{\mathrm{base}} = 11^2 / 100 = 1.21\ \Omega"/> and <img class="math" src="../_images/math/3a38d0b006daa7c27d7004f3e5b5bfb6cbc3227f.svg" alt="I_{\mathrm{base}} \approx 5{,}249\ \mathrm{A}"/>. For example, a <img class="math" src="../_images/math/1b31df1d6fa14447cced44d32af3179c418e1396.svg" alt="0.030\ \Omega"/> line resistance is <img class="math" src="../_images/math/712f5378bbbdaaf98ba8e3ad5a301137d8a98194.svg" alt="0.030 / 1.21 \approx 0.02479\ \mathrm{p.u.}"/>, and the fault resistance in this project is <code class="docutils literal notranslate"><span class="pre">0.005</span> <span class="pre">p.u.</span></code> (<img class="math" src="../_images/math/2366c3b1bcc70047bbda782eea34e9dd5430ac3d.svg" alt="\approx 0.00605\ \Omega"/>).</p>
+<p>For tabulated relay and fuse curves, the horizontal coordinate is a <strong>multiple of pickup</strong> (or rated current): with a <img class="math" src="../_images/math/6b86752b219d73f5a2e8fb883546d771e4676786.svg" alt="100\ \mathrm{A}"/> pickup, a multiple of <img class="math" src="../_images/math/51d4ace3c51c5a5490fc4464952d6c46d518fbc8.svg" alt="5"/> represents <img class="math" src="../_images/math/fdb17f125c8028b2100a20bdd76f32054485bb8f.svg" alt="500\ \mathrm{A}"/>. To estimate balanced load current:</p>
+<div class="math">
+<p><img src="../_images/math/948795c1a1c5f59c150421ce1675e56d282382e2.svg" alt="I \approx \frac{S_{3\phi}}{\sqrt{3}\,V_{LL}}."/></p>
+</div><p>At <img class="math" src="../_images/math/4c84cfc93eea75d6cb6abc67b8630f1cc25689c6.svg" alt="11\ \mathrm{kV}"/>, <img class="math" src="../_images/math/66cb06b9d19ac3812a4a9bac65276624b650cf97.svg" alt="1\ \mathrm{MVA}"/> corresponds to approximately <img class="math" src="../_images/math/fb9a9265b4b7a169cd7f36a07149ce1922366cb3.svg" alt="52.5\ \mathrm{A}"/>—useful for checking that pickups sit safely above normal load current.</p>
+</section>
+<section id="the-60-bus-distribution-system">
+<h3>4. The 60-bus distribution system<a class="headerlink" href="#the-60-bus-distribution-system" title="Link to this heading"></a></h3>
+<p><img alt="Labelled 60-bus topology with switches and declared fault locations" src="../_images/hero_60_topology.png" /></p>
+<p>Red stars mark the four declared fault locations and orange squares mark the six switches operated by protection devices (drawing distances do not represent electrical impedances).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>This project</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>System base and nominal voltage</p></td>
+<td><p><img class="math" src="../_images/math/d6f2eec74f427535cdd7dc3b8fe80827bebebc38.svg" alt="100\ \mathrm{MVA}"/>; <img class="math" src="../_images/math/4c84cfc93eea75d6cb6abc67b8630f1cc25689c6.svg" alt="11\ \mathrm{kV}"/> line-to-line</p></td>
+</tr>
+<tr class="row-odd"><td><p>Buses</p></td>
+<td><p><strong>60</strong>: 30 trunk buses (<code class="docutils literal notranslate"><span class="pre">T00</span></code>–<code class="docutils literal notranslate"><span class="pre">T29</span></code>) and three 10-bus laterals (<code class="docutils literal notranslate"><span class="pre">A01</span></code>–<code class="docutils literal notranslate"><span class="pre">A10</span></code>, <code class="docutils literal notranslate"><span class="pre">B01</span></code>–<code class="docutils literal notranslate"><span class="pre">B10</span></code>, <code class="docutils literal notranslate"><span class="pre">C01</span></code>–<code class="docutils literal notranslate"><span class="pre">C10</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Source</p></td>
+<td><p>One source generator (<code class="docutils literal notranslate"><span class="pre">Grid</span> <span class="pre">source</span></code>) at slack bus <code class="docutils literal notranslate"><span class="pre">T00</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Branches</p></td>
+<td><p>53 lines and 6 closed, non-reduced switches (59 branches total)</p></td>
+</tr>
+<tr class="row-even"><td><p>Loads</p></td>
+<td><p>59 balanced constant-impedance loads, one at each non-source bus</p></td>
+</tr>
+<tr class="row-odd"><td><p>Protection</p></td>
+<td><p>2 relays, 1 recloser, and 3 fuses</p></td>
+</tr>
+<tr class="row-even"><td><p>Declared studies</p></td>
+<td><p>4 faults, 5 coordination pairs, and 5 sequence cases</p></td>
+</tr>
+</tbody>
+</table>
+<p>The main trunk runs from <code class="docutils literal notranslate"><span class="pre">T00</span></code> to <code class="docutils literal notranslate"><span class="pre">T29</span></code>; lateral A taps off <code class="docutils literal notranslate"><span class="pre">T06</span></code>, lateral B off <code class="docutils literal notranslate"><span class="pre">T13</span></code>, and lateral C off <code class="docutils literal notranslate"><span class="pre">T20</span></code>. Tracing the path from <code class="docutils literal notranslate"><span class="pre">T00</span></code> to <code class="docutils literal notranslate"><span class="pre">B10</span></code> passes through the <strong>Head breaker</strong>, <strong>Mid recloser switch</strong>, and <strong>Lateral B fuse switch</strong>. By contrast, lateral A branches off before the mid recloser, so a fault at <code class="docutils literal notranslate"><span class="pre">A10</span></code> is not downstream of the mid recloser.</p>
+<p><img alt="VeraGrid schematic overview of the 60-bus project" src="../_images/schematic_overview.png" /></p>
+<p>Zooming in around the mid recloser and lateral B shows how VeraGrid links protection symbols:</p>
+<p><img alt="VeraGrid schematic detail showing the mid recloser and lateral B fuse" src="../_images/schematic_detail.png" /></p>
+<p>The <strong>blue dotted</strong> line connects each protection tag to the branch terminal it monitors; the <strong>orange dashed</strong> line connects it to the switch it operates (these are functional links, not CT wiring).</p>
+<section id="electrical-representation">
+<h4>Electrical representation<a class="headerlink" href="#electrical-representation" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Source (<code class="docutils literal notranslate"><span class="pre">Grid</span> <span class="pre">source</span></code> at slack bus <code class="docutils literal notranslate"><span class="pre">T00</span></code>):</strong> <code class="docutils literal notranslate"><span class="pre">Vnom</span> <span class="pre">=</span> <span class="pre">11</span> <span class="pre">kV</span></code> on all 60 buses, with finite sequence impedances on the <img class="math" src="../_images/math/d6f2eec74f427535cdd7dc3b8fe80827bebebc38.svg" alt="100\ \mathrm{MVA}"/> base: positive/negative <code class="docutils literal notranslate"><span class="pre">R1</span> <span class="pre">=</span> <span class="pre">R2</span> <span class="pre">=</span> <span class="pre">0.004</span></code>, <code class="docutils literal notranslate"><span class="pre">X1</span> <span class="pre">=</span> <span class="pre">X2</span> <span class="pre">=</span> <span class="pre">0.080</span></code> p.u.; zero <code class="docutils literal notranslate"><span class="pre">R0</span> <span class="pre">=</span> <span class="pre">0.012</span></code>, <code class="docutils literal notranslate"><span class="pre">X0</span> <span class="pre">=</span> <span class="pre">0.240</span></code> p.u.</p></li>
+<li><p><strong>Switches (6 branches):</strong> Initially closed with <code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">=</span> <span class="pre">0.0001</span> <span class="pre">p.u.</span></code>, <code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">=</span> <span class="pre">0.0002</span> <span class="pre">p.u.</span></code>, and <strong>reducible = false</strong> so the phase-domain sequence retains them for individual fuse-pole operations:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">T00</span> <span class="pre">→</span> <span class="pre">T01</span></code>: <code class="docutils literal notranslate"><span class="pre">Head</span> <span class="pre">breaker</span></code> (Head relay)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">T08</span> <span class="pre">→</span> <span class="pre">T09</span></code>: <code class="docutils literal notranslate"><span class="pre">Mid</span> <span class="pre">recloser</span> <span class="pre">switch</span></code> (Mid recloser)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">T16</span> <span class="pre">→</span> <span class="pre">T17</span></code>: <code class="docutils literal notranslate"><span class="pre">Downstream</span> <span class="pre">breaker</span></code> (Downstream relay)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">T06</span> <span class="pre">→</span> <span class="pre">A01</span></code>: <code class="docutils literal notranslate"><span class="pre">Lateral</span> <span class="pre">A</span> <span class="pre">fuse</span> <span class="pre">switch</span></code> (Lateral A fuse)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">T13</span> <span class="pre">→</span> <span class="pre">B01</span></code>: <code class="docutils literal notranslate"><span class="pre">Lateral</span> <span class="pre">B</span> <span class="pre">fuse</span> <span class="pre">switch</span></code> (Lateral B fuse)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">T20</span> <span class="pre">→</span> <span class="pre">C01</span></code>: <code class="docutils literal notranslate"><span class="pre">Lateral</span> <span class="pre">C</span> <span class="pre">fuse</span> <span class="pre">switch</span></code> (Lateral C fuse)</p></li>
+</ul>
+</li>
+<li><p><strong>Lines (53 branches):</strong> Identical <img class="math" src="../_images/math/d6a7496a2a498913c1aeb9c6afa142abf7e8e8f4.svg" alt="0.15\ \mathrm{km}"/> sections (<img class="math" src="../_images/math/72e9ce6b1967b693cd7f3b847e0caca752e44b7b.svg" alt="0.20 + j0.15\ \Omega/\mathrm{km}"/> pos/neg; <img class="math" src="../_images/math/82df2bbcb238a3dae2a332e33162370c12a244ca.svg" alt="0.60 + j0.45\ \Omega/\mathrm{km}"/> zero), entered as <strong>total per-unit values per line</strong> (<code class="docutils literal notranslate"><span class="pre">length</span> <span class="pre">=</span> <span class="pre">0.15</span> <span class="pre">km</span></code>, zero shunts, <code class="docutils literal notranslate"><span class="pre">8</span> <span class="pre">MVA</span></code> rating): <code class="docutils literal notranslate"><span class="pre">R1</span> <span class="pre">=</span> <span class="pre">R2</span> <span class="pre">=</span> <span class="pre">0.0247934</span></code>, <code class="docutils literal notranslate"><span class="pre">X1</span> <span class="pre">=</span> <span class="pre">X2</span> <span class="pre">=</span> <span class="pre">0.0185950</span></code>, <code class="docutils literal notranslate"><span class="pre">R0</span> <span class="pre">=</span> <span class="pre">0.0743802</span></code>, <code class="docutils literal notranslate"><span class="pre">X0</span> <span class="pre">=</span> <span class="pre">0.0557851</span></code> p.u.</p></li>
+<li><p><strong>Loads (59 ZIP constant-impedance loads):</strong> Only <code class="docutils literal notranslate"><span class="pre">G</span></code> and <code class="docutils literal notranslate"><span class="pre">B</span></code> are nonzero (<code class="docutils literal notranslate"><span class="pre">P</span> <span class="pre">=</span> <span class="pre">Q</span> <span class="pre">=</span> <span class="pre">I</span> <span class="pre">=</span> <span class="pre">0</span></code>), totaling <strong>2.13 MW and 0.764 MVAr at 1 p.u.</strong> (trunk cycles <code class="docutils literal notranslate"><span class="pre">(0.035,</span> <span class="pre">-0.012)</span></code> to <code class="docutils literal notranslate"><span class="pre">(0.050,</span> <span class="pre">-0.018)</span></code> starting at <code class="docutils literal notranslate"><span class="pre">T01</span></code> with <code class="docutils literal notranslate"><span class="pre">(0.040,</span> <span class="pre">-0.014)</span></code>; laterals cycle <code class="docutils literal notranslate"><span class="pre">(0.025,</span> <span class="pre">-0.009)</span></code> to <code class="docutils literal notranslate"><span class="pre">(0.035,</span> <span class="pre">-0.013)</span></code> starting at <code class="docutils literal notranslate"><span class="pre">*01</span></code> with <code class="docutils literal notranslate"><span class="pre">(0.030,</span> <span class="pre">-0.011)</span></code>). As an optional check, a three-phase power flow with reactive-power control disabled converges with phase-A voltages around <strong>0.9920–1.0000 p.u.</strong></p></li>
+</ul>
+<p>You can inspect or edit all network data under <strong>Model → Database</strong> (set the property filter above the table to <strong>All</strong>).</p>
+</section>
+</section>
+<section id="protection-devices-and-sequence-setup">
+<h3>5. Protection devices and sequence setup<a class="headerlink" href="#protection-devices-and-sequence-setup" title="Link to this heading"></a></h3>
+<p>All six protection devices are already present in <code class="docutils literal notranslate"><span class="pre">zero_to_hero_60.veragrid</span></code> (double-click a tag on the schematic or open <strong>Model → Database → Protection</strong>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Device</p></th>
+<th class="head"><p>Monitored &amp; controlled switch</p></th>
+<th class="head text-right"><p>Phase pickup</p></th>
+<th class="head text-right"><p>Ground pickup</p></th>
+<th class="head text-right"><p>Breaker time</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Head relay</p></td>
+<td><p>Head breaker</p></td>
+<td class="text-right"><p>220 A</p></td>
+<td class="text-right"><p>80 A</p></td>
+<td class="text-right"><p>0.05 s</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mid recloser</p></td>
+<td><p>Mid recloser switch</p></td>
+<td class="text-right"><p>100 A</p></td>
+<td class="text-right"><p>45 A</p></td>
+<td class="text-right"><p>0.05 s</p></td>
+</tr>
+<tr class="row-even"><td><p>Downstream relay</p></td>
+<td><p>Downstream breaker</p></td>
+<td class="text-right"><p>60 A</p></td>
+<td class="text-right"><p>30 A</p></td>
+<td class="text-right"><p>0.05 s</p></td>
+</tr>
+</tbody>
+</table>
+<p>Each relay/recloser has enabled phase and ground inverse-time elements sharing the following tabulated curve points (multiples of pickup, time multiplier <code class="docutils literal notranslate"><span class="pre">1</span></code>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Multiple</p></th>
+<th class="head text-right"><p>Head relay (s)</p></th>
+<th class="head text-right"><p>Mid recloser fast (s)</p></th>
+<th class="head text-right"><p>Downstream relay (s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>1</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>7</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>2</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>2.5</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>5</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.7</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>10</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.2</p></td>
+<td class="text-right"><p>0.3</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>20</p></td>
+<td class="text-right"><p>0.6</p></td>
+<td class="text-right"><p>0.1</p></td>
+<td class="text-right"><p>0.15</p></td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Mid recloser</strong> also has <strong>delayed</strong> phase and ground curves (<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">→</span> <span class="pre">10</span> <span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">→</span> <span class="pre">4</span> <span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">→</span> <span class="pre">1.2</span> <span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">→</span> <span class="pre">0.55</span> <span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">20</span> <span class="pre">→</span> <span class="pre">0.3</span> <span class="pre">s</span></code>), <strong>1 fast shot</strong>, <strong>2 reclose attempts</strong> (<code class="docutils literal notranslate"><span class="pre">interval_1</span> <span class="pre">=</span> <span class="pre">0.5</span> <span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">interval_2</span> <span class="pre">=</span> <span class="pre">1.5</span> <span class="pre">s</span></code>), a <code class="docutils literal notranslate"><span class="pre">15</span> <span class="pre">s</span></code> reset time, and voltage supervision disabled.</p>
+<p><strong>Lateral A fuse</strong>, <strong>Lateral B fuse</strong>, and <strong>Lateral C fuse</strong> each have <code class="docutils literal notranslate"><span class="pre">rated_current</span> <span class="pre">=</span> <span class="pre">35</span> <span class="pre">A</span></code>, <code class="docutils literal notranslate"><span class="pre">delay</span> <span class="pre">=</span> <span class="pre">0.03</span> <span class="pre">s</span></code>, and an empty total-clearing curve (so clearing time = melting time + <code class="docutils literal notranslate"><span class="pre">0.03</span> <span class="pre">s</span></code>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Multiple of rated current</p></th>
+<th class="head text-right"><p>A and C melt time (s)</p></th>
+<th class="head text-right"><p>B melt time (s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>1</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>3</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>2</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>1</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>5</p></td>
+<td class="text-right"><p>0.32</p></td>
+<td class="text-right"><p>0.50</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>10</p></td>
+<td class="text-right"><p>0.16</p></td>
+<td class="text-right"><p>0.30</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>20</p></td>
+<td class="text-right"><p>0.09</p></td>
+<td class="text-right"><p>0.22</p></td>
+</tr>
+</tbody>
+</table>
+<p>Lateral B fuse is deliberately slower than A and C so the mid recloser’s fast shot can interrupt a temporary <code class="docutils literal notranslate"><span class="pre">B10</span></code> fault before the fuse melts (<strong>fuse saving</strong>).</p>
+<section id="walkthrough-configuring-the-b10-sequence-cases">
+<h4>Walkthrough: configuring the <code class="docutils literal notranslate"><span class="pre">B10</span></code> sequence cases<a class="headerlink" href="#walkthrough-configuring-the-b10-sequence-cases" title="Link to this heading"></a></h4>
+<p>On a working copy, inspect these existing database objects (use <strong>Add new object</strong> <code class="docutils literal notranslate"><span class="pre">+</span></code> only when creating new entries from scratch):</p>
+<ol class="arabic simple">
+<li><p><strong>Switches (<code class="docutils literal notranslate"><span class="pre">Branches</span> <span class="pre">→</span> <span class="pre">Switch</span></code>):</strong> Confirm <code class="docutils literal notranslate"><span class="pre">Mid</span> <span class="pre">recloser</span> <span class="pre">switch</span></code> (<code class="docutils literal notranslate"><span class="pre">T08</span> <span class="pre">→</span> <span class="pre">T09</span></code>) and <code class="docutils literal notranslate"><span class="pre">Lateral</span> <span class="pre">B</span> <span class="pre">fuse</span> <span class="pre">switch</span></code> (<code class="docutils literal notranslate"><span class="pre">T13</span> <span class="pre">→</span> <span class="pre">B01</span></code>) are active, closed, non-reduced, with <code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">=</span> <span class="pre">0.0001</span></code>, <code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">=</span> <span class="pre">0.0002</span></code>.</p></li>
+<li><p><strong>Mid recloser (<code class="docutils literal notranslate"><span class="pre">Protection</span> <span class="pre">→</span> <span class="pre">Recloser</span></code>):</strong> Select <code class="docutils literal notranslate"><span class="pre">Mid</span> <span class="pre">recloser</span></code> (<code class="docutils literal notranslate"><span class="pre">device</span></code> and <code class="docutils literal notranslate"><span class="pre">breaker</span></code> = <code class="docutils literal notranslate"><span class="pre">Mid</span> <span class="pre">recloser</span> <span class="pre">switch</span></code>, <code class="docutils literal notranslate"><span class="pre">terminal_to</span></code> unchecked, <code class="docutils literal notranslate"><span class="pre">phase_pickup</span> <span class="pre">=</span> <span class="pre">100</span> <span class="pre">A</span></code>, <code class="docutils literal notranslate"><span class="pre">ground_pickup</span> <span class="pre">=</span> <span class="pre">45</span> <span class="pre">A</span></code>, <code class="docutils literal notranslate"><span class="pre">breaker_time</span> <span class="pre">=</span> <span class="pre">0.05</span> <span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">fast_shots</span> <span class="pre">=</span> <span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">reclose_count</span> <span class="pre">=</span> <span class="pre">2</span></code>, <code class="docutils literal notranslate"><span class="pre">interval_1</span> <span class="pre">=</span> <span class="pre">0.5</span> <span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">interval_2</span> <span class="pre">=</span> <span class="pre">1.5</span> <span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">reset_time</span> <span class="pre">=</span> <span class="pre">15</span> <span class="pre">s</span></code>). Open its editor → <strong>Protection curves</strong> tab to inspect <strong>Phase fast</strong>, <strong>Ground fast</strong>, <strong>Phase delayed</strong>, and <strong>Ground delayed</strong> (click <strong>Apply curves</strong> after edits).</p></li>
+</ol>
+<p><img alt="VeraGrid recloser editor showing the phase fast curve and its table" src="../_images/recloser_curve_editor.png" /></p>
+<ol class="arabic simple" start="3">
+<li><p><strong>Lateral B fuse (<code class="docutils literal notranslate"><span class="pre">Protection</span> <span class="pre">→</span> <span class="pre">Fuse</span></code>):</strong> Select <code class="docutils literal notranslate"><span class="pre">Lateral</span> <span class="pre">B</span> <span class="pre">fuse</span></code> (<code class="docutils literal notranslate"><span class="pre">device</span></code> and <code class="docutils literal notranslate"><span class="pre">breaker</span></code> = <code class="docutils literal notranslate"><span class="pre">Lateral</span> <span class="pre">B</span> <span class="pre">fuse</span> <span class="pre">switch</span></code>, <code class="docutils literal notranslate"><span class="pre">rated_current</span> <span class="pre">=</span> <span class="pre">35</span> <span class="pre">A</span></code>, <code class="docutils literal notranslate"><span class="pre">delay</span> <span class="pre">=</span> <span class="pre">0.03</span> <span class="pre">s</span></code>, minimum-melting points from the B-fuse column above).</p></li>
+<li><p><strong>Short-circuit event (<code class="docutils literal notranslate"><span class="pre">Contingencies</span> <span class="pre">→</span> <span class="pre">Short</span> <span class="pre">circuit</span> <span class="pre">event</span></code>):</strong> Select <code class="docutils literal notranslate"><span class="pre">B10</span> <span class="pre">phase</span> <span class="pre">A-ground</span></code> (<code class="docutils literal notranslate"><span class="pre">device</span> <span class="pre">=</span> <span class="pre">B10</span></code>, <code class="docutils literal notranslate"><span class="pre">fault_type</span> <span class="pre">=</span> <span class="pre">LG</span></code>, <code class="docutils literal notranslate"><span class="pre">method</span> <span class="pre">=</span> <span class="pre">phases</span></code>, <code class="docutils literal notranslate"><span class="pre">phases</span> <span class="pre">=</span> <span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">r_fault</span> <span class="pre">=</span> <span class="pre">0.005</span> <span class="pre">p.u.</span></code>, <code class="docutils literal notranslate"><span class="pre">x_fault</span> <span class="pre">=</span> <span class="pre">0</span> <span class="pre">p.u.</span></code>, <code class="docutils literal notranslate"><span class="pre">constz</span></code> and <code class="docutils literal notranslate"><span class="pre">active</span></code> checked). Using <code class="docutils literal notranslate"><span class="pre">method</span> <span class="pre">=</span> <span class="pre">phases</span></code> is required so the sequence can track individual fuse poles. The project defines four active bus faults in total: <code class="docutils literal notranslate"><span class="pre">A10</span> <span class="pre">three-phase</span></code> (<code class="docutils literal notranslate"><span class="pre">LLLG</span></code>, <code class="docutils literal notranslate"><span class="pre">abc</span></code>), <code class="docutils literal notranslate"><span class="pre">B10</span> <span class="pre">phase</span> <span class="pre">A-ground</span></code> (<code class="docutils literal notranslate"><span class="pre">LG</span></code>, <code class="docutils literal notranslate"><span class="pre">a</span></code>), <code class="docutils literal notranslate"><span class="pre">C10</span> <span class="pre">phase</span> <span class="pre">A-ground</span></code> (<code class="docutils literal notranslate"><span class="pre">LG</span></code>, <code class="docutils literal notranslate"><span class="pre">a</span></code>), and <code class="docutils literal notranslate"><span class="pre">T29</span> <span class="pre">three-phase</span></code> (<code class="docutils literal notranslate"><span class="pre">LLLG</span></code>, <code class="docutils literal notranslate"><span class="pre">abc</span></code>).</p></li>
+</ol>
+<p><img alt="VeraGrid database showing the example short-circuit events" src="../_images/database_fault_events.png" /></p>
+<ol class="arabic simple" start="5">
+<li><p><strong>Sequence cases (<code class="docutils literal notranslate"><span class="pre">Protection</span> <span class="pre">→</span> <span class="pre">Protection</span> <span class="pre">sequence</span> <span class="pre">case</span></code>):</strong> Both <code class="docutils literal notranslate"><span class="pre">B10</span></code> cases point to the <strong>same</strong> <code class="docutils literal notranslate"><span class="pre">B10</span> <span class="pre">phase</span> <span class="pre">A-ground</span></code> fault and leave <code class="docutils literal notranslate"><span class="pre">group</span></code> empty (so all active devices participate). <code class="docutils literal notranslate"><span class="pre">B10</span> <span class="pre">phase</span> <span class="pre">A-ground</span> <span class="pre">permanent</span></code> leaves <code class="docutils literal notranslate"><span class="pre">temporary_fault</span></code> unchecked; <code class="docutils literal notranslate"><span class="pre">B10</span> <span class="pre">temporary,</span> <span class="pre">clears</span> <span class="pre">at</span> <span class="pre">0.30</span> <span class="pre">s</span></code> checks <code class="docutils literal notranslate"><span class="pre">temporary_fault</span></code> and sets <code class="docutils literal notranslate"><span class="pre">clearing_time</span> <span class="pre">=</span> <span class="pre">0.30</span> <span class="pre">s</span></code>. All five sequence cases in the project are active:</p></li>
+</ol>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head"><p>Fault</p></th>
+<th class="head"><p>Temporary?</p></th>
+<th class="head text-right"><p>Clearing time</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A10</span> <span class="pre">three-phase</span> <span class="pre">permanent</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">A10</span> <span class="pre">three-phase</span></code></p></td>
+<td><p>No</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">B10</span> <span class="pre">phase</span> <span class="pre">A-ground</span> <span class="pre">permanent</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">B10</span> <span class="pre">phase</span> <span class="pre">A-ground</span></code></p></td>
+<td><p>No</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">C10</span> <span class="pre">phase</span> <span class="pre">A-ground</span> <span class="pre">permanent</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">C10</span> <span class="pre">phase</span> <span class="pre">A-ground</span></code></p></td>
+<td><p>No</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">T29</span> <span class="pre">three-phase</span> <span class="pre">permanent</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">T29</span> <span class="pre">three-phase</span></code></p></td>
+<td><p>No</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">B10</span> <span class="pre">temporary,</span> <span class="pre">clears</span> <span class="pre">at</span> <span class="pre">0.30</span> <span class="pre">s</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">B10</span> <span class="pre">phase</span> <span class="pre">A-ground</span></code></p></td>
+<td><p>Yes</p></td>
+<td class="text-right"><p>0.30 s</p></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="VeraGrid database showing the 60-bus example's sequence cases" src="../_images/database_sequence_cases.png" /></p>
+</section>
+</section>
+<section id="running-the-study-and-comparing-permanent-vs-temporary-faults">
+<h3>6. Running the study and comparing permanent vs. temporary faults<a class="headerlink" href="#running-the-study-and-comparing-permanent-vs-temporary-faults" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Select <strong>Protection operation sequence</strong> from the <strong>Short Circuit</strong> toolbar dropdown (or <strong>Simulations</strong> menu).</p></li>
+<li><p>Open the completed study in <strong>Results → Protections</strong> tab and expand <strong>B10 phase A-ground permanent</strong>.</p></li>
+<li><p>The discrete <strong>Event timeline</strong> appears above the table; select <strong>Events</strong>, <strong>Event targets</strong>, or <strong>Switches</strong> to inspect details. Because the recloser resets near <img class="math" src="../_images/math/04eed35c4d7ed88118e966d2a721c59e7c94b375.svg" alt="16\ \mathrm{s}"/>, drag a zoom rectangle over <strong><img class="math" src="../_images/math/31fdf41b39df23c95e52c5aef07f59d9adf82f3c.svg" alt="0"/>–<img class="math" src="../_images/math/37c63c1f1e57ce19ec82dee083a79ed4b8233c40.svg" alt="1.1\ \mathrm{s}"/></strong> to inspect the early switching events clearly.</p></li>
+</ol>
+<p><img alt="VeraGrid event timeline for the B10 permanent case, zoomed to the first 1.1 seconds" src="../_images/sequence_timeline_zoom.png" /></p>
+<p>Hover over any marker to see its action, time, and targets (<code class="docutils literal notranslate"><span class="pre">trip</span></code> is the relay decision; <code class="docutils literal notranslate"><span class="pre">open</span></code> is the physical breaker opening after the <code class="docutils literal notranslate"><span class="pre">0.05</span> <span class="pre">s</span></code> breaker time).</p>
+<p>Both <code class="docutils literal notranslate"><span class="pre">B10</span></code> cases start from the exact same initial circuit and fault:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Time (s)</p></th>
+<th class="head"><p>Permanent <code class="docutils literal notranslate"><span class="pre">B10</span></code> fault</p></th>
+<th class="head"><p>Temporary <code class="docutils literal notranslate"><span class="pre">B10</span></code> fault (<code class="docutils literal notranslate"><span class="pre">0.30</span> <span class="pre">s</span></code>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>0.00</p></td>
+<td><p>Fault begins</p></td>
+<td><p>Fault begins</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>0.10</p></td>
+<td><p>Mid recloser issues a <code class="docutils literal notranslate"><span class="pre">trip</span></code></p></td>
+<td><p>Mid recloser issues a <code class="docutils literal notranslate"><span class="pre">trip</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>0.15</p></td>
+<td><p>Mid recloser switch <code class="docutils literal notranslate"><span class="pre">open</span></code>s</p></td>
+<td><p>Mid recloser switch <code class="docutils literal notranslate"><span class="pre">open</span></code>s</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>0.30</p></td>
+<td><p>Fault remains present (isolated)</p></td>
+<td><p>Fault clears by case assumption</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>0.65</p></td>
+<td><p>Mid recloser <code class="docutils literal notranslate"><span class="pre">close</span></code>s</p></td>
+<td><p>Mid recloser <code class="docutils literal notranslate"><span class="pre">close</span></code>s</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>0.90</p></td>
+<td><p><strong>Lateral B fuse phase A opens</strong> after fault returns</p></td>
+<td><p>No B fuse opening; supply restored</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>15.90 / 15.65</p></td>
+<td><p>Mid recloser resets at 15.90 s</p></td>
+<td><p>Mid recloser resets at 15.65 s</p></td>
+</tr>
+</tbody>
+</table>
+<p>This illustrates <strong>fuse saving</strong>:</p>
+<ul class="simple">
+<li><p>On the <strong>temporary fault</strong>, the recloser’s fast shot interrupts fault current at <code class="docutils literal notranslate"><span class="pre">0.15</span> <span class="pre">s</span></code> before the fuse melts, the fault disappears at <code class="docutils literal notranslate"><span class="pre">0.30</span> <span class="pre">s</span></code>, and reclosing at <code class="docutils literal notranslate"><span class="pre">0.65</span> <span class="pre">s</span></code> restores service with the fuse intact.</p></li>
+<li><p>On the <strong>permanent fault</strong>, the fault returns when the recloser closes at <code class="docutils literal notranslate"><span class="pre">0.65</span> <span class="pre">s</span></code>, and <strong>Lateral B fuse phase A</strong> melts and opens at <code class="docutils literal notranslate"><span class="pre">0.90</span> <span class="pre">s</span></code>, isolating only phase A of lateral B.</p></li>
+</ul>
+<p>The <strong>Switches</strong> report confirms the final pole states:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Final state</p></th>
+<th class="head"><p>Permanent <code class="docutils literal notranslate"><span class="pre">B10</span></code></p></th>
+<th class="head"><p>Temporary <code class="docutils literal notranslate"><span class="pre">B10</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mid recloser A/B/C</p></td>
+<td><p>closed / closed / closed</p></td>
+<td><p>closed / closed / closed</p></td>
+</tr>
+<tr class="row-odd"><td><p>Lateral B fuse A/B/C</p></td>
+<td><p><strong>open / closed / closed</strong></p></td>
+<td><p>closed / closed / closed</p></td>
+</tr>
+<tr class="row-even"><td><p>Fault present</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fault network may be energized</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p><strong>Safety note:</strong> In the permanent case, <code class="docutils literal notranslate"><span class="pre">Fault</span> <span class="pre">network</span> <span class="pre">may</span> <span class="pre">be</span> <span class="pre">energized</span></code> remains <code class="docutils literal notranslate"><span class="pre">1</span></code> because healthy poles and connected portions of the network remain energized. Never use this flag as a dead-conductor or safety-isolation guarantee—always inspect phase and topology states.</p>
+</div></blockquote>
+<p>In <code class="docutils literal notranslate"><span class="pre">T29</span> <span class="pre">three-phase</span> <span class="pre">permanent</span></code>, the mid recloser trips at <img class="math" src="../_images/math/ffcb2793e6c87caebd904eeb10683c48a87bf5ca.svg" alt="\approx 0.10\ \mathrm{s}"/> (opens at <img class="math" src="../_images/math/4bdd358994bd166daf0414c2fb65ef5848af193b.svg" alt="0.15\ \mathrm{s}"/>) while the downstream relay has already tripped at <img class="math" src="../_images/math/4bdd358994bd166daf0414c2fb65ef5848af193b.svg" alt="0.15\ \mathrm{s}"/> (opens at <img class="math" src="../_images/math/7577c8b47f36f0d7ce8ec501a6d0deff09445380.svg" alt="0.20\ \mathrm{s}"/>)—explaining the negative static margin between them.</p>
+</section>
+<section id="worked-comparison-changing-the-reclosing-interval-0-5-s-vs-0-1-s">
+<h3>7. Worked comparison: changing the reclosing interval (<code class="docutils literal notranslate"><span class="pre">0.5</span> <span class="pre">s</span></code> vs. <code class="docutils literal notranslate"><span class="pre">0.1</span> <span class="pre">s</span></code>)<a class="headerlink" href="#worked-comparison-changing-the-reclosing-interval-0-5-s-vs-0-1-s" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Enable <strong>Settings → File → Save results in .veragrid files</strong> and save your reference run via <strong>File → Save As</strong>.</p></li>
+<li><p>In a working copy, double-click <strong>Mid recloser</strong> on the schematic and change <code class="docutils literal notranslate"><span class="pre">interval_1</span></code> from <strong>0.5 s</strong> to <strong>0.1 s</strong> (leaving all curves, pickups, and <code class="docutils literal notranslate"><span class="pre">interval_2</span></code> unchanged).</p></li>
+<li><p>Save and rerun <strong>Protection operation sequence</strong>.</p></li>
+</ol>
+<p>Because <code class="docutils literal notranslate"><span class="pre">interval_1</span></code> is measured from breaker opening (<code class="docutils literal notranslate"><span class="pre">0.15</span> <span class="pre">s</span></code>), the first reclose shifts from <img class="math" src="../_images/math/a796f9d9d5acb86fb7da5060c38be509cb9b15a5.svg" alt="0.15 + 0.50 = \mathbf{0.65\ s}"/> to <img class="math" src="../_images/math/176b03857285645722d86dd8a49f0b775696f39a.svg" alt="0.15 + 0.10 = \mathbf{0.25\ s}"/>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Event or outcome</p></th>
+<th class="head text-right"><p>Temporary (<code class="docutils literal notranslate"><span class="pre">0.5</span> <span class="pre">s</span></code> interval)</p></th>
+<th class="head text-right"><p>Temporary (<code class="docutils literal notranslate"><span class="pre">0.1</span> <span class="pre">s</span></code> interval)</p></th>
+<th class="head text-right"><p>Permanent (<code class="docutils literal notranslate"><span class="pre">0.5</span> <span class="pre">s</span></code> interval)</p></th>
+<th class="head text-right"><p>Permanent (<code class="docutils literal notranslate"><span class="pre">0.1</span> <span class="pre">s</span></code> interval)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Recloser trip</p></td>
+<td class="text-right"><p>0.10 s</p></td>
+<td class="text-right"><p>0.10 s</p></td>
+<td class="text-right"><p>0.10 s</p></td>
+<td class="text-right"><p>0.10 s</p></td>
+</tr>
+<tr class="row-odd"><td><p>Recloser opens</p></td>
+<td class="text-right"><p>0.15 s</p></td>
+<td class="text-right"><p>0.15 s</p></td>
+<td class="text-right"><p>0.15 s</p></td>
+<td class="text-right"><p>0.15 s</p></td>
+</tr>
+<tr class="row-even"><td><p>First reclose</p></td>
+<td class="text-right"><p>0.65 s</p></td>
+<td class="text-right"><p><strong>0.25 s</strong></p></td>
+<td class="text-right"><p>0.65 s</p></td>
+<td class="text-right"><p><strong>0.25 s</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Assumed fault clearing</p></td>
+<td class="text-right"><p>0.30 s</p></td>
+<td class="text-right"><p>0.30 s</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>B fuse phase A opens</p></td>
+<td class="text-right"><p>Does not open</p></td>
+<td class="text-right"><p>Does not open</p></td>
+<td class="text-right"><p>0.90 s</p></td>
+<td class="text-right"><p><strong>0.50 s</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Final B fuse A/B/C</p></td>
+<td class="text-right"><p>closed / closed / closed</p></td>
+<td class="text-right"><p>closed / closed / closed</p></td>
+<td class="text-right"><p>open / closed / closed</p></td>
+<td class="text-right"><p>open / closed / closed</p></td>
+</tr>
+</tbody>
+</table>
+<p>With the <code class="docutils literal notranslate"><span class="pre">0.1</span> <span class="pre">s</span></code> interval, the recloser closes <em>before</em> the assumed <code class="docutils literal notranslate"><span class="pre">0.30</span> <span class="pre">s</span></code> temporary fault clearing, and in the permanent case the B fuse clears earlier at <code class="docutils literal notranslate"><span class="pre">0.50</span> <span class="pre">s</span></code> instead of <code class="docutils literal notranslate"><span class="pre">0.90</span> <span class="pre">s</span></code>. Meanwhile, the static <a class="reference internal" href="protection_coordination.html"><span class="std std-doc">protection coordination</span></a> margin remains unchanged (<code class="docutils literal notranslate"><span class="pre">-0.15</span> <span class="pre">s</span></code>) because <code class="docutils literal notranslate"><span class="pre">interval_1</span></code> only acts after the first opening.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="when-to-use-the-study">
+<h2>When to use the study<a class="headerlink" href="#when-to-use-the-study" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Check which relay, recloser, or fuse operates first for a defined fault.</p></li>
+<li><p>Follow breaker opening, successive recloser shots, lockout, and fault clearing.</p></li>
+<li><p>Compare permanent and temporary faults at the same location without duplicating the electrical fault definition.</p></li>
+<li><p>Inspect final switch-pole states and whether the fault remains present and potentially energized.</p></li>
+<li><p>Compare different sets of participating protection devices through reusable groups.</p></li>
+</ul>
+<p>A sequence shows only the scenarios you declare; it does not automatically discover all possible faults, dispatches, or topology states.</p>
+</section>
+<section id="the-data-model">
+<h2>The data model<a class="headerlink" href="#the-data-model" title="Link to this heading"></a></h2>
+<p>A project contains electrical devices, short-circuit events, and <strong>Protection sequence cases</strong>. Each case supplies the assumptions for one run:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Database property</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">active</span></code></p></td>
+<td><p>Identify and enable the case. Inactive cases are not run.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fault</span></code></p></td>
+<td><p>Reference to an existing short-circuit event (bus, method, phases, and impedance remain on that event).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">temporary_fault</span></code></p></td>
+<td><p>If false, the fault stays present until switching isolates it. If true, it disappears at <code class="docutils literal notranslate"><span class="pre">clearing_time</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clearing_time</span></code></p></td>
+<td><p>Nonnegative finite seconds from fault inception; used only for a temporary fault (zero is permitted).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">group</span></code></p></td>
+<td><p>Optional <code class="docutils literal notranslate"><span class="pre">ProtectionDeviceGroup</span></code>. If empty, all active relays, reclosers, and fuses participate.</p></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="VeraGrid database showing the example sequence cases" src="../_images/sequence_cases.png" /></p>
+<p>An inactive fault is reported as skipped; an invalid/missing fault, missing controlled switch, or incompatible switch setting causes that case to fail without stopping other cases.</p>
+<section id="reusing-a-device-group">
+<h3>Reusing a device group<a class="headerlink" href="#reusing-a-device-group" title="Link to this heading"></a></h3>
+<p>Add a <strong>Protection device group</strong> and <strong>Protection group members</strong> in the database (each active member links a group to one relay, recloser, or fuse) and assign the group to any number of cases. Inactive members/devices do not participate, and an empty, invalid, or duplicate-member group fails that case. Leave <code class="docutils literal notranslate"><span class="pre">group</span></code> empty on the <strong>case</strong> (not on the member) to include all active protections. A sequence case is not a primary/backup pair—every participating device may act.</p>
+</section>
+</section>
+<section id="how-a-batch-runs">
+<h2>How a batch runs<a class="headerlink" href="#how-a-batch-runs" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>VeraGrid reads all active sequence cases from the project, resolving each case’s fault and participating devices.</p></li>
+<li><p>A matching, successful short-circuit study is reused; if missing or stale, the driver runs the required prefault power flow(s) and short-circuit study.</p></li>
+<li><p>Each case starts fresh from the original circuit and original solved fault—switch positions, relay timers, and recloser shots never carry over between cases.</p></li>
+<li><p>The driver advances time to the next protection or fault event. Whenever a switch or pole changes, it recalculates the copied circuit’s prefault state and fault currents/voltages before evaluating subsequent decisions.</p></li>
+<li><p>VeraGrid records the trace and final state for each case in one <code class="docutils literal notranslate"><span class="pre">ProtectionSequenceResults</span></code> object.</p></li>
+</ol>
+<p>A case status of <code class="docutils literal notranslate"><span class="pre">success</span></code> means the sequence was calculated, not that the scheme is coordinated or the fault was cleared. Always check the events, final states, and study log.</p>
+</section>
+<section id="timing-and-equipment-behavior">
+<h2>Timing and equipment behavior<a class="headerlink" href="#timing-and-equipment-behavior" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Relays:</strong> Enabled elements evaluate measured quantities against their settings (see <a class="reference internal" href="protection_coordination.html"><span class="std std-doc">Protection coordination</span></a> for curves and ANSI elements), accumulate operating fractions across current changes, and reset according to their instantaneous or electromechanical reset configuration. <code class="docutils literal notranslate"><span class="pre">breaker_time</span></code> is added to relay trip time.</p></li>
+<li><p><strong>Fuses:</strong> In a phase-domain sequence, each pole accumulates melting independently, latches its clearing interval at melting, and opens only its corresponding switch pole. Fuses require <strong>distinct, active, initially closed, non-reduced switches with finite nonzero impedance</strong> and <strong>phase-domain faults</strong> (<code class="docutils literal notranslate"><span class="pre">method</span> <span class="pre">=</span> <span class="pre">phases</span></code>).</p></li>
+<li><p><strong>Reclosers:</strong> Follow <code class="docutils literal notranslate"><span class="pre">fast_shots</span></code> (and instantaneous stages on shot 1) before switching to delayed curves, track <code class="docutils literal notranslate"><span class="pre">reclose_count</span></code> open intervals (<code class="docutils literal notranslate"><span class="pre">interval_1</span></code>–<code class="docutils literal notranslate"><span class="pre">interval_4</span></code>), report <strong>lockout</strong> if attempts are exhausted, and reset after <code class="docutils literal notranslate"><span class="pre">reset_time</span></code> below pickup. Optional <code class="docutils literal notranslate"><span class="pre">voltage_reclose_enabled</span></code> waits for the supervised bus to meet <code class="docutils literal notranslate"><span class="pre">voltage_reclose_threshold</span></code> before timing the open interval. Each recloser requires a dedicated controlled switch.</p></li>
+</ul>
+</section>
+<section id="using-the-interface">
+<h2>Using the interface<a class="headerlink" href="#using-the-interface" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Configure network switches, fault events, and protection devices.</p></li>
+<li><p>In <strong>Model → Database → Protection</strong>, add <strong>Protection sequence cases</strong> referencing existing faults (and optional <strong>Protection device groups</strong>).</p></li>
+<li><p>Run <strong>Protection operation sequence</strong> from the <strong>Short Circuit</strong> toolbar dropdown or <strong>Simulations</strong> menu.</p></li>
+<li><p>In <strong>Results → Protections</strong>, expand a case to inspect its <strong>Event timeline</strong> and switch between <strong>Events</strong>, <strong>Event targets</strong>, <strong>Fault state</strong>, <strong>Switches</strong>, and <strong>Protection devices</strong>.</p></li>
+<li><p>To view final switch states on the schematic, select <strong>Protection operation sequence</strong> in the diagram result selector and choose a case in the combinations tree (<strong>All cases</strong> restores unfiltered tables). Switches display <strong>green/solid</strong> (all closed), <strong>red/dotted</strong> (all open), or <strong>orange/dashed</strong> (partial pole opening); hover for A/B/C pole states.</p></li>
+</ol>
+<p><img alt="VeraGrid Short Circuit toolbar dropdown with protection studies" src="../_images/short_circuit_menu.png" /></p>
+<section id="quick-start-example-permanent-and-temporary-fault">
+<h3>Quick-start example: permanent and temporary fault<a class="headerlink" href="#quick-start-example-permanent-and-temporary-fault" title="Link to this heading"></a></h3>
+<p>Open <a class="reference download internal" download="" href="../_downloads/d80b47e785fc515eb037ab3786c00032/fuse_recloser.veragrid"><code class="xref download docutils literal notranslate"><span class="pre">Fuse</span> <span class="pre">and</span> <span class="pre">recloser</span> <span class="pre">feeder</span></code></a> (which includes a recloser, a downstream fuse, and three active phase-domain cases) and run <strong>Protection operation sequence</strong>:</p>
+<ul class="simple">
+<li><p><strong>Phase-A permanent case:</strong> recloser trips at <img class="math" src="../_images/math/9ad3729e95bff369bb2faff6b3452f57207ae93e.svg" alt="\approx 0.08\ \mathrm{s}"/>, opens at <img class="math" src="../_images/math/77b1b26495b4a059cc56fda76913537e7b87c2c9.svg" alt="0.11\ \mathrm{s}"/>, recloses at <img class="math" src="../_images/math/5c2cabe21712292114f7bb8dc5e84ab9a0eb1970.svg" alt="0.61\ \mathrm{s}"/>, and the A fuse pole opens at <img class="math" src="../_images/math/4b2f5f6dfd04f957ea769855480d63419dd92792.svg" alt="\approx 0.85\ \mathrm{s}"/>.</p></li>
+<li><p><strong>Temporary <code class="docutils literal notranslate"><span class="pre">0.30</span> <span class="pre">s</span></code> case:</strong> the fault disappears before reclosing, leaving all fuse poles closed.</p></li>
+</ul>
+<p>The companion <a class="reference download internal" download="" href="../_downloads/2fb4dc5055e79b55bd153504f57397ad/relay_coordination.veragrid"><code class="xref download docutils literal notranslate"><span class="pre">Relay</span> <span class="pre">coordination</span> <span class="pre">feeder</span></code></a> contains three sequence-domain fault cases (<code class="docutils literal notranslate"><span class="pre">examples/protection/build_examples.py</span></code> builds both projects).</p>
+</section>
+</section>
+<section id="results-and-persistence">
+<h2>Results and persistence<a class="headerlink" href="#results-and-persistence" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Result type</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ProtectionSequenceCasesReport</span></code></p></td>
+<td><p>Every enabled case, its fault, <code class="docutils literal notranslate"><span class="pre">success</span></code>/<code class="docutils literal notranslate"><span class="pre">skipped</span></code>/<code class="docutils literal notranslate"><span class="pre">failed</span></code>/<code class="docutils literal notranslate"><span class="pre">cancelled</span></code> status, diagnostic, clearing assumption, and final fault state</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ProtectionSequenceReport</span></code></p></td>
+<td><p>Ordered event labels and times in seconds, identified by case and fault</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ProtectionSequenceFinalState</span></code></p></td>
+<td><p>Fault presence and possible energization per case (<code class="docutils literal notranslate"><span class="pre">0</span></code> with valid flag <code class="docutils literal notranslate"><span class="pre">False</span></code> when unavailable)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ProtectionSequenceSwitchStates</span></code></p></td>
+<td><p>Final A/B/C switch states per case (<code class="docutils literal notranslate"><span class="pre">1</span></code> = closed, <code class="docutils literal notranslate"><span class="pre">0</span></code> = open)</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">ProtectionSequenceResults</span></code> additionally stores <code class="docutils literal notranslate"><span class="pre">case_idtags</span></code>, <code class="docutils literal notranslate"><span class="pre">case_fault_idtags</span></code>, <code class="docutils literal notranslate"><span class="pre">case_names</span></code>, <code class="docutils literal notranslate"><span class="pre">case_fault_names</span></code>, <code class="docutils literal notranslate"><span class="pre">case_group_idtags</span></code>, <code class="docutils literal notranslate"><span class="pre">case_status</span></code>, <code class="docutils literal notranslate"><span class="pre">case_errors</span></code>, <code class="docutils literal notranslate"><span class="pre">case_clearing_times</span></code>, <code class="docutils literal notranslate"><span class="pre">case_temporary_fault</span></code>, <code class="docutils literal notranslate"><span class="pre">case_fault_states</span></code>, <code class="docutils literal notranslate"><span class="pre">case_state_valid</span></code>, <code class="docutils literal notranslate"><span class="pre">participant_case_indices</span></code>, <code class="docutils literal notranslate"><span class="pre">participant_device_idtags</span></code>, <code class="docutils literal notranslate"><span class="pre">event_case_indices</span></code>, <code class="docutils literal notranslate"><span class="pre">switch_case_indices</span></code>, <code class="docutils literal notranslate"><span class="pre">event_device_idtags</span></code>, <code class="docutils literal notranslate"><span class="pre">event_switch_idtags</span></code>, and <code class="docutils literal notranslate"><span class="pre">switch_idtags</span></code>. Use full IDs and case indices for programmatic joins.</p>
+<p>Save projects with <strong>Settings → File → Save results in .veragrid files</strong> to preserve sequence reports across sessions.</p>
+</section>
+<section id="python-api">
+<h2>Python API<a class="headerlink" href="#python-api" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.api</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FileOpen</span><span class="p">,</span> <span class="n">DeviceType</span><span class="p">,</span> <span class="n">PowerFlowOptions</span><span class="p">,</span> <span class="n">ShortCircuitOptions</span><span class="p">,</span> <span class="n">ShortCircuitDriver</span><span class="p">,</span>
+    <span class="n">ProtectionSequenceCase</span><span class="p">,</span> <span class="n">ResultTypes</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.ProtectionCoordination.protection_sequence_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProtectionSequenceDriver</span>
+
+<span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"examples/protection/fuse_recloser.veragrid"</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">FileOpen</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span><span class="o">.</span><span class="n">open</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">case</span> <span class="ow">in</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_elements_by_type</span><span class="p">(</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">ProtectionSequenceCaseDevice</span><span class="p">):</span>
+    <span class="k">case</span><span class="o">.</span><span class="n">active</span> <span class="o">=</span> <span class="kc">False</span>
+
+<span class="n">fault</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">short_circuit_event</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># Phase A to ground, already configured in the example.</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_element</span><span class="p">(</span><span class="n">ProtectionSequenceCase</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Permanent"</span><span class="p">,</span> <span class="n">fault</span><span class="o">=</span><span class="n">fault</span><span class="p">))</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_element</span><span class="p">(</span><span class="n">ProtectionSequenceCase</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Temporary 0.30 s"</span><span class="p">,</span> <span class="n">fault</span><span class="o">=</span><span class="n">fault</span><span class="p">,</span>
+                                        <span class="n">temporary_fault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">clearing_time</span><span class="o">=</span><span class="mf">0.30</span><span class="p">))</span>
+
+<span class="n">fault_study</span> <span class="o">=</span> <span class="n">ShortCircuitDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">ShortCircuitOptions</span><span class="p">(),</span>
+                                 <span class="n">pf_options</span><span class="o">=</span><span class="n">PowerFlowOptions</span><span class="p">(),</span> <span class="n">pf_results</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">pf_results3ph</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">study</span> <span class="o">=</span> <span class="n">ProtectionSequenceDriver</span><span class="p">(</span><span class="n">fault_study</span><span class="p">)</span>
+<span class="n">study</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">study</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">ProtectionSequenceCasesReport</span><span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">study</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">ProtectionSequenceReport</span><span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">study</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">ProtectionSequenceSwitchStates</span><span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">())</span>
+<span class="k">if</span> <span class="n">study</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">has_errors</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">study</span><span class="o">.</span><span class="n">logger</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>To restrict a case to a reusable <code class="docutils literal notranslate"><span class="pre">ProtectionDeviceGroup</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProtectionDeviceGroup</span><span class="p">,</span> <span class="n">ProtectionGroupMember</span>
+
+<span class="n">group</span> <span class="o">=</span> <span class="n">ProtectionDeviceGroup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Feeder protections"</span><span class="p">)</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_element</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">device</span> <span class="ow">in</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_elements_by_type</span><span class="p">(</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">RecloserDevice</span><span class="p">):</span>
+    <span class="n">grid</span><span class="o">.</span><span class="n">add_element</span><span class="p">(</span><span class="n">ProtectionGroupMember</span><span class="p">(</span><span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">device</span> <span class="ow">in</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_elements_by_type</span><span class="p">(</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">FuseDevice</span><span class="p">):</span>
+    <span class="n">grid</span><span class="o">.</span><span class="n">add_element</span><span class="p">(</span><span class="n">ProtectionGroupMember</span><span class="p">(</span><span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">))</span>
+
+<span class="n">grid</span><span class="o">.</span><span class="n">add_element</span><span class="p">(</span><span class="n">ProtectionSequenceCase</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Grouped permanent fault"</span><span class="p">,</span> <span class="n">fault</span><span class="o">=</span><span class="n">fault</span><span class="p">,</span> <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">))</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">ProtectionSequenceDriver(fault_study)</span></code> reads active database cases automatically; passing explicit <code class="docutils literal notranslate"><span class="pre">relays</span></code> and <code class="docutils literal notranslate"><span class="pre">fault_index</span></code> invokes the legacy single-case interface.</p>
+</section>
+<section id="limits-and-troubleshooting">
+<h2>Limits and troubleshooting<a class="headerlink" href="#limits-and-troubleshooting" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>No cases:</strong> Add and enable <code class="docutils literal notranslate"><span class="pre">ProtectionSequenceCase</span></code> entries in the database before running; a fault event alone is not a sequence case.</p></li>
+<li><p><strong>Failed prerequisite:</strong> Check the case report and log; ensure converged prefault power flows, valid bus faults, finite circuit values, and appropriate source impedances.</p></li>
+<li><p><strong>Fuse/phase mismatch:</strong> Per-pole fuse operation requires phase-domain faults (<code class="docutils literal notranslate"><span class="pre">method</span> <span class="pre">=</span> <span class="pre">phases</span></code>) and distinct, non-reduced, finite-impedance switches. Use a <code class="docutils literal notranslate"><span class="pre">ProtectionDeviceGroup</span></code> to exclude unrelated fuses from sequence-domain cases.</p></li>
+<li><p><strong>Mixed fault methods:</strong> Sequence-domain and phase-domain cases can coexist in one batch; each switching recalculation solves the selected case’s method.</p></li>
+<li><p><strong>Approximations:</strong> Does not simulate waveform transients, CT saturation, communications, breaker failure, detailed arcs, or vendor-specific logic. Verify all results and settings against equipment specifications.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="protection_coordination.html" class="btn btn-neutral float-left" title="🛡️ Protection Coordination" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="stochastic_power_flow.html" class="btn btn-neutral float-right" title="🎲 Stochastic power flow" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

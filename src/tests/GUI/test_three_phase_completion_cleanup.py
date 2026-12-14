@@ -7,7 +7,7 @@ from __future__ import annotations
 import pytest
 
 import VeraGridEngine.api as vge
-from VeraGrid.Gui.Main.SubClasses.simulations import SimulationsMain
+from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI as SimulationsMain
 from VeraGrid.Session.session import GcThread, SimulationSession
 from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.enumerations import SimulationTypes
@@ -155,10 +155,11 @@ class _Main:
         while val in self.stuff_running_now:
             self.stuff_running_now.remove(val)
 
-    def update_available_results(self) -> None:
+    def update_available_results(self, completed_study: SimulationTypes | None = None) -> None:
         """
         Simulate a GUI post-processing failure after the worker has finished.
 
+        :param completed_study: Study selected after the worker finishes.
         :return: None.
         """
         if self.fail_post_processing:
@@ -248,13 +249,21 @@ def test_short_circuit_post_cleanup_runs_when_gui_post_processing_fails() -> Non
     assert main.unlocked
 
 
-@pytest.mark.parametrize("sequence", (0, 2))
-@pytest.mark.parametrize("impedance", (0.0, 1e-20))
-def test_three_phase_post_reports_generator_sequence(sequence: int, impedance: float) -> None:
-    """Complete an ideal ground or surface an invalid Z0/Z2 through the GUI.
+@pytest.mark.parametrize("sequence, impedance, connection", (
+    pytest.param(0, 0.0, vge.ShuntConnectionType.GroundedStar, id="zero-z0"),
+    pytest.param(2, 0.0, vge.ShuntConnectionType.GroundedStar, id="zero-z2"),
+    pytest.param(0, 1e-20, vge.ShuntConnectionType.GroundedStar, id="tiny-z0"),
+    pytest.param(2, 1e-20, vge.ShuntConnectionType.GroundedStar, id="tiny-z2"),
+    pytest.param(0, 0.0, vge.ShuntConnectionType.NeutralStar, id="explicit-neutral"),
+))
+def test_three_phase_post_reports_generator_sequence(
+        sequence: int, impedance: float, connection: vge.ShuntConnectionType,
+) -> None:
+    """Show ideal-sequence results or report the unsupported neutral to the user.
 
     :param sequence: Generator impedance sequence to exercise.
-    :param impedance: Zero or a tiny nonzero impedance.
+    :param impedance: Zero or a tiny impedance with the same ideal behavior.
+    :param connection: Grounded star or explicit neutral connection.
     :return: None.
     """
     grid: vge.MultiCircuit = vge.MultiCircuit()
@@ -263,7 +272,7 @@ def test_three_phase_post_reports_generator_sequence(sequence: int, impedance: f
     grid.add_generator(bus=slack, api_obj=vge.Generator())
     generator: vge.Generator = vge.Generator(name="Sequence test generator",
                                            r0=0.01, x0=0.08, r2=0.02, x2=0.10)
-    generator.conn = vge.ShuntConnectionType.GroundedStar
+    generator.conn = connection
     grid.add_generator(bus=pv, api_obj=generator)
     grid.add_line(vge.Line(bus_from=slack, bus_to=pv, r=0.02, x=0.08, r0=0.04, x0=0.16))
     if sequence == 0:
@@ -276,26 +285,22 @@ def test_three_phase_post_reports_generator_sequence(sequence: int, impedance: f
     session: SimulationSession = SimulationSession()
     session.register(driver)
     thread.run()
-    ideal_ground: bool = sequence == 0 and impedance == 0.0
-    if ideal_ground:
-        assert not thread.has_failed()
-        assert driver.results is not None and driver.results.converged
-    else:
-        assert thread.has_failed()
-        assert driver.results is None
 
     main: _Main = _Main(fail_post_processing=False)
     main.session = session
     SimulationsMain.post_power_flow3ph(main)
-    if ideal_ground:
+    if connection == vge.ShuntConnectionType.GroundedStar:
+        assert not thread.has_failed()
+        assert driver.results is not None and driver.results.converged
         assert main.shown_logger is None
         assert main.ui.progress_label.text == "Colouring power flow results in the grid..."
     else:
+        assert thread.has_failed()
+        assert driver.results is None
         assert main.shown_logger is driver.logger
         diagnostic: str = str(main.shown_logger)
-        assert f"Z{sequence} must be finite and nonzero" in diagnostic
+        assert "explicit neutral connection" in diagnostic
         assert generator.name in diagnostic
-        assert f"Check R{sequence}/X{sequence}" in diagnostic
         assert "Is there any slack bus" not in diagnostic
     assert main.stuff_running_now == list()
     assert main.unlocked

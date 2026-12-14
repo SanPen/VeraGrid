@@ -9,6 +9,7 @@ from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.IO.veragrid.zip_interface import get_xml_from_zip, get_xml_content
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 import VeraGridEngine.Devices as gcdev
+from VeraGridEngine.enumerations import DeviceType
 import VeraGridEngine.IO.cim.cim16.cim_devices as cimdev
 from VeraGridEngine.IO.cim.cim16.cim_circuit import CIMCircuit
 from VeraGridEngine.data_logger import DataLogger
@@ -618,9 +619,9 @@ class CIMExport:
             text_file.write(model.get_xml(1))
 
         for i, branch in enumerate(self.circuit.lines):
-            branch_type = getattr(branch, 'branch_type', gcdev.BranchType.Line)
+            branch_type = branch.device_type
 
-            if branch_type == gcdev.BranchType.Line or branch_type == gcdev.BranchType.Branch:
+            if branch_type == DeviceType.LineDevice:
 
                 z_base = (branch.bus_from.Vnom ** 2) / self.circuit.Sbase
 
@@ -651,7 +652,7 @@ class CIMExport:
                 model.parsed_properties['value'] = branch.rate / (branch.bus_from.Vnom * sqrt(3))  # kA
                 text_file.write(model.get_xml(1))
 
-            elif branch_type == gcdev.BranchType.Switch:
+            elif branch_type == DeviceType.SwitchDevice:
 
                 model = cimdev.IdentifiedObject(rdfid=branch.idtag, tpe='Switch', resources=['BaseVoltage'])
                 model.parsed_properties['name'] = branch.name
@@ -661,7 +662,7 @@ class CIMExport:
                 model.parsed_properties['open'] = not branch.active
                 text_file.write(model.get_xml(1))
 
-            elif branch_type == gcdev.BranchType.Reactance:
+            elif branch_type == DeviceType.SeriesReactanceDevice:
                 self.logger.add_warning('Reactance CIM export not implemented yet, exported as a branch', branch.name)
 
                 conn_node_id = 'Reactance_' + str(i)
@@ -717,6 +718,26 @@ class CIMExport:
         text_file.write("</rdf:RDF>")
 
         text_file.close()
+
+
+def _add_cim_bus(elm: object, fallback_name: str, circuit: MultiCircuit, busbar_dict: dict) -> None:
+    """
+    Create a VeraGrid Bus from a CIM16 anchor element and register it in busbar_dict.
+
+    :param elm: CIM16 BusbarSection, TopologicalNode, or ConnectivityNode element
+    :param fallback_name: Fallback bus name when the CIM element has no name
+    :param circuit: Target MultiCircuit
+    :param busbar_dict: Mapping from CIM16 element to created Bus
+    :return: None
+    """
+    voltage = elm.get_voltage() if hasattr(elm, 'get_voltage') else None
+    obj = gcdev.Bus(
+        name=str(elm.name) if getattr(elm, 'name', '') else fallback_name,
+        idtag=elm.uuid,
+        Vnom=voltage if voltage not in (None, 0) else 10,
+    )
+    circuit.add_bus(obj)
+    busbar_dict[elm] = obj
 
 
 class CIMImport:
@@ -784,22 +805,14 @@ class CIMImport:
 
         busbar_dict = dict()
 
-        def add_bus_for(elm, fallback_name: str):
-            voltage = elm.get_voltage() if hasattr(elm, 'get_voltage') else None
-            obj = gcdev.Bus(name=str(elm.name) if getattr(elm, 'name', '') else fallback_name,
-                            idtag=elm.uuid,
-                            Vnom=voltage if voltage not in (None, 0) else 10)
-            circuit.add_bus(obj)
-            busbar_dict[elm] = obj
-
         if 'BusbarSection' in cim.elements_by_type.keys():
             for elm in cim.elements_by_type['BusbarSection']:
-                add_bus_for(elm, fallback_name=elm.rdfid)
+                _add_cim_bus(elm, fallback_name=elm.rdfid, circuit=circuit, busbar_dict=busbar_dict)
 
             return busbar_dict
 
         for elm in cim.elements_by_type.get('TopologicalNode', []):
-            add_bus_for(elm, fallback_name=elm.rdfid)
+            _add_cim_bus(elm, fallback_name=elm.rdfid, circuit=circuit, busbar_dict=busbar_dict)
 
         if busbar_dict:
             self.logger.add_warning(
@@ -808,7 +821,7 @@ class CIMImport:
             return busbar_dict
 
         for elm in cim.elements_by_type.get('ConnectivityNode', []):
-            add_bus_for(elm, fallback_name=elm.rdfid)
+            _add_cim_bus(elm, fallback_name=elm.rdfid, circuit=circuit, busbar_dict=busbar_dict)
 
         if busbar_dict:
             self.logger.add_warning(

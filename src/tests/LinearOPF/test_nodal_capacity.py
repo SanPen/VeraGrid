@@ -5,7 +5,7 @@
 import copy
 import os
 import VeraGridEngine.api as gce
-from VeraGridEngine.Simulations.OPF.Formulations.linear_opf_ts import run_linear_opf_ts
+from VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_ts import run_linear_opf_ts
 from VeraGridEngine.Simulations.NodalCapacity.nodal_capacity_driver import NodalCapacityDriver
 from VeraGridEngine.Simulations.NodalCapacity.nodal_capacity_options import NodalCapacityOptions
 from VeraGridEngine.Simulations.NodalCapacity.nodal_capacity_ts_driver import NodalCapacityTimeSeriesDriver
@@ -25,7 +25,8 @@ def test_linear_ncap_load_hosting_snapshot():
                                    dispatch_mode=gce.OpfDispatchMode.NodalCapacity,
                                    time_indices=None,
                                    nodal_capacity_sign=-1.0,
-                                   capacity_nodes_idx=np.array([10, 11]))
+                                   capacity_nodes_idx=np.array([10, 11]),
+                                   scn_idx=0)
 
     print('P nodal capacity: ', res.nodal_capacity_vars.P)
     print('P generators: ', res.gen_vars.p)
@@ -48,12 +49,14 @@ def test_linear_ncap_is_invariant_to_slack_choice():
                                         dispatch_mode=gce.OpfDispatchMode.NodalCapacity,
                                         time_indices=None,
                                         nodal_capacity_sign=-1.0,
-                                        capacity_nodes_idx=np.array([10, 11]))
+                                        capacity_nodes_idx=np.array([10, 11]),
+                                        scn_idx=0)
     alt_res, model = run_linear_opf_ts(grid=alt_grid,
                                        dispatch_mode=gce.OpfDispatchMode.NodalCapacity,
                                        time_indices=None,
                                        nodal_capacity_sign=-1.0,
-                                       capacity_nodes_idx=np.array([10, 11]))
+                                       capacity_nodes_idx=np.array([10, 11]),
+                                       scn_idx=0)
 
     assert np.allclose(base_res.nodal_capacity_vars.P, alt_res.nodal_capacity_vars.P, rtol=1e-5, atol=1e-5)
 
@@ -66,12 +69,14 @@ def test_linear_ncap_sign_controls_injection_vs_load():
                                         dispatch_mode=gce.OpfDispatchMode.NodalCapacity,
                                         time_indices=None,
                                         nodal_capacity_sign=-1.0,
-                                        capacity_nodes_idx=np.array([10, 11]))
+                                        capacity_nodes_idx=np.array([10, 11]),
+                                        scn_idx=0)
     gen_res, model = run_linear_opf_ts(grid=grid,
                                        dispatch_mode=gce.OpfDispatchMode.NodalCapacity,
                                        time_indices=None,
                                        nodal_capacity_sign=1.0,
-                                       capacity_nodes_idx=np.array([10, 11]))
+                                       capacity_nodes_idx=np.array([10, 11]),
+                                       scn_idx=0)
 
     assert np.all(load_res.nodal_capacity_vars.P > 0.0)
     assert np.all(gen_res.nodal_capacity_vars.P > 0.0)
@@ -87,10 +92,12 @@ def test_linear_ncap_three_selected_buses_have_generation_and_load_hosting():
     gen_drv = NodalCapacityDriver(
         grid=grid,
         options=NodalCapacityOptions(capacity_nodes_idx=cap_buses, nodal_capacity_sign=1.0),
+        scn_idx=0,
     )
     load_drv = NodalCapacityDriver(
         grid=grid,
         options=NodalCapacityOptions(capacity_nodes_idx=cap_buses, nodal_capacity_sign=-1.0),
+        scn_idx=0,
     )
 
     gen_res = gen_drv.linear_opf(remote=True)
@@ -112,11 +119,13 @@ def test_linear_ncap_time_series_reports_per_bus_values():
         grid=grid,
         options=NodalCapacityOptions(capacity_nodes_idx=cap_buses, nodal_capacity_sign=1.0),
         time_indices=np.array([0]),
+        scn_idx=0,
     )
     load_drv = NodalCapacityTimeSeriesDriver(
         grid=grid,
         options=NodalCapacityOptions(capacity_nodes_idx=cap_buses, nodal_capacity_sign=-1.0),
         time_indices=np.array([0]),
+        scn_idx=0,
     )
 
     gen_res = gen_drv.linear_opf(remote=True)

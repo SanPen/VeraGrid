@@ -15,13 +15,13 @@ from VeraGridEngine.Utils.Symbolic.symbolic import Var
 def get_line_phasor_rms_template(vfactory: VarFactory, name="Line_phasor_rms_template") -> RmsModelTemplate:
     """
     Get the phasor-based RMS template model of the Line using current balance.
-    
+
     This template uses phasor representation (Vr, Vi) for voltages and outputs
     currents directly for current balance equations:
     - Current: I = Y * (Vf - Vt) + Ysh * V
-    
+
     Where V = Vr + j*Vi and Y = g + j*b
-    
+
     :param vfactory: Variable factory for creating variables
     :param name: Name of the template
     :return: RmsModelTemplate with phasor-based line current equations
@@ -65,7 +65,7 @@ def get_line_phasor_rms_template(vfactory: VarFactory, name="Line_phasor_rms_tem
     Vif = inputs[1]
     Vrt = inputs[2]
     Vit = inputs[3]
-    
+
     # Apply existing virtual taps to both the series and physical half-shunt.
     gff = (g + gsh / 2) / (vtap_f * vtap_f)
     bff = (b + bsh / 2) / (vtap_f * vtap_f)

@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: MPL-2.0
 from __future__ import annotations
 
-from typing import List, Union
+from typing import Dict, List, Union
 
 import numpy as np
 
@@ -47,6 +47,10 @@ class CatalogueOptimizationProblem(BlackBoxProblemTemplate):
         "branches",
         "pools",
         "snapshots",
+        "_working_grid",
+        "_working_branches",
+        "_working_pools",
+        "_working_snapshots",
         "pf_options",
         "vm_cost",
         "vm_max",
@@ -57,12 +61,14 @@ class CatalogueOptimizationProblem(BlackBoxProblemTemplate):
         "branches_cost",
         "Sbase",
         "fBase",
+        "scn_idx",
     )
 
     def __init__(self,
                  grid: MultiCircuit,
                  pf_options: PowerFlowOptions,
                  selected_branches: List[Branch],
+                 scn_idx: int,
                  voltage_tolerance: float = 0.1) -> None:
         """
         Constructor.
@@ -71,6 +77,7 @@ class CatalogueOptimizationProblem(BlackBoxProblemTemplate):
         :param pf_options: power flow options used to evaluate each candidate combination.
         :param selected_branches: branches the user has pre-selected on the schematic. Only AC `Line`
             and `Transformer2W` instances are considered; other branch types are ignored with a warning.
+        :param scn_idx: Scenario column used by every candidate power-flow evaluation.
         :param voltage_tolerance: relative voltage tolerance used to match templates with branches
             (e.g. 0.1 for 10%).
         :raises ValueError: if no branch survives the categorization filter (every selection ends up
@@ -116,6 +123,32 @@ class CatalogueOptimizationProblem(BlackBoxProblemTemplate):
         for branch in kept_branches:
             self.snapshots.append(take_snapshot(branch=branch))
 
+        # Keep an isolated working copy for objective evaluations so the caller's grid stays immutable.
+        self._working_grid: MultiCircuit = grid.copy()
+        working_branches_by_id: Dict[str, Branch] = dict()
+        for line_elm in self._working_grid.lines:
+            working_branches_by_id[line_elm.idtag] = line_elm
+        for tr_elm in self._working_grid.transformers2w:
+            working_branches_by_id[tr_elm.idtag] = tr_elm
+
+        working_templates_by_id: Dict[str, Template] = dict()
+        for tmpl_list in (
+            self._working_grid.overhead_line_types,
+            self._working_grid.underground_cable_types,
+            self._working_grid.sequence_line_types,
+            self._working_grid.transformer_types,
+        ):
+            for tmpl in tmpl_list:
+                working_templates_by_id[tmpl.idtag] = tmpl
+
+        self._working_branches: List[Branch] = [working_branches_by_id[b.idtag] for b in kept_branches]
+        self._working_pools: List[List[Template]] = [
+            [working_templates_by_id[t.idtag] for t in pool] for pool in kept_pools
+        ]
+        self._working_snapshots: List[Union[LineSnapshot, TransformerSnapshot]] = [
+            take_snapshot(branch=b) for b in self._working_branches
+        ]
+
         # Decision-variable bounds: integer index in [0, len(pool) - 1] for each slot.
         # We override the floats produced by the base class with proper integer bounds.
         self.x_min = np.zeros(self.x_dim, dtype=int)
@@ -123,6 +156,7 @@ class CatalogueOptimizationProblem(BlackBoxProblemTemplate):
 
         # Power flow options (reused across every evaluation).
         self.pf_options: PowerFlowOptions = pf_options
+        self.scn_idx: int = scn_idx
 
         # Pre-compute the cost / threshold arrays used by the score functions.
         # These do not change between evaluations, so we compute them once.
@@ -187,11 +221,18 @@ class CatalogueOptimizationProblem(BlackBoxProblemTemplate):
         """
         return np.array([branch.name for branch in self.branches])
 
-    def _apply_combination(self, x: IntVec) -> float:
+    def _apply_combination_to(
+        self,
+        x: IntVec,
+        target_branches: List[Branch],
+        target_pools: List[List[Template]],
+    ) -> float:
         """
-        Apply the chosen template to every branch of the problem and return the total capex.
+        Apply the chosen template to every branch in ``target_branches`` and return total capex.
 
-        :param x: integer decision vector with `x[i]` indexing the template within `pools[i]`.
+        :param x: integer decision vector with `x[i]` indexing the template within `target_pools[i]`.
+        :param target_branches: branches to mutate (working copy during optimization, or original on accept).
+        :param target_pools: matching template pools for ``target_branches``.
         :return: cumulative capex of all the applied templates (currency units).
         """
         # Sum of capex across every applied template; this is the financial objective.
@@ -204,14 +245,14 @@ class CatalogueOptimizationProblem(BlackBoxProblemTemplate):
             slot_idx: int = int(x[i])
             if slot_idx < 0:
                 slot_idx = 0
-            elif slot_idx > len(self.pools[i]) - 1:
-                slot_idx = len(self.pools[i]) - 1
+            elif slot_idx > len(target_pools[i]) - 1:
+                slot_idx = len(target_pools[i]) - 1
             else:
                 pass
 
             # Pick the chosen template and the corresponding branch.
-            chosen_template: Template = self.pools[i][slot_idx]
-            branch: Branch = self.branches[i]
+            chosen_template: Template = target_pools[i][slot_idx]
+            branch: Branch = target_branches[i]
 
             # Apply the template; the right overload is selected based on the branch type.
             if isinstance(branch, Line):
@@ -234,9 +275,22 @@ class CatalogueOptimizationProblem(BlackBoxProblemTemplate):
 
         return total_capex
 
-    def _restore_baseline(self) -> None:
+    def apply_combination(self, x: IntVec) -> float:
         """
-        Restore every branch to its baseline state captured at construction time.
+        Apply the chosen template to every branch on the original grid and return the total capex.
+
+        :param x: integer decision vector with `x[i]` indexing the template within `pools[i]`.
+        :return: cumulative capex of all the applied templates (currency units).
+        """
+        return self._apply_combination_to(
+            x=x,
+            target_branches=self.branches,
+            target_pools=self.pools,
+        )
+
+    def restore_baseline(self) -> None:
+        """
+        Restore every branch on the original grid to its baseline state captured at construction time.
         """
         # Iterate over the pre-computed snapshots and reapply the original values.
         for snapshot in self.snapshots:
@@ -244,13 +298,16 @@ class CatalogueOptimizationProblem(BlackBoxProblemTemplate):
 
     def _evaluate_power_flow(self) -> TechnoEconomicScores:
         """
-        Run a power flow on the current grid state and return a `TechnoEconomicScores` populated
+        Run a power flow on the working grid copy and return a `TechnoEconomicScores` populated
         with the four technical scores (capex/opex are filled in by the caller).
 
         :return: techno-economic scores with the technical fields populated.
         """
         # Run a fresh PF driver each time; reusing one across evaluations would risk stale state.
-        driver = PowerFlowDriver(grid=self.grid, options=self.pf_options)
+        driver = PowerFlowDriver(
+            grid=self._working_grid,
+            options=self.pf_options,
+        )
         driver.run()
 
         scores = TechnoEconomicScores()
@@ -290,10 +347,14 @@ class CatalogueOptimizationProblem(BlackBoxProblemTemplate):
         :return: array of six objective values.
         """
         try:
-            # Step 1: apply templates and accumulate capex.
-            total_capex: float = self._apply_combination(x=x)
+            # Step 1: apply templates to the isolated working copy and accumulate capex.
+            total_capex: float = self._apply_combination_to(
+                x=x,
+                target_branches=self._working_branches,
+                target_pools=self._working_pools,
+            )
 
-            # Step 2: run the power flow against the mutated grid.
+            # Step 2: run the power flow against the working copy.
             scores: TechnoEconomicScores = self._evaluate_power_flow()
 
             # Step 3: fill in the financial scores; opex is not used at this stage.
@@ -303,7 +364,8 @@ class CatalogueOptimizationProblem(BlackBoxProblemTemplate):
             # Snapshot the result before reverting so we still hold the values.
             result: Vec = scores.arr()
         finally:
-            # Always revert: leaking modified branches across evaluations would invalidate the search.
-            self._restore_baseline()
+            # Always revert the working copy: leaking modified branches across evaluations would invalidate the search.
+            for snapshot in self._working_snapshots:
+                snapshot.restore()
 
         return result

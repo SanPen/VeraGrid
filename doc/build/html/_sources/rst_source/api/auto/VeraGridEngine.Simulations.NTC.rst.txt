@@ -4,6 +4,14 @@ VeraGridEngine.Simulations.NTC package
 Submodules
 ----------
 
+VeraGridEngine.Simulations.NTC.ntc\_compact module
+--------------------------------------------------
+
+.. automodule:: VeraGridEngine.Simulations.NTC.ntc_compact
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.Simulations.NTC.ntc\_driver module
 -------------------------------------------------
 
@@ -16,14 +24,6 @@ VeraGridEngine.Simulations.NTC.ntc\_opf module
 ----------------------------------------------
 
 .. automodule:: VeraGridEngine.Simulations.NTC.ntc_opf
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
-VeraGridEngine.Simulations.NTC.ntc\_opf\_strict module
-------------------------------------------------------
-
-.. automodule:: VeraGridEngine.Simulations.NTC.ntc_opf_strict
    :members:
    :show-inheritance:
    :undoc-members:

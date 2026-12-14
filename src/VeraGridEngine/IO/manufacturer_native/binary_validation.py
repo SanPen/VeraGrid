@@ -349,7 +349,7 @@ def _inspect_elf(data: bytes) -> Tuple[str, ...]:
     return tuple(dependencies)
 
 
-def _inspect_native_binary(path: Path,
+def inspect_native_binary(path: Path,
                            platform: IeeeCigreDllPlatform,
                            maximum_size: int) -> Tuple[int, Tuple[str, ...]]:
     """Validate format, architecture and declared dependencies without loading code.

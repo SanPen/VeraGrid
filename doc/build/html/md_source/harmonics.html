@@ -1,0 +1,396 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌊 Three-phase harmonics &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="📏 Linear analysis" href="linear_analysis.html" />
+    <link rel="prev" title="🔥 Power flow" href="power_flow.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">🌊 Three-phase harmonics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#quick-start">1. Quick start</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#spectrum-catalogue">Spectrum catalogue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spectrum-editor">Spectrum editor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#assign-spectra-to-devices">Assign spectra to devices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#select-orders-and-run">Select orders and run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#results-and-plots">Results and plots</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#model-and-equations">2. Model and equations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#fundamental-operating-point">2.1 Fundamental operating point</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#frequency-domain-network">2.2 Frequency-domain network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#frequency-approximations">2.3 Frequency approximations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#total-harmonic-distortion">2.4 Total harmonic distortion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#device-data-and-limitations">3. Device data and limitations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#generator-impedances-and-slack-sources">Generator impedances and slack sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#other-restrictions">Other restrictions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#python-example">4. Python example</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">🌊 Three-phase harmonics</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/md_source/harmonics.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="three-phase-harmonics">
+<h1>🌊 Three-phase harmonics<a class="headerlink" href="#three-phase-harmonics" title="Link to this heading"></a></h1>
+<p>The <strong>Harmonics 3ph</strong> study calculates steady-state voltages and branch currents at selected frequencies using the network’s three-phase representation. It first runs a three-phase power flow to establish the fundamental operating point, initializes harmonic current sources from the connected devices’ spectra, and solves a separate linear network for each requested order. A previous power-flow result is not required.</p>
+<p>This is a frequency-domain harmonic study, not a time-domain waveform simulation. It is useful for investigating the effect of specified harmonic current injections, unbalanced phases, neutral currents, and frequency-dependent network impedances. The results depend on the spectrum, grounding, connections, and impedance data supplied to the model; a converged calculation alone does not validate those inputs.</p>
+<section id="quick-start">
+<h2>1. Quick start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Open or construct a grid with a valid three-phase power-flow model and a slack bus in each energized island. Configure the snapshot and <strong>Settings → Pf</strong> power-flow options. The harmonics study runs this power flow itself.</p></li>
+<li><p>In <strong>Simulations → Add default catalogue</strong>, expand <strong>Harmonic spectra</strong>, select templates and choose <strong>Import models</strong>. Alternatively, create a spectrum in <strong>Model → Database → Templates → Harmonic spectrum</strong>.</p></li>
+<li><p>Select a spectrum in the database and open its editor from the row’s context menu. Enter the harmonic order, magnitude relative to the fundamental current, and phase angle for each point. Press <strong>OK</strong> to apply the changes.</p></li>
+<li><p>Select the devices that emit harmonics in the database and assign a spectrum using their <code class="docutils literal notranslate"><span class="pre">harmonic_spectrum</span></code> property. The <strong>Harmonics</strong> property filter brings the relevant properties into view.</p></li>
+<li><p>Under <strong>Settings → Pf → Harmonics</strong>, keep <strong>Use orders from device spectra</strong> enabled, or clear it and select the orders to solve from the list. Individual fractional orders can be added with the numeric control and <strong>+</strong> button.</p></li>
+<li><p>Choose <strong>Harmonics 3ph</strong> from the power-flow toolbar button group, or from <strong>Simulations</strong>. Inspect the log if the study reports an error or warning.</p></li>
+<li><p>Open <strong>Results → Harmonics 3ph</strong>, expand <strong>Bus</strong> or <strong>Branch</strong>, and select a phase-specific result. Plot the displayed table with no cell selection to plot all its columns, or select cells to plot a subset.</p></li>
+</ol>
+<section id="spectrum-catalogue">
+<h3>Spectrum catalogue<a class="headerlink" href="#spectrum-catalogue" title="Link to this heading"></a></h3>
+<p><img alt="The catalogue selection dialog with the harmonic spectra expanded" src="../_images/harmonics_catalogue.png" /></p>
+<p>The catalogue supplies ideal 6-pulse and 12-pulse converter examples and the <code class="docutils literal notranslate"><span class="pre">default</span></code>, <code class="docutils literal notranslate"><span class="pre">defaultload</span></code>, <code class="docutils literal notranslate"><span class="pre">defaultgen</span></code>, <code class="docutils literal notranslate"><span class="pre">pwm6</span></code>, <code class="docutils literal notranslate"><span class="pre">dc6</span></code>, and <code class="docutils literal notranslate"><span class="pre">linear</span></code> examples. Importing a template adds an editable spectrum to the circuit; devices reference that circuit object. A single spectrum can be shared by multiple devices, so editing it changes the inputs used by every device referencing it.</p>
+<p>The ideal converter examples use characteristic orders <img class="math" src="../_images/math/b4917bad463a3877aa5c93174e042cc2f3ed55d5.svg" alt="h=6k\pm1"/> or <img class="math" src="../_images/math/ef9006d1e5a2d0e1af591cb04f11fb83f91e160a.svg" alt="h=12k\pm1"/>, <img class="math" src="../_images/math/182ee687ccd15e27e57af138b5abb8eecbbd8687.svg" alt="1/h"/> magnitudes and zero angles. The other examples are derived from the default spectra in the OpenDSS-C source, with their angles normalized to the fundamental. These are <strong>illustrations, not manufacturer data</strong>. In particular, <code class="docutils literal notranslate"><span class="pre">linear</span></code> contains no harmonic entries. Use measured or equipment-specific spectra whenever possible.</p>
+</section>
+<section id="spectrum-editor">
+<h3>Spectrum editor<a class="headerlink" href="#spectrum-editor" title="Link to this heading"></a></h3>
+<p><img alt="The harmonic spectrum editor, with orders, magnitudes, angles, and a magnitude plot" src="../_images/harmonics_spectrum_editor.png" /></p>
+<p>Each table row defines one component:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Order</strong></p></td>
+<td><p>Frequency divided by the fundamental frequency. The value must be finite and greater than 1. Fractional orders represent interharmonics.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Magnitude (pu)</strong></p></td>
+<td><p>Non-negative finite magnitude relative to the device’s solved fundamental current. For example, <code class="docutils literal notranslate"><span class="pre">0.20</span></code> means 20% of that current.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Angle (degrees)</strong></p></td>
+<td><p>Finite phase angle of the complex spectrum multiplier, in degrees relative to its fundamental-current reference.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Use <strong>+</strong> to add a row and <strong>−</strong> to remove selected rows. Orders must be unique within a spectrum. The plot shows the entered magnitudes; it does not show the network response. <strong>OK</strong> saves the edits to the spectrum object. Closing the editor without accepting leaves it unchanged.</p>
+</section>
+<section id="assign-spectra-to-devices">
+<h3>Assign spectra to devices<a class="headerlink" href="#assign-spectra-to-devices" title="Link to this heading"></a></h3>
+<p><img alt="The load database with the Harmonics property filter" src="../_images/harmonics_device_assignment.png" /></p>
+<p>In <strong>Model → Database</strong>, select an injection type and set its <code class="docutils literal notranslate"><span class="pre">harmonic_spectrum</span></code> reference using the cell selector. The current implementation initializes spectra on active, connected loads, current injections, fixed-power static generators, and supported synchronous generators. A spectrum on a load represents current absorbed by the load; a generator spectrum represents current injected into the network. Connection and phase settings affect how those currents enter the network.</p>
+<p>The same property is present on other injection devices, but assigning a spectrum to an unsupported active device does <strong>not</strong> make it a supported harmonic source; the study reports an error. A spectrum assigned to a generator at a slack bus is ignored with a warning because the present harmonic slack model is an ideal zero-harmonic-voltage boundary.</p>
+</section>
+<section id="select-orders-and-run">
+<h3>Select orders and run<a class="headerlink" href="#select-orders-and-run" title="Link to this heading"></a></h3>
+<p><img alt="Power-flow settings with the Harmonics order selection" src="../_images/harmonics_settings.png" /></p>
+<ul class="simple">
+<li><p>With <strong>Use orders from device spectra</strong> checked, the study collects the distinct orders from active connected devices with spectra. At least one order must be available.</p></li>
+<li><p>With it unchecked, the study solves the checked entries in the list. Use the numeric field and <strong>+</strong> to add another order, including a fractional one; highlight entries and use <strong>−</strong> to remove them. At least one entry must be checked.</p></li>
+<li><p>An assigned spectrum contributes zero source current at a selected order it does not contain. Specifying an order alone does not create a harmonic source.</p></li>
+</ul>
+<p>The selected order <img class="math" src="../_images/math/4c120f773ab4e1c59ad2bd44aae969ce24dd190a.svg" alt="h"/> corresponds to <img class="math" src="../_images/math/3bbb8f1e0d20656a710462dcc3d1ed475af1ae80.svg" alt="f_h=h f_1"/>, where <img class="math" src="../_images/math/0464a071da3203b9d565701f510a766ae52f3016.svg" alt="f_1"/> is the circuit fundamental frequency. For example, order 5 is 250 Hz on a 50 Hz circuit. The fundamental power-flow solver, tolerance and other applicable options are taken from the same <strong>Pf</strong> settings page.</p>
+</section>
+<section id="results-and-plots">
+<h3>Results and plots<a class="headerlink" href="#results-and-plots" title="Link to this heading"></a></h3>
+<p><img alt="Harmonic bus-voltage results grouped by device type" src="../_images/harmonics_results.png" /></p>
+<p>The screenshot shows an illustrative IEEE 9-bus case using example spectra and assumed machine impedances. Its values are not a validated equipment study; unusually large values require checking the inputs and possible resonance.</p>
+<p>Results are grouped as follows:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Group</p></th>
+<th class="head"><p>Available values</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Bus</strong></p></td>
+<td><p>Voltage magnitude and angle for N, A, B and C; voltage THD for A, B and C.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Branch</strong></p></td>
+<td><p>From- and to-terminal current magnitude, angle and current THD for N, A, B and C.</p></td>
+</tr>
+</tbody>
+</table>
+<p>For magnitude and angle, rows are the simulated orders and columns are the matching buses or branches. Voltages and currents are in per unit; angles are in degrees. THD tables have one row and one column per asset, in percent. The voltage reference is the corresponding fundamental phase voltage; current THD uses the matching fundamental terminal current. THD is undefined and displayed as <code class="docutils literal notranslate"><span class="pre">NaN</span></code> when the reference magnitude is effectively zero. Ideal switches eliminated during topology reduction can also have undefined terminal-current results.</p>
+<p>The plot button uses all displayed columns and rows when no table cells are selected. Selecting cells restricts the plotted rows and columns. Zero values remain valid plotted values. A table containing only undefined values cannot produce a meaningful curve.</p>
+<p><img alt="Plot of phase A bus voltages against harmonic order" src="../_images/harmonics_plot.png" /></p>
+</section>
+</section>
+<section id="model-and-equations">
+<h2>2. Model and equations<a class="headerlink" href="#model-and-equations" title="Link to this heading"></a></h2>
+<section id="fundamental-operating-point">
+<h3>2.1 Fundamental operating point<a class="headerlink" href="#fundamental-operating-point" title="Link to this heading"></a></h3>
+<p>The study runs <code class="docutils literal notranslate"><span class="pre">PowerFlowDriver3Ph</span></code> on the circuit, including the applicable network and control options. It stops if that solution fails. The converged conductor voltages and device operating currents initialize the harmonic sources; the fundamental itself is not one of the requested harmonic orders.</p>
+<p>For a component at order <img class="math" src="../_images/math/4c120f773ab4e1c59ad2bd44aae969ce24dd190a.svg" alt="h"/>, let <img class="math" src="../_images/math/08062515cf83768772614aba8a6f563cf59f21c9.svg" alt="I_1=|I_1|e^{j\theta_1}"/> be the appropriate fundamental device current and let the spectrum entry be <img class="math" src="../_images/math/08807e628b262ff9034ab236dadd08ba07039da1.svg" alt="m_h e^{j\phi_h}"/>. The current reference used in the implementation is</p>
+<div class="math">
+<p><img src="../_images/math/1bcc2f4ca2490eaa006cf2176e45e3f003d151b9.svg" alt="I_h = |I_1|\,m_h\,e^{j(h\theta_1+\phi_h)}."/></p>
+</div><p>The sign and connection map that branch current into network injections. For delta-connected devices, the spectrum is applied to the AB, BC and CA branch currents before conversion to phase-terminal currents. Explicit-neutral star connections include the corresponding neutral return current. This is a prescribed-current spectrum, not a nonlinear device model that recalculates the spectrum from the distorted waveform.</p>
+</section>
+<section id="frequency-domain-network">
+<h3>2.2 Frequency-domain network<a class="headerlink" href="#frequency-domain-network" title="Link to this heading"></a></h3>
+<p>For each requested order, VeraGrid rebuilds the applicable admittance stamps at <img class="math" src="../_images/math/508ab02726cb5777218f4d19d6ab7b5929756760.svg" alt="f_h"/> and solves the network in conductor coordinates. Conceptually, after applying the fixed boundary voltages and retaining connected conductors,</p>
+<div class="math">
+<p><img src="../_images/math/6c73ba6d57576e38a86ad553f943e0b0ac1723f0.svg" alt="Y_{uu}(h)V_u(h)=I_u(h)-Y_{uk}(h)V_k(h)."/></p>
+</div><p>Here <img class="math" src="../_images/math/9b444cf6329a14140aee8ff5a06ff30772cc1c2f.svg" alt="u"/> denotes unknown conductors and <img class="math" src="../_images/math/9630132210b904754c9ab272b61cb527d12263ca.svg" alt="k"/> prescribed conductors. The current implementation sets the slack harmonic voltage to zero. The phase-domain formulation retains unbalance and the supported neutral, transformer connection and physical tower mutual-coupling models; it is not a positive-sequence-only harmonic solve. Each order is solved independently: harmonic-frequency coupling and nonlinear iteration are not modeled.</p>
+</section>
+<section id="frequency-approximations">
+<h3>2.3 Frequency approximations<a class="headerlink" href="#frequency-approximations" title="Link to this heading"></a></h3>
+<p>The frequency models are approximations built from the available fundamental-frequency data:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Element</p></th>
+<th class="head"><p>Current approximation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Lines and coupled tower sections</p></td>
+<td><p>Series resistance stays constant and inductive reactance scales with <img class="math" src="../_images/math/4c120f773ab4e1c59ad2bd44aae969ce24dd190a.svg" alt="h"/>; shunt susceptance scales with <img class="math" src="../_images/math/4c120f773ab4e1c59ad2bd44aae969ce24dd190a.svg" alt="h"/>. Mutual terms are rebuilt together before inversion. Skin effect and frequency-dependent earth return are not modeled.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Transformers and windings</p></td>
+<td><p>Stamps are rebuilt at the requested order using the winding connections and the implemented frequency scaling. The model is not a measured broadband transformer equivalent.</p></td>
+</tr>
+<tr class="row-even"><td><p>Series reactors and non-reduced switches</p></td>
+<td><p>Inductive reactance scales with <img class="math" src="../_images/math/4c120f773ab4e1c59ad2bd44aae969ce24dd190a.svg" alt="h"/>; a capacitive series reactance scales as <img class="math" src="../_images/math/182ee687ccd15e27e57af138b5abb8eecbbd8687.svg" alt="1/h"/>. Mixed inductive/capacitive sequence data requiring a more specific model are rejected.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Shunts and compiled load admittances</p></td>
+<td><p>Conductance stays constant. Capacitive susceptance scales with <img class="math" src="../_images/math/4c120f773ab4e1c59ad2bd44aae969ce24dd190a.svg" alt="h"/>; inductive susceptance scales as <img class="math" src="../_images/math/182ee687ccd15e27e57af138b5abb8eecbbd8687.svg" alt="1/h"/>. Unsupported mixed-sign phase data are rejected.</p></td>
+</tr>
+<tr class="row-even"><td><p>Non-slack synchronous generators</p></td>
+<td><p>Positive-, negative-, and, when grounded, zero-sequence impedances are included, with resistance held constant and reactance scaled with <img class="math" src="../_images/math/4c120f773ab4e1c59ad2bd44aae969ce24dd190a.svg" alt="h"/>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>These assumptions can materially change the predicted impedance and resonance. Validate them, especially at high orders and near resonances, against measurements or suitable frequency-dependent equipment data.</p>
+</section>
+<section id="total-harmonic-distortion">
+<h3>2.4 Total harmonic distortion<a class="headerlink" href="#total-harmonic-distortion" title="Link to this heading"></a></h3>
+<p>For a voltage or current component with nonzero fundamental magnitude <img class="math" src="../_images/math/08fe31609cd48800a8b44af61f352242fc327578.svg" alt="X_1"/>, the displayed THD over the <strong>calculated integer harmonic orders</strong> is</p>
+<div class="math">
+<p><img src="../_images/math/6a5fb6c3e32886f22e5b826ab429abca05779830.svg" alt="\mathrm{THD}_{X}=100\frac{\sqrt{\sum_{h\in H_\mathrm{integer}}|X_h|^2}}{|X_1|}\;\%."/></p>
+</div><p>Only calculated integer orders of at least 2 are included. Interharmonics appear in their own result rows but are excluded from THD. An interharmonic-only study produces undefined THD. Changing the selected harmonic range can change the reported THD; this value is not automatically a compliance assessment.</p>
+</section>
+</section>
+<section id="device-data-and-limitations">
+<h2>3. Device data and limitations<a class="headerlink" href="#device-data-and-limitations" title="Link to this heading"></a></h2>
+<section id="generator-impedances-and-slack-sources">
+<h3>Generator impedances and slack sources<a class="headerlink" href="#generator-impedances-and-slack-sources" title="Link to this heading"></a></h3>
+<p>Active non-slack synchronous generators require finite, nonzero <strong>positive-sequence</strong> (<code class="docutils literal notranslate"><span class="pre">R1</span></code>, <code class="docutils literal notranslate"><span class="pre">X1</span></code>) and <strong>negative-sequence</strong> (<code class="docutils literal notranslate"><span class="pre">R2</span></code>, <code class="docutils literal notranslate"><span class="pre">X2</span></code>) impedance pairs. A grounded-star machine additionally requires a finite, nonzero <strong>zero-sequence</strong> pair (<code class="docutils literal notranslate"><span class="pre">R0</span></code>, <code class="docutils literal notranslate"><span class="pre">X0</span></code>). An individual resistance may be zero if the pair’s reactance is nonzero. These are per-unit network inputs; use data on the correct system base. The very small default placeholders do not constitute usable harmonic impedance data. Generator and connection properties can be inspected with the <strong>Harmonics</strong> filter.</p>
+<p>The slack boundary currently has zero harmonic voltage. Spectra assigned to slack-bus generators are ignored with a warning; the solver does not yet recover an individual slack generator’s fundamental terminal current or model that source behind a finite harmonic impedance. Removing such a spectrum eliminates the warning, but also means that generator is not represented as a harmonic emitter. An explicit upstream harmonic voltage or a finite source equivalent is not currently provided by this study.</p>
+<p>For a voltage-controlled non-slack generator with a spectrum, its individual solved reactive output must be available. Cases where the fundamental solver cannot unambiguously recover that individual output are rejected. Unsupported asynchronous generator models and unsupported injection types with spectra are also rejected rather than silently modeled.</p>
+</section>
+<section id="other-restrictions">
+<h3>Other restrictions<a class="headerlink" href="#other-restrictions" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>The current source initialization supports grounded-star, explicit-neutral-star and delta load connections; unsupported connections are reported.</p></li>
+<li><p>Controlled static-generator models are not yet supported by the harmonic study. The study currently rejects circuits containing DC lines, HVDC, VSC or UPFC branches without harmonic frequency models.</p></li>
+<li><p>Every solved island needs an appropriate source boundary. Missing connected phases, invalid source voltages, singular networks and unsupported neutral arrangements can stop the study.</p></li>
+<li><p>Impedance frequency dependence is approximate. The study does not model frequency-coupled converters, broadband cable/transformer measurements, or skin-effect/earth-return variation.</p></li>
+<li><p>Spectrum orders and magnitudes must be finite; orders must be greater than one and unique, and magnitudes must be non-negative. Assigning a spectrum is necessary to create its source, but is not a substitute for the fundamental device and network data.</p></li>
+</ul>
+</section>
+<section id="troubleshooting">
+<h3>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Message or symptom</p></th>
+<th class="head"><p>What to check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Fundamental three-phase power flow did not converge</p></td>
+<td><p>Run and inspect the three-phase power flow, then correct topology, voltages, grounding, device settings or solver options.</p></td>
+</tr>
+<tr class="row-odd"><td><p>No harmonic orders are defined</p></td>
+<td><p>Assign a nonempty spectrum to an active connected device, or select explicit orders in the Harmonics settings.</p></td>
+</tr>
+<tr class="row-even"><td><p>Generator requires finite nonzero positive and negative sequence impedances</p></td>
+<td><p>Enter valid <code class="docutils literal notranslate"><span class="pre">R1/X1</span></code> and <code class="docutils literal notranslate"><span class="pre">R2/X2</span></code> pairs on the appropriate system base; also check <code class="docutils literal notranslate"><span class="pre">R0/X0</span></code> for a grounded machine. Do not assume the default near-zero placeholders are measured impedances.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Spectrum on slack generator ignored</p></td>
+<td><p>This source is not included as a harmonic emitter under the present ideal slack model. Inspect and remove its assignment only if that is appropriate for the study.</p></td>
+</tr>
+<tr class="row-even"><td><p>THD is <code class="docutils literal notranslate"><span class="pre">NaN</span></code></p></td>
+<td><p>Check the fundamental reference magnitude and whether integer harmonic orders were calculated. Neutral current may have a zero fundamental denominator.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Large harmonic voltages</p></td>
+<td><p>Check spectrum units, per-unit bases, sequence impedances and grounding; inspect the frequency response and resonance. A numerically converged solution is not proof of realistic input data.</p></td>
+</tr>
+<tr class="row-even"><td><p>No curve / selected values cannot be plotted</p></td>
+<td><p>Check that the displayed table contains finite values. Without selected cells the entire displayed table is plotted, including zeros.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="python-example">
+<h2>4. Python example<a class="headerlink" href="#python-example" title="Link to this heading"></a></h2>
+<p>The driver accepts the circuit, optional fundamental power-flow options, and an optional NumPy array of explicit orders. The example assumes the project already contains supported spectra and valid three-phase network data:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">open_file</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResultTypes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.Harmonics3phase.harmonic_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Harmonics3phaseDriver</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.PowerFlow.power_flow_options</span><span class="w"> </span><span class="kn">import</span> <span class="n">PowerFlowOptions</span>
+
+<span class="n">grid</span> <span class="o">=</span> <span class="n">open_file</span><span class="p">(</span><span class="s2">"my_grid.veragrid"</span><span class="p">)</span>
+<span class="n">driver</span> <span class="o">=</span> <span class="n">Harmonics3phaseDriver</span><span class="p">(</span>
+    <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+    <span class="n">options</span><span class="o">=</span><span class="n">PowerFlowOptions</span><span class="p">(),</span>
+    <span class="n">selected_orders</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">,</span> <span class="mf">11.0</span><span class="p">]),</span>
+<span class="p">)</span>
+<span class="n">driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="c1"># Inspect warnings as well as errors before interpreting the results.</span>
+<span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">driver</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">entries</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">severity</span><span class="p">,</span> <span class="n">entry</span><span class="o">.</span><span class="n">msg</span><span class="p">,</span> <span class="n">entry</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+
+<span class="n">results</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">results</span>
+<span class="n">voltage_a</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">HarmonicVoltageMagnitudeA</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Orders:"</span><span class="p">,</span> <span class="n">voltage_a</span><span class="o">.</span><span class="n">index_c</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Buses:"</span><span class="p">,</span> <span class="n">voltage_a</span><span class="o">.</span><span class="n">cols_c</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Voltage magnitudes (pu):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">voltage_a</span><span class="o">.</span><span class="n">data_c</span><span class="p">)</span>
+
+<span class="n">current_b</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">HarmonicCurrentFromMagnitudeB</span><span class="p">)</span>
+<span class="n">voltage_thd_a</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">HarmonicVoltageTHDA</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Omit <code class="docutils literal notranslate"><span class="pre">selected_orders</span></code> to use the union of device-spectrum orders. The raw complex arrays are <code class="docutils literal notranslate"><span class="pre">results.voltage</span></code>, <code class="docutils literal notranslate"><span class="pre">results.current_from</span></code> and <code class="docutils literal notranslate"><span class="pre">results.current_to</span></code>, shaped <code class="docutils literal notranslate"><span class="pre">(number</span> <span class="pre">of</span> <span class="pre">orders,</span> <span class="pre">4</span> <span class="pre">×</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">assets)</span></code> with interleaved N, A, B, C conductors. The <code class="docutils literal notranslate"><span class="pre">fundamental</span></code> and <code class="docutils literal notranslate"><span class="pre">fundamental_current_from/to</span></code> arrays retain the references used for THD. <code class="docutils literal notranslate"><span class="pre">driver.fundamental_results</span></code> holds the internally calculated three-phase power-flow result.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="power_flow.html" class="btn btn-neutral float-left" title="🔥 Power flow" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="linear_analysis.html" class="btn btn-neutral float-right" title="📏 Linear analysis" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

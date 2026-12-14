@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""Reviewed numeric machine/controller CON orders, ModelLibrary 35.2 data sheets.
+"""Reviewed numeric machine/controller CON orders.
 
 These layouts use BUS, quoted MODEL, ID followed by CONs; models with ICON or
 remote-signal headers need their own grammar and must not be inferred here.
@@ -17,6 +17,7 @@ def standard_dyr_parameters(model: str) -> tuple[str, ...] | None:
     :return: Named CON layout, or None for a model needing another reviewed schema.
     """
     layouts: dict[str, tuple[str, ...]] = dict(
+        CSVGN1=('K', 'T1', 'T2', 'T3', 'T4', 'T5', 'RMIN', 'VMAX', 'VMIN', 'CBASE'),
         GENTRA=('Tdo1', 'H', 'D', 'Xd', 'Xq', 'Xd1', 'S10', 'S12', 'AF'),
         GENSAE=('Tdo1', 'Tdo2', 'Tqo2', 'H', 'D', 'Xd', 'Xq', 'Xd1', 'Xd2', 'Xl', 'S10', 'S12'),
         GENROE=('Tdo1', 'Tdo2', 'Tqo1', 'Tqo2', 'H', 'D', 'Xd', 'Xq', 'Xd1', 'Xq1', 'Xd2', 'Xl', 'S10', 'S12'),

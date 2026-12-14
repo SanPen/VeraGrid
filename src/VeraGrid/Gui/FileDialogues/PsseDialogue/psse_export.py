@@ -16,7 +16,7 @@ from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.enumerations import FileType, PsseTopologyExportMode, PsseExportMode
 
 if TYPE_CHECKING:
-    from VeraGrid.Gui.Main.SubClasses.io import IoMain
+    from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
 
 
 class PsseExportDialogue(QtWidgets.QDialog):
@@ -24,7 +24,7 @@ class PsseExportDialogue(QtWidgets.QDialog):
     Dialogue to export the active circuit to PSSE RAW or RAWX.
     """
 
-    def __init__(self, app: IoMain) -> None:
+    def __init__(self, app: VeraGridMainGUI) -> None:
         """
         Build the PSS/E export dialogue.
 
@@ -38,7 +38,7 @@ class PsseExportDialogue(QtWidgets.QDialog):
         self.setWindowTitle(self.tr('PSS/e export'))
         self.setModal(True)
 
-        self.app: IoMain = app
+        self.app: VeraGridMainGUI = app
 
         self.logger: Logger = Logger()
 
@@ -254,7 +254,7 @@ class PsseExportDialogue(QtWidgets.QDialog):
 
         # Keep the default save path aligned with the active grid name so the
         # user gets deterministic archive or file names without extra typing.
-        default_name: str = os.path.join(self.app.project_directory, self.app.ui.grid_name_line_edit.text())
+        default_name: str = os.path.join(self.app.project_directory, self.app.settings_window.get_grid_name())
         file_filter: str = self.get_dialogue_file_filter(export_mode=export_mode, file_tpe=file_tpe)
         selected_file_name, type_selected = QtWidgets.QFileDialog.getSaveFileName(self,
                                                                                    self.tr('Export to PSS/e'),
@@ -276,7 +276,8 @@ class PsseExportDialogue(QtWidgets.QDialog):
                     file_type=file_tpe,
                     psse_topology_mode=topology_mode,
                     psse_export_mode=export_mode,
-                    t_idx=selected_t_idx
+                    t_idx=selected_t_idx,
+                    scn_idx=self.app.database_tab.get_time_series_scn_idx(),
                 )
             )
 

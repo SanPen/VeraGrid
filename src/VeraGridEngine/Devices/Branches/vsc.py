@@ -489,37 +489,6 @@ class VSC(BranchParent):
                               alpha=0.0033,
                               device_type=DeviceType.VscDevice)
 
-        # TODO SANPEN: this is making the ntc test fail
-        # if bus_from is not None and bus_dc_n is not None and bus_to is not None:
-        #     if bus_from.is_dc and bus_dc_n.is_dc and not bus_to.is_dc:
-        #         # self._bus_dc_p = bus_dc_p
-        #         # self._bus_dc_n = bus_dc_n
-        #         # self._bus_ac = bus_ac
-        #
-        #         # self._cn_dc_p = cn_dc_p
-        #         # self._cn_dc_n = cn_dc_n
-        #         # self._cn_ac = cn_ac
-        #
-        #         self._bus_from = bus_from
-        #         self._bus_dc_n = bus_dc_n
-        #         self._bus_to = bus_to
-        #
-        #     else:
-        #         raise Exception('Impossible connecting a VSC device here. '
-        #                         'VSC devices must be connected between 1 AC and 2 DC buses')
-        # else:
-        #     # self._bus_dc_p = None
-        #     # self._bus_dc_n = None
-        #     # self._bus_ac = None
-        #
-        #     # self._cn_dc_p = None
-        #     # self._cn_dc_n = None
-        #     # self._cn_ac = None
-        #
-        #     self._bus_from = None
-        #     self._bus_dc_n = None
-        #     self._bus_to = None
-
         # the VSC must only connect from an DC to a AC bus
         # this connectivity sense is done to keep track with the articles that set it
         # from -> DC
@@ -633,14 +602,14 @@ class VSC(BranchParent):
                 raise Exception(str(type(value)) + 'not supported to be set into a _bus_from')
 
     @property
-    def bus_dc_n(self) -> Bus:
+    def bus_dc_n(self) -> Bus | None:
         """
         Get the DC negative bus
         """
         return self._bus_dc_n
 
     @bus_dc_n.setter
-    def bus_dc_n(self, value: Bus):
+    def bus_dc_n(self, value: Bus | None) -> None:
         if value is None:
             self._bus_dc_n = value
         else:
@@ -791,12 +760,14 @@ class VSC(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a profile')
 
-    def get_control1_at(self, t: int | None) -> ConverterControlType:
+    def get_control1_at(self, t: int | None, scn_idx: int) -> ConverterControlType:
         """
+
         :param t:
+        :param scn_idx:
         :return:
         """
-        return get_at(self.control1, self.control1_prof, t)
+        return get_at(self.control1, self.control1_prof, t, scn_idx)
 
     @property
     def control2(self):
@@ -840,12 +811,12 @@ class VSC(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a profile')
 
-    def get_control2_at(self, t: int | None) -> ConverterControlType:
+    def get_control2_at(self, t: int | None, scn_idx: int) -> ConverterControlType:
         """
         :param t:
         :return:
         """
-        return get_at(self.control2, self.control2_prof, t)
+        return get_at(self.control2, self.control2_prof, t, scn_idx)
 
     @property
     def fault_control(self):
@@ -877,12 +848,12 @@ class VSC(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a profile')
 
-    def get_fault_control_at(self, t: int | None) -> ConverterControlType:
+    def get_fault_control_at(self, t: int | None, scn_idx: int) -> ConverterControlType:
         """
         :param t:
         :return:
         """
-        return get_at(self.fault_control, self.fault_control_prof, t)
+        return get_at(self.fault_control, self.fault_control_prof, t, scn_idx)
 
     @property
     def control1_val(self):
@@ -914,12 +885,12 @@ class VSC(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a profile')
 
-    def get_control1_val_at(self, t: int | None) -> float:
+    def get_control1_val_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.control1_val, self.control1_val_prof, t)
+        return get_at(self.control1_val, self.control1_val_prof, t, scn_idx)
 
     @property
     def control2_val(self):
@@ -951,12 +922,12 @@ class VSC(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a profile')
 
-    def get_control2_val_at(self, t: int | None) -> float:
+    def get_control2_val_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.control2_val, self.control2_val_prof, t)
+        return get_at(self.control2_val, self.control2_val_prof, t, scn_idx)
 
     @property
     def control1_val_min(self) -> float:
@@ -1032,12 +1003,12 @@ class VSC(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a profile')
 
-    def get_control1_val_droop_at(self, t: int | None) -> float:
+    def get_control1_val_droop_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.control1_val_droop, self.control1_val_droop_prof, t)
+        return get_at(self.control1_val_droop, self.control1_val_droop_prof, t, scn_idx)
 
     @property
     def control1_droop_val(self) -> float:
@@ -1075,12 +1046,12 @@ class VSC(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a profile')
 
-    def get_control1_droop_val_at(self, t: int | None) -> float:
+    def get_control1_droop_val_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.control1_droop_val, self.control1_droop_val_prof, t)
+        return get_at(self.control1_droop_val, self.control1_droop_val_prof, t, scn_idx)
 
     @property
     def control1_droop_val_min(self) -> float:
@@ -1194,12 +1165,12 @@ class VSC(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a profile')
 
-    def get_control2_val_droop_at(self, t: int | None) -> float:
+    def get_control2_val_droop_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.control2_val_droop, self.control2_val_droop_prof, t)
+        return get_at(self.control2_val_droop, self.control2_val_droop_prof, t, scn_idx)
 
     @property
     def control2_droop_val(self) -> float:
@@ -1237,12 +1208,12 @@ class VSC(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a profile')
 
-    def get_control2_droop_val_at(self, t: int | None) -> float:
+    def get_control2_droop_val_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.control2_droop_val, self.control2_droop_val_prof, t)
+        return get_at(self.control2_droop_val, self.control2_droop_val_prof, t, scn_idx)
 
     @property
     def control2_droop_val_min(self) -> float:
@@ -1311,12 +1282,12 @@ class VSC(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a profile')
 
-    def get_control1_dev_at(self, t: int | None) -> Bus | BranchParent | None:
+    def get_control1_dev_at(self, t: int | None, scn_idx: int) -> Bus | BranchParent | None:
         """
         :param t:
         :return:
         """
-        return get_at(self.control1_dev, self.control1_dev_prof, t)
+        return get_at(self.control1_dev, self.control1_dev_prof, t, scn_idx)
 
     @property
     def control2_dev(self):
@@ -1347,12 +1318,12 @@ class VSC(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a profile')
 
-    def get_control2_dev_at(self, t: int | None) -> Bus | BranchParent | None:
+    def get_control2_dev_at(self, t: int | None, scn_idx: int) -> Bus | BranchParent | None:
         """
         :param t:
         :return:
         """
-        return get_at(self.control2_dev, self.control2_dev_prof, t)
+        return get_at(self.control2_dev, self.control2_dev_prof, t, scn_idx)
 
     def get_coordinates(self) -> List[Tuple[float, float]]:
         """

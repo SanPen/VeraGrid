@@ -19,6 +19,7 @@ from VeraGridEngine.Simulations.EMT.problems.emt_problem_template import (
     EmtProblemTemplate,
     get_solver_forced_event_time,
     resolve_solver_boundary_step,
+    prepare_solver_boundary_interval,
     resolve_solver_boundary_updater,
 )
 from VeraGridEngine.Utils.emt_boundary_update_wrapper import BoundaryUpdateWrapper
@@ -28,9 +29,9 @@ from VeraGridEngine.Utils.Symbolic.symbolic import Var, Const, Expr, BinOp, UnOp
 from VeraGridEngine.Utils.Symbolic.jit_compiler import EquationCompiler
 
 from VeraGridEngine.Utils.Symbolic.diagnostic import (with_newton_diagnostics, NewtonDiagnosticsConfig,
-                                                       NewtonSolveContext, dense_lstsq_fallback,
-                                                        sparse_lsqr_fallback, maybe_check_index1,
-                                                        maybe_apply_backtracking)
+                                                       NewtonSolveContext, NewtonTraceCollector,
+                                                       dense_lstsq_fallback, sparse_lsqr_fallback,
+                                                       maybe_check_index1, maybe_apply_backtracking)
 from VeraGridEngine.Simulations.driver_template import DummySignal
 from VeraGridEngine.basic_structures import Vec, Mat, IntVec, CscMat
 
@@ -1156,6 +1157,9 @@ class JitSymbolicSolver:
         first_failed_time_s: float = float("nan")
         failed_substep_times_s: list[float] = list()
         completed_samples: int = 1
+        accepted_history_required: bool = (isinstance(self.problem, EmtProblemTemplate)
+                                           and self.problem.requires_accepted_steps_only)
+        history_step_rejected: bool = False
 
         for i in range(self.steps):
 
@@ -1237,11 +1241,15 @@ class JitSymbolicSolver:
                     boundary_eval_time = float(t_curr)
                     if forced_event_time is not None:
                         boundary_eval_time -= min(1.0e-10, 0.5 * h_eff)
-                    state_event_retry_time = active_boundary_updater.update(
-                        boundary_eval_time,
-                        x_prev,
-                        full_params,
-                    )
+                    one_sided: bool = effective_method == DynamicIntegrationMethod.DaeBackEuler
+                    if boundary_eval_time != t_curr and isinstance(self.problem, EmtProblemTemplate):
+                        state_event_retry_time = self.problem.update_trial_boundary(
+                            active_boundary_updater, float(t_curr), boundary_eval_time, x_prev, full_params,
+                            one_sided, boundary_capabilities)
+                    else:
+                        state_event_retry_time = prepare_solver_boundary_interval(
+                            active_boundary_updater, boundary_eval_time, x_prev, full_params,
+                            one_sided, boundary_capabilities)
                     ev_params[:] = full_params[:len(ev_params)]
 
                 x_iter[:] = x_prev
@@ -1327,7 +1335,7 @@ class JitSymbolicSolver:
                             )
 
                     ctx.res_norm_inf = float(res_norm_inf)
-                    if trace_collector is not None and hasattr(trace_collector, "record_residual_vector"):
+                    if isinstance(trace_collector, NewtonTraceCollector):
                         trace_collector.record_residual_vector(
                             ctx=ctx,
                             residual=res,
@@ -1499,8 +1507,12 @@ class JitSymbolicSolver:
                 else:
                     pass
 
-                # A rejected BDF2 candidate must not consume startup or history.
-                if method == DynamicIntegrationMethod.DaeBDF2 and not substep_converged:
+                # Do not publish a rejected sample when the next history step
+                # depends on a contiguous sequence of accepted boundaries.
+                if not substep_converged and accepted_history_required and state_event_retry_time is None:
+                    history_step_rejected = True
+                    break
+                elif method == DynamicIntegrationMethod.DaeBDF2 and not substep_converged:
                     break
                 else:
                     pass
@@ -1583,7 +1595,7 @@ class JitSymbolicSolver:
 
 
 
-            if method == DynamicIntegrationMethod.DaeBDF2 and not converged:
+            if history_step_rejected or (method == DynamicIntegrationMethod.DaeBDF2 and not converged):
                 break
             else:
                 pass
@@ -1608,7 +1620,7 @@ class JitSymbolicSolver:
             failed_substep_times_s=list(failed_substep_times_s),
         )
 
-        if method == DynamicIntegrationMethod.DaeBDF2:
+        if accepted_history_required or method == DynamicIntegrationMethod.DaeBDF2:
             return self.t[:completed_samples].copy(), self.y[:completed_samples, :].copy(), self.dy[:completed_samples, :].copy(), well_initialized, converged
         else:
             return self.t, self.y, self.dy, well_initialized, converged

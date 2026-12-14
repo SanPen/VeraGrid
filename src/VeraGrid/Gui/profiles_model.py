@@ -10,8 +10,15 @@ from typing import Any, Dict, List, Union
 from PySide6 import QtCore, QtWidgets
 from warnings import warn
 
-from VeraGridEngine.Devices.Parents.editable_device import EditableDevice
-from VeraGridEngine.Devices.Profiles.profile_device import ProfileDevice
+from VeraGridEngine.Devices.Parents.editable_device import EditableDevice, GCProp
+from VeraGridEngine.Devices.Profiles import (
+    AnyProfile,
+    ProfileBool,
+    ProfileDevice,
+    ProfileEnum,
+    ProfileFloat,
+    ProfileInt,
+)
 from VeraGridEngine.Devices.types import ALL_DEV_TYPES
 from VeraGridEngine.enumerations import DeviceType
 from VeraGrid.Gui.gui_functions import (BoolCheckboxDelegate, ComboDelegate, TextDelegate, FloatDelegate, ComplexDelegate)
@@ -95,6 +102,7 @@ class ProfilesModel(WrappableTableModel):
                  device_type: DeviceType,
                  magnitude: str,
                  data_format,
+                 scn_idx: int,
                  dictionary_of_lists: Dict[Any, List[ALL_DEV_TYPES]] | None,
                  parent,
                  max_undo_states=100):
@@ -104,12 +112,13 @@ class ProfilesModel(WrappableTableModel):
         :param device_type: string with Load, StaticGenerator, etc...
         :param magnitude: magnitude to display 'S', 'P', etc...
         :param data_format:
+        :param scn_idx: Stochastic scenario column displayed by this model.
         :param parent: Parent object: the QTableView object
         :param max_undo_states:
         """
         WrappableTableModel.__init__(self, parent)
 
-        self.parent = parent
+        self.parent_view = parent
 
         self.data_format = data_format
 
@@ -118,6 +127,9 @@ class ProfilesModel(WrappableTableModel):
         self.device_type = device_type
 
         self.magnitude = magnitude
+
+        # A profile table represents exactly one scenario column at a time.
+        self.scn_idx: int = scn_idx
 
         self.dictionary_of_lists: Dict[Any, List[ALL_DEV_TYPES]] = dictionary_of_lists if dictionary_of_lists is not None else dict()
 
@@ -149,38 +161,38 @@ class ProfilesModel(WrappableTableModel):
 
             if delegate_objects is not None:
                 delegate = ComboDelegate(
-                    parent=self.parent,
+                    parent=self.parent_view,
                     objects=[None] + delegate_objects,
                     object_names=["None"] + [x.name for x in delegate_objects],
                 )
-                self.parent.setItemDelegate(delegate)
+                self.parent_view.setItemDelegate(delegate)
             else:
-                self.parent.setItemDelegate(None)
+                self.parent_view.setItemDelegate(None)
 
         elif self.data_format is bool:
-            delegate = BoolCheckboxDelegate(self.parent)
-            self.parent.setItemDelegate(delegate)
+            delegate = BoolCheckboxDelegate(self.parent_view)
+            self.parent_view.setItemDelegate(delegate)
 
         elif isinstance(self.data_format, type) and issubclass(self.data_format, Enum):
             # Have a dropdown for enum magnitudes like control modes
             members = list(self.data_format)
-            delegate = ComboDelegate(self.parent, members, [str(m) for m in members])
-            self.parent.setItemDelegate(delegate)
+            delegate = ComboDelegate(self.parent_view, members, [str(m) for m in members])
+            self.parent_view.setItemDelegate(delegate)
 
         elif self.data_format is float:
-            delegate = FloatDelegate(self.parent)
-            self.parent.setItemDelegate(delegate)
+            delegate = FloatDelegate(self.parent_view)
+            self.parent_view.setItemDelegate(delegate)
 
         elif self.data_format is str:
-            delegate = TextDelegate(self.parent)
-            self.parent.setItemDelegate(delegate)
+            delegate = TextDelegate(self.parent_view)
+            self.parent_view.setItemDelegate(delegate)
 
         elif self.data_format is complex:
-            delegate = ComplexDelegate(self.parent)
-            self.parent.setItemDelegate(delegate)
+            delegate = ComplexDelegate(self.parent_view)
+            self.parent_view.setItemDelegate(delegate)
 
         else:
-            self.parent.setItemDelegate(None)
+            self.parent_view.setItemDelegate(None)
 
     def _get_reference_profile(self) -> object | None:
         """
@@ -231,7 +243,7 @@ class ProfilesModel(WrappableTableModel):
         else:
             return QtCore.Qt.ItemFlag.ItemIsEnabled | QtCore.Qt.ItemFlag.ItemIsSelectable
 
-    def rowCount(self, parent: QtCore.QModelIndex = None) -> int:
+    def rowCount(self, parent: QtCore.QModelIndex = QtCore.QModelIndex()) -> int:
         """
         Get number of rows
         :param parent:
@@ -257,21 +269,22 @@ class ProfilesModel(WrappableTableModel):
         if index.isValid():
             c: int = index.column()
             r: int = index.row()
-            profile_attr_name: str = self.elements[c].properties_with_profile[self.magnitude]
-            profile: Any = getattr(self.elements[c], profile_attr_name)
+            profile: Any = self.elements[c].get_profile(self.magnitude)
+            if profile is None:
+                return None
 
             if role == QtCore.Qt.ItemDataRole.DisplayRole:
                 if self.data_format is bool:
                     return ""
                 else:
-                    return str(profile[r])
+                    return str(profile[r, self.scn_idx])
 
             elif role == QtCore.Qt.ItemDataRole.EditRole:
-                return profile[r]
+                return profile[r, self.scn_idx]
 
             elif role == QtCore.Qt.ItemDataRole.CheckStateRole:
                 if self.data_format is bool:
-                    if bool(profile[r]):
+                    if bool(profile[r, self.scn_idx]):
                         return QtCore.Qt.CheckState.Checked
                     else:
                         return QtCore.Qt.CheckState.Unchecked
@@ -296,15 +309,16 @@ class ProfilesModel(WrappableTableModel):
         c: int = index.column()
         if c not in self.non_editable_indices:
             r: int = index.row()
-            profile_attr_name: str = self.elements[index.column()].properties_with_profile[self.magnitude]
-            profile: Any = getattr(self.elements[index.column()], profile_attr_name)
+            profile: Any = self.elements[c].get_profile(self.magnitude)
+            if profile is None:
+                return False
 
             if role == QtCore.Qt.ItemDataRole.CheckStateRole and self.data_format is bool:
                 value = value == QtCore.Qt.CheckState.Checked or value == int(QtCore.Qt.CheckState.Checked.value)
             else:
                 pass
 
-            profile[r] = value
+            profile[r, self.scn_idx] = value
             self.dataChanged.emit(
                 index,
                 index,
@@ -333,7 +347,7 @@ class ProfilesModel(WrappableTableModel):
         :return:
         """
 
-        if self._hide_headers_mode is True:
+        if self._hide_headers_mode:
             return None
 
         if role == QtCore.Qt.ItemDataRole.DisplayRole:
@@ -390,13 +404,16 @@ class ProfilesModel(WrappableTableModel):
             if (len(parsed_rows) == 1 and len(parsed_rows[0]) == 1 and
                     selected_rows is not None and selected_cols is not None and
                     len(selected_rows) * len(selected_cols) > 1):
-                try:
-                    val2 = formatter(parsed_rows[0][0])
+                raw_single_val: str = parsed_rows[0][0]
+                if isinstance(formatter, type):
+                    try:
+                        formatter(raw_single_val)
+                        parsed = True
+                    except ValueError:
+                        warn("could not parse '" + str(raw_single_val) + "'")
+                        parsed = False
+                else:
                     parsed = True
-                except ValueError:
-                    warn("could not parse '" + str(parsed_rows[0][0]) + "'")
-                    parsed = False
-                    val2 = ''
 
                 if parsed:
                     selected_row: int
@@ -404,14 +421,17 @@ class ProfilesModel(WrappableTableModel):
                     for selected_col in selected_cols:
                         if selected_col < n:
                             prof = self.elements[selected_col].get_profile(magnitude=self.magnitude)
-                            arr = prof.toarray()
                             for selected_row in selected_rows:
                                 if selected_row < nt:
                                     mod_cols.append(selected_col)
-                                    arr[selected_row] = val2
+                                    self._assign_pasted_profile_value(
+                                        prof=prof,
+                                        row_idx=selected_row,
+                                        raw_val=raw_single_val,
+                                        formatter=formatter,
+                                    )
                                 else:
                                     print('Out of profile bounds')
-                            prof.set(arr)
                         else:
                             print('Out of profile bounds')
                 else:
@@ -431,26 +451,62 @@ class ProfilesModel(WrappableTableModel):
 
                     c2 = c + col_idx
 
-                    try:
-                        val2 = formatter(val)
+                    if isinstance(formatter, type):
+                        try:
+                            formatter(val)
+                            parsed = True
+                        except ValueError:
+                            warn("could not parse '" + str(val) + "'")
+                            parsed = False
+                    else:
                         parsed = True
-                    except ValueError:
-                        warn("could not parse '" + str(val) + "'")
-                        parsed = False
-                        val2 = ''
 
                     if parsed:
                         if c2 < n and r2 < nt:
                             mod_cols.append(c2)
                             prof = self.elements[c2].get_profile(magnitude=self.magnitude)
-                            arr = prof.toarray()
-                            arr[r2] = val2
-                            prof.set(arr)
+                            self._assign_pasted_profile_value(
+                                prof=prof,
+                                row_idx=r2,
+                                raw_val=val,
+                                formatter=formatter,
+                            )
                         else:
                             print('Out of profile bounds')
 
         else:
             # there are no elements
+            pass
+
+    def _assign_pasted_profile_value(
+            self,
+            prof: AnyProfile | None,
+            row_idx: int,
+            raw_val: str,
+            formatter: object,
+    ) -> None:
+        """
+        Assign one parsed clipboard value into a typed profile cell.
+
+        :param prof: Target profile instance or ``None``.
+        :param row_idx: Target row index.
+        :param raw_val: Raw clipboard string.
+        :param formatter: Registered property type or enum descriptor.
+        :return: None.
+        """
+        if prof is None:
+            return
+        elif isinstance(prof, ProfileFloat):
+            prof[row_idx, self.scn_idx] = float(raw_val)
+        elif isinstance(prof, ProfileInt):
+            prof[row_idx, self.scn_idx] = int(raw_val)
+        elif isinstance(prof, ProfileBool):
+            prof[row_idx, self.scn_idx] = bool(raw_val)
+        elif isinstance(prof, ProfileDevice):
+            prof[row_idx, self.scn_idx] = raw_val
+        elif isinstance(prof, ProfileEnum) and isinstance(formatter, type) and issubclass(formatter, Enum):
+            prof[row_idx, self.scn_idx] = formatter(raw_val)
+        else:
             pass
 
     def copy_to_clipboard(self,
@@ -498,9 +554,8 @@ class ProfilesModel(WrappableTableModel):
             for c, column_index in enumerate(col_indices):
                 names[c] = self.elements[column_index].name
                 prof = self.elements[column_index].get_profile(self.magnitude)
-                arr = prof.toarray().astype(str)
                 for row_position, row_index in enumerate(row_indices):
-                    values[row_position, c] = arr[row_index]
+                    values[row_position, c] = str(prof[row_index, self.scn_idx]) if prof is not None else ""
 
             # header first
             if include_headers:
@@ -535,10 +590,9 @@ class ProfilesModel(WrappableTableModel):
         data = dict()
 
         for col in columns:
-            # profile_property = self.elements[col].properties_with_profile[self.magnitude]
-            # data[col] = getattr(self.elements[col], profile_property).copy()
-            data[col] = self.elements[col].get_profile(self.magnitude)
-            # TODO: check if devices do not have a profile
+            profile = self.elements[col].get_profile(self.magnitude)
+            if profile is not None:
+                data[col] = profile
 
         self.history.add_state(action_name, data)
 
@@ -549,8 +603,9 @@ class ProfilesModel(WrappableTableModel):
         :return:
         """
         for col, array in data.items():
-            profile_property = self.elements[col].properties_with_profile[self.magnitude]
-            setattr(self.elements[col], profile_property, array)
+            prop = self.elements[col].registered_properties.get(self.magnitude, None)
+            if prop is not None:
+                self.elements[col].set_profile(prop=prop, arr=array)
 
     def undo(self):
         """

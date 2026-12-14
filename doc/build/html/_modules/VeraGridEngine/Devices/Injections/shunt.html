@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Devices.Injections.shunt &mdash; VeraGrid 6.4.4 documentation</title>
+  <title>VeraGridEngine.Devices.Injections.shunt &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=f2c0b4ab"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -44,9 +44,11 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -54,11 +56,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -68,15 +75,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/rms_simulations.html">📝 RMS simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/small_signal_stability.html">Small-Signal Stability Analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/emt_simulations.html">🔬 EMT simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -108,18 +112,75 @@
 <span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
 <span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.  </span>
 <span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeviceType</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">BuildStatus</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Tuple</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">DeviceType</span><span class="p">,</span> <span class="n">BuildStatus</span><span class="p">,</span> <span class="n">PrpCat</span><span class="p">,</span> <span class="n">ShuntConnectionType</span><span class="p">,</span> <span class="n">ShuntFilterInput</span><span class="p">,</span>
+                                         <span class="n">ShuntFilterLayout</span><span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Parents.shunt_parent</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShuntParent</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Parents.editable_device</span><span class="w"> </span><span class="kn">import</span> <span class="n">GCProp</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Const</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span>
 
 
 <div class="viewcode-block" id="Shunt">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.shunt.Shunt">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Shunt</span><span class="p">(</span><span class="n">ShuntParent</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Fixed shunt, optionally described by an ElmShnt-like filter layout.</span>
+
+<span class="sd">    Without a layout (``NoLayout``, the default) the directly entered G/B</span>
+<span class="sd">    govern every analysis. With a layout, the branch elements come from the</span>
+<span class="sd">    design data (``filter_Q`` at Unom, tuning order ``filter_nres`` and</span>
+<span class="sd">    quality factor ``filter_quality`` at fnom) or from the layout data</span>
+<span class="sd">    (``filter_R``, ``filter_X``, ``filter_B`` at fnom), plus ``filter_Rp``.</span>
+<span class="sd">    G/B (totals and per phase) are then derived at fnom from that network and</span>
+<span class="sd">    are read-only: the stored values are kept and come back when the layout</span>
+<span class="sd">    returns to ``NoLayout``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="s2">&quot;g&quot;</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span>
+        <span class="s2">&quot;g&quot;</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;filter_layout&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;filter_input&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;filter_Q&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;filter_nres&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;filter_quality&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;filter_R&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;filter_X&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;filter_B&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;filter_Rp&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">LOCAL_PROPERTY_DECLARATIONS</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">GCProp</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;filter_layout&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="n">ShuntFilterLayout</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Filter layout of each branch, like PowerFactory ElmShnt. None uses G/B; &#39;</span>
+                          <span class="s1">&#39;any other layout derives G/B at fnom from the layout network.&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;filter_input&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="n">ShuntFilterInput</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Filter sizing: Design (Q, tuning order, quality factor) or Layout (R, X, B).&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;filter_Q&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;MVAr&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Design: rated reactive power magnitude of the three phases at the bus Vnom &#39;</span>
+                          <span class="s1">&#39;(R-L absorbs it; C and R-L-C supply it at fnom).&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;filter_nres&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Design: tuning order fres/fnom of the R-L-C layouts (must exceed 1).&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;filter_quality&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Design: quality factor X/R of the reactor at fnom (0 gives R = 0).&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;filter_R&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;Ohm&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Layout: series resistance of each branch.&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;filter_X&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;Ohm&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Layout: inductive reactance of each branch at fnom.&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;filter_B&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;uS&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;Layout: capacitive susceptance of each branch at fnom.&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
+        <span class="n">GCProp</span><span class="p">(</span><span class="n">prop_name</span><span class="o">=</span><span class="s1">&#39;filter_Rp&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;Ohm&#39;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+               <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;R-L-C-Rp: resistance in parallel with the R-L part of each branch (0 = not considered).&#39;</span><span class="p">,</span>
+               <span class="n">cat</span><span class="o">=</span><span class="p">[</span><span class="n">PrpCat</span><span class="o">.</span><span class="n">PF</span><span class="p">,</span> <span class="n">PrpCat</span><span class="o">.</span><span class="n">EMT</span><span class="p">]),</span>
     <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;shunt&#39;</span><span class="p">,</span> <span class="n">idtag</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
@@ -151,6 +212,17 @@
 <span class="sd">        :param opex: operational expenditures (maintenance cost)</span>
 <span class="sd">        :param build_status: BuildStatus</span>
 <span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># The filter data is declared first because the G/B accessors of this</span>
+        <span class="c1"># class read the layout while the parent initializes the stored values.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span><span class="p">:</span> <span class="n">ShuntFilterLayout</span> <span class="o">=</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">filter_input</span><span class="p">:</span> <span class="n">ShuntFilterInput</span> <span class="o">=</span> <span class="n">ShuntFilterInput</span><span class="o">.</span><span class="n">Design</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">filter_Q</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">filter_nres</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">filter_quality</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">filter_R</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">filter_X</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">filter_B</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">filter_Rp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
 
         <span class="n">ShuntParent</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
                              <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
@@ -174,7 +246,587 @@
                              <span class="n">capex</span><span class="o">=</span><span class="n">capex</span><span class="p">,</span>
                              <span class="n">opex</span><span class="o">=</span><span class="n">opex</span><span class="p">,</span>
                              <span class="n">build_status</span><span class="o">=</span><span class="n">build_status</span><span class="p">,</span>
-                             <span class="n">device_type</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">ShuntDevice</span><span class="p">)</span></div>
+                             <span class="n">device_type</span><span class="o">=</span><span class="n">DeviceType</span><span class="o">.</span><span class="n">ShuntDevice</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Shunt.get_filter_branch_voltage_squared">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.shunt.Shunt.get_filter_branch_voltage_squared">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_filter_branch_voltage_squared</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the squared nominal voltage across one filter branch.</span>
+
+<span class="sd">        A star branch sees the phase voltage ``Vnom/sqrt(3)`` and a delta branch</span>
+<span class="sd">        the line voltage ``Vnom`` of the bus, so the three-phase power of the</span>
+<span class="sd">        filter is three times the branch power at this voltage.</span>
+
+<span class="sd">        :return: Squared branch voltage in kV^2 (0 without a bus).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">bus</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">0.0</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">vnom</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn</span> <span class="o">==</span> <span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">Delta</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">vnom</span> <span class="o">*</span> <span class="n">vnom</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">vnom</span> <span class="o">*</span> <span class="n">vnom</span> <span class="o">/</span> <span class="mf">3.0</span></div>
+
+
+<div class="viewcode-block" id="Shunt.get_filter_elements">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.shunt.Shunt.get_filter_elements">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_filter_elements</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the elements of one filter branch from the selected input data.</span>
+
+<span class="sd">        Design data follows PowerFactory ElmShnt r1031 with one third of</span>
+<span class="sd">        ``filter_Q`` per branch at the nominal branch voltage ``Vb``:</span>
+
+<span class="sd">        * R-L: ``X = Vb^2/(Q/3)``; C: ``B = (Q/3)/Vb^2``;</span>
+<span class="sd">        * R-L-C(-Rp): ``Qcap = Q (1 - 1/n^2)``, ``Qrea = Q (n^2 - 1)``,</span>
+<span class="sd">          ``X = Vb^2/(Qrea/3)``, ``B = (Qcap/3)/Vb^2``, which resonates at</span>
+<span class="sd">          ``fres = n fnom``;</span>
+<span class="sd">        * ``R = X/q``, with ``q = 0`` giving ``R = 0``.</span>
+
+<span class="sd">        For a delta this is the ElmShnt 3PH-D row ``X = 3 Un^2/Qrea`` and</span>
+<span class="sd">        ``B = Qcap/(3 Un^2)``. A non-positive Q, or ``n &lt;= 1`` for an R-L-C,</span>
+<span class="sd">        leaves the branch open. Layout data is used directly, except that a</span>
+<span class="sd">        non-positive X or B means no inductor or capacitor (so a C or R-L-C</span>
+<span class="sd">        without a positive B is open). Elements that the layout does not</span>
+<span class="sd">        contain are returned as zero, and ``Rp`` only for the R-L-C-Rp layout.</span>
+
+<span class="sd">        :return: ``(R in ohm, X in ohm at fnom, B in S at fnom, Rp in ohm)``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">resistance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">reactance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">susceptance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_input</span> <span class="o">==</span> <span class="n">ShuntFilterInput</span><span class="o">.</span><span class="n">Layout</span><span class="p">:</span>
+            <span class="c1"># Direct layout values; the layout selects which ones exist, and a</span>
+            <span class="c1"># non-positive X or B is no inductor or capacitor at all.</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">!=</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">C</span><span class="p">:</span>
+                <span class="n">resistance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_R</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_X</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="n">reactance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_X</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">!=</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">RL</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_B</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">susceptance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_B</span> <span class="o">*</span> <span class="mf">1.0e-6</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Design: split the rated power over the reactor and the capacitor.</span>
+            <span class="n">branch_q</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_Q</span> <span class="o">/</span> <span class="mf">3.0</span>
+            <span class="n">reactor_q</span><span class="p">:</span> <span class="nb">float</span>
+            <span class="n">capacitor_q</span><span class="p">:</span> <span class="nb">float</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">RL</span><span class="p">:</span>
+                <span class="n">reactor_q</span> <span class="o">=</span> <span class="n">branch_q</span>
+                <span class="n">capacitor_q</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">C</span><span class="p">:</span>
+                <span class="n">reactor_q</span> <span class="o">=</span> <span class="mf">0.0</span>
+                <span class="n">capacitor_q</span> <span class="o">=</span> <span class="n">branch_q</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_nres</span> <span class="o">&gt;</span> <span class="mf">1.0</span><span class="p">:</span>
+                <span class="n">order_squared</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_nres</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_nres</span>
+                <span class="n">capacitor_q</span> <span class="o">=</span> <span class="n">branch_q</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">order_squared</span><span class="p">)</span>
+                <span class="n">reactor_q</span> <span class="o">=</span> <span class="n">branch_q</span> <span class="o">*</span> <span class="p">(</span><span class="n">order_squared</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># No capacitive tuned filter exists at or below fnom (the</span>
+                <span class="c1"># default n = 0 included).</span>
+                <span class="n">reactor_q</span> <span class="o">=</span> <span class="mf">0.0</span>
+                <span class="n">capacitor_q</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+            <span class="n">voltage_squared</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_filter_branch_voltage_squared</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">reactor_q</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">voltage_squared</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">reactance</span> <span class="o">=</span> <span class="n">voltage_squared</span> <span class="o">/</span> <span class="n">reactor_q</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="n">capacitor_q</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">voltage_squared</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">susceptance</span> <span class="o">=</span> <span class="n">capacitor_q</span> <span class="o">/</span> <span class="n">voltage_squared</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_quality</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">resistance</span> <span class="o">=</span> <span class="n">reactance</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_quality</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">RLCRp</span><span class="p">:</span>
+            <span class="n">parallel_resistance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_Rp</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">parallel_resistance</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">return</span> <span class="n">resistance</span><span class="p">,</span> <span class="n">reactance</span><span class="p">,</span> <span class="n">susceptance</span><span class="p">,</span> <span class="n">parallel_resistance</span></div>
+
+
+<div class="viewcode-block" id="Shunt.get_filter_admittance">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.shunt.Shunt.get_filter_admittance">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_filter_admittance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">harmonic</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">complex</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the admittance of one filter branch at ``harmonic * fnom``.</span>
+
+<span class="sd">        R-L is ``R + j h X``; C is ``j h B``; R-L-C adds ``-j/(h B)`` in series;</span>
+<span class="sd">        R-L-C-Rp places ``Rp`` (when positive) in parallel with the R-L part</span>
+<span class="sd">        before the capacitor. An open branch (no capacitor in an R-L-C, no</span>
+<span class="sd">        layout, or a zero series impedance that cannot be represented) gives</span>
+<span class="sd">        zero.</span>
+
+<span class="sd">        :param harmonic: Frequency over the nominal frequency.</span>
+<span class="sd">        :return: Complex admittance in S (B &gt; 0 capacitive).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">resistance</span><span class="p">:</span> <span class="nb">float</span>
+        <span class="n">reactance</span><span class="p">:</span> <span class="nb">float</span>
+        <span class="n">susceptance</span><span class="p">:</span> <span class="nb">float</span>
+        <span class="n">parallel_resistance</span><span class="p">:</span> <span class="nb">float</span>
+        <span class="n">resistance</span><span class="p">,</span> <span class="n">reactance</span><span class="p">,</span> <span class="n">susceptance</span><span class="p">,</span> <span class="n">parallel_resistance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_filter_elements</span><span class="p">()</span>
+        <span class="n">admittance</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">C</span><span class="p">:</span>
+            <span class="n">admittance</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">harmonic</span> <span class="o">*</span> <span class="n">susceptance</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># R-L part, optionally damped by Rp.</span>
+            <span class="n">impedance</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">resistance</span><span class="p">,</span> <span class="n">harmonic</span> <span class="o">*</span> <span class="n">reactance</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">RLCRp</span> <span class="ow">and</span> <span class="n">parallel_resistance</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">impedance</span> <span class="o">=</span> <span class="n">parallel_resistance</span> <span class="o">*</span> <span class="n">impedance</span> <span class="o">/</span> <span class="p">(</span><span class="n">parallel_resistance</span> <span class="o">+</span> <span class="n">impedance</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">branch_closed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">RL</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">elif</span> <span class="n">susceptance</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">impedance</span> <span class="o">=</span> <span class="n">impedance</span> <span class="o">-</span> <span class="mi">1</span><span class="n">j</span> <span class="o">/</span> <span class="p">(</span><span class="n">harmonic</span> <span class="o">*</span> <span class="n">susceptance</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">branch_closed</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">if</span> <span class="n">branch_closed</span> <span class="ow">and</span> <span class="n">impedance</span> <span class="o">!=</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">admittance</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">impedance</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">admittance</span></div>
+
+
+<div class="viewcode-block" id="Shunt.get_filter_phase_admittance">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.shunt.Shunt.get_filter_phase_admittance">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_filter_phase_admittance</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">complex</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the derived per-phase G + jB of the filter at fnom.</span>
+
+<span class="sd">        This is the branch power at its nominal voltage, in MW/MVAr (or kW/kvar</span>
+<span class="sd">        with ``use_kw``), the unit of the stored G/B; the total is three times</span>
+<span class="sd">        this value.</span>
+
+<span class="sd">        :return: Per-phase admittance power.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">unit_scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1000.0</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">use_kw</span> <span class="k">else</span> <span class="mf">1.0</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_filter_admittance</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_filter_branch_voltage_squared</span><span class="p">()</span> <span class="o">*</span> <span class="n">unit_scale</span></div>
+
+
+<div class="viewcode-block" id="Shunt.is_property_editable">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.shunt.Shunt.is_property_editable">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_property_editable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="p">:</span> <span class="n">GCProp</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return whether one property is an active input of this shunt.</span>
+
+<span class="sd">        G/B are derived while a layout is set; the design or layout data is</span>
+<span class="sd">        editable only when it sizes the selected layout, and Rp only for the</span>
+<span class="sd">        R-L-C-Rp layout.</span>
+
+<span class="sd">        :param prop: Registered property.</span>
+<span class="sd">        :return: Editability in the GUI.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">has_layout</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">!=</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span>
+        <span class="k">if</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;G&#39;</span><span class="p">,</span> <span class="s1">&#39;B&#39;</span><span class="p">,</span> <span class="s1">&#39;Ga&#39;</span><span class="p">,</span> <span class="s1">&#39;Gb&#39;</span><span class="p">,</span> <span class="s1">&#39;Gc&#39;</span><span class="p">,</span> <span class="s1">&#39;Ba&#39;</span><span class="p">,</span> <span class="s1">&#39;Bb&#39;</span><span class="p">,</span> <span class="s1">&#39;Bc&#39;</span><span class="p">):</span>
+            <span class="k">return</span> <span class="ow">not</span> <span class="n">has_layout</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;filter_Q&#39;</span><span class="p">,</span> <span class="s1">&#39;filter_nres&#39;</span><span class="p">,</span> <span class="s1">&#39;filter_quality&#39;</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">has_layout</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_input</span> <span class="o">==</span> <span class="n">ShuntFilterInput</span><span class="o">.</span><span class="n">Design</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;filter_R&#39;</span><span class="p">,</span> <span class="s1">&#39;filter_X&#39;</span><span class="p">,</span> <span class="s1">&#39;filter_B&#39;</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">has_layout</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_input</span> <span class="o">==</span> <span class="n">ShuntFilterInput</span><span class="o">.</span><span class="n">Layout</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;filter_Rp&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">RLCRp</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ShuntParent</span><span class="o">.</span><span class="n">is_property_editable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Shunt.set_value">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.shunt.Shunt.set_value">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="p">:</span> <span class="n">GCProp</span><span class="p">,</span> <span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Apply an interactive edit, rejecting an editable property that is not an active input.</span>
+
+<span class="sd">        Snapshot setters used by file loading bypass this check, so the stored</span>
+<span class="sd">        values are restored independently of the property order.</span>
+
+<span class="sd">        :param prop: Registered property.</span>
+<span class="sd">        :param t_idx: Time index, or ``None`` for the snapshot.</span>
+<span class="sd">        :param scn_idx: Scenario index.</span>
+<span class="sd">        :param value: New value.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        :raises ValueError: If the property is derived from the filter layout or not used by it.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">prop</span><span class="o">.</span><span class="n">editable</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_property_editable</span><span class="p">(</span><span class="n">prop</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">prop</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1"> is not an active input&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">ShuntParent</span><span class="o">.</span><span class="n">set_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="p">,</span> <span class="n">t_idx</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Shunt.get_snapshot_value">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.shunt.Shunt.get_snapshot_value">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_snapshot_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="p">:</span> <span class="n">GCProp</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the stored value of one registered property for persistence.</span>
+
+<span class="sd">        The stored G/B are saved, not the values derived from the layout: the</span>
+<span class="sd">        layout fields carry the filter, and the stored G/B come back when the</span>
+<span class="sd">        layout returns to None after reopening.</span>
+
+<span class="sd">        :param prop: Registered property.</span>
+<span class="sd">        :return: Stored value.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;G&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_G</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;B&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_B</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;Ga&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_Ga</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;Gb&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_Gb</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;Gc&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_Gc</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;Ba&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_Ba</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;Bb&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_Bb</span>
+        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;Bc&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_Bc</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ShuntParent</span><span class="o">.</span><span class="n">get_snapshot_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Shunt.copy">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.shunt.Shunt.copy">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">forced_new_idtag</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Shunt</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Copy this shunt, keeping the stored G/B rather than the layout-derived ones.</span>
+
+<span class="sd">        The generic copy reads every property through its getter, which returns</span>
+<span class="sd">        the derived G/B while a layout is set; the stored values are restored</span>
+<span class="sd">        on the copy through the persistence snapshot.</span>
+
+<span class="sd">        :param forced_new_idtag: Give the copy a new idtag.</span>
+<span class="sd">        :return: Copied shunt.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">new_obj</span><span class="p">:</span> <span class="n">Shunt</span> <span class="o">=</span> <span class="n">ShuntParent</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">forced_new_idtag</span><span class="o">=</span><span class="n">forced_new_idtag</span><span class="p">)</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;G&#39;</span><span class="p">,</span> <span class="s1">&#39;B&#39;</span><span class="p">,</span> <span class="s1">&#39;Ga&#39;</span><span class="p">,</span> <span class="s1">&#39;Gb&#39;</span><span class="p">,</span> <span class="s1">&#39;Gc&#39;</span><span class="p">,</span> <span class="s1">&#39;Ba&#39;</span><span class="p">,</span> <span class="s1">&#39;Bb&#39;</span><span class="p">,</span> <span class="s1">&#39;Bc&#39;</span><span class="p">):</span>
+            <span class="n">new_obj</span><span class="o">.</span><span class="n">set_snapshot_value</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_snapshot_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">registered_properties</span><span class="p">[</span><span class="n">name</span><span class="p">]))</span>
+        <span class="k">return</span> <span class="n">new_obj</span></div>
+
+
+    <span class="c1"># G/B accessors: the layout governs them when set; otherwise the stored values.</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">G</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get ``G``: stored, or three times the derived phase conductance with a layout.</span>
+
+<span class="sd">        :return: float</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_G</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_filter_phase_admittance</span><span class="p">()</span><span class="o">.</span><span class="n">real</span>
+
+    <span class="nd">@G</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">G</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Store ``G``; it is used again when the layout returns to None.</span>
+
+<span class="sd">        :param val: Value to assign.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_G</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">B</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get ``B``: stored, or three times the derived phase susceptance with a layout.</span>
+
+<span class="sd">        :return: float</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_B</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_filter_phase_admittance</span><span class="p">()</span><span class="o">.</span><span class="n">imag</span>
+
+    <span class="nd">@B</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">B</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Store ``B``; it is used again when the layout returns to None.</span>
+
+<span class="sd">        :param val: Value to assign.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_B</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">Ga</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get ``Ga``: stored, or the derived phase conductance with a layout.</span>
+
+<span class="sd">        :return: float</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_Ga</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_filter_phase_admittance</span><span class="p">()</span><span class="o">.</span><span class="n">real</span>
+
+    <span class="nd">@Ga</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">Ga</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Store ``Ga``; it is used again when the layout returns to None.</span>
+
+<span class="sd">        :param val: Value to assign.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_Ga</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">Gb</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get ``Gb``: stored, or the derived phase conductance with a layout.</span>
+
+<span class="sd">        :return: float</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_Gb</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_filter_phase_admittance</span><span class="p">()</span><span class="o">.</span><span class="n">real</span>
+
+    <span class="nd">@Gb</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">Gb</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Store ``Gb``; it is used again when the layout returns to None.</span>
+
+<span class="sd">        :param val: Value to assign.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_Gb</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">Gc</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get ``Gc``: stored, or the derived phase conductance with a layout.</span>
+
+<span class="sd">        :return: float</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_Gc</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_filter_phase_admittance</span><span class="p">()</span><span class="o">.</span><span class="n">real</span>
+
+    <span class="nd">@Gc</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">Gc</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Store ``Gc``; it is used again when the layout returns to None.</span>
+
+<span class="sd">        :param val: Value to assign.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_Gc</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">Ba</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get ``Ba``: stored, or the derived phase susceptance with a layout.</span>
+
+<span class="sd">        :return: float</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_Ba</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_filter_phase_admittance</span><span class="p">()</span><span class="o">.</span><span class="n">imag</span>
+
+    <span class="nd">@Ba</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">Ba</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Store ``Ba``; it is used again when the layout returns to None.</span>
+
+<span class="sd">        :param val: Value to assign.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_Ba</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">Bb</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get ``Bb``: stored, or the derived phase susceptance with a layout.</span>
+
+<span class="sd">        :return: float</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_Bb</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_filter_phase_admittance</span><span class="p">()</span><span class="o">.</span><span class="n">imag</span>
+
+    <span class="nd">@Bb</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">Bb</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Store ``Bb``; it is used again when the layout returns to None.</span>
+
+<span class="sd">        :param val: Value to assign.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_Bb</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">Bc</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get ``Bc``: stored, or the derived phase susceptance with a layout.</span>
+
+<span class="sd">        :return: float</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_Bc</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_filter_phase_admittance</span><span class="p">()</span><span class="o">.</span><span class="n">imag</span>
+
+    <span class="nd">@Bc</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">Bc</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Store ``Bc``; it is used again when the layout returns to None.</span>
+
+<span class="sd">        :param val: Value to assign.</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_Bc</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+
+    <span class="c1"># Time-dependent accessors: with a layout the derived value holds at every</span>
+    <span class="c1"># time step, because the layout data has no profiles.</span>
+
+<div class="viewcode-block" id="Shunt.get_G_at">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.shunt.Shunt.get_G_at">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_G_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return ``G`` at one time step: the profile value, or the derived value with a layout.</span>
+
+<span class="sd">        :param t: Time index, or ``None`` for the snapshot.</span>
+<span class="sd">        :param scn_idx: Scenario index.</span>
+<span class="sd">        :return: float</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ShuntParent</span><span class="o">.</span><span class="n">get_G_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">G</span></div>
+
+
+<div class="viewcode-block" id="Shunt.get_B_at">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.shunt.Shunt.get_B_at">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_B_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return ``B`` at one time step: the profile value, or the derived value with a layout.</span>
+
+<span class="sd">        :param t: Time index, or ``None`` for the snapshot.</span>
+<span class="sd">        :param scn_idx: Scenario index.</span>
+<span class="sd">        :return: float</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ShuntParent</span><span class="o">.</span><span class="n">get_B_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">B</span></div>
+
+
+<div class="viewcode-block" id="Shunt.get_Ga_at">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.shunt.Shunt.get_Ga_at">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_Ga_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return ``Ga`` at one time step: the profile value, or the derived value with a layout.</span>
+
+<span class="sd">        :param t: Time index, or ``None`` for the snapshot.</span>
+<span class="sd">        :param scn_idx: Scenario index.</span>
+<span class="sd">        :return: float</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ShuntParent</span><span class="o">.</span><span class="n">get_Ga_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">Ga</span></div>
+
+
+<div class="viewcode-block" id="Shunt.get_Gb_at">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.shunt.Shunt.get_Gb_at">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_Gb_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return ``Gb`` at one time step: the profile value, or the derived value with a layout.</span>
+
+<span class="sd">        :param t: Time index, or ``None`` for the snapshot.</span>
+<span class="sd">        :param scn_idx: Scenario index.</span>
+<span class="sd">        :return: float</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ShuntParent</span><span class="o">.</span><span class="n">get_Gb_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">Gb</span></div>
+
+
+<div class="viewcode-block" id="Shunt.get_Gc_at">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.shunt.Shunt.get_Gc_at">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_Gc_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return ``Gc`` at one time step: the profile value, or the derived value with a layout.</span>
+
+<span class="sd">        :param t: Time index, or ``None`` for the snapshot.</span>
+<span class="sd">        :param scn_idx: Scenario index.</span>
+<span class="sd">        :return: float</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ShuntParent</span><span class="o">.</span><span class="n">get_Gc_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">Gc</span></div>
+
+
+<div class="viewcode-block" id="Shunt.get_Ba_at">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.shunt.Shunt.get_Ba_at">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_Ba_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return ``Ba`` at one time step: the profile value, or the derived value with a layout.</span>
+
+<span class="sd">        :param t: Time index, or ``None`` for the snapshot.</span>
+<span class="sd">        :param scn_idx: Scenario index.</span>
+<span class="sd">        :return: float</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ShuntParent</span><span class="o">.</span><span class="n">get_Ba_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">Ba</span></div>
+
+
+<div class="viewcode-block" id="Shunt.get_Bb_at">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.shunt.Shunt.get_Bb_at">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_Bb_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return ``Bb`` at one time step: the profile value, or the derived value with a layout.</span>
+
+<span class="sd">        :param t: Time index, or ``None`` for the snapshot.</span>
+<span class="sd">        :param scn_idx: Scenario index.</span>
+<span class="sd">        :return: float</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ShuntParent</span><span class="o">.</span><span class="n">get_Bb_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">Bb</span></div>
+
+
+<div class="viewcode-block" id="Shunt.get_Bc_at">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.shunt.Shunt.get_Bc_at">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_Bc_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return ``Bc`` at one time step: the profile value, or the derived value with a layout.</span>
+
+<span class="sd">        :param t: Time index, or ``None`` for the snapshot.</span>
+<span class="sd">        :param scn_idx: Scenario index.</span>
+<span class="sd">        :return: float</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filter_layout</span> <span class="o">==</span> <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ShuntParent</span><span class="o">.</span><span class="n">get_Bc_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">scn_idx</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">Bc</span></div>
+</div>
 
 </pre></div>
 

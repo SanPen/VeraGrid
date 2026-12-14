@@ -10,7 +10,7 @@ import numpy as np
 from VeraGridEngine import Facility
 from VeraGridEngine.IO.file_open import FileOpen
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.common_functions import (
-    split_reactive_power_between_generators_and_batteries,
+    split_reactive_power_between_voltage_controllers,
     split_slack_bus_quantity_between_generators_and_batteries,
 )
 from VeraGridEngine.Simulations.PowerFlow.power_flow_worker import PowerFlowOptions, multi_island_pf_nc
@@ -20,6 +20,24 @@ from VeraGridEngine.enumerations import ConverterControlType, GeneratorControlMo
 import VeraGridEngine.api as gce
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def test_unsolved_all_slack_island_is_not_reported_as_converged() -> None:
+    """An island rejected by the solver cannot report successful convergence.
+
+    :return: None.
+    """
+    grid: gce.MultiCircuit = gce.MultiCircuit()
+    first: gce.Bus = gce.Bus(name="first", Vnom=110.0, is_slack=True)
+    second: gce.Bus = gce.Bus(name="second", Vnom=110.0, is_slack=True)
+    grid.add_bus(first)
+    grid.add_bus(second)
+    grid.add_line(gce.Line(bus_from=first, bus_to=second, r=0.01, x=0.1))
+    driver: PowerFlowDriver = PowerFlowDriver(grid, options=PowerFlowOptions())
+    driver.run()
+    assert not driver.results.converged
+    assert driver.logger.error_count() > 0
+    assert not driver.results.snapshot_signature[0]
 
 
 def test_ieee_grids():
@@ -229,7 +247,7 @@ def test_voltage_local_control_with_generation() -> None:
                                    control_q=False,
                                    retry_with_other_methods=False)
 
-        results = gce.power_flow(grid, options)
+        results = gce.power_flow(grid, options, scn_idx=0)
         vm = np.abs(results.voltage)
 
         assert results.converged
@@ -244,7 +262,7 @@ def test_voltage_local_control_with_generation() -> None:
                                    control_q=False,
                                    retry_with_other_methods=False)
 
-        results = gce.power_flow(grid, options)
+        results = gce.power_flow(grid, options, scn_idx=0)
         vm = np.abs(results.voltage)
 
         assert results.converged
@@ -282,7 +300,7 @@ def test_qv_droop_control_mode() -> None:
                                    control_q=False,
                                    retry_with_other_methods=False)
 
-        results = gce.power_flow(grid, options)
+        results = gce.power_flow(grid, options, scn_idx=0)
         vm: np.ndarray = np.abs(results.voltage)
         delta_v: float = gen.Vset - vm[bus_i]
 
@@ -321,7 +339,7 @@ def test_reactive_split_removes_fixed_bus_q_before_voltage_control_share() -> No
 
     q_gen: np.ndarray
     q_batt: np.ndarray
-    q_gen, q_batt = split_reactive_power_between_generators_and_batteries(
+    q_gen, q_batt, _ = split_reactive_power_between_voltage_controllers(
         Qbus=qbus,
         Qfixed_bus=qfixed_bus,
         gen_bus_idx=gen_bus_idx,
@@ -339,6 +357,8 @@ def test_reactive_split_removes_fixed_bus_q_before_voltage_control_share() -> No
         batt_status=batt_status,
         control_mode_int_batt=control_mode_int_batt,
         Q0_batt=q0_batt,
+        shunt_bus_idx=np.zeros(0, dtype=int), Qmin_sh=np.zeros(0), Qmax_sh=np.zeros(0),
+        shunt_status=np.zeros(0, dtype=bool), Vset_sh=np.zeros(0),
         v_ctrl_val_gen=GeneratorControlMode.V.idx(),
         qv_droop_val_gen=GeneratorControlMode.QVDroop.idx(),
         Vm=vm,
@@ -348,6 +368,31 @@ def test_reactive_split_removes_fixed_bus_q_before_voltage_control_share() -> No
     assert q_batt.size == 0
     assert np.isclose(q_gen[0], 6.0, atol=1e-12)
     assert np.isclose(qfixed_bus[0] + q_gen[0], qbus[0], atol=1e-12)
+
+
+def test_reactive_split_handles_extreme_finite_limits() -> None:
+    """Keep solved Q finite and balanced with IIDM unlimited-limit sentinels.
+
+    :return: None.
+    """
+    maximum: float = np.finfo(float).max
+    q_gen, q_batt, _ = split_reactive_power_between_voltage_controllers(
+        Qbus=np.array([3.0]), Qfixed_bus=np.array([0.0]),
+        gen_bus_idx=np.array([0, 0]), Qmin_gen=np.array([-maximum, -0.1]),
+        Qmax_gen=np.array([maximum, 0.1]), gen_status=np.array([True, True]),
+        control_mode_int_gen=np.array([GeneratorControlMode.V.idx(), GeneratorControlMode.V.idx()]),
+        Q0_gen=np.array([0.0, 0.0]), Vset_gen=np.ones(2), k_droop_gen=np.zeros(2),
+        dead_band_gen=np.zeros(2), batt_bus_idx=np.array([0]), Qmin_batt=np.array([-maximum]),
+        Qmax_batt=np.array([maximum]), batt_status=np.array([True]),
+        control_mode_int_batt=np.array([GeneratorControlMode.V.idx()]), Q0_batt=np.array([0.0]),
+        shunt_bus_idx=np.zeros(0, dtype=int), Qmin_sh=np.zeros(0), Qmax_sh=np.zeros(0),
+        shunt_status=np.zeros(0, dtype=bool), Vset_sh=np.zeros(0),
+        v_ctrl_val_gen=GeneratorControlMode.V.idx(), qv_droop_val_gen=GeneratorControlMode.QVDroop.idx(),
+        Vm=np.array([1.0]), enforce_q_limits=True,
+    )
+    assert np.all(np.isfinite(q_gen)) and np.all(np.isfinite(q_batt))
+    assert abs(q_gen[1]) <= 0.1
+    assert np.isclose(q_gen.sum() + q_batt.sum(), 3.0, atol=1e-12)
 
 
 def test_reactive_split_can_report_voltage_controller_q_without_limits() -> None:
@@ -374,7 +419,7 @@ def test_reactive_split_can_report_voltage_controller_q_without_limits() -> None
     q0_batt: np.ndarray = np.zeros(0, dtype=float)
     vm: np.ndarray = np.array([1.0], dtype=float)
 
-    q_limited, _ = split_reactive_power_between_generators_and_batteries(
+    q_limited, _, _ = split_reactive_power_between_voltage_controllers(
         Qbus=qbus,
         Qfixed_bus=qfixed_bus,
         gen_bus_idx=gen_bus_idx,
@@ -392,6 +437,8 @@ def test_reactive_split_can_report_voltage_controller_q_without_limits() -> None
         batt_status=batt_status,
         control_mode_int_batt=control_mode_int_batt,
         Q0_batt=q0_batt,
+        shunt_bus_idx=np.zeros(0, dtype=int), Qmin_sh=np.zeros(0), Qmax_sh=np.zeros(0),
+        shunt_status=np.zeros(0, dtype=bool), Vset_sh=np.zeros(0),
         v_ctrl_val_gen=GeneratorControlMode.V.idx(),
         qv_droop_val_gen=GeneratorControlMode.QVDroop.idx(),
         Vm=vm,
@@ -399,7 +446,7 @@ def test_reactive_split_can_report_voltage_controller_q_without_limits() -> None
         atol=1e-12,
     )
 
-    q_unlimited, _ = split_reactive_power_between_generators_and_batteries(
+    q_unlimited, _, _ = split_reactive_power_between_voltage_controllers(
         Qbus=qbus,
         Qfixed_bus=qfixed_bus,
         gen_bus_idx=gen_bus_idx,
@@ -417,6 +464,8 @@ def test_reactive_split_can_report_voltage_controller_q_without_limits() -> None
         batt_status=batt_status,
         control_mode_int_batt=control_mode_int_batt,
         Q0_batt=q0_batt,
+        shunt_bus_idx=np.zeros(0, dtype=int), Qmin_sh=np.zeros(0), Qmax_sh=np.zeros(0),
+        shunt_status=np.zeros(0, dtype=bool), Vset_sh=np.zeros(0),
         v_ctrl_val_gen=GeneratorControlMode.V.idx(),
         qv_droop_val_gen=GeneratorControlMode.QVDroop.idx(),
         Vm=vm,
@@ -578,7 +627,7 @@ def test_voltage_remote_control_with_generation() -> None:
                                        retry_with_other_methods=False,
                                        control_remote_voltage=control_remote_voltage)
 
-            results = gce.power_flow(grid, options)
+            results = gce.power_flow(grid, options, scn_idx=0)
 
             vm = np.abs(results.voltage)
 
@@ -616,7 +665,7 @@ def test_voltage_control_with_ltc() -> None:
                                        apply_temperature_correction=False,
                                        orthogonalize_controls=False)
 
-            results = gce.power_flow(grid, options)
+            results = gce.power_flow(grid, options, scn_idx=0)
 
             vm = np.abs(results.voltage)
 
@@ -648,7 +697,7 @@ def test_qf_control_with_ltc() -> None:
                                        orthogonalize_controls=False,
                                        control_taps_modules=control_taps_modules)
 
-            results = gce.power_flow(grid, options)
+            results = gce.power_flow(grid, options, scn_idx=0)
 
             assert results.converged
 
@@ -679,7 +728,7 @@ def test_qt_control_with_ltc() -> None:
                                        orthogonalize_controls=False,
                                        control_taps_modules=control_taps_modules)
 
-            results = gce.power_flow(grid, options)
+            results = gce.power_flow(grid, options, scn_idx=0)
 
             assert results.converged
 
@@ -709,7 +758,7 @@ def test_power_flow_control_with_pst_pf() -> None:
                                        control_taps_phase=control_taps_phase,
                                        orthogonalize_controls=False)
 
-            results = gce.power_flow(grid, options)
+            results = gce.power_flow(grid, options, scn_idx=0)
 
             assert results.converged
 
@@ -740,7 +789,7 @@ def test_power_flow_control_with_pst_pt() -> None:
                                        orthogonalize_controls=False,
                                        max_iter=80)
 
-            results = gce.power_flow(grid, options)
+            results = gce.power_flow(grid, options, scn_idx=0)
 
             assert results.converged
 
@@ -776,8 +825,8 @@ def test_generator_Q_lims() -> None:
             power_flow = PowerFlowDriver(grid, options)
             power_flow.run()
 
-            # check that the bus Q is at the limit
-            qbus = power_flow.results.Sbus[3].imag
+            # Check that the generator Q is at the limit.
+            qbus = power_flow.results.gen_q[1]
             ok = np.isclose(qbus, grid.generators[1].Qmin, atol=options.tolerance)
 
             if control_q:
@@ -945,7 +994,7 @@ def test_hvdc_all_methods() -> None:
                                    retry_with_other_methods=False)
 
         nc = gce.compile_numerical_circuit_at(
-            grid,
+            grid, scn_idx=0,
             t_idx=None,
             apply_temperature=False,
             branch_tolerance_mode=gce.BranchImpedanceMode.Specified,
@@ -982,7 +1031,7 @@ def test_hvdc_all_methods() -> None:
                                    retry_with_other_methods=False)
 
         nc = gce.compile_numerical_circuit_at(
-            grid,
+            grid, scn_idx=0,
             t_idx=None,
             apply_temperature=False,
             branch_tolerance_mode=gce.BranchImpedanceMode.Specified,
@@ -1086,7 +1135,7 @@ def test_bipolar_balanced() -> None:
                          control1_val=30, control2_val=0))
 
     options = gce.PowerFlowOptions(retry_with_other_methods=False, use_stored_guess=True)
-    res = gce.power_flow(grid, options=options)
+    res = gce.power_flow(grid, options=options, scn_idx=0)
 
     assert res.converged
 
@@ -1169,7 +1218,7 @@ def test_bipolar_vmdc_pole_to_pole() -> None:
                          control1_val=30, control2_val=0))
 
     options = gce.PowerFlowOptions(retry_with_other_methods=False, use_stored_guess=True)
-    res = gce.power_flow(grid, options=options)
+    res = gce.power_flow(grid, options=options, scn_idx=0)
 
     assert res.converged
 
@@ -1258,7 +1307,7 @@ def test_bipolar_unbalanced() -> None:
                          control1_val=1, control2_val=0))
 
     options = gce.PowerFlowOptions(retry_with_other_methods=False, use_stored_guess=True)
-    res = gce.power_flow(grid, options=options)
+    res = gce.power_flow(grid, options=options, scn_idx=0)
 
     assert res.converged
 
@@ -1328,7 +1377,7 @@ def test_bipolar_pdc_control() -> None:
 
     # The bipolar flat start must run with use_stored_guess=False
     # We are assessing how flat starting performs, as no user init should be needed
-    nc = compile_numerical_circuit_at(grid, t_idx=None)
+    nc = compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None)
     logger = gce.Logger()
     S0 = nc.get_power_injections_pu()
     I0 = nc.get_current_injections_pu()
@@ -1344,7 +1393,7 @@ def test_bipolar_pdc_control() -> None:
     Js = mat_to_scipy(p.Jacobian(autodiff=False)).toarray()
     assert Ja.shape == Js.shape and Ja.shape[0] == Ja.shape[1]
 
-    off = (len(p.i_k_p) + len(p.i_k_q) + nc.nvsc
+    off = (len(p.i_k_p) + len(p.i_k_q) + nc.nconv
            + len(p.k_vsc_i) + len(p.k_vsc_pfp_droop))
     pdc_rows = slice(off, off + len(p.k_vsc_pdc))
     assert np.abs(Js[pdc_rows]).max() > 1e-6  # the Pdc rows should carry real entries
@@ -1353,7 +1402,7 @@ def test_bipolar_pdc_control() -> None:
     rel = np.abs(Ja - Js) / np.maximum(np.abs(Ja), 1.0)
     assert rel.max() < 1e-3
 
-    res_auto = gce.power_flow(grid, options=options)
+    res_auto = gce.power_flow(grid, options=options, scn_idx=0)
     assert res_auto.converged
     # Check total converter DC power equals the setpoint
     assert np.isclose(res_auto.Pfp_vsc[1] + res_auto.Pfn_vsc[1], 25.0, atol=1e-4)
@@ -1419,7 +1468,7 @@ def test_bipolar_with_load() -> None:
                          control1_val=1, control2_val=0))
 
     options = gce.PowerFlowOptions(retry_with_other_methods=False, use_stored_guess=True)
-    res = gce.power_flow(grid, options=options)
+    res = gce.power_flow(grid, options=options, scn_idx=0)
 
     assert res.converged
 

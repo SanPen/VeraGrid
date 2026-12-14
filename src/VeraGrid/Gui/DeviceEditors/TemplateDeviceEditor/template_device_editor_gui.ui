@@ -187,6 +187,16 @@
             </property>
            </spacer>
           </item>
+          <item>
+           <widget class="QComboBox" name="scenarioComboBox">
+            <property name="minimumSize">
+             <size>
+              <width>150</width>
+              <height>0</height>
+             </size>
+            </property>
+           </widget>
+          </item>
          </layout>
         </widget>
        </item>

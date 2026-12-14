@@ -1,0 +1,518 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_hydro &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_hydro</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_hydro</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">TYPE_CHECKING</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.DataStructures.generator_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeneratorData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.DataStructures.fluid_node_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">FluidNodeData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.DataStructures.fluid_path_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">FluidPathData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.DataStructures.fluid_turbine_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">FluidTurbineData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.DataStructures.fluid_pump_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">FluidPumpData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.DataStructures.fluid_p2x_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">FluidP2XData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span><span class="p">,</span> <span class="n">DateVec</span><span class="p">,</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">Mat</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.MIP.selected_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">LpExp</span><span class="p">,</span> <span class="n">LpVar</span><span class="p">,</span> <span class="n">LpModel</span><span class="p">,</span> <span class="n">join</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_vars</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">GenerationVars</span><span class="p">,</span>
+    <span class="n">FluidNodeVars</span><span class="p">,</span>
+    <span class="n">FluidPathVars</span><span class="p">,</span>
+    <span class="n">FluidInjectionVars</span><span class="p">,</span>
+    <span class="n">OpfVars</span><span class="p">,</span>
+    <span class="n">get_time_increment_seconds</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.Sddp.sddp_cut</span><span class="w"> </span><span class="kn">import</span> <span class="n">SddpCut</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">pass</span>
+
+
+<div class="viewcode-block" id="get_hydro_power_to_flow_coeff">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.Simulations.OPF.Formulations.Linear.html#VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_hydro.get_hydro_power_to_flow_coeff">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_hydro_power_to_flow_coeff</span><span class="p">(</span><span class="n">flow_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                  <span class="n">efficiency</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                  <span class="n">rated_power</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                  <span class="n">sbase</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                  <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">,</span>
+                                  <span class="n">device_label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Build one safe power-to-flow conversion coefficient for hydro-like devices.</span>
+
+<span class="sd">    :param flow_rate: Device maximum flow rate.</span>
+<span class="sd">    :param efficiency: Device efficiency factor.</span>
+<span class="sd">    :param rated_power: Absolute generator power magnitude used in the conversion.</span>
+<span class="sd">    :param sbase: System base power.</span>
+<span class="sd">    :param logger: Simulation logger.</span>
+<span class="sd">    :param device_label: Device family label for diagnostics.</span>
+<span class="sd">    :return: Finite coefficient or ``0.0`` for invalid data.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">flow_rate</span><span class="p">)</span> <span class="ow">or</span> <span class="n">flow_rate</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Invalid </span><span class="si">{</span><span class="n">device_label</span><span class="si">}</span><span class="s1"> flow rate for hydro OPF coefficient&#39;</span><span class="p">,</span>
+                         <span class="n">value</span><span class="o">=</span><span class="n">flow_rate</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">efficiency</span><span class="p">)</span> <span class="ow">or</span> <span class="n">efficiency</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Invalid </span><span class="si">{</span><span class="n">device_label</span><span class="si">}</span><span class="s1"> efficiency for hydro OPF coefficient&#39;</span><span class="p">,</span>
+                         <span class="n">value</span><span class="o">=</span><span class="n">efficiency</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">sbase</span><span class="p">)</span> <span class="ow">or</span> <span class="n">sbase</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="s1">&#39;Invalid system base power for hydro OPF coefficient&#39;</span><span class="p">,</span>
+                         <span class="n">value</span><span class="o">=</span><span class="n">sbase</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">if</span> <span class="n">rated_power</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">flow_rate</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="c1"># A device with no available power or flow is simply unavailable.</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">rated_power</span><span class="p">)</span> <span class="ow">or</span> <span class="n">rated_power</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Invalid </span><span class="si">{</span><span class="n">device_label</span><span class="si">}</span><span class="s1"> generator power bound for hydro OPF coefficient&#39;</span><span class="p">,</span>
+                         <span class="n">value</span><span class="o">=</span><span class="n">rated_power</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">flow_rate</span> <span class="o">/</span> <span class="p">(</span><span class="n">rated_power</span> <span class="o">/</span> <span class="n">sbase</span> <span class="o">*</span> <span class="n">efficiency</span><span class="p">)</span></div>
+
+
+
+
+<div class="viewcode-block" id="add_hydro_formulation">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.Simulations.OPF.Formulations.Linear.html#VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_hydro.add_hydro_formulation">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_hydro_formulation</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+                          <span class="n">time_global_tidx</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+                          <span class="n">time_array</span><span class="p">:</span> <span class="n">DateVec</span><span class="p">,</span>
+                          <span class="n">Sbase</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                          <span class="n">node_vars</span><span class="p">:</span> <span class="n">FluidNodeVars</span><span class="p">,</span>
+                          <span class="n">path_vars</span><span class="p">:</span> <span class="n">FluidPathVars</span><span class="p">,</span>
+                          <span class="n">inj_vars</span><span class="p">:</span> <span class="n">FluidInjectionVars</span><span class="p">,</span>
+                          <span class="n">node_data</span><span class="p">:</span> <span class="n">FluidNodeData</span><span class="p">,</span>
+                          <span class="n">path_data</span><span class="p">:</span> <span class="n">FluidPathData</span><span class="p">,</span>
+                          <span class="n">turbine_data</span><span class="p">:</span> <span class="n">FluidTurbineData</span><span class="p">,</span>
+                          <span class="n">pump_data</span><span class="p">:</span> <span class="n">FluidPumpData</span><span class="p">,</span>
+                          <span class="n">p2x_data</span><span class="p">:</span> <span class="n">FluidP2XData</span><span class="p">,</span>
+                          <span class="n">generator_data</span><span class="p">:</span> <span class="n">GeneratorData</span><span class="p">,</span>
+                          <span class="n">generator_vars</span><span class="p">:</span> <span class="n">GenerationVars</span><span class="p">,</span>
+                          <span class="n">fluid_level_0</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+                          <span class="n">prob</span><span class="p">:</span> <span class="n">LpModel</span><span class="p">,</span>
+                          <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">,</span>
+                          <span class="n">path_delay_steps</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">IntVec</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                          <span class="n">delayed_path_flows_0</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Mat</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                          <span class="n">fluid_volume_scale_m3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Formulate the branches</span>
+<span class="sd">    :param t: local time index</span>
+<span class="sd">    :param time_global_tidx: global time index</span>
+<span class="sd">    :param time_array: list of time indices</span>
+<span class="sd">    :param Sbase: base power of the system</span>
+<span class="sd">    :param node_vars: FluidNodeVars</span>
+<span class="sd">    :param path_vars: FluidPathVars</span>
+<span class="sd">    :param inj_vars: FluidInjectionVars</span>
+<span class="sd">    :param node_data: FluidNodeData</span>
+<span class="sd">    :param path_data: FluidPathData</span>
+<span class="sd">    :param turbine_data: FluidTurbineData</span>
+<span class="sd">    :param pump_data: FluidPumpData</span>
+<span class="sd">    :param p2x_data: FluidP2XData</span>
+<span class="sd">    :param generator_data: GeneratorData</span>
+<span class="sd">    :param generator_vars: GeneratorVars</span>
+<span class="sd">    :param fluid_level_0: Initial node level</span>
+<span class="sd">    :param prob: OR problem</span>
+<span class="sd">    :param logger: log of the LP</span>
+<span class="sd">    :param path_delay_steps: Optional per-FluidPath integer transport delay in time steps.</span>
+<span class="sd">    :param delayed_path_flows_0: Optional matrix of shape ``(max_delay, n_fluid_path)`` with in-transit flows from prior stage.</span>
+<span class="sd">    :param fluid_volume_scale_m3: Physical m3 represented by one formulation storage unit.</span>
+<span class="sd">    :return objective function</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># All device data remains physical m3 or m3/s. Only the compiled state variable</span>
+    <span class="c1"># is scaled, so every reservoir uses the same well-conditioned formulation unit.</span>
+    <span class="n">f_obj</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">node_data</span><span class="o">.</span><span class="n">nelm</span><span class="p">):</span>
+        <span class="n">node_vars</span><span class="o">.</span><span class="n">spillage</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="mf">0.00</span><span class="p">,</span>
+                                                <span class="n">ub</span><span class="o">=</span><span class="mf">1e20</span><span class="p">,</span>
+                                                <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;NodeSpillage_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">))</span>
+
+        <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">node_data</span><span class="o">.</span><span class="n">spillage_cost</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">*</span> <span class="n">node_vars</span><span class="o">.</span><span class="n">spillage</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+        <span class="c1"># f_obj += node_vars.spillage[t, m]</span>
+
+        <span class="n">min_abs_level</span> <span class="o">=</span> <span class="n">node_data</span><span class="o">.</span><span class="n">max_level</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">*</span> <span class="n">node_data</span><span class="o">.</span><span class="n">min_soc</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+
+        <span class="n">node_vars</span><span class="o">.</span><span class="n">current_level</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="n">min_abs_level</span> <span class="o">/</span> <span class="n">fluid_volume_scale_m3</span><span class="p">,</span>
+                                                     <span class="n">ub</span><span class="o">=</span><span class="n">node_data</span><span class="o">.</span><span class="n">max_level</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">*</span> <span class="n">node_data</span><span class="o">.</span><span class="n">max_soc</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">fluid_volume_scale_m3</span><span class="p">,</span>
+                                                     <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;level_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">min_abs_level</span> <span class="o">&lt;</span> <span class="n">node_data</span><span class="o">.</span><span class="n">min_level</span><span class="p">[</span><span class="n">m</span><span class="p">]:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="s1">&#39;Node SOC is below the allowed minimum level&#39;</span><span class="p">,</span>
+                             <span class="n">value</span><span class="o">=</span><span class="n">min_abs_level</span><span class="p">,</span>
+                             <span class="n">expected_value</span><span class="o">=</span><span class="n">node_data</span><span class="o">.</span><span class="n">min_level</span><span class="p">[</span><span class="n">m</span><span class="p">],</span>
+                             <span class="n">device_class</span><span class="o">=</span><span class="s2">&quot;FluidNode&quot;</span><span class="p">,</span>
+                             <span class="n">device_property</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Min SOC at </span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">path_data</span><span class="o">.</span><span class="n">nelm</span><span class="p">):</span>
+        <span class="n">path_vars</span><span class="o">.</span><span class="n">flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="n">path_data</span><span class="o">.</span><span class="n">min_flow</span><span class="p">[</span><span class="n">m</span><span class="p">],</span>
+                                            <span class="n">ub</span><span class="o">=</span><span class="n">path_data</span><span class="o">.</span><span class="n">max_flow</span><span class="p">[</span><span class="n">m</span><span class="p">],</span>
+                                            <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;hflow_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">))</span>
+
+    <span class="c1"># Constraints</span>
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">path_data</span><span class="o">.</span><span class="n">nelm</span><span class="p">):</span>
+        <span class="c1"># inflow: fluid flow entering the target node in m3/s</span>
+        <span class="c1"># outflow: fluid flow leaving the source node in m3/s</span>
+        <span class="c1"># flow: amount of fluid flowing through the river in m3/s</span>
+        <span class="n">loss_factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">path_data</span><span class="o">.</span><span class="n">loss_factor</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+        <span class="n">remaining_factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">loss_factor</span><span class="p">)</span>
+        <span class="n">delay_m</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="n">path_delay_steps</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">t</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">path_delay_steps</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+                <span class="n">delay_m</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">path_delay_steps</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="mi">0</span><span class="p">)))</span>
+            <span class="k">elif</span> <span class="n">m</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">path_delay_steps</span><span class="p">):</span>
+                <span class="n">delay_m</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">path_delay_steps</span><span class="p">[</span><span class="n">m</span><span class="p">]))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">delay_m</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="n">node_vars</span><span class="o">.</span><span class="n">flow_out</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">path_data</span><span class="o">.</span><span class="n">source_idx</span><span class="p">[</span><span class="n">m</span><span class="p">]]</span> <span class="o">+=</span> <span class="n">path_vars</span><span class="o">.</span><span class="n">flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">delay_m</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">t</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">node_vars</span><span class="o">.</span><span class="n">flow_in</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">path_data</span><span class="o">.</span><span class="n">target_idx</span><span class="p">[</span><span class="n">m</span><span class="p">]]</span> <span class="o">+=</span> <span class="n">remaining_factor</span> <span class="o">*</span> <span class="n">path_vars</span><span class="o">.</span><span class="n">flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+        <span class="k">elif</span> <span class="n">t</span> <span class="o">&gt;=</span> <span class="n">delay_m</span><span class="p">:</span>
+            <span class="n">node_vars</span><span class="o">.</span><span class="n">flow_in</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">path_data</span><span class="o">.</span><span class="n">target_idx</span><span class="p">[</span><span class="n">m</span><span class="p">]]</span> <span class="o">+=</span> <span class="n">remaining_factor</span> <span class="o">*</span> <span class="n">path_vars</span><span class="o">.</span><span class="n">flow</span><span class="p">[</span><span class="n">t</span> <span class="o">-</span> <span class="n">delay_m</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+        <span class="k">elif</span> <span class="p">(</span>
+            <span class="n">delayed_path_flows_0</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">delayed_path_flows_0</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="ow">and</span> <span class="n">m</span> <span class="o">&lt;</span> <span class="n">delayed_path_flows_0</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="p">):</span>
+            <span class="n">node_vars</span><span class="o">.</span><span class="n">flow_in</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">path_data</span><span class="o">.</span><span class="n">target_idx</span><span class="p">[</span><span class="n">m</span><span class="p">]]</span> <span class="o">+=</span> <span class="n">remaining_factor</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">delayed_path_flows_0</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">turbine_data</span><span class="o">.</span><span class="n">nelm</span><span class="p">):</span>
+        <span class="n">gen_idx</span> <span class="o">=</span> <span class="n">turbine_data</span><span class="o">.</span><span class="n">generator_idx</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+        <span class="n">plant_idx</span> <span class="o">=</span> <span class="n">turbine_data</span><span class="o">.</span><span class="n">plant_idx</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+
+        <span class="c1"># flow [m3/s] = pgen [pu] * max_flow [m3/s] / (Pgen_max [MW] / Sbase [MW] * eff)</span>
+        <span class="c1"># Convert electrical output into water flow, or clamp to zero when the device data is invalid.</span>
+        <span class="n">coeff</span> <span class="o">=</span> <span class="n">get_hydro_power_to_flow_coeff</span><span class="p">(</span><span class="n">flow_rate</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">turbine_data</span><span class="o">.</span><span class="n">max_flow_rate</span><span class="p">[</span><span class="n">m</span><span class="p">]),</span>
+                                              <span class="n">efficiency</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">turbine_data</span><span class="o">.</span><span class="n">efficiency</span><span class="p">[</span><span class="n">m</span><span class="p">]),</span>
+                                              <span class="n">rated_power</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">generator_data</span><span class="o">.</span><span class="n">pmax</span><span class="p">[</span><span class="n">gen_idx</span><span class="p">]),</span>
+                                              <span class="n">sbase</span><span class="o">=</span><span class="n">Sbase</span><span class="p">,</span>
+                                              <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+                                              <span class="n">device_label</span><span class="o">=</span><span class="s1">&#39;turbine&#39;</span><span class="p">)</span>
+        <span class="n">turbine_flow</span> <span class="o">=</span> <span class="p">(</span><span class="n">generator_vars</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">gen_idx</span><span class="p">]</span> <span class="o">*</span> <span class="n">coeff</span><span class="p">)</span>
+        <span class="c1"># node_vars.flow_out[t, plant_idx] = turbine_flow  # assume only 1 turbine connected</span>
+
+        <span class="c1"># if t &gt; 0:</span>
+        <span class="n">inj_vars</span><span class="o">.</span><span class="n">flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">turbine_flow</span>  <span class="c1"># to retrieve the value later on</span>
+
+        <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">cst</span><span class="o">=</span><span class="p">(</span><span class="n">node_vars</span><span class="o">.</span><span class="n">flow_out</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">plant_idx</span><span class="p">]</span> <span class="o">==</span> <span class="n">turbine_flow</span><span class="p">),</span>
+                     <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;turbine_river_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">generator_data</span><span class="o">.</span><span class="n">pmin</span><span class="p">[</span><span class="n">gen_idx</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="s1">&#39;Turbine generator pmin &lt; 0 is not possible&#39;</span><span class="p">,</span>
+                             <span class="n">value</span><span class="o">=</span><span class="n">generator_data</span><span class="o">.</span><span class="n">pmin</span><span class="p">[</span><span class="n">gen_idx</span><span class="p">])</span>
+
+        <span class="c1"># f_obj += turbine_flow</span>
+
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">pump_data</span><span class="o">.</span><span class="n">nelm</span><span class="p">):</span>
+        <span class="n">gen_idx</span> <span class="o">=</span> <span class="n">pump_data</span><span class="o">.</span><span class="n">generator_idx</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+        <span class="n">plant_idx</span> <span class="o">=</span> <span class="n">pump_data</span><span class="o">.</span><span class="n">plant_idx</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+
+        <span class="c1"># flow [m3/s] = pcons [pu] * max_flow [m3/s] * eff / (Pcons_min [MW] / Sbase [MW])</span>
+        <span class="c1"># invert the efficiency compared to a turbine</span>
+        <span class="c1"># pmin instead of pmax because the sign should be inverted (consuming instead of generating)</span>
+        <span class="c1"># Convert electrical consumption into pumped flow, or clamp to zero when the device data is invalid.</span>
+        <span class="n">coeff</span> <span class="o">=</span> <span class="n">get_hydro_power_to_flow_coeff</span><span class="p">(</span><span class="n">flow_rate</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">pump_data</span><span class="o">.</span><span class="n">max_flow_rate</span><span class="p">[</span><span class="n">m</span><span class="p">]),</span>
+                                              <span class="n">efficiency</span><span class="o">=</span><span class="mf">1.0</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">pump_data</span><span class="o">.</span><span class="n">efficiency</span><span class="p">[</span><span class="n">m</span><span class="p">]),</span>
+                                              <span class="n">rated_power</span><span class="o">=</span><span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">generator_data</span><span class="o">.</span><span class="n">pmin</span><span class="p">[</span><span class="n">gen_idx</span><span class="p">])),</span>
+                                              <span class="n">sbase</span><span class="o">=</span><span class="n">Sbase</span><span class="p">,</span>
+                                              <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+                                              <span class="n">device_label</span><span class="o">=</span><span class="s1">&#39;pump&#39;</span><span class="p">)</span>
+        <span class="n">pump_flow</span> <span class="o">=</span> <span class="p">(</span><span class="n">generator_vars</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">gen_idx</span><span class="p">]</span> <span class="o">*</span> <span class="n">coeff</span><span class="p">)</span>
+        <span class="c1"># node_vars.flow_in[t, plant_idx] = pump_flow  # assume only 1 pump connected</span>
+
+        <span class="c1"># if t &gt; 0:</span>
+        <span class="n">inj_vars</span><span class="o">.</span><span class="n">flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span> <span class="o">+</span> <span class="n">turbine_data</span><span class="o">.</span><span class="n">nelm</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span> <span class="n">pump_flow</span>
+        <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">cst</span><span class="o">=</span><span class="p">(</span><span class="n">node_vars</span><span class="o">.</span><span class="n">flow_in</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">plant_idx</span><span class="p">]</span> <span class="o">==</span> <span class="o">-</span> <span class="n">pump_flow</span><span class="p">),</span>
+                     <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;pump_river_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">generator_data</span><span class="o">.</span><span class="n">pmax</span><span class="p">[</span><span class="n">gen_idx</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="s1">&#39;Pump generator pmax &gt; 0 is not possible&#39;</span><span class="p">,</span>
+                             <span class="n">value</span><span class="o">=</span><span class="n">generator_data</span><span class="o">.</span><span class="n">pmax</span><span class="p">[</span><span class="n">gen_idx</span><span class="p">])</span>
+
+        <span class="c1"># f_obj += - pump_flow</span>
+
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">p2x_data</span><span class="o">.</span><span class="n">nelm</span><span class="p">):</span>
+        <span class="n">gen_idx</span> <span class="o">=</span> <span class="n">p2x_data</span><span class="o">.</span><span class="n">generator_idx</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+
+        <span class="c1"># flow[m3/s] = pcons [pu] * max_flow [m3/s] * eff / (Pcons_max [MW] / Sbase [MW])</span>
+        <span class="c1"># invert the efficiency compared to a turbine</span>
+        <span class="c1"># pmin instead of pmax because the sign should be inverted (consuming instead of generating)</span>
+        <span class="c1"># Convert electrical consumption into process flow, or clamp to zero when the device data is invalid.</span>
+        <span class="n">coeff</span> <span class="o">=</span> <span class="n">get_hydro_power_to_flow_coeff</span><span class="p">(</span><span class="n">flow_rate</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">p2x_data</span><span class="o">.</span><span class="n">max_flow_rate</span><span class="p">[</span><span class="n">m</span><span class="p">]),</span>
+                                              <span class="n">efficiency</span><span class="o">=</span><span class="mf">1.0</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">p2x_data</span><span class="o">.</span><span class="n">efficiency</span><span class="p">[</span><span class="n">m</span><span class="p">]),</span>
+                                              <span class="n">rated_power</span><span class="o">=</span><span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">generator_data</span><span class="o">.</span><span class="n">pmin</span><span class="p">[</span><span class="n">gen_idx</span><span class="p">])),</span>
+                                              <span class="n">sbase</span><span class="o">=</span><span class="n">Sbase</span><span class="p">,</span>
+                                              <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+                                              <span class="n">device_label</span><span class="o">=</span><span class="s1">&#39;p2x&#39;</span><span class="p">)</span>
+        <span class="n">p2x_flow</span> <span class="o">=</span> <span class="p">(</span><span class="n">generator_vars</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">gen_idx</span><span class="p">]</span> <span class="o">*</span> <span class="n">coeff</span><span class="p">)</span>
+
+        <span class="c1"># if t &gt; 0:</span>
+        <span class="n">node_vars</span><span class="o">.</span><span class="n">p2x_flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">p2x_data</span><span class="o">.</span><span class="n">plant_idx</span><span class="p">[</span><span class="n">m</span><span class="p">]]</span> <span class="o">+=</span> <span class="o">-</span> <span class="n">p2x_flow</span>
+        <span class="n">inj_vars</span><span class="o">.</span><span class="n">flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span> <span class="o">+</span> <span class="n">turbine_data</span><span class="o">.</span><span class="n">nelm</span> <span class="o">+</span> <span class="n">pump_data</span><span class="o">.</span><span class="n">nelm</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span> <span class="n">p2x_flow</span>
+
+        <span class="k">if</span> <span class="n">generator_data</span><span class="o">.</span><span class="n">pmax</span><span class="p">[</span><span class="n">gen_idx</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="s1">&#39;P2X generator pmax &gt; 0 is not possible&#39;</span><span class="p">,</span>
+                             <span class="n">value</span><span class="o">=</span><span class="n">generator_data</span><span class="o">.</span><span class="n">pmax</span><span class="p">[</span><span class="n">gen_idx</span><span class="p">])</span>
+
+        <span class="c1"># f_obj += - p2x_flow</span>
+
+    <span class="k">if</span> <span class="n">time_global_tidx</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># constraints for the node level</span>
+        <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">node_data</span><span class="o">.</span><span class="n">nelm</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">t</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">dt</span> <span class="o">=</span> <span class="n">get_time_increment_seconds</span><span class="p">(</span><span class="n">time_array</span><span class="o">=</span><span class="n">time_array</span><span class="p">,</span> <span class="n">idx</span><span class="o">=</span><span class="n">time_global_tidx</span><span class="p">)</span>
+                <span class="n">remaining_factor</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">node_data</span><span class="o">.</span><span class="n">loss_factor</span><span class="p">[</span><span class="n">m</span><span class="p">])</span> <span class="o">**</span> <span class="p">(</span><span class="n">dt</span> <span class="o">/</span> <span class="mf">3600.0</span><span class="p">)</span>
+
+                <span class="c1"># Initialize level at fluid_level_0</span>
+                <span class="n">node_vars</span><span class="o">.</span><span class="n">water_balance</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">cst</span><span class="o">=</span><span class="p">(</span><span class="n">node_vars</span><span class="o">.</span><span class="n">current_level</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">==</span>
+                                                                   <span class="n">remaining_factor</span> <span class="o">*</span> <span class="n">fluid_level_0</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">fluid_volume_scale_m3</span>
+                                                                   <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">node_data</span><span class="o">.</span><span class="n">inflow</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">fluid_volume_scale_m3</span>
+                                                                   <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">node_vars</span><span class="o">.</span><span class="n">flow_in</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">fluid_volume_scale_m3</span>
+                                                                   <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">node_vars</span><span class="o">.</span><span class="n">p2x_flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">fluid_volume_scale_m3</span>
+                                                                   <span class="o">-</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">node_vars</span><span class="o">.</span><span class="n">spillage</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">fluid_volume_scale_m3</span>
+                                                                   <span class="o">-</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">node_vars</span><span class="o">.</span><span class="n">flow_out</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">fluid_volume_scale_m3</span><span class="p">),</span>
+                                                              <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;nodal_balance_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># Update the level according to the in and out flows as time passes</span>
+                <span class="n">dt</span> <span class="o">=</span> <span class="n">get_time_increment_seconds</span><span class="p">(</span><span class="n">time_array</span><span class="o">=</span><span class="n">time_array</span><span class="p">,</span> <span class="n">idx</span><span class="o">=</span><span class="n">time_global_tidx</span><span class="p">)</span>
+                <span class="n">remaining_factor</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">node_data</span><span class="o">.</span><span class="n">loss_factor</span><span class="p">[</span><span class="n">m</span><span class="p">])</span> <span class="o">**</span> <span class="p">(</span><span class="n">dt</span> <span class="o">/</span> <span class="mf">3600.0</span><span class="p">)</span>
+
+                <span class="n">node_vars</span><span class="o">.</span><span class="n">water_balance</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span><span class="n">cst</span><span class="o">=</span><span class="p">(</span><span class="n">node_vars</span><span class="o">.</span><span class="n">current_level</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">==</span>
+                                                                   <span class="n">remaining_factor</span> <span class="o">*</span> <span class="n">node_vars</span><span class="o">.</span><span class="n">current_level</span><span class="p">[</span><span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+                                                                   <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">node_data</span><span class="o">.</span><span class="n">inflow</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">fluid_volume_scale_m3</span>
+                                                                   <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">node_vars</span><span class="o">.</span><span class="n">flow_in</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">fluid_volume_scale_m3</span>
+                                                                   <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">node_vars</span><span class="o">.</span><span class="n">p2x_flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">fluid_volume_scale_m3</span>
+                                                                   <span class="o">-</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">node_vars</span><span class="o">.</span><span class="n">spillage</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">fluid_volume_scale_m3</span>
+                                                                   <span class="o">-</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">node_vars</span><span class="o">.</span><span class="n">flow_out</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">fluid_volume_scale_m3</span><span class="p">),</span>
+                                                              <span class="n">name</span><span class="o">=</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;nodal_balance_&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="s2">&quot;_&quot;</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">f_obj</span></div>
+
+
+
+<div class="viewcode-block" id="add_sddp_fcf_cuts_formulation">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.Simulations.OPF.Formulations.Linear.html#VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_hydro.add_sddp_fcf_cuts_formulation">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_sddp_fcf_cuts_formulation</span><span class="p">(</span>
+    <span class="n">nt</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">nb</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">n_fluid_node</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">mip_vars</span><span class="p">:</span> <span class="n">OpfVars</span><span class="p">,</span>
+    <span class="n">prob</span><span class="p">:</span> <span class="n">LpModel</span><span class="p">,</span>
+    <span class="n">fcf_cuts</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">SddpCut</span><span class="p">],</span>
+    <span class="n">discount_factor</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">fluid_volume_scale_m3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LpExp</span> <span class="o">|</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Add the SDDP Future Cost Function (FCF) variable ``theta`` and supporting Benders cut</span>
+<span class="sd">    hyperplanes coupling the terminal storage states at ``t_last = nt - 1`` to future stages.</span>
+
+<span class="sd">    :param nt: Number of time steps in this stage.</span>
+<span class="sd">    :param nb: Number of batteries in the circuit.</span>
+<span class="sd">    :param n_fluid_node: Number of fluid nodes (reservoirs) in the circuit.</span>
+<span class="sd">    :param mip_vars: Stage OPF variable container.</span>
+<span class="sd">    :param prob: LP/MIP optimization model.</span>
+<span class="sd">    :param fcf_cuts: List of Benders cuts constraining the terminal state of this stage.</span>
+<span class="sd">    :param discount_factor: Per-stage discount factor applied to the future cost variable.</span>
+<span class="sd">    :param fluid_volume_scale_m3: Physical m3 represented by one formulation fluid-state unit.</span>
+<span class="sd">    :return: Discounted future cost expression added to the stage LP objective.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">fcf_cuts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">nt</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">mip_vars</span><span class="o">.</span><span class="n">future_cost_var</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">t_last</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">nt</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="n">theta_var</span><span class="p">:</span> <span class="n">LpVar</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">lb</span><span class="o">=-</span><span class="mf">1e20</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="mf">1e20</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;sddp_fcf_theta&quot;</span><span class="p">)</span>
+        <span class="n">mip_vars</span><span class="o">.</span><span class="n">future_cost_var</span> <span class="o">=</span> <span class="n">theta_var</span>
+
+        <span class="n">cut_idx</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="n">cut</span><span class="p">:</span> <span class="n">SddpCut</span>
+        <span class="k">for</span> <span class="n">cut_idx</span><span class="p">,</span> <span class="n">cut</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">fcf_cuts</span><span class="p">):</span>
+            <span class="n">cut_rhs</span><span class="p">:</span> <span class="n">LpExp</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">cut</span><span class="o">.</span><span class="n">lp_intercept</span>
+
+            <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">nb</span> <span class="o">==</span> <span class="n">cut</span><span class="o">.</span><span class="n">lp_pi_battery_pu</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+                <span class="n">k</span><span class="p">:</span> <span class="nb">int</span>
+                <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nb</span><span class="p">):</span>
+                    <span class="n">slope_batt</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">cut</span><span class="o">.</span><span class="n">lp_pi_battery_pu</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+                    <span class="k">if</span> <span class="n">slope_batt</span> <span class="o">!=</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">batt_vars</span><span class="o">.</span><span class="n">e</span><span class="p">[</span><span class="n">t_last</span><span class="p">,</span> <span class="n">k</span><span class="p">],</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span>
+                        <span class="n">cut_rhs</span> <span class="o">+=</span> <span class="n">slope_batt</span> <span class="o">*</span> <span class="n">mip_vars</span><span class="o">.</span><span class="n">batt_vars</span><span class="o">.</span><span class="n">e</span><span class="p">[</span><span class="n">t_last</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+            <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">n_fluid_node</span> <span class="o">==</span> <span class="n">cut</span><span class="o">.</span><span class="n">lp_pi_fluid</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+                <span class="n">m</span><span class="p">:</span> <span class="nb">int</span>
+                <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_fluid_node</span><span class="p">):</span>
+                    <span class="c1"># Cuts remain stored in physical currency/m3 while the LP state</span>
+                    <span class="c1"># may be hm3; the coefficient change preserves the same plane.</span>
+                    <span class="n">slope_fluid</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">cut</span><span class="o">.</span><span class="n">lp_pi_fluid</span><span class="p">[</span><span class="n">m</span><span class="p">])</span> <span class="o">*</span> <span class="n">fluid_volume_scale_m3</span>
+                    <span class="k">if</span> <span class="n">slope_fluid</span> <span class="o">!=</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">fluid_node_vars</span><span class="o">.</span><span class="n">current_level</span><span class="p">[</span><span class="n">t_last</span><span class="p">,</span> <span class="n">m</span><span class="p">],</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span>
+                        <span class="n">cut_rhs</span> <span class="o">+=</span> <span class="n">slope_fluid</span> <span class="o">*</span> <span class="n">mip_vars</span><span class="o">.</span><span class="n">fluid_node_vars</span><span class="o">.</span><span class="n">current_level</span><span class="p">[</span><span class="n">t_last</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+            <span class="n">prob</span><span class="o">.</span><span class="n">add_cst</span><span class="p">(</span>
+                <span class="n">cst</span><span class="o">=</span><span class="p">(</span><span class="n">theta_var</span> <span class="o">&gt;=</span> <span class="n">cut_rhs</span><span class="p">),</span>
+                <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;sddp_benders_cut_</span><span class="si">{</span><span class="n">cut_idx</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">discount_factor</span><span class="p">)</span> <span class="o">*</span> <span class="n">theta_var</span></div>
+
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

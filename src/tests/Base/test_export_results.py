@@ -130,7 +130,7 @@ def test_export_results():
     # create the driver
     pf_driver = gce.PowerFlowTimeSeriesDriver(grid=grid,
                                               options=gce.PowerFlowOptions(),
-                                              time_indices=grid.get_all_time_indices())
+                                              time_indices=grid.get_all_time_indices(), scn_idx=0)
     # run
     pf_driver.run()
 
@@ -147,7 +147,7 @@ def test_export_results():
                                               generate_report=True)
 
     # run the opf time series
-    opf_ts_driver = gce.OptimalPowerFlowTimeSeriesDriver(grid=grid,
+    opf_ts_driver = gce.OptimalPowerFlowTimeSeriesDriver(grid=grid, scn_idx=0,
                                                          options=opf_options,
                                                          time_indices=grid.get_all_time_indices())
     opf_ts_driver.run()

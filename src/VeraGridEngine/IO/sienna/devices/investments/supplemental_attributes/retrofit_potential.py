@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.value_curve import SiennaValueCurve
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.value_curve import parse_sienna_value_curve
+from VeraGridEngine.IO.sienna.devices.core.common.value_curve import sienna_value_curve_to_json
 
 class SiennaRetrofitPotential(SiennaSchemaModel):
     """Expose every declared RetrofitPotential property through fixed slots."""
@@ -38,7 +40,6 @@ def parse_sienna_retrofit_potential(data: dict[str, Any]) -> SiennaRetrofitPoten
     :return: Typed RetrofitPotential object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.value_curve import parse_sienna_value_curve
     return SiennaRetrofitPotential(id=get_required_value(data, 'id', 'RetrofitPotential'), eligible_generators=get_required_value(data, 'eligible_generators', 'RetrofitPotential'), retrofit_fraction=data.get('retrofit_fraction', None), retrofit_cost=parse_sienna_value_curve(get_required_value(data, 'retrofit_cost', 'RetrofitPotential')))
 
 def sienna_retrofit_potential_to_json(value: SiennaRetrofitPotential) -> dict[str, Any]:
@@ -47,5 +48,4 @@ def sienna_retrofit_potential_to_json(value: SiennaRetrofitPotential) -> dict[st
     :param value: Typed RetrofitPotential object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.value_curve import sienna_value_curve_to_json
     return {'id': value.id, 'eligible_generators': value.eligible_generators, 'retrofit_fraction': value.retrofit_fraction, 'retrofit_cost': sienna_value_curve_to_json(value.retrofit_cost)}

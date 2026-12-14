@@ -16,11 +16,13 @@ def convert_municipality(country: Municipality) -> "pg.Municipality":
     :param country:
     :return:
     """
-    return pg.Municipality(idtag=country.idtag, code=str(country.code), name=country.name)
+    municipality = pg.Municipality(idtag=country.idtag, code=str(country.code), name=country.name)
+    municipality.color = str(country.color)
+    return municipality
 
 
 def add_municipalities(circuit: MultiCircuit,
-                       gslv_grid: "pg.MultiCircuit") -> Dict[Country, "pg.Country"]:
+                       gslv_grid: "pg.MultiCircuit") -> Dict[Municipality, "pg.Municipality"]:
     """
     Add GSLV countries
     :param circuit: VeraGrid circuit

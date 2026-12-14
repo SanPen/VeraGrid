@@ -44,6 +44,7 @@ class FakeNonlinearOpfResult:
         "V",
         "S",
         "lam_p",
+        "load_power",
         "Pg",
         "Qg",
         "Pcost",
@@ -57,19 +58,25 @@ class FakeNonlinearOpfResult:
         "tap_module",
         "hvdc_Pf",
         "hvdc_loading",
+        "vsc_Pf",
+        "vsc_loading",
+        "error",
+        "iterations",
         "converged",
     )
 
-    def __init__(self, value: float) -> None:
+    def __init__(self, value: float, converged: bool = True) -> None:
         """
         Constructor.
 
         :param value: Time-index marker encoded in the fake result.
+        :param converged: Whether this time step converged.
         :return: None.
         """
         self.V: np.ndarray = np.array([value + 0.0j], dtype=np.complex128)
         self.S: np.ndarray = np.array([value + 0.0j], dtype=np.complex128)
         self.lam_p: np.ndarray = np.array([value], dtype=float)
+        self.load_power: np.ndarray = np.zeros(0, dtype=float)
         self.Pg: np.ndarray = np.array([value], dtype=float)
         self.Qg: np.ndarray = np.array([value], dtype=float)
         self.Pcost: np.ndarray = np.array([value], dtype=float)
@@ -83,7 +90,11 @@ class FakeNonlinearOpfResult:
         self.tap_module: np.ndarray = np.zeros(0, dtype=float)
         self.hvdc_Pf: np.ndarray = np.zeros(0, dtype=float)
         self.hvdc_loading: np.ndarray = np.zeros(0, dtype=float)
-        self.converged: bool = True
+        self.vsc_Pf: np.ndarray = np.zeros(0, dtype=float)
+        self.vsc_loading: np.ndarray = np.zeros(0, dtype=float)
+        self.error: float = 0.0 if converged else 1.0
+        self.iterations: int = 1
+        self.converged: bool = converged
 
 
 def build_grouped_opf_grid(periods: int = 48) -> vg.MultiCircuit:
@@ -103,17 +114,41 @@ def build_grouped_opf_grid(periods: int = 48) -> vg.MultiCircuit:
 def fake_run_nonlinear_opf(grid: vg.MultiCircuit,
                            opf_options: vg.OptimalPowerFlowOptions,
                            t_idx: int,
-                           logger: vg.Logger) -> FakeNonlinearOpfResult:
+                           scn_idx: int,
+                           logger: vg.Logger,
+                           numerical_circuit: vg.NumericalCircuit | None = None) -> FakeNonlinearOpfResult:
     """
     Return a fake result whose values identify the absolute solved time index.
 
     :param grid: Grid.
     :param opf_options: OPF options.
     :param t_idx: Absolute time index requested by the driver.
+    :param scn_idx: Scenario column requested by the driver.
     :param logger: Logger.
+    :param numerical_circuit: Compiled circuit supplied by the time-series driver.
     :return: Fake nonlinear result.
     """
     return FakeNonlinearOpfResult(value=float(t_idx + 1))
+
+
+def fake_run_nonlinear_opf_with_middle_failure(grid: vg.MultiCircuit,
+                                               opf_options: vg.OptimalPowerFlowOptions,
+                                               t_idx: int,
+                                               scn_idx: int,
+                                               logger: vg.Logger,
+                                               numerical_circuit: vg.NumericalCircuit | None = None) -> FakeNonlinearOpfResult:
+    """
+    Return one failed middle time step while preserving results for every step.
+
+    :param grid: Grid.
+    :param opf_options: OPF options.
+    :param t_idx: Absolute time index requested by the driver.
+    :param scn_idx: Scenario column requested by the driver.
+    :param logger: Logger.
+    :param numerical_circuit: Compiled circuit supplied by the time-series driver.
+    :return: Fake nonlinear result.
+    """
+    return FakeNonlinearOpfResult(value=float(t_idx + 1), converged=t_idx != 1)
 
 
 def test_grouped_nonlinear_opf_writes_each_day_to_distinct_rows(monkeypatch) -> None:
@@ -129,6 +164,7 @@ def test_grouped_nonlinear_opf_writes_each_day_to_distinct_rows(monkeypatch) -> 
         grid=grid,
         options=options,
         time_indices=grid.get_all_time_indices(),
+        scn_idx=0,
     )
     progress: ProgressRecorder = ProgressRecorder()
     driver.progress_signal = progress
@@ -156,6 +192,7 @@ def test_grouped_nonlinear_opf_uses_absolute_time_and_local_result_rows(monkeypa
         grid=grid,
         options=options,
         time_indices=selected_time_indices,
+        scn_idx=0,
     )
 
     monkeypatch.setattr(opf_ts_driver_module, "run_nonlinear_opf", fake_run_nonlinear_opf)
@@ -165,3 +202,25 @@ def test_grouped_nonlinear_opf_uses_absolute_time_and_local_result_rows(monkeypa
     expected: np.ndarray = np.arange(25, 73, dtype=float)
     assert driver.results.generator_power.shape == (48, 1)
     assert np.allclose(driver.results.generator_power[:, 0], expected * grid.Sbase)
+
+
+def test_nonlinear_opf_reports_one_failed_step_and_continues(monkeypatch) -> None:
+    """
+    Record a failed nonlinear solve while still solving every later time step.
+    """
+    grid: vg.MultiCircuit = build_grouped_opf_grid(periods=3)
+    options: vg.OptimalPowerFlowOptions = vg.OptimalPowerFlowOptions(solver=SolverType.NONLINEAR_OPF)
+    driver: vg.OptimalPowerFlowTimeSeriesDriver = vg.OptimalPowerFlowTimeSeriesDriver(
+        grid=grid,
+        options=options,
+        time_indices=grid.get_all_time_indices(),
+        scn_idx=0,
+    )
+
+    monkeypatch.setattr(opf_ts_driver_module, "run_nonlinear_opf", fake_run_nonlinear_opf_with_middle_failure)
+
+    driver.run()
+
+    assert np.allclose(driver.results.generator_power[:, 0], np.array([1.0, 2.0, 3.0]) * grid.Sbase)
+    assert np.array_equal(driver.results.converged, np.array([True, False, True]))
+    assert any(entry.msg == 'Nonlinear OPF did not converge' for entry in driver.logger.entries)

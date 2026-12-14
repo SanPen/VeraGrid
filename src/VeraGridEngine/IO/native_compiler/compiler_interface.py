@@ -126,7 +126,7 @@ class NativeCompilerToolset:
                 raise RuntimeError("A native compiler tool path is no longer trusted")
 
 
-def _native_host_contract() -> tuple[str, str, str, str, str]:
+def native_host_contract() -> tuple[str, str, str, str, str]:
     """Resolve the reviewed native host row without discovering any tools.
 
     :return: Platform, architecture, target triple, library suffix and linker name.
@@ -158,7 +158,7 @@ def _native_host_contract() -> tuple[str, str, str, str, str]:
                 raise RuntimeError("Native compilation does not support this operating system")
 
 
-def _trusted_tool_paths(
+def trusted_tool_paths(
     binary_root: Path,
     tool_names: tuple[str, ...],
 ) -> tuple[tuple[Path, ...], tuple[str, ...]]:

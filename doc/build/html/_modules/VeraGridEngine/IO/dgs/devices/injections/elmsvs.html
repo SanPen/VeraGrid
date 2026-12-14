@@ -1,0 +1,414 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dgs.devices.injections.elmsvs &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dgs.devices.injections.elmsvs</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.dgs.devices.injections.elmsvs</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty</span><span class="w"> </span><span class="kn">import</span> <span class="n">DgsExactOptionalProperty</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.base.dgsproperty</span><span class="w"> </span><span class="kn">import</span> <span class="n">DgsProperty</span>
+
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.base.dgselement</span><span class="w"> </span><span class="kn">import</span> <span class="n">DGSElement</span>
+
+
+
+<div class="viewcode-block" id="ElmSvs">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.injections.html#VeraGridEngine.IO.dgs.devices.injections.elmsvs.ElmSvs">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ElmSvs</span><span class="p">(</span><span class="n">DGSElement</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;ID&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;loc_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fold_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;c_pmod&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;chr_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;qmin&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;qmax&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;tcrmax&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;nxcap&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;nfixcap&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Qfixcap&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;outserv&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;usetp&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ddroop&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Srated&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;i_ctrl&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;i_droop&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;nncap&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;tcrqact&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;qsetp&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;uset_mode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cpCtrlNode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;for_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dat_src&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;gnrl_modby&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;sernum&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;manuf&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;commissionDate&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;appr_modby&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;iSchemeStatus&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ictsv&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;iOPFCQmin&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;iOPFCQmax&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;isRPR&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;QtargetBase&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ivcop&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;i_sctrl&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;i_rem&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;iconn&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;i_det&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;i_udeadb&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;constr&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;appr_status&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;icurref&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;i_int&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maxorder&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;iAstabint&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;i_qini&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pcu&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;q0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Re&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Xe&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;R0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;X0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Qdroop&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;udeadbup&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;udeadblow&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;availFactor&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GPSlat&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;GPSlon&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;QtargetRPR&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;gnrl_modif&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;appr_modif&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;root_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;bus1&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;p_rem&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;p_cub&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pQmeas&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;doc_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pOwner&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pOperator&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;phmc&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pSubModel&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;desc&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cimRdfId&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">element_type</span> <span class="o">=</span> <span class="s1">&#39;ElmSvs&#39;</span>
+    <span class="n">properties_list</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;c_pmod&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Assigned composite dynamic model&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;c_pmod&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;ID&#39;</span><span class="p">,</span> <span class="s1">&#39;a:40&#39;</span><span class="p">,</span> <span class="s1">&#39;Unique identifier for DGS file&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;ID&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;loc_name&#39;</span><span class="p">,</span> <span class="s1">&#39;a:40&#39;</span><span class="p">,</span> <span class="s1">&#39;Name&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;loc_name&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;fold_id&#39;</span><span class="p">,</span> <span class="s1">&#39;p&#39;</span><span class="p">,</span> <span class="s1">&#39;In Folder&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;fold_id&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;chr_name&#39;</span><span class="p">,</span> <span class="s1">&#39;a:20&#39;</span><span class="p">,</span> <span class="s1">&#39;Characteristic Name&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;chr_name&#39;</span><span class="p">),</span>
+
+        <span class="c1"># Reactive limits (MVAr @ v=1 p.u.)</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;qmin&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Minimum Reactive Power at 1.0 p.u. in MVAr&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;qmin&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;qmax&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Maximum Reactive Power at 1.0 p.u. in MVAr&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;qmax&#39;</span><span class="p">),</span>
+
+        <span class="c1"># PF SVS/SVC model-specific fields (kept for completeness)</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;tcrmax&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Maximum TCR Reactive Absorption in MVAr&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;tcrmax&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;nxcap&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="s1">&#39;Maximum Number of Switched Capacitor Steps&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;nxcap&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;nfixcap&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="s1">&#39;Number of Fixed Capacitor Steps&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;nfixcap&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;Qfixcap&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Reactive Power of Fixed Capacitor Part in MVAr&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;Qfixcap&#39;</span><span class="p">),</span>
+
+        <span class="c1"># Out of service flag (0/1)</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;outserv&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="s1">&#39;Out of Service&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;outserv&#39;</span><span class="p">),</span>
+
+        <span class="c1"># Voltage setpoint for controlled operation (p.u.). Not always present in the DGS header.</span>
+        <span class="c1"># If absent in the file, it will remain at its default value (1.0).</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;usetp&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Voltage Setpoint in p.u.&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;usetp&#39;</span><span class="p">),</span>
+
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;i_ctrl&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="s1">&#39;Control mode&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;i_ctrl&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;i_droop&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="s1">&#39;Droop control enabled?&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;i_droop&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;ddroop&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Droop [%]&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;ddroop&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;Srated&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Rated reactive power [Mvar]&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;Srated&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;nncap&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="s1">&#39;Actual number of capacitors&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;nncap&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;tcrqact&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Actual value of TCR [Mvar]&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;tcrqact&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;qsetp&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Reactive Power Setpoint [Mvar]&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;qsetp&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;uset_mode&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="s1">&#39;Voltage setpoint source: 0 usetp, 1 target of the controlled node&#39;</span><span class="p">,</span>
+                    <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;uset_mode&#39;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;cpCtrlNode&#39;</span><span class="p">,</span> <span class="s1">&#39;p&#39;</span><span class="p">,</span> <span class="s1">&#39;Controlled node&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;cpCtrlNode&#39;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;for_name&quot;</span><span class="p">,</span> <span class="s2">&quot;a:100&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field for_name&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;for_name&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;dat_src&quot;</span><span class="p">,</span> <span class="s2">&quot;a:6&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field dat_src&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;dat_src&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;gnrl_modby&quot;</span><span class="p">,</span> <span class="s2">&quot;a:80&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field gnrl_modby&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;gnrl_modby&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;sernum&quot;</span><span class="p">,</span> <span class="s2">&quot;a:40&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field sernum&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;sernum&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;manuf&quot;</span><span class="p">,</span> <span class="s2">&quot;a:40&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field manuf&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;manuf&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;commissionDate&quot;</span><span class="p">,</span> <span class="s2">&quot;a:21&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field commissionDate&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;commissionDate&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;appr_modby&quot;</span><span class="p">,</span> <span class="s2">&quot;a:80&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field appr_modby&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;appr_modby&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;iSchemeStatus&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field iSchemeStatus&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;iSchemeStatus&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;ictsv&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field ictsv&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;ictsv&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;iOPFCQmin&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field iOPFCQmin&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;iOPFCQmin&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;iOPFCQmax&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field iOPFCQmax&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;iOPFCQmax&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;isRPR&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field isRPR&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;isRPR&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;QtargetBase&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field QtargetBase&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;QtargetBase&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;ivcop&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field ivcop&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;ivcop&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;i_sctrl&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field i_sctrl&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;i_sctrl&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;i_rem&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field i_rem&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;i_rem&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;iconn&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field iconn&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;iconn&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;i_det&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field i_det&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;i_det&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;i_udeadb&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field i_udeadb&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;i_udeadb&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;constr&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field constr&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;constr&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;appr_status&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field appr_status&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;appr_status&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;icurref&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field icurref&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;icurref&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;i_int&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field i_int&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;i_int&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;maxorder&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field maxorder&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;maxorder&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;iAstabint&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field iAstabint&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;iAstabint&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;i_qini&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field i_qini&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;i_qini&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;pcu&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field pcu&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;pcu&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;q0&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field q0&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;q0&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;Re&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field Re&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;Re&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;Xe&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field Xe&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;Xe&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;R0&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field R0&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;R0&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;X0&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field X0&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;X0&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;Qdroop&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field Qdroop&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;Qdroop&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;udeadbup&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field udeadbup&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;udeadbup&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;udeadblow&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field udeadblow&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;udeadblow&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;availFactor&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field availFactor&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;availFactor&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;GPSlat&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field GPSlat&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;GPSlat&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;GPSlon&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field GPSlon&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;GPSlon&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;QtargetRPR&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field QtargetRPR&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;QtargetRPR&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;gnrl_modif&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field gnrl_modif&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;gnrl_modif&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;appr_modif&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs field appr_modif&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;appr_modif&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;root_id&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs reference root_id&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;root_id&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;bus1&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs reference bus1&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;bus1&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;p_rem&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs reference p_rem&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;p_rem&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;p_cub&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs reference p_cub&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;p_cub&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;pQmeas&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs reference pQmeas&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;pQmeas&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;doc_id&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs reference doc_id&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;doc_id&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;pOwner&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs reference pOwner&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;pOwner&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;pOperator&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs reference pOperator&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;pOperator&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;phmc&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs reference phmc&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;phmc&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;pSubModel&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs reference pSubModel&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;pSubModel&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;desc&quot;</span><span class="p">,</span> <span class="s2">&quot;a:2048&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs desc&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;desc&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;cimRdfId&quot;</span><span class="p">,</span> <span class="s2">&quot;a:2048&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored ElmSvs cimRdfId&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;cimRdfId&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">c_pmod</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="c1"># Identifiers</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ID</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">loc_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fold_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">chr_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+
+        <span class="c1"># Operating limits (MVAr @ v=1 p.u.)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">qmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">qmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+        <span class="c1"># Thyristor controlled reactor max (PF SVC/SVS model-specific, may be unused in VeraGrid)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tcrmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+        <span class="c1"># Step / block data (PF model-specific, may be used to infer an equivalent stepped model)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nxcap</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nfixcap</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Qfixcap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+        <span class="c1"># Status</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">outserv</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="c1"># Voltage setpoint (p.u.) for controlled shunts</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">usetp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">ddroop</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># Droop [%]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Srated</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># Rated reactive power [Mvar]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">i_ctrl</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># Control mode</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">i_droop</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># Droop control</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nncap</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># Actual number of capacitors</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tcrqact</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># Actual value of TCR [Mvar]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">qsetp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># Reactive Power Setpoint [Mvar]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">uset_mode</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># Voltage setpoint source</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cpCtrlNode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># Controlled node</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">for_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dat_src</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gnrl_modby</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sernum</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">manuf</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">commissionDate</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">appr_modby</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iSchemeStatus</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ictsv</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iOPFCQmin</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iOPFCQmax</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">isRPR</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">QtargetBase</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ivcop</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">i_sctrl</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">i_rem</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iconn</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">i_det</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">i_udeadb</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">constr</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">appr_status</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">icurref</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">i_int</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">maxorder</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iAstabint</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">i_qini</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pcu</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">q0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Re</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Xe</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">R0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">X0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Qdroop</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">udeadbup</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">udeadblow</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">availFactor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">GPSlat</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">GPSlon</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">QtargetRPR</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gnrl_modif</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">appr_modif</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">root_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bus1</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">p_rem</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">p_cub</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pQmeas</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">doc_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pOwner</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pOperator</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">phmc</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pSubModel</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">desc</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cimRdfId</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

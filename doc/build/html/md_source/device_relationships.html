@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>&lt;no title&gt; &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>🌟 Device Relationship Graph &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -44,13 +44,33 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul>
+              <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="user_interface.html">📊 User interface</a></li>
 <li class="toctree-l1"><a class="reference internal" href="veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">🌟 Device Relationship Graph</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-device-relationship-graph">0. Zero-to-Hero Guide: Device Relationship Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#conceptual-mathematical-foundations">0.1 Conceptual &amp; Mathematical Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-why-a-device-schema-graph-matters">Level 1 — Why a Device Schema Graph Matters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-core-schema-graph-model">Level 2 — Core Schema Graph Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-how-veragrid-generates-the-graph">Level 3 — How VeraGrid Generates the Graph</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-pitfalls-edge-cases">Level 4 — Pitfalls &amp; Edge Cases</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#prerequisites-checklist">Prerequisites Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#path-a-interactive-viewer-workflow">Path A — Interactive Viewer Workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#path-b-programmatic-inspection-python">Path B — Programmatic Inspection (Python)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#interpreting-results">Interpreting Results</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -58,9 +78,13 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -78,7 +102,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -95,7 +119,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">&lt;no title&gt;</li>
+      <li class="breadcrumb-item active">🌟 Device Relationship Graph</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/md_source/device_relationships.md.txt" rel="nofollow"> View page source</a>
       </li>
@@ -105,7 +129,8 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <p>#🌟 Device Relationship Graph</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="device-relationship-graph">
+<h1>🌟 Device Relationship Graph<a class="headerlink" href="#device-relationship-graph" title="Link to this heading"></a></h1>
 <p>This page shows an interactive graph of the device classes exposed by <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code>.
 It combines:</p>
 <ul class="simple">
@@ -120,11 +145,128 @@ It combines:</p>
 <li><p>Graph view: <a class="reference download internal" download="" href="../_downloads/158cc4f5249458d96c6e84dc9ab5126b/device_relationships.html"><span class="xref download myst">standalone HTML</span></a></p></li>
 <li><p>Raw data: <a class="reference download internal" download="" href="../_downloads/6a7dff99a39a48e4e47ac000dba1c062/device_relationships.json"><span class="xref download myst">JSON</span></a></p></li>
 </ul>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-device-relationship-graph">
+<h2>0. Zero-to-Hero Guide: Device Relationship Graph<a class="headerlink" href="#zero-to-hero-guide-device-relationship-graph" title="Link to this heading"></a></h2>
+<p>This section explains how VeraGrid’s <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> device schema is structured as a typed relationship graph and how to explore it interactively or programmatically.</p>
+<section id="conceptual-mathematical-foundations">
+<h3>0.1 Conceptual &amp; Mathematical Foundations<a class="headerlink" href="#conceptual-mathematical-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-why-a-device-schema-graph-matters">
+<h4>Level 1 — Why a Device Schema Graph Matters<a class="headerlink" href="#level-1-why-a-device-schema-graph-matters" title="Link to this heading"></a></h4>
+<p>A full power-system model contains dozens of interconnected device classes: buses, branches, injections, substations, voltage levels, dynamic templates, contingencies, and measurements. When writing Python automation scripts, merging external models (such as CIM/CGMES), or debugging orphaned elements, guessing which object holds a reference to which other object—and in what direction—leads to broken links and silent data errors.</p>
+</section>
+<section id="level-2-core-schema-graph-model">
+<h4>Level 2 — Core Schema Graph Model<a class="headerlink" href="#level-2-core-schema-graph-model" title="Link to this heading"></a></h4>
+<p>VeraGrid’s data model can be represented as a directed property graph <img class="math" src="../_images/math/686e7d5f14ec49bb41fc98f38c32e58ad509e132.svg" alt="G_{\text{schema}} = (\mathcal{D}, \mathcal{R})"/>:</p>
+<ul class="simple">
+<li><p><strong>Nodes (<img class="math" src="../_images/math/2ce8ffee5291a235c5c417ff429a259f9854475c.svg" alt="\mathcal{D}"/>)</strong>: The final device classes exposed by <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> (for example, <code class="docutils literal notranslate"><span class="pre">Bus</span></code>, <code class="docutils literal notranslate"><span class="pre">Line</span></code>, <code class="docutils literal notranslate"><span class="pre">Generator</span></code>, <code class="docutils literal notranslate"><span class="pre">Substation</span></code>, <code class="docutils literal notranslate"><span class="pre">VoltageLevel</span></code>, <code class="docutils literal notranslate"><span class="pre">Area</span></code>).</p></li>
+<li><p><strong>Edges (<img class="math" src="../_images/math/65e76f5e2468322875399eeaec57937e5d68a31e.svg" alt="\mathcal{R}"/>)</strong>: Typed object references declared on a class, <img class="math" src="../_images/math/0b6249730ba9f1cf8144b7ecc6e38627c25b1975.svg" alt="d_u \xrightarrow{p} d_v"/>, meaning device class <img class="math" src="../_images/math/db04f709802d743c58a8295e9933143783eab27c.svg" alt="d_u"/> declares a property <img class="math" src="../_images/math/141bbefb74014fc5e43499901bf78607ae335583.svg" alt="p"/> whose target type resolves to another exposed final device class <img class="math" src="../_images/math/0bb20e2f6671bc3f6732605a56c0d6f32cf4a77e.svg" alt="d_v"/>.</p></li>
+<li><p><strong>Inheritance Closure</strong>: If a parent class declares a typed reference <img class="math" src="../_images/math/b3e8b25da718016bfc3fb8f2e27e5ad7c480e905.svg" alt="p \to d_v"/>, every child device class <img class="math" src="../_images/math/db04f709802d743c58a8295e9933143783eab27c.svg" alt="d_u"/> inherits that outgoing edge, ensuring the graph captures both direct and inherited dependencies.</p></li>
+</ul>
+</section>
+<section id="level-3-how-veragrid-generates-the-graph">
+<h4>Level 3 — How VeraGrid Generates the Graph<a class="headerlink" href="#level-3-how-veragrid-generates-the-graph" title="Link to this heading"></a></h4>
+<p>During the documentation build, VeraGrid introspects the source tree to extract the schema automatically rather than maintaining a hand-drawn diagram:</p>
+<ol class="arabic simple">
+<li><p>It collects <strong>only the final device classes</strong> exposed by <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code>.</p></li>
+<li><p>It inspects <strong><code class="docutils literal notranslate"><span class="pre">LOCAL_PROPERTY_DECLARATIONS</span></code></strong> on each class and its parent classes (so inherited typed references are included).</p></li>
+<li><p>It retains <strong>only relationships that resolve to another exposed final device class</strong>, filtering out primitive types (<code class="docutils literal notranslate"><span class="pre">float</span></code>, <code class="docutils literal notranslate"><span class="pre">str</span></code>, <code class="docutils literal notranslate"><span class="pre">bool</span></code>, enums).</p></li>
+<li><p>It exports the resulting graph as raw JSON (<a class="reference download internal" download="" href="../_downloads/6a7dff99a39a48e4e47ac000dba1c062/device_relationships.json"><span class="xref download myst">device_relationships.json</span></a>) and renders it in the interactive HTML viewer (<a class="reference download internal" download="" href="../_downloads/158cc4f5249458d96c6e84dc9ab5126b/device_relationships.html"><span class="xref download myst">device_relationships.html</span></a>).</p></li>
+</ol>
+</section>
+<section id="level-4-pitfalls-edge-cases">
+<h4>Level 4 — Pitfalls &amp; Edge Cases<a class="headerlink" href="#level-4-pitfalls-edge-cases" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Non-Device Properties Are Excluded</strong>: Scalar attributes (<code class="docutils literal notranslate"><span class="pre">Vnom</span></code>, <code class="docutils literal notranslate"><span class="pre">P</span></code>, <code class="docutils literal notranslate"><span class="pre">r</span></code>, <code class="docutils literal notranslate"><span class="pre">x</span></code>) and profile containers do not appear as graph edges—only typed references to other exposed final device classes do.</p></li>
+<li><p><strong>Inherited vs. Direct Edges</strong>: An edge shown on a concrete device (such as a branch or injection) may be declared on a shared base class rather than on the leaf class itself; use the <strong>edge kind</strong> filter to distinguish direct from inherited references.</p></li>
+<li><p><strong>Build-Time Snapshot</strong>: The graph reflects the <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> schema at documentation build time; if you add custom local device classes in a branch, rebuild the docs to regenerate <code class="docutils literal notranslate"><span class="pre">device_relationships.json</span></code>.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="prerequisites-checklist">
+<h4>Prerequisites Checklist<a class="headerlink" href="#prerequisites-checklist" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Open this page in the built HTML documentation (or open <a class="reference download internal" download="" href="../_downloads/158cc4f5249458d96c6e84dc9ab5126b/device_relationships.html"><span class="xref download myst">standalone HTML</span></a> directly in a browser).</p></li>
+<li><p>For programmatic inspection, ensure you have access to <a class="reference download internal" download="" href="../_downloads/6a7dff99a39a48e4e47ac000dba1c062/device_relationships.json"><span class="xref download myst">device_relationships.json</span></a> (located in <code class="docutils literal notranslate"><span class="pre">_static/device_relationships.json</span></code> of the built docs).</p></li>
+</ol>
+</section>
+<section id="path-a-interactive-viewer-workflow">
+<h4>Path A — Interactive Viewer Workflow<a class="headerlink" href="#path-a-interactive-viewer-workflow" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Open the Graph</strong>: Scroll to the embedded interactive viewer below, or open <a class="reference download internal" download="" href="../_downloads/158cc4f5249458d96c6e84dc9ab5126b/device_relationships.html"><span class="xref download myst">standalone HTML</span></a> in a full browser tab for larger networks.</p></li>
+<li><p><strong>Filter by Node Kind</strong>: Use the <strong>node kind</strong> control on the left panel to isolate specific device roles.</p></li>
+<li><p><strong>Filter by Edge Kind</strong>: Use the <strong>edge kind</strong> control to separate direct <code class="docutils literal notranslate"><span class="pre">LOCAL_PROPERTY_DECLARATIONS</span></code> references from inherited parent-class references.</p></li>
+<li><p><strong>Filter by Device Category</strong>: Narrow the view by <strong>device category</strong> (e.g., topology, branches, injections, or dynamics) to reduce visual clutter.</p></li>
+<li><p><strong>Inspect Incoming &amp; Outgoing Links</strong>: Click any node in the graph to highlight its <strong>incoming and outgoing relationships</strong> and trace how it connects to the rest of <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code>.</p></li>
+</ol>
+</section>
+<section id="path-b-programmatic-inspection-python">
+<h4>Path B — Programmatic Inspection (Python)<a class="headerlink" href="#path-b-programmatic-inspection-python" title="Link to this heading"></a></h4>
+<p>Query the exported schema JSON in Python to audit outgoing or incoming references for any device class (e.g., <code class="docutils literal notranslate"><span class="pre">Bus</span></code>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="c1"># 1. Load the generated schema graph JSON</span>
+<span class="n">schema_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"_static/device_relationships.json"</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">schema_path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+
+<span class="c1"># 2. Inspect top-level keys and sample nodes/edges</span>
+<span class="n">nodes</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"nodes"</span><span class="p">,</span> <span class="p">[])</span>
+<span class="n">edges</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"edges"</span><span class="p">,</span> <span class="p">[])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total exposed device classes: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">)</span><span class="si">}</span><span class="s2">, typed relationships: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">edges</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># 3. List all outgoing and incoming relationships for 'Bus'</span>
+<span class="n">target</span> <span class="o">=</span> <span class="s2">"Bus"</span>
+<span class="n">outgoing</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">edges</span> <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"source"</span><span class="p">)</span> <span class="o">==</span> <span class="n">target</span><span class="p">]</span>
+<span class="n">incoming</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">edges</span> <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"target"</span><span class="p">)</span> <span class="o">==</span> <span class="n">target</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Outgoing from </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">outgoing</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  --[</span><span class="si">{</span><span class="n">edge</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'label'</span><span class="p">,</span><span class="w"> </span><span class="n">edge</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'property'</span><span class="p">,</span><span class="w"> </span><span class="s1">''</span><span class="p">))</span><span class="si">}</span><span class="s2">]--&gt; </span><span class="si">{</span><span class="n">edge</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'target'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Incoming to </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">incoming</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">edge</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'source'</span><span class="p">)</span><span class="si">}</span><span class="s2"> --[</span><span class="si">{</span><span class="n">edge</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'label'</span><span class="p">,</span><span class="w"> </span><span class="n">edge</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'property'</span><span class="p">,</span><span class="w"> </span><span class="s1">''</span><span class="p">))</span><span class="si">}</span><span class="s2">]--&gt;"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="interpreting-results">
+<h4>Interpreting Results<a class="headerlink" href="#interpreting-results" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Observation in Graph</p></th>
+<th class="head text-left"><p>Meaning in <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code></p></th>
+<th class="head text-left"><p>Practical Use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Many incoming edges to <code class="docutils literal notranslate"><span class="pre">Bus</span></code></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Bus</span></code> is the central topological anchor for injections, branches, and measurements</p></td>
+<td class="text-left"><p>When deleting or merging a <code class="docutils literal notranslate"><span class="pre">Bus</span></code>, update all referencing objects first.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Inherited edge on a leaf device</strong></p></td>
+<td class="text-left"><p>Relationship is declared on a parent class in <code class="docutils literal notranslate"><span class="pre">LOCAL_PROPERTY_DECLARATIONS</span></code></p></td>
+<td class="text-left"><p>Check the parent class definition when tracing where a property is registered.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Isolated or low-degree node</strong></p></td>
+<td class="text-left"><p>Metadata or auxiliary template class with few typed links to core topology</p></td>
+<td class="text-left"><p>Safe to inspect independently without traversing the full bus-branch graph.</p></td>
+</tr>
+</tbody>
+</table>
+<hr class="docutils" />
 <iframe
     src="../_static/device_relationships.html"
     title="Interactive device relationship graph"
     style="width: 100%; height: 920px; border: 1px solid #d7ccbc; border-radius: 12px; background: #f3efe6;"
 ></iframe>
+</section>
+</section>
+</section>
+</section>
 
 
            </div>

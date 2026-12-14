@@ -64,6 +64,39 @@ from VeraGridEngine.enumerations import (
 )
 
 
+def test_profile_row_supplies_load_parameters_and_initial_injection() -> None:
+    """Use one profile row for both device parameters and ZIP initialization.
+
+    :return: None.
+    """
+    grid: MultiCircuit = MultiCircuit(Sbase=100.0)
+    bus: Bus = grid.add_bus(Bus(Vnom=10.0))
+    load: Load = grid.add_load(bus, Load(P=10.0, Q=4.0))
+    # The first profile row differs from the snapshot, including its ZIP terms.
+    load.P_prof = np.array((20.0,))
+    load.Q_prof = np.array((8.0,))
+    load.Ir_prof = np.array((3.0,))
+    load.G_prof = np.array((2.0,))
+    block: Block = _make_block(dict((
+        (ParamPowerFlowReferenceType.Pl0, Var(name="Pl0")),
+        (ParamPowerFlowReferenceType.Ql0, Var(name="Ql0")),
+        (ParamPowerFlowReferenceType.Pl0_A, Var(name="Pl0_A")),
+    )))
+    mapping: dict[Var, Const] = dict()
+    assign_static_api_object_mapping_for_device(grid, load, block, mapping, t_idx=0)
+    assert _const_value(mapping, block, ParamPowerFlowReferenceType.Pl0) == pytest.approx(-0.20)
+    assert _const_value(mapping, block, ParamPowerFlowReferenceType.Ql0) == pytest.approx(-0.08)
+    assert _const_value(mapping, block, ParamPowerFlowReferenceType.Pl0_A) == pytest.approx(0.20 / 3)
+
+    # At unit voltage, the constant current and admittance terms add to P.
+    operating_point: EmtInjectionOperatingPoint = build_balanced_emt_injection_operating_point(
+        grid=grid, power_flow_results=_build_balanced_results(n_gen=0),
+        bus_dict=dict(((bus, 0),)), injection_devices=list((load,)), t_idx=0,
+    )
+    np.testing.assert_allclose(operating_point.get_ac_seed(0)[1:], (-0.25 - 0.08j) / 3)
+    assert load.P == 10.0 and load.Q == 4.0
+
+
 @pytest.mark.parametrize("use_kw", (False, True))
 @pytest.mark.parametrize("explicit", (False, True))
 @pytest.mark.parametrize("active", (False, True))
@@ -835,8 +868,8 @@ def test_legacy_generator_fixed_injection_keys_remain_loadable() -> None:
     assert _const_value(problem_mapping, block, ParamPowerFlowReferenceType.Ql0) == pytest.approx(-0.12)
 
 
-def test_generator_nominal_frequency_mapping_uses_device_frequency() -> None:
-    """Generator static mapping must expose its canonical device frequency."""
+def test_generator_nominal_frequency_mapping_uses_circuit_base() -> None:
+    """Generator dynamic frequency must follow the circuit base frequency."""
     grid: MultiCircuit = _make_grid(fbase=60.0)
     bus: Bus = Bus(name="bus", Vnom=20.0)
     generator: Generator = Generator(name="gen", freq=55.0)
@@ -852,7 +885,7 @@ def test_generator_nominal_frequency_mapping_uses_device_frequency() -> None:
     problem_mapping = dict()
     assign_static_api_object_mapping_for_device(grid=grid, device=generator, mdl=block, problem_mapping=problem_mapping, logger=None)
 
-    assert np.isclose(_const_value(problem_mapping, block, ParamPowerFlowReferenceType.freq), 55.0)
+    assert np.isclose(_const_value(problem_mapping, block, ParamPowerFlowReferenceType.freq), 60.0)
     assert np.isclose(_const_value(problem_mapping, block, ParamPowerFlowReferenceType.omega_base), 2.0 * np.pi * 60.0)
 
 
@@ -1526,7 +1559,7 @@ def test_line_shunt_conductance_matrix_projection() -> None:
             line.ysh.values[:] = 0.0
             zbase: float = voltage_base * voltage_base / power_base
             line.ysh.values[selector] = physical_g[selector] * zbase * 1.0e6
-            numerical: NumericalCircuit = compile_numerical_circuit_at(circuit=grid, fill_three_phase=True)
+            numerical: NumericalCircuit = compile_numerical_circuit_at(circuit=grid, scn_idx=0, fill_three_phase=True)
             expected: np.ndarray = np.real(
                 numerical.passive_branch_data.Yff3 + numerical.passive_branch_data.Yft3,
             )

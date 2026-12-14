@@ -18,7 +18,7 @@ from VeraGridEngine.Utils.procedural_logic import startup_handover
 
 
 class TGOV2Parameters:
-    """Construction parameters matching PSS/E 35.2 section 7.42."""
+    """Construction parameters for the PSS/E 35.2 configuration."""
 
     __slots__ = ('r', 't1', 'vmax', 'vmin', 'k', 't3', 'dt', 'tt', 'ta', 'tb', 'tc', 'pm0')
 

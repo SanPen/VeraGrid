@@ -108,10 +108,10 @@ def test_legacy_transformer_control_modes(legacy_mode: str, phase_mode: TapPhase
         reflexive_references=list(), physical_device_references=list(),
     )
     transformer: dev.Transformer2W = devices[0]
-    assert transformer.get_tap_phase_control_mode_at(None) == phase_mode
-    assert transformer.get_tap_module_control_mode_at(None) == module_mode
-    assert transformer.get_tap_phase_control_mode_at(0) == phase_mode
-    assert transformer.get_tap_module_control_mode_at(1) == module_mode
+    assert transformer.get_tap_phase_control_mode_at(None, 0) == phase_mode
+    assert transformer.get_tap_module_control_mode_at(None, 0) == module_mode
+    assert transformer.get_tap_phase_control_mode_at(0, 0) == phase_mode
+    assert transformer.get_tap_module_control_mode_at(1, 0) == module_mode
 
 
 def test_legacy_transformer_control_profile_preserves_changes() -> None:
@@ -128,11 +128,11 @@ def test_legacy_transformer_control_profile_preserves_changes() -> None:
         reflexive_references=list(), physical_device_references=list(),
     )
     transformer: dev.Transformer2W = devices[0]
-    assert [transformer.get_tap_phase_control_mode_at(t) for t in range(4)] == [
+    assert [transformer.get_tap_phase_control_mode_at(t, 0) for t in range(4)] == [
         TapPhaseControl.Pt, TapPhaseControl.fixed, TapPhaseControl.Pf, TapPhaseControl.fixed]
-    assert [transformer.get_tap_module_control_mode_at(t) for t in range(4)] == [
+    assert [transformer.get_tap_module_control_mode_at(t, 0) for t in range(4)] == [
         TapModuleControl.Qt, TapModuleControl.Vm, TapModuleControl.fixed, TapModuleControl.fixed]
-    assert transformer.get_tap_phase_control_mode_at(None) == TapPhaseControl.Pf
+    assert transformer.get_tap_phase_control_mode_at(None, 0) == TapPhaseControl.Pf
 
 
 def test_current_transformer_profile_overrides_legacy_profile() -> None:
@@ -151,9 +151,9 @@ def test_current_transformer_profile_overrides_legacy_profile() -> None:
         reflexive_references=list(), physical_device_references=list(),
     )
     transformer: dev.Transformer2W = devices[0]
-    assert transformer.get_tap_phase_control_mode_at(0) == TapPhaseControl.Pf
-    assert transformer.get_tap_phase_control_mode_at(1) == TapPhaseControl.fixed
-    assert transformer.get_tap_module_control_mode_at(0) == TapModuleControl.Qt
+    assert transformer.get_tap_phase_control_mode_at(0, 0) == TapPhaseControl.Pf
+    assert transformer.get_tap_phase_control_mode_at(1, 0) == TapPhaseControl.fixed
+    assert transformer.get_tap_module_control_mode_at(0, 0) == TapModuleControl.Qt
 
 
 def test_legacy_voltage_control_profile_uses_to_bus() -> None:
@@ -174,4 +174,4 @@ def test_legacy_voltage_control_profile_uses_to_bus() -> None:
     )
     transformer: dev.Transformer2W = devices[0]
     assert transformer.regulation_bus is bus
-    assert transformer.get_tap_module_control_mode_at(0) == TapModuleControl.Vm
+    assert transformer.get_tap_module_control_mode_at(0, 0) == TapModuleControl.Vm

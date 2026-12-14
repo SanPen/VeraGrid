@@ -16,6 +16,13 @@ class ShortCircuitResults(ResultsTemplate):
     LOCAL_RESULTS_DECLARATIONS = (
         ResultsProperty(name='bus_names', tpe=StrVec, old_names=list(), expandable=False),
         ResultsProperty(name='branch_names', tpe=StrVec, old_names=list(), expandable=False),
+        ResultsProperty(name='branch_idtags', tpe=StrVec, old_names=list(), expandable=False),
+        ResultsProperty(name='fault_idtags', tpe=StrVec, old_names=list(), expandable=False),
+        ResultsProperty(name='snapshot_signature', tpe=StrVec, old_names=list(), expandable=False),
+        ResultsProperty(name='sequence_prefault_signature', tpe=StrVec, old_names=list(), expandable=False),
+        ResultsProperty(name='phase_prefault_signature', tpe=StrVec, old_names=list(), expandable=False),
+        ResultsProperty(name='bus_fault_study', tpe=IntVec, old_names=list(), expandable=False),
+        ResultsProperty(name='fault_solved', tpe=IntVec, old_names=list(), expandable=False),
         ResultsProperty(name='hvdc_names', tpe=StrVec, old_names=list(), expandable=False),
         ResultsProperty(name='sc_names', tpe=StrVec, old_names=list(), expandable=False),
         ResultsProperty(name='bus_types', tpe=IntVec, old_names=list(), expandable=False),
@@ -113,6 +120,13 @@ class ShortCircuitResults(ResultsTemplate):
         "bus_types",
         "bus_names",
         "branch_names",
+        "branch_idtags",
+        "fault_idtags",
+        "snapshot_signature",
+        "sequence_prefault_signature",
+        "phase_prefault_signature",
+        "bus_fault_study",
+        "fault_solved",
         "hvdc_names",
         "sc_names",
         "Sbus1",
@@ -228,101 +242,115 @@ class ShortCircuitResults(ResultsTemplate):
         ResultsTemplate.__init__(self,
                                  name='Short circuit',
                                  available_results={
-                                     ResultTypes.BusResults: [ResultTypes.BusVoltageModule0,
-                                                              ResultTypes.BusVoltageModule1,
-                                                              ResultTypes.BusVoltageModule2,
-
-                                                              ResultTypes.BusVoltageModuleABC,
-                                                              ResultTypes.BusVoltageModuleA,
-                                                              ResultTypes.BusVoltageModuleB,
-                                                              ResultTypes.BusVoltageModuleC,
-
-                                                              ResultTypes.BusVoltageAngle0,
-                                                              ResultTypes.BusVoltageAngle1,
-                                                              ResultTypes.BusVoltageAngle2,
-
-                                                              ResultTypes.BusVoltageAngleA,
-                                                              ResultTypes.BusVoltageAngleB,
-                                                              ResultTypes.BusVoltageAngleC,
-
-                                                              ResultTypes.BusShortCircuitActivePower,
-                                                              ResultTypes.BusShortCircuitActivePowerA,
-                                                              ResultTypes.BusShortCircuitActivePowerB,
-                                                              ResultTypes.BusShortCircuitActivePowerC,
-
-                                                              ResultTypes.BusShortCircuitReactivePower,
-                                                              ResultTypes.BusShortCircuitReactivePowerA,
-                                                              ResultTypes.BusShortCircuitReactivePowerB,
-                                                              ResultTypes.BusShortCircuitReactivePowerC,
-
-                                                              ResultTypes.BusShortCircuitActiveCurrent,
-                                                              ResultTypes.BusShortCircuitActiveCurrentA,
-                                                              ResultTypes.BusShortCircuitActiveCurrentB,
-                                                              ResultTypes.BusShortCircuitActiveCurrentC,
-
-                                                              ResultTypes.BusShortCircuitReactiveCurrent,
-                                                              ResultTypes.BusShortCircuitReactiveCurrentA,
-                                                              ResultTypes.BusShortCircuitReactiveCurrentB,
-                                                              ResultTypes.BusShortCircuitReactiveCurrentC
-                                                              ],
-
-                                     ResultTypes.BranchResults: [ResultTypes.BranchActivePowerFrom0,
-                                                                 ResultTypes.BranchActivePowerFrom1,
-                                                                 ResultTypes.BranchActivePowerFrom2,
-
-                                                                 ResultTypes.BranchActivePowerFromA,
-                                                                 ResultTypes.BranchActivePowerFromB,
-                                                                 ResultTypes.BranchActivePowerFromC,
-
-                                                                 ResultTypes.BranchReactivePowerFrom0,
-                                                                 ResultTypes.BranchReactivePowerFrom1,
-                                                                 ResultTypes.BranchReactivePowerFrom2,
-
-                                                                 ResultTypes.BranchReactivePowerFromA,
-                                                                 ResultTypes.BranchReactivePowerFromB,
-                                                                 ResultTypes.BranchReactivePowerFromC,
-
-                                                                 ResultTypes.BranchActiveCurrentFrom0,
-                                                                 ResultTypes.BranchActiveCurrentFrom1,
-                                                                 ResultTypes.BranchActiveCurrentFrom2,
-
-                                                                 ResultTypes.BranchActiveCurrentFromA,
-                                                                 ResultTypes.BranchActiveCurrentFromB,
-                                                                 ResultTypes.BranchActiveCurrentFromC,
-
-                                                                 ResultTypes.BranchReactiveCurrentFrom0,
-                                                                 ResultTypes.BranchReactiveCurrentFrom1,
-                                                                 ResultTypes.BranchReactiveCurrentFrom2,
-
-                                                                 ResultTypes.BranchReactiveCurrentFromA,
-                                                                 ResultTypes.BranchReactiveCurrentFromB,
-                                                                 ResultTypes.BranchReactiveCurrentFromC,
-
-                                                                 ResultTypes.BranchLoading0,
-                                                                 ResultTypes.BranchLoading1,
-                                                                 ResultTypes.BranchLoading2,
-
-                                                                 ResultTypes.BranchLoadingA,
-                                                                 ResultTypes.BranchLoadingB,
-                                                                 ResultTypes.BranchLoadingC,
-
-                                                                 ResultTypes.BranchActiveLosses0,
-                                                                 ResultTypes.BranchActiveLosses1,
-                                                                 ResultTypes.BranchActiveLosses2,
-
-                                                                 ResultTypes.BranchActiveLossesA,
-                                                                 ResultTypes.BranchActiveLossesB,
-                                                                 ResultTypes.BranchActiveLossesC,
-
-                                                                 ResultTypes.BranchReactiveLosses0,
-                                                                 ResultTypes.BranchReactiveLosses1,
-                                                                 ResultTypes.BranchReactiveLosses2,
-
-                                                                 ResultTypes.BranchReactiveLossesA,
-                                                                 ResultTypes.BranchReactiveLossesB,
-                                                                 ResultTypes.BranchReactiveLossesC],
-
-                                     # ResultTypes.InfoResults: [ResultTypes.ShortCircuitInfo],
+                                     ResultTypes.BusResults: {
+                                         ResultTypes.SequenceResults: [
+                                             ResultTypes.BusVoltageModule0,
+                                             ResultTypes.BusVoltageModule1,
+                                             ResultTypes.BusVoltageModule2,
+                                             ResultTypes.BusVoltageAngle0,
+                                             ResultTypes.BusVoltageAngle1,
+                                             ResultTypes.BusVoltageAngle2,
+                                             ResultTypes.BusShortCircuitActivePower,
+                                             ResultTypes.BusShortCircuitReactivePower,
+                                             ResultTypes.BusShortCircuitActiveCurrent,
+                                             ResultTypes.BusShortCircuitReactiveCurrent,
+                                             ResultTypes.BusShortCircuitCurrentModule,
+                                             ResultTypes.BusShortCircuitCurrentAngle,
+                                         ],
+                                         ResultTypes.PhaseResults: [
+                                             ResultTypes.BusVoltageModuleABC,
+                                             ResultTypes.BusVoltageModuleA,
+                                             ResultTypes.BusVoltageModuleB,
+                                             ResultTypes.BusVoltageModuleC,
+                                             ResultTypes.BusVoltageAngleA,
+                                             ResultTypes.BusVoltageAngleB,
+                                             ResultTypes.BusVoltageAngleC,
+                                             ResultTypes.BusShortCircuitActivePowerA,
+                                             ResultTypes.BusShortCircuitActivePowerB,
+                                             ResultTypes.BusShortCircuitActivePowerC,
+                                             ResultTypes.BusShortCircuitReactivePowerA,
+                                             ResultTypes.BusShortCircuitReactivePowerB,
+                                             ResultTypes.BusShortCircuitReactivePowerC,
+                                             ResultTypes.BusShortCircuitActiveCurrentA,
+                                             ResultTypes.BusShortCircuitActiveCurrentB,
+                                             ResultTypes.BusShortCircuitActiveCurrentC,
+                                             ResultTypes.BusShortCircuitReactiveCurrentA,
+                                             ResultTypes.BusShortCircuitReactiveCurrentB,
+                                             ResultTypes.BusShortCircuitReactiveCurrentC,
+                                             ResultTypes.BusShortCircuitCurrentModuleA,
+                                             ResultTypes.BusShortCircuitCurrentModuleB,
+                                             ResultTypes.BusShortCircuitCurrentModuleC,
+                                             ResultTypes.BusShortCircuitCurrentAngleA,
+                                             ResultTypes.BusShortCircuitCurrentAngleB,
+                                             ResultTypes.BusShortCircuitCurrentAngleC,
+                                             ResultTypes.BusShortCircuitActivePower,
+                                             ResultTypes.BusShortCircuitReactivePower,
+                                             ResultTypes.BusShortCircuitActiveCurrent,
+                                             ResultTypes.BusShortCircuitReactiveCurrent,
+                                             ResultTypes.BusShortCircuitCurrentModule,
+                                             ResultTypes.BusShortCircuitCurrentAngle,
+                                         ],
+                                     },
+                                     ResultTypes.BranchResults: {
+                                         ResultTypes.SequenceResults: [
+                                             ResultTypes.BranchActivePowerFrom0,
+                                             ResultTypes.BranchActivePowerFrom1,
+                                             ResultTypes.BranchActivePowerFrom2,
+                                             ResultTypes.BranchReactivePowerFrom0,
+                                             ResultTypes.BranchReactivePowerFrom1,
+                                             ResultTypes.BranchReactivePowerFrom2,
+                                             ResultTypes.BranchActiveCurrentFrom0,
+                                             ResultTypes.BranchActiveCurrentFrom1,
+                                             ResultTypes.BranchActiveCurrentFrom2,
+                                             ResultTypes.BranchReactiveCurrentFrom0,
+                                             ResultTypes.BranchReactiveCurrentFrom1,
+                                             ResultTypes.BranchReactiveCurrentFrom2,
+                                             ResultTypes.BranchCurrentModuleFrom0,
+                                             ResultTypes.BranchCurrentModuleFrom1,
+                                             ResultTypes.BranchCurrentModuleFrom2,
+                                             ResultTypes.BranchCurrentAngleFrom0,
+                                             ResultTypes.BranchCurrentAngleFrom1,
+                                             ResultTypes.BranchCurrentAngleFrom2,
+                                             ResultTypes.BranchLoading0,
+                                             ResultTypes.BranchLoading1,
+                                             ResultTypes.BranchLoading2,
+                                             ResultTypes.BranchActiveLosses0,
+                                             ResultTypes.BranchActiveLosses1,
+                                             ResultTypes.BranchActiveLosses2,
+                                             ResultTypes.BranchReactiveLosses0,
+                                             ResultTypes.BranchReactiveLosses1,
+                                             ResultTypes.BranchReactiveLosses2,
+                                         ],
+                                         ResultTypes.PhaseResults: [
+                                             ResultTypes.BranchActivePowerFromA,
+                                             ResultTypes.BranchActivePowerFromB,
+                                             ResultTypes.BranchActivePowerFromC,
+                                             ResultTypes.BranchReactivePowerFromA,
+                                             ResultTypes.BranchReactivePowerFromB,
+                                             ResultTypes.BranchReactivePowerFromC,
+                                             ResultTypes.BranchActiveCurrentFromA,
+                                             ResultTypes.BranchActiveCurrentFromB,
+                                             ResultTypes.BranchActiveCurrentFromC,
+                                             ResultTypes.BranchReactiveCurrentFromA,
+                                             ResultTypes.BranchReactiveCurrentFromB,
+                                             ResultTypes.BranchReactiveCurrentFromC,
+                                             ResultTypes.BranchCurrentModuleFromA,
+                                             ResultTypes.BranchCurrentModuleFromB,
+                                             ResultTypes.BranchCurrentModuleFromC,
+                                             ResultTypes.BranchCurrentAngleFromA,
+                                             ResultTypes.BranchCurrentAngleFromB,
+                                             ResultTypes.BranchCurrentAngleFromC,
+                                             ResultTypes.BranchLoadingA,
+                                             ResultTypes.BranchLoadingB,
+                                             ResultTypes.BranchLoadingC,
+                                             ResultTypes.BranchActiveLossesA,
+                                             ResultTypes.BranchActiveLossesB,
+                                             ResultTypes.BranchActiveLossesC,
+                                             ResultTypes.BranchReactiveLossesA,
+                                             ResultTypes.BranchReactiveLossesB,
+                                             ResultTypes.BranchReactiveLossesC,
+                                         ],
+                                     },
                                  },
                                  time_array=None,
                                  clustering_results=None,
@@ -332,6 +360,13 @@ class ShortCircuitResults(ResultsTemplate):
         self.bus_types = bus_types
         self.bus_names = bus_names
         self.branch_names = branch_names
+        self.branch_idtags = np.full(m, '', dtype=object)
+        self.fault_idtags = np.full(nsc, '', dtype=object)
+        self.snapshot_signature = np.array([''], dtype=object)
+        self.sequence_prefault_signature = np.array([''], dtype=object)
+        self.phase_prefault_signature = np.array([''], dtype=object)
+        self.bus_fault_study = np.array([0], dtype=int)
+        self.fault_solved: IntVec = np.zeros(nsc, dtype=int)
         self.hvdc_names = hvdc_names
         self.sc_names = sc_names
 
@@ -464,6 +499,12 @@ class ShortCircuitResults(ResultsTemplate):
         """
         self.SCpower[b_idx, sc_idx] = results.SCpower[:, 0]
         self.ICurrent[b_idx, sc_idx] = results.ICurrent[:, 0]
+        self.SCpowerA[b_idx, sc_idx] = results.SCpowerA[:, 0]
+        self.SCpowerB[b_idx, sc_idx] = results.SCpowerB[:, 0]
+        self.SCpowerC[b_idx, sc_idx] = results.SCpowerC[:, 0]
+        self.ICurrentA[b_idx, sc_idx] = results.ICurrentA[:, 0]
+        self.ICurrentB[b_idx, sc_idx] = results.ICurrentB[:, 0]
+        self.ICurrentC[b_idx, sc_idx] = results.ICurrentC[:, 0]
 
         self.Sbus1[b_idx, sc_idx] = results.Sbus1[:, 0]
         self.voltage1[b_idx, sc_idx] = results.voltage1[:, 0]
@@ -772,6 +813,118 @@ class ShortCircuitResults(ResultsTemplate):
             labels = self.bus_names
             y = np.imag(self.ICurrentC)
             y_label = '(kAr)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BusDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BusShortCircuitCurrentModule:
+            labels = self.bus_names
+            y = np.abs(self.ICurrent)
+            y_label = '(kA)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BusDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BusShortCircuitCurrentModuleA:
+            labels = self.bus_names
+            y = np.abs(self.ICurrentA)
+            y_label = '(kA)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BusDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BusShortCircuitCurrentModuleB:
+            labels = self.bus_names
+            y = np.abs(self.ICurrentB)
+            y_label = '(kA)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BusDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BusShortCircuitCurrentModuleC:
+            labels = self.bus_names
+            y = np.abs(self.ICurrentC)
+            y_label = '(kA)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BusDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BusShortCircuitCurrentAngle:
+            labels = self.bus_names
+            y = np.angle(self.ICurrent, deg=True)
+            y_label = '(deg)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BusDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BusShortCircuitCurrentAngleA:
+            labels = self.bus_names
+            y = np.angle(self.ICurrentA, deg=True)
+            y_label = '(deg)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BusDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BusShortCircuitCurrentAngleB:
+            labels = self.bus_names
+            y = np.angle(self.ICurrentB, deg=True)
+            y_label = '(deg)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BusDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BusShortCircuitCurrentAngleC:
+            labels = self.bus_names
+            y = np.angle(self.ICurrentC, deg=True)
+            y_label = '(deg)'
 
             return ResultsTable(data=y,
                                 index=labels,
@@ -1108,6 +1261,174 @@ class ShortCircuitResults(ResultsTemplate):
             labels = self.branch_names
             y = self.If2.imag
             y_label = '(p.u.)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BranchDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BranchCurrentModuleFrom0:
+            labels = self.branch_names
+            y = np.abs(self.If0)
+            y_label = '(p.u.)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BranchDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BranchCurrentModuleFrom1:
+            labels = self.branch_names
+            y = np.abs(self.If1)
+            y_label = '(p.u.)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BranchDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BranchCurrentModuleFrom2:
+            labels = self.branch_names
+            y = np.abs(self.If2)
+            y_label = '(p.u.)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BranchDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BranchCurrentModuleFromA:
+            labels = self.branch_names
+            y = np.abs(self.IfA)
+            y_label = '(p.u.)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BranchDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BranchCurrentModuleFromB:
+            labels = self.branch_names
+            y = np.abs(self.IfB)
+            y_label = '(p.u.)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BranchDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BranchCurrentModuleFromC:
+            labels = self.branch_names
+            y = np.abs(self.IfC)
+            y_label = '(p.u.)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BranchDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BranchCurrentAngleFrom0:
+            labels = self.branch_names
+            y = np.angle(self.If0, deg=True)
+            y_label = '(deg)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BranchDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BranchCurrentAngleFrom1:
+            labels = self.branch_names
+            y = np.angle(self.If1, deg=True)
+            y_label = '(deg)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BranchDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BranchCurrentAngleFrom2:
+            labels = self.branch_names
+            y = np.angle(self.If2, deg=True)
+            y_label = '(deg)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BranchDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BranchCurrentAngleFromA:
+            labels = self.branch_names
+            y = np.angle(self.IfA, deg=True)
+            y_label = '(deg)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BranchDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BranchCurrentAngleFromB:
+            labels = self.branch_names
+            y = np.angle(self.IfB, deg=True)
+            y_label = '(deg)'
+
+            return ResultsTable(data=y,
+                                index=labels,
+                                idx_device_type=DeviceType.BranchDevice,
+                                columns=self.sc_names,
+                                cols_device_type=DeviceType.NoDevice,
+                                title=title,
+                                ylabel=y_label,
+                                units=y_label)
+
+        elif result_type == ResultTypes.BranchCurrentAngleFromC:
+            labels = self.branch_names
+            y = np.angle(self.IfC, deg=True)
+            y_label = '(deg)'
 
             return ResultsTable(data=y,
                                 index=labels,

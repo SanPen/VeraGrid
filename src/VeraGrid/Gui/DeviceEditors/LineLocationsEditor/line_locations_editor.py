@@ -93,13 +93,14 @@ class LineLocationsTableModel(QtCore.QAbstractTableModel):
         if index.isValid():
             if role == int(QtCore.Qt.ItemDataRole.EditRole):
                 try:
-                    if index.column() == 0:
-                        parsed_value: object = int(value)
+                    if index.column() == 0 and isinstance(value, (int, float, str)):
+                        parsed_value: int | float | str = int(value)
+                    elif index.column() in (1, 2, 3) and isinstance(value, (int, float, str)):
+                        parsed_value = float(value)
+                    elif index.column() not in (0, 1, 2, 3):
+                        parsed_value = str(value)
                     else:
-                        if index.column() in (1, 2, 3):
-                            parsed_value = float(value)
-                        else:
-                            parsed_value = str(value)
+                        return False
                 except (TypeError, ValueError):
                     return False
 
@@ -230,13 +231,16 @@ class LineLocationsTableModel(QtCore.QAbstractTableModel):
         """
         line_locations: LineLocations = LineLocations()
 
-        row: list[object]
         for row in self._rows:
+            seq_val = row[0]
+            lat_val = row[1]
+            lon_val = row[2]
+            alt_val = row[3]
             line_locations.add(
-                sequence=int(row[0]),
-                latitude=float(row[1]),
-                longitude=float(row[2]),
-                altitude=float(row[3]),
+                sequence=int(seq_val) if isinstance(seq_val, (int, float, str)) else 0,
+                latitude=float(lat_val) if isinstance(lat_val, (int, float, str)) else 0.0,
+                longitude=float(lon_val) if isinstance(lon_val, (int, float, str)) else 0.0,
+                altitude=float(alt_val) if isinstance(alt_val, (int, float, str)) else 0.0,
                 idtag=str(row[4]),
             )
 

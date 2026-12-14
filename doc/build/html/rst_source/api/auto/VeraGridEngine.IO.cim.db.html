@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.cim.db package &mdash; VeraGrid 6.0.20 documentation</title>
+  <title>VeraGridEngine.IO.cim.db package &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=f001e538"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -47,9 +47,11 @@
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../md_source/small_signal_stability.html">🔍 Small-Signal stability analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
@@ -59,9 +61,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -70,12 +76,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGrid</a><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
 <li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
@@ -86,6 +93,7 @@
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
@@ -115,7 +123,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="modules.html">VeraGrid</a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
           <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
           <li class="breadcrumb-item"><a href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
           <li class="breadcrumb-item"><a href="VeraGridEngine.IO.cim.html">VeraGridEngine.IO.cim package</a></li>
@@ -140,6 +148,21 @@
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.base_db.BaseDb">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.cim.db.base_db.</span></span><span class="sig-name descname"><span class="pre">BaseDb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db_folder</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">db_extension</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_files</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/cim/db/base_db.html#BaseDb"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.cim.db.base_db.BaseDb" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.base_db.BaseDb.config_file_name">
+<span class="sig-name descname"><span class="pre">config_file_name</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.base_db.BaseDb.config_file_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.base_db.BaseDb.db_extension">
+<span class="sig-name descname"><span class="pre">db_extension</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.base_db.BaseDb.db_extension" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.base_db.BaseDb.db_folder">
+<span class="sig-name descname"><span class="pre">db_folder</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.base_db.BaseDb.db_folder" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.base_db.BaseDb.get_last_file_path">
 <span class="sig-name descname"><span class="pre">get_last_file_path</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/cim/db/base_db.html#BaseDb.get_last_file_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.cim.db.base_db.BaseDb.get_last_file_path" title="Link to this definition"></a></dt>
@@ -155,6 +178,16 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.base_db.BaseDb.get_structures_names">
 <span class="sig-name descname"><span class="pre">get_structures_names</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/cim/db/base_db.html#BaseDb.get_structures_names"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.cim.db.base_db.BaseDb.get_structures_names" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.base_db.BaseDb.last_file_opened">
+<span class="sig-name descname"><span class="pre">last_file_opened</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.base_db.BaseDb.last_file_opened" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.base_db.BaseDb.list_of_db_files">
+<span class="sig-name descname"><span class="pre">list_of_db_files</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.base_db.BaseDb.list_of_db_files" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -190,6 +223,11 @@
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.cgmes_lookup_db.CgmesLookUpDb">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.cim.db.cgmes_lookup_db.</span></span><span class="sig-name descname"><span class="pre">CgmesLookUpDb</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/cim/db/cgmes_lookup_db.html#CgmesLookUpDb"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.cim.db.cgmes_lookup_db.CgmesLookUpDb" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#VeraGridEngine.IO.cim.db.base_db.BaseDb" title="VeraGridEngine.IO.cim.db.base_db.BaseDb"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseDb</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.cgmes_lookup_db.CgmesLookUpDb.circuit">
+<span class="sig-name descname"><span class="pre">circuit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit" title="VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit"><span class="pre">CgmesCircuit</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.cgmes_lookup_db.CgmesLookUpDb.circuit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.cgmes_lookup_db.CgmesLookUpDb.get_structures_names">
 <span class="sig-name descname"><span class="pre">get_structures_names</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/cim/db/cgmes_lookup_db.html#CgmesLookUpDb.get_structures_names"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.cim.db.cgmes_lookup_db.CgmesLookUpDb.get_structures_names" title="Link to this definition"></a></dt>
@@ -217,6 +255,21 @@
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.db_handler.DbHandler">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.cim.db.db_handler.</span></span><span class="sig-name descname"><span class="pre">DbHandler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">new_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/cim/db/db_handler.html#DbHandler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.cim.db.db_handler.DbHandler" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.db_handler.DbHandler.cgmes_lookup_db">
+<span class="sig-name descname"><span class="pre">cgmes_lookup_db</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#VeraGridEngine.IO.cim.db.cgmes_lookup_db.CgmesLookUpDb" title="VeraGridEngine.IO.cim.db.cgmes_lookup_db.CgmesLookUpDb"><span class="pre">CgmesLookUpDb</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.db_handler.DbHandler.cgmes_lookup_db" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.db_handler.DbHandler.db_folder">
+<span class="sig-name descname"><span class="pre">db_folder</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.db_handler.DbHandler.db_folder" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.db_handler.DbHandler.psse_lookup_db">
+<span class="sig-name descname"><span class="pre">psse_lookup_db</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb" title="VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb"><span class="pre">PSSeLookUpDb</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.db_handler.DbHandler.psse_lookup_db" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 </dd></dl>
 
 </section>
@@ -243,6 +296,36 @@
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.cim.db.psse_lookup_db.</span></span><span class="sig-name descname"><span class="pre">PSSeLookUpDb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">new_db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/cim/db/psse_lookup_db.html#PSSeLookUpDb"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#VeraGridEngine.IO.cim.db.base_db.BaseDb" title="VeraGridEngine.IO.cim.db.base_db.BaseDb"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseDb</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.areas">
+<span class="sig-name descname"><span class="pre">areas</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.areas" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.branches">
+<span class="sig-name descname"><span class="pre">branches</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.branches" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.buses">
+<span class="sig-name descname"><span class="pre">buses</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.buses" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.facts">
+<span class="sig-name descname"><span class="pre">facts</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.facts" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.fixed_shunts">
+<span class="sig-name descname"><span class="pre">fixed_shunts</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.fixed_shunts" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.generators">
+<span class="sig-name descname"><span class="pre">generators</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.generators" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.get_available_table_names">
 <span class="sig-name descname"><span class="pre">get_available_table_names</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/cim/db/psse_lookup_db.html#PSSeLookUpDb.get_available_table_names"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.get_available_table_names" title="Link to this definition"></a></dt>
@@ -268,6 +351,16 @@
 <span class="sig-name descname"><span class="pre">get_structures_names</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/cim/db/psse_lookup_db.html#PSSeLookUpDb.get_structures_names"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.get_structures_names" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.induction_machines">
+<span class="sig-name descname"><span class="pre">induction_machines</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.induction_machines" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.loads">
+<span class="sig-name descname"><span class="pre">loads</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.loads" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.read_db_file">
 <span class="sig-name descname"><span class="pre">read_db_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/cim/db/psse_lookup_db.html#PSSeLookUpDb.read_db_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.read_db_file" title="Link to this definition"></a></dt>
@@ -275,12 +368,37 @@
 :param file_name: name of the file (not the path)</p>
 </dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.switched_shunts">
+<span class="sig-name descname"><span class="pre">switched_shunts</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.switched_shunts" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.transformers">
+<span class="sig-name descname"><span class="pre">transformers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.transformers" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.two_terminal_dc_lines">
+<span class="sig-name descname"><span class="pre">two_terminal_dc_lines</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.two_terminal_dc_lines" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.vsc_dc_lines">
+<span class="sig-name descname"><span class="pre">vsc_dc_lines</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.vsc_dc_lines" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.write_db_file">
 <span class="sig-name descname"><span class="pre">write_db_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/cim/db/psse_lookup_db.html#PSSeLookUpDb.write_db_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.write_db_file" title="Link to this definition"></a></dt>
 <dd><p>Write DB to excel
 :param file_name: name of the file (not the path)</p>
 </dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.zones">
+<span class="sig-name descname"><span class="pre">zones</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.zones" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 </dd></dl>
 

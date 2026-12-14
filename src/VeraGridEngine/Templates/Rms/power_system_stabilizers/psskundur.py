@@ -106,7 +106,7 @@ def build_psskundur_template(vf: VarFactory, name: str | None = None) -> RmsMode
     algebraic_equations.append((pss_phaseCompensation_x_1 - (pss_phaseCompensation_x_scaled_1 / pss_phaseCompensation_a_end)))
     algebraic_equations.append((pss_washout_y - ((pss_washout_derivative_zeroGain * sym.Const(0.0)) + ((sym.Const(1.0) - pss_washout_derivative_zeroGain) * (((pss_gainPSS_y - pss_washout_derivative_x) * pss_washout_derivative_k) / pss_washout_derivative_T)))))
     algebraic_equations.append((pss_phaseCompensation_y - (((pss_phaseCompensation_bb_2 - (pss_phaseCompensation_d * pss_phaseCompensation_a_2)) * pss_phaseCompensation_x_1) + (pss_phaseCompensation_d * pss_washout_y))))
-    algebraic_equations.append((pss_UPssPu - ((sym.heaviside(((pss_phaseCompensation_y - pss_limiterPSS_uMax) - sym.Const(1e-06))) * pss_limiterPSS_uMax) + ((sym.Const(1.0) - sym.heaviside(((pss_phaseCompensation_y - pss_limiterPSS_uMax) - sym.Const(1e-06)))) * ((sym.heaviside(((pss_limiterPSS_uMin - pss_phaseCompensation_y) - sym.Const(1e-06))) * pss_limiterPSS_uMin) + ((sym.Const(1.0) - sym.heaviside(((pss_limiterPSS_uMin - pss_phaseCompensation_y) - sym.Const(1e-06)))) * pss_phaseCompensation_y))))))
+    algebraic_equations.append((pss_UPssPu - ((sym.heaviside(pss_phaseCompensation_y - pss_limiterPSS_uMax) * pss_limiterPSS_uMax) + ((sym.Const(1.0) - sym.heaviside(pss_phaseCompensation_y - pss_limiterPSS_uMax)) * ((sym.heaviside(pss_limiterPSS_uMin - pss_phaseCompensation_y) * pss_limiterPSS_uMin) + ((sym.Const(1.0) - sym.heaviside(pss_limiterPSS_uMin - pss_phaseCompensation_y)) * pss_phaseCompensation_y))))))
     algebraic_equations.append((pss_dW_y - (pss_omegaPu - pss_omegaRefPu)))
     algebraic_equations.append((pss_gainPSS_y - (pss_gainPSS_k * pss_dW_y)))
     algebraic_variables: list[Var] = list()
@@ -138,7 +138,7 @@ def build_psskundur_template(vf: VarFactory, name: str | None = None) -> RmsMode
     event_parameters[pss_limiterPSS_uMin] = pss_VsMinPu
     event_parameters[pss_phaseCompensation_a_1] = pss_t2
     event_parameters[pss_phaseCompensation_a_2] = vf.add_const(1.0, name='')
-    event_parameters[pss_phaseCompensation_a_end] = ((sym.heaviside(((pss_phaseCompensation_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((pss_phaseCompensation_a_1 ** sym.Const(2.0)) + (pss_phaseCompensation_a_2 ** sym.Const(2.0)))))) - sym.Const(1e-06))) * pss_phaseCompensation_a_2) + ((sym.Const(1.0) - sym.heaviside(((pss_phaseCompensation_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((pss_phaseCompensation_a_1 ** sym.Const(2.0)) + (pss_phaseCompensation_a_2 ** sym.Const(2.0)))))) - sym.Const(1e-06)))) * sym.Const(1.0)))
+    event_parameters[pss_phaseCompensation_a_end] = ((sym.heaviside(pss_phaseCompensation_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((pss_phaseCompensation_a_1 ** sym.Const(2.0)) + (pss_phaseCompensation_a_2 ** sym.Const(2.0)))))) * pss_phaseCompensation_a_2) + ((sym.Const(1.0) - sym.heaviside(pss_phaseCompensation_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((pss_phaseCompensation_a_1 ** sym.Const(2.0)) + (pss_phaseCompensation_a_2 ** sym.Const(2.0))))))) * sym.Const(1.0)))
     event_parameters[pss_phaseCompensation_b_1] = pss_t1
     event_parameters[pss_phaseCompensation_b_2] = vf.add_const(1.0, name='')
     event_parameters[pss_phaseCompensation_bb_1] = pss_phaseCompensation_b_1
@@ -162,7 +162,7 @@ def build_psskundur_template(vf: VarFactory, name: str | None = None) -> RmsMode
     event_parameters[pss_washout_derivative_initType] = vf.add_const(1.0, name='')
     event_parameters[pss_limiterPSS_limitsAtInit] = vf.add_const(1.0, name='')
     event_parameters[pss_limiterPSS_strict] = vf.add_const(0.0, name='')
-    event_parameters[pss_washout_derivative_zeroGain] = sym.heaviside(((sym.Const(2.220446049250313e-16) - sym.abs(pss_washout_derivative_k)) - sym.Const(1e-06)))
+    event_parameters[pss_washout_derivative_zeroGain] = sym.heaviside(sym.Const(2.220446049250313e-16) - sym.abs(pss_washout_derivative_k))
     mode_parameters: dict[Var, Expr | Const] = dict()
     initial_equations: dict[Var, Expr | Const] = dict()
     initial_equations[pss_phaseCompensation_x_scaled_1] = START_pss_phaseCompensation_x_scaled_1

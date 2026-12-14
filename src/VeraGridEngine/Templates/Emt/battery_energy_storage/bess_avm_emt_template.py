@@ -12,11 +12,11 @@ from VeraGridEngine.Utils.Symbolic.block import Block, Expr
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
 from VeraGridEngine.Templates.Emt.converters.converter_emt_template import (
-    _build_pseudo_emt_converter_vsc_block,
-    _build_pseudo_emt_converter_pll_block,
-    _build_pseudo_emt_converter_outer_loop_block,
-    _build_pseudo_emt_converter_inner_loop_block,
-    _build_pseudo_emt_converter_transformer_block,
+    build_pseudo_emt_converter_vsc_block,
+    build_pseudo_emt_converter_pll_block,
+    build_pseudo_emt_converter_outer_loop_block,
+    build_pseudo_emt_converter_inner_loop_block,
+    build_pseudo_emt_converter_transformer_block,
 )
 
 
@@ -379,11 +379,11 @@ def get_bess_avm_grid_following_emt_template(
     # ------------------------------------------------------------------
     # Imported converter/control blocks.
     # ------------------------------------------------------------------
-    vsc_block = _build_pseudo_emt_converter_vsc_block(vf=vf, name=name)
-    pll_block = _build_pseudo_emt_converter_pll_block(vf=vf, name=name)
+    vsc_block = build_pseudo_emt_converter_vsc_block(vf=vf, name=name)
+    pll_block = build_pseudo_emt_converter_pll_block(vf=vf, name=name)
     outer_loop_block = _build_bess_outer_power_loop_block(vf=vf, name=name)
-    inner_loop_block = _build_pseudo_emt_converter_inner_loop_block(vf=vf, name=name)
-    transformer_block = _build_pseudo_emt_converter_transformer_block(vf=vf, name=name)
+    inner_loop_block = build_pseudo_emt_converter_inner_loop_block(vf=vf, name=name)
+    transformer_block = build_pseudo_emt_converter_transformer_block(vf=vf, name=name)
 
     # ------------------------------------------------------------------
     # New BESS-specific block.

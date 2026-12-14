@@ -1,0 +1,8 @@
+clear
+new circuit.protection basekv=12.47 bus1=source pu=1 mvasc3=200 mvasc1=200
+new line.upstream bus1=source bus2=middle phases=3 r1=0.1 x1=0.3 r0=0.2 x0=0.6 c1=0 c0=0 length=1 units=km
+new line.downstream bus1=middle bus2=load phases=3 r1=0.1 x1=0.3 r0=0.2 x0=0.6 c1=0 c0=0 length=1 units=km
+new load.normal bus1=load phases=3 kv=12.47 kw=100 kvar=20
+new relay.primary monitoredobj=line.downstream switchedobj=line.downstream type=current phasetrip=100 groundtrip=100 delay=0.2 shots=1 eventlog=yes
+new relay.backup monitoredobj=line.upstream switchedobj=line.upstream type=current phasetrip=100 groundtrip=100 delay=0.6 shots=1 eventlog=yes
+new fault.test bus1=load.1.2.3 phases=3 r=0.01 ontime=0

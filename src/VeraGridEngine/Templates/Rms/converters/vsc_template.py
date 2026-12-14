@@ -13,6 +13,16 @@ from VeraGridEngine.Utils.Symbolic.block_helpers import tf_to_diffblock_with_ant
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
 
+def _energy_band(Temp, Temp0, qe, kB, gamma):
+    """Empirical silicon energy-band exponent term for PV cell saturation current."""
+    Eg0 = 1.17  # eV
+    alpha = 4.73e-4  # eV/K
+    beta = 636  # K
+    Eg_of_Temp = Eg0 - (alpha * Temp ** 2) / (Temp + beta)
+    Eg_of_Temp0 = Eg0 - (alpha * Temp0 ** 2) / (Temp0 + beta)
+    return qe * Eg0 / (kB * gamma) * (Eg_of_Temp0 - Eg_of_Temp)
+
+
 def VSCShuntBuild(vfactory: VarFactory, name: str = "VSC shunt RMS template") -> RmsModelTemplate:
     """Build a shunt VSC with a DC-side source and an AC-side terminal.
 
@@ -342,17 +352,8 @@ def PVCellBuild(vfactory: VarFactory, name: str = "PV cell RMS template") -> Rms
     kB = vfactory.add_const(1.380649e-23)  # Boltzmann constant (J/K)
     gamma = vfactory.add_const(1.2)  # Diode ideality factor (unitless)
 
-    def energy_band(Temp):
-        # Empirical relation for silicon
-        Eg0 = 1.17  # eV
-        alpha = 4.73e-4  # eV/K
-        beta = 636  # K
-        Eg_of_Temp = Eg0 - (alpha * Temp ** 2) / (Temp + beta)
-        Eg_of_Temp0 = Eg0 - (alpha * Temp0 ** 2) / (Temp0 + beta)
-        return qe * Eg0 / (kB * gamma) * (Eg_of_Temp0 - Eg_of_Temp)
-
     v_T = kB * Temp / qe
-    Is = is0 * (Temp / Temp0) ** 3 * sym.exp(energy_band(Temp))
+    Is = is0 * (Temp / Temp0) ** 3 * sym.exp(_energy_band(Temp, Temp0, qe, kB, gamma))
 
     # TODO: Include Temperature dynamics model
     solar_block = Block(

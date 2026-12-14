@@ -45,7 +45,7 @@ def csc_equal(A: sp.csc_matrix,
 
     # 3. exact or approximate test
     if tol == 0.0:
-        return (A != B).nnz == 0  # :contentReference[oaicite:0]{index=0}
+        return (A - B).nnz == 0
     else:
         return (abs(A - B) > tol).nnz == 0  # :contentReference[oaicite:1]{index=1}
 

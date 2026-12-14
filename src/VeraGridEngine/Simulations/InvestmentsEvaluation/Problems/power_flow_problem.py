@@ -11,11 +11,18 @@ from VeraGridEngine.Utils.scores import (get_overload_score, get_voltage_phase_s
                                          TechnoEconomicScores)
 from VeraGridEngine.Simulations.PowerFlow.power_flow_driver import PowerFlowDriver
 from VeraGridEngine.Simulations.PowerFlow.power_flow_options import PowerFlowOptions
+from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
+from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
+from VeraGridEngine.Simulations.InvestmentsEvaluation.investments_modifiers import (
+    InvestmentsModifierBuilder,
+    InvestmentsModifiers,
+)
 from VeraGridEngine.Devices.Aggregation.investment import Investment
 
 
 def power_flow_function(inv_list: List[Investment],
                         grid: MultiCircuit,
+                        scn_idx: int,
                         pf_options: PowerFlowOptions,
                         branches_cost,
                         vm_cost: Vec,
@@ -23,11 +30,13 @@ def power_flow_function(inv_list: List[Investment],
                         vm_min: Vec,
                         va_cost: Vec,
                         va_max: Vec,
-                        va_min: Vec) -> TechnoEconomicScores:
+                        va_min: Vec,
+                        investments_modifiers: InvestmentsModifiers | None = None) -> TechnoEconomicScores:
     """
     Compute the power flow of the grid given an investments group
     :param inv_list: list of Investments
     :param grid: MultiCircuit grid
+    :param scn_idx: Stochastic scenario column to compile
     :param pf_options: Power flow options
     :param branches_cost: Array with all overloading cost for the branches
     :param vm_cost: Array with all the bus voltage module violation costs
@@ -39,7 +48,7 @@ def power_flow_function(inv_list: List[Investment],
     :return: InvestmentScores
     """
 
-    driver = PowerFlowDriver(grid=grid, options=pf_options)
+    driver = PowerFlowDriver(grid=grid, options=pf_options, investments_modifiers=investments_modifiers)
     driver.run()
 
     scores = TechnoEconomicScores()
@@ -71,7 +80,8 @@ class PowerFlowInvestmentProblem(BlackBoxProblemTemplate):
     """
     __slots__ = (
         "pf_options",
-        "get_all_elements_dict",
+        "scn_idx",
+        "modifier_builder",
         "vm_cost",
         "vm_max",
         "vm_min",
@@ -81,12 +91,13 @@ class PowerFlowInvestmentProblem(BlackBoxProblemTemplate):
         "branches_cost",
     )
 
-    def __init__(self, grid: MultiCircuit, pf_options: PowerFlowOptions) -> None:
+    def __init__(self, grid: MultiCircuit, pf_options: PowerFlowOptions, scn_idx: int) -> None:
         """
         Constructor
 
         :param grid: MultiCircuit
         :param pf_options: PowerFlowOptions
+        :param scn_idx: Stochastic scenario column to compile
         """
         # The Pareto plot shows the CAPEX (objective 4) against the overload cost (objective 1).
         super().__init__(grid=grid,
@@ -95,9 +106,20 @@ class PowerFlowInvestmentProblem(BlackBoxProblemTemplate):
 
         # options object
         self.pf_options = pf_options
+        self.scn_idx: int = scn_idx
 
-        # gather a dictionary of all the elements, this serves for the investments generation
-        self.get_all_elements_dict, dict_ok = self.grid.get_all_elements_dict()
+        # Build an immutable numerical-circuit modifier index once for all evaluations.
+        base_nc: NumericalCircuit = compile_numerical_circuit_at(
+            circuit=self.grid,
+            t_idx=None,
+            scn_idx=self.scn_idx,
+            logger=self.logger,
+        )
+        self.modifier_builder: InvestmentsModifierBuilder = InvestmentsModifierBuilder(
+            nc=base_nc,
+            investments_by_group=self.investments_by_group,
+            logger=self.logger,
+        )
 
         # compose useful arrays
         self.vm_cost = np.array([e.Vm_cost for e in grid.get_buses()], dtype=float)
@@ -150,14 +172,11 @@ class PowerFlowInvestmentProblem(BlackBoxProblemTemplate):
         :return: array of objectives
         """
         inv_list: List[Investment] = self.get_investments_for_combination(x=x)
-
-        # enable the investment
-        self.grid.set_investments_status(investments_list=inv_list,
-                                         apply_investment=True,
-                                         all_elements_dict=self.get_all_elements_dict)
+        modifiers: InvestmentsModifiers = self.modifier_builder.build_from_investments_list(inv_list=inv_list)
 
         scores = power_flow_function(inv_list=inv_list,
                                      grid=self.grid,
+                                     scn_idx=self.scn_idx,
                                      pf_options=self.pf_options,
                                      branches_cost=self.branches_cost,
                                      vm_cost=self.vm_cost,
@@ -165,12 +184,8 @@ class PowerFlowInvestmentProblem(BlackBoxProblemTemplate):
                                      vm_min=self.vm_min,
                                      va_cost=self.va_cost,
                                      va_max=self.va_max,
-                                     va_min=self.va_min)
-
-        # revert to the initial state
-        self.grid.set_investments_status(investments_list=inv_list,
-                                         apply_investment=False,
-                                         all_elements_dict=self.get_all_elements_dict)
+                                     va_min=self.va_min,
+                                     investments_modifiers=modifiers)
 
         return np.array([scores.losses_score,
                          scores.overload_score,

@@ -14,8 +14,8 @@ from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
-from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _esst3a_fex
-from VeraGridEngine.Templates.Rms.excitation_systems.ieeex1_ieeest_rms_template import _quadratic_saturation_coefficients
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import esst3a_fex
+from VeraGridEngine.Templates.Rms.excitation_systems.ieeex1_ieeest_rms_template import quadratic_saturation_coefficients
 from VeraGridEngine.enumerations import DeviceType
 
 
@@ -343,7 +343,7 @@ def build_ac11c_template(
         saturation_gain_value: float = 0.0
         saturation_start_value: float = 0.0
     else:
-        saturation_threshold, saturation_coefficient = _quadratic_saturation_coefficients(
+        saturation_threshold, saturation_coefficient = quadratic_saturation_coefficients(
             e1, se1, e2, se2,
         )
         ratio_value: float = math.sqrt((p.se1 * p.e1) / (p.se2 * p.e2))
@@ -428,10 +428,10 @@ def build_ac11c_template(
         kc2 * exciter_field_current0, source2, Const(1.0),
     )
     source1_output_initial: Expr = sym.hard_sat(
-        source1 * _esst3a_fex(normalized1_initial), Const(0.0), vb1max,
+        source1 * esst3a_fex(normalized1_initial), Const(0.0), vb1max,
     )
     source2_output_initial: Expr = sym.hard_sat(
-        source2 * _esst3a_fex(normalized2_initial), Const(0.0), vb2max,
+        source2 * esst3a_fex(normalized2_initial), Const(0.0), vb2max,
     )
     total_source_initial: Expr = (
         source1_output_initial + boost_active * source2_output_initial
@@ -472,8 +472,10 @@ def build_ac11c_template(
         control, 'Oel', error, regulator_initial / Const(p.kpo),
         p.kpo, p.tio, p.vrmin, p.vrmax, regulator_initial,
     )
-    active_uel: Expr = sym.heaviside(sym.abs(underexcitation) - Const(1.0e-6))
-    active_oel: Expr = sym.heaviside(sym.abs(overexcitation) - Const(1.0e-6))
+    # A limiter signal whose magnitude does not exceed this threshold counts as inactive.
+    limiter_activity_threshold: Const = Const(1.0e-6)
+    active_uel: Expr = sym.heaviside(sym.abs(underexcitation) - limiter_activity_threshold)
+    active_oel: Expr = sym.heaviside(sym.abs(overexcitation) - limiter_activity_threshold)
     pss_input: Expr = stabilizer
     if p.pss_location is Ac11cPssLocation.SWLIM:
         limiter_active: Expr = sym.max(active_uel, active_oel)
@@ -527,7 +529,7 @@ def build_ac11c_template(
         exciter_field_current0,
     )
     field: Var = control.algebraic(
-        'EfdPu', internal * _esst3a_fex(sym.safe_divide(kc * field_current, internal, Const(1.0))),
+        'EfdPu', internal * esst3a_fex(sym.safe_divide(kc * field_current, internal, Const(1.0))),
         field0,
     )
     if p.power_source is Ac11cPowerSource.TERMINAL:
@@ -537,10 +539,10 @@ def build_ac11c_template(
     normalized1 = sym.safe_divide(kc1 * exciter_field_current, selected_source1, Const(1.0))
     normalized2 = sym.safe_divide(kc2 * exciter_field_current, source2, Const(1.0))
     source1_voltage = sym.hard_sat(
-        selected_source1 * _esst3a_fex(normalized1), Const(0.0), vb1max,
+        selected_source1 * esst3a_fex(normalized1), Const(0.0), vb1max,
     )
     source2_voltage = sym.hard_sat(
-        source2 * _esst3a_fex(normalized2), Const(0.0), vb2max,
+        source2 * esst3a_fex(normalized2), Const(0.0), vb2max,
     )
     total_source = source1_voltage + boost_active * source2_voltage
     exciter_input: Expr = exciter_control * total_source

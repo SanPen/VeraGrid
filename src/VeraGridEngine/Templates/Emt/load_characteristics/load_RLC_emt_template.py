@@ -12,10 +12,10 @@ from typing import Dict, List, Tuple
 
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
-from VeraGridEngine.Templates.template_catalogue import TemplateDefinition, TemplateProp
+from VeraGridEngine.Templates.template_types import TemplateDefinition, TemplateProp
 from VeraGridEngine.Utils.Symbolic.block import Block, Expr, Var
-from VeraGridEngine.Utils.Symbolic.symbolic import max
-from VeraGridEngine.enumerations import (BlockType, DeviceType, ParamPowerFlowReferenceType,
+from VeraGridEngine.Utils.Symbolic.symbolic import max, sqrt
+from VeraGridEngine.enumerations import (BlockType, DeviceType, ParamPowerFlowReferenceType, RlcTopology,
                                          ShuntConnectionType, VarPowerFlowReferenceType)
 
 
@@ -45,7 +45,7 @@ def _get_power_conversion_voltage_squared(vf: VarFactory, pf_vm_var: Var) -> Exp
     return effective_voltage * effective_voltage
 
 
-def _get_active_phases(phA: bool, phB: bool, phC: bool) -> List[str]:
+def get_active_phases(phA: bool, phB: bool, phC: bool) -> List[str]:
     """Return the enabled phase labels in strict A-B-C order.
 
     :param phA: True when phase A is active.
@@ -81,7 +81,7 @@ def _get_active_phases(phA: bool, phB: bool, phC: bool) -> List[str]:
         return active_phases
 
 
-def _get_phase_count_name(base_name: str, phase_count: int, requested_name: str | None) -> str:
+def get_phase_count_name(base_name: str, phase_count: int, requested_name: str | None) -> str:
     """Resolve a template name whose suffix matches the active phase count.
 
     :param base_name: Base prefix without the phase-count suffix.
@@ -209,7 +209,7 @@ def _get_ql0_reference(phase_label: str) -> ParamPowerFlowReferenceType:
     return reference
 
 
-def _build_external_mapping(
+def build_external_mapping(
     voltage_vars: Dict[str, Var],
     current_vars: Dict[str, Var],
     neutral_voltage_var: Var | None = None,
@@ -455,14 +455,14 @@ def get_grounding_link_emt_template(
     if nested:
         templ.block.external_mapping = dict()
     else:
-        templ.block.external_mapping = _build_external_mapping(
+        templ.block.external_mapping = build_external_mapping(
             voltage_vars=dict(),
             current_vars=dict(),
             neutral_voltage_var=node_voltage_var,
             neutral_current_var=current_var,
         )
 
-    _attach_combo_editor_diagram(
+    attach_combo_editor_diagram(
         root_block=templ.block,
         input_vars=[node_voltage_var],
         output_vars=[current_var],
@@ -490,7 +490,7 @@ def _create_editor_connection_child(var: Var, is_input: bool, name: str) -> Bloc
     return child_block
 
 
-def _attach_combo_editor_diagram(root_block: Block,
+def attach_combo_editor_diagram(root_block: Block,
                                  input_vars: List[Var],
                                  output_vars: List[Var],
                                  ground_block: Block | None = None,
@@ -781,7 +781,7 @@ def wrap_ground_referenced_load_emt_template(
     wrapped_template.block.out_vars = out_vars
     wrapped_template.block.algebraic_vars = algebraic_vars
     wrapped_template.block.algebraic_eqs = algebraic_eqs
-    wrapped_template.block.external_mapping = _build_external_mapping(
+    wrapped_template.block.external_mapping = build_external_mapping(
         voltage_vars=phase_voltage_vars,
         current_vars=total_current_vars,
         neutral_voltage_var=neutral_voltage_var if connection_type == ShuntConnectionType.NeutralStar else None,
@@ -790,6 +790,10 @@ def wrap_ground_referenced_load_emt_template(
         neutral_voltage_derivative_var=neutral_voltage_derivative_var,
     )
 
+    # The child voltage derivatives were rebound above to the wrapper's own
+    # derivative parameters, which the EMT problem seeds from the PF phasor.
+    # Forwarding the child keys would hide those wrapper parameters, exactly
+    # as the delta wrapper already prevents.
     mapping_key: VarPowerFlowReferenceType
     mapping_var: Var | None
     for mapping_key, mapping_var in child_external_mapping.items():
@@ -802,12 +806,16 @@ def wrap_ground_referenced_load_emt_template(
             VarPowerFlowReferenceType.i_A,
             VarPowerFlowReferenceType.i_B,
             VarPowerFlowReferenceType.i_C,
+            VarPowerFlowReferenceType.d_v_N,
+            VarPowerFlowReferenceType.d_v_A,
+            VarPowerFlowReferenceType.d_v_B,
+            VarPowerFlowReferenceType.d_v_C,
         }:
             pass
         else:
             wrapped_template.block.external_mapping[mapping_key] = mapping_var
 
-    _attach_combo_editor_diagram(
+    attach_combo_editor_diagram(
         root_block=wrapped_template.block,
         input_vars=in_vars,
         output_vars=out_vars,
@@ -834,7 +842,7 @@ def wrap_delta_referenced_load_emt_template(
     :param name: Symbolic wrapper name.
     :return: Wrapped delta EMT template.
     """
-    branch_specs: List[tuple[str, str, str]] = _get_delta_branch_specs(active_phases)
+    branch_specs: List[tuple[str, str, str]] = get_delta_branch_specs(active_phases)
     if len(branch_specs) == 0:
         raise ValueError("Delta EMT loads require at least one active delta branch")
     else:
@@ -915,7 +923,7 @@ def wrap_delta_referenced_load_emt_template(
     wrapped_template.block.out_vars = out_vars
     wrapped_template.block.algebraic_vars = algebraic_vars
     wrapped_template.block.algebraic_eqs = algebraic_eqs
-    wrapped_template.block.external_mapping = _build_external_mapping(
+    wrapped_template.block.external_mapping = build_external_mapping(
         voltage_vars=phase_voltage_vars,
         current_vars=total_current_vars,
         voltage_derivative_vars=phase_voltage_derivative_vars,
@@ -942,7 +950,7 @@ def wrap_delta_referenced_load_emt_template(
         else:
             wrapped_template.block.external_mapping[mapping_key] = mapping_var
 
-    _attach_combo_editor_diagram(
+    attach_combo_editor_diagram(
         root_block=wrapped_template.block,
         input_vars=in_vars,
         output_vars=out_vars,
@@ -950,7 +958,7 @@ def wrap_delta_referenced_load_emt_template(
     return wrapped_template
 
 
-def _get_delta_branch_specs(active_phases: List[str]) -> List[tuple[str, str, str]]:
+def get_delta_branch_specs(active_phases: List[str]) -> List[tuple[str, str, str]]:
     """Return the active delta branches for one phase subset.
 
     The mapping keeps the existing load API convention:
@@ -1011,8 +1019,8 @@ def _get_delta_shunt_rlc_combo_emt_template(
     :param name: Symbolic block name.
     :return: Delta EMT shunt template.
     """
-    active_phases: List[str] = _get_active_phases(phA=phA, phB=phB, phC=phC)
-    branch_specs: List[tuple[str, str, str]] = _get_delta_branch_specs(active_phases)
+    active_phases: List[str] = get_active_phases(phA=phA, phB=phB, phC=phC)
+    branch_specs: List[tuple[str, str, str]] = get_delta_branch_specs(active_phases)
     phase_voltage_vars: Dict[str, Var] = dict()
     total_current_vars: Dict[str, Var] = dict()
     phase_current_exprs: Dict[str, Expr] = dict()
@@ -1131,11 +1139,11 @@ def _get_delta_shunt_rlc_combo_emt_template(
     block.state_vars = state_vars
     block.state_eqs = state_eqs
     block.diff_vars = diff_vars
-    block.external_mapping = _build_external_mapping(
+    block.external_mapping = build_external_mapping(
         voltage_vars=phase_voltage_vars,
         current_vars=total_current_vars,
     )
-    _attach_combo_editor_diagram(
+    attach_combo_editor_diagram(
         root_block=block,
         input_vars=in_vars,
         output_vars=out_vars,
@@ -1205,11 +1213,11 @@ def get_shunt_r_emt_template(
     """
     # The template must derive every symbolic structure from the active phase set
     # so EmtProblem can remain unchanged and consume a coherent block directly.
-    active_phases: List[str] = _get_active_phases(phA=phA, phB=phB, phC=phC)
+    active_phases: List[str] = get_active_phases(phA=phA, phB=phB, phC=phC)
     phase_count: int = len(active_phases)
-    resolved_name: str = _get_phase_count_name("Shunt_R", phase_count, name)
+    resolved_name: str = get_phase_count_name("Shunt_R", phase_count, name)
     if name == "R_shunt":
-        event_name: str = _get_phase_count_name("Shunt_R", phase_count, None)
+        event_name: str = get_phase_count_name("Shunt_R", phase_count, None)
     else:
         event_name = resolved_name
 
@@ -1282,7 +1290,7 @@ def get_shunt_r_emt_template(
     block.algebraic_vars = algebraic_vars
     block.algebraic_eqs = algebraic_eqs
     block.out_vars = list(current_vars[phase_label] for phase_label in active_phases)
-    block.external_mapping = _build_external_mapping(voltage_vars=voltage_vars, current_vars=current_vars)
+    block.external_mapping = build_external_mapping(voltage_vars=voltage_vars, current_vars=current_vars)
     block.external_mapping[VarPowerFlowReferenceType.VmSizing] = pf_vm_var
     for phase_label, component_var in resistance_vars.items():
         block.external_mapping[RESISTANCE_REFERENCES[phase_label]] = component_var
@@ -1315,9 +1323,9 @@ def get_shunt_l_emt_template(
     """
     # The inductor state dimension must follow the filtered phase list so the
     # derivative vectors assembled by the solver stay compact and ordered.
-    active_phases: List[str] = _get_active_phases(phA=phA, phB=phB, phC=phC)
+    active_phases: List[str] = get_active_phases(phA=phA, phB=phB, phC=phC)
     phase_count: int = len(active_phases)
-    resolved_name: str = _get_phase_count_name("Shunt_L", phase_count, name)
+    resolved_name: str = get_phase_count_name("Shunt_L", phase_count, name)
 
     templ: EmtModelTemplate = EmtModelTemplate()
     templ.tpe = DeviceType.LoadDevice
@@ -1385,7 +1393,7 @@ def get_shunt_l_emt_template(
     block.diff_vars = diff_vars
     block.state_eqs = state_eqs
     block.out_vars = list(current_vars[phase_label] for phase_label in active_phases)
-    block.external_mapping = _build_external_mapping(voltage_vars=voltage_vars, current_vars=current_vars)
+    block.external_mapping = build_external_mapping(voltage_vars=voltage_vars, current_vars=current_vars)
     block.external_mapping[VarPowerFlowReferenceType.VmSizing] = pf_vm_var
     for phase_label, component_var in inductance_vars.items():
         block.external_mapping[INDUCTANCE_REFERENCES[phase_label]] = component_var
@@ -1417,9 +1425,9 @@ def get_shunt_c_emt_template(
     :return: Configured capacitor EMT template.
     """
     # Each capacitor voltage is a state constrained to its terminal voltage.
-    active_phases: List[str] = _get_active_phases(phA=phA, phB=phB, phC=phC)
+    active_phases: List[str] = get_active_phases(phA=phA, phB=phB, phC=phC)
     phase_count: int = len(active_phases)
-    resolved_name: str = _get_phase_count_name("Shunt_C", phase_count, name)
+    resolved_name: str = get_phase_count_name("Shunt_C", phase_count, name)
 
     templ: EmtModelTemplate = EmtModelTemplate()
     templ.tpe = DeviceType.LoadDevice
@@ -1505,7 +1513,7 @@ def get_shunt_c_emt_template(
     block.algebraic_vars = algebraic_vars
     block.algebraic_eqs = algebraic_eqs
     block.out_vars = list(current_vars[phase_label] for phase_label in active_phases)
-    block.external_mapping = _build_external_mapping(voltage_vars=voltage_vars, current_vars=current_vars)
+    block.external_mapping = build_external_mapping(voltage_vars=voltage_vars, current_vars=current_vars)
     block.external_mapping[VarPowerFlowReferenceType.VmSizing] = pf_vm_var
     for phase_label, component_var in capacitance_vars.items():
         block.external_mapping[CAPACITANCE_REFERENCES[phase_label]] = component_var
@@ -1660,6 +1668,7 @@ def get_shunt_rlc_combo_emt_template(
     direct_l_value: float | None = None,
     direct_c_value: float | None = None,
     name: str = "RLC_combo_emt",
+    topology: RlcTopology = RlcTopology.Parallel,
 ) -> EmtModelTemplate:
     """Build one star-connected combined EMT shunt with explicit neutral handling.
 
@@ -1675,10 +1684,44 @@ def get_shunt_rlc_combo_emt_template(
     :param phB: Enable phase B.
     :param phC: Enable phase C.
     :param connection_type: Requested star connection type.
+    :param direct_r_value: Direct resistance, or ``None`` to size it from the Load P/Q.
+    :param direct_l_value: Direct inductance, or ``None`` to size it from the Load P/Q.
+    :param direct_c_value: Direct capacitance, or ``None`` to size it from the Load P/Q.
     :param name: Symbolic model name.
+    :param topology: ``Parallel`` keeps the original shunt declaration;
+        ``Series`` connects the selected components in series in each phase or
+        delta branch.
     :return: Combined EMT shunt template.
     """
-    active_phases: List[str] = _get_active_phases(phA=phA, phB=phB, phC=phC)
+    if topology == RlcTopology.Series:
+        # The series arrangement is owned by the shared impedance-equivalent
+        # builder, which also serves the Load-governed EMT equivalent. The
+        # combo applies the same component selection to every phase.
+        series_template: EmtModelTemplate = get_load_constant_impedance_emt_template(
+            vf=vf,
+            phA=phA,
+            phB=phB,
+            phC=phC,
+            connection_type=connection_type,
+            topology=topology,
+            include_r=include_r,
+            inductive_phases=(include_l, include_l, include_l),
+            capacitive_phases=(include_c, include_c, include_c),
+            direct_r_value=direct_r_value,
+            direct_l_value=direct_l_value,
+            direct_c_value=direct_c_value,
+            name=name,
+        )
+        # Only the editable combo records its structural arrangement, so the
+        # dynamic editor can rebuild it with the same topology.
+        series_template.block.modal_template_kind = "rlc_combo_emt"
+        series_template.block.modal_template_config = dict((("topology", topology.name),))
+        return series_template
+    else:
+        # The parallel arrangement keeps the original declaration unchanged.
+        pass
+
+    active_phases: List[str] = get_active_phases(phA=phA, phB=phB, phC=phC)
     phase_voltage_vars: Dict[str, Var] = dict()
     phase_derivative_vars: Dict[str, Var] = dict()
     phase_vm_vars: Dict[str, Var] = dict()
@@ -1986,7 +2029,7 @@ def get_shunt_rlc_combo_emt_template(
     templ.block.state_vars = state_vars
     templ.block.state_eqs = state_eqs
     templ.block.diff_vars = diff_vars
-    templ.block.external_mapping = _build_external_mapping(
+    templ.block.external_mapping = build_external_mapping(
         voltage_vars=phase_voltage_vars,
         current_vars=total_current_vars,
         neutral_voltage_var=neutral_voltage_var if connection_type == ShuntConnectionType.NeutralStar else None,
@@ -1999,7 +2042,7 @@ def get_shunt_rlc_combo_emt_template(
         templ.block.external_mapping[VarPowerFlowReferenceType[f"d_v_{phase_label}"]] = derivative_var
     for phase_label, phase_vm_var in phase_vm_vars.items():
         templ.block.external_mapping[VarPowerFlowReferenceType[f"Vm_{phase_label}"]] = phase_vm_var
-    _attach_combo_editor_diagram(
+    attach_combo_editor_diagram(
         root_block=templ.block,
         input_vars=in_vars,
         output_vars=out_vars,
@@ -2008,3 +2051,639 @@ def get_shunt_rlc_combo_emt_template(
         grounding_link_block=grounding_link_block,
     )
     return templ
+
+
+def _add_parallel_impedance_branch(
+    vf: VarFactory,
+    block: Block,
+    branch_name: str,
+    branch_voltage: Var,
+    branch_derivative: Var,
+    resistance: Var | None,
+    inductance: Var | None,
+    capacitance: Var | None,
+    omega: Var,
+) -> Tuple[Expr, Expr]:
+    """Add the parallel R/L/C equations of one impedance branch to a block.
+
+    The branch draws ``v/R + iL + C dv/dt``. The inductor current is a state
+    with ``diL/dt = v/L``. The capacitor uses a voltage state constrained to
+    the branch voltage and an algebraic derivative ``w``, so its current
+    ``C w`` stays well posed when a phase has ``C = 0``.
+
+    :param vf: EMT variable factory.
+    :param block: Block receiving the variables and equations.
+    :param branch_name: Branch label used in the variable names.
+    :param branch_voltage: Instantaneous branch voltage in pu.
+    :param branch_derivative: Initial branch-voltage derivative in pu/s.
+    :param resistance: Resistance variable, or ``None`` without resistor.
+    :param inductance: Inductance variable, or ``None`` without inductor.
+    :param capacitance: Capacitance variable, or ``None`` without capacitor.
+    :param omega: Base angular frequency variable in rad/s.
+    :return: Branch consumption current and its initial value expression.
+    """
+    consumption: Expr = vf.add_const(0.0)
+    consumption_init: Expr = vf.add_const(0.0)
+
+    if resistance is not None:
+        # The resistor current is algebraic in the branch voltage at all times.
+        consumption = consumption + branch_voltage / resistance
+        consumption_init = consumption_init + branch_voltage / resistance
+    else:
+        pass
+
+    if inductance is not None:
+        # A sinusoidal branch voltage gives the inductor current -dv/dt/(w^2 L)
+        # at t=0, so the state starts on its periodic orbit.
+        inductor_current: Var = vf.add_var(f"iL_{branch_name}")
+        inductor_derivative: Var = vf.add_diff_var(name=f"d_iL_{branch_name}", base_var=inductor_current)
+        inductor_init: Expr = -branch_derivative / (omega * omega * inductance)
+        block.state_vars.append(inductor_current)
+        block.diff_vars.append(inductor_derivative)
+        block.state_eqs.append(branch_voltage / inductance)
+        block.init_eqs[inductor_current] = inductor_init
+        block.diff_init_eqs[inductor_derivative] = branch_voltage / inductance
+        consumption = consumption + inductor_current
+        consumption_init = consumption_init + inductor_init
+    else:
+        pass
+
+    if capacitance is not None:
+        # The voltage state follows the branch voltage; its derivative w is the
+        # capacitor current per unit capacitance.
+        capacitor_voltage: Var = vf.add_var(f"vCap_{branch_name}")
+        capacitor_derivative: Var = vf.add_diff_var(name=f"d_vCap_{branch_name}", base_var=capacitor_voltage)
+        capacitor_slope: Var = vf.add_var(f"wCap_{branch_name}")
+        block.state_vars.append(capacitor_voltage)
+        block.diff_vars.append(capacitor_derivative)
+        block.state_eqs.append(capacitor_slope)
+        block.algebraic_vars.append(capacitor_slope)
+        block.algebraic_eqs.append(capacitor_voltage - branch_voltage)
+        block.init_eqs[capacitor_voltage] = branch_voltage
+        block.init_eqs[capacitor_slope] = branch_derivative
+        block.diff_init_eqs[capacitor_derivative] = branch_derivative
+        consumption = consumption + capacitance * capacitor_slope
+        consumption_init = consumption_init + capacitance * branch_derivative
+    else:
+        pass
+
+    return consumption, consumption_init
+
+
+def add_series_impedance_branch(
+    vf: VarFactory,
+    block: Block,
+    branch_name: str,
+    branch_voltage: Var,
+    branch_derivative: Var,
+    resistance: Var | None,
+    inductance: Var | None,
+    capacitance: Var | None,
+    omega: Var,
+    energized: Expr,
+) -> Tuple[Expr, Expr]:
+    """Add the series R-L-C equations of one impedance branch to a block.
+
+    The branch current ``i`` satisfies ``v = R i + L di/dt + vC`` with
+    ``dvC/dt = i/C``. With an inductor, ``i`` is a state whose derivative is
+    the algebraic ``w``; ``L w`` keeps the law well posed when a phase has
+    ``L = 0``. Without an inductor, ``i`` is algebraic. ``energized`` is one
+    for a finite impedance and zero for a zero-power branch, which is an open
+    circuit and therefore forces ``i = 0``.
+
+    The initial state follows the periodic PF phasor. From ``v`` and
+    ``dv/dt``, ``sqrt(2) V = dv/dt / w + j v`` and ``I = V / Z``; then
+    ``i(0) = sqrt(2) Im I``, ``di/dt(0) = w sqrt(2) Re I`` and
+    ``vC(0) = -sqrt(2) Re I / (w C)``.
+
+    :param vf: EMT variable factory.
+    :param block: Block receiving the variables and equations.
+    :param branch_name: Branch label used in the variable names.
+    :param branch_voltage: Instantaneous branch voltage in pu.
+    :param branch_derivative: Initial branch-voltage derivative in pu/s.
+    :param resistance: Resistance variable, or ``None`` without resistor.
+    :param inductance: Inductance variable, or ``None`` without inductor.
+    :param capacitance: Capacitance variable, or ``None`` without capacitor.
+    :param omega: Base angular frequency variable in rad/s.
+    :param energized: One for a finite branch impedance, zero for an open branch.
+    :return: Branch consumption current and its initial value expression.
+    """
+    one: Expr = vf.add_const(1.0)
+    resistance_expr: Expr = vf.add_const(0.0) if resistance is None else resistance
+    reactance: Expr = vf.add_const(0.0)
+    if inductance is not None:
+        reactance = reactance + omega * inductance
+    else:
+        pass
+    if capacitance is not None:
+        reactance = reactance - one / (omega * capacitance)
+    else:
+        pass
+
+    # Phasor of the branch current from the instantaneous voltage and its
+    # derivative. The (1 - energized) term keeps the denominator finite for an
+    # open branch, whose current is zero.
+    voltage_real: Expr = branch_derivative / omega
+    denominator: Expr = resistance_expr * resistance_expr + reactance * reactance + (one - energized)
+    current_real: Expr = energized * (voltage_real * resistance_expr + branch_voltage * reactance) / denominator
+    current_imag: Expr = energized * (branch_voltage * resistance_expr - voltage_real * reactance) / denominator
+
+    series_current: Var = vf.add_var(f"iSer_{branch_name}")
+    capacitor_voltage_expr: Expr = vf.add_const(0.0)
+    if capacitance is not None:
+        capacitor_voltage: Var = vf.add_var(f"vSerCap_{branch_name}")
+        capacitor_derivative: Var = vf.add_diff_var(name=f"d_vSerCap_{branch_name}", base_var=capacitor_voltage)
+        block.state_vars.append(capacitor_voltage)
+        block.diff_vars.append(capacitor_derivative)
+        block.state_eqs.append(series_current / capacitance)
+        block.init_eqs[capacitor_voltage] = -current_real / (omega * capacitance)
+        block.diff_init_eqs[capacitor_derivative] = current_imag / capacitance
+        capacitor_voltage_expr = capacitor_voltage
+    else:
+        pass
+
+    # Kirchhoff voltage law of the series path without the inductive term.
+    voltage_law: Expr = (resistance_expr * series_current + capacitor_voltage_expr
+                         - energized * branch_voltage + (one - energized) * series_current)
+
+    if inductance is not None:
+        series_derivative: Var = vf.add_diff_var(name=f"d_iSer_{branch_name}", base_var=series_current)
+        series_slope: Var = vf.add_var(f"wSer_{branch_name}")
+        block.state_vars.append(series_current)
+        block.diff_vars.append(series_derivative)
+        block.state_eqs.append(series_slope)
+        block.algebraic_vars.append(series_slope)
+        block.algebraic_eqs.append(inductance * series_slope + voltage_law)
+        block.init_eqs[series_current] = current_imag
+        block.init_eqs[series_slope] = omega * current_real
+        block.diff_init_eqs[series_derivative] = omega * current_real
+    else:
+        block.algebraic_vars.append(series_current)
+        block.algebraic_eqs.append(voltage_law)
+        block.init_eqs[series_current] = current_imag
+
+    return series_current, current_imag
+
+
+def _add_damped_series_impedance_branch(
+    vf: VarFactory,
+    block: Block,
+    branch_name: str,
+    branch_voltage: Var,
+    branch_derivative: Var,
+    resistance: Var,
+    inductance: Var,
+    capacitance: Var,
+    parallel_resistance: Var,
+    omega: Var,
+) -> Tuple[Expr, Expr]:
+    """Add one capacitor in series with an R-L arm damped by a parallel resistance.
+
+    This is the R-L-C-Rp layout of PowerFactory ElmShnt: ``Rp`` is in
+    parallel with the series R-L part, and the capacitor is in series with
+    both. The branch current ``i`` charges the capacitor, ``dvC/dt = i/C``;
+    the arm current ``iRL`` follows ``L diRL/dt = v - vC - R iRL``; and
+    ``i = iRL + (v - vC)/Rp``. The arm slope ``w`` is algebraic, so ``L w``
+    keeps the law well posed.
+
+    The initial state follows the periodic PF phasor, as for the series
+    branch: ``sqrt(2) V = dv/dt / w + j v``, ``I = V/Z`` with
+    ``Z = (R + j w L) || Rp - j/(w C)``, the capacitor phasor ``I/(j w C)``,
+    the arm voltage ``Vm = V - VC`` and ``IRL = Vm/(R + j w L)``. Each
+    instantaneous value is the imaginary part and its derivative ``w`` times
+    the real part.
+
+    :param vf: EMT variable factory.
+    :param block: Block receiving the variables and equations.
+    :param branch_name: Branch label used in the variable names.
+    :param branch_voltage: Instantaneous branch voltage in pu.
+    :param branch_derivative: Initial branch-voltage derivative in pu/s.
+    :param resistance: Series resistance of the arm in pu.
+    :param inductance: Inductance of the arm in pu/(rad/s).
+    :param capacitance: Series capacitance in pu*s.
+    :param parallel_resistance: Resistance in parallel with the arm in pu.
+    :param omega: Base angular frequency variable in rad/s.
+    :return: Branch consumption current and its initial value expression.
+    """
+    one: Expr = vf.add_const(1.0)
+    arm_reactance: Expr = omega * inductance
+    capacitor_reactance: Expr = one / (omega * capacitance)
+
+    # Impedance of the arm in parallel with Rp, then in series with the capacitor.
+    damped_sum: Expr = resistance + parallel_resistance
+    damped_denominator: Expr = damped_sum * damped_sum + arm_reactance * arm_reactance
+    total_resistance: Expr = (parallel_resistance * (resistance * damped_sum + arm_reactance * arm_reactance)
+                              / damped_denominator)
+    total_reactance: Expr = (parallel_resistance * parallel_resistance * arm_reactance / damped_denominator
+                             - capacitor_reactance)
+
+    # Phasors of the branch current, the capacitor voltage and the arm current.
+    voltage_real: Expr = branch_derivative / omega
+    denominator: Expr = total_resistance * total_resistance + total_reactance * total_reactance
+    current_real: Expr = (voltage_real * total_resistance + branch_voltage * total_reactance) / denominator
+    current_imag: Expr = (branch_voltage * total_resistance - voltage_real * total_reactance) / denominator
+    capacitor_real: Expr = capacitor_reactance * current_imag
+    capacitor_imag: Expr = -capacitor_reactance * current_real
+    arm_voltage_real: Expr = voltage_real - capacitor_real
+    arm_voltage_imag: Expr = branch_voltage - capacitor_imag
+    arm_denominator: Expr = resistance * resistance + arm_reactance * arm_reactance
+    arm_current_real: Expr = (arm_voltage_real * resistance + arm_voltage_imag * arm_reactance) / arm_denominator
+    arm_current_imag: Expr = (arm_voltage_imag * resistance - arm_voltage_real * arm_reactance) / arm_denominator
+
+    # Capacitor voltage state charged by the branch current.
+    branch_current: Var = vf.add_var(f"iSer_{branch_name}")
+    capacitor_voltage: Var = vf.add_var(f"vSerCap_{branch_name}")
+    capacitor_derivative: Var = vf.add_diff_var(name=f"d_vSerCap_{branch_name}", base_var=capacitor_voltage)
+    block.state_vars.append(capacitor_voltage)
+    block.diff_vars.append(capacitor_derivative)
+    block.state_eqs.append(branch_current / capacitance)
+    block.init_eqs[capacitor_voltage] = capacitor_imag
+    block.diff_init_eqs[capacitor_derivative] = current_imag / capacitance
+
+    # Arm current state with its algebraic slope.
+    arm_current: Var = vf.add_var(f"iArm_{branch_name}")
+    arm_derivative: Var = vf.add_diff_var(name=f"d_iArm_{branch_name}", base_var=arm_current)
+    arm_slope: Var = vf.add_var(f"wArm_{branch_name}")
+    block.state_vars.append(arm_current)
+    block.diff_vars.append(arm_derivative)
+    block.state_eqs.append(arm_slope)
+    block.algebraic_vars.append(arm_slope)
+    block.algebraic_eqs.append(inductance * arm_slope + resistance * arm_current
+                               + capacitor_voltage - branch_voltage)
+    block.init_eqs[arm_current] = arm_current_imag
+    block.init_eqs[arm_slope] = omega * arm_current_real
+    block.diff_init_eqs[arm_derivative] = omega * arm_current_real
+
+    # The branch current splits between the arm and the parallel resistance.
+    block.algebraic_vars.append(branch_current)
+    block.algebraic_eqs.append(branch_current - arm_current
+                               - (branch_voltage - capacitor_voltage) / parallel_resistance)
+    block.init_eqs[branch_current] = current_imag
+
+    return branch_current, current_imag
+
+
+def get_load_constant_impedance_emt_template(
+    vf: VarFactory,
+    phA: bool,
+    phB: bool,
+    phC: bool,
+    connection_type: ShuntConnectionType,
+    topology: RlcTopology,
+    include_r: bool,
+    inductive_phases: Tuple[bool, bool, bool],
+    capacitive_phases: Tuple[bool, bool, bool],
+    direct_r_value: float | None = None,
+    direct_l_value: float | None = None,
+    direct_c_value: float | None = None,
+    name: str = "constant_impedance_emt",
+    floating_star_pf_voltages: Tuple[complex, complex, complex, complex] | None = None,
+    phase_admittances_pu: Tuple[complex, complex, complex] | None = None,
+    direct_rp_value: float | None = None,
+) -> EmtModelTemplate:
+    """Build one series or parallel R/L/C impedance equivalent for any connection.
+
+    Without direct values the components follow the Load P/Q per phase (or per
+    delta branch ``A->AB``, ``B->BC``, ``C->CA``) at the PF voltage, as the
+    built-in EMT load of PowerFactory ElmLod does:
+
+    * parallel: ``R = V^2/(3 P)``, ``L = V^2/(3 Q w)`` for ``Q > 0`` and
+      ``C = -3 Q/(w V^2)`` for ``Q < 0``;
+    * series: ``Z = V^2/(3 conj(S))`` (ParaEMT), ``R = Re Z``, ``L = Im Z/w``
+      for ``Im Z > 0`` and ``C = -1/(w Im Z)`` for ``Im Z < 0``.
+
+    The factor 3 converts the per-phase power on the system base to the phase
+    current base. The inductor and capacitor are selected per phase (or per
+    delta branch, by its first phase), so a phase with ``Q <= 0`` never carries
+    an inductive state whose inductance would vanish, and a phase with
+    ``Q >= 0`` never carries a capacitor. The element kinds are therefore
+    fixed when the block is built from the PF operating point, like the
+    constant-impedance load of PowerFactory and ParaEMT; a later change of the
+    Q sign is not followed during the run.
+
+    The star connections reuse :func:`wrap_ground_referenced_load_emt_template`
+    and Delta reuses :func:`wrap_delta_referenced_load_emt_template`. The delta
+    branch voltage uses the balanced 120-degree relation
+    ``|Vf - Vt|^2 = Vf^2 + Vt^2 + Vf Vt``. A floating star point starts at the
+    solved PF3 neutral when supplied. Otherwise it starts from the phase-voltage
+    mean, which is exact for equal phase admittances.
+
+    A static shunt, or a Load sized by the EMT problem from its PF operating
+    point, supplies ``phase_admittances_pu`` instead of P/Q: the
+    admittance ``y = G + jB`` is the power consumed at 1 pu, so each branch
+    uses ``P = G`` and ``Q = -B`` (B > 0 is capacitive) at the nominal branch
+    voltage, ``V^2 = 1`` for a star and ``V^2 = 3`` for a delta branch (the
+    three-phase PF stamps ``y/3`` between two phases). This gives ``Z = 1/(3 y)``
+    or ``Z = 1/y`` independently of the PF voltage and of the phase spacing.
+
+    :param vf: EMT variable factory.
+    :param phA: Enable phase A.
+    :param phB: Enable phase B.
+    :param phC: Enable phase C.
+    :param connection_type: Load connection.
+    :param topology: Series or parallel arrangement.
+    :param include_r: Include a resistor in every branch.
+    :param inductive_phases: Include an inductor in the branch of phase A, B or C.
+    :param capacitive_phases: Include a capacitor in the branch of phase A, B or C.
+    :param direct_r_value: Optional direct resistance in pu.
+    :param direct_l_value: Optional direct inductance in pu/(rad/s).
+    :param direct_c_value: Optional direct capacitance in pu*s.
+    :param name: Symbolic model name.
+    :param floating_star_pf_voltages: Optional solved voltage phasors in NABC
+        order, with the internal floating neutral as N, on the EMT voltage base.
+    :param phase_admittances_pu: Optional admittance ``G + jB`` of the
+        branch of phase A, B and C on the system base, fixed by the caller at
+        this build; ``None`` sizes the branches from the Load P/Q references.
+    :param direct_rp_value: Optional direct resistance in pu in parallel with
+        the R-L part of a series R-L-C branch (the ElmShnt R-L-C-Rp layout).
+    :return: Wrapped EMT template.
+    :raises ValueError: For no component, mixed direct and P/Q sizing, a
+        parallel resistance without a direct series R-L-C, or a delta load
+        with fewer than two phases.
+    """
+    active_phases: List[str] = get_active_phases(phA=phA, phB=phB, phC=phC)
+    phase_order: Tuple[str, str, str] = ("A", "B", "C")
+    include_l: bool = inductive_phases[0] or inductive_phases[1] or inductive_phases[2]
+    include_c: bool = capacitive_phases[0] or capacitive_phases[1] or capacitive_phases[2]
+
+    if include_r or include_l or include_c:
+        pass
+    else:
+        raise ValueError("Select at least one of R, L, or C for the EMT impedance equivalent")
+
+    # Either every included component has a direct value or none has one.
+    direct_count: int = 0
+    included_count: int = 0
+    direct_value: float | None
+    included: bool
+    for included, direct_value in ((include_r, direct_r_value), (include_l, direct_l_value),
+                                   (include_c, direct_c_value)):
+        if included:
+            included_count += 1
+            if direct_value is None:
+                pass
+            else:
+                direct_count += 1
+        else:
+            pass
+
+    if direct_count == 0:
+        power_sized: bool = True
+    elif direct_count == included_count:
+        power_sized = False
+    else:
+        raise ValueError("The EMT impedance equivalent needs either all or none of its direct R/L/C values")
+
+    # The damping resistance only exists across the R-L part of a series R-L-C.
+    if direct_rp_value is None:
+        pass
+    elif (not power_sized and topology == RlcTopology.Series and include_r and include_l and include_c):
+        pass
+    else:
+        raise ValueError("A parallel resistance needs a series R-L-C branch with direct values")
+
+    # Branch geometry: one branch per active phase for star connections, one per
+    # active phase pair for delta, labelled by its first phase as the delta
+    # wrapper expects.
+    branch_labels: List[str] = list()
+    branch_names: List[str] = list()
+    branch_ends: List[Tuple[str, str]] = list()
+    branch_name: str
+    phase_label: str
+    if connection_type == ShuntConnectionType.Delta:
+        branch_specs: List[tuple[str, str, str]] = get_delta_branch_specs(active_phases)
+        if len(branch_specs) == 0:
+            raise ValueError("Delta EMT impedance equivalents require at least two active phases")
+        else:
+            pass
+        phase_from: str
+        phase_to: str
+        for branch_name, phase_from, phase_to in branch_specs:
+            branch_labels.append(phase_from)
+            branch_names.append(branch_name)
+            branch_ends.append((phase_from, phase_to))
+    else:
+        for phase_label in active_phases:
+            branch_labels.append(phase_label)
+            branch_names.append(phase_label)
+            branch_ends.append((phase_label, phase_label))
+
+    core: EmtModelTemplate = EmtModelTemplate()
+    core.tpe = DeviceType.LoadDevice
+    core.name = name
+    block: Block = Block()
+
+    omega: Var = vf.add_var("w_base_" + name)
+    block.parameters[omega] = vf.add_const(None)
+    block.api_obj_mapping[ParamPowerFlowReferenceType.omega_base] = omega
+
+    # PF sizing reads the per-phase operating voltage seeded by the EMT problem.
+    # An admittance-sized shunt does not depend on the PF voltage magnitude.
+    phase_vm_vars: Dict[str, Var] = dict()
+    phase_vm_var: Var
+    if power_sized and phase_admittances_pu is None:
+        for phase_label in active_phases:
+            phase_vm_var = vf.add_var(f"Vm_pf_{phase_label}_{name}")
+            block.event_dict[phase_vm_var] = vf.add_const(1.0)
+            phase_vm_vars[phase_label] = phase_vm_var
+    else:
+        pass
+
+    voltage_vars: Dict[str, Var] = dict()
+    derivative_vars: Dict[str, Var] = dict()
+    current_vars: Dict[str, Var] = dict()
+    component_vars: Dict[VarPowerFlowReferenceType, Var] = dict()
+    power_epsilon: Expr = vf.add_const(1.0e-12)
+    power_squared_epsilon: Expr = vf.add_const(1.0e-24)
+    three: Expr = vf.add_const(3.0)
+    zero: Expr = vf.add_const(0.0)
+    branch_index: int
+    label: str
+    for branch_index, label in enumerate(branch_labels):
+        branch_name = branch_names[branch_index]
+        phase_position: int = phase_order.index(label)
+        # The core terminals are internal: the wrapper owns the network
+        # references, so a template-backed Load never exposes them twice.
+        voltage_var: Var = vf.add_var(name=f"v_{label}")
+        derivative_var: Var = vf.add_var(name=f"d_v_{label}")
+        block.event_dict[derivative_var] = vf.add_const(0.0)
+        current_var: Var = vf.add_var(name=f"i_{label}")
+        voltage_vars[label] = voltage_var
+        derivative_vars[label] = derivative_var
+        current_vars[label] = current_var
+
+        resistance_value: Expr
+        inductance_value: Expr
+        capacitance_value: Expr
+        energized: Expr
+        if power_sized:
+            active_power: Expr
+            reactive_power: Expr
+            voltage_squared: Expr
+            if phase_admittances_pu is not None:
+                # Shunt: the branch admittance is its power at 1 pu, with the
+                # capacitive-positive susceptance turned into consumed Q.
+                branch_admittance: complex = complex(phase_admittances_pu[phase_position])
+                active_power = vf.add_const(branch_admittance.real)
+                reactive_power = vf.add_const(-branch_admittance.imag)
+                if connection_type == ShuntConnectionType.Delta:
+                    voltage_squared = vf.add_const(3.0)
+                else:
+                    voltage_squared = vf.add_const(1.0)
+            else:
+                # Squared branch voltage at the PF operating point.
+                from_squared: Expr = _get_power_conversion_voltage_squared(
+                    vf, phase_vm_vars[branch_ends[branch_index][0]])
+                if connection_type == ShuntConnectionType.Delta:
+                    to_squared: Expr = _get_power_conversion_voltage_squared(
+                        vf, phase_vm_vars[branch_ends[branch_index][1]])
+                    voltage_squared = from_squared + to_squared + sqrt(from_squared * to_squared)
+                elif floating_star_pf_voltages is not None and connection_type == ShuntConnectionType.FloatingStar:
+                    branch_voltage_pf: complex = (floating_star_pf_voltages[phase_position + 1]
+                                                  - floating_star_pf_voltages[0])
+                    voltage_squared = max(vf.add_const(abs(branch_voltage_pf) ** 2), power_epsilon)
+                else:
+                    voltage_squared = from_squared
+
+                active_power_var: Var = vf.add_var(f"Pl0_{label}")
+                reactive_power_var: Var = vf.add_var(f"Ql0_{label}")
+                block.parameters[active_power_var] = vf.add_const(None)
+                block.parameters[reactive_power_var] = vf.add_const(None)
+                block.api_obj_mapping[_get_pl0_reference(label)] = active_power_var
+                block.api_obj_mapping[_get_ql0_reference(label)] = reactive_power_var
+                active_power = active_power_var
+                reactive_power = reactive_power_var
+
+            if topology == RlcTopology.Series:
+                power_squared: Expr = active_power * active_power + reactive_power * reactive_power
+                bounded_power_squared: Expr = max(power_squared, power_squared_epsilon)
+                resistance_value = voltage_squared * active_power / (three * bounded_power_squared)
+                inductance_value = (voltage_squared * max(reactive_power, zero)
+                                    / (three * bounded_power_squared * omega))
+                capacitance_value = (three * bounded_power_squared
+                                     / (omega * voltage_squared * max(-reactive_power, power_epsilon)))
+                energized = (power_squared > power_squared_epsilon).to_expression()
+            else:
+                resistance_value = voltage_squared / (three * max(active_power, power_epsilon))
+                inductance_value = voltage_squared / (three * max(reactive_power, power_epsilon) * omega)
+                capacitance_value = three * max(-reactive_power, zero) / (omega * voltage_squared)
+                energized = vf.add_const(1.0)
+        else:
+            resistance_value = vf.add_const(0.0 if direct_r_value is None else float(direct_r_value))
+            inductance_value = vf.add_const(0.0 if direct_l_value is None else float(direct_l_value))
+            capacitance_value = vf.add_const(0.0 if direct_c_value is None else float(direct_c_value))
+            energized = vf.add_const(1.0)
+
+        # Declare only the components included in this branch as runtime
+        # parameters so events and the EMT load diagnostics can address them by
+        # their usual names.
+        resistance_var: Var | None = None
+        inductance_var: Var | None = None
+        capacitance_var: Var | None = None
+        if include_r:
+            resistance_var = vf.add_var(f"R_{branch_name}")
+            block.event_dict[resistance_var] = resistance_value
+            component_vars[RESISTANCE_REFERENCES[label]] = resistance_var
+        else:
+            pass
+        if inductive_phases[phase_position]:
+            inductance_var = vf.add_var(f"L_{branch_name}")
+            block.event_dict[inductance_var] = inductance_value
+            component_vars[INDUCTANCE_REFERENCES[label]] = inductance_var
+        else:
+            pass
+        if capacitive_phases[phase_position]:
+            capacitance_var = vf.add_var(f"C_{branch_name}")
+            block.event_dict[capacitance_var] = capacitance_value
+            component_vars[CAPACITANCE_REFERENCES[label]] = capacitance_var
+        else:
+            pass
+
+        parallel_resistance_var: Var | None = None
+        if direct_rp_value is not None:
+            parallel_resistance_var = vf.add_var(f"Rp_{branch_name}")
+            block.event_dict[parallel_resistance_var] = vf.add_const(float(direct_rp_value))
+        else:
+            pass
+
+        consumption: Expr
+        consumption_init: Expr
+        if (parallel_resistance_var is not None and resistance_var is not None and inductance_var is not None
+                and capacitance_var is not None):
+            consumption, consumption_init = _add_damped_series_impedance_branch(
+                vf=vf, block=block, branch_name=branch_name, branch_voltage=voltage_var,
+                branch_derivative=derivative_var, resistance=resistance_var, inductance=inductance_var,
+                capacitance=capacitance_var, parallel_resistance=parallel_resistance_var, omega=omega,
+            )
+        elif topology == RlcTopology.Series:
+            consumption, consumption_init = add_series_impedance_branch(
+                vf=vf, block=block, branch_name=branch_name, branch_voltage=voltage_var,
+                branch_derivative=derivative_var, resistance=resistance_var, inductance=inductance_var,
+                capacitance=capacitance_var, omega=omega, energized=energized,
+            )
+        else:
+            consumption, consumption_init = _add_parallel_impedance_branch(
+                vf=vf, block=block, branch_name=branch_name, branch_voltage=voltage_var,
+                branch_derivative=derivative_var, resistance=resistance_var, inductance=inductance_var,
+                capacitance=capacitance_var, omega=omega,
+            )
+
+        # The published current is an injection, the opposite of consumption.
+        block.algebraic_vars.append(current_var)
+        block.algebraic_eqs.append(current_var + consumption)
+        block.init_eqs[current_var] = -consumption_init
+
+    block.in_vars = list(voltage_vars[label] for label in branch_labels)
+    block.out_vars = list(current_vars[label] for label in branch_labels)
+    block.external_mapping = build_external_mapping(
+        voltage_vars=voltage_vars,
+        current_vars=current_vars,
+        voltage_derivative_vars=derivative_vars,
+    )
+    block.external_mapping.update(component_vars)
+    for phase_label, phase_vm_var in phase_vm_vars.items():
+        block.external_mapping[VarPowerFlowReferenceType[f"Vm_{phase_label}"]] = phase_vm_var
+    core.block = block
+
+    # The shared wrappers add the neutral, grounding or delta topology.
+    wrapped: EmtModelTemplate
+    if connection_type == ShuntConnectionType.Delta:
+        wrapped = wrap_delta_referenced_load_emt_template(
+            vf=vf, core_template=core, active_phases=active_phases, name=name)
+    else:
+        wrapped = wrap_ground_referenced_load_emt_template(
+            vf=vf, core_template=core, active_phases=active_phases, connection_type=connection_type, name=name)
+
+    if connection_type == ShuntConnectionType.FloatingStar:
+        # Anchor the internal neutral and the branch state derivatives to the
+        # same operating point used to size the branch impedances.
+        neutral_init: Expr
+        terminal_var: Var
+        if floating_star_pf_voltages is not None:
+            neutral_pf: complex = floating_star_pf_voltages[0]
+            peak_factor: float = np.sqrt(2.0)
+            neutral_init = vf.add_const(peak_factor * neutral_pf.imag)
+            for phase_label in active_phases:
+                child_derivative: Var = derivative_vars[phase_label]
+                block.event_dict[child_derivative] = (
+                    block.event_dict[child_derivative] - vf.add_const(peak_factor * neutral_pf.real) * omega
+                )
+        else:
+            # Without PF3 the phase mean is exact for equal branch admittances.
+            neutral_init = vf.add_const(0.0)
+            for terminal_var in wrapped.block.in_vars:
+                neutral_init = neutral_init + terminal_var
+            neutral_init = neutral_init / vf.add_const(float(len(wrapped.block.in_vars)))
+        wrapper_var: Var
+        for wrapper_var in wrapped.block.algebraic_vars:
+            if wrapper_var.name == "v_N_internal":
+                wrapped.block.init_eqs[wrapper_var] = neutral_init
+            else:
+                pass
+        drop_index: int
+        for drop_index, terminal_var in enumerate(wrapped.block.in_vars):
+            wrapped.block.init_eqs[block.in_vars[drop_index]] = terminal_var - neutral_init
+    else:
+        pass
+
+    return wrapped

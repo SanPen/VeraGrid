@@ -88,7 +88,7 @@ def test_cim_export_uses_cim100_namespace(tmp_path):
     vg.FileSave(
         circuit=grid,
         file_name=str(cim_path),
-        options=FileSavingOptions(file_type=FileType.CIM),
+        options=FileSavingOptions(file_type=FileType.CIM, scn_idx=0),
     ).save()
 
     xml = cim_path.read_text()
@@ -317,20 +317,20 @@ def test_cim_power_flow_roundtrip_preserves_open_dss_style_solution(tmp_path):
     grid = vg.open_file(str(cim_path), options=FileOpenOptions(file_type=FileType.CIM))
     assert any(bus.is_slack for bus in grid.buses)
 
-    first = vg.power_flow(grid)
+    first = vg.power_flow(grid, scn_idx=0)
     assert first.converged
 
     exported_path = tmp_path / "roundtrip_export.xml"
     vg.FileSave(
         circuit=grid,
         file_name=str(exported_path),
-        options=FileSavingOptions(file_type=FileType.CIM),
+        options=FileSavingOptions(file_type=FileType.CIM, scn_idx=0),
     ).save()
 
     roundtrip_grid = vg.open_file(str(exported_path), options=FileOpenOptions(file_type=FileType.CIM))
     assert any(bus.is_slack for bus in roundtrip_grid.buses)
 
-    second = vg.power_flow(roundtrip_grid)
+    second = vg.power_flow(roundtrip_grid, scn_idx=0)
     assert second.converged
     assert np.allclose(first.voltage, second.voltage, atol=1e-6)
 
@@ -396,14 +396,14 @@ def test_cim_roundtrip_preserves_exported_shunt_and_pf_solution(tmp_path):
     grid.add_load(bus2, Load(name="Load 1", P=10, Q=5))
     grid.add_shunt(bus2, Shunt(name="Cap 1", G=0.1, B=0.2))
 
-    first = vg.power_flow(grid)
+    first = vg.power_flow(grid, scn_idx=0)
     assert first.converged
 
     cim_path = tmp_path / "shunt_roundtrip.xml"
     vg.FileSave(
         circuit=grid,
         file_name=str(cim_path),
-        options=FileSavingOptions(file_type=FileType.CIM),
+        options=FileSavingOptions(file_type=FileType.CIM, scn_idx=0),
     ).save()
 
     roundtrip_grid = vg.open_file(str(cim_path), options=FileOpenOptions(file_type=FileType.CIM))
@@ -412,7 +412,7 @@ def test_cim_roundtrip_preserves_exported_shunt_and_pf_solution(tmp_path):
     assert roundtrip_grid.shunts[0].G == 0.1
     assert roundtrip_grid.shunts[0].B == 0.2
 
-    second = vg.power_flow(roundtrip_grid)
+    second = vg.power_flow(roundtrip_grid, scn_idx=0)
     assert second.converged
     assert np.allclose(first.voltage, second.voltage, atol=1e-6)
 
@@ -429,18 +429,18 @@ def test_cim_roundtrip_preserves_open_dss_ieee13_cdpsm_solution(tmp_path):
     assert len(grid.shunts) == 2
     assert any(bus.is_slack for bus in grid.buses)
 
-    first = vg.power_flow(grid)
+    first = vg.power_flow(grid, scn_idx=0)
     assert first.converged
 
     exported_path = tmp_path / "ieee13cdpsm_roundtrip.xml"
     vg.FileSave(
         circuit=grid,
         file_name=str(exported_path),
-        options=FileSavingOptions(file_type=FileType.CIM),
+        options=FileSavingOptions(file_type=FileType.CIM, scn_idx=0),
     ).save()
 
     roundtrip_grid = vg.open_file(str(exported_path), options=FileOpenOptions(file_type=FileType.CIM))
 
-    second = vg.power_flow(roundtrip_grid)
+    second = vg.power_flow(roundtrip_grid, scn_idx=0)
     assert second.converged
     assert np.allclose(first.voltage, second.voltage, atol=1e-6)

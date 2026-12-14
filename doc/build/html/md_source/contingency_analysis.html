@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>💥 Contingency analysis &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>💥 Contingency analysis &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -58,14 +59,35 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">💥 Contingency analysis</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-contingency-analysis-in-veragrid">0. Zero-to-Hero Guide: Contingency Analysis in VeraGrid</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#academic-physical-foundations">0.1 Academic &amp; Physical Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-intuition-why-n-1-n-k-security-matters">Level 1 — Intuition: Why <img class="math" src="../_images/math/f91e7f01955f0d20f5986c6d91696e7f446f669b.svg" alt="N-1"/> / <img class="math" src="../_images/math/40608bbcd77ab1b7fcc49989cba871424071bfe7.svg" alt="N-k"/> Security Matters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-mathematical-formulation-ac-vs-linearized-sensitivity">Level 2 — Mathematical Formulation (AC vs. Linearized Sensitivity)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-veragrid-implementation-solver-options">Level 3 — VeraGrid Implementation &amp; Solver Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-interpretation-common-pitfalls">Level 4 — Interpretation &amp; Common Pitfalls</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-required-inputs-checklist">Step 1 — Required Inputs Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-path-a-gui-workflow">Step 2 — Path A: GUI Workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-path-b-python-api-snippet">Step 3 — Path B: Python API Snippet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-result-interpretation-diagnostics">Step 4 — Result Interpretation &amp; Diagnostics</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#registered-result-properties">Registered Result Properties</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#contingencyanalysisresults-registered-properties"><code class="docutils literal notranslate"><span class="pre">ContingencyAnalysisResults</span></code> registered properties</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#contingencyanalysistimeseriesresults-registered-properties"><code class="docutils literal notranslate"><span class="pre">ContingencyAnalysisTimeSeriesResults</span></code> registered properties</a></li>
@@ -90,7 +112,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -138,7 +160,150 @@ No SRAP or particular condition is performed.</p></li>
 </ul>
 </li>
 </ul>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-contingency-analysis-in-veragrid">
+<h2>0. Zero-to-Hero Guide: Contingency Analysis in VeraGrid<a class="headerlink" href="#zero-to-hero-guide-contingency-analysis-in-veragrid" title="Link to this heading"></a></h2>
+<p>This guide takes you from the physical principles of <img class="math" src="../_images/math/f91e7f01955f0d20f5986c6d91696e7f446f669b.svg" alt="N-1"/> / <img class="math" src="../_images/math/40608bbcd77ab1b7fcc49989cba871424071bfe7.svg" alt="N-k"/> security assessment to configuring, running, and interpreting snapshot and time-series contingency studies in VeraGrid.</p>
+<section id="academic-physical-foundations">
+<h3>0.1 Academic &amp; Physical Foundations<a class="headerlink" href="#academic-physical-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-intuition-why-n-1-n-k-security-matters">
+<h4>Level 1 — Intuition: Why <img class="math" src="../_images/math/f91e7f01955f0d20f5986c6d91696e7f446f669b.svg" alt="N-1"/> / <img class="math" src="../_images/math/40608bbcd77ab1b7fcc49989cba871424071bfe7.svg" alt="N-k"/> Security Matters<a class="headerlink" href="#level-1-intuition-why-n-1-n-k-security-matters" title="Link to this heading"></a></h4>
+<p>A power grid that operates within thermal and voltage limits in its intact base case (<img class="math" src="../_images/math/be16e7af791959d11ce11114b21bf946a7fc7c25.svg" alt="N-0"/>) can still suffer severe overloads, voltage violations, or loss of synchronism when an element unexpectedly trips. Because transmission lines, transformers, and generators experience forced outages, system operators enforce the <strong><img class="math" src="../_images/math/f91e7f01955f0d20f5986c6d91696e7f446f669b.svg" alt="N-1"/> security criterion</strong> (and selected <strong><img class="math" src="../_images/math/40608bbcd77ab1b7fcc49989cba871424071bfe7.svg" alt="N-k"/></strong> simultaneous outages): after any credible contingency event, the post-disturbance network must remain solvable and within acceptable thermal and voltage limits—either immediately or with approved remedial actions (such as SRAP).</p>
+</section>
+<section id="level-2-mathematical-formulation-ac-vs-linearized-sensitivity">
+<h4>Level 2 — Mathematical Formulation (AC vs. Linearized Sensitivity)<a class="headerlink" href="#level-2-mathematical-formulation-ac-vs-linearized-sensitivity" title="Link to this heading"></a></h4>
+<p>For each contingency group <img class="math" src="../_images/math/c4862254f7eaf1a4b7108fb5bcd9151d3eaedf82.svg" alt="c \in \mathcal{C}"/> with outaged branch set <img class="math" src="../_images/math/49b16f0dd40a9b3c9c870a6728731b37eb190fd9.svg" alt="\mathcal{K}_c"/>, VeraGrid evaluates the post-contingency steady state under one of two mathematical paradigms:</p>
+<ol class="arabic simple">
+<li><p><strong>Full AC Power Flow Formulation</strong>: Disconnects all elements in group <img class="math" src="../_images/math/d520a12f1579170834c32ad5f656de081bbb36fe.svg" alt="c"/> to form the post-contingency admittance matrix <img class="math" src="../_images/math/96edda1a1ab6b5dfb8cc5049f01f759f6339f90d.svg" alt="Y_{\text{bus}}^{(c)}"/> and solves the nonlinear power balance equations:</p></li>
+</ol>
+<div class="math">
+<p><img src="../_images/math/184c799af29189e63b162e8b6bf313ddcf03d379.svg" alt="P_i^{(c)} - V_i^{(c)} \sum_{j} V_j^{(c)} \left( G_{ij}^{(c)} \cos \theta_{ij}^{(c)} + B_{ij}^{(c)} \sin \theta_{ij}^{(c)} \right) = 0, \qquad Q_i^{(c)} - V_i^{(c)} \sum_{j} V_j^{(c)} \left( G_{ij}^{(c)} \sin \theta_{ij}^{(c)} + B_{ij}^{(c)} \cos \theta_{ij}^{(c)} \right) = 0"/></p>
+</div><ol class="arabic simple" start="2">
+<li><p><strong>Linearized Sensitivity Formulation (PTDF / LODF)</strong>: Approximates post-contingency active power flows around the base case <img class="math" src="../_images/math/d1d07136d7300c7cbbe857d3b24605d2952b3323.svg" alt="P^{(0)}"/> without re-factorizing the AC equations. For a single-branch outage <img class="math" src="../_images/math/9630132210b904754c9ab272b61cb527d12263ca.svg" alt="k"/>, the <strong>Line Outage Distribution Factor (<img class="math" src="../_images/math/a8062ed703474aa51bfbc3645ec44b702cb4d2d4.svg" alt="\text{LODF}"/>)</strong> maps the pre-outage flow <img class="math" src="../_images/math/4d50a064e9fec86bf70b4123f44872ea6056742e.svg" alt="P_k^{(0)}"/> onto every monitored branch <img class="math" src="../_images/math/bfd74f09749ef7fb6d498c407ff2c57d9523e958.svg" alt="\ell"/>:</p></li>
+</ol>
+<div class="math">
+<p><img src="../_images/math/5ec75bbb02fdc459f53e6d819e1798d220105741.svg" alt="P_{\ell}^{(k)} = P_{\ell}^{(0)} + \text{LODF}_{\ell, k} \, P_k^{(0)}, \qquad \text{LODF}_{\ell, k} = \frac{\text{PTDF}_{\ell, k}}{1 - \text{PTDF}_{k, k}}"/></p>
+</div><p>For simultaneous <img class="math" src="../_images/math/40608bbcd77ab1b7fcc49989cba871424071bfe7.svg" alt="N-k"/> branch outages (<img class="math" src="../_images/math/49b16f0dd40a9b3c9c870a6728731b37eb190fd9.svg" alt="\mathcal{K}_c"/>), <code class="docutils literal notranslate"><span class="pre">LinearMultiContingencies</span></code> generalizes this scalar relation into a multi-outage linear compensation system using the base flows and PTDF submatrix of <img class="math" src="../_images/math/49b16f0dd40a9b3c9c870a6728731b37eb190fd9.svg" alt="\mathcal{K}_c"/>.</p>
+</section>
+<section id="level-3-veragrid-implementation-solver-options">
+<h4>Level 3 — VeraGrid Implementation &amp; Solver Options<a class="headerlink" href="#level-3-veragrid-implementation-solver-options" title="Link to this heading"></a></h4>
+<p>VeraGrid decouples <strong>contingency definition</strong> from <strong>numerical evaluation</strong>:</p>
+<ul class="simple">
+<li><p><strong>Contingency Grouping</strong>: Individual <code class="docutils literal notranslate"><span class="pre">Contingency</span></code> objects (referencing a grid device such as a branch) are attached to a <code class="docutils literal notranslate"><span class="pre">ContingencyGroup</span></code>. Every <code class="docutils literal notranslate"><span class="pre">Contingency</span></code> inside the same <code class="docutils literal notranslate"><span class="pre">ContingencyGroup</span></code> is outaged <em>simultaneously</em> during that contingency evaluation.</p></li>
+<li><p><strong>Three Engines (<code class="docutils literal notranslate"><span class="pre">ContingencyMethod</span></code>)</strong>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">ContingencyMethod.PowerFlow</span></code>: Solves the base case and each contingency group with <code class="docutils literal notranslate"><span class="pre">pf_options</span></code> (<code class="docutils literal notranslate"><span class="pre">PowerFlowOptions</span></code>, e.g., <code class="docutils literal notranslate"><span class="pre">SolverType.NR</span></code>). Captures reactive power, voltage magnitudes, and nonlinear losses.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ContingencyMethod.Linear</span></code>: Computes base flows linearly (or from <code class="docutils literal notranslate"><span class="pre">options.Pf</span></code> if provided) and evaluates outages linearly, supporting <code class="docutils literal notranslate"><span class="pre">LinearMultiContingencies</span></code> for accurate <img class="math" src="../_images/math/40608bbcd77ab1b7fcc49989cba871424071bfe7.svg" alt="N-k"/> multi-branch outages and SRAP logic.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ContingencyMethod.PTDFScan</span></code>: Fast brute-force PTDF scan across contingencies; skips SRAP and sophisticated multi-contingency conditions.</p></li>
+</ul>
+</li>
+<li><p><strong>Drivers &amp; Results</strong>: <code class="docutils literal notranslate"><span class="pre">ContingencyAnalysisDriver</span></code> runs snapshot studies and populates <code class="docutils literal notranslate"><span class="pre">ContingencyAnalysisResults</span></code> (<code class="docutils literal notranslate"><span class="pre">voltage</span></code>, <code class="docutils literal notranslate"><span class="pre">Sbus</span></code>, <code class="docutils literal notranslate"><span class="pre">Sf</span></code>, <code class="docutils literal notranslate"><span class="pre">loading</span></code>, <code class="docutils literal notranslate"><span class="pre">srap_used_power</span></code>, <code class="docutils literal notranslate"><span class="pre">report</span></code>). <code class="docutils literal notranslate"><span class="pre">gce.contingencies_ts(...)</span></code> runs time-series studies and returns aggregate statistics (<code class="docutils literal notranslate"><span class="pre">max_flows</span></code>, <code class="docutils literal notranslate"><span class="pre">max_loading</span></code>, <code class="docutils literal notranslate"><span class="pre">sum_overload</span></code>, <code class="docutils literal notranslate"><span class="pre">mean_overload</span></code>, <code class="docutils literal notranslate"><span class="pre">std_dev_overload</span></code>, <code class="docutils literal notranslate"><span class="pre">srap_used_power</span></code>, <code class="docutils literal notranslate"><span class="pre">report</span></code>) in <code class="docutils literal notranslate"><span class="pre">ContingencyAnalysisTimeSeriesResults</span></code>, avoiding terabyte-scale 3D result cubes on large grids.</p></li>
+<li><p><strong>Base-Flow &amp; Remedial-Action Handling</strong>: Under <code class="docutils literal notranslate"><span class="pre">ContingencyMethod.Linear</span></code>, base flows are taken from <code class="docutils literal notranslate"><span class="pre">options.Pf</span></code> if supplied or computed linearly otherwise; both <code class="docutils literal notranslate"><span class="pre">PowerFlow</span></code> and <code class="docutils literal notranslate"><span class="pre">Linear</span></code> support SRAP remedial actions (<code class="docutils literal notranslate"><span class="pre">srap_used_power</span></code>), whereas <code class="docutils literal notranslate"><span class="pre">PTDFScan</span></code> skips SRAP.</p></li>
+</ul>
+</section>
+<section id="level-4-interpretation-common-pitfalls">
+<h4>Level 4 — Interpretation &amp; Common Pitfalls<a class="headerlink" href="#level-4-interpretation-common-pitfalls" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Group vs. Individual Events</strong>: Putting multiple <code class="docutils literal notranslate"><span class="pre">Contingency</span></code> objects into a single <code class="docutils literal notranslate"><span class="pre">ContingencyGroup</span></code> simulates a simultaneous <img class="math" src="../_images/math/40608bbcd77ab1b7fcc49989cba871424071bfe7.svg" alt="N-k"/> outage, whereas <img class="math" src="../_images/math/f91e7f01955f0d20f5986c6d91696e7f446f669b.svg" alt="N-1"/> screening requires one <code class="docutils literal notranslate"><span class="pre">ContingencyGroup</span></code> per outaged element.</p></li>
+<li><p><strong>Non-Convergent AC Contingencies</strong>: An islanded bus or voltage collapse under <code class="docutils literal notranslate"><span class="pre">ContingencyMethod.PowerFlow</span></code> may fail to converge; cross-check with <code class="docutils literal notranslate"><span class="pre">ContingencyMethod.Linear</span></code> to distinguish topological islanding from AC voltage instability.</p></li>
+<li><p><strong>Time-Series Deadband</strong>: Setting <code class="docutils literal notranslate"><span class="pre">contingency_deadband</span></code> in <code class="docutils literal notranslate"><span class="pre">gce.contingencies_ts(...)</span></code> filters minor numerical overloads around 100% loading so reports focus on material violations.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="step-1-required-inputs-checklist">
+<h4>Step 1 — Required Inputs Checklist<a class="headerlink" href="#step-1-required-inputs-checklist" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Valid Base Grid (<code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code>)</strong>: A connected network with branch thermal ratings and a solvable base-case power flow.</p></li>
+<li><p><strong>Contingency Definitions</strong>: One or more <code class="docutils literal notranslate"><span class="pre">ContingencyGroup</span></code> objects registered via <code class="docutils literal notranslate"><span class="pre">grid.add_contingency_group(...)</span></code>, each populated with <code class="docutils literal notranslate"><span class="pre">Contingency(device=...,</span> <span class="pre">name=...,</span> <span class="pre">group=...)</span></code> via <code class="docutils literal notranslate"><span class="pre">grid.add_contingency(...)</span></code>.</p></li>
+<li><p><strong>Power Flow Options (for AC mode)</strong>: A <code class="docutils literal notranslate"><span class="pre">PowerFlowOptions</span></code> instance (e.g., <code class="docutils literal notranslate"><span class="pre">SolverType.NR</span></code>) when using <code class="docutils literal notranslate"><span class="pre">ContingencyMethod.PowerFlow</span></code>.</p></li>
+</ol>
+</section>
+<section id="step-2-path-a-gui-workflow">
+<h4>Step 2 — Path A: GUI Workflow<a class="headerlink" href="#step-2-path-a-gui-workflow" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Define Contingencies</strong>: Create <code class="docutils literal notranslate"><span class="pre">ContingencyGroup</span></code> entries and assign the <code class="docutils literal notranslate"><span class="pre">Contingency</span></code> events (single-branch <img class="math" src="../_images/math/f91e7f01955f0d20f5986c6d91696e7f446f669b.svg" alt="N-1"/> or multi-element <img class="math" src="../_images/math/40608bbcd77ab1b7fcc49989cba871424071bfe7.svg" alt="N-k"/> groups) in your grid model.</p></li>
+<li><p><strong>Configure Contingency Settings</strong>: Open the Contingency settings panel (shown above) and select the <strong>Contingency method</strong> (<code class="docutils literal notranslate"><span class="pre">&quot;Power</span> <span class="pre">flow&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;Linear&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;PTDF</span> <span class="pre">Scan&quot;</span></code>) along with <code class="docutils literal notranslate"><span class="pre">pf_options</span></code>.</p></li>
+<li><p><strong>Run &amp; Inspect</strong>: Execute the Contingency Analysis simulation and inspect <code class="docutils literal notranslate"><span class="pre">loading</span></code>, <code class="docutils literal notranslate"><span class="pre">Sf</span></code>, <code class="docutils literal notranslate"><span class="pre">voltage</span></code>, <code class="docutils literal notranslate"><span class="pre">srap_used_power</span></code>, and the <code class="docutils literal notranslate"><span class="pre">ContingencyResultsReport</span></code> (<code class="docutils literal notranslate"><span class="pre">report</span></code>).</p></li>
+</ol>
+</section>
+<section id="step-3-path-b-python-api-snippet">
+<h4>Step 3 — Path B: Python API Snippet<a class="headerlink" href="#step-3-path-b-python-api-snippet" title="Link to this heading"></a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
+
+<span class="c1"># 1. Load grid and register N-1 contingency groups</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"Grids_and_profiles/grids/IEEE 5 Bus.xlsx"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">br</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">get_branches</span><span class="p">()):</span>
+    <span class="n">group</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">ContingencyGroup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"contingency </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">grid</span><span class="o">.</span><span class="n">add_contingency_group</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+    <span class="n">grid</span><span class="o">.</span><span class="n">add_contingency</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">Contingency</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">br</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">br</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">))</span>
+
+<span class="c1"># 2. Configure options and linear multi-contingency helper</span>
+<span class="n">pf_options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">PowerFlowOptions</span><span class="p">(</span><span class="n">solver_type</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">SolverType</span><span class="o">.</span><span class="n">NR</span><span class="p">)</span>
+<span class="n">contingency_groups</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_contingency_groups</span><span class="p">()</span>
+<span class="n">options_</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">ContingencyAnalysisOptions</span><span class="p">(</span>
+    <span class="n">contingency_method</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">ContingencyMethod</span><span class="o">.</span><span class="n">PowerFlow</span><span class="p">,</span>
+    <span class="n">contingency_groups</span><span class="o">=</span><span class="n">contingency_groups</span><span class="p">,</span>
+    <span class="n">pf_options</span><span class="o">=</span><span class="n">pf_options</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">linear_multi</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">LinearMultiContingencies</span><span class="p">(</span>
+    <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">contingency_groups_used</span><span class="o">=</span><span class="n">contingency_groups</span>
+<span class="p">)</span>
+
+<span class="c1"># 3. Run snapshot ContingencyAnalysisDriver</span>
+<span class="n">simulation</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">ContingencyAnalysisDriver</span><span class="p">(</span>
+    <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options_</span><span class="p">,</span> <span class="n">linear_multiple_contingencies</span><span class="o">=</span><span class="n">linear_multi</span>
+<span class="p">)</span>
+<span class="n">simulation</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="c1"># 4. Extract post-contingency branch flows and time-series statistics</span>
+<span class="n">df_flows</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">BranchActivePowerFrom</span><span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_flows</span><span class="p">)</span>
+
+<span class="n">ts_results</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">contingencies_ts</span><span class="p">(</span>
+    <span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+    <span class="n">detailed_massive_report</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">contingency_deadband</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="n">contingency_method</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">ContingencyMethod</span><span class="o">.</span><span class="n">PowerFlow</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="step-4-result-interpretation-diagnostics">
+<h4>Step 4 — Result Interpretation &amp; Diagnostics<a class="headerlink" href="#step-4-result-interpretation-diagnostics" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Observation</p></th>
+<th class="head text-left"><p>Likely Cause</p></th>
+<th class="head text-left"><p>Recommended Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">Sf</span></code> is <code class="docutils literal notranslate"><span class="pre">0.0</span></code> on one branch per row</strong></p></td>
+<td class="text-left"><p>Expected behavior for that branch’s own <img class="math" src="../_images/math/f91e7f01955f0d20f5986c6d91696e7f446f669b.svg" alt="N-1"/> outage</p></td>
+<td class="text-left"><p>Verify <code class="docutils literal notranslate"><span class="pre">con_names</span></code> alignment with <code class="docutils literal notranslate"><span class="pre">branch_names</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">max_loading</span> <span class="pre">&gt;</span> <span class="pre">1.0</span></code> in <code class="docutils literal notranslate"><span class="pre">ContingencyAnalysisTimeSeriesResults</span></code></strong></p></td>
+<td class="text-left"><p>Thermal violation under at least one contingency/step</p></td>
+<td class="text-left"><p>Inspect <code class="docutils literal notranslate"><span class="pre">sum_overload</span></code>, <code class="docutils literal notranslate"><span class="pre">mean_overload</span></code>, and <code class="docutils literal notranslate"><span class="pre">report</span></code> to rank critical corridors.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Zero <code class="docutils literal notranslate"><span class="pre">srap_used_power</span></code> in <code class="docutils literal notranslate"><span class="pre">PTDFScan</span></code></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ContingencyMethod.PTDFScan</span></code> does not execute SRAP</p></td>
+<td class="text-left"><p>Switch to <code class="docutils literal notranslate"><span class="pre">ContingencyMethod.Linear</span></code> or <code class="docutils literal notranslate"><span class="pre">ContingencyMethod.PowerFlow</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Slow runtime on large time series</strong></p></td>
+<td class="text-left"><p>Solving full AC PF for every contingency <img class="math" src="../_images/math/8ef1f282527041d7d5c4a46dd2c60a02a7a7c00b.svg" alt="\times"/> time step</p></td>
+<td class="text-left"><p>Screen with <code class="docutils literal notranslate"><span class="pre">ContingencyMethod.Linear</span></code> or <code class="docutils literal notranslate"><span class="pre">PTDFScan</span></code>, then validate critical steps with <code class="docutils literal notranslate"><span class="pre">PowerFlow</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<hr class="docutils" />
 <!-- BEGIN RESULTS REGISTERED PROPERTIES -->
+</section>
+</section>
+</section>
 <section id="registered-result-properties">
 <h2>Registered Result Properties<a class="headerlink" href="#registered-result-properties" title="Link to this heading"></a></h2>
 <section id="contingencyanalysisresults-registered-properties">
@@ -266,8 +431,8 @@ No SRAP or particular condition is performed.</p></li>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;Grids_and_profiles&#39;</span><span class="p">,</span> <span class="s1">&#39;grids&#39;</span><span class="p">)</span>
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">&#39;IEEE 5 Bus.xlsx&#39;</span><span class="p">)</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'Grids_and_profiles'</span><span class="p">,</span> <span class="s1">'grids'</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">'IEEE 5 Bus.xlsx'</span><span class="p">)</span>
 
 <span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
 
@@ -276,7 +441,7 @@ No SRAP or particular condition is performed.</p></li>
 <span class="c1"># manually generate the contingencies</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">br</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">branches</span><span class="p">):</span>
   <span class="c1"># add a contingency group</span>
-  <span class="n">group</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">ContingencyGroup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;contingency </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+  <span class="n">group</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">ContingencyGroup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"contingency </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
   <span class="n">grid</span><span class="o">.</span><span class="n">add_contingency_group</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
 
   <span class="c1"># add the branch contingency to the groups, only groups are failed at once</span>
@@ -284,7 +449,7 @@ No SRAP or particular condition is performed.</p></li>
   <span class="n">grid</span><span class="o">.</span><span class="n">add_contingency</span><span class="p">(</span><span class="n">con</span><span class="p">)</span>
 
 <span class="c1"># add a special contingency</span>
-<span class="n">group</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">ContingencyGroup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Special contingency&quot;</span><span class="p">)</span>
+<span class="n">group</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">ContingencyGroup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Special contingency"</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_contingency_group</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_contingency</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">Contingency</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">branches</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="n">branches</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">))</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_contingency</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">Contingency</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">branches</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="n">branches</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">))</span>
@@ -320,7 +485,7 @@ No SRAP or particular condition is performed.</p></li>
 
 <span class="c1"># print results</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">BranchActivePowerFrom</span><span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Contingency flows:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">df</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Contingency flows:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">df</span><span class="p">)</span>
 
 </pre></div>
 </div>
@@ -344,8 +509,8 @@ No SRAP or particular condition is performed.</p></li>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;Grids_and_profiles&#39;</span><span class="p">,</span> <span class="s1">&#39;grids&#39;</span><span class="p">)</span>
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">&#39;IEEE39_1W.veragrid&#39;</span><span class="p">)</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'Grids_and_profiles'</span><span class="p">,</span> <span class="s1">'grids'</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">'IEEE39_1W.veragrid'</span><span class="p">)</span>
 <span class="n">main_circuit</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
 
 <span class="n">results</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">contingencies_ts</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">main_circuit</span><span class="p">,</span>

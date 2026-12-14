@@ -100,6 +100,22 @@ VeraGridEngine.Utils.NumericalMethods.levenberg\_marquadt module
    :show-inheritance:
    :undoc-members:
 
+VeraGridEngine.Utils.NumericalMethods.native\_lu\_runtime\_backend module
+-------------------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Utils.NumericalMethods.newton\_factor\_reuse module
+------------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.Utils.NumericalMethods.newton\_raphson module
 ------------------------------------------------------------
 
@@ -144,14 +160,6 @@ VeraGridEngine.Utils.NumericalMethods.powell module
 ---------------------------------------------------
 
 .. automodule:: VeraGridEngine.Utils.NumericalMethods.powell
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
-VeraGridEngine.Utils.NumericalMethods.sparse\_solve module
-----------------------------------------------------------
-
-.. automodule:: VeraGridEngine.Utils.NumericalMethods.sparse_solve
    :members:
    :show-inheritance:
    :undoc-members:

@@ -21,7 +21,8 @@ def convert_branch_group(country: BranchGroup) -> "pg.BranchGroup":
         idtag=country.idtag,
         code=str(country.code),
         name=country.name,
-        group_type=group_type_dict[country.group_type]
+        group_type=group_type_dict[country.group_type],
+        color=str(country.color),
     )
 
 

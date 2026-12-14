@@ -16,6 +16,7 @@ from VeraGrid.Gui.Diagrams.SchematicWidget.Substation.bus_graphics import BusGra
 from VeraGridEngine.Devices.Diagrams.graphic_location import GraphicLocation
 from VeraGridEngine.Devices.Branches.line import Line
 from VeraGridEngine.Devices.Diagrams.schematic_diagram import SchematicDiagram
+from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Devices.Injections.load import Load
 from VeraGridEngine.Devices.Fluid.fluid_node import FluidNode
 from VeraGridEngine.Devices.Substation.bus import Bus
@@ -23,7 +24,7 @@ from VeraGridEngine.enumerations import BusGraphicType, SchematicAutoRouteStyle,
 
 
 class _EditorStub:
-    __slots__ = ("attachments", "diagram", "diagram_updates", "graphics_manager", "_is_loading_diagram",
+    __slots__ = ("attachments", "circuit", "diagram", "diagram_updates", "graphics_manager", "_is_loading_diagram",
                  "_is_batch_refreshing_branches")
 
     def __init__(self) -> None:
@@ -33,6 +34,7 @@ class _EditorStub:
         :return: ``None``.
         """
         self.attachments: dict[tuple[int, str], dict[str, Any]] = dict()
+        self.circuit: MultiCircuit = MultiCircuit()
         self.diagram: _DiagramStub = _DiagramStub()
         self.diagram_updates: dict[int, dict[str, Any]] = dict()
         self.graphics_manager: _GraphicsManagerStub = _GraphicsManagerStub()
@@ -212,7 +214,7 @@ class _GraphicsManagerStub:
         return None
 
 
-class _DiagramStub:
+class _DiagramStub(SchematicDiagram):
     __slots__ = ("docks", "attachments", "locations", "use_api_colors")
 
     def __init__(self) -> None:
@@ -221,6 +223,7 @@ class _DiagramStub:
 
         :return: ``None``.
         """
+        SchematicDiagram.__init__(self)
         self.docks: dict[int, dict[str, Any]] = dict()
         self.attachments: dict[tuple[int, str], dict[str, Any]] = dict()
         self.locations: dict[int, GraphicLocation] = dict()
@@ -467,7 +470,7 @@ class _DiagramStub:
             return False
 
 
-class _ChildApiStub:
+class _ChildApiStub(Load):
     __slots__ = ("_bus_pos",)
 
     def __init__(self, bus_pos: int) -> None:
@@ -477,6 +480,7 @@ class _ChildApiStub:
         :param bus_pos: Bus order index.
         :return: ``None``.
         """
+        Load.__init__(self)
         self._bus_pos = bus_pos
 
     def get_bus_pos(self, bus: Any) -> int:
@@ -552,7 +556,7 @@ class _ChildGraphicStub:
 
 
 class _BranchEditorStub:
-    __slots__ = ("diagram", "_is_loading_diagram", "_is_batch_refreshing_branches")
+    __slots__ = ("circuit", "diagram", "_is_loading_diagram", "_is_batch_refreshing_branches")
 
     def __init__(self) -> None:
         """
@@ -560,6 +564,7 @@ class _BranchEditorStub:
 
         :return: ``None``.
         """
+        self.circuit: MultiCircuit = MultiCircuit()
         self.diagram: SchematicDiagram = SchematicDiagram(name="branch-test")
         self._is_loading_diagram: bool = False
         self._is_batch_refreshing_branches: bool = False

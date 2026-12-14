@@ -88,6 +88,7 @@ from VeraGrid.Gui.DynamicModelEditor.Editor.BlockProperties.dynamic_procedural_l
     parse_model_code_module,
 )
 from VeraGridEngine.Utils.procedural_logic import ProceduralLogicBase
+from VeraGridEngine.Devices.Dynamic.model_interconnections import InterconnectionUsage
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.template_catalogue import ProceduralBlockTemplateDescriptor
 from VeraGrid.Gui.DynamicModelEditor.Editor.DynamicLibrary.dynamic_editor_library import (
@@ -2401,7 +2402,7 @@ def remove_block_symbol(block: Block, variable: Var) -> None:
         mapping.pop(variable, None)
 
     external_key: object
-    external_keys_to_remove: List[object] = list()
+    external_keys_to_remove: List[VarPowerFlowReferenceType] = list()
     for external_key, mapped_variable in block.external_mapping.items():
         if mapped_variable is variable:
             external_keys_to_remove.append(external_key)
@@ -3188,29 +3189,55 @@ class DaeCodeHighlighter(QtGui.QSyntaxHighlighter):
         self._symbol_names: tuple[str, ...] = tuple(symbol_names)
         self.apply_theme(dark_theme=dark_theme)
 
-    def apply_theme(self, dark_theme: bool) -> None:
-        """Apply token colours with sufficient contrast for one editor theme.
+    def apply_theme(self, dark_theme: bool, read_only: bool = False) -> None:
+        """Apply token colours for one editor theme and interaction state.
 
         :param dark_theme: Whether the text document uses a dark background.
+        :param read_only: Whether syntax colors must communicate inspection-only use.
         :return: None.
         """
-        # DAE categories keep the same visual roles in both themes. Only their
-        # luminance changes, so users do not need to relearn the source colours
-        # when switching the application appearance.
-        if dark_theme:
-            keyword_color: QtGui.QColor = QtGui.QColor("#C792EA")
-            number_color: QtGui.QColor = QtGui.QColor("#C3E88D")
-            string_color: QtGui.QColor = QtGui.QColor("#F07178")
-            comment_color: QtGui.QColor = QtGui.QColor("#94A3B8")
-            symbol_color: QtGui.QColor = QtGui.QColor("#FFCB6B")
-            function_color: QtGui.QColor = QtGui.QColor("#82AAFF")
+        # Editable DAE categories keep the same visual roles in both themes.
+        # Inspection-only mode deliberately removes those category hues so the
+        # interaction state remains evident independently of the active theme.
+        keyword_color: QtGui.QColor
+        number_color: QtGui.QColor
+        string_color: QtGui.QColor
+        comment_color: QtGui.QColor
+        symbol_color: QtGui.QColor
+        function_color: QtGui.QColor
+        if read_only:
+            # Desaturating every token is necessary because QTextCharFormat
+            # foregrounds otherwise remain vivid even when the editor palette
+            # itself uses a disabled-looking surface.
+            if dark_theme:
+                keyword_color = QtGui.QColor("#B8B8B8")
+                number_color = QtGui.QColor("#AAAAAA")
+                string_color = QtGui.QColor("#A2A2A2")
+                comment_color = QtGui.QColor("#858585")
+                symbol_color = QtGui.QColor("#B0B0B0")
+                function_color = QtGui.QColor("#B5B5B5")
+            else:
+                keyword_color = QtGui.QColor("#666666")
+                number_color = QtGui.QColor("#737373")
+                string_color = QtGui.QColor("#7A7A7A")
+                comment_color = QtGui.QColor("#969696")
+                symbol_color = QtGui.QColor("#6E6E6E")
+                function_color = QtGui.QColor("#696969")
         else:
-            keyword_color = QtGui.QColor("#7C3AED")
-            number_color = QtGui.QColor("#0369A1")
-            string_color = QtGui.QColor("#15803D")
-            comment_color = QtGui.QColor("#64748B")
-            symbol_color = QtGui.QColor("#B45309")
-            function_color = QtGui.QColor("#0369A1")
+            if dark_theme:
+                keyword_color = QtGui.QColor("#C792EA")
+                number_color = QtGui.QColor("#C3E88D")
+                string_color = QtGui.QColor("#F07178")
+                comment_color = QtGui.QColor("#94A3B8")
+                symbol_color = QtGui.QColor("#FFCB6B")
+                function_color = QtGui.QColor("#82AAFF")
+            else:
+                keyword_color = QtGui.QColor("#7C3AED")
+                number_color = QtGui.QColor("#0369A1")
+                string_color = QtGui.QColor("#15803D")
+                comment_color = QtGui.QColor("#64748B")
+                symbol_color = QtGui.QColor("#B45309")
+                function_color = QtGui.QColor("#0369A1")
 
         self._keyword_format.setForeground(keyword_color)
         self._keyword_format.setFontWeight(QtGui.QFont.Weight.Bold)
@@ -3320,6 +3347,8 @@ class DaeCodeEditor(BasePythonCodeEditor):
         "_completion_entries",
         "_last_completion_prefix",
         "_prepared_to_delete",
+        "_dark_theme",
+        "_inspection_tooltip",
     )
 
     def __init__(
@@ -3356,6 +3385,8 @@ class DaeCodeEditor(BasePythonCodeEditor):
             resolved_dark_theme: bool = window_color.lightness() < 128
         else:
             resolved_dark_theme = dark_theme
+        self._dark_theme: bool = resolved_dark_theme
+        self._inspection_tooltip: str = ""
         super().__init__(parent, dark_theme=resolved_dark_theme)
         self._diagnostics: List[DaeCodeDiagnostic] = list()
         self._search_ranges: List[tuple[int, int]] = list()
@@ -3389,8 +3420,8 @@ class DaeCodeEditor(BasePythonCodeEditor):
         self._qt_completer.setMaxVisibleItems(12)
         self._completion_model: QtGui.QStandardItemModel = QtGui.QStandardItemModel(self)
         self._qt_completer.setModel(self._completion_model)
-        self._qt_completer.activated[QtCore.QModelIndex].connect(
-            self._insert_completion
+        self._qt_completer.activated.connect(
+            self._on_completer_activated
         )
         self._completion_entries: List[DaeCompletionEntry] = list()
         self._last_completion_prefix: str = ""
@@ -3400,8 +3431,12 @@ class DaeCodeEditor(BasePythonCodeEditor):
         # that accepting a completion is independent of mouse interaction.
         self.installEventFilter(self)
         self.viewport().installEventFilter(self)
-        self._qt_completer.popup().installEventFilter(self)
-        self._qt_completer.popup().viewport().installEventFilter(self)
+        initial_popup: QtWidgets.QAbstractItemView | None = self._qt_completer.popup()
+        if initial_popup is not None:
+            initial_popup.installEventFilter(self)
+            initial_popup.viewport().installEventFilter(self)
+        else:
+            pass
         self._completion_shortcut: QtGui.QShortcut = QtGui.QShortcut(
             QtGui.QKeySequence("Ctrl+Space"),
             self,
@@ -3429,26 +3464,29 @@ class DaeCodeEditor(BasePythonCodeEditor):
         self._highlighter.setDocument(None)
         completer: QtWidgets.QCompleter | None = self._qt_completer
         if completer is not None:
-            popup: QtWidgets.QAbstractItemView = completer.popup()
-            popup_viewport: QtWidgets.QWidget = popup.viewport()
-
+            popup: QtWidgets.QAbstractItemView | None = completer.popup()
             # Remove the Python event filter before detaching the completer.
             # The popup may otherwise receive a queued Qt event after this
             # editor's native object has already been released.
             self.removeEventFilter(self)
             self.viewport().removeEventFilter(self)
-            popup.removeEventFilter(self)
-            popup_viewport.removeEventFilter(self)
-            popup.hide()
+            if popup is not None:
+                popup_viewport: QtWidgets.QWidget = popup.viewport()
+                popup.removeEventFilter(self)
+                popup_viewport.removeEventFilter(self)
+                popup.hide()
+            else:
+                pass
 
             try:
-                completer.activated[QtCore.QModelIndex].disconnect(
-                    self._insert_completion
+                completer.activated.disconnect(
+                    self._on_completer_activated
                 )
             except (RuntimeError, TypeError):
                 pass
             completer.setWidget(None)
             completer.setModel(None)
+            completer.deleteLater()
             self._qt_completer = None
         else:
             pass
@@ -3484,16 +3522,82 @@ class DaeCodeEditor(BasePythonCodeEditor):
 
         :return: None.
         """
-        BasePythonCodeEditor.set_dark_mode(self)
-        self._highlighter.set_dark_mode()
+        self._dark_theme = True
+        read_only: bool = self.isReadOnly()
+        BasePythonCodeEditor.apply_editor_theme(
+            self,
+            dark_theme=True,
+            read_only=read_only,
+        )
+        self._highlighter.apply_theme(dark_theme=True, read_only=read_only)
 
     def set_light_mode(self) -> None:
         """Apply light surface and DAE syntax palettes as one operation.
 
         :return: None.
         """
-        BasePythonCodeEditor.set_light_mode(self)
-        self._highlighter.set_light_mode()
+        self._dark_theme = False
+        read_only: bool = self.isReadOnly()
+        BasePythonCodeEditor.apply_editor_theme(
+            self,
+            dark_theme=False,
+            read_only=read_only,
+        )
+        self._highlighter.apply_theme(dark_theme=False, read_only=read_only)
+
+    def set_dae_read_only(self, read_only: bool) -> None:
+        """Set DAE editability and its matching visual inspection state.
+
+        The editor remains enabled so users can navigate, select, copy, search,
+        and inspect diagnostics. Only source mutation is forbidden, while the
+        muted palette communicates that restriction independently of theme.
+
+        :param read_only: Whether direct and completion-based editing is forbidden.
+        :return: None.
+        """
+        self.setReadOnly(read_only)
+        BasePythonCodeEditor.apply_editor_theme(
+            self,
+            dark_theme=self._dark_theme,
+            read_only=read_only,
+        )
+        self._highlighter.apply_theme(
+            dark_theme=self._dark_theme,
+            read_only=read_only,
+        )
+        if read_only:
+            self._hide_completion_popup()
+        else:
+            pass
+
+    def set_inspection_tooltip(self, tooltip: str) -> None:
+        """Set persistent help shown over the DAE editor viewport.
+
+        The viewport receives Qt tooltip events instead of the surrounding
+        ``QPlainTextEdit``. Storing this explanation separately also prevents
+        search and diagnostic overlay refreshes from clearing the read-only
+        reason.
+
+        :param tooltip: Explanation shown while inspecting the DAE source.
+        :return: None.
+        """
+        self._inspection_tooltip = tooltip
+
+        # The editor frame, text viewport, and line-number gutter are separate
+        # Qt widgets even though they form one visual DAE surface. Assigning the
+        # same explanation to each keeps the help available over every region
+        # whose palette changes in inspection-only mode.
+        self.setToolTip(tooltip)
+        self.viewport().setToolTip(tooltip)
+        if self._line_number_area is not None:
+            self._line_number_area.setToolTip(tooltip)
+        else:
+            pass
+
+        if len(tooltip) == 0:
+            QtWidgets.QToolTip.hideText()
+        else:
+            pass
 
     def get_language_context(self) -> DaeLanguageContext:
         """Return the immutable completion context currently in use.
@@ -3515,14 +3619,23 @@ class DaeCodeEditor(BasePythonCodeEditor):
         :param event: Incoming keyboard event.
         :return: None.
         """
+        if self.isReadOnly():
+            # Completion owns direct text-cursor insertion, so bypass it when
+            # the editor is an inspection surface and retain Qt navigation.
+            self._hide_completion_popup()
+            BasePythonCodeEditor.keyPressEvent(self, event)
+            return
+        else:
+            pass
+
         completer: QtWidgets.QCompleter | None = self._qt_completer
         if completer is None:
             BasePythonCodeEditor.keyPressEvent(self, event)
             return
         else:
             pass
-        popup: QtWidgets.QAbstractItemView = completer.popup()
-        popup_visible: bool = popup.isVisible()
+        popup: QtWidgets.QAbstractItemView | None = completer.popup()
+        popup_visible: bool = popup is not None and popup.isVisible()
         pressed_key: int = event.key()
         pressed_text: str = event.text()
         completion_keys: tuple[QtCore.Qt.Key, ...] = (
@@ -3602,6 +3715,9 @@ class DaeCodeEditor(BasePythonCodeEditor):
                 )
                 return True
             else:
+                # The viewport owns the persistent inspection tooltip through
+                # QWidget.setToolTip(). Let Qt render it with the same standard
+                # application style used by buttons and other controls.
                 pass
         else:
             pass
@@ -3611,11 +3727,10 @@ class DaeCodeEditor(BasePythonCodeEditor):
             return BasePythonCodeEditor.eventFilter(self, watched, event)
         else:
             pass
-        popup: QtWidgets.QAbstractItemView = completer.popup()
+        popup: QtWidgets.QAbstractItemView | None = completer.popup()
         completion_target: bool = (
             watched is self
-            or watched is popup
-            or watched is popup.viewport()
+            or (popup is not None and (watched is popup or watched is popup.viewport()))
         )
         completion_accept_keys: tuple[QtCore.Qt.Key, ...] = (
             QtCore.Qt.Key.Key_Tab,
@@ -3624,6 +3739,7 @@ class DaeCodeEditor(BasePythonCodeEditor):
         )
         consumes_completion_key: bool = (
             completion_target
+            and popup is not None
             and popup.isVisible()
             and event.type() == QtCore.QEvent.Type.KeyPress
             and isinstance(event, QtGui.QKeyEvent)
@@ -3682,6 +3798,14 @@ class DaeCodeEditor(BasePythonCodeEditor):
         :param require_minimum_prefix: Whether fewer than two characters hide the popup.
         :return: None.
         """
+        if self.isReadOnly():
+            # Manual shortcuts and future completion callers share this final
+            # guard, so an inspection-only editor never advertises insertions.
+            self._hide_completion_popup()
+            return
+        else:
+            pass
+
         source: str = self.toPlainText()
         source_cursor: QtGui.QTextCursor = self.textCursor()
         if source_cursor.hasSelection():
@@ -3731,7 +3855,15 @@ class DaeCodeEditor(BasePythonCodeEditor):
         self._completion_entries = entries
         self._last_completion_prefix = prefix
         self._completion_model.clear()
-        popup: QtWidgets.QAbstractItemView = self._qt_completer.popup()
+        if self._qt_completer is None:
+            return
+        else:
+            pass
+        popup: QtWidgets.QAbstractItemView | None = self._qt_completer.popup()
+        if popup is None:
+            return
+        else:
+            pass
         entry_index: int
         entry: DaeCompletionEntry
         for entry_index, entry in enumerate(entries):
@@ -3761,7 +3893,15 @@ class DaeCodeEditor(BasePythonCodeEditor):
 
         :return: Whether a valid completion entry was inserted.
         """
-        popup: QtWidgets.QAbstractItemView = self._qt_completer.popup()
+        if self._qt_completer is None:
+            return False
+        else:
+            pass
+        popup: QtWidgets.QAbstractItemView | None = self._qt_completer.popup()
+        if popup is None:
+            return False
+        else:
+            pass
         completion_index: QtCore.QModelIndex = popup.currentIndex()
         completion_model: QtCore.QAbstractItemModel | None = popup.model()
         if (not completion_index.isValid()
@@ -3779,6 +3919,22 @@ class DaeCodeEditor(BasePythonCodeEditor):
             result = False
         return result
 
+    @QtCore.Slot(str)
+    def _on_completer_activated(self, _text: str) -> None:
+        """Handle completer activation by inserting the active popup index.
+
+        :param _text: Activated completion text.
+        :return: None.
+        """
+        if self._qt_completer is not None:
+            popup: QtWidgets.QAbstractItemView | None = self._qt_completer.popup()
+            if popup is not None and popup.currentIndex().isValid():
+                self._insert_completion(popup.currentIndex())
+            else:
+                self._insert_completion(self._qt_completer.currentIndex())
+        else:
+            pass
+
     @QtCore.Slot(QtCore.QModelIndex)
     def _insert_completion(self, completion_index: QtCore.QModelIndex) -> None:
         """Replace the current identifier prefix with one selected candidate.
@@ -3786,6 +3942,14 @@ class DaeCodeEditor(BasePythonCodeEditor):
         :param completion_index: Popup model index carrying the source entry index.
         :return: None.
         """
+        if self.isReadOnly():
+            # A queued completer activation must not mutate a source that became
+            # read-only after the popup was opened.
+            self._hide_completion_popup()
+            return
+        else:
+            pass
+
         entry_data: object = completion_index.data(QtCore.Qt.ItemDataRole.UserRole)
         if isinstance(entry_data, int) and 0 <= entry_data < len(self._completion_entries):
             entry: DaeCompletionEntry = self._completion_entries[entry_data]
@@ -3832,7 +3996,14 @@ class DaeCodeEditor(BasePythonCodeEditor):
 
         :return: None.
         """
-        self._qt_completer.popup().hide()
+        if self._qt_completer is not None:
+            popup: QtWidgets.QAbstractItemView | None = self._qt_completer.popup()
+            if popup is not None:
+                popup.hide()
+            else:
+                pass
+        else:
+            pass
         self._completion_entries.clear()
         self._last_completion_prefix = ""
 
@@ -4003,9 +4174,12 @@ class DaeCodeEditor(BasePythonCodeEditor):
                 f"Line {diagnostic.get_line()}: {diagnostic.get_message()}"
                 for diagnostic in self._diagnostics
             )
-            self.setToolTip(summary)
+            if len(self._inspection_tooltip) > 0:
+                self.setToolTip(f"{summary}\n\n{self._inspection_tooltip}")
+            else:
+                self.setToolTip(summary)
         else:
-            self.setToolTip("")
+            self.setToolTip(self._inspection_tooltip)
 
 
 def build_block_symbol_namespace(block: Block) -> Dict[str, Expr]:
@@ -4019,7 +4193,7 @@ def build_block_symbol_namespace(block: Block) -> Dict[str, Expr]:
     child: Block
     variable: Var
     for child in block.get_all_blocks():
-        variable_groups: tuple[Sequence[Var], ...] = (
+        variable_groups: tuple[Sequence[Var | None], ...] = (
             child.algebraic_vars,
             child.state_vars,
             child.diff_vars,
@@ -4036,11 +4210,12 @@ def build_block_symbol_namespace(block: Block) -> Dict[str, Expr]:
             tuple(child.external_mapping.values()),
             tuple(child.api_obj_mapping.values()),
         )
-        group: Sequence[Var]
+        group: Sequence[Var | None]
+        group_variable: Var | None
         for group in variable_groups:
-            for variable in group:
-                if isinstance(variable, Var):
-                    namespace[variable.name] = variable
+            for group_variable in group:
+                if isinstance(group_variable, Var):
+                    namespace[group_variable.name] = group_variable
                 else:
                     pass
 
@@ -4413,7 +4588,8 @@ def insert_source_before_section_closing_line(
         raise ValueError(f"Section '{section_name}' must be a list or dictionary")
     else:
         source_lines: List[str] = code.splitlines()
-        closing_line_index: int = int(assignment.value.end_lineno) - 1
+        end_lineno: int = assignment.value.end_lineno if assignment.value.end_lineno is not None else assignment.value.lineno
+        closing_line_index: int = int(end_lineno) - 1
     insertion_index: int
     for insertion_index in range(len(insertion_lines)):
         source_lines.insert(
@@ -4469,7 +4645,9 @@ def remove_source_dictionary_entries(code: str,
         removable: bool = isinstance(key_node, ast.Name) and key_node.id in requested_names
         if removable and key_node is not None:
             entry_start: int = line_offsets[int(key_node.lineno) - 1] + int(key_node.col_offset)
-            entry_end: int = line_offsets[int(value_node.end_lineno) - 1] + int(value_node.end_col_offset)
+            val_end_lineno: int = value_node.end_lineno if value_node.end_lineno is not None else value_node.lineno
+            val_end_col: int = value_node.end_col_offset if value_node.end_col_offset is not None else value_node.col_offset
+            entry_end: int = line_offsets[int(val_end_lineno) - 1] + int(val_end_col)
 
             # Include indentation when an entry owns its complete source line.
             entry_line_start: int = line_offsets[int(key_node.lineno) - 1]
@@ -4555,7 +4733,8 @@ def synchronize_retained_mode_source(
 
     source_lines: List[str] = code.splitlines()
     first_line_index: int = int(assignment.lineno) - 1
-    final_line_index: int = int(assignment.end_lineno)
+    end_lineno_assign: int = assignment.end_lineno if assignment.end_lineno is not None else assignment.lineno
+    final_line_index: int = int(end_lineno_assign)
     source_lines[first_line_index:final_line_index] = replacement_lines
     return "\n".join(source_lines)
 
@@ -5215,6 +5394,7 @@ def _get_documentation_relative_path(block_type_name: str, block_name: str) -> s
         (BlockType.VSC_DC_LINK_RMS, "vsc_dc_link.md"),
         (BlockType.DC_LINE_RMS, "dc_line.md"),
         (BlockType.VOLTAGE_SOURCE_RMS, "voltage_source.md"),
+        (BlockType.CONSTANT_IMPEDANCE_LOAD_RMS, "constant_impedance_load.md"),
     ))
     native_type: BlockType | None = BlockType.__members__.get(normalized, None)
     rms_page: str | None = rms_pages.get(native_type, None) if native_type is not None else None
@@ -5740,7 +5920,8 @@ class BlockPropertyTreeModel(QtGui.QStandardItemModel):
         else:
             stored: object = super().data(index.siblingAtColumn(0), Qt.ItemDataRole.UserRole)
         if isinstance(stored, QtCore.QPersistentModelIndex) and stored.isValid():
-            return QtCore.QModelIndex(stored)
+            stored_model = stored.model()
+            return stored_model.index(stored.row(), stored.column(), stored.parent()) if stored_model is not None else QtCore.QModelIndex()
         else:
             return QtCore.QModelIndex()
 
@@ -6130,6 +6311,10 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
         "_draft_has_changes",
         "_property_columns_initialized",
         "_read_only",
+        "_dae_read_only",
+        "_dae_read_only_block_uids",
+        "_interconnection_usages",
+        "_interconnections_model",
     )
 
     def __init__(self,
@@ -6139,7 +6324,10 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
                  parent: QtWidgets.QWidget | None = None,
                  structural_block_type: BlockType | None = None,
                  structural_builder: TemplateDefinition | None = None,
-                 dark_theme: bool = False) -> None:
+                 dark_theme: bool = False,
+                 dae_read_only: bool = False,
+                 dae_read_only_block_uids: set[int] | None = None,
+                 interconnection_usages: list[InterconnectionUsage] | None = None) -> None:
         """
         Create a property editor around detached property and equation drafts.
 
@@ -6153,6 +6341,10 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
         :param structural_block_type: Optional catalogue type used for rebuilding.
         :param structural_builder: Optional initialized structural template builder.
         :param dark_theme: Whether the Python editor uses the dark palette.
+        :param dae_read_only: Whether direct editing of the DAE source is forbidden.
+        :param dae_read_only_block_uids: Equation-owner UIDs whose DAE source is read-only.
+        :param interconnection_usages: Receivers of the variables published by an
+            interconnection input block, or ``None`` for any other block (no tab).
         :return: None.
         """
         super().__init__(parent)
@@ -6170,6 +6362,19 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
         self._special_config_tab: SpecialConfigTabWidget | None = None
         self._dark_theme: bool = dark_theme
         self._var_factory: VarFactory = var_factory
+        # This capability is independent from provider-owned models, which
+        # make the complete dialogue observational rather than only the DAE.
+        self._dae_read_only: bool = dae_read_only
+        self._dae_read_only_block_uids: set[int] = (
+            set()
+            if dae_read_only_block_uids is None
+            else set(dae_read_only_block_uids)
+        )
+        # The Interconnections tab is read-only information computed by the
+        # editor, which is the only owner of the circuit. It is not part of the
+        # edit transaction, so it never contributes to Apply or dirty state.
+        self._interconnection_usages: list[InterconnectionUsage] | None = interconnection_usages
+        self._interconnections_model: QtGui.QStandardItemModel = QtGui.QStandardItemModel(self)
 
         # Provider-owned bindings cannot be reconstructed by the catalogue
         # editor, so the complete dialogue becomes observational for this Block.
@@ -6299,11 +6504,11 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
                 self._special_config_tab.set_read_only(True)
             else:
                 pass
-            self._dae_editor.setReadOnly(True)
         else:
             pass
         self._refresh_dae_language_context()
         self._clear_dae_validation_feedback()
+        self._refresh_active_dae_editability()
         self.refresh_draft_state()
 
     def prepare_to_delete(self) -> None:
@@ -6331,12 +6536,14 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
             self.ui.dae_editor_layout.removeWidget(self._dae_editor)
             self._dae_editor.deleteLater()
             self.ui.property_tree.closePersistentEditor(self.ui.property_tree.currentIndex())
-            self.ui.property_tree.setItemDelegateForColumn(2, None)
+            self.ui.property_tree.setItemDelegateForColumn(2, QtWidgets.QStyledItemDelegate(self.ui.property_tree))
             self.ui.property_tree.setModel(None)
             # The legacy Designer page is no longer model-backed. It remains in
             # the main UI only until the final form cleanup in implementation
             # point 16, while the selected tab owns its own Designer form.
             self.ui.special_settings_table.setModel(None)
+            self.ui.interconnections_table.setModel(None)
+            self._interconnections_model.deleteLater()
             self.ui.latex_selection_tree.clear()
             self.ui.latex_source_preview.clear()
             self.ui.equation_owner_combo.clear()
@@ -6345,6 +6552,37 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
             self._symbol_model.deleteLater()
             self._parameter_model.deleteLater()
             self._general_structural_model.deleteLater()
+
+    def _populate_interconnections_tab(self) -> None:
+        """Fill the Interconnections tab, or remove it when the block publishes nothing.
+
+        :return: None.
+        """
+        if self._interconnection_usages is None:
+            # Only interconnection input blocks publish variables to other devices.
+            interconnections_index: int = self.ui.tab_widget.indexOf(self.ui.interconnections_page)
+            if interconnections_index >= 0:
+                self.ui.tab_widget.removeTab(interconnections_index)
+            else:
+                pass
+        else:
+            self._interconnections_model.setColumnCount(2)
+            self._interconnections_model.setHorizontalHeaderLabels(
+                list((self.tr("Published variable"), self.tr("Device")))
+            )
+            # One row per (published variable, receiving device). Unused outputs
+            # keep one row so the user sees that nobody receives them yet.
+            usage: InterconnectionUsage
+            for usage in self._interconnection_usages:
+                published_item: QtGui.QStandardItem = QtGui.QStandardItem(usage.get_published_name())
+                if usage.is_used():
+                    device_item: QtGui.QStandardItem = QtGui.QStandardItem(usage.get_device_name())
+                else:
+                    device_item = QtGui.QStandardItem(self.tr("Not received by any device"))
+                    device_item.setEnabled(False)
+                self._interconnections_model.appendRow(list((published_item, device_item)))
+            self.ui.interconnections_table.setModel(self._interconnections_model)
+            self.ui.interconnections_table.resizeColumnsToContents()
 
     def _disconnect_child_signals(self) -> None:
         """Disconnect child signals targeting this dialog before deletion.
@@ -6480,6 +6718,55 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
                 pass
         return result
 
+    def _active_dae_is_read_only(self) -> bool:
+        """Return whether the currently selected equation owner is protected.
+
+        Provider-owned models and the compatibility-wide DAE flag protect
+        every owner. Ordinary recursive blocks instead use the stable UID set
+        supplied by the Dynamic Editor.
+
+        :return: Whether the visible DAE source must remain read-only.
+        """
+        active_buffer: BlockCodeBuffer = self._equation_buffers[
+            self._active_equation_buffer_index
+        ]
+        active_owner_uid: int = active_buffer.get_block().uid
+        return (
+            self._read_only
+            or self._dae_read_only
+            or active_owner_uid in self._dae_read_only_block_uids
+        )
+
+    def _refresh_active_dae_editability(self) -> None:
+        """Apply DAE editability for the currently selected equation owner.
+
+        The source editor stays enabled for navigation, selection, copying,
+        searching, and validation. Only mutation routes are disabled for a
+        canonical or editor-managed owner.
+
+        :return: None.
+        """
+        dae_read_only: bool = self._active_dae_is_read_only()
+        self._dae_editor.set_dae_read_only(dae_read_only)
+
+        if self._read_only:
+            # The manufacturer-model branch configures its more specific
+            # explanation and disables every property-editing route.
+            self.ui.procedural_add_button.setEnabled(False)
+        elif dae_read_only:
+            read_only_explanation: str = self.tr(
+                "This block has predefined behavior. Its DAE equations can be "
+                "inspected but not edited because changing them would alter "
+                "the meaning of the block."
+            )
+            self._dae_editor.set_inspection_tooltip(read_only_explanation)
+            self.ui.procedural_add_button.setEnabled(False)
+            self.ui.procedural_add_button.setToolTip(read_only_explanation)
+        else:
+            self._dae_editor.set_inspection_tooltip("")
+            self.ui.procedural_add_button.setEnabled(True)
+            self.ui.procedural_add_button.setToolTip("")
+
     def _build_ui(self) -> None:
         """
         Bind block-dependent behavior to the common and optional pages.
@@ -6554,6 +6841,8 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
             )
         else:
             pass
+
+        self._populate_interconnections_tab()
 
         self.ui.tab_widget.setCurrentWidget(self.ui.general_page)
 
@@ -6776,10 +7065,10 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
         """
         self.ui.apply_button.clicked.connect(self.apply_changes)
         self.ui.validate_code_button.clicked.connect(self.validate_complete_dae_code)
-        self._dae_editor.textChanged.connect(self.on_dae_code_changed)
-        self.ui.equation_owner_combo.currentIndexChanged.connect(self.on_equation_owner_changed)
+        self._dae_editor.textChanged.connect(self.handle_dae_code_changed)
+        self.ui.equation_owner_combo.currentIndexChanged.connect(self.handle_equation_owner_changed)
         self._procedural_add_menu.triggered.connect(self.insert_procedural_logic)
-        self._symbol_model.dataChanged.connect(self.on_symbol_draft_changed)
+        self._symbol_model.dataChanged.connect(self.handle_symbol_draft_changed)
         self._symbol_model.rowsInserted.connect(self.refresh_draft_state)
         self._symbol_model.rowsRemoved.connect(self.refresh_draft_state)
         self._symbol_model.modelReset.connect(self.refresh_draft_state)
@@ -6791,19 +7080,19 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
             self._special_config_tab.draftChanged.connect(self.refresh_draft_state)
         else:
             pass
-        self._retained_mode_model.dataChanged.connect(self.on_retained_mode_draft_changed)
+        self._retained_mode_model.dataChanged.connect(self.handle_retained_mode_draft_changed)
         self._retained_mode_model.rowsInserted.connect(self.refresh_draft_state)
         self._retained_mode_model.rowsRemoved.connect(self.refresh_draft_state)
         self._retained_mode_model.modelReset.connect(self.refresh_draft_state)
         self._retained_mode_model.modeNameChanged.connect(
-            self.on_retained_mode_name_changed
+            self.handle_retained_mode_name_changed
         )
         self.ui.property_tree.customContextMenuRequested.connect(self.show_symbol_context_menu)
         self.ui.property_search.textChanged.connect(self.filter_properties)
         self._property_tree_model.rebuilt.connect(self.restore_property_tree)
-        self._property_tree_model.pendingNameChanged.connect(self.on_pending_symbol_renamed)
+        self._property_tree_model.pendingNameChanged.connect(self.handle_pending_symbol_renamed)
         self._property_tree_model.existingNameChangeRequested.connect(
-            self.on_existing_symbol_name_change_requested
+            self.handle_existing_symbol_name_change_requested
         )
         rename_action: QtGui.QAction = QtGui.QAction(self.tr("Rename"), self.ui.property_tree)
         rename_action.setShortcut(QtGui.QKeySequence(Qt.Key.Key_F2))
@@ -6821,7 +7110,7 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
         self.ui.dae_search_next_button.clicked.connect(self.find_next_dae_code_match)
         self.ui.latex_select_all_button.clicked.connect(self.select_all_latex_sections)
         self.ui.latex_clear_button.clicked.connect(self.clear_latex_sections)
-        self.ui.latex_selection_tree.itemChanged.connect(self.on_latex_selection_changed)
+        self.ui.latex_selection_tree.itemChanged.connect(self.handle_latex_selection_changed)
         self.ui.export_rendered_button.clicked.connect(self.export_rendered_equations_pdf)
 
     def has_unapplied_changes(self) -> bool:
@@ -6951,19 +7240,20 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
         selected_keys: set[tuple[int, str]] = set()
         root_index: int
         for root_index in range(self.ui.latex_selection_tree.topLevelItemCount()):
-            old_root: QtWidgets.QTreeWidgetItem = self.ui.latex_selection_tree.topLevelItem(root_index)
-            child_index: int
-            for child_index in range(old_root.childCount()):
-                old_child: QtWidgets.QTreeWidgetItem = old_root.child(child_index)
-                if old_child.checkState(0) == Qt.CheckState.Checked:
-                    selected_owner: object = old_child.data(0, Qt.ItemDataRole.UserRole + 2)
-                    section_value: object = old_child.data(0, Qt.ItemDataRole.UserRole + 1)
-                    if isinstance(selected_owner, Block) and isinstance(section_value, str):
-                        selected_keys.add((selected_owner.uid, section_value))
-                    else:
-                        pass
-                else:
-                    pass
+            old_root: QtWidgets.QTreeWidgetItem | None = self.ui.latex_selection_tree.topLevelItem(root_index)
+            if old_root is not None:
+                child_index: int
+                for child_index in range(old_root.childCount()):
+                    old_child: QtWidgets.QTreeWidgetItem = old_root.child(child_index)
+                    if old_child.checkState(0) == Qt.CheckState.Checked:
+                        selected_owner: object = old_child.data(0, Qt.ItemDataRole.UserRole + 2)
+                        section_value: object = old_child.data(0, Qt.ItemDataRole.UserRole + 1)
+                        if isinstance(selected_owner, Block) and isinstance(section_value, str):
+                            selected_keys.add((selected_owner.uid, section_value))
+                        else:
+                            pass
+            else:
+                pass
 
         # Rebuilding creates and checks several items. Suppress intermediate
         # change notifications so the source view is regenerated once from the
@@ -7067,7 +7357,7 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
         root_item.setCheckState(0, root_state)
 
     @QtCore.Slot(QtWidgets.QTreeWidgetItem, int)
-    def on_latex_selection_changed(self,
+    def handle_latex_selection_changed(self,
                                    changed_item: QtWidgets.QTreeWidgetItem,
                                    changed_column: int) -> None:
         """Regenerate copyable source after one equation-group selection changes.
@@ -7123,9 +7413,12 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
         previous_signal_state: bool = self.ui.latex_selection_tree.blockSignals(True)
         root_index: int
         for root_index in range(self.ui.latex_selection_tree.topLevelItemCount()):
-            root_item: QtWidgets.QTreeWidgetItem = self.ui.latex_selection_tree.topLevelItem(root_index)
-            self._set_latex_block_sections_check_state(root_item, Qt.CheckState.Checked)
-            self._synchronize_latex_block_check_state(root_item)
+            root_item: QtWidgets.QTreeWidgetItem | None = self.ui.latex_selection_tree.topLevelItem(root_index)
+            if root_item is not None:
+                self._set_latex_block_sections_check_state(root_item, Qt.CheckState.Checked)
+                self._synchronize_latex_block_check_state(root_item)
+            else:
+                pass
         self.ui.latex_selection_tree.blockSignals(previous_signal_state)
         self.refresh_latex_source_preview()
 
@@ -7139,9 +7432,12 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
         previous_signal_state: bool = self.ui.latex_selection_tree.blockSignals(True)
         root_index: int
         for root_index in range(self.ui.latex_selection_tree.topLevelItemCount()):
-            root_item: QtWidgets.QTreeWidgetItem = self.ui.latex_selection_tree.topLevelItem(root_index)
-            self._set_latex_block_sections_check_state(root_item, Qt.CheckState.Unchecked)
-            self._synchronize_latex_block_check_state(root_item)
+            root_item: QtWidgets.QTreeWidgetItem | None = self.ui.latex_selection_tree.topLevelItem(root_index)
+            if root_item is not None:
+                self._set_latex_block_sections_check_state(root_item, Qt.CheckState.Unchecked)
+                self._synchronize_latex_block_check_state(root_item)
+            else:
+                pass
         self.ui.latex_selection_tree.blockSignals(previous_signal_state)
         self.refresh_latex_source_preview()
 
@@ -7170,23 +7466,26 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
         entries: List[EquationExportEntry] = list()
         root_index: int
         for root_index in range(self.ui.latex_selection_tree.topLevelItemCount()):
-            root_item: QtWidgets.QTreeWidgetItem = self.ui.latex_selection_tree.topLevelItem(root_index)
-            child_index: int
-            for child_index in range(root_item.childCount()):
-                child_item: QtWidgets.QTreeWidgetItem = root_item.child(child_index)
-                if child_item.checkState(0) == Qt.CheckState.Checked:
-                    buffer_value: object = child_item.data(0, Qt.ItemDataRole.UserRole)
-                    section_value: object = child_item.data(0, Qt.ItemDataRole.UserRole + 1)
-                    if isinstance(buffer_value, int) and isinstance(section_value, str):
-                        buffer: BlockCodeBuffer = self._equation_buffers[buffer_value]
-                        owner_block: Block = buffer.get_block()
-                        draft: BlockEquationDraft = drafts[buffer_value]
-                        section: EquationExportSection = EquationExportSection(section_value)
-                        entries.extend(self._build_section_entries(owner_block, section, draft))
+            root_item: QtWidgets.QTreeWidgetItem | None = self.ui.latex_selection_tree.topLevelItem(root_index)
+            if root_item is not None:
+                child_index: int
+                for child_index in range(root_item.childCount()):
+                    child_item: QtWidgets.QTreeWidgetItem = root_item.child(child_index)
+                    if child_item.checkState(0) == Qt.CheckState.Checked:
+                        buffer_value: object = child_item.data(0, Qt.ItemDataRole.UserRole)
+                        section_value: object = child_item.data(0, Qt.ItemDataRole.UserRole + 1)
+                        if isinstance(buffer_value, int) and isinstance(section_value, str):
+                            buffer: BlockCodeBuffer = self._equation_buffers[buffer_value]
+                            owner_block: Block = buffer.get_block()
+                            draft: BlockEquationDraft = drafts[buffer_value]
+                            section: EquationExportSection = EquationExportSection(section_value)
+                            entries.extend(self._build_section_entries(owner_block, section, draft))
+                        else:
+                            pass
                     else:
                         pass
-                else:
-                    pass
+            else:
+                pass
         return entries
 
     def _build_section_entries(self,
@@ -7285,7 +7584,7 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
             )
 
     @QtCore.Slot(QtCore.QModelIndex, QtCore.QModelIndex, list)
-    def on_symbol_draft_changed(self,
+    def handle_symbol_draft_changed(self,
                                 top_left: QtCore.QModelIndex,
                                 bottom_right: QtCore.QModelIndex,
                                 roles: List[int]) -> None:
@@ -7314,7 +7613,7 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
             self._clear_dae_validation_feedback()
 
     @QtCore.Slot(QtCore.QModelIndex, QtCore.QModelIndex, list)
-    def on_retained_mode_draft_changed(
+    def handle_retained_mode_draft_changed(
             self,
             top_left: QtCore.QModelIndex,
             bottom_right: QtCore.QModelIndex,
@@ -7344,7 +7643,7 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
                 pass
 
     @QtCore.Slot(object, str, str)
-    def on_retained_mode_name_changed(self,
+    def handle_retained_mode_name_changed(self,
                                       owner_object: object,
                                       old_name: str,
                                       new_name: str) -> None:
@@ -7733,6 +8032,13 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
         :param action: Menu action carrying the selected procedural type.
         :return: None.
         """
+        if self._active_dae_is_read_only():
+            # The button is disabled for both protected modes, but a queued Qt
+            # menu activation must also fail closed before touching the buffer.
+            return
+        else:
+            pass
+
         selected_data: object = action.data()
         editable_types: set[ProceduralLogicType] = set()
         descriptor: ProceduralBlockTemplateDescriptor
@@ -8010,7 +8316,7 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
             return None
 
     @QtCore.Slot(object)
-    def on_existing_symbol_name_change_requested(self, request: object) -> None:
+    def handle_existing_symbol_name_change_requested(self, request: object) -> None:
         """Apply one inline existing-symbol rename through the central editor.
 
         The property table owns only detached drafts. Existing variables can
@@ -8039,7 +8345,7 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
                 draft_variable: Var | None = draft_row.get_variable()
             else:
                 draft_variable = None
-            if draft_variable is not None:
+            if draft_row is not None and draft_variable is not None:
                 old_names_by_row.append((draft_row, draft_variable.name))
             else:
                 pass
@@ -8076,7 +8382,7 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
             pass
 
     @QtCore.Slot(str, str)
-    def on_pending_symbol_renamed(self, old_name: str, new_name: str) -> None:
+    def handle_pending_symbol_renamed(self, old_name: str, new_name: str) -> None:
         """Synchronize names before a newly added symbol has an Engine identity.
 
         :param old_name: Previous pending identifier.
@@ -8230,7 +8536,7 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
             pass
 
     @QtCore.Slot()
-    def on_dae_code_changed(self) -> None:
+    def handle_dae_code_changed(self) -> None:
         """
         Persist edits and clear stale diagnostics until Validate is pressed.
 
@@ -8250,7 +8556,7 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
             self.refresh_draft_state()
 
     @QtCore.Slot(int)
-    def on_equation_owner_changed(self, combo_index: int) -> None:
+    def handle_equation_owner_changed(self, combo_index: int) -> None:
         """
         Switch source buffers without flattening equations across child blocks.
 
@@ -8266,6 +8572,7 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
             self._refresh_dae_language_context()
             self._loading_equation_buffer = False
             self._clear_dae_validation_feedback()
+            self._refresh_active_dae_editability()
             self.update_dae_code_search(self.ui.dae_code_search.text())
         else:
             pass
@@ -8909,6 +9216,7 @@ class DynamicBlockPropertiesDialog(QtWidgets.QDialog):
             self._rebuild_latex_selection_tree()
             self.setWindowTitle(self.tr("Block properties - {name}").format(name=self._block.name))
             self._clear_dae_validation_feedback()
+            self._refresh_active_dae_editability()
         finally:
             self._loading_equation_buffer = False
             self.ui.equation_owner_combo.blockSignals(previous_owner_signals)

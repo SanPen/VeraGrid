@@ -3,8 +3,10 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 
+from __future__ import annotations
+
 import numpy as np
-from typing import Union
+from typing import Union, TYPE_CHECKING
 from VeraGridEngine.Simulations.PowerFlow.power_flow_ts_results import PowerFlowTimeSeriesResults
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Simulations.PowerFlow.power_flow_options import PowerFlowOptions
@@ -15,17 +17,26 @@ from VeraGridEngine.Simulations.OPF.opf_results import OptimalPowerFlowResults
 from VeraGridEngine.Simulations.OPF.opf_ts_results import OptimalPowerFlowTimeSeriesResults
 import VeraGridEngine.Simulations.PowerFlow.power_flow_worker as pf_worker
 from VeraGridEngine.Compilers.circuit_to_pgm import pgm_pf
+from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
+from VeraGridEngine.Compilers.update_data import update_numerical_circuit_at
+from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
 from VeraGridEngine.Compilers.Gslv.activation import GSLV_AVAILABLE, GSLV_UNAVAILABLE_REASON
 from VeraGridEngine.Compilers.Gslv.Simulations.power_flow import gslv_pf, translate_gslv_pf_time_series_results
 from VeraGridEngine.basic_structures import IntVec
 from VeraGridEngine.enumerations import EngineType, SimulationTypes
 
+if TYPE_CHECKING:
+    from VeraGridEngine.Compilers.circuit_to_data import VALID_OPF_RESULTS
+    from VeraGridEngine.DataStructures.investments_modifiers import InvestmentsModifiers
+
 
 class PowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
     __slots__ = (
         "options",
+        "scn_idx",
         "opf_time_series_results",
         "ntc_operating_points",
+        "investments_modifiers",
     )
 
     tpe = SimulationTypes.PowerFlowTimeSeries_run
@@ -33,15 +44,18 @@ class PowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
 
     def __init__(self,
                  grid: MultiCircuit,
+                 scn_idx: int,
                  options: Union[PowerFlowOptions, None] = None,
                  time_indices: Union[IntVec, None] = None,
-                 opf_time_series_results=None,
+                 opf_time_series_results: VALID_OPF_RESULTS | None = None,
                  clustering_results: Union[ClusteringResults, None] = None,
                  engine: EngineType = EngineType.VeraGrid,
-                 ntc_operating_points: NtcOperatingPoints | None = None):
+                 ntc_operating_points: NtcOperatingPoints | None = None,
+                 investments_modifiers: InvestmentsModifiers | None = None):
         """
         PowerFlowTimeSeries constructor
         :param grid: MultiCircuit instance
+        :param scn_idx: Stochastic scenario column to compile
         :param options: PowerFlowOptions instance
         :param time_indices: array of time indices to simulate
         :param opf_time_series_results: ClusteringResults instance (optional)
@@ -58,9 +72,11 @@ class PowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
         )
 
         self.options = PowerFlowOptions() if options is None else options
+        self.scn_idx: int = scn_idx
 
-        self.opf_time_series_results = opf_time_series_results
+        self.opf_time_series_results: VALID_OPF_RESULTS | None = opf_time_series_results
         self.ntc_operating_points: NtcOperatingPoints | None = ntc_operating_points
+        self.investments_modifiers: InvestmentsModifiers | None = investments_modifiers
 
         n = grid.get_bus_number()
 
@@ -68,11 +84,13 @@ class PowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
             n=n,
             m=grid.get_branch_number(add_hvdc=False, add_vsc=False, add_switch=True),
             n_hvdc=grid.get_hvdc_number(),
-            n_vsc=grid.get_vsc_number(),
+            n_vsc=grid.get_converter_number(),
             bus_names=grid.get_bus_names(),
             branch_names=grid.get_branch_names(add_hvdc=False, add_vsc=False, add_switch=True),
             hvdc_names=grid.get_hvdc_names(),
-            vsc_names=grid.get_vsc_names(),
+            vsc_names=grid.get_converter_names(),
+            converter_is_lcc=np.concatenate((np.zeros(grid.get_vsc_number(), dtype=int),
+                                             np.ones(grid.get_lcc_number(), dtype=int))),
             time_array=self.grid.get_time_array()[self.time_indices],
             bus_types=np.ones(n, dtype=int),
             n_gen=grid.get_generators_number(),
@@ -103,11 +121,13 @@ class PowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
             n=n,
             m=m,
             n_hvdc=self.grid.get_hvdc_number(),
-            n_vsc=self.grid.get_vsc_number(),
+            n_vsc=self.grid.get_converter_number(),
             bus_names=self.grid.get_bus_names(),
             branch_names=self.grid.get_branch_names(add_vsc=False, add_hvdc=False, add_switch=True),
             hvdc_names=self.grid.get_hvdc_names(),
-            vsc_names=self.grid.get_vsc_names(),
+            vsc_names=self.grid.get_converter_names(),
+            converter_is_lcc=np.concatenate((np.zeros(self.grid.get_vsc_number(), dtype=int),
+                                             np.ones(self.grid.get_lcc_number(), dtype=int))),
             bus_types=np.ones(n, dtype=int),
             time_array=self.grid.time_profile[time_indices],
             n_gen=self.grid.get_generators_number(),
@@ -123,26 +143,61 @@ class PowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
         # compile dictionaries once for speed
         bus_dict = {bus: i for i, bus in enumerate(self.grid.buses)}
         areas_dict = {elm: i for i, elm in enumerate(self.grid.areas)}
+        nc: NumericalCircuit | None = None
+        previous_has_opf: bool = False
         self.report_progress(0.0)
         for it, t in enumerate(time_indices):
 
             self.report_text('Time series at ' + str(self.grid.time_profile[t]) + '...')
             self.report_progress2(it, len(time_indices))
 
-            # the NTC operating point of this step, if any, or else the OPF results
-            opf_results: OptimalPowerFlowResults | OptimalPowerFlowTimeSeriesResults | None
+            # the NTC operating point of this step, if any, or else the OPF/NTC/SDDP results
+            opf_results: VALID_OPF_RESULTS | None
             if self.ntc_operating_points is not None:
                 opf_results = self.ntc_operating_points.get_at(int(t))
             else:
                 opf_results = self.opf_time_series_results
 
+            if self.options.use_numerical_circuit_update:
+                # A topology reduction or a change in OPF override mode requires a fresh circuit.
+                if nc is None or nc.topology_performed or previous_has_opf != (opf_results is not None):
+                    nc = compile_numerical_circuit_at(
+                        circuit=self.grid, t_idx=t, scn_idx=self.scn_idx,
+                        apply_temperature=self.options.apply_temperature_correction,
+                        branch_tolerance_mode=self.options.branch_impedance_tolerance_mode,
+                        opf_results=opf_results, use_stored_guess=self.options.use_stored_guess,
+                        bus_dict=bus_dict, areas_dict=areas_dict,
+                        control_taps_modules=self.options.control_taps_modules,
+                        control_taps_phase=self.options.control_taps_phase,
+                        control_remote_voltage=self.options.control_remote_voltage,
+                        consider_grounded_buses=self.grid.get_converter_number() > 0,
+                        investments_modifiers=self.investments_modifiers,
+                        logger=self.logger)
+                else:
+                    update_numerical_circuit_at(
+                        nc=nc, circuit=self.grid, t_idx=t, scn_idx=self.scn_idx,
+                        apply_temperature=self.options.apply_temperature_correction,
+                        branch_tolerance_mode=self.options.branch_impedance_tolerance_mode,
+                        opf_results=opf_results, use_stored_guess=self.options.use_stored_guess,
+                        control_taps_modules=self.options.control_taps_modules,
+                        control_taps_phase=self.options.control_taps_phase,
+                        control_remote_voltage=self.options.control_remote_voltage,
+                        investments_modifiers=self.investments_modifiers,
+                        logger=self.logger)
+                previous_has_opf = opf_results is not None
+            else:
+                nc = None
+
             # run power flow
             pf_res = pf_worker.multi_island_pf(multi_circuit=self.grid,
                                                t=t,
+                                               scn_idx=self.scn_idx,
                                                options=self.options,
                                                opf_results=opf_results,
                                                bus_dict=bus_dict,
-                                               areas_dict=areas_dict)
+                                               areas_dict=areas_dict,
+                                               numerical_circuit=nc,
+                                               investments_modifiers=self.investments_modifiers)
 
             # Copy the complete snapshot payload so every time-series result table stays in sync.
             time_series_results.set_at(it, pf_res)
@@ -163,7 +218,8 @@ class PowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
                       time_series=True,
                       time_indices=time_indices,
                       opf_results=self.opf_time_series_results,
-                      logger=self.logger)
+                      logger=self.logger,
+                      scn_idx=self.scn_idx)
         return translate_gslv_pf_time_series_results(
             grid=self.grid,
             res=res,
@@ -194,7 +250,8 @@ class PowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
 
         elif self.engine == EngineType.PGM:
             self.report_text('Running Power Grid Model... ')
-            self.results = pgm_pf(self.grid, self.options, logger=self.logger, time_series=True)
+            self.results = pgm_pf(self.grid, self.options, logger=self.logger,
+                                  scn_idx=self.scn_idx, time_series=True)
             self.results.area_names = np.array([a.name for a in self.grid.areas], dtype=str)
 
         else:

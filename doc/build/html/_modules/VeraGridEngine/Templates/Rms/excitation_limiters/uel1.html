@@ -1,0 +1,342 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.excitation_limiters.uel1 &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.excitation_limiters.uel1</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.excitation_limiters.uel1</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;IEEE 421.5 UEL1 under-excitation limiter.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="Uel1Settings">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_limiters.html#VeraGridEngine.Templates.Rms.excitation_limiters.uel1.Uel1Settings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Uel1Settings</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Hold UEL1 source constants and solved signal values.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;kur&#39;</span><span class="p">,</span> <span class="s1">&#39;kuc&#39;</span><span class="p">,</span> <span class="s1">&#39;kuf&#39;</span><span class="p">,</span> <span class="s1">&#39;vurmax&#39;</span><span class="p">,</span> <span class="s1">&#39;vucmax&#39;</span><span class="p">,</span> <span class="s1">&#39;kui&#39;</span><span class="p">,</span> <span class="s1">&#39;kul&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;vuimax&#39;</span><span class="p">,</span> <span class="s1">&#39;vuimin&#39;</span><span class="p">,</span> <span class="s1">&#39;tu1&#39;</span><span class="p">,</span> <span class="s1">&#39;tu2&#39;</span><span class="p">,</span> <span class="s1">&#39;tu3&#39;</span><span class="p">,</span> <span class="s1">&#39;tu4&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;vulmax&#39;</span><span class="p">,</span> <span class="s1">&#39;vulmin&#39;</span><span class="p">,</span> <span class="s1">&#39;vt_re0&#39;</span><span class="p">,</span> <span class="s1">&#39;vt_im0&#39;</span><span class="p">,</span> <span class="s1">&#39;it_re0&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;it_im0&#39;</span><span class="p">,</span> <span class="s1">&#39;vf0&#39;</span><span class="p">,</span> <span class="s1">&#39;reference0&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">kuc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">kuf</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+                 <span class="n">vurmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">5.0</span><span class="p">,</span> <span class="n">vucmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">5.0</span><span class="p">,</span> <span class="n">kui</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+                 <span class="n">kul</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">vuimax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">vuimin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span>
+                 <span class="n">tu1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">tu2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">tu3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+                 <span class="n">tu4</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">vulmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">vulmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span>
+                 <span class="n">vt_re0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">vt_im0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">it_re0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.8</span><span class="p">,</span>
+                 <span class="n">it_im0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">vf0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+                 <span class="n">reference0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store source constants and one operating-point seed.</span>
+
+<span class="sd">        :param kur: Radius multiplier for terminal-current magnitude.</span>
+<span class="sd">        :param kuc: Center multiplier for the terminal-voltage/current phasor.</span>
+<span class="sd">        :param kuf: Excitation-system feedback gain.</span>
+<span class="sd">        :param vurmax: Upper radius-magnitude limit.</span>
+<span class="sd">        :param vucmax: Upper operating-point-magnitude limit.</span>
+<span class="sd">        :param kui: Integral gain.</span>
+<span class="sd">        :param kul: Proportional gain.</span>
+<span class="sd">        :param vuimax: Upper PI output limit.</span>
+<span class="sd">        :param vuimin: Lower PI output limit.</span>
+<span class="sd">        :param tu1: First lead time constant in seconds.</span>
+<span class="sd">        :param tu2: First lag time constant in seconds.</span>
+<span class="sd">        :param tu3: Second lead time constant in seconds.</span>
+<span class="sd">        :param tu4: Second lag time constant in seconds.</span>
+<span class="sd">        :param vulmax: Upper final-output limit.</span>
+<span class="sd">        :param vulmin: Lower final-output limit.</span>
+<span class="sd">        :param vt_re0: Initial terminal-voltage real component.</span>
+<span class="sd">        :param vt_im0: Initial terminal-voltage imaginary component.</span>
+<span class="sd">        :param it_re0: Initial terminal-current real component.</span>
+<span class="sd">        :param it_im0: Initial terminal-current imaginary component.</span>
+<span class="sd">        :param vf0: Initial field-voltage feedback.</span>
+<span class="sd">        :param reference0: Initial additive UEL reference.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kur</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kuc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kuc</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kuf</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kuf</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vurmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vurmax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vucmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vucmax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kui</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kui</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kul</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kul</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vuimax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vuimax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vuimin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vuimin</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tu1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tu1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tu2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tu2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tu3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tu3</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tu4</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tu4</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vulmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vulmax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vulmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vulmin</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vt_re0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vt_re0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vt_im0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vt_im0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">it_re0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">it_re0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">it_im0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">it_im0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vf0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vf0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reference0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">reference0</span></div>
+
+
+
+<div class="viewcode-block" id="build_uel1_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_limiters.html#VeraGridEngine.Templates.Rms.excitation_limiters.uel1.build_uel1_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_uel1_template</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">settings</span><span class="p">:</span> <span class="n">Uel1Settings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build UEL1&#39;s phasor capability error, PI, lead-lags and output limit.</span>
+
+<span class="sd">    :param vf: Symbol factory owning all UEL1 symbols.</span>
+<span class="sd">    :param name: Optional unique component name.</span>
+<span class="sd">    :param settings: Source constants and standalone operating-point seed.</span>
+<span class="sd">    :return: Native UEL1 block exposing the additive VUEL signal.</span>
+<span class="sd">    :raises ValueError: A source constant, limit or lead-lag structure is invalid.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;UEL1&#39;</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span>
+    <span class="n">selected</span><span class="p">:</span> <span class="n">Uel1Settings</span> <span class="o">=</span> <span class="n">Uel1Settings</span><span class="p">()</span> <span class="k">if</span> <span class="n">settings</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">settings</span>
+    <span class="n">values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">selected</span><span class="o">.</span><span class="n">kur</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">kuc</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">kuf</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">vurmax</span><span class="p">,</span>
+        <span class="n">selected</span><span class="o">.</span><span class="n">vucmax</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">kui</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">kul</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">vuimax</span><span class="p">,</span>
+        <span class="n">selected</span><span class="o">.</span><span class="n">vuimin</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tu1</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tu2</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tu3</span><span class="p">,</span>
+        <span class="n">selected</span><span class="o">.</span><span class="n">tu4</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">vulmax</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">vulmin</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">vt_re0</span><span class="p">,</span>
+        <span class="n">selected</span><span class="o">.</span><span class="n">vt_im0</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">it_re0</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">it_im0</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">vf0</span><span class="p">,</span>
+        <span class="n">selected</span><span class="o">.</span><span class="n">reference0</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;UEL1 settings must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">kur</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">kuc</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">kuf</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">kui</span><span class="p">,</span>
+             <span class="n">selected</span><span class="o">.</span><span class="n">kul</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;UEL1 source gains must be nonnegative&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">vurmax</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">vucmax</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;UEL1 magnitude limits must be positive&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">selected</span><span class="o">.</span><span class="n">vuimin</span> <span class="o">&gt;=</span> <span class="n">selected</span><span class="o">.</span><span class="n">vuimax</span> <span class="ow">or</span> <span class="n">selected</span><span class="o">.</span><span class="n">vulmin</span> <span class="o">&gt;=</span> <span class="n">selected</span><span class="o">.</span><span class="n">vulmax</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;UEL1 output limits must be ordered&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">tu1</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tu2</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tu3</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tu4</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;UEL1 lead-lag times must be nonnegative&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">control</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vf</span><span class="p">,</span> <span class="n">template_name</span><span class="p">)</span>
+    <span class="n">kur</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KUR&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">kur</span><span class="p">)</span>
+    <span class="n">kuc</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KUC&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">kuc</span><span class="p">)</span>
+    <span class="n">kuf</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KUF&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">kuf</span><span class="p">)</span>
+    <span class="n">vurmax</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VURMAX&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">vurmax</span><span class="p">)</span>
+    <span class="n">vucmax</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VUCMAX&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">vucmax</span><span class="p">)</span>
+    <span class="n">kui</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KUI&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">kui</span><span class="p">)</span>
+    <span class="n">kul</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KUL&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">kul</span><span class="p">)</span>
+    <span class="n">vuimax</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VUIMAX&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">vuimax</span><span class="p">)</span>
+    <span class="n">vuimin</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VUIMIN&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">vuimin</span><span class="p">)</span>
+    <span class="n">tu1</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TU1&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tu1</span><span class="p">)</span>
+    <span class="n">tu2</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TU2&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tu2</span><span class="p">)</span>
+    <span class="n">tu3</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TU3&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tu3</span><span class="p">)</span>
+    <span class="n">tu4</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TU4&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tu4</span><span class="p">)</span>
+    <span class="n">vulmax</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VULMAX&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">vulmax</span><span class="p">)</span>
+    <span class="n">vulmin</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VULMIN&#39;</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">vulmin</span><span class="p">)</span>
+
+    <span class="n">terminal_voltage_re</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;TerminalVoltageRePu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">vt_re0</span><span class="p">))</span>
+    <span class="n">terminal_voltage_im</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;TerminalVoltageImPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">vt_im0</span><span class="p">))</span>
+    <span class="n">terminal_current_re</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;TerminalCurrentRePu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">it_re0</span><span class="p">))</span>
+    <span class="n">terminal_current_im</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;TerminalCurrentImPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">it_im0</span><span class="p">))</span>
+    <span class="n">field_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;FieldVoltagePu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">vf0</span><span class="p">))</span>
+    <span class="n">reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;ReferencePu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">reference0</span><span class="p">))</span>
+
+    <span class="c1"># The phasor magnitudes are the two sides of UEL1&#39;s capability boundary.</span>
+    <span class="n">radius</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">kur</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>
+        <span class="n">terminal_current_re</span> <span class="o">*</span> <span class="n">terminal_current_re</span>
+        <span class="o">+</span> <span class="n">terminal_current_im</span> <span class="o">*</span> <span class="n">terminal_current_im</span>
+    <span class="p">)</span>
+    <span class="n">radius_limited</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;RadiusMagnitudePu&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">radius</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">vurmax</span><span class="p">),</span> <span class="n">radius</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">center_re</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">kuc</span> <span class="o">*</span> <span class="n">terminal_voltage_re</span> <span class="o">+</span> <span class="n">terminal_current_im</span>
+    <span class="n">center_im</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">kuc</span> <span class="o">*</span> <span class="n">terminal_voltage_im</span> <span class="o">-</span> <span class="n">terminal_current_re</span>
+    <span class="n">center</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">center_re</span> <span class="o">*</span> <span class="n">center_re</span> <span class="o">+</span> <span class="n">center_im</span> <span class="o">*</span> <span class="n">center_im</span><span class="p">)</span>
+    <span class="n">center_limited</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;CenterMagnitudePu&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">center</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">vucmax</span><span class="p">),</span> <span class="n">center</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">initial_error</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span>
+            <span class="n">selected</span><span class="o">.</span><span class="n">kuc</span> <span class="o">*</span> <span class="n">selected</span><span class="o">.</span><span class="n">vt_re0</span> <span class="o">+</span> <span class="n">selected</span><span class="o">.</span><span class="n">it_im0</span><span class="p">,</span>
+            <span class="n">selected</span><span class="o">.</span><span class="n">kuc</span> <span class="o">*</span> <span class="n">selected</span><span class="o">.</span><span class="n">vt_im0</span> <span class="o">-</span> <span class="n">selected</span><span class="o">.</span><span class="n">it_re0</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="o">-</span> <span class="n">selected</span><span class="o">.</span><span class="n">kur</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">it_re0</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">it_im0</span><span class="p">)</span>
+        <span class="o">-</span> <span class="n">selected</span><span class="o">.</span><span class="n">kuf</span> <span class="o">*</span> <span class="n">selected</span><span class="o">.</span><span class="n">vf0</span>
+    <span class="p">)</span>
+    <span class="n">error</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;UnderexcitationErrorPu&#39;</span><span class="p">,</span>
+        <span class="n">center_limited</span> <span class="o">-</span> <span class="n">radius_limited</span> <span class="o">-</span> <span class="n">kuf</span> <span class="o">*</span> <span class="n">field_voltage</span><span class="p">,</span>
+        <span class="n">Const</span><span class="p">(</span><span class="n">initial_error</span><span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Start at zero so the directional PI stop can hold an inactive UEL output.</span>
+    <span class="n">integrator_initial</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">vuimin</span><span class="p">,</span><span class="nb">min</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">vuimax</span><span class="p">,</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">integrator</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;PIIntegratorPu_&#39;</span> <span class="o">+</span> <span class="n">template_name</span><span class="p">)</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span>
+        <span class="n">integrator</span><span class="p">,</span> <span class="n">kui</span> <span class="o">*</span> <span class="n">error</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">integrator_initial</span><span class="p">),</span> <span class="n">vuimin</span><span class="p">,</span> <span class="n">vuimax</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">pi_output</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">kul</span> <span class="o">*</span> <span class="n">error</span> <span class="o">+</span> <span class="n">integrator</span><span class="p">,</span> <span class="n">vuimin</span><span class="p">,</span> <span class="n">vuimax</span><span class="p">)</span>
+
+    <span class="c1"># The two source lead-lags precede the reference sum and final output limit.</span>
+    <span class="n">first</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lead_lag</span><span class="p">(</span>
+        <span class="s1">&#39;FirstLeadLagPu&#39;</span><span class="p">,</span> <span class="n">pi_output</span><span class="p">,</span> <span class="n">tu1</span><span class="p">,</span> <span class="n">tu2</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tu1</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tu2</span><span class="p">,</span>
+        <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">second</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lead_lag</span><span class="p">(</span>
+        <span class="s1">&#39;SecondLeadLagPu&#39;</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">tu3</span><span class="p">,</span> <span class="n">tu4</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tu3</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tu4</span><span class="p">,</span>
+        <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">output</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;VUELPu&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">reference</span> <span class="o">+</span> <span class="n">second</span><span class="p">,</span> <span class="n">vulmin</span><span class="p">,</span> <span class="n">vulmax</span><span class="p">),</span>
+        <span class="n">Const</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">vulmin</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">vulmax</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">reference0</span><span class="p">))),</span>
+    <span class="p">)</span>
+    <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">finish</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">output</span><span class="p">,),</span> <span class="s1">&#39;IEEE 421.5 UEL1 under-excitation limiter&#39;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">template</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

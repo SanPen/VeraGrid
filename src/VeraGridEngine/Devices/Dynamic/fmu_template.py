@@ -136,6 +136,7 @@ class FmuTemplate(PointerDeviceParent):
         result._device_idtag = self._device_idtag
         result._device_name = self._device_name
         result._device = self._device
+        result._pointer_dev_tpes = self._pointer_dev_tpes.copy()
         result._tpe = self._tpe
 
         result._domain = self._domain

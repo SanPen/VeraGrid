@@ -12,7 +12,7 @@ def test_processing_topology_twice():
     grid = vg.open_cgmes(filenames=[fname], cgmes_version=vg.CGMESVersions.v3_0_0)
 
     if grid is not None:
-        nc = vg.compile_numerical_circuit_at(grid, t_idx=None)
+        nc = vg.compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None)
         nc.process_reducible_branches()
         mapping1 = nc.get_reduction_bus_mapping()
         print(mapping1)

@@ -40,7 +40,7 @@ class InvestmentsEvaluationOptions(OptionsTemplate):
                  opf_options: Union[OptimalPowerFlowOptions, None] = None,
                  solver: InvestmentEvaluationMethod = InvestmentEvaluationMethod.NSGA3,
                  obj_tpe: InvestmentsEvaluationObjectives = InvestmentsEvaluationObjectives.PowerFlow,
-                 plugin_fcn_ptr: Callable = None):
+                 plugin_fcn_ptr: Callable | None = None):
         """
 
         :param max_eval: Maximum number of evaluations

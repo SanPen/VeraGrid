@@ -17,6 +17,7 @@ from VeraGridEngine.Simulations.driver_handler import create_driver
 from VeraGridEngine.IO.veragrid.remote import (gather_model_as_jsons_for_communication, RemoteInstruction, RemoteJob,
                                                send_json_data, get_certificate_path, get_certificate)
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
+from VeraGridEngine.Simulations.Reliability.blackout_driver import CascadingResults
 from VeraGridEngine.Simulations.types import DRIVER_OBJECTS
 
 disable_warnings(exceptions.InsecureRequestWarning)
@@ -62,7 +63,7 @@ class JobsModel(QtCore.QAbstractTableModel):
         """
         return QtCore.Qt.ItemFlag.ItemIsEnabled | QtCore.Qt.ItemFlag.ItemIsSelectable
 
-    def rowCount(self, parent: Union[QtCore.QModelIndex, QtCore.QPersistentModelIndex] = ...) -> int:
+    def rowCount(self, parent: Union[QtCore.QModelIndex, QtCore.QPersistentModelIndex] = QtCore.QModelIndex()) -> int:
         """
 
         :param parent:
@@ -70,7 +71,7 @@ class JobsModel(QtCore.QAbstractTableModel):
         """
         return len(self.jobs)
 
-    def columnCount(self, parent: Union[QtCore.QModelIndex, QtCore.QPersistentModelIndex] = ...) -> int:
+    def columnCount(self, parent: Union[QtCore.QModelIndex, QtCore.QPersistentModelIndex] = QtCore.QModelIndex()) -> int:
         """
 
         :param parent:
@@ -97,10 +98,10 @@ class JobsModel(QtCore.QAbstractTableModel):
             elif index.column() == 2:
                 return job.grid_name
             elif index.column() == 3:
-                return job.instruction.operation.value
+                return job.instruction.operation.value if job.instruction.operation is not None else ""
             elif index.column() == 4:
                 return job.status.value
-            elif index.column() == 4:
+            elif index.column() == 5:
                 return job.progress
             else:
                 return ""
@@ -149,7 +150,7 @@ class ServerDriver(QThread):
     sync_event = Signal()
     items_processed_event = Signal()
 
-    def __init__(self, url: str, port: int, pwd: str, sleep_time: int = 2, status_func: Callable[[str], None] = None,
+    def __init__(self, url: str, port: int, pwd: str, sleep_time: int = 2, status_func: Callable[[str], None] | None = None,
                  secure: bool = False, request_timeout_s: float = 30.0):
         """
         Constructor
@@ -167,7 +168,7 @@ class ServerDriver(QThread):
         self.pwd = pwd
         self.sleep_time = sleep_time
         self.request_timeout_s = request_timeout_s
-        self.status_func: Callable[[str], None] = status_func
+        self.status_func: Callable[[str], None] | None = status_func
         self.secure = secure
         self.__running__ = False
 
@@ -185,7 +186,7 @@ class ServerDriver(QThread):
 
     def set_values(self, url: str, port: int, pwd: str, sleep_time: int = 2,
                    secure: bool = False,
-                   status_func: Callable[[str], None] = None,
+                   status_func: Callable[[str], None] | None = None,
                    request_timeout_s: float = 30.0) -> None:
         """
         Set the values
@@ -203,7 +204,7 @@ class ServerDriver(QThread):
         self.sleep_time = sleep_time
         self.request_timeout_s = request_timeout_s
         self.secure = secure
-        self.status_func: Callable[[str], None] = status_func
+        self.status_func: Callable[[str], None] | None = status_func
         self.__running__ = False
         self.logger = Logger()
         self.last_error_message = ""
@@ -516,14 +517,13 @@ class ServerDriver(QThread):
             "accept": "application/json",
             "API-Key": api_key
         }
-        response = requests.delete(url, headers=headers, verify=self._certificate_path)
+        response = requests.delete(url, headers=headers, verify=self._certificate_path, timeout=30)
 
         if response.status_code == 200:
             return response.json()
         else:
             response.raise_for_status()
-
-        self.get_jobs()
+            return dict()
 
     def download_results(self, job_id: str, api_key: str, local_filename: str):
         """
@@ -545,7 +545,7 @@ class ServerDriver(QThread):
         chunk_size = 1024 * 1024  # 1 MB
         sent = 0
         # Stream the download to avoid loading the entire file into memory
-        with requests.get(url, headers=headers, stream=True, verify=self._certificate_path) as response:
+        with requests.get(url, headers=headers, stream=True, verify=self._certificate_path, timeout=30) as response:
 
             if response.status_code == 200:
 
@@ -575,14 +575,13 @@ class ServerDriver(QThread):
             "accept": "application/json",
             "API-Key": api_key
         }
-        response = requests.post(url, headers=headers, verify=self._certificate_path)
+        response = requests.post(url, headers=headers, verify=self._certificate_path, timeout=30)
 
         if response.status_code == 200:
             return response.json()
         else:
             response.raise_for_status()
-
-        self.get_jobs()
+            return dict()
 
     def run(self) -> None:
         """
@@ -692,6 +691,7 @@ class RemoteJobDriver(QThread):
 
         self.grid = grid
         self.instruction = instruction
+        self.result_registered: bool = False
         self.base_url = base_url
         self.certificate_path = certificate_path
         self.request_timeout_s = request_timeout_s
@@ -754,11 +754,15 @@ class RemoteJobDriver(QThread):
                 results_data = response["results"]
 
                 time_indices = results_data.get('time_indices', self.grid.get_all_time_indices())
-                driver = create_driver(grid=self.grid,
-                                       driver_tpe=self.instruction.operation,
-                                       time_indices=time_indices)
+                if self.instruction.operation is not None:
+                    driver = create_driver(grid=self.grid,
+                                           driver_tpe=self.instruction.operation,
+                                           time_indices=time_indices,
+                                           scn_idx=0)
+                else:
+                    driver = None
 
-                if driver is not None:
+                if driver is not None and driver.results is not None and not isinstance(driver.results, CascadingResults):
                     driver.results.parse_data(data=results_data)
                     self.result_driver_signal.emit(driver)
                 else:

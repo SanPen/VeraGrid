@@ -79,6 +79,163 @@ def make_raw_case() -> PsseCircuit:
     return case
 
 
+def test_psse33_esac6a_imports_into_native_machine() -> None:
+    """Import the PSS/E 33 ESAC6A record into an existing RMS generator.
+
+    :return: None.
+    """
+    case: PsseCircuit = make_raw_case()
+    case.REV = 33
+    source: str = (
+        "1 'GENROU' '01' 8 .03 .4 .05 4 2 1.8 1.7 .3 .55 .25 .2 .09 .38 /\n"
+        "1 'ESAC6A' '01' .02 400.246 17.7894 3 .091 .2 9.08 -9.08 9.08 -9.08 "
+        "3.215 0 0 1 1 .25 .225 22.5 1 5.3326 .1077 7.1101 .7179 /\n"
+    )
+    assert case.add_auxiliary(parse_dyr(source, version=33))
+    grid: MultiCircuit = psse_to_veragrid(case, logger=Logger())
+    assert grid.generators[0].rms_template is not None, [entry.message for entry in case.conversion_report.entries]
+    assert all(entry.status == PsseConversionStatus.CONVERTED for entry in case.conversion_report.entries)
+
+
+def test_psse33_wt3_imports_complete_assembly() -> None:
+    """Retain parsed WT3 source data and install the four-model assembly.
+
+    :return: None.
+    """
+    case: PsseCircuit = make_raw_case()
+    case.REV = 33
+    source: str = (
+        "1 'WT3G1' '01' 3 .8 30 0 .1 2.75 /\n"
+        "1 'WT3E1' '01' 0 1 1 0 0 0 .15 18 5 0 .05 3 .6 1.12 .04 .436 -.436 1.7 "
+        ".02 .45 -.45 60 .1 .9 1.1 40 .5 1.45 .05 .05 1 .69 .78 .98 1.12 .74 1.2 /\n"
+        "1 'WT3T1' '01' 1.25 4.95 0 .007 21.98 0 1.8 2.3 /\n"
+        "1 'WT3P1' '01' .3 150 25 3 30 0 27 10 1 /\n"
+    )
+    document: RawDyr = parse_dyr(source, version=33)
+    assert case.add_auxiliary(document)
+    grid: MultiCircuit = psse_to_veragrid(case, logger=Logger())
+    assert grid.generators[0].rms_template is not None
+    assert len(case.conversion_report.entries) == 4
+    assert all(entry.status is PsseConversionStatus.CONVERTED for entry in case.conversion_report.entries)
+    assert len(document.records[1].parameters) == 31
+
+
+def test_psse33_wt4_converts_complete_local_assembly() -> None:
+    """Convert both WT4 records to a single connected generator template.
+
+    :return: None.
+    """
+    case: PsseCircuit = make_raw_case()
+    case.REV = 33
+    case.generators[0].MBASE = case.SBASE
+    source: str = (
+        "1 'WT4G1' '01' .02 .02 .4 .9 1.11 1.2 2 10 .02 /\n"
+        "1 'WT4E1' '01' 0 0 1 0 .15 18 5 .05 .1 0 .08 .47 -.47 1.1 "
+        "0 .5 -.5 .05 .1 .9 1.1 120 .05 .05 1.7 1.11 1.11 /\n"
+    )
+    document: RawDyr = parse_dyr(source, version=33)
+    assert case.add_auxiliary(document)
+    grid: MultiCircuit = psse_to_veragrid(case, logger=Logger())
+    assert grid.generators[0].rms_template is not None
+    assert len(case.conversion_report.entries) == 2
+    assert all(entry.status is PsseConversionStatus.CONVERTED for entry in case.conversion_report.entries)
+
+
+def test_psse33_direct_renewable_import_with_high_voltage_correction() -> None:
+    """Import a version-33 direct renewable assembly with nonzero KHV.
+
+    :return: None.
+    """
+    case: PsseCircuit = make_raw_case()
+    case.REV = 33
+    source: str = (
+        "1 'REGCA1' '01' 1 .02 10 .9 .5 1.22 1.2 .8 .4 -1.3 .02 .7 0 0 .8 /\n"
+        "1 'REECA1' '01' 0 0 0 0 0 0 .85 1.15 .033333 0 0 5 1.1 -1.1 0 0 0 .5 "
+        "0 .436 -.436 1.1 .9 0 .1 18 5 0 .033333 99 -99 1 0 1.3 0 "
+        ".1 1 1 1 0 0 0 0 .1 1 1 1 0 0 0 0 /\n"
+    )
+    assert case.add_auxiliary(parse_dyr(source, version=33))
+    grid: MultiCircuit = psse_to_veragrid(case, logger=Logger())
+    assert grid.generators[0].rms_template is not None, [entry.message for entry in case.conversion_report.entries]
+    assert all(entry.status == PsseConversionStatus.CONVERTED for entry in case.conversion_report.entries)
+
+
+@pytest.mark.parametrize('exciter', (
+    "1 'EXAC1' '01' 0 0 0 200 .02 5 -5 .5 .05 1 .1 .1 1 2 .1 3 .3 /",
+    "1 'ESAC1A' '01' 0 0 0 200 .02 8 -8 .5 .05 1 .1 .1 1 2 .1 3 .3 5 -5 /",
+    "1 'EXAC2' '01' 0 0 0 200 .02 8 -8 10 5 -5 .5 1 .2 .05 1 .1 .1 1 10 2 .1 3 .3 /",
+))
+def test_zero_exciter_sensing_time_imports_as_algebraic(exciter: str) -> None:
+    """Import zero sensing time without introducing an artificial lag.
+
+    :param exciter: Source record with zero sensing time.
+    :return: None.
+    """
+    case: PsseCircuit = make_raw_case()
+    source: str = "1 'GENROU' '01' 8 .03 .4 .05 4 2 1.8 1.7 .3 .55 .25 .2 .09 .38 /\n" + exciter
+    assert case.add_auxiliary(parse_dyr(source, version=35))
+    grid: MultiCircuit = psse_to_veragrid(case, logger=Logger())
+    assert grid.generators[0].rms_template is not None, [entry.message for entry in case.conversion_report.entries]
+    block: Block = grid.generators[0].rms_template.block.children[1]
+    assert any(variable.name.startswith('avr_firstOrder_y_') for variable in block.algebraic_vars)
+    assert all(not variable.name.startswith('avr_firstOrder_y_') for variable in block.state_vars)
+    assert any(variable.name.startswith('avr_leadLag_x_scaled_1_') for variable in block.algebraic_vars)
+    assert all(not variable.name.startswith('avr_leadLag_x_scaled_1_') for variable in block.state_vars)
+
+
+@pytest.mark.parametrize('exciter', (
+    "1 'EXAC1' '01' 0 0 0 200 .02 5 -5 .5 .05 1 .1 .1 1 2 .1 3 .3 /",
+    "1 'ESAC1A' '01' 0 0 0 200 .02 8 -8 .5 .05 1 .1 .1 1 2 .1 3 .3 5 -5 /",
+    "1 'EXAC2' '01' 0 0 0 200 .02 8 -8 10 5 -5 .5 1 .2 .05 1 .1 .1 1 10 2 .1 3 .3 /",
+))
+def test_zero_exciter_times_initialize_at_power_flow(exciter: str) -> None:
+    """Initialize an imported exciter with both exact zero-time reductions.
+
+    :param exciter: Source record with zero sensing and phase times.
+    :return: None.
+    """
+    test_adapter_initializes_at_a_real_power_flow_equilibrium(
+        'GENROU', '8 .03 .4 .05 4 2 1.8 1.7 .3 .55 .25 .2 .09 .38',
+        exciter, False)
+
+
+def test_exciter_import_accepts_reversed_saturation_points() -> None:
+    """Preserve two valid saturation samples supplied in descending voltage order.
+
+    :return: None.
+    """
+    case: PsseCircuit = make_raw_case()
+    source: str = (
+        "1 'GENROU' '01' 8 .03 .4 .05 4 2 1.8 1.7 .3 .55 .25 .2 .09 .38 /\n"
+        "1 'EXAC1' '01' .02 1 1 200 .02 5 -5 .5 .05 1 .1 .1 1 3 .3 2 .1 /"
+    )
+    assert case.add_auxiliary(parse_dyr(source, version=35))
+    grid: MultiCircuit = psse_to_veragrid(case, logger=Logger())
+    assert grid.generators[0].rms_template is not None, [entry.message for entry in case.conversion_report.entries]
+    exciter: Block = grid.generators[0].rms_template.block.children[1]
+    parameters: dict[str, float] = dict((variable.name.split('_PSSE_')[0], value.value)
+                                       for variable, value in exciter.event_dict.items() if isinstance(value, Const))
+    assert parameters['avr_VExcLowPu'] == 2.
+    assert parameters['avr_VExcSatLowPu'] == .1
+    assert parameters['avr_VExcHighPu'] == 3.
+    assert parameters['avr_VExcSatHighPu'] == .3
+
+
+@pytest.mark.parametrize('points', ('2 .3 3 .1', '3 .1 2 .3'))
+def test_exciter_import_rejects_nonmonotonic_saturation(points: str) -> None:
+    """Reject nonmonotonic saturation irrespective of source point order.
+
+    :param points: Voltage and saturation samples.
+    :return: None.
+    """
+    case: PsseCircuit = make_raw_case()
+    source: str = ("1 'GENROU' '01' 8 .03 .4 .05 4 2 1.8 1.7 .3 .55 .25 .2 .09 .38 /\n"
+                   "1 'EXAC1' '01' .02 1 1 200 .02 5 -5 .5 .05 1 .1 .1 1 " + points + ' /')
+    assert case.add_auxiliary(parse_dyr(source, version=35))
+    grid: MultiCircuit = psse_to_veragrid(case, logger=Logger())
+    assert grid.generators[0].rms_template is None
+
+
 def test_tgov3du_33_wrapper_assembles_the_rated_deadband_governor() -> None:
     """Connect the legacy wrapper through the same source-reviewed TGOV3D path.
 
@@ -192,6 +349,17 @@ def test_opf_tables_resolve_native_limits_and_costs() -> None:
     assert grid.generators[0].Cost0 == 10
     assert grid.generators[0].Cost == 4
     assert grid.generators[0].Cost2 == 6
+
+
+def test_remove_machine_creates_generator_outage() -> None:
+    """Removing a machine creates an inactive generator contingency."""
+    case: PsseCircuit = make_raw_case()
+    assert case.add_auxiliary(parse_con("CONTINGENCY outage\nREMOVE MACHINE '01' FROM BUS 1\nEND", version=35))
+    grid: MultiCircuit = psse_to_veragrid(case, logger=Logger())
+    assert len(grid.contingencies) == 1
+    assert grid.contingencies[0].device is grid.generators[0]
+    assert grid.contingencies[0].value == 0
+    assert grid.generators[0].active
 
 
 def test_contingency_group_is_atomic_when_an_event_is_unsupported() -> None:
@@ -357,7 +525,7 @@ def test_ccomp4_links_four_live_machine_currents_into_host_exciter(
 ) -> None:
     """Resolve linked machine identities for direct and legacy source records.
 
-    :param version: PSS/E model-library release number.
+    :param version: PSS/E release number.
     :param compensator_record: Exact direct or USRMDL compensation assignment.
     """
     case: PsseCircuit = make_raw_case()
@@ -424,7 +592,7 @@ def test_ccomp4_links_four_live_machine_currents_into_host_exciter(
 def test_compcc_connects_both_cross_compound_sexs_voltage_references(version: int) -> None:
     """Use the direct source contract to connect both machine references.
 
-    :param version: PSS/E model-library release number.
+    :param version: PSS/E release number.
     """
     case: PsseCircuit = make_raw_case()
     case.REV = version
@@ -1440,7 +1608,7 @@ def test_takeover_brushless_gate_locations(model: str) -> None:
 
 @pytest.mark.parametrize('revision', (33, 34, 35, 36))
 def test_hydraulic_pilot_governor_versioned_binding(revision: int) -> None:
-    """The fourteen-constant baseline is shared by both supplied model-library snapshots.
+    """The fourteen-constant baseline is shared by both reviewed source versions.
 
     :param revision: Explicit parser profile.
     """
@@ -1840,9 +2008,43 @@ def test_tracked_fuel_governor_connected_equilibrium(use_runtime: bool, model: s
         fuel_governor_record(model,selector,flag,rating,integral),use_runtime)
 
 
-@pytest.mark.parametrize('position,value', ((0,'2'),(1,'2'),(17,'.1'),(27,'.1'),(29,'-1'),(19,'0'),(34,'0')))
+def test_fuel_governor_imports_transport_delay() -> None:
+    """Keep the source transport delay in the installed governor model.
+
+    :return: None.
+    """
+    case: PsseCircuit = make_raw_case()
+    tokens: list[str] = fuel_governor_record('GGOV1').split()
+    tokens[3 + 17] = '.1'
+    assert case.add_auxiliary(parse_dyr("1 'GENROU' '01' 8 .03 .4 .05 4 2 1.8 1.7 .3 .55 .25 .2 .09 .38 /\n"
+                                        + ' '.join(tokens), version=35))
+    grid: MultiCircuit = psse_to_veragrid(case, logger=Logger())
+    assert grid.generators[0].rms_template is not None
+    governor: Block = grid.generators[0].rms_template.block.children[1]
+    assert any(logic.name == 'FuelTransportDelay' for logic in governor.procedural_logic)
+
+
+@pytest.mark.parametrize('revision,model', ((33, 'GGOV1'), (35, 'GGOV1'), (35, 'GGOV1D')))
+@pytest.mark.parametrize('use_runtime', (False, True))
+def test_fuel_governor_imports_acceleration_limiter(revision: int, model: str, use_runtime: bool) -> None:
+    """An enabled acceleration limiter attaches and initializes with its generator.
+
+    :param revision: Source RAW/DYR revision.
+    :param model: Fuel-governor model variant.
+    :param use_runtime: Check the copied runtime graph instead of the stored template.
+    :return: None.
+    """
+    tokens: list[str] = fuel_governor_record(model).split()
+    tokens[3 + 27] = '10'
+    tokens[3 + 28] = '.1'
+    test_adapter_initializes_at_a_real_power_flow_equilibrium(
+        'GENROU', '8 .03 .4 .05 4 2 1.8 1.7 .3 .55 .25 .2 0 0',
+        ' '.join(tokens), use_runtime, version=revision)
+
+
+@pytest.mark.parametrize('position,value', ((0,'2'),(1,'2'),(17,'-.1'),(27,'-.1'),(29,'-1'),(19,'0'),(34,'0')))
 def test_unreviewed_fuel_governor_options_block_activation(position: int, value: str) -> None:
-    """Unreviewed modes, delay, acceleration and invalid load settings cannot install a partial host.
+    """Unreviewed modes, negative delay, invalid acceleration and load settings cannot install a partial host.
 
     :param position: Payload token index after the model/equipment prefix.
     :param value: Invalid or unsupported replacement token.

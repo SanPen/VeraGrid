@@ -26,7 +26,7 @@ from VeraGridEngine.Simulations.EMT.solvers.StructuralVectorizedSolver import St
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.jit_compiler import (EquationCompiler, MatrixVectorizedVisitor, RuntimeParameterToPythonVisitor,
                                                         SymbolicToPythonVisitor, TrapezoidalMethod)
-from VeraGridEngine.Utils.Symbolic.symbolic import BinOp, Const, Expr, UnOp, Var, _precedence, expression2numba
+from VeraGridEngine.Utils.Symbolic.symbolic import BinOp, Const, Expr, UnOp, Var, precedence, expression2numba
 
 
 def _power_cases(x: Var, y: Var, a: Var, b: Var, c: Var) -> List[Tuple[str, Expr]]:
@@ -58,9 +58,9 @@ def test_negative_literal_precedence_is_decided_by_value() -> None:
     """_precedence treats Python and numpy negative scalars and -0.0 as unary, and non-negative scalars as atoms."""
     value: Any
     for value in (-2.0, -3, -0.0, np.float64(-2.0), np.float64(-0.0), np.int64(-3), np.float32(-1.5)):
-        assert _precedence(Const(value)) == 25
+        assert precedence(Const(value)) == 25
     for value in (2.0, 0.0, np.float64(2.0), np.int64(3)):
-        assert _precedence(Const(value)) == 100
+        assert precedence(Const(value)) == 100
 
 
 def test_residual_visitors_and_compiler_emit_power_operands_correctly() -> None:

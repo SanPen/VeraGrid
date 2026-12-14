@@ -35,31 +35,29 @@ def safe_get_args(target):
     try:
         sig = inspect.signature(target)
         for name, param in sig.parameters.items():
-            if name == 'self':
-                continue
+            if name != 'self':
+                # Safely evaluate default value
+                if param.default is inspect.Parameter.empty:
+                    default_repr = "<REQUIRED>"
+                else:
+                    try:
+                        default_repr = repr(param.default)
+                    except Exception as e:
+                        default_repr = f"<Error evaluating default: {type(e).__name__}>"
 
-            # Safely evaluate default value
-            if param.default is inspect.Parameter.empty:
-                default_repr = "<REQUIRED>"
-            else:
-                try:
-                    default_repr = repr(param.default)
-                except Exception as e:
-                    default_repr = f"<Error evaluating default: {type(e).__name__}>"
+                # Safely evaluate type annotation
+                if param.annotation is inspect.Parameter.empty:
+                    annotation_repr = None
+                else:
+                    try:
+                        annotation_repr = getattr(param.annotation, "__name__", str(param.annotation))
+                    except Exception:
+                        annotation_repr = "<Error evaluating annotation>"
 
-            # Safely evaluate type annotation
-            if param.annotation is inspect.Parameter.empty:
-                annotation_repr = None
-            else:
-                try:
-                    annotation_repr = getattr(param.annotation, "__name__", str(param.annotation))
-                except Exception:
-                    annotation_repr = "<Error evaluating annotation>"
-
-            params_info[name] = {
-                "default": default_repr,
-                "annotation": annotation_repr,
-            }
+                params_info[name] = {
+                    "default": default_repr,
+                    "annotation": annotation_repr,
+                }
         return params_info
 
     except (ValueError, TypeError):
@@ -224,7 +222,7 @@ class PythonConsole(BasePythonCodeEditor):
             sys.stdout = io.StringIO()
             sys.stderr = io.StringIO()
 
-            success = self._interpreter.runcode(command)
+            self._interpreter.runcode(compile(command, "<console>", "single"))
             stdout_output = sys.stdout.getvalue()
             stderr_output = sys.stderr.getvalue()
             sys.stdout = old_stdout
@@ -351,6 +349,8 @@ class PythonConsole(BasePythonCodeEditor):
 
     def _accept_completion_from_popup(self):
         popup = self._completer.popup()
+        if popup is None:
+            return
         index = popup.currentIndex()
         if not index.isValid():
             popup.hide()
@@ -405,7 +405,7 @@ class PythonConsole(BasePythonCodeEditor):
         else:
             pass
 
-        if popup.isVisible():
+        if popup is not None and popup.isVisible():
             if event.key() in (Qt.Key.Key_Tab, Qt.Key.Key_Return, Qt.Key.Key_Enter):
                 # Accept the current completion
                 self._accept_completion_from_popup()
@@ -607,8 +607,12 @@ class PythonConsole(BasePythonCodeEditor):
 
         cursor = self.textCursor()
         cr = self.cursorRect(cursor)
-        cr.setWidth(self._completer.popup().sizeHintForColumn(0) +
-                    self._completer.popup().verticalScrollBar().sizeHint().width())
+        popup = self._completer.popup()
+        if popup is not None:
+            cr.setWidth(popup.sizeHintForColumn(0) +
+                        popup.verticalScrollBar().sizeHint().width())
+        else:
+            pass
 
         self._completer.complete(cr)
 

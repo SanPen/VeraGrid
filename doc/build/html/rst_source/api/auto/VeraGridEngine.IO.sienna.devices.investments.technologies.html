@@ -1,0 +1,1071 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.sienna.devices.investments.technologies package &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.IO.sienna.devices.operations package" href="VeraGridEngine.IO.sienna.devices.operations.html" />
+    <link rel="prev" title="VeraGridEngine.IO.sienna.devices.investments.supplemental_attributes package" href="VeraGridEngine.IO.sienna.devices.investments.supplemental_attributes.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#veragridengine-setup-module">VeraGridEngine.setup module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.sienna.html">VeraGridEngine.IO.sienna package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.sienna.devices.html">VeraGridEngine.IO.sienna.devices package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.sienna.devices.investments.html">VeraGridEngine.IO.sienna.devices.investments package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.sienna.devices.investments.technologies package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.IO.sienna.devices.investments.technologies.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-io-sienna-devices-investments-technologies-package">
+<h1>VeraGridEngine.IO.sienna.devices.investments.technologies package<a class="headerlink" href="#veragridengine-io-sienna-devices-investments-technologies-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology">
+<span id="veragridengine-io-sienna-devices-investments-technologies-aggregate-transport-technology-module"></span><h2>VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna AggregateTransportTechnology schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.</span></span><span class="sig-name descname"><span class="pre">SiennaAggregateTransportTechnology</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">available</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power_systems_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_region</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_region</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capacity_limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">capital_costs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost" title="VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost"><span class="pre">SiennaCapitalCost</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">line_loss</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">financial_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.investments.financials.html#VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData" title="VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData"><span class="pre">SiennaTechnologyFinancialData</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/aggregate_transport_technology.html#SiennaAggregateTransportTechnology"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared AggregateTransportTechnology property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.available">
+<span class="sig-name descname"><span class="pre">available</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.available" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.capacity_limits">
+<span class="sig-name descname"><span class="pre">capacity_limits</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.capacity_limits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.capital_costs">
+<span class="sig-name descname"><span class="pre">capital_costs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost" title="VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost"><span class="pre">SiennaCapitalCost</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.capital_costs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.end_region">
+<span class="sig-name descname"><span class="pre">end_region</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.end_region" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.financial_data">
+<span class="sig-name descname"><span class="pre">financial_data</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.investments.financials.html#VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData" title="VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData"><span class="pre">SiennaTechnologyFinancialData</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.financial_data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.id">
+<span class="sig-name descname"><span class="pre">id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.line_loss">
+<span class="sig-name descname"><span class="pre">line_loss</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.line_loss" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.power_systems_type">
+<span class="sig-name descname"><span class="pre">power_systems_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.power_systems_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.start_region">
+<span class="sig-name descname"><span class="pre">start_region</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.start_region" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.unit_size">
+<span class="sig-name descname"><span class="pre">unit_size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology.unit_size" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.parse_sienna_aggregate_transport_technology">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_aggregate_transport_technology</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology" title="VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology"><span class="pre">SiennaAggregateTransportTechnology</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/aggregate_transport_technology.html#parse_sienna_aggregate_transport_technology"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.parse_sienna_aggregate_transport_technology" title="Link to this definition"></a></dt>
+<dd><p>Parse declared AggregateTransportTechnology properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed AggregateTransportTechnology object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.sienna_aggregate_transport_technology_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.</span></span><span class="sig-name descname"><span class="pre">sienna_aggregate_transport_technology_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology" title="VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.SiennaAggregateTransportTechnology"><span class="pre">SiennaAggregateTransportTechnology</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/aggregate_transport_technology.html#sienna_aggregate_transport_technology_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.aggregate_transport_technology.sienna_aggregate_transport_technology_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every AggregateTransportTechnology slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed AggregateTransportTechnology object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology">
+<span id="veragridengine-io-sienna-devices-investments-technologies-colocated-supply-storage-technology-module"></span><h2>VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna ColocatedSupplyStorageTechnology schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.</span></span><span class="sig-name descname"><span class="pre">SiennaColocatedSupplyStorageTechnology</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">available</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power_systems_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">region</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">financial_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.investments.financials.html#VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData" title="VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData"><span class="pre">SiennaTechnologyFinancialData</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">supply_technology</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">storage_technology</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverter_capacity_limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">capital_costs_inverter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost" title="VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost"><span class="pre">SiennaCapitalCost</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">operation_costs_inverter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.production_variable_cost_curve.SiennaProductionVariableCostCurve" title="VeraGridEngine.IO.sienna.devices.core.common.production_variable_cost_curve.SiennaProductionVariableCostCurve"><span class="pre">SiennaProductionVariableCostCurve</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverter_efficiency</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverter_supply_ratio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/colocated_supply_storage_technology.html#SiennaColocatedSupplyStorageTechnology"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared ColocatedSupplyStorageTechnology property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.available">
+<span class="sig-name descname"><span class="pre">available</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.available" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.capital_costs_inverter">
+<span class="sig-name descname"><span class="pre">capital_costs_inverter</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost" title="VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost"><span class="pre">SiennaCapitalCost</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.capital_costs_inverter" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.financial_data">
+<span class="sig-name descname"><span class="pre">financial_data</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.investments.financials.html#VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData" title="VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData"><span class="pre">SiennaTechnologyFinancialData</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.financial_data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.id">
+<span class="sig-name descname"><span class="pre">id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.inverter_capacity_limits">
+<span class="sig-name descname"><span class="pre">inverter_capacity_limits</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.inverter_capacity_limits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.inverter_efficiency">
+<span class="sig-name descname"><span class="pre">inverter_efficiency</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.inverter_efficiency" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.inverter_supply_ratio">
+<span class="sig-name descname"><span class="pre">inverter_supply_ratio</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.inverter_supply_ratio" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.operation_costs_inverter">
+<span class="sig-name descname"><span class="pre">operation_costs_inverter</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.production_variable_cost_curve.SiennaProductionVariableCostCurve" title="VeraGridEngine.IO.sienna.devices.core.common.production_variable_cost_curve.SiennaProductionVariableCostCurve"><span class="pre">SiennaProductionVariableCostCurve</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.operation_costs_inverter" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.power_systems_type">
+<span class="sig-name descname"><span class="pre">power_systems_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.power_systems_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.region">
+<span class="sig-name descname"><span class="pre">region</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.region" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.storage_technology">
+<span class="sig-name descname"><span class="pre">storage_technology</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.storage_technology" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.supply_technology">
+<span class="sig-name descname"><span class="pre">supply_technology</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology.supply_technology" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.parse_sienna_colocated_supply_storage_technology">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_colocated_supply_storage_technology</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology" title="VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology"><span class="pre">SiennaColocatedSupplyStorageTechnology</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/colocated_supply_storage_technology.html#parse_sienna_colocated_supply_storage_technology"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.parse_sienna_colocated_supply_storage_technology" title="Link to this definition"></a></dt>
+<dd><p>Parse declared ColocatedSupplyStorageTechnology properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed ColocatedSupplyStorageTechnology object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.sienna_colocated_supply_storage_technology_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.</span></span><span class="sig-name descname"><span class="pre">sienna_colocated_supply_storage_technology_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology" title="VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.SiennaColocatedSupplyStorageTechnology"><span class="pre">SiennaColocatedSupplyStorageTechnology</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/colocated_supply_storage_technology.html#sienna_colocated_supply_storage_technology_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.colocated_supply_storage_technology.sienna_colocated_supply_storage_technology_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every ColocatedSupplyStorageTechnology slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed ColocatedSupplyStorageTechnology object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement">
+<span id="veragridengine-io-sienna-devices-investments-technologies-demand-requirement-module"></span><h2>VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna DemandRequirement schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.</span></span><span class="sig-name descname"><span class="pre">SiennaDemandRequirement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">available</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power_systems_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conformity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">growth_rate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_demand_mw</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_construction_year</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">region</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_of_lost_load</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unserved_demand_curve</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve" title="VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve"><span class="pre">SiennaValueCurve</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/demand_requirement.html#SiennaDemandRequirement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared DemandRequirement property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.available">
+<span class="sig-name descname"><span class="pre">available</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.available" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.conformity">
+<span class="sig-name descname"><span class="pre">conformity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.conformity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.growth_rate">
+<span class="sig-name descname"><span class="pre">growth_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.growth_rate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.id">
+<span class="sig-name descname"><span class="pre">id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.new_construction_year">
+<span class="sig-name descname"><span class="pre">new_construction_year</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.new_construction_year" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.new_demand_mw">
+<span class="sig-name descname"><span class="pre">new_demand_mw</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.new_demand_mw" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.power_systems_type">
+<span class="sig-name descname"><span class="pre">power_systems_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.power_systems_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.region">
+<span class="sig-name descname"><span class="pre">region</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.region" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.unserved_demand_curve">
+<span class="sig-name descname"><span class="pre">unserved_demand_curve</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve" title="VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve"><span class="pre">SiennaValueCurve</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.unserved_demand_curve" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.value_of_lost_load">
+<span class="sig-name descname"><span class="pre">value_of_lost_load</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement.value_of_lost_load" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.parse_sienna_demand_requirement">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_demand_requirement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement" title="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement"><span class="pre">SiennaDemandRequirement</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/demand_requirement.html#parse_sienna_demand_requirement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.parse_sienna_demand_requirement" title="Link to this definition"></a></dt>
+<dd><p>Parse declared DemandRequirement properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed DemandRequirement object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.sienna_demand_requirement_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.</span></span><span class="sig-name descname"><span class="pre">sienna_demand_requirement_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement" title="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.SiennaDemandRequirement"><span class="pre">SiennaDemandRequirement</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/demand_requirement.html#sienna_demand_requirement_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_requirement.sienna_demand_requirement_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every DemandRequirement slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed DemandRequirement object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology">
+<span id="veragridengine-io-sienna-devices-investments-technologies-demand-side-technology-module"></span><h2>VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna DemandSideTechnology schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.</span></span><span class="sig-name descname"><span class="pre">SiennaDemandSideTechnology</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">available</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">region</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power_systems_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">technology_efficiency</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">price_per_unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve" title="VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve"><span class="pre">SiennaValueCurve</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_power</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peak_demand_mw</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_demand_delay</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_demand_advance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">demand_energy_efficiency</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shift_variable_cost</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve" title="VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve"><span class="pre">SiennaValueCurve</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">curtailment_cost</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve" title="VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve"><span class="pre">SiennaValueCurve</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_demand_curtailment</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/demand_side_technology.html#SiennaDemandSideTechnology"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared DemandSideTechnology property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.available">
+<span class="sig-name descname"><span class="pre">available</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.available" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.curtailment_cost">
+<span class="sig-name descname"><span class="pre">curtailment_cost</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve" title="VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve"><span class="pre">SiennaValueCurve</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.curtailment_cost" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.demand_energy_efficiency">
+<span class="sig-name descname"><span class="pre">demand_energy_efficiency</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.demand_energy_efficiency" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.id">
+<span class="sig-name descname"><span class="pre">id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.max_demand_advance">
+<span class="sig-name descname"><span class="pre">max_demand_advance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.max_demand_advance" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.max_demand_curtailment">
+<span class="sig-name descname"><span class="pre">max_demand_curtailment</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.max_demand_curtailment" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.max_demand_delay">
+<span class="sig-name descname"><span class="pre">max_demand_delay</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.max_demand_delay" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.min_power">
+<span class="sig-name descname"><span class="pre">min_power</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.min_power" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.peak_demand_mw">
+<span class="sig-name descname"><span class="pre">peak_demand_mw</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.peak_demand_mw" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.power_systems_type">
+<span class="sig-name descname"><span class="pre">power_systems_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.power_systems_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.price_per_unit">
+<span class="sig-name descname"><span class="pre">price_per_unit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve" title="VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve"><span class="pre">SiennaValueCurve</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.price_per_unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.region">
+<span class="sig-name descname"><span class="pre">region</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.region" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.shift_variable_cost">
+<span class="sig-name descname"><span class="pre">shift_variable_cost</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve" title="VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve"><span class="pre">SiennaValueCurve</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.shift_variable_cost" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.technology_efficiency">
+<span class="sig-name descname"><span class="pre">technology_efficiency</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology.technology_efficiency" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.parse_sienna_demand_side_technology">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_demand_side_technology</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology" title="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology"><span class="pre">SiennaDemandSideTechnology</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/demand_side_technology.html#parse_sienna_demand_side_technology"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.parse_sienna_demand_side_technology" title="Link to this definition"></a></dt>
+<dd><p>Parse declared DemandSideTechnology properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed DemandSideTechnology object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.sienna_demand_side_technology_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.</span></span><span class="sig-name descname"><span class="pre">sienna_demand_side_technology_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology" title="VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.SiennaDemandSideTechnology"><span class="pre">SiennaDemandSideTechnology</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/demand_side_technology.html#sienna_demand_side_technology_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.demand_side_technology.sienna_demand_side_technology_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every DemandSideTechnology slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed DemandSideTechnology object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology">
+<span id="veragridengine-io-sienna-devices-investments-technologies-nodal-ac-transport-technology-module"></span><h2>VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna NodalACTransportTechnology schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.</span></span><span class="sig-name descname"><span class="pre">SiennaNodalACTransportTechnology</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">available</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power_systems_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capacity_limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">capital_costs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost" title="VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost"><span class="pre">SiennaCapitalCost</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">resistance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">voltage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reactance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">financial_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.investments.financials.html#VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData" title="VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData"><span class="pre">SiennaTechnologyFinancialData</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/nodal_ac_transport_technology.html#SiennaNodalACTransportTechnology"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared NodalACTransportTechnology property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.available">
+<span class="sig-name descname"><span class="pre">available</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.available" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.capacity_limits">
+<span class="sig-name descname"><span class="pre">capacity_limits</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.capacity_limits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.capital_costs">
+<span class="sig-name descname"><span class="pre">capital_costs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost" title="VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost"><span class="pre">SiennaCapitalCost</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.capital_costs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.end_node">
+<span class="sig-name descname"><span class="pre">end_node</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.end_node" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.financial_data">
+<span class="sig-name descname"><span class="pre">financial_data</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.investments.financials.html#VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData" title="VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData"><span class="pre">SiennaTechnologyFinancialData</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.financial_data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.id">
+<span class="sig-name descname"><span class="pre">id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.power_systems_type">
+<span class="sig-name descname"><span class="pre">power_systems_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.power_systems_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.reactance">
+<span class="sig-name descname"><span class="pre">reactance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.reactance" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.resistance">
+<span class="sig-name descname"><span class="pre">resistance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.resistance" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.start_node">
+<span class="sig-name descname"><span class="pre">start_node</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.start_node" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.unit_size">
+<span class="sig-name descname"><span class="pre">unit_size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.unit_size" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.voltage">
+<span class="sig-name descname"><span class="pre">voltage</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology.voltage" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.parse_sienna_nodal_ac_transport_technology">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_nodal_ac_transport_technology</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology" title="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology"><span class="pre">SiennaNodalACTransportTechnology</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/nodal_ac_transport_technology.html#parse_sienna_nodal_ac_transport_technology"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.parse_sienna_nodal_ac_transport_technology" title="Link to this definition"></a></dt>
+<dd><p>Parse declared NodalACTransportTechnology properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed NodalACTransportTechnology object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.sienna_nodal_ac_transport_technology_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.</span></span><span class="sig-name descname"><span class="pre">sienna_nodal_ac_transport_technology_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology" title="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.SiennaNodalACTransportTechnology"><span class="pre">SiennaNodalACTransportTechnology</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/nodal_ac_transport_technology.html#sienna_nodal_ac_transport_technology_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_ac_transport_technology.sienna_nodal_ac_transport_technology_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every NodalACTransportTechnology slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed NodalACTransportTechnology object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology">
+<span id="veragridengine-io-sienna-devices-investments-technologies-nodal-hvdc-transport-technology-module"></span><h2>VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna NodalHVDCTransportTechnology schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.</span></span><span class="sig-name descname"><span class="pre">SiennaNodalHVDCTransportTechnology</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">available</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power_systems_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capacity_limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">capital_costs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost" title="VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost"><span class="pre">SiennaCapitalCost</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">line_loss</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve" title="VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve"><span class="pre">SiennaValueCurve</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">financial_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.investments.financials.html#VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData" title="VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData"><span class="pre">SiennaTechnologyFinancialData</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/nodal_hvdc_transport_technology.html#SiennaNodalHVDCTransportTechnology"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared NodalHVDCTransportTechnology property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.available">
+<span class="sig-name descname"><span class="pre">available</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.available" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.capacity_limits">
+<span class="sig-name descname"><span class="pre">capacity_limits</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.capacity_limits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.capital_costs">
+<span class="sig-name descname"><span class="pre">capital_costs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost" title="VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost"><span class="pre">SiennaCapitalCost</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.capital_costs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.end_node">
+<span class="sig-name descname"><span class="pre">end_node</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.end_node" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.financial_data">
+<span class="sig-name descname"><span class="pre">financial_data</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.investments.financials.html#VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData" title="VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData"><span class="pre">SiennaTechnologyFinancialData</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.financial_data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.id">
+<span class="sig-name descname"><span class="pre">id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.line_loss">
+<span class="sig-name descname"><span class="pre">line_loss</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve" title="VeraGridEngine.IO.sienna.devices.core.common.value_curve.SiennaValueCurve"><span class="pre">SiennaValueCurve</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.line_loss" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.power_systems_type">
+<span class="sig-name descname"><span class="pre">power_systems_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.power_systems_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.start_node">
+<span class="sig-name descname"><span class="pre">start_node</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.start_node" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.unit_size">
+<span class="sig-name descname"><span class="pre">unit_size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology.unit_size" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.parse_sienna_nodal_hvdc_transport_technology">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_nodal_hvdc_transport_technology</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology" title="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology"><span class="pre">SiennaNodalHVDCTransportTechnology</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/nodal_hvdc_transport_technology.html#parse_sienna_nodal_hvdc_transport_technology"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.parse_sienna_nodal_hvdc_transport_technology" title="Link to this definition"></a></dt>
+<dd><p>Parse declared NodalHVDCTransportTechnology properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed NodalHVDCTransportTechnology object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.sienna_nodal_hvdc_transport_technology_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.</span></span><span class="sig-name descname"><span class="pre">sienna_nodal_hvdc_transport_technology_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology" title="VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.SiennaNodalHVDCTransportTechnology"><span class="pre">SiennaNodalHVDCTransportTechnology</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/nodal_hvdc_transport_technology.html#sienna_nodal_hvdc_transport_technology_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.nodal_hvdc_transport_technology.sienna_nodal_hvdc_transport_technology_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every NodalHVDCTransportTechnology slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed NodalHVDCTransportTechnology object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology">
+<span id="veragridengine-io-sienna-devices-investments-technologies-storage-technology-module"></span><h2>VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna StorageTechnology schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.</span></span><span class="sig-name descname"><span class="pre">SiennaStorageTechnology</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">available</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">region</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power_systems_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_discharge_fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prime_mover_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.prime_movers.SiennaPrimeMovers" title="VeraGridEngine.IO.sienna.devices.core.common.prime_movers.SiennaPrimeMovers"><span class="pre">SiennaPrimeMovers</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">storage_tech</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.storage_tech.SiennaStorageTech" title="VeraGridEngine.IO.sienna.devices.core.common.storage_tech.SiennaStorageTech"><span class="pre">SiennaStorageTech</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">capital_costs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.storage_capital_cost.SiennaStorageCapitalCost" title="VeraGridEngine.IO.sienna.devices.core.common.storage_capital_cost.SiennaStorageCapitalCost"><span class="pre">SiennaStorageCapitalCost</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">operation_costs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.storage_cost.SiennaStorageCost" title="VeraGridEngine.IO.sienna.devices.core.common.storage_cost.SiennaStorageCost"><span class="pre">SiennaStorageCost</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit_size_discharge</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit_size_charge</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit_size_energy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capacity_limits_charge</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capacity_limits_discharge</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capacity_limits_energy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration_limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">efficiency</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.in_out.SiennaInOut" title="VeraGridEngine.IO.sienna.devices.core.common.in_out.SiennaInOut"><span class="pre">SiennaInOut</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">losses</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lifetime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">financial_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.investments.financials.html#VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData" title="VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData"><span class="pre">SiennaTechnologyFinancialData</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/storage_technology.html#SiennaStorageTechnology"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared StorageTechnology property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.available">
+<span class="sig-name descname"><span class="pre">available</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.available" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.capacity_limits_charge">
+<span class="sig-name descname"><span class="pre">capacity_limits_charge</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.capacity_limits_charge" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.capacity_limits_discharge">
+<span class="sig-name descname"><span class="pre">capacity_limits_discharge</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.capacity_limits_discharge" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.capacity_limits_energy">
+<span class="sig-name descname"><span class="pre">capacity_limits_energy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.capacity_limits_energy" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.capital_costs">
+<span class="sig-name descname"><span class="pre">capital_costs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.storage_capital_cost.SiennaStorageCapitalCost" title="VeraGridEngine.IO.sienna.devices.core.common.storage_capital_cost.SiennaStorageCapitalCost"><span class="pre">SiennaStorageCapitalCost</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.capital_costs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.duration_limits">
+<span class="sig-name descname"><span class="pre">duration_limits</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.duration_limits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.efficiency">
+<span class="sig-name descname"><span class="pre">efficiency</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.in_out.SiennaInOut" title="VeraGridEngine.IO.sienna.devices.core.common.in_out.SiennaInOut"><span class="pre">SiennaInOut</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.efficiency" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.financial_data">
+<span class="sig-name descname"><span class="pre">financial_data</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.investments.financials.html#VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData" title="VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData"><span class="pre">SiennaTechnologyFinancialData</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.financial_data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.id">
+<span class="sig-name descname"><span class="pre">id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.lifetime">
+<span class="sig-name descname"><span class="pre">lifetime</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.lifetime" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.losses">
+<span class="sig-name descname"><span class="pre">losses</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.losses" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.min_discharge_fraction">
+<span class="sig-name descname"><span class="pre">min_discharge_fraction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.min_discharge_fraction" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.operation_costs">
+<span class="sig-name descname"><span class="pre">operation_costs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.storage_cost.SiennaStorageCost" title="VeraGridEngine.IO.sienna.devices.core.common.storage_cost.SiennaStorageCost"><span class="pre">SiennaStorageCost</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.operation_costs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.power_systems_type">
+<span class="sig-name descname"><span class="pre">power_systems_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.power_systems_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.prime_mover_type">
+<span class="sig-name descname"><span class="pre">prime_mover_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.prime_movers.SiennaPrimeMovers" title="VeraGridEngine.IO.sienna.devices.core.common.prime_movers.SiennaPrimeMovers"><span class="pre">SiennaPrimeMovers</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.prime_mover_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.region">
+<span class="sig-name descname"><span class="pre">region</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.region" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.storage_tech">
+<span class="sig-name descname"><span class="pre">storage_tech</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.storage_tech.SiennaStorageTech" title="VeraGridEngine.IO.sienna.devices.core.common.storage_tech.SiennaStorageTech"><span class="pre">SiennaStorageTech</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.storage_tech" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.unit_size_charge">
+<span class="sig-name descname"><span class="pre">unit_size_charge</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.unit_size_charge" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.unit_size_discharge">
+<span class="sig-name descname"><span class="pre">unit_size_discharge</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.unit_size_discharge" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.unit_size_energy">
+<span class="sig-name descname"><span class="pre">unit_size_energy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology.unit_size_energy" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.parse_sienna_storage_technology">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_storage_technology</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology" title="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology"><span class="pre">SiennaStorageTechnology</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/storage_technology.html#parse_sienna_storage_technology"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.parse_sienna_storage_technology" title="Link to this definition"></a></dt>
+<dd><p>Parse declared StorageTechnology properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed StorageTechnology object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.sienna_storage_technology_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.</span></span><span class="sig-name descname"><span class="pre">sienna_storage_technology_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology" title="VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.SiennaStorageTechnology"><span class="pre">SiennaStorageTechnology</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/storage_technology.html#sienna_storage_technology_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.storage_technology.sienna_storage_technology_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every StorageTechnology slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed StorageTechnology object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology">
+<span id="veragridengine-io-sienna-devices-investments-technologies-supply-technology-module"></span><h2>VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna SupplyTechnology schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.</span></span><span class="sig-name descname"><span class="pre">SiennaSupplyTechnology</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">available</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power_systems_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">region</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prime_mover_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.prime_movers.SiennaPrimeMovers" title="VeraGridEngine.IO.sienna.devices.core.common.prime_movers.SiennaPrimeMovers"><span class="pre">SiennaPrimeMovers</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fuel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.thermal_fuels.SiennaThermalFuels" title="VeraGridEngine.IO.sienna.devices.core.common.thermal_fuels.SiennaThermalFuels"><span class="pre">SiennaThermalFuels</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cofire_start_limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cofire_level_limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capital_costs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost" title="VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost"><span class="pre">SiennaCapitalCost</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">operation_costs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.generic_operation_cost.SiennaGenericOperationCost" title="VeraGridEngine.IO.sienna.devices.core.common.generic_operation_cost.SiennaGenericOperationCost"><span class="pre">SiennaGenericOperationCost</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capacity_limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outage_factor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.outage_factors.SiennaOutageFactors" title="VeraGridEngine.IO.sienna.devices.core.common.outage_factors.SiennaOutageFactors"><span class="pre">SiennaOutageFactors</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_generation_fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ramp_limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.up_down.SiennaUpDown" title="VeraGridEngine.IO.sienna.devices.core.common.up_down.SiennaUpDown"><span class="pre">SiennaUpDown</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.up_down.SiennaUpDown" title="VeraGridEngine.IO.sienna.devices.core.common.up_down.SiennaUpDown"><span class="pre">SiennaUpDown</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_fuel_mmbtu_per_mw</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lifetime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">financial_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.investments.financials.html#VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData" title="VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData"><span class="pre">SiennaTechnologyFinancialData</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/supply_technology.html#SiennaSupplyTechnology"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared SupplyTechnology property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.available">
+<span class="sig-name descname"><span class="pre">available</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.available" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.capacity_limits">
+<span class="sig-name descname"><span class="pre">capacity_limits</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.capacity_limits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.capital_costs">
+<span class="sig-name descname"><span class="pre">capital_costs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost" title="VeraGridEngine.IO.sienna.devices.core.common.capital_cost.SiennaCapitalCost"><span class="pre">SiennaCapitalCost</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.capital_costs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.cofire_level_limits">
+<span class="sig-name descname"><span class="pre">cofire_level_limits</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.cofire_level_limits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.cofire_start_limits">
+<span class="sig-name descname"><span class="pre">cofire_start_limits</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.cofire_start_limits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.financial_data">
+<span class="sig-name descname"><span class="pre">financial_data</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.investments.financials.html#VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData" title="VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data.SiennaTechnologyFinancialData"><span class="pre">SiennaTechnologyFinancialData</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.financial_data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.fuel">
+<span class="sig-name descname"><span class="pre">fuel</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.thermal_fuels.SiennaThermalFuels" title="VeraGridEngine.IO.sienna.devices.core.common.thermal_fuels.SiennaThermalFuels"><span class="pre">SiennaThermalFuels</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.fuel" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.id">
+<span class="sig-name descname"><span class="pre">id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.lifetime">
+<span class="sig-name descname"><span class="pre">lifetime</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.lifetime" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.min_generation_fraction">
+<span class="sig-name descname"><span class="pre">min_generation_fraction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.min_generation_fraction" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.operation_costs">
+<span class="sig-name descname"><span class="pre">operation_costs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.generic_operation_cost.SiennaGenericOperationCost" title="VeraGridEngine.IO.sienna.devices.core.common.generic_operation_cost.SiennaGenericOperationCost"><span class="pre">SiennaGenericOperationCost</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.operation_costs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.outage_factor">
+<span class="sig-name descname"><span class="pre">outage_factor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.outage_factors.SiennaOutageFactors" title="VeraGridEngine.IO.sienna.devices.core.common.outage_factors.SiennaOutageFactors"><span class="pre">SiennaOutageFactors</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.outage_factor" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.power_systems_type">
+<span class="sig-name descname"><span class="pre">power_systems_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.power_systems_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.prime_mover_type">
+<span class="sig-name descname"><span class="pre">prime_mover_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.prime_movers.SiennaPrimeMovers" title="VeraGridEngine.IO.sienna.devices.core.common.prime_movers.SiennaPrimeMovers"><span class="pre">SiennaPrimeMovers</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.prime_mover_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.ramp_limits">
+<span class="sig-name descname"><span class="pre">ramp_limits</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.up_down.SiennaUpDown" title="VeraGridEngine.IO.sienna.devices.core.common.up_down.SiennaUpDown"><span class="pre">SiennaUpDown</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.ramp_limits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.region">
+<span class="sig-name descname"><span class="pre">region</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.region" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.start_fuel_mmbtu_per_mw">
+<span class="sig-name descname"><span class="pre">start_fuel_mmbtu_per_mw</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.start_fuel_mmbtu_per_mw" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.time_limits">
+<span class="sig-name descname"><span class="pre">time_limits</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.up_down.SiennaUpDown" title="VeraGridEngine.IO.sienna.devices.core.common.up_down.SiennaUpDown"><span class="pre">SiennaUpDown</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.time_limits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.unit_size">
+<span class="sig-name descname"><span class="pre">unit_size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology.unit_size" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.parse_sienna_supply_technology">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_supply_technology</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology" title="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology"><span class="pre">SiennaSupplyTechnology</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/supply_technology.html#parse_sienna_supply_technology"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.parse_sienna_supply_technology" title="Link to this definition"></a></dt>
+<dd><p>Parse declared SupplyTechnology properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed SupplyTechnology object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.sienna_supply_technology_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.</span></span><span class="sig-name descname"><span class="pre">sienna_supply_technology_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology" title="VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.SiennaSupplyTechnology"><span class="pre">SiennaSupplyTechnology</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/investments/technologies/supply_technology.html#sienna_supply_technology_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.investments.technologies.supply_technology.sienna_supply_technology_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every SupplyTechnology slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed SupplyTechnology object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.investments.technologies">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.investments.technologies" title="Link to this heading"></a></h2>
+<p>Sienna schema package: investments.technologies.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.IO.sienna.devices.investments.supplemental_attributes.html" class="btn btn-neutral float-left" title="VeraGridEngine.IO.sienna.devices.investments.supplemental_attributes package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.IO.sienna.devices.operations.html" class="btn btn-neutral float-right" title="VeraGridEngine.IO.sienna.devices.operations package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

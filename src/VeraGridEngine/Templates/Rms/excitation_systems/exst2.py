@@ -11,7 +11,7 @@ from enum import Enum
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
-from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _esst3a_fex
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import esst3a_fex
 from VeraGridEngine.Utils.Symbolic.symbolic import Var, Expr, Const
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
@@ -124,7 +124,7 @@ def build_exst2_template(vf: VarFactory, name: str | None = None,
         potential_var: Var = builder.algebraic('PotentialPu',potential,potential)
         loading: Var = builder.algebraic('LoadingPu',sym.safe_divide(kc*field_current,potential_var,1.0),
             sym.safe_divide(kc*field_current,potential_var,1.0))
-        bridge = builder.algebraic('BridgePu',potential_var*_esst3a_fex(loading),potential_var*_esst3a_fex(loading))
+        bridge = builder.algebraic('BridgePu',potential_var*esst3a_fex(loading),potential_var*esst3a_fex(loading))
     field: Var = vf.add_var(name=f'EfdPu_{builder.name}')
     measured: Var = builder.lag('MeasuredPu',measured_input,tr,transducer_time,measured_input)
     feedback: Var = builder.washout('FeedbackPu',field,tf,rate_time,kf/tf,field0)

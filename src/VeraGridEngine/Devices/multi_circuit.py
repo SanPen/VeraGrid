@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import os
+import getpass
 import cmath
 import copy
 import numpy as np
@@ -13,9 +14,14 @@ from typing import List, Dict, Tuple, Union, Set, Sequence, TYPE_CHECKING
 from uuid import getnode as get_mac, uuid4
 import networkx as nx
 from scipy.sparse import csc_matrix, lil_matrix
+try:
+    import pyproj
+except ImportError:
+    pyproj = None
 
 from VeraGridEngine.Devices.assets import Assets
 from VeraGridEngine.Devices.Parents.editable_device import EditableDevice
+from VeraGridEngine.Devices.Parents.branch_parent import BranchParent
 from VeraGridEngine.Devices.Parents.injection_parent import InjectionParent
 from VeraGridEngine.Devices.Parents.dynamic_parent import DynamicDevice
 from VeraGridEngine.Devices.Parents.dynamic_bus_parent import DynamicBusDevice
@@ -28,7 +34,7 @@ from VeraGridEngine.Devices.types import ALL_DEV_TYPES, INJECTION_DEVICE_TYPES, 
 from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.Topology.topology import find_different_states
 from VeraGridEngine.enumerations import (DeviceType, ActionType, SubObjectType, ConverterControlType, ExternalGridMode,
-                                         BusGraphicType, VarPowerFlowReferenceType)
+                                         BusGraphicType, IslandReferencePolicy, VarPowerFlowReferenceType)
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic_io import compare_blocks
 
@@ -64,12 +70,9 @@ def get_system_user() -> str:
     :return: string with the system mac address and the current user
     """
 
-    # get the proper function to find the user depending on the platform
-    if 'USERNAME' in os.environ:
-        user = os.environ["USERNAME"]
-    elif 'USER' in os.environ:
-        user = os.environ["USER"]
-    else:
+    try:
+        user = getpass.getuser()
+    except Exception:
         user = ''
 
     try:
@@ -234,7 +237,7 @@ def _get_element_lookup_key(elm: ALL_DEV_TYPES, use_secondary_key: bool) -> str:
 
 
 def rebind_imported_device_references(elm_to_add: ALL_DEV_TYPES,
-                                      main_elements_dict_by_type: Dict[object, Dict[str, object]],
+                                      main_elements_dict_by_type: Dict[DeviceType, Dict[str, ALL_DEV_TYPES]],
                                       use_secondary_key: bool) -> None:
     """
     Rebind one imported device to canonical main-grid dependency objects.
@@ -610,6 +613,32 @@ def _validate_vsc_emt_model_phases_present_in_static_object(logger: Logger,
             pass
 
 
+def copy_converter_common_data(source: BranchParent, target: BranchParent) -> None:
+    """Preserve shared operational properties when changing converter technology.
+
+    :param source: Existing line or converter.
+    :param target: Replacement converter.
+    :return: None.
+    """
+    target.design_rate = source.design_rate
+    target.contingency_factor = source.contingency_factor
+    target.protection_rating_factor = source.protection_rating_factor
+    target.contingency_enabled = source.contingency_enabled
+    target.monitor_loading = source.monitor_loading
+    target.mttf = source.mttf
+    target.mttr = source.mttr
+    target.Cost = source.Cost
+    target.capex = source.capex
+    target.opex = source.opex
+    target.build_status = source.build_status
+    target.color = source.color
+    target.active_prof = source.active_prof
+    target.rate_prof = source.rate_prof
+    target.contingency_factor_prof = source.contingency_factor_prof
+    target.protection_rating_factor_prof = source.protection_rating_factor_prof
+    target.Cost_prof = source.Cost_prof
+
+
 class MultiCircuit(Assets):
     """
     The concept of circuit should be easy enough to understand. It represents a set of
@@ -645,8 +674,9 @@ class MultiCircuit(Assets):
         'user_name',
         'Sbase',
         'fBase',
+        'island_reference_policy',
         'logger',
-        'parent'
+        'parent',
     )
 
     def __init__(self,
@@ -683,9 +713,27 @@ class MultiCircuit(Assets):
 
         # Base frequency in Hz
         self.fBase: float = fbase
+        self.island_reference_policy: IslandReferencePolicy = IslandReferencePolicy.PromotePv
 
         # logger of events
         self.logger: Logger = Logger()
+
+    def get_declared_ac_reference_buses(self, t_idx: int | None, scn_idx: int) -> set[dev.Bus]:
+        """Get active AC buses with explicit angle references before any solver promotion.
+
+        :param t_idx: Profile time index, or None for the snapshot.
+        :param scn_idx: Scenario index used for bus and source state.
+        :return: Original buses with a slack flag or an active voltage-angle external grid.
+        """
+        active_ac_buses: set[dev.Bus] = set(bus for bus in self.buses
+                                       if not bus.is_dc and bus.get_active_at(t_idx, scn_idx=scn_idx))
+        references: set[dev.Bus] = set(bus for bus in active_ac_buses
+                                   if bus.get_is_slack_at(t=t_idx, scn_idx=scn_idx))
+        # An ideal voltage-angle external grid can anchor the bus without a bus slack flag.
+        references.update(source.bus for source in self.external_grids
+                          if source.bus in active_ac_buses and source.mode == ExternalGridMode.VD
+                          and source.get_active_at(t_idx, scn_idx=scn_idx))
+        return references
 
     def to_dict(self):
         """
@@ -700,6 +748,7 @@ class MultiCircuit(Assets):
             'Sbase': self.Sbase,
             'fBase': self.fBase,
             'idtag': self.idtag,
+            'island_reference_policy': self.island_reference_policy.value,
         }
 
     def parse(self, data: Dict[str, str | int | float]):
@@ -715,6 +764,10 @@ class MultiCircuit(Assets):
         self.Sbase = data.get("Sbase", self.Sbase)
         self.fBase = data.get("fBase", self.fBase)
         self.idtag = data.get("idtag", self.idtag)
+        # Files written before the policy was recorded retain legacy PV promotion.
+        self.island_reference_policy = IslandReferencePolicy(
+            data.get("island_reference_policy", IslandReferencePolicy.PromotePv.value)
+        )
 
     def __str__(self):
         return str(self.name)
@@ -772,7 +825,7 @@ class MultiCircuit(Assets):
         """
         return self.get_bus_number(), self.get_branch_number(), self.get_time_number()
 
-    def get_branch_active_time_array(self) -> IntMat:
+    def get_branch_active_time_array(self, scn_idx: int) -> IntMat:
         """
         Get branch active matrix
         :return: array with branch active status
@@ -780,10 +833,15 @@ class MultiCircuit(Assets):
         active = np.empty((self.get_time_number(),
                            self.get_branch_number(add_hvdc=False, add_vsc=False, add_switch=True)), dtype=int)
         for i, b in enumerate(self.get_branches(add_hvdc=False, add_vsc=False, add_switch=True)):
-            active[:, i] = b.active_prof.toarray()
+            profile_values: np.ndarray = b.active_prof.toarray()
+            if b.active_prof.n_cols == 1:
+                # Legacy files retain one-dimensional profile arrays.
+                active[:, i] = profile_values
+            else:
+                active[:, i] = profile_values[:, scn_idx]
         return active
 
-    def get_topologic_group_dict(self) -> Dict[int, List[int]]:
+    def get_topologic_group_dict(self, scn_idx: int) -> Dict[int, List[int]]:
         """
         Get numerical circuit time groups
         :return: Dictionary with the time: [array of times] represented by the index, for instance
@@ -792,7 +850,9 @@ class MultiCircuit(Assets):
                  and that [5, 6, 7, 8] are represented by the topology of 5
         """
 
-        groups, mapping = find_different_states(states_array=self.get_branch_active_time_array())
+        groups, mapping = find_different_states(
+            states_array=self.get_branch_active_time_array(scn_idx=scn_idx)
+        )
 
         return groups
 
@@ -802,6 +862,9 @@ class MultiCircuit(Assets):
         """
         # Copy the complete asset graph with one memo so shared references stay shared.
         cpy: MultiCircuit = copy.deepcopy(self)
+
+        # A copied circuit starts unlocked even if copied during an active simulation.
+        cpy.force_unlock()
 
         # Rebind device and diagram references to the canonical copied assets.
         cpy.rebind_internal_device_references()
@@ -814,9 +877,7 @@ class MultiCircuit(Assets):
         """
         Rebind copied device-pointer properties to the canonical objects in this circuit.
 
-        ``MultiCircuit.copy()`` copies device lists independently for historical compatibility.
-        Any pointer crossing from one list to another must therefore be repaired by idtag after
-        all lists have been copied.
+        Resolve device pointers by idtag after copying or importing the complete circuit.
         """
         objects_by_idtag, _ = self.get_all_elements_dict()
 
@@ -856,19 +917,14 @@ class MultiCircuit(Assets):
                 f = bus_dictionary[branch.bus_from.idtag]
                 t = bus_dictionary[branch.bus_to.idtag]
 
-                # TODO: Refactor to not use hasattr
-                if branch.device_type in [DeviceType.LineDevice,
-                                          DeviceType.DCLineDevice,
-                                          DeviceType.HVDCLineDevice]:
-                    if hasattr(branch, 'X'):
-                        w = branch.X
-                    else:
-                        w = 1e-3
+                if isinstance(branch, dev.Line):
+                    w = branch.X
+                elif branch.device_type == DeviceType.DCLineDevice or branch.device_type == DeviceType.HVDCLineDevice:
+                    w = 1e-3
+                elif isinstance(branch, (dev.Transformer2W, dev.SeriesReactance, dev.Switch, dev.UPFC, dev.Branch)):
+                    w = branch.X
                 else:
-                    if hasattr(branch, 'X'):
-                        w = branch.X
-                    else:
-                        w = 1e-6
+                    w = 1e-6
 
                 # self.graph.add_edge(f, t)
                 tuples.append((f, t, w))
@@ -919,14 +975,32 @@ class MultiCircuit(Assets):
             if branch.template is not None:
                 branch.apply_template(branch.template, self.Sbase, logger=logger)
 
+        # Series element layouts materialize their R/X like the branch types.
+        for branch in self._series_reactances:
+            branch.apply_layout(self.Sbase, self.fBase, logger)
+
         return logger
 
-    def convert_line_to_hvdc(self, line: dev.Line) -> dev.HvdcLine:
+    def add_series_reactance(self, obj: dev.SeriesReactance) -> None:
+        """
+        Add a SeriesReactance object and materialize its layout on this grid's bases.
+
+        :param obj: SeriesReactance instance
+        :return: None
+        """
+        Assets.add_series_reactance(self, obj)
+        obj.apply_layout(self.Sbase, self.fBase, Logger())
+
+    def convert_line_to_hvdc(self, line: dev.Line) -> dev.HvdcLine | None:
         """
         Convert a line to HVDC, this is the GUI way to create HVDC objects
         :param line: Line instance
         :return: HvdcLine
         """
+        if line not in self.lines or self.get_element_deletion_blockers(line):
+            return None
+        else:
+            pass
         hvdc = dev.HvdcLine(bus_from=line.bus_from,
                             bus_to=line.bus_to,
                             name='HVDC Line',
@@ -945,12 +1019,16 @@ class MultiCircuit(Assets):
 
         return hvdc
 
-    def convert_line_to_transformer(self, line: dev.Line) -> dev.Transformer2W:
+    def convert_line_to_transformer(self, line: dev.Line) -> dev.Transformer2W | None:
         """
         Convert a line to Transformer
         :param line: Line instance
         :return: Transformer2W
         """
+        if line not in self.lines or self.get_element_deletion_blockers(line):
+            return None
+        else:
+            pass
         transformer = dev.Transformer2W(bus_from=line.bus_from,
                                         bus_to=line.bus_to,
                                         name='Transformer',
@@ -1018,12 +1096,16 @@ class MultiCircuit(Assets):
 
         return batt
 
-    def convert_line_to_vsc(self, line: dev.Line) -> dev.VSC:
+    def convert_line_to_vsc(self, line: dev.Line) -> dev.VSC | None:
         """
         Convert a line to voltage source converter
         :param line: Line instance
         :return: Nothing
         """
+        if line not in self.lines or self.get_element_deletion_blockers(line):
+            return None
+        else:
+            pass
         vsc = dev.VSC(bus_from=line.bus_from,
                       bus_to=line.bus_to,
                       name='VSC',
@@ -1041,12 +1123,73 @@ class MultiCircuit(Assets):
 
         return vsc
 
-    def convert_line_to_upfc(self, line: dev.Line) -> dev.UPFC:
+    def convert_line_to_lcc(self, line: dev.Line) -> dev.LCC | None:
+        """Replace an AC/DC line with an LCC using default bridge parameters.
+
+        :param line: Existing line with one AC and one DC terminal.
+        :return: New station, or None if the line cannot be replaced.
+        """
+        if line not in self.lines or self.get_element_deletion_blockers(line) or not line.convertible_to_vsc():
+            return None
+        else:
+            pass
+        station: dev.LCC = dev.LCC(bus_from=line.bus_from, bus_to=line.bus_to, name=line.name, code=line.code,
+                                    active=line.active, rate=line.rate)
+        copy_converter_common_data(line, station)
+        self.add_lcc(station)
+        self.delete_line(line)
+        return station
+
+    def convert_vsc_to_lcc(self, converter: dev.VSC) -> dev.LCC | None:
+        """Replace a VSC with an LCC while preserving its terminals and profiles.
+
+        :param converter: Existing VSC station.
+        :return: New LCC, or None if the VSC cannot be replaced.
+        """
+        if converter not in self.vsc_devices or self.get_element_deletion_blockers(converter):
+            return None
+        else:
+            pass
+        station: dev.LCC = dev.LCC(bus_from=converter.bus_from, bus_to=converter.bus_to,
+                                    bus_dc_n=converter.bus_dc_n, name=converter.name, code=converter.code,
+                                    active=converter.active, rate=converter.rate)
+        copy_converter_common_data(converter, station)
+        station.x = converter.x
+        station.y = converter.y
+        self.add_lcc(station)
+        self.delete_vsc_converter(converter)
+        return station
+
+    def convert_lcc_to_vsc(self, converter: dev.LCC) -> dev.VSC | None:
+        """Replace an LCC with a VSC while preserving its terminals and profiles.
+
+        :param converter: Existing LCC station.
+        :return: New VSC, or None if the LCC cannot be replaced.
+        """
+        if converter not in self.lcc_devices or self.get_element_deletion_blockers(converter):
+            return None
+        else:
+            pass
+        station: dev.VSC = dev.VSC(bus_from=converter.bus_from, bus_to=converter.bus_to,
+                                    bus_dc_n=converter.bus_dc_n, name=converter.name, code=converter.code,
+                                    active=converter.active, rate=converter.rate)
+        copy_converter_common_data(converter, station)
+        station.x = converter.x
+        station.y = converter.y
+        self.add_vsc(station)
+        self.delete_lcc_converter(converter)
+        return station
+
+    def convert_line_to_upfc(self, line: dev.Line) -> dev.UPFC | None:
         """
         Convert a line to voltage source converter
         :param line: Line instance
         :return: UPFC
         """
+        if line not in self.lines or self.get_element_deletion_blockers(line):
+            return None
+        else:
+            pass
         upfc = dev.UPFC(bus_from=line.bus_from,
                         bus_to=line.bus_to,
                         name='UPFC',
@@ -1066,12 +1209,94 @@ class MultiCircuit(Assets):
 
         return upfc
 
-    def convert_line_to_series_reactance(self, line: dev.Line) -> dev.SeriesReactance:
+    def convert_line_to_tcsc(self, line: dev.Line) -> dev.TCSC | None:
+        """
+        Convert a line to a TCSC branch device.
+
+        :param line: Line instance
+        :return: TCSC or None
+        """
+        if line not in self.lines or self.get_element_deletion_blockers(line):
+            return None
+        else:
+            pass
+        tcsc = dev.TCSC(
+            bus_from=line.bus_from,
+            bus_to=line.bus_to,
+            name="TCSC",
+            active=line.active,
+            rate=line.rate,
+            r=line.R,
+            x=line.X,
+        )
+        tcsc.active_prof = line.active_prof
+        tcsc.rate_prof = line.rate_prof
+        self.add_tcsc(tcsc)
+        self.delete_line(line)
+        return tcsc
+
+    def convert_line_to_sssc(self, line: dev.Line) -> dev.SSSC | None:
+        """
+        Convert a line to an SSSC branch device.
+
+        :param line: Line instance
+        :return: SSSC or None
+        """
+        if line not in self.lines or self.get_element_deletion_blockers(line):
+            return None
+        else:
+            pass
+        sssc = dev.SSSC(
+            bus_from=line.bus_from,
+            bus_to=line.bus_to,
+            name="SSSC",
+            active=line.active,
+            rate=line.rate,
+            r=line.R,
+            x=line.X,
+        )
+        sssc.active_prof = line.active_prof
+        sssc.rate_prof = line.rate_prof
+        self.add_sssc(sssc)
+        self.delete_line(line)
+        return sssc
+
+    def convert_line_to_ipfc(self, line: dev.Line) -> dev.IPFC | None:
+        """
+        Convert a line to an IPFC branch device.
+
+        :param line: Line instance
+        :return: IPFC or None
+        """
+        if line not in self.lines or self.get_element_deletion_blockers(line):
+            return None
+        else:
+            pass
+        ipfc = dev.IPFC(
+            bus_from=line.bus_from,
+            bus_to=line.bus_to,
+            name="IPFC",
+            active=line.active,
+            rate=line.rate,
+            r=line.R,
+            x=line.X,
+        )
+        ipfc.active_prof = line.active_prof
+        ipfc.rate_prof = line.rate_prof
+        self.add_ipfc(ipfc)
+        self.delete_line(line)
+        return ipfc
+
+    def convert_line_to_series_reactance(self, line: dev.Line) -> dev.SeriesReactance | None:
         """
         Convert a line to voltage source converter
         :param line: Line instance
         :return: SeriesReactance
         """
+        if line not in self.lines or self.get_element_deletion_blockers(line):
+            return None
+        else:
+            pass
         series_reactance = dev.SeriesReactance(bus_from=line.bus_from,
                                                bus_to=line.bus_to,
                                                name='Series reactance',
@@ -1092,12 +1317,16 @@ class MultiCircuit(Assets):
 
         return series_reactance
 
-    def convert_line_to_switch(self, line: dev.Line) -> dev.Switch:
+    def convert_line_to_switch(self, line: dev.Line) -> dev.Switch | None:
         """
         Convert a line to voltage source converter
         :param line: Line instance
         :return: SeriesReactance
         """
+        if line not in self.lines or self.get_element_deletion_blockers(line):
+            return None
+        else:
+            pass
         series_reactance = dev.Switch(bus_from=line.bus_from,
                                       bus_to=line.bus_to,
                                       name='Switch',
@@ -1311,15 +1540,19 @@ class MultiCircuit(Assets):
         else:
             raise Exception('There are no time series!')
 
-    def set_state(self, t: int):
+    def set_state(self, t: int, scn_idx: int) -> None:
         """
         Set the profiles' state at the index t as the default values.
+
+        :param t: Time-row index.
+        :param scn_idx: Stochastic scenario-column index.
+        :return: None.
         """
         self.ensure_profiles_exist()
 
         for device in self.items():
             device.disable_auto_updates()
-            device.set_profile_values(t)
+            device.set_profile_values(t=t, scn_idx=scn_idx)
             device.enable_auto_updates()
 
         self.snapshot_time = self.time_profile[t]
@@ -1506,11 +1739,11 @@ class MultiCircuit(Assets):
 
         # perform the coordinate transformation
         logger = Logger()
-        try:
-            import pyproj
-        except ImportError:
+        if pyproj is None:
             logger.add_error("pyproj is not installed")
             return logger
+        else:
+            pass
 
         transformer = pyproj.Transformer.from_crs(4326, 25830, always_xy=True)
 
@@ -1551,11 +1784,11 @@ class MultiCircuit(Assets):
             y[i] = bus.y * factor + offset_y
 
         logger = Logger()
-        try:
-            import pyproj
-        except ImportError:
+        if pyproj is None:
             logger.add_error("pyproj is not installed")
             return logger
+        else:
+            pass
 
         proj_latlon = pyproj.Proj(proj='latlong', datum='WGS84')
         proj_xy = pyproj.Proj(proj="utm", zone=33, datum='WGS84')
@@ -2191,30 +2424,33 @@ class MultiCircuit(Assets):
         :param selected_objects: Regions, Areas, country, etc...
         :return: Set of substations
         """
-        elm2se: Dict[ALL_DEV_TYPES, List[dev.Substation]] = dict()
+        elm2se: Dict[str, List[dev.Substation]] = dict()
 
         # Associate country, community, region and municipality to substation
         for se in self.substations:
             for elm in [se.country, se.community, se.region, se.municipality]:
                 if elm is not None:
-                    if elm in elm2se:
-                        elm2se[elm].append(se)
+                    se_list: List[dev.Substation] | None = elm2se.get(elm.idtag, None)
+                    if se_list is not None:
+                        se_list.append(se)
                     else:
-                        elm2se[elm] = [se]
+                        elm2se[elm.idtag] = [se]
+                else:
+                    pass
 
         # associate voltage levels to substations
         for vl in self.voltage_levels:
             if vl.substation is not None:
-                elm2se[vl] = [vl.substation]
+                elm2se[vl.idtag] = [vl.substation]
 
         # associate buses to substations
         for bus in self.buses:
             if bus.substation is not None:
-                elm2se[bus] = [bus.substation]
+                elm2se[bus.idtag] = [bus.substation]
 
-        substations = set()
+        substations: Set[dev.Substation] = set()
         for sel_obj in selected_objects:
-            se_list = elm2se.get(sel_obj, None)
+            se_list = elm2se.get(sel_obj.idtag, None)
             if se_list is not None:
                 for se in se_list:
                     substations.add(se)
@@ -2286,7 +2522,7 @@ class MultiCircuit(Assets):
         for ld in self.get_loads():
             ld.active_prof.set(ld.P_prof.toarray().astype(bool))
 
-    def get_voltage_guess_at(self, t_idx: int | None) -> CxVec:
+    def get_voltage_guess_at(self, t_idx: int | None, scn_idx: int) -> CxVec:
         """
         Get the buses stored voltage guess
         :return: array of complex voltages per bus
@@ -2295,8 +2531,8 @@ class MultiCircuit(Assets):
 
         for i, bus in enumerate(self.buses):
             if bus.active:
-                v[i] = cmath.rect(bus.get_Vm0_at(t_idx),
-                                  bus.get_Vm0_at(t_idx))
+                v[i] = cmath.rect(bus.get_Vm0_at(t_idx, scn_idx),
+                                  bus.get_Vm0_at(t_idx, scn_idx))
 
         return v
 
@@ -2316,9 +2552,10 @@ class MultiCircuit(Assets):
 
         return val
 
-    def get_Sbus_prof(self, apply_active: bool = False) -> CxMat:
+    def get_Sbus_prof(self, scn_idx: int, apply_active: bool = False) -> CxMat:
         """
         Get the complex bus power Injections
+        :param scn_idx: Stochastic scenario column to retrieve.
         :param apply_active: Apply the active state?
         :return: (ntime, nbus) [MW + j MVAr]
         """
@@ -2330,9 +2567,14 @@ class MultiCircuit(Assets):
             if elm.bus is not None:
                 k = bus_dict[elm.bus]
                 if apply_active:
-                    val[:, k] += elm.get_Sprof_with_sign() * elm.active_prof.toarray()
+                    active_values = elm.active_prof.toarray()
+                    if elm.active_prof.n_cols == 1:
+                        active_column = active_values
+                    else:
+                        active_column = active_values[:, scn_idx]
+                    val[:, k] += elm.get_Sprof_with_sign(scn_idx=scn_idx) * active_column
                 else:
-                    val[:, k] += elm.get_Sprof_with_sign()
+                    val[:, k] += elm.get_Sprof_with_sign(scn_idx=scn_idx)
         return val
 
     def get_Pgen(self, apply_active: bool = False) -> Vec:
@@ -2383,10 +2625,11 @@ class MultiCircuit(Assets):
 
         return val
 
-    def get_Sbus_prof_fixed(self, apply_active: bool = False) -> CxMat:
+    def get_Sbus_prof_fixed(self, scn_idx: int, apply_active: bool = False) -> CxMat:
         """
         Get the complex bus power Injections considering those devices that cannot be dispatched
         This is, all devices except generators and batteries with enabled_dispatch=True
+        :param scn_idx: Stochastic scenario column to retrieve.
         :param apply_active: Apply the active state?
         :return: (ntime, nbus) [MW + j MVAr]
         """
@@ -2397,25 +2640,40 @@ class MultiCircuit(Assets):
             if elm.bus is not None:
                 k = bus_dict[elm.bus]
                 if apply_active:
-                    val[:, k] += elm.get_Sprof_with_sign() * elm.active_prof.toarray()
+                    active_values = elm.active_prof.toarray()
+                    if elm.active_prof.n_cols == 1:
+                        active_column = active_values
+                    else:
+                        active_column = active_values[:, scn_idx]
+                    val[:, k] += elm.get_Sprof_with_sign(scn_idx=scn_idx) * active_column
                 else:
-                    val[:, k] += elm.get_Sprof_with_sign()
+                    val[:, k] += elm.get_Sprof_with_sign(scn_idx=scn_idx)
 
         for elm in self.get_generation_like_devices():
             if elm.bus is not None:
-                fixed_val = 1 - elm.enabled_dispatch_prof.toarray()
+                dispatch_values = elm.enabled_dispatch_prof.toarray()
+                if elm.enabled_dispatch_prof.n_cols == 1:
+                    fixed_val = 1 - dispatch_values
+                else:
+                    fixed_val = 1 - dispatch_values[:, scn_idx]
                 k = bus_dict[elm.bus]
                 if apply_active:
-                    val[:, k] += elm.get_Sprof_with_sign() * elm.active_prof.toarray() * fixed_val
+                    active_values = elm.active_prof.toarray()
+                    if elm.active_prof.n_cols == 1:
+                        active_column = active_values
+                    else:
+                        active_column = active_values[:, scn_idx]
+                    val[:, k] += elm.get_Sprof_with_sign(scn_idx=scn_idx) * active_column * fixed_val
                 else:
-                    val[:, k] += elm.get_Sprof_with_sign() * fixed_val
+                    val[:, k] += elm.get_Sprof_with_sign(scn_idx=scn_idx) * fixed_val
 
         return val
 
-    def get_Sbus_prof_dispatchable(self, apply_active: bool = False) -> CxMat:
+    def get_Sbus_prof_dispatchable(self, scn_idx: int, apply_active: bool = False) -> CxMat:
         """
         Get the complex bus power Injections only considering those devices that can be dispatched
         This is, generators and batteries with enabled_dispatch=True
+        :param scn_idx: Stochastic scenario column to retrieve.
         :param apply_active: Apply the active state?
         :return: (ntime, nbus) [MW + j MVAr]
         """
@@ -2426,10 +2684,25 @@ class MultiCircuit(Assets):
             if elm.bus is not None:
                 k = bus_dict[elm.bus]
                 if apply_active:
-                    val[:,
-                    k] += elm.get_Sprof_with_sign() * elm.active_prof.toarray() * elm.enabled_dispatch_prof.toarray()
+                    active_values = elm.active_prof.toarray()
+                    dispatch_values = elm.enabled_dispatch_prof.toarray()
+                    if elm.active_prof.n_cols == 1:
+                        active_column = active_values
+                    else:
+                        active_column = active_values[:, scn_idx]
+                    if elm.enabled_dispatch_prof.n_cols == 1:
+                        dispatch_column = dispatch_values
+                    else:
+                        dispatch_column = dispatch_values[:, scn_idx]
+                    val[:, k] += (elm.get_Sprof_with_sign(scn_idx=scn_idx)
+                                  * active_column * dispatch_column)
                 else:
-                    val[:, k] += elm.get_Sprof_with_sign() * elm.enabled_dispatch_prof.toarray()
+                    dispatch_values = elm.enabled_dispatch_prof.toarray()
+                    if elm.enabled_dispatch_prof.n_cols == 1:
+                        dispatch_column = dispatch_values
+                    else:
+                        dispatch_column = dispatch_values[:, scn_idx]
+                    val[:, k] += elm.get_Sprof_with_sign(scn_idx=scn_idx) * dispatch_column
 
         return val
 
@@ -2440,12 +2713,13 @@ class MultiCircuit(Assets):
         """
         return self.get_Sbus(apply_active=apply_active).real
 
-    def get_Pbus_prof(self, apply_active: bool = False) -> Mat:
+    def get_Pbus_prof(self, scn_idx: int, apply_active: bool = False) -> Mat:
         """
         Get profiles active power per bus
+        :param scn_idx: Stochastic scenario column to retrieve.
         :return: Mat
         """
-        return self.get_Sbus_prof(apply_active=apply_active).real
+        return self.get_Sbus_prof(scn_idx=scn_idx, apply_active=apply_active).real
 
     def get_imbalance(self, apply_active: bool = False) -> float:
         """
@@ -2462,16 +2736,25 @@ class MultiCircuit(Assets):
 
         return ratio
 
-    def get_branch_rates_prof(self, add_hvdc=False, add_vsc=False, add_switch=True) -> Mat:
+    def get_branch_rates_prof(self,
+                              scn_idx: int,
+                              add_hvdc: bool = False,
+                              add_vsc: bool = False,
+                              add_switch: bool = True) -> Mat:
         """
         Get the complex bus power Injections
+        :param scn_idx: Stochastic scenario column to retrieve.
         :return: (ntime, nbr) [MVA]
         """
         val = np.zeros((self.get_time_number(),
                         self.get_branch_number(add_hvdc=add_hvdc, add_vsc=add_vsc, add_switch=add_switch)))
 
         for i, branch in enumerate(self.get_branches(add_hvdc=add_hvdc, add_vsc=add_vsc, add_switch=add_switch)):
-            val[:, i] = branch.rate_prof.toarray()
+            rate_values = branch.rate_prof.toarray()
+            if branch.rate_prof.n_cols == 1:
+                val[:, i] = rate_values
+            else:
+                val[:, i] = rate_values[:, scn_idx]
 
         return val
 
@@ -2487,16 +2770,31 @@ class MultiCircuit(Assets):
 
         return val
 
-    def get_branch_contingency_rates_prof(self, add_hvdc=False, add_vsc=False, add_switch=True) -> Mat:
+    def get_branch_contingency_rates_prof(self,
+                                          scn_idx: int,
+                                          add_hvdc: bool = False,
+                                          add_vsc: bool = False,
+                                          add_switch: bool = True) -> Mat:
         """
         Get the complex bus power Injections
+        :param scn_idx: Stochastic scenario column to retrieve.
         :return: (ntime, nbr) [MVA]
         """
         val = np.zeros((self.get_time_number(),
                         self.get_branch_number(add_hvdc=add_hvdc, add_vsc=add_vsc, add_switch=add_switch)))
 
         for i, branch in enumerate(self.get_branches(add_hvdc=add_hvdc, add_vsc=add_vsc, add_switch=add_switch)):
-            val[:, i] = branch.rate_prof.toarray() * branch.contingency_factor_prof.toarray()
+            rate_values = branch.rate_prof.toarray()
+            contingency_values = branch.contingency_factor_prof.toarray()
+            if branch.rate_prof.n_cols == 1:
+                rate_column = rate_values
+            else:
+                rate_column = rate_values[:, scn_idx]
+            if branch.contingency_factor_prof.n_cols == 1:
+                contingency_column = contingency_values
+            else:
+                contingency_column = contingency_values[:, scn_idx]
+            val[:, i] = rate_column * contingency_column
 
         return val
 
@@ -2616,10 +2914,10 @@ class MultiCircuit(Assets):
             all_elements_dict, dict_ok = self.get_all_elements_dict()
 
         for inv in investments_list:
-            device_idtag = inv.device_idtag
-            device = all_elements_dict[device_idtag]
+            device_idtag: str = inv.device_idtag
+            device: EditableDevice | None = all_elements_dict.get(device_idtag, None)
 
-            if hasattr(device, 'active'):
+            if device is not None and hasattr(device, 'active'):
                 # apply_investment says "you should apply the investment status to the device" or
                 # "you should apply the not(investment status) to the device".
                 device_status = inv.status if apply_investment else (not inv.status)
@@ -2627,6 +2925,10 @@ class MultiCircuit(Assets):
                 profile = device.get_profile('active')
                 if profile is not None:
                     profile.fill(device_status)
+                else:
+                    pass
+            else:
+                pass
 
     def merge_buses(self, bus1: dev.Bus, bus2: dev.Bus):
         """
@@ -2709,8 +3011,8 @@ class MultiCircuit(Assets):
                         for elm1, elm2 in zip(elms1, elms2):
 
                             # compare the snapshot values
-                            v1 = elm1.get_property_value(prop=prop, t_idx=None)
-                            v2 = elm2.get_property_value(prop=prop, t_idx=None)
+                            v1 = elm1.get_property_value(prop=prop, t_idx=None, scn_idx=0)
+                            v2 = elm2.get_property_value(prop=prop, t_idx=None, scn_idx=0)
 
                             if prop.tpe == float:
                                 if not np.isclose(v1, v2, atol=tolerance):
@@ -2744,6 +3046,14 @@ class MultiCircuit(Assets):
                                                      device_property=prop.name,
                                                      value=v2,
                                                      expected_value=v1)
+                            elif (not isinstance(prop.tpe, SubObjectType)
+                                  and isinstance(v1, EditableDevice) and isinstance(v2, EditableDevice)):
+                                if v1.idtag != v2.idtag:
+                                    logger.add_error(msg="Different snapshot values",
+                                                     device_class=template_elm.device_type.value,
+                                                     device_property=prop.name,
+                                                     value=v2,
+                                                     expected_value=v1)
                             else:
                                 if v1 != v2:
                                     logger.add_error(msg="Different snapshot values",
@@ -2755,47 +3065,73 @@ class MultiCircuit(Assets):
                                 p1 = elm1.get_profile_by_prop(prop=prop)
                                 p2 = elm2.get_profile_by_prop(prop=prop)
 
-                                if p1 != p2:
+                                if p1.n_cols != p2.n_cols:
+                                    logger.add_error(msg="Different number of profile scenarios",
+                                                     device_class=template_elm.device_type.value,
+                                                     device_property=prop.name,
+                                                     value=p2.n_cols,
+                                                     expected_value=p1.n_cols)
+                                elif p1.n_rows != p2.n_rows:
+                                    logger.add_error(msg="Different number of profile time rows",
+                                                     device_class=template_elm.device_type.value,
+                                                     device_property=prop.name,
+                                                     value=p2.n_rows,
+                                                     expected_value=p1.n_rows)
+                                elif detailed_profile_comparison:
+                                    for scn_idx in range(p1.n_cols):
+                                        for t_idx in range(p1.n_rows):
+                                            v1 = p1[t_idx, scn_idx]
+                                            v2 = p2[t_idx, scn_idx]
+
+                                            if (isinstance(v1, EditableDevice) and isinstance(v2, EditableDevice)
+                                                    and v1.idtag == v2.idtag):
+                                                pass
+                                            elif v1 != v2:
+                                                logger.add_error(msg="Different time series values",
+                                                                 device_class=template_elm.device_type.value,
+                                                                 device_property=prop.name,
+                                                                 device=f"{elm1} scenario {scn_idx}",
+                                                                 value=v2,
+                                                                 expected_value=v1)
+                                            else:
+                                                pass
+
+                                            v1b = elm1.get_property_value(prop=prop,
+                                                                          t_idx=t_idx,
+                                                                          scn_idx=scn_idx)
+                                            v2b = elm2.get_property_value(prop=prop,
+                                                                          t_idx=t_idx,
+                                                                          scn_idx=scn_idx)
+
+                                            if v1 != v1b:
+                                                logger.add_error(
+                                                    msg="Profile getting values differ with different getter methods!",
+                                                    device_class=template_elm.device_type.value,
+                                                    device_property=prop.name,
+                                                    device=str(elm1),
+                                                    value=v1b,
+                                                    expected_value=v1)
+                                            else:
+                                                pass
+
+                                            if v2 != v2b:
+                                                logger.add_error(
+                                                    msg="Profile getting values differ with different getter methods!",
+                                                    device_class=template_elm.device_type.value,
+                                                    device_property=prop.name,
+                                                    device=str(elm1),
+                                                    value=v1b,
+                                                    expected_value=v1)
+                                            else:
+                                                pass
+                                elif p1 != p2:
                                     logger.add_error(msg="Different profile values",
                                                      device_class=template_elm.device_type.value,
                                                      device_property=prop.name,
                                                      object_value=p2,
                                                      expected_object_value=p1)
-
-                                if detailed_profile_comparison:
-                                    for t_idx in range(nt):
-
-                                        v1 = p1[t_idx]
-                                        v2 = p2[t_idx]
-
-                                        if v1 != v2:
-                                            logger.add_error(msg="Different time series values",
-                                                             device_class=template_elm.device_type.value,
-                                                             device_property=prop.name,
-                                                             device=str(elm1),
-                                                             value=v2,
-                                                             expected_value=v1)
-
-                                        v1b = elm1.get_property_value(prop=prop, t_idx=t_idx)
-                                        v2b = elm2.get_property_value(prop=prop, t_idx=t_idx)
-
-                                        if v1 != v1b:
-                                            logger.add_error(
-                                                msg="Profile getting values differ with different getter methods!",
-                                                device_class=template_elm.device_type.value,
-                                                device_property=prop.name,
-                                                device=str(elm1),
-                                                value=v1b,
-                                                expected_value=v1)
-
-                                        if v2 != v2b:
-                                            logger.add_error(
-                                                msg="Profile getting values differ with different getter methods!",
-                                                device_class=template_elm.device_type.value,
-                                                device_property=prop.name,
-                                                device=str(elm1),
-                                                value=v1b,
-                                                expected_value=v1)
+                                else:
+                                    pass
 
         # if any error in the logger, bad
         return logger.error_count() == 0, logger
@@ -3148,6 +3484,12 @@ class MultiCircuit(Assets):
         """
         Clean the technology associations to deleted technologies
         """
+        technology_groups_set = set(self.technology_groups)
+        for tech in self.technologies:
+            if tech.group is not None and tech.group not in technology_groups_set:
+                tech.group = None
+            else:
+                pass
 
         for elm_list in self.get_injection_devices_lists():
             for elm in elm_list:
@@ -3627,6 +3969,7 @@ class MultiCircuit(Assets):
                        DeviceType.Transformer2WDevice,
                        DeviceType.HVDCLineDevice,
                        DeviceType.VscDevice,
+                       DeviceType.LccDevice,
                        DeviceType.SeriesReactanceDevice,
                        DeviceType.UpfcDevice,
                        DeviceType.SwitchDevice]:
@@ -3639,10 +3982,11 @@ class MultiCircuit(Assets):
         else:
             return set()
 
-    def get_topology_data(self, t_idx: int | None = None):
+    def get_topology_data(self, t_idx: int | None, scn_idx: int):
         """
         Get the topology data
         :param t_idx: time_index (None for the snapshot)
+        :param scn_idx: Stochastic scenario-column index.
         :return:
         """
         nbus = self.get_bus_number()
@@ -3653,14 +3997,14 @@ class MultiCircuit(Assets):
         bus_active: IntVec = np.zeros(nbus, dtype=int)
         bus_dict: Dict[dev.Bus, int] = dict()
         for i, elm in enumerate(self.buses):
-            bus_active[i] = elm.active if t_idx is None else elm.active_prof[t_idx]
+            bus_active[i] = elm.active if t_idx is None else elm.active_prof[t_idx, scn_idx]
             bus_dict[elm] = i
 
         branch_active: IntVec = np.zeros(nbr, dtype=int)
         branch_F: IntVec = np.zeros(nbr, dtype=int)
         branch_T: IntVec = np.zeros(nbr, dtype=int)
         for i, elm in enumerate(self.get_branches(add_vsc=False, add_hvdc=False, add_switch=True)):
-            branch_active[i] = elm.active if t_idx is None else elm.active_prof[t_idx]
+            branch_active[i] = elm.active if t_idx is None else elm.active_prof[t_idx, scn_idx]
             branch_F[i] = bus_dict[elm.bus_from]
             branch_T[i] = bus_dict[elm.bus_to]
 
@@ -3668,7 +4012,7 @@ class MultiCircuit(Assets):
         hvdc_F: IntVec = np.zeros(nhvdc, dtype=int)
         hvdc_T: IntVec = np.zeros(nhvdc, dtype=int)
         for i, elm in enumerate(self.hvdc_lines):
-            hvdc_active[i] = elm.active if t_idx is None else elm.active_prof[t_idx]
+            hvdc_active[i] = elm.active if t_idx is None else elm.active_prof[t_idx, scn_idx]
             hvdc_F[i] = bus_dict[elm.bus_from]
             hvdc_T[i] = bus_dict[elm.bus_to]
 
@@ -3676,7 +4020,7 @@ class MultiCircuit(Assets):
         vsc_F: IntVec = np.zeros(nvsc, dtype=int)
         vsc_T: IntVec = np.zeros(nvsc, dtype=int)
         for i, elm in enumerate(self.vsc_devices):
-            vsc_active[i] = elm.active if t_idx is None else elm.active_prof[t_idx]
+            vsc_active[i] = elm.active if t_idx is None else elm.active_prof[t_idx, scn_idx]
             vsc_F[i] = bus_dict[elm.bus_from]
             vsc_T[i] = bus_dict[elm.bus_to]
 
@@ -3759,8 +4103,13 @@ class MultiCircuit(Assets):
 
             if bus.voltage_level is not None:
                 vl_set.add(bus.voltage_level)
-                if bus.substation is not None:
-                    se_set.add(bus.substation)
+            else:
+                pass
+
+            if bus.substation is not None:
+                se_set.add(bus.substation)
+            else:
+                pass
 
         # add substations
         for se in se_set:
@@ -4123,9 +4472,10 @@ class MultiCircuit(Assets):
     def assign_grid(self,
                     t: int,
                     grid_to_add: MultiCircuit,
-                    main_elements_dict_by_type: Dict[object, Dict[str, object]],
+                    main_elements_dict_by_type: Dict[DeviceType, Dict[str, ALL_DEV_TYPES]],
                     use_secondary_key: bool,
-                    logger: Logger) -> None:
+                    logger: Logger,
+                    scn_idx: int) -> None:
         """
         Assign all the values of the loaded grid to the profiles of the main grid at the time step t
         :param t: time step index
@@ -4133,6 +4483,7 @@ class MultiCircuit(Assets):
         :param main_elements_dict_by_type: Cached dictionaries of main-grid elements by device type.
         :param use_secondary_key: Use the secondary key ("code") to match
         :param logger: Logger
+        :param scn_idx: Stochastic scenario-column index.
         """
         device_type: DeviceType
         main_elms_dict: Dict[str, ALL_DEV_TYPES]
@@ -4148,7 +4499,7 @@ class MultiCircuit(Assets):
             # must not keep a stale active state from an earlier time step.
             for main_elm in main_elms_dict.values():
                 if hasattr(main_elm, "active_prof"):
-                    main_elm.active_prof[t] = False
+                    main_elm.active_prof[t, scn_idx] = False
 
             # get list of devices
             elms_from_the_grid_to_add: List[ALL_DEV_TYPES] = grid_to_add.get_elements_by_type(device_type)

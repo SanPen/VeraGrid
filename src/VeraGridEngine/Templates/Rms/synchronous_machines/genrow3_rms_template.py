@@ -45,7 +45,7 @@ def get_genrow3_rms_template(var_factory: VarFactory, name = "Genrow rms templat
     omega_ref = var_factory.add_var("omega_ref")
     Kp = var_factory.add_var("Kp")
     Ki = var_factory.add_var("Ki")
-    
+
     vf = var_factory.add_var("vf")
     tm0 = var_factory.add_var("tm0")
 
@@ -62,7 +62,7 @@ def get_genrow3_rms_template(var_factory: VarFactory, name = "Genrow rms templat
     templ.block.event_dict[Ki] = var_factory.add_const(0.0)
     templ.block.event_dict[vf] = psid + X1 * i_d
     templ.block.event_dict[tm0] = tm
-    
+
     templ.block.algebraic_vars = [P_g, Q_g, v_d, v_q, i_d, i_q, psid, psiq, te, tm, et]
 
     templ.block.algebraic_eqs = [
@@ -84,7 +84,7 @@ def get_genrow3_rms_template(var_factory: VarFactory, name = "Genrow rms templat
                 (2 * np.pi * freq) * (omega - omega_ref),
                 (tm - te - D * (omega - omega_ref)) / M,
             ]
-    
+
     templ.block.init_eqs = {
                 delta: sym.imag(
                     sym.log((inputs[0] * sym.exp(1j * inputs[1]) + (R1 + 1j * X1) * (

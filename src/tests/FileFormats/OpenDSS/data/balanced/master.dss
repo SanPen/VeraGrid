@@ -1,0 +1,11 @@
+clear
+new circuit.test basekv=12.47 bus1=source pu=1 r1=0.1 x1=0.2 r0=0.3 x0=0.6
+new line.feed bus1=source bus2=load length=1 r1=0.2 x1=0.4 r0=0.6 x0=1.2 c1=0 c0=0
+new load.consumption bus1=load kv=12.47 kw=1000 kvar=500
+set voltagebases=[12.47]
+calcvoltagebases
+solve
+export voltages
+set mode=faultstudy
+solve
+export faultstudy

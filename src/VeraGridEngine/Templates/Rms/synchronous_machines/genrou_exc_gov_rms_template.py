@@ -256,7 +256,7 @@ def _add_parameter(
     return parameter
 
 
-def _anti_windup_state_derivative(
+def anti_windup_state_derivative(
     state_var: Var,
     raw_derivative: Expr,
     lower_limit: Expr,
@@ -477,7 +477,7 @@ def configure_esst3a_block(
 
 
 
-def _quadratic_saturation_coefficients(
+def quadratic_saturation_coefficients(
     s10: Expr,
     s12: Expr,
 ) -> tuple[Expr, Expr]:
@@ -512,7 +512,7 @@ def _quadratic_saturation_coefficients(
 
 
 
-def _esst3a_fex(in_var: Expr, first_boundary: Expr | None = None,
+def esst3a_fex(in_var: Expr, first_boundary: Expr | None = None,
                 middle_boundary: Expr | None = None, first_slope: Expr | None = None,
                 last_slope: Expr | None = None) -> Expr:
     """Return the standard ESST3A commutating-reactance function ``FEX``.
@@ -807,7 +807,7 @@ def get_genrou_rms_template(
     # A disabled saturation is a structural model choice. Substituting
     # S10=S12=0 into the quadratic fit would evaluate an undefined 0/0 ratio.
     if saturation_mode is GenrouSaturationMode.QUADRATIC:
-        sat_a_expr, sat_b_expr = _quadratic_saturation_coefficients(s10_var, s12_var)
+        sat_a_expr, sat_b_expr = quadratic_saturation_coefficients(s10_var, s12_var)
         saturation_excess: Expr = sym.heaviside(psi2_var-sat_a_expr)*(psi2_var-sat_a_expr)**2*sat_b_expr
     elif saturation_mode is GenrouSaturationMode.POWER_LAW:
         sat_a_expr = sym.Const(0.0)
@@ -1034,7 +1034,7 @@ def get_tgov1_rms_template(
     # the operating point lies exactly on VMIN/VMAX: an outward disturbance
     # must freeze LAG_y, whereas a returning disturbance must release it.
     lag_raw_derivative: Expr = (pd_var - lag_state_var) / t1_var
-    lag_limited_derivative: Expr = _anti_windup_state_derivative(
+    lag_limited_derivative: Expr = anti_windup_state_derivative(
         state_var=lag_state_var,
         raw_derivative=lag_raw_derivative,
         lower_limit=vmin_var,
@@ -1320,7 +1320,7 @@ def get_esst3a_rms_template(
         (source_real + current_term_real) ** 2
         + (source_imag + current_term_imag) ** 2
     )
-    fex_expr: Expr = _esst3a_fex(in_var)
+    fex_expr: Expr = esst3a_fex(in_var)
     vb_expr: Expr = sym.min(ve_var * fex_var, vbmax_var)
     vg_expr: Expr = sym.min(kg_var * vf_var, vgmax_var)
 
@@ -1370,7 +1370,7 @@ def get_esst3a_rms_template(
     # as VB would change the LAW2 equilibrium and the reduced Jacobian.
     initial_ve: Expr = ve_expr
     initial_in: Expr = kc_var * xadifd_var / initial_ve
-    initial_fex: Expr = _esst3a_fex(initial_in)
+    initial_fex: Expr = esst3a_fex(initial_in)
     initial_vb: Expr = sym.min(initial_ve * initial_fex, vbmax_var)
     initial_vg: Expr = sym.min(kg_var * vf_var, vgmax_var)
     initial_law2: Expr = vf_var / initial_vb

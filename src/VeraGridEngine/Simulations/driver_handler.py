@@ -12,6 +12,7 @@ from VeraGridEngine.Simulations.ContinuationPowerFlow.continuation_power_flow_op
 from VeraGridEngine.Simulations.ContinuationPowerFlow.continuation_power_flow_input import ContinuationPowerFlowInput
 from VeraGridEngine.Simulations.PowerFlow.power_flow_options import PowerFlowOptions
 from VeraGridEngine.Simulations.Clustering.clustering_options import ClusteringAnalysisOptions
+from VeraGridEngine.Simulations.Clustering.clustering_results import ClusteringResults
 from VeraGridEngine.Simulations.InvestmentsEvaluation.investments_evaluation_options import InvestmentsEvaluationOptions
 
 from VeraGridEngine.Simulations.ATC.available_transfer_capacity_driver import (AvailableTransferCapacityDriver)
@@ -42,9 +43,12 @@ from VeraGridEngine.Simulations.NodalCapacity.nodal_capacity_driver import Nodal
 from VeraGridEngine.Simulations.NodalCapacity.nodal_capacity_ts_driver import (NodalCapacityTimeSeriesDriver)
 from VeraGridEngine.Simulations.OPF.opf_driver import OptimalPowerFlowDriver
 from VeraGridEngine.Simulations.OPF.opf_ts_driver import (OptimalPowerFlowTimeSeriesDriver)
+from VeraGridEngine.Simulations.Sddp.sddp_driver import SddpDriver
+from VeraGridEngine.Simulations.Sddp.sddp_options import SddpOptions
 from VeraGridEngine.Simulations.PowerFlow.power_flow_driver import PowerFlowDriver
 from VeraGridEngine.Simulations.PowerFlow.power_flow_results import PowerFlowResults
 from VeraGridEngine.Simulations.PowerFlow3ph.power_flow_driver_3ph import PowerFlowDriver3Ph
+from VeraGridEngine.Simulations.Harmonics3phase.harmonic_driver import Harmonics3phaseDriver
 from VeraGridEngine.Simulations.PowerFlow3ph.power_flow_ts_driver_3ph import PowerFlowTimeSeriesDriver3Ph
 from VeraGridEngine.Simulations.PowerFlow.power_flow_ts_driver import (PowerFlowTimeSeriesDriver)
 from VeraGridEngine.Simulations.Reliability.blackout_driver import CascadingDriver
@@ -61,22 +65,30 @@ from VeraGridEngine.Simulations.StateEstimation.state_stimation_driver import (
     StateEstimationOptions,
 )
 from VeraGridEngine.Simulations.ShortCircuitStudies.short_circuit_driver import ShortCircuitDriver
+from VeraGridEngine.Simulations.ProtectionCoordination.protection_coordination_driver import ProtectionCoordinationDriver
+from VeraGridEngine.Simulations.ProtectionCoordination.protection_sequence_driver import ProtectionSequenceDriver
 from VeraGridEngine.Simulations.Stochastic.stochastic_power_flow_driver import (StochasticPowerFlowDriver)
 from VeraGridEngine.Simulations.Topology.node_groups_driver import NodeGroupsDriver
 from VeraGridEngine.Simulations.types import DRIVER_OBJECTS
-from VeraGridEngine.enumerations import SimulationTypes
+from VeraGridEngine.enumerations import EngineType, SimulationTypes
 from VeraGridEngine.basic_structures import IntVec
 
 
 def create_driver(grid: MultiCircuit,
                   driver_tpe: SimulationTypes,
                   time_indices: IntVec | None,
-                  pf_results: PowerFlowResults | None = None) -> DRIVER_OBJECTS | None:
+                  scn_idx: int,
+                  pf_results: PowerFlowResults | None = None,
+                  clustering_results: ClusteringResults | None = None) -> DRIVER_OBJECTS | None:
     """
     Create driver with the results
+
     :param grid: MultiCircuit instance
     :param driver_tpe: SimulationTypes
     :param time_indices: list of time indices
+    :param scn_idx: Stochastic scenario column selected by the caller.
+    :param pf_results: optional PowerFlowResults
+    :param clustering_results: Optional clustering results for the SDDP driver.
     :return: Driver or None
     """
     if time_indices is None:
@@ -85,23 +97,27 @@ def create_driver(grid: MultiCircuit,
     # get the results' object dictionary
     if driver_tpe == SimulationTypes.NetTransferCapacity_run:
         drv = AvailableTransferCapacityDriver(grid=grid,
-                                              options=AvailableTransferCapacityOptions())
+                                              options=AvailableTransferCapacityOptions(),
+                                              scn_idx=scn_idx)
 
     elif driver_tpe == SimulationTypes.NetTransferCapacityTS_run:
         drv = AvailableTransferCapacityTimeSeriesDriver(grid=grid,
                                                         options=AvailableTransferCapacityOptions(),
                                                         time_indices=time_indices,
-                                                        clustering_results=None)
+                                                        clustering_results=None,
+                                                        scn_idx=scn_idx)
 
     elif driver_tpe == SimulationTypes.ContingencyAnalysis_run:
         drv = ContingencyAnalysisDriver(grid=grid,
-                                        options=ContingencyAnalysisOptions())
+                                        options=ContingencyAnalysisOptions(),
+                                        scn_idx=scn_idx)
 
     elif driver_tpe == SimulationTypes.ContingencyAnalysisTS_run:
         drv = ContingencyAnalysisTimeSeriesDriver(grid=grid,
                                                   options=ContingencyAnalysisOptions(),
                                                   time_indices=time_indices,
-                                                  clustering_results=None)
+                                                  clustering_results=None,
+                                                  scn_idx=scn_idx)
 
     elif driver_tpe == SimulationTypes.ContinuationPowerFlow_run:
         n = grid.get_bus_number()
@@ -113,7 +129,8 @@ def create_driver(grid: MultiCircuit,
                                               Starget=np.zeros(n, dtype=complex)
                                           ),
                                           pf_options=PowerFlowOptions(),
-                                          opf_results=None)
+                                          opf_results=None,
+                                          scn_idx=scn_idx)
 
     elif driver_tpe == SimulationTypes.LinearAnalysis_run:
         drv = LinearAnalysisDriver(grid=grid, options=None)
@@ -122,7 +139,8 @@ def create_driver(grid: MultiCircuit,
         drv = LinearAnalysisTimeSeriesDriver(grid=grid,
                                              options=None,
                                              time_indices=time_indices,
-                                             clustering_results=None)
+                                             clustering_results=None,
+                                             scn_idx=scn_idx)
 
     elif driver_tpe == SimulationTypes.OPF_run:
         drv = OptimalPowerFlowDriver(grid=grid, options=None)
@@ -131,17 +149,26 @@ def create_driver(grid: MultiCircuit,
         drv = OptimalPowerFlowTimeSeriesDriver(grid=grid,
                                                options=None,
                                                time_indices=time_indices,
-                                               clustering_results=None)
+                                               clustering_results=None,
+                                               scn_idx=scn_idx)
+
+    elif driver_tpe == SimulationTypes.SDDP_run:
+        drv = SddpDriver(grid=grid,
+                         options=SddpOptions(),
+                         time_indices=time_indices,
+                         clustering_results=clustering_results)
 
     elif driver_tpe == SimulationTypes.NodalCapacity_run:
         drv = NodalCapacityDriver(grid=grid,
-                                  options=None)
+                                  options=None,
+                                  scn_idx=scn_idx)
 
     elif driver_tpe == SimulationTypes.NodalCapacityTimeSeries_run:
         drv = NodalCapacityTimeSeriesDriver(grid=grid,
                                             options=None,
                                             time_indices=time_indices,
-                                            clustering_results=None)
+                                            clustering_results=None,
+                                            scn_idx=scn_idx)
 
     elif driver_tpe == SimulationTypes.PowerFlow_run:
         drv = PowerFlowDriver(grid=grid, options=PowerFlowOptions())
@@ -149,23 +176,32 @@ def create_driver(grid: MultiCircuit,
     elif driver_tpe == SimulationTypes.PowerFlow3ph_run:
         drv = PowerFlowDriver3Ph(grid=grid, options=PowerFlowOptions())
 
+    elif driver_tpe == SimulationTypes.Harmonics3phase_run:
+        drv = Harmonics3phaseDriver(grid=grid, options=PowerFlowOptions())
+
     elif driver_tpe == SimulationTypes.PowerFlowTimeSeries3ph_run:
         drv = PowerFlowTimeSeriesDriver3Ph(grid=grid,
                                            options=PowerFlowOptions(),
                                            time_indices=time_indices,
-                                           clustering_results=None)
+                                           clustering_results=None,
+                                           scn_idx=scn_idx)
 
     elif driver_tpe == SimulationTypes.PowerFlowTimeSeries_run:
         drv = PowerFlowTimeSeriesDriver(grid=grid,
                                         options=PowerFlowOptions(),
                                         time_indices=time_indices,
-                                        clustering_results=None)
+                                        clustering_results=None,
+                                        scn_idx=scn_idx)
 
     elif driver_tpe == SimulationTypes.StateEstimation_run:
-        drv = StateEstimationDriver(circuit=grid, options=StateEstimationOptions())
+        drv = StateEstimationDriver(circuit=grid,
+                                    options=StateEstimationOptions(),
+)
 
     elif driver_tpe == SimulationTypes.SigmaAnalysis_run:
-        drv = SigmaAnalysisDriver(grid=grid, options=PowerFlowOptions())
+        drv = SigmaAnalysisDriver(grid=grid,
+                                  options=PowerFlowOptions(),
+                                  scn_idx=scn_idx)
 
     elif driver_tpe == SimulationTypes.RmsDynamic_run:
         # Disk retrieval only needs a driver shell that owns the correct results
@@ -200,6 +236,17 @@ def create_driver(grid: MultiCircuit,
             pf_results=None
         )
 
+    elif driver_tpe == SimulationTypes.ProtectionSequence_run:
+        short_circuit: ShortCircuitDriver = ShortCircuitDriver(grid=grid, options=None, pf_options=None,
+                                                               pf_results=None, pf_results3ph=None)
+        drv = ProtectionSequenceDriver(short_circuit=short_circuit, relays=list(), fault_index=0)
+
+    elif driver_tpe == SimulationTypes.ProtectionCoordination_run:
+        # A loaded report needs a placeholder study; rerunning requires a fresh fault study.
+        short_circuit: ShortCircuitDriver = ShortCircuitDriver(grid=grid, options=None, pf_options=None,
+                                                               pf_results=None, pf_results3ph=None)
+        drv = ProtectionCoordinationDriver(short_circuit=short_circuit, pairs=list())
+
     elif driver_tpe == SimulationTypes.ShortCircuit_run:
         drv = ShortCircuitDriver(grid=grid,
                                  options=None,
@@ -209,10 +256,10 @@ def create_driver(grid: MultiCircuit,
                                  opf_results=None)
 
     elif driver_tpe == SimulationTypes.StochasticPowerFlow:
-        drv = StochasticPowerFlowDriver(grid=grid, options=PowerFlowOptions())
+        drv = StochasticPowerFlowDriver(grid=grid, options=PowerFlowOptions(), scn_idx=scn_idx)
 
     elif driver_tpe == SimulationTypes.ClusteringAnalysis_run:
-        drv = ClusteringDriver(grid=grid, options=ClusteringAnalysisOptions(0))
+        drv = ClusteringDriver(grid=grid, options=ClusteringAnalysisOptions(0), scn_idx=scn_idx)
 
     elif driver_tpe == SimulationTypes.InputsAnalysis_run:
         drv = InputsAnalysisDriver(grid=grid)
@@ -224,7 +271,9 @@ def create_driver(grid: MultiCircuit,
                 max_eval=0,
                 pf_options=PowerFlowOptions()
             ),
-            problem=None
+            problem=None,
+            engine=EngineType.VeraGrid,
+            scn_idx=scn_idx,
         )
 
     elif driver_tpe == SimulationTypes.CatalogueOptimization_run:
@@ -241,6 +290,7 @@ def create_driver(grid: MultiCircuit,
                 sending_bus_idx=np.zeros(0, dtype=int),
                 receiving_bus_idx=np.zeros(0, dtype=int),
             ),
+            scn_idx=scn_idx,
         )
 
     elif (
@@ -255,6 +305,7 @@ def create_driver(grid: MultiCircuit,
             ),
             time_indices=time_indices,
             clustering_results=None,
+            scn_idx=scn_idx,
         )
 
     elif driver_tpe == SimulationTypes.Reliability_run:
@@ -263,10 +314,13 @@ def create_driver(grid: MultiCircuit,
             pf_options=PowerFlowOptions(),
             time_indices=time_indices,
             n_sim=0,
+            scn_idx=scn_idx,
         )
 
     elif driver_tpe == SimulationTypes.Cascade_run:
-        drv = CascadingDriver(grid=grid, options=PowerFlowOptions())
+        drv = CascadingDriver(grid=grid,
+                              options=PowerFlowOptions(),
+                              scn_idx=scn_idx)
 
     elif driver_tpe == SimulationTypes.NodeGrouping_run:
         drv = NodeGroupsDriver(

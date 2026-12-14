@@ -1,0 +1,1155 @@
+{
+  "attributes": {
+    "B0toB1": {
+      "value": 1.0,
+      "description": "Zero sequence admittance: B0/B1 ratio",
+      "unit": " ",
+      "type": "DOUBLE"
+    },
+    "Bg": {
+      "value": 0.0,
+      "description": "Terminal to Ground Capacitance (per Step): Susceptance to Ground",
+      "unit": "nS",
+      "type": "DOUBLE"
+    },
+    "CCEarFr": {
+      "value": 0.0,
+      "description": "Failures Double Earth Fault: Frequency of single earth faults",
+      "unit": "1/a",
+      "type": "DOUBLE"
+    },
+    "CCEarProb": {
+      "value": 0.0,
+      "description": "Failures Double Earth Fault: Conditional probability of a second earth fault",
+      "unit": "%",
+      "type": "DOUBLE"
+    },
+    "CCEarRepMu": {
+      "value": 0.0,
+      "description": "Failures Double Earth Fault: Repair duration",
+      "unit": "h",
+      "type": "DOUBLE"
+    },
+    "FOD": {
+      "value": 0.0,
+      "description": "Failures: Forced Outage Duration",
+      "unit": "h",
+      "type": "DOUBLE"
+    },
+    "FOE": {
+      "value": 0.0,
+      "description": "Failures: Forced Outage Expectancy",
+      "unit": "h/a",
+      "type": "DOUBLE"
+    },
+    "FOR1": {
+      "value": 0.0,
+      "description": "Failures: Forced Outage Rate",
+      "unit": "1/a",
+      "type": "DOUBLE"
+    },
+    "G0toG1": {
+      "value": 1.0,
+      "description": "Zero sequence admittance: G0/G1 ratio",
+      "unit": " ",
+      "type": "DOUBLE"
+    },
+    "GPSlat": {
+      "value": 0.0,
+      "description": "Geographical Position: Latitude / Northing",
+      "unit": "deg",
+      "type": "DOUBLE"
+    },
+    "GPSlon": {
+      "value": 0.0,
+      "description": "Geographical Position: Longitude / Easting",
+      "unit": "deg",
+      "type": "DOUBLE"
+    },
+    "Irze": {
+      "value": [
+        0.0
+      ],
+      "description": "Rated Current of Grounding",
+      "unit": "kA",
+      "type": "DOUBLE_VEC"
+    },
+    "Kctrl": {
+      "value": 0.10000000149011612,
+      "description": "Controller Sensitivity dq/dv",
+      "unit": "p.u./%",
+      "type": "DOUBLE"
+    },
+    "Lwidth": {
+      "value": 0.0,
+      "description": "Hysteresis: Loop width",
+      "unit": "%",
+      "type": "DOUBLE"
+    },
+    "PsiresA": {
+      "value": 0.0,
+      "description": "Residual flux: Residual flux, ph. A",
+      "unit": "p.u.",
+      "type": "DOUBLE"
+    },
+    "PsiresB": {
+      "value": 0.0,
+      "description": "Residual flux: Residual flux, ph. B",
+      "unit": "p.u.",
+      "type": "DOUBLE"
+    },
+    "PsiresC": {
+      "value": 0.0,
+      "description": "Residual flux: Residual flux, ph. C",
+      "unit": "p.u.",
+      "type": "DOUBLE"
+    },
+    "Qact": {
+      "value": 1.0,
+      "description": "Controller: Actual Reactive Power",
+      "unit": "Mvar",
+      "type": "DOUBLE"
+    },
+    "Qmax": {
+      "value": 1.0,
+      "description": "Controller: Max. Rated Reactive Power",
+      "unit": "Mvar",
+      "type": "DOUBLE"
+    },
+    "R0toR1": {
+      "value": 1.0,
+      "description": "Zero sequence impedance: R0/R1 ratio",
+      "unit": " ",
+      "type": "DOUBLE"
+    },
+    "Re": {
+      "value": 0.0,
+      "description": "Internal Grounding Impedance: Resistance, Re",
+      "unit": "Ohm",
+      "type": "DOUBLE"
+    },
+    "Tctrl": {
+      "value": 0.5,
+      "description": "Controller Time Constant",
+      "unit": "s",
+      "type": "DOUBLE"
+    },
+    "X0toX1": {
+      "value": 1.0,
+      "description": "Zero sequence impedance: X0/X1 ratio",
+      "unit": " ",
+      "type": "DOUBLE"
+    },
+    "Xe": {
+      "value": 0.0,
+      "description": "Internal Grounding Impedance: Reactance, Xe",
+      "unit": "Ohm",
+      "type": "DOUBLE"
+    },
+    "aFrolich": {
+      "value": 0.0,
+      "description": "Frolich equation coefficient a",
+      "unit": " ",
+      "type": "DOUBLE"
+    },
+    "acost": {
+      "value": 0.0,
+      "description": "Annual Cost",
+      "unit": "USD/a",
+      "type": "DOUBLE"
+    },
+    "appr_modby": {
+      "value": "",
+      "description": "Approval Information: Modified by",
+      "unit": " ",
+      "type": "STRING"
+    },
+    "appr_modif": {
+      "value": 1794571834,
+      "description": "Approval Information: Modified",
+      "unit": " ",
+      "type": "INTEGER64"
+    },
+    "appr_status": {
+      "value": 0,
+      "description": "Approval Information: Status",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "availFactor": {
+      "value": 100.0,
+      "description": "Availability Factor",
+      "unit": "%",
+      "type": "DOUBLE"
+    },
+    "bFrolich": {
+      "value": 0.0,
+      "description": "Frolich equation coefficient b",
+      "unit": " ",
+      "type": "DOUBLE"
+    },
+    "bcap": {
+      "value": 26666.666015625,
+      "description": "Layout Parameter (per Step): Susceptance",
+      "unit": "uS",
+      "type": "DOUBLE"
+    },
+    "bus1n": {
+      "value": null,
+      "description": "Neutral Conductor: Neutral",
+      "unit": "StaCubic",
+      "type": "OBJECT"
+    },
+    "c1": {
+      "value": 0.0,
+      "description": "Layout Parameter (per Step): Capacitance C1",
+      "unit": "uF",
+      "type": "DOUBLE"
+    },
+    "c2": {
+      "value": 84.88262939453125,
+      "description": "Layout Parameter (per Step): Capacitance C2",
+      "unit": "uF",
+      "type": "DOUBLE"
+    },
+    "cConBus": {
+      "value": null,
+      "description": "Connected terminal",
+      "unit": " ",
+      "type": "OBJECT"
+    },
+    "cDisplayName": {
+      "value": "Native shunt",
+      "description": "Display Name",
+      "unit": " ",
+      "type": "STRING"
+    },
+    "cFrolich": {
+      "value": 0.0,
+      "description": "Frolich equation coefficient c",
+      "unit": " ",
+      "type": "DOUBLE"
+    },
+    "cNamLev": {
+      "value": "",
+      "description": "Name of Load Level",
+      "unit": " ",
+      "type": "STRING"
+    },
+    "cNumLev": {
+      "value": 0,
+      "description": "Number of Load Levels",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "cPhInfo": {
+      "value": "",
+      "description": "Phases:",
+      "unit": " ",
+      "type": "STRING"
+    },
+    "cPsiresC": {
+      "value": -0.0,
+      "description": "Residual flux: Residual flux, ph. C",
+      "unit": "p.u.",
+      "type": "DOUBLE"
+    },
+    "cTapLev": {
+      "value": -1,
+      "description": "Tap Position for Load Level",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "cUserDefIndex": {
+      "value": 0,
+      "description": "User defined Index",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "c_pctrl": {
+      "value": null,
+      "description": "Shunt Controller",
+      "unit": "ElmShntctrl",
+      "type": "OBJECT"
+    },
+    "capsa": {
+      "value": "Y",
+      "description": "Vector Group:Y:D:YN",
+      "unit": " ",
+      "type": "STRING"
+    },
+    "ccap": {
+      "value": 84.88262939453125,
+      "description": "Layout Parameter (per Step): Capacitance",
+      "unit": "uF",
+      "type": "DOUBLE"
+    },
+    "cgnd": {
+      "value": 0,
+      "description": "Internal Grounding Impedance: Star Point:Connected:Not connected",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "charact": {
+      "value": [],
+      "description": "Charact.",
+      "unit": " ",
+      "type": "OBJECT_VEC"
+    },
+    "chr_name": {
+      "value": "",
+      "description": "Characteristic Name",
+      "unit": " ",
+      "type": "STRING"
+    },
+    "ciDist": {
+      "value": 0,
+      "description": "Distance from infeed in number of buses",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "ciDistAll": {
+      "value": 0,
+      "description": "Distance from infeed in number of buses including switches",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "ciDistAllRoot": {
+      "value": 0,
+      "description": "Distance from first infeed in number of buses including switches",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "ciDistRoot": {
+      "value": 0,
+      "description": "Distance from first infeed in number of buses",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "ciEarthed": {
+      "value": 0,
+      "description": "Earthed",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "ciEnergized": {
+      "value": 1,
+      "description": "Energized",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "ciLater": {
+      "value": 0,
+      "description": "Lateral Index",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "ciOutaged": {
+      "value": 0,
+      "description": "Planned Outage",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "cimRdfId": {
+      "value": [],
+      "description": "RDF ID",
+      "unit": " ",
+      "type": "STRING_VEC"
+    },
+    "cknee": {
+      "value": 0.0,
+      "description": "Knee Current",
+      "unit": "p.u.",
+      "type": "DOUBLE"
+    },
+    "commissionDate": {
+      "value": "1970-01-01T00:00:00Z",
+      "description": "Commissioning Date",
+      "unit": " ",
+      "type": "STRING"
+    },
+    "constr": {
+      "value": 0,
+      "description": "Year of Construction",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "cpArea": {
+      "value": null,
+      "description": "Area",
+      "unit": "ElmArea",
+      "type": "OBJECT"
+    },
+    "cpBranch": {
+      "value": null,
+      "description": "Branch",
+      "unit": "ElmBranch",
+      "type": "OBJECT"
+    },
+    "cpFeed": {
+      "value": null,
+      "description": "Feeder",
+      "unit": "ElmFeeder",
+      "type": "OBJECT"
+    },
+    "cpMeteostat": {
+      "value": null,
+      "description": "Meteo Station",
+      "unit": "ElmMeteostat",
+      "type": "OBJECT"
+    },
+    "cpOperator": {
+      "value": null,
+      "description": "Operator",
+      "unit": "ElmOperator",
+      "type": "OBJECT"
+    },
+    "cpOwner": {
+      "value": null,
+      "description": "Owner",
+      "unit": "ElmOwner",
+      "type": "OBJECT"
+    },
+    "cpSite": {
+      "value": null,
+      "description": "Site",
+      "unit": "ElmSite",
+      "type": "OBJECT"
+    },
+    "cpSubstat": {
+      "value": null,
+      "description": "Substation",
+      "unit": "ElmSubstat,ElmTrfstat",
+      "type": "OBJECT"
+    },
+    "cpSupplySubstation": {
+      "value": null,
+      "description": "Supplying Substation",
+      "unit": "ElmSubstat",
+      "type": "OBJECT"
+    },
+    "cpSupplyTransformer": {
+      "value": null,
+      "description": "Supplying Transformer",
+      "unit": "ElmTr*",
+      "type": "OBJECT"
+    },
+    "cpSupplyTrfStation": {
+      "value": null,
+      "description": "Supplying Secondary Substation",
+      "unit": "ElmTrfstat",
+      "type": "OBJECT"
+    },
+    "cpZone": {
+      "value": null,
+      "description": "Zone",
+      "unit": "ElmZone",
+      "type": "OBJECT"
+    },
+    "ctech": {
+      "value": 1,
+      "description": "Technology",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "ctrlUsage": {
+      "value": 0,
+      "description": "Control usage: Tap Changer:Preventive only:Curative only:Preventive and curative",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "cucap": {
+      "value": 0.0,
+      "description": "Design Parameter (per Step): Rated Current, C",
+      "unit": "A",
+      "type": "DOUBLE"
+    },
+    "curativeCosts": {
+      "value": 0.0,
+      "description": "Control usage: Costs per curative tap deviation",
+      "unit": "USD",
+      "type": "DOUBLE"
+    },
+    "curativeLim": {
+      "value": 9999,
+      "description": "Control usage: Max. curative tap deviation",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "curea": {
+      "value": 2309.40087890625,
+      "description": "Design Parameter (per Step): Rated Current, L",
+      "unit": "A",
+      "type": "DOUBLE"
+    },
+    "cutot": {
+      "value": 96.22503662109375,
+      "description": "Design Parameter (per Step): Rated Current, L-C",
+      "unit": "A",
+      "type": "DOUBLE"
+    },
+    "dat_src": {
+      "value": "MAN",
+      "description": "Data source",
+      "unit": " ",
+      "type": "STRING"
+    },
+    "dataExtDesc": {
+      "value": [],
+      "description": "Description",
+      "unit": " ",
+      "type": "STRING_VEC"
+    },
+    "dataExtUnit": {
+      "value": [],
+      "description": "Unit",
+      "unit": " ",
+      "type": "STRING_VEC"
+    },
+    "desc": {
+      "value": [],
+      "description": "Description",
+      "unit": " ",
+      "type": "STRING_VEC"
+    },
+    "doc_id": {
+      "value": null,
+      "description": "Additional Data",
+      "unit": " ",
+      "type": "OBJECT"
+    },
+    "fcharC": {
+      "value": null,
+      "description": "Frequency Dependence of Capacitor: C(f)",
+      "unit": "ChaPol,ChaVec,ChaMat",
+      "type": "OBJECT"
+    },
+    "fcharC0": {
+      "value": null,
+      "description": "Frequency Dependence of Capacitor: C0(f)",
+      "unit": "ChaPol,ChaVec,ChaMat",
+      "type": "OBJECT"
+    },
+    "fcharC1": {
+      "value": null,
+      "description": "Frequency Dependence of Capacitor: C1(f)",
+      "unit": "ChaPol,ChaVec,ChaMat",
+      "type": "OBJECT"
+    },
+    "fcharC2": {
+      "value": null,
+      "description": "Frequency Dependence of Capacitor: C2(f)",
+      "unit": "ChaPol,ChaVec,ChaMat",
+      "type": "OBJECT"
+    },
+    "fcharL": {
+      "value": null,
+      "description": "Frequency Dependence of R-L Element: L(f)",
+      "unit": "ChaPol,ChaVec,ChaMat",
+      "type": "OBJECT"
+    },
+    "fcharL0": {
+      "value": null,
+      "description": "Frequency Dependence of R-L Element: L0(f)",
+      "unit": "ChaPol,ChaVec,ChaMat",
+      "type": "OBJECT"
+    },
+    "fcharR": {
+      "value": null,
+      "description": "Frequency Dependence of R-L Element: Rs(f)",
+      "unit": "ChaPol,ChaVec,ChaMat",
+      "type": "OBJECT"
+    },
+    "fcharR0": {
+      "value": null,
+      "description": "Frequency Dependence of R-L Element: Rs0(f)",
+      "unit": "ChaPol,ChaVec,ChaMat",
+      "type": "OBJECT"
+    },
+    "fcharRp": {
+      "value": null,
+      "description": "Frequency Dependence of Parallel Resistance: Rp(f)",
+      "unit": "ChaPol,ChaVec,ChaMat",
+      "type": "OBJECT"
+    },
+    "for_name": {
+      "value": "",
+      "description": "Foreign Key",
+      "unit": " ",
+      "type": "STRING"
+    },
+    "fres": {
+      "value": 250.0,
+      "description": "Design Parameter (per Step): Resonant Frequency",
+      "unit": "Hz",
+      "type": "DOUBLE"
+    },
+    "gnrl_modby": {
+      "value": "",
+      "description": "Object modified by",
+      "unit": " ",
+      "type": "STRING"
+    },
+    "gnrl_modif": {
+      "value": 1794571834,
+      "description": "Object modified",
+      "unit": " ",
+      "type": "INTEGER64"
+    },
+    "gparac": {
+      "value": 0.0,
+      "description": "Layout Parameter (per Step): Parallel Conductance",
+      "unit": "uS",
+      "type": "DOUBLE"
+    },
+    "grea": {
+      "value": 0.0,
+      "description": "Design Parameter (per Step): Quality Factor (at fn)",
+      "unit": " ",
+      "type": "DOUBLE"
+    },
+    "greaf0": {
+      "value": 0.0,
+      "description": "Design Parameter (per Step): Quality Factor (at fr)",
+      "unit": " ",
+      "type": "DOUBLE"
+    },
+    "harmPgeC": {
+      "value": 84.88262939453125,
+      "description": "Frequency Dependence of Capacitor: Capacitance",
+      "unit": "uF",
+      "type": "DOUBLE"
+    },
+    "harmPgeC0": {
+      "value": 84.88262939453125,
+      "description": "Frequency Dependence of Capacitor: Zero-sequence Cap.",
+      "unit": "uF",
+      "type": "DOUBLE"
+    },
+    "harmPgeC1": {
+      "value": 0.0,
+      "description": "Frequency Dependence of Capacitor: Capacitance 1",
+      "unit": "uF",
+      "type": "DOUBLE"
+    },
+    "harmPgeC2": {
+      "value": 84.88262939453125,
+      "description": "Frequency Dependence of Capacitor: Capacitance 2",
+      "unit": "uF",
+      "type": "DOUBLE"
+    },
+    "harmPgeL": {
+      "value": 4.774649143218994,
+      "description": "Frequency Dependence of R-L Element: Inductance",
+      "unit": "mH",
+      "type": "DOUBLE"
+    },
+    "harmPgeL0": {
+      "value": 4.774649143218994,
+      "description": "Frequency Dependence of R-L Element: Zero-sequence Ind.",
+      "unit": "mH",
+      "type": "DOUBLE"
+    },
+    "harmPgeR": {
+      "value": 0.0,
+      "description": "Frequency Dependence of R-L Element: Resistance",
+      "unit": "Ohm",
+      "type": "DOUBLE"
+    },
+    "harmPgeR0": {
+      "value": 0.0,
+      "description": "Frequency Dependence of R-L Element: Zero-sequence Res.",
+      "unit": "Ohm",
+      "type": "DOUBLE"
+    },
+    "harmPgeRp": {
+      "value": 0.0,
+      "description": "Frequency Dependence of Parallel Resistance: Parallel Resistance",
+      "unit": "Ohm",
+      "type": "DOUBLE"
+    },
+    "iComDate": {
+      "value": 0,
+      "description": "Commissioning Date",
+      "unit": " ",
+      "type": "INTEGER64"
+    },
+    "iFinalSlope": {
+      "value": 0,
+      "description": "Set final slope (peak values)",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "iFit": {
+      "value": 0,
+      "description": "Data fitting:Piecewise linear:Frolich:Modified Frolich",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "iHyster": {
+      "value": 0,
+      "description": "Hysteresis: Model:None:History Independent",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "iIntTapCtrl": {
+      "value": 0,
+      "description": "Use Integrated Tap Controller",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "iInterPol": {
+      "value": 0,
+      "description": "Interpolation:spline:piecewise linear",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "iLimb": {
+      "value": 3,
+      "description": "Core:&3&3 Limb:&5&5 Limb",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "iQorient": {
+      "value": 0,
+      "description": "Orientation:+Q:-Q",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "iResFlux": {
+      "value": 0,
+      "description": "Residual flux",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "iSchemeStatus": {
+      "value": 0,
+      "description": "Scheme Status",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "iTaps": {
+      "value": 0,
+      "description": "According to Measurement Report",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "iZeConfig": {
+      "value": 0,
+      "description": "Internal Grounding Impedance: Configuration:Per step:Common",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "i_cont": {
+      "value": 0,
+      "description": "Tap Changer:discrete:continuous",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "i_opt": {
+      "value": 0,
+      "description": "Controls: Use Controller for OPF optimisation",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "i_optCont": {
+      "value": 1,
+      "description": "Controls: Control Mode:discrete:continuous",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "i_rem": {
+      "value": 0,
+      "description": "Remote Control",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "ignd": {
+      "value": 0,
+      "description": "Star Point:grounded:compensated:isolated",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "iintgnd": {
+      "value": 0,
+      "description": "Neutral Conductor: N-Connection:None:At terminal (ABC-N):Separate terminal",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "ilcph": {
+      "value": 0,
+      "description": "Phase:a:b:c:a-b:b-c:c-a:Pos.Seq.",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "imldc": {
+      "value": "V",
+      "description": "Control Mode",
+      "unit": " ",
+      "type": "STRING"
+    },
+    "iperfect": {
+      "value": 0,
+      "description": "Failures: Ideal component",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "isCtrlShnt": {
+      "value": 0,
+      "description": "Tap Control for Unit Commitment",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "isCtrlShntCont": {
+      "value": 1,
+      "description": "Tap Control for Unit Commitment: Control Mode:discrete:continuous",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "iswitch": {
+      "value": 0,
+      "description": "Switchable",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "itrmt": {
+      "value": 0,
+      "description": "Type",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "ksat": {
+      "value": 3,
+      "description": "Saturation Exponent",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "loc_name": {
+      "value": "Native shunt",
+      "description": "Name",
+      "unit": " ",
+      "type": "STRING"
+    },
+    "mTaps": {
+      "value": [
+        []
+      ],
+      "description": "Tap: Measurement Report",
+      "unit": null,
+      "type": "DOUBLE_MAT"
+    },
+    "manuf": {
+      "value": "",
+      "description": "Manufacturer",
+      "unit": " ",
+      "type": "STRING"
+    },
+    "mode_inp": {
+      "value": "DEF",
+      "description": "Input Mode",
+      "unit": " ",
+      "type": "STRING"
+    },
+    "mseFrolich": {
+      "value": 0.0,
+      "description": "Frolich equation, mean squared error",
+      "unit": " ",
+      "type": "DOUBLE"
+    },
+    "ncapa": {
+      "value": 1,
+      "description": "Controller: Act. No. of Step",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "ncapx": {
+      "value": 1,
+      "description": "Controller: Max. No. of Steps",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "nres": {
+      "value": 5.0,
+      "description": "Design Parameter (per Step): Tuning Order",
+      "unit": " ",
+      "type": "DOUBLE"
+    },
+    "nshph": {
+      "value": 3,
+      "description": "Phases:1:2:3",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "oid_": {
+      "value": 11059068,
+      "description": "ObjectID",
+      "unit": " ",
+      "type": "INTEGER64"
+    },
+    "outserv": {
+      "value": 0,
+      "description": "Out of Service",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "pOperator": {
+      "value": null,
+      "description": "Operator",
+      "unit": "ElmOperator",
+      "type": "OBJECT"
+    },
+    "pOwner": {
+      "value": null,
+      "description": "Owner",
+      "unit": "ElmOwner",
+      "type": "OBJECT"
+    },
+    "pStoch": {
+      "value": null,
+      "description": "Failures: Element model",
+      "unit": "StoTyptrf",
+      "type": "OBJECT"
+    },
+    "p_cub": {
+      "value": null,
+      "description": "Q Controlled at",
+      "unit": "StaCubic,ElmBoundary",
+      "type": "OBJECT"
+    },
+    "p_rem": {
+      "value": null,
+      "description": "Controlled Node",
+      "unit": "StaBar,ElmTerm",
+      "type": "OBJECT"
+    },
+    "penaltyCosts": {
+      "value": 0.01,
+      "description": "Controls: Penalty costs per tap deviation",
+      "unit": "USD",
+      "type": "DOUBLE"
+    },
+    "pf_recap_mn": {
+      "value": 0,
+      "description": "Power Factor:ind.:cap.",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "pf_recap_mx": {
+      "value": 0,
+      "description": "Power Factor:ind.:cap.",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "pfsetp_mn": {
+      "value": 0.949999988079071,
+      "description": "Lower Power Factor Limit",
+      "unit": " ",
+      "type": "DOUBLE"
+    },
+    "pfsetp_mx": {
+      "value": 1.0,
+      "description": "Upper Power Factor Limit",
+      "unit": " ",
+      "type": "DOUBLE"
+    },
+    "pgrad": {
+      "value": 4.0,
+      "description": "Design Parameter (per Step): Degree",
+      "unit": "%",
+      "type": "DOUBLE"
+    },
+    "phtech": {
+      "value": 1,
+      "description": "Technology",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "pid_": {
+      "value": 11059001,
+      "description": "ProjectID",
+      "unit": " ",
+      "type": "INTEGER64"
+    },
+    "psi0": {
+      "value": 1.100000023841858,
+      "description": "Knee Flux",
+      "unit": "p.u.",
+      "type": "DOUBLE"
+    },
+    "qcapn": {
+      "value": 0.9599999785423279,
+      "description": "Design Parameter (per Step): Rated Reactive Power, C",
+      "unit": "Mvar",
+      "type": "DOUBLE"
+    },
+    "qdslCtrl": {
+      "value": null,
+      "description": "Quasi-Dynamic Model",
+      "unit": " ",
+      "type": "OBJECT"
+    },
+    "qrean": {
+      "value": 24.0,
+      "description": "Design Parameter (per Step): Rated Reactive Power, L",
+      "unit": "Mvar",
+      "type": "DOUBLE"
+    },
+    "qsetp_mn": {
+      "value": 0.0,
+      "description": "Lower Reactive Power Limit",
+      "unit": "Mvar",
+      "type": "DOUBLE"
+    },
+    "qsetp_mx": {
+      "value": 0.0,
+      "description": "Upper Reactive Power Limit",
+      "unit": "Mvar",
+      "type": "DOUBLE"
+    },
+    "qtotn": {
+      "value": 1.0,
+      "description": "Design Parameter (per Step): Rated Reactive Power, L-C",
+      "unit": "Mvar",
+      "type": "DOUBLE"
+    },
+    "rlrea": {
+      "value": 4.774649143218994,
+      "description": "Layout Parameter (per Step): Inductance",
+      "unit": "mH",
+      "type": "DOUBLE"
+    },
+    "root_id": {
+      "value": null,
+      "description": "Original Location",
+      "unit": " ",
+      "type": "OBJECT"
+    },
+    "rpara": {
+      "value": 0.0,
+      "description": "Layout Parameter (per Step): Parallel Resistance",
+      "unit": "Ohm",
+      "type": "DOUBLE"
+    },
+    "rrea": {
+      "value": 0.0,
+      "description": "Layout Parameter (per Step): Resistance",
+      "unit": "Ohm",
+      "type": "DOUBLE"
+    },
+    "sOpComment": {
+      "value": [],
+      "description": "Operator Comment",
+      "unit": " ",
+      "type": "STRING_VEC"
+    },
+    "satcue": {
+      "value": [],
+      "description": "Current (RMS)",
+      "unit": null,
+      "type": "DOUBLE_VEC"
+    },
+    "satcur": {
+      "value": [],
+      "description": "Current (peak)",
+      "unit": null,
+      "type": "DOUBLE_VEC"
+    },
+    "satflux": {
+      "value": [],
+      "description": "Flux (peak)",
+      "unit": null,
+      "type": "DOUBLE_VEC"
+    },
+    "satvol": {
+      "value": [],
+      "description": "Voltage (RMS)",
+      "unit": null,
+      "type": "DOUBLE_VEC"
+    },
+    "sernum": {
+      "value": "",
+      "description": "Serial Number",
+      "unit": " ",
+      "type": "STRING"
+    },
+    "shtype": {
+      "value": 0,
+      "description": "Shunt Type",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "smoothfac": {
+      "value": 10.0,
+      "description": "Smoothing Factor",
+      "unit": "%",
+      "type": "DOUBLE"
+    },
+    "systp": {
+      "value": 0,
+      "description": "System Type:AC:DC:AC/BI",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "tandc": {
+      "value": 0.0,
+      "description": "Design Parameter (per Step): Loss Factor, tan(delta)",
+      "unit": " ",
+      "type": "DOUBLE"
+    },
+    "tid_": {
+      "value": 4294967294,
+      "description": "TimeID",
+      "unit": " ",
+      "type": "INTEGER64"
+    },
+    "uset_mode": {
+      "value": 0,
+      "description": "Setpoint:local:bus target voltage",
+      "unit": " ",
+      "type": "INTEGER"
+    },
+    "usetp_mn": {
+      "value": 0.949999988079071,
+      "description": "Lower Voltage Limit",
+      "unit": "p.u.",
+      "type": "DOUBLE"
+    },
+    "usetp_mx": {
+      "value": 1.0499999523162842,
+      "description": "Upper Voltage Limit",
+      "unit": "p.u.",
+      "type": "DOUBLE"
+    },
+    "ushnm": {
+      "value": 6.0,
+      "description": "Rated Voltage",
+      "unit": "kV",
+      "type": "DOUBLE"
+    },
+    "xmair": {
+      "value": 0.0,
+      "description": "Saturated Reactance",
+      "unit": "p.u.",
+      "type": "DOUBLE"
+    },
+    "xrea": {
+      "value": 1.5,
+      "description": "Layout Parameter (per Step): Reactance",
+      "unit": "Ohm",
+      "type": "DOUBLE"
+    },
+    "xreapu": {
+      "value": 1.0,
+      "description": "Linear Reactance",
+      "unit": "p.u.",
+      "type": "DOUBLE"
+    },
+    "xsatFrolich": {
+      "value": 0.0,
+      "description": "Frolich equation saturated reactance (p.u.)",
+      "unit": " ",
+      "type": "DOUBLE"
+    }
+  },
+  "project": "VeraGrid Native ElmShnt 20261113"
+}

@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""Manual-derived fixtures, not native PSS/E exports or simulator equivalence."""
+"""Format fixtures, not native PSS/E exports or simulator equivalence."""
 import pytest
 from VeraGridEngine.IO.raw.gcp_parser import parse_gcp, read_gcp
 from VeraGridEngine.IO.raw.seq_parser import parse_seq
@@ -210,7 +210,7 @@ def test_rop_incomplete_curve_does_not_swallow_next_section() -> None:
 
 @pytest.mark.parametrize('longitude', ("79°30'36W", '-79 -30 -36', '79.51W', '-79.51,,,'))
 def test_loc_manual_dms_equivalents(longitude: str) -> None:
-    """All four coordinate notations in the manuals yield the same angle."""
+    """All four coordinate notations yield the same angle."""
     result = parse_loc(f'1,{longitude},40,0,1')
     assert result.records[0].status == RecordStatus.VALID
     assert result.records[0].points[0].x == pytest.approx(-79.51)
@@ -320,7 +320,7 @@ def test_rop_invalid_domains(section: RopSection, payload: str) -> None:
 
 
 def test_loc_whitespace_example_and_node_offsets() -> None:
-    """Representative DataFormats 36 example coordinates and relative offsets."""
+    """Representative version-36 coordinates and relative offsets."""
     result = parse_loc('BUSES\nGEOPHYSICAL\n101 73.971254W 42.533109N 90 1.20\nBRANCHES\nGEOPHYSICAL\n101 151 T1 73.970356W 42.533026N 73.970356W 42.528558N\nNODES\n1,2,300,200')
     assert result.records[0].points[0].x == -73.971254
     assert result.records[0].rotation == 90

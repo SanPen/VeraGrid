@@ -8,9 +8,12 @@ from VeraGridEngine.Simulations.ContinuationPowerFlow import *
 from VeraGridEngine.Simulations.Stochastic import *
 from VeraGridEngine.Simulations.PowerFlow import *
 from VeraGridEngine.Simulations.PowerFlow3ph import *
+from VeraGridEngine.Simulations.Harmonics3phase import *
 from VeraGridEngine.Simulations.ShortCircuitStudies import *
+from VeraGridEngine.Simulations.ProtectionCoordination import *
 from VeraGridEngine.Simulations.StateEstimation import *
 from VeraGridEngine.Simulations.OPF import *
+from VeraGridEngine.Simulations.Sddp import *
 from VeraGridEngine.Simulations.LinearFactors import *
 from VeraGridEngine.Simulations.ContingencyAnalysis import *
 from VeraGridEngine.Simulations.ATC import *

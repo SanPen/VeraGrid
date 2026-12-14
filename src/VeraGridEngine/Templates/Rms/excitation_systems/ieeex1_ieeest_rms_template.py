@@ -305,7 +305,7 @@ def configure_ieeest_block(
     )
 
 
-def _quadratic_saturation_coefficients(
+def quadratic_saturation_coefficients(
     e1: Expr,
     se1: Expr,
     e2: Expr,
@@ -371,7 +371,7 @@ def get_ieeex1_rms_template(
     vref0_var: Var = _add_parameter(block, vfactory, "vref0", None)
     se_diag_ref_var: Var = _add_parameter(block, vfactory, "Se_diag_ref", None)
     diag_eps_expr: Expr = sym.Const(1.0e-8)
-    saturation_coefficients: tuple[Expr, Expr] = _quadratic_saturation_coefficients(
+    saturation_coefficients: tuple[Expr, Expr] = quadratic_saturation_coefficients(
         e1_var,
         se1_var,
         e2_var,

@@ -1,0 +1,476 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.excitation_systems.dc_exciter &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.excitation_systems.dc_exciter</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.excitation_systems.dc_exciter</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Shared rotating-exciter field circuits with explicit sensing, saturation and limits.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.excitation_systems.ieeex1_ieeest_rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">quadratic_saturation_coefficients</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Const</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="DcExciterKind">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_systems.html#VeraGridEngine.Templates.Rms.excitation_systems.dc_exciter.DcExciterKind">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DcExciterKind</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Physical differences in the voltage regulator and field circuit.&quot;&quot;&quot;</span>
+    <span class="n">TYPE1</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">COMPENSATED_TYPE1</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">DC1A</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="n">DC2</span> <span class="o">=</span> <span class="mi">4</span>
+    <span class="n">DC2A</span> <span class="o">=</span> <span class="mi">5</span>
+    <span class="n">TYPE2</span> <span class="o">=</span> <span class="mi">6</span>
+    <span class="n">COMPENSATED_TYPE2</span> <span class="o">=</span> <span class="mi">7</span>
+    <span class="n">TYPE2A</span> <span class="o">=</span> <span class="mi">8</span>
+    <span class="n">BRUSHLESS</span> <span class="o">=</span> <span class="mi">9</span>
+    <span class="n">LIMITED_TYPE1</span> <span class="o">=</span> <span class="mi">10</span>
+    <span class="n">BOUNDED_FIXED_SUPPLY</span> <span class="o">=</span> <span class="mi">11</span>
+    <span class="n">BOUNDED_TERMINAL_SUPPLY</span> <span class="o">=</span> <span class="mi">12</span></div>
+
+
+
+<div class="viewcode-block" id="RotatingLimiterLocation">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_systems.html#VeraGridEngine.Templates.Rms.excitation_systems.dc_exciter.RotatingLimiterLocation">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RotatingLimiterLocation</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Additive error signal or takeover gate after phase compensation.&quot;&quot;&quot;</span>
+    <span class="n">SUMMATION</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">TAKEOVER_GATE</span> <span class="o">=</span> <span class="mi">2</span></div>
+
+
+
+<div class="viewcode-block" id="DcExciterParameters">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_systems.html#VeraGridEngine.Templates.Rms.excitation_systems.dc_exciter.DcExciterParameters">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DcExciterParameters</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Physical coefficients and optional operating-point rheostat calibration.&quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;tr&#39;</span><span class="p">,</span><span class="s1">&#39;ka&#39;</span><span class="p">,</span><span class="s1">&#39;ta&#39;</span><span class="p">,</span><span class="s1">&#39;tb&#39;</span><span class="p">,</span><span class="s1">&#39;tc&#39;</span><span class="p">,</span><span class="s1">&#39;vrmax&#39;</span><span class="p">,</span><span class="s1">&#39;vrmin&#39;</span><span class="p">,</span><span class="s1">&#39;ke&#39;</span><span class="p">,</span><span class="s1">&#39;te&#39;</span><span class="p">,</span><span class="s1">&#39;kf&#39;</span><span class="p">,</span><span class="s1">&#39;tf&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;e1&#39;</span><span class="p">,</span><span class="s1">&#39;se1&#39;</span><span class="p">,</span><span class="s1">&#39;e2&#39;</span><span class="p">,</span><span class="s1">&#39;se2&#39;</span><span class="p">,</span><span class="s1">&#39;initial_field_voltage&#39;</span><span class="p">,</span><span class="s1">&#39;tf2&#39;</span><span class="p">,</span><span class="s1">&#39;tf3&#39;</span><span class="p">,</span><span class="s1">&#39;field_min&#39;</span><span class="p">,</span><span class="s1">&#39;field_max&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.02</span><span class="p">,</span> <span class="n">ka</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">100.0</span><span class="p">,</span> <span class="n">ta</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.05</span><span class="p">,</span>
+                 <span class="n">tb</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.2</span><span class="p">,</span> <span class="n">tc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.1</span><span class="p">,</span> <span class="n">vrmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mf">5.0</span><span class="p">,</span>
+                 <span class="n">vrmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">ke</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">te</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.5</span><span class="p">,</span>
+                 <span class="n">kf</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.05</span><span class="p">,</span> <span class="n">tf</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">e1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3.0</span><span class="p">,</span>
+                 <span class="n">se1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.1</span><span class="p">,</span> <span class="n">e2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">4.0</span><span class="p">,</span> <span class="n">se2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.3</span><span class="p">,</span>
+                 <span class="n">initial_field_voltage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">tf2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">tf3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+                 <span class="n">field_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">field_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">999.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store coefficients; construction validates their physical domains.</span>
+
+<span class="sd">        :param tr: Voltage-transducer lag in seconds; zero is instantaneous.</span>
+<span class="sd">        :param ka: Positive regulator gain.</span>
+<span class="sd">        :param ta: Regulator lag in seconds; zero is instantaneous.</span>
+<span class="sd">        :param tb: Phase-compensator lag in seconds; zero requires zero lead.</span>
+<span class="sd">        :param tc: Phase-compensator lead in seconds.</span>
+<span class="sd">        :param vrmax: Upper regulator capability, or None to derive it at e2.</span>
+<span class="sd">        :param vrmin: Lower regulator capability, superseded by symmetric derived limits.</span>
+<span class="sd">        :param ke: Field resistance coefficient, or None for slow rheostat calibration.</span>
+<span class="sd">        :param te: Positive exciter field time constant, in seconds.</span>
+<span class="sd">        :param kf: Nonnegative field-voltage rate feedback gain.</span>
+<span class="sd">        :param tf: Positive rate-feedback time constant, in seconds.</span>
+<span class="sd">        :param e1: First field-voltage saturation sample.</span>
+<span class="sd">        :param se1: Saturation factor at the first sample.</span>
+<span class="sd">        :param e2: Second field-voltage saturation sample.</span>
+<span class="sd">        :param se2: Saturation factor at the second sample.</span>
+<span class="sd">        :param initial_field_voltage: Field-voltage initialization seed in per unit.</span>
+<span class="sd">        :param tf2: Second regulator-feedback filter time constant, when present.</span>
+<span class="sd">        :param tf3: Brushless field-current feedback lead time in seconds.</span>
+<span class="sd">        :param field_min: External output lower bound for limited type 1, or field-memory lower stop for bounded circuits.</span>
+<span class="sd">        :param field_max: Field-memory upper stop for the bounded rotating circuits.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tr</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ka</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ka</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ta</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ta</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tb</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tb</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tc</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vrmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">vrmax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vrmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vrmin</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ke</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">ke</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">te</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">te</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kf</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kf</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tf</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tf</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">e1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">e1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">se1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">se1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">e2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">e2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">se2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">se2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">initial_field_voltage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">initial_field_voltage</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tf2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tf2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tf3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tf3</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">field_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">field_min</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">field_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">field_max</span></div>
+
+
+
+<div class="viewcode-block" id="build_dc_exciter">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_systems.html#VeraGridEngine.Templates.Rms.excitation_systems.dc_exciter.build_dc_exciter">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_dc_exciter</span><span class="p">(</span><span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="n">DcExciterKind</span><span class="p">,</span>
+                      <span class="n">parameters</span><span class="p">:</span> <span class="n">DcExciterParameters</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                      <span class="n">minimum_location</span><span class="p">:</span> <span class="n">RotatingLimiterLocation</span> <span class="o">=</span> <span class="n">RotatingLimiterLocation</span><span class="o">.</span><span class="n">SUMMATION</span><span class="p">,</span>
+                      <span class="n">maximum_location</span><span class="p">:</span> <span class="n">RotatingLimiterLocation</span> <span class="o">=</span> <span class="n">RotatingLimiterLocation</span><span class="o">.</span><span class="n">SUMMATION</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Assemble the field-controlled exciter from shared physical stages.</span>
+
+<span class="sd">    Inputs are compensated voltage, voltage reference, additive stabilizing</span>
+<span class="sd">    voltage, underexcitation signal and actual terminal-voltage magnitude.</span>
+<span class="sd">    Outputs are field voltage and the pre-limiter regulator demand. A caller</span>
+<span class="sd">    without a high-value limiter connects its underexcitation input to that</span>
+<span class="sd">    demand, disabling the gate exactly without an artificial negative constant.</span>
+
+<span class="sd">    Saturation is the excess field voltage B*max(Efd-A,0)**2, fitted to the</span>
+<span class="sd">    samples E1*S(E1) and E2*S(E2). Zero saturation factors remove the nonlinear</span>
+<span class="sd">    branch structurally. Most structures expose field memory directly; the</span>
+<span class="sd">    externally limited type-1 structure instead clips delivered voltage while</span>
+<span class="sd">    rate feedback samples internal memory and field losses sample delivered</span>
+<span class="sd">    voltage. Regulator limits act on the regulator state, before the</span>
+<span class="sd">    exciter field integrator, with directional non-windup recovery.</span>
+
+<span class="sd">    The optional rheostat calibration is frozen at initialization: the regulator</span>
+<span class="sd">    supplies one tenth of its upper capability at the initial field voltage.</span>
+<span class="sd">    The resulting field coefficient remains constant during disturbances.</span>
+<span class="sd">    Automatic capability uses the second saturation sample and</span>
+<span class="sd">    any specified positive field coefficient. It produces symmetric limits.</span>
+
+<span class="sd">    Bounded rotating circuits append a sixth maximum-excitation port. Both</span>
+<span class="sd">    limiter signals can sum before compensation or take over through sequential</span>
+<span class="sd">    high/low gates after compensation. Their field memory has explicit lower</span>
+<span class="sd">    and upper travel stops. Capability can be independently supplied or follow</span>
+<span class="sd">    actual terminal voltage. Inspection outputs expose pre-gate demand so absent</span>
+<span class="sd">    takeover controllers can be bypassed exactly. Saturation samples may be</span>
+<span class="sd">    provided in either voltage order when capability is explicit.</span>
+
+<span class="sd">    Zero sensing/regulator/phase-compensation lags become exact algebraic</span>
+<span class="sd">    equations; positive lags own one state each. Neither the field circuit nor</span>
+<span class="sd">    rate feedback is approximated by an arbitrarily small time constant.</span>
+
+<span class="sd">    :param vf: Shared native symbolic variable factory.</span>
+<span class="sd">    :param name: Unique instance label.</span>
+<span class="sd">    :param kind: Explicit physical regulator/limiter structure.</span>
+<span class="sd">    :param parameters: Coefficients, or physical construction defaults.</span>
+<span class="sd">    :param minimum_location: Additive or high-value takeover location for bounded rotating circuits.</span>
+<span class="sd">    :param maximum_location: Additive or low-value takeover location for bounded rotating circuits.</span>
+<span class="sd">    :return: Native controller with a square internal equation system.</span>
+<span class="sd">    :raises ValueError: Invalid coefficient domain or undefined calibration.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">p</span><span class="p">:</span> <span class="n">DcExciterParameters</span> <span class="o">=</span> <span class="n">DcExciterParameters</span><span class="p">()</span> <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">parameters</span>
+    <span class="n">bounded_field</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">BOUNDED_FIXED_SUPPLY</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">BOUNDED_TERMINAL_SUPPLY</span><span class="p">)</span>
+    <span class="n">source_order_independent</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">TYPE1</span><span class="p">,</span> <span class="n">DcExciterKind</span><span class="o">.</span><span class="n">TYPE2</span><span class="p">,</span>
+                                              <span class="n">DcExciterKind</span><span class="o">.</span><span class="n">COMPENSATED_TYPE1</span><span class="p">,</span>
+                                              <span class="n">DcExciterKind</span><span class="o">.</span><span class="n">DC1A</span><span class="p">,</span> <span class="n">DcExciterKind</span><span class="o">.</span><span class="n">DC2A</span><span class="p">)</span>
+    <span class="n">samples_ordered</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">((</span><span class="n">p</span><span class="o">.</span><span class="n">e1</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">e2</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">e2</span><span class="o">-</span><span class="n">p</span><span class="o">.</span><span class="n">e1</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">se2</span><span class="o">*</span><span class="n">p</span><span class="o">.</span><span class="n">e2</span><span class="o">-</span><span class="n">p</span><span class="o">.</span><span class="n">se1</span><span class="o">*</span><span class="n">p</span><span class="o">.</span><span class="n">e1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+                             <span class="k">if</span> <span class="n">bounded_field</span> <span class="ow">or</span> <span class="n">source_order_independent</span>
+                             <span class="k">else</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">e2</span> <span class="o">&gt;</span> <span class="n">p</span><span class="o">.</span><span class="n">e1</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">se2</span><span class="o">*</span><span class="n">p</span><span class="o">.</span><span class="n">e2</span> <span class="o">&gt;</span> <span class="n">p</span><span class="o">.</span><span class="n">se1</span><span class="o">*</span><span class="n">p</span><span class="o">.</span><span class="n">e1</span><span class="p">))</span>
+    <span class="n">coefficients</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">tr</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">ka</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">ta</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tb</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tc</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">vrmin</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">te</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">kf</span><span class="p">,</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">tf</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">e1</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">se1</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">e2</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">se2</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">initial_field_voltage</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tf2</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tf3</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">field_min</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">field_max</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">coefficients</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;DC excitation coefficients must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">tr</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">ta</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tb</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tc</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">kf</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">e1</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">se1</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">e2</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">se2</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">ka</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">te</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tf</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;DC excitation gains/times/saturation samples have invalid domains&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">p</span><span class="o">.</span><span class="n">ke</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">ke</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Field coefficient must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">p</span><span class="o">.</span><span class="n">tb</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">tc</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">TYPE1</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">TYPE2</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">LIMITED_TYPE1</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;An instantaneous phase compensator requires zero lead&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">TYPE2</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">COMPENSATED_TYPE2</span><span class="p">)</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">tf2</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Regulator-feedback filtering requires a positive second time constant&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">DcExciterKind</span><span class="o">.</span><span class="n">BRUSHLESS</span> <span class="ow">and</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">tf2</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tf3</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Brushless feedback requires nonnegative secondary time constants&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">DcExciterKind</span><span class="o">.</span><span class="n">LIMITED_TYPE1</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">field_min</span> <span class="o">&gt;=</span> <span class="n">p</span><span class="o">.</span><span class="n">e2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;External field-output upper limit must exceed its lower limit&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">bounded_field</span> <span class="ow">and</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">field_max</span> <span class="o">&lt;=</span> <span class="n">p</span><span class="o">.</span><span class="n">field_min</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">minimum_location</span><span class="p">,</span><span class="n">RotatingLimiterLocation</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">maximum_location</span><span class="p">,</span><span class="n">RotatingLimiterLocation</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Bounded rotating field requires ordered stops and explicit limiter locations&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">bounded_field</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">vrmax</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">e2</span> <span class="o">&lt;=</span> <span class="n">p</span><span class="o">.</span><span class="n">e1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Automatic bounded-field capability requires increasing voltage samples&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">se1</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">se2</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">samples_ordered</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Enabled saturation requires increasing voltage and excess-field samples&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">upper</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">e2</span><span class="o">*</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">se2</span><span class="o">+</span><span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">0.0</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">ke</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">p</span><span class="o">.</span><span class="n">ke</span><span class="p">))</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">vrmax</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">p</span><span class="o">.</span><span class="n">vrmax</span>
+    <span class="n">lower</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="n">upper</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">vrmax</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">p</span><span class="o">.</span><span class="n">vrmin</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">upper</span><span class="p">)</span> <span class="ow">or</span> <span class="n">upper</span> <span class="o">&lt;=</span> <span class="n">lower</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;DC excitation upper capability must exceed lower capability&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">p</span><span class="o">.</span><span class="n">ke</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">initial_field_voltage</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Rheostat calibration requires a nonzero initial field voltage&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">DC1A</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">COMPENSATED_TYPE2</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">TYPE2A</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">BRUSHLESS</span><span class="p">)</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">initial_field_voltage</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;This field circuit does not permit negative field voltage&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">control</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vf</span><span class="p">,</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">sensing_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">DcExciterKind</span><span class="o">.</span><span class="n">LIMITED_TYPE1</span> <span class="k">else</span> <span class="n">p</span><span class="o">.</span><span class="n">tr</span>
+    <span class="n">tr</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TR&#39;</span><span class="p">,</span><span class="n">sensing_time</span><span class="p">)</span>
+    <span class="n">ka</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KA&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">ka</span><span class="p">)</span>
+    <span class="n">ta</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TA&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">ta</span><span class="p">)</span>
+    <span class="n">tb</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TB&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tb</span><span class="p">)</span>
+    <span class="n">tc</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TC&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tc</span><span class="p">)</span>
+    <span class="n">vmax</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VRMAX&#39;</span><span class="p">,</span><span class="n">upper</span><span class="p">)</span>
+    <span class="n">vmin</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VRMIN&#39;</span><span class="p">,</span><span class="n">lower</span><span class="p">)</span>
+    <span class="n">te</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TE&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">te</span><span class="p">)</span>
+    <span class="n">kf</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KF&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">kf</span><span class="p">)</span>
+    <span class="n">tf</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TF1&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tf</span><span class="p">)</span>
+    <span class="n">e1</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;E1&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">e1</span><span class="p">)</span>
+    <span class="n">s1</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;SE1&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">se1</span><span class="p">)</span>
+    <span class="n">e2</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;E2&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">e2</span><span class="p">)</span>
+    <span class="n">s2</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;SE2&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">se2</span><span class="p">)</span>
+    <span class="n">initial_field</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;Efd0Pu&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">initial_field_voltage</span><span class="p">)</span>
+    <span class="n">initial_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;Us0Pu&#39;</span><span class="p">,</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">field</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">((</span><span class="s1">&#39;FieldInternalPu_&#39;</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">DcExciterKind</span><span class="o">.</span><span class="n">LIMITED_TYPE1</span> <span class="k">else</span> <span class="s1">&#39;EfdPu_&#39;</span><span class="p">)</span><span class="o">+</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">field_voltage</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">DcExciterKind</span><span class="o">.</span><span class="n">LIMITED_TYPE1</span><span class="p">:</span>
+        <span class="n">field_min</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;EFDMIN&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">field_min</span><span class="p">)</span>
+        <span class="n">field_voltage</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;EfdPu&#39;</span><span class="p">,</span><span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">field</span><span class="p">,</span><span class="n">field_min</span><span class="p">,</span><span class="n">e2</span><span class="p">),</span><span class="n">initial_field</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">field_voltage</span> <span class="o">=</span> <span class="n">field</span>
+    <span class="n">loss</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">initial_loss</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">se1</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">se2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">loss</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">initial_loss</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">threshold</span><span class="p">:</span> <span class="n">Expr</span>
+        <span class="n">gain</span><span class="p">:</span> <span class="n">Expr</span>
+        <span class="k">if</span> <span class="n">bounded_field</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">e1</span> <span class="o">&gt;</span> <span class="n">p</span><span class="o">.</span><span class="n">e2</span><span class="p">:</span>
+            <span class="c1"># The physical fit accepts either sample order while retaining named coefficients.</span>
+            <span class="n">threshold</span><span class="p">,</span><span class="n">gain</span> <span class="o">=</span> <span class="n">quadratic_saturation_coefficients</span><span class="p">(</span><span class="n">e2</span><span class="p">,</span><span class="n">s2</span><span class="p">,</span><span class="n">e1</span><span class="p">,</span><span class="n">s1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">threshold</span><span class="p">,</span><span class="n">gain</span> <span class="o">=</span> <span class="n">quadratic_saturation_coefficients</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span><span class="n">s1</span><span class="p">,</span><span class="n">e2</span><span class="p">,</span><span class="n">s2</span><span class="p">)</span>
+        <span class="n">loss</span> <span class="o">=</span> <span class="n">gain</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">field_voltage</span><span class="o">-</span><span class="n">threshold</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span>
+        <span class="n">initial_loss</span> <span class="o">=</span> <span class="n">gain</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">initial_field</span><span class="o">-</span><span class="n">threshold</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span>
+        <span class="k">if</span> <span class="n">source_order_independent</span><span class="p">:</span>
+            <span class="n">loss</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">field_voltage</span><span class="p">)</span> <span class="o">*</span> <span class="n">loss</span>
+            <span class="n">initial_loss</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">initial_field</span><span class="p">)</span> <span class="o">*</span> <span class="n">initial_loss</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">ke</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;KE_&#39;</span><span class="o">+</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">ke</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># The rheostat is adjusted once at the operating point, not continuously.</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">ke</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">ke</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">vmax</span><span class="o">/</span><span class="n">Const</span><span class="p">(</span><span class="mf">10.0</span><span class="p">)</span><span class="o">-</span><span class="n">initial_loss</span><span class="p">)</span><span class="o">/</span><span class="n">initial_field</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">ke</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">ke</span><span class="p">)</span>
+    <span class="n">initial_regulator</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">ke</span><span class="o">*</span><span class="n">initial_field</span><span class="o">+</span><span class="n">initial_loss</span>
+    <span class="n">initial_demand</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">initial_regulator</span><span class="o">/</span><span class="n">ka</span>
+    <span class="n">sensed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;UsPu&#39;</span><span class="p">,</span><span class="n">initial_voltage</span><span class="p">)</span>
+    <span class="n">reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;UsRefPu&#39;</span><span class="p">,</span><span class="n">initial_voltage</span><span class="o">+</span><span class="n">initial_demand</span><span class="p">)</span>
+    <span class="n">supplementary</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;VsPu&#39;</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">gated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">DC1A</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">DC2A</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">bounded_field</span> <span class="ow">and</span> <span class="n">minimum_location</span> <span class="o">==</span> <span class="n">RotatingLimiterLocation</span><span class="o">.</span><span class="n">TAKEOVER_GATE</span><span class="p">)</span>
+    <span class="n">underexcitation</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;UelPu&#39;</span><span class="p">,</span><span class="n">initial_demand</span> <span class="k">if</span> <span class="n">gated</span> <span class="k">else</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">terminal</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;VtPu&#39;</span><span class="p">,</span><span class="n">initial_voltage</span><span class="p">)</span>
+    <span class="n">maximum_input</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;OelPu&#39;</span><span class="p">,</span><span class="n">initial_demand</span> <span class="k">if</span> <span class="n">maximum_location</span> <span class="o">==</span> <span class="n">RotatingLimiterLocation</span><span class="o">.</span><span class="n">TAKEOVER_GATE</span> <span class="k">else</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span> <span class="k">if</span> <span class="n">bounded_field</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">measured</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="s1">&#39;MeasuredPu&#39;</span><span class="p">,</span><span class="n">sensed</span><span class="p">,</span><span class="n">tr</span><span class="p">,</span><span class="n">sensing_time</span><span class="p">,</span><span class="n">initial_voltage</span><span class="p">)</span>
+    <span class="n">feedback_source</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="n">feedback_initial</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">regulator_feedback</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">TYPE2</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">COMPENSATED_TYPE2</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">regulator_feedback</span> <span class="ow">or</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">TYPE2A</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">BRUSHLESS</span><span class="p">):</span>
+        <span class="n">feedback_source</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;FeedbackSourcePu_&#39;</span><span class="o">+</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">feedback_initial</span> <span class="o">=</span> <span class="n">initial_regulator</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">feedback_source</span> <span class="o">=</span> <span class="n">field</span>
+        <span class="n">feedback_initial</span> <span class="o">=</span> <span class="n">initial_field</span>
+    <span class="n">rate</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">washout</span><span class="p">(</span><span class="s1">&#39;RatePu&#39;</span><span class="p">,</span><span class="n">feedback_source</span><span class="p">,</span><span class="n">tf</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tf</span><span class="p">,</span><span class="n">kf</span><span class="o">/</span><span class="n">tf</span><span class="p">,</span><span class="n">feedback_initial</span><span class="p">)</span>
+    <span class="n">feedback</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="k">if</span> <span class="n">regulator_feedback</span><span class="p">:</span>
+        <span class="n">tf2</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TF2&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tf2</span><span class="p">)</span>
+        <span class="n">feedback</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="s1">&#39;FeedbackPu&#39;</span><span class="p">,</span><span class="n">rate</span><span class="p">,</span><span class="n">tf2</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tf2</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">DcExciterKind</span><span class="o">.</span><span class="n">BRUSHLESS</span><span class="p">:</span>
+        <span class="n">tf2</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TF2&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tf2</span><span class="p">)</span>
+        <span class="n">tf3</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TF3&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tf3</span><span class="p">)</span>
+        <span class="c1"># Disabling the second lag also disables its numerator, irrespective of</span>
+        <span class="c1"># the stored lead setting; it never creates an improper differentiator.</span>
+        <span class="n">feedback</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lead_lag</span><span class="p">(</span><span class="s1">&#39;FeedbackPu&#39;</span><span class="p">,</span><span class="n">rate</span><span class="p">,</span><span class="n">tf3</span><span class="p">,</span><span class="n">tf2</span><span class="p">,</span><span class="mf">0.0</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">tf2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">p</span><span class="o">.</span><span class="n">tf3</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tf2</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">feedback</span> <span class="o">=</span> <span class="n">rate</span>
+    <span class="n">error</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">reference</span><span class="o">+</span><span class="n">supplementary</span><span class="o">-</span><span class="n">measured</span><span class="o">-</span><span class="n">feedback</span>
+    <span class="k">if</span> <span class="n">gated</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">error</span><span class="o">+</span><span class="n">underexcitation</span>
+    <span class="k">if</span> <span class="n">maximum_input</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">maximum_location</span> <span class="o">==</span> <span class="n">RotatingLimiterLocation</span><span class="o">.</span><span class="n">SUMMATION</span><span class="p">:</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">error</span><span class="o">+</span><span class="n">maximum_input</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">lead</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">TYPE1</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">TYPE2</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">BRUSHLESS</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">LIMITED_TYPE1</span><span class="p">):</span>
+        <span class="n">lead</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;LeadPu&#39;</span><span class="p">,</span><span class="n">error</span><span class="p">,</span><span class="n">initial_demand</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">lead</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lead_lag</span><span class="p">(</span><span class="s1">&#39;LeadPu&#39;</span><span class="p">,</span><span class="n">error</span><span class="p">,</span><span class="n">tc</span><span class="p">,</span><span class="n">tb</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tc</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tb</span><span class="p">,</span><span class="n">initial_demand</span><span class="p">)</span>
+    <span class="n">demand</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">lead</span><span class="p">,</span><span class="n">underexcitation</span><span class="p">)</span> <span class="k">if</span> <span class="n">gated</span> <span class="k">else</span> <span class="n">lead</span>
+    <span class="n">minimum_gate</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">bounded_field</span><span class="p">:</span>
+        <span class="n">minimum_gate</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;MinimumGatePu&#39;</span><span class="p">,</span><span class="n">demand</span><span class="p">,</span><span class="n">initial_demand</span><span class="p">)</span>
+        <span class="n">demand</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">minimum_gate</span><span class="p">,</span><span class="n">maximum_input</span><span class="p">)</span> <span class="k">if</span> <span class="n">maximum_input</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">maximum_location</span> <span class="o">==</span> <span class="n">RotatingLimiterLocation</span><span class="o">.</span><span class="n">TAKEOVER_GATE</span> <span class="k">else</span> <span class="n">minimum_gate</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">scaled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">DC2</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">DC2A</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">BOUNDED_TERMINAL_SUPPLY</span><span class="p">)</span>
+    <span class="n">lower_limit</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">vmin</span><span class="o">*</span><span class="n">terminal</span> <span class="k">if</span> <span class="n">scaled</span> <span class="k">else</span> <span class="n">vmin</span>
+    <span class="n">upper_limit</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">vmax</span><span class="o">*</span><span class="n">terminal</span> <span class="k">if</span> <span class="n">scaled</span> <span class="k">else</span> <span class="n">vmax</span>
+    <span class="n">regulator_state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="s1">&#39;RegulatorStatePu&#39;</span><span class="p">,</span><span class="n">ka</span><span class="o">*</span><span class="n">demand</span><span class="p">,</span><span class="n">ta</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">ta</span><span class="p">,</span><span class="n">initial_regulator</span><span class="p">,</span>
+        <span class="n">lower_limit</span><span class="p">,</span><span class="n">upper_limit</span><span class="p">)</span>
+    <span class="c1"># Network events can move a voltage-dependent bound across a continuous</span>
+    <span class="c1"># state instantly. The bridge must respect the new capability immediately.</span>
+    <span class="n">regulator</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;RegulatorPu&#39;</span><span class="p">,</span>
+        <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">regulator_state</span><span class="p">,</span><span class="n">lower_limit</span><span class="p">,</span><span class="n">upper_limit</span><span class="p">),</span><span class="n">initial_regulator</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">regulator_feedback</span> <span class="ow">or</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">TYPE2A</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">BRUSHLESS</span><span class="p">):</span>
+        <span class="c1"># Feedback senses the bounded regulator for type 2, and the excitation</span>
+        <span class="c1"># machine&#39;s field-current equivalent for type 2A.</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">feedback_source</span><span class="p">)</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">feedback_source</span><span class="o">-</span><span class="p">(</span><span class="n">regulator</span> <span class="k">if</span> <span class="n">regulator_feedback</span> <span class="k">else</span> <span class="n">ke</span><span class="o">*</span><span class="n">field</span><span class="o">+</span><span class="n">loss</span><span class="p">))</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">feedback_source</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_regulator</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">derivative</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">regulator</span><span class="o">-</span><span class="n">ke</span><span class="o">*</span><span class="n">field_voltage</span><span class="o">-</span><span class="n">loss</span><span class="p">)</span><span class="o">/</span><span class="n">te</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">DC1A</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">COMPENSATED_TYPE2</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">TYPE2A</span><span class="p">,</span><span class="n">DcExciterKind</span><span class="o">.</span><span class="n">BRUSHLESS</span><span class="p">):</span>
+        <span class="c1"># This field circuit has a lower stop only, not a symmetric saturation.</span>
+        <span class="n">derivative</span> <span class="o">=</span> <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span><span class="o">-</span><span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span><span class="o">-</span><span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">field</span><span class="p">))</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="o">-</span><span class="n">derivative</span><span class="p">))</span><span class="o">*</span><span class="n">derivative</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">bounded_field</span><span class="p">:</span>
+        <span class="n">field_lower</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VEMIN&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">field_min</span><span class="p">)</span>
+        <span class="n">field_upper</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VEMAX&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">field_max</span><span class="p">)</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">field</span><span class="p">,</span><span class="n">derivative</span><span class="p">,</span><span class="n">initial_field</span><span class="p">,</span><span class="n">field_lower</span><span class="p">,</span><span class="n">field_upper</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">control</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">field</span><span class="p">,</span><span class="n">derivative</span><span class="p">,</span><span class="n">initial_field</span><span class="p">)</span>
+    <span class="n">outputs</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span><span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">field_voltage</span><span class="p">,</span><span class="n">lead</span><span class="p">,</span><span class="n">minimum_gate</span><span class="p">)</span> <span class="k">if</span> <span class="n">minimum_gate</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">(</span><span class="n">field_voltage</span><span class="p">,</span><span class="n">lead</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">control</span><span class="o">.</span><span class="n">finish</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span><span class="s1">&#39;Field-controlled rotating exciter with quadratic saturation and rate feedback&#39;</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

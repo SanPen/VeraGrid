@@ -406,6 +406,8 @@ class MultiVerse:
 
         reparented_children: list[ScenarioNode] = list()
         for grandchild, full_grid in rebased_grandchildren:
+            # Build the new delta against the merged parent, not the removed child.
+            grandchild.parent = parent
             delta = self._build_delta_from_composed(node=grandchild, composed=full_grid)
             self._store_node_circuit_and_diagrams(node=grandchild, stored_circuit=delta)
             grandchild.parent = None

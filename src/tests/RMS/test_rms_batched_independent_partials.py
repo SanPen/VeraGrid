@@ -96,21 +96,28 @@ def test_raw_partials_reconstruct_existing_backward_euler_jacobian(problem_class
         np.testing.assert_allclose(
             problem._j23_fn(x, dx, problem._variable_parameters_values,
                             problem._constant_params, 0.0).toarray(), j23.toarray())
+    from VeraGridEngine.Utils.Sparse.csc_numba import as_csc, csc_from_coo, csc_stack_2x2, csc_vstack_numba
+
     np.testing.assert_allclose(
         problem.evaluate_equation_jacobian(x, dx).toarray(),
-        sparse.bmat([[j11, j12], [j21, j22]], format="csc").toarray(),
+        csc_stack_2x2(as_csc(j11), as_csc(j12), as_csc(j21), as_csc(j22)).toarray(),
         rtol=1e-10, atol=1e-10,
     )
     bases = [problem.uid2idx_vars[var.base_var.uid] for var in problem._diff_vars]
-    derivative_map = sparse.csc_matrix(
-        (np.ones(len(bases)), (np.arange(len(bases)), bases)),
-        shape=(len(bases), len(x)),
+    derivative_map = csc_from_coo(
+        len(bases), len(x),
+        np.arange(len(bases), dtype=np.int32),
+        np.asarray(bases, dtype=np.int32),
+        np.ones(len(bases), dtype=np.float64),
+        dtype=np.float64,
     )
     alpha = 100.0
-    reconstructed = (sparse.bmat([[j11, j12], [j21, j22]], format="csc")
-                     + alpha * sparse.vstack([j13, j23], format="csc") @ derivative_map)
+    reconstructed = (
+        csc_stack_2x2(as_csc(j11), as_csc(j12), as_csc(j21), as_csc(j22))
+        + alpha * csc_vstack_numba([as_csc(j13), as_csc(j23)]) @ derivative_map
+    )
     b11, b12, b21, b22 = problem.evaluate_jacobian_blocks(x, dx, 1.0 / alpha)
-    chained = sparse.bmat([[b11, b12], [b21, b22]], format="csc")
+    chained = csc_stack_2x2(as_csc(b11), as_csc(b12), as_csc(b21), as_csc(b22))
 
     assert j23.nnz > 0
     expected = (reconstructed if problem_class is not RmsProblemDae else

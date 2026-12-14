@@ -5,6 +5,7 @@
 from pathlib import Path
 import zipfile
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -111,7 +112,7 @@ def test_write_ucte_exports_one_parseable_profile_point(tmp_path: Path) -> None:
     export_path: Path = tmp_path / "grid_t1.uct"
     export_logger: Logger = Logger()
 
-    write_ucte(file_name=str(export_path), circuit=grid, t_idx=1, logger=export_logger)
+    write_ucte(file_name=str(export_path), circuit=grid, t_idx=1, logger=export_logger, scn_idx=0)
 
     imported_logger: Logger = Logger()
     imported_grid: MultiCircuit = open_ucte(str(export_path), logger=imported_logger)
@@ -137,6 +138,28 @@ def test_write_ucte_exports_one_parseable_profile_point(tmp_path: Path) -> None:
     assert get_errors(imported_logger) == []
 
 
+def test_write_ucte_exports_selected_stochastic_scenario(tmp_path: Path) -> None:
+    """UCTE export must read the requested stochastic-scenario profile column."""
+
+    grid: MultiCircuit = build_export_grid()
+    grid.add_scenario(dev.StochasticScenario(name="Alternative", probability=0.5))
+    generator: dev.Generator = grid.get_generators()[0]
+    load: dev.Load = grid.get_loads()[0]
+    generator.P_prof = np.array([[50.0, 150.0], [60.0, 160.0]])
+    generator.Q_prof = np.array([[1.0, 11.0], [2.0, 12.0]])
+    load.P_prof = np.array([[10.0, 110.0], [20.0, 120.0]])
+    load.Q_prof = np.array([[5.0, 15.0], [6.0, 16.0]])
+
+    export_path: Path = tmp_path / "grid_scenario_1.uct"
+    write_ucte(file_name=str(export_path), circuit=grid, t_idx=1, scn_idx=1)
+    imported_grid: MultiCircuit = open_ucte(str(export_path), logger=Logger())
+
+    assert imported_grid.get_generators()[0].P == pytest.approx(160.0)
+    assert imported_grid.get_generators()[0].Q == pytest.approx(12.0)
+    assert imported_grid.get_loads()[0].P == pytest.approx(120.0)
+    assert imported_grid.get_loads()[0].Q == pytest.approx(16.0)
+
+
 def test_save_ucte_batch_zip_exports_all_profile_points(tmp_path: Path) -> None:
     """
     Export every profile point to one ZIP package and verify both members.
@@ -146,7 +169,7 @@ def test_save_ucte_batch_zip_exports_all_profile_points(tmp_path: Path) -> None:
     """
     grid: MultiCircuit = build_export_grid()
     zip_path: Path = tmp_path / "grid_profiles.zip"
-    logger: Logger = save_ucte_batch_zip(circuit=grid, file_name=str(zip_path))
+    logger: Logger = save_ucte_batch_zip(circuit=grid, file_name=str(zip_path), scn_idx=0)
 
     assert zip_path.exists()
     assert get_errors(logger) == []

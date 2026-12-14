@@ -11,8 +11,8 @@ import math
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
-from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _esst3a_fex
-from VeraGridEngine.Templates.Rms.excitation_systems.ieeex1_ieeest_rms_template import _quadratic_saturation_coefficients
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import esst3a_fex
+from VeraGridEngine.Templates.Rms.excitation_systems.ieeex1_ieeest_rms_template import quadratic_saturation_coefficients
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
@@ -66,8 +66,7 @@ def build_ac9c_rotating_exciter_template(
 ) -> RmsModelTemplate:
     """Build the AC9C ``VE`` state, field feedback and rectifier function.
 
-    The Model Library state/parameter list and the archived independent AC9C
-    diagram give ``dVE/dt=(EFE-VFE)/TE``,
+    The archived independent AC9C diagram gives ``dVE/dt=(EFE-VFE)/TE``,
     ``VFE=(KE+SE(VE))*VE+KD*IFD``, the dynamic upper field limit
     ``(VFEMAX-KD*IFD)/(KE+SE(VE))``, and ``EFD=VE*FEX(KC*IFD/VE)``.
     ``EFE`` and ``IFD`` remain explicit host inputs for source gate and machine
@@ -125,7 +124,7 @@ def build_ac9c_rotating_exciter_template(
         first_saturation: Var = control.parameter('SE1', selected.se1)
         second_voltage: Var = control.parameter('E2', selected.e2)
         second_saturation: Var = control.parameter('SE2', selected.se2)
-        saturation_coefficients: tuple[Expr, Expr] = _quadratic_saturation_coefficients(
+        saturation_coefficients: tuple[Expr, Expr] = quadratic_saturation_coefficients(
             first_voltage, first_saturation, second_voltage, second_saturation,
         )
         saturation_start = saturation_coefficients[0]
@@ -195,8 +194,8 @@ def build_ac9c_rotating_exciter_template(
     normalized_current: Expr = sym.safe_divide(
         loading * field_current, field_voltage, Const(1.0),
     )
-    rectifier_factor: Expr = _esst3a_fex(normalized_current)
-    field_output_initial: Expr = Const(selected.ve0) * _esst3a_fex(
+    rectifier_factor: Expr = esst3a_fex(normalized_current)
+    field_output_initial: Expr = Const(selected.ve0) * esst3a_fex(
         Const(selected.kc * selected.ifd0 / selected.ve0),
     )
     field_output: Var = control.algebraic(

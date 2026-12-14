@@ -73,6 +73,14 @@ def get_genqec_rms(vfactory: VarFactory, name: str = "Genqec_rms_template") -> R
     # ______________________________________________________________________________________
     fn = vfactory.add_var('fn')  # system frequency [Hz]
     ws = vfactory.add_var('ws')  # synchronous speed [rad/s]
+    # Machine quantities are in per unit on the generator rating Snom. Every
+    # quantity exchanged with the outside (terminal P/Q with the network, Te
+    # and Tm with the governor) is on the grid base Sbase, so the controls and
+    # their Pmax/Pmin limits keep the grid base and only this block needs the
+    # two bases.
+    Sbase = vfactory.add_var('Sbase')  # grid power base [MVA]
+    Snom = vfactory.add_var('Snom')  # generator rating [MVA]
+    machine_to_system = Snom / Sbase
     M = vfactory.add_var('M')  # inertia constant
     D = vfactory.add_var('D')  # damping (optional)
     Rs = vfactory.add_var('Rs')  # stator resistance
@@ -152,7 +160,7 @@ def get_genqec_rms(vfactory: VarFactory, name: str = "Genqec_rms_template") -> R
     templ.block = Block(
         state_eqs=[
             (omega - vfactory.add_const(1)) * ws,  # dδ/dt
-            (inputs[2] - Te - D * (omega - vfactory.add_const(1))) * (1 / M),  # dω/dt
+            ((inputs[2] - Te) / machine_to_system - D * (omega - vfactory.add_const(1))) * (1 / M),  # dω/dt
             (inputs[3] - Sat * Eq1) / Td0_prime,  # dEq'/dt
             -Sat * Ed1 / Tq0_prime,  # dEd'/dt
             (-Psiq_prime + Iq_sat * Xq_prime_minus_Xl + Ed_prime),  # dPsiq'/dt
@@ -162,13 +170,13 @@ def get_genqec_rms(vfactory: VarFactory, name: str = "Genqec_rms_template") -> R
         algebraic_eqs=[
             Vd - (-inputs[0] * sym.sin(inputs[1] - delta)),  # from input block
             Vq - (inputs[0] * sym.cos(inputs[1] - delta)),  # from input block
-            Pg - (Vd * Id + Vq * Iq),  # from input block
-            Qg - (Vq * Id - Vd * Iq),  # from input block
+            Pg - machine_to_system * (Vd * Id + Vq * Iq),  # system-base terminal power
+            Qg - machine_to_system * (Vq * Id - Vd * Iq),  # system-base terminal power
             Vd - (omega * Ed_2prime_expr + Iq * Xq_2prime_sat - Id * Ra),
             Vq - (omega * Eq_2prime_expr - Id * Xd_2prime_sat - Iq * Ra),
             Psid - (Eq_2prime_expr - Id * Xd_2prime_sat),
             Psiq - (-Ed_2prime_expr - Iq * Xq_2prime_sat),
-            Te - (Psid * Iq - Psiq * Id),
+            Te - machine_to_system * (Psid * Iq - Psiq * Id),  # grid-base torque
 
             Ed1 - (Ed_prime - (Xq - Xq_prime) * (
                     Iq_sat - (Ed_prime - Psiq_prime + Iq_sat * (Xq_prime_minus_Xl)) * Xqaux)),
@@ -192,12 +200,12 @@ def get_genqec_rms(vfactory: VarFactory, name: str = "Genqec_rms_template") -> R
             omega: vfactory.add_const(1),
             delta: sym.atan(
                 (inputs[0] * sym.sin(inputs[1]) + sym.imag(
-                    sym.conj(Pg + 1j * Qg) / sym.conj(inputs[0] * sym.exp(1j * inputs[1]))) * Ra + sym.real(
-                    sym.conj(Pg + 1j * Qg) / sym.conj(inputs[0] * sym.exp(1j * inputs[1]))) *
+                    sym.conj((Pg + 1j * Qg) / machine_to_system) / sym.conj(inputs[0] * sym.exp(1j * inputs[1]))) * Ra + sym.real(
+                    sym.conj((Pg + 1j * Qg) / machine_to_system) / sym.conj(inputs[0] * sym.exp(1j * inputs[1]))) *
                  ((Xq - Xl) / (vfactory.add_const(1) + Sa) + Xl)) /
                 (inputs[0] * sym.cos(inputs[1]) + sym.real(
-                    sym.conj(Pg + 1j * Qg) / sym.conj(inputs[0] * sym.exp(1j * inputs[1]))) * Ra - sym.imag(
-                    sym.conj(Pg + 1j * Qg) / sym.conj(inputs[0] * sym.exp(1j * inputs[1]))) *
+                    sym.conj((Pg + 1j * Qg) / machine_to_system) / sym.conj(inputs[0] * sym.exp(1j * inputs[1]))) * Ra - sym.imag(
+                    sym.conj((Pg + 1j * Qg) / machine_to_system) / sym.conj(inputs[0] * sym.exp(1j * inputs[1]))) *
                  ((Xq - Xl) / (vfactory.add_const(1) + Sa) + Xl))),
 
             # Saturated Resistances
@@ -207,8 +215,8 @@ def get_genqec_rms(vfactory: VarFactory, name: str = "Genqec_rms_template") -> R
             # Terminal Voltages and Intensities in dq frame
             Vd: -(inputs[0] * sym.sin(inputs[1] - delta)),
             Vq: (inputs[0] * sym.cos(inputs[1] - delta)),
-            Id: (Pg * Vd + Qg * Vq) / (Vd ** 2 + Vq ** 2),
-            Iq: (Pg * Vq - Qg * Vd) / (Vd ** 2 + Vq ** 2),
+            Id: (Pg * Vd + Qg * Vq) / (machine_to_system * (Vd ** 2 + Vq ** 2)),
+            Iq: (Pg * Vq - Qg * Vd) / (machine_to_system * (Vd ** 2 + Vq ** 2)),
 
             # We initialize the states Eq', Ed', Psid', Psiq'
             Psid_prime: (Vq + Xd_2prime_sat * Id + Ra * Iq) / omega - (Xd_2prime - Xl) * Id / Sat,
@@ -221,7 +229,7 @@ def get_genqec_rms(vfactory: VarFactory, name: str = "Genqec_rms_template") -> R
                     Id / Sat + (Eq_prime - Psid_prime - Id * (Xd_prime - Xl) / Sat) * Xdaux)),
             Psid: (Eq_2prime_expr - Id * Xd_2prime_sat),
             Psiq: (-Ed_2prime_expr - Iq * Xq_2prime_sat),
-            Te: (Psid * Iq - Psiq * Id),
+            Te: machine_to_system * (Psid * Iq - Psiq * Id),
 
             IRPu: Eq1 * (1 + Sa),
             Iq_sat: Iq / Sat,
@@ -236,13 +244,17 @@ def get_genqec_rms(vfactory: VarFactory, name: str = "Genqec_rms_template") -> R
             VarPowerFlowReferenceType.Va: inputs[1],
         },
 
-        api_obj_mapping={ParamPowerFlowReferenceType.freq: fn, ParamPowerFlowReferenceType.omega_base: ws},
+        api_obj_mapping={ParamPowerFlowReferenceType.freq: fn,
+                         ParamPowerFlowReferenceType.omega_base: ws,
+                         ParamPowerFlowReferenceType.Sbase: Sbase,
+                         ParamPowerFlowReferenceType.generator_snom_mva: Snom},
 
         out_vars=[Pg, Qg, omega, IRPu, Te],
         in_vars=inputs,
         event_dict=event_dict,
         name="genqec",
-        parameters={fn: vfactory.add_const(50.0), ws: vfactory.add_const(2 * pi * 50)},
+        parameters={fn: vfactory.add_const(50.0), ws: vfactory.add_const(2 * pi * 50),
+                    Sbase: vfactory.add_const(100.0), Snom: vfactory.add_const(100.0)},  # placeholders, overwritten by the device mapping
     )
 
     templ.comment = 'Generator GENQEC RMS model with quadratic saturation'
@@ -740,6 +752,22 @@ def get_exciter_rms(vfactory: VarFactory, name: str = "exciter") -> RmsModelTemp
         Ve_expr - Se_threshold)
     events_dict[UsRefPu] = Efe / parameters['Ka'].value + inputs[1]
 
+    # Exciter output voltage Ve from the steady-state rectifier balance
+    # Vf = Ve * f_exc(Kc * Ifd / Ve), with Vf = Ifd at equilibrium. f_exc is
+    # piecewise (linear, circular, linear), so the balance inverts exactly per
+    # region; the first region whose commutation index In = Kc*Ifd/Ve is
+    # consistent is selected. This replaces a self-implicit equation whose
+    # secant seed (Ve = 0) divided by zero.
+    field_current = inputs[0]
+    rectifier_load = parameters["Kc"].value * field_current
+    ve_linear = field_current + 0.577 * rectifier_load
+    ve_circular = sym.sqrt((field_current * field_current + rectifier_load * rectifier_load) / 0.75)
+    ve_commutating = field_current / 1.732 + rectifier_load
+    in_linear = sym.heaviside(0.433 - rectifier_load / ve_linear)
+    in_circular = sym.heaviside(0.75 - rectifier_load / ve_circular)
+    ve_initial = (in_linear * ve_linear
+                  + (1.0 - in_linear) * (in_circular * ve_circular + (1.0 - in_circular) * ve_commutating))
+
     templ.block = Block(
         children=[tf1, tf2, tf3, tf4, exciter_submodel, linking_block],
         out_vars=[Vf],
@@ -747,7 +775,7 @@ def get_exciter_rms(vfactory: VarFactory, name: str = "exciter") -> RmsModelTemp
         event_dict=events_dict,
         init_eqs={
             Vf: inputs[0],
-            y_subexciter1: inputs[0] * (1 / sym.f_exc(inputs[0] * parameters["Kc"].value / y_subexciter1)),
+            y_subexciter1: ve_initial,
             # Ve: sym.hard_sat(y_subexciter1, VeMinPu, vf.add_const(1000)),
             # Sx: (sym.exp(BEx * (Ve - Se_threshold)) - vf.add_const(1)) * sym.heaviside(Ve - Se_threshold),
             VeMaxPu: (VfeMaxPu - inputs[0] * parameters["Kd"].value) / (
@@ -773,9 +801,9 @@ def get_exciter_rms(vfactory: VarFactory, name: str = "exciter") -> RmsModelTemp
 
 def OELBuild(vfactory: VarFactory, name: str = "OEL") -> RmsModelTemplate:
     """
-    
-    :param name: 
-    :return: 
+
+    :param name:
+    :return:
     """
     templ = RmsModelTemplate(name=name)
 
@@ -1008,8 +1036,8 @@ def OELBuild(vfactory: VarFactory, name: str = "OEL") -> RmsModelTemplate:
 
 def get_complete_generator_template_rms(vfactory: VarFactory, name="complete_generator_rms_template") -> RmsModelTemplate:
     """
-    
-    :return: 
+
+    :return:
     """
     templ = RmsModelTemplate(name=name)
     templ.tpe = DeviceType.GeneratorDevice

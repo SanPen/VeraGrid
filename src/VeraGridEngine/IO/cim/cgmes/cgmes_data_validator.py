@@ -10,6 +10,7 @@ from rdflib import OWL
 import rdflib
 from rdflib.graph import Graph
 from rdflib.namespace import RDF, RDFS, Namespace
+from VeraGridEngine.IO.cim.cgmes.base import Base
 from VeraGridEngine.IO.cim.cgmes.cgmes_circuit import CgmesCircuit
 
 
@@ -46,7 +47,7 @@ class CgmesDataValidator:
                         continue
                     if attr_value is None:
                         continue
-                    if hasattr(attr_value, "rdfid"):
+                    if isinstance(attr_value, Base):
                         graph.add((rdflib.URIRef(obj_id),
                                    rdflib.URIRef(RDF.type),
                                    rdflib.URIRef("http://iec.ch/TC57/61970-552/ModelDescription/1#FullModel")))

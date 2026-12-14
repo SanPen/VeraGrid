@@ -11,7 +11,7 @@ import VeraGridEngine.Simulations.Derivatives.matpower_derivatives as mdiff
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.common_functions import polar_to_rect
 from VeraGridEngine.Simulations.OPF.NumericalMethods.ac_opf_derivatives import compute_branch_power_derivatives
 from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
-from VeraGridEngine.Utils.Sparse.csc2 import mat_to_scipy, scipy_to_cxmat, CxCSC
+from VeraGridEngine.Utils.Sparse.csc2 import mat_to_scipy, scipy_to_cxmat, csc_todense, cx_csc_todense
 import VeraGridEngine.api as gce
 
 
@@ -36,13 +36,18 @@ def test_bus_derivatives():
     Ybus_i = Ybus.indices
     nbus = 6
 
-    dS_dVm_x, dS_dVa_x = cscdiff.dSbus_dV_numba_sparse_csc(Ybus_x, Ybus_p, Ybus_i, V, Vm)
-    dS_dVm1 = CxCSC(nbus, nbus, len(dS_dVm_x), False).set(Ybus_i, Ybus_p, dS_dVm_x).toarray()
-    dS_dVa1 = CxCSC(nbus, nbus, len(dS_dVa_x), False).set(Ybus_i, Ybus_p, dS_dVa_x).toarray()
+    empty_idx = np.zeros(0, dtype=np.int64)
+    empty_cx = np.zeros(0, dtype=np.complex128)
+    empty_fl = np.zeros(0, dtype=np.float64)
+    dS_dVm_x, dS_dVa_x = cscdiff.dSbus_dV_numba_sparse_csc(
+        Ybus_x, Ybus_p, Ybus_i, V, Vm, empty_idx, empty_cx, empty_fl, empty_fl
+    )
+    dS_dVm1 = cx_csc_todense((nbus, nbus, Ybus_i, Ybus_p, dS_dVm_x))
+    dS_dVa1 = cx_csc_todense((nbus, nbus, Ybus_i, Ybus_p, dS_dVa_x))
 
     dSbus_dVa, dSbus_dVm = mdiff.dSbus_dV_matpower(Ybus, V)
-    dS_dVa2 = scipy_to_cxmat(dSbus_dVa).toarray()
-    dS_dVm2 = scipy_to_cxmat(dSbus_dVm).toarray()
+    dS_dVa2 = cx_csc_todense(scipy_to_cxmat(dSbus_dVa))
+    dS_dVm2 = cx_csc_todense(scipy_to_cxmat(dSbus_dVm))
 
     okVa = np.allclose(dS_dVa1, dS_dVa2)
     okVm = np.allclose(dS_dVm1, dS_dVm2)
@@ -78,7 +83,7 @@ def check_dSf_dVm(dSf_dVm1, br_idx, bus_idx, nc: NumericalCircuit):
     # print(f"dSf_dVm3 (matpower):\n {dSf_dVm3.real.toarray()}")
     # print(f"dSf_dVm2 (new):\n {dSf_dVm2.real.toarray()}")
 
-    assert np.allclose(dSf_dVm3.toarray(), dSf_dVm2.toarray())
+    assert np.allclose(dSf_dVm3.toarray(), cx_csc_todense(dSf_dVm2))
 
 
 def check_dSf_dVa(dSf_dVa1, br_idx, bus_idx, nc: NumericalCircuit):
@@ -105,7 +110,7 @@ def check_dSf_dVa(dSf_dVa1, br_idx, bus_idx, nc: NumericalCircuit):
     # print(f"dSf_dVa3 (matpower):\n {dSf_dVa3.real.toarray()}")
     # print(f"dSf_dVa2 (new):\n {dSf_dVa2.real.toarray()}")
 
-    assert np.allclose(dSf_dVa3.toarray(), dSf_dVa2.toarray())
+    assert np.allclose(dSf_dVa3.toarray(), cx_csc_todense(dSf_dVa2))
 
 
 def check_dSt_dVm(dSt_dVm1, br_idx, bus_idx, nc: NumericalCircuit):
@@ -134,7 +139,7 @@ def check_dSt_dVm(dSt_dVm1, br_idx, bus_idx, nc: NumericalCircuit):
     # print(f"dSf_dVm3 (matpower):\n {dSf_dVm3.real.toarray()}")
     # print(f"dSf_dVm2 (new):\n {dSf_dVm2.real.toarray()}")
 
-    assert np.allclose(dSt_dVm3.toarray(), dSt_dVm2.toarray())
+    assert np.allclose(dSt_dVm3.toarray(), cx_csc_todense(dSt_dVm2))
 
 
 def check_dSt_dVa(dSt_dVa1, br_idx, bus_idx, nc: NumericalCircuit):
@@ -161,7 +166,7 @@ def check_dSt_dVa(dSt_dVa1, br_idx, bus_idx, nc: NumericalCircuit):
     # print(f"dSt_dVa3 (matpower):\n {dSt_dVa3.real.toarray()}")
     # print(f"dSt_dVa2 (new):\n {dSt_dVa2.real.toarray()}")
 
-    assert np.allclose(dSt_dVa3.toarray(), dSt_dVa2.toarray())
+    assert np.allclose(dSt_dVa3.toarray(), cx_csc_todense(dSt_dVa2))
 
 
 def test_branch_derivatives() -> None:
@@ -171,7 +176,7 @@ def test_branch_derivatives() -> None:
     """
     fname = os.path.join("data", "grids", "RAW", "IEEE 14 bus.raw")
     grid = gce.open_file(filename=fname)
-    nc = gce.compile_numerical_circuit_at(grid)
+    nc = gce.compile_numerical_circuit_at(grid, scn_idx=0)
     adm = nc.get_admittance_matrices()
 
     dSf_dVa1, dSf_dVm1, dSt_dVa1, dSt_dVm1 = mdiff.dSbr_dV_matpower(Yf=adm.Yf,
@@ -214,7 +219,7 @@ def test_tau_derivatives() -> None:
     # fname = os.path.join("data", "grids", "fubm_case_57_14_2MTDC_ctrls.gridcal")
     fname = os.path.join("data", "grids", "RAW", "IEEE 14 bus.raw")
     grid = gce.open_file(filename=fname)
-    nc = gce.compile_numerical_circuit_at(grid)
+    nc = gce.compile_numerical_circuit_at(grid, scn_idx=0)
     adm = nc.get_admittance_matrices()
 
     Ys = 1.0 / (nc.passive_branch_data.R + 1j * nc.passive_branch_data.X)
@@ -294,7 +299,7 @@ def test_tau_derivatives() -> None:
         # print(f"dSbus_dsh1 (matpower):\n {dSbus_dsh1.real.toarray()}")
         # print(f"dSbus_dsh3 (matpower):\n {dSbus_dsh3.real.toarray()}")
         # print(f"dSbus_dsh2 (new):\n {dSbus_dsh2.real.toarray()}")
-        ok1 = np.allclose(dSbus_dtau3.toarray(), dSbus_dtau2.toarray())
+        ok1 = np.allclose(dSbus_dtau3.toarray(), cx_csc_todense(dSbus_dtau2))
         assert ok1
 
         # check_dSf_dtau(dSf_dtau1, sf_idx, br_idx, Ys, nc)
@@ -313,7 +318,7 @@ def test_tau_derivatives() -> None:
         # print(f"dSf_dtau1 (matpower):\n {dSf_dtau1.real.toarray()}")
         # print(f"dSf_dtau3 (matpower):\n {dSf_dtau3.real.toarray()}")
         # print(f"dSf_dtau2 (new):\n {dSf_dtau2.real.toarray()}")
-        ok2 = np.allclose(dSf_dtau3.toarray(), dSf_dtau2.toarray())
+        ok2 = np.allclose(dSf_dtau3.toarray(), cx_csc_todense(dSf_dtau2))
         assert ok2
 
         # check_dSt_dtau(dSt_dtau1, sf_idx, br_idx, Ys, nc)
@@ -332,7 +337,7 @@ def test_tau_derivatives() -> None:
         # print(f"dSt_dtau1 (matpower):\n {dSt_dtau1.real.toarray()}")
         # print(f"dSt_dtau3 (matpower):\n {dSt_dtau3.real.toarray()}")
         # print(f"dSt_dtau2 (new):\n {dSt_dtau2.real.toarray()}")
-        ok3 = np.allclose(dSt_dtau3.toarray(), dSt_dtau2.toarray())
+        ok3 = np.allclose(dSt_dtau3.toarray(), cx_csc_todense(dSt_dtau2))
         assert ok3
 
 
@@ -344,7 +349,7 @@ def test_m_derivatives() -> None:
     # fname = os.path.join("data", "grids", "fubm_case_57_14_2MTDC_ctrls.gridcal")
     fname = os.path.join("data", "grids", "RAW", "IEEE 14 bus.raw")
     grid = gce.open_file(filename=fname)
-    nc = gce.compile_numerical_circuit_at(grid)
+    nc = gce.compile_numerical_circuit_at(grid, scn_idx=0)
 
     Ys = 1.0 / (nc.passive_branch_data.R + 1j * nc.passive_branch_data.X)
 
@@ -424,7 +429,7 @@ def test_m_derivatives() -> None:
             V=nc.bus_data.Vbus
         )
         dSbus_dm3 = dSbus_dm1[bus_idx, :]
-        assert np.allclose(dSbus_dm3.toarray(), dSbus_dm2.toarray())
+        assert np.allclose(dSbus_dm3.toarray(), cx_csc_todense(dSbus_dm2))
 
         dSf_dm2 = cscdiff.dSf_dm_csc(
             nbr=nc.nbr,
@@ -439,7 +444,7 @@ def test_m_derivatives() -> None:
             V=nc.bus_data.Vbus
         )
         dSf_dm3 = dSf_dm1[sf_idx, :]
-        assert np.allclose(dSf_dm3.toarray(), dSf_dm2.toarray())
+        assert np.allclose(dSf_dm3.toarray(), cx_csc_todense(dSf_dm2))
 
         dSt_dm2 = cscdiff.dSt_dm_csc(
             nbr=nc.nbr,
@@ -454,7 +459,7 @@ def test_m_derivatives() -> None:
         )
         dSt_dm3 = dSt_dm1[sf_idx, :]
 
-        assert np.allclose(dSt_dm3.toarray(), dSt_dm2.toarray())
+        assert np.allclose(dSt_dm3.toarray(), cx_csc_todense(dSt_dm2))
 
 
 def test_beq_derivatives() -> None:
@@ -465,7 +470,7 @@ def test_beq_derivatives() -> None:
     # fname = os.path.join("data", "grids", "fubm_case_57_14_2MTDC_ctrls.gridcal")
     fname = os.path.join("data", "grids", "RAW", "IEEE 14 bus.raw")
     grid = gce.open_file(filename=fname)
-    nc = gce.compile_numerical_circuit_at(grid)
+    nc = gce.compile_numerical_circuit_at(grid, scn_idx=0)
 
     Ys = 1.0 / (nc.passive_branch_data.R + 1j * nc.passive_branch_data.X)
 
@@ -517,7 +522,7 @@ def test_beq_derivatives() -> None:
                                              tap_module=nc.active_branch_data.tap_module,
                                              V=nc.bus_data.Vbus)
         dSbus_dbeq3 = dSbus_dbeq1[bus_idx, :]
-        assert np.allclose(dSbus_dbeq3.toarray(), dSbus_dbeq2.toarray())
+        assert np.allclose(dSbus_dbeq3.toarray(), cx_csc_todense(dSbus_dbeq2))
 
         dSf_dbeq2 = cscdiff.dSf_dbeq_csc(nbr=nc.nbr,
                                          sf_indices=sf_idx,
@@ -527,7 +532,7 @@ def test_beq_derivatives() -> None:
                                          tap_module=nc.active_branch_data.tap_module,
                                          V=nc.bus_data.Vbus)
         dSf_dbeq3 = dSf_dbeq1[sf_idx, :]
-        assert np.allclose(dSf_dbeq3.toarray(), dSf_dbeq2.toarray())
+        assert np.allclose(dSf_dbeq3.toarray(), cx_csc_todense(dSf_dbeq2))
 
         # dSt_dbeq is zero
 
@@ -535,7 +540,7 @@ def test_beq_derivatives() -> None:
 def test_jacobian():
     fname = os.path.join("data", "grids", "RAW", "IEEE 14 bus.raw")
     grid = gce.open_file(filename=fname)
-    nc = gce.compile_numerical_circuit_at(grid)
+    nc = gce.compile_numerical_circuit_at(grid, scn_idx=0)
 
     adm = nc.get_admittance_matrices()
     idx = nc.get_simulation_indices()
@@ -549,15 +554,21 @@ def test_jacobian():
 
     J3 = cscjac.AC_jacobian(adm.Ybus, nc.bus_data.Vbus, idx_dtheta, idx_dVm)
 
-    J2 = cscjac.AC_jacobianVc(adm.Ybus, nc.bus_data.Vbus, idx_dtheta, idx_dVm, idx_dQ)
+    empty_idx = np.zeros(0, dtype=np.int64)
+    empty_cx = np.zeros(0, dtype=np.complex128)
+    empty_fl = np.zeros(0, dtype=np.float64)
+    J2 = cscjac.AC_jacobianVc(
+        adm.Ybus, nc.bus_data.Vbus, idx_dtheta, idx_dVm, idx_dQ,
+        empty_idx, empty_cx, empty_fl, empty_fl
+    )
 
-    ok1 = np.allclose(J1.toarray(), J2.toarray())
-    ok2 = np.allclose(J1.toarray(), J3.toarray())
+    ok1 = np.allclose(J1.toarray(), csc_todense(J2))
+    ok2 = np.allclose(J1.toarray(), csc_todense(J3))
     ok = ok1 and ok2
 
     if not ok:
         print(f"J1:\n{J1.toarray()}\n")
-        print(f"J2:\n{J2.toarray()}\n")
+        print(f"J2:\n{csc_todense(J2)}\n")
         print(f"ok {ok}")
     assert ok
 

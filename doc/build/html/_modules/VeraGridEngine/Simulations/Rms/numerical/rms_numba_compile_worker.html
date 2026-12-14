@@ -1,0 +1,437 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Simulations.Rms.numerical.rms_numba_compile_worker &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Simulations.Rms.numerical.rms_numba_compile_worker</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Simulations.Rms.numerical.rms_numba_compile_worker</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">"""Compile small scalar RMS kernel groups outside the numerical process."""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">importlib.util</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">traceback</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">multiprocessing.connection</span><span class="w"> </span><span class="kn">import</span> <span class="n">Connection</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">perf_counter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FunctionType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">numba</span><span class="w"> </span><span class="kn">import</span> <span class="n">njit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numba.core.event</span><span class="w"> </span><span class="kn">import</span> <span class="n">Event</span><span class="p">,</span> <span class="n">Listener</span><span class="p">,</span> <span class="n">TimingListener</span><span class="p">,</span> <span class="n">install_listener</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numba.core.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">CPUDispatcher</span>
+
+
+<div class="viewcode-block" id="KernelCompileJob">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.Rms.numerical.html#VeraGridEngine.Simulations.Rms.numerical.rms_numba_compile_worker.KernelCompileJob">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">KernelCompileJob</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Describe one generated function without retaining its symbolic graph."""</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"module_name"</span><span class="p">,</span> <span class="s2">"module_path"</span><span class="p">,</span> <span class="s2">"function_name"</span><span class="p">,</span> <span class="s2">"signature"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">module_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">module_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">function_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">signature</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Record only the import location, function name and eager signature.</span>
+
+<span class="sd">        :param module_name: Stable generated or engine module name.</span>
+<span class="sd">        :param module_path: Absolute Python source location.</span>
+<span class="sd">        :param function_name: Function inside that module.</span>
+<span class="sd">        :param signature: Numba eager signature.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">module_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">module_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">module_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">module_path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">function_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">function_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">signature</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">signature</span></div>
+
+
+
+<div class="viewcode-block" id="LoadedKernel">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.Rms.numerical.html#VeraGridEngine.Simulations.Rms.numerical.rms_numba_compile_worker.LoadedKernel">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LoadedKernel</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Keep a cache-loaded dispatcher and independently measured worker time."""</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"dispatcher"</span><span class="p">,</span> <span class="s2">"compile_seconds"</span><span class="p">,</span> <span class="s2">"load_seconds"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dispatcher</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">compile_seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">load_seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Capture one successfully loaded native function.</span>
+
+<span class="sd">        :param dispatcher: Verified cache-hit dispatcher in the numerical process.</span>
+<span class="sd">        :param compile_seconds: Actual compilation seconds reported by the worker.</span>
+<span class="sd">        :param load_seconds: Time loading the cached specialization.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dispatcher</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">dispatcher</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">compile_seconds</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">compile_seconds</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">load_seconds</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">load_seconds</span></div>
+
+
+
+<div class="viewcode-block" id="KernelCompileReport">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.Rms.numerical.html#VeraGridEngine.Simulations.Rms.numerical.rms_numba_compile_worker.KernelCompileReport">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">KernelCompileReport</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return bounded timing/error data across the process boundary."""</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"seconds"</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">error</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Store actual event times and an optional compilation traceback.</span>
+
+<span class="sd">        :param seconds: One exclusive Numba event duration per submitted function.</span>
+<span class="sd">        :param error: Traceback on failure; None after success.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">seconds</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">seconds</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">error</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">error</span></div>
+
+
+
+<div class="viewcode-block" id="CacheOnlyListener">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.Rms.numerical.html#VeraGridEngine.Simulations.Rms.numerical.rms_numba_compile_worker.CacheOnlyListener">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CacheOnlyListener</span><span class="p">(</span><span class="n">Listener</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Refuse a cache miss before Numba starts compiling in the numerical process."""</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
+<div class="viewcode-block" id="CacheOnlyListener.on_start">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.Rms.numerical.html#VeraGridEngine.Simulations.Rms.numerical.rms_numba_compile_worker.CacheOnlyListener.on_start">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">on_start</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">:</span> <span class="n">Event</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Abort immediately when a dispatcher would enter its compiler.</span>
+
+<span class="sd">        :param event: Numba compilation-start notification.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        :raises RuntimeError: Always; numerical-process compilation is forbidden.</span>
+<span class="sd">        """</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"RMS cache entry disappeared or is incompatible; numerical-process compilation is forbidden"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="CacheOnlyListener.on_end">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.Rms.numerical.html#VeraGridEngine.Simulations.Rms.numerical.rms_numba_compile_worker.CacheOnlyListener.on_end">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">on_end</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">:</span> <span class="n">Event</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Accept an end notification without changing the refusal marker.</span>
+
+<span class="sd">        :param event: Numba compilation-end notification.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        """</span>
+        <span class="k">pass</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="kernel_compile_job">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.Rms.numerical.html#VeraGridEngine.Simulations.Rms.numerical.rms_numba_compile_worker.kernel_compile_job">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">kernel_compile_job</span><span class="p">(</span><span class="n">function</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">signature</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">KernelCompileJob</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Extract a small importable descriptor from a Python or native function.</span>
+
+<span class="sd">    :param function: Generated Python function or an existing lazy dispatcher.</span>
+<span class="sd">    :param signature: Required eager specialization.</span>
+<span class="sd">    :return: Graph-free compiler job.</span>
+<span class="sd">    """</span>
+    <span class="n">python_function</span><span class="p">:</span> <span class="n">FunctionType</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="n">CPUDispatcher</span><span class="p">):</span>
+        <span class="n">python_function</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">py_func</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="n">FunctionType</span><span class="p">)</span>
+        <span class="n">python_function</span> <span class="o">=</span> <span class="n">function</span>
+    <span class="k">return</span> <span class="n">KernelCompileJob</span><span class="p">(</span><span class="n">python_function</span><span class="o">.</span><span class="vm">__module__</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">python_function</span><span class="o">.</span><span class="vm">__code__</span><span class="o">.</span><span class="n">co_filename</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()),</span>
+                            <span class="n">python_function</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">signature</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="resolve_kernel">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.Rms.numerical.html#VeraGridEngine.Simulations.Rms.numerical.rms_numba_compile_worker.resolve_kernel">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_kernel</span><span class="p">(</span><span class="n">job</span><span class="p">:</span> <span class="n">KernelCompileJob</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FunctionType</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Import exactly the module whose source identity defines Numba's cache key.</span>
+
+<span class="sd">    :param job: Function location and eager signature.</span>
+<span class="sd">    :return: Undecorated Python function with its original module identity.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">job</span><span class="o">.</span><span class="n">module_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+        <span class="n">specification</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">spec_from_file_location</span><span class="p">(</span><span class="n">job</span><span class="o">.</span><span class="n">module_name</span><span class="p">,</span> <span class="n">job</span><span class="o">.</span><span class="n">module_path</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">specification</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">specification</span><span class="o">.</span><span class="n">loader</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="n">module</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">module_from_spec</span><span class="p">(</span><span class="n">specification</span><span class="p">)</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">[</span><span class="n">job</span><span class="o">.</span><span class="n">module_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">module</span>
+        <span class="n">specification</span><span class="o">.</span><span class="n">loader</span><span class="o">.</span><span class="n">exec_module</span><span class="p">(</span><span class="n">module</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">function</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">[</span><span class="n">job</span><span class="o">.</span><span class="n">module_name</span><span class="p">]</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">job</span><span class="o">.</span><span class="n">function_name</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="n">CPUDispatcher</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">function</span><span class="o">.</span><span class="n">py_func</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="n">FunctionType</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">function</span></div>
+
+
+
+<div class="viewcode-block" id="load_cached_kernel">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.Rms.numerical.html#VeraGridEngine.Simulations.Rms.numerical.rms_numba_compile_worker.load_cached_kernel">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_cached_kernel</span><span class="p">(</span><span class="n">job</span><span class="p">:</span> <span class="n">KernelCompileJob</span><span class="p">,</span> <span class="n">allow_miss</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LoadedKernel</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Load a specialization while prohibiting fallback compilation.</span>
+
+<span class="sd">    :param job: Exact source, signature and common RMS compilation options.</span>
+<span class="sd">    :param allow_miss: Return None on a missing cache entry during preflight.</span>
+<span class="sd">    :return: Verified cache-hit kernel, or None for an allowed miss.</span>
+<span class="sd">    :raises LookupError: Missing cache entry during mandatory loading.</span>
+<span class="sd">    :raises RuntimeError: Numba did not confirm a cache hit.</span>
+<span class="sd">    """</span>
+    <span class="n">function</span><span class="p">:</span> <span class="n">FunctionType</span> <span class="o">=</span> <span class="n">resolve_kernel</span><span class="p">(</span><span class="n">job</span><span class="p">)</span>
+    <span class="n">started</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">dispatcher</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fastmath</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">error_model</span><span class="o">=</span><span class="s2">"numpy"</span><span class="p">)(</span><span class="n">function</span><span class="p">)</span>
+    <span class="c1"># Check the exact installed Numba cache key before invoking compile(). A</span>
+    <span class="c1"># normal miss must not emit a START event without END and poison surrounding</span>
+    <span class="c1"># compilation timers. The listener below is a fail-closed race/corruption guard.</span>
+    <span class="n">key</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">dispatcher</span><span class="o">.</span><span class="n">_cache</span><span class="o">.</span><span class="n">_index_key</span><span class="p">(</span><span class="n">job</span><span class="o">.</span><span class="n">signature</span><span class="p">,</span> <span class="n">dispatcher</span><span class="o">.</span><span class="n">targetctx</span><span class="o">.</span><span class="n">codegen</span><span class="p">())</span>
+    <span class="n">cached_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">dispatcher</span><span class="o">.</span><span class="n">_cache</span><span class="o">.</span><span class="n">_cache_file</span><span class="o">.</span><span class="n">_load_index</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">cached_name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">allow_miss</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">LookupError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"RMS kernel cache miss: </span><span class="si">{</span><span class="n">job</span><span class="o">.</span><span class="n">function_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">listener</span><span class="p">:</span> <span class="n">CacheOnlyListener</span> <span class="o">=</span> <span class="n">CacheOnlyListener</span><span class="p">()</span>
+    <span class="k">with</span> <span class="n">install_listener</span><span class="p">(</span><span class="s2">"numba:compile"</span><span class="p">,</span> <span class="n">listener</span><span class="p">):</span>
+        <span class="n">dispatcher</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">job</span><span class="o">.</span><span class="n">signature</span><span class="p">)</span>
+    <span class="c1"># A fresh dispatcher must obtain its eager specialization from disk, never</span>
+    <span class="c1"># from an unobserved in-memory overload or a silent compiler fallback.</span>
+    <span class="k">if</span> <span class="nb">sum</span><span class="p">(</span><span class="n">dispatcher</span><span class="o">.</span><span class="n">_cache_hits</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Numba did not confirm a cache hit for </span><span class="si">{</span><span class="n">job</span><span class="o">.</span><span class="n">function_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">dispatcher</span><span class="o">.</span><span class="n">disable_compile</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">LoadedKernel</span><span class="p">(</span><span class="n">dispatcher</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">started</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="compile_kernel_group">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.Rms.numerical.html#VeraGridEngine.Simulations.Rms.numerical.rms_numba_compile_worker.compile_kernel_group">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compile_kernel_group</span><span class="p">(</span><span class="n">jobs</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">KernelCompileJob</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">connection</span><span class="p">:</span> <span class="n">Connection</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compile a small group, publish its cache entries and exit with no grid data.</span>
+
+<span class="sd">    :param jobs: Importable function descriptors; no equations or network objects.</span>
+<span class="sd">    :param connection: One-way report channel owned by this temporary worker.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    """</span>
+    <span class="n">seconds</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="mf">0.0</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">jobs</span><span class="p">)</span>
+    <span class="n">report</span><span class="p">:</span> <span class="n">KernelCompileReport</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="n">job</span><span class="p">:</span> <span class="n">KernelCompileJob</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">job</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">jobs</span><span class="p">):</span>
+            <span class="n">function</span><span class="p">:</span> <span class="n">FunctionType</span> <span class="o">=</span> <span class="n">resolve_kernel</span><span class="p">(</span><span class="n">job</span><span class="p">)</span>
+            <span class="n">timer</span><span class="p">:</span> <span class="n">TimingListener</span> <span class="o">=</span> <span class="n">TimingListener</span><span class="p">()</span>
+            <span class="k">with</span> <span class="n">install_listener</span><span class="p">(</span><span class="s2">"numba:compile"</span><span class="p">,</span> <span class="n">timer</span><span class="p">):</span>
+                <span class="n">dispatcher</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">njit</span><span class="p">(</span><span class="n">job</span><span class="o">.</span><span class="n">signature</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fastmath</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">error_model</span><span class="o">=</span><span class="s2">"numpy"</span><span class="p">)(</span><span class="n">function</span><span class="p">)</span>
+            <span class="n">seconds</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">timer</span><span class="o">.</span><span class="n">duration</span> <span class="k">if</span> <span class="n">timer</span><span class="o">.</span><span class="n">done</span> <span class="k">else</span> <span class="mf">0.0</span>
+        <span class="n">report</span> <span class="o">=</span> <span class="n">KernelCompileReport</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">seconds</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">BaseException</span><span class="p">:</span>
+        <span class="n">report</span> <span class="o">=</span> <span class="n">KernelCompileReport</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">seconds</span><span class="p">),</span> <span class="n">traceback</span><span class="o">.</span><span class="n">format_exc</span><span class="p">())</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">connection</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">report</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">connection</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="prepare_kernel_group">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.Rms.numerical.html#VeraGridEngine.Simulations.Rms.numerical.rms_numba_compile_worker.prepare_kernel_group">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">prepare_kernel_group</span><span class="p">(</span><span class="n">jobs</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">KernelCompileJob</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">LoadedKernel</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Compile only misses in one disposable process, then require cache-only loads.</span>
+
+<span class="sd">    :param jobs: Small group of residual/JVP or helper function descriptors.</span>
+<span class="sd">    :return: Loaded kernels in input order, including actual child compilation time.</span>
+<span class="sd">    :raises RuntimeError: Worker failure or missing/incompatible cache output.</span>
+<span class="sd">    """</span>
+    <span class="n">loaded</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">LoadedKernel</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">load_cached_kernel</span><span class="p">(</span><span class="n">job</span><span class="p">,</span> <span class="n">allow_miss</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">job</span> <span class="ow">in</span> <span class="n">jobs</span><span class="p">)</span>
+    <span class="n">missing</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">index</span> <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">kernel</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">loaded</span><span class="p">)</span> <span class="k">if</span> <span class="n">kernel</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+        <span class="n">context</span><span class="p">:</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">BaseContext</span> <span class="o">=</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">get_context</span><span class="p">(</span><span class="s2">"spawn"</span><span class="p">)</span>
+        <span class="n">receive</span><span class="p">:</span> <span class="n">Connection</span>
+        <span class="n">send</span><span class="p">:</span> <span class="n">Connection</span>
+        <span class="n">receive</span><span class="p">,</span> <span class="n">send</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">Pipe</span><span class="p">(</span><span class="n">duplex</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">worker</span><span class="p">:</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Process</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">Process</span><span class="p">(</span>
+            <span class="n">target</span><span class="o">=</span><span class="n">compile_kernel_group</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">jobs</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">missing</span><span class="p">),</span> <span class="n">send</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">report</span><span class="p">:</span> <span class="n">KernelCompileReport</span>
+        <span class="n">worker</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+        <span class="n">send</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="c1"># No compilation timeout: poll only to detect a dead worker and to</span>
+            <span class="c1"># keep interruption/cleanup responsive while the compiler runs.</span>
+            <span class="k">while</span> <span class="ow">not</span> <span class="n">receive</span><span class="o">.</span><span class="n">poll</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span> <span class="ow">and</span> <span class="n">worker</span><span class="o">.</span><span class="n">is_alive</span><span class="p">():</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="n">receive</span><span class="o">.</span><span class="n">poll</span><span class="p">():</span>
+                <span class="n">report</span> <span class="o">=</span> <span class="n">receive</span><span class="o">.</span><span class="n">recv</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"RMS compiler worker exited without a report: </span><span class="si">{</span><span class="n">worker</span><span class="o">.</span><span class="n">exitcode</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">worker</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">EOFError</span> <span class="k">as</span> <span class="n">worker_error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"RMS compiler worker closed its report channel unexpectedly"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">worker_error</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="n">receive</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">worker</span><span class="o">.</span><span class="n">is_alive</span><span class="p">():</span>
+                <span class="n">worker</span><span class="o">.</span><span class="n">terminate</span><span class="p">()</span>
+                <span class="n">worker</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">worker</span><span class="o">.</span><span class="n">is_alive</span><span class="p">():</span>
+                    <span class="n">worker</span><span class="o">.</span><span class="n">kill</span><span class="p">()</span>
+                    <span class="n">worker</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">report</span><span class="o">.</span><span class="n">error</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"RMS compiler worker failed:</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">report</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">worker</span><span class="o">.</span><span class="n">exitcode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"RMS compiler worker failed with exit code </span><span class="si">{</span><span class="n">worker</span><span class="o">.</span><span class="n">exitcode</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="c1"># Join before loading: all compiler scratch and metadata have now been</span>
+        <span class="c1"># released by the OS. Missing output is an error, never a recompilation.</span>
+        <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">source_index</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">missing</span><span class="p">):</span>
+            <span class="n">kernel</span><span class="p">:</span> <span class="n">LoadedKernel</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">load_cached_kernel</span><span class="p">(</span><span class="n">jobs</span><span class="p">[</span><span class="n">source_index</span><span class="p">])</span>
+            <span class="k">assert</span> <span class="n">kernel</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="n">kernel</span><span class="o">.</span><span class="n">compile_seconds</span> <span class="o">=</span> <span class="n">report</span><span class="o">.</span><span class="n">seconds</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+            <span class="n">loaded</span><span class="p">[</span><span class="n">source_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">kernel</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">kernel</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">kernel</span> <span class="ow">in</span> <span class="n">loaded</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">kernel</span> <span class="k">for</span> <span class="n">kernel</span> <span class="ow">in</span> <span class="n">loaded</span> <span class="k">if</span> <span class="n">kernel</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

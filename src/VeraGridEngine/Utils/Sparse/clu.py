@@ -13,6 +13,7 @@ from llvmlite import ir
 from numba import types
 from numba.extending import intrinsic
 from numba.typed import List
+from VeraGridEngine.Utils.Sparse.csc_numba import all_finite_f64 as _all_finite_f64, csc_mat_vec_ff
 
 
 class Ordering(Enum):
@@ -3119,6 +3120,42 @@ def _solve_numeric_flat(lower_positions: np.ndarray, lower_values: np.ndarray,
     return result
 
 
+@numba.njit(cache=True, parallel=True)
+def _solve_numeric_many(lower_positions: np.ndarray, lower_values: np.ndarray, lower_offsets: np.ndarray,
+                        upper_columns: np.ndarray, upper_values: np.ndarray, upper_offsets: np.ndarray,
+                        diagonal: np.ndarray, pivot_rows: np.ndarray, column_order: np.ndarray,
+                        block_offsets: np.ndarray, upper_block_starts: np.ndarray, scales: np.ndarray,
+                        rhs_reciprocals: np.ndarray, all_rhs_reciprocals_safe: bool,
+                        rhs: np.ndarray) -> np.ndarray:
+    """Solve independent columns concurrently with immutable CLU factors.
+
+    :param lower_positions: Strict lower row positions.
+    :param lower_values: Strict lower values.
+    :param lower_offsets: Lower column offsets.
+    :param upper_columns: Strict upper positions.
+    :param upper_values: Strict upper values.
+    :param upper_offsets: Upper column offsets.
+    :param diagonal: Upper diagonal.
+    :param pivot_rows: Original rows in pivot order.
+    :param column_order: Original columns in factor order.
+    :param block_offsets: Block boundaries.
+    :param upper_block_starts: In-block upper starts.
+    :param scales: Original row scales.
+    :param rhs_reciprocals: Pivot-order reciprocal row scales.
+    :param all_rhs_reciprocals_safe: Whether all reciprocals are safe.
+    :param rhs: Real right-hand sides, one per column.
+    :return: Solutions in original column order.
+    """
+    solutions: np.ndarray = np.empty(rhs.shape, dtype=np.float64)
+    for column in numba.prange(rhs.shape[1]):
+        work: np.ndarray = np.empty(diagonal.size, dtype=np.float64)
+        solutions[:, column] = _solve_numeric_flat(
+            lower_positions, lower_values, lower_offsets, upper_columns, upper_values, upper_offsets,
+            diagonal, pivot_rows, column_order, block_offsets, upper_block_starts,
+            scales, rhs_reciprocals, all_rhs_reciprocals_safe, rhs[:, column], work)
+    return solutions
+
+
 def analyze(A: sp.spmatrix, options: Options, symbolic: Symbolic,
             statistics: Statistics) -> Status:
     """Analyze the CSC structure without touching numerical pivots.
@@ -3144,7 +3181,7 @@ def analyze(A: sp.spmatrix, options: Options, symbolic: Symbolic,
     else:
         pass
     try:
-        matrix: sp.csc_matrix = sp.csc_matrix(A, dtype=np.float64)
+        matrix = _as_float64_csc(A)
     except (ValueError, TypeError, OverflowError):
         return Status.INVALID_INPUT
     try:
@@ -3362,7 +3399,7 @@ class _FactoredMatrix:
             raise ValueError("matrix must be real")
         else:
             pass
-        matrix: sp.csc_matrix = sp.csc_matrix(A, dtype=np.float64)
+        matrix = _as_float64_csc(A)
         if matrix.shape[0] != matrix.shape[1] or matrix.shape[0] > np.iinfo(np.int32).max or matrix.nnz > np.iinfo(np.int32).max:
             raise ValueError("matrix must be real, finite, and square")
         else:
@@ -3510,7 +3547,7 @@ class _FactoredMatrix:
             raise ValueError("workspace order must match matrix order")
         else:
             pass
-        matrix: sp.csc_matrix = sp.csc_matrix(A, dtype=np.float64)
+        matrix = _as_float64_csc(A)
         if matrix.shape != (self._order, self._order) or not _valid_same_pattern(
                 matrix.shape[0], matrix.indptr, matrix.indices, matrix.data,
                 self._valid, self._order, self._indptr, self._indices):
@@ -3577,7 +3614,7 @@ class _FactoredMatrix:
             rhs: np.ndarray = np.asarray(b, dtype=np.float64)
         except (ValueError, TypeError, OverflowError):
             raise ValueError("right-hand side must be numeric")
-        if rhs.shape != (self._order,) or not np.all(np.isfinite(rhs)):
+        if rhs.shape != (self._order,) or not _all_finite_f64(rhs):
             raise ValueError("right-hand side must be finite and match matrix order")
         else:
             pass
@@ -3585,6 +3622,15 @@ class _FactoredMatrix:
             raise RuntimeError("factors are invalid")
         else:
             pass
+        return self._solve_unchecked(rhs, workspace)
+
+    def _solve_unchecked(self, rhs: np.ndarray, workspace: Workspace | None = None) -> np.ndarray:
+        """Solve with retained factors assuming caller already validated rhs and workspace.
+
+        :param rhs: Contiguous finite float64 right-hand side of factor order.
+        :param workspace: Optional reusable pivot-order scratch.
+        :return: Original-column-order solution.
+        """
         if self._tiny_dense:
             return _solve_tiny(self._tiny_lu, self._tiny_scales, self._tiny_rows, rhs)
         else:
@@ -3745,7 +3791,7 @@ def factorize(A: sp.spmatrix, symbolic: Symbolic, options: Options,
         pass
     numeric.__init__()
     try:
-        matrix: sp.csc_matrix = sp.csc_matrix(A, dtype=np.float64)
+        matrix = _as_float64_csc(A)
         if not symbolic.is_valid() or not _valid_options(options.pivot_tolerance) or not isinstance(options.ordering, Ordering):
             return Status.INVALID_INPUT
         else:
@@ -3806,7 +3852,7 @@ def refactor(A: sp.spmatrix, symbolic: Symbolic, numeric: Numeric,
     else:
         pass
     try:
-        matrix: sp.csc_matrix = sp.csc_matrix(A, dtype=np.float64)
+        matrix = _as_float64_csc(A)
         if not _valid_same_pattern(matrix.shape[0], matrix.indptr, matrix.indices,
                                    matrix.data, symbolic.is_valid(), symbolic._order,
                                    symbolic._indptr, symbolic._indices):
@@ -3865,14 +3911,14 @@ def solve(A: sp.spmatrix | Numeric, b: np.ndarray,
             pass
         if (rhs.shape != (factors._order,) or output.shape != rhs.shape
                 or output.dtype != np.float64 or not output.flags.writeable
-                or not np.all(np.isfinite(rhs))):
+                or not _all_finite_f64(rhs)):
             return Status.INVALID_INPUT
         else:
             pass
         try:
-            result: np.ndarray = factors.solve(rhs, workspace)
+            result: np.ndarray = factors._solve_unchecked(rhs, workspace)
             output[:] = result
-            return Status.SUCCESS if np.all(np.isfinite(result)) else Status.NUMERICAL_FAILURE
+            return Status.SUCCESS if _all_finite_f64(result) else Status.NUMERICAL_FAILURE
         except (FloatingPointError, np.linalg.LinAlgError):
             return Status.NUMERICAL_FAILURE
     else:
@@ -3881,26 +3927,206 @@ def solve(A: sp.spmatrix | Numeric, b: np.ndarray,
         return factorizer.solve(b)
 
 
+@numba.njit(cache=True)
+def _ruiz_equilibrate_csc(n: int,
+                          indptr: np.ndarray,
+                          indices: np.ndarray,
+                          data: np.ndarray,
+                          passes: int) -> tuple[np.ndarray, np.ndarray]:
+    """Apply Ruiz inf-norm row/column equilibration in place on CSC data.
+
+    :param n: Matrix order.
+    :param indptr: CSC column pointers.
+    :param indices: CSC row indices.
+    :param data: CSC values modified in place.
+    :param passes: Number of equilibration passes.
+    :return: Tuple of ``(row_scales, col_scales)``.
+    """
+    row_equil: np.ndarray = np.ones(n, dtype=np.float64)
+    col_equil: np.ndarray = np.ones(n, dtype=np.float64)
+    row_max: np.ndarray = np.empty(n, dtype=np.float64)
+    col_max: np.ndarray = np.empty(n, dtype=np.float64)
+
+    for _ in range(passes):
+        row_max.fill(0.0)
+        col_max.fill(0.0)
+        for col in range(n):
+            start: int = indptr[col]
+            end: int = indptr[col + 1]
+            c_max: float = 0.0
+            for idx in range(start, end):
+                abs_val: float = abs(data[idx])
+                row: int = indices[idx]
+                if abs_val > row_max[row]:
+                    row_max[row] = abs_val
+                else:
+                    pass
+                if abs_val > c_max:
+                    c_max = abs_val
+                else:
+                    pass
+            col_max[col] = c_max
+
+        for i in range(n):
+            if row_max[i] > 0.0:
+                row_max[i] = 1.0 / np.sqrt(row_max[i])
+            else:
+                row_max[i] = 1.0
+            if col_max[i] > 0.0:
+                col_max[i] = 1.0 / np.sqrt(col_max[i])
+            else:
+                col_max[i] = 1.0
+            row_equil[i] *= row_max[i]
+            col_equil[i] *= col_max[i]
+
+        for col in range(n):
+            dc: float = col_max[col]
+            start = indptr[col]
+            end = indptr[col + 1]
+            for idx in range(start, end):
+                data[idx] *= row_max[indices[idx]] * dc
+
+    return row_equil, col_equil
+
+
+@numba.njit(cache=True)
+def _has_acceptable_backward_error_csc(n: int,
+                                       indptr: np.ndarray,
+                                       indices: np.ndarray,
+                                       data: np.ndarray,
+                                       rhs: np.ndarray,
+                                       solution: np.ndarray,
+                                       max_backward_error: float) -> bool:
+    """Check scaled backward error in one CSC traversal.
+
+    :param n: Matrix order.
+    :param indptr: CSC column pointers.
+    :param indices: CSC row indices.
+    :param data: CSC values.
+    :param rhs: Right-hand side vector.
+    :param solution: Candidate solution vector.
+    :param max_backward_error: Allowed scaled residual ratio.
+    :return: True when the candidate satisfies the backward-error bound.
+    """
+    residual: np.ndarray = np.zeros(n, dtype=np.float64)
+    component_scale: np.ndarray = np.zeros(n, dtype=np.float64)
+
+    for col in range(n):
+        val: float = solution[col]
+        if not np.isfinite(val):
+            return False
+        else:
+            pass
+        mag: float = abs(val)
+        start: int = indptr[col]
+        end: int = indptr[col + 1]
+        for idx in range(start, end):
+            row: int = indices[idx]
+            coeff: float = data[idx]
+            residual[row] += coeff * val
+            component_scale[row] += abs(coeff) * mag
+
+    residual_norm: float = 0.0
+    rhs_norm: float = 0.0
+    scale_norm: float = 0.0
+    for row in range(n):
+        diff: float = abs(residual[row] - rhs[row])
+        c_scale: float = component_scale[row]
+        if not np.isfinite(diff) or not np.isfinite(c_scale):
+            return False
+        else:
+            pass
+        if diff > residual_norm:
+            residual_norm = diff
+        else:
+            pass
+        r_abs: float = abs(rhs[row])
+        if r_abs > rhs_norm:
+            rhs_norm = r_abs
+        else:
+            pass
+        if c_scale > scale_norm:
+            scale_norm = c_scale
+        else:
+            pass
+
+    denominator: float = rhs_norm + scale_norm
+    if not np.isfinite(residual_norm) or not np.isfinite(denominator):
+        return False
+    elif denominator == 0.0:
+        return residual_norm == 0.0
+    else:
+        return residual_norm <= max_backward_error * denominator
+
+
+class _CscBufferView:
+    """Zero-copy CSC view over raw ``(n, indptr, indices, data)`` arrays."""
+
+    __slots__ = ("shape", "indptr", "indices", "data", "nnz")
+
+    def __init__(self,
+                 n: int,
+                 indptr: np.ndarray,
+                 indices: np.ndarray,
+                 data: np.ndarray) -> None:
+        """Bind CSC arrays without constructing a SciPy sparse matrix.
+
+        :param n: Square matrix order.
+        :param indptr: CSC column pointers.
+        :param indices: CSC row indices.
+        :param data: CSC nonzero values.
+        :return: Nothing.
+        """
+        self.shape: tuple[int, int] = (n, n)
+        self.indptr: np.ndarray = indptr
+        self.indices: np.ndarray = indices
+        self.data: np.ndarray = data
+        self.nnz: int = int(indptr[n]) if n >= 0 else 0
+
+
+def _as_float64_csc(A: sp.spmatrix | _CscBufferView) -> sp.csc_matrix | _CscBufferView:
+    """Return ``A`` directly when it is already a float64 CSC view or matrix.
+
+    :param A: Input sparse matrix or raw CSC buffer view.
+    :return: Zero-copy CSC view/matrix when compatible, otherwise converted CSC.
+    """
+    if isinstance(A, _CscBufferView):
+        return A
+    elif isinstance(A, sp.csc_matrix) and A.dtype == np.float64:
+        return A
+    elif hasattr(A, "indptr") and hasattr(A, "indices") and hasattr(A, "data") and hasattr(A, "shape") and not sp.issparse(A):
+        return _CscBufferView(int(A.shape[0]), A.indptr, A.indices, np.asarray(A.data, dtype=np.float64))
+    else:
+        return sp.csc_matrix(A, dtype=np.float64)
+
+
 class BasicFactorizer:
     """Resident CLU solver with the C++ factorize, replay, and repivot lifecycle."""
 
-    __slots__ = ("_matrix", "_options", "_symbolic", "_numeric", "_workspace")
+    __slots__ = ("_matrix", "_raw_matrix", "_options", "_symbolic", "_numeric",
+                 "_workspace", "_use_equilibration", "_row_equil", "_col_equil")
 
     def __init__(self, A: sp.spmatrix | None = None,
-                 options: Options | None = None) -> None:
+                 options: Options | None = None,
+                 use_equilibration: bool = False) -> None:
         """Bind a matrix without analyzing or factoring it.
 
         :param A: Matrix whose CSC buffers remain bound until replaced.
         :param options: CLU ordering and pivot controls.
+        :param use_equilibration: Whether to apply Ruiz row/column equilibration.
         :return: Nothing.
         """
-        self._matrix: sp.csc_matrix | None = None if A is None else sp.csc_matrix(A)
+        self._raw_matrix: sp.csc_matrix | _CscBufferView | None = None if A is None else _as_float64_csc(A)
+        self._matrix: sp.csc_matrix | None = self._raw_matrix
         source: Options = Options() if options is None else options
         self._options: Options = Options(source.ordering, source.use_block_triangular_form,
-                                        source.pivot_tolerance, source.symmetric_pattern)
+                                         source.pivot_tolerance, source.symmetric_pattern)
         self._symbolic: Symbolic = Symbolic()
         self._numeric: Numeric = Numeric()
         self._workspace: Workspace = Workspace(0)
+        self._use_equilibration: bool = use_equilibration
+        self._row_equil: np.ndarray = np.empty(0, dtype=np.float64)
+        self._col_equil: np.ndarray = np.empty(0, dtype=np.float64)
 
     def factorize(self, A: sp.spmatrix | None = None) -> Status:
         """Factor bound values, replaying old pivots before fresh pivoting.
@@ -3910,7 +4136,24 @@ class BasicFactorizer:
         """
         if A is not None:
             try:
-                self._matrix = sp.csc_matrix(A)
+                self._raw_matrix = _as_float64_csc(A)
+                if self._use_equilibration:
+                    scaled_data: np.ndarray = self._raw_matrix.data.copy()
+                    self._row_equil, self._col_equil = _ruiz_equilibrate_csc(
+                        self._raw_matrix.shape[0],
+                        self._raw_matrix.indptr,
+                        self._raw_matrix.indices,
+                        scaled_data,
+                        3,
+                    )
+                    self._matrix = _CscBufferView(
+                        self._raw_matrix.shape[0],
+                        self._raw_matrix.indptr,
+                        self._raw_matrix.indices,
+                        scaled_data,
+                    )
+                else:
+                    self._matrix = self._raw_matrix
             except (ValueError, TypeError, OverflowError):
                 self._numeric = Numeric()
                 return Status.INVALID_INPUT
@@ -3968,7 +4211,24 @@ class BasicFactorizer:
         """
         if A is not None:
             try:
-                self._matrix = sp.csc_matrix(A)
+                self._raw_matrix = _as_float64_csc(A)
+                if self._use_equilibration:
+                    scaled_data: np.ndarray = self._raw_matrix.data.copy()
+                    self._row_equil, self._col_equil = _ruiz_equilibrate_csc(
+                        self._raw_matrix.shape[0],
+                        self._raw_matrix.indptr,
+                        self._raw_matrix.indices,
+                        scaled_data,
+                        3,
+                    )
+                    self._matrix = _CscBufferView(
+                        self._raw_matrix.shape[0],
+                        self._raw_matrix.indptr,
+                        self._raw_matrix.indices,
+                        scaled_data,
+                    )
+                else:
+                    self._matrix = self._raw_matrix
             except (ValueError, TypeError, OverflowError):
                 self._numeric = Numeric()
                 return Status.INVALID_INPUT
@@ -3999,6 +4259,151 @@ class BasicFactorizer:
             return result
         else:
             return Status.NUMERICAL_FAILURE
+
+    def solve_with_refinement_csc(self,
+                                  n: int,
+                                  indptr: np.ndarray,
+                                  indices: np.ndarray,
+                                  data: np.ndarray,
+                                  b: np.ndarray,
+                                  output: np.ndarray) -> Status:
+        """Factor raw CSC buffers (recycling symbolic/pivots), solve ``b``, and refine.
+
+        :param n: Square matrix order.
+        :param indptr: CSC column pointers (``int32``).
+        :param indices: CSC row indices (``int32``).
+        :param data: CSC values (``float64``).
+        :param b: Finite right-hand side vector.
+        :param output: Writable float64 solution buffer.
+        :return: CLU status; ``Status.SUCCESS`` when backward error <= 1e-10.
+        """
+        view: _CscBufferView = _CscBufferView(n, indptr, indices, data)
+        return self.solve_with_refinement(view, b, output)
+
+    def solve_with_refinement(self, A: sp.spmatrix | _CscBufferView, b: np.ndarray, output: np.ndarray) -> Status:
+        """Factor ``A`` (recycling symbolic/pivots), solve ``b``, and refine.
+
+        :param A: Square sparse matrix.
+        :param b: Finite right-hand side vector.
+        :param output: Writable float64 solution buffer.
+        :return: CLU status; ``Status.SUCCESS`` when backward error <= 1e-10.
+        """
+        status: Status = self.factorize(A)
+        if status is not Status.SUCCESS or self._raw_matrix is None:
+            return status
+        else:
+            pass
+
+        raw: sp.csc_matrix = self._raw_matrix
+        n: int = raw.shape[0]
+        rhs: np.ndarray = np.asarray(b, dtype=np.float64)
+        active_rhs: np.ndarray = self._row_equil * rhs if self._use_equilibration else rhs
+        status = self.solve(active_rhs, output)
+        if status is Status.SUCCESS and self._use_equilibration:
+            output *= self._col_equil
+        else:
+            pass
+
+        if status is Status.SUCCESS:
+            refine_step: int = 0
+            while refine_step < 2 and not _has_acceptable_backward_error_csc(
+                    n, raw.indptr, raw.indices, raw.data, rhs, output, 1e-13):
+                residual: np.ndarray = rhs - csc_mat_vec_ff(n, n, raw.indptr, raw.indices, raw.data, output)
+                scaled_res: np.ndarray = self._row_equil * residual if self._use_equilibration else residual
+                correction: np.ndarray = np.empty(n, dtype=np.float64)
+                if self.solve(scaled_res, correction) is Status.SUCCESS and np.all(np.isfinite(correction)):
+                    if self._use_equilibration:
+                        correction *= self._col_equil
+                    else:
+                        pass
+                    output += correction
+                    refine_step += 1
+                else:
+                    break
+        else:
+            pass
+
+        if status is Status.SUCCESS and _has_acceptable_backward_error_csc(
+                n, raw.indptr, raw.indices, raw.data, rhs, output, 1e-13):
+            return Status.SUCCESS
+        else:
+            pass
+
+        # Retry with fresh pivots on the equilibrated matrix before declaring failure.
+        if self._matrix is not None:
+            status = self.repivot(self._matrix)
+            if status is Status.SUCCESS:
+                status = self.solve(active_rhs, output)
+                if status is Status.SUCCESS and self._use_equilibration:
+                    output *= self._col_equil
+                else:
+                    pass
+            else:
+                pass
+            if status is Status.SUCCESS and _has_acceptable_backward_error_csc(
+                    n, raw.indptr, raw.indices, raw.data, rhs, output, 1e-13):
+                return Status.SUCCESS
+            else:
+                pass
+            if status is Status.SUCCESS:
+                for _ in range(2):
+                    if _has_acceptable_backward_error_csc(
+                            n, raw.indptr, raw.indices, raw.data, rhs, output, 1e-13):
+                        return Status.SUCCESS
+                    else:
+                        pass
+                    residual = rhs - csc_mat_vec_ff(n, n, raw.indptr, raw.indices, raw.data, output)
+                    scaled_res = self._row_equil * residual if self._use_equilibration else residual
+                    correction = np.empty(n, dtype=np.float64)
+                    if self.solve(scaled_res, correction) is Status.SUCCESS and np.all(np.isfinite(correction)):
+                        if self._use_equilibration:
+                            correction *= self._col_equil
+                        else:
+                            pass
+                        output += correction
+                    else:
+                        break
+                if _has_acceptable_backward_error_csc(
+                        n, raw.indptr, raw.indices, raw.data, rhs, output, 1e-13):
+                    return Status.SUCCESS
+                else:
+                    pass
+            else:
+                pass
+        else:
+            pass
+
+        return Status.NUMERICAL_FAILURE
+
+    def solve_many(self, b: np.ndarray) -> np.ndarray:
+        """Solve real right-hand-side columns in parallel using resident factors.
+
+        :param b: Finite matrix with one right-hand side per column.
+        :return: Solution matrix in original column order.
+        :raises ValueError: If factors or right-hand sides are invalid.
+        """
+        factors: _FactoredMatrix | None = self._numeric._factorizer
+        if factors is None or not factors._valid or np.iscomplexobj(b):
+            raise ValueError("Valid factors and real right-hand sides are required")
+        else:
+            rhs: np.ndarray = np.asarray(b, dtype=np.float64)
+        if rhs.ndim != 2 or rhs.shape[0] != factors._order or not np.all(np.isfinite(rhs)):
+            raise ValueError("Right-hand sides must be finite and match factor order")
+        elif factors._tiny_dense or factors._diagonal_pattern:
+            result: np.ndarray = np.empty_like(rhs)
+            for column in range(rhs.shape[1]):
+                result[:, column] = factors.solve(rhs[:, column])
+        else:
+            result = _solve_numeric_many(
+                factors._flat_lower_positions, factors._flat_lower_values, factors._flat_lower_offsets,
+                factors._flat_upper_columns, factors._flat_upper_values, factors._flat_upper_offsets,
+                factors._diagonal, factors._pivot_rows, factors._column_order, factors._block_offsets,
+                factors._upper_block_starts, factors._scales, factors._solve_rhs_reciprocals,
+                factors._all_solve_rhs_reciprocals_safe, rhs)
+        if not np.all(np.isfinite(result)):
+            raise ValueError("CLU produced non-finite solutions")
+        else:
+            return result
 
     def is_valid(self) -> bool:
         """Return whether a successful factorization is resident.

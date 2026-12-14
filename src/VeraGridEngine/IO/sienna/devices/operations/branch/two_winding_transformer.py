@@ -16,6 +16,12 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location import SiennaTwoWindingTransformerShuntLocation
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.admittance_unit_basis import parse_sienna_admittance_unit_basis
+from VeraGridEngine.IO.sienna.devices.core.common.complex_number import parse_sienna_complex_number
+from VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location import parse_sienna_two_winding_transformer_shunt_location
+from VeraGridEngine.IO.sienna.devices.core.common.admittance_unit_basis import sienna_admittance_unit_basis_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.complex_number import sienna_complex_number_to_json
+from VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location import sienna_two_winding_transformer_shunt_location_to_json
 
 class SiennaTwoWindingTransformer(SiennaSchemaModel):
     """Expose every declared TwoWindingTransformer property through fixed slots."""
@@ -42,9 +48,6 @@ def parse_sienna_two_winding_transformer(data: dict[str, Any]) -> SiennaTwoWindi
     :return: Typed TwoWindingTransformer object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.admittance_unit_basis import parse_sienna_admittance_unit_basis
-    from VeraGridEngine.IO.sienna.devices.core.common.complex_number import parse_sienna_complex_number
-    from VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location import parse_sienna_two_winding_transformer_shunt_location
     return SiennaTwoWindingTransformer(id=get_required_value(data, 'id', 'TwoWindingTransformer'), name=get_required_value(data, 'name', 'TwoWindingTransformer'), circuit=get_required_value(data, 'circuit', 'TwoWindingTransformer'), admittance_units=None if data.get('admittance_units', None) is None else parse_sienna_admittance_unit_basis(data.get('admittance_units', None)), magnetizing_shunt=None if data.get('magnetizing_shunt', None) is None else parse_sienna_complex_number(data.get('magnetizing_shunt', None)), shunt_location=None if data.get('shunt_location', None) is None else parse_sienna_two_winding_transformer_shunt_location(data.get('shunt_location', None)))
 
 def sienna_two_winding_transformer_to_json(value: SiennaTwoWindingTransformer) -> dict[str, Any]:
@@ -53,7 +56,4 @@ def sienna_two_winding_transformer_to_json(value: SiennaTwoWindingTransformer) -
     :param value: Typed TwoWindingTransformer object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.admittance_unit_basis import sienna_admittance_unit_basis_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.complex_number import sienna_complex_number_to_json
-    from VeraGridEngine.IO.sienna.devices.operations.common.two_winding_transformer_shunt_location import sienna_two_winding_transformer_shunt_location_to_json
     return {'id': value.id, 'name': value.name, 'circuit': value.circuit, 'admittance_units': None if value.admittance_units is None else sienna_admittance_unit_basis_to_json(value.admittance_units), 'magnetizing_shunt': None if value.magnetizing_shunt is None else sienna_complex_number_to_json(value.magnetizing_shunt), 'shunt_location': None if value.shunt_location is None else sienna_two_winding_transformer_shunt_location_to_json(value.shunt_location)}

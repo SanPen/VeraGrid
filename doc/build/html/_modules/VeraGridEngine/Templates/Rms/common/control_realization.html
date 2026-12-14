@@ -1,0 +1,431 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.common.control_realization &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.common.control_realization</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.common.control_realization</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Small explicit state realizations shared by native continuous controllers.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">anti_windup_state_derivative</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Const</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeviceType</span>
+
+
+<div class="viewcode-block" id="ControlRealization">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.common.html#VeraGridEngine.Templates.Rms.common.control_realization.ControlRealization">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ControlRealization</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Assemble named controller stages with explicit equilibrium initialization.</span>
+
+<span class="sd">    Zero-time stages are algebraic constraints. Positive-time stages own exactly</span>
+<span class="sd">    one state and derivative, so disabling a lag never introduces an artificial</span>
+<span class="sd">    small time constant. Inputs remain open ports owned by the connecting host.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;vf&#39;</span><span class="p">,</span> <span class="s1">&#39;block&#39;</span><span class="p">,</span> <span class="s1">&#39;name&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create a fresh controller graph.</span>
+
+<span class="sd">        :param vf: Symbol factory owning all variables and derivatives.</span>
+<span class="sd">        :param name: Unique instance label appended to public symbol names.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span> <span class="o">=</span> <span class="n">vf</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+
+<div class="viewcode-block" id="ControlRealization.parameter">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.common.html#VeraGridEngine.Templates.Rms.common.control_realization.ControlRealization.parameter">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parameter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Var</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Declare a finite runtime parameter with its construction default.</span>
+
+<span class="sd">        :param name: Parameter identifier local to the instance.</span>
+<span class="sd">        :param value: Finite scalar default in the controller&#39;s declared units.</span>
+<span class="sd">        :return: Symbol consumed directly by the equations.</span>
+<span class="sd">        :raises ValueError: Nonfinite parameter value.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Controller parameter must be finite: &#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">parameter</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">parameter</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">parameter</span></div>
+
+
+<div class="viewcode-block" id="ControlRealization.input">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.common.html#VeraGridEngine.Templates.Rms.common.control_realization.ControlRealization.input">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">input</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">initial</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Const</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Var</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Expose a host-owned input and a stand-alone initialization guess.</span>
+
+<span class="sd">        :param name: Input signal identifier.</span>
+<span class="sd">        :param initial: Equilibrium seed, replaced by the host on connection.</span>
+<span class="sd">        :return: Open input port; no equation fixes it during simulation.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">port</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">in_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">port</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">port</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial</span>
+        <span class="k">return</span> <span class="n">port</span></div>
+
+
+<div class="viewcode-block" id="ControlRealization.algebraic">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.common.html#VeraGridEngine.Templates.Rms.common.control_realization.ControlRealization.algebraic">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">algebraic</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">expression</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">initial</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Const</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Var</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Declare an explicitly calculated signal and its equilibrium seed.</span>
+
+<span class="sd">        :param name: Signal identifier.</span>
+<span class="sd">        :param expression: Runtime signal expression.</span>
+<span class="sd">        :param initial: Operating-point expression.</span>
+<span class="sd">        :return: Signal governed by one algebraic equation.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">signal</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">signal</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">signal</span> <span class="o">-</span> <span class="n">expression</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">signal</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial</span>
+        <span class="k">return</span> <span class="n">signal</span></div>
+
+
+<div class="viewcode-block" id="ControlRealization.lag">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.common.html#VeraGridEngine.Templates.Rms.common.control_realization.ControlRealization.lag">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">lag</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">signal</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">time</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">time_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">initial</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Const</span><span class="p">,</span> <span class="n">lower</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">upper</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">output</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Var</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Realize a lag with optional non-windup output limits.</span>
+
+<span class="sd">        :param name: Stage output identifier.</span>
+<span class="sd">        :param signal: Unconstrained demanded output.</span>
+<span class="sd">        :param time: Time-constant symbol, measured in seconds.</span>
+<span class="sd">        :param time_value: Construction value selecting dynamic/algebraic structure.</span>
+<span class="sd">        :param initial: Equilibrium output, already respecting configured bounds.</span>
+<span class="sd">        :param lower: Optional lower output bound, supplied together with upper.</span>
+<span class="sd">        :param upper: Optional upper output bound.</span>
+<span class="sd">        :param output: Optional predeclared output closing a controller feedback loop.</span>
+<span class="sd">        :return: Dynamic state or exact algebraic output for a zero-time stage.</span>
+<span class="sd">        :raises ValueError: Negative/nonfinite time or incomplete bounds.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">time_value</span><span class="p">)</span> <span class="ow">or</span> <span class="n">time_value</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Lag time must be finite and nonnegative: &#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="p">(</span><span class="n">lower</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">upper</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Both lag output bounds must be supplied together&#39;</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">time_value</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">expression</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">)</span> <span class="k">if</span> <span class="n">lower</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">upper</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">signal</span>
+            <span class="k">if</span> <span class="n">output</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">expression</span><span class="p">,</span> <span class="n">initial</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">output</span><span class="o">-</span><span class="n">expression</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">output</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial</span>
+                <span class="k">return</span> <span class="n">output</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span> <span class="k">if</span> <span class="n">output</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">output</span>
+            <span class="n">derivative</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">signal</span> <span class="o">-</span> <span class="n">state</span><span class="p">)</span> <span class="o">/</span> <span class="n">time</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="n">derivative</span><span class="p">,</span><span class="n">initial</span><span class="p">,</span><span class="n">lower</span><span class="p">,</span><span class="n">upper</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ControlRealization.differential">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.common.html#VeraGridEngine.Templates.Rms.common.control_realization.ControlRealization.differential">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">differential</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span> <span class="n">derivative</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">initial</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Const</span><span class="p">,</span>
+                      <span class="n">lower</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">upper</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Var</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Own one explicit state equation with optional directional stop limits.</span>
+
+<span class="sd">        :param state: Predeclared state symbol, permitting feedback-loop references.</span>
+<span class="sd">        :param derivative: Unconstrained physical time derivative.</span>
+<span class="sd">        :param initial: Operating-point state expression.</span>
+<span class="sd">        :param lower: Optional lower state bound, paired with upper.</span>
+<span class="sd">        :param upper: Optional upper state bound.</span>
+<span class="sd">        :return: State with one owned derivative and initialization equation.</span>
+<span class="sd">        :raises ValueError: Only one state bound was supplied.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">lower</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">upper</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Both differential-state bounds must be supplied together&#39;</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">lower</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">upper</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">state_limits</span><span class="p">[</span><span class="n">state</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">derivative</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">derivative</span><span class="p">,</span> <span class="n">Expr</span><span class="p">)</span> <span class="k">else</span> <span class="n">Const</span><span class="p">(</span><span class="n">derivative</span><span class="p">),</span>
+                                              <span class="n">lower</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">lower</span><span class="p">,</span> <span class="n">Expr</span><span class="p">)</span> <span class="k">else</span> <span class="n">Const</span><span class="p">(</span><span class="n">lower</span><span class="p">),</span>
+                                              <span class="n">upper</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">Expr</span><span class="p">)</span> <span class="k">else</span> <span class="n">Const</span><span class="p">(</span><span class="n">upper</span><span class="p">))</span>
+            <span class="c1"># Suppress outward motion at a stop while allowing immediate recovery.</span>
+            <span class="n">derivative</span> <span class="o">=</span> <span class="n">anti_windup_state_derivative</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="n">derivative</span><span class="p">,</span><span class="n">lower</span><span class="p">,</span><span class="n">upper</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vf</span><span class="o">.</span><span class="n">add_diff_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;d_</span><span class="si">{</span><span class="n">state</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span><span class="n">base_var</span><span class="o">=</span><span class="n">state</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">derivative</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">state</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial</span>
+        <span class="k">return</span> <span class="n">state</span></div>
+
+
+<div class="viewcode-block" id="ControlRealization.lead_lag">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.common.html#VeraGridEngine.Templates.Rms.common.control_realization.ControlRealization.lead_lag">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">lead_lag</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">signal</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">lead</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">lag</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                 <span class="n">lead_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">lag_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">initial</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Const</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Var</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Realize ``(1+s*lead)/(1+s*lag)`` without differentiating the input.</span>
+
+<span class="sd">        :param name: Stage output identifier.</span>
+<span class="sd">        :param signal: Input signal.</span>
+<span class="sd">        :param lead: Numerator time-constant symbol.</span>
+<span class="sd">        :param lag: Denominator time-constant symbol.</span>
+<span class="sd">        :param lead_value: Construction value used to validate the zero-lag case.</span>
+<span class="sd">        :param lag_value: Construction value selecting the state structure.</span>
+<span class="sd">        :param initial: Constant-input equilibrium output.</span>
+<span class="sd">        :return: Lead-lag output with a low-pass internal state when needed.</span>
+<span class="sd">        :raises ValueError: Nonfinite lead, negative lag or improper zero-lag transfer.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">lead_value</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Lead time must be finite: &#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">lag_value</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">lead_value</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Zero lag requires zero lead: &#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">lag_value</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">signal</span><span class="p">,</span> <span class="n">initial</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39;State&#39;</span><span class="p">,</span> <span class="n">signal</span><span class="p">,</span> <span class="n">lag</span><span class="p">,</span> <span class="n">lag_value</span><span class="p">,</span> <span class="n">initial</span><span class="p">)</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">state</span> <span class="o">+</span> <span class="n">lead</span> <span class="o">/</span> <span class="n">lag</span> <span class="o">*</span> <span class="p">(</span><span class="n">signal</span> <span class="o">-</span> <span class="n">state</span><span class="p">),</span> <span class="n">initial</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ControlRealization.bounded_lead_lag">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.common.html#VeraGridEngine.Templates.Rms.common.control_realization.ControlRealization.bounded_lead_lag">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">bounded_lead_lag</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">signal</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">lead</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">lag</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+                         <span class="n">lead_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">lag_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">initial</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Const</span><span class="p">,</span>
+                         <span class="n">lower</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">upper</span><span class="p">:</span> <span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Var</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Realize a lead-lag whose memory tracks its bounded output.</span>
+
+<span class="sd">        For positive numerator time, ``y=clip(d*u+(1-d)*x)`` and</span>
+<span class="sd">        ``dx/dt=(y-x)/Tlead``, with ``d=Tlead/Tlag``. Removing the</span>
+<span class="sd">        limits recovers ``(1+s*Tlead)/(1+s*Tlag)``. During clipping the</span>
+<span class="sd">        memory follows the bounded output; simply clipping an ordinary</span>
+<span class="sd">        lead-lag output would retain a different windup trajectory.</span>
+<span class="sd">        Zero numerator time becomes a directionally bounded first-order lag.</span>
+<span class="sd">        Both zero times give an exact static limiter.</span>
+
+<span class="sd">        :param name: Stage output identifier.</span>
+<span class="sd">        :param signal: Unit-DC-gain input signal.</span>
+<span class="sd">        :param lead: Nonnegative numerator time in seconds.</span>
+<span class="sd">        :param lag: Nonnegative denominator time in seconds.</span>
+<span class="sd">        :param lead_value: Construction value selecting the tracking realization.</span>
+<span class="sd">        :param lag_value: Construction value selecting the algebraic reduction.</span>
+<span class="sd">        :param initial: Feasible constant-input equilibrium output and memory.</span>
+<span class="sd">        :param lower: Lower output capability.</span>
+<span class="sd">        :param upper: Upper output capability.</span>
+<span class="sd">        :return: Bounded lead-lag output with explicit tracking memory when needed.</span>
+<span class="sd">        :raises ValueError: Invalid times or an improper zero-denominator stage.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">lead_value</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">lag_value</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="n">lead_value</span><span class="p">,</span><span class="n">lag_value</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Bounded lead-lag times must be finite and nonnegative: &#39;</span><span class="o">+</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">lag_value</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">lead_value</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Zero bounded lead-lag denominator requires zero numerator time: &#39;</span><span class="o">+</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">lead_value</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">signal</span><span class="p">,</span><span class="n">lag</span><span class="p">,</span><span class="n">lag_value</span><span class="p">,</span><span class="n">initial</span><span class="p">,</span><span class="n">lower</span><span class="p">,</span><span class="n">upper</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">memory</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="o">+</span><span class="s1">&#39;Memory_&#39;</span><span class="o">+</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">ratio</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">lead</span><span class="o">/</span><span class="n">lag</span>
+            <span class="n">output</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">ratio</span><span class="o">*</span><span class="n">signal</span><span class="o">+</span><span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">)</span><span class="o">-</span><span class="n">ratio</span><span class="p">)</span><span class="o">*</span><span class="n">memory</span><span class="p">,</span><span class="n">lower</span><span class="p">,</span><span class="n">upper</span><span class="p">),</span><span class="n">initial</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">memory</span><span class="p">,(</span><span class="n">output</span><span class="o">-</span><span class="n">memory</span><span class="p">)</span><span class="o">/</span><span class="n">lead</span><span class="p">,</span><span class="n">initial</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">output</span></div>
+
+
+<div class="viewcode-block" id="ControlRealization.washout">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.common.html#VeraGridEngine.Templates.Rms.common.control_realization.ControlRealization.washout">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">washout</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">signal</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">time</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">time_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                <span class="n">high_frequency_gain</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">initial_input</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Const</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Var</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Reject steady input using a strictly proper low-pass memory state.</span>
+
+<span class="sd">        :param name: Output signal identifier.</span>
+<span class="sd">        :param signal: Measured input signal.</span>
+<span class="sd">        :param time: Positive washout time-constant symbol in seconds.</span>
+<span class="sd">        :param time_value: Positive construction time constant.</span>
+<span class="sd">        :param high_frequency_gain: Gain of the transfer ``s*T/(1+s*T)``.</span>
+<span class="sd">        :param initial_input: Equilibrium input stored in the memory state.</span>
+<span class="sd">        :return: Output with zero equilibrium value and no numerical differentiation.</span>
+<span class="sd">        :raises ValueError: Nonpositive or nonfinite washout time.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">time_value</span><span class="p">)</span> <span class="ow">or</span> <span class="n">time_value</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Washout time must be finite and positive: &#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">memory</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="n">name</span> <span class="o">+</span> <span class="s1">&#39;Memory&#39;</span><span class="p">,</span> <span class="n">signal</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">time_value</span><span class="p">,</span> <span class="n">initial_input</span><span class="p">)</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">high_frequency_gain</span> <span class="o">*</span> <span class="p">(</span><span class="n">signal</span> <span class="o">-</span> <span class="n">memory</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="ControlRealization.speed_deviation">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.common.html#VeraGridEngine.Templates.Rms.common.control_realization.ControlRealization.speed_deviation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">speed_deviation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">speed</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">lower</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">upper</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Var</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Measure shaft-speed deviation through an optional continuous asymmetric deadband.</span>
+
+<span class="sd">        :param speed: Absolute per-unit shaft speed, nominally one.</span>
+<span class="sd">        :param lower: Nonpositive underspeed pickup threshold.</span>
+<span class="sd">        :param upper: Nonnegative overspeed pickup threshold.</span>
+<span class="sd">        :return: Excess deviation outside each threshold, zero inside the band.</span>
+<span class="sd">        :raises ValueError: Nonfinite thresholds or a band not containing nominal speed.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">lower</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">upper</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">lower</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">upper</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Speed deadband requires finite thresholds containing zero&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">low</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DBL&#39;</span><span class="p">,</span> <span class="n">lower</span><span class="p">)</span>
+            <span class="n">high</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DBH&#39;</span><span class="p">,</span> <span class="n">upper</span><span class="p">)</span>
+            <span class="n">deviation</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">speed</span><span class="o">-</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">lower</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">upper</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;ControlledSpeedDeviationPu&#39;</span><span class="p">,</span> <span class="n">deviation</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;ControlledSpeedDeviationPu&#39;</span><span class="p">,</span>
+                    <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">deviation</span><span class="o">-</span><span class="n">high</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span><span class="o">+</span><span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">deviation</span><span class="o">-</span><span class="n">low</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">)),</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="ControlRealization.finish">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.common.html#VeraGridEngine.Templates.Rms.common.control_realization.ControlRealization.finish">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">finish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">outputs</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">description</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Close the public output surface without fixing the open input ports.</span>
+
+<span class="sd">        :param outputs: Ordered externally connected output signals.</span>
+<span class="sd">        :param description: Human-readable physical description.</span>
+<span class="sd">        :return: Native controller template with a generic attachment role.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">out_vars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span>
+        <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">RmsModelTemplate</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">template</span><span class="o">.</span><span class="n">tpe</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">NoDevice</span>
+        <span class="n">template</span><span class="o">.</span><span class="n">block</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">block</span>
+        <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="n">description</span>
+        <span class="k">return</span> <span class="n">template</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

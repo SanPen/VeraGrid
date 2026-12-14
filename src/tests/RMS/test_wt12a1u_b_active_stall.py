@@ -8,7 +8,7 @@
 import pytest
 
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
-from VeraGridEngine.Utils.procedural_logic import ProceduralLogicCodec, TimedPulseLogic
+from VeraGridEngine.Utils.procedural_logic import TimedPulseLogic
 from VeraGridEngine.Templates.Rms.renewable_controls.wt12a1u_b_active_stall import (
     Wt12a1uBSettings,
     build_wt12a1u_b_active_stall_template,
@@ -55,7 +55,7 @@ def test_wt12a1u_b_ramp_filter_and_qualification() -> None:
     switch: Var = next(iter(block.mode_dict))
     bindings[switch.uid] = 1.
     assert len(block.procedural_logic) == 1
-    restored: Block = roundtrip_block(block, ProceduralLogicCodec())
+    restored: Block = roundtrip_block(block)
     assert isinstance(restored.procedural_logic[0], TimedPulseLogic)
     bindings[block.state_vars[0].uid] = .8
     bindings[block.state_vars[1].uid] = .8

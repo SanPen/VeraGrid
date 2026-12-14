@@ -10,7 +10,7 @@ import math
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
-from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _esst3a_fex
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import esst3a_fex
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
@@ -152,7 +152,7 @@ def build_st4b_template(vf: VarFactory, name: str | None = None,
     source_imag: Expr = kp*(sine*(vr-xl*ii)+cosine*(vi+xl*ir))+ki*ir
     potential: Var = c.algebraic('PotentialPu',sym.sqrt(source_real**2+source_imag**2),sym.sqrt(source_real**2+source_imag**2))
     loading: Expr = sym.safe_divide(kc*current,potential,1.)
-    supply: Var = c.algebraic('SupplyPu',sym.min(vbmax,potential*_esst3a_fex(loading)),sym.min(vbmax,potential*_esst3a_fex(loading)))
+    supply: Var = c.algebraic('SupplyPu',sym.min(vbmax,potential*esst3a_fex(loading)),sym.min(vbmax,potential*esst3a_fex(loading)))
     inner0: Expr = field0/supply
     inner_error0: Expr = Const(0.) if p.kim > 0 else inner0/kpm
     regulator0: Expr = kg*field0+inner_error0

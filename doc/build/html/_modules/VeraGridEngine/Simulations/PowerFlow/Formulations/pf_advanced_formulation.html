@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Simulations.PowerFlow.Formulations.pf_advanced_formulation &mdash; VeraGrid 6.7.12 documentation</title>
+  <title>VeraGridEngine.Simulations.PowerFlow.Formulations.pf_advanced_formulation &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=b2832fc1"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -397,10 +397,7 @@
             <span class="n">tap_angle</span><span class="o">=</span><span class="n">expand</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nc</span><span class="o">.</span><span class="n">nbr</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tau</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">idx_dtau</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
             <span class="n">Cf</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">Cf</span><span class="p">,</span>
             <span class="n">Ct</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">Ct</span><span class="p">,</span>
-            <span class="n">Yshunt_bus</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">Yshunt_bus</span><span class="p">,</span>
-            <span class="n">conn</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span><span class="o">.</span><span class="n">conn</span><span class="p">,</span>
-            <span class="n">seq</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-            <span class="n">add_windings_phase</span><span class="o">=</span><span class="kc">False</span>
+            <span class="n">Yshunt_bus</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">Yshunt_bus</span>
         <span class="p">)</span>
 
         <span class="c1"># Store the control states in lightweight wrappers that forward the</span>
@@ -591,9 +588,6 @@
             <span class="n">Cf</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">Cf</span><span class="p">,</span>
             <span class="n">Ct</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">Ct</span><span class="p">,</span>
             <span class="n">Yshunt_bus</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">Yshunt_bus</span><span class="p">,</span>
-            <span class="n">conn</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span><span class="o">.</span><span class="n">conn</span><span class="p">,</span>
-            <span class="n">seq</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-            <span class="n">add_windings_phase</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
 
         <span class="c1"># compute the complex voltage</span>
@@ -658,9 +652,6 @@
             <span class="n">Cf</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">Cf</span><span class="p">,</span>
             <span class="n">Ct</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">Ct</span><span class="p">,</span>
             <span class="n">Yshunt_bus</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">Yshunt_bus</span><span class="p">,</span>
-            <span class="n">conn</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span><span class="o">.</span><span class="n">conn</span><span class="p">,</span>
-            <span class="n">seq</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-            <span class="n">add_windings_phase</span><span class="o">=</span><span class="kc">False</span>
         <span class="p">)</span>
 
         <span class="c1"># compute the complex voltage</span>
@@ -900,9 +891,6 @@
             <span class="n">Cf</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">Cf</span><span class="p">,</span>
             <span class="n">Ct</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">Ct</span><span class="p">,</span>
             <span class="n">Yshunt_bus</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">Yshunt_bus</span><span class="p">,</span>
-            <span class="n">conn</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span><span class="o">.</span><span class="n">conn</span><span class="p">,</span>
-            <span class="n">seq</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-            <span class="n">add_windings_phase</span><span class="o">=</span><span class="kc">False</span>
         <span class="p">)</span>
 
         <span class="n">Sbus</span> <span class="o">=</span> <span class="n">compute_zip_power</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">S0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">I0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Y0</span><span class="p">,</span> <span class="n">Vm</span><span class="p">)</span>

@@ -139,6 +139,7 @@ def build_maxex2_template(vf: VarFactory, name: str | None = None,
             source_expr=overload,
             delay_expr=allowed_time,
             name='MAXEX2 inverse-time overexcitation contact',
+            output_var_uid=contact.uid,
         )
     )
 

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Utils.SugiyamaLayered.Phases.node_placement &mdash; VeraGrid 6.5.26 documentation</title>
+  <title>VeraGridEngine.Utils.SugiyamaLayered.Phases.node_placement &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=c62e3d9e"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -55,9 +56,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -70,11 +75,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -109,13 +115,19 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.SugiyamaLayered.network_simplex</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_network_simplex</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.SugiyamaLayered.Phases.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">EdgeEndpointGeometry</span><span class="p">,</span> <span class="n">component_bands</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.SugiyamaLayered.Phases.long_edges</span><span class="w"> </span><span class="kn">import</span> <span class="n">VirtualNode</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.SugiyamaLayered.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">SugiyamaNode</span><span class="p">,</span> <span class="n">SugiyamaPort</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.SugiyamaLayered.options</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">FixedAlignment</span><span class="p">,</span>
     <span class="n">LayoutDirection</span><span class="p">,</span>
+    <span class="n">NodePlacementStrategy</span><span class="p">,</span>
     <span class="n">PortAlignment</span><span class="p">,</span>
     <span class="n">PortConstraint</span><span class="p">,</span>
     <span class="n">PortSide</span><span class="p">,</span>
@@ -430,9 +442,16 @@
                             <span class="n">norm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">port_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">count</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">count</span> <span class="k">else</span> <span class="mf">0.5</span>
                             <span class="n">norm</span> <span class="o">=</span> <span class="n">_align_norm</span><span class="p">(</span><span class="n">norm</span><span class="p">,</span> <span class="n">alignment</span><span class="p">,</span> <span class="n">count</span><span class="p">)</span>
 
+                            <span class="c1"># A measured offset is the drawn geometry and wins over the even spread.</span>
+                            <span class="n">explicit_offset</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">port</span><span class="o">.</span><span class="n">get_property</span><span class="p">(</span><span class="s2">&quot;offset_y&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                            <span class="n">side_offset</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">norm</span> <span class="o">*</span> <span class="n">node</span><span class="o">.</span><span class="n">height</span>
+                            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">explicit_offset</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">explicit_offset</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+                                <span class="n">side_offset</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">explicit_offset</span><span class="p">)</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="n">side_offset</span> <span class="o">=</span> <span class="n">norm</span> <span class="o">*</span> <span class="n">node</span><span class="o">.</span><span class="n">height</span>
                             <span class="k">if</span> <span class="n">side</span> <span class="ow">is</span> <span class="n">PortSide</span><span class="o">.</span><span class="n">WEST</span><span class="p">:</span>
                                 <span class="n">port</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">port</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="mf">2.0</span>
-                                <span class="n">port</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">norm</span> <span class="o">*</span> <span class="n">node</span><span class="o">.</span><span class="n">height</span> <span class="o">-</span> <span class="n">port</span><span class="o">.</span><span class="n">height</span> <span class="o">/</span> <span class="mf">2.0</span>
+                                <span class="n">port</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">side_offset</span> <span class="o">-</span> <span class="n">port</span><span class="o">.</span><span class="n">height</span> <span class="o">/</span> <span class="mf">2.0</span>
                             <span class="k">else</span><span class="p">:</span>
                                 <span class="k">if</span> <span class="n">side</span> <span class="ow">is</span> <span class="n">PortSide</span><span class="o">.</span><span class="n">NORTH</span><span class="p">:</span>
                                     <span class="n">port</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">norm</span> <span class="o">*</span> <span class="n">node</span><span class="o">.</span><span class="n">width</span> <span class="o">-</span> <span class="n">port</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="mf">2.0</span>
@@ -443,7 +462,7 @@
                                         <span class="n">port</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">node</span><span class="o">.</span><span class="n">height</span> <span class="o">-</span> <span class="n">port</span><span class="o">.</span><span class="n">height</span> <span class="o">/</span> <span class="mf">2.0</span>
                                     <span class="k">else</span><span class="p">:</span>
                                         <span class="n">port</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">node</span><span class="o">.</span><span class="n">width</span> <span class="o">-</span> <span class="n">port</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="mf">2.0</span>
-                                        <span class="n">port</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">norm</span> <span class="o">*</span> <span class="n">node</span><span class="o">.</span><span class="n">height</span> <span class="o">-</span> <span class="n">port</span><span class="o">.</span><span class="n">height</span> <span class="o">/</span> <span class="mf">2.0</span>
+                                        <span class="n">port</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">side_offset</span> <span class="o">-</span> <span class="n">port</span><span class="o">.</span><span class="n">height</span> <span class="o">/</span> <span class="mf">2.0</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">grouped_ports</span> <span class="o">=</span> <span class="n">grouped_ports</span>
         <span class="k">else</span><span class="p">:</span>
@@ -487,8 +506,7 @@
     <span class="n">ordered_layers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
     <span class="n">expanded_nodes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">VirtualNode</span><span class="p">],</span>
     <span class="n">node_by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SugiyamaNode</span><span class="p">],</span>
-    <span class="n">spacing_x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="n">spacing_y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">layer_gaps</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
     <span class="n">y_of_node</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Assign primary-axis coordinates to nodes once orthogonal positions are known.</span>
@@ -497,8 +515,7 @@
 <span class="sd">    :param ordered_layers: Ordered nodes per layer.</span>
 <span class="sd">    :param expanded_nodes: Expanded-node lookup.</span>
 <span class="sd">    :param node_by_id: Original graph node lookup.</span>
-<span class="sd">    :param spacing_x: Horizontal spacing between layers.</span>
-<span class="sd">    :param spacing_y: Vertical spacing between layers.</span>
+<span class="sd">    :param layer_gaps: Gap after every layer along the flow direction.</span>
 <span class="sd">    :param y_of_node: Orthogonal coordinate per node.</span>
 <span class="sd">    :returns: Virtual positions and primary-axis layer coordinates.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
@@ -516,10 +533,7 @@
     <span class="k">for</span> <span class="n">layer_id</span><span class="p">,</span> <span class="n">node_ids</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">ordered_layers</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
         <span class="n">layer_positions</span><span class="p">[</span><span class="n">layer_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">current_position</span>
         <span class="n">layer_extent</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_layer_extent</span><span class="p">(</span><span class="n">node_ids</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">,</span> <span class="n">vertical_flow</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">vertical_flow</span><span class="p">:</span>
-            <span class="n">current_position</span> <span class="o">+=</span> <span class="n">layer_extent</span> <span class="o">+</span> <span class="n">spacing_y</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">current_position</span> <span class="o">+=</span> <span class="n">layer_extent</span> <span class="o">+</span> <span class="n">spacing_x</span>
+        <span class="n">current_position</span> <span class="o">+=</span> <span class="n">layer_extent</span> <span class="o">+</span> <span class="n">layer_gaps</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">layer_id</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
 
     <span class="n">max_layer_position</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">layer_positions</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
 
@@ -1567,6 +1581,433 @@
     <span class="k">return</span> <span class="n">layer_of</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_node_placement_strategy</span><span class="p">(</span><span class="n">context</span><span class="p">:</span> <span class="n">LayoutContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NodePlacementStrategy</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the configured node-placement strategy.</span>
+
+<span class="sd">    :param context: Shared pipeline context.</span>
+<span class="sd">    :return: Configured strategy.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">option_resolver</span><span class="o">.</span><span class="n">resolve_for_element</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">layout_options</span><span class="p">)</span>
+    <span class="n">value</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;org.vera.sugiyama.layered.nodePlacement.strategy&quot;</span><span class="p">,</span> <span class="n">NodePlacementStrategy</span><span class="o">.</span><span class="n">BRANDES_KOEPF</span><span class="p">)</span>
+    <span class="n">strategy</span><span class="p">:</span> <span class="n">NodePlacementStrategy</span> <span class="o">=</span> <span class="n">NodePlacementStrategy</span><span class="o">.</span><span class="n">BRANDES_KOEPF</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">NodePlacementStrategy</span><span class="p">):</span>
+        <span class="n">strategy</span> <span class="o">=</span> <span class="n">value</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">strategy</span> <span class="o">=</span> <span class="n">NodePlacementStrategy</span><span class="o">.</span><span class="n">BRANDES_KOEPF</span>
+    <span class="k">return</span> <span class="n">strategy</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_PlacementSpacing</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Clearances of the orthogonal placement, in layout units.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;node_node&quot;</span><span class="p">,</span> <span class="s2">&quot;edge_node&quot;</span><span class="p">,</span> <span class="s2">&quot;edge_edge&quot;</span><span class="p">,</span> <span class="s2">&quot;component&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_node</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">edge_node</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">edge_edge</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">component</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store the clearances.</span>
+
+<span class="sd">        :param node_node: Gap between two blocks of one layer.</span>
+<span class="sd">        :param edge_node: Gap between a block and a wire passing its layer.</span>
+<span class="sd">        :param edge_edge: Gap between two wires passing one layer.</span>
+<span class="sd">        :param component: Gap between two connected-component bands.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">node_node</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">node_node</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">edge_node</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">edge_node</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">edge_edge</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">edge_edge</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">component</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">component</span>
+
+
+<span class="c1"># Coordinates are solved in quarter units so measured half-unit port offsets</span>
+<span class="c1"># survive the integer optimization exactly.</span>
+<span class="n">_PLACEMENT_SCALE</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">4.0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_orthogonal_extent</span><span class="p">(</span><span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">VirtualNode</span><span class="p">],</span>
+                       <span class="n">node_by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SugiyamaNode</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the height a node occupies in its layer.</span>
+
+<span class="sd">    A dummy node is the point where a wire crosses a layer, so it has no extent.</span>
+
+<span class="sd">    :param node_id: Real or dummy node.</span>
+<span class="sd">    :param expanded_nodes: Expanded-node lookup.</span>
+<span class="sd">    :param node_by_id: Original graph node lookup.</span>
+<span class="sd">    :return: Occupied height.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">extent</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">node_info</span><span class="p">:</span> <span class="n">VirtualNode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">expanded_nodes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">node_info</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">node_info</span><span class="o">.</span><span class="n">is_dummy</span><span class="p">:</span>
+        <span class="n">extent</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">extent</span> <span class="o">=</span> <span class="n">_node_height</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">extent</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_dummy</span><span class="p">(</span><span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">VirtualNode</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return whether an expanded node is a long-edge dummy.</span>
+
+<span class="sd">    :param node_id: Expanded node identifier.</span>
+<span class="sd">    :param expanded_nodes: Expanded-node lookup.</span>
+<span class="sd">    :return: Whether the node is a dummy.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">node_info</span><span class="p">:</span> <span class="n">VirtualNode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">expanded_nodes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">node_info</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">node_info</span><span class="o">.</span><span class="n">is_dummy</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_separation</span><span class="p">(</span><span class="n">upper</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lower</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">VirtualNode</span><span class="p">],</span>
+                <span class="n">node_by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SugiyamaNode</span><span class="p">],</span> <span class="n">spacing</span><span class="p">:</span> <span class="n">_PlacementSpacing</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the minimum distance between the tops of two consecutive nodes of a layer.</span>
+
+<span class="sd">    :param upper: Node placed first.</span>
+<span class="sd">    :param lower: Node placed right after it.</span>
+<span class="sd">    :param expanded_nodes: Expanded-node lookup.</span>
+<span class="sd">    :param node_by_id: Original graph node lookup.</span>
+<span class="sd">    :param spacing: Placement clearances.</span>
+<span class="sd">    :return: Minimum top-to-top distance.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">upper_dummy</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">_is_dummy</span><span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">)</span>
+    <span class="n">lower_dummy</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">_is_dummy</span><span class="p">(</span><span class="n">lower</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">)</span>
+    <span class="n">gap</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="k">if</span> <span class="n">upper_dummy</span> <span class="ow">and</span> <span class="n">lower_dummy</span><span class="p">:</span>
+        <span class="n">gap</span> <span class="o">=</span> <span class="n">spacing</span><span class="o">.</span><span class="n">edge_edge</span>
+    <span class="k">elif</span> <span class="n">upper_dummy</span> <span class="ow">or</span> <span class="n">lower_dummy</span><span class="p">:</span>
+        <span class="n">gap</span> <span class="o">=</span> <span class="n">spacing</span><span class="o">.</span><span class="n">edge_node</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">gap</span> <span class="o">=</span> <span class="n">spacing</span><span class="o">.</span><span class="n">node_node</span>
+    <span class="k">return</span> <span class="n">_orthogonal_extent</span><span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">)</span> <span class="o">+</span> <span class="n">gap</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_segment_weight</span><span class="p">(</span><span class="n">source_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">target_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">VirtualNode</span><span class="p">],</span>
+                    <span class="n">out_degree</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">in_degree</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return how strongly one segment should be straight.</span>
+
+<span class="sd">    Gansner&#39;s weights, doubled: a wire between two blocks weighs 2, a segment</span>
+<span class="sd">    touching one long-wire dummy 4 and an inner long-wire segment 16, so long</span>
+<span class="sd">    wires run straight across the layers they pass. A wire that is the only</span>
+<span class="sd">    one leaving its source or entering its target gets one extra unit per end:</span>
+<span class="sd">    such chains can always be drawn straight, which is what a person draws</span>
+<span class="sd">    when moving a block would only trade one bend for another.</span>
+
+<span class="sd">    :param source_id: Segment source.</span>
+<span class="sd">    :param target_id: Segment target.</span>
+<span class="sd">    :param expanded_nodes: Expanded-node lookup.</span>
+<span class="sd">    :param out_degree: Number of segments leaving every node.</span>
+<span class="sd">    :param in_degree: Number of segments entering every node.</span>
+<span class="sd">    :return: Straightness weight.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">dummy_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">_is_dummy</span><span class="p">(</span><span class="n">source_id</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">))</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">_is_dummy</span><span class="p">(</span><span class="n">target_id</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">))</span>
+    <span class="n">weight</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="k">if</span> <span class="n">dummy_count</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">weight</span> <span class="o">=</span> <span class="mi">16</span>
+    <span class="k">elif</span> <span class="n">dummy_count</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">weight</span> <span class="o">=</span> <span class="mi">4</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">weight</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="k">if</span> <span class="n">out_degree</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">source_id</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">weight</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">in_degree</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">target_id</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">weight</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">weight</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_AuxiliaryGraphBuilder</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Difference-constraint edges of the orthogonal placement problem, collected before solving.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;tails&quot;</span><span class="p">,</span> <span class="s2">&quot;heads&quot;</span><span class="p">,</span> <span class="s2">&quot;minlens&quot;</span><span class="p">,</span> <span class="s2">&quot;weights&quot;</span><span class="p">,</span> <span class="s2">&quot;node_count&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Start an empty edge set over the given variables.</span>
+
+<span class="sd">        :param node_count: Number of variables known so far.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tails</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">heads</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">minlens</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">node_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">node_count</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">new_variable</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create one auxiliary variable.</span>
+
+<span class="sd">        :return: Index of the new variable.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">node_count</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">node_count</span> <span class="o">-</span> <span class="mi">1</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tail</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">head</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">minimum</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">weight</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Require ``y(head) - y(tail) &gt;= minimum`` and pay ``weight`` per unit of difference.</span>
+
+<span class="sd">        :param tail: Tail variable.</span>
+<span class="sd">        :param head: Head variable.</span>
+<span class="sd">        :param minimum: Minimum difference in layout units.</span>
+<span class="sd">        :param weight: Cost per unit of difference.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tails</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tail</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">heads</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">head</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">minlens</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">minimum</span> <span class="o">*</span> <span class="n">_PLACEMENT_SCALE</span> <span class="o">-</span> <span class="mf">1e-9</span><span class="p">)))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">weight</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_network_simplex_vertical_coordinates</span><span class="p">(</span>
+    <span class="n">context</span><span class="p">:</span> <span class="n">LayoutContext</span><span class="p">,</span>
+    <span class="n">ordered_layers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
+    <span class="n">expanded_nodes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">VirtualNode</span><span class="p">],</span>
+    <span class="n">node_by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SugiyamaNode</span><span class="p">],</span>
+    <span class="n">spacing</span><span class="p">:</span> <span class="n">_PlacementSpacing</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Place nodes vertically so connected ports line up, as in a block diagram.</span>
+
+<span class="sd">    Gansner&#39;s auxiliary graph, made port-aware: for every segment between a</span>
+<span class="sd">    port at offset ``a`` on node ``u`` and a port at offset ``b`` on node ``v``</span>
+<span class="sd">    a variable ``n`` is bounded by ``y(n) &lt;= y(u) + a`` and ``y(n) &lt;= y(v) + b``</span>
+<span class="sd">    and both differences are paid. At the optimum the cost of the segment is</span>
+<span class="sd">    its weight times the vertical gap between its ports, so straight wires are</span>
+<span class="sd">    preferred. Consecutive nodes of a layer keep their clearance and every</span>
+<span class="sd">    connected component stays in its own horizontal band.</span>
+
+<span class="sd">    :param context: Shared pipeline context.</span>
+<span class="sd">    :param ordered_layers: Ordered nodes per layer.</span>
+<span class="sd">    :param expanded_nodes: Expanded-node lookup.</span>
+<span class="sd">    :param node_by_id: Original graph node lookup.</span>
+<span class="sd">    :param spacing: Placement clearances.</span>
+<span class="sd">    :return: Top coordinate of every expanded node, or ``None`` when the solver could not run.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">index_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">layer_id</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">nodes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">layer_id</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">ordered_layers</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">ordered_layers</span><span class="p">[</span><span class="n">layer_id</span><span class="p">]:</span>
+            <span class="n">index_of</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">index_of</span><span class="p">)</span>
+    <span class="n">builder</span><span class="p">:</span> <span class="n">_AuxiliaryGraphBuilder</span> <span class="o">=</span> <span class="n">_AuxiliaryGraphBuilder</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">index_of</span><span class="p">))</span>
+    <span class="n">root</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">new_variable</span><span class="p">()</span>
+    <span class="n">wired</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">source_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">target_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">source_id</span><span class="p">,</span> <span class="n">target_id</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">expanded_edges</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">source_id</span> <span class="o">!=</span> <span class="n">target_id</span><span class="p">:</span>
+            <span class="n">wired</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">source_id</span><span class="p">)</span>
+            <span class="n">wired</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">target_id</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="c1"># Layer clearances, plus a weightless root edge that connects the problem.</span>
+    <span class="c1"># A node without wires has nothing pulling it, so its clearance edge pays</span>
+    <span class="c1"># a unit per length and the node packs against its layer neighbour.</span>
+    <span class="k">for</span> <span class="n">layer_id</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">ordered_layers</span><span class="p">):</span>
+        <span class="n">nodes</span> <span class="o">=</span> <span class="n">ordered_layers</span><span class="p">[</span><span class="n">layer_id</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">builder</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">index_of</span><span class="p">[</span><span class="n">nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">position</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">packing_weight</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">nodes</span><span class="p">[</span><span class="n">position</span><span class="p">]</span> <span class="ow">in</span> <span class="n">wired</span> <span class="ow">and</span> <span class="n">nodes</span><span class="p">[</span><span class="n">position</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="n">wired</span> <span class="k">else</span> <span class="mi">1</span>
+            <span class="n">builder</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">index_of</span><span class="p">[</span><span class="n">nodes</span><span class="p">[</span><span class="n">position</span><span class="p">]],</span> <span class="n">index_of</span><span class="p">[</span><span class="n">nodes</span><span class="p">[</span><span class="n">position</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]],</span>
+                        <span class="n">_separation</span><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="n">position</span><span class="p">],</span> <span class="n">nodes</span><span class="p">[</span><span class="n">position</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">expanded_nodes</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">,</span> <span class="n">spacing</span><span class="p">),</span>
+                        <span class="n">packing_weight</span><span class="p">)</span>
+
+    <span class="c1"># Straightness terms, one auxiliary variable per segment.</span>
+    <span class="n">geometry</span><span class="p">:</span> <span class="n">EdgeEndpointGeometry</span> <span class="o">=</span> <span class="n">EdgeEndpointGeometry</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">graph</span><span class="p">,</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">flat_edges</span><span class="p">)</span>
+    <span class="n">out_degree</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">in_degree</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">edge_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">source_id</span><span class="p">,</span> <span class="n">target_id</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">expanded_edges</span><span class="p">:</span>
+        <span class="n">out_degree</span><span class="p">[</span><span class="n">source_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_degree</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">source_id</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">in_degree</span><span class="p">[</span><span class="n">target_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">in_degree</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">target_id</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">edge_id</span><span class="p">,</span> <span class="n">source_id</span><span class="p">,</span> <span class="n">target_id</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">expanded_edges</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">source_id</span> <span class="o">==</span> <span class="n">target_id</span> <span class="ow">or</span> <span class="n">source_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">index_of</span> <span class="ow">or</span> <span class="n">target_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">index_of</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">source_offset</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">offset</span><span class="p">(</span><span class="n">edge_id</span><span class="p">,</span> <span class="n">source_id</span><span class="p">,</span>
+                                                   <span class="n">_orthogonal_extent</span><span class="p">(</span><span class="n">source_id</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">))</span>
+            <span class="n">target_offset</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">offset</span><span class="p">(</span><span class="n">edge_id</span><span class="p">,</span> <span class="n">target_id</span><span class="p">,</span>
+                                                   <span class="n">_orthogonal_extent</span><span class="p">(</span><span class="n">target_id</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">))</span>
+            <span class="n">weight</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_segment_weight</span><span class="p">(</span><span class="n">source_id</span><span class="p">,</span> <span class="n">target_id</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">,</span> <span class="n">out_degree</span><span class="p">,</span> <span class="n">in_degree</span><span class="p">)</span>
+            <span class="n">meeting</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">new_variable</span><span class="p">()</span>
+            <span class="n">builder</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">meeting</span><span class="p">,</span> <span class="n">index_of</span><span class="p">[</span><span class="n">source_id</span><span class="p">],</span> <span class="o">-</span><span class="n">source_offset</span><span class="p">,</span> <span class="n">weight</span><span class="p">)</span>
+            <span class="n">builder</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">meeting</span><span class="p">,</span> <span class="n">index_of</span><span class="p">[</span><span class="n">target_id</span><span class="p">],</span> <span class="o">-</span><span class="n">target_offset</span><span class="p">,</span> <span class="n">weight</span><span class="p">)</span>
+
+    <span class="c1"># Component bands: every node of a band lies below every node of the band above.</span>
+    <span class="n">bands</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">component_bands</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+    <span class="n">members</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">node_id</span> <span class="ow">in</span> <span class="n">index_of</span><span class="p">:</span>
+        <span class="n">band</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">bands</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">band</span> <span class="ow">in</span> <span class="n">members</span><span class="p">:</span>
+            <span class="n">members</span><span class="p">[</span><span class="n">band</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node_id</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">members</span><span class="p">[</span><span class="n">band</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">node_id</span><span class="p">,))</span>
+    <span class="n">band_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">members</span><span class="p">)</span>
+    <span class="n">band_position</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">band_position</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">band_ids</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">divider</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">new_variable</span><span class="p">()</span>
+        <span class="n">upper_id</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">for</span> <span class="n">upper_id</span> <span class="ow">in</span> <span class="n">members</span><span class="p">[</span><span class="n">band_ids</span><span class="p">[</span><span class="n">band_position</span><span class="p">]]:</span>
+            <span class="n">builder</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">index_of</span><span class="p">[</span><span class="n">upper_id</span><span class="p">],</span> <span class="n">divider</span><span class="p">,</span>
+                        <span class="n">_orthogonal_extent</span><span class="p">(</span><span class="n">upper_id</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">)</span> <span class="o">+</span> <span class="n">spacing</span><span class="o">.</span><span class="n">component</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">lower_id</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">for</span> <span class="n">lower_id</span> <span class="ow">in</span> <span class="n">members</span><span class="p">[</span><span class="n">band_ids</span><span class="p">[</span><span class="n">band_position</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]]:</span>
+            <span class="n">builder</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">divider</span><span class="p">,</span> <span class="n">index_of</span><span class="p">[</span><span class="n">lower_id</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+    <span class="n">edge_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">builder</span><span class="o">.</span><span class="n">tails</span><span class="p">)</span>
+    <span class="n">ranks</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">solved</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="n">ranks</span><span class="p">,</span> <span class="n">solved</span> <span class="o">=</span> <span class="n">solve_network_simplex</span><span class="p">(</span><span class="n">builder</span><span class="o">.</span><span class="n">node_count</span><span class="p">,</span>
+                                          <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">builder</span><span class="o">.</span><span class="n">tails</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+                                          <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">builder</span><span class="o">.</span><span class="n">heads</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+                                          <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">builder</span><span class="o">.</span><span class="n">minlens</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+                                          <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">builder</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+                                          <span class="mi">50</span> <span class="o">*</span> <span class="n">edge_count</span> <span class="o">+</span> <span class="mi">100</span><span class="p">)</span>
+    <span class="n">y_of_node</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">solved</span><span class="p">:</span>
+        <span class="n">y_of_node</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">node_id</span><span class="p">,</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">index_of</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">y_of_node</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ranks</span><span class="p">[</span><span class="n">index</span><span class="p">])</span> <span class="o">/</span> <span class="n">_PLACEMENT_SCALE</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">y_of_node</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">y_of_node</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_layer_gaps</span><span class="p">(</span><span class="n">ordered_layers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="n">y_of_node</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="n">context</span><span class="p">:</span> <span class="n">LayoutContext</span><span class="p">,</span>
+                <span class="n">expanded_nodes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">VirtualNode</span><span class="p">],</span> <span class="n">node_by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SugiyamaNode</span><span class="p">],</span>
+                <span class="n">base_gap</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">track_gap</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Widen the gap after a layer by one routing track per bent wire crossing it.</span>
+
+<span class="sd">    A straight wire needs no vertical track; every other wire between two</span>
+<span class="sd">    layers runs one vertical segment there, and those segments must not overlap.</span>
+
+<span class="sd">    :param ordered_layers: Ordered nodes per layer.</span>
+<span class="sd">    :param y_of_node: Top coordinate of every node.</span>
+<span class="sd">    :param context: Shared pipeline context.</span>
+<span class="sd">    :param expanded_nodes: Expanded-node lookup.</span>
+<span class="sd">    :param node_by_id: Original graph node lookup.</span>
+<span class="sd">    :param base_gap: Gap between layers without bent wires.</span>
+<span class="sd">    :param track_gap: Width of one routing track.</span>
+<span class="sd">    :return: Gap after every layer.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">_build_layer_of</span><span class="p">(</span><span class="n">ordered_layers</span><span class="p">)</span>
+    <span class="n">geometry</span><span class="p">:</span> <span class="n">EdgeEndpointGeometry</span> <span class="o">=</span> <span class="n">EdgeEndpointGeometry</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">graph</span><span class="p">,</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">flat_edges</span><span class="p">)</span>
+    <span class="n">bent</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">layer_id</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">layer_id</span> <span class="ow">in</span> <span class="n">ordered_layers</span><span class="p">:</span>
+        <span class="n">bent</span><span class="p">[</span><span class="n">layer_id</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">edge_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">source_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">target_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">edge_id</span><span class="p">,</span> <span class="n">source_id</span><span class="p">,</span> <span class="n">target_id</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">expanded_edges</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">source_id</span> <span class="ow">in</span> <span class="n">layer_of</span> <span class="ow">and</span> <span class="n">target_id</span> <span class="ow">in</span> <span class="n">layer_of</span> <span class="ow">and</span> <span class="n">source_id</span> <span class="o">!=</span> <span class="n">target_id</span><span class="p">:</span>
+            <span class="n">source_y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">y_of_node</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">source_id</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">geometry</span><span class="o">.</span><span class="n">offset</span><span class="p">(</span>
+                <span class="n">edge_id</span><span class="p">,</span> <span class="n">source_id</span><span class="p">,</span> <span class="n">_orthogonal_extent</span><span class="p">(</span><span class="n">source_id</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">))</span>
+            <span class="n">target_y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">y_of_node</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">target_id</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">geometry</span><span class="o">.</span><span class="n">offset</span><span class="p">(</span>
+                <span class="n">edge_id</span><span class="p">,</span> <span class="n">target_id</span><span class="p">,</span> <span class="n">_orthogonal_extent</span><span class="p">(</span><span class="n">target_id</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">))</span>
+            <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">source_y</span> <span class="o">-</span> <span class="n">target_y</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">:</span>
+                <span class="n">gap_layer</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">layer_of</span><span class="p">[</span><span class="n">source_id</span><span class="p">],</span> <span class="n">layer_of</span><span class="p">[</span><span class="n">target_id</span><span class="p">])</span>
+                <span class="n">bent</span><span class="p">[</span><span class="n">gap_layer</span><span class="p">]</span> <span class="o">=</span> <span class="n">bent</span><span class="p">[</span><span class="n">gap_layer</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">gaps</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">layer_id</span> <span class="ow">in</span> <span class="n">ordered_layers</span><span class="p">:</span>
+        <span class="n">gaps</span><span class="p">[</span><span class="n">layer_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">base_gap</span> <span class="o">+</span> <span class="n">track_gap</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">bent</span><span class="p">[</span><span class="n">layer_id</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">gaps</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_brandes_koepf_positions</span><span class="p">(</span>
+        <span class="n">context</span><span class="p">:</span> <span class="n">LayoutContext</span><span class="p">,</span>
+        <span class="n">ordered_layers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
+        <span class="n">expanded_nodes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">VirtualNode</span><span class="p">],</span>
+        <span class="n">node_by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SugiyamaNode</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Place nodes with the Brandes-Koepf strategy.</span>
+
+<span class="sd">    :param context: Shared pipeline context.</span>
+<span class="sd">    :param ordered_layers: Ordered nodes per layer.</span>
+<span class="sd">    :param expanded_nodes: Expanded-node lookup.</span>
+<span class="sd">    :param node_by_id: Original graph node lookup.</span>
+<span class="sd">    :return: Orthogonal coordinates, node positions and layer positions.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">graph_options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">option_resolver</span><span class="o">.</span><span class="n">resolve_for_element</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">layout_options</span><span class="p">)</span>
+    <span class="n">spacing_x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">graph_options</span><span class="p">[</span><span class="s2">&quot;org.vera.sugiyama.layered.spacing.nodeNodeBetweenLayers&quot;</span><span class="p">])</span>
+    <span class="n">spacing_y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">graph_options</span><span class="p">[</span><span class="s2">&quot;org.vera.sugiyama.spacing.nodeNode&quot;</span><span class="p">])</span>
+    <span class="n">spacing_components</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">graph_options</span><span class="p">[</span><span class="s2">&quot;org.vera.sugiyama.spacing.componentComponent&quot;</span><span class="p">])</span>
+    <span class="n">direction</span><span class="p">:</span> <span class="n">LayoutDirection</span> <span class="o">=</span> <span class="n">_layout_direction</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+    <span class="n">fixed_alignment</span><span class="p">:</span> <span class="n">FixedAlignment</span> <span class="o">=</span> <span class="n">_fixed_alignment</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+    <span class="n">edge_paths</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">edge_paths</span>
+    <span class="n">predecessors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">expanded_predecessors</span>
+    <span class="n">successors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">expanded_successors</span>
+    <span class="n">components</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">components</span>
+    <span class="n">layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">_build_layer_of</span><span class="p">(</span><span class="n">ordered_layers</span><span class="p">)</span>
+    <span class="n">order_in_layer</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">order_in_layer</span>
+
+    <span class="c1"># The phase first computes orthogonal coordinates from aligned blocks, then</span>
+    <span class="c1"># projects them onto the primary flow axis and finally derives port positions.</span>
+    <span class="n">y_of_node</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">_compute_vertical_coordinates</span><span class="p">(</span>
+        <span class="n">ordered_layers</span><span class="p">,</span>
+        <span class="n">layer_of</span><span class="p">,</span>
+        <span class="n">order_in_layer</span><span class="p">,</span>
+        <span class="n">predecessors</span><span class="p">,</span>
+        <span class="n">successors</span><span class="p">,</span>
+        <span class="n">expanded_nodes</span><span class="p">,</span>
+        <span class="n">node_by_id</span><span class="p">,</span>
+        <span class="n">spacing_y</span><span class="p">,</span>
+        <span class="n">fixed_alignment</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">_straighten_dummy_chains</span><span class="p">(</span>
+        <span class="n">edge_paths</span><span class="p">,</span>
+        <span class="n">y_of_node</span><span class="p">,</span>
+        <span class="n">expanded_nodes</span><span class="p">,</span>
+        <span class="n">node_by_id</span><span class="p">,</span>
+        <span class="n">ordered_layers</span><span class="p">,</span>
+        <span class="n">spacing_y</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">node_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">node_ids</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">ordered_layers</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+        <span class="n">_stack_layer</span><span class="p">(</span><span class="n">node_ids</span><span class="p">,</span> <span class="n">y_of_node</span><span class="p">,</span> <span class="n">spacing_y</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">)</span>
+
+    <span class="n">constant_gaps</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">layer_id</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">layer_id</span> <span class="ow">in</span> <span class="n">ordered_layers</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">direction</span> <span class="ow">in</span> <span class="p">{</span><span class="n">LayoutDirection</span><span class="o">.</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">LayoutDirection</span><span class="o">.</span><span class="n">UP</span><span class="p">}:</span>
+            <span class="n">constant_gaps</span><span class="p">[</span><span class="n">layer_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">spacing_y</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">constant_gaps</span><span class="p">[</span><span class="n">layer_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">spacing_x</span>
+    <span class="n">virtual_positions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span>
+    <span class="n">layer_positions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+    <span class="n">virtual_positions</span><span class="p">,</span> <span class="n">layer_positions</span> <span class="o">=</span> <span class="n">_assign_node_coordinates</span><span class="p">(</span>
+        <span class="n">context</span><span class="p">,</span>
+        <span class="n">ordered_layers</span><span class="p">,</span>
+        <span class="n">expanded_nodes</span><span class="p">,</span>
+        <span class="n">node_by_id</span><span class="p">,</span>
+        <span class="n">constant_gaps</span><span class="p">,</span>
+        <span class="n">y_of_node</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">_tile_components</span><span class="p">(</span>
+        <span class="n">virtual_positions</span><span class="p">,</span>
+        <span class="n">expanded_nodes</span><span class="p">,</span>
+        <span class="n">components</span><span class="p">,</span>
+        <span class="n">edge_paths</span><span class="p">,</span>
+        <span class="n">spacing_components</span><span class="p">,</span>
+        <span class="n">direction</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">_resolve_node_overlaps</span><span class="p">(</span>
+        <span class="n">virtual_positions</span><span class="p">,</span>
+        <span class="n">expanded_nodes</span><span class="p">,</span>
+        <span class="n">spacing_x</span><span class="p">,</span>
+        <span class="n">spacing_y</span><span class="p">,</span>
+        <span class="n">direction</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">y_of_node</span><span class="p">,</span> <span class="n">virtual_positions</span><span class="p">,</span> <span class="n">layer_positions</span>
+
+
 <div class="viewcode-block" id="NodePlacementPhase">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Utils.SugiyamaLayered.Phases.html#VeraGridEngine.Utils.SugiyamaLayered.Phases.node_placement.NodePlacementPhase">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">NodePlacementPhase</span><span class="p">(</span><span class="n">LayoutPhaseBase</span><span class="p">):</span>
@@ -1588,71 +2029,39 @@
         <span class="n">spacing_y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">graph_options</span><span class="p">[</span><span class="s2">&quot;org.vera.sugiyama.spacing.nodeNode&quot;</span><span class="p">])</span>
         <span class="n">spacing_components</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">graph_options</span><span class="p">[</span><span class="s2">&quot;org.vera.sugiyama.spacing.componentComponent&quot;</span><span class="p">])</span>
         <span class="n">direction</span><span class="p">:</span> <span class="n">LayoutDirection</span> <span class="o">=</span> <span class="n">_layout_direction</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
-        <span class="n">fixed_alignment</span><span class="p">:</span> <span class="n">FixedAlignment</span> <span class="o">=</span> <span class="n">_fixed_alignment</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
         <span class="n">ordered_layers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">ordered_layers</span>
         <span class="n">expanded_nodes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">VirtualNode</span><span class="p">]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">expanded_nodes</span>
-        <span class="n">edge_paths</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">edge_paths</span>
-        <span class="n">predecessors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">expanded_predecessors</span>
-        <span class="n">successors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">expanded_successors</span>
-        <span class="n">components</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">components</span>
-        <span class="n">layer_of</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">_build_layer_of</span><span class="p">(</span><span class="n">ordered_layers</span><span class="p">)</span>
-        <span class="n">order_in_layer</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">order_in_layer</span>
         <span class="n">node_by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SugiyamaNode</span><span class="p">]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">node_by_id</span><span class="p">()</span>
-
-        <span class="c1"># The phase first computes orthogonal coordinates from aligned blocks, then</span>
-        <span class="c1"># projects them onto the primary flow axis and finally derives port positions.</span>
-        <span class="n">y_of_node</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">_compute_vertical_coordinates</span><span class="p">(</span>
-            <span class="n">ordered_layers</span><span class="p">,</span>
-            <span class="n">layer_of</span><span class="p">,</span>
-            <span class="n">order_in_layer</span><span class="p">,</span>
-            <span class="n">predecessors</span><span class="p">,</span>
-            <span class="n">successors</span><span class="p">,</span>
-            <span class="n">expanded_nodes</span><span class="p">,</span>
-            <span class="n">node_by_id</span><span class="p">,</span>
-            <span class="n">spacing_y</span><span class="p">,</span>
-            <span class="n">fixed_alignment</span><span class="p">,</span>
+        <span class="n">spacing</span><span class="p">:</span> <span class="n">_PlacementSpacing</span> <span class="o">=</span> <span class="n">_PlacementSpacing</span><span class="p">(</span>
+            <span class="n">node_node</span><span class="o">=</span><span class="n">spacing_y</span><span class="p">,</span>
+            <span class="n">edge_node</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">graph_options</span><span class="p">[</span><span class="s2">&quot;org.vera.sugiyama.spacing.edgeNode&quot;</span><span class="p">]),</span>
+            <span class="n">edge_edge</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">graph_options</span><span class="p">[</span><span class="s2">&quot;org.vera.sugiyama.spacing.edgeEdge&quot;</span><span class="p">]),</span>
+            <span class="n">component</span><span class="o">=</span><span class="n">spacing_components</span><span class="p">,</span>
         <span class="p">)</span>
-
-        <span class="n">_straighten_dummy_chains</span><span class="p">(</span>
-            <span class="n">edge_paths</span><span class="p">,</span>
-            <span class="n">y_of_node</span><span class="p">,</span>
-            <span class="n">expanded_nodes</span><span class="p">,</span>
-            <span class="n">node_by_id</span><span class="p">,</span>
-            <span class="n">ordered_layers</span><span class="p">,</span>
-            <span class="n">spacing_y</span><span class="p">,</span>
-        <span class="p">)</span>
-
-        <span class="n">node_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
-        <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">node_ids</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">ordered_layers</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
-            <span class="n">_stack_layer</span><span class="p">(</span><span class="n">node_ids</span><span class="p">,</span> <span class="n">y_of_node</span><span class="p">,</span> <span class="n">spacing_y</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">)</span>
-
+        <span class="n">vertical_flow</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">direction</span> <span class="ow">in</span> <span class="p">{</span><span class="n">LayoutDirection</span><span class="o">.</span><span class="n">DOWN</span><span class="p">,</span> <span class="n">LayoutDirection</span><span class="o">.</span><span class="n">UP</span><span class="p">}</span>
         <span class="n">virtual_positions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span>
         <span class="n">layer_positions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
-        <span class="n">virtual_positions</span><span class="p">,</span> <span class="n">layer_positions</span> <span class="o">=</span> <span class="n">_assign_node_coordinates</span><span class="p">(</span>
-            <span class="n">context</span><span class="p">,</span>
-            <span class="n">ordered_layers</span><span class="p">,</span>
-            <span class="n">expanded_nodes</span><span class="p">,</span>
-            <span class="n">node_by_id</span><span class="p">,</span>
-            <span class="n">spacing_x</span><span class="p">,</span>
-            <span class="n">spacing_y</span><span class="p">,</span>
-            <span class="n">y_of_node</span><span class="p">,</span>
-        <span class="p">)</span>
 
-        <span class="n">_tile_components</span><span class="p">(</span>
-            <span class="n">virtual_positions</span><span class="p">,</span>
-            <span class="n">expanded_nodes</span><span class="p">,</span>
-            <span class="n">components</span><span class="p">,</span>
-            <span class="n">edge_paths</span><span class="p">,</span>
-            <span class="n">spacing_components</span><span class="p">,</span>
-            <span class="n">direction</span><span class="p">,</span>
-        <span class="p">)</span>
-        <span class="n">_resolve_node_overlaps</span><span class="p">(</span>
-            <span class="n">virtual_positions</span><span class="p">,</span>
-            <span class="n">expanded_nodes</span><span class="p">,</span>
-            <span class="n">spacing_x</span><span class="p">,</span>
-            <span class="n">spacing_y</span><span class="p">,</span>
-            <span class="n">direction</span><span class="p">,</span>
-        <span class="p">)</span>
+        <span class="n">y_of_node</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">_node_placement_strategy</span><span class="p">(</span><span class="n">context</span><span class="p">)</span> <span class="ow">is</span> <span class="n">NodePlacementStrategy</span><span class="o">.</span><span class="n">NETWORK_SIMPLEX</span><span class="p">:</span>
+            <span class="n">y_of_node</span> <span class="o">=</span> <span class="n">_network_simplex_vertical_coordinates</span><span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="n">ordered_layers</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">,</span>
+                                                              <span class="n">spacing</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">y_of_node</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="k">if</span> <span class="n">y_of_node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># The optimization already separates nodes and component bands, so</span>
+            <span class="c1"># only the flow axis is left: layers widen by one track per bent wire.</span>
+            <span class="n">layer_gaps</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">_layer_gaps</span><span class="p">(</span><span class="n">ordered_layers</span><span class="p">,</span> <span class="n">y_of_node</span><span class="p">,</span> <span class="n">context</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">,</span>
+                                                       <span class="n">node_by_id</span><span class="p">,</span> <span class="n">spacing_y</span> <span class="k">if</span> <span class="n">vertical_flow</span> <span class="k">else</span> <span class="n">spacing_x</span><span class="p">,</span>
+                                                       <span class="n">spacing</span><span class="o">.</span><span class="n">edge_edge</span><span class="p">)</span>
+            <span class="n">virtual_positions</span><span class="p">,</span> <span class="n">layer_positions</span> <span class="o">=</span> <span class="n">_assign_node_coordinates</span><span class="p">(</span>
+                <span class="n">context</span><span class="p">,</span> <span class="n">ordered_layers</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">,</span> <span class="n">layer_gaps</span><span class="p">,</span> <span class="n">y_of_node</span><span class="p">)</span>
+            <span class="n">placement_note</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;Node placement uses port-aware network simplex straightening.&quot;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">y_of_node</span><span class="p">,</span> <span class="n">virtual_positions</span><span class="p">,</span> <span class="n">layer_positions</span> <span class="o">=</span> <span class="n">_brandes_koepf_positions</span><span class="p">(</span>
+                <span class="n">context</span><span class="p">,</span> <span class="n">ordered_layers</span><span class="p">,</span> <span class="n">expanded_nodes</span><span class="p">,</span> <span class="n">node_by_id</span><span class="p">)</span>
+            <span class="n">placement_note</span> <span class="o">=</span> <span class="s2">&quot;Node placement uses a Brandes-Koepf-style multi-pass vertical alignment.&quot;</span>
 
         <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span>
         <span class="n">coordinates</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
@@ -1672,9 +2081,7 @@
         <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">layer_x</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">layer_positions</span><span class="p">)</span>
         <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">y_of_node</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
         <span class="n">context</span><span class="o">.</span><span class="n">phase_state</span><span class="o">.</span><span class="n">y_of_node</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">y_of_node</span><span class="p">)</span>
-        <span class="n">context</span><span class="o">.</span><span class="n">report</span><span class="o">.</span><span class="n">add_note</span><span class="p">(</span>
-            <span class="s2">&quot;Node placement uses a Brandes-Koepf-style multi-pass vertical alignment.&quot;</span><span class="p">,</span>
-        <span class="p">)</span></div>
+        <span class="n">context</span><span class="o">.</span><span class="n">report</span><span class="o">.</span><span class="n">add_note</span><span class="p">(</span><span class="n">placement_note</span><span class="p">)</span></div>
 </div>
 
 </pre></div>

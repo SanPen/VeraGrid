@@ -12,3 +12,6 @@ from VeraGridEngine.Devices.Injections.controllable_shunt import ControllableShu
 from VeraGridEngine.Devices.Injections.current_injection import CurrentInjection
 from VeraGridEngine.Devices.Injections.static_generator import StaticGenerator
 from VeraGridEngine.Devices.Injections.generator_q_curve import GeneratorQCurve
+from VeraGridEngine.Devices.Injections.statcom import STATCOM
+from VeraGridEngine.Devices.Injections.svc import SVC
+from VeraGridEngine.Devices.Injections.synchronous_compensator import SynchronousCompensator

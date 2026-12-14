@@ -1,0 +1,300 @@
+{
+  "cases": [
+    {
+      "label": "magnitude_local",
+      "dutap": 1.0,
+      "phitr": 90.0,
+      "dphitap": 0.0,
+      "remote": 0,
+      "initial_lf_code": 0,
+      "sweep": [
+        {
+          "tap": -2,
+          "lf_code": 0,
+          "p_mw": "40.608705178871816"
+        },
+        {
+          "tap": -1,
+          "lf_code": 0,
+          "p_mw": "32.840991131749135"
+        },
+        {
+          "tap": 0,
+          "lf_code": 0,
+          "p_mw": "25.067432459068492"
+        },
+        {
+          "tap": 1,
+          "lf_code": 0,
+          "p_mw": "17.294650880596265"
+        },
+        {
+          "tap": 2,
+          "lf_code": 0,
+          "p_mw": "9.529269274846865"
+        }
+      ],
+      "target_p_mw": 17.294650880596265,
+      "initial_p_mw": 25.067432459068492,
+      "controlled_lf_code": 0,
+      "solved_tap": "0.0",
+      "stored_tap": "0",
+      "controlled_p_mw": "25.06743245973806",
+      "control_messages": [
+        "info - A calculation relevant object was changed.",
+        "info - The calculation results have been deleted.",
+        "info - Element 'G1' is local reference in separated area of 'Bus 1'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Load flow iteration: 4",
+        "info - Newton-Raphson converged with 4 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - A calculation relevant object was changed.",
+        "info - The calculation results have been deleted.",
+        "info - Element 'G1' is local reference in separated area of 'Bus 1'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Load flow iteration: 4",
+        "info - Newton-Raphson converged with 4 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled."
+      ],
+      "export_code": 0
+    },
+    {
+      "label": "phase_local",
+      "dutap": 0.0,
+      "phitr": 0.0,
+      "dphitap": 5.0,
+      "remote": 0,
+      "initial_lf_code": 0,
+      "sweep": [
+        {
+          "tap": -2,
+          "lf_code": 0,
+          "p_mw": "25.067432459068492"
+        },
+        {
+          "tap": -1,
+          "lf_code": 0,
+          "p_mw": "25.067432459068492"
+        },
+        {
+          "tap": 0,
+          "lf_code": 0,
+          "p_mw": "25.067432459068492"
+        },
+        {
+          "tap": 1,
+          "lf_code": 0,
+          "p_mw": "25.067432459068492"
+        },
+        {
+          "tap": 2,
+          "lf_code": 0,
+          "p_mw": "25.067432459068492"
+        }
+      ],
+      "target_p_mw": 25.067432459068492,
+      "initial_p_mw": 25.067432459068492,
+      "controlled_lf_code": 0,
+      "solved_tap": "0.0",
+      "stored_tap": "0",
+      "controlled_p_mw": "25.067432459068492",
+      "control_messages": [
+        "info - Element 'G1' is local reference in separated area of 'Bus 1'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Load flow iteration: 4",
+        "info - Newton-Raphson converged with 4 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - A calculation relevant object was changed.",
+        "info - The calculation results have been deleted.",
+        "err  - Problem to convert parameter of Nine-bus System\\P phase shifter probe.ElmTr2:\n       Inconsistent data. Violated condition(s):\n       'Active Power Setpoint' must be in range of lower and upper bound.",
+        "warn - Nine-bus System\\P phase shifter probe.ElmTr2:\n       Automatic Tap Changing disabled, due to invalid Additional Voltage per Tap (dutap=0)!",
+        "info - Element 'G1' is local reference in separated area of 'Bus 1'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Load flow iteration: 4",
+        "info - Newton-Raphson converged with 4 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled."
+      ],
+      "export_code": 0
+    },
+    {
+      "label": "mixed_local",
+      "dutap": 1.0,
+      "phitr": 0.0,
+      "dphitap": 5.0,
+      "remote": 0,
+      "initial_lf_code": 0,
+      "sweep": [
+        {
+          "tap": -2,
+          "lf_code": 0,
+          "p_mw": "26.25040172073983"
+        },
+        {
+          "tap": -1,
+          "lf_code": 0,
+          "p_mw": "25.648391527478072"
+        },
+        {
+          "tap": 0,
+          "lf_code": 0,
+          "p_mw": "25.067432459068492"
+        },
+        {
+          "tap": 1,
+          "lf_code": 0,
+          "p_mw": "24.50688033080309"
+        },
+        {
+          "tap": 2,
+          "lf_code": 0,
+          "p_mw": "23.96610064983349"
+        }
+      ],
+      "target_p_mw": 24.50688033080309,
+      "initial_p_mw": 25.067432459068492,
+      "controlled_lf_code": 0,
+      "solved_tap": "0.0",
+      "stored_tap": "0",
+      "controlled_p_mw": "25.06743245973806",
+      "control_messages": [
+        "info - A calculation relevant object was changed.",
+        "info - The calculation results have been deleted.",
+        "info - Element 'G1' is local reference in separated area of 'Bus 1'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Load flow iteration: 4",
+        "info - Newton-Raphson converged with 4 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - A calculation relevant object was changed.",
+        "info - The calculation results have been deleted.",
+        "info - Element 'G1' is local reference in separated area of 'Bus 1'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Load flow iteration: 4",
+        "info - Newton-Raphson converged with 4 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled."
+      ],
+      "export_code": 0
+    },
+    {
+      "label": "phase_remote",
+      "dutap": 0.0,
+      "phitr": 0.0,
+      "dphitap": 5.0,
+      "remote": 1,
+      "initial_lf_code": 0,
+      "sweep": [
+        {
+          "tap": -2,
+          "lf_code": 0,
+          "p_mw": "25.067432459068492"
+        },
+        {
+          "tap": -1,
+          "lf_code": 0,
+          "p_mw": "25.067432459068492"
+        },
+        {
+          "tap": 0,
+          "lf_code": 0,
+          "p_mw": "25.067432459068492"
+        },
+        {
+          "tap": 1,
+          "lf_code": 0,
+          "p_mw": "25.067432459068492"
+        },
+        {
+          "tap": 2,
+          "lf_code": 0,
+          "p_mw": "25.067432459068492"
+        }
+      ],
+      "target_p_mw": 25.067432459068492,
+      "initial_p_mw": 25.067432459068492,
+      "controlled_lf_code": 0,
+      "solved_tap": "0.0",
+      "stored_tap": "0",
+      "controlled_p_mw": "25.067432459068492",
+      "control_messages": [
+        "info - Element 'G1' is local reference in separated area of 'Bus 1'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Load flow iteration: 4",
+        "info - Newton-Raphson converged with 4 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - A calculation relevant object was changed.",
+        "info - The calculation results have been deleted.",
+        "err  - Problem to convert parameter of Nine-bus System\\P phase shifter probe.ElmTr2:\n       Inconsistent data. Violated condition(s):\n       'Active Power Setpoint' must be in range of lower and upper bound.",
+        "warn - Nine-bus System\\P phase shifter probe.ElmTr2:\n       Automatic Tap Changing disabled, due to invalid Additional Voltage per Tap (dutap=0)!",
+        "info - Element 'G1' is local reference in separated area of 'Bus 1'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Load flow iteration: 4",
+        "info - Newton-Raphson converged with 4 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled."
+      ],
+      "export_code": 0
+    }
+  ]
+}

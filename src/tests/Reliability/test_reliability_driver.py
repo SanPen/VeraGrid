@@ -125,6 +125,7 @@ def test_grid_reliability_with_no_failures_keeps_all_metrics_zero(n_customers: i
         pf_options=PowerFlowOptions(),
         reliability_mode=ReliabilityMode.GridMetrics,
         n_sim=3,
+        scn_idx=0,
     )
 
     driver.run_grid_reliability()
@@ -150,6 +151,7 @@ def test_adequacy_reliability_with_no_failures_keeps_lole_zero() -> None:
         pf_options=PowerFlowOptions(),
         reliability_mode=ReliabilityMode.GenerationAdequacy,
         n_sim=3,
+        scn_idx=0,
     )
 
     driver.run_adequacy_reliability()

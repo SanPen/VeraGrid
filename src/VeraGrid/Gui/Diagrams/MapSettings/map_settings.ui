@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MapSettingsWindow</class>
+ <widget class="QDialog" name="MapSettingsWindow">
+  <property name="windowTitle"><string>Map settings</string></property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item><widget class="QPushButton" name="redraw_pushButton"><property name="text"><string>Redraw</string></property></widget></item>
+   <item><widget class="QLabel" name="nodeLabel"><property name="text"><string>Node size</string></property></widget></item>
+   <item><layout class="QHBoxLayout" name="nodeLayout"><item><widget class="QDoubleSpinBox" name="max_node_size_spinBox"><property name="maximum"><double>9999</double></property><property name="value"><double>40</double></property></widget></item><item><widget class="QDoubleSpinBox" name="min_node_size_spinBox"><property name="maximum"><double>9999</double></property><property name="value"><double>1</double></property></widget></item></layout></item>
+   <item><widget class="QLabel" name="branchLabel"><property name="text"><string>Branch size</string></property></widget></item>
+   <item><layout class="QHBoxLayout" name="branchLayout"><item><widget class="QDoubleSpinBox" name="max_branch_size_spinBox"><property name="maximum"><double>9999</double></property><property name="value"><double>20</double></property></widget></item><item><widget class="QDoubleSpinBox" name="min_branch_size_spinBox"><property name="maximum"><double>9999</double></property><property name="value"><double>1</double></property></widget></item></layout></item>
+   <item><widget class="QDoubleSpinBox" name="arrow_size_size_spinBox"><property name="maximum"><double>9999</double></property><property name="value"><double>1</double></property></widget></item>
+   <item><widget class="QCheckBox" name="branch_width_based_on_flow_checkBox"><property name="text"><string>Width based on flow</string></property></widget></item>
+  </layout>
+ </widget>
+ <resources><include location="../../Icons/icons.qrc"/></resources>
+ <connections/>
+</ui>

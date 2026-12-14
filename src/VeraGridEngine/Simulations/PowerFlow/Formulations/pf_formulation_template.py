@@ -6,7 +6,7 @@ from typing import Tuple, List
 import numpy as np
 import pandas as pd
 from VeraGridEngine.basic_structures import Vec, CxVec
-from VeraGridEngine.Utils.Sparse.csc2 import CSC, spsolve_csc
+from VeraGridEngine.Utils.Sparse.csc2 import CscTuple, csc_todense, spsolve_csc
 from VeraGridEngine.Simulations.PowerFlow.power_flow_results import NumericPowerFlowResults
 from VeraGridEngine.Simulations.PowerFlow.power_flow_options import PowerFlowOptions
 
@@ -137,7 +137,7 @@ class PfFormulationTemplate:
         """
         pass
 
-    def Jacobian(self) -> CSC:
+    def Jacobian(self) -> CscTuple:
         """
 
         :return:
@@ -164,7 +164,7 @@ class PfFormulationTemplate:
             # print("F:\n", f[rows])
             # print("dx:\n", dx[cols])
             if self.options.verbose > 2:
-                Jdf = pd.DataFrame(J.toarray())
+                Jdf = pd.DataFrame(csc_todense(J))
                 Jdf.to_csv(f'J.csv', index=False, float_format='%.4f')
 
         return dx, ok
@@ -207,7 +207,7 @@ class PfFormulationTemplate:
         if J is None:
             J = self.Jacobian()
         return pd.DataFrame(
-            data=J.toarray(),
+            data=csc_todense(J),
             columns=self.get_x_names(),
             index=self.get_fx_names(),
         )

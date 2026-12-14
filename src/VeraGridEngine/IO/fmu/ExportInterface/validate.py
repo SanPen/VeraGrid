@@ -91,7 +91,6 @@ def validate_export_model(export_model: ExportModel) -> list[str]:
 @contextmanager
 def prepare_fmu_for_fmpy(
     fmu_path: str | Path,
-    *,
     extraction_root: str | Path | None = None,
 ):
     """Execute the `prepare_fmu_for_fmpy` operation.
@@ -119,7 +118,6 @@ def prepare_fmu_for_fmpy(
 
 def validate_fmu_with_fmpy(
     fmu_path: str | Path,
-    *,
     extraction_root: str | Path | None = None,
 ) -> list[str]:
     """Execute the `validate_fmu_with_fmpy` operation.
@@ -137,7 +135,6 @@ def validate_fmu_with_fmpy(
 
 def simulate_fmu_with_fmpy(
     fmu_path: str | Path,
-    *,
     stop_time: float,
     output: list[str] | None = None,
     start_values: dict[str, float] | None = None,

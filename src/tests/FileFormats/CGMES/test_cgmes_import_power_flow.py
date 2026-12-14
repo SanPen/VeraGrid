@@ -51,7 +51,7 @@ def test_load_and_run_pf() -> None:
 
             if grid is not None:
                 try:
-                    vg.power_flow(grid)
+                    vg.power_flow(grid, scn_idx=0)
                 except Exception as error:
                     logger.add_error(msg="Failed PF - " + str(error), device=os.path.basename(file_name))
                     failures += 1

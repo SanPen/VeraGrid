@@ -1,0 +1,1116 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.matpower.devices package &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.IO.matpower.legacy package" href="VeraGridEngine.IO.matpower.legacy.html" />
+    <link rel="prev" title="VeraGridEngine.IO.matpower package" href="VeraGridEngine.IO.matpower.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#veragridengine-setup-module">VeraGridEngine.setup module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.matpower.html">VeraGridEngine.IO.matpower package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.matpower.devices package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.IO.matpower.devices.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-io-matpower-devices-package">
+<h1>VeraGridEngine.IO.matpower.devices package<a class="headerlink" href="#veragridengine-io-matpower-devices-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.IO.matpower.devices.area">
+<span id="veragridengine-io-matpower-devices-area-module"></span><h2>VeraGridEngine.IO.matpower.devices.area module<a class="headerlink" href="#module-VeraGridEngine.IO.matpower.devices.area" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.area.MatpowerArea">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.matpower.devices.area.</span></span><span class="sig-name descname"><span class="pre">MatpowerArea</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/matpower/devices/area.html#MatpowerArea"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.area.MatpowerArea" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Class to parse and write area data from MATPOWER .m files.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.area.MatpowerArea.area_i">
+<span class="sig-name descname"><span class="pre">area_i</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.area.MatpowerArea.area_i" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.area.MatpowerArea.bus_i">
+<span class="sig-name descname"><span class="pre">bus_i</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.area.MatpowerArea.bus_i" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.area.MatpowerArea.parse_row">
+<span class="sig-name descname"><span class="pre">parse_row</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/matpower/devices/area.html#MatpowerArea.parse_row"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.area.MatpowerArea.parse_row" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>row</strong></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.matpower.devices.branch">
+<span id="veragridengine-io-matpower-devices-branch-module"></span><h2>VeraGridEngine.IO.matpower.devices.branch module<a class="headerlink" href="#module-VeraGridEngine.IO.matpower.devices.branch" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.matpower.devices.branch.</span></span><span class="sig-name descname"><span class="pre">MatpowerBranch</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/matpower/devices/branch.html#MatpowerBranch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Class to parse and write branch data from MATPOWER .m files.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.alpha1">
+<span class="sig-name descname"><span class="pre">alpha1</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.alpha1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.alpha2">
+<span class="sig-name descname"><span class="pre">alpha2</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.alpha2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.alpha3">
+<span class="sig-name descname"><span class="pre">alpha3</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.alpha3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.angmax">
+<span class="sig-name descname"><span class="pre">angmax</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.angmax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.angmin">
+<span class="sig-name descname"><span class="pre">angmin</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.angmin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.beq">
+<span class="sig-name descname"><span class="pre">beq</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.beq" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.beq_max">
+<span class="sig-name descname"><span class="pre">beq_max</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.beq_max" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.beq_min">
+<span class="sig-name descname"><span class="pre">beq_min</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.beq_min" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.br_b">
+<span class="sig-name descname"><span class="pre">br_b</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.br_b" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.br_r">
+<span class="sig-name descname"><span class="pre">br_r</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.br_r" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.br_status">
+<span class="sig-name descname"><span class="pre">br_status</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.br_status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.br_x">
+<span class="sig-name descname"><span class="pre">br_x</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.br_x" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.conv_a">
+<span class="sig-name descname"><span class="pre">conv_a</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.conv_a" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.f_bus">
+<span class="sig-name descname"><span class="pre">f_bus</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.f_bus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.gsw">
+<span class="sig-name descname"><span class="pre">gsw</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.gsw" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.is_fubm">
+<span class="sig-name descname"><span class="pre">is_fubm</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.is_fubm" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.k2">
+<span class="sig-name descname"><span class="pre">k2</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.k2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.kdp">
+<span class="sig-name descname"><span class="pre">kdp</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.kdp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.ma_max">
+<span class="sig-name descname"><span class="pre">ma_max</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.ma_max" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.ma_min">
+<span class="sig-name descname"><span class="pre">ma_min</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.ma_min" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.mu_angmax">
+<span class="sig-name descname"><span class="pre">mu_angmax</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.mu_angmax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.mu_angmin">
+<span class="sig-name descname"><span class="pre">mu_angmin</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.mu_angmin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.mu_sf">
+<span class="sig-name descname"><span class="pre">mu_sf</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.mu_sf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.mu_st">
+<span class="sig-name descname"><span class="pre">mu_st</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.mu_st" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.parse_row">
+<span class="sig-name descname"><span class="pre">parse_row</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/matpower/devices/branch.html#MatpowerBranch.parse_row"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.parse_row" title="Link to this definition"></a></dt>
+<dd><p>Parses a single row of branch data and assigns values to the instance attributes.
+:param row: List of values corresponding to a MATPOWER branch row.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.pf">
+<span class="sig-name descname"><span class="pre">pf</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.pf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.pt">
+<span class="sig-name descname"><span class="pre">pt</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.pt" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.qf">
+<span class="sig-name descname"><span class="pre">qf</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.qf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.qt">
+<span class="sig-name descname"><span class="pre">qt</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.qt" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.rate_a">
+<span class="sig-name descname"><span class="pre">rate_a</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.rate_a" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.rate_b">
+<span class="sig-name descname"><span class="pre">rate_b</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.rate_b" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.rate_c">
+<span class="sig-name descname"><span class="pre">rate_c</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.rate_c" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.sh_max">
+<span class="sig-name descname"><span class="pre">sh_max</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.sh_max" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.sh_min">
+<span class="sig-name descname"><span class="pre">sh_min</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.sh_min" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.shift">
+<span class="sig-name descname"><span class="pre">shift</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.shift" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.t_bus">
+<span class="sig-name descname"><span class="pre">t_bus</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.t_bus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.tap">
+<span class="sig-name descname"><span class="pre">tap</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.tap" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.vf_set">
+<span class="sig-name descname"><span class="pre">vf_set</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.vf_set" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.vt_set">
+<span class="sig-name descname"><span class="pre">vt_set</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch.vt_set" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.matpower.devices.branch_dc">
+<span id="veragridengine-io-matpower-devices-branch-dc-module"></span><h2>VeraGridEngine.IO.matpower.devices.branch_dc module<a class="headerlink" href="#module-VeraGridEngine.IO.matpower.devices.branch_dc" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.matpower.devices.branch_dc.</span></span><span class="sig-name descname"><span class="pre">MatAcDcBranch</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/matpower/devices/branch_dc.html#MatAcDcBranch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Class to parse and write DC branch data from MATPOWER .m files.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.c">
+<span class="sig-name descname"><span class="pre">c</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.c" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.fbusdc">
+<span class="sig-name descname"><span class="pre">fbusdc</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.fbusdc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.l">
+<span class="sig-name descname"><span class="pre">l</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.l" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.parse_row">
+<span class="sig-name descname"><span class="pre">parse_row</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/matpower/devices/branch_dc.html#MatAcDcBranch.parse_row"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.parse_row" title="Link to this definition"></a></dt>
+<dd><p>Parses a single row of DC branch data and assigns values to the instance attributes.
+:param row: List of values corresponding to a MATPOWER DC branch row.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.r">
+<span class="sig-name descname"><span class="pre">r</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.r" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.rate_a">
+<span class="sig-name descname"><span class="pre">rate_a</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.rate_a" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.rate_b">
+<span class="sig-name descname"><span class="pre">rate_b</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.rate_b" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.rate_c">
+<span class="sig-name descname"><span class="pre">rate_c</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.rate_c" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.status">
+<span class="sig-name descname"><span class="pre">status</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.tbusdc">
+<span class="sig-name descname"><span class="pre">tbusdc</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch.tbusdc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.matpower.devices.bus">
+<span id="veragridengine-io-matpower-devices-bus-module"></span><h2>VeraGridEngine.IO.matpower.devices.bus module<a class="headerlink" href="#module-VeraGridEngine.IO.matpower.devices.bus" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.matpower.devices.bus.</span></span><span class="sig-name descname"><span class="pre">MatpowerBus</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/matpower/devices/bus.html#MatpowerBus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Class to parse and write bus data from MATPOWER .m files.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.base_kv">
+<span class="sig-name descname"><span class="pre">base_kv</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.base_kv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.bs">
+<span class="sig-name descname"><span class="pre">bs</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.bs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.bus_area">
+<span class="sig-name descname"><span class="pre">bus_area</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.bus_area" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.bus_i">
+<span class="sig-name descname"><span class="pre">bus_i</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.bus_i" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.bus_type">
+<span class="sig-name descname"><span class="pre">bus_type</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.bus_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.bus_x">
+<span class="sig-name descname"><span class="pre">bus_x</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.bus_x" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.bus_y">
+<span class="sig-name descname"><span class="pre">bus_y</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.bus_y" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.collapsed">
+<span class="sig-name descname"><span class="pre">collapsed</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.collapsed" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.dispatchable_bus">
+<span class="sig-name descname"><span class="pre">dispatchable_bus</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.dispatchable_bus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.fix_power_bus">
+<span class="sig-name descname"><span class="pre">fix_power_bus</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.fix_power_bus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.gs">
+<span class="sig-name descname"><span class="pre">gs</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.gs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.lam_p">
+<span class="sig-name descname"><span class="pre">lam_p</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.lam_p" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.lam_q">
+<span class="sig-name descname"><span class="pre">lam_q</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.lam_q" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.mu_vmax">
+<span class="sig-name descname"><span class="pre">mu_vmax</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.mu_vmax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.mu_vmin">
+<span class="sig-name descname"><span class="pre">mu_vmin</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.mu_vmin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.parse_row">
+<span class="sig-name descname"><span class="pre">parse_row</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/matpower/devices/bus.html#MatpowerBus.parse_row"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.parse_row" title="Link to this definition"></a></dt>
+<dd><p>Parses a single row of bus data and assigns values to the instance attributes.
+:param row: List of values corresponding to a MATPOWER bus row.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.pd">
+<span class="sig-name descname"><span class="pre">pd</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.pd" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.qd">
+<span class="sig-name descname"><span class="pre">qd</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.qd" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.va">
+<span class="sig-name descname"><span class="pre">va</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.va" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.vm">
+<span class="sig-name descname"><span class="pre">vm</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.vm" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.vmax">
+<span class="sig-name descname"><span class="pre">vmax</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.vmax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.vmin">
+<span class="sig-name descname"><span class="pre">vmin</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.vmin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.zone">
+<span class="sig-name descname"><span class="pre">zone</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus.zone" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.matpower.devices.bus_dc">
+<span id="veragridengine-io-matpower-devices-bus-dc-module"></span><h2>VeraGridEngine.IO.matpower.devices.bus_dc module<a class="headerlink" href="#module-VeraGridEngine.IO.matpower.devices.bus_dc" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.matpower.devices.bus_dc.</span></span><span class="sig-name descname"><span class="pre">MatAcDcBus</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/matpower/devices/bus_dc.html#MatAcDcBus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Class to parse and write DC bus data from MATPOWER .m files.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus.base_kvdc">
+<span class="sig-name descname"><span class="pre">base_kvdc</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus.base_kvdc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus.busdc_i">
+<span class="sig-name descname"><span class="pre">busdc_i</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus.busdc_i" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus.cdc">
+<span class="sig-name descname"><span class="pre">cdc</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus.cdc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus.grid">
+<span class="sig-name descname"><span class="pre">grid</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus.grid" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus.parse_row">
+<span class="sig-name descname"><span class="pre">parse_row</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/matpower/devices/bus_dc.html#MatAcDcBus.parse_row"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus.parse_row" title="Link to this definition"></a></dt>
+<dd><p>Parses a single row of DC bus data and assigns values to the instance attributes.
+:param row: List of values corresponding to a MATPOWER DC bus row.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus.pdc">
+<span class="sig-name descname"><span class="pre">pdc</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus.pdc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus.vdc">
+<span class="sig-name descname"><span class="pre">vdc</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus.vdc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus.vdcmax">
+<span class="sig-name descname"><span class="pre">vdcmax</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus.vdcmax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus.vdcmin">
+<span class="sig-name descname"><span class="pre">vdcmin</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus.vdcmin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.matpower.devices.converter_dc">
+<span id="veragridengine-io-matpower-devices-converter-dc-module"></span><h2>VeraGridEngine.IO.matpower.devices.converter_dc module<a class="headerlink" href="#module-VeraGridEngine.IO.matpower.devices.converter_dc" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.matpower.devices.converter_dc.</span></span><span class="sig-name descname"><span class="pre">MatAcDcConverter</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/matpower/devices/converter_dc.html#MatAcDcConverter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Class to parse and write converter data from MATPOWER .m files.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.base_kvac">
+<span class="sig-name descname"><span class="pre">base_kvac</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.base_kvac" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.bf">
+<span class="sig-name descname"><span class="pre">bf</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.bf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.busac_i">
+<span class="sig-name descname"><span class="pre">busac_i</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.busac_i" title="Link to this definition"></a></dt>
+<dd><p>CONVTYPE_DC constants
+3 DCDROOP - DC voltage droop
+2 DCSLACK - DC slack bus
+1 DCNOSLACK -  constant active power bus</p>
+<p>CONVTYPE_AC constants
+2 PVC - constant voltage converter control
+1 PQC - constant reactive power converter control</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.busdc_i">
+<span class="sig-name descname"><span class="pre">busdc_i</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.busdc_i" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.droop">
+<span class="sig-name descname"><span class="pre">droop</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.droop" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.dvdcset">
+<span class="sig-name descname"><span class="pre">dvdcset</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.dvdcset" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.filter_flag">
+<span class="sig-name descname"><span class="pre">filter_flag</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.filter_flag" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.imax">
+<span class="sig-name descname"><span class="pre">imax</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.imax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.islcc">
+<span class="sig-name descname"><span class="pre">islcc</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.islcc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.loss_a">
+<span class="sig-name descname"><span class="pre">loss_a</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.loss_a" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.loss_b">
+<span class="sig-name descname"><span class="pre">loss_b</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.loss_b" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.loss_cinv">
+<span class="sig-name descname"><span class="pre">loss_cinv</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.loss_cinv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.loss_crec">
+<span class="sig-name descname"><span class="pre">loss_crec</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.loss_crec" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.p_g">
+<span class="sig-name descname"><span class="pre">p_g</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.p_g" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.pacmax">
+<span class="sig-name descname"><span class="pre">pacmax</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.pacmax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.pacmin">
+<span class="sig-name descname"><span class="pre">pacmin</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.pacmin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.parse_row">
+<span class="sig-name descname"><span class="pre">parse_row</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/matpower/devices/converter_dc.html#MatAcDcConverter.parse_row"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.parse_row" title="Link to this definition"></a></dt>
+<dd><p>Parses a single row of converter data and assigns values to the instance attributes.
+:param row: List of values corresponding to a MATPOWER converter row.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.pdcset">
+<span class="sig-name descname"><span class="pre">pdcset</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.pdcset" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.q_g">
+<span class="sig-name descname"><span class="pre">q_g</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.q_g" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.qacmax">
+<span class="sig-name descname"><span class="pre">qacmax</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.qacmax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.qacmin">
+<span class="sig-name descname"><span class="pre">qacmin</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.qacmin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.rc">
+<span class="sig-name descname"><span class="pre">rc</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.rc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.reactor">
+<span class="sig-name descname"><span class="pre">reactor</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.reactor" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.rtf">
+<span class="sig-name descname"><span class="pre">rtf</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.rtf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.tm">
+<span class="sig-name descname"><span class="pre">tm</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.tm" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.transformer">
+<span class="sig-name descname"><span class="pre">transformer</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.transformer" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.type_ac">
+<span class="sig-name descname"><span class="pre">type_ac</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.type_ac" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.type_dc">
+<span class="sig-name descname"><span class="pre">type_dc</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.type_dc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.vdcset">
+<span class="sig-name descname"><span class="pre">vdcset</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.vdcset" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.vmmax">
+<span class="sig-name descname"><span class="pre">vmmax</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.vmmax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.vmmin">
+<span class="sig-name descname"><span class="pre">vmmin</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.vmmin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.vtar">
+<span class="sig-name descname"><span class="pre">vtar</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.vtar" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.xc">
+<span class="sig-name descname"><span class="pre">xc</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.xc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.xtf">
+<span class="sig-name descname"><span class="pre">xtf</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter.xtf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.matpower.devices.generator">
+<span id="veragridengine-io-matpower-devices-generator-module"></span><h2>VeraGridEngine.IO.matpower.devices.generator module<a class="headerlink" href="#module-VeraGridEngine.IO.matpower.devices.generator" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.matpower.devices.generator.</span></span><span class="sig-name descname"><span class="pre">MatpowerGenerator</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/matpower/devices/generator.html#MatpowerGenerator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Class to parse and write generator data from MATPOWER .m files.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.Cost">
+<span class="sig-name descname"><span class="pre">Cost</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.Cost" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.Cost0">
+<span class="sig-name descname"><span class="pre">Cost0</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.Cost0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.Cost2">
+<span class="sig-name descname"><span class="pre">Cost2</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.Cost2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.ShutdownCost">
+<span class="sig-name descname"><span class="pre">ShutdownCost</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.ShutdownCost" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.StartupCost">
+<span class="sig-name descname"><span class="pre">StartupCost</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.StartupCost" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.apf">
+<span class="sig-name descname"><span class="pre">apf</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.apf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.dispatchable_gen">
+<span class="sig-name descname"><span class="pre">dispatchable_gen</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.dispatchable_gen" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.fix_power_gen">
+<span class="sig-name descname"><span class="pre">fix_power_gen</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.fix_power_gen" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.gen_bus">
+<span class="sig-name descname"><span class="pre">gen_bus</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.gen_bus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.gen_status">
+<span class="sig-name descname"><span class="pre">gen_status</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.gen_status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.mbase">
+<span class="sig-name descname"><span class="pre">mbase</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.mbase" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.mu_pmax">
+<span class="sig-name descname"><span class="pre">mu_pmax</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.mu_pmax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.mu_pmin">
+<span class="sig-name descname"><span class="pre">mu_pmin</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.mu_pmin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.mu_qmax">
+<span class="sig-name descname"><span class="pre">mu_qmax</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.mu_qmax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.mu_qmin">
+<span class="sig-name descname"><span class="pre">mu_qmin</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.mu_qmin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.parse_cost">
+<span class="sig-name descname"><span class="pre">parse_cost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/matpower/devices/generator.html#MatpowerGenerator.parse_cost"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.parse_cost" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.parse_row">
+<span class="sig-name descname"><span class="pre">parse_row</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/matpower/devices/generator.html#MatpowerGenerator.parse_row"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.parse_row" title="Link to this definition"></a></dt>
+<dd><p>Parses a single row of generator data and assigns values to the instance attributes.
+:param row: List of values corresponding to a MATPOWER generator row.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.pc1">
+<span class="sig-name descname"><span class="pre">pc1</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.pc1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.pc2">
+<span class="sig-name descname"><span class="pre">pc2</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.pc2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.pg">
+<span class="sig-name descname"><span class="pre">pg</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.pg" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.pmax">
+<span class="sig-name descname"><span class="pre">pmax</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.pmax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.pmin">
+<span class="sig-name descname"><span class="pre">pmin</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.pmin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.qc1max">
+<span class="sig-name descname"><span class="pre">qc1max</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.qc1max" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.qc1min">
+<span class="sig-name descname"><span class="pre">qc1min</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.qc1min" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.qc2max">
+<span class="sig-name descname"><span class="pre">qc2max</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.qc2max" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.qc2min">
+<span class="sig-name descname"><span class="pre">qc2min</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.qc2min" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.qg">
+<span class="sig-name descname"><span class="pre">qg</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.qg" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.qmax">
+<span class="sig-name descname"><span class="pre">qmax</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.qmax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.qmin">
+<span class="sig-name descname"><span class="pre">qmin</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.qmin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.ramp_10">
+<span class="sig-name descname"><span class="pre">ramp_10</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.ramp_10" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.ramp_30">
+<span class="sig-name descname"><span class="pre">ramp_30</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.ramp_30" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.ramp_agc">
+<span class="sig-name descname"><span class="pre">ramp_agc</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.ramp_agc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.ramp_q">
+<span class="sig-name descname"><span class="pre">ramp_q</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.ramp_q" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.vg">
+<span class="sig-name descname"><span class="pre">vg</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator.vg" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.matpower.devices.matpower_circuit">
+<span id="veragridengine-io-matpower-devices-matpower-circuit-module"></span><h2>VeraGridEngine.IO.matpower.devices.matpower_circuit module<a class="headerlink" href="#module-VeraGridEngine.IO.matpower.devices.matpower_circuit" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.matpower.devices.matpower_circuit.</span></span><span class="sig-name descname"><span class="pre">MatpowerCircuit</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/matpower/devices/matpower_circuit.html#MatpowerCircuit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>MATPOWER circuit container class.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.Sbase">
+<span class="sig-name descname"><span class="pre">Sbase</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.Sbase" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.areas">
+<span class="sig-name descname"><span class="pre">areas</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.matpower.devices.area.MatpowerArea" title="VeraGridEngine.IO.matpower.devices.area.MatpowerArea"><span class="pre">MatpowerArea</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.areas" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.branches">
+<span class="sig-name descname"><span class="pre">branches</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch" title="VeraGridEngine.IO.matpower.devices.branch.MatpowerBranch"><span class="pre">MatpowerBranch</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.branches" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.buses">
+<span class="sig-name descname"><span class="pre">buses</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.matpower.devices.bus.MatpowerBus" title="VeraGridEngine.IO.matpower.devices.bus.MatpowerBus"><span class="pre">MatpowerBus</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.buses" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.converters">
+<span class="sig-name descname"><span class="pre">converters</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter" title="VeraGridEngine.IO.matpower.devices.converter_dc.MatAcDcConverter"><span class="pre">MatAcDcConverter</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.converters" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.dc_branches">
+<span class="sig-name descname"><span class="pre">dc_branches</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch" title="VeraGridEngine.IO.matpower.devices.branch_dc.MatAcDcBranch"><span class="pre">MatAcDcBranch</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.dc_branches" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.dc_buses">
+<span class="sig-name descname"><span class="pre">dc_buses</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus" title="VeraGridEngine.IO.matpower.devices.bus_dc.MatAcDcBus"><span class="pre">MatAcDcBus</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.dc_buses" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.generators">
+<span class="sig-name descname"><span class="pre">generators</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator" title="VeraGridEngine.IO.matpower.devices.generator.MatpowerGenerator"><span class="pre">MatpowerGenerator</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.generators" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.logger">
+<span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.logger" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.read_file">
+<span class="sig-name descname"><span class="pre">read_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/matpower/devices/matpower_circuit.html#MatpowerCircuit.read_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.matpower.devices.matpower_circuit.MatpowerCircuit.read_file" title="Link to this definition"></a></dt>
+<dd><p>Read matpower .m file
+:param file_name:
+:return:</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.matpower.devices">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.IO.matpower.devices" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.IO.matpower.html" class="btn btn-neutral float-left" title="VeraGridEngine.IO.matpower package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.IO.matpower.legacy.html" class="btn btn-neutral float-right" title="VeraGridEngine.IO.matpower.legacy package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

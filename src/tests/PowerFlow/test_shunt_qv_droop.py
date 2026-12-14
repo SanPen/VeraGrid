@@ -11,7 +11,7 @@ import pytest
 import VeraGridEngine.api as gce
 from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
 from VeraGridEngine.Simulations.PowerFlow.Formulations.pf_full_acdc_with_negative_poles import PfAcDcWithNegativePoles
-from VeraGridEngine.Utils.Sparse.csc2 import CSC, is_valid_for_super_lu, mat_to_scipy
+from VeraGridEngine.Utils.Sparse.csc2 import CscTuple, is_valid_for_super_lu, mat_to_scipy
 from VeraGridEngine.enumerations import ShuntControlMode, SolverType, StaticGeneratorControlMode
 
 
@@ -55,7 +55,7 @@ def _solved_q(grid: gce.MultiCircuit, options: gce.PowerFlowOptions) -> Tuple[fl
     :param options: Power flow options
     :return: Q, |V| at the shunt bus, |V| at the controlled bus
     """
-    res = gce.power_flow(grid, options)
+    res = gce.power_flow(grid, options, scn_idx=0)
     assert res.converged
     shunt: gce.ControllableShunt = grid.controllable_shunts[0]
     buses = list(grid.buses)
@@ -70,6 +70,43 @@ def test_droop_shunt_follows_its_law_inside_the_band(remote: bool) -> None:
     assert q == pytest.approx(shunt.Qdroop * (shunt.Vset - vc), abs=1e-6)
     assert shunt.Bmin * vm ** 2 < q < shunt.Bmax * vm ** 2
     assert q > 1.0
+
+
+def test_complete_power_flow_allocates_fixed_shunt_q_to_generator() -> None:
+    """Keep device Q consistent with branch flow when a fixed filter shares a controlled bus.
+
+    :return: None.
+    """
+    grid: gce.MultiCircuit
+    droop: gce.ControllableShunt
+    controlled: gce.Bus
+    grid, droop, controlled = _grid_with_a_droop_shunt(
+        load_q=30.0, bmin=-200.0, bmax=200.0
+    )
+    grid.add_shunt(controlled, gce.Shunt(name="fixed filter", B=10.0))
+    grid.add_shunt(grid.buses[0], gce.Shunt(name="slack filter", B=5.0))
+    grid.add_generator(controlled, gce.Generator(
+        name="local regulator", P=0.0, vset=1.0, Qmin=-100.0, Qmax=100.0
+    ))
+
+    # The droop controller selects the complete formulation. Its solved
+    # branch injection must equal all physical injections at this bus.
+    result: gce.PowerFlowResults = gce.power_flow(
+        grid, gce.PowerFlowOptions(solver_type=SolverType.NR, retry_with_other_methods=False)
+    )
+    assert result.converged
+    bus_index: int = grid.buses.index(controlled)
+    voltage_magnitude: float = float(abs(result.voltage[bus_index]))
+    fixed_shunt_q: float = 10.0 * voltage_magnitude * voltage_magnitude
+    droop_q: float = -float(result.shunt_q[len(grid.shunts)])
+    generator_q: float = float(result.gen_q[1])
+    assert generator_q + fixed_shunt_q + droop_q - 30.0 == pytest.approx(
+        float(result.Sbus[bus_index].imag), abs=1e-6
+    )
+    slack_voltage: float = float(abs(result.voltage[0]))
+    assert float(result.gen_q[0]) + 5.0 * slack_voltage * slack_voltage == pytest.approx(
+        float(result.Sbus[0].imag), abs=1e-6
+    )
 
 
 def test_droop_shunt_holds_its_capacitive_limit() -> None:
@@ -91,7 +128,7 @@ def test_droop_shunt_controls_its_own_bus_when_the_control_bus_is_in_another_isl
     grid.lines[1].active = False
     grid.add_generator(far, gce.Generator(vset=1.05))
     far.is_slack = True
-    res = gce.power_flow(grid, gce.PowerFlowOptions(solver_type=SolverType.NR, retry_with_other_methods=False))
+    res = gce.power_flow(grid, gce.PowerFlowOptions(solver_type=SolverType.NR, retry_with_other_methods=False), scn_idx=0)
     assert res.converged
     buses = list(grid.buses)
     vm: float = float(abs(res.voltage[buses.index(shunt.bus)]))
@@ -106,7 +143,7 @@ def test_droop_jacobian_matches_finite_differences(bmax: float, remote: bool) ->
     grid, _, _ = _grid_with_a_droop_shunt(load_q=30.0, bmin=-200.0, bmax=bmax, remote=remote)
     grid.add_static_generator(grid.buses[2], gce.StaticGenerator(
         name="sgen", Snom=50.0, control_mode=StaticGeneratorControlMode.QVDroop, vset=1.0, droop=4.0))
-    nc = compile_numerical_circuit_at(grid, t_idx=None)
+    nc = compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None)
     Qmax, Qmin = nc.get_reactive_power_limits()
     problem = PfAcDcWithNegativePoles(V0=nc.bus_data.Vbus.copy(), S0=nc.get_power_injections_pu(),
                                       I0=nc.get_current_injections_pu(), Y0=-nc.get_admittance_injections_pu(),
@@ -114,8 +151,8 @@ def test_droop_jacobian_matches_finite_differences(bmax: float, remote: bool) ->
                                       logger=gce.Logger())
     problem.Vm[1:] = np.array([0.96, 0.95])
     problem.Va[1:] = np.array([-0.05, -0.07])
-    jacobian: CSC = problem.Jacobian(autodiff=False)
-    assert is_valid_for_super_lu(jacobian) and jacobian.nnz == len(jacobian.data) == jacobian.indptr[-1]
+    jacobian: CscTuple = problem.Jacobian(autodiff=False)
+    assert is_valid_for_super_lu(jacobian) and len(jacobian[4]) == jacobian[3][-1]
     analytic = mat_to_scipy(jacobian).toarray()
     numeric = mat_to_scipy(problem.Jacobian(autodiff=True)).toarray()
     assert np.abs(analytic - numeric).max() < 1e-4
@@ -126,7 +163,7 @@ def test_static_generator_droop_alone_converges_by_newton() -> None:
     shunt.active = False
     grid.add_static_generator(far, gce.StaticGenerator(
         name="sgen", Snom=50.0, control_mode=StaticGeneratorControlMode.QVDroop, vset=1.0, droop=4.0))
-    res = gce.power_flow(grid, gce.PowerFlowOptions(solver_type=SolverType.NR, retry_with_other_methods=False))
+    res = gce.power_flow(grid, gce.PowerFlowOptions(solver_type=SolverType.NR, retry_with_other_methods=False), scn_idx=0)
     assert res.converged
 
 
@@ -134,13 +171,13 @@ def test_droop_shunt_needs_a_positive_slope() -> None:
     grid, shunt, _ = _grid_with_a_droop_shunt(load_q=30.0, bmin=-200.0, bmax=200.0)
     shunt.Qdroop = 0.0
     with pytest.raises(ValueError, match="Shunt Q-V droop"):
-        gce.power_flow(grid)
+        gce.power_flow(grid, scn_idx=0)
 
 
 def test_three_phase_power_flow_rejects_a_remote_droop_shunt() -> None:
     grid, _, _ = _grid_with_a_droop_shunt(load_q=30.0, bmin=-200.0, bmax=200.0, remote=True)
     with pytest.raises(ValueError, match="Remote shunt Q-V droop.*three-phase"):
-        gce.power_flow3ph(grid)
+        gce.power_flow3ph(grid, scn_idx=0)
 
 
 @pytest.mark.parametrize("bmax", [5.0, 200.0])
@@ -167,3 +204,30 @@ def test_droop_shunt_survives_a_veragrid_file(tmp_path: Path) -> None:
     assert (back.Bmin, back.Bmax, back.Vset) == pytest.approx((shunt.Bmin, shunt.Bmax, shunt.Vset))
     assert back.control_bus.idtag == shunt.control_bus.idtag
 
+
+
+@pytest.mark.parametrize("q_limit", (0.0, 100.0))
+def test_generator_reactive_allocation_includes_load_behind_switch(q_limit: float) -> None:
+    """Keep reported generator Q consistent with merged-node load and droop Q.
+
+    :param q_limit: Symmetric generator capability, including a saturated zero-Q source.
+    :return: None.
+    """
+    grid: gce.MultiCircuit = gce.MultiCircuit(Sbase=100.0)
+    reference: gce.Bus = grid.add_bus(gce.Bus(name="Reference", Vnom=110.0, is_slack=True))
+    junction: gce.Bus = grid.add_bus(gce.Bus(name="Junction", Vnom=110.0))
+    terminal: gce.Bus = grid.add_bus(gce.Bus(name="Load terminal", Vnom=110.0))
+    grid.add_generator(reference, gce.Generator(vset=1.0))
+    grid.add_generator(junction, gce.Generator(P=0.0, vset=1.0, Qmin=-q_limit, Qmax=q_limit))
+    grid.add_line(gce.Line(bus_from=reference, bus_to=junction, r=0.01, x=0.08))
+    grid.add_switch(gce.Switch(bus_from=junction, bus_to=terminal, active=True))
+    grid.add_load(terminal, gce.Load(P=40.0, Q=30.0))
+    shunt: gce.ControllableShunt = gce.ControllableShunt(
+        B=0.0, Bmin=-100.0, Bmax=100.0, qdroop=400.0, vset=1.01,
+        control_mode=ShuntControlMode.QVDroop, control_bus=terminal)
+    grid.add_controllable_shunt(terminal, shunt)
+    result: gce.PowerFlowResults = gce.power_flow(grid, gce.PowerFlowOptions(
+        solver_type=SolverType.NR, tolerance=1e-10, retry_with_other_methods=False))
+    assert result.converged
+    # Shunt reports consumed Q, so its negative is the physical injection.
+    assert result.gen_q[1] - result.shunt_q[0] - 30.0 == pytest.approx(result.St[0].imag, abs=1e-7)

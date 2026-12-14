@@ -34,19 +34,19 @@ from VeraGridEngine.IO.fmu.Elements.bindings import (
     FmuFloat64ParameterValue,
     FmuImportConfig,
     FmuRefBinding,
-    _build_fmi_three_configuration_session_values,
-    _reject_indexed_fmu_ref_bindings,
-    _validate_fmi_three_configuration_values,
+    build_fmi_three_configuration_session_values,
+    reject_indexed_fmu_ref_bindings,
+    validate_fmi_three_configuration_values,
     validate_fmu_float64_parameter_values,
     resolve_fmi_three_float64_session_value_selectors,
 )
 from VeraGridEngine.IO.fmu.Elements.device_configuration import (
     FmuCsDeviceConfigRecord, FmuMeDeviceConfigRecord, build_import_config_from_record,
-    load_fmu_me_device_config, _resolve_parameter_values_from_block,
+    load_fmu_me_device_config, resolve_parameter_values_from_block,
 )
 from VeraGridEngine.IO.fmu.co_simulation import (
-    _build_template_block,
-    _ensure_emt_external_mapping_keys,
+    build_template_block,
+    ensure_emt_external_mapping_keys,
 )
 from VeraGridEngine.IO.fmu.model_description import FmuInterfaceMode, FmuModelDescription, FmuVariableDescription, read_fmu_model_description
 from VeraGridEngine.IO.fmu.host import (
@@ -265,7 +265,7 @@ class FmuMeDeviceSpec:
         self.output_bindings: tuple[FmuRefBinding, ...] = output_bindings
         self.output_defaults: dict[VarPowerFlowReferenceType, float] = output_defaults
         self.output_param_uids: dict[VarPowerFlowReferenceType, int] = output_param_uids
-        _validate_fmi_three_configuration_values(
+        validate_fmi_three_configuration_values(
             configuration_float64_values=configuration_float64_values,
             configuration_uint64_values=configuration_uint64_values,
         )
@@ -868,7 +868,7 @@ class FmuMeDeviceAdapter:
                 )
             else:
                 pass
-            _reject_indexed_fmu_ref_bindings(
+            reject_indexed_fmu_ref_bindings(
                 input_bindings=self.spec.input_bindings,
                 output_bindings=self.spec.output_bindings,
             )
@@ -959,7 +959,7 @@ class FmuMeDeviceAdapter:
             # A device scalar cannot provide an incomplete native input array.
             # Output arrays are safe because the session reads their complete
             # vectors before selecting device-bound row-major elements.
-            _reject_indexed_fmu_ref_bindings(
+            reject_indexed_fmu_ref_bindings(
                 input_bindings=self.spec.input_bindings,
                 output_bindings=tuple(),
             )
@@ -987,7 +987,7 @@ class FmuMeDeviceAdapter:
 
             configuration_session_values: (
                 FmiThreeConfigurationSessionValues
-            ) = _build_fmi_three_configuration_session_values(
+            ) = build_fmi_three_configuration_session_values(
                 configuration_float64_values=(
                     self.spec.configuration_float64_values
                 ),
@@ -3072,7 +3072,7 @@ def build_rms_fmu_me_injection_template(
 
     template: RmsModelTemplate = RmsModelTemplate(name=name)
     template.tpe = device_tpe
-    template.block = _build_template_block(vfactory, name, output_bindings, output_defaults)
+    template.block = build_template_block(vfactory, name, output_bindings, output_defaults)
     return template
 
 
@@ -3127,14 +3127,14 @@ def build_emt_fmu_me_injection_template(
 
     template: EmtModelTemplate = EmtModelTemplate(name=name)
     template.tpe = device_tpe
-    template.block = _build_template_block(
+    template.block = build_template_block(
         vfactory=vfactory,
         name=name,
         output_bindings=output_bindings,
         output_defaults=output_defaults,
         input_bindings=input_bindings,
     )
-    _ensure_emt_external_mapping_keys(template.block)
+    ensure_emt_external_mapping_keys(template.block)
     template.block.api_obj_mapping = dict()
     template.block.api_obj_mapping[ParamPowerFlowReferenceType.Pl0_A] = None
     template.block.api_obj_mapping[ParamPowerFlowReferenceType.Pl0_B] = None
@@ -3834,7 +3834,7 @@ def resolve_rms_fmu_me_devices(
     return None
 
 
-def _prepare_rms_fmu_me_state_event_retry(
+def prepare_rms_fmu_me_state_event_retry(
     problem: Any,
     state_event_time_tolerance: float,
     state_event_max_iterations: int,
@@ -4040,7 +4040,7 @@ def restore_fmu_me_spec_from_record(record: FmuMeDeviceConfigRecord, block: Bloc
     """
 
     parameter_values: tuple[FmuFloat64ParameterValue, ...] = (
-        _resolve_parameter_values_from_block(
+        resolve_parameter_values_from_block(
             parameter_bindings=record.parameter_bindings,
             block=block,
         )

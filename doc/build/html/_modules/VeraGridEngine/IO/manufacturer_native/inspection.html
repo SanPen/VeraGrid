@@ -1,0 +1,772 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.manufacturer_native.inspection &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.manufacturer_native.inspection</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.manufacturer_native.inspection</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">struct</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">IeeeCigreDllDataType</span><span class="p">,</span> <span class="n">IeeeCigreDllModelMode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tuple</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.manufacturer_native_model</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ManufacturerNativeBinarySource</span><span class="p">,</span>
+    <span class="n">ManufacturerNativeBinaryVariant</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">IeeeCigreDllPlatform</span><span class="p">,</span>
+    <span class="n">IeeeCigreDllVerificationStatus</span><span class="p">,</span>
+    <span class="n">NativeModelInterface</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.manufacturer_native.binary_validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">inspect_native_binary</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.manufacturer_native.model_info</span><span class="w"> </span><span class="kn">import</span> <span class="n">ManufacturerNativeModelInfo</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.manufacturer_native.model_info_codec</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">decode_manufacturer_native_model_info</span><span class="p">,</span>
+    <span class="n">digest_manufacturer_native_model_info</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.manufacturer_native.runtime_host</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ManufacturerNativeWorkerHost</span><span class="p">,</span>
+    <span class="n">prepare_manufacturer_native_worker_host</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.manufacturer_native.worker_artifact</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ManufacturerNativeWorkerArtifact</span><span class="p">,</span>
+    <span class="n">resolve_manufacturer_native_worker</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.native_compiler.compiler_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">NativeCompilerSelection</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.manufacturer_native.worker_protocol</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ManufacturerNativeWorkerOpcode</span><span class="p">,</span>
+    <span class="n">ManufacturerNativeWorkerRequest</span><span class="p">,</span>
+    <span class="n">ManufacturerNativeWorkerResponse</span><span class="p">,</span>
+    <span class="n">ManufacturerNativeWorkerStatus</span><span class="p">,</span>
+    <span class="n">decode_manufacturer_native_worker_response</span><span class="p">,</span>
+    <span class="n">encode_manufacturer_native_worker_request</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.native_runtime</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ExternalNativeWorkerProcessOwner</span><span class="p">,</span>
+    <span class="n">NativeWorkerLimits</span><span class="p">,</span>
+    <span class="n">stage_native_library</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="ManufacturerNativeInspectionLimits">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.inspection.ManufacturerNativeInspectionLimits">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeInspectionLimits</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Finite limits applied before and during isolated library inspection.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;worker_limits&quot;</span><span class="p">,</span> <span class="s2">&quot;inspection_timeout_seconds&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">worker_limits</span><span class="p">:</span> <span class="n">NativeWorkerLimits</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">inspection_timeout_seconds</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">5.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create inspection limits.</span>
+
+<span class="sd">        :param worker_limits: Shared staging, transport and allocation limits.</span>
+<span class="sd">        :param inspection_timeout_seconds: Maximum child inspection duration.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">inspection_timeout_seconds</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">inspection_timeout_seconds</span> <span class="o">&gt;</span> <span class="mf">60.0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE inspection timeout must be in (0, 60] seconds&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">worker_limits</span><span class="p">:</span> <span class="n">NativeWorkerLimits</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">NativeWorkerLimits</span><span class="p">()</span> <span class="k">if</span> <span class="n">worker_limits</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">worker_limits</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">inspection_timeout_seconds</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">inspection_timeout_seconds</span></div>
+
+
+
+<div class="viewcode-block" id="ManufacturerNativeInspectionResult">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.inspection.ManufacturerNativeInspectionResult">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeInspectionResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Complete immutable evidence produced before Assets mutation.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;platform&quot;</span><span class="p">,</span> <span class="s2">&quot;binary_sha256&quot;</span><span class="p">,</span> <span class="s2">&quot;binary_size&quot;</span><span class="p">,</span> <span class="s2">&quot;dependencies&quot;</span><span class="p">,</span> <span class="s2">&quot;model_info&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;canonical_model_info&quot;</span><span class="p">,</span> <span class="s2">&quot;model_info_sha256&quot;</span><span class="p">,</span> <span class="s2">&quot;verification_status&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">,</span>
+                 <span class="n">binary_sha256</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">binary_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">dependencies</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+                 <span class="n">model_info</span><span class="p">:</span> <span class="n">ManufacturerNativeModelInfo</span><span class="p">,</span>
+                 <span class="n">canonical_model_info</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span>
+                 <span class="n">model_info_sha256</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">verification_status</span><span class="p">:</span> <span class="n">IeeeCigreDllVerificationStatus</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store one successful bounded inspection.</span>
+
+<span class="sd">        :param platform: Exact host platform inspected.</span>
+<span class="sd">        :param binary_sha256: SHA-256 of staged manufacturer bytes.</span>
+<span class="sd">        :param binary_size: Exact primary binary size.</span>
+<span class="sd">        :param dependencies: Ordered statically declared OS-runtime basenames.</span>
+<span class="sd">        :param model_info: Sole typed decoding of canonical metadata.</span>
+<span class="sd">        :param canonical_model_info: Exact canonical metadata bytes.</span>
+<span class="sd">        :param model_info_sha256: Digest of the canonical metadata bytes.</span>
+<span class="sd">        :param verification_status: Qualification state reached by this inspection.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span> <span class="o">=</span> <span class="n">platform</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">binary_sha256</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">binary_sha256</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">binary_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">binary_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dependencies</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">dependencies</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_info</span><span class="p">:</span> <span class="n">ManufacturerNativeModelInfo</span> <span class="o">=</span> <span class="n">model_info</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">canonical_model_info</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">canonical_model_info</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_info_sha256</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">model_info_sha256</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">verification_status</span><span class="p">:</span> <span class="n">IeeeCigreDllVerificationStatus</span> <span class="o">=</span> <span class="n">verification_status</span></div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_ManufacturerNativeQualificationTrace</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Representative outputs separated by the two deterministic behaviors.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;primary&quot;</span><span class="p">,</span> <span class="s2">&quot;alternate&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">primary</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">alternate</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store one bounded qualification trace.</span>
+
+<span class="sd">        :param primary: Outputs for the primary input behavior when present.</span>
+<span class="sd">        :param alternate: Outputs for the alternate input behavior when present.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">primary</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">primary</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">alternate</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">alternate</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_host_platform</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the exact qualified platform of this Python process.</span>
+
+<span class="sd">    :return: Windows x64 or Linux x64 platform identifier.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">struct</span><span class="o">.</span><span class="n">calcsize</span><span class="p">(</span><span class="s2">&quot;P&quot;</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">8</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE x86 execution requires a future native 32-bit worker&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s2">&quot;win32&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span>
+    <span class="k">elif</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;linux&quot;</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">LINUX_X64</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE runtime supports only Windows x64 and Linux x64&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_file_sha256</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">maximum_bytes</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Hash one bounded regular file through the same open handle.</span>
+
+<span class="sd">    :param path: Manufacturer binary path.</span>
+<span class="sd">    :param maximum_bytes: Maximum accepted byte size.</span>
+<span class="sd">    :return: Lowercase SHA-256 and exact byte count.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">digest</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">()</span>
+    <span class="n">byte_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">stream</span><span class="p">:</span>
+        <span class="n">reading</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">while</span> <span class="n">reading</span><span class="p">:</span>
+            <span class="n">chunk</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">reading</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">byte_count</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">byte_count</span> <span class="o">&gt;</span> <span class="n">maximum_bytes</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native binary exceeds the inspection limit&quot;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">digest</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">digest</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">(),</span> <span class="n">byte_count</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_qualification_inputs</span><span class="p">(</span><span class="n">model_info</span><span class="p">:</span> <span class="n">ManufacturerNativeModelInfo</span><span class="p">,</span>
+                          <span class="n">alternate</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build one finite representative input trace from declared signal types.</span>
+
+<span class="sd">    :param model_info: Validated model metadata.</span>
+<span class="sd">    :param alternate: Select the distinct B trace when true.</span>
+<span class="sd">    :return: Complete flattened numeric input tuple.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">signal</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">signal</span> <span class="ow">in</span> <span class="n">model_info</span><span class="o">.</span><span class="n">input_ports</span><span class="p">:</span>
+        <span class="n">element_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">element_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">signal</span><span class="o">.</span><span class="n">width</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">signal</span><span class="o">.</span><span class="n">data_type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">REAL32</span><span class="p">,</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">REAL64</span><span class="p">):</span>
+                <span class="n">values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mf">1.0</span> <span class="k">if</span> <span class="n">alternate</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="n">alternate</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_qualification_overrides</span><span class="p">(</span><span class="n">model_info</span><span class="p">:</span> <span class="n">ManufacturerNativeModelInfo</span><span class="p">,</span>
+                             <span class="n">alternate</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">],</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build representative valid parameter sets for isolation traces.</span>
+
+<span class="sd">    :param model_info: Validated model metadata.</span>
+<span class="sd">    :param alternate: Select a distinct in-range value where available.</span>
+<span class="sd">    :return: Complete sparse typed override tuple.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">overrides</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">parameter_index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">parameter</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">parameter_index</span><span class="p">,</span> <span class="n">parameter</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">model_info</span><span class="o">.</span><span class="n">parameters</span><span class="p">):</span>
+        <span class="n">value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">parameter</span><span class="o">.</span><span class="n">default_value</span>
+        <span class="k">if</span> <span class="n">alternate</span> <span class="ow">and</span> <span class="n">parameter</span><span class="o">.</span><span class="n">data_type</span> <span class="o">!=</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">C_STRING</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">parameter</span><span class="o">.</span><span class="n">maximum_value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">parameter</span><span class="o">.</span><span class="n">maximum_value</span> <span class="o">!=</span> <span class="n">parameter</span><span class="o">.</span><span class="n">default_value</span><span class="p">:</span>
+                <span class="n">value</span> <span class="o">=</span> <span class="n">parameter</span><span class="o">.</span><span class="n">maximum_value</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">parameter</span><span class="o">.</span><span class="n">minimum_value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">parameter</span><span class="o">.</span><span class="n">minimum_value</span> <span class="o">!=</span> <span class="n">parameter</span><span class="o">.</span><span class="n">default_value</span><span class="p">:</span>
+                    <span class="n">value</span> <span class="o">=</span> <span class="n">parameter</span><span class="o">.</span><span class="n">minimum_value</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">overrides</span><span class="o">.</span><span class="n">append</span><span class="p">((</span>
+            <span class="n">parameter_index</span><span class="p">,</span>
+            <span class="nb">int</span><span class="p">(</span><span class="n">parameter</span><span class="o">.</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+            <span class="n">parameter</span><span class="o">.</span><span class="n">fixed_value</span><span class="p">,</span>
+            <span class="n">value</span><span class="p">,</span>
+        <span class="p">))</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">overrides</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_mode_for_qualification</span><span class="p">(</span><span class="n">model_info</span><span class="p">:</span> <span class="n">ManufacturerNativeModelInfo</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IeeeCigreDllModelMode</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Choose one exact supported execution domain for qualification.</span>
+
+<span class="sd">    :param model_info: Validated model metadata.</span>
+<span class="sd">    :return: RMS when supported, otherwise EMT.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">model_info</span><span class="o">.</span><span class="n">model_mode</span> <span class="ow">in</span> <span class="p">(</span><span class="n">IeeeCigreDllModelMode</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span> <span class="n">IeeeCigreDllModelMode</span><span class="o">.</span><span class="n">EMT_AND_RMS</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">IeeeCigreDllModelMode</span><span class="o">.</span><span class="n">RMS</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">model_info</span><span class="o">.</span><span class="n">model_mode</span> <span class="o">==</span> <span class="n">IeeeCigreDllModelMode</span><span class="o">.</span><span class="n">EMT</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">IeeeCigreDllModelMode</span><span class="o">.</span><span class="n">EMT</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE model declares no supported execution domain&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_qualification_trace</span><span class="p">(</span>
+        <span class="n">source</span><span class="p">:</span> <span class="n">ManufacturerNativeBinarySource</span><span class="p">,</span>
+        <span class="n">variant</span><span class="p">:</span> <span class="n">ManufacturerNativeBinaryVariant</span><span class="p">,</span>
+        <span class="n">canonical_bytes</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span>
+        <span class="n">model_info</span><span class="p">:</span> <span class="n">ManufacturerNativeModelInfo</span><span class="p">,</span>
+        <span class="n">limits</span><span class="p">:</span> <span class="n">NativeWorkerLimits</span><span class="p">,</span>
+        <span class="n">alternate_order</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">worker_artifact</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerArtifact</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_ManufacturerNativeQualificationTrace</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run one fresh representative multi-instance ordering trace.</span>
+
+<span class="sd">    :param source: Stable manufacturer binary locator.</span>
+<span class="sd">    :param variant: Exact content identity.</span>
+<span class="sd">    :param canonical_bytes: Expected metadata bytes.</span>
+<span class="sd">    :param model_info: Validated typed metadata.</span>
+<span class="sd">    :param limits: Finite staging and process limits.</span>
+<span class="sd">    :param alternate_order: Primary or alternate behavior in execution order.</span>
+<span class="sd">    :param worker_artifact: Exact verified worker used for this inspection when supplied.</span>
+<span class="sd">    :return: Explicit primary and alternate output traces.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span>
+    <span class="n">host</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerHost</span> <span class="o">=</span> <span class="n">prepare_manufacturer_native_worker_host</span><span class="p">(</span>
+        <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span>
+        <span class="n">variant</span><span class="o">=</span><span class="n">variant</span><span class="p">,</span>
+        <span class="n">canonical_model_info</span><span class="o">=</span><span class="n">canonical_bytes</span><span class="p">,</span>
+        <span class="n">limits</span><span class="o">=</span><span class="n">limits</span><span class="p">,</span>
+        <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+        <span class="n">worker_artifact</span><span class="o">=</span><span class="n">worker_artifact</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">mode</span><span class="p">:</span> <span class="n">IeeeCigreDllModelMode</span> <span class="o">=</span> <span class="n">_mode_for_qualification</span><span class="p">(</span><span class="n">model_info</span><span class="p">)</span>
+        <span class="n">specifications</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span>
+            <span class="nb">str</span><span class="p">,</span>
+            <span class="n">IeeeCigreDllModelMode</span><span class="p">,</span>
+            <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+            <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">],</span> <span class="o">...</span><span class="p">],</span>
+        <span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">identities</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">order_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="n">alternate</span><span class="p">:</span> <span class="nb">bool</span>
+        <span class="k">for</span> <span class="n">order_index</span><span class="p">,</span> <span class="n">alternate</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">alternate_order</span><span class="p">):</span>
+            <span class="n">behavior_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;B&quot;</span> <span class="k">if</span> <span class="n">alternate</span> <span class="k">else</span> <span class="s2">&quot;A&quot;</span>
+            <span class="n">instance_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">order_index</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">behavior_name</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">identities</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">instance_id</span><span class="p">,</span> <span class="n">alternate</span><span class="p">))</span>
+            <span class="n">specifications</span><span class="o">.</span><span class="n">append</span><span class="p">((</span>
+                <span class="n">instance_id</span><span class="p">,</span>
+                <span class="n">mode</span><span class="p">,</span>
+                <span class="n">_qualification_inputs</span><span class="p">(</span><span class="n">model_info</span><span class="p">,</span> <span class="n">alternate</span><span class="p">),</span>
+                <span class="n">_qualification_overrides</span><span class="p">(</span><span class="n">model_info</span><span class="p">,</span> <span class="n">alternate</span><span class="p">),</span>
+            <span class="p">))</span>
+        <span class="n">initialized</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">host</span><span class="o">.</span><span class="n">initialize_instances</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">specifications</span><span class="p">))</span>
+        <span class="p">)</span>
+        <span class="n">primary_values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">alternate_values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">result_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="n">result_id</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="n">outputs</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">result_index</span><span class="p">,</span> <span class="p">(</span><span class="n">result_id</span><span class="p">,</span> <span class="n">outputs</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">initialized</span><span class="p">):</span>
+            <span class="n">expected_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">identities</span><span class="p">[</span><span class="n">result_index</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">alternate</span> <span class="o">=</span> <span class="n">identities</span><span class="p">[</span><span class="n">result_index</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">result_id</span> <span class="o">!=</span> <span class="n">expected_id</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE qualification response order changed&quot;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">alternate</span><span class="p">:</span>
+                <span class="n">alternate_values</span> <span class="o">=</span> <span class="p">[</span><span class="n">outputs</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">primary_values</span> <span class="o">=</span> <span class="p">[</span><span class="n">outputs</span><span class="p">]</span>
+        <span class="n">sample_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">sample_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+            <span class="n">requested</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="n">instance_id</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+            <span class="k">for</span> <span class="n">instance_id</span><span class="p">,</span> <span class="n">alternate</span> <span class="ow">in</span> <span class="n">identities</span><span class="p">:</span>
+                <span class="n">requested</span><span class="o">.</span><span class="n">append</span><span class="p">((</span>
+                    <span class="n">instance_id</span><span class="p">,</span>
+                    <span class="n">_qualification_inputs</span><span class="p">(</span><span class="n">model_info</span><span class="p">,</span> <span class="n">alternate</span><span class="p">),</span>
+                <span class="p">))</span>
+            <span class="n">sampled</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">host</span><span class="o">.</span><span class="n">sample_batch</span><span class="p">(</span>
+                    <span class="n">sample_time</span><span class="o">=</span><span class="p">(</span>
+                        <span class="nb">float</span><span class="p">(</span><span class="n">sample_index</span><span class="p">)</span>
+                        <span class="o">*</span> <span class="n">model_info</span><span class="o">.</span><span class="n">fixed_step_base_sample_time</span>
+                    <span class="p">),</span>
+                    <span class="n">samples</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">requested</span><span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">for</span> <span class="n">result_index</span><span class="p">,</span> <span class="p">(</span><span class="n">result_id</span><span class="p">,</span> <span class="n">outputs</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sampled</span><span class="p">):</span>
+                <span class="n">expected_id</span> <span class="o">=</span> <span class="n">identities</span><span class="p">[</span><span class="n">result_index</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+                <span class="n">alternate</span> <span class="o">=</span> <span class="n">identities</span><span class="p">[</span><span class="n">result_index</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">result_id</span> <span class="o">!=</span> <span class="n">expected_id</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE qualification sample order changed&quot;</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">alternate</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">alternate_values</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Alternate qualification trace was not initialized&quot;</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">alternate_values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">primary_values</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Primary qualification trace was not initialized&quot;</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">primary_values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span>
+        <span class="n">primary</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="kc">None</span> <span class="k">if</span> <span class="n">primary_values</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">primary_values</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">alternate_trace</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="kc">None</span> <span class="k">if</span> <span class="n">alternate_values</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">alternate_values</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">_ManufacturerNativeQualificationTrace</span><span class="p">(</span>
+            <span class="n">primary</span><span class="o">=</span><span class="n">primary</span><span class="p">,</span>
+            <span class="n">alternate</span><span class="o">=</span><span class="n">alternate_trace</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">host</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_qualify_instance_isolation</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="n">ManufacturerNativeBinarySource</span><span class="p">,</span>
+                                <span class="n">variant</span><span class="p">:</span> <span class="n">ManufacturerNativeBinaryVariant</span><span class="p">,</span>
+                                <span class="n">canonical_bytes</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span>
+                                <span class="n">model_info</span><span class="p">:</span> <span class="n">ManufacturerNativeModelInfo</span><span class="p">,</span>
+                                <span class="n">limits</span><span class="p">:</span> <span class="n">NativeWorkerLimits</span><span class="p">,</span>
+                                <span class="n">worker_artifact</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerArtifact</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compare primary, alternate and interleaved instance traces.</span>
+
+<span class="sd">    :param source: Stable manufacturer binary locator.</span>
+<span class="sd">    :param variant: Exact content identity.</span>
+<span class="sd">    :param canonical_bytes: Expected metadata bytes.</span>
+<span class="sd">    :param model_info: Validated typed metadata.</span>
+<span class="sd">    :param limits: Finite staging and process limits.</span>
+<span class="sd">    :param worker_artifact: Exact verified worker used for all traces.</span>
+<span class="sd">    :return: None after every representative trace matches.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">trace_primary</span><span class="p">:</span> <span class="n">_ManufacturerNativeQualificationTrace</span> <span class="o">=</span> <span class="n">_qualification_trace</span><span class="p">(</span>
+        <span class="n">source</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">canonical_bytes</span><span class="p">,</span> <span class="n">model_info</span><span class="p">,</span> <span class="n">limits</span><span class="p">,</span> <span class="p">(</span><span class="kc">False</span><span class="p">,),</span> <span class="n">worker_artifact</span>
+    <span class="p">)</span>
+    <span class="n">trace_alternate</span><span class="p">:</span> <span class="n">_ManufacturerNativeQualificationTrace</span> <span class="o">=</span> <span class="n">_qualification_trace</span><span class="p">(</span>
+        <span class="n">source</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">canonical_bytes</span><span class="p">,</span> <span class="n">model_info</span><span class="p">,</span> <span class="n">limits</span><span class="p">,</span> <span class="p">(</span><span class="kc">True</span><span class="p">,),</span> <span class="n">worker_artifact</span>
+    <span class="p">)</span>
+    <span class="n">trace_primary_alternate</span><span class="p">:</span> <span class="n">_ManufacturerNativeQualificationTrace</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">_qualification_trace</span><span class="p">(</span>
+            <span class="n">source</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">canonical_bytes</span><span class="p">,</span> <span class="n">model_info</span><span class="p">,</span> <span class="n">limits</span><span class="p">,</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="n">worker_artifact</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">trace_alternate_primary</span><span class="p">:</span> <span class="n">_ManufacturerNativeQualificationTrace</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">_qualification_trace</span><span class="p">(</span>
+            <span class="n">source</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">canonical_bytes</span><span class="p">,</span> <span class="n">model_info</span><span class="p">,</span> <span class="n">limits</span><span class="p">,</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span> <span class="n">worker_artifact</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">trace_primary</span><span class="o">.</span><span class="n">primary</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="ow">or</span> <span class="n">trace_primary</span><span class="o">.</span><span class="n">primary</span> <span class="o">!=</span> <span class="n">trace_primary_alternate</span><span class="o">.</span><span class="n">primary</span>
+            <span class="ow">or</span> <span class="n">trace_primary</span><span class="o">.</span><span class="n">primary</span> <span class="o">!=</span> <span class="n">trace_alternate_primary</span><span class="o">.</span><span class="n">primary</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">&quot;Manufacturer model failed primary instance-isolation qualification&quot;</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">trace_alternate</span><span class="o">.</span><span class="n">alternate</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="ow">or</span> <span class="n">trace_alternate</span><span class="o">.</span><span class="n">alternate</span> <span class="o">!=</span> <span class="n">trace_primary_alternate</span><span class="o">.</span><span class="n">alternate</span>
+            <span class="ow">or</span> <span class="n">trace_alternate</span><span class="o">.</span><span class="n">alternate</span> <span class="o">!=</span> <span class="n">trace_alternate_primary</span><span class="o">.</span><span class="n">alternate</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">&quot;Manufacturer model failed alternate instance-isolation qualification&quot;</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+<div class="viewcode-block" id="inspect_manufacturer_native">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.inspection.inspect_manufacturer_native">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">inspect_manufacturer_native</span><span class="p">(</span><span class="n">source_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+                           <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">,</span>
+                           <span class="n">native_interface</span><span class="p">:</span> <span class="n">NativeModelInterface</span><span class="p">,</span>
+                           <span class="n">vendor_declares_no_late_loading</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+                           <span class="n">vendor_declares_instance_isolation</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+                           <span class="n">limits</span><span class="p">:</span> <span class="n">ManufacturerNativeInspectionLimits</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                            <span class="n">worker_artifact</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerArtifact</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                            <span class="n">compiler_selection</span><span class="p">:</span> <span class="n">NativeCompilerSelection</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ManufacturerNativeInspectionResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Statically validate then inspect a host-compatible manufacturer library in a child.</span>
+
+<span class="sd">    :param source_path: Manufacturer-supplied precompiled DLL or shared object.</span>
+<span class="sd">    :param platform: Exact declared operating-system and architecture target.</span>
+<span class="sd">    :param native_interface: Exact manufacturer ABI selected by the user.</span>
+<span class="sd">    :param vendor_declares_no_late_loading: Vendor attestation required by dependency policy.</span>
+<span class="sd">    :param vendor_declares_instance_isolation: Vendor attestation required for shared workers.</span>
+<span class="sd">    :param limits: Optional finite inspection limits.</span>
+<span class="sd">    :param worker_artifact: Exact prepared worker selected by the caller.</span>
+<span class="sd">    :param compiler_selection: Explicit LLVM snapshot used when resolving a worker.</span>
+<span class="sd">    :return: Complete pre-mutation inspection evidence.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">vendor_declares_no_late_loading</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Vendor must declare that the model performs no late non-OS dynamic loading&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">native_interface</span> <span class="o">==</span> <span class="n">NativeModelInterface</span><span class="o">.</span><span class="n">IEEE_CIGRE_V1_1</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">vendor_declares_instance_isolation</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Vendor must declare that mutable behavior is isolated by Instance&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">elif</span> <span class="n">native_interface</span> <span class="ow">in</span> <span class="p">(</span><span class="n">NativeModelInterface</span><span class="o">.</span><span class="n">IEEE_CIGRE_V1_0</span><span class="p">,</span> <span class="n">NativeModelInterface</span><span class="o">.</span><span class="n">IEC_ESE</span><span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native interface is unsupported&quot;</span><span class="p">)</span>
+    <span class="n">selected_limits</span><span class="p">:</span> <span class="n">ManufacturerNativeInspectionLimits</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">ManufacturerNativeInspectionLimits</span><span class="p">()</span> <span class="k">if</span> <span class="n">limits</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">limits</span>
+    <span class="p">)</span>
+    <span class="n">path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">source_path</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+    <span class="n">binary_size</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">dependencies</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">binary_size</span><span class="p">,</span> <span class="n">dependencies</span> <span class="o">=</span> <span class="n">inspect_native_binary</span><span class="p">(</span>
+        <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span>
+        <span class="n">platform</span><span class="o">=</span><span class="n">platform</span><span class="p">,</span>
+        <span class="n">maximum_size</span><span class="o">=</span><span class="n">selected_limits</span><span class="o">.</span><span class="n">worker_limits</span><span class="o">.</span><span class="n">maximum_binary_bytes</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">binary_sha256</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">hashed_size</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">binary_sha256</span><span class="p">,</span> <span class="n">hashed_size</span> <span class="o">=</span> <span class="n">_file_sha256</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">selected_limits</span><span class="o">.</span><span class="n">worker_limits</span><span class="o">.</span><span class="n">maximum_binary_bytes</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">hashed_size</span> <span class="o">!=</span> <span class="n">binary_size</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native binary changed during static inspection&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">host_platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span> <span class="o">=</span> <span class="n">_host_platform</span><span class="p">()</span>
+    <span class="n">x86_on_windows_x64</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span>
+        <span class="ow">and</span> <span class="n">host_platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">platform</span> <span class="o">!=</span> <span class="n">host_platform</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">x86_on_windows_x64</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Native inspection must run on a host matching the binary platform&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">extension</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;.dll&quot;</span>
+        <span class="k">if</span> <span class="n">platform</span> <span class="ow">in</span> <span class="p">(</span><span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">,</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span><span class="p">)</span>
+        <span class="k">else</span> <span class="s2">&quot;.so&quot;</span>
+    <span class="p">)</span>
+    <span class="n">member</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;native_models/manufacturer/by_sha256/&quot;</span>
+        <span class="o">+</span> <span class="n">binary_sha256</span>
+        <span class="o">+</span> <span class="n">extension</span>
+    <span class="p">)</span>
+    <span class="n">variant</span><span class="p">:</span> <span class="n">ManufacturerNativeBinaryVariant</span> <span class="o">=</span> <span class="n">ManufacturerNativeBinaryVariant</span><span class="p">(</span>
+        <span class="n">platform</span><span class="o">=</span><span class="n">platform</span><span class="p">,</span>
+        <span class="n">extension</span><span class="o">=</span><span class="n">extension</span><span class="p">,</span>
+        <span class="n">content_sha256</span><span class="o">=</span><span class="n">binary_sha256</span><span class="p">,</span>
+        <span class="n">byte_size</span><span class="o">=</span><span class="n">binary_size</span><span class="p">,</span>
+        <span class="n">zip_member</span><span class="o">=</span><span class="n">member</span><span class="p">,</span>
+        <span class="n">verification_status</span><span class="o">=</span><span class="n">IeeeCigreDllVerificationStatus</span><span class="o">.</span><span class="n">UNVERIFIED</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">source</span><span class="p">:</span> <span class="n">ManufacturerNativeBinarySource</span> <span class="o">=</span> <span class="n">ManufacturerNativeBinarySource</span><span class="p">(</span>
+        <span class="n">platform</span><span class="o">=</span><span class="n">platform</span><span class="p">,</span>
+        <span class="n">file_path</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">worker_artifact</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">compiler_selection</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Specify either a prepared worker or a compiler selection&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">worker_artifact</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">artifact</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerArtifact</span> <span class="o">=</span> <span class="n">worker_artifact</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Resolve the exact compiler snapshot for either worker architecture</span>
+        <span class="c1"># before staging vendor bytes; a changed saved profile is ignored.</span>
+        <span class="n">artifact</span> <span class="o">=</span> <span class="n">resolve_manufacturer_native_worker</span><span class="p">(</span>
+            <span class="n">selection</span><span class="o">=</span><span class="n">compiler_selection</span><span class="p">,</span>
+            <span class="n">prepare_if_missing</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">platform</span><span class="o">=</span><span class="n">platform</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">artifact</span><span class="o">.</span><span class="n">platform</span> <span class="o">!=</span> <span class="n">platform</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Prepared manufacturer worker platform differs from the selected binary&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">staging</span> <span class="o">=</span> <span class="n">stage_native_library</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">selected_limits</span><span class="o">.</span><span class="n">worker_limits</span><span class="p">)</span>
+    <span class="n">owner</span><span class="p">:</span> <span class="n">ExternalNativeWorkerProcessOwner</span> <span class="o">=</span> <span class="n">ExternalNativeWorkerProcessOwner</span><span class="p">(</span>
+        <span class="n">staging</span><span class="p">,</span>
+        <span class="n">selected_limits</span><span class="o">.</span><span class="n">worker_limits</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">staged_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">staging</span><span class="o">.</span><span class="n">get_library_path</span><span class="p">())</span>
+    <span class="n">worker_identity</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="nb">bytes</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="n">artifact</span><span class="o">.</span><span class="n">content_sha256</span><span class="p">)</span>
+    <span class="n">system_identity</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">artifact</span><span class="o">.</span><span class="n">system_volume_serial</span><span class="p">,</span>
+        <span class="n">artifact</span><span class="o">.</span><span class="n">system_file_id</span><span class="p">,</span>
+        <span class="n">artifact</span><span class="o">.</span><span class="n">system_directory</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">owner</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">artifact</span><span class="o">.</span><span class="n">executable_path</span><span class="p">)</span>
+        <span class="n">request_frame</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">encode_manufacturer_native_worker_request</span><span class="p">(</span>
+            <span class="n">command</span><span class="o">=</span><span class="n">ManufacturerNativeWorkerRequest</span><span class="p">(</span>
+                <span class="n">opcode</span><span class="o">=</span><span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">INSPECT</span>
+            <span class="p">),</span>
+            <span class="n">request_id</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+            <span class="n">staged_path</span><span class="o">=</span><span class="n">staged_path</span><span class="p">,</span>
+            <span class="n">variant</span><span class="o">=</span><span class="n">variant</span><span class="p">,</span>
+            <span class="n">native_interface</span><span class="o">=</span><span class="n">native_interface</span><span class="p">,</span>
+            <span class="n">worker_identity</span><span class="o">=</span><span class="n">worker_identity</span><span class="p">,</span>
+            <span class="n">system_identity</span><span class="o">=</span><span class="n">system_identity</span><span class="p">,</span>
+            <span class="n">canonical_model_info</span><span class="o">=</span><span class="nb">bytes</span><span class="p">(),</span>
+            <span class="n">limits</span><span class="o">=</span><span class="n">selected_limits</span><span class="o">.</span><span class="n">worker_limits</span><span class="p">,</span>
+            <span class="n">raw_model_info_sha256</span><span class="o">=</span><span class="nb">bytes</span><span class="p">(),</span>
+        <span class="p">)</span>
+        <span class="n">response</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerResponse</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">decode_manufacturer_native_worker_response</span><span class="p">(</span>
+                <span class="n">owner</span><span class="o">.</span><span class="n">request</span><span class="p">(</span>
+                    <span class="n">request_frame</span><span class="p">,</span>
+                    <span class="n">timeout_seconds</span><span class="o">=</span><span class="n">selected_limits</span><span class="o">.</span><span class="n">inspection_timeout_seconds</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">request_id</span> <span class="o">!=</span> <span class="mi">1</span>
+                <span class="ow">or</span> <span class="n">response</span><span class="o">.</span><span class="n">opcode</span> <span class="o">!=</span> <span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">INSPECT</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Native worker inspection response identity differs&quot;</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">response</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="n">ManufacturerNativeWorkerStatus</span><span class="o">.</span><span class="n">OK</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;Native worker rejected manufacturer inspection: &quot;</span>
+                <span class="o">+</span> <span class="n">response</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">name</span>
+                <span class="o">+</span> <span class="s2">&quot;: &quot;</span>
+                <span class="o">+</span> <span class="n">response</span><span class="o">.</span><span class="n">diagnostic</span>
+            <span class="p">)</span>
+        <span class="k">elif</span> <span class="n">response</span><span class="o">.</span><span class="n">worker_sha256</span> <span class="o">!=</span> <span class="n">worker_identity</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Native worker response identity differs from the selected artifact&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">close_frame</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">encode_manufacturer_native_worker_request</span><span class="p">(</span>
+            <span class="n">command</span><span class="o">=</span><span class="n">ManufacturerNativeWorkerRequest</span><span class="p">(</span>
+                <span class="n">opcode</span><span class="o">=</span><span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">CLOSE</span>
+            <span class="p">),</span>
+            <span class="n">request_id</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+            <span class="n">staged_path</span><span class="o">=</span><span class="n">staged_path</span><span class="p">,</span>
+            <span class="n">variant</span><span class="o">=</span><span class="n">variant</span><span class="p">,</span>
+            <span class="n">native_interface</span><span class="o">=</span><span class="n">native_interface</span><span class="p">,</span>
+            <span class="n">worker_identity</span><span class="o">=</span><span class="n">worker_identity</span><span class="p">,</span>
+            <span class="n">system_identity</span><span class="o">=</span><span class="n">system_identity</span><span class="p">,</span>
+            <span class="n">canonical_model_info</span><span class="o">=</span><span class="nb">bytes</span><span class="p">(),</span>
+            <span class="n">limits</span><span class="o">=</span><span class="n">selected_limits</span><span class="o">.</span><span class="n">worker_limits</span><span class="p">,</span>
+            <span class="n">raw_model_info_sha256</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">raw_model_info_sha256</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">close_response</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerResponse</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">decode_manufacturer_native_worker_response</span><span class="p">(</span><span class="n">owner</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">close_frame</span><span class="p">))</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">close_response</span><span class="o">.</span><span class="n">request_id</span> <span class="o">==</span> <span class="mi">2</span>
+                <span class="ow">and</span> <span class="n">close_response</span><span class="o">.</span><span class="n">opcode</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerOpcode</span><span class="o">.</span><span class="n">CLOSE</span>
+                <span class="ow">and</span> <span class="n">close_response</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">ManufacturerNativeWorkerStatus</span><span class="o">.</span><span class="n">OK</span><span class="p">):</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Manufacturer inspection worker did not close cleanly&quot;</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">owner</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+    <span class="n">canonical_bytes</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">canonical_model_info</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">canonical_bytes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE worker returned empty canonical metadata&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">model_info</span><span class="p">:</span> <span class="n">ManufacturerNativeModelInfo</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">decode_manufacturer_native_model_info</span><span class="p">(</span><span class="n">canonical_bytes</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="n">qualified_variant</span><span class="p">:</span> <span class="n">ManufacturerNativeBinaryVariant</span> <span class="o">=</span> <span class="n">ManufacturerNativeBinaryVariant</span><span class="p">(</span>
+        <span class="n">platform</span><span class="o">=</span><span class="n">platform</span><span class="p">,</span>
+        <span class="n">extension</span><span class="o">=</span><span class="n">extension</span><span class="p">,</span>
+        <span class="n">content_sha256</span><span class="o">=</span><span class="n">binary_sha256</span><span class="p">,</span>
+        <span class="n">byte_size</span><span class="o">=</span><span class="n">binary_size</span><span class="p">,</span>
+        <span class="n">zip_member</span><span class="o">=</span><span class="n">member</span><span class="p">,</span>
+        <span class="n">verification_status</span><span class="o">=</span><span class="n">IeeeCigreDllVerificationStatus</span><span class="o">.</span><span class="n">DECLARED_AND_QUALIFIED</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">native_interface</span> <span class="o">==</span> <span class="n">NativeModelInterface</span><span class="o">.</span><span class="n">IEEE_CIGRE_V1_1</span><span class="p">:</span>
+        <span class="n">_qualify_instance_isolation</span><span class="p">(</span>
+            <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span>
+            <span class="n">variant</span><span class="o">=</span><span class="n">qualified_variant</span><span class="p">,</span>
+            <span class="n">canonical_bytes</span><span class="o">=</span><span class="n">canonical_bytes</span><span class="p">,</span>
+            <span class="n">model_info</span><span class="o">=</span><span class="n">model_info</span><span class="p">,</span>
+            <span class="n">limits</span><span class="o">=</span><span class="n">selected_limits</span><span class="o">.</span><span class="n">worker_limits</span><span class="p">,</span>
+            <span class="n">worker_artifact</span><span class="o">=</span><span class="n">artifact</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Legacy and IEC ESE execute one instance per process, so a single</span>
+        <span class="c1"># lifecycle smoke test verifies the ABI without assuming shared globals.</span>
+        <span class="n">_qualification_trace</span><span class="p">(</span>
+            <span class="n">source</span><span class="p">,</span>
+            <span class="n">qualified_variant</span><span class="p">,</span>
+            <span class="n">canonical_bytes</span><span class="p">,</span>
+            <span class="n">model_info</span><span class="p">,</span>
+            <span class="n">selected_limits</span><span class="o">.</span><span class="n">worker_limits</span><span class="p">,</span>
+            <span class="p">(</span><span class="kc">False</span><span class="p">,),</span>
+            <span class="n">artifact</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">ManufacturerNativeInspectionResult</span><span class="p">(</span>
+        <span class="n">platform</span><span class="o">=</span><span class="n">platform</span><span class="p">,</span>
+        <span class="n">binary_sha256</span><span class="o">=</span><span class="n">binary_sha256</span><span class="p">,</span>
+        <span class="n">binary_size</span><span class="o">=</span><span class="n">binary_size</span><span class="p">,</span>
+        <span class="n">dependencies</span><span class="o">=</span><span class="n">dependencies</span><span class="p">,</span>
+        <span class="n">model_info</span><span class="o">=</span><span class="n">model_info</span><span class="p">,</span>
+        <span class="n">canonical_model_info</span><span class="o">=</span><span class="n">canonical_bytes</span><span class="p">,</span>
+        <span class="n">model_info_sha256</span><span class="o">=</span><span class="n">digest_manufacturer_native_model_info</span><span class="p">(</span><span class="n">model_info</span><span class="p">),</span>
+        <span class="n">verification_status</span><span class="o">=</span><span class="n">IeeeCigreDllVerificationStatus</span><span class="o">.</span><span class="n">DECLARED_AND_QUALIFIED</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

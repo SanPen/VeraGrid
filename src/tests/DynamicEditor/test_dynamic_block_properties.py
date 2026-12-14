@@ -24,6 +24,7 @@ from VeraGrid.Gui.DynamicModelEditor.Editor.dynamic_block_editor import (
     DynamicBlockEditorGUI,
 )
 from VeraGridEngine.enumerations import BlockSymbolKind
+from VeraGridEngine.enumerations import ModalTemplateKind
 from VeraGrid.Gui.DynamicModelEditor.Editor.BlockProperties import (
     BlockParameterDraftModel,
     BlockSymbolDraftRow,
@@ -65,6 +66,7 @@ from VeraGrid.Gui.DynamicModelEditor.Editor.BlockProperties import (
     render_wrapped_equation,
     write_equation_pdf,
 )
+from VeraGridEngine.Templates.basic_block_definition import get_modal_template_kind
 from VeraGridEngine.Templates.device_template_materialization import create_block_of_type
 from VeraGridEngine.Templates.device_template_materialization import (
     create_default_template_builder,
@@ -80,6 +82,7 @@ from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.manufacturer_native_model import ManufacturerNativeModel
+from VeraGridEngine.Templates.Rms.buses.shunt_template import get_shunt_template
 from VeraGridEngine.IO.manufacturer_native.model_info import (
     ManufacturerNativeModelInfo,
     ManufacturerNativeSignalInfo,
@@ -124,7 +127,6 @@ from VeraGridEngine.Utils.procedural_logic import (
     HardSaturationLogic,
     IeeeCigreDllSignalBinding,
     ManufacturerNativeControllerLogic,
-    ProceduralLogicCodec,
 )
 from VeraGridEngine.Templates.Emt.synchronous_machines.generator_emt_type_template import get_governor_emt
 from VeraGridEngine.Templates.Emt.load_characteristics.load_RLC_emt_template import get_shunt_r_emt_template, get_shunt_rlc_combo_emt_template
@@ -1842,6 +1844,148 @@ def test_switching_designer_tabs_preserves_pending_code_and_undo() -> None:
     application.processEvents()
 
 
+def test_recursive_dae_owner_editability_follows_persisted_block_type() -> None:
+    """Protect canonical and interface owners without locking an editable device.
+
+    :return: None.
+    """
+    application: QtWidgets.QApplication = get_qt_application()
+    var_factory: VarFactory = VarFactory()
+
+    # Reproduce the authored hierarchy shown by one Generic block: an ordinary
+    # device owner remains editable, while a Basic Library primitive and the
+    # editor-managed boundary shells expose inspection-only DAE source.
+    load_state: Var = Var("load_state")
+    load_block: Block = Block(
+        name="LOAD_RMS_1",
+        state_vars=list((load_state,)),
+        state_eqs=list((Const(1.0),)),
+    )
+    sum_output: Var = Var("sum_out")
+    sum_block: Block = Block(
+        name="SUM_1",
+        algebraic_vars=list((sum_output,)),
+        algebraic_eqs=list((Const(0.0),)),
+    )
+    input_block: Block = Block(name="input0")
+    output_block: Block = Block(name="output0")
+    generic_block: Block = Block(
+        name="GENERIC_1",
+        children=list((load_block, sum_block, input_block, output_block)),
+    )
+
+    child_blocks_and_types: tuple[tuple[Block, BlockType], ...] = (
+        (load_block, BlockType.LOAD_RMS),
+        (sum_block, BlockType.SUM),
+        (input_block, BlockType.INPUT_CONN),
+        (output_block, BlockType.OUTPUT_CONN),
+    )
+    child_block: Block
+    child_block_type: BlockType
+    child_position: float = 0.0
+    for child_block, child_block_type in child_blocks_and_types:
+        generic_block.diagram.add_node(
+            name=child_block.name,
+            x=child_position,
+            y=0.0,
+            tpe=child_block_type.name,
+            device_uid=child_block.uid,
+        )
+        child_position += 100.0
+
+    parent_block: Block = Block(name="parent", children=list((generic_block,)))
+    parent_block.diagram.add_node(
+        name=generic_block.name,
+        x=0.0,
+        y=0.0,
+        tpe=BlockType.GENERIC.name,
+        device_uid=generic_block.uid,
+    )
+    editor: DynamicBlockEditorGUI = DynamicBlockEditorGUI(
+        var_factory=var_factory,
+        current_block=parent_block,
+        root_block=parent_block,
+        api_object=BlockPropertiesApiStub(),
+        current_theme="Light",
+        mode=DynamicSimulationMode.RMS,
+        templates_list=list(),
+        circuit=MultiCircuit(),
+        is_root_editor=False,
+        modal=False,
+    )
+    editor.request_open_block_properties(generic_block)
+    application.processEvents()
+
+    dialogue: DynamicBlockPropertiesDialog | None = editor._block_properties_dialogue
+    assert isinstance(dialogue, DynamicBlockPropertiesDialog)
+    dialogue.ui.tab_widget.setCurrentWidget(dialogue.ui.dae_model_page)
+    line_number_area: QtWidgets.QWidget | None = dialogue._dae_editor._line_number_area
+    assert line_number_area is not None
+
+    load_index: int = -1
+    sum_index: int = -1
+    input_index: int = -1
+    output_index: int = -1
+    buffer_index: int
+    equation_buffer: BlockCodeBuffer
+    for buffer_index, equation_buffer in enumerate(dialogue._equation_buffers):
+        equation_owner: Block = equation_buffer.get_block()
+        if equation_owner is load_block:
+            load_index = buffer_index
+        elif equation_owner is sum_block:
+            sum_index = buffer_index
+        elif equation_owner is input_block:
+            input_index = buffer_index
+        elif equation_owner is output_block:
+            output_index = buffer_index
+        else:
+            pass
+    assert load_index >= 0
+    assert sum_index >= 0
+    assert input_index >= 0
+    assert output_index >= 0
+
+    # The device owner accepts ordinary keyboard input and exposes every DAE
+    # mutation control. Its source is retained while protected owners are viewed.
+    dialogue.ui.equation_owner_combo.setCurrentIndex(load_index)
+    dialogue._dae_editor.setFocus()
+    editable_code_before: str = dialogue._dae_editor.toPlainText()
+    QTest.keyClicks(dialogue._dae_editor, "editable")
+    application.processEvents()
+    editable_code_after: str = dialogue._dae_editor.toPlainText()
+    assert editable_code_after != editable_code_before
+    assert not dialogue._dae_editor.isReadOnly()
+    assert dialogue.ui.procedural_add_button.isEnabled()
+    assert dialogue._dae_editor.viewport().toolTip() == ""
+
+    protected_indices: tuple[int, ...] = (sum_index, input_index, output_index)
+    protected_index: int
+    for protected_index in protected_indices:
+        dialogue.ui.equation_owner_combo.setCurrentIndex(protected_index)
+        dialogue._dae_editor.setFocus()
+        protected_code_before: str = dialogue._dae_editor.toPlainText()
+        QTest.keyClicks(dialogue._dae_editor, "forbidden")
+        application.processEvents()
+        assert dialogue._dae_editor.toPlainText() == protected_code_before
+        assert dialogue._dae_editor.isReadOnly()
+        assert not dialogue.ui.procedural_add_button.isEnabled()
+        assert len(dialogue._dae_editor.viewport().toolTip()) > 0
+        assert dialogue._dae_editor.viewport().toolTip() == line_number_area.toolTip()
+
+    # Returning to the ordinary device must remove the inspection lock rather
+    # than leaving the shared source editor stuck in its previous owner state.
+    dialogue.ui.equation_owner_combo.setCurrentIndex(load_index)
+    assert dialogue._dae_editor.toPlainText() == editable_code_after
+    assert not dialogue._dae_editor.isReadOnly()
+    assert dialogue.ui.procedural_add_button.isEnabled()
+    assert dialogue._dae_editor.viewport().toolTip() == ""
+
+    close_dirty_block_property_dialogue(dialogue)
+    application.processEvents()
+    editor.has_unapplied_changes = False
+    editor.close()
+
+
 def test_generated_structure_is_the_first_tree_branch() -> None:
     """General structural settings lead the non-empty property categories.
 
@@ -2300,7 +2444,7 @@ def test_configurable_integrator_builds_and_recovers_general_structure() -> None
     assert len(block.state_vars) == 1
     assert len(block.state_eqs) == 1
     assert len(block.out_vars) == 1
-    assert block.modal_template_kind == "configurable_integrator"
+    assert get_modal_template_kind(block) == ModalTemplateKind.CONFIGURABLE_INTEGRATOR
     assert block.modal_template_config is not None
     assert block.modal_template_config["output_saturation"] == IntegratorSaturationMode.BOTH.name
 
@@ -3035,6 +3179,29 @@ def test_emt_library_templates_declare_each_static_parameter_once() -> None:
                 parameter_owner_by_uid[stable_uid] = owner_block
 
 
+def test_shunt_phasor_template_uses_valid_internal_variable_names() -> None:
+    """Keep the default phasor Shunt editable through Block Properties.
+
+    The template display name contains spaces, but symbolic names become Python
+    identifiers when the properties dialogue builds its editable equation code.
+
+    :return: None.
+    """
+    template: RmsModelTemplate = get_shunt_template(VarFactory())
+    input_names: list[str] = list()
+
+    # Validate both the stable internal contract and the complete code-buffer
+    # construction used when the user double-clicks the block in the editor.
+    input_variable: Var
+    for input_variable in template.block.in_vars:
+        input_names.append(input_variable.name)
+        assert input_variable.name.isidentifier()
+    assert input_names == list(("Vr_shunt", "Vi_shunt"))
+
+    equation_buffer: BlockCodeBuffer = BlockCodeBuffer(template.block)
+    assert len(equation_buffer.get_code()) > 0
+
+
 @pytest.mark.parametrize(
     "mode",
     (DynamicSimulationMode.RMS, DynamicSimulationMode.EMT),
@@ -3384,10 +3551,11 @@ def test_procedural_menu_inserts_selected_logic_into_active_owner() -> None:
         else:
             pass
 
-    # Controller-specific sampled stages require fixed constructor parameters.
+    # Internal timing and controller stages require fixed constructor parameters.
     internal_types: set[ProceduralLogicType] = set((
         ProceduralLogicType.Base,
         ProceduralLogicType.ManufacturerNativeController,
+        ProceduralLogicType.ScheduledBoundary,
         ProceduralLogicType.PeriodicSample,
         ProceduralLogicType.SampledPiLimiter,
         ProceduralLogicType.PssPTIST3SampledOutput,
@@ -4033,9 +4201,10 @@ def test_genqec_equations_render_as_literal_text_and_wrap_long_roots() -> None:
         block.init_eqs,
     ))
     renderer: LatexRenderer = LatexRenderer(font_size=10, dpi=144)
-    assert "Pg - (Vd" in entries[8].get_latex()
-    assert "Qg - (Vq" in entries[9].get_latex()
-    assert "Te - (Psid" in entries[14].get_latex()
+    # Terminal power and torque leave the machine on the grid base (Snom/Sbase).
+    assert r"Pg - \frac{Snom}{Sbase} \cdot (Vd" in entries[8].get_latex()
+    assert r"Qg - \frac{Snom}{Sbase} \cdot (Vq" in entries[9].get_latex()
+    assert r"Te - \frac{Snom}{Sbase} \cdot (Psid" in entries[14].get_latex()
     assert "Sat - (1 + Sa)" in entries[17].get_latex()
     assert r"1 \times 10^{-5}" in entries[25].get_latex()
     assert r"\mathrm{j}" in entries[28].get_latex()
@@ -4454,7 +4623,7 @@ def test_fault_builder_recovers_all_settings_after_block_roundtrip() -> None:
     source_builder.params_dict["command_threshold"].value = 0.61
     source_builder.params_dict["name"].value = "persisted_fault"
     generated_template: EmtModelTemplate = source_builder.eval()
-    restored_block: Block = roundtrip_block(generated_template.block, procedural_logic_codec=ProceduralLogicCodec())
+    restored_block: Block = roundtrip_block(generated_template.block)
 
     restored_builder: TemplateDefinition | None = create_default_template_builder(
         var_factory=VarFactory(),
@@ -4680,12 +4849,15 @@ def test_manufacturer_native_controller_has_transient_scene_presentation() -> No
     assert "Outputs: 1" in oem_item.toolTip()
     assert "Reference: Valid" in oem_item.toolTip()
 
-    wrapper_items: list[graph.MeasurementsItem] = [
+    # Inside a nested editor the public ports are connection shells, never
+    # measurement blocks.
+    wrapper_items: list[graph.ProtectedConnectionBlockItem] = [
         scene_item
         for scene_item in editor.scene.items()
-        if isinstance(scene_item, graph.MeasurementsItem)
+        if isinstance(scene_item, graph.ProtectedConnectionBlockItem)
     ]
     assert len(wrapper_items) == 3
+    assert not any(isinstance(scene_item, graph.MeasurementsItem) for scene_item in editor.scene.items())
     assert all(
         not wrapper_item.sceneBoundingRect().intersects(oem_item.sceneBoundingRect())
         for wrapper_item in wrapper_items
@@ -4872,18 +5044,21 @@ def test_manufacturer_native_controller_follows_emt_interface_wrappers() -> None
     assert original_child_controller.signal_bindings[0].get_variable().uid == original_child_input_uid
     assert original_child_controller.signal_bindings[1].get_variable().uid == original_child_output_uid
 
-    wrapper_items: list[graph.MeasurementsItem] = [
+    # Inside a nested editor the public ports are connection shells, never
+    # measurement blocks.
+    assert not any(isinstance(scene_item, graph.MeasurementsItem) for scene_item in editor.scene.items())
+    wrapper_items: list[graph.ProtectedConnectionBlockItem] = [
         scene_item
         for scene_item in editor.scene.items()
-        if isinstance(scene_item, graph.MeasurementsItem)
+        if isinstance(scene_item, graph.ProtectedConnectionBlockItem)
     ]
-    input_wrappers: list[graph.MeasurementsItem] = [
+    input_wrappers: list[graph.ProtectedConnectionBlockItem] = [
         wrapper_item
         for wrapper_item in wrapper_items
         if len(wrapper_item.outputs) == 1
         and wrapper_item.outputs[0].base_var is parent_input
     ]
-    output_wrappers: list[graph.MeasurementsItem] = [
+    output_wrappers: list[graph.ProtectedConnectionBlockItem] = [
         wrapper_item
         for wrapper_item in wrapper_items
         if len(wrapper_item.inputs) == 1

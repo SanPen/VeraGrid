@@ -163,10 +163,10 @@ class DynamicPlotEntry(EditableDevice):
     )
 
     def __init__(self,
-                  variable: Var = None,
-                  plot: DynamicPlot = None,
-                  group: RmsEventsGroup = None,
-                  device: Any = None,
+                  variable: Var | None = None,
+                  plot: DynamicPlot | None = None,
+                  group: RmsEventsGroup | None = None,
+                  device: EditableDevice | None = None,
                   simulation_type: PlotSimulationType = PlotSimulationType.RMS,
                   entry_kind: DynamicPlotEntryKind = DynamicPlotEntryKind.VARIABLE,
                   role: DynamicPlotEntryRole = DynamicPlotEntryRole.CURVE,
@@ -218,10 +218,10 @@ class DynamicPlotEntry(EditableDevice):
                                 device_type=DeviceType.DynamicPlotEntry,
                                 comment=comment)
 
-        self.variable: Any = variable
-        self.device: Any = device
-        self.group: RmsEventsGroup = group
-        self.plot: DynamicPlot = plot
+        self.variable: Var | None = variable
+        self.device: EditableDevice | None = device
+        self.group: RmsEventsGroup | None = group
+        self.plot: DynamicPlot | None = plot
         self._simulation_type: PlotSimulationType = PlotSimulationType.RMS
         self._entry_kind: DynamicPlotEntryKind = DynamicPlotEntryKind.VARIABLE
         self._role: DynamicPlotEntryRole = DynamicPlotEntryRole.CURVE

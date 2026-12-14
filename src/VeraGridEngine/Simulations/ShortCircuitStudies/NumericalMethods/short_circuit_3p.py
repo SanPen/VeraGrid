@@ -91,20 +91,52 @@ def short_circuit_post_process_phases_abc(
     St_expanded = Vt_expanded * np.conj(It_expanded)
 
     # Branch losses in MVA (not really important for short-circuits)
-    losses_expanded = (Sf_expanded + St_expanded) * calculation_inputs.Sbase
+    losses_expanded = (Sf_expanded + St_expanded) * (calculation_inputs.Sbase / 3.0)
 
     # branch voltage increment
     Vbranch_expanded = Vf_expanded - Vt_expanded
 
     # Branch power in MVA
-    Sfb_expanded = Sf_expanded * calculation_inputs.Sbase
-    Stb_expanded = St_expanded * calculation_inputs.Sbase
+    Sfb_expanded = Sf_expanded * (calculation_inputs.Sbase / 3.0)
+    Stb_expanded = St_expanded * (calculation_inputs.Sbase / 3.0)
 
     # Branch loading in p.u.
-    loading_expanded = Sfb_expanded / (branch_rates_expanded + 1e-9)
+    loading_expanded = Sfb_expanded / (branch_rates_expanded / 3.0 + 1e-9)
 
     return Sfb_expanded, Stb_expanded, If_expanded, It_expanded, Vbranch_expanded, loading_expanded, losses_expanded
 
+
+
+def delta_load_linear_admittance(nc: NumericalCircuit, voltage: CxVec, lookup: IntVec) -> sp.csc_matrix:
+    """Linearize delta load branches without creating artificial ground paths.
+
+    :param nc: Compiled circuit.
+    :param voltage: Retained prefault phase voltages.
+    :param lookup: Full NABC to retained conductor lookup.
+    :return: Negative injection-admittance matrix on the system base.
+    """
+    matrix: sp.lil_matrix = sp.lil_matrix((len(voltage), len(voltage)), dtype=complex)
+    phase_pairs: tuple[tuple[int, int], ...] = ((1, 2), (2, 3), (3, 1))
+    for element, bus in enumerate(nc.load_data.bus_idx):
+        for branch, (first, second) in enumerate(phase_pairs):
+            first_index: int = lookup[4 * bus + first]
+            second_index: int = lookup[4 * bus + second]
+            if first_index >= 0 and second_index >= 0:
+                delta_voltage: complex = voltage[first_index] - voltage[second_index]
+                if abs(delta_voltage) > 1e-12:
+                    power: complex = nc.load_data.S3_delta[4 * element + branch + 1]
+                    current: complex = nc.load_data.I3_delta[4 * element + branch + 1]
+                    admittance: complex = (-np.conj(power) / abs(delta_voltage) ** 2
+                                           - np.conj(current / np.sqrt(3.0)) / abs(delta_voltage)) / (nc.Sbase / 3.0)
+                    matrix[first_index, first_index] += admittance
+                    matrix[second_index, second_index] += admittance
+                    matrix[first_index, second_index] -= admittance
+                    matrix[second_index, first_index] -= admittance
+                else:
+                    pass
+            else:
+                pass
+    return matrix.tocsc()
 
 def short_circuit_abc(nc: NumericalCircuit,
                       voltage_N: CxVec,
@@ -177,7 +209,16 @@ def short_circuit_abc(nc: NumericalCircuit,
     Y_power_linear /= (nc.Sbase / 3)
     Y_current_linear /= (nc.Sbase / 3)
 
-    Yloads_diags = sp.diags(Y_power_linear + Y_current_linear)
+    # Remove the diagonal approximation for delta injections and stamp each
+    # branch between its actual phases so the fault model keeps its grounding.
+    zeros: CxVec = np.zeros_like(nc.load_data.S3_delta)
+    _, delta_power, _ = compute_power_loads(bus_idx=nc.load_data.bus_idx, bus_lookup=bus_lookup,
+        V=Vpf_masked, Sstar=zeros, Sfloating=zeros, Sdelta=nc.load_data.S3_delta)
+    _, delta_current, _ = compute_current_loads(bus_idx=nc.load_data.bus_idx, bus_lookup=bus_lookup,
+        V=Vpf_masked, Istar=zeros, Ifloating=zeros, Idelta=nc.load_data.I3_delta)
+    delta_diagonal: CxVec = (delta_power + delta_current) / (nc.Sbase / 3.0)
+    Yloads_diags = sp.diags(Y_power_linear + Y_current_linear - delta_diagonal) + delta_load_linear_admittance(
+        nc=nc, voltage=Vpf_masked, lookup=bus_lookup)
 
     Yloads = Y_power_linear + Y_current_linear
     Yloads_expanded = expand_magnitudes(Yloads, bus_lookup)
@@ -186,6 +227,13 @@ def short_circuit_abc(nc: NumericalCircuit,
     # Building the fault admittance matrix, depending on the short-circuit type and the phases involved
     # -----------------------------------------------------------------------------------------------------------------
     Yfault = np.zeros((len(Vpf), len(Vpf)), dtype=complex)
+    # shortcut: bound near-bolted impedance at 1e-8 pu; upgrade to exact fault constraints.
+    fault_impedance: complex = Zf[bus_index]
+    if abs(fault_impedance) < 1e-8:
+        fault_impedance = (fault_impedance / abs(fault_impedance) * 1e-8
+                           if fault_impedance != 0 else complex(1e-8, 0.0))
+    else:
+        pass
     a = 4 * bus_index + 1
     b = 4 * bus_index + 2
     c = 4 * bus_index + 3
@@ -194,74 +242,74 @@ def short_circuit_abc(nc: NumericalCircuit,
     if fault_type == FaultType.LG:
 
         if phases == PhasesShortCircuit.a:
-            Yfault[a, a] = 1 / (Zf[bus_index] + 1e-20)
+            Yfault[a, a] = 1 / fault_impedance
 
         elif phases == PhasesShortCircuit.b:
-            Yfault[b, b] = 1 / (Zf[bus_index] + 1e-20)
+            Yfault[b, b] = 1 / fault_impedance
 
         elif phases == PhasesShortCircuit.c:
-            Yfault[c, c] = 1 / (Zf[bus_index] + 1e-20)
+            Yfault[c, c] = 1 / fault_impedance
 
     # Line-to-Line (LL)
     elif fault_type == FaultType.LL:
 
         if phases == PhasesShortCircuit.ab:
 
-            Yfault[a, a] = 1 / (Zf[bus_index] + 1e-20)
-            Yfault[a, b] = -1 / (Zf[bus_index] + 1e-20)
-            Yfault[b, a] = -1 / (Zf[bus_index] + 1e-20)
-            Yfault[b, b] = 1 / (Zf[bus_index] + 1e-20)
+            Yfault[a, a] = 1 / fault_impedance
+            Yfault[a, b] = -1 / fault_impedance
+            Yfault[b, a] = -1 / fault_impedance
+            Yfault[b, b] = 1 / fault_impedance
 
         elif phases == PhasesShortCircuit.bc:
 
-            Yfault[b, b] = 1 / (Zf[bus_index] + 1e-20)
-            Yfault[b, c] = -1 / (Zf[bus_index] + 1e-20)
-            Yfault[c, b] = -1 / (Zf[bus_index] + 1e-20)
-            Yfault[c, c] = 1 / (Zf[bus_index] + 1e-20)
+            Yfault[b, b] = 1 / fault_impedance
+            Yfault[b, c] = -1 / fault_impedance
+            Yfault[c, b] = -1 / fault_impedance
+            Yfault[c, c] = 1 / fault_impedance
 
         elif phases == PhasesShortCircuit.ca:
 
-            Yfault[c, c] = 1 / (Zf[bus_index] + 1e-20)
-            Yfault[c, a] = -1 / (Zf[bus_index] + 1e-20)
-            Yfault[a, c] = -1 / (Zf[bus_index] + 1e-20)
-            Yfault[a, a] = 1 / (Zf[bus_index] + 1e-20)
+            Yfault[c, c] = 1 / fault_impedance
+            Yfault[c, a] = -1 / fault_impedance
+            Yfault[a, c] = -1 / fault_impedance
+            Yfault[a, a] = 1 / fault_impedance
 
     # Double Line-to-Ground (DLG)
     elif fault_type == FaultType.LLG:
 
         if phases == PhasesShortCircuit.ab:
-            Yfault[a, a] = 1 / (Zf[bus_index] + 1e-20)
-            Yfault[b, b] = 1 / (Zf[bus_index] + 1e-20)
+            Yfault[a, a] = 1 / fault_impedance
+            Yfault[b, b] = 1 / fault_impedance
 
         elif phases == PhasesShortCircuit.bc:
-            Yfault[b, b] = 1 / (Zf[bus_index] + 1e-20)
-            Yfault[c, c] = 1 / (Zf[bus_index] + 1e-20)
+            Yfault[b, b] = 1 / fault_impedance
+            Yfault[c, c] = 1 / fault_impedance
 
         elif phases == PhasesShortCircuit.ca:
-            Yfault[c, c] = 1 / (Zf[bus_index] + 1e-20)
-            Yfault[a, a] = 1 / (Zf[bus_index] + 1e-20)
+            Yfault[c, c] = 1 / fault_impedance
+            Yfault[a, a] = 1 / fault_impedance
 
     # Three-Phase Fault (LLL)
     elif fault_type == FaultType.LLL:
 
-        Yfault[a, a] = 2 / (Zf[bus_index] + 1e-20)
-        Yfault[a, b] = -1 / (Zf[bus_index] + 1e-20)
-        Yfault[a, c] = -1 / (Zf[bus_index] + 1e-20)
+        Yfault[a, a] = 2 / fault_impedance
+        Yfault[a, b] = -1 / fault_impedance
+        Yfault[a, c] = -1 / fault_impedance
 
-        Yfault[b, b] = 2 / (Zf[bus_index] + 1e-20)
-        Yfault[b, a] = -1 / (Zf[bus_index] + 1e-20)
-        Yfault[b, c] = -1 / (Zf[bus_index] + 1e-20)
+        Yfault[b, b] = 2 / fault_impedance
+        Yfault[b, a] = -1 / fault_impedance
+        Yfault[b, c] = -1 / fault_impedance
 
-        Yfault[c, c] = 2 / (Zf[bus_index] + 1e-20)
-        Yfault[c, a] = -1 / (Zf[bus_index] + 1e-20)
-        Yfault[c, b] = -1 / (Zf[bus_index] + 1e-20)
+        Yfault[c, c] = 2 / fault_impedance
+        Yfault[c, a] = -1 / fault_impedance
+        Yfault[c, b] = -1 / fault_impedance
 
     # Three-Phase-to-Ground (LLLG)
     elif fault_type == FaultType.LLLG:
 
-        Yfault[a, a] = 1 / (Zf[bus_index] + 1e-20)
-        Yfault[b, b] = 1 / (Zf[bus_index] + 1e-20)
-        Yfault[c, c] = 1 / (Zf[bus_index] + 1e-20)
+        Yfault[a, a] = 1 / fault_impedance
+        Yfault[b, b] = 1 / fault_impedance
+        Yfault[c, c] = 1 / fault_impedance
 
     else:
         raise Exception('Incorrect fault type definition.')
@@ -278,7 +326,8 @@ def short_circuit_abc(nc: NumericalCircuit,
     # -----------------------------------------------------------------------------------------------------------------
     # Full linear admittance matrix
     # -----------------------------------------------------------------------------------------------------------------
-    Ylinear_masked = Ybus_masked - Yloads_diags + Yfault_masked + Ygen_masked
+    Ynetwork_masked = Ybus_masked - Yloads_diags + Ygen_masked
+    Ylinear_masked = Ynetwork_masked + Yfault_masked
 
     # -----------------------------------------------------------------------------------------------------------------
     # Generators Norton's current
@@ -307,15 +356,6 @@ def short_circuit_abc(nc: NumericalCircuit,
     Usc_expanded = expand_magnitudes(Usc, bus_lookup)
 
     # -----------------------------------------------------------------------------------------------------------------
-    # Load-Flow-Based Calculation of Initial Short-Circuit Currents for Converter-Based Power System
-    # -----------------------------------------------------------------------------------------------------------------
-    Ik_max = maximum_initial_shortcircuit_current(
-        nc=nc,
-        Zf=Zf[bus_index],
-        faulted_bus=bus_index
-    )
-
-    # -----------------------------------------------------------------------------------------------------------------
     # Saving Results
     # -----------------------------------------------------------------------------------------------------------------
 
@@ -325,15 +365,28 @@ def short_circuit_abc(nc: NumericalCircuit,
         n=nc.nbus,
         m=nc.nbr,
         n_hvdc=nc.nhvdc,
-        n_vsc=nc.nvsc,
+        n_vsc=nc.nconv,
         bus_names=nc.bus_data.names,
         branch_names=nc.passive_branch_data.names,
         hvdc_names=nc.hvdc_data.names,
-        vsc_names=nc.vsc_data.names,
+        vsc_names=nc.converter_data.names,
         sc_names=np.array(["SC"]),
         bus_types=nc.bus_data.bus_types,
         area_names=None
     )
+
+    # KCL avoids cancellation when a bolted line-to-line fault has equal voltages.
+    # Short-circuit power uses prefault voltage, as in the sequence study.
+    fault_current: CxVec = expand_magnitudes(Inorton - Ynetwork_masked @ Usc, bus_lookup)
+    fault_phase_current: CxVec = fault_current[4 * bus_index + 1:4 * bus_index + 4]
+    fault_phase_current[Yfault.diagonal()[4 * bus_index + 1:4 * bus_index + 4] == 0] = 0.0
+    current_base: float = nc.Sbase / (np.sqrt(3.0) * nc.bus_data.Vnom[bus_index])
+    phase_power: CxVec = ((nc.Sbase / 3.0) * Vpf[4 * bus_index + 1:4 * bus_index + 4]
+                          * np.conj(fault_phase_current))
+    results.ICurrentA[bus_index, 0], results.ICurrentB[bus_index, 0], results.ICurrentC[bus_index, 0] = fault_phase_current * current_base
+    results.SCpowerA[bus_index, 0], results.SCpowerB[bus_index, 0], results.SCpowerC[bus_index, 0] = phase_power
+    results.ICurrent[bus_index, 0] = fault_phase_current[int(np.argmax(np.abs(fault_phase_current)))] * current_base
+    results.SCpower[bus_index, 0] = phase_power.sum()
 
     Sfb, Stb, If, It, Vbranch, loading, losses = short_circuit_post_process_phases_abc(
         calculation_inputs=nc,
@@ -348,13 +401,13 @@ def short_circuit_abc(nc: NumericalCircuit,
     )
 
     results.voltageN[:, 0] = Usc_expanded[0::4]
-    results.SfA[:, 0] = Sfb[0::4]  # in MVA already
-    results.StA[:, 0] = Stb[0::4]  # in MVA already
-    results.IfA[:, 0] = If[0::4]  # in p.u.
-    results.ItA[:, 0] = It[0::4]  # in p.u.
-    results.VbranchA[:, 0] = Vbranch[0::4]
-    results.loadingA[:, 0] = loading[0::4]
-    results.lossesA[:, 0] = losses[0::4]
+    results.SfN[:, 0] = Sfb[0::4]  # in MVA already
+    results.StN[:, 0] = Stb[0::4]  # in MVA already
+    results.IfN[:, 0] = If[0::4]  # in p.u.
+    results.ItN[:, 0] = It[0::4]  # in p.u.
+    results.VbranchN[:, 0] = Vbranch[0::4]
+    results.loadingN[:, 0] = loading[0::4]
+    results.lossesN[:, 0] = losses[0::4]
 
     results.voltageA[:, 0] = Usc_expanded[1::4]
     results.SfA[:, 0] = Sfb[1::4]  # in MVA already

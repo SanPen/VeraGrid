@@ -101,7 +101,7 @@ def build_typ_306__k_a1_st1_a2_st2_p_template(vf: VarFactory, name: str | None =
     differential_initial_equations: dict[Var, Expr | Const] = dict()
     procedural_logic_entries: list[object] = list()
     procedural_logic_entries.append(selfix(sym.Comparison(lhs=K_A1_sT1_A2_sT2_p_T2, op=sym.CmpOp.GT, rhs=0.0), output=K_A1_sT1_A2_sT2_p_proc_selfix_0))
-    procedural_logic_entries.append(sampled_value(output=K_A1_sT1_A2_sT2_p_proc_select_1, source=(1.0 - ((1.0 - (sym.heaviside(((K_A1_sT1_A2_sT2_p_dx - 0.0) - 1e-06)) * sym.heaviside(((yo - K_A1_sT1_A2_sT2_p_y_max) + 1e-06)))) * (1.0 - (sym.heaviside(((0.0 - K_A1_sT1_A2_sT2_p_dx) - 1e-06)) * sym.heaviside(((K_A1_sT1_A2_sT2_p_y_min - yo) + 1e-06))))))))
+    procedural_logic_entries.append(sampled_value(output=K_A1_sT1_A2_sT2_p_proc_select_1, source=(1.0 - ((1.0 - (sym.heaviside(K_A1_sT1_A2_sT2_p_dx - 0.0) * (1.0 - sym.heaviside(K_A1_sT1_A2_sT2_p_y_max - yo)))) * (1.0 - (sym.heaviside(0.0 - K_A1_sT1_A2_sT2_p_dx) * (1.0 - sym.heaviside(yo - K_A1_sT1_A2_sT2_p_y_min))))))))
 
     # Assemble the final block from the explicit typed collections above.
     template.block = Block(

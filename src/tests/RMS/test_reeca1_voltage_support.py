@@ -18,7 +18,7 @@ from VeraGridEngine.Utils.Symbolic.block import Block
 from tests.symbolic_block_roundtrip import roundtrip_block
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 from VeraGridEngine.Utils.procedural_logic import (
-    BlockProceduralLogicUpdater, PickupDropoffLogic, ProceduralLogicCodec,
+    BlockProceduralLogicUpdater, PickupDropoffLogic,
     build_boundary_updater_from_block,
 )
 
@@ -121,7 +121,7 @@ def test_reeca1_positive_thld_holds_iqfrz_until_exact_dropoff() -> None:
         mode_dict=block.mode_dict,
         procedural_logic=block.procedural_logic,
     )
-    restored: Block = roundtrip_block(runtime_block, ProceduralLogicCodec())
+    restored: Block = roundtrip_block(runtime_block)
     problem: RecoveryProblem = RecoveryProblem(
         sys_block=restored, glob_time=vf.add_var('RecoveryTime'),
         static_parameter_values_mapping=dict(),

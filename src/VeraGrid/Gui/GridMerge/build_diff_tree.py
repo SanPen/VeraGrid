@@ -98,8 +98,8 @@ def populate_tree(tree_widget, base: MultiCircuit, diff: MultiCircuit,
                     changed_props = [elm.registered_properties[prop] for prop in changed_props_keys]
 
                 for prop in changed_props:
-                    base_val = elm_from_base.get_property_value(prop=prop, t_idx=None)
-                    new_val = elm.get_property_value(prop=prop, t_idx=None)
+                    base_val = elm_from_base.get_property_value(prop=prop, t_idx=None, scn_idx=0)
+                    new_val = elm.get_property_value(prop=prop, t_idx=None, scn_idx=0)
 
                     elm.set_diff_change(property_name=prop.name, selected=True)
 

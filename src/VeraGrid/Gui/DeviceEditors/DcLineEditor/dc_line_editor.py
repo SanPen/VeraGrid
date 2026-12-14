@@ -110,6 +110,11 @@ class DcLineEditor(QtWidgets.QDialog):
         candidate.disable_auto_updates()
         candidate.length = length
         if self.use_template.isChecked():
+            if self.selected_template is None:
+                warning_msg(self.tr('No template selected'), self.tr('Apply Cable System'))
+                return
+            else:
+                pass
             candidate.dc_conductor = self.conductor_combo.currentData()
             logger = Logger()
             candidate.apply_template(self.selected_template, self.sbase, logger)
@@ -138,8 +143,8 @@ class DcLineEditor(QtWidgets.QDialog):
 
 if __name__ == "__main__":
     qt_app = QtWidgets.QApplication(sys.argv)
-    bus_from_demo = Bus(name="DC from", Vnom=320.0, is_dc=True)
-    bus_to_demo = Bus(name="DC to", Vnom=320.0, is_dc=True)
+    bus_from_demo = Bus(name="DC from", Vnom=320, is_dc=True)
+    bus_to_demo = Bus(name="DC to", Vnom=320, is_dc=True)
     dc_line_demo = DcLine(
         bus_from=bus_from_demo,
         bus_to=bus_to_demo,

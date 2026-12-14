@@ -42,12 +42,12 @@ def should_auto_layout_before_first_draw(diagram: SchematicDiagram,
         api_object: ALL_DEV_TYPES = location.api_object
 
         if api_object.graphic_type == BusGraphicType.Internal:
-            visible_bus_count = visible_bus_count
+            pass
         else:
             visible_bus_count += 1
 
             if abs(float(location.x)) <= epsilon and abs(float(location.y)) <= epsilon:
-                visible_bus_count = visible_bus_count
+                pass
             else:
                 return False
 
@@ -89,7 +89,7 @@ def apply_initial_auto_layout_to_diagram(diagram: SchematicDiagram,
             loc.x = float(pos_vec[0]) * position_scale
             loc.y = float(pos_vec[1]) * position_scale
         else:
-            loc = loc
+            pass
 
 
 def get_layout_graph_node_voltage_kv(graph: nx.Graph, node_idx: int) -> float:
@@ -167,7 +167,7 @@ def get_layout_edge_device_tpe_from_data(edge_data: Dict[str, Any]) -> DeviceTyp
         if candidate_tpe.value == edge_kind:
             device_tpe = candidate_tpe
         else:
-            candidate_tpe = candidate_tpe
+            pass
 
     return device_tpe
 
@@ -236,7 +236,7 @@ def get_layout_representative_branch_edge_data(graph: nx.Graph | nx.MultiGraph,
                 best_strength = candidate_strength
                 best_impedance = candidate_impedance
             else:
-                edge_key = edge_key
+                pass
     else:
         selected_edge_data = graph.edges[from_idx, to_idx]
 
@@ -270,9 +270,14 @@ def get_layout_edge_radius_step(graph: nx.Graph | nx.MultiGraph,
         radius_factor = 0.12
     elif edge_device_tpe == DeviceType.SwitchDevice:
         radius_factor = 0.18
-    elif edge_device_tpe == DeviceType.VscDevice:
+    elif edge_device_tpe in (DeviceType.VscDevice, DeviceType.LccDevice):
         radius_factor = 0.22
-    elif edge_device_tpe == DeviceType.UpfcDevice:
+    elif edge_device_tpe in (
+        DeviceType.UpfcDevice,
+        DeviceType.TcscDevice,
+        DeviceType.SsscDevice,
+        DeviceType.IpfcDevice,
+    ):
         radius_factor = 0.25
     elif edge_device_tpe == DeviceType.SeriesReactanceDevice:
         radius_factor = 0.35
@@ -393,9 +398,9 @@ def refine_positions_for_transformer_compactness(component_graph: nx.Graph | nx.
                         correction_count_by_node[to_idx] += 1
                         moved_any = True
                     else:
-                        distance = distance
+                        pass
                 else:
-                    edge_key = edge_key
+                    pass
             else:
                 pass
         else:
@@ -421,9 +426,9 @@ def refine_positions_for_transformer_compactness(component_graph: nx.Graph | nx.
                         correction_count_by_node[to_idx] += 1
                         moved_any = True
                     else:
-                        distance = distance
+                        pass
                 else:
-                    edge_data = edge_data
+                    pass
 
         for node_idx in refined_positions.keys():
             correction_count: int = correction_count_by_node[node_idx]
@@ -432,14 +437,14 @@ def refine_positions_for_transformer_compactness(component_graph: nx.Graph | nx.
                 average_correction: np.ndarray = correction_sum_by_node[node_idx] / float(correction_count)
                 refined_positions[node_idx] = refined_positions[node_idx] + average_correction
             else:
-                correction_count = correction_count
+                pass
 
         if moved_any:
-            moved_any = moved_any
+            pass
         else:
             break
 
-    iteration_idx = iteration_idx
+    pass
     return refined_positions
 
 
@@ -486,7 +491,7 @@ def select_power_system_root(graph: nx.Graph, component_nodes: List[int]) -> int
             best_degree = degree
             best_inverse_node_idx = inverse_node_idx
         else:
-            root_node = root_node
+            pass
 
     return root_node
 
@@ -518,14 +523,14 @@ def build_component_bfs_depths(graph: nx.Graph, component_nodes: List[int], root
                 depth_by_node[neighbour_idx] = depth_by_node[current_node] + 1
                 pending_nodes.append(neighbour_idx)
             else:
-                depth_by_node[neighbour_idx] = depth_by_node[neighbour_idx]
+                pass
 
     # Every node must receive an explicit depth even for degenerate components.
     for current_node in component_nodes:
         if current_node not in depth_by_node:
             depth_by_node[current_node] = 0
         else:
-            depth_by_node[current_node] = depth_by_node[current_node]
+            pass
 
     return depth_by_node
 
@@ -547,7 +552,7 @@ def build_component_voltage_layers(graph: nx.Graph, component_nodes: List[int]) 
         if voltage_kv > 0.0:
             voltage_values.add(voltage_kv)
         else:
-            voltage_values = voltage_values
+            pass
 
     ordered_voltage_values: List[float] = sorted(list(voltage_values), reverse=True)
     layer_by_voltage: Dict[float, int] = dict()
@@ -620,7 +625,7 @@ def build_initial_layer_rows(graph: nx.Graph,
             row_entries = list()
             rows_by_layer[layer_idx] = row_entries
         else:
-            row_entries = row_entries
+            pass
 
         row_entries.append((depth_by_node[node_idx],
                             get_layout_graph_node_substation(graph=graph, node_idx=node_idx),
@@ -698,7 +703,7 @@ def compute_layer_barycenter(graph: nx.Graph,
                 if neighbour_idx in rows_by_layer[layer_idx]:
                     neighbour_layer_idx = layer_idx
                 else:
-                    neighbour_layer_idx = neighbour_layer_idx
+                    pass
 
             if neighbour_layer_idx == reference_layer_idx:
                 representative_edge_data: Dict[str, Any] = get_layout_representative_branch_edge_data(
@@ -711,7 +716,7 @@ def compute_layer_barycenter(graph: nx.Graph,
                 weighted_sum += edge_strength * neighbour_order
                 weighted_count += edge_strength
             else:
-                weighted_sum = weighted_sum
+                pass
 
         if weighted_count > 0.0:
             barycenter_by_node[node_idx] = weighted_sum / weighted_count
@@ -878,7 +883,7 @@ def compute_vertical_targets(graph: nx.Graph,
                 weighted_sum += edge_strength * float(neighbour_pos[1])
                 weighted_count += edge_strength
             else:
-                weighted_sum = weighted_sum
+                pass
 
         if weighted_count > 0.0:
             target_by_node[node_idx] = weighted_sum / weighted_count
@@ -1000,8 +1005,8 @@ def refine_component_vertical_positions(graph: nx.Graph,
                 current_y_center /= float(len(ordered_nodes))
                 spaced_y_center /= float(len(ordered_nodes))
             else:
-                current_y_center = current_y_center
-                spaced_y_center = spaced_y_center
+                pass
+                pass
 
             for node_idx in ordered_nodes:
                 x_pos: float = float(refined_positions[node_idx][0])
@@ -1010,7 +1015,7 @@ def refine_component_vertical_positions(graph: nx.Graph,
                 blended_y: float = 0.35 * old_y + 0.65 * target_y
                 refined_positions[node_idx] = np.array([x_pos, blended_y], dtype=float)
 
-    iteration_idx = iteration_idx
+    pass
     return refined_positions
 
 
@@ -1089,7 +1094,7 @@ def build_hybrid_power_system_layout(graph: nx.MultiDiGraph, position_scale=0.5)
                                              get_layout_graph_node_name(graph=graph, node_idx=child_idx),
                                              child_idx))
                 else:
-                    parent_by_node[child_idx] = parent_by_node[child_idx]
+                    pass
 
             sortable_entries.sort()
 
@@ -1152,7 +1157,7 @@ def build_hybrid_power_system_layout(graph: nx.MultiDiGraph, position_scale=0.5)
                     pending_intervals.append((child_idx, child_angle_min, child_angle_max))
                     running_angle += angle_width
             else:
-                children_nodes = children_nodes
+                pass
 
         component_positions: Dict[int, np.ndarray] = dict()
 
@@ -1164,7 +1169,7 @@ def build_hybrid_power_system_layout(graph: nx.MultiDiGraph, position_scale=0.5)
                 ordered_nodes = list()
                 ordered_nodes_by_depth[depth_idx] = ordered_nodes
             else:
-                ordered_nodes = ordered_nodes
+                pass
 
             ordered_nodes.append(node_idx)
             radius: float = radius_by_node[node_idx]
@@ -1350,7 +1355,7 @@ def build_bipartite_top_nodes(graph: nx.MultiDiGraph) -> set[int]:
             if layer_by_node[node_idx] % 2 == 0:
                 top_nodes.add(node_idx)
             else:
-                top_nodes = top_nodes
+                pass
 
     return top_nodes
 

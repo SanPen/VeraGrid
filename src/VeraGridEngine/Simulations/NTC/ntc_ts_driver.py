@@ -9,9 +9,9 @@ from typing import Union, List
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Devices.Events.contingency_group import ContingencyGroup
 from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
-from VeraGridEngine.Simulations.LinearFactors.linear_analysis import (
-    LinearAnalysis,
-    LinearMultiContingencies,
+from VeraGridEngine.Simulations.NTC.linear_analysis_for_ntc import (
+    NtcLinearAnalysis,
+    NtcLinearMultiContingencies,
 )
 from VeraGridEngine.Simulations.NTC.ntc_opf import run_linear_ntc_opf, NtcVars, has_pmode3_control
 from VeraGridEngine.Simulations.NTC.ntc_driver import (
@@ -34,7 +34,8 @@ def compute_topology_signature(branches: List,
                                trafos2w: List,
                                hvdc_lines: List,
                                vsc_devices: List,
-                               time_step: int) -> int:
+                               time_step: int,
+                               scn_idx: int) -> int:
     """
     Compute a hashable topology and converter-control signature at a given time step.
 
@@ -47,15 +48,16 @@ def compute_topology_signature(branches: List,
     :param hvdc_lines: List of HVDC lines
     :param vsc_devices: List of VSC converters
     :param time_step: Time-series index to evaluate
+    :param scn_idx: Scenario index
     :return: Integer hash representing the topology state
     """
-    b_states = tuple(b.get_active_at(time_step) for b in branches)
-    s_states = tuple(s.get_closed_at(time_step) for s in switches)
-    t_taps = tuple(round(float(t.get_tap_module_at(time_step)), 4) for t in trafos2w)
-    h_states = tuple((h.get_active_at(time_step), h.control_mode,
-                      round(float(h.get_angle_droop_at(time_step)), 4)) for h in hvdc_lines)
-    v_states = tuple((v.get_active_at(time_step), v.get_control1_at(time_step),
-                      v.get_control2_at(time_step), round(float(v.get_control1_val_at(time_step)), 4))
+    b_states = tuple(b.get_active_at(time_step, scn_idx) for b in branches)
+    s_states = tuple(s.get_closed_at(time_step, scn_idx) for s in switches)
+    t_taps = tuple(round(float(t.get_tap_module_at(time_step, scn_idx)), 4) for t in trafos2w)
+    h_states = tuple((h.get_active_at(time_step, scn_idx), h.control_mode,
+                      round(float(h.get_angle_droop_at(time_step, scn_idx)), 4)) for h in hvdc_lines)
+    v_states = tuple((v.get_active_at(time_step, scn_idx), v.get_control1_at(time_step, scn_idx),
+                      v.get_control2_at(time_step, scn_idx), round(float(v.get_control1_val_at(time_step, scn_idx)), 4))
                      for v in vsc_devices)
     return hash((b_states, s_states, t_taps, h_states, v_states))
 
@@ -69,23 +71,27 @@ class NtcOperatingPoints:
         "grid",
         "results",
         "transfer_method",
+        "scn_idx",
         "rows",
     )
 
     def __init__(self,
                  grid: MultiCircuit,
                  results: OptimalNetTransferCapacityTimeSeriesResults,
-                 transfer_method: AvailableTransferMode) -> None:
+                 transfer_method: AvailableTransferMode,
+                 scn_idx: int) -> None:
         """
         Locate the results row of every time step the NTC solved.
 
         :param grid: circuit the NTC was solved on
         :param results: NTC time series results, with or without the clusters expanded
         :param transfer_method: transfer method of that NTC run
+        :param scn_idx: Stochastic scenario column used to solve the NTC.
         """
         self.grid: MultiCircuit = grid
         self.results: OptimalNetTransferCapacityTimeSeriesResults = results
         self.transfer_method: AvailableTransferMode = transfer_method
+        self.scn_idx: int = scn_idx
 
         # Only the solved steps hold an NTC solution
         solved: IntVec
@@ -117,6 +123,7 @@ class NtcOperatingPoints:
         else:
             return get_ntc_operating_point_as_opf_results(grid=self.grid,
                                                           t_idx=t,
+                                                          scn_idx=self.scn_idx,
                                                           bus_change=self.results.dSbus[row, :],
                                                           phase_shift=self.results.phase_shift[row, :],
                                                           hvdc_flow=self.results.hvdc_Pf[row, :],
@@ -127,6 +134,7 @@ class NtcOperatingPoints:
 class OptimalNetTransferCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
     __slots__ = (
         "options",
+        "scn_idx",
         "unresolved_counter",
         "installed_alpha",
         "installed_alpha_n1",
@@ -137,6 +145,7 @@ class OptimalNetTransferCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
     def __init__(self, grid: MultiCircuit,
                  options: OptimalNetTransferCapacityOptions,
                  time_indices: IntVec | None,
+                 scn_idx: int,
                  clustering_results: Union[ClusteringResults, None] = None):
         """
 
@@ -144,6 +153,7 @@ class OptimalNetTransferCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
         :param options: Optimal net transfer capacity options
         :param time_indices: time index to start (optional)
         :param clustering_results: ClusteringResults (optional)
+        :param scn_idx: Stochastic scenario column to optimize.
         """
         TimeSeriesDriverTemplate.__init__(
             self,
@@ -153,6 +163,7 @@ class OptimalNetTransferCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
 
         # Options to use
         self.options: OptimalNetTransferCapacityOptions = options
+        self.scn_idx: int = scn_idx
         self.unresolved_counter = 0
 
         self.logger = Logger()
@@ -180,8 +191,12 @@ class OptimalNetTransferCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
             time_indices=self.time_indices,
             clustering_results=self.clustering_results,
             transmission_reliability_margin=self.options.transmission_reliability_margin,
+            transfer_method=self.options.transfer_method,
         )
-        self.results.phase_shifter_indices = collect_phase_shifter_indices(self.grid, self.time_indices)
+        self.results.phase_shifter_indices = collect_phase_shifter_indices(
+            self.grid,
+            scn_idx=self.scn_idx,
+            time_indices=self.time_indices)
         self.results.consider_slacks = self.options.consider_slacks
         self.results.loading_threshold_to_report = self.options.loading_threshold_to_report
 
@@ -192,8 +207,8 @@ class OptimalNetTransferCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
         bus_dict = {bus: i for i, bus in enumerate(self.grid.buses)}
         areas_dict = {elm: i for i, elm in enumerate(self.grid.areas)}
         cached_topo_hash: int | None = None
-        cached_ls: LinearAnalysis | None = None
-        cached_mctg: LinearMultiContingencies | None = None
+        cached_ls: NtcLinearAnalysis | None = None
+        cached_mctg: NtcLinearMultiContingencies | None = None
 
         branches: List = list(self.grid.get_branches())
         switches: List = list(self.grid.get_switches())
@@ -210,17 +225,19 @@ class OptimalNetTransferCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
                 hvdc_lines=hvdc_lines,
                 vsc_devices=vsc_devices,
                 time_step=int(t),
+                scn_idx=self.scn_idx
             )
             if topo_hash != cached_topo_hash:
                 # Topology changed (or initial step): compile circuit and compute PTDF & LODF
                 nc_init = compile_numerical_circuit_at(
                     circuit=self.grid,
                     t_idx=t,
+                    scn_idx=self.scn_idx,
                     bus_dict=bus_dict,
                     areas_dict=areas_dict,
                     logger=self.logger
                 )
-                cached_ls = LinearAnalysis(
+                cached_ls = NtcLinearAnalysis(
                     nc=nc_init,
                     distributed_slack=False,
                     correct_values=True,
@@ -229,7 +246,7 @@ class OptimalNetTransferCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
                 )
                 if self.options.consider_contingencies and len(contingency_groups_used) > 0:
                     has_pmode3 = has_pmode3_control(nc_init)
-                    cached_mctg = LinearMultiContingencies(
+                    cached_mctg = NtcLinearMultiContingencies(
                         grid=self.grid,
                         contingency_groups_used=contingency_groups_used
                     )
@@ -249,6 +266,7 @@ class OptimalNetTransferCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
                 grid=self.grid,
                 consider_slacks=self.options.consider_slacks,
                 t=t,  # only one time index at a time
+                scn_idx=self.scn_idx,
                 solver_type=self.options.opf_options.mip_solver,
                 zonal_grouping=self.options.opf_options.zonal_grouping,
                 skip_generation_limits=self.options.skip_generation_limits,

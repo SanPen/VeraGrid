@@ -1,0 +1,1189 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.induction_machines.psse_cim_motor &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.induction_machines.psse_cim_motor</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.induction_machines.psse_cim_motor</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="sd">&quot;&quot;&quot;PSS/E CIM5, CIM6 and CIMW induction-motor RMS equations.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">OptimizeResult</span><span class="p">,</span> <span class="n">root</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.auxiliary_functions</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_diff_vars</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.procedural_logic</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProceduralLogicBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.procedural_logic</span><span class="w"> </span><span class="kn">import</span> <span class="n">delay</span><span class="p">,</span> <span class="n">flipflop</span><span class="p">,</span> <span class="n">pickup_dropoff</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">DeviceType</span><span class="p">,</span>
+    <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="PsseCimMotorModel">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.induction_machines.html#VeraGridEngine.Templates.Rms.induction_machines.cim5.PsseCimMotorModel">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PsseCimMotorModel</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Select the PSS/E load-motor torque convention.&quot;&quot;&quot;</span>
+
+    <span class="n">CIM5</span> <span class="o">=</span> <span class="s1">&#39;CIM5&#39;</span>
+    <span class="n">CIM6</span> <span class="o">=</span> <span class="s1">&#39;CIM6&#39;</span>
+    <span class="n">CIMW</span> <span class="o">=</span> <span class="s1">&#39;CIMW&#39;</span></div>
+
+
+
+<div class="viewcode-block" id="PsseCimMotorType">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.induction_machines.html#VeraGridEngine.Templates.Rms.induction_machines.cim5.PsseCimMotorType">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PsseCimMotorType</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Select PSS/E motor type A or B circuit reduction.&quot;&quot;&quot;</span>
+
+    <span class="n">TYPE_A</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">TYPE_B</span> <span class="o">=</span> <span class="mi">2</span></div>
+
+
+
+<div class="viewcode-block" id="PsseCimMotorParameters">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.induction_machines.html#VeraGridEngine.Templates.Rms.induction_machines.cim5.PsseCimMotorParameters">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PsseCimMotorParameters</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Store the PSS/E CIM load-motor source parameters and load bases.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s1">&#39;ra&#39;</span><span class="p">,</span> <span class="s1">&#39;xa&#39;</span><span class="p">,</span> <span class="s1">&#39;xm&#39;</span><span class="p">,</span> <span class="s1">&#39;r1&#39;</span><span class="p">,</span> <span class="s1">&#39;x1&#39;</span><span class="p">,</span> <span class="s1">&#39;r2&#39;</span><span class="p">,</span> <span class="s1">&#39;x2&#39;</span><span class="p">,</span> <span class="s1">&#39;e1&#39;</span><span class="p">,</span> <span class="s1">&#39;se1&#39;</span><span class="p">,</span> <span class="s1">&#39;e2&#39;</span><span class="p">,</span> <span class="s1">&#39;se2&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;mbase&#39;</span><span class="p">,</span> <span class="s1">&#39;pmult&#39;</span><span class="p">,</span> <span class="s1">&#39;load_mw&#39;</span><span class="p">,</span> <span class="s1">&#39;system_base_mva&#39;</span><span class="p">,</span> <span class="s1">&#39;inertia&#39;</span><span class="p">,</span> <span class="s1">&#39;vi&#39;</span><span class="p">,</span> <span class="s1">&#39;ti&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;tb&#39;</span><span class="p">,</span> <span class="s1">&#39;damping&#39;</span><span class="p">,</span> <span class="s1">&#39;tnom&#39;</span><span class="p">,</span> <span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">,</span> <span class="s1">&#39;d&#39;</span><span class="p">,</span> <span class="s1">&#39;exponent&#39;</span><span class="p">,</span> <span class="s1">&#39;c0&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;torque_reference&#39;</span><span class="p">,</span> <span class="s1">&#39;q_adjustment&#39;</span><span class="p">,</span> <span class="s1">&#39;operating_point&#39;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">ra</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">xa</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">xm</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">r1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">x1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">r2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">x2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">e1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">se1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">e2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">se2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">mbase</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">pmult</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">load_mw</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">system_base_mva</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">inertia</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">vi</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">ti</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">tb</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">damping</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">tnom</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">d</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">exponent</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+            <span class="n">c0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">torque_reference</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">q_adjustment</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">operating_point</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store source-order machine data and the resolved system bases.</span>
+
+<span class="sd">        :param ra: Stator resistance on motor MVA base.</span>
+<span class="sd">        :param xa: Stator leakage reactance on motor MVA base.</span>
+<span class="sd">        :param xm: Magnetizing reactance on motor MVA base.</span>
+<span class="sd">        :param r1: First rotor-cage resistance.</span>
+<span class="sd">        :param x1: First rotor-cage reactance.</span>
+<span class="sd">        :param r2: Second rotor-cage resistance, zero for single cage.</span>
+<span class="sd">        :param x2: Second rotor-cage reactance, zero for single cage.</span>
+<span class="sd">        :param e1: First saturation voltage point.</span>
+<span class="sd">        :param se1: Saturation factor at ``e1``.</span>
+<span class="sd">        :param e2: Second saturation voltage point.</span>
+<span class="sd">        :param se2: Saturation factor at ``e2``.</span>
+<span class="sd">        :param mbase: Explicit motor MVA base, or zero to use ``pmult``.</span>
+<span class="sd">        :param pmult: Motor share multiplier when ``mbase`` is zero.</span>
+<span class="sd">        :param load_mw: Associated load MW used by the PSS/E base rule.</span>
+<span class="sd">        :param system_base_mva: Network MVA base.</span>
+<span class="sd">        :param inertia: Motor inertia on motor base.</span>
+<span class="sd">        :param vi: Undervoltage relay threshold in per unit.</span>
+<span class="sd">        :param ti: Undervoltage pickup time in cycles.</span>
+<span class="sd">        :param tb: Breaker delay in cycles.</span>
+<span class="sd">        :param damping: PSS/E CIM5 damping factor.</span>
+<span class="sd">        :param tnom: CIM5/CIM6 starting torque at one per-unit speed.</span>
+<span class="sd">        :param a: CIM6/CIMW quadratic torque coefficient.</span>
+<span class="sd">        :param b: CIM6/CIMW linear torque coefficient.</span>
+<span class="sd">        :param d: CIM5 damping exponent or CIM6/CIMW torque coefficient.</span>
+<span class="sd">        :param exponent: CIM6/CIMW torque exponent.</span>
+<span class="sd">        :param c0: CIM6 independent coefficient or initialized CIMW coefficient.</span>
+<span class="sd">        :param torque_reference: Online torque ``To`` from load-flow initialization.</span>
+<span class="sd">        :param q_adjustment: Initial Mvar-difference admittance on motor base.</span>
+<span class="sd">        :param operating_point: Solved speed, fluxes, currents, torque and Q adjustment.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ra</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ra</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">xa</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">xa</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">xm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">xm</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">r1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">r1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">x1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">r2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">r2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">x2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">e1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">e1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">se1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">se1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">e2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">e2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">se2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">se2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mbase</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">mbase</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pmult</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">pmult</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">load_mw</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">load_mw</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">system_base_mva</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">system_base_mva</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">inertia</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">inertia</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vi</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vi</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ti</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ti</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tb</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tb</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">damping</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">damping</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tnom</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tnom</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">a</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">b</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">d</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">exponent</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">exponent</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">c0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">c0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">torque_reference</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">torque_reference</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">q_adjustment</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">q_adjustment</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">operating_point</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">operating_point</span></div>
+
+
+
+<div class="viewcode-block" id="default_cim_motor_parameters">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.induction_machines.html#VeraGridEngine.Templates.Rms.induction_machines.cim5.default_cim_motor_parameters">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">default_cim_motor_parameters</span><span class="p">(</span>
+        <span class="n">model</span><span class="p">:</span> <span class="n">PsseCimMotorModel</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PsseCimMotorParameters</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create neutral editor values for a PSS/E CIM model template.</span>
+
+<span class="sd">    These values make the model constructible in the catalog; DYR conversion</span>
+<span class="sd">    must replace them with the complete source record and solved load bases.</span>
+
+<span class="sd">    :param model: PSS/E torque-law model selection.</span>
+<span class="sd">    :return: Neutral model parameters on matching 15 MVA bases.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">tnom</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">d</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">model</span> <span class="o">==</span> <span class="n">PsseCimMotorModel</span><span class="o">.</span><span class="n">CIM5</span> <span class="k">else</span> <span class="mf">0.0</span>
+    <span class="n">exponent</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="n">c0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">model</span> <span class="o">==</span> <span class="n">PsseCimMotorModel</span><span class="o">.</span><span class="n">CIM6</span><span class="p">:</span>
+        <span class="n">c0</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="k">elif</span> <span class="n">model</span> <span class="o">==</span> <span class="n">PsseCimMotorModel</span><span class="o">.</span><span class="n">CIMW</span><span class="p">:</span>
+        <span class="n">c0</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">c0</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">parameters</span><span class="p">:</span> <span class="n">PsseCimMotorParameters</span> <span class="o">=</span> <span class="n">PsseCimMotorParameters</span><span class="p">(</span>
+        <span class="n">ra</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">xa</span><span class="o">=</span><span class="mf">0.0759</span><span class="p">,</span>
+        <span class="n">xm</span><span class="o">=</span><span class="mf">3.1241</span><span class="p">,</span>
+        <span class="n">r1</span><span class="o">=</span><span class="mf">0.0085</span><span class="p">,</span>
+        <span class="n">x1</span><span class="o">=</span><span class="mf">0.0759</span><span class="p">,</span>
+        <span class="n">r2</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">x2</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">e1</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">se1</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">e2</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span>
+        <span class="n">se2</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">mbase</span><span class="o">=</span><span class="mf">15.0</span><span class="p">,</span>
+        <span class="n">pmult</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">load_mw</span><span class="o">=</span><span class="mf">15.0</span><span class="p">,</span>
+        <span class="n">system_base_mva</span><span class="o">=</span><span class="mf">15.0</span><span class="p">,</span>
+        <span class="n">inertia</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
+        <span class="n">vi</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">ti</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">tb</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">damping</span><span class="o">=</span><span class="n">d</span><span class="p">,</span>
+        <span class="n">tnom</span><span class="o">=</span><span class="n">tnom</span><span class="p">,</span>
+        <span class="n">a</span><span class="o">=</span><span class="n">a</span><span class="p">,</span>
+        <span class="n">b</span><span class="o">=</span><span class="n">b</span><span class="p">,</span>
+        <span class="n">d</span><span class="o">=</span><span class="n">d</span><span class="p">,</span>
+        <span class="n">exponent</span><span class="o">=</span><span class="n">exponent</span><span class="p">,</span>
+        <span class="n">c0</span><span class="o">=</span><span class="n">c0</span><span class="p">,</span>
+        <span class="n">torque_reference</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">parameters</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_cim_motor</span><span class="p">(</span>
+        <span class="n">model</span><span class="p">:</span> <span class="n">PsseCimMotorModel</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="p">:</span> <span class="n">PsseCimMotorParameters</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate source values and return cage selection and motor-base ratio.</span>
+
+<span class="sd">    :param model: PSS/E torque-law model selection.</span>
+<span class="sd">    :param parameters: Source data and resolved load/system bases.</span>
+<span class="sd">    :return: Whether the model is single cage and motor/system MVA ratio.</span>
+<span class="sd">    :raises ValueError: If the PSS/E parameter contract is invalid.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">numeric_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">parameters</span><span class="o">.</span><span class="n">ra</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xa</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xm</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">r1</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="o">.</span><span class="n">x1</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">r2</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">x2</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">e1</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="o">.</span><span class="n">se1</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">e2</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">se2</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">mbase</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="o">.</span><span class="n">pmult</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">load_mw</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">system_base_mva</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="o">.</span><span class="n">inertia</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">vi</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">ti</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">tb</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="o">.</span><span class="n">damping</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">tnom</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">a</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">b</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">exponent</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="o">.</span><span class="n">q_adjustment</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">finite_values</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">numeric_values</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">parameters</span><span class="o">.</span><span class="n">c0</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">finite_values</span> <span class="o">=</span> <span class="n">finite_values</span> <span class="ow">and</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">c0</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">parameters</span><span class="o">.</span><span class="n">torque_reference</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">finite_values</span> <span class="o">=</span> <span class="n">finite_values</span> <span class="ow">and</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">torque_reference</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">parameters</span><span class="o">.</span><span class="n">operating_point</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">finite_values</span> <span class="o">=</span> <span class="n">finite_values</span> <span class="ow">and</span> <span class="p">(</span>
+            <span class="nb">len</span><span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">operating_point</span><span class="p">)</span> <span class="o">==</span> <span class="mi">9</span>
+            <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">parameters</span><span class="o">.</span><span class="n">operating_point</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">finite_values</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;PSS/E CIM motor parameters must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="p">(</span>
+        <span class="n">parameters</span><span class="o">.</span><span class="n">ra</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xa</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xm</span> <span class="o">&lt;=</span> <span class="mf">0.0</span>
+        <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">r1</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">x1</span> <span class="o">&lt;</span> <span class="mf">0.0</span>
+        <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">r2</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">x2</span> <span class="o">&lt;</span> <span class="mf">0.0</span>
+        <span class="ow">or</span> <span class="p">((</span><span class="n">parameters</span><span class="o">.</span><span class="n">r2</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">x2</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">))</span>
+        <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">e1</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">e2</span> <span class="o">&lt;=</span> <span class="mf">0.0</span>
+        <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">se1</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">se2</span> <span class="o">&lt;</span> <span class="mf">0.0</span>
+        <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">tnom</span> <span class="o">&lt;</span> <span class="mf">0.0</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;PSS/E CIM motor requires valid stator and cage impedances&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="p">(</span>
+        <span class="n">parameters</span><span class="o">.</span><span class="n">inertia</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">system_base_mva</span> <span class="o">&lt;=</span> <span class="mf">0.0</span>
+        <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">load_mw</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">mbase</span> <span class="o">&lt;</span> <span class="mf">0.0</span>
+        <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">pmult</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">vi</span> <span class="o">&lt;</span> <span class="mf">0.0</span>
+        <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">ti</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">tb</span> <span class="o">&lt;</span> <span class="mf">0.0</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;PSS/E CIM motor requires positive inertia and resolved bases&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">model</span> <span class="o">==</span> <span class="n">PsseCimMotorModel</span><span class="o">.</span><span class="n">CIM6</span> <span class="ow">and</span> <span class="n">parameters</span><span class="o">.</span><span class="n">c0</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CIM6 requires the source-defined independent C0 coefficient&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">motor_base_mva</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="k">if</span> <span class="n">parameters</span><span class="o">.</span><span class="n">mbase</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">motor_base_mva</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">mbase</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">motor_base_mva</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">pmult</span> <span class="o">*</span> <span class="n">parameters</span><span class="o">.</span><span class="n">load_mw</span>
+    <span class="k">if</span> <span class="n">motor_base_mva</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;PSS/E CIM motor base resolves to zero&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">single_cage</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">r2</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">parameters</span><span class="o">.</span><span class="n">x2</span> <span class="o">==</span> <span class="mf">0.0</span>
+    <span class="n">base_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">motor_base_mva</span> <span class="o">/</span> <span class="n">parameters</span><span class="o">.</span><span class="n">system_base_mva</span>
+    <span class="n">result</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">single_cage</span><span class="p">,</span> <span class="n">base_ratio</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+
+<div class="viewcode-block" id="calculate_cimw_c0">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.induction_machines.html#VeraGridEngine.Templates.Rms.induction_machines.cim5.calculate_cimw_c0">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_cimw_c0</span><span class="p">(</span>
+        <span class="n">coefficient_a</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">coefficient_b</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">coefficient_d</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">exponent</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">initialized_speed</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate the CIMW torque constant at its initialized rotor speed.</span>
+
+<span class="sd">    :param coefficient_a: Speed-squared torque coefficient.</span>
+<span class="sd">    :param coefficient_b: Speed torque coefficient.</span>
+<span class="sd">    :param coefficient_d: Exponential torque coefficient.</span>
+<span class="sd">    :param exponent: Exponent applied to rotor speed.</span>
+<span class="sd">    :param initialized_speed: Solved initial rotor speed in per unit.</span>
+<span class="sd">    :return: CIMW source-defined constant term.</span>
+<span class="sd">    :raises ValueError: If any input or result is nonfinite.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">source_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">coefficient_a</span><span class="p">,</span> <span class="n">coefficient_b</span><span class="p">,</span> <span class="n">coefficient_d</span><span class="p">,</span> <span class="n">exponent</span><span class="p">,</span> <span class="n">initialized_speed</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">source_values</span><span class="p">):</span>
+        <span class="n">c0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="mf">1.0</span> <span class="o">-</span> <span class="n">coefficient_a</span> <span class="o">*</span> <span class="n">initialized_speed</span> <span class="o">**</span> <span class="mi">2</span>
+            <span class="o">-</span> <span class="n">coefficient_b</span> <span class="o">*</span> <span class="n">initialized_speed</span>
+            <span class="o">-</span> <span class="n">coefficient_d</span> <span class="o">*</span> <span class="n">initialized_speed</span> <span class="o">**</span> <span class="n">exponent</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CIMW C0 inputs must be finite&#39;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">c0</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">c0</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CIMW C0 calculation is nonfinite&#39;</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_saturation_coefficients</span><span class="p">(</span>
+        <span class="n">parameters</span><span class="p">:</span> <span class="n">PsseCimMotorParameters</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Reduce PSS/E&#39;s two saturation points to the CIM quadratic curve.</span>
+
+<span class="sd">    :param parameters: PSS/E machine saturation values.</span>
+<span class="sd">    :return: The source threshold and quadratic coefficient.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">e1</span>
+    <span class="n">coefficient</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">if</span> <span class="n">parameters</span><span class="o">.</span><span class="n">se1</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">parameters</span><span class="o">.</span><span class="n">se2</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">parameters</span><span class="o">.</span><span class="n">e1</span> <span class="o">!=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">e2</span><span class="p">:</span>
+        <span class="n">saturation_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>
+            <span class="n">parameters</span><span class="o">.</span><span class="n">se1</span> <span class="o">*</span> <span class="n">parameters</span><span class="o">.</span><span class="n">e1</span> <span class="o">/</span> <span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">se2</span> <span class="o">*</span> <span class="n">parameters</span><span class="o">.</span><span class="n">e2</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">saturation_ratio</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1.0e-12</span><span class="p">:</span>
+            <span class="n">threshold</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">e2</span> <span class="o">-</span> <span class="p">(</span>
+                <span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">e1</span> <span class="o">-</span> <span class="n">parameters</span><span class="o">.</span><span class="n">e2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">saturation_ratio</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">coefficient</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">parameters</span><span class="o">.</span><span class="n">se2</span> <span class="o">*</span> <span class="n">parameters</span><span class="o">.</span><span class="n">e2</span> <span class="o">*</span> <span class="p">(</span><span class="n">saturation_ratio</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+                <span class="o">/</span> <span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">e1</span> <span class="o">-</span> <span class="n">parameters</span><span class="o">.</span><span class="n">e2</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">coefficient</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">coefficient</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">result</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">threshold</span><span class="p">,</span> <span class="n">coefficient</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cim_motor_equilibrium_residual</span><span class="p">(</span>
+        <span class="n">state</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="p">:</span> <span class="n">PsseCimMotorParameters</span><span class="p">,</span>
+        <span class="n">model</span><span class="p">:</span> <span class="n">PsseCimMotorModel</span><span class="p">,</span>
+        <span class="n">voltage_d</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">voltage_q</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">active_power_target</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">frequency_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">reduction</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+        <span class="n">saturation</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Evaluate steady PSS/E CIM motor equations for the operating-point solve.</span>
+
+<span class="sd">    :param state: Fluxes, currents, speed and online torque reference.</span>
+<span class="sd">    :param parameters: Source saturation, torque and circuit values.</span>
+<span class="sd">    :param model: PSS/E CIM mechanical model.</span>
+<span class="sd">    :param voltage_d: Terminal d-axis voltage in per unit.</span>
+<span class="sd">    :param voltage_q: Terminal q-axis voltage in per unit.</span>
+<span class="sd">    :param active_power_target: Solved load active power on motor base.</span>
+<span class="sd">    :param frequency_hz: PSS/E system frequency in hertz.</span>
+<span class="sd">    :param reduction: ``Ll, Lp, Lpp, Tp0, Tpp0`` and armature resistance.</span>
+<span class="sd">    :param saturation: Saturation voltage threshold and quadratic coefficient.</span>
+<span class="sd">    :return: Eight steady-state residuals for the eight unknowns.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">epr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">epi</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">cage_real</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+    <span class="n">cage_imaginary</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+    <span class="n">current_d</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span>
+    <span class="n">current_q</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span>
+    <span class="n">omega</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="mi">6</span><span class="p">])</span>
+    <span class="n">torque_reference</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="mi">7</span><span class="p">])</span>
+    <span class="n">ll</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">reduction</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">lp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">reduction</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">lpp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">reduction</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+    <span class="n">tp0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">reduction</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+    <span class="n">tpp0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">reduction</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span>
+    <span class="n">resistance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">reduction</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+    <span class="n">constant_one</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">lpp</span> <span class="o">-</span> <span class="n">ll</span><span class="p">)</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">lp</span> <span class="o">-</span> <span class="n">ll</span><span class="p">,</span> <span class="mf">1.0e-12</span><span class="p">)</span>
+    <span class="n">constant_two</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">lp</span> <span class="o">-</span> <span class="n">lpp</span><span class="p">)</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">lp</span> <span class="o">-</span> <span class="n">ll</span><span class="p">,</span> <span class="mf">1.0e-12</span><span class="p">)</span>
+    <span class="n">constant_three</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">lp</span> <span class="o">-</span> <span class="n">ll</span>
+    <span class="n">constant_four</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">lp</span> <span class="o">-</span> <span class="n">lpp</span><span class="p">)</span> <span class="o">/</span> <span class="nb">max</span><span class="p">((</span><span class="n">lp</span> <span class="o">-</span> <span class="n">ll</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="mf">1.0e-12</span><span class="p">)</span>
+    <span class="n">constant_five</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">xa</span> <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xm</span><span class="p">)</span> <span class="o">-</span> <span class="n">lp</span>
+    <span class="n">eppr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">constant_one</span> <span class="o">*</span> <span class="n">epr</span> <span class="o">+</span> <span class="n">constant_two</span> <span class="o">*</span> <span class="n">cage_real</span>
+    <span class="n">eppi</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">constant_one</span> <span class="o">*</span> <span class="n">epi</span> <span class="o">+</span> <span class="n">constant_two</span> <span class="o">*</span> <span class="n">cage_imaginary</span>
+    <span class="n">epp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">eppr</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">eppi</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">saturation</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">coefficient</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">saturation</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">saturation_voltage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">coefficient</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="n">epp</span> <span class="o">-</span> <span class="n">threshold</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">epp</span><span class="p">,</span> <span class="mf">1.0e-12</span><span class="p">)</span>
+    <span class="n">saturation_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">saturation_voltage</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">epp</span><span class="p">,</span> <span class="mf">1.0e-12</span><span class="p">)</span>
+    <span class="n">slip</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">omega</span>
+    <span class="n">angular_frequency</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">frequency_hz</span>
+    <span class="n">epr_equation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">eppi</span> <span class="o">*</span> <span class="n">saturation_ratio</span>
+        <span class="o">+</span> <span class="n">epi</span> <span class="o">*</span> <span class="n">tp0</span> <span class="o">*</span> <span class="n">angular_frequency</span> <span class="o">*</span> <span class="n">slip</span>
+        <span class="o">-</span> <span class="n">epr</span>
+        <span class="o">-</span> <span class="p">((</span><span class="n">epr</span> <span class="o">-</span> <span class="n">cage_real</span> <span class="o">-</span> <span class="n">current_q</span> <span class="o">*</span> <span class="n">constant_three</span><span class="p">)</span> <span class="o">*</span> <span class="n">constant_four</span> <span class="o">+</span> <span class="n">current_q</span><span class="p">)</span>
+        <span class="o">*</span> <span class="n">constant_five</span>
+    <span class="p">)</span>
+    <span class="n">epi_equation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="n">current_d</span> <span class="o">-</span> <span class="p">(</span><span class="n">current_d</span> <span class="o">*</span> <span class="n">constant_three</span> <span class="o">+</span> <span class="n">epi</span> <span class="o">-</span> <span class="n">cage_imaginary</span><span class="p">)</span> <span class="o">*</span> <span class="n">constant_four</span><span class="p">)</span>
+        <span class="o">*</span> <span class="n">constant_five</span>
+        <span class="o">-</span> <span class="n">epr</span> <span class="o">*</span> <span class="n">tp0</span> <span class="o">*</span> <span class="n">angular_frequency</span> <span class="o">*</span> <span class="n">slip</span>
+        <span class="o">-</span> <span class="n">saturation_ratio</span> <span class="o">*</span> <span class="n">eppr</span>
+        <span class="o">-</span> <span class="n">epi</span>
+    <span class="p">)</span>
+    <span class="n">cage_real_equation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">tpp0</span> <span class="o">*</span> <span class="n">angular_frequency</span> <span class="o">*</span> <span class="n">slip</span> <span class="o">*</span> <span class="n">cage_imaginary</span>
+        <span class="o">+</span> <span class="n">epr</span> <span class="o">-</span> <span class="n">cage_real</span> <span class="o">-</span> <span class="n">current_q</span> <span class="o">*</span> <span class="n">constant_three</span>
+    <span class="p">)</span>
+    <span class="n">cage_imaginary_equation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">current_d</span> <span class="o">*</span> <span class="n">constant_three</span> <span class="o">+</span> <span class="n">epi</span> <span class="o">-</span> <span class="n">cage_imaginary</span>
+        <span class="o">-</span> <span class="n">cage_real</span> <span class="o">*</span> <span class="n">tpp0</span> <span class="o">*</span> <span class="n">angular_frequency</span> <span class="o">*</span> <span class="n">slip</span>
+    <span class="p">)</span>
+    <span class="n">voltage_d_equation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">voltage_d</span> <span class="o">-</span> <span class="n">eppr</span> <span class="o">-</span> <span class="n">resistance</span> <span class="o">*</span> <span class="n">current_d</span> <span class="o">+</span> <span class="n">lpp</span> <span class="o">*</span> <span class="n">current_q</span>
+    <span class="n">voltage_q_equation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">voltage_q</span> <span class="o">-</span> <span class="n">eppi</span> <span class="o">-</span> <span class="n">resistance</span> <span class="o">*</span> <span class="n">current_q</span> <span class="o">-</span> <span class="n">lpp</span> <span class="o">*</span> <span class="n">current_d</span>
+    <span class="n">active_power_equation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">voltage_d</span> <span class="o">*</span> <span class="n">current_d</span> <span class="o">+</span> <span class="n">voltage_q</span> <span class="o">*</span> <span class="n">current_q</span> <span class="o">-</span> <span class="n">active_power_target</span>
+    <span class="p">)</span>
+    <span class="n">electromagnetic_torque</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">eppr</span> <span class="o">*</span> <span class="n">current_d</span> <span class="o">+</span> <span class="n">eppi</span> <span class="o">*</span> <span class="n">current_q</span>
+    <span class="n">torque_curve</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="k">if</span> <span class="n">model</span> <span class="o">==</span> <span class="n">PsseCimMotorModel</span><span class="o">.</span><span class="n">CIM5</span><span class="p">:</span>
+        <span class="n">torque_curve</span> <span class="o">=</span> <span class="n">omega</span> <span class="o">**</span> <span class="n">parameters</span><span class="o">.</span><span class="n">damping</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">c0_value</span><span class="p">:</span> <span class="nb">float</span>
+        <span class="k">if</span> <span class="n">model</span> <span class="o">==</span> <span class="n">PsseCimMotorModel</span><span class="o">.</span><span class="n">CIMW</span><span class="p">:</span>
+            <span class="n">c0_value</span> <span class="o">=</span> <span class="n">calculate_cimw_c0</span><span class="p">(</span>
+                <span class="n">coefficient_a</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">a</span><span class="p">,</span>
+                <span class="n">coefficient_b</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">b</span><span class="p">,</span>
+                <span class="n">coefficient_d</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">d</span><span class="p">,</span>
+                <span class="n">exponent</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">exponent</span><span class="p">,</span>
+                <span class="n">initialized_speed</span><span class="o">=</span><span class="n">omega</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">c0_value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">c0</span><span class="p">)</span>
+        <span class="n">torque_curve</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">parameters</span><span class="o">.</span><span class="n">a</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">b</span> <span class="o">*</span> <span class="n">omega</span>
+            <span class="o">+</span> <span class="n">c0_value</span> <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">d</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">**</span> <span class="n">parameters</span><span class="o">.</span><span class="n">exponent</span>
+        <span class="p">)</span>
+    <span class="n">mechanical_equation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">electromagnetic_torque</span> <span class="o">-</span> <span class="n">torque_reference</span> <span class="o">*</span> <span class="n">torque_curve</span>
+    <span class="n">residual</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">((</span>
+        <span class="n">epr_equation</span><span class="p">,</span>
+        <span class="n">epi_equation</span><span class="p">,</span>
+        <span class="n">cage_real_equation</span><span class="p">,</span>
+        <span class="n">cage_imaginary_equation</span><span class="p">,</span>
+        <span class="n">voltage_d_equation</span><span class="p">,</span>
+        <span class="n">voltage_q_equation</span><span class="p">,</span>
+        <span class="n">active_power_equation</span><span class="p">,</span>
+        <span class="n">mechanical_equation</span><span class="p">,</span>
+    <span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">residual</span>
+
+
+<div class="viewcode-block" id="solve_cim_motor_operating_point">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.induction_machines.html#VeraGridEngine.Templates.Rms.induction_machines.cim5.solve_cim_motor_operating_point">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">solve_cim_motor_operating_point</span><span class="p">(</span>
+        <span class="n">model</span><span class="p">:</span> <span class="n">PsseCimMotorModel</span><span class="p">,</span>
+        <span class="n">motor_type</span><span class="p">:</span> <span class="n">PsseCimMotorType</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="p">:</span> <span class="n">PsseCimMotorParameters</span><span class="p">,</span>
+        <span class="n">voltage_magnitude</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">voltage_angle</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">active_power_target</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">reactive_power_target</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">nominal_frequency_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Solve PSS/E CIM motor steady fluxes, speed, torque and Q adjustment.</span>
+
+<span class="sd">    PSS/E selects the motor slip from the solved active load. The online shaft</span>
+<span class="sd">    torque is then the equilibrium electromagnetic torque, and the</span>
+<span class="sd">    Mvar-difference admittance reconciles the motor reactive power to the</span>
+<span class="sd">    solved load flow.</span>
+
+<span class="sd">    :param model: CIM5, CIM6 or CIMW torque convention.</span>
+<span class="sd">    :param motor_type: PSS/E Type A or Type B circuit.</span>
+<span class="sd">    :param parameters: Source circuit and torque parameters.</span>
+<span class="sd">    :param voltage_magnitude: Solved bus voltage magnitude in per unit.</span>
+<span class="sd">    :param voltage_angle: Solved bus voltage angle in radians.</span>
+<span class="sd">    :param active_power_target: Positive motor active load on its MVA base.</span>
+<span class="sd">    :param reactive_power_target: Positive motor reactive load on its MVA base.</span>
+<span class="sd">    :param nominal_frequency_hz: PSS/E system frequency in hertz.</span>
+<span class="sd">    :return: Speed, Epr/Epi/Ekr/Eki, Id/Iq, online torque reference and Q admittance.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">target_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">voltage_magnitude</span><span class="p">,</span> <span class="n">voltage_angle</span><span class="p">,</span> <span class="n">active_power_target</span><span class="p">,</span>
+        <span class="n">reactive_power_target</span><span class="p">,</span> <span class="n">nominal_frequency_hz</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">target_values</span><span class="p">):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">elif</span> <span class="p">(</span>
+        <span class="n">voltage_magnitude</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">active_power_target</span> <span class="o">&lt;=</span> <span class="mf">0.0</span>
+        <span class="ow">or</span> <span class="n">nominal_frequency_hz</span> <span class="o">&lt;=</span> <span class="mf">0.0</span>
+    <span class="p">):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">single_cage</span><span class="p">:</span> <span class="nb">bool</span>
+        <span class="n">motor_base_ratio</span><span class="p">:</span> <span class="nb">float</span>
+        <span class="n">single_cage</span><span class="p">,</span> <span class="n">motor_base_ratio</span> <span class="o">=</span> <span class="n">_validate_cim_motor</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">parameters</span><span class="p">)</span>
+        <span class="n">ll</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xa</span>
+        <span class="n">lp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xa</span> <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">x1</span> <span class="o">*</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xm</span> <span class="o">/</span> <span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">x1</span> <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xm</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">single_cage</span><span class="p">:</span>
+            <span class="n">lpp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">lp</span>
+            <span class="n">tp0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">x1</span> <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xm</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span>
+                <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">nominal_frequency_hz</span> <span class="o">*</span> <span class="n">parameters</span><span class="o">.</span><span class="n">r1</span>
+            <span class="p">)</span>
+            <span class="n">tpp0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0e-7</span>
+        <span class="k">elif</span> <span class="n">motor_type</span> <span class="o">==</span> <span class="n">PsseCimMotorType</span><span class="o">.</span><span class="n">TYPE_A</span><span class="p">:</span>
+            <span class="n">lpp</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xa</span> <span class="o">+</span> <span class="p">(</span>
+                <span class="n">parameters</span><span class="o">.</span><span class="n">x1</span> <span class="o">*</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xm</span> <span class="o">*</span> <span class="n">parameters</span><span class="o">.</span><span class="n">x2</span>
+                <span class="o">/</span> <span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">x1</span> <span class="o">*</span> <span class="n">parameters</span><span class="o">.</span><span class="n">x2</span> <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">x1</span> <span class="o">*</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xm</span>
+                   <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">x2</span> <span class="o">*</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xm</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">tp0</span> <span class="o">=</span> <span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">x1</span> <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xm</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span>
+                <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">nominal_frequency_hz</span> <span class="o">*</span> <span class="n">parameters</span><span class="o">.</span><span class="n">r1</span>
+            <span class="p">)</span>
+            <span class="n">tpp0</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">parameters</span><span class="o">.</span><span class="n">x2</span> <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">x1</span> <span class="o">*</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xm</span> <span class="o">/</span> <span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">x1</span> <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xm</span><span class="p">)</span>
+            <span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">nominal_frequency_hz</span> <span class="o">*</span> <span class="n">parameters</span><span class="o">.</span><span class="n">r2</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">lpp</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xa</span> <span class="o">+</span> <span class="p">(</span>
+                <span class="n">parameters</span><span class="o">.</span><span class="n">xm</span> <span class="o">*</span> <span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">x1</span> <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">x2</span><span class="p">)</span>
+                <span class="o">/</span> <span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">x1</span> <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">x2</span> <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xm</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">tp0</span> <span class="o">=</span> <span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">x1</span> <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">x2</span> <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xm</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span>
+                <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">nominal_frequency_hz</span> <span class="o">*</span> <span class="n">parameters</span><span class="o">.</span><span class="n">r2</span>
+            <span class="p">)</span>
+            <span class="n">tpp0</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">x1</span> <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xm</span><span class="p">)</span> <span class="o">*</span> <span class="n">parameters</span><span class="o">.</span><span class="n">x2</span>
+                <span class="o">/</span> <span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">x1</span> <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xm</span> <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">x2</span><span class="p">)</span>
+            <span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">nominal_frequency_hz</span> <span class="o">*</span> <span class="n">parameters</span><span class="o">.</span><span class="n">r1</span><span class="p">)</span>
+        <span class="n">reduction</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">ll</span><span class="p">,</span> <span class="n">lp</span><span class="p">,</span> <span class="n">lpp</span><span class="p">,</span> <span class="n">tp0</span><span class="p">,</span> <span class="n">tpp0</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">ra</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">saturation</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">_saturation_coefficients</span><span class="p">(</span><span class="n">parameters</span><span class="p">)</span>
+        <span class="n">voltage_d</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="n">voltage_magnitude</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">voltage_angle</span><span class="p">)</span>
+        <span class="n">voltage_q</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">voltage_magnitude</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">voltage_angle</span><span class="p">)</span>
+        <span class="n">current_d_guess</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">reactive_power_target</span> <span class="o">/</span> <span class="n">voltage_magnitude</span>
+        <span class="n">current_q_guess</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">active_power_target</span> <span class="o">/</span> <span class="n">voltage_magnitude</span>
+        <span class="n">epr_guess</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">voltage_d</span> <span class="o">-</span> <span class="n">parameters</span><span class="o">.</span><span class="n">ra</span> <span class="o">*</span> <span class="n">current_d_guess</span> <span class="o">+</span> <span class="n">lpp</span> <span class="o">*</span> <span class="n">current_q_guess</span>
+        <span class="n">epi_guess</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">voltage_q</span> <span class="o">-</span> <span class="n">parameters</span><span class="o">.</span><span class="n">ra</span> <span class="o">*</span> <span class="n">current_q_guess</span> <span class="o">-</span> <span class="n">lpp</span> <span class="o">*</span> <span class="n">current_d_guess</span>
+        <span class="n">initial_torque</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">active_power_target</span><span class="p">,</span> <span class="mf">1.0e-6</span><span class="p">)</span>
+        <span class="n">speed_guesses</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.99</span><span class="p">,</span> <span class="mf">0.97</span><span class="p">,</span> <span class="mf">0.94</span><span class="p">,</span> <span class="mf">0.90</span><span class="p">,</span> <span class="mf">0.85</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.60</span><span class="p">)</span>
+        <span class="n">solved_values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">speed_guess</span><span class="p">:</span> <span class="nb">float</span>
+        <span class="k">for</span> <span class="n">speed_guess</span> <span class="ow">in</span> <span class="n">speed_guesses</span><span class="p">:</span>
+            <span class="n">initial_state</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">((</span>
+                <span class="n">epr_guess</span><span class="p">,</span> <span class="n">epi_guess</span><span class="p">,</span> <span class="n">epr_guess</span><span class="p">,</span> <span class="n">epi_guess</span><span class="p">,</span>
+                <span class="n">current_d_guess</span><span class="p">,</span> <span class="n">current_q_guess</span><span class="p">,</span> <span class="n">speed_guess</span><span class="p">,</span>
+                <span class="n">initial_torque</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">speed_guess</span><span class="p">,</span> <span class="mf">1.0e-6</span><span class="p">),</span>
+            <span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+            <span class="n">solution</span><span class="p">:</span> <span class="n">OptimizeResult</span> <span class="o">=</span> <span class="n">root</span><span class="p">(</span>
+                <span class="n">_cim_motor_equilibrium_residual</span><span class="p">,</span>
+                <span class="n">initial_state</span><span class="p">,</span>
+                <span class="n">args</span><span class="o">=</span><span class="p">(</span>
+                    <span class="n">parameters</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">voltage_d</span><span class="p">,</span> <span class="n">voltage_q</span><span class="p">,</span> <span class="n">active_power_target</span><span class="p">,</span>
+                    <span class="n">nominal_frequency_hz</span><span class="p">,</span> <span class="n">reduction</span><span class="p">,</span> <span class="n">saturation</span><span class="p">,</span>
+                <span class="p">),</span>
+                <span class="n">method</span><span class="o">=</span><span class="s1">&#39;hybr&#39;</span><span class="p">,</span>
+                <span class="n">tol</span><span class="o">=</span><span class="mf">1.0e-10</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">solution_values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">solution</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+            <span class="n">residual_values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">_cim_motor_equilibrium_residual</span><span class="p">(</span>
+                <span class="n">solution_values</span><span class="p">,</span>
+                <span class="n">parameters</span><span class="p">,</span>
+                <span class="n">model</span><span class="p">,</span>
+                <span class="n">voltage_d</span><span class="p">,</span>
+                <span class="n">voltage_q</span><span class="p">,</span>
+                <span class="n">active_power_target</span><span class="p">,</span>
+                <span class="n">nominal_frequency_hz</span><span class="p">,</span>
+                <span class="n">reduction</span><span class="p">,</span>
+                <span class="n">saturation</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">solution_valid</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">solution</span><span class="o">.</span><span class="n">success</span>
+                <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">solution_values</span><span class="p">))</span>
+                <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">residual_values</span><span class="p">))</span>
+                <span class="ow">and</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">residual_values</span><span class="p">)))</span> <span class="o">&lt;=</span> <span class="mf">1.0e-7</span>
+                <span class="ow">and</span> <span class="mf">0.0</span> <span class="o">&lt;</span> <span class="nb">float</span><span class="p">(</span><span class="n">solution_values</span><span class="p">[</span><span class="mi">6</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="mf">1.0</span>
+                <span class="ow">and</span> <span class="nb">float</span><span class="p">(</span><span class="n">solution_values</span><span class="p">[</span><span class="mi">7</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mf">0.0</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">solution_valid</span><span class="p">:</span>
+                <span class="n">solved_values</span> <span class="o">=</span> <span class="n">solution_values</span>
+                <span class="k">break</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="k">if</span> <span class="n">solved_values</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">solved_speed</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">solved_values</span><span class="p">[</span><span class="mi">6</span><span class="p">])</span>
+            <span class="n">solved_epr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">solved_values</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">solved_epi</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">solved_values</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="n">solved_cage_real</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">solved_values</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+            <span class="n">solved_cage_imaginary</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">solved_values</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+            <span class="n">solved_current_d</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">solved_values</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span>
+            <span class="n">solved_current_q</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">solved_values</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span>
+            <span class="n">solved_torque</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">solved_values</span><span class="p">[</span><span class="mi">7</span><span class="p">])</span>
+            <span class="n">constant_one</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">lpp</span> <span class="o">-</span> <span class="n">ll</span><span class="p">)</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">lp</span> <span class="o">-</span> <span class="n">ll</span><span class="p">,</span> <span class="mf">1.0e-12</span><span class="p">)</span>
+            <span class="n">constant_two</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span><span class="n">lp</span> <span class="o">-</span> <span class="n">lpp</span><span class="p">)</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">lp</span> <span class="o">-</span> <span class="n">ll</span><span class="p">,</span> <span class="mf">1.0e-12</span><span class="p">)</span>
+            <span class="n">terminal_eppr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">constant_one</span> <span class="o">*</span> <span class="n">solved_epr</span> <span class="o">+</span> <span class="n">constant_two</span> <span class="o">*</span> <span class="n">solved_cage_real</span>
+            <span class="n">terminal_eppi</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">constant_one</span> <span class="o">*</span> <span class="n">solved_epi</span> <span class="o">+</span> <span class="n">constant_two</span> <span class="o">*</span> <span class="n">solved_cage_imaginary</span>
+            <span class="n">motor_reactive_power</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">voltage_q</span> <span class="o">*</span> <span class="n">solved_current_d</span> <span class="o">-</span> <span class="n">voltage_d</span> <span class="o">*</span> <span class="n">solved_current_q</span>
+            <span class="p">)</span>
+            <span class="n">q_admittance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">reactive_power_target</span> <span class="o">-</span> <span class="n">motor_reactive_power</span>
+            <span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">voltage_magnitude</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">q_admittance</span><span class="p">)</span> <span class="ow">and</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">motor_base_ratio</span><span class="p">):</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="n">solved_speed</span><span class="p">,</span> <span class="n">solved_epr</span><span class="p">,</span> <span class="n">solved_epi</span><span class="p">,</span> <span class="n">solved_cage_real</span><span class="p">,</span>
+                    <span class="n">solved_cage_imaginary</span><span class="p">,</span> <span class="n">solved_current_d</span><span class="p">,</span> <span class="n">solved_current_q</span><span class="p">,</span>
+                    <span class="n">solved_torque</span><span class="p">,</span> <span class="n">q_admittance</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<div class="viewcode-block" id="build_cim_motor_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.induction_machines.html#VeraGridEngine.Templates.Rms.induction_machines.cim5.build_cim_motor_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_cim_motor_template</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">model</span><span class="p">:</span> <span class="n">PsseCimMotorModel</span><span class="p">,</span>
+        <span class="n">motor_type</span><span class="p">:</span> <span class="n">PsseCimMotorType</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="p">:</span> <span class="n">PsseCimMotorParameters</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">nominal_frequency_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">50.0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build PSS/E CIM5, CIM6 or CIMW induction-motor RMS equations.</span>
+
+<span class="sd">    The circuit reductions and electrical state equations follow the source model</span>
+<span class="sd">    PSS/E CIM implementation archived with the research sources. P/Q are</span>
+<span class="sd">    converted from motor base to system base, and the undervoltage relay uses</span>
+<span class="sd">    PSS/E cycle-valued timing parameters.</span>
+
+<span class="sd">    :param vf: Variable factory used for symbolic model construction.</span>
+<span class="sd">    :param model: CIM5, CIM6 or CIMW mechanical torque law.</span>
+<span class="sd">    :param motor_type: PSS/E Type A or Type B rotor-cage circuit.</span>
+<span class="sd">    :param parameters: PSS/E record data and resolved load bases.</span>
+<span class="sd">    :param name: Optional runtime instance name.</span>
+<span class="sd">    :param nominal_frequency_hz: System frequency used by PSS/E time constants.</span>
+<span class="sd">    :return: Native RMS load template for the selected PSS/E CIM model.</span>
+<span class="sd">    :raises ValueError: If model parameters or frequency are invalid.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">nominal_frequency_hz</span><span class="p">)</span> <span class="ow">or</span> <span class="n">nominal_frequency_hz</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;PSS/E CIM motor frequency must be finite and positive&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">single_cage</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="n">motor_to_system_base</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">single_cage</span><span class="p">,</span> <span class="n">motor_to_system_base</span> <span class="o">=</span> <span class="n">_validate_cim_motor</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="o">=</span><span class="n">parameters</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">model</span> <span class="o">==</span> <span class="n">PsseCimMotorModel</span><span class="o">.</span><span class="n">CIMW</span> <span class="ow">and</span> <span class="n">parameters</span><span class="o">.</span><span class="n">c0</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CIMW template requires C0 calculated from initialized motor speed&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">value</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span>
+    <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">RmsModelTemplate</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">template_name</span><span class="p">)</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">tpe</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">LoadDevice</span>
+
+    <span class="c1"># Terminal polar values are the device boundary; the PSS/E motor equations</span>
+    <span class="c1"># use a network-reference d/q frame derived from these solved bus values.</span>
+    <span class="n">terminal_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Vm_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vm</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">terminal_angle</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Va_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Va</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">voltage_d</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;VdPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">voltage_q</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;VqPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">current_d</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;IrPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">current_q</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;IiPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">omega</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;OmegaPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">epr</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;EprPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">epi</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;EpiPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">cage_real</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;EkrPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">cage_imaginary</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;EkiPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">state_variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">epr</span><span class="p">,</span> <span class="n">epi</span><span class="p">,</span> <span class="n">cage_real</span><span class="p">,</span> <span class="n">cage_imaginary</span><span class="p">,</span> <span class="n">omega</span><span class="p">))</span>
+
+    <span class="n">active_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;PLoadPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">reactive_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;QLoadPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Q</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">electromagnetic_torque</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;TePu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">load_torque</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;TLoadPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">torque_reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;ToPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">q_adjustment_variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;QADJUST_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+
+    <span class="c1"># The event table retains the named PSS/E values so imported records remain</span>
+    <span class="c1"># inspectable and the source contract stays explicit in saved models.</span>
+    <span class="n">source_parameter_values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="s1">&#39;RA&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">ra</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;XA&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xa</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;XM&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">xm</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;R1&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">r1</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;X1&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">x1</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;R2&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">r2</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;X2&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">x2</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;E1&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">e1</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;SE1&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">se1</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;E2&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">e2</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;SE2&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">se2</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;MBASE&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">mbase</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;PMULT&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">pmult</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;H&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">inertia</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;VI&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">vi</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;TI&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">ti</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;TB&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">tb</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;D&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">damping</span> <span class="k">if</span> <span class="n">model</span> <span class="o">==</span> <span class="n">PsseCimMotorModel</span><span class="o">.</span><span class="n">CIM5</span> <span class="k">else</span> <span class="n">parameters</span><span class="o">.</span><span class="n">d</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;TNOM&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">tnom</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">a</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;B&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">b</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;E&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">exponent</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;C0&#39;</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">c0</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">event_parameters</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Const</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">parameter_label</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">parameter_value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">parameter_label</span><span class="p">,</span> <span class="n">parameter_value</span> <span class="ow">in</span> <span class="n">source_parameter_values</span><span class="p">:</span>
+        <span class="n">event_variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">parameter_label</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">event_parameters</span><span class="p">[</span><span class="n">event_variable</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameter_value</span><span class="p">)</span>
+    <span class="n">torque_initial_value</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">q_adjustment_initial_value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">q_adjustment</span>
+    <span class="k">if</span> <span class="n">parameters</span><span class="o">.</span><span class="n">operating_point</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">torque_initial_value</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">torque_reference</span> <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">tnom</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">torque_initial_value</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">operating_point</span><span class="p">[</span><span class="mi">7</span><span class="p">]</span>
+        <span class="n">q_adjustment_initial_value</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">operating_point</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span>
+    <span class="n">event_parameters</span><span class="p">[</span><span class="n">torque_reference</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">torque_initial_value</span><span class="p">)</span>
+    <span class="n">event_parameters</span><span class="p">[</span><span class="n">q_adjustment_variable</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">q_adjustment_initial_value</span><span class="p">)</span>
+
+    <span class="c1"># These exact reductions distinguish the PSS/E type-A and type-B circuits.</span>
+    <span class="n">pi</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+    <span class="n">two</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+    <span class="n">frequency_base</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">two</span> <span class="o">*</span> <span class="n">pi</span> <span class="o">*</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">nominal_frequency_hz</span><span class="p">)</span>
+    <span class="n">xa</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">xa</span><span class="p">)</span>
+    <span class="n">xm</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">xm</span><span class="p">)</span>
+    <span class="n">x1</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">x1</span><span class="p">)</span>
+    <span class="n">x2</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">x2</span><span class="p">)</span>
+    <span class="n">r1</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">r1</span><span class="p">)</span>
+    <span class="n">r2</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">r2</span><span class="p">)</span>
+    <span class="n">ra</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">ra</span><span class="p">)</span>
+    <span class="n">ll</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">xa</span>
+    <span class="n">ls</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">xa</span> <span class="o">+</span> <span class="n">xm</span>
+    <span class="n">lp</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">xa</span> <span class="o">+</span> <span class="n">x1</span> <span class="o">*</span> <span class="n">xm</span> <span class="o">/</span> <span class="p">(</span><span class="n">x1</span> <span class="o">+</span> <span class="n">xm</span><span class="p">)</span>
+    <span class="n">lpp</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">tp0</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="n">tpp0</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="k">if</span> <span class="n">single_cage</span><span class="p">:</span>
+        <span class="n">lpp</span> <span class="o">=</span> <span class="n">lp</span>
+        <span class="n">tp0</span> <span class="o">=</span> <span class="p">(</span><span class="n">x1</span> <span class="o">+</span> <span class="n">xm</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">frequency_base</span> <span class="o">*</span> <span class="n">r1</span><span class="p">)</span>
+        <span class="n">tpp0</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">1.0e-7</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">motor_type</span> <span class="o">==</span> <span class="n">PsseCimMotorType</span><span class="o">.</span><span class="n">TYPE_A</span><span class="p">:</span>
+        <span class="n">lpp</span> <span class="o">=</span> <span class="n">xa</span> <span class="o">+</span> <span class="n">x1</span> <span class="o">*</span> <span class="n">xm</span> <span class="o">*</span> <span class="n">x2</span> <span class="o">/</span> <span class="p">(</span><span class="n">x1</span> <span class="o">*</span> <span class="n">x2</span> <span class="o">+</span> <span class="n">x1</span> <span class="o">*</span> <span class="n">xm</span> <span class="o">+</span> <span class="n">x2</span> <span class="o">*</span> <span class="n">xm</span><span class="p">)</span>
+        <span class="n">tp0</span> <span class="o">=</span> <span class="p">(</span><span class="n">x1</span> <span class="o">+</span> <span class="n">xm</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">frequency_base</span> <span class="o">*</span> <span class="n">r1</span><span class="p">)</span>
+        <span class="n">tpp0</span> <span class="o">=</span> <span class="p">(</span><span class="n">x2</span> <span class="o">+</span> <span class="n">x1</span> <span class="o">*</span> <span class="n">xm</span> <span class="o">/</span> <span class="p">(</span><span class="n">x1</span> <span class="o">+</span> <span class="n">xm</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">frequency_base</span> <span class="o">*</span> <span class="n">r2</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">lpp</span> <span class="o">=</span> <span class="n">xa</span> <span class="o">+</span> <span class="n">xm</span> <span class="o">*</span> <span class="p">(</span><span class="n">x1</span> <span class="o">+</span> <span class="n">x2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">x1</span> <span class="o">+</span> <span class="n">x2</span> <span class="o">+</span> <span class="n">xm</span><span class="p">)</span>
+        <span class="n">tp0</span> <span class="o">=</span> <span class="p">(</span><span class="n">x1</span> <span class="o">+</span> <span class="n">x2</span> <span class="o">+</span> <span class="n">xm</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">frequency_base</span> <span class="o">*</span> <span class="n">r2</span><span class="p">)</span>
+        <span class="n">parallel_reactance</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">x1</span> <span class="o">+</span> <span class="n">xm</span><span class="p">)</span> <span class="o">*</span> <span class="n">x2</span> <span class="o">/</span> <span class="p">(</span><span class="n">x1</span> <span class="o">+</span> <span class="n">xm</span> <span class="o">+</span> <span class="n">x2</span><span class="p">)</span>
+        <span class="n">tpp0</span> <span class="o">=</span> <span class="n">parallel_reactance</span> <span class="o">/</span> <span class="p">(</span><span class="n">frequency_base</span> <span class="o">*</span> <span class="n">r1</span><span class="p">)</span>
+
+    <span class="c1"># The published equations use these five dimensionless flux coefficients.</span>
+    <span class="n">epsilon</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">1.0e-12</span><span class="p">)</span>
+    <span class="n">one</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">constant_one</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">lpp</span> <span class="o">-</span> <span class="n">ll</span><span class="p">)</span> <span class="o">/</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">lp</span> <span class="o">-</span> <span class="n">ll</span><span class="p">,</span> <span class="n">epsilon</span><span class="p">)</span>
+    <span class="n">constant_two</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">lp</span> <span class="o">-</span> <span class="n">lpp</span><span class="p">)</span> <span class="o">/</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">lp</span> <span class="o">-</span> <span class="n">ll</span><span class="p">,</span> <span class="n">epsilon</span><span class="p">)</span>
+    <span class="n">constant_three</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">lp</span> <span class="o">-</span> <span class="n">ll</span>
+    <span class="n">constant_four</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">lp</span> <span class="o">-</span> <span class="n">lpp</span><span class="p">)</span> <span class="o">/</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">((</span><span class="n">lp</span> <span class="o">-</span> <span class="n">ll</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">epsilon</span><span class="p">)</span>
+    <span class="n">constant_five</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">ls</span> <span class="o">-</span> <span class="n">lp</span>
+    <span class="n">slip</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">one</span> <span class="o">-</span> <span class="n">omega</span>
+    <span class="n">eppr</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">constant_one</span> <span class="o">*</span> <span class="n">epr</span> <span class="o">+</span> <span class="n">constant_two</span> <span class="o">*</span> <span class="n">cage_real</span>
+    <span class="n">eppi</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">constant_one</span> <span class="o">*</span> <span class="n">epi</span> <span class="o">+</span> <span class="n">constant_two</span> <span class="o">*</span> <span class="n">cage_imaginary</span>
+
+    <span class="c1"># PSS/E&#39;s saturation law is a thresholded quadratic divided by voltage.</span>
+    <span class="n">saturation_threshold</span><span class="p">,</span> <span class="n">saturation_gain</span> <span class="o">=</span> <span class="n">_saturation_coefficients</span><span class="p">(</span><span class="n">parameters</span><span class="p">)</span>
+    <span class="n">epp</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">eppr</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">eppi</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">saturation</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">saturation_gain</span><span class="p">)</span>
+        <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">epp</span> <span class="o">-</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">saturation_threshold</span><span class="p">),</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span>
+        <span class="o">/</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">epp</span><span class="p">,</span> <span class="n">epsilon</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">saturation_ratio</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">saturation</span> <span class="o">/</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">epp</span><span class="p">,</span> <span class="n">epsilon</span><span class="p">)</span>
+
+    <span class="c1"># The five-state two-cage flux equations are transcribed from the archived</span>
+    <span class="c1"># PSS/E CIM model reference; the one-cage branch removes the redundant cage.</span>
+    <span class="n">epr_derivative</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">eppi</span> <span class="o">*</span> <span class="n">saturation_ratio</span>
+        <span class="o">+</span> <span class="n">epi</span> <span class="o">*</span> <span class="p">(</span><span class="n">tp0</span> <span class="o">*</span> <span class="n">frequency_base</span> <span class="o">*</span> <span class="n">slip</span><span class="p">)</span>
+        <span class="o">-</span> <span class="n">epr</span>
+        <span class="o">-</span> <span class="p">((</span><span class="n">epr</span> <span class="o">-</span> <span class="n">cage_real</span> <span class="o">-</span> <span class="n">current_q</span> <span class="o">*</span> <span class="n">constant_three</span><span class="p">)</span> <span class="o">*</span> <span class="n">constant_four</span> <span class="o">+</span> <span class="n">current_q</span><span class="p">)</span>
+        <span class="o">*</span> <span class="n">constant_five</span>
+    <span class="p">)</span> <span class="o">/</span> <span class="n">tp0</span>
+    <span class="n">epi_derivative</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="n">current_d</span> <span class="o">-</span> <span class="p">(</span><span class="n">current_d</span> <span class="o">*</span> <span class="n">constant_three</span> <span class="o">+</span> <span class="n">epi</span> <span class="o">-</span> <span class="n">cage_imaginary</span><span class="p">)</span> <span class="o">*</span> <span class="n">constant_four</span><span class="p">)</span>
+        <span class="o">*</span> <span class="n">constant_five</span>
+        <span class="o">-</span> <span class="n">epr</span> <span class="o">*</span> <span class="p">(</span><span class="n">tp0</span> <span class="o">*</span> <span class="n">frequency_base</span> <span class="o">*</span> <span class="n">slip</span><span class="p">)</span>
+        <span class="o">-</span> <span class="n">saturation_ratio</span> <span class="o">*</span> <span class="n">eppr</span>
+        <span class="o">-</span> <span class="n">epi</span>
+    <span class="p">)</span> <span class="o">/</span> <span class="n">tp0</span>
+    <span class="n">cage_real_derivative</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="n">tpp0</span> <span class="o">*</span> <span class="n">frequency_base</span> <span class="o">*</span> <span class="n">slip</span><span class="p">)</span> <span class="o">*</span> <span class="n">cage_imaginary</span>
+        <span class="o">+</span> <span class="n">epr</span> <span class="o">-</span> <span class="n">cage_real</span> <span class="o">-</span> <span class="n">current_q</span> <span class="o">*</span> <span class="n">constant_three</span>
+    <span class="p">)</span> <span class="o">/</span> <span class="n">tpp0</span>
+    <span class="n">cage_imaginary_derivative</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">current_d</span> <span class="o">*</span> <span class="n">constant_three</span> <span class="o">+</span> <span class="n">epi</span> <span class="o">-</span> <span class="n">cage_imaginary</span>
+        <span class="o">-</span> <span class="n">cage_real</span> <span class="o">*</span> <span class="p">(</span><span class="n">tpp0</span> <span class="o">*</span> <span class="n">frequency_base</span> <span class="o">*</span> <span class="n">slip</span><span class="p">)</span>
+    <span class="p">)</span> <span class="o">/</span> <span class="n">tpp0</span>
+
+    <span class="n">torque_curve</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="k">if</span> <span class="n">model</span> <span class="o">==</span> <span class="n">PsseCimMotorModel</span><span class="o">.</span><span class="n">CIM5</span><span class="p">:</span>
+        <span class="n">torque_curve</span> <span class="o">=</span> <span class="n">torque_reference</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">**</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">damping</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">model</span> <span class="o">==</span> <span class="n">PsseCimMotorModel</span><span class="o">.</span><span class="n">CIM6</span><span class="p">:</span>
+        <span class="n">torque_curve</span> <span class="o">=</span> <span class="n">torque_reference</span> <span class="o">*</span> <span class="p">(</span>
+            <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">**</span> <span class="mi">2</span>
+            <span class="o">+</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">b</span><span class="p">)</span> <span class="o">*</span> <span class="n">omega</span>
+            <span class="o">+</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">c0</span><span class="p">))</span>
+            <span class="o">+</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">d</span><span class="p">)</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">**</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">exponent</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">torque_curve</span> <span class="o">=</span> <span class="n">torque_reference</span> <span class="o">*</span> <span class="p">(</span>
+            <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">**</span> <span class="mi">2</span>
+            <span class="o">+</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">b</span><span class="p">)</span> <span class="o">*</span> <span class="n">omega</span>
+            <span class="o">+</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">c0</span><span class="p">))</span>
+            <span class="o">+</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">d</span><span class="p">)</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">**</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">exponent</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="n">electromagnetic_torque_expression</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">eppr</span> <span class="o">*</span> <span class="n">current_d</span> <span class="o">+</span> <span class="n">eppi</span> <span class="o">*</span> <span class="n">current_q</span>
+    <span class="n">state_equations</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span>
+        <span class="n">epr_derivative</span><span class="p">,</span>
+        <span class="n">epi_derivative</span><span class="p">,</span>
+        <span class="n">cage_real_derivative</span><span class="p">,</span>
+        <span class="n">cage_imaginary_derivative</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">electromagnetic_torque_expression</span> <span class="o">-</span> <span class="n">load_torque</span><span class="p">)</span> <span class="o">/</span>
+        <span class="p">(</span><span class="n">two</span> <span class="o">*</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">inertia</span><span class="p">)),</span>
+    <span class="p">))</span>
+
+    <span class="c1"># The relay timers are expressed in seconds internally; PSS/E stores cycles.</span>
+    <span class="n">breaker_open</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;BreakerOpen_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">relay_timer</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;RelayTimerComplete_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">breaker_command</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;BreakerCommandDelayed_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">event_parameters</span><span class="p">[</span><span class="n">breaker_open</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">event_parameters</span><span class="p">[</span><span class="n">relay_timer</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">event_parameters</span><span class="p">[</span><span class="n">breaker_command</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">procedural_logic</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ProceduralLogicBase</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">parameters</span><span class="o">.</span><span class="n">vi</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">relay_pickup_seconds</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">ti</span> <span class="o">/</span> <span class="n">nominal_frequency_hz</span><span class="p">)</span>
+        <span class="n">breaker_delay_seconds</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">tb</span> <span class="o">/</span> <span class="n">nominal_frequency_hz</span><span class="p">)</span>
+        <span class="n">procedural_logic</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span>
+            <span class="n">pickup_dropoff</span><span class="p">(</span>
+                <span class="n">output</span><span class="o">=</span><span class="n">relay_timer</span><span class="p">,</span>
+                <span class="n">boolexpr</span><span class="o">=</span><span class="n">terminal_voltage</span> <span class="o">&lt;</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">vi</span><span class="p">),</span>
+                <span class="n">Tpick</span><span class="o">=</span><span class="n">relay_pickup_seconds</span><span class="p">,</span>
+                <span class="n">Tdrop</span><span class="o">=</span><span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span>
+                <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">_undervoltage_timer&#39;</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">delay</span><span class="p">(</span>
+                <span class="n">input_expr</span><span class="o">=</span><span class="n">relay_timer</span><span class="p">,</span>
+                <span class="n">T</span><span class="o">=</span><span class="n">breaker_delay_seconds</span><span class="p">,</span>
+                <span class="n">output</span><span class="o">=</span><span class="n">breaker_command</span><span class="p">,</span>
+                <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">_breaker_delay&#39;</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">flipflop</span><span class="p">(</span>
+                <span class="n">boolset</span><span class="o">=</span><span class="n">breaker_command</span> <span class="o">&gt;</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+                <span class="n">boolreset</span><span class="o">=</span><span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span>
+                <span class="n">output</span><span class="o">=</span><span class="n">breaker_open</span><span class="p">,</span>
+                <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">_breaker_latch&#39;</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">breaker_closed</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">breaker_open</span>
+    <span class="n">motor_to_system</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">motor_to_system_base</span><span class="p">)</span>
+    <span class="n">active_power_expression</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">breaker_closed</span> <span class="o">*</span> <span class="n">motor_to_system</span> <span class="o">*</span> <span class="p">(</span><span class="n">voltage_d</span> <span class="o">*</span> <span class="n">current_d</span> <span class="o">+</span> <span class="n">voltage_q</span> <span class="o">*</span> <span class="n">current_q</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">reactive_power_expression</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">breaker_closed</span> <span class="o">*</span> <span class="n">motor_to_system</span> <span class="o">*</span> <span class="p">(</span>
+            <span class="n">voltage_q</span> <span class="o">*</span> <span class="n">current_d</span> <span class="o">-</span> <span class="n">voltage_d</span> <span class="o">*</span> <span class="n">current_q</span>
+            <span class="o">+</span> <span class="n">q_adjustment_variable</span> <span class="o">*</span> <span class="n">terminal_voltage</span> <span class="o">**</span> <span class="mi">2</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">algebraic_variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span>
+        <span class="n">voltage_d</span><span class="p">,</span> <span class="n">voltage_q</span><span class="p">,</span> <span class="n">current_d</span><span class="p">,</span> <span class="n">current_q</span><span class="p">,</span> <span class="n">electromagnetic_torque</span><span class="p">,</span>
+        <span class="n">load_torque</span><span class="p">,</span> <span class="n">active_power</span><span class="p">,</span> <span class="n">reactive_power</span><span class="p">,</span>
+    <span class="p">))</span>
+    <span class="n">algebraic_equations</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span>
+        <span class="n">voltage_d</span> <span class="o">+</span> <span class="n">terminal_voltage</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">terminal_angle</span><span class="p">),</span>
+        <span class="n">voltage_q</span> <span class="o">-</span> <span class="n">terminal_voltage</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">terminal_angle</span><span class="p">),</span>
+        <span class="n">voltage_d</span> <span class="o">-</span> <span class="n">eppr</span> <span class="o">-</span> <span class="n">ra</span> <span class="o">*</span> <span class="n">current_d</span> <span class="o">+</span> <span class="n">lpp</span> <span class="o">*</span> <span class="n">current_q</span><span class="p">,</span>
+        <span class="n">voltage_q</span> <span class="o">-</span> <span class="n">eppi</span> <span class="o">-</span> <span class="n">ra</span> <span class="o">*</span> <span class="n">current_q</span> <span class="o">-</span> <span class="n">lpp</span> <span class="o">*</span> <span class="n">current_d</span><span class="p">,</span>
+        <span class="n">electromagnetic_torque</span> <span class="o">-</span> <span class="n">electromagnetic_torque_expression</span><span class="p">,</span>
+        <span class="n">load_torque</span> <span class="o">-</span> <span class="n">torque_curve</span><span class="p">,</span>
+        <span class="n">active_power</span> <span class="o">-</span> <span class="n">active_power_expression</span><span class="p">,</span>
+        <span class="n">reactive_power</span> <span class="o">-</span> <span class="n">reactive_power_expression</span><span class="p">,</span>
+    <span class="p">))</span>
+    <span class="n">initialization_equations</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">initialization_equations</span><span class="p">[</span><span class="n">voltage_d</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">terminal_voltage</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">terminal_angle</span><span class="p">)</span>
+    <span class="n">initialization_equations</span><span class="p">[</span><span class="n">voltage_q</span><span class="p">]</span> <span class="o">=</span> <span class="n">terminal_voltage</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">terminal_angle</span><span class="p">)</span>
+    <span class="n">initialization_equations</span><span class="p">[</span><span class="n">active_power</span><span class="p">]</span> <span class="o">=</span> <span class="n">active_power_expression</span>
+    <span class="n">initialization_equations</span><span class="p">[</span><span class="n">reactive_power</span><span class="p">]</span> <span class="o">=</span> <span class="n">reactive_power_expression</span>
+    <span class="k">if</span> <span class="n">parameters</span><span class="o">.</span><span class="n">operating_point</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">initialization_equations</span><span class="p">[</span><span class="n">epr</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">operating_point</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">initialization_equations</span><span class="p">[</span><span class="n">epi</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">operating_point</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+        <span class="n">initialization_equations</span><span class="p">[</span><span class="n">cage_real</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">operating_point</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+        <span class="n">initialization_equations</span><span class="p">[</span><span class="n">cage_imaginary</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">operating_point</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span>
+        <span class="n">initialization_equations</span><span class="p">[</span><span class="n">omega</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">operating_point</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">(</span>
+        <span class="n">state_vars</span><span class="o">=</span><span class="n">state_variables</span><span class="p">,</span>
+        <span class="n">diff_vars</span><span class="o">=</span><span class="n">build_diff_vars</span><span class="p">(</span><span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span> <span class="n">state_vars</span><span class="o">=</span><span class="n">state_variables</span><span class="p">),</span>
+        <span class="n">state_eqs</span><span class="o">=</span><span class="n">state_equations</span><span class="p">,</span>
+        <span class="n">algebraic_vars</span><span class="o">=</span><span class="n">algebraic_variables</span><span class="p">,</span>
+        <span class="n">algebraic_eqs</span><span class="o">=</span><span class="n">algebraic_equations</span><span class="p">,</span>
+        <span class="n">init_eqs</span><span class="o">=</span><span class="n">initialization_equations</span><span class="p">,</span>
+        <span class="n">event_dict</span><span class="o">=</span><span class="n">event_parameters</span><span class="p">,</span>
+        <span class="n">procedural_logic</span><span class="o">=</span><span class="n">procedural_logic</span><span class="p">,</span>
+        <span class="n">in_vars</span><span class="o">=</span><span class="p">[</span><span class="n">terminal_voltage</span><span class="p">,</span> <span class="n">terminal_angle</span><span class="p">],</span>
+        <span class="n">out_vars</span><span class="o">=</span><span class="p">[</span><span class="n">active_power</span><span class="p">,</span> <span class="n">reactive_power</span><span class="p">,</span> <span class="n">omega</span><span class="p">,</span> <span class="n">electromagnetic_torque</span><span class="p">,</span> <span class="n">breaker_open</span><span class="p">],</span>
+        <span class="n">name</span><span class="o">=</span><span class="n">template_name</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">external_mapping</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vm</span><span class="p">:</span> <span class="n">terminal_voltage</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Va</span><span class="p">:</span> <span class="n">terminal_angle</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">:</span> <span class="n">active_power</span><span class="p">,</span>
+        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Q</span><span class="p">:</span> <span class="n">reactive_power</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">cage_description</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">if</span> <span class="n">single_cage</span><span class="p">:</span>
+        <span class="n">cage_description</span> <span class="o">=</span> <span class="s1">&#39;one-cage&#39;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">cage_description</span> <span class="o">=</span> <span class="s1">&#39;two-cage&#39;</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s1">&#39;PSS/E </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">motor_type</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">cage_description</span><span class="si">}</span><span class="s1"> induction motor; &#39;</span>
+        <span class="s1">&#39;P/Q are converted from motor base to system base. &#39;</span>
+        <span class="s1">&#39;Online torque reference must be seeded from the solved motor operating point.&#39;</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">template</span></div>
+
+
+
+<div class="viewcode-block" id="build_cim5_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.induction_machines.html#VeraGridEngine.Templates.Rms.induction_machines.cim5.build_cim5_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_cim5_template</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="p">:</span> <span class="n">PsseCimMotorParameters</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">motor_type</span><span class="p">:</span> <span class="n">PsseCimMotorType</span> <span class="o">=</span> <span class="n">PsseCimMotorType</span><span class="o">.</span><span class="n">TYPE_A</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the catalog-facing PSS/E CIM5 motor template.</span>
+
+<span class="sd">    :param vf: Variable factory used for symbolic model construction.</span>
+<span class="sd">    :param name: Optional runtime instance name.</span>
+<span class="sd">    :param parameters: Optional complete source and load-base values.</span>
+<span class="sd">    :param motor_type: PSS/E Type A or Type B circuit.</span>
+<span class="sd">    :return: Native CIM5 load-motor template.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">selected_parameters</span><span class="p">:</span> <span class="n">PsseCimMotorParameters</span>
+    <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">selected_parameters</span> <span class="o">=</span> <span class="n">default_cim_motor_parameters</span><span class="p">(</span><span class="n">PsseCimMotorModel</span><span class="o">.</span><span class="n">CIM5</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">selected_parameters</span> <span class="o">=</span> <span class="n">parameters</span>
+    <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_cim_motor_template</span><span class="p">(</span>
+        <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span>
+        <span class="n">model</span><span class="o">=</span><span class="n">PsseCimMotorModel</span><span class="o">.</span><span class="n">CIM5</span><span class="p">,</span>
+        <span class="n">motor_type</span><span class="o">=</span><span class="n">motor_type</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="o">=</span><span class="n">selected_parameters</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">template</span></div>
+
+
+
+<div class="viewcode-block" id="build_cim6_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.induction_machines.html#VeraGridEngine.Templates.Rms.induction_machines.cim5.build_cim6_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_cim6_template</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="p">:</span> <span class="n">PsseCimMotorParameters</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">motor_type</span><span class="p">:</span> <span class="n">PsseCimMotorType</span> <span class="o">=</span> <span class="n">PsseCimMotorType</span><span class="o">.</span><span class="n">TYPE_A</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the catalog-facing PSS/E CIM6 motor template.</span>
+
+<span class="sd">    :param vf: Variable factory used for symbolic model construction.</span>
+<span class="sd">    :param name: Optional runtime instance name.</span>
+<span class="sd">    :param parameters: Optional complete source and load-base values.</span>
+<span class="sd">    :param motor_type: PSS/E Type A or Type B circuit.</span>
+<span class="sd">    :return: Native CIM6 load-motor template.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">selected_parameters</span><span class="p">:</span> <span class="n">PsseCimMotorParameters</span>
+    <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">selected_parameters</span> <span class="o">=</span> <span class="n">default_cim_motor_parameters</span><span class="p">(</span><span class="n">PsseCimMotorModel</span><span class="o">.</span><span class="n">CIM6</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">selected_parameters</span> <span class="o">=</span> <span class="n">parameters</span>
+    <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_cim_motor_template</span><span class="p">(</span>
+        <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span>
+        <span class="n">model</span><span class="o">=</span><span class="n">PsseCimMotorModel</span><span class="o">.</span><span class="n">CIM6</span><span class="p">,</span>
+        <span class="n">motor_type</span><span class="o">=</span><span class="n">motor_type</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="o">=</span><span class="n">selected_parameters</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">template</span></div>
+
+
+
+<div class="viewcode-block" id="build_cimw_motor_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.induction_machines.html#VeraGridEngine.Templates.Rms.induction_machines.cim5.build_cimw_motor_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_cimw_motor_template</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="p">:</span> <span class="n">PsseCimMotorParameters</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">motor_type</span><span class="p">:</span> <span class="n">PsseCimMotorType</span> <span class="o">=</span> <span class="n">PsseCimMotorType</span><span class="o">.</span><span class="n">TYPE_A</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the catalog-facing PSS/E CIMW motor template.</span>
+
+<span class="sd">    :param vf: Variable factory used for symbolic model construction.</span>
+<span class="sd">    :param name: Optional runtime instance name.</span>
+<span class="sd">    :param parameters: Optional complete source and load-base values.</span>
+<span class="sd">    :param motor_type: PSS/E Type A or Type B circuit.</span>
+<span class="sd">    :return: Native CIMW load-motor template.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">selected_parameters</span><span class="p">:</span> <span class="n">PsseCimMotorParameters</span>
+    <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">selected_parameters</span> <span class="o">=</span> <span class="n">default_cim_motor_parameters</span><span class="p">(</span><span class="n">PsseCimMotorModel</span><span class="o">.</span><span class="n">CIMW</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">selected_parameters</span> <span class="o">=</span> <span class="n">parameters</span>
+    <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_cim_motor_template</span><span class="p">(</span>
+        <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span>
+        <span class="n">model</span><span class="o">=</span><span class="n">PsseCimMotorModel</span><span class="o">.</span><span class="n">CIMW</span><span class="p">,</span>
+        <span class="n">motor_type</span><span class="o">=</span><span class="n">motor_type</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="o">=</span><span class="n">selected_parameters</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">template</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

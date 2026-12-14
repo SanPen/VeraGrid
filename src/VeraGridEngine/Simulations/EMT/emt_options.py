@@ -10,7 +10,6 @@ from VeraGridEngine.Simulations.options_template import OptionsTemplate
 from VeraGridEngine.Simulations.EMT.solvers.structural_compiled_solver import StructuralCompiledWarmupPolicy
 from VeraGridEngine.enumerations import DynamicIntegrationMethod, EmtInitializationMethod, EmtSolverTypes, EmtProblemTypes, SparseSolver
 from VeraGridEngine.Devices.Parents.editable_device import GCProp
-from VeraGridEngine.Utils.Sparse.sparse_solve import get_default_sparse_lu_solver
 
 
 
@@ -226,9 +225,9 @@ class EmtOptions(OptionsTemplate):
         self.newton_backtracking_min_alpha = newton_backtracking_min_alpha
         self.newton_backtracking_max_iter = newton_backtracking_max_iter
         self.compiled_warmup_policy: StructuralCompiledWarmupPolicy = compiled_warmup_policy
-        # None selects the default factorisation-reusing solver: KLU when installed, otherwise SuperLU.
+        # None selects CLU_Numba by default (pure-Numba KLU-style LU with no optional dependencies).
         if sparse_solver is None:
-            self.sparse_solver: SparseSolver = get_default_sparse_lu_solver()
+            self.sparse_solver: SparseSolver = SparseSolver.CLU_Numba
         else:
             self.sparse_solver = sparse_solver
         self.external_sparse_solver_directory: str = external_sparse_solver_directory

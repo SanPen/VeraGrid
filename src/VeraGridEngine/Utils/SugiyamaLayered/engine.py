@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from VeraGridEngine.Utils.SugiyamaLayered.model import SugiyamaGraph
 from VeraGridEngine.Utils.SugiyamaLayered.options import SugiyamaOptionResolver
+from VeraGridEngine.Utils.SugiyamaLayered.Phases.channel_routing import ChannelRoutingPhase
 from VeraGridEngine.Utils.SugiyamaLayered.Phases.components import ConnectedComponentsPhase
 from VeraGridEngine.Utils.SugiyamaLayered.Phases.crossing_minimization import CrossingMinimizationPhase
 from VeraGridEngine.Utils.SugiyamaLayered.Phases.cycle_breaking import CycleBreakingPhase
@@ -84,6 +85,7 @@ class SugiyamaLayeredPythonEngine:
                 CrossingMinimizationPhase(),
                 NodePlacementPhase(),
                 EdgeRoutingPhase(),
+                ChannelRoutingPhase(),
                 LabelPlacementPhase(),
             ]
         )

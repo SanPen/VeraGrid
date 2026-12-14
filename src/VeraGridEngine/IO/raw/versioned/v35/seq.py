@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""PSS/E 35 SEQ layout: POM 33 §5.5.1 / DataFormats sequence chapters.
+"""PSS/E 35 SEQ layout.
 
 35 profile targets 35.2; converter sections differ from earlier minor releases.
 """
@@ -19,7 +19,7 @@ class RawSeqV35(RawSeq):
         """Select documented fields.
 
         :param source: Diagnostic source label.
-        :param layout: Explicit minor-release NCS layout (DataFormats 35.2 §3.13).
+        :param layout: Explicit minor-release NCS layout.
         """
         super().__init__(source, PsseVersion.V35)
         self.reference_angle = True

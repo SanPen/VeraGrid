@@ -757,3 +757,152 @@ def test_rms_fallback_solve_drops_the_fresh_factors(monkeypatch: pytest.MonkeyPa
     assert solver._last_factorization_reuse_hits == 0
     assert solver._last_inherited_factor_retries == 0
 
+
+
+@pytest.mark.parametrize("tolerance", (1e-3, 1e-10))
+def test_small_step_decay(tolerance: float) -> None:
+    """Require a decaying trajectory even when each increment is below tolerance.
+
+    :param tolerance: Loose failing case or tight reference control.
+    :return: None; assert the complete trajectory against the integration formula.
+    """
+    # The canonical DAE declares x'=-x, z=t; both initial residuals are O(h).
+    problem: RmsChordProblem = RmsChordProblem()
+    step: float = 1e-4
+    solver: BackEulerImplicitIntegration = BackEulerImplicitIntegration(
+        problem=problem, t0=0.0, t_end=0.01, h=step, max_iter=10, tolerance=tolerance)
+    times: np.ndarray
+    values: np.ndarray
+    initialized: bool
+    converged: bool
+    times, values, initialized, converged = solver.simulate()
+    # Compare every accepted point; a frozen but "converged" solution must fail.
+    factor: float = 1.0 / (1.0 + step)
+    expected: np.ndarray = np.power(factor, np.arange(times.size))
+    assert converged
+    assert times.size == 101
+    np.testing.assert_allclose(values[:, 0], expected, rtol=0.0, atol=1e-11)
+    np.testing.assert_allclose(values[:, 1], times, rtol=0.0, atol=1e-11)
+
+
+class RmsInitialNoiseProblem(RmsChordProblem):
+    """Declare x'=initial_noise+p(t), z=p(t), with a fixed runtime step."""
+
+    __slots__ = ('initial_noise', 'event_rate')
+
+    def __init__(self, initial_noise: float, event_rate: float) -> None:
+        """Prepare controlled initial noise and a later physical disturbance.
+
+        :param initial_noise: Initial derivative residual, possibly genuine motion.
+        :param event_rate: Additional derivative after the aligned event.
+        :return: None.
+        """
+        super().__init__()
+        self.initial_noise: float = initial_noise
+        self.event_rate: float = event_rate
+        # Keep the canonical declaration consistent with the evaluated equations.
+        self.sys_block.state_eqs[0] = Const(initial_noise) + self.sys_block.algebraic_vars[0]
+        self.forced_time = 5e-4
+
+    def rhs_state(self, x: Vec, dx: Vec) -> Vec:
+        """Evaluate the differential equation without mutating its baseline.
+
+        :param x: Candidate unknowns.
+        :param dx: Candidate derivatives, unused by this equation.
+        :return: Initial noise plus the algebraic rate input.
+        """
+        result: Vec = np.array((self.initial_noise + x[1],))
+        return result
+
+    def get_j11(self, x: Vec, dx: Vec, h: float) -> csc_matrix:
+        """Declare the absence of state self-dependence.
+
+        :param x: Candidate unknowns.
+        :param dx: Candidate derivatives.
+        :param h: Local integration interval.
+        :return: Zero state derivative block.
+        """
+        matrix: csc_matrix = csc_matrix((1, 1), dtype=np.float64)
+        return matrix
+
+    def get_j12(self, x: Vec, dx: Vec, h: float) -> csc_matrix:
+        """Couple the differential equation to the algebraic input.
+
+        :param x: Candidate unknowns.
+        :param dx: Candidate derivatives.
+        :param h: Local integration interval.
+        :return: Unit algebraic derivative block.
+        """
+        matrix: csc_matrix = csc_matrix(np.ones((1, 1)))
+        return matrix
+
+    def update_variable_params(self, t: float, x_snapshot: Vec | None = None,
+                               scheduled_t: float | None = None) -> None:
+        """Hold the initial rate until the forced boundary, then apply a step.
+
+        :param t: Current target time.
+        :param x_snapshot: Candidate snapshot, not modified.
+        :param scheduled_t: Prior scheduling boundary, unused here.
+        :return: None.
+        """
+        self.last_time = t
+        if self.forced_time is not None and t >= self.forced_time:
+            self._variable_parameters_values[0] = self.event_rate
+        else:
+            self._variable_parameters_values[0] = 0.0
+
+
+@pytest.mark.parametrize('initial_rate', (1e-9, 1e-2))
+def test_initial_noise_does_not_hide_later_motion(initial_rate: float) -> None:
+    """Preserve unchanged initialization noise but solve real transients and events.
+
+    :param initial_rate: Accepted initialization noise or an above-tolerance derivative.
+    :return: None; assert full decay-free ramp before and after the event.
+    """
+    problem: RmsInitialNoiseProblem = RmsInitialNoiseProblem(initial_rate, 1e-4)
+    solver: BackEulerImplicitIntegration = BackEulerImplicitIntegration(
+        problem=problem, t0=0.0, t_end=1e-3, h=1e-4, max_iter=10, tolerance=1e-3)
+    times: Vec
+    values: Mat
+    initialized: bool
+    converged: bool
+    times, values, initialized, converged = solver.simulate()
+    assert initialized and converged
+    assert times.size == 11
+    # The rate step is visible at its endpoint, as required by Backward Euler.
+    expected: Vec
+    if initial_rate < solver.tol:
+        # Trust accepted initial noise until the input changes; never regain the
+        # shortcut after that first departure from the initialized condition.
+        expected = 1.0 + (initial_rate + 1e-4) * np.maximum(0.0, times - 4e-4)
+    else:
+        expected = 1.0 + initial_rate * times + 1e-4 * np.maximum(0.0, times - 4e-4)
+    np.testing.assert_allclose(values[:, 0], expected, rtol=0.0, atol=2e-15)
+    assert solver._last_jacobian_evaluations > 0
+
+
+@pytest.mark.parametrize('initial_rate', (1e-9, 1e-6))
+def test_unchanged_initial_noise_skips_newton_on_repeated_runs(initial_rate: float) -> None:
+    """Accept unchanged initial residuals without corrections on each fresh run.
+
+    :param initial_rate: Initial rate accepted by the configured tolerance.
+    :return: None; assert identical trajectories and no Newton factor work.
+    """
+    problem: RmsInitialNoiseProblem = RmsInitialNoiseProblem(initial_rate, 0.0)
+    problem.forced_time = None
+    solver: BackEulerImplicitIntegration = BackEulerImplicitIntegration(
+        problem=problem, t0=0.0, t_end=1e-3, h=1e-4, max_iter=10, tolerance=1e-3)
+    run_index: int
+    for run_index in range(2):
+        # Every simulate call owns a fresh initial-condition flag and snapshots.
+        times: Vec
+        values: Mat
+        initialized: bool
+        converged: bool
+        times, values, initialized, converged = solver.simulate()
+        assert initialized and converged
+        assert times.size == 11
+        np.testing.assert_array_equal(values, np.broadcast_to(values[0], values.shape))
+        assert solver._last_jacobian_evaluations == 0
+        assert solver._last_factorization_reuse_hits == 0
+        assert solver._last_confirming_corrections == 0

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Compilers.Gslv.Simulations.linear &mdash; VeraGrid 6.7.12 documentation</title>
+  <title>VeraGridEngine.Compilers.Gslv.Simulations.linear &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=b2832fc1"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -55,9 +56,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -75,7 +80,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -108,33 +113,96 @@
 <span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
 <span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Compilers.Gslv.activation</span><span class="w"> </span><span class="kn">import</span> <span class="n">pg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Compilers.Gslv.activation</span><span class="w"> </span><span class="kn">import</span> <span class="n">pg</span><span class="p">,</span> <span class="n">bus_type_dict</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.multi_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiCircuit</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Compilers.Gslv.conversion</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_gslv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.LinearFactors.linear_analysis_results</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearAnalysisResults</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.OPF.opf_results</span><span class="w"> </span><span class="kn">import</span> <span class="n">OptimalPowerFlowResults</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">pass</span>
+
+
+<div class="viewcode-block" id="gslv_linear_analysis">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Compilers.Gslv.Simulations.html#VeraGridEngine.Compilers.Gslv.Simulations.linear.gslv_linear_analysis">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">gslv_linear_analysis</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+                         <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                         <span class="n">distributed_slack</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                         <span class="n">correct_values</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                         <span class="n">opf_results</span><span class="p">:</span> <span class="n">OptimalPowerFlowResults</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                         <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">LinearAnalysisResults</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run complete snapshot linear analysis with one native compilation.</span>
+
+<span class="sd">    :param circuit: Reference device model.</span>
+<span class="sd">    :param scn_idx: Profile scenario to export.</span>
+<span class="sd">    :param distributed_slack: Distribute balancing injections in the factors.</span>
+<span class="sd">    :param correct_values: Correct out-of-range LODF values.</span>
+<span class="sd">    :param opf_results: Optional dispatch applied during model conversion.</span>
+<span class="sd">    :param logger: Destination for native analysis errors.</span>
+<span class="sd">    :return: Snapshot results in device order and the native convergence flag.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">gslv_circuit</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">to_gslv</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span> <span class="n">use_time_series</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                              <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span> <span class="n">opf_results</span><span class="o">=</span><span class="n">opf_results</span><span class="p">)</span>
+    <span class="n">native_logger</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">Logger</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">Logger</span><span class="p">()</span>
+    <span class="n">nc</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">NumericalCircuit</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">gslv_circuit</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">native_logger</span><span class="p">,</span>
+                                             <span class="n">allow_exponential_loads</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">allow_lcc</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                                             <span class="n">allow_facts_shunt_controls</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># Native code evaluates nominal ZIP injections, transformer phase shifts,</span>
+    <span class="c1"># HVDC orders and solved/rating-limited converter transfers in bulk.</span>
+    <span class="n">snapshot</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">LinearAnalysisSnapshot</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">LinearAnalysisSnapshot</span><span class="p">(</span>
+        <span class="n">nc</span><span class="p">,</span> <span class="n">distributed_slack</span><span class="o">=</span><span class="n">distributed_slack</span><span class="p">,</span> <span class="n">correct_values</span><span class="o">=</span><span class="n">correct_values</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">logger</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">snapshot</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">entries</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">entry</span><span class="o">.</span><span class="n">severity</span> <span class="o">==</span> <span class="n">pg</span><span class="o">.</span><span class="n">LogSeverity</span><span class="o">.</span><span class="n">Error</span> <span class="ow">or</span> <span class="n">entry</span><span class="o">.</span><span class="n">severity</span> <span class="o">==</span> <span class="n">pg</span><span class="o">.</span><span class="n">LogSeverity</span><span class="o">.</span><span class="n">Divergence</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">msg</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">native_bus_types</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">native</span><span class="p">:</span> <span class="n">index</span> <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">native</span> <span class="ow">in</span> <span class="n">bus_type_dict</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">bus_types</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromiter</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">native_bus_types</span><span class="p">[</span><span class="n">mode</span><span class="p">]</span> <span class="k">for</span> <span class="n">mode</span> <span class="ow">in</span> <span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span><span class="o">.</span><span class="n">bus_types</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span>
+        <span class="n">count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span><span class="o">.</span><span class="n">bus_types</span><span class="p">))</span>
+    <span class="n">results</span><span class="p">:</span> <span class="n">LinearAnalysisResults</span> <span class="o">=</span> <span class="n">LinearAnalysisResults</span><span class="p">(</span>
+        <span class="n">br_names</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span><span class="o">.</span><span class="n">names</span><span class="p">),</span> <span class="n">bus_names</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span><span class="o">.</span><span class="n">names</span><span class="p">),</span>
+        <span class="n">hvdc_names</span><span class="o">=</span><span class="n">circuit</span><span class="o">.</span><span class="n">get_hvdc_names</span><span class="p">(),</span> <span class="n">vsc_names</span><span class="o">=</span><span class="n">circuit</span><span class="o">.</span><span class="n">get_converter_names</span><span class="p">(),</span> <span class="n">bus_types</span><span class="o">=</span><span class="n">bus_types</span><span class="p">)</span>
+    <span class="n">results</span><span class="o">.</span><span class="n">PTDF</span> <span class="o">=</span> <span class="n">snapshot</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">PTDF</span>
+    <span class="n">results</span><span class="o">.</span><span class="n">LODF</span> <span class="o">=</span> <span class="n">snapshot</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">LODF</span>
+    <span class="n">results</span><span class="o">.</span><span class="n">HvdcDF</span> <span class="o">=</span> <span class="n">snapshot</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">HvdcDF</span>
+    <span class="n">results</span><span class="o">.</span><span class="n">HvdcODF</span> <span class="o">=</span> <span class="n">snapshot</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">HvdcODF</span>
+    <span class="n">results</span><span class="o">.</span><span class="n">VscDF</span> <span class="o">=</span> <span class="n">snapshot</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">VscDF</span>
+    <span class="n">results</span><span class="o">.</span><span class="n">VscODF</span> <span class="o">=</span> <span class="n">snapshot</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">VscODF</span>
+    <span class="n">results</span><span class="o">.</span><span class="n">Sbus</span> <span class="o">=</span> <span class="n">snapshot</span><span class="o">.</span><span class="n">Sbus</span>
+    <span class="n">results</span><span class="o">.</span><span class="n">Sf</span> <span class="o">=</span> <span class="n">snapshot</span><span class="o">.</span><span class="n">Sf</span>
+    <span class="n">results</span><span class="o">.</span><span class="n">loading</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">Sf</span> <span class="o">/</span> <span class="p">(</span><span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span><span class="o">.</span><span class="n">rates</span> <span class="o">+</span> <span class="mf">1e-20</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">results</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">snapshot</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span></div>
+
 
 
 <div class="viewcode-block" id="gslv_linear_matrices">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Compilers.Gslv.Simulations.html#VeraGridEngine.Compilers.Gslv.Simulations.linear.gslv_linear_matrices">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">gslv_linear_matrices</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+                         <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                          <span class="n">distributed_slack</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                          <span class="n">correctValues</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-                         <span class="n">override_branch_controls</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"pg.LinearAnalysis"</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
+                         <span class="n">override_branch_controls</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;pg.LinearAnalysis&quot;</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Newton linear analysis</span>
 <span class="sd">    :param circuit: MultiCircuit instance</span>
 <span class="sd">    :param distributed_slack: distribute the PTDF slack</span>
 <span class="sd">    :param correctValues: Correct nonsense values (outsie -1, 1) interval</span>
 <span class="sd">    :param override_branch_controls: Override branch controls</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column selected for profile export.</span>
 <span class="sd">    :return: Newton LinearAnalysisMatrices object</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">gslv_circuit</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">to_gslv</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span>
                               <span class="n">use_time_series</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-                              <span class="n">override_branch_controls</span><span class="o">=</span><span class="n">override_branch_controls</span><span class="p">)</span>
-
-    <span class="n">options</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">LinearAnalysisOptions</span><span class="p">(</span><span class="n">distribute_slack</span><span class="o">=</span><span class="n">distributed_slack</span><span class="p">,</span>
-                                       <span class="n">correct_values</span><span class="o">=</span><span class="n">correctValues</span><span class="p">,</span>
-                                       <span class="n">ptdf_threshold</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span>
-                                       <span class="n">lodf_threshold</span><span class="o">=</span><span class="mf">0.001</span><span class="p">)</span>
+                              <span class="n">override_branch_controls</span><span class="o">=</span><span class="n">override_branch_controls</span><span class="p">,</span>
+                              <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
 
     <span class="n">logger</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">Logger</span><span class="p">()</span>
     <span class="n">nc</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">gslv_circuit</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>

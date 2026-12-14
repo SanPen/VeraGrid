@@ -250,7 +250,7 @@ class Generator(InjectionParent):
             units='p.u.',
             tpe=float,
             definition='Total positive sequence resistance.',
-            cat=[PrpCat.SC],
+            cat=[PrpCat.SC, PrpCat.Harmonics],
             dyn_ref=ParamPowerFlowReferenceType.R1,
         ),
         GCProp(
@@ -258,7 +258,7 @@ class Generator(InjectionParent):
             units='p.u.',
             tpe=float,
             definition='Total positive sequence reactance.',
-            cat=[PrpCat.SC],
+            cat=[PrpCat.SC, PrpCat.Harmonics],
             dyn_ref=ParamPowerFlowReferenceType.X1,
         ),
         GCProp(
@@ -266,7 +266,7 @@ class Generator(InjectionParent):
             units='p.u.',
             tpe=float,
             definition='Total zero sequence resistance on system base; used in U1 power flow for a grounded connection.',
-            cat=[PrpCat.SC, PrpCat.PF],
+            cat=[PrpCat.SC, PrpCat.PF, PrpCat.Harmonics],
             dyn_ref=ParamPowerFlowReferenceType.generator_r0_pu,
         ),
         GCProp(
@@ -274,7 +274,7 @@ class Generator(InjectionParent):
             units='p.u.',
             tpe=float,
             definition='Total zero sequence reactance on system base; used in U1 power flow for a grounded connection.',
-            cat=[PrpCat.SC, PrpCat.PF],
+            cat=[PrpCat.SC, PrpCat.PF, PrpCat.Harmonics],
             dyn_ref=ParamPowerFlowReferenceType.X0,
         ),
         GCProp(
@@ -282,7 +282,7 @@ class Generator(InjectionParent):
             units='p.u.',
             tpe=float,
             definition='Total negative sequence resistance on system base; used automatically in U1 power flow.',
-            cat=[PrpCat.SC, PrpCat.PF],
+            cat=[PrpCat.SC, PrpCat.PF, PrpCat.Harmonics],
             dyn_ref=ParamPowerFlowReferenceType.generator_r2_pu,
         ),
         GCProp(
@@ -290,7 +290,7 @@ class Generator(InjectionParent):
             units='p.u.',
             tpe=float,
             definition='Total negative sequence reactance on system base; used automatically in U1 power flow.',
-            cat=[PrpCat.SC, PrpCat.PF],
+            cat=[PrpCat.SC, PrpCat.PF, PrpCat.Harmonics],
             dyn_ref=ParamPowerFlowReferenceType.generator_x2_pu,
         ),
         GCProp(
@@ -723,12 +723,13 @@ class Generator(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a P_prof')
 
-    def get_P_at(self, t: int | None) -> float:
+    def get_P_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return get_at(self.P, self.P_prof, t)
+        return get_at(self.P, self.P_prof, t, scn_idx)
 
     @property
     def Q(self) -> float:
@@ -767,12 +768,12 @@ class Generator(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Q_prof')
 
-    def get_Q_at(self, t: int | None) -> float:
+    def get_Q_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Q, self.Q_prof, t)
+        return get_at(self.Q, self.Q_prof, t, scn_idx)
 
     @property
     def Qmin(self):
@@ -804,12 +805,12 @@ class Generator(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Qmin_prof')
 
-    def get_Qmin_at(self, t: int | None) -> float:
+    def get_Qmin_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Qmin, self.Qmin_prof, t)
+        return get_at(self.Qmin, self.Qmin_prof, t, scn_idx)
 
     @property
     def Qmax(self):
@@ -841,12 +842,12 @@ class Generator(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Qmax_prof')
 
-    def get_Qmax_at(self, t: int | None) -> float:
+    def get_Qmax_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Qmax, self.Qmax_prof, t)
+        return get_at(self.Qmax, self.Qmax_prof, t, scn_idx)
 
     @property
     def srap_enabled_prof(self) -> ProfileBool:
@@ -865,12 +866,12 @@ class Generator(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into srap_enabled_prof')
 
-    def get_srap_enabled_at(self, t: int | None) -> float:
+    def get_srap_enabled_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.srap_enabled, self.srap_enabled_prof, t)
+        return get_at(self.srap_enabled, self.srap_enabled_prof, t, scn_idx)
 
     @property
     def Pmax_prof(self) -> ProfileFloat:
@@ -889,12 +890,12 @@ class Generator(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Pmax_prof')
 
-    def get_Pmax_at(self, t: int | None) -> float:
+    def get_Pmax_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Pmax, self.Pmax_prof, t)
+        return get_at(self.Pmax, self.Pmax_prof, t, scn_idx)
 
     @property
     def Pmin_prof(self) -> ProfileFloat:
@@ -913,12 +914,12 @@ class Generator(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Pmin_prof')
 
-    def get_Pmin_at(self, t: int | None) -> float:
+    def get_Pmin_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Pmin, self.Pmin_prof, t)
+        return get_at(self.Pmin, self.Pmin_prof, t, scn_idx)
 
     def get_S_with_sign(self) -> complex:
         """
@@ -927,12 +928,17 @@ class Generator(InjectionParent):
         """
         return complex(self.P, 0.0)
 
-    def get_Sprof_with_sign(self) -> CxVec:
+    def get_Sprof_with_sign(self, scn_idx: int) -> CxVec:
         """
 
-        :return:
+        :param scn_idx: Stochastic scenario column to retrieve.
+        :return: Signed profile vector for one scenario.
         """
-        return self.P_prof.toarray().astype(complex)
+        p_values: np.ndarray = self.P_prof.toarray()
+        if self.P_prof.n_cols == 1:
+            return p_values.astype(complex)
+        else:
+            return p_values[:, scn_idx].astype(complex)
 
     @property
     def Pmin(self) -> float:
@@ -1008,12 +1014,12 @@ class Generator(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Vset_prof')
 
-    def get_Vset_at(self, t: int | None) -> float:
+    def get_Vset_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Vset, self.Vset_prof, t)
+        return get_at(self.Vset, self.Vset_prof, t, scn_idx)
 
     @property
     def Cost2_prof(self) -> ProfileFloat:
@@ -1032,12 +1038,12 @@ class Generator(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Cost2_prof')
 
-    def get_Cost2_at(self, t: int | None) -> float:
+    def get_Cost2_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Cost2, self.Cost2_prof, t)
+        return get_at(self.Cost2, self.Cost2_prof, t, scn_idx)
 
     @property
     def Cost0_prof(self) -> ProfileFloat:
@@ -1056,12 +1062,12 @@ class Generator(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Cost0_prof')
 
-    def get_Cost0_at(self, t: int | None) -> float:
+    def get_Cost0_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Cost0, self.Cost0_prof, t)
+        return get_at(self.Cost0, self.Cost0_prof, t, scn_idx)
 
     @property
     def enabled_dispatch_prof(self) -> ProfileBool:
@@ -1080,12 +1086,12 @@ class Generator(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Cost0_prof')
 
-    def get_enabled_dispatch_at(self, t: int | None) -> float:
+    def get_enabled_dispatch_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.enabled_dispatch, self.enabled_dispatch_prof, t)
+        return get_at(self.enabled_dispatch, self.enabled_dispatch_prof, t, scn_idx)
 
     @property
     def must_run_prof(self) -> ProfileBool:
@@ -1104,12 +1110,12 @@ class Generator(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Cost0_prof')
 
-    def get_must_run_at(self, t: int | None) -> float:
+    def get_must_run_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.must_run, self.must_run_prof, t)
+        return get_at(self.must_run, self.must_run_prof, t, scn_idx)
 
 
     def fix_inconsistencies(self, logger: Logger, min_vset=0.98, max_vset=1.02):
@@ -1242,12 +1248,12 @@ class Generator(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a control_mode_prof')
 
-    def get_control_mode_prof_at(self, t: int | None) -> GeneratorControlMode:
+    def get_control_mode_prof_at(self, t: int | None, scn_idx: int) -> GeneratorControlMode:
         """
         :param t:
         :return:
         """
-        return get_at(self.control_mode, self.control_mode_prof, t)
+        return get_at(self.control_mode, self.control_mode_prof, t, scn_idx)
 
     @property
     def Pf(self) -> float:
@@ -1288,12 +1294,12 @@ class Generator(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Pf_prof')
 
-    def get_Pf_at(self, t: int | None) -> float:
+    def get_Pf_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Pf, self.Pf_prof, t)
+        return get_at(self.Pf, self.Pf_prof, t, scn_idx)
 
     @property
     def Vset(self) -> float:

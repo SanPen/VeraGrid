@@ -1,0 +1,89 @@
+﻿********************************************************************************
+*
+* DIgSILENT (R) DGS Export V1.8.4
+* Copyright (C) DIgSILENT GmbH 2026. All rights reserved.
+*
+* DIgSILENT (C) PowerFactory V24.0.2.0
+*
+* Date:     12/02/2026 11:15
+* Project:  VeraGrid Native ElmTr4 20261202 (Study Case: Study Case)
+*
+********************************************************************************
+
+
+$$General;FID(a:40);Descr(a:40);Val(a:255)
+  1;Version;7.0
+
+
+$$ElmLod;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);typ_id(p);mode_inp(a:6);slini(r);plini(r);qlini(r);coslini(r);pf_recap(i);scale0(r);i_scale(i);outserv(i);classif(a:40);i_sym(i);plinir(r);plinis(r);plinit(r);qlinir(r);qlinis(r);qlinit(r);phtech(a);chr_name(a:40);for_name(a:100)
+  8;C;10kV Load;4;;DEF;3.162278;3;1;0.948683;0;1;1;0;;0;0;0;0;0;0;0;3PH-'D';;
+  2;C;LV Load;4;;DEF;1.044031;1;0.3;0.957826;0;1;0;0;;0;0;0;0;0;0;0;3PH-'D';;2
+  3;C;MV Load;4;;DEF;6.324555;6;2;0.948683;0;1;0;0;;0;0;0;0;0;0;0;3PH-'D';;3
+
+
+$$ElmNet;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);frnom(r);pDiagram(p);for_name(a:100)
+  4;C;Grid;;50;24;4
+
+
+$$ElmTerm;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);typ_id(p);systype(i);iUsage(i);uknom(r);unknom(r);iminus(i);outserv(i);GPSlat(r);GPSlon(r);vtarget(r);cpZone(p);cpSubstat(p);ivpriority(i);dvmin(r);dvmax(r);chr_name(a:40);cpArea(p);cpGrid(p);cpSite(p);phtech(i);for_name(a:100)
+  10;C;10kV Bus;4;;0;0;10;5.773503;0;0;0;0;1;;;-1;-5;5;;;4;;0;
+  5;C;HV Bus;4;;0;0;110;63.50853;0;0;0;0;1;;;-1;-5;5;;;4;;0;5
+  6;C;LV Bus;4;;0;0;0.399999;0.23094;0;0;0;0;1;;;-1;-5;5;;;4;;0;6
+  7;C;MV Bus;4;;0;0;33;19.05256;0;0;0;0;1;;;-1;-5;5;;;4;;0;7
+
+
+$$ElmTr4;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);typ_id(p);outserv(i);ictrlside(i);ntrcn(i);usetp(r);usp_low(r);usp_up(r);chr_name(a:40);for_name(a:100);dat_src(a:6);imldc(a:2);sernum(a:40);commissionDate(a:21);appr_modby(a:80);iZoneBus(i);iAreaBus(i);lossAssign(i);nt4nm(i);ilcph(i);t4ldc(i);ntap_h0(i);ntap_l1(i);ntap_l2(i);ntap_l3(i);optaplimit(i);optapmin_h0(i);optapmax_h0(i);optapmin_l1(i);optapmax_l1(i);optapmin_l2(i);optapmax_l2(i);optapmin_l3(i);optapmax_l3(i);i_rem(i);i_cont(i);uset_mode(i);iPpart(i);ifc(i);constr(i);appr_status(i);iperfect(i);i_tapopt_hv0(i);i_tapopt_lv1(i);i_tapopt_lv2(i);i_tapopt_lv3(i);i_tapoptCont_hv0(i);i_tapoptCont_lv1(i);i_tapoptCont_lv2(i);i_tapoptCont_lv3(i);ionlyPre(i);iOPFCload(i);isCtrlTapLV1(i);isCtrlTapLV2(i);isCtrlTapLV3(i);isCtrlTapHV(i);isCtrlTapLV1Cont(i);isCtrlTapLV2Cont(i);isCtrlTapLV3Cont(i);isCtrlTapHVCont(i);isConstrLoading(i);isMaxLoadSoftNlin(i);allowOutDistFacFilt(i);allowMarginFilt(i);allowCntConstrFilt(i);isSepCntConstrType(i);cntConstrType(i);isSepCntMaxAllowedLoading(i);ctrlUsageHV(i);curativeLimHV(i);ctrlUsageLV1(i);curativeLimLV1(i);ctrlUsageLV2(i);curativeLimLV2(i);ctrlUsageLV3(i);curativeLimLV3(i);isConstrLoadingPlacement(i);isCtrlTapLV1Placement(i);isCtrlTapLV2Placement(i);isCtrlTapLV3Placement(i);isCtrlTapHVPlacement(i);ildc(i);i_tapini_hv0(i);i_tapini_lv1(i);i_tapini_lv2(i);i_tapini_lv3(i);iIntTapCtrl(i);icomp(i);iwinding(i);ifrqft(i);iansish(i);drawInr(i);fr_coldload(i);iAstabint(i);iResFlux(i);psetp(r);qsetp(r);ratfac_h0(r);ratfac_l1(r);ratfac_l2(r);ratfac_l3(r);Tctrl(r);Kqctrl(r);Kpctrl(r);psp_up(r);psp_low(r);qsp_up(r);Ptolerance(r);qsp_low(r);Kpart(r);re0hv0(r);re0lv1(r);re0lv2(r);re0lv3(r);xe0hv0(r);xe0lv1(r);xe0lv2(r);xe0lv3(r);maxload(r);Vtolerance(r);PsiresA(r);PsiresB(r);PsiresC(r);GPSlat(r);GPSlon(r);scalingFacSoftConstrOpf(r);scalingFacSoftConstrCost(r);cntMaxAllowedLoading(r);penaltyCosts(r);curativeCosts(r);dpl1(r);dpl2(r);dpl3(r);dpl4(r);dpl5(r);appr_modif(l);input_cl:SIZEROW(i);input_cl:SIZECOL(i);cimRdfId:SIZEROW(i);desc:SIZEROW(i);sOpComment:SIZEROW(i);bush0(p);busl1(p);busl2(p);busl3(p);p_rem(p);p_cub(p);tapctrl(p);p_pmeas(p);doc_id(p);pOwner(p);pOperator(p);pStoch(p);pldc(p);pVccurve(p);pRating_hv0(p);pRating_lv1(p);pRating_lv2(p);pRating_lv3(p);cpHeadFold(p);cpGrid(p);cpZone(p);cpArea(p);cpFeed(p);ciDist(i);ciLater(i);ciDistRoot(i);ciDistAll(i);ciDistAllRoot(i);cpOwner(p);cpOperator(p);cpBranch(p);cpSite(p);cpSubstat(p);cpMeteostat(p);ciOutaged(i);ciEnergized(i);ciEarthed(i);cDisplayName(a);cpSupplyTransformer(p);cpSupplyTrfStation(p);cpSupplySubstation(p);Snom_h0(r);Snom_l1(r);Snom_l2(r);Snom_l3(r);Snom_h0_a(r);Snom_l1_a(r);Snom_l2_a(r);Snom_l3_a(r);cpCtrlNode(p);cgnd_hv0(i);cgnd_lv1(i);cgnd_lv2(i);cgnd_lv3(i);cpeter_hv0(i);cpeter_lv1(i);cpeter_lv2(i);cpeter_lv3(i);pT_hv0(a);pT_lv1(a);pT_lv2(a);pT_lv3(a);FOR1(r);FOE(r);FOD(r);pTypStoch(p);CCEarFr(r);CCEarRepMu(r);CCEarProb(r);cCtrlTapLV1ContOpf(i);cCtrlTapLV2ContOpf(i);cCtrlTapLV3ContOpf(i);cCtrlTapHVContOpf(i);cOptOnlyPre(i);cCtrlTapLV1Cont(i);cCtrlTapLV2Cont(i);cCtrlTapLV3Cont(i);cCtrlTapHVCont(i);cAllowOutDistFacFilt(i);cAllowMarginFilt(i);cAllowCntConstrFilt(i);cIsSepCntConstrType(i);cIsSepCntMaxAllowedLoading(i);cCtrlUsageHV(i);cCtrlUsageLV1(i);cCtrlUsageLV2(i);cCtrlUsageLV3(i);rSbasepu_h0l1(r);rSbasepu_h0l2(r);rSbasepu_h0l3(r);rSbasepu_l1l2(r);rSbasepu_l1l3(r);rSbasepu_l2l3(r);xSbasepu_h0l1(r);xSbasepu_h0l2(r);xSbasepu_h0l3(r);xSbasepu_l1l2(r);xSbasepu_l1l3(r);xSbasepu_l2l3(r);rSbasepu_hv0(r);rSbasepu_lv1(r);rSbasepu_lv2(r);rSbasepu_lv3(r);xSbasepu_hv0(r);xSbasepu_lv1(r);xSbasepu_lv2(r);xSbasepu_lv3(r);bSbasepu(r);r0Sbasepu_h0l1(r);r0Sbasepu_h0l2(r);r0Sbasepu_h0l3(r);r0Sbasepu_l1l2(r);r0Sbasepu_l1l3(r);r0Sbasepu_l2l3(r);x0Sbasepu_h0l1(r);x0Sbasepu_h0l2(r);x0Sbasepu_h0l3(r);x0Sbasepu_l1l2(r);x0Sbasepu_l1l3(r);x0Sbasepu_l2l3(r);r0Sbasepu_hv0(r);r0Sbasepu_lv1(r);r0Sbasepu_lv2(r);r0Sbasepu_lv3(r);x0Sbasepu_hv0(r);x0Sbasepu_lv1(r);x0Sbasepu_lv2(r);x0Sbasepu_lv3(r);Inom_h0_a(r);Inom_l1_a(r);Inom_l2_a(r);Inom_l3_a(r);Inom_h0(r);Inom_l1(r);Inom_l2(r);Inom_l3(r);c_pstac(p);c_ptapc(p);c_plcc(p);qdslCtrl(p);cPsiresC(r);c:ntap_h0(r);c:ntap_l1(r);c:ntap_l2(r);c:ntap_l3(r)
+  17;C;4-Winding Transformer;4;40;0;0;0;1;0.99;1.01;;;MAN;V;;1970-01-01T00:00:00Z;;0;0;0;1;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;1;1;1;0;1;0;0;0;0;1;1;1;1;0;0;1;1;1;0;0;0;0;9999;0;9999;0;9999;0;9999;1;1;1;1;1;0;0;0;0;0;0;0;0;1;0;1;0;0;0;0;0;1;1;1;1;0.5;0.1;0.1;0;0;0;10;0;1;0;0;0;0;0;0;0;0;100;2;0;0;0;0;0;1;1;100;0.01;0;0;0;0;0;0;1796228011;1;0;0;0;0;33;39;31;35;;;;;;;;;;;;;;;4;4;;;;0;0;0;0;0;;;;;;;0;1;0;4-Winding Transformer;;;;20;10;5;2;20;10;5;2;5;0;0;0;0;0;0;0;0;-2.0% - 2.0%;-2.0% - 2.0%;-2.0% - 2.0%;-2.0% - 2.0%;0;0;0;;0;0;0;1;1;1;1;1;1;1;1;1;0;0;0;0;0;0;0;0;0;0.04;0.1;0.3;0.06;0.2;0.15;0.999199;2.397916;6.993568;1.198499;4.495553;3.496784;-0.812237;-0.882237;-0.877237;-0.707237;1.789228;-0.059488;0.140485;4.086839;-0;0;0;0;0;0;0;0.3;0.6;1.5;0.6;1.5;1.5;-2.208649e-25;-2.208649e-25;-2.208649e-25;-2.208649e-25;0.15;0.15;0.3;1.2;0.104972;0.174954;0.288675;2.886751;0.104972;0.174954;0.288675;2.886751;;;;;-0;0;0;1;0
+
+
+$$ElmXnet;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);snss(r);rntxn(r);z2tz1(r);snssmin(r);rntxnmin(r);z2tz1min(r);chr_name(a:40);bustp(a:2);pgini(r);qgini(r);phiini(r);usetp(r);outserv(i);Kpf(r);K(r)
+  9;C;External Grid;4;10000;0.1;1;8000;0.1;1;;SL;0;0;0;1;0;0;0
+
+
+$$IntFolder;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);iopt_typ(i)
+  25;C;Layers;24;0
+  27;C;Settings;24;0
+
+
+$$IntGrf;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);iCol(i);iVis(i);iLevel(i);rCenterX(r);rCenterY(r);sSymNam(a:80);pDataObj(p);iRot(i);rSizeX(r);rSizeY(r);sAttr:SIZEROW(i);iCollapsed(i);iIndLS(i)
+  11;C;Graphical Net Object1;24;-16777216;1;1;166.25;153.125;TermStrip;5;0;1;1;0;1;1
+  12;C;Graphical Net Object2;24;-16777216;1;1;118.125;65.625;TermStrip;7;0;1;1;0;1;1
+  13;C;Graphical Net Object3;24;-16777216;1;1;214.375;65.625;TermStrip;6;0;1;1;0;1;1
+  14;C;Graphical Net Object4;24;-16777216;1;1;166.25;109.375;d_tr3;;0;1;1;0;1;1
+  15;C;Graphical Net Object5;24;-16777216;1;1;214.375;48.125;d_load;2;0;1;1;0;1;1
+  16;C;Graphical Net Object6;24;-16777216;1;1;118.125;48.125;d_load;3;0;1;1;0;1;1
+  23;C;Graphical Net Object7;24;-16777216;1;1;166.25;170.625;d_net;9;180;1;1;0;1;1
+
+
+$$IntGrfcon;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);rX:SIZEROW(i);rX:0(r);rX:1(r);rX:2(r);rY:SIZEROW(i);rY:0(r);rY:1(r);rY:2(r);iDatConNr(i);iLinSt(i);rLinWd(r)
+  18;C;GCO_1;14;2;166.25;166.25;;2;113.75;153.125;;0;1;0
+  19;C;GCO_2;14;3;161.875;118.125;118.125;3;105;105;65.625;1;1;0
+  20;C;GCO_3;14;3;170.625;214.375;214.375;3;105;105;65.625;2;1;0
+  21;C;GCO_1;15;2;214.375;214.375;;2;52.5;65.625;;0;1;0
+  22;C;GCO_1;16;2;118.125;118.125;;2;52.5;65.625;;0;1;0
+  26;C;GCO_1;23;2;166.25;166.25;;2;166.25;153.125;;0;1;0
+
+
+$$IntGrfnet;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);snap_on(i);ortho_on(i);pDataFolder(p);iType(i);rScalFac(r);rXFak(r);rYFak(r);rRTopXc(r);rRTopYc(r);rLBotXc(r);rLBotYc(r)
+  24;C;Grid;;1;1;4;0;100000;1;1;0;0;0;0
+
+
+$$StaCubic;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);obj_bus(i);obj_id(p);it2p1(i);it2p2(i);it2p3(i);cPhInfo(a);chr_name(a:40);for_name(a:100)
+  29;C;Cub_load;10;0;8;0;1;2;abc;;
+  31;C;Cub_tr4;10;2;17;0;1;2;abc;;
+  32;C;Cub_1(1);5;0;9;0;1;2;abc;;32
+  33;C;Cub_tr4;5;0;17;0;1;2;abc;;
+  28;C;Cub_2;6;0;2;0;1;2;abc;;28
+  35;C;Cub_tr4;6;3;17;0;1;2;abc;;
+  30;C;Cub_2;7;0;3;0;1;2;abc;;30
+  39;C;Cub_tr4;7;1;17;0;1;2;abc;;
+
+
+$$StaSwitch;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);on_off(i);typ_id(p);aUsage(a);iUse(i);for_name(a:100)
+  38;C;Switch;32;1;;cbk;1;38
+  34;C;Switch;28;1;;cbk;1;34
+  36;C;Switch;30;1;;cbk;1;36
+
+
+$$TypTr4;FID(a:40);OP(a:1);loc_name(a:80);fold_id(p);pfe(r);chr_name(a:40);for_name(a:100);dat_src(a:6);trcon_h0(a:4);trcon_l1(a:4);trcon_l2(a:4);trcon_l3(a:4);ansiclass(a:10);manuf(a:40);appr_modby(a:80);ntapmin_h0(i);ntapmin_l1(i);ntapmin_l2(i);ntapmin_l3(i);ntapmax_h0(i);ntapmax_l1(i);ntapmax_l2(i);ntapmax_l3(i);ntapneu_h0(i);ntapneu_l1(i);ntapneu_l2(i);ntapneu_l3(i);i_auto(i);imagloc(i);itrmt(i);itrtype(i);iTapLoading(i);oltc_h0(i);oltc_l1(i);oltc_l2(i);oltc_l3(i);useKt(i);itapzdep(i);itapzside(i);inputData(i);appr_status(i);itrldf(i);iIntPola(i);iFinalSlope(i);ksat(i);iLimb(i);iInterPol(i);iFit(i);iHyster(i);sn_h0(r);sn_l1(r);sn_l2(r);sn_l3(r);un_h0(r);un_l1(r);un_l2(r);un_l3(r);uk_h0l1(r);uk_h0l2(r);uk_h0l3(r);uk_l1l2(r);uk_l1l3(r);uk_l2l3(r);pcu_h0l1(r);pcu_h0l2(r);pcu_h0l3(r);pcu_l1l2(r);pcu_l1l3(r);pcu_l2l3(r);uk_h0(r);uk_l1(r);uk_l2(r);uk_l3(r);pcu_h0(r);pcu_l1(r);pcu_l2(r);pcu_l3(r);curmag(r);cur0mag(r);dutap_h0(r);dutap_l1(r);dutap_l2(r);dutap_l3(r);phitr_h0(r);phitr_l1(r);phitr_l2(r);phitr_l3(r);uk0_h0l1(r);uk0_h0l2(r);uk0_h0l3(r);uk0_l1l2(r);uk0_l1l3(r);uk0_l2l3(r);ukr0_h0l1(r);ukr0_h0l2(r);ukr0_h0l3(r);ukr0_l1l2(r);ukr0_l1l3(r);ukr0_l2l3(r);uk0_h0(r);uk0_l1(r);uk0_l2(r);uk0_l3(r);ukr0_h0(r);ukr0_l1(r);ukr0_l2(r);ukr0_l3(r);trangle_h0(r);trangle_l1(r);trangle_l2(r);trangle_l3(r);pict3(r);pitt3(r);pict4(r);pitt4(r);rtox0_n(r);snfc_h(r);snfc_m(r);snfc_l(r);uktapmin_h0l1(r);uktapmin_h0l2(r);uktapmin_h0l3(r);uktapmin_l1l2(r);uktapmin_l1l3(r);uktapmin_l2l3(r);pcutapmin_h0l1(r);pcutapmin_h0l2(r);pcutapmin_h0l3(r);pcutapmin_l1l2(r);pcutapmin_l1l3(r);pcutapmin_l2l3(r);uktapmax_h0l1(r);uktapmax_h0l2(r);uktapmax_h0l3(r);uktapmax_l1l2(r);uktapmax_l1l3(r);uktapmax_l2l3(r);pcutapmax_h0l1(r);pcutapmax_h0l2(r);pcutapmax_h0l3(r);pcutapmax_l1l2(r);pcutapmax_l1l3(r);pcutapmax_l2l3(r);uk0tapmin_h0l1(r);uk0tapmin_h0l2(r);uk0tapmin_h0l3(r);uk0tapmin_l1l2(r);uk0tapmin_l1l3(r);uk0tapmin_l2l3(r);ukr0tapmin_h0l1(r);ukr0tapmin_h0l2(r);ukr0tapmin_h0l3(r);ukr0tapmin_l1l2(r);ukr0tapmin_l1l3(r);ukr0tapmin_l2l3(r);uk0tapmax_h0l1(r);uk0tapmax_h0l2(r);uk0tapmax_h0l3(r);uk0tapmax_l1l2(r);uk0tapmax_l1l3(r);uk0tapmax_l2l3(r);ukr0tapmax_h0l1(r);ukr0tapmax_h0l2(r);ukr0tapmax_h0l3(r);ukr0tapmax_l1l2(r);ukr0tapmax_l1l3(r);ukr0tapmax_l2l3(r);smoothf(r);psi0(r);x4lin(r);x4air(r);smoothfac(r);Lwidth(r);appr_modif(l);satcue:SIZEROW(i);satvol:SIZEROW(i);satcur:SIZEROW(i);satflux:SIZEROW(i);typemetadata_version:SIZEROW(i);typemetadata_key:SIZEROW(i);typemetadata_changeLog:SIZEROW(i);desc:SIZEROW(i);doc_id(p);pStoch(p);fcharl1_h0l1(p);fcharr1_h0l1(p);fcharl0_h0l1(p);fcharr0_h0l1(p);fcharl1_h0l2(p);fcharr1_h0l2(p);fcharl0_h0l2(p);fcharr0_h0l2(p);fcharl1_h0l3(p);fcharr1_h0l3(p);fcharl0_h0l3(p);fcharr0_h0l3(p);fcharl1_l1l2(p);fcharr1_l1l2(p);fcharl0_l1l2(p);fcharr0_l1l2(p);fcharl1_l1l3(p);fcharr1_l1l3(p);fcharl0_l1l3(p);fcharr0_l1l3(p);fcharl1_l2l3(p);fcharr1_l2l3(p);fcharl0_l2l3(p);fcharr0_l2l3(p);fcharl1_h0(p);fcharr1_h0(p);fcharl0_h0(p);fcharr0_h0(p);fcharl1_l1(p);fcharr1_l1(p);fcharl0_l1(p);fcharr0_l1(p);fcharl1_l2(p);fcharr1_l2(p);fcharl0_l2(p);fcharr0_l2(p);fcharl1_l3(p);fcharr1_l3(p);fcharl0_l3(p);fcharr0_l3(p);fcharbm(p);fchargm(p);ukr_h0l1(r);ukr_h0l2(r);ukr_h0l3(r);ukr_l1l2(r);ukr_l1l3(r);ukr_l2l3(r);xtor_h0l1(r);xtor_h0l2(r);xtor_h0l3(r);xtor_l1l2(r);xtor_l1l3(r);xtor_l2l3(r);r1pu_h0l1(r);r1pu_h0l2(r);r1pu_h0l3(r);r1pu_l1l2(r);r1pu_l1l3(r);r1pu_l2l3(r);x1pu_h0l1(r);x1pu_h0l2(r);x1pu_h0l3(r);x1pu_l1l2(r);x1pu_l1l3(r);x1pu_l2l3(r);l1pu_h0l1(r);l1pu_h0l2(r);l1pu_h0l3(r);l1pu_l1l2(r);l1pu_l1l3(r);l1pu_l2l3(r);ukr_h0(r);ukr_l1(r);ukr_l2(r);ukr_l3(r);xtor_h0(r);xtor_l1(r);xtor_l2(r);xtor_l3(r);r1pu_h0(r);r1pu_l1(r);r1pu_l2(r);r1pu_l3(r);x1pu_h0(r);x1pu_l1(r);x1pu_l2(r);x1pu_l3(r);l1pu_h0(r);l1pu_l1(r);l1pu_l2(r);l1pu_l3(r);bm1(r);xtor0_h0l1(r);xtor0_h0l2(r);xtor0_h0l3(r);xtor0_l1l2(r);xtor0_l1l3(r);xtor0_l2l3(r);r0pu_h0l1(r);r0pu_h0l2(r);r0pu_h0l3(r);r0pu_l1l2(r);r0pu_l1l3(r);r0pu_l2l3(r);x0pu_h0l1(r);x0pu_h0l2(r);x0pu_h0l3(r);x0pu_l1l2(r);x0pu_l1l3(r);x0pu_l2l3(r);l0pu_h0l1(r);l0pu_h0l2(r);l0pu_h0l3(r);l0pu_l1l2(r);l0pu_l1l3(r);l0pu_l2l3(r);xtor0_h0(r);xtor0_l1(r);xtor0_l2(r);xtor0_l3(r);r0pu_h0(r);r0pu_l1(r);r0pu_l2(r);r0pu_l3(r);x0pu_h0(r);x0pu_l1(r);x0pu_l2(r);x0pu_l3(r);l0pu_h0(r);l0pu_l1(r);l0pu_l2(r);l0pu_l3(r);gm1(r);ukrtapmin_h0l1(r);ukrtapmin_h0l2(r);ukrtapmin_h0l3(r);ukrtapmin_l1l2(r);ukrtapmin_l1l3(r);ukrtapmin_l2l3(r);xtortapmin_h0l1(r);xtortapmin_h0l2(r);xtortapmin_h0l3(r);xtortapmin_l1l2(r);xtortapmin_l1l3(r);xtortapmin_l2l3(r);r1putapmin_h0l1(r);r1putapmin_h0l2(r);r1putapmin_h0l3(r);r1putapmin_l1l2(r);r1putapmin_l1l3(r);r1putapmin_l2l3(r);x1putapmin_h0l1(r);x1putapmin_h0l2(r);x1putapmin_h0l3(r);x1putapmin_l1l2(r);x1putapmin_l1l3(r);x1putapmin_l2l3(r);ukrtapmax_h0l1(r);ukrtapmax_h0l2(r);ukrtapmax_h0l3(r);ukrtapmax_l1l2(r);ukrtapmax_l1l3(r);ukrtapmax_l2l3(r);xtortapmax_h0l1(r);xtortapmax_h0l2(r);xtortapmax_h0l3(r);xtortapmax_l1l2(r);xtortapmax_l1l3(r);xtortapmax_l2l3(r);r1putapmax_h0l1(r);r1putapmax_h0l2(r);r1putapmax_h0l3(r);r1putapmax_l1l2(r);r1putapmax_l1l3(r);r1putapmax_l2l3(r);x1putapmax_h0l1(r);x1putapmax_h0l2(r);x1putapmax_h0l3(r);x1putapmax_l1l2(r);x1putapmax_l1l3(r);x1putapmax_l2l3(r);xtor0tapmin_h0l1(r);xtor0tapmin_h0l2(r);xtor0tapmin_h0l3(r);xtor0tapmin_l1l2(r);xtor0tapmin_l1l3(r);xtor0tapmin_l2l3(r);r0putapmin_h0l1(r);r0putapmin_h0l2(r);r0putapmin_h0l3(r);r0putapmin_l1l2(r);r0putapmin_l1l3(r);r0putapmin_l2l3(r);x0putapmin_h0l1(r);x0putapmin_h0l2(r);x0putapmin_h0l3(r);x0putapmin_l1l2(r);x0putapmin_l1l3(r);x0putapmin_l2l3(r);xtor0tapmax_h0l1(r);xtor0tapmax_h0l2(r);xtor0tapmax_h0l3(r);xtor0tapmax_l1l2(r);xtor0tapmax_l1l3(r);xtor0tapmax_l2l3(r);r0putapmax_h0l1(r);r0putapmax_h0l2(r);r0putapmax_h0l3(r);r0putapmax_l1l2(r);r0putapmax_l1l3(r);r0putapmax_l2l3(r);x0putapmax_h0l1(r);x0putapmax_h0l2(r);x0putapmax_h0l3(r);x0putapmax_l1l2(r);x0putapmax_l1l3(r);x0putapmax_l2l3(r);vecgrp(a);aFrolich(r);bFrolich(r);cFrolich(r);xsatFrolich(r);mseFrolich(r);pT_0(a);pT_1(a);pT_2(a);pT_3(a)
+  40;C;Tr4 probe type;;0;;;MAN;YN;YN;YN;YN;FOA;;;-2;-2;-2;-2;2;2;2;2;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;3;3;0;0;0;20;10;5;2;110;33;10;0.4;10;12;14;6;9;7;40;25;12;15;8;6;3;3;3;3;0;0;0;0;0;0;1;1;1;1;0;0;0;0;3;3;3;3;3;3;0;0;0;0;0;0;3;3;3;3;0;0;0;0;0;0;0;0;25;0.01;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;10;1.1;0;0;10;0;1796228011;0;0;0;0;0;0;0;0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;0.4;0.5;0.6;0.3;0.4;0.3;24.97999;23.97916;23.3119;19.97498;22.47777;23.3119;0.004;0.005;0.006;0.003;0.004;0.003;0.099919;0.119895;0.139871;0.059924;0.089911;0.069935;0.099919;0.119895;0.139871;0.059924;0.089911;0.069935;0;0;0;0;9999999;9999999;9999999;9999999;0;0;0;0;0.03;0.03;0.03;0.03;0.03;0.03;0.03;0.03;-0;9999999;9999999;9999999;9999999;9999999;9999999;0;0;0;0;0;0;0.03;0.03;0.03;0.03;0.03;0.03;0.03;0.03;0.03;0.03;0.03;0.03;9999999;9999999;9999999;9999999;0;0;0;0;0.03;0.03;0.03;0.03;0.03;0.03;0.03;0.03;0;0;0;0;0;0;0;9999999;9999999;9999999;9999999;9999999;9999999;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;9999999;9999999;9999999;9999999;9999999;9999999;0;0;0;0;0;0;0;0;0;0;0;0;9999999;9999999;9999999;9999999;9999999;9999999;0;0;0;0;0;0;0;0;0;0;0;0;9999999;9999999;9999999;9999999;9999999;9999999;0;0;0;0;0;0;0;0;0;0;0;0;YN0yn0yn0yn0;0;0;0;0;0;-2.0 % <= pT <= 2.0 %;-2.0 % <= pT <= 2.0 %;-2.0 % <= pT <= 2.0 %;-2.0 % <= pT <= 2.0 %

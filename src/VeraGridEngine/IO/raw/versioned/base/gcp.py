@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""Machine capability curves: POM 33 §11.21.1; DataFormats 35/36.
+"""Machine capability curves.
 
 The 33 GCAP file has no change header and may imply a point at zero power.
 The 35 REGC file has an IC,REV header and requires at least two explicit points.

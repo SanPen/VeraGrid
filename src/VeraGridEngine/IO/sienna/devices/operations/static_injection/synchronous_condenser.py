@@ -15,6 +15,10 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.unit_system import SiennaUnitSystem
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
 
 class SiennaSynchronousCondenser(SiennaSchemaModel):
     """Expose every declared SynchronousCondenser property through fixed slots."""
@@ -46,8 +50,6 @@ def parse_sienna_synchronous_condenser(data: dict[str, Any]) -> SiennaSynchronou
     :return: Typed SynchronousCondenser object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
     return SiennaSynchronousCondenser(id=get_required_value(data, 'id', 'SynchronousCondenser'), name=get_required_value(data, 'name', 'SynchronousCondenser'), available=get_required_value(data, 'available', 'SynchronousCondenser'), bus=get_required_value(data, 'bus', 'SynchronousCondenser'), reactive_power=get_required_value(data, 'reactive_power', 'SynchronousCondenser'), rating=get_required_value(data, 'rating', 'SynchronousCondenser'), reactive_power_limits=None if data.get('reactive_power_limits', None) is None else parse_sienna_min_max(data.get('reactive_power_limits', None)), base_power=get_required_value(data, 'base_power', 'SynchronousCondenser'), power_units=parse_sienna_unit_system(get_required_value(data, 'power_units', 'SynchronousCondenser')), active_power_losses=data.get('active_power_losses', None), dynamic_injector=data.get('dynamic_injector', None))
 
 def sienna_synchronous_condenser_to_json(value: SiennaSynchronousCondenser) -> dict[str, Any]:
@@ -56,6 +58,4 @@ def sienna_synchronous_condenser_to_json(value: SiennaSynchronousCondenser) -> d
     :param value: Typed SynchronousCondenser object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
     return {'id': value.id, 'name': value.name, 'available': value.available, 'bus': value.bus, 'reactive_power': value.reactive_power, 'rating': value.rating, 'reactive_power_limits': None if value.reactive_power_limits is None else sienna_min_max_to_json(value.reactive_power_limits), 'base_power': value.base_power, 'power_units': sienna_unit_system_to_json(value.power_units), 'active_power_losses': value.active_power_losses, 'dynamic_injector': value.dynamic_injector}

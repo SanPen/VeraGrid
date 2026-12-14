@@ -76,7 +76,7 @@ def test_jacobian_ptdf_is_opt_in():
     """The Jacobian PTDF path is opt-in and produces a usable matrix."""
     fname = os.path.join('data', 'grids', 'PGOC_6bus.gridcal')
     main_circuit = gce.FileOpen(fname).open()
-    nc = gce.compile_numerical_circuit_at(main_circuit)
+    nc = gce.compile_numerical_circuit_at(main_circuit, scn_idx=0)
 
     legacy = LinearAnalysis(nc=nc)
     explicit_legacy = LinearAnalysis(nc=nc, use_jacobian_ptdf=False)
@@ -116,7 +116,7 @@ def test_ptdf_ieee14_definition():
         simulation.run()
 
         # compute the PTDF by the definition: PTDF(i, j) = (flow base(i) - modified flow(i)) / bus power increase(j)
-        nc = gce.compile_numerical_circuit_at(main_circuit, t_idx=None)
+        nc = gce.compile_numerical_circuit_at(main_circuit, scn_idx=0, t_idx=None)
         options = gce.PowerFlowOptions(solver_type=gce.SolverType.Linear)
         base_res = multi_island_pf_nc(nc=nc, options=options)
         S = nc.get_power_injections_pu()
@@ -158,7 +158,7 @@ def test_lodf_ieee14_definition() -> None:
         simulation.run()
 
         # compute the LODF by the definition: PTDF(i, j) = (flow base(i) - modified flow(i)) / flow base(i)
-        nc = gce.compile_numerical_circuit_at(main_circuit, t_idx=None)
+        nc = gce.compile_numerical_circuit_at(main_circuit, scn_idx=0, t_idx=None)
         options = gce.PowerFlowOptions(solver_type=gce.SolverType.Linear)
         base_res = multi_island_pf_nc(nc=nc, options=options)
 
@@ -247,7 +247,7 @@ def test_dcpowerflow():
         options1 = gce.ContingencyAnalysisOptions(pf_options=pf_options,
                                                   contingency_method=gce.ContingencyMethod.PowerFlow)
         cont_analysis_driver1 = gce.ContingencyAnalysisDriver(grid=main_circuit, options=options1,
-                                                              linear_multiple_contingencies=None)
+                                                              linear_multiple_contingencies=None, scn_idx=0)
         cont_analysis_driver1.run()
         print()
 
@@ -435,7 +435,7 @@ def test_mlodf() -> None:
         # Power flow initial using linear method
         linear_analysis = gce.LinearAnalysisDriver(grid=main_circuit)
         linear_analysis.run()
-        lin = LinearAnalysis(nc=gce.compile_numerical_circuit_at(main_circuit), distributed_slack=False)
+        lin = LinearAnalysis(nc=gce.compile_numerical_circuit_at(main_circuit, scn_idx=0), distributed_slack=False)
 
         Sf0 = linear_analysis.results.Sf
         Sf0red = np.array([Sf0[branchdict[t.code]] for t in main_circuit.contingencies])
@@ -467,7 +467,8 @@ def test_mlodf() -> None:
         cont_analysis_driver = gce.ContingencyAnalysisDriver(
             grid=main_circuit,
             options=options,
-            linear_multiple_contingencies=linear_multi_contingency
+            linear_multiple_contingencies=linear_multi_contingency,
+            scn_idx=0,
         )
 
         cont_analysis_driver.run()
@@ -504,7 +505,8 @@ def test_mlodf_sanpen():
         cont_analysis_driver1 = gce.ContingencyAnalysisDriver(
             grid=main_circuit,
             options=options1,
-            linear_multiple_contingencies=None
+            linear_multiple_contingencies=None,
+            scn_idx=0,
         )
 
         cont_analysis_driver1.run()
@@ -517,7 +519,7 @@ def test_mlodf_sanpen():
             contingency_groups_used=main_circuit.get_contingency_groups()
         )
 
-        lin = LinearAnalysis(nc=gce.compile_numerical_circuit_at(main_circuit))
+        lin = LinearAnalysis(nc=gce.compile_numerical_circuit_at(main_circuit, scn_idx=0))
         linear_multi_contingency.compute(lin=lin)
 
         options2 = gce.ContingencyAnalysisOptions(
@@ -528,7 +530,8 @@ def test_mlodf_sanpen():
         cont_analysis_driver2 = gce.ContingencyAnalysisDriver(
             grid=main_circuit,
             options=options2,
-            linear_multiple_contingencies=linear_multi_contingency
+            linear_multiple_contingencies=linear_multi_contingency,
+            scn_idx=0,
         )
 
         cont_analysis_driver2.run()
@@ -572,7 +575,8 @@ def test_ptdf_generation_contingencies():
         cont_analysis_driver1 = gce.ContingencyAnalysisDriver(
             grid=main_circuit,
             options=options1,
-            linear_multiple_contingencies=None
+            linear_multiple_contingencies=None,
+            scn_idx=0,
         )
         cont_analysis_driver1.run()
 
@@ -584,7 +588,7 @@ def test_ptdf_generation_contingencies():
             contingency_groups_used=main_circuit.get_contingency_groups()
         )
 
-        lin = LinearAnalysis(nc=gce.compile_numerical_circuit_at(main_circuit))
+        lin = LinearAnalysis(nc=gce.compile_numerical_circuit_at(main_circuit, scn_idx=0))
         linear_multi_contingency.compute(lin=lin)
 
         options2 = gce.ContingencyAnalysisOptions(
@@ -594,7 +598,8 @@ def test_ptdf_generation_contingencies():
         )
         cont_analysis_driver2 = gce.ContingencyAnalysisDriver(
             grid=main_circuit,
-            options=options2
+            options=options2,
+            scn_idx=0,
         )
         cont_analysis_driver2.run()
 
@@ -627,7 +632,7 @@ def test_lodf_single_contingencies():
 
         cont_analysis_driver1 = gce.ContingencyAnalysisDriver(grid=main_circuit,
                                                               options=options1,
-                                                              linear_multiple_contingencies=None)
+                                                              linear_multiple_contingencies=None, scn_idx=0)
         cont_analysis_driver1.run()
 
         # LODF method
@@ -636,11 +641,12 @@ def test_lodf_single_contingencies():
         linear_multi_contingency = gce.LinearMultiContingencies(grid=main_circuit,
                                                                 contingency_groups_used=main_circuit.get_contingency_groups())
 
-        lin = LinearAnalysis(nc=gce.compile_numerical_circuit_at(main_circuit))
+        lin = LinearAnalysis(nc=gce.compile_numerical_circuit_at(main_circuit, scn_idx=0))
         linear_multi_contingency.compute(lin=lin)
         options2 = gce.ContingencyAnalysisOptions(pf_options=pf_options, contingency_method=gce.ContingencyMethod.Linear)
         cont_analysis_driver2 = gce.ContingencyAnalysisDriver(grid=main_circuit,
-                                                              options=options2)  # linear_multiple_contingencies=linear_multi_contingency)
+                                                              options=options2,
+                                                              scn_idx=0)
         cont_analysis_driver2.run()
 
     ok = np.allclose(cont_analysis_driver1.results.Sf, cont_analysis_driver2.results.Sf, atol=1e-1)
@@ -681,12 +687,12 @@ def test_generation_contingencies_powerflow():
         options1 = gce.ContingencyAnalysisOptions(pf_options=pf_options,
                                                   contingency_method=gce.ContingencyMethod.PowerFlow)
         cont_analysis_driver1 = gce.ContingencyAnalysisDriver(grid=main_circuit, options=options1,
-                                                              linear_multiple_contingencies=None)
+                                                              linear_multiple_contingencies=None, scn_idx=0)
         cont_analysis_driver1.run()
 
         # DC power flow
         main_circuit = gce.FileOpen(case['orig']).open()
-        nc = gce.compile_numerical_circuit_at(main_circuit, t_idx=None)
+        nc = gce.compile_numerical_circuit_at(main_circuit, scn_idx=0, t_idx=None)
 
         for index, change in case['cont_index_change'].items():
             main_circuit.generators[index].P *= change
@@ -729,7 +735,7 @@ def test_compensated_ptdf():
         linear_multi_contingency = gce.LinearMultiContingencies(grid=main_circuit,
                                                                 contingency_groups_used=main_circuit.get_contingency_groups())
 
-        lin = LinearAnalysis(nc=gce.compile_numerical_circuit_at(main_circuit))
+        lin = LinearAnalysis(nc=gce.compile_numerical_circuit_at(main_circuit, scn_idx=0))
         linear_multi_contingency.compute(lin=lin)
 
         main_circuit_raw = gce.FileOpen(case['orig']).open()
@@ -742,7 +748,7 @@ def test_compensated_ptdf():
         linear_analysis_raw = gce.LinearAnalysisDriver(grid=main_circuit_raw)
         linear_analysis_raw.run()
 
-        nc = gce.compile_numerical_circuit_at(main_circuit)
+        nc = gce.compile_numerical_circuit_at(main_circuit, scn_idx=0)
         cnt = linear_multi_contingency.multi_contingencies[0]
 
         # TODO: Magia que no sé porqué funciona (Santiago)
@@ -797,7 +803,7 @@ def test_ptdf_contingencies_powerflow():
                 contingency_groups_used=main_circuit.get_contingency_groups()
             )
 
-            lin = LinearAnalysis(nc=gce.compile_numerical_circuit_at(main_circuit))
+            lin = LinearAnalysis(nc=gce.compile_numerical_circuit_at(main_circuit, scn_idx=0))
             linear_multi_contingency.compute(lin=lin)
 
             # DC power flow method with ContingencyAnalysisDriver
@@ -806,7 +812,7 @@ def test_ptdf_contingencies_powerflow():
             options1 = gce.ContingencyAnalysisOptions(pf_options=pf_options,
                                                       contingency_method=gce.ContingencyMethod.Linear)
             cont_analysis_driver1 = gce.ContingencyAnalysisDriver(grid=main_circuit, options=options1,
-                                                                  linear_multiple_contingencies=linear_multi_contingency)
+                                                                  linear_multiple_contingencies=linear_multi_contingency, scn_idx=0)
             cont_analysis_driver1.run()
 
             line_cnt = []
@@ -838,7 +844,7 @@ def test_ptdf_contingencies_powerflow():
             options1 = gce.ContingencyAnalysisOptions(pf_options=pf_options,
                                                       contingency_method=gce.ContingencyMethod.PowerFlow)
             cont_analysis_driver1 = gce.ContingencyAnalysisDriver(grid=main_circuit, options=options1,
-                                                                  linear_multiple_contingencies=None)
+                                                                  linear_multiple_contingencies=None, scn_idx=0)
             cont_analysis_driver1.run()
 
             line_cnt = ''

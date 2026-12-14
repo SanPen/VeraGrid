@@ -7,7 +7,7 @@ from typing import Dict, Union, Tuple, TYPE_CHECKING
 from VeraGridEngine.Devices.Diagrams.base_diagram import BaseDiagram
 from VeraGridEngine.Devices.Diagrams.graphic_location import GraphicLocation
 from VeraGridEngine.Devices.Diagrams.map_location import MapLocation
-from VeraGridEngine.enumerations import DiagramType
+from VeraGridEngine.enumerations import DiagramType, DeviceType
 from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.enumerations import Colormaps
 
@@ -25,17 +25,20 @@ class MapDiagram(BaseDiagram):
         'start_level',
         'longitude',
         'latitude',
+        'show_substation_names',
+        'map_layers',
+        'automatic_device_scaling',
     )
 
     def __init__(self, idtag: Union[None, str] = None, name: str = '',
                  tile_source: str = '', start_level: int = 11,
                  longitude: float = -15.41, latitude: float = 40.11,
                  use_flow_based_width: bool = False,
-                 min_branch_width: int = 1.0,
-                 max_branch_width=5,
-                 min_bus_width=1.0,
-                 max_bus_width=20,
-                 arrow_size=20,
+                 min_branch_width: float = 1.0,
+                 max_branch_width: float = 5,
+                 min_bus_width: float = 1.0,
+                 max_bus_width: float = 20,
+                 arrow_size: float = 20,
                  palette: Colormaps = Colormaps.VeraGrid,
                  default_bus_voltage: float = 10) -> None:
         """
@@ -58,15 +61,18 @@ class MapDiagram(BaseDiagram):
                              palette=palette,
                              default_bus_voltage=default_bus_voltage)
 
-        self.tile_source = tile_source
+        self.tile_source: str = tile_source
 
-        self.start_level = start_level
+        self.start_level: int = start_level
 
-        self.longitude = longitude  # longitude
+        self.longitude: float = longitude  # longitude
 
-        self.latitude = latitude  # latitude
+        self.latitude: float = latitude  # latitude
+        self.show_substation_names: bool = False
+        self.map_layers: int = 63
+        self.automatic_device_scaling: bool = True
 
-    def copy(self, obj_dict: Dict[str, Dict[str, ALL_DEV_TYPES]] | None = None) -> "MapDiagram":
+    def copy(self, obj_dict: Dict[str, Dict[str, ALL_DEV_TYPES]] | Dict[str | DeviceType, Dict[str, ALL_DEV_TYPES]] | None = None) -> "MapDiagram":
         """
         Copy the map diagram layout while treating API objects as pointers.
         """
@@ -75,6 +81,9 @@ class MapDiagram(BaseDiagram):
         cpy.start_level = self.start_level
         cpy.longitude = self.longitude
         cpy.latitude = self.latitude
+        cpy.show_substation_names = self.show_substation_names
+        cpy.map_layers = self.map_layers
+        cpy.automatic_device_scaling = self.automatic_device_scaling
         return cpy
 
     def get_data_dict(self) -> Dict[str, Union[str, int, float, Dict[str, Union[GraphicLocation, MapLocation]]]]:
@@ -87,6 +96,9 @@ class MapDiagram(BaseDiagram):
         data['start_level'] = self.start_level
         data['longitude'] = self.longitude
         data['latitude'] = self.latitude
+        data['show_substation_names'] = self.show_substation_names
+        data['map_layers'] = self.map_layers
+        data['automatic_device_scaling'] = self.automatic_device_scaling
         return data
 
     def set_center(self) -> None:
@@ -107,9 +119,12 @@ class MapDiagram(BaseDiagram):
         count = 0
         for dev_tpe_str, points_group in self.data.items():
             for idtag, location in points_group.locations.items():
-                lon += location.longitude
-                lat += location.latitude
-                count += 1
+                if isinstance(location, MapLocation):
+                    lon += location.longitude
+                    lat += location.latitude
+                    count += 1
+                else:
+                    pass
 
         if count > 0:
             lat /= count
@@ -133,3 +148,6 @@ class MapDiagram(BaseDiagram):
         self.start_level = data.get('start_level', 11)
         self.longitude = data.get('longitude', -15.41)
         self.latitude = data.get('latitude', 40.11)
+        self.show_substation_names = data.get('show_substation_names', False)
+        self.map_layers = data.get('map_layers', 63)
+        self.automatic_device_scaling = data.get('automatic_device_scaling', True)

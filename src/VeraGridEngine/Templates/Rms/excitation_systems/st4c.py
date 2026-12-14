@@ -11,7 +11,7 @@ from enum import Enum
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
-from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _esst3a_fex
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import esst3a_fex
 from VeraGridEngine.Templates.Rms.excitation_systems.self_feedback_exciter import ExcitationLimiterLocation
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
@@ -207,7 +207,7 @@ def build_st4c_template(vf: VarFactory, name: str | None = None,
     imag: Expr = kp*(sine*(vr-xl*ii)+cosine*(vi+xl*ir))+ki*ir
     potential_expression: Expr = sym.sqrt(real**2+imag**2) if p.source == CompoundExcitationSource.TERMINAL else kp
     potential: Var = c.algebraic('PotentialPu',potential_expression,potential_expression)
-    supply_expression: Expr = sym.min(vbmax,potential*_esst3a_fex(sym.safe_divide(kc*current,potential,1.)))
+    supply_expression: Expr = sym.min(vbmax,potential*esst3a_fex(sym.safe_divide(kc*current,potential,1.)))
     supply: Var = c.algebraic('SupplyPu',supply_expression,supply_expression)
     bridge0: Expr = field0/supply
     feedback0: Expr = sym.min(vgmax,kg*bridge0)

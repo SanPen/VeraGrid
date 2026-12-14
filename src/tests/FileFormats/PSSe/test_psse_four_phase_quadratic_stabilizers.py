@@ -109,7 +109,7 @@ def test_pss2c_connected_power_hysteresis_runtime_transitions() -> None:
         ' -1 0 0 .1 /',' .08 .04 0 .1 /')
     assert case.add_auxiliary(parse_dyr(controller,version=35))
     grid = psse_to_veragrid(case,logger=Logger())
-    power_flow_results = power_flow(grid=grid)
+    power_flow_results = power_flow(grid=grid, scn_idx=0)
     assert power_flow_results.converged
     problem: RmsProblemDae = RmsProblemDae(grid=grid,options=RmsOptions(),pf_results=power_flow_results)
     problem.set_events_group(rms_events_group=RmsEventsGroup())

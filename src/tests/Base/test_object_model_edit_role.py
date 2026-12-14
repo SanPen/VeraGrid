@@ -29,6 +29,7 @@ def test_object_model_returns_typed_enum_for_edit_role():
     model = ObjectsModel(objects=[generator],
                          property_list=[prop],
                          time_index=None,
+                         scn_idx=0,
                          parent=view,
                          editable=True)
 
@@ -53,6 +54,7 @@ def test_object_model_returns_hosted_device_for_raw_bus_cell() -> None:
     model: ObjectsModel = ObjectsModel(objects=[generator],
                                        property_list=[prop],
                                        time_index=None,
+                                       scn_idx=0,
                                        parent=view,
                                        editable=True)
 

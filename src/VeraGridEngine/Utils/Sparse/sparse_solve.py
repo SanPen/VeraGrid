@@ -39,6 +39,7 @@ from VeraGridEngine.basic_structures import CscMat, Logger, Vec, Mat, CxVec
 from VeraGridEngine.enumerations import SparseSolver
 from VeraGridEngine.Compilers.Gslv.activation import GSLV_AVAILABLE, GSLV_UNAVAILABLE_REASON, pg
 from VeraGridEngine.Utils.Sparse import clu as clu_numba
+from VeraGridEngine.Utils.Sparse.csc_numba import Csc, all_finite_f64, csc_transpose
 from VeraGridEngine.Utils.optional_dependencies import optional_dependency_failure
 from VeraGridEngine.Utils.NumericalMethods.emt_sparse_superlu_backend import SuperLUSparseBackendProvider
 from VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface import (
@@ -271,7 +272,7 @@ def gmres_linsolve(A: CscMat, b: Union[Vec, Mat]) -> Union[Vec, Mat]:
 class SparseProviderLinearSolver:
     """Bind one provider with separate legacy one-shot and phase-resident entry points."""
 
-    __slots__ = ("_provider", "_factorization_manager")
+    __slots__ = ("_provider", "_factorization_manager", "_last_gauge_scales")
 
     def __init__(self, provider: SparseLinearSolverBackendProvider) -> None:
         """Retain selection without creating native state until the first resident solve.
@@ -281,6 +282,7 @@ class SparseProviderLinearSolver:
         """
         self._provider: SparseLinearSolverBackendProvider = provider
         self._factorization_manager: SparseFactorizationManager | None = None
+        self._last_gauge_scales: tuple[Vec, Vec] | None = None
 
     def __call__(self, A: spmatrix, b: Vec) -> Vec:
         """Keep unrelated get_linear_solver consumers on their historical one-shot path.
@@ -304,13 +306,31 @@ class SparseProviderLinearSolver:
                 or rhs.shape[0] != matrix.shape[0] or np.iscomplexobj(matrix.data) or np.iscomplexobj(rhs)):
             raise ValueError("Resident sparse LU requires a real square system and matching vector")
         else:
-            system: CscMat = csc_matrix(matrix, dtype=np.float64, copy=False)
-            if not system.has_canonical_format:
-                system = system.copy()
-                system.sum_duplicates()
-                system.sort_indices()
+            if isinstance(matrix, Csc):
+                if self._provider.get_solver_type() != SparseSolver.CLU_Numba:
+                    system: CscMat | Csc = csc_matrix(
+                        (np.asarray(matrix.data, dtype=np.float64), matrix.indices, matrix.indptr),
+                        shape=matrix.shape,
+                        copy=False,
+                    )
+                elif matrix.dtype != np.float64:
+                    system = Csc(
+                        matrix.shape[0],
+                        matrix.shape[1],
+                        matrix.indptr,
+                        matrix.indices,
+                        np.asarray(matrix.data, dtype=np.float64),
+                    )
+                else:
+                    system = matrix
             else:
-                pass
+                system = csc_matrix(matrix, dtype=np.float64, copy=False)
+                if not system.has_canonical_format:
+                    system = system.copy()
+                    system.sum_duplicates()
+                    system.sort_indices()
+                else:
+                    pass
             if self._factorization_manager is None:
                 # Own the snapshot: caller edits must not silently mutate resident coefficients.
                 owned_matrix: CscMat = system.copy()
@@ -348,13 +368,13 @@ class SparseProviderLinearSolver:
                 raise ValueError("Retained sparse LU requires a matching real vector")
             else:
                 # Non-finite input cannot leave an apparently eligible phase.
-                if not np.all(np.isfinite(rhs)):
+                if not all_finite_f64(rhs):
                     manager.invalidate()
                     raise RuntimeError("Retained sparse solve received non-finite RHS")
                 else:
                     right_hand_side: Vec = np.ascontiguousarray(rhs, dtype=np.float64)
                     solution: Vec = manager.solve(right_hand_side)
-                    if np.all(np.isfinite(solution)):
+                    if all_finite_f64(solution):
                         return solution.copy()
                     else:
                         # The manager already invalidated its non-finite output.
@@ -365,6 +385,7 @@ class SparseProviderLinearSolver:
 
         :return: None.
         """
+        self._last_gauge_scales = None
         if self._factorization_manager is not None:
             self._factorization_manager.invalidate()
         else:
@@ -532,13 +553,22 @@ def solve_sparse_system_once(matrix: spmatrix, rhs: Vec,
     :return: Newly owned correction, or NaNs after numerical factorization failure.
     """
     if linear_solver is None and (provider is None or provider.get_solver_type() == SparseSolver.SuperLU):
-        solution: Vec = scipy_spsolve(matrix, rhs)
+        if isinstance(matrix, Csc):
+            solution: Vec = CluNumbaSparseBackendProvider().solve_once(matrix, rhs)
+        else:
+            solution = scipy_spsolve(matrix, rhs)
     else:
         try:
             if linear_solver is not None:
                 solution = linear_solver.solve(matrix, rhs)
             elif provider is not None:
-                solution = provider.solve_once(matrix, rhs)
+                solve_mat: spmatrix | Csc = (
+                    csc_matrix((np.asarray(matrix.data, dtype=np.float64), matrix.indices, matrix.indptr),
+                               shape=matrix.shape, copy=False)
+                    if (isinstance(matrix, Csc) and provider.get_solver_type() != SparseSolver.CLU_Numba)
+                    else matrix
+                )
+                solution = provider.solve_once(solve_mat, rhs)
             else:
                 solution = scipy_spsolve(matrix, rhs)
         except RuntimeError:
@@ -579,7 +609,16 @@ def safe_spsolve(system_matrix: csc_matrix,
         except ValueError:
             solution = None
 
-    if solution is None:
+    if solution is not None and not np.all(np.isfinite(solution)):
+        if logger is not None:
+            logger.add_error(msg="Short-circuit solve produced non-finite values",
+                             device=context,
+                             value=fault_impedance,
+                             expected_value="Finite solution")
+        else:
+            pass
+        return None
+    elif solution is None or (solution.size > 0 and float(np.max(np.abs(solution))) > 1.0e15):
         if logger is not None:
             logger.add_error(msg="Short-circuit matrix is singular",
                              device=context,
@@ -589,17 +628,7 @@ def safe_spsolve(system_matrix: csc_matrix,
             pass
         return None
     else:
-        if np.all(np.isfinite(solution)):
-            return solution
-        else:
-            if logger is not None:
-                logger.add_error(msg="Short-circuit solve produced non-finite values",
-                                 device=context,
-                                 value=fault_impedance,
-                                 expected_value="Finite solution")
-            else:
-                pass
-            return None
+        return solution
 
 
 class SparseFactorizationManager:
@@ -617,13 +646,20 @@ class SparseFactorizationManager:
         :param backend_provider: Selected provider, or the existing SuperLU default.
         :return: None.
         """
-        self._base_matrix: CscMat = base_matrix
         self._provider: SparseLinearSolverBackendProvider = (
             SuperLUSparseBackendProvider() if backend_provider is None else backend_provider)
-        self._backend: SparseLinearSolverBackend = self._provider.create_backend(base_matrix, base_data)
-        self._analysis_handle: object | None = None
+        if isinstance(base_matrix, Csc) and self._provider.get_solver_type() != SparseSolver.CLU_Numba:
+            self._base_matrix = csc_matrix(
+                (base_data, base_matrix.indices, base_matrix.indptr),
+                shape=base_matrix.shape,
+                copy=False,
+            )
+        else:
+            self._base_matrix = base_matrix
+        self._backend: SparseLinearSolverBackend = self._provider.create_backend(self._base_matrix, base_data)
+        self._analysis_handle: Any | None = None
         self._cached_handle: SparseLinearFactorizationHandle | None = None
-        self._solution_buffer: Vec = np.zeros(int(base_matrix.shape[1]), dtype=np.float64)
+        self._solution_buffer: Vec = np.zeros(int(self._base_matrix.shape[1]), dtype=np.float64)
         # Count successful work separately from attempts, including failed native calls.
         self._stats: dict[str, float] = dict(numeric_factorizations=0.0, numeric_refactorizations=0.0,
             factorization_attempts=0.0, refactor_attempts=0.0, refactor_failures=0.0,
@@ -631,7 +667,7 @@ class SparseFactorizationManager:
             fallback_solves=0.0, pattern_rebuilds=0.0)
         self._retired_backend_stats: dict[str, float] = dict()
         if self._backend.supports_symbolic_analysis_reuse():
-            self._analysis_handle = self._backend.analyze(base_matrix)
+            self._analysis_handle = self._backend.analyze(self._base_matrix)
         else:
             pass
 
@@ -673,10 +709,16 @@ class SparseFactorizationManager:
             # Commit a new pattern only after all its owners are ready; a failed
             # backend/analysis must never pair new coefficients with an old backend.
             self.invalidate()
-            updated_matrix: CscMat = matrix.copy()
+            if isinstance(matrix, Csc) and self._provider.get_solver_type() != SparseSolver.CLU_Numba:
+                updated_matrix: CscMat | Csc = csc_matrix(
+                    (np.asarray(matrix.data, dtype=np.float64).copy(), matrix.indices.copy(), matrix.indptr.copy()),
+                    shape=matrix.shape,
+                )
+            else:
+                updated_matrix = matrix.copy()
             updated_backend: SparseLinearSolverBackend = self._provider.create_backend(
                 updated_matrix, updated_matrix.data)
-            updated_analysis: object | None
+            updated_analysis: Any | None
             if updated_backend.supports_symbolic_analysis_reuse():
                 updated_analysis = updated_backend.analyze(updated_matrix)
             else:
@@ -742,7 +784,7 @@ class SparseFactorizationManager:
                 self.invalidate()
                 raise
             else:
-                if np.all(np.isfinite(self._solution_buffer)):
+                if all_finite_f64(self._solution_buffer):
                     self._stats["solve_calls"] += 1.0
                 else:
                     self.invalidate()
@@ -897,7 +939,7 @@ class CluSparseBackend(SparseLinearSolverBackend):
         """
         return True
 
-    def factorize(self, matrix: CscMat, analysis_handle: object | None) -> SparseLinearFactorizationHandle:
+    def factorize(self, matrix: CscMat, analysis_handle: Any | None) -> SparseLinearFactorizationHandle:
         """Build full numeric factors, selecting fresh pivots for an existing pattern.
 
         :param matrix: Current stable shell already bound to this backend.
@@ -931,7 +973,7 @@ class CluSparseBackend(SparseLinearSolverBackend):
         else:
             return CluFactorizationHandle(self, self._factorizer, self._matrix)
 
-    def refactor_numeric(self, matrix: CscMat, analysis_handle: object | None,
+    def refactor_numeric(self, matrix: CscMat, analysis_handle: Any | None,
                          previous_factorization: SparseLinearFactorizationHandle | None) -> SparseLinearFactorizationHandle | None:
         """Replay native pivots without deciding whether coefficients have changed.
 
@@ -1068,6 +1110,40 @@ class CluNumbaSparseBackend(CluSparseBackend):
         """
         return True
 
+    def factorize(self, matrix: CscMat | Csc, analysis_handle: Any | None) -> SparseLinearFactorizationHandle:
+        """Build full numeric factors, selecting fresh pivots for an existing pattern.
+
+        :param matrix: Current stable shell already bound to this backend.
+        :param analysis_handle: Unused; CLU_Numba owns its symbolic analysis.
+        :return: Handle for a successful current-matrix factorization.
+        :raises RuntimeError: If factorization fails.
+        """
+        if isinstance(self._matrix, Csc):
+            if self._factorizer is None:
+                m: int = int(self._matrix.shape[0])
+                n: int = int(self._matrix.shape[1])
+                ones: Vec = np.ones(self._matrix.indices.shape[0], dtype=np.float64)
+                _, _, tp, ti, _ = csc_transpose(m, n, self._matrix.indptr, self._matrix.indices, ones)
+                symmetric_pattern: bool = (
+                    np.array_equal(self._matrix.indptr, tp)
+                    and np.array_equal(self._matrix.indices, ti)
+                )
+                self._factorizer = self.create_factorizer(self._matrix, symmetric_pattern)
+                status: Any = self._factorizer.factorize()
+                if self.is_success(status):
+                    self._analyses += 1
+                else:
+                    pass
+            else:
+                status = self.repivot(self._factorizer)
+            if not self.is_success(status):
+                self._factorizer = None
+                raise RuntimeError("CLU_Numba factorization failed: " + self.status_text(status))
+            else:
+                return CluFactorizationHandle(self, self._factorizer, self._matrix)
+        else:
+            return super().factorize(matrix, analysis_handle)
+
     def create_factorizer(self, matrix: CscMat, symmetric_pattern: bool) -> Any:
         """Create the Numba factorizer bound to the live CSC buffers.
 
@@ -1135,6 +1211,30 @@ class CluNumbaSparseBackendProvider(SparseLinearSolverBackendProvider):
         :return: Empty text; the provider is always available.
         """
         return ""
+
+    def solve_once(self, matrix: spmatrix | Csc, rhs: Vec) -> Vec:
+        """Solve one sparse linear system with ``CLU_Numba`` without copying through SciPy when given ``Csc``.
+
+        :param matrix: Square sparse system matrix.
+        :param rhs: Right-hand side vector.
+        :return: Solution vector.
+        """
+        if isinstance(matrix, Csc):
+            system: Csc = matrix.copy() if matrix.dtype == np.float64 else Csc(
+                matrix.shape[0],
+                matrix.shape[1],
+                matrix.indptr.copy(),
+                matrix.indices.copy(),
+                np.asarray(matrix.data, dtype=np.float64).copy(),
+            )
+            backend: SparseLinearSolverBackend = self.create_backend(system, system.data)
+            right_hand_side: Vec = np.ascontiguousarray(rhs, dtype=np.float64).ravel()
+            solution: Vec = np.zeros(int(system.shape[0]), dtype=np.float64)
+            handle: SparseLinearFactorizationHandle = backend.factorize(system, None)
+            handle.solve_into(right_hand_side, solution)
+            return solution
+        else:
+            return super().solve_once(matrix, rhs)
 
     def create_backend(self, base_matrix: CscMat, base_data: Vec) -> SparseLinearSolverBackend:
         """Create phase-local Numba CLU ownership.
@@ -1235,7 +1335,7 @@ class PardisoSparseBackend(SparseLinearSolverBackend):
         """
         return SparseSolver.Pardiso in available_sparse_solvers
 
-    def factorize(self, matrix: CscMat, analysis_handle: object | None) -> SparseLinearFactorizationHandle:
+    def factorize(self, matrix: CscMat, analysis_handle: Any | None) -> SparseLinearFactorizationHandle:
         """Perform public full factorization of current coefficients.
 
         :param matrix: Bound stable matrix with current numeric values.
@@ -1302,6 +1402,30 @@ class PardisoSparseBackendProvider(SparseLinearSolverBackendProvider):
             return ""
         else:
             return "pypardiso public solver API is not available"
+
+    def solve_once(self, matrix: spmatrix | Csc, rhs: Vec) -> Vec:
+        """Solve one sparse linear system with ``CLU_Numba`` without copying through SciPy when given ``Csc``.
+
+        :param matrix: Square sparse system matrix.
+        :param rhs: Right-hand side vector.
+        :return: Solution vector.
+        """
+        if isinstance(matrix, Csc):
+            system: Csc = matrix.copy() if matrix.dtype == np.float64 else Csc(
+                matrix.shape[0],
+                matrix.shape[1],
+                matrix.indptr.copy(),
+                matrix.indices.copy(),
+                np.asarray(matrix.data, dtype=np.float64).copy(),
+            )
+            backend: SparseLinearSolverBackend = self.create_backend(system, system.data)
+            right_hand_side: Vec = np.ascontiguousarray(rhs, dtype=np.float64).ravel()
+            solution: Vec = np.zeros(int(system.shape[0]), dtype=np.float64)
+            handle: SparseLinearFactorizationHandle = backend.factorize(system, None)
+            handle.solve_into(right_hand_side, solution)
+            return solution
+        else:
+            return super().solve_once(matrix, rhs)
 
     def create_backend(self, base_matrix: CscMat, base_data: Vec) -> SparseLinearSolverBackend:
         """Create phase-local Pardiso ownership.

@@ -941,14 +941,80 @@ class RoutingConstraintEngine:
                 segment=segment,
                 connection_geometry=connection_geometry,
         ):
-            if self.segment_intersects_other_connection(
+            if not self.segment_intersects_other_connection(
                     segment=segment,
                     obstacle_segment=obstacle_segment,
             ):
-                return False
-            else:
                 pass
+            elif routing_policy == AutomaticRoutingPolicy.ALLOW_PROPER_CROSSINGS and self._is_proper_crossing(
+                    segment=segment,
+                    obstacle_segment=obstacle_segment,
+            ):
+                pass
+            else:
+                return False
         return True
+
+    def _is_proper_crossing(
+            self,
+            segment: RoutingSegment,
+            obstacle_segment: RoutingSegmentObstacle,
+    ) -> bool:
+        """
+        Return whether two segments cross at right angles inside both of them.
+
+        Such a crossing cannot be mistaken for a joint, unlike an overlap or a
+        contact at the end of either segment.
+
+        :param segment: Segment from the active routing graph.
+        :param obstacle_segment: Point-in-time segment from another graph.
+        :return: ``True`` for a perpendicular crossing strictly inside both segments.
+        """
+        start_node: RoutingNode | None = self._graph.get_node(segment.get_start_node_id())
+        end_node: RoutingNode | None = self._graph.get_node(segment.get_end_node_id())
+        if start_node is None or end_node is None:
+            return False
+        else:
+            pass
+        start_position: RoutingPoint = start_node.get_position()
+        end_position: RoutingPoint = end_node.get_position()
+        obstacle_start: RoutingPoint = obstacle_segment.get_start_position()
+        obstacle_end: RoutingPoint = obstacle_segment.get_end_position()
+        segment_axis: RoutingAxis | None = self._geometry.derive_axis(
+            start_x=start_position.get_x(),
+            start_y=start_position.get_y(),
+            end_x=end_position.get_x(),
+            end_y=end_position.get_y(),
+        )
+        obstacle_axis: RoutingAxis | None = self._geometry.derive_axis(
+            start_x=obstacle_start.get_x(),
+            start_y=obstacle_start.get_y(),
+            end_x=obstacle_end.get_x(),
+            end_y=obstacle_end.get_y(),
+        )
+        horizontal_start: RoutingPoint
+        horizontal_end: RoutingPoint
+        vertical_start: RoutingPoint
+        vertical_end: RoutingPoint
+        if segment_axis == RoutingAxis.HORIZONTAL and obstacle_axis == RoutingAxis.VERTICAL:
+            horizontal_start, horizontal_end = start_position, end_position
+            vertical_start, vertical_end = obstacle_start, obstacle_end
+        elif segment_axis == RoutingAxis.VERTICAL and obstacle_axis == RoutingAxis.HORIZONTAL:
+            horizontal_start, horizontal_end = obstacle_start, obstacle_end
+            vertical_start, vertical_end = start_position, end_position
+        else:
+            return False
+        inside_horizontal: bool = self._is_value_inside_open_interval(
+            value=vertical_start.get_x(),
+            lower_bound=min(horizontal_start.get_x(), horizontal_end.get_x()),
+            upper_bound=max(horizontal_start.get_x(), horizontal_end.get_x()),
+        )
+        inside_vertical: bool = self._is_value_inside_open_interval(
+            value=horizontal_start.get_y(),
+            lower_bound=min(vertical_start.get_y(), vertical_end.get_y()),
+            upper_bound=max(vertical_start.get_y(), vertical_end.get_y()),
+        )
+        return inside_horizontal and inside_vertical
 
     def count_other_connection_intersections(
             self,
@@ -1054,6 +1120,7 @@ class RoutingConstraintEngine:
                 return self._spatial_index.query_segments(
                     start_position=start_node.get_position(),
                     end_position=end_node.get_position(),
+                    margin=self._geometry.get_visual_alignment_threshold(),
                 )
 
     def _orthogonal_crossing_point_belongs_to_both_segments(

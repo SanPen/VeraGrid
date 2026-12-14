@@ -23,6 +23,7 @@ from VeraGrid.Gui.PlotDialogue.qt_chart_widget import GraphsWidget
 from VeraGrid.Gui.dialog_lifecycle import exec_dialog_safely
 from VeraGrid.Gui.general_dialogues import Logger, LogsDialogue
 from VeraGrid.Gui.results_model import ResultsModel
+from VeraGridEngine.Devices.Parents.editable_device import EditableDevice
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Simulations.InputsAnalysis.inputs_analysis_driver import InputsAnalysisDriver, InputsAnalysisResults
 from VeraGridEngine.Simulations.PowerFlow.power_flow_options import PowerFlowOptions
@@ -363,7 +364,7 @@ def build_fixable_identifiers(fixable_error: FIXABLE_ERROR_TYPES) -> List[str]:
     :return: List of candidate identifiers
     """
     identifiers: List[str] = list()
-    element: object
+    element: EditableDevice | None
     if isinstance(fixable_error, FixableTransformerVtaps):
         element = fixable_error.grid_element
     else:
@@ -788,6 +789,8 @@ class GridAnalysisGUI(QtWidgets.QMainWindow):
                 self.apply_theme()
             else:
                 pass
+        elif event_tpe == QtCore.QEvent.Type.LanguageChange:
+            self.ui.retranslateUi(self)
         else:
             pass
 
@@ -1106,7 +1109,10 @@ QWidget#overviewPage QProgressBar::chunk {{
         :param result_type: Aggregation result type selected in the balance explorer
         :return: Inputs-analysis grouping key
         """
-        return self.inputs_results.get_result_aggregation(result_type)
+        if self.inputs_results is None:
+            return ""
+        else:
+            return self.inputs_results.get_result_aggregation(result_type)
 
     def update_balance_panel(self) -> None:
         """
@@ -1150,6 +1156,10 @@ QWidget#overviewPage QProgressBar::chunk {{
         :param top_n: Maximum number of traces to show
         :return: None.
         """
+        if self.inputs_results is None:
+            return
+        else:
+            pass
         aggregation: str = self.get_balance_aggregation(result_type)
         result_table = self.inputs_results.mdl(result_type)
 
@@ -1221,6 +1231,10 @@ QWidget#overviewPage QProgressBar::chunk {{
         :param top_n: Maximum number of bars to show
         :return: None.
         """
+        if self.inputs_results is None:
+            return
+        else:
+            pass
         aggregation: str = self.get_balance_aggregation(result_type)
         grouped_frame: pd.DataFrame = self.inputs_results.group_by(aggregation)
         balance_series: pd.Series = grouped_frame["P"].astype(float)
@@ -1427,7 +1441,8 @@ QWidget#overviewPage QProgressBar::chunk {{
         if self.circuit.valid_for_simulation():
             try:
                 sigma_driver: SigmaAnalysisDriver = SigmaAnalysisDriver(grid=self.circuit,
-                                                                       options=self.power_flow_options)
+                                                                       options=self.power_flow_options,
+                                                                       scn_idx=0)
                 sigma_driver.run()
                 results = sigma_driver.results
 
@@ -1731,7 +1746,10 @@ QWidget#overviewPage QProgressBar::chunk {{
 
             if message_item is None:
                 message_item = self.build_group_item(issue.message, issue.severity)
-                severity_item.appendRow([message_item] + self.build_empty_issue_columns())
+                if severity_item is not None:
+                    severity_item.appendRow([message_item] + self.build_empty_issue_columns())
+                else:
+                    pass
                 current_message_text = issue.message
             else:
                 pass
@@ -2519,7 +2537,7 @@ QWidget#overviewPage QProgressBar::chunk {{
         image_buffer.open(QtCore.QIODevice.OpenModeFlag.WriteOnly)
         self.ui.sigmaPlotWidget.grab().save(image_buffer, "PNG")
         image_buffer.close()
-        encoded_image: str = base64.b64encode(bytes(image_data)).decode("ascii")
+        encoded_image: str = base64.b64encode(image_data.data()).decode("ascii")
         return encoded_image
 
     def show_information_message(self, text: str, title: str) -> None:

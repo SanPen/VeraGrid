@@ -108,6 +108,22 @@ VeraGridEngine.Simulations.PowerFlow.NumericalMethods.powell\_fx module
    :show-inheritance:
    :undoc-members:
 
+VeraGridEngine.Simulations.PowerFlow.NumericalMethods.shunt\_droop module
+-------------------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Simulations.PowerFlow.NumericalMethods.shunt_droop
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Simulations.PowerFlow.NumericalMethods.static\_generator\_droop module
+-------------------------------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Simulations.PowerFlow.NumericalMethods.static_generator_droop
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 Module contents
 ---------------
 

@@ -24,8 +24,10 @@ Subpackages
    VeraGridEngine.Simulations.OPF
    VeraGridEngine.Simulations.PowerFlow
    VeraGridEngine.Simulations.PowerFlow3ph
+   VeraGridEngine.Simulations.ProtectionCoordination
    VeraGridEngine.Simulations.Reliability
    VeraGridEngine.Simulations.Rms
+   VeraGridEngine.Simulations.Sddp
    VeraGridEngine.Simulations.ShortCircuitStudies
    VeraGridEngine.Simulations.SigmaAnalysis
    VeraGridEngine.Simulations.SmallSignalStabilityEmt
@@ -49,6 +51,14 @@ VeraGridEngine.Simulations.driver\_template module
 --------------------------------------------------
 
 .. automodule:: VeraGridEngine.Simulations.driver_template
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Simulations.dynamic\_parameter\_results module
+-------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Simulations.dynamic_parameter_results
    :members:
    :show-inheritance:
    :undoc-members:

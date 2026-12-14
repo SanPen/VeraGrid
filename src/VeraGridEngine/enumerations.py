@@ -6,6 +6,13 @@
 from enum import Enum, IntEnum
 
 
+class IslandReferencePolicy(Enum):
+    """Choose whether an AC island needs a reference declared by the case."""
+
+    PromotePv = "PromotePv"
+    DeclaredReference = "DeclaredReference"
+
+
 class BusMode(Enum):
     """
     Bus modes
@@ -194,6 +201,7 @@ class ExternalGridMode(Enum):
 
 
 class ShuntControlMode(str, Enum):
+    code: int
     """
     Modes of operation of shunt control modes
     """
@@ -262,6 +270,7 @@ class StaticGeneratorControlMode(str, Enum):
 
 
 class GeneratorControlMode(str, Enum):
+    code: int
     """
     Modes of operation of generator control modes.
     """
@@ -301,7 +310,35 @@ class GeneratorControlMode(str, Enum):
             return s
 
 
+class SynchronousMachineModelType(Enum):
+    """Electrical state representation selected by a native machine type."""
+
+    Detailed = 'det'
+    Classical = 'cls'
+
+
+class SynchronousMachineRotorType(Enum):
+    """Native PowerFactory rotor-type selector (TypSym.iturbo).
+
+    The codes come from a PowerFactory selector dump of the nine-bus case:
+    the hydro unit (salient pole) reports 0 and the steam units report 1.
+    """
+
+    SalientPole = 0
+    RoundRotor = 1
+
+
+class SynchronousMachineSaturationType(Enum):
+    """Native PowerFactory RMS main-flux saturation selector (TypSym.isat)."""
+
+    NoneSelected = 0
+    Quadratic = 1
+    Tabular = 2
+    Exponential = 3
+
+
 class SynchronousMachineSpeedVariationMode(str, Enum):
+    code: int
     """Rotor-speed treatment in synchronous-machine stator equations."""
 
     Neglected = ("Neglected", 0)
@@ -349,6 +386,7 @@ class SynchronousMachineSpeedVariationMode(str, Enum):
 
 
 class StationControlMode(str, Enum):
+    code: int
     """Control objective used by a non-physical station controller."""
 
     Voltage = ("Voltage", 0)
@@ -390,6 +428,7 @@ class StationControlMode(str, Enum):
 
 
 class StationControlBusSelection(str, Enum):
+    code: int
     """Describe how a station controller selects its regulated bus."""
 
     Explicit = ("Explicit controlled bus", 0)
@@ -429,6 +468,7 @@ class StationControlBusSelection(str, Enum):
 
 
 class StationVoltageSetpointMode(str, Enum):
+    code: int
     """Select the voltage target used by a station controller."""
 
     StationController = ("Station Controller", 0)
@@ -468,6 +508,7 @@ class StationVoltageSetpointMode(str, Enum):
 
 
 class StationTransformerControlSide(str, Enum):
+    code: int
     """Select whether a station controller coordinates step-up transformers."""
 
     NoControl = ("None", 0)
@@ -508,6 +549,7 @@ class StationTransformerControlSide(str, Enum):
 
 
 class StationReactivePowerDistribution(str, Enum):
+    code: int
     """Describe the native station reactive-distribution selector."""
 
     AccordingToDispatchedActivePower = ("According to Dispatched Active Power", 0)
@@ -558,6 +600,7 @@ class StationReactivePowerDistribution(str, Enum):
 
 
 class ReactivePowerLimitState(str, Enum):
+    code: int
     """Describe an optional initial generator reactive-limit active set."""
 
     Unknown = ("Unknown", -2)
@@ -599,6 +642,7 @@ class ReactivePowerLimitState(str, Enum):
 
 
 class GeneratorType(str, Enum):
+    code: int
     """
     Machine type of the generator element.
     """
@@ -1800,6 +1844,20 @@ class SolutionState(Enum):
             return SolutionState.NotOptimal
 
 
+class SddpCutSelection(Enum):
+    """Select the SDDP cut-pruning rule."""
+
+    Dominance = "Dominance"
+    Level1 = "Level 1"
+
+    def __str__(self) -> str:
+        """Return the displayed selection name.
+
+        :return: Selection name.
+        """
+        return str(self.value)
+
+
 class TimeGrouping(Enum):
     """
     Time groupings enumeration
@@ -1836,8 +1894,33 @@ class ZonalGrouping(Enum):
     Zonal groupings enumeration
     """
     NoGrouping = 'No grouping'
+    BiddingZone = 'Bidding zone'
     Area = 'Area'
+    Zone = 'Zone'
+    Country = 'Country'
+    Region = 'Region'
+    Community = 'Community'
+    Municipality = 'Municipality'
+    Substation = 'Substation'
+    VoltageLevel = 'Voltage level'
     All = 'All (copper plate)'
+
+    def __str__(self) -> str:
+        """Return the enum value as text."""
+        return str(self.value)
+
+    def __repr__(self) -> str:
+        """Return the enum value representation."""
+        return str(self)
+
+
+class AncillaryServiceDirection(Enum):
+    """
+    Direction of an ancillary service reserve product.
+    """
+    Up = 'Up'
+    Down = 'Down'
+    Symmetric = 'Symmetric'
 
     def __str__(self) -> str:
         """Return the enum value as text."""
@@ -2112,6 +2195,7 @@ class AcOpfMode(Enum):
 
 
 class TapModuleControl(str, Enum):
+    code: int
     """
     Tap module control types
     """
@@ -2154,6 +2238,7 @@ class TapModuleControl(str, Enum):
 
 
 class TapPhaseControl(str, Enum):
+    code: int
     """
     Tap angle control types
     """
@@ -2197,6 +2282,7 @@ class TapPhaseControl(str, Enum):
 
 
 class ConverterControlType(str, Enum):
+    code: int
     """
     Converter control types
     """
@@ -2245,6 +2331,180 @@ class ConverterControlType(str, Enum):
         :return:
         """
         return list(enum_item.value for enum_item in cls)
+
+
+class UpfcControlMode(str, Enum):
+    _code: int
+    """Steady-state series control mode for a UPFC."""
+
+    PowerFlow = ("Power flow", 0)
+    SeriesVoltage = ("Series voltage", 1)
+
+    def __new__(cls: type, value: str, code: int) -> "UpfcControlMode":
+        """Create a named control mode with a stable numerical compiler code.
+
+        :param value: Display and serialization name.
+        :param code: Numerical control code.
+        :return: Enum member.
+        """
+        obj = str.__new__(cls, value)
+        obj._value_ = value
+        obj._code = code
+        return obj
+
+    def idx(self) -> int:
+        """Return the numerical compiler code for this control mode."""
+        return self._code
+
+    def __str__(self) -> str:
+        return self.value
+
+    def __repr__(self) -> str:
+        return str(self)
+
+    @classmethod
+    def list(cls) -> list[str]:
+        return [c.value for c in cls]
+
+
+class TcscControlMode(str, Enum):
+    _code: int
+    """Steady-state control mode for a TCSC."""
+
+    ActivePower = ("Active power", 0)
+    FixedReactance = ("Fixed reactance", 1)
+
+    def __new__(cls: type, value: str, code: int) -> "TcscControlMode":
+        """Create a named control mode with a stable numerical compiler code.
+
+        :param value: Display and serialization name.
+        :param code: Numerical control code.
+        :return: Enum member.
+        """
+        obj = str.__new__(cls, value)
+        obj._value_ = value
+        obj._code = code
+        return obj
+
+    def idx(self) -> int:
+        """Return the numerical compiler code for this control mode."""
+        return self._code
+
+    def __str__(self) -> str:
+        return self.value
+
+    def __repr__(self) -> str:
+        return str(self)
+
+    @classmethod
+    def list(cls) -> list[str]:
+        return [c.value for c in cls]
+
+
+class LccControlType(str, Enum):
+    code: int
+    """Steady-state control applied to an LCC station."""
+
+    DcVoltage = ("DC voltage", 1)
+    DcCurrent = ("DC current", 2)
+    DcPower = ("DC power", 3)
+    FiringAngle = ("Firing angle", 4)
+    ExtinctionAngle = ("Extinction angle", 5)
+    DcPowerAngleDroop = ("DC power angle droop", 6)
+
+    def __new__(cls: type, value: str, code: int) -> "LccControlType":
+        """Create a named control with a stable numerical compiler code.
+
+        :param value: Display and serialization name.
+        :param code: Numerical control code.
+        :return: Enum member.
+        """
+        obj = str.__new__(cls, value)
+        obj._value_ = value
+        obj.code = code
+        return obj
+
+    def idx(self) -> int:
+        """Return the numerical control code.
+
+        :return: Stable compiler code.
+        """
+        return self.code
+
+    def __str__(self) -> str:
+        """Return the user-facing control name.
+
+        :return: Control name.
+        """
+        return self.value
+
+
+class LccOperatingMode(str, Enum):
+    code: int
+    """Converter bridge orientation relative to the DC grid."""
+
+    Rectifier = ("Rectifier", 1)
+    Inverter = ("Inverter", -1)
+
+    def __new__(cls: type, value: str, code: int) -> "LccOperatingMode":
+        """Create an operation mode with its bridge-voltage orientation.
+
+        :param value: Display and serialization name.
+        :param code: Bridge orientation.
+        :return: Enum member.
+        """
+        obj = str.__new__(cls, value)
+        obj._value_ = value
+        obj.code = code
+        return obj
+
+    def idx(self) -> int:
+        """Return the bridge-voltage orientation.
+
+        :return: One for rectifier or minus one for inverter.
+        """
+        return self.code
+
+    def __str__(self) -> str:
+        """Return the user-facing operation name.
+
+        :return: Operation name.
+        """
+        return self.value
+
+
+class LccPole(str, Enum):
+    code: int
+    """DC pole connected to the active LCC bridge terminal."""
+
+    Positive = ("Positive", 1)
+    Negative = ("Negative", -1)
+
+    def __new__(cls: type, value: str, code: int) -> "LccPole":
+        """Create a named pole with its voltage sign.
+
+        :param value: Display and serialization name.
+        :param code: Pole sign.
+        :return: Enum member.
+        """
+        obj = str.__new__(cls, value)
+        obj._value_ = value
+        obj.code = code
+        return obj
+
+    def idx(self) -> int:
+        """Return the pole sign.
+
+        :return: One for positive or minus one for negative.
+        """
+        return self.code
+
+    def __str__(self) -> str:
+        """Return the user-facing pole name.
+
+        :return: Pole name.
+        """
+        return self.value
 
 
 class ValveEmtType(Enum):
@@ -2335,6 +2595,7 @@ class ValveInitializationState(Enum):
 
 
 class HvdcControlType(str, Enum):
+    code: int
     """
     Simple HVDC control types
     """
@@ -2422,6 +2683,7 @@ class TimeFrame(Enum):
 
 
 class ConverterFaultControlType(str, Enum):
+    code: int
     """
     Converter fault control types
     """
@@ -2741,6 +3003,7 @@ class X_Y_Z_Matrix(Enum):
 
 
 class WindingType(str, Enum):
+    code: int
     """
     Transformer windings connection types
     """
@@ -2793,6 +3056,7 @@ class WindingType(str, Enum):
 
 
 class ShuntConnectionType(str, Enum):
+    code: int
     """
     Loads, shunts, etc.. connection types
     """
@@ -2837,6 +3101,146 @@ class ShuntConnectionType(str, Enum):
         :return:
         """
         return list(enum_item.value for enum_item in cls)
+
+
+class RlcTopology(str, Enum):
+    """
+    Arrangement of the resistor, inductor and capacitor of one EMT impedance branch.
+
+    ``Parallel`` connects every selected component between the same two nodes.
+    ``Series`` connects the selected components one after the other.
+    """
+    Parallel = "Parallel"
+    Series = "Series"
+
+
+class LoadModelType(str, Enum):
+    """
+    Static load voltage-dependency model.
+    """
+    ZIP = "ZIP"
+    EXPONENTIAL = "Exponential"
+
+    def __str__(self) -> str:
+        """
+        Return the enum value as text.
+
+        :return: String representation.
+        """
+        return str(self.value)
+
+
+class EmtImpedanceEquivalent(str, Enum):
+    """
+    EMT model source of a static Load, Shunt or ControllableShunt.
+
+    ``Template`` uses the EMT template assigned to the device. The constant
+    impedance options derive the EMT model from the device's own static data
+    (Load P/Q at the PF voltage, shunt G/B), connection and PF operating point
+    at every EMT problem build, like the built-in EMT models of two-interface
+    programs such as PowerFactory ElmLod and ElmShnt. The value strings are
+    persisted, so they must not change.
+    """
+    Template = "Template"
+    ConstantZParallel = "Constant Z parallel"
+    ConstantZSeries = "Constant Z series"
+
+    def __str__(self) -> str:
+        """Return the enum value as text.
+
+        Required by the native archive: enum device properties are written
+        with ``str(value)`` and read back with ``EmtImpedanceEquivalent(text)``.
+        """
+        return str(self.value)
+
+
+class ShuntFilterLayout(str, Enum):
+    """
+    Passive network of one branch of a fixed shunt, like the layouts of PowerFactory ElmShnt.
+
+    ``NoLayout`` keeps the directly entered G/B. ``RL`` is a series R-L
+    reactor, ``C`` a capacitor, ``RLC`` a series tuned filter and ``RLCRp``
+    the series filter with ``Rp`` in parallel to its R-L part. With a layout,
+    G/B are derived from the layout at fnom. The value strings are persisted,
+    so they must not change.
+    """
+    NoLayout = "None"
+    RL = "R-L"
+    C = "C"
+    RLC = "R-L-C"
+    RLCRp = "R-L-C-Rp"
+
+    def __str__(self) -> str:
+        """
+        Return the enum value as text, as the native archive writes it.
+
+        :return: Persisted value string.
+        """
+        return str(self.value)
+
+
+class SeriesLayout(str, Enum):
+    """
+    Passive network of a two-terminal series element, like PowerFactory ElmSind and ElmScap.
+
+    ``NoLayout`` keeps the directly entered R/X. ``RL`` is a series reactor,
+    ``C`` a series capacitor and ``RLC`` both in series. With a layout, R/X
+    are materialized from the layout at the grid fBase and Sbase. The value
+    strings are persisted, so they must not change.
+    """
+    NoLayout = "None"
+    RL = "R-L"
+    C = "C"
+    RLC = "R-L-C"
+
+    def __str__(self) -> str:
+        """
+        Return the enum value as text, as the native archive writes it.
+
+        :return: Persisted value string.
+        """
+        return str(self.value)
+
+
+class SeriesLayoutInput(str, Enum):
+    """
+    Input data that sizes a series layout.
+
+    ``Physical`` uses R in ohm, L in mH and C in uF. ``Rated`` uses the
+    reactor rating Sn, uk and Pcu (ElmSind) and the capacitor reactive power
+    Q (ElmScap), both at the rated voltage Ur. The value strings are
+    persisted, so they must not change.
+    """
+    Physical = "Physical"
+    Rated = "Rated"
+
+    def __str__(self) -> str:
+        """
+        Return the enum value as text, as the native archive writes it.
+
+        :return: Persisted value string.
+        """
+        return str(self.value)
+
+
+class ShuntFilterInput(str, Enum):
+    """
+    Input data that sizes a shunt filter layout, like the input modes of PowerFactory ElmShnt.
+
+    ``Design`` uses the rated reactive power at Unom, the tuning order and the
+    quality factor at fnom. ``Layout`` uses the branch R, X and B at fnom.
+    The value strings are persisted, so they must not change.
+    """
+    Design = "Design"
+    Layout = "Layout"
+
+    def __str__(self) -> str:
+        """
+        Return the enum value as text, as the native archive writes it.
+
+        :return: Persisted value string.
+        """
+        return str(self.value)
 
 
 class ActionType(Enum):
@@ -2886,6 +3290,7 @@ class PrpCat(Enum):
     TP = 'Topology'
     PF = 'Power flow'
     PF3 = 'Power flow (unbalanced)'
+    Harmonics = 'Harmonics'
     SC = "Short Circuit"
     OPF = 'Optimal Power flow'
     CON = "Contingencies"
@@ -3015,6 +3420,7 @@ class DeviceType(Enum):
 
     TimeDevice = 'Time'
     CircuitDevice = 'Circuit'
+    ScenarioDevice = 'Scenario'
     BusDevice = 'Bus'
     BranchDevice = 'Branch'
     BranchTypeDevice = 'Branch template'
@@ -3028,6 +3434,7 @@ class DeviceType(Enum):
     HVDCLineDevice = 'HVDC Line'
     DCLineDevice = 'DC line'
     VscDevice = 'VSC'
+    LccDevice = 'LCC'
     BatteryDevice = 'Battery'
     LoadDevice = 'Load'
     CurrentInjectionDevice = 'Current injection'
@@ -3037,6 +3444,12 @@ class DeviceType(Enum):
     ShuntDevice = 'Shunt'
     ShuntLikeDevice = 'Shunt like devices'
     UpfcDevice = 'UPFC'  # unified power flow controller
+    StatcomDevice = 'STATCOM'  # static synchronous compensator
+    SvcDevice = 'SVC'  # static var compensator
+    SynchronousCompensatorDevice = 'Synchronous compensator'  # rotating synchronous condenser
+    TcscDevice = 'TCSC'  # thyristor-controlled series capacitor
+    SsscDevice = 'SSSC'  # static synchronous series compensator
+    IpfcDevice = 'IPFC'  # interline power flow controller
     ExternalGridDevice = 'External grid'
     LoadLikeDevice = 'Load like'
     BranchGroupDevice = 'Branch group'
@@ -3058,6 +3471,7 @@ class DeviceType(Enum):
     IfMeasurementDevice = 'If Measurement'
     ItMeasurementDevice = 'It Measurement'
 
+    HarmonicSpectrumDevice = 'Harmonic spectrum'
     WireDevice = 'Wire'
     UndergroundCableTypeDevice = 'Underground cable'
     DcCableTypeDevice = 'DC cable type'
@@ -3072,6 +3486,7 @@ class DeviceType(Enum):
     SubstationDevice = 'Substation'
     AreaDevice = 'Area'
     ZoneDevice = 'Zone'
+    BiddingZoneDevice = 'Bidding zone'
     CountryDevice = 'Country'
     CommunityDevice = 'Community'
     RegionDevice = 'Region'
@@ -3083,6 +3498,8 @@ class DeviceType(Enum):
     Technology = 'Technology'
     TechnologyGroup = 'Technology Group'
     TechnologyCategory = 'Technology Category'
+    AncillaryServiceDevice = 'Ancillary service'
+    AncillaryServiceOfferDevice = 'Ancillary service offer'
     Owner = 'Owner'
 
     ContingencyDevice = 'Contingency'
@@ -3092,6 +3509,13 @@ class DeviceType(Enum):
     RemedialActionGroupDevice = 'Remedial action Group'
 
     ShortCircuitEvent = 'Short circuit event'
+    OvercurrentRelayDevice = 'Overcurrent relay'
+    FuseDevice = 'Fuse'
+    RecloserDevice = 'Recloser'
+    ProtectionCoordinationPairDevice = 'Protection coordination pair'
+    ProtectionSequenceCaseDevice = 'Protection sequence case'
+    ProtectionDeviceGroupDevice = 'Protection device group'
+    ProtectionGroupMemberDevice = 'Protection group member'
 
     InvestmentDevice = 'Investment'
     InvestmentsGroupDevice = 'Investments Group'
@@ -3176,12 +3600,86 @@ class DeviceType(Enum):
         return list(enum_item.value for enum_item in cls)
 
 
+class ProtectionTimeMode(Enum):
+    """Time characteristic used by an overcurrent element."""
+    Definite = 'Definite time'
+    Inverse = 'Inverse time'
+    IECStandard = 'IEC standard inverse'
+    IECVery = 'IEC very inverse'
+    IECExtreme = 'IEC extremely inverse'
+    IECLong = 'IEC long-time inverse'
+    IECShort = 'IEC short-time inverse'
+    IEEEModerate = 'IEEE moderately inverse'
+    IEEEVery = 'IEEE very inverse'
+    IEEEExtreme = 'IEEE extremely inverse'
+
+    def __str__(self) -> str:
+        """Return the serialized timing mode.
+
+        :return: Mode value.
+        """
+        return str(self.value)
+
+
+class ProtectionResetMode(Enum):
+    """Reset behavior of an inverse-time overcurrent element."""
+    Instantaneous = 'Instantaneous reset'
+    Electromechanical = 'Electromechanical reset'
+
+    def __str__(self) -> str:
+        """Return the serialized reset mode.
+
+        :return: Reset mode value.
+        """
+        return str(self.value)
+
+
+class RecloseVoltageMode(Enum):
+    """Phase-voltage criterion for voltage-supervised reclosing."""
+    AnyPhase = 'Any phase'
+    AllPhases = 'All phases'
+
+    def __str__(self) -> str:
+        """Return the serialized voltage criterion.
+
+        :return: Criterion value.
+        """
+        return str(self.value)
+
+
+class DistanceCharacteristic(Enum):
+    """Distance relay operating characteristic."""
+    Rectangle = 'Rectangular'
+    Mho = 'Mho'
+
+    def __str__(self) -> str:
+        """Return the serialized characteristic.
+
+        :return: Characteristic value.
+        """
+        return str(self.value)
+
+
+class ProtectionCurvePreset(Enum):
+    """Tabulated time-current curves available in protection editors."""
+    Fast = 'Fast (A)'
+    Delayed = 'Delayed (D)'
+    FuseT = 'T-link fuse'
+    FuseK = 'K-link fuse'
+    ModerateInverse = 'Moderately inverse'
+    VeryInverse = 'Very inverse'
+    ExtremelyInverse = 'Extremely inverse'
+    Definite = 'Definite time (tabulated)'
+
+
 class SubObjectType(Enum):
     """
     Types of objects that act as complicated variable types
     """
     Profile = "Profile"
     GeneratorQCurve = 'Generator Q curve'
+    TimeCurrentCurve = 'Time current curve'
+    TimeVoltageCurve = 'Time voltage curve'
     LineLocations = 'Line locations'
     TapChanger = 'Tap changer'
     Array = "Array"
@@ -3308,10 +3806,13 @@ class StudyResultsType(Enum):
     Types of simulation results
     """
     PowerFlow = 'PowerFlow'
+    Harmonics3phase = 'Harmonics3phase'
     PowerFlowTimeSeries = 'PowerFlowTimeSeries'
     OptimalPowerFlow = 'PowerFlow'
     OptimalPowerFlowTimeSeries = 'PowerFlowTimeSeries'
     ShortCircuit = 'ShortCircuit'
+    ProtectionCoordination = 'ProtectionCoordination'
+    ProtectionSequence = 'ProtectionSequence'
     ContinuationPowerFlow = 'ContinuationPowerFlow'
     ContingencyAnalysis = 'ContingencyAnalysis'
     ContingencyAnalysisTimeSeries = 'ContingencyAnalysisTimeSeries'
@@ -3331,6 +3832,7 @@ class StudyResultsType(Enum):
     RmsSimulation = "RmsSimulation"
     EmtSimulation = "EmtSimulation"
     SmallSignalStability = "SmallSignalStability"
+    Sddp = "Sddp"
 
     def __str__(self) -> str:
         """Return the enum value as text."""
@@ -3490,6 +3992,7 @@ class FileType(Enum):
     DPX = "DPX"
     PWF = "PWF"
     EPC = "EPC"
+    Plexos = "PLEXOS"
     PyPsa_h5 = "PyPSA H5"
     PyPsa = "PyPsa"
     PandaPower = "Pandapower"
@@ -3856,6 +4359,50 @@ class ResultTypes(Enum):
     """
     ResultTypes
     """
+    HarmonicVoltageMagnitude = 'Harmonic voltage magnitude'
+    HarmonicVoltageAngle = 'Harmonic voltage angle'
+    HarmonicCurrentFromMagnitude = 'Harmonic branch current from'
+    HarmonicCurrentToMagnitude = 'Harmonic branch current to'
+    HarmonicCurrentFromAngle = 'Harmonic branch current angle from'
+    HarmonicCurrentToAngle = 'Harmonic branch current angle to'
+    HarmonicCurrentFromTHD = 'Harmonic branch current THD from'
+    HarmonicCurrentToTHD = 'Harmonic branch current THD to'
+    HarmonicVoltageTHD = 'Harmonic voltage THD'
+    HarmonicVoltageMagnitudeN = 'Harmonic voltage magnitude (N)'
+    HarmonicVoltageMagnitudeA = 'Harmonic voltage magnitude (A)'
+    HarmonicVoltageMagnitudeB = 'Harmonic voltage magnitude (B)'
+    HarmonicVoltageMagnitudeC = 'Harmonic voltage magnitude (C)'
+    HarmonicVoltageAngleN = 'Harmonic voltage angle (N)'
+    HarmonicVoltageAngleA = 'Harmonic voltage angle (A)'
+    HarmonicVoltageAngleB = 'Harmonic voltage angle (B)'
+    HarmonicVoltageAngleC = 'Harmonic voltage angle (C)'
+    HarmonicCurrentFromMagnitudeN = 'Harmonic branch current from (N)'
+    HarmonicCurrentFromMagnitudeA = 'Harmonic branch current from (A)'
+    HarmonicCurrentFromMagnitudeB = 'Harmonic branch current from (B)'
+    HarmonicCurrentFromMagnitudeC = 'Harmonic branch current from (C)'
+    HarmonicCurrentToMagnitudeN = 'Harmonic branch current to (N)'
+    HarmonicCurrentToMagnitudeA = 'Harmonic branch current to (A)'
+    HarmonicCurrentToMagnitudeB = 'Harmonic branch current to (B)'
+    HarmonicCurrentToMagnitudeC = 'Harmonic branch current to (C)'
+    HarmonicCurrentFromAngleN = 'Harmonic branch current angle from (N)'
+    HarmonicCurrentFromAngleA = 'Harmonic branch current angle from (A)'
+    HarmonicCurrentFromAngleB = 'Harmonic branch current angle from (B)'
+    HarmonicCurrentFromAngleC = 'Harmonic branch current angle from (C)'
+    HarmonicCurrentToAngleN = 'Harmonic branch current angle to (N)'
+    HarmonicCurrentToAngleA = 'Harmonic branch current angle to (A)'
+    HarmonicCurrentToAngleB = 'Harmonic branch current angle to (B)'
+    HarmonicCurrentToAngleC = 'Harmonic branch current angle to (C)'
+    HarmonicCurrentFromTHDN = 'Harmonic branch current THD from (N)'
+    HarmonicCurrentFromTHDA = 'Harmonic branch current THD from (A)'
+    HarmonicCurrentFromTHDB = 'Harmonic branch current THD from (B)'
+    HarmonicCurrentFromTHDC = 'Harmonic branch current THD from (C)'
+    HarmonicCurrentToTHDN = 'Harmonic branch current THD to (N)'
+    HarmonicCurrentToTHDA = 'Harmonic branch current THD to (A)'
+    HarmonicCurrentToTHDB = 'Harmonic branch current THD to (B)'
+    HarmonicCurrentToTHDC = 'Harmonic branch current THD to (C)'
+    HarmonicVoltageTHDA = 'Harmonic voltage THD (A)'
+    HarmonicVoltageTHDB = 'Harmonic voltage THD (B)'
+    HarmonicVoltageTHDC = 'Harmonic voltage THD (C)'
     # Power flow
     BusActivePower = 'P: Active power'
 
@@ -3911,6 +4458,19 @@ class ResultTypes(Enum):
     BranchReactiveCurrentToA = 'Iit: Reactive current "to" A'
     BranchReactiveCurrentToB = 'Iit: Reactive current "to" B'
     BranchReactiveCurrentToC = 'Iit: Reactive current "to" C'
+
+    BranchCurrentModuleFrom = 'Imf: Current module "from"'
+    BranchCurrentModuleFromA = 'Imf: Current module "from" A'
+    BranchCurrentModuleFromB = 'Imf: Current module "from" B'
+    BranchCurrentModuleFromC = 'Imf: Current module "from" C'
+
+    BranchCurrentAngleFrom = 'θIf: Current angle "from"'
+    BranchCurrentAngleFromA = 'θIf: Current angle "from" A'
+    BranchCurrentAngleFromB = 'θIf: Current angle "from" B'
+    BranchCurrentAngleFromC = 'θIf: Current angle "from" C'
+
+    BranchCurrentModuleTo = 'Imt: Current module "to"'
+    BranchCurrentAngleTo = 'θIt: Current angle "to"'
 
     BranchTapModule = 'm: Tap module'
     BranchTapAngle = '𝜏: Tap angle'
@@ -3970,6 +4530,17 @@ class ResultTypes(Enum):
     VscPdc = 'Vsc Pdc'
     VscVdc = 'Vsc Vdc'
     VscLoading = 'Vsc loading'
+    LccLosses = 'LCC losses'
+    LccPowerFromPositive = 'LCC power "from" positive pole'
+    LccPowerFromNegative = 'LCC power "from" negative pole'
+    LccPdc = 'LCC Pdc'
+    LccVdc = 'LCC Vdc'
+    LccPowerTo = 'LCC power "to"'
+    LccLoading = 'LCC loading'
+    LccFiringAngle = 'LCC firing angle'
+    LccOverlapAngle = 'LCC overlap angle'
+    LccExtinctionAngle = 'LCC extinction angle'
+    LccTransformerTap = 'LCC transformer tap'
 
     VscPowerTo = 'Vsc power "to"'
     VscPowerToA = 'Vsc power "to" A'
@@ -4038,6 +4609,7 @@ class ResultTypes(Enum):
     BatteryReactivePowerC = 'Battery reactive power C'
 
     BatteryInvested = 'Battery invested'
+    BatteryEnergyValue = 'Battery energy value'
 
     ShuntReactivePower = 'Shunt reactive power'
     ShuntReactivePowerA = 'Shunt reactive power A'
@@ -4054,6 +4626,10 @@ class ResultTypes(Enum):
     GenerationDelta = 'Generation deltas'
     GenerationDeltaSlacks = 'Generation delta slacks'
     InterAreaExchange = 'Inter-Area exchange'
+    InterSpatialGroupingExchange = 'Inter-Spatial grouping exchange'
+    AncillaryServiceAllocation = 'Ancillary service allocation'
+    AncillaryServicePrices = 'Ancillary service prices'
+    AncillaryServiceShortage = 'Ancillary service shortage'
     LossesPercentPerArea = 'Losses % per area'
     LossesPerArea = 'Losses per area'
     ActivePowerFlowPerArea = 'Active power flow per area'
@@ -4091,6 +4667,16 @@ class ResultTypes(Enum):
     BusShortCircuitReactiveCurrentA = 'Short circuit reactive current A'
     BusShortCircuitReactiveCurrentB = 'Short circuit reactive current B'
     BusShortCircuitReactiveCurrentC = 'Short circuit reactive current C'
+
+    BusShortCircuitCurrentModule = 'Short circuit current module'
+    BusShortCircuitCurrentModuleA = 'Short circuit current module A'
+    BusShortCircuitCurrentModuleB = 'Short circuit current module B'
+    BusShortCircuitCurrentModuleC = 'Short circuit current module C'
+
+    BusShortCircuitCurrentAngle = 'Short circuit current angle'
+    BusShortCircuitCurrentAngleA = 'Short circuit current angle A'
+    BusShortCircuitCurrentAngleB = 'Short circuit current angle B'
+    BusShortCircuitCurrentAngleC = 'Short circuit current angle C'
 
     # PTDF
     PTDF = 'PTDF'
@@ -4135,6 +4721,25 @@ class ResultTypes(Enum):
 
     FluidFlowPath = 'Flow in the river'
     FluidFlowInjection = 'Flow circulating in the device'
+
+    # SDDP
+    SddpBendersCuts = 'SDDP Benders cuts'
+    SddpConvergence = 'SDDP convergence'
+    SddpStageWaterValue = 'SDDP stage water value'
+    SddpStageBatteryValue = 'SDDP stage battery value'
+    SddpBidCurves = 'SDDP bid curves'
+    SddpScenarioFluidLevelP10 = 'SDDP scenario fluid level P10'
+    SddpScenarioFluidLevelP50 = 'SDDP scenario fluid level P50'
+    SddpScenarioFluidLevelP90 = 'SDDP scenario fluid level P90'
+    SddpScenarioFluidLevelMean = 'SDDP scenario fluid level Mean'
+    SddpScenarioWaterValueP10 = 'SDDP scenario water value P10'
+    SddpScenarioWaterValueP50 = 'SDDP scenario water value P50'
+    SddpScenarioWaterValueP90 = 'SDDP scenario water value P90'
+    SddpScenarioWaterValueMean = 'SDDP scenario water value Mean'
+    SddpScenarioBatteryEnergyP10 = 'SDDP scenario battery energy P10'
+    SddpScenarioBatteryEnergyP50 = 'SDDP scenario battery energy P50'
+    SddpScenarioBatteryEnergyP90 = 'SDDP scenario battery energy P90'
+    SddpScenarioBatteryEnergyMean = 'SDDP scenario battery energy Mean'
 
     # OPF plots
     OpfBalancePlot = "Balance plot"
@@ -4253,6 +4858,8 @@ class ResultTypes(Enum):
     BranchReactivePowerFrom0 = 'Branch reactive power "from" (0)'
     BranchActiveCurrentFrom0 = 'Branch active current "from" (0)'
     BranchReactiveCurrentFrom0 = 'Branch reactive current "from" (0)'
+    BranchCurrentModuleFrom0 = 'Branch current module "from" (0)'
+    BranchCurrentAngleFrom0 = 'Branch current angle "from" (0)'
     BranchLoading0 = 'Branch loading (0)'
     BranchActiveLosses0 = 'Branch active losses (0)'
     BranchReactiveLosses0 = 'Branch reactive losses (0)'
@@ -4263,6 +4870,8 @@ class ResultTypes(Enum):
     BranchReactivePowerFrom1 = 'Branch reactive power "from" (1)'
     BranchActiveCurrentFrom1 = 'Branch active current "from" (1)'
     BranchReactiveCurrentFrom1 = 'Branch reactive current "from" (1)'
+    BranchCurrentModuleFrom1 = 'Branch current module "from" (1)'
+    BranchCurrentAngleFrom1 = 'Branch current angle "from" (1)'
     BranchLoading1 = 'Branch loading (1)'
     BranchActiveLosses1 = 'Branch active losses (1)'
     BranchReactiveLosses1 = 'Branch reactive losses (1)'
@@ -4273,6 +4882,8 @@ class ResultTypes(Enum):
     BranchReactivePowerFrom2 = 'Branch reactive power "from" (2)'
     BranchActiveCurrentFrom2 = 'Branch active current "from" (2)'
     BranchReactiveCurrentFrom2 = 'Branch reactive current "from" (2)'
+    BranchCurrentModuleFrom2 = 'Branch current module "from" (2)'
+    BranchCurrentAngleFrom2 = 'Branch current angle "from" (2)'
     BranchLoading2 = 'Branch loading (2)'
     BranchActiveLosses2 = 'Branch active losses (2)'
     BranchReactiveLosses2 = 'Branch reactive losses (2)'
@@ -4309,13 +4920,32 @@ class ResultTypes(Enum):
     # BranchReactiveLossesC = 'Branch reactive losses (C)'
 
     ShortCircuitInfo = 'Short-circuit information'
+    ProtectionCoordinationCasesReport = 'Protection coordination cases'
+    ProtectionCoordinationReport = 'Protection coordination report'
+    ProtectionFusePhaseReport = 'Fuse phase predictions (unchanged fault)'
+    ProtectionFusePairReport = 'Fuse-pair phase coordination'
+    ProtectionNegativeSequenceReport = 'Negative-sequence protection'
+    ProtectionVoltageReport = 'Voltage protection'
+    ProtectionPowerReport = 'Reverse power protection'
+    ProtectionNegativeVoltageReport = 'Negative-sequence voltage protection'
+    ProtectionDirectionalReport = 'Directional overcurrent protection'
+    ProtectionDistanceReport = 'Distance protection'
+    ProtectionDistanceZonesReport = 'Distance zone operation'
+    ProtectionSensitivityReport = 'Protection pickup assessment'
+    ProtectionSequenceCasesReport = 'Protection sequence cases'
+    ProtectionSequenceReport = 'Protection operation sequence'
+    ProtectionSequenceFinalState = 'Protection sequence final fault state'
+    ProtectionSequenceSwitchStates = 'Protection sequence final switch states'
 
     # classifiers
     SystemResults = 'System'
     BusResults = 'Bus'
     BranchResults = 'Branch'
+    SequenceResults = 'Sequences'
+    PhaseResults = 'Phases'
     HvdcResults = 'Hvdc'
     VscResults = 'Vsc'
+    LccResults = 'LCC'
     AreaResults = 'Area'
     ZoneResults = 'Zone'
     SubstationResults = 'Substation'
@@ -4403,9 +5033,12 @@ class SimulationTypes(Enum):
     TemplateDriver = 'Template'
     PowerFlow_run = 'Power flow'
     PowerFlow3ph_run = 'Power flow 3ph'
+    Harmonics3phase_run = 'Harmonics 3ph'
     PowerFlowTimeSeries3ph_run = 'Power flow time series 3ph'
     StateEstimation_run = 'State estimation'
     ShortCircuit_run = 'Short circuit'
+    ProtectionCoordination_run = 'Protection coordination'
+    ProtectionSequence_run = 'Protection operation sequence'
     MonteCarlo_run = 'Monte Carlo'
     PowerFlowTimeSeries_run = 'Power flow time series'
     ClusteringAnalysis_run = 'Clustering Analysis'
@@ -4443,6 +5076,7 @@ class SimulationTypes(Enum):
     RmsSmallSignal_run = "RMS Small Signal stability"
     EmtDynamic_run = "EMT Dynamic"
     EmtSmallSignal_run = "EMT Small Signal stability"
+    SDDP_run = "Stochastic Dual Dynamic Programming"
 
     FileOpen = "file open"
     FileSave = "file save"
@@ -4774,6 +5408,26 @@ class CascadeType(Enum):
         return list(enum_item.value for enum_item in cls)
 
 
+class ImplicitDiscretization(Enum):
+    """
+    Discretization of the differential equations in the fixed-step implicit RMS solver.
+
+    BackwardEuler evaluates the slope at the new point (theta = 1), Trapezoidal averages the slopes of both
+    points (theta = 1/2), Midpoint evaluates every equation at the average of both points.
+    """
+    BackwardEuler = "BackwardEuler"
+    Trapezoidal = "Trapezoidal"
+    Midpoint = "Midpoint"
+
+    def __str__(self) -> str:
+        """Return the enum value as text."""
+        return str(self.value)
+
+    def __repr__(self) -> str:
+        """Return the enum value representation."""
+        return str(self)
+
+
 class DynamicIntegrationMethod(Enum):
     """
     Dynamic integration methods.
@@ -4781,6 +5435,7 @@ class DynamicIntegrationMethod(Enum):
     # Implicit time-stepping (DAE form)
     DaeTrapezoidal = "DAE_Trapezoidal"
     DaeBackEuler = "DAE_BackEuler"
+    DaeMidpoint = "DAE_Midpoint"
     DaeAdaptiveBdf12 = "DAE_Adaptive_BDF_1_2"
     DaeAdaptiveBdf15 = "DAE_Adaptive_BDF_1_5"
     DaeBDF2 = "DAE_bdf2"
@@ -5234,6 +5889,9 @@ class VarPowerFlowReferenceType(Enum):
     """
     switch_closed_mode = "switch_closed_mode"
     switch_seed_from_pf = "switch_seed_from_pf"
+    # Ideal AC connector membership in the active topology forest. It differs
+    # from conduction: a redundant closed chord conducts but is not a tree edge.
+    topology_constraint_status = "topology_constraint_status"
     # Physical per-phase components exposed by passive EMT load models.
     # Publishing any of these declares the model's complete R/L/C interface.
     R_A = "R_A"
@@ -6017,6 +6675,7 @@ class EmtLineTypes(Enum):
     Bergeron = "Bergeron"
     J_Marti = "J_Marti"
     PI = "Pi"
+    ULM = "ULM"
 
     def __str__(self) -> str:
         """Return the enum value as text."""
@@ -6322,6 +6981,7 @@ class RmsVectorizedNodalBalanceKind(Enum):
     REACTIVE_POWER = 2
     CAPACITIVE_DC_POWER = 3
     FIXED_VOLTAGE = 4
+    POLE_SYMMETRY = 5
 
     def __str__(self) -> str:
         """Return the enum value as text."""
@@ -6398,6 +7058,7 @@ class DynamicDeviceTemplateType(Enum):
     RMS_GENROW = "rms:get_genrow_rms_template"
     RMS_LINE = "rms:get_line_rms_template"
     RMS_DC_LINE = "rms:build_dc_line_rms_v2"
+    RMS_DC_VALVE = "rms:build_dc_valve_rms_template"
     RMS_LOAD = "rms:get_load_rms_template"
     RMS_TRANSFORMER_2W = "rms:get_transformer2w_rms"
     RMS_SHUNT = "rms:get_shunt_template"
@@ -6608,6 +7269,10 @@ class BlockType(Enum):
     INPUT_CONN = "Bus Connection"
     OUTPUT_CONN = "EXTERNAL_MAPPING"
 
+    # public ports of a nested (non-device) block, seen from inside that block
+    BLOCK_INPUT = "BLOCK_INPUT"
+    BLOCK_OUTPUT = "BLOCK_OUTPUT"
+
     # generic
     GENERIC = "Generic"
     PROCEDURAL_LOGIC = "PROCEDURAL_LOGIC"
@@ -6676,6 +7341,7 @@ class BlockType(Enum):
     EXCITER_RMS = "EXCITER_RMS"
     LINE_RMS = "Line_RMS"
     LOAD_RMS = "Load_RMS"
+    CONSTANT_IMPEDANCE_LOAD_RMS = "Constant_impedance_load_RMS"
     GFL_VSC_RMS = "GFL_VSC_RMS"
     DC_PV_SOURCE_RMS = "DC_PV_SOURCE_RMS"
     PLL_TRANSFORM_RMS = "Pll_transform_rms"
@@ -6846,6 +7512,8 @@ class BlockType(Enum):
     MEASUREMENTS_CURRENT_FROM_DC = "MEASUREMENTS_CURRENT_FROM_DC"
     MEASUREMENTS_CURRENT_PARK = "MEASUREMENTS_CURRENT_PARK"
     INTERCONNECTION = "INTERCONNECTION"
+    INTERCONNECTION_IN = "INTERCONNECTION_IN"
+    INTERCONNECTION_OUT = "INTERCONNECTION_OUT"
     MEASUREMENTS_PLL = "MEASUREMENTS_PLL"
 
     def __str__(self) -> str:
@@ -7079,6 +7747,7 @@ class ProceduralGridMethods(Enum):
     SteinerAlone = "Steiner tree"
     SteinerAndOptimization = "Steiner tree + optimization"
     CatalogueOptimizationOnly = "Catalogue optimization only"
+    Pareto = "Pareto"
 
     def __str__(self) -> str:
         """Return the enum value as text."""
@@ -7109,7 +7778,9 @@ class ProceduralLogicType(Enum):
     FixedSample = "fixed_sample"
     SampledValue = "sampled_value"
     PeriodicSample = "periodic_sample"
+    ScheduledBoundary = "scheduled_boundary"
     SampledPiLimiter = "sampled_pi_limiter"
+    DelayedStepControl = "delayed_step_control"
     PssPTIST3SampledOutput = "pss_ptist3_sampled_output"
     HardSaturation = "hard_saturation"
     FlipFlop = "flipflop"
@@ -7170,6 +7841,144 @@ class InternationalStandardModel(Enum):
     BBGOV1 = 'bbgov1'
     BESSCBCURRENTSOURCENOPLANTCONTROL = 'besscbcurrentsourcenoplantcontrol'
     WT12T1 = 'wt12t1'
+    WT3G1 = 'wt3g1'
+    WT3E1 = 'wt3e1'
+    WT3P1 = 'wt3p1'
+    WT4G1 = 'wt4g1'
+    WT4E1 = 'wt4e1'
+    OpenIPSL_PSAT_FREQUENCY_DEPENDENT_LOAD = 'openipsl_psat_frequency_dependent_load'
+    OpenIPSL_PSAT_ZIP_LOAD = 'openipsl_psat_zip_load'
+    OpenIPSL_PSAT_MIXED_LOAD = 'openipsl_psat_mixed_load'
+    OpenIPSL_PSAT_PQ_LIMITED_LOAD = 'openipsl_psat_pq_limited_load'
+    OpenIPSL_PSAT_VOLTAGE_DEPENDENT_LOAD = 'openipsl_psat_voltage_dependent_load'
+    OpenIPSL_PSSE_LOAD = 'openipsl_psse_load'
+    OpenIPSL_PSSE_LOAD_SWITCH = 'openipsl_psse_load_switch'
+    OpenIPSL_PSSE_LOAD_VARIATION = 'openipsl_psse_load_variation'
+    OpenIPSL_GOVERNORS_WEHGOV = 'openipsl_governors_wehgov'
+    OpenIPSL_GOVERNORS_WPIDHY = 'openipsl_governors_wpidhy'
+    OpenIPSL_GOVERNORS_WSIEG1 = 'openipsl_governors_wsieg1'
+    OpenIPSL_CONVERTERS_REGFMA1_LIGHT = 'openipsl_converters_regfma1_light'
+    OpenIPSL_CONVERTERS_REGFMA1_PQ_LIMS = 'openipsl_converters_regfma1_pq_lims'
+    OpenIPSL_CONVERTERS_REGFMA1 = 'openipsl_converters_regfma1'
+    OpenIPSL_CONVERTERS_REGFMA1_PQ_LIMS_AND_VR = 'openipsl_converters_regfma1_pq_lims_and_vr'
+    OpenIPSL_CONVERTERS_REGFMA1_PQ_LIMS_AND_FCL = 'openipsl_converters_regfma1_pq_lims_and_fcl'
+    OpenIPSL_SOLAR_PV_GENERATION_ELM_GENSTAT = 'openipsl_solar_pv_generation_elm_genstat'
+    OpenIPSL_SOLAR_PV_GENERATION_DIGSILENT_PV_ARRAY = 'openipsl_solar_pv_generation_digsilent_pv_array'
+    OpenIPSL_SOLAR_PV_GENERATION_DIGSILENT_PV_PLANT = 'openipsl_solar_pv_generation_digsilent_pv_plant'
+    OpenIPSL_SOLAR_PV_GENERATION_STA_VMEA = 'openipsl_solar_pv_generation_sta_vmea'
+    OpenIPSL_SOLAR_PV_GENERATION_PICDRO = 'openipsl_solar_pv_generation_picdro'
+    OpenIPSL_SOLAR_PV_GENERATION_ELM_PHI_PLL = 'openipsl_solar_pv_generation_elm_phi_pll'
+    OpenIPSL_WIND_GENERATION_GE_TYPE3_CP_FUNCTION = 'openipsl_wind_generation_ge_type3_cp_function'
+    OpenIPSL_WIND_GENERATION_GE_TYPE3_MULTI_POWERS = 'openipsl_wind_generation_ge_type3_multi_powers'
+    OpenIPSL_WIND_GENERATION_GE_TYPE3_ROTOR_MODEL = 'openipsl_wind_generation_ge_type3_rotor_model'
+    OpenIPSL_WIND_GENERATION_GE_TYPE3_TURBINE_MODEL = 'openipsl_wind_generation_ge_type3_turbine_model'
+    OpenIPSL_WIND_GENERATION_GE_TYPE3_WIND_POWER_MODEL = 'openipsl_wind_generation_ge_type3_wind_power_model'
+    OpenIPSL_CONVERTERS_VOLTS_HERTZ_CONTROLLER = 'openipsl_converters_volts_hertz_controller'
+    OpenIPSL_RENEWABLE_CONTROLS_IRRADIANCE_TO_POWER = 'openipsl_renewable_controls_irradiance_to_power'
+    OpenIPSL_SOLAR_PV_GENERATION_DIGSILENT_CONTROLLER = 'openipsl_solar_pv_generation_digsilent_controller'
+    OpenIPSL_SOLAR_PV_GENERATION_DIGSILENT_CURRENT_LIMITER = 'openipsl_solar_pv_generation_digsilent_current_limiter'
+    OpenIPSL_SOLAR_PV_GENERATION_DIGSILENT_DC_BUS_BAR = 'openipsl_solar_pv_generation_digsilent_dc_bus_bar'
+    OpenIPSL_SOLAR_PV_GENERATION_DIGSILENT_PV_MODULE = 'openipsl_solar_pv_generation_digsilent_pv_module'
+    OpenIPSL_EXCITATION_SYSTEMS_AVR_TYPE_I = 'openipsl_excitation_systems_avr_type_i'
+    OpenIPSL_EXCITATION_SYSTEMS_AVR_TYPE_II = 'openipsl_excitation_systems_avr_type_ii'
+    OpenIPSL_EXCITATION_SYSTEMS_AVR_TYPE_III = 'openipsl_excitation_systems_avr_type_iii'
+    OpenIPSL_EXCITATION_LIMITERS_PSAT_FIELD_CURRENT = 'openipsl_excitation_limiters_psat_field_current'
+    OpenIPSL_EXCITATION_LIMITERS_PSAT_OEL = 'openipsl_excitation_limiters_psat_oel'
+    OpenIPSL_POWER_SYSTEM_STABILIZERS_PSS_TYPE_I = 'openipsl_power_system_stabilizers_pss_type_i'
+    OpenIPSL_POWER_SYSTEM_STABILIZERS_PSS_TYPE_II = 'openipsl_power_system_stabilizers_pss_type_ii'
+    OpenIPSL_POWER_SYSTEM_STABILIZERS_PSS_TYPE_III = 'openipsl_power_system_stabilizers_pss_type_iii'
+    OpenIPSL_GOVERNORS_TG_TYPE_I = 'openipsl_governors_tg_type_i'
+    OpenIPSL_GOVERNORS_TG_TYPE_II = 'openipsl_governors_tg_type_ii'
+    OpenIPSL_GOVERNORS_TG_TYPE_III = 'openipsl_governors_tg_type_iii'
+    OpenIPSL_GOVERNORS_TG_TYPE_IV = 'openipsl_governors_tg_type_iv'
+    OpenIPSL_GOVERNORS_TG_TYPE_V = 'openipsl_governors_tg_type_v'
+    OpenIPSL_GOVERNORS_TG_TYPE_VI = 'openipsl_governors_tg_type_vi'
+    OpenIPSL_VOLTAGE_COMPENSATORS_IEEEVC = 'openipsl_voltage_compensators_ieeevc'
+    OpenIPSL_EXCITATION_SYSTEMS_RECTIFIER_COMMUTATION_VOLTAGE_DROP = 'openipsl_excitation_systems_rectifier_commutation_voltage_drop'
+    OpenIPSL_EXCITATION_SYSTEMS_ROTATING_EXCITER = 'openipsl_excitation_systems_rotating_exciter'
+    OpenIPSL_EXCITATION_SYSTEMS_ROTATING_EXCITER_LIMITED = 'openipsl_excitation_systems_rotating_exciter_limited'
+    OpenIPSL_EXCITATION_SYSTEMS_ROTATING_EXCITER_WITH_DEMAGNETIZATION = 'openipsl_excitation_systems_rotating_exciter_with_demagnetization'
+    OpenIPSL_EXCITATION_SYSTEMS_ROTATING_EXCITER_WITH_DEMAGNETIZATION_LIMITED = 'openipsl_excitation_systems_rotating_exciter_with_demagnetization_limited'
+    OpenIPSL_EXCITATION_SYSTEMS_ROTATING_EXCITER_WITH_DEMAGNETIZATION_VAR_LIM = 'openipsl_excitation_systems_rotating_exciter_with_demagnetization_var_lim'
+    OpenIPSL_EXCITATION_SYSTEMS_SELECT_LOGIC = 'openipsl_excitation_systems_select_logic'
+    OpenIPSL_EXCITATION_SYSTEMS_CONSTANT_EXCITATION = 'openipsl_excitation_systems_constant_excitation'
+    OpenIPSL_EXCITATION_SYSTEMS_ESURRY = 'openipsl_excitation_systems_esurry'
+    OpenIPSL_EXCITATION_SYSTEMS_URST5T = 'openipsl_excitation_systems_urst5t'
+    OpenIPSL_EXCITATION_LIMITERS_PSSE_IF_COMPARISOR = 'openipsl_excitation_limiters_psse_if_comparisor'
+    OpenIPSL_EXCITATION_LIMITERS_PSSE_OEL = 'openipsl_excitation_limiters_psse_oel'
+    OpenIPSL_POWER_SYSTEM_STABILIZERS_DISABLED_PSS = 'openipsl_power_system_stabilizers_disabled_pss'
+    OpenIPSL_PROTECTION_RELAYS_BUS_FREQUENCY = 'openipsl_protection_relays_bus_frequency'
+    OpenIPSL_PROTECTION_RELAYS_STEP_DETECTOR = 'openipsl_protection_relays_step_detector'
+    OpenIPSL_PROTECTION_RELAYS_VTGTPAT_STAGE = 'openipsl_protection_relays_vtgtpat_stage'
+    OpenIPSL_PROTECTION_RELAYS_VOLTAGE_MAGNITUDE = 'openipsl_protection_relays_voltage_magnitude'
+    OpenIPSL_GOVERNORS_ACCELERATION_LIMITER = 'openipsl_governors_acceleration_limiter'
+    OpenIPSL_GOVERNORS_DM_SELECT = 'openipsl_governors_dm_select'
+    OpenIPSL_GOVERNORS_FLAG = 'openipsl_governors_flag'
+    OpenIPSL_GOVERNORS_LOAD_LIMITER = 'openipsl_governors_load_limiter'
+    OpenIPSL_GOVERNORS_LOAD_LIMITER_DU = 'openipsl_governors_load_limiter_du'
+    OpenIPSL_GOVERNORS_PID_GOVERNOR = 'openipsl_governors_pid_governor'
+    OpenIPSL_GOVERNORS_PID_GOVERNOR_DU = 'openipsl_governors_pid_governor_du'
+    OpenIPSL_GOVERNORS_R_SELECT = 'openipsl_governors_r_select'
+    OpenIPSL_GOVERNORS_TURBINE = 'openipsl_governors_turbine'
+    OpenIPSL_GOVERNORS_GOVERNOR = 'openipsl_governors_governor'
+    OpenIPSL_GOVERNORS_WEHGOV_TURBINE = 'openipsl_governors_wehgov_turbine'
+    OpenIPSL_GOVERNORS_CONSTANT_POWER = 'openipsl_governors_constant_power'
+    OpenIPSL_EXCITATION_SYSTEMS_SIMULINK_EXCITATION_SYSTEM = 'openipsl_excitation_systems_simulink_excitation_system'
+    OpenIPSL_EXCITATION_SYSTEMS_SIMULINK_EXCITATION_SYSTEM_KP0 = 'openipsl_excitation_systems_simulink_excitation_system_kp0'
+    OpenIPSL_EXCITATION_LIMITERS_SIMULINK_OEL = 'openipsl_excitation_limiters_simulink_oel'
+    OpenIPSL_POWER_SYSTEM_STABILIZERS_SIMULINK_PSS = 'openipsl_power_system_stabilizers_simulink_pss'
+    OpenIPSL_GOVERNORS_SIMULINK_GOVERNOR = 'openipsl_governors_simulink_governor'
+    OpenIPSL_GOVERNORS_SIMULINK_TURBINE_PM = 'openipsl_governors_simulink_turbine_pm'
+    OpenIPSL_GOVERNORS_SIMULINK_TURBINE_TM = 'openipsl_governors_simulink_turbine_tm'
+    OpenIPSL_CONVERTERS_REGFMA1_LP_FILTER = 'openipsl_converters_regfma1_lp_filter'
+    OpenIPSL_CONVERTERS_REGFMA1_P_FDRP = 'openipsl_converters_regfma1_p_fdrp'
+    OpenIPSL_CONVERTERS_REGFMA1_P_FDRP_SCHEME = 'openipsl_converters_regfma1_p_fdrp_scheme'
+    OpenIPSL_CONVERTERS_REGFMA1_Q_VDRP = 'openipsl_converters_regfma1_q_vdrp'
+    OpenIPSL_CONVERTERS_REGFMA1_Q_VDRP_CNTRL_SCHEME = 'openipsl_converters_regfma1_q_vdrp_cntrl_scheme'
+    OpenIPSL_CONVERTERS_REGFMA1_CLAMP = 'openipsl_converters_regfma1_clamp'
+    OpenIPSL_CONVERTERS_REGFMA1_CLAMP_OR_VIRTUAL_RESISTOR = 'openipsl_converters_regfma1_clamp_or_virtual_resistor'
+    OpenIPSL_CONVERTERS_REGFMA1_NO_LIMIT = 'openipsl_converters_regfma1_no_limit'
+    OpenIPSL_CONVERTERS_REGFMA1_CLAMP_LIMITED_VOLTAGE = 'openipsl_converters_regfma1_clamp_limited_voltage'
+    OpenIPSL_CONVERTERS_REGFMA1_CURRENT_LIMIT_VALUE = 'openipsl_converters_regfma1_current_limit_value'
+    OpenIPSL_CONVERTERS_REGFMA1_V_RE = 'openipsl_converters_regfma1_v_re'
+    OpenIPSL_CONVERTERS_REGFMA1_VIRTUAL_RESISTOR_LIMITED_VOLTAGE = 'openipsl_converters_regfma1_virtual_resistor_limited_voltage'
+    OpenIPSL_CONVERTERS_REGFMA1_VIRTUAL_RESISTOR = 'openipsl_converters_regfma1_virtual_resistor'
+    OpenIPSL_CONVERTERS_REGFMA1_PFDRP_CONTROL_SCHEME_P_LIM = 'openipsl_converters_regfma1_pfdrp_control_scheme_p_lim'
+    OpenIPSL_CONVERTERS_REGFMA1_PLIMITER = 'openipsl_converters_regfma1_plimiter'
+    OpenIPSL_CONVERTERS_REGFMA1_Q_VDRP_CNTRL_SCHEME_Q_LIM = 'openipsl_converters_regfma1_q_vdrp_cntrl_scheme_q_lim'
+    OpenIPSL_CONVERTERS_REGFMA1_QLIMITER = 'openipsl_converters_regfma1_qlimiter'
+    OpenIPSL_CONVERTERS_REGFMA1_LEGACY_PFDRP_CONTROL_SCHEME_P_LIM = 'openipsl_converters_regfma1_legacy_pfdrp_control_scheme_p_lim'
+    OpenIPSL_CONVERTERS_REGFMA1_LEGACY_PLIMITER = 'openipsl_converters_regfma1_legacy_plimiter'
+    OpenIPSL_CONVERTERS_REGFMA1_LEGACY_Q_VDRP_CNTRL_SCHEME_Q_LIM = 'openipsl_converters_regfma1_legacy_q_vdrp_cntrl_scheme_q_lim'
+    OpenIPSL_CONVERTERS_REGFMA1_LEGACY_QLIMITER = 'openipsl_converters_regfma1_legacy_qlimiter'
+    OpenIPSL_RENEWABLE_CONTROLS_CURRENT_LIMIT_LOGIC_REECA = 'openipsl_renewable_controls_current_limit_logic_reeca'
+    OpenIPSL_RENEWABLE_CONTROLS_CURRENT_LIMIT_LOGIC_REECB = 'openipsl_renewable_controls_current_limit_logic_reecb'
+    OpenIPSL_RENEWABLE_CONTROLS_CURRENT_LIMIT_LOGIC_REECC = 'openipsl_renewable_controls_current_limit_logic_reecc'
+    OpenIPSL_RENEWABLE_CONTROLS_P_IWITH_NO_VARIABLE_LIMITER = 'openipsl_renewable_controls_p_iwith_no_variable_limiter'
+    OpenIPSL_RENEWABLE_CONTROLS_P_IWITH_VARIABLE_LIMITER = 'openipsl_renewable_controls_p_iwith_variable_limiter'
+    OpenIPSL_RENEWABLE_CONTROLS_STATE_OF_CHARGE_LOGIC = 'openipsl_renewable_controls_state_of_charge_logic'
+    OpenIPSL_RENEWABLE_CONTROLS_REECB1 = 'openipsl_renewable_controls_reecb1'
+    OpenIPSL_RENEWABLE_CONTROLS_REECCU1 = 'openipsl_renewable_controls_reeccu1'
+    OpenIPSL_RENEWABLE_CONTROLS_LVACM = 'openipsl_renewable_controls_lvacm'
+    OpenIPSL_RENEWABLE_CONTROLS_LVPL = 'openipsl_renewable_controls_lvpl'
+    OpenIPSL_SOLAR_PV_GENERATION_DIGSILENT_ACTIVE_POWER_CONTROLLER = 'openipsl_solar_pv_generation_digsilent_active_power_controller'
+    OpenIPSL_SOLAR_PV_GENERATION_DIGSILENT_REACTIVE_POWER_SUPPORT = 'openipsl_solar_pv_generation_digsilent_reactive_power_support'
+    OpenIPSL_SOLAR_PV_GENERATION_DIGSILENT_SLD_WIND_V = 'openipsl_solar_pv_generation_digsilent_sld_wind_v'
+    OpenIPSL_SOLAR_PV_GENERATION_PVD1_CONTROLLER = 'openipsl_solar_pv_generation_pvd1_controller'
+    OpenIPSL_SOLAR_PV_GENERATION_PVD1_GENERATION_TRIPPING = 'openipsl_solar_pv_generation_pvd1_generation_tripping'
+    OpenIPSL_SOLAR_PV_GENERATION_PVD1_PQ_PRIORITY = 'openipsl_solar_pv_generation_pvd1_pq_priority'
+    OpenIPSL_WIND_GENERATION_GE_TYPE3_ELECTRICAL_CONTROL = 'openipsl_wind_generation_ge_type3_electrical_control'
+    OpenIPSL_WIND_GENERATION_GE_TYPE3_LIM_EXC_S1 = 'openipsl_wind_generation_ge_type3_lim_exc_s1'
+    OpenIPSL_WIND_GENERATION_PSAT_TYPE3_ELEC_BLK = 'openipsl_wind_generation_psat_type3_elec_blk'
+    OpenIPSL_WIND_GENERATION_PSAT_TYPE3_ELEC_DYN_BLK = 'openipsl_wind_generation_psat_type3_elec_dyn_blk'
+    OpenIPSL_WIND_GENERATION_PSAT_TYPE3_MECHA_BLK = 'openipsl_wind_generation_psat_type3_mecha_blk'
+    OpenIPSL_WIND_GENERATION_PSAT_TYPE3_WIND_TURBINE = 'openipsl_wind_generation_psat_type3_wind_turbine'
+    OpenIPSL_WIND_GENERATION_PSAT_TYPE3_PITCH_CONTROL = 'openipsl_wind_generation_psat_type3_pitch_control'
+    OpenIPSL_WIND_GENERATION_PSAT_TYPE3_WIND_BLK = 'openipsl_wind_generation_psat_type3_wind_blk'
+    OpenIPSL_WIND_GENERATION_WT4_CCL = 'openipsl_wind_generation_wt4_ccl'
+    OpenIPSL_WIND_GENERATION_WT4_HVRCL = 'openipsl_wind_generation_wt4_hvrcl'
+    OpenIPSL_WIND_GENERATION_WT4_LVACL = 'openipsl_wind_generation_wt4_lvacl'
+    OpenIPSL_WIND_GENERATION_WT4_LVPL = 'openipsl_wind_generation_wt4_lvpl'
     DC1A = 'dc1a'
     DC1C = 'dc1c'
     EXAC1 = 'exac1'
@@ -8007,3 +8816,42 @@ class CompilerName(Enum):
             return CompilerName[s]
         except KeyError:
             return s
+
+
+class InterfaceNodeRole(Enum):
+    """Role of one dynamic diagram node with respect to the edited block interface."""
+
+    NONE = "none"
+    NETWORK_BOUNDARY = "network_boundary"
+    BLOCK_INPUT_PORT = "block_input_port"
+    BLOCK_OUTPUT_PORT = "block_output_port"
+
+    def __str__(self) -> str:
+        """Return the enum value as text."""
+        return str(self.value)
+
+    def __repr__(self) -> str:
+        """Return the enum value representation."""
+        return str(self)
+
+
+class ModalTemplateKind(Enum):
+    """Persisted identity of a block generated by a modal template builder.
+
+    Each value is the exact text stored in ``Block.modal_template_kind``, so
+    files written before this enumeration existed keep opening unchanged.
+    """
+
+    BASIC_LIBRARY = "basic_library"
+    CONFIGURABLE_INTEGRATOR = "configurable_integrator"
+    STARTUP_FREEZE_INTEGRATOR = "startup_freeze_integrator"
+    CONFIGURABLE_DERIVATIVE = "configurable_derivative"
+    JMARTI_LINE_EMT = "jmarti_line_emt"
+
+    def __str__(self) -> str:
+        """Return the enum value as text."""
+        return str(self.value)
+
+    def __repr__(self) -> str:
+        """Return the enum value representation."""
+        return str(self)

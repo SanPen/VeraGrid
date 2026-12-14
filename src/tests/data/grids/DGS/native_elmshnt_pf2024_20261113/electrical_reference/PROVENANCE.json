@@ -1,0 +1,9 @@
+{
+  "job_id": "84ddead5f45d4bba8be6063a3ad1e2cb",
+  "powerfactory_version": "24.0.2.0",
+  "export_date": "2026-11-13",
+  "load_flow_tolerance": 1e-08,
+  "native_exports": 30,
+  "sha256_verified": true,
+  "base_revision": "e3e1087db2fb219b15059614ba41bb054696d54c"
+}

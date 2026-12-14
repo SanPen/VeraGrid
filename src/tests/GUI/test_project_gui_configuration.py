@@ -7,10 +7,10 @@
 from pathlib import Path
 
 import pytest
-from PySide6 import QtWidgets
+from PySide6 import QtTest, QtWidgets
 
-from VeraGrid.Gui.Main.SubClasses.Settings.configuration import config_data_to_struct
-from VeraGrid.Session.file_handler import FileOpenThread
+from VeraGrid.Gui.Settings.configuration import config_data_to_struct
+from VeraGrid.Session.file_handler import FileOpenOptions, FileOpenThread
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Devices.multiverse import MultiVerse
 from VeraGridEngine.IO.file_save import (
@@ -35,6 +35,7 @@ def test_project_preferences_reach_gui_controls(
     file_name: str = str(tmp_path / "preferences.veragrid")
     options: FileSavingOptions = FileSavingOptions(
         dictionary_of_json_files=dict(gui_config=dict(power_flow=dict(max_iterations=37))),
+        scn_idx=0,
     )
     # Both legacy single-circuit and current GUI archives must keep root JSON.
     if multiverse_archive:
@@ -56,3 +57,21 @@ def test_project_preferences_reach_gui_controls(
                           dict(power_flow=dict(max_iterations=iterations)))
     assert iterations.value() == 37
     iterations.close()
+
+
+@pytest.mark.parametrize('crash_on_errors', (False, True))
+def test_file_open_reports_setup_failure(qt_app: QtWidgets.QApplication, crash_on_errors: bool) -> None:
+    """A malformed file request reports failure and completes in both parser modes.
+
+    :param qt_app: Shared Qt application.
+    :param crash_on_errors: Parser exception policy.
+    :return: None.
+    """
+    options: FileOpenOptions = FileOpenOptions()
+    options.crash_on_errors = crash_on_errors
+    worker: FileOpenThread = FileOpenThread(file_name=[], options=options)
+    completed: QtTest.QSignalSpy = QtTest.QSignalSpy(worker.done_signal)
+    worker.run()
+    assert not worker.valid
+    assert len(worker.logger) > 0
+    assert completed.count() == 1

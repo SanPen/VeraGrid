@@ -7,7 +7,7 @@ A `FluidTurbine` converts hydraulic or fluid energy into electrical generation w
 This device belongs to the fluid and hydro layer that can be modelled alongside the electrical network.
 
 ### Registered properties
-Profile-enabled properties: `active`.
+Profile-enabled properties: `active`, `efficiency`, `max_flow_rate`.
 
 |       name        |    class_type     | unit |mandatory|max_chars|                      descriptions                      |has_profile|comment|
 |-------------------|-------------------|------|---------|---------|--------------------------------------------------------|-----------|-------|
@@ -25,8 +25,8 @@ Profile-enabled properties: `active`.
 |build_status       |enum BuildStatus   |      |False    |         |Device build status. Used in expansion planning.        |False      |       |
 |owners             |AssociationsList   |p.u.  |False    |         |Owners associations to injections                       |False      |       |
 |active             |bool               |      |False    |         |Is the load active?                                     |True       |       |
-|efficiency         |float              |MWh/m3|False    |         |Power plant energy production per fluid unit            |False      |       |
-|max_flow_rate      |float              |m3/s  |False    |         |maximum fluid flow                                      |False      |       |
+|efficiency         |float              |MWh/m3|False    |         |Power plant energy production per fluid unit            |True       |       |
+|max_flow_rate      |float              |m3/s  |False    |         |maximum fluid flow                                      |True       |       |
 |plant              |Fluid node         |      |False    |         |Connection reservoir/node                               |False      |       |
 |generator          |Generator          |      |False    |         |Electrical machine                                      |False      |       |
 |facility           |Facility           |      |False    |         |Facility where this is located                          |False      |       |

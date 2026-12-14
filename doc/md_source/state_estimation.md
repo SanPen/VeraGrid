@@ -11,6 +11,116 @@ observed through telemetry.
 
 ![se_settings.png](figures/se_settings.png)
 
+---
+
+## 0. Zero-to-Hero Guide: State Estimation
+
+This guide connects Weighted Least Squares (WLS) state-estimation theory with VeraGrid's observability analysis, pseudo-measurement injection, bad-data handling, and solver options.
+
+### 0.1 Academic & Physical Foundations
+
+#### Level 1 — Intuition & Why Telemetry Requires Statistical Estimation
+In real-time grid operations, SCADA/PMU telemetry is noisy, incomplete, and occasionally corrupted by faulty meters. Unlike a power flow—which assumes exact, deterministic bus injections—**state estimation** infers the most likely complex bus voltages across the network from redundant measurements weighted by their confidence (inverse variance).
+
+#### Level 2 — Core Mathematical Formulation (Weighted Least Squares & Observability)
+Let $x = [V_m, V_a]^\top$ be the unknown bus voltage magnitude and angle state vector, and let $z_i$ be the $i$-th measurement with standard deviation $\sigma_i$ and nonlinear measurement model $h_i(x)$ ($i = 1, \dots, m$). The WLS estimator minimizes the sum of squared normalized residuals:
+
+$$
+\min_{x} \; J(x) = \sum_{i=1}^{m} \left( \frac{z_i - h_i(x)}{\sigma_i} \right)^2 = \big(\mathbf{z} - \mathbf{h}(x)\big)^\top \mathbf{W} \big(\mathbf{z} - \mathbf{h}(x)\big)
+$$
+
+where $\mathbf{W} = \text{diag}(\sigma_1^{-2}, \dots, \sigma_m^{-2})$. At each iteration, the normal equations linearize around the Jacobian $\mathbf{H}(x) = \partial \mathbf{h} / \partial x$:
+
+$$
+\big(\mathbf{H}^\top \mathbf{W} \mathbf{H}\big) \Delta x = \mathbf{H}^\top \mathbf{W} \big(\mathbf{z} - \mathbf{h}(x)\big)
+$$
+
+If $\mathbf{H}(x)$ lacks full column rank, the system is **unobservable**: infinitely many voltage profiles fit the telemetry, requiring either additional measurements or high-uncertainty pseudo-measurements.
+
+#### Level 3 — VeraGrid Algorithm & Solver Mechanics
+`StateEstimationDriver` collects all attached device measurements (`PfMeasurement`, `QfMeasurement`, `PiMeasurement`, `QiMeasurement`, `VmMeasurement`, generator active/reactive power, bus voltage angle, branch to-side flows, and branch current magnitudes) and solves each electrical island independently according to `StateEstimationOptions`:
+- **Numerical Solvers**: `SolverType.NR` (Newton-Raphson, default robust choice), `SolverType.LM` (Levenberg-Marquardt damped), `SolverType.GN` (classical Gauss-Newton), and `SolverType.Decoupled_LU` (fast decoupled state estimation).
+- **Observability & Pseudo-Measurements**: When `run_observability_analyis=True`, VeraGrid detects unobservable buses before solving; enabling `add_pseudo_measurements=True` injects synthetic measurements with uncertainty `pseudo_meas_std` to restore rank, `include_line_measurements_on_both_ends` controls line-end handling during observability checks, and `run_measurement_profiling=True` profiles measurement contributions.
+- **Bad-Data & Slack Logic**: Controlled via `prefer_correct` (correction vs. deletion), `c_threshold` (confidence threshold), and `fixed_slack` (whether slack-bus measurements are omitted), populating `bad_data_detected` and per-island `convergence_reports`.
+- **Result Object (`StateEstimationResults`)**: Exposes `voltage`, `Sbus`, `Sf`, `St`, `If`, `It`, `loading`, `losses`, DataFrame helpers (`get_bus_df()`, `get_branch_df()`, `get_report_dataframe(island_idx=0)`), and GUI result tables via `mdl(ResultTypes.*)`.
+
+#### Level 4 — Interpretation & Common Pitfalls
+- **Convergence $\ne$ Good Estimate**: Always inspect `get_report_dataframe()` and `convergence_reports`; a converged run that relied heavily on `pseudo_meas_std` or flagged `bad_data_detected` is less grounded in real telemetry.
+- **Arbitrary Standard Deviations**: Setting unrealistic $\sigma_i$ values distorts the weighting $\mathbf{W}$ and can force the estimator to fit noisy meters at the expense of accurate ones.
+- **Islanded Networks**: If the grid splits into disconnected islands, each island is solved separately and receives its own entry in `convergence_reports`.
+- **Device & Sign Verification**: Strange estimates often stem from swapped measurement signs (from vs. to side) or mis-assigned device references rather than solver tolerances.
+
+### 0.2 Step-by-Step Practical Guide
+
+#### Step 1 — Checklist of Required Inputs
+Before running State Estimation, ensure your `MultiCircuit` contains:
+1. **Connected Network Topology**: Buses (with at least one `is_slack=True` per island) and branches (`Line`, transformers, etc.).
+2. **Attached Measurements**: Sufficient measurements (`PfMeasurement`, `QfMeasurement`, `PiMeasurement`, `QiMeasurement`, `VmMeasurement`, etc.) with realistic `(value, std)` pairs to make the system observable (or enable `add_pseudo_measurements=True`).
+3. **Configured `StateEstimationOptions`**: Solver type, `tol`, `max_iter`, and observability/bad-data flags.
+
+#### Step 2 — Path A: Running via the VeraGrid GUI
+1. **Attach Measurements**: Add bus (`PiMeasurement`, `QiMeasurement`, `VmMeasurement`, voltage angle) and branch (`PfMeasurement`, `QfMeasurement`, to-side flows, current magnitudes) measurements with their measured values and standard deviations to your network model.
+2. **Configure Settings**: Open the **State Estimation** settings panel (`se_settings.png`):
+   - Select `solver` (`NR`, `LM`, `GN`, or `Decoupled_LU`), `tol`, and `max_iter`.
+   - Enable `run_observability_analyis`, `add_pseudo_measurements` (with `pseudo_meas_std`), and `run_measurement_profiling` to diagnose and bridge telemetry gaps.
+   - Set `prefer_correct`, `c_threshold`, `fixed_slack`, and `include_line_measurements_on_both_ends` as needed.
+3. **Run & Inspect**: Execute State Estimation and review the estimated bus voltages (`voltage`, `Sbus`), branch flows/loading (`Sf`, `St`, `loading`, `losses`), `bad_data_detected`, and per-island `convergence_reports`.
+
+#### Step 3 — Path B: End-to-End Python API Workflow
+```python
+import VeraGridEngine as gce
+from VeraGridEngine.enumerations import ResultTypes
+
+# Assuming `m_circuit` is a MultiCircuit with buses, lines, and attached measurements
+options = gce.StateEstimationOptions(
+    solver=gce.SolverType.NR,
+    tol=1e-8,
+    max_iter=100,
+    run_observability_analyis=True,
+    add_pseudo_measurements=True,
+    run_measurement_profiling=True,
+    pseudo_meas_std=1.0,
+)
+
+drv = gce.StateEstimationDriver(circuit=m_circuit, options=options)
+drv.run()
+
+# Inspect state tables and per-island observability / bad-data reports
+print("Converged:", drv.results.converged, "Error:", drv.results.error)
+print(drv.results.get_bus_df())
+print(drv.results.get_branch_df())
+print(drv.results.get_report_dataframe(island_idx=0))
+
+report = drv.results.convergence_reports[0]
+print("Bad data detected:", report.get_bad_data_detected())
+print("Unobservable buses:", report.get_unobservable_buses())
+print("Pseudo measurements:", report.get_pseudo_measurements())
+print("Measurement profile:", report.get_measurement_profile())
+
+# Access GUI-compatible result tables
+bus_vm_table = drv.results.mdl(ResultTypes.BusVoltageModule)
+branch_loading_table = drv.results.mdl(ResultTypes.BranchLoading)
+```
+
+#### Step 4 — Result Interpretation & Diagnostics
+| Observation | Meaning | Action |
+| :--- | :--- | :--- |
+| **Unobservable buses reported** | Telemetry lacks coverage in part of the grid | Add real measurements at those buses/branches or enable `add_pseudo_measurements=True` |
+| **`bad_data_detected == True`** | One or more measurements strongly contradict network physics | Check `convergence_reports`, verify device associations, and tune `prefer_correct` / `c_threshold` |
+| **NR fails to converge** | Poor initial point or ill-conditioned measurement weights | Try `SolverType.LM` (damped) and verify measurement values and $\sigma_i$ |
+| **Large residuals despite observability** | Incorrect branch parameters or swapped measurement signs | Verify measurement signs (from vs. to side) and branch impedances |
+
+#### Key `StateEstimationOptions` Reference
+| Option | Role | Guidance |
+| :--- | :--- | :--- |
+| `solver` | `SolverType.NR`, `LM`, `GN`, or `Decoupled_LU` | Start with `NR`; switch to `LM` if damping is needed |
+| `run_observability_analyis` | Checks rank/observability before estimation | Keep `True` when validating new telemetry sets |
+| `add_pseudo_measurements` | Injects synthetic measurements at unobservable buses | Pair with realistic `pseudo_meas_std` (e.g., `1.0`) |
+| `prefer_correct` / `c_threshold` | Bad-data correction vs. deletion and confidence threshold | Inspect `report.get_bad_data_detected()` after solving |
+| `fixed_slack` | Omits slack-bus measurements from the formulation | Set according to whether slack telemetry is modeled |
+
+---
+
 ## What The Study Evaluates
 
 The state estimation study combines:

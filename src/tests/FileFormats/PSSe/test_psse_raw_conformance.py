@@ -268,7 +268,7 @@ def test_compile_with_stored_guess_keeps_angle_but_applies_generator_voltage_sch
     grid.add_bus(bus)
     grid.add_generator(bus=bus, api_obj=gen)
 
-    nc = compile_numerical_circuit_at(grid, t_idx=None, use_stored_guess=True)
+    nc = compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None, use_stored_guess=True)
 
     assert np.isclose(abs(nc.bus_data.Vbus[0]), 1.02)
     assert np.isclose(np.angle(nc.bus_data.Vbus[0]), np.deg2rad(-5.0))
@@ -293,7 +293,7 @@ def test_compile_detects_conflicting_remote_voltage_schedules_on_controlled_bus(
     grid.add_generator(bus=local_2, api_obj=gen_2)
     logger = Logger()
 
-    nc = compile_numerical_circuit_at(grid, t_idx=None, use_stored_guess=True, logger=logger)
+    nc = compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None, use_stored_guess=True, logger=logger)
 
     assert logger.error_count() == 1
     assert np.isclose(abs(nc.bus_data.Vbus[2]), 1.02)
@@ -314,7 +314,7 @@ def test_compile_does_not_fix_voltage_controller_q_in_remote_regulated_bus() -> 
     grid.add_generator(bus=regulated, api_obj=local_gen)
     grid.add_generator(bus=local, api_obj=remote_gen)
 
-    nc = compile_numerical_circuit_at(grid, t_idx=None, use_stored_guess=True)
+    nc = compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None, use_stored_guess=True)
 
     assert np.allclose(nc.generator_data.q, 0.0)
     assert np.isclose(nc.get_power_injections()[0].imag, 0.0)
@@ -438,7 +438,7 @@ def test_locked_controllable_shunt_compiles_fixed_admittance() -> None:
     grid.add_bus(bus)
     grid.add_controllable_shunt(bus=bus, api_obj=shunt)
 
-    nc = compile_numerical_circuit_at(grid, t_idx=None)
+    nc = compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None)
 
     assert nc.shunt_data.active[0]
     assert np.isclose(nc.shunt_data.Y[0].real, 0.0)
@@ -491,7 +491,7 @@ def test_continuous_controllable_shunt_compiles_signed_q_limits() -> None:
     grid.add_bus(bus)
     grid.add_controllable_shunt(bus=bus, api_obj=shunt)
 
-    nc = compile_numerical_circuit_at(grid, t_idx=None)
+    nc = compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None)
 
     assert np.isclose(nc.shunt_data.qmin[0], -9.38)
     assert np.isclose(nc.shunt_data.qmax[0], 0.0)
@@ -695,7 +695,9 @@ def test_psse35_substation_switch_export_handles_missing_from_substation() -> No
     psse_switch = get_psse_substation_switch(switch=switch,
                                              node_breaker_data=node_breaker_data,
                                              ckt=1,
-                                             version=35)
+        version=35,
+        t_idx=None,
+        scn_idx=0)
 
     assert psse_switch.ISUB == 7
     assert psse_switch.NI == 11
@@ -750,8 +752,8 @@ def test_veragrid_to_raw_uses_profile_values_when_t_idx_is_provided() -> None:
     line.active_prof = np.array([True, False])
     circuit.add_line(line)
 
-    snapshot_export = veragrid_to_raw(grid=circuit, version=35, logger=Logger(), t_idx=None)
-    profile_export = veragrid_to_raw(grid=circuit, version=35, logger=Logger(), t_idx=1)
+    snapshot_export = veragrid_to_raw(grid=circuit, version=35, logger=Logger(), t_idx=None, scn_idx=0)
+    profile_export = veragrid_to_raw(grid=circuit, version=35, logger=Logger(), t_idx=1, scn_idx=0)
 
     assert snapshot_export.buses[0].EVLO == 0.91
     assert profile_export.buses[0].EVLO == 0.95
@@ -783,6 +785,34 @@ def test_veragrid_to_raw_uses_profile_values_when_t_idx_is_provided() -> None:
     assert profile_export.branches[0].ST == 0
 
 
+def test_veragrid_to_raw_uses_selected_stochastic_scenario() -> None:
+    """RAW profile export must select the requested stochastic-scenario column."""
+
+    circuit = MultiCircuit()
+    circuit.add_scenario(dev.StochasticScenario(name="Alternative", probability=0.5))
+
+    bus = dev.Bus(name="B1", Vnom=110.0, code="101", vmin=0.91)
+    bus.Vmin_prof = np.array([[0.92, 0.82], [0.93, 0.83]])
+    circuit.add_bus(bus)
+
+    load = dev.Load(name="LD1", P=10.0, Q=2.0)
+    load.P_prof = np.array([[11.0, 101.0], [12.0, 102.0]])
+    load.Q_prof = np.array([[3.0, 13.0], [4.0, 14.0]])
+    circuit.add_load(bus=bus, api_obj=load)
+
+    scenario_zero = veragrid_to_raw(grid=circuit, version=35, logger=Logger(),
+                                    t_idx=1, scn_idx=0)
+    scenario_one = veragrid_to_raw(grid=circuit, version=35, logger=Logger(),
+                                   t_idx=1, scn_idx=1)
+
+    assert scenario_zero.buses[0].EVLO == 0.93
+    assert scenario_one.buses[0].EVLO == 0.83
+    assert scenario_zero.loads[0].PL == 12.0
+    assert scenario_one.loads[0].PL == 102.0
+    assert scenario_zero.loads[0].QL == 4.0
+    assert scenario_one.loads[0].QL == 14.0
+
+
 def test_psse35_export_keeps_plain_bus_branch_mode_by_default() -> None:
     """PSSE 35 export must keep the direct bus model unless node-breaker mode is requested."""
 
@@ -801,7 +831,8 @@ def test_psse35_export_keeps_plain_bus_branch_mode_by_default() -> None:
     psse_circuit = veragrid_to_raw(circuit,
                                    version=35,
                                    logger=Logger(),
-                                   topology_mode=PsseTopologyExportMode.BusBranch)
+                                   topology_mode=PsseTopologyExportMode.BusBranch,
+                                   scn_idx=0)
 
     assert len(psse_circuit.buses) == 2
     assert len(psse_circuit.substations) == 0
@@ -834,7 +865,8 @@ def test_psse35_export_node_breaker_mode_maps_substation_buses_to_nodes() -> Non
     psse_circuit = veragrid_to_raw(circuit,
                                    version=35,
                                    logger=Logger(),
-                                   topology_mode=PsseTopologyExportMode.NodeBreaker)
+                                   topology_mode=PsseTopologyExportMode.NodeBreaker,
+                                   scn_idx=0)
 
     assert len(psse_circuit.substations) == 1
     assert len(psse_circuit.nodes) == 2
@@ -1301,7 +1333,7 @@ def test_induction_machine_raw_import(tmp_path: Path) -> None:
 
 
 def test_psse35_induction_machine_uses_stat_field_name() -> None:
-    """Induction machine classes should expose STAT per the manual while keeping compatibility aliasing."""
+    """Induction machine classes should expose STAT while keeping compatibility aliasing."""
 
     machine = RawInductionMachineV35()
     machine.I = 3010
@@ -1397,7 +1429,7 @@ def test_veragrid_to_raw_exports_each_hvdc_line_once() -> None:
     )
     grid.add_hvdc(hvdc_line)
 
-    psse_circuit = veragrid_to_raw(grid=grid, version=35, logger=logger)
+    psse_circuit = veragrid_to_raw(grid=grid, version=35, logger=logger, scn_idx=0)
 
     assert len(psse_circuit.two_terminal_dc_lines) == 1
     assert len(psse_circuit.vsc_dc_lines) == 0
@@ -1426,7 +1458,7 @@ def test_veragrid_to_raw_preserves_vsc_hvdc_endpoint_data() -> None:
     grid.add_hvdc(hvdc_line)
 
     logger: Logger = Logger()
-    psse_circuit = veragrid_to_raw(grid=grid, version=35, logger=logger)
+    psse_circuit = veragrid_to_raw(grid=grid, version=35, logger=logger, scn_idx=0)
 
     assert len(psse_circuit.two_terminal_dc_lines) == 0
     assert len(psse_circuit.vsc_dc_lines) == 1
@@ -1459,7 +1491,7 @@ def test_veragrid_to_raw_uses_requested_version_specific_classes() -> None:
     grid.add_shunt(bus, dev.Shunt(name="FSH_A"))
 
     logger = Logger()
-    psse_circuit = veragrid_to_raw(grid=grid, version=36, logger=logger)
+    psse_circuit = veragrid_to_raw(grid=grid, version=36, logger=logger, scn_idx=0)
 
     assert psse_circuit.REV == 36
     assert type(psse_circuit.loads[0]).__name__ == "RawLoadV36"
@@ -1486,7 +1518,7 @@ def test_veragrid_to_raw_v34_vsc_export_uses_remot_fields() -> None:
         rate=120.0,
     ))
 
-    exported_vsc = veragrid_to_raw(grid=grid, version=34, logger=Logger()).vsc_dc_lines[0]
+    exported_vsc = veragrid_to_raw(grid=grid, version=34, logger=Logger(), scn_idx=0).vsc_dc_lines[0]
 
     assert type(exported_vsc).__name__ == "RawVscDCLineV34"
     assert exported_vsc.REMOT1 == 101
@@ -1504,7 +1536,7 @@ def test_veragrid_to_raw_switch_normal_status_uses_psse_semantics() -> None:
     grid.add_branch(dev.Switch(bus_from=bus_from, bus_to=bus_to, name="SW_OPEN", normal_open=True))
     grid.add_branch(dev.Switch(bus_from=bus_from, bus_to=bus_to, name="SW_CLOSED", normal_open=False))
 
-    exported_switches = veragrid_to_raw(grid=grid, version=35, logger=Logger()).switches
+    exported_switches = veragrid_to_raw(grid=grid, version=35, logger=Logger(), scn_idx=0).switches
 
     assert exported_switches[0].NSTATUS == 0
     assert exported_switches[1].NSTATUS == 1
@@ -1550,7 +1582,7 @@ def test_veragrid_to_raw_preserves_three_winding_voltage_regulation_fields() -> 
     transformer.winding2.vset = 0.99
     transformer.winding2.tap_changer.total_positions = 9
 
-    exported_transformer = veragrid_to_raw(grid=grid, version=35, logger=Logger()).transformers[0]
+    exported_transformer = veragrid_to_raw(grid=grid, version=35, logger=Logger(), scn_idx=0).transformers[0]
 
     assert exported_transformer.COD1 == 1
     assert exported_transformer.CONT1 == exported_transformer.J

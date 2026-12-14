@@ -67,10 +67,10 @@ def test_instantaneous_rectifier_regulator_has_no_inverse_time() -> None:
 ))
 def test_rectifier_curve_and_jacobian_all_regions(loading: float, expected: float, slope: float) -> None:
     """Blocked square-root branches remain finite in both function and symbolic Jacobian."""
-    from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _esst3a_fex
+    from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import esst3a_fex
     from VeraGridEngine.Utils.Symbolic.symbolic import Expr, Var
     current: Var = VarFactory().add_var('NormalizedCurrent')
-    factor: Expr = _esst3a_fex(current)
+    factor: Expr = esst3a_fex(current)
     derivative: Expr = factor.diff(current).simplify()
     values: dict[int,float] = dict(((current.uid, loading),))
     assert factor.eval_uid(values) == pytest.approx(expected, abs=1e-12)

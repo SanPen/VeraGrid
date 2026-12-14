@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Compilers.Gslv.Simulations.contingencies &mdash; VeraGrid 6.7.12 documentation</title>
+  <title>VeraGridEngine.Compilers.Gslv.Simulations.contingencies &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=b2832fc1"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -55,9 +56,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -75,7 +80,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -128,22 +133,25 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">gslv_contingencies_snapshot</span><span class="p">(</span>
         <span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
         <span class="n">con_opt</span><span class="p">:</span> <span class="n">ContingencyAnalysisOptions</span><span class="p">,</span>
+        <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
         <span class="n">opf_results</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="n">OptimalPowerFlowResults</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"pg.ContingencyResultsSnapshot"</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;pg.ContingencyResultsSnapshot&quot;</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    GSLV power flow</span>
 <span class="sd">    :param circuit: MultiCircuit instance</span>
 <span class="sd">    :param con_opt: ContingencyAnalysisOptions</span>
 <span class="sd">    :param opf_results: OptimalPowerFlowResults (optional)</span>
+<span class="sd">    :param scn_idx: Required scenario identifier for this snapshot conversion.</span>
 <span class="sd">    :return: GSLV Power flow results object</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">override_branch_controls</span> <span class="o">=</span> <span class="ow">not</span> <span class="p">(</span><span class="n">con_opt</span><span class="o">.</span><span class="n">pf_options</span><span class="o">.</span><span class="n">control_taps_modules</span> <span class="ow">and</span> <span class="n">con_opt</span><span class="o">.</span><span class="n">pf_options</span><span class="o">.</span><span class="n">control_taps_phase</span><span class="p">)</span>
 
     <span class="n">gslv_grid</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">to_gslv</span><span class="p">(</span><span class="n">circuit</span><span class="p">,</span>
                            <span class="n">use_time_series</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                            <span class="n">time_indices</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                            <span class="n">override_branch_controls</span><span class="o">=</span><span class="n">override_branch_controls</span><span class="p">,</span>
-                           <span class="n">opf_results</span><span class="o">=</span><span class="n">opf_results</span><span class="p">)</span>
+                           <span class="n">opf_results</span><span class="o">=</span><span class="n">opf_results</span><span class="p">,</span>
+                           <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
 
     <span class="n">con_opt_gslv</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">ContingencyAnalysisOptions</span><span class="p">(</span>
         <span class="n">pf_options</span><span class="o">=</span><span class="n">get_gslv_pf_options</span><span class="p">(</span><span class="n">con_opt</span><span class="o">.</span><span class="n">pf_options</span><span class="p">),</span>
@@ -182,23 +190,26 @@
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Compilers.Gslv.Simulations.html#VeraGridEngine.Compilers.Gslv.Simulations.contingencies.gslv_contingencies_ts">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">gslv_contingencies_ts</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
                           <span class="n">con_opt</span><span class="p">:</span> <span class="n">ContingencyAnalysisOptions</span><span class="p">,</span>
+                          <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                           <span class="n">time_series</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-                          <span class="n">time_indices</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">IntVec</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"pg.ContingencyAnalysisResults"</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
+                          <span class="n">time_indices</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">IntVec</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;pg.ContingencyAnalysisResults&quot;</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    GSLV power flow</span>
 <span class="sd">    :param circuit: MultiCircuit instance</span>
 <span class="sd">    :param con_opt: ContingencyAnalysisOptions</span>
 <span class="sd">    :param time_series: Compile with VeraGrid time series?</span>
 <span class="sd">    :param time_indices: Array of time indices</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column selected for profile export.</span>
 <span class="sd">    :return: GSLV Power flow results object</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">override_branch_controls</span> <span class="o">=</span> <span class="ow">not</span> <span class="p">(</span><span class="n">con_opt</span><span class="o">.</span><span class="n">pf_options</span><span class="o">.</span><span class="n">control_taps_modules</span> <span class="ow">and</span> <span class="n">con_opt</span><span class="o">.</span><span class="n">pf_options</span><span class="o">.</span><span class="n">control_taps_phase</span><span class="p">)</span>
 
     <span class="n">gslv_grid</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">to_gslv</span><span class="p">(</span><span class="n">circuit</span><span class="p">,</span>
                            <span class="n">use_time_series</span><span class="o">=</span><span class="n">time_series</span><span class="p">,</span>
-                           <span class="n">time_indices</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                           <span class="n">time_indices</span><span class="o">=</span><span class="n">time_indices</span><span class="p">,</span>
                            <span class="n">override_branch_controls</span><span class="o">=</span><span class="n">override_branch_controls</span><span class="p">,</span>
-                           <span class="n">opf_results</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+                           <span class="n">opf_results</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                           <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
 
     <span class="n">con_opt_gslv</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">ContingencyAnalysisOptions</span><span class="p">(</span>
         <span class="n">pf_options</span><span class="o">=</span><span class="n">get_gslv_pf_options</span><span class="p">(</span><span class="n">con_opt</span><span class="o">.</span><span class="n">pf_options</span><span class="p">),</span>
@@ -218,15 +229,17 @@
         <span class="n">contingency_method</span><span class="o">=</span><span class="n">contingency_method_dict</span><span class="p">[</span><span class="n">con_opt</span><span class="o">.</span><span class="n">contingency_method</span><span class="p">],</span>
     <span class="p">)</span>
 
+    <span class="n">gslv_time_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">time_series</span><span class="p">:</span>
-        <span class="c1"># it is already sliced to the relevant time indices</span>
+        <span class="c1"># Profile export compacts requested source instants, so the native solver</span>
+        <span class="c1"># must address the resulting local timeline rather than source indices.</span>
         <span class="k">if</span> <span class="n">time_indices</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">time_indices</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">get_time_number</span><span class="p">())]</span>
+            <span class="n">gslv_time_indices</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">get_time_number</span><span class="p">())]</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">time_indices</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">time_indices</span><span class="p">)</span>
+            <span class="n">gslv_time_indices</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time_indices</span><span class="p">))]</span>
         <span class="n">n_threads</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># max threads</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">time_indices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">gslv_time_indices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="n">n_threads</span> <span class="o">=</span> <span class="mi">1</span>
 
     <span class="n">logger</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">Logger</span><span class="p">()</span>
@@ -234,7 +247,7 @@
     <span class="n">res</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">run_contingencies</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">gslv_grid</span><span class="p">,</span>
                                <span class="n">options</span><span class="o">=</span><span class="n">con_opt_gslv</span><span class="p">,</span>
                                <span class="n">n_threads</span><span class="o">=</span><span class="n">n_threads</span><span class="p">,</span>
-                               <span class="n">time_indices</span><span class="o">=</span><span class="n">time_indices</span><span class="p">,</span>
+                               <span class="n">time_indices</span><span class="o">=</span><span class="n">gslv_time_indices</span><span class="p">,</span>
                                <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">res</span></div>

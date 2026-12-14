@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Utils.NumericalMethods package &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>VeraGridEngine.Utils.NumericalMethods package &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
@@ -58,9 +59,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -78,7 +83,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGrid</a><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
 <li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
@@ -95,7 +100,6 @@
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#veragridengine-setup-module">VeraGridEngine.setup module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
 </ul>
 </li>
@@ -117,7 +121,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="modules.html">VeraGrid</a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
           <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
           <li class="breadcrumb-item"><a href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
       <li class="breadcrumb-item active">VeraGridEngine.Utils.NumericalMethods package</li>
@@ -988,7 +992,7 @@ This considers that the output is a single value, such as is the case of the obj
 <dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.common.find_closest_number">
 <span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.common.</span></span><span class="sig-name descname"><span class="pre">find_closest_number</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/common.html#find_closest_number"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.common.find_closest_number" title="Link to this definition"></a></dt>
 <dd><p>Find the closest number that exists in array
-:param arr: Array to be searched (must be sorted from min to max)
+:param arr: Array to be searched (sorted from min to max, or a table that falls from its first to its last value)
 :param target: Value to search for
 :return: index in the array, Closes adjusted or truncated value</p>
 </dd></dl>
@@ -1217,23 +1221,11 @@ This considers that the output is a single value, such as is the case of the obj
 <section id="module-VeraGridEngine.Utils.NumericalMethods.emt_sparse_solver_registry">
 <span id="veragridengine-utils-numericalmethods-emt-sparse-solver-registry-module"></span><h2>VeraGridEngine.Utils.NumericalMethods.emt_sparse_solver_registry module<a class="headerlink" href="#module-VeraGridEngine.Utils.NumericalMethods.emt_sparse_solver_registry" title="Link to this heading"></a></h2>
 <dl class="py function">
-<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.emt_sparse_solver_registry.build_internal_sparse_solver_provider_map">
-<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.emt_sparse_solver_registry.</span></span><span class="sig-name descname"><span class="pre">build_internal_sparse_solver_provider_map</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.SparseSolver" title="VeraGridEngine.enumerations.SparseSolver"><span class="pre">SparseSolver</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider" title="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider"><span class="pre">SparseLinearSolverBackendProvider</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/emt_sparse_solver_registry.html#build_internal_sparse_solver_provider_map"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.emt_sparse_solver_registry.build_internal_sparse_solver_provider_map" title="Link to this definition"></a></dt>
-<dd><p>Build the map of built-in EMT sparse solver providers.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Built-in provider map.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dict[<a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.SparseSolver" title="VeraGridEngine.enumerations.SparseSolver">SparseSolver</a>, <a class="reference internal" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider" title="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider">SparseLinearSolverBackendProvider</a>]</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
 <dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.emt_sparse_solver_registry.resolve_emt_sparse_solver_backend_provider">
-<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.emt_sparse_solver_registry.</span></span><span class="sig-name descname"><span class="pre">resolve_emt_sparse_solver_backend_provider</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">solver_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.SparseSolver" title="VeraGridEngine.enumerations.SparseSolver"><span class="pre">SparseSolver</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">external_plugin_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">external_plugin_directory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_internal_fallback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider" title="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider"><span class="pre">SparseLinearSolverBackendProvider</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/emt_sparse_solver_registry.html#resolve_emt_sparse_solver_backend_provider"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.emt_sparse_solver_registry.resolve_emt_sparse_solver_backend_provider" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.emt_sparse_solver_registry.</span></span><span class="sig-name descname"><span class="pre">resolve_emt_sparse_solver_backend_provider</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">solver_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.SparseSolver" title="VeraGridEngine.enumerations.SparseSolver"><span class="pre">SparseSolver</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">external_plugin_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">external_plugin_directory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_internal_fallback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider" title="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider"><span class="pre">SparseLinearSolverBackendProvider</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/emt_sparse_solver_registry.html#resolve_emt_sparse_solver_backend_provider"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.emt_sparse_solver_registry.resolve_emt_sparse_solver_backend_provider" title="Link to this definition"></a></dt>
 <dd><p>Resolve the EMT sparse solver backend provider.</p>
+<p>Internal providers and every fallback go through the sparse LU selection layer,
+which reports why a requested solver is unavailable and uses SciPy SuperLU.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1241,6 +1233,7 @@ This considers that the output is a single value, such as is the case of the obj
 <li><p><strong>external_plugin_name</strong> (<em>str</em>) – External plugin name.</p></li>
 <li><p><strong>external_plugin_directory</strong> (<em>str</em>) – External plugin directory override.</p></li>
 <li><p><strong>allow_internal_fallback</strong> (<em>bool</em>) – Whether internal fallback is allowed.</p></li>
+<li><p><strong>logger</strong> (<a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><em>Logger</em></a><em> | </em><em>None</em>) – Logger receiving fallback warnings; RuntimeWarning is used when None.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1460,6 +1453,26 @@ This considers that the output is a single value, such as is the case of the obj
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.emt_sparse_superlu_backend.SuperLUSparseBackendProvider.solve_once">
+<span class="sig-name descname"><span class="pre">solve_once</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">matrix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">spmatrix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rhs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/emt_sparse_superlu_backend.html#SuperLUSparseBackendProvider.solve_once"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.emt_sparse_superlu_backend.SuperLUSparseBackendProvider.solve_once" title="Link to this definition"></a></dt>
+<dd><p>Solve one sparse linear system with SciPy SuperLU, keeping no state.</p>
+<p>Factorises the caller’s matrix directly (no copy and no persistent ordering),
+exactly as the one-shot SuperLU solve always has; a singular matrix raises
+RuntimeError.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>matrix</strong> – Square sparse system matrix.</p></li>
+<li><p><strong>rhs</strong> – Right-hand side vector.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Solution vector.</p>
+</dd>
+</dl>
+</dd></dl>
+
 </dd></dl>
 
 </section>
@@ -1469,9 +1482,9 @@ This considers that the output is a single value, such as is the case of the obj
 <dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearFactorizationHandle">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.</span></span><span class="sig-name descname"><span class="pre">SparseLinearFactorizationHandle</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/external_sparse_solver_interface.html#SparseLinearFactorizationHandle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearFactorizationHandle" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Abstract sparse factorization handle used by EMT sparse backends.</p>
+<p>Abstract sparse factorization handle used by factorisation-reusing sparse backends.</p>
 <p>The factorization handle owns the solver-specific numeric factorization state
-and exposes a uniform solve interface to the EMT sparse factorization manager.</p>
+and exposes a uniform solve interface to the solver’s factorization manager.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearFactorizationHandle.get_active_matrix">
 <span class="sig-name descname"><span class="pre">get_active_matrix</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">csc_matrix</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/external_sparse_solver_interface.html#SparseLinearFactorizationHandle.get_active_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearFactorizationHandle.get_active_matrix" title="Link to this definition"></a></dt>
@@ -1526,9 +1539,9 @@ and exposes a uniform solve interface to the EMT sparse factorization manager.</
 <dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.</span></span><span class="sig-name descname"><span class="pre">SparseLinearSolverBackend</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/external_sparse_solver_interface.html#SparseLinearSolverBackend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Abstract sparse linear solver backend used by EMT solvers.</p>
+<p>Abstract factorisation-reusing sparse LU backend (EMT today; any Newton-based solver).</p>
 <p>The backend owns solver-specific symbolic and numeric reuse state. VeraGrid
-keeps the EMT policy for invalidation and event handling above this layer.</p>
+keeps the solver policy for invalidation and event handling above this layer.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend.analyze">
 <span class="sig-name descname"><span class="pre">analyze</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">matrix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">csc_matrix</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/external_sparse_solver_interface.html#SparseLinearSolverBackend.analyze"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend.analyze" title="Link to this definition"></a></dt>
@@ -1691,7 +1704,7 @@ keeps the EMT policy for invalidation and event handling above this layer.</p>
 <dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.</span></span><span class="sig-name descname"><span class="pre">SparseLinearSolverBackendProvider</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/external_sparse_solver_interface.html#SparseLinearSolverBackendProvider"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Factory object that creates EMT sparse solver backends.</p>
+<p>Factory object that creates factorisation-reusing sparse LU backends.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider.create_backend">
 <span class="sig-name descname"><span class="pre">create_backend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_matrix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">csc_matrix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend" title="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend"><span class="pre">SparseLinearSolverBackend</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/external_sparse_solver_interface.html#SparseLinearSolverBackendProvider.create_backend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider.create_backend" title="Link to this definition"></a></dt>
@@ -1741,6 +1754,20 @@ keeps the EMT policy for invalidation and event handling above this layer.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider.get_unavailable_reason">
+<span class="sig-name descname"><span class="pre">get_unavailable_reason</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/external_sparse_solver_interface.html#SparseLinearSolverBackendProvider.get_unavailable_reason"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider.get_unavailable_reason" title="Link to this definition"></a></dt>
+<dd><p>Return why the provider is unavailable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Reason, or an empty string when available or when the provider gives none.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider.is_available">
 <span class="sig-name descname"><span class="pre">is_available</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/external_sparse_solver_interface.html#SparseLinearSolverBackendProvider.is_available"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider.is_available" title="Link to this definition"></a></dt>
 <dd><p>Return whether the provider is available.</p>
@@ -1750,6 +1777,27 @@ keeps the EMT policy for invalidation and event handling above this layer.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider.solve_once">
+<span class="sig-name descname"><span class="pre">solve_once</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">matrix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">spmatrix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rhs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/external_sparse_solver_interface.html#SparseLinearSolverBackendProvider.solve_once"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider.solve_once" title="Link to this definition"></a></dt>
+<dd><p>Solve one sparse linear system with this provider, keeping no state.</p>
+<p>The default factorises a canonical float64 CSC copy (summed duplicates, sorted
+indices) through create_backend and factorize, so <code class="docutils literal notranslate"><span class="pre">matrix</span></code> is left untouched.
+A matrix that cannot be factorised raises RuntimeError. Providers with a cheaper
+one-shot path override this method.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>matrix</strong> – Square sparse system matrix.</p></li>
+<li><p><strong>rhs</strong> – Right-hand side vector.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Solution vector.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1851,9 +1899,9 @@ keeps the EMT policy for invalidation and event handling above this layer.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.ips.IpsSolution">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.ips.</span></span><span class="sig-name descname"><span class="pre">IpsSolution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dlam</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">residuals</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">structs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.Utils.NumericalMethods.ips.IpsFunctionReturn" title="VeraGridEngine.Utils.NumericalMethods.ips.IpsFunctionReturn"><span class="pre">IpsFunctionReturn</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">converged</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_evolution</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/ips.html#IpsSolution"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.ips.IpsSolution" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.ips.</span></span><span class="sig-name descname"><span class="pre">IpsSolution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_eq</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_ineq</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/ips.html#IpsSolution"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.ips.IpsSolution" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Represents the returning value of the interior point solution</p>
+<p>Fixed-size numerical result of one interior-point solve.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.ips.IpsSolution.converged">
 <span class="sig-name descname"><span class="pre">converged</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.ips.IpsSolution.converged" title="Link to this definition"></a></dt>
@@ -1899,9 +1947,36 @@ keeps the EMT policy for invalidation and event handling above this layer.</p>
 <span class="sig-name descname"><span class="pre">residuals</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.ips.IpsSolution.residuals" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.ips.IpsSolution.set_solution">
+<span class="sig-name descname"><span class="pre">set_solution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dlam</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">residuals</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">structs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.Utils.NumericalMethods.ips.IpsFunctionReturn" title="VeraGridEngine.Utils.NumericalMethods.ips.IpsFunctionReturn"><span class="pre">IpsFunctionReturn</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">converged</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_evolution</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/ips.html#IpsSolution.set_solution"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.ips.IpsSolution.set_solution" title="Link to this definition"></a></dt>
+<dd><p>Copy one solve state into the storage allocated by the constructor.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> – Primal variables.</p></li>
+<li><p><strong>error</strong> – Final solver error.</p></li>
+<li><p><strong>gamma</strong> – Final barrier parameter.</p></li>
+<li><p><strong>lam</strong> – Equality multipliers.</p></li>
+<li><p><strong>dlam</strong> – Equality-multiplier increment.</p></li>
+<li><p><strong>mu</strong> – Inequality multipliers.</p></li>
+<li><p><strong>z</strong> – Inequality slack variables.</p></li>
+<li><p><strong>residuals</strong> – KKT residual vector.</p></li>
+<li><p><strong>structs</strong> – Final function evaluation.</p></li>
+<li><p><strong>converged</strong> – Convergence flag.</p></li>
+<li><p><strong>iterations</strong> – Performed iterations.</p></li>
+<li><p><strong>error_evolution</strong> – Error history.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.ips.IpsSolution.structs">
-<span class="sig-name descname"><span class="pre">structs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#VeraGridEngine.Utils.NumericalMethods.ips.IpsFunctionReturn" title="VeraGridEngine.Utils.NumericalMethods.ips.IpsFunctionReturn"><span class="pre">IpsFunctionReturn</span></a></span><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.ips.IpsSolution.structs" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">structs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#VeraGridEngine.Utils.NumericalMethods.ips.IpsFunctionReturn" title="VeraGridEngine.Utils.NumericalMethods.ips.IpsFunctionReturn"><span class="pre">IpsFunctionReturn</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.ips.IpsSolution.structs" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -2101,6 +2176,421 @@ the function vector and optionally the derivative when calc_jacobian=True</p></l
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>ConvexMethodResult</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend">
+<span id="veragridengine-utils-numericalmethods-native-lu-runtime-backend-module"></span><h2>VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend module<a class="headerlink" href="#module-VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend" title="Link to this heading"></a></h2>
+<p>Sparse LU backends driven by an installed native LU runtime module.</p>
+<p>Native LU runtime contract. A runtime is a Python module
+object located only by import name, exposing:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">analyze(indptr,</span> <span class="pre">indices,</span> <span class="pre">n)</span> <span class="pre">-&gt;</span> <span class="pre">symbolic</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">factorize(indptr,</span> <span class="pre">indices,</span> <span class="pre">data,</span> <span class="pre">symbolic)</span> <span class="pre">-&gt;</span> <span class="pre">numeric</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">refactor(indptr,</span> <span class="pre">indices,</span> <span class="pre">data,</span> <span class="pre">symbolic,</span> <span class="pre">numeric)</span> <span class="pre">-&gt;</span> <span class="pre">numeric</span></code>: reuses the pivot
+sequence of <code class="docutils literal notranslate"><span class="pre">numeric</span></code> and may update it in place; after a failed refactor the
+previous numeric object must not be used again.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">solve_into(numeric,</span> <span class="pre">rhs,</span> <span class="pre">out)</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code></p></li>
+</ul>
+<p>Arrays are a canonical CSC pattern (sorted indices, no duplicates) with int32
+<code class="docutils literal notranslate"><span class="pre">indptr</span></code> of length n + 1 and int32 <code class="docutils literal notranslate"><span class="pre">indices</span></code>, float64 <code class="docutils literal notranslate"><span class="pre">data</span></code>, and 1-D float64
+C-contiguous vectors. Failures raise <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code>. A numeric object may depend on
+its symbolic object, so callers keep both alive together. Handles are used by one
+thread at a time. KLU is provided by <code class="docutils literal notranslate"><span class="pre">cvxoptklu._klu_native</span></code> (distribution
+<code class="docutils literal notranslate"><span class="pre">veragrid-cvxoptklu</span></code>).</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.</span></span><span class="sig-name descname"><span class="pre">NativeLuRuntimeBackend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">runtime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ModuleType</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">solver_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.SparseSolver" title="VeraGridEngine.enumerations.SparseSolver"><span class="pre">SparseSolver</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_matrix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">csc_matrix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeBackend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend" title="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend"><code class="xref py py-class docutils literal notranslate"><span class="pre">SparseLinearSolverBackend</span></code></a></p>
+<p>Sparse backend delegating analysis, factorization, refactorization and solves to a native LU runtime module.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.analyze">
+<span class="sig-name descname"><span class="pre">analyze</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">matrix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">csc_matrix</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeBackend.analyze"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.analyze" title="Link to this definition"></a></dt>
+<dd><p>Analyse the persistent sparsity pattern.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>matrix</strong> – Unused; the backend is bound to its persistent shell.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Opaque symbolic analysis.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.factorize">
+<span class="sig-name descname"><span class="pre">factorize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">matrix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">csc_matrix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">analysis_handle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearFactorizationHandle" title="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearFactorizationHandle"><span class="pre">SparseLinearFactorizationHandle</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeBackend.factorize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.factorize" title="Link to this definition"></a></dt>
+<dd><p>Factorize the current values of the persistent shell.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>matrix</strong> – Unused; the backend is bound to its persistent shell.</p></li>
+<li><p><strong>analysis_handle</strong> – Symbolic analysis, or None to analyse first.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Native factorization handle owning its symbolic analysis.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.get_backend_stats">
+<span class="sig-name descname"><span class="pre">get_backend_stats</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeBackend.get_backend_stats"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.get_backend_stats" title="Link to this definition"></a></dt>
+<dd><p>Return backend statistics.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Statistics dictionary.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.get_name">
+<span class="sig-name descname"><span class="pre">get_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeBackend.get_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.get_name" title="Link to this definition"></a></dt>
+<dd><p>Return the backend name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Backend name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.get_solver_type">
+<span class="sig-name descname"><span class="pre">get_solver_type</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.SparseSolver" title="VeraGridEngine.enumerations.SparseSolver"><span class="pre">SparseSolver</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeBackend.get_solver_type"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.get_solver_type" title="Link to this definition"></a></dt>
+<dd><p>Return the sparse solver identity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sparse solver type.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.is_available">
+<span class="sig-name descname"><span class="pre">is_available</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeBackend.is_available"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.is_available" title="Link to this definition"></a></dt>
+<dd><p>Return whether the backend can be used.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True, since the runtime module is already loaded.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.refactor_numeric">
+<span class="sig-name descname"><span class="pre">refactor_numeric</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">matrix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">csc_matrix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">analysis_handle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">previous</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearFactorizationHandle" title="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearFactorizationHandle"><span class="pre">SparseLinearFactorizationHandle</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearFactorizationHandle" title="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearFactorizationHandle"><span class="pre">SparseLinearFactorizationHandle</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeBackend.refactor_numeric"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.refactor_numeric" title="Link to this definition"></a></dt>
+<dd><p>Refactorize the current values reusing the previous pivot sequence.</p>
+<p>The runtime may update the previous numeric object in place; when this raises,
+the caller must discard <code class="docutils literal notranslate"><span class="pre">previous</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>matrix</strong> – Unused; the backend is bound to its persistent shell.</p></li>
+<li><p><strong>analysis_handle</strong> – Unused; the symbolic analysis of <code class="docutils literal notranslate"><span class="pre">previous</span></code> is reused.</p></li>
+<li><p><strong>previous</strong> – Previous factorization of this backend.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Refactorized handle, or None when <code class="docutils literal notranslate"><span class="pre">previous</span></code> is not a native handle.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.supports_numeric_refactorization">
+<span class="sig-name descname"><span class="pre">supports_numeric_refactorization</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeBackend.supports_numeric_refactorization"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.supports_numeric_refactorization" title="Link to this definition"></a></dt>
+<dd><p>Return whether numeric refactorization with the previous pivot sequence is supported.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.supports_symbolic_analysis_reuse">
+<span class="sig-name descname"><span class="pre">supports_symbolic_analysis_reuse</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeBackend.supports_symbolic_analysis_reuse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackend.supports_symbolic_analysis_reuse" title="Link to this definition"></a></dt>
+<dd><p>Return whether the symbolic analysis is reused across factorizations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackendProvider">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.</span></span><span class="sig-name descname"><span class="pre">NativeLuRuntimeBackendProvider</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">solver_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.SparseSolver" title="VeraGridEngine.enumerations.SparseSolver"><span class="pre">SparseSolver</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">runtime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ModuleType</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unavailable_reason</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeBackendProvider"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackendProvider" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider" title="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackendProvider"><code class="xref py py-class docutils literal notranslate"><span class="pre">SparseLinearSolverBackendProvider</span></code></a></p>
+<p>Provider of native LU runtime backends for one sparse solver identity.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackendProvider.create_backend">
+<span class="sig-name descname"><span class="pre">create_backend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_matrix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">csc_matrix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend" title="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearSolverBackend"><span class="pre">SparseLinearSolverBackend</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeBackendProvider.create_backend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackendProvider.create_backend" title="Link to this definition"></a></dt>
+<dd><p>Create a backend bound to one persistent CSC shell.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>base_matrix</strong> – Persistent canonical square CSC shell.</p></li>
+<li><p><strong>base_data</strong> – Live float64 values of <code class="docutils literal notranslate"><span class="pre">base_matrix</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Native LU runtime backend.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackendProvider.get_name">
+<span class="sig-name descname"><span class="pre">get_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeBackendProvider.get_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackendProvider.get_name" title="Link to this definition"></a></dt>
+<dd><p>Return the provider name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Provider name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackendProvider.get_solver_type">
+<span class="sig-name descname"><span class="pre">get_solver_type</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.SparseSolver" title="VeraGridEngine.enumerations.SparseSolver"><span class="pre">SparseSolver</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeBackendProvider.get_solver_type"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackendProvider.get_solver_type" title="Link to this definition"></a></dt>
+<dd><p>Return the sparse solver identity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sparse solver type.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackendProvider.get_unavailable_reason">
+<span class="sig-name descname"><span class="pre">get_unavailable_reason</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeBackendProvider.get_unavailable_reason"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackendProvider.get_unavailable_reason" title="Link to this definition"></a></dt>
+<dd><p>Return why the provider is unavailable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Reason, or an empty string when available.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackendProvider.is_available">
+<span class="sig-name descname"><span class="pre">is_available</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeBackendProvider.is_available"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeBackendProvider.is_available" title="Link to this definition"></a></dt>
+<dd><p>Return whether the runtime module is loaded.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True when backends can be created.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeFactorizationHandle">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.</span></span><span class="sig-name descname"><span class="pre">NativeLuRuntimeFactorizationHandle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">runtime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ModuleType</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">symbolic</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">numeric</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">active_matrix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">csc_matrix</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeFactorizationHandle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeFactorizationHandle" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearFactorizationHandle" title="VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface.SparseLinearFactorizationHandle"><code class="xref py py-class docutils literal notranslate"><span class="pre">SparseLinearFactorizationHandle</span></code></a></p>
+<p>Numeric factorization owned by a native LU runtime module, kept together with its symbolic analysis.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeFactorizationHandle.get_active_matrix">
+<span class="sig-name descname"><span class="pre">get_active_matrix</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">csc_matrix</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeFactorizationHandle.get_active_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeFactorizationHandle.get_active_matrix" title="Link to this definition"></a></dt>
+<dd><p>Return the matrix associated with this factorization.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Active sparse matrix in original order.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeFactorizationHandle.get_numeric">
+<span class="sig-name descname"><span class="pre">get_numeric</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeFactorizationHandle.get_numeric"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeFactorizationHandle.get_numeric" title="Link to this definition"></a></dt>
+<dd><p>Return the opaque numeric factorization.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Runtime numeric handle.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeFactorizationHandle.get_symbolic">
+<span class="sig-name descname"><span class="pre">get_symbolic</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeFactorizationHandle.get_symbolic"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeFactorizationHandle.get_symbolic" title="Link to this definition"></a></dt>
+<dd><p>Return the symbolic analysis kept alive by this handle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Runtime symbolic handle.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeFactorizationHandle.solve_into">
+<span class="sig-name descname"><span class="pre">solve_into</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rhs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_solution</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#NativeLuRuntimeFactorizationHandle.solve_into"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.NativeLuRuntimeFactorizationHandle.solve_into" title="Link to this definition"></a></dt>
+<dd><p>Solve with the native factorization into a caller-owned buffer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rhs</strong> – Right-hand side vector.</p></li>
+<li><p><strong>out_solution</strong> – Caller-owned float64 output buffer.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.load_native_lu_runtime">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.</span></span><span class="sig-name descname"><span class="pre">load_native_lu_runtime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">module_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top_level_module</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distribution_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">ModuleType</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#load_native_lu_runtime"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.load_native_lu_runtime" title="Link to this definition"></a></dt>
+<dd><p>Import a native LU runtime module by name and validate its contract.</p>
+<p>Never raises for third-party failures: a missing package, a broken installation or
+an incomplete contract is returned as the unavailability reason.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>module_name</strong> – Import name of the runtime module.</p></li>
+<li><p><strong>top_level_module</strong> – Top-level import name whose absence means “not installed”.</p></li>
+<li><p><strong>distribution_name</strong> – Distribution to name in diagnostics and to read the installed version from.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Loaded module (or None) and the unavailability reason (empty when loaded).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.validate_native_lu_runtime">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.</span></span><span class="sig-name descname"><span class="pre">validate_native_lu_runtime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">runtime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/native_lu_runtime_backend.html#validate_native_lu_runtime"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.native_lu_runtime_backend.validate_native_lu_runtime" title="Link to this definition"></a></dt>
+<dd><p>Check that an object exposes the native LU runtime contract.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>runtime</strong> – Candidate runtime object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Empty string when complete, otherwise a description of the missing part.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse">
+<span id="veragridengine-utils-numericalmethods-newton-factor-reuse-module"></span><h2>VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse module<a class="headerlink" href="#module-VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse" title="Link to this heading"></a></h2>
+<p>Shared chord-Newton refresh decisions used by implicit dynamic integrators.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.confirms_with_fresh_factors">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.</span></span><span class="sig-name descname"><span class="pre">confirms_with_fresh_factors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">res_norm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">last_res_norm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/newton_factor_reuse.html#confirms_with_fresh_factors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.confirms_with_fresh_factors" title="Link to this definition"></a></dt>
+<dd><p>Return whether the confirming correction must use a freshly evaluated Jacobian.</p>
+<p>A correction with the retained factors shrinks the remaining error only by the observed contraction, so when
+the last correction reduced the residual by less than a factor of ten the confirming correction is a Newton
+correction from the passing iterate instead.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>res_norm</strong> – Residual infinity norm of the passing iterate.</p></li>
+<li><p><strong>last_res_norm</strong> – Residual infinity norm before the last correction.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True when the confirming correction refreshes the factors.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.factorization_inputs_changed">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.</span></span><span class="sig-name descname"><span class="pre">factorization_inputs_changed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">has_snapshot</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compare_parameters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">full_params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameter_snapshot</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">factorization_step</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/newton_factor_reuse.html#factorization_inputs_changed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.factorization_inputs_changed" title="Link to this definition"></a></dt>
+<dd><p>Return whether the step size, or on aligned substeps the parameters, moved since the retained factors were computed.</p>
+<p>Parameters that move on ordinary substeps (held outputs, time-varying sources) are left to the refresh rules and the
+retry, so they do not force a factorization on every substep; aligned substeps exist because of an event and compare
+them, as StructuralCompiledSolver did before.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>has_snapshot</strong> – Whether a snapshot of the factorization inputs exists.</p></li>
+<li><p><strong>compare_parameters</strong> – Whether the parameters are compared (aligned substeps).</p></li>
+<li><p><strong>full_params</strong> – Current full parameter vector.</p></li>
+<li><p><strong>parameter_snapshot</strong> – Parameters at the last factorization.</p></li>
+<li><p><strong>step</strong> – Current substep size.</p></li>
+<li><p><strong>factorization_step</strong> – Substep size at the last factorization.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True when the retained factors must be invalidated.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.get_adaptive_recompute_threshold">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.</span></span><span class="sig-name descname"><span class="pre">get_adaptive_recompute_threshold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">last_macro_newton_iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/newton_factor_reuse.html#get_adaptive_recompute_threshold"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.get_adaptive_recompute_threshold" title="Link to this definition"></a></dt>
+<dd><p>Return the Newton contraction ratio above which a retained Jacobian factorization is refreshed.</p>
+<p>Substeps that converged in few iterations tolerate a slower contraction before paying a new
+Jacobian evaluation and factorization.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>last_macro_newton_iterations</strong> – Newton iterations of the last accepted substep.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Residual-norm ratio threshold.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.needs_confirming_correction">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.</span></span><span class="sig-name descname"><span class="pre">needs_confirming_correction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">use_dense_solver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">confirming_correction_done</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">newton_index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">newton_max_iter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/newton_factor_reuse.html#needs_confirming_correction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.needs_confirming_correction" title="Link to this definition"></a></dt>
+<dd><p>Return whether a substep whose residual just passed must take one confirming correction before acceptance.</p>
+<p>The sparse path runs chord Newton with factors retained across iterations and substeps, and stops as soon
+as the residual infinity norm passes; on weakly scaled rows that can accept a state error far above the
+tolerance. One more correction (with fresh factors when the last contraction was slow, see
+_confirms_with_fresh_factors) removes most of it; it is discarded if it does not keep the residual within the
+tolerance. An iterate that passes before any correction, and dense solves, are accepted directly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>use_dense_solver</strong> – Whether the substep solves with dense LU factors.</p></li>
+<li><p><strong>confirming_correction_done</strong> – Whether the confirming correction already ran.</p></li>
+<li><p><strong>newton_index</strong> – Current Newton iteration (number of corrections applied so far).</p></li>
+<li><p><strong>newton_max_iter</strong> – Newton correction budget.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True when one more correction is required.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.needs_factor_refresh">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.</span></span><span class="sig-name descname"><span class="pre">needs_factor_refresh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">newton_index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">res_norm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">last_res_norm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">refresh_threshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">newton_tolerance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remaining_corrections</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/newton_factor_reuse.html#needs_factor_refresh"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.needs_factor_refresh" title="Link to this definition"></a></dt>
+<dd><p>Return whether the retained factors must be refreshed before the next correction.</p>
+<p>They are refreshed when the last correction contracted the residual by less than the adaptive threshold, or
+when that observed linear contraction cannot bring the residual below the tolerance within the corrections
+left in the budget, which a slow chord contraction would otherwise exhaust.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>newton_index</strong> – Current Newton iteration (corrections applied so far).</p></li>
+<li><p><strong>res_norm</strong> – Current residual infinity norm.</p></li>
+<li><p><strong>last_res_norm</strong> – Residual infinity norm before the last correction.</p></li>
+<li><p><strong>refresh_threshold</strong> – Adaptive contraction threshold.</p></li>
+<li><p><strong>newton_tolerance</strong> – Residual tolerance.</p></li>
+<li><p><strong>remaining_corrections</strong> – Corrections left in the budget.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True when the factors must be refreshed.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2499,80 +2989,6 @@ the function vector and optionally the derivative when calc_jacobian=True</p></l
 <dd class="field-even"><p>ConvexMethodResult</p>
 </dd>
 </dl>
-</dd></dl>
-
-</section>
-<section id="module-VeraGridEngine.Utils.NumericalMethods.sparse_solve">
-<span id="veragridengine-utils-numericalmethods-sparse-solve-module"></span><h2>VeraGridEngine.Utils.NumericalMethods.sparse_solve module<a class="headerlink" href="#module-VeraGridEngine.Utils.NumericalMethods.sparse_solve" title="Link to this heading"></a></h2>
-<dl class="py function">
-<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.sparse_solve.get_available_sparse_solvers">
-<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.sparse_solve.</span></span><span class="sig-name descname"><span class="pre">get_available_sparse_solvers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.SparseSolver" title="VeraGridEngine.enumerations.SparseSolver"><span class="pre">SparseSolver</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/sparse_solve.html#get_available_sparse_solvers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.sparse_solve.get_available_sparse_solvers" title="Link to this definition"></a></dt>
-<dd><p>Return a copy of the sparse solvers that are available in the current runtime.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>List of available sparse solver enum values.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.sparse_solve.get_linear_solver">
-<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.sparse_solve.</span></span><span class="sig-name descname"><span class="pre">get_linear_solver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">solver_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.SparseSolver" title="VeraGridEngine.enumerations.SparseSolver"><span class="pre">SparseSolver</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">SuperLU</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">csc_matrix</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/sparse_solve.html#get_linear_solver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.sparse_solve.get_linear_solver" title="Link to this definition"></a></dt>
-<dd><p>Privide the chosen linear solver_type function pointer to
-solver_type linear systems of the type A x = b, with x = f(A,b)
-:param solver_type: SparseSolver option
-:return: function pointer f(A, b)</p>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.sparse_solve.get_sparse_type">
-<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.sparse_solve.</span></span><span class="sig-name descname"><span class="pre">get_sparse_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">solver_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.SparseSolver" title="VeraGridEngine.enumerations.SparseSolver"><span class="pre">SparseSolver</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">SuperLU</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/sparse_solve.html#get_sparse_type"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.sparse_solve.get_sparse_type" title="Link to this definition"></a></dt>
-<dd><p>GEt sparse matrix type matching the selected sparse linear systems solver
-:param solver_type:
-:return: sparse matrix type</p>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.sparse_solve.gmres_linsolve">
-<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.sparse_solve.</span></span><span class="sig-name descname"><span class="pre">gmres_linsolve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">csc_matrix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/sparse_solve.html#gmres_linsolve"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.sparse_solve.gmres_linsolve" title="Link to this definition"></a></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>A</strong></p></li>
-<li><p><strong>b</strong></p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.sparse_solve.ilu_linsolver">
-<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.sparse_solve.</span></span><span class="sig-name descname"><span class="pre">ilu_linsolver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">csc_matrix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/sparse_solve.html#ilu_linsolver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.sparse_solve.ilu_linsolver" title="Link to this definition"></a></dt>
-<dd><p>ILU wrapper function for linear system solve A x = b
-:param A: System matrix
-:param b: right hand side
-:return: solution</p>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.sparse_solve.klu_linsolve">
-<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.sparse_solve.</span></span><span class="sig-name descname"><span class="pre">klu_linsolve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">csc_matrix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/sparse_solve.html#klu_linsolve"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.sparse_solve.klu_linsolve" title="Link to this definition"></a></dt>
-<dd><p>KLU wrapper function for linear system solve A x = b
-:param A: System matrix
-:param b: right hand side
-:return: solution</p>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="VeraGridEngine.Utils.NumericalMethods.sparse_solve.super_lu_linsolver">
-<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Utils.NumericalMethods.sparse_solve.</span></span><span class="sig-name descname"><span class="pre">super_lu_linsolver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">csc_matrix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Utils/NumericalMethods/sparse_solve.html#super_lu_linsolver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Utils.NumericalMethods.sparse_solve.super_lu_linsolver" title="Link to this definition"></a></dt>
-<dd><p>SuperLU wrapper function for linear system solve A x = b
-:param A: System matrix
-:param b: right hand side
-:return: solution</p>
 </dd></dl>
 
 </section>

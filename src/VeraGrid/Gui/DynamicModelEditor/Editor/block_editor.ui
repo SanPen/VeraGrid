@@ -220,29 +220,15 @@
     <bool>false</bool>
    </attribute>
    <addaction name="action_delete_all"/>
-   <addaction name="actionSave"/>
+   <addaction name="actionExport_selected_user_symbolic_models"/>
    <addaction name="separator"/>
    <addaction name="actionCenter"/>
    <addaction name="actionZoom_out"/>
    <addaction name="actionZoom_in"/>
+   <addaction name="action_grid"/>
    <addaction name="actionValidate"/>
-   <addaction name="block_editor_actionCheckModel"/>
+   <addaction name="actionSave"/>
   </widget>
-  <action name="block_editor_actionCheckModel">
-   <property name="icon">
-    <iconset resource="../../Icons/icons.qrc">
-     <normaloff>:/Icons/icons/magnifying_glass2.png</normaloff>:/Icons/icons/magnifying_glass2.png</iconset>
-   </property>
-   <property name="text">
-    <string>CheckModel</string>
-   </property>
-   <property name="toolTip">
-    <string>Inspect model</string>
-   </property>
-   <property name="menuRole">
-    <enum>QAction::MenuRole::NoRole</enum>
-   </property>
-  </action>
   <action name="actionCenter">
    <property name="icon">
     <iconset resource="../../Icons/icons.qrc">
@@ -279,6 +265,21 @@
     <enum>QAction::MenuRole::NoRole</enum>
    </property>
   </action>
+  <action name="action_grid">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="../../Icons/icons.qrc">
+     <normaloff>:/Icons/icons/array.png</normaloff>:/Icons/icons/array.png</iconset>
+   </property>
+   <property name="text">
+    <string>Grid and snapping</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::MenuRole::NoRole</enum>
+   </property>
+  </action>
   <action name="action_delete_all">
    <property name="enabled">
     <bool>true</bool>
@@ -300,10 +301,13 @@
   <action name="actionValidate">
    <property name="icon">
     <iconset resource="../../Icons/icons.qrc">
-     <normaloff>:/Icons/icons/check_all.png</normaloff>:/Icons/icons/check_all.png</iconset>
+     <normaloff>:/Icons/icons/magnifying_glass2.png</normaloff>:/Icons/icons/magnifying_glass2.png</iconset>
    </property>
    <property name="text">
     <string>Validate</string>
+   </property>
+   <property name="toolTip">
+    <string>Validate and inspect the model</string>
    </property>
    <property name="menuRole">
     <enum>QAction::MenuRole::NoRole</enum>
@@ -312,13 +316,31 @@
   <action name="actionSave">
    <property name="icon">
     <iconset resource="../../Icons/icons.qrc">
-     <normaloff>:/Icons/icons/savec.png</normaloff>:/Icons/icons/savec.png</iconset>
+     <normaloff>:/Icons/icons/check_all.png</normaloff>:/Icons/icons/check_all.png</iconset>
    </property>
    <property name="text">
     <string>Save</string>
    </property>
+   <property name="toolTip">
+    <string>Accept and save the model changes</string>
+   </property>
    <property name="shortcut">
     <string>Ctrl+S</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::MenuRole::NoRole</enum>
+   </property>
+  </action>
+  <action name="actionExport_selected_user_symbolic_models">
+   <property name="icon">
+    <iconset resource="../../Icons/icons.qrc">
+     <normaloff>:/Icons/icons/export_symbolic.png</normaloff>:/Icons/icons/export_symbolic.png</iconset>
+   </property>
+   <property name="text">
+    <string>Export selected models</string>
+   </property>
+   <property name="toolTip">
+    <string>Export the selected block models as a user symbolic VeraGrid archive.</string>
    </property>
    <property name="menuRole">
     <enum>QAction::MenuRole::NoRole</enum>

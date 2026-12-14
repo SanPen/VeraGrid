@@ -19,6 +19,89 @@ Any driver is fed with the data model (`MultiCircuit` object), the respective dr
 object relative to specific inputs for that driver. The driver is run, storing the driver results object.
 Although this may seem overly complicated, it has proven to be maintainable and very convenient.
 
+---
+
+## 0. Zero-to-Hero Guide: Understanding VeraGrid's Architecture
+
+This section explains *why* VeraGrid is built the way it is—from its three-package layout to its four-stage simulation pipeline—so you can read, extend, and script `VeraGridEngine` without fighting its data model.
+
+### 0.1 Conceptual & Architectural Foundations
+
+#### Level 1 — Why Flat Tables & In-Place Results Break Down
+Many power-system tools store grids in flat tables (or Pandas DataFrames) indexed by integer row numbers and write simulation results back into those same input tables. That approach fails on three fronts:
+1. **Replicability**: Overwriting input voltages or tap positions with a solution changes the starting point of the next run.
+2. **Nested complexity**: Representing sub-objects (like a tap changer inside a transformer) or time-series profiles (`P` and `P_prof`) inside flat table cells is brittle.
+3. **Parallelism**: Running time-series steps in parallel on shared mutable tables causes data races unless you deep-copy every table per thread.
+
+#### Level 2 — Core Architecture: Three Packages & Four Simulation Stages
+VeraGrid separates responsibilities across three packages—**`VeraGridEngine`** (data model + solvers), **`VeraGridServer`** (REST API), and **`VeraGrid`** (Qt GUI)—and routes every study through a clean four-stage pipeline:
+
+```text
+MultiCircuit (Object DB)  ──▶  NumericalCircuit (1D Arrays)  ──▶  Driver (Solver)  ──▶  Results (Outputs)
+```
+
+| Stage | Structure | Mutability & Role |
+| :--- | :--- | :--- |
+| **1. Input Model** | `MultiCircuit` | Object-oriented database holding buses, branches, nested sub-objects (e.g., tap changers), and `*_prof` time-series profiles. Never mutated by solvers. |
+| **2. Compiled Arrays** | `NumericalCircuit` | 1D memory-aligned arrays for one snapshot (`t_idx=None`) or time step (`t_idx=0, 1, ...`), decoupled for island splitting and safe parallelism. |
+| **3. Execution Engine** | `Driver` | Study-specific orchestrator (`PowerFlowDriver`, `SigmaAnalysisDriver`, etc.) taking `MultiCircuit`, options, and study inputs. |
+| **4. Output Container** | `Results` | 1D/2D output arrays plus contextual metadata (names, timestamps, simulation parameters) and `mdl(ResultTypes.*)` table adapters. |
+
+#### Level 3 — How VeraGrid Implements Compilation, Units & Parallelism
+- **Compilation (`compile_numerical_circuit_at`)**: Calling `compile_numerical_circuit_at(circuit=my_grid, t_idx=None)` copies the snapshot (`t_idx=None`) or a specific time-series step (`t_idx=0, 1, ...`) into 1D arrays inside `NumericalCircuit`. Because compilation uses fast copy operations and decouples inputs from solvers, VeraGrid can split islands and run time steps in parallel without data races.
+- **Per-unit compatible units**: VeraGrid stores active power in **MW**, reactive power in **MVAr**, impedances in **per-unit** (`Sbase=100` MVA), voltage in **kV**, and current in **kA**—avoiding expensive pre-processing while still supporting physical nameplate inputs via `Line.fill_design_properties(r_ohm=..., x_ohm=..., c_nf=..., length=..., Imax=..., freq=50, Sbase=100)`.
+
+#### Level 4 — Common Pitfalls & Best Practices
+- **Do not treat `MultiCircuit` like a Pandas dictionary**: Access objects and their pointers directly (e.g., `line.bus_from`, `load.P`, `load.P_prof`) instead of tracking brittle integer row indices.
+- **Never mutate `MultiCircuit` inside a custom solver loop**: Compile a `NumericalCircuit` (or let a `Driver` do it) so your original grid remains reproducible across studies.
+- **Match `t_idx` to your intent**: Pass `t_idx=None` for snapshot values and an integer index (`0 <= t_idx < len(grid.time_profile)`) for time-series steps.
+
+---
+
+### 0.2 Step-by-Step Practical Guide
+
+#### Step 1 — Prerequisites Checklist
+1. Install `VeraGridEngine` (or `VeraGrid`) in your Python environment.
+2. Have a `MultiCircuit` ready (loaded via `gce.open_file(...)` or constructed in Python).
+3. Decide whether you are inspecting the snapshot (`t_idx=None`) or a time-series step (`t_idx=0, ...`).
+
+#### Step 2 — Path A: Inspecting the Pipeline in the VeraGrid GUI
+1. Load a grid in **Diagram View** (this populates the in-memory `MultiCircuit`).
+2. Open the **Compiled Arrays** tab and click the **calculator icon** to inspect the compiled `NumericalCircuit` arrays and check for topological islands.
+3. Run any simulation; outputs are written to `app.session` and displayed in **Results**, leaving your `MultiCircuit` inputs untouched.
+
+#### Step 3 — Path B: Exercising the Four-Stage Pipeline in Python
+```python
+import VeraGridEngine as gce
+
+# Stage 1: Hold the object-oriented network in MultiCircuit
+my_grid = gce.open_file("path/to/grid.veragrid")
+
+# (Optional) Populate a Line from physical design units instead of per-unit
+if len(my_grid.lines) > 0:
+    my_grid.lines[0].fill_design_properties(
+        r_ohm=0.05, x_ohm=0.30, c_nf=10.0, length=15.0, Imax=0.8, freq=50, Sbase=100
+    )
+
+# Stage 2: Compile a snapshot (t_idx=None) into 1D arrays in NumericalCircuit
+nc = gce.compile_numerical_circuit_at(circuit=my_grid, t_idx=None)
+print("Compiled buses:", nc.nbus, "| Compiled branches:", nc.nbr)
+
+# Stage 3 & 4: Run a Driver and read the immutable Results object
+driver = gce.PowerFlowDriver(grid=my_grid, options=gce.PowerFlowOptions())
+driver.run()
+results = driver.results
+print("Converged:", results.converged, "| Bus voltages (pu):", abs(results.voltage))
+```
+
+#### Step 4 — Verification & Next Steps
+| Concept | How to Verify | Expected Result |
+| :--- | :--- | :--- |
+| **Input immutability** | Compare `my_grid` properties before and after `driver.run()` | `MultiCircuit` inputs remain identical; outputs live only in `driver.results`. |
+| **Snapshot vs. time step** | Compile with `t_idx=None` vs. `t_idx=0` | `nc` reflects snapshot or time-step `0` values cleanly. |
+| **Topological islands** | Inspect `nc.split_into_islands()` or **Compiled Arrays** tab | Islands are separated at the `NumericalCircuit` level without altering `my_grid`. |
+
+---
 
 ## Snapshot vs. time series
 

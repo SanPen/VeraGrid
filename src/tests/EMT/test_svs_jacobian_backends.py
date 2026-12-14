@@ -3,6 +3,7 @@
 # file, You can see it at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 import unittest
+from unittest.mock import patch
 import numpy as np
 from typing import List, Dict, Any
 
@@ -81,6 +82,25 @@ def get_full_params(solver: Any) -> np.ndarray:
 # ==============================================================================
 
 class TestSVSJacobianBackends(unittest.TestCase):
+
+    def test_chunked_ad_matches_full_jacobian(self) -> None:
+        vf = VarFactory()
+        block = build_buck(vf)
+        problem = GenericEmtProblem(
+            sys_block=block,
+            glob_time=Var("t_sys"),
+            static_parameter_values_mapping=dict(block.parameters),
+        )
+        kwargs = dict(problem=problem, t0=0.0, t_end=1e-3, h=1e-6,
+                      method=DynamicIntegrationMethod.DaeTrapezoidal)
+        full = StructuralVectorizedSolver(**kwargs)
+        chunked = StructuralVectorizedSolver(**kwargs, ad_chunk_rows=1)
+
+        x = np.array([0.25, 0.75], dtype=np.float64)
+        dx = np.array([0.1, -0.2], dtype=np.float64)
+        full_j = full.vec_jacobian(x, get_full_params(full), x, dx, 1e-6).toarray()
+        chunk_j = chunked.vec_jacobian(x, get_full_params(chunked), x, dx, 1e-6).toarray()
+        np.testing.assert_allclose(chunk_j, full_j, rtol=1e-12, atol=1e-12)
 
     def test_svs_clustering_and_jacobian(self) -> None:
         """

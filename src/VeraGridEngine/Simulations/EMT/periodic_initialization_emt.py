@@ -28,8 +28,30 @@ from VeraGridEngine.Utils.NumericalMethods.emt_sparse_solver_registry import res
 from VeraGridEngine.Simulations.EMT.problems.emt_problem_template import EmtProblemTemplate
 from VeraGridEngine.Simulations.EMT.emt_options import EmtOptions
 from VeraGridEngine.enumerations import EmtInitializationMethod
-from VeraGridEngine.Simulations.EMT.initialization_emt import _emt_phase_groups, _emt_is_absolute_angle
 from VeraGridEngine.Utils.Symbolic.compiled_functions import SymbolicJacobian, SymbolicVector
+from VeraGridEngine.Utils.Symbolic.symbolic import Var
+
+
+def emt_phase_groups(variables: list[Var]) -> list[tuple[Var, Var, Var]]:
+    """Find the template convention ``<quantity>_A/B/C`` within one block.
+
+    These groups represent balanced fundamental quantities. Their rotating-frame
+    derivative is omega/sqrt(3) * (x_C-x_B, x_A-x_C, x_B-x_A).
+    """
+    families: dict[str, dict[str, Var]] = dict()
+    var: Var
+    for var in variables:
+        if var.name.endswith(("_A", "_B", "_C")):
+            families.setdefault(var.name[:-1], dict())[var.name[-1]] = var
+        else:
+            pass
+    return [(phases["A"], phases["B"], phases["C"])
+            for phases in families.values() if all(phase in phases for phase in "ABC")]
+
+
+def emt_is_absolute_angle(var: Var) -> bool:
+    """Identify absolute machine/PLL phase states in the EMT templates."""
+    return var.name.rstrip("_") in ("theta_abs", "theta", "theta_pll")
 
 
 @dataclass
@@ -89,7 +111,7 @@ def _validate_periodic_problem(problem: EmtProblemTemplate, options: EmtOptions,
     if len(equations) != len(variables):
         raise ValueError("Periodic initialization requires a square DAE")
 
-    angle_rows = np.asarray([i for i, var in enumerate(states) if _emt_is_absolute_angle(var)], dtype=int)
+    angle_rows = np.asarray([i for i, var in enumerate(states) if emt_is_absolute_angle(var)], dtype=int)
     if not len(angle_rows):
         raise ValueError("Periodic initialization requires an absolute phase state")
 
@@ -164,8 +186,8 @@ def solve_periodic_initialization(
                + list(problem.grid.transformers2w) + list(problem.grid.loads)
                + list(problem.grid.generators))
     for device in devices:
-        for block in device.emt_model.get_all_blocks():
-            for a, b, c in _emt_phase_groups(block.state_vars + block.algebraic_vars):
+        for block in problem.get_device_emt_model(device).get_all_blocks():
+            for a, b, c in emt_phase_groups(block.state_vars + block.algebraic_vars):
                 if a.name[0].islower() and all(var.uid in positions for var in (a, b, c)):
                     for var, plus, minus in ((a, c, b), (b, a, c), (c, b, a)):
                         orbit[:, positions[var.uid]] = (
@@ -174,15 +196,30 @@ def solve_periodic_initialization(
                             / np.sqrt(3.0) * np.sin(phases)
                         )
 
-    compiler_options = dict(
-        compiler_names_dict=problem.get_compiler_names_dict().copy(),
-        alias_names_dict=problem.get_alias_names_dict().copy(),
-        VARS_NAME=problem.VARS_NAME, DIFF_NAME=problem.DIFF_NAME,
-        EVENT_PARAMS_NAME=problem.VARIABLE_PARAMS_NAME, PARAMS_NAME=problem.CONSTANT_PARAMS_NAME,
+    compiler_names_dict = problem.get_compiler_names_dict().copy()
+    alias_names_dict = problem.get_alias_names_dict().copy()
+    residual_fn = SymbolicVector(
+        eqs=equations,
+        compiler_names_dict=compiler_names_dict,
+        alias_names_dict=alias_names_dict,
+        VARS_NAME=problem.VARS_NAME,
+        DIFF_NAME=problem.DIFF_NAME,
+        EVENT_PARAMS_NAME=problem.VARIABLE_PARAMS_NAME,
+        PARAMS_NAME=problem.CONSTANT_PARAMS_NAME,
         use_jit=False,
     )
-    residual_fn = SymbolicVector(eqs=equations, **compiler_options)
-    jacobian_fn = SymbolicJacobian(eqs=equations, variables=variables, static=True, **compiler_options)
+    jacobian_fn = SymbolicJacobian(
+        eqs=equations,
+        variables=variables,
+        static=True,
+        compiler_names_dict=compiler_names_dict,
+        alias_names_dict=alias_names_dict,
+        VARS_NAME=problem.VARS_NAME,
+        DIFF_NAME=problem.DIFF_NAME,
+        EVENT_PARAMS_NAME=problem.VARIABLE_PARAMS_NAME,
+        PARAMS_NAME=problem.CONSTANT_PARAMS_NAME,
+        use_jit=False,
+    )
     # Electrical state derivatives have units per second; scale their rows to
     # the same order as the algebraic equations for the linear solve only.
     row_scale = np.r_[np.full(state_count, 1.0 / omega), np.ones(variable_count - state_count)]

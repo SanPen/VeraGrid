@@ -21,7 +21,7 @@ def export_ucte_roundtrip_file(circuit: MultiCircuit, file_name: str) -> None:
     :param file_name: Target UCTE file path.
     :return: None.
     """
-    write_ucte(file_name=file_name, circuit=circuit, t_idx=None)
+    write_ucte(file_name=file_name, circuit=circuit, t_idx=None, scn_idx=0)
 
 
 def test_ucte_ieee14_power_flow_roundtrip(tmp_path: Path) -> None:
@@ -37,4 +37,5 @@ def test_ucte_ieee14_power_flow_roundtrip(tmp_path: Path) -> None:
     # Use the native UCTE IEEE14 fixture to avoid introducing unrelated RAW-to-UCTE voltage-base distortion.
     run_export_roundtrip_power_flow_test(import_file_name=str(import_path),
                                          export_file_name=str(export_path),
-                                         export_func=export_ucte_roundtrip_file)
+                                         export_func=export_ucte_roundtrip_file,
+                                         scn_idx=0)

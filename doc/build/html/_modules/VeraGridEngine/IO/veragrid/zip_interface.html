@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.veragrid.zip_interface &mdash; VeraGrid 6.4.4 documentation</title>
+  <title>VeraGridEngine.IO.veragrid.zip_interface &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=f2c0b4ab"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -44,9 +44,11 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -54,11 +56,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -68,15 +75,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/rms_simulations.html">📝 RMS simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/small_signal_stability.html">Small-Signal Stability Analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/emt_simulations.html">🔬 EMT simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -108,28 +112,191 @@
 <span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
 <span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
 <span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-<span class="k">try</span><span class="p">:</span>
-    <span class="kn">import</span><span class="w"> </span><span class="nn">orjson</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">zipfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.optional_dependencies</span><span class="w"> </span><span class="kn">import</span> <span class="n">optional_dependency_failure</span>
 
-    <span class="n">_HAS_ORJSON</span> <span class="o">=</span> <span class="kc">True</span>
-<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-    <span class="n">_HAS_ORJSON</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="c1"># JSON acceleration is optional; stale exports or binary failures must retain the stdlib reader.</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">msgspec</span>  <span class="c1"># optional, faster alternative to read json files</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">msgspec.json</span><span class="w"> </span><span class="kn">import</span> <span class="n">decode</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">msgspec</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+    <span class="n">_HAS_MSGSPEC</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="k">except</span> <span class="p">(</span><span class="ne">ImportError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="n">_HAS_MSGSPEC</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">optional_dependency_failure</span><span class="p">(</span><span class="s2">&quot;msgspec&quot;</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">io</span><span class="w"> </span><span class="kn">import</span> <span class="n">StringIO</span><span class="p">,</span> <span class="n">TextIOWrapper</span><span class="p">,</span> <span class="n">BytesIO</span><span class="p">,</span> <span class="n">BufferedReader</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">zipfile</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">warnings</span><span class="w"> </span><span class="kn">import</span> <span class="n">warn</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">BinaryIO</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Any</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">VERAGRID_FILE_TYPE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">IeeeCigreDllPlatform</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.veragrid.generic_io_functions</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_config_df</span><span class="p">,</span> <span class="n">CustomJSONizer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.driver_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">DriverToSave</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.veragrid.pack_unpack</span><span class="w"> </span><span class="kn">import</span> <span class="n">gather_model_as_data_frames</span><span class="p">,</span> <span class="n">gather_model_as_jsons</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.veragrid.symbolic_block_store</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_symbolic_block_store</span><span class="p">,</span> <span class="n">write_symbolic_block_table</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dev</span>
 
+
+<div class="viewcode-block" id="validate_manufacturer_native_member_name">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.veragrid.html#VeraGridEngine.IO.veragrid.zip_interface.validate_manufacturer_native_member_name">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_manufacturer_native_member_name</span><span class="p">(</span><span class="n">variant</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">ManufacturerNativeBinaryVariant</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate one content-addressed native archive member.</span>
+
+<span class="sd">    :param variant: Persistent platform variant whose member is checked.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">expected_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;native_models/manufacturer/by_sha256/&quot;</span>
+        <span class="o">+</span> <span class="n">variant</span><span class="o">.</span><span class="n">content_sha256</span>
+        <span class="o">+</span> <span class="n">variant</span><span class="o">.</span><span class="n">extension</span>
+    <span class="p">)</span>
+    <span class="n">platform_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;native_models/manufacturer/&quot;</span>
+        <span class="o">+</span> <span class="n">variant</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">value</span>
+        <span class="o">+</span> <span class="s2">&quot;/&quot;</span>
+        <span class="o">+</span> <span class="n">variant</span><span class="o">.</span><span class="n">content_sha256</span>
+        <span class="o">+</span> <span class="n">variant</span><span class="o">.</span><span class="n">extension</span>
+    <span class="p">)</span>
+    <span class="n">legacy_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;native_models/manufacturer/ieee_cigre_v1_1/&quot;</span>
+        <span class="o">+</span> <span class="n">variant</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">value</span>
+        <span class="o">+</span> <span class="s2">&quot;/&quot;</span>
+        <span class="o">+</span> <span class="n">variant</span><span class="o">.</span><span class="n">content_sha256</span>
+        <span class="o">+</span> <span class="n">variant</span><span class="o">.</span><span class="n">extension</span>
+    <span class="p">)</span>
+    <span class="n">path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">variant</span><span class="o">.</span><span class="n">zip_member</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span>
+            <span class="n">variant</span><span class="o">.</span><span class="n">zip_member</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">expected_name</span><span class="p">,</span> <span class="n">platform_name</span><span class="p">,</span> <span class="n">legacy_name</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="n">path</span><span class="o">.</span><span class="n">is_absolute</span><span class="p">()</span>
+            <span class="ow">or</span> <span class="s2">&quot;..&quot;</span> <span class="ow">in</span> <span class="n">path</span><span class="o">.</span><span class="n">parts</span>
+            <span class="ow">or</span> <span class="s2">&quot;</span><span class="se">\\</span><span class="s2">&quot;</span> <span class="ow">in</span> <span class="n">variant</span><span class="o">.</span><span class="n">zip_member</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native ZIP member is not canonical&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_stream_manufacturer_native_member</span><span class="p">(</span><span class="n">f_zip_ptr</span><span class="p">:</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">,</span>
+                                   <span class="n">variant</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">ManufacturerNativeBinaryVariant</span><span class="p">,</span>
+                                   <span class="n">source</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">ManufacturerNativeBinarySource</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Stream one verified source into its content-addressed ZIP member.</span>
+
+<span class="sd">    :param f_zip_ptr: Open temporary target archive.</span>
+<span class="sd">    :param variant: Expected content identity and destination member.</span>
+<span class="sd">    :param source: Nonpersistent file or source-archive locator.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">validate_manufacturer_native_member_name</span><span class="p">(</span><span class="n">variant</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">source</span><span class="o">.</span><span class="n">platform</span> <span class="o">!=</span> <span class="n">variant</span><span class="o">.</span><span class="n">platform</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native source platform does not match its variant&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">source_stream</span><span class="p">:</span> <span class="n">BinaryIO</span>
+    <span class="n">source_zip</span><span class="p">:</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">file_path</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">source_stream</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">file_path</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">source_zip</span> <span class="o">=</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">archive_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">source</span><span class="o">.</span><span class="n">archive_member</span> <span class="o">!=</span> <span class="n">variant</span><span class="o">.</span><span class="n">zip_member</span><span class="p">:</span>
+            <span class="n">source_zip</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native source archive member does not match its variant&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">source_stream</span> <span class="o">=</span> <span class="n">source_zip</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">archive_member</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span>
+    <span class="n">digest</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">()</span>
+    <span class="n">byte_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">f_zip_ptr</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">variant</span><span class="o">.</span><span class="n">zip_member</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">,</span> <span class="n">force_zip64</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">target_stream</span><span class="p">:</span>
+            <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="n">chunk</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">source_stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">)</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">break</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">byte_count</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">byte_count</span> <span class="o">&gt;</span> <span class="mi">512</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native binary exceeds 512 MiB&quot;</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">digest</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+                        <span class="n">target_stream</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">source_stream</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">source_zip</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">source_zip</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">byte_count</span> <span class="o">!=</span> <span class="n">variant</span><span class="o">.</span><span class="n">byte_size</span> <span class="ow">or</span> <span class="n">digest</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span> <span class="o">!=</span> <span class="n">variant</span><span class="o">.</span><span class="n">content_sha256</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native source bytes do not match the persisted size and SHA-256&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_write_manufacturer_native_members</span><span class="p">(</span><span class="n">f_zip_ptr</span><span class="p">:</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">,</span>
+                                   <span class="n">circuit</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">MultiCircuit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Write every unique provider variant owned by one circuit.</span>
+
+<span class="sd">    :param f_zip_ptr: Open temporary target archive.</span>
+<span class="sd">    :param circuit: Circuit whose provider bytes must be embedded.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">written_members</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">f_zip_ptr</span><span class="o">.</span><span class="n">namelist</span><span class="p">())</span>
+    <span class="n">provider</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">ManufacturerNativeModel</span>
+    <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span>
+    <span class="k">for</span> <span class="n">provider</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">manufacturer_native_models</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">platform</span> <span class="ow">in</span> <span class="p">(</span>
+                <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">,</span>
+                <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span><span class="p">,</span>
+                <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">LINUX_X64</span><span class="p">,</span>
+        <span class="p">):</span>
+            <span class="n">variant</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">ManufacturerNativeBinaryVariant</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">provider</span><span class="o">.</span><span class="n">get_platform_variant</span><span class="p">(</span><span class="n">platform</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">variant</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">variant</span><span class="o">.</span><span class="n">zip_member</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">written_members</span><span class="p">:</span>
+                    <span class="n">source</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">ManufacturerNativeBinarySource</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">provider</span><span class="o">.</span><span class="n">get_binary_source</span><span class="p">(</span><span class="n">platform</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">source</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">&quot;Manufacturer native provider </span><span class="si">{</span><span class="n">provider</span><span class="o">.</span><span class="n">idtag</span><span class="si">}</span><span class="s2"> has no source for </span><span class="si">{</span><span class="n">platform</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">&quot;</span>
+                        <span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">_stream_manufacturer_native_member</span><span class="p">(</span><span class="n">f_zip_ptr</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span>
+                        <span class="n">written_members</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">variant</span><span class="o">.</span><span class="n">zip_member</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_rebind_manufacturer_native_sources</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">archive_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rebind every saved provider source after atomic replacement succeeds.</span>
+
+<span class="sd">    :param circuit: Circuit whose provider locators are updated.</span>
+<span class="sd">    :param archive_path: Successful target VeraGrid archive.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">provider</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">ManufacturerNativeModel</span>
+    <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span>
+    <span class="k">for</span> <span class="n">provider</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">manufacturer_native_models</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">platform</span> <span class="ow">in</span> <span class="p">(</span>
+                <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">,</span>
+                <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span><span class="p">,</span>
+                <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">LINUX_X64</span><span class="p">,</span>
+        <span class="p">):</span>
+            <span class="n">variant</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">ManufacturerNativeBinaryVariant</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">provider</span><span class="o">.</span><span class="n">get_platform_variant</span><span class="p">(</span><span class="n">platform</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">variant</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">provider</span><span class="o">.</span><span class="n">set_binary_source</span><span class="p">(</span><span class="n">dev</span><span class="o">.</span><span class="n">ManufacturerNativeBinarySource</span><span class="p">(</span>
+                    <span class="n">platform</span><span class="o">=</span><span class="n">platform</span><span class="p">,</span>
+                    <span class="n">archive_path</span><span class="o">=</span><span class="n">archive_path</span><span class="p">,</span>
+                    <span class="n">archive_member</span><span class="o">=</span><span class="n">variant</span><span class="o">.</span><span class="n">zip_member</span><span class="p">,</span>
+                <span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_get_active_multiverse_grid_idtag</span><span class="p">(</span><span class="n">zip_file_pointer</span><span class="p">:</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -187,17 +354,49 @@
         <span class="k">return</span> <span class="kc">None</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_write_model_member</span><span class="p">(</span><span class="n">f_zip_ptr</span><span class="p">:</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">,</span>
+                        <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                        <span class="n">data_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                        <span class="n">object_type_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                        <span class="n">object_data</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Write one ``.model`` or ``.symbolic`` member.</span>
+
+<span class="sd">    Symbolic members hold the bulk of a dynamic archive, so they are written</span>
+<span class="sd">    without indentation: on large dynamic grids it made ``blocks.symbolic`` 3.7</span>
+<span class="sd">    times larger. The block table is written one record per line so it can be</span>
+<span class="sd">    streamed on open. Model members are small and keep their readable</span>
+<span class="sd">    indentation.</span>
+
+<span class="sd">    :param f_zip_ptr: Archive open for writing.</span>
+<span class="sd">    :param filename: Member name.</span>
+<span class="sd">    :param data_key: Package the member belongs to (&quot;model_data&quot; or &quot;symbolic_data&quot;).</span>
+<span class="sd">    :param object_type_name: Member stem, such as &quot;blocks&quot; or &quot;bus&quot;.</span>
+<span class="sd">    :param object_data: JSON-serializable member content.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">data_key</span> <span class="o">==</span> <span class="s2">&quot;symbolic_data&quot;</span> <span class="ow">and</span> <span class="n">object_type_name</span> <span class="o">==</span> <span class="s2">&quot;blocks&quot;</span><span class="p">:</span>
+        <span class="n">write_symbolic_block_table</span><span class="p">(</span><span class="n">f_zip_ptr</span><span class="o">=</span><span class="n">f_zip_ptr</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="n">filename</span><span class="p">,</span> <span class="n">blocks</span><span class="o">=</span><span class="n">object_data</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">data_key</span> <span class="o">==</span> <span class="s2">&quot;symbolic_data&quot;</span><span class="p">:</span>
+        <span class="n">f_zip_ptr</span><span class="o">.</span><span class="n">writestr</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">object_data</span><span class="p">,</span> <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">,</span> <span class="s2">&quot;:&quot;</span><span class="p">),</span> <span class="bp">cls</span><span class="o">=</span><span class="n">CustomJSONizer</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">f_zip_ptr</span><span class="o">.</span><span class="n">writestr</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">object_data</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">CustomJSONizer</span><span class="p">))</span>
+
+
 <div class="viewcode-block" id="load_json_from_file_pointer">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.veragrid.html#VeraGridEngine.IO.veragrid.zip_interface.load_json_from_file_pointer">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">load_json_from_file_pointer</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_json_from_file_pointer</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Load JSON from a file pointer using orjson if available, falling back to json.</span>
 <span class="sd">    :param file_pointer: File pointer (from zip file or regular file)</span>
 <span class="sd">    :return: Parsed JSON as dict</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">content</span> <span class="o">=</span> <span class="n">file_pointer</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">_HAS_ORJSON</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">orjson</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">_HAS_MSGSPEC</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">msgspec</span><span class="o">.</span><span class="n">json</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">msgspec</span><span class="o">.</span><span class="n">ValidationError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">msgspec</span><span class="o">.</span><span class="n">json</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+
     <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">content</span><span class="p">)</span></div>
 
 
@@ -327,7 +526,8 @@
             <span class="k">for</span> <span class="n">object_type_name</span><span class="p">,</span> <span class="n">object_data</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
                 <span class="n">filename</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base_path</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">sub_folder</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">object_type_name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ext</span><span class="si">}</span><span class="s2">&quot;</span>
                 <span class="k">try</span><span class="p">:</span>
-                    <span class="n">f_zip_ptr</span><span class="o">.</span><span class="n">writestr</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">object_data</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">CustomJSONizer</span><span class="p">))</span>
+                    <span class="n">_write_model_member</span><span class="p">(</span><span class="n">f_zip_ptr</span><span class="o">=</span><span class="n">f_zip_ptr</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="n">filename</span><span class="p">,</span> <span class="n">data_key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span>
+                                        <span class="n">object_type_name</span><span class="o">=</span><span class="n">object_type_name</span><span class="p">,</span> <span class="n">object_data</span><span class="o">=</span><span class="n">object_data</span><span class="p">)</span>
                 <span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                     <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">),</span> <span class="n">device_class</span><span class="o">=</span><span class="n">object_type_name</span><span class="p">)</span>
                     <span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">object_type_name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
@@ -342,7 +542,13 @@
 
         <span class="k">for</span> <span class="n">diagram</span> <span class="ow">in</span> <span class="n">diff_grid</span><span class="o">.</span><span class="n">diagrams</span><span class="p">:</span>
             <span class="n">filename</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base_path</span><span class="si">}</span><span class="s2">/diagrams/</span><span class="si">{</span><span class="n">diagram</span><span class="o">.</span><span class="n">idtag</span><span class="si">}</span><span class="s2">.diagram&quot;</span>
-            <span class="n">f_zip_ptr</span><span class="o">.</span><span class="n">writestr</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">diagram</span><span class="o">.</span><span class="n">get_data_dict</span><span class="p">(),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span></div>
+            <span class="n">f_zip_ptr</span><span class="o">.</span><span class="n">writestr</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">diagram</span><span class="o">.</span><span class="n">get_data_dict</span><span class="p">(),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">diff_grid</span><span class="o">.</span><span class="n">diagrams</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">DiagramTree</span><span class="p">):</span>
+            <span class="n">tree_filename</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base_path</span><span class="si">}</span><span class="s2">/diagrams/tree.json&quot;</span>
+            <span class="n">f_zip_ptr</span><span class="o">.</span><span class="n">writestr</span><span class="p">(</span><span class="n">tree_filename</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">diff_grid</span><span class="o">.</span><span class="n">diagrams</span><span class="o">.</span><span class="n">get_data_dict</span><span class="p">(),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+
+        <span class="n">_write_manufacturer_native_members</span><span class="p">(</span><span class="n">f_zip_ptr</span><span class="o">=</span><span class="n">f_zip_ptr</span><span class="p">,</span> <span class="n">circuit</span><span class="o">=</span><span class="n">diff_grid</span><span class="p">)</span></div>
 
 
 
@@ -369,7 +575,8 @@
         <span class="k">for</span> <span class="n">object_type_name</span><span class="p">,</span> <span class="n">object_data</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">filename</span> <span class="o">=</span> <span class="n">key</span> <span class="o">+</span> <span class="s2">&quot;/&quot;</span> <span class="o">+</span> <span class="n">object_type_name</span> <span class="o">+</span> <span class="n">ext</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="n">f_zip_ptr</span><span class="o">.</span><span class="n">writestr</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">object_data</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">CustomJSONizer</span><span class="p">))</span>
+                <span class="n">_write_model_member</span><span class="p">(</span><span class="n">f_zip_ptr</span><span class="o">=</span><span class="n">f_zip_ptr</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="n">filename</span><span class="p">,</span> <span class="n">data_key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span>
+                                    <span class="n">object_type_name</span><span class="o">=</span><span class="n">object_type_name</span><span class="p">,</span> <span class="n">object_data</span><span class="o">=</span><span class="n">object_data</span><span class="p">)</span>
             <span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">),</span> <span class="n">device_class</span><span class="o">=</span><span class="n">object_type_name</span><span class="p">)</span>
                 <span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">object_type_name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
@@ -378,18 +585,22 @@
         <span class="n">filename</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;diagrams/</span><span class="si">{</span><span class="n">diagram</span><span class="o">.</span><span class="n">idtag</span><span class="si">}</span><span class="s2">.diagram&quot;</span>
         <span class="n">f_zip_ptr</span><span class="o">.</span><span class="n">writestr</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">diagram</span><span class="o">.</span><span class="n">get_data_dict</span><span class="p">(),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
 
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">diagrams</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">DiagramTree</span><span class="p">):</span>
+        <span class="n">tree_filename</span> <span class="o">=</span> <span class="s2">&quot;diagrams/tree.json&quot;</span>
+        <span class="n">f_zip_ptr</span><span class="o">.</span><span class="n">writestr</span><span class="p">(</span><span class="n">tree_filename</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">diagrams</span><span class="o">.</span><span class="n">get_data_dict</span><span class="p">(),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+
     <span class="n">save_results_in_zip</span><span class="p">(</span><span class="n">f_zip_ptr</span><span class="o">=</span><span class="n">f_zip_ptr</span><span class="p">,</span>
                         <span class="n">filename_zip</span><span class="o">=</span><span class="n">filename_zip</span><span class="p">,</span>
                         <span class="n">folder</span><span class="o">=</span><span class="s2">&quot;sessions&quot;</span><span class="p">,</span>
                         <span class="n">sessions_data</span><span class="o">=</span><span class="n">sessions_data</span><span class="p">,</span>
                         <span class="n">text_func</span><span class="o">=</span><span class="n">text_func</span><span class="p">,</span>
-                        <span class="n">progress_func</span><span class="o">=</span><span class="n">progress_func</span><span class="p">)</span></div>
+                        <span class="n">progress_func</span><span class="o">=</span><span class="n">progress_func</span><span class="p">)</span>
+
+    <span class="n">_write_manufacturer_native_members</span><span class="p">(</span><span class="n">f_zip_ptr</span><span class="o">=</span><span class="n">f_zip_ptr</span><span class="p">,</span> <span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">)</span></div>
 
 
 
-<div class="viewcode-block" id="save_veragrid_data_to_zip">
-<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.veragrid.html#VeraGridEngine.IO.veragrid.zip_interface.save_veragrid_data_to_zip">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">save_veragrid_data_to_zip</span><span class="p">(</span><span class="n">filename_zip</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_save_veragrid_data_to_zip_file</span><span class="p">(</span><span class="n">filename_zip</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
                               <span class="n">circuit</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">MultiCircuit</span><span class="p">,</span>
                               <span class="n">sessions_data</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">DriverToSave</span><span class="p">],</span>
                               <span class="n">json_files</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">],</span>
@@ -469,13 +680,60 @@
             <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
 
     <span class="k">if</span> <span class="n">n_failed</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Failed to pickle several profiles, but saved them as csv.</span><span class="se">\n</span><span class="s1">For improved speed install Pandas &gt;= 1.2&#39;</span><span class="p">)</span></div>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Failed to pickle several profiles, but saved them as csv.</span><span class="se">\n</span><span class="s1">For improved speed install Pandas &gt;= 1.2&#39;</span><span class="p">)</span>
 
 
+<div class="viewcode-block" id="save_veragrid_data_to_zip">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.veragrid.html#VeraGridEngine.IO.veragrid.zip_interface.save_veragrid_data_to_zip">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">save_veragrid_data_to_zip</span><span class="p">(</span><span class="n">filename_zip</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                              <span class="n">circuit</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">MultiCircuit</span><span class="p">,</span>
+                              <span class="n">sessions_data</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">DriverToSave</span><span class="p">],</span>
+                              <span class="n">json_files</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">],</span>
+                              <span class="n">text_func</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                              <span class="n">progress_func</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="kc">None</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                              <span class="n">logger</span><span class="o">=</span><span class="n">Logger</span><span class="p">())</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Atomically save a VeraGrid archive and then rebind native byte sources.</span>
 
-<div class="viewcode-block" id="save_veragrid_multiverse_data_to_zip">
-<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.veragrid.html#VeraGridEngine.IO.veragrid.zip_interface.save_veragrid_multiverse_data_to_zip">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">save_veragrid_multiverse_data_to_zip</span><span class="p">(</span><span class="n">filename_zip</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="sd">    :param filename_zip: Final archive path.</span>
+<span class="sd">    :param circuit: Circuit to persist.</span>
+<span class="sd">    :param sessions_data: Simulation result payloads.</span>
+<span class="sd">    :param json_files: Additional JSON configuration files.</span>
+<span class="sd">    :param text_func: Optional textual progress callback.</span>
+<span class="sd">    :param progress_func: Optional numeric progress callback.</span>
+<span class="sd">    :param logger: Save diagnostic logger.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">target_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename_zip</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+    <span class="n">temporary_fd</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">temporary_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">temporary_fd</span><span class="p">,</span> <span class="n">temporary_name</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkstemp</span><span class="p">(</span>
+        <span class="n">prefix</span><span class="o">=</span><span class="n">target_path</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s2">&quot;.&quot;</span><span class="p">,</span>
+        <span class="n">suffix</span><span class="o">=</span><span class="s2">&quot;.tmp&quot;</span><span class="p">,</span>
+        <span class="nb">dir</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">target_path</span><span class="o">.</span><span class="n">parent</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">temporary_fd</span><span class="p">)</span>
+    <span class="n">replaced</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">_save_veragrid_data_to_zip_file</span><span class="p">(</span>
+            <span class="n">filename_zip</span><span class="o">=</span><span class="n">temporary_name</span><span class="p">,</span>
+            <span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span>
+            <span class="n">sessions_data</span><span class="o">=</span><span class="n">sessions_data</span><span class="p">,</span>
+            <span class="n">json_files</span><span class="o">=</span><span class="n">json_files</span><span class="p">,</span>
+            <span class="n">text_func</span><span class="o">=</span><span class="n">text_func</span><span class="p">,</span>
+            <span class="n">progress_func</span><span class="o">=</span><span class="n">progress_func</span><span class="p">,</span>
+            <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">temporary_name</span><span class="p">,</span> <span class="n">target_path</span><span class="p">)</span>
+        <span class="n">replaced</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">replaced</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">temporary_name</span><span class="p">):</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">temporary_name</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">_rebind_manufacturer_native_sources</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span> <span class="n">archive_path</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">target_path</span><span class="p">))</span></div>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_save_veragrid_multiverse_data_to_zip_file</span><span class="p">(</span><span class="n">filename_zip</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
                                          <span class="n">json_files</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">],</span>
                                          <span class="n">multiverse</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">MultiVerse</span><span class="p">,</span>
                                          <span class="n">active_grid_idtag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -513,8 +771,66 @@
                                     <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">n_failed</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Failed to pickle several profiles, but saved them as csv.</span><span class="se">\n</span><span class="s1">For improved speed install Pandas &gt;= 1.2&#39;</span><span class="p">)</span></div>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Failed to pickle several profiles, but saved them as csv.</span><span class="se">\n</span><span class="s1">For improved speed install Pandas &gt;= 1.2&#39;</span><span class="p">)</span>
 
+
+<div class="viewcode-block" id="save_veragrid_multiverse_data_to_zip">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.veragrid.html#VeraGridEngine.IO.veragrid.zip_interface.save_veragrid_multiverse_data_to_zip">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">save_veragrid_multiverse_data_to_zip</span><span class="p">(</span><span class="n">filename_zip</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                                         <span class="n">json_files</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">],</span>
+                                         <span class="n">multiverse</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">MultiVerse</span><span class="p">,</span>
+                                         <span class="n">active_grid_idtag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                                         <span class="n">active_sessions_data</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">DriverToSave</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                                         <span class="n">text_func</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                                         <span class="n">progress_func</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="kc">None</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                                         <span class="n">logger</span><span class="o">=</span><span class="n">Logger</span><span class="p">())</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Atomically save a multiverse archive and rebind all saved provider sources.</span>
+
+<span class="sd">    :param filename_zip: Final archive path.</span>
+<span class="sd">    :param json_files: Additional JSON configuration files.</span>
+<span class="sd">    :param multiverse: Multiverse to persist.</span>
+<span class="sd">    :param active_grid_idtag: Active circuit identity.</span>
+<span class="sd">    :param active_sessions_data: Active circuit result payloads.</span>
+<span class="sd">    :param text_func: Optional textual progress callback.</span>
+<span class="sd">    :param progress_func: Optional numeric progress callback.</span>
+<span class="sd">    :param logger: Save diagnostic logger.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">target_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename_zip</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+    <span class="n">temporary_fd</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">temporary_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">temporary_fd</span><span class="p">,</span> <span class="n">temporary_name</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkstemp</span><span class="p">(</span>
+        <span class="n">prefix</span><span class="o">=</span><span class="n">target_path</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s2">&quot;.&quot;</span><span class="p">,</span>
+        <span class="n">suffix</span><span class="o">=</span><span class="s2">&quot;.tmp&quot;</span><span class="p">,</span>
+        <span class="nb">dir</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">target_path</span><span class="o">.</span><span class="n">parent</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">temporary_fd</span><span class="p">)</span>
+    <span class="n">replaced</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">_save_veragrid_multiverse_data_to_zip_file</span><span class="p">(</span>
+            <span class="n">filename_zip</span><span class="o">=</span><span class="n">temporary_name</span><span class="p">,</span>
+            <span class="n">json_files</span><span class="o">=</span><span class="n">json_files</span><span class="p">,</span>
+            <span class="n">multiverse</span><span class="o">=</span><span class="n">multiverse</span><span class="p">,</span>
+            <span class="n">active_grid_idtag</span><span class="o">=</span><span class="n">active_grid_idtag</span><span class="p">,</span>
+            <span class="n">active_sessions_data</span><span class="o">=</span><span class="n">active_sessions_data</span><span class="p">,</span>
+            <span class="n">text_func</span><span class="o">=</span><span class="n">text_func</span><span class="p">,</span>
+            <span class="n">progress_func</span><span class="o">=</span><span class="n">progress_func</span><span class="p">,</span>
+            <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">temporary_name</span><span class="p">,</span> <span class="n">target_path</span><span class="p">)</span>
+        <span class="n">replaced</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">replaced</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">temporary_name</span><span class="p">):</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">temporary_name</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">multiverse_metadata</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+    <span class="n">saved_circuits</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">dev</span><span class="o">.</span><span class="n">MultiCircuit</span><span class="p">]</span>
+    <span class="n">saved_drivers</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">DriverToSave</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">multiverse_metadata</span><span class="p">,</span> <span class="n">saved_circuits</span><span class="p">,</span> <span class="n">saved_drivers</span> <span class="o">=</span> <span class="n">multiverse</span><span class="o">.</span><span class="n">get_save_data</span><span class="p">()</span>
+    <span class="n">circuit</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">MultiCircuit</span>
+    <span class="k">for</span> <span class="n">circuit</span> <span class="ow">in</span> <span class="n">saved_circuits</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">_rebind_manufacturer_native_sources</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span> <span class="n">archive_path</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">target_path</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="save_results_only">
@@ -535,6 +851,7 @@
         <span class="c1"># Save the results into the zip file</span>
         <span class="n">save_results_in_zip</span><span class="p">(</span><span class="n">f_zip_ptr</span><span class="o">=</span><span class="n">f_zip_ptr</span><span class="p">,</span>
                             <span class="n">filename_zip</span><span class="o">=</span><span class="n">filename_zip</span><span class="p">,</span>
+                            <span class="n">folder</span><span class="o">=</span><span class="s2">&quot;sessions&quot;</span><span class="p">,</span>
                             <span class="n">sessions_data</span><span class="o">=</span><span class="n">sessions_data</span><span class="p">,</span>
                             <span class="n">text_func</span><span class="o">=</span><span class="n">text_func</span><span class="p">,</span>
                             <span class="n">progress_func</span><span class="o">=</span><span class="n">progress_func</span><span class="p">)</span></div>
@@ -560,19 +877,14 @@
 
         <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.npy&#39;</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
-            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-        <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.pkl&#39;</span><span class="p">:</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_pickle</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">),</span> <span class="n">device</span><span class="o">=</span><span class="n">file_pointer</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
                 <span class="k">return</span> <span class="kc">None</span>
-            <span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39; Upgrading pandas might help.&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">file_pointer</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-                <span class="k">return</span> <span class="kc">None</span>
+
+        <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.pkl&#39;</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Pickled members are not loaded because they are unsafe&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">file_pointer</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
 
         <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.parquet&#39;</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
@@ -688,7 +1000,10 @@
                         <span class="n">data</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">parse_config_df</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
 
                     <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.json&#39;</span><span class="p">:</span>
-                        <span class="n">json_files</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">load_json_from_file_pointer</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;tree&quot;</span> <span class="ow">or</span> <span class="n">file_name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;diagrams/tree.json&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;diagram_tree&quot;</span><span class="p">:</span>
+                            <span class="n">data</span><span class="p">[</span><span class="s1">&#39;multiverse&#39;</span><span class="p">][</span><span class="n">model_idtag</span><span class="p">][</span><span class="s1">&#39;diagram_tree&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">load_json_from_file_pointer</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">json_files</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">load_json_from_file_pointer</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
 
                     <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.diagram&#39;</span><span class="p">:</span>
                         <span class="n">data</span><span class="p">[</span><span class="s1">&#39;multiverse&#39;</span><span class="p">][</span><span class="n">model_idtag</span><span class="p">][</span><span class="s1">&#39;diagrams&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">load_json_from_file_pointer</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">))</span>
@@ -697,25 +1012,22 @@
                         <span class="n">data</span><span class="p">[</span><span class="s1">&#39;multiverse&#39;</span><span class="p">][</span><span class="n">model_idtag</span><span class="p">][</span><span class="s1">&#39;model_data&#39;</span><span class="p">][</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">load_json_from_file_pointer</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
 
                     <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.symbolic&#39;</span><span class="p">:</span>
-                        <span class="n">data</span><span class="p">[</span><span class="s1">&#39;multiverse&#39;</span><span class="p">][</span><span class="n">model_idtag</span><span class="p">][</span><span class="s1">&#39;symbolic_data&#39;</span><span class="p">][</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">load_json_from_file_pointer</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;blocks&quot;</span><span class="p">:</span>
+                            <span class="n">data</span><span class="p">[</span><span class="s1">&#39;multiverse&#39;</span><span class="p">][</span><span class="n">model_idtag</span><span class="p">][</span><span class="s1">&#39;symbolic_data&#39;</span><span class="p">][</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">read_symbolic_block_store</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">data</span><span class="p">[</span><span class="s1">&#39;multiverse&#39;</span><span class="p">][</span><span class="n">model_idtag</span><span class="p">][</span><span class="s1">&#39;symbolic_data&#39;</span><span class="p">][</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">load_json_from_file_pointer</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
 
                     <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.csv&#39;</span><span class="p">:</span>
                         <span class="n">data</span><span class="p">[</span><span class="s1">&#39;multiverse&#39;</span><span class="p">][</span><span class="n">model_idtag</span><span class="p">][</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 
                     <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.npy&#39;</span><span class="p">:</span>
                         <span class="k">try</span><span class="p">:</span>
-                            <span class="n">df</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
-                        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-                            <span class="n">df</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-                        <span class="n">data</span><span class="p">[</span><span class="s1">&#39;multiverse&#39;</span><span class="p">][</span><span class="n">model_idtag</span><span class="p">][</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span>
-
-                    <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.pkl&#39;</span><span class="p">:</span>
-                        <span class="k">try</span><span class="p">:</span>
-                            <span class="n">data</span><span class="p">[</span><span class="s1">&#39;multiverse&#39;</span><span class="p">][</span><span class="n">model_idtag</span><span class="p">][</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_pickle</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
+                            <span class="n">data</span><span class="p">[</span><span class="s1">&#39;multiverse&#39;</span><span class="p">][</span><span class="n">model_idtag</span><span class="p">][</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
                         <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                             <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">),</span> <span class="n">device</span><span class="o">=</span><span class="n">file_pointer</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-                        <span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39; Upgrading pandas might help.&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">file_pointer</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+
+                    <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.pkl&#39;</span><span class="p">:</span>
+                        <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Pickled members are not loaded because they are unsafe&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">file_pointer</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 
                     <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.parquet&#39;</span><span class="p">:</span>
                         <span class="k">try</span><span class="p">:</span>
@@ -738,7 +1050,13 @@
                 <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;config&quot;</span><span class="p">:</span>
                     <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
                     <span class="n">data</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">parse_config_df</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.json&#39;</span><span class="p">:</span>
+                    <span class="c1"># GUI preferences are saved at the archive root, outside the scenario tree.</span>
+                    <span class="n">json_files</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">load_json_from_file_pointer</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
 
+        <span class="n">zip_file_pointer</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">data</span><span class="p">,</span> <span class="n">json_files</span><span class="p">,</span> <span class="n">has_multiverse_data</span>
 
     <span class="k">else</span><span class="p">:</span>
@@ -775,7 +1093,10 @@
                     <span class="n">data</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">parse_config_df</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
 
                 <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.json&#39;</span><span class="p">:</span>
-                    <span class="n">json_files</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">load_json_from_file_pointer</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">file_name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;diagrams/tree.json&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;tree&quot;</span><span class="p">,</span> <span class="s2">&quot;diagram_tree&quot;</span><span class="p">):</span>
+                        <span class="n">data</span><span class="p">[</span><span class="s1">&#39;diagram_tree&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">load_json_from_file_pointer</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">json_files</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">load_json_from_file_pointer</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
 
                 <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.diagram&#39;</span><span class="p">:</span>
                     <span class="n">data</span><span class="p">[</span><span class="s1">&#39;diagrams&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">load_json_from_file_pointer</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">))</span>
@@ -786,25 +1107,22 @@
 
                 <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.symbolic&#39;</span><span class="p">:</span>
                     <span class="n">folder</span><span class="p">,</span> <span class="n">object_name</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)</span>
-                    <span class="n">data</span><span class="p">[</span><span class="s1">&#39;symbolic_data&#39;</span><span class="p">][</span><span class="n">object_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">load_json_from_file_pointer</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">object_name</span> <span class="o">==</span> <span class="s2">&quot;blocks&quot;</span><span class="p">:</span>
+                        <span class="n">data</span><span class="p">[</span><span class="s1">&#39;symbolic_data&#39;</span><span class="p">][</span><span class="n">object_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">read_symbolic_block_store</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">data</span><span class="p">[</span><span class="s1">&#39;symbolic_data&#39;</span><span class="p">][</span><span class="n">object_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">load_json_from_file_pointer</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
 
                 <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.csv&#39;</span><span class="p">:</span>
                     <span class="n">data</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 
                 <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.npy&#39;</span><span class="p">:</span>
                     <span class="k">try</span><span class="p">:</span>
-                        <span class="n">df</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
-                    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-                        <span class="n">df</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-                    <span class="n">data</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span>
-
-                <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.pkl&#39;</span><span class="p">:</span>
-                    <span class="k">try</span><span class="p">:</span>
-                        <span class="n">data</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_pickle</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
+                        <span class="n">data</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
                     <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                         <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">),</span> <span class="n">device</span><span class="o">=</span><span class="n">file_pointer</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-                    <span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                        <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39; Upgrading pandas might help.&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">file_pointer</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+
+                <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.pkl&#39;</span><span class="p">:</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Pickled members are not loaded because they are unsafe&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">file_pointer</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 
                 <span class="k">elif</span> <span class="n">extension</span> <span class="o">==</span> <span class="s1">&#39;.parquet&#39;</span><span class="p">:</span>
                     <span class="k">try</span><span class="p">:</span>
@@ -823,6 +1141,7 @@
             <span class="k">except</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">BadZipFile</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s2">&quot;Bad zip file error&quot;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">file_pointer</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 
+        <span class="n">zip_file_pointer</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">data</span><span class="p">,</span> <span class="n">json_files</span><span class="p">,</span> <span class="n">has_multiverse_data</span></div>
 
 

@@ -8,6 +8,7 @@ from typing import Union, List, Dict
 from PySide6.QtCore import QThread, Signal
 
 from VeraGrid.Session.session import SimulationSession
+from VeraGrid.Session.plexos_model_import import import_plexos_model
 from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.IO.veragrid.zip_interface import get_session_tree, load_session_driver_objects
 from VeraGridEngine.IO.file_open import FileOpen, FileOpenOptions
@@ -16,6 +17,8 @@ from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Devices.multiverse import MultiVerse
 from VeraGridEngine.IO.cim.cgmes.cgmes_circuit import CgmesCircuit
 from VeraGridEngine.data_logger import DataLogger
+from VeraGridEngine.enumerations import FileType
+from VeraGridEngine.IO.others.plx_parser import PlxModel
 
 
 class FileOpenThread(QThread):
@@ -29,7 +32,7 @@ class FileOpenThread(QThread):
     def __init__(self,
                  file_name: Union[str, List[str]],
                  previous_circuit: Union[MultiCircuit, None] = None,
-                 options: FileOpenOptions = None):
+                 options: Union[FileOpenOptions, None] = None):
         """
         Constructor
         :param file_name: file name (s)
@@ -59,7 +62,7 @@ class FileOpenThread(QThread):
 
         self.__cancel__ = False
 
-    def get_session_tree(self) -> Dict[str, Union[SimulationSession]]:
+    def get_session_tree(self) -> Dict[str, Dict[str, List[str]]]:
         """
         Get the session tree structure from a VeraGrid file
         :return:
@@ -93,70 +96,69 @@ class FileOpenThread(QThread):
         """
         run the file open procedure
         """
-        self.circuit = MultiCircuit()
-
-        if isinstance(self.file_name, list):
-            path, fname = os.path.split(self.file_name[0])
-            self.progress_text.emit('Loading ' + fname + '...')
-        else:
-            path, fname = os.path.split(self.file_name)
-            self.progress_text.emit('Loading ' + fname + '...')
-
+        self.valid = False
         self.logger = Logger()
-
-        file_handler = FileOpen(file_name=self.file_name,
-                                previous_circuit=self._previous_circuit,
-                                options=self.options)
-
-        if self.options.crash_on_errors:
-            try:
+        try:
+            self.circuit = MultiCircuit()
+            file_name: str = self.file_name[0] if isinstance(self.file_name, list) else self.file_name
+            self.progress_text.emit('Loading ' + os.path.basename(file_name) + '...')
+            if self.options.file_type == FileType.Plexos and not self.options.plexos_results_folder:
+                model: PlxModel = PlxModel(fname=file_name, load_profiles=False, text_func=self.progress_text.emit,
+                                           prog_func=self.progress_signal.emit)
+                if model.nodes:
+                    self.circuit = import_plexos_model(model=model, logger=self.logger)
+                else:
+                    self.logger.add_error("The PLEXOS project contains no network nodes")
+                    self.circuit = None
+            else:
+                file_handler: FileOpen = FileOpen(file_name=self.file_name,
+                                              previous_circuit=self._previous_circuit,
+                                              options=self.options)
                 self.circuit = file_handler.open(text_func=self.progress_text.emit,
-                                                 progress_func=self.progress_signal.emit)
-            except FileNotFoundError as e:
-                self.valid = False
-                self.logger.add_error(msg=str(e))
+                                             progress_func=self.progress_signal.emit)
+                self.json_files = file_handler.json_files
+                self.multiverse = file_handler.multiverse
+                if self.circuit is None and self.multiverse is not None:
+                    self.circuit = self.multiverse.current_model
+                else:
+                    pass
+                self.cgmes_circuit = file_handler.cgmes_circuit
+                self.cgmes_logger = file_handler.cgmes_logger
+                self.logger += file_handler.logger
+            if self.options.file_type == FileType.Plexos and self.circuit is not None and not self.circuit.buses:
+                self.logger.add_error("The PLEXOS project contains no network nodes")
+                self.circuit = None
+            else:
+                pass
+            # A reader may report a handled error by returning no circuit.
+            self.valid = self.circuit is not None and not self.__cancel__
+            if self.valid:
+                self.progress_text.emit('Done!')
+            elif self.__cancel__:
+                self.progress_text.emit('Cancelled')
+            else:
                 self.progress_text.emit('Error loading')
-                self.done_signal.emit()
-                return
-            except Exception as e:
-                self.valid = False
-                self.logger.add_error(msg=str(e))
-                self.progress_text.emit('Error loading')
-                self.done_signal.emit()
-                return
-        else:
-            try:
-                self.circuit = file_handler.open(text_func=self.progress_text.emit,
-                                                 progress_func=self.progress_signal.emit)
-            except ValueError as e:
-                self.valid = False
-                self.logger.add_error(msg=str(e))
-                self.progress_text.emit('Error loading')
-                self.done_signal.emit()
-                return
-
-        self.json_files = file_handler.json_files
-        self.multiverse = file_handler.multiverse
-
-        if self.circuit is None and self.multiverse is not None:
-            self.circuit = self.multiverse.current_model
-
-        self.cgmes_circuit = file_handler.cgmes_circuit
-        self.cgmes_logger = file_handler.cgmes_logger
-
-        self.logger += file_handler.logger
-        self.valid = True
-
-        # post events
-        self.progress_text.emit('Done!')
-
-        self.done_signal.emit()
+        except Exception as error:
+            self.valid = False
+            self.logger.add_error(msg=f"File import failed ({type(error).__name__}): {error}",
+                                  device=str(self.file_name))
+            self.progress_text.emit('Error loading')
+        finally:
+            # Legacy listeners must also receive completion on every failure path.
+            self.done_signal.emit()
 
     def cancel(self) -> None:
         """
         Set the cancel flag
         """
         self.__cancel__ = True
+
+    def is_cancelled(self) -> bool:
+        """Return whether cancellation was requested.
+
+        :return: Cancellation state.
+        """
+        return self.__cancel__
 
 
 class FileSaveThread(QThread):

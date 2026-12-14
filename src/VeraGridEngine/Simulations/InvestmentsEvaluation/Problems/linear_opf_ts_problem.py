@@ -9,10 +9,16 @@ from typing import Dict, List, Tuple
 
 import numpy as np
 
+from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
+from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
 from VeraGridEngine.Devices.Aggregation.investment import Investment
 from VeraGridEngine.Devices.Parents.editable_device import EditableDevice
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Simulations.Clustering.clustering_results import ClusteringResults
+from VeraGridEngine.Simulations.InvestmentsEvaluation.investments_modifiers import (
+    InvestmentsModifierBuilder,
+    InvestmentsModifiers,
+)
 from VeraGridEngine.Simulations.InvestmentsEvaluation.Problems.black_box_problem_template import BlackBoxProblemTemplate
 from VeraGridEngine.Simulations.OPF.opf_options import OptimalPowerFlowOptions
 from VeraGridEngine.Simulations.OPF.opf_ts_driver import OptimalPowerFlowTimeSeriesDriver
@@ -299,7 +305,7 @@ class TimeSeriesLinearOptimalPowerFlowInvestmentProblem(BlackBoxProblemTemplate)
         "engine",
         "years_starts_indices",
         "inv_group_capex",
-        "all_elements_dict",
+        "modifier_builder",
     )
 
     def __init__(self,
@@ -345,18 +351,18 @@ class TimeSeriesLinearOptimalPowerFlowInvestmentProblem(BlackBoxProblemTemplate)
         self.x_max *= len(self.years_starts_indices)
         self.inv_group_capex = self.grid.get_capex_by_investment_group()
 
-        # The device lookup is reused at every evaluation to avoid repeated scans of the grid.
-        self.all_elements_dict, dict_ok = self.grid.get_all_elements_dict()
-
-        if dict_ok:
-            pass
-        else:
-            self.logger.add_warning("Some investment devices are missing from the grid element dictionary")
-
-        # Candidate assets that are activated by the investments must start disabled in the baseline case.
-        force_investment_candidates_off(investments_by_group=self.investments_by_group,
-                                        all_elements_dict=self.all_elements_dict,
-                                        logger=self.logger)
+        # Build an immutable numerical-circuit modifier index once for all evaluations.
+        base_nc: NumericalCircuit = compile_numerical_circuit_at(
+            circuit=self.grid,
+            t_idx=int(self.time_indices[0]) if len(self.time_indices) > 0 else None,
+            scn_idx=0,
+            logger=self.logger,
+        )
+        self.modifier_builder: InvestmentsModifierBuilder = InvestmentsModifierBuilder(
+            nc=base_nc,
+            investments_by_group=self.investments_by_group,
+            logger=self.logger,
+        )
 
     def n_objectives(self) -> int:
         """
@@ -418,22 +424,20 @@ class TimeSeriesLinearOptimalPowerFlowInvestmentProblem(BlackBoxProblemTemplate)
         # The optimizer may propose out-of-range values, so the vector is corrected before touching the grid.
         correct_x(x=x_int, lb=x_min, ub=x_max)
 
-        # The OPF modifies the active state seen by the compiler, so the original profiles must be restored afterwards.
-        states = collect_device_states(investments_by_group=self.investments_by_group,
-                                       x=x_int,
-                                       all_elements_dict=self.all_elements_dict)
-
-        apply_investments_by_year(investments_by_group=self.investments_by_group,
-                                  x=x_int,
-                                  all_elements_dict=self.all_elements_dict,
-                                  years_starts_indices=self.years_starts_indices)
+        modifiers: InvestmentsModifiers = self.modifier_builder.build_by_year(
+            investments_by_group=self.investments_by_group,
+            x=x_int,
+            years_starts_indices=self.years_starts_indices,
+        )
 
         try:
             driver = OptimalPowerFlowTimeSeriesDriver(grid=self.grid,
                                                       options=self.opf_options,
                                                       time_indices=self.time_indices,
                                                       clustering_results=self.clustering_results,
-                                                      engine=self.engine)
+                                                      engine=self.engine,
+                                                      scn_idx=0,
+                                                      investments_modifiers=modifiers)
             driver.run()
 
             if np.all(driver.results.converged):
@@ -444,5 +448,3 @@ class TimeSeriesLinearOptimalPowerFlowInvestmentProblem(BlackBoxProblemTemplate)
             self.logger.add_error(msg="Linear OPF investment evaluation failed",
                                   comment=str(err))
             return penalty
-        finally:
-            restore_device_states(states=states)

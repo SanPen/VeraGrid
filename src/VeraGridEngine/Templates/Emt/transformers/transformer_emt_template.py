@@ -15,7 +15,7 @@ from VeraGridEngine.enumerations import (
 )
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
-from VeraGridEngine.Templates.template_catalogue import TemplateDefinition, TemplateProp
+from VeraGridEngine.Templates.template_types import TemplateDefinition, TemplateProp
 from VeraGridEngine.Templates.Emt.load_characteristics.load_RLC_emt_template import get_grounding_link_emt_template
 from VeraGridEngine.Utils.Symbolic.block import Block, Var, Expr
 
@@ -39,7 +39,7 @@ def _create_transformer_editor_connection_child(var: Var, is_input: bool, name: 
     return child_block
 
 
-def _attach_transformer_editor_diagram(root_block: Block,
+def attach_transformer_editor_diagram(root_block: Block,
                                        input_vars: List[Var],
                                        output_vars: List[Var],
                                        grounding_pairs: List[Tuple[Var, Block]]) -> None:
@@ -508,7 +508,7 @@ def get_transformer_emt_template(
     else:
         pass
 
-    _attach_transformer_editor_diagram(
+    attach_transformer_editor_diagram(
         root_block=block,
         input_vars=input_vars,
         output_vars=output_vars,
@@ -618,7 +618,7 @@ def get_series_transformer_emt_template(
         for idx in range(3)
     }
     templ.block.diff_init_eqs = {derivatives[idx]: state_eqs[idx] for idx in range(3)}
-    _attach_transformer_editor_diagram(templ.block, templ.block.in_vars, templ.block.out_vars, [])
+    attach_transformer_editor_diagram(templ.block, templ.block.in_vars, templ.block.out_vars, [])
     return templ
 
 

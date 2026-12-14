@@ -12,7 +12,7 @@ from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_a
 from VeraGridEngine.Simulations.LinearFactors.linear_analysis import LinearAnalysis
 from VeraGridEngine.Simulations.results_table import ResultsTable
 from VeraGridEngine.Simulations.results_template import ResultsTemplate
-from VeraGridEngine.Simulations.driver_template import DriverTemplate
+from VeraGridEngine.Simulations.driver_template import SimulationDriverTemplate
 from VeraGridEngine.Simulations.ATC.available_transfer_capacity_options import AvailableTransferCapacityOptions
 from VeraGridEngine.enumerations import StudyResultsType, AvailableTransferMode, ResultTypes, DeviceType, \
     SimulationTypes
@@ -440,11 +440,12 @@ class AvailableTransferCapacityResults(ResultsTemplate):
             raise Exception('Result type not understood:' + str(result_type))
 
 
-class AvailableTransferCapacityDriver(DriverTemplate):
+class AvailableTransferCapacityDriver(SimulationDriverTemplate):
     __slots__ = (
         "options",
         "opf_results",
         "t_idx",
+        "scn_idx",
     )
 
     tpe = SimulationTypes.NetTransferCapacity_run
@@ -453,6 +454,7 @@ class AvailableTransferCapacityDriver(DriverTemplate):
     def __init__(self,
                  grid: MultiCircuit,
                  options: AvailableTransferCapacityOptions | None,
+                 scn_idx: int,
                  opf_results: Union[OptimalPowerFlowResults, None] = None,
                  t_idx: int | None = None):
         """
@@ -460,8 +462,9 @@ class AvailableTransferCapacityDriver(DriverTemplate):
         @param grid: MultiCircuit Object
         @param options: OPF options
         @:param pf_results: PowerFlowResults, this is to get the Sf
+        :param scn_idx: Stochastic scenario column to compile.
         """
-        DriverTemplate.__init__(self, grid=grid)
+        SimulationDriverTemplate.__init__(self, grid=grid)
 
         # Options to use
         self.options = options
@@ -469,6 +472,7 @@ class AvailableTransferCapacityDriver(DriverTemplate):
         self.opf_results: OptimalPowerFlowResults | None = opf_results
 
         self.t_idx: int | None = t_idx
+        self.scn_idx: int = scn_idx
 
         # OPF results
         rates = self.grid.get_branch_rates()
@@ -495,7 +499,7 @@ class AvailableTransferCapacityDriver(DriverTemplate):
         idx2b = self.options.bus_idx_to
 
         # declare the numerical circuit
-        nc = compile_numerical_circuit_at(circuit=self.grid,
+        nc = compile_numerical_circuit_at(circuit=self.grid, scn_idx=self.scn_idx,
                                           t_idx=self.t_idx,
                                           logger=self.logger,
                                           opf_results=self.opf_results)

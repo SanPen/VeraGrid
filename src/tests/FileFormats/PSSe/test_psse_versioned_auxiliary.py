@@ -5,8 +5,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """Typed results, strict failures and documented version boundaries.
 
-Fixtures below are minimal records derived from POM 33 section 8.1,
-CheatSheets 35 SUB/MON/CON, and POM 35 section 16.1.1, not simulator output.
+Fixtures below are minimal input records, not simulator output.
 """
 import pytest
 
@@ -209,7 +208,7 @@ def test_unknown_commands_are_retained_without_a_valid_typed_claim() -> None:
 
 
 def test_dyr_model_parameters_and_user_allocations() -> None:
-    """Model data sheets and NI/NC headers determine typed field meaning."""
+    """Model schemas and NI/NC headers determine typed field meaning."""
     result: RawDyr = parse_dyr("""101 'GENCLS' '01' 3.5 0 /
 101 'USRMDL' '02' 'VENDOR' 1 1 2 2 3 4 7 'A' 1D-3 2.0 /
 """, version=33)
@@ -325,7 +324,7 @@ def test_huge_numeric_values_report_errors_without_overflow() -> None:
 
 @pytest.mark.parametrize('version', (33, 34, 35, 36))
 def test_user_model_calling_sequence_is_versioned(version: int) -> None:
-    """POM 33 stops at renewable IC=107; POM 35 includes torque IC=108."""
+    """Version 33 stops at renewable IC=107; version 35 includes torque IC=108."""
     result: RawDyr = parse_dyr("1 'USRMDL' '1' 'TORQUEMODEL' 108 0 0 1 0 0 1.0 /", version=version)
     if version == 33:
         assert result.records[0].status == RecordStatus.INVALID
@@ -415,7 +414,7 @@ def test_legacy_automatic_from_bus_and_breakers(version: int) -> None:
 
 @pytest.mark.parametrize('version', (33, 34, 35, 36))
 def test_node_breaker_events_and_requests_are_versioned(version: int) -> None:
-    """CheatSheets 35 section 1.4.3 specifies node isolation and stuck breakers."""
+    """Version 35 supports node isolation and stuck breakers."""
     result: RawCon = parse_con("""CONTINGENCY c
 ISOLATE SUBSTATION 10 NODE 2
 STUCK BREAKER SUBSTATION 10 FROM NODE 2 TO NODE 3 CIRCUIT '01'

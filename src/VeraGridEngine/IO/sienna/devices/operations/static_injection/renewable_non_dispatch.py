@@ -15,6 +15,10 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.unit_system import SiennaUnitSystem
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.prime_movers import parse_sienna_prime_movers
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
+from VeraGridEngine.IO.sienna.devices.core.common.prime_movers import sienna_prime_movers_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
 
 class SiennaRenewableNonDispatch(SiennaSchemaModel):
     """Expose every declared RenewableNonDispatch property through fixed slots."""
@@ -47,8 +51,6 @@ def parse_sienna_renewable_non_dispatch(data: dict[str, Any]) -> SiennaRenewable
     :return: Typed RenewableNonDispatch object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.prime_movers import parse_sienna_prime_movers
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
     return SiennaRenewableNonDispatch(id=get_required_value(data, 'id', 'RenewableNonDispatch'), name=get_required_value(data, 'name', 'RenewableNonDispatch'), available=get_required_value(data, 'available', 'RenewableNonDispatch'), bus=get_required_value(data, 'bus', 'RenewableNonDispatch'), active_power=get_required_value(data, 'active_power', 'RenewableNonDispatch'), reactive_power=get_required_value(data, 'reactive_power', 'RenewableNonDispatch'), rating=get_required_value(data, 'rating', 'RenewableNonDispatch'), prime_mover_type=parse_sienna_prime_movers(get_required_value(data, 'prime_mover_type', 'RenewableNonDispatch')), power_factor=get_required_value(data, 'power_factor', 'RenewableNonDispatch'), base_power=get_required_value(data, 'base_power', 'RenewableNonDispatch'), power_units=parse_sienna_unit_system(get_required_value(data, 'power_units', 'RenewableNonDispatch')), dynamic_injector=data.get('dynamic_injector', None))
 
 def sienna_renewable_non_dispatch_to_json(value: SiennaRenewableNonDispatch) -> dict[str, Any]:
@@ -57,6 +59,4 @@ def sienna_renewable_non_dispatch_to_json(value: SiennaRenewableNonDispatch) -> 
     :param value: Typed RenewableNonDispatch object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.prime_movers import sienna_prime_movers_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
     return {'id': value.id, 'name': value.name, 'available': value.available, 'bus': value.bus, 'active_power': value.active_power, 'reactive_power': value.reactive_power, 'rating': value.rating, 'prime_mover_type': sienna_prime_movers_to_json(value.prime_mover_type), 'power_factor': value.power_factor, 'base_power': value.base_power, 'power_units': sienna_unit_system_to_json(value.power_units), 'dynamic_injector': value.dynamic_injector}

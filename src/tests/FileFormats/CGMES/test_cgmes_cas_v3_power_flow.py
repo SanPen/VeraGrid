@@ -91,7 +91,7 @@ def run_cgmes_cas_v3_power_flow_case(relative_case_folder: str) -> None:
     assert grid is not None
     assert len(grid.buses) > 0
 
-    power_flow_results = gce.power_flow(grid, create_power_flow_options())
+    power_flow_results = gce.power_flow(grid, create_power_flow_options(), scn_idx=0)
 
     assert power_flow_results is not None
     assert len(power_flow_results.voltage) == len(grid.buses)

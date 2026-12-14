@@ -164,11 +164,11 @@ def build_pss_p_t_i_s_t1_template(
         controller_signal = vfactory.add_var(f'SampledControllerPu_{template_name}')
         model.block.mode_dict[controller_signal] = Const(0.0)
         model.block.init_eqs[controller_signal] = tap_table_output
-        model.block.procedural_logic.append(sampled_value(
-            output=controller_signal,
-            source=tap_table_output,
-            name=f'PssPTIST1.ControllerSample_{template_name}',
+        model.block.procedural_logic.append(PeriodicSampleLogic(
+            output_var_name=controller_signal.name,
+            source_expr=tap_table_output,
             sample_period=settings.dtc,
+            name=f'PssPTIST1.ControllerSample_{template_name}',
         ))
     else:
         pass

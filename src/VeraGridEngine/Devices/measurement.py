@@ -112,12 +112,13 @@ class MeasurementTemplate(PointerDeviceParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a value_prof')
 
-    def get_value_at(self, t: int | None) -> float:
+    def get_value_at(self, t: int | None, scn_idx: int) -> float:
         """
+        :param scn_idx:
         :param t:
         :return:
         """
-        return get_at(self.value, self.value_prof, t)
+        return get_at(self.value, self.value_prof, t, scn_idx)
 
     @property
     def sigma_prof(self) -> ProfileFloat:
@@ -136,30 +137,32 @@ class MeasurementTemplate(PointerDeviceParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a sigma_prof')
 
-    def get_sigma_at(self, t: int | None) -> float:
+    def get_sigma_at(self, t: int | None, scn_idx: int) -> float:
         """
+        :param scn_idx:
         :param t:
         :return:
         """
-        return get_at(self.sigma, self.sigma_prof, t)
+        return get_at(self.sigma, self.sigma_prof, t, scn_idx)
 
-    def get_value_pu_at(self, t: int | None, Sbase: float):
+    def get_value_pu_at(self, t: int | None, scn_idx: int, Sbase: float) -> float:
         """
         Get measurement per-unit value at a given point
+        :param scn_idx:
         :param t: None for snapshot, integer for time point
         :param Sbase: Base power (100 MVA)
         :return: value in p.u.
         """
-        return self.get_value_at(t) / Sbase
+        return self.get_value_at(t, scn_idx) / Sbase
 
-    def get_standard_deviation_pu_at(self, t: int | None, Sbase: float):
+    def get_standard_deviation_pu_at(self, t: int | None, scn_idx: int, Sbase: float) -> float:
         """
         Get measurement per-unit standard deviation at a given point
         :param t: None for snapshot, integer for time point
         :param Sbase: Base power (100 MVA)
         :return: value in p.u.
         """
-        return self.get_sigma_at(t) / Sbase
+        return self.get_sigma_at(t, scn_idx) / Sbase
 
     # Scalar property accessors coerce assignments to the declared schema types.
 
@@ -556,17 +559,17 @@ class IfMeasurement(MeasurementTemplate):
                                                        DeviceType.Transformer2WDevice,
                                                        DeviceType.WindingDevice])
 
-    def get_value_pu_at(self, t: int | None, Sbase: float):
+    def get_value_pu_at(self, t: int | None, scn_idx: int, Sbase: float) -> float:
         if self.device is None:
             return 0.0
         else:
-            return self.get_value_at(t) / get_i_base(Sbase, Vbase=self.device.bus_from.Vnom)
+            return self.get_value_at(t, scn_idx) / get_i_base(Sbase, Vbase=self.device.bus_from.Vnom)
 
-    def get_standard_deviation_pu_at(self, t: int | None, Sbase: float):
+    def get_standard_deviation_pu_at(self, t: int | None, scn_idx: int, Sbase: float) -> float:
         if self.device is None:
             return 0.0
         else:
-            return self.get_sigma_at(t) / get_i_base(Sbase, Vbase=self.device.bus_from.Vnom)
+            return self.get_sigma_at(t, scn_idx) / get_i_base(Sbase, Vbase=self.device.bus_from.Vnom)
 
 
 class ItMeasurement(MeasurementTemplate):
@@ -601,13 +604,13 @@ class ItMeasurement(MeasurementTemplate):
                                                        DeviceType.Transformer2WDevice,
                                                        DeviceType.WindingDevice])
 
-    def get_value_pu_at(self, t: int | None, Sbase: float):
+    def get_value_pu_at(self, t: int | None, scn_idx: int, Sbase: float) -> float:
         if self.device is None:
             return 0.0
         else:
             return self.value / get_i_base(Sbase, Vbase=self.device.bus_to.Vnom)
 
-    def get_standard_deviation_pu_at(self, t: int | None, Sbase: float):
+    def get_standard_deviation_pu_at(self, t: int | None, scn_idx: int, Sbase: float) -> float:
         if self.device is None:
             return 0.0
         else:

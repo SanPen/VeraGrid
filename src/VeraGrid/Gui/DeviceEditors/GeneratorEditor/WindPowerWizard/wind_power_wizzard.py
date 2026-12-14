@@ -21,13 +21,23 @@ from VeraGrid.Gui.profile_wizard_utils import (
     get_longitude_time_offset,
 )
 
+try:
+    from windpowerlib import ModelChain, WindTurbine
+    from windpowerlib import data as wt
+    _WINDPOWERLIB_IMPORT_ERROR: Union[str, None] = None
+except ImportError as _windpowerlib_err:
+    ModelChain = None
+    WindTurbine = None
+    wt = None
+    _WINDPOWERLIB_IMPORT_ERROR = str(_windpowerlib_err)
+
 
 class WindTurbineParameterModel(QtCore.QAbstractTableModel):
     """
     Editable parameter/value table model for the selected wind turbine.
     """
 
-    def __init__(self, data: pd.DataFrame, parent: QtCore.QObject = None) -> None:
+    def __init__(self, data: pd.DataFrame, parent: QtCore.QObject | None = None) -> None:
         """
         :param data: Wind turbine parameter table.
         :param parent: Parent object.
@@ -85,7 +95,10 @@ class WindTurbineParameterModel(QtCore.QAbstractTableModel):
                     new_value = text_value in ["1", "true", "yes", "y"]
                 else:
                     if parameter_name in ["hub_height", "plant_power_mw"]:
-                        new_value = float(value)
+                        if isinstance(value, (int, float, str)):
+                            new_value = float(value)
+                        else:
+                            return False
                     else:
                         new_value = str(value)
 
@@ -132,14 +145,19 @@ class WindTurbineParameterModel(QtCore.QAbstractTableModel):
             return None
 
 
-def parse_wind_time_array(time_array: Sequence[Union[str, datetime, pd.Timestamp]]) -> Tuple[bool, pd.DatetimeIndex, str]:
+def parse_wind_time_array(
+    time_array: pd.DatetimeIndex | Sequence[Union[str, datetime, pd.Timestamp]],
+) -> Tuple[bool, pd.DatetimeIndex, str]:
     """
     Convert the circuit time profile to a validated pandas datetime index.
 
     :param time_array: Sequence with string or datetime-like time values.
     :return: Validity flag, parsed time index and validation message.
     """
-    time_index: pd.DatetimeIndex = pd.DatetimeIndex(pd.to_datetime(time_array, errors="coerce"))
+    if isinstance(time_array, pd.DatetimeIndex):
+        time_index: pd.DatetimeIndex = time_array
+    else:
+        time_index = pd.DatetimeIndex(pd.to_datetime([str(v) for v in time_array], errors="coerce"))
     message: str = ""
 
     if len(time_index) > 0:
@@ -293,14 +311,14 @@ def load_windpowerlib_turbine_templates() -> Tuple[bool, pd.DataFrame]:
 
     :return: Success flag and turbine template table.
     """
-    try:
-        from windpowerlib import data as wt
-    except ImportError as err:
+    if wt is None:
         error_msg(QtCore.QCoreApplication.translate(
             "MainWindow",
             "windpowerlib is required to load turbine templates:\n{error_text}",
-        ).format(error_text=str(err)))
+        ).format(error_text=_WINDPOWERLIB_IMPORT_ERROR or "windpowerlib is not installed"))
         return False, pd.DataFrame()
+    else:
+        pass
 
     try:
         templates_df: pd.DataFrame = wt.get_turbine_types(print_out=False)
@@ -441,15 +459,18 @@ def create_windpowerlib_turbine(peak_power: float,
     :param turbine_type: windpowerlib turbine type or None for the generic turbine.
     :return: windpowerlib WindTurbine object.
     """
-    from windpowerlib import WindTurbine
-
     nominal_power_w: float = peak_power * 1e6
+
+    if WindTurbine is None:
+        raise ImportError(f"windpowerlib is unavailable: {_WINDPOWERLIB_IMPORT_ERROR}")
+    else:
+        pass
 
     if turbine_type is None:
         power_curve: pd.DataFrame = build_generic_wind_power_curve(nominal_power_w=nominal_power_w)
-        turbine: WindTurbine = WindTurbine(nominal_power=nominal_power_w,
-                                           hub_height=hub_height,
-                                           power_curve=power_curve)
+        turbine = WindTurbine(nominal_power=nominal_power_w,
+                              hub_height=hub_height,
+                              power_curve=power_curve)
     else:
         turbine = WindTurbine(turbine_type=turbine_type,
                               hub_height=hub_height)
@@ -472,14 +493,14 @@ def calculate_wind_power_with_windpowerlib(weather_df: pd.DataFrame,
     :param turbine_type: windpowerlib turbine type or None for the generic turbine.
     :return: Success flag and active power in W.
     """
-    try:
-        from windpowerlib import ModelChain
-    except ImportError as err:
+    if ModelChain is None:
         error_msg(QtCore.QCoreApplication.translate(
             "MainWindow",
             "windpowerlib is required to generate wind power profiles:\n{error_text}",
-        ).format(error_text=str(err)))
+        ).format(error_text=_WINDPOWERLIB_IMPORT_ERROR or "windpowerlib is not installed"))
         return False, pd.Series(dtype=float)
+    else:
+        pass
 
     nominal_power_w: float = peak_power * 1e6
     windpowerlib_weather_df: pd.DataFrame = build_windpowerlib_weather_df(weather_df=weather_df,
@@ -489,15 +510,22 @@ def calculate_wind_power_with_windpowerlib(weather_df: pd.DataFrame,
                                           hub_height=hub_height,
                                           turbine_type=turbine_type)
 
+    if ModelChain is None:
+        raise ImportError(f"windpowerlib is unavailable: {_WINDPOWERLIB_IMPORT_ERROR}")
+    else:
+        pass
+
     try:
-        model_chain: ModelChain = ModelChain(power_plant=turbine,
-                                             wind_speed_model="interpolation_extrapolation",
-                                             density_model="barometric",
-                                             temperature_model="linear_gradient",
-                                             power_output_model="power_curve",
-                                             density_correction=False)
+        model_chain = ModelChain(power_plant=turbine,
+                                 wind_speed_model="interpolation_extrapolation",
+                                 density_model="barometric",
+                                 temperature_model="linear_gradient",
+                                 power_output_model="power_curve",
+                                 density_correction=False)
         model_chain.run_model(windpowerlib_weather_df)
-        turbine_nominal_power_w: float = float(turbine.nominal_power)
+        turbine_nominal_power_w: float = (
+            float(turbine.nominal_power) if turbine.nominal_power is not None else 0.0
+        )
 
         if turbine_nominal_power_w > 0.0:
             scale_factor: float = nominal_power_w / turbine_nominal_power_w
@@ -515,7 +543,7 @@ def calculate_wind_power_with_windpowerlib(weather_df: pd.DataFrame,
         return False, pd.Series(dtype=float)
 
 
-def get_wind_power_df(time_array: Sequence[Union[str, datetime, pd.Timestamp]],
+def get_wind_power_df(time_array: pd.DatetimeIndex | Sequence[Union[str, datetime, pd.Timestamp]],
                       latitude: float,
                       longitude: float,
                       peak_power: float,
@@ -594,11 +622,16 @@ def get_wind_power_df(time_array: Sequence[Union[str, datetime, pd.Timestamp]],
                                                                                turbine_type=turbine_type)
 
                     if power_ok:
+                        weather_dt_index: pd.DatetimeIndex = (
+                            weather_df.index
+                            if isinstance(weather_df.index, pd.DatetimeIndex)
+                            else pd.DatetimeIndex(weather_df.index)
+                        )
                         source_df: pd.DataFrame = pd.DataFrame(data=dict(P=power_w.to_numpy(dtype=float)),
-                                                               index=weather_df.index.asi8)
+                                                               index=pd.Index(weather_dt_index.asi8))
                         source_df.sort_index(inplace=True)
                         requested_index: np.ndarray = mapped_time_index.asi8
-                        interpolation_index: np.ndarray = np.union1d(source_df.index.values, requested_index)
+                        interpolation_index: np.ndarray = np.union1d(np.asarray(source_df.index), requested_index)
                         interpolated_df: pd.DataFrame = source_df.reindex(interpolation_index).interpolate(method="index")
                         result_df: pd.DataFrame = interpolated_df.ffill().bfill().reindex(requested_index)
 
@@ -608,7 +641,7 @@ def get_wind_power_df(time_array: Sequence[Union[str, datetime, pd.Timestamp]],
                         else:
                             result_df["P"] = np.clip(result_df["P"].to_numpy(dtype=float), 0.0, peak_power * 1e6)
                             weather_source_df: pd.DataFrame = weather_df.copy()
-                            weather_source_df.index = weather_source_df.index.asi8
+                            weather_source_df.index = pd.Index(weather_dt_index.asi8)
                             weather_source_df.sort_index(inplace=True)
                             weather_interpolated_df: pd.DataFrame = (
                                 weather_source_df.reindex(interpolation_index).interpolate(method="index")
@@ -661,7 +694,7 @@ class WindFarmWizard(QtWidgets.QDialog):
     """
 
     def __init__(self,
-                 time_array: Sequence[Union[str, datetime, pd.Timestamp]],
+                 time_array: pd.DatetimeIndex | Sequence[Union[str, datetime, pd.Timestamp]],
                  peak_power: float,
                  latitude: float,
                  longitude: float,
@@ -685,7 +718,7 @@ class WindFarmWizard(QtWidgets.QDialog):
         self.setContextMenuPolicy(QtCore.Qt.ContextMenuPolicy.NoContextMenu)
 
         self.is_accepted: bool = False
-        self.time_array: Sequence[Union[str, datetime, pd.Timestamp]] = time_array
+        self.time_array: pd.DatetimeIndex | Sequence[Union[str, datetime, pd.Timestamp]] = time_array
         self.P: np.ndarray = np.zeros(len(time_array))
         self.temperature: Union[np.ndarray, None] = None
         self.wind_speed: Union[np.ndarray, None] = None
@@ -693,7 +726,7 @@ class WindFarmWizard(QtWidgets.QDialog):
         self.ok: bool = False
         self.template_df: pd.DataFrame = pd.DataFrame()
         self.parameter_model: Union[WindTurbineParameterModel, None] = None
-        self._open_plot_dialogs: List[QtWidgets.QDialog] = list()
+        self._open_plot_dialogs: List[PlotDialogue] = list()
 
         self.ui.powerSpinBox.setValue(peak_power)
         self.ui.latitudeSpinBox.setValue(latitude)
@@ -837,9 +870,12 @@ class WindFarmWizard(QtWidgets.QDialog):
                                                parameter_name="hub_height",
                                                fallback_value=self.ui.hubHeightSpinBox.value())
 
-        try:
-            hub_height: float = float(raw_value)
-        except (TypeError, ValueError):
+        if isinstance(raw_value, (int, float, str)):
+            try:
+                hub_height: float = float(raw_value)
+            except (TypeError, ValueError):
+                hub_height = self.ui.hubHeightSpinBox.value()
+        else:
             hub_height = self.ui.hubHeightSpinBox.value()
 
         if hub_height > 0.0:
@@ -858,9 +894,12 @@ class WindFarmWizard(QtWidgets.QDialog):
                                                parameter_name="plant_power_mw",
                                                fallback_value=self.ui.powerSpinBox.value())
 
-        try:
-            plant_power: float = float(raw_value)
-        except (TypeError, ValueError):
+        if isinstance(raw_value, (int, float, str)):
+            try:
+                plant_power: float = float(raw_value)
+            except (TypeError, ValueError):
+                plant_power = self.ui.powerSpinBox.value()
+        else:
             plant_power = self.ui.powerSpinBox.value()
 
         if plant_power > 0.0:
@@ -956,7 +995,7 @@ class WindFarmWizard(QtWidgets.QDialog):
 
         :return: Nothing.
         """
-        df: pd.DataFrame = pd.DataFrame(data=self.P, index=self.time_array, columns=["P (MW)"])
+        df: pd.DataFrame = pd.DataFrame(data=self.P, index=pd.Index(self.time_array), columns=["P (MW)"])
         model: PandasModel = PandasModel(data=df)
         self.ui.tableView_2.setModel(model)
 

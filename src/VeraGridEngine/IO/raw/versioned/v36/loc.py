@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""PSS/E 36 LOC interpretation: GUI 33 §3.6.8 / DataFormats 36 §17.
+"""PSS/E 36 LOC interpretation.
 
 The older GUI layout permits optional endpoints; 36 specifies both endpoints.
 """

@@ -11,7 +11,7 @@ from enum import Enum
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
-from VeraGridEngine.Templates.Rms.excitation_systems.ieeex1_ieeest_rms_template import _quadratic_saturation_coefficients
+from VeraGridEngine.Templates.Rms.excitation_systems.ieeex1_ieeest_rms_template import quadratic_saturation_coefficients
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
@@ -154,7 +154,7 @@ def build_electromechanical_exciter(vf: VarFactory, name: str, kind: Electromech
     else:
         threshold: Expr
         saturation_gain: Expr
-        threshold, saturation_gain = _quadratic_saturation_coefficients(e1, se1, e2, se2)
+        threshold, saturation_gain = quadratic_saturation_coefficients(e1, se1, e2, se2)
         loss = saturation_gain*sym.max(field-threshold, Const(0.0))**2
         initial_loss = saturation_gain*sym.max(initial_field-threshold, Const(0.0))**2
     ke: Var = vf.add_var('KE_'+name)
@@ -187,7 +187,7 @@ def build_electromechanical_exciter(vf: VarFactory, name: str, kind: Electromech
     control.differential(memory, reset_derivative, initial_regulator, minimum, maximum)
     rapid_error: Expr = initial_voltage-measured if kind == ElectromechanicalExciterKind.LAG_OR_INTEGRAL else error
     if kind == ElectromechanicalExciterKind.NORMALIZED_RESET:
-        # This mechanism's sheet includes the threshold in its rapid-action branch.
+        # This mechanism includes the threshold in its rapid-action branch.
         high_gate: Expr = Const(1.0)-sym.heaviside(fast_band-rapid_error)
         low_gate: Expr = Const(1.0)-sym.heaviside(fast_band+rapid_error)
     else:

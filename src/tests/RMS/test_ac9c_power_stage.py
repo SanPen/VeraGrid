@@ -10,7 +10,7 @@ import pytest
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.excitation_systems.ac9c_power_stage import (
     Ac9cPowerStageType,
-    ac9c_power_stage_type_from_psse,
+    ac9c_power_stage_type_from_code,
     build_ac9c_power_stage_template,
 )
 from VeraGridEngine.Utils.Symbolic.block import Block
@@ -90,4 +90,4 @@ def test_psse_sct_selects_the_documented_ac9c_power_stage(
         sct: float, expected: Ac9cPowerStageType,
 ) -> None:
     """Preserve PSS/E's zero-chopper and nonzero-thyristor convention."""
-    assert ac9c_power_stage_type_from_psse(sct) is expected
+    assert ac9c_power_stage_type_from_code(sct) is expected

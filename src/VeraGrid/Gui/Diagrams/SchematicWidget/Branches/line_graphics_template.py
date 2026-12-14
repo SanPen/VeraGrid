@@ -5,15 +5,16 @@
 from __future__ import annotations
 import sys
 import numpy as np
-from typing import Union, TYPE_CHECKING
+from typing import Union, TYPE_CHECKING, cast
 from PySide6.QtCore import Qt, QLineF, QPointF, QRectF
 from PySide6.QtGui import (QPen, QCursor, QPixmap, QBrush, QColor, QTransform, QPolygonF, QFont,
                            QPainter, QPainterPath, QPainterPathStroker)
 from PySide6.QtWidgets import (QGraphicsLineItem, QGraphicsRectItem, QGraphicsPolygonItem,
-                               QGraphicsEllipseItem, QGraphicsSceneMouseEvent, QGraphicsTextItem,
-                               QGraphicsPathItem, QStyleOptionGraphicsItem, QWidget, QMenu)
+                               QGraphicsEllipseItem, QGraphicsItem, QGraphicsSceneMouseEvent, QGraphicsTextItem,
+                               QGraphicsPathItem, QGraphicsSceneContextMenuEvent,
+                               QStyleOptionGraphicsItem, QWidget, QMenu, QInputDialog)
 from VeraGrid.Gui.Diagrams.generic_graphics import (ACTIVE, DEACTIVATED, OTHER, GenericDiagramWidget, TRANSPARENT,
-                                                    WHITE, DraggableLabelItem)
+                                                    WHITE, DraggableLabelItem, is_schematic_widget)
 from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.route_geometry import (merge_route_with_endpoints,
                                                                            move_polyline_route_segment,
                                                                            move_polyline_route_vertex,
@@ -25,36 +26,62 @@ from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.slot_geometry import (Schema
                                                                           parse_explicit_slot_key,
                                                                           requires_explicit_attachment_anchor)
 from VeraGrid.Gui.Diagrams.SchematicWidget.terminal_item import BarTerminalItem, RoundTerminalItem
+from VeraGrid.Gui.Diagrams.SchematicWidget.virtual_node_graphics import VirtualNodeGraphic
 from VeraGrid.Gui.Diagrams.SchematicWidget.Substation.bus_graphics import BusGraphicItem
 from VeraGrid.Gui.Diagrams.SchematicWidget.Fluid.fluid_node_graphics import FluidNodeGraphicItem
-from VeraGrid.Gui.messages import yes_no_question
-from VeraGrid.Gui.gui_functions import translate_context_menu_text
+from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.vsc_graphics_3term import VscGraphicItem3Term
 
+if TYPE_CHECKING:
+    from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.transformer3w_graphics import Transformer3WGraphicItem
+    from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.transformerNw_graphics import TransformerNWGraphicItem
+    from VeraGrid.Gui.OperatorsView.operator_schematic import OperatorSchematic
+from VeraGrid.Gui.messages import yes_no_question, warning_msg
+from VeraGrid.Gui.gui_functions import add_menu_entry, add_sub_menu, translate_context_menu_text
+from VeraGrid.Gui.dialog_lifecycle import exec_dialog_safely
+from VeraGrid.Gui.DeviceEditors.RelayDeviceEditor.relay_device_editor import RelayDeviceEditor
+from VeraGrid.Gui.DeviceEditors.FuseDeviceEditor.fuse_device_editor import FuseDeviceEditor
+
+from VeraGridEngine.Devices.Diagrams.schematic_diagram import SchematicDiagram
 from VeraGridEngine.Devices.Diagrams.schematic_layout import build_default_branch_route
+from VeraGridEngine.Devices.Diagrams.graphic_location import GraphicLocation
+from VeraGridEngine.Devices.Diagrams.diagram_group import DiagramGroup
 from VeraGridEngine.Devices.Substation.bus import Bus
 from VeraGridEngine.Devices.Substation.busbar import BusBar
 from VeraGridEngine.Devices.Branches.line import Line
 from VeraGridEngine.Devices.Branches.transformer import Transformer2W
 from VeraGridEngine.Devices.Branches.winding import Winding
 from VeraGridEngine.Devices.Branches.vsc import VSC
+from VeraGridEngine.Devices.Branches.lcc import LCC
 from VeraGridEngine.Devices.Branches.upfc import UPFC
+from VeraGridEngine.Devices.Branches.tcsc import TCSC
+from VeraGridEngine.Devices.Branches.sssc import SSSC
+from VeraGridEngine.Devices.Branches.ipfc import IPFC
 from VeraGridEngine.Devices.Branches.switch import Switch
 from VeraGridEngine.Devices.Branches.dc_line import DcLine
 from VeraGridEngine.Devices.Branches.series_reactance import SeriesReactance
 from VeraGridEngine.Devices.Branches.hvdc_line import HvdcLine
 from VeraGridEngine.Devices.Fluid.fluid_node import FluidNode
 from VeraGridEngine.Devices.Fluid.fluid_path import FluidPath
-from VeraGridEngine.Devices.types import BRANCH_TYPES
-from VeraGridEngine.enumerations import SchematicAutoRouteStyle, SchematicRouteKind, SwitchGraphicType
+from VeraGridEngine.Devices.types import ALL_DEV_TYPES, BRANCH_TYPES
+from VeraGridEngine.Devices.Parents.branch_parent import BranchParent
+from VeraGridEngine.Devices.Protection.relay_device import OvercurrentRelayDevice
+from VeraGridEngine.Devices.Protection.fuse import FuseDevice
+from VeraGridEngine.Devices.Protection.recloser import RecloserDevice
+from VeraGridEngine.enumerations import SchematicAutoRouteStyle, SchematicRouteKind, SwitchGraphicType, DeviceType
 
 
 if TYPE_CHECKING:  # Only imports the below statements during type checking
     from VeraGrid.Gui.Diagrams.SchematicWidget.schematic_widget import SchematicWidget
     from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.transformer3w_graphics import Transformer3WGraphicItem
     from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.transformerNw_graphics import TransformerNWGraphicItem
-    from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.vsc_graphics_3term import VscGraphicItem3Term
 
-NODE_GRAPHIC = Union[BusGraphicItem, FluidNodeGraphicItem]
+NODE_GRAPHIC = Union[
+    BusGraphicItem,
+    "Transformer3WGraphicItem",
+    "TransformerNWGraphicItem",
+    FluidNodeGraphicItem,
+    "VscGraphicItem3Term",
+]
 
 
 class TransformerSymbol(QGraphicsRectItem):
@@ -257,11 +284,20 @@ class VscSymbol(QGraphicsRectItem):
         pen = QPen(color, line_w, style)
         self.body.setPen(pen)
         self.body.setBrush(QBrush(self._contrast_fill(color)))
-        self.divider.setPen(pen)
+        if self.divider is not None:
+            self.divider.setPen(pen)
+        else:
+            pass
         self._layout_diagonal(line_w=line_w)
 
-        self.text_ac.setDefaultTextColor(color)
-        self.text_dc.setDefaultTextColor(color)
+        if self.text_ac is not None:
+            self.text_ac.setDefaultTextColor(color)
+        else:
+            pass
+        if self.text_dc is not None:
+            self.text_dc.setDefaultTextColor(color)
+        else:
+            pass
 
     @staticmethod
     def _place_text_center(item: QGraphicsTextItem, x: float, y: float) -> None:
@@ -279,8 +315,14 @@ class VscSymbol(QGraphicsRectItem):
         w = self.rect().width()
         h = self.rect().height()
         y_center = h * 0.475
-        self._place_text_center(self.text_ac, w * 0.84, y_center)
-        self._place_text_center(self.text_dc, w * 0.18, y_center)
+        if self.text_ac is not None:
+            self._place_text_center(self.text_ac, w * 0.84, y_center)
+        else:
+            pass
+        if self.text_dc is not None:
+            self._place_text_center(self.text_dc, w * 0.18, y_center)
+        else:
+            pass
 
     def _layout_diagonal(self, line_w: float) -> None:
         """
@@ -385,7 +427,7 @@ class BranchVectorSymbolBase(QGraphicsRectItem):
         """
         self._stroke_items.append(item)
 
-        if fill_item:
+        if fill_item and isinstance(item, (QGraphicsEllipseItem, QGraphicsPathItem)):
             self._fill_items.append(item)
         else:
             pass
@@ -480,6 +522,60 @@ class BranchVectorSymbolBase(QGraphicsRectItem):
         :return: ``None``.
         """
         self.setTransform(self.parent.get_symbol_transform(self.rect()))
+
+
+class TcscSymbol(BranchVectorSymbolBase):
+    """Vector schematic symbol for TCSC: series capacitor plates with diagonal control arrow."""
+
+    def __init__(self, parent, pen_width: float | int, h: float = 52, w: float = 52) -> None:
+        super().__init__(parent=parent, pen_width=pen_width, h=h, w=w)
+
+        lead_l = QGraphicsLineItem(0.0, h * 0.50, w * 0.34, h * 0.50, parent=self)
+        lead_r = QGraphicsLineItem(w * 0.66, h * 0.50, w, h * 0.50, parent=self)
+        plate_l = QGraphicsLineItem(w * 0.34, h * 0.22, w * 0.34, h * 0.78, parent=self)
+        plate_r = QGraphicsLineItem(w * 0.66, h * 0.22, w * 0.66, h * 0.78, parent=self)
+        arrow = QGraphicsLineItem(w * 0.16, h * 0.84, w * 0.84, h * 0.16, parent=self)
+        head_a = QGraphicsLineItem(w * 0.66, h * 0.16, w * 0.84, h * 0.16, parent=self)
+        head_b = QGraphicsLineItem(w * 0.84, h * 0.16, w * 0.84, h * 0.34, parent=self)
+
+        for item in (lead_l, lead_r, plate_l, plate_r, arrow, head_a, head_b):
+            self._register(item)
+
+
+class SsscSymbol(BranchVectorSymbolBase):
+    """Vector schematic symbol for SSSC: series converter circle with DC capacitor."""
+
+    def __init__(self, parent, pen_width: float | int, h: float = 52, w: float = 52) -> None:
+        super().__init__(parent=parent, pen_width=pen_width, h=h, w=w)
+
+        lead_l = QGraphicsLineItem(0.0, h * 0.42, w * 0.24, h * 0.42, parent=self)
+        lead_r = QGraphicsLineItem(w * 0.76, h * 0.42, w, h * 0.42, parent=self)
+        circle = QGraphicsEllipseItem(w * 0.24, h * 0.16, w * 0.52, h * 0.52, parent=self)
+        slash = QGraphicsLineItem(w * 0.34, h * 0.56, w * 0.66, h * 0.28, parent=self)
+        stem = QGraphicsLineItem(w * 0.50, h * 0.68, w * 0.50, h * 0.78, parent=self)
+        cap1 = QGraphicsLineItem(w * 0.30, h * 0.78, w * 0.70, h * 0.78, parent=self)
+        cap2 = QGraphicsLineItem(w * 0.30, h * 0.90, w * 0.70, h * 0.90, parent=self)
+
+        self._register(circle, fill_item=True)
+        for item in (lead_l, lead_r, slash, stem, cap1, cap2):
+            self._register(item)
+
+
+class IpfcSymbol(BranchVectorSymbolBase):
+    """Vector schematic symbol for IPFC: series converter circle with coupled DC-link bar."""
+
+    def __init__(self, parent, pen_width: float | int, h: float = 52, w: float = 52) -> None:
+        super().__init__(parent=parent, pen_width=pen_width, h=h, w=w)
+
+        lead_l = QGraphicsLineItem(0.0, h * 0.46, w * 0.22, h * 0.46, parent=self)
+        lead_r = QGraphicsLineItem(w * 0.78, h * 0.46, w, h * 0.46, parent=self)
+        circle = QGraphicsEllipseItem(w * 0.22, h * 0.18, w * 0.56, h * 0.56, parent=self)
+        dc_stem = QGraphicsLineItem(w * 0.50, h * 0.74, w * 0.50, h * 0.90, parent=self)
+        dc_bus = QGraphicsLineItem(w * 0.22, h * 0.90, w * 0.78, h * 0.90, parent=self)
+
+        self._register(circle, fill_item=True)
+        for item in (lead_l, lead_r, dc_stem, dc_bus):
+            self._register(item)
 
 
 class SeriesReactanceSymbol(BranchVectorSymbolBase):
@@ -935,6 +1031,11 @@ class RouteSegmentHandleItem(QGraphicsEllipseItem):
             super().mouseMoveEvent(event)
         else:
             delta = event.scenePos() - self._drag_origin_scene_pos
+            if is_schematic_widget(self.parent_branch.editor):
+                delta = self.parent_branch.editor.snap_route_segment_delta(self._drag_origin_route_points,
+                                                                            self.segment_index, delta)
+            else:
+                pass
             self.parent_branch.move_route_segment(segment_index=self.segment_index,
                                                   original_points=self._drag_origin_route_points,
                                                   delta_x=delta.x(),
@@ -996,7 +1097,12 @@ class RouteVertexHandleItem(QGraphicsRectItem):
         :param event: Mouse event.
         :return: ``None``.
         """
-        self.parent_branch.move_route_vertex(vertex_index=self.vertex_index, scene_pos=event.scenePos())
+        snapped_pos: QPointF = (
+            self.parent_branch.editor.snap_scene_position(event.scenePos())
+            if is_schematic_widget(self.parent_branch.editor)
+            else event.scenePos()
+        )
+        self.parent_branch.move_route_vertex(vertex_index=self.vertex_index, scene_pos=snapped_pos)
         event.accept()
 
     def mousePressEvent(self, event: QGraphicsSceneMouseEvent) -> None:
@@ -1064,7 +1170,12 @@ class EndpointAlignmentHandleItem(QGraphicsEllipseItem):
         :param event: Mouse event.
         :return: ``None``.
         """
-        self.parent_branch.move_endpoint_alignment(endpoint=self.endpoint, scene_pos=event.scenePos())
+        snapped_pos: QPointF = (
+            self.parent_branch.editor.snap_scene_position(event.scenePos())
+            if is_schematic_widget(self.parent_branch.editor)
+            else event.scenePos()
+        )
+        self.parent_branch.move_endpoint_alignment(endpoint=self.endpoint, scene_pos=snapped_pos)
         event.accept()
 
     def mousePressEvent(self, event: QGraphicsSceneMouseEvent) -> None:
@@ -1091,6 +1202,156 @@ class EndpointAlignmentHandleItem(QGraphicsEllipseItem):
         event.accept()
 
 
+class ProtectionMarkerItem(QGraphicsTextItem):
+    """A selectable protection device with sensing and trip connections."""
+
+    def __init__(self, parent_branch: LineGraphicTemplateItem,
+                 device: OvercurrentRelayDevice | FuseDevice) -> None:
+        """Create a symbol for one device.
+
+        :param parent_branch: Monitored branch graphic.
+        :param device: Protection device represented by this symbol.
+        :return: None.
+        """
+        QGraphicsTextItem.__init__(self, parent_branch)
+        self.parent_branch: LineGraphicTemplateItem = parent_branch
+        self.device: OvercurrentRelayDevice | FuseDevice = device
+        self.target: LineGraphicTemplateItem | None = None
+        self.sensing_line: QGraphicsLineItem = QGraphicsLineItem(self)
+        self.trip_line: QGraphicsLineItem = QGraphicsLineItem(self)
+        self.sensing_line.setPen(QPen(QColor('#398bc1'), 1.5, Qt.PenStyle.DotLine))
+        self.trip_line.setPen(QPen(QColor('#e88a28'), 1.5, Qt.PenStyle.DashLine))
+        self.sensing_line.setAcceptedMouseButtons(Qt.MouseButton.NoButton)
+        self.trip_line.setAcceptedMouseButtons(Qt.MouseButton.NoButton)
+        self.sensing_line.setZValue(-1)
+        self.trip_line.setZValue(-1)
+        self.setAcceptedMouseButtons(Qt.MouseButton.LeftButton | Qt.MouseButton.RightButton)
+        self.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.setFlag(self.GraphicsItemFlag.ItemIsSelectable, True)
+        self.setFlag(self.GraphicsItemFlag.ItemIsMovable, True)
+        self.setZValue(10)
+
+    def paint(self, painter: QPainter, option: QStyleOptionGraphicsItem, widget: QWidget | None = None) -> None:
+        """Draw an opaque relay box around the device's function labels.
+
+        :param painter: Scene painter.
+        :param option: Item painting options.
+        :param widget: Optional painting widget.
+        :return: None.
+        """
+        painter.save()
+        painter.setPen(QPen(QColor('#3b5368') if self.device.active else QColor('#888888'), 1.5))
+        painter.setBrush(QBrush(QColor('white')))
+        painter.drawRoundedRect(self.boundingRect(), 3.0, 3.0)
+        painter.restore()
+        if widget is not None:
+            QGraphicsTextItem.paint(self, painter, option, widget)
+        else:
+            pass
+
+    def update_connections(self) -> None:
+        """Update sensing and trip lines after either branch moves.
+
+        :return: None.
+        """
+        point: QPointF
+        segment: tuple[tuple[float, float], tuple[float, float]]
+        point, segment = self.parent_branch.get_route_sample(0.82 if self.device.terminal_to else 0.18)
+        rect: QRectF = self.boundingRect()
+        self.sensing_line.setLine(QLineF(QPointF(rect.width() / 2.0, rect.height()), self.mapFromParent(point)))
+        if self.target is not None and self.target.pos1 is not None and self.target.pos2 is not None:
+            target_point, segment = self.target.get_route_sample(0.5)
+            target_local: QPointF = self.mapFromItem(self.target, target_point)
+            self.trip_line.setLine(QLineF(QPointF(rect.width(), rect.height() / 2.0), target_local))
+            self.trip_line.show()
+        else:
+            self.trip_line.hide()
+
+    def set_target(self, target: LineGraphicTemplateItem | None) -> None:
+        """Observe the controlled switch graphic while it is visible.
+
+        :param target: Switch graphic, or None if it is absent from the diagram.
+        :return: None.
+        """
+        if self.target is not target:
+            if self.target is not None and self in self.target._protection_trip_links:
+                self.target._protection_trip_links.remove(self)
+            else:
+                pass
+            self.target = target
+            if target is not None:
+                target._protection_trip_links.append(self)
+            else:
+                pass
+        else:
+            pass
+        self.update_connections()
+
+    def mouseDoubleClickEvent(self, event: QGraphicsSceneMouseEvent) -> None:
+        """Open this particular device's editor.
+
+        :param event: Scene double-click event.
+        :return: None.
+        """
+        if event.button() == Qt.MouseButton.LeftButton:
+            self.edit_device()
+            event.accept()
+        else:
+            QGraphicsTextItem.mouseDoubleClickEvent(self, event)
+
+    def mouseMoveEvent(self, event: QGraphicsSceneMouseEvent) -> None:
+        """Move the tag, saving its offset from the monitored terminal.
+
+        :param event: Scene mouse event.
+        :return: None.
+        """
+        QGraphicsTextItem.mouseMoveEvent(self, event)
+        scene_position: QPointF = (
+            self.parent_branch.editor.snap_scene_position(self.scenePos())
+            if is_schematic_widget(self.parent_branch.editor)
+            else self.scenePos()
+        )
+        self.setPos(self.parent_branch.mapFromScene(scene_position))
+        point: QPointF
+        segment: tuple[tuple[float, float], tuple[float, float]]
+        point, segment = self.parent_branch.get_route_sample(0.82 if self.device.terminal_to else 0.18)
+        offset: QPointF = self.pos() - point
+        diagram = self.parent_branch.editor.diagram
+        if isinstance(diagram, SchematicDiagram):
+            diagram.update_graphic_location(api_object=self.device, x=offset.x(), y=offset.y())
+        else:
+            pass
+        self.update_connections()
+
+    def contextMenuEvent(self, event: QGraphicsSceneContextMenuEvent) -> None:
+        """Show actions for this particular device.
+
+        :param event: Scene context-menu event.
+        :return: None.
+        """
+        menu: QMenu = QMenu()
+        add_menu_entry(menu=menu, text=self.parent_branch.tr('Edit protection device'),
+                       icon_path=':/Icons/icons/edit.png', function_ptr=self.edit_device)
+        add_menu_entry(menu=menu, text=self.parent_branch.tr('Delete protection device'),
+                       icon_path=':/Icons/icons/delete.png', function_ptr=self.delete_device)
+        menu.exec(event.screenPos())
+        event.accept()
+
+    def edit_device(self) -> None:
+        """Edit this symbol's protection device.
+
+        :return: None.
+        """
+        self.parent_branch.edit_protection_device(self.device)
+
+    def delete_device(self) -> None:
+        """Delete this symbol's protection device, subject to references.
+
+        :return: None.
+        """
+        self.parent_branch.delete_protection_device_selected(self.device)
+
+
 class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
     """
     LineGraphicItem
@@ -1099,7 +1360,7 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
     def __init__(self,
                  from_port: Union[BarTerminalItem, RoundTerminalItem],
                  to_port: Union[BarTerminalItem, RoundTerminalItem, None],
-                 editor: SchematicWidget,
+                 editor: SchematicWidget | OperatorSchematic,
                  width=5,
                  api_object: Union[Line, Transformer2W, VSC, UPFC, HvdcLine, DcLine, FluidPath, None] = None,
                  arrow_size=10,
@@ -1116,18 +1377,32 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         :param arrow_size:
         :param draw_labels:
         """
-        GenericDiagramWidget.__init__(self, parent=None, api_object=api_object, editor=editor, draw_labels=draw_labels)
+        GenericDiagramWidget.__init__(
+            self,
+            parent=None,
+            api_object=cast("ALL_DEV_TYPES", api_object),
+            editor=editor,
+            draw_labels=draw_labels,
+        )
         QGraphicsLineItem.__init__(self)
+        self._branch: Union[BRANCH_TYPES, FluidPath, None] = api_object
+        self._schematic_editor: SchematicWidget | OperatorSchematic = editor
 
         if isinstance(api_object, Transformer2W):
             if isinstance(api_object, Winding):  # Winding is a sublass of Transformer
                 self.symbol = None
             else:
                 self.symbol = TransformerSymbol(parent=self, pen_width=width, h=80, w=80)
-        elif isinstance(api_object, VSC):
+        elif isinstance(api_object, (VSC, LCC)):
             self.symbol = VscSymbol(parent=self, pen_width=width, h=68, w=68, icon_route=None)
         elif isinstance(api_object, UPFC):
             self.symbol = UpfcSymbol(parent=self, pen_width=width, h=48, w=48)
+        elif isinstance(api_object, IPFC):
+            self.symbol = IpfcSymbol(parent=self, pen_width=width, h=52, w=52)
+        elif isinstance(api_object, TCSC):
+            self.symbol = TcscSymbol(parent=self, pen_width=width, h=52, w=52)
+        elif isinstance(api_object, SSSC):
+            self.symbol = SsscSymbol(parent=self, pen_width=width, h=52, w=52)
         elif isinstance(api_object, HvdcLine):
             self.symbol = HvdcSymbol(parent=self, pen_width=width, h=30, w=30)
         elif isinstance(api_object, SeriesReactance):
@@ -1142,7 +1417,7 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         else:
             self.symbol = None
 
-        self.scale = 1.0
+        self.symbol_scale: float = 1.0
         self.pen_style = Qt.PenStyle.SolidLine
         self.pen_color = QColor(0, 0, 0, 255)  # Black
         self.pen_width = width
@@ -1155,6 +1430,9 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         self._route_item = QGraphicsPathItem(parent=self)
         self._route_item.setAcceptedMouseButtons(Qt.MouseButton.NoButton)
         self._route_item.setFlag(self.GraphicsItemFlag.ItemIsSelectable, False)
+        # Individual symbols remain attached to their monitored branch.
+        self._protection_markers: list[ProtectionMarkerItem] = list()
+        self._protection_trip_links: list[ProtectionMarkerItem] = list()
         # Render the branch stroke below symbols/arrows so converter/transformer
         # glyphs are not visually traversed by the line.
         self._route_item.setZValue(-5)
@@ -1167,6 +1445,10 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
             "to": EndpointAlignmentHandleItem(parent_branch=self, endpoint="to"),
         }
         self._route_edit_active: bool = False
+        # Group endpoints are a transient view; the real terminal attachments stay intact.
+        self.group_from: DiagramGroup | None = None
+        self.group_to: DiagramGroup | None = None
+        self.group_offset: float = 0.0
 
         self.pos1: QPointF = QPointF(0.0, 0.0)
         self.pos2: QPointF = QPointF(0.0, 0.0)
@@ -1204,20 +1486,26 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         return self._parent
 
     @property
-    def editor(self) -> SchematicWidget:
-        return self._editor
+    def editor(self) -> SchematicWidget | OperatorSchematic:
+        return self._schematic_editor
 
     @property
-    def api_object(self) -> BRANCH_TYPES:
-        return self._api_object
+    def api_object(self) -> Union[BRANCH_TYPES, FluidPath]:
+        return cast("Union[BRANCH_TYPES, FluidPath]", self._branch)
 
     def delete_from_associations(self):
         """
         Delete this object from other associations, i.e. for a line, delete from the terminal connections
         :return:
         """
-        self._from_port.delete_hosting_connection(graphic_obj=self)
-        self._to_port.delete_hosting_connection(graphic_obj=self)
+        if self._from_port is not None:
+            self._from_port.delete_hosting_connection(graphic_obj=self)
+        else:
+            pass
+        if self._to_port is not None:
+            self._to_port.delete_hosting_connection(graphic_obj=self)
+        else:
+            pass
 
     def get_terminal_from(self) -> Union[None, BarTerminalItem, RoundTerminalItem]:
         """
@@ -1260,8 +1548,14 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
 
         :return:
         """
-        self._from_port.update()
-        self._to_port.update()
+        if self._from_port is not None:
+            self._from_port.update()
+        else:
+            pass
+        if self._to_port is not None:
+            self._to_port.update()
+        else:
+            pass
 
     def recolour_mode(self) -> None:
         """
@@ -1311,10 +1605,16 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
             else:
                 return
 
+        if not isinstance(self.editor.diagram, SchematicDiagram):
+            return
+        else:
+            pass
+
         location = self.editor.diagram.query_point(self.api_object)
         if location is None:
             return
-
+        else:
+            pass
         route_points = self.editor.diagram.get_branch_route_points(self.api_object)
         if len(route_points) >= 2:
             self._route_points = normalize_route_points(route_points)
@@ -1328,6 +1628,8 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         elif self._from_port is None:
             return
         elif self._to_port is None:
+            return
+        elif not isinstance(self.editor.diagram, SchematicDiagram):
             return
         else:
             pass
@@ -1348,6 +1650,38 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         """
         start_point: QPointF = self.get_endpoint_anchor(endpoint="from")
         end_point: QPointF = self.get_endpoint_anchor(endpoint="to")
+        if self.group_from is not None or self.group_to is not None:
+            if self.group_from is not None:
+                start_point = QPointF(self.group_from.x, self.group_from.y)
+            else:
+                pass
+            if self.group_to is not None:
+                end_point = QPointF(self.group_to.x, self.group_to.y)
+            else:
+                pass
+            direction: QPointF = end_point - start_point
+            length: float = (direction.x() ** 2 + direction.y() ** 2) ** 0.5
+            if length > 0.0:
+                direction = QPointF(direction.x() / length, direction.y() / length)
+            else:
+                direction = QPointF(1.0, 0.0)
+            if self.group_from is not None:
+                start_point += direction * (self.group_from.diameter * 0.5)
+            else:
+                pass
+            if self.group_to is not None:
+                end_point -= direction * (self.group_to.diameter * 0.5)
+            else:
+                pass
+            if self.group_offset != 0.0:
+                midpoint: QPointF = (start_point + end_point) * 0.5
+                midpoint += QPointF(-direction.y(), direction.x()) * self.group_offset
+                return [(start_point.x(), start_point.y()), (midpoint.x(), midpoint.y()),
+                        (end_point.x(), end_point.y())]
+            else:
+                return [(start_point.x(), start_point.y()), (end_point.x(), end_point.y())]
+        else:
+            pass
         start = (start_point.x(), start_point.y())
         end = (end_point.x(), end_point.y())
 
@@ -1355,7 +1689,12 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
             return merge_route_with_endpoints(start=start,
                                               end=end,
                                               persisted_points=self._route_points)
-        elif self.api_object is not None and self.editor.diagram.should_preserve_branch_route_shape(self.api_object) and len(self._route_points) >= 2:
+        elif (
+            self.api_object is not None
+            and isinstance(self.editor.diagram, SchematicDiagram)
+            and self.editor.diagram.should_preserve_branch_route_shape(self.api_object)
+            and len(self._route_points) >= 2
+        ):
             return merge_route_with_endpoints(start=start,
                                               end=end,
                                               persisted_points=self._route_points)
@@ -1378,8 +1717,10 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         else:
             from_attachment = self.get_persisted_endpoint_attachment(endpoint="from")
             to_attachment = self.get_persisted_endpoint_attachment(endpoint="to")
-            from_order = from_attachment.get("order", None)
-            to_order = to_attachment.get("order", None)
+            from_order_raw = from_attachment.get("order", None)
+            to_order_raw = to_attachment.get("order", None)
+            from_order: int | None = int(from_order_raw) if isinstance(from_order_raw, (int, float)) else None
+            to_order: int | None = int(to_order_raw) if isinstance(to_order_raw, (int, float)) else None
             return build_default_branch_route(start=start,
                                               end=end,
                                               start_order=from_order,
@@ -1402,7 +1743,7 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
                     return owner_graphic.get_connection_auto_route_style(conn_line=self)
             else:
                 return SchematicAutoRouteStyle.STRAIGHT
-        elif self.editor.diagram is None:
+        elif not isinstance(self.editor.diagram, SchematicDiagram):
             return SchematicAutoRouteStyle.STRAIGHT
         else:
             return self.editor.diagram.get_branch_auto_route_style(api_object=self.api_object)
@@ -1427,7 +1768,7 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
                     return
             else:
                 return
-        elif self.editor.diagram is None:
+        elif not isinstance(self.editor.diagram, SchematicDiagram):
             return
         else:
             self.editor.diagram.set_branch_auto_route_style(api_object=self.api_object, route_style=route_style)
@@ -1466,16 +1807,22 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         if self.api_object is None:
             if self.is_vsc3_terminal_connection():
                 current_route_style = self.get_branch_auto_route_style()
-                route_style_menu = menu.addMenu(translate_context_menu_text("Auto route style"))
-                reticular_action = route_style_menu.addAction(translate_context_menu_text("Reticular"))
-                straight_action = route_style_menu.addAction(translate_context_menu_text("Straight"))
+                route_style_menu = add_sub_menu(menu=menu, text=translate_context_menu_text("Auto route style"),
+                                                icon_path=":/Icons/icons/move_bus.png")
+                reticular_action = add_menu_entry(menu=route_style_menu, text=translate_context_menu_text("Reticular"),
+                                                   icon_path=":/Icons/icons/schematic_route_reticular.png")
+                straight_action = add_menu_entry(menu=route_style_menu, text=translate_context_menu_text("Straight"),
+                                                  icon_path=":/Icons/icons/schematic_route_straight.png")
             else:
                 return
         else:
             current_route_style = self.get_branch_auto_route_style()
-            route_style_menu = menu.addMenu(translate_context_menu_text("Auto route style"))
-            reticular_action = route_style_menu.addAction(translate_context_menu_text("Reticular"))
-            straight_action = route_style_menu.addAction(translate_context_menu_text("Straight"))
+            route_style_menu = add_sub_menu(menu=menu, text=translate_context_menu_text("Auto route style"),
+                                            icon_path=":/Icons/icons/move_bus.png")
+            reticular_action = add_menu_entry(menu=route_style_menu, text=translate_context_menu_text("Reticular"),
+                                               icon_path=":/Icons/icons/schematic_route_reticular.png")
+            straight_action = add_menu_entry(menu=route_style_menu, text=translate_context_menu_text("Straight"),
+                                              icon_path=":/Icons/icons/schematic_route_straight.png")
 
         reticular_action.setCheckable(True)
         straight_action.setCheckable(True)
@@ -1634,11 +1981,13 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
                                                       points=self._route_points,
                                                       kind=SchematicRouteKind.MANUAL_POLYLINE,
                                                       locked=False)
-        else:
+        elif isinstance(self.editor.diagram, SchematicDiagram):
             self.editor.diagram.set_branch_route_points(api_object=self.api_object,
                                                         points=self._route_points,
                                                         kind=SchematicRouteKind.MANUAL_POLYLINE,
                                                         locked=False)
+        else:
+            pass
         self.redraw()
 
     def move_route_vertex(self, vertex_index: int, scene_pos: QPointF) -> None:
@@ -1673,11 +2022,13 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
                                                       points=self._route_points,
                                                       kind=SchematicRouteKind.MANUAL_POLYLINE,
                                                       locked=False)
-        else:
+        elif isinstance(self.editor.diagram, SchematicDiagram):
             self.editor.diagram.set_branch_route_points(api_object=self.api_object,
                                                         points=self._route_points,
                                                         kind=SchematicRouteKind.MANUAL_POLYLINE,
                                                         locked=False)
+        else:
+            pass
         self.redraw()
 
     def move_endpoint_alignment(self, endpoint: str, scene_pos: QPointF) -> None:
@@ -1715,10 +2066,12 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
                                                         attachment=attachment)
             else:
                 return
-        else:
+        elif isinstance(self.editor.diagram, SchematicDiagram):
             self.editor.diagram.set_attachment(api_object=self.api_object,
                                                endpoint=endpoint,
                                                attachment=attachment)
+        else:
+            pass
         self.redraw()
 
     def get_owner_local_anchor_from_scene_point(self,
@@ -1760,9 +2113,9 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
                 return owner_graphic.get_connection_scene_point_from_local_point(owner_graphic.get_default_connection_local_point())
             else:
                 return fallback_point
-        elif isinstance(owner_graphic, BusGraphicItem):
+        elif isinstance(owner_graphic, BusGraphicItem) and isinstance(anchor_x, (int, float)) and isinstance(anchor_y, (int, float)):
             return owner_graphic.get_connection_scene_point_from_local_point(QPointF(float(anchor_x), float(anchor_y)))
-        elif isinstance(owner_graphic, FluidNodeGraphicItem):
+        elif isinstance(owner_graphic, FluidNodeGraphicItem) and isinstance(anchor_x, (int, float)) and isinstance(anchor_y, (int, float)):
             return owner_graphic.get_connection_scene_point_from_local_point(QPointF(float(anchor_x), float(anchor_y)))
         else:
             return fallback_point
@@ -1831,7 +2184,8 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         editable_vertex_indexes = self.get_editable_vertex_indexes(points=points)
         handle_index: int
 
-        can_edit_polyline: bool = self.can_edit_route_geometry()
+        can_edit_polyline: bool = (self.group_from is None and self.group_to is None
+                                   and self.can_edit_route_geometry())
 
         while len(self._route_handles) < len(editable_indexes):
             self._route_handles.append(RouteSegmentHandleItem(parent_branch=self, segment_index=0))
@@ -1873,7 +2227,8 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         for endpoint_key, handle in self._endpoint_handles.items():
             anchor_point = self.get_endpoint_anchor(endpoint=endpoint_key)
             handle.setPos(anchor_point)
-            handle.setVisible(self.is_route_edit_active() and self.can_edit_endpoint_alignment(endpoint=endpoint_key))
+            handle.setVisible(self.is_route_edit_active() and self.group_from is None and self.group_to is None
+                              and self.can_edit_endpoint_alignment(endpoint=endpoint_key))
 
     def itemChange(self, change, value):
         """
@@ -1931,7 +2286,9 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         """
         Persist the currently rendered route without changing route kind or lock metadata.
         """
-        if self.api_object is None:
+        if self.group_from is not None or self.group_to is not None:
+            return
+        elif self.api_object is None:
             if self.is_vsc3_terminal_connection():
                 return
             else:
@@ -1942,6 +2299,8 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         if self.api_object is None:
             return
         elif self.editor.is_loading_diagram():
+            return
+        elif not isinstance(self.editor.diagram, SchematicDiagram):
             return
         elif self.editor.diagram.should_preserve_branch_route_shape(self.api_object):
             return
@@ -1968,6 +2327,10 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         """
         Synchronize route endpoint coordinates back to the persisted attachment metadata.
         """
+        if not isinstance(self.editor.diagram, SchematicDiagram):
+            return
+        else:
+            pass
         endpoints: tuple[str, str] = ("from", "to")
         endpoint_key: str
 
@@ -1991,7 +2354,18 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
                     attachment["anchor_auto"] = True
                 else:
                     pass
-                owner_device = owner_graphic.api_object
+                if isinstance(owner_graphic, VirtualNodeGraphic) and isinstance(self.api_object, BranchParent):
+                    # The diagram-only node must not replace the branch's real electrical endpoint.
+                    from_bus: Bus | None = self.api_object.bus_from
+                    to_bus: Bus | None = self.api_object.bus_to
+                    if from_bus is not None and from_bus.idtag in owner_graphic.node.bus_ids:
+                        owner_device = from_bus
+                    elif to_bus is not None and to_bus.idtag in owner_graphic.node.bus_ids:
+                        owner_device = to_bus
+                    else:
+                        owner_device = None
+                else:
+                    owner_device = owner_graphic.api_object
 
             self.editor.diagram.set_attachment(api_object=self.api_object,
                                                endpoint=endpoint_key,
@@ -2069,7 +2443,7 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         :param event:
         :return:
         """
-        if self.api_object is not None:
+        if self.api_object is not None and is_schematic_widget(self.editor):
             self.editor.set_editor_model(api_object=self.api_object)
         else:
             pass
@@ -2091,7 +2465,9 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
 
         :return: ``True`` when blue/yellow route handles may be shown.
         """
-        if self.api_object is not None:
+        if self.group_from is not None or self.group_to is not None:
+            return False
+        elif self.api_object is not None:
             return True
         elif self.is_vsc3_terminal_connection():
             return True
@@ -2111,7 +2487,9 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         """
         owner_graphic = self.get_endpoint_owner_graphic(endpoint=endpoint)
 
-        if isinstance(owner_graphic, BusGraphicItem):
+        if self.group_from is not None or self.group_to is not None:
+            return False
+        elif isinstance(owner_graphic, BusGraphicItem):
             return True
         elif isinstance(owner_graphic, FluidNodeGraphicItem):
             return True
@@ -2125,9 +2503,11 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         :return: VSC graphic or ``None``.
         """
         if self.is_from_port_a_vsc3():
-            return self.get_terminal_from_parent()
+            owner = self.get_terminal_from_parent()
+            return owner if isinstance(owner, VscGraphicItem3Term) else None
         elif self.is_to_port_a_vsc3():
-            return self.get_terminal_to_parent()
+            owner = self.get_terminal_to_parent()
+            return owner if isinstance(owner, VscGraphicItem3Term) else None
         else:
             return None
 
@@ -2145,6 +2525,419 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
             return True
         else:
             return False
+
+    def add_protection_menu(self, menu: QMenu) -> None:
+        """Add relay actions to a supported branch's schematic context menu.
+
+        :param menu: Branch context menu.
+        :return: None.
+        """
+        if isinstance(self.api_object, BranchParent):
+            menu.addSeparator()
+            add_menu_entry(menu=menu, text=self.tr('Add overcurrent relay'),
+                           icon_path=':/Icons/icons/protection_relay.png', function_ptr=self.add_overcurrent_relay)
+            add_menu_entry(menu=menu, text=self.tr('Add fuse'),
+                           icon_path=':/Icons/icons/protection_fuse.png', function_ptr=self.add_fuse)
+            add_menu_entry(menu=menu, text=self.tr('Add recloser'),
+                           icon_path=':/Icons/icons/protection_recloser.png', function_ptr=self.add_recloser)
+            if self.editor.circuit is None:
+                return
+            else:
+                pass
+            raw_relays = self.editor.circuit.get_elements_by_type(DeviceType.OvercurrentRelayDevice)
+            relays: list[OvercurrentRelayDevice] = (
+                [r for r in raw_relays if isinstance(r, OvercurrentRelayDevice)]
+                if isinstance(raw_relays, list)
+                else list()
+            )
+            if any(relay.device is self.api_object for relay in relays):
+                add_menu_entry(menu=menu, text=self.tr('Edit overcurrent relay'),
+                               icon_path=':/Icons/icons/protection_relay.png', function_ptr=self.edit_overcurrent_relay)
+            else:
+                pass
+            raw_reclosers = self.editor.circuit.get_elements_by_type(DeviceType.RecloserDevice)
+            reclosers: list[RecloserDevice] = (
+                [r for r in raw_reclosers if isinstance(r, RecloserDevice)]
+                if isinstance(raw_reclosers, list)
+                else list()
+            )
+            if any(recloser.device is self.api_object for recloser in reclosers):
+                add_menu_entry(menu=menu, text=self.tr('Edit recloser'),
+                               icon_path=':/Icons/icons/protection_recloser.png', function_ptr=self.edit_recloser)
+            else:
+                pass
+            raw_fuses = self.editor.circuit.get_elements_by_type(DeviceType.FuseDevice)
+            fuses: list[FuseDevice] = (
+                [f for f in raw_fuses if isinstance(f, FuseDevice)]
+                if isinstance(raw_fuses, list)
+                else list()
+            )
+            if any(fuse.device is self.api_object for fuse in fuses):
+                add_menu_entry(menu=menu, text=self.tr('Edit fuse'),
+                               icon_path=':/Icons/icons/protection_fuse.png', function_ptr=self.edit_fuse)
+            else:
+                pass
+            if (any(relay.device is self.api_object for relay in relays)
+                    or any(fuse.device is self.api_object for fuse in fuses)
+                    or any(recloser.device is self.api_object for recloser in reclosers)):
+                add_menu_entry(menu=menu, text=self.tr('Delete protection device'),
+                               icon_path=':/Icons/icons/delete.png', function_ptr=self.delete_protection_device)
+            else:
+                pass
+        else:
+            pass
+
+    def delete_protection_device(self) -> None:
+        """Delete a selected protection device if no coordination pair uses it.
+
+        :return: None.
+        """
+        self.delete_protection_at_terminal(None)
+
+    def select_protection_device(self, terminal_to: bool | None) -> OvercurrentRelayDevice | FuseDevice | None:
+        """Choose a protection device on this branch or a specified terminal.
+
+        :param terminal_to: Terminal filter, or None for the whole branch.
+        :return: Selected device, or None when selection is canceled.
+        """
+        matches: list[OvercurrentRelayDevice | FuseDevice] = list()
+        if self.editor.circuit is not None:
+            for device_type in (DeviceType.OvercurrentRelayDevice, DeviceType.FuseDevice, DeviceType.RecloserDevice):
+                for device in self.editor.circuit.get_elements_by_type(device_type):
+                    if (isinstance(device, (OvercurrentRelayDevice, FuseDevice)) and device.device is self.api_object
+                            and (terminal_to is None or device.terminal_to == terminal_to)):
+                        matches.append(device)
+                    else:
+                        pass
+        else:
+            pass
+        selected_device: OvercurrentRelayDevice | FuseDevice | None = None
+        if len(matches) == 1:
+            selected_device = matches[0]
+        elif len(matches) > 1:
+            labels: list[str] = [f'{device.name} ({device.idtag})' for device in matches]
+            selected: str
+            accepted: bool
+            selected, accepted = QInputDialog.getItem(self.editor, self.tr('Select protection device'),
+                                                      self.tr('Device'), labels, 0, False)
+            if accepted and selected in labels:
+                selected_device = matches[labels.index(selected)]
+            else:
+                pass
+        else:
+            pass
+        return selected_device
+
+    def edit_protection_at_terminal(self, terminal_to: bool) -> None:
+        """Edit a selected device attached to one branch terminal.
+
+        :param terminal_to: True for the to terminal.
+        :return: None.
+        """
+        selected_device: OvercurrentRelayDevice | FuseDevice | None = self.select_protection_device(terminal_to)
+        self.edit_protection_device(selected_device)
+
+    def edit_protection_device(self, selected_device: OvercurrentRelayDevice | FuseDevice | None) -> None:
+        """Open a specific protection device.
+
+        :param selected_device: Device to edit, or None.
+        :return: None.
+        """
+        if self.editor.circuit is None:
+            pass
+        elif isinstance(selected_device, FuseDevice):
+            fuse_dialog: FuseDeviceEditor = FuseDeviceEditor(api_object=selected_device, circuit=self.editor.circuit)
+            exec_dialog_safely(dialog=fuse_dialog)
+            self.refresh_protection_views()
+        elif isinstance(selected_device, OvercurrentRelayDevice):
+            relay_dialog: RelayDeviceEditor = RelayDeviceEditor(api_object=selected_device, circuit=self.editor.circuit)
+            exec_dialog_safely(dialog=relay_dialog)
+            self.refresh_protection_views()
+        else:
+            pass
+
+    def delete_protection_at_terminal(self, terminal_to: bool | None) -> None:
+        """Delete a protection device, respecting coordination references.
+
+        :param terminal_to: Terminal filter, or None for the whole branch.
+        :return: None.
+        """
+        selected_device: OvercurrentRelayDevice | FuseDevice | None = self.select_protection_device(terminal_to)
+        self.delete_protection_device_selected(selected_device)
+
+    def delete_protection_device_selected(self, selected_device: OvercurrentRelayDevice | FuseDevice | None) -> None:
+        """Delete a specific protection device after checking references.
+
+        :param selected_device: Device to delete, or None.
+        :return: None.
+        """
+        if selected_device is not None and self.editor.circuit is not None:
+            blockers = self.editor.circuit.get_element_deletion_blockers(selected_device)
+            if len(blockers) > 0:
+                names: str = ', '.join(blocker.name for blocker in blockers)
+                warning_msg(self.tr('The element is still referenced by: {names}').format(names=names),
+                            self.tr('Element in use'))
+            elif yes_no_question(self.tr('Delete {name}?').format(name=selected_device.name),
+                                 self.tr('Delete'), parent=self.editor):
+                self.editor.circuit.delete_element(selected_device)
+                self.refresh_protection_views()
+            else:
+                pass
+        else:
+            pass
+
+    def refresh_protection_views(self) -> None:
+        """Refresh open schematic indicators and the relevant database table.
+
+        :return: None.
+        """
+        self.redraw()
+        if self.editor.gui is not None:
+            self.editor.gui.database_tab.refresh_schematic_protection()
+            selected_type: DeviceType | None = self.editor.gui.database_tab.get_db_object_selected_type()
+            if selected_type in (DeviceType.OvercurrentRelayDevice, DeviceType.FuseDevice, DeviceType.RecloserDevice):
+                self.editor.gui.database_tab.view_objects_data()
+            else:
+                pass
+        else:
+            pass
+
+    def add_overcurrent_relay(self) -> None:
+        """Create a relay for the branch and open its editor.
+
+        :return: None.
+        """
+        if isinstance(self.api_object, BranchParent) and self.editor.circuit is not None:
+            relay: OvercurrentRelayDevice = OvercurrentRelayDevice(device=self.api_object,
+                                                                   name=f'{self.api_object.name} relay')
+            self.editor.circuit.add_element(relay)
+            dialog: RelayDeviceEditor = RelayDeviceEditor(api_object=relay, circuit=self.editor.circuit)
+            exec_dialog_safely(dialog=dialog)
+            self.refresh_protection_views()
+        else:
+            pass
+
+    def refresh_protection_markers(self) -> None:
+        """Show one symbol per device and connect it to its monitored terminal and breaker.
+
+        :return: None.
+        """
+        devices: list[OvercurrentRelayDevice | FuseDevice] = list()
+        if self.editor.circuit is not None:
+            for device_type in (DeviceType.OvercurrentRelayDevice, DeviceType.RecloserDevice, DeviceType.FuseDevice):
+                raw_prot_devices = self.editor.circuit.get_elements_by_type(device_type)
+                if isinstance(raw_prot_devices, list):
+                    for device in raw_prot_devices:
+                        if isinstance(device, (OvercurrentRelayDevice, FuseDevice)) and device.device is self.api_object:
+                            devices.append(device)
+                        else:
+                            pass
+                else:
+                    pass
+        else:
+            pass
+        for marker in self._protection_markers[:]:
+            if marker.device not in devices:
+                marker.set_target(None)
+                self._protection_markers.remove(marker)
+                if marker.scene() is not None:
+                    marker.scene().removeItem(marker)
+                else:
+                    pass
+                marker.setParentItem(cast("QGraphicsItem", None))
+            else:
+                pass
+        for device in devices:
+            marker: ProtectionMarkerItem | None = next((item for item in self._protection_markers
+                                                        if item.device is device), None)
+            if marker is None:
+                marker = ProtectionMarkerItem(self, device)
+                self._protection_markers.append(marker)
+            else:
+                pass
+            functions: list[str] = list()
+            if isinstance(device, FuseDevice):
+                functions.append('Fuse')
+            else:
+                if isinstance(device, RecloserDevice):
+                    functions.append('79')
+                else:
+                    pass
+                for code, enabled in (('50', device.phase_enabled and device.phase_instantaneous > 0.0),
+                                      ('51', device.phase_enabled),
+                                      ('50N', device.ground_enabled and device.ground_instantaneous > 0.0),
+                                      ('51N', device.ground_enabled), ('46', device.negative_enabled), ('27', device.undervoltage_enabled),
+                                      ('59', device.overvoltage_enabled), ('32R', device.reverse_power_enabled),
+                                      ('47', device.negative_voltage_enabled), ('67', device.directional_enabled),
+                                      ('21', device.distance_enabled)):
+                    if enabled:
+                        functions.append(code)
+                    else:
+                        pass
+                if not functions:
+                    functions.append('Relay')
+                else:
+                    pass
+            marker.setPlainText(device.name + '\n' + ' / '.join(functions))
+            marker.setDefaultTextColor(QColor('#243e54') if device.active else QColor('#888888'))
+            breaker_name: str = device.breaker.name if device.breaker is not None else self.tr('Not assigned')
+            marker.setToolTip(self.tr('Device: {name}\nMonitors: {branch} ({terminal})\nControlled switch: {breaker}{inactive}').format(
+                name=device.name, branch=self.api_object.name,
+                terminal=self.tr('to') if device.terminal_to else self.tr('from'), breaker=breaker_name,
+                inactive='' if device.active else self.tr('\nInactive')))
+            point: QPointF
+            segment: tuple[tuple[float, float], tuple[float, float]]
+            point, segment = self.get_route_sample(0.82 if device.terminal_to else 0.18)
+            index: int = sum(1 for item in self._protection_markers[:self._protection_markers.index(marker)]
+                             if item.device.terminal_to == device.terminal_to)
+            location = self.editor.diagram.query_point(device) if self.editor.diagram is not None else None
+            if isinstance(location, GraphicLocation):
+                marker.setPos(point + QPointF(location.x, location.y))
+            else:
+                offset: QPointF = QPointF(-marker.boundingRect().width() / 2.0,
+                                          -60.0 - (index + 1) * marker.boundingRect().height())
+                marker.setPos(point + offset)
+                if isinstance(self.editor.diagram, SchematicDiagram):
+                    self.editor.diagram.update_graphic_location(api_object=device, x=offset.x(), y=offset.y())
+                else:
+                    pass
+            target = (
+                self.editor.graphics_manager.query(device.breaker)
+                if device.breaker is not None and is_schematic_widget(self.editor)
+                else None
+            )
+            marker.set_target(target if isinstance(target, LineGraphicTemplateItem) else None)
+            marker.show()
+
+    def edit_overcurrent_relay(self) -> None:
+        """Choose and edit one of the relays monitoring this branch.
+
+        :return: None.
+        """
+        if self.editor.circuit is None:
+            return
+        else:
+            pass
+        raw_relays = self.editor.circuit.get_elements_by_type(DeviceType.OvercurrentRelayDevice)
+        relays: list[OvercurrentRelayDevice] = (
+            [r for r in raw_relays if isinstance(r, OvercurrentRelayDevice)]
+            if isinstance(raw_relays, list)
+            else list()
+        )
+        matches: list[OvercurrentRelayDevice] = [relay for relay in relays if relay.device is self.api_object]
+        if len(matches) == 1:
+            dialog: RelayDeviceEditor = RelayDeviceEditor(api_object=matches[0], circuit=self.editor.circuit)
+            exec_dialog_safely(dialog=dialog)
+        elif len(matches) > 1:
+            labels: list[str] = [f'{relay.name} ({relay.idtag})' for relay in matches]
+            selected: str
+            accepted: bool
+            selected, accepted = QInputDialog.getItem(self.editor, self.tr('Select relay'), self.tr('Relay'),
+                                                      labels, 0, False)
+            if accepted and selected in labels:
+                dialog = RelayDeviceEditor(api_object=matches[labels.index(selected)], circuit=self.editor.circuit)
+                exec_dialog_safely(dialog=dialog)
+            else:
+                pass
+        else:
+            pass
+        self.refresh_protection_views()
+
+    def add_fuse(self) -> None:
+        """Create a fuse for this branch and open its editor.
+
+        :return: None.
+        """
+        if isinstance(self.api_object, BranchParent) and self.editor.circuit is not None:
+            fuse: FuseDevice = FuseDevice(device=self.api_object, name=f'{self.api_object.name} fuse')
+            self.editor.circuit.add_element(fuse)
+            dialog: FuseDeviceEditor = FuseDeviceEditor(api_object=fuse, circuit=self.editor.circuit)
+            exec_dialog_safely(dialog=dialog)
+            self.refresh_protection_views()
+        else:
+            pass
+
+    def add_recloser(self) -> None:
+        """Create a recloser for this branch and open its editor.
+
+        :return: None.
+        """
+        if isinstance(self.api_object, BranchParent) and self.editor.circuit is not None:
+            recloser: RecloserDevice = RecloserDevice(device=self.api_object, name=f'{self.api_object.name} recloser')
+            self.editor.circuit.add_element(recloser)
+            dialog: RelayDeviceEditor = RelayDeviceEditor(api_object=recloser, circuit=self.editor.circuit)
+            exec_dialog_safely(dialog=dialog)
+            self.refresh_protection_views()
+        else:
+            pass
+
+    def edit_recloser(self) -> None:
+        """Choose and edit a recloser monitoring this branch.
+
+        :return: None.
+        """
+        if self.editor.circuit is None:
+            return
+        else:
+            pass
+        raw_reclosers = self.editor.circuit.get_elements_by_type(DeviceType.RecloserDevice)
+        reclosers: list[RecloserDevice] = (
+            [r for r in raw_reclosers if isinstance(r, RecloserDevice)]
+            if isinstance(raw_reclosers, list)
+            else list()
+        )
+        matches: list[RecloserDevice] = [recloser for recloser in reclosers if recloser.device is self.api_object]
+        if len(matches) == 1:
+            dialog: RelayDeviceEditor = RelayDeviceEditor(api_object=matches[0], circuit=self.editor.circuit)
+            exec_dialog_safely(dialog=dialog)
+        elif len(matches) > 1:
+            labels: list[str] = [f'{recloser.name} ({recloser.idtag})' for recloser in matches]
+            selected: str
+            accepted: bool
+            selected, accepted = QInputDialog.getItem(self.editor, self.tr('Select recloser'), self.tr('Recloser'),
+                                                      labels, 0, False)
+            if accepted and selected in labels:
+                dialog = RelayDeviceEditor(api_object=matches[labels.index(selected)], circuit=self.editor.circuit)
+                exec_dialog_safely(dialog=dialog)
+            else:
+                pass
+        else:
+            pass
+        self.refresh_protection_views()
+
+    def edit_fuse(self) -> None:
+        """Choose and edit a fuse monitoring the branch.
+
+        :return: None.
+        """
+        if self.editor.circuit is None:
+            return
+        else:
+            pass
+        raw_fuses = self.editor.circuit.get_elements_by_type(DeviceType.FuseDevice)
+        fuses: list[FuseDevice] = (
+            [f for f in raw_fuses if isinstance(f, FuseDevice)]
+            if isinstance(raw_fuses, list)
+            else list()
+        )
+        matches: list[FuseDevice] = [fuse for fuse in fuses if fuse.device is self.api_object]
+        if len(matches) == 1:
+            dialog: FuseDeviceEditor = FuseDeviceEditor(api_object=matches[0], circuit=self.editor.circuit)
+            exec_dialog_safely(dialog=dialog)
+        elif len(matches) > 1:
+            labels: list[str] = [f'{fuse.name} ({fuse.idtag})' for fuse in matches]
+            selected: str
+            accepted: bool
+            selected, accepted = QInputDialog.getItem(self.editor, self.tr('Select fuse'), self.tr('Fuse'),
+                                                      labels, 0, False)
+            if accepted and selected in labels:
+                dialog = FuseDeviceEditor(api_object=matches[labels.index(selected)], circuit=self.editor.circuit)
+                exec_dialog_safely(dialog=dialog)
+            else:
+                pass
+        else:
+            pass
+        self.refresh_protection_views()
 
     def contextMenuEvent(self, event) -> None:
         """
@@ -2185,33 +2978,45 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         Remove this object in the diagram
         @return:
         """
-        self.editor._remove_from_scene(self)
+        if is_schematic_widget(self.editor):
+            self.editor._remove_from_scene(self)
+        else:
+            pass
 
     def delete(self, ask=True):
         """
         Remove this object in the diagram and the API
         @return:
         """
-        deleted, delete_from_db_final = self.editor.delete_with_dialogue(selected=[self], delete_from_db=False)
+        if is_schematic_widget(self.editor):
+            deleted, delete_from_db_final = self.editor.delete_with_dialogue(selected=[self], delete_from_db=False)
+        else:
+            pass
 
     def enable_disable_toggle(self):
         """
 
         @return:
         """
-        if self.api_object is not None:
+        if isinstance(self.api_object, BranchParent):
             if self.api_object.active:
                 self.set_enable(False)
             else:
                 self.set_enable(True)
 
-            if self._editor.circuit.get_time_number() > 0:
+            if self._schematic_editor.circuit is not None and self._schematic_editor.circuit.get_time_number() > 0:
                 ok = yes_no_question(self.tr('Do you want to update the time series active status accordingly?'),
                                      self.tr('Update time series active status'))
 
-                if ok:
+                if ok and is_schematic_widget(self._schematic_editor):
                     # change the bus state (time series)
-                    self._editor.set_active_status_to_profile(self.api_object, override_question=True)
+                    self._schematic_editor.set_active_status_to_profile(self.api_object, override_question=True)
+                else:
+                    pass
+            else:
+                pass
+        else:
+            pass
 
     def set_enable(self, val=True):
         """
@@ -2219,8 +3024,8 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         @param val:
         @return:
         """
-        self.api_object.active = val
-        if self.api_object is not None:
+        if isinstance(self.api_object, BranchParent):
+            self.api_object.active = val
             if self.api_object.active:
                 self.style = ACTIVE['style']
                 self.color = ACTIVE['color']
@@ -2232,7 +3037,7 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
             self.color = OTHER['color']
 
         if self.symbol:
-            if self.api_object.active:
+            if isinstance(self.api_object, BranchParent) and self.api_object.active:
                 if isinstance(self.symbol, SwitchSymbol):
                     self.symbol.setBrush(QColor(self.color))
                 else:
@@ -2261,8 +3066,14 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         @return:
         """
         # get the index of this object
-        i = self._editor.circuit.get_branches().index(self.api_object)
-        self._editor.plot_branch(i, self.api_object)
+        if (
+            is_schematic_widget(self._schematic_editor)
+            and isinstance(self.api_object, (Line, DcLine, Transformer2W, VSC, UPFC))
+        ):
+            i = self._schematic_editor.circuit.get_branches().index(self.api_object)
+            self._schematic_editor.plot_branch(i, self.api_object)
+        else:
+            pass
 
     def set_from_port(self, from_port: BarTerminalItem | RoundTerminalItem) -> None:
         """
@@ -2278,7 +3089,11 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         self._from_port = from_port
         self._from_port.add_hosting_connection(graphic_obj=self, callback=self.setBeginPos)
         self._from_port.update()
-        self._from_port.get_parent().setZValue(0)
+        parent_from = self._from_port.get_parent()
+        if parent_from is not None:
+            parent_from.setZValue(0)
+        else:
+            pass
 
     def set_to_port(self, to_port: BarTerminalItem | RoundTerminalItem) -> None:
         """
@@ -2293,7 +3108,11 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         self._to_port = to_port
         self._to_port.add_hosting_connection(graphic_obj=self, callback=self.setEndPos)
         self._to_port.update()
-        self._to_port.get_parent().setZValue(0)
+        parent_to = self._to_port.get_parent()
+        if parent_to is not None:
+            parent_to.setZValue(0)
+        else:
+            pass
 
     def unregister_port_from(self) -> None:
         """
@@ -2320,7 +3139,7 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         self.pos2 = endpos
         if self.editor.is_loading_diagram():
             pass
-        elif self.editor.is_batch_refreshing_branches():
+        elif is_schematic_widget(self.editor) and self.editor.is_batch_refreshing_branches():
             pass
         else:
             self.redraw()
@@ -2334,7 +3153,7 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         self.pos1 = pos1
         if self.editor.is_loading_diagram():
             pass
-        elif self.editor.is_batch_refreshing_branches():
+        elif is_schematic_widget(self.editor) and self.editor.is_batch_refreshing_branches():
             pass
         else:
             self.redraw()
@@ -2401,7 +3220,11 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
             self.prepareGeometryChange()
 
             # Set position
-            self.setLine(QLineF(self.pos1, self.pos2))
+            if self.group_from is not None or self.group_to is not None:
+                points: list[tuple[float, float]] = self.get_render_points()
+                self.setLine(QLineF(QPointF(*points[0]), QPointF(*points[-1])))
+            else:
+                self.setLine(QLineF(self.pos1, self.pos2))
             self.sync_route_points_to_diagram()
             self._rendered_path = self._build_render_path()
             self._route_item.setPath(self._rendered_path)
@@ -2422,6 +3245,9 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
                     self.symbol.redraw()
 
             self.refresh_route_handles()
+            self.refresh_protection_markers()
+            for marker in self._protection_trip_links:
+                marker.update_connections()
 
     def set_pen(self, pen, scale: float = 1.0):
         """
@@ -2435,7 +3261,7 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         self.pen_style = route_pen.style()
         self.pen_color = route_pen.color()
         self.pen_width = route_pen.width()
-        self.scale = scale
+        self.symbol_scale = scale
 
         api_object_is_active: bool = True
 
@@ -2463,7 +3289,7 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
             else:
                 self.symbol.setOpacity(1.0)
 
-        route_pen.setWidth(self.pen_width / scale)
+        route_pen.setWidth(int(round(self.pen_width / scale)))
 
         self._route_item.setPen(route_pen)
         self.setPen(QPen(TRANSPARENT,
@@ -2481,13 +3307,19 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         """
         Assign the snapshot rate to the profile
         """
-        self._editor.set_rate_to_profile(self.api_object)
+        if is_schematic_widget(self._schematic_editor):
+            self._schematic_editor.set_rate_to_profile(self.api_object)
+        else:
+            pass
 
     def assign_status_to_profile(self):
         """
         Assign the snapshot rate to the profile
         """
-        self._editor.set_active_status_to_profile(self.api_object)
+        if is_schematic_widget(self._schematic_editor):
+            self._schematic_editor.set_active_status_to_profile(self.api_object)
+        else:
+            pass
 
     def set_arrows_with_power(self, Sf: complex | None, St: complex | None) -> None:
         """
@@ -2540,7 +3372,10 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         """
         change the from or to bus of the nbranch with another selected bus
         """
-        self._editor.change_bus(line_graphics=self)
+        if is_schematic_widget(self._schematic_editor):
+            self._schematic_editor.change_bus(line_graphics=self)
+        else:
+            pass
 
     def get_from_graphic_object(self):
         """
@@ -2588,14 +3423,7 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         :return:
         """
         if self._from_port:
-            if 'Transformer3WGraphicItem' not in sys.modules:
-                # keep this here, we need an actual instance
-                from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.transformer3w_graphics import \
-                    Transformer3WGraphicItem
-            if 'TransformerNWGraphicItem' not in sys.modules:
-                from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.transformerNw_graphics import \
-                    TransformerNWGraphicItem
-            return isinstance(self.get_terminal_from_parent(), (Transformer3WGraphicItem, TransformerNWGraphicItem))
+            return type(self.get_terminal_from_parent()).__name__ in ("Transformer3WGraphicItem", "TransformerNWGraphicItem")
         else:
             return False
 
@@ -2605,14 +3433,7 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         :return:
         """
         if self._to_port:
-            if 'Transformer3WGraphicItem' not in sys.modules:
-                # keep this here, we need an actual instance
-                from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.transformer3w_graphics import \
-                    Transformer3WGraphicItem
-            if 'TransformerNWGraphicItem' not in sys.modules:
-                from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.transformerNw_graphics import \
-                    TransformerNWGraphicItem
-            return isinstance(self.get_terminal_to_parent(), (Transformer3WGraphicItem, TransformerNWGraphicItem))
+            return type(self.get_terminal_to_parent()).__name__ in ("Transformer3WGraphicItem", "TransformerNWGraphicItem")
         else:
             return False
 
@@ -2642,10 +3463,7 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         :return:
         """
         if self._from_port:
-            if 'VscGraphicItem3Term' not in sys.modules:
-                # keep this here, we need an actual instance
-                from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.vsc_graphics_3term import VscGraphicItem3Term
-            return isinstance(self.get_terminal_from_parent(), VscGraphicItem3Term)
+            return type(self.get_terminal_from_parent()).__name__ == "VscGraphicItem3Term"
         else:
             return False
 
@@ -2655,82 +3473,89 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         :return:
         """
         if self._to_port:
-            if 'VscGraphicItem3Term' not in sys.modules:
-                # keep this here, we need an actual instance
-                from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.vsc_graphics_3term import VscGraphicItem3Term
-            return isinstance(self.get_terminal_to_parent(), VscGraphicItem3Term)
+            return type(self.get_terminal_to_parent()).__name__ == "VscGraphicItem3Term"
         else:
             return False
 
-    def get_bus_from(self) -> Bus:
+    def get_bus_from(self) -> Bus | None:
         """
 
         :return:
         """
-        return self.get_from_graphic_object().api_object
+        grph = self.get_from_graphic_object()
+        return grph.api_object if isinstance(grph, BusGraphicItem) else None
 
-    def get_bus_to(self) -> Bus:
+    def get_bus_to(self) -> Bus | None:
         """
 
         :return:
         """
-        return self.get_to_graphic_object().api_object
+        grph = self.get_to_graphic_object()
+        return grph.api_object if isinstance(grph, BusGraphicItem) else None
 
-    def get_cn_from(self) -> Bus:
+    def get_cn_from(self) -> Bus | None:
         """
 
         :return:
         """
-        return self.get_from_graphic_object().api_object
+        grph = self.get_from_graphic_object()
+        return grph.api_object if isinstance(grph, BusGraphicItem) else None
 
-    def get_cn_to(self) -> Bus:
+    def get_cn_to(self) -> Bus | None:
         """
 
         :return:
         """
-        return self.get_to_graphic_object().api_object
+        grph = self.get_to_graphic_object()
+        return grph.api_object if isinstance(grph, BusGraphicItem) else None
 
-    def get_busbar_from(self) -> BusBar:
+    def get_busbar_from(self) -> BusBar | None:
         """
 
         :return:
         """
-        return self.get_from_graphic_object()._api_object
+        grph = self.get_from_graphic_object()
+        return grph._api_object if grph is not None and isinstance(grph._api_object, BusBar) else None
 
-    def get_busbar_to(self) -> BusBar:
+    def get_busbar_to(self) -> BusBar | None:
         """
 
         :return:
         """
-        return self.get_to_graphic_object()._api_object
+        grph = self.get_to_graphic_object()
+        return grph._api_object if grph is not None and isinstance(grph._api_object, BusBar) else None
 
-    def get_fluid_node_from(self) -> FluidNode:
+    def get_fluid_node_from(self) -> FluidNode | None:
         """
 
         :return:
         """
-        return self.get_from_graphic_object()._api_object
+        grph = self.get_from_graphic_object()
+        return grph._api_object if grph is not None and isinstance(grph._api_object, FluidNode) else None
 
-    def get_fluid_node_to(self) -> FluidNode:
+    def get_fluid_node_to(self) -> FluidNode | None:
         """
 
         :return:
         """
-        return self.get_to_graphic_object()._api_object
+        grph = self.get_to_graphic_object()
+        return grph._api_object if grph is not None and isinstance(grph._api_object, FluidNode) else None
 
-    def get_fluid_node_graphics_from(self) -> FluidNodeGraphicItem:
+    def get_fluid_node_graphics_from(self) -> FluidNodeGraphicItem | None:
         """
 
         :return:
         """
-        return self.get_from_graphic_object()
+        grph = self.get_from_graphic_object()
+        return grph if isinstance(grph, FluidNodeGraphicItem) else None
 
-    def get_fluid_node_graphics_to(self) -> FluidNodeGraphicItem:
+    def get_fluid_node_graphics_to(self) -> FluidNodeGraphicItem | None:
         """
 
         :return:
         """
-        return self.get_to_graphic_object()
+        grph = self.get_to_graphic_object()
+        return grph if isinstance(grph, FluidNodeGraphicItem) else None
 
     def connected_between_buses(self):
         """
@@ -2793,14 +3618,24 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
 
         :return:
         """
-        return self.get_bus_from().is_dc != self.get_bus_to().is_dc
+        bus_from = self.get_bus_from()
+        bus_to = self.get_bus_to()
+        if bus_from is None or bus_to is None:
+            return False
+        else:
+            return bus_from.is_dc != bus_to.is_dc
 
     def should_be_a_dc_line(self) -> bool:
         """
 
         :return:
         """
-        return self.get_bus_from().is_dc and self.get_bus_to().is_dc
+        bus_from = self.get_bus_from()
+        bus_to = self.get_bus_to()
+        if bus_from is None or bus_to is None:
+            return False
+        else:
+            return bus_from.is_dc and bus_to.is_dc
 
     def should_be_a_transformer(self, branch_connection_voltage_tolerance: float = 0.1) -> bool:
         """
@@ -2810,6 +3645,10 @@ class LineGraphicTemplateItem(GenericDiagramWidget, QGraphicsLineItem):
         """
         bus_from = self.get_bus_from()
         bus_to = self.get_bus_to()
+        if bus_from is None or bus_to is None:
+            return False
+        else:
+            pass
 
         V1 = min(bus_to.Vnom, bus_from.Vnom)
         V2 = max(bus_to.Vnom, bus_from.Vnom)

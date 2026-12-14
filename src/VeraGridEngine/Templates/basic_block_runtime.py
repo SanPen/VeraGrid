@@ -16,8 +16,7 @@ import numpy as np
 from VeraGridEngine import X_Y_Z_Matrix
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
-from VeraGridEngine.Templates.template_catalogue import BasicBlockTemplateBuilder
-from VeraGridEngine.Templates.template_catalogue import get_template_builder_by_module_name
+from VeraGridEngine.Templates.basic_block_definition import mark_block_as_basic_library_definition
 from VeraGridEngine.Templates.template_types import TemplateDefinition, TemplateProp
 from VeraGridEngine.Utils.Symbolic import symbolic as sym
 from VeraGridEngine.Utils.Symbolic.block import Block
@@ -265,26 +264,6 @@ def get_basic_block_catalog_templates_dir() -> Path:
     :returns: Standalone-template directory.
     """
     return get_basic_block_catalog_root() / "Functions"
-
-
-def _resolve_template_builder_from_descriptor(descriptor: BasicBlockTemplateDescriptor) -> BasicBlockTemplateBuilder:
-    """
-    Resolve one shipped standalone template builder from the static package registry.
-
-    :param descriptor: Catalog descriptor for the target module.
-    :returns: Imported standalone template builder.
-    :raises KeyError: Raised when the generated package registry does not expose the descriptor module.
-    """
-    template_builder: BasicBlockTemplateBuilder | None = (
-        get_template_builder_by_module_name(descriptor.module_name)
-    )
-
-    # The descriptor snapshot owns the canonical module name, so the runtime can
-    # resolve one explicit builder without probing the filesystem or imported module state.
-    if template_builder is None:
-        raise KeyError(f"Could not resolve standalone template builder for module '{descriptor.module_name}'")
-    else:
-        return template_builder
 
 
 def _build_python_symbol_name(raw_name: str) -> str:
@@ -623,7 +602,7 @@ def _remap_catalogue_procedural_logic(
         pass
 
 
-def _normalize_materialized_catalogue_symbol_names(
+def normalize_materialized_catalogue_symbol_names(
     descriptor: BasicBlockTemplateDescriptor,
     var_factory: VarFactory,
     root_block: Block,
@@ -701,35 +680,6 @@ def _normalize_materialized_catalogue_symbol_names(
     )
 
 
-def load_basic_block_catalog_template(
-    descriptor: BasicBlockTemplateDescriptor,
-    var_factory: VarFactory,
-    name: str | None = None,
-) -> EmtModelTemplate:
-    """
-    Materialize one shipped catalog-derived template on demand.
-
-    :param descriptor: Template descriptor.
-    :param var_factory: Variable factory for the new instance.
-    :param name: Optional explicit instance name.
-    :returns: Materialized EMT template.
-    """
-    # Snapshot the surrounding model so normalization is strictly limited to
-    # the variables allocated by this catalogue builder call.
-    previous_var_identities: set[int] = set(var_factory.get_vars_dict().keys())
-    previous_diff_var_identities: set[int] = set(var_factory.get_diff_var_dict().keys())
-    template_builder: BasicBlockTemplateBuilder = _resolve_template_builder_from_descriptor(descriptor)
-    template: EmtModelTemplate = template_builder(var_factory, name)
-    _normalize_materialized_catalogue_symbol_names(
-        descriptor=descriptor,
-        var_factory=var_factory,
-        root_block=template.block,
-        template_name=template.name,
-        previous_var_identities=previous_var_identities,
-        previous_diff_var_identities=previous_diff_var_identities,
-    )
-    return template
-
 def _build_lookup_comparison(lhs: Expr, op: CmpOp, rhs: Expr) -> Expr:
     """
     Build one boolean-like expression used to activate a lookup segment.
@@ -761,7 +711,7 @@ def _build_interval_selector(value_expr: Expr, lower_var: Var, upper_var: Var | 
         return lower_expr * upper_expr
 
 
-def _validate_lookup_points(x_points: Sequence[float], y_points: Sequence[float]) -> None:
+def validate_lookup_points(x_points: Sequence[float], y_points: Sequence[float]) -> None:
     """
     Validate one one-dimensional lookup table before building its symbolic block.
 
@@ -1077,7 +1027,7 @@ def _build_segment_expression(
     return slope_expr * yi_var + intercept_expr
 
 
-def _build_clipped_lookup_expression(yi_var: Var, x_vars: Sequence[Var], y_vars: Sequence[Var]) -> Expr:
+def build_clipped_lookup_expression(yi_var: Var, x_vars: Sequence[Var], y_vars: Sequence[Var]) -> Expr:
     """
     Build the clipped lookup expression for one strictly increasing table.
 
@@ -1111,7 +1061,7 @@ def _build_clipped_lookup_expression(yi_var: Var, x_vars: Sequence[Var], y_vars:
     return result_expr
 
 
-def _build_unclipped_lookup_expression(yi_var: Var, x_vars: Sequence[Var], y_vars: Sequence[Var]) -> Expr:
+def build_unclipped_lookup_expression(yi_var: Var, x_vars: Sequence[Var], y_vars: Sequence[Var]) -> Expr:
     """
     Build the non-clipped lookup expression with linear extrapolation.
 
@@ -1324,7 +1274,7 @@ def build_lookup_array_linear_runtime_template(
 
     # Reject malformed tables before allocating equations that contain invalid
     # intervals or divisions by zero.
-    _validate_lookup_points(x_points=x_points, y_points=y_points)
+    validate_lookup_points(x_points=x_points, y_points=y_points)
 
     if name is None:
         if clip:
@@ -1351,8 +1301,8 @@ def build_lookup_array_linear_runtime_template(
 
     # Retain the boundary rule as an ordinary mode parameter so reopening
     # General Options can recover it after a save/load round trip.
-    clipped_lookup_expr = _build_clipped_lookup_expression(yi_var=yi_var, x_vars=x_vars, y_vars=y_vars)
-    extrapolated_lookup_expr = _build_unclipped_lookup_expression(yi_var=yi_var, x_vars=x_vars, y_vars=y_vars)
+    clipped_lookup_expr = build_clipped_lookup_expression(yi_var=yi_var, x_vars=x_vars, y_vars=y_vars)
+    extrapolated_lookup_expr = build_unclipped_lookup_expression(yi_var=yi_var, x_vars=x_vars, y_vars=y_vars)
     clip_mode_var = vf.add_var("lookup_clip_" + template_name)
     lookup_expr = (
         clip_mode_var * clipped_lookup_expr
@@ -1470,12 +1420,12 @@ def build_lookup_array_linear_variable_runtime_template(
 
     # Store the boundary choice in the symbolic model so General Options can
     # reconstruct it after persistence without relying on Python-only state.
-    clipped_lookup_expression: Expr = _build_clipped_lookup_expression(
+    clipped_lookup_expression: Expr = build_clipped_lookup_expression(
         yi_var=lookup_input,
         x_vars=x_variables,
         y_vars=y_variables,
     )
-    extrapolated_lookup_expression: Expr = _build_unclipped_lookup_expression(
+    extrapolated_lookup_expression: Expr = build_unclipped_lookup_expression(
         yi_var=lookup_input,
         x_vars=x_variables,
         y_vars=y_variables,
@@ -1564,7 +1514,7 @@ def build_inverse_lookup_array_linear_runtime_template(
 
     # Validate the x table as well as the driven y axis normalized below. This
     # keeps the inverse relation deterministic in both directions.
-    _validate_lookup_points(x_points=x_points, y_points=y_points)
+    validate_lookup_points(x_points=x_points, y_points=y_points)
     normalized_x_points: list[float]
     normalized_y_points: list[float]
 
@@ -1591,7 +1541,7 @@ def build_inverse_lookup_array_linear_runtime_template(
         template.block.event_dict[parameter_var] = vf.add_const(float(normalized_y_points[point_index]), name="arr_y" + str(point_index + 1))
         y_vars.append(parameter_var)
 
-    lookup_expr = _build_clipped_lookup_expression(yi_var=yi_var, x_vars=y_vars, y_vars=x_vars)
+    lookup_expr = build_clipped_lookup_expression(yi_var=yi_var, x_vars=y_vars, y_vars=x_vars)
     template.block = Block(
         algebraic_vars=list([yo_var]),
         algebraic_eqs=list([yo_var - lookup_expr]),
@@ -1777,7 +1727,7 @@ def build_lookup_array_spline_runtime_template(
     template: EmtModelTemplate = EmtModelTemplate()
 
     # Spline coefficient construction assumes a valid ordered point table.
-    _validate_lookup_points(x_points=x_points, y_points=y_points)
+    validate_lookup_points(x_points=x_points, y_points=y_points)
 
     if name is None:
         template_name = f"lookup_array_spline_{point_count}pt"

@@ -24,6 +24,7 @@ if TYPE_CHECKING:
 class LinearAnalysisTimeSeriesDriver(TimeSeriesDriverTemplate):
     __slots__ = (
         "options",
+        "scn_idx",
         "opf_time_series_results",
         "simplified_compilation",
         "drivers",
@@ -34,6 +35,7 @@ class LinearAnalysisTimeSeriesDriver(TimeSeriesDriverTemplate):
 
     def __init__(self,
                  grid: MultiCircuit,
+                 scn_idx: int,
                  options: Union[LinearAnalysisOptions, None] = None,
                  time_indices: Union[IntVec, None] = None,
                  clustering_results: Union[ClusteringResults, None] = None,
@@ -56,6 +58,7 @@ class LinearAnalysisTimeSeriesDriver(TimeSeriesDriverTemplate):
         )
 
         self.options: LinearAnalysisOptions = LinearAnalysisOptions() if options is None else options
+        self.scn_idx: int = scn_idx
 
         self.opf_time_series_results = opf_time_series_results
 
@@ -84,6 +87,7 @@ class LinearAnalysisTimeSeriesDriver(TimeSeriesDriverTemplate):
         self.__cancel__ = False
         self.report_text('Computing TS linear analysis...')
         lin_ts = LinearAnalysisTs(grid=self.grid,
+                                  scn_idx=self.scn_idx,
                                   distributed_slack=self.options.distribute_slack,
                                   correct_values=self.options.correct_values,
                                   use_jacobian_ptdf=self.options.use_jacobian_ptdf,
@@ -93,7 +97,9 @@ class LinearAnalysisTimeSeriesDriver(TimeSeriesDriverTemplate):
 
         if self.simplified_compilation:
             # Theoretically equivalent but cannot be ensured 100%
-            P = self.grid.get_Pbus_prof(apply_active=True)[self.time_indices]
+            P = self.grid.get_Pbus_prof(
+                scn_idx=self.scn_idx,
+                apply_active=True)[self.time_indices]
             self.results.Sf = lin_ts.get_flows_ts(P=P,
                                                   progress_func=self.report_progress,
                                                   progress_text=self.report_text)
@@ -111,6 +117,7 @@ class LinearAnalysisTimeSeriesDriver(TimeSeriesDriverTemplate):
                 self.report_progress2(it, len(self.time_indices))
 
                 nc: NumericalCircuit = compile_numerical_circuit_at(circuit=self.grid,
+                                                                    scn_idx=self.scn_idx,
                                                                     t_idx=t,
                                                                     opf_results=self.opf_time_series_results,
                                                                     logger=self.logger)

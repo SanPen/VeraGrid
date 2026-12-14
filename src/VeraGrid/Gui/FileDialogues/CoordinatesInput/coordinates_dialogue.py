@@ -3,9 +3,11 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 import os
+import math
 import pandas as pd
+from zipfile import BadZipFile
 from PySide6 import QtGui, QtCore, QtWidgets
-from typing import List, Tuple, Union
+from typing import List, Sequence, Tuple, Union
 from VeraGrid.Gui.FileDialogues.CoordinatesInput.coordinates_input_gui import Ui_Dialog
 from VeraGrid.Gui.FileDialogues.ProfilesInput.excel_dialog import ExcelDialog
 from VeraGrid.Gui.general_dialogues import LogsDialogue
@@ -16,6 +18,7 @@ from VeraGridEngine.Devices.Substation import Bus
 from VeraGridEngine.Devices.Substation import Substation
 from VeraGridEngine.basic_structures import Logger
 from VeraGrid.Gui.messages import error_msg
+from VeraGrid.Gui.toast_widget import ToastManager
 
 
 def get_list_model(iterable: List[str]) -> QtGui.QStandardItemModel:
@@ -52,7 +55,7 @@ def find_duplicates(arr: List[str]) -> Tuple[List[str], List[str]]:
     return list(seen), list(duplicates)
 
 
-def get_matching_key(value: object) -> Union[str, None]:
+def get_matching_key(value: str | int | float | bool | pd.Timestamp | None) -> Union[str, None]:
     """
     Convert an imported name/code cell into a matching key.
 
@@ -62,7 +65,7 @@ def get_matching_key(value: object) -> Union[str, None]:
     if pd.isna(value):
         matching_key = None
     else:
-        if isinstance(value, float):
+        if isinstance(value, float) and math.isfinite(value) and value.is_integer():
             matching_key = str(int(value))
         else:
             matching_key = str(value)
@@ -74,7 +77,7 @@ class CoordinatesInputAssociation:
     """
     Association
     """
-    def __init__(self, name, code, x=0, y=0, latitude=0, longitude=0):
+    def __init__(self, name: str, code: str, x: float = 0.0, y: float = 0.0, latitude: float = 0.0, longitude: float = 0.0) -> None:
         """
 
         :param name:
@@ -215,6 +218,7 @@ class CoordinatesInputGUI(QtWidgets.QDialog):
         self.ui = Ui_Dialog()
         self.ui.setupUi(self)
         self.setWindowTitle(self.tr('Coordinates import dialogue'))
+        self.toast_manager: ToastManager = ToastManager(parent=self)
         self.setAcceptDrops(True)
 
         self.project_directory = None
@@ -222,14 +226,16 @@ class CoordinatesInputGUI(QtWidgets.QDialog):
         self.was_accepted: bool = False
 
         self.assigned_count: int = 0
+        self.matched_indices: set[int] = set()
 
         # dataFrame
         self.original_data_frame: pd.DataFrame | None = None
 
         # initialize the objectives list
-        self.objects: List[Bus | Substation | InjectionParent] = list()
+        self.objects: Sequence[Bus | Substation | InjectionParent] = list()
 
         self.associations = CoordinatesInputAssociations()
+        self.matched_indices.clear()
 
         self.accepted_extensions = ['.csv', '.xlsx', '.xls']
 
@@ -374,7 +380,13 @@ class CoordinatesInputGUI(QtWidgets.QDialog):
 
             for i, name in enumerate(names):  # names are already in lowercase
 
-                if name in ['x', 'xpos', 'x_pos']:
+                if name == 'name':
+                    self.ui.nameComboBox.setCurrentIndex(i)
+
+                elif name == 'code':
+                    self.ui.codeComboBox.setCurrentIndex(i)
+
+                elif name in ['x', 'xpos', 'x_pos']:
                     self.ui.xComboBox.setCurrentIndex(i)
                     self.ui.xCheckBox.setChecked(True)
 
@@ -395,6 +407,7 @@ class CoordinatesInputGUI(QtWidgets.QDialog):
         Assign the loaded values to the correspondance table
         """
         if self.original_data_frame is not None:
+            self.matched_indices.clear()
             name_idx = self.ui.nameComboBox.currentIndex()
             code_idx = self.ui.codeComboBox.currentIndex()
             x_idx = self.ui.xComboBox.currentIndex()
@@ -426,6 +439,7 @@ class CoordinatesInputGUI(QtWidgets.QDialog):
 
                         # if the search criteria match...
                         if dat_name.lower() == name.lower():
+                            self.matched_indices.add(j)
 
                             if self.ui.xCheckBox.isChecked():
                                 self.associations.set_x_at(j, self.original_data_frame.values[i, x_idx])
@@ -472,26 +486,30 @@ class CoordinatesInputGUI(QtWidgets.QDialog):
             name, file_extension = os.path.splitext(filename)
             ext: str = file_extension.lower()
 
-            # Depending on the extension load the file
-            if ext == '.csv':
-                self.original_data_frame = pd.read_csv(filename, index_col=None)
+            try:
+                if ext == '.csv':
+                    self.original_data_frame = pd.read_csv(filename, index_col=None)
+                elif ext in ['.xlsx', '.xls']:
+                    excel_window: ExcelDialog = ExcelDialog(self, filename)
+                    try:
+                        exec_dialog_safely(dialog=excel_window)
+                        sheet_index: int | None = excel_window.excel_sheet
+                    finally:
+                        delete_dialog_safely(dialog=excel_window)
 
-            elif ext in ['.xlsx', '.xls']:
-
-                # select the sheet from the file
-                excel_window: ExcelDialog = ExcelDialog(self, filename)
-                try:
-                    exec_dialog_safely(dialog=excel_window)
-                    sheet_index: int | None = excel_window.excel_sheet
-                finally:
-                    delete_dialog_safely(dialog=excel_window)
-
-                if sheet_index is not None:
-                    self.original_data_frame = pd.read_excel(filename, sheet_name=sheet_index, index_col=None)
+                    if sheet_index is not None:
+                        self.original_data_frame = pd.read_excel(filename, sheet_name=sheet_index, index_col=None)
+                    else:
+                        return
                 else:
+                    self.toast_manager.show_warning_toast(self.tr("Select a CSV or Excel coordinates file."))
                     return
-            else:
-                error_msg(f"Unsupported file format '{file_extension}'. Supported formats: .csv, .xlsx, .xls", parent=self)
+            except (OSError, ValueError, ImportError, BadZipFile) as error:
+                self.original_data_frame = None
+                self.assigned_count = 0
+                self.set_object_type()
+                self.toast_manager.show_warning_toast(
+                    self.tr("Could not read coordinates: {error}").format(error=str(error)))
                 return
 
             if self.original_data_frame is None:
@@ -519,6 +537,12 @@ class CoordinatesInputGUI(QtWidgets.QDialog):
             else:
                 pass
 
+            # A new file must not retain coordinate columns selected for the previous file.
+            self.ui.xCheckBox.setChecked(False)
+            self.ui.yCheckBox.setChecked(False)
+            self.ui.latitudeCheckBox.setChecked(False)
+            self.ui.longitudeCheckBox.setChecked(False)
+
             # set the profile names list
             self.set_object_type()
             self.assigned_count = 0
@@ -530,47 +554,94 @@ class CoordinatesInputGUI(QtWidgets.QDialog):
         Close. The data has to be queried later to the object by the parent by calling get_association_data
         """
 
-        if self.assigned_count == 0:
-            # maybe the user clicked on accept without assigning, so assign as a last resort
-            self.assign()
+        if self.original_data_frame is None:
+            self.toast_manager.show_warning_toast(self.tr("Select a coordinates file first."))
+            return
+        else:
+            pass
+
+        if not (self.ui.xCheckBox.isChecked() or self.ui.yCheckBox.isChecked()
+                or self.ui.latitudeCheckBox.isChecked() or self.ui.longitudeCheckBox.isChecked()):
+            self.toast_manager.show_warning_toast(self.tr("Select at least one coordinate field to import."))
+            return
+        else:
+            pass
+
+        # Apply the current column selections, including changes made after previewing.
+        self.assign()
+        if not self.matched_indices:
+            self.toast_manager.show_warning_toast(self.tr("No grid objects match the selected names or codes."))
+            return
+        else:
+            pass
+
+        # Validate all matched values before modifying any grid object.
+        for i in self.matched_indices:
+            values: tuple[tuple[bool, object], ...] = (
+                (self.ui.xCheckBox.isChecked(), self.associations.get_x_at(i)),
+                (self.ui.yCheckBox.isChecked(), self.associations.get_y_at(i)),
+                (self.ui.latitudeCheckBox.isChecked(), self.associations.get_latitude_at(i)),
+                (self.ui.longitudeCheckBox.isChecked(), self.associations.get_longitude_at(i)),
+            )
+            for enabled, value in values:
+                if enabled:
+                    try:
+                        valid: bool = math.isfinite(float(value))
+                    except (TypeError, ValueError, OverflowError):
+                        valid = False
+                    else:
+                        pass
+                    if not valid:
+                        self.toast_manager.show_warning_toast(
+                            self.tr("Invalid coordinate for {name}. Enter finite numbers in the selected columns.").format(
+                                name=self.objects[i].name))
+                        return
+                    else:
+                        pass
+                else:
+                    pass
 
         # assign the values back
-        for i, obj in enumerate(self.objects):
+        for i in sorted(self.matched_indices):
+            obj: Bus | Substation | InjectionParent = self.objects[i]
             if isinstance(obj, Bus):
                 if self.ui.xCheckBox.isChecked():
-                    obj.x = self.associations.get_x_at(i)
+                    obj.x = float(self.associations.get_x_at(i))
 
                 if self.ui.yCheckBox.isChecked():
-                    obj.y = - self.associations.get_y_at(i)
+                    obj.y = -float(self.associations.get_y_at(i))
 
                 if self.ui.longitudeCheckBox.isChecked():
-                    obj.longitude = self.associations.get_longitude_at(i)
+                    obj.longitude = float(self.associations.get_longitude_at(i))
 
                     if obj.substation is not None:
                         if obj.substation.longitude == 0.0:
                             obj.substation.longitude = obj.longitude
 
                 if self.ui.latitudeCheckBox.isChecked():
-                    obj.latitude = self.associations.get_latitude_at(i)
+                    obj.latitude = float(self.associations.get_latitude_at(i))
 
                     if obj.substation is not None:
                         if obj.substation.latitude == 0.0:
                             obj.substation.latitude = obj.latitude
             else:
                 if self.ui.longitudeCheckBox.isChecked():
-                    obj.longitude = self.associations.get_longitude_at(i)
+                    obj.longitude = float(self.associations.get_longitude_at(i))
                 else:
                     pass
 
                 if self.ui.latitudeCheckBox.isChecked():
-                    obj.latitude = self.associations.get_latitude_at(i)
+                    obj.latitude = float(self.associations.get_latitude_at(i))
                 else:
                     pass
 
         if self.ui.objectTypeComboBox.currentIndex() == 1 and self.ui.propagateBusesCheckBox.isChecked():
+            matched_substations: set[Substation] = set(
+                self.objects[i] for i in self.matched_indices if isinstance(self.objects[i], Substation)
+            )
             for bus in self.grid.buses:
                 substation: Substation | None = bus.get_substation()
-                if substation is not None:
+                if substation is not None and substation in matched_substations:
                     if self.ui.longitudeCheckBox.isChecked():
                         bus.longitude = substation.longitude
                     else:
@@ -586,14 +657,14 @@ class CoordinatesInputGUI(QtWidgets.QDialog):
             pass
 
         self.was_accepted: bool = True
-        self.close()
+        self.accept()
 
 
 # if __name__ == "__main__":
 #     app = QtWidgets.QApplication(sys.argv)
 #
 #     class TestObj:
-#         def __init__(self, name, code, x=0, y=0, latitude=0, longitude=0):
+#         def __init__(self, name: str, code: str, x: float = 0.0, y: float = 0.0, latitude: float = 0.0, longitude: float = 0.0) -> None:
 #             self.name = name
 #             self.code = code
 #             self.x = x

@@ -84,6 +84,14 @@ VeraGridEngine.Compilers.Gslv.Devices.facilities module
    :show-inheritance:
    :undoc-members:
 
+VeraGridEngine.Compilers.Gslv.Devices.fluid module
+--------------------------------------------------
+
+.. automodule:: VeraGridEngine.Compilers.Gslv.Devices.fluid
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.Compilers.Gslv.Devices.generators module
 -------------------------------------------------------
 
@@ -152,6 +160,14 @@ VeraGridEngine.Compilers.Gslv.Devices.regions module
 ----------------------------------------------------
 
 .. automodule:: VeraGridEngine.Compilers.Gslv.Devices.regions
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.Compilers.Gslv.Devices.remedial\_actions module
+--------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Compilers.Gslv.Devices.remedial_actions
    :members:
    :show-inheritance:
    :undoc-members:

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>💽 Installation &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>💽 Installation &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -46,6 +46,23 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">💽 Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-installing-maintaining-veragrid">0. Zero-to-Hero Guide: Installing &amp; Maintaining VeraGrid</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#conceptual-architectural-foundations">0.1 Conceptual &amp; Architectural Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-why-installation-choices-matter">Level 1 — Why Installation Choices Matter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-core-package-architecture-veragrid-vs-veragridengine">Level 2 — Core Package Architecture (<code class="docutils literal notranslate"><span class="pre">VeraGrid</span></code> vs. <code class="docutils literal notranslate"><span class="pre">VeraGridEngine</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-how-veragrid-implements-launch-updates-optional-add-ons">Level 3 — How VeraGrid Implements Launch, Updates &amp; Optional Add-ons</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-common-pitfalls-best-practices">Level 4 — Common Pitfalls &amp; Best Practices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-prerequisites-checklist">Step 1 — Prerequisites Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-path-a-windows-standalone-installer-no-python-required">Step 2 — Path A: Windows Standalone Installer (No Python Required)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-path-b-python-virtual-environment-gui-or-headless-engine">Step 3 — Path B: Python Virtual Environment (GUI or Headless Engine)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-verification-troubleshooting">Step 4 — Verification &amp; Troubleshooting</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#standalone-setup">Standalone setup</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#package-installation">Package installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#install-into-an-environment">Install into an environment</a></li>
@@ -64,6 +81,7 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -71,9 +89,13 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -91,7 +113,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -127,6 +149,141 @@ you only need to install the VeraGrid package and the others will be installed a
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>veragrid
 </pre></div>
 </div>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-installing-maintaining-veragrid">
+<h2>0. Zero-to-Hero Guide: Installing &amp; Maintaining VeraGrid<a class="headerlink" href="#zero-to-hero-guide-installing-maintaining-veragrid" title="Link to this heading"></a></h2>
+<p>This section takes you from choosing the right installation path for your operating system and workflow to running, updating, and troubleshooting VeraGrid cleanly.</p>
+<section id="conceptual-architectural-foundations">
+<h3>0.1 Conceptual &amp; Architectural Foundations<a class="headerlink" href="#conceptual-architectural-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-why-installation-choices-matter">
+<h4>Level 1 — Why Installation Choices Matter<a class="headerlink" href="#level-1-why-installation-choices-matter" title="Link to this heading"></a></h4>
+<p>VeraGrid is written in Python and relies on compiled scientific libraries (such as NumPy) and a Qt-based desktop interface. Unlike a single static executable, Python applications share an interpreter and package environment. Installing VeraGrid into an isolated environment—or choosing the standalone Windows installer—prevents dependency version conflicts with other Python projects on your machine while keeping upgrades predictable.</p>
+</section>
+<section id="level-2-core-package-architecture-veragrid-vs-veragridengine">
+<h4>Level 2 — Core Package Architecture (<code class="docutils literal notranslate"><span class="pre">VeraGrid</span></code> vs. <code class="docutils literal notranslate"><span class="pre">VeraGridEngine</span></code>)<a class="headerlink" href="#level-2-core-package-architecture-veragrid-vs-veragridengine" title="Link to this heading"></a></h4>
+<p>VeraGrid is split into two main PyPI packages with distinct roles:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Package</p></th>
+<th class="head text-left"><p>What It Includes</p></th>
+<th class="head text-left"><p>Primary Use Case</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">VeraGrid</span></code></strong></p></td>
+<td class="text-left"><p>Full Qt graphical user interface + <code class="docutils literal notranslate"><span class="pre">VeraGridEngine</span></code></p></td>
+<td class="text-left"><p>Interactive desktop modeling, schematic/map editing, and visual inspection.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">VeraGridEngine</span></code></strong></p></td>
+<td class="text-left"><p>Headless data model (<code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code>, <code class="docutils literal notranslate"><span class="pre">NumericalCircuit</span></code>) + simulation drivers</p></td>
+<td class="text-left"><p>Automated Python scripts, batch calculations, server backends, and AI training.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Windows Standalone Setup</strong></p></td>
+<td class="text-left"><p>Bundled Windows installer (<code class="docutils literal notranslate"><span class="pre">https://eroots.tech/veragrid-form</span></code>)</p></td>
+<td class="text-left"><p>Windows users who want a standard desktop installer without managing Python.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="level-3-how-veragrid-implements-launch-updates-optional-add-ons">
+<h4>Level 3 — How VeraGrid Implements Launch, Updates &amp; Optional Add-ons<a class="headerlink" href="#level-3-how-veragrid-implements-launch-updates-optional-add-ons" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Isolated Virtual Environments</strong>: Creating a dedicated <code class="docutils literal notranslate"><span class="pre">venv</span></code> (<code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">venv</span> <span class="pre">vg5venv</span></code>) isolates <code class="docutils literal notranslate"><span class="pre">VeraGrid</span></code> and its dependencies from your global Python installation and registers the <code class="docutils literal notranslate"><span class="pre">veragrid</span></code> console launcher script inside the environment’s <code class="docutils literal notranslate"><span class="pre">bin/</span></code> (or <code class="docutils literal notranslate"><span class="pre">Scripts\</span></code>) directory.</p></li>
+<li><p><strong>Direct Python Entry Point</strong>: If <code class="docutils literal notranslate"><span class="pre">veragrid</span></code> is not on your shell <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, the GUI can always be launched directly from Python via <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">VeraGrid.ExecuteVeraGrid</span> <span class="pre">import</span> <span class="pre">runVeraGrid;</span> <span class="pre">runVeraGrid()</span></code> (which you can also save in a desktop shortcut).</p></li>
+<li><p><strong>In-App Updater</strong>: Inside the GUI, <strong>Help</strong> <img class="math" src="../_images/math/8c8a765a28b30e31a1ab27a5df8aed228f8b57fb.svg" alt="\rightarrow"/> <strong>About</strong> opens the built-in update dialog to upgrade VeraGrid and its key dependencies without manually running <code class="docutils literal notranslate"><span class="pre">pip</span></code> commands.</p></li>
+<li><p><strong>Optional Local AI (<code class="docutils literal notranslate"><span class="pre">llama-cpp-python</span></code>)</strong>: Local AI features on Ubuntu Linux with NVIDIA GPUs use a CUDA-enabled build of <code class="docutils literal notranslate"><span class="pre">llama-cpp-python==0.3.23</span></code> compiled with <code class="docutils literal notranslate"><span class="pre">nvidia-cuda-toolkit</span></code> and <code class="docutils literal notranslate"><span class="pre">CMAKE_ARGS=&quot;-DGGML_CUDA=on</span> <span class="pre">-DGGML_CUDA_FORCE_CUBLAS=on</span> <span class="pre">-DLLAVA_BUILD=off</span> <span class="pre">-DCMAKE_CUDA_ARCHITECTURES=native&quot;</span></code>.</p></li>
+</ul>
+</section>
+<section id="level-4-common-pitfalls-best-practices">
+<h4>Level 4 — Common Pitfalls &amp; Best Practices<a class="headerlink" href="#level-4-common-pitfalls-best-practices" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Global <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> pollution</strong>: Avoid installing <code class="docutils literal notranslate"><span class="pre">VeraGrid</span></code> into your system Python; always activate a dedicated <code class="docutils literal notranslate"><span class="pre">venv</span></code> first so system tools and other projects remain unaffected.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">pip</span></code> vs. <code class="docutils literal notranslate"><span class="pre">pip3</span></code> on Linux/macOS</strong>: On systems where Python 2/3 aliases coexist or <code class="docutils literal notranslate"><span class="pre">pip</span></code> is unmapped, use <code class="docutils literal notranslate"><span class="pre">pip3</span></code> (or <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">pip</span></code>) inside your activated <code class="docutils literal notranslate"><span class="pre">venv</span></code>.</p></li>
+<li><p><strong>Silent crashes on ARM-based macOS (Apple Silicon)</strong>: Standard PyPI <code class="docutils literal notranslate"><span class="pre">numpy</span></code> wheels compiled against OpenBLAS can conflict with macOS Accelerate and cause sudden crashes. Rebuilding NumPy from source (<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-U</span> <span class="pre">--no-binary</span> <span class="pre">:all:</span> <span class="pre">numpy</span></code> with Xcode installed) resolves this.</p></li>
+<li><p><strong>Installing the wrong package</strong>: Installing <code class="docutils literal notranslate"><span class="pre">VeraGridEngine</span></code> alone does <strong>not</strong> include the Qt GUI; if you want the desktop application, install <code class="docutils literal notranslate"><span class="pre">VeraGrid</span></code>.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="step-1-prerequisites-checklist">
+<h4>Step 1 — Prerequisites Checklist<a class="headerlink" href="#step-1-prerequisites-checklist" title="Link to this heading"></a></h4>
+<p>Before installing, verify:</p>
+<ol class="arabic simple">
+<li><p><strong>Operating System &amp; Path Choice</strong>: Decide between the <strong>Windows standalone installer</strong> (no Python setup needed) or a <strong>Python virtual environment</strong> (Windows, Linux, or macOS).</p></li>
+<li><p><strong>Python Interpreter</strong>: For Python-based installs, ensure Python 3 is installed (<code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">--version</span></code>).</p></li>
+<li><p><strong>Optional Tooling</strong>:</p>
+<ul class="simple">
+<li><p>On <strong>ARM macOS</strong>, ensure <code class="docutils literal notranslate"><span class="pre">xcode</span></code> command-line tools are available if you need to rebuild <code class="docutils literal notranslate"><span class="pre">numpy</span></code> from source.</p></li>
+<li><p>On <strong>Ubuntu Linux with NVIDIA GPU</strong> (only if using local AI), ensure <code class="docutils literal notranslate"><span class="pre">nvidia-cuda-toolkit</span></code> is available.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="step-2-path-a-windows-standalone-installer-no-python-required">
+<h4>Step 2 — Path A: Windows Standalone Installer (No Python Required)<a class="headerlink" href="#step-2-path-a-windows-standalone-installer-no-python-required" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Download the Windows installer from <a class="reference external" href="https://eroots.tech/veragrid-form">eroots.tech/veragrid-form</a>.</p></li>
+<li><p>Run the installer as a standard Windows program (see the <a class="reference external" href="https://youtu.be/SY66WgLGo54">setup tutorial video</a> if you need visual guidance).</p></li>
+<li><p>Launch VeraGrid from the Windows Start Menu or desktop shortcut.</p></li>
+<li><p>To update later, open <strong>Help</strong> <img class="math" src="../_images/math/8c8a765a28b30e31a1ab27a5df8aed228f8b57fb.svg" alt="\rightarrow"/> <strong>About</strong> inside the GUI and trigger the built-in updater.</p></li>
+</ol>
+</section>
+<section id="step-3-path-b-python-virtual-environment-gui-or-headless-engine">
+<h4>Step 3 — Path B: Python Virtual Environment (GUI or Headless Engine)<a class="headerlink" href="#step-3-path-b-python-virtual-environment-gui-or-headless-engine" title="Link to this heading"></a></h4>
+<p>Run the following commands in your terminal (Linux/macOS shown; on Windows PowerShell/CMD activate with <code class="docutils literal notranslate"><span class="pre">vg5venv\Scripts\activate</span></code>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Create and activate a clean virtual environment</span>
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>vg5venv
+<span class="nb">source</span><span class="w"> </span>vg5venv/bin/activate
+
+<span class="c1"># 2. Install either the full GUI (+ engine) or the headless engine only</span>
+pip<span class="w"> </span>install<span class="w"> </span>VeraGrid<span class="w">          </span><span class="c1"># Full Qt GUI + VeraGridEngine</span>
+<span class="c1"># OR, for scripts/servers without a GUI:</span>
+<span class="c1"># pip install VeraGridEngine  # Headless engine only</span>
+
+<span class="c1"># 3. Launch the VeraGrid GUI (if VeraGrid was installed)</span>
+veragrid
+</pre></div>
+</div>
+<p>If <code class="docutils literal notranslate"><span class="pre">veragrid</span></code> is not recognized on your <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, launch the GUI directly via Python:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from VeraGrid.ExecuteVeraGrid import runVeraGrid; runVeraGrid()"</span>
+</pre></div>
+</div>
+<p><em>(Optional — Local AI on Ubuntu CUDA)</em>: Uninstall any CPU-only <code class="docutils literal notranslate"><span class="pre">llama-cpp-python</span></code> and build <code class="docutils literal notranslate"><span class="pre">llama-cpp-python==0.3.23</span></code> with <code class="docutils literal notranslate"><span class="pre">CMAKE_ARGS</span></code> and <code class="docutils literal notranslate"><span class="pre">FORCE_CMAKE=1</span></code> as shown in the <strong>Additional packages for local AI</strong> section below.</p>
+</section>
+<section id="step-4-verification-troubleshooting">
+<h4>Step 4 — Verification &amp; Troubleshooting<a class="headerlink" href="#step-4-verification-troubleshooting" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Check / Symptom</p></th>
+<th class="head text-left"><p>Verification Command or Action</p></th>
+<th class="head text-left"><p>Resolution</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Verify engine import</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-c</span> <span class="pre">&quot;import</span> <span class="pre">VeraGridEngine</span> <span class="pre">as</span> <span class="pre">vg;</span> <span class="pre">print(vg.__file__)&quot;</span></code></p></td>
+<td class="text-left"><p>Confirm your <code class="docutils literal notranslate"><span class="pre">vg5venv</span></code> is activated before running <code class="docutils literal notranslate"><span class="pre">python</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Verify GUI launch</strong></p></td>
+<td class="text-left"><p>Run <code class="docutils literal notranslate"><span class="pre">veragrid</span></code> in the activated <code class="docutils literal notranslate"><span class="pre">venv</span></code></p></td>
+<td class="text-left"><p>Use <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-c</span> <span class="pre">&quot;from</span> <span class="pre">VeraGrid.ExecuteVeraGrid</span> <span class="pre">import</span> <span class="pre">runVeraGrid;</span> <span class="pre">runVeraGrid()&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Keep VeraGrid updated</strong></p></td>
+<td class="text-left"><p>GUI: <strong>Help</strong> <img class="math" src="../_images/math/8c8a765a28b30e31a1ab27a5df8aed228f8b57fb.svg" alt="\rightarrow"/> <strong>About</strong></p></td>
+<td class="text-left"><p>Click update in the About dialog, or run <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-U</span> <span class="pre">VeraGrid</span></code> in <code class="docutils literal notranslate"><span class="pre">vg5venv</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Clean crash on ARM macOS</strong></p></td>
+<td class="text-left"><p>Reproduces when running linear algebra / power flow</p></td>
+<td class="text-left"><p>Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">uninstall</span> <span class="pre">numpy</span></code> then <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-U</span> <span class="pre">--no-binary</span> <span class="pre">:all:</span> <span class="pre">numpy</span></code> (requires <code class="docutils literal notranslate"><span class="pre">xcode</span></code>).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
 <section id="standalone-setup">
 <h2>Standalone setup<a class="headerlink" href="#standalone-setup" title="Link to this heading"></a></h2>
 <p>If you don’t know what is this Python thing, we offer a windows’ installation:</p>
@@ -163,7 +320,7 @@ graphical user interface with the following terminal command:</p>
 </pre></div>
 </div>
 <p>If this doesn’t work, try:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;from VeraGrid.ExecuteVeraGrid import runVeraGrid; runVeraGrid()&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from VeraGrid.ExecuteVeraGrid import runVeraGrid; runVeraGrid()"</span>
 </pre></div>
 </div>
 <p>You may save this command in a shortcut for easy future access.</p>
@@ -171,7 +328,7 @@ graphical user interface with the following terminal command:</p>
 <section id="update-the-package-from-the-gui">
 <h2>Update the package from the GUI<a class="headerlink" href="#update-the-package-from-the-gui" title="Link to this heading"></a></h2>
 <p>If you want to update VeraGrid and its key dependencies from the GUI, you can do this in the About section of the Help bar. The following screen will appear allowing you to easily update to the most recent software version.</p>
-<p><img alt="" src="md_source/figures/Update_VG.png" /></p>
+<p><img alt="Update VeraGrid" src="https://raw.githubusercontent.com/SanPen/VeraGrid/master/doc/md_source/figures/Update_VG.png" /></p>
 </section>
 <section id="install-only-the-engine">
 <h2>Install only the engine<a class="headerlink" href="#install-only-the-engine" title="Link to this heading"></a></h2>
@@ -189,10 +346,10 @@ you can get the VeraGrid engine with the following terminal command:</p>
 <p>To install llama-cpp on ubuntu linux:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>nvidia-cuda-toolkit
 python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>uninstall<span class="w"> </span>-y<span class="w"> </span>llama-cpp-python
-<span class="nb">set</span><span class="w"> </span><span class="nv">CMAKE_ARGS</span><span class="o">=</span><span class="s2">&quot;-DGGML_CUDA=on -DGGML_CUDA_FORCE_CUBLAS=on -DLLAVA_BUILD=off -DCMAKE_CUDA_ARCHITECTURES=native&quot;</span>
+<span class="nb">set</span><span class="w"> </span><span class="nv">CMAKE_ARGS</span><span class="o">=</span><span class="s2">"-DGGML_CUDA=on -DGGML_CUDA_FORCE_CUBLAS=on -DLLAVA_BUILD=off -DCMAKE_CUDA_ARCHITECTURES=native"</span>
 <span class="nb">set</span><span class="w"> </span><span class="nv">FORCE_CMAKE</span><span class="o">=</span><span class="m">1</span>
 python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--require-hashes<span class="w"> </span>--no-cache-dir<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">&quot;llama-cpp-python==0.3.23&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"llama-cpp-python==0.3.23"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--hash<span class="o">=</span>sha256:85493cd887b543588941e8704640fef6a54c057443292e527559c30728375ffd
 </pre></div>
 </div>

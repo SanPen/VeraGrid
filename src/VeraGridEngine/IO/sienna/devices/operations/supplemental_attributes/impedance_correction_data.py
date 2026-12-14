@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.piecewise_linear_data import SiennaPiecewiseLinearData
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.piecewise_linear_data import parse_sienna_piecewise_linear_data
+from VeraGridEngine.IO.sienna.devices.core.common.piecewise_linear_data import sienna_piecewise_linear_data_to_json
 
 class SiennaImpedanceCorrectionData(SiennaSchemaModel):
     """Expose every declared ImpedanceCorrectionData property through fixed slots."""
@@ -40,7 +42,6 @@ def parse_sienna_impedance_correction_data(data: dict[str, Any]) -> SiennaImpeda
     :return: Typed ImpedanceCorrectionData object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.piecewise_linear_data import parse_sienna_piecewise_linear_data
     return SiennaImpedanceCorrectionData(id=get_required_value(data, 'id', 'ImpedanceCorrectionData'), table_number=get_required_value(data, 'table_number', 'ImpedanceCorrectionData'), tap_ratio_correction_curve=None if data.get('tap_ratio_correction_curve', None) is None else parse_sienna_piecewise_linear_data(data.get('tap_ratio_correction_curve', None)), phase_angle_correction_curve=None if data.get('phase_angle_correction_curve', None) is None else parse_sienna_piecewise_linear_data(data.get('phase_angle_correction_curve', None)), transformer_winding=get_required_value(data, 'transformer_winding', 'ImpedanceCorrectionData'), transformer_control_mode=get_required_value(data, 'transformer_control_mode', 'ImpedanceCorrectionData'))
 
 def sienna_impedance_correction_data_to_json(value: SiennaImpedanceCorrectionData) -> dict[str, Any]:
@@ -49,5 +50,4 @@ def sienna_impedance_correction_data_to_json(value: SiennaImpedanceCorrectionDat
     :param value: Typed ImpedanceCorrectionData object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.piecewise_linear_data import sienna_piecewise_linear_data_to_json
     return {'id': value.id, 'table_number': value.table_number, 'tap_ratio_correction_curve': None if value.tap_ratio_correction_curve is None else sienna_piecewise_linear_data_to_json(value.tap_ratio_correction_curve), 'phase_angle_correction_curve': None if value.phase_angle_correction_curve is None else sienna_piecewise_linear_data_to_json(value.phase_angle_correction_curve), 'transformer_winding': value.transformer_winding, 'transformer_control_mode': value.transformer_control_mode}

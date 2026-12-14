@@ -32,18 +32,18 @@ def test_all_finite_detects_every_non_finite_entry(bad_value: float, position: i
     :param position: Index of the non-finite entry.
     """
     values: np.ndarray = np.linspace(-1.0e300, 1.0e300, 7)
-    assert structural_compiled_solver._all_finite(values)
+    assert structural_compiled_solver.all_finite(values)
     values[position] = bad_value
-    assert not structural_compiled_solver._all_finite(values)
-    assert structural_compiled_solver._all_finite(values) == bool(np.all(np.isfinite(values)))
+    assert not structural_compiled_solver.all_finite(values)
+    assert structural_compiled_solver.all_finite(values) == bool(np.all(np.isfinite(values)))
 
 
 def test_all_finite_accepts_empty_and_extreme_finite_vectors() -> None:
     """An empty vector is finite, and so are the largest, smallest and subnormal magnitudes and signed zeros."""
     extremes: np.ndarray = np.array((np.finfo(np.float64).max, -np.finfo(np.float64).max, np.finfo(np.float64).tiny,
                                      5.0e-324, -0.0, 0.0))
-    assert structural_compiled_solver._all_finite(np.empty(0))
-    assert structural_compiled_solver._all_finite(extremes)
+    assert structural_compiled_solver.all_finite(np.empty(0))
+    assert structural_compiled_solver.all_finite(extremes)
 
 
 @pytest.mark.parametrize("solver_class", (StructuralVectorizedSolver, StructuralCompiledSolver))

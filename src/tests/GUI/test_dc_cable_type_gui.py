@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: MPL-2.0
 from PySide6 import QtCore, QtWidgets
 
-from VeraGrid.Gui.Main.SubClasses.Model.data_base import DataBaseTableMain
+from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.enumerations import DeviceType
 import pytest
@@ -50,13 +50,13 @@ def test_database_has_one_common_cable_system_catalogue(qt_app: object) -> None:
     :return: None.
     """
     _application: object = qt_app
-    gui: DataBaseTableMain = DataBaseTableMain()
+    gui: VeraGridMainGUI = VeraGridMainGUI()
     gui.hide()
 
     try:
         gui.circuit = MultiCircuit()
-        gui.setup_objects_tree()
-        tree_model: QtCore.QAbstractItemModel | None = gui.ui.dataStructuresTreeView.model()
+        gui.database_tab.setup_objects_tree()
+        tree_model: QtCore.QAbstractItemModel | None = gui.database_tab.ui.dataStructuresTreeView.model()
         assert tree_model is not None
         cable_index: QtCore.QModelIndex = _find_device_type_index(
             model=tree_model,
@@ -66,19 +66,19 @@ def test_database_has_one_common_cable_system_catalogue(qt_app: object) -> None:
         assert cable_index.isValid()
         assert not _find_device_type_index(tree_model, QtCore.QModelIndex(), DeviceType.DcCableTypeDevice).isValid()
 
-        selection_model: QtCore.QItemSelectionModel | None = gui.ui.dataStructuresTreeView.selectionModel()
+        selection_model: QtCore.QItemSelectionModel | None = gui.database_tab.ui.dataStructuresTreeView.selectionModel()
         assert selection_model is not None
         selection_model.select(
             cable_index,
             QtCore.QItemSelectionModel.SelectionFlag.ClearAndSelect
             | QtCore.QItemSelectionModel.SelectionFlag.Rows,
         )
-        gui.ui.dataStructuresTreeView.setCurrentIndex(cable_index)
-        gui.view_objects_data()
-        gui.add_objects()
+        gui.database_tab.ui.dataStructuresTreeView.setCurrentIndex(cable_index)
+        gui.database_tab.view_objects_data()
+        gui.database_tab.add_objects()
         QtWidgets.QApplication.processEvents()
 
-        table_model: QtCore.QAbstractItemModel | None = gui.ui.dataStructureTableView.model()
+        table_model: QtCore.QAbstractItemModel | None = gui.database_tab.ui.dataStructureTableView.model()
         assert len(gui.circuit.underground_cable_types) == 1
         assert gui.circuit.underground_cable_types[0].name == 'Cable System 1'
         assert table_model is not None

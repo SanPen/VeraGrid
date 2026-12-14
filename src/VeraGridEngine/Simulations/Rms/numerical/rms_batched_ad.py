@@ -10,7 +10,7 @@ from time import perf_counter
 from typing import Any
 
 import numpy as np
-from scipy.sparse import csc_matrix
+from VeraGridEngine.Utils.Sparse.csc_numba import Csc
 
 from VeraGridEngine.Utils.Symbolic.jit_compiler_rms_numba_comp import RmsEagerEquationCompiler
 from VeraGridEngine.Utils.Symbolic.sparse_ad_jacobian import greedy_color_columns
@@ -221,8 +221,12 @@ class RmsBatchedAd:
         indices: np.ndarray = np.empty(int(pointers[-1]), dtype=np.int32)
         for column in range(column_count):
             indices[pointers[column]:pointers[column + 1]] = column_rows[column]
-        self.matrix: csc_matrix = csc_matrix(
-            (np.zeros(indices.size), indices, pointers), shape=(len(equations), column_count),
+        self.matrix: Csc = Csc(
+            len(equations),
+            column_count,
+            pointers,
+            indices,
+            np.zeros(indices.size, dtype=np.float64),
         )
         colors: np.ndarray
         colors, self.n_colors = greedy_color_columns(column_rows, len(equations))
@@ -307,7 +311,7 @@ class RmsBatchedAd:
             pass
 
     def evaluate_jacobian(self, values: np.ndarray, parameters: np.ndarray, previous: np.ndarray,
-                          derivatives: np.ndarray, h: float) -> csc_matrix:
+                          derivatives: np.ndarray, h: float) -> Csc:
         """Refresh every stored derivative with one reusable batch-sized JVP buffer.
 
         :param values: Current global Newton candidate.

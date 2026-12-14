@@ -8,9 +8,12 @@ from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import QMenu
 from VeraGrid.Gui.gui_functions import add_menu_entry, translate_context_menu_text
 from VeraGrid.Gui.dialog_lifecycle import exec_dialog_safely
+from VeraGrid.Gui.messages import yes_no_question
 from VeraGrid.Gui.Diagrams.SchematicWidget.terminal_item import BarTerminalItem, RoundTerminalItem
 from VeraGrid.Gui.DeviceEditors.VscEditor.vsc_device_editor import VscDeviceEditorDialog
+from VeraGrid.Gui.DeviceEditors.TemplateDeviceEditor.template_device_editor import TemplateDeviceEditor
 from VeraGridEngine.Devices.Branches.vsc import VSC
+from VeraGridEngine.Devices.Branches.lcc import LCC
 from VeraGridEngine.enumerations import TapModuleControl, DynamicSimulationMode
 from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.line_graphics_template import LineGraphicTemplateItem
 
@@ -28,7 +31,7 @@ class VscGraphicItem(LineGraphicTemplateItem):
                  to_port: Union[BarTerminalItem, RoundTerminalItem],
                  editor: SchematicWidget,
                  width=5,
-                 api_object: VSC = None,
+                 api_object: VSC | LCC | None = None,
                  draw_labels: bool = True):
         """
 
@@ -65,7 +68,7 @@ class VscGraphicItem(LineGraphicTemplateItem):
 
 
     @property
-    def api_object(self) -> VSC:
+    def api_object(self) -> VSC | LCC:
         return self._api_object
 
     def open_device_editor(self) -> bool:
@@ -74,7 +77,11 @@ class VscGraphicItem(LineGraphicTemplateItem):
 
         :return: ``True`` when the editor was opened.
         """
-        dlg = VscDeviceEditorDialog(api_object=self.api_object, circuit=self.editor.circuit, main_gui=self.editor.gui)
+        if isinstance(self.api_object, LCC):
+            dlg = TemplateDeviceEditor(api_object=self.api_object, circuit=self.editor.circuit)
+            dlg.setWindowTitle("LCC editor")
+        else:
+            dlg = VscDeviceEditorDialog(api_object=self.api_object, circuit=self.editor.circuit, main_gui=self.editor.gui)
         if exec_dialog_safely(dialog=dlg):
             return True
         else:
@@ -89,7 +96,7 @@ class VscGraphicItem(LineGraphicTemplateItem):
         if self.api_object is not None:
             menu = QMenu()
 
-            pe = menu.addAction(translate_context_menu_text("Enable/Disable"))
+            pe = add_menu_entry(menu=menu, text=translate_context_menu_text("Enable/Disable"), icon_path=":/Icons/icons/schematic_active.png")
             pe_icon = QIcon()
             if self.api_object.active:
                 pe_icon.addPixmap(QPixmap(":/Icons/icons/uncheck_all.png"))
@@ -100,6 +107,7 @@ class VscGraphicItem(LineGraphicTemplateItem):
 
             add_menu_entry(menu=menu,
                            text=translate_context_menu_text("Draw labels"),
+                           icon_path=":/Icons/icons/schematic_labels.png",
                            function_ptr=self.enable_disable_label_drawing,
                            checkeable=True,
                            checked_value=self.draw_labels)
@@ -109,20 +117,29 @@ class VscGraphicItem(LineGraphicTemplateItem):
                            function_ptr=self.change_bus,
                            icon_path=":/Icons/icons/move_bus.png")
 
-            add_menu_entry(menu=menu,
-                           text=translate_context_menu_text("Set Control dev 1"),
-                           function_ptr=self.set_control_dev_1,
-                           icon_path=":/Icons/icons/move_bus.png")
+            if not isinstance(self.api_object, LCC):
+                add_menu_entry(menu=menu,
+                               text=translate_context_menu_text("Set Control dev 1"),
+                               function_ptr=self.set_control_dev_1,
+                               icon_path=":/Icons/icons/move_bus.png")
 
-            add_menu_entry(menu=menu,
-                           text=translate_context_menu_text("Set Control dev 2"),
-                           function_ptr=self.set_control_dev_2,
-                           icon_path=":/Icons/icons/move_bus.png")
+                add_menu_entry(menu=menu,
+                               text=translate_context_menu_text("Set Control dev 2"),
+                               function_ptr=self.set_control_dev_2,
+                               icon_path=":/Icons/icons/move_bus.png")
+            else:
+                pass
 
             add_menu_entry(menu=menu,
                            text=translate_context_menu_text("Editor"),
                            function_ptr=self.edit,
                            icon_path=":/Icons/icons/edit.png")
+
+            add_menu_entry(menu=menu,
+                           text=translate_context_menu_text("Convert to VSC" if isinstance(self.api_object, LCC)
+                                                            else "Convert to LCC"),
+                           function_ptr=self.convert_technology,
+                           icon_path=":/Icons/icons/to_vsc.png")
 
             add_menu_entry(menu=menu,
                            text=translate_context_menu_text("RMS Editor"),
@@ -145,35 +162,29 @@ class VscGraphicItem(LineGraphicTemplateItem):
 
             menu.addSeparator()
 
-            add_menu_entry(menu=menu,
-                           text=translate_context_menu_text("Control V from"),
-                           function_ptr=self.control_v_from,
-                           icon_path=":/Icons/icons/edit.png")
+            if not isinstance(self.api_object, LCC):
+                add_menu_entry(menu=menu,
+                               text=translate_context_menu_text("Control V from"),
+                               function_ptr=self.control_v_from,
+                               icon_path=":/Icons/icons/edit.png")
 
-            add_menu_entry(menu=menu,
-                           text=translate_context_menu_text("Control V to"),
-                           function_ptr=self.control_v_to,
-                           icon_path=":/Icons/icons/edit.png")
+                add_menu_entry(menu=menu,
+                               text=translate_context_menu_text("Control V to"),
+                               function_ptr=self.control_v_to,
+                               icon_path=":/Icons/icons/edit.png")
+            else:
+                pass
 
             menu.addSeparator()
 
-            ra6 = menu.addAction(translate_context_menu_text("Plot profiles"))
-            plot_icon = QIcon()
-            plot_icon.addPixmap(QPixmap(":/Icons/icons/plot.png"))
-            ra6.setIcon(plot_icon)
-            ra6.triggered.connect(self.plot_profiles)
+            add_menu_entry(menu=menu, text=translate_context_menu_text("Plot profiles"),
+                           icon_path=":/Icons/icons/plot.png", function_ptr=self.plot_profiles)
 
-            ra4 = menu.addAction(translate_context_menu_text("Assign rate to profile"))
-            ra4_icon = QIcon()
-            ra4_icon.addPixmap(QPixmap(":/Icons/icons/assign_to_profile.png"))
-            ra4.setIcon(ra4_icon)
-            ra4.triggered.connect(self.assign_rate_to_profile)
+            add_menu_entry(menu=menu, text=translate_context_menu_text("Assign rate to profile"),
+                           icon_path=":/Icons/icons/assign_to_profile.png", function_ptr=self.assign_rate_to_profile)
 
-            ra5 = menu.addAction(translate_context_menu_text("Assign active state to profile"))
-            ra5_icon = QIcon()
-            ra5_icon.addPixmap(QPixmap(":/Icons/icons/assign_to_profile.png"))
-            ra5.setIcon(ra5_icon)
-            ra5.triggered.connect(self.assign_status_to_profile)
+            add_menu_entry(menu=menu, text=translate_context_menu_text("Assign active state to profile"),
+                           icon_path=":/Icons/icons/assign_to_profile.png", function_ptr=self.assign_status_to_profile)
 
             menu.exec_(event.screenPos())
         else:
@@ -209,6 +220,18 @@ class VscGraphicItem(LineGraphicTemplateItem):
         Open the VSC device editor.
         """
         self.open_device_editor()
+
+    def convert_technology(self) -> None:
+        """Replace this converter after explaining the new technology defaults.
+
+        :return: None.
+        """
+        target: str = "VSC" if isinstance(self.api_object, LCC) else "LCC"
+        if yes_no_question(f"Convert to {target}? Converter controls and technology-specific parameters "
+                           "will use defaults and must be reviewed.", "Convert converter"):
+            self.editor.convert_converter_technology(converter=self.api_object, graphic=self)
+        else:
+            pass
 
     def control_v_from(self):
         """

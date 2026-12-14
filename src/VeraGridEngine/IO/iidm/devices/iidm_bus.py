@@ -2,42 +2,44 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
-from typing import List, Dict
 from VeraGridEngine.IO.iidm.devices.iidm_object import IidmObject
-from VeraGridEngine.Devices.Substation.bus import Bus, Area
 
 
 class IidmBus(IidmObject):
+    """
+    IIDM bus-breaker topology bus.
+    """
+
     __slots__ = (
-        "id",
-        "area_number",
-        "status",
-        "nodes",
+        "v",
+        "angle",
+        "fictitiousP0",
+        "fictitiousQ0",
     )
-    def __init__(self, _id: str, area_number: int, status: str, nodes: List[int]):
-        """
 
-        :param _id:
-        :param area_number:
-        :param status:
-        :param nodes:
+    def __init__(
+        self,
+        id_: str = "",
+        name: str = "",
+        fictitious: bool = False,
+        v: float | None = None,
+        angle: float | None = None,
+        fictitious_p0: float = 0.0,
+        fictitious_q0: float = 0.0,
+    ) -> None:
         """
-        super().__init__("Bus")
-        self.id = _id
-        self.area_number: int = area_number
-        self.status: str = status
-        self.nodes: List[int] = nodes
+        Initialize an IIDM bus.
 
-        self.register_property("id", str, description="Bus ID")
-        self.register_property("area_number", str, description="Area number")
-        self.register_property("status", str, description="Status")
-
-    def to_veragrid(self, area_dict: Dict[int, Area]) -> Bus:
+        :param id_: Bus ID.
+        :param name: Bus name.
+        :param fictitious: Fictitious flag.
+        :param v: Voltage magnitude in kV (optional).
+        :param angle: Voltage angle in degrees (optional).
+        :param fictitious_p0: Fictitious active power in MW.
+        :param fictitious_q0: Fictitious reactive power in MVAr.
         """
-        Convert
-        """
-        return Bus(
-            name="",
-            code=self.id,
-            area=area_dict.get(self.area_number, None)
-        )
+        super().__init__(id_=id_, name=name, fictitious=fictitious)
+        self.v: float | None = v
+        self.angle: float | None = angle
+        self.fictitiousP0: float = fictitious_p0
+        self.fictitiousQ0: float = fictitious_q0

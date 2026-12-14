@@ -1,0 +1,105 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+# SPDX-License-Identifier: MPL-2.0
+"""Tests for OpenIPSL PSAT Order2 synchronous machine template."""
+from __future__ import annotations
+
+import math
+import numpy as np
+import pytest
+
+from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
+from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
+from VeraGridEngine.Templates.Rms.synchronous_machines.order2 import build_order2_template
+from VeraGridEngine.Utils.Symbolic.block import Block
+from VeraGridEngine.Utils.Symbolic.symbolic import BinOp, Var
+from VeraGridEngine.enumerations import DeviceType, VarPowerFlowReferenceType
+from tests.RMS.test_native_turbine_governors import initialized_values
+
+
+def _eval_sync_step(
+    block: Block,
+    values: dict[int, float],
+    states: np.ndarray,
+    vm_val: float,
+    va_val: float,
+    pm_val: float,
+    vf_val: float,
+) -> tuple[np.ndarray, float, float]:
+    """Evaluate algebraic variables and state derivatives at given inputs and states."""
+    bindings: dict[int, float] = dict(values)
+    bindings[block.in_vars[0].uid] = vm_val
+    bindings[block.in_vars[1].uid] = va_val
+    bindings[block.in_vars[2].uid] = pm_val
+    bindings[block.in_vars[3].uid] = vf_val
+    for variable, value in zip(block.state_vars, states):
+        bindings[variable.uid] = float(value)
+    for _ in range(len(block.algebraic_eqs) + 1):
+        for equation in block.algebraic_eqs:
+            assert isinstance(equation, BinOp) and equation.op == '-' and isinstance(equation.left, Var)
+            bindings[equation.left.uid] = equation.right.eval_uid(bindings)
+    derivatives: np.ndarray = np.asarray([equation.eval_uid(bindings) for equation in block.state_eqs])
+    return derivatives, bindings[block.out_vars[0].uid], bindings[block.out_vars[1].uid]
+
+
+@pytest.mark.parametrize('sn,vn', ((100e6, 400e3), (50e6, 20e3)))
+def test_order2_build_and_equilibrium(sn: float, vn: float) -> None:
+    """Order2 builds as GeneratorDevice and initializes at exact equilibrium across bases."""
+    template: RmsModelTemplate = build_order2_template(VarFactory(), sn=sn, vn=vn, ra=0.005, x1d=0.25, d=1.5)
+    assert template.tpe == DeviceType.GeneratorDevice
+    child: Block = template.block.children[0]
+    assert len(child.state_vars) == 2
+    assert len(child.state_eqs) == 2
+    assert len(child.algebraic_vars) == len(child.algebraic_eqs)
+    assert VarPowerFlowReferenceType.Vm in template.block.external_mapping
+    assert VarPowerFlowReferenceType.Va in template.block.external_mapping
+    assert VarPowerFlowReferenceType.P in template.block.external_mapping
+    assert VarPowerFlowReferenceType.Q in template.block.external_mapping
+
+    values: dict[int, float] = initialized_values(child)
+    np.testing.assert_allclose([eq.eval_uid(values) for eq in child.state_eqs], 0.0, atol=1e-10)
+    np.testing.assert_allclose([eq.eval_uid(values) for eq in child.algebraic_eqs], 0.0, atol=1e-10)
+    assert values[child.out_vars[0].uid] == pytest.approx(0.8, abs=1e-10)
+    assert values[child.out_vars[1].uid] == pytest.approx(0.2, abs=1e-10)
+
+
+def test_order2_swing_and_stator_equations() -> None:
+    """Order2 reproduces analytical stator currents, power and swing derivatives."""
+    ra: float = 0.01
+    x1d: float = 0.3
+    m: float = 6.0
+    d: float = 2.0
+    fn: float = 50.0
+    child: Block = build_order2_template(
+        VarFactory(), ra=ra, x1d=x1d, m=m, d=d, fn=fn,
+    ).block.children[0]
+    values: dict[int, float] = initialized_values(child)
+
+    delta: float = 0.4
+    w: float = 1.01
+    vm_val: float = 0.95
+    va_val: float = 0.05
+    pm_val: float = 0.9
+    vf_val: float = 1.15
+    derivatives, p_val, q_val = _eval_sync_step(
+        child, values, np.asarray([delta, w]), vm_val, va_val, pm_val, vf_val,
+    )
+
+    vd: float = vm_val * math.sin(delta - va_val)
+    vq: float = vm_val * math.cos(delta - va_val)
+    k_val: float = 1.0 / (ra * ra + x1d * x1d)
+    c1: float = ra * k_val
+    c2: float = x1d * k_val
+    c3: float = x1d * k_val
+    id_val: float = -c1 * vd - c3 * vq + vf_val * c3
+    iq_val: float = c2 * vd - c1 * vq + vf_val * c1
+    pe_val: float = (vq + ra * iq_val) * iq_val + (vd + ra * id_val) * id_val
+    expected_p: float = vd * id_val + vq * iq_val
+    expected_q: float = vq * id_val - vd * iq_val
+    expected_ddelta: float = 2.0 * math.pi * fn * (w - 1.0)
+    expected_dw: float = (pm_val - pe_val - d * (w - 1.0)) / m
+
+    assert p_val == pytest.approx(expected_p, rel=1e-10)
+    assert q_val == pytest.approx(expected_q, rel=1e-10)
+    np.testing.assert_allclose(derivatives, [expected_ddelta, expected_dw], atol=1e-10)

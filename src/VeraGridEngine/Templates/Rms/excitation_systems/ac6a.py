@@ -11,8 +11,8 @@ import math
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
-from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _esst3a_fex
-from VeraGridEngine.Templates.Rms.excitation_systems.ieeex1_ieeest_rms_template import _quadratic_saturation_coefficients
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import esst3a_fex
+from VeraGridEngine.Templates.Rms.excitation_systems.ieeex1_ieeest_rms_template import quadratic_saturation_coefficients
 from VeraGridEngine.Templates.Rms.excitation_systems.ac8b import initial_internal_exciter_voltage
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
@@ -187,13 +187,13 @@ def _build_ac6a_family(vf: VarFactory, name: str | None,
         se2: Var = c.parameter('SE2', p.se2)
         threshold: Expr
         coefficient: Expr
-        threshold, coefficient = _quadratic_saturation_coefficients(e1, se1, e2, se2)
+        threshold, coefficient = quadratic_saturation_coefficients(e1, se1, e2, se2)
         loss = coefficient * sym.max(internal - threshold, Const(0.0)) ** 2
         loss0 = coefficient * sym.max(internal0 - threshold, Const(0.0)) ** 2
 
     equivalent0: Expr = ke * internal0 + loss0 + kd * current0
     equivalent: Var = c.algebraic('CurrentEquivalentPu', ke * internal + loss + kd * current, equivalent0)
-    field: Var = c.algebraic('EfdPu', internal * _esst3a_fex(sym.safe_divide(kc * current, internal, 1.0)), field0)
+    field: Var = c.algebraic('EfdPu', internal * esst3a_fex(sym.safe_divide(kc * current, internal, 1.0)), field0)
     feedback_input0: Expr = sym.hard_sat(kh * (equivalent0 - vfelim), Const(0.0), vhmax)
     feedback_input: Var = c.algebraic('FeedbackInputPu', sym.hard_sat(kh * (equivalent - vfelim), Const(0.0), vhmax), feedback_input0)
     feedback: Expr = c.lead_lag('FeedbackPu', feedback_input, tj, th, p.tj, p.th, feedback_input0) if p.kh > 0 and p.vhmax > 0 else Const(0.0)

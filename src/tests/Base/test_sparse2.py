@@ -11,7 +11,7 @@ from scipy.sparse import csc_matrix, random, hstack, vstack
 from scipy.sparse import rand
 from scipy.sparse.linalg import MatrixRankWarning, spsolve as spsolve_scipy
 from VeraGridEngine.Utils.Sparse.csc2 import (sp_slice, sp_slice_rows, csc_stack_2d_ff, scipy_to_mat, spsolve_csc,
-                                              extend, CSC, csc_multiply_ff, csc_add_ff, mat_to_scipy)
+                                              extend, CscTuple, csc_multiply_ff, csc_add_ff, mat_to_scipy, csc_todense)
 
 
 def get_scipy_random_matrix(m: int | None = None, n: int | None = None) -> csc_matrix:
@@ -30,7 +30,7 @@ def get_scipy_random_matrix(m: int | None = None, n: int | None = None) -> csc_m
     return rand(m, n, density=0.25, format="csc", random_state=42)
 
 
-def get_csc_random_matrix(m: int | None = None, n: int | None = None) -> CSC:
+def get_csc_random_matrix(m: int | None = None, n: int | None = None) -> CscTuple:
     """
 
     :param m: number or rows (if None, random)
@@ -56,14 +56,14 @@ def test_sp_slice():
     A1 = A[np.ix_(list_a, list_b)]
     A2 = sp_slice(Acsc, list_a, list_b)
 
-    ok = np.allclose(A1.toarray(), A2.toarray())
+    ok = np.allclose(A1.toarray(), csc_todense(A2))
 
     assert ok
 
     A3 = A[list_a, :]
     A4 = sp_slice_rows(Acsc, list_a)
 
-    ok2 = np.allclose(A3.toarray(), A4.toarray())
+    ok2 = np.allclose(A3.toarray(), csc_todense(A4))
 
     assert ok2
 
@@ -98,7 +98,7 @@ def test_stack_4():
     # print(D1)
     # print(E1)
 
-    stack_test = np.allclose(E.todense(), E1.todense())
+    stack_test = np.allclose(E.todense(), csc_todense(E1))
 
     # print('Stacking pass:', stack_test)
     assert stack_test
@@ -132,6 +132,25 @@ def test_spsolve() -> None:
             ok_a = False
 
 
+def test_slices_without_rows_have_no_entries() -> None:
+    """Slicing no rows gives an empty block, so a stacked Jacobian holds exactly its copied entries."""
+    a: csc_matrix = csc_matrix(np.array([[4.0, 1.0], [2.0, 3.0]]))
+    mat: CscTuple = scipy_to_mat(a)
+    # An empty view whose buffer starts with row 0: reading rows[0] past its end finds a matching row.
+    no_rows: np.ndarray = np.zeros(1, dtype=np.int64)[:0]
+    all_rows: np.ndarray = np.array([0, 1], dtype=np.int64)
+    cols: np.ndarray = np.array([0, 1], dtype=np.int64)
+    # The interpreted kernel checks its own indexing, so a read of rows[0] raises IndexError here.
+    checked: CscTuple = sp_slice.py_func(mat, no_rows, cols)
+    assert (checked[0], checked[1], len(checked[4])) == (0, 2, 0)
+    empty: CscTuple = sp_slice(mat, no_rows, cols)
+    assert len(empty[4]) == 0
+    assert mat_to_scipy(sp_slice(scipy_to_mat(a), no_rows, cols)).nnz == 0
+    full: CscTuple = sp_slice(mat, all_rows, cols)
+    stacked: CscTuple = csc_stack_2d_ff(nb.typed.List([empty, full]), 2, 1)
+    assert len(stacked[4]) == stacked[3][-1] == len(full[4])
+
+
 def test_csc_add_ff_takes_more_rows_than_columns() -> None:
     """The workspace follows the rows, so a tall sum stays within bounds and matches scipy."""
     a: csc_matrix = rand(300, 7, density=0.3, format="csc", random_state=1)
@@ -162,7 +181,7 @@ def test_extend():
 
         B = extend(scipy_to_mat(matrix), last_col, last_row, val)
 
-        assert np.allclose(A.todense(), B.todense())
+        assert np.allclose(A.todense(), csc_todense(B))
 
 
 # def test_mat_mat_mult():

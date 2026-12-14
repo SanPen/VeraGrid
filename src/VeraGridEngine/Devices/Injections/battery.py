@@ -280,14 +280,15 @@ class Battery(Generator):
         else:
             raise TypeError(f"Unsupported battery dispatch mode profile: {type(val)!r}")
 
-    def get_dispatch_mode_prof_at(self, t: int | None) -> BatteryDispatchMode:
+    def get_dispatch_mode_prof_at(self, t: int | None, scn_idx: int) -> BatteryDispatchMode:
         """
         Get the battery dispatch mode at one time index.
 
         :param t: Time index, or ``None`` for the scalar value.
+        :param scn_idx: Scenario index
         :return: Battery dispatch mode at the requested time.
         """
-        return get_at(self.dispatch_mode, self.dispatch_mode_prof, t)
+        return get_at(self.dispatch_mode, self.dispatch_mode_prof, t, scn_idx)
 
     # Scalar property accessors coerce assignments to the declared schema types.
 

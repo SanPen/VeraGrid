@@ -10,7 +10,7 @@ from typing import Any
 
 from VeraGridEngine.Utils.Symbolic.jit_compiler_rms_numba_comp import (
     EagerKernelKind, RmsEagerEquationCompiler, RmsResidualVisitor, RmsAdVisitor,
-    _compile_to_file, _is_zero,
+    compile_to_file, is_zero,
 )
 from VeraGridEngine.Utils.Symbolic.symbolic import BinOp, Expr, Func, Func2, UnOp
 
@@ -136,7 +136,7 @@ def compile_batch_pair(compiler: RmsEagerEquationCompiler, equations: list[Expr]
             pair: tuple[str, str] | None = shared_ad.get(key, None)
             if pair is None:
                 ad_name: str = f"_ad_value_{index}"
-                dot_name: str = "0.0" if _is_zero(ad_dot) else f"_ad_dot_{index}"
+                dot_name: str = "0.0" if is_zero(ad_dot) else f"_ad_dot_{index}"
                 ad_lines.append(f"    {ad_name} = {ad_value}")
                 if dot_name != "0.0":
                     ad_lines.append(f"    {dot_name} = {ad_dot}")
@@ -159,8 +159,8 @@ def compile_batch_pair(compiler: RmsEagerEquationCompiler, equations: list[Expr]
     ad_name = "rms_batch_ad_" + hashlib.sha256(ad_source.encode()).hexdigest()[:16]
     value_source = value_source.replace("def batch_value(", f"def {value_name}(", 1)
     ad_source = ad_source.replace("def batch_ad(", f"def {ad_name}(", 1)
-    value_function: Any = _compile_to_file(value_source, value_name)
-    ad_function: Any = _compile_to_file(ad_source, ad_name)
+    value_function: Any = compile_to_file(value_source, value_name)
+    ad_function: Any = compile_to_file(ad_source, ad_name)
     value_signature: Any = compiler.generate_signature(
         EagerKernelKind.Residual, len(compiler.variables_objs), len(compiler.parameters_objs), len(equations), True,
     )

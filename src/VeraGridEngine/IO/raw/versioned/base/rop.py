@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""OPF records and nested framing; POM 33 §14.9 / DataFormats 34–36.
+"""OPF records and nested framing.
 
 A zero closes a reserve/interface/equation member list before another zero can
 close its section. Piecewise curves consume NPAIRS points, not a zero sentinel.

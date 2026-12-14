@@ -1,0 +1,308 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="sd">"""Shared chord-Newton refresh decisions used by implicit dynamic integrators."""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numba</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec</span>
+
+
+<div class="viewcode-block" id="get_adaptive_recompute_threshold">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.get_adaptive_recompute_threshold">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_adaptive_recompute_threshold</span><span class="p">(</span><span class="n">last_macro_newton_iterations</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the Newton contraction ratio above which a retained Jacobian factorization is refreshed.</span>
+
+<span class="sd">    Substeps that converged in few iterations tolerate a slower contraction before paying a new</span>
+<span class="sd">    Jacobian evaluation and factorization.</span>
+
+<span class="sd">    :param last_macro_newton_iterations: Newton iterations of the last accepted substep.</span>
+<span class="sd">    :return: Residual-norm ratio threshold.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">last_macro_newton_iterations</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.8</span>
+    <span class="k">elif</span> <span class="n">last_macro_newton_iterations</span> <span class="o">&lt;=</span> <span class="mi">4</span><span class="p">:</span>
+        <span class="n">threshold</span> <span class="o">=</span> <span class="mf">0.6</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">threshold</span> <span class="o">=</span> <span class="mf">0.5</span>
+    <span class="k">return</span> <span class="n">threshold</span></div>
+
+
+
+<div class="viewcode-block" id="needs_confirming_correction">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.needs_confirming_correction">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">needs_confirming_correction</span><span class="p">(</span><span class="n">use_dense_solver</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">confirming_correction_done</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">newton_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                                <span class="n">newton_max_iter</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return whether a substep whose residual just passed must take one confirming correction before acceptance.</span>
+
+<span class="sd">    The sparse path runs chord Newton with factors retained across iterations and substeps, and stops as soon</span>
+<span class="sd">    as the residual infinity norm passes; on weakly scaled rows that can accept a state error far above the</span>
+<span class="sd">    tolerance. One more correction (with fresh factors when the last contraction was slow, see</span>
+<span class="sd">    _confirms_with_fresh_factors) removes most of it; it is discarded if it does not keep the residual within the</span>
+<span class="sd">    tolerance. An iterate that passes before any correction, and dense solves, are accepted directly.</span>
+
+<span class="sd">    :param use_dense_solver: Whether the substep solves with dense LU factors.</span>
+<span class="sd">    :param confirming_correction_done: Whether the confirming correction already ran.</span>
+<span class="sd">    :param newton_index: Current Newton iteration (number of corrections applied so far).</span>
+<span class="sd">    :param newton_max_iter: Newton correction budget.</span>
+<span class="sd">    :return: True when one more correction is required.</span>
+<span class="sd">    """</span>
+    <span class="n">result</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span><span class="ow">not</span> <span class="n">use_dense_solver</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">confirming_correction_done</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">newton_index</span> <span class="o">&lt;</span> <span class="n">newton_max_iter</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<div class="viewcode-block" id="confirms_with_fresh_factors">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.confirms_with_fresh_factors">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">confirms_with_fresh_factors</span><span class="p">(</span><span class="n">res_norm</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">last_res_norm</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return whether the confirming correction must use a freshly evaluated Jacobian.</span>
+
+<span class="sd">    A correction with the retained factors shrinks the remaining error only by the observed contraction, so when</span>
+<span class="sd">    the last correction reduced the residual by less than a factor of ten the confirming correction is a Newton</span>
+<span class="sd">    correction from the passing iterate instead.</span>
+
+<span class="sd">    :param res_norm: Residual infinity norm of the passing iterate.</span>
+<span class="sd">    :param last_res_norm: Residual infinity norm before the last correction.</span>
+<span class="sd">    :return: True when the confirming correction refreshes the factors.</span>
+<span class="sd">    """</span>
+    <span class="n">result</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">res_norm</span> <span class="o">&gt;</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="p">(</span><span class="n">last_res_norm</span> <span class="o">+</span> <span class="mf">1e-16</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<div class="viewcode-block" id="factorization_inputs_changed">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.factorization_inputs_changed">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">factorization_inputs_changed</span><span class="p">(</span><span class="n">has_snapshot</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">compare_parameters</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">full_params</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">parameter_snapshot</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+                                 <span class="n">step</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">factorization_step</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return whether the step size, or on aligned substeps the parameters, moved since the retained factors were computed.</span>
+
+<span class="sd">    Parameters that move on ordinary substeps (held outputs, time-varying sources) are left to the refresh rules and the</span>
+<span class="sd">    retry, so they do not force a factorization on every substep; aligned substeps exist because of an event and compare</span>
+<span class="sd">    them, as StructuralCompiledSolver did before.</span>
+
+<span class="sd">    :param has_snapshot: Whether a snapshot of the factorization inputs exists.</span>
+<span class="sd">    :param compare_parameters: Whether the parameters are compared (aligned substeps).</span>
+<span class="sd">    :param full_params: Current full parameter vector.</span>
+<span class="sd">    :param parameter_snapshot: Parameters at the last factorization.</span>
+<span class="sd">    :param step: Current substep size.</span>
+<span class="sd">    :param factorization_step: Substep size at the last factorization.</span>
+<span class="sd">    :return: True when the retained factors must be invalidated.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">has_snapshot</span><span class="p">:</span>
+        <span class="c1"># Grid-time rounding stays far below a relative step change of 1e-6, up to t / h of about 4e9.</span>
+        <span class="n">step_changed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">step</span> <span class="o">-</span> <span class="n">factorization_step</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1.0e-6</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">factorization_step</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">compare_parameters</span><span class="p">:</span>
+            <span class="n">result</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">step_changed</span> <span class="ow">or</span> <span class="n">_max_abs_diff_vectors</span><span class="p">(</span><span class="n">full_params</span><span class="p">,</span> <span class="n">parameter_snapshot</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1.0e-14</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">step_changed</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<div class="viewcode-block" id="needs_factor_refresh">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.NumericalMethods.html#VeraGridEngine.Utils.NumericalMethods.newton_factor_reuse.needs_factor_refresh">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">needs_factor_refresh</span><span class="p">(</span><span class="n">newton_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">res_norm</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">last_res_norm</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">refresh_threshold</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                         <span class="n">newton_tolerance</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">remaining_corrections</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return whether the retained factors must be refreshed before the next correction.</span>
+
+<span class="sd">    They are refreshed when the last correction contracted the residual by less than the adaptive threshold, or</span>
+<span class="sd">    when that observed linear contraction cannot bring the residual below the tolerance within the corrections</span>
+<span class="sd">    left in the budget, which a slow chord contraction would otherwise exhaust.</span>
+
+<span class="sd">    :param newton_index: Current Newton iteration (corrections applied so far).</span>
+<span class="sd">    :param res_norm: Current residual infinity norm.</span>
+<span class="sd">    :param last_res_norm: Residual infinity norm before the last correction.</span>
+<span class="sd">    :param refresh_threshold: Adaptive contraction threshold.</span>
+<span class="sd">    :param newton_tolerance: Residual tolerance.</span>
+<span class="sd">    :param remaining_corrections: Corrections left in the budget.</span>
+<span class="sd">    :return: True when the factors must be refreshed.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">newton_index</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">res_norm</span> <span class="o">/</span> <span class="p">(</span><span class="n">last_res_norm</span> <span class="o">+</span> <span class="mf">1e-16</span><span class="p">)</span>
+        <span class="n">result</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">ratio</span> <span class="o">&gt;</span> <span class="n">refresh_threshold</span> <span class="ow">or</span> <span class="n">res_norm</span> <span class="o">*</span> <span class="n">ratio</span> <span class="o">**</span> <span class="n">remaining_corrections</span> <span class="o">&gt;=</span> <span class="n">newton_tolerance</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<span class="nd">@nb</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fastmath</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_max_abs_diff_vectors</span><span class="p">(</span><span class="n">left_values</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">right_values</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the maximum absolute difference between two vectors.</span>
+
+<span class="sd">    :param left_values: Left vector.</span>
+<span class="sd">    :type left_values: Vec</span>
+<span class="sd">    :param right_values: Right vector.</span>
+<span class="sd">    :type right_values: Vec</span>
+<span class="sd">    :return: Maximum absolute difference.</span>
+<span class="sd">    :rtype: float</span>
+<span class="sd">    """</span>
+    <span class="n">max_value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">while</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="n">left_values</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+        <span class="n">diff_value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">left_values</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">-</span> <span class="n">right_values</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">diff_value</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="n">diff_value</span> <span class="o">=</span> <span class="o">-</span><span class="n">diff_value</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">diff_value</span> <span class="o">=</span> <span class="n">diff_value</span>
+
+        <span class="k">if</span> <span class="n">diff_value</span> <span class="o">&gt;</span> <span class="n">max_value</span><span class="p">:</span>
+            <span class="n">max_value</span> <span class="o">=</span> <span class="n">diff_value</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">max_value</span> <span class="o">=</span> <span class="n">max_value</span>
+
+        <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="k">return</span> <span class="n">max_value</span>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

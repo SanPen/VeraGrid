@@ -1,0 +1,750 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">TYPE_CHECKING</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dev</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShuntControlMode</span><span class="p">,</span> <span class="n">GeneratorControlMode</span><span class="p">,</span> <span class="n">CandidateKind</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.multi_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiCircuit</span>
+
+
+<div class="viewcode-block" id="ViolationRecord">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.html#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ViolationRecord</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    A single overloaded branch, either in the base case or under a branch outage.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;monitored_idx&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;monitored_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;flow&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;limit&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;outage_idx&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;outage_name&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">monitored_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">monitored_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">flow</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                 <span class="n">limit</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                 <span class="n">outage_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+                 <span class="n">outage_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        :param monitored_idx: Branch index (compiled order) of the overloaded branch.</span>
+<span class="sd">        :param monitored_name: Name of the overloaded branch.</span>
+<span class="sd">        :param flow: Signed active-power flow on the monitored branch (MW).</span>
+<span class="sd">        :param limit: Rating the flow is compared against (MW).</span>
+<span class="sd">        :param outage_idx: Branch index of the outaged branch, or -1 for a base-case violation.</span>
+<span class="sd">        :param outage_name: Name of the outaged branch (&quot;&quot; for base case).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">monitored_idx</span> <span class="o">=</span> <span class="n">monitored_idx</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">monitored_name</span> <span class="o">=</span> <span class="n">monitored_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">flow</span> <span class="o">=</span> <span class="n">flow</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">limit</span> <span class="o">=</span> <span class="n">limit</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">outage_idx</span> <span class="o">=</span> <span class="n">outage_idx</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">outage_name</span> <span class="o">=</span> <span class="n">outage_name</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_base_case</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Whether this is a base-case (N) violation rather than an N-1 one.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">outage_idx</span> <span class="o">&lt;</span> <span class="mi">0</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">loading</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Loading fraction (|flow| / limit).&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">flow</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">limit</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">excess</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;MW by which |flow| exceeds the limit (&gt;= 0).&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">flow</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">limit</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+
+<div class="viewcode-block" id="ViolationRecord.describe">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.html#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ViolationRecord.describe">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;One-line description in the requested &#39;outage X -&gt; branch Y overloaded (Z%)&#39; form.&quot;&quot;&quot;</span>
+        <span class="n">pct</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">loading</span> <span class="o">*</span> <span class="mf">100.0</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_base_case</span><span class="p">:</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;base case -&gt; branch </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">monitored_name</span><span class="si">}</span><span class="s2"> overloaded (</span><span class="si">{</span><span class="n">pct</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%)&quot;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;outage </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">outage_name</span><span class="si">}</span><span class="s2"> -&gt; branch </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">monitored_name</span><span class="si">}</span><span class="s2"> overloaded (</span><span class="si">{</span><span class="n">pct</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%)&quot;</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="VoltageViolationRecord">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.html#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">VoltageViolationRecord</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    A single bus voltage-magnitude violation, base case only (see ``CandidateGenerationDriver``</span>
+<span class="sd">    docstring for why N-1 voltage screening is out of scope).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;bus_idx&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;bus_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;vm&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;vmin&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;vmax&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">bus_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                 <span class="n">bus_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">vm</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                 <span class="n">vmin</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                 <span class="n">vmax</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        :param bus_idx: Bus index (compiled order) of the violated bus.</span>
+<span class="sd">        :param bus_name: Name of the violated bus.</span>
+<span class="sd">        :param vm: Voltage magnitude at the bus (p.u.).</span>
+<span class="sd">        :param vmin: Lower voltage limit (p.u.).</span>
+<span class="sd">        :param vmax: Upper voltage limit (p.u.).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bus_idx</span> <span class="o">=</span> <span class="n">bus_idx</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bus_name</span> <span class="o">=</span> <span class="n">bus_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vm</span> <span class="o">=</span> <span class="n">vm</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vmin</span> <span class="o">=</span> <span class="n">vmin</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vmax</span> <span class="o">=</span> <span class="n">vmax</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_overvoltage</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Whether this violation is an over-voltage (Vm &gt; Vmax).&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">vm</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">vmax</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_undervoltage</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Whether this violation is an under-voltage (Vm &lt; Vmin).&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">vm</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">vmin</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">excess</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;P.u. by which the voltage exceeds its violated bound (&gt;= 0).&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_overvoltage</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vm</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">vmax</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_undervoltage</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vmin</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">vm</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">0.0</span>
+
+<div class="viewcode-block" id="VoltageViolationRecord.describe">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.html#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.VoltageViolationRecord.describe">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;One-line description in the &#39;bus X: Vm pu (&gt; Vmax limit pu)&#39; form.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_overvoltage</span><span class="p">:</span>
+            <span class="n">bound</span><span class="p">,</span> <span class="n">limit</span><span class="p">,</span> <span class="n">rel</span> <span class="o">=</span> <span class="s2">&quot;Vmax&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">vmax</span><span class="p">,</span> <span class="s2">&quot;&gt;&quot;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">bound</span><span class="p">,</span> <span class="n">limit</span><span class="p">,</span> <span class="n">rel</span> <span class="o">=</span> <span class="s2">&quot;Vmin&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">vmin</span><span class="p">,</span> <span class="s2">&quot;&lt;&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;bus </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">bus_name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">vm</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> pu (</span><span class="si">{</span><span class="n">rel</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">bound</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">limit</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> pu)&quot;</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ReinforcementCandidate">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.html#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ReinforcementCandidate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    A candidate reinforcement: a new line on a corridor, a rating upgrade of an existing branch, a</span>
+<span class="sd">    shunt reactor, a static generator, or a battery. Carries enough to be scored, annotated with the</span>
+<span class="sd">    violations it relieves, and materialised as an ``Investment``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;kind&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;bus_from&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;bus_to&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;bus_from_idx&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;bus_to_idx&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;r&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;x&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;b&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;rate&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;target_branch&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;branch_idx&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;old_rate&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;new_rate&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;target_bus&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;target_bus_idx&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;shunt_vset&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;shunt_bmax&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;injection_bus&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;injection_bus_idx&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;injection_p&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;injection_snom&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;battery_pmax&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;battery_enom&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;relieved_violations&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;relieved_voltage_violations&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;score&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;capex&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;verified&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;verification_converged&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;n_targeted&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;n_resolved&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;n_new_violations&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;n_voltage_targeted&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;n_voltage_resolved&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;n_new_voltage_violations&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="n">CandidateKind</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        :param kind: Which reinforcement this candidate represents (see ``CandidateKind``).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="p">:</span> <span class="n">CandidateKind</span> <span class="o">=</span> <span class="n">kind</span>
+
+        <span class="c1"># New-line fields</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bus_from</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bus_to</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bus_from_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bus_to_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">r</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-5</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+
+        <span class="c1"># Upgrade fields</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">target_branch</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">EditableDevice</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">branch_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">old_rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">new_rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+        <span class="c1"># Shunt-reactor fields</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">target_bus</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">target_bus_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">shunt_vset</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">shunt_bmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+        <span class="c1"># Static-generator / battery shared placement fields</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">injection_bus</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">injection_bus_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">injection_p</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">injection_snom</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+        <span class="c1"># Battery-only fields</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">battery_pmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">battery_enom</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+        <span class="c1"># Scoring / annotation</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">relieved_violations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ViolationRecord</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">relieved_voltage_violations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">VoltageViolationRecord</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">capex</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+        <span class="c1"># Verification outcome (populated only for the top-k candidates that are verified in step 5)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">verified</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">verification_converged</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_targeted</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_resolved</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_new_violations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_voltage_targeted</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_voltage_resolved</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_new_voltage_violations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">verified_ok</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Whether this candidate was verified with a converged AC power flow and introduced no new</span>
+<span class="sd">        branch or voltage violations. This is the gate for displaying a candidate in the GUI</span>
+<span class="sd">        shortlist.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">verified</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">verification_converged</span>
+               <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_new_violations</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_new_voltage_violations</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+
+<div class="viewcode-block" id="ReinforcementCandidate.group_name">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.html#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.group_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">group_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Name of the investments group this candidate goes into: the asset it represents.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">NewLine</span><span class="p">:</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;New line </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">Upgrade</span><span class="p">:</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Upgrade </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">target_branch</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> rate </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">new_rate</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">ShuntReactor</span><span class="p">:</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Shunt reactor @ </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">target_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">StaticGenerator</span><span class="p">:</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Static generator @ </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">injection_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">Battery</span><span class="p">:</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Battery @ </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">injection_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unhandled candidate kind: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ReinforcementCandidate.label">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.html#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.label">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">label</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Human-readable one-line label for the candidate list in the GUI.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">NewLine</span><span class="p">:</span>
+            <span class="n">what</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;New line </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">bus_to</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> (rate </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">rate</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> MVA)&quot;</span>
+            <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">relieved_violations</span><span class="p">)</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> | relieves </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> violation(s) | score </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> MW&quot;</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">Upgrade</span><span class="p">:</span>
+            <span class="n">what</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Upgrade </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">target_branch</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> rate </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">old_rate</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">new_rate</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> MVA&quot;</span>
+            <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">relieved_violations</span><span class="p">)</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> | relieves </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> violation(s) | score </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> MW&quot;</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">ShuntReactor</span><span class="p">:</span>
+            <span class="n">what</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Shunt reactor @ </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">target_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> (Bmax </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shunt_bmax</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> MVAr, Vset </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shunt_vset</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> pu)&quot;</span>
+            <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">relieved_voltage_violations</span><span class="p">)</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> | relieves </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> voltage violation(s) | score </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> pu&quot;</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">StaticGenerator</span><span class="p">:</span>
+            <span class="n">what</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Static generator @ </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">injection_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">injection_p</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> MW)&quot;</span>
+            <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">relieved_violations</span><span class="p">)</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> | relieves </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> violation(s) | score </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> MW&quot;</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">Battery</span><span class="p">:</span>
+            <span class="n">what</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Battery @ </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">injection_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">injection_p</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> MW, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">battery_enom</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> MWh)&quot;</span>
+            <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">relieved_violations</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">relieved_voltage_violations</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">extra</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot; (+voltage support @ </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">relieved_voltage_violations</span><span class="p">)</span><span class="si">}</span><span class="s2"> bus(es))&quot;</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">extra</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> | relieves </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> violation(s)</span><span class="si">{</span><span class="n">extra</span><span class="si">}</span><span class="s2"> | score </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> MW&quot;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unhandled candidate kind: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ReinforcementCandidate.apply">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.html#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.ReinforcementCandidate.apply">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">circuit</span><span class="p">:</span> <span class="s2">&quot;MultiCircuit&quot;</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="n">dev</span><span class="o">.</span><span class="n">InvestmentsGroup</span><span class="p">,</span>
+             <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">EditableDevice</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Materialise this candidate on the given circuit as ``Investment`` object(s) in ``group``.</span>
+
+<span class="sd">        For a new-line candidate a new ``Line`` device is added to the circuit (inactive) and one</span>
+<span class="sd">        investment activates it.</span>
+
+<span class="sd">        For an upgrade the branch is *copied*, the copy&#39;s rate is set to the new value and it is</span>
+<span class="sd">        added inactive; two investments are added to the group: one activates the uprated copy and</span>
+<span class="sd">        one deactivates the original branch. This keeps the corridor&#39;s topology while raising its</span>
+<span class="sd">        rating, and — unlike a ``prop``/``value`` investment — works through the activation-only</span>
+<span class="sd">        investments framework (optimizer and Variations panel), which never applies ``prop``/</span>
+<span class="sd">        ``value``. The base grid is left untouched until the investments are applied.</span>
+
+<span class="sd">        Shunt reactor, static generator and battery candidates are all brand-new devices with</span>
+<span class="sd">        nothing existing to deactivate, so they follow the same single-device/single-investment</span>
+<span class="sd">        pattern as the new-line candidate: built inactive, added to the circuit, and wrapped in one</span>
+<span class="sd">        investment that activates them.</span>
+
+<span class="sd">        :param circuit: The circuit to add to (the same one the generator ran on).</span>
+<span class="sd">        :param group: The investments group to attach to.</span>
+<span class="sd">        :param logger: Logger for messages.</span>
+<span class="sd">        :return: The newly created device (for drawing), or ``None`` if nothing new is drawable.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">NewLine</span><span class="p">:</span>
+            <span class="c1"># The line is a candidate investment: add it inactive so it shows as disabled on the</span>
+            <span class="c1"># diagram until its investment is applied.</span>
+            <span class="n">line</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">bus_from</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">bus_from</span><span class="p">,</span>
+                            <span class="n">bus_to</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">bus_to</span><span class="p">,</span>
+                            <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                            <span class="n">r</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">r</span><span class="p">,</span>
+                            <span class="n">x</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span>
+                            <span class="n">b</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">b</span><span class="p">,</span>
+                            <span class="n">rate</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rate</span><span class="p">,</span>
+                            <span class="n">active</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">circuit</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+            <span class="n">circuit</span><span class="o">.</span><span class="n">add_investment</span><span class="p">(</span><span class="n">dev</span><span class="o">.</span><span class="n">Investment</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">line</span><span class="p">,</span>
+                                                  <span class="n">code</span><span class="o">=</span><span class="n">line</span><span class="o">.</span><span class="n">code</span><span class="p">,</span>
+                                                  <span class="n">name</span><span class="o">=</span><span class="s2">&quot;New line: &quot;</span> <span class="o">+</span> <span class="n">line</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                                  <span class="n">CAPEX</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">capex</span><span class="p">,</span>
+                                                  <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">))</span>
+            <span class="k">return</span> <span class="n">line</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">Upgrade</span><span class="p">:</span>
+            <span class="c1"># Upgrade: copy the branch, raise the copy&#39;s rate, add it inactive. The forced new</span>
+            <span class="c1"># idtag keeps the copy distinct from the original in the grid&#39;s element dictionary.</span>
+            <span class="n">upgraded</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">target_branch</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">forced_new_idtag</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">upgraded</span><span class="o">.</span><span class="n">rate</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">new_rate</span>
+            <span class="n">upgraded</span><span class="o">.</span><span class="n">active</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="n">upgraded</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">target_branch</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s2">&quot; (upgraded)&quot;</span>
+            <span class="c1"># copy() inherits the source branch&#39;s time profiles (all-active rate=old_rate); the</span>
+            <span class="c1"># scalar assignments above don&#39;t touch them, and any t_idx-based compile (time-series</span>
+            <span class="c1"># mode) resolves active/rate through the profile, not the scalar - so without this the</span>
+            <span class="c1"># copy would read as active at every hour, at the OLD rate, until fixed here.</span>
+            <span class="n">upgraded_active_prof</span> <span class="o">=</span> <span class="n">upgraded</span><span class="o">.</span><span class="n">get_profile</span><span class="p">(</span><span class="s1">&#39;active&#39;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">upgraded_active_prof</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">upgraded_active_prof</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">upgraded_rate_prof</span> <span class="o">=</span> <span class="n">upgraded</span><span class="o">.</span><span class="n">get_profile</span><span class="p">(</span><span class="s1">&#39;rate&#39;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">upgraded_rate_prof</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">upgraded_rate_prof</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">new_rate</span><span class="p">)</span>
+            <span class="n">circuit</span><span class="o">.</span><span class="n">add_branch</span><span class="p">(</span><span class="n">upgraded</span><span class="p">)</span>
+
+            <span class="c1"># One investment activates the uprated copy...</span>
+            <span class="n">circuit</span><span class="o">.</span><span class="n">add_investment</span><span class="p">(</span><span class="n">dev</span><span class="o">.</span><span class="n">Investment</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">upgraded</span><span class="p">,</span>
+                                                  <span class="n">code</span><span class="o">=</span><span class="n">upgraded</span><span class="o">.</span><span class="n">code</span><span class="p">,</span>
+                                                  <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Upgrade: &quot;</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">target_branch</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                                  <span class="n">CAPEX</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">capex</span><span class="p">,</span>
+                                                  <span class="n">status</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                                                  <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">))</span>
+            <span class="c1"># ...and one deactivates the original branch, so the corridor runs at the new rating.</span>
+            <span class="n">circuit</span><span class="o">.</span><span class="n">add_investment</span><span class="p">(</span><span class="n">dev</span><span class="o">.</span><span class="n">Investment</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">target_branch</span><span class="p">,</span>
+                                                  <span class="n">code</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">target_branch</span><span class="o">.</span><span class="n">code</span><span class="p">,</span>
+                                                  <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Deactivate original: &quot;</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">target_branch</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                                  <span class="n">CAPEX</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                                                  <span class="n">status</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                                                  <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">))</span>
+            <span class="k">return</span> <span class="n">upgraded</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">ShuntReactor</span><span class="p">:</span>
+            <span class="c1"># A reactor only absorbs (Bmin=0); the continuous shunt control sizes the actual B</span>
+            <span class="c1"># within [0, Bmax] during a power flow to hit Vset, so only the cap needs to be built</span>
+            <span class="c1"># here - see CandidateGenerationDriver._make_shunt_reactor_candidates for the sizing.</span>
+            <span class="n">shunt</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">ControllableShunt</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Shunt reactor @ </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">target_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                                          <span class="n">Bmin</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                                          <span class="n">Bmax</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">shunt_bmax</span><span class="p">,</span>
+                                          <span class="n">Gmin</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                                          <span class="n">Gmax</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                                          <span class="n">number_of_steps</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                                          <span class="n">vset</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">shunt_vset</span><span class="p">,</span>
+                                          <span class="n">control_mode</span><span class="o">=</span><span class="n">ShuntControlMode</span><span class="o">.</span><span class="n">Continuous</span><span class="p">,</span>
+                                          <span class="n">active</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">circuit</span><span class="o">.</span><span class="n">add_controllable_shunt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">target_bus</span><span class="p">,</span> <span class="n">shunt</span><span class="p">)</span>
+            <span class="n">circuit</span><span class="o">.</span><span class="n">add_investment</span><span class="p">(</span><span class="n">dev</span><span class="o">.</span><span class="n">Investment</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">shunt</span><span class="p">,</span>
+                                                  <span class="n">code</span><span class="o">=</span><span class="n">shunt</span><span class="o">.</span><span class="n">code</span><span class="p">,</span>
+                                                  <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Shunt reactor: &quot;</span> <span class="o">+</span> <span class="n">shunt</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                                  <span class="n">CAPEX</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">capex</span><span class="p">,</span>
+                                                  <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">))</span>
+            <span class="k">return</span> <span class="n">shunt</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">StaticGenerator</span><span class="p">:</span>
+            <span class="n">static_gen</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">StaticGenerator</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Static generator @ </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">injection_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                                             <span class="n">P</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">injection_p</span><span class="p">,</span>
+                                             <span class="n">Q</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                                             <span class="n">Snom</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">injection_snom</span><span class="p">,</span>
+                                             <span class="n">active</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">circuit</span><span class="o">.</span><span class="n">add_static_generator</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">injection_bus</span><span class="p">,</span> <span class="n">static_gen</span><span class="p">)</span>
+            <span class="n">circuit</span><span class="o">.</span><span class="n">add_investment</span><span class="p">(</span><span class="n">dev</span><span class="o">.</span><span class="n">Investment</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">static_gen</span><span class="p">,</span>
+                                                  <span class="n">code</span><span class="o">=</span><span class="n">static_gen</span><span class="o">.</span><span class="n">code</span><span class="p">,</span>
+                                                  <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Static generator: &quot;</span> <span class="o">+</span> <span class="n">static_gen</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                                  <span class="n">CAPEX</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">capex</span><span class="p">,</span>
+                                                  <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">))</span>
+            <span class="k">return</span> <span class="n">static_gen</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">CandidateKind</span><span class="o">.</span><span class="n">Battery</span><span class="p">:</span>
+            <span class="c1"># control_mode defaults to V (voltage-controlled, like a PV bus), so voltage support at</span>
+            <span class="c1"># this bus comes for free - no separate sizing is done for it, per the design decision.</span>
+            <span class="n">battery</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">Battery</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Battery @ </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">injection_bus</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                                  <span class="n">P</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">injection_p</span><span class="p">,</span>
+                                  <span class="n">Pmin</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                                  <span class="n">Pmax</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">battery_pmax</span><span class="p">,</span>
+                                  <span class="n">Enom</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">battery_enom</span><span class="p">,</span>
+                                  <span class="n">control_mode</span><span class="o">=</span><span class="n">GeneratorControlMode</span><span class="o">.</span><span class="n">V</span><span class="p">,</span>
+                                  <span class="n">vset</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+                                  <span class="n">active</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">circuit</span><span class="o">.</span><span class="n">add_battery</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">injection_bus</span><span class="p">,</span> <span class="n">battery</span><span class="p">)</span>
+            <span class="n">circuit</span><span class="o">.</span><span class="n">add_investment</span><span class="p">(</span><span class="n">dev</span><span class="o">.</span><span class="n">Investment</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">battery</span><span class="p">,</span>
+                                                  <span class="n">code</span><span class="o">=</span><span class="n">battery</span><span class="o">.</span><span class="n">code</span><span class="p">,</span>
+                                                  <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Battery: &quot;</span> <span class="o">+</span> <span class="n">battery</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                                  <span class="n">CAPEX</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">capex</span><span class="p">,</span>
+                                                  <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">))</span>
+            <span class="k">return</span> <span class="n">battery</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unhandled candidate kind: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="CandidateGenerationResults">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.html#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CandidateGenerationResults</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Results of the candidate-investment generator pipeline.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;base_case_converged&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;base_case_feasible&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;base_loading_report&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;violations&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;candidates&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;verification_report&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;injection_candidates&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;voltage_violations&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;voltage_candidates&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;critical_time_idx&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;critical_time_label&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;n_overloaded_at_critical&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;n_voltage_violated_at_critical&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;voltage_violation_report&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">base_case_converged</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">base_case_feasible</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">base_loading_report</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">violations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ViolationRecord</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">candidates</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ReinforcementCandidate</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">verification_report</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+        <span class="c1"># Static-generator/battery candidates: kept as their own list/track rather than merged into</span>
+        <span class="c1"># ``candidates``. They score in the same unit (MW of overload relief) as new-line/upgrade,</span>
+        <span class="c1"># but are capped at ``options.max_injection_mw`` (tens of MW) while a transmission line&#39;s</span>
+        <span class="c1"># implicit capacity is hundreds to thousands of MW - sharing one ranked list would starve</span>
+        <span class="c1"># them of verification slots regardless of how good a fit they are for their site.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">injection_candidates</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ReinforcementCandidate</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+        <span class="c1"># Voltage screening (base case, always on) and the shunt-reactor candidates it drives.</span>
+        <span class="c1"># Kept as its own list/track rather than merged into ``candidates``: shunt-reactor scores</span>
+        <span class="c1"># are in p.u. (voltage excess) while every other kind scores in MW (overload relief), so a</span>
+        <span class="c1"># single sorted list would let unit scale silently starve one kind of verification slots.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">voltage_violations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">VoltageViolationRecord</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">voltage_candidates</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ReinforcementCandidate</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+        <span class="c1"># Populated only when the generator ran in time-series critical-snapshot mode.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">critical_time_idx</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">critical_time_label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_overloaded_at_critical</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_voltage_violated_at_critical</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">voltage_violation_report</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">base_violations</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">ViolationRecord</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Base-case (N) violations.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">violations</span> <span class="k">if</span> <span class="n">v</span><span class="o">.</span><span class="n">is_base_case</span><span class="p">]</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">n1_violations</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">ViolationRecord</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;N-1 violations.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">violations</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">v</span><span class="o">.</span><span class="n">is_base_case</span><span class="p">]</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">verified_candidates</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">ReinforcementCandidate</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Overload-relief candidates that passed verification: verified with a converged AC power</span>
+<span class="sd">        flow and no new violations introduced. This is the shortlist offered to the user in the GUI.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">candidates</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">verified_ok</span><span class="p">]</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">verified_injection_candidates</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">ReinforcementCandidate</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Injection-relief (static generator/battery) candidates that passed verification: verified</span>
+<span class="sd">        with a converged AC power flow and no new violations introduced.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">injection_candidates</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">verified_ok</span><span class="p">]</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">verified_voltage_candidates</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">ReinforcementCandidate</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Voltage-relief (shunt reactor) candidates that passed verification: verified with a</span>
+<span class="sd">        converged AC power flow and no new violations introduced.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">voltage_candidates</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">verified_ok</span><span class="p">]</span>
+
+<div class="viewcode-block" id="CandidateGenerationResults.summary_text">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.html#VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration.candidate_generation_results.CandidateGenerationResults.summary_text">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">summary_text</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Assemble the textual report shown in the GUI: base-case status, per-branch loading extract,</span>
+<span class="sd">        the N-1 violation list, and the verification outcome for the top candidate(s).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">lines</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+        <span class="c1"># Critical snapshot (only present in time-series mode)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">critical_time_idx</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;=== Critical snapshot (time series) ===&quot;</span><span class="p">)</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Time index: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">critical_time_idx</span><span class="si">}</span><span class="s2">&quot;</span> <span class="o">+</span>
+                        <span class="p">(</span><span class="sa">f</span><span class="s2">&quot; (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">critical_time_label</span><span class="si">}</span><span class="s2">)&quot;</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">critical_time_label</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">))</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Overloaded branches: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">n_overloaded_at_critical</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Voltage-violated buses: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">n_voltage_violated_at_critical</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">voltage_violation_report</span><span class="p">):</span>
+                <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Voltage violations at the critical snapshot (see &#39;Voltage screening&#39; &quot;</span>
+                             <span class="s2">&quot;section below for shunt-reactor candidates):&quot;</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">voltage_violation_report</span><span class="p">:</span>
+                    <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;  &quot;</span> <span class="o">+</span> <span class="n">line</span><span class="p">)</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+
+        <span class="c1"># Step 1: base case</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;=== Base case AC power flow ===&quot;</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Converged: &quot;</span> <span class="o">+</span> <span class="p">(</span><span class="s2">&quot;yes&quot;</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">base_case_converged</span> <span class="k">else</span> <span class="s2">&quot;no&quot;</span><span class="p">))</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Feasible (no base-case overloads): &quot;</span> <span class="o">+</span> <span class="p">(</span><span class="s2">&quot;yes&quot;</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">base_case_feasible</span> <span class="k">else</span> <span class="s2">&quot;no&quot;</span><span class="p">))</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">base_violations</span><span class="p">):</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Base-case overloads:&quot;</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">base_violations</span><span class="p">:</span>
+                <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;  &quot;</span> <span class="o">+</span> <span class="n">v</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+
+        <span class="c1"># Step 2: N-1 screening</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;=== N-1 screening (LODF) ===&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n1_violations</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">n1_violations</span><span class="p">:</span>
+                <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;  &quot;</span> <span class="o">+</span> <span class="n">v</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;  No N-1 overloads found.&quot;</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+
+        <span class="c1"># Step 2: voltage screening (base case, always on)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;=== Voltage screening (base case) ===&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">voltage_violations</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">voltage_violations</span><span class="p">:</span>
+                <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;  &quot;</span> <span class="o">+</span> <span class="n">v</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;  No base-case voltage violations found.&quot;</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+
+        <span class="c1"># Steps 3-4: line/branch-scale overload-relief candidates (new line, upgrade)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;=== Ranked candidates (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">candidates</span><span class="p">)</span><span class="si">}</span><span class="s2">) ===&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">candidates</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;  No candidates generated.&quot;</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+
+        <span class="c1"># Steps 3-4: injection-scale overload-relief candidates (static generator, battery)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;=== Ranked injection-relief candidates (static generator/battery) &quot;</span>
+                     <span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">injection_candidates</span><span class="p">)</span><span class="si">}</span><span class="s2">) ===&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">injection_candidates</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;  No injection-relief candidates generated.&quot;</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+
+        <span class="c1"># Steps 3-4: voltage-relief (shunt reactor) candidates</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;=== Ranked voltage-relief candidates (shunt reactors) (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">voltage_candidates</span><span class="p">)</span><span class="si">}</span><span class="s2">) ===&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">voltage_candidates</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;  No shunt-reactor candidates generated.&quot;</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+
+        <span class="c1"># Step 5: verification</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">verification_report</span><span class="p">):</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;=== Verification (AC PF + N-1 + voltage) ===&quot;</span><span class="p">)</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="s2">&quot;  &quot;</span> <span class="o">+</span> <span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">verification_report</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

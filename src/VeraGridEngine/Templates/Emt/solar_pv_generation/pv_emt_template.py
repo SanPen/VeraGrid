@@ -19,12 +19,12 @@ from VeraGridEngine.Utils.Symbolic.block import Block, Var, Expr, find_name_in_b
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
 from VeraGridEngine.Templates.Emt.converters.converter_emt_template import (
-    _build_pseudo_emt_converter_vsc_block,
-    _build_pseudo_emt_converter_pll_block,
-    _build_pseudo_emt_converter_outer_loop_block,
-    _build_pseudo_emt_converter_inner_loop_block,
-    _build_pseudo_emt_converter_transformer_block,
-    _converter_control_type_code,
+    build_pseudo_emt_converter_vsc_block,
+    build_pseudo_emt_converter_pll_block,
+    build_pseudo_emt_converter_outer_loop_block,
+    build_pseudo_emt_converter_inner_loop_block,
+    build_pseudo_emt_converter_transformer_block,
+    converter_control_type_code,
 )
 
 
@@ -103,20 +103,20 @@ def _build_converter_blocks(vf: VarFactory, name: str) -> tuple[Block, Block, Bl
     :param name: Symbolic model name.
     :return: Tuple with VSC, PLL, outer-loop, inner-loop and AC-interface blocks.
     """
-    vsc_block: Block = _build_pseudo_emt_converter_vsc_block(vf=vf, name=name)
-    pll_block: Block = _build_pseudo_emt_converter_pll_block(vf=vf, name=name)
-    outer_loop_block: Block = _build_pseudo_emt_converter_outer_loop_block(vf=vf, name=name)
-    inner_loop_block: Block = _build_pseudo_emt_converter_inner_loop_block(vf=vf, name=name)
-    transformer_block: Block = _build_pseudo_emt_converter_transformer_block(vf=vf, name=name)
+    vsc_block: Block = build_pseudo_emt_converter_vsc_block(vf=vf, name=name)
+    pll_block: Block = build_pseudo_emt_converter_pll_block(vf=vf, name=name)
+    outer_loop_block: Block = build_pseudo_emt_converter_outer_loop_block(vf=vf, name=name)
+    inner_loop_block: Block = build_pseudo_emt_converter_inner_loop_block(vf=vf, name=name)
+    transformer_block: Block = build_pseudo_emt_converter_transformer_block(vf=vf, name=name)
 
     # A PV generator is a Pac/Qac-controlled converter by construction.  Keep
     # this configuration in the reusable model instead of requiring every
     # runner to rewrite the imported converter's generic Vdc/Qac defaults.
     vsc_block.event_dict[vsc_block.api_obj_mapping[ParamPowerFlowReferenceType.converter_control_mode_1]] = vf.add_const(
-        float(_converter_control_type_code(ConverterControlType.Pac))
+        float(converter_control_type_code(ConverterControlType.Pac))
     )
     vsc_block.event_dict[vsc_block.api_obj_mapping[ParamPowerFlowReferenceType.converter_control_mode_2]] = vf.add_const(
-        float(_converter_control_type_code(ConverterControlType.Qac))
+        float(converter_control_type_code(ConverterControlType.Qac))
     )
 
     return vsc_block, pll_block, outer_loop_block, inner_loop_block, transformer_block

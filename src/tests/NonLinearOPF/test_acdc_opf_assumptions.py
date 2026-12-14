@@ -43,10 +43,10 @@ import pytest
 import VeraGridEngine.api as gce
 from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
 from VeraGridEngine.basic_structures import Logger
-from VeraGridEngine.Simulations.OPF.Formulations.ac_opf_problem import NonLinearOptimalPfProblem
+from VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem import NonLinearOptimalPfProblem
 from VeraGridEngine.Simulations.OPF.ac_opf_worker import run_nonlinear_opf
-from VeraGridEngine.Simulations.PowerFlow.Formulations.pf_generalized_formulation import (
-    PfGeneralizedFormulation)
+from VeraGridEngine.Simulations.PowerFlow.Formulations.pf_full_acdc_with_negative_poles import (
+    PfAcDcWithNegativePoles)
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.newton_raphson_fx import (
     newton_raphson_fx)
 
@@ -67,7 +67,7 @@ def _solve_generalized_pf(grid):
                                    control_taps_phase=True, max_iter=80,
                                    controls_start_tolerance=1e-6)
     nc = gce.compile_numerical_circuit_at(
-        grid, t_idx=None, apply_temperature=False,
+        grid, scn_idx=0, t_idx=None, apply_temperature=False,
         branch_tolerance_mode=gce.BranchImpedanceMode.Specified,
         use_stored_guess=False,
         control_taps_modules=options.control_taps_modules,
@@ -76,10 +76,10 @@ def _solve_generalized_pf(grid):
     island = nc.split_into_islands(consider_hvdc_as_island_links=True)[0]
     logger = Logger()
     qmax, qmin = island.get_reactive_power_limits()
-    problem = PfGeneralizedFormulation(
+    problem = PfAcDcWithNegativePoles(
         V0=island.bus_data.Vbus, S0=island.get_power_injections_pu(),
         I0=island.get_current_injections_pu(),
-        Y0=island.get_admittance_injections_pu(),
+        Y0=-island.get_admittance_injections_pu(),
         Qmin=qmin, Qmax=qmax, nc=island, options=options, logger=logger)
     solution = newton_raphson_fx(problem=problem, tol=options.tolerance,
                                  max_iter=options.max_iter,
@@ -90,12 +90,12 @@ def _solve_generalized_pf(grid):
 
 def _nc(path=OPF_GRID):
     grid = gce.open_file(path)
-    return grid, compile_numerical_circuit_at(grid, t_idx=None)
+    return grid, compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None)
 
 
 def _build_problem(path=OPF_GRID, acopf_mode=gce.AcOpfMode.ACOPFstd):
     """Construct a NonLinearOptimalPfProblem on the AC/DC island"""
-    nc = compile_numerical_circuit_at(gce.open_file(path), t_idx=None)
+    nc = compile_numerical_circuit_at(gce.open_file(path), scn_idx=0, t_idx=None)
     isl = nc.split_into_islands(ignore_single_node_islands=True,
                                 consider_hvdc_as_island_links=True)[0]
     opt = gce.OptimalPowerFlowOptions(ips_method=gce.SolverType.NR,
@@ -106,16 +106,23 @@ def _build_problem(path=OPF_GRID, acopf_mode=gce.AcOpfMode.ACOPFstd):
         voltage_pf=nc.bus_data.Vbus[isl.bus_data.original_idx], logger=Logger())
 
 
-def _problem_at_pf_point(path=OPF_GRID):
-    """OPF problem with state injected from the converged generalized-PF point."""
+def _problem_at_pf_point(path: str = OPF_GRID,
+                         acopf_mode: gce.AcOpfMode = gce.AcOpfMode.ACOPFstd
+                         ) -> tuple[NonLinearOptimalPfProblem, np.ndarray]:
+    """Build an OPF state from a converged generalized power flow.
+
+    :param path: AC/DC grid fixture.
+    :param acopf_mode: Hard constraints or soft operational limits.
+    :return: Formulation and independent packed operating point.
+    """
     grid = gce.open_file(path)
     pfp, sol = _solve_generalized_pf(grid)
     assert bool(sol.converged)
     Vm = np.abs(sol.V)
     Pt = np.asarray(pfp.Pt_vsc)
     Qt = np.asarray(pfp.Qt_vsc)
-    Pf = np.asarray(pfp.Pfp_vsc)
-    p = _build_problem(path)
+    Pf = np.asarray(sol.Pfp_vsc / grid.Sbase)
+    p = _build_problem(path, acopf_mode=acopf_mode)
     p.Vm = Vm.copy()
     p.Va = np.angle(sol.V)
     p.Va[p.dc_bus_idx] = 0.0
@@ -150,7 +157,7 @@ def test_vscs_are_monopolar_ac_dc_coupling():
     """All 4 VSCs: F is a DC bus, T is an AC bus, F_dcn unused (monopolar)."""
     _, nc = _nc()
     is_dc = np.asarray(nc.bus_data.is_dc)
-    vd = nc.vsc_data
+    vd = nc.converter_data
 
     assert vd.nelm == 4
     assert np.all(is_dc[np.asarray(vd.F)])          # from = DC+ bus
@@ -191,7 +198,7 @@ def test_single_island_couples_ac_and_dc_via_vsc():
     d = is_dc[isl.bus_data.original_idx]
     assert int((~d).sum()) == 12          # AC buses present
     assert int(d.sum()) == 5              # DC buses present
-    assert isl.vsc_data.nelm == 4         # VSCs live inside the island
+    assert isl.converter_data.nelm == 4         # VSCs live inside the island
 
 
 def test_dc_ybus_block_is_purely_real():
@@ -263,7 +270,7 @@ def test_dc_bus_generator_qg_excluded():
     grid = gce.open_file(OPF_GRID)
     dc_bus = next(b for b in grid.buses if b.is_dc)
     grid.add_generator(dc_bus, gce.Generator(name='dc_gen', P=5.0, vset=1.0))
-    nc = compile_numerical_circuit_at(grid, t_idx=None)
+    nc = compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None)
     isl = nc.split_into_islands(ignore_single_node_islands=True,
                                 consider_hvdc_as_island_links=True)[0]
     opt = gce.OptimalPowerFlowOptions(ips_method=gce.SolverType.NR)
@@ -307,12 +314,13 @@ def test_vsc_residuals_match_generalized_pf():
     assert abs(g2[p.nbus + p.dc_bus_idx[0]] - 0.037) < 1e-12
 
 
-def test_jacobians_match_finite_difference():
+@pytest.mark.parametrize("acopf_mode", (gce.AcOpfMode.ACOPFstd, gce.AcOpfMode.ACOPFslacks))
+def test_jacobians_match_finite_difference(acopf_mode: gce.AcOpfMode) -> None:
     """
     Every analytic Gx/Hx/fx entry (the new VSC columns/rows, the DC-bus row
     swap, and the untouched AC blocks) matches central finite differences.
     """
-    p, x = _problem_at_pf_point()
+    p, x = _problem_at_pf_point(acopf_mode=acopf_mode)
     lam = np.zeros(p.neq)
     mu = np.zeros(p.nineq)
     p.update(x)
@@ -396,12 +404,18 @@ def test_acdc_opf_converges_end_to_end():
     the VSC results are populated.
     """
     grid = gce.open_file(OPF_GRID_STRESSED)
-    _, sol = _solve_generalized_pf(grid)
+    pf_drv = gce.PowerFlowDriver(
+        grid,
+        gce.PowerFlowOptions(gce.SolverType.LM, control_q=False,
+                             retry_with_other_methods=False,
+                             control_taps_phase=True))
+    pf_drv.run()
     opt = gce.OptimalPowerFlowOptions(
         ips_method=gce.SolverType.NR, ips_tolerance=1e-6, ips_iterations=300,
         acopf_mode=gce.AcOpfMode.ACOPFstd, ips_init_with_pf=True,
-        acopf_v0=sol.V, acopf_S0=sol.Scalc)
-    res = run_nonlinear_opf(grid=grid, opf_options=opt)
+        acopf_v0=pf_drv.results.voltage, acopf_S0=pf_drv.results.Sbus,
+        acopf_pf_converged=bool(pf_drv.results.converged))
+    res = run_nonlinear_opf(grid=grid, opf_options=opt, scn_idx=0)
 
     assert bool(res.converged)
     assert res.error < 1e-6
@@ -415,21 +429,16 @@ def test_acdc_opf_converges_end_to_end():
     assert np.all(res.vsc_It <= 1.0 + 1e-5)
 
 
-def test_vsc_soft_slack_rescues_infeasible_hard_limit():
+def test_vsc_soft_slack_rescues_infeasible_hard_limit() -> None:
     """
     With a very tight VSC rating the hard current limit is infeasible; in
     ACOPFslacks mode the soft slack must engage so that at least one VSC
     loading exceeds 1.0 (the behaviour under test).
 
-    Note this grid is deliberately near-infeasible, and
-    the slacked AC/DC ACOPF on this topology has a degenerate / non-unique
-    feasible region. The interior-point solve is consequently so
-    ill-conditioned that in some builds it will converge (macOS Accelerate),
-    while it will fail in some others. 
-    
-    Convergence is treated as best-effort and
-    only the behavioural intent is asserted. Making the AC/DC slacked ACOPF
-    numerically robust is tracked as separate solver work.
+    The fixed-control PF fails on the stressed loads. Retain its finite
+    voltage guess, but disable the converged-PF multiplier initialization.
+
+    :return: None.
     """
     grid = gce.open_file(OPF_GRID_TIGHT_VSC)
     _, sol = _solve_generalized_pf(grid)
@@ -440,16 +449,13 @@ def test_vsc_soft_slack_rescues_infeasible_hard_limit():
         acopf_mode=gce.AcOpfMode.ACOPFslacks,
         ips_init_with_pf=True,
         acopf_v0=sol.V,
-        acopf_S0=sol.Scalc
+        acopf_S0=sol.Scalc,
+        acopf_pf_converged=bool(sol.converged)
     )
-    res = run_nonlinear_opf(grid=grid, opf_options=opt)
-    if not bool(res.converged):
-        pytest.xfail(
-            "AC/DC slacked ACOPF on this deliberately near-infeasible "
-            f"floating-point-environment dependent (error={float(res.error):.2e}). "
-        )
-    # documented intent: when it converges, the soft slack absorbs an
-    # overload, so at least one VSC loading exceeds 1.0
+    res = run_nonlinear_opf(grid=grid, opf_options=opt, scn_idx=0)
+    assert not bool(sol.converged)
+    assert bool(res.converged), f"Tight-VSC slacked OPF failed: {res.error}"
+    assert res.error < opt.ips_tolerance
     assert np.max(res.vsc_loading) > 1.0
 
 

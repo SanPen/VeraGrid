@@ -8,7 +8,7 @@ import pytest
 from PySide6 import QtWidgets
 
 import VeraGrid.Gui.Diagrams.SchematicWidget.Substation.bus_graphics as bus_graphics_module
-import VeraGrid.Gui.Main.SubClasses.Model.diagrams as diagrams_module
+import VeraGrid.Gui.Diagrams.diagrams_tab as diagrams_module
 import VeraGridEngine.api as vge
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Var
@@ -28,6 +28,7 @@ class FakeSelectionGui:
 
     __slots__ = (
         "circuit",
+        "main_gui",
         "_selected_devices",
         "_selected_buses",
         "info_messages",
@@ -54,6 +55,7 @@ class FakeSelectionGui:
         :return: Nothing.
         """
         self.circuit: vge.MultiCircuit = circuit
+        self.main_gui: FakeSelectionGui = self
         self._selected_devices: List[object] = selected_devices
         self._selected_buses: List[Tuple[int, vge.Bus, object | None]] = selected_buses
         self.info_messages: List[str] = list()
@@ -89,7 +91,7 @@ class FakeSelectionGui:
         :param mode: RMS or EMT mode requested by the public action.
         :return: Nothing.
         """
-        diagrams_module.DiagramsMain._open_dynamic_events_editor(self, mode)
+        diagrams_module.DiagramsTabWidget._open_dynamic_events_editor(self, mode)
 
     def open_dynamic_events(
             self,
@@ -310,7 +312,7 @@ def test_add_selected_to_contingency_creates_group_and_entries(qt_app: object) -
                                              selected_buses=selected_buses)
     diagrams_module.CheckListDialogue = AcceptedCheckListDialogue
 
-    diagrams_module.DiagramsMain.add_selected_to_contingency(gui)
+    diagrams_module.DiagramsTabWidget.add_selected_to_contingency(gui)
 
     assert len(grid.contingency_groups) == 1
     assert len(grid.contingencies) == 2
@@ -349,7 +351,7 @@ def test_add_selected_to_remedial_action_creates_group_and_entries(qt_app: objec
                                              selected_buses=selected_buses)
     diagrams_module.CheckListDialogue = AcceptedCheckListDialogue
 
-    diagrams_module.DiagramsMain.add_selected_to_remedial_action(gui)
+    diagrams_module.DiagramsTabWidget.add_selected_to_remedial_action(gui)
 
     assert len(grid.remedial_action_groups) == 1
     assert len(grid.remedial_actions) == 2
@@ -388,7 +390,7 @@ def test_add_selected_to_investment_creates_group_and_entries(qt_app: object) ->
                                              selected_buses=selected_buses)
     diagrams_module.CheckListDialogue = AcceptedCheckListDialogue
 
-    diagrams_module.DiagramsMain.add_selected_to_investment(gui)
+    diagrams_module.DiagramsTabWidget.add_selected_to_investment(gui)
 
     assert len(grid.investments_groups) == 1
     assert len(grid.investments) == 2
@@ -427,7 +429,7 @@ def test_add_short_circuit_events_creates_faults_for_selected_buses(qt_app: obje
                                              selected_buses=selected_buses)
     diagrams_module.ShortCircuitSelector = AcceptedShortCircuitSelector
 
-    diagrams_module.DiagramsMain.add_short_circuit_events(gui)
+    diagrams_module.DiagramsTabWidget.add_short_circuit_events(gui)
 
     assert len(grid.short_circuit_event) == 2
     assert grid.short_circuit_event[0].device is bus_from
@@ -477,7 +479,7 @@ def test_bus_context_short_circuit_does_not_overwrite_graphic_width(qt_app: obje
 
         def __init__(self, circuit: FakeCircuit) -> None:
             self.w: float = 80.0
-            self.editor: FakeEditor = FakeEditor(circuit=circuit)
+            self._schematic_editor: FakeEditor = FakeEditor(circuit=circuit)
             self.api_object: vge.Bus = vge.Bus(name="BB_14", Vnom=33.0)
 
     circuit = FakeCircuit()
@@ -513,7 +515,7 @@ def test_add_rms_event_to_selected_opens_unified_events_tab(qt_app: object) -> N
     gui: FakeSelectionGui = FakeSelectionGui(circuit=grid,
                                              selected_devices=selected_devices,
                                              selected_buses=selected_buses)
-    diagrams_module.DiagramsMain.add_rms_event_to_selected(gui)
+    diagrams_module.DiagramsTabWidget.add_rms_event_to_selected(gui)
 
     del parameter
     del group
@@ -542,7 +544,7 @@ def test_add_emt_event_to_selected_opens_unified_events_tab(qt_app: object) -> N
     gui: FakeSelectionGui = FakeSelectionGui(circuit=grid,
                                              selected_devices=selected_devices,
                                              selected_buses=selected_buses)
-    diagrams_module.DiagramsMain.add_emt_event_to_selected(gui)
+    diagrams_module.DiagramsTabWidget.add_emt_event_to_selected(gui)
 
     del parameter
     del group

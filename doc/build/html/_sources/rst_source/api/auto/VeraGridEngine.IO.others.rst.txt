@@ -52,14 +52,6 @@ VeraGridEngine.IO.others.plx\_parser module
    :show-inheritance:
    :undoc-members:
 
-VeraGridEngine.IO.others.pow2pp module
---------------------------------------
-
-.. automodule:: VeraGridEngine.IO.others.pow2pp
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
 VeraGridEngine.IO.others.pypsa\_parser module
 ---------------------------------------------
 

@@ -7,9 +7,8 @@ import timeit
 import numpy as np
 import pandas as pd
 from scipy.sparse import csc_matrix as csc
-from scipy import sparse
 from VeraGridEngine.basic_structures import Vec
-from VeraGridEngine.Utils.Sparse.csc import pack_3_by_4, diags
+from VeraGridEngine.Utils.Sparse.csc_numba import csc_mat_vec_ff, csc_transpose
 from VeraGridEngine.enumerations import SparseSolver
 from VeraGridEngine.Simulations.OPF.NumericalMethods.newton_raphson_ips_fx import (
     interior_point_solver as interior_point_solver_fx,
@@ -21,52 +20,22 @@ from VeraGridEngine.Simulations.OPF.NumericalMethods.newton_raphson_ips_fx impor
     has_tail_converged,
     compute_adaptive_sigma,
     get_ips_linear_solver_candidates,
-    solve_kkt_with_fallback,
+    assemble_kkt_system_numba,
+    csc_lsqr_numba,
+    solve_kkt_csc_with_fallback,
     IpsIterationHistory,
     IpsSolution,
 )
 
 
-def build_reduced_kkt_system(fx: Vec,
-                             G: Vec,
-                             H: Vec,
-                             Gx: csc,
-                             Hx: csc,
-                             fxx: csc,
-                             Gxx: csc,
-                             Hxx: csc,
-                             lam: Vec,
-                             mu: Vec,
-                             z_inv,
-                             mu_diag,
-                             barrier_rhs: Vec) -> Tuple[csc, Vec]:
-    """
-    Build the reduced KKT matrix and right-hand side for one primal-dual IPS Newton solve.
-
-    :param fx: Objective Jacobian.
-    :param G: Equality residuals.
-    :param H: Inequality residuals.
-    :param Gx: Equality Jacobian.
-    :param Hx: Inequality Jacobian.
-    :param fxx: Objective Hessian.
-    :param Gxx: Equality Hessian contribution.
-    :param Hxx: Inequality Hessian contribution.
-    :param lam: Equality multipliers.
-    :param mu: Inequality multipliers.
-    :param z_inv: Inverse slack diagonal matrix.
-    :param mu_diag: Multiplier diagonal matrix.
-    :param barrier_rhs: Right-hand side contribution for the complementarity block.
-    :return: ``(jac, rhs)`` reduced KKT system.
-    """
-    Hx_t = Hx.T
-    Gx_t = Gx.T
-    lxx = fxx + Gxx + Hxx
-    m = lxx + Hx_t @ z_inv @ mu_diag @ Hx
-    jac = pack_3_by_4(m.tocsc(), Gx_t.tocsc(), Gx.tocsc())
-    lx = fx + Gx_t @ lam + Hx_t @ mu
-    n = lx + Hx_t @ z_inv @ barrier_rhs
-    rhs = -np.r_[n, G]
-    return jac, rhs
+# Old helper removed in favor of assemble_kkt_system_numba:
+#   Hx_t = Hx.T; Gx_t = Gx.T
+#   lxx = fxx + Gxx + Hxx
+#   m = lxx + Hx_t @ z_inv @ mu_diag @ Hx
+#   jac = pack_3_by_4(m.tocsc(), Gx_t.tocsc(), Gx.tocsc())
+#   lx = fx + Gx_t @ lam + Hx_t @ mu
+#   n = lx + Hx_t @ z_inv @ barrier_rhs
+#   rhs = -np.r_[n, G]
 
 
 def interior_point_solver(problem,
@@ -191,10 +160,18 @@ def interior_point_solver_pc_core(problem,
         fx, Gx, Hx, _, _, _ = problem.get_jacobians_and_hessians(mu=mu, lam=lam, compute_hessians=False)
         z = -H
         z = np.array([1e-2 if zz < 1e-2 else zz for zz in z])
-        z_inv = diags(1.0 / z)
-        mu = gamma * (z_inv @ e)
-        mu_diag = diags(mu)
-        lam = sparse.linalg.lsqr(Gx.T, -fx - Hx.T @ mu.T)[0]
+        # Old formula: z_inv = diags(1.0 / z); mu = gamma * (z_inv @ e)
+        mu = gamma / z
+        # Old formula: lam = sparse.linalg.lsqr(Gx.T, -fx - Hx.T @ mu.T)[0]
+        gx_p_init: np.ndarray = Gx.indptr.astype(np.int32, copy=False)
+        gx_i_init: np.ndarray = Gx.indices.astype(np.int32, copy=False)
+        _, _, gt_p_init, gt_i_init, gt_x_init = csc_transpose(problem.neq, problem.NV, gx_p_init, gx_i_init, Gx.data)
+        hx_p_init: np.ndarray = Hx.indptr.astype(np.int32, copy=False)
+        hx_i_init: np.ndarray = Hx.indices.astype(np.int32, copy=False)
+        _, _, ht_p_init, ht_i_init, ht_x_init = csc_transpose(problem.nineq, problem.NV, hx_p_init, hx_i_init, Hx.data)
+        lsqr_rhs: np.ndarray = -fx - csc_mat_vec_ff(problem.NV, problem.nineq, ht_p_init, ht_i_init, ht_x_init, mu)
+        lam = csc_lsqr_numba(problem.NV, problem.neq, gt_p_init, gt_i_init, gt_x_init,
+                             gx_p_init, gx_i_init, Gx.data, lsqr_rhs)
     else:
         f, G, H = problem.update(x)
         z0 = 1.0
@@ -203,10 +180,8 @@ def interior_point_solver_pc_core(problem,
         lam = np.zeros(problem.neq)
         kk = np.flatnonzero(H < -z0)
         z[kk] = -H[kk]
-        z_inv = diags(1.0 / z)
         kk = np.flatnonzero((gamma / z) > z0)
         mu[kk] = gamma / z[kk]
-        mu_diag = diags(mu)
 
     fx, Gx, Hx, fxx, Gxx, Hxx = problem.get_jacobians_and_hessians(mu=mu, lam=lam, compute_hessians=True)
     Hx_t = Hx.T
@@ -238,7 +213,7 @@ def interior_point_solver_pc_core(problem,
     alphad_history = np.full(max_iter + 1, np.nan, dtype=float)
     step_norm_history = np.full(max_iter + 1, np.nan, dtype=float)
 
-    objective_scale = getattr(problem, "objective_scale", 1.0)
+    objective_scale: float = problem.objective_scale
     feas_cond_evolution[iter_counter] = feas_cond
     error_evolution[0] = error
     objective_history[0] = f / objective_scale
@@ -250,31 +225,49 @@ def interior_point_solver_pc_core(problem,
     alphad_history[0] = 0.0
     step_norm_history[0] = 0.0
     residuals = np.zeros(problem.NV + problem.neq)
-    dlam = None
+    dlam: Vec = np.zeros(problem.neq)
 
     while not converged and iter_counter < max_iter:
-        z_inv = diags(1.0 / z)
-        mu_diag = diags(mu)
-
-        # Predictor: affine-scaling direction with zero centering target.
-        barrier_rhs_aff = mu * H
-        jac, rhs = build_reduced_kkt_system(fx=fx,
-                                            G=G,
-                                            H=H,
-                                            Gx=Gx,
-                                            Hx=Hx,
-                                            fxx=fxx,
-                                            Gxx=Gxx,
-                                            Hxx=Hxx,
-                                            lam=lam,
-                                            mu=mu,
-                                            z_inv=z_inv,
-                                            mu_diag=mu_diag,
-                                            barrier_rhs=barrier_rhs_aff)
-        dxdlam_aff, _, _ = solve_kkt_with_fallback(jac=jac,
-                                                   r=rhs,
-                                                   linear_solver_candidates=linear_solver_candidates,
-                                                   max_stepsize=max_stepsize)
+        # Predictor: affine-scaling direction with zero centering target (gamma=0).
+        n_kkt: int = problem.NV + problem.neq
+        hx_p_32: np.ndarray = Hx.indptr.astype(np.int32, copy=False)
+        hx_i_32: np.ndarray = Hx.indices.astype(np.int32, copy=False)
+        jac_i, jac_p, jac_x, _, _, _, _, _, _, rhs_aff = assemble_kkt_system_numba(
+            problem.NV,
+            problem.neq,
+            problem.nineq,
+            fxx.indptr.astype(np.int32, copy=False),
+            fxx.indices.astype(np.int32, copy=False),
+            fxx.data,
+            Gxx.indptr.astype(np.int32, copy=False),
+            Gxx.indices.astype(np.int32, copy=False),
+            Gxx.data,
+            Hxx.indptr.astype(np.int32, copy=False),
+            Hxx.indices.astype(np.int32, copy=False),
+            Hxx.data,
+            Gx.indptr.astype(np.int32, copy=False),
+            Gx.indices.astype(np.int32, copy=False),
+            Gx.data,
+            hx_p_32,
+            hx_i_32,
+            Hx.data,
+            fx,
+            G,
+            H,
+            lam,
+            mu,
+            z,
+            0.0,
+        )
+        dxdlam_aff, _, _ = solve_kkt_csc_with_fallback(
+            n_kkt=n_kkt,
+            jac_p=jac_p,
+            jac_i=jac_i,
+            jac_x=jac_x,
+            r=rhs_aff,
+            linear_solver_candidates=linear_solver_candidates,
+            max_stepsize=max_stepsize,
+        )
         if dxdlam_aff is None:
             break
 
@@ -282,8 +275,9 @@ def interior_point_solver_pc_core(problem,
         if not np.all(np.isfinite(dx_aff)) or not np.all(np.isfinite(dlam_aff)):
             break
 
-        dz_aff = -H - z - Hx @ dx_aff
-        dmu_aff = -mu + z_inv @ (-mu * dz_aff)
+        # Old formula: dz_aff = -H - z - Hx @ dx_aff; dmu_aff = -mu + z_inv @ (-mu * dz_aff)
+        dz_aff = -H - z - csc_mat_vec_ff(problem.nineq, problem.NV, hx_p_32, hx_i_32, Hx.data, dx_aff)
+        dmu_aff = -mu + (-mu * dz_aff) / z
 
         alpha_p_aff = step_calculation(z, dz_aff, tau=xi)
         alpha_d_aff = step_calculation(mu, dmu_aff, tau=xi)
@@ -301,28 +295,26 @@ def interior_point_solver_pc_core(problem,
             mu_bar = float(np.mean(mu * z))
             sigma_mu = sigma_iter * mu_bar
             corrector_cross = dmu_aff * dz_aff
-            barrier_rhs = sigma_mu * e - corrector_cross + mu * H
+            # Corrector RHS adjusts affine n_vec by Hx^T ((sigma_mu - corrector_cross) / z).
+            _, _, ht_p_32, ht_i_32, ht_x_32 = csc_transpose(problem.nineq, problem.NV, hx_p_32, hx_i_32, Hx.data)
+            corr_shift: Vec = csc_mat_vec_ff(
+                problem.NV, problem.nineq, ht_p_32, ht_i_32, ht_x_32,
+                (sigma_mu - corrector_cross) / z)
+            rhs = rhs_aff.copy()
+            rhs[:problem.NV] -= corr_shift
         else:
             sigma_iter = sigma
-            barrier_rhs = np.zeros(0, dtype=float)
+            rhs = rhs_aff
 
-        jac, rhs = build_reduced_kkt_system(fx=fx,
-                                            G=G,
-                                            H=H,
-                                            Gx=Gx,
-                                            Hx=Hx,
-                                            fxx=fxx,
-                                            Gxx=Gxx,
-                                            Hxx=Hxx,
-                                            lam=lam,
-                                            mu=mu,
-                                            z_inv=z_inv,
-                                            mu_diag=mu_diag,
-                                            barrier_rhs=barrier_rhs)
-        dxdlam, linear_solver_used, linear_residual = solve_kkt_with_fallback(jac=jac,
-                                                                              r=rhs,
-                                                                              linear_solver_candidates=linear_solver_candidates,
-                                                                              max_stepsize=max_stepsize)
+        dxdlam, linear_solver_used, linear_residual = solve_kkt_csc_with_fallback(
+            n_kkt=n_kkt,
+            jac_p=jac_p,
+            jac_i=jac_i,
+            jac_x=jac_x,
+            r=rhs,
+            linear_solver_candidates=linear_solver_candidates,
+            max_stepsize=max_stepsize,
+        )
         if dxdlam is None:
             break
 
@@ -335,9 +327,10 @@ def interior_point_solver_pc_core(problem,
         if np.linalg.norm(np.r_[dx, dlam]) > max_stepsize:
             break
 
-        dz = -H - z - Hx @ dx
+        # Old formula: dz = -H - z - Hx @ dx; dmu = z_inv @ (sigma_mu * e - mu * z - corrector_cross - mu * dz)
+        dz = -H - z - csc_mat_vec_ff(problem.nineq, problem.NV, hx_p_32, hx_i_32, Hx.data, dx)
         if problem.nineq > 0:
-            dmu = z_inv @ (sigma_mu * e - mu * z - corrector_cross - mu * dz)
+            dmu = (sigma_mu * e - mu * z - corrector_cross - mu * dz) / z
         else:
             dmu = np.zeros(0, dtype=float)
 
@@ -455,15 +448,21 @@ def interior_point_solver_pc_core(problem,
         alpha_d=alphad_history[:iter_counter + 1],
         step_norm=step_norm_history[:iter_counter + 1],
     )
-    return IpsSolution(x=x,
-                       error=error,
-                       gamma=gamma,
-                       lam=lam,
-                       dlam=dlam,
-                       mu=mu,
-                       z=z,
-                       residuals=residuals,
-                       converged=converged,
-                       iterations=iter_counter,
-                       error_evolution=error_evolution,
-                       history=history)
+    solution: IpsSolution = IpsSolution(n_x=problem.NV,
+                                        n_eq=problem.neq,
+                                        n_ineq=problem.nineq,
+                                        n_residuals=len(residuals),
+                                        max_iter=max_iter)
+    solution.set_solution(x=x,
+                          error=error,
+                          gamma=gamma,
+                          lam=lam,
+                          dlam=dlam,
+                          mu=mu,
+                          z=z,
+                          residuals=residuals,
+                          converged=converged,
+                          iterations=iter_counter,
+                          error_evolution=error_evolution,
+                          history=history)
+    return solution

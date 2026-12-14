@@ -1,0 +1,970 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dgs.parser.bindings.dgs_logical_actuator_binding &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dgs.parser.bindings.dgs_logical_actuator_binding</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.dgs.parser.bindings.dgs_logical_actuator_binding</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.base.dgselement</span><span class="w"> </span><span class="kn">import</span> <span class="n">DGSElement</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.branches.elmsind</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmSind</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.controls.elmcomp</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmComp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.measurements.stavmea</span><span class="w"> </span><span class="kn">import</span> <span class="n">StaVmea</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.dgs_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">DgsCircuit</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Branches.line</span><span class="w"> </span><span class="kn">import</span> <span class="n">Line</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Branches.series_reactance</span><span class="w"> </span><span class="kn">import</span> <span class="n">SeriesReactance</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Substation.bus</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bus</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.multi_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiCircuit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.parser.blocks.dgs_to_blocks</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ElmCompInstanceEntry</span><span class="p">,</span>
+    <span class="n">extract_elmcomp_direct_instances</span><span class="p">,</span>
+    <span class="n">get_unambiguous_elmcomp_direct_instances</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.parser.bindings.dgs_rms_measurement_binding</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">build_dgs_element_index</span><span class="p">,</span>
+    <span class="n">resolve_terminal_id</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span><span class="p">,</span> <span class="n">heaviside</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic_io</span><span class="w"> </span><span class="kn">import</span> <span class="n">duplicate_block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.procedural_logic</span><span class="w"> </span><span class="kn">import</span> <span class="n">sampled_value</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ParamPowerFlowReferenceType</span><span class="p">,</span>
+    <span class="n">DgsImportField</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.parser.core.dgs_import_metadata</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">DgsImportMetadata</span><span class="p">,</span>
+    <span class="n">get_import_field</span><span class="p">,</span>
+    <span class="n">set_import_field</span><span class="p">,</span>
+    <span class="n">assign_import_template</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_entry_slot_sort_key</span><span class="p">(</span><span class="n">entry</span><span class="p">:</span> <span class="n">ElmCompInstanceEntry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the exported frame order of one direct DGS entry.</span>
+
+<span class="sd">    :param entry: Transient direct root-slot entry.</span>
+<span class="sd">    :return: Source slot index, with absent indices sorted last.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">slot_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">slot_index</span>
+    <span class="k">if</span> <span class="n">slot_index</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">2_147_483_647</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">slot_index</span>
+
+
+<div class="viewcode-block" id="find_common_passive_bus">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_logical_actuator_binding.find_common_passive_bus">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">find_common_passive_bus</span><span class="p">(</span>
+        <span class="n">lines</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Line</span> <span class="o">|</span> <span class="n">SeriesReactance</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Bus</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Find the shared neutral node of one multi-branch passive actuator.</span>
+
+<span class="sd">    :param lines: Passive branches referenced by one logical composite.</span>
+<span class="sd">    :return: Shared or grounded bus, or ``None`` when topology is ambiguous.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">endpoint_counts</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Bus</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">line</span><span class="p">:</span> <span class="n">Line</span> <span class="o">|</span> <span class="n">SeriesReactance</span>
+    <span class="n">endpoint_bus</span><span class="p">:</span> <span class="n">Bus</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">endpoint_bus</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">([</span><span class="n">line</span><span class="o">.</span><span class="n">bus_from</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">bus_to</span><span class="p">]):</span>
+            <span class="n">endpoint_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">endpoint_counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">endpoint_bus</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">endpoint_count</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">endpoint_counts</span><span class="p">[</span><span class="n">endpoint_bus</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">endpoint_counts</span><span class="p">[</span><span class="n">endpoint_bus</span><span class="p">]</span> <span class="o">=</span> <span class="n">endpoint_count</span> <span class="o">+</span> <span class="mi">1</span>
+
+    <span class="n">common_bus</span><span class="p">:</span> <span class="n">Bus</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">common_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">candidate_bus</span><span class="p">:</span> <span class="n">Bus</span>
+    <span class="n">candidate_count</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">candidate_bus</span><span class="p">,</span> <span class="n">candidate_count</span> <span class="ow">in</span> <span class="n">endpoint_counts</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">candidate_bus</span><span class="o">.</span><span class="n">is_grounded</span> <span class="ow">and</span> <span class="n">candidate_count</span> <span class="o">&gt;=</span> <span class="n">common_count</span><span class="p">:</span>
+            <span class="n">common_bus</span> <span class="o">=</span> <span class="n">candidate_bus</span>
+            <span class="n">common_count</span> <span class="o">=</span> <span class="n">candidate_count</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">candidate_count</span> <span class="o">&gt;</span> <span class="n">common_count</span> <span class="ow">and</span> <span class="n">candidate_count</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">common_bus</span> <span class="o">=</span> <span class="n">candidate_bus</span>
+                <span class="n">common_count</span> <span class="o">=</span> <span class="n">candidate_count</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">common_bus</span></div>
+
+
+
+<div class="viewcode-block" id="collect_unique_named_vars">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_logical_actuator_binding.collect_unique_named_vars">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">collect_unique_named_vars</span><span class="p">(</span><span class="n">block</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="n">variable_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Collect UID-distinct variables carrying one exact exported name.</span>
+
+<span class="sd">    :param block: Imported logical controller root.</span>
+<span class="sd">    :param variable_name: Exact PowerFactory interface name.</span>
+<span class="sd">    :return: UID-distinct matching variables.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">matches_by_uid</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">child_block</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">variable_collections</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]]</span>
+    <span class="n">variable_collection</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span>
+    <span class="n">variable</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="k">for</span> <span class="n">child_block</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">():</span>
+        <span class="n">variable_collections</span> <span class="o">=</span> <span class="nb">list</span><span class="p">([</span>
+            <span class="n">child_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">,</span>
+            <span class="n">child_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">,</span>
+            <span class="n">child_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">,</span>
+            <span class="n">child_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">,</span>
+            <span class="nb">list</span><span class="p">(</span><span class="n">child_block</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>
+            <span class="nb">list</span><span class="p">(</span><span class="n">child_block</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>
+            <span class="nb">list</span><span class="p">(</span><span class="n">child_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>
+        <span class="p">])</span>
+        <span class="k">for</span> <span class="n">variable_collection</span> <span class="ow">in</span> <span class="n">variable_collections</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">variable_collection</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">variable_name</span><span class="p">:</span>
+                    <span class="n">matches_by_uid</span><span class="p">[</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">variable</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">matches_by_uid</span><span class="o">.</span><span class="n">values</span><span class="p">())</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_collect_unique_exported_leaf_vars</span><span class="p">(</span>
+        <span class="n">block</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span>
+        <span class="n">variable_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Collect exact interface variables and humanized child-name variants.</span>
+
+<span class="sd">    :param block: Imported logical controller root.</span>
+<span class="sd">    :param variable_name: Exported PowerFactory leaf identifier.</span>
+<span class="sd">    :return: UID-distinct variables with the requested semantic leaf name.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">matches_by_uid</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">child_block</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">variable_collections</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]]</span>
+    <span class="n">variable_collection</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span>
+    <span class="n">variable</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="k">for</span> <span class="n">child_block</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">():</span>
+        <span class="n">variable_collections</span> <span class="o">=</span> <span class="nb">list</span><span class="p">([</span>
+            <span class="n">child_block</span><span class="o">.</span><span class="n">in_vars</span><span class="p">,</span>
+            <span class="n">child_block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">,</span>
+            <span class="n">child_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">,</span>
+            <span class="n">child_block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">,</span>
+            <span class="nb">list</span><span class="p">(</span><span class="n">child_block</span><span class="o">.</span><span class="n">event_dict</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>
+            <span class="nb">list</span><span class="p">(</span><span class="n">child_block</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>
+            <span class="nb">list</span><span class="p">(</span><span class="n">child_block</span><span class="o">.</span><span class="n">init_eqs</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>
+        <span class="p">])</span>
+        <span class="k">for</span> <span class="n">variable_collection</span> <span class="ow">in</span> <span class="n">variable_collections</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">variable_collection</span><span class="p">:</span>
+                <span class="n">is_exact_name</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">variable</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">variable_name</span>
+                <span class="n">is_humanized_child_name</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span>
+                    <span class="s2">&quot;__&quot;</span> <span class="o">+</span> <span class="n">variable_name</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="n">is_exact_name</span> <span class="ow">or</span> <span class="n">is_humanized_child_name</span><span class="p">:</span>
+                    <span class="n">matches_by_uid</span><span class="p">[</span><span class="n">variable</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">variable</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">matches_by_uid</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+
+
+<div class="viewcode-block" id="seed_open_resistive_actuator">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_logical_actuator_binding.seed_open_resistive_actuator">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">seed_open_resistive_actuator</span><span class="p">(</span>
+        <span class="n">block</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span>
+        <span class="n">open_resistance_ohm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Seed an open gated resistor from its exported physical resistance.</span>
+
+<span class="sd">    PowerFactory models can leave ``inc(R)=inc(Rinc)=inc(xR)`` as a neutral</span>
+<span class="sd">    initialization cycle because the physical valve is open. VeraGrid still</span>
+<span class="sd">    needs a deterministic state before that valve first closes. The exported</span>
+<span class="sd">    An enriched DGS carries the physical ``ElmSind.s:Rin`` boundary and that</span>
+<span class="sd">    value has precedence. Older DGS files omit it, so the exported ``Rmax``</span>
+<span class="sd">    runtime equation remains a deterministic compatibility fallback. A late</span>
+<span class="sd">    symbolic seed copies the selected value only after all DGS parameters and</span>
+<span class="sd">    procedural mode selectors have been initialized.</span>
+
+<span class="sd">    :param block: Imported logical controller root.</span>
+<span class="sd">    :param open_resistance_ohm: Optional native open resistance in Ohm.</span>
+<span class="sd">    :return: Whether the complete declared seed was applied.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">maximum_vars</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="n">_collect_unique_exported_leaf_vars</span><span class="p">(</span>
+        <span class="n">block</span><span class="o">=</span><span class="n">block</span><span class="p">,</span>
+        <span class="n">variable_name</span><span class="o">=</span><span class="s2">&quot;Rmax&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">target_vars</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">complete_target_set</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">target_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">target_name</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">([</span><span class="s2">&quot;R&quot;</span><span class="p">,</span> <span class="s2">&quot;Rinc&quot;</span><span class="p">,</span> <span class="s2">&quot;Rx&quot;</span><span class="p">,</span> <span class="s2">&quot;xR&quot;</span><span class="p">]):</span>
+        <span class="n">named_vars</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="n">_collect_unique_exported_leaf_vars</span><span class="p">(</span>
+            <span class="n">block</span><span class="o">=</span><span class="n">block</span><span class="p">,</span>
+            <span class="n">variable_name</span><span class="o">=</span><span class="n">target_name</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">named_vars</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">target_var</span><span class="p">:</span> <span class="n">Var</span>
+            <span class="k">for</span> <span class="n">target_var</span> <span class="ow">in</span> <span class="n">named_vars</span><span class="p">:</span>
+                <span class="n">target_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">target_var</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">complete_target_set</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="n">has_physical_seed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">open_resistance_ohm</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">open_resistance_ohm</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="n">open_resistance_ohm</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">has_physical_seed</span><span class="p">:</span>
+        <span class="n">seed_expression</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">open_resistance_ohm</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">maximum_vars</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">seed_expression</span> <span class="o">=</span> <span class="n">maximum_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">seed_expression</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">if</span> <span class="n">seed_expression</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">complete_target_set</span><span class="p">:</span>
+        <span class="n">target_var</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">for</span> <span class="n">target_var</span> <span class="ow">in</span> <span class="n">target_vars</span><span class="p">:</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">post_init_seed_eqs</span><span class="p">[</span><span class="n">target_var</span><span class="p">]</span> <span class="o">=</span> <span class="n">seed_expression</span>
+            <span class="n">is_initial_resistance</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="n">target_var</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;Rinc&quot;</span>
+                    <span class="ow">or</span> <span class="n">target_var</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;__Rinc&quot;</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">is_initial_resistance</span><span class="p">:</span>
+                <span class="n">child_block</span><span class="p">:</span> <span class="n">Block</span>
+                <span class="k">for</span> <span class="n">child_block</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">():</span>
+                    <span class="k">if</span> <span class="n">target_var</span> <span class="ow">in</span> <span class="n">child_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">:</span>
+                        <span class="c1"># ``inc(Rinc)=R`` is an initialization assignment, not</span>
+                        <span class="c1"># a continuous algebraic equation. Retain the resolved</span>
+                        <span class="c1"># off-state value after the startup pass.</span>
+                        <span class="n">child_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">target_var</span><span class="p">]</span> <span class="o">=</span> <span class="n">seed_expression</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_can_seed_open_resistive_actuator</span><span class="p">(</span>
+        <span class="n">block</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span>
+        <span class="n">open_resistance_ohm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check whether the complete open-resistance seed can be declared.</span>
+
+<span class="sd">    :param block: Imported logical controller root.</span>
+<span class="sd">    :param open_resistance_ohm: Optional coherent physical resistance in Ohm.</span>
+<span class="sd">    :return: Whether every required target and one seed source exist.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">maximum_vars</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="n">_collect_unique_exported_leaf_vars</span><span class="p">(</span>
+        <span class="n">block</span><span class="o">=</span><span class="n">block</span><span class="p">,</span>
+        <span class="n">variable_name</span><span class="o">=</span><span class="s2">&quot;Rmax&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">complete_target_set</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">target_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">target_name</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">([</span><span class="s2">&quot;R&quot;</span><span class="p">,</span> <span class="s2">&quot;Rinc&quot;</span><span class="p">,</span> <span class="s2">&quot;Rx&quot;</span><span class="p">,</span> <span class="s2">&quot;xR&quot;</span><span class="p">]):</span>
+        <span class="n">target_vars</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="n">_collect_unique_exported_leaf_vars</span><span class="p">(</span>
+            <span class="n">block</span><span class="o">=</span><span class="n">block</span><span class="p">,</span>
+            <span class="n">variable_name</span><span class="o">=</span><span class="n">target_name</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">target_vars</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">complete_target_set</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="n">has_physical_seed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">open_resistance_ohm</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">open_resistance_ohm</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="n">open_resistance_ohm</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+    <span class="p">)</span>
+    <span class="n">has_model_seed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">maximum_vars</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">complete_target_set</span> <span class="ow">and</span> <span class="p">(</span><span class="n">has_physical_seed</span> <span class="ow">or</span> <span class="n">has_model_seed</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="prepare_dgs_logical_actuator_topology">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_logical_actuator_binding.prepare_dgs_logical_actuator_topology">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">prepare_dgs_logical_actuator_topology</span><span class="p">(</span>
+        <span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+        <span class="n">dgs_circuit</span><span class="p">:</span> <span class="n">DgsCircuit</span><span class="p">,</span>
+        <span class="n">templates_by_root_dgs_id</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">RmsModelTemplate</span><span class="p">],</span>
+        <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">,</span>
+        <span class="n">import_metadata</span><span class="p">:</span> <span class="n">DgsImportMetadata</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Reconstruct zero-impedance valve placement for logical composites.</span>
+
+<span class="sd">    PowerFactory frames may export valve slots without physical ``ElmValve``</span>
+<span class="sd">    rows. The paired passive branch and voltage-measurement terminals still</span>
+<span class="sd">    define the exact series topology. Replacing the isolated valve-side node by</span>
+<span class="sd">    the measured rail is electrically equivalent once the passive RMS branch</span>
+<span class="sd">    receives the exported gate status.</span>
+
+<span class="sd">    :param circuit: Imported VeraGrid circuit.</span>
+<span class="sd">    :param dgs_circuit: Parsed source DGS tables.</span>
+<span class="sd">    :param templates_by_root_dgs_id: Registered RMS templates by exact root FID.</span>
+<span class="sd">    :param logger: Import diagnostic sink.</span>
+<span class="sd">    :param import_metadata: Shared metadata registry for an owned DGS import.</span>
+<span class="sd">    :return: Number of passive actuator branches prepared for RMS.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">dgs_element_by_id</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">DGSElement</span><span class="p">]</span> <span class="o">=</span> <span class="n">build_dgs_element_index</span><span class="p">(</span>
+        <span class="n">dgs_circuit</span><span class="o">=</span><span class="n">dgs_circuit</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">bus_by_id</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Bus</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">bus</span><span class="p">:</span> <span class="n">Bus</span>
+    <span class="k">for</span> <span class="n">bus</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">buses</span><span class="p">:</span>
+        <span class="n">bus_by_id</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">bus</span><span class="o">.</span><span class="n">idtag</span><span class="p">)]</span> <span class="o">=</span> <span class="n">bus</span>
+
+    <span class="n">line_by_id</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Line</span> <span class="o">|</span> <span class="n">SeriesReactance</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">physical_branch</span><span class="p">:</span> <span class="nb">object</span>
+    <span class="k">for</span> <span class="n">physical_branch</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">get_branches_iter</span><span class="p">(</span>
+            <span class="n">add_vsc</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">add_hvdc</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">add_switch</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">physical_branch</span><span class="p">,</span> <span class="p">(</span><span class="n">Line</span><span class="p">,</span> <span class="n">SeriesReactance</span><span class="p">)):</span>
+            <span class="n">line_by_id</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">physical_branch</span><span class="o">.</span><span class="n">idtag</span><span class="p">)]</span> <span class="o">=</span> <span class="n">physical_branch</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="n">prepared_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">source_root</span><span class="p">:</span> <span class="n">ElmComp</span>
+    <span class="k">for</span> <span class="n">source_root</span> <span class="ow">in</span> <span class="n">dgs_circuit</span><span class="o">.</span><span class="n">elmcomps</span><span class="p">:</span>
+        <span class="n">root_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">source_root</span><span class="o">.</span><span class="n">ID</span><span class="p">)</span>
+        <span class="n">root_template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">templates_by_root_dgs_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+            <span class="n">root_id</span><span class="p">,</span>
+            <span class="kc">None</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+                <span class="nb">isinstance</span><span class="p">(</span><span class="n">root_template</span><span class="p">,</span> <span class="n">RmsModelTemplate</span><span class="p">)</span>
+                <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">source_root</span><span class="o">.</span><span class="n">outserv</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="p">):</span>
+            <span class="n">direct_entries</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ElmCompInstanceEntry</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">get_unambiguous_elmcomp_direct_instances</span><span class="p">(</span>
+                    <span class="n">entries</span><span class="o">=</span><span class="n">extract_elmcomp_direct_instances</span><span class="p">(</span>
+                        <span class="n">circuit</span><span class="o">=</span><span class="n">dgs_circuit</span><span class="p">,</span>
+                        <span class="n">root_element</span><span class="o">=</span><span class="n">source_root</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">passive_entries</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ElmCompInstanceEntry</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="n">voltage_entries</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ElmCompInstanceEntry</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="n">direct_entry</span><span class="p">:</span> <span class="n">ElmCompInstanceEntry</span>
+            <span class="k">for</span> <span class="n">direct_entry</span> <span class="ow">in</span> <span class="n">direct_entries</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">direct_entry</span><span class="o">.</span><span class="n">element_kind</span> <span class="o">==</span> <span class="s2">&quot;ElmSind&quot;</span><span class="p">:</span>
+                    <span class="n">passive_entries</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">direct_entry</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">direct_entry</span><span class="o">.</span><span class="n">element_kind</span> <span class="o">==</span> <span class="s2">&quot;StaVmea&quot;</span><span class="p">:</span>
+                        <span class="n">voltage_entries</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">direct_entry</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+
+            <span class="n">passive_entries</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="n">_entry_slot_sort_key</span><span class="p">)</span>
+            <span class="n">voltage_entries</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="n">_entry_slot_sort_key</span><span class="p">)</span>
+            <span class="n">passive_lines</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Line</span> <span class="o">|</span> <span class="n">SeriesReactance</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="n">passive_entry</span><span class="p">:</span> <span class="n">ElmCompInstanceEntry</span>
+            <span class="k">for</span> <span class="n">passive_entry</span> <span class="ow">in</span> <span class="n">passive_entries</span><span class="p">:</span>
+                <span class="n">passive_source_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">passive_entry</span><span class="o">.</span><span class="n">element_id</span>
+                <span class="n">passive_line</span><span class="p">:</span> <span class="n">Line</span> <span class="o">|</span> <span class="n">SeriesReactance</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="n">line_by_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">passive_source_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">passive_source_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                    <span class="k">else</span> <span class="kc">None</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="n">passive_line</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">passive_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">passive_line</span><span class="p">)</span>
+
+            <span class="n">common_bus</span><span class="p">:</span> <span class="n">Bus</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">find_common_passive_bus</span><span class="p">(</span><span class="n">lines</span><span class="o">=</span><span class="n">passive_lines</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span>
+                    <span class="n">common_bus</span> <span class="ow">is</span> <span class="kc">None</span>
+                    <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">passive_lines</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+                    <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">passive_lines</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">passive_entries</span><span class="p">)</span>
+                    <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">passive_lines</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">voltage_entries</span><span class="p">)</span>
+            <span class="p">):</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">passive_entries</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
+                        <span class="n">msg</span><span class="o">=</span><span class="s2">&quot;DGS logical actuator topology is ambiguous&quot;</span><span class="p">,</span>
+                        <span class="n">device</span><span class="o">=</span><span class="n">source_root</span><span class="o">.</span><span class="n">loc_name</span><span class="p">,</span>
+                        <span class="n">value</span><span class="o">=</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">&quot;lines=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">passive_lines</span><span class="p">)</span><span class="si">}</span><span class="s2">, &quot;</span>
+                            <span class="sa">f</span><span class="s2">&quot;meters=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">voltage_entries</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+                        <span class="p">),</span>
+                        <span class="n">expected_value</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;ElmSind=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">passive_entries</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">rail_buses</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Bus</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span>
+                    <span class="kc">None</span> <span class="k">for</span> <span class="n">passive_line</span> <span class="ow">in</span> <span class="n">passive_lines</span>
+                <span class="p">)</span>
+                <span class="n">open_resistance_by_pair</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span>
+                    <span class="kc">None</span> <span class="k">for</span> <span class="n">passive_line</span> <span class="ow">in</span> <span class="n">passive_lines</span>
+                <span class="p">)</span>
+                <span class="n">topology_is_complete</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="n">root_open_resistance_ohm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="n">resistance_is_coherent</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="n">physical_resistance_declared</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="n">legacy_resistance_omitted</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="n">template_gate_vars</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="n">collect_unique_named_vars</span><span class="p">(</span>
+                    <span class="n">block</span><span class="o">=</span><span class="n">root_template</span><span class="o">.</span><span class="n">block</span><span class="p">,</span>
+                    <span class="n">variable_name</span><span class="o">=</span><span class="s2">&quot;gate&quot;</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="n">template_resistance_vars</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="n">collect_unique_named_vars</span><span class="p">(</span>
+                    <span class="n">block</span><span class="o">=</span><span class="n">root_template</span><span class="o">.</span><span class="n">block</span><span class="p">,</span>
+                    <span class="n">variable_name</span><span class="o">=</span><span class="s2">&quot;R&quot;</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="p">(</span>
+                        <span class="nb">len</span><span class="p">(</span><span class="n">template_gate_vars</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+                        <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">template_resistance_vars</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+                <span class="p">):</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">topology_is_complete</span> <span class="o">=</span> <span class="kc">False</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
+                        <span class="n">msg</span><span class="o">=</span><span class="s2">&quot;DGS logical actuator controller interface is incomplete&quot;</span><span class="p">,</span>
+                        <span class="n">device</span><span class="o">=</span><span class="n">root_id</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="n">pair_index</span><span class="p">:</span> <span class="nb">int</span>
+                <span class="k">for</span> <span class="n">pair_index</span><span class="p">,</span> <span class="n">passive_line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">passive_lines</span><span class="p">):</span>
+                    <span class="n">passive_source_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">passive_entries</span><span class="p">[</span>
+                        <span class="n">pair_index</span>
+                    <span class="p">]</span><span class="o">.</span><span class="n">element_id</span>
+                    <span class="n">passive_source_element</span><span class="p">:</span> <span class="n">DGSElement</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+                        <span class="n">dgs_element_by_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">passive_source_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">passive_source_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                        <span class="k">else</span> <span class="kc">None</span>
+                    <span class="p">)</span>
+                    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">passive_source_element</span><span class="p">,</span> <span class="n">ElmSind</span><span class="p">):</span>
+                        <span class="k">if</span> <span class="n">passive_source_element</span><span class="o">.</span><span class="n">initial_resistance_column_declared</span><span class="p">:</span>
+                            <span class="n">physical_resistance_declared</span> <span class="o">=</span> <span class="kc">True</span>
+                            <span class="k">if</span> <span class="p">(</span>
+                                    <span class="n">passive_source_element</span><span class="o">.</span><span class="n">Rin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                                    <span class="ow">and</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">passive_source_element</span><span class="o">.</span><span class="n">Rin</span><span class="p">)</span>
+                                    <span class="ow">and</span> <span class="n">passive_source_element</span><span class="o">.</span><span class="n">Rin</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+                            <span class="p">):</span>
+                                <span class="n">pair_resistance_ohm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
+                                    <span class="n">passive_source_element</span><span class="o">.</span><span class="n">Rin</span>
+                                <span class="p">)</span>
+                                <span class="n">open_resistance_by_pair</span><span class="p">[</span><span class="n">pair_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">pair_resistance_ohm</span>
+                                <span class="k">if</span> <span class="n">root_open_resistance_ohm</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                                    <span class="n">root_open_resistance_ohm</span> <span class="o">=</span> <span class="n">pair_resistance_ohm</span>
+                                <span class="k">else</span><span class="p">:</span>
+                                    <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span>
+                                            <span class="n">root_open_resistance_ohm</span><span class="p">,</span>
+                                            <span class="n">pair_resistance_ohm</span><span class="p">,</span>
+                                            <span class="n">rel_tol</span><span class="o">=</span><span class="mf">1.0e-12</span><span class="p">,</span>
+                                            <span class="n">abs_tol</span><span class="o">=</span><span class="mf">1.0e-12</span><span class="p">,</span>
+                                    <span class="p">):</span>
+                                        <span class="k">pass</span>
+                                    <span class="k">else</span><span class="p">:</span>
+                                        <span class="n">resistance_is_coherent</span> <span class="o">=</span> <span class="kc">False</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="n">topology_is_complete</span> <span class="o">=</span> <span class="kc">False</span>
+                                <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
+                                    <span class="n">msg</span><span class="o">=</span><span class="s2">&quot;DGS logical actuator has invalid physical open resistance&quot;</span><span class="p">,</span>
+                                    <span class="n">device</span><span class="o">=</span><span class="n">passive_source_id</span><span class="p">,</span>
+                                    <span class="n">value</span><span class="o">=</span><span class="n">passive_source_element</span><span class="o">.</span><span class="n">Rin</span><span class="p">,</span>
+                                <span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">legacy_resistance_omitted</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">topology_is_complete</span> <span class="o">=</span> <span class="kc">False</span>
+                        <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
+                            <span class="n">msg</span><span class="o">=</span><span class="s2">&quot;DGS logical actuator physical source could not be resolved&quot;</span><span class="p">,</span>
+                            <span class="n">device</span><span class="o">=</span><span class="n">passive_source_id</span><span class="p">,</span>
+                        <span class="p">)</span>
+
+                    <span class="n">voltage_source_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">voltage_entries</span><span class="p">[</span>
+                        <span class="n">pair_index</span>
+                    <span class="p">]</span><span class="o">.</span><span class="n">element_id</span>
+                    <span class="n">voltage_meter</span><span class="p">:</span> <span class="n">DGSElement</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+                        <span class="n">dgs_element_by_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">voltage_source_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">voltage_source_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                        <span class="k">else</span> <span class="kc">None</span>
+                    <span class="p">)</span>
+                    <span class="n">terminal_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+                        <span class="n">resolve_terminal_id</span><span class="p">(</span>
+                            <span class="n">pointer_id</span><span class="o">=</span><span class="n">voltage_meter</span><span class="o">.</span><span class="n">pbusbar</span><span class="p">,</span>
+                            <span class="n">dgs_element_by_id</span><span class="o">=</span><span class="n">dgs_element_by_id</span><span class="p">,</span>
+                        <span class="p">)</span>
+                        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">voltage_meter</span><span class="p">,</span> <span class="n">StaVmea</span><span class="p">)</span>
+                        <span class="k">else</span> <span class="kc">None</span>
+                    <span class="p">)</span>
+                    <span class="n">rail_bus</span><span class="p">:</span> <span class="n">Bus</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+                        <span class="n">bus_by_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">terminal_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">terminal_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                        <span class="k">else</span> <span class="kc">None</span>
+                    <span class="p">)</span>
+                    <span class="k">if</span> <span class="n">rail_bus</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">topology_is_complete</span> <span class="o">=</span> <span class="kc">False</span>
+                        <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
+                            <span class="n">msg</span><span class="o">=</span><span class="s2">&quot;DGS logical actuator rail could not be resolved&quot;</span><span class="p">,</span>
+                            <span class="n">device</span><span class="o">=</span><span class="n">passive_line</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                            <span class="n">value</span><span class="o">=</span><span class="n">voltage_source_id</span><span class="p">,</span>
+                        <span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">rail_buses</span><span class="p">[</span><span class="n">pair_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">rail_bus</span>
+                        <span class="k">if</span> <span class="p">(</span>
+                                <span class="n">passive_line</span><span class="o">.</span><span class="n">bus_from</span> <span class="ow">is</span> <span class="n">common_bus</span>
+                                <span class="ow">or</span> <span class="n">passive_line</span><span class="o">.</span><span class="n">bus_to</span> <span class="ow">is</span> <span class="n">common_bus</span>
+                        <span class="p">):</span>
+                            <span class="k">pass</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">topology_is_complete</span> <span class="o">=</span> <span class="kc">False</span>
+                            <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
+                                <span class="n">msg</span><span class="o">=</span><span class="s2">&quot;DGS passive actuator does not touch the shared node&quot;</span><span class="p">,</span>
+                                <span class="n">device</span><span class="o">=</span><span class="n">passive_line</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                <span class="n">value</span><span class="o">=</span><span class="n">root_id</span><span class="p">,</span>
+                            <span class="p">)</span>
+                        <span class="n">existing_template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+                            <span class="n">passive_line</span><span class="o">.</span><span class="n">rms_template</span>
+                        <span class="p">)</span>
+                        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">existing_template</span><span class="p">,</span> <span class="n">RmsModelTemplate</span><span class="p">):</span>
+                            <span class="k">if</span> <span class="n">passive_line</span><span class="o">.</span><span class="n">bus_from</span> <span class="ow">is</span> <span class="n">common_bus</span><span class="p">:</span>
+                                <span class="n">future_voltage_base_kv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
+                                    <span class="n">passive_line</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span>
+                                <span class="p">)</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="n">future_voltage_base_kv</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">rail_bus</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span>
+                            <span class="n">branch_plan</span><span class="p">:</span> <span class="n">DgsLogicalActuatorBranchBindingPlan</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+                                <span class="n">build_logical_actuator_branch_plan</span><span class="p">(</span>
+                                    <span class="n">line</span><span class="o">=</span><span class="n">passive_line</span><span class="p">,</span>
+                                    <span class="n">circuit</span><span class="o">=</span><span class="n">circuit</span><span class="p">,</span>
+                                    <span class="n">voltage_base_kv</span><span class="o">=</span><span class="n">future_voltage_base_kv</span><span class="p">,</span>
+                                    <span class="n">import_metadata</span><span class="o">=</span><span class="n">import_metadata</span><span class="p">,</span>
+                                <span class="p">)</span>
+                            <span class="p">)</span>
+                            <span class="k">if</span> <span class="n">branch_plan</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                                <span class="n">topology_is_complete</span> <span class="o">=</span> <span class="kc">False</span>
+                                <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
+                                    <span class="n">msg</span><span class="o">=</span><span class="s2">&quot;DGS logical actuator branch interface is incomplete&quot;</span><span class="p">,</span>
+                                    <span class="n">device</span><span class="o">=</span><span class="n">passive_line</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                    <span class="n">value</span><span class="o">=</span><span class="n">root_id</span><span class="p">,</span>
+                                <span class="p">)</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="k">pass</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">topology_is_complete</span> <span class="o">=</span> <span class="kc">False</span>
+                            <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
+                                <span class="n">msg</span><span class="o">=</span><span class="s2">&quot;DGS passive actuator has no RMS template&quot;</span><span class="p">,</span>
+                                <span class="n">device</span><span class="o">=</span><span class="n">passive_line</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                <span class="n">value</span><span class="o">=</span><span class="n">root_id</span><span class="p">,</span>
+                            <span class="p">)</span>
+
+                <span class="k">if</span> <span class="n">resistance_is_coherent</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">topology_is_complete</span> <span class="o">=</span> <span class="kc">False</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
+                        <span class="n">msg</span><span class="o">=</span><span class="s2">&quot;DGS logical actuator has conflicting physical open resistances&quot;</span><span class="p">,</span>
+                        <span class="n">device</span><span class="o">=</span><span class="n">root_id</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="k">if</span> <span class="n">physical_resistance_declared</span> <span class="ow">and</span> <span class="n">legacy_resistance_omitted</span><span class="p">:</span>
+                    <span class="n">topology_is_complete</span> <span class="o">=</span> <span class="kc">False</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
+                        <span class="n">msg</span><span class="o">=</span><span class="s2">&quot;DGS logical actuator mixes enriched and legacy resistance evidence&quot;</span><span class="p">,</span>
+                        <span class="n">device</span><span class="o">=</span><span class="n">root_id</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">if</span> <span class="n">_can_seed_open_resistive_actuator</span><span class="p">(</span>
+                        <span class="n">block</span><span class="o">=</span><span class="n">root_template</span><span class="o">.</span><span class="n">block</span><span class="p">,</span>
+                        <span class="n">open_resistance_ohm</span><span class="o">=</span><span class="n">root_open_resistance_ohm</span><span class="p">,</span>
+                <span class="p">):</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">topology_is_complete</span> <span class="o">=</span> <span class="kc">False</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
+                        <span class="n">msg</span><span class="o">=</span><span class="s2">&quot;DGS logical actuator controller seed is incomplete&quot;</span><span class="p">,</span>
+                        <span class="n">device</span><span class="o">=</span><span class="n">root_id</span><span class="p">,</span>
+                    <span class="p">)</span>
+
+                <span class="k">if</span> <span class="n">topology_is_complete</span><span class="p">:</span>
+                    <span class="k">for</span> <span class="n">pair_index</span><span class="p">,</span> <span class="n">passive_line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">passive_lines</span><span class="p">):</span>
+                        <span class="n">rail_bus</span> <span class="o">=</span> <span class="n">rail_buses</span><span class="p">[</span><span class="n">pair_index</span><span class="p">]</span>
+                        <span class="n">existing_template</span> <span class="o">=</span> <span class="n">passive_line</span><span class="o">.</span><span class="n">rms_template</span>
+                        <span class="k">if</span> <span class="p">(</span>
+                                <span class="n">rail_bus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                                <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">existing_template</span><span class="p">,</span> <span class="n">RmsModelTemplate</span><span class="p">)</span>
+                        <span class="p">):</span>
+                            <span class="k">if</span> <span class="n">passive_line</span><span class="o">.</span><span class="n">bus_from</span> <span class="ow">is</span> <span class="n">common_bus</span><span class="p">:</span>
+                                <span class="n">passive_line</span><span class="o">.</span><span class="n">bus_to</span> <span class="o">=</span> <span class="n">rail_bus</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="n">passive_line</span><span class="o">.</span><span class="n">bus_from</span> <span class="o">=</span> <span class="n">rail_bus</span>
+
+                            <span class="c1"># The first shell was connected to the source&#39;s</span>
+                            <span class="c1"># valve-side placeholder bus. Reassigning the same</span>
+                            <span class="c1"># template reconnects it to the resolved rail.</span>
+                            <span class="n">assign_import_template</span><span class="p">(</span><span class="n">passive_line</span><span class="p">,</span> <span class="n">existing_template</span><span class="p">)</span>
+
+                            <span class="c1"># The retained impedance is only one part of the</span>
+                            <span class="c1"># PowerFactory valve-plus-impedance assembly. An</span>
+                            <span class="c1"># exported in-service ElmSind must therefore not</span>
+                            <span class="c1"># enter the static power flow by itself when the</span>
+                            <span class="c1"># omitted ElmValve is open. Keep the physical shell</span>
+                            <span class="c1"># out of the static admittance matrix. The DAE RMS</span>
+                            <span class="c1"># formulation compiles every non-empty branch model,</span>
+                            <span class="c1"># where gate and resistance are projected from the</span>
+                            <span class="c1"># logical controller.</span>
+                            <span class="n">passive_line</span><span class="o">.</span><span class="n">active</span> <span class="o">=</span> <span class="kc">False</span>
+                            <span class="n">passive_line</span><span class="o">.</span><span class="n">active_prof</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+                            <span class="n">set_import_field</span><span class="p">(</span>
+                                <span class="n">passive_line</span><span class="o">.</span><span class="n">rms_model</span><span class="p">,</span>
+                                <span class="n">DgsImportField</span><span class="o">.</span><span class="n">DGS_LOGICAL_ACTUATOR_ROOT_ID</span><span class="p">,</span>
+                                <span class="n">root_id</span><span class="p">,</span>
+                                <span class="n">import_metadata</span><span class="p">,</span>
+                            <span class="p">)</span>
+                            <span class="n">pair_resistance_ohm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+                                <span class="n">open_resistance_by_pair</span><span class="p">[</span><span class="n">pair_index</span><span class="p">]</span>
+                            <span class="p">)</span>
+                            <span class="n">set_import_field</span><span class="p">(</span>
+                                <span class="n">passive_line</span><span class="o">.</span><span class="n">rms_model</span><span class="p">,</span>
+                                <span class="n">DgsImportField</span><span class="o">.</span><span class="n">DGS_OPEN_RESISTANCE_OHM</span><span class="p">,</span>
+                                <span class="n">pair_resistance_ohm</span><span class="p">,</span>
+                                <span class="n">import_metadata</span><span class="p">,</span>
+                            <span class="p">)</span>
+                            <span class="n">prepared_count</span> <span class="o">+=</span> <span class="mi">1</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">prepared_count</span></div>
+
+
+
+<div class="viewcode-block" id="DgsLogicalActuatorBranchBindingPlan">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_logical_actuator_binding.DgsLogicalActuatorBranchBindingPlan">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsLogicalActuatorBranchBindingPlan</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Hold one validated, transient branch-binding operation.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;line&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;status_owner&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;status_var&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;resistance_parameter&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;resistance_owner&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;inductance_parameter&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;inductance_owner&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;impedance_base_ohm&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;inductance_pu_seconds&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">line</span><span class="p">:</span> <span class="n">Line</span> <span class="o">|</span> <span class="n">SeriesReactance</span><span class="p">,</span>
+            <span class="n">status_owner</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span>
+            <span class="n">status_var</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+            <span class="n">resistance_parameter</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span>
+            <span class="n">resistance_owner</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span>
+            <span class="n">inductance_parameter</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">inductance_owner</span><span class="p">:</span> <span class="n">Block</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">impedance_base_ohm</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+            <span class="n">inductance_pu_seconds</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create one plan after every referenced owner has been resolved.</span>
+
+<span class="sd">        :param line: Final physical actuator branch.</span>
+<span class="sd">        :param status_owner: Block owning the conduction event variable.</span>
+<span class="sd">        :param status_var: Exact conduction event variable.</span>
+<span class="sd">        :param resistance_parameter: Exact static resistance parameter.</span>
+<span class="sd">        :param resistance_owner: Block owning the resistance parameter.</span>
+<span class="sd">        :param inductance_parameter: Optional exact inductance parameter.</span>
+<span class="sd">        :param inductance_owner: Optional block owning the inductance parameter.</span>
+<span class="sd">        :param impedance_base_ohm: Branch impedance base in Ohm.</span>
+<span class="sd">        :param inductance_pu_seconds: Optional RMS inductance coefficient.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">line</span><span class="p">:</span> <span class="n">Line</span> <span class="o">|</span> <span class="n">SeriesReactance</span> <span class="o">=</span> <span class="n">line</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">status_owner</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">status_owner</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">status_var</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">status_var</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">resistance_parameter</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">resistance_parameter</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">resistance_owner</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">resistance_owner</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">inductance_parameter</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">inductance_parameter</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">inductance_owner</span><span class="p">:</span> <span class="n">Block</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">inductance_owner</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">impedance_base_ohm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">impedance_base_ohm</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">inductance_pu_seconds</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">inductance_pu_seconds</span></div>
+
+
+
+<div class="viewcode-block" id="build_logical_actuator_branch_plan">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.bindings.html#VeraGridEngine.IO.dgs.parser.bindings.dgs_logical_actuator_binding.build_logical_actuator_branch_plan">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_logical_actuator_branch_plan</span><span class="p">(</span>
+        <span class="n">line</span><span class="p">:</span> <span class="n">Line</span> <span class="o">|</span> <span class="n">SeriesReactance</span><span class="p">,</span>
+        <span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+        <span class="n">voltage_base_kv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">import_metadata</span><span class="p">:</span> <span class="n">DgsImportMetadata</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DgsLogicalActuatorBranchBindingPlan</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolve one complete branch plan without changing the circuit.</span>
+
+<span class="sd">    :param line: Prepared physical actuator branch.</span>
+<span class="sd">    :param circuit: Circuit providing RMS system bases.</span>
+<span class="sd">    :param voltage_base_kv: Optional post-topology voltage base.</span>
+<span class="sd">    :param import_metadata: Shared metadata registry for an owned DGS import.</span>
+<span class="sd">    :return: Complete transient plan or ``None`` when evidence is incomplete.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">branch_model</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">rms_model</span>
+    <span class="n">status_owners</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Block</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">status_vars</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">child_block</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="n">event_var</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="k">for</span> <span class="n">child_block</span> <span class="ow">in</span> <span class="n">branch_model</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">event_var</span> <span class="ow">in</span> <span class="n">child_block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">event_var</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;u&quot;</span><span class="p">:</span>
+                <span class="n">status_owners</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child_block</span><span class="p">)</span>
+                <span class="n">status_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">event_var</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+    <span class="c1"># Template parameters belong to their declaring child, before attachment</span>
+    <span class="c1"># has normalized any root mappings. Resolve the exact typed mapping there.</span>
+    <span class="n">resistance_parameters</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">inductance_parameters</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">child_block</span> <span class="ow">in</span> <span class="n">branch_model</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">():</span>
+        <span class="n">mapped_resistance</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">child_block</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">r</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">mapped_inductance</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">child_block</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+            <span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">dc_line_l_pu_seconds</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">mapped_resistance</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">resistance_parameters</span><span class="p">[</span><span class="n">mapped_resistance</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">mapped_resistance</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">mapped_inductance</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">inductance_parameters</span><span class="p">[</span><span class="n">mapped_inductance</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">mapped_inductance</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">resistance_parameter</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">resistance_parameters</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">resistance_parameters</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
+    <span class="n">resistance_owners</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Block</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">resistance_parameter</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">child_block</span> <span class="ow">in</span> <span class="n">branch_model</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">resistance_parameter</span> <span class="ow">in</span> <span class="n">child_block</span><span class="o">.</span><span class="n">parameters</span><span class="p">:</span>
+                <span class="n">resistance_owners</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child_block</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+    <span class="n">inductance_parameter</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">inductance_parameters</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">inductance_parameters</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
+    <span class="n">inductance_owners</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Block</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">inductance_parameter</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">child_block</span> <span class="ow">in</span> <span class="n">branch_model</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">inductance_parameter</span> <span class="ow">in</span> <span class="n">child_block</span><span class="o">.</span><span class="n">parameters</span><span class="p">:</span>
+                <span class="n">inductance_owners</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child_block</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+    <span class="n">sbase</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">Sbase</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">voltage_base_kv</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">effective_voltage_base_kv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">bus_from</span><span class="o">.</span><span class="n">Vnom</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">effective_voltage_base_kv</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">voltage_base_kv</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">sbase</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">effective_voltage_base_kv</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">impedance_base_ohm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">effective_voltage_base_kv</span> <span class="o">*</span> <span class="n">effective_voltage_base_kv</span> <span class="o">/</span> <span class="n">sbase</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">impedance_base_ohm</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="k">if</span> <span class="n">inductance_parameter</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">inductance_owner</span><span class="p">:</span> <span class="n">Block</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">inductance_pu_seconds</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">inductance_is_complete</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">inductance_owners</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">inductance_owner</span> <span class="o">=</span> <span class="n">inductance_owners</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">Line</span><span class="p">):</span>
+                <span class="n">inductance_pu_seconds</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
+                    <span class="n">line</span><span class="o">.</span><span class="n">dc_series_inductance_pu_seconds</span>
+                <span class="p">)</span>
+                <span class="n">inductance_is_complete</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">frequency_base_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">fBase</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">frequency_base_hz</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="n">inductance_pu_seconds</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">X</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span>
+                        <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">frequency_base_hz</span>
+                    <span class="p">)</span>
+                    <span class="n">inductance_is_complete</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">inductance_pu_seconds</span> <span class="o">=</span> <span class="kc">None</span>
+                    <span class="n">inductance_is_complete</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">inductance_owner</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="n">inductance_pu_seconds</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="n">inductance_is_complete</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">if</span> <span class="p">(</span>
+            <span class="ow">not</span> <span class="n">branch_model</span><span class="o">.</span><span class="n">empty</span><span class="p">()</span>
+            <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">status_owners</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+            <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">status_vars</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+            <span class="ow">and</span> <span class="n">resistance_parameter</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">resistance_owners</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+            <span class="ow">and</span> <span class="n">impedance_base_ohm</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+            <span class="ow">and</span> <span class="n">inductance_is_complete</span>
+    <span class="p">):</span>
+        <span class="k">return</span> <span class="n">DgsLogicalActuatorBranchBindingPlan</span><span class="p">(</span>
+            <span class="n">line</span><span class="o">=</span><span class="n">line</span><span class="p">,</span>
+            <span class="n">status_owner</span><span class="o">=</span><span class="n">status_owners</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+            <span class="n">status_var</span><span class="o">=</span><span class="n">status_vars</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+            <span class="n">resistance_parameter</span><span class="o">=</span><span class="n">resistance_parameter</span><span class="p">,</span>
+            <span class="n">resistance_owner</span><span class="o">=</span><span class="n">resistance_owners</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+            <span class="n">inductance_parameter</span><span class="o">=</span><span class="n">inductance_parameter</span><span class="p">,</span>
+            <span class="n">inductance_owner</span><span class="o">=</span><span class="n">inductance_owner</span><span class="p">,</span>
+            <span class="n">impedance_base_ohm</span><span class="o">=</span><span class="n">impedance_base_ohm</span><span class="p">,</span>
+            <span class="n">inductance_pu_seconds</span><span class="o">=</span><span class="n">inductance_pu_seconds</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

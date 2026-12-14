@@ -7,16 +7,38 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_bundle import build_jmarti_fit_bundle
+from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_model_data import (
+    JMartiDiscretization as NeutralJMartiDiscretization,
+    JMartiFitBundle as NeutralJMartiFitBundle,
+    JMartiModeDelayEstimate as NeutralJMartiModeDelayEstimate,
+    JMartiModePassivityReport as NeutralJMartiModePassivityReport,
+    JMartiModeRuntimeData as NeutralJMartiModeRuntimeData,
+    JMartiPassivityReport as NeutralJMartiPassivityReport,
+    JMartiRationalModeFit as NeutralJMartiRationalModeFit,
+    JMartiRuntimeData as NeutralJMartiRuntimeData,
+)
+from VeraGridEngine.Simulations.EMT import JMARTI_Sim
+from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_bundle import JMartiFitBundle, build_jmarti_fit_bundle
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_options import JMartiFitOptions
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_frequency_samples import build_jmarti_frequency_samples
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_loewner_seed import build_jmarti_mode_loewner_seed
-from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_modal_processing import build_jmarti_modal_samples
-from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_modal_processing import estimate_jmarti_mode_delays
-from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_passivity import evaluate_jmarti_passivity_report
-from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_runtime_data import build_jmarti_runtime_data
-from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_runtime_data import JMartiDiscretization, JMartiModeRuntimeData, JMartiRuntimeData
-from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_vector_fit import build_jmarti_mode_vector_fit
+from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_modal_processing import (
+    JMartiModeDelayEstimate,
+    build_jmarti_modal_samples,
+    estimate_jmarti_mode_delays,
+)
+from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_passivity import (
+    JMartiModePassivityReport,
+    JMartiPassivityReport,
+    evaluate_jmarti_passivity_report,
+)
+from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_runtime_data import (
+    JMartiDiscretization,
+    JMartiModeRuntimeData,
+    JMartiRuntimeData,
+    build_jmarti_runtime_data,
+)
+from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_vector_fit import JMartiRationalModeFit, build_jmarti_mode_vector_fit
 
 
 def _evaluate_scalar_rational_response(frequency_hz: np.ndarray,
@@ -153,6 +175,30 @@ def _build_diagonal_modal_bundle() -> tuple[object, object]:
     )
     runtime_data = build_jmarti_runtime_data(fit_bundle=fit_bundle, time_step_s=1.0e-4)
     return fit_bundle, runtime_data
+
+
+def test_jmarti_neutral_line_data_preserves_import_identity_and_runtime_flow() -> None:
+    """
+    Verify that historical consumers use the neutral records through runtime conversion.
+
+    :return: None.
+    """
+    # Submodule imports and existing package reexports must resolve to the same types.
+    assert JMartiRationalModeFit is NeutralJMartiRationalModeFit is JMARTI_Sim.JMartiRationalModeFit
+    assert JMartiModeDelayEstimate is NeutralJMartiModeDelayEstimate is JMARTI_Sim.JMartiModeDelayEstimate
+    assert JMartiModePassivityReport is NeutralJMartiModePassivityReport is JMARTI_Sim.JMartiModePassivityReport
+    assert JMartiPassivityReport is NeutralJMartiPassivityReport is JMARTI_Sim.JMartiPassivityReport
+    assert JMartiFitBundle is NeutralJMartiFitBundle is JMARTI_Sim.JMartiFitBundle
+    assert JMartiDiscretization is NeutralJMartiDiscretization
+    assert JMartiModeRuntimeData is NeutralJMartiModeRuntimeData is JMARTI_Sim.JMartiModeRuntimeData
+    assert JMartiRuntimeData is NeutralJMartiRuntimeData is JMARTI_Sim.JMartiRuntimeData
+
+    # The fixture passes its fit bundle directly to the existing runtime converter.
+    fit_bundle, runtime_data = _build_diagonal_modal_bundle()
+    assert type(fit_bundle) is NeutralJMartiFitBundle
+    assert type(runtime_data) is NeutralJMartiRuntimeData
+    assert runtime_data.get_discretization() is NeutralJMartiDiscretization.Trapezoidal
+    assert runtime_data.get_phase_labels() == fit_bundle.get_phase_labels()
 
 
 def test_jmarti_fit_bundle_keeps_mode_alignment_and_optional_passivity_report() -> None:

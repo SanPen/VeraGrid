@@ -630,42 +630,35 @@ class ExternalNativeWorkerProcessOwner:
         required: int = 8
         while len(response) < required:
             remaining = deadline - time.monotonic()
-            # Drain any response bytes already buffered in the pipe before checking
-            # whether the worker exited, because a closing or failing worker writes
-            # its final frame and exits immediately afterward.
-            ready_read: list[int] = select.select(
-                [response_read], list(), list(), 0.0
-            )[0]
+            if remaining <= 0.0:
+                self.close()
+                raise TimeoutError("External native worker response timed out")
+            else:
+                # CLOSE may write its final frame and exit before this parent
+                # wakes up. Prefer bytes already buffered in the pipe so a
+                # clean worker shutdown is not misreported as a transport fault.
+                ready_read: list[int] = select.select(
+                    [response_read], list(), list(), remaining
+                )[0]
             if len(ready_read) == 0:
+                # With no buffered bytes, a completed process cannot produce
+                # the remaining frame, so this is a real incomplete response.
                 if process.poll() is not None:
                     self.close()
                     raise RuntimeError("External native worker exited without a complete response")
-                elif remaining <= 0.0:
+                else:
                     self.close()
                     raise TimeoutError("External native worker response timed out")
-                else:
-                    ready_read = select.select(
-                        [response_read], list(), list(), remaining
-                    )[0]
-                    if len(ready_read) == 0:
-                        self.close()
-                        raise TimeoutError("External native worker response timed out")
-                    else:
-                        pass
             else:
-                pass
-            read_size: int = min(required - len(response), 1024 * 1024)
-            try:
-                chunk: bytes = os.read(response_read, read_size)
-            except (BlockingIOError, OSError) as ex:
-                self.close()
-                raise RuntimeError("External native worker response pipe failed") from ex
+                read_size: int = min(required - len(response), 1024 * 1024)
+                try:
+                    chunk: bytes = os.read(response_read, read_size)
+                except (BlockingIOError, OSError) as ex:
+                    self.close()
+                    raise RuntimeError("External native worker response pipe failed") from ex
             if len(chunk) == 0:
                 self.close()
-                if len(response) == 0:
-                    raise RuntimeError("External native worker exited without a complete response")
-                else:
-                    raise RuntimeError("External native worker ended mid-frame")
+                raise RuntimeError("External native worker ended mid-frame")
             else:
                 response.extend(chunk)
                 if len(response) == 8:

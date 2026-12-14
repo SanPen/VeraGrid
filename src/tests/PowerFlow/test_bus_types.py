@@ -16,7 +16,7 @@ from VeraGridEngine.enumerations import BusMode
 def test_1():
     fname = os.path.join('data', 'grids', 'IEEE14_types_test.gridcal')
     circuit = gce.FileOpen(fname).open()
-    sn_nc = gce.compile_numerical_circuit_at(circuit)
+    sn_nc = gce.compile_numerical_circuit_at(circuit, scn_idx=0)
 
     # snapshot types
     sn_types = sn_nc.bus_data.bus_types
@@ -50,7 +50,7 @@ def test_automatic_slack_promotion_updates_control_masks() -> None:
 
     # Compile the canonical controls before asking the numerical circuit to
     # choose the missing angular reference from the available PV buses.
-    numerical_circuit: NumericalCircuit = gce.compile_numerical_circuit_at(circuit)
+    numerical_circuit: NumericalCircuit = gce.compile_numerical_circuit_at(circuit, scn_idx=0)
     simulation_indices: SimulationIndices = numerical_circuit.get_simulation_indices()
     reference_index: int = int(simulation_indices.vd[0])
 
@@ -63,7 +63,7 @@ def test_automatic_slack_promotion_updates_control_masks() -> None:
 
     # The reported generator power must include the residual supplied by the
     # automatically promoted reference, rather than its static P setpoint.
-    power_flow_results: gce.PowerFlowResults = gce.power_flow(circuit)
+    power_flow_results: gce.PowerFlowResults = gce.power_flow(circuit, scn_idx=0)
     assert power_flow_results.converged
     assert np.isclose(
         power_flow_results.gen_p[0],
@@ -101,7 +101,7 @@ def test_reported_slack_promotion_does_not_mutate_numerical_circuit() -> None:
     )
 
     numerical_circuit: NumericalCircuit = gce.compile_numerical_circuit_at(
-        circuit
+        circuit, scn_idx=0
     )
     original_bus_types: np.ndarray = numerical_circuit.bus_data.bus_types.copy()
     power_flow_results: gce.PowerFlowResults = multi_island_pf_nc(

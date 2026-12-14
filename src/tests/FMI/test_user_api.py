@@ -51,7 +51,7 @@ from VeraGridEngine.IO.fmu.model_exchange import (
     RmsFmuMeDeviceAdapter,
     build_fmu_me_device_spec,
     get_next_rms_fmu_me_event_time,
-    _prepare_rms_fmu_me_state_event_retry,
+    prepare_rms_fmu_me_state_event_retry,
     resolve_rms_fmu_me_devices,
 )
 from VeraGridEngine.IO.fmu.model_description import (
@@ -1788,7 +1788,7 @@ def test_fmi_three_me_state_events_use_global_earliest_retry(
                 evaluation_budget=problem._fmu_me_evaluation_budget,
             )
 
-        retry_time: float | None = _prepare_rms_fmu_me_state_event_retry(
+        retry_time: float | None = prepare_rms_fmu_me_state_event_retry(
             problem=problem,
             state_event_time_tolerance=1.0e-9,
             state_event_max_iterations=40,

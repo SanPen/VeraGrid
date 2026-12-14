@@ -8,7 +8,7 @@ import random
 import numpy as np
 import VeraGridEngine.Devices as dev
 from VeraGridEngine.enumerations import ProceduralGridMethods
-from VeraGridEngine.basic_structures import Mat, Vec, Logger
+from VeraGridEngine.basic_structures import Mat, Vec, BoolVec, Logger
 from scipy.spatial.distance import cdist
 from scipy.sparse.csgraph import minimum_spanning_tree
 from scipy.special import gammaincinv
@@ -18,6 +18,8 @@ from typing import Optional
 
 from VeraGridEngine.Topology.Procedural.procedural_grid_debugger import ProceduralGridDebugger
 from VeraGridEngine.Simulations.PowerFlow.power_flow_options import PowerFlowOptions
+from VeraGridEngine.Simulations.PowerFlow.power_flow_driver import PowerFlowDriver
+from VeraGridEngine.Utils.NumericalMethods.non_dominated_sorting import get_non_dominated_fronts
 from VeraGridEngine.Simulations.CatalogueOptimization.catalogue_optimization_driver import (
     CatalogueOptimizationDriver,
     CatalogueOptimizationOptions,
@@ -67,20 +69,37 @@ def coord_calc(current_bus_lon: float, current_bus_lat: float, length: float, co
 def instantiate_branch_from_template(template_branch,
                                      current_bus: dev.Bus,
                                      next_bus: dev.Bus,
-                                     length: float):
+                                     length: float,
+                                     scale_impedance_with_length: bool = False):
     """
     Create a new branch object using an existing branch as template.
+
+    :param template_branch: existing branch whose electrical parameters are copied.
+    :param current_bus: bus from.
+    :param next_bus: bus to.
+    :param length: length of the new branch (km).
+    :param scale_impedance_with_length: if True, the template line R, X and B (which are totals for the
+        template length) are scaled by ``length / template.length`` so the new segment has the impedance
+        of its own length. If False, the template totals are copied as they are (legacy behaviour).
+    :return: new Line or Transformer2W, or None if the template type is not supported.
     """
 
     if isinstance(template_branch, dev.Line):
+
+        # Impedance scaling factor: only meaningful when both lengths are known and positive
+        if scale_impedance_with_length and template_branch.length > 0.0 and length > 0.0:
+            factor: float = length / template_branch.length
+        else:
+            factor = 1.0
+
         new_branch = dev.Line(
             name=f"AC_Line_{current_bus.name}_{next_bus.name}",
             bus_from=current_bus,
             bus_to=next_bus,
             length=length,
-            r=template_branch.R,
-            x=template_branch.X,
-            b=template_branch.B,
+            r=template_branch.R * factor,
+            x=template_branch.X * factor,
+            b=template_branch.B * factor,
             rate=template_branch.rate,
             capex=template_branch.capex,
             opex=template_branch.opex
@@ -449,6 +468,7 @@ class Topology:
         'logger',
         'new_lines',
         'new_transformers',
+        'scale_impedance_with_length',
         'transition_matrix',
     )
 
@@ -458,7 +478,8 @@ class Topology:
                  grid: MultiCircuit,
                  transition_matrix: TransitionMatrix,
                  discretization: float = 25.0,
-                 logger: Logger | None = None):
+                 logger: Logger | None = None,
+                 scale_impedance_with_length: bool = False):
 
         self.edges = edges
         self.all_buses = all_buses
@@ -466,6 +487,9 @@ class Topology:
         self.transition_matrix = transition_matrix
         self.discretization = discretization  # km between buses
         self.logger: Logger = Logger() if logger is None else logger
+
+        # scale the copied template impedances with the new segment length (used by the Pareto method)
+        self.scale_impedance_with_length: bool = scale_impedance_with_length
 
         self.intermediate_buses: List[dev.Bus] = list()  # buses generated in the markov process
         self.new_lines: List[dev.Line] = list()  # lines created during topology generation
@@ -595,6 +619,7 @@ class Topology:
                     current_bus=current_bus,
                     next_bus=next_bus,
                     length=lengths[conn_counter],
+                    scale_impedance_with_length=self.scale_impedance_with_length,
                 )
 
                 self.logger.add_info(
@@ -796,6 +821,7 @@ class Topology:
                 current_bus=previous_bus,
                 next_bus=next_bus,
                 length=0.0,
+                scale_impedance_with_length=self.scale_impedance_with_length,
             )
 
             if new_branch is None:
@@ -808,6 +834,232 @@ class Topology:
             previous_bus = next_bus
 
         return first_bridge_bus, intermediate_bus_counter
+
+
+def procedural_branch_capex(branch: dev.Line | dev.Transformer2W,
+                            line_cost_per_km: float = 1.0e6,
+                            line_cost_per_km_mva: float = 500.0,
+                            transformer_cost: float = 2.0e6,
+                            transformer_cost_per_mva: float = 1.0e4) -> float:
+    """
+    Total capital cost (EUR) of a branch created by the procedural expansion.
+
+    The cost grows linearly with the line length and with the rated power:
+        line:        length_km * (line_cost_per_km + line_cost_per_km_mva * rate_MVA)
+        transformer: transformer_cost + transformer_cost_per_mva * rate_MVA
+    With the defaults a 2000 MVA 400 kV overhead line costs 2 MEUR/km, in line with typical
+    double-circuit 400 kV OHL figures.
+
+    :param branch: Line or Transformer2W.
+    :param line_cost_per_km: length-proportional line cost (EUR/km).
+    :param line_cost_per_km_mva: length and rating proportional line cost (EUR/km/MVA).
+    :param transformer_cost: fixed transformer cost (EUR).
+    :param transformer_cost_per_mva: rating proportional transformer cost (EUR/MVA).
+    :return: total capital cost in EUR.
+    """
+    if isinstance(branch, dev.Line):
+        cost: float = float(branch.length) * (line_cost_per_km + line_cost_per_km_mva * float(branch.rate))
+    elif isinstance(branch, dev.Transformer2W):
+        cost = transformer_cost + transformer_cost_per_mva * float(branch.rate)
+    else:
+        cost = 0.0
+    return cost
+
+
+class ProceduralGridAlternative:
+    """
+    One topology alternative produced by the Pareto method: the elements it adds to the grid
+    (kept detached from the grid while it is not displayed) and its evaluated objectives.
+    """
+
+    __slots__ = (
+        '_index',
+        '_n_candidates',
+        '_seed',
+        '_connected_buses',
+        '_new_buses',
+        '_new_lines',
+        '_new_transformers',
+        '_substations',
+        '_length_km',
+        '_capex',
+        '_losses_mw',
+        '_max_loading',
+        '_converged',
+        '_is_pareto',
+    )
+
+    def __init__(self,
+                 index: int,
+                 n_candidates: int,
+                 seed: int,
+                 connected_buses: List[dev.Bus],
+                 new_buses: List[dev.Bus],
+                 new_lines: List[dev.Line],
+                 new_transformers: List[dev.Transformer2W]):
+        """
+        :param index: position of the alternative in the generated list.
+        :param n_candidates: number of (nearest) candidate substations connected.
+        :param seed: random seed used for the Steiner/Markov generation.
+        :param connected_buses: existing buses that the alternative connects (targets + used candidates).
+        :param new_buses: buses created by the alternative (Steiner + intermediate buses).
+        :param new_lines: lines created by the alternative.
+        :param new_transformers: transformers created by the alternative.
+        """
+        self._index: int = index
+        self._n_candidates: int = n_candidates
+        self._seed: int = seed
+        self._connected_buses: List[dev.Bus] = connected_buses
+        self._new_buses: List[dev.Bus] = new_buses
+        self._new_lines: List[dev.Line] = new_lines
+        self._new_transformers: List[dev.Transformer2W] = new_transformers
+
+        # substations for the new buses, created when the alternative is first displayed on a map
+        self._substations: List[dev.Substation] = list()
+
+        # objectives (filled by the engine evaluation)
+        self._length_km: float = float(sum(line.length for line in new_lines))
+        self._capex: float = 0.0
+        self._losses_mw: float = 0.0
+        self._max_loading: float = 0.0
+        self._converged: bool = False
+        self._is_pareto: bool = False
+
+    def get_index(self) -> int:
+        """:return: position of the alternative in the generated list."""
+        return self._index
+
+    def get_n_candidates(self) -> int:
+        """:return: number of candidate substations connected."""
+        return self._n_candidates
+
+    def get_seed(self) -> int:
+        """:return: random seed used for the generation."""
+        return self._seed
+
+    def get_connected_buses(self) -> List[dev.Bus]:
+        """:return: existing buses connected by the alternative (targets + used candidates)."""
+        return self._connected_buses
+
+    def get_new_buses(self) -> List[dev.Bus]:
+        """:return: buses created by the alternative."""
+        return self._new_buses
+
+    def get_new_lines(self) -> List[dev.Line]:
+        """:return: lines created by the alternative."""
+        return self._new_lines
+
+    def get_new_transformers(self) -> List[dev.Transformer2W]:
+        """:return: transformers created by the alternative."""
+        return self._new_transformers
+
+    def get_buses(self) -> List[dev.Bus]:
+        """:return: all the buses involved in the alternative (connected + new)."""
+        return self._connected_buses + self._new_buses
+
+    def get_substations(self) -> List[dev.Substation]:
+        """:return: substations created for the new buses."""
+        return self._substations
+
+    def set_substations(self, substations: List[dev.Substation]) -> None:
+        """:param substations: substations created for the new buses."""
+        self._substations = substations
+
+    def get_length_km(self) -> float:
+        """:return: total length of the new lines (km)."""
+        return self._length_km
+
+    def get_capex(self) -> float:
+        """:return: total CAPEX of the new branches (EUR)."""
+        return self._capex
+
+    def get_losses_mw(self) -> float:
+        """:return: total grid active power losses with the alternative connected (MW)."""
+        return self._losses_mw
+
+    def get_max_loading(self) -> float:
+        """:return: maximum branch loading of the grid with the alternative connected (p.u.)."""
+        return self._max_loading
+
+    def get_converged(self) -> bool:
+        """:return: did the evaluation power flow converge?"""
+        return self._converged
+
+    def get_is_pareto(self) -> bool:
+        """:return: is the alternative on the Pareto front?"""
+        return self._is_pareto
+
+    def set_objectives(self, capex: float, losses_mw: float, max_loading: float, converged: bool) -> None:
+        """
+        Store the evaluated objectives
+        :param capex: total CAPEX (EUR)
+        :param losses_mw: total losses (MW)
+        :param max_loading: maximum branch loading (p.u.)
+        :param converged: power flow convergence flag
+        """
+        self._capex = capex
+        self._losses_mw = losses_mw
+        self._max_loading = max_loading
+        self._converged = converged
+
+    def set_is_pareto(self, value: bool) -> None:
+        """:param value: is the alternative on the Pareto front?"""
+        self._is_pareto = value
+
+
+def attach_alternative(grid: MultiCircuit, alternative: ProceduralGridAlternative) -> None:
+    """
+    Add the elements of an alternative to the grid (buses first, so the branches have their buses).
+    :param grid: MultiCircuit
+    :param alternative: ProceduralGridAlternative
+    """
+    for substation in alternative.get_substations():
+        grid.add_substation(substation)
+    for bus in alternative.get_new_buses():
+        grid.add_bus(obj=bus)
+    for line in alternative.get_new_lines():
+        grid.add_line(obj=line)
+    for transformer in alternative.get_new_transformers():
+        grid.add_transformer2w(obj=transformer)
+
+
+def detach_alternative(grid: MultiCircuit, alternative: ProceduralGridAlternative) -> None:
+    """
+    Remove the elements of an alternative from the grid, keeping the objects intact so the
+    alternative can be attached again later.
+    Branches go first: deleting a bus that still has branches would disconnect those branches.
+    :param grid: MultiCircuit
+    :param alternative: ProceduralGridAlternative
+    """
+    for line in alternative.get_new_lines():
+        grid.delete_line(obj=line)
+    for transformer in alternative.get_new_transformers():
+        grid.delete_transformer2w(obj=transformer)
+    for bus in alternative.get_new_buses():
+        grid.delete_bus(obj=bus, delete_associated=False)
+
+    # delete_substation clears bus.substation only for buses still in the grid; the detached
+    # buses keep their substation pointer so the alternative can be re-attached as it was
+    for substation in alternative.get_substations():
+        grid.delete_substation(obj=substation)
+
+
+def get_pareto_mask(objectives: Mat, valid: BoolVec) -> BoolVec:
+    """
+    Flag the non-dominated points (minimisation of every column) among the valid ones.
+    :param objectives: matrix (n points, n objectives)
+    :param valid: points allowed to be on the front (e.g. converged evaluations)
+    :return: boolean vector, True for the Pareto front members
+    """
+    mask: BoolVec = np.zeros(objectives.shape[0], dtype=bool)
+    valid_idx: np.ndarray = np.where(valid)[0]
+    if len(valid_idx) > 0:
+        fronts: List[List[int]] = get_non_dominated_fronts(objectives[valid_idx, :])
+        for i in fronts[0]:
+            mask[valid_idx[i]] = True
+    else:
+        pass
+    return mask
 
 
 class ProceduralGridComputationEngine:
@@ -924,14 +1176,27 @@ class ProceduralGridComputationEngine:
         """
         return self.new_transformers
 
-    def run_steiner_alone(self):
+    def run_steiner_alone(self,
+                          candidate_buses: List[dev.Bus] | None = None,
+                          name_prefix: str = "",
+                          scale_impedance_with_length: bool = False):
         """
         Executes the Steiner Tree algorithm without further optimization.
+
+        :param candidate_buses: subset of candidate buses to connect; None uses all the engine candidates.
+        :param name_prefix: prefix for the names of the created Steiner buses (keeps names unique when
+            several alternatives are generated).
+        :param scale_impedance_with_length: scale the copied template impedances with the segment length.
         """
+        # Resolve the candidate set: the default is the full candidate list (legacy behaviour)
+        if candidate_buses is None:
+            candidates: List[dev.Bus] = self.candidate_buses
+        else:
+            candidates = candidate_buses
 
         # 2A. Run VSA: Create an initial radial topology with a Steiner tree approach
         network = ProceduralGridGraph(target_buses=self.target_buses,
-                                      candidate_buses=self.candidate_buses,
+                                      candidate_buses=candidates,
                                       max_iterations=15000,
                                       logger=self.logger)
 
@@ -943,8 +1208,8 @@ class ProceduralGridComputationEngine:
         dist_matrix = cdist(coords_final_network, coords_final_network, metric='euclidean')
         final_mst = minimum_spanning_tree(dist_matrix).toarray()
 
-        existing_connections = self.get_existing_fixed_bus_connections()
-        n_fixed = len(self.candidate_buses) + len(self.target_buses)
+        existing_connections = self.get_existing_fixed_bus_connections(candidate_buses=candidates)
+        n_fixed = len(candidates) + len(self.target_buses)
 
         final_mst = network.remove_existing_edges(
             mst_matrix=final_mst,
@@ -976,7 +1241,7 @@ class ProceduralGridComputationEngine:
         # 2F. Create Node buses (M, N, S)
         for i in range(final_steiner_pts.shape[0]):
             sp_bus = dev.Bus(
-                name=f"Intermediate_{i}",
+                name=f"{name_prefix}Intermediate_{i}",
                 Vnom=float(closest_voltage[i]),
                 longitude=final_steiner_pts[i, 0],
                 latitude=final_steiner_pts[i, 1],
@@ -985,7 +1250,7 @@ class ProceduralGridComputationEngine:
             self.steiner_buses.append(sp_bus)
             self.grid.add_bus(obj=sp_bus)
 
-        all_buses = self.candidate_buses + self.target_buses + self.steiner_buses
+        all_buses = candidates + self.target_buses + self.steiner_buses
 
         # 3. Create Topology from Graph
 
@@ -1001,13 +1266,18 @@ class ProceduralGridComputationEngine:
                             self.grid,
                             transition_matrix=self.transition_matrix,
                             discretization=25.0,
-                            logger=self.logger)
+                            logger=self.logger,
+                            scale_impedance_with_length=scale_impedance_with_length)
 
         before_names = self.debugger.snapshot_grid_element_names(self.grid)
 
-        self.intermediate_buses = topology.generate_markov()
+        # Bind the result lists before generating so that, if the Markov step raises half-way,
+        # the engine still knows every element that was already added to the grid (and can remove it)
+        self.intermediate_buses = topology.intermediate_buses
         self.new_lines = topology.new_lines
         self.new_transformers = topology.new_transformers
+
+        topology.generate_markov()
 
         added_names = self.debugger.get_added_element_names(
             grid=self.grid,
@@ -1019,7 +1289,8 @@ class ProceduralGridComputationEngine:
 
         return self.grid
 
-    def get_existing_fixed_bus_connections(self) -> set[tuple[int, int]]:
+    def get_existing_fixed_bus_connections(self,
+                                           candidate_buses: List[dev.Bus] | None = None) -> set[tuple[int, int]]:
         """
         Build the set of existing direct connections between fixed buses
         (candidate + target) in graph-index form.
@@ -1028,9 +1299,14 @@ class ProceduralGridComputationEngine:
         ProceduralGridGraph.base_coords:
             [candidate_buses..., target_buses...]
 
+        :param candidate_buses: candidate subset used to build the graph; None uses all the engine candidates.
         :return: Set of existing fixed-bus connections as index pairs
         """
-        fixed_buses = self.candidate_buses + self.target_buses
+        if candidate_buses is None:
+            candidates: List[dev.Bus] = self.candidate_buses
+        else:
+            candidates = candidate_buses
+        fixed_buses = candidates + self.target_buses
         bus_index_by_id = {id(bus): i for i, bus in enumerate(fixed_buses)}
 
         existing_connections: set[tuple[int, int]] = set()
@@ -1098,6 +1374,7 @@ class ProceduralGridComputationEngine:
                 grid=self.grid,
                 pf_options=pf_options,
                 selected_branches=selected_branches,
+                scn_idx=0,
                 voltage_tolerance=0.1,
             )
         except ValueError as ex:
@@ -1136,11 +1413,155 @@ class ProceduralGridComputationEngine:
         #    on a deterministic, optimiser-chosen state.
         if len(driver.results.sorting_indices) > 0:
             best_x = driver.results.x[driver.results.sorting_indices[0], :]
-            driver.problem._restore_baseline()
-            driver.problem._apply_combination(x=best_x)
+            driver.problem.restore_baseline()
+            driver.problem.apply_combination(x=best_x)
         else:
             # No Pareto results available (e.g. budget too small) - leave the
             # grid at baseline templates.
             pass
 
         return self.grid
+
+    def run_pareto(self,
+                   pf_options: PowerFlowOptions,
+                   n_seeds: int = 2) -> List[ProceduralGridAlternative]:
+        """
+        Generate a set of topology alternatives and flag their Pareto front on (CAPEX, losses).
+
+        Alternatives are built by connecting the targets to the k nearest candidates
+        (k = 1..number of candidates) with a Steiner tree + Markov topology, for several random seeds.
+        Each alternative is temporarily added to the grid to populate the CAPEX of its new branches
+        and to run an AC power flow (losses and loading), and is then removed again, so the grid is
+        left exactly as it was. The returned alternatives hold their (detached) elements.
+
+        :param pf_options: power flow options used to evaluate each alternative.
+        :param n_seeds: number of random seeds per candidate subset.
+        :return: list of alternatives (use get_is_pareto() to know the front members).
+        """
+        alternatives: List[ProceduralGridAlternative] = list()
+
+        if len(self.candidate_buses) == 0:
+            self.logger.add_warning(msg="The Pareto method needs at least one candidate substation "
+                                        "to connect the targets to the existing grid.")
+        else:
+            # candidates are given nearest-first by the GUI, so the first k are the k nearest
+            seen_signatures: set[tuple[int, int, int]] = set()
+            for k in range(1, len(self.candidate_buses) + 1):
+                for seed in range(n_seeds):
+                    alternative: ProceduralGridAlternative | None = self._generate_alternative(
+                        index=len(alternatives),
+                        n_candidates=k,
+                        seed=seed,
+                    )
+
+                    if alternative is not None:
+                        # skip duplicated topologies (same subset, same rounded length and branch count)
+                        n_branches: int = len(alternative.get_new_lines()) + len(alternative.get_new_transformers())
+                        signature: tuple[int, int, int] = (k, int(round(alternative.get_length_km())), n_branches)
+
+                        if signature not in seen_signatures and n_branches > 0:
+                            seen_signatures.add(signature)
+                            self._evaluate_alternative(alternative=alternative, pf_options=pf_options)
+                            alternatives.append(alternative)
+                        else:
+                            pass
+
+                        # leave the grid as it was before this alternative
+                        detach_alternative(grid=self.grid, alternative=alternative)
+                    else:
+                        pass
+
+            # Pareto front on (CAPEX, losses) among the converged alternatives
+            if len(alternatives) > 0:
+                objectives: Mat = np.array([[a.get_capex(), a.get_losses_mw()] for a in alternatives], dtype=float)
+                valid: BoolVec = np.array([a.get_converged() for a in alternatives], dtype=bool)
+                mask: BoolVec = get_pareto_mask(objectives=objectives, valid=valid)
+                for alternative, flag in zip(alternatives, mask):
+                    alternative.set_is_pareto(bool(flag))
+            else:
+                pass
+
+        return alternatives
+
+    def _generate_alternative(self,
+                              index: int,
+                              n_candidates: int,
+                              seed: int) -> ProceduralGridAlternative | None:
+        """
+        Build one alternative (Steiner + Markov) connecting the targets to the n nearest candidates.
+        The created elements are left attached to the grid. If the generation fails, the partial
+        elements are removed from the grid and None is returned.
+        :param index: index of the alternative (used for naming).
+        :param n_candidates: number of nearest candidates to connect.
+        :param seed: random seed.
+        :return: ProceduralGridAlternative or None
+        """
+        # reproducible generation of this (subset, seed) combination
+        random.seed(1000 * n_candidates + seed)
+        np.random.seed(1000 * n_candidates + seed)
+
+        # fresh result lists, so each alternative keeps only its own elements
+        self.steiner_buses = list()
+        self.intermediate_buses = list()
+        self.new_lines = list()
+        self.new_transformers = list()
+
+        candidates: List[dev.Bus] = self.candidate_buses[:n_candidates]
+        try:
+            self.run_steiner_alone(candidate_buses=candidates,
+                                   name_prefix=f"Alt{index}_",
+                                   scale_impedance_with_length=True)
+            ok: bool = True
+        except RuntimeError as ex:
+            self.logger.add_warning(msg=f"Alternative with {n_candidates} candidate(s), seed {seed} skipped: {ex}")
+            ok = False
+
+        alternative = ProceduralGridAlternative(index=index,
+                                                n_candidates=n_candidates,
+                                                seed=seed,
+                                                connected_buses=self.target_buses + candidates,
+                                                new_buses=self.steiner_buses + self.intermediate_buses,
+                                                new_lines=self.new_lines,
+                                                new_transformers=self.new_transformers)
+        if ok:
+            return alternative
+        else:
+            # remove whatever was added before the failure
+            detach_alternative(grid=self.grid, alternative=alternative)
+            return None
+
+    def _evaluate_alternative(self,
+                              alternative: ProceduralGridAlternative,
+                              pf_options: PowerFlowOptions) -> None:
+        """
+        Populate the CAPEX of the new branches and evaluate the alternative with an AC power flow.
+        The alternative elements must be attached to the grid.
+        :param alternative: ProceduralGridAlternative
+        :param pf_options: power flow options
+        """
+        # CAPEX: the total cost grows with length and rating. The branch field is declared in e/MW,
+        # so it is stored per MW of rating (capex * rate gives back the total branch cost)
+        total_capex: float = 0.0
+        for branch_list in (alternative.get_new_lines(), alternative.get_new_transformers()):
+            for branch in branch_list:
+                cost: float = procedural_branch_capex(branch=branch)
+                if branch.rate > 0.0:
+                    branch.capex = cost / float(branch.rate)
+                else:
+                    branch.capex = cost
+                total_capex += cost
+
+        # AC power flow of the whole grid with the alternative connected
+        driver = PowerFlowDriver(grid=self.grid, options=pf_options)
+        driver.run()
+        converged: bool = bool(np.all(driver.results.converged))
+        losses_mw: float = float(np.sum(driver.results.losses.real))
+        if len(driver.results.loading) > 0:
+            max_loading: float = float(np.max(np.abs(driver.results.loading)))
+        else:
+            max_loading = 0.0
+
+        alternative.set_objectives(capex=total_capex,
+                                   losses_mw=losses_mw,
+                                   max_loading=max_loading,
+                                   converged=converged)

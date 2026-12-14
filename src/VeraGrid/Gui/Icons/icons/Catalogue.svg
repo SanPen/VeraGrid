@@ -5,7 +5,11 @@
    viewBox="0 0 48 48"
    version="1.1"
    id="svg4"
-   sodipodi:docname="Catalogue.png"
+   sodipodi:docname="Catalogue.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   inkscape:export-filename="Catalogue.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
@@ -21,7 +25,16 @@
      inkscape:showpageshadow="2"
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1" />
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="8.3854167"
+     inkscape:cx="-8.7055901"
+     inkscape:cy="28.8"
+     inkscape:window-width="2509"
+     inkscape:window-height="1014"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg4" />
   <metadata
      id="metadata10">
     <rdf:RDF>
@@ -36,11 +49,11 @@
   <defs
      id="defs8" />
   <path
-     style="fill:none;fill-rule:evenodd;stroke:#999999;stroke-width:2.35818648;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-     d="M 44.660175,10.457984 C 38.726902,8.637125 32.892432,9.4085 24.480787,12.898461 l -0.23736,25.43598 c 9.22158,-3.350699 14.846721,-3.943904 20.55241,-2.372345 z"
+     style="fill:none;fill-rule:evenodd;stroke:#999999;stroke-width:4;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+     d="M 44.421666,15.585934 C 38.488393,13.765075 32.653923,14.53645 24.242278,18.026411 l -0.23736,25.43598 c 9.22158,-3.350699 14.846721,-3.943904 20.55241,-2.372345 z"
      id="path816-3-7" />
   <path
-     style="fill:none;fill-rule:evenodd;stroke:#999999;stroke-width:2.35818648;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-     d="M 3.8266767,10.457984 C 9.7599467,8.637125 15.594417,9.4085 24.006067,12.898461 l 0.23736,25.43598 C 15.021847,34.983742 9.3967067,34.390537 3.6910067,35.962096 Z"
+     style="fill:none;fill-rule:evenodd;stroke:#999999;stroke-width:4;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+     d="m 3.5881674,15.585934 c 5.93327,-1.820859 11.7677406,-1.049484 20.1793906,2.440477 l 0.23736,25.43598 C 14.783338,40.111692 9.1581974,39.518487 3.4524974,41.090046 Z"
      id="path816-3-7-5" />
 </svg>

@@ -15,7 +15,7 @@ from VeraGridEngine.IO.dynamic_model_import_types import (
     DynamicModelImportSource,
     DynamicModelPersistenceKind,
     DynamicModelPersistenceSpec,
-    _emit_dynamic_model_import_progress,
+    emit_dynamic_model_import_progress,
 )
 from VeraGridEngine.IO.dynamic_model_import_utils import (
     sanitize_dynamic_model_file_stem,
@@ -487,9 +487,9 @@ def build_modelica_dynamic_model_import_bundle_with_progress(
     bundle: DynamicModelImportBundle
     logger: Logger
 
-    _emit_dynamic_model_import_progress(progress_callback, 0, "Scanning Modelica XML import request...")
-    _emit_dynamic_model_import_progress(progress_callback, 20, "Parsing flattened Modelica XML...")
+    emit_dynamic_model_import_progress(progress_callback, 0, "Scanning Modelica XML import request...")
+    emit_dynamic_model_import_progress(progress_callback, 20, "Parsing flattened Modelica XML...")
     bundle, logger = build_modelica_dynamic_model_import_bundle(xml_path)
-    _emit_dynamic_model_import_progress(progress_callback, 85, "Building Modelica import catalogue...")
-    _emit_dynamic_model_import_progress(progress_callback, 100, "Modelica dynamic model catalogue ready")
+    emit_dynamic_model_import_progress(progress_callback, 85, "Building Modelica import catalogue...")
+    emit_dynamic_model_import_progress(progress_callback, 100, "Modelica dynamic model catalogue ready")
     return bundle, logger

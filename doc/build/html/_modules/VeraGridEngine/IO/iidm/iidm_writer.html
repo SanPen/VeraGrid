@@ -1,0 +1,1035 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.iidm.iidm_writer &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.iidm.iidm_writer</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.iidm.iidm_writer</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">bz2</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xml.etree.ElementTree</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ET</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.iidm.devices</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">IidmAlias</span><span class="p">,</span>
+    <span class="n">IidmArea</span><span class="p">,</span>
+    <span class="n">IidmAreaBoundary</span><span class="p">,</span>
+    <span class="n">IidmBattery</span><span class="p">,</span>
+    <span class="n">IidmBus</span><span class="p">,</span>
+    <span class="n">IidmBusbarSection</span><span class="p">,</span>
+    <span class="n">IidmCircuit</span><span class="p">,</span>
+    <span class="n">IidmDanglingLine</span><span class="p">,</span>
+    <span class="n">IidmDcGround</span><span class="p">,</span>
+    <span class="n">IidmDcLine</span><span class="p">,</span>
+    <span class="n">IidmDcNode</span><span class="p">,</span>
+    <span class="n">IidmDcSwitch</span><span class="p">,</span>
+    <span class="n">IidmDroopCurveSegment</span><span class="p">,</span>
+    <span class="n">IidmFictitiousInjection</span><span class="p">,</span>
+    <span class="n">IidmGenerator</span><span class="p">,</span>
+    <span class="n">IidmGround</span><span class="p">,</span>
+    <span class="n">IidmHvdcLine</span><span class="p">,</span>
+    <span class="n">IidmInternalConnection</span><span class="p">,</span>
+    <span class="n">IidmLccConverterStation</span><span class="p">,</span>
+    <span class="n">IidmLine</span><span class="p">,</span>
+    <span class="n">IidmLineCommutatedConverter</span><span class="p">,</span>
+    <span class="n">IidmLinePosition</span><span class="p">,</span>
+    <span class="n">IidmLoad</span><span class="p">,</span>
+    <span class="n">IidmObject</span><span class="p">,</span>
+    <span class="n">IidmOverloadManagementSystem</span><span class="p">,</span>
+    <span class="n">IidmPhaseTapChanger</span><span class="p">,</span>
+    <span class="n">IidmPhaseTapChangerStep</span><span class="p">,</span>
+    <span class="n">IidmPoint</span><span class="p">,</span>
+    <span class="n">IidmProperty</span><span class="p">,</span>
+    <span class="n">IidmRatioTapChanger</span><span class="p">,</span>
+    <span class="n">IidmRatioTapChangerStep</span><span class="p">,</span>
+    <span class="n">IidmRawExtension</span><span class="p">,</span>
+    <span class="n">IidmReactiveLimits</span><span class="p">,</span>
+    <span class="n">IidmShunt</span><span class="p">,</span>
+    <span class="n">IidmShuntSection</span><span class="p">,</span>
+    <span class="n">IidmStaticVarCompensator</span><span class="p">,</span>
+    <span class="n">IidmSubstation</span><span class="p">,</span>
+    <span class="n">IidmSubstationPosition</span><span class="p">,</span>
+    <span class="n">IidmSwitch</span><span class="p">,</span>
+    <span class="n">IidmTerminalRef</span><span class="p">,</span>
+    <span class="n">IidmThreeWindingsTransformer</span><span class="p">,</span>
+    <span class="n">IidmTieLine</span><span class="p">,</span>
+    <span class="n">IidmTripping</span><span class="p">,</span>
+    <span class="n">IidmTwoWindingsTransformer</span><span class="p">,</span>
+    <span class="n">IidmVoltageAngleLimit</span><span class="p">,</span>
+    <span class="n">IidmVoltageLevel</span><span class="p">,</span>
+    <span class="n">IidmVoltageSourceConverter</span><span class="p">,</span>
+    <span class="n">IidmVscConverterStation</span><span class="p">,</span>
+    <span class="n">ShuntModelType</span><span class="p">,</span>
+    <span class="n">TopologyKind</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_bool_str</span><span class="p">(</span><span class="n">val</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Convert boolean to lowercase XML string.</span>
+
+<span class="sd">    :param val: Boolean value.</span>
+<span class="sd">    :return: &#39;true&#39; or &#39;false&#39;.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="s2">&quot;true&quot;</span> <span class="k">if</span> <span class="n">val</span> <span class="k">else</span> <span class="s2">&quot;false&quot;</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Set an attribute in a dictionary if the value is not None and not empty string.</span>
+
+<span class="sd">    :param attrs: Target attribute dictionary.</span>
+<span class="sd">    :param key: Attribute name.</span>
+<span class="sd">    :param value: Attribute value.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+                <span class="n">attrs</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">attrs</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_write_reactive_limits</span><span class="p">(</span><span class="n">parent</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="n">limits</span><span class="p">:</span> <span class="n">IidmReactiveLimits</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Append reactive limits XML child element to an injection element.</span>
+
+<span class="sd">    :param parent: Parent XML element.</span>
+<span class="sd">    :param limits: IidmReactiveLimits instance.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">limits</span><span class="o">.</span><span class="n">is_curve</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">limits</span><span class="o">.</span><span class="n">points</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">curve_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="s2">&quot;iidm:reactiveCapabilityCurve&quot;</span><span class="p">)</span>
+        <span class="n">pt</span><span class="p">:</span> <span class="n">IidmPoint</span>
+        <span class="k">for</span> <span class="n">pt</span> <span class="ow">in</span> <span class="n">limits</span><span class="o">.</span><span class="n">points</span><span class="p">:</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span>
+                <span class="n">curve_el</span><span class="p">,</span>
+                <span class="s2">&quot;iidm:point&quot;</span><span class="p">,</span>
+                <span class="p">{</span>
+                    <span class="s2">&quot;p&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">pt</span><span class="o">.</span><span class="n">p</span><span class="p">),</span>
+                    <span class="s2">&quot;minQ&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">pt</span><span class="o">.</span><span class="n">minQ</span><span class="p">),</span>
+                    <span class="s2">&quot;maxQ&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">pt</span><span class="o">.</span><span class="n">maxQ</span><span class="p">),</span>
+                <span class="p">},</span>
+            <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span>
+            <span class="n">parent</span><span class="p">,</span>
+            <span class="s2">&quot;iidm:minMaxReactiveLimits&quot;</span><span class="p">,</span>
+            <span class="p">{</span>
+                <span class="s2">&quot;minQ&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">limits</span><span class="o">.</span><span class="n">minQ</span><span class="p">),</span>
+                <span class="s2">&quot;maxQ&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">limits</span><span class="o">.</span><span class="n">maxQ</span><span class="p">),</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_write_ratio_tap_changer</span><span class="p">(</span><span class="n">parent</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="n">tag_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">rtc</span><span class="p">:</span> <span class="n">IidmRatioTapChanger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Append a ratioTapChanger XML element.</span>
+
+<span class="sd">    :param parent: Parent transformer XML element.</span>
+<span class="sd">    :param tag_name: Element tag name.</span>
+<span class="sd">    :param rtc: IidmRatioTapChanger instance.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;lowTapPosition&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">rtc</span><span class="o">.</span><span class="n">lowTapPosition</span><span class="p">),</span>
+        <span class="s2">&quot;tapPosition&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">rtc</span><span class="o">.</span><span class="n">tapPosition</span><span class="p">),</span>
+        <span class="s2">&quot;loadTapChangingCapabilities&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">rtc</span><span class="o">.</span><span class="n">loadTapChangingCapabilities</span><span class="p">),</span>
+        <span class="s2">&quot;regulating&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">rtc</span><span class="o">.</span><span class="n">regulating</span><span class="p">),</span>
+        <span class="s2">&quot;regulationMode&quot;</span><span class="p">:</span> <span class="n">rtc</span><span class="o">.</span><span class="n">regulationMode</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+        <span class="s2">&quot;targetDeadband&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">rtc</span><span class="o">.</span><span class="n">targetDeadband</span><span class="p">),</span>
+    <span class="p">}</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;regulationValue&quot;</span><span class="p">,</span> <span class="n">rtc</span><span class="o">.</span><span class="n">regulationValue</span><span class="p">)</span>
+    <span class="n">rtc_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="n">tag_name</span><span class="p">,</span> <span class="n">attrs</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rtc</span><span class="o">.</span><span class="n">terminalRef</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">t_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">rtc</span><span class="o">.</span><span class="n">terminalRef</span><span class="o">.</span><span class="n">id</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">rtc</span><span class="o">.</span><span class="n">terminalRef</span><span class="o">.</span><span class="n">side</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">t_attrs</span><span class="p">[</span><span class="s2">&quot;side&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">rtc</span><span class="o">.</span><span class="n">terminalRef</span><span class="o">.</span><span class="n">side</span><span class="o">.</span><span class="n">value</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">rtc_el</span><span class="p">,</span> <span class="s2">&quot;iidm:terminalRef&quot;</span><span class="p">,</span> <span class="n">t_attrs</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">step</span><span class="p">:</span> <span class="n">IidmRatioTapChangerStep</span>
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">rtc</span><span class="o">.</span><span class="n">steps</span><span class="p">:</span>
+        <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span>
+            <span class="n">rtc_el</span><span class="p">,</span>
+            <span class="s2">&quot;iidm:step&quot;</span><span class="p">,</span>
+            <span class="p">{</span>
+                <span class="s2">&quot;rho&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">rho</span><span class="p">),</span>
+                <span class="s2">&quot;r&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">r</span><span class="p">),</span>
+                <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">x</span><span class="p">),</span>
+                <span class="s2">&quot;g&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">g</span><span class="p">),</span>
+                <span class="s2">&quot;b&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">b</span><span class="p">),</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_write_phase_tap_changer</span><span class="p">(</span><span class="n">parent</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="n">tag_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ptc</span><span class="p">:</span> <span class="n">IidmPhaseTapChanger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Append a phaseTapChanger XML element.</span>
+
+<span class="sd">    :param parent: Parent transformer XML element.</span>
+<span class="sd">    :param tag_name: Element tag name.</span>
+<span class="sd">    :param ptc: IidmPhaseTapChanger instance.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;lowTapPosition&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">ptc</span><span class="o">.</span><span class="n">lowTapPosition</span><span class="p">),</span>
+        <span class="s2">&quot;tapPosition&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">ptc</span><span class="o">.</span><span class="n">tapPosition</span><span class="p">),</span>
+        <span class="s2">&quot;loadTapChangingCapabilities&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">ptc</span><span class="o">.</span><span class="n">loadTapChangingCapabilities</span><span class="p">),</span>
+        <span class="s2">&quot;regulating&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">ptc</span><span class="o">.</span><span class="n">regulating</span><span class="p">),</span>
+        <span class="s2">&quot;regulationMode&quot;</span><span class="p">:</span> <span class="n">ptc</span><span class="o">.</span><span class="n">regulationMode</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+        <span class="s2">&quot;targetDeadband&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">ptc</span><span class="o">.</span><span class="n">targetDeadband</span><span class="p">),</span>
+    <span class="p">}</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;regulationValue&quot;</span><span class="p">,</span> <span class="n">ptc</span><span class="o">.</span><span class="n">regulationValue</span><span class="p">)</span>
+    <span class="n">ptc_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="n">tag_name</span><span class="p">,</span> <span class="n">attrs</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ptc</span><span class="o">.</span><span class="n">terminalRef</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">t_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">ptc</span><span class="o">.</span><span class="n">terminalRef</span><span class="o">.</span><span class="n">id</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">ptc</span><span class="o">.</span><span class="n">terminalRef</span><span class="o">.</span><span class="n">side</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">t_attrs</span><span class="p">[</span><span class="s2">&quot;side&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ptc</span><span class="o">.</span><span class="n">terminalRef</span><span class="o">.</span><span class="n">side</span><span class="o">.</span><span class="n">value</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">ptc_el</span><span class="p">,</span> <span class="s2">&quot;iidm:terminalRef&quot;</span><span class="p">,</span> <span class="n">t_attrs</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">step</span><span class="p">:</span> <span class="n">IidmPhaseTapChangerStep</span>
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">ptc</span><span class="o">.</span><span class="n">steps</span><span class="p">:</span>
+        <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span>
+            <span class="n">ptc_el</span><span class="p">,</span>
+            <span class="s2">&quot;iidm:step&quot;</span><span class="p">,</span>
+            <span class="p">{</span>
+                <span class="s2">&quot;rho&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">rho</span><span class="p">),</span>
+                <span class="s2">&quot;alpha&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">alpha</span><span class="p">),</span>
+                <span class="s2">&quot;r&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">r</span><span class="p">),</span>
+                <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">x</span><span class="p">),</span>
+                <span class="s2">&quot;g&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">g</span><span class="p">),</span>
+                <span class="s2">&quot;b&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">b</span><span class="p">),</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_write_voltage_level</span><span class="p">(</span><span class="n">parent</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="n">vl</span><span class="p">:</span> <span class="n">IidmVoltageLevel</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Append a voltageLevel XML element and all its children.</span>
+
+<span class="sd">    :param parent: Parent substation or network XML element.</span>
+<span class="sd">    :param vl: IidmVoltageLevel instance.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">vl_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">vl</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+        <span class="s2">&quot;nominalV&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">vl</span><span class="o">.</span><span class="n">nominalV</span><span class="p">),</span>
+        <span class="s2">&quot;topologyKind&quot;</span><span class="p">:</span> <span class="n">vl</span><span class="o">.</span><span class="n">topologyKind</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">vl_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">vl</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">vl_attrs</span><span class="p">,</span> <span class="s2">&quot;lowVoltageLimit&quot;</span><span class="p">,</span> <span class="n">vl</span><span class="o">.</span><span class="n">lowVoltageLimit</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">vl_attrs</span><span class="p">,</span> <span class="s2">&quot;highVoltageLimit&quot;</span><span class="p">,</span> <span class="n">vl</span><span class="o">.</span><span class="n">highVoltageLimit</span><span class="p">)</span>
+    <span class="n">vl_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="s2">&quot;iidm:voltageLevel&quot;</span><span class="p">,</span> <span class="n">vl_attrs</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">vl</span><span class="o">.</span><span class="n">topologyKind</span> <span class="o">==</span> <span class="n">TopologyKind</span><span class="o">.</span><span class="n">BUS_BREAKER</span><span class="p">:</span>
+        <span class="n">bb_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">vl_el</span><span class="p">,</span> <span class="s2">&quot;iidm:busBreakerTopology&quot;</span><span class="p">)</span>
+        <span class="n">b</span><span class="p">:</span> <span class="n">IidmBus</span>
+        <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">vl</span><span class="o">.</span><span class="n">buses</span><span class="p">:</span>
+            <span class="n">b_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">b</span><span class="o">.</span><span class="n">id</span><span class="p">}</span>
+            <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">b_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">b_attrs</span><span class="p">,</span> <span class="s2">&quot;v&quot;</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">v</span><span class="p">)</span>
+            <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">b_attrs</span><span class="p">,</span> <span class="s2">&quot;angle&quot;</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">bb_el</span><span class="p">,</span> <span class="s2">&quot;iidm:bus&quot;</span><span class="p">,</span> <span class="n">b_attrs</span><span class="p">)</span>
+        <span class="n">sw</span><span class="p">:</span> <span class="n">IidmSwitch</span>
+        <span class="k">for</span> <span class="n">sw</span> <span class="ow">in</span> <span class="n">vl</span><span class="o">.</span><span class="n">switches</span><span class="p">:</span>
+            <span class="n">sw_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">sw</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+                <span class="s2">&quot;kind&quot;</span><span class="p">:</span> <span class="n">sw</span><span class="o">.</span><span class="n">kind</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+                <span class="s2">&quot;retained&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">sw</span><span class="o">.</span><span class="n">retained</span><span class="p">),</span>
+                <span class="s2">&quot;open&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">sw</span><span class="o">.</span><span class="n">open</span><span class="p">),</span>
+                <span class="s2">&quot;bus1&quot;</span><span class="p">:</span> <span class="n">sw</span><span class="o">.</span><span class="n">bus1</span><span class="p">,</span>
+                <span class="s2">&quot;bus2&quot;</span><span class="p">:</span> <span class="n">sw</span><span class="o">.</span><span class="n">bus2</span><span class="p">,</span>
+            <span class="p">}</span>
+            <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">sw_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">sw</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">bb_el</span><span class="p">,</span> <span class="s2">&quot;iidm:switch&quot;</span><span class="p">,</span> <span class="n">sw_attrs</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">nb_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">vl_el</span><span class="p">,</span> <span class="s2">&quot;iidm:nodeBreakerTopology&quot;</span><span class="p">)</span>
+        <span class="n">bbs</span><span class="p">:</span> <span class="n">IidmBusbarSection</span>
+        <span class="k">for</span> <span class="n">bbs</span> <span class="ow">in</span> <span class="n">vl</span><span class="o">.</span><span class="n">busbar_sections</span><span class="p">:</span>
+            <span class="n">bbs_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">bbs</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="s2">&quot;node&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">bbs</span><span class="o">.</span><span class="n">node</span><span class="p">)}</span>
+            <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">bbs_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">bbs</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">nb_el</span><span class="p">,</span> <span class="s2">&quot;iidm:busbarSection&quot;</span><span class="p">,</span> <span class="n">bbs_attrs</span><span class="p">)</span>
+        <span class="n">sw_nb</span><span class="p">:</span> <span class="n">IidmSwitch</span>
+        <span class="k">for</span> <span class="n">sw_nb</span> <span class="ow">in</span> <span class="n">vl</span><span class="o">.</span><span class="n">switches</span><span class="p">:</span>
+            <span class="n">sw_nb_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">sw_nb</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+                <span class="s2">&quot;kind&quot;</span><span class="p">:</span> <span class="n">sw_nb</span><span class="o">.</span><span class="n">kind</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+                <span class="s2">&quot;retained&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">sw_nb</span><span class="o">.</span><span class="n">retained</span><span class="p">),</span>
+                <span class="s2">&quot;open&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">sw_nb</span><span class="o">.</span><span class="n">open</span><span class="p">),</span>
+                <span class="s2">&quot;node1&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">sw_nb</span><span class="o">.</span><span class="n">node1</span> <span class="k">if</span> <span class="n">sw_nb</span><span class="o">.</span><span class="n">node1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mi">0</span><span class="p">),</span>
+                <span class="s2">&quot;node2&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">sw_nb</span><span class="o">.</span><span class="n">node2</span> <span class="k">if</span> <span class="n">sw_nb</span><span class="o">.</span><span class="n">node2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mi">0</span><span class="p">),</span>
+            <span class="p">}</span>
+            <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">sw_nb_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">sw_nb</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">nb_el</span><span class="p">,</span> <span class="s2">&quot;iidm:switch&quot;</span><span class="p">,</span> <span class="n">sw_nb_attrs</span><span class="p">)</span>
+        <span class="n">ic</span><span class="p">:</span> <span class="n">IidmInternalConnection</span>
+        <span class="k">for</span> <span class="n">ic</span> <span class="ow">in</span> <span class="n">vl</span><span class="o">.</span><span class="n">internal_connections</span><span class="p">:</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span>
+                <span class="n">nb_el</span><span class="p">,</span>
+                <span class="s2">&quot;iidm:internalConnection&quot;</span><span class="p">,</span>
+                <span class="p">{</span><span class="s2">&quot;node1&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">ic</span><span class="o">.</span><span class="n">node1</span><span class="p">),</span> <span class="s2">&quot;node2&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">ic</span><span class="o">.</span><span class="n">node2</span><span class="p">)},</span>
+            <span class="p">)</span>
+        <span class="n">f_inj</span><span class="p">:</span> <span class="n">IidmFictitiousInjection</span>
+        <span class="k">for</span> <span class="n">f_inj</span> <span class="ow">in</span> <span class="n">vl</span><span class="o">.</span><span class="n">fictitious_injections</span><span class="p">:</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span>
+                <span class="n">nb_el</span><span class="p">,</span>
+                <span class="s2">&quot;iidm:inj&quot;</span><span class="p">,</span>
+                <span class="p">{</span>
+                    <span class="s2">&quot;node&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">f_inj</span><span class="o">.</span><span class="n">node</span><span class="p">),</span>
+                    <span class="s2">&quot;fictitiousP0&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">f_inj</span><span class="o">.</span><span class="n">fictitiousP0</span><span class="p">),</span>
+                    <span class="s2">&quot;fictitiousQ0&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">f_inj</span><span class="o">.</span><span class="n">fictitiousQ0</span><span class="p">),</span>
+                <span class="p">},</span>
+            <span class="p">)</span>
+
+    <span class="n">gen</span><span class="p">:</span> <span class="n">IidmGenerator</span>
+    <span class="k">for</span> <span class="n">gen</span> <span class="ow">in</span> <span class="n">vl</span><span class="o">.</span><span class="n">generators</span><span class="p">:</span>
+        <span class="n">g_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">gen</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">&quot;energySource&quot;</span><span class="p">:</span> <span class="n">gen</span><span class="o">.</span><span class="n">energySource</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+            <span class="s2">&quot;minP&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">gen</span><span class="o">.</span><span class="n">minP</span><span class="p">),</span>
+            <span class="s2">&quot;maxP&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">gen</span><span class="o">.</span><span class="n">maxP</span><span class="p">),</span>
+            <span class="s2">&quot;voltageRegulatorOn&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">gen</span><span class="o">.</span><span class="n">voltageRegulatorOn</span><span class="p">),</span>
+            <span class="s2">&quot;targetP&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">gen</span><span class="o">.</span><span class="n">targetP</span><span class="p">),</span>
+            <span class="s2">&quot;targetQ&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">gen</span><span class="o">.</span><span class="n">targetQ</span><span class="p">),</span>
+        <span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">g_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">gen</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">g_attrs</span><span class="p">,</span> <span class="s2">&quot;ratedS&quot;</span><span class="p">,</span> <span class="n">gen</span><span class="o">.</span><span class="n">ratedS</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">g_attrs</span><span class="p">,</span> <span class="s2">&quot;targetV&quot;</span><span class="p">,</span> <span class="n">gen</span><span class="o">.</span><span class="n">targetV</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">g_attrs</span><span class="p">,</span> <span class="s2">&quot;bus&quot;</span><span class="p">,</span> <span class="n">gen</span><span class="o">.</span><span class="n">bus</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">g_attrs</span><span class="p">,</span> <span class="s2">&quot;connectableBus&quot;</span><span class="p">,</span> <span class="n">gen</span><span class="o">.</span><span class="n">connectableBus</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">g_attrs</span><span class="p">,</span> <span class="s2">&quot;node&quot;</span><span class="p">,</span> <span class="n">gen</span><span class="o">.</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">g_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">vl_el</span><span class="p">,</span> <span class="s2">&quot;iidm:generator&quot;</span><span class="p">,</span> <span class="n">g_attrs</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">gen</span><span class="o">.</span><span class="n">regulatingTerminal</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">rt_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">gen</span><span class="o">.</span><span class="n">regulatingTerminal</span><span class="o">.</span><span class="n">id</span><span class="p">}</span>
+            <span class="k">if</span> <span class="n">gen</span><span class="o">.</span><span class="n">regulatingTerminal</span><span class="o">.</span><span class="n">side</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">rt_attrs</span><span class="p">[</span><span class="s2">&quot;side&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">gen</span><span class="o">.</span><span class="n">regulatingTerminal</span><span class="o">.</span><span class="n">side</span><span class="o">.</span><span class="n">value</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">g_el</span><span class="p">,</span> <span class="s2">&quot;iidm:regulatingTerminal&quot;</span><span class="p">,</span> <span class="n">rt_attrs</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">_write_reactive_limits</span><span class="p">(</span><span class="n">g_el</span><span class="p">,</span> <span class="n">gen</span><span class="o">.</span><span class="n">reactiveLimits</span><span class="p">)</span>
+
+    <span class="n">batt</span><span class="p">:</span> <span class="n">IidmBattery</span>
+    <span class="k">for</span> <span class="n">batt</span> <span class="ow">in</span> <span class="n">vl</span><span class="o">.</span><span class="n">batteries</span><span class="p">:</span>
+        <span class="n">bt_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">batt</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">&quot;p0&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">batt</span><span class="o">.</span><span class="n">targetP</span><span class="p">),</span>
+            <span class="s2">&quot;q0&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">batt</span><span class="o">.</span><span class="n">targetQ</span><span class="p">),</span>
+            <span class="s2">&quot;minP&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">batt</span><span class="o">.</span><span class="n">minP</span><span class="p">),</span>
+            <span class="s2">&quot;maxP&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">batt</span><span class="o">.</span><span class="n">maxP</span><span class="p">),</span>
+        <span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">bt_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">batt</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">bt_attrs</span><span class="p">,</span> <span class="s2">&quot;bus&quot;</span><span class="p">,</span> <span class="n">batt</span><span class="o">.</span><span class="n">bus</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">bt_attrs</span><span class="p">,</span> <span class="s2">&quot;connectableBus&quot;</span><span class="p">,</span> <span class="n">batt</span><span class="o">.</span><span class="n">connectableBus</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">bt_attrs</span><span class="p">,</span> <span class="s2">&quot;node&quot;</span><span class="p">,</span> <span class="n">batt</span><span class="o">.</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">bt_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">vl_el</span><span class="p">,</span> <span class="s2">&quot;iidm:battery&quot;</span><span class="p">,</span> <span class="n">bt_attrs</span><span class="p">)</span>
+        <span class="n">_write_reactive_limits</span><span class="p">(</span><span class="n">bt_el</span><span class="p">,</span> <span class="n">batt</span><span class="o">.</span><span class="n">reactiveLimits</span><span class="p">)</span>
+
+    <span class="n">ld</span><span class="p">:</span> <span class="n">IidmLoad</span>
+    <span class="k">for</span> <span class="n">ld</span> <span class="ow">in</span> <span class="n">vl</span><span class="o">.</span><span class="n">loads</span><span class="p">:</span>
+        <span class="n">l_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">ld</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">&quot;loadType&quot;</span><span class="p">:</span> <span class="n">ld</span><span class="o">.</span><span class="n">loadType</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+            <span class="s2">&quot;p0&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">ld</span><span class="o">.</span><span class="n">p0</span><span class="p">),</span>
+            <span class="s2">&quot;q0&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">ld</span><span class="o">.</span><span class="n">q0</span><span class="p">),</span>
+        <span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">l_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">ld</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">l_attrs</span><span class="p">,</span> <span class="s2">&quot;bus&quot;</span><span class="p">,</span> <span class="n">ld</span><span class="o">.</span><span class="n">bus</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">l_attrs</span><span class="p">,</span> <span class="s2">&quot;connectableBus&quot;</span><span class="p">,</span> <span class="n">ld</span><span class="o">.</span><span class="n">connectableBus</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">l_attrs</span><span class="p">,</span> <span class="s2">&quot;node&quot;</span><span class="p">,</span> <span class="n">ld</span><span class="o">.</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">ld_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">vl_el</span><span class="p">,</span> <span class="s2">&quot;iidm:load&quot;</span><span class="p">,</span> <span class="n">l_attrs</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ld</span><span class="o">.</span><span class="n">zipModel</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span>
+                <span class="n">ld_el</span><span class="p">,</span>
+                <span class="s2">&quot;iidm:zipModel&quot;</span><span class="p">,</span>
+                <span class="p">{</span>
+                    <span class="s2">&quot;c0p&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">ld</span><span class="o">.</span><span class="n">zipModel</span><span class="o">.</span><span class="n">c0p</span><span class="p">),</span>
+                    <span class="s2">&quot;c1p&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">ld</span><span class="o">.</span><span class="n">zipModel</span><span class="o">.</span><span class="n">c1p</span><span class="p">),</span>
+                    <span class="s2">&quot;c2p&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">ld</span><span class="o">.</span><span class="n">zipModel</span><span class="o">.</span><span class="n">c2p</span><span class="p">),</span>
+                    <span class="s2">&quot;c0q&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">ld</span><span class="o">.</span><span class="n">zipModel</span><span class="o">.</span><span class="n">c0q</span><span class="p">),</span>
+                    <span class="s2">&quot;c1q&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">ld</span><span class="o">.</span><span class="n">zipModel</span><span class="o">.</span><span class="n">c1q</span><span class="p">),</span>
+                    <span class="s2">&quot;c2q&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">ld</span><span class="o">.</span><span class="n">zipModel</span><span class="o">.</span><span class="n">c2q</span><span class="p">),</span>
+                <span class="p">},</span>
+            <span class="p">)</span>
+        <span class="k">elif</span> <span class="n">ld</span><span class="o">.</span><span class="n">exponentialModel</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span>
+                <span class="n">ld_el</span><span class="p">,</span>
+                <span class="s2">&quot;iidm:exponentialModel&quot;</span><span class="p">,</span>
+                <span class="p">{</span>
+                    <span class="s2">&quot;np&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">ld</span><span class="o">.</span><span class="n">exponentialModel</span><span class="o">.</span><span class="n">np</span><span class="p">),</span>
+                    <span class="s2">&quot;nq&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">ld</span><span class="o">.</span><span class="n">exponentialModel</span><span class="o">.</span><span class="n">nq</span><span class="p">),</span>
+                <span class="p">},</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="n">sh</span><span class="p">:</span> <span class="n">IidmShunt</span>
+    <span class="k">for</span> <span class="n">sh</span> <span class="ow">in</span> <span class="n">vl</span><span class="o">.</span><span class="n">shunts</span><span class="p">:</span>
+        <span class="n">sh_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">sh</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">&quot;sectionCount&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">sh</span><span class="o">.</span><span class="n">sectionCount</span><span class="p">),</span>
+            <span class="s2">&quot;voltageRegulatorOn&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">sh</span><span class="o">.</span><span class="n">voltageRegulatorOn</span><span class="p">),</span>
+        <span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">sh_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">sh</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">sh_attrs</span><span class="p">,</span> <span class="s2">&quot;targetV&quot;</span><span class="p">,</span> <span class="n">sh</span><span class="o">.</span><span class="n">targetV</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">sh_attrs</span><span class="p">,</span> <span class="s2">&quot;bus&quot;</span><span class="p">,</span> <span class="n">sh</span><span class="o">.</span><span class="n">bus</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">sh_attrs</span><span class="p">,</span> <span class="s2">&quot;connectableBus&quot;</span><span class="p">,</span> <span class="n">sh</span><span class="o">.</span><span class="n">connectableBus</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">sh_attrs</span><span class="p">,</span> <span class="s2">&quot;node&quot;</span><span class="p">,</span> <span class="n">sh</span><span class="o">.</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">sh_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">vl_el</span><span class="p">,</span> <span class="s2">&quot;iidm:shunt&quot;</span><span class="p">,</span> <span class="n">sh_attrs</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">sh</span><span class="o">.</span><span class="n">modelType</span> <span class="o">==</span> <span class="n">ShuntModelType</span><span class="o">.</span><span class="n">LINEAR</span><span class="p">:</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span>
+                <span class="n">sh_el</span><span class="p">,</span>
+                <span class="s2">&quot;iidm:shuntLinearModel&quot;</span><span class="p">,</span>
+                <span class="p">{</span>
+                    <span class="s2">&quot;bPerSection&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">sh</span><span class="o">.</span><span class="n">bPerSection</span><span class="p">),</span>
+                    <span class="s2">&quot;gPerSection&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">sh</span><span class="o">.</span><span class="n">gPerSection</span><span class="p">),</span>
+                    <span class="s2">&quot;maximumSectionCount&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">sh</span><span class="o">.</span><span class="n">maximumSectionCount</span><span class="p">),</span>
+                <span class="p">},</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">nl_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">sh_el</span><span class="p">,</span> <span class="s2">&quot;iidm:shuntNonLinearModel&quot;</span><span class="p">)</span>
+            <span class="n">sec</span><span class="p">:</span> <span class="n">IidmShuntSection</span>
+            <span class="k">for</span> <span class="n">sec</span> <span class="ow">in</span> <span class="n">sh</span><span class="o">.</span><span class="n">sections</span><span class="p">:</span>
+                <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">nl_el</span><span class="p">,</span> <span class="s2">&quot;iidm:section&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;b&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">sec</span><span class="o">.</span><span class="n">b</span><span class="p">),</span> <span class="s2">&quot;g&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">sec</span><span class="o">.</span><span class="n">g</span><span class="p">)})</span>
+
+    <span class="n">svc</span><span class="p">:</span> <span class="n">IidmStaticVarCompensator</span>
+    <span class="k">for</span> <span class="n">svc</span> <span class="ow">in</span> <span class="n">vl</span><span class="o">.</span><span class="n">svcs</span><span class="p">:</span>
+        <span class="n">svc_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">svc</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">&quot;bMin&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">svc</span><span class="o">.</span><span class="n">bMin</span><span class="p">),</span>
+            <span class="s2">&quot;bMax&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">svc</span><span class="o">.</span><span class="n">bMax</span><span class="p">),</span>
+            <span class="s2">&quot;regulationMode&quot;</span><span class="p">:</span> <span class="n">svc</span><span class="o">.</span><span class="n">regulationMode</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+            <span class="s2">&quot;regulating&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">svc</span><span class="o">.</span><span class="n">regulating</span><span class="p">),</span>
+        <span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">svc_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">svc</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">svc_attrs</span><span class="p">,</span> <span class="s2">&quot;voltageSetpoint&quot;</span><span class="p">,</span> <span class="n">svc</span><span class="o">.</span><span class="n">voltageSetpoint</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">svc_attrs</span><span class="p">,</span> <span class="s2">&quot;reactivePowerSetpoint&quot;</span><span class="p">,</span> <span class="n">svc</span><span class="o">.</span><span class="n">reactivePowerSetpoint</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">svc_attrs</span><span class="p">,</span> <span class="s2">&quot;bus&quot;</span><span class="p">,</span> <span class="n">svc</span><span class="o">.</span><span class="n">bus</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">svc_attrs</span><span class="p">,</span> <span class="s2">&quot;connectableBus&quot;</span><span class="p">,</span> <span class="n">svc</span><span class="o">.</span><span class="n">connectableBus</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">svc_attrs</span><span class="p">,</span> <span class="s2">&quot;node&quot;</span><span class="p">,</span> <span class="n">svc</span><span class="o">.</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">vl_el</span><span class="p">,</span> <span class="s2">&quot;iidm:staticVarCompensator&quot;</span><span class="p">,</span> <span class="n">svc_attrs</span><span class="p">)</span>
+
+    <span class="n">dl</span><span class="p">:</span> <span class="n">IidmDanglingLine</span>
+    <span class="k">for</span> <span class="n">dl</span> <span class="ow">in</span> <span class="n">vl</span><span class="o">.</span><span class="n">dangling_lines</span><span class="p">:</span>
+        <span class="n">dl_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">dl</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">&quot;p0&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dl</span><span class="o">.</span><span class="n">p0</span><span class="p">),</span>
+            <span class="s2">&quot;q0&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dl</span><span class="o">.</span><span class="n">q0</span><span class="p">),</span>
+            <span class="s2">&quot;r&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dl</span><span class="o">.</span><span class="n">r</span><span class="p">),</span>
+            <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dl</span><span class="o">.</span><span class="n">x</span><span class="p">),</span>
+            <span class="s2">&quot;g&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dl</span><span class="o">.</span><span class="n">g</span><span class="p">),</span>
+            <span class="s2">&quot;b&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dl</span><span class="o">.</span><span class="n">b</span><span class="p">),</span>
+        <span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dl_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">dl</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dl_attrs</span><span class="p">,</span> <span class="s2">&quot;bus&quot;</span><span class="p">,</span> <span class="n">dl</span><span class="o">.</span><span class="n">bus</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dl_attrs</span><span class="p">,</span> <span class="s2">&quot;connectableBus&quot;</span><span class="p">,</span> <span class="n">dl</span><span class="o">.</span><span class="n">connectableBus</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dl_attrs</span><span class="p">,</span> <span class="s2">&quot;node&quot;</span><span class="p">,</span> <span class="n">dl</span><span class="o">.</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dl_attrs</span><span class="p">,</span> <span class="s2">&quot;pairingKey&quot;</span><span class="p">,</span> <span class="n">dl</span><span class="o">.</span><span class="n">pairingKey</span><span class="p">)</span>
+        <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">vl_el</span><span class="p">,</span> <span class="s2">&quot;iidm:danglingLine&quot;</span><span class="p">,</span> <span class="n">dl_attrs</span><span class="p">)</span>
+
+    <span class="n">vsc</span><span class="p">:</span> <span class="n">IidmVscConverterStation</span>
+    <span class="k">for</span> <span class="n">vsc</span> <span class="ow">in</span> <span class="n">vl</span><span class="o">.</span><span class="n">vsc_converter_stations</span><span class="p">:</span>
+        <span class="n">vsc_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">vsc</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">&quot;lossFactor&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">vsc</span><span class="o">.</span><span class="n">lossFactor</span><span class="p">),</span>
+            <span class="s2">&quot;voltageRegulatorOn&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">vsc</span><span class="o">.</span><span class="n">voltageRegulatorOn</span><span class="p">),</span>
+        <span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">vsc_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">vsc</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">vsc_attrs</span><span class="p">,</span> <span class="s2">&quot;voltageSetpoint&quot;</span><span class="p">,</span> <span class="n">vsc</span><span class="o">.</span><span class="n">voltageSetpoint</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">vsc_attrs</span><span class="p">,</span> <span class="s2">&quot;reactivePowerSetpoint&quot;</span><span class="p">,</span> <span class="n">vsc</span><span class="o">.</span><span class="n">reactivePowerSetpoint</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">vsc_attrs</span><span class="p">,</span> <span class="s2">&quot;bus&quot;</span><span class="p">,</span> <span class="n">vsc</span><span class="o">.</span><span class="n">bus</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">vsc_attrs</span><span class="p">,</span> <span class="s2">&quot;connectableBus&quot;</span><span class="p">,</span> <span class="n">vsc</span><span class="o">.</span><span class="n">connectableBus</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">vsc_attrs</span><span class="p">,</span> <span class="s2">&quot;node&quot;</span><span class="p">,</span> <span class="n">vsc</span><span class="o">.</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">vsc_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">vl_el</span><span class="p">,</span> <span class="s2">&quot;iidm:vscConverterStation&quot;</span><span class="p">,</span> <span class="n">vsc_attrs</span><span class="p">)</span>
+        <span class="n">_write_reactive_limits</span><span class="p">(</span><span class="n">vsc_el</span><span class="p">,</span> <span class="n">vsc</span><span class="o">.</span><span class="n">reactiveLimits</span><span class="p">)</span>
+
+    <span class="n">lcc</span><span class="p">:</span> <span class="n">IidmLccConverterStation</span>
+    <span class="k">for</span> <span class="n">lcc</span> <span class="ow">in</span> <span class="n">vl</span><span class="o">.</span><span class="n">lcc_converter_stations</span><span class="p">:</span>
+        <span class="n">lcc_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">lcc</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">&quot;lossFactor&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">lcc</span><span class="o">.</span><span class="n">lossFactor</span><span class="p">),</span>
+            <span class="s2">&quot;powerFactor&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">lcc</span><span class="o">.</span><span class="n">powerFactor</span><span class="p">),</span>
+        <span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">lcc_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">lcc</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">lcc_attrs</span><span class="p">,</span> <span class="s2">&quot;bus&quot;</span><span class="p">,</span> <span class="n">lcc</span><span class="o">.</span><span class="n">bus</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">lcc_attrs</span><span class="p">,</span> <span class="s2">&quot;connectableBus&quot;</span><span class="p">,</span> <span class="n">lcc</span><span class="o">.</span><span class="n">connectableBus</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">lcc_attrs</span><span class="p">,</span> <span class="s2">&quot;node&quot;</span><span class="p">,</span> <span class="n">lcc</span><span class="o">.</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">vl_el</span><span class="p">,</span> <span class="s2">&quot;iidm:lccConverterStation&quot;</span><span class="p">,</span> <span class="n">lcc_attrs</span><span class="p">)</span>
+
+    <span class="n">gnd</span><span class="p">:</span> <span class="n">IidmGround</span>
+    <span class="k">for</span> <span class="n">gnd</span> <span class="ow">in</span> <span class="n">vl</span><span class="o">.</span><span class="n">grounds</span><span class="p">:</span>
+        <span class="n">gnd_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">gnd</span><span class="o">.</span><span class="n">id</span><span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">gnd_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">gnd</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">gnd_attrs</span><span class="p">,</span> <span class="s2">&quot;bus&quot;</span><span class="p">,</span> <span class="n">gnd</span><span class="o">.</span><span class="n">bus</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">gnd_attrs</span><span class="p">,</span> <span class="s2">&quot;connectableBus&quot;</span><span class="p">,</span> <span class="n">gnd</span><span class="o">.</span><span class="n">connectableBus</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">gnd_attrs</span><span class="p">,</span> <span class="s2">&quot;node&quot;</span><span class="p">,</span> <span class="n">gnd</span><span class="o">.</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">vl_el</span><span class="p">,</span> <span class="s2">&quot;iidm:ground&quot;</span><span class="p">,</span> <span class="n">gnd_attrs</span><span class="p">)</span>
+
+    <span class="n">dvsc</span><span class="p">:</span> <span class="n">IidmVoltageSourceConverter</span>
+    <span class="k">for</span> <span class="n">dvsc</span> <span class="ow">in</span> <span class="n">vl</span><span class="o">.</span><span class="n">voltage_source_converters</span><span class="p">:</span>
+        <span class="n">dv_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">&quot;dcNode1&quot;</span><span class="p">:</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">dcNode1</span><span class="p">,</span>
+            <span class="s2">&quot;dcConnected1&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">dvsc</span><span class="o">.</span><span class="n">dcConnected1</span><span class="p">),</span>
+            <span class="s2">&quot;dcNode2&quot;</span><span class="p">:</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">dcNode2</span><span class="p">,</span>
+            <span class="s2">&quot;dcConnected2&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">dvsc</span><span class="o">.</span><span class="n">dcConnected2</span><span class="p">),</span>
+            <span class="s2">&quot;idleLoss&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dvsc</span><span class="o">.</span><span class="n">idleLoss</span><span class="p">),</span>
+            <span class="s2">&quot;switchingLoss&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dvsc</span><span class="o">.</span><span class="n">switchingLoss</span><span class="p">),</span>
+            <span class="s2">&quot;resistiveLoss&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dvsc</span><span class="o">.</span><span class="n">resistiveLoss</span><span class="p">),</span>
+            <span class="s2">&quot;controlMode&quot;</span><span class="p">:</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">controlMode</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+            <span class="s2">&quot;voltageRegulatorOn&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">dvsc</span><span class="o">.</span><span class="n">voltageRegulatorOn</span><span class="p">),</span>
+        <span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dv_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dv_attrs</span><span class="p">,</span> <span class="s2">&quot;targetP&quot;</span><span class="p">,</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">targetP</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dv_attrs</span><span class="p">,</span> <span class="s2">&quot;targetVdc&quot;</span><span class="p">,</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">targetVdc</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dv_attrs</span><span class="p">,</span> <span class="s2">&quot;voltageSetpoint&quot;</span><span class="p">,</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">voltageSetpoint</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dv_attrs</span><span class="p">,</span> <span class="s2">&quot;reactivePowerSetpoint&quot;</span><span class="p">,</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">reactivePowerSetpoint</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dv_attrs</span><span class="p">,</span> <span class="s2">&quot;bus1&quot;</span><span class="p">,</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">bus1</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dv_attrs</span><span class="p">,</span> <span class="s2">&quot;connectableBus1&quot;</span><span class="p">,</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">connectableBus1</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dv_attrs</span><span class="p">,</span> <span class="s2">&quot;node1&quot;</span><span class="p">,</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">node1</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dv_attrs</span><span class="p">,</span> <span class="s2">&quot;bus2&quot;</span><span class="p">,</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">bus2</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dv_attrs</span><span class="p">,</span> <span class="s2">&quot;connectableBus2&quot;</span><span class="p">,</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">connectableBus2</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dv_attrs</span><span class="p">,</span> <span class="s2">&quot;node2&quot;</span><span class="p">,</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">node2</span><span class="p">)</span>
+        <span class="n">dv_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">vl_el</span><span class="p">,</span> <span class="s2">&quot;iidm:voltageSourceConverter&quot;</span><span class="p">,</span> <span class="n">dv_attrs</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">pccTerminal</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">pcc_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">pccTerminal</span><span class="o">.</span><span class="n">id</span><span class="p">}</span>
+            <span class="k">if</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">pccTerminal</span><span class="o">.</span><span class="n">side</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">pcc_attrs</span><span class="p">[</span><span class="s2">&quot;side&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">pccTerminal</span><span class="o">.</span><span class="n">side</span><span class="o">.</span><span class="n">value</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">dv_el</span><span class="p">,</span> <span class="s2">&quot;iidm:pccTerminal&quot;</span><span class="p">,</span> <span class="n">pcc_attrs</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">droopCurve</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">dvsc</span><span class="o">.</span><span class="n">droopCurve</span><span class="o">.</span><span class="n">segments</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">dc_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">dv_el</span><span class="p">,</span> <span class="s2">&quot;iidm:droopCurve&quot;</span><span class="p">)</span>
+            <span class="n">seg</span><span class="p">:</span> <span class="n">IidmDroopCurveSegment</span>
+            <span class="k">for</span> <span class="n">seg</span> <span class="ow">in</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">droopCurve</span><span class="o">.</span><span class="n">segments</span><span class="p">:</span>
+                <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">dc_el</span><span class="p">,</span> <span class="s2">&quot;iidm:segment&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;minV&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">seg</span><span class="o">.</span><span class="n">minV</span><span class="p">),</span> <span class="s2">&quot;maxV&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">seg</span><span class="o">.</span><span class="n">maxV</span><span class="p">),</span> <span class="s2">&quot;k&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">seg</span><span class="o">.</span><span class="n">k</span><span class="p">)})</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">_write_reactive_limits</span><span class="p">(</span><span class="n">dv_el</span><span class="p">,</span> <span class="n">dvsc</span><span class="o">.</span><span class="n">reactiveLimits</span><span class="p">)</span>
+
+    <span class="n">dlcc</span><span class="p">:</span> <span class="n">IidmLineCommutatedConverter</span>
+    <span class="k">for</span> <span class="n">dlcc</span> <span class="ow">in</span> <span class="n">vl</span><span class="o">.</span><span class="n">line_commutated_converters</span><span class="p">:</span>
+        <span class="n">dl_attrs_c</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">dlcc</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">&quot;dcNode1&quot;</span><span class="p">:</span> <span class="n">dlcc</span><span class="o">.</span><span class="n">dcNode1</span><span class="p">,</span>
+            <span class="s2">&quot;dcConnected1&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">dlcc</span><span class="o">.</span><span class="n">dcConnected1</span><span class="p">),</span>
+            <span class="s2">&quot;dcNode2&quot;</span><span class="p">:</span> <span class="n">dlcc</span><span class="o">.</span><span class="n">dcNode2</span><span class="p">,</span>
+            <span class="s2">&quot;dcConnected2&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">dlcc</span><span class="o">.</span><span class="n">dcConnected2</span><span class="p">),</span>
+            <span class="s2">&quot;idleLoss&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dlcc</span><span class="o">.</span><span class="n">idleLoss</span><span class="p">),</span>
+            <span class="s2">&quot;switchingLoss&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dlcc</span><span class="o">.</span><span class="n">switchingLoss</span><span class="p">),</span>
+            <span class="s2">&quot;resistiveLoss&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dlcc</span><span class="o">.</span><span class="n">resistiveLoss</span><span class="p">),</span>
+            <span class="s2">&quot;controlMode&quot;</span><span class="p">:</span> <span class="n">dlcc</span><span class="o">.</span><span class="n">controlMode</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+            <span class="s2">&quot;reactiveModel&quot;</span><span class="p">:</span> <span class="n">dlcc</span><span class="o">.</span><span class="n">reactiveModel</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+            <span class="s2">&quot;powerFactor&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dlcc</span><span class="o">.</span><span class="n">powerFactor</span><span class="p">),</span>
+        <span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dl_attrs_c</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">dlcc</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dl_attrs_c</span><span class="p">,</span> <span class="s2">&quot;targetP&quot;</span><span class="p">,</span> <span class="n">dlcc</span><span class="o">.</span><span class="n">targetP</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dl_attrs_c</span><span class="p">,</span> <span class="s2">&quot;targetVdc&quot;</span><span class="p">,</span> <span class="n">dlcc</span><span class="o">.</span><span class="n">targetVdc</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dl_attrs_c</span><span class="p">,</span> <span class="s2">&quot;bus1&quot;</span><span class="p">,</span> <span class="n">dlcc</span><span class="o">.</span><span class="n">bus1</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dl_attrs_c</span><span class="p">,</span> <span class="s2">&quot;connectableBus1&quot;</span><span class="p">,</span> <span class="n">dlcc</span><span class="o">.</span><span class="n">connectableBus1</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dl_attrs_c</span><span class="p">,</span> <span class="s2">&quot;node1&quot;</span><span class="p">,</span> <span class="n">dlcc</span><span class="o">.</span><span class="n">node1</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dl_attrs_c</span><span class="p">,</span> <span class="s2">&quot;bus2&quot;</span><span class="p">,</span> <span class="n">dlcc</span><span class="o">.</span><span class="n">bus2</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dl_attrs_c</span><span class="p">,</span> <span class="s2">&quot;connectableBus2&quot;</span><span class="p">,</span> <span class="n">dlcc</span><span class="o">.</span><span class="n">connectableBus2</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dl_attrs_c</span><span class="p">,</span> <span class="s2">&quot;node2&quot;</span><span class="p">,</span> <span class="n">dlcc</span><span class="o">.</span><span class="n">node2</span><span class="p">)</span>
+        <span class="n">dl_el_c</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">vl_el</span><span class="p">,</span> <span class="s2">&quot;iidm:lineCommutatedConverter&quot;</span><span class="p">,</span> <span class="n">dl_attrs_c</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">dlcc</span><span class="o">.</span><span class="n">pccTerminal</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">pcc_attrs_l</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">dlcc</span><span class="o">.</span><span class="n">pccTerminal</span><span class="o">.</span><span class="n">id</span><span class="p">}</span>
+            <span class="k">if</span> <span class="n">dlcc</span><span class="o">.</span><span class="n">pccTerminal</span><span class="o">.</span><span class="n">side</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">pcc_attrs_l</span><span class="p">[</span><span class="s2">&quot;side&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">dlcc</span><span class="o">.</span><span class="n">pccTerminal</span><span class="o">.</span><span class="n">side</span><span class="o">.</span><span class="n">value</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">dl_el_c</span><span class="p">,</span> <span class="s2">&quot;iidm:pccTerminal&quot;</span><span class="p">,</span> <span class="n">pcc_attrs_l</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_write_two_windings_transformer</span><span class="p">(</span><span class="n">parent</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="n">tr</span><span class="p">:</span> <span class="n">IidmTwoWindingsTransformer</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Append a twoWindingsTransformer XML element.</span>
+
+<span class="sd">    :param parent: Parent substation or network XML element.</span>
+<span class="sd">    :param tr: IidmTwoWindingsTransformer instance.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">tr</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+        <span class="s2">&quot;r&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">r</span><span class="p">),</span>
+        <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">x</span><span class="p">),</span>
+        <span class="s2">&quot;g&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">g</span><span class="p">),</span>
+        <span class="s2">&quot;b&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">b</span><span class="p">),</span>
+        <span class="s2">&quot;ratedU1&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">ratedU1</span><span class="p">),</span>
+        <span class="s2">&quot;ratedU2&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">ratedU2</span><span class="p">),</span>
+        <span class="s2">&quot;voltageLevelId1&quot;</span><span class="p">:</span> <span class="n">tr</span><span class="o">.</span><span class="n">voltageLevelId1</span><span class="p">,</span>
+        <span class="s2">&quot;voltageLevelId2&quot;</span><span class="p">:</span> <span class="n">tr</span><span class="o">.</span><span class="n">voltageLevelId2</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;ratedS&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">ratedS</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;bus1&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">bus1</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;connectableBus1&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">connectableBus1</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;node1&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">node1</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;bus2&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">bus2</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;connectableBus2&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">connectableBus2</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;node2&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">node2</span><span class="p">)</span>
+    <span class="n">tr_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="s2">&quot;iidm:twoWindingsTransformer&quot;</span><span class="p">,</span> <span class="n">attrs</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">tr</span><span class="o">.</span><span class="n">ratioTapChanger</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_write_ratio_tap_changer</span><span class="p">(</span><span class="n">tr_el</span><span class="p">,</span> <span class="s2">&quot;iidm:ratioTapChanger&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">ratioTapChanger</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">tr</span><span class="o">.</span><span class="n">phaseTapChanger</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_write_phase_tap_changer</span><span class="p">(</span><span class="n">tr_el</span><span class="p">,</span> <span class="s2">&quot;iidm:phaseTapChanger&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">phaseTapChanger</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_write_three_windings_transformer</span><span class="p">(</span><span class="n">parent</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="n">tr</span><span class="p">:</span> <span class="n">IidmThreeWindingsTransformer</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Append a threeWindingsTransformer XML element.</span>
+
+<span class="sd">    :param parent: Parent substation or network XML element.</span>
+<span class="sd">    :param tr: IidmThreeWindingsTransformer instance.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">tr</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+        <span class="s2">&quot;ratedU0&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">ratedU0</span><span class="p">),</span>
+        <span class="s2">&quot;ratedU1&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">ratedU1</span><span class="p">),</span>
+        <span class="s2">&quot;ratedU2&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">ratedU2</span><span class="p">),</span>
+        <span class="s2">&quot;ratedU3&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">ratedU3</span><span class="p">),</span>
+        <span class="s2">&quot;r1&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">r1</span><span class="p">),</span>
+        <span class="s2">&quot;x1&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">x1</span><span class="p">),</span>
+        <span class="s2">&quot;g1&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">g1</span><span class="p">),</span>
+        <span class="s2">&quot;b1&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">b1</span><span class="p">),</span>
+        <span class="s2">&quot;r2&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">r2</span><span class="p">),</span>
+        <span class="s2">&quot;x2&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">x2</span><span class="p">),</span>
+        <span class="s2">&quot;g2&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">g2</span><span class="p">),</span>
+        <span class="s2">&quot;b2&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">b2</span><span class="p">),</span>
+        <span class="s2">&quot;r3&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">r3</span><span class="p">),</span>
+        <span class="s2">&quot;x3&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">x3</span><span class="p">),</span>
+        <span class="s2">&quot;g3&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">g3</span><span class="p">),</span>
+        <span class="s2">&quot;b3&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">b3</span><span class="p">),</span>
+        <span class="s2">&quot;voltageLevelId1&quot;</span><span class="p">:</span> <span class="n">tr</span><span class="o">.</span><span class="n">voltageLevelId1</span><span class="p">,</span>
+        <span class="s2">&quot;voltageLevelId2&quot;</span><span class="p">:</span> <span class="n">tr</span><span class="o">.</span><span class="n">voltageLevelId2</span><span class="p">,</span>
+        <span class="s2">&quot;voltageLevelId3&quot;</span><span class="p">:</span> <span class="n">tr</span><span class="o">.</span><span class="n">voltageLevelId3</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;ratedS1&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">ratedS1</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;ratedS2&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">ratedS2</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;ratedS3&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">ratedS3</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;bus1&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">bus1</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;connectableBus1&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">connectableBus1</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;node1&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">node1</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;bus2&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">bus2</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;connectableBus2&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">connectableBus2</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;node2&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">node2</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;bus3&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">bus3</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;connectableBus3&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">connectableBus3</span><span class="p">)</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">&quot;node3&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">node3</span><span class="p">)</span>
+    <span class="n">tr_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="s2">&quot;iidm:threeWindingsTransformer&quot;</span><span class="p">,</span> <span class="n">attrs</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">tr</span><span class="o">.</span><span class="n">ratioTapChanger1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_write_ratio_tap_changer</span><span class="p">(</span><span class="n">tr_el</span><span class="p">,</span> <span class="s2">&quot;iidm:ratioTapChanger1&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">ratioTapChanger1</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">tr</span><span class="o">.</span><span class="n">phaseTapChanger1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_write_phase_tap_changer</span><span class="p">(</span><span class="n">tr_el</span><span class="p">,</span> <span class="s2">&quot;iidm:phaseTapChanger1&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">phaseTapChanger1</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">tr</span><span class="o">.</span><span class="n">ratioTapChanger2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_write_ratio_tap_changer</span><span class="p">(</span><span class="n">tr_el</span><span class="p">,</span> <span class="s2">&quot;iidm:ratioTapChanger2&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">ratioTapChanger2</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">tr</span><span class="o">.</span><span class="n">phaseTapChanger2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_write_phase_tap_changer</span><span class="p">(</span><span class="n">tr_el</span><span class="p">,</span> <span class="s2">&quot;iidm:phaseTapChanger2&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">phaseTapChanger2</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">tr</span><span class="o">.</span><span class="n">ratioTapChanger3</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_write_ratio_tap_changer</span><span class="p">(</span><span class="n">tr_el</span><span class="p">,</span> <span class="s2">&quot;iidm:ratioTapChanger3&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">ratioTapChanger3</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">tr</span><span class="o">.</span><span class="n">phaseTapChanger3</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_write_phase_tap_changer</span><span class="p">(</span><span class="n">tr_el</span><span class="p">,</span> <span class="s2">&quot;iidm:phaseTapChanger3&quot;</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">phaseTapChanger3</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+
+<div class="viewcode-block" id="write_xiidm_file">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.iidm.html#VeraGridEngine.IO.iidm.iidm_writer.write_xiidm_file">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_xiidm_file</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">IidmCircuit</span><span class="p">,</span> <span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Serialize an IidmCircuit to an XIIDM (.iidm, .xiidm, .xiidm.bz2) XML file.</span>
+
+<span class="sd">    :param circuit: IidmCircuit to serialize.</span>
+<span class="sd">    :param file_path: Destination file path.</span>
+<span class="sd">    :param logger: Optional VeraGrid Logger.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">ns_uri</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;http://www.powsybl.org/schema/iidm/</span><span class="si">{</span><span class="n">circuit</span><span class="o">.</span><span class="n">iidm_version</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">root_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;xmlns:iidm&quot;</span><span class="p">:</span> <span class="n">ns_uri</span><span class="p">,</span>
+        <span class="s2">&quot;xmlns:slt&quot;</span><span class="p">:</span> <span class="s2">&quot;http://www.powsybl.org/schema/iidm/ext/slack_terminal/1_5&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">circuit</span><span class="o">.</span><span class="n">id</span> <span class="k">if</span> <span class="n">circuit</span><span class="o">.</span><span class="n">id</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span> <span class="k">else</span> <span class="s2">&quot;sim1&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;caseDate&quot;</span><span class="p">:</span> <span class="n">circuit</span><span class="o">.</span><span class="n">caseDate</span><span class="p">,</span>
+        <span class="s2">&quot;forecastDistance&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">forecastDistance</span><span class="p">),</span>
+        <span class="s2">&quot;sourceFormat&quot;</span><span class="p">:</span> <span class="n">circuit</span><span class="o">.</span><span class="n">sourceFormat</span><span class="p">,</span>
+        <span class="s2">&quot;minimumValidationLevel&quot;</span><span class="p">:</span> <span class="n">circuit</span><span class="o">.</span><span class="n">minimumValidationLevel</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">root_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">circuit</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">root</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">(</span><span class="s2">&quot;iidm:network&quot;</span><span class="p">,</span> <span class="n">root_attrs</span><span class="p">)</span>
+
+    <span class="n">dcn</span><span class="p">:</span> <span class="n">IidmDcNode</span>
+    <span class="k">for</span> <span class="n">dcn</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">dc_nodes</span><span class="p">:</span>
+        <span class="n">dcn_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">dcn</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="s2">&quot;nominalV&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dcn</span><span class="o">.</span><span class="n">nominalV</span><span class="p">)}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dcn_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">dcn</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dcn_attrs</span><span class="p">,</span> <span class="s2">&quot;v&quot;</span><span class="p">,</span> <span class="n">dcn</span><span class="o">.</span><span class="n">v</span><span class="p">)</span>
+        <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">&quot;iidm:dcNode&quot;</span><span class="p">,</span> <span class="n">dcn_attrs</span><span class="p">)</span>
+
+    <span class="n">dcsw</span><span class="p">:</span> <span class="n">IidmDcSwitch</span>
+    <span class="k">for</span> <span class="n">dcsw</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">dc_switches</span><span class="p">:</span>
+        <span class="n">dcsw_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">dcsw</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">&quot;kind&quot;</span><span class="p">:</span> <span class="n">dcsw</span><span class="o">.</span><span class="n">kind</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+            <span class="s2">&quot;open&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">dcsw</span><span class="o">.</span><span class="n">open</span><span class="p">),</span>
+            <span class="s2">&quot;dcNode1&quot;</span><span class="p">:</span> <span class="n">dcsw</span><span class="o">.</span><span class="n">dcNode1</span><span class="p">,</span>
+            <span class="s2">&quot;dcNode2&quot;</span><span class="p">:</span> <span class="n">dcsw</span><span class="o">.</span><span class="n">dcNode2</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dcsw_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">dcsw</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">&quot;iidm:dcSwitch&quot;</span><span class="p">,</span> <span class="n">dcsw_attrs</span><span class="p">)</span>
+
+    <span class="n">dcg</span><span class="p">:</span> <span class="n">IidmDcGround</span>
+    <span class="k">for</span> <span class="n">dcg</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">dc_grounds</span><span class="p">:</span>
+        <span class="n">dcg_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">dcg</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">&quot;dcNode&quot;</span><span class="p">:</span> <span class="n">dcg</span><span class="o">.</span><span class="n">dcNode</span><span class="p">,</span>
+            <span class="s2">&quot;r&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dcg</span><span class="o">.</span><span class="n">r</span><span class="p">),</span>
+            <span class="s2">&quot;connected&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">dcg</span><span class="o">.</span><span class="n">connected</span><span class="p">),</span>
+        <span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dcg_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">dcg</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">&quot;iidm:dcGround&quot;</span><span class="p">,</span> <span class="n">dcg_attrs</span><span class="p">)</span>
+
+    <span class="n">dcl</span><span class="p">:</span> <span class="n">IidmDcLine</span>
+    <span class="k">for</span> <span class="n">dcl</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">dc_lines</span><span class="p">:</span>
+        <span class="n">dcl_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">dcl</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">&quot;dcNode1&quot;</span><span class="p">:</span> <span class="n">dcl</span><span class="o">.</span><span class="n">dcNode1</span><span class="p">,</span>
+            <span class="s2">&quot;dcNode2&quot;</span><span class="p">:</span> <span class="n">dcl</span><span class="o">.</span><span class="n">dcNode2</span><span class="p">,</span>
+            <span class="s2">&quot;r&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dcl</span><span class="o">.</span><span class="n">r</span><span class="p">),</span>
+            <span class="s2">&quot;connected1&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">dcl</span><span class="o">.</span><span class="n">connected1</span><span class="p">),</span>
+            <span class="s2">&quot;connected2&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">dcl</span><span class="o">.</span><span class="n">connected2</span><span class="p">),</span>
+        <span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">dcl_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">dcl</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">&quot;iidm:dcLine&quot;</span><span class="p">,</span> <span class="n">dcl_attrs</span><span class="p">)</span>
+
+    <span class="n">vl_st</span><span class="p">:</span> <span class="n">IidmVoltageLevel</span>
+    <span class="k">for</span> <span class="n">vl_st</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">voltage_levels</span><span class="p">:</span>
+        <span class="n">_write_voltage_level</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">vl_st</span><span class="p">)</span>
+
+    <span class="n">sub</span><span class="p">:</span> <span class="n">IidmSubstation</span>
+    <span class="k">for</span> <span class="n">sub</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">substations</span><span class="p">:</span>
+        <span class="n">sub_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">sub</span><span class="o">.</span><span class="n">id</span><span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">sub_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">sub</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">sub_attrs</span><span class="p">,</span> <span class="s2">&quot;country&quot;</span><span class="p">,</span> <span class="n">sub</span><span class="o">.</span><span class="n">country</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">sub_attrs</span><span class="p">,</span> <span class="s2">&quot;tso&quot;</span><span class="p">,</span> <span class="n">sub</span><span class="o">.</span><span class="n">tso</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">sub_attrs</span><span class="p">,</span> <span class="s2">&quot;geographicalTags&quot;</span><span class="p">,</span> <span class="n">sub</span><span class="o">.</span><span class="n">geographicalTags</span><span class="p">)</span>
+        <span class="n">sub_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">&quot;iidm:substation&quot;</span><span class="p">,</span> <span class="n">sub_attrs</span><span class="p">)</span>
+
+        <span class="n">vl</span><span class="p">:</span> <span class="n">IidmVoltageLevel</span>
+        <span class="k">for</span> <span class="n">vl</span> <span class="ow">in</span> <span class="n">sub</span><span class="o">.</span><span class="n">voltage_levels</span><span class="p">:</span>
+            <span class="n">_write_voltage_level</span><span class="p">(</span><span class="n">sub_el</span><span class="p">,</span> <span class="n">vl</span><span class="p">)</span>
+        <span class="n">tr2</span><span class="p">:</span> <span class="n">IidmTwoWindingsTransformer</span>
+        <span class="k">for</span> <span class="n">tr2</span> <span class="ow">in</span> <span class="n">sub</span><span class="o">.</span><span class="n">two_windings_transformers</span><span class="p">:</span>
+            <span class="n">_write_two_windings_transformer</span><span class="p">(</span><span class="n">sub_el</span><span class="p">,</span> <span class="n">tr2</span><span class="p">)</span>
+        <span class="n">tr3</span><span class="p">:</span> <span class="n">IidmThreeWindingsTransformer</span>
+        <span class="k">for</span> <span class="n">tr3</span> <span class="ow">in</span> <span class="n">sub</span><span class="o">.</span><span class="n">three_windings_transformers</span><span class="p">:</span>
+            <span class="n">_write_three_windings_transformer</span><span class="p">(</span><span class="n">sub_el</span><span class="p">,</span> <span class="n">tr3</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">tr2</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">two_windings_transformers</span><span class="p">:</span>
+        <span class="n">_write_two_windings_transformer</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">tr2</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">tr3</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">three_windings_transformers</span><span class="p">:</span>
+        <span class="n">_write_three_windings_transformer</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">tr3</span><span class="p">)</span>
+
+    <span class="n">line</span><span class="p">:</span> <span class="n">IidmLine</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">lines</span><span class="p">:</span>
+        <span class="n">ln_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">line</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">&quot;r&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">r</span><span class="p">),</span>
+            <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">x</span><span class="p">),</span>
+            <span class="s2">&quot;g1&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">g1</span><span class="p">),</span>
+            <span class="s2">&quot;b1&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">b1</span><span class="p">),</span>
+            <span class="s2">&quot;g2&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">g2</span><span class="p">),</span>
+            <span class="s2">&quot;b2&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">b2</span><span class="p">),</span>
+            <span class="s2">&quot;voltageLevelId1&quot;</span><span class="p">:</span> <span class="n">line</span><span class="o">.</span><span class="n">voltageLevelId1</span><span class="p">,</span>
+            <span class="s2">&quot;voltageLevelId2&quot;</span><span class="p">:</span> <span class="n">line</span><span class="o">.</span><span class="n">voltageLevelId2</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">ln_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">ln_attrs</span><span class="p">,</span> <span class="s2">&quot;bus1&quot;</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">bus1</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">ln_attrs</span><span class="p">,</span> <span class="s2">&quot;connectableBus1&quot;</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">connectableBus1</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">ln_attrs</span><span class="p">,</span> <span class="s2">&quot;node1&quot;</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">node1</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">ln_attrs</span><span class="p">,</span> <span class="s2">&quot;bus2&quot;</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">bus2</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">ln_attrs</span><span class="p">,</span> <span class="s2">&quot;connectableBus2&quot;</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">connectableBus2</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">ln_attrs</span><span class="p">,</span> <span class="s2">&quot;node2&quot;</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">node2</span><span class="p">)</span>
+        <span class="n">ln_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">&quot;iidm:line&quot;</span><span class="p">,</span> <span class="n">ln_attrs</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">permanentLimit1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">grp1</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">ln_el</span><span class="p">,</span> <span class="s2">&quot;iidm:operationalLimitsGroup1&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;DEFAULT&quot;</span><span class="p">})</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">grp1</span><span class="p">,</span> <span class="s2">&quot;iidm:currentLimits&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;permanentLimit&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">permanentLimit1</span><span class="p">)})</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">permanentLimit2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">grp2</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">ln_el</span><span class="p">,</span> <span class="s2">&quot;iidm:operationalLimitsGroup2&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;DEFAULT&quot;</span><span class="p">})</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">grp2</span><span class="p">,</span> <span class="s2">&quot;iidm:currentLimits&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;permanentLimit&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">permanentLimit2</span><span class="p">)})</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="n">tl</span><span class="p">:</span> <span class="n">IidmTieLine</span>
+    <span class="k">for</span> <span class="n">tl</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">tie_lines</span><span class="p">:</span>
+        <span class="n">tl_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">tl</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">&quot;danglingLineId1&quot;</span><span class="p">:</span> <span class="n">tl</span><span class="o">.</span><span class="n">danglingLineId1</span><span class="p">,</span>
+            <span class="s2">&quot;danglingLineId2&quot;</span><span class="p">:</span> <span class="n">tl</span><span class="o">.</span><span class="n">danglingLineId2</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">tl_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">tl</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">&quot;iidm:tieLine&quot;</span><span class="p">,</span> <span class="n">tl_attrs</span><span class="p">)</span>
+
+    <span class="n">hvdc</span><span class="p">:</span> <span class="n">IidmHvdcLine</span>
+    <span class="k">for</span> <span class="n">hvdc</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">hvdc_lines</span><span class="p">:</span>
+        <span class="n">hv_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">hvdc</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">&quot;r&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">hvdc</span><span class="o">.</span><span class="n">r</span><span class="p">),</span>
+            <span class="s2">&quot;nominalV&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">hvdc</span><span class="o">.</span><span class="n">nominalV</span><span class="p">),</span>
+            <span class="s2">&quot;activePowerSetpoint&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">hvdc</span><span class="o">.</span><span class="n">activePowerSetpoint</span><span class="p">),</span>
+            <span class="s2">&quot;maxP&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">hvdc</span><span class="o">.</span><span class="n">maxP</span><span class="p">),</span>
+            <span class="s2">&quot;convertersMode&quot;</span><span class="p">:</span> <span class="n">hvdc</span><span class="o">.</span><span class="n">convertersMode</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+            <span class="s2">&quot;converterStation1&quot;</span><span class="p">:</span> <span class="n">hvdc</span><span class="o">.</span><span class="n">converterStation1</span><span class="p">,</span>
+            <span class="s2">&quot;converterStation2&quot;</span><span class="p">:</span> <span class="n">hvdc</span><span class="o">.</span><span class="n">converterStation2</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">hv_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">hvdc</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">&quot;iidm:hvdcLine&quot;</span><span class="p">,</span> <span class="n">hv_attrs</span><span class="p">)</span>
+
+    <span class="n">area</span><span class="p">:</span> <span class="n">IidmArea</span>
+    <span class="k">for</span> <span class="n">area</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">areas</span><span class="p">:</span>
+        <span class="n">ar_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">area</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">&quot;areaType&quot;</span><span class="p">:</span> <span class="n">area</span><span class="o">.</span><span class="n">area_type</span> <span class="k">if</span> <span class="n">area</span><span class="o">.</span><span class="n">area_type</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span> <span class="k">else</span> <span class="s2">&quot;ControlArea&quot;</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">ar_attrs</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">area</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">_set_opt_attr</span><span class="p">(</span><span class="n">ar_attrs</span><span class="p">,</span> <span class="s2">&quot;interchangeTarget&quot;</span><span class="p">,</span> <span class="n">area</span><span class="o">.</span><span class="n">interchange_target</span><span class="p">)</span>
+        <span class="n">ar_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">&quot;iidm:area&quot;</span><span class="p">,</span> <span class="n">ar_attrs</span><span class="p">)</span>
+        <span class="n">vl_id_ref</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">for</span> <span class="n">vl_id_ref</span> <span class="ow">in</span> <span class="n">area</span><span class="o">.</span><span class="n">voltage_level_ids</span><span class="p">:</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">ar_el</span><span class="p">,</span> <span class="s2">&quot;iidm:voltageLevelRef&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">vl_id_ref</span><span class="p">})</span>
+        <span class="n">bnd</span><span class="p">:</span> <span class="n">IidmAreaBoundary</span>
+        <span class="k">for</span> <span class="n">bnd</span> <span class="ow">in</span> <span class="n">area</span><span class="o">.</span><span class="n">boundaries</span><span class="p">:</span>
+            <span class="n">b_attrs_a</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="n">bnd</span><span class="o">.</span><span class="n">boundary_type</span><span class="p">,</span>
+                <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">bnd</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+                <span class="s2">&quot;ac&quot;</span><span class="p">:</span> <span class="n">_bool_str</span><span class="p">(</span><span class="n">bnd</span><span class="o">.</span><span class="n">ac</span><span class="p">),</span>
+            <span class="p">}</span>
+            <span class="k">if</span> <span class="n">bnd</span><span class="o">.</span><span class="n">side</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">b_attrs_a</span><span class="p">[</span><span class="s2">&quot;side&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">bnd</span><span class="o">.</span><span class="n">side</span><span class="o">.</span><span class="n">value</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">ar_el</span><span class="p">,</span> <span class="s2">&quot;iidm:areaBoundary&quot;</span><span class="p">,</span> <span class="n">b_attrs_a</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">slack_terminals</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">vl_by_gen_id</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">sub_s</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">substations</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">vl_s</span> <span class="ow">in</span> <span class="n">sub_s</span><span class="o">.</span><span class="n">voltage_levels</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">g_s</span> <span class="ow">in</span> <span class="n">vl_s</span><span class="o">.</span><span class="n">generators</span><span class="p">:</span>
+                    <span class="n">vl_by_gen_id</span><span class="p">[</span><span class="n">g_s</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">vl_s</span><span class="o">.</span><span class="n">id</span>
+        <span class="k">for</span> <span class="n">vl_s</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">voltage_levels</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">g_s</span> <span class="ow">in</span> <span class="n">vl_s</span><span class="o">.</span><span class="n">generators</span><span class="p">:</span>
+                <span class="n">vl_by_gen_id</span><span class="p">[</span><span class="n">g_s</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">vl_s</span><span class="o">.</span><span class="n">id</span>
+
+        <span class="n">st_ref</span><span class="p">:</span> <span class="n">IidmTerminalRef</span>
+        <span class="k">for</span> <span class="n">st_ref</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">slack_terminals</span><span class="p">:</span>
+            <span class="n">ext_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">vl_by_gen_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">st_ref</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">st_ref</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+            <span class="n">ext_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">&quot;iidm:extension&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">ext_id</span><span class="p">})</span>
+            <span class="n">st_attrs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">st_ref</span><span class="o">.</span><span class="n">id</span><span class="p">}</span>
+            <span class="k">if</span> <span class="n">st_ref</span><span class="o">.</span><span class="n">side</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">st_attrs</span><span class="p">[</span><span class="s2">&quot;side&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">st_ref</span><span class="o">.</span><span class="n">side</span><span class="o">.</span><span class="n">value</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">ext_el</span><span class="p">,</span> <span class="s2">&quot;slt:slackTerminal&quot;</span><span class="p">,</span> <span class="n">st_attrs</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">substation_positions</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">sp</span><span class="p">:</span> <span class="n">IidmSubstationPosition</span>
+        <span class="k">for</span> <span class="n">sp</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">substation_positions</span><span class="p">:</span>
+            <span class="n">ext_sp</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">&quot;iidm:extension&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">substation_id</span><span class="p">})</span>
+            <span class="n">sp_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">ext_sp</span><span class="p">,</span> <span class="s2">&quot;iidm:substationPosition&quot;</span><span class="p">)</span>
+            <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">sp_el</span><span class="p">,</span> <span class="s2">&quot;iidm:coordinate&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;latitude&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">lat</span><span class="p">),</span> <span class="s2">&quot;longitude&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">lon</span><span class="p">)})</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">line_positions</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">lp</span><span class="p">:</span> <span class="n">IidmLinePosition</span>
+        <span class="k">for</span> <span class="n">lp</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">line_positions</span><span class="p">:</span>
+            <span class="n">ext_lp</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">&quot;iidm:extension&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">lp</span><span class="o">.</span><span class="n">line_id</span><span class="p">})</span>
+            <span class="n">lp_el</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">ext_lp</span><span class="p">,</span> <span class="s2">&quot;iidm:linePosition&quot;</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">coord_pair</span> <span class="ow">in</span> <span class="n">lp</span><span class="o">.</span><span class="n">coordinates</span><span class="p">:</span>
+                <span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span>
+                    <span class="n">lp_el</span><span class="p">,</span>
+                    <span class="s2">&quot;iidm:coordinate&quot;</span><span class="p">,</span>
+                    <span class="p">{</span><span class="s2">&quot;latitude&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">coord_pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="s2">&quot;longitude&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">coord_pair</span><span class="p">[</span><span class="mi">1</span><span class="p">])},</span>
+                <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">ET</span><span class="o">.</span><span class="n">indent</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">&quot;    &quot;</span><span class="p">)</span>
+    <span class="n">xml_bytes</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">tostring</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">,</span> <span class="n">xml_declaration</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">file_path</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;.bz2&quot;</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">bz2</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">handle</span><span class="p">:</span>
+            <span class="n">handle</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">xml_bytes</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">handle</span><span class="p">:</span>
+            <span class="n">handle</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">xml_bytes</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">logger</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span><span class="s2">&quot;Saved XIIDM file&quot;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">file_path</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

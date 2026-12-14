@@ -1,0 +1,562 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dgs.devices.dgs_events &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dgs.devices.dgs_events</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.dgs.devices.dgs_events</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Single normalization boundary for PowerFactory event rows and DSL calls.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ast</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span><span class="p">,</span> <span class="n">IntEnum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Comparison</span><span class="p">,</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+
+
+<div class="viewcode-block" id="DgsEventKind">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_events.DgsEventKind">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsEventKind</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Identify recognized native event families independently of their origin.&quot;&quot;&quot;</span>
+
+    <span class="n">Generator</span> <span class="o">=</span> <span class="s2">&quot;EvtGen&quot;</span>
+    <span class="n">Load</span> <span class="o">=</span> <span class="s2">&quot;EvtLod&quot;</span>
+    <span class="n">Outage</span> <span class="o">=</span> <span class="s2">&quot;EvtOutage&quot;</span>
+    <span class="n">Parameter</span> <span class="o">=</span> <span class="s2">&quot;EvtParam&quot;</span>
+    <span class="n">ShortCircuit</span> <span class="o">=</span> <span class="s2">&quot;EvtShc&quot;</span>
+    <span class="n">SynchronousMachine</span> <span class="o">=</span> <span class="s2">&quot;EvtSym&quot;</span>
+    <span class="n">Switch</span> <span class="o">=</span> <span class="s2">&quot;EvtSwitch&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="DgsShortCircuitType">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_events.DgsShortCircuitType">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsShortCircuitType</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;PowerFactory EvtShc ``i_shc`` selector.&quot;&quot;&quot;</span>
+
+    <span class="n">ThreePhase</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">TwoPhase</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">SinglePhaseToGround</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">TwoPhaseToGround</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="n">Clear</span> <span class="o">=</span> <span class="mi">4</span></div>
+
+
+
+<div class="viewcode-block" id="DgsEventOrigin">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_events.DgsEventOrigin">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsEventOrigin</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Identify the external syntax used to declare an event.&quot;&quot;&quot;</span>
+
+    <span class="n">Table</span> <span class="o">=</span> <span class="s2">&quot;table&quot;</span>
+    <span class="n">Dsl</span> <span class="o">=</span> <span class="s2">&quot;dsl&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="DgsEventInvocation">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_events.DgsEventInvocation">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsEventInvocation</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Distinguish construction, local assignments and named definitions.&quot;&quot;&quot;</span>
+
+    <span class="n">Table</span> <span class="o">=</span> <span class="s2">&quot;table&quot;</span>
+    <span class="n">Create</span> <span class="o">=</span> <span class="s2">&quot;create&quot;</span>
+    <span class="n">Local</span> <span class="o">=</span> <span class="s2">&quot;local&quot;</span>
+    <span class="n">Reference</span> <span class="o">=</span> <span class="s2">&quot;reference&quot;</span>
+    <span class="n">SlotAssignment</span> <span class="o">=</span> <span class="s2">&quot;slot_assignment&quot;</span>
+    <span class="n">Invalid</span> <span class="o">=</span> <span class="s2">&quot;invalid&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="DgsEventAdapter">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_events.DgsEventAdapter">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsEventAdapter</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Select a construction implementation after common normalization.&quot;&quot;&quot;</span>
+
+    <span class="n">LocalAssignment</span> <span class="o">=</span> <span class="s2">&quot;local_assignment&quot;</span>
+    <span class="n">Switch</span> <span class="o">=</span> <span class="s2">&quot;switch&quot;</span>
+    <span class="n">ValueChange</span> <span class="o">=</span> <span class="s2">&quot;value_change&quot;</span>
+    <span class="n">Reference</span> <span class="o">=</span> <span class="s2">&quot;reference&quot;</span>
+    <span class="n">ShortCircuit</span> <span class="o">=</span> <span class="s2">&quot;short_circuit&quot;</span>
+    <span class="n">Unsupported</span> <span class="o">=</span> <span class="s2">&quot;unsupported&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="DgsEventTemporalTrigger">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_events.DgsEventTemporalTrigger">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsEventTemporalTrigger</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Retain recognized clock boundaries without reparsing them during construction.&quot;&quot;&quot;</span>
+
+    <span class="n">NoClock</span> <span class="o">=</span> <span class="s2">&quot;no_clock&quot;</span>
+    <span class="n">Greater</span> <span class="o">=</span> <span class="s2">&quot;greater&quot;</span>
+    <span class="n">GreaterEqual</span> <span class="o">=</span> <span class="s2">&quot;greater_equal&quot;</span>
+    <span class="n">OtherClock</span> <span class="o">=</span> <span class="s2">&quot;other_clock&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="DgsPowerChangeMode">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_events.DgsPowerChangeMode">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsPowerChangeMode</span><span class="p">(</span><span class="n">IntEnum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Identify incremental and absolute native power changes.&quot;&quot;&quot;</span>
+
+    <span class="n">Incremental</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">Absolute</span> <span class="o">=</span> <span class="mi">1</span></div>
+
+
+
+<div class="viewcode-block" id="DgsEventProfile">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_events.DgsEventProfile">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsEventProfile</span><span class="p">(</span><span class="n">IntEnum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Identify native load-event transition profiles.&quot;&quot;&quot;</span>
+
+    <span class="n">Step</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">Ramp</span> <span class="o">=</span> <span class="mi">1</span></div>
+
+
+
+<div class="viewcode-block" id="DgsEventDeclaration">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_events.DgsEventDeclaration">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsEventDeclaration</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Preserve the exported event identity, ownership and attribute text.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;kind&quot;</span><span class="p">,</span> <span class="s2">&quot;fields&quot;</span><span class="p">,</span> <span class="s2">&quot;origin&quot;</span><span class="p">,</span> <span class="s2">&quot;invocation&quot;</span><span class="p">,</span> <span class="s2">&quot;enable&quot;</span><span class="p">,</span> <span class="s2">&quot;trigger&quot;</span><span class="p">,</span> <span class="s2">&quot;statement&quot;</span><span class="p">,</span> <span class="s2">&quot;expressions&quot;</span><span class="p">,</span>
+                 <span class="s2">&quot;temporal_trigger&quot;</span><span class="p">,</span> <span class="s2">&quot;trigger_time&quot;</span><span class="p">,</span> <span class="s2">&quot;field_types&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="n">DgsEventKind</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">fields</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
+                 <span class="n">origin</span><span class="p">:</span> <span class="n">DgsEventOrigin</span> <span class="o">=</span> <span class="n">DgsEventOrigin</span><span class="o">.</span><span class="n">Table</span><span class="p">,</span>
+                 <span class="n">invocation</span><span class="p">:</span> <span class="n">DgsEventInvocation</span> <span class="o">=</span> <span class="n">DgsEventInvocation</span><span class="o">.</span><span class="n">Table</span><span class="p">,</span>
+                 <span class="n">enable</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="n">trigger</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;0&quot;</span><span class="p">,</span> <span class="n">statement</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                 <span class="n">expressions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Comparison</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">temporal_trigger</span><span class="p">:</span> <span class="n">DgsEventTemporalTrigger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">trigger_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">field_types</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Retain source fields without substituting absent numeric values.</span>
+
+<span class="sd">        :param kind: Native event family.</span>
+<span class="sd">        :param fields: Attributes from a DGS row or a DSL configuration string.</span>
+<span class="sd">        :param origin: External representation, retained only as provenance.</span>
+<span class="sd">        :param invocation: Normalized invocation mode.</span>
+<span class="sd">        :param enable: Caller-scope enabling expression.</span>
+<span class="sd">        :param trigger: Caller-scope trigger expression.</span>
+<span class="sd">        :param statement: Original source for diagnostics.</span>
+<span class="sd">        :param expressions: Already interpreted symbolic expressions.</span>
+<span class="sd">        :param temporal_trigger: Previously normalized clock form when rebinding.</span>
+<span class="sd">        :param trigger_time: Previously normalized clock boundary.</span>
+<span class="sd">        :param field_types: DGS type declarations for table fields, when available.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="p">:</span> <span class="n">DgsEventKind</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">kind</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fields</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">fields</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">field_types</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span> <span class="k">if</span> <span class="n">field_types</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">dict</span><span class="p">(</span><span class="n">field_types</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">origin</span><span class="p">:</span> <span class="n">DgsEventOrigin</span> <span class="o">=</span> <span class="n">origin</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">invocation</span><span class="p">:</span> <span class="n">DgsEventInvocation</span> <span class="o">=</span> <span class="n">invocation</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">enable</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">enable</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">trigger</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">trigger</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">statement</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">statement</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">expressions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Comparison</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span> <span class="k">if</span> <span class="n">expressions</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">dict</span><span class="p">(</span><span class="n">expressions</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">temporal_trigger</span><span class="p">:</span> <span class="n">DgsEventTemporalTrigger</span> <span class="o">=</span> <span class="n">DgsEventTemporalTrigger</span><span class="o">.</span><span class="n">NoClock</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">trigger_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">trigger_time</span>
+        <span class="k">if</span> <span class="n">temporal_trigger</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">temporal_trigger</span> <span class="o">=</span> <span class="n">temporal_trigger</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">temporal_match</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">Match</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span>
+                <span class="sa">r</span><span class="s2">&quot;time\(\)\s*(&gt;=|&gt;)\s*([+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)&quot;</span><span class="p">,</span> <span class="n">trigger</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+            <span class="k">if</span> <span class="n">temporal_match</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">temporal_trigger</span> <span class="o">=</span> <span class="p">(</span><span class="n">DgsEventTemporalTrigger</span><span class="o">.</span><span class="n">GreaterEqual</span>
+                    <span class="k">if</span> <span class="n">temporal_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;&gt;=&quot;</span> <span class="k">else</span> <span class="n">DgsEventTemporalTrigger</span><span class="o">.</span><span class="n">Greater</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">trigger_time</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">temporal_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="s2">&quot;time()&quot;</span> <span class="ow">in</span> <span class="n">trigger</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">temporal_trigger</span> <span class="o">=</span> <span class="n">DgsEventTemporalTrigger</span><span class="o">.</span><span class="n">OtherClock</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">adapter</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DgsEventAdapter</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Select the implementation from normalized semantics.</span>
+
+<span class="sd">        :return: Required construction adapter.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">invocation</span> <span class="o">==</span> <span class="n">DgsEventInvocation</span><span class="o">.</span><span class="n">Invalid</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">DgsEventAdapter</span><span class="o">.</span><span class="n">Unsupported</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">invocation</span> <span class="o">==</span> <span class="n">DgsEventInvocation</span><span class="o">.</span><span class="n">Local</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">DgsEventAdapter</span><span class="o">.</span><span class="n">LocalAssignment</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">DgsEventKind</span><span class="o">.</span><span class="n">ShortCircuit</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">DgsEventAdapter</span><span class="o">.</span><span class="n">ShortCircuit</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">DgsEventKind</span><span class="o">.</span><span class="n">Outage</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">DgsEventAdapter</span><span class="o">.</span><span class="n">Unsupported</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">DgsEventKind</span><span class="o">.</span><span class="n">Switch</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">DgsEventAdapter</span><span class="o">.</span><span class="n">Switch</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">DgsEventAdapter</span><span class="o">.</span><span class="n">ValueChange</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">DgsEventAdapter</span><span class="o">.</span><span class="n">Reference</span>
+
+<div class="viewcode-block" id="DgsEventDeclaration.remap">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_events.DgsEventDeclaration.remap">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">remap</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mapping</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="n">Expr</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">DgsEventDeclaration</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Bind interpreted expressions to another exact model occurrence.</span>
+
+<span class="sd">        :param mapping: Canonical-to-instance symbolic substitutions.</span>
+<span class="sd">        :return: Independent declaration sharing no mutable expression mapping.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">expressions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Comparison</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="n">key</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="n">expression</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Comparison</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">expression</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">expressions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">expressions</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">expression</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">mapping</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">DgsEventDeclaration</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">origin</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">invocation</span><span class="p">,</span>
+                                   <span class="bp">self</span><span class="o">.</span><span class="n">enable</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">trigger</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">statement</span><span class="p">,</span> <span class="n">expressions</span><span class="p">,</span>
+                                   <span class="bp">self</span><span class="o">.</span><span class="n">temporal_trigger</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">trigger_time</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">field_types</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DgsEventDeclaration.numeric_expression">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_events.DgsEventDeclaration.numeric_expression">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">numeric_expression</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attribute</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Expr</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read an interpreted DSL value or convert a native numeric default.</span>
+
+<span class="sd">        :param attribute: Native value field.</span>
+<span class="sd">        :param default: Explicit fallback for an optional native field.</span>
+<span class="sd">        :return: Numeric expression without invoking a DSL parser.</span>
+<span class="sd">        :raises ValueError: The required value is absent, boolean or nonfinite.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">expression</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Comparison</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">expressions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">attribute</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expression</span><span class="p">,</span> <span class="n">Comparison</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Event attribute &#39;</span><span class="si">{</span><span class="n">attribute</span><span class="si">}</span><span class="s2">&#39; must be numeric&quot;</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expression</span><span class="p">,</span> <span class="n">Expr</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">expression</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">raw</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fields</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">attribute</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">raw</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;*&quot;</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">default</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Missing event attribute &#39;</span><span class="si">{</span><span class="n">attribute</span><span class="si">}</span><span class="s2">&#39;&quot;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">numeric</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">default</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">numeric</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">,</span> <span class="s2">&quot;.&quot;</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">numeric</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">Const</span><span class="p">(</span><span class="n">numeric</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Nonfinite event attribute &#39;</span><span class="si">{</span><span class="n">attribute</span><span class="si">}</span><span class="s2">&#39;&quot;</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DgsEventSource">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_events.DgsEventSource">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DgsEventSource</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Keep transient exact occurrence evidence until final templates are installed.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;path&quot;</span><span class="p">,</span> <span class="s2">&quot;definition_id&quot;</span><span class="p">,</span> <span class="s2">&quot;block&quot;</span><span class="p">,</span> <span class="s2">&quot;declarations&quot;</span><span class="p">,</span> <span class="s2">&quot;symbols&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">definition_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">block</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span>
+                 <span class="n">declarations</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DgsEventDeclaration</span><span class="p">],</span>
+                 <span class="n">symbols</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Var</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Identify a formula occurrence, including nested graphical macros.</span>
+
+<span class="sd">        :param path: Root, owning ElmDsl and nested BlkRef FIDs.</span>
+<span class="sd">        :param definition_id: Source BlkDef FID.</span>
+<span class="sd">        :param block: Canonical block to translate into the activated instance.</span>
+<span class="sd">        :param declarations: Interpreted pending declarations for this occurrence.</span>
+<span class="sd">        :param symbols: Exact canonical source symbols needed for final rebinding.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">definition_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">definition_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">block</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">declarations</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DgsEventDeclaration</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">declarations</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">symbols</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">symbols</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="get_dgs_event_kind">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_events.get_dgs_event_kind">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_dgs_event_kind</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DgsEventKind</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolve a native class name without treating arbitrary classes as events.</span>
+
+<span class="sd">    :param name: Exact exported PowerFactory class name.</span>
+<span class="sd">    :return: Supported family or None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="n">DgsEventKind</span>
+    <span class="k">for</span> <span class="n">kind</span> <span class="ow">in</span> <span class="n">DgsEventKind</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="n">kind</span><span class="o">.</span><span class="n">value</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">kind</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="parse_dgs_event_configuration">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_events.parse_dgs_event_configuration">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_dgs_event_configuration</span><span class="p">(</span><span class="n">literal</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a quoted configuration without evaluating user expressions.</span>
+
+<span class="sd">    :param literal: Quoted third argument of ``event``.</span>
+<span class="sd">    :return: Unique nonempty assignments, or None for malformed text.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">configuration</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">ast</span><span class="o">.</span><span class="n">literal_eval</span><span class="p">(</span><span class="n">literal</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">SyntaxError</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">configuration</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">matches</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">re</span><span class="o">.</span><span class="n">Match</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span>
+        <span class="sa">r</span><span class="s2">&quot;(?:^|\s)([A-Za-z_][A-Za-z0-9_]*)=&quot;</span><span class="p">,</span> <span class="n">configuration</span><span class="p">))</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">configuration</span><span class="p">[:</span><span class="n">matches</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">start</span><span class="p">()]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">fields</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">match</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">Match</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">match</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">matches</span><span class="p">):</span>
+        <span class="n">end</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">matches</span><span class="p">[</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">start</span><span class="p">()</span> <span class="k">if</span> <span class="n">index</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span> <span class="k">else</span> <span class="nb">len</span><span class="p">(</span><span class="n">configuration</span><span class="p">)</span>
+        <span class="n">key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">configuration</span><span class="p">[</span><span class="n">match</span><span class="o">.</span><span class="n">end</span><span class="p">():</span><span class="n">end</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">fields</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">fields</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+    <span class="k">return</span> <span class="n">fields</span></div>
+
+
+
+<div class="viewcode-block" id="split_dgs_call_arguments">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_events.split_dgs_call_arguments">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">split_dgs_call_arguments</span><span class="p">(</span><span class="n">argument_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Split arguments once while respecting quoted strings and nested expressions.</span>
+
+<span class="sd">    :param argument_text: Text between the call&#39;s outer parentheses.</span>
+<span class="sd">    :return: Ordered argument surfaces.</span>
+<span class="sd">    :raises ValueError: Quotes or delimiters are malformed.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">arguments</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">token</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">stack</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">quote</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">closing</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(((</span><span class="s2">&quot;)&quot;</span><span class="p">,</span> <span class="s2">&quot;(&quot;</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;}&quot;</span><span class="p">,</span> <span class="s2">&quot;{&quot;</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;]&quot;</span><span class="p">,</span> <span class="s2">&quot;[&quot;</span><span class="p">)))</span>
+    <span class="n">character</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="n">argument_text</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">quote</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">token</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">character</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">character</span> <span class="o">==</span> <span class="n">quote</span><span class="p">:</span>
+                <span class="n">quote</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">elif</span> <span class="n">character</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;&#39;&quot;</span><span class="p">,</span> <span class="s1">&#39;&quot;&#39;</span><span class="p">):</span>
+            <span class="n">quote</span> <span class="o">=</span> <span class="n">character</span>
+            <span class="n">token</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">character</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">character</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">,</span> <span class="s2">&quot;{&quot;</span><span class="p">,</span> <span class="s2">&quot;[&quot;</span><span class="p">):</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">character</span><span class="p">)</span>
+            <span class="n">token</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">character</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">character</span> <span class="ow">in</span> <span class="n">closing</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">stack</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">closing</span><span class="p">[</span><span class="n">character</span><span class="p">]:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Malformed delimiters in DGS call arguments&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+                <span class="n">token</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">character</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">character</span> <span class="o">==</span> <span class="s2">&quot;,&quot;</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">stack</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">arguments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">token</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+            <span class="n">token</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">token</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">character</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">quote</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">stack</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Unterminated DGS call argument&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">arguments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">token</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">arguments</span></div>
+
+
+
+<div class="viewcode-block" id="read_dgs_event">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_events.read_dgs_event">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_dgs_event</span><span class="p">(</span><span class="n">statement</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DgsEventDeclaration</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Normalize every DSL event family through the same syntax reader.</span>
+
+<span class="sd">    :param statement: Complete normalized DSL event call.</span>
+<span class="sd">    :return: Common declaration; malformed or unknown calls remain explicitly invalid.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">invalid</span><span class="p">:</span> <span class="n">DgsEventDeclaration</span> <span class="o">=</span> <span class="n">DgsEventDeclaration</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(),</span> <span class="n">DgsEventOrigin</span><span class="o">.</span><span class="n">Dsl</span><span class="p">,</span>
+        <span class="n">DgsEventInvocation</span><span class="o">.</span><span class="n">Invalid</span><span class="p">,</span> <span class="n">statement</span><span class="o">=</span><span class="n">statement</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">statement</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;event(&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">statement</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;)&quot;</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">invalid</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">arguments</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">split_dgs_call_arguments</span><span class="p">(</span><span class="n">statement</span><span class="p">[</span><span class="n">statement</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">invalid</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">arguments</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">invalid</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">fields</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">parse_dgs_event_configuration</span><span class="p">(</span><span class="n">arguments</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">fields</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">fields</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">invalid</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">family_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;create&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">family</span><span class="p">:</span> <span class="n">DgsEventKind</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">invocation</span><span class="p">:</span> <span class="n">DgsEventInvocation</span>
+    <span class="k">if</span> <span class="n">family_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">family</span> <span class="o">=</span> <span class="n">get_dgs_event_kind</span><span class="p">(</span><span class="n">family_name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">family</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">fields</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;target&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">invalid</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">invocation</span> <span class="o">=</span> <span class="n">DgsEventInvocation</span><span class="o">.</span><span class="n">Create</span>
+    <span class="k">elif</span> <span class="n">fields</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;this&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">&quot;value&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">fields</span> <span class="ow">or</span> <span class="s2">&quot;variable&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">invalid</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">family</span> <span class="o">=</span> <span class="n">DgsEventKind</span><span class="o">.</span><span class="n">Parameter</span>
+            <span class="n">invocation</span> <span class="o">=</span> <span class="n">DgsEventInvocation</span><span class="o">.</span><span class="n">Local</span>
+            <span class="n">fields</span><span class="p">[</span><span class="s2">&quot;target&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;this&quot;</span>
+    <span class="k">elif</span> <span class="nb">all</span><span class="p">(</span><span class="n">key</span> <span class="ow">in</span> <span class="n">fields</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;target&quot;</span><span class="p">,</span> <span class="s2">&quot;variable&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">)):</span>
+        <span class="n">family</span> <span class="o">=</span> <span class="n">DgsEventKind</span><span class="o">.</span><span class="n">Parameter</span>
+        <span class="n">invocation</span> <span class="o">=</span> <span class="n">DgsEventInvocation</span><span class="o">.</span><span class="n">SlotAssignment</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">invocation</span> <span class="o">=</span> <span class="n">DgsEventInvocation</span><span class="o">.</span><span class="n">Reference</span>
+    <span class="k">return</span> <span class="n">DgsEventDeclaration</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="n">fields</span><span class="p">,</span> <span class="n">DgsEventOrigin</span><span class="o">.</span><span class="n">Dsl</span><span class="p">,</span> <span class="n">invocation</span><span class="p">,</span>
+                               <span class="n">arguments</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">arguments</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">statement</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

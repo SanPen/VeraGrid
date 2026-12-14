@@ -12,7 +12,6 @@ from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Simulations.EMT.problems.emt_problem_template import EmtProblemTemplate
 from VeraGridEngine.Utils.procedural_logic import (
     BlockProceduralLogicUpdater,
-    ProceduralLogicCodec,
     TimedPulseLogic,
     build_boundary_updater_from_block,
 )
@@ -46,7 +45,7 @@ def test_timed_pulse_samples_duration_and_expires_during_sustained_trigger() -> 
         mode_dict=dict(((pulse, Const(0.)),)),
         procedural_logic=list((TimedPulseLogic(pulse.name, trigger, duration),)),
     )
-    parsed: Block = roundtrip_block(block, ProceduralLogicCodec())
+    parsed: Block = roundtrip_block(block)
     problem: PulseProblem = PulseProblem(
         sys_block=parsed, glob_time=vf.add_var('PulseGlobalTime'),
         static_parameter_values_mapping=dict(),

@@ -530,7 +530,7 @@ def ptdf_reduction(grid: MultiCircuit,
         logger.add_info(msg="Nothing to keep (null grid as a result)")
         return grid, logger
 
-    nc = compile_numerical_circuit_at(circuit=grid, t_idx=None)
+    nc = compile_numerical_circuit_at(circuit=grid, scn_idx=0, t_idx=None)
     lin = LinearAnalysis(nc=nc)
 
     # base flows
@@ -540,8 +540,8 @@ def ptdf_reduction(grid: MultiCircuit,
     Flows0 = lin.PTDF @ Pbus0
 
     if grid.has_time_series:
-        lin_ts = LinearAnalysisTs(grid=grid, compute_multi_contingencies=False)
-        Pbus0_ts = grid.get_Pbus_prof(apply_active=True)
+        lin_ts = LinearAnalysisTs(grid=grid, scn_idx=0, compute_multi_contingencies=False)
+        Pbus0_ts = grid.get_Pbus_prof(scn_idx=0, apply_active=True)
         Flows0_ts = lin_ts.get_flows_ts(P=Pbus0_ts)
     else:
         Flows0_ts = None
@@ -556,7 +556,7 @@ def ptdf_reduction(grid: MultiCircuit,
     Pbus2 = grid.get_Pbus(apply_active=True)
 
     # re-make the linear analysis
-    nc2 = compile_numerical_circuit_at(grid)
+    nc2 = compile_numerical_circuit_at(grid, scn_idx=0)
     lin2 = LinearAnalysis(nc2)
     Flows0_reduced_order: Vec = get_reduced_branch_flows(original_nc=nc,
                                                          reduced_nc=nc2,
@@ -567,12 +567,12 @@ def ptdf_reduction(grid: MultiCircuit,
     dPbus = Pbus2 - Pbus3
 
     if grid.has_time_series:
-        lin_ts2 = LinearAnalysisTs(grid=grid, compute_multi_contingencies=False)
+        lin_ts2 = LinearAnalysisTs(grid=grid, scn_idx=0, compute_multi_contingencies=False)
         Flows0_ts_reduced_order: Mat = get_reduced_branch_flows_ts(original_nc=nc,
                                                                    reduced_nc=nc2,
                                                                    original_flows_ts=Flows0_ts)
         Pbus3_ts = lin_ts2.get_reverse_injections_ts(flows_ts=Flows0_ts_reduced_order)
-        Pbus2_ts = grid.get_Pbus_prof(apply_active=True)
+        Pbus2_ts = grid.get_Pbus_prof(scn_idx=0, apply_active=True)
         dPbus_ts = Pbus2_ts - Pbus3_ts
     else:
         dPbus_ts = None
@@ -625,7 +625,7 @@ def ptdf_reduction_ree_bad(grid: MultiCircuit,
     Pload = get_Pload(grid)
     Pgen, Pgen_srap = get_Pgen(grid)
 
-    nc = compile_numerical_circuit_at(circuit=grid, t_idx=None)
+    nc = compile_numerical_circuit_at(circuit=grid, scn_idx=0, t_idx=None)
     lin = LinearAnalysis(nc=nc)
     PTDF = lin.PTDF
 
@@ -649,7 +649,7 @@ def ptdf_reduction_ree_bad(grid: MultiCircuit,
     Pgen_srap2 = Pgen_srap[i_buses]
 
     # re-make the linear analysis
-    nc2 = compile_numerical_circuit_at(grid)
+    nc2 = compile_numerical_circuit_at(grid, scn_idx=0)
     lin2 = LinearAnalysis(nc2)
 
     # reconstruct injections that should be to keep the flows the same
@@ -713,7 +713,7 @@ def ptdf_reduction_ree_less_bad(grid: MultiCircuit,
     # base flows
     Pbus0 = grid.get_Pbus()
 
-    nc = compile_numerical_circuit_at(circuit=grid, t_idx=None)
+    nc = compile_numerical_circuit_at(circuit=grid, scn_idx=0, t_idx=None)
     lin = LinearAnalysis(nc=nc)
     PTDF = lin.PTDF
 
@@ -729,7 +729,7 @@ def ptdf_reduction_ree_less_bad(grid: MultiCircuit,
     Pbus2 = Pbus0[i_buses]
 
     # re-make the linear analysis
-    nc2 = compile_numerical_circuit_at(grid)
+    nc2 = compile_numerical_circuit_at(grid, scn_idx=0)
     lin2 = LinearAnalysis(nc2)
 
     # reconstruct injections that should be to keep the flows the same
@@ -758,6 +758,7 @@ def ptdf_reduction_ree_less_bad(grid: MultiCircuit,
 
 def ptdf_reduction_projected(grid: MultiCircuit,
                              reduction_bus_indices: IntVec,
+                             scn_idx: int,
                              tol=1e-8,
                              distribute_slack: bool = True,
                              compact_devices: bool = True) -> Tuple[MultiCircuit, Logger]:
@@ -766,6 +767,7 @@ def ptdf_reduction_projected(grid: MultiCircuit,
     the generation and loads from the removed buses into the PTDF-sensitive buses
     :param grid: MultiCircuit
     :param reduction_bus_indices: Bus indices of the buses to delete
+    :param scn_idx: Scenario to use for the network state and time-series topology
     :param tol: Tolerance, any equivalent power value under this is omitted
     :param distribute_slack: Distribute the slack?
     :param compact_devices: Collapse relocated and compensation devices after reduction
@@ -790,7 +792,7 @@ def ptdf_reduction_projected(grid: MultiCircuit,
 
     # Compute original flows BEFORE any modifications to the grid
     # This is critical: we want to preserve flows from the ORIGINAL grid topology
-    nc = compile_numerical_circuit_at(circuit=grid, t_idx=None)
+    nc = compile_numerical_circuit_at(circuit=grid, scn_idx=scn_idx, t_idx=None)
     lin = LinearAnalysis(nc=nc, distributed_slack=distribute_slack)
 
     # base flows (BEFORE relocation)
@@ -816,7 +818,7 @@ def ptdf_reduction_projected(grid: MultiCircuit,
         Pload_ts = get_Pload_ts(grid)
         Pgen_ts, Pgen_srap_ts = get_Pgen_ts(grid)
 
-        lin_ts = LinearAnalysisTs(grid=grid, distributed_slack=distribute_slack,
+        lin_ts = LinearAnalysisTs(grid=grid, scn_idx=scn_idx, distributed_slack=distribute_slack,
                                   compute_multi_contingencies=False)
 
         Flows0_load_ts = lin_ts.get_flows_ts(P=Pload_ts)
@@ -885,7 +887,8 @@ def ptdf_reduction_projected(grid: MultiCircuit,
 
     # Ensure the grid has an explicit slack bus per resulting island (only if missing)
     has_any_explicit_slack = any(b.is_slack for b in grid.buses)
-    nc_tmp = compile_numerical_circuit_at(circuit=grid, t_idx=0 if grid.has_time_series else None)
+    nc_tmp = compile_numerical_circuit_at(circuit=grid, scn_idx=scn_idx,
+                                          t_idx=0 if grid.has_time_series else None)
     islands_tmp = nc_tmp.split_into_islands()
     n_islands_tmp = len(islands_tmp)
 
@@ -925,7 +928,7 @@ def ptdf_reduction_projected(grid: MultiCircuit,
     Pgen2, Pgen_srap2 = get_Pgen(grid)
 
     # re-make the linear analysis
-    nc2 = compile_numerical_circuit_at(grid)
+    nc2 = compile_numerical_circuit_at(grid, scn_idx=scn_idx)
     lin2 = LinearAnalysis(nc2, distributed_slack=distribute_slack)
     Flow0_load_reduced_order: Vec = get_reduced_branch_flows(original_nc=nc,
                                                              reduced_nc=nc2,
@@ -1003,7 +1006,7 @@ def ptdf_reduction_projected(grid: MultiCircuit,
         Pload2_ts = get_Pload_ts(grid)
         Pgen2_ts, Pgen2_srap_ts = get_Pgen_ts(grid)
 
-        lin_ts2 = LinearAnalysisTs(grid=grid, distributed_slack=distribute_slack,
+        lin_ts2 = LinearAnalysisTs(grid=grid, scn_idx=scn_idx, distributed_slack=distribute_slack,
                                    compute_multi_contingencies=False)
 
         # Reconstruct injections that should be to keep the flows the same (TS)
@@ -1162,12 +1165,15 @@ def ptdf_reduction_projected(grid: MultiCircuit,
         P_load_to_add = dP_load[i] - extra_load
 
         # Time series profiles of the devices to add, including the per-step deficit
-        if dPbus_gen_ts is not None:
+        if dPbus_gen_ts is not None and dPbus_gen_srap_ts is not None and dPbus_load_ts is not None:
             gen_prof = -dPbus_gen_ts[:, i]
             gen_srap_prof = -dPbus_gen_srap_ts[:, i]
             load_prof = dPbus_load_ts[:, i]
 
-            if alloc and denom > 0:
+            if (alloc and denom > 0
+                    and APgen_no_srap_ts is not None
+                    and APgen_yes_srap_ts is not None
+                    and APload_ts is not None):
                 gen_prof = gen_prof + APgen_no_srap_ts / denom
                 gen_srap_prof = gen_srap_prof + APgen_yes_srap_ts / denom
                 load_prof = load_prof - APload_ts / denom

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>📊 User interface &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>📊 User interface &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -47,6 +47,23 @@
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="installation.html">💽 Installation</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">📊 User interface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-mastering-the-veragrid-user-interface">0. Zero-to-Hero Guide: Mastering the VeraGrid User Interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#conceptual-architectural-foundations">0.1 Conceptual &amp; Architectural Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-why-one-screen-is-never-enough-for-power-systems">Level 1 — Why One Screen Is Never Enough for Power Systems</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-core-workspace-architecture-around-multicircuit-app-session">Level 2 — Core Workspace Architecture Around <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">app.session</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-how-veragrid-implements-synchronized-editing-visualization">Level 3 — How VeraGrid Implements Synchronized Editing &amp; Visualization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-common-pitfalls-best-practices">Level 4 — Common Pitfalls &amp; Best Practices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-prerequisites-checklist">Step 1 — Prerequisites Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-path-a-interactive-gui-workflow-build-edit-validate-inspect">Step 2 — Path A: Interactive GUI Workflow (Build, Edit, Validate, Inspect)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-path-b-inspecting-refreshing-gui-state-from-the-scripting-tab">Step 3 — Path B: Inspecting &amp; Refreshing GUI State from the Scripting Tab</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-verification-next-steps">Step 4 — Verification &amp; Next Steps</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#diagram-view">Diagram View</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#library-and-parameters">Library and parameters</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#schematic-and-map-editors">Schematic and map editors</a></li>
@@ -85,6 +102,7 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -92,9 +110,13 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -112,7 +134,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -169,6 +191,163 @@ VeraGrid user interface representing  a zoom of a ~500 node grid.</p>
 when you hover the mouse cursor over a button from the interface. The tooltip texts are meant to be explanatory
 so that reading a manual is not required unless you need the technical details.</p>
 <p>Nevertheless, this guide hopes to guide you through the GUI well enough so that the program is usable.</p>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-mastering-the-veragrid-user-interface">
+<h2>0. Zero-to-Hero Guide: Mastering the VeraGrid User Interface<a class="headerlink" href="#zero-to-hero-guide-mastering-the-veragrid-user-interface" title="Link to this heading"></a></h2>
+<p>This section guides you from understanding how VeraGrid’s Qt workspace is organized around a single live <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> model to building, editing, validating, and inspecting a network end to end.</p>
+<section id="conceptual-architectural-foundations">
+<h3>0.1 Conceptual &amp; Architectural Foundations<a class="headerlink" href="#conceptual-architectural-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-why-one-screen-is-never-enough-for-power-systems">
+<h4>Level 1 — Why One Screen Is Never Enough for Power Systems<a class="headerlink" href="#level-1-why-one-screen-is-never-enough-for-power-systems" title="Link to this heading"></a></h4>
+<p>A power-system study combines four very different kinds of work: drawing single-line schematics or geographic maps, editing hundreds of tabular parameters and time-series profiles, diagnosing model errors before solving, and inspecting multi-dimensional simulation outputs. Packing all of these into one crowded view makes large grids unmanageable.</p>
+</section>
+<section id="level-2-core-workspace-architecture-around-multicircuit-app-session">
+<h4>Level 2 — Core Workspace Architecture Around <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">app.session</span></code><a class="headerlink" href="#level-2-core-workspace-architecture-around-multicircuit-app-session" title="Link to this heading"></a></h4>
+<p>VeraGrid’s Qt interface separates these tasks into specialized tabs that all read and write <strong>one shared in-memory <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">app.circuit</span></code>), while simulation outputs live separately in <strong><code class="docutils literal notranslate"><span class="pre">app.session</span></code></strong>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Workspace Tab</p></th>
+<th class="head text-left"><p>Primary Role</p></th>
+<th class="head text-left"><p>Key Sub-Views / Controls</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Diagram View</strong></p></td>
+<td class="text-left"><p>Visual topology &amp; parameter editing</p></td>
+<td class="text-left"><p>Left (<strong>Library</strong>, <strong>Properties</strong>), Center (<strong>Schematic</strong> / <strong>Map</strong>), Right (<strong>Diagrams</strong>, <strong>Scenarios</strong>, <strong>Variations</strong>, results selector &amp; time slider).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Tabular database editor</strong></p></td>
+<td class="text-left"><p>Bulk editing &amp; time-series management</p></td>
+<td class="text-left"><p><strong>Objects</strong> editor, <strong>Associations</strong> editor, <strong>Timeseries</strong> editor, branch templates, and search query bar.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Compiled Arrays</strong></p></td>
+<td class="text-left"><p>Low-level calculation array inspection</p></td>
+<td class="text-left"><p>Calculator icon to inspect compiled arrays and topological islands.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Data analysis dashboard</strong></p></td>
+<td class="text-left"><p>Model quality &amp; pre-solve auditing</p></td>
+<td class="text-left"><p>Executive score, findings explorer, balance explorer, sigma stability view, and <strong>Fix Safe Issues</strong>.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Results / Logs / Report</strong></p></td>
+<td class="text-left"><p>Output inspection &amp; export</p></td>
+<td class="text-left"><p>Snapshot/time-series tables, <strong>Dynamic results</strong> plot groups (RMS/EMT), <strong>Logs</strong>, and <strong>Report</strong>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Scripting / Settings / Comments</strong></p></td>
+<td class="text-left"><p>Automation, configuration &amp; notes</p></td>
+<td class="text-left"><p>Embedded Python editor/console (<code class="docutils literal notranslate"><span class="pre">app</span></code>, <code class="docutils literal notranslate"><span class="pre">circuit</span></code>), <strong>Base settings</strong>, and <strong>Comments editor</strong>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="level-3-how-veragrid-implements-synchronized-editing-visualization">
+<h4>Level 3 — How VeraGrid Implements Synchronized Editing &amp; Visualization<a class="headerlink" href="#level-3-how-veragrid-implements-synchronized-editing-visualization" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Non-destructive result overlays</strong>: Running a study writes to <code class="docutils literal notranslate"><span class="pre">app.session</span></code> and colour-codes buses and branches on the schematic/map without overwriting your <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> inputs. Multiple studies can coexist in the <strong>Results</strong> tree (one per study type), and time-series studies expose a time-step slider below the results selector.</p></li>
+<li><p><strong>Map &amp; schematic flexibility</strong>: Map backgrounds offer OpenFreeMap <strong>Colour</strong>, <strong>Light</strong>, and <strong>Dark</strong> palettes (without API keys) plus standard OpenStreetMap raster tiles, all painted natively inside Qt so selection, editing, and image export work identically to schematics.</p></li>
+<li><p><strong>Object-aware tables &amp; search</strong>: In the <strong>Tabular database editor</strong>, double-clicking edits values directly, <strong>Ctrl-clicking</strong> a reference field opens the referenced object’s editor, and the search box supports structured queries (<code class="docutils literal notranslate"><span class="pre">[subject]</span> <span class="pre">[operation]</span> <span class="pre">[value]</span></code> joined by <code class="docutils literal notranslate"><span class="pre">and</span></code>/<code class="docutils literal notranslate"><span class="pre">or</span></code>).</p></li>
+<li><p><strong>Profile-linking wizards</strong>: The <strong>Timeseries</strong> importer reads Excel/CSV columns and links them to devices automatically by name, randomly, or by selection—or builds profiles sequentially from multiple snapshot models.</p></li>
+</ul>
+</section>
+<section id="level-4-common-pitfalls-best-practices">
+<h4>Level 4 — Common Pitfalls &amp; Best Practices<a class="headerlink" href="#level-4-common-pitfalls-best-practices" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Editing a snapshot value that has a time series</strong>: In the <strong>Objects</strong> editor, changing a property that has an associated profile prompts whether to apply the edit to the full time series; check the prompt carefully so you do not unintentionally overwrite profiles.</p></li>
+<li><p><strong>Changing <code class="docutils literal notranslate"><span class="pre">Base</span> <span class="pre">power</span></code> mid-project</strong>: In <strong>Settings</strong> <img class="math" src="../_images/math/8c8a765a28b30e31a1ab27a5df8aed228f8b57fb.svg" alt="\rightarrow"/> <strong>Base settings</strong>, <code class="docutils literal notranslate"><span class="pre">Base</span> <span class="pre">power</span></code> (MVA) defines the per-unit system; keep it at its default unless you intentionally intend to re-base the project.</p></li>
+<li><p><strong>File bloat from saved results</strong>: Enabling <strong>Saving results with the model</strong> in <strong>Settings</strong> is convenient for sharing, but significantly increases <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> file size for large time-series or dynamic studies.</p></li>
+<li><p><strong>Forgetting to refresh views after scripting</strong>: Direct mutations to <code class="docutils literal notranslate"><span class="pre">app.circuit</span></code> in the <strong>Scripting</strong> tab take effect in memory immediately, but tables or diagrams may need a refresh to display the updated state.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="step-1-prerequisites-checklist">
+<h4>Step 1 — Prerequisites Checklist<a class="headerlink" href="#step-1-prerequisites-checklist" title="Link to this heading"></a></h4>
+<p>Before building or editing a project in the GUI:</p>
+<ol class="arabic simple">
+<li><p>Launch VeraGrid (<code class="docutils literal notranslate"><span class="pre">veragrid</span></code>) and either open an existing grid or start a new empty project.</p></li>
+<li><p>Open <strong>Settings</strong> <img class="math" src="../_images/math/8c8a765a28b30e31a1ab27a5df8aed228f8b57fb.svg" alt="\rightarrow"/> <strong>Base settings</strong> and verify <code class="docutils literal notranslate"><span class="pre">Grid</span> <span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">Base</span> <span class="pre">power</span></code> (MVA), <code class="docutils literal notranslate"><span class="pre">Base</span> <span class="pre">frequency</span></code> (Hz), <code class="docutils literal notranslate"><span class="pre">Time</span> <span class="pre">index</span> <span class="pre">of</span> <span class="pre">snapshot</span></code>, and your preferred <code class="docutils literal notranslate"><span class="pre">Language</span></code>.</p></li>
+<li><p>Hover over unfamiliar toolbar buttons—VeraGrid provides explanatory tooltips across the entire interface.</p></li>
+</ol>
+</section>
+<section id="step-2-path-a-interactive-gui-workflow-build-edit-validate-inspect">
+<h4>Step 2 — Path A: Interactive GUI Workflow (Build, Edit, Validate, Inspect)<a class="headerlink" href="#step-2-path-a-interactive-gui-workflow-build-edit-validate-inspect" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Build or inspect topology in Diagram View</strong>:</p>
+<ul class="simple">
+<li><p>Drag and drop <strong>Buses</strong> from the left <strong>Library</strong> panel onto the schematic or OpenFreeMap/OpenStreetMap canvas.</p></li>
+<li><p>Click a bus bar and drag to another bus bar to create a branch (<code class="docutils literal notranslate"><span class="pre">line</span></code>, <code class="docutils literal notranslate"><span class="pre">transformer</span></code>, <code class="docutils literal notranslate"><span class="pre">switch</span></code>, <code class="docutils literal notranslate"><span class="pre">reactance</span></code>, etc.). Double-click a line or transformer for its simplified editor.</p></li>
+<li><p>Right-click a bus to add loads, generators, or shunts, view bus profiles, or mark a short-circuit point.</p></li>
+</ul>
+</li>
+<li><p><strong>Edit parameters &amp; profiles in Tabular database editor</strong>:</p>
+<ul class="simple">
+<li><p>Select an object category from the left tree, filter property columns, and edit snapshot values (or Ctrl-click reference fields to jump to linked templates/owners).</p></li>
+<li><p>Load default RMS/EMT/FMU/device templates with the <strong>Add default catalogue</strong> button of the main toolbar, or import CSV/Excel profiles from the <strong>Timeseries</strong> tab.</p></li>
+</ul>
+</li>
+<li><p><strong>Validate before solving</strong>:</p>
+<ul class="simple">
+<li><p>Open the <strong>Data analysis dashboard</strong>, review grouped findings, and click <strong>Fix Safe Issues</strong> to repair deterministic data issues before running simulations.</p></li>
+</ul>
+</li>
+<li><p><strong>Run a study and inspect outputs</strong>:</p>
+<ul class="simple">
+<li><p>Run a simulation (e.g., Power Flow), then switch between <strong>Diagram View</strong> (use the bottom-right results selector and time-step slider) and the <strong>Results</strong> tab (use <strong>Transpose</strong>, <strong>CDF</strong>, <strong>Stacked plot</strong>, <strong>Copy as NumPy</strong>, or <strong>Save</strong> to CSV/Excel, plus <strong>Logs</strong> and <strong>Report</strong>).</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="step-3-path-b-inspecting-refreshing-gui-state-from-the-scripting-tab">
+<h4>Step 3 — Path B: Inspecting &amp; Refreshing GUI State from the Scripting Tab<a class="headerlink" href="#step-3-path-b-inspecting-refreshing-gui-state-from-the-scripting-tab" title="Link to this heading"></a></h4>
+<p>You can combine GUI inspection with quick Python commands in the <strong>Scripting</strong> tab:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Inspect the live MultiCircuit and diagrams open in the GUI</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">circuit</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Grid: </span><span class="si">{</span><span class="n">grid</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> | Buses: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">buses</span><span class="p">)</span><span class="si">}</span><span class="s2"> | Diagrams: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">diagrams</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># 2. Read results from a simulation already run in the GUI</span>
+<span class="n">pf_driver</span><span class="p">,</span> <span class="n">pf_results</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">power_flow</span>
+<span class="k">if</span> <span class="n">pf_results</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Power flow converged:"</span><span class="p">,</span> <span class="n">pf_results</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pf_results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">vg</span><span class="o">.</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">BusVoltageModule</span><span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Run Power Flow from the GUI or call vg.power_flow(app.circuit) first."</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="step-4-verification-next-steps">
+<h4>Step 4 — Verification &amp; Next Steps<a class="headerlink" href="#step-4-verification-next-steps" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Goal</p></th>
+<th class="head text-left"><p>Where to Check in GUI</p></th>
+<th class="head text-left"><p>What to Confirm</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Verify topological islands</strong></p></td>
+<td class="text-left"><p><strong>Compiled Arrays</strong> tab (calculator icon)</p></td>
+<td class="text-left"><p>Confirm energized buses and island counts match expectations.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Verify model health</strong></p></td>
+<td class="text-left"><p><strong>Data analysis dashboard</strong></p></td>
+<td class="text-left"><p>Confirm critical findings are resolved and score/grade is acceptable.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Inspect dynamic signals</strong></p></td>
+<td class="text-left"><p><strong>Results</strong> <img class="math" src="../_images/math/8c8a765a28b30e31a1ab27a5df8aed228f8b57fb.svg" alt="\rightarrow"/> <strong>Dynamic results</strong></p></td>
+<td class="text-left"><p>Organize RMS/EMT variables into reusable <strong>plot groups</strong> saved with the circuit.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Document assumptions</strong></p></td>
+<td class="text-left"><p><strong>Comments editor</strong></p></td>
+<td class="text-left"><p>Record modeling notes so they persist inside the saved <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> file.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
 <section id="diagram-view">
 <h2>Diagram View<a class="headerlink" href="#diagram-view" title="Link to this heading"></a></h2>
 <p>The diagram view is where all the editing is done. It is divided into three different panels.</p>
@@ -182,6 +361,9 @@ so that reading a manual is not required unless you need the technical details.<
 <p>Map backgrounds offer OpenFreeMap Colour, Light and Dark palettes without API keys,
 plus the standard OpenStreetMap raster map. Older diagrams using CARTO Voyager,
 Positron or Dark Matter open with the corresponding OpenFreeMap palette.
+Light and Dark use neutral backgrounds, faint major roads and national land
+borders, and sparse place labels. Buildings, land-use detail and local roads are
+omitted to keep the electrical grid prominent; Colour retains the detailed map.
 OpenFreeMap vector data is decoded by a bundled Python decoder and
 painted with Qt, keeping selection, editing and image export in the existing Qt
 map widget. Downloaded vectors and rendered tiles are cached locally. These are
@@ -244,7 +426,8 @@ of the objects. All the static properties of the objects can be edited here. The
 <h3>Object Categories<a class="headerlink" href="#object-categories" title="Link to this heading"></a></h3>
 <p>The object tree on the left side of the database editor organizes the model objects by purpose. Expand a category and select an object type to display all objects of that type in the table.</p>
 <p>Each row represents one object and each column represents one of its properties. The available columns depend on the selected object type and on the property-category filter applied above the table.</p>
-<p>You can the VeraGrid default catalogues for RMS, EMT, FMU, and device templates under Actions -&gt; Add default catalogue</p>
+<p>The VeraGrid default catalogues of RMS, EMT, FMU, and device templates can be added to the project with the <strong>Add default catalogue</strong> button of the main toolbar. A dialog lists the available catalogue elements so that only the required ones are imported.</p>
+<p>Reusable dynamic templates created by users, FMUs, and manufacturer native libraries are imported from <strong>File → Import data</strong>. See <a class="reference internal" href="dynamic_editor.html#importing-dynamic-models-from-other-sources"><span class="std std-ref">Importing dynamic models</span></a>.</p>
 </section>
 <section id="branch-templates">
 <h3>Branch templates<a class="headerlink" href="#branch-templates" title="Link to this heading"></a></h3>

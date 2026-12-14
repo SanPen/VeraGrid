@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.function_data import SiennaFunctionData
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.function_data import parse_sienna_function_data
+from VeraGridEngine.IO.sienna.devices.core.common.function_data import sienna_function_data_to_json
 
 class SiennaTimeSeriesInputOutputCurve(SiennaSchemaModel):
     """Expose every declared TimeSeriesInputOutputCurve property through fixed slots."""
@@ -37,7 +39,6 @@ def parse_sienna_time_series_input_output_curve(data: dict[str, Any]) -> SiennaT
     :return: Typed TimeSeriesInputOutputCurve object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.function_data import parse_sienna_function_data
     return SiennaTimeSeriesInputOutputCurve(curve_type=get_required_value(data, 'curve_type', 'TimeSeriesInputOutputCurve'), function_data=parse_sienna_function_data(get_required_value(data, 'function_data', 'TimeSeriesInputOutputCurve')), input_at_zero=data.get('input_at_zero', None))
 
 def sienna_time_series_input_output_curve_to_json(value: SiennaTimeSeriesInputOutputCurve) -> dict[str, Any]:
@@ -46,5 +47,4 @@ def sienna_time_series_input_output_curve_to_json(value: SiennaTimeSeriesInputOu
     :param value: Typed TimeSeriesInputOutputCurve object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.function_data import sienna_function_data_to_json
     return {'curve_type': value.curve_type, 'function_data': sienna_function_data_to_json(value.function_data), 'input_at_zero': value.input_at_zero}

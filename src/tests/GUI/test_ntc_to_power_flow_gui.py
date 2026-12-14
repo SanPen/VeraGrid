@@ -18,7 +18,7 @@ from PySide6 import QtWidgets
 import VeraGridEngine.api as gce
 from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
 from VeraGrid.Gui.dialog_lifecycle import delete_dialog_safely
-from VeraGridEngine.enumerations import EngineType, SimulationTypes, SolverType
+from VeraGridEngine.enumerations import EngineType, MIPSolvers, SimulationTypes, SolverType
 from tests.GUI.conftest import ModalDialogAutoCloser
 from tests.GUI.test_opf_to_power_flow_copy_gui import wait_for_file_open, wait_for_simulation, select_gui_engine
 from tests.NTC.test_ntc import get_grid_path
@@ -33,7 +33,7 @@ def select_transfer_areas(gui: VeraGridMainGUI) -> None:
     """
     view: QtWidgets.QListView
     row: int
-    for view, row in ((gui.ui.fromListView, 0), (gui.ui.toListView, 1)):
+    for view, row in ((gui.settings_window.transfer_ui.fromListView, 0), (gui.settings_window.transfer_ui.toListView, 1)):
         r: int
         for r in range(view.model().rowCount()):
             if r == row:
@@ -91,12 +91,22 @@ class SelectionDialogAnswerer(QtCore.QObject):
         :return: None.
         """
         dialog: QtWidgets.QWidget | None = self._app.activeModalWidget()
-        if isinstance(dialog, QtWidgets.QInputDialog):
-            self.offered = list(dialog.comboBoxItems())
-            dialog.setTextValue(self._item)
-            dialog.accept()
-            self.answered = True
-            self._timer.stop()
+        if isinstance(dialog, QtWidgets.QDialog):
+            combo: QtWidgets.QComboBox | None = dialog.findChild(QtWidgets.QComboBox)
+            if combo is not None:
+                self.offered = [combo.itemText(i) for i in range(combo.count())]
+                combo.setCurrentText(self._item)
+                dialog.accept()
+                self.answered = True
+                self._timer.stop()
+            elif isinstance(dialog, QtWidgets.QInputDialog):
+                self.offered = list(dialog.comboBoxItems())
+                dialog.setTextValue(self._item)
+                dialog.accept()
+                self.answered = True
+                self._timer.stop()
+            else:
+                pass
         else:
             pass  # no selection dialog open yet
 
@@ -135,10 +145,15 @@ def run_ntc_to_power_flow_gui_flow(grid_path: str, bus_count: int, message_queue
         # NTC between the two areas, without generation limits or contingencies, and a linear power flow
         select_gui_engine(gui=gui, engine=EngineType.VeraGrid)
         select_transfer_areas(gui=gui)
-        gui.ui.skipNtcGenerationLimitsCheckBox.setChecked(True)
-        gui.ui.consider_ntc_contingencies_checkBox.setChecked(False)
-        gui.ui.ntcSelectBasedOnExchangeSensitivityCheckBox.setChecked(False)
-        gui.ui.solver_comboBox.setCurrentIndex(gui.ui.solver_comboBox.findData(SolverType.Linear))
+        gui.settings_window.ntc_optimization_ui.skipNtcGenerationLimitsCheckBox.setChecked(True)
+        gui.settings_window.ntc_optimization_ui.consider_ntc_contingencies_checkBox.setChecked(False)
+        gui.settings_window.ntc_optimization_ui.ntcSelectBasedOnExchangeSensitivityCheckBox.setChecked(False)
+        mip_solver_index: int = gui.settings_window.opf_linear_ui.mip_solver_comboBox.findData(MIPSolvers.HIGHS)
+        assert mip_solver_index >= 0
+        gui.settings_window.opf_linear_ui.mip_solver_comboBox.setCurrentIndex(mip_solver_index)
+        gui.settings_window.power_flow_ui.solver_comboBox.setCurrentIndex(
+            gui.settings_window.power_flow_ui.solver_comboBox.findData(SolverType.Linear)
+        )
 
         # snapshot: with the OPF and the NTC computed, the NTC results picked in the dialog set the power flow
         gui.ui.actionactivate_time_series.setChecked(False)
@@ -148,6 +163,7 @@ def run_ntc_to_power_flow_gui_flow(grid_path: str, bus_count: int, message_queue
         ntc: gce.OptimalNetTransferCapacityResults | None
         _, ntc = gui.session.optimal_net_transfer_capacity
         assert ntc is not None
+        assert ntc.converged
         message_queue.put("running the snapshot OPF")
         gui.ui.actionOPF.trigger()
         wait_for_simulation(gui=gui, app=app, simulation_type=SimulationTypes.OPF_run, timeout_s=180.0)
@@ -170,7 +186,11 @@ def run_ntc_to_power_flow_gui_flow(grid_path: str, bus_count: int, message_queue
         power_flow: gce.PowerFlowResults | None
         _, power_flow = gui.session.power_flow
         assert power_flow is not None
-        assert np.allclose(np.real(power_flow.Sf), np.real(np.asarray(ntc.Sf, dtype=complex)), atol=1e-3)
+        actual_flows: np.ndarray = np.real(power_flow.Sf)
+        expected_flows: np.ndarray = np.real(np.asarray(ntc.Sf, dtype=complex))
+        assert np.allclose(actual_flows, expected_flows, atol=1e-3), (
+            actual_flows, expected_flows, ntc.Sbus, ntc.dSbus, ntc.voltage,
+        )
 
         # time series: only the NTC is computed, so its results set every step without asking
         gui.ui.actionactivate_time_series.setChecked(True)

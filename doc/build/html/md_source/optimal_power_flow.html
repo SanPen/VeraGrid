@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🏁 Optimal power flow &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>🏁 Optimal power flow &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,13 +15,13 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="⚡ Short-Circuit" href="short_circuit.html" />
+    <link rel="next" title="💧🔋 Stochastic Dual Dynamic Programming (SDDP)" href="sddp.html" />
     <link rel="prev" title="📏 Linear analysis" href="linear_analysis.html" /> 
 </head>
 
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -58,8 +59,27 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">🏁 Optimal power flow</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-optimal-power-flow-opf">0. Zero-to-Hero Guide: Optimal Power Flow (OPF)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#academic-physical-foundations">0.1 Academic &amp; Physical Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-why-power-flow-needs-optimization">Level 1 — Why Power Flow Needs Optimization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-linear-dc-opf-mathematical-formulation">Level 2 — Linear (DC) OPF Mathematical Formulation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-dc-opf-vs-non-linear-ac-opf-in-veragrid">Level 3 — DC OPF vs. Non-Linear AC OPF in VeraGrid</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-verification-common-modeling-pitfalls">Level 4 — Verification &amp; Common Modeling Pitfalls</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-checklist-of-required-grid-elements">Step 1 — Checklist of Required Grid Elements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-path-a-running-opf-via-the-veragrid-gui">Step 2 — Path A: Running OPF via the VeraGrid GUI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-path-b-complete-python-api-workflow">Step 3 — Path B: Complete Python API Workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-interpreting-opf-results">Step 4 — Interpreting OPF Results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-5-tutorial-market-grouping-ancillary-services-co-optimization">Step 5 — Tutorial: Market Grouping &amp; Ancillary Services Co-Optimization</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#registered-result-properties">Registered Result Properties</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#optimalpowerflowresults-registered-properties"><code class="docutils literal notranslate"><span class="pre">OptimalPowerFlowResults</span></code> registered properties</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#optimalpowerflowtimeseriesresults-registered-properties"><code class="docutils literal notranslate"><span class="pre">OptimalPowerFlowTimeSeriesResults</span></code> registered properties</a></li>
@@ -93,6 +113,18 @@
 <li class="toctree-l4"><a class="reference internal" href="#optimization-adaptation">2  Optimization adaptation</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#modelling-markets">Modelling markets</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#spatial-grouping-modes">Spatial grouping modes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mathematical-formulation-of-zonal-market-clearing">Mathematical formulation of zonal market clearing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#inter-zonal-exchange-results-and-python-example">Inter-zonal exchange results and Python example</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#modelling-ancillary-services">Modelling ancillary services</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#the-ancillaryservice-device-and-resource-associations">The <code class="docutils literal notranslate"><span class="pre">AncillaryService</span></code> device and resource associations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mathematical-formulation">Mathematical formulation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#results-and-python-example">Results and Python example</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="#ac-optimal-power-flow-using-an-interior-point-solver">AC - Optimal Power Flow using an Interior-Point Solver</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#grid-model">1 Grid model</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#variables-objective-and-constraints">2 Variables, objective and constraints</a></li>
@@ -104,7 +136,10 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -122,7 +157,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -169,7 +204,168 @@ Compute a power flow with the OPF results and show that as the OPF results.</p>
 <p>Control batteries
 Control the batteries state of charge when running the optimization in time series.</p>
 <p>🎥 <a class="reference external" href="https://www.youtube.com/watch?v=o6oXBJ1Efqc">Watch the OPF video on YouTube</a></p>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-optimal-power-flow-opf">
+<h2>0. Zero-to-Hero Guide: Optimal Power Flow (OPF)<a class="headerlink" href="#zero-to-hero-guide-optimal-power-flow-opf" title="Link to this heading"></a></h2>
+<p>This section takes you from the economic-dispatch intuition of Optimal Power Flow (OPF) and its linear DC / interior-point AC formulations to co-optimizing batteries, hydro networks, unit commitment, and AC power-flow verification in VeraGrid.</p>
+<section id="academic-physical-foundations">
+<h3>0.1 Academic &amp; Physical Foundations<a class="headerlink" href="#academic-physical-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-why-power-flow-needs-optimization">
+<h4>Level 1 — Why Power Flow Needs Optimization<a class="headerlink" href="#level-1-why-power-flow-needs-optimization" title="Link to this heading"></a></h4>
+<p>A standard power flow simulates a <em>fixed</em> generator dispatch—you tell the solver what each generator produces, and it checks voltages and flows. <strong>Optimal Power Flow (OPF)</strong> flips the question: given generator cost curves, technical limits, and network constraints, what is the <strong>least-cost dispatch</strong> of generators, batteries, and flexible assets that balances demand while respecting branch thermal ratings and (in AC OPF) voltage bounds?</p>
+</section>
+<section id="level-2-linear-dc-opf-mathematical-formulation">
+<h4>Level 2 — Linear (DC) OPF Mathematical Formulation<a class="headerlink" href="#level-2-linear-dc-opf-mathematical-formulation" title="Link to this heading"></a></h4>
+<p>In VeraGrid’s linear OPF, the solver minimizes total generation cost plus soft-constraint slack penalties (load shedding <img class="math" src="../_images/math/036e5dbd9529eb58f572a0449e0dcc4aa2ac44b6.svg" alt="L_{\text{slack}}"/>, branch overload slacks <img class="math" src="../_images/math/e5b7a2c9a23aa9a771a386183242413e8ba40ecd.svg" alt="F_{\text{slack1}}, F_{\text{slack2}}"/>, and generation/spillage slacks):</p>
+<div class="math">
+<p><img src="../_images/math/976833ffc800ef93b912771bad3eaa1b0cdcd450.svg" alt="\min \; f = \sum_{g} \text{cost}_g \, Pg_g + \sum_{b} \text{cost}_b \, Pb_b + \sum_{l} \text{cost}_l \, L_{\text{slack}, l} + \sum_{k} \left( F_{\text{slack1}, k} + F_{\text{slack2}, k} \right)"/></p>
+</div><p>Subject to:</p>
+<ol class="arabic simple">
+<li><p><strong>Nodal Power Balance</strong> (split into non-slack buses <img class="math" src="../_images/math/f52dfec90112eb4fe535e93eb36c48b8ba930961.svg" alt="pqpv"/> and slack buses <img class="math" src="../_images/math/a3dacd14b6bb65a84b497ed80629a7115e99cc31.svg" alt="vd"/>):</p></li>
+</ol>
+<div class="math">
+<p><img src="../_images/math/3145ee2db78d9413d607900659fabb14977f03b8.svg" alt="P = C_{\text{bus\_gen}} Pg + C_{\text{bus\_bat}} Pb - C_{\text{bus\_load}} (L_{\text{slack}} + \text{Load}), \qquad B_{pqpv, pqpv} \theta_{pqpv} = P_{pqpv}, \qquad B_{vd, :} \theta = P_{vd}"/></p>
+</div><ol class="arabic simple" start="2">
+<li><p><strong>Bidirectional Branch Thermal Limits</strong> (with series susceptance <img class="math" src="../_images/math/df6416bf65eb1f5d03d2eb3edf294938d40aa5da.svg" alt="B_{\text{series}} = \operatorname{Im}(1/(r + jx))"/>):</p></li>
+</ol>
+<div class="math">
+<p><img src="../_images/math/943123810d5567e3ab57758ddefe88a5493582b6.svg" alt="B_{\text{series}} (\theta_{\text{from}} - \theta_{\text{to}}) \le F_{\max} + F_{\text{slack1}}, \qquad B_{\text{series}} (\theta_{\text{to}} - \theta_{\text{from}}) \le F_{\max} + F_{\text{slack2}}, \qquad F_{\text{slack1}} = F_{\text{slack2}}"/></p>
+</div><ol class="arabic simple" start="3">
+<li><p><strong>Device &amp; Inter-Temporal Bounds</strong>: Generator <img class="math" src="../_images/math/5d2093dee7853eaa132d9296031c0436ff28046d.svg" alt="P_{\min} \le Pg \le P_{\max}"/> (plus optional unit commitment binaries), battery state-of-charge continuity (<strong>Control batteries</strong>), and coupled hydro reservoir balances (<code class="docutils literal notranslate"><span class="pre">FluidNode</span></code>, <code class="docutils literal notranslate"><span class="pre">FluidPath</span></code>, <code class="docutils literal notranslate"><span class="pre">FluidTurbine</span></code>, <code class="docutils literal notranslate"><span class="pre">FluidPump</span></code>, <code class="docutils literal notranslate"><span class="pre">FluidP2x</span></code>).</p></li>
+</ol>
+<p>By LP duality, the Lagrange multipliers on the nodal active-power balance constraints yield the <strong>Locational Marginal Prices (LMPs)</strong> stored in <code class="docutils literal notranslate"><span class="pre">bus_shadow_prices</span></code>.</p>
+</section>
+<section id="level-3-dc-opf-vs-non-linear-ac-opf-in-veragrid">
+<h4>Level 3 — DC OPF vs. Non-Linear AC OPF in VeraGrid<a class="headerlink" href="#level-3-dc-opf-vs-non-linear-ac-opf-in-veragrid" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>DC OPF (<code class="docutils literal notranslate"><span class="pre">MIPSolvers.HIGHS</span></code>, etc.):</strong> Fast LP/MILP formulation for active-power dispatch, unit commitment, battery scheduling, and hydro-electric co-optimization. Ignores reactive power <img class="math" src="../_images/math/90cab5ae70bdb6e45756490226ba488f522c4c4e.svg" alt="Q"/>, voltage magnitudes <img class="math" src="../_images/math/2e8b4e9b99c86063707cb3e2f642d3278cab3871.svg" alt="|V|"/>, and non-linear <img class="math" src="../_images/math/1dcda8d6171a16717c29fa0824ba063b0e0d7afd.svg" alt="I^2 R"/> losses.</p></li>
+<li><p><strong>AC OPF (<code class="docutils literal notranslate"><span class="pre">SolverType.NONLINEAR_OPF</span></code> with <code class="docutils literal notranslate"><span class="pre">AcOpfMode.ACOPFstd</span></code>):</strong> Interior-point non-linear solver (<code class="docutils literal notranslate"><span class="pre">ips_tolerance</span></code>, <code class="docutils literal notranslate"><span class="pre">ips_iterations</span></code>, <code class="docutils literal notranslate"><span class="pre">ips_trust_radius</span></code>, <code class="docutils literal notranslate"><span class="pre">ips_control_q_limits</span></code>) enforcing full AC power balance, voltage magnitude limits, reactive power dispatch, and losses. It can be warm-started from a solved power flow using <code class="docutils literal notranslate"><span class="pre">acopf_v0=pf_res.voltage</span></code> and <code class="docutils literal notranslate"><span class="pre">acopf_S0=pf_res.Sbus</span></code> (or <code class="docutils literal notranslate"><span class="pre">ips_init_with_pf=True</span></code>).</p></li>
+</ul>
+</section>
+<section id="level-4-verification-common-modeling-pitfalls">
+<h4>Level 4 — Verification &amp; Common Modeling Pitfalls<a class="headerlink" href="#level-4-verification-common-modeling-pitfalls" title="Link to this heading"></a></h4>
+<p>Because DC OPF omits reactive power and AC losses, its dispatch may cause voltage or thermal violations when tested on the full AC network. In VeraGrid, you can enable <strong>Show the real associated values</strong> in the GUI or pass <code class="docutils literal notranslate"><span class="pre">opf_results=opf_driver.results</span></code> into <code class="docutils literal notranslate"><span class="pre">PowerFlowDriver</span></code> to verify the dispatch with an exact AC power flow.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Pitfall / Symptom</p></th>
+<th class="head text-left"><p>Root Cause</p></th>
+<th class="head text-left"><p>Fix in VeraGrid</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Non-zero <code class="docutils literal notranslate"><span class="pre">load_shedding</span></code> or <code class="docutils literal notranslate"><span class="pre">overloads</span></code></strong></p></td>
+<td class="text-left"><p>Insufficient generation/branch capacity or infeasible limits</p></td>
+<td class="text-left"><p>Inspect <code class="docutils literal notranslate"><span class="pre">load_shedding</span></code> and <code class="docutils literal notranslate"><span class="pre">overloads</span></code> arrays; check generator <code class="docutils literal notranslate"><span class="pre">Pmax</span></code> and branch <code class="docutils literal notranslate"><span class="pre">rates</span></code>, or enable shedding slacks.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>All generators dispatch identically / arbitrary split</strong></p></td>
+<td class="text-left"><p>Equal or zero <code class="docutils literal notranslate"><span class="pre">Cost</span></code> across generators</p></td>
+<td class="text-left"><p>Assign distinct marginal <code class="docutils literal notranslate"><span class="pre">Cost</span></code> values to establish a clear merit order.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>AC OPF fails to converge</strong></p></td>
+<td class="text-left"><p>Poor initial point or tight <code class="docutils literal notranslate"><span class="pre">ips_control_q_limits</span></code></p></td>
+<td class="text-left"><p>Warm-start with <code class="docutils literal notranslate"><span class="pre">acopf_v0</span></code> / <code class="docutils literal notranslate"><span class="pre">acopf_S0</span></code> from <code class="docutils literal notranslate"><span class="pre">power_flow(grid)</span></code> or adjust <code class="docutils literal notranslate"><span class="pre">ips_trust_radius</span></code> and <code class="docutils literal notranslate"><span class="pre">ips_iterations</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>DC OPF dispatch overloads AC lines</strong></p></td>
+<td class="text-left"><p>DC model neglects reactive flows and losses</p></td>
+<td class="text-left"><p>Enable <strong>Show the real associated values</strong> or run <code class="docutils literal notranslate"><span class="pre">PowerFlowDriver(...,</span> <span class="pre">opf_results=opf_driver.results)</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="step-1-checklist-of-required-grid-elements">
+<h4>Step 1 — Checklist of Required Grid Elements<a class="headerlink" href="#step-1-checklist-of-required-grid-elements" title="Link to this heading"></a></h4>
+<p>Before running OPF, verify your <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> contains:</p>
+<ol class="arabic simple">
+<li><p><strong>Generators</strong>: Active limits <code class="docutils literal notranslate"><span class="pre">Pmin</span> <span class="pre">&lt;</span> <span class="pre">Pmax</span></code>, marginal <code class="docutils literal notranslate"><span class="pre">Cost</span></code> (and <code class="docutils literal notranslate"><span class="pre">Qmin</span></code>/<code class="docutils literal notranslate"><span class="pre">Qmax</span></code> for AC OPF).</p></li>
+<li><p><strong>Loads &amp; Branches</strong>: Bus demands (<code class="docutils literal notranslate"><span class="pre">Load</span></code>) and branch thermal <code class="docutils literal notranslate"><span class="pre">rates</span></code> (<img class="math" src="../_images/math/04bf01d58ace2b6386018e9ec3d25dae13d943ae.svg" alt="F_{\max} &gt; 0"/>) so congestion and nodal prices are meaningful.</p></li>
+<li><p><strong>Time-Series &amp; Storage (Optional)</strong>: A <code class="docutils literal notranslate"><span class="pre">time_profile</span></code> on the grid for <code class="docutils literal notranslate"><span class="pre">OptimalPowerFlowTimeSeriesDriver</span></code>, <code class="docutils literal notranslate"><span class="pre">Battery</span></code> assets (when <strong>Control batteries</strong> is enabled), and/or <code class="docutils literal notranslate"><span class="pre">FluidNode</span></code> / <code class="docutils literal notranslate"><span class="pre">FluidTurbine</span></code> / <code class="docutils literal notranslate"><span class="pre">FluidPump</span></code> / <code class="docutils literal notranslate"><span class="pre">FluidPath</span></code> elements for hydro co-optimization.</p></li>
+<li><p><strong>Markets &amp; Ancillary Services (Optional)</strong>: <code class="docutils literal notranslate"><span class="pre">BiddingZone</span></code> (or <code class="docutils literal notranslate"><span class="pre">Area</span></code> / <code class="docutils literal notranslate"><span class="pre">Zone</span></code> / <code class="docutils literal notranslate"><span class="pre">Country</span></code>) assignments on substations/buses for zonal market clearing (<code class="docutils literal notranslate"><span class="pre">zonal_grouping</span></code>), plus <code class="docutils literal notranslate"><span class="pre">AncillaryService</span></code> products and <code class="docutils literal notranslate"><span class="pre">AncillaryServiceOffer</span></code> bids linking <code class="docutils literal notranslate"><span class="pre">Generator</span></code>/<code class="docutils literal notranslate"><span class="pre">Battery</span></code> units when <code class="docutils literal notranslate"><span class="pre">consider_ancillary_services=True</span></code>.</p></li>
+</ol>
+</section>
+<section id="step-2-path-a-running-opf-via-the-veragrid-gui">
+<h4>Step 2 — Path A: Running OPF via the VeraGrid GUI<a class="headerlink" href="#step-2-path-a-running-opf-via-the-veragrid-gui" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Open OPF Settings</strong>: Go to the <strong>Optimal power flow</strong> settings page (<code class="docutils literal notranslate"><span class="pre">Settings</span></code> <img class="math" src="../_images/math/8c8a765a28b30e31a1ab27a5df8aed228f8b57fb.svg" alt="\rightarrow"/> <code class="docutils literal notranslate"><span class="pre">Optimal</span> <span class="pre">power</span> <span class="pre">flow</span></code>).</p></li>
+<li><p><strong>Select Solver</strong>: Choose <strong>DC OPF</strong> (linear/MILP) or <strong>AC OPF</strong> (non-linear interior point).</p></li>
+<li><p><strong>Configure Slacks, Storage, Markets &amp; Reserves</strong>:</p>
+<ul class="simple">
+<li><p>Enable <strong>Load shedding</strong> and/or <strong>Generation shedding</strong> with appropriate penalty weights so infeasible cases remain diagnostic-friendly.</p></li>
+<li><p>Enable <strong>Control batteries</strong> for multi-period state-of-charge optimization in time series.</p></li>
+<li><p>Select <strong>Zonal grouping</strong> (e.g., <code class="docutils literal notranslate"><span class="pre">BiddingZone</span></code>) to switch from nodal OPF to zonal market clearing.</p></li>
+<li><p>Enable <strong>Consider ancillary services</strong> to co-optimize energy with <code class="docutils literal notranslate"><span class="pre">AncillaryService</span></code> and <code class="docutils literal notranslate"><span class="pre">AncillaryServiceOffer</span></code> objects defined under <strong>Market</strong> in the model tree.</p></li>
+<li><p>Optionally check <strong>Show the real associated values</strong> to automatically run a post-OPF AC power flow.</p></li>
+</ul>
+</li>
+<li><p><strong>Run &amp; Inspect</strong>: Run <strong>Optimal Power Flow</strong> (snapshot or time series) from the toolbar and inspect generator dispatch, branch loading, <code class="docutils literal notranslate"><span class="pre">bus_shadow_prices</span></code>, and (if enabled) <code class="docutils literal notranslate"><span class="pre">Ancillary</span> <span class="pre">service</span> <span class="pre">allocation</span></code>, <code class="docutils literal notranslate"><span class="pre">Ancillary</span> <span class="pre">service</span> <span class="pre">prices</span></code>, and <code class="docutils literal notranslate"><span class="pre">Ancillary</span> <span class="pre">service</span> <span class="pre">shortage</span></code>.</p></li>
+</ol>
+</section>
+<section id="step-3-path-b-complete-python-api-workflow">
+<h4>Step 3 — Path B: Complete Python API Workflow<a class="headerlink" href="#step-3-path-b-complete-python-api-workflow" title="Link to this heading"></a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
+
+<span class="c1"># 1. Load grid</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"path/to/IEEE39_1W.veragrid"</span><span class="p">)</span>
+
+<span class="c1"># 2. Snapshot Linear (DC) OPF</span>
+<span class="n">dc_opts</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">OptimalPowerFlowOptions</span><span class="p">(</span><span class="n">mip_solver</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">MIPSolvers</span><span class="o">.</span><span class="n">HIGHS</span><span class="p">)</span>
+<span class="n">dc_drv</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">OptimalPowerFlowDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">dc_opts</span><span class="p">)</span>
+<span class="n">dc_drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"DC OPF Converged:"</span><span class="p">,</span> <span class="n">dc_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Generator Power:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">dc_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">generator_power</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Nodal Shadow Prices:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">dc_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">bus_shadow_prices</span><span class="p">)</span>
+
+<span class="c1"># 3. Verify DC OPF dispatch with an exact AC Power Flow</span>
+<span class="n">pf_opts</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">PowerFlowOptions</span><span class="p">(</span><span class="n">solver_type</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">SolverType</span><span class="o">.</span><span class="n">NR</span><span class="p">)</span>
+<span class="n">pf_drv</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">PowerFlowDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">pf_opts</span><span class="p">,</span> <span class="n">opf_results</span><span class="o">=</span><span class="n">dc_drv</span><span class="o">.</span><span class="n">results</span><span class="p">)</span>
+<span class="n">pf_drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"AC Verification Converged:"</span><span class="p">,</span> <span class="n">pf_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s2">"Error:"</span><span class="p">,</span> <span class="n">pf_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+
+<span class="c1"># 4. Snapshot Non-Linear AC OPF (warm-started from power flow)</span>
+<span class="n">ac_opts</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">OptimalPowerFlowOptions</span><span class="p">(</span>
+    <span class="n">solver</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">SolverType</span><span class="o">.</span><span class="n">NONLINEAR_OPF</span><span class="p">,</span>
+    <span class="n">ips_tolerance</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span>
+    <span class="n">ips_iterations</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span>
+    <span class="n">ips_trust_radius</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">ips_control_q_limits</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">acopf_mode</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">AcOpfMode</span><span class="o">.</span><span class="n">ACOPFstd</span><span class="p">,</span>
+    <span class="n">acopf_v0</span><span class="o">=</span><span class="n">pf_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">voltage</span><span class="p">,</span>
+    <span class="n">acopf_S0</span><span class="o">=</span><span class="n">pf_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">Sbus</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ac_drv</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">OptimalPowerFlowDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">ac_opts</span><span class="p">)</span>
+<span class="n">ac_drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"AC OPF Bus Results:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">ac_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
+<section id="step-4-interpreting-opf-results">
+<h4>Step 4 — Interpreting OPF Results<a class="headerlink" href="#step-4-interpreting-opf-results" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">converged</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">error</span></code></strong>: Confirm <code class="docutils literal notranslate"><span class="pre">converged</span> <span class="pre">==</span> <span class="pre">True</span></code> before using economic or physical outputs.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">generator_power</span></code>, <code class="docutils literal notranslate"><span class="pre">generator_reactive_power</span></code>, <code class="docutils literal notranslate"><span class="pre">battery_power</span></code></strong>: Optimal active/reactive dispatch of generators and batteries (and <code class="docutils literal notranslate"><span class="pre">battery_energy</span></code> in <code class="docutils literal notranslate"><span class="pre">OptimalPowerFlowTimeSeriesResults</span></code>).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">bus_shadow_prices</span></code></strong>: Marginal cost of serving one additional MW at each bus (LMP). Differences across buses indicate active branch congestion.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">load_shedding</span></code>, <code class="docutils literal notranslate"><span class="pre">generator_shedding</span></code>, <code class="docutils literal notranslate"><span class="pre">overloads</span></code></strong>: Non-zero values highlight capacity bottlenecks or infeasibilities that required slack activation.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">ancillary_service_allocation</span></code>, <code class="docutils literal notranslate"><span class="pre">ancillary_service_prices</span></code>, <code class="docutils literal notranslate"><span class="pre">ancillary_service_shortage</span></code></strong>: Procured reserve (MW), marginal clearing price (Currency/MWh, including energy opportunity cost), and any unmet reserve slack when <code class="docutils literal notranslate"><span class="pre">consider_ancillary_services=True</span></code>.</p></li>
+</ul>
+</section>
+<section id="step-5-tutorial-market-grouping-ancillary-services-co-optimization">
+<h4>Step 5 — Tutorial: Market Grouping &amp; Ancillary Services Co-Optimization<a class="headerlink" href="#step-5-tutorial-market-grouping-ancillary-services-co-optimization" title="Link to this heading"></a></h4>
+<p>You can open <a class="reference download internal" download="" href="../_downloads/592d2b73d95d57769c1407fefdea2a44/ancillary_services_opf_example.veragrid"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">Grids_and_profiles/grids/ancillary_services_opf_example.veragrid</span></code></span></a> directly in the GUI or run <a class="reference internal" href="#../../examples/ancillary_services_opf_example.py"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">examples/ancillary_services_opf_example.py</span></code></span></a> to explore a 40-bus, 168-hour Iberian grid (<code class="docutils literal notranslate"><span class="pre">ES</span></code> and <code class="docutils literal notranslate"><span class="pre">PT</span></code> bidding zones):</p>
+<ol class="arabic simple">
+<li><p><strong>Open or load the grid</strong>: Load <code class="docutils literal notranslate"><span class="pre">ancillary_services_opf_example.veragrid</span></code> (40 buses, <code class="docutils literal notranslate"><span class="pre">ES</span></code>/<code class="docutils literal notranslate"><span class="pre">PT</span></code> bidding zones, dispatchable thermal/hydro/nuclear generators, and grid-scale batteries).</p></li>
+<li><p><strong>Inspect Market objects</strong>: Under <strong>Market</strong> in the tree, review <code class="docutils literal notranslate"><span class="pre">AncillaryService</span></code> (<code class="docutils literal notranslate"><span class="pre">aFRR_Up</span></code>, <code class="docutils literal notranslate"><span class="pre">aFRR_Down</span></code>, <code class="docutils literal notranslate"><span class="pre">mFRR_Up_ES</span></code>) and <code class="docutils literal notranslate"><span class="pre">AncillaryServiceOffer</span></code> (with 168-hour peak/off-peak <code class="docutils literal notranslate"><span class="pre">offer_price_prof</span></code> profiles).</p></li>
+<li><p><strong>Configure OPF Settings</strong>: Set <strong>Dispatch mode</strong> to <code class="docutils literal notranslate"><span class="pre">Unit</span> <span class="pre">commitment</span></code>, <strong>Zonal grouping</strong> to <code class="docutils literal notranslate"><span class="pre">BiddingZone</span></code>, and check <strong>Consider ancillary services</strong>.</p></li>
+<li><p><strong>Run Time-Series OPF</strong>: Inspect <code class="docutils literal notranslate"><span class="pre">Ancillary</span> <span class="pre">service</span> <span class="pre">allocation</span></code>, <code class="docutils literal notranslate"><span class="pre">Ancillary</span> <span class="pre">service</span> <span class="pre">prices</span></code>, and <code class="docutils literal notranslate"><span class="pre">Bus</span> <span class="pre">shadow</span> <span class="pre">prices</span></code> across the 168 hours.</p></li>
+</ol>
+<hr class="docutils" />
 <!-- BEGIN RESULTS REGISTERED PROPERTIES -->
+</section>
+</section>
+</section>
 <section id="registered-result-properties">
 <h2>Registered Result Properties<a class="headerlink" href="#registered-result-properties" title="Link to this heading"></a></h2>
 <section id="optimalpowerflowresults-registered-properties">
@@ -650,8 +846,8 @@ Control the batteries state of charge when running the optimization in time seri
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;Grids_and_profiles&#39;</span><span class="p">,</span> <span class="s1">&#39;grids&#39;</span><span class="p">)</span>
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">&#39;IEEE39_1W.veragrid&#39;</span><span class="p">)</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'..'</span><span class="p">,</span> <span class="s1">'Grids_and_profiles'</span><span class="p">,</span> <span class="s1">'grids'</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">'IEEE39_1W.veragrid'</span><span class="p">)</span>
 
 <span class="n">main_circuit</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
 
@@ -659,26 +855,26 @@ Control the batteries state of charge when running the optimization in time seri
 <span class="n">opf_options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">OptimalPowerFlowOptions</span><span class="p">(</span><span class="n">mip_solver</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">MIPSolvers</span><span class="o">.</span><span class="n">HIGHS</span><span class="p">)</span>
 <span class="n">opf_driver</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">OptimalPowerFlowDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">main_circuit</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">opf_options</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Solving...&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Solving...'</span><span class="p">)</span>
 <span class="n">opf_driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Status:&quot;</span><span class="p">,</span> <span class="n">opf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Angles</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">opf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">voltage</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Branch loading</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">opf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">loading</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Gen power</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">opf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">generator_power</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Nodal prices </span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">opf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">bus_shadow_prices</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Status:"</span><span class="p">,</span> <span class="n">opf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Angles</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">opf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">voltage</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Branch loading</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">opf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">loading</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Gen power</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">opf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">generator_power</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Nodal prices </span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">opf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">bus_shadow_prices</span><span class="p">)</span>
 
 <span class="c1"># declare the time series opf</span>
 <span class="n">opf_ts_driver</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">OptimalPowerFlowTimeSeriesDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">main_circuit</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Solving...&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Solving...'</span><span class="p">)</span>
 <span class="n">opf_ts_driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Status:&quot;</span><span class="p">,</span> <span class="n">opf_ts_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Angles</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">opf_ts_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">voltage</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Branch loading</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">opf_ts_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">loading</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Gen power</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">opf_ts_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">generator_power</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Nodal prices </span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">opf_ts_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">bus_shadow_prices</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Status:"</span><span class="p">,</span> <span class="n">opf_ts_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Angles</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">opf_ts_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">voltage</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Branch loading</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">opf_ts_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">loading</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Gen power</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">opf_ts_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">generator_power</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Nodal prices </span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">opf_ts_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">bus_shadow_prices</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -712,8 +908,8 @@ PowerFlowDriver:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;Grids_and_profiles&#39;</span><span class="p">,</span> <span class="s1">&#39;grids&#39;</span><span class="p">)</span>
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">&#39;IEEE39_1W.veragrid&#39;</span><span class="p">)</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'..'</span><span class="p">,</span> <span class="s1">'Grids_and_profiles'</span><span class="p">,</span> <span class="s1">'grids'</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">'IEEE39_1W.veragrid'</span><span class="p">)</span>
 
 <span class="n">main_circuit</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
 
@@ -729,7 +925,7 @@ PowerFlowDriver:</p>
 <span class="n">pf_driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
 <span class="c1"># Print results</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Converged:&#39;</span><span class="p">,</span> <span class="n">pf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">Error:&#39;</span><span class="p">,</span> <span class="n">pf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Converged:'</span><span class="p">,</span> <span class="n">pf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">Error:'</span><span class="p">,</span> <span class="n">pf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">pf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">pf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_branch_df</span><span class="p">())</span>
 </pre></div>
@@ -834,11 +1030,11 @@ branch 45 -893.769383   18.289069  900.000000  103.207961  -74.480782  6.230617 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">MultiCircuit</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;hydro_grid&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">MultiCircuit</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"hydro_grid"</span><span class="p">)</span>
 
 <span class="c1"># master time profile</span>
 <span class="n">start</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2023</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="n">time_index</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">&quot;H&quot;</span><span class="p">)</span>
+<span class="n">time_index</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"H"</span><span class="p">)</span>
 <span class="n">profile</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">time_index</span><span class="p">)),</span> <span class="n">index</span><span class="o">=</span><span class="n">time_index</span><span class="p">)</span>
 
 <span class="n">grid</span><span class="o">.</span><span class="n">time_profile</span> <span class="o">=</span> <span class="n">profile</span><span class="o">.</span><span class="n">index</span>
@@ -848,46 +1044,46 @@ branch 45 -893.769383   18.289069  900.000000  103.207961  -74.480782  6.230617 
 
 
 <span class="c1"># Electrical buses for the fluid nodes</span>
-<span class="n">a_fb1</span><span class="p">,</span> <span class="n">a_fb2</span><span class="p">,</span> <span class="n">a_fb3</span> <span class="o">=</span> <span class="p">(</span><span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;fb1&quot;</span><span class="p">,</span> <span class="s2">&quot;fb2&quot;</span><span class="p">,</span> <span class="s2">&quot;fb3&quot;</span><span class="p">))</span>
+<span class="n">a_fb1</span><span class="p">,</span> <span class="n">a_fb2</span><span class="p">,</span> <span class="n">a_fb3</span> <span class="o">=</span> <span class="p">(</span><span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"fb1"</span><span class="p">,</span> <span class="s2">"fb2"</span><span class="p">,</span> <span class="s2">"fb3"</span><span class="p">))</span>
 <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">(</span><span class="n">a_fb1</span><span class="p">,</span> <span class="n">a_fb2</span><span class="p">,</span> <span class="n">a_fb3</span><span class="p">):</span>
     <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
 
 <span class="c1"># Fluid nodes</span>
-<span class="n">f1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidNode</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;fluid_node_1&quot;</span><span class="p">,</span> <span class="n">min_level</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">max_level</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">current_level</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+<span class="n">f1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidNode</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"fluid_node_1"</span><span class="p">,</span> <span class="n">min_level</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">max_level</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">current_level</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
                   <span class="n">spillage_cost</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">inflow</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">bus</span><span class="o">=</span><span class="n">a_fb1</span><span class="p">)</span>
-<span class="n">f2</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidNode</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;fluid_node_2&quot;</span><span class="p">,</span> <span class="n">spillage_cost</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">bus</span><span class="o">=</span><span class="n">a_fb2</span><span class="p">)</span>
-<span class="n">f3</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidNode</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;fluid_node_3&quot;</span><span class="p">,</span> <span class="n">spillage_cost</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">bus</span><span class="o">=</span><span class="n">a_fb3</span><span class="p">)</span>
-<span class="n">f4</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidNode</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;fluid_node_4&quot;</span><span class="p">,</span> <span class="n">min_level</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">max_level</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">current_level</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+<span class="n">f2</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidNode</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"fluid_node_2"</span><span class="p">,</span> <span class="n">spillage_cost</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">bus</span><span class="o">=</span><span class="n">a_fb2</span><span class="p">)</span>
+<span class="n">f3</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidNode</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"fluid_node_3"</span><span class="p">,</span> <span class="n">spillage_cost</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">bus</span><span class="o">=</span><span class="n">a_fb3</span><span class="p">)</span>
+<span class="n">f4</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidNode</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"fluid_node_4"</span><span class="p">,</span> <span class="n">min_level</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">max_level</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">current_level</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
                   <span class="n">spillage_cost</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">inflow</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="n">f1</span><span class="p">,</span> <span class="n">f2</span><span class="p">,</span> <span class="n">f3</span><span class="p">,</span> <span class="n">f4</span><span class="p">):</span>
     <span class="n">grid</span><span class="o">.</span><span class="n">add_fluid_node</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
 
 <span class="c1"># Paths</span>
-<span class="n">p1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidPath</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;path_1&quot;</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">f1</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">f2</span><span class="p">,</span> <span class="n">min_flow</span><span class="o">=-</span><span class="mi">50</span><span class="p">,</span> <span class="n">max_flow</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
-<span class="n">p2</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidPath</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;path_2&quot;</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">f2</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">f3</span><span class="p">,</span> <span class="n">min_flow</span><span class="o">=-</span><span class="mi">50</span><span class="p">,</span> <span class="n">max_flow</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
-<span class="n">p3</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidPath</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;path_3&quot;</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">f3</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">f4</span><span class="p">,</span> <span class="n">min_flow</span><span class="o">=-</span><span class="mi">50</span><span class="p">,</span> <span class="n">max_flow</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">p1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidPath</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"path_1"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">f1</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">f2</span><span class="p">,</span> <span class="n">min_flow</span><span class="o">=-</span><span class="mi">50</span><span class="p">,</span> <span class="n">max_flow</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">p2</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidPath</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"path_2"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">f2</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">f3</span><span class="p">,</span> <span class="n">min_flow</span><span class="o">=-</span><span class="mi">50</span><span class="p">,</span> <span class="n">max_flow</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">p3</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidPath</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"path_3"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">f3</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">f4</span><span class="p">,</span> <span class="n">min_flow</span><span class="o">=-</span><span class="mi">50</span><span class="p">,</span> <span class="n">max_flow</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="n">p2</span><span class="p">,</span> <span class="n">p3</span><span class="p">):</span>
     <span class="n">grid</span><span class="o">.</span><span class="n">add_fluid_path</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
 
 <span class="c1"># Generators linked to fluid devices</span>
-<span class="n">g1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;turb_1_gen&quot;</span><span class="p">,</span> <span class="n">Pmax</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">Pmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">Cost</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
-<span class="n">g2</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;pump_1_gen&quot;</span><span class="p">,</span> <span class="n">Pmax</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">Pmin</span><span class="o">=-</span><span class="mi">1000</span><span class="p">,</span> <span class="n">Cost</span><span class="o">=-</span><span class="mf">0.5</span><span class="p">)</span>
-<span class="n">g3</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;p2x_1_gen&quot;</span><span class="p">,</span> <span class="n">Pmax</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">Pmin</span><span class="o">=-</span><span class="mi">1000</span><span class="p">,</span> <span class="n">Cost</span><span class="o">=-</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">g1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"turb_1_gen"</span><span class="p">,</span> <span class="n">Pmax</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">Pmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">Cost</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">g2</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"pump_1_gen"</span><span class="p">,</span> <span class="n">Pmax</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">Pmin</span><span class="o">=-</span><span class="mi">1000</span><span class="p">,</span> <span class="n">Cost</span><span class="o">=-</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">g3</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"p2x_1_gen"</span><span class="p">,</span> <span class="n">Pmax</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">Pmin</span><span class="o">=-</span><span class="mi">1000</span><span class="p">,</span> <span class="n">Cost</span><span class="o">=-</span><span class="mf">0.5</span><span class="p">)</span>
 
 <span class="n">grid</span><span class="o">.</span><span class="n">add_generator</span><span class="p">(</span><span class="n">a_fb3</span><span class="p">,</span> <span class="n">g1</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_generator</span><span class="p">(</span><span class="n">a_fb2</span><span class="p">,</span> <span class="n">g2</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_generator</span><span class="p">(</span><span class="n">a_fb1</span><span class="p">,</span> <span class="n">g3</span><span class="p">)</span>
 
 <span class="c1"># Devices</span>
-<span class="n">turb1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidTurbine</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;turbine_1&quot;</span><span class="p">,</span> <span class="n">plant</span><span class="o">=</span><span class="n">f3</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">g1</span><span class="p">,</span>
+<span class="n">turb1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidTurbine</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"turbine_1"</span><span class="p">,</span> <span class="n">plant</span><span class="o">=</span><span class="n">f3</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">g1</span><span class="p">,</span>
                         <span class="n">max_flow_rate</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">efficiency</span><span class="o">=</span><span class="mf">0.95</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_fluid_turbine</span><span class="p">(</span><span class="n">f3</span><span class="p">,</span> <span class="n">turb1</span><span class="p">)</span>
 
-<span class="n">pump1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidPump</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;pump_1&quot;</span><span class="p">,</span> <span class="n">reservoir</span><span class="o">=</span><span class="n">f2</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">g2</span><span class="p">,</span>
+<span class="n">pump1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidPump</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"pump_1"</span><span class="p">,</span> <span class="n">reservoir</span><span class="o">=</span><span class="n">f2</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">g2</span><span class="p">,</span>
                      <span class="n">max_flow_rate</span><span class="o">=</span><span class="mi">49</span><span class="p">,</span> <span class="n">efficiency</span><span class="o">=</span><span class="mf">0.85</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_fluid_pump</span><span class="p">(</span><span class="n">f2</span><span class="p">,</span> <span class="n">pump1</span><span class="p">)</span>
 
-<span class="n">p2x1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidP2x</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;p2x_1&quot;</span><span class="p">,</span> <span class="n">plant</span><span class="o">=</span><span class="n">f1</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">g3</span><span class="p">,</span>
+<span class="n">p2x1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FluidP2x</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"p2x_1"</span><span class="p">,</span> <span class="n">plant</span><span class="o">=</span><span class="n">f1</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">g3</span><span class="p">,</span>
                    <span class="n">max_flow_rate</span><span class="o">=</span><span class="mi">49</span><span class="p">,</span> <span class="n">efficiency</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_fluid_p2x</span><span class="p">(</span><span class="n">f1</span><span class="p">,</span> <span class="n">p2x1</span><span class="p">)</span>
 
@@ -895,34 +1091,34 @@ branch 45 -893.769383   18.289069  900.000000  103.207961  -74.480782  6.230617 
 <span class="c1">#### Remaining electrical network</span>
 
 
-<span class="n">b1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;b1&quot;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">is_slack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">b2</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;b2&quot;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">b1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"b1"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">is_slack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">b2</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"b2"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">b1</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">b2</span><span class="p">)</span>
 
-<span class="n">g0</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;slack_gen&quot;</span><span class="p">,</span> <span class="n">Pmax</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">Pmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">Cost</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">g0</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"slack_gen"</span><span class="p">,</span> <span class="n">Pmax</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">Pmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">Cost</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_generator</span><span class="p">(</span><span class="n">b1</span><span class="p">,</span> <span class="n">g0</span><span class="p">)</span>
 
-<span class="n">l1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Load</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;l1&quot;</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">Q</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">l1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Load</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"l1"</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">Q</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_load</span><span class="p">(</span><span class="n">b2</span><span class="p">,</span> <span class="n">l1</span><span class="p">)</span>
 
-<span class="n">line1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;line1&quot;</span><span class="p">,</span> <span class="n">bus_from</span><span class="o">=</span><span class="n">b1</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">b2</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
-<span class="n">line2</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;line2&quot;</span><span class="p">,</span> <span class="n">bus_from</span><span class="o">=</span><span class="n">b1</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">a_fb1</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
-<span class="n">line3</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;line3&quot;</span><span class="p">,</span> <span class="n">bus_from</span><span class="o">=</span><span class="n">b1</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">a_fb2</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
-<span class="n">line4</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;line4&quot;</span><span class="p">,</span> <span class="n">bus_from</span><span class="o">=</span><span class="n">a_fb3</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">b2</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+<span class="n">line1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"line1"</span><span class="p">,</span> <span class="n">bus_from</span><span class="o">=</span><span class="n">b1</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">b2</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+<span class="n">line2</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"line2"</span><span class="p">,</span> <span class="n">bus_from</span><span class="o">=</span><span class="n">b1</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">a_fb1</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+<span class="n">line3</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"line3"</span><span class="p">,</span> <span class="n">bus_from</span><span class="o">=</span><span class="n">b1</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">a_fb2</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+<span class="n">line4</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"line4"</span><span class="p">,</span> <span class="n">bus_from</span><span class="o">=</span><span class="n">a_fb3</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">b2</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">ln</span> <span class="ow">in</span> <span class="p">(</span><span class="n">line1</span><span class="p">,</span> <span class="n">line2</span><span class="p">,</span> <span class="n">line3</span><span class="p">,</span> <span class="n">line4</span><span class="p">):</span>
     <span class="n">grid</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span><span class="n">ln</span><span class="p">)</span>
 
 <span class="c1">### Run the optimization</span>
 <span class="n">opf</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">OptimalPowerFlowTimeSeriesDriver</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Solving…&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Solving…"</span><span class="p">)</span>
 <span class="n">opf</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Status:&quot;</span><span class="p">,</span> <span class="n">opf</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Angles:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">opf</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">voltage</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Branch loading:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">opf</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">loading</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Gen power:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">opf</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">generator_power</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Status:"</span><span class="p">,</span> <span class="n">opf</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Angles:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">opf</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">voltage</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Branch loading:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">opf</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">loading</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Gen power:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">opf</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">generator_power</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The resulting system is depicted below.</p>
@@ -1152,19 +1348,19 @@ electrical grid.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;Grids_and_profiles&#39;</span><span class="p">,</span> <span class="s1">&#39;grids&#39;</span><span class="p">)</span>
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">&#39;hydro_simple.veragrid&#39;</span><span class="p">)</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'..'</span><span class="p">,</span> <span class="s1">'Grids_and_profiles'</span><span class="p">,</span> <span class="s1">'grids'</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">'hydro_simple.veragrid'</span><span class="p">)</span>
 <span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
 
 <span class="c1"># Run the simulation</span>
 <span class="n">opf_driver</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">OptimalPowerFlowTimeSeriesDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Solving...&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Solving...'</span><span class="p">)</span>
 <span class="n">opf_driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Gen power</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">opf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">generator_power</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Branch loading</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">opf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">loading</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Reservoir level</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">opf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">fluid_node_current_level</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Gen power</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">opf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">generator_power</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Branch loading</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">opf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">loading</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Reservoir level</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">opf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">fluid_node_current_level</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Output:</p>
@@ -1220,7 +1416,7 @@ time                | f1         | f2  | f3  | f4
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
 
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;case14.m&#39;</span><span class="p">)</span>  <span class="c1"># search for this file in the grids folder</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'case14.m'</span><span class="p">)</span>  <span class="c1"># search for this file in the grids folder</span>
 <span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
 
 <span class="c1"># declare the snapshot opf</span>
@@ -1237,10 +1433,10 @@ time                | f1         | f2  | f3  | f4
 <span class="n">opf_driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
 <span class="n">opf_res</span><span class="p">:</span> <span class="n">vg</span><span class="o">.</span><span class="n">OptimalPowerFlowResults</span> <span class="o">=</span> <span class="n">opf_driver</span><span class="o">.</span><span class="n">results</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Buses:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">opf_res</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Generators:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">opf_res</span><span class="o">.</span><span class="n">get_gen_df</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Branches:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">opf_res</span><span class="o">.</span><span class="n">get_branch_df</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;error: &quot;</span><span class="p">,</span> <span class="n">opf_res</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Buses:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">opf_res</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Generators:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">opf_res</span><span class="o">.</span><span class="n">get_gen_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Branches:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">opf_res</span><span class="o">.</span><span class="n">get_branch_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"error: "</span><span class="p">,</span> <span class="n">opf_res</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
 
 <span class="c1"># -----------------------------------------------------------------------------</span>
 <span class="c1"># Re run initializing with a power flow:</span>
@@ -1262,10 +1458,10 @@ time                | f1         | f2  | f3  | f4
 <span class="n">opf_driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
 <span class="n">opf_res</span><span class="p">:</span> <span class="n">vg</span><span class="o">.</span><span class="n">OptimalPowerFlowResults</span> <span class="o">=</span> <span class="n">opf_driver</span><span class="o">.</span><span class="n">results</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Buses:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">opf_res</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Generators:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">opf_res</span><span class="o">.</span><span class="n">get_gen_df</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Branches:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">opf_res</span><span class="o">.</span><span class="n">get_branch_df</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;error: &quot;</span><span class="p">,</span> <span class="n">opf_res</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Buses:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">opf_res</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Generators:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">opf_res</span><span class="o">.</span><span class="n">get_gen_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Branches:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">opf_res</span><span class="o">.</span><span class="n">get_branch_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"error: "</span><span class="p">,</span> <span class="n">opf_res</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -1533,7 +1729,7 @@ power flow should counter-check the OPF solution.</p>
 <li><p><strong>Pump</strong> – The reverse of a turbine, converting electrical to mechanical energy.</p></li>
 <li><p><strong>P2X</strong> – A “power‑to‑X” device that creates fluid from consumed electrical power (e.g. hydrogen production).</p></li>
 </ul>
-<p><img alt="An overview of a fluid network with nodes linked through paths, a P2X, a pump, and a turbine." src="../figures/opf/fluid_elements.png" /></p>
+<p><img alt="An overview of a fluid network with nodes linked through paths, a P2X, a pump, and a turbine." src="../_images/fluid_elements.png" /></p>
 <p>Each model exposes a set of attributes described below.</p>
 <section id="node">
 <h5>Node<a class="headerlink" href="#node" title="Link to this heading"></a></h5>
@@ -1964,6 +2160,242 @@ level[t,m] &amp;= level[t-1,m] \\
 </section>
 </section>
 </section>
+<section id="modelling-markets">
+<h3>Modelling markets<a class="headerlink" href="#modelling-markets" title="Link to this heading"></a></h3>
+<p>In European-style electricity markets and regional market studies, wholesale energy clearing is often solved on a <strong>zonal</strong> (bidding-zone) basis rather than with full nodal DC/AC transmission constraints. VeraGrid’s Linear OPF supports both <strong>nodal</strong> and <strong>zonal market</strong> formulations through <code class="docutils literal notranslate"><span class="pre">OptimalPowerFlowOptions.zonal_grouping</span></code> (<code class="docutils literal notranslate"><span class="pre">ZonalGrouping</span></code>).</p>
+<section id="spatial-grouping-modes">
+<h4>Spatial grouping modes<a class="headerlink" href="#spatial-grouping-modes" title="Link to this heading"></a></h4>
+<p>Each <code class="docutils literal notranslate"><span class="pre">Bus</span></code> can belong to a hierarchy of spatial/market containers (directly or inherited via its parent <code class="docutils literal notranslate"><span class="pre">Substation</span></code>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p><code class="docutils literal notranslate"><span class="pre">ZonalGrouping</span></code> value</p></th>
+<th class="head text-left"><p>Market / Spatial Scope</p></th>
+<th class="head text-left"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ZonalGrouping.NoGrouping</span></code></p></td>
+<td class="text-left"><p>Nodal OPF</p></td>
+<td class="text-left"><p>Full nodal power balance and DC/linear-AC branch constraints at every bus.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ZonalGrouping.BiddingZone</span></code></p></td>
+<td class="text-left"><p>Bidding-zone market</p></td>
+<td class="text-left"><p>Aggregates buses by <code class="docutils literal notranslate"><span class="pre">BiddingZone</span></code>; intra-zone lines are copper-plate, inter-zone ties use NTC limits.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ZonalGrouping.Area</span></code></p></td>
+<td class="text-left"><p>Control / balancing area</p></td>
+<td class="text-left"><p>Aggregates buses by <code class="docutils literal notranslate"><span class="pre">Area</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ZonalGrouping.Zone</span></code></p></td>
+<td class="text-left"><p>Grid zone</p></td>
+<td class="text-left"><p>Aggregates buses by <code class="docutils literal notranslate"><span class="pre">Zone</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ZonalGrouping.Country</span></code></p></td>
+<td class="text-left"><p>National market</p></td>
+<td class="text-left"><p>Aggregates buses by <code class="docutils literal notranslate"><span class="pre">Country</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ZonalGrouping.Region</span></code></p></td>
+<td class="text-left"><p>Region</p></td>
+<td class="text-left"><p>Aggregates buses by <code class="docutils literal notranslate"><span class="pre">Region</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ZonalGrouping.Community</span></code></p></td>
+<td class="text-left"><p>Community / state</p></td>
+<td class="text-left"><p>Aggregates buses by <code class="docutils literal notranslate"><span class="pre">Community</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ZonalGrouping.Municipality</span></code></p></td>
+<td class="text-left"><p>Municipality</p></td>
+<td class="text-left"><p>Aggregates buses by <code class="docutils literal notranslate"><span class="pre">Municipality</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ZonalGrouping.Substation</span></code></p></td>
+<td class="text-left"><p>Substation</p></td>
+<td class="text-left"><p>Aggregates buses sharing the same <code class="docutils literal notranslate"><span class="pre">Substation</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ZonalGrouping.VoltageLevel</span></code></p></td>
+<td class="text-left"><p>Voltage level</p></td>
+<td class="text-left"><p>Aggregates buses sharing the same <code class="docutils literal notranslate"><span class="pre">VoltageLevel</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ZonalGrouping.All</span></code></p></td>
+<td class="text-left"><p>Single-node copper plate</p></td>
+<td class="text-left"><p>Collapses the entire network into one system-wide energy balance.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Any bus without an assigned container for the selected criterion is placed in an <code class="docutils literal notranslate"><span class="pre">&quot;Ungrouped&quot;</span></code> zone (with a warning in the simulation logger).</p>
+</section>
+<section id="mathematical-formulation-of-zonal-market-clearing">
+<h4>Mathematical formulation of zonal market clearing<a class="headerlink" href="#mathematical-formulation-of-zonal-market-clearing" title="Link to this heading"></a></h4>
+<p>When a spatial grouping is active (<img class="math" src="../_images/math/5b8c5c37402e4662e2e7d2c67896b3936951a3fd.svg" alt="z \in \{1, \dots, N_Z\}"/>), VeraGrid keeps <strong>individual generator, battery, and load decision variables unaggregated</strong> so unit-level costs, ramp limits, unit commitment, and shedding remain exact, while replacing nodal Kirchhoff constraints with zonal power balances:</p>
+<ol class="arabic simple">
+<li><p><strong>Intra-zone copper plate</strong>: Passive AC branches whose <code class="docutils literal notranslate"><span class="pre">from</span></code> and <code class="docutils literal notranslate"><span class="pre">to</span></code> buses belong to the same zone (<img class="math" src="../_images/math/7569e4a396885b1a56713f53c706d17376e36c04.svg" alt="z_f = z_t"/>) are collapsed (<img class="math" src="../_images/math/674d9318b9a5373966197e92ac6a8292c275aedf.svg" alt="F_m = 0"/>).</p></li>
+<li><p><strong>Inter-zone transfer corridors (NTC model)</strong>: Active AC branches, HVDC links, and VSC converters crossing zone boundaries (<img class="math" src="../_images/math/9d3a59c3945650fc02ce88ff83cd508f010bdc60.svg" alt="z_f \ne z_t"/>) are represented by bounded transfer flow variables:</p></li>
+</ol>
+<div class="math">
+<p><img src="../_images/math/187e73ee5a75cd0dea6fe124b94f1ecb29b57385.svg" alt="-F_m^{\max} \le F_m \le F_m^{\max}"/></p>
+</div><ol class="arabic simple" start="3">
+<li><p><strong>Zonal power balance</strong>: For each zone <img class="math" src="../_images/math/8d051150f8669295ecdbe92367941012175a824d.svg" alt="z"/>, net injections from all buses <img class="math" src="../_images/math/00ae90dd9d4f1fdc5350cf5407b969581dd37895.svg" alt="k \in \mathcal{B}_z"/> must balance net inter-zone exports/imports:</p></li>
+</ol>
+<div class="math">
+<p><img src="../_images/math/b8532f1aed463239b23e650b7888fbc7ab029e90.svg" alt="\sum_{k \in \mathcal{B}_z} P_{\text{bal}, k} - \sum_{m : z_f(m) = z} F_m + \sum_{m : z_t(m) = z} F_m = 0"/></p>
+</div><p>The dual multiplier of each zonal balance equation yields the <strong>zonal market clearing price</strong>, which is broadcast to every bus in that zone in <code class="docutils literal notranslate"><span class="pre">bus_shadow_prices</span></code>.</p>
+</section>
+<section id="inter-zonal-exchange-results-and-python-example">
+<h4>Inter-zonal exchange results and Python example<a class="headerlink" href="#inter-zonal-exchange-results-and-python-example" title="Link to this heading"></a></h4>
+<p>After solving an OPF (nodal or zonal), inter-zonal power exchanges can be extracted with <code class="docutils literal notranslate"><span class="pre">results.get_inter_spatial_grouping_exchange_by_grouping(grid=grid,</span> <span class="pre">grouping=ZonalGrouping.BiddingZone)</span></code>. See <a class="reference download internal" download="" href="../_downloads/6460687f71ac942cd0b2cc050df4c4bd/bidding_zone_opf_example.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">examples/bidding_zone_opf_example.py</span></code></span></a> for a complete runnable comparison between nodal OPF (<code class="docutils literal notranslate"><span class="pre">ZonalGrouping.NoGrouping</span></code>) and bidding-zone market OPF (<code class="docutils literal notranslate"><span class="pre">ZonalGrouping.BiddingZone</span></code>).</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="modelling-ancillary-services">
+<h3>Modelling ancillary services<a class="headerlink" href="#modelling-ancillary-services" title="Link to this heading"></a></h3>
+<p>VeraGrid’s Linear OPF supports <strong>co-optimization of energy and ancillary services (reserves)</strong> in both snapshot (<code class="docutils literal notranslate"><span class="pre">OptimalPowerFlowDriver</span></code>) and time-series (<code class="docutils literal notranslate"><span class="pre">OptimalPowerFlowTimeSeriesDriver</span></code>) simulations when <code class="docutils literal notranslate"><span class="pre">OptimalPowerFlowOptions.consider_ancillary_services</span> <span class="pre">=</span> <span class="pre">True</span></code> (or <strong>Consider ancillary services</strong> in the OPF GUI settings).</p>
+<section id="the-ancillaryservice-device-and-resource-associations">
+<h4>The <code class="docutils literal notranslate"><span class="pre">AncillaryService</span></code> device and resource associations<a class="headerlink" href="#the-ancillaryservice-device-and-resource-associations" title="Link to this heading"></a></h4>
+<p>An <code class="docutils literal notranslate"><span class="pre">AncillaryService</span></code> device (under <strong>Market</strong> in the model tree) defines a reserve product:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Property</p></th>
+<th class="head text-left"><p>Type</p></th>
+<th class="head text-left"><p>Unit</p></th>
+<th class="head text-left"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-left"><p>Reserve product name (e.g., <code class="docutils literal notranslate"><span class="pre">&quot;Spinning_Up&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;Reg_Down&quot;</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">direction</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">AncillaryServiceDirection</span></code></p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Up</span></code>, <code class="docutils literal notranslate"><span class="pre">Down</span></code>, or <code class="docutils literal notranslate"><span class="pre">Symmetric</span></code> (consumes both upward and downward headroom).</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">response_time_min</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td class="text-left"><p>min</p></td>
+<td class="text-left"><p>Maximum deployment window; caps generator reserve by ramp capability.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">duration_hours</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td class="text-left"><p>h</p></td>
+<td class="text-left"><p>Required sustained delivery duration; couples battery reserve to SoC headroom.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">requirement</span></code> / <code class="docutils literal notranslate"><span class="pre">requirement_prof</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td class="text-left"><p>MW</p></td>
+<td class="text-left"><p>Static or time-varying system/zonal reserve requirement.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">shortage_cost</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td class="text-left"><p>Currency/MWh</p></td>
+<td class="text-left"><p>Penalty cost for unmet reserve requirement (soft slack).</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">area</span></code> / <code class="docutils literal notranslate"><span class="pre">bidding_zone</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Area</span></code> / <code class="docutils literal notranslate"><span class="pre">BiddingZone</span></code></p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-left"><p>Optional spatial scope; if set, only resources in that <code class="docutils literal notranslate"><span class="pre">Area</span></code> or <code class="docutils literal notranslate"><span class="pre">BiddingZone</span></code> may participate.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Dispatchable <code class="docutils literal notranslate"><span class="pre">Generator</span></code> and <code class="docutils literal notranslate"><span class="pre">Battery</span></code> units participate in an <code class="docutils literal notranslate"><span class="pre">AncillaryService</span></code> through <strong><code class="docutils literal notranslate"><span class="pre">AncillaryServiceOffer</span></code></strong> devices (inheriting <code class="docutils literal notranslate"><span class="pre">PointerDeviceParent</span></code>, under <strong>Market</strong> in the model tree), which support both a static <code class="docutils literal notranslate"><span class="pre">offer_price</span></code> (<code class="docutils literal notranslate"><span class="pre">Currency/MWh</span></code>) and a time-varying <code class="docutils literal notranslate"><span class="pre">offer_price_prof</span></code> profile:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Property</p></th>
+<th class="head text-left"><p>Type</p></th>
+<th class="head text-left"><p>Unit</p></th>
+<th class="head text-left"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">device</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Generator</span></code> / <code class="docutils literal notranslate"><span class="pre">Battery</span></code></p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-left"><p>Participating dispatchable injection unit (<code class="docutils literal notranslate"><span class="pre">PointerDeviceParent</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ancillary_service</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">AncillaryService</span></code></p></td>
+<td class="text-left"><p>—</p></td>
+<td class="text-left"><p>Target ancillary service product.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">offer_price</span></code> / <code class="docutils literal notranslate"><span class="pre">offer_price_prof</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td class="text-left"><p>Currency/MWh</p></td>
+<td class="text-left"><p>Static or time-varying reserve offer price <img class="math" src="../_images/math/ae6a9d3953f6baa07234794e1460323fd4527a0d.svg" alt="c_{g,s,t}^{\text{offer}}"/>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">offer_gen</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">AncillaryServiceOffer</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"Offer_G1_SpinUp"</span><span class="p">,</span>
+    <span class="n">device</span><span class="o">=</span><span class="n">gen</span><span class="p">,</span>
+    <span class="n">ancillary_service</span><span class="o">=</span><span class="n">spin_up</span><span class="p">,</span>
+    <span class="n">offer_price</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">offer_gen</span><span class="o">.</span><span class="n">offer_price_prof</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_ancillary_service_offer</span><span class="p">(</span><span class="n">offer_gen</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For quick static associations in scripts, <code class="docutils literal notranslate"><span class="pre">gen.associate_ancillary_service(service=spin_up,</span> <span class="pre">offer_price=2.0)</span></code> is also supported (if both exist for a <code class="docutils literal notranslate"><span class="pre">(device,</span> <span class="pre">service)</span></code> pair, <code class="docutils literal notranslate"><span class="pre">AncillaryServiceOffer</span></code> takes precedence).</p>
+</section>
+<section id="mathematical-formulation">
+<h4>Mathematical formulation<a class="headerlink" href="#mathematical-formulation" title="Link to this heading"></a></h4>
+<p>For each time step <img class="math" src="../_images/math/907a4add6d5db5b7f197f7924f1371b8ac404fe6.svg" alt="t"/> and ancillary service <img class="math" src="../_images/math/9d3857d51ec2edc9d5f202cdcb0918b184845573.svg" alt="s \in \mathcal{S}"/>:</p>
+<ol class="arabic simple">
+<li><p><strong>Objective contribution</strong>: Minimize reserve procurement offers plus shortage penalties alongside energy dispatch costs:</p></li>
+</ol>
+<div class="math">
+<p><img src="../_images/math/2cc1206d6fbc58e493cbcf3e948b484c72852971.svg" alt="f_{\text{AS}, t} = \sum_{s \in \mathcal{S}} \left( c_s^{\text{short}} \, \sigma_{t, s} + \sum_{g \in \mathcal{G}_s} c_{g, s}^{\text{offer}} \, r_{t, s, g}^{\text{gen}} + \sum_{b \in \mathcal{B}_s} c_{b, s}^{\text{offer}} \, r_{t, s, b}^{\text{batt}} \right)"/></p>
+</div><ol class="arabic simple" start="2">
+<li><p><strong>Reserve requirement balance</strong> (whose dual multiplier gives the reserve clearing price <code class="docutils literal notranslate"><span class="pre">ancillary_service_prices</span></code>):</p></li>
+</ol>
+<div class="math">
+<p><img src="../_images/math/ef4da3e1bbd4330cbbbc8612d985e330cf5e1a8a.svg" alt="\sum_{g \in \mathcal{G}_s} r_{t, s, g}^{\text{gen}} + \sum_{b \in \mathcal{B}_s} r_{t, s, b}^{\text{batt}} + \sigma_{t, s} \ge R_{t, s}, \qquad \sigma_{t, s} \ge 0"/></p>
+</div><ol class="arabic simple" start="3">
+<li><p><strong>Generator headroom and ramp-rate coupling</strong>: Across all upward (<img class="math" src="../_images/math/5252ebf09af391c35163351a6471189b699cf1e7.svg" alt="s \in \mathcal{S}^{\uparrow} \cup \mathcal{S}^{\updownarrow}"/>) and downward (<img class="math" src="../_images/math/c753ccefdfc35704d8627869198c7177b28a0cb7.svg" alt="s \in \mathcal{S}^{\downarrow} \cup \mathcal{S}^{\updownarrow}"/>) services, energy dispatch <img class="math" src="../_images/math/8a9e3445f7fa8f24616ca7aede611f5a7cc71a57.svg" alt="P_{t, g}"/> and reserve awards are jointly bounded by committed capacity (<img class="math" src="../_images/math/eb303cce8f4d6092b67b661101356bda3f5aef2a.svg" alt="u_{t, g} \in \{0, 1\}"/> when unit commitment is active, else <img class="math" src="../_images/math/ec830c85a5fbb48028fe797044da6bdfb924c2fa.svg" alt="1"/>):</p></li>
+</ol>
+<div class="math">
+<p><img src="../_images/math/1f2ceefcd886cc37d4a55dc8efe63edb98b0d768.svg" alt="P_{t, g} + \sum_{s \in \mathcal{S}^{\uparrow} \cup \mathcal{S}^{\updownarrow}} r_{t, s, g}^{\text{gen}} \le P_{\max, g} \, u_{t, g}, \qquad
+P_{t, g} - \sum_{s \in \mathcal{S}^{\downarrow} \cup \mathcal{S}^{\updownarrow}} r_{t, s, g}^{\text{gen}} \ge P_{\min, g} \, u_{t, g}"/></p>
+</div><p>Each individual generator reserve variable is additionally capped by its ramp rate (<img class="math" src="../_images/math/5b876450b7c86919fe843ed71ebbdbad6fb2ab6e.svg" alt="\text{ramp}_g"/> in MW/h) over the service response time <img class="math" src="../_images/math/9b61d198b22ad2c6035cbfa1c556e21cdbd4d7ab.svg" alt="T_s^{\text{resp}}"/> (min):</p>
+<div class="math">
+<p><img src="../_images/math/00bfe14b7dae46d04dc54c104feb8adee71295f6.svg" alt="0 \le r_{t, s, g}^{\text{gen}} \le \text{ramp}_g \cdot \frac{T_s^{\text{resp}}}{60}"/></p>
+</div><ol class="arabic simple" start="4">
+<li><p><strong>Battery power headroom and SoC sustainability</strong>: Battery reserve awards respect active power limits (<img class="math" src="../_images/math/f8f6663ce3ab03933cd5fd51b5e4e6843824cd3f.svg" alt="P_{\min, b} \le P_{t, b} \le P_{\max, b}"/>) and end-of-interval energy state <img class="math" src="../_images/math/f8962a9cbe44ac88a5fb348f6fd0eaecb001fd92.svg" alt="E_{t, b}"/> over the sustained duration <img class="math" src="../_images/math/2ec9fe5f5e6818e6d470056098eee343d3e95b32.svg" alt="D_s"/> (<code class="docutils literal notranslate"><span class="pre">duration_hours</span></code>):</p></li>
+</ol>
+<div class="math">
+<p><img src="../_images/math/a1a4adf4f6e7b5f6f688f90b0bb0cc14cba434c1.svg" alt="P_{t, b} + \sum_{s \in \mathcal{S}^{\uparrow} \cup \mathcal{S}^{\updownarrow}} r_{t, s, b}^{\text{batt}} \le P_{\max, b}, \qquad
+P_{t, b} - \sum_{s \in \mathcal{S}^{\downarrow} \cup \mathcal{S}^{\updownarrow}} r_{t, s, b}^{\text{batt}} \ge P_{\min, b}"/></p>
+</div><div class="math">
+<p><img src="../_images/math/0166ed0c01a6fd421447a477cc6d4313adc7b9cb.svg" alt="E_{t, b} - \sum_{s \in \mathcal{S}^{\uparrow} \cup \mathcal{S}^{\updownarrow}} \frac{D_s}{\eta_{\text{dis}, b}} \, r_{t, s, b}^{\text{batt}} \ge E_{\min, b}, \qquad
+E_{t, b} + \sum_{s \in \mathcal{S}^{\downarrow} \cup \mathcal{S}^{\updownarrow}} D_s \, \eta_{\text{chg}, b} \, r_{t, s, b}^{\text{batt}} \le E_{\max, b}"/></p>
+</div><p>When unit commitment binaries are active (MILP), VeraGrid performs a fixed-commitment LP re-solve (<code class="docutils literal notranslate"><span class="pre">recover_fixed_direction_prices</span></code>) so that both nodal energy prices (<code class="docutils literal notranslate"><span class="pre">bus_shadow_prices</span></code>) and ancillary service clearing prices (<code class="docutils literal notranslate"><span class="pre">ancillary_service_prices</span></code>) are recovered accurately, including <strong>opportunity-cost coupling</strong> between energy and reserves.</p>
+</section>
+<section id="results-and-python-example">
+<h4>Results and Python example<a class="headerlink" href="#results-and-python-example" title="Link to this heading"></a></h4>
+<p>When <code class="docutils literal notranslate"><span class="pre">consider_ancillary_services=True</span></code>, OPF results expose:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ancillary_service_names</span></code>: Names of all <code class="docutils literal notranslate"><span class="pre">AncillaryService</span></code> products.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ancillary_service_allocation</span></code>: Total procured reserve per <code class="docutils literal notranslate"><span class="pre">(time,</span> <span class="pre">service)</span></code> in MW (<code class="docutils literal notranslate"><span class="pre">ResultTypes.AncillaryServiceAllocation</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ancillary_service_prices</span></code>: Marginal clearing price per <code class="docutils literal notranslate"><span class="pre">(time,</span> <span class="pre">service)</span></code> in Currency/MWh (<code class="docutils literal notranslate"><span class="pre">ResultTypes.AncillaryServicePrices</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ancillary_service_shortage</span></code>: Unmet reserve slack per <code class="docutils literal notranslate"><span class="pre">(time,</span> <span class="pre">service)</span></code> in MW (<code class="docutils literal notranslate"><span class="pre">ResultTypes.AncillaryServiceShortage</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ancillary_service_gen_allocation</span></code>: Per-generator reserve awards <code class="docutils literal notranslate"><span class="pre">(time,</span> <span class="pre">service,</span> <span class="pre">gen)</span></code> in MW.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ancillary_service_batt_allocation</span></code>: Per-battery reserve awards <code class="docutils literal notranslate"><span class="pre">(time,</span> <span class="pre">service,</span> <span class="pre">batt)</span></code> in MW.</p></li>
+</ul>
+<p>See <a class="reference internal" href="#../../examples/ancillary_services_opf_example.py"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">examples/ancillary_services_opf_example.py</span></code></span></a> for a complete runnable script co-optimizing energy, system-wide upward spinning reserve, and bidding-zone downward regulation across generators and a battery.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
+
+<span class="n">opts</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">OptimalPowerFlowOptions</span><span class="p">(</span>
+    <span class="n">mip_solver</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">MIPSolvers</span><span class="o">.</span><span class="n">HIGHS</span><span class="p">,</span>
+    <span class="n">zonal_grouping</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">ZonalGrouping</span><span class="o">.</span><span class="n">BiddingZone</span><span class="p">,</span>
+    <span class="n">consider_ancillary_services</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">drv</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">OptimalPowerFlowTimeSeriesDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">opts</span><span class="p">)</span>
+<span class="n">drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"AS Allocation (MW):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">ancillary_service_allocation</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"AS Prices (Currency/MWh):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">ancillary_service_prices</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
 <section id="ac-optimal-power-flow-using-an-interior-point-solver">
 <h3>AC - Optimal Power Flow using an Interior-Point Solver<a class="headerlink" href="#ac-optimal-power-flow-using-an-interior-point-solver" title="Link to this heading"></a></h3>
 <p>Planning the generation for a given power network is typically done with <strong>DC-Optimal Power Flow (DC-OPF)</strong>,
@@ -2343,7 +2775,7 @@ Feel free to adjust, expand or remove sections as needed.</em></p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="linear_analysis.html" class="btn btn-neutral float-left" title="📏 Linear analysis" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="short_circuit.html" class="btn btn-neutral float-right" title="⚡ Short-Circuit" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="sddp.html" class="btn btn-neutral float-right" title="💧🔋 Stochastic Dual Dynamic Programming (SDDP)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

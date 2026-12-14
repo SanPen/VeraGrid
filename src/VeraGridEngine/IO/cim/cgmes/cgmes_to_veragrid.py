@@ -2160,7 +2160,7 @@ def get_gcdev_buses(cgmes_model: CgmesCircuit,
         for slack_tp_uuid in slack_tp_uuid_set:
             slack_bus = calc_node_dict.get(slack_tp_uuid, None)
             if slack_bus is not None:
-                slack_bus.set_is_slack_at(t=None, val=True)
+                slack_bus.set_is_slack_at(t=None, val=True, scn_idx=0)
                 matched_slack_uuid_set.add(slack_tp_uuid)
 
         if len(slack_tp_uuid_set) > 0 and len(matched_slack_uuid_set) == 0:
@@ -2680,6 +2680,20 @@ def get_gcdev_branch_groups(cgmes_model: CgmesCircuit,
 #     return cn_node_dict
 
 
+def _exponent_to_zip(exp: float) -> tuple[float, float, float]:
+    """
+    Convert a CGMES load voltage exponent to normalized (P, I, Z) weights.
+
+    :param exp: Voltage exponent clamped to [0.0, 2.0]
+    :return: Tuple of (P, I, Z) ZIP weights
+    """
+    clamped: float = max(0.0, min(2.0, exp))
+    if clamped <= 1.0:
+        return 1.0 - clamped, clamped, 0.0
+    else:
+        return 0.0, 2.0 - clamped, clamped - 1.0
+
+
 def get_gcdev_loads(cgmes_model: CgmesCircuit,
                     gcdev_model: MultiCircuit,
                     bus_dict: Dict[str, gcdev.Bus],
@@ -2730,13 +2744,6 @@ def get_gcdev_loads(cgmes_model: CgmesCircuit,
                         lr = cgmes_elm.LoadResponse
                         p_exp = lr.pVoltageExponent if lr.pVoltageExponent is not None else 0.0
                         q_exp = lr.qVoltageExponent if lr.qVoltageExponent is not None else 0.0
-
-                        def _exponent_to_zip(exp: float):
-                            exp = max(0.0, min(2.0, exp))
-                            if exp <= 1.0:
-                                return 1.0 - exp, exp, 0.0  # (P, I, Z) weights
-                            else:
-                                return 0.0, 2.0 - exp, exp - 1.0
 
                         pp, pi, pz = _exponent_to_zip(p_exp)
                         qp, qi, qz = _exponent_to_zip(q_exp)
@@ -3885,10 +3892,12 @@ def apply_ratio_tap_changer_table_points(tap_changer: CGMES_ASSETS,
         idx = int(point_step) - low_step
         if 0 <= idx < len(modules):
             modules[idx] = float(point_ratio)
+            # CIM TapChangerTablePoint r and x are deviations in percent of the nominal value:
+            # calculated r = r(nominal) * (1 + r/100); the TapChanger stores the multiplier
             if getattr(point, "r", None) is not None:
-                k_re[idx] = float(point.r)
+                k_re[idx] = 1.0 + float(point.r) / 100.0
             if getattr(point, "x", None) is not None:
-                k_im[idx] = float(point.x)
+                k_im[idx] = 1.0 + float(point.x) / 100.0
             applied = True
 
     if applied:

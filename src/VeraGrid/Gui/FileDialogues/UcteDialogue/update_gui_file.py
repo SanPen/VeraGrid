@@ -2,12 +2,15 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
-"""
-Script to update correctly the main GUI (.py) file from the Qt design (.ui) file
-"""
-from VeraGrid.Gui.update_gui_common import convert_resource_file, convert_ui_file
+
+"""Regenerate the file dialogue shell UI modules."""
+
+import glob
+import os
+from VeraGrid.Gui.update_gui_common import convert_ui_file
+
 
 if __name__ == '__main__':
-
-    for f in ['ucte_export_gui.ui']:
-        convert_ui_file(source=f)
+    dir_path: str = os.path.dirname(os.path.realpath(__file__))
+    for ui_file in sorted(glob.glob(os.path.join(dir_path, '*.ui'))):
+        convert_ui_file(source=ui_file)

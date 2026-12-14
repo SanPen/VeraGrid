@@ -24,19 +24,19 @@ class QDarkPalette(QPalette):
         self.TERTIARY = QColor(42, 130, 218)
 
         # Set all the colors based on the constants in globals
-        self.setColor(QPalette.Window,          self.PRIMARY)
-        self.setColor(QPalette.WindowText,      self.WHITE)
-        self.setColor(QPalette.Base,            self.SECONDARY)
-        self.setColor(QPalette.AlternateBase,   self.PRIMARY)
-        self.setColor(QPalette.ToolTipBase,     self.WHITE)
-        self.setColor(QPalette.ToolTipText,     self.WHITE)
-        self.setColor(QPalette.Text,            self.WHITE)
-        self.setColor(QPalette.Button,          self.PRIMARY)
-        self.setColor(QPalette.ButtonText,      self.WHITE)
-        self.setColor(QPalette.BrightText,      self.RED)
-        self.setColor(QPalette.Link,            self.TERTIARY)
-        self.setColor(QPalette.Highlight,       self.TERTIARY)
-        self.setColor(QPalette.HighlightedText, self.BLACK)
+        self.setColor(QPalette.ColorRole.Window,          self.PRIMARY)
+        self.setColor(QPalette.ColorRole.WindowText,      self.WHITE)
+        self.setColor(QPalette.ColorRole.Base,            self.SECONDARY)
+        self.setColor(QPalette.ColorRole.AlternateBase,   self.PRIMARY)
+        self.setColor(QPalette.ColorRole.ToolTipBase,     self.WHITE)
+        self.setColor(QPalette.ColorRole.ToolTipText,     self.WHITE)
+        self.setColor(QPalette.ColorRole.Text,            self.WHITE)
+        self.setColor(QPalette.ColorRole.Button,          self.PRIMARY)
+        self.setColor(QPalette.ColorRole.ButtonText,      self.WHITE)
+        self.setColor(QPalette.ColorRole.BrightText,      self.RED)
+        self.setColor(QPalette.ColorRole.Link,            self.TERTIARY)
+        self.setColor(QPalette.ColorRole.Highlight,       self.TERTIARY)
+        self.setColor(QPalette.ColorRole.HighlightedText, self.BLACK)
 
     def set_stylesheet(self, app):
         """

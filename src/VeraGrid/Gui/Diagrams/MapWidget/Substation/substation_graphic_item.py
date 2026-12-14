@@ -4,11 +4,12 @@
 # SPDX-License-Identifier: MPL-2.0
 from __future__ import annotations
 import webbrowser
+import math
 from typing import List, TYPE_CHECKING, Tuple, Union
 from PySide6 import QtWidgets
 from PySide6.QtWidgets import QMenu, QGraphicsSceneContextMenuEvent, QGraphicsSceneMouseEvent, QGraphicsRectItem
 from PySide6.QtCore import Qt, QPointF
-from PySide6.QtGui import QBrush, QColor
+from PySide6.QtGui import QBrush, QColor, QPen
 from VeraGrid.Gui.Diagrams.MapWidget.Injections.map_static_generator_graphics import (StaticGenerator)
 from VeraGrid.Gui.Diagrams.MapWidget.Injections.map_external_grid_graphics import (ExternalGrid)
 from VeraGrid.Gui.Diagrams.MapWidget.Injections.map_battery_graphics import Battery
@@ -17,18 +18,20 @@ from VeraGrid.Gui.Diagrams.MapWidget.Injections.map_load_graphics import Load
 from VeraGrid.Gui.Diagrams.MapWidget.Branches.map_line_container import MapLineContainer
 from VeraGrid.Gui.Diagrams.MapWidget.Substation.node_template import NodeTemplate
 from VeraGrid.Gui.DeviceEditors.TemplateDeviceEditor.template_device_editor import TemplateDeviceEditor
-from VeraGrid.Gui.Diagrams.generic_graphics import GenericDiagramWidget
+from VeraGrid.Gui.Diagrams.generic_graphics import GenericDiagramWidget, DraggableLabelItem, ACTIVE
 from VeraGrid.Gui.gui_functions import add_menu_entry, translate_context_menu_text
 from VeraGrid.Gui.messages import yes_no_question, info_msg
-from VeraGrid.Gui.general_dialogues import InputNumberDialogue, CheckListDialogue
-from VeraGrid.Gui.dialog_lifecycle import exec_dialog_safely
+from VeraGrid.Gui.general_dialogues import InputNumberDialogue, CheckListDialogue, ElementsDialogue
+from VeraGrid.Gui.dialog_lifecycle import exec_dialog_safely, is_dialog_available
 from VeraGrid.Gui.object_model import ObjectsModel
 from VeraGrid.Gui.Diagrams.MapWidget.Substation.voltage_level_graphic_item import VoltageLevelGraphicItem
 from VeraGrid.Gui.Diagrams.SchematicWidget import schematic_widget
+from VeraGridEngine.Devices.Parents.editable_device import GCProp
 from VeraGridEngine.Devices.types import ALL_DEV_TYPES, INJECTION_DEVICE_TYPES, BRANCH_TYPES
 from VeraGridEngine.Devices.Substation.bus import Bus
 from VeraGridEngine.Devices import VoltageLevel
 from VeraGridEngine.Devices.Substation.substation import Substation
+from VeraGridEngine.Devices.Diagrams.map_location import MapLocation
 from VeraGridEngine.enumerations import DeviceType
 
 if TYPE_CHECKING:  # Only imports the below statements during type checking
@@ -108,6 +111,38 @@ class SubstationGraphicItem(NodeTemplate, QGraphicsRectItem):
         self.select_bus_dlg = None
         self._drag_offset: QPointF | None = None
 
+        # Keep names legible at all map zoom levels and save manual displacements.
+        self.label: DraggableLabelItem = DraggableLabelItem(self, moved_callback=self.save_label_offset)
+        self.label.setFlag(self.GraphicsItemFlag.ItemIgnoresTransformations, True)
+        self.label.setPlainText(self.api_object.name)
+        self.label.setDefaultTextColor(QColor(ACTIVE['text']))
+        self.label_background: QGraphicsRectItem = QGraphicsRectItem(self.label)
+        self.label_background.setFlag(self.GraphicsItemFlag.ItemStacksBehindParent, True)
+        self.label_background.setAcceptedMouseButtons(Qt.MouseButton.NoButton)
+        self.label_background.setPen(QPen(QColor(ACTIVE['text'])))
+        self.label_background.setBrush(QBrush(QColor(ACTIVE['background'])))
+        self.label_background.setRect(self.label.boundingRect())
+        location: MapLocation | None = self.editor.diagram.query_point(self.api_object)
+        if isinstance(location, MapLocation):
+            self.label.set_offset(QPointF(location.label_offset_x, location.label_offset_y))
+        else:
+            pass
+        self.label.setVisible(self.editor.diagram.show_substation_names)
+        self.label.set_anchor_position(self.rect().topRight())
+
+    def save_label_offset(self) -> None:
+        """Persist the label's manual displacement in this map diagram.
+
+        :return: None.
+        """
+        location: MapLocation | None = self.editor.diagram.query_point(self.api_object)
+        if isinstance(location, MapLocation):
+            offset: QPointF = self.label.get_offset()
+            location.label_offset_x = offset.x()
+            location.label_offset_y = offset.y()
+        else:
+            pass
+
     @property
     def color(self) -> QColor:
         """
@@ -173,9 +208,83 @@ class SubstationGraphicItem(NodeTemplate, QGraphicsRectItem):
             self._hosting_connections[key] = val
 
         for vl_graphic in se.voltage_level_graphics:
-            self.register_voltage_level(vl=vl_graphic.get_copy(new_parent=self))
+            copy: VoltageLevelGraphicItem = vl_graphic.get_copy(new_parent=self)
+            self.editor.graphics_manager.add_device(elm=vl_graphic.api_object, graphic=copy)
 
         self.sort_voltage_levels()
+
+    def resolve_merge_voltages(self, substations: list[Substation]) -> bool:
+        """Ask for missing voltages before changing any objects in a merge.
+
+        :param substations: Recipient and selected source substations.
+        :return: False if the user cancelled or the active circuit changed.
+        """
+        circuit = self.editor.circuit
+        diagram = self.editor.diagram
+        levels: list[VoltageLevel] = [level for level in circuit.voltage_levels if level.substation in substations]
+        buses: list[Bus] = [bus for bus in circuit.buses
+                            if bus.substation in substations or bus.voltage_level in levels]
+        level_values: dict[str, float] = dict()
+        bus_values: dict[str, float] = dict()
+        default_voltage: float = max(0.001, self.editor.gui.diagrams_tab.get_default_voltage())
+        for level in levels:
+            if not math.isfinite(level.Vnom) or level.Vnom <= 0.0:
+                associated: list[float] = [bus.Vnom for bus in buses if bus.voltage_level is level
+                                           and math.isfinite(bus.Vnom) and bus.Vnom > 0.0]
+                proposed: float = associated[0] if associated else default_voltage
+                value, accepted = QtWidgets.QInputDialog.getDouble(
+                    self.editor, self.tr('Missing nominal voltage'),
+                    self.tr('Nominal voltage for voltage level {0} at {1} (also updates its buses):').format(
+                        level.name, level.substation.name), proposed, 0.001, 1000000.0, 3)
+                if not accepted or not is_dialog_available(self.editor) or self.editor.circuit is not circuit or self.editor.diagram is not diagram:
+                    return False
+                else:
+                    level_values[level.idtag] = value
+            else:
+                pass
+        for bus in buses:
+            amended_level: float | None = (level_values.get(bus.voltage_level.idtag, None)
+                                           if bus.voltage_level is not None else None)
+            if amended_level is not None:
+                bus_values[bus.idtag] = amended_level
+            elif not math.isfinite(bus.Vnom) or bus.Vnom <= 0.0:
+                level_value: float | None = None
+                if bus.voltage_level is not None:
+                    level_value = level_values.get(bus.voltage_level.idtag, None)
+                    if level_value is None and math.isfinite(bus.voltage_level.Vnom) and bus.voltage_level.Vnom > 0.0:
+                        level_value = bus.voltage_level.Vnom
+                    else:
+                        pass
+                else:
+                    pass
+                if level_value is None:
+                    value, accepted = QtWidgets.QInputDialog.getDouble(
+                        self.editor, self.tr('Missing nominal voltage'),
+                        self.tr('Nominal voltage for bus {0}:').format(bus.name),
+                        default_voltage, 0.001, 1000000.0, 3)
+                    if not accepted or not is_dialog_available(self.editor) or self.editor.circuit is not circuit or self.editor.diagram is not diagram:
+                        return False
+                    else:
+                        level_value = value
+                else:
+                    pass
+                bus_values[bus.idtag] = level_value
+            else:
+                pass
+        # Commit only after every requested value has been accepted.
+        for level in levels:
+            value = level_values.get(level.idtag, None)
+            if value is not None:
+                level.Vnom = value
+            else:
+                pass
+        for bus in buses:
+            value = bus_values.get(bus.idtag, None)
+            if value is not None:
+                bus.Vnom = value
+            else:
+                pass
+        return True
 
     def set_size(self, r: float):
         """
@@ -199,6 +308,7 @@ class SubstationGraphicItem(NodeTemplate, QGraphicsRectItem):
 
             # Set the new rectangle with the updated dimensions
             self.setRect(new_x, new_y, r, r)
+            self.label.set_anchor_position(self.rect().topRight())
 
             # Resizing around the same center does not move the hosted endpoints.
             # Only trigger callbacks if a numeric drift moved the center.
@@ -259,6 +369,7 @@ class SubstationGraphicItem(NodeTemplate, QGraphicsRectItem):
             self.rect().width(),
             self.rect().height()
         )
+        self.label.set_anchor_position(self.rect().topRight())
 
         for vl in self.voltage_level_graphics:
             vl.center_on_substation()
@@ -328,6 +439,7 @@ class SubstationGraphicItem(NodeTemplate, QGraphicsRectItem):
         x = pos.x() - self.rect().width() / 2
         y = pos.y() - self.rect().height() / 2
         self.setRect(x, y, self.rect().width(), self.rect().height())
+        self.label.set_anchor_position(self.rect().topRight())
         self.set_callbacks(pos.x(), pos.y())
 
         for vl_graphics in self.voltage_level_graphics:
@@ -345,6 +457,7 @@ class SubstationGraphicItem(NodeTemplate, QGraphicsRectItem):
         width = self.rect().width()
         height = self.rect().height()
         self.setRect(x, y, width, height)
+        self.label.set_anchor_position(self.rect().topRight())
 
         xc = x + width / 2.0
         yc = y + height / 2.0
@@ -635,9 +748,6 @@ class SubstationGraphicItem(NodeTemplate, QGraphicsRectItem):
         :param voltage_levels: List of voltage levels associated with the substation
         :param dialog_title: Title for the dialog
         """
-        from VeraGrid.Gui.general_dialogues import ElementsDialogue
-        from VeraGridEngine.Devices.Parents.editable_device import GCProp
-
         # Combine all devices
         all_devices = devices + buses + voltage_levels
 
@@ -663,6 +773,7 @@ class SubstationGraphicItem(NodeTemplate, QGraphicsRectItem):
         # Replace the model with our custom one that only shows name, type, and idtag
         model = ObjectsModel(objects=all_devices,
                              time_index=None,
+                             scn_idx=0,
                              property_list=custom_props,
                              parent=dialog.objects_table,
                              editable=False)
@@ -710,6 +821,21 @@ class SubstationGraphicItem(NodeTemplate, QGraphicsRectItem):
         exec_dialog_safely(dialog=dlg)
 
         if dlg.is_accepted:
+            selected_graphics: list[SubstationGraphicItem] = [selected[i] for i in dlg.selected_indices
+                                                                if selected[i] is not self]
+            if not selected_graphics:
+                return
+            else:
+                pass
+            involved: list[Substation] = [self.api_object]
+            involved.extend(graphic.api_object for graphic in selected_graphics)
+            if not self.resolve_merge_voltages(involved):
+                return
+            else:
+                pass
+            self.sort_voltage_levels()
+            for graphic in selected_graphics:
+                graphic.sort_voltage_levels()
             selected_buses = []
             deleted_api_objs: List[Substation] = list()
 
@@ -819,14 +945,14 @@ class SubstationGraphicItem(NodeTemplate, QGraphicsRectItem):
                         diagram_widget = schematic_widget.SchematicWidget(
                             gui=self.editor.gui,
                             diagram=diagram,
-                            default_bus_voltage=self.editor.gui.ui.defaultBusVoltageSpinBox.value(),
-                            time_index=self.editor.gui.get_diagram_slider_index()
+                            default_bus_voltage=self.editor.diagram.default_bus_voltage,
+                            time_index=self.editor.get_time_index()
                         )
 
-                        self.editor.gui.add_diagram_widget_and_diagram(diagram_widget=diagram_widget,
+                        self.editor.gui.diagrams_tab.add_diagram_widget_and_diagram(diagram_widget=diagram_widget,
                                                                        diagram=diagram)
-                        self.editor.gui.set_diagrams_list_view()
-                        self.editor.gui.set_diagram_widget(widget=diagram_widget)
+                        self.editor.gui.diagrams_tab.set_diagrams_list_view()
+                        self.editor.gui.diagrams_tab.set_diagram_widget(widget=diagram_widget)
 
                 else:
                     self.editor.gui.show_info_toast(
@@ -982,7 +1108,7 @@ class SubstationGraphicItem(NodeTemplate, QGraphicsRectItem):
 
         :return:
         """
-        return self.editor.gui.select_buses_from_substation(substation=self.api_object)
+        return self.editor.gui.diagrams_tab.select_buses_from_substation(substation=self.api_object)
 
     def add_load(self, api_obj: Union[Load, None] = None):
         """
@@ -1077,6 +1203,26 @@ class SubstationGraphicItem(NodeTemplate, QGraphicsRectItem):
                 )
             else:
                 self.editor.gui.show_error_toast("Select only one bus")
+
+    def add_injection_by_type(self, device_type: DeviceType) -> None:
+        """
+        Add an injection device to this substation by device type.
+
+        :param device_type: Injection device type to add.
+        :return: None.
+        """
+        if device_type == DeviceType.LoadDevice:
+            self.add_load()
+        elif device_type == DeviceType.GeneratorDevice:
+            self.add_generator()
+        elif device_type == DeviceType.StaticGeneratorDevice:
+            self.add_static_generator()
+        elif device_type == DeviceType.BatteryDevice:
+            self.add_battery()
+        elif device_type == DeviceType.ExternalGridDevice:
+            self.add_external_grid()
+        else:
+            pass
 
     def edit(self) -> None:
         """

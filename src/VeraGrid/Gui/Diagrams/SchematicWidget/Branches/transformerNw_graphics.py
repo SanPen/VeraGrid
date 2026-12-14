@@ -11,7 +11,7 @@ from PySide6.QtCore import Qt, QPoint, QPointF
 from PySide6.QtGui import QPen, QCursor, QColor
 from PySide6.QtWidgets import QGraphicsItem, QGraphicsEllipseItem, QGraphicsRectItem, QMenu, QGraphicsSceneMouseEvent
 
-from VeraGrid.Gui.DeviceEditors.TemplateDeviceEditor.template_device_editor import TemplateDeviceEditor
+from VeraGrid.Gui.DeviceEditors.device_editor_factory import build_device_editor_dialog
 from VeraGrid.Gui.Diagrams.generic_graphics import ACTIVE, DEACTIVATED, GenericDiagramWidget
 from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.winding_graphics import WindingGraphicItem
 from VeraGrid.Gui.Diagrams.SchematicWidget.terminal_item import RoundTerminalItem
@@ -24,6 +24,7 @@ from VeraGridEngine.Devices.Substation.bus import Bus
 
 if TYPE_CHECKING:
     from VeraGrid.Gui.Diagrams.SchematicWidget.schematic_widget import SchematicWidget
+    from VeraGrid.Gui.OperatorsView.operator_schematic import OperatorSchematic
 
 
 class TransformerNWGraphicItem(GenericDiagramWidget, QGraphicsRectItem):
@@ -31,7 +32,7 @@ class TransformerNWGraphicItem(GenericDiagramWidget, QGraphicsRectItem):
     Graphic representation of an N-winding transformer around a central star bus.
     """
 
-    def __init__(self, editor: SchematicWidget,
+    def __init__(self, editor: SchematicWidget | OperatorSchematic,
                  elm: TransformerNW,
                  pos: QPoint = None,
                  parent=None,
@@ -122,11 +123,11 @@ class TransformerNWGraphicItem(GenericDiagramWidget, QGraphicsRectItem):
 
     def open_device_editor(self) -> bool:
         """
-        Open the generic device editor for this transformer.
+        Open the specialized device editor for this transformer.
 
         :return: ``True`` when the editor was opened.
         """
-        dialog = TemplateDeviceEditor(api_object=self.api_object, circuit=self.editor.circuit)
+        dialog = build_device_editor_dialog(api_object=self.api_object, circuit=self.editor.circuit)
         exec_dialog_safely(dialog=dialog)
         return True
 
@@ -198,6 +199,7 @@ class TransformerNWGraphicItem(GenericDiagramWidget, QGraphicsRectItem):
 
             add_menu_entry(menu=menu,
                            text=translate_context_menu_text("Active"),
+                           icon_path=":/Icons/icons/schematic_active.png",
                            function_ptr=self.enable_disable_toggle,
                            checkeable=True,
                            checked_value=self.api_object.active)

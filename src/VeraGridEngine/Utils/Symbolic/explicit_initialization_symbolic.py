@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 
-from typing import Callable, Dict, Iterator, List, Tuple, Union, Optional
+from typing import Callable, Dict, Iterator, List, MutableMapping, Tuple, Union, Optional
 import numpy as np
 import numba as nb
 import math
@@ -16,8 +16,9 @@ import warnings
 import scipy.sparse as sp
 import scipy.sparse.linalg as spla
 
-from collections import defaultdict, deque
+from collections import ChainMap, defaultdict, deque
 
+from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.enumerations import (
     EmtInitializationMethod,
     EmtInitializationStatus,
@@ -31,6 +32,7 @@ from VeraGridEngine.Utils.Symbolic.symbolic import (
     BinOp,
     Comparison,
     Var,
+    VarType,
     Const,
     Expr,
     find_vars_order,
@@ -46,6 +48,7 @@ from VeraGridEngine.Utils.procedural_logic import (
     GradientLimiterLogic,
     HardSaturationLogic,
     MovingAverageLogic,
+    PickupDropoffLogic,
     SampledValueLogic,
     TimeDelayLogic,
 )
@@ -143,6 +146,122 @@ class ExplicitInitializationResult:
             raise RuntimeError(self.message)
 
 
+class CircularInitializationReport:
+    """Problem-wide record of explicit initial values derived from a cycle-rejected default.
+
+    The explicit initializer rejects a direct algebraic assignment that would close a cycle and keeps the
+    work-vector default for that variable, so every value evaluated from it starts off the operating point
+    without notice. One report per RMS problem collects those values across the models initialized one after
+    another, warns at each successful commit (a later construction failure does not hide the warning) and
+    hands later models the values they must treat as roots.
+    """
+
+    __slots__ = ("_logger", "_held_values")
+
+    def __init__(self, logger: Logger | None) -> None:
+        """Bind the report to the problem's diagnostics.
+
+        :param logger: Problem logger; without one the report owns a logger and raises no Python warning.
+        :return: None.
+        """
+        self._logger: Logger = Logger() if logger is None else logger
+        # uid -> (committed, value). A cycle-rejected root was never written to any store: (False, None).
+        self._held_values: Dict[int, Tuple[bool, float | int | complex | None]] = dict()
+
+    def rebind_logger(self, logger: Logger) -> None:
+        """Send later warnings to the logger the problem resolved after construction started.
+
+        :param logger: Effective problem logger.
+        :return: None.
+        """
+        self._logger = logger
+
+    def held_values(self) -> Dict[int, Tuple[bool, float | int | complex | None]]:
+        """Values later explicit initializations must treat as derived from a default.
+
+        :return: uid -> (committed, committed value); (False, None) for a rejected root.
+        """
+        return self._held_values
+
+    def commit(self,
+               device_name: str,
+               marks: Dict[Var, Tuple[VarType | None, Tuple[Var, ...]]],
+               roots: set[int],
+               committed_values: Dict[int, float | int | complex | None]) -> None:
+        """Record one successful explicit initialization and warn about its marked values.
+
+        :param device_name: Device owning the initialized model.
+        :param marks: Marked entries with their kind (None for an init-only helper) and the variables reached.
+        :param roots: Rejected variables this initialization left in no store.
+        :param committed_values: Value committed for every entry this initialization evaluated.
+        :return: None.
+        """
+        uid: int
+        # A value evaluated again is decided by this initialization alone.
+        for uid in committed_values:
+            self._held_values.pop(uid, None)
+        for uid in roots:
+            self._held_values[uid] = (False, None)
+        others: List[str] = list()
+        var: Var
+        kind: VarType | None
+        reached: Tuple[Var, ...]
+        for var, (kind, reached) in marks.items():
+            self._held_values[var.uid] = (True, committed_values.get(var.uid, None))
+            if kind is VarType.State:
+                self._logger.add_warning(msg="Explicit initial value reads a cycle-rejected default",
+                                         device=device_name,
+                                         value=f"{var.name} <- {', '.join(item.name for item in reached)}")
+            else:
+                others.append(f"{'helper' if kind is None else kind.value} {var.name}")
+        if len(others) > 0:
+            self._logger.add_warning(msg="Explicit initial values derived from a cycle-rejected default",
+                                     device=device_name, value=", ".join(others))
+        else:
+            pass
+
+
+def _mark_circular_explicit_initialization(
+        # -------------------------------------------------------------------------
+    # Step 1: Resolve this device's internal initialization DAG first.
+    # Each dynamic device in a large grid (hundreds of machines/controllers)
+    # only couples to its own internal states and terminal bus measurements, so
+    # walking the DAG upfront tells us the exact ~20 symbols it actually reads.
+    # -------------------------------------------------------------------------
+    dic_total: Dict[Var, Union[Expr, Const]],
+        topo_order: List[Var],
+        init_event: Dict[Var, Union[Expr, Const]],
+        evaluated_event_uids: set[int],
+        roots: set[int],
+        kind_of: Callable[[Var], VarType | None],
+) -> Dict[Var, Tuple[VarType | None, Tuple[Var, ...]]]:
+    """Mark the evaluated entries that reach a root, in one pass over the topological order.
+
+    :param dic_total: Explicit initialization equations.
+    :param topo_order: Evaluation order of those equations.
+    :param init_event: Runtime-parameter entries of the graph.
+    :param evaluated_event_uids: Runtime parameters this initialization evaluates (not pre-resolved).
+    :param roots: Uids read at a default: rejected now or held from earlier initializations.
+    :param kind_of: Role of an entry (None for an init-only helper).
+    :return: Marked entry -> (kind, immediate root or marked variables it reads).
+    """
+    marks: Dict[Var, Tuple[VarType | None, Tuple[Var, ...]]] = dict()
+    tainted: set[int] = set(roots)
+    var: Var
+    for var in topo_order:
+        if var in init_event and var.uid not in evaluated_event_uids:
+            pass
+        else:
+            reached: Tuple[Var, ...] = tuple(dependency for dependency in find_vars_order(dic_total[var])
+                                             if dependency.uid in tainted and dependency.uid != var.uid)
+            if len(reached) > 0:
+                marks[var] = (kind_of(var), reached)
+                tainted.add(var.uid)
+            else:
+                pass
+    return marks
+
+
 def build_uid_bindings(
         eq: Union[Expr, Const],
         event_params_array: np.ndarray,
@@ -230,6 +349,39 @@ Works for both RMS and EMT simulations since the symbolic block is the same.
 
 
 
+def _collect_zero_over_zero(
+        candidate: Expr,
+        uid_bindings: Dict[int, float],
+        indeterminate_divisions: Dict[Expr, Expr],
+) -> None:
+    """
+    Collect evaluable nested ``0/0`` binary divisions into ``indeterminate_divisions``.
+
+    :param candidate: Symbolic sub-expression to inspect.
+    :param uid_bindings: Variable UID bindings for numeric evaluation.
+    :param indeterminate_divisions: Output mapping from ``0/0`` division nodes to ``Const(0.0)``.
+    :return: None.
+    """
+    if isinstance(candidate, BinOp):
+        _collect_zero_over_zero(candidate.left, uid_bindings, indeterminate_divisions)
+        _collect_zero_over_zero(candidate.right, uid_bindings, indeterminate_divisions)
+        if candidate.op == "/":
+            try:
+                numerator_value = candidate.left.eval_uid(uid_bindings)
+                denominator_value = candidate.right.eval_uid(uid_bindings)
+            except (ValueError, ZeroDivisionError):
+                pass
+            else:
+                if numerator_value == 0.0 and denominator_value == 0.0:
+                    indeterminate_divisions[candidate] = Const(0.0)
+                else:
+                    pass
+        else:
+            pass
+    else:
+        pass
+
+
 def evaluate_explicit_init_equation(
         eq: Union[Expr, Const],
         event_params_array: np.ndarray,
@@ -299,32 +451,7 @@ def evaluate_explicit_init_equation(
             ) from exc
         except ZeroDivisionError as exc:
             indeterminate_divisions: Dict[Expr, Expr] = dict()
-
-            def collect_zero_over_zero(candidate: Expr) -> None:
-                """Collect evaluable nested ``0/0`` binary divisions."""
-                if isinstance(candidate, BinOp):
-                    collect_zero_over_zero(candidate.left)
-                    collect_zero_over_zero(candidate.right)
-                    if candidate.op == "/":
-                        try:
-                            numerator_value = candidate.left.eval_uid(
-                                uid_bindings
-                            )
-                            denominator_value = candidate.right.eval_uid(
-                                uid_bindings
-                            )
-                        except (ValueError, ZeroDivisionError):
-                            pass
-                        else:
-                            if (
-                                    numerator_value == 0.0
-                                    and denominator_value == 0.0
-                            ):
-                                indeterminate_divisions[candidate] = Const(0.0)
-                            else:
-                                pass
-
-            collect_zero_over_zero(eq)
+            _collect_zero_over_zero(eq, uid_bindings, indeterminate_divisions)
             if len(indeterminate_divisions) > 0:
                 try:
                     return eq.subs(indeterminate_divisions).eval_uid(uid_bindings)
@@ -481,12 +608,13 @@ class RmsSingleEquationCompiler:
     Compile one self-implicit equation using the RMS JIT backend.
     """
 
-    __slots__ = ("_rms_compiler", "_func_name_prefix", "_counter")
+    __slots__ = ("_rms_compiler", "_func_name_prefix", "_counter", "_source_id")
 
     def __init__(
             self,
             rms_compiler: RMSCompiler,
             func_name_prefix: str = "equation",
+            source_id: str | None = None,
     ) -> None:
         """
         Build the RMS single-equation compiler wrapper.
@@ -495,12 +623,15 @@ class RmsSingleEquationCompiler:
         :type rms_compiler: RMSCompiler
         :param func_name_prefix: Prefix used for generated callable names.
         :type func_name_prefix: str
+        :param source_id: Content-derived identity of the owning block, if available.
+        :type source_id: str | None
         :return: None
         :rtype: None
         """
         self._rms_compiler: RMSCompiler = rms_compiler
         self._func_name_prefix: str = func_name_prefix
         self._counter: int = 0
+        self._source_id: str | None = source_id
 
     def compile_equation(
             self,
@@ -519,8 +650,14 @@ class RmsSingleEquationCompiler:
             raise TypeError("Self-implicit initialization requires a symbolic expression, not a constant")
         else:
             func_name: str = f"{self._func_name_prefix}_{self._counter}"
+            equation_source_id: str | None = None
+            if self._source_id is not None:
+                equation_source_id = self._source_id + ":initialization:" + str(self._counter)
+            else:
+                pass
             self._counter += 1
-            compiled_eq: Callable[[np.ndarray, np.ndarray, np.ndarray, np.ndarray], np.ndarray] = self._rms_compiler.compile_rhs([eq], func_name)
+            compiled_eq: Callable[[np.ndarray, np.ndarray, np.ndarray, np.ndarray], np.ndarray] = (
+                self._rms_compiler.compile_rhs([eq], func_name, [equation_source_id]))
             return compiled_eq
 
 
@@ -615,6 +752,22 @@ def _coerce_procedural_initial_expression(
         result = expression
     else:
         result = Const(float(expression))
+    # At startup the accepted and target clocks both denote the initial instant.
+    variables: list[Var] = result.get_vars()
+    target_time: Var | None = next((var for var in variables if var.name == 'glob_time'), None)
+    if target_time is not None:
+        substitutions: dict[Expr | str, Expr] = dict()
+        for variable in variables:
+            if variable.name == 'time':
+                substitutions[variable] = target_time
+            else:
+                pass
+        if substitutions:
+            result = result.subs(substitutions).simplify()
+        else:
+            pass
+    else:
+        pass
     return result
 
 
@@ -683,12 +836,12 @@ def apply_procedural_initializers(
 ) -> None:
     """Promote deterministic procedural startup values into the init graph.
 
-    Pure sampling, delay-history, gradient, saturation and startup-deterministic
-    latch entries all have a well-defined first value. Their outputs remain in
-    ``mode_dict`` at runtime, but their first value must participate in the same
-    dependency graph as ordinary initialization equations. Timed relay and
-    switching entries are deliberately excluded because their retained fallback
-    is part of their startup contract and is reconciled by the boundary updater.
+    Pure sampling, delay-history, gradient, saturation, zero-delay relays and
+    startup-deterministic latches have a well-defined first value. Their outputs
+    remain in ``mode_dict`` at runtime, but their first value participates in the
+    same dependency graph as ordinary initialization equations. Delayed relays
+    and switching entries retain their declared startup fallback until the
+    boundary updater advances their state.
 
     :param mdl: Symbolic block whose procedural entries are inspected.
     :param init_event: Runtime initialization equations updated in place.
@@ -704,6 +857,21 @@ def apply_procedural_initializers(
             source_expression = _coerce_procedural_initial_expression(
                 expression=procedural_entry.source_expr,
             )
+        elif isinstance(procedural_entry, PickupDropoffLogic):
+            output_var_name = procedural_entry.output_var_name
+            output_var_uid = procedural_entry.output_var_uid
+            pickup_start: Expr = _coerce_procedural_initial_expression(
+                procedural_entry.pickup_delay_expr).simplify()
+            drop_start: Expr = _coerce_procedural_initial_expression(
+                procedural_entry.drop_delay_expr).simplify()
+            if (isinstance(pickup_start, Const) and pickup_start.value == 0.0
+                    and isinstance(drop_start, Const) and drop_start.value == 0.0):
+                # A zero-delay relay is memoryless at startup. Its Boolean
+                # input must participate in initialization just like a sample.
+                source_expression = _coerce_procedural_boolean_initial_expression(
+                    procedural_entry.bool_expr)
+            else:
+                source_expression = None
         elif isinstance(procedural_entry, FixedSampleLogic):
             output_var_name = procedural_entry.output_var_name
             output_var_uid = None
@@ -848,11 +1016,39 @@ def collect_direct_algebraic_initializers(
         )
 
 
+def get_memoized_expression_vars(
+        expression: Union[Expr, Const],
+        expression_vars_memo: Dict[int, Tuple[Union[Expr, Const], List[Var]]],
+) -> List[Var]:
+    """Return the variables of one expression, walking each expression once per graph build.
+
+    The dependency checks of one initialization graph inspect the same
+    equation objects many times. Symbolic expressions are immutable, so the
+    variables found by the first walk remain valid for the whole build.
+
+    :param expression: Initialization equation or direct assignment to inspect.
+    :param expression_vars_memo: Build-owned memo indexed by object identity. Each
+        entry keeps its expression alive, so an identity cannot be reused by
+        another object while the memo exists.
+    :return: Variables of ``expression`` in discovery order. Callers must not mutate it.
+    """
+    memo_entry: Tuple[Union[Expr, Const], List[Var]] | None = expression_vars_memo.get(id(expression), None)
+    if memo_entry is None:
+        # First inspection of this object: walk it and retain the object with
+        # its variables so the identity key stays unique.
+        expression_vars: List[Var] = get_expression_vars(expression)
+        expression_vars_memo[id(expression)] = (expression, expression_vars)
+        return expression_vars
+    else:
+        return memo_entry[1]
+
+
 def initialization_dependency_reaches_uid(
         start_var: Var,
         target_uid: int,
         init_vars: Dict[Var, Union[Expr, Const]],
         visited_uids: set[int],
+        expression_vars_memo: Dict[int, Tuple[Union[Expr, Const], List[Var]]],
 ) -> bool:
     """Check whether one initialization dependency reaches a target variable.
 
@@ -865,6 +1061,7 @@ def initialization_dependency_reaches_uid(
     :param target_uid: Candidate variable whose re-entry would close a cycle.
     :param init_vars: Candidate initialization equations indexed by target variable.
     :param visited_uids: Variable identities already inspected during this traversal.
+    :param expression_vars_memo: Build-owned memo of expression variables.
     :return: Whether the dependency chain reaches ``target_uid``.
     """
     if start_var.uid == target_uid:
@@ -892,12 +1089,13 @@ def initialization_dependency_reaches_uid(
         pass
 
     dependency_var: Var
-    for dependency_var in get_expression_vars(start_equation):
+    for dependency_var in get_memoized_expression_vars(start_equation, expression_vars_memo):
         if initialization_dependency_reaches_uid(
                 start_var=dependency_var,
                 target_uid=target_uid,
                 init_vars=init_vars,
                 visited_uids=visited_uids,
+                expression_vars_memo=expression_vars_memo,
         ):
             return True
         else:
@@ -910,12 +1108,16 @@ def add_direct_algebraic_init_dependencies(
         init_vars: Dict[Var, Union[Expr, Const]],
         direct_initializers: Dict[Var, Expr],
         preserved_var_uids: set[int],
+        expression_vars_memo: Dict[int, Tuple[Union[Expr, Const], List[Var]]],
+        cycle_rejected_uids: Optional[set[int]] = None,
 ) -> None:
     """Add direct algebraic assignments required by initialization equations.
 
     :param init_vars: Unified explicit initialization equations, updated in place.
     :param direct_initializers: Available direct algebraic assignments.
     :param preserved_var_uids: Variables already seeded by an external operating point.
+    :param expression_vars_memo: Build-owned memo of expression variables.
+    :param cycle_rejected_uids: Optional set receiving every assignment rejected because it closes a cycle.
     :return: None.
     """
     dependency_added: bool = True
@@ -928,7 +1130,7 @@ def add_direct_algebraic_init_dependencies(
         current_eq: Union[Expr, Const]
         for current_eq in current_equations:
             dependency_var: Var
-            for dependency_var in get_expression_vars(current_eq):
+            for dependency_var in get_memoized_expression_vars(current_eq, expression_vars_memo):
                 if dependency_var in init_vars:
                     pass
                 else:
@@ -948,12 +1150,14 @@ def add_direct_algebraic_init_dependencies(
                             candidate_init_vars[dependency_var] = direct_eq
                             creates_cycle: bool = False
                             direct_dependency_var: Var
-                            for direct_dependency_var in get_expression_vars(direct_eq):
+                            for direct_dependency_var in get_memoized_expression_vars(direct_eq,
+                                                                                      expression_vars_memo):
                                 if initialization_dependency_reaches_uid(
                                         start_var=direct_dependency_var,
                                         target_uid=dependency_var.uid,
                                         init_vars=candidate_init_vars,
                                         visited_uids=set(),
+                                        expression_vars_memo=expression_vars_memo,
                                 ):
                                     creates_cycle = True
                                 else:
@@ -963,7 +1167,10 @@ def add_direct_algebraic_init_dependencies(
                                 # Keep the existing work-vector/PF seed as the
                                 # boundary value. Explicit declarations remain
                                 # authoritative over inferred DAE assignments.
-                                pass
+                                if cycle_rejected_uids is not None:
+                                    cycle_rejected_uids.add(dependency_var.uid)
+                                else:
+                                    pass
                             else:
                                 init_vars[dependency_var] = direct_eq
                                 dependency_added = True
@@ -974,6 +1181,8 @@ def add_resolvable_direct_algebraic_initializers(
         init_vars: Dict[Var, Union[Expr, Const]],
         direct_initializers: Dict[Var, Expr],
         preserved_var_uids: set[int],
+        expression_vars_memo: Dict[int, Tuple[Union[Expr, Const], List[Var]]],
+        cycle_rejected_uids: Optional[set[int]] = None,
 ) -> None:
     """Seed acyclic direct assignments downstream of known initial values.
 
@@ -993,6 +1202,8 @@ def add_resolvable_direct_algebraic_initializers(
     :param init_vars: Unified explicit initialization equations, updated in place.
     :param direct_initializers: Available direct algebraic assignments.
     :param preserved_var_uids: Variables seeded by an external operating point.
+    :param expression_vars_memo: Build-owned memo of expression variables.
+    :param cycle_rejected_uids: Optional set receiving every assignment rejected because it closes a cycle.
     :return: None.
     """
     runtime_var_uids: set[int] = set()
@@ -1019,7 +1230,7 @@ def add_resolvable_direct_algebraic_initializers(
             else:
                 unresolved_runtime_dependency: bool = False
                 dependency_var: Var
-                for dependency_var in get_expression_vars(target_expression):
+                for dependency_var in get_memoized_expression_vars(target_expression, expression_vars_memo):
                     if (
                             dependency_var.uid in runtime_var_uids
                             and dependency_var.uid not in resolved_uids
@@ -1037,19 +1248,23 @@ def add_resolvable_direct_algebraic_initializers(
                     candidate_init_vars[target_var] = target_expression
                     creates_cycle: bool = False
                     dependency_var: Var
-                    for dependency_var in get_expression_vars(target_expression):
+                    for dependency_var in get_memoized_expression_vars(target_expression, expression_vars_memo):
                         if initialization_dependency_reaches_uid(
                                 start_var=dependency_var,
                                 target_uid=target_var.uid,
                                 init_vars=candidate_init_vars,
                                 visited_uids=set(),
+                                expression_vars_memo=expression_vars_memo,
                         ):
                             creates_cycle = True
                         else:
                             pass
 
                     if creates_cycle:
-                        pass
+                        if cycle_rejected_uids is not None:
+                            cycle_rejected_uids.add(target_var.uid)
+                        else:
+                            pass
                     else:
                         init_vars[target_var] = target_expression
                         resolved_uids.add(target_var.uid)
@@ -1059,12 +1274,19 @@ def restore_seeded_equipment_boundaries(
         mdl: Block,
         init_vars: Dict[Var, Union[Expr, Const]],
         preserved_uids: set[int],
+        expression_vars_memo: Dict[int, Tuple[Union[Expr, Const], List[Var]]],
 ) -> None:
     """Use an explicit physical seed to break a seeded algebraic identity cycle.
 
     Only a pair declared in ``post_init_seed_eqs`` qualifies: the seed depends
     on a power-flow output, while that output's initializer depends on the
     seeded variable. Unrelated cycles remain errors in the dependency graph.
+
+    :param mdl: Symbolic block whose equipment boundaries are inspected.
+    :param init_vars: Unified explicit initialization equations, updated in place.
+    :param preserved_uids: Variables seeded by an external operating point.
+    :param expression_vars_memo: Build-owned memo of expression variables.
+    :return: None.
     """
     for block in mdl.get_all_blocks():
         for output_var in block.external_mapping.values():
@@ -1076,7 +1298,7 @@ def restore_seeded_equipment_boundaries(
             )
             if output_init is None:
                 continue
-            output_dependencies = get_expression_vars(output_init)
+            output_dependencies = get_memoized_expression_vars(output_init, expression_vars_memo)
             for seed_var, seed_expr in block.post_init_seed_eqs.items():
                 if not any(
                     initialization_dependency_reaches_uid(
@@ -1084,11 +1306,13 @@ def restore_seeded_equipment_boundaries(
                         target_uid=seed_var.uid,
                         init_vars=init_vars,
                         visited_uids=set(),
+                        expression_vars_memo=expression_vars_memo,
                     )
                     for dependency in output_dependencies
                 ):
                     continue
-                if output_var.uid not in {var.uid for var in get_expression_vars(seed_expr)}:
+                if output_var.uid not in {var.uid for var in get_memoized_expression_vars(seed_expr,
+                                                                                          expression_vars_memo)}:
                     continue
                 for init_var in list(init_vars):
                     if init_var.uid in (output_var.uid, seed_var.uid):
@@ -1100,6 +1324,7 @@ def restore_seeded_equipment_boundaries(
 def build_explicit_init_graph(
         mdl: Block,
         preserved_var_uids: Optional[set[int]] = None,
+        cycle_rejected_uids: Optional[set[int]] = None,
 ) -> Tuple[Dict[Var, Union[Expr, Const]], Dict[Var, List[Var]], List[Var], Dict[Var, Union[Expr, Const]]]:
     """
     Build the unified dependency graph used by the explicit initializer.
@@ -1108,6 +1333,8 @@ def build_explicit_init_graph(
     :type mdl: Block
     :param preserved_var_uids: Optional externally seeded variables that direct
         algebraic assignments must consume without replacing.
+    :param cycle_rejected_uids: Optional set receiving every direct assignment
+        either cycle guard rejects.
     :return: Unified equation dictionary, dependency map, and topological order.
     :rtype: Tuple[Dict[Var, Union[Expr, Const]], Dict[Var, List[Var]], List[Var]]
     :raises RuntimeError: If a cross-variable cycle is detected.
@@ -1120,8 +1347,11 @@ def build_explicit_init_graph(
         preserved_uids: set[int] = set()
     else:
         preserved_uids = set(preserved_var_uids)
+    # Symbolic equations are immutable during this build, so every dependency
+    # check below shares one walk per expression object.
+    expression_vars_memo: Dict[int, Tuple[Union[Expr, Const], List[Var]]] = dict()
     build_init_dict(mdl, init_vars, init_event)
-    restore_seeded_equipment_boundaries(mdl, init_vars, preserved_uids)
+    restore_seeded_equipment_boundaries(mdl, init_vars, preserved_uids, expression_vars_memo)
     apply_procedural_initializers(
         mdl=mdl,
         init_event=init_event,
@@ -1141,25 +1371,86 @@ def build_explicit_init_graph(
         mdl=mdl,
         direct_initializers=direct_initializers,
     )
+    # A declared inc(output) can seed the private memory behind a direct
+    # output alias. Keep this startup value consistent on both sides.
+    retained_output_uids: set[int] = set()
+    startup_block: Block
+    startup_logic: ProceduralLogicBase
+    for startup_block in mdl.get_all_blocks():
+        for startup_logic in startup_block.procedural_logic:
+            if (
+                    isinstance(startup_logic, PickupDropoffLogic)
+                    or (isinstance(startup_logic, SampledValueLogic) and startup_logic.retain_until_accepted)
+            ) and startup_logic.output_var_uid is not None:
+                retained_output_uids.add(startup_logic.output_var_uid)
+            else:
+                pass
+    relay_target: Var
+    relay_expression: Expr
+    for relay_target, relay_expression in direct_initializers.items():
+        declared_start: Expr | Const | None = init_vars.get(relay_target, None)
+        if (isinstance(relay_expression, Var) and relay_expression.uid in retained_output_uids
+                and relay_expression.uid not in preserved_uids
+                and declared_start is not None
+                and not (isinstance(declared_start, Const) and declared_start.value is None)):
+            relay_start_is_cyclic: bool = any(
+                initialization_dependency_reaches_uid(
+                    variable, relay_expression.uid, init_vars, set(), expression_vars_memo)
+                for variable in get_memoized_expression_vars(declared_start, expression_vars_memo))
+            if relay_start_is_cyclic:
+                pass
+            else:
+                init_vars[relay_expression] = declared_start
+                init_event[relay_expression] = declared_start
+        else:
+            pass
+
+    # Startup selectors can make a runtime feedback path inactive. Reduce
+    # assignments with declared literal startup values before discovering their
+    # dependencies; otherwise lastvalue(output) falsely closes that inactive loop.
+    startup_constants: Dict[Var, Expr] = dict()
+    startup_variable: Var
+    startup_expression: Expr | Const
+    for startup_variable, startup_expression in init_vars.items():
+        if (isinstance(startup_expression, Const) and startup_expression.value is not None
+                and startup_variable.uid not in preserved_uids):
+            startup_constants[startup_variable] = startup_expression
+        else:
+            pass
+    for startup_variable, startup_expression in direct_initializers.items():
+        reduced_expression: Expr = startup_expression.subs(startup_constants).simplify()
+        reduced_uids: set[int] = set(
+            variable.uid for variable in get_memoized_expression_vars(reduced_expression, expression_vars_memo))
+        inactive_dependency_removed: bool = any(
+            variable not in startup_constants and variable.uid not in reduced_uids
+            for variable in get_memoized_expression_vars(startup_expression, expression_vars_memo))
+        if inactive_dependency_removed:
+            direct_initializers[startup_variable] = reduced_expression
+        else:
+            pass
     add_direct_algebraic_init_dependencies(
         init_vars=init_vars,
         direct_initializers=direct_initializers,
         preserved_var_uids=preserved_uids,
+        expression_vars_memo=expression_vars_memo,
+        cycle_rejected_uids=cycle_rejected_uids,
     )
     add_resolvable_direct_algebraic_initializers(
         mdl=mdl,
         init_vars=init_vars,
         direct_initializers=direct_initializers,
         preserved_var_uids=preserved_uids,
+        expression_vars_memo=expression_vars_memo,
+        cycle_rejected_uids=cycle_rejected_uids,
     )
-    restore_seeded_equipment_boundaries(mdl, init_vars, preserved_uids)
+    restore_seeded_equipment_boundaries(mdl, init_vars, preserved_uids, expression_vars_memo)
 
     graph: Dict[Var, List[Var]] = defaultdict(list)
     in_degree: Dict[Var, int] = defaultdict(int)
     dependencies: Dict[Var, List[Var]] = dict()
 
     for var, eq in init_vars.items():
-        vars_in_eq: List[Var] = get_expression_vars(eq)
+        vars_in_eq: List[Var] = get_memoized_expression_vars(eq, expression_vars_memo)
         deps: List[Var] = list()
 
         for dep in vars_in_eq:
@@ -1273,6 +1564,7 @@ def build_symbolic_vector_single_equation_compiler(
 def build_rms_single_equation_compiler(
         rms_compiler: RMSCompiler,
         func_name_prefix: str = "equation",
+        source_id: str | None = None,
 ) -> RmsSingleEquationCompiler:
     """
     Build the RMS single-equation compiler wrapper.
@@ -1281,12 +1573,15 @@ def build_rms_single_equation_compiler(
     :type rms_compiler: RMSCompiler
     :param func_name_prefix: Prefix used to name generated callables.
     :type func_name_prefix: str
+    :param source_id: Content-derived identity of the owning block, if available.
+    :type source_id: str | None
     :return: Wrapper object compiling one equation to the common four-array signature.
     :rtype: RmsSingleEquationCompiler
     """
     compiler_wrapper: RmsSingleEquationCompiler = RmsSingleEquationCompiler(
         rms_compiler=rms_compiler,
         func_name_prefix=func_name_prefix,
+        source_id=source_id,
     )
     return compiler_wrapper
 
@@ -1507,6 +1802,106 @@ def build_explicit_external_uid_values(
     return external_uid_values
 
 
+def seed_unresolved_state_output_identities(
+        mdl: Block,
+        declared_initializers: Dict[Var, Union[Expr, Const]],
+        initial_seeds: Dict[int, float | int | complex | None],
+        resolved_values: Dict[int, float],
+) -> Dict[int, float]:
+    """Resolve an unseeded affine lag whose initial condition is an identity.
+
+    A declared ``inc(x)=y`` cannot determine x when the active output law is
+    ``y=x``. Only in that case, and without an external y seed, use the
+    differential equation's affine equilibrium to seed y. This retains the
+    declared initializer and leaves integrators and genuine constraints alone.
+
+    :param mdl: Complete equipment hierarchy after explicit evaluation.
+    :param declared_initializers: Actual initialization graph, before evaluation.
+    :param initial_seeds: Caller-supplied operating point, before this pass.
+    :param resolved_values: Values actually resolved by this pass, without defaults.
+    :return: Missing output seeds needed to make identity initializers meaningful.
+    """
+    direct_assignments: Dict[Var, Expr] = dict()
+    collect_direct_algebraic_initializers(mdl, direct_assignments)
+    seeds: Dict[int, float] = dict()
+    owner: Block
+    state: Var
+    state_equation: Expr
+    for owner in mdl.get_all_blocks():
+        for state, state_equation in zip(owner.state_vars, owner.state_eqs):
+            initializer: Expr | Const | None = declared_initializers.get(state, None)
+            if (isinstance(initializer, Var)
+                    and initial_seeds.get(state.uid, None) is None
+                    and resolved_values.get(initializer.uid, None) is None):
+                output_equation: Expr | None = direct_assignments.get(initializer, None)
+                if output_equation is None:
+                    pass
+                else:
+                    # Check the active relation analytically in x. Other
+                    # operands must have real resolved startup values, rather
+                    # than the ones used to allocate the numerical work vector.
+                    try:
+                        output_slope: Expr = output_equation.diff(state).simplify()
+                        state_slope: Expr = state_equation.diff(state).simplify()
+                    except ValueError:
+                        output_slope = state
+                        state_slope = state
+                    affine: bool = not any(
+                        variable.uid == state.uid
+                        for expression in (output_slope, state_slope)
+                        for variable in expression.get_vars())
+                    if affine:
+                        zero_state: Dict[Var, Const] = dict(((state, Const(0.0)),))
+                        output_intercept: Expr = output_equation.subs(zero_state).simplify()
+                        state_intercept: Expr = state_equation.subs(zero_state).simplify()
+                        expressions: Tuple[Expr, ...] = (
+                            output_slope, output_intercept, state_slope, state_intercept)
+                        known: bool = all(
+                            resolved_values.get(variable.uid, None) is not None
+                            for expression in expressions for variable in expression.get_vars())
+                        if known:
+                            output_gain: float = float(output_slope.eval_uid(resolved_values))
+                            output_offset: float = float(output_intercept.eval_uid(resolved_values))
+                            state_gain: float = float(state_slope.eval_uid(resolved_values))
+                            state_offset: float = float(state_intercept.eval_uid(resolved_values))
+                            if (np.all(np.isfinite((output_gain, output_offset, state_gain, state_offset)))
+                                    and abs(output_gain - 1.0) <= 1.0e-12
+                                    and abs(output_offset) <= 1.0e-12 and state_gain != 0.0):
+                                # Seed the missing output, not a replacement
+                                # inc(): replay will propagate it through the
+                                # original initialization and sampled parameters.
+                                equilibrium: float = -state_offset / state_gain
+                                if np.isfinite(equilibrium):
+                                    seeds[initializer.uid] = equilibrium
+                                else:
+                                    pass
+                            else:
+                                pass
+                        else:
+                            pass
+                    else:
+                        pass
+            else:
+                pass
+    return seeds
+
+
+def _rollback_event_param_eqs(
+        event_parameters_eqs: List[Union[Expr, Const]],
+        saved_event_param_eqs: Dict[int, Union[Expr, Const]],
+) -> None:
+    """Restore only indices modified in ``event_parameters_eqs`` during an aborted block.
+
+    :param event_parameters_eqs: Event parameter equations list.
+    :param saved_event_param_eqs: Saved original expressions for modified indices.
+    :return: None.
+    """
+    eq_idx: int
+    old_eq: Union[Expr, Const]
+    for eq_idx, old_eq in saved_event_param_eqs.items():
+        event_parameters_eqs[eq_idx] = old_eq
+
+
 def init_explicit_common(
         mdl: Block,
         sys_vars: Dict[int, Var],
@@ -1526,6 +1921,8 @@ def init_explicit_common(
         external_uid_values: Optional[Dict[int, float]] = None,
         event_params_array_seed: np.ndarray | None = None,
         verbose: bool = False,
+        circular_init_report: CircularInitializationReport | None = None,
+        device_name: str = "",
 ) -> ExplicitInitializationResult:
     """
     Run the universal explicit initialization core shared by RMS and EMT flows.
@@ -1564,6 +1961,9 @@ def init_explicit_common(
     :type external_uid_values: Optional[Dict[int, float]]
     :param event_params_array_seed: Optional complete runtime-parameter seed vector.
     :type event_params_array_seed: np.ndarray | None
+    :param circular_init_report: Problem-wide report of values derived from a cycle-rejected default;
+        None (EMT, PseudoTransient branches) tracks nothing.
+    :param device_name: Device owning ``mdl``, named in the report's warnings.
     :param verbose: Print initialization progress.
     :type verbose: bool
     :return: Transactional explicit-initialization result. The caller-owned
@@ -1572,13 +1972,36 @@ def init_explicit_common(
     """
     _ = constant_parameters
 
-    # Resolve the complete block on local stores. A failed self-implicit
-    # equation must not leave earlier variables or runtime parameters partially
-    # committed to the problem.
-    working_init_guess: Dict[int, float | int | complex | None] = dict(init_guess)
-    working_diff_init_guess: Dict[int, float | int | complex | None] = dict(diff_init_guess)
-    working_event_param_init_dict: Dict[int, float | int | complex | None] = dict(event_param_init_dict)
-    working_event_parameters_eqs: List[Union[Expr, Const]] = list(event_parameters_eqs)
+    # -------------------------------------------------------------------------
+    # Step 1: Resolve this device's internal initialization DAG first.
+    # Each dynamic device in a large grid (hundreds of machines/controllers)
+    # only couples to its own internal states and terminal bus measurements, so
+    # walking the DAG upfront tells us the exact ~20 symbols it actually reads.
+    # -------------------------------------------------------------------------
+    dic_total: Dict[Var, Union[Expr, Const]]
+    dependencies: Dict[Var, List[Var]]
+    topo_order: List[Var]
+    init_event: Dict[Var, Union[Expr, Const]]
+    cycle_rejected_uids: set[int] | None = None if circular_init_report is None else set()
+    dic_total, dependencies, topo_order, init_event = build_explicit_init_graph(
+        mdl=mdl,
+        preserved_var_uids=set(init_guess.keys()),
+        cycle_rejected_uids=cycle_rejected_uids,
+    )
+
+    # -------------------------------------------------------------------------
+    # Step 2: Populate the system-wide work vectors only at the coordinates
+    # this device reads. The compiled equation evaluators expect global indices,
+    # but touching only this device's symbol footprint keeps grid assembly O(1)
+    # per device instead of scanning thousands of unrelated network variables.
+    # -------------------------------------------------------------------------
+    referenced_vars: set[Var] = set()
+    expr_item: Union[Expr, Const]
+    for expr_item in dic_total.values():
+        if isinstance(expr_item, Const):
+            pass
+        else:
+            referenced_vars.update(get_expression_vars(expr_item))
 
     # initialize array for model variables
     x: np.ndarray = np.ones(len(sys_vars))
@@ -1595,56 +2018,143 @@ def init_explicit_common(
         else:
             pass
 
-    # RMS problem assembly retains Const wrappers so symbolic ownership is not
-    # lost before compilation. Explicit evaluation consumes only concrete
-    # scalars, therefore materialize a fixed-size numeric view at this boundary.
     if isinstance(params_array, np.ndarray):
         numeric_params_array: np.ndarray = np.asarray(params_array, dtype=float)
     else:
         numeric_params_array = np.zeros(len(params_array), dtype=float)
-        parameter_index: int
-        parameter_value: Const
-        for parameter_index, parameter_value in enumerate(params_array):
-            if parameter_value.value is None:
-                parameter_name: str = constant_parameters[parameter_index].name
-                raise ValueError(
-                    f"Constant parameter '{parameter_name}' has no explicit initialization value"
-                )
+        ref_var: Var
+        for ref_var in referenced_vars:
+            param_idx: int | None = uid2idx_params.get(ref_var.uid, None)
+            if param_idx is not None:
+                parameter_value: Const = params_array[param_idx]
+                if parameter_value.value is None:
+                    raise ValueError(
+                        f"Constant parameter '{constant_parameters[param_idx].name}' has no explicit initialization value"
+                    )
+                else:
+                    numeric_params_array[param_idx] = float(parameter_value.value)
             else:
-                numeric_params_array[parameter_index] = float(parameter_value.value)
+                pass
 
     # Seed the working vectors with the guesses already assembled before the
-    # explicit stage. The problem relies on those PF-driven values and on previously
-    # resolved block values when evaluating downstream explicit equations.
-    uid: int
+    # explicit stage, touching only UIDs referenced by this device.
+    resolved_values: Dict[int, float] = dict()
+    ref_uid: int
     val: float | int | complex | None
-    for uid, val in working_init_guess.items():
-        if uid in uid2idx_vars:
-            x[uid2idx_vars[uid]] = val
+    for ref_var in referenced_vars:
+        ref_uid = ref_var.uid
+        var_idx: int | None = uid2idx_vars.get(ref_uid, None)
+        if var_idx is not None and ref_uid in init_guess:
+            val = init_guess[ref_uid]
+            x[var_idx] = val
+            if val is not None and not isinstance(val, complex):
+                resolved_values[ref_uid] = float(val)
+            else:
+                pass
+        else:
+            pass
+        diff_idx: int | None = uid2idx_diff.get(ref_uid, None)
+        if diff_idx is not None and ref_uid in diff_init_guess:
+            dx[diff_idx] = diff_init_guess[ref_uid]
+        else:
+            pass
+        ev_idx: int | None = uid2idx_event_params.get(ref_uid, None)
+        if ev_idx is not None and ref_uid in event_param_init_dict:
+            val = event_param_init_dict[ref_uid]
+            if val is not None:
+                event_params_array[ev_idx] = val
+                if not isinstance(val, complex):
+                    resolved_values[ref_uid] = float(val)
+                else:
+                    pass
+            else:
+                pass
+        else:
+            pass
+        param_idx_ref: int | None = uid2idx_params.get(ref_uid, None)
+        if param_idx_ref is not None:
+            resolved_values[ref_uid] = float(numeric_params_array[param_idx_ref])
+        else:
+            pass
+        if external_uid_values is not None and ref_uid in external_uid_values:
+            ext_val: float = external_uid_values[ref_uid]
+            if ext_val is not None and not isinstance(ext_val, complex):
+                resolved_values[ref_uid] = float(ext_val)
+            else:
+                pass
         else:
             pass
 
-    for uid, val in working_diff_init_guess.items():
-        if uid in uid2idx_diff:
-            dx[uid2idx_diff[uid]] = val
-        else:
-            pass
+    # -------------------------------------------------------------------------
+    # Step 3: Isolate uncommitted device writes behind ChainMap overlays.
+    # Explicit initialization must be atomic per device: if a self-implicit loop
+    # fails to converge, partial values cannot leak to downstream devices, and
+    # identity-detection needs the clean pre-device seeds before committing.
+    # -------------------------------------------------------------------------
+    delta_init_guess: Dict[int, float | int | complex | None] = dict()
+    delta_diff_init_guess: Dict[int, float | int | complex | None] = dict()
+    delta_event_param_init_dict: Dict[int, float | int | complex | None] = dict()
+    saved_event_param_eqs: Dict[int, Union[Expr, Const]] = dict()
+    working_init_guess: MutableMapping[int, float | int | complex | None] = ChainMap(delta_init_guess, init_guess)
+    working_diff_init_guess: MutableMapping[int, float | int | complex | None] = ChainMap(delta_diff_init_guess, diff_init_guess)
+    working_event_param_init_dict: MutableMapping[int, float | int | complex | None] = ChainMap(delta_event_param_init_dict, event_param_init_dict)
+    working_event_parameters_eqs: List[Union[Expr, Const]] = event_parameters_eqs
 
-    for uid, val in working_event_param_init_dict.items():
-        if uid in uid2idx_event_params and val is not None:
-            event_params_array[uid2idx_event_params[uid]] = val
-        else:
-            pass
+    # A runtime parameter with a resolved value is taken as is (see the loop below), not evaluated.
+    evaluated_event_uids: set[int] = set(
+        variable.uid for variable in init_event
+        if not (variable.uid in working_event_param_init_dict and working_event_param_init_dict[variable.uid] is not None))
+    circular_marks: Dict[Var, Tuple[VarType | None, Tuple[Var, ...]]] = dict()
+    new_root_uids: set[int] = set()
+    if circular_init_report is None:
+        pass
+    else:
+        graph_uids: set[int] = set(variable.uid for variable in dic_total)
+        event_uids: set[int] = set(variable.uid for variable in init_event)
+        evaluated_uids: set[int] = set(uid for uid in graph_uids
+                                       if uid in evaluated_event_uids or uid not in event_uids)
+        stores: Tuple[Dict[int, float | int | complex | None], ...] = (
+            working_init_guess, working_diff_init_guess, working_event_param_init_dict)
+        new_root_uids = set(uid for uid in cycle_rejected_uids
+                            if uid not in graph_uids and uid not in working_init_guess)
+        root_uids: set[int] = set(new_root_uids)
+        held_uid: int
+        committed: bool
+        held_value: float | int | complex | None
+        for held_uid, (committed, held_value) in circular_init_report.held_values().items():
+            stored: List[float | int | complex | None] = list(
+                store[held_uid] for store in stores if held_uid in store and store[held_uid] is not None)
+            if held_uid in evaluated_uids:
+                pass
+            elif not committed:
+                # A rejected root stops being one as soon as any store holds a value for it.
+                if len(stored) == 0:
+                    root_uids.add(held_uid)
+                else:
+                    pass
+            elif len(stored) == 0 or stored[0] == held_value:
+                # A different stored value is a legitimate later re-seed.
+                root_uids.add(held_uid)
+            else:
+                pass
+        state_uids: set[int] = set(variable.uid for owner in mdl.get_all_blocks() for variable in owner.state_vars)
 
+        def kind_of(variable: Var) -> VarType | None:
+            """Role of one initialization entry for the report."""
+            if variable.uid in state_uids:
+                return VarType.State
+            elif variable in init_event:
+                return VarType.Parameter
+            elif variable.uid in uid2idx_diff:
+                return VarType.Differential
+            elif variable.uid in uid2idx_vars:
+                return VarType.Algebraic
+            else:
+                return None
 
-    dic_total: Dict[Var, Union[Expr, Const]]
-    dependencies: Dict[Var, List[Var]]
-    topo_order: List[Var]
-    init_event: Dict[Var, Union[Expr, Const]]
-    dic_total, dependencies, topo_order, init_event = build_explicit_init_graph(
-        mdl=mdl,
-        preserved_var_uids=set(working_init_guess.keys()),
-    )
+        circular_marks = _mark_circular_explicit_initialization(
+            dic_total=dic_total, topo_order=topo_order, init_event=init_event,
+            evaluated_event_uids=evaluated_event_uids, roots=root_uids, kind_of=kind_of)
 
     result: float | int | complex | None
     var: Var
@@ -1670,11 +2180,16 @@ def init_explicit_common(
                     external_uid_values=external_uid_values,
                 )
             event_params_array[uid2idx_event_params[var.uid]] = result
+            ev_eq_idx: int = uid2idx_event_params[var.uid]
+            if ev_eq_idx not in saved_event_param_eqs:
+                saved_event_param_eqs[ev_eq_idx] = working_event_parameters_eqs[ev_eq_idx]
+            else:
+                pass
             store_resolved_event_parameter(
                 event_param=var,
                 event_params_init_dict=working_event_param_init_dict,
                 event_parameters_eqs=working_event_parameters_eqs,
-                event_eq_idx=uid2idx_event_params[var.uid],
+                event_eq_idx=ev_eq_idx,
                 result=result,
             )
 
@@ -1734,6 +2249,7 @@ def init_explicit_common(
                         x[target_idx] = result
                         working_init_guess[var.uid] = result
                     else:
+                        _rollback_event_param_eqs(working_event_parameters_eqs, saved_event_param_eqs)
                         failure_message: str = (
                             f"Self-implicit initialization did not converge for '{var.name}': "
                             f"status={self_implicit_result.status}, "
@@ -1764,6 +2280,7 @@ def init_explicit_common(
                         dx[target_idx] = result
                         working_diff_init_guess[var.uid] = result
                     else:
+                        _rollback_event_param_eqs(working_event_parameters_eqs, saved_event_param_eqs)
                         failure_message = (
                             f"Self-implicit initialization did not converge for '{var.name}': "
                             f"status={self_implicit_result.status}, "
@@ -1787,17 +2304,74 @@ def init_explicit_common(
                 pass
 
 
-    # Commit all problem-facing stores together only after every explicit
-    # equation has completed successfully.
-    init_guess.clear()
-    init_guess.update(working_init_guess)
-    diff_init_guess.clear()
-    diff_init_guess.update(working_diff_init_guess)
-    event_param_init_dict.clear()
-    event_param_init_dict.update(working_event_param_init_dict)
-    event_equation_index: int
-    for event_equation_index in range(len(event_parameters_eqs)):
-        event_parameters_eqs[event_equation_index] = working_event_parameters_eqs[event_equation_index]
+    # Propagate knowledge through the declared graph as well as values. A
+    # downstream expression evaluated from an unresolved work-vector entry
+    # must not qualify as evidence for another state's equilibrium.
+    for var in topo_order:
+        equation_known: bool = all(
+            dependency.uid in resolved_values or dependency.uid == var.uid
+            for dependency in get_expression_vars(dic_total[var]))
+        if equation_known:
+            val = (working_event_param_init_dict.get(var.uid, None) if var in init_event
+                   else working_init_guess.get(var.uid, None))
+            if val is not None and not isinstance(val, complex):
+                resolved_values[var.uid] = float(val)
+            else:
+                pass
+        else:
+            pass
+    identity_seeds: Dict[int, float] = seed_unresolved_state_output_identities(
+        mdl=mdl, declared_initializers=dic_total, initial_seeds=init_guess,
+        resolved_values=resolved_values)
+    if identity_seeds:
+        _rollback_event_param_eqs(working_event_parameters_eqs, saved_event_param_eqs)
+        replay_init_guess: Dict[int, float | int | complex | None] = dict(init_guess)
+        replay_init_guess.update(identity_seeds)
+        working_event_param_init_dict_copy: Dict[int, float | int | complex | None] = dict(event_param_init_dict)
+        working_event_parameters_eqs_copy: List[Union[Expr, Const]] = list(event_parameters_eqs)
+        working_diff_init_guess_copy: Dict[int, float | int | complex | None] = dict(diff_init_guess)
+        replay_result: ExplicitInitializationResult = init_explicit_common(
+            mdl=mdl, sys_vars=sys_vars, sys_diff_vars=sys_diff_vars,
+            variable_parameters=variable_parameters, event_parameters_eqs=working_event_parameters_eqs_copy,
+            constant_parameters=constant_parameters, init_guess=replay_init_guess,
+            event_param_init_dict=working_event_param_init_dict_copy, diff_init_guess=working_diff_init_guess_copy,
+            uid2idx_vars=uid2idx_vars, uid2idx_diff=uid2idx_diff, uid2idx_params=uid2idx_params,
+            uid2idx_event_params=uid2idx_event_params, params_array=params_array,
+            compile_single_equation=compile_single_equation, external_uid_values=external_uid_values,
+            event_params_array_seed=event_params_array_seed, verbose=verbose)
+        if replay_result.converged:
+            init_guess.clear()
+            init_guess.update(replay_result.init_guess)
+            diff_init_guess.clear()
+            diff_init_guess.update(replay_result.diff_init_guess)
+            event_param_init_dict.clear()
+            event_param_init_dict.update(working_event_param_init_dict_copy)
+            event_equation_index: int
+            for event_equation_index in range(len(event_parameters_eqs)):
+                event_parameters_eqs[event_equation_index] = working_event_parameters_eqs_copy[event_equation_index]
+        else:
+            return replay_result
+    else:
+        init_guess.update(delta_init_guess)
+        diff_init_guess.update(delta_diff_init_guess)
+        event_param_init_dict.update(delta_event_param_init_dict)
+
+    if circular_init_report is None:
+        pass
+    else:
+        committed_values: Dict[int, float | int | complex | None] = dict()
+        evaluated_var: Var
+        for evaluated_var in topo_order:
+            if evaluated_var in init_event and evaluated_var.uid not in evaluated_event_uids:
+                pass
+            elif evaluated_var in init_event:
+                committed_values[evaluated_var.uid] = working_event_param_init_dict.get(evaluated_var.uid, None)
+            elif evaluated_var.uid in uid2idx_diff:
+                committed_values[evaluated_var.uid] = working_diff_init_guess.get(evaluated_var.uid, None)
+            else:
+                committed_values[evaluated_var.uid] = working_init_guess.get(evaluated_var.uid, None)
+        circular_init_report.commit(device_name=device_name, marks=circular_marks, roots=new_root_uids,
+                                    committed_values=committed_values)
 
     return ExplicitInitializationResult(
         init_guess=init_guess,

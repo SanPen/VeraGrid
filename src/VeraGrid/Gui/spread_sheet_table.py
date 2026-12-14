@@ -550,9 +550,9 @@ class SpreadsheetTableView(QtWidgets.QTableView):
         """
         selection_model: QtCore.QItemSelectionModel | None = self.selectionModel()
         if selection_model is not None:
-            ranges: list[QtCore.QItemSelectionRange] = list(selection_model.selection())
-            if len(ranges) > 0:
-                return ranges[0]
+            selection: QtCore.QItemSelection = selection_model.selection()
+            if selection.count() > 0:
+                return selection.at(0)
             else:
                 return None
         else:
@@ -620,7 +620,7 @@ class SpreadsheetTableView(QtWidgets.QTableView):
 
         payload_bytes: QtCore.QByteArray = mime_data.data(self._INTERNAL_CLIPBOARD_MIME_TYPE)
         try:
-            payload: object = json.loads(bytes(payload_bytes).decode("utf-8"))
+            payload: object = json.loads(bytes(payload_bytes.data()).decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError):
             return None
 
@@ -835,16 +835,15 @@ class SpreadsheetTableView(QtWidgets.QTableView):
         changes: list[tuple[QtCore.QPersistentModelIndex, Any, Any]] = list()
 
         for row in range(top, bottom + 1):
-            if row == src.row():
-                continue
-            idx: QtCore.QModelIndex = model.index(row, src.column())
-            if model.flags(idx) & QtCore.Qt.ItemFlag.ItemIsEditable:
-                old_value: Any = model.data(idx, QtCore.Qt.ItemDataRole.EditRole)
-                if old_value is None:
-                    old_value = model.data(idx, QtCore.Qt.ItemDataRole.DisplayRole)
-                changes.append((QtCore.QPersistentModelIndex(idx), old_value, value))
-            else:
-                pass
+            if row != src.row():
+                idx: QtCore.QModelIndex = model.index(row, src.column())
+                if model.flags(idx) & QtCore.Qt.ItemFlag.ItemIsEditable:
+                    old_value: Any = model.data(idx, QtCore.Qt.ItemDataRole.EditRole)
+                    if old_value is None:
+                        old_value = model.data(idx, QtCore.Qt.ItemDataRole.DisplayRole)
+                    changes.append((QtCore.QPersistentModelIndex(idx), old_value, value))
+                else:
+                    pass
 
         if not changes:
             return

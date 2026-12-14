@@ -11,8 +11,8 @@ from VeraGridEngine.Templates.Rms.induction_machines.psse_cim_motor import (
     PsseCimMotorType,
     build_cim5_template,
     build_cim6_template,
-    build_cimw_psse_template,
-    default_psse_cim_motor_parameters,
-    build_psse_cim_motor_template,
+    build_cimw_motor_template,
+    default_cim_motor_parameters,
+    build_cim_motor_template,
     calculate_cimw_c0,
 )

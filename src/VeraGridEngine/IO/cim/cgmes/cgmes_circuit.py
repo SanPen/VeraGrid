@@ -5,6 +5,7 @@
 
 from typing import Dict, List, Set, Union, Tuple, Callable
 from enum import Enum, EnumMeta
+import xml.etree.ElementTree as ET
 import VeraGridEngine.IO.cim.cgmes.cgmes_assets.cgmes_2_4_15_assets as cgmes24
 import VeraGridEngine.IO.cim.cgmes.cgmes_assets.cgmes_3_0_0_assets as cgmes30
 from VeraGridEngine.IO.cim.cgmes.ncp.ncp_assets import NcpAssets
@@ -17,6 +18,7 @@ from VeraGridEngine.IO.cim.cgmes.dynamics.schema import DY_CLASS_DICT
 from VeraGridEngine.IO.cim.cgmes.cgmes_data_parser import CgmesDataParser
 from VeraGridEngine.IO.cim.cgmes.dynamics.assets import CgmesDynamicsAssets
 from VeraGridEngine.enumerations import CGMESVersions
+import pandas as pd
 
 
 class ReferenceIndex:
@@ -1038,6 +1040,118 @@ def is_valid_cgmes(cgmes_version) -> bool:
         return False
 
 
+def _find_xml_element_id(child: ET.Element) -> str:
+    """
+    Find the RDF identifier of a CGMES XML element.
+
+    :param child: XML element.
+    :return: Normalized RDF identifier.
+    """
+    obj_id: str = ''
+    for attr, value in child.attrib.items():
+        if 'about' in attr.lower() or 'resource' in attr.lower():
+            if ':' in value:
+                obj_id = value.split(':')[-1]
+            else:
+                obj_id = value
+        elif 'id' in attr.lower():
+            obj_id = value
+        else:
+            pass
+
+    return obj_id.replace('_', '').replace('#', '')
+
+
+def _find_xml_class_name(child: ET.Element) -> str:
+    """
+    Extract the CIM class name from an XML element tag.
+
+    :param child: XML element.
+    :return: CIM class name.
+    """
+    if '}' in child.tag:
+        class_name = child.tag.split('}')[-1]
+    else:
+        class_name = child.tag
+
+    if '.' in class_name:
+        class_name = class_name.split('.')[-1]
+    else:
+        pass
+
+    return class_name
+
+
+def _parse_xml_to_dict(xml_element: ET.Element) -> Dict[str, object]:
+    """
+    Parse an XML element subtree into nested CIM dictionaries.
+
+    :param xml_element: Root XML element.
+    :return: Nested dictionary representing the XML subtree.
+    """
+    result: Dict[str, object] = dict()
+
+    for child in xml_element:
+        obj_id = _find_xml_element_id(child)
+        class_name = _find_xml_class_name(child)
+
+        if len(child) > 0:
+            child_result = _parse_xml_to_dict(child)
+            objects_list = result.get(class_name, None)
+
+            if objects_list is None:
+                result[class_name] = {obj_id: child_result}
+            else:
+                objects_list[obj_id] = child_result
+        else:
+            if child.text is None:
+                result[class_name] = obj_id  # it is a resource id
+            else:
+                result[class_name] = child.text
+
+    return result
+
+
+def _merge_cim_data(A: Dict[str, Dict[str, Dict[str, str]]],
+                    B: Dict[str, Dict[str, Dict[str, str]]],
+                    logger: DataLogger) -> None:
+    """
+    Merge parsed CIM data dictionary ``B`` into ``A`` in place.
+
+    :param A: Target CIM data dictionary.
+    :param B: Source CIM data dictionary.
+    :param logger: Data logger for overwrite warnings.
+    :return: None.
+    """
+    for class_name_b, class_obj_dict_b in B.items():
+        class_obj_dict_a = A.get(class_name_b, None)
+
+        if class_obj_dict_a is None:
+            A[class_name_b] = class_obj_dict_b
+        else:
+            for rdfid, obj_b in class_obj_dict_b.items():
+                obj_a = class_obj_dict_a.get(rdfid, None)
+
+                if obj_a is None:
+                    class_obj_dict_a[rdfid] = obj_b
+                else:
+                    for prop_name, value_b in obj_b.items():
+                        value_a = obj_a.get(prop_name, None)
+
+                        if value_a is None:
+                            obj_a[prop_name] = value_b
+                        elif value_b != value_a:
+                            obj_a[prop_name] = value_b
+                            logger.add_warning("Overwriting value",
+                                               device=str(obj_a),
+                                               device_class=class_name_b,
+                                               device_property=prop_name,
+                                               value=value_b,
+                                               expected_value=value_a)
+                        else:
+                            pass
+
+
 class CgmesCircuit(BaseCircuit):
     """
     CgmesCircuit
@@ -1442,134 +1556,15 @@ class CgmesCircuit(BaseCircuit):
 
         xml_string = "".join(text_lines)
 
-        import xml.etree.ElementTree as ET
-
-        def find_id(child: ET.Element):
-            """
-            Try to find the ID of an element
-            :param child: XML element
-            :return: RDFID
-            """
-            obj_id = ''
-            for attr, value in child.attrib.items():
-                if 'about' in attr.lower() or 'resource' in attr.lower():
-                    if ':' in value:
-                        obj_id = value.split(':')[-1]
-                    else:
-                        obj_id = value
-                elif 'id' in attr.lower():
-                    obj_id = value
-
-            return obj_id.replace('_', '').replace('#', '')
-
-        def find_class_name(child: ET.Element):
-            """
-            Try to find the CIM class name
-            :param child: XML element
-            :return: class name
-            """
-            if '}' in child.tag:
-                class_name = child.tag.split('}')[-1]
-            else:
-                class_name = child.tag
-
-            if '.' in class_name:
-                class_name = class_name.split('.')[-1]
-
-            return class_name
-
-        def parse_xml_to_dict(xml_element: ET.Element):
-            """
-            Parse element into dictionary
-            :param xml_element: XML element
-            :return: Dictionary representing the XML
-            """
-            result = dict()
-
-            for child in xml_element:
-                # key = child.tag
-
-                obj_id = find_id(child)
-                class_name = find_class_name(child)
-
-                if len(child) > 0:
-                    child_result = parse_xml_to_dict(child)
-
-                    objects_list = result.get(class_name, None)
-
-                    if objects_list is None:
-                        result[class_name] = {obj_id: child_result}
-                    else:
-                        objects_list[obj_id] = child_result
-                else:
-                    if child.text is None:
-                        result[class_name] = obj_id  # it is a resource id
-                    else:
-                        result[class_name] = child.text
-
-            return result
-
-        def merge(A: Dict[str, Dict[str, Dict[str, str]]],
-                  B: Dict[str, Dict[str, Dict[str, str]]]):
-            """
-            Modify A using B
-            :param A: CIM data dictionary to be modified in-place
-            :param B: CIM data dictionary used to modify A
-            """
-            # for each category in B
-            for class_name_b, class_obj_dict_b in B.items():
-
-                class_obj_dict_a = A.get(class_name_b, None)
-
-                if class_obj_dict_a is None:
-                    # the category does not exist in A, just copy it from B
-                    A[class_name_b] = class_obj_dict_b
-
-                else:
-
-                    # for every object in the category from B
-                    for rdfid, obj_b in class_obj_dict_b.items():
-
-                        obj_a = class_obj_dict_a.get(rdfid, None)
-
-                        if obj_a is None:
-                            # the object in B does not exist in A, copy it
-                            class_obj_dict_a[rdfid] = obj_b
-                        else:
-                            # the object in B already has an entry in A, modify it
-
-                            # for each property
-                            for prop_name, value_b in obj_b.items():
-
-                                value_a = obj_a.get(prop_name, None)
-
-                                if value_a is None:
-                                    # the property does not exist in A, add it
-                                    obj_a[prop_name] = value_b
-                                else:
-                                    if value_b != value_a:
-                                        # the value exists in A, and the value in B is not None, add it
-                                        obj_a[prop_name] = value_b
-                                        self.logger.add_warning("Overwriting value",
-                                                                device=str(obj_a),
-                                                                device_class=class_name_b,
-                                                                device_property=prop_name,
-                                                                value=value_b,
-                                                                expected_value=value_a)
-                                    else:
-                                        # the assigning value from B is the same as the already stored in A
-                                        pass
-
         root = ET.fromstring(xml_string)
-        new_cim_data = parse_xml_to_dict(root)
-        merge(self.data, new_cim_data)
+        new_cim_data = _parse_xml_to_dict(root)
+        _merge_cim_data(self.data, new_cim_data, self.logger)
 
     def get_data_frames_dictionary(self):
         """
         Get dictionary of DataFrames
         :return: dictionary of DataFrames
         """
-        import pandas as pd
 
         dfs = dict()
         for class_name, elements in self.elements_by_type.items():
@@ -1584,7 +1579,6 @@ class CgmesCircuit(BaseCircuit):
         :param fname:
         :return:
         """
-        import pandas as pd
 
         if self.text_func is not None:
             self.text_func('Saving to excel')

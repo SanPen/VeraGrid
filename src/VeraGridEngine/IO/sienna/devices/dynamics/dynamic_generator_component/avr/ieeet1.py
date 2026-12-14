@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.min_max import SiennaMinMax
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
 
 class SiennaIEEET1(SiennaSchemaModel):
     """Expose every declared IEEET1 property through fixed slots."""
@@ -47,7 +49,6 @@ def parse_sienna_ieeet1(data: dict[str, Any]) -> SiennaIEEET1:
     :return: Typed IEEET1 object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
     return SiennaIEEET1(id=get_required_value(data, 'id', 'IEEET1'), Tr=get_required_value(data, 'Tr', 'IEEET1'), Ka=get_required_value(data, 'Ka', 'IEEET1'), Ta=get_required_value(data, 'Ta', 'IEEET1'), Vr_lim=parse_sienna_min_max(get_required_value(data, 'Vr_lim', 'IEEET1')), Ke=get_required_value(data, 'Ke', 'IEEET1'), Te=get_required_value(data, 'Te', 'IEEET1'), Kf=get_required_value(data, 'Kf', 'IEEET1'), Tf=get_required_value(data, 'Tf', 'IEEET1'), switch=get_required_value(data, 'switch', 'IEEET1'), E_sat=get_required_value(data, 'E_sat', 'IEEET1'), Se=get_required_value(data, 'Se', 'IEEET1'), V_ref=data.get('V_ref', None))
 
 def sienna_ieeet1_to_json(value: SiennaIEEET1) -> dict[str, Any]:
@@ -56,5 +57,4 @@ def sienna_ieeet1_to_json(value: SiennaIEEET1) -> dict[str, Any]:
     :param value: Typed IEEET1 object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
     return {'id': value.id, 'Tr': value.Tr, 'Ka': value.Ka, 'Ta': value.Ta, 'Vr_lim': sienna_min_max_to_json(value.Vr_lim), 'Ke': value.Ke, 'Te': value.Te, 'Kf': value.Kf, 'Tf': value.Tf, 'switch': value.switch, 'E_sat': value.E_sat, 'Se': value.Se, 'V_ref': value.V_ref}

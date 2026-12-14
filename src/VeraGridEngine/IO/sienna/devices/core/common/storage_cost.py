@@ -5,7 +5,7 @@
 """Statically typed Sienna StorageCost schema object."""
 
 from __future__ import annotations
-from VeraGridEngine.IO.sienna.devices.schema_object import SiennaSchemaModel
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind, SiennaSchemaModel
 
 from enum import Enum
 from typing import TYPE_CHECKING, Any
@@ -15,6 +15,12 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import SiennaCostCurve
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import parse_sienna_cost_curve
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind
+from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import sienna_cost_curve_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.charge_discharge import parse_sienna_charge_discharge
+from VeraGridEngine.IO.sienna.devices.core.common.charge_discharge import sienna_charge_discharge_to_json
+from VeraGridEngine.IO.sienna.devices.schema_object import try_parse_sienna_union, try_write_sienna_union
 
 class SiennaStorageCost(SiennaSchemaModel):
     """Expose every declared StorageCost property through fixed slots."""
@@ -43,10 +49,7 @@ def parse_sienna_storage_cost(data: dict[str, Any]) -> SiennaStorageCost:
     :return: Typed StorageCost object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import parse_sienna_cost_curve
-    from VeraGridEngine.IO.sienna.devices.schema_object import (SiennaObjectKind,
-                                                                parse_sienna_schema_union)
-    return SiennaStorageCost(cost_type=data.get('cost_type', None), charge_variable_cost=None if data.get('charge_variable_cost', None) is None else parse_sienna_cost_curve(data.get('charge_variable_cost', None)), discharge_variable_cost=None if data.get('discharge_variable_cost', None) is None else parse_sienna_cost_curve(data.get('discharge_variable_cost', None)), fixed=get_required_value(data, 'fixed', 'StorageCost'), shut_down=get_required_value(data, 'shut_down', 'StorageCost'), start_up=parse_sienna_schema_union((SiennaObjectKind.ChargeDischarge,), get_required_value(data, 'start_up', 'StorageCost')), energy_shortage_cost=data.get('energy_shortage_cost', None), energy_surplus_cost=data.get('energy_surplus_cost', None))
+    return SiennaStorageCost(cost_type=data.get('cost_type', None), charge_variable_cost=None if data.get('charge_variable_cost', None) is None else parse_sienna_cost_curve(data.get('charge_variable_cost', None)), discharge_variable_cost=None if data.get('discharge_variable_cost', None) is None else parse_sienna_cost_curve(data.get('discharge_variable_cost', None)), fixed=get_required_value(data, 'fixed', 'StorageCost'), shut_down=get_required_value(data, 'shut_down', 'StorageCost'), start_up=try_parse_sienna_union((parse_sienna_charge_discharge,), get_required_value(data, 'start_up', 'StorageCost')), energy_shortage_cost=data.get('energy_shortage_cost', None), energy_surplus_cost=data.get('energy_surplus_cost', None))
 
 def sienna_storage_cost_to_json(value: SiennaStorageCost) -> dict[str, Any]:
     """Write every StorageCost slot to explicit schema property names.
@@ -54,6 +57,4 @@ def sienna_storage_cost_to_json(value: SiennaStorageCost) -> dict[str, Any]:
     :param value: Typed StorageCost object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import sienna_cost_curve_to_json
-    from VeraGridEngine.IO.sienna.devices.writer_registry import write_sienna_schema_union
-    return {'cost_type': value.cost_type, 'charge_variable_cost': None if value.charge_variable_cost is None else sienna_cost_curve_to_json(value.charge_variable_cost), 'discharge_variable_cost': None if value.discharge_variable_cost is None else sienna_cost_curve_to_json(value.discharge_variable_cost), 'fixed': value.fixed, 'shut_down': value.shut_down, 'start_up': write_sienna_schema_union((SiennaObjectKind.ChargeDischarge,), value.start_up), 'energy_shortage_cost': value.energy_shortage_cost, 'energy_surplus_cost': value.energy_surplus_cost}
+    return {'cost_type': value.cost_type, 'charge_variable_cost': None if value.charge_variable_cost is None else sienna_cost_curve_to_json(value.charge_variable_cost), 'discharge_variable_cost': None if value.discharge_variable_cost is None else sienna_cost_curve_to_json(value.discharge_variable_cost), 'fixed': value.fixed, 'shut_down': value.shut_down, 'start_up': try_write_sienna_union((sienna_charge_discharge_to_json,), value.start_up), 'energy_shortage_cost': value.energy_shortage_cost, 'energy_surplus_cost': value.energy_surplus_cost}

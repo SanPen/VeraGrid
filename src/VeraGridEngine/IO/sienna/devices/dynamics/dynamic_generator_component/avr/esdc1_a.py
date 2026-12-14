@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.min_max import SiennaMinMax
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
 
 class SiennaESDC1A(SiennaSchemaModel):
     """Expose every declared ESDC1A property through fixed slots."""
@@ -49,7 +51,6 @@ def parse_sienna_esdc1_a(data: dict[str, Any]) -> SiennaESDC1A:
     :return: Typed ESDC1A object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
     return SiennaESDC1A(id=get_required_value(data, 'id', 'ESDC1A'), Tr=get_required_value(data, 'Tr', 'ESDC1A'), Ka=get_required_value(data, 'Ka', 'ESDC1A'), Ta=get_required_value(data, 'Ta', 'ESDC1A'), Tb=get_required_value(data, 'Tb', 'ESDC1A'), Tc=get_required_value(data, 'Tc', 'ESDC1A'), Vr_lim=parse_sienna_min_max(get_required_value(data, 'Vr_lim', 'ESDC1A')), Ke=get_required_value(data, 'Ke', 'ESDC1A'), Te=get_required_value(data, 'Te', 'ESDC1A'), Kf=get_required_value(data, 'Kf', 'ESDC1A'), Tf=get_required_value(data, 'Tf', 'ESDC1A'), switch=get_required_value(data, 'switch', 'ESDC1A'), E_sat=get_required_value(data, 'E_sat', 'ESDC1A'), Se=get_required_value(data, 'Se', 'ESDC1A'), V_ref=data.get('V_ref', None))
 
 def sienna_esdc1_a_to_json(value: SiennaESDC1A) -> dict[str, Any]:
@@ -58,5 +59,4 @@ def sienna_esdc1_a_to_json(value: SiennaESDC1A) -> dict[str, Any]:
     :param value: Typed ESDC1A object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
     return {'id': value.id, 'Tr': value.Tr, 'Ka': value.Ka, 'Ta': value.Ta, 'Tb': value.Tb, 'Tc': value.Tc, 'Vr_lim': sienna_min_max_to_json(value.Vr_lim), 'Ke': value.Ke, 'Te': value.Te, 'Kf': value.Kf, 'Tf': value.Tf, 'switch': value.switch, 'E_sat': value.E_sat, 'Se': value.Se, 'V_ref': value.V_ref}

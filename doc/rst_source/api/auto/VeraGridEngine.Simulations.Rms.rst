@@ -29,6 +29,14 @@ VeraGridEngine.Simulations.Rms.initialization\_rms module
    :show-inheritance:
    :undoc-members:
 
+VeraGridEngine.Simulations.Rms.jacobian\_assembler module
+---------------------------------------------------------
+
+.. automodule:: VeraGridEngine.Simulations.Rms.jacobian_assembler
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.Simulations.Rms.rms\_driver module
 -------------------------------------------------
 

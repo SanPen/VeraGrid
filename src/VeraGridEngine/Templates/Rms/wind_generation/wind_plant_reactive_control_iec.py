@@ -11,9 +11,7 @@ from typing import Sequence
 
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
-from VeraGridEngine.Templates.template_catalogue import (
-    _build_clipped_lookup_expression,
-)
+from VeraGridEngine.Templates.basic_block_runtime import build_clipped_lookup_expression
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
@@ -195,7 +193,7 @@ def build_wind_plant_reactive_control_i_e_c_template(
             ))
         else:
             pass
-        uq_reactive_power: Expr = _build_clipped_lookup_expression(
+        uq_reactive_power: Expr = build_clipped_lookup_expression(
             voltage_error, uq_curve_inputs, uq_curve_outputs,
         )
         filtered_uq_reactive_power: Var = model.lag(

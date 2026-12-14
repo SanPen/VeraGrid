@@ -220,6 +220,7 @@ def test_investments_driver_cancel_sets_base_flag_and_skips_objective() -> None:
         options=options,
         problem=problem,
         engine=EngineType.VeraGrid,
+        scn_idx=0,
     )
 
     driver.cancel()
@@ -248,6 +249,7 @@ def test_nsga3_does_not_copy_qt_signal_bound_cancel_checker() -> None:
         options=options,
         problem=problem,
         engine=EngineType.VeraGrid,
+        scn_idx=0,
     )
     thread: GcThread = GcThread(driver=driver)
     driver.initialize(max_iter=5)

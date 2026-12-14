@@ -1,0 +1,424 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.fmu.native_binary &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.fmu.native_binary</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.fmu.native_binary</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Validate native FMI binary selection before private staging.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">platform</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">PurePosixPath</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.Elements.inspection</span><span class="w"> </span><span class="kn">import</span> <span class="n">FmuInspectionReceipt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">FmiVersion</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_resolve_legacy_host_binary</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the FMI 1/2 binary directory and suffix for this process.</span>
+
+<span class="sd">    FMI 1 and FMI 2 use legacy platform-directory names whose bitness follows the host</span>
+<span class="sd">    process. The runtime intentionally fails closed on operating systems that</span>
+<span class="sd">    FMPy cannot load through the current VeraGrid integration.</span>
+
+<span class="sd">    :return: Pair containing the legacy platform directory and library suffix.</span>
+<span class="sd">    :raises RuntimeError: If the current operating system is not supported.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># Legacy FMI platform names encode process bitness rather than a CPU tuple.</span>
+    <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">maxsize</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">32</span><span class="p">:</span>
+        <span class="n">bitness</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;32&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">bitness</span> <span class="o">=</span> <span class="s2">&quot;64&quot;</span>
+
+    <span class="c1"># Resolve only the operating systems supported by the current native host.</span>
+    <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;win&quot;</span><span class="p">):</span>
+        <span class="n">platform_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;win</span><span class="si">{</span><span class="n">bitness</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">library_suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;.dll&quot;</span>
+    <span class="k">elif</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;linux&quot;</span><span class="p">):</span>
+        <span class="n">platform_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;linux</span><span class="si">{</span><span class="n">bitness</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">library_suffix</span> <span class="o">=</span> <span class="s2">&quot;.so&quot;</span>
+    <span class="k">elif</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s2">&quot;darwin&quot;</span><span class="p">:</span>
+        <span class="n">platform_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;darwin</span><span class="si">{</span><span class="n">bitness</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">library_suffix</span> <span class="o">=</span> <span class="s2">&quot;.dylib&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;FMI 1/2 runtime is not supported on host platform </span><span class="si">{</span><span class="n">sys</span><span class="o">.</span><span class="n">platform</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">platform_name</span><span class="p">,</span> <span class="n">library_suffix</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_resolve_fmi_three_binary_platform</span><span class="p">(</span>
+    <span class="n">machine_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">is_32_bit_process</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+    <span class="n">python_platform_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolve one FMI 3 binary platform from explicit process identity.</span>
+
+<span class="sd">    FMI 3 replaces legacy bitness folders with an architecture-system tuple.</span>
+<span class="sd">    Keeping the pure mapping separate from environment detection makes every</span>
+<span class="sd">    supported platform tuple verifiable on one development host.</span>
+
+<span class="sd">    :param machine_name: Machine spelling reported for the Python process.</span>
+<span class="sd">    :param is_32_bit_process: Whether the Python process uses a 32-bit ABI.</span>
+<span class="sd">    :param python_platform_name: Platform spelling reported by Python.</span>
+<span class="sd">    :return: Pair containing the FMI 3 platform tuple and library suffix.</span>
+<span class="sd">    :raises RuntimeError: If the process architecture or system is unsupported.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># Normalize the machine spelling reported by the standard library, then</span>
+    <span class="c1"># map only architectures supported by the current native host dependency.</span>
+    <span class="n">normalized_machine_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">machine_name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">normalized_machine_name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;aarch64&quot;</span><span class="p">,</span> <span class="s2">&quot;arm64&quot;</span><span class="p">):</span>
+        <span class="n">architecture_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;aarch64&quot;</span>
+    <span class="k">elif</span> <span class="n">normalized_machine_name</span> <span class="ow">in</span> <span class="p">(</span>
+        <span class="s2">&quot;amd64&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;i386&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;i686&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;x86&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;x86_64&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;x86pc&quot;</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="k">if</span> <span class="n">is_32_bit_process</span><span class="p">:</span>
+            <span class="n">architecture_name</span> <span class="o">=</span> <span class="s2">&quot;x86&quot;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">architecture_name</span> <span class="o">=</span> <span class="s2">&quot;x86_64&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+            <span class="s2">&quot;FMI 3 native binary preflight is not defined for host architecture &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">machine_name</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+
+    <span class="c1"># FMI 3 system names differ from the FMI 2 legacy directory prefixes.</span>
+    <span class="k">if</span> <span class="n">python_platform_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;win&quot;</span><span class="p">):</span>
+        <span class="n">system_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;windows&quot;</span>
+        <span class="n">library_suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;.dll&quot;</span>
+    <span class="k">elif</span> <span class="n">python_platform_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;linux&quot;</span><span class="p">):</span>
+        <span class="n">system_name</span> <span class="o">=</span> <span class="s2">&quot;linux&quot;</span>
+        <span class="n">library_suffix</span> <span class="o">=</span> <span class="s2">&quot;.so&quot;</span>
+    <span class="k">elif</span> <span class="n">python_platform_name</span> <span class="o">==</span> <span class="s2">&quot;darwin&quot;</span><span class="p">:</span>
+        <span class="n">system_name</span> <span class="o">=</span> <span class="s2">&quot;darwin&quot;</span>
+        <span class="n">library_suffix</span> <span class="o">=</span> <span class="s2">&quot;.dylib&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+            <span class="s2">&quot;FMI 3 native binary preflight is not defined for host platform &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">python_platform_name</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+
+    <span class="n">platform_tuple</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">architecture_name</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">system_name</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="k">return</span> <span class="n">platform_tuple</span><span class="p">,</span> <span class="n">library_suffix</span>
+
+
+<div class="viewcode-block" id="resolve_fmi_three_host_binary">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.native_binary.resolve_fmi_three_host_binary">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_fmi_three_host_binary</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the FMI 3 platform tuple and suffix for this Python process.</span>
+
+<span class="sd">    The architecture follows the Python process ABI so the selected library is</span>
+<span class="sd">    loadable by the current process rather than merely matching the host OS.</span>
+
+<span class="sd">    :return: Pair containing the FMI 3 platform tuple and library suffix.</span>
+<span class="sd">    :raises RuntimeError: If the process architecture or system is unsupported.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># Read the active process identity once, then delegate the standard mapping</span>
+    <span class="c1"># to the deterministic owner shared by local and cross-platform checks.</span>
+    <span class="n">machine_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">platform</span><span class="o">.</span><span class="n">machine</span><span class="p">()</span>
+    <span class="n">is_32_bit_process</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">maxsize</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">32</span>
+    <span class="k">return</span> <span class="n">_resolve_fmi_three_binary_platform</span><span class="p">(</span>
+        <span class="n">machine_name</span><span class="o">=</span><span class="n">machine_name</span><span class="p">,</span>
+        <span class="n">is_32_bit_process</span><span class="o">=</span><span class="n">is_32_bit_process</span><span class="p">,</span>
+        <span class="n">python_platform_name</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">platform</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_exact_native_binary</span><span class="p">(</span>
+    <span class="n">receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span><span class="p">,</span>
+    <span class="n">model_identifier</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">binary_platform_directory</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">library_suffix</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Require one exact interface library from the inspected FMU entries.</span>
+
+<span class="sd">    :param receipt: Bounded inspection receipt for the unchanged FMU source.</span>
+<span class="sd">    :param model_identifier: Interface model identifier declared by metadata.</span>
+<span class="sd">    :param binary_platform_directory: Version-specific current-host binary directory.</span>
+<span class="sd">    :param library_suffix: Native library suffix for the current system.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises RuntimeError: If no exact current-host library can be executed.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">expected_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">model_identifier</span><span class="si">}{</span><span class="n">library_suffix</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">expected_entry</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;binaries/</span><span class="si">{</span><span class="n">binary_platform_directory</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">expected_name</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">expected_parts</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;binaries&quot;</span><span class="p">,</span>
+        <span class="n">binary_platform_directory</span><span class="p">,</span>
+        <span class="n">expected_name</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Three exact components reject nested identifiers and noncanonical case.</span>
+    <span class="c1"># Other platform libraries and dependencies remain valid FMU content.</span>
+    <span class="n">matching_entry_found</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">binary_entry</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">binary_entry</span> <span class="ow">in</span> <span class="n">receipt</span><span class="o">.</span><span class="n">binary_entries</span><span class="p">:</span>
+        <span class="n">entry_parts</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">PurePosixPath</span><span class="p">(</span><span class="n">binary_entry</span><span class="p">)</span><span class="o">.</span><span class="n">parts</span>
+        <span class="k">if</span> <span class="n">entry_parts</span> <span class="o">==</span> <span class="n">expected_parts</span><span class="p">:</span>
+            <span class="n">matching_entry_found</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">matching_entry_found</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">receipt</span><span class="o">.</span><span class="n">get_contains_source_code</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;FMU has no </span><span class="si">{</span><span class="n">expected_entry</span><span class="si">}</span><span class="s2"> binary; source compilation is not connected&quot;</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;FMU does not contain the required current-host binary </span><span class="si">{</span><span class="n">expected_entry</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+
+
+<div class="viewcode-block" id="validate_fmi_two_native_binary">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.native_binary.validate_fmi_two_native_binary">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_fmi_two_native_binary</span><span class="p">(</span>
+    <span class="n">receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span><span class="p">,</span>
+    <span class="n">model_identifier</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Require the exact current-host FMI 2 library recorded by inspection.</span>
+
+<span class="sd">    Additional platform binaries and dependent libraries are accepted, but the</span>
+<span class="sd">    interface library itself must use the canonical root location and exact</span>
+<span class="sd">    case. Source-bearing FMUs are not compiled implicitly because compilation</span>
+<span class="sd">    requires a separate policy and toolchain contract.</span>
+
+<span class="sd">    :param receipt: Bounded inspection receipt for the unchanged FMU source.</span>
+<span class="sd">    :param model_identifier: FMI 2 interface model identifier from metadata.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises RuntimeError: If no exact current-host binary can be executed.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">platform_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">library_suffix</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">platform_name</span><span class="p">,</span> <span class="n">library_suffix</span> <span class="o">=</span> <span class="n">_resolve_legacy_host_binary</span><span class="p">()</span>
+    <span class="n">_validate_exact_native_binary</span><span class="p">(</span>
+        <span class="n">receipt</span><span class="o">=</span><span class="n">receipt</span><span class="p">,</span>
+        <span class="n">model_identifier</span><span class="o">=</span><span class="n">model_identifier</span><span class="p">,</span>
+        <span class="n">binary_platform_directory</span><span class="o">=</span><span class="n">platform_name</span><span class="p">,</span>
+        <span class="n">library_suffix</span><span class="o">=</span><span class="n">library_suffix</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="validate_fmi_three_native_binary">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.native_binary.validate_fmi_three_native_binary">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_fmi_three_native_binary</span><span class="p">(</span>
+    <span class="n">receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span><span class="p">,</span>
+    <span class="n">model_identifier</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Require the exact current-host FMI 3 library recorded by inspection.</span>
+
+<span class="sd">    The platform tuple, interface identifier, path depth, and case must match</span>
+<span class="sd">    the FMI 3 host contract exactly. Source-bearing FMUs fail closed because no</span>
+<span class="sd">    compiler or source-build policy is connected to the importer.</span>
+
+<span class="sd">    :param receipt: Bounded inspection receipt for the unchanged FMU source.</span>
+<span class="sd">    :param model_identifier: FMI 3 interface model identifier from metadata.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises RuntimeError: If no exact current-host binary can be executed.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">platform_tuple</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">library_suffix</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">platform_tuple</span><span class="p">,</span> <span class="n">library_suffix</span> <span class="o">=</span> <span class="n">resolve_fmi_three_host_binary</span><span class="p">()</span>
+    <span class="n">_validate_exact_native_binary</span><span class="p">(</span>
+        <span class="n">receipt</span><span class="o">=</span><span class="n">receipt</span><span class="p">,</span>
+        <span class="n">model_identifier</span><span class="o">=</span><span class="n">model_identifier</span><span class="p">,</span>
+        <span class="n">binary_platform_directory</span><span class="o">=</span><span class="n">platform_tuple</span><span class="p">,</span>
+        <span class="n">library_suffix</span><span class="o">=</span><span class="n">library_suffix</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="validate_native_binary">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.native_binary.validate_native_binary">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_native_binary</span><span class="p">(</span>
+    <span class="n">receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span><span class="p">,</span>
+    <span class="n">fmi_version_family</span><span class="p">:</span> <span class="n">FmiVersion</span><span class="p">,</span>
+    <span class="n">model_identifier</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate the current-host library using the declared FMI family.</span>
+
+<span class="sd">    :param receipt: Bounded inspection receipt for the unchanged FMU source.</span>
+<span class="sd">    :param fmi_version_family: Parsed FMI version family controlling layout.</span>
+<span class="sd">    :param model_identifier: Interface model identifier from parsed metadata.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises RuntimeError: If the FMI family has no native preflight contract.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># FMI 1 and FMI 2 share the standard legacy directory convention, while</span>
+    <span class="c1"># FMI 3 uses an architecture-system tuple.</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_1_0</span>
+        <span class="ow">or</span> <span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_2_0</span>
+    <span class="p">):</span>
+        <span class="n">platform_name</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="n">library_suffix</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="n">platform_name</span><span class="p">,</span> <span class="n">library_suffix</span> <span class="o">=</span> <span class="n">_resolve_legacy_host_binary</span><span class="p">()</span>
+        <span class="n">_validate_exact_native_binary</span><span class="p">(</span>
+            <span class="n">receipt</span><span class="o">=</span><span class="n">receipt</span><span class="p">,</span>
+            <span class="n">model_identifier</span><span class="o">=</span><span class="n">model_identifier</span><span class="p">,</span>
+            <span class="n">binary_platform_directory</span><span class="o">=</span><span class="n">platform_name</span><span class="p">,</span>
+            <span class="n">library_suffix</span><span class="o">=</span><span class="n">library_suffix</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">fmi_version_family</span> <span class="o">==</span> <span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_3_0</span><span class="p">:</span>
+            <span class="n">validate_fmi_three_native_binary</span><span class="p">(</span><span class="n">receipt</span><span class="p">,</span> <span class="n">model_identifier</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;FMI </span><span class="si">{</span><span class="n">fmi_version_family</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2"> native binary preflight is not supported&quot;</span>
+            <span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

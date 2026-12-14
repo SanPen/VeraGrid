@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: MPL-2.0
 from __future__ import annotations
 
-from typing import List, Any, Dict, Union, Tuple
+from typing import List, Any, Dict, Union, Tuple, TypeVar
 import pandas as pd
 import numpy as np
 import numpy.typing as npt
@@ -902,7 +902,10 @@ class CompressedJsonStruct:
         self.__data[i][j] = val
 
 
-class ListSet(list):
+_T = TypeVar("_T")
+
+
+class ListSet(List[_T]):
     """
     This is a class that behaves like a list except for the query "in" where it behaves like a set O(1)
     """
@@ -916,7 +919,7 @@ class ListSet(list):
         if iterable:
             self.extend(iterable)
 
-    def append(self, value: "Bus") -> None:
+    def append(self, value: _T) -> None:
         """Append an item to the list if it's not already present."""
         if value not in self._set:
             super().append(value)
@@ -992,22 +995,23 @@ class Vector:
 
     __slots__ = ("_data",)
 
-    def __init__(self, size=0, value=None):
+    def __init__(self, size: int = 0, value: Any = None) -> None:
         """
         Initialize vector with a given size and optional fill value.
         :param size: Size of the vector
-        :param value: Value to initilaize with:
-                      For immutable types (int, float, str, None), store directly.
+        :param value: Value to initialize with:
+                      For immutable types (int, float, str, None, bool), store directly.
                       For objects, store independent deep copies.
         """
+        self._data: List[Any]
         if isinstance(value, (int, float, str, type(None), bool)):
             self._data = [value] * size
-        elif isinstance(value, list):
-            self._data = [list()] * size
-        elif isinstance(value, set):
-            self._data = [set()] * size
-        elif isinstance(value, dict):
-            self._data = [dict()] * size
+        elif isinstance(value, list) and len(value) == 0:
+            self._data = [list() for _ in range(size)]
+        elif isinstance(value, set) and len(value) == 0:
+            self._data = [set() for _ in range(size)]
+        elif isinstance(value, dict) and len(value) == 0:
+            self._data = [dict() for _ in range(size)]
         else:
             self._data = [copy.deepcopy(value) for _ in range(size)]
 
@@ -1034,22 +1038,23 @@ class Vector:
         """Remove all elements."""
         self._data.clear()
 
-    def resize(self, new_size, value=None):
+    def resize(self, new_size: int, value: Any = None) -> None:
         """Resize the vector like in C++ std::vector."""
-        current_size = len(self._data)
+        current_size: int = len(self._data)
         if new_size < current_size:
             self._data = self._data[:new_size]
         else:
+            n_add: int = new_size - current_size
             if isinstance(value, (int, float, str, type(None), bool)):
-                self._data.extend([value] * (new_size - current_size))
-            elif isinstance(value, list):
-                self._data = [list()] * (new_size - current_size)
-            elif isinstance(value, set):
-                self._data = [set()] * (new_size - current_size)
-            elif isinstance(value, dict):
-                self._data = [dict()] * (new_size - current_size)
+                self._data.extend([value] * n_add)
+            elif isinstance(value, list) and len(value) == 0:
+                self._data.extend([list() for _ in range(n_add)])
+            elif isinstance(value, set) and len(value) == 0:
+                self._data.extend([set() for _ in range(n_add)])
+            elif isinstance(value, dict) and len(value) == 0:
+                self._data.extend([dict() for _ in range(n_add)])
             else:
-                self._data.extend(copy.deepcopy(value) for _ in range(new_size - current_size))
+                self._data.extend([copy.deepcopy(value) for _ in range(n_add)])
 
     def copy(self):
         """Return a deep copy of the vector."""

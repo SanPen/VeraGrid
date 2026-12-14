@@ -133,14 +133,15 @@ class FluidPath(PhysicalDevice):
         self._locations: LineLocations = LineLocations()
 
 
-    def copy(self):
+    def copy(self, forced_new_idtag: bool = False) -> 'FluidPath':
         """
         Make a deep copy of this object
+        :param forced_new_idtag: Generate a new idtag instead of preserving the existing one.
         :return: Copy of this object
         """
 
         # make a new instance (separated object in memory)
-        fluid_path = FluidPath()
+        fluid_path = FluidPath(idtag=None if forced_new_idtag else self.idtag)
 
         fluid_path.source = self.source
         fluid_path.target = self.target
@@ -192,13 +193,14 @@ class FluidPath(PhysicalDevice):
         else:
             raise TypeError(f"Unsupported fluid-path loss-factor profile: {type(val)!r}")
 
-    def get_loss_factor_at(self, t: int | None) -> float:
+    def get_loss_factor_at(self, t: int | None, scn_idx: int) -> float:
         """Get forward-flow loss at one snapshot.
 
         :param t: Snapshot index, or ``None`` for the scalar value.
+        :param scn_idx: Scenario index
         :return: Fraction of forward flow lost during transfer.
         """
-        return get_at(self.loss_factor, self.loss_factor_prof, t)
+        return get_at(self.loss_factor, self.loss_factor_prof, t, scn_idx)
 
     @property
     def locations(self) -> LineLocations:
@@ -311,13 +313,13 @@ class FluidPath(PhysicalDevice):
         else:
             raise TypeError(f"Unsupported fluid-path minimum-flow profile: {type(val)!r}")
 
-    def get_min_flow_at(self, t: int | None) -> float:
+    def get_min_flow_at(self, t: int | None, scn_idx: int) -> float:
         """Get minimum flow at one snapshot.
 
         :param t: Snapshot index, or ``None`` for the scalar value.
         :return: Minimum flow in m3/s.
         """
-        return get_at(self.min_flow, self.min_flow_prof, t)
+        return get_at(self.min_flow, self.min_flow_prof, t, scn_idx)
 
     @property
     def max_flow(self) -> float:
@@ -360,10 +362,10 @@ class FluidPath(PhysicalDevice):
         else:
             raise TypeError(f"Unsupported fluid-path maximum-flow profile: {type(val)!r}")
 
-    def get_max_flow_at(self, t: int | None) -> float:
+    def get_max_flow_at(self, t: int | None, scn_idx: int) -> float:
         """Get maximum flow at one snapshot.
 
         :param t: Snapshot index, or ``None`` for the scalar value.
         :return: Maximum flow in m3/s.
         """
-        return get_at(self.max_flow, self.max_flow_prof, t)
+        return get_at(self.max_flow, self.max_flow_prof, t, scn_idx)

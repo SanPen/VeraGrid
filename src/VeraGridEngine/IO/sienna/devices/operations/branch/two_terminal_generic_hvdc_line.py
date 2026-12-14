@@ -17,6 +17,14 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.unit_system import SiennaUnitSystem
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.loss_curve import parse_sienna_loss_curve
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import parse_sienna_operational_flow_limit
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
+from VeraGridEngine.IO.sienna.devices.core.common.loss_curve import sienna_loss_curve_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import sienna_operational_flow_limit_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
 
 class SiennaTwoTerminalGenericHVDCLine(SiennaSchemaModel):
     """Expose every declared TwoTerminalGenericHVDCLine property through fixed slots."""
@@ -51,10 +59,6 @@ def parse_sienna_two_terminal_generic_hvdc_line(data: dict[str, Any]) -> SiennaT
     :return: Typed TwoTerminalGenericHVDCLine object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.loss_curve import parse_sienna_loss_curve
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
-    from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import parse_sienna_operational_flow_limit
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
     return SiennaTwoTerminalGenericHVDCLine(id=get_required_value(data, 'id', 'TwoTerminalGenericHVDCLine'), name=get_required_value(data, 'name', 'TwoTerminalGenericHVDCLine'), available=get_required_value(data, 'available', 'TwoTerminalGenericHVDCLine'), active_power_flow=get_required_value(data, 'active_power_flow', 'TwoTerminalGenericHVDCLine'), arc=get_required_value(data, 'arc', 'TwoTerminalGenericHVDCLine'), rating=get_required_value(data, 'rating', 'TwoTerminalGenericHVDCLine'), rating_from=data.get('rating_from', None), rating_to=data.get('rating_to', None), operational_flow_limit=None if data.get('operational_flow_limit', None) is None else parse_sienna_operational_flow_limit(data.get('operational_flow_limit', None)), reactive_power_limits_from=parse_sienna_min_max(get_required_value(data, 'reactive_power_limits_from', 'TwoTerminalGenericHVDCLine')), reactive_power_limits_to=parse_sienna_min_max(get_required_value(data, 'reactive_power_limits_to', 'TwoTerminalGenericHVDCLine')), loss=None if data.get('loss', None) is None else parse_sienna_loss_curve(data.get('loss', None)), base_power=get_required_value(data, 'base_power', 'TwoTerminalGenericHVDCLine'), power_units=parse_sienna_unit_system(get_required_value(data, 'power_units', 'TwoTerminalGenericHVDCLine')))
 
 def sienna_two_terminal_generic_hvdc_line_to_json(value: SiennaTwoTerminalGenericHVDCLine) -> dict[str, Any]:
@@ -63,8 +67,4 @@ def sienna_two_terminal_generic_hvdc_line_to_json(value: SiennaTwoTerminalGeneri
     :param value: Typed TwoTerminalGenericHVDCLine object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.loss_curve import sienna_loss_curve_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import sienna_operational_flow_limit_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
     return {'id': value.id, 'name': value.name, 'available': value.available, 'active_power_flow': value.active_power_flow, 'arc': value.arc, 'rating': value.rating, 'rating_from': value.rating_from, 'rating_to': value.rating_to, 'operational_flow_limit': None if value.operational_flow_limit is None else sienna_operational_flow_limit_to_json(value.operational_flow_limit), 'reactive_power_limits_from': sienna_min_max_to_json(value.reactive_power_limits_from), 'reactive_power_limits_to': sienna_min_max_to_json(value.reactive_power_limits_to), 'loss': None if value.loss is None else sienna_loss_curve_to_json(value.loss), 'base_power': value.base_power, 'power_units': sienna_unit_system_to_json(value.power_units)}

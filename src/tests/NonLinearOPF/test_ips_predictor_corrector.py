@@ -27,7 +27,7 @@ def test_nr_pc_case9_converges_at_benchmark_tolerance():
         ips_iterations=100,
         verbose=0,
     )
-    res = run_nonlinear_opf(grid=grid, t_idx=None, opf_options=opf_options)
+    res = run_nonlinear_opf(grid=grid, t_idx=None, opf_options=opf_options, scn_idx=0)
 
     assert res.converged
     assert np.allclose(res.Pg, [0.897986, 1.343206, 0.941874], atol=1e-3)

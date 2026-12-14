@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome to VeraGrid’s documentation! &mdash; VeraGrid 6.7.12 documentation</title>
+  <title>Welcome to VeraGrid’s documentation! &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=b2832fc1"></script>
+      <script src="_static/documentation_options.js?v=efe5be6f"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -50,6 +50,7 @@
 <li class="toctree-l1"><a class="reference internal" href="md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/topology.html">🌵 Topology</a></li>
@@ -57,9 +58,13 @@
 <li class="toctree-l1"><a class="reference internal" href="md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -77,7 +82,7 @@
 <li class="toctree-l1"><a class="reference internal" href="md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -152,6 +157,7 @@ chat, or quick question.</p></li>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="md_source/installation.html">💽 Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/installation.html#zero-to-hero-guide-installing-maintaining-veragrid">0. Zero-to-Hero Guide: Installing &amp; Maintaining VeraGrid</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/installation.html#standalone-setup">Standalone setup</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/installation.html#package-installation">Package installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/installation.html#install-into-an-environment">Install into an environment</a></li>
@@ -163,6 +169,7 @@ chat, or quick question.</p></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/user_interface.html">📊 User interface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/user_interface.html#zero-to-hero-guide-mastering-the-veragrid-user-interface">0. Zero-to-Hero Guide: Mastering the VeraGrid User Interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/user_interface.html#diagram-view">Diagram View</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/user_interface.html#tabular-database-editor">Tabular database editor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/user_interface.html#compiled-arrays">Compiled Arrays</a></li>
@@ -174,6 +181,7 @@ chat, or quick question.</p></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/veragrid_scripting_guide.html#zero-to-hero-guide-automating-veragrid-with-python-scripting">0. Zero-to-Hero Guide: Automating VeraGrid with Python Scripting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/veragrid_scripting_guide.html#console-objects">Console objects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/veragrid_scripting_guide.html#how-to-run-studies">How to run studies</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/veragrid_scripting_guide.html#gui-session-results">GUI session results</a></li>
@@ -206,6 +214,7 @@ chat, or quick question.</p></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/grid_analysis.html">🔎 Grid analysis</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/grid_analysis.html#zero-to-hero-guide-auditing-repairing-models-with-grid-analysis">0. Zero-to-Hero Guide: Auditing &amp; Repairing Models with Grid Analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/grid_analysis.html#what-the-analysis-does">What the analysis does</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/grid_analysis.html#severity-classes">Severity classes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/grid_analysis.html#dashboard-score">Dashboard score</a></li>
@@ -215,6 +224,7 @@ chat, or quick question.</p></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/structure.html">🌁 Structure of VeraGrid</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/structure.html#zero-to-hero-guide-understanding-veragrids-architecture">0. Zero-to-Hero Guide: Understanding VeraGrid’s Architecture</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/structure.html#snapshot-vs-time-series">Snapshot vs. time series</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/structure.html#from-tables-to-objects-the-entry-level-barrier">From tables to objects: The entry level barrier</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/structure.html#registered-result-properties">Registered Result Properties</a></li>
@@ -239,6 +249,7 @@ chat, or quick question.</p></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/modelling.html#currentinjection">CurrentInjection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/modelling.html#staticgenerator">StaticGenerator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/modelling.html#externalgrid">ExternalGrid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/modelling.html#boundaryequivalent">BoundaryEquivalent</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/modelling.html#line">Line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/modelling.html#dcline">DcLine</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/modelling.html#winding">Winding</a></li>
@@ -298,47 +309,68 @@ chat, or quick question.</p></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/modelling.html#power-flow-on-the-5-node-example-grid">Power Flow on the 5-Node Example Grid</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="md_source/device_relationships.html">🌟 Device Relationship Graph</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/device_relationships.html#zero-to-hero-guide-device-relationship-graph">0. Zero-to-Hero Guide: Device Relationship Graph</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/model_debugging.html">🪲 Model debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/model_debugging.html#zero-to-hero-guide-model-debugging">0. Zero-to-Hero Guide: Model Debugging</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/model_debugging.html#api">API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/file_operations.html">💾 File loading and saving</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/file_operations.html#zero-to-hero-guide-importing-exporting-serving-grid-files">0. Zero-to-Hero Guide: Importing, Exporting &amp; Serving Grid Files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/file_operations.html#api">API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/file_operations.html#conversion-assumptions">Conversion assumptions</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/topology.html">🌵 Topology</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/topology.html#zero-to-hero-guide-topology">0. Zero-to-Hero Guide: Topology</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/topology.html#other-topology-functions">Other topology functions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/topology.html#theory">Theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/topology.html#registered-result-properties">Registered Result Properties</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/clustering.html">🎳 Clustering</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/clustering.html#zero-to-hero-guide-clustering">0. Zero-to-Hero Guide: Clustering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/clustering.html#registered-result-properties">Registered Result Properties</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/clustering.html#api">API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/clustering.html#theory">Theory</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/grid_reduction.html">👾 Grid Reduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/grid_reduction.html#zero-to-hero-guide-grid-reduction">0. Zero-to-Hero Guide: Grid Reduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/grid_reduction.html#api">API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/grid_reduction.html#theory">Theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/grid_reduction.html#benchmarks">Benchmarks</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/procedural_grid.html#zero-to-hero-guide-procedural-grid-expansion">0. Zero-to-Hero Guide: Procedural Grid Expansion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/procedural_grid.html#introduction">Introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/procedural_grid.html#methodology">Methodology</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/procedural_grid.html#user-guide">User guide</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/power_flow.html">🔥 Power flow</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/power_flow.html#zero-to-hero-guide-power-flow">0. Zero-to-Hero Guide: Power Flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/power_flow.html#registered-result-properties">Registered Result Properties</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/power_flow.html#api">API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/power_flow.html#benchmark">Benchmark</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/power_flow.html#three-phase-unbalanced-power-flow">Three-phase Unbalanced Power Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/power_flow.html#upfc-series-shunt-power-flow-model">UPFC Series-Shunt Power Flow Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/power_flow.html#other-facts-devices-in-power-flow">Other FACTS Devices in Power Flow</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="md_source/harmonics.html">🌊 Three-phase harmonics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/harmonics.html#quick-start">1. Quick start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/harmonics.html#model-and-equations">2. Model and equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/harmonics.html#device-data-and-limitations">3. Device data and limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/harmonics.html#python-example">4. Python example</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/linear_analysis.html">📏 Linear analysis</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/linear_analysis.html#zero-to-hero-guide-linear-analysis">0. Zero-to-Hero Guide: Linear Analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/linear_analysis.html#interpretation-notes">Interpretation Notes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/linear_analysis.html#options">Options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/linear_analysis.html#theory">Theory</a></li>
@@ -348,18 +380,58 @@ chat, or quick question.</p></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/optimal_power_flow.html">🏁 Optimal power flow</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/optimal_power_flow.html#zero-to-hero-guide-optimal-power-flow-opf">0. Zero-to-Hero Guide: Optimal Power Flow (OPF)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/optimal_power_flow.html#registered-result-properties">Registered Result Properties</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/optimal_power_flow.html#api">API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/optimal_power_flow.html#theory">Theory</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/sddp.html#zero-to-hero-guide-academic-foundations-creating-an-sddp-study-in-veragrid">0. Zero-to-Hero Guide: Academic Foundations &amp; Creating an SDDP Study in VeraGrid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/sddp.html#introduction">1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/sddp.html#theory">2. Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/sddp.html#veragrid-structures">3. VeraGrid Structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/sddp.html#registered-result-properties">Registered Result Properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/sddp.html#gui-usage">4. GUI Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/sddp.html#api-examples">5. API Examples</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/short_circuit.html">⚡ Short-Circuit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/short_circuit.html#zero-to-hero-guide-short-circuit-analysis">0. Zero-to-Hero Guide: Short-Circuit Analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/short_circuit.html#short-circuit-in-the-phase-reference-frame">Short-Circuit in the Phase Reference Frame</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/short_circuit.html#short-circuit-in-the-sequence-components">Short-Circuit in the Sequence Components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/short_circuit.html#registered-result-properties">Registered Result Properties</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="md_source/protection_coordination.html">🛡️ Protection Coordination</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_coordination.html#from-zero-to-hero-coordination-on-a-60-bus-feeder">From zero to hero: coordination on a 60-bus feeder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_coordination.html#example-projects">Example Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_coordination.html#protection-and-selectivity">Protection and selectivity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_coordination.html#the-protection-model">The Protection Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_coordination.html#inputs-and-electrical-quantities">Inputs and Electrical Quantities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_coordination.html#overcurrent-characteristics">Overcurrent Characteristics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_coordination.html#other-relay-elements">Other Relay Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_coordination.html#fuses-and-reclosers">Fuses and Reclosers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_coordination.html#using-the-interface">Using the Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_coordination.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_coordination.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_coordination.html#limitations-and-troubleshooting">Limitations and Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="md_source/protection_sequence.html">⚡ Protection Operation Sequences</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_sequence.html#from-zero-to-hero-a-fault-sequence-on-a-60-bus-feeder">From zero to hero: a fault sequence on a 60-bus feeder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_sequence.html#when-to-use-the-study">When to use the study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_sequence.html#the-data-model">The data model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_sequence.html#how-a-batch-runs">How a batch runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_sequence.html#timing-and-equipment-behavior">Timing and equipment behavior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_sequence.html#using-the-interface">Using the interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_sequence.html#results-and-persistence">Results and persistence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_sequence.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="md_source/protection_sequence.html#limits-and-troubleshooting">Limits and troubleshooting</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/stochastic_power_flow.html#zero-to-hero-guide-stochastic-power-flow">0. Zero-to-Hero Guide: Stochastic Power Flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/stochastic_power_flow.html#what-the-study-evaluates">What The Study Evaluates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/stochastic_power_flow.html#where-the-uncertainty-comes-from">Where The Uncertainty Comes From</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/stochastic_power_flow.html#sampling-modes">Sampling Modes</a></li>
@@ -374,12 +446,14 @@ chat, or quick question.</p></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/continuation_power_flow.html">➿ Continuation power flow</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/continuation_power_flow.html#zero-to-hero-guide-continuation-power-flow-cpf">0. Zero-to-Hero Guide: Continuation Power Flow (CPF)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/continuation_power_flow.html#registered-result-properties">Registered Result Properties</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/continuation_power_flow.html#api">API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/continuation_power_flow.html#theory">Theory</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/sigma_analysis.html">🌘 Sigma analysis</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/sigma_analysis.html#zero-to-hero-guide-sigma-analysis">0. Zero-to-Hero Guide: Sigma Analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/sigma_analysis.html#options">Options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/sigma_analysis.html#theory">Theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/sigma_analysis.html#api">API</a></li>
@@ -387,6 +461,7 @@ chat, or quick question.</p></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/solar_wizard.html">☀️ Solar power wizard</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/solar_wizard.html#zero-to-hero-guide-solar-power-wizard">0. Zero-to-Hero Guide: Solar Power Wizard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/solar_wizard.html#usage-from-the-graphical-interface">Usage from the graphical interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/solar_wizard.html#inputs">Inputs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/solar_wizard.html#example-python-code">Example Python code</a></li>
@@ -398,11 +473,13 @@ chat, or quick question.</p></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/contingency_analysis.html">💥 Contingency analysis</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/contingency_analysis.html#zero-to-hero-guide-contingency-analysis-in-veragrid">0. Zero-to-Hero Guide: Contingency Analysis in VeraGrid</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/contingency_analysis.html#registered-result-properties">Registered Result Properties</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/contingency_analysis.html#api">API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/investment_optimization.html">🏦 Investment optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/investment_optimization.html#zero-to-hero-guide-investment-optimization-in-veragrid">0. Zero-to-Hero Guide: Investment Optimization in VeraGrid</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/investment_optimization.html#registered-result-properties">Registered Result Properties</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/investment_optimization.html#example">Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/investment_optimization.html#api">API</a></li>
@@ -412,6 +489,7 @@ chat, or quick question.</p></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/cascading.html">🎢 Cascading</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/cascading.html#zero-to-hero-guide-cascading-outage-simulation-in-veragrid">0. Zero-to-Hero Guide: Cascading Outage Simulation in VeraGrid</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/cascading.html#what-the-study-evaluates">What The Study Evaluates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/cascading.html#how-the-cascade-advances">How The Cascade Advances</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/cascading.html#branch-removal-logic">Branch Removal Logic</a></li>
@@ -423,17 +501,20 @@ chat, or quick question.</p></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/net_transfer_capacity.html#zero-to-hero-guide-net-transfer-capacity-ntc-optimization-in-veragrid">0. Zero-to-Hero Guide: Net Transfer Capacity (NTC) Optimization in VeraGrid</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/net_transfer_capacity.html#registered-result-properties">Registered Result Properties</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/net_transfer_capacity.html#api">API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/net_transfer_capacity.html#theory">Theory</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/nodal_hosting_capacity.html#zero-to-hero-guide-nodal-hosting-capacity">0. Zero-to-Hero Guide: Nodal Hosting Capacity</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/nodal_hosting_capacity.html#registered-result-properties">Registered Result Properties</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/nodal_hosting_capacity.html#api">API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/reliability.html">🚧 Reliability</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/reliability.html#zero-to-hero-guide-reliability-study-in-veragrid">0. Zero-to-Hero Guide: Reliability Study in VeraGrid</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/reliability.html#what-the-study-evaluates">What The Study Evaluates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/reliability.html#reliability-inputs">Reliability Inputs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/reliability.html#reported-metrics">Reported Metrics</a></li>
@@ -444,6 +525,7 @@ chat, or quick question.</p></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/state_estimation.html">🌀 State estimation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/state_estimation.html#zero-to-hero-guide-state-estimation">0. Zero-to-Hero Guide: State Estimation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/state_estimation.html#what-the-study-evaluates">What The Study Evaluates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/state_estimation.html#supported-measurements">Supported Measurements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/state_estimation.html#observability">Observability</a></li>
@@ -458,6 +540,7 @@ chat, or quick question.</p></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/dynamic_simulations.html">🧲 Dynamic simulations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/dynamic_simulations.html#zero-to-hero-guide-dynamic-simulations">0. Zero-to-Hero Guide: Dynamic Simulations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/dynamic_simulations.html#dynamic-simulation-theory">1. Dynamic simulation theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/dynamic_simulations.html#benchmarking-against-other-software">2. Benchmarking against other software</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/dynamic_simulations.html#dynamic-editor-and-model-construction">3. Dynamic editor and model construction</a></li>
@@ -467,6 +550,7 @@ chat, or quick question.</p></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/fmu.html#zero-to-hero-guide-functional-mock-up-units-fmus">0. Zero-to-Hero Guide: Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/fmu.html#export-a-co-simulation-fmu">Export a Co-Simulation FMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/fmu.html#export-a-model-exchange-fmu">Export a Model Exchange FMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/fmu.html#reuse-the-shared-compiler">Reuse the shared compiler</a></li>
@@ -478,11 +562,13 @@ chat, or quick question.</p></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/development.html">💻 Development</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/development.html#zero-to-hero-guide-contributing-testing">0. Zero-to-Hero Guide: Contributing &amp; Testing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/development.html#contributing">Contributing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/development.html#testing-with-pytest">Testing with pytest</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="md_source/plugins.html">🧩 Plugins</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="md_source/plugins.html#zero-to-hero-guide-writing-installing-plugins">0. Zero-to-Hero Guide: Writing &amp; Installing Plugins</a></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/plugins.html#installation-of-a-plugin">Installation of a plugin</a></li>
 </ul>
 </li>
@@ -496,7 +582,7 @@ chat, or quick question.</p></li>
 <li class="toctree-l2"><a class="reference internal" href="md_source/data_models.html#cgmes">CGMES</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="rst_source/api/auto/modules.html">VeraGrid</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="rst_source/api/auto/modules.html">VeraGridEngine</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="rst_source/api/auto/VeraGridEngine.html">VeraGridEngine package</a></li>
 </ul>
 </li>

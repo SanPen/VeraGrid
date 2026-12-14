@@ -1,0 +1,379 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.renewable_controls.regca1_low_voltage &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.renewable_controls.regca1_low_voltage</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.renewable_controls.regca1_low_voltage</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;REGCA1 converter current control and converged network boundary.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.renewable_controls.current_source_host</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_renewable_current_source_host</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsProblemTypes</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span>
+
+
+<div class="viewcode-block" id="Regca1LowVoltageSettings">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.renewable_controls.html#VeraGridEngine.Templates.Rms.renewable_controls.regca1_low_voltage.Regca1LowVoltageSettings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Regca1LowVoltageSettings</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Store converter, LVPL, recovery, and high-voltage boundary settings.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;tg&#39;</span><span class="p">,</span> <span class="s1">&#39;rrpwr&#39;</span><span class="p">,</span> <span class="s1">&#39;brkpt&#39;</span><span class="p">,</span> <span class="s1">&#39;zerox&#39;</span><span class="p">,</span> <span class="s1">&#39;lvpl1&#39;</span><span class="p">,</span> <span class="s1">&#39;lvpnt1&#39;</span><span class="p">,</span> <span class="s1">&#39;lvpnt0&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;tfltr&#39;</span><span class="p">,</span> <span class="s1">&#39;iqrmax&#39;</span><span class="p">,</span> <span class="s1">&#39;iqrmin&#39;</span><span class="p">,</span> <span class="s1">&#39;lvplsw&#39;</span><span class="p">,</span> <span class="s1">&#39;volim&#39;</span><span class="p">,</span> <span class="s1">&#39;iolim&#39;</span><span class="p">,</span> <span class="s1">&#39;khv&#39;</span><span class="p">,</span> <span class="s1">&#39;accel&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.02</span><span class="p">,</span> <span class="n">rrpwr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.</span><span class="p">,</span> <span class="n">brkpt</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.9</span><span class="p">,</span>
+                 <span class="n">zerox</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.4</span><span class="p">,</span> <span class="n">lvpl1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.22</span><span class="p">,</span> <span class="n">lvpnt1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.8</span><span class="p">,</span>
+                 <span class="n">lvpnt0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.4</span><span class="p">,</span> <span class="n">tfltr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.02</span><span class="p">,</span> <span class="n">iqrmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">999.</span><span class="p">,</span>
+                 <span class="n">iqrmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">999.</span><span class="p">,</span> <span class="n">lvplsw</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+                 <span class="n">volim</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.1</span><span class="p">,</span> <span class="n">iolim</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">khv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.7</span><span class="p">,</span>
+                 <span class="n">accel</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.4</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store independently named physical settings.</span>
+
+<span class="sd">        :param tg: Converter current lag, seconds.</span>
+<span class="sd">        :param rrpwr: Maximum active-current rise rate, per unit per second.</span>
+<span class="sd">        :param brkpt: Upper LVPL voltage breakpoint, per unit.</span>
+<span class="sd">        :param zerox: Lower LVPL voltage breakpoint, per unit.</span>
+<span class="sd">        :param lvpl1: Active-current ceiling at the upper breakpoint.</span>
+<span class="sd">        :param lvpnt1: Voltage where active-current multiplier reaches one.</span>
+<span class="sd">        :param lvpnt0: Voltage where active-current multiplier reaches zero.</span>
+<span class="sd">        :param tfltr: Terminal-voltage filter time, seconds.</span>
+<span class="sd">        :param iqrmax: Positive-Q recovery current-rate ceiling.</span>
+<span class="sd">        :param iqrmin: Negative-Q recovery current-rate floor.</span>
+<span class="sd">        :param lvplsw: Enable the filtered-voltage LVPL curve.</span>
+<span class="sd">        :param volim: Terminal-voltage threshold for high-voltage current correction.</span>
+<span class="sd">        :param iolim: Minimum reactive current at the network interface.</span>
+<span class="sd">        :param khv: Overvoltage compensation gain.</span>
+<span class="sd">        :param accel: Source network-iteration correction gain.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tg</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rrpwr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">rrpwr</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">brkpt</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">brkpt</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">zerox</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">zerox</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lvpl1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">lvpl1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lvpnt1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">lvpnt1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lvpnt0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">lvpnt0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tfltr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tfltr</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iqrmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">iqrmax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iqrmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">iqrmin</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lvplsw</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">lvplsw</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">volim</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">volim</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iolim</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">iolim</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">khv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">khv</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">accel</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">accel</span></div>
+
+
+
+<div class="viewcode-block" id="build_regca1_low_voltage_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.renewable_controls.html#VeraGridEngine.Templates.Rms.renewable_controls.regca1_low_voltage.build_regca1_low_voltage_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_regca1_low_voltage_template</span><span class="p">(</span>
+        <span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;REGCA1 low-voltage converter&#39;</span><span class="p">,</span>
+        <span class="n">settings</span><span class="p">:</span> <span class="n">Regca1LowVoltageSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">problem_type</span><span class="p">:</span> <span class="n">RmsProblemTypes</span> <span class="o">=</span> <span class="n">RmsProblemTypes</span><span class="o">.</span><span class="n">PowerBalanceVectorized</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the connected converter lag, LVPL and low-voltage current stages.</span>
+
+<span class="sd">    The controller uses positive active/reactive current on generator MVA base.</span>
+<span class="sd">    It stores converter currents and filtered terminal voltage when their times</span>
+<span class="sd">    are positive; a zero voltage-filter time reduces algebraically. Reactive</span>
+<span class="sd">    recovery limits use the initial reactive-power sign. High-voltage reactive</span>
+<span class="sd">    current correction is algebraic and bounded by the remaining IOLIM range;</span>
+<span class="sd">    ACCEL remains source iteration metadata and does not scale physical output.</span>
+
+<span class="sd">    :param vf: Shared symbolic variable factory.</span>
+<span class="sd">    :param name: Unique generator template name.</span>
+<span class="sd">    :param settings: Converter settings; defaults provide a finite example.</span>
+<span class="sd">    :param problem_type: Voltage coordinate system of the network problem.</span>
+<span class="sd">    :return: Network-connected converter template with converged high-voltage management.</span>
+<span class="sd">    :raises ValueError: Invalid physical settings or network formulation.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">selected</span><span class="p">:</span> <span class="n">Regca1LowVoltageSettings</span> <span class="o">=</span> <span class="n">Regca1LowVoltageSettings</span><span class="p">()</span> <span class="k">if</span> <span class="n">settings</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">settings</span>
+    <span class="n">values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">tg</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">rrpwr</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">brkpt</span><span class="p">,</span>
+                                 <span class="n">selected</span><span class="o">.</span><span class="n">zerox</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">lvpl1</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">lvpnt1</span><span class="p">,</span>
+                                 <span class="n">selected</span><span class="o">.</span><span class="n">lvpnt0</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tfltr</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">iqrmax</span><span class="p">,</span>
+                                 <span class="n">selected</span><span class="o">.</span><span class="n">iqrmin</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">volim</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">iolim</span><span class="p">,</span>
+                                 <span class="n">selected</span><span class="o">.</span><span class="n">khv</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">accel</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Converter settings must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">selected</span><span class="o">.</span><span class="n">tg</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">selected</span><span class="o">.</span><span class="n">tfltr</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">selected</span><span class="o">.</span><span class="n">rrpwr</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Converter lag and active-current rate are invalid&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">selected</span><span class="o">.</span><span class="n">tg</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="c1"># A finite current-rate limiter still needs memory when its lag vanishes.</span>
+        <span class="c1"># The hybrid jump/ramp law is not represented by an algebraic reduction.</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Zero converter time with finite rate limits is unsupported&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">selected</span><span class="o">.</span><span class="n">brkpt</span> <span class="o">&lt;=</span> <span class="n">selected</span><span class="o">.</span><span class="n">zerox</span> <span class="ow">or</span> <span class="n">selected</span><span class="o">.</span><span class="n">lvpnt1</span> <span class="o">&lt;=</span> <span class="n">selected</span><span class="o">.</span><span class="n">lvpnt0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Converter voltage breakpoints must be ordered&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">selected</span><span class="o">.</span><span class="n">lvpl1</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">selected</span><span class="o">.</span><span class="n">iqrmax</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">selected</span><span class="o">.</span><span class="n">iqrmin</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Converter current capabilities are invalid&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">volim</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">selected</span><span class="o">.</span><span class="n">iolim</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">selected</span><span class="o">.</span><span class="n">khv</span> <span class="o">&lt;</span> <span class="mi">0</span>
+          <span class="ow">or</span> <span class="n">selected</span><span class="o">.</span><span class="n">accel</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">selected</span><span class="o">.</span><span class="n">accel</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;High-voltage correction settings are invalid&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">lvplsw</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;LVPL selection must be Boolean&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># Reuse the network host so the controller sees the same live voltage,</span>
+    <span class="c1"># power-flow initialization and machine/system MVA conversion as the host.</span>
+    <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_renewable_current_source_host</span><span class="p">(</span>
+        <span class="n">vf</span><span class="o">=</span><span class="n">vf</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">problem_type</span><span class="o">=</span><span class="n">problem_type</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">block</span>
+    <span class="n">ip_order</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">iq_order</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">active_current</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+    <span class="n">reactive_current</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">out_vars</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+    <span class="n">system_q</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Q</span><span class="p">]</span>
+    <span class="n">vm</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="k">if</span> <span class="n">problem_type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">RmsProblemTypes</span><span class="o">.</span><span class="n">CurrentBalance</span><span class="p">,</span> <span class="n">RmsProblemTypes</span><span class="o">.</span><span class="n">Multilinear</span><span class="p">):</span>
+        <span class="n">vr</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vr</span><span class="p">]</span>
+        <span class="n">vi</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vi</span><span class="p">]</span>
+        <span class="n">vm</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">vr</span> <span class="o">*</span> <span class="n">vr</span> <span class="o">+</span> <span class="n">vi</span> <span class="o">*</span> <span class="n">vi</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">vm</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vm</span><span class="p">]</span>
+
+    <span class="c1"># The initial Q sign is captured once from the solved power flow. A live Q</span>
+    <span class="c1"># signal would switch the recovery bound during a voltage disturbance.</span>
+    <span class="n">initial_q</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;InitialReactivePower_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">initial_q</span><span class="p">]</span> <span class="o">=</span> <span class="n">system_q</span>
+    <span class="n">tg</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;TG_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">tfltr</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;TFLTR_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">rrpwr</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;RRPWR_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">iqrmax</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;IQRMAX_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">iqrmin</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;IQRMIN_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">volim</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;VOLIM_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">iolim</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;IOLIM_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">khv</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;KHV_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">accel</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;ACCEL_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">tg</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">tg</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">tfltr</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">tfltr</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">rrpwr</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">rrpwr</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">iqrmax</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">iqrmax</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">iqrmin</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">iqrmin</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">volim</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">volim</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">iolim</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">iolim</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">khv</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">khv</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">accel</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">accel</span><span class="p">)</span>
+
+    <span class="n">filtered</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;FilteredVoltage_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">selected</span><span class="o">.</span><span class="n">tfltr</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">filtered</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">filtered</span> <span class="o">-</span> <span class="n">vm</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">filtered</span><span class="p">]</span> <span class="o">=</span> <span class="n">vm</span>
+
+    <span class="c1"># LVPL uses filtered voltage; the terminal multiplier below uses live</span>
+    <span class="c1"># voltage. The two paths must remain distinct through a voltage fault.</span>
+    <span class="n">active_target</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">ip_order</span>
+    <span class="k">if</span> <span class="n">selected</span><span class="o">.</span><span class="n">lvplsw</span><span class="p">:</span>
+        <span class="n">zerox</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;ZEROX_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">brkpt</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;BRKPT_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">lvpl1</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;LVPL1_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">zerox</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">zerox</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">brkpt</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">brkpt</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">lvpl1</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">lvpl1</span><span class="p">)</span>
+        <span class="n">lvpl</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">lvpl1</span> <span class="o">*</span> <span class="p">(</span><span class="n">filtered</span> <span class="o">-</span> <span class="n">zerox</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">brkpt</span> <span class="o">-</span> <span class="n">zerox</span><span class="p">),</span>
+                                  <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">),</span> <span class="n">lvpl1</span><span class="p">)</span>
+        <span class="n">active_target</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">ip_order</span><span class="p">,</span> <span class="n">lvpl</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">lvpnt0</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;LVPNT0_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">lvpnt1</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;LVPNT1_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">lvpnt0</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">lvpnt0</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">lvpnt1</span><span class="p">]</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">lvpnt1</span><span class="p">)</span>
+    <span class="n">multiplier</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">((</span><span class="n">vm</span> <span class="o">-</span> <span class="n">lvpnt0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">lvpnt1</span> <span class="o">-</span> <span class="n">lvpnt0</span><span class="p">),</span>
+                                    <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">))</span>
+
+    <span class="n">ip_lag</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;ConverterActiveCurrent_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">iq_lag</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;ConverterReactiveCurrent_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">raw_active_rate</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">active_target</span> <span class="o">-</span> <span class="n">ip_lag</span><span class="p">)</span> <span class="o">/</span> <span class="n">tg</span>
+    <span class="c1"># Recovery is bounded in the direction of the present current; at zero,</span>
+    <span class="c1"># the requested direction chooses which of the two bounds applies.</span>
+    <span class="n">negative_current</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="o">-</span><span class="n">ip_lag</span><span class="p">)</span>
+    <span class="n">zero_current</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">)</span> <span class="o">-</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">ip_lag</span><span class="p">)</span> <span class="o">-</span> <span class="n">negative_current</span>
+    <span class="n">negative_direction</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">negative_current</span> <span class="o">+</span> <span class="n">zero_current</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="o">-</span><span class="n">raw_active_rate</span><span class="p">)</span>
+    <span class="n">active_rate</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">raw_active_rate</span><span class="p">,</span> <span class="n">rrpwr</span><span class="p">)</span>
+                         <span class="o">+</span> <span class="n">negative_direction</span> <span class="o">*</span> <span class="p">(</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">raw_active_rate</span><span class="p">,</span> <span class="o">-</span><span class="n">rrpwr</span><span class="p">)</span>
+                                                 <span class="o">-</span> <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">raw_active_rate</span><span class="p">,</span> <span class="n">rrpwr</span><span class="p">)))</span>
+    <span class="n">reactive_rate</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">iq_order</span> <span class="o">-</span> <span class="n">iq_lag</span><span class="p">)</span> <span class="o">/</span> <span class="n">tg</span>
+    <span class="n">positive_initial_q</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">initial_q</span> <span class="o">-</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1e-9</span><span class="p">))</span>
+    <span class="n">negative_initial_q</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="o">-</span><span class="n">initial_q</span> <span class="o">-</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1e-9</span><span class="p">))</span>
+    <span class="n">recovery_rate</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">reactive_rate</span>
+                           <span class="o">+</span> <span class="n">positive_initial_q</span> <span class="o">*</span> <span class="p">(</span><span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">reactive_rate</span><span class="p">,</span> <span class="n">iqrmax</span><span class="p">)</span> <span class="o">-</span> <span class="n">reactive_rate</span><span class="p">)</span>
+                           <span class="o">+</span> <span class="n">negative_initial_q</span> <span class="o">*</span> <span class="p">(</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">reactive_rate</span><span class="p">,</span> <span class="n">iqrmin</span><span class="p">)</span> <span class="o">-</span> <span class="n">reactive_rate</span><span class="p">))</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span><span class="n">ip_lag</span><span class="p">,</span> <span class="n">iq_lag</span><span class="p">))</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span><span class="n">vf</span><span class="o">.</span><span class="n">add_diff_var</span><span class="p">(</span><span class="s1">&#39;d_&#39;</span> <span class="o">+</span> <span class="n">ip_lag</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">base_var</span><span class="o">=</span><span class="n">ip_lag</span><span class="p">),</span>
+                            <span class="n">vf</span><span class="o">.</span><span class="n">add_diff_var</span><span class="p">(</span><span class="s1">&#39;d_&#39;</span> <span class="o">+</span> <span class="n">iq_lag</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">base_var</span><span class="o">=</span><span class="n">iq_lag</span><span class="p">)))</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span><span class="n">active_rate</span><span class="p">,</span> <span class="n">recovery_rate</span><span class="p">))</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">ip_lag</span><span class="p">]</span> <span class="o">=</span> <span class="n">active_target</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">iq_lag</span><span class="p">]</span> <span class="o">=</span> <span class="n">iq_order</span>
+    <span class="k">if</span> <span class="n">selected</span><span class="o">.</span><span class="n">tfltr</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Keep the PSS/E source order: active current, reactive current, voltage.</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">filtered</span><span class="p">)</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vf</span><span class="o">.</span><span class="n">add_diff_var</span><span class="p">(</span><span class="s1">&#39;d_&#39;</span> <span class="o">+</span> <span class="n">filtered</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">base_var</span><span class="o">=</span><span class="n">filtered</span><span class="p">))</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">vm</span> <span class="o">-</span> <span class="n">filtered</span><span class="p">)</span> <span class="o">/</span> <span class="n">tfltr</span><span class="p">)</span>
+    <span class="c1"># Khv defines the physical high-voltage current correction. Accel belongs</span>
+    <span class="c1"># to the source network iteration and must not scale this converged output.</span>
+    <span class="n">correction</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;HighVoltageReactiveCorrection_&#39;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">correction_limit</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">iq_lag</span> <span class="o">-</span> <span class="n">iolim</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+    <span class="n">correction_request</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">khv</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">vm</span> <span class="o">-</span> <span class="n">volim</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+    <span class="n">correction_residual</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">correction</span> <span class="o">-</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span>
+        <span class="n">correction_request</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">),</span> <span class="n">correction_limit</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">correction</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">correction_residual</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">correction</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">active_current</span> <span class="o">-</span> <span class="n">ip_lag</span> <span class="o">*</span> <span class="n">multiplier</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">reactive_current</span> <span class="o">-</span> <span class="p">(</span><span class="n">iq_lag</span> <span class="o">-</span> <span class="n">correction</span><span class="p">)</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="s1">&#39;REGCA1 converter current control with converged high-voltage network correction&#39;</span>
+    <span class="k">return</span> <span class="n">template</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

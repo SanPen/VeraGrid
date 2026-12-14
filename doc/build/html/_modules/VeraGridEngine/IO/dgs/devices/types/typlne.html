@@ -1,0 +1,493 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dgs.devices.types.typlne &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dgs.devices.types.typlne</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.dgs.devices.types.typlne</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty</span><span class="w"> </span><span class="kn">import</span> <span class="n">DgsExactOptionalProperty</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.base.dgsproperty</span><span class="w"> </span><span class="kn">import</span> <span class="n">DgsProperty</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.base.dgselement</span><span class="w"> </span><span class="kn">import</span> <span class="n">DGSElement</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices._parsing</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_dgs_line</span>
+
+
+
+<div class="viewcode-block" id="TypLne">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.types.html#VeraGridEngine.IO.dgs.devices.types.typlne.TypLne">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">TypLne</span><span class="p">(</span><span class="n">DGSElement</span><span class="p">):</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;ID&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;loc_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fold_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;uline&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;sline&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;aohl_&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;aohl_declared&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;rline&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;xline&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cline&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;rline0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;xline0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cline0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;rtemp&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Ithr&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;chr_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;nlnph&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;nneutral&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;for_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;InomAir&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cohl_&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cohl_declared&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;tmax&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;systp&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;frnom&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;mlei&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;bline&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;gline&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;bline0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;gline0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dat_src&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;gnrl_modby&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;lodln&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;miso&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;manuf&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;appr_modby&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;iopt_cnd&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;iopt_inp&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;iopt_inpshc&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;iSchemeStatus&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;imiso&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;appr_status&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;avail&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fr_sheath&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;shins&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;shtyp&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;touchExp&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cscreen&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;specUsage&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;lodCores&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;rectancond&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;slin1&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;slin2&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;picln&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pitln&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;twcln&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;twtln&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;rline_tmax&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;alpha&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;rlin1&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;xlin1&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;lline&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;tline&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;lline0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;tline0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Ices&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;qurs&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;qursn&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;bett&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;lcost&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;rnline&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;xnline&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;bnline&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;rpnline&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;xpnline&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;bpnline&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;side_b&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;side_d&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;gnrl_modif&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;appr_modif&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;desc&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;typemetadata_version&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;typemetadata_key&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;typemetadata_changeLog&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;root_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;doc_id&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fcharL1&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fcharR1&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fcharC1&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fcharL0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fcharR0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fcharC0&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pStoch&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">element_type</span> <span class="o">=</span> <span class="s1">&#39;TypLne&#39;</span>
+    <span class="n">properties_list</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;ID&#39;</span><span class="p">,</span> <span class="s1">&#39;a:40&#39;</span><span class="p">,</span> <span class="s1">&#39;Unique identifier for DGS file&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;ID&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;loc_name&#39;</span><span class="p">,</span> <span class="s1">&#39;a:40&#39;</span><span class="p">,</span> <span class="s1">&#39;Name&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;loc_name&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;fold_id&#39;</span><span class="p">,</span> <span class="s1">&#39;p&#39;</span><span class="p">,</span> <span class="s1">&#39;In Folder&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;fold_id&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;uline&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Rated Voltage in kV&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;uline&#39;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;sline&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Rated Apparent Power in MVA&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;sline&#39;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span>
+            <span class="s1">&#39;aohl_&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;a:3&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;Installation Type: OHL:CAB&#39;</span><span class="p">,</span>
+            <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;aohl_&#39;</span><span class="p">,</span>
+            <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;rline&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Positive-Sequence Resistance in Ohm/km&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;rline&#39;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;xline&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Positive-Sequence Reactance in Ohm/km&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;xline&#39;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;cline&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Positive-Sequence Capacitance in uF/km&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;cline&#39;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;rline0&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Zero-Sequence Resistance in Ohm/km&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;rline0&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;xline0&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Zero-Sequence Reactance in Ohm/km&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;xline0&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;cline0&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Zero-Sequence Capacitance in uF/km&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;cline0&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;rtemp&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Reference Temperature in degC&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;rtemp&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;Ithr&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Thermal Current Rating in kA&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;Ithr&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;chr_name&#39;</span><span class="p">,</span> <span class="s1">&#39;a:20&#39;</span><span class="p">,</span> <span class="s1">&#39;Characteristic Name&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;chr_name&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;nlnph&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="s1">&#39;Phases:1:2:3&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;nlnph&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;nneutral&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="s1">&#39;Number of Neutral Conductors&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;nneutral&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;for_name&#39;</span><span class="p">,</span> <span class="s1">&#39;a:50&#39;</span><span class="p">,</span> <span class="s1">&#39;Foreign Key&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;for_name&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;InomAir&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Continuous Current Rating in Air in kA&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;InomAir&#39;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span>
+            <span class="s1">&#39;cohl_&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;i&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;Conductor Arrangement Code&#39;</span><span class="p">,</span>
+            <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;cohl_&#39;</span><span class="p">,</span>
+            <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;tmax&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Maximum Conductor Temperature in degC&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;tmax&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;systp&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="s1">&#39;System Type Code&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;systp&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;frnom&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Nominal Frequency in Hz&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;frnom&#39;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;mlei&#39;</span><span class="p">,</span> <span class="s1">&#39;a:2&#39;</span><span class="p">,</span> <span class="s1">&#39;Line Model Type Code&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;mlei&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;bline&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Positive-Sequence Susceptance in uS/km&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;bline&#39;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;gline&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Positive-Sequence Conductance in uS/km&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;gline&#39;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;bline0&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Zero-Sequence Susceptance in uS/km&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;bline0&#39;</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s1">&#39;gline0&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;Zero-Sequence Conductance in uS/km&#39;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s1">&#39;gline0&#39;</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;dat_src&quot;</span><span class="p">,</span> <span class="s2">&quot;a:6&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field dat_src&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;dat_src&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;gnrl_modby&quot;</span><span class="p">,</span> <span class="s2">&quot;a:80&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field gnrl_modby&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;gnrl_modby&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;lodln&quot;</span><span class="p">,</span> <span class="s2">&quot;a:4&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field lodln&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;lodln&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;miso&quot;</span><span class="p">,</span> <span class="s2">&quot;a:20&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field miso&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;miso&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;manuf&quot;</span><span class="p">,</span> <span class="s2">&quot;a:40&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field manuf&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;manuf&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;appr_modby&quot;</span><span class="p">,</span> <span class="s2">&quot;a:80&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field appr_modby&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;appr_modby&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;iopt_cnd&quot;</span><span class="p">,</span> <span class="s2">&quot;a:6&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field iopt_cnd&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;iopt_cnd&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;iopt_inp&quot;</span><span class="p">,</span> <span class="s2">&quot;a:6&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field iopt_inp&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;iopt_inp&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;iopt_inpshc&quot;</span><span class="p">,</span> <span class="s2">&quot;a:6&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field iopt_inpshc&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;iopt_inpshc&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;iSchemeStatus&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field iSchemeStatus&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;iSchemeStatus&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;imiso&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field imiso&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;imiso&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;appr_status&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field appr_status&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;appr_status&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;avail&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field avail&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;avail&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;fr_sheath&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field fr_sheath&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;fr_sheath&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;shins&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field shins&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;shins&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;shtyp&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field shtyp&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;shtyp&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;touchExp&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field touchExp&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;touchExp&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;cscreen&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field cscreen&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;cscreen&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;specUsage&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field specUsage&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;specUsage&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;lodCores&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field lodCores&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;lodCores&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;rectancond&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field rectancond&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;rectancond&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;slin1&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field slin1&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;slin1&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;slin2&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field slin2&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;slin2&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;picln&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field picln&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;picln&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;pitln&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field pitln&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;pitln&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;twcln&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field twcln&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;twcln&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;twtln&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field twtln&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;twtln&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;rline_tmax&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field rline_tmax&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;rline_tmax&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;alpha&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field alpha&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;alpha&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;rlin1&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field rlin1&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;rlin1&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;xlin1&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field xlin1&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;xlin1&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;lline&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field lline&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;lline&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;tline&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field tline&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;tline&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;lline0&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field lline0&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;lline0&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;tline0&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field tline0&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;tline0&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;Ices&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field Ices&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;Ices&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;qurs&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field qurs&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;qurs&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;qursn&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field qursn&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;qursn&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;bett&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field bett&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;bett&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;lcost&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field lcost&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;lcost&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;rnline&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field rnline&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;rnline&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;xnline&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field xnline&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;xnline&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;bnline&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field bnline&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;bnline&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;rpnline&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field rpnline&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;rpnline&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;xpnline&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field xpnline&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;xpnline&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;bpnline&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field bpnline&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;bpnline&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;side_b&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field side_b&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;side_b&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;side_d&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field side_d&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;side_d&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;gnrl_modif&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field gnrl_modif&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;gnrl_modif&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;appr_modif&quot;</span><span class="p">,</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne field appr_modif&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;appr_modif&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;desc&quot;</span><span class="p">,</span> <span class="s2">&quot;a:2048&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne desc&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;desc&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;typemetadata_version&quot;</span><span class="p">,</span> <span class="s2">&quot;a:2048&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne typemetadata_version&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;typemetadata_version&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;typemetadata_key&quot;</span><span class="p">,</span> <span class="s2">&quot;a:2048&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne typemetadata_key&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;typemetadata_key&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsExactOptionalProperty</span><span class="p">(</span><span class="s2">&quot;typemetadata_changeLog&quot;</span><span class="p">,</span> <span class="s2">&quot;a:2048&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne typemetadata_changeLog&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;typemetadata_changeLog&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;root_id&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne reference root_id&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;root_id&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;doc_id&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne reference doc_id&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;doc_id&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;fcharL1&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne reference fcharL1&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;fcharL1&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;fcharR1&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne reference fcharR1&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;fcharR1&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;fcharC1&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne reference fcharC1&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;fcharC1&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;fcharL0&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne reference fcharL0&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;fcharL0&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;fcharR0&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne reference fcharR0&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;fcharR0&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;fcharC0&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne reference fcharC0&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;fcharC0&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">DgsProperty</span><span class="p">(</span><span class="s2">&quot;pStoch&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;Stored TypLne reference pStoch&quot;</span><span class="p">,</span> <span class="n">py_name</span><span class="o">=</span><span class="s2">&quot;pStoch&quot;</span><span class="p">,</span> <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ID</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">loc_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fold_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">uline</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sline</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">aohl_</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">&quot;cab&quot;</span>  <span class="c1"># allowed values are &quot;cab&quot; and &quot;ohl&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">aohl_declared</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rline</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">xline</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cline</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rline0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">xline0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cline0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rtemp</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">20.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Ithr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">chr_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nlnph</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nneutral</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">for_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">InomAir</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cohl_</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cohl_declared</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">80.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">systp</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">frnom</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mlei</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bline</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gline</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bline0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gline0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dat_src</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gnrl_modby</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lodln</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">miso</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">manuf</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">appr_modby</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iopt_cnd</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iopt_inp</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iopt_inpshc</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iSchemeStatus</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">imiso</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">appr_status</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">avail</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fr_sheath</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">shins</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">shtyp</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">touchExp</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cscreen</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">specUsage</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lodCores</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rectancond</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">slin1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">slin2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">picln</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pitln</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">twcln</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">twtln</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rline_tmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rlin1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">xlin1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lline</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tline</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lline0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tline0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Ices</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">qurs</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">qursn</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bett</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lcost</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rnline</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">xnline</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bnline</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rpnline</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">xpnline</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bpnline</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">side_b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">side_d</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gnrl_modif</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">appr_modif</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">desc</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">typemetadata_version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">typemetadata_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">typemetadata_changeLog</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">root_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">doc_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fcharL1</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fcharR1</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fcharC1</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fcharL0</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fcharR0</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fcharC0</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pStoch</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="TypLne.parse_line">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.devices.types.html#VeraGridEngine.IO.dgs.devices.types.typlne.TypLne.parse_line">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_line</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">line</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">header_map</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">TypLne</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Parse a line type and retain which installation fields existed.</span>
+
+<span class="sd">        The normal property values keep their historical constructor defaults</span>
+<span class="sd">        for export compatibility. Separate flags retain import evidence so a</span>
+<span class="sd">        missing ``aohl_`` or ``cohl_`` column cannot look like an explicit</span>
+<span class="sd">        cable declaration.</span>
+
+<span class="sd">        :param line: Raw DGS line-type record.</span>
+<span class="sd">        :param header_map: DGS property names mapped to column positions.</span>
+<span class="sd">        :return: Parsed line type with installation evidence flags.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">obj</span><span class="p">:</span> <span class="n">TypLne</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">parse_line</span><span class="p">(</span><span class="n">line</span><span class="o">=</span><span class="n">line</span><span class="p">,</span> <span class="n">header_map</span><span class="o">=</span><span class="n">header_map</span><span class="p">)</span>
+        <span class="n">parts</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">split_dgs_line</span><span class="p">(</span><span class="n">line</span><span class="o">=</span><span class="n">line</span><span class="p">)</span>
+
+        <span class="c1"># A header only describes the schema. The row must carry a concrete</span>
+        <span class="c1"># value before it can count as installation evidence for this type.</span>
+        <span class="n">aohl_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">header_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;aohl_&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">aohl_index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="o">-</span><span class="mi">1</span> <span class="o">&lt;</span> <span class="n">aohl_index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">):</span>
+            <span class="n">aohl_text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="n">aohl_index</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="n">obj</span><span class="o">.</span><span class="n">aohl_declared</span> <span class="o">=</span> <span class="n">aohl_text</span> <span class="o">!=</span> <span class="s1">&#39;&#39;</span> <span class="ow">and</span> <span class="n">aohl_text</span> <span class="o">!=</span> <span class="s1">&#39;*&#39;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">obj</span><span class="o">.</span><span class="n">aohl_declared</span> <span class="o">=</span> <span class="kc">False</span>
+
+        <span class="n">cohl_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">header_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;cohl_&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">cohl_index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="o">-</span><span class="mi">1</span> <span class="o">&lt;</span> <span class="n">cohl_index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">):</span>
+            <span class="n">cohl_text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="n">cohl_index</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="n">obj</span><span class="o">.</span><span class="n">cohl_declared</span> <span class="o">=</span> <span class="n">cohl_text</span> <span class="o">!=</span> <span class="s1">&#39;&#39;</span> <span class="ow">and</span> <span class="n">cohl_text</span> <span class="o">!=</span> <span class="s1">&#39;*&#39;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">obj</span><span class="o">.</span><span class="n">cohl_declared</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="n">obj</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

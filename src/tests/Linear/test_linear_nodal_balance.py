@@ -18,7 +18,7 @@ def test_linear_nodal_balance() -> None:
 
     grid = vg.open_file(fname)
 
-    nc = vg.compile_numerical_circuit_at(grid, t_idx=None)
+    nc = vg.compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None)
     for distributed_slack in [False, True]:
 
         P = nc.get_power_injections_pu().real.copy()
@@ -55,7 +55,7 @@ def test_linear_nodal_balance_driver() -> None:
 
     grid = vg.open_file(fname)
 
-    nc = vg.compile_numerical_circuit_at(grid, t_idx=None)
+    nc = vg.compile_numerical_circuit_at(grid, scn_idx=0, t_idx=None)
     for distributed_slack in [False, True]:
 
         opt = vg.LinearAnalysisOptions(

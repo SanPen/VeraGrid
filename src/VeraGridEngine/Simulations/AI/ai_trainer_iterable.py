@@ -22,6 +22,7 @@ class AiIterable:
     """
     __slots__ = (
         "grid",
+        "scn_idx",
         "logger",
         "pf_options",
         "modify_injections",
@@ -38,6 +39,7 @@ class AiIterable:
     def __init__(
         self,
         grid: MultiCircuit,
+        scn_idx: int,
         forced_mttf: Union[None, float] = None,
         forced_mttr: Union[None, float] = None,
         pf_options: PowerFlowOptions = PowerFlowOptions(),
@@ -59,15 +61,17 @@ class AiIterable:
         :param opf_results: Optional OPF results for initialization
         :param t_idx: Optional time step index
         :param logger: Logger instance
+        :param scn_idx: Stochastic scenario column to sample.
         """
         self.grid: MultiCircuit = grid
+        self.scn_idx: int = scn_idx
         self.logger: Logger = logger
         self.pf_options: PowerFlowOptions = pf_options
         self.modify_injections: bool = modify_injections
         self.modify_branches_state: bool = modify_branches_state
 
         # compile the time step
-        nc = compile_numerical_circuit_at(self.grid,
+        nc = compile_numerical_circuit_at(self.grid, scn_idx=self.scn_idx,
                                           t_idx=t_idx,
                                           logger=logger,
                                           opf_results=opf_results)
@@ -88,10 +92,13 @@ class AiIterable:
         else:
             pass
 
-        self.mc_input = StochasticPowerFlowInput(self.grid)
+        self.mc_input = StochasticPowerFlowInput(self.grid, scn_idx=self.scn_idx)
 
         # compile the time step
-        self.nc = compile_numerical_circuit_at(self.grid, t_idx=None, logger=self.logger)
+        self.nc = compile_numerical_circuit_at(self.grid,
+                                               scn_idx=self.scn_idx,
+                                               t_idx=None,
+                                               logger=self.logger)
         self.base_branch_active = self.nc.passive_branch_data.active.copy()
 
     def __iter__(self) -> "AiIterable":
@@ -126,6 +133,9 @@ class AiIterable:
         """
         Reset the iterable
         """
-        self.nc = compile_numerical_circuit_at(self.grid, t_idx=None, logger=self.logger)
+        self.nc = compile_numerical_circuit_at(self.grid,
+                                               scn_idx=self.scn_idx,
+                                               t_idx=None,
+                                               logger=self.logger)
         self.base_branch_active = self.nc.passive_branch_data.active.copy()
 

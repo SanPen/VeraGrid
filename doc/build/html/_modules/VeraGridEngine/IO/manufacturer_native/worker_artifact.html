@@ -1,0 +1,797 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.manufacturer_native.worker_artifact &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.manufacturer_native.worker_artifact</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.manufacturer_native.worker_artifact</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ctypes</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">stat</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">struct</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">IeeeCigreDllPlatform</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.manufacturer_native.binary_validation</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">inspect_native_binary</span><span class="p">,</span>
+    <span class="n">inspect_windows_pe_machine</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.native_compiler.compiler_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">NativeCompilerSelection</span><span class="p">,</span> <span class="n">NativeCompilerToolset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.native_compiler.selected_interface</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">load_saved_local_llvm_selection</span><span class="p">,</span>
+    <span class="n">resolve_native_compiler_toolset</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="ManufacturerNativeWorkerArtifact">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.worker_artifact.ManufacturerNativeWorkerArtifact">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeWorkerArtifact</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Verified cached worker executable and its immutable identity.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;executable_path&quot;</span><span class="p">,</span> <span class="s2">&quot;content_sha256&quot;</span><span class="p">,</span> <span class="s2">&quot;platform&quot;</span><span class="p">,</span> <span class="s2">&quot;cache_key&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;system_volume_serial&quot;</span><span class="p">,</span> <span class="s2">&quot;system_file_id&quot;</span><span class="p">,</span> <span class="s2">&quot;system_directory&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">executable_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+                 <span class="n">content_sha256</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">,</span>
+                 <span class="n">cache_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">system_volume_serial</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+                 <span class="n">system_file_id</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span>
+                 <span class="n">system_directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create one verified artifact description.</span>
+
+<span class="sd">        :param executable_path: Absolute cached worker executable.</span>
+<span class="sd">        :param content_sha256: Lowercase SHA-256 of the executable bytes.</span>
+<span class="sd">        :param platform: Exact worker host platform.</span>
+<span class="sd">        :param cache_key: Content-addressed build identity.</span>
+<span class="sd">        :param system_volume_serial: Windows System32 volume identity.</span>
+<span class="sd">        :param system_file_id: Windows System32 directory file identity.</span>
+<span class="sd">        :param system_directory: Canonical Windows System32 directory.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">executable_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">executable_path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">content_sha256</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">content_sha256</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span> <span class="o">=</span> <span class="n">platform</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cache_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">cache_key</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">system_volume_serial</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">system_volume_serial</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">system_file_id</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">system_file_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">system_directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">system_directory</span></div>
+
+
+
+<div class="viewcode-block" id="ManufacturerNativeWorkerPreparation">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.worker_artifact.ManufacturerNativeWorkerPreparation">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeWorkerPreparation</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Result of one explicit worker preparation request.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;artifact&quot;</span><span class="p">,</span> <span class="s2">&quot;compiled&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">artifact</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerArtifact</span><span class="p">,</span>
+                 <span class="n">compiled</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create one preparation result.</span>
+
+<span class="sd">        :param artifact: Verified artifact selected after preparation.</span>
+<span class="sd">        :param compiled: Whether this request produced a new executable.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">artifact</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerArtifact</span> <span class="o">=</span> <span class="n">artifact</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">compiled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">compiled</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_host_platform</span><span class="p">(</span>
+    <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate the requested worker architecture against the current host.</span>
+
+<span class="sd">    :param platform: Explicit target, or ``None`` for the native x64 worker.</span>
+<span class="sd">    :return: Native platform or Windows x86 on a Windows x64 host.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">host_platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span>
+    <span class="k">if</span> <span class="n">struct</span><span class="o">.</span><span class="n">calcsize</span><span class="p">(</span><span class="s2">&quot;P&quot;</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">8</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native execution requires a 64-bit host&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s2">&quot;win32&quot;</span><span class="p">:</span>
+        <span class="n">host_platform</span> <span class="o">=</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span>
+    <span class="k">elif</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;linux&quot;</span><span class="p">):</span>
+        <span class="n">host_platform</span> <span class="o">=</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">LINUX_X64</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native execution supports Windows x64 and Linux x64&quot;</span><span class="p">)</span>
+    <span class="c1"># A Windows x64 host can supervise a PE32 child; other cross-host targets</span>
+    <span class="c1"># must not silently inherit the native compiler and runtime assumptions.</span>
+    <span class="k">if</span> <span class="n">platform</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">host_platform</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">host_platform</span>
+    <span class="k">elif</span> <span class="n">host_platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span> <span class="ow">and</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">platform</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer worker target is incompatible with the current host&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_worker_sources</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the reviewed source set in deterministic build order.</span>
+
+<span class="sd">    :return: Absolute source and header paths.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">source_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">/</span> <span class="s2">&quot;data&quot;</span> <span class="o">/</span> <span class="s2">&quot;native_worker&quot;</span> <span class="o">/</span> <span class="s2">&quot;source&quot;</span>
+    <span class="n">source_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;worker.c&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;platform.h&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;platform_hash.c&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;protocol.h&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;protocol.c&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;adapter_ieee_cigre_v1_1.h&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;adapter_common.h&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;adapter_ieee_cigre_v1_0.h&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;adapter_iec_ese.h&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;adapter_ieee_cigre_v1_1.c&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;adapter_ieee_cigre_v1_0.c&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;adapter_iec_ese.c&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;platform_windows.c&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;platform_linux.c&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">sources</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">source_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">source_name</span> <span class="ow">in</span> <span class="n">source_names</span><span class="p">:</span>
+        <span class="n">source_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">source_root</span> <span class="o">/</span> <span class="n">source_name</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">source_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">or</span> <span class="n">source_path</span><span class="o">.</span><span class="n">is_symlink</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Manufacturer native worker source is missing: </span><span class="si">{</span><span class="n">source_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">sources</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">source_path</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">sources</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_source_digest</span><span class="p">(</span><span class="n">sources</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Hash source names and bytes using deterministic framing.</span>
+
+<span class="sd">    :param sources: Reviewed worker source set.</span>
+<span class="sd">    :return: Lowercase SHA-256 build source identity.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">digest</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">()</span>
+    <span class="n">source</span><span class="p">:</span> <span class="n">Path</span>
+    <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">sources</span><span class="p">:</span>
+        <span class="n">name_bytes</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;strict&quot;</span><span class="p">)</span>
+        <span class="n">content</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">()</span>
+        <span class="n">digest</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">name_bytes</span><span class="p">)</span><span class="o">.</span><span class="n">to_bytes</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">byteorder</span><span class="o">=</span><span class="s2">&quot;big&quot;</span><span class="p">,</span> <span class="n">signed</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+        <span class="n">digest</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">name_bytes</span><span class="p">)</span>
+        <span class="n">digest</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">content</span><span class="p">)</span><span class="o">.</span><span class="n">to_bytes</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">byteorder</span><span class="o">=</span><span class="s2">&quot;big&quot;</span><span class="p">,</span> <span class="n">signed</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+        <span class="n">digest</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">digest</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_compiler_arguments</span><span class="p">(</span>
+    <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">,</span>
+    <span class="n">sources</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="n">output_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">toolset</span><span class="p">:</span> <span class="n">NativeCompilerToolset</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the exact ordered selected-provider argument sequence.</span>
+
+<span class="sd">    :param platform: Validated worker target architecture.</span>
+<span class="sd">    :param sources: Reviewed worker source set.</span>
+<span class="sd">    :param output_path: Private build output path.</span>
+<span class="sd">    :param toolset: Authenticated selected-provider compiler contract.</span>
+<span class="sd">    :return: Ordered compiler arguments excluding the executable.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">source_arguments</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">source</span><span class="p">:</span> <span class="n">Path</span>
+    <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">sources</span><span class="p">:</span>
+        <span class="n">platform_mismatch</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;platform_windows.c&quot;</span> <span class="ow">and</span> <span class="n">platform</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span>
+                <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span><span class="p">,</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">,</span>
+            <span class="p">))</span>
+            <span class="ow">or</span> <span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;platform_linux.c&quot;</span> <span class="ow">and</span> <span class="n">platform</span> <span class="o">!=</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">LINUX_X64</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">source</span><span class="o">.</span><span class="n">suffix</span> <span class="o">==</span> <span class="s2">&quot;.c&quot;</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">platform_mismatch</span><span class="p">:</span>
+            <span class="n">source_arguments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">source</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">arguments</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">toolset</span><span class="o">.</span><span class="n">compiler_prefix_arguments</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">:</span>
+        <span class="c1"># Override the provider&#39;s native target explicitly while retaining its</span>
+        <span class="c1"># authenticated compiler, linker and support roots.</span>
+        <span class="n">arguments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;--target=i686-w64-windows-gnu&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">arguments</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span>
+        <span class="s2">&quot;-std=c11&quot;</span><span class="p">,</span> <span class="s2">&quot;-O2&quot;</span><span class="p">,</span> <span class="s2">&quot;-Wall&quot;</span><span class="p">,</span> <span class="s2">&quot;-Wextra&quot;</span><span class="p">,</span> <span class="s2">&quot;-Werror&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;-Wno-unused-command-line-argument&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;-DVERAGRID_MANUFACTURER_WORKER=1&quot;</span><span class="p">,</span>
+    <span class="p">))</span>
+    <span class="n">arguments</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">source_arguments</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">LINUX_X64</span><span class="p">:</span>
+        <span class="n">arguments</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;-ldl&quot;</span><span class="p">,</span> <span class="s2">&quot;-lm&quot;</span><span class="p">])</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">arguments</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;-o&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">output_path</span><span class="p">)])</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">arguments</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cache_identity</span><span class="p">(</span>
+    <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">,</span>
+    <span class="n">sources</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="n">toolset</span><span class="p">:</span> <span class="n">NativeCompilerToolset</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute the content-addressed cache key before compilation.</span>
+
+<span class="sd">    :param platform: Current supported host platform.</span>
+<span class="sd">    :param sources: Reviewed worker source set.</span>
+<span class="sd">    :param toolset: Authenticated selected-provider compiler contract.</span>
+<span class="sd">    :return: Lowercase SHA-256 cache key.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">identity_record</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;schema&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+        <span class="s2">&quot;source_sha256&quot;</span><span class="p">:</span> <span class="n">_source_digest</span><span class="p">(</span><span class="n">sources</span><span class="p">),</span>
+        <span class="s2">&quot;compiler_framework&quot;</span><span class="p">:</span> <span class="n">toolset</span><span class="o">.</span><span class="n">framework</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+        <span class="s2">&quot;compiler_provider_version&quot;</span><span class="p">:</span> <span class="n">toolset</span><span class="o">.</span><span class="n">provider_version</span><span class="p">,</span>
+        <span class="s2">&quot;compiler_tool_sha256&quot;</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">toolset</span><span class="o">.</span><span class="n">tool_hashes</span><span class="p">),</span>
+        <span class="s2">&quot;compiler_prefix_arguments&quot;</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">toolset</span><span class="o">.</span><span class="n">compiler_prefix_arguments</span><span class="p">),</span>
+        <span class="s2">&quot;platform&quot;</span><span class="p">:</span> <span class="n">platform</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+        <span class="s2">&quot;arguments&quot;</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">&quot;-std=c11&quot;</span><span class="p">,</span> <span class="s2">&quot;-O2&quot;</span><span class="p">,</span> <span class="s2">&quot;-Wall&quot;</span><span class="p">,</span> <span class="s2">&quot;-Wextra&quot;</span><span class="p">,</span> <span class="s2">&quot;-Werror&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;-Wno-unused-command-line-argument&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;-DVERAGRID_MANUFACTURER_WORKER=1&quot;</span><span class="p">,</span>
+            <span class="p">(</span><span class="s2">&quot;--target=i686-w64-windows-gnu&quot;</span>
+             <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span>
+             <span class="k">else</span> <span class="p">(</span><span class="s2">&quot;native&quot;</span> <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span> <span class="k">else</span> <span class="s2">&quot;-ldl,-lm&quot;</span><span class="p">)),</span>
+        <span class="p">],</span>
+    <span class="p">}</span>
+    <span class="n">identity_bytes</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span>
+        <span class="n">identity_record</span><span class="p">,</span>
+        <span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">,</span> <span class="s2">&quot;:&quot;</span><span class="p">),</span>
+        <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;ascii&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">identity_bytes</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_file_sha256</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Hash one regular file.</span>
+
+<span class="sd">    :param path: File to hash.</span>
+<span class="sd">    :return: Lowercase SHA-256 digest.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">digest</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">()</span>
+    <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">stream</span><span class="p">:</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">chunk</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">digest</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">digest</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_windows_system_identity</span><span class="p">(</span>
+        <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read the canonical Windows runtime directory identity.</span>
+
+<span class="sd">    :param platform: Exact Windows worker architecture.</span>
+<span class="sd">    :return: Volume serial, 16-byte file identifier and canonical directory path.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">!=</span> <span class="s2">&quot;nt&quot;</span> <span class="ow">or</span> <span class="n">platform</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">,</span>
+            <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Windows runtime identity needs a Windows worker platform&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">kernel32</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">WinDLL</span><span class="p">(</span><span class="s2">&quot;kernel32&quot;</span><span class="p">,</span> <span class="n">use_last_error</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">buffer</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">create_unicode_buffer</span><span class="p">(</span><span class="mi">32767</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">:</span>
+        <span class="n">get_directory</span> <span class="o">=</span> <span class="n">kernel32</span><span class="o">.</span><span class="n">GetSystemWow64DirectoryW</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">get_directory</span> <span class="o">=</span> <span class="n">kernel32</span><span class="o">.</span><span class="n">GetSystemDirectoryW</span>
+    <span class="n">get_directory</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint32</span><span class="p">]</span>
+    <span class="n">get_directory</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint32</span>
+    <span class="n">length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">get_directory</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">addressof</span><span class="p">(</span><span class="n">buffer</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">buffer</span><span class="p">)))</span>
+    <span class="k">if</span> <span class="n">length</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">length</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">buffer</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">get_last_error</span><span class="p">(),</span> <span class="s2">&quot;Cannot resolve Windows runtime directory&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">system_directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">buffer</span><span class="o">.</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+    <span class="n">kernel32</span><span class="o">.</span><span class="n">CreateFileW</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_wchar_p</span><span class="p">,</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint32</span><span class="p">,</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint32</span><span class="p">,</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint32</span><span class="p">,</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint32</span><span class="p">,</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">kernel32</span><span class="o">.</span><span class="n">CreateFileW</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span>
+    <span class="n">kernel32</span><span class="o">.</span><span class="n">GetFileInformationByHandleEx</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint32</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">kernel32</span><span class="o">.</span><span class="n">GetFileInformationByHandleEx</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span>
+    <span class="n">kernel32</span><span class="o">.</span><span class="n">GetFinalPathNameByHandleW</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint32</span><span class="p">,</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint32</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">kernel32</span><span class="o">.</span><span class="n">GetFinalPathNameByHandleW</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint32</span>
+    <span class="n">kernel32</span><span class="o">.</span><span class="n">CloseHandle</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">]</span>
+    <span class="n">kernel32</span><span class="o">.</span><span class="n">CloseHandle</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span>
+    <span class="n">handle</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">kernel32</span><span class="o">.</span><span class="n">CreateFileW</span><span class="p">(</span>
+        <span class="n">system_directory</span><span class="p">,</span>
+        <span class="mh">0x80</span><span class="p">,</span>
+        <span class="mh">0x1</span> <span class="o">|</span> <span class="mh">0x2</span> <span class="o">|</span> <span class="mh">0x4</span><span class="p">,</span>
+        <span class="kc">None</span><span class="p">,</span>
+        <span class="mi">3</span><span class="p">,</span>
+        <span class="mh">0x02000000</span><span class="p">,</span>
+        <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">invalid_handle</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">value</span>
+    <span class="k">if</span> <span class="n">handle</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">handle</span> <span class="o">==</span> <span class="n">invalid_handle</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">get_last_error</span><span class="p">(),</span> <span class="s2">&quot;Cannot open Windows runtime directory&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">information</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">create_string_buffer</span><span class="p">(</span><span class="mi">24</span><span class="p">)</span>
+        <span class="n">ok</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">kernel32</span><span class="o">.</span><span class="n">GetFileInformationByHandleEx</span><span class="p">(</span>
+            <span class="n">handle</span><span class="p">,</span>
+            <span class="mi">18</span><span class="p">,</span>
+            <span class="n">information</span><span class="p">,</span>
+            <span class="nb">len</span><span class="p">(</span><span class="n">information</span><span class="p">),</span>
+        <span class="p">))</span>
+        <span class="k">if</span> <span class="n">ok</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">get_last_error</span><span class="p">(),</span> <span class="s2">&quot;Cannot identify Windows runtime directory&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">volume_serial</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="o">.</span><span class="n">from_bytes</span><span class="p">(</span><span class="n">information</span><span class="o">.</span><span class="n">raw</span><span class="p">[:</span><span class="mi">8</span><span class="p">],</span> <span class="s2">&quot;little&quot;</span><span class="p">,</span> <span class="n">signed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">file_id</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">information</span><span class="o">.</span><span class="n">raw</span><span class="p">[</span><span class="mi">8</span><span class="p">:</span><span class="mi">24</span><span class="p">]</span>
+        <span class="n">final_buffer</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">create_unicode_buffer</span><span class="p">(</span><span class="mi">32768</span><span class="p">)</span>
+        <span class="n">final_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">kernel32</span><span class="o">.</span><span class="n">GetFinalPathNameByHandleW</span><span class="p">(</span>
+            <span class="n">handle</span><span class="p">,</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">addressof</span><span class="p">(</span><span class="n">final_buffer</span><span class="p">),</span>
+            <span class="nb">len</span><span class="p">(</span><span class="n">final_buffer</span><span class="p">),</span>
+            <span class="mi">0</span><span class="p">,</span>
+        <span class="p">))</span>
+        <span class="k">if</span> <span class="n">final_length</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">final_length</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">final_buffer</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">get_last_error</span><span class="p">(),</span> <span class="s2">&quot;Cannot canonicalize Windows runtime directory&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">system_directory</span> <span class="o">=</span> <span class="n">final_buffer</span><span class="o">.</span><span class="n">value</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">kernel32</span><span class="o">.</span><span class="n">CloseHandle</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">volume_serial</span><span class="p">,</span> <span class="n">file_id</span><span class="p">,</span> <span class="n">system_directory</span>
+
+
+<div class="viewcode-block" id="verify_manufacturer_native_worker">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.worker_artifact.verify_manufacturer_native_worker">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">verify_manufacturer_native_worker</span><span class="p">(</span><span class="n">executable_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+                                      <span class="n">manifest_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+                                      <span class="n">expected_platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">,</span>
+                                      <span class="n">expected_cache_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ManufacturerNativeWorkerArtifact</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Verify one prepared worker against its cache manifest and target.</span>
+
+<span class="sd">    :param executable_path: Candidate worker executable.</span>
+<span class="sd">    :param manifest_path: Required external cache manifest.</span>
+<span class="sd">    :param expected_platform: Required current host platform.</span>
+<span class="sd">    :param expected_cache_key: Required external source/toolchain/target identity.</span>
+<span class="sd">    :return: Verified worker artifact.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">cache_directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">executable_path</span><span class="o">.</span><span class="n">parent</span>
+    <span class="c1"># Verify the directory itself before following any child path. On Windows,</span>
+    <span class="c1"># junctions are reparse points even when pathlib does not call them symlinks.</span>
+    <span class="n">directory_information</span><span class="p">:</span> <span class="n">os</span><span class="o">.</span><span class="n">stat_result</span> <span class="o">=</span> <span class="n">cache_directory</span><span class="o">.</span><span class="n">lstat</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">cache_directory</span><span class="o">.</span><span class="n">is_symlink</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Prepared manufacturer worker cache directory is a link&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;nt&quot;</span> <span class="ow">and</span> <span class="n">directory_information</span><span class="o">.</span><span class="n">st_file_attributes</span> <span class="o">&amp;</span> <span class="n">stat</span><span class="o">.</span><span class="n">FILE_ATTRIBUTE_REPARSE_POINT</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Prepared manufacturer worker cache directory is a reparse point&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">executable_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">or</span> <span class="n">executable_path</span><span class="o">.</span><span class="n">is_symlink</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Prepared manufacturer worker executable is missing&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="c1"># Both architectures require source/toolchain cache identity. Missing</span>
+    <span class="c1"># metadata must never fall back to trusting an executable on its own.</span>
+    <span class="n">executable_sha256</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_file_sha256</span><span class="p">(</span><span class="n">executable_path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">manifest_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">or</span> <span class="n">manifest_path</span><span class="o">.</span><span class="n">is_symlink</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Prepared manufacturer worker manifest is missing&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">manifest_raw</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">manifest_path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">manifest_raw</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;Prepared manufacturer worker manifest must be an object&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">manifest</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="n">manifest_raw</span>
+    <span class="k">if</span> <span class="p">(</span>
+            <span class="n">manifest</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;schema&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span>
+            <span class="ow">or</span> <span class="n">manifest</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;cache_key&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">!=</span> <span class="n">expected_cache_key</span>
+            <span class="ow">or</span> <span class="n">manifest</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;platform&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">!=</span> <span class="n">expected_platform</span><span class="o">.</span><span class="n">value</span>
+            <span class="ow">or</span> <span class="n">manifest</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;executable_sha256&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">!=</span> <span class="n">executable_sha256</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Prepared manufacturer worker manifest identity differs&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">expected_platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">:</span>
+        <span class="c1"># Preserve full PE32 header and dependency admission after replacing</span>
+        <span class="c1"># the packaged path; a matching digest alone does not prove ABI safety.</span>
+        <span class="n">inspect_native_binary</span><span class="p">(</span><span class="n">executable_path</span><span class="p">,</span> <span class="n">expected_platform</span><span class="p">,</span> <span class="mi">64</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">expected_platform</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">,</span>
+            <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="n">machine</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">inspect_windows_pe_machine</span><span class="p">(</span><span class="n">executable_path</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span>
+        <span class="n">expected_machine</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="mh">0x014c</span>
+            <span class="k">if</span> <span class="n">expected_platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span>
+            <span class="k">else</span> <span class="mh">0x8664</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">machine</span> <span class="o">!=</span> <span class="n">expected_machine</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Prepared manufacturer worker Windows machine differs&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">volume_serial</span><span class="p">,</span> <span class="n">file_id</span><span class="p">,</span> <span class="n">system_directory</span> <span class="o">=</span> <span class="n">_windows_system_identity</span><span class="p">(</span>
+                <span class="n">expected_platform</span>
+            <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Apply the same ELF architecture, dependency and RUNPATH policy used</span>
+        <span class="c1"># for manufacturer libraries before trusting the cached worker.</span>
+        <span class="n">inspect_native_binary</span><span class="p">(</span>
+            <span class="n">path</span><span class="o">=</span><span class="n">executable_path</span><span class="p">,</span>
+            <span class="n">platform</span><span class="o">=</span><span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">LINUX_X64</span><span class="p">,</span>
+            <span class="n">maximum_size</span><span class="o">=</span><span class="mi">64</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">volume_serial</span><span class="p">,</span> <span class="n">file_id</span><span class="p">,</span> <span class="n">system_directory</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span> <span class="s2">&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">ManufacturerNativeWorkerArtifact</span><span class="p">(</span>
+        <span class="n">executable_path</span><span class="o">=</span><span class="n">executable_path</span><span class="p">,</span>
+        <span class="n">content_sha256</span><span class="o">=</span><span class="n">executable_sha256</span><span class="p">,</span>
+        <span class="n">platform</span><span class="o">=</span><span class="n">expected_platform</span><span class="p">,</span>
+        <span class="n">cache_key</span><span class="o">=</span><span class="n">expected_cache_key</span><span class="p">,</span>
+        <span class="n">system_volume_serial</span><span class="o">=</span><span class="n">volume_serial</span><span class="p">,</span>
+        <span class="n">system_file_id</span><span class="o">=</span><span class="n">file_id</span><span class="p">,</span>
+        <span class="n">system_directory</span><span class="o">=</span><span class="n">system_directory</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="resolve_manufacturer_native_worker">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.worker_artifact.resolve_manufacturer_native_worker">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_manufacturer_native_worker</span><span class="p">(</span>
+    <span class="n">selection</span><span class="p">:</span> <span class="n">NativeCompilerSelection</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">prepare_if_missing</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ManufacturerNativeWorkerArtifact</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Verify the expected worker and optionally prepare a genuinely absent cache.</span>
+
+<span class="sd">    :param selection: Explicit provider selection or saved external LLVM.</span>
+<span class="sd">    :param prepare_if_missing: Compile only when no entry exists at the cache path.</span>
+<span class="sd">    :param platform: Explicit supported target, or the native host by default.</span>
+<span class="sd">    :return: Verified cached artifact for the selected worker target.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">platform</span> <span class="o">=</span> <span class="n">_host_platform</span><span class="p">(</span><span class="n">platform</span><span class="p">)</span>
+    <span class="n">sources</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">_worker_sources</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">selection</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">saved_selection</span><span class="p">:</span> <span class="n">NativeCompilerSelection</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">load_saved_local_llvm_selection</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">saved_selection</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Manufacturer native execution requires a configured external LLVM installation&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">resolved_selection</span><span class="p">:</span> <span class="n">NativeCompilerSelection</span> <span class="o">=</span> <span class="n">saved_selection</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">resolved_selection</span> <span class="o">=</span> <span class="n">selection</span>
+    <span class="n">toolset</span><span class="p">:</span> <span class="n">NativeCompilerToolset</span> <span class="o">=</span> <span class="n">resolve_native_compiler_toolset</span><span class="p">(</span><span class="n">resolved_selection</span><span class="p">)</span>
+    <span class="n">toolset</span><span class="o">.</span><span class="n">assert_unchanged</span><span class="p">()</span>
+    <span class="n">cache_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_cache_identity</span><span class="p">(</span><span class="n">platform</span><span class="p">,</span> <span class="n">sources</span><span class="p">,</span> <span class="n">toolset</span><span class="p">)</span>
+    <span class="n">cache_directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">&quot;.veragrid&quot;</span> <span class="o">/</span> <span class="s2">&quot;native-workers&quot;</span> <span class="o">/</span> <span class="n">cache_key</span>
+    <span class="n">executable_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;veragrid-manufacturer-worker.exe&quot;</span> <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;nt&quot;</span> <span class="k">else</span> <span class="s2">&quot;veragrid-manufacturer-worker&quot;</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">lexists</span><span class="p">(</span><span class="n">cache_directory</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">verify_manufacturer_native_worker</span><span class="p">(</span>
+            <span class="n">executable_path</span><span class="o">=</span><span class="n">cache_directory</span> <span class="o">/</span> <span class="n">executable_name</span><span class="p">,</span>
+            <span class="n">manifest_path</span><span class="o">=</span><span class="n">cache_directory</span> <span class="o">/</span> <span class="s2">&quot;manifest.json&quot;</span><span class="p">,</span>
+            <span class="n">expected_platform</span><span class="o">=</span><span class="n">platform</span><span class="p">,</span>
+            <span class="n">expected_cache_key</span><span class="o">=</span><span class="n">cache_key</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">prepare_if_missing</span><span class="p">:</span>
+            <span class="n">preparation</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerPreparation</span> <span class="o">=</span> <span class="n">prepare_manufacturer_native_runtime</span><span class="p">(</span>
+                <span class="n">selection</span><span class="o">=</span><span class="n">resolved_selection</span><span class="p">,</span>
+                <span class="n">platform</span><span class="o">=</span><span class="n">platform</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">preparation</span><span class="o">.</span><span class="n">artifact</span><span class="o">.</span><span class="n">cache_key</span> <span class="o">==</span> <span class="n">cache_key</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">preparation</span><span class="o">.</span><span class="n">artifact</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Manufacturer compiler changed while preparing the worker&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Prepared manufacturer worker cache is absent&quot;</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="prepare_manufacturer_native_runtime">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.worker_artifact.prepare_manufacturer_native_runtime">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">prepare_manufacturer_native_runtime</span><span class="p">(</span>
+    <span class="n">timeout_seconds</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">60.0</span><span class="p">,</span>
+    <span class="n">selection</span><span class="p">:</span> <span class="n">NativeCompilerSelection</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ManufacturerNativeWorkerPreparation</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compile and atomically cache the reviewed target worker when absent.</span>
+
+<span class="sd">    :param timeout_seconds: Finite lock and compiler deadline.</span>
+<span class="sd">    :param selection: Explicit provider selection or saved external LLVM.</span>
+<span class="sd">    :param platform: Explicit supported target, or the native host by default.</span>
+<span class="sd">    :return: Verified artifact plus whether compilation occurred.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">timeout_seconds</span><span class="p">)</span> <span class="ow">or</span> <span class="n">timeout_seconds</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">timeout_seconds</span> <span class="o">&gt;</span> <span class="mf">300.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer worker preparation timeout must be in (0, 300]&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">platform</span> <span class="o">=</span> <span class="n">_host_platform</span><span class="p">(</span><span class="n">platform</span><span class="p">)</span>
+    <span class="n">sources</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">_worker_sources</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">selection</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">saved_selection</span><span class="p">:</span> <span class="n">NativeCompilerSelection</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">load_saved_local_llvm_selection</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">saved_selection</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Manufacturer worker preparation requires a configured external LLVM installation&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">resolved_selection</span><span class="p">:</span> <span class="n">NativeCompilerSelection</span> <span class="o">=</span> <span class="n">saved_selection</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">resolved_selection</span> <span class="o">=</span> <span class="n">selection</span>
+    <span class="n">toolset</span><span class="p">:</span> <span class="n">NativeCompilerToolset</span> <span class="o">=</span> <span class="n">resolve_native_compiler_toolset</span><span class="p">(</span><span class="n">resolved_selection</span><span class="p">)</span>
+    <span class="n">toolset</span><span class="o">.</span><span class="n">assert_unchanged</span><span class="p">()</span>
+    <span class="n">cache_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_cache_identity</span><span class="p">(</span><span class="n">platform</span><span class="p">,</span> <span class="n">sources</span><span class="p">,</span> <span class="n">toolset</span><span class="p">)</span>
+    <span class="n">cache_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">&quot;.veragrid&quot;</span> <span class="o">/</span> <span class="s2">&quot;native-workers&quot;</span>
+    <span class="n">cache_directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">cache_root</span> <span class="o">/</span> <span class="n">cache_key</span>
+    <span class="n">executable_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;veragrid-manufacturer-worker.exe&quot;</span> <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;nt&quot;</span> <span class="k">else</span> <span class="s2">&quot;veragrid-manufacturer-worker&quot;</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">lexists</span><span class="p">(</span><span class="n">cache_directory</span><span class="p">):</span>
+        <span class="n">artifact</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerArtifact</span> <span class="o">=</span> <span class="n">verify_manufacturer_native_worker</span><span class="p">(</span>
+            <span class="n">cache_directory</span> <span class="o">/</span> <span class="n">executable_name</span><span class="p">,</span>
+            <span class="n">cache_directory</span> <span class="o">/</span> <span class="s2">&quot;manifest.json&quot;</span><span class="p">,</span>
+            <span class="n">platform</span><span class="p">,</span>
+            <span class="n">cache_key</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">ManufacturerNativeWorkerPreparation</span><span class="p">(</span><span class="n">artifact</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">cache_root</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">lock_directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">cache_root</span> <span class="o">/</span> <span class="p">(</span><span class="n">cache_key</span> <span class="o">+</span> <span class="s2">&quot;.lock&quot;</span><span class="p">)</span>
+    <span class="n">deadline</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="o">+</span> <span class="n">timeout_seconds</span>
+    <span class="n">lock_owned</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">while</span> <span class="ow">not</span> <span class="n">lock_owned</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">lock_directory</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+            <span class="n">lock_owned</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">except</span> <span class="ne">FileExistsError</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="n">deadline</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">TimeoutError</span><span class="p">(</span><span class="s2">&quot;Timed out waiting for manufacturer worker preparation lock&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
+    <span class="n">build_directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">cache_root</span> <span class="o">/</span> <span class="p">(</span><span class="n">cache_key</span> <span class="o">+</span> <span class="s2">&quot;.building-&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">()))</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">lexists</span><span class="p">(</span><span class="n">cache_directory</span><span class="p">):</span>
+            <span class="n">artifact</span> <span class="o">=</span> <span class="n">verify_manufacturer_native_worker</span><span class="p">(</span>
+                <span class="n">cache_directory</span> <span class="o">/</span> <span class="n">executable_name</span><span class="p">,</span>
+                <span class="n">cache_directory</span> <span class="o">/</span> <span class="s2">&quot;manifest.json&quot;</span><span class="p">,</span>
+                <span class="n">platform</span><span class="p">,</span>
+                <span class="n">cache_key</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="n">ManufacturerNativeWorkerPreparation</span><span class="p">(</span><span class="n">artifact</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">build_directory</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">build_directory</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">build_directory</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+        <span class="n">output_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">build_directory</span> <span class="o">/</span> <span class="n">executable_name</span>
+        <span class="n">toolset</span><span class="o">.</span><span class="n">assert_unchanged</span><span class="p">()</span>
+        <span class="n">arguments</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">_compiler_arguments</span><span class="p">(</span><span class="n">platform</span><span class="p">,</span> <span class="n">sources</span><span class="p">,</span> <span class="n">output_path</span><span class="p">,</span> <span class="n">toolset</span><span class="p">)</span>
+        <span class="n">completed</span><span class="p">:</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">CompletedProcess</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+            <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">toolset</span><span class="o">.</span><span class="n">compiler_path</span><span class="p">),</span> <span class="o">*</span><span class="n">arguments</span><span class="p">],</span>
+            <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">timeout</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">deadline</span> <span class="o">-</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()),</span>
+            <span class="n">shell</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">completed</span><span class="o">.</span><span class="n">returncode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;The selected native compiler could not prepare the manufacturer worker: &quot;</span>
+                <span class="o">+</span> <span class="n">completed</span><span class="o">.</span><span class="n">stderr</span><span class="p">[</span><span class="o">-</span><span class="mi">4096</span><span class="p">:]</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">executable_sha256</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_file_sha256</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span>
+        <span class="n">manifest</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;schema&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+            <span class="s2">&quot;cache_key&quot;</span><span class="p">:</span> <span class="n">cache_key</span><span class="p">,</span>
+            <span class="s2">&quot;platform&quot;</span><span class="p">:</span> <span class="n">platform</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+            <span class="s2">&quot;source_sha256&quot;</span><span class="p">:</span> <span class="n">_source_digest</span><span class="p">(</span><span class="n">sources</span><span class="p">),</span>
+            <span class="s2">&quot;compiler_framework&quot;</span><span class="p">:</span> <span class="n">toolset</span><span class="o">.</span><span class="n">framework</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+            <span class="s2">&quot;compiler_provider_version&quot;</span><span class="p">:</span> <span class="n">toolset</span><span class="o">.</span><span class="n">provider_version</span><span class="p">,</span>
+            <span class="s2">&quot;compiler_path&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">toolset</span><span class="o">.</span><span class="n">compiler_path</span><span class="p">),</span>
+            <span class="s2">&quot;compiler_tool_sha256&quot;</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">toolset</span><span class="o">.</span><span class="n">tool_hashes</span><span class="p">),</span>
+            <span class="s2">&quot;arguments&quot;</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">arguments</span><span class="p">),</span>
+            <span class="s2">&quot;executable_sha256&quot;</span><span class="p">:</span> <span class="n">executable_sha256</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="p">(</span><span class="n">build_directory</span> <span class="o">/</span> <span class="s2">&quot;manifest.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+            <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">manifest</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">verify_manufacturer_native_worker</span><span class="p">(</span>
+            <span class="n">output_path</span><span class="p">,</span>
+            <span class="n">build_directory</span> <span class="o">/</span> <span class="s2">&quot;manifest.json&quot;</span><span class="p">,</span>
+            <span class="n">platform</span><span class="p">,</span>
+            <span class="n">cache_key</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">lexists</span><span class="p">(</span><span class="n">cache_directory</span><span class="p">):</span>
+            <span class="n">artifact</span> <span class="o">=</span> <span class="n">verify_manufacturer_native_worker</span><span class="p">(</span>
+                <span class="n">cache_directory</span> <span class="o">/</span> <span class="n">executable_name</span><span class="p">,</span>
+                <span class="n">cache_directory</span> <span class="o">/</span> <span class="s2">&quot;manifest.json&quot;</span><span class="p">,</span>
+                <span class="n">platform</span><span class="p">,</span>
+                <span class="n">cache_key</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="n">ManufacturerNativeWorkerPreparation</span><span class="p">(</span><span class="n">artifact</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">build_directory</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">cache_directory</span><span class="p">)</span>
+        <span class="n">artifact</span> <span class="o">=</span> <span class="n">verify_manufacturer_native_worker</span><span class="p">(</span>
+            <span class="n">cache_directory</span> <span class="o">/</span> <span class="n">executable_name</span><span class="p">,</span>
+            <span class="n">cache_directory</span> <span class="o">/</span> <span class="s2">&quot;manifest.json&quot;</span><span class="p">,</span>
+            <span class="n">platform</span><span class="p">,</span>
+            <span class="n">cache_key</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">ManufacturerNativeWorkerPreparation</span><span class="p">(</span><span class="n">artifact</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">build_directory</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">build_directory</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">lock_owned</span> <span class="ow">and</span> <span class="n">lock_directory</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="n">lock_directory</span><span class="o">.</span><span class="n">rmdir</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

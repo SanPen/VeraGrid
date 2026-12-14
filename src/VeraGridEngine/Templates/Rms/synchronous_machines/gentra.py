@@ -11,7 +11,7 @@ import math
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
-from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _quadratic_saturation_coefficients
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import quadratic_saturation_coefficients
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import Var, Expr, Const
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
@@ -133,7 +133,7 @@ def build_gentra_template(vf: VarFactory, name: str | None = None,
     else:
         threshold: Expr
         gain: Expr
-        threshold, gain = _quadratic_saturation_coefficients(s10,s12)
+        threshold, gain = quadratic_saturation_coefficients(s10,s12)
         sat_flux = gain*sym.max(epq-threshold,Const(0.0))**2
     field: Var = realization.algebraic('XadIfdPu',epq+(xd-xdp)*id_var+sat_flux,
         epq+(xd-xdp)*id_var+sat_flux)

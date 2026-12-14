@@ -7,7 +7,7 @@
 from VeraGridEngine.enumerations import DeviceType, VarPowerFlowReferenceType
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
-from VeraGridEngine.Templates.template_catalogue import TemplateDefinition, TemplateProp
+from VeraGridEngine.Templates.template_types import TemplateDefinition, TemplateProp
 from VeraGridEngine.Utils.Symbolic.block import Block
 
 
@@ -29,21 +29,21 @@ def ExponentialLoadBuild(vfactory: VarFactory, name: str = "Exponential load RMS
                          Pl0: float = 1.0, Ql0: float = 0.1) -> RmsModelTemplate:
     """
     Builds an RMS model template for an exponential load.
-    
+
     Exponential load model represents load power consumption as an exponential function
     of voltage magnitude. The power varies with voltage raised to an exponent.
-    
+
     The power equations are:
         P = P0 * (V/V0)^a
         Q = Q0 * (V/V0)^b
-    
+
     Where:
         - a is the active power voltage exponent (default 5.0 for constant impedance-like behavior)
         - b is the reactive power voltage exponent (default 5.0 for constant impedance-like behavior)
-    
-    This model is useful for representing loads where power consumption is highly 
+
+    This model is useful for representing loads where power consumption is highly
     sensitive to voltage changes, such as heating loads or certain electronic devices.
-    
+
     :param vfactory: Factory that owns the model's symbolic variables.
     :param name: Name assigned to the generated RMS model template.
     :param Pl0: Initial active power at nominal voltage in per unit.

@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.min_max import SiennaMinMax
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
 
 class SiennaESAC8B(SiennaSchemaModel):
     """Expose every declared ESAC8B property through fixed slots."""
@@ -48,7 +50,6 @@ def parse_sienna_esac8_b(data: dict[str, Any]) -> SiennaESAC8B:
     :return: Typed ESAC8B object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
     return SiennaESAC8B(id=get_required_value(data, 'id', 'ESAC8B'), Tr=get_required_value(data, 'Tr', 'ESAC8B'), Kp=get_required_value(data, 'Kp', 'ESAC8B'), Ki=get_required_value(data, 'Ki', 'ESAC8B'), Kd=get_required_value(data, 'Kd', 'ESAC8B'), Td=get_required_value(data, 'Td', 'ESAC8B'), Ka=get_required_value(data, 'Ka', 'ESAC8B'), Ta=get_required_value(data, 'Ta', 'ESAC8B'), Vr_lim=parse_sienna_min_max(get_required_value(data, 'Vr_lim', 'ESAC8B')), Te=get_required_value(data, 'Te', 'ESAC8B'), Ke=get_required_value(data, 'Ke', 'ESAC8B'), E_sat=get_required_value(data, 'E_sat', 'ESAC8B'), Se=get_required_value(data, 'Se', 'ESAC8B'), V_ref=data.get('V_ref', None))
 
 def sienna_esac8_b_to_json(value: SiennaESAC8B) -> dict[str, Any]:
@@ -57,5 +58,4 @@ def sienna_esac8_b_to_json(value: SiennaESAC8B) -> dict[str, Any]:
     :param value: Typed ESAC8B object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
     return {'id': value.id, 'Tr': value.Tr, 'Kp': value.Kp, 'Ki': value.Ki, 'Kd': value.Kd, 'Td': value.Td, 'Ka': value.Ka, 'Ta': value.Ta, 'Vr_lim': sienna_min_max_to_json(value.Vr_lim), 'Te': value.Te, 'Ke': value.Ke, 'E_sat': value.E_sat, 'Se': value.Se, 'V_ref': value.V_ref}

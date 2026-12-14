@@ -19,11 +19,14 @@ and an explicit description of the comparison scope.
 
 | Reference software | VeraGrid study | Main comparison |
 |---|---|---|
+| OpenDSS | RMS time domain | Classical generator response to a temporary three-phase fault |
 | ANDES | RMS time domain | Common physical-state trajectories, with and without an event |
-| ANDES | RMS small signal | Operating point, state matrix, eigenvalues, and participation factors |
+| ANDES | RMS small signal | State matrix, eigenvalues, and participation factors from a common operating point |
 | DIgSILENT PowerFactory | RMS time domain | Responses of an interconnected system containing standard dynamic models |
+| STAMP | RMS time domain | SG1 speed response to a load-conductance step |
 | STAMP | RMS small signal | Eigenvalues of an equivalent WSCC dynamic model |
 | STAMP | EMT Floquet | Rightmost continuous-time exponents derived from Floquet multipliers |
+| PowerSimulationsDynamics.jl | RMS time domain | Event trajectories and timing for four benchmark networks |
 | PowerSimulationsDynamics.jl | RMS small signal | Matched modal spectra for four benchmark networks |
 
 The comparisons do not claim that the programs use the same internal
@@ -37,6 +40,10 @@ The following quantities appear throughout this page:
 - **Maximum absolute error** is the largest absolute difference over all
   compared samples and states.
 - **RMSE** is the root-mean-square error over all compared samples and states.
+- **Maximum per-state relative RMSE** is the largest value of
+  $100\,\mathrm{RMSE}(x)/\mathrm{RMS}(x_{ref})$ among the compared states. It
+  is reported as a percentage and keeps each state normalized by its own
+  reference trajectory.
 - **Relative state-matrix error** is
   $\lVert A_{VG}-A_{ref}\rVert_F/\lVert A_{ref}\rVert_F$.
 - **Eigenvalue error** is evaluated after matching the nearest corresponding
@@ -45,10 +52,11 @@ The following quantities appear throughout this page:
 - **Participation-factor error** is meaningful only for non-repeated modes.
   The basis of a repeated eigenspace is not unique.
 
-Timing values are single wall-clock observations from the recorded validation
-runs. They describe those runs and are not general performance guarantees.
-Software version, hardware, linear algebra libraries, compilation caches, and
-the selected solver settings can all change the result.
+The ANDES timing values are wall-clock measurements from ten complete
+repetitions. Tables report the arithmetic mean and sample standard deviation.
+They characterize the measured environment and are not general performance
+guarantees: software version, hardware, linear algebra libraries, compilation
+caches, background load, and solver settings can all change the result.
 
 ## 1. ANDES comparison
 
@@ -72,27 +80,20 @@ but they are not incorrectly paired with unrelated VeraGrid states.
 
 ### 1.1 RMS small-signal stability
 
-The RMS small-signal study compares four layers of the calculation:
+The RMS small-signal study compares three layers of the calculation:
 
-1. the power-flow operating point;
-2. the exported state inventory;
-3. the linearized state matrix and its eigenvalues;
-4. participation factors for non-repeated modes.
+1. the exported state inventory;
+2. the linearized state matrix and its eigenvalues;
+3. participation factors for non-repeated modes.
+
+The solved bus voltages are checked as a prerequisite to ensure that both
+linearizations start from the same operating point. Their differences are not
+reported as small-signal results.
 
 All exported eigenvalues are retained. In WECC179, 21 repeated modes are
 included in the eigenvalue comparison and spectrum but excluded from the
 participation-factor norm because their individual eigenvectors can rotate
 within the repeated eigenspace.
-
-#### Operating-point agreement
-
-| Case | Maximum voltage-magnitude error (pu) | Maximum angle error (rad) |
-|---|---:|---:|
-| Kundur | $2.990\times10^{-7}$ | $3.074\times10^{-7}$ |
-| IEEE14 | $5.428\times10^{-9}$ | $1.408\times10^{-8}$ |
-| IEEE39 | $1.724\times10^{-7}$ | $1.744\times10^{-7}$ |
-| NPCC140 | $9.992\times10^{-16}$ | $5.773\times10^{-15}$ |
-| WECC179 | $1.785\times10^{-6}$ | $7.764\times10^{-6}$ |
 
 #### Linearization and modal agreement
 
@@ -145,23 +146,45 @@ individual eigenvector bases are not unique.
 
 #### Recorded small-signal timings
 
-The complete measured workflow includes case loading or construction,
-power flow, dynamic preparation, numerical small-signal analysis, and result
-export. The production kernel isolates the numerical small-signal calculation.
+The primary timing comparison is the **warm small-signal calculation**: the
+second complete call after one warm-up, including state-matrix construction,
+eigensolution, participation factors, and result assembly. Both engines have
+already prepared and initialized their problems at this boundary.
 
-| Case | ANDES total (s) | VeraGrid total (s) | ANDES kernel (s) | VeraGrid kernel (s) |
-|---|---:|---:|---:|---:|
-| Kundur | 0.647732 | 1.829239 | 0.013852 | 0.030901 |
-| IEEE14 | 0.614612 | 3.086192 | 0.002962 | 0.042896 |
-| IEEE39 | 0.779038 | 3.437096 | 0.125438 | 0.055578 |
-| NPCC140 | 2.544027 | 5.203009 | 0.342250 | 0.162901 |
-| WECC179 | 1.927876 | 6.184687 | 0.376404 | 0.281134 |
+| Case | ANDES mean ± std (s) | VeraGrid mean ± std (s) | ANDES/VG |
+|---|---:|---:|---:|
+| Kundur | 0.000893 ± 0.000191 | 0.001717 ± 0.000494 | 0.520 |
+| IEEE14 | 0.003304 ± 0.000737 | 0.006844 ± 0.010778 | 0.483 |
+| IEEE39 | 0.304851 ± 0.093430 | 0.016564 ± 0.000904 | 18.404 |
+| NPCC140 | 1.043203 ± 0.399341 | 0.253027 ± 0.086723 | 4.123 |
+| WECC179 | 1.174386 ± 0.449940 | 0.428232 ± 0.160363 | 2.742 |
 
-ANDES is faster for the complete recorded workflow in all five runs. VeraGrid's
-small-signal kernel is faster for IEEE39, NPCC140, and WECC179, while its
-dynamic-model preparation and symbolic compilation dominate the complete
-workflow. These single runs identify where time was spent; they should be
-read as illustrative measurements rather than a general performance ordering.
+`ANDES/VG` is ANDES time divided by VeraGrid time. A value above one is the
+factor by which VeraGrid was faster; a value below one means ANDES was faster.
+On the directly comparable calculation, ANDES is faster for Kundur and IEEE14,
+whereas VeraGrid is approximately 18.4 times faster for IEEE39, 4.1 times for
+NPCC140, and 2.7 times for WECC179. The large IEEE14 VeraGrid deviation reflects
+an isolated slow observation and should be considered when interpreting its
+mean.
+
+For completeness, the next table adds each engine's own post-power-flow
+preparation to the warm small-signal calculation. Case construction, power
+flow, warm-up, export, comparison, and figure generation remain excluded.
+
+| Case | ANDES mean ± std (s) | VeraGrid mean ± std (s) | ANDES/VG |
+|---|---:|---:|---:|
+| Kundur | 0.044340 ± 0.009668 | 0.161635 ± 0.005548 | 0.274 |
+| IEEE14 | 0.067438 ± 0.006387 | 0.593131 ± 0.129084 | 0.114 |
+| IEEE39 | 0.411049 ± 0.114728 | 0.892825 ± 0.097345 | 0.460 |
+| NPCC140 | 1.274944 ± 0.762382 | 11.329419 ± 4.821830 | 0.113 |
+| WECC179 | 1.347892 ± 0.438019 | 11.982219 ± 6.233291 | 0.112 |
+
+These broader totals are architecture-dependent and are not a phase-for-phase
+preparation benchmark. ANDES reuses pregenerated numerical functions, while
+VeraGrid constructs and numerically compiles its RMS problem during the
+measured preparation stage. The table therefore describes each engine's normal
+elapsed path from a solved power flow to a small-signal result, not equivalent
+internal work.
 
 ### 1.2 RMS time-domain simulation
 
@@ -175,18 +198,27 @@ method and a nonlinear tolerance of $10^{-6}$:
 
 The event cases contain the complete requested 2,001-point time grid. No
 adaptive time-step reduction was accepted. Both programs solve the power flow
-twice: the first cold solve is a warm-up diagnostic, while the second warm solve
-initializes RMS and is included in the analyzed timing. File export is excluded.
+twice: the first solve is an excluded warm-up and the second supplies the
+operating point used to initialize RMS. Power-flow and file-export time are
+excluded from the RMS timing totals.
 
 #### Common-state trajectory agreement
 
-| Case | Base maximum error | Base RMSE | Event maximum error | Event RMSE |
-|---|---:|---:|---:|---:|
-| Kundur | $4.614090\times10^{-7}$ | $1.634077\times10^{-7}$ | $4.614090\times10^{-7}$ | $1.622421\times10^{-7}$ |
-| IEEE14 | $1.169621\times10^{-4}$ | $1.189528\times10^{-5}$ | $1.169621\times10^{-4}$ | $8.522151\times10^{-6}$ |
-| IEEE39 | $5.694527\times10^{-6}$ | $7.339261\times10^{-7}$ | $5.694640\times10^{-6}$ | $7.339084\times10^{-7}$ |
-| NPCC140 | $4.780440\times10^{-7}$ | $6.554596\times10^{-8}$ | $4.780440\times10^{-7}$ | $6.554454\times10^{-8}$ |
-| WECC179 | $1.535531\times10^{-3}$ | $4.515396\times10^{-5}$ | $1.535531\times10^{-3}$ | $3.827806\times10^{-5}$ |
+| Case | Base maximum absolute error | Base absolute RMSE | Base maximum relative RMSE | Event maximum absolute error | Event absolute RMSE | Event maximum relative RMSE |
+|---|---:|---:|---:|---:|---:|---:|
+| Kundur | $4.614090\times10^{-7}$ | $1.634310\times10^{-7}$ | $7.514587\times10^{-4}\%$ | $4.614090\times10^{-7}$ | $1.623597\times10^{-7}$ | $4.696515\times10^{-4}\%$ |
+| IEEE14 | $1.169618\times10^{-4}$ | $1.189578\times10^{-5}$ | $1.374257\times10^{-2}\%$ | $1.169618\times10^{-4}$ | $8.522585\times10^{-6}$ | $9.892989\times10^{-3}\%$ |
+| IEEE39 | $5.694499\times10^{-6}$ | $7.339123\times10^{-7}$ | $2.222097\times10^{-4}\%$ | $5.694629\times10^{-6}$ | $7.339001\times10^{-7}$ | $2.230197\times10^{-4}\%$ |
+| NPCC140 | $4.776740\times10^{-7}$ | $6.554336\times10^{-8}$ | $4.386829\times10^{-5}\%$ | $4.777500\times10^{-7}$ | $6.554303\times10^{-8}$ | $4.386213\times10^{-5}\%$ |
+| WECC179 | $1.535531\times10^{-3}$ | $4.515396\times10^{-5}$ | $5.201215\times10^{-1}\%$ | $1.535531\times10^{-3}$ | $3.827806\times10^{-5}$ | $7.563554\times10^{-1}\%$ |
+
+The maximum absolute error and absolute RMSE are raw differences after aligning
+common physical states and removing the common rotor-angle reference offset.
+They retain the native units of each state, mainly per unit with rotor angles
+in radians; because the aggregate metrics combine different state types, they
+do not have one common physical unit. The percentage column is different: each
+state is normalized separately against the RMS magnitude of its ANDES
+trajectory, and the table reports the largest relative RMSE among those states.
 
 The case-level diagnostics are important for interpreting the largest number:
 
@@ -248,19 +280,42 @@ branches responsible for the difference.
 
 #### Recorded RMS timings
 
-| Case | Base ANDES (s) | Base VeraGrid (s) | Event ANDES (s) | Event VeraGrid (s) |
-|---|---:|---:|---:|---:|
-| Kundur | 4.535880 | 5.057498 | 4.870898 | 5.445997 |
-| IEEE14 | 9.597229 | 4.081667 | 25.810310 | 9.504345 |
-| IEEE39 | 8.543582 | 9.962002 | 11.345670 | 31.876980 |
-| NPCC140 | 14.851950 | 31.331610 | 20.462640 | 61.169760 |
-| WECC179 | 13.882940 | 49.423460 | 58.890590 | 89.751240 |
+The directly comparable calculation is **RMS integration**, measured after each
+engine has prepared and initialized its own problem. It includes all fixed
+Backward Euler steps and, for the event scenario, the split at $t=0.2$ s.
 
-These analyzed totals contain model setup, the warm power flow, dynamic
-initialization and numerical preparation, and integration. The cold power flow
-and result export are excluded. The winner changes with the network and
-scenario because total DAE dimension, Jacobian sparsity and fill-in, nonlinear
-iterations, factorization reuse, and model preparation all contribute.
+| Case | Base ANDES mean ± std (s) | Base VG mean ± std (s) | Base ANDES/VG | Event ANDES mean ± std (s) | Event VG mean ± std (s) | Event ANDES/VG |
+|---|---:|---:|---:|---:|---:|---:|
+| Kundur | 5.414615 ± 1.856615 | 3.965593 ± 1.153345 | 1.365 | 6.762453 ± 2.805028 | 6.974620 ± 0.538050 | 0.970 |
+| IEEE14 | 18.688004 ± 1.788384 | 6.015145 ± 1.375258 | 3.107 | 30.499956 ± 1.724160 | 10.418102 ± 0.838289 | 2.928 |
+| IEEE39 | 7.224755 ± 3.466185 | 11.845605 ± 0.964343 | 0.610 | 15.262547 ± 1.414052 | 22.604439 ± 1.445518 | 0.675 |
+| NPCC140 | 7.142562 ± 1.037540 | 30.571816 ± 13.414692 | 0.234 | 12.916480 ± 1.299054 | 78.756701 ± 4.986353 | 0.164 |
+| WECC179 | 15.428264 ± 1.357984 | 49.741284 ± 1.043232 | 0.310 | 64.333863 ± 15.846082 | 92.207225 ± 1.309779 | 0.698 |
+
+The integration means favor VeraGrid for IEEE14, are close for Kundur once the
+observed deviations are considered, and favor ANDES for IEEE39, NPCC140, and
+WECC179. In the two largest systems, VeraGrid's integration time is dominated
+by right-hand-side evaluation rather than Jacobian assembly or the linear
+solve.
+
+The broader post-power-flow workflow totals add engine-specific problem
+preparation and initialization to integration. Case construction, power flow,
+export, comparison, and figure generation are excluded.
+
+| Case | Base ANDES mean ± std (s) | Base VG mean ± std (s) | Base ANDES/VG | Event ANDES mean ± std (s) | Event VG mean ± std (s) | Event ANDES/VG |
+|---|---:|---:|---:|---:|---:|---:|
+| Kundur | 5.518729 ± 1.841457 | 4.822109 ± 1.269407 | 1.144 | 6.827898 ± 2.838630 | 7.583715 ± 0.546392 | 0.900 |
+| IEEE14 | 18.809339 ± 1.788085 | 7.739914 ± 1.383769 | 2.430 | 30.824915 ± 1.546609 | 12.313081 ± 0.836796 | 2.503 |
+| IEEE39 | 7.313634 ± 3.501322 | 15.305193 ± 1.000791 | 0.478 | 15.376218 ± 1.329599 | 25.835393 ± 1.267568 | 0.595 |
+| NPCC140 | 7.236551 ± 1.016468 | 41.612193 ± 16.829092 | 0.174 | 13.073083 ± 1.560770 | 91.578962 ± 5.824346 | 0.143 |
+| WECC179 | 15.526179 ± 1.354005 | 66.135862 ± 1.832948 | 0.235 | 64.506117 ± 15.895182 | 108.385250 ± 1.543091 | 0.595 |
+
+These workflow totals are architecture-dependent. ANDES setup and
+initialization reuse pregenerated numerical functions, whereas VeraGrid builds,
+initializes, and numerically compiles `RmsProblemDae` in this phase. The totals
+therefore compare each engine's normal elapsed workflow after power flow; they
+must not be interpreted as evidence that both programs execute the same
+preparation operation at different speeds.
 
 ## 2. PowerFactory comparison
 
@@ -292,23 +347,28 @@ can be transferred into VeraGrid before carrying out a study.
 
 ## 3. STAMP comparison
 
-STAMP provides a second independent implementation for modal validation. The
-comparison covers both an RMS equilibrium and an EMT periodic orbit.
+STAMP provides an independent implementation for the WSCC validation. The
+comparison covers an RMS equilibrium, an EMT periodic orbit, and an RMS
+time-domain load event.
 
-The saved nonlinear WSCC model inputs, STAMP eigenvalue CSV, and standalone
-benchmark runners are documented in
+The saved nonlinear WSCC model inputs, STAMP reference CSV files, and
+standalone benchmark runners are documented in
 [`benchmarks/stamp_wscc/README.md`](../../benchmarks/stamp_wscc/README.md).
-The runners load committed `.veragrid` grids and do not launch STAMP at run
-time. The EMT runner compares a fixed rightmost subset because its additional
-and strongly damped modes are not all directly comparable with STAMP's RMS
-reference.
+The modal runners load committed `.veragrid` grids and do not launch STAMP at
+run time. The time-domain workflow includes a separate MATLAB/Simulink script
+for regenerating the STAMP reference trajectory; the saved results can be
+compared without MATLAB. The EMT runner compares a fixed rightmost subset
+because its additional and strongly damped modes are not all directly
+comparable with STAMP's RMS reference.
 
 ### 3.1 RMS small-signal comparison
 
 The RMS benchmark uses a WSCC system with equivalent components, network data,
 operating point, and dynamic equations. VeraGrid's native grid models are
 replaced by fully dynamic models containing the states required for the STAMP
-comparison. The corresponding eigenvalue spectra coincide.
+comparison. The complete 88-state spectra are matched one-to-one in the
+complex plane. The recorded maximum eigenvalue distance is
+$2.24427\times10^{-8}\ \mathrm{s}^{-1}$.
 
 This replacement is important: comparing a native algebraic network model with
 a fully dynamic network realization would mix formulation differences with
@@ -334,11 +394,10 @@ $$
 where $T$ is the periodic-orbit period. The resulting rightmost exponents are
 compared with the STAMP RMS eigenvalues.
 
-The saved **nonlinear** EMT fixture in `benchmarks/stamp_wscc/` gives a maximum difference of about
-`0.00204 s^-1` over its 10 rightmost matched STAMP modes. Its first run had a
-larger `0.0819 s^-1` difference because the nonlinear EMT wrapper did not use
-the synchronous generator's speed as its frame reference; the corrected
-wrapper, grid, and periodic state now do. Strongly damped, far-left EMT modes
+The saved **nonlinear** EMT fixture uses the synchronous generator speed as
+the converter frame reference. Its maximum distance over the 10 rightmost
+matched STAMP modes is $0.00204335\ \mathrm{s}^{-1}$; the dominant-mode
+distance is $0.0001083\ \mathrm{s}^{-1}$. Strongly damped, far-left EMT modes
 are less precise because their one-period multipliers are extremely small.
 The full EMT model also contains three-phase modes with no one-to-one RMS
 counterpart.
@@ -348,20 +407,48 @@ counterpart.
 *Corrected nonlinear EMT run: 124 Floquet exponents and the 88 STAMP RMS
 reference modes. The left panel shows the visible range from `-2500` to
 `20 s^-1`; additional far-left EMT modes are outside that range. The right
-panel zooms in on the rightmost modes. The earlier file named
-`stamp_wscc_corrected_rms_emt_spectrum.png` was produced from the linearized
-converter model and is not this benchmark.*
+panel zooms in on the rightmost modes.*
+
+### 3.3 RMS time-domain comparison
+
+The time-domain benchmark applies a 1% conductance increase to Load 1 at
+$t=0.01$ s and simulates for $0.3$ s with a fixed $10^{-5}$ s step. The
+compared observable is the SG1 speed in per unit. STAMP uses explicit Euler
+(`ode1`), while VeraGrid uses implicit Backward Euler with a Newton tolerance
+of $10^{-9}$, so the elapsed times describe the stated implementations rather
+than a matched-solver speed comparison.
+
+STAMP records three simulations after an untimed warm-up; VeraGrid has one
+recorded simulation. STAMP's samples are 29.231, 13.328, and 12.576 s, giving a
+median of 13.328 s. VeraGrid's simulation takes 128.156 s, or 9.616 times the
+STAMP median. Model generation and first Simulink compilation are excluded
+from the STAMP samples; power flow and event setup are excluded from the
+VeraGrid simulation time.
+
+| SG1 speed comparison | Value |
+|---|---:|
+| RMSE | $7.43\times10^{-8}$ pu |
+| Maximum absolute error | $1.82\times10^{-7}$ pu |
+
+Both trajectories start at 1 pu and finish near 0.999926 pu. The numerical
+agreement is therefore strong for this event, but the timing ratio must be
+interpreted with the different integrators and unequal sample counts stated
+above.
 
 ## 4. PowerSimulationsDynamics.jl comparison
 
-The RMS small-signal comparison with PowerSimulationsDynamics.jl uses
-equivalent models, network data, and operating points for four systems:
+The PowerSimulationsDynamics.jl benchmarks use equivalent models, network
+data, operating points, and events. They cover both RMS small-signal analysis
+and RMS time-domain simulation for four systems.
 
 The committed `.veragrid` inputs, Julia reference CSVs, reproducible runner,
 package versions, and detailed comparison contract are documented in
 [`benchmarks/powersystems_julia/README.md`](../../benchmarks/powersystems_julia/README.md).
-The benchmark runs VeraGrid against saved Julia results; it does not require a
-Julia installation at run time.
+The comparison runners use saved Julia results and do not require a Julia
+installation. Separate Julia and VeraGrid measurement scripts reproduce the
+timing studies.
+
+### 4.1 RMS small-signal comparison
 
 | Case | Finite modes in each program | Recorded modal agreement |
 |---|---:|---|
@@ -373,8 +460,10 @@ Julia installation at run time.
 For WECC 240, the recorded after-first-run small-signal eigenanalysis took
 $3.15268\ \mathrm{s}$ in Julia and a median of $4.5152\ \mathrm{s}$ across 20
 VeraGrid runs on the same machine. VeraGrid therefore took $1.4321$ times as
-long for the eigenanalysis. Model construction, power flow, and initialization
-are reported separately by the executable benchmark.
+long for the eigenanalysis. The Julia value is one after-first-run sample,
+whereas the VeraGrid value is the median of 20 measurements. Model
+construction, power flow, and initialization are reported separately by the
+executable benchmark.
 
 VeraGrid's sparse SSA variant requested 100 modes and took a median of
 $3.38921\ \mathrm{s}$ across 20 after-first-run measurements, compared with
@@ -393,3 +482,68 @@ individual distances, and full spectra must be inspected together.
 
 *Matched spectra for the two-bus, three-bus, and IEEE9 systems. The numerical
 matching errors are reported in the table above.*
+
+### 4.2 RMS time-domain comparison
+
+The RMS time-domain benchmark applies one event at $t=1$ s in each system: a
+generator reference change in the two-bus, three-bus, and IEEE9 cases, and a
+line trip in WECC 240. Each engine performs ten fresh simulations sequentially
+on the same host. The first repetition contains cold compilation and is kept in
+the raw CSV files; the table summarizes repetitions 2–10 as the median with
+the 10th and 90th percentiles.
+
+VeraGrid uses its vectorized adaptive BDF1–5 power-balance formulation;
+PowerSimulationsDynamics.jl uses adaptive Sundials IDA. Both reproduce the
+same event, but the integration ratios are descriptive because the numerical
+algorithms are different. `Julia/VG` is Julia time divided by VeraGrid time, so
+a value above one means VeraGrid was faster.
+
+| Case | VeraGrid total (s) | Julia total (s) | Julia/VG | VeraGrid integration (s) | Julia integration (s) | Julia/VG | VeraGrid RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Two bus, 10 s | 0.232 [0.224, 0.245] | 0.0159 [0.0150, 0.0244] | 0.069 | 0.175 [0.171, 0.188] | 0.00176 [0.00170, 0.00202] | 0.010 | $1.24\times10^{-3}$ |
+| Three bus, 10 s | 0.526 [0.509, 0.567] | 0.0199 [0.0190, 0.0233] | 0.038 | 0.345 [0.326, 0.373] | 0.00442 [0.00430, 0.00468] | 0.013 | $1.45\times10^{-7}$ |
+| IEEE9, 2 s | 0.341 [0.324, 0.353] | 0.0191 [0.0188, 0.0209] | 0.056 | 0.131 [0.122, 0.134] | 0.00282 [0.00276, 0.00320] | 0.022 | $4.85\times10^{-7}$ |
+| WECC 240, 20 s | 35.1 [34.4, 36.7] | 23.8 [23.0, 28.5] | 0.678 | 14.9 [14.6, 15.5] | 15.9 [15.6, 20.2] | 1.067 | $1.11\times10^{-4}$ |
+
+![PowerSimulationsDynamics.jl and VeraGrid RMS timings](./figures/dynamics/Benchmarking/powersystems_julia_rms_case_timing.png)
+
+*Complete workflow and integration timings for repetitions 2–10. Dots are
+individual observations and horizontal bars are medians; both axes use a
+logarithmic time scale.*
+
+The WECC result illustrates why integration and complete workflow must remain
+separate. Over the 20 s horizon VeraGrid integration is slightly faster, while
+its complete workflow is slower because problem construction takes longer. A
+separate 5 s WECC study shows a larger integration difference: VeraGrid takes
+5.90 [5.83, 6.16] s and Julia 14.43 [12.01, 18.22] s, so VeraGrid integration
+is 2.45 times faster. The corresponding complete times are 25.56 [24.93,
+25.94] s and 23.28 [20.28, 27.99] s, respectively, and the trajectory RMSE is
+$8.13\times10^{-5}$ pu.
+
+![Five-second WECC RMS timing comparison](./figures/dynamics/Benchmarking/powersystems_julia_wecc_five_second_comparison.png)
+
+*Warm-run medians for the focused five-second WECC 240 study. VeraGrid is
+faster during integration, while Julia has the shorter complete workflow.*
+
+## OpenDSS comparison: classical generator RMS response
+
+OpenDSS input: {download}`rms_generator/master.dss <../../benchmarks/opendss_comparison/data/feature_benchmarks/rms_generator/master.dss>`. The repository contains the {download}`case runner <../../benchmarks/opendss_comparison/data/feature_benchmarks/rms_generator/run.py>`, {download}`shared comparison code <../../benchmarks/opendss_comparison/feature_benchmarks.py>` and {download}`comparison table <../../benchmarks/opendss_comparison/data/feature_benchmarks/rms_generator/rms_comparison.csv>`. Run the case from the repository root with:
+
+```bash
+.venv/bin/python benchmarks/opendss_comparison/data/feature_benchmarks/rms_generator/run.py
+```
+
+The runner expects the neighboring `OpenDSS-C/OpenDSSC` build; it needs the repository layout and installed VeraGrid dependencies. To use another executable, run the full suite with `.venv/bin/python benchmarks/opendss_comparison/benchmark.py --opendss /path/to/OpenDSSC`. `compared` means values were produced, not that an accuracy threshold passed.
+
+The `rms_generator` case compares a 5 MVA, 60 Hz classical generator during a balanced 5 Ω fault applied at 0.1 s and cleared at 0.2 s. The native importer creates its constant-PQ power-flow model and GENCLS RMS parameters. The benchmark constructs the fault events explicitly and represents the ideal source with a fixed-rotor machine. OpenDSS uses predictor-corrector steps and VeraGrid uses implicit trapezoidal steps, both 5 ms.
+
+| Maximum absolute difference | Value |
+| --- | ---: |
+| Generator terminal voltage | 0.000287 pu |
+| Generator active power | 0.222 MW |
+| Rotor angle | 0.574° |
+| Frequency | 0.0282 Hz |
+
+![Classical generator RMS comparison](figures/opendss_benchmarks/rms_comparison.png)
+
+The full time traces and reference input are in `benchmarks/opendss_comparison/data/feature_benchmarks/rms_generator/`. This case is a comparison, not a validation of all dynamic models. OpenDSS script events, custom dynamic models, unbalanced generators and non-constant-PQ generator models are not imported.

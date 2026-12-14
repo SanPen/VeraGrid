@@ -155,28 +155,28 @@ def compare_nc(nc_gslv: "pg.NumericalCircuit", nc_gc: NumericalCircuit, tol: flo
                        'BranchData', 'tap_angle')
 
     # VSC data
-    errors += compare_branch_parent_data(nc_gslv.vsc_data, nc_gc.vsc_data, tol, "VscData")
-    errors += CheckArr(nc_gslv.vsc_data.alpha1, nc_gc.vsc_data.alpha1, tol, 'VscData', 'alpha1')
-    errors += CheckArr(nc_gslv.vsc_data.alpha2, nc_gc.vsc_data.alpha2, tol, 'VscData', 'alpha2')
-    errors += CheckArr(nc_gslv.vsc_data.alpha3, nc_gc.vsc_data.alpha3, tol, 'VscData', 'alpha3')
+    errors += compare_branch_parent_data(nc_gslv.vsc_data, nc_gc.converter_data, tol, "ConverterData")
+    errors += CheckArr(nc_gslv.vsc_data.alpha1, nc_gc.converter_data.alpha1, tol, 'ConverterData', 'alpha1')
+    errors += CheckArr(nc_gslv.vsc_data.alpha2, nc_gc.converter_data.alpha2, tol, 'ConverterData', 'alpha2')
+    errors += CheckArr(nc_gslv.vsc_data.alpha3, nc_gc.converter_data.alpha3, tol, 'ConverterData', 'alpha3')
 
     errors += CheckArrEq(convert_gslv_arr_to_idx(np.array(nc_gslv.vsc_data.control1), converter_control_type_dict),
-                         nc_gc.vsc_data.control1_int,
-                         'VscData', 'control1')
+                         nc_gc.converter_data.control1_int,
+                         'ConverterData', 'control1')
     errors += CheckArrEq(convert_gslv_arr_to_idx(np.array(nc_gslv.vsc_data.control2), converter_control_type_dict),
-                         nc_gc.vsc_data.control2_int,
-                         'VscData', 'control2')
+                         nc_gc.converter_data.control2_int,
+                         'ConverterData', 'control2')
 
-    errors += CheckArr(nc_gslv.vsc_data.control1_val, nc_gc.vsc_data.control1_val, tol, 'VscData', 'control1_val')
-    errors += CheckArr(nc_gslv.vsc_data.control2_val, nc_gc.vsc_data.control2_val, tol, 'VscData', 'control2_val')
+    errors += CheckArr(nc_gslv.vsc_data.control1_val, nc_gc.converter_data.control1_val, tol, 'ConverterData', 'control1_val')
+    errors += CheckArr(nc_gslv.vsc_data.control2_val, nc_gc.converter_data.control2_val, tol, 'ConverterData', 'control2_val')
 
-    errors += CheckArrEq(nc_gslv.vsc_data.control1_bus_idx, nc_gc.vsc_data.control1_bus_idx, 'VscData',
+    errors += CheckArrEq(nc_gslv.vsc_data.control1_bus_idx, nc_gc.converter_data.control1_bus_idx, 'ConverterData',
                          'control1_bus_idx')
-    errors += CheckArrEq(nc_gslv.vsc_data.control2_bus_idx, nc_gc.vsc_data.control2_bus_idx, 'VscData',
+    errors += CheckArrEq(nc_gslv.vsc_data.control2_bus_idx, nc_gc.converter_data.control2_bus_idx, 'ConverterData',
                          'control2_bus_idx')
-    errors += CheckArrEq(nc_gslv.vsc_data.control1_branch_idx, nc_gc.vsc_data.control1_branch_idx, 'VscData',
+    errors += CheckArrEq(nc_gslv.vsc_data.control1_branch_idx, nc_gc.converter_data.control1_branch_idx, 'ConverterData',
                          'control1_branch_idx')
-    errors += CheckArrEq(nc_gslv.vsc_data.control2_branch_idx, nc_gc.vsc_data.control2_branch_idx, 'VscData',
+    errors += CheckArrEq(nc_gslv.vsc_data.control2_branch_idx, nc_gc.converter_data.control2_branch_idx, 'ConverterData',
                          'control2_branch_idx')
 
     # HVDC data

@@ -11,7 +11,7 @@ import math
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
-from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _esst3a_fex
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import esst3a_fex
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
@@ -36,7 +36,7 @@ class Ac9cRectifierSupplySettings:
         self.ve0: float = ve0
 
 
-def _ac9c_fex_value(value: float) -> float:
+def ac9c_fex_value(value: float) -> float:
     """Evaluate the PSS/E five-region AC9C rectifier characteristic.
 
     :param value: Normalized source loading ``IN``.
@@ -61,7 +61,7 @@ def build_ac9c_rectifier_supply_template(
 ) -> RmsModelTemplate:
     """Build one PSS/E AC9C loaded source channel with its voltage ceiling.
 
-    PSS/E 35.2 Model Library §6.14 defines ``IN=KC*VFE/VE`` and
+    The AC9C model defines ``IN=KC*VFE/VE`` and
     ``VB=min(VBMAX, VFE*FEX(IN))`` for each of its two source channels.
 
     :param vf: Factory owning the block symbols.
@@ -94,11 +94,11 @@ def build_ac9c_rectifier_supply_template(
         loading * source_voltage, exciter_voltage, Const(1.0),
     )
     supply_expression: Expr = sym.min(
-        maximum, source_voltage * _esst3a_fex(normalized_loading),
+        maximum, source_voltage * esst3a_fex(normalized_loading),
     )
     loading0: float = selected.kc * selected.source0 / selected.ve0
     output0: float = min(
-        selected.vbmax, selected.source0 * _ac9c_fex_value(loading0),
+        selected.vbmax, selected.source0 * ac9c_fex_value(loading0),
     )
     supply: Var = control.algebraic('AvailableVoltagePu', supply_expression, Const(output0))
     return control.finish((supply,), 'AC9C loaded potential-source rectifier channel')

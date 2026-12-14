@@ -208,7 +208,7 @@ class AvailableTransferCapacityTimeSeriesResults(ResultsTemplate):
 
 
 class AvailableTransferCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
-    __slots__ = ("options",)
+    __slots__ = ("options", "scn_idx",)
 
     tpe = SimulationTypes.NetTransferCapacityTS_run
     name = tpe.value
@@ -217,6 +217,7 @@ class AvailableTransferCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
                  grid: MultiCircuit,
                  options: AvailableTransferCapacityOptions | None,
                  time_indices: IntVec | None,
+                 scn_idx: int,
                  clustering_results: Union[ClusteringResults, None] = None):
 
         """
@@ -225,6 +226,7 @@ class AvailableTransferCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
         :param options: OPF options
         :param time_indices: array of time indices to simulate
         :param clustering_results: ClusteringResults (optional)
+        :param scn_idx: Stochastic scenario column to compile.
         """
 
         TimeSeriesDriverTemplate.__init__(
@@ -236,13 +238,14 @@ class AvailableTransferCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
 
         # Options to use
         self.options = options
+        self.scn_idx: int = scn_idx
 
         # OPF results
         self.results = AvailableTransferCapacityTimeSeriesResults(
             br_names=self.grid.get_branch_names(add_hvdc=False, add_vsc=False, add_switch=True),
             bus_names=self.grid.get_bus_names(),
-            rates=self.grid.get_branch_rates_prof(),
-            contingency_rates=self.grid.get_branch_contingency_rates_prof(),
+            rates=self.grid.get_branch_rates_prof(scn_idx=self.scn_idx),
+            contingency_rates=self.grid.get_branch_contingency_rates_prof(scn_idx=self.scn_idx),
             time_array=self.grid.time_profile[self.time_indices],
             clustering_results=clustering_results
         )
@@ -277,6 +280,7 @@ class AvailableTransferCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
 
         la_driver = LinearAnalysisTimeSeriesDriver(
             grid=self.grid,
+            scn_idx=self.scn_idx,
             options=la_options,
             time_indices=self.time_indices
         )
@@ -286,7 +290,8 @@ class AvailableTransferCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
         la_driver.run()
 
         # get the branch indices to analyze
-        nc = compile_numerical_circuit_at(self.grid, logger=self.logger)
+        nc = compile_numerical_circuit_at(
+            self.grid, scn_idx=self.scn_idx, logger=self.logger)
         br_idx = nc.passive_branch_data.get_monitor_enabled_indices()
         con_br_idx = nc.passive_branch_data.get_contingency_enabled_indices()
 
@@ -297,7 +302,8 @@ class AvailableTransferCapacityTimeSeriesDriver(TimeSeriesDriverTemplate):
 
             self.report_text('Available transfer capacity at ' + str(self.grid.time_profile[t]))
 
-            nc = compile_numerical_circuit_at(circuit=self.grid, t_idx=t)
+            nc = compile_numerical_circuit_at(
+                circuit=self.grid, scn_idx=self.scn_idx, t_idx=t)
 
             linear_analysis = LinearAnalysis(
                 nc=nc,

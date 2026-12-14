@@ -89,6 +89,25 @@ def get_loading_color_map() -> NativeColorMap:
     ))
 
 
+def get_results_color_map(palette: str) -> NativeColorMap:
+    """Return a native approximation of a results-table palette.
+
+    :param palette: Name of the selected results palette.
+    :return: Interpolated colour map.
+    """
+    # shortcut: nine sampled colours approximate each palette; add stops if finer fidelity is needed.
+    palettes: dict[str, tuple[str, ...]] = {
+        "viridis": ("#440154", "#472d7b", "#3b528b", "#2c728e", "#21918c", "#28ae80", "#5ec962", "#addc30", "#fde725"),
+        "plasma": ("#0d0887", "#4c02a1", "#7e03a8", "#aa2395", "#cc4778", "#e66c5c", "#f89540", "#fdc527", "#f0f921"),
+        "inferno": ("#000004", "#210c4a", "#57106e", "#8a226a", "#bc3754", "#e45a31", "#f98e09", "#f9cb35", "#fcffa4"),
+        "magma": ("#000004", "#1d1147", "#51127c", "#832681", "#b73779", "#e75263", "#fc8961", "#fec488", "#fcfdbf"),
+        "cividis": ("#00224e", "#1a386f", "#434e6c", "#61656f", "#7d7c78", "#9b9476", "#bcae6c", "#dec958", "#fee838"),
+        "coolwarm": ("#3b4cc0", "#6282ea", "#8db0fe", "#b9d0f9", "#dddcdc", "#f5c4ac", "#f4987a", "#dd5f4b", "#b40426"),
+    }
+    colors: tuple[str, ...] = palettes[palette]
+    return NativeColorMap(stops=tuple((index / 8, color) for index, color in enumerate(colors)))
+
+
 def has_null_coordinates(coordinates: Sequence[tuple[float, float]]) -> bool:
     """Return whether any coordinate lies at the null origin.
 

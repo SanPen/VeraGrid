@@ -237,6 +237,30 @@ class Ui_DynamicBlockPropertiesDialog(object):
         icon6 = QIcon()
         icon6.addFile(u":/Icons/icons/new2.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
         self.tab_widget.addTab(self.latex_page, icon6, "")
+        self.interconnections_page = QWidget()
+        self.interconnections_page.setObjectName(u"interconnections_page")
+        self.interconnections_layout = QVBoxLayout(self.interconnections_page)
+        self.interconnections_layout.setObjectName(u"interconnections_layout")
+        self.interconnections_description = QLabel(self.interconnections_page)
+        self.interconnections_description.setObjectName(u"interconnections_description")
+        self.interconnections_description.setWordWrap(True)
+
+        self.interconnections_layout.addWidget(self.interconnections_description)
+
+        self.interconnections_table = QTableView(self.interconnections_page)
+        self.interconnections_table.setObjectName(u"interconnections_table")
+        self.interconnections_table.setFrameShape(QFrame.Shape.NoFrame)
+        self.interconnections_table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.interconnections_table.setAlternatingRowColors(True)
+        self.interconnections_table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.interconnections_table.horizontalHeader().setStretchLastSection(True)
+        self.interconnections_table.verticalHeader().setVisible(False)
+
+        self.interconnections_layout.addWidget(self.interconnections_table)
+
+        icon7 = QIcon()
+        icon7.addFile(u":/Icons/icons/measurement.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.tab_widget.addTab(self.interconnections_page, icon7, "")
         self.special_settings_page = QWidget()
         self.special_settings_page.setObjectName(u"special_settings_page")
         self.special_settings_layout = QVBoxLayout(self.special_settings_page)
@@ -267,9 +291,9 @@ class Ui_DynamicBlockPropertiesDialog(object):
         self.horizontalLayout_3.setContentsMargins(0, 0, 0, 0)
         self.validate_code_button = QPushButton(self.frame_3)
         self.validate_code_button.setObjectName(u"validate_code_button")
-        icon7 = QIcon()
-        icon7.addFile(u":/Icons/icons/calculator.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.validate_code_button.setIcon(icon7)
+        icon8 = QIcon()
+        icon8.addFile(u":/Icons/icons/calculator.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.validate_code_button.setIcon(icon8)
 
         self.horizontalLayout_3.addWidget(self.validate_code_button)
 
@@ -279,9 +303,9 @@ class Ui_DynamicBlockPropertiesDialog(object):
 
         self.apply_button = QPushButton(self.frame_3)
         self.apply_button.setObjectName(u"apply_button")
-        icon8 = QIcon()
-        icon8.addFile(u":/Icons/icons/accept.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.apply_button.setIcon(icon8)
+        icon9 = QIcon()
+        icon9.addFile(u":/Icons/icons/accept.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.apply_button.setIcon(icon9)
 
         self.horizontalLayout_3.addWidget(self.apply_button)
 
@@ -333,6 +357,8 @@ class Ui_DynamicBlockPropertiesDialog(object):
         self.latex_source_preview.setPlaceholderText(QCoreApplication.translate("DynamicBlockPropertiesDialog", u"Select equation groups to generate copyable LaTeX source.", None))
         self.toolBox.setItemText(self.toolBox.indexOf(self.page_2), QCoreApplication.translate("DynamicBlockPropertiesDialog", u"LaTex source", None))
         self.tab_widget.setTabText(self.tab_widget.indexOf(self.latex_page), QCoreApplication.translate("DynamicBlockPropertiesDialog", u"LaTeX rendering", None))
+        self.interconnections_description.setText(QCoreApplication.translate("DynamicBlockPropertiesDialog", u"Devices whose Interconnection out blocks receive the variables published by this block. Read from the models stored in the grid.", None))
+        self.tab_widget.setTabText(self.tab_widget.indexOf(self.interconnections_page), QCoreApplication.translate("DynamicBlockPropertiesDialog", u"Interconnections", None))
         self.special_settings_description.setText(QCoreApplication.translate("DynamicBlockPropertiesDialog", u"These settings contain structured data used to regenerate the block. Edit sequences with valid Python tuple/list syntax.", None))
         self.tab_widget.setTabText(self.tab_widget.indexOf(self.special_settings_page), QCoreApplication.translate("DynamicBlockPropertiesDialog", u"Special configuration", None))
 #if QT_CONFIG(tooltip)

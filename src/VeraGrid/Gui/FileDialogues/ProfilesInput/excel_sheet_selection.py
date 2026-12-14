@@ -30,14 +30,14 @@ class Ui_ExcelSelectionDialog(object):
         self.verticalLayout.setObjectName(u"verticalLayout")
         self.sheets_list = QListWidget(ExcelSelectionDialog)
         self.sheets_list.setObjectName(u"sheets_list")
-        self.sheets_list.setFrameShape(QFrame.StyledPanel)
+        self.sheets_list.setFrameShape(QFrame.Shape.StyledPanel)
 
         self.verticalLayout.addWidget(self.sheets_list)
 
         self.buttonBox = QDialogButtonBox(ExcelSelectionDialog)
         self.buttonBox.setObjectName(u"buttonBox")
-        self.buttonBox.setOrientation(Qt.Horizontal)
-        self.buttonBox.setStandardButtons(QDialogButtonBox.Cancel|QDialogButtonBox.Ok)
+        self.buttonBox.setOrientation(Qt.Orientation.Horizontal)
+        self.buttonBox.setStandardButtons(QDialogButtonBox.StandardButton.Cancel | QDialogButtonBox.StandardButton.Ok)
 
         self.verticalLayout.addWidget(self.buttonBox)
 

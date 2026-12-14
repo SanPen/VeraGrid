@@ -16,7 +16,7 @@ def test_lhs():
     main_circuit = FileOpen(fname).open()
     pf_options = PowerFlowOptions(SolverType.NR, verbose=False, control_q=False)
     print('Running LHC...')
-    lhs_sim = StochasticPowerFlowDriver(main_circuit, pf_options, sampling_points=100)
+    lhs_sim = StochasticPowerFlowDriver(main_circuit, pf_options, sampling_points=100, scn_idx=0)
     lhs_sim.run()
 
 

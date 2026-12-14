@@ -6,6 +6,7 @@ import numpy as np
 import math
 from typing import Dict, List, Tuple, Union
 from VeraGridEngine.basic_structures import Logger
+from VeraGridEngine.IO.raw.multi_terminal_dc_to_veragrid import map_multi_terminal_networks
 import VeraGridEngine.Devices as dev
 from VeraGridEngine.Topology import detect_substations
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
@@ -28,9 +29,11 @@ from VeraGridEngine.IO.raw.raw_types import (
     RawVscDCLineLike,
 )
 from VeraGridEngine.enumerations import (
+    UpfcControlMode,
     TapChangerTypes, TapPhaseControl, TapModuleControl, ShuntControlMode, SwitchGraphicType,
-    GeneratorControlMode
+    GeneratorControlMode, LccControlType, LccOperatingMode
 )
+from VeraGridEngine.IO.raw.auxiliary_to_veragrid import PsseAuxiliaryConverter
 
 
 def _get_branch_ratings(psse_elm: RawBranchLike) -> tuple[float, float, float]:
@@ -155,7 +158,7 @@ def create_node_breaker_buses(
             # Only one node bus should carry the slack designation of the reduced
             # electrical bus. The others are plain PQ nodes until topology reduction.
             if raw_bus.I in representative_bus_by_number:
-                bus.set_is_slack_at(t=None, val=False)
+                bus.set_is_slack_at(t=None, val=False, scn_idx=0)
                 bus.bus_type = dev.BusMode.PQ_tpe
 
             circuit.add_bus(bus)
@@ -405,7 +408,7 @@ def get_veragrid_bus(psse_bus: RawBusLike,
         bus.active = False
 
     if bus.bus_type == dev.BusMode.Slack_tpe:
-        bus.set_is_slack_at(t=None, val=True)
+        bus.set_is_slack_at(t=None, val=True, scn_idx=0)
 
     # Ensures unique name
     bus.name = bus.name.replace("'", "").strip()
@@ -522,7 +525,13 @@ def get_veragrid_shunt_switched(
         b_init = psse_elm.BINIT * psse_elm.RMPCT / 100.0
         vset = (psse_elm.VSWHI + psse_elm.VSWLO) / 2.0
 
-    elif psse_elm.MODSW in [3, 4, 5, 6]:
+    elif psse_elm.MODSW == 6:
+        # 6 - discrete adjustment, reactive power control for FACTS (RMIDNT)
+        control_mode = ShuntControlMode.Discrete
+        b_init = psse_elm.BINIT * psse_elm.RMPCT / 100.0
+        vset = (psse_elm.VSWHI + psse_elm.VSWLO) / 2.0
+
+    elif psse_elm.MODSW in [3, 4, 5]:
         control_mode = ShuntControlMode.Continuous
         b_init = psse_elm.BINIT
         logger.add_warning(
@@ -1353,6 +1362,81 @@ def get_hvdc_from_vscdc(psse_elm: RawVscDCLineLike,
         return None
 
 
+def map_two_terminal_lcc(psse_elm: RawTwoTerminalDCLineLike, rectifier_bus: dev.Bus,
+                         inverter_bus: dev.Bus, circuit: MultiCircuit) -> bool:
+    """Map a supported PSS/E two-terminal DC line to native LCC equipment.
+
+    :param psse_elm: PSS/E two-terminal DC record.
+    :param rectifier_bus: AC bus at the rectifier.
+    :param inverter_bus: AC bus at the inverter.
+    :param circuit: Destination circuit.
+    :return: Whether the record was represented by native LCC equipment.
+    """
+    values: tuple[float, ...] = (psse_elm.RDC, psse_elm.SETVL, psse_elm.VSCHD, psse_elm.VCMOD,
+                                  psse_elm.DELTI, psse_elm.RCR, psse_elm.XCR, psse_elm.EBASR,
+                                  psse_elm.TRR, psse_elm.TAPR, psse_elm.TMNR, psse_elm.TMXR, psse_elm.STPR,
+                                  psse_elm.RCI, psse_elm.XCI, psse_elm.EBASI, psse_elm.TRI, psse_elm.TAPI,
+                                  psse_elm.TMNI, psse_elm.TMXI, psse_elm.STPI, psse_elm.ANMNR, psse_elm.ANMXR,
+                                  psse_elm.ANMNI, psse_elm.ANMXI, rectifier_bus.Vnom,
+                                  inverter_bus.Vnom, circuit.Sbase)
+    supported: bool = (all(math.isfinite(value) for value in values)
+                       and psse_elm.version >= 30 and psse_elm.MDC in (1, 2) and psse_elm.SETVL > 0.0
+                       and psse_elm.RDC > 0.0 and psse_elm.VSCHD > 0.0 and psse_elm.VCMOD >= 0.0
+                       and (psse_elm.MDC == 1 or psse_elm.VCMOD == 0.0)
+                       and 0.0 <= psse_elm.DELTI <= 1.0 and psse_elm.RCOMP == 0.0
+                       and psse_elm.METER.strip().upper() == "I" and psse_elm.DCVMIN == 0.0
+                       and psse_elm.CCCITMX == 20 and psse_elm.CCCACC == 1.0
+                       and psse_elm.XCAPR == 0.0 and psse_elm.XCAPI == 0.0
+                       and psse_elm.ICR == 0 and psse_elm.ICI == 0
+                       and psse_elm.NDR == 0 and psse_elm.NDI == 0
+                       and psse_elm.IFR == 0 and psse_elm.ITR == 0 and psse_elm.IFI == 0 and psse_elm.ITI == 0
+                       and psse_elm.NBR > 0 and psse_elm.NBI > 0
+                       and psse_elm.RCR >= 0.0 and psse_elm.RCI >= 0.0
+                       and psse_elm.XCR > 0.0 and psse_elm.XCI > 0.0
+                       and psse_elm.EBASR > 0.0 and psse_elm.EBASI > 0.0
+                       and psse_elm.EBASR == rectifier_bus.Vnom and psse_elm.EBASI == inverter_bus.Vnom
+                       and psse_elm.TRR > 0.0 and psse_elm.TRI > 0.0
+                       and 0.0 < psse_elm.TMNR <= psse_elm.TAPR <= psse_elm.TMXR
+                       and 0.0 < psse_elm.TMNI <= psse_elm.TAPI <= psse_elm.TMXI
+                       and psse_elm.STPR > 0.0 and psse_elm.STPI > 0.0
+                       and 0.0 <= psse_elm.ANMNR < psse_elm.ANMXR
+                       and 0.0 <= psse_elm.ANMNI < psse_elm.ANMXI
+                       and rectifier_bus.Vnom > 0.0 and inverter_bus.Vnom > 0.0 and circuit.Sbase > 0.0
+                       and rectifier_bus.active and inverter_bus.active
+                       and not rectifier_bus.is_dc and not inverter_bus.is_dc)
+    if supported:
+        name: str = psse_elm.NAME.replace("'", "").replace('"', '').strip()
+        voltage: float = psse_elm.VSCHD
+        rectifier_dc: dev.Bus = circuit.add_bus(dev.Bus(name=f"{name} / rectifier DC", Vnom=voltage, is_dc=True))
+        inverter_dc: dev.Bus = circuit.add_bus(dev.Bus(name=f"{name} / inverter DC", Vnom=voltage, is_dc=True))
+        circuit.add_dc_line(dev.DcLine(name=f"{name} / DC line", bus_from=rectifier_dc, bus_to=inverter_dc,
+                                      r=psse_elm.RDC * circuit.Sbase / voltage ** 2))
+        group: str = f"PSS/E 2TDC:{name}:{psse_elm.IPR}:{psse_elm.IPI}"
+        rectifier: dev.LCC = dev.LCC(name=f"{name} / rectifier", bus_from=rectifier_dc, bus_to=rectifier_bus,
+                                     bridges=psse_elm.NBR, commutation_resistance=psse_elm.RCR,
+                                     commutation_reactance=psse_elm.XCR,
+                                     transformer_ratio=psse_elm.EBASR * psse_elm.TRR / rectifier_bus.Vnom,
+                                     transformer_tap=psse_elm.TAPR, tap_min=psse_elm.TMNR, tap_max=psse_elm.TMXR,
+                                     tap_step=psse_elm.STPR, angle_min=psse_elm.ANMNR, angle_max=psse_elm.ANMXR,
+                                     lcc_control=LccControlType.DcPower if psse_elm.MDC == 1 else LccControlType.DcCurrent,
+                                     control_setpoint=psse_elm.SETVL if psse_elm.MDC == 1 else psse_elm.SETVL / 1000.0,
+                                     dc_control_group=group, dc_scheduled_voltage=voltage, dc_margin=psse_elm.DELTI)
+        inverter: dev.LCC = dev.LCC(name=f"{name} / inverter", bus_from=inverter_dc, bus_to=inverter_bus,
+                                    bridges=psse_elm.NBI, commutation_resistance=psse_elm.RCI,
+                                    commutation_reactance=psse_elm.XCI,
+                                    transformer_ratio=psse_elm.EBASI * psse_elm.TRI / inverter_bus.Vnom,
+                                    transformer_tap=psse_elm.TAPI, tap_min=psse_elm.TMNI, tap_max=psse_elm.TMXI,
+                                    tap_step=psse_elm.STPI, angle_min=psse_elm.ANMNI, angle_max=psse_elm.ANMXI,
+                                    operating_mode=LccOperatingMode.Inverter, lcc_control=LccControlType.DcVoltage,
+                                    control_setpoint=voltage, dc_control_group=group, dc_scheduled_voltage=voltage,
+                                    dc_mode_switch_voltage=psse_elm.VCMOD if psse_elm.MDC == 1 else 0.0)
+        circuit.add_lcc(rectifier)
+        circuit.add_lcc(inverter)
+    else:
+        pass
+    return supported
+
+
 def get_hvdc_from_twotermdc(psse_elm: RawTwoTerminalDCLineLike,
                             psse_bus_dict: Dict[int, dev.Bus],
                             Sbase: float,
@@ -1392,7 +1476,7 @@ def get_hvdc_from_twotermdc(psse_elm: RawTwoTerminalDCLineLike,
         code = str(psse_elm.IPR) + '_' + str(psse_elm.IPI) + '_1'
 
         # set the HVDC line active
-        active = bus1.active and bus2.active
+        active = bus1.active and bus2.active and psse_elm.MDC != 0
 
         obj = dev.HvdcLine(bus_from=bus1,  # Rectifier as of PSSe
                            bus_to=bus2,  # inverter as of PSSe
@@ -1448,26 +1532,69 @@ def get_upfc_from_facts(psse_elm: RawFACTSLike,
         psse_elm.SET1 = 0.0
 
     if abs(psse_elm.J) == 0:  # STATCOM device
-        if mode == 0:
-            active = False
-        else:
-            active = True
-
-        # TODO add STATCOM obj
+        statcom = dev.STATCOM(
+            name=name1,
+            bus=bus1,
+            code=idtag,
+            active=(mode != 0),
+            Vset=psse_elm.VSET,
+            Qmin=-psse_elm.SHMX if psse_elm.SHMX > 0 else -9999.0,
+            Qmax=psse_elm.SHMX if psse_elm.SHMX > 0 else 9999.0,
+            Snom=psse_elm.SHMX if psse_elm.SHMX > 0 else 100.0,
+        )
+        circuit.add_statcom(bus=bus1, api_obj=statcom)
 
     elif abs(psse_elm.J) > 0:  # FACTS series device
 
         if mode == 0:
-            active = False
+            elm = dev.UPFC(name=name1,
+                           bus_from=bus1,
+                           bus_to=bus2,
+                           code=idtag,
+                           active=False,
+                           rs=psse_elm.SET1,
+                           xs=psse_elm.SET2 + psse_elm.LINX,
+                           rp=0.0,
+                           xp=1.0 / psse_elm.SHMX if psse_elm.SHMX > 0 else 0.0,
+                           vp=psse_elm.VSET,
+                           Pset=psse_elm.PDES,
+                           Qset=psse_elm.QDES,
+                           Qsh_min=-psse_elm.SHMX if psse_elm.SHMX > 0 else -9999.0,
+                           Qsh_max=psse_elm.SHMX if psse_elm.SHMX > 0 else 9999.0,
+                           Vcr_max=psse_elm.VSMX if psse_elm.VSMX > 0 else 9999.0,
+                           rate=psse_elm.IMX + 1e-20)
+            circuit.add_upfc(elm)
         elif mode == 1 and abs(psse_elm.J) > 0:
-            # shunt link
-            sh = dev.Shunt(name='FACTS:' + name1, B=psse_elm.SHMX)
-            circuit.add_shunt(bus1, sh)
-            logger.add_warning('FACTS mode (shunt link) added as shunt', str(mode))
+            # shunt + series bypass link at constant impedance
+            sr = dev.SeriesReactance(
+                name='FACTS:' + name1,
+                bus_from=bus1,
+                bus_to=bus2,
+                code=idtag,
+                r=psse_elm.SET1,
+                x=psse_elm.SET2 + psse_elm.LINX,
+                rate=psse_elm.IMX + 1e-20,
+            )
+            circuit.add_series_reactance(sr)
+            if psse_elm.SHMX != 0.0:
+                sh = dev.Shunt(name='FACTS:' + name1 + '_sh', B=psse_elm.SHMX)
+                circuit.add_shunt(bus1, sh)
+            else:
+                pass
 
         elif mode == 2:
             # only shunt device: STATCOM
-            logger.add_warning('FACTS mode (STATCOM) not implemented', str(mode))
+            statcom = dev.STATCOM(
+                name=name1,
+                bus=bus1,
+                code=idtag,
+                active=True,
+                Vset=psse_elm.VSET,
+                Qmin=-psse_elm.SHMX if psse_elm.SHMX > 0 else -9999.0,
+                Qmax=psse_elm.SHMX if psse_elm.SHMX > 0 else 9999.0,
+                Snom=psse_elm.SHMX if psse_elm.SHMX > 0 else 100.0,
+            )
+            circuit.add_statcom(bus=bus1, api_obj=statcom)
 
         elif mode == 3 and abs(psse_elm.J) > 0:  # const Z
             # series and shunt links operating with series link at constant series impedance
@@ -1491,41 +1618,54 @@ def get_upfc_from_facts(psse_elm: RawFACTSLike,
                            vp=psse_elm.VSET,
                            Pset=psse_elm.PDES,
                            Qset=psse_elm.QDES,
+                           Qsh_min=-psse_elm.SHMX if psse_elm.SHMX > 0 else -9999.0,
+                           Qsh_max=psse_elm.SHMX if psse_elm.SHMX > 0 else 9999.0,
+                           Vcr_max=psse_elm.VSMX if psse_elm.VSMX > 0 else 9999.0,
                            rate=psse_elm.IMX + 1e-20)
 
             circuit.add_upfc(elm)
 
         elif mode == 4 and abs(psse_elm.J) > 0:
             # series and shunt links operating with series link at constant series voltage
-            logger.add_warning('FACTS mode (series+shunt links) not implemented', str(mode))
+            elm = dev.UPFC(name=name1,
+                           bus_from=bus1,
+                           bus_to=bus2,
+                           code=idtag,
+                           rs=0.0,
+                           xs=psse_elm.LINX if psse_elm.LINX > 0 else 1e-5,
+                           rp=0.0,
+                           xp=1.0 / psse_elm.SHMX if psse_elm.SHMX > 0 else 0.0,
+                           vp=psse_elm.VSET,
+                           Pset=psse_elm.PDES,
+                           Qset=psse_elm.QDES,
+                           Qsh_min=-psse_elm.SHMX if psse_elm.SHMX > 0 else -9999.0,
+                           Qsh_max=psse_elm.SHMX if psse_elm.SHMX > 0 else 9999.0,
+                           Vcr_max=psse_elm.VSMX if psse_elm.VSMX > 0 else 9999.0,
+                           control_mode=UpfcControlMode.SeriesVoltage,
+                           Vcr_mag=psse_elm.SET1,
+                           Vcr_angle=psse_elm.SET2,
+                           rate=psse_elm.IMX + 1e-20)
+            circuit.add_upfc(elm)
 
-        elif mode == 5 and abs(psse_elm.J) > 0:
-            # master device of an IPFC with P and Q setpoints specified;
-            # another FACTS device must be designated as the slave device
-            # (i.e., its MODE is 6 or 8) of this IPFC.
-            logger.add_warning('FACTS mode (IPFC) not implemented', str(mode))
-
-        elif mode == 6 and abs(psse_elm.J) > 0:
-            # 6 slave device of an IPFC with P and Q setpoints specified;
-            #  the FACTS device specified in MNAME must be the master
-            #  device (i.e., its MODE is 5 or 7) of this IPFC. The Q setpoint is
-            #  ignored as the master device dictates the active power
-            #  exchanged between the two devices.
-            logger.add_warning('FACTS mode (IPFC) not implemented', str(mode))
-
-        elif mode == 7 and abs(psse_elm.J) > 0:
-            # master device of an IPFC with constant series voltage setpoints
-            # specified; another FACTS device must be designated as the slave
-            # device (i.e., its MODE is 6 or 8) of this IPFC
-            logger.add_warning('FACTS mode (IPFC) not implemented', str(mode))
-
-        elif mode == 8 and abs(psse_elm.J) > 0:
-            # slave device of an IPFC with constant series voltage setpoints
-            # specified; the FACTS device specified in MNAME must be the
-            # master device (i.e., its MODE is 5 or 7) of this IPFC. The complex
-            # Vd + jVq setpoint is modified during power flow solutions to reflect
-            # the active power exchange determined by the master device
-            logger.add_warning('FACTS mode (IPFC) not implemented', str(mode))
+        elif mode in (5, 6, 7, 8) and abs(psse_elm.J) > 0:
+            is_sv = mode in (7, 8)
+            ipfc = dev.IPFC(
+                name=name1,
+                bus_from=bus1,
+                bus_to=bus2,
+                code=idtag,
+                r=psse_elm.SET1 if not is_sv else 0.0,
+                x=psse_elm.LINX if psse_elm.LINX > 0 else 1e-5,
+                Pfset=psse_elm.PDES,
+                Qfset=psse_elm.QDES,
+                Vcr_max=psse_elm.VSMX if psse_elm.VSMX > 0 else 9999.0,
+                control_mode=UpfcControlMode.SeriesVoltage if is_sv else UpfcControlMode.PowerFlow,
+                Vcr_mag=psse_elm.SET1 if is_sv else 0.0,
+                Vcr_angle=psse_elm.SET2 if is_sv else 0.0,
+                is_master=(mode in (5, 7)),
+                rate=psse_elm.IMX + 1e-20,
+            )
+            circuit.add_ipfc(ipfc)
 
         else:
             return None
@@ -1682,6 +1822,14 @@ def psse_to_veragrid(psse_circuit: PsseCircuit,
                     api_obj.control_bus = api_obj.control_bus
             else:
                 api_obj.control_bus = api_obj.control_bus
+            if psse_shunt.MODSW == 6 and getattr(psse_shunt, "RMIDNT", ""):
+                rmidnt_name = str(psse_shunt.RMIDNT).strip().strip("'\"")
+                for facts_elm in psse_circuit.facts:
+                    if str(facts_elm.NAME).strip().strip("'\"") == rmidnt_name and facts_elm.I in psse_bus_dict:
+                        target_bus = psse_bus_dict[facts_elm.I]
+                        if target_bus != bus:
+                            api_obj.control_bus = target_bus
+                        break
             circuit.add_controllable_shunt(bus, api_obj)
         else:
             logger.add_error("Switched shunt bus missing", psse_shunt.I, psse_shunt.I)
@@ -1893,11 +2041,18 @@ def psse_to_veragrid(psse_circuit: PsseCircuit,
             else:
                 branch.bus_to = branch.bus_to
 
-            if branch.idtag not in branches_already_there:
+            if map_two_terminal_lcc(psse_branch, branch.bus_from, branch.bus_to, circuit):
+                pass
+            elif branch.idtag not in branches_already_there:
 
                 # Add to the circuit
                 circuit.add_hvdc(branch)
                 branches_already_there.add(branch.idtag)
+                if psse_branch.MDC != 0:
+                    logger.add_warning("Two-terminal DC record cannot be represented by native LCC; using HVDC equivalent",
+                                       device=psse_branch.NAME)
+                else:
+                    pass
 
             else:
                 logger.add_warning('The RAW file has a repeated HVDC line device and it is omitted from the model',
@@ -1909,12 +2064,18 @@ def psse_to_veragrid(psse_circuit: PsseCircuit,
         if psse_elm.is_connected():
             get_upfc_from_facts(psse_elm, psse_bus_dict, psse_circuit.SBASE, logger, circuit=circuit)
 
+    # Convert shared RAW multi-terminal records after AC and node buses exist.
+    if psse_circuit.multi_terminal_dc_networks:
+        buses_by_code: dict[str, dev.Bus] = {bus.code: bus for bus in circuit.buses}
+        map_multi_terminal_networks(psse_circuit, circuit, buses_by_code, representative_node_bus_by_number, logger)
+    else:
+        pass
+
     # detect substation from the raw file
     detect_substations(grid=circuit)
 
     # Resolve auxiliary identities only after canonical RAW-derived devices exist.
     if psse_circuit.get_auxiliary_documents():
-        from VeraGridEngine.IO.raw.auxiliary_to_veragrid import PsseAuxiliaryConverter
         PsseAuxiliaryConverter(psse_circuit, circuit, psse_bus_dict, logger).convert()
     else:
         pass

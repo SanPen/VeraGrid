@@ -32,7 +32,6 @@ from tests.symbolic_block_roundtrip import roundtrip_block
 from VeraGridEngine.Utils.Symbolic.symbolic import Const
 from VeraGridEngine.Utils.procedural_logic import (
     FlipFlopLogic,
-    ProceduralLogicCodec,
     TimedPulseLogic,
 )
 from VeraGridEngine.enumerations import InternationalStandardModel
@@ -63,7 +62,7 @@ def _ostb2t_event_runtime(
             input_indices['ETerminalPu'] = port.uid
         else:
             input_indices['EfdPu'] = port.uid
-    parsed: Block = roundtrip_block(template.block, ProceduralLogicCodec())
+    parsed: Block = roundtrip_block(template.block)
     problem: EmtProblemTemplate = EmtProblemTemplate(
         sys_block=parsed,
         glob_time=factory.add_var('glob_time_' + name),
@@ -173,7 +172,7 @@ def test_ostb2t_catalogue_registration_builds_the_native_template() -> None:
 def test_ostb2t_runtime_logic_round_trips_through_block_codec() -> None:
     """Timed sealing and S1 switching survive template persistence."""
     template = build_ostb2t_template(VarFactory(), 'OSTB2T_PERSIST')
-    restored: Block = roundtrip_block(template.block, ProceduralLogicCodec())
+    restored: Block = roundtrip_block(template.block)
     assert len(restored.procedural_logic) == 4
     assert isinstance(restored.procedural_logic[0], TimedPulseLogic)
     assert isinstance(restored.procedural_logic[1], TimedPulseLogic)

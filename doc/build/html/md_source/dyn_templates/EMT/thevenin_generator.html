@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thevenin generator &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>Thevenin generator &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../topology.html">🌵 Topology</a></li>
@@ -58,9 +59,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -73,6 +78,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../dynamic_simulations.html">🧲 Dynamic simulations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#zero-to-hero-guide-dynamic-simulations">0. Zero-to-Hero Guide: Dynamic Simulations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#dynamic-simulation-theory">1. Dynamic simulation theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#benchmarking-against-other-software">2. Benchmarking against other software</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#dynamic-editor-and-model-construction">3. Dynamic editor and model construction</a></li>
@@ -94,7 +100,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -138,14 +144,17 @@
 <p>This model represents a Thevenin-equivalent generator source for EMT studies.</p>
 <section id="purpose">
 <h3>Purpose<a class="headerlink" href="#purpose" title="Link to this heading"></a></h3>
-<p>It is a three-phase Thevenin-equivalent EMT generator with RL current dynamics and an internally reconstructed balanced emf.</p>
+<p>It is a grounded three-phase passive source with a real reciprocal R/L matrix.
+Its explicit voltage mode selects balanced or per-phase internal emf independently
+of whether initialization receives balanced PF or three-phase PF results.</p>
 </section>
 <section id="behavior">
 <h3>Behavior<a class="headerlink" href="#behavior" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Uses three-phase terminal voltages as inputs.</p></li>
 <li><p>Evolves three phase-current states and one electrical-angle state.</p></li>
-<li><p>Reconstructs the internal balanced emf from power-flow-derived initialization quantities.</p></li>
+<li><p>Reconstructs positive-sequence internal emf in balanced mode, or all three
+internal phasors in per-phase mode from <code class="docutils literal notranslate"><span class="pre">Eabc</span> <span class="pre">=</span> <span class="pre">Vabc</span> <span class="pre">+</span> <span class="pre">Zabc</span> <span class="pre">Iabc</span></code>.</p></li>
 <li><p>Injects abc currents into the EMT network according to a source-behind-impedance structure.</p></li>
 </ul>
 </section>
@@ -161,16 +170,34 @@
 <section id="characteristic-equations">
 <h2>Characteristic equations<a class="headerlink" href="#characteristic-equations" title="Link to this heading"></a></h2>
 <div class="math">
-<p><img src="../../../_images/math/affea4f531d32406e56353fcf36cf0825c768de1.svg" alt="\frac{di_A}{dt} = \omega_{base}\frac{e_A - R_s i_A - v_A}{X_s}"/></p>
+<p><img src="../../../_images/math/9d57287c72b0904ac418cb4be38374a66802f737.svg" alt="u_k=e_k-v_k,\qquad \bar u=\frac{u_A+u_B+u_C}{3},\qquad
+\bar i=\frac{i_A+i_B+i_C}{3}"/></p>
 </div><div class="math">
-<p><img src="../../../_images/math/ddbeb7291174932d6a510ff892e1d3483b6abf46.svg" alt="\frac{di_B}{dt} = \omega_{base}\frac{e_B - R_s i_B - v_B}{X_s}"/></p>
+<p><img src="../../../_images/math/0694d62f9fbc42fade82ce6ea42399557ecaede4.svg" alt="\frac{di_k}{dt}=\omega_{base}\left(
+\frac{u_k-\bar u-R_s(i_k-\bar i)}{X_s}
++\frac{\bar u-R_0\bar i}{X_0}\right),\quad k=A,B,C"/></p>
 </div><div class="math">
-<p><img src="../../../_images/math/1eaead880a019c476d91c1cdb1387c126ffaedfb.svg" alt="\frac{di_C}{dt} = \omega_{base}\frac{e_C - R_s i_C - v_C}{X_s}"/></p>
+<p><img src="../../../_images/math/e89b9a332d34e7331d199db6ca57ba2792047908.svg" alt="R_{abc}=R_s I+\frac{R_0-R_s}{3}\mathbf1\mathbf1^T,\qquad
+L_{abc}=\frac{X_s I+(X_0-X_s)\mathbf1\mathbf1^T/3}{\omega_{base}}"/></p>
 </div><div class="math">
 <p><img src="../../../_images/math/643e2e4c0f7954a6f69ad8454e33104b05dd62b2.svg" alt="\frac{d\theta}{dt} = \omega_{base} f_{scale}"/></p>
 </div><div class="math">
 <p><img src="../../../_images/math/7d468f37149bd2ffd30fd82f4ce2aae0f15fe4b6.svg" alt="e_A = E_{scale} E_{pk} \sin(\theta + \theta_{dev})"/></p>
-</div><p>Equivalent <code class="docutils literal notranslate"><span class="pre">±2π/3</span></code> phase shifts are used for <code class="docutils literal notranslate"><span class="pre">e_B</span></code> and <code class="docutils literal notranslate"><span class="pre">e_C</span></code>.</p>
+</div><p>Equivalent <code class="docutils literal notranslate"><span class="pre">±2π/3</span></code> phase shifts are used for <code class="docutils literal notranslate"><span class="pre">e_B</span></code> and <code class="docutils literal notranslate"><span class="pre">e_C</span></code>.
+In per-phase mode, the common angle starts at zero and
+<code class="docutils literal notranslate"><span class="pre">e_k</span> <span class="pre">=</span> <span class="pre">sqrt(2)</span> <span class="pre">E_scale</span> <span class="pre">(Re(E_k)</span> <span class="pre">sin(theta</span> <span class="pre">+</span> <span class="pre">theta_dev)</span> <span class="pre">+</span> <span class="pre">Im(E_k)</span> <span class="pre">cos(theta</span> <span class="pre">+</span> <span class="pre">theta_dev))</span></code>.
+Currents start at <code class="docutils literal notranslate"><span class="pre">sqrt(2)</span> <span class="pre">Im(I_k)</span></code> and their derivatives satisfy the same
+runtime matrix law; periodic steady state does not mean zero derivative.</p>
+<p>The passive reciprocal family requires <code class="docutils literal notranslate"><span class="pre">Z2</span> <span class="pre">=</span> <span class="pre">Z1</span></code>, finite nonnegative
+resistances, positive reactances, and grounded-star connection. Independent
+negative-sequence machine impedances require a machine model. Exact joint
+<code class="docutils literal notranslate"><span class="pre">R0=X0=1e-20</span></code> defaults use logged runtime <code class="docutils literal notranslate"><span class="pre">Z0=Z1</span></code>; exact joint negative-sequence
+defaults assume reciprocal <code class="docutils literal notranslate"><span class="pre">Z2=Z1</span></code>. Known incompatible values are diagnosed.
+Runtime defaults never overwrite physical device data or saved Block parameters.</p>
+<p>Balanced mode retains its physical voltage constraint: an incompatible PF3
+snapshot is not repaired by synthesizing zero- or negative-sequence emf.
+The structural mode is stored in the existing declarative Block parameters.
+Previously saved equations are not automatically migrated.</p>
 </section>
 <section id="interface-table">
 <h2>Interface table<a class="headerlink" href="#interface-table" title="Link to this heading"></a></h2>
@@ -230,7 +257,7 @@
 </tr>
 <tr class="row-odd"><td><p>Variable</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">theta</span></code></p></td>
-<td><p>Internal electrical angle of the balanced source</p></td>
+<td><p>Common internal electrical angle</p></td>
 <td><p>rad</p></td>
 </tr>
 <tr class="row-even"><td><p>Variable</p></td>
@@ -255,7 +282,7 @@
 </tr>
 <tr class="row-even"><td><p>Variable</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Qe</span></code></p></td>
-<td><p>Instantaneous electrical reactive power measured at the source terminals</p></td>
+<td><p>Existing cross-phase instantaneous reactive observable; not fundamental phasor Q under unbalance</p></td>
 <td><p>pu</p></td>
 </tr>
 <tr class="row-odd"><td><p>Parameter</p></td>
@@ -271,6 +298,26 @@
 <tr class="row-odd"><td><p>Parameter</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">X_s</span></code></p></td>
 <td><p>Source reactance</p></td>
+<td><p>pu</p></td>
+</tr>
+<tr class="row-even"><td><p>Parameter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">R_0</span></code>, <code class="docutils literal notranslate"><span class="pre">X_0</span></code></p></td>
+<td><p>Effective homopolar impedance used by the coupled matrix</p></td>
+<td><p>pu</p></td>
+</tr>
+<tr class="row-odd"><td><p>Parameter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">source_voltage_mode</span></code></p></td>
+<td><p>Immutable structural marker: balanced 0, per-phase 1</p></td>
+<td><p>0/1</p></td>
+</tr>
+<tr class="row-even"><td><p>Parameter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UR_A/B/C</span></code>, <code class="docutils literal notranslate"><span class="pre">UI_A/B/C</span></code></p></td>
+<td><p>Terminal RMS voltage quadratures from PF</p></td>
+<td><p>pu</p></td>
+</tr>
+<tr class="row-odd"><td><p>Parameter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IR_A/B/C</span></code>, <code class="docutils literal notranslate"><span class="pre">II_A/B/C</span></code></p></td>
+<td><p>Injected RMS current quadratures on the phase current base</p></td>
 <td><p>pu</p></td>
 </tr>
 <tr class="row-even"><td><p>Parameter</p></td>

@@ -7,7 +7,7 @@ A `FluidNode` is the nodal storage or hydraulic state point used in fluid-networ
 This device belongs to the fluid and hydro layer that can be modelled alongside the electrical network.
 
 ### Registered properties
-Profile-enabled properties: `min_soc`, `max_soc`, `spillage_cost`, `inflow`.
+Profile-enabled properties: `min_soc`, `max_soc`, `spillage_cost`, `inflow`, `loss_factor`.
 
 |       name        |    class_type     |  unit  |mandatory|max_chars|                      descriptions                      |has_profile|comment|
 |-------------------|-------------------|--------|---------|---------|--------------------------------------------------------|-----------|-------|
@@ -32,4 +32,5 @@ Profile-enabled properties: `min_soc`, `max_soc`, `spillage_cost`, `inflow`.
 |bus                |Bus                |        |False    |         |Electrical bus.                                         |False      |       |
 |spillage_cost      |float              |e/(m3/s)|False    |         |Cost of nodal spillage                                  |True       |       |
 |inflow             |float              |m3/s    |False    |         |Flow of fluid coming from the rain                      |True       |       |
+|loss_factor        |float              |p.u./h  |False    |         |Fraction of the stored level lost per hour.             |True       |       |
 |color              |str                |        |False    |         |Color to paint the device in the map diagram            |False      |       |

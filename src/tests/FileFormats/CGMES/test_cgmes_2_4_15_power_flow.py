@@ -18,7 +18,7 @@ def test_load_and_run_pf() -> None:
 
     if grid is not None:
         options = vg.PowerFlowOptions(ignore_single_node_islands=True)
-        res = vg.power_flow(grid, options=options)
+        res = vg.power_flow(grid, options=options, scn_idx=0)
 
         assert res.converged
     else:

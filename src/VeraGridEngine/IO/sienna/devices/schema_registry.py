@@ -6,7 +6,7 @@
 
 from typing import Any, Callable
 
-from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind, SiennaSchemaModel
 from VeraGridEngine.IO.sienna.devices.core.topology.ac_bus import parse_sienna_ac_bus
 from VeraGridEngine.IO.sienna.devices.core.common.ac_bus_type import parse_sienna_ac_bus_type
 from VeraGridEngine.IO.sienna.devices.operations.service.agc import parse_sienna_agc
@@ -294,7 +294,7 @@ def get_sienna_object_parsers() -> dict[SiennaObjectKind, Callable[[dict[str, An
 
     :return: Parsers indexed by published Sienna schema kind.
     """
-    parsers: dict[SiennaObjectKind, SiennaObjectParser] = {
+    parsers: dict[SiennaObjectKind, Callable[[dict[str, Any]], object]] = {
         SiennaObjectKind.ACBus: parse_sienna_ac_bus,
         SiennaObjectKind.ACBusType: parse_sienna_ac_bus_type,
         SiennaObjectKind.AGC: parse_sienna_agc,
@@ -591,3 +591,32 @@ def get_sienna_object_parser(kind: SiennaObjectKind) -> Callable[[dict[str, Any]
         raise ValueError(f"No Sienna object parser is registered for {kind.name}")
     else:
         return parser
+
+
+def parse_sienna_schema_object(kind: SiennaObjectKind, data: dict[str, object]) -> SiennaSchemaModel:
+    """Parse one object through its fixed-slot registered model.
+
+    :param kind: Declared Sienna schema type.
+    :param data: Raw schema-validated JSON object.
+    :return: Concrete typed Sienna schema model.
+    """
+    parser: Callable[[dict[str, Any]], object] = get_sienna_object_parser(kind)
+    return parser(data)
+
+
+def parse_sienna_schema_union(kinds: tuple[SiennaObjectKind, ...], data: dict[str, object]) -> object:
+    """Parse one discriminated nested object through its declared candidate kinds.
+
+    :param kinds: Schema kinds permitted by the enclosing ``oneOf`` field.
+    :param data: Nested JSON object.
+    :return: The first concrete fixed-slot model accepting the object.
+    :raises ValueError: When no declared candidate accepts the nested object.
+    """
+    errors: list[str] = list()
+    kind: SiennaObjectKind
+    for kind in kinds:
+        try:
+            return parse_sienna_schema_object(kind=kind, data=data)
+        except ValueError as error:
+            errors.append(str(error))
+    raise ValueError(f"Nested Sienna union does not match declared kinds {kinds}: {errors}")

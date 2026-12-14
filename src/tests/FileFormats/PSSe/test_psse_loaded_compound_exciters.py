@@ -52,7 +52,7 @@ def test_loaded_compound_exciter_runs_vectorized(model: InternationalStandardMod
     initialize_bus_rms(grid.buses[1],vf=grid.var_factory)
     set_rms_model(grid.lines[0],get_line_rms_template(grid.var_factory).block,grid.var_factory)
     set_rms_model(grid.loads[0],get_load_rms_template(grid.var_factory).block,grid.var_factory)
-    power_flow: gce.PowerFlowResults = gce.power_flow(grid,gce.PowerFlowOptions())
+    power_flow: gce.PowerFlowResults = gce.power_flow(grid,gce.PowerFlowOptions(), scn_idx=0)
     assert power_flow.converged
     driver: RmsSimulationDriver = RmsSimulationDriver(grid,gce.RmsOptions(time_step=.001,simulation_time=.03,
         initialization_method=RmsInitializationMethod.Explicit,problem_type=RmsProblemTypes.PowerBalanceVectorized,

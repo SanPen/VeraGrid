@@ -9,7 +9,7 @@ import uuid
 
 from VeraGridEngine.Devices.Parents.editable_device import EditableDevice
 from VeraGridEngine.enumerations import DeviceType, VarPowerFlowReferenceType
-from VeraGridEngine.Utils.Symbolic.symbolic import Var, Const, SharedVarReferenceType
+from VeraGridEngine.Utils.Symbolic.symbolic import Var, Const, SharedVarReferenceType, NUMBER
 
 
 def _new_uid() -> int:
@@ -146,6 +146,10 @@ class VarFactory(EditableDevice):
         '_references_dict',
         '_vars_references_dict',
         '_vars_connected_dict',
+        '_source_var_dict',
+        '_connection_sources_dict',
+        '_connection_key_rank_dict',
+        '_connection_key_counter',
 
     )
 
@@ -176,6 +180,22 @@ class VarFactory(EditableDevice):
         self._references_dict: Dict[str, SharedVarReferenceType] = dict()
         self._vars_references_dict: Dict[int, List[Var]] = dict()
         self._vars_connected_dict = dict()
+        # Keep imported source declarations attached to the live variable objects.
+        # A declaration may have more than one runtime copy when a template is
+        # assigned to multiple devices, so each source key owns a variable list.
+        self._source_var_dict: Dict[Tuple[str, ...], List[Var]] = dict()
+
+        # Reverse view of the connection registry: substituted stable uid ->
+        # incoming stable uids that may own a record for it. Removals may leave
+        # stale entries; readers always confirm against _vars_connected_dict.
+        self._connection_sources_dict: Dict[int, Dict[int, None]] = dict()
+
+        # Insertion rank of each incoming key of _vars_connected_dict, with the
+        # record list it was given, so a subset of keys can be visited in the
+        # registry order without a scan. A key whose list is no longer that one
+        # was re-created elsewhere and has no known rank.
+        self._connection_key_rank_dict: Dict[int, Tuple[int, List[Connection]]] = dict()
+        self._connection_key_counter: int = 0
 
     @property
     def vars_info(self) -> Dict[Any, List[Var]]:
@@ -402,7 +422,8 @@ class VarFactory(EditableDevice):
                         retained_connections.append(persistent_connection)
 
                 if len(retained_connections) > 0:
-                    self._vars_connected_dict[persistent_source_uid] = retained_connections
+                    # Keep the stored list so the key keeps its known rank.
+                    persistent_connections[:] = retained_connections
                 else:
                     del self._vars_connected_dict[persistent_source_uid]
             else:
@@ -411,27 +432,17 @@ class VarFactory(EditableDevice):
         # Copy the final internal graph, including restoration UID/name metadata.
         working_connections: List[Connection]
         working_connection: Connection
-        merged_connections: List[Connection]
         for working_non_mutable_uid, working_connections in working_var_factory.get_connections_dict().items():
             if working_non_mutable_uid in working_scope:
-                merged_connections = self._vars_connected_dict.get(
-                    working_non_mutable_uid,
-                    list(),
-                )
                 for working_connection in working_connections:
                     if working_connection.non_mutable_uid in working_scope:
-                        merged_connections.append(Connection(
+                        self.append_connection_record(working_non_mutable_uid, Connection(
                             non_mutable_uid=working_connection.non_mutable_uid,
                             name=working_connection.name,
                             uid=working_connection.uid,
                         ))
                     else:
                         pass
-
-                if len(merged_connections) > 0:
-                    self._vars_connected_dict[working_non_mutable_uid] = merged_connections
-                else:
-                    pass
             else:
                 pass
 
@@ -559,7 +570,7 @@ class VarFactory(EditableDevice):
             return self._diff_var_dict[uid]
 
     def add_const(self,
-                  value: float | None = None,
+                  value: NUMBER | None = None,
                   uid: int | None = None,
                   name: str = "") -> Const:
         """
@@ -751,6 +762,112 @@ class VarFactory(EditableDevice):
             else:
                 self.remove_connection(var_to_disconnect, outgoing_var)
 
+    def _get_connection_list(self, incoming_non_mutable_uid: int) -> List[Connection]:
+        """
+        Return the record list of one incoming variable, creating it if absent.
+
+        A new key receives the next insertion rank, which mirrors its position
+        in the iteration order of the connection registry.
+
+        :param incoming_non_mutable_uid: Stable identity owning the edge list.
+        :return: Record list stored in the connection registry.
+        """
+        connections: List[Connection] | None = self._vars_connected_dict.get(incoming_non_mutable_uid, None)
+
+        if connections is None:
+            connections = list()
+            self._vars_connected_dict[incoming_non_mutable_uid] = connections
+            self._connection_key_rank_dict[incoming_non_mutable_uid] = (self._connection_key_counter, connections)
+            self._connection_key_counter += 1
+        else:
+            pass
+
+        return connections
+
+    def append_connection_record(self,
+                                 incoming_non_mutable_uid: int,
+                                 connection: Connection) -> None:
+        """
+        Store one connection record without propagating any identity.
+
+        Every record of the registry is added through this method so the
+        reverse view stays complete.
+
+        :param incoming_non_mutable_uid: Stable identity owning the edge list.
+        :param connection: Record describing the substituted variable.
+        :return: None.
+        """
+        self._get_connection_list(incoming_non_mutable_uid).append(connection)
+
+        sources: Dict[int, None] | None = self._connection_sources_dict.get(connection.non_mutable_uid, None)
+        if sources is None:
+            self._connection_sources_dict[connection.non_mutable_uid] = {incoming_non_mutable_uid: None}
+        else:
+            sources[incoming_non_mutable_uid] = None
+
+    def get_incoming_connections(self,
+                                 substituted_vars: Dict[int, Var]) -> List[Tuple[int, int]]:
+        """
+        Return the registry edges whose substituted variable is in a given set.
+
+        The edges come in the iteration order of the connection registry
+        (incoming keys, then their records), duplicated records included, so
+        the result equals a full traversal of the registry filtered by the
+        substituted identity. The cost depends only on the edges touching
+        ``substituted_vars``.
+
+        :param substituted_vars: Variables keyed by their stable identity.
+        :return: (incoming stable uid, substituted stable uid) pairs.
+        """
+        candidate_keys: Dict[int, None] = dict()
+        substituted_non_mutable_uid: int
+        sources: Dict[int, None] | None
+        incoming_non_mutable_uid: int
+
+        for substituted_non_mutable_uid in substituted_vars:
+            sources = self._connection_sources_dict.get(substituted_non_mutable_uid, None)
+            if sources is not None:
+                for incoming_non_mutable_uid in sources:
+                    # Removed records may leave a stale reverse entry behind.
+                    if incoming_non_mutable_uid in self._vars_connected_dict:
+                        candidate_keys[incoming_non_mutable_uid] = None
+                    else:
+                        pass
+            else:
+                pass
+
+        ranked_keys: List[Tuple[int, int]] = list()
+        rank_entry: Tuple[int, List[Connection]] | None
+        ordered_non_mutable_uid: int
+        for incoming_non_mutable_uid in candidate_keys:
+            rank_entry = self._connection_key_rank_dict.get(incoming_non_mutable_uid, None)
+            if rank_entry is None or rank_entry[1] is not self._vars_connected_dict[incoming_non_mutable_uid]:
+                # The key was created or replaced outside this factory, so its
+                # position is unknown: take the order from the registry itself.
+                ranked_keys = list()
+                for ordered_non_mutable_uid in self._vars_connected_dict:
+                    if ordered_non_mutable_uid in candidate_keys:
+                        ranked_keys.append((len(ranked_keys), ordered_non_mutable_uid))
+                    else:
+                        pass
+                break
+            else:
+                ranked_keys.append((rank_entry[0], incoming_non_mutable_uid))
+
+        ranked_keys.sort()
+
+        edges: List[Tuple[int, int]] = list()
+        connection: Connection
+        rank: int
+        for rank, incoming_non_mutable_uid in ranked_keys:
+            for connection in self._vars_connected_dict[incoming_non_mutable_uid]:
+                if connection.non_mutable_uid in substituted_vars:
+                    edges.append((incoming_non_mutable_uid, connection.non_mutable_uid))
+                else:
+                    pass
+
+        return edges
+
     def add_connection(self,
                        var_to_subs: Var,
                        incoming_var: Var) -> None:
@@ -768,12 +885,7 @@ class VarFactory(EditableDevice):
         connections: List[Connection]
         existing_connection: Connection
 
-        if incoming_var.non_mutable_uid not in self._vars_connected_dict:
-            self._vars_connected_dict[incoming_var.non_mutable_uid] = list()
-        else:
-            pass
-
-        connections = self._vars_connected_dict[incoming_var.non_mutable_uid]
+        connections = self._get_connection_list(incoming_var.non_mutable_uid)
         for existing_connection in connections:
             # if connection already exists
             if existing_connection.non_mutable_uid == var_to_subs.non_mutable_uid:
@@ -785,7 +897,7 @@ class VarFactory(EditableDevice):
                 pass
 
         connection = Connection(var_to_subs.non_mutable_uid, var_to_subs.name, var_to_subs.uid)
-        connections.append(connection)
+        self.append_connection_record(incoming_var.non_mutable_uid, connection)
         self.connect_variables_by_uid(connection.non_mutable_uid, incoming_var.uid, incoming_var.name)
 
     def add_network_connection(self,
@@ -807,12 +919,7 @@ class VarFactory(EditableDevice):
         connections: List[Connection]
         existing_connection: Connection
 
-        if incoming_var.non_mutable_uid not in self._vars_connected_dict:
-            self._vars_connected_dict[incoming_var.non_mutable_uid] = list()
-        else:
-            pass
-
-        connections = self._vars_connected_dict[incoming_var.non_mutable_uid]
+        connections = self._get_connection_list(incoming_var.non_mutable_uid)
         for existing_connection in connections:
             # if connection already exists
             if existing_connection.non_mutable_uid == var_to_subs.non_mutable_uid:
@@ -825,12 +932,12 @@ class VarFactory(EditableDevice):
 
         # propagate upstream
         if connection_to_add is not None:
-            connections.append(connection_to_add)
+            self.append_connection_record(incoming_var.non_mutable_uid, connection_to_add)
             self.connect_variables_by_uid(connection_to_add.non_mutable_uid, incoming_var.uid, incoming_var.name)
 
         else:
             connection = Connection(var_to_subs.non_mutable_uid, var_to_subs.name, var_to_subs.uid)
-            connections.append(connection)
+            self.append_connection_record(incoming_var.non_mutable_uid, connection)
             self.connect_variables_by_uid(connection.non_mutable_uid, incoming_var.uid, incoming_var.name)
 
         var_to_subs._network_conn = True
@@ -1160,6 +1267,29 @@ class VarFactory(EditableDevice):
         """
         return self._var_dict
 
+    def register_source_variable(self, source_identity: Tuple[str, ...], var: Var) -> None:
+        """Register one imported source declaration against its live variable.
+
+        :param source_identity: Stable source-format identity for one declaration.
+        :param var: Runtime variable created for that declaration.
+        :return: None.
+        """
+        registered_vars: List[Var] | None = self._source_var_dict.get(source_identity, None)
+        if registered_vars is None:
+            self._source_var_dict[source_identity] = list((var,))
+        else:
+            if all(existing.non_mutable_uid != var.non_mutable_uid for existing in registered_vars):
+                registered_vars.append(var)
+            else:
+                pass
+
+    def get_source_var_dict(self) -> Dict[Tuple[str, ...], List[Var]]:
+        """Expose source declarations and their live runtime variables.
+
+        :return: Source identity to runtime-variable associations.
+        """
+        return self._source_var_dict
+
     def get_diff_var_dict(self) -> Dict[int, Var]:
         """
 
@@ -1480,10 +1610,7 @@ class VarFactory(EditableDevice):
         for uid, connections_list in datalist.items():
             uid_key = int(uid)
 
-            if uid_key not in self._vars_connected_dict:
-                self._vars_connected_dict[uid_key] = list()
-            else:
-                pass
+            self._get_connection_list(uid_key)
 
             for conn_data in connections_list:
                 conn_tpe: Any = conn_data.get("type", None)
@@ -1501,7 +1628,7 @@ class VarFactory(EditableDevice):
                         name=conn_name,
                         uid=conn_uid
                     )
-                    self._vars_connected_dict[uid_key].append(conn)
+                    self.append_connection_record(uid_key, conn)
                 else:
                     pass
 

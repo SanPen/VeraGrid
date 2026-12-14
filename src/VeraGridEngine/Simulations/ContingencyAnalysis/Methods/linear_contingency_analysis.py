@@ -65,14 +65,24 @@ def linear_contingency_analysis(nc: NumericalCircuit,
     )
 
     # run 0
-    if options.pf_options.solver_type == SolverType.Linear:
-        # if linear, just re-use the linear analysis
-        Sbus: CxVec = nc.get_power_injections()  # MW
-        flows_n = linear_analysis.get_flows(Sbus=Sbus, P_hvdc=nc.hvdc_data.Pset)
+    if options.base_pf_options.solver_type == SolverType.Linear:
+        # Align DC base flows with LinearAnalysis (ZIP at 1.0 p.u., active HVDC, and VSCs)
+        Sbus: CxVec = nc.get_linear_power_injections()  # MW
+        if nc.nhvdc > 0:
+            _, _, Pf_hvdc, _, _, _ = nc.hvdc_data.get_power(Sbase=nc.Sbase, theta=np.zeros(nc.nbus))
+            P_hvdc: Vec = -Pf_hvdc * nc.Sbase
+        else:
+            P_hvdc = np.zeros(0, dtype=float)
+        if nc.nconv > 0:
+            vsc_base_res = multi_island_pf_nc(nc=nc, options=options.base_pf_options)
+            P_vsc: Vec = np.real(vsc_base_res.Pfp_vsc)
+        else:
+            P_vsc = np.zeros(0, dtype=float)
+        flows_n = linear_analysis.get_flows(Sbus=Sbus, P_hvdc=P_hvdc, P_vsc=P_vsc)
         results.Sf_base = flows_n
     else:
         # Run a proper base power flow
-        base_res = multi_island_pf_nc(nc=nc, options=options.pf_options)
+        base_res = multi_island_pf_nc(nc=nc, options=options.base_pf_options)
         flows_n = base_res.Sf.real
         results.Sf_base = base_res.Sf
 
@@ -206,14 +216,24 @@ def linear_contingency_analysis_old(nc: NumericalCircuit,
                                           lodf_threshold=options.lin_options.lodf_threshold)
 
     # run 0
-    if options.pf_options.solver_type == SolverType.Linear:
-        # if linear, just re-use the linear analysis
-        Sbus: CxVec = nc.get_power_injections()  # MW
-        flows_n = linear_analysis.get_flows(Sbus=Sbus, P_hvdc=nc.hvdc_data.Pset)
+    if options.base_pf_options.solver_type == SolverType.Linear:
+        # Align DC base flows with LinearAnalysis (ZIP at 1.0 p.u., active HVDC, and VSCs)
+        Sbus: CxVec = nc.get_linear_power_injections()  # MW
+        if nc.nhvdc > 0:
+            _, _, Pf_hvdc, _, _, _ = nc.hvdc_data.get_power(Sbase=nc.Sbase, theta=np.zeros(nc.nbus))
+            P_hvdc: Vec = -Pf_hvdc * nc.Sbase
+        else:
+            P_hvdc = np.zeros(0, dtype=float)
+        if nc.nconv > 0:
+            vsc_base_res = multi_island_pf_nc(nc=nc, options=options.base_pf_options)
+            P_vsc: Vec = np.real(vsc_base_res.Pfp_vsc)
+        else:
+            P_vsc = np.zeros(0, dtype=float)
+        flows_n = linear_analysis.get_flows(Sbus=Sbus, P_hvdc=P_hvdc, P_vsc=P_vsc)
         results.Sf_base = flows_n
     else:
         # Run a proper base power flow
-        base_res = multi_island_pf_nc(nc=nc, options=options.pf_options)
+        base_res = multi_island_pf_nc(nc=nc, options=options.base_pf_options)
         flows_n = base_res.Sf.real
         results.Sf_base = base_res.Sf
 

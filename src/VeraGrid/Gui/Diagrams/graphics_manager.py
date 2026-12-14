@@ -20,11 +20,22 @@ if TYPE_CHECKING:
     from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.hvdc_graphics import HvdcGraphicItem
     from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.vsc_graphics import VscGraphicItem
     from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.upfc_graphics import UpfcGraphicItem
+    from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.tcsc_graphics import TcscGraphicItem
+    from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.sssc_graphics import SsscGraphicItem
+    from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.ipfc_graphics import IpfcGraphicItem
+    from VeraGrid.Gui.Diagrams.SchematicWidget.Injections.statcom_graphics import StatcomGraphicItem
+    from VeraGrid.Gui.Diagrams.SchematicWidget.Injections.svc_graphics import SvcGraphicItem
+    from VeraGrid.Gui.Diagrams.SchematicWidget.Injections.synchronous_compensator_graphics import (
+        SynchronousCompensatorGraphicItem,
+    )
     from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.series_reactance_graphics import SeriesReactanceGraphicItem
     from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.line_graphics_template import LineGraphicTemplateItem
     from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.transformer3w_graphics import Transformer3WGraphicItem
     from VeraGrid.Gui.Diagrams.SchematicWidget.Branches.transformerNw_graphics import TransformerNWGraphicItem
     from VeraGrid.Gui.Diagrams.SchematicWidget.Injections.generator_graphics import GeneratorGraphicItem
+    from VeraGrid.Gui.Diagrams.SchematicWidget.Injections.injections_template_graphics import (
+        InjectionTemplateGraphicItem,
+    )
     from VeraGrid.Gui.Diagrams.MapWidget.Branches.map_line_container import MapLineContainer
     from VeraGrid.Gui.Diagrams.MapWidget.Substation.voltage_level_graphic_item import VoltageLevelGraphicItem
     from VeraGrid.Gui.Diagrams.MapWidget.Branches.line_location_graphic_item import LineLocationGraphicItem
@@ -47,11 +58,18 @@ if TYPE_CHECKING:
         HvdcGraphicItem,
         VscGraphicItem,
         UpfcGraphicItem,
+        TcscGraphicItem,
+        SsscGraphicItem,
+        IpfcGraphicItem,
+        StatcomGraphicItem,
+        SvcGraphicItem,
+        SynchronousCompensatorGraphicItem,
         SeriesReactanceGraphicItem,
         LineGraphicTemplateItem,
         Transformer3WGraphicItem,
         TransformerNWGraphicItem,
         GeneratorGraphicItem,
+        InjectionTemplateGraphicItem,
     ]
 
     ALL_MAP_GRAPHICS = Union[
@@ -99,7 +117,7 @@ class GraphicsManager:
         """
         if graphic is not None:  # it makes no sense to add a None graphic
 
-            elm_dict: Dict[str, ALL_GRAPHICS] = self.graphic_dict.get(elm.device_type, None)
+            elm_dict: Dict[str, ALL_GRAPHICS] | None = self.graphic_dict.get(elm.device_type, None)
 
             if elm_dict is None:
                 # the graphic category did not exist
@@ -153,7 +171,7 @@ class GraphicsManager:
             return None
 
         else:
-            elm_dict: Dict[str, ALL_GRAPHICS] = self.graphic_dict.get(elm.device_type, None)
+            elm_dict: Dict[str, ALL_GRAPHICS] | None = self.graphic_dict.get(elm.device_type, None)
 
             if elm_dict is None:
                 return None
@@ -166,7 +184,7 @@ class GraphicsManager:
         :param device_type: DeviceType
         :return: List[ALL_GRAPHICS]
         """
-        elm_dict: Dict[str, ALL_GRAPHICS] = self.graphic_dict.get(device_type, None)
+        elm_dict: Dict[str, ALL_GRAPHICS] | None = self.graphic_dict.get(device_type, None)
 
         if elm_dict is None:
             return list()

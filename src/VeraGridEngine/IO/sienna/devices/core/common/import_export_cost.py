@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import SiennaCostCurve
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import parse_sienna_cost_curve
+from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import sienna_cost_curve_to_json
 
 class SiennaImportExportCost(SiennaSchemaModel):
     """Expose every declared ImportExportCost property through fixed slots."""
@@ -39,7 +41,6 @@ def parse_sienna_import_export_cost(data: dict[str, Any]) -> SiennaImportExportC
     :return: Typed ImportExportCost object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import parse_sienna_cost_curve
     return SiennaImportExportCost(cost_type=data.get('cost_type', None), import_offer_curves=None if data.get('import_offer_curves', None) is None else parse_sienna_cost_curve(data.get('import_offer_curves', None)), export_offer_curves=None if data.get('export_offer_curves', None) is None else parse_sienna_cost_curve(data.get('export_offer_curves', None)), energy_import_weekly_limit=get_required_value(data, 'energy_import_weekly_limit', 'ImportExportCost'), energy_export_weekly_limit=get_required_value(data, 'energy_export_weekly_limit', 'ImportExportCost'))
 
 def sienna_import_export_cost_to_json(value: SiennaImportExportCost) -> dict[str, Any]:
@@ -48,5 +49,4 @@ def sienna_import_export_cost_to_json(value: SiennaImportExportCost) -> dict[str
     :param value: Typed ImportExportCost object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.cost_curve import sienna_cost_curve_to_json
     return {'cost_type': value.cost_type, 'import_offer_curves': None if value.import_offer_curves is None else sienna_cost_curve_to_json(value.import_offer_curves), 'export_offer_curves': None if value.export_offer_curves is None else sienna_cost_curve_to_json(value.export_offer_curves), 'energy_import_weekly_limit': value.energy_import_weekly_limit, 'energy_export_weekly_limit': value.energy_export_weekly_limit}

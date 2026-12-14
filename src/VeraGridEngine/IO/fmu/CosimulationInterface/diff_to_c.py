@@ -8,7 +8,6 @@ from VeraGridEngine.IO.fmu.config import IntegrationMethod
 
 
 def render_discrete_derivative(
-    *,
     method: IntegrationMethod,
     state_expr: str,
     history_expr: str,

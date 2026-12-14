@@ -1,0 +1,38 @@
+{
+  "purpose": "Native complete VSC export with measurements and its PowerFactory oracles so src/tests never reads trunk/.",
+  "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_measurements_pf2024",
+  "source_commit": "aa04a9f540 (PabloDJ, 2026-11-11, Improve native DGS VSC and BESS contracts)",
+  "read_by": [
+    "FileFormats/PowerFactory/test_dgs_vsc_native_measurements.py",
+    "FileFormats/PowerFactory/test_dgs_vsc_polar_interface.py",
+    "FileFormats/PowerFactory/test_dgs_current_meter_units.py"
+  ],
+  "native_bytes_unmodified": true,
+  "excluded": "Files not read by these tests stay in trunk/; no IP-restricted data.",
+  "files": [
+    {
+      "file": "manifest.json",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_measurements_pf2024/manifest.json",
+      "bytes": 32531,
+      "sha256": "16cc8593627189fce2872ebdcaafa3ef56b725ec5c2c1750615df54c89ca9796"
+    },
+    {
+      "file": "vsc_complete_measurements.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_measurements_pf2024/vsc_complete_measurements.dgs",
+      "bytes": 1187868,
+      "sha256": "87ed7b5d5d452543dcb6914486429a199def047ef3b79ab59553cdc84b87998b"
+    },
+    {
+      "file": "powerfactory_offshore_contract_20261110.json",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_measurements_pf2024/powerfactory_offshore_contract_20261110.json",
+      "bytes": 5514,
+      "sha256": "5579efb5735736a4981eadd46cebccfd09d42c8da721844def9e46453a40af4a"
+    },
+    {
+      "file": "powerfactory_current_units_20261110.json",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_measurements_pf2024/powerfactory_current_units_20261110.json",
+      "bytes": 794,
+      "sha256": "e1df46af80431ed79ed6a176e33e2142def476641f11b1bdb21764c723c039d9"
+    }
+  ]
+}

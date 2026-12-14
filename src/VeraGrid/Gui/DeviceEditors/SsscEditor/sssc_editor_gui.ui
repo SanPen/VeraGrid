@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SsscEditorWidget</class>
+ <widget class="QWidget" name="SsscEditorWidget">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>420</width><height>260</height></rect>
+  </property>
+  <property name="windowTitle"><string>SSSC Control</string></property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="controlGroupBox">
+     <property name="title"><string>SSSC Parameters &amp; Limits</string></property>
+     <layout class="QFormLayout" name="formLayout">
+      <item row="0" column="0"><widget class="QLabel" name="pfsetLabel"><property name="text"><string>Pfset (MW)</string></property></widget></item>
+      <item row="0" column="1"><widget class="QDoubleSpinBox" name="pfsetSpinBox"><property name="decimals"><number>3</number></property><property name="minimum"><double>-99999.0</double></property><property name="maximum"><double>99999.0</double></property></widget></item>
+      <item row="1" column="0"><widget class="QLabel" name="vcrMaxLabel"><property name="text"><string>Vcr_max (p.u.)</string></property></widget></item>
+      <item row="1" column="1"><widget class="QDoubleSpinBox" name="vcrMaxSpinBox"><property name="decimals"><number>4</number></property><property name="minimum"><double>0.0</double></property><property name="maximum"><double>99999.0</double></property><property name="singleStep"><double>0.05</double></property></widget></item>
+      <item row="2" column="0"><widget class="QLabel" name="rLabel"><property name="text"><string>R (p.u.)</string></property></widget></item>
+      <item row="2" column="1"><widget class="QDoubleSpinBox" name="rSpinBox"><property name="decimals"><number>5</number></property><property name="minimum"><double>0.0</double></property><property name="maximum"><double>10.0</double></property><property name="singleStep"><double>0.001</double></property></widget></item>
+      <item row="3" column="0"><widget class="QLabel" name="xLabel"><property name="text"><string>X (p.u.)</string></property></widget></item>
+      <item row="3" column="1"><widget class="QDoubleSpinBox" name="xSpinBox"><property name="decimals"><number>5</number></property><property name="minimum"><double>-10.0</double></property><property name="maximum"><double>10.0</double></property><property name="singleStep"><double>0.01</double></property></widget></item>
+     </layout>
+    </widget>
+   </item>
+   <item><spacer name="verticalSpacer"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item>
+   <item>
+    <layout class="QHBoxLayout" name="buttonLayout">
+     <item><spacer name="horizontalSpacer"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+     <item><widget class="QPushButton" name="acceptButton"><property name="text"><string>Apply</string></property></widget></item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

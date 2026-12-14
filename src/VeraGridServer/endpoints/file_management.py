@@ -90,7 +90,7 @@ def save_multiverse_to_temporary_file(multiverse: MultiVerse) -> str:
     :param multiverse: Multiverse to serialize.
     :return: Temporary file path.
     """
-    options: FileSavingOptions = FileSavingOptions()
+    options: FileSavingOptions = FileSavingOptions(scn_idx=0)
 
     with tempfile.NamedTemporaryFile(delete=False, suffix=".veragrid") as tmp_file:
         temp_path: str = tmp_file.name
@@ -112,7 +112,7 @@ def save_circuit_to_temporary_file(circuit: MultiCircuit) -> str:
     :param circuit: Circuit to serialize.
     :return: Temporary file path.
     """
-    options: FileSavingOptions = FileSavingOptions()
+    options: FileSavingOptions = FileSavingOptions(scn_idx=0)
 
     with tempfile.NamedTemporaryFile(delete=False, suffix=".veragrid") as tmp_file:
         temp_path: str = tmp_file.name

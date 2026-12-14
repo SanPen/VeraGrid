@@ -163,14 +163,6 @@ class _RefreshScheduleStub:
         return None
 
 
-class _WindingTerminalGraphicStub:
-    __slots__ = tuple()
-
-    @staticmethod
-    def get_terminal():
-        return "terminal"
-
-
 class _WindingWidgetStub:
     __slots__ = ("queried_buses", "add_api_branch_call")
 
@@ -178,13 +170,36 @@ class _WindingWidgetStub:
         self.queried_buses: list[Bus | None] = list()
         self.add_api_branch_call: tuple | None = None
 
-    def _query_bus_graphic(self, bus: Bus | None):
+    def find_port(self, bus: Bus | None) -> str:
+        """Return the visible bus terminal for the winding.
+
+        :param bus: Bus whose terminal is requested.
+        :return: Stub terminal.
+        """
         self.queried_buses.append(bus)
-        return _WindingTerminalGraphicStub()
+        return "terminal"
 
     def add_api_branch(self, **kwargs):
         self.add_api_branch_call = kwargs
         return "created-winding"
+
+
+class _CenterNodesItemStub:
+    """Visible scene item with a fixed bounding rectangle."""
+
+    __slots__ = ('_rect',)
+
+    def __init__(self, rect: QRectF) -> None:
+        """Store the item's scene bounds."""
+        self._rect: QRectF = QRectF(rect)
+
+    def isVisible(self) -> bool:
+        """Return whether the item contributes to the visible scene bounds."""
+        return True
+
+    def sceneBoundingRect(self) -> QRectF:
+        """Return the item's bounds in scene coordinates."""
+        return QRectF(self._rect)
 
 
 class _CenterNodesSceneStub:
@@ -196,6 +211,10 @@ class _CenterNodesSceneStub:
 
     def itemsBoundingRect(self) -> QRectF:
         return QRectF(self._rect)
+
+    def items(self) -> list[_CenterNodesItemStub]:
+        """Return visible items for the scene bounds calculation."""
+        return [_CenterNodesItemStub(self._rect)]
 
     def setSceneRect(self, rect: QRectF) -> None:
         self.set_rect_calls.append(QRectF(rect))

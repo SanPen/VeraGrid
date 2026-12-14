@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from typing import Any, Callable, Dict, List, Sequence
 
+from VeraGridEngine.Templates.Rms.load_characteristics.catalogue_loads import build_catalogue_exponential_recovery_template
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.enumerations import (BlockType, DeviceType, DynamicDeviceTemplateType,
@@ -15,8 +16,17 @@ from VeraGridEngine.enumerations import (BlockType, DeviceType, DynamicDeviceTem
                                          ProceduralLogicType)
 from VeraGridEngine.Templates.template_types import (TEMPLATEPROP_TYPES, TemplateDefinition,
                                                      TemplateProp)
+from VeraGridEngine.Templates.basic_block_definition import (
+    block_has_canonical_basic_dae,
+    mark_block_as_basic_library_definition,
+)
+from VeraGridEngine.Templates.basic_block_runtime import (
+    BasicBlockTemplateDescriptor,
+    normalize_materialized_catalogue_symbol_names,
+)
 from VeraGridEngine.Utils.procedural_logic import (
     ConditionalDiagnosticLogic,
+    DelayedStepControlLogic,
     DelayedSwitchEventLogic,
     DelayedThresholdLatchLogic,
     TimedPulseLogic,
@@ -40,6 +50,39 @@ from VeraGridEngine.Utils.procedural_logic import (
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
+from VeraGridEngine.IO.cim.cgmes.dynamics.schema import (
+GenericNonLinearLoadModelKind,
+RotorKind,
+SynchronousMachineModelKind,
+)
+from VeraGridEngine.Templates.Rms import build_international_standard_template
+from VeraGridEngine.Templates.Rms.load_characteristics.load_generic_non_linear import (
+build_load_generic_non_linear_template,
+)
+from VeraGridEngine.Templates.Rms.synchronous_machines.synchronous_machine_time_constant_reactance import (
+build_synchronous_machine_time_constant_reactance_template,
+)
+from VeraGridEngine.Templates.Rms.wind_generation.wind_cont_curr_lim_iec import (
+build_wind_cont_curr_lim_i_e_c_template,
+)
+from VeraGridEngine.Templates.Rms.wind_generation.wind_cont_p_type3_iec import (
+build_wind_cont_p_type3_i_e_c_template,
+)
+from VeraGridEngine.Templates.Rms.wind_generation.wind_cont_q_p_q_u_lim_iec import (
+build_wind_cont_q_p_q_u_lim_i_e_c_template,
+)
+from VeraGridEngine.Templates.Rms.wind_generation.wind_cont_rotor_r_iec import (
+build_wind_cont_rotor_r_i_e_c_template,
+)
+from VeraGridEngine.Templates.Rms.wind_generation.wind_pitch_cont_power_iec import (
+build_wind_pitch_cont_power_i_e_c_template,
+)
+from VeraGridEngine.Templates.Rms.wind_generation.wind_plant_freq_pcontrol_iec import (
+build_wind_plant_freq_pcontrol_i_e_c_template,
+)
+from VeraGridEngine.Templates.Rms.wind_generation.wind_protection_iec import (
+build_wind_protection_i_e_c_template,
+)
 
 BasicBlockTemplateBuilder = Callable[[VarFactory, str | None], EmtModelTemplate]
 
@@ -53,6 +96,53 @@ def get_template_builder_by_module_name(module_name: str) -> BasicBlockTemplateB
     builders_by_module_name: dict[str, BasicBlockTemplateBuilder] = get_template_builders_by_module_name()
     template_builder: BasicBlockTemplateBuilder | None = builders_by_module_name.get(module_name, None)
     return template_builder
+
+
+def _resolve_template_builder_from_descriptor(descriptor: BasicBlockTemplateDescriptor) -> BasicBlockTemplateBuilder:
+    """
+    Resolve one shipped standalone template builder from the static package registry.
+
+    :param descriptor: Catalog descriptor for the target module.
+    :returns: Imported standalone template builder.
+    :raises KeyError: Raised when the generated package registry does not expose the descriptor module.
+    """
+    template_builder: BasicBlockTemplateBuilder | None = (
+        get_template_builder_by_module_name(descriptor.module_name)
+    )
+
+    if template_builder is None:
+        raise KeyError(f"Could not resolve standalone template builder for module '{descriptor.module_name}'")
+    else:
+        return template_builder
+
+
+def load_basic_block_catalog_template(
+    descriptor: BasicBlockTemplateDescriptor,
+    var_factory: VarFactory,
+    name: str | None = None,
+) -> EmtModelTemplate:
+    """
+    Materialize one shipped catalog-derived template on demand.
+
+    :param descriptor: Template descriptor.
+    :param var_factory: Variable factory for the new instance.
+    :param name: Optional explicit instance name.
+    :returns: Materialized EMT template.
+    """
+    previous_var_identities: set[int] = set(var_factory.get_vars_dict().keys())
+    previous_diff_var_identities: set[int] = set(var_factory.get_diff_var_dict().keys())
+    template_builder: BasicBlockTemplateBuilder = _resolve_template_builder_from_descriptor(descriptor)
+    template: EmtModelTemplate = template_builder(var_factory, name)
+    normalize_materialized_catalogue_symbol_names(
+        descriptor=descriptor,
+        var_factory=var_factory,
+        root_block=template.block,
+        template_name=template.name,
+        previous_var_identities=previous_var_identities,
+        previous_diff_var_identities=previous_diff_var_identities,
+    )
+    mark_block_as_basic_library_definition(block=template.block)
+    return template
 
 from VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.typ_2__a_x_c1_x_c2 import build_typ_2__a_x_c1_x_c2_template
 from VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.typ_3__ax_2_bx_c import build_typ_3__ax_2_bx_c_template
@@ -1172,7 +1262,6 @@ def get_template_builders_by_module_name() -> dict[str, BasicBlockTemplateBuilde
 from VeraGridEngine.Templates.basic_block_runtime import (
     BasicBlockTemplateDescriptor,
     get_basic_block_catalog_templates_dir,
-    load_basic_block_catalog_template,
 )
 from VeraGridEngine.Templates.basic_block_primitives import (
     AdderTemplate,
@@ -1198,9 +1287,9 @@ from VeraGridEngine.Templates.basic_block_runtime import (
     LookupArraySplineRuntimeTemplate,
     LookupMatrixLinearRuntimeTemplate,
     LookupMatrixSplineRuntimeTemplate,
-    _build_clipped_lookup_expression,
-    _build_unclipped_lookup_expression,
-    _validate_lookup_points,
+    build_clipped_lookup_expression,
+    build_unclipped_lookup_expression,
+    validate_lookup_points,
     build_inverse_lookup_array_linear_runtime_template,
     build_lookup_array_linear_runtime_template,
     build_lookup_array_linear_variable_runtime_template,
@@ -1442,6 +1531,7 @@ def _build_procedural_logic_entry(
         input_variables: Sequence[Var],
         retained_modes: Sequence[Var],
         parameter_variables: Sequence[Var],
+        parameter_defaults: Sequence[float],
 ) -> ProceduralLogicBase:
     """Build the Engine entry represented by one catalogue descriptor.
 
@@ -1449,6 +1539,7 @@ def _build_procedural_logic_entry(
     :param input_variables: Ordered block input variables.
     :param retained_modes: Ordered internal mode variables.
     :param parameter_variables: Ordered numeric runtime parameters.
+    :param parameter_defaults: Ordered numeric values used by static logic declarations.
     :return: Concrete procedural logic entry.
     """
     logic_entry: ProceduralLogicBase
@@ -1530,6 +1621,8 @@ def _build_procedural_logic_entry(
             delay=0.0,
             reset_delay=None,
             name=retained_modes[0].name,
+            monitored_var_uid=input_variables[0].uid,
+            mode_var_uid=retained_modes[0].uid,
         )
     elif logic_tpe == ProceduralLogicType.StartupHandover:
         logic_entry = startup_handover(
@@ -1556,6 +1649,15 @@ def _build_procedural_logic_entry(
             command_closed=True,
             name="delayed_switch_event",
         )
+    elif logic_tpe == ProceduralLogicType.DelayedStepControl:
+        logic_entry = DelayedStepControlLogic(
+            output_var_name=retained_modes[0].name,
+            direction_expr=input_variables[0],
+            step_delay=parameter_defaults[0],
+            maximum_step=int(parameter_defaults[1]),
+            output_var_uid=retained_modes[0].uid,
+            name=retained_modes[0].name,
+        )
     elif logic_tpe == ProceduralLogicType.ValveState:
         logic_entry = ValveStateLogic(
             mode_var_name=retained_modes[0].name,
@@ -1567,6 +1669,14 @@ def _build_procedural_logic_entry(
             valve_voltage_var_name=input_variables[0].name,
             valve_current_var_name=input_variables[1].name,
             name=retained_modes[0].name,
+            mode_var_uid=retained_modes[0].uid,
+            valve_type_var_uid=parameter_variables[0].uid,
+            gate_var_uid=parameter_variables[1].uid,
+            antiparallel_var_uid=parameter_variables[2].uid,
+            voltage_eps_var_uid=parameter_variables[3].uid,
+            current_eps_var_uid=parameter_variables[4].uid,
+            valve_voltage_var_uid=input_variables[0].uid,
+            valve_current_var_uid=input_variables[1].uid,
         )
     elif logic_tpe == ProceduralLogicType.ThreePhaseCarrierPwm:
         logic_entry = ThreePhaseCarrierPwmLogic(
@@ -1579,6 +1689,14 @@ def _build_procedural_logic_entry(
             omega_sw_var_name=parameter_variables[0].name,
             carrier_phase_var_name=parameter_variables[1].name,
             name="three_phase_carrier_pwm",
+            mod_a_var_uid=input_variables[0].uid,
+            mod_b_var_uid=input_variables[1].uid,
+            mod_c_var_uid=input_variables[2].uid,
+            gate_a_mode_var_uid=retained_modes[0].uid,
+            gate_b_mode_var_uid=retained_modes[1].uid,
+            gate_c_mode_var_uid=retained_modes[2].uid,
+            omega_sw_var_uid=parameter_variables[0].uid,
+            carrier_phase_var_uid=parameter_variables[1].uid,
         )
     elif logic_tpe == ProceduralLogicType.ThreePhaseCarrierSampledModulation:
         logic_entry = ThreePhaseCarrierSampledModulationLogic(
@@ -1591,6 +1709,14 @@ def _build_procedural_logic_entry(
             omega_sw_var_name=parameter_variables[0].name,
             carrier_phase_var_name=parameter_variables[1].name,
             name="three_phase_carrier_sampled_modulation",
+            mod_a_var_uid=input_variables[0].uid,
+            mod_b_var_uid=input_variables[1].uid,
+            mod_c_var_uid=input_variables[2].uid,
+            sample_a_mode_var_uid=retained_modes[0].uid,
+            sample_b_mode_var_uid=retained_modes[1].uid,
+            sample_c_mode_var_uid=retained_modes[2].uid,
+            omega_sw_var_uid=parameter_variables[0].uid,
+            carrier_phase_var_uid=parameter_variables[1].uid,
         )
     else:
         raise ValueError(f"Unsupported procedural block type '{logic_tpe.value}'")
@@ -1661,6 +1787,8 @@ def build_procedural_block_catalog_template(
         input_variables=input_variables,
         retained_modes=retained_modes,
         parameter_variables=parameter_variables,
+        parameter_defaults=tuple(float(parameter_spec.default_value)
+                                 for parameter_spec in descriptor.parameter_specs),
     )
 
     # The same symbolic template container is already used by the Basic branch
@@ -1835,45 +1963,8 @@ def load_international_standard_template(
     :param name: Optional explicit runtime instance name.
     :return: Materialized international-standard RMS template.
     """
-    from VeraGridEngine.IO.cim.cgmes.dynamics.schema import (
-        GenericNonLinearLoadModelKind,
-        RotorKind,
-        SynchronousMachineModelKind,
-    )
-    from VeraGridEngine.Templates.Rms import build_international_standard_template
-    from VeraGridEngine.Templates.Rms.load_characteristics.load_generic_non_linear import (
-        build_load_generic_non_linear_template,
-    )
-    from VeraGridEngine.Templates.Rms.synchronous_machines.synchronous_machine_time_constant_reactance import (
-        build_synchronous_machine_time_constant_reactance_template,
-    )
-    from VeraGridEngine.Templates.Rms.wind_generation.wind_cont_curr_lim_iec import (
-        build_wind_cont_curr_lim_i_e_c_template,
-    )
-    from VeraGridEngine.Templates.Rms.wind_generation.wind_cont_p_type3_iec import (
-        build_wind_cont_p_type3_i_e_c_template,
-    )
-    from VeraGridEngine.Templates.Rms.wind_generation.wind_cont_q_p_q_u_lim_iec import (
-        build_wind_cont_q_p_q_u_lim_i_e_c_template,
-    )
-    from VeraGridEngine.Templates.Rms.wind_generation.wind_cont_rotor_r_iec import (
-        build_wind_cont_rotor_r_i_e_c_template,
-    )
-    from VeraGridEngine.Templates.Rms.wind_generation.wind_pitch_cont_power_iec import (
-        build_wind_pitch_cont_power_i_e_c_template,
-    )
-    from VeraGridEngine.Templates.Rms.wind_generation.wind_plant_freq_pcontrol_iec import (
-        build_wind_plant_freq_pcontrol_i_e_c_template,
-    )
-    from VeraGridEngine.Templates.Rms.wind_generation.wind_protection_iec import (
-        build_wind_protection_i_e_c_template,
-    )
     if descriptor.model == InternationalStandardModel.LoadGenericNonLinear:
-        template: RmsModelTemplate = build_load_generic_non_linear_template(
-            vfactory=var_factory,
-            name=name,
-            model_kind=GenericNonLinearLoadModelKind.exponentialRecovery,
-        )
+        template: RmsModelTemplate = build_catalogue_exponential_recovery_template(vf=var_factory, name=name)
     elif descriptor.model == InternationalStandardModel.SynchronousMachineTimeConstantReactance:
         template = build_synchronous_machine_time_constant_reactance_template(
             vfactory=var_factory,
@@ -1970,6 +2061,11 @@ class TemplateCatalogueEntry:
 
 RMS_TEMPLATE_CATALOGUE: dict[str, list[TemplateCatalogueEntry]] = {
     'Synchronous and other generators': [
+        TemplateCatalogueEntry('REGFMA1 light', InternationalStandardTemplateDescriptor(InternationalStandardModel.OpenIPSL_CONVERTERS_REGFMA1_LIGHT, 'REGFMA1 light', ('Converter controls',), 'converters', DeviceType.GeneratorDevice), DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('Synchronous and other generators',), 'Grid-forming converter; configure its initial operating point', 'REGFMA1 light grid forming', (DeviceType.GeneratorDevice,)),
+        TemplateCatalogueEntry('REGFMA1 P/Q limits', InternationalStandardTemplateDescriptor(InternationalStandardModel.OpenIPSL_CONVERTERS_REGFMA1_PQ_LIMS, 'REGFMA1 P/Q limits', ('Converter controls',), 'converters', DeviceType.GeneratorDevice), DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('Synchronous and other generators',), 'Grid-forming converter with active and reactive power limits', 'REGFMA1 PQ limits grid forming', (DeviceType.GeneratorDevice,)),
+        TemplateCatalogueEntry('REGFMA1', InternationalStandardTemplateDescriptor(InternationalStandardModel.OpenIPSL_CONVERTERS_REGFMA1, 'REGFMA1', ('Converter controls',), 'converters', DeviceType.GeneratorDevice), DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('Synchronous and other generators',), 'Grid-forming converter with selectable current limiter', 'REGFMA1 clamp virtual resistor', (DeviceType.GeneratorDevice,)),
+        TemplateCatalogueEntry('REGFMA1 virtual resistor', InternationalStandardTemplateDescriptor(InternationalStandardModel.OpenIPSL_CONVERTERS_REGFMA1_PQ_LIMS_AND_VR, 'REGFMA1 virtual resistor', ('Converter controls',), 'converters', DeviceType.GeneratorDevice), DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('Synchronous and other generators',), 'Grid-forming converter with virtual-resistance current limiting', 'REGFMA1 virtual resistor grid forming', (DeviceType.GeneratorDevice,)),
+        TemplateCatalogueEntry('REGFMA1 fault-current limit', InternationalStandardTemplateDescriptor(InternationalStandardModel.OpenIPSL_CONVERTERS_REGFMA1_PQ_LIMS_AND_FCL, 'REGFMA1 fault-current limit', ('Converter controls',), 'converters', DeviceType.GeneratorDevice), DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('Synchronous and other generators',), 'Grid-forming converter; check current limit against the solved operating point', 'REGFMA1 fault current limit', (DeviceType.GeneratorDevice,)),
         TemplateCatalogueEntry('Complete generator', DynamicDeviceTemplateType.RMS_COMPLETE_GENERATOR, DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('Synchronous and other generators',), 'Complete synchronous-generator RMS model with GENQEC machine, exciter, governor, and stabilizer', '', (DeviceType.GeneratorDevice,)),
         TemplateCatalogueEntry('Generator basic', BlockType.GENRAW, DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('Synchronous and other generators',), 'Round-rotor synchronous-generator GENROU/GENROW RMS machine model', '', (DeviceType.GeneratorDevice,)),
         TemplateCatalogueEntry('Generator GENCLS', DynamicDeviceTemplateType.RMS_GENCLS, DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('Synchronous and other generators',), 'Classical two-state synchronous-generator GENCLS RMS model', '', (DeviceType.GeneratorDevice,)),
@@ -1984,6 +2080,8 @@ RMS_TEMPLATE_CATALOGUE: dict[str, list[TemplateCatalogueEntry]] = {
         TemplateCatalogueEntry('Voltage source', BlockType.VOLTAGE_SOURCE_RMS, DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('Sources',), 'Ideal voltage-source RMS model for a generator or external-grid equivalent', '', (DeviceType.GeneratorDevice,)),
     ],
     'PV generators': [
+        TemplateCatalogueEntry('ElmGenstat', InternationalStandardTemplateDescriptor(InternationalStandardModel.OpenIPSL_SOLAR_PV_GENERATION_ELM_GENSTAT, 'ElmGenstat', ('Solar PV generation',), 'solar_pv_generation', DeviceType.GeneratorDevice), DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('PV generators',), 'OpenIPSL static current-source generator component', 'ElmGenstat solar PV current source', (DeviceType.GeneratorDevice,)),
+        TemplateCatalogueEntry('DIgSILENT PV plant', InternationalStandardTemplateDescriptor(InternationalStandardModel.OpenIPSL_SOLAR_PV_GENERATION_DIGSILENT_PV_PLANT, 'DIgSILENT PV plant', ('Solar PV generation',), 'solar_pv_generation', DeviceType.GeneratorDevice), DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('PV generators',), 'PV plant: initial power settings must match solved power flow', 'DIgSILENT PV plant solar generation', (DeviceType.GeneratorDevice,)),
         TemplateCatalogueEntry('PV current source B (no plant control)', InternationalStandardTemplateDescriptor(InternationalStandardModel.PVCURRENTSOURCEBNOPLANTCONTROL, 'PV current source B (no plant control)', ('Solar PV generation',), 'solar_pv_generation', DeviceType.GeneratorDevice), DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('PV generators',), 'Photovoltaic generator RMS current-source B model without plant-level control', 'PV current source B (no plant control) PVCURRENTSOURCEBNOPLANTCONTROL pvcurrentsourcebnoplantcontrol Solar PV generation', (DeviceType.GeneratorDevice,)),
         TemplateCatalogueEntry('PV voltage source A (no plant control)', InternationalStandardTemplateDescriptor(InternationalStandardModel.PVVOLTAGESOURCEANOPLANTCONTROL, 'PV voltage source A (no plant control)', ('Solar PV generation',), 'solar_pv_generation', DeviceType.GeneratorDevice), DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('PV generators',), 'Photovoltaic generator RMS voltage-source A model without plant-level control', 'PV voltage source A (no plant control) PVVOLTAGESOURCEANOPLANTCONTROL pvvoltagesourceanoplantcontrol Solar PV generation', (DeviceType.GeneratorDevice,)),
         TemplateCatalogueEntry('PV voltage source B (no plant control)', InternationalStandardTemplateDescriptor(InternationalStandardModel.PVVOLTAGESOURCEBNOPLANTCONTROL, 'PV voltage source B (no plant control)', ('Solar PV generation',), 'solar_pv_generation', DeviceType.GeneratorDevice), DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('PV generators',), 'Photovoltaic generator RMS voltage-source B model without plant-level control', 'PV voltage source B (no plant control) PVVOLTAGESOURCEBNOPLANTCONTROL pvvoltagesourcebnoplantcontrol Solar PV generation', (DeviceType.GeneratorDevice,)),
@@ -2005,12 +2103,25 @@ RMS_TEMPLATE_CATALOGUE: dict[str, list[TemplateCatalogueEntry]] = {
     'DC lines': [
         TemplateCatalogueEntry('DC line', BlockType.DC_LINE_RMS, DynamicSimulationMode.RMS, DeviceType.DCLineDevice, ('DC lines',), 'DC transmission-line RMS model using a series resistance-inductance branch', '', (DeviceType.DCLineDevice,)),
     ],
+    'Switches': [
+        TemplateCatalogueEntry('DC valve', DynamicDeviceTemplateType.RMS_DC_VALVE, DynamicSimulationMode.RMS, DeviceType.SwitchDevice, ('Switches',), 'Gate-controlled two-terminal DC valve RMS model: on resistance when the gate is positive, off conductance while blocked', 'valve gate switch converter IGBT thyristor diode DC blocked', (DeviceType.SwitchDevice,)),
+    ],
     'Transformers': [
         TemplateCatalogueEntry('Cantilever transformer', DynamicDeviceTemplateType.RMS_CANTILEVER_TRANSFORMER, DynamicSimulationMode.RMS, DeviceType.Transformer2WDevice, ('Transformers',), 'Cantilever transformer complete dynamic-device template', '', (DeviceType.Transformer2WDevice,)),
         TemplateCatalogueEntry('Transformer 2W', BlockType.TRANSFORMER_2W_RMS, DynamicSimulationMode.RMS, DeviceType.Transformer2WDevice, ('Transformers',), 'Ideal two-winding transformer RMS model', '', (DeviceType.Transformer2WDevice,)),
     ],
     'Loads': [
+        TemplateCatalogueEntry('Exponential-recovery load', InternationalStandardTemplateDescriptor(InternationalStandardModel.LoadGenericNonLinear, 'Exponential-recovery load', ('Loads',), 'load_characteristics', DeviceType.LoadDevice), DynamicSimulationMode.RMS, DeviceType.LoadDevice, ('Loads',), 'Voltage-dependent active and reactive recovery initialized from the solved load', 'CGMES OpenIPSL PSAT exponential recovery dynamic load', (DeviceType.LoadDevice,)),
+        TemplateCatalogueEntry('OpenIPSL frequency-dependent load', InternationalStandardTemplateDescriptor(InternationalStandardModel.OpenIPSL_PSAT_FREQUENCY_DEPENDENT_LOAD, 'OpenIPSL frequency-dependent load', ('Loads',), 'load_characteristics', DeviceType.LoadDevice), DynamicSimulationMode.RMS, DeviceType.LoadDevice, ('Loads',), 'Voltage and frequency exponent load initialized from the solved operating point', 'OpenIPSL PSAT frequency dependent exponential load', (DeviceType.LoadDevice,)),
+        TemplateCatalogueEntry('OpenIPSL PSAT ZIP load', InternationalStandardTemplateDescriptor(InternationalStandardModel.OpenIPSL_PSAT_ZIP_LOAD, 'OpenIPSL PSAT ZIP load', ('Loads',), 'load_characteristics', DeviceType.LoadDevice), DynamicSimulationMode.RMS, DeviceType.LoadDevice, ('Loads',), 'Independent active and reactive ZIP fractions initialized from the solved operating point; each fraction sum must be nonzero', 'OpenIPSL PSAT ZIP polynomial load', (DeviceType.LoadDevice,)),
+        TemplateCatalogueEntry('OpenIPSL mixed dynamic load', InternationalStandardTemplateDescriptor(InternationalStandardModel.OpenIPSL_PSAT_MIXED_LOAD, 'OpenIPSL mixed dynamic load', ('Loads',), 'load_characteristics', DeviceType.LoadDevice), DynamicSimulationMode.RMS, DeviceType.LoadDevice, ('Loads',), 'Voltage and frequency-sensitive dynamic load initialized from the solved operating point', 'OpenIPSL PSAT mixed dynamic load voltage frequency', (DeviceType.LoadDevice,)),
+        TemplateCatalogueEntry('OpenIPSL voltage-limited PQ load', InternationalStandardTemplateDescriptor(InternationalStandardModel.OpenIPSL_PSAT_PQ_LIMITED_LOAD, 'OpenIPSL voltage-limited PQ load', ('Loads',), 'load_characteristics', DeviceType.LoadDevice), DynamicSimulationMode.RMS, DeviceType.LoadDevice, ('Loads',), 'Constant-power load with quadratic response outside voltage limits, initialized from the solved operating point', 'OpenIPSL PSAT PQ voltage limited load', (DeviceType.LoadDevice,)),
+        TemplateCatalogueEntry('OpenIPSL voltage-dependent load', InternationalStandardTemplateDescriptor(InternationalStandardModel.OpenIPSL_PSAT_VOLTAGE_DEPENDENT_LOAD, 'OpenIPSL voltage-dependent load', ('Loads',), 'load_characteristics', DeviceType.LoadDevice), DynamicSimulationMode.RMS, DeviceType.LoadDevice, ('Loads',), 'Exponent-based load initialized from the solved operating point; active and reactive exponents default to two', 'OpenIPSL PSAT voltage dependent exponential load', (DeviceType.LoadDevice,)),
+        TemplateCatalogueEntry('OpenIPSL ZIP load', InternationalStandardTemplateDescriptor(InternationalStandardModel.OpenIPSL_PSSE_LOAD, 'OpenIPSL ZIP load', ('Loads',), 'load_characteristics', DeviceType.LoadDevice), DynamicSimulationMode.RMS, DeviceType.LoadDevice, ('Loads',), 'Voltage-dependent load initialized from the solved load, with active-current and reactive-impedance characteristics', 'OpenIPSL load ZIP voltage dependent', (DeviceType.LoadDevice,)),
+        TemplateCatalogueEntry('OpenIPSL switched ZIP load', InternationalStandardTemplateDescriptor(InternationalStandardModel.OpenIPSL_PSSE_LOAD_SWITCH, 'OpenIPSL switched ZIP load', ('Loads',), 'load_characteristics', DeviceType.LoadDevice), DynamicSimulationMode.RMS, DeviceType.LoadDevice, ('Loads',), 'Timed switched load initialized from the solved load; align switching times to integration steps', 'OpenIPSL load switch voltage dependent', (DeviceType.LoadDevice,)),
+        TemplateCatalogueEntry('OpenIPSL ZIP load variation', InternationalStandardTemplateDescriptor(InternationalStandardModel.OpenIPSL_PSSE_LOAD_VARIATION, 'OpenIPSL ZIP load variation', ('Loads',), 'load_characteristics', DeviceType.LoadDevice), DynamicSimulationMode.RMS, DeviceType.LoadDevice, ('Loads',), 'Timed load variation initialized from the solved load; align variation times to integration steps', 'OpenIPSL load variation voltage dependent', (DeviceType.LoadDevice,)),
         TemplateCatalogueEntry('Load', BlockType.LOAD_RMS, DynamicSimulationMode.RMS, DeviceType.LoadDevice, ('Loads',), 'Static constant-power load RMS model initialized from the solved operating point', '', (DeviceType.LoadDevice,)),
+        TemplateCatalogueEntry('Constant impedance load', BlockType.CONSTANT_IMPEDANCE_LOAD_RMS, DynamicSimulationMode.RMS, DeviceType.LoadDevice, ('Loads',), 'Voltage-dependent RMS load with active and reactive power proportional to the squared terminal-voltage magnitude', 'resistive load impedance admittance P Vm squared voltage dependent', (DeviceType.LoadDevice,)),
         TemplateCatalogueEntry('SFRM UFLS', DynamicDeviceTemplateType.RMS_SFRM_UFLS, DynamicSimulationMode.RMS, DeviceType.LoadDevice, ('Loads',), 'SFRM UFLS complete dynamic-device template', '', (DeviceType.LoadDevice,)),
     ],
     'Shunts': [
@@ -2030,6 +2141,8 @@ RMS_TEMPLATE_CATALOGUE: dict[str, list[TemplateCatalogueEntry]] = {
         TemplateCatalogueEntry('UPC phasor-PQ1 GFL VSC', DynamicDeviceTemplateType.RMS_UPC_PHASOR_PQ1_GFL, DynamicSimulationMode.RMS, DeviceType.VscDevice, ('Converters and VSC',), 'UPC phasor-PQ1 GFL VSC complete dynamic-device template', '', (DeviceType.VscDevice,)),
     ],
     'Wind turbines': [
+        TemplateCatalogueEntry('WT3G1', InternationalStandardTemplateDescriptor(InternationalStandardModel.WT3G1, 'WT3G1', ('Wind generation',), 'wind_generation', DeviceType.GeneratorDevice), DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('Wind turbines',), 'Type-3 wind generator and converter component', 'WT3G1 type 3 wind generator', (DeviceType.GeneratorDevice,)),
+        TemplateCatalogueEntry('WT4G1', InternationalStandardTemplateDescriptor(InternationalStandardModel.WT4G1, 'WT4G1', ('Wind generation',), 'wind_generation', DeviceType.GeneratorDevice), DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('Wind turbines',), 'Type-4 wind generator and converter component', 'WT4G1 type 4 wind generator', (DeviceType.GeneratorDevice,)),
         TemplateCatalogueEntry('IEC Type 3 wind turbine', DynamicDeviceTemplateType.RMS_IEC_TYPE3_WIND_TURBINE, DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('Wind turbines',), 'IEC Type 3 wind turbine complete dynamic-device template', '', (DeviceType.GeneratorDevice,)),
         TemplateCatalogueEntry('WPP4B current source 2020', InternationalStandardTemplateDescriptor(InternationalStandardModel.WPP4BCURRENTSOURCE2020, 'WPP4B current source 2020', ('Wind generation',), 'wind_generation', DeviceType.GeneratorDevice), DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('Wind turbines',), '2020 WECC type-4B wind-power-plant RMS current-source model', 'WPP4B current source 2020 WPP4BCURRENTSOURCE2020 wpp4bcurrentsource2020 Wind generation', (DeviceType.GeneratorDevice,)),
         TemplateCatalogueEntry('WT4 injector', InternationalStandardTemplateDescriptor(InternationalStandardModel.WT4INJECTOR, 'WT4 injector', ('Wind generation',), 'wind_generation', DeviceType.GeneratorDevice), DynamicSimulationMode.RMS, DeviceType.GeneratorDevice, ('Wind turbines',), 'WECC type-4 wind-turbine RMS current-injection model', 'WT4 injector WT4INJECTOR wt4injector Wind generation', (DeviceType.GeneratorDevice,)),
@@ -2087,13 +2200,13 @@ EMT_TEMPLATE_CATALOGUE: dict[str, list[TemplateCatalogueEntry]] = {
         TemplateCatalogueEntry('Single cage induction motor', DynamicDeviceTemplateType.EMT_SINGLE_CAGE_INDUCTION_MOTOR, DynamicSimulationMode.EMT, DeviceType.LoadDevice, ('Motors',), 'Three-phase single-cage induction-motor EMT model', '', (DeviceType.LoadDevice,)),
     ],
     'Shunts': [
-        TemplateCatalogueEntry('Ground EMT', BlockType.GROUND_EMT, DynamicSimulationMode.EMT, DeviceType.LoadDevice, ('Shunts',), 'Electrical ground reference for an EMT network', '', (DeviceType.LoadDevice,)),
-        TemplateCatalogueEntry('Grounding link EMT', BlockType.GROUNDING_LINK_EMT, DynamicSimulationMode.EMT, DeviceType.LoadDevice, ('Shunts',), 'Configurable grounding connection between an EMT node and ground', '', (DeviceType.LoadDevice,)),
-        TemplateCatalogueEntry('Nonlinear resistor EMT', BlockType.NONLINEAR_RESISTOR_EMT, DynamicSimulationMode.EMT, DeviceType.LoadDevice, ('Shunts',), 'Nonlinear resistor EMT model defined by its voltage-current characteristic', '', (DeviceType.LoadDevice,)),
-        TemplateCatalogueEntry('RLC combo', BlockType.RLC_COMBO_EMT, DynamicSimulationMode.EMT, DeviceType.LoadDevice, ('Shunts',), 'Configurable resistor-inductor-capacitor branch for an EMT network', '', (DeviceType.LoadDevice,)),
-        TemplateCatalogueEntry('Shunt C (ABC)', BlockType.C_LOAD_EMT, DynamicSimulationMode.EMT, DeviceType.LoadDevice, ('Shunts',), 'Three-phase capacitive shunt EMT model with independently selectable phases', '', (DeviceType.LoadDevice,)),
-        TemplateCatalogueEntry('Shunt L (ABC)', BlockType.L_LOAD_EMT, DynamicSimulationMode.EMT, DeviceType.LoadDevice, ('Shunts',), 'Three-phase inductive shunt EMT model with independently selectable phases', '', (DeviceType.LoadDevice,)),
-        TemplateCatalogueEntry('Shunt R (ABC)', BlockType.R_LOAD_EMT, DynamicSimulationMode.EMT, DeviceType.LoadDevice, ('Shunts',), 'Three-phase resistive shunt EMT model with independently selectable phases', '', (DeviceType.LoadDevice,)),
+        TemplateCatalogueEntry('Ground EMT', BlockType.GROUND_EMT, DynamicSimulationMode.EMT, DeviceType.DynamicModelHostDevice, ('Shunts',), 'Electrical ground reference for an EMT network', '', (DeviceType.LoadDevice,)),
+        TemplateCatalogueEntry('Grounding link EMT', BlockType.GROUNDING_LINK_EMT, DynamicSimulationMode.EMT, DeviceType.DynamicModelHostDevice, ('Shunts',), 'Configurable grounding connection between an EMT node and ground', '', (DeviceType.LoadDevice,)),
+        TemplateCatalogueEntry('Nonlinear resistor EMT', BlockType.NONLINEAR_RESISTOR_EMT, DynamicSimulationMode.EMT, DeviceType.DynamicModelHostDevice, ('Shunts',), 'Nonlinear resistor EMT model defined by its voltage-current characteristic', '', (DeviceType.LoadDevice,)),
+        TemplateCatalogueEntry('RLC combo', BlockType.RLC_COMBO_EMT, DynamicSimulationMode.EMT, DeviceType.DynamicModelHostDevice, ('Shunts',), 'Configurable resistor-inductor-capacitor branch for an EMT network', '', (DeviceType.LoadDevice,)),
+        TemplateCatalogueEntry('Shunt C (ABC)', BlockType.C_LOAD_EMT, DynamicSimulationMode.EMT, DeviceType.DynamicModelHostDevice, ('Shunts',), 'Three-phase capacitive shunt EMT model with independently selectable phases', '', (DeviceType.LoadDevice,)),
+        TemplateCatalogueEntry('Shunt L (ABC)', BlockType.L_LOAD_EMT, DynamicSimulationMode.EMT, DeviceType.DynamicModelHostDevice, ('Shunts',), 'Three-phase inductive shunt EMT model with independently selectable phases', '', (DeviceType.LoadDevice,)),
+        TemplateCatalogueEntry('Shunt R (ABC)', BlockType.R_LOAD_EMT, DynamicSimulationMode.EMT, DeviceType.DynamicModelHostDevice, ('Shunts',), 'Three-phase resistive shunt EMT model with independently selectable phases', '', (DeviceType.LoadDevice,)),
     ],
     'Lines': [
         TemplateCatalogueEntry('Bergeron line (ABC)', BlockType.EMT_BERGERON_LINE, DynamicSimulationMode.EMT, DeviceType.LineDevice, ('Lines',), 'Three-phase distributed-parameter Bergeron travelling-wave line EMT model', '', (DeviceType.LineDevice,)),

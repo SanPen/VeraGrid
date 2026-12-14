@@ -7,7 +7,12 @@
 
 from __future__ import annotations
 
-from VeraGridEngine.Utils.SugiyamaLayered.options import ConsiderModelOrderStrategy, CycleBreakingStrategy
+from typing import Any
+
+from VeraGridEngine.Utils.SugiyamaLayered.model import SugiyamaGraph, SugiyamaNode, SugiyamaPort
+from VeraGridEngine.Utils.SugiyamaLayered.options import (ConsiderModelOrderStrategy, CycleBreakingStrategy,
+                                                          LayerConstraint)
+from VeraGridEngine.Utils.SugiyamaLayered.Phases.node_roles import node_layer_constraint, node_model_order
 from VeraGridEngine.Utils.SugiyamaLayered.pipeline import LayoutContext, LayoutPhaseBase
 
 
@@ -614,6 +619,144 @@ def _greedy_order(
     return left + list(reversed(right))
 
 
+def _port_indices(graph: SugiyamaGraph) -> dict[str, int]:
+    """Return the declared index of every port of the graph.
+
+    :param graph: Graph owning the ports.
+    :return: Port index by port identifier.
+    """
+    indices: dict[str, int] = dict()
+    node: SugiyamaNode
+    port: SugiyamaPort
+    for node in graph.children:
+        for port in node.ports:
+            value: Any = port.get_property("port_index", 0)
+            if isinstance(value, int) and not isinstance(value, bool):
+                indices[port.identifier] = value
+            else:
+                indices[port.identifier] = 0
+    return indices
+
+
+def _ordered_out_neighbors(node_ids: list[str], flat_edges: list[FlatEdge],
+                           port_indices: dict[str, int]) -> dict[str, list[str]]:
+    """Return the successors of every node in the order a reader follows them.
+
+    Signals leave a block top to bottom, so successors are sorted by the
+    output port index and then by the stable node order.
+
+    :param node_ids: Node identifiers in insertion order.
+    :param flat_edges: Node-level edges in their original direction.
+    :param port_indices: Declared index of every port.
+    :return: Ordered successor list of every node.
+    """
+    node_order: dict[str, int] = dict()
+    index: int
+    node_id: str
+    for index, node_id in enumerate(node_ids):
+        node_order[node_id] = index
+
+    keyed: dict[str, list[tuple[int, int, str]]] = dict()
+    for node_id in node_ids:
+        keyed[node_id] = list()
+    flat_edge: FlatEdge
+    for flat_edge in flat_edges:
+        if flat_edge.source == flat_edge.target:
+            pass
+        else:
+            source_port_index: int = 0
+            if flat_edge.source_port is not None:
+                source_port_index = port_indices.get(flat_edge.source_port, 0)
+            else:
+                pass
+            keyed[flat_edge.source].append((source_port_index, node_order[flat_edge.target], flat_edge.target))
+
+    ordered: dict[str, list[str]] = dict()
+    for node_id in node_ids:
+        entries: list[tuple[int, int, str]] = sorted(keyed[node_id])
+        ordered[node_id] = list(entry[2] for entry in entries)
+    return ordered
+
+
+def _depth_first_roots(node_ids: list[str], node_by_id: dict[str, SugiyamaNode],
+                       predecessors: dict[str, set[str]]) -> list[str]:
+    """Return the nodes a signal-flow traversal starts from, in reading order.
+
+    The interface inputs come first in port order, then every other source,
+    then all nodes, so cycles that no source reaches are still visited.
+
+    :param node_ids: Node identifiers in insertion order.
+    :param node_by_id: Node lookup.
+    :param predecessors: Predecessors of every node.
+    :return: Candidate roots; already visited ones are skipped by the caller.
+    """
+    first_nodes: list[tuple[int, int, str]] = list()
+    sources: list[str] = list()
+    index: int
+    node_id: str
+    for index, node_id in enumerate(node_ids):
+        node: SugiyamaNode | None = node_by_id.get(node_id, None)
+        if node_layer_constraint(node) is LayerConstraint.FIRST:
+            first_nodes.append((node_model_order(node, index), index, node_id))
+        elif len(predecessors.get(node_id, set())) == 0:
+            sources.append(node_id)
+        else:
+            pass
+    first_nodes.sort()
+    roots: list[str] = list(entry[2] for entry in first_nodes)
+    roots.extend(sources)
+    roots.extend(node_ids)
+    return roots
+
+
+def _depth_first_order(node_ids: list[str], flat_edges: list[FlatEdge], node_by_id: dict[str, SugiyamaNode],
+                       predecessors: dict[str, set[str]], port_indices: dict[str, int]) -> list[str]:
+    """Order nodes so that only signal-flow back edges point backwards.
+
+    The reverse postorder of a depth-first search sends tree, forward and
+    cross edges forward. Only edges closing a cycle back to a node still on
+    the search path point backwards, and those are exactly the feedback
+    wires of a block diagram.
+
+    :param node_ids: Node identifiers in insertion order.
+    :param flat_edges: Node-level edges in their original direction.
+    :param node_by_id: Node lookup.
+    :param predecessors: Predecessors of every node.
+    :param port_indices: Declared index of every port.
+    :return: Node order whose backward edges are the ones to reverse.
+    """
+    successors: dict[str, list[str]] = _ordered_out_neighbors(node_ids, flat_edges, port_indices)
+    visited: set[str] = set()
+    postorder: list[str] = list()
+    root: str
+    for root in _depth_first_roots(node_ids, node_by_id, predecessors):
+        if root in visited:
+            pass
+        else:
+            # Iterative search: each stack entry holds a node and the index of
+            # the next successor to explore.
+            visited.add(root)
+            stack: list[tuple[str, int]] = list(((root, 0),))
+            while len(stack) > 0:
+                node_id: str
+                cursor: int
+                node_id, cursor = stack[-1]
+                node_successors: list[str] = successors[node_id]
+                if cursor < len(node_successors):
+                    stack[-1] = (node_id, cursor + 1)
+                    successor: str = node_successors[cursor]
+                    if successor in visited:
+                        pass
+                    else:
+                        visited.add(successor)
+                        stack.append((successor, 0))
+                else:
+                    stack.pop()
+                    postorder.append(node_id)
+    postorder.reverse()
+    return postorder
+
+
 def _create_oriented_edge_entry(
         flat_edge: FlatEdge,
         source: str,
@@ -693,6 +836,14 @@ class CycleBreakingPhase(LayoutPhaseBase):
 
         if strategy_name is CycleBreakingStrategy.NONE:
             greedy_order = list(node_ids)
+        elif strategy_name is CycleBreakingStrategy.DEPTH_FIRST:
+            greedy_order = _depth_first_order(
+                node_ids=node_ids,
+                flat_edges=flat_edges,
+                node_by_id=node_by_id,
+                predecessors=predecessors,
+                port_indices=_port_indices(context.graph),
+            )
         else:
             greedy_order = _greedy_order(
                 node_ids=node_ids,

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Utils.Symbolic.symbolic_ml &mdash; VeraGrid 6.5.26 documentation</title>
+  <title>VeraGridEngine.Utils.Symbolic.symbolic_ml &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=c62e3d9e"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -55,9 +56,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -70,11 +75,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -738,6 +744,40 @@
 
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_mti_pwm_cross_time</span><span class="p">(</span>
+        <span class="n">ref</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+        <span class="n">interval_start</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+        <span class="n">half_period</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+        <span class="n">b_carrier_rise</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Expr</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Compute the symbolic PWM carrier-crossing time expression for one phase.</span>
+
+<span class="sd">    :param ref: Reference signal expression.</span>
+<span class="sd">    :param interval_start: Start time of the current half-period.</span>
+<span class="sd">    :param half_period: Carrier half-period expression.</span>
+<span class="sd">    :param b_carrier_rise: Binary guard selecting rising vs falling carrier slope.</span>
+<span class="sd">    :return: Symbolic crossing time expression.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">c_one</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">c_half</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">rising_cross</span> <span class="o">=</span> <span class="n">interval_start</span> <span class="o">+</span> <span class="n">c_half</span> <span class="o">*</span> <span class="p">(</span><span class="n">ref</span> <span class="o">+</span> <span class="n">c_one</span><span class="p">)</span> <span class="o">*</span> <span class="n">half_period</span>
+    <span class="n">falling_cross</span> <span class="o">=</span> <span class="n">interval_start</span> <span class="o">+</span> <span class="n">c_half</span> <span class="o">*</span> <span class="p">(</span><span class="n">c_one</span> <span class="o">-</span> <span class="n">ref</span><span class="p">)</span> <span class="o">*</span> <span class="n">half_period</span>
+    <span class="k">return</span> <span class="n">b_carrier_rise</span> <span class="o">*</span> <span class="n">rising_cross</span> <span class="o">+</span> <span class="p">(</span><span class="n">c_one</span> <span class="o">-</span> <span class="n">b_carrier_rise</span><span class="p">)</span> <span class="o">*</span> <span class="n">falling_cross</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_mti_pwm_gate_expr</span><span class="p">(</span><span class="n">q_after</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">b_carrier_rise</span><span class="p">:</span> <span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Expr</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Compute the symbolic PWM gate expression from post-crossing state.</span>
+
+<span class="sd">    :param q_after: Post-crossing binary state expression.</span>
+<span class="sd">    :param b_carrier_rise: Binary guard selecting rising vs falling carrier slope.</span>
+<span class="sd">    :return: Symbolic gate expression.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">c_one</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">c_one</span> <span class="o">-</span> <span class="n">q_after</span><span class="p">)</span> <span class="o">*</span> <span class="n">b_carrier_rise</span> <span class="o">+</span> <span class="n">q_after</span> <span class="o">*</span> <span class="p">(</span><span class="n">c_one</span> <span class="o">-</span> <span class="n">b_carrier_rise</span><span class="p">)</span>
+
+
 <div class="viewcode-block" id="mti_three_phase_carrier_pwm_scheduled_params">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic_ml.mti_three_phase_carrier_pwm_scheduled_params">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">mti_three_phase_carrier_pwm_scheduled_params</span><span class="p">(</span>
@@ -778,16 +818,7 @@
     <span class="n">gate_c</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">&quot;gate_pwm_c_&quot;</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
 
     <span class="n">c_one</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
-    <span class="n">c_half</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
     <span class="n">eps_expr</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">transition_eps</span><span class="p">))</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">transition_eps</span><span class="p">,</span> <span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">))</span> <span class="k">else</span> <span class="n">transition_eps</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">cross_time</span><span class="p">(</span><span class="n">ref</span><span class="p">:</span> <span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Expr</span><span class="p">:</span>
-        <span class="n">rising_cross</span> <span class="o">=</span> <span class="n">interval_start</span> <span class="o">+</span> <span class="n">c_half</span> <span class="o">*</span> <span class="p">(</span><span class="n">ref</span> <span class="o">+</span> <span class="n">c_one</span><span class="p">)</span> <span class="o">*</span> <span class="n">half_period</span>
-        <span class="n">falling_cross</span> <span class="o">=</span> <span class="n">interval_start</span> <span class="o">+</span> <span class="n">c_half</span> <span class="o">*</span> <span class="p">(</span><span class="n">c_one</span> <span class="o">-</span> <span class="n">ref</span><span class="p">)</span> <span class="o">*</span> <span class="n">half_period</span>
-        <span class="k">return</span> <span class="n">b_carrier_rise</span> <span class="o">*</span> <span class="n">rising_cross</span> <span class="o">+</span> <span class="p">(</span><span class="n">c_one</span> <span class="o">-</span> <span class="n">b_carrier_rise</span><span class="p">)</span> <span class="o">*</span> <span class="n">falling_cross</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">gate_expr</span><span class="p">(</span><span class="n">q_after</span><span class="p">:</span> <span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Expr</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">(</span><span class="n">c_one</span> <span class="o">-</span> <span class="n">q_after</span><span class="p">)</span> <span class="o">*</span> <span class="n">b_carrier_rise</span> <span class="o">+</span> <span class="n">q_after</span> <span class="o">*</span> <span class="p">(</span><span class="n">c_one</span> <span class="o">-</span> <span class="n">b_carrier_rise</span><span class="p">)</span>
 
     <span class="n">tau_a</span> <span class="o">=</span> <span class="n">time</span> <span class="o">-</span> <span class="n">t_cross_a</span> <span class="o">+</span> <span class="n">eps_expr</span>
     <span class="n">tau_b</span> <span class="o">=</span> <span class="n">time</span> <span class="o">-</span> <span class="n">t_cross_b</span> <span class="o">+</span> <span class="n">eps_expr</span>
@@ -796,12 +827,12 @@
     <span class="n">block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">(</span>
         <span class="n">algebraic_vars</span><span class="o">=</span><span class="p">[</span><span class="n">t_cross_a</span><span class="p">,</span> <span class="n">t_cross_b</span><span class="p">,</span> <span class="n">t_cross_c</span><span class="p">,</span> <span class="n">gate_a</span><span class="p">,</span> <span class="n">gate_b</span><span class="p">,</span> <span class="n">gate_c</span><span class="p">],</span>
         <span class="n">algebraic_eqs</span><span class="o">=</span><span class="p">[</span>
-            <span class="n">t_cross_a</span> <span class="o">-</span> <span class="n">cross_time</span><span class="p">(</span><span class="n">ref_a</span><span class="p">),</span>
-            <span class="n">t_cross_b</span> <span class="o">-</span> <span class="n">cross_time</span><span class="p">(</span><span class="n">ref_b</span><span class="p">),</span>
-            <span class="n">t_cross_c</span> <span class="o">-</span> <span class="n">cross_time</span><span class="p">(</span><span class="n">ref_c</span><span class="p">),</span>
-            <span class="n">gate_a</span> <span class="o">-</span> <span class="n">gate_expr</span><span class="p">(</span><span class="n">q_a</span><span class="p">),</span>
-            <span class="n">gate_b</span> <span class="o">-</span> <span class="n">gate_expr</span><span class="p">(</span><span class="n">q_b</span><span class="p">),</span>
-            <span class="n">gate_c</span> <span class="o">-</span> <span class="n">gate_expr</span><span class="p">(</span><span class="n">q_c</span><span class="p">),</span>
+            <span class="n">t_cross_a</span> <span class="o">-</span> <span class="n">_mti_pwm_cross_time</span><span class="p">(</span><span class="n">ref_a</span><span class="p">,</span> <span class="n">interval_start</span><span class="p">,</span> <span class="n">half_period</span><span class="p">,</span> <span class="n">b_carrier_rise</span><span class="p">),</span>
+            <span class="n">t_cross_b</span> <span class="o">-</span> <span class="n">_mti_pwm_cross_time</span><span class="p">(</span><span class="n">ref_b</span><span class="p">,</span> <span class="n">interval_start</span><span class="p">,</span> <span class="n">half_period</span><span class="p">,</span> <span class="n">b_carrier_rise</span><span class="p">),</span>
+            <span class="n">t_cross_c</span> <span class="o">-</span> <span class="n">_mti_pwm_cross_time</span><span class="p">(</span><span class="n">ref_c</span><span class="p">,</span> <span class="n">interval_start</span><span class="p">,</span> <span class="n">half_period</span><span class="p">,</span> <span class="n">b_carrier_rise</span><span class="p">),</span>
+            <span class="n">gate_a</span> <span class="o">-</span> <span class="n">_mti_pwm_gate_expr</span><span class="p">(</span><span class="n">q_a</span><span class="p">,</span> <span class="n">b_carrier_rise</span><span class="p">),</span>
+            <span class="n">gate_b</span> <span class="o">-</span> <span class="n">_mti_pwm_gate_expr</span><span class="p">(</span><span class="n">q_b</span><span class="p">,</span> <span class="n">b_carrier_rise</span><span class="p">),</span>
+            <span class="n">gate_c</span> <span class="o">-</span> <span class="n">_mti_pwm_gate_expr</span><span class="p">(</span><span class="n">q_c</span><span class="p">,</span> <span class="n">b_carrier_rise</span><span class="p">),</span>
         <span class="p">],</span>
         <span class="n">inequalities</span><span class="o">=</span><span class="p">[</span>
             <span class="o">-</span><span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">q_a</span> <span class="o">-</span> <span class="n">c_one</span><span class="p">)</span> <span class="o">*</span> <span class="n">tau_a</span><span class="p">,</span>
@@ -816,12 +847,12 @@
             <span class="n">half_period</span><span class="p">:</span> <span class="n">Const</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">half_period0</span><span class="p">)),</span>
         <span class="p">},</span>
         <span class="n">init_eqs</span><span class="o">=</span><span class="p">{</span>
-            <span class="n">t_cross_a</span><span class="p">:</span> <span class="n">cross_time</span><span class="p">(</span><span class="n">ref_a</span><span class="p">),</span>
-            <span class="n">t_cross_b</span><span class="p">:</span> <span class="n">cross_time</span><span class="p">(</span><span class="n">ref_b</span><span class="p">),</span>
-            <span class="n">t_cross_c</span><span class="p">:</span> <span class="n">cross_time</span><span class="p">(</span><span class="n">ref_c</span><span class="p">),</span>
-            <span class="n">gate_a</span><span class="p">:</span> <span class="n">gate_expr</span><span class="p">(</span><span class="n">q_a</span><span class="p">),</span>
-            <span class="n">gate_b</span><span class="p">:</span> <span class="n">gate_expr</span><span class="p">(</span><span class="n">q_b</span><span class="p">),</span>
-            <span class="n">gate_c</span><span class="p">:</span> <span class="n">gate_expr</span><span class="p">(</span><span class="n">q_c</span><span class="p">),</span>
+            <span class="n">t_cross_a</span><span class="p">:</span> <span class="n">_mti_pwm_cross_time</span><span class="p">(</span><span class="n">ref_a</span><span class="p">,</span> <span class="n">interval_start</span><span class="p">,</span> <span class="n">half_period</span><span class="p">,</span> <span class="n">b_carrier_rise</span><span class="p">),</span>
+            <span class="n">t_cross_b</span><span class="p">:</span> <span class="n">_mti_pwm_cross_time</span><span class="p">(</span><span class="n">ref_b</span><span class="p">,</span> <span class="n">interval_start</span><span class="p">,</span> <span class="n">half_period</span><span class="p">,</span> <span class="n">b_carrier_rise</span><span class="p">),</span>
+            <span class="n">t_cross_c</span><span class="p">:</span> <span class="n">_mti_pwm_cross_time</span><span class="p">(</span><span class="n">ref_c</span><span class="p">,</span> <span class="n">interval_start</span><span class="p">,</span> <span class="n">half_period</span><span class="p">,</span> <span class="n">b_carrier_rise</span><span class="p">),</span>
+            <span class="n">gate_a</span><span class="p">:</span> <span class="n">_mti_pwm_gate_expr</span><span class="p">(</span><span class="n">q_a</span><span class="p">,</span> <span class="n">b_carrier_rise</span><span class="p">),</span>
+            <span class="n">gate_b</span><span class="p">:</span> <span class="n">_mti_pwm_gate_expr</span><span class="p">(</span><span class="n">q_b</span><span class="p">,</span> <span class="n">b_carrier_rise</span><span class="p">),</span>
+            <span class="n">gate_c</span><span class="p">:</span> <span class="n">_mti_pwm_gate_expr</span><span class="p">(</span><span class="n">q_c</span><span class="p">,</span> <span class="n">b_carrier_rise</span><span class="p">),</span>
         <span class="p">},</span>
         <span class="n">boolean_guards</span><span class="o">=</span><span class="p">{</span>
             <span class="n">q_a</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">tau_a</span><span class="p">),</span>

@@ -185,12 +185,13 @@ class CurrentInjection(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Ir_prof')
 
-    def get_Ir_at(self, t: int | None) -> float:
+    def get_Ir_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return get_at(self.Ir, self.Ir_prof, t)
+        return get_at(self.Ir, self.Ir_prof, t, scn_idx)
 
     @property
     def Ir1_prof(self) -> ProfileFloat:
@@ -209,12 +210,13 @@ class CurrentInjection(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Ir1_prof')
 
-    def get_Ir1_at(self, t: int | None) -> float:
+    def get_Ir1_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return get_at(self.Ir1, self.Ir1_prof, t)
+        return get_at(self.Ir1, self.Ir1_prof, t, scn_idx)
 
     @property
     def Ir2_prof(self) -> ProfileFloat:
@@ -233,12 +235,13 @@ class CurrentInjection(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Ir2_prof')
 
-    def get_Ir2_at(self, t: int | None) -> float:
+    def get_Ir2_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return get_at(self.Ir2, self.Ir2_prof, t)
+        return get_at(self.Ir2, self.Ir2_prof, t, scn_idx)
 
     @property
     def Ir3_prof(self) -> ProfileFloat:
@@ -257,12 +260,13 @@ class CurrentInjection(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Ir3_prof')
 
-    def get_Ir3_at(self, t: int | None) -> float:
+    def get_Ir3_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return get_at(self.Ir3, self.Ir3_prof, t)
+        return get_at(self.Ir3, self.Ir3_prof, t, scn_idx)
 
     @property
     def Ii_prof(self) -> ProfileFloat:
@@ -281,12 +285,13 @@ class CurrentInjection(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Ii_prof')
 
-    def get_Ii_at(self, t: int | None) -> float:
+    def get_Ii_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return get_at(self.Ii, self.Ii_prof, t)
+        return get_at(self.Ii, self.Ii_prof, t, scn_idx)
 
     @property
     def Ii1_prof(self) -> ProfileFloat:
@@ -305,12 +310,13 @@ class CurrentInjection(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Ii1_prof')
 
-    def get_Ii1_at(self, t: int | None) -> float:
+    def get_Ii1_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return get_at(self.Ii1, self.Ii1_prof, t)
+        return get_at(self.Ii1, self.Ii1_prof, t, scn_idx)
 
     @property
     def Ii2_prof(self) -> ProfileFloat:
@@ -329,12 +335,13 @@ class CurrentInjection(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Ii2_prof')
 
-    def get_Ii2_at(self, t: int | None) -> float:
+    def get_Ii2_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return get_at(self.Ii2, self.Ii2_prof, t)
+        return get_at(self.Ii2, self.Ii2_prof, t, scn_idx)
 
     @property
     def Ii3_prof(self) -> ProfileFloat:
@@ -353,40 +360,45 @@ class CurrentInjection(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Ii3_prof')
 
-    def get_Ii3_at(self, t: int | None) -> float:
+    def get_Ii3_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return get_at(self.Ii3, self.Ii3_prof, t)
+        return get_at(self.Ii3, self.Ii3_prof, t, scn_idx)
 
-    def get_I_at(self, t: int | None) -> complex:
+    def get_I_at(self, t: int | None, scn_idx: int) -> complex:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return complex(self.get_Ir_at(t), self.get_Ii_at(t))
+        return complex(self.get_Ir_at(t, scn_idx), self.get_Ii_at(t, scn_idx))
 
-    def get_I1_at(self, t: int | None) -> complex:
+    def get_I1_at(self, t: int | None, scn_idx: int) -> complex:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return complex(self.get_Ir1_at(t), self.get_Ii1_at(t))
+        return complex(self.get_Ir1_at(t, scn_idx), self.get_Ii1_at(t, scn_idx))
 
-    def get_I2_at(self, t: int | None) -> complex:
+    def get_I2_at(self, t: int | None, scn_idx: int) -> complex:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return complex(self.get_Ir2_at(t), self.get_Ii2_at(t))
+        return complex(self.get_Ir2_at(t, scn_idx), self.get_Ii2_at(t, scn_idx))
 
-    def get_I3_at(self, t: int | None) -> complex:
+    def get_I3_at(self, t: int | None, scn_idx: int) -> complex:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return complex(self.get_Ir3_at(t), self.get_Ii3_at(t))
+        return complex(self.get_Ir3_at(t, scn_idx), self.get_Ii3_at(t, scn_idx))
 
 
     # Scalar property accessors coerce assignments to the declared schema types.

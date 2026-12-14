@@ -13,6 +13,7 @@ from VeraGridEngine.enumerations import EngineType, LogSeverity, SolverType
 from VeraGridEngine.Simulations.OPF.opf_driver import OptimalPowerFlowDriver
 from VeraGridEngine.Simulations.OPF.opf_options import OptimalPowerFlowOptions
 from VeraGridEngine.Simulations.OPF.opf_ts_driver import OptimalPowerFlowTimeSeriesDriver
+from tests.NonLinearOPF.test_controllable_shunt_units import build_shunt_support_grid
 
 
 class _GslvResultStub:
@@ -184,42 +185,6 @@ class _GslvSnapshotDriverStub(OptimalPowerFlowDriver):
         return _GslvResultStub(grid=self.grid)
 
 
-class _TimeSeriesDriverStub(OptimalPowerFlowTimeSeriesDriver):
-    """Record native time-series fallback without patching module state."""
-
-    __slots__ = ("_native_opf_called",)
-
-    def __init__(
-            self,
-            grid: MultiCircuit,
-            options: OptimalPowerFlowOptions,
-            engine: EngineType,
-    ) -> None:
-        """Initialize the real driver with an instance-owned fallback flag.
-
-        :param grid: Network passed through the production driver path.
-        :param options: Time-series OPF options under test.
-        :param engine: Requested execution engine.
-        :return: None.
-        """
-        super().__init__(grid=grid, options=options, engine=engine)
-        self._native_opf_called: bool = False
-
-    def get_native_opf_called(self) -> bool:
-        """Return whether the native time-series fallback executed.
-
-        :return: ``True`` after the production dispatcher calls ``opf``.
-        """
-        return self._native_opf_called
-
-    def opf(self) -> None:
-        """Record the native fallback selected by the production dispatcher.
-
-        :return: None.
-        """
-        self._native_opf_called = True
-
-
 def get_warning_messages(
         driver: OptimalPowerFlowDriver | OptimalPowerFlowTimeSeriesDriver,
 ) -> list[str]:
@@ -290,21 +255,20 @@ def test_gslv_snapshot_nonlinear_opf_uses_gslv() -> None:
     )
 
 
-def test_gslv_nonlinear_opf_ts_falls_back_to_veragrid() -> None:
-    """
-    GSLV time-series OPF must fall back for non-linear OPF.
+def test_gslv_nonlinear_opf_ts_uses_gslv() -> None:
+    """Run nonlinear time-series OPF in GSLV without the former engine fallback.
+
+    :return: None.
     """
     require_gslv()
-    grid = vg.open_file(filename=os.path.join('data', 'grids', 'case14.gridcal'))
-    options = vg.OptimalPowerFlowOptions(solver=SolverType.NONLINEAR_OPF)
-    driver: _TimeSeriesDriverStub = _TimeSeriesDriverStub(
-        grid=grid,
-        options=options,
-        engine=vg.EngineType.GSLV,
-    )
-
+    grid: MultiCircuit = build_shunt_support_grid(10.0)
+    grid.format_profiles(index=np.array([0, 1]))
+    options: OptimalPowerFlowOptions = OptimalPowerFlowOptions(
+        solver=SolverType.NONLINEAR_OPF, ips_tolerance=1e-8, ips_iterations=200)
+    driver: OptimalPowerFlowTimeSeriesDriver = OptimalPowerFlowTimeSeriesDriver(
+        grid=grid, options=options, engine=EngineType.GSLV, scn_idx=0)
     driver.run()
-
-    assert driver.get_native_opf_called()
-    assert driver.engine == vg.EngineType.VeraGrid
-    assert "GSLV OPF time series only supports LINEAR_OPF, falling back to VeraGrid" in get_warning_messages(driver)
+    assert driver.engine == EngineType.GSLV
+    assert driver.results.voltage.shape[0] == 2
+    assert np.all(driver.results.converged)
+    assert np.all(np.isfinite(driver.results.error_values))

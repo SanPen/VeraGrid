@@ -22,6 +22,7 @@ class ContingencyAnalysisOptions(OptionsTemplate):
         "Pf",
         "contingency_method",
         "pf_options",
+        "base_pf_options",
         "lin_options",
         "use_srap",
         "srap_max_power",
@@ -39,6 +40,7 @@ class ContingencyAnalysisOptions(OptionsTemplate):
         GCProp(key="Pf", tpe=SubObjectType.Array),
         GCProp(key="contingency_method", tpe=ContingencyMethod),
         GCProp(key="pf_options", tpe=DeviceType.SimulationOptionsDevice),
+        GCProp(key="base_pf_options", tpe=DeviceType.SimulationOptionsDevice),
         GCProp(key="lin_options", tpe=DeviceType.SimulationOptionsDevice),
         GCProp(key="use_srap", tpe=bool),
         GCProp(key="srap_max_power", tpe=float),
@@ -51,8 +53,9 @@ class ContingencyAnalysisOptions(OptionsTemplate):
     )
 
     def __init__(self,
-                 pf_options:PowerFlowOptions | None = None,
-                 lin_options:LinearAnalysisOptions|None = None,
+                 pf_options: PowerFlowOptions | None = None,
+                 base_pf_options: PowerFlowOptions | None = None,
+                 lin_options: LinearAnalysisOptions | None = None,
                  use_srap: bool = False,
                  srap_max_power: float = 1400.0,
                  srap_top_n: int = 5,
@@ -64,7 +67,8 @@ class ContingencyAnalysisOptions(OptionsTemplate):
                  contingency_groups: Union[List[ContingencyGroup], None] = None):
         """
         ContingencyAnalysisOptions
-        :param pf_options: PowerFlowOptions
+        :param pf_options: PowerFlowOptions for post-contingency solves
+        :param base_pf_options: PowerFlowOptions for base-case solve (defaults to pf_options if None)
         :param lin_options: LinearAnalysisOptions
         :param use_srap: use the SRAP check?
         :param srap_max_power: maximum SRAP usage (limit) in MW
@@ -84,6 +88,7 @@ class ContingencyAnalysisOptions(OptionsTemplate):
         self.contingency_method = contingency_method
 
         self.pf_options = PowerFlowOptions(SolverType.Linear) if pf_options is None else pf_options
+        self.base_pf_options = self.pf_options if base_pf_options is None else base_pf_options
 
         self.lin_options = LinearAnalysisOptions() if lin_options is None else lin_options
 

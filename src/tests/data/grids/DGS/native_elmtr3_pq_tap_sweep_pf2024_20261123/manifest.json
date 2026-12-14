@@ -1,0 +1,152 @@
+{
+  "cases": [
+    {
+      "mode": "P",
+      "sweep": [
+        {
+          "tap": -2,
+          "lf_code": 0,
+          "m:P:bushv": "5.5000000223295595",
+          "m:Q:bushv": "2.4015347613923836",
+          "m:P:busmv": "-5.0000000111575975",
+          "m:Q:busmv": "-1.9999999998035496",
+          "m:P:buslv": "-0.5000000111709657",
+          "m:Q:buslv": "-0.20000000296353107"
+        },
+        {
+          "tap": -1,
+          "lf_code": 0,
+          "m:P:bushv": "5.500000021873664",
+          "m:Q:bushv": "2.4035058257793764",
+          "m:P:busmv": "-5.000000010930337",
+          "m:Q:busmv": "-1.9999999998284115",
+          "m:P:buslv": "-0.5000000109439082",
+          "m:Q:buslv": "-0.20000000296654885"
+        },
+        {
+          "tap": 0,
+          "lf_code": 0,
+          "m:P:bushv": "5.50000002143425",
+          "m:Q:bushv": "2.405498000791823",
+          "m:P:busmv": "-5.000000010709888",
+          "m:Q:busmv": "-1.9999999996770739",
+          "m:P:buslv": "-0.500000010723595",
+          "m:Q:buslv": "-0.2000000029543919"
+        },
+        {
+          "tap": 1,
+          "lf_code": 0,
+          "m:P:bushv": "5.500000021007228",
+          "m:Q:bushv": "2.4075113217405715",
+          "m:P:busmv": "-5.000000010495791",
+          "m:Q:busmv": "-1.9999999990483999",
+          "m:P:buslv": "-0.5000000105099546",
+          "m:Q:buslv": "-0.20000000290062922"
+        },
+        {
+          "tap": 2,
+          "lf_code": 0,
+          "m:P:bushv": "5.500000020593128",
+          "m:Q:bushv": "2.4095458234766625",
+          "m:P:busmv": "-5.000000010287241",
+          "m:Q:busmv": "-1.9999999968047366",
+          "m:P:buslv": "-0.5000000103032806",
+          "m:Q:buslv": "-0.20000000269935073"
+        }
+      ],
+      "target": 5.500000021007228,
+      "controlled_lf_code": 0,
+      "controlled_tap": "0.0",
+      "controlled_measurement": "5.500000021433484",
+      "export_code": 0,
+      "messages": [
+        "info - Newton-Raphson converged with 3 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - DGS-Export started...",
+        "warn - Attribute 'TypSym:q_min' specified multiple times. Only first one is considered.",
+        "warn - Attribute 'TypSym:q_max' specified multiple times. Only first one is considered.",
+        "warn - The identifier attribute 'e:for_name' of Diagrams\\Grid\\Layers is empty.",
+        "warn - The identifier attribute 'e:for_name' of Diagrams\\Grid\\Settings is empty.",
+        "warn - The identifier attribute 'e:for_name' of Equipment Type Library\\VG ElmTr3 PQ sweep type.TypTr3 is empty.",
+        "info - Writing tables...",
+        "info - Done. Data has been successfully exported to 'C:\\ProgramData\\eRoots\\ComputeGateway\\jobs\\c3f5b081476b42a994c7716c4f97b2b9\\output\\p_target.dgs'."
+      ]
+    },
+    {
+      "mode": "Q",
+      "sweep": [
+        {
+          "tap": -2,
+          "lf_code": 0,
+          "m:P:bushv": "5.5000000223295595",
+          "m:Q:bushv": "2.4015347613923836",
+          "m:P:busmv": "-5.0000000111575975",
+          "m:Q:busmv": "-1.9999999998035496",
+          "m:P:buslv": "-0.5000000111709657",
+          "m:Q:buslv": "-0.20000000296353107"
+        },
+        {
+          "tap": -1,
+          "lf_code": 0,
+          "m:P:bushv": "5.500000021873664",
+          "m:Q:bushv": "2.4035058257793764",
+          "m:P:busmv": "-5.000000010930337",
+          "m:Q:busmv": "-1.9999999998284115",
+          "m:P:buslv": "-0.5000000109439082",
+          "m:Q:buslv": "-0.20000000296654885"
+        },
+        {
+          "tap": 0,
+          "lf_code": 0,
+          "m:P:bushv": "5.50000002143425",
+          "m:Q:bushv": "2.405498000791823",
+          "m:P:busmv": "-5.000000010709888",
+          "m:Q:busmv": "-1.9999999996770739",
+          "m:P:buslv": "-0.500000010723595",
+          "m:Q:buslv": "-0.2000000029543919"
+        },
+        {
+          "tap": 1,
+          "lf_code": 0,
+          "m:P:bushv": "5.500000021007228",
+          "m:Q:bushv": "2.4075113217405715",
+          "m:P:busmv": "-5.000000010495791",
+          "m:Q:busmv": "-1.9999999990483999",
+          "m:P:buslv": "-0.5000000105099546",
+          "m:Q:buslv": "-0.20000000290062922"
+        },
+        {
+          "tap": 2,
+          "lf_code": 0,
+          "m:P:bushv": "5.500000020593128",
+          "m:Q:bushv": "2.4095458234766625",
+          "m:P:busmv": "-5.000000010287241",
+          "m:Q:busmv": "-1.9999999968047366",
+          "m:P:buslv": "-0.5000000103032806",
+          "m:Q:buslv": "-0.20000000269935073"
+        }
+      ],
+      "target": 2.4075113217405715,
+      "controlled_lf_code": 2,
+      "controlled_tap": "-1.0",
+      "controlled_measurement": "2.4054980009779365",
+      "export_code": 0,
+      "messages": [
+        "info - Unresolved control conditions detected. Further outer loop iterations required.",
+        "err  - Outer loop did not converge. Maximum number of iterations reached.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - DGS-Export started...",
+        "warn - Attribute 'TypSym:q_min' specified multiple times. Only first one is considered.",
+        "warn - Attribute 'TypSym:q_max' specified multiple times. Only first one is considered.",
+        "warn - The identifier attribute 'e:for_name' of Diagrams\\Grid\\Layers is empty.",
+        "warn - The identifier attribute 'e:for_name' of Diagrams\\Grid\\Settings is empty.",
+        "warn - The identifier attribute 'e:for_name' of Equipment Type Library\\VG ElmTr3 PQ sweep type.TypTr3 is empty.",
+        "info - Writing tables...",
+        "info - Done. Data has been successfully exported to 'C:\\ProgramData\\eRoots\\ComputeGateway\\jobs\\c3f5b081476b42a994c7716c4f97b2b9\\output\\q_target.dgs'."
+      ]
+    }
+  ]
+}

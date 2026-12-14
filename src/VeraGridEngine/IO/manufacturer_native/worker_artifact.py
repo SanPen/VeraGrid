@@ -19,7 +19,7 @@ import time
 
 from VeraGridEngine.enumerations import IeeeCigreDllPlatform
 from VeraGridEngine.IO.manufacturer_native.binary_validation import (
-    _inspect_native_binary,
+    inspect_native_binary,
     inspect_windows_pe_machine,
 )
 from VeraGridEngine.IO.native_compiler.compiler_interface import NativeCompilerSelection, NativeCompilerToolset
@@ -412,7 +412,7 @@ def verify_manufacturer_native_worker(executable_path: Path,
     if expected_platform == IeeeCigreDllPlatform.WINDOWS_X86:
         # Preserve full PE32 header and dependency admission after replacing
         # the packaged path; a matching digest alone does not prove ABI safety.
-        _inspect_native_binary(executable_path, expected_platform, 64 * 1024 * 1024)
+        inspect_native_binary(executable_path, expected_platform, 64 * 1024 * 1024)
     else:
         pass
     if expected_platform in (
@@ -434,7 +434,7 @@ def verify_manufacturer_native_worker(executable_path: Path,
     else:
         # Apply the same ELF architecture, dependency and RUNPATH policy used
         # for manufacturer libraries before trusting the cached worker.
-        _inspect_native_binary(
+        inspect_native_binary(
             path=executable_path,
             platform=IeeeCigreDllPlatform.LINUX_X64,
             maximum_size=64 * 1024 * 1024,

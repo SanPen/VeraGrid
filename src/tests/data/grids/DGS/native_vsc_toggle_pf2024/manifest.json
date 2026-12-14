@@ -1,0 +1,61 @@
+{
+  "source_job": "6627fef79c4a4c139cd4b55f1fb3e6f7",
+  "powerfactory_version": "24.0.2.0",
+  "dgs_version": "7.0",
+  "project": "VeraGrid Native HVDC_Offshore_Wind 20261",
+  "study_case": "01_Base_Case",
+  "scope": "Native selector contracts and initialization; no trajectory parity claim",
+  "files": [
+    {
+      "file": "vsc_baseline.dgs",
+      "change": null,
+      "sha256": "790db426aa9e67ad1a7f94384c0606d06f5a7a8b040910ce0d72a1b9a7b08fbe",
+      "export_code": 0,
+      "initialization_code": 0
+    },
+    {
+      "file": "vsc_two_level.dgs",
+      "change": {
+        "field": "vsctype",
+        "before": 1,
+        "after": 0
+      },
+      "sha256": "294f94a0956e32faacffa2f638e3be1d427e18c9cf55aa2fa39ef6f42bfc88b6",
+      "export_code": 0,
+      "initialization_code": 0
+    },
+    {
+      "file": "vsc_full_bridge.dgs",
+      "change": {
+        "field": "vsctype",
+        "before": 1,
+        "after": 2
+      },
+      "sha256": "596cb67f3f1e8ffe6bcbecf23a47bed265eff0188e3df4794165a353c395ec57",
+      "export_code": 0,
+      "initialization_code": 0
+    },
+    {
+      "file": "vsc_current_controller.dgs",
+      "change": {
+        "field": "i_ctrl",
+        "before": 0,
+        "after": 1
+      },
+      "sha256": "b3ff55b89b88d5f11c89968f2e00cd3981e016d3cb7e183f124b359dd1c13608",
+      "export_code": 0,
+      "initialization_code": 0
+    },
+    {
+      "file": "vsc_independent_sources.dgs",
+      "change": {
+        "field": "iVIsource",
+        "before": 0,
+        "after": 1
+      },
+      "sha256": "5dcde8d2451d5dea1f0afe4d215e1bc7da739560508f1cbe31463e2b5ed73fc5",
+      "export_code": 0,
+      "initialization_code": 2
+    }
+  ]
+}

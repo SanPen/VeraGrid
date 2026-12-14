@@ -60,7 +60,8 @@ def test_assign_grid_rebinds_new_load_to_existing_bus() -> None:
         grid_to_add=loaded_grid,
         main_elements_dict_by_type=build_main_elements_dict_by_type(main_grid=main_grid),
         use_secondary_key=False,
-        logger=logger
+        logger=logger,
+        scn_idx=0,
     )
 
     assert len(main_grid.loads) == 1
@@ -110,7 +111,8 @@ def test_assign_grid_rebinds_associations_when_matching_by_code() -> None:
         grid_to_add=loaded_grid,
         main_elements_dict_by_type=build_main_elements_dict_by_type(main_grid=main_grid, use_secondary_key=True),
         use_secondary_key=True,
-        logger=logger
+        logger=logger,
+        scn_idx=0
     )
 
     assert len(main_grid.loads) == 1
@@ -163,7 +165,8 @@ def test_assign_grid_rebinds_late_template_dependencies() -> None:
         grid_to_add=loaded_grid,
         main_elements_dict_by_type=build_main_elements_dict_by_type(main_grid=main_grid, use_secondary_key=True),
         use_secondary_key=True,
-        logger=logger
+        logger=logger,
+        scn_idx=0
     )
 
     assert len(main_grid.lines) == 1
@@ -202,7 +205,8 @@ def test_assign_grid_deactivates_missing_elements_at_time_step() -> None:
         grid_to_add=loaded_grid_t1,
         main_elements_dict_by_type=build_main_elements_dict_by_type(main_grid=main_grid, use_secondary_key=True),
         use_secondary_key=True,
-        logger=logger
+        logger=logger,
+        scn_idx=0
     )
 
     assert main_grid.loads[0].active_prof[1] is False

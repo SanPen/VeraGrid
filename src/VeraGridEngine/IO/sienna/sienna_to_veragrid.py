@@ -21,8 +21,8 @@ from VeraGridEngine.IO.sienna.devices import (SiennaACBus, SiennaArc, SiennaArea
                                                parse_sienna_area, parse_sienna_dc_bus, parse_sienna_line,
                                                parse_sienna_load_zone, parse_sienna_power_load,
                                                SiennaFixedAdmittance, parse_sienna_fixed_admittance)
-from VeraGridEngine.IO.sienna.devices.schema_object import (SiennaObjectKind, SiennaSchemaModel,
-                                                            parse_sienna_schema_object)
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind, SiennaSchemaModel
+from VeraGridEngine.IO.sienna.devices.schema_registry import parse_sienna_schema_object
 from VeraGridEngine.IO.sienna.devices.core.common.min_max import SiennaMinMax
 from VeraGridEngine.IO.sienna.sienna_json_validator import SiennaJsonValidator
 from VeraGridEngine.IO.sienna.devices.format_version import resolve_sienna_format_version

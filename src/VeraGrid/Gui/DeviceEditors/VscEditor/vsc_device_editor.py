@@ -5,7 +5,7 @@
 from __future__ import annotations
 
 import sys
-from typing import Any
+from typing import Any, TYPE_CHECKING
 
 from PySide6 import QtWidgets
 
@@ -16,6 +16,9 @@ from VeraGridEngine.Devices.Substation.bus import Bus
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.enumerations import DynamicSimulationMode
 
+
+if TYPE_CHECKING:
+    from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
 
 def get_bus_name(bus: Bus | None) -> str:
     """
@@ -30,7 +33,7 @@ def get_bus_name(bus: Bus | None) -> str:
         return "None"
 
 
-class VscDeviceEditor(TemplateDeviceEditor):
+class VscDeviceEditorDialog(TemplateDeviceEditor):
     """
     Specialized VSC editor that extends ``TemplateDeviceEditor``.
     """
@@ -38,8 +41,8 @@ class VscDeviceEditor(TemplateDeviceEditor):
     def __init__(
         self,
         api_object: VSC,
-        circuit: MultiCircuit | None = None,
-        main_gui: Any | None = None,
+        circuit: MultiCircuit,
+        main_gui: VeraGridMainGUI,
     ) -> None:
         """
         Build the VSC editor.
@@ -50,7 +53,7 @@ class VscDeviceEditor(TemplateDeviceEditor):
         """
         TemplateDeviceEditor.__init__(self, api_object=api_object, circuit=circuit)
         self.api_object: VSC = api_object
-        self.main_gui: Any | None = main_gui
+        self.main_gui: VeraGridMainGUI = main_gui
         self.setWindowTitle(self.tr("VSC editor"))
 
         self._build_vsc_tab()
@@ -110,30 +113,3 @@ class VscDeviceEditor(TemplateDeviceEditor):
         else:
             pass
 
-
-VscDeviceEditorDialog = VscDeviceEditor
-
-
-if __name__ == "__main__":
-    qt_app: QtWidgets.QApplication = QtWidgets.QApplication(sys.argv)
-
-    # Build one minimal circuit context so delegates and profile logic can be inspected.
-    circuit_demo: MultiCircuit = MultiCircuit(name="VSC device editor demo", Sbase=100.0, fbase=50.0)
-    bus_ac_demo: Bus = Bus(name="AC bus", Vnom=220.0, is_dc=False)
-    bus_dc_plus_demo: Bus = Bus(name="DC+ bus", Vnom=320.0, is_dc=True)
-    bus_dc_minus_demo: Bus = Bus(name="DC- bus", Vnom=320.0, is_dc=True)
-    circuit_demo.add_bus(obj=bus_ac_demo)
-    circuit_demo.add_bus(obj=bus_dc_plus_demo)
-    circuit_demo.add_bus(obj=bus_dc_minus_demo)
-
-    vsc_demo: VSC = VSC(
-        bus_from=bus_dc_plus_demo,
-        bus_to=bus_ac_demo,
-        bus_dc_n=bus_dc_minus_demo,
-        name="Demo VSC",
-        rate=150.0,
-    )
-
-    dialog_demo: VscDeviceEditor = VscDeviceEditor(api_object=vsc_demo, circuit=circuit_demo)
-    dialog_demo.show()
-    sys.exit(qt_app.exec())

@@ -138,7 +138,7 @@ def find_first_fluid_node_graphic(gui: VeraGridMainGUI) -> tuple[FluidNode, Flui
     :param gui: Loaded GUI instance.
     :return: Fluid node and matching graphic item.
     """
-    diagram_widget: SchematicWidget | None = gui.get_selected_diagram_widget()
+    diagram_widget: SchematicWidget | None = gui.diagrams_tab.get_selected_diagram_widget()
     assert isinstance(diagram_widget, SchematicWidget)
 
     selected_node: FluidNode | None = None
@@ -195,7 +195,7 @@ def run_fluid_turbine_gui_flow(working_file_name: str, message_queue: Any) -> No
         turbine: FluidTurbine = turbine_graphic.api_object
         turbine.max_flow_rate = 20.0
         turbine.efficiency = 10.0
-        diagram_widget: SchematicWidget | None = gui.get_selected_diagram_widget()
+        diagram_widget: SchematicWidget | None = gui.diagrams_tab.get_selected_diagram_widget()
         assert isinstance(diagram_widget, SchematicWidget)
         diagram_widget.set_editor_model(api_object=turbine)
         app.processEvents()
@@ -214,10 +214,10 @@ def run_fluid_turbine_gui_flow(working_file_name: str, message_queue: Any) -> No
         message_queue.put("running OPF")
         # Exercise the native hydro formulation independently of saved GUI preferences.
         for combo, value in (
-            (gui.ui.engineComboBox, EngineType.VeraGrid),
-            (gui.ui.mip_framework_comboBox, MIPFramework.PuLP),
-            (gui.ui.mip_solver_comboBox, MIPSolvers.HIGHS),
-            (gui.ui.lpf_solver_comboBox, SolverType.LINEAR_OPF),
+            (gui.settings_window.general_ui.engineComboBox, EngineType.VeraGrid),
+            (gui.settings_window.opf_linear_ui.mip_framework_comboBox, MIPFramework.PuLP),
+            (gui.settings_window.opf_linear_ui.mip_solver_comboBox, MIPSolvers.HIGHS),
+            (gui.settings_window.opf_general_ui.lpf_solver_comboBox, SolverType.LINEAR_OPF),
         ):
             index = combo.findData(value)
             assert index >= 0, f"Required OPF option unavailable: {value}"
@@ -308,7 +308,7 @@ def test_compiler_skips_fluid_turbine_without_generator() -> None:
     grid.add_fluid_node(obj=node)
     grid.add_fluid_turbine(node=node, api_obj=turbine)
 
-    nc: NumericalCircuit = compile_numerical_circuit_at(circuit=grid, logger=logger)
+    nc: NumericalCircuit = compile_numerical_circuit_at(circuit=grid, scn_idx=0, logger=logger)
 
     assert nc.nfluidturbine == 0
     assert nc.fluid_turbine_data.nelm == 0

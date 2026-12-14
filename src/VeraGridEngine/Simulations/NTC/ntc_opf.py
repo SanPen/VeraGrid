@@ -10,7 +10,7 @@ That means that solves the OPF problem for a complete time series at once
 from __future__ import annotations
 import os
 import numpy as np
-from typing import List, Union, Tuple, Callable, Dict, Set
+from typing import Any, List, Union, Tuple, Callable, Dict, Set
 
 from VeraGridEngine.enumerations import MIPSolvers, MIPFramework, ZonalGrouping
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
@@ -23,19 +23,19 @@ from VeraGridEngine.DataStructures.load_data import LoadData
 from VeraGridEngine.DataStructures.passive_branch_data import PassiveBranchData
 from VeraGridEngine.DataStructures.active_branch_data import ActiveBranchData
 from VeraGridEngine.DataStructures.hvdc_data import HvdcData
-from VeraGridEngine.DataStructures.vsc_data import VscData
+from VeraGridEngine.DataStructures.converter_data import ConverterData
 from VeraGridEngine.DataStructures.bus_data import BusData
 from VeraGridEngine.basic_structures import Logger, Vec, IntVec, BoolVec, CxMat, Mat, ObjVec
 from VeraGridEngine.Utils.MIP.selected_interface import LpExp, LpVar, LpModel, join, get_model_instance, is_infeasible
-from VeraGridEngine.enumerations import TapPhaseControl, HvdcControlType, AvailableTransferMode, ConverterControlType
+from VeraGridEngine.enumerations import TapPhaseControl, HvdcControlType, AvailableTransferMode, ConverterControlType, LccControlType
 from scipy.sparse import csc_matrix, coo_matrix
-from VeraGridEngine.Simulations.LinearFactors.linear_analysis import (LinearAnalysis, LinearMultiContingencies,
-                                                                      LinearMultiContingency)
+from VeraGridEngine.Simulations.NTC.linear_analysis_for_ntc import (NtcLinearAnalysis, NtcLinearMultiContingencies,
+                                                                    NtcLinearMultiContingency)
 from VeraGridEngine.Simulations.ATC.available_transfer_capacity_driver import compute_alpha, compute_alpha_n1, \
     compute_dP
 from VeraGridEngine.IO.file_system import opf_file_path
 from VeraGridEngine.Simulations.NTC.ntc_compact import (SolverProgress, CompactContingencies, add_clipped_flow,
-                                                        BranchVariables, ConverterVariables)
+                                                        BranchVariables, ConverterVariables, ntc_solve_lp_model)
 from VeraGridEngine.Simulations.NTC.ntc_preflight import (NtcFormulationError,
                                                           check_participation,
                                                           validate_inter_area_links)
@@ -1548,7 +1548,7 @@ def add_corrective_converter_deltas(prob: LpModel,
 def add_corrective_contingency_formulation(t_idx: int,
                                            c: int,
                                            Sbase: float,
-                                           contingency: LinearMultiContingency,
+                                           contingency: NtcLinearMultiContingency,
                                            contingency_flows: ObjVec,
                                            changed_idx: IntVec,
                                            branch_data_t: PassiveBranchData,
@@ -1728,7 +1728,7 @@ def add_corrective_contingency_formulation(t_idx: int,
 def add_preventive_contingency_formulation(t_idx: int,
                                            c: int,
                                            Sbase: float,
-                                           contingency: LinearMultiContingency,
+                                           contingency: NtcLinearMultiContingency,
                                            contingency_flows: ObjVec,
                                            changed_idx: IntVec,
                                            branch_data_t: PassiveBranchData,
@@ -1918,7 +1918,7 @@ def get_contingency_monitorable_branches(branch_data_t: PassiveBranchData,
     return monitorable
 
 
-def evaluate_corrective_flow_addons(multi_contingencies: List[LinearMultiContingency],
+def evaluate_corrective_flow_addons(multi_contingencies: List[NtcLinearMultiContingency],
                                     group_indices,
                                     vsc_delta_store: Dict[int, Dict[int, LpVar]],
                                     hvdc_delta_store: Dict[int, Dict[int, LpVar]],
@@ -1944,7 +1944,7 @@ def evaluate_corrective_flow_addons(multi_contingencies: List[LinearMultiConting
     addons: Dict[int, Vec] = dict()
     for c in group_indices:
         c_int: int = int(c)
-        contingency: LinearMultiContingency = multi_contingencies[c_int]
+        contingency: NtcLinearMultiContingency = multi_contingencies[c_int]
         addon_c: Vec = np.zeros(n_branch)
         has_delta: bool = False
 
@@ -2121,7 +2121,7 @@ def solve_least_control_effort(prob: LpModel,
 
     # keep the slacks minimal and, behind them, take the least control effort
     prob.minimize(objective + 1e-3 * prob.sum(effort))
-    status: int = prob.solve(robust=robust, show_logs=show_logs, progress_text=progress_text)
+    status: int = ntc_solve_lp_model(prob, robust=robust, show_logs=show_logs, progress_text=progress_text)
 
     if status == prob.OPTIMAL:
         pass  # least effort optimum found
@@ -2131,11 +2131,11 @@ def solve_least_control_effort(prob: LpModel,
                            value=prob.status2string(status))
         prob.set_var_bounds(var=transfer, lb=transfer_lb, ub=prob.INFINITY)
         prob.minimize(objective)
-        status = prob.solve(robust=robust, show_logs=show_logs, progress_text=progress_text)
+        status = ntc_solve_lp_model(prob, robust=robust, show_logs=show_logs, progress_text=progress_text)
     return status
 
 
-def screen_contingency_violations(multi_contingencies: List[LinearMultiContingency],
+def screen_contingency_violations(multi_contingencies: List[NtcLinearMultiContingency],
                                   admitted_rows: Dict[int, BoolVec],
                                   f0: Vec,
                                   hvdc0: Vec,
@@ -2154,7 +2154,7 @@ def screen_contingency_violations(multi_contingencies: List[LinearMultiContingen
     return, per violated group, the rows to admit into the LP. This accelerates the
     calculation quite a lot.
 
-    :param multi_contingencies: list of LinearMultiContingency
+    :param multi_contingencies: list of NtcLinearMultiContingency
     :param admitted_rows: per group index, boolean mask of the rows already in the LP
     :param f0: solved branch flows (p.u.)
     :param hvdc0: solved HVDC flows (p.u.)
@@ -2284,7 +2284,7 @@ def screen_contingency_violations(multi_contingencies: List[LinearMultiContingen
 
 
 def fill_worst_contingency_per_branch(grid: MultiCircuit,
-                                      multi_contingencies: Union[LinearMultiContingencies, None],
+                                      multi_contingencies: Union[NtcLinearMultiContingencies, None],
                                       f0_mw: Vec,
                                       hvdc0_mw: Vec,
                                       vsc0_mw: Vec,
@@ -2377,7 +2377,7 @@ def fill_worst_contingency_per_branch(grid: MultiCircuit,
             has_twin: BoolVec = np.zeros(n_used, dtype=bool)
             class_of_signature: Dict[Tuple[Tuple[int, int, float, float, float, float], ...], int] = dict()
             for c in range(n_used):
-                outage: LinearMultiContingency = multi_contingencies.multi_contingencies[c]
+                outage: NtcLinearMultiContingency = multi_contingencies.multi_contingencies[c]
                 if (len(outage.branch_indices) > 0 and len(outage.hvdc_indices) == 0
                         and len(outage.vsc_indices) == 0 and len(outage.bus_indices) == 0):
                     parts: List[Tuple[int, int, float, float, float, float]] = list()
@@ -2408,7 +2408,7 @@ def fill_worst_contingency_per_branch(grid: MultiCircuit,
             sbase_val: float = float(grid.Sbase)
             for position in range(n_used):
                 c = int(visit_order[position])
-                contingency: LinearMultiContingency = multi_contingencies.multi_contingencies[c]
+                contingency: NtcLinearMultiContingency = multi_contingencies.multi_contingencies[c]
                 result_idx_c: int = int(result_indices[c])
 
                 # the same linear N-1 combination as the lazy screening, evaluated in MW
@@ -2523,7 +2523,7 @@ def fill_worst_contingency_per_branch(grid: MultiCircuit,
 def compute_pole_spill_expressions(prob: LpModel,
                                    t_idx: int,
                                    cont_index: int,
-                                   contingency: LinearMultiContingency,
+                                   contingency: NtcLinearMultiContingency,
                                    hvdc_vars: HvdcNtcVars | None,
                                    vsc_vars: VscNtcVars | None,
                                    Sbase: float) -> Tuple[List[Any], List[Any]]:
@@ -2536,7 +2536,7 @@ def compute_pole_spill_expressions(prob: LpModel,
     :param prob: LP model receiving any clipped-flow variables and constraints
     :param t_idx: Time index being formulated
     :param cont_index: Contingency index used to build unique variable and constraint names
-    :param contingency: LinearMultiContingency carrying outaged converter indices and surviving ratings
+    :param contingency: NtcLinearMultiContingency carrying outaged converter indices and surviving ratings
     :param hvdc_vars: HVDC NTC variable container, or None
     :param vsc_vars: VSC NTC variable container, or None
     :param Sbase: System base power (MVA)
@@ -2597,7 +2597,7 @@ def add_linear_branches_contingencies_formulation(t_idx: int,
                                                   hvdc_vars: HvdcNtcVars,
                                                   vsc_vars: VscNtcVars,
                                                   prob: LpModel,
-                                                  linear_multi_contingencies: LinearMultiContingencies,
+                                                  linear_multi_contingencies: NtcLinearMultiContingencies,
                                                   monitor_only_ntc_load_rule_branches: bool,
                                                   monitor_only_sensitive_branches: bool,
                                                   structural_ntc: float,
@@ -2629,7 +2629,7 @@ def add_linear_branches_contingencies_formulation(t_idx: int,
     :param hvdc_vars: HvdcNtcVars
     :param vsc_vars: VscNtcVars
     :param prob: OR problem
-    :param linear_multi_contingencies: LinearMultiContingencies
+    :param linear_multi_contingencies: NtcLinearMultiContingencies
     :param monitor_only_ntc_load_rule_branches:
     :param monitor_only_sensitive_branches:
     :param structural_ntc:
@@ -2905,7 +2905,7 @@ def add_linear_hvdc_formulation(t_idx: int,
     return f_obj
 
 
-def compute_vsc_pmode3_saturation_rates(vsc_data_t: VscData,
+def compute_vsc_pmode3_saturation_rates(vsc_data_t: ConverterData,
                                         branch_data_t: PassiveBranchData,
                                         bus_data_t: BusData) -> Vec:
     """
@@ -2914,7 +2914,7 @@ def compute_vsc_pmode3_saturation_rates(vsc_data_t: VscData,
     is the converter rating or the total rating of the DC branches attached to the
     converter's DC bus, whichever is lower.
 
-    :param vsc_data_t: VscData structure
+    :param vsc_data_t: ConverterData structure
     :param branch_data_t: PassiveBranchData structure (contains the DC lines)
     :param bus_data_t: BusData structure (provides the is_dc marker)
     :return: array of effective saturation rates (MW) per VSC
@@ -2947,7 +2947,7 @@ def compute_vsc_pmode3_saturation_rates(vsc_data_t: VscData,
 
 def add_linear_vsc_formulation(t_idx: int,
                                Sbase: float,
-                               vsc_data_t: VscData,
+                               vsc_data_t: ConverterData,
                                vsc_vars: VscNtcVars,
                                bus_vars: BusNtcVars,
                                prob: LpModel,
@@ -2983,7 +2983,59 @@ def add_linear_vsc_formulation(t_idx: int,
 
         if vsc_data_t.active[m]:
 
-            if (vsc_data_t.control1_int[m] == ConverterControlType.Pdc_angle_droop.idx() and
+            if vsc_data_t.lcc_mode[m] != 0:
+                if vsc_data_t.lcc_control[m] == LccControlType.DcPowerAngleDroop.idx():
+                    P0 = vsc_data_t.lcc_setpoint[m] / Sbase
+                    droop = vsc_data_t.control1_val[m] * 57.295779513 / Sbase
+                    if control_bus_idx == -1:
+                        logger.add_error(
+                            msg="LCC angle droop without an angle-droop reference bus: "
+                                "set 'control1_dev' to the AC bus at the other end of the DC link. "
+                                "The converter is held at its P set-point instead.",
+                            device=str(vsc_data_t.names[m]),
+                        )
+                        vsc_vars.flows[t_idx, m] = P0
+                    elif saturate:
+                        vsc_vars.flows[t_idx, m] = pmode3_formulation(
+                            prob=prob, t_idx=t_idx, m=m, rate=sat_rates[m] / Sbase,
+                            P0=P0, droop=droop,
+                            theta_f=bus_vars.Va[t_idx, control_bus_idx], theta_t=bus_vars.Va[t_idx, to],
+                            base_name="vsc",
+                            angle_range=(bus_vars.angle_min[control_bus_idx] - bus_vars.angle_max[to],
+                                         bus_vars.angle_max[control_bus_idx] - bus_vars.angle_min[to]),
+                        )
+                    else:
+                        vsc_vars.flows[t_idx, m] = prob.add_var(
+                            lb=-sat_rates[m] / Sbase,
+                            ub=sat_rates[m] / Sbase,
+                            name=join("vsc_flow_", [t_idx, m], "_"),
+                        )
+                        prob.add_cst(
+                            cst=vsc_vars.flows[t_idx, m] == P0 + droop * (
+                                    bus_vars.Va[t_idx, control_bus_idx] - bus_vars.Va[t_idx, to]),
+                            name=join("vsc_flow_cst_", [t_idx, m], "_"),
+                        )
+                elif vsc_data_t.lcc_control[m] == LccControlType.DcVoltage.idx():
+                    val = vsc_data_t.lcc_setpoint[m]
+                    if val == 0:
+                        val = 1.0
+                    else:
+                        pass
+                    prob.set_var_bounds(var=bus_vars.Vm[t_idx, fr], lb=val, ub=val)
+                    any_dc_slack = True
+                    vsc_vars.flows[t_idx, m] = prob.add_var(
+                        lb=-vsc_data_t.rates[m] / Sbase,
+                        ub=vsc_data_t.rates[m] / Sbase,
+                        name=join("vsc_flow_", [t_idx, m], "_"),
+                    )
+                else:
+                    vsc_vars.flows[t_idx, m] = prob.add_var(
+                        lb=-vsc_data_t.rates[m] / Sbase,
+                        ub=vsc_data_t.rates[m] / Sbase,
+                        name=join("vsc_flow_", [t_idx, m], "_"),
+                    )
+
+            elif (vsc_data_t.control1_int[m] == ConverterControlType.Pdc_angle_droop.idx() and
                     vsc_data_t.control2_int[m] == ConverterControlType.Pac.idx()):  # P-MODE 3
 
                 # set the flow based on the angular difference
@@ -3198,7 +3250,7 @@ def add_linear_node_balance(t_idx: int,
 
 def has_pmode3_control(nc: NumericalCircuit) -> bool:
     """Whether there is some converter that needs an angle dependent contingency state."""
-    vsc = nc.vsc_data
+    vsc = nc.converter_data
     hvdc = nc.hvdc_data
     return bool(np.any(vsc.active & (vsc.control1_int == ConverterControlType.Pdc_angle_droop.idx())
                        & (vsc.control2_int == ConverterControlType.Pac.idx()))
@@ -3207,6 +3259,7 @@ def has_pmode3_control(nc: NumericalCircuit) -> bool:
 
 def run_linear_ntc_opf(grid: MultiCircuit,
                        t: Union[int, None],
+                       scn_idx: int,
                        solver_type: MIPSolvers = MIPSolvers.HIGHS,
                        zonal_grouping: ZonalGrouping = ZonalGrouping.NoGrouping,
                        skip_generation_limits: bool = False,
@@ -3231,14 +3284,15 @@ def run_linear_ntc_opf(grid: MultiCircuit,
                        mip_framework: MIPFramework = MIPFramework.PuLP,
                        max_lazy_rounds: int = 100,
                        consider_slacks: bool = True,
-                       linear_analysis: LinearAnalysis | None = None,
-                       multi_contingencies: LinearMultiContingencies | None = None,
+                       linear_analysis: NtcLinearAnalysis | None = None,
+                       multi_contingencies: NtcLinearMultiContingencies | None = None,
                        bus_dict: Dict | None = None,
                        areas_dict: Dict | None = None) -> Tuple[NtcVars, LpModel]:
     """
 
     :param grid: MultiCircuit instance
     :param t: Time indices (in the general scheme)
+    :param scn_idx: Stochastic scenario column to optimize.
     :param solver_type: MIP solver to use
     :param zonal_grouping: Zonal grouping?
     :param skip_generation_limits: Skip the generation limits?
@@ -3263,8 +3317,8 @@ def run_linear_ntc_opf(grid: MultiCircuit,
     :param mip_framework: MIPFramework to use
     :param max_lazy_rounds: Maximum number of lazy contingency constraint admission rounds
     :param consider_slacks: Add penalized relaxation variables; False enforces hard limits.
-    :param linear_analysis: Optional precomputed LinearAnalysis instance reused across time steps
-    :param multi_contingencies: Optional precomputed LinearMultiContingencies instance reused across time steps
+    :param linear_analysis: Optional precomputed NtcLinearAnalysis instance reused across time steps
+    :param multi_contingencies: Optional precomputed NtcLinearMultiContingencies instance reused across time steps
     :param bus_dict: Optional precomputed bus-to-index lookup dictionary
     :param areas_dict: Optional precomputed area-to-index lookup dictionary
     :return: Tuple of (NtcVars class with the results, solved LpModel)
@@ -3306,7 +3360,7 @@ def run_linear_ntc_opf(grid: MultiCircuit,
     # compile the circuit at the master time index ------------------------------------------------------------
     # note: There are very small chances of simplifying this step and experience shows it is not
     #        worth the effort, so compile every time step
-    nc: NumericalCircuit = compile_numerical_circuit_at(circuit=grid,
+    nc: NumericalCircuit = compile_numerical_circuit_at(circuit=grid, scn_idx=scn_idx,
                                                         t_idx=t,  # yes, this is not a bug
                                                         bus_dict=bus_dict,
                                                         areas_dict=areas_dict,
@@ -3402,26 +3456,26 @@ def run_linear_ntc_opf(grid: MultiCircuit,
     f_obj += add_linear_vsc_formulation(
         t_idx=t_idx,
         Sbase=nc.Sbase,
-        vsc_data_t=nc.vsc_data,
+        vsc_data_t=nc.converter_data,
         vsc_vars=mip_vars.vsc_vars,
         bus_vars=mip_vars.bus_vars,
         prob=lp_model,
         logger=logger,
-        sat_rates=compute_vsc_pmode3_saturation_rates(vsc_data_t=nc.vsc_data,
+        sat_rates=compute_vsc_pmode3_saturation_rates(vsc_data_t=nc.converter_data,
                                                       branch_data_t=nc.passive_branch_data,
                                                       bus_data_t=nc.bus_data)
     )
 
     # lazy formulation state is filled when contingencies are on and there are groups
     controlled_states: CompactContingencies | None = None
-    report_mctg: LinearMultiContingencies | None = None
-    lazy_mctg: Union[LinearMultiContingencies, None] = None
+    report_mctg: NtcLinearMultiContingencies | None = None
+    lazy_mctg: Union[NtcLinearMultiContingencies, None] = None
     lazy_alpha_n1: Union[Mat, None] = None
 
     if zonal_grouping == ZonalGrouping.NoGrouping:
 
         if linear_analysis is None:
-            ls = LinearAnalysis(nc=nc,
+            ls = NtcLinearAnalysis(nc=nc,
                                 distributed_slack=False,
                                 correct_values=True,
                                 converters_as_setpoint=True,
@@ -3429,8 +3483,8 @@ def run_linear_ntc_opf(grid: MultiCircuit,
         else:
             ls = linear_analysis
 
-        if include_hvdc_exchange_sensitivity and (nc.nhvdc > 0 or nc.nvsc > 0):
-            ptdf_exchange = LinearAnalysis(nc=nc,
+        if include_hvdc_exchange_sensitivity and (nc.nhvdc > 0 or nc.nconv > 0):
+            ptdf_exchange = NtcLinearAnalysis(nc=nc,
                                            distributed_slack=False,
                                            correct_values=True,
                                            converters_as_setpoint=False,
@@ -3468,7 +3522,7 @@ def run_linear_ntc_opf(grid: MultiCircuit,
             dP=dP,
             dT=1.0
         )
-        if include_hvdc_exchange_sensitivity and (nc.nhvdc > 0 or nc.nvsc > 0):
+        if include_hvdc_exchange_sensitivity and (nc.nhvdc > 0 or nc.nconv > 0):
             alpha_hvdc = compute_alpha(
                 ptdf=ptdf_exchange,
                 dP=dP,
@@ -3526,7 +3580,7 @@ def run_linear_ntc_opf(grid: MultiCircuit,
 
                 # declare the multi-contingencies analysis and compute
                 if multi_contingencies is None:
-                    mctg = LinearMultiContingencies(grid=grid,
+                    mctg = NtcLinearMultiContingencies(grid=grid,
                                                     contingency_groups_used=contingency_groups_used)
                     mctg.compute(lin=ls,
                                  ptdf_threshold=lodf_threshold,
@@ -3544,7 +3598,7 @@ def run_linear_ntc_opf(grid: MultiCircuit,
                     dP=dP,
                     dT=1.0
                 )
-                if include_hvdc_exchange_sensitivity and (nc.nhvdc > 0 or nc.nvsc > 0):
+                if include_hvdc_exchange_sensitivity and (nc.nhvdc > 0 or nc.nconv > 0):
                     alpha_n1_hvdc = compute_alpha_n1(
                         ptdf=ptdf_exchange,
                         lodf=ls.LODF,
@@ -3589,7 +3643,7 @@ def run_linear_ntc_opf(grid: MultiCircuit,
         progress_func(0)
 
     # solve the model
-    status = lp_model.solve(robust=robust, show_logs=verbose > 0, progress_text=progress_text)
+    status = ntc_solve_lp_model(lp_model, robust=robust, show_logs=verbose > 0, progress_text=progress_text)
 
     admitted_rows: Dict[int, BoolVec] = dict()
     vsc_delta_store: Dict[int, Dict[int, LpVar]] = dict()
@@ -3660,7 +3714,7 @@ def run_linear_ntc_opf(grid: MultiCircuit,
                 group_indices=list(admitted_rows.keys()),
                 vsc_delta_store=vsc_delta_store,
                 hvdc_delta_store=hvdc_delta_store,
-                n_vsc=nc.vsc_data.nelm,
+                n_vsc=nc.converter_data.nelm,
                 n_hvdc=nc.hvdc_data.nelm,
                 n_branch=nc.passive_branch_data.nelm,
                 model=lp_model,
@@ -3713,7 +3767,7 @@ def run_linear_ntc_opf(grid: MultiCircuit,
                     alpha_threshold=alpha_threshold,
                     alpha_n1=lazy_alpha_n1,
                     corrective_contingencies=corrective_contingencies,
-                    vsc_active=nc.vsc_data.active,
+                    vsc_active=nc.converter_data.active,
                     hvdc_active=nc.hvdc_data.active,
                     group_indices=np.array([c_new for c_new, _ in admissions], dtype=int),
                     group_rows=group_rows_now,
@@ -3746,7 +3800,7 @@ def run_linear_ntc_opf(grid: MultiCircuit,
                     transfer_lb_lazy = 0.0
                 lp_model.set_var_bounds(var=transfer, lb=transfer_lb_lazy, ub=lp_model.INFINITY)
                 lp_model.minimize(f_obj)
-                status = lp_model.solve(robust=robust, show_logs=verbose > 0, progress_text=progress_text)
+                status = ntc_solve_lp_model(lp_model, robust=robust, show_logs=verbose > 0, progress_text=progress_text)
 
                 if consider_slacks:
                     # also pin the new corrective Δ, so they cannot wander onto unchecked rows
@@ -3792,7 +3846,7 @@ def run_linear_ntc_opf(grid: MultiCircuit,
             controlled_states.states.fill(None)
         else:
             pass  # no compact contingency states to release
-        return run_linear_ntc_opf(grid=grid, t=t, solver_type=solver_type,
+        return run_linear_ntc_opf(grid=grid, t=t, scn_idx=scn_idx, solver_type=solver_type,
                                   zonal_grouping=zonal_grouping,
                                   skip_generation_limits=skip_generation_limits,
                                   consider_contingencies=consider_contingencies,
@@ -3853,7 +3907,7 @@ def run_linear_ntc_opf(grid: MultiCircuit,
             group_indices=list(admitted_rows.keys()),
             vsc_delta_store=vsc_delta_store,
             hvdc_delta_store=hvdc_delta_store,
-            n_vsc=nc.vsc_data.nelm,
+            n_vsc=nc.converter_data.nelm,
             n_hvdc=nc.hvdc_data.nelm,
             n_branch=nc.passive_branch_data.nelm,
             model=lp_model,
@@ -3931,7 +3985,7 @@ def run_linear_ntc_opf(grid: MultiCircuit,
     inter_area_hvdc_idx = [x[0] for x in inter_info_hvdc]
     inter_area_hvdc_sense = [x[1] for x in inter_info_hvdc]
 
-    inter_info_vsc = nc.vsc_data.get_inter_areas(bus_idx_from=bus_a1_idx, bus_idx_to=bus_a2_idx)
+    inter_info_vsc = nc.converter_data.get_inter_areas(bus_idx_from=bus_a1_idx, bus_idx_to=bus_a2_idx)
     inter_area_vsc_idx: List[int] = [x[0] for x in inter_info_vsc]
     inter_area_vsc_sense: List[float] = [x[1] for x in inter_info_vsc]
 
@@ -3947,7 +4001,7 @@ def run_linear_ntc_opf(grid: MultiCircuit,
                         value=vars_v.hvdc_vars.flows[t_idx, k])
 
     for k in inter_area_vsc_idx:
-        logger.add_info("Inter area Vsc", device=f"({k}) - {nc.vsc_data.names[k]}",
+        logger.add_info("Inter area Vsc", device=f"({k}) - {nc.converter_data.names[k]}",
                         value=vars_v.vsc_vars.flows[t_idx, k])
 
     for k, (sl_up, sl_down) in enumerate(zip(vars_v.branch_vars.flow_slacks_pos[t_idx, :],

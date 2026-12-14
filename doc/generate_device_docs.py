@@ -128,7 +128,7 @@ DEVICE_NOTES = {
     "Zone": "A `Zone` is a market or study grouping used to aggregate buses and branches.",
     "Generator": "A `Generator` models a controllable bus-connected source. In steady state it behaves as a power injection, and for short-circuit studies it also exposes sequence impedance data.",
     "Battery": "A `Battery` extends generator-style injection modelling with energy-capacity and state-of-charge parameters for storage studies.",
-    "Load": "A `Load` implements the ZIP formulation and supports single-phase, two-phase, three-phase, star, and delta modelling patterns.",
+    "Load": "A `Load` implements both the ZIP and exponential (`LoadModelType.EXPONENTIAL` with voltage exponents `alpha`, `beta`) formulations, supporting single-phase, two-phase, three-phase, star, and delta modelling patterns.",
     "StaticGenerator": "A `StaticGenerator` represents a fixed P/Q injection or an optional VSC-equivalent Q-V droop control.",
     "ExternalGrid": "An `ExternalGrid` represents an equivalent network connection used to model an upstream or boundary system.",
     "Shunt": "A `Shunt` represents a bus-connected admittance used for reactive support, compensation, and unbalanced admittance modelling.",

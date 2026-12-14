@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🌁 Structure of VeraGrid &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>🌁 Structure of VeraGrid &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -50,6 +50,23 @@
 <li class="toctree-l1"><a class="reference internal" href="veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">🌁 Structure of VeraGrid</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-understanding-veragrids-architecture">0. Zero-to-Hero Guide: Understanding VeraGrid’s Architecture</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#conceptual-architectural-foundations">0.1 Conceptual &amp; Architectural Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-why-flat-tables-in-place-results-break-down">Level 1 — Why Flat Tables &amp; In-Place Results Break Down</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-core-architecture-three-packages-four-simulation-stages">Level 2 — Core Architecture: Three Packages &amp; Four Simulation Stages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-how-veragrid-implements-compilation-units-parallelism">Level 3 — How VeraGrid Implements Compilation, Units &amp; Parallelism</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-common-pitfalls-best-practices">Level 4 — Common Pitfalls &amp; Best Practices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-prerequisites-checklist">Step 1 — Prerequisites Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-path-a-inspecting-the-pipeline-in-the-veragrid-gui">Step 2 — Path A: Inspecting the Pipeline in the VeraGrid GUI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-path-b-exercising-the-four-stage-pipeline-in-python">Step 3 — Path B: Exercising the Four-Stage Pipeline in Python</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-verification-next-steps">Step 4 — Verification &amp; Next Steps</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#snapshot-vs-time-series">Snapshot vs. time series</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#from-tables-to-objects-the-entry-level-barrier">From tables to objects: The entry level barrier</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#using-pandas-as-the-main-structure">Using Pandas as the main structure</a></li>
@@ -69,6 +86,7 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -76,9 +94,13 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -96,7 +118,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -140,6 +162,142 @@ All simulations in VeraGridEngine are managed by simulation “drivers”. The s
 <p>Any driver is fed with the data model (<code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> object), the respective driver options, and often another
 object relative to specific inputs for that driver. The driver is run, storing the driver results object.
 Although this may seem overly complicated, it has proven to be maintainable and very convenient.</p>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-understanding-veragrids-architecture">
+<h2>0. Zero-to-Hero Guide: Understanding VeraGrid’s Architecture<a class="headerlink" href="#zero-to-hero-guide-understanding-veragrids-architecture" title="Link to this heading"></a></h2>
+<p>This section explains <em>why</em> VeraGrid is built the way it is—from its three-package layout to its four-stage simulation pipeline—so you can read, extend, and script <code class="docutils literal notranslate"><span class="pre">VeraGridEngine</span></code> without fighting its data model.</p>
+<section id="conceptual-architectural-foundations">
+<h3>0.1 Conceptual &amp; Architectural Foundations<a class="headerlink" href="#conceptual-architectural-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-why-flat-tables-in-place-results-break-down">
+<h4>Level 1 — Why Flat Tables &amp; In-Place Results Break Down<a class="headerlink" href="#level-1-why-flat-tables-in-place-results-break-down" title="Link to this heading"></a></h4>
+<p>Many power-system tools store grids in flat tables (or Pandas DataFrames) indexed by integer row numbers and write simulation results back into those same input tables. That approach fails on three fronts:</p>
+<ol class="arabic simple">
+<li><p><strong>Replicability</strong>: Overwriting input voltages or tap positions with a solution changes the starting point of the next run.</p></li>
+<li><p><strong>Nested complexity</strong>: Representing sub-objects (like a tap changer inside a transformer) or time-series profiles (<code class="docutils literal notranslate"><span class="pre">P</span></code> and <code class="docutils literal notranslate"><span class="pre">P_prof</span></code>) inside flat table cells is brittle.</p></li>
+<li><p><strong>Parallelism</strong>: Running time-series steps in parallel on shared mutable tables causes data races unless you deep-copy every table per thread.</p></li>
+</ol>
+</section>
+<section id="level-2-core-architecture-three-packages-four-simulation-stages">
+<h4>Level 2 — Core Architecture: Three Packages &amp; Four Simulation Stages<a class="headerlink" href="#level-2-core-architecture-three-packages-four-simulation-stages" title="Link to this heading"></a></h4>
+<p>VeraGrid separates responsibilities across three packages—<strong><code class="docutils literal notranslate"><span class="pre">VeraGridEngine</span></code></strong> (data model + solvers), <strong><code class="docutils literal notranslate"><span class="pre">VeraGridServer</span></code></strong> (REST API), and <strong><code class="docutils literal notranslate"><span class="pre">VeraGrid</span></code></strong> (Qt GUI)—and routes every study through a clean four-stage pipeline:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>MultiCircuit (Object DB)  ──▶  NumericalCircuit (1D Arrays)  ──▶  Driver (Solver)  ──▶  Results (Outputs)
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Stage</p></th>
+<th class="head text-left"><p>Structure</p></th>
+<th class="head text-left"><p>Mutability &amp; Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>1. Input Model</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code></p></td>
+<td class="text-left"><p>Object-oriented database holding buses, branches, nested sub-objects (e.g., tap changers), and <code class="docutils literal notranslate"><span class="pre">*_prof</span></code> time-series profiles. Never mutated by solvers.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>2. Compiled Arrays</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">NumericalCircuit</span></code></p></td>
+<td class="text-left"><p>1D memory-aligned arrays for one snapshot (<code class="docutils literal notranslate"><span class="pre">t_idx=None</span></code>) or time step (<code class="docutils literal notranslate"><span class="pre">t_idx=0,</span> <span class="pre">1,</span> <span class="pre">...</span></code>), decoupled for island splitting and safe parallelism.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>3. Execution Engine</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Driver</span></code></p></td>
+<td class="text-left"><p>Study-specific orchestrator (<code class="docutils literal notranslate"><span class="pre">PowerFlowDriver</span></code>, <code class="docutils literal notranslate"><span class="pre">SigmaAnalysisDriver</span></code>, etc.) taking <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code>, options, and study inputs.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>4. Output Container</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Results</span></code></p></td>
+<td class="text-left"><p>1D/2D output arrays plus contextual metadata (names, timestamps, simulation parameters) and <code class="docutils literal notranslate"><span class="pre">mdl(ResultTypes.*)</span></code> table adapters.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="level-3-how-veragrid-implements-compilation-units-parallelism">
+<h4>Level 3 — How VeraGrid Implements Compilation, Units &amp; Parallelism<a class="headerlink" href="#level-3-how-veragrid-implements-compilation-units-parallelism" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Compilation (<code class="docutils literal notranslate"><span class="pre">compile_numerical_circuit_at</span></code>)</strong>: Calling <code class="docutils literal notranslate"><span class="pre">compile_numerical_circuit_at(circuit=my_grid,</span> <span class="pre">t_idx=None)</span></code> copies the snapshot (<code class="docutils literal notranslate"><span class="pre">t_idx=None</span></code>) or a specific time-series step (<code class="docutils literal notranslate"><span class="pre">t_idx=0,</span> <span class="pre">1,</span> <span class="pre">...</span></code>) into 1D arrays inside <code class="docutils literal notranslate"><span class="pre">NumericalCircuit</span></code>. Because compilation uses fast copy operations and decouples inputs from solvers, VeraGrid can split islands and run time steps in parallel without data races.</p></li>
+<li><p><strong>Per-unit compatible units</strong>: VeraGrid stores active power in <strong>MW</strong>, reactive power in <strong>MVAr</strong>, impedances in <strong>per-unit</strong> (<code class="docutils literal notranslate"><span class="pre">Sbase=100</span></code> MVA), voltage in <strong>kV</strong>, and current in <strong>kA</strong>—avoiding expensive pre-processing while still supporting physical nameplate inputs via <code class="docutils literal notranslate"><span class="pre">Line.fill_design_properties(r_ohm=...,</span> <span class="pre">x_ohm=...,</span> <span class="pre">c_nf=...,</span> <span class="pre">length=...,</span> <span class="pre">Imax=...,</span> <span class="pre">freq=50,</span> <span class="pre">Sbase=100)</span></code>.</p></li>
+</ul>
+</section>
+<section id="level-4-common-pitfalls-best-practices">
+<h4>Level 4 — Common Pitfalls &amp; Best Practices<a class="headerlink" href="#level-4-common-pitfalls-best-practices" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Do not treat <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> like a Pandas dictionary</strong>: Access objects and their pointers directly (e.g., <code class="docutils literal notranslate"><span class="pre">line.bus_from</span></code>, <code class="docutils literal notranslate"><span class="pre">load.P</span></code>, <code class="docutils literal notranslate"><span class="pre">load.P_prof</span></code>) instead of tracking brittle integer row indices.</p></li>
+<li><p><strong>Never mutate <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> inside a custom solver loop</strong>: Compile a <code class="docutils literal notranslate"><span class="pre">NumericalCircuit</span></code> (or let a <code class="docutils literal notranslate"><span class="pre">Driver</span></code> do it) so your original grid remains reproducible across studies.</p></li>
+<li><p><strong>Match <code class="docutils literal notranslate"><span class="pre">t_idx</span></code> to your intent</strong>: Pass <code class="docutils literal notranslate"><span class="pre">t_idx=None</span></code> for snapshot values and an integer index (<code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;=</span> <span class="pre">t_idx</span> <span class="pre">&lt;</span> <span class="pre">len(grid.time_profile)</span></code>) for time-series steps.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="step-1-prerequisites-checklist">
+<h4>Step 1 — Prerequisites Checklist<a class="headerlink" href="#step-1-prerequisites-checklist" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Install <code class="docutils literal notranslate"><span class="pre">VeraGridEngine</span></code> (or <code class="docutils literal notranslate"><span class="pre">VeraGrid</span></code>) in your Python environment.</p></li>
+<li><p>Have a <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> ready (loaded via <code class="docutils literal notranslate"><span class="pre">gce.open_file(...)</span></code> or constructed in Python).</p></li>
+<li><p>Decide whether you are inspecting the snapshot (<code class="docutils literal notranslate"><span class="pre">t_idx=None</span></code>) or a time-series step (<code class="docutils literal notranslate"><span class="pre">t_idx=0,</span> <span class="pre">...</span></code>).</p></li>
+</ol>
+</section>
+<section id="step-2-path-a-inspecting-the-pipeline-in-the-veragrid-gui">
+<h4>Step 2 — Path A: Inspecting the Pipeline in the VeraGrid GUI<a class="headerlink" href="#step-2-path-a-inspecting-the-pipeline-in-the-veragrid-gui" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Load a grid in <strong>Diagram View</strong> (this populates the in-memory <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code>).</p></li>
+<li><p>Open the <strong>Compiled Arrays</strong> tab and click the <strong>calculator icon</strong> to inspect the compiled <code class="docutils literal notranslate"><span class="pre">NumericalCircuit</span></code> arrays and check for topological islands.</p></li>
+<li><p>Run any simulation; outputs are written to <code class="docutils literal notranslate"><span class="pre">app.session</span></code> and displayed in <strong>Results</strong>, leaving your <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> inputs untouched.</p></li>
+</ol>
+</section>
+<section id="step-3-path-b-exercising-the-four-stage-pipeline-in-python">
+<h4>Step 3 — Path B: Exercising the Four-Stage Pipeline in Python<a class="headerlink" href="#step-3-path-b-exercising-the-four-stage-pipeline-in-python" title="Link to this heading"></a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
+
+<span class="c1"># Stage 1: Hold the object-oriented network in MultiCircuit</span>
+<span class="n">my_grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"path/to/grid.veragrid"</span><span class="p">)</span>
+
+<span class="c1"># (Optional) Populate a Line from physical design units instead of per-unit</span>
+<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">my_grid</span><span class="o">.</span><span class="n">lines</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">my_grid</span><span class="o">.</span><span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">fill_design_properties</span><span class="p">(</span>
+        <span class="n">r_ohm</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">x_ohm</span><span class="o">=</span><span class="mf">0.30</span><span class="p">,</span> <span class="n">c_nf</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mf">15.0</span><span class="p">,</span> <span class="n">Imax</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">Sbase</span><span class="o">=</span><span class="mi">100</span>
+    <span class="p">)</span>
+
+<span class="c1"># Stage 2: Compile a snapshot (t_idx=None) into 1D arrays in NumericalCircuit</span>
+<span class="n">nc</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">compile_numerical_circuit_at</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">my_grid</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Compiled buses:"</span><span class="p">,</span> <span class="n">nc</span><span class="o">.</span><span class="n">nbus</span><span class="p">,</span> <span class="s2">"| Compiled branches:"</span><span class="p">,</span> <span class="n">nc</span><span class="o">.</span><span class="n">nbr</span><span class="p">)</span>
+
+<span class="c1"># Stage 3 &amp; 4: Run a Driver and read the immutable Results object</span>
+<span class="n">driver</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">PowerFlowDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">my_grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">PowerFlowOptions</span><span class="p">())</span>
+<span class="n">driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">results</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Converged:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s2">"| Bus voltages (pu):"</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">voltage</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+<section id="step-4-verification-next-steps">
+<h4>Step 4 — Verification &amp; Next Steps<a class="headerlink" href="#step-4-verification-next-steps" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Concept</p></th>
+<th class="head text-left"><p>How to Verify</p></th>
+<th class="head text-left"><p>Expected Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Input immutability</strong></p></td>
+<td class="text-left"><p>Compare <code class="docutils literal notranslate"><span class="pre">my_grid</span></code> properties before and after <code class="docutils literal notranslate"><span class="pre">driver.run()</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> inputs remain identical; outputs live only in <code class="docutils literal notranslate"><span class="pre">driver.results</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Snapshot vs. time step</strong></p></td>
+<td class="text-left"><p>Compile with <code class="docutils literal notranslate"><span class="pre">t_idx=None</span></code> vs. <code class="docutils literal notranslate"><span class="pre">t_idx=0</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">nc</span></code> reflects snapshot or time-step <code class="docutils literal notranslate"><span class="pre">0</span></code> values cleanly.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Topological islands</strong></p></td>
+<td class="text-left"><p>Inspect <code class="docutils literal notranslate"><span class="pre">nc.split_into_islands()</span></code> or <strong>Compiled Arrays</strong> tab</p></td>
+<td class="text-left"><p>Islands are separated at the <code class="docutils literal notranslate"><span class="pre">NumericalCircuit</span></code> level without altering <code class="docutils literal notranslate"><span class="pre">my_grid</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
 <section id="snapshot-vs-time-series">
 <h2>Snapshot vs. time series<a class="headerlink" href="#snapshot-vs-time-series" title="Link to this heading"></a></h2>
 <p>VeraGrid has a dual structure to handle legacy cases (snapshot), as well as cases with many variations (time series)</p>
@@ -236,10 +394,10 @@ that when adopting a table based structure, one shall immediately think of panda
 to implement the structure. Furthermore, a dictionary of tables seems to be the
 most flexible.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-  <span class="s2">&quot;buses&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="o">...</span><span class="p">),</span>
-  <span class="s2">&quot;branches&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="o">...</span><span class="p">),</span>
-  <span class="s2">&quot;loads&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="o">...</span><span class="p">),</span>
-  <span class="s2">&quot;generators&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="o">...</span><span class="p">),</span>
+  <span class="s2">"buses"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="o">...</span><span class="p">),</span>
+  <span class="s2">"branches"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="o">...</span><span class="p">),</span>
+  <span class="s2">"loads"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="o">...</span><span class="p">),</span>
+  <span class="s2">"generators"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="o">...</span><span class="p">),</span>
   <span class="o">...</span>
 <span class="p">}</span>
 </pre></div>
@@ -309,7 +467,7 @@ we would like to run a simulation since numerical simulations require the
 per-unit system. Furthermore, we discovered that using the compatible units
 as input does not forbid to provide the design units trough extra functions or design focused parameters.
 We can have the cake and eat it too.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">elm</span> <span class="o">=</span> <span class="n">Line</span><span class="p">(</span><span class="n">bus_from</span><span class="o">=</span><span class="n">bus1</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">bus2</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Line 1,</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">elm</span> <span class="o">=</span> <span class="n">Line</span><span class="p">(</span><span class="n">bus_from</span><span class="o">=</span><span class="n">bus1</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">bus2</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Line 1,</span>
            <span class="n">r</span><span class="o">=</span><span class="n">resistance</span> <span class="ow">in</span> <span class="n">per</span> <span class="n">unit</span><span class="p">,</span>
            <span class="n">x</span><span class="o">=</span><span class="n">reactance</span> <span class="ow">in</span> <span class="n">per</span> <span class="n">unit</span><span class="p">,</span>
            <span class="n">b</span><span class="o">=</span><span class="n">shunt</span> <span class="n">susceptance</span> <span class="ow">in</span> <span class="n">per</span><span class="o">-</span><span class="n">unit</span><span class="p">,</span>

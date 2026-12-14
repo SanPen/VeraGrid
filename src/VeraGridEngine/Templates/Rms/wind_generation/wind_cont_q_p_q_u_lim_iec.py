@@ -10,9 +10,7 @@ from typing import Sequence
 
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
-from VeraGridEngine.Templates.template_catalogue import (
-    _build_clipped_lookup_expression,
-)
+from VeraGridEngine.Templates.basic_block_runtime import build_clipped_lookup_expression
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
@@ -203,16 +201,16 @@ def build_wind_cont_q_p_q_u_lim_i_e_c_template(
     qminu_symbols: tuple[list[Var], list[Var]] = _add_lookup_parameters(
         model, qminu_curve, 'qminu',
     )
-    qmax_from_power: Expr = _build_clipped_lookup_expression(
+    qmax_from_power: Expr = build_clipped_lookup_expression(
         filtered_power, qmaxp_symbols[0], qmaxp_symbols[1],
     )
-    qmin_from_power: Expr = _build_clipped_lookup_expression(
+    qmin_from_power: Expr = build_clipped_lookup_expression(
         filtered_power, qminp_symbols[0], qminp_symbols[1],
     )
-    qmax_from_voltage: Expr = _build_clipped_lookup_expression(
+    qmax_from_voltage: Expr = build_clipped_lookup_expression(
         filtered_voltage, qmaxu_symbols[0], qmaxu_symbols[1],
     )
-    qmin_from_voltage: Expr = _build_clipped_lookup_expression(
+    qmin_from_voltage: Expr = build_clipped_lookup_expression(
         filtered_voltage, qminu_symbols[0], qminu_symbols[1],
     )
     q_max_initial: float = min(

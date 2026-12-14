@@ -1,0 +1,581 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.raw.psse_auxiliary &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.raw.psse_auxiliary</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.raw.psse_auxiliary</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Syntax objects shared by the standalone PSS/E auxiliary-file readers.</span>
+
+<span class="sd">This module only frames records and preserves source context. Typed grammar</span>
+<span class="sd">and version capabilities belong to versioned/base and versioned/v33-v36.</span>
+<span class="sd">Arguments retain their spelling and quoting so model/device identifiers are not</span>
+<span class="sd">confused with numbers.</span>
+
+<span class="sd">Version 34 shares the legacy grammar; expanded auxiliary command support</span>
+<span class="sd">remains unverified. Only established feature boundaries are checked.</span>
+<span class="sd">Major version 35 includes the 35.2 additions; minor releases are not selected.</span>
+
+<span class="sd">PsseCircuit owns complete versioned documents in registered *_files collections.</span>
+<span class="sd">PsseProperty.file_type distinguishes these from RAWX network sections, which</span>
+<span class="sd">remain the only properties returned by get_rawx_properties/get_rawx_dict.</span>
+<span class="sd">Circuit loading passes each file&#39;s final bus_mode to the next command reader.</span>
+<span class="sd">Reference resolution and applying file defaults remain separate from ownership.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.charatcter_detection</span><span class="w"> </span><span class="kn">import</span> <span class="n">detect_character_encoding</span>
+
+
+<div class="viewcode-block" id="BusInputMode">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_auxiliary.BusInputMode">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BusInputMode</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Interpretation of bus identifiers at the point a record is read.&quot;&quot;&quot;</span>
+
+    <span class="n">NUMBERS</span> <span class="o">=</span> <span class="s2">&quot;BUSNUMBERS&quot;</span>
+    <span class="n">NAMES</span> <span class="o">=</span> <span class="s2">&quot;BUSNAMES&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="AuxiliaryFormat">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_auxiliary.AuxiliaryFormat">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AuxiliaryFormat</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Supported command-file grammars.&quot;&quot;&quot;</span>
+
+    <span class="n">SUB</span> <span class="o">=</span> <span class="s2">&quot;sub&quot;</span>
+    <span class="n">MON</span> <span class="o">=</span> <span class="s2">&quot;mon&quot;</span>
+    <span class="n">CON</span> <span class="o">=</span> <span class="s2">&quot;con&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="PsseVersion">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_auxiliary.PsseVersion">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PsseVersion</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Supported major versions of the auxiliary-file syntax.&quot;&quot;&quot;</span>
+
+    <span class="n">V33</span> <span class="o">=</span> <span class="mi">33</span>
+    <span class="n">V34</span> <span class="o">=</span> <span class="mi">34</span>
+    <span class="n">V35</span> <span class="o">=</span> <span class="mi">35</span>
+    <span class="n">V36</span> <span class="o">=</span> <span class="mi">36</span></div>
+
+
+
+<div class="viewcode-block" id="resolve_psse_version">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_auxiliary.resolve_psse_version">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_psse_version</span><span class="p">(</span><span class="n">version</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">PsseVersion</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PsseVersion</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate an explicit version without silently substituting another one.</span>
+
+<span class="sd">    :param version: Major version number or enum.</span>
+<span class="sd">    :param logger: Destination for unsupported-version errors.</span>
+<span class="sd">    :param source: Diagnostic source label.</span>
+<span class="sd">    :return: Supported version, or None when parsing must not proceed.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="n">PsseVersion</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">version</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">versions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">PsseVersion</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">((</span><span class="n">item</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">PsseVersion</span><span class="p">)</span>
+        <span class="n">resolved</span><span class="p">:</span> <span class="n">PsseVersion</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">versions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">resolved</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Unsupported PSS/E version; expected 33, 34, 35 or 36&#39;</span><span class="p">,</span>
+                             <span class="n">device</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">version</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">resolved</span></div>
+
+
+
+<div class="viewcode-block" id="PsseCommand">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_auxiliary.PsseCommand">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PsseCommand</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Command families; aliases are normalized without changing arguments.&quot;&quot;&quot;</span>
+
+    <span class="n">SUBSYSTEM</span> <span class="o">=</span> <span class="s2">&quot;SUBSYSTEM&quot;</span>
+    <span class="n">JOIN</span> <span class="o">=</span> <span class="s2">&quot;JOIN&quot;</span>
+    <span class="n">PARTICIPATE</span> <span class="o">=</span> <span class="s2">&quot;PARTICIPATE&quot;</span>
+    <span class="n">BUS</span> <span class="o">=</span> <span class="s2">&quot;BUS&quot;</span>
+    <span class="n">BUSES</span> <span class="o">=</span> <span class="s2">&quot;BUSES&quot;</span>
+    <span class="n">AREA</span> <span class="o">=</span> <span class="s2">&quot;AREA&quot;</span>
+    <span class="n">AREAS</span> <span class="o">=</span> <span class="s2">&quot;AREAS&quot;</span>
+    <span class="n">ZONE</span> <span class="o">=</span> <span class="s2">&quot;ZONE&quot;</span>
+    <span class="n">ZONES</span> <span class="o">=</span> <span class="s2">&quot;ZONES&quot;</span>
+    <span class="n">OWNER</span> <span class="o">=</span> <span class="s2">&quot;OWNER&quot;</span>
+    <span class="n">OWNERS</span> <span class="o">=</span> <span class="s2">&quot;OWNERS&quot;</span>
+    <span class="n">KV</span> <span class="o">=</span> <span class="s2">&quot;KV&quot;</span>
+    <span class="n">KVRANGE</span> <span class="o">=</span> <span class="s2">&quot;KVRANGE&quot;</span>
+    <span class="n">SKIP</span> <span class="o">=</span> <span class="s2">&quot;SKIP&quot;</span>
+    <span class="n">BRANCH</span> <span class="o">=</span> <span class="s2">&quot;BRANCH&quot;</span>
+    <span class="n">BRANCHES</span> <span class="o">=</span> <span class="s2">&quot;BRANCHES&quot;</span>
+    <span class="n">ALL</span> <span class="o">=</span> <span class="s2">&quot;ALL&quot;</span>
+    <span class="n">TIES</span> <span class="o">=</span> <span class="s2">&quot;TIES&quot;</span>
+    <span class="n">INTERFACE</span> <span class="o">=</span> <span class="s2">&quot;INTERFACE&quot;</span>
+    <span class="n">VOLTAGE</span> <span class="o">=</span> <span class="s2">&quot;VOLTAGE&quot;</span>
+    <span class="n">BREAKER</span> <span class="o">=</span> <span class="s2">&quot;BREAKER&quot;</span>
+    <span class="n">BREAKERS</span> <span class="o">=</span> <span class="s2">&quot;BREAKERS&quot;</span>
+    <span class="n">SWITCH</span> <span class="o">=</span> <span class="s2">&quot;SWITCH&quot;</span>
+    <span class="n">SWITCHES</span> <span class="o">=</span> <span class="s2">&quot;SWITCHES&quot;</span>
+    <span class="n">SWD</span> <span class="o">=</span> <span class="s2">&quot;SWD&quot;</span>
+    <span class="n">SWDS</span> <span class="o">=</span> <span class="s2">&quot;SWDS&quot;</span>
+    <span class="n">CONTINGENCY</span> <span class="o">=</span> <span class="s2">&quot;CONTINGENCY&quot;</span>
+    <span class="n">CATEGORY</span> <span class="o">=</span> <span class="s2">&quot;CATEGORY&quot;</span>
+    <span class="n">VALUE</span> <span class="o">=</span> <span class="s2">&quot;VALUE&quot;</span>
+    <span class="n">OPEN</span> <span class="o">=</span> <span class="s2">&quot;OPEN&quot;</span>
+    <span class="n">CLOSE</span> <span class="o">=</span> <span class="s2">&quot;CLOSE&quot;</span>
+    <span class="n">BLOCK</span> <span class="o">=</span> <span class="s2">&quot;BLOCK&quot;</span>
+    <span class="n">UNBLOCK</span> <span class="o">=</span> <span class="s2">&quot;UNBLOCK&quot;</span>
+    <span class="n">SET</span> <span class="o">=</span> <span class="s2">&quot;SET&quot;</span>
+    <span class="n">CHANGE</span> <span class="o">=</span> <span class="s2">&quot;CHANGE&quot;</span>
+    <span class="n">INCREASE</span> <span class="o">=</span> <span class="s2">&quot;INCREASE&quot;</span>
+    <span class="n">DECREASE</span> <span class="o">=</span> <span class="s2">&quot;DECREASE&quot;</span>
+    <span class="n">REMOVE</span> <span class="o">=</span> <span class="s2">&quot;REMOVE&quot;</span>
+    <span class="n">ADD</span> <span class="o">=</span> <span class="s2">&quot;ADD&quot;</span>
+    <span class="n">MOVE</span> <span class="o">=</span> <span class="s2">&quot;MOVE&quot;</span>
+    <span class="n">ISOLATE</span> <span class="o">=</span> <span class="s2">&quot;ISOLATE&quot;</span>
+    <span class="n">STUCK</span> <span class="o">=</span> <span class="s2">&quot;STUCK&quot;</span>
+    <span class="n">SINGLE</span> <span class="o">=</span> <span class="s2">&quot;SINGLE&quot;</span>
+    <span class="n">DOUBLE</span> <span class="o">=</span> <span class="s2">&quot;DOUBLE&quot;</span>
+    <span class="n">BUSDOUBLE</span> <span class="o">=</span> <span class="s2">&quot;BUSDOUBLE&quot;</span>
+    <span class="n">PARALLEL</span> <span class="o">=</span> <span class="s2">&quot;PARALLEL&quot;</span>
+    <span class="n">DISPATCH</span> <span class="o">=</span> <span class="s2">&quot;DISPATCH&quot;</span>
+    <span class="n">BUSNAMES</span> <span class="o">=</span> <span class="s2">&quot;BUSNAMES&quot;</span>
+    <span class="n">BUSNUMBERS</span> <span class="o">=</span> <span class="s2">&quot;BUSNUMBERS&quot;</span>
+    <span class="n">TRACE</span> <span class="o">=</span> <span class="s2">&quot;TRACE&quot;</span>
+    <span class="n">ECHO</span> <span class="o">=</span> <span class="s2">&quot;ECHO&quot;</span>
+    <span class="n">INCLUDE</span> <span class="o">=</span> <span class="s2">&quot;INCLUDE&quot;</span>
+    <span class="n">MEMBER</span> <span class="o">=</span> <span class="s2">&quot;MEMBER&quot;</span>
+    <span class="n">UNKNOWN</span> <span class="o">=</span> <span class="s2">&quot;UNKNOWN&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="PsseToken">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_auxiliary.PsseToken">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PsseToken</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A field with its original spelling and whether it was quoted.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">,</span> <span class="s2">&quot;quoted&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">quoted</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize a field.</span>
+
+<span class="sd">        :param text: Unescaped field contents.</span>
+<span class="sd">        :param quoted: Whether the input field used quotes.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">text</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">quoted</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">quoted</span></div>
+
+
+
+<div class="viewcode-block" id="PsseRecord">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_auxiliary.PsseRecord">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PsseRecord</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A command or block, retaining source context and ordered children.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;command&quot;</span><span class="p">,</span> <span class="s2">&quot;tokens&quot;</span><span class="p">,</span> <span class="s2">&quot;children&quot;</span><span class="p">,</span> <span class="s2">&quot;line_number&quot;</span><span class="p">,</span> <span class="s2">&quot;bus_mode&quot;</span><span class="p">,</span> <span class="s2">&quot;valid&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">command</span><span class="p">:</span> <span class="n">PsseCommand</span><span class="p">,</span> <span class="n">tokens</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PsseToken</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+                 <span class="n">line_number</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">bus_mode</span><span class="p">:</span> <span class="n">BusInputMode</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize a syntax record.</span>
+
+<span class="sd">        :param command: Normalized command family.</span>
+<span class="sd">        :param tokens: Full record tokens, including the original keywords.</span>
+<span class="sd">        :param line_number: One-based source line.</span>
+<span class="sd">        :param bus_mode: Effective identifier interpretation.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">command</span><span class="p">:</span> <span class="n">PsseCommand</span> <span class="o">=</span> <span class="n">command</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tokens</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PsseToken</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">tokens</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PsseRecord</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">line_number</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">line_number</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bus_mode</span><span class="p">:</span> <span class="n">BusInputMode</span> <span class="o">=</span> <span class="n">bus_mode</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">valid</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span></div>
+
+
+
+<div class="viewcode-block" id="PsseAuxiliaryFile">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_auxiliary.PsseAuxiliaryFile">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PsseAuxiliaryFile</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parsed syntax and diagnostics; network-dependent expansion is deferred.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;records&quot;</span><span class="p">,</span> <span class="s2">&quot;logger&quot;</span><span class="p">,</span> <span class="s2">&quot;bus_mode&quot;</span><span class="p">,</span> <span class="s2">&quot;source&quot;</span><span class="p">,</span> <span class="s2">&quot;version&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">bus_mode</span><span class="p">:</span> <span class="n">BusInputMode</span><span class="p">,</span>
+                 <span class="n">version</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">PsseVersion</span> <span class="o">=</span> <span class="n">PsseVersion</span><span class="o">.</span><span class="n">V36</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize an independent parse result.</span>
+
+<span class="sd">        :param source: Filename or diagnostic source label.</span>
+<span class="sd">        :param bus_mode: Initial bus input mode.</span>
+<span class="sd">        :param version: Explicit major version; auxiliary files have no version header.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">records</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PsseRecord</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bus_mode</span><span class="p">:</span> <span class="n">BusInputMode</span> <span class="o">=</span> <span class="n">bus_mode</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">source</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">version</span><span class="p">:</span> <span class="n">PsseVersion</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">resolve_psse_version</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="read_auxiliary_text">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_auxiliary.read_auxiliary_text">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_auxiliary_text</span><span class="p">(</span><span class="n">file_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a PSS/E text file using the existing encoding detector.</span>
+
+<span class="sd">    :param file_name: Source path.</span>
+<span class="sd">    :return: Decoded text.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">encoding</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">detect_character_encoding</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">file_name</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">file_name</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="n">encoding</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="tokenize_psse">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_auxiliary.tokenize_psse">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">tokenize_psse</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">comma_separated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">PsseToken</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read fields up to an unquoted slash, preserving quoted identifiers.</span>
+
+<span class="sd">    :param text: One physical input line.</span>
+<span class="sd">    :param comma_separated: Accept commas as separators for DYR records.</span>
+<span class="sd">    :return: Tokens, slash encountered, and whether quoting is balanced.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">tokens</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PsseToken</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">terminated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">balanced</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">comma_seen</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">field_since_comma</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="c1"># Slashes in quoted names are data; outside quotes they end the input record.</span>
+    <span class="k">while</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">terminated</span><span class="p">:</span>
+        <span class="n">character</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">text</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">character</span><span class="o">.</span><span class="n">isspace</span><span class="p">():</span>
+            <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">elif</span> <span class="n">comma_separated</span> <span class="ow">and</span> <span class="n">character</span> <span class="o">==</span> <span class="s1">&#39;,&#39;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">comma_seen</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">field_since_comma</span><span class="p">:</span>
+                <span class="n">tokens</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PsseToken</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">comma_seen</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="n">field_since_comma</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">elif</span> <span class="n">character</span> <span class="o">==</span> <span class="s1">&#39;/&#39;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">comma_separated</span> <span class="ow">and</span> <span class="n">comma_seen</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">field_since_comma</span><span class="p">:</span>
+                <span class="n">tokens</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PsseToken</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">terminated</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">elif</span> <span class="n">character</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;&#39;&quot;</span><span class="p">,</span> <span class="s1">&#39;&quot;&#39;</span><span class="p">):</span>
+            <span class="n">quote</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">character</span>
+            <span class="n">contents</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="n">closed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">while</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">closed</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">text</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="n">quote</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">index</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="ow">and</span> <span class="n">text</span><span class="p">[</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">quote</span><span class="p">:</span>
+                        <span class="n">contents</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">quote</span><span class="p">)</span>
+                        <span class="n">index</span> <span class="o">+=</span> <span class="mi">2</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">closed</span> <span class="o">=</span> <span class="kc">True</span>
+                        <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">contents</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">text</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+                    <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">tokens</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PsseToken</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">contents</span><span class="p">),</span> <span class="n">quoted</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+            <span class="n">field_since_comma</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="c1"># Adjacent unquoted text cannot silently become another field.</span>
+            <span class="n">separated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span><span class="n">index</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="ow">or</span> <span class="n">text</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">isspace</span><span class="p">()</span>
+                               <span class="ow">or</span> <span class="n">text</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;/&#39;</span> <span class="ow">or</span> <span class="p">(</span><span class="n">comma_separated</span> <span class="ow">and</span> <span class="n">text</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;,&#39;</span><span class="p">))</span>
+            <span class="n">balanced</span> <span class="o">=</span> <span class="n">balanced</span> <span class="ow">and</span> <span class="n">closed</span> <span class="ow">and</span> <span class="n">separated</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">start</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">index</span>
+            <span class="k">while</span> <span class="p">(</span><span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">text</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">isspace</span><span class="p">()</span>
+                   <span class="ow">and</span> <span class="n">text</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">&#39;/&#39;</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">comma_separated</span> <span class="ow">and</span> <span class="n">text</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;,&#39;</span><span class="p">)):</span>
+                <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">tokens</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PsseToken</span><span class="p">(</span><span class="n">text</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">index</span><span class="p">]))</span>
+            <span class="n">field_since_comma</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">tokens</span><span class="p">),</span> <span class="n">terminated</span><span class="p">,</span> <span class="n">balanced</span></div>
+
+
+
+<div class="viewcode-block" id="identify_command">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_auxiliary.identify_command">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">identify_command</span><span class="p">(</span><span class="n">tokens</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PsseToken</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">PsseCommand</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Normalize command aliases while preserving the original token sequence.</span>
+
+<span class="sd">    :param tokens: Nonempty input fields.</span>
+<span class="sd">    :return: Command family, or UNKNOWN for an extension.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">keyword</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">quoted</span> <span class="k">else</span> <span class="s1">&#39;&#39;</span>
+    <span class="k">if</span> <span class="n">keyword</span> <span class="o">==</span> <span class="s1">&#39;MONITOR&#39;</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">quoted</span><span class="p">:</span>
+        <span class="n">keyword</span> <span class="o">=</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">aliases</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
+        <span class="n">SYSTEM</span><span class="o">=</span><span class="n">PsseCommand</span><span class="o">.</span><span class="n">SUBSYSTEM</span><span class="p">,</span> <span class="n">LINE</span><span class="o">=</span><span class="n">PsseCommand</span><span class="o">.</span><span class="n">BRANCH</span><span class="p">,</span>
+        <span class="n">LINES</span><span class="o">=</span><span class="n">PsseCommand</span><span class="o">.</span><span class="n">BRANCHES</span><span class="p">,</span> <span class="n">TIE</span><span class="o">=</span><span class="n">PsseCommand</span><span class="o">.</span><span class="n">TIES</span><span class="p">,</span>
+        <span class="n">TRIP</span><span class="o">=</span><span class="n">PsseCommand</span><span class="o">.</span><span class="n">OPEN</span><span class="p">,</span> <span class="n">DISCONNECT</span><span class="o">=</span><span class="n">PsseCommand</span><span class="o">.</span><span class="n">OPEN</span><span class="p">,</span>
+        <span class="n">ALTER</span><span class="o">=</span><span class="n">PsseCommand</span><span class="o">.</span><span class="n">CHANGE</span><span class="p">,</span> <span class="n">MODIFY</span><span class="o">=</span><span class="n">PsseCommand</span><span class="o">.</span><span class="n">CHANGE</span><span class="p">,</span>
+        <span class="n">RAISE</span><span class="o">=</span><span class="n">PsseCommand</span><span class="o">.</span><span class="n">INCREASE</span><span class="p">,</span> <span class="n">REDUCE</span><span class="o">=</span><span class="n">PsseCommand</span><span class="o">.</span><span class="n">DECREASE</span><span class="p">)</span>
+    <span class="n">command</span><span class="p">:</span> <span class="n">PsseCommand</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">aliases</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">keyword</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">command</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">command</span> <span class="o">=</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">__members__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">keyword</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">UNKNOWN</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">command</span></div>
+
+
+
+<div class="viewcode-block" id="parse_command_file">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_auxiliary.parse_command_file">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_command_file</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tpe</span><span class="p">:</span> <span class="n">AuxiliaryFormat</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                       <span class="n">bus_mode</span><span class="p">:</span> <span class="n">BusInputMode</span><span class="p">,</span>
+                       <span class="n">version</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">PsseVersion</span> <span class="o">=</span> <span class="n">PsseVersion</span><span class="o">.</span><span class="n">V36</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PsseAuxiliaryFile</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build a syntax tree without resolving selectors against a network case.</span>
+
+<span class="sd">    :param text: Complete file contents.</span>
+<span class="sd">    :param tpe: Command-file grammar.</span>
+<span class="sd">    :param source: Diagnostic source label.</span>
+<span class="sd">    :param bus_mode: Initial bus identifier mode, possibly inherited from a file.</span>
+<span class="sd">    :param version: Major syntax version (33-36); defaults to the existing 36 grammar.</span>
+<span class="sd">    :return: Ordered records and diagnostics, including incomplete input.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">result</span><span class="p">:</span> <span class="n">PsseAuxiliaryFile</span> <span class="o">=</span> <span class="n">PsseAuxiliaryFile</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">bus_mode</span><span class="p">,</span> <span class="n">version</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">version</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">result</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">roots</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PsseRecord</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">stack</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PsseRecord</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">groups</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">PsseRecord</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span><span class="n">roots</span><span class="p">]</span>
+    <span class="n">ended</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">lines</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">line_number</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">lines</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">tokens</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PsseToken</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+        <span class="n">slash</span><span class="p">:</span> <span class="nb">bool</span>
+        <span class="n">balanced</span><span class="p">:</span> <span class="nb">bool</span>
+        <span class="c1"># COM contents are arbitrary prose, including unmatched quotation marks.</span>
+        <span class="n">stripped</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\ufeff</span><span class="s1"> </span><span class="se">\t</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">stripped</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">maxsplit</span><span class="o">=</span><span class="mi">1</span><span class="p">)[:</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s1">&#39;COM&#39;</span><span class="p">]:</span>
+            <span class="n">tokens</span><span class="p">,</span> <span class="n">slash</span><span class="p">,</span> <span class="n">balanced</span> <span class="o">=</span> <span class="p">(),</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">tokens</span><span class="p">,</span> <span class="n">slash</span><span class="p">,</span> <span class="n">balanced</span> <span class="o">=</span> <span class="n">tokenize_psse</span><span class="p">(</span><span class="n">stripped</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">balanced</span> <span class="ow">and</span> <span class="n">tpe</span> <span class="o">==</span> <span class="n">AuxiliaryFormat</span><span class="o">.</span><span class="n">CON</span><span class="p">:</span>
+            <span class="n">parts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">stripped</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">maxsplit</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="s1">&#39;CONTINGENCY&#39;</span> <span class="ow">and</span>
+                    <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mi">3</span> <span class="ow">and</span> <span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;&#39;&quot;</span> <span class="ow">and</span> <span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;&#39;&quot;</span> <span class="ow">and</span>
+                    <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">character</span><span class="o">.</span><span class="n">isspace</span><span class="p">()</span> <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="ow">and</span> <span class="s1">&#39;/&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+                <span class="c1"># Some source exports leave apostrophes inside a quoted label</span>
+                <span class="c1"># unescaped. The final delimiter is unambiguous in this form.</span>
+                <span class="n">tokens</span> <span class="o">=</span> <span class="p">(</span><span class="n">PsseToken</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">PsseToken</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;&#39;&#39;&quot;</span><span class="p">,</span> <span class="s2">&quot;&#39;&quot;</span><span class="p">),</span> <span class="n">quoted</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+                <span class="n">balanced</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">&#39;Unescaped apostrophe in contingency label&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">line_number</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">balanced</span><span class="p">:</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Unterminated quoted field&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">line_number</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">elif</span> <span class="n">ended</span><span class="p">:</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">&#39;Record after end of input&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">line_number</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="ow">not</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">quoted</span> <span class="ow">and</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="s1">&#39;END&#39;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;END does not accept arguments&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">line_number</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">stack</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">block</span><span class="p">:</span> <span class="n">PsseRecord</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+                <span class="n">block</span><span class="o">.</span><span class="n">children</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">groups</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+                <span class="n">block</span><span class="o">.</span><span class="n">valid</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">valid</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">ended</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">command</span><span class="p">:</span> <span class="n">PsseCommand</span> <span class="o">=</span> <span class="n">identify_command</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">command</span> <span class="o">==</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">BUSNAMES</span><span class="p">:</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">bus_mode</span> <span class="o">=</span> <span class="n">BusInputMode</span><span class="o">.</span><span class="n">NAMES</span>
+            <span class="k">elif</span> <span class="n">command</span> <span class="o">==</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">BUSNUMBERS</span><span class="p">:</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">bus_mode</span> <span class="o">=</span> <span class="n">BusInputMode</span><span class="o">.</span><span class="n">NUMBERS</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="c1"># Compact branch members are positional records inside MON/CON blocks.</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">command</span> <span class="o">==</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">UNKNOWN</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">stack</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+                    <span class="ow">and</span> <span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">command</span> <span class="ow">in</span> <span class="p">(</span><span class="n">PsseCommand</span><span class="o">.</span><span class="n">BRANCHES</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">INTERFACE</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">SKIP</span><span class="p">)):</span>
+                <span class="n">command</span> <span class="o">=</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">MEMBER</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">record</span><span class="p">:</span> <span class="n">PsseRecord</span> <span class="o">=</span> <span class="n">PsseRecord</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">tokens</span><span class="p">,</span> <span class="n">line_number</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">bus_mode</span><span class="p">)</span>
+            <span class="n">record</span><span class="o">.</span><span class="n">valid</span> <span class="o">=</span> <span class="n">balanced</span>
+            <span class="n">groups</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">command</span> <span class="o">==</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">UNKNOWN</span><span class="p">:</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">&#39;Unsupported PSS/E command retained&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">line_number</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">command</span> <span class="o">==</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">INCLUDE</span><span class="p">:</span>
+                <span class="c1"># Includes belong to the MUST dialect; never open extra files implicitly.</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s1">&#39;INCLUDE retained without expansion&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">line_number</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">is_block</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">if</span> <span class="n">tpe</span> <span class="o">==</span> <span class="n">AuxiliaryFormat</span><span class="o">.</span><span class="n">SUB</span><span class="p">:</span>
+                <span class="n">is_block</span> <span class="o">=</span> <span class="n">command</span> <span class="ow">in</span> <span class="p">(</span><span class="n">PsseCommand</span><span class="o">.</span><span class="n">SUBSYSTEM</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">JOIN</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">PARTICIPATE</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">tpe</span> <span class="o">==</span> <span class="n">AuxiliaryFormat</span><span class="o">.</span><span class="n">MON</span><span class="p">:</span>
+                <span class="n">is_block</span> <span class="o">=</span> <span class="p">(</span><span class="n">command</span> <span class="ow">in</span> <span class="p">(</span><span class="n">PsseCommand</span><span class="o">.</span><span class="n">INTERFACE</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">SKIP</span><span class="p">)</span>
+                            <span class="ow">or</span> <span class="p">(</span><span class="n">command</span> <span class="o">==</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">BRANCHES</span>
+                                <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">2</span> <span class="k">if</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="s1">&#39;MONITOR&#39;</span> <span class="k">else</span> <span class="mi">1</span><span class="p">)))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">is_block</span> <span class="o">=</span> <span class="p">(</span><span class="n">command</span> <span class="ow">in</span> <span class="p">(</span><span class="n">PsseCommand</span><span class="o">.</span><span class="n">CONTINGENCY</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">CATEGORY</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">SKIP</span><span class="p">)</span>
+                            <span class="ow">or</span> <span class="p">(</span><span class="n">command</span> <span class="ow">in</span> <span class="p">(</span><span class="n">PsseCommand</span><span class="o">.</span><span class="n">SET</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">CHANGE</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">INCREASE</span><span class="p">,</span>
+                                            <span class="n">PsseCommand</span><span class="o">.</span><span class="n">DECREASE</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">ADD</span><span class="p">,</span> <span class="n">PsseCommand</span><span class="o">.</span><span class="n">REMOVE</span><span class="p">)</span>
+                                <span class="ow">and</span> <span class="n">tokens</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="s1">&#39;DISPATCH&#39;</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">is_block</span><span class="p">:</span>
+                <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+                <span class="n">groups</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">list</span><span class="p">())</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+    <span class="c1"># Keep partial blocks inspectable, but never report an incomplete tree as valid.</span>
+    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">stack</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">block</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">valid</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">children</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">groups</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Unterminated PSS/E block&#39;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">block</span><span class="o">.</span><span class="n">line_number</span><span class="p">)</span>
+    <span class="n">result</span><span class="o">.</span><span class="n">records</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">roots</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: MPL-2.0
 from __future__ import annotations
 
-from typing import Dict, Union
+from typing import Dict, Sequence, Union
 
 from VeraGridEngine.Compilers.Gslv.activation import build_status_dict, pg
 from VeraGridEngine.Compilers.Gslv.common import fill_profile
@@ -24,7 +24,7 @@ def add_fluid_nodes(circuit: MultiCircuit,
                     bus_dict: Dict[str, "pg.Bus"],
                     use_time_series: bool,
                     n_time: int,
-                    time_indices: Union[IntVec, None]) -> Dict[str, "pg.FluidNode"]:
+                    time_indices: Union[IntVec, None], scn_idx: int) -> Dict[str, "pg.FluidNode"]:
     """
     Add fluid nodes and return their GSLV lookup by VeraGrid id tag.
 
@@ -50,11 +50,11 @@ def add_fluid_nodes(circuit: MultiCircuit,
         )
 
         # All mutable hydraulic constraints must retain their selected time-series values.
-        fill_profile(node.min_soc, elm.min_soc_prof, use_time_series, time_indices, n_time, elm.min_soc)
-        fill_profile(node.max_soc, elm.max_soc_prof, use_time_series, time_indices, n_time, elm.max_soc)
-        fill_profile(node.spillage_cost, elm.spillage_cost_prof, use_time_series, time_indices, n_time, elm.spillage_cost)
-        fill_profile(node.inflow, elm.inflow_prof, use_time_series, time_indices, n_time, elm.inflow)
-        fill_profile(node.loss_factor, elm.loss_factor_prof, use_time_series, time_indices, n_time, elm.loss_factor)
+        fill_profile(node.min_soc, elm.min_soc_prof, use_time_series, time_indices, n_time, elm.min_soc, scn_idx=scn_idx)
+        fill_profile(node.max_soc, elm.max_soc_prof, use_time_series, time_indices, n_time, elm.max_soc, scn_idx=scn_idx)
+        fill_profile(node.spillage_cost, elm.spillage_cost_prof, use_time_series, time_indices, n_time, elm.spillage_cost, scn_idx=scn_idx)
+        fill_profile(node.inflow, elm.inflow_prof, use_time_series, time_indices, n_time, elm.inflow, scn_idx=scn_idx)
+        fill_profile(node.loss_factor, elm.loss_factor_prof, use_time_series, time_indices, n_time, elm.loss_factor, scn_idx=scn_idx)
 
         gslv_grid.add_fluid_node(node)
         fluid_node_dict[elm.idtag] = node
@@ -67,7 +67,7 @@ def add_fluid_paths(circuit: MultiCircuit,
                     fluid_node_dict: Dict[str, "pg.FluidNode"],
                     use_time_series: bool,
                     n_time: int,
-                    time_indices: Union[IntVec, None]) -> None:
+                    time_indices: Union[IntVec, None], scn_idx: int) -> None:
     """
     Add directed fluid paths after their source and target nodes exist.
 
@@ -89,9 +89,9 @@ def add_fluid_paths(circuit: MultiCircuit,
         )
 
         # Transfer limits and transfer losses are independent profiles at each OPF snapshot.
-        fill_profile(path.min_flow, elm.min_flow_prof, use_time_series, time_indices, n_time, elm.min_flow)
-        fill_profile(path.max_flow, elm.max_flow_prof, use_time_series, time_indices, n_time, elm.max_flow)
-        fill_profile(path.loss_factor, elm.loss_factor_prof, use_time_series, time_indices, n_time, elm.loss_factor)
+        fill_profile(path.min_flow, elm.min_flow_prof, use_time_series, time_indices, n_time, elm.min_flow, scn_idx=scn_idx)
+        fill_profile(path.max_flow, elm.max_flow_prof, use_time_series, time_indices, n_time, elm.max_flow, scn_idx=scn_idx)
+        fill_profile(path.loss_factor, elm.loss_factor_prof, use_time_series, time_indices, n_time, elm.loss_factor, scn_idx=scn_idx)
         gslv_grid.add_fluid_path(path)
 
 
@@ -101,7 +101,7 @@ def add_fluid_injections(circuit: MultiCircuit,
                          facility_dict: Dict[Facility, "pg.Facility"],
                          use_time_series: bool,
                          n_time: int,
-                         time_indices: Union[IntVec, None]) -> None:
+                         time_indices: Union[IntVec, None], scn_idx: int) -> None:
     """
     Add turbines, pumps, and P2X units after fluid nodes and generators exist.
 
@@ -118,7 +118,7 @@ def add_fluid_injections(circuit: MultiCircuit,
         generator.get_idtag(): generator
         for generator in gslv_grid.generators
     }
-    injection_groups: tuple[tuple[list[FluidInjectionTemplate], object], ...] = (
+    injection_groups: tuple[tuple[Sequence[FluidInjectionTemplate], type["pg.FluidTurbine"] | type["pg.FluidPump"] | type["pg.FluidP2x"]], ...] = (
         (circuit.get_fluid_turbines(), pg.FluidTurbine),
         (circuit.get_fluid_pumps(), pg.FluidPump),
         (circuit.get_fluid_p2xs(), pg.FluidP2x),
@@ -135,9 +135,9 @@ def add_fluid_injections(circuit: MultiCircuit,
             )
 
             # The electrical/fluid conversion and capacity can both vary at each time step.
-            fill_profile(injection.active, elm.active_prof, use_time_series, time_indices, n_time, elm.active)
-            fill_profile(injection.efficiency, elm.efficiency_prof, use_time_series, time_indices, n_time, elm.efficiency)
-            fill_profile(injection.max_flow_rate, elm.max_flow_rate_prof, use_time_series, time_indices, n_time, elm.max_flow_rate)
+            fill_profile(injection.active, elm.active_prof, use_time_series, time_indices, n_time, elm.active, scn_idx=scn_idx)
+            fill_profile(injection.efficiency, elm.efficiency_prof, use_time_series, time_indices, n_time, elm.efficiency, scn_idx=scn_idx)
+            fill_profile(injection.max_flow_rate, elm.max_flow_rate_prof, use_time_series, time_indices, n_time, elm.max_flow_rate, scn_idx=scn_idx)
             injection.facility = facility_dict.get(elm.facility, None)
 
             if isinstance(elm, FluidTurbine):

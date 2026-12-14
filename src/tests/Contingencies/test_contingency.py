@@ -54,7 +54,7 @@ def test_helm_power_flow_ignores_control_aware_route() -> None:
     """
 
     grid: MultiCircuit = build_helm_controlled_transformer_grid()
-    nc = compile_numerical_circuit_at(grid)
+    nc = compile_numerical_circuit_at(grid, scn_idx=0)
     logger: Logger = Logger()
 
     assert bool(nc.active_branch_data.any_pf_control)
@@ -93,7 +93,7 @@ def test_contingency() -> None:
 
     cont_analysis_driver = ContingencyAnalysisDriver(grid=main_circuit,
                                                      options=options,
-                                                     linear_multiple_contingencies=None)
+                                                     linear_multiple_contingencies=None, scn_idx=0)
     cont_analysis_driver.run()
     print("")
 
@@ -118,7 +118,7 @@ def test_linear_contingency():
                                   verbose=0,
                                   control_q=False)
 
-    nc = compile_numerical_circuit_at(main_circuit)
+    nc = compile_numerical_circuit_at(main_circuit, scn_idx=0)
     lin = LinearAnalysis(nc=nc)
     linear_multi_contingency = LinearMultiContingencies(grid=main_circuit,
                                                         contingency_groups_used=main_circuit.get_contingency_groups())
@@ -126,7 +126,7 @@ def test_linear_contingency():
 
     options = ContingencyAnalysisOptions(pf_options=pf_options, contingency_method=ContingencyMethod.Linear)
     cont_analysis_driver = ContingencyAnalysisDriver(grid=main_circuit, options=options,
-                                                     linear_multiple_contingencies=linear_multi_contingency)
+                                                     linear_multiple_contingencies=linear_multi_contingency, scn_idx=0)
     cont_analysis_driver.run()
     print("")
 
@@ -152,16 +152,18 @@ def test_contingency_ts_clustering_ieee39_1w() -> None:
 
     full_driver = ContingencyAnalysisTimeSeriesDriver(
         grid=main_circuit,
-        options=options
+        options=options,
+        scn_idx=0,
     )
     full_driver.run()
 
-    clustering_res = clustering(circuit=main_circuit, n_points=12)
+    clustering_res = clustering(circuit=main_circuit, n_points=12, scn_idx=0)
 
     clustered_driver = ContingencyAnalysisTimeSeriesDriver(
         grid=main_circuit,
         options=options,
-        clustering_results=clustering_res
+        clustering_results=clustering_res,
+        scn_idx=0,
     )
     clustered_driver.run()
 
@@ -205,6 +207,7 @@ def test_contingency_ts_linear_helm_ny_activs_regression() -> None:
         grid=main_circuit,
         options=options,
         time_indices=np.array([0]),
+        scn_idx=0,
     )
     driver.run()
 
@@ -221,7 +224,7 @@ def test_contingency_ts_linear_helm_ny_activs_regression() -> None:
 #
 #     res_file = os.path.join('data', 'results', 'IEEE14_con_results_matpower.xlsx')
 #     main_circuit = FileOpen(fname).open()
-#     nc = compile_numerical_circuit_at(main_circuit, t_idx=None)
+#     nc = compile_numerical_circuit_at(main_circuit, scn_idx=0, t_idx=None)
 #     pf_options = PowerFlowOptions(SolverType.NR,
 #                                   retry_with_other_methods=False,
 #                                   control_q=False,
@@ -263,7 +266,7 @@ def test_contingency_ts_linear_helm_ny_activs_regression() -> None:
 #
 #     res_file = os.path.join('data', 'results', 'IEEE14_con_results.xlsx')
 #     main_circuit = FileOpen(fname).open()
-#     nc = compile_numerical_circuit_at(main_circuit, t_idx=None)
+#     nc = compile_numerical_circuit_at(main_circuit, scn_idx=0, t_idx=None)
 #     pf_options = PowerFlowOptions(SolverType.NR,
 #                                   retry_with_other_methods=False,
 #                                   control_q=False,
@@ -307,9 +310,9 @@ def test_single_contingency_helm() -> None:
     main_circuit.lines[2].active = False  # Line 2_3 out
 
     pf_driver = PowerFlowDriver(main_circuit, PowerFlowOptions(SolverType.HELM,
-                                        verbose=False,
-                                        use_stored_guess=False,
-                                        control_q=False))
+                                                               verbose=False,
+                                                               use_stored_guess=False,
+                                                               control_q=False))
     pf_driver.run()
 
     # Then run contingency with HELM
@@ -317,6 +320,7 @@ def test_single_contingency_helm() -> None:
 
     con_helm = ContingencyAnalysisDriver(
         grid=main_circuit,
+        scn_idx=0,
         options=ContingencyAnalysisOptions(
             pf_options=PowerFlowOptions(SolverType.HELM,
                                         verbose=False,
@@ -333,6 +337,7 @@ def test_single_contingency_helm() -> None:
 
     con_nr = ContingencyAnalysisDriver(
         grid=main_circuit,
+        scn_idx=0,
         options=ContingencyAnalysisOptions(
             pf_options=PowerFlowOptions(SolverType.NR,
                                         verbose=False,
@@ -370,7 +375,8 @@ def test_contingency_helm() -> None:
                                         control_q=False),
             contingency_method=ContingencyMethod.HELM
         ),
-        linear_multiple_contingencies=None
+        linear_multiple_contingencies=None,
+        scn_idx=0,
     )
     con_helm.run()
 
@@ -386,7 +392,8 @@ def test_contingency_helm() -> None:
                                         control_q=False),
             contingency_method=ContingencyMethod.PowerFlow
         ),
-        linear_multiple_contingencies=None
+        linear_multiple_contingencies=None,
+        scn_idx=0,
     )
     con_nr.run()
 

@@ -7,7 +7,7 @@ A `FluidPath` links fluid nodes and represents the transport path of the fluid n
 This device belongs to the fluid and hydro layer that can be modelled alongside the electrical network.
 
 ### Registered properties
-Profile-enabled properties: none.
+Profile-enabled properties: `min_flow`, `max_flow`, `loss_factor`.
 
 |       name        |    class_type     |unit|mandatory|max_chars|                      descriptions                      |has_profile|comment|
 |-------------------|-------------------|----|---------|---------|--------------------------------------------------------|-----------|-------|
@@ -26,7 +26,8 @@ Profile-enabled properties: none.
 |owners             |AssociationsList   |p.u.|False    |         |Owners associations to injections                       |False      |       |
 |source             |Fluid node         |    |False    |         |Source node                                             |False      |       |
 |target             |Fluid node         |    |False    |         |Target node                                             |False      |       |
-|min_flow           |float              |m3/s|False    |         |Minimum flow                                            |False      |       |
-|max_flow           |float              |m3/s|False    |         |Maximum flow                                            |False      |       |
+|min_flow           |float              |m3/s|False    |         |Minimum flow                                            |True       |       |
+|max_flow           |float              |m3/s|False    |         |Maximum flow                                            |True       |       |
+|loss_factor        |float              |p.u.|False    |         |Fraction of forward fluid flow lost during transfer.    |True       |       |
 |locations          |Line locations     |    |False    |         |Locations                                               |False      |       |
 |color              |str                |    |False    |         |Color to paint the device in the map diagram            |False      |       |

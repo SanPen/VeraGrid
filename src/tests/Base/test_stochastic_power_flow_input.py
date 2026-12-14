@@ -36,17 +36,21 @@ class DummyGridForStochasticInput:
         """
         return self._fixed_profiles.shape[1]
 
-    def get_Sbus_prof_fixed(self) -> np.ndarray:
+    def get_Sbus_prof_fixed(self, scn_idx: int) -> np.ndarray:
         """
         Get the fixed bus power profiles.
+
+        :param scn_idx: Requested stochastic scenario column.
 
         :return: Fixed complex power profiles.
         """
         return self._fixed_profiles
 
-    def get_Sbus_prof_dispatchable(self) -> np.ndarray:
+    def get_Sbus_prof_dispatchable(self, scn_idx: int) -> np.ndarray:
         """
         Get the dispatchable bus power profiles.
+
+        :param scn_idx: Requested stochastic scenario column.
 
         :return: Dispatchable complex power profiles.
         """
@@ -67,7 +71,7 @@ def test_stochastic_input_detects_missing_profile_samples() -> None:
         dispatchable_profiles=dispatchable_profiles,
     )
 
-    stochastic_input: StochasticPowerFlowInput = StochasticPowerFlowInput(grid=grid)
+    stochastic_input: StochasticPowerFlowInput = StochasticPowerFlowInput(grid=grid, scn_idx=0)
 
     assert stochastic_input.has_profile_samples() is False
 

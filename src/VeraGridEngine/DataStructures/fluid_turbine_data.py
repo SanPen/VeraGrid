@@ -3,6 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.  
 # SPDX-License-Identifier: MPL-2.0
 import numpy as np
+from typing import Self
 from VeraGridEngine.basic_structures import Vec, CxVec, IntVec, StrVec
 
 
@@ -45,7 +46,7 @@ class FluidTurbineData:
 
         return self.nelm
 
-    def copy(self) -> "FluidTurbineData":
+    def copy(self) -> Self:
         """
         Get deep copy of this structure
         :return: new FluidTurbineData instance

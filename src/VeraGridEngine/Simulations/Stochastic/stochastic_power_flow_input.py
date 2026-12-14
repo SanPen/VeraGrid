@@ -24,11 +24,12 @@ class StochasticPowerFlowInput:
         "_has_profile_samples",
     )
 
-    def __init__(self, grid: MultiCircuit) -> None:
+    def __init__(self, grid: MultiCircuit, scn_idx: int) -> None:
         """
         Build the stochastic power flow input sampler.
 
         :param grid: MultiCircuit instance.
+        :param scn_idx: Stochastic scenario column to sample.
         """
 
         # The number of buses determines the number of stochastic coordinates
@@ -38,8 +39,8 @@ class StochasticPowerFlowInput:
         # The fixed and dispatchable time-series matrices are sampled together
         # because the regression model learns how dispatchable injections track
         # the fixed net demand profile.
-        Sprof_fixed: CxMat = grid.get_Sbus_prof_fixed()
-        Sprof_dispatcheable: CxMat = grid.get_Sbus_prof_dispatchable()
+        Sprof_fixed: CxMat = grid.get_Sbus_prof_fixed(scn_idx=scn_idx)
+        Sprof_dispatcheable: CxMat = grid.get_Sbus_prof_dispatchable(scn_idx=scn_idx)
 
         # The bus axis must remain aligned with the network size. This check is
         # kept explicit because older bugs produced mismatched profile shapes.

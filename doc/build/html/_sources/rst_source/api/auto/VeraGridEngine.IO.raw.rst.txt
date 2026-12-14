@@ -12,10 +12,98 @@ Subpackages
 Submodules
 ----------
 
+VeraGridEngine.IO.raw.auxiliary\_to\_veragrid module
+----------------------------------------------------
+
+.. automodule:: VeraGridEngine.IO.raw.auxiliary_to_veragrid
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.IO.raw.con\_parser module
+----------------------------------------
+
+.. automodule:: VeraGridEngine.IO.raw.con_parser
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.IO.raw.dyr\_parser module
+----------------------------------------
+
+.. automodule:: VeraGridEngine.IO.raw.dyr_parser
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.IO.raw.dyr\_to\_veragrid module
+----------------------------------------------
+
+.. automodule:: VeraGridEngine.IO.raw.dyr_to_veragrid
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.IO.raw.gcp\_parser module
+----------------------------------------
+
+.. automodule:: VeraGridEngine.IO.raw.gcp_parser
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.IO.raw.loc\_parser module
+----------------------------------------
+
+.. automodule:: VeraGridEngine.IO.raw.loc_parser
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.IO.raw.mon\_parser module
+----------------------------------------
+
+.. automodule:: VeraGridEngine.IO.raw.mon_parser
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.IO.raw.psse\_auxiliary module
+--------------------------------------------
+
+.. automodule:: VeraGridEngine.IO.raw.psse_auxiliary
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.IO.raw.psse\_circuit module
 ------------------------------------------
 
 .. automodule:: VeraGridEngine.IO.raw.psse_circuit
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.IO.raw.psse\_conversion\_report module
+-----------------------------------------------------
+
+.. automodule:: VeraGridEngine.IO.raw.psse_conversion_report
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.IO.raw.psse\_data module
+---------------------------------------
+
+.. automodule:: VeraGridEngine.IO.raw.psse_data
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.IO.raw.psse\_file\_type module
+---------------------------------------------
+
+.. automodule:: VeraGridEngine.IO.raw.psse_file_type
    :members:
    :show-inheritance:
    :undoc-members:
@@ -88,6 +176,30 @@ VeraGridEngine.IO.raw.rawx\_parser\_writer module
 -------------------------------------------------
 
 .. automodule:: VeraGridEngine.IO.raw.rawx_parser_writer
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.IO.raw.rop\_parser module
+----------------------------------------
+
+.. automodule:: VeraGridEngine.IO.raw.rop_parser
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.IO.raw.seq\_parser module
+----------------------------------------
+
+.. automodule:: VeraGridEngine.IO.raw.seq_parser
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.IO.raw.sub\_parser module
+----------------------------------------
+
+.. automodule:: VeraGridEngine.IO.raw.sub_parser
    :members:
    :show-inheritance:
    :undoc-members:

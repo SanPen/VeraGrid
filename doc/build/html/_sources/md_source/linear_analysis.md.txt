@@ -18,6 +18,113 @@ These factors describe how injections or outages propagate through branch flows.
 It is not intended to replace the non-linear power flow in all situations. 
 Its main value is speed and interpretability.
 
+---
+
+## 0. Zero-to-Hero Guide: Linear Analysis
+
+This section takes you from the physical assumptions of the lossless DC network model to computing Power Transfer Distribution Factors (**PTDF**), Line Outage Distribution Factors (**LODF**), and fast linear time-series screenings in VeraGrid.
+
+### 0.1 Academic & Physical Foundations
+
+#### Level 1 — Why Linear Sensitivity Factors Replace Repeated AC Solves
+Solving full non-linear AC power flow for thousands of hourly snapshots or $N-1$ branch contingencies can be computationally expensive. Linear analysis replaces the non-linear AC equations with constant sensitivity matrices (**PTDF** and **LODF**) derived once per topology. Branch active-power flows and post-outage flow redistributions then reduce to fast matrix-vector products, making linear analysis ideal for transfer sensitivity studies, contingency screening, and multi-year time-series trend evaluation.
+
+#### Level 2 — Lossless DC Network Equations & Single-Reference PTDF
+Assuming flat voltage magnitudes ($|V_i| \approx 1\text{ p.u.}$), lossless branches ($R \ll X$), and small angle differences ($\sin \theta_{ij} \approx \theta_{ij}$), each connected island is described by its branch-bus incidence matrix $A \in \mathbb{R}^{m \times n}$ and branch susceptance weights $b \in \mathbb{R}^m$ (including transformer tap effects in VeraGrid's numerical matrices):
+
+$$
+P_f = B_f \theta, \qquad P = A^\top P_f = B_{\text{bus}} \theta, \qquad B_f = \operatorname{diag}(b) A, \qquad B_{\text{bus}} = A^\top \operatorname{diag}(b) A
+$$
+
+Because $B_{\text{bus}}$ is singular for a connected lossless island, one reference bus $s$ is fixed and the non-reference set $\mathcal{N}$ is inverted to form the single-reference PTDF $H^{(0)} \in \mathbb{R}^{m \times n}$:
+
+$$
+H^{(0)}_{:, \mathcal{N}} = B_{f, :, \mathcal{N}} B_{\mathrm{bus}, \mathcal{N}\mathcal{N}}^{-1}, \qquad H^{(0)}_{:, s} = 0, \qquad P_f = H^{(0)} P
+$$
+
+Entry $H_{k,j}^{(0)}$ gives the fraction of a unit active-power injection at bus $j$ (withdrawn at reference bus $s$) that flows through branch $k$.
+
+#### Level 3 — Distributed Slack & Line Outage Distribution Factors (LODF)
+In real grids, an active-power mismatch $\Delta P = \mathbf{1}^\top P$ (or loss difference from an AC base case) is not absorbed by a single bus. When `distribute_slack=True` in `LinearAnalysisOptions`, VeraGrid distributes balancing power uniformly across the regulating **PV** (`bus_type == 2`) and **Slack** (`bus_type == 3`) buses $\mathcal{G}$ (never PQ buses, and never across disconnected islands) via the transaction matrix $D$:
+
+$$
+w_i = \begin{cases} \dfrac{1}{|\mathcal{G}|}, & i \in \mathcal{G} \\ 0, & i \notin \mathcal{G} \end{cases}, \qquad D = I - w \mathbf{1}^\top, \qquad H = H^{(0)} D, \qquad P_f = H P = H^{(0)} P^{\mathrm{eff}}
+$$
+
+From the branch-to-branch PTDFs, VeraGrid computes the **LODF** matrix, which gives the fraction of an outaged branch $\ell$'s pre-contingency flow that redistributes onto each remaining branch $k$:
+
+$$
+\Delta P_{f, k} = \text{LODF}_{k, \ell} \, P_{f, \ell}^{\text{pre}}, \qquad P_{f, k}^{\text{post}} = P_{f, k}^{\text{pre}} + \text{LODF}_{k, \ell} \, P_{f, \ell}^{\text{pre}}
+$$
+
+Using `PTDF` and `LODF` together, VeraGrid can evaluate thousands of time steps (`LinearAnalysisTimeSeriesDriver`) and $N-1$ contingencies without factorizing $B_{\text{bus}}$ at every step.
+
+#### Level 4 — Nodal Balance Check & Sparsification Options
+`LinearAnalysisOptions` exposes `distribute_slack`, `correct_values` (internal out-of-range corrections), `ptdf_threshold`, and `lodf_threshold` (zeroing small sensitivities for sparse storage and speed). When verifying Kirchhoff balance on the solved flows, compare branch-flow divergence $\operatorname{div}(P_f) = A^\top P_f$ against the slack-adjusted effective injection $P^{\text{eff}}$:
+
+$$
+A^\top P_f - P^{\text{eff}} \approx 0, \qquad P^{\text{eff}} = \begin{cases} D P, & \text{if } \texttt{distribute\_slack=True} \\ P - w^{\text{slack}}(\mathbf{1}^\top P), & \text{if } \texttt{distribute\_slack=False} \end{cases}
+$$
+
+#### Level 5 — Interpretation & Common Pitfalls
+
+| Pitfall / Symptom | Root Cause | Fix in VeraGrid |
+| :--- | :--- | :--- |
+| **Kirchhoff check $A^\top P_f - P \ne 0$** | Raw $P$ has non-zero sum (e.g., AC losses) | Compare $A^\top P_f$ against $P^{\text{eff}} = D P$ (or $P - w^{\text{slack}}\mathbf{1}^\top P$), not raw $P$. |
+| **Linear overloads miss AC voltage/reactive limits** | Lossless DC model ignores $Q$, $|V|$, and $I^2 R$ | Use linear analysis for ranking/screening, then verify critical snapshots with `PowerFlowDriver`. |
+| **Zero or missing small PTDF/LODF entries** | `ptdf_threshold` / `lodf_threshold` pruned them | Lower the threshold options if exact small-sensitivity tails are needed. |
+| **Islanding / singular outage in LODF** | Outaging a radial branch splits the island | Check `LODF` diagonal/off-diagonal values; radial outages cannot redistribute flow across a cutset. |
+
+---
+
+### 0.2 Step-by-Step Practical Guide
+
+#### Step 1 — Checklist of Required Grid Elements
+Before running linear analysis, ensure your `MultiCircuit` contains:
+1. **Connected Island(s) with Reference**: At least one **Slack** bus (and **PV** buses if using `distribute_slack=True`) per connected island.
+2. **Active Power Injections ($P$)**: Loads and generators with active-power schedules ($P$); reactive power $Q$ is ignored.
+3. **Branch Impedances & Ratings**: Series reactances ($X$) so $b_k \ne 0$, plus branch thermal ratings for `loading` calculations.
+4. **Time Profile (for Time-Series)**: A `time_profile` on the `MultiCircuit` when running `LinearAnalysisTimeSeriesDriver`.
+
+#### Step 2 — Path A: Running Linear Analysis via the VeraGrid GUI
+1. **Configure Settings**: Open the **Linear analysis** / **Power flow** settings page to set `distribute_slack`, `correct_values`, `ptdf_threshold`, and `lodf_threshold`.
+2. **Run Simulation**: Launch **Linear analysis** (snapshot) or **Linear analysis time series** from the main toolbar.
+3. **Inspect Results**: View branch active flows (`Pf`), branch `loading`, modified bus injections (`Pbus`), and the **PTDF** / **LODF** sensitivity tables in the results panel.
+
+#### Step 3 — Path B: Complete Python API Workflow
+```python
+import VeraGridEngine as gce
+
+# 1. Load grid
+grid = gce.open_file("path/to/IEEE 5 Bus.xlsx")
+
+# 2. Quick one-liner for snapshot linear power flow
+quick_res = gce.linear_power_flow(grid=grid)
+
+# 3. Explicit snapshot run with LinearAnalysisOptions + LinearAnalysisDriver
+options = gce.LinearAnalysisOptions(distribute_slack=False, correct_values=True)
+drv = gce.LinearAnalysisDriver(grid=grid, options=options)
+drv.run()
+
+print("Branch flows & loading:\n", drv.results.get_branch_df())
+print("PTDF matrix:\n", drv.results.mdl(gce.ResultTypes.PTDF).to_df())
+print("LODF matrix:\n", drv.results.mdl(gce.ResultTypes.LODF).to_df())
+
+# 4. Fast time-series linear screening (if grid has time_profile)
+if grid.time_profile is not None:
+    ts_drv = gce.LinearAnalysisTimeSeriesDriver(grid=grid)
+    ts_drv.run()
+    print("Time-series branch flows shape:", ts_drv.results.Sf.shape)
+    print("Time-series loading shape:", ts_drv.results.loading.shape)
+```
+
+#### Step 4 — Interpreting Linear Analysis Results
+- **PTDF (`ResultTypes.PTDF`)**: Values close to $\pm 1.0$ mean nearly 100% of a bus-to-slack transfer flows through that branch; values near $0$ indicate negligible sensitivity.
+- **LODF (`ResultTypes.LODF`)**: Entry $(k, \ell)$ shows the share of branch $\ell$'s pre-outage flow that shifts to branch $k$ if branch $\ell$ trips. Large positive/negative LODFs identify critical $N-1$ parallel corridors.
+- **`Pf` & `loading`**: Lossless active-power branch flows and per-unit loading against thermal limits. Remember that `Pbus` reflects the slack-balanced effective injections $P^{\text{eff}}$ when `distribute_slack=True`.
+
+---
+
 ## Interpretation Notes
 
 - Large PTDF absolute values indicate strong sensitivity of a branch to injections at a bus.

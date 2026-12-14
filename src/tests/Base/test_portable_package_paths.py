@@ -65,7 +65,7 @@ def _non_portable_entries(root: Traversable, label: str) -> List[str]:
     return sorted(found)
 
 
-@pytest.mark.parametrize("package", ("VeraGridEngine", "VeraGrid", "VeraGridMcp", "VeraGridServer", "VeraGridWeb", "tests"))
+@pytest.mark.parametrize("package", ("VeraGridEngine", "VeraGrid", "VeraGridServer", "VeraGridWeb", "tests"))
 def test_packages_have_portable_entry_names(package: str) -> None:
     """
     Every file and folder name in the package can be created on Windows.

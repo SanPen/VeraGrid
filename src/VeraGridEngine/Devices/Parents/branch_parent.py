@@ -403,12 +403,13 @@ class BranchParent(DynamicDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a active_prof')
 
-    def get_active_at(self, t: int | None) -> float:
+    def get_active_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return get_at(self.active, self.active_prof, t)
+        return get_at(self.active, self.active_prof, t, scn_idx)
 
     @property
     def rate_prof(self) -> ProfileFloat:
@@ -427,12 +428,12 @@ class BranchParent(DynamicDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a rate_prof')
 
-    def get_rate_at(self, t: int | None) -> float:
+    def get_rate_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.rate, self.rate_prof, t)
+        return get_at(self.rate, self.rate_prof, t, scn_idx)
 
     @property
     def contingency_factor_prof(self) -> ProfileFloat:
@@ -451,12 +452,12 @@ class BranchParent(DynamicDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a contingency_factor_prof')
 
-    def get_contingency_factor_at(self, t: int | None) -> float:
+    def get_contingency_factor_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.contingency_factor, self.contingency_factor_prof, t)
+        return get_at(self.contingency_factor, self.contingency_factor_prof, t, scn_idx)
 
     @property
     def protection_rating_factor_prof(self) -> ProfileFloat:
@@ -475,12 +476,12 @@ class BranchParent(DynamicDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a protection_rating_factor_prof')
 
-    def get_protection_rating_factor_at(self, t: int | None) -> float:
+    def get_protection_rating_factor_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.protection_rating_factor, self.protection_rating_factor_prof, t)
+        return get_at(self.protection_rating_factor, self.protection_rating_factor_prof, t, scn_idx)
 
     @property
     def Cost_prof(self) -> ProfileFloat:
@@ -499,12 +500,12 @@ class BranchParent(DynamicDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Cost_prof')
 
-    def get_Cost_at(self, t: int | None) -> float:
+    def get_Cost_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Cost, self.Cost_prof, t)
+        return get_at(self.Cost, self.Cost_prof, t, scn_idx)
 
     @property
     def temp_oper_prof(self) -> ProfileFloat:
@@ -523,12 +524,12 @@ class BranchParent(DynamicDevice):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a temp_oper_prof')
 
-    def get_temp_oper_at(self, t: int | None) -> float:
+    def get_temp_oper_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.temp_oper, self._temp_oper_prof, t)
+        return get_at(self.temp_oper, self._temp_oper_prof, t, scn_idx)
 
     @property
     def design_rate(self):

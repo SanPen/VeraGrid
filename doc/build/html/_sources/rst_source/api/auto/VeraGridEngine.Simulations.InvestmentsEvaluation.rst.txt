@@ -7,6 +7,7 @@ Subpackages
 .. toctree::
    :maxdepth: 4
 
+   VeraGridEngine.Simulations.InvestmentsEvaluation.CandidateGeneration
    VeraGridEngine.Simulations.InvestmentsEvaluation.Methods
    VeraGridEngine.Simulations.InvestmentsEvaluation.Problems
 

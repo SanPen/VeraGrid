@@ -67,7 +67,10 @@ def test_dgs_v2_first_rms_step_is_finite_and_converged() -> None:
             warning_messages.append(log_entry.msg)
         else:
             pass
-    assert warning_messages == list()
+    # The fixture's external grids are PV (no SL bus), so the importer must
+    # announce the PV-promotion fallback exactly once; any other warning is a
+    # regression of the V2 import contract.
+    assert warning_messages == ["DGS case declares no active AC reference; using PV promotion."]
     assert len(grid.buses) == 10
     assert len(grid.get_vsc()) == 2
     vsc: VSC
@@ -86,14 +89,20 @@ def test_dgs_v2_first_rms_step_is_finite_and_converged() -> None:
     master_blocks: list[Block] = master_models[0].get_all_blocks()
     phase_meters: list[Block] = list(block for block in master_blocks if block.name == "Phase meter 266")
     assert len(phase_meters) == 1
-    assert set(variable.name for variable in phase_meters[0].out_vars) == set(("cosphi", "sinphi"))
+    assert set(variable.name for variable in phase_meters[0].out_vars) == set((
+        "cosphi_Phase meter 266",
+        "sinphi_Phase meter 266",
+    ))
     phase_output_uids: set[int] = set(variable.uid for variable in phase_meters[0].out_vars)
-    # Native converter physics lives on the assembled root; the coordinate
-    # transform remains a controller child. Both must use the same meter outputs.
+    # Native converter physics is the first child of the model root, beside the
+    # controller children such as the coordinate transform. Both must use the
+    # same meter outputs.
+    converter_physics: Block = master_models[0].children[0]
+    assert len(converter_physics.children) == 0
     transforms: list[Block] = list(block for block in master_blocks if block.name == "Vxy_To_dqFrame")
     assert len(transforms) == 1
     consumer: Block
-    for consumer in (transforms[0], master_models[0]):
+    for consumer in (transforms[0], converter_physics):
         consumed_uids: set[int] = set()
         equations: list[Expr]
         equation: Expr
@@ -113,6 +122,7 @@ def test_dgs_v2_first_rms_step_is_finite_and_converged() -> None:
     power_flow_results: PowerFlowResults = gce.power_flow(
         grid=grid,
         options=power_flow_options,
+        scn_idx=0,
     )
     assert power_flow_results.converged
     assert np.all(np.isfinite(power_flow_results.voltage))
@@ -166,7 +176,8 @@ def test_dgs_v2_first_rms_step_is_finite_and_converged() -> None:
     assert inductance_owner is not dc_cable.rms_model
     assert inductance_declaration_count == 1
     assert problem.event_params_init_dict[inductance_parameter.uid] == 0.05
-    assert len(problem._external_time_uids) == 3
+    # Both converters have active and reactive power controllers that reference glob_time.
+    assert len(problem._external_time_uids) == 4
     problem.set_events_group(
         rms_events_group=RmsEventsGroup(name="Nuactis V2 directed step")
     )

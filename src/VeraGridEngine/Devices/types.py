@@ -13,6 +13,12 @@ from VeraGridEngine.Devices.Fluid import *
 from VeraGridEngine.Devices.measurement import *
 from VeraGridEngine.Devices.Dynamic import *
 from VeraGridEngine.Devices.Events import *
+from VeraGridEngine.Devices.Protection.relay_device import OvercurrentRelayDevice
+from VeraGridEngine.Devices.Protection.fuse import FuseDevice
+from VeraGridEngine.Devices.Protection.recloser import RecloserDevice
+from VeraGridEngine.Devices.Protection.coordination_pair import ProtectionCoordinationPair
+from VeraGridEngine.Devices.Protection.sequence_case import ProtectionSequenceCase, ProtectionDeviceGroup, ProtectionGroupMember
+from VeraGridEngine.Devices.Profiles.scenario import StochasticScenario
 
 INJECTION_DEVICE_TYPES = Union[
     Generator,
@@ -23,6 +29,9 @@ INJECTION_DEVICE_TYPES = Union[
     Shunt,
     ControllableShunt,
     CurrentInjection,
+    STATCOM,
+    SVC,
+    SynchronousCompensator,
     # FluidP2x,
     # FluidTurbine,
     # FluidPump
@@ -34,7 +43,11 @@ BRANCH_TYPES = Union[
     Transformer2W,
     HvdcLine,
     VSC,
+    LCC,
     UPFC,
+    TCSC,
+    SSSC,
+    IPFC,
     Winding,
     Switch,
     SeriesReactance
@@ -62,14 +75,16 @@ AREA_TYPES = Union[
     Community,
     Municipality,
     Area,
-    Zone
+    Zone,
+    BiddingZone
 ]
 
 SUBSTATION_TYPES = Union[
     Substation,
     Bus,
     BusBar,
-    VoltageLevel
+    VoltageLevel,
+    VoltageLevelTemplate
 ]
 
 # MEASUREMENT_TYPES = Union[
@@ -85,6 +100,7 @@ SUBSTATION_TYPES = Union[
 
 
 ALL_DEV_TYPES = Union[
+    StochasticScenario,
     INJECTION_DEVICE_TYPES,
     BRANCH_TYPES,
     FLUID_TYPES,
@@ -115,6 +131,9 @@ ALL_DEV_TYPES = Union[
     RemedialAction,
     RemedialActionGroup,
     Technology,
+    TechnologyGroup,
+    AncillaryService,
+    AncillaryServiceOffer,
     Owner,
     UndergroundLineType,
     DcCableType,
@@ -127,6 +146,13 @@ ALL_DEV_TYPES = Union[
     RmsEvent,
     RmsEventsGroup,
     ShortCircuitEvent,
+    OvercurrentRelayDevice,
+    FuseDevice,
+    RecloserDevice,
+    ProtectionCoordinationPair,
+    ProtectionSequenceCase,
+    ProtectionDeviceGroup,
+    ProtectionGroupMember,
     IfMeasurement,
     ItMeasurement,
     QfMeasurement,
@@ -143,7 +169,7 @@ ALL_DEV_TYPES = Union[
 
 CONNECTION_TYPE = Union[Bus, None]
 
-ASSOCIATION_TYPES = Union[Fuel, Technology, EmissionGas, Owner]
+ASSOCIATION_TYPES = Union[Fuel, Technology, AncillaryService, EmissionGas, Owner, StochasticScenario]
 
 # this is the data type of the VeraGrid Json
 VERAGRID_FILE_TYPE = Dict[str, Union[str, float, pd.DataFrame, Dict[str, Any], List[Dict[str, Any]]]]

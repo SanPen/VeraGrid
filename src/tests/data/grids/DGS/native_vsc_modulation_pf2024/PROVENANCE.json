@@ -1,0 +1,48 @@
+{
+  "purpose": "Native VSC modulation exports, manifest, export provenance and equation oracle so src/tests never reads trunk/.",
+  "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_modulation_pf2024",
+  "source_commit": "aa04a9f540 (PabloDJ, 2026-11-11, Improve native DGS VSC and BESS contracts)",
+  "read_by": [
+    "FileFormats/PowerFactory/test_dgs_vsc_modulation_modes.py"
+  ],
+  "native_bytes_unmodified": true,
+  "excluded": "Files not read by these tests stay in trunk/; no IP-restricted data.",
+  "files": [
+    {
+      "file": "manifest.json",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_modulation_pf2024/manifest.json",
+      "bytes": 1297,
+      "sha256": "1eb8945df7ffc571bb380fccd35886f6f052dcd7ac26f9b6980bf2d935a6451b"
+    },
+    {
+      "file": "native_modulation_provenance.json",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_modulation_pf2024/native_modulation_provenance.json",
+      "bytes": 725940,
+      "sha256": "adfb6dc25704e3c29afceb0252ef2c38dd1a4b572430b7ce3ea77e1880c6770a"
+    },
+    {
+      "file": "native_equation_oracle_20261110.json",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_modulation_pf2024/native_equation_oracle_20261110.json",
+      "bytes": 6840,
+      "sha256": "478e995ef286b475ab12aac91cc4bc1592ef5a07ed0dab0a2bc9e997fdb4b366"
+    },
+    {
+      "file": "vsc_two_level_mod_variant_1.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_modulation_pf2024/vsc_two_level_mod_variant_1.dgs",
+      "bytes": 1187299,
+      "sha256": "b0fdab1b74015680d0089f8546e3af7d7d169f6c4cfd4872a1c38674d64a18c6"
+    },
+    {
+      "file": "vsc_two_level_mod_baseline.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_modulation_pf2024/vsc_two_level_mod_baseline.dgs",
+      "bytes": 1187299,
+      "sha256": "ea9e4cecf4a845c14a1351dff1a20d6556dc785bc9a36a02d98f422c407a6400"
+    },
+    {
+      "file": "vsc_two_level_mod_variant_2.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_modulation_pf2024/vsc_two_level_mod_variant_2.dgs",
+      "bytes": 1187868,
+      "sha256": "bc05a0879bce179ee8b789fb86025c2b3e2026ee446ad649b3d628d75bf9b6dc"
+    }
+  ]
+}

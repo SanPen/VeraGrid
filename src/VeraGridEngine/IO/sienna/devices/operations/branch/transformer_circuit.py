@@ -18,6 +18,16 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective import SiennaTransformerControlObjective
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.impedance_unit_basis import parse_sienna_impedance_unit_basis
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import parse_sienna_operational_flow_limit
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
+from VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective import parse_sienna_transformer_control_objective
+from VeraGridEngine.IO.sienna.devices.core.common.impedance_unit_basis import sienna_impedance_unit_basis_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import sienna_operational_flow_limit_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
+from VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective import sienna_transformer_control_objective_to_json
 
 class SiennaTransformerCircuit(SiennaSchemaModel):
     """Expose every declared TransformerCircuit property through fixed slots."""
@@ -64,11 +74,6 @@ def parse_sienna_transformer_circuit(data: dict[str, Any]) -> SiennaTransformerC
     :return: Typed TransformerCircuit object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.impedance_unit_basis import parse_sienna_impedance_unit_basis
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
-    from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import parse_sienna_operational_flow_limit
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
-    from VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective import parse_sienna_transformer_control_objective
     return SiennaTransformerCircuit(id=get_required_value(data, 'id', 'TransformerCircuit'), available=get_required_value(data, 'available', 'TransformerCircuit'), arc=get_required_value(data, 'arc', 'TransformerCircuit'), tap=data.get('tap', None), alpha=data.get('alpha', None), parameter_units=None if data.get('parameter_units', None) is None else parse_sienna_impedance_unit_basis(data.get('parameter_units', None)), r=data.get('r', None), x=data.get('x', None), control_objective=None if data.get('control_objective', None) is None else parse_sienna_transformer_control_objective(data.get('control_objective', None)), regulated_bus_number=data.get('regulated_bus_number', None), tap_ratio_limits=None if data.get('tap_ratio_limits', None) is None else parse_sienna_min_max(data.get('tap_ratio_limits', None)), phase_angle_limits=None if data.get('phase_angle_limits', None) is None else parse_sienna_min_max(data.get('phase_angle_limits', None)), controlled_voltage_limits=None if data.get('controlled_voltage_limits', None) is None else parse_sienna_min_max(data.get('controlled_voltage_limits', None)), controlled_reactive_power_flow_limits=None if data.get('controlled_reactive_power_flow_limits', None) is None else parse_sienna_min_max(data.get('controlled_reactive_power_flow_limits', None)), controlled_active_power_flow_limits=None if data.get('controlled_active_power_flow_limits', None) is None else parse_sienna_min_max(data.get('controlled_active_power_flow_limits', None)), number_of_tap_positions=data.get('number_of_tap_positions', None), rating=get_required_value(data, 'rating', 'TransformerCircuit'), rating_b=data.get('rating_b', None), rating_c=data.get('rating_c', None), operational_flow_limit=None if data.get('operational_flow_limit', None) is None else parse_sienna_operational_flow_limit(data.get('operational_flow_limit', None)), active_power_flow=data.get('active_power_flow', None), reactive_power_flow=data.get('reactive_power_flow', None), base_power=data.get('base_power', None), power_units=parse_sienna_unit_system(get_required_value(data, 'power_units', 'TransformerCircuit')), base_voltage_primary=data.get('base_voltage_primary', None), base_voltage_secondary=data.get('base_voltage_secondary', None))
 
 def sienna_transformer_circuit_to_json(value: SiennaTransformerCircuit) -> dict[str, Any]:
@@ -77,9 +82,4 @@ def sienna_transformer_circuit_to_json(value: SiennaTransformerCircuit) -> dict[
     :param value: Typed TransformerCircuit object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.impedance_unit_basis import sienna_impedance_unit_basis_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.operational_flow_limit import sienna_operational_flow_limit_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
-    from VeraGridEngine.IO.sienna.devices.operations.common.transformer_control_objective import sienna_transformer_control_objective_to_json
     return {'id': value.id, 'available': value.available, 'arc': value.arc, 'tap': value.tap, 'alpha': value.alpha, 'parameter_units': None if value.parameter_units is None else sienna_impedance_unit_basis_to_json(value.parameter_units), 'r': value.r, 'x': value.x, 'control_objective': None if value.control_objective is None else sienna_transformer_control_objective_to_json(value.control_objective), 'regulated_bus_number': value.regulated_bus_number, 'tap_ratio_limits': None if value.tap_ratio_limits is None else sienna_min_max_to_json(value.tap_ratio_limits), 'phase_angle_limits': None if value.phase_angle_limits is None else sienna_min_max_to_json(value.phase_angle_limits), 'controlled_voltage_limits': None if value.controlled_voltage_limits is None else sienna_min_max_to_json(value.controlled_voltage_limits), 'controlled_reactive_power_flow_limits': None if value.controlled_reactive_power_flow_limits is None else sienna_min_max_to_json(value.controlled_reactive_power_flow_limits), 'controlled_active_power_flow_limits': None if value.controlled_active_power_flow_limits is None else sienna_min_max_to_json(value.controlled_active_power_flow_limits), 'number_of_tap_positions': value.number_of_tap_positions, 'rating': value.rating, 'rating_b': value.rating_b, 'rating_c': value.rating_c, 'operational_flow_limit': None if value.operational_flow_limit is None else sienna_operational_flow_limit_to_json(value.operational_flow_limit), 'active_power_flow': value.active_power_flow, 'reactive_power_flow': value.reactive_power_flow, 'base_power': value.base_power, 'power_units': sienna_unit_system_to_json(value.power_units), 'base_voltage_primary': value.base_voltage_primary, 'base_voltage_secondary': value.base_voltage_secondary}

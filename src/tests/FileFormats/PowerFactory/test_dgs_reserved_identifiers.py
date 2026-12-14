@@ -4,13 +4,18 @@
 # SPDX-License-Identifier: MPL-2.0
 """Keep DSL identifiers distinct from Python keywords, functions and aliases."""
 
+from VeraGridEngine.IO.dgs.devices.dgs_circuit import DgsCircuit
+from VeraGridEngine.IO.dgs.parser.blocks.dgs_to_blocks import DgsExpressionParser, ParsedDgsBlockDefinition, parse_dgs_block_definitions_from_circuit
+
+
+
 import math
 
 import pytest
 
-from VeraGridEngine.IO.dgs.dgs_circuit import DgsCircuit
-from VeraGridEngine.IO.dgs.dgs_objects import BlkDef
-from VeraGridEngine.IO.dgs.dgs_to_blocks import DgsExpressionParser, ParsedDgsBlockDefinition, parse_dgs_block_definitions_from_circuit
+
+import VeraGridEngine.IO.dgs.devices as dgs_dev
+
 from VeraGridEngine.Utils.Symbolic.symbolic import Expr, Var
 
 
@@ -34,7 +39,7 @@ def test_lpf_derivative_accepts_an_input_named_in() -> None:
 
     :return: None.
     """
-    definition: BlkDef = BlkDef()
+    definition: dgs_dev.BlkDef = dgs_dev.BlkDef()
     definition.ID = '13'
     definition.loc_name = 'LPF'
     definition.inputs = list(('in',))

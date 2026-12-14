@@ -15,7 +15,6 @@ from VeraGridEngine.IO.fmu.CosimulationInterface.validate import simulate_fmu_wi
 
 def export_and_validate_pilot(
     pilot_name: str,
-    *,
     output_dir: str | Path,
     target_platform: TargetPlatform | None = None,
 ) -> dict[str, object]:

@@ -27,6 +27,7 @@ def test_linear_analysis_ts_driver_simplified_compilation_matches_full_compilati
         options=opts,
         time_indices=time_idx,
         simplified_compilation=True,
+        scn_idx=0,
     )
     drv_fast.run()
 
@@ -35,6 +36,7 @@ def test_linear_analysis_ts_driver_simplified_compilation_matches_full_compilati
         options=opts,
         time_indices=time_idx,
         simplified_compilation=False,
+        scn_idx=0,
     )
     drv_full.run()
 

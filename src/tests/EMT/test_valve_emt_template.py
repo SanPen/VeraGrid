@@ -15,8 +15,8 @@ from VeraGridEngine.Simulations.EMT.problems.emt_problem_dae import EmtProblemDa
 from VeraGridEngine.Simulations.EMT.problems.emt_problem_template import EmtProblemTemplate
 from VeraGridEngine.Simulations.EMT.solvers.jit_symbolic_solver import BoundaryUpdateWrapper, JitSymbolicSolver
 from VeraGridEngine.Simulations.PowerFlow.power_flow_driver import PowerFlowOptions
-from VeraGridEngine.Simulations.PowerFlow3ph.power_flow_driver_3ph import PowerFlowDriver3Ph
 from VeraGridEngine.Simulations.PowerFlow.power_flow_results import PowerFlowResults
+from VeraGridEngine.Simulations.PowerFlow3ph.power_flow_driver_3ph import PowerFlowDriver3Ph
 from VeraGridEngine.Templates.Emt.buses.bus_emt_template import get_bus_emt_template
 from VeraGridEngine.Templates.Emt.dc_line.dc_line_emt_template import get_dc_line_emt_template
 from VeraGridEngine.Templates.Emt.dc_line.dc_load_emt_template import get_dc_load_emt_template
@@ -455,54 +455,6 @@ def _build_default_emt_options() -> gce.EmtOptions:
     )
 
 
-def _run_power_flow(grid: gce.MultiCircuit) -> Tuple[object, object]:
-    """
-    Run the balanced and three-phase PF used to seed EMT initialization.
-
-    :param grid: Circuit under test.
-    :return: Tuple ``(pf_results, pf_results_3ph)``.
-    """
-    pf_options: PowerFlowOptions = PowerFlowOptions(
-        solver_type=SolverType.NR,
-        verbose=False,
-        retry_with_other_methods=True,
-        max_iter=100,
-        tolerance=1e-6,
-        control_q=True,
-        control_taps_modules=False,
-        control_taps_phase=False,
-        orthogonalize_controls=False,
-    )
-    pf_results: object = gce.power_flow(grid=grid, options=pf_options)
-
-    pf_options_3ph: PowerFlowOptions = PowerFlowOptions(
-        solver_type=SolverType.NR,
-        retry_with_other_methods=False,
-        verbose=0,
-        initialize_with_existing_solution=True,
-        tolerance=1e-6,
-        max_iter=25,
-        control_q=False,
-        control_taps_modules=True,
-        control_taps_phase=True,
-        control_remote_voltage=True,
-        orthogonalize_controls=True,
-        apply_temperature_correction=True,
-        branch_impedance_tolerance_mode=gce.BranchImpedanceMode.Specified,
-        distributed_slack=False,
-        ignore_single_node_islands=False,
-        trust_radius=1.0,
-        backtracking_parameter=0.05,
-        use_stored_guess=False,
-        initialize_angles=False,
-        generate_report=False,
-    )
-    power_flow_3ph: PowerFlowDriver3Ph = PowerFlowDriver3Ph(grid, pf_options_3ph)
-    power_flow_3ph.run()
-    pf_results_3ph: object = power_flow_3ph.results
-    return pf_results, pf_results_3ph
-
-
 def _run_balanced_power_flow(grid: gce.MultiCircuit) -> PowerFlowResults:
     """
     Run only the balanced PF used by the lightweight runtime valve/DC-line tests.
@@ -521,7 +473,7 @@ def _run_balanced_power_flow(grid: gce.MultiCircuit) -> PowerFlowResults:
         control_taps_phase=False,
         orthogonalize_controls=False,
     )
-    return gce.power_flow(grid=grid, options=pf_options)
+    return gce.power_flow(grid=grid, options=pf_options, scn_idx=0)
 
 
 def _find_var_in_block_by_name(name: str, block: Block) -> Var | None:
@@ -1170,7 +1122,11 @@ def test_valve_template_initializes_mode_from_dc_power_flow_seed() -> None:
     for bus in grid.buses:
         get_bus_emt_template(grid, bus)
 
-    pf_results, pf_results_3ph = _run_power_flow(grid)
+    pf_results = _run_balanced_power_flow(grid)
+    power_flow_3ph: PowerFlowDriver3Ph = PowerFlowDriver3Ph(
+        grid, PowerFlowOptions(tolerance=1e-8, control_q=False, retry_with_other_methods=False))
+    power_flow_3ph.run()
+    assert power_flow_3ph.results.converged
 
     gen_mdl = get_generator_thevenin_rl_emt_template_with_ref(vf=grid.var_factory).block
     vsc_mdl = get_emt_ideal_converter(vf=grid.var_factory, name=vsc.name).block
@@ -1193,7 +1149,7 @@ def test_valve_template_initializes_mode_from_dc_power_flow_seed() -> None:
         grid=grid,
         options=_build_default_emt_options(),
         pf_results=pf_results,
-        pf_results_3ph=pf_results_3ph,
+        pf_results_3ph=power_flow_3ph.results,
     )
 
     mode_idx: int = _get_runtime_param_index_by_name(problem, "path_mode")

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Utils.Symbolic.dynamic_connection_intent &mdash; VeraGrid 6.7.12 documentation</title>
+  <title>VeraGridEngine.Utils.Symbolic.dynamic_connection_intent &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=b2832fc1"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -111,77 +111,15 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">TYPE_CHECKING</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarPowerFlowReferenceType</span>
 
-
-<div class="viewcode-block" id="ConnectionIntentVariable">
-<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.dynamic_connection_intent.ConnectionIntentVariable">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">ConnectionIntentVariable</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Expose the immutable variable identity required by intent parsing."""</span>
-
-    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">non_mutable_uid</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return the stable symbolic variable identifier.</span>
-
-<span class="sd">        :return: Stable variable identifier.</span>
-<span class="sd">        """</span>
-        <span class="o">...</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">ref</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VarPowerFlowReferenceType</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return the semantic power-flow reference carried by the variable.</span>
-
-<span class="sd">        :return: Semantic variable reference or ``None`` when it has none.</span>
-<span class="sd">        """</span>
-        <span class="o">...</span></div>
-
-
-
-<div class="viewcode-block" id="ConnectionIntentBlock">
-<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.dynamic_connection_intent.ConnectionIntentBlock">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">ConnectionIntentBlock</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Expose the bounded block structure required by intent parsing."""</span>
-
-    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">uid</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return the block identifier.</span>
-
-<span class="sd">        :return: Stable block identifier.</span>
-<span class="sd">        """</span>
-        <span class="o">...</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">in_vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ConnectionIntentVariable</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Return the block input variables.</span>
-
-<span class="sd">        :return: Ordered input variables.</span>
-<span class="sd">        """</span>
-        <span class="o">...</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">out_vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ConnectionIntentVariable</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Return the block output variables.</span>
-
-<span class="sd">        :return: Ordered output variables.</span>
-<span class="sd">        """</span>
-        <span class="o">...</span>
-
-<div class="viewcode-block" id="ConnectionIntentBlock.get_all_blocks">
-<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.dynamic_connection_intent.ConnectionIntentBlock.get_all_blocks">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_all_blocks</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="s2">"ConnectionIntentBlock"</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Return this block and its bounded descendants.</span>
-
-<span class="sd">        :return: Ordered block traversal.</span>
-<span class="sd">        """</span>
-        <span class="o">...</span></div>
-</div>
-
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Var</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">pass</span>
 
 
 <div class="viewcode-block" id="DynamicConnectionIntentOrigin">
@@ -417,7 +355,7 @@
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_parse_origin</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicConnectionIntentOrigin</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_origin</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicConnectionIntentOrigin</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Parse one persisted origin without exposing strings to runtime code.</span>
 
@@ -434,14 +372,14 @@
     <span class="k">return</span> <span class="n">result</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_parse_direction</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">DynamicConnectionIntentDirection</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_direction</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">DynamicConnectionIntentDirection</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Parse the current direction field or its legacy equivalents.</span>
 
 <span class="sd">    :param data: Persisted intent fields.</span>
 <span class="sd">    :return: Parsed direction or ``None`` when invalid.</span>
 <span class="sd">    """</span>
-    <span class="n">direction_value</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"direction"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">direction_value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"direction"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
     <span class="c1"># The internal legacy direction is authoritative because old branch files</span>
     <span class="c1"># could persist an incorrect graphical root direction.</span>
@@ -462,7 +400,7 @@
     <span class="k">return</span> <span class="n">result</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_parse_root_reference</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VarPowerFlowReferenceType</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_root_reference</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VarPowerFlowReferenceType</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Parse one persisted root reference.</span>
 
@@ -479,8 +417,8 @@
     <span class="k">return</span> <span class="n">result</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_find_internal_block</span><span class="p">(</span><span class="n">root_block</span><span class="p">:</span> <span class="n">ConnectionIntentBlock</span><span class="p">,</span>
-                         <span class="n">internal_block_uid</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConnectionIntentBlock</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_find_internal_block</span><span class="p">(</span><span class="n">root_block</span><span class="p">:</span> <span class="s2">"Block"</span><span class="p">,</span>
+                         <span class="n">internal_block_uid</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Block"</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Locate the internal block referenced by one intent.</span>
 
@@ -488,7 +426,7 @@
 <span class="sd">    :param internal_block_uid: Persisted child block UID.</span>
 <span class="sd">    :return: Matching block or ``None`` when absent.</span>
 <span class="sd">    """</span>
-    <span class="n">candidate_block</span><span class="p">:</span> <span class="n">ConnectionIntentBlock</span>
+    <span class="n">candidate_block</span><span class="p">:</span> <span class="n">Block</span>
 
     <span class="k">for</span> <span class="n">candidate_block</span> <span class="ow">in</span> <span class="n">root_block</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">():</span>
         <span class="k">if</span> <span class="n">candidate_block</span><span class="o">.</span><span class="n">uid</span> <span class="o">==</span> <span class="n">internal_block_uid</span><span class="p">:</span>
@@ -499,8 +437,8 @@
     <span class="k">return</span> <span class="kc">None</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_resolve_internal_variable_uid</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
-                                   <span class="n">internal_block</span><span class="p">:</span> <span class="n">ConnectionIntentBlock</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_resolve_internal_variable_uid</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span>
+                                   <span class="n">internal_block</span><span class="p">:</span> <span class="s2">"Block"</span><span class="p">,</span>
                                    <span class="n">direction</span><span class="p">:</span> <span class="n">DynamicConnectionIntentDirection</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Resolve the stable variable UID, including the legacy positional format.</span>
@@ -510,10 +448,10 @@
 <span class="sd">    :param direction: Connection direction.</span>
 <span class="sd">    :return: Non-mutable variable UID or ``None`` when the reference is invalid.</span>
 <span class="sd">    """</span>
-    <span class="n">variable_uid_value</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"internal_variable_uid"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="n">port_index_value</span><span class="p">:</span> <span class="nb">object</span>
-    <span class="n">variables</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ConnectionIntentVariable</span><span class="p">]</span>
-    <span class="n">candidate_var</span><span class="p">:</span> <span class="n">ConnectionIntentVariable</span>
+    <span class="n">variable_uid_value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"internal_variable_uid"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">port_index_value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span>
+    <span class="n">candidate_var</span><span class="p">:</span> <span class="n">Var</span>
 
     <span class="k">if</span> <span class="n">direction</span> <span class="o">==</span> <span class="n">DynamicConnectionIntentDirection</span><span class="o">.</span><span class="n">INPUT</span><span class="p">:</span>
         <span class="n">variables</span> <span class="o">=</span> <span class="n">internal_block</span><span class="o">.</span><span class="n">in_vars</span>
@@ -543,7 +481,7 @@
 <div class="viewcode-block" id="reconcile_dynamic_connection_intent_target">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.dynamic_connection_intent.reconcile_dynamic_connection_intent_target">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">reconcile_dynamic_connection_intent_target</span><span class="p">(</span><span class="n">intent</span><span class="p">:</span> <span class="n">DynamicConnectionIntent</span><span class="p">,</span>
-                                               <span class="n">root_block</span><span class="p">:</span> <span class="n">ConnectionIntentBlock</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+                                               <span class="n">root_block</span><span class="p">:</span> <span class="s2">"Block"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Resolve an intent against a current internal target when possible.</span>
 
 <span class="sd">    Root-interface availability is deliberately not part of this check. An</span>
@@ -555,13 +493,13 @@
 <span class="sd">    :param root_block: Root block that owns the intent collection.</span>
 <span class="sd">    :return: ``True`` when the internal block and direction-specific variable exist.</span>
 <span class="sd">    """</span>
-    <span class="n">internal_block</span><span class="p">:</span> <span class="n">ConnectionIntentBlock</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">_find_internal_block</span><span class="p">(</span>
+    <span class="n">internal_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">_find_internal_block</span><span class="p">(</span>
         <span class="n">root_block</span><span class="o">=</span><span class="n">root_block</span><span class="p">,</span>
         <span class="n">internal_block_uid</span><span class="o">=</span><span class="n">intent</span><span class="o">.</span><span class="n">get_internal_block_uid</span><span class="p">(),</span>
     <span class="p">)</span>
-    <span class="n">variables</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ConnectionIntentVariable</span><span class="p">]</span>
-    <span class="n">candidate_var</span><span class="p">:</span> <span class="n">ConnectionIntentVariable</span>
-    <span class="n">matching_reference_var</span><span class="p">:</span> <span class="n">ConnectionIntentVariable</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span>
+    <span class="n">candidate_var</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="n">matching_reference_var</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">matching_reference_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
 
     <span class="k">if</span> <span class="n">internal_block</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -599,8 +537,8 @@
 
 <div class="viewcode-block" id="is_legacy_suppressed_connection_intent_tombstone">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.dynamic_connection_intent.is_legacy_suppressed_connection_intent_tombstone">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">is_legacy_suppressed_connection_intent_tombstone</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
-                                                     <span class="n">root_block</span><span class="p">:</span> <span class="n">ConnectionIntentBlock</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_legacy_suppressed_connection_intent_tombstone</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span>
+                                                     <span class="n">root_block</span><span class="p">:</span> <span class="s2">"Block"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Recognize a valid old suppression record whose internal target was deleted.</span>
 
 <span class="sd">    Earlier editors retained suppression records after replacing an internal</span>
@@ -615,11 +553,11 @@
     <span class="n">origin</span><span class="p">:</span> <span class="n">DynamicConnectionIntentOrigin</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">_parse_origin</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"origin"</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
     <span class="n">direction</span><span class="p">:</span> <span class="n">DynamicConnectionIntentDirection</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">_parse_direction</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">)</span>
     <span class="n">root_reference</span><span class="p">:</span> <span class="n">VarPowerFlowReferenceType</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">_parse_root_reference</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"root_ref"</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
-    <span class="n">internal_block_uid_value</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"internal_block_uid"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="n">internal_variable_uid_value</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"internal_variable_uid"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="n">internal_port_index_value</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"internal_port_index"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="n">suppressed_value</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"suppressed"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
-    <span class="n">internal_block</span><span class="p">:</span> <span class="n">ConnectionIntentBlock</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">internal_block_uid_value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"internal_block_uid"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">internal_variable_uid_value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"internal_variable_uid"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">internal_port_index_value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"internal_port_index"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">suppressed_value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"suppressed"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+    <span class="n">internal_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">|</span> <span class="kc">None</span>
     <span class="n">internal_variable_uid</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span>
     <span class="n">has_stable_variable_reference</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
         <span class="nb">isinstance</span><span class="p">(</span><span class="n">internal_variable_uid_value</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
@@ -665,8 +603,8 @@
 
 <div class="viewcode-block" id="dynamic_connection_intent_from_dict">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.dynamic_connection_intent.dynamic_connection_intent_from_dict">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">dynamic_connection_intent_from_dict</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
-                                        <span class="n">root_block</span><span class="p">:</span> <span class="n">ConnectionIntentBlock</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicConnectionIntent</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dynamic_connection_intent_from_dict</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span>
+                                        <span class="n">root_block</span><span class="p">:</span> <span class="s2">"Block"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicConnectionIntent</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Build one typed intent from current or legacy persisted fields.</span>
 
@@ -677,9 +615,9 @@
     <span class="n">origin</span><span class="p">:</span> <span class="n">DynamicConnectionIntentOrigin</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">_parse_origin</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"origin"</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
     <span class="n">direction</span><span class="p">:</span> <span class="n">DynamicConnectionIntentDirection</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">_parse_direction</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">)</span>
     <span class="n">root_reference</span><span class="p">:</span> <span class="n">VarPowerFlowReferenceType</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">_parse_root_reference</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"root_ref"</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
-    <span class="n">internal_block_uid_value</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"internal_block_uid"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="n">suppressed_value</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"suppressed"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
-    <span class="n">internal_block</span><span class="p">:</span> <span class="n">ConnectionIntentBlock</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">internal_block_uid_value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"internal_block_uid"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">suppressed_value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"suppressed"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+    <span class="n">internal_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">|</span> <span class="kc">None</span>
     <span class="n">internal_variable_uid</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span>
 
     <span class="k">if</span> <span class="n">origin</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">direction</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">root_reference</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>

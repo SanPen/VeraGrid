@@ -315,15 +315,13 @@ class MapLineSegment(QGraphicsLineItem):
         # Check if a substation is selected
         has_substation = False
         substation_counter = 0
-        line_counter = 0
+        line_counter: int = len(self.editor.get_selected_line_segments_tuple())
 
         for graphic_obj in self.editor.get_selected():
             if isinstance(graphic_obj, GenericDiagramWidget):
                 if graphic_obj.api_object.device_type == DeviceType.SubstationDevice:
                     has_substation = True
                     substation_counter += 1
-                elif graphic_obj.api_object.device_type == DeviceType.LineDevice:
-                    line_counter += 1
                 else:
                     pass
             else:

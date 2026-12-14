@@ -18,7 +18,7 @@ from VeraGridEngine.Utils.Symbolic.diagnostic import (
     maybe_check_index1,
 )
 from VeraGridEngine.Utils.Symbolic.symbolic import BinOp, Const, Expr, Func, UnOp, Var
-from VeraGridEngine.Utils.Symbolic.jit_compiler import EagerEquationCompiler, _fingerprint_codegen_expr
+from VeraGridEngine.Utils.Symbolic.jit_compiler import EagerEquationCompiler, fingerprint_codegen_expr
 from VeraGridEngine.Simulations.EMT.problems.emt_problem_template import EmtProblemTemplate
 from VeraGridEngine.Simulations.EMT.solvers.StructuralVectorizedSolver import (
     StructuralVectorizedSolver,
@@ -649,7 +649,8 @@ def test_structural_backends_separate_derivative_and_value_residuals(
                 verbose=False, auto_build=True,
             )
             assert solver._residual_assembler is not None
-            assert len(solver._residual_assembler._kernel_specs) == 2
+            assert len(solver._residual_assembler.get_assembly().get_templates()) == 2
+            assert len(solver._residual_assembler.get_assembly().get_remainder_rows()) == 0
         else:
             solver = StructuralVectorizedSolver(
                 problem=problem, t0=0.0, t_end=0.2, h=h, method=method,
@@ -839,7 +840,9 @@ def test_structural_grouping_preserves_exact_constants(
         jacobian: np.ndarray
         if isinstance(solver, StructuralCompiledSolver):
             assert solver._residual_assembler is not None
-            assert len(solver._residual_assembler._kernel_specs) == 5
+            # Four literal pairs batch as templates; the single state row is the remainder.
+            assert len(solver._residual_assembler.get_assembly().get_templates()) == 4
+            assert len(solver._residual_assembler.get_assembly().get_remainder_rows()) == 1
             assert solver._jacobian_evaluator is not None
             jacobian = solver._jacobian_evaluator.evaluate(
                 samples[1], params, history, d_history, h, history2,
@@ -995,7 +998,7 @@ def test_structural_signatures_preserve_binding_semantics(compiled: bool) -> Non
     diff_map: Dict[int, int] | None
     for context_index, (col_map, diff_map) in enumerate(contexts):
         for index, expression in enumerate(default_expressions):
-            assert _fingerprint_codegen_expr(
+            assert fingerprint_codegen_expr(
                 expression, var_map, param_map, "Trapezoidal", col_map, diff_map,
             ) == expected_fingerprints[context_index][index]
 
@@ -1028,7 +1031,10 @@ def test_structural_signatures_preserve_binding_semantics(compiled: bool) -> Non
                 method=DynamicIntegrationMethod.DaeBackEuler, verbose=False, auto_build=True,
             )
             assert solver._residual_assembler is not None
-            assert len(solver._residual_assembler._kernel_specs) == 3
+            # Parameters are gathered per instance: the four rows share one template, each reading its own entry;
+            # the single state row is the remainder.
+            assert len(solver._residual_assembler.get_assembly().get_templates()) == 1
+            assert len(solver._residual_assembler.get_assembly().get_remainder_rows()) == 1
         else:
             solver = StructuralVectorizedSolver(
                 problem=problem, t0=0.0, t_end=0.2, h=0.1,
@@ -1180,14 +1186,16 @@ def test_structural_compiled_backend_builds_and_collapses_repeated_structure() -
     assert solver.is_vectorized_ready() is True
     assert solver._residual_assembler is not None
     assert solver._jacobian_evaluator is not None
-    assert len(solver._residual_assembler._kernel_specs) == 1
+    assert len(solver._residual_assembler.get_assembly().get_templates()) == 1
+    assert len(solver._residual_assembler.get_assembly().get_remainder_rows()) == 0
     assert solver.get_residual_buffer().shape == (4,)
     assert solver.get_jacobian_data_buffer().size > 0
     assert np.shares_memory(
         solver.get_jacobian_data_buffer(),
         solver._jacobian_evaluator.get_data_buffer(),
     )
-    assert solver._residual_assembler.get_work_buffer().shape[0] == 1
+    # Template kernels write the residual rows in place.
+    assert solver._residual_assembler.get_work_buffer() is None
 
 
 def test_structural_compiled_residual_and_jacobian_buffers_are_reused_in_place() -> None:
@@ -1222,7 +1230,6 @@ def test_structural_compiled_residual_and_jacobian_buffers_are_reused_in_place()
     history2: np.ndarray = x.copy()
 
     residual_ptr_before: int = array_ptr(solver.get_residual_buffer())
-    work_ptr_before: int = array_ptr(solver._residual_assembler.get_work_buffer())
     jac_data_ptr_before: int = array_ptr(solver.get_jacobian_data_buffer())
 
     solver._residual_assembler.evaluate(
@@ -1265,7 +1272,7 @@ def test_structural_compiled_residual_and_jacobian_buffers_are_reused_in_place()
     )
 
     assert array_ptr(solver.get_residual_buffer()) == residual_ptr_before
-    assert array_ptr(solver._residual_assembler.get_work_buffer()) == work_ptr_before
+    assert solver._residual_assembler.get_work_buffer() is None
     assert array_ptr(solver.get_jacobian_data_buffer()) == jac_data_ptr_before
     assert jacobian_1 is jacobian_2
     assert np.all(np.isfinite(solver.get_residual_buffer()))

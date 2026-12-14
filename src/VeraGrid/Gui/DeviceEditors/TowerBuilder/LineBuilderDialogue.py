@@ -21,7 +21,7 @@ from VeraGridEngine.basic_structures import Logger
 
 class TowerBuilderGUI(QtWidgets.QDialog):
 
-    def __init__(self, tower: dev.OverheadLineType = None, wires_catalogue: List[Wire] = None):
+    def __init__(self, tower: dev.OverheadLineType | None = None, wires_catalogue: List[Wire] | None = None):
         """
         Constructor
         :param tower:
@@ -122,7 +122,7 @@ class TowerBuilderGUI(QtWidgets.QDialog):
         :return:
         """
         name = 'Wire_' + str(len(self.wires_table.wires) + 1)
-        wire = dev.Wire(name=name, r_ext=0.01, r=0.01, x=0)
+        wire = dev.Wire(name=name, gmr=0.01, r=0.01)
         self.wires_table.add(wire)
 
     def delete_wire_from_collection(self):
@@ -180,13 +180,13 @@ class TowerBuilderGUI(QtWidgets.QDialog):
         """
         idx: int = self.ui.matrixViewComboBox.currentIndex()
 
-        if idx == 0:
+        if idx == 0 and self.tower_driver.tower.z_phases_nabc is not None and self.tower_driver.tower.z_nabc is not None:
             # Impedances in Ohm/km
             cols: List[str] = ['Phase' + str(i) for i in self.tower_driver.tower.z_phases_nabc]
             z_df: pd.DataFrame = pd.DataFrame(data=self.tower_driver.tower.z_nabc, columns=cols, index=cols)
             self.ui.matrixTableView.setModel(PandasModel(z_df))
 
-        elif idx == 1:
+        elif idx == 1 and self.tower_driver.tower.z_phases_abc is not None and self.tower_driver.tower.z_abc is not None:
             cols: List[str] = ['Phase' + str(i) for i in self.tower_driver.tower.z_phases_abc]
             z_df: pd.DataFrame = pd.DataFrame(data=self.tower_driver.tower.z_abc, columns=cols, index=cols)
             self.ui.matrixTableView.setModel(PandasModel(z_df))
@@ -212,13 +212,13 @@ class TowerBuilderGUI(QtWidgets.QDialog):
             else:
                 self.ui.matrixTableView.setModel(None)
 
-        elif idx == 3:
+        elif idx == 3 and self.tower_driver.tower.y_phases_nabc is not None and self.tower_driver.tower.y_nabc is not None:
             # Admittances in uS/km
             cols: List[str] = ['Phase' + str(i) for i in self.tower_driver.tower.y_phases_nabc]
             z_df: pd.DataFrame = pd.DataFrame(data=self.tower_driver.tower.y_nabc.imag * 1e6, columns=cols, index=cols)
             self.ui.matrixTableView.setModel(PandasModel(z_df))
 
-        elif idx == 4:
+        elif idx == 4 and self.tower_driver.tower.y_phases_abc is not None and self.tower_driver.tower.y_abc is not None:
             cols: List[str] = ['Phase' + str(i) for i in self.tower_driver.tower.y_phases_abc]
             z_df: pd.DataFrame = pd.DataFrame(data=self.tower_driver.tower.y_abc.imag * 1e6, columns=cols, index=cols)
             self.ui.matrixTableView.setModel(PandasModel(z_df))
@@ -325,7 +325,7 @@ class TowerBuilderGUI(QtWidgets.QDialog):
         x = 0  # ohm / km
         gmr = 0.002481072  # m
 
-        wire = dev.Wire(name=name, r_ext=gmr, r=r, x=x)
+        wire = dev.Wire(name=name, gmr=gmr, r=r)
 
         self.tower_driver.add(WireInTower(wire=wire, xpos=0, ypos=8.8392, phase=0))
         self.tower_driver.add(WireInTower(wire=wire, xpos=0.762, ypos=8.8392, phase=1))
@@ -343,7 +343,7 @@ class TowerBuilderGUI(QtWidgets.QDialog):
         incx = 0.1
         incy = 0.1
 
-        wire = dev.Wire(name=name, r_ext=gmr, r=r, x=x)
+        wire = dev.Wire(name=name, gmr=gmr, r=r)
 
         self.tower_driver.add(WireInTower(wire, xpos=0, ypos=8.8392, phase=1))
         self.tower_driver.add(WireInTower(wire, xpos=0.762, ypos=8.8392, phase=2))
@@ -389,6 +389,6 @@ if __name__ == "__main__":
     window.example_3()
     window.compute()
 
-    window.resize(1.61 * 600.0, 600.0)  # golden ratio
+    window.resize(int(1.61 * 600.0), 600)  # golden ratio
     window.show()
     sys.exit(app.exec())

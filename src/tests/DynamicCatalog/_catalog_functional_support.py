@@ -460,7 +460,11 @@ def matches_internal_name(var: Var, logical_name: str) -> bool:
     :param logical_name: Expected logical internal name.
     :return: ``True`` if the internal name matches.
     """
-    if matches_surface_name(var, logical_name):
+    # Normalized catalogue names put the local token before the namespace.
+    # Tokens inside the semantic template key are not additional local names.
+    if "_bb_" in var.name:
+        return var.name.split("_bb_", 1)[0] == logical_name
+    elif matches_surface_name(var, logical_name):
         return True
     elif matches_param_name(var, logical_name):
         return True

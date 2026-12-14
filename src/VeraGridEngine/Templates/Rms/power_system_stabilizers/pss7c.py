@@ -24,7 +24,7 @@ def build_pss7c_template(vf: VarFactory, name: str, parameters: RampStabilizerPa
                           pss_off: float, xcomp: float, tcomp: float) -> RmsModelTemplate:
     """Build the PSS7C dual-input ramp tracker and canonical phase compensator.
 
-    The input paths follow PSS/E 35.2 section 3.14 through KS1. Their summed
+    The input paths follow the PSS/E 35.2 model through KS1. Their summed
     signal passes through the source ramp-tracking order, then the four-state
     canonical realization shared with IEEE PSS6C. The PSS/E output hysteresis
     gates the clipped stabilizing signal using generator active power.
@@ -173,7 +173,7 @@ def build_pss7c_template(vf: VarFactory, name: str, parameters: RampStabilizerPa
             output_var_name=enabled.name,
             bool_expr=(Const(1.0) - enabled) * turn_on + enabled * remain_on,
             pickup_delay_expr=Const(0.0), drop_delay_expr=Const(0.0),
-            name='PSS7C electrical-power output hysteresis ' + name))
+            name='PSS7C electrical-power output hysteresis ' + name, output_var_uid=enabled.uid))
         output: Var = control.algebraic('VsPu', limited_output * enabled, Const(0.0))
     else:
         output = limited_output

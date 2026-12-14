@@ -16,8 +16,9 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QComboBox, QDialog, QFormLayout,
-    QFrame, QLabel, QPushButton, QSizePolicy,
-    QSlider, QSpacerItem, QVBoxLayout, QWidget)
+    QFrame, QHBoxLayout, QLabel, QPushButton,
+    QSizePolicy, QSlider, QSpacerItem, QVBoxLayout,
+    QWidget)
 from VeraGrid.Gui.Icons.icons_rc import *
 
 class Ui_UcteExportDialog(object):
@@ -27,6 +28,38 @@ class Ui_UcteExportDialog(object):
         UcteExportDialog.resize(396, 230)
         self.verticalLayout_2 = QVBoxLayout(UcteExportDialog)
         self.verticalLayout_2.setObjectName(u"verticalLayout_2")
+        self.verticalLayout_2.setContentsMargins(16, 16, 16, 16)
+        self.exportHeaderFrame = QFrame(UcteExportDialog)
+        self.exportHeaderFrame.setObjectName(u"exportHeaderFrame")
+        self.exportHeaderFrame.setFrameShape(QFrame.Shape.NoFrame)
+        self.exportHeaderFrame.setMinimumSize(QSize(0, 24))
+        self.exportHeaderFrame.setMaximumSize(QSize(16777215, 24))
+        self.exportHeaderLayout = QHBoxLayout(self.exportHeaderFrame)
+        self.exportHeaderLayout.setSpacing(6)
+        self.exportHeaderLayout.setObjectName(u"exportHeaderLayout")
+        self.exportHeaderLayout.setContentsMargins(0, 0, 0, 0)
+        self.exportIconLabel = QLabel(self.exportHeaderFrame)
+        self.exportIconLabel.setObjectName(u"exportIconLabel")
+        self.exportIconLabel.setMinimumSize(QSize(24, 24))
+        self.exportIconLabel.setMaximumSize(QSize(24, 24))
+        self.exportIconLabel.setPixmap(QPixmap(u":/Icons/icons/cgmes.png"))
+        self.exportIconLabel.setScaledContents(True)
+
+        self.exportHeaderLayout.addWidget(self.exportIconLabel)
+
+        self.exportTitleLabel = QLabel(self.exportHeaderFrame)
+        self.exportTitleLabel.setObjectName(u"exportTitleLabel")
+        font = QFont()
+        font.setPointSize(13)
+        font.setBold(True)
+        self.exportTitleLabel.setFont(font)
+        self.exportTitleLabel.setAlignment(Qt.AlignmentFlag.AlignLeading|Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignVCenter)
+
+        self.exportHeaderLayout.addWidget(self.exportTitleLabel)
+
+
+        self.verticalLayout_2.addWidget(self.exportHeaderFrame)
+
         self.frame_77 = QFrame(UcteExportDialog)
         self.frame_77.setObjectName(u"frame_77")
         self.frame_77.setMinimumSize(QSize(300, 0))
@@ -62,17 +95,33 @@ class Ui_UcteExportDialog(object):
 
         self.formLayout.setWidget(2, QFormLayout.ItemRole.FieldRole, self.time_slot_label)
 
-        self.exportButton = QPushButton(self.frame_77)
-        self.exportButton.setObjectName(u"exportButton")
-
-        self.formLayout.setWidget(4, QFormLayout.ItemRole.FieldRole, self.exportButton)
-
         self.verticalSpacer = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
 
         self.formLayout.setItem(3, QFormLayout.ItemRole.FieldRole, self.verticalSpacer)
 
 
         self.verticalLayout_2.addWidget(self.frame_77)
+
+        self.exportButtonFrame = QFrame(UcteExportDialog)
+        self.exportButtonFrame.setObjectName(u"exportButtonFrame")
+        self.exportButtonFrame.setFrameShape(QFrame.Shape.NoFrame)
+        self.exportButtonLayout = QHBoxLayout(self.exportButtonFrame)
+        self.exportButtonLayout.setObjectName(u"exportButtonLayout")
+        self.exportButtonLayout.setContentsMargins(0, 0, 0, 0)
+        self.exportButtonSpacer = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+
+        self.exportButtonLayout.addItem(self.exportButtonSpacer)
+
+        self.exportButton = QPushButton(self.exportButtonFrame)
+        self.exportButton.setObjectName(u"exportButton")
+        icon = QIcon()
+        icon.addFile(u":/Icons/icons/savec.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.exportButton.setIcon(icon)
+
+        self.exportButtonLayout.addWidget(self.exportButton)
+
+
+        self.verticalLayout_2.addWidget(self.exportButtonFrame)
 
 
         self.retranslateUi(UcteExportDialog)
@@ -81,10 +130,10 @@ class Ui_UcteExportDialog(object):
     # setupUi
 
     def retranslateUi(self, UcteExportDialog):
-        UcteExportDialog.setWindowTitle(QCoreApplication.translate("UcteExportDialog", u"UCTE Export", None))
+        UcteExportDialog.setWindowTitle(QCoreApplication.translate("UcteExportDialog", u"UCTE export", None))
+        self.exportTitleLabel.setText(QCoreApplication.translate("UcteExportDialog", u"UCTE Export", None))
         self.label_export_mode.setText(QCoreApplication.translate("UcteExportDialog", u"Export mode", None))
         self.label_time_slot.setText(QCoreApplication.translate("UcteExportDialog", u"Time slot", None))
         self.time_slot_label.setText(QCoreApplication.translate("UcteExportDialog", u"Snapshot", None))
         self.exportButton.setText(QCoreApplication.translate("UcteExportDialog", u"Export", None))
     # retranslateUi
-

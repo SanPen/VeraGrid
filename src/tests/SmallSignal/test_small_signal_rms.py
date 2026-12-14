@@ -9,6 +9,7 @@ import numpy as np
 import scipy.sparse as sp
 
 from VeraGridEngine.enumerations import VarPowerFlowReferenceType, DynamicIntegrationMethod, RmsInitializationMethod
+from VeraGridEngine.Utils.Sparse.csc_numba import Csc
 from VeraGridEngine.Devices.Substation.bus import Bus
 from VeraGridEngine.Devices.Injections.generator import Generator
 from VeraGridEngine.Devices.Branches.line import Line
@@ -507,11 +508,11 @@ def stability_kundur_no_shunt():
     assert small_signal_driver.problem.logger is small_signal_driver.logger
     initial_point: np.ndarray = small_signal_driver.problem.get_x0()
     initial_derivatives: np.ndarray = np.zeros_like(initial_point)
-    static_state_matrix: sp.csc_matrix = small_signal_driver.problem.get_static_state_matrix(
+    static_state_matrix: Csc | sp.csc_matrix = small_signal_driver.problem.get_static_state_matrix(
         x=initial_point,
         dx=initial_derivatives,
     )
-    assert sp.isspmatrix_csc(static_state_matrix)
+    assert isinstance(static_state_matrix, Csc) or sp.isspmatrix_csc(static_state_matrix)
 
     small_signal_driver.run()
     t_end_sss = time.perf_counter()

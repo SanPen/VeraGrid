@@ -8,7 +8,7 @@ import numpy as np
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Devices.Events.contingency_group import ContingencyGroup
 from VeraGridEngine.Simulations.NTC.ntc_opf import run_linear_ntc_opf
-from VeraGridEngine.Simulations.driver_template import DriverTemplate
+from VeraGridEngine.Simulations.driver_template import SimulationDriverTemplate
 from VeraGridEngine.Simulations.NTC.ntc_options import OptimalNetTransferCapacityOptions
 from VeraGridEngine.Simulations.NTC.ntc_results import OptimalNetTransferCapacityResults
 from VeraGridEngine.Simulations.OPF.opf_results import OptimalPowerFlowResults
@@ -41,11 +41,14 @@ def select_ntc_contingency_groups(grid: MultiCircuit,
     return list(groups[active])
 
 
-def collect_phase_shifter_indices(grid: MultiCircuit, time_indices: IntVec | None = None) -> IntVec:
+def collect_phase_shifter_indices(grid: MultiCircuit,
+                                  scn_idx: int,
+                                  time_indices: IntVec | None = None) -> IntVec:
     """
     Select branches with phase-angle control in any simulated operating point.
 
     :param grid: circuit whose branch order matches the NTC results
+    :param scn_idx: Stochastic scenario column to inspect.
     :param time_indices: simulated original time indices, or None for a snapshot
     :return: branch indices to expose in the control columns
     """
@@ -58,7 +61,8 @@ def collect_phase_shifter_indices(grid: MultiCircuit, time_indices: IntVec | Non
                 selected[branch_index] = branch.tap_phase_control_mode in (TapPhaseControl.Pf, TapPhaseControl.Pt)
             else:
                 for time_index in time_indices:
-                    mode: TapPhaseControl = branch.get_tap_phase_control_mode_at(int(time_index))
+                    mode: TapPhaseControl = branch.get_tap_phase_control_mode_at(
+                        int(time_index), scn_idx=scn_idx)
                     selected[branch_index] |= mode in (TapPhaseControl.Pf, TapPhaseControl.Pt)
         else:
             pass
@@ -95,6 +99,7 @@ def collect_contingency_group_device_names(grid: MultiCircuit) -> ObjVec:
 
 def get_ntc_operating_point_as_opf_results(grid: MultiCircuit,
                                            t_idx: int | None,
+                                           scn_idx: int,
                                            bus_change: Vec,
                                            phase_shift: Vec,
                                            hvdc_flow: Vec,
@@ -111,6 +116,7 @@ def get_ntc_operating_point_as_opf_results(grid: MultiCircuit,
 
     :param grid: circuit the NTC was solved on
     :param t_idx: time step of the operating point, or None for the snapshot
+    :param scn_idx: Stochastic scenario column of the operating point.
     :param bus_change: NTC injection change per bus (MW), real or complex
     :param phase_shift: NTC angle per branch (rad)
     :param hvdc_flow: NTC HVDC flows (MW)
@@ -119,7 +125,9 @@ def get_ntc_operating_point_as_opf_results(grid: MultiCircuit,
     :return: snapshot shaped OPF results holding the NTC operating point
     """
     # the grid values at that time step, which the NTC started from
-    nc: NumericalCircuit = compile_numerical_circuit_at(circuit=grid, t_idx=t_idx)
+    nc: NumericalCircuit = compile_numerical_circuit_at(circuit=grid,
+                                                        scn_idx=scn_idx,
+                                                        t_idx=t_idx)
 
     # empty snapshot OPF results with the dimensions of the grid, filled below
     F: IntVec
@@ -322,9 +330,10 @@ def apply_ntc_operating_point_to_circuit(grid: MultiCircuit,
         pass
 
 
-class OptimalNetTransferCapacityDriver(DriverTemplate):
+class OptimalNetTransferCapacityDriver(SimulationDriverTemplate):
     __slots__ = (
         "options",
+        "scn_idx",
         "all_solved",
     )
 
@@ -333,16 +342,19 @@ class OptimalNetTransferCapacityDriver(DriverTemplate):
 
     def __init__(self,
                  grid: MultiCircuit,
-                 options: OptimalNetTransferCapacityOptions):
+                 options: OptimalNetTransferCapacityOptions,
+                 scn_idx: int):
         """
         PowerFlowDriver class constructor
         :param grid: MultiCircuit Object
         :param options: OptimalNetTransferCapacityOptions
+        :param scn_idx: Stochastic scenario column to optimize.
         """
-        DriverTemplate.__init__(self, grid=grid)
+        SimulationDriverTemplate.__init__(self, grid=grid)
 
         # Options to use
         self.options: OptimalNetTransferCapacityOptions = options
+        self.scn_idx: int = scn_idx
 
         self.all_solved = True
 
@@ -372,6 +384,7 @@ class OptimalNetTransferCapacityDriver(DriverTemplate):
 
         opf_vars, model = run_linear_ntc_opf(
             grid=self.grid,
+            scn_idx=self.scn_idx,
             consider_slacks=self.options.consider_slacks,
             t=None,
             solver_type=self.options.opf_options.mip_solver,
@@ -405,9 +418,11 @@ class OptimalNetTransferCapacityDriver(DriverTemplate):
             vsc_names=self.grid.get_vsc_names(),
             contingency_group_names=self.grid.get_contingency_group_names(),
             transmission_reliability_margin=self.options.transmission_reliability_margin,
+            transfer_method=self.options.transfer_method,
         )
 
-        self.results.phase_shifter_indices = collect_phase_shifter_indices(self.grid)
+        self.results.phase_shifter_indices = collect_phase_shifter_indices(
+            self.grid, scn_idx=self.scn_idx)
         self.results.voltage = opf_vars.get_voltages()[0, :]
         self.results.Sbus = opf_vars.bus_vars.Pinj[0, :]
         self.results.dSbus = opf_vars.bus_vars.delta_p[0, :]
@@ -484,21 +499,3 @@ class OptimalNetTransferCapacityDriver(DriverTemplate):
         self.opf()
 
         self.toc()
-
-    def apply_operating_point(self, t_idx: int | None = None) -> None:
-        """
-        Apply solved NTC operating point directly to physical circuit devices.
-
-        Allocates nodal power deltas proportionally to multi-generator substations,
-        leaves non-participating generators outside Area 1 and Area 2 untouched,
-        and updates HVDC and phase shifter setpoints.
-
-        :param t_idx: Optional time-series step index; None updates snapshot values
-        :return: None
-        """
-        apply_ntc_operating_point_to_circuit(
-            grid=self.grid,
-            ntc_results=self.results,
-            t_idx=t_idx,
-            transfer_method=self.options.transfer_method
-        )

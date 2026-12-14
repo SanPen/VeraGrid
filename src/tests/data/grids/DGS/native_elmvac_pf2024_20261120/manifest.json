@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "label": "ideal",
+      "R1_ohm": 0.0,
+      "X1_ohm": 0.0,
+      "load_flow_code": 0,
+      "initialization_code": 0,
+      "export_code": 0,
+      "sha256": "d33180de0c9fdacf28118eed69fdce747aeae0626032b597a656fae8f09d0f60",
+      "simulation_code": 0,
+      "trace_sha256": "583a1a0fd72f84b00593080dcda3b435b80b03d900430a5bdf4d1e2df99b89d3"
+    },
+    {
+      "label": "reactive",
+      "R1_ohm": 0.0,
+      "X1_ohm": 9.0,
+      "load_flow_code": 0,
+      "initialization_code": 0,
+      "export_code": 0,
+      "sha256": "c496c2c79111b322e9519266451271a4ccf371d5eafce679680433bb9c26cf6a",
+      "simulation_code": 0,
+      "trace_sha256": "75d1fd6d025cf0c38185f008b485100e1c1e879449a2bf28263c2f68fa3265b4"
+    },
+    {
+      "label": "resistive_reactive",
+      "R1_ohm": 1.0,
+      "X1_ohm": 9.0,
+      "load_flow_code": 0,
+      "initialization_code": 0,
+      "export_code": 0,
+      "sha256": "225922821172f5b0e7f8c086d8362170c80913c47cc51f42a5f18c7ddc28e819",
+      "simulation_code": 0,
+      "trace_sha256": "dc4bd27218afa1f947320bf6f60b6d2535b7dece6036c86dda848384ad656434"
+    }
+  ]
+}

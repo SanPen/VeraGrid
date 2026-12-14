@@ -10,190 +10,23 @@ from typing import Sequence
 
 import numpy as np
 
+from VeraGridEngine.basic_structures import Logger
+from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_model_data import (
+    JMartiFitBundle,
+    JMartiModeDelayEstimate,
+    JMartiModePassivityReport,
+    JMartiPassivityReport,
+    JMartiRationalModeFit,
+)
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_modal_processing import JMartiModalSamples
-from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_modal_processing import JMartiModeDelayEstimate
-from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_passivity import JMartiPassivityReport
-from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_vector_fit import JMartiRationalModeFit
-
-
-class JMartiFitBundle:
-    """
-    Aggregated offline JMARTI fitting product ready for runtime conversion.
-
-    The fitting pipeline produces modal preprocessing, per-mode delay estimates,
-    per-mode rational fits and optional passivity diagnostics. This object keeps
-    those pieces together under one typed interface before the EMT runtime layer
-    discretizes and consumes them.
-    """
-
-    __slots__ = (
-        '_frequency_hz',
-        '_line_length_m',
-        '_phase_labels',
-        '_modal_transform',
-        '_modal_transform_inv',
-        '_reference_frequency_hz',
-        '_decoupling_error_z',
-        '_decoupling_error_y',
-        '_mode_delays',
-        '_yc_fits',
-        '_hres_fits',
-        '_passivity_report',
-    )
-
-    def __init__(self,
-                 frequency_hz: np.ndarray,
-                 line_length_m: float,
-                 phase_labels: tuple[str, ...],
-                 modal_transform: np.ndarray,
-                 modal_transform_inv: np.ndarray,
-                 reference_frequency_hz: float,
-                 decoupling_error_z: np.ndarray,
-                 decoupling_error_y: np.ndarray,
-                 mode_delays: Sequence[JMartiModeDelayEstimate],
-                 yc_fits: Sequence[JMartiRationalModeFit],
-                 hres_fits: Sequence[JMartiRationalModeFit],
-                 passivity_report: JMartiPassivityReport | None) -> None:
-        """
-        Store one complete offline JMARTI fitting bundle.
-
-        :param frequency_hz: Frequency grid in Hz.
-        :param line_length_m: Line length in meters.
-        :param phase_labels: Ordered phase labels.
-        :param modal_transform: Frozen modal transform.
-        :param modal_transform_inv: Inverse frozen modal transform.
-        :param reference_frequency_hz: Frequency used to freeze the modal basis.
-        :param decoupling_error_z: Off-diagonal Z decoupling errors.
-        :param decoupling_error_y: Off-diagonal Y decoupling errors.
-        :param mode_delays: Modal delay estimates.
-        :param yc_fits: Scalar rational fits of ``Yc`` per mode.
-        :param hres_fits: Scalar rational fits of ``Hres`` per mode.
-        :param passivity_report: Optional passivity report.
-        :return: None.
-        """
-        self._frequency_hz: np.ndarray = np.asarray(frequency_hz, dtype=np.float64)
-        self._line_length_m: float = float(line_length_m)
-        self._phase_labels: tuple[str, ...] = phase_labels
-        self._modal_transform: np.ndarray = np.asarray(modal_transform, dtype=np.complex128)
-        self._modal_transform_inv: np.ndarray = np.asarray(modal_transform_inv, dtype=np.complex128)
-        self._reference_frequency_hz: float = float(reference_frequency_hz)
-        self._decoupling_error_z: np.ndarray = np.asarray(decoupling_error_z, dtype=np.float64)
-        self._decoupling_error_y: np.ndarray = np.asarray(decoupling_error_y, dtype=np.float64)
-        self._mode_delays: tuple[JMartiModeDelayEstimate, ...] = tuple(mode_delays)
-        self._yc_fits: tuple[JMartiRationalModeFit, ...] = tuple(yc_fits)
-        self._hres_fits: tuple[JMartiRationalModeFit, ...] = tuple(hres_fits)
-        self._passivity_report: JMartiPassivityReport | None = passivity_report
-
-    def get_frequency_hz(self) -> np.ndarray:
-        """
-        Return the fitted frequency grid.
-
-        :return: Frequency grid in Hz.
-        """
-        return self._frequency_hz
-
-    def get_line_length_m(self) -> float:
-        """
-        Return the line length in meters.
-
-        :return: Line length in meters.
-        """
-        return self._line_length_m
-
-    def get_phase_labels(self) -> tuple[str, ...]:
-        """
-        Return the ordered phase labels.
-
-        :return: Ordered phase-label tuple.
-        """
-        return self._phase_labels
-
-    def get_modal_transform(self) -> np.ndarray:
-        """
-        Return the frozen modal transform.
-
-        :return: Complex modal transform.
-        """
-        return self._modal_transform
-
-    def get_modal_transform_inv(self) -> np.ndarray:
-        """
-        Return the inverse frozen modal transform.
-
-        :return: Inverse modal transform.
-        """
-        return self._modal_transform_inv
-
-    def get_reference_frequency_hz(self) -> float:
-        """
-        Return the frequency used to freeze the modal basis.
-
-        :return: Reference frequency in Hz.
-        """
-        return self._reference_frequency_hz
-
-    def get_decoupling_error_z(self) -> np.ndarray:
-        """
-        Return the off-diagonal Z decoupling errors.
-
-        :return: Real-valued Z decoupling error vector.
-        """
-        return self._decoupling_error_z
-
-    def get_decoupling_error_y(self) -> np.ndarray:
-        """
-        Return the off-diagonal Y decoupling errors.
-
-        :return: Real-valued Y decoupling error vector.
-        """
-        return self._decoupling_error_y
-
-    def get_mode_delays(self) -> tuple[JMartiModeDelayEstimate, ...]:
-        """
-        Return the modal delay estimates.
-
-        :return: Per-mode delay tuple.
-        """
-        return self._mode_delays
-
-    def get_yc_fits(self) -> tuple[JMartiRationalModeFit, ...]:
-        """
-        Return the scalar ``Yc`` fits.
-
-        :return: Per-mode ``Yc`` fit tuple.
-        """
-        return self._yc_fits
-
-    def get_hres_fits(self) -> tuple[JMartiRationalModeFit, ...]:
-        """
-        Return the scalar ``Hres`` fits.
-
-        :return: Per-mode ``Hres`` fit tuple.
-        """
-        return self._hres_fits
-
-    def get_passivity_report(self) -> JMartiPassivityReport | None:
-        """
-        Return the optional passivity report.
-
-        :return: Passivity report or ``None``.
-        """
-        return self._passivity_report
-
-    def get_mode_count(self) -> int:
-        """
-        Return the modal order of the fit bundle.
-
-        :return: Number of modes.
-        """
-        return int(len(self._mode_delays))
 
 
 def build_jmarti_fit_bundle(modal_samples: JMartiModalSamples,
                             mode_delays: Sequence[JMartiModeDelayEstimate],
                             yc_fits: Sequence[JMartiRationalModeFit],
                             hres_fits: Sequence[JMartiRationalModeFit],
-                            passivity_report: JMartiPassivityReport | None = None) -> JMartiFitBundle:
+                            passivity_report: JMartiPassivityReport | None = None,
+                            logger: Logger | None = None) -> JMartiFitBundle:
     """
     Build one validated JMARTI fit bundle.
 
@@ -201,8 +34,9 @@ def build_jmarti_fit_bundle(modal_samples: JMartiModalSamples,
     :param mode_delays: Per-mode delay estimates.
     :param yc_fits: Per-mode ``Yc`` rational fits.
     :param hres_fits: Per-mode ``Hres`` rational fits.
-    :param passivity_report: Optional passivity report.
-    :return: Validated fit bundle.
+    :param passivity_report: Optional sampled passivity-like report, not a global certificate.
+    :param logger: Optional caller-owned log for existing numerical diagnostics.
+    :return: Structurally validated fit bundle; diagnostic warnings do not reject it.
     :raises ValueError: If the per-mode objects do not align.
     """
     mode_count: int = modal_samples.get_mode_count()
@@ -232,7 +66,7 @@ def build_jmarti_fit_bundle(modal_samples: JMartiModalSamples,
 
         hres_index += 1
 
-    return JMartiFitBundle(
+    bundle: JMartiFitBundle = JMartiFitBundle(
         frequency_hz=modal_samples.get_frequency_hz(),
         line_length_m=modal_samples.get_line_length_m(),
         phase_labels=modal_samples.get_phase_labels(),
@@ -245,4 +79,115 @@ def build_jmarti_fit_bundle(modal_samples: JMartiModalSamples,
         yc_fits=yc_fits,
         hres_fits=hres_fits,
         passivity_report=passivity_report,
+        sample_source=modal_samples.get_sample_source(),
     )
+
+    # Diagnostics consume the same declared records, never a second fit or acceptance policy.
+    if logger is not None:
+        frequency_hz: np.ndarray = modal_samples.get_frequency_hz()
+        reference_hz: float = modal_samples.get_reference_frequency_hz()
+        # Declared bundles may have no diagnostic grid; logging must not add validation.
+        if frequency_hz.size > 0:
+            reference_index: int = int(np.argmin(np.abs(frequency_hz - reference_hz)))
+            logger.add_info(
+                "JMARTI fitting band and modal reference",
+                device_class="JMARTI fitting", device_property="frequency_band",
+                value=(f"low_hz={float(frequency_hz[0])}; high_hz={float(frequency_hz[-1])}; "
+                       f"sample_count={frequency_hz.size}; reference_hz={reference_hz}; "
+                       f"actual_sample_hz={float(frequency_hz[reference_index])}"),
+            )
+        else:
+            logger.add_info(
+                "JMARTI fitted frequency samples unavailable",
+                device_class="JMARTI fitting", device_property="frequency_band",
+                value=f"sample_count=0; reference_hz={reference_hz}",
+            )
+        target: str
+        errors: np.ndarray
+        for target, errors in (("Z", modal_samples.get_decoupling_error_z()),
+                               ("Y", modal_samples.get_decoupling_error_y())):
+            if errors.size > 0:
+                peak_index: int = int(np.argmax(errors))
+                peak_frequency: str = "unavailable"
+                if peak_index < frequency_hz.size:
+                    peak_frequency = str(float(frequency_hz[peak_index]))
+                else:
+                    pass
+                logger.add_info(
+                    "JMARTI modal decoupling", device=target,
+                    device_class="JMARTI fitting", device_property="decoupling",
+                    value=f"maximum_error={float(errors[peak_index])}; frequency_hz={peak_frequency}",
+                )
+            else:
+                logger.add_info(
+                    "JMARTI modal decoupling samples unavailable", device=target,
+                    device_class="JMARTI fitting", device_property="decoupling", value="sample_count=0",
+                )
+        fit: JMartiRationalModeFit
+        fits: Sequence[JMartiRationalModeFit]
+        for fits in (yc_fits, hres_fits):
+            for fit in fits:
+                channel: str = f"{fit.get_target_name()} mode {fit.get_mode_index()}"
+                logger.add_info(
+                    "JMARTI rational fit diagnostics", device=channel,
+                    device_class="JMARTI fitting", device_property="rational_fit",
+                    value=(f"relative_rms={fit.get_fit_error_rms()}; relative_max={fit.get_max_relative_error()}; "
+                           f"iterations={fit.get_iterations_completed()}; converged={fit.get_converged()}; "
+                           f"stable={fit.get_stable()}"),
+                )
+                if fit.get_converged():
+                    pass
+                else:
+                    logger.add_warning(
+                        "JMARTI rational fit did not converge", device=channel,
+                        device_class="JMARTI fitting", device_property="converged",
+                        value=False, expected_value=True,
+                    )
+                if fit.get_stable():
+                    pass
+                else:
+                    logger.add_warning(
+                        "JMARTI rational fit has unstable poles", device=channel,
+                        device_class="JMARTI fitting", device_property="stable",
+                        value=False, expected_value=True,
+                    )
+        if (passivity_report is None
+                or len(passivity_report.get_mode_reports()) == 0
+                or passivity_report.get_frequency_hz().size == 0):
+            logger.add_info(
+                "JMARTI passivity-like checks not evaluated",
+                device_class="JMARTI fitting", device_property="passivity_like",
+            )
+        else:
+            check_frequency_hz: np.ndarray = passivity_report.get_frequency_hz()
+            logger.add_info(
+                "JMARTI sampled passivity-like check band",
+                device_class="JMARTI fitting", device_property="passivity_like",
+                value=(f"low_hz={float(check_frequency_hz[0])}; high_hz={float(check_frequency_hz[-1])}; "
+                       f"sample_count={check_frequency_hz.size}"),
+            )
+            mode_report: JMartiModePassivityReport
+            for mode_report in passivity_report.get_mode_reports():
+                channel = f"{mode_report.get_target_name()} mode {mode_report.get_mode_index()}"
+                logger.add_info(
+                    "JMARTI sampled passivity-like diagnostics", device=channel,
+                    device_class="JMARTI fitting", device_property="passivity_like",
+                    value=(f"minimum_real={mode_report.get_minimum_real_part()}; "
+                           f"minimum_real_frequency_hz={mode_report.get_minimum_real_frequency_hz()}; "
+                           f"maximum_gain={mode_report.get_maximum_gain()}; "
+                           f"maximum_gain_frequency_hz={mode_report.get_maximum_gain_frequency_hz()}; "
+                           f"real_part_check={mode_report.get_passes_real_part_check()}; "
+                           f"gain_check={mode_report.get_passes_gain_check()}"),
+                )
+                if mode_report.get_passes_real_part_check() and mode_report.get_passes_gain_check():
+                    pass
+                else:
+                    logger.add_warning(
+                        "JMARTI sampled passivity-like check failed", device=channel,
+                        device_class="JMARTI fitting", device_property="passivity_like",
+                        value=False, expected_value=True,
+                    )
+    else:
+        pass
+
+    return bundle

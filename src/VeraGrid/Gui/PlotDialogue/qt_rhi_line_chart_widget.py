@@ -10,7 +10,6 @@ from pathlib import Path
 
 import numpy as np
 from PySide6 import QtCore, QtGui, QtWidgets
-from PySide6.support import VoidPtr
 
 
 class RhiLineChartWidget(QtWidgets.QRhiWidget):
@@ -263,8 +262,7 @@ class RhiLineChartWidget(QtWidgets.QRhiWidget):
                             update_batch.updateDynamicBuffer(
                                 self._buffer,
                                 0,
-                                int(self._vertices.nbytes),
-                                VoidPtr(self._vertices.ctypes.data, int(self._vertices.nbytes)),
+                                self._vertices.tobytes(),
                             )
                             self._uploaded_revision = self._data_revision
                         else:

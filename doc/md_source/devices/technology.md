@@ -24,3 +24,4 @@ Profile-enabled properties: `reference_cost`.
 |name3            |str             |            |False    |         |Name 3 of the technology                                |False      |       |
 |name4            |str             |            |False    |         |Name 4 of the technology                                |False      |       |
 |color            |str             |            |False    |         |Color to paint                                          |False      |       |
+|group            |Technology Group|            |False    |         |Technology group                                        |False      |       |

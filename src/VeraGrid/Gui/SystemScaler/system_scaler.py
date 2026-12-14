@@ -20,6 +20,7 @@ from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Devices.Injections.load import Load
 from VeraGridEngine.Devices.Injections.generator import Generator
 from VeraGridEngine.Devices.Profiles.profile_float import ProfileFloat
+from VeraGridEngine.Devices.types import INJECTION_DEVICE_TYPES
 
 
 class SystemScalingModel(QtCore.QAbstractTableModel):
@@ -40,7 +41,7 @@ class SystemScalingModel(QtCore.QAbstractTableModel):
         :param set_delegates: Set the float delegates on the parent table.
         """
         QtCore.QAbstractTableModel.__init__(self, parent)
-        self.parent = parent
+        self.parent_view = parent
         self.device_tpe = device_tpe
         self.grid = grid
         self.objects = self.grid.get_elements_by_type(device_type=device_tpe)
@@ -48,7 +49,10 @@ class SystemScalingModel(QtCore.QAbstractTableModel):
 
         self._cols = ['Load factor', 'Generation factor']
         self._editable = [True, True]
-        self._index = [elm.name for elm in self.objects]
+        if isinstance(self.objects, list):
+            self._index: list[str] | pd.DatetimeIndex = [elm.name for elm in self.objects]
+        else:
+            self._index = self.objects
         self.r = len(self._index)
         self.c = len(self._cols)
         self._data = np.ones((self.r, self.c + 2))
@@ -72,8 +76,8 @@ class SystemScalingModel(QtCore.QAbstractTableModel):
             loads = self.injections_per_type[i].get(DeviceType.LoadDevice, list())
 
             # get the original area, zone, etc. power
-            self.original_powers[i, 0] = sum([elm.P for elm in loads])
-            self.original_powers[i, 1] = sum([elm.P for elm in gens])
+            self.original_powers[i, 0] = sum([elm.P for elm in loads if isinstance(elm, Load)])
+            self.original_powers[i, 1] = sum([elm.P for elm in gens if isinstance(elm, Generator)])
 
             # compute the total scaling power of the area, zone, etc...
             self._data[i, 2] = self.original_powers[i, 0] * self._data[i, 0]
@@ -110,8 +114,8 @@ class SystemScalingModel(QtCore.QAbstractTableModel):
         """
 
         for i in range(self.c):
-            delegate = FloatDelegate(self.parent)
-            self.parent.setItemDelegateForColumn(i, delegate)
+            delegate = FloatDelegate(self.parent_view)
+            self.parent_view.setItemDelegateForColumn(i, delegate)
 
     def rowCount(self, parent: Union[QtCore.QModelIndex, None] = None):
         """
@@ -160,7 +164,7 @@ class SystemScalingModel(QtCore.QAbstractTableModel):
                 if self._index is None:
                     return section
                 else:
-                    if self.isDate:
+                    if self.isDate and isinstance(self._index, pd.DatetimeIndex):
                         return self._index[section].strftime('%Y/%m/%d  %H:%M.%S')
                     else:
                         return str(self._index[section])
@@ -202,26 +206,28 @@ class SystemScalingModel(QtCore.QAbstractTableModel):
             gen_scale = self._data[i, 1]
 
             for elm in loads:
-                elm.P *= load_scale
-                elm.Q *= load_scale
-                elm.G *= load_scale
-                elm.B *= load_scale
-                elm.Ii *= load_scale
-                elm.Ir *= load_scale
+                if isinstance(elm, Load):
+                    elm.P *= load_scale
+                    elm.Q *= load_scale
+                    elm.G *= load_scale
+                    elm.B *= load_scale
+                    elm.Ii *= load_scale
+                    elm.Ir *= load_scale
 
-                if with_time_series:
-                    elm.P_prof *= load_scale
-                    elm.Q_prof *= load_scale
-                    elm.G_prof *= load_scale
-                    elm.B_prof *= load_scale
-                    elm.Ii_prof *= load_scale
-                    elm.Ir_prof *= load_scale
+                    if with_time_series:
+                        elm.P_prof *= load_scale
+                        elm.Q_prof *= load_scale
+                        elm.G_prof *= load_scale
+                        elm.B_prof *= load_scale
+                        elm.Ii_prof *= load_scale
+                        elm.Ir_prof *= load_scale
 
             for elm in gens:
-                elm.P *= gen_scale
+                if isinstance(elm, Generator):
+                    elm.P *= gen_scale
 
-                if with_time_series:
-                    elm.P_prof *= gen_scale
+                    if with_time_series:
+                        elm.P_prof *= gen_scale
 
     def set_load_generation_scaling_factors(self, factors: np.ndarray) -> None:
         """
@@ -633,8 +639,11 @@ def get_system_scaling_model_group_signature(model: "SystemScalingModel") -> tup
     signature: list[tuple[DeviceType, str]] = list()
 
     # Checkpoints can only be interpolated if every row refers to the same group object.
-    for elm in model.objects:
-        signature.append((elm.device_type, elm.idtag))
+    if isinstance(model.objects, list):
+        for elm in model.objects:
+            signature.append((elm.device_type, elm.idtag))
+    else:
+        pass
 
     return tuple(signature)
 
@@ -668,8 +677,8 @@ def get_checkpoint_time_index(time_profile: pd.DatetimeIndex, time_key: object) 
             else:
                 raise IndexError(f"Checkpoint index {idx} is outside the time profile")
         else:
-            timestamp: pd.Timestamp = pd.Timestamp(time_key)
-            positions: np.ndarray = time_profile.get_indexer([timestamp])
+            timestamp: pd.Timestamp = pd.Timestamp(text_value)
+            positions: np.ndarray = time_profile.get_indexer(pd.DatetimeIndex([timestamp]))
             idx = int(positions[0])
 
             if idx >= 0:
@@ -884,8 +893,8 @@ def apply_time_series_scaling_from_checkpoints(
 
     # Each group row receives its own load and generator scaling vectors.
     for i in range(model.r):
-        gens: list[Generator] = model.injections_per_type[i].get(DeviceType.GeneratorDevice, list())
-        loads: list[Load] = model.injections_per_type[i].get(DeviceType.LoadDevice, list())
+        gens: list[Generator] = [elm for elm in model.injections_per_type[i].get(DeviceType.GeneratorDevice, list()) if isinstance(elm, Generator)]
+        loads: list[Load] = [elm for elm in model.injections_per_type[i].get(DeviceType.LoadDevice, list()) if isinstance(elm, Load)]
         load_scale: np.ndarray = temporal_scaling[:, i, 0]
         gen_scale: np.ndarray = temporal_scaling[:, i, 1]
 
@@ -921,7 +930,7 @@ class SystemScaler(QtWidgets.QDialog):
         self.checkpoints_model: Union[SystemScalingCheckpointsModel, None] = None
         self.current_checkpoint_data_model: Union[SystemScalingModel, None] = None
         self.connected_checkpoint_data_models: list[SystemScalingModel] = list()
-        self._open_plot_dialogs: list[QtWidgets.QDialog] = list()
+        self._open_plot_dialogs: list[PlotDialogue] = list()
         plot_hint: QtWidgets.QLabel = QtWidgets.QLabel(self.tr("Use the plot button to open a preview window."), self)
         plot_hint.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.ui.verticalLayout_2.addWidget(plot_hint)
@@ -1220,8 +1229,9 @@ class SystemScaler(QtWidgets.QDialog):
                                                                   selected_checkpoint_idx].time_key)
                     time_key = time_idx + 1
 
-                next_time_idx: Union[int, None] = self.checkpoints_model.get_next_time_index(
-                    checkpoint_idx=selected_checkpoint_idx
+                next_time_idx: Union[int, None] = (
+                    self.checkpoints_model.get_next_time_index(checkpoint_idx=selected_checkpoint_idx)
+                    if self.checkpoints_model is not None else None
                 )
 
                 if time_key >= len(self.grid.time_profile):
@@ -1268,7 +1278,8 @@ class SystemScaler(QtWidgets.QDialog):
         none_count: int = 0
 
         for checkpoint in self.checkpoints:
-            if checkpoint.time_key is None:
+            checkpoint_time_key: object = checkpoint.time_key
+            if checkpoint_time_key is None:
                 none_count += 1
             else:
                 pass
@@ -1319,7 +1330,8 @@ class SystemScaler(QtWidgets.QDialog):
         temporal_checkpoints_by_group: dict[DeviceType, list[SystemScalingCheckpoint]] = dict()
 
         for checkpoint in self.checkpoints:
-            if checkpoint.time_key is None:
+            checkpoint_time_key: object = checkpoint.time_key
+            if checkpoint_time_key is None:
                 pass
             else:
                 temporal_checkpoints: Union[list[SystemScalingCheckpoint], None]
@@ -1351,7 +1363,8 @@ class SystemScaler(QtWidgets.QDialog):
 
         # Count first so the numerical arrays can be allocated with their final size.
         for checkpoint in self.checkpoints:
-            if checkpoint.time_key is None:
+            checkpoint_time_key: object = checkpoint.time_key
+            if checkpoint_time_key is None:
                 pass
             else:
                 if checkpoint.model.device_tpe == group:
@@ -1376,7 +1389,7 @@ class SystemScaler(QtWidgets.QDialog):
                 if checkpoint.time_key is None:
                     pass
                 else:
-                    if checkpoint.model.device_tpe == group:
+                    if checkpoint.model.device_tpe == group and self.checkpoints_model is not None:
                         checkpoint_indices[temporal_idx] = get_checkpoint_time_index(time_profile=time_profile,
                                                                                      time_key=checkpoint.time_key)
                         checkpoint_values[
@@ -1432,21 +1445,26 @@ class SystemScaler(QtWidgets.QDialog):
 
         # Snapshot checkpoints are constant multipliers. Temporal checkpoints overwrite them where configured.
         for checkpoint in self.checkpoints:
-            if checkpoint.time_key is None:
-                for group_idx in range(checkpoint.model.r):
-                    loads: list[Load] = checkpoint.model.injections_per_type[group_idx].get(DeviceType.LoadDevice,
-                                                                                            list())
-                    generators: list[Generator]
-                    generators = checkpoint.model.injections_per_type[group_idx].get(DeviceType.GeneratorDevice,
-                                                                                     list())
-                    load_scale: float = float(checkpoint.model._data[group_idx, 0])
-                    generation_scale: float = float(checkpoint.model._data[group_idx, 1])
+            checkpoint_time_key: object = checkpoint.time_key
+            if checkpoint_time_key is None:
+                checkpoint_model: SystemScalingModel = checkpoint.model
+                for group_idx in range(checkpoint_model.r):
+                    loads_filtered: list[Load] = [
+                        elm for elm in checkpoint_model.injections_per_type[group_idx].get(DeviceType.LoadDevice, list())
+                        if isinstance(elm, Load)
+                    ]
+                    generators_filtered: list[Generator] = [
+                        elm for elm in checkpoint_model.injections_per_type[group_idx].get(DeviceType.GeneratorDevice, list())
+                        if isinstance(elm, Generator)
+                    ]
+                    load_scale: float = float(checkpoint_model._data[group_idx, 0])
+                    generation_scale: float = float(checkpoint_model._data[group_idx, 1])
 
-                    for load in loads:
-                        load_scales_by_idtag[load.idtag] *= load_scale
+                    for load_dev in loads_filtered:
+                        load_scales_by_idtag[load_dev.idtag] *= load_scale
 
-                    for generator in generators:
-                        generation_scales_by_idtag[generator.idtag] *= generation_scale
+                    for generator_dev in generators_filtered:
+                        generation_scales_by_idtag[generator_dev.idtag] *= generation_scale
             else:
                 pass
 
@@ -1461,14 +1479,16 @@ class SystemScaler(QtWidgets.QDialog):
                 reference_model, temporal_scaling = effective_temporal_scaling
 
                 for group_idx in range(reference_model.r):
-                    loads = reference_model.injections_per_type[group_idx].get(DeviceType.LoadDevice, list())
-                    generators = reference_model.injections_per_type[group_idx].get(DeviceType.GeneratorDevice, list())
+                    loads_raw = reference_model.injections_per_type[group_idx].get(DeviceType.LoadDevice, list())
+                    generators_raw = reference_model.injections_per_type[group_idx].get(DeviceType.GeneratorDevice, list())
 
-                    for load in loads:
-                        load_scales_by_idtag[load.idtag] = temporal_scaling[:, group_idx, 0]
+                    for load in loads_raw:
+                        if isinstance(load, Load):
+                            load_scales_by_idtag[load.idtag] = temporal_scaling[:, group_idx, 0]
 
-                    for generator in generators:
-                        generation_scales_by_idtag[generator.idtag] = temporal_scaling[:, group_idx, 1]
+                    for generator in generators_raw:
+                        if isinstance(generator, Generator):
+                            generation_scales_by_idtag[generator.idtag] = temporal_scaling[:, group_idx, 1]
             else:
                 pass
 

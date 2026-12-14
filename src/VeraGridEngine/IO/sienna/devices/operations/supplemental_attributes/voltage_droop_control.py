@@ -15,6 +15,10 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis import SiennaVoltageUnitBasis
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis import parse_sienna_voltage_unit_basis
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
+from VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis import sienna_voltage_unit_basis_to_json
 
 class SiennaVoltageDroopControl(SiennaSchemaModel):
     """Expose every declared VoltageDroopControl property through fixed slots."""
@@ -44,8 +48,6 @@ def parse_sienna_voltage_droop_control(data: dict[str, Any]) -> SiennaVoltageDro
     :return: Typed VoltageDroopControl object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
-    from VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis import parse_sienna_voltage_unit_basis
     return SiennaVoltageDroopControl(id=get_required_value(data, 'id', 'VoltageDroopControl'), name=get_required_value(data, 'name', 'VoltageDroopControl'), available=data.get('available', None), regulated_bus_id=get_required_value(data, 'regulated_bus_id', 'VoltageDroopControl'), reactive_power_limits=parse_sienna_min_max(get_required_value(data, 'reactive_power_limits', 'VoltageDroopControl')), deadband_reactive_power=get_required_value(data, 'deadband_reactive_power', 'VoltageDroopControl'), voltage_units=None if data.get('voltage_units', None) is None else parse_sienna_voltage_unit_basis(data.get('voltage_units', None)), deadband_voltage_limits=parse_sienna_min_max(get_required_value(data, 'deadband_voltage_limits', 'VoltageDroopControl')), voltage_limits=parse_sienna_min_max(get_required_value(data, 'voltage_limits', 'VoltageDroopControl')))
 
 def sienna_voltage_droop_control_to_json(value: SiennaVoltageDroopControl) -> dict[str, Any]:
@@ -54,6 +56,4 @@ def sienna_voltage_droop_control_to_json(value: SiennaVoltageDroopControl) -> di
     :param value: Typed VoltageDroopControl object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
-    from VeraGridEngine.IO.sienna.devices.operations.common.voltage_unit_basis import sienna_voltage_unit_basis_to_json
     return {'id': value.id, 'name': value.name, 'available': value.available, 'regulated_bus_id': value.regulated_bus_id, 'reactive_power_limits': sienna_min_max_to_json(value.reactive_power_limits), 'deadband_reactive_power': value.deadband_reactive_power, 'voltage_units': None if value.voltage_units is None else sienna_voltage_unit_basis_to_json(value.voltage_units), 'deadband_voltage_limits': sienna_min_max_to_json(value.deadband_voltage_limits), 'voltage_limits': sienna_min_max_to_json(value.voltage_limits)}

@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.veragrid.json_parser &mdash; VeraGrid 6.4.4 documentation</title>
+  <title>VeraGridEngine.IO.veragrid.json_parser &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=f2c0b4ab"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -44,9 +44,11 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -54,11 +56,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -68,15 +75,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/rms_simulations.html">📝 RMS simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/small_signal_stability.html">Small-Signal Stability Analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/emt_simulations.html">🔬 EMT simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -369,22 +373,38 @@
                 <span class="n">bus1</span> <span class="o">=</span> <span class="n">bus_id</span><span class="p">[</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;from&quot;</span><span class="p">]]</span>
                 <span class="n">bus2</span> <span class="o">=</span> <span class="n">bus_id</span><span class="p">[</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;to&quot;</span><span class="p">]]</span>
 
-                <span class="c1"># create a load in the  bus</span>
-                <span class="n">elm</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">Branch</span><span class="p">(</span><span class="n">bus_from</span><span class="o">=</span><span class="n">bus1</span><span class="p">,</span>
-                                 <span class="n">bus_to</span><span class="o">=</span><span class="n">bus2</span><span class="p">,</span>
-                                 <span class="n">name</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">],</span>
-                                 <span class="n">r</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;r&quot;</span><span class="p">],</span>
-                                 <span class="n">x</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">],</span>
-                                 <span class="n">g</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;g&quot;</span><span class="p">],</span>
-                                 <span class="n">b</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;b&quot;</span><span class="p">],</span>
-                                 <span class="n">rate</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;rate&quot;</span><span class="p">],</span>
-                                 <span class="n">tap</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;tap_module&quot;</span><span class="p">],</span>
-                                 <span class="n">shift_angle</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;tap_angle&quot;</span><span class="p">],</span>
-                                 <span class="n">active</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;active&quot;</span><span class="p">],</span>
-                                 <span class="n">mttf</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-                                 <span class="n">mttr</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-                                 <span class="n">branch_type</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;branch_type&quot;</span><span class="p">])</span>
-                <span class="n">circuit</span><span class="o">.</span><span class="n">add_branch</span><span class="p">(</span><span class="n">elm</span><span class="p">)</span>
+                <span class="c1"># create a line or transformer in the bus</span>
+                <span class="k">if</span> <span class="p">(</span>
+                    <span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;branch_type&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;transformer&quot;</span>
+                    <span class="ow">or</span> <span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;tap_module&quot;</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">!=</span> <span class="mf">1.0</span>
+                    <span class="ow">or</span> <span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;tap_angle&quot;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">!=</span> <span class="mf">0.0</span>
+                <span class="p">):</span>
+                    <span class="n">elm_tr</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">(</span>
+                        <span class="n">bus_from</span><span class="o">=</span><span class="n">bus1</span><span class="p">,</span>
+                        <span class="n">bus_to</span><span class="o">=</span><span class="n">bus2</span><span class="p">,</span>
+                        <span class="n">name</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">],</span>
+                        <span class="n">r</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;r&quot;</span><span class="p">],</span>
+                        <span class="n">x</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">],</span>
+                        <span class="n">g</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;g&quot;</span><span class="p">],</span>
+                        <span class="n">b</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;b&quot;</span><span class="p">],</span>
+                        <span class="n">rate</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;rate&quot;</span><span class="p">],</span>
+                        <span class="n">tap_module</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;tap_module&quot;</span><span class="p">],</span>
+                        <span class="n">tap_phase</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;tap_angle&quot;</span><span class="p">],</span>
+                        <span class="n">active</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;active&quot;</span><span class="p">],</span>
+                    <span class="p">)</span>
+                    <span class="n">circuit</span><span class="o">.</span><span class="n">add_transformer2w</span><span class="p">(</span><span class="n">elm_tr</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">elm_ln</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span>
+                        <span class="n">bus_from</span><span class="o">=</span><span class="n">bus1</span><span class="p">,</span>
+                        <span class="n">bus_to</span><span class="o">=</span><span class="n">bus2</span><span class="p">,</span>
+                        <span class="n">name</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">],</span>
+                        <span class="n">r</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;r&quot;</span><span class="p">],</span>
+                        <span class="n">x</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">],</span>
+                        <span class="n">b</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;b&quot;</span><span class="p">],</span>
+                        <span class="n">rate</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;rate&quot;</span><span class="p">],</span>
+                        <span class="n">active</span><span class="o">=</span><span class="n">element</span><span class="p">[</span><span class="s2">&quot;active&quot;</span><span class="p">],</span>
+                    <span class="p">)</span>
+                    <span class="n">circuit</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span><span class="n">elm_ln</span><span class="p">)</span>
 
         <span class="k">else</span><span class="p">:</span>
             <span class="n">warn</span><span class="p">(</span><span class="s1">&#39;ID: &#39;</span> <span class="o">+</span> <span class="n">element</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="s1">&#39; error: VeraGrid only takes positive sequence elements.&#39;</span><span class="p">)</span>
@@ -521,12 +541,10 @@
 
                 <span class="n">bus</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]),</span>
                               <span class="n">idtag</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">]),</span>
-                              <span class="n">code</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;name_code&#39;</span><span class="p">]),</span>
+                              <span class="n">code</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">jentry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;name_code&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)),</span>
                               <span class="n">Vnom</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;vnom&#39;</span><span class="p">]),</span>
                               <span class="n">vmin</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;vmin&#39;</span><span class="p">]),</span>
                               <span class="n">vmax</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;vmax&#39;</span><span class="p">]),</span>
-                              <span class="n">r_fault</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;rf&#39;</span><span class="p">]),</span>
-                              <span class="n">x_fault</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;xf&#39;</span><span class="p">]),</span>
                               <span class="n">xpos</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]),</span>
                               <span class="n">ypos</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]),</span>
                               <span class="n">height</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;h&#39;</span><span class="p">]),</span>
@@ -728,7 +746,7 @@
                                <span class="n">bus_to</span><span class="o">=</span><span class="n">bus_dict</span><span class="p">[</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;bus_to&#39;</span><span class="p">]],</span>
                                <span class="n">name</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]),</span>
                                <span class="n">idtag</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">]),</span>
-                               <span class="n">code</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;name_code&#39;</span><span class="p">]),</span>
+                               <span class="n">code</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;name_code&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)),</span>
                                <span class="n">r</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;r&#39;</span><span class="p">]),</span>
                                <span class="n">x</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]),</span>
                                <span class="n">b</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">]),</span>
@@ -778,7 +796,7 @@
                                  <span class="n">bus_to</span><span class="o">=</span><span class="n">bus_dict</span><span class="p">[</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;bus_to&#39;</span><span class="p">]],</span>
                                  <span class="n">name</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]),</span>
                                  <span class="n">idtag</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">]),</span>
-                                 <span class="n">code</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;name_code&#39;</span><span class="p">]),</span>
+                                 <span class="n">code</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;name_code&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)),</span>
                                  <span class="n">r</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;r&#39;</span><span class="p">]),</span>
                                  <span class="n">rate</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;rate&#39;</span><span class="p">]),</span>
                                  <span class="n">active</span><span class="o">=</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;active&#39;</span><span class="p">],</span>
@@ -815,8 +833,8 @@
 
             <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">transformers</span><span class="p">:</span>
 
-                <span class="n">v1</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;Vnomf&#39;</span><span class="p">])</span>
-                <span class="n">v2</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;Vnomt&#39;</span><span class="p">])</span>
+                <span class="n">v1</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;Vnomf&#39;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
+                <span class="n">v2</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;Vnomt&#39;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
 
                 <span class="n">bus_from</span> <span class="o">=</span> <span class="n">bus_dict</span><span class="p">[</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;bus_from&#39;</span><span class="p">]]</span>
                 <span class="n">bus_to</span> <span class="o">=</span> <span class="n">bus_dict</span><span class="p">[</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;bus_to&#39;</span><span class="p">]]</span>
@@ -838,7 +856,7 @@
                                         <span class="n">bus_to</span><span class="o">=</span><span class="n">bus_to</span><span class="p">,</span>
                                         <span class="n">name</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]),</span>
                                         <span class="n">idtag</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">]),</span>
-                                        <span class="n">code</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;name_code&#39;</span><span class="p">]),</span>
+                                        <span class="n">code</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;name_code&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)),</span>
                                         <span class="n">r</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;r&#39;</span><span class="p">]),</span>
                                         <span class="n">x</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]),</span>
                                         <span class="n">g</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;g&#39;</span><span class="p">]),</span>
@@ -898,7 +916,7 @@
                                   <span class="n">bus_to</span><span class="o">=</span><span class="n">bus_to</span><span class="p">,</span>
                                   <span class="n">name</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]),</span>
                                   <span class="n">idtag</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">]),</span>
-                                  <span class="n">code</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;name_code&#39;</span><span class="p">]),</span>
+                                  <span class="n">code</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;name_code&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)),</span>
                                   <span class="n">r</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;r&#39;</span><span class="p">]),</span>
                                   <span class="n">x</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]),</span>
                                   <span class="n">g</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;g&#39;</span><span class="p">]),</span>
@@ -960,7 +978,7 @@
                                             <span class="n">bus_to</span><span class="o">=</span><span class="n">bus_dict</span><span class="p">[</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;bus_to&#39;</span><span class="p">]],</span>
                                             <span class="n">name</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">tr_entry</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]),</span>
                                             <span class="n">idtag</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">]),</span>
-                                            <span class="n">code</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;name_code&#39;</span><span class="p">]),</span>
+                                            <span class="n">code</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;name_code&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)),</span>
                                             <span class="n">active</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">tr_entry</span><span class="p">[</span><span class="s1">&#39;active&#39;</span><span class="p">]),</span>
                                             <span class="n">r</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;r&#39;</span><span class="p">]),</span>
                                             <span class="n">x</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]),</span>
@@ -1206,8 +1224,6 @@
                               <span class="n">Vnom</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;vnom&#39;</span><span class="p">]),</span>
                               <span class="n">vmin</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;vmin&#39;</span><span class="p">]),</span>
                               <span class="n">vmax</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;vmax&#39;</span><span class="p">]),</span>
-                              <span class="n">r_fault</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;rf&#39;</span><span class="p">]),</span>
-                              <span class="n">x_fault</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;xf&#39;</span><span class="p">]),</span>
                               <span class="n">xpos</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]),</span>
                               <span class="n">ypos</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]),</span>
                               <span class="n">height</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">jentry</span><span class="p">[</span><span class="s1">&#39;h&#39;</span><span class="p">]),</span>
@@ -1360,15 +1376,20 @@
 
 <div class="viewcode-block" id="parse_json">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.veragrid.html#VeraGridEngine.IO.veragrid.json_parser.parse_json">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">parse_json</span><span class="p">(</span><span class="n">file_name</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MultiCircuit</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Parse JSON file into Circuit</span>
-<span class="sd">    :param file_name: </span>
-<span class="sd">    :return: VeraGrid MultiCircuit</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">file_name</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_json</span><span class="p">(</span><span class="n">file_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MultiCircuit</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse a legacy list or device-table JSON circuit.</span>
 
-    <span class="k">return</span> <span class="n">parse_json_data</span><span class="p">(</span><span class="n">data</span><span class="p">)</span></div>
+<span class="sd">    :param file_name: Input JSON file.</span>
+<span class="sd">    :param logger: Optional destination for import diagnostics.</span>
+<span class="sd">    :return: Parsed circuit.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_pointer</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_pointer</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="s2">&quot;devices&quot;</span> <span class="ow">in</span> <span class="n">data</span> <span class="ow">and</span> <span class="s2">&quot;profiles&quot;</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+        <span class="n">result_logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">=</span> <span class="n">logger</span> <span class="k">if</span> <span class="n">logger</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">Logger</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">parse_json_data_v3</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">result_logger</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">parse_json_data</span><span class="p">(</span><span class="n">data</span><span class="p">)</span></div>
 
 
 
@@ -1664,6 +1685,75 @@
                                                <span class="s1">&#39;active&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">active_prof</span><span class="p">),</span>
                                                <span class="s1">&#39;step&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">step_prof</span><span class="p">),</span> <span class="p">}</span> <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span>
                                               <span class="n">circuit</span><span class="o">.</span><span class="n">get_controllable_shunts</span><span class="p">()]</span>
+
+    <span class="c1"># STATCOM</span>
+    <span class="n">elements</span><span class="p">[</span><span class="s1">&#39;STATCOM&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span>
+                            <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;statcom&#39;</span><span class="p">,</span>
+                            <span class="s1">&#39;phases&#39;</span><span class="p">:</span> <span class="s1">&#39;ps&#39;</span><span class="p">,</span>
+                            <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                            <span class="s1">&#39;name_code&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">code</span><span class="p">,</span>
+                            <span class="s1">&#39;bus&#39;</span><span class="p">:</span> <span class="n">get_obj_ref</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">bus</span><span class="p">),</span>
+                            <span class="s1">&#39;active&#39;</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">active</span><span class="p">),</span>
+                            <span class="s1">&#39;Vset&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Vset</span><span class="p">,</span>
+                            <span class="s1">&#39;Qset&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Qset</span><span class="p">,</span>
+                            <span class="s1">&#39;Qmin&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Qmin</span><span class="p">,</span>
+                            <span class="s1">&#39;Qmax&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Qmax</span><span class="p">,</span>
+                            <span class="s1">&#39;Snom&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Snom</span><span class="p">,</span>
+                            <span class="s1">&#39;is_controlled&#39;</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">is_controlled</span><span class="p">),</span>
+                            <span class="s1">&#39;shedding_cost&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Cost</span>
+                            <span class="p">}</span> <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">get_statcoms</span><span class="p">()]</span>
+
+    <span class="n">element_profiles</span><span class="p">[</span><span class="s1">&#39;STATCOM&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span>
+                                    <span class="s1">&#39;active&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">active_prof</span><span class="p">),</span>
+                                    <span class="s1">&#39;Vset&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">Vset_prof</span><span class="p">),</span>
+                                    <span class="s1">&#39;Qset&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">Qset_prof</span><span class="p">),</span> <span class="p">}</span> <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span>
+                                   <span class="n">circuit</span><span class="o">.</span><span class="n">get_statcoms</span><span class="p">()]</span>
+
+    <span class="c1"># SVC</span>
+    <span class="n">elements</span><span class="p">[</span><span class="s1">&#39;SVC&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span>
+                        <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;svc&#39;</span><span class="p">,</span>
+                        <span class="s1">&#39;phases&#39;</span><span class="p">:</span> <span class="s1">&#39;ps&#39;</span><span class="p">,</span>
+                        <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                        <span class="s1">&#39;name_code&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">code</span><span class="p">,</span>
+                        <span class="s1">&#39;bus&#39;</span><span class="p">:</span> <span class="n">get_obj_ref</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">bus</span><span class="p">),</span>
+                        <span class="s1">&#39;active&#39;</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">active</span><span class="p">),</span>
+                        <span class="s1">&#39;Vset&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Vset</span><span class="p">,</span>
+                        <span class="s1">&#39;Bset&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Bset</span><span class="p">,</span>
+                        <span class="s1">&#39;Bmin&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Bmin</span><span class="p">,</span>
+                        <span class="s1">&#39;Bmax&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Bmax</span><span class="p">,</span>
+                        <span class="s1">&#39;droop&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">droop</span><span class="p">,</span>
+                        <span class="s1">&#39;is_controlled&#39;</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">is_controlled</span><span class="p">),</span>
+                        <span class="s1">&#39;shedding_cost&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Cost</span>
+                        <span class="p">}</span> <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">get_svcs</span><span class="p">()]</span>
+
+    <span class="n">element_profiles</span><span class="p">[</span><span class="s1">&#39;SVC&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span>
+                                <span class="s1">&#39;active&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">active_prof</span><span class="p">),</span>
+                                <span class="s1">&#39;Vset&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">Vset_prof</span><span class="p">),</span>
+                                <span class="s1">&#39;Bset&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">Bset_prof</span><span class="p">),</span> <span class="p">}</span> <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span>
+                               <span class="n">circuit</span><span class="o">.</span><span class="n">get_svcs</span><span class="p">()]</span>
+
+    <span class="c1"># Synchronous compensator</span>
+    <span class="n">elements</span><span class="p">[</span><span class="s1">&#39;Synchronous compensator&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span>
+                                            <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;synchronous_compensator&#39;</span><span class="p">,</span>
+                                            <span class="s1">&#39;phases&#39;</span><span class="p">:</span> <span class="s1">&#39;ps&#39;</span><span class="p">,</span>
+                                            <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                            <span class="s1">&#39;name_code&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">code</span><span class="p">,</span>
+                                            <span class="s1">&#39;bus&#39;</span><span class="p">:</span> <span class="n">get_obj_ref</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">bus</span><span class="p">),</span>
+                                            <span class="s1">&#39;active&#39;</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">active</span><span class="p">),</span>
+                                            <span class="s1">&#39;Vset&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Vset</span><span class="p">,</span>
+                                            <span class="s1">&#39;Qset&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Qset</span><span class="p">,</span>
+                                            <span class="s1">&#39;Qmin&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Qmin</span><span class="p">,</span>
+                                            <span class="s1">&#39;Qmax&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Qmax</span><span class="p">,</span>
+                                            <span class="s1">&#39;Snom&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Snom</span><span class="p">,</span>
+                                            <span class="s1">&#39;is_controlled&#39;</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">is_controlled</span><span class="p">),</span>
+                                            <span class="s1">&#39;shedding_cost&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Cost</span>
+                                            <span class="p">}</span> <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">get_synchronous_compensators</span><span class="p">()]</span>
+
+    <span class="n">element_profiles</span><span class="p">[</span><span class="s1">&#39;Synchronous compensator&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span>
+                                                    <span class="s1">&#39;active&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">active_prof</span><span class="p">),</span>
+                                                    <span class="s1">&#39;Vset&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">Vset_prof</span><span class="p">),</span>
+                                                    <span class="s1">&#39;Qset&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">Qset_prof</span><span class="p">),</span> <span class="p">}</span> <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span>
+                                                   <span class="n">circuit</span><span class="o">.</span><span class="n">get_synchronous_compensators</span><span class="p">()]</span>
 
     <span class="c1"># current injection</span>
     <span class="n">elements</span><span class="p">[</span><span class="s1">&#39;Current injection&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span>
@@ -2124,6 +2214,101 @@
                                  <span class="s1">&#39;contingency_factor1&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span>
                                      <span class="n">elm</span><span class="o">.</span><span class="n">contingency_factor_prof</span><span class="p">)}</span> <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span>
                                 <span class="n">circuit</span><span class="o">.</span><span class="n">get_upfc</span><span class="p">()]</span>
+
+    <span class="c1"># TCSC</span>
+    <span class="n">elements</span><span class="p">[</span><span class="s2">&quot;TCSC&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span>
+                         <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;tcsc&#39;</span><span class="p">,</span>
+                         <span class="s1">&#39;phases&#39;</span><span class="p">:</span> <span class="s1">&#39;ps&#39;</span><span class="p">,</span>
+                         <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                         <span class="s1">&#39;name_code&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">code</span><span class="p">,</span>
+                         <span class="s1">&#39;bus_from&#39;</span><span class="p">:</span> <span class="n">get_obj_ref</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">bus_from</span><span class="p">),</span>
+                         <span class="s1">&#39;bus_to&#39;</span><span class="p">:</span> <span class="n">get_obj_ref</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">bus_to</span><span class="p">),</span>
+                         <span class="s1">&#39;cn_from&#39;</span><span class="p">:</span> <span class="n">get_obj_ref</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">cn_from</span><span class="p">),</span>
+                         <span class="s1">&#39;cn_to&#39;</span><span class="p">:</span> <span class="n">get_obj_ref</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">cn_to</span><span class="p">),</span>
+                         <span class="s1">&#39;active&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">active</span><span class="p">,</span>
+                         <span class="s1">&#39;rate&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">rate</span><span class="p">,</span>
+                         <span class="s1">&#39;contingency_factor1&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">contingency_factor</span><span class="p">,</span>
+                         <span class="s1">&#39;r&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">R</span><span class="p">,</span>
+                         <span class="s1">&#39;x&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">X</span><span class="p">,</span>
+                         <span class="s1">&#39;x_min&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">X_min</span><span class="p">,</span>
+                         <span class="s1">&#39;x_max&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">X_max</span><span class="p">,</span>
+                         <span class="s1">&#39;Pfset&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Pfset</span><span class="p">,</span>
+                         <span class="s1">&#39;control_mode&#39;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">control_mode</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+                         <span class="s1">&#39;overload_cost&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Cost</span><span class="p">,</span>
+                         <span class="s1">&#39;capex&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">capex</span><span class="p">,</span>
+                         <span class="s1">&#39;opex&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">opex</span><span class="p">,</span>
+                         <span class="s1">&#39;build_status&#39;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">build_status</span><span class="o">.</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span>
+                         <span class="p">}</span> <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">get_tcsc</span><span class="p">()]</span>
+    <span class="n">element_profiles</span><span class="p">[</span><span class="s2">&quot;TCSC&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span>
+                                 <span class="s1">&#39;active&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">active_prof</span><span class="p">),</span>
+                                 <span class="s1">&#39;rate&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">rate_prof</span><span class="p">),</span>
+                                 <span class="s1">&#39;contingency_factor1&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span>
+                                     <span class="n">elm</span><span class="o">.</span><span class="n">contingency_factor_prof</span><span class="p">)}</span> <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span>
+                                <span class="n">circuit</span><span class="o">.</span><span class="n">get_tcsc</span><span class="p">()]</span>
+
+    <span class="c1"># SSSC</span>
+    <span class="n">elements</span><span class="p">[</span><span class="s2">&quot;SSSC&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span>
+                         <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;sssc&#39;</span><span class="p">,</span>
+                         <span class="s1">&#39;phases&#39;</span><span class="p">:</span> <span class="s1">&#39;ps&#39;</span><span class="p">,</span>
+                         <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                         <span class="s1">&#39;name_code&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">code</span><span class="p">,</span>
+                         <span class="s1">&#39;bus_from&#39;</span><span class="p">:</span> <span class="n">get_obj_ref</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">bus_from</span><span class="p">),</span>
+                         <span class="s1">&#39;bus_to&#39;</span><span class="p">:</span> <span class="n">get_obj_ref</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">bus_to</span><span class="p">),</span>
+                         <span class="s1">&#39;cn_from&#39;</span><span class="p">:</span> <span class="n">get_obj_ref</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">cn_from</span><span class="p">),</span>
+                         <span class="s1">&#39;cn_to&#39;</span><span class="p">:</span> <span class="n">get_obj_ref</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">cn_to</span><span class="p">),</span>
+                         <span class="s1">&#39;active&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">active</span><span class="p">,</span>
+                         <span class="s1">&#39;rate&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">rate</span><span class="p">,</span>
+                         <span class="s1">&#39;contingency_factor1&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">contingency_factor</span><span class="p">,</span>
+                         <span class="s1">&#39;r&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">R</span><span class="p">,</span>
+                         <span class="s1">&#39;x&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">X</span><span class="p">,</span>
+                         <span class="s1">&#39;Pfset&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Pfset</span><span class="p">,</span>
+                         <span class="s1">&#39;Vcr_max&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Vcr_max</span><span class="p">,</span>
+                         <span class="s1">&#39;overload_cost&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Cost</span><span class="p">,</span>
+                         <span class="s1">&#39;capex&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">capex</span><span class="p">,</span>
+                         <span class="s1">&#39;opex&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">opex</span><span class="p">,</span>
+                         <span class="s1">&#39;build_status&#39;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">build_status</span><span class="o">.</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span>
+                         <span class="p">}</span> <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">get_sssc</span><span class="p">()]</span>
+    <span class="n">element_profiles</span><span class="p">[</span><span class="s2">&quot;SSSC&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span>
+                                 <span class="s1">&#39;active&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">active_prof</span><span class="p">),</span>
+                                 <span class="s1">&#39;rate&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">rate_prof</span><span class="p">),</span>
+                                 <span class="s1">&#39;contingency_factor1&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span>
+                                     <span class="n">elm</span><span class="o">.</span><span class="n">contingency_factor_prof</span><span class="p">)}</span> <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span>
+                                <span class="n">circuit</span><span class="o">.</span><span class="n">get_sssc</span><span class="p">()]</span>
+
+    <span class="c1"># IPFC</span>
+    <span class="n">elements</span><span class="p">[</span><span class="s2">&quot;IPFC&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span>
+                         <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;ipfc&#39;</span><span class="p">,</span>
+                         <span class="s1">&#39;phases&#39;</span><span class="p">:</span> <span class="s1">&#39;ps&#39;</span><span class="p">,</span>
+                         <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                         <span class="s1">&#39;name_code&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">code</span><span class="p">,</span>
+                         <span class="s1">&#39;bus_from&#39;</span><span class="p">:</span> <span class="n">get_obj_ref</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">bus_from</span><span class="p">),</span>
+                         <span class="s1">&#39;bus_to&#39;</span><span class="p">:</span> <span class="n">get_obj_ref</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">bus_to</span><span class="p">),</span>
+                         <span class="s1">&#39;cn_from&#39;</span><span class="p">:</span> <span class="n">get_obj_ref</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">cn_from</span><span class="p">),</span>
+                         <span class="s1">&#39;cn_to&#39;</span><span class="p">:</span> <span class="n">get_obj_ref</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">cn_to</span><span class="p">),</span>
+                         <span class="s1">&#39;active&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">active</span><span class="p">,</span>
+                         <span class="s1">&#39;rate&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">rate</span><span class="p">,</span>
+                         <span class="s1">&#39;contingency_factor1&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">contingency_factor</span><span class="p">,</span>
+                         <span class="s1">&#39;r&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">R</span><span class="p">,</span>
+                         <span class="s1">&#39;x&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">X</span><span class="p">,</span>
+                         <span class="s1">&#39;Pfset&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Pfset</span><span class="p">,</span>
+                         <span class="s1">&#39;Qfset&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Qfset</span><span class="p">,</span>
+                         <span class="s1">&#39;Vcr_max&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Vcr_max</span><span class="p">,</span>
+                         <span class="s1">&#39;Vcr_mag&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Vcr_mag</span><span class="p">,</span>
+                         <span class="s1">&#39;Vcr_angle&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Vcr_angle</span><span class="p">,</span>
+                         <span class="s1">&#39;control_mode&#39;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">control_mode</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+                         <span class="s1">&#39;is_master&#39;</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">is_master</span><span class="p">),</span>
+                         <span class="s1">&#39;master_ipfc&#39;</span><span class="p">:</span> <span class="n">get_obj_ref</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">master_ipfc</span><span class="p">)</span> <span class="k">if</span> <span class="n">elm</span><span class="o">.</span><span class="n">master_ipfc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>
+                         <span class="s1">&#39;overload_cost&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Cost</span><span class="p">,</span>
+                         <span class="s1">&#39;capex&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">capex</span><span class="p">,</span>
+                         <span class="s1">&#39;opex&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">opex</span><span class="p">,</span>
+                         <span class="s1">&#39;build_status&#39;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">build_status</span><span class="o">.</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span>
+                         <span class="p">}</span> <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">get_ipfc</span><span class="p">()]</span>
+    <span class="n">element_profiles</span><span class="p">[</span><span class="s2">&quot;IPFC&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">idtag</span><span class="p">,</span>
+                                 <span class="s1">&#39;active&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">active_prof</span><span class="p">),</span>
+                                 <span class="s1">&#39;rate&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span><span class="n">elm</span><span class="o">.</span><span class="n">rate_prof</span><span class="p">),</span>
+                                 <span class="s1">&#39;contingency_factor1&#39;</span><span class="p">:</span> <span class="n">profile_to_json</span><span class="p">(</span>
+                                     <span class="n">elm</span><span class="o">.</span><span class="n">contingency_factor_prof</span><span class="p">)}</span> <span class="k">for</span> <span class="n">elm</span> <span class="ow">in</span>
+                                <span class="n">circuit</span><span class="o">.</span><span class="n">get_ipfc</span><span class="p">()]</span>
 
     <span class="c1"># VSC</span>
     <span class="c1"># modes = {ConverterControlType.type_0_free: 0,</span>

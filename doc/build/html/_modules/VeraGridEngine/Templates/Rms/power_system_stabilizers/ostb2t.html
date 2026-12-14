@@ -1,0 +1,376 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.power_system_stabilizers.ostb2t &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.power_system_stabilizers.ostb2t</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.power_system_stabilizers.ostb2t</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Ontario Hydro delta-omega stabilizer using the PSS/E OSTB2T configuration.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.procedural_logic</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FlipFlopLogic</span><span class="p">,</span>
+    <span class="n">TimedPulseLogic</span><span class="p">,</span>
+    <span class="n">bool_and</span><span class="p">,</span>
+    <span class="n">bool_or</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="Ostb2tParameters">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.power_system_stabilizers.html#VeraGridEngine.Templates.Rms.power_system_stabilizers.ostb2t.Ostb2tParameters">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Ostb2tParameters</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;PSS/E OSTB2T constants in the order used by the 33.10 and 35.2 records.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s1">&#39;gain&#39;</span><span class="p">,</span> <span class="s1">&#39;washout_time&#39;</span><span class="p">,</span> <span class="s1">&#39;lead1_ratio&#39;</span><span class="p">,</span> <span class="s1">&#39;lag1_time&#39;</span><span class="p">,</span> <span class="s1">&#39;lead2_ratio&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;lag2_time&#39;</span><span class="p">,</span> <span class="s1">&#39;upper_speed&#39;</span><span class="p">,</span> <span class="s1">&#39;lower_speed&#39;</span><span class="p">,</span> <span class="s1">&#39;angle_gain&#39;</span><span class="p">,</span> <span class="s1">&#39;angle_time&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;negative_voltage_max&#39;</span><span class="p">,</span> <span class="s1">&#39;machine_voltage_max&#39;</span><span class="p">,</span> <span class="s1">&#39;switch_on_time&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;switch_off_time&#39;</span><span class="p">,</span> <span class="s1">&#39;output_max&#39;</span><span class="p">,</span> <span class="s1">&#39;output_min&#39;</span><span class="p">,</span> <span class="s1">&#39;speed_threshold&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;terminal_voltage_threshold&#39;</span><span class="p">,</span> <span class="s1">&#39;field_voltage_threshold&#39;</span><span class="p">,</span> <span class="s1">&#39;seal_time&#39;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gain</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">washout_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+                 <span class="n">lead1_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">lag1_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+                 <span class="n">lead2_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">lag2_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+                 <span class="n">upper_speed</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">lower_speed</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.1</span><span class="p">,</span>
+                 <span class="n">angle_gain</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">angle_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+                 <span class="n">negative_voltage_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">machine_voltage_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+                 <span class="n">switch_on_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">switch_off_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+                 <span class="n">output_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">output_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.1</span><span class="p">,</span>
+                 <span class="n">speed_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">terminal_voltage_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">,</span>
+                 <span class="n">field_voltage_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">seal_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store the exact source parameter concepts used in the model equations.</span>
+
+<span class="sd">        :param gain: K in the delta-omega washout path.</span>
+<span class="sd">        :param washout_time: Positive washout time TS in seconds.</span>
+<span class="sd">        :param lead1_ratio: T1/T3, with T3 supplied by ``lag1_time``.</span>
+<span class="sd">        :param lag1_time: Positive denominator time T3 in seconds.</span>
+<span class="sd">        :param lead2_ratio: T2/T4, with T4 supplied by ``lag2_time``.</span>
+<span class="sd">        :param lag2_time: Positive denominator time T4 in seconds.</span>
+<span class="sd">        :param upper_speed: HLIM for the switched speed path.</span>
+<span class="sd">        :param lower_speed: LLIM for the switched speed path.</span>
+<span class="sd">        :param angle_gain: Positive KANG for the terminal-voltage path.</span>
+<span class="sd">        :param angle_time: Nonnegative TANG in seconds.</span>
+<span class="sd">        :param negative_voltage_max: VNGMX upper bound on the voltage path.</span>
+<span class="sd">        :param machine_voltage_max: VMGMX upper bound on the voltage path.</span>
+<span class="sd">        :param switch_on_time: Minimum closed duration T-ON in seconds.</span>
+<span class="sd">        :param switch_off_time: Maximum closed duration T-OFF in seconds.</span>
+<span class="sd">        :param output_max: VSMX maximum supplementary output.</span>
+<span class="sd">        :param output_min: VSMN minimum supplementary output.</span>
+<span class="sd">        :param speed_threshold: Delta-omega switching threshold.</span>
+<span class="sd">        :param terminal_voltage_threshold: ETHR terminal-voltage threshold.</span>
+<span class="sd">        :param field_voltage_threshold: EFDTHR field-voltage threshold.</span>
+<span class="sd">        :param seal_time: TSEAL retrigger interval in seconds.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gain</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">gain</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">washout_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">washout_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lead1_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">lead1_ratio</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lag1_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">lag1_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lead2_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">lead2_ratio</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lag2_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">lag2_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">upper_speed</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">upper_speed</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lower_speed</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">lower_speed</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">angle_gain</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">angle_gain</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">angle_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">angle_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">negative_voltage_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">negative_voltage_max</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">machine_voltage_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">machine_voltage_max</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">switch_on_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">switch_on_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">switch_off_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">switch_off_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">output_max</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">output_min</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">speed_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">speed_threshold</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">terminal_voltage_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">terminal_voltage_threshold</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">field_voltage_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">field_voltage_threshold</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">seal_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">seal_time</span></div>
+
+
+
+<div class="viewcode-block" id="build_ostb2t_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.power_system_stabilizers.html#VeraGridEngine.Templates.Rms.power_system_stabilizers.ostb2t.build_ostb2t_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_ostb2t_template</span><span class="p">(</span><span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                          <span class="n">parameters</span><span class="p">:</span> <span class="n">Ostb2tParameters</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the OSTB2T switched speed stabilizer and voltage path.</span>
+
+<span class="sd">    The speed path uses the documented washout and two lead-lag sections.</span>
+<span class="sd">    Its S1 switching logic follows the source&#39;s voltage/speed pickup, TSEAL</span>
+<span class="sd">    seal, minimum T-ON and maximum T-OFF behavior. The terminal-voltage path</span>
+<span class="sd">    and both output limiters follow the printed 33.10/35.2 block diagram.</span>
+
+<span class="sd">    :param vf: Shared symbolic variable factory.</span>
+<span class="sd">    :param name: Optional runtime instance name.</span>
+<span class="sd">    :param parameters: Source settings; defaults are illustrative only.</span>
+<span class="sd">    :return: A native three-input, one-output OSTB2T template.</span>
+<span class="sd">    :raises ValueError: Nonfinite or structurally invalid settings.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="n">Ostb2tParameters</span> <span class="o">=</span> <span class="n">Ostb2tParameters</span><span class="p">()</span> <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">parameters</span>
+    <span class="n">values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">gain</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">washout_time</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">lead1_ratio</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">lag1_time</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">lead2_ratio</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">lag2_time</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">upper_speed</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">lower_speed</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">angle_gain</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">angle_time</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">negative_voltage_max</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">machine_voltage_max</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">switch_on_time</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">switch_off_time</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">output_max</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">output_min</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">speed_threshold</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">terminal_voltage_threshold</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">field_voltage_threshold</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">seal_time</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;OSTB2T parameters must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">washout_time</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">lag1_time</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">lag2_time</span><span class="p">,</span>
+             <span class="n">settings</span><span class="o">.</span><span class="n">angle_gain</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">settings</span><span class="o">.</span><span class="n">angle_time</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;OSTB2T filter times and KANG are invalid&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">switch_on_time</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">switch_off_time</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">seal_time</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;OSTB2T switching durations must be nonnegative&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">switch_off_time</span> <span class="o">&lt;</span> <span class="n">settings</span><span class="o">.</span><span class="n">switch_on_time</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;OSTB2T T-OFF must not be shorter than T-ON&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">lower_speed</span> <span class="o">&gt;</span> <span class="n">settings</span><span class="o">.</span><span class="n">upper_speed</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;OSTB2T LLIM must not exceed HLIM&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">output_min</span> <span class="o">&gt;</span> <span class="n">settings</span><span class="o">.</span><span class="n">output_max</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;OSTB2T VSMN must not exceed VSMX&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">negative_voltage_max</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">machine_voltage_max</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;OSTB2T voltage path maxima must be nonnegative&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;OSTB2T&#39;</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span>
+    <span class="n">builder</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vf</span><span class="p">,</span> <span class="n">template_name</span><span class="p">)</span>
+    <span class="n">speed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;SpeedDeviationPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">terminal_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;ETerminalPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+    <span class="n">field_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;EfdPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+    <span class="n">gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;K&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">gain</span><span class="p">)</span>
+    <span class="n">washout_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TS&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">washout_time</span><span class="p">)</span>
+    <span class="n">lead1_ratio</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;T1_T3&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">lead1_ratio</span><span class="p">)</span>
+    <span class="n">lag1_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;T3&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">lag1_time</span><span class="p">)</span>
+    <span class="n">lead2_ratio</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;T2_T4&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">lead2_ratio</span><span class="p">)</span>
+    <span class="n">lag2_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;T4&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">lag2_time</span><span class="p">)</span>
+    <span class="n">lower_speed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;LLIM&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">lower_speed</span><span class="p">)</span>
+    <span class="n">upper_speed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;HLIM&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">upper_speed</span><span class="p">)</span>
+    <span class="n">angle_gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KANG&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">angle_gain</span><span class="p">)</span>
+    <span class="n">angle_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TANG&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">angle_time</span><span class="p">)</span>
+    <span class="n">negative_voltage_max</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VNGMX&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">negative_voltage_max</span><span class="p">)</span>
+    <span class="n">machine_voltage_max</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VMGMX&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">machine_voltage_max</span><span class="p">)</span>
+    <span class="n">switch_on_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;T_ON&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">switch_on_time</span><span class="p">)</span>
+    <span class="n">switch_off_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;T_OFF&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">switch_off_time</span><span class="p">)</span>
+    <span class="n">output_max</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VSMX&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">output_max</span><span class="p">)</span>
+    <span class="n">output_min</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VSMN&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">output_min</span><span class="p">)</span>
+    <span class="n">speed_threshold</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;DWTHR&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">speed_threshold</span><span class="p">)</span>
+    <span class="n">voltage_threshold</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;ETHR&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">terminal_voltage_threshold</span><span class="p">)</span>
+    <span class="n">field_threshold</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;EFDTHR&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">field_voltage_threshold</span><span class="p">)</span>
+    <span class="n">seal_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TSEAL&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">seal_time</span><span class="p">)</span>
+
+    <span class="n">switch_state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;S1&#39;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">seal_state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TSEALActive&#39;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">on_timer_state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TOnActive&#39;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">off_timer_state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TOffActive&#39;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+
+    <span class="n">washout</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">washout</span><span class="p">(</span>
+        <span class="s1">&#39;WashedSpeedPu&#39;</span><span class="p">,</span> <span class="n">speed</span><span class="p">,</span> <span class="n">washout_time</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">washout_time</span><span class="p">,</span>
+        <span class="n">gain</span><span class="p">,</span> <span class="n">speed</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">lead1</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">lead_lag</span><span class="p">(</span>
+        <span class="s1">&#39;LeadLag1Pu&#39;</span><span class="p">,</span> <span class="n">washout</span><span class="p">,</span> <span class="n">lead1_ratio</span> <span class="o">*</span> <span class="n">lag1_time</span><span class="p">,</span> <span class="n">lag1_time</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">lead1_ratio</span> <span class="o">*</span> <span class="n">settings</span><span class="o">.</span><span class="n">lag1_time</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">lag1_time</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">lead2</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">lead_lag</span><span class="p">(</span>
+        <span class="s1">&#39;LeadLag2Pu&#39;</span><span class="p">,</span> <span class="n">lead1</span><span class="p">,</span> <span class="n">lead2_ratio</span> <span class="o">*</span> <span class="n">lag2_time</span><span class="p">,</span> <span class="n">lag2_time</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">lead2_ratio</span> <span class="o">*</span> <span class="n">settings</span><span class="o">.</span><span class="n">lag2_time</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">lag2_time</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">bounded_speed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;BoundedSpeedPu&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">lead2</span><span class="p">,</span> <span class="n">lower_speed</span><span class="p">,</span> <span class="n">upper_speed</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">angle_path</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span>
+        <span class="s1">&#39;FilteredTerminalVoltagePu&#39;</span><span class="p">,</span> <span class="n">terminal_voltage</span><span class="p">,</span> <span class="n">angle_time</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">angle_time</span><span class="p">,</span>
+        <span class="n">terminal_voltage</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">angle_path_signal</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span>
+        <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">angle_gain</span> <span class="o">*</span> <span class="n">angle_path</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">negative_voltage_max</span><span class="p">),</span>
+        <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">machine_voltage_max</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">angle_signal</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;BoundedAnglePu&#39;</span><span class="p">,</span>
+        <span class="n">angle_path_signal</span><span class="p">,</span>
+        <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">angle_path_signal</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">machine_voltage_max</span><span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="n">under_voltage</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">Comparison</span> <span class="o">=</span> <span class="n">terminal_voltage</span> <span class="o">&lt;</span> <span class="n">voltage_threshold</span>
+    <span class="n">speed_high</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">Comparison</span> <span class="o">=</span> <span class="n">speed</span> <span class="o">&gt;</span> <span class="n">speed_threshold</span>
+    <span class="n">voltage_sealed</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">Comparison</span> <span class="o">=</span> <span class="n">seal_state</span> <span class="o">&gt;</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">switch_open</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">Comparison</span> <span class="o">=</span> <span class="n">switch_state</span> <span class="o">&lt;</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">close_condition</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">Expr</span> <span class="o">=</span> <span class="n">bool_and</span><span class="p">(</span><span class="n">speed_high</span><span class="p">,</span> <span class="n">bool_or</span><span class="p">(</span><span class="n">under_voltage</span><span class="p">,</span> <span class="n">voltage_sealed</span><span class="p">))</span>
+    <span class="n">speed_low</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">Comparison</span> <span class="o">=</span> <span class="n">speed</span> <span class="o">&lt;</span> <span class="n">speed_threshold</span>
+    <span class="n">field_low</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">Comparison</span> <span class="o">=</span> <span class="n">field_voltage</span> <span class="o">&lt;</span> <span class="n">field_threshold</span>
+    <span class="n">switch_closed</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">Comparison</span> <span class="o">=</span> <span class="n">switch_state</span> <span class="o">&gt;</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">minimum_on_finished</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">Comparison</span> <span class="o">=</span> <span class="n">on_timer_state</span> <span class="o">&lt;</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">maximum_on_finished</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">Comparison</span> <span class="o">=</span> <span class="n">off_timer_state</span> <span class="o">&lt;</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">normal_open_condition</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">Expr</span> <span class="o">=</span> <span class="n">bool_and</span><span class="p">(</span><span class="n">bool_or</span><span class="p">(</span><span class="n">speed_low</span><span class="p">,</span> <span class="n">field_low</span><span class="p">),</span> <span class="n">minimum_on_finished</span><span class="p">)</span>
+    <span class="n">reset_condition</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">Expr</span> <span class="o">=</span> <span class="n">bool_and</span><span class="p">(</span>
+        <span class="n">switch_closed</span><span class="p">,</span>
+        <span class="n">bool_or</span><span class="p">(</span><span class="n">normal_open_condition</span><span class="p">,</span> <span class="n">maximum_on_finished</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">switch_on_time</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">set_signal</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">Expr</span> <span class="o">=</span> <span class="n">close_condition</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">set_signal</span> <span class="o">=</span> <span class="n">on_timer_state</span>
+    <span class="n">set_condition</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">Expr</span> <span class="o">=</span> <span class="n">bool_and</span><span class="p">(</span><span class="n">set_signal</span><span class="p">,</span> <span class="n">switch_open</span><span class="p">,</span> <span class="n">off_timer_state</span> <span class="o">&gt;</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.5</span><span class="p">))</span>
+
+    <span class="n">builder</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span>
+        <span class="n">TimedPulseLogic</span><span class="p">(</span><span class="n">seal_state</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">under_voltage</span><span class="p">,</span> <span class="n">seal_time</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">template_name</span> <span class="o">+</span> <span class="s1">&#39;_TSEAL&#39;</span><span class="p">),</span>
+        <span class="n">TimedPulseLogic</span><span class="p">(</span><span class="n">on_timer_state</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">close_condition</span><span class="p">,</span> <span class="n">switch_on_time</span><span class="p">,</span>
+                        <span class="n">name</span><span class="o">=</span><span class="n">template_name</span> <span class="o">+</span> <span class="s1">&#39;_T_ON&#39;</span><span class="p">),</span>
+        <span class="n">TimedPulseLogic</span><span class="p">(</span><span class="n">off_timer_state</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">close_condition</span><span class="p">,</span> <span class="n">switch_off_time</span><span class="p">,</span>
+                        <span class="n">name</span><span class="o">=</span><span class="n">template_name</span> <span class="o">+</span> <span class="s1">&#39;_T_OFF&#39;</span><span class="p">),</span>
+        <span class="n">FlipFlopLogic</span><span class="p">(</span><span class="n">switch_state</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">set_condition</span><span class="p">,</span> <span class="n">reset_condition</span><span class="p">,</span>
+                      <span class="n">name</span><span class="o">=</span><span class="n">template_name</span> <span class="o">+</span> <span class="s1">&#39;_S1&#39;</span><span class="p">),</span>
+    <span class="p">))</span>
+
+    <span class="n">output</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;VOTHSG&#39;</span><span class="p">,</span>
+        <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">angle_signal</span> <span class="o">+</span> <span class="n">switch_state</span> <span class="o">*</span> <span class="n">bounded_speed</span><span class="p">,</span> <span class="n">output_min</span><span class="p">,</span> <span class="n">output_max</span><span class="p">),</span>
+        <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">angle_signal</span><span class="p">,</span> <span class="n">output_min</span><span class="p">,</span> <span class="n">output_max</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">builder</span><span class="o">.</span><span class="n">finish</span><span class="p">((</span><span class="n">output</span><span class="p">,),</span> <span class="s1">&#39;Ontario Hydro delta-omega stabilizer with timed S1 switching&#39;</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

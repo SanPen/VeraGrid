@@ -26,7 +26,7 @@ class RmsPlotDialog(QDialog):
     def __init__(self, results: RmsResults, parent=None):
         super().__init__(parent)
 
-        devices = results.devices
+        devices = list(results.devices_vars_info.keys())
 
         devices_options = {}
         for device in devices:
@@ -158,7 +158,7 @@ class RmsPlotDialog(QDialog):
 
         :return: None.
         """
-        if is_dialog_available(self._plot_dialogue) and len(self.selected_vars) > 0:
+        if self._plot_dialogue is not None and is_dialog_available(self._plot_dialogue) and len(self.selected_vars) > 0:
             selected_col_idx: list[int] = [self.uid2idx[uid] for uid in self.selected_vars]
             series_names: list[str] = list()
             series_values: list[np.ndarray] = list()
@@ -196,8 +196,8 @@ class RmsPlotDialog(QDialog):
 
         :return: None.
         """
-        if is_dialog_available(self._plot_dialogue):
-            self._plot_dialogue.reject()
+        if self._plot_dialogue is not None and is_dialog_available(self._plot_dialogue):
+            self._plot_dialogue.close()
             delete_dialog_safely(dialog=self._plot_dialogue)
         else:
             pass

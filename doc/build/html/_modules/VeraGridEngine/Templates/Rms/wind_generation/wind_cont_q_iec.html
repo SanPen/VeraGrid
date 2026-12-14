@@ -1,0 +1,539 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.wind_generation.wind_cont_q_iec &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.wind_generation.wind_cont_q_iec</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.wind_generation.wind_cont_q_iec</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="sd">&quot;&quot;&quot;IEC 61400-27-1:2015 Figure 35 wind-turbine reactive current control.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.procedural_logic</span><span class="w"> </span><span class="kn">import</span> <span class="n">pickup_dropoff</span><span class="p">,</span> <span class="n">sampled_value</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="WindQControlMode">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.wind_generation.html#VeraGridEngine.Templates.Rms.wind_generation.wind_cont_q_iec.WindQControlMode">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">WindQControlMode</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;IEC Table 22 general reactive-power controller modes.&quot;&quot;&quot;</span>
+
+    <span class="n">voltage</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">reactive_power</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">open_loop_reactive_power</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">power_factor</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="n">open_loop_power_factor</span> <span class="o">=</span> <span class="mi">4</span></div>
+
+
+
+<div class="viewcode-block" id="WindUVRTQControlMode">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.wind_generation.html#VeraGridEngine.Templates.Rms.wind_generation.wind_cont_q_iec.WindUVRTQControlMode">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">WindUVRTQControlMode</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;IEC Table 23 reactive current response modes during voltage dips.&quot;&quot;&quot;</span>
+
+    <span class="n">voltage_dependent</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">prefault_plus_voltage_dependent</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">prefault_plus_voltage_and_postfault</span> <span class="o">=</span> <span class="mi">2</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_deadband</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">lower</span><span class="p">:</span> <span class="n">Var</span><span class="p">,</span> <span class="n">upper</span><span class="p">:</span> <span class="n">Var</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Expr</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Apply the IEC voltage-error deadband with continuous outside branches.</span>
+
+<span class="sd">    :param value: Voltage error before the deadband.</span>
+<span class="sd">    :param lower: Lower deadband edge.</span>
+<span class="sd">    :param upper: Upper deadband edge.</span>
+<span class="sd">    :return: Zero inside the deadband and edge-referenced error outside it.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">below</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">value</span> <span class="o">-</span> <span class="n">lower</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">above</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">value</span> <span class="o">-</span> <span class="n">upper</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">below</span> <span class="o">+</span> <span class="n">above</span>
+
+
+<div class="viewcode-block" id="build_wind_cont_q_i_e_c_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.wind_generation.html#VeraGridEngine.Templates.Rms.wind_generation.wind_cont_q_iec.build_wind_cont_q_i_e_c_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_wind_cont_q_i_e_c_template</span><span class="p">(</span>
+        <span class="n">vfactory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">iqh1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">iqmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">iqmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">iqpost</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">kiq</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">kiu</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">kpq</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">kpu</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">kqv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">tiq</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">tpfiltq</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">rdroop</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">tufiltq</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">tpost</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">tqord</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">udb1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">udb2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">umax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span>
+        <span class="n">umin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">uqdip</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">,</span>
+        <span class="n">uref0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">xdroop</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">q_control_mode</span><span class="p">:</span> <span class="n">WindQControlMode</span> <span class="o">=</span> <span class="n">WindQControlMode</span><span class="o">.</span><span class="n">voltage</span><span class="p">,</span>
+        <span class="n">uvrt_q_control_mode</span><span class="p">:</span> <span class="n">WindUVRTQControlMode</span> <span class="o">=</span> <span class="n">WindUVRTQControlMode</span><span class="o">.</span><span class="n">voltage_dependent</span><span class="p">,</span>
+        <span class="n">qmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">qmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">initial_active_power</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">initial_reactive_power</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">initial_voltage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">initial_reactive_current</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">initial_tan_phi</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">initial_external_reference</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the IEC Figure 35 Q controller, voltage droop, and UVRT response.</span>
+
+<span class="sd">    :param vfactory: Factory allocating equation graph symbols.</span>
+<span class="sd">    :param name: Optional unique runtime model name.</span>
+<span class="sd">    :param iqh1: Maximum additional reactive current during a dip.</span>
+<span class="sd">    :param iqmax: Maximum normal reactive current.</span>
+<span class="sd">    :param iqmin: Minimum normal reactive current.</span>
+<span class="sd">    :param iqpost: Additional post-fault reactive current.</span>
+<span class="sd">    :param kiq: Reactive-power PI integration gain.</span>
+<span class="sd">    :param kiu: Voltage PI integration gain.</span>
+<span class="sd">    :param kpq: Reactive-power PI proportional gain.</span>
+<span class="sd">    :param kpu: Voltage PI proportional gain.</span>
+<span class="sd">    :param kqv: Voltage-dependent reactive-current gain.</span>
+<span class="sd">    :param tiq: Reactive-current output lag time in seconds (zero bypasses the lag).</span>
+<span class="sd">    :param tpfiltq: Active-power filter time constant in seconds.</span>
+<span class="sd">    :param rdroop: Resistive voltage-droop impedance in pu.</span>
+<span class="sd">    :param tufiltq: Voltage filter time constant in seconds.</span>
+<span class="sd">    :param tpost: Post-fault reactive-current duration in seconds.</span>
+<span class="sd">    :param tqord: Reactive-current order lag in seconds.</span>
+<span class="sd">    :param udb1: Lower voltage-error deadband edge.</span>
+<span class="sd">    :param udb2: Upper voltage-error deadband edge.</span>
+<span class="sd">    :param umax: Upper voltage PI integrator limit.</span>
+<span class="sd">    :param umin: Lower voltage PI integrator limit.</span>
+<span class="sd">    :param uqdip: Voltage threshold starting UVRT response.</span>
+<span class="sd">    :param uref0: Load-flow voltage reference bias.</span>
+<span class="sd">    :param xdroop: Inductive voltage-droop impedance in pu.</span>
+<span class="sd">    :param q_control_mode: IEC general Q-control mode.</span>
+<span class="sd">    :param uvrt_q_control_mode: IEC UVRT reactive-current mode.</span>
+<span class="sd">    :param qmax: Constant reactive-power maximum; ``None`` exposes the IEC Q-limit input.</span>
+<span class="sd">    :param qmin: Constant reactive-power minimum; ``None`` exposes the IEC Q-limit input.</span>
+<span class="sd">    :param initial_active_power: Solved active power in pu.</span>
+<span class="sd">    :param initial_reactive_power: Solved reactive power in pu.</span>
+<span class="sd">    :param initial_voltage: Solved terminal voltage in pu.</span>
+<span class="sd">    :param initial_reactive_current: Solved reactive current in pu.</span>
+<span class="sd">    :param initial_tan_phi: Load-flow tangent of the initial power-factor angle.</span>
+<span class="sd">    :param initial_external_reference: Solved Q or voltage reference for the selected mode.</span>
+<span class="sd">    :return: `IqCmdPu` and the IEC three-stage `FUVRTPu` signal.</span>
+<span class="sd">    :raises ValueError: Invalid mode values, time constants, limits or seeds.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">values</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">iqh1</span><span class="p">,</span> <span class="n">iqmax</span><span class="p">,</span> <span class="n">iqmin</span><span class="p">,</span> <span class="n">iqpost</span><span class="p">,</span> <span class="n">kiq</span><span class="p">,</span> <span class="n">kiu</span><span class="p">,</span> <span class="n">kpq</span><span class="p">,</span> <span class="n">kpu</span><span class="p">,</span> <span class="n">kqv</span><span class="p">,</span> <span class="n">tiq</span><span class="p">,</span> <span class="n">tpfiltq</span><span class="p">,</span>
+        <span class="n">rdroop</span><span class="p">,</span> <span class="n">tufiltq</span><span class="p">,</span> <span class="n">tpost</span><span class="p">,</span> <span class="n">tqord</span><span class="p">,</span> <span class="n">udb1</span><span class="p">,</span> <span class="n">udb2</span><span class="p">,</span> <span class="n">umax</span><span class="p">,</span> <span class="n">umin</span><span class="p">,</span> <span class="n">uqdip</span><span class="p">,</span>
+        <span class="n">uref0</span><span class="p">,</span> <span class="n">xdroop</span><span class="p">,</span> <span class="n">initial_active_power</span><span class="p">,</span> <span class="n">initial_reactive_power</span><span class="p">,</span>
+        <span class="n">initial_voltage</span><span class="p">,</span> <span class="n">initial_reactive_current</span><span class="p">,</span> <span class="n">initial_tan_phi</span><span class="p">,</span>
+        <span class="n">initial_external_reference</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">qmax</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">values</span> <span class="o">+=</span> <span class="p">(</span><span class="n">qmax</span><span class="p">,)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">qmin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">values</span> <span class="o">+=</span> <span class="p">(</span><span class="n">qmin</span><span class="p">,)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES WindContQIEC values must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">iqh1</span><span class="p">,</span> <span class="n">iqmax</span><span class="p">,</span> <span class="n">kqv</span><span class="p">,</span> <span class="n">tiq</span><span class="p">,</span> <span class="n">tpfiltq</span><span class="p">,</span> <span class="n">rdroop</span><span class="p">,</span> <span class="n">tufiltq</span><span class="p">,</span> <span class="n">tpost</span><span class="p">,</span> <span class="n">tqord</span><span class="p">,</span> <span class="n">xdroop</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES WindContQIEC magnitudes, impedances and times must be nonnegative&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">iqmin</span> <span class="o">&gt;</span> <span class="n">iqmax</span> <span class="ow">or</span> <span class="n">umin</span> <span class="o">&gt;</span> <span class="n">umax</span> <span class="ow">or</span> <span class="n">udb1</span> <span class="o">&gt;</span> <span class="n">udb2</span> <span class="ow">or</span> <span class="n">initial_voltage</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES WindContQIEC limits or initial voltage are inconsistent&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">qmax</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">qmin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">qmin</span> <span class="o">&gt;</span> <span class="n">qmax</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES WindContQIEC reactive-power limits are inconsistent&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">q_control_mode</span><span class="p">,</span> <span class="n">WindQControlMode</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES WindContQIEC general mode must use WindQControlMode&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">uvrt_q_control_mode</span><span class="p">,</span> <span class="n">WindUVRTQControlMode</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES WindContQIEC UVRT mode must use WindUVRTQControlMode&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;WindContQIEC&#39;</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span>
+    <span class="n">model</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vfactory</span><span class="p">,</span> <span class="n">template_name</span><span class="p">)</span>
+    <span class="n">reactive_dip_limit</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.iqh1&#39;</span><span class="p">,</span> <span class="n">iqh1</span><span class="p">)</span>
+    <span class="n">reactive_current_maximum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.iqmax&#39;</span><span class="p">,</span> <span class="n">iqmax</span><span class="p">)</span>
+    <span class="n">reactive_current_minimum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.iqmin&#39;</span><span class="p">,</span> <span class="n">iqmin</span><span class="p">)</span>
+    <span class="n">postfault_reactive_current</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.iqpost&#39;</span><span class="p">,</span> <span class="n">iqpost</span><span class="p">)</span>
+    <span class="n">reactive_power_integral_gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.kiq&#39;</span><span class="p">,</span> <span class="n">kiq</span><span class="p">)</span>
+    <span class="n">voltage_integral_gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.kiu&#39;</span><span class="p">,</span> <span class="n">kiu</span><span class="p">)</span>
+    <span class="n">reactive_power_proportional_gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.kpq&#39;</span><span class="p">,</span> <span class="n">kpq</span><span class="p">)</span>
+    <span class="n">voltage_proportional_gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.kpu&#39;</span><span class="p">,</span> <span class="n">kpu</span><span class="p">)</span>
+    <span class="n">uvrt_reactive_gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.kqv&#39;</span><span class="p">,</span> <span class="n">kqv</span><span class="p">)</span>
+    <span class="n">reactive_current_lag_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.tiq&#39;</span><span class="p">,</span> <span class="n">tiq</span><span class="p">)</span>
+    <span class="n">active_power_filter_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.tpfiltq&#39;</span><span class="p">,</span> <span class="n">tpfiltq</span><span class="p">)</span>
+    <span class="n">resistive_droop</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.rdroop&#39;</span><span class="p">,</span> <span class="n">rdroop</span><span class="p">)</span>
+    <span class="n">voltage_filter_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.tufiltq&#39;</span><span class="p">,</span> <span class="n">tufiltq</span><span class="p">)</span>
+    <span class="n">postfault_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.tpost&#39;</span><span class="p">,</span> <span class="n">tpost</span><span class="p">)</span>
+    <span class="n">reactive_order_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.tqord&#39;</span><span class="p">,</span> <span class="n">tqord</span><span class="p">)</span>
+    <span class="n">voltage_deadband_lower</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.udb1&#39;</span><span class="p">,</span> <span class="n">udb1</span><span class="p">)</span>
+    <span class="n">voltage_deadband_upper</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.udb2&#39;</span><span class="p">,</span> <span class="n">udb2</span><span class="p">)</span>
+    <span class="n">voltage_integral_maximum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.umax&#39;</span><span class="p">,</span> <span class="n">umax</span><span class="p">)</span>
+    <span class="n">voltage_integral_minimum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.umin&#39;</span><span class="p">,</span> <span class="n">umin</span><span class="p">)</span>
+    <span class="n">dip_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.uqdip&#39;</span><span class="p">,</span> <span class="n">uqdip</span><span class="p">)</span>
+    <span class="n">voltage_reference_bias</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.uref0&#39;</span><span class="p">,</span> <span class="n">uref0</span><span class="p">)</span>
+    <span class="n">inductive_droop</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.xdroop&#39;</span><span class="p">,</span> <span class="n">xdroop</span><span class="p">)</span>
+
+    <span class="n">active_power_input</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;PwtPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">initial_active_power</span><span class="p">))</span>
+    <span class="n">reactive_power_input</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;QwtPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">initial_reactive_power</span><span class="p">))</span>
+    <span class="n">terminal_voltage_input</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;UwtPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">initial_voltage</span><span class="p">))</span>
+    <span class="n">external_reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;XwtRefPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">initial_external_reference</span><span class="p">))</span>
+    <span class="n">freeze_input</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;FreezePu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">initial_power_factor</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQIEC.tanPhiInit&#39;</span><span class="p">,</span> <span class="n">initial_tan_phi</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">qmax</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">qmin</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">reactive_power_maximum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;QwtMaxPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+        <span class="n">reactive_power_minimum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;QwtMinPu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">))</span>
+    <span class="k">elif</span> <span class="n">qmax</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">qmin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">reactive_power_maximum</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQLimIEC.qmax&#39;</span><span class="p">,</span> <span class="n">qmax</span><span class="p">)</span>
+        <span class="n">reactive_power_minimum</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;WindContQLimIEC.qmin&#39;</span><span class="p">,</span> <span class="n">qmin</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;CGMES WindContQIEC dynamic Q limits must be supplied as a pair&#39;</span><span class="p">)</span>
+
+    <span class="n">filtered_active_power</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="k">if</span> <span class="n">tpfiltq</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="c1"># Annex G.4 holds a positive-time filter&#39;s state when the freeze flag is raised.</span>
+        <span class="n">filtered_active_power</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;FilteredPwtPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span>
+            <span class="n">filtered_active_power</span><span class="p">,</span>
+            <span class="p">(</span><span class="n">active_power_input</span> <span class="o">-</span> <span class="n">filtered_active_power</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">freeze_input</span><span class="p">)</span>
+            <span class="o">/</span> <span class="n">active_power_filter_time</span><span class="p">,</span>
+            <span class="n">Const</span><span class="p">(</span><span class="n">initial_active_power</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Figure G.6 replaces a zero-time filter with a freeze-controlled sample-and-hold.</span>
+        <span class="n">filtered_active_power</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;FilteredPwtPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">mode_dict</span><span class="p">[</span><span class="n">filtered_active_power</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="n">initial_active_power</span><span class="p">)</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sampled_value</span><span class="p">(</span>
+            <span class="n">output</span><span class="o">=</span><span class="n">filtered_active_power</span><span class="p">,</span>
+            <span class="n">source</span><span class="o">=</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">freeze_input</span><span class="p">)</span> <span class="o">*</span> <span class="n">active_power_input</span>
+                <span class="o">+</span> <span class="n">freeze_input</span> <span class="o">*</span> <span class="n">filtered_active_power</span>
+            <span class="p">),</span>
+            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;WindContQIEC.ActivePowerSample_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+        <span class="p">))</span>
+    <span class="n">filtered_voltage</span><span class="p">:</span> <span class="n">Var</span>
+    <span class="k">if</span> <span class="n">tufiltq</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">filtered_voltage</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;FilteredUwtPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span>
+            <span class="n">filtered_voltage</span><span class="p">,</span>
+            <span class="p">(</span><span class="n">terminal_voltage_input</span> <span class="o">-</span> <span class="n">filtered_voltage</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">freeze_input</span><span class="p">)</span>
+            <span class="o">/</span> <span class="n">voltage_filter_time</span><span class="p">,</span>
+            <span class="n">Const</span><span class="p">(</span><span class="n">initial_voltage</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># The zero-time voltage path uses the same accepted-step freeze state as the P path.</span>
+        <span class="n">filtered_voltage</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;FilteredUwtPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">mode_dict</span><span class="p">[</span><span class="n">filtered_voltage</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="n">initial_voltage</span><span class="p">)</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sampled_value</span><span class="p">(</span>
+            <span class="n">output</span><span class="o">=</span><span class="n">filtered_voltage</span><span class="p">,</span>
+            <span class="n">source</span><span class="o">=</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">freeze_input</span><span class="p">)</span> <span class="o">*</span> <span class="n">terminal_voltage_input</span>
+                <span class="o">+</span> <span class="n">freeze_input</span> <span class="o">*</span> <span class="n">filtered_voltage</span>
+            <span class="p">),</span>
+            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;WindContQIEC.VoltageSample_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+        <span class="p">))</span>
+    <span class="n">voltage_denominator</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">filtered_voltage</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.01</span><span class="p">))</span>
+    <span class="n">voltage_drop_real</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">filtered_voltage</span>
+        <span class="o">-</span> <span class="n">resistive_droop</span> <span class="o">*</span> <span class="n">active_power_input</span> <span class="o">/</span> <span class="n">voltage_denominator</span>
+        <span class="o">-</span> <span class="n">inductive_droop</span> <span class="o">*</span> <span class="n">reactive_power_input</span> <span class="o">/</span> <span class="n">voltage_denominator</span>
+    <span class="p">)</span>
+    <span class="n">voltage_drop_imaginary</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">inductive_droop</span> <span class="o">*</span> <span class="n">active_power_input</span> <span class="o">/</span> <span class="n">voltage_denominator</span>
+        <span class="o">-</span> <span class="n">resistive_droop</span> <span class="o">*</span> <span class="n">reactive_power_input</span> <span class="o">/</span> <span class="n">voltage_denominator</span>
+    <span class="p">)</span>
+    <span class="n">droop_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;UdroopPu&#39;</span><span class="p">,</span>
+        <span class="n">sym</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">voltage_drop_real</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">voltage_drop_imaginary</span> <span class="o">**</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="n">Const</span><span class="p">(</span><span class="n">initial_voltage</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">initial_voltage_denominator</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">initial_voltage</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span>
+    <span class="n">initial_droop_real</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">initial_voltage</span>
+        <span class="o">-</span> <span class="n">rdroop</span> <span class="o">*</span> <span class="n">initial_active_power</span> <span class="o">/</span> <span class="n">initial_voltage_denominator</span>
+        <span class="o">-</span> <span class="n">xdroop</span> <span class="o">*</span> <span class="n">initial_reactive_power</span> <span class="o">/</span> <span class="n">initial_voltage_denominator</span>
+    <span class="p">)</span>
+    <span class="n">initial_droop_imaginary</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">xdroop</span> <span class="o">*</span> <span class="n">initial_active_power</span> <span class="o">/</span> <span class="n">initial_voltage_denominator</span>
+        <span class="o">-</span> <span class="n">rdroop</span> <span class="o">*</span> <span class="n">initial_reactive_power</span> <span class="o">/</span> <span class="n">initial_voltage_denominator</span>
+    <span class="p">)</span>
+    <span class="n">initial_droop_voltage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">initial_droop_real</span><span class="p">,</span> <span class="n">initial_droop_imaginary</span><span class="p">)</span>
+    <span class="n">initial_reactive_voltage_offset</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">initial_droop_voltage</span> <span class="o">-</span> <span class="n">uref0</span>
+
+    <span class="c1"># General mode selection chooses voltage, closed-loop Q/PF, or open-loop Q/PF.</span>
+    <span class="n">q_reference</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">external_reference</span>
+    <span class="k">if</span> <span class="n">q_control_mode</span> <span class="o">==</span> <span class="n">WindQControlMode</span><span class="o">.</span><span class="n">power_factor</span><span class="p">:</span>
+        <span class="n">q_reference</span> <span class="o">=</span> <span class="n">filtered_active_power</span> <span class="o">*</span> <span class="n">initial_power_factor</span>
+    <span class="k">elif</span> <span class="n">q_control_mode</span> <span class="o">==</span> <span class="n">WindQControlMode</span><span class="o">.</span><span class="n">open_loop_power_factor</span><span class="p">:</span>
+        <span class="n">q_reference</span> <span class="o">=</span> <span class="n">filtered_active_power</span> <span class="o">*</span> <span class="n">initial_power_factor</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">limited_q_reference</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span>
+        <span class="n">q_reference</span><span class="p">,</span> <span class="n">reactive_power_minimum</span><span class="p">,</span> <span class="n">reactive_power_maximum</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">filtered_q_reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span>
+        <span class="s1">&#39;QorderPu&#39;</span><span class="p">,</span> <span class="n">limited_q_reference</span><span class="p">,</span> <span class="n">reactive_order_time</span><span class="p">,</span>
+        <span class="n">tqord</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">initial_reactive_power</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">q_error</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">filtered_q_reference</span> <span class="o">-</span> <span class="n">reactive_power_input</span>
+    <span class="n">q_integral</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;WindContQIEC.QIntegralPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">q_loop_enabled</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">q_control_mode</span> <span class="ow">in</span> <span class="p">(</span>
+        <span class="n">WindQControlMode</span><span class="o">.</span><span class="n">reactive_power</span><span class="p">,</span> <span class="n">WindQControlMode</span><span class="o">.</span><span class="n">power_factor</span><span class="p">,</span>
+    <span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span>
+    <span class="n">q_integral_state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span>
+        <span class="n">q_integral</span><span class="p">,</span>
+        <span class="n">Const</span><span class="p">(</span><span class="n">q_loop_enabled</span><span class="p">)</span> <span class="o">*</span> <span class="n">reactive_power_integral_gain</span> <span class="o">*</span> <span class="n">q_error</span><span class="p">,</span>
+        <span class="n">Const</span><span class="p">(</span><span class="n">initial_reactive_voltage_offset</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">q_controller_voltage</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">reactive_power_proportional_gain</span> <span class="o">*</span> <span class="n">q_error</span> <span class="o">+</span> <span class="n">q_integral_state</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">q_control_mode</span> <span class="o">==</span> <span class="n">WindQControlMode</span><span class="o">.</span><span class="n">voltage</span><span class="p">:</span>
+        <span class="n">voltage_reference</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">voltage_reference_bias</span> <span class="o">+</span> <span class="n">external_reference</span>
+    <span class="k">elif</span> <span class="n">q_control_mode</span> <span class="o">==</span> <span class="n">WindQControlMode</span><span class="o">.</span><span class="n">reactive_power</span><span class="p">:</span>
+        <span class="n">voltage_reference</span> <span class="o">=</span> <span class="n">voltage_reference_bias</span> <span class="o">+</span> <span class="n">q_controller_voltage</span>
+    <span class="k">elif</span> <span class="n">q_control_mode</span> <span class="o">==</span> <span class="n">WindQControlMode</span><span class="o">.</span><span class="n">power_factor</span><span class="p">:</span>
+        <span class="n">voltage_reference</span> <span class="o">=</span> <span class="n">voltage_reference_bias</span> <span class="o">+</span> <span class="n">q_controller_voltage</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">voltage_reference</span> <span class="o">=</span> <span class="n">voltage_reference_bias</span>
+    <span class="n">voltage_error</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">_deadband</span><span class="p">(</span><span class="n">voltage_reference</span> <span class="o">-</span> <span class="n">droop_voltage</span><span class="p">,</span> <span class="n">voltage_deadband_lower</span><span class="p">,</span> <span class="n">voltage_deadband_upper</span><span class="p">)</span>
+    <span class="n">voltage_integral</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;WindContQIEC.UIntegralPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">voltage_loop_enabled</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">q_control_mode</span> <span class="ow">in</span> <span class="p">(</span>
+        <span class="n">WindQControlMode</span><span class="o">.</span><span class="n">voltage</span><span class="p">,</span>
+        <span class="n">WindQControlMode</span><span class="o">.</span><span class="n">reactive_power</span><span class="p">,</span>
+        <span class="n">WindQControlMode</span><span class="o">.</span><span class="n">power_factor</span><span class="p">,</span>
+    <span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span>
+    <span class="n">voltage_integral_state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span>
+        <span class="n">voltage_integral</span><span class="p">,</span>
+        <span class="n">Const</span><span class="p">(</span><span class="n">voltage_loop_enabled</span><span class="p">)</span> <span class="o">*</span> <span class="n">voltage_integral_gain</span> <span class="o">*</span> <span class="n">voltage_error</span><span class="p">,</span>
+        <span class="n">Const</span><span class="p">(</span><span class="n">initial_reactive_current</span><span class="p">),</span>
+        <span class="n">voltage_integral_minimum</span><span class="p">,</span>
+        <span class="n">voltage_integral_maximum</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">closed_loop_current</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">voltage_proportional_gain</span> <span class="o">*</span> <span class="n">voltage_error</span> <span class="o">+</span> <span class="n">voltage_integral_state</span>
+    <span class="p">)</span>
+    <span class="n">open_loop_q_current</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">filtered_q_reference</span> <span class="o">/</span> <span class="n">voltage_denominator</span>
+    <span class="n">normal_current</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">closed_loop_current</span>
+    <span class="k">if</span> <span class="n">q_control_mode</span> <span class="o">==</span> <span class="n">WindQControlMode</span><span class="o">.</span><span class="n">open_loop_reactive_power</span><span class="p">:</span>
+        <span class="n">normal_current</span> <span class="o">=</span> <span class="n">open_loop_q_current</span>
+    <span class="k">elif</span> <span class="n">q_control_mode</span> <span class="o">==</span> <span class="n">WindQControlMode</span><span class="o">.</span><span class="n">open_loop_power_factor</span><span class="p">:</span>
+        <span class="n">normal_current</span> <span class="o">=</span> <span class="n">open_loop_q_current</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="c1"># The IEC delay flag is 1 in a dip, 2 for the post-dip timer, and 0 otherwise.</span>
+    <span class="n">voltage_dip</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">dip_voltage</span> <span class="o">-</span> <span class="n">filtered_voltage</span><span class="p">)</span>
+    <span class="n">delay_hold</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;WindContQIEC.DelayHold_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">mode_dict</span><span class="p">[</span><span class="n">delay_hold</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pickup_dropoff</span><span class="p">(</span>
+        <span class="n">output</span><span class="o">=</span><span class="n">delay_hold</span><span class="p">,</span>
+        <span class="n">boolexpr</span><span class="o">=</span><span class="n">voltage_dip</span><span class="p">,</span>
+        <span class="n">Tpick</span><span class="o">=</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+        <span class="n">Tdrop</span><span class="o">=</span><span class="n">postfault_time</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;WindContQIEC.DelayFlagTimer_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+    <span class="p">))</span>
+    <span class="n">fault_stage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;FUVRTPu&#39;</span><span class="p">,</span> <span class="n">voltage_dip</span> <span class="o">+</span> <span class="n">Const</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">delay_hold</span> <span class="o">-</span> <span class="n">voltage_dip</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">voltage_dependent_current</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span>
+        <span class="n">uvrt_reactive_gain</span> <span class="o">*</span> <span class="p">(</span><span class="n">voltage_deadband_lower</span> <span class="o">-</span> <span class="n">filtered_voltage</span><span class="p">),</span>
+        <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">reactive_dip_limit</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">prefault_current</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">normal_current</span>
+    <span class="n">fault_current</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">voltage_dependent_current</span>
+    <span class="k">if</span> <span class="n">uvrt_q_control_mode</span> <span class="o">==</span> <span class="n">WindUVRTQControlMode</span><span class="o">.</span><span class="n">prefault_plus_voltage_dependent</span><span class="p">:</span>
+        <span class="n">fault_current</span> <span class="o">=</span> <span class="n">prefault_current</span> <span class="o">+</span> <span class="n">voltage_dependent_current</span>
+    <span class="k">elif</span> <span class="n">uvrt_q_control_mode</span> <span class="o">==</span> <span class="n">WindUVRTQControlMode</span><span class="o">.</span><span class="n">prefault_plus_voltage_and_postfault</span><span class="p">:</span>
+        <span class="n">fault_current</span> <span class="o">=</span> <span class="n">prefault_current</span> <span class="o">+</span> <span class="n">voltage_dependent_current</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">postfault_current</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">prefault_current</span>
+    <span class="k">if</span> <span class="n">uvrt_q_control_mode</span> <span class="o">==</span> <span class="n">WindUVRTQControlMode</span><span class="o">.</span><span class="n">prefault_plus_voltage_and_postfault</span><span class="p">:</span>
+        <span class="n">postfault_current</span> <span class="o">=</span> <span class="n">prefault_current</span> <span class="o">+</span> <span class="n">postfault_reactive_current</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">current_command</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">voltage_dip</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">delay_hold</span><span class="p">)</span> <span class="o">*</span> <span class="n">normal_current</span>
+        <span class="o">+</span> <span class="n">voltage_dip</span> <span class="o">*</span> <span class="n">fault_current</span>
+        <span class="o">+</span> <span class="p">(</span><span class="n">delay_hold</span> <span class="o">-</span> <span class="n">voltage_dip</span><span class="p">)</span> <span class="o">*</span> <span class="n">postfault_current</span>
+    <span class="p">)</span>
+    <span class="n">limited_current</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span>
+        <span class="n">current_command</span><span class="p">,</span> <span class="n">reactive_current_minimum</span><span class="p">,</span> <span class="n">reactive_current_maximum</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">tiq</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="c1"># IEC 61400-27-1:2015 retains this fast current state and freezes it during LVRT.</span>
+        <span class="n">reactive_current_state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;WindContQIEC.IqLagPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">reactive_current_output</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span>
+            <span class="n">reactive_current_state</span><span class="p">,</span>
+            <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">voltage_dip</span><span class="p">)</span>
+            <span class="o">*</span> <span class="p">(</span><span class="n">limited_current</span> <span class="o">-</span> <span class="n">reactive_current_state</span><span class="p">)</span>
+            <span class="o">/</span> <span class="n">reactive_current_lag_time</span><span class="p">,</span>
+            <span class="n">Const</span><span class="p">(</span><span class="n">initial_reactive_current</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">reactive_current_output</span> <span class="o">=</span> <span class="n">limited_current</span>
+    <span class="n">reactive_current_command</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+        <span class="s1">&#39;IqCmdPu&#39;</span><span class="p">,</span> <span class="n">reactive_current_output</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="n">initial_reactive_current</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">finish</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">reactive_current_command</span><span class="p">,</span> <span class="n">fault_stage</span><span class="p">),</span>
+    <span class="s1">&#39;IEC 61400-27-1:2015 Figure 35 Q modes, Annex G.4 freeze-aware P/U filters, &#39;</span>
+        <span class="s1">&#39;droop, UVRT delay flag and current injection.&#39;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">+=</span> <span class="p">(</span>
+        <span class="s1">&#39; Annex G.4 Figure G.6 zero-time P/U filters use accepted-step freeze-controlled &#39;</span>
+        <span class="s1">&#39;sample-and-hold logic; the `FreezePu` driver remains a host signal.&#39;</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">template</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

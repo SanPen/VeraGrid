@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 from VeraGridEngine.basic_structures import Vec, IntVec, StrVec, BoolVec, Logger
-from typing import List, Tuple, Set
+from typing import List, Self, Tuple, Set
 from VeraGridEngine.Utils.compare import compare_arr
 
 
@@ -37,6 +37,8 @@ class BranchParentData:
         "overload_cost",
         "original_idx",
         "reducible",
+        "angle_min",
+        "angle_max",
     )
 
     def __init__(self, nelm: int, nbus: int):
@@ -72,6 +74,8 @@ class BranchParentData:
 
         self.original_idx: IntVec = np.zeros(nelm, dtype=int)
         self.reducible: IntVec = np.zeros(nelm, dtype=bool)
+        self.angle_min: Vec = np.full(nelm, -6.28, dtype=float)
+        self.angle_max: Vec = np.full(nelm, 6.28, dtype=float)
 
     @property
     def Cf(self) -> sp.csc_matrix:
@@ -153,7 +157,7 @@ class BranchParentData:
         return self.nelm
 
     def slice(self, elm_idx: IntVec, bus_idx: IntVec, bus_map: IntVec,
-              logger: Logger | None) -> Tuple["BranchParentData", IntVec]:
+              logger: Logger | None) -> Tuple[Self, IntVec]:
         """
         Slice branch data by given indices
         :param elm_idx: array of branch indices
@@ -206,16 +210,18 @@ class BranchParentData:
 
         data.original_idx = elm_idx
         data.reducible = self.reducible[elm_idx]
+        data.angle_min = self.angle_min[elm_idx]
+        data.angle_max = self.angle_max[elm_idx]
 
         return data, bus_map
 
-    def copy(self) -> "BranchParentData":
+    def copy(self) -> Self:
         """
         Get a deep copy of this object
         :return: new BranchData instance
         """
 
-        data: BranchParentData = self.__class__(nelm=self.nelm, nbus=self.nbus)
+        data: Self = self.__class__(nelm=self.nelm, nbus=self.nbus)
 
         data.names = self.names.copy()
         data.idtag = self.idtag.copy()
@@ -239,6 +245,8 @@ class BranchParentData:
 
         data.original_idx = self.original_idx.copy()
         data.reducible = self.reducible.copy()
+        data.angle_min = self.angle_min.copy()
+        data.angle_max = self.angle_max.copy()
 
         return data
 

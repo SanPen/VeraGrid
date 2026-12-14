@@ -385,26 +385,18 @@ class DcLine(BranchParent):
                 )
             return 0.0, 0.0
 
-    def copy(self,
-             bus_dict: Dict[Bus, Bus] | None = None) -> 'DcLine':
+    def copy(self, forced_new_idtag: bool = False) -> 'DcLine':
         """
         Copy the DC line and keep its physical span.
 
-        :param bus_dict: Optional mapping from source buses to copied buses.
+        :param forced_new_idtag: Generate a new idtag instead of preserving the existing one.
         :return: New DC line with the same electrical data and cable template.
         """
-
-        if bus_dict is None:
-            bus_from: Bus | None = self.bus_from
-            bus_to: Bus | None = self.bus_to
-        else:
-            bus_from = bus_dict[self.bus_from]
-            bus_to = bus_dict[self.bus_to]
-
         copied_line: DcLine = DcLine(
-            bus_from=bus_from,
-            bus_to=bus_to,
+            bus_from=self.bus_from,
+            bus_to=self.bus_to,
             name=self.name,
+            idtag=None if forced_new_idtag else self.idtag,
             r=self.R,
             rate=self.rate,
             active=self.active,

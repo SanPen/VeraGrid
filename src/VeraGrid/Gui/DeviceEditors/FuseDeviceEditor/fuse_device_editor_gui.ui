@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>FuseDeviceEditorForm</class>
+ <widget class="QWidget" name="FuseDeviceEditorForm">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>850</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Protection curves</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QTabWidget" name="curve_tabs">
+     <property name="toolTip">
+      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter increasing rated-current multiples and positive operating times in seconds. &lt;/p&gt;&lt;p&gt;Enter minimum melting and optional total clearing curves. &lt;/p&gt;&lt;p&gt;The total clearing curve must cover the melting curve and cannot be faster. &lt;/p&gt;&lt;p&gt;After melting, the sequence uses the difference between the curves at that current as the clearing interval. &lt;/p&gt;&lt;p&gt;Presets are editable reference curves.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+     </property>
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QTableWidget" name="curve_table">
+      <attribute name="title">
+       <string>Minimum melting</string>
+      </attribute>
+     </widget>
+     <widget class="QTableWidget" name="clearing_table">
+      <attribute name="title">
+       <string>Total clearing</string>
+      </attribute>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="presets">
+     <item>
+      <widget class="QComboBox" name="preset_selector"/>
+     </item>
+     <item>
+      <widget class="QPushButton" name="preset_button">
+       <property name="toolTip"><string>Replace selected curve with preset</string></property>
+       <property name="text"><string/></property>
+       <property name="icon"><iconset resource="../../Icons/icons.qrc"><normaloff>:/Icons/icons/redo.png</normaloff></iconset></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer_2">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="curve_error">
+     <property name="text">
+      <string/>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="controls">
+     <item>
+      <widget class="QPushButton" name="add_button">
+       <property name="toolTip"><string>Add point</string></property>
+       <property name="text"><string/></property>
+       <property name="icon"><iconset resource="../../Icons/icons.qrc"><normaloff>:/Icons/icons/plus.png</normaloff></iconset></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="remove_button">
+       <property name="toolTip"><string>Remove selected</string></property>
+       <property name="text"><string/></property>
+       <property name="icon"><iconset resource="../../Icons/icons.qrc"><normaloff>:/Icons/icons/delete3.png</normaloff></iconset></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="apply_button">
+       <property name="toolTip"><string>Apply curves</string></property>
+       <property name="text"><string/></property>
+       <property name="icon"><iconset resource="../../Icons/icons.qrc"><normaloff>:/Icons/icons/accept.png</normaloff></iconset></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources><include location="../../Icons/icons.qrc"/></resources>
+ <connections/>
+</ui>

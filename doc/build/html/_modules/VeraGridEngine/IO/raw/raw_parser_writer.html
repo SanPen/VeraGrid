@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.raw.raw_parser_writer &mdash; VeraGrid 6.4.4 documentation</title>
+  <title>VeraGridEngine.IO.raw.raw_parser_writer &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=f2c0b4ab"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -44,9 +44,11 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -54,11 +56,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -68,15 +75,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/rms_simulations.html">📝 RMS simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/small_signal_stability.html">Small-Signal Stability Analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/emt_simulations.html">🔬 EMT simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -113,12 +117,18 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">AnyStr</span><span class="p">,</span> <span class="n">Dict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">AnyStr</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">TextIO</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.raw_writer_comment_map</span><span class="w"> </span><span class="kn">import</span> <span class="n">comment_version_map</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.charatcter_detection</span><span class="w"> </span><span class="kn">import</span> <span class="n">detect_character_encoding</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.psse_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">PsseCircuit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.psse_object</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawObject</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.psse_property</span><span class="w"> </span><span class="kn">import</span> <span class="n">PsseProperty</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawMultiTerminalDC</span><span class="p">,</span> <span class="n">RawMultiTerminalDCConverter</span><span class="p">,</span> <span class="n">RawMultiTerminalDCBus</span><span class="p">,</span> <span class="n">RawMultiTerminalDCLink</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.psse_auxiliary</span><span class="w"> </span><span class="kn">import</span> <span class="n">BusInputMode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.base.seq</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence35Layout</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.v29.area</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawAreaV29</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.v29.zone</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawZoneV29</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.versioned.v29.bus</span><span class="w"> </span><span class="kn">import</span> <span class="n">RawBusV29</span>
@@ -577,6 +587,85 @@
 
 
 
+<div class="viewcode-block" id="parse_multi_terminal_dc_group">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.raw_parser_writer.parse_multi_terminal_dc_group">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_multi_terminal_dc_group</span><span class="p">(</span><span class="n">lines</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]],</span> <span class="n">grid</span><span class="p">:</span> <span class="n">PsseCircuit</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse count-delimited PSS/E multi-terminal DC groups.</span>
+
+<span class="sd">    :param lines: Tokenized records from the RAW section.</span>
+<span class="sd">    :param grid: Destination PSS/E circuit.</span>
+<span class="sd">    :param logger: Receives malformed or incomplete group diagnostics.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">cursor</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">cursor</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
+        <span class="n">header</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[</span><span class="n">cursor</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">header</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">7</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s2">&quot;Incomplete multi-terminal DC header&quot;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">cursor</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="k">return</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">network</span><span class="p">:</span> <span class="n">RawMultiTerminalDC</span> <span class="o">=</span> <span class="n">RawMultiTerminalDC</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">network</span><span class="o">.</span><span class="n">NAME</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">header</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">&quot; &#39;</span><span class="se">\&quot;</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">network</span><span class="o">.</span><span class="n">NCONV</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">header</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="n">network</span><span class="o">.</span><span class="n">NDCBS</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">header</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+            <span class="n">network</span><span class="o">.</span><span class="n">NDCLN</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">header</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+            <span class="n">network</span><span class="o">.</span><span class="n">MDC</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">header</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span>
+            <span class="n">network</span><span class="o">.</span><span class="n">VCONV</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">header</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span>
+            <span class="n">network</span><span class="o">.</span><span class="n">VCMOD</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">header</span><span class="p">[</span><span class="mi">6</span><span class="p">])</span>
+            <span class="n">network</span><span class="o">.</span><span class="n">VCONVN</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">header</span><span class="p">[</span><span class="mi">7</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">header</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">7</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s2">&quot;Invalid multi-terminal DC header&quot;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">))</span>
+            <span class="k">return</span>
+        <span class="k">if</span> <span class="p">(</span><span class="ow">not</span> <span class="n">network</span><span class="o">.</span><span class="n">NAME</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="n">network</span><span class="o">.</span><span class="n">NCONV</span><span class="p">,</span> <span class="n">network</span><span class="o">.</span><span class="n">NDCBS</span><span class="p">,</span> <span class="n">network</span><span class="o">.</span><span class="n">NDCLN</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span>
+                <span class="ow">or</span> <span class="n">cursor</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">network</span><span class="o">.</span><span class="n">NCONV</span> <span class="o">+</span> <span class="n">network</span><span class="o">.</span><span class="n">NDCBS</span> <span class="o">+</span> <span class="n">network</span><span class="o">.</span><span class="n">NDCLN</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)):</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s2">&quot;Invalid or truncated multi-terminal DC group&quot;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">network</span><span class="o">.</span><span class="n">NAME</span><span class="p">)</span>
+            <span class="k">return</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">cursor</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">converters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RawMultiTerminalDCConverter</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">buses</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RawMultiTerminalDCBus</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">links</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RawMultiTerminalDCLink</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">count</span><span class="p">,</span> <span class="n">objects</span> <span class="ow">in</span> <span class="p">((</span><span class="n">network</span><span class="o">.</span><span class="n">NCONV</span><span class="p">,</span> <span class="n">converters</span><span class="p">),</span> <span class="p">(</span><span class="n">network</span><span class="o">.</span><span class="n">NDCBS</span><span class="p">,</span> <span class="n">buses</span><span class="p">),</span> <span class="p">(</span><span class="n">network</span><span class="o">.</span><span class="n">NDCLN</span><span class="p">,</span> <span class="n">links</span><span class="p">)):</span>
+                <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">count</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">objects</span> <span class="ow">is</span> <span class="n">converters</span><span class="p">:</span>
+                        <span class="n">obj</span><span class="p">:</span> <span class="n">RawObject</span> <span class="o">=</span> <span class="n">RawMultiTerminalDCConverter</span><span class="p">()</span>
+                        <span class="n">minimum_width</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">13</span>
+                    <span class="k">elif</span> <span class="n">objects</span> <span class="ow">is</span> <span class="n">buses</span><span class="p">:</span>
+                        <span class="n">obj</span> <span class="o">=</span> <span class="n">RawMultiTerminalDCBus</span><span class="p">()</span>
+                        <span class="n">minimum_width</span> <span class="o">=</span> <span class="mi">1</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">obj</span> <span class="o">=</span> <span class="n">RawMultiTerminalDCLink</span><span class="p">()</span>
+                        <span class="n">minimum_width</span> <span class="o">=</span> <span class="mi">2</span>
+                    <span class="n">obj</span><span class="o">.</span><span class="n">set_registered_property_value</span><span class="p">(</span><span class="s2">&quot;NAME&quot;</span><span class="p">,</span> <span class="n">network</span><span class="o">.</span><span class="n">NAME</span><span class="p">)</span>
+                    <span class="n">properties</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PsseProperty</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">prop</span> <span class="k">for</span> <span class="n">prop</span> <span class="ow">in</span> <span class="n">obj</span><span class="o">.</span><span class="n">get_properties</span><span class="p">()</span>
+                                                      <span class="k">if</span> <span class="n">prop</span><span class="o">.</span><span class="n">property_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;idtag&quot;</span><span class="p">,</span> <span class="s2">&quot;NAME&quot;</span><span class="p">)]</span>
+                    <span class="n">row</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[</span><span class="n">cursor</span><span class="p">]</span>
+                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">minimum_width</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">properties</span><span class="p">):</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid multi-terminal DC record width&quot;</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="k">for</span> <span class="n">prop</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">properties</span><span class="p">,</span> <span class="n">row</span><span class="p">):</span>
+                        <span class="k">if</span> <span class="n">prop</span><span class="o">.</span><span class="n">class_type</span> <span class="ow">is</span> <span class="nb">str</span><span class="p">:</span>
+                            <span class="n">parsed</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">&quot; &#39;</span><span class="se">\&quot;</span><span class="s2">&quot;</span><span class="p">)</span>
+                        <span class="k">elif</span> <span class="n">prop</span><span class="o">.</span><span class="n">class_type</span> <span class="ow">is</span> <span class="nb">int</span><span class="p">:</span>
+                            <span class="n">parsed</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">parsed</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+                        <span class="n">obj</span><span class="o">.</span><span class="n">set_registered_property_value</span><span class="p">(</span><span class="n">prop</span><span class="o">.</span><span class="n">property_name</span><span class="p">,</span> <span class="n">parsed</span><span class="p">)</span>
+                    <span class="n">objects</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+                    <span class="n">cursor</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s2">&quot;Invalid multi-terminal DC group&quot;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">network</span><span class="o">.</span><span class="n">NAME</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">))</span>
+            <span class="k">return</span>
+        <span class="n">grid</span><span class="o">.</span><span class="n">multi_terminal_dc_networks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">network</span><span class="p">)</span>
+        <span class="n">grid</span><span class="o">.</span><span class="n">multi_terminal_dc_converters</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">converters</span><span class="p">)</span>
+        <span class="n">grid</span><span class="o">.</span><span class="n">multi_terminal_dc_buses</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">buses</span><span class="p">)</span>
+        <span class="n">grid</span><span class="o">.</span><span class="n">multi_terminal_dc_links</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">links</span><span class="p">)</span></div>
+
+
+
 <div class="viewcode-block" id="parse_substation_data_group">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.raw_parser_writer.parse_substation_data_group">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_substation_data_group</span><span class="p">(</span>
@@ -676,20 +765,26 @@
 
 <div class="viewcode-block" id="read_raw">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.raw_parser_writer.read_raw">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">read_raw</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">text_func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">progress_func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">Logger</span><span class="p">())</span> <span class="o">-&gt;</span> <span class="n">PsseCircuit</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_raw</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+             <span class="n">text_func</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+             <span class="n">progress_func</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+             <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">(),</span>
+             <span class="n">auxiliary_files</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+             <span class="n">layout_35</span><span class="p">:</span> <span class="n">Sequence35Layout</span> <span class="o">=</span> <span class="n">Sequence35Layout</span><span class="o">.</span><span class="n">V35_2</span><span class="p">,</span>
+             <span class="n">bus_mode</span><span class="p">:</span> <span class="n">BusInputMode</span> <span class="o">=</span> <span class="n">BusInputMode</span><span class="o">.</span><span class="n">NUMBERS</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PsseCircuit</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 
 <span class="sd">    :param filename:</span>
 <span class="sd">    :param text_func:</span>
 <span class="sd">    :param progress_func:</span>
 <span class="sd">    :param logger:</span>
+<span class="sd">    :param auxiliary_files: Explicitly selected auxiliary paths, read in supplied order after RAW.</span>
+<span class="sd">    :param layout_35: SEQ 35.0/35.1 versus 35.2 layout; applies only to circuit REV 35.</span>
+<span class="sd">    :param bus_mode: Initial bus-reference mode for the ordered auxiliary inputs.</span>
 <span class="sd">    :return:</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Parser implemented according to:</span>
-<span class="sd">        - POM section 4.1.1 Power Flow Raw Data File Contents (v.29)</span>
-<span class="sd">        - POM section 5.2.1                                   (v.33)</span>
-<span class="sd">        - POM section 5.2.1                                   (v.32)</span>
 
 <span class="sd">    Returns: MultiCircuit, List[str]</span>
 <span class="sd">    &quot;&quot;&quot;</span>
@@ -966,7 +1061,9 @@
 
     <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">lines</span> <span class="ow">in</span> <span class="n">sections_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
 
-        <span class="k">if</span> <span class="n">key</span> <span class="o">==</span> <span class="s1">&#39;substation&#39;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;multi-terminal dc&#39;</span><span class="p">,</span> <span class="s1">&#39;multi-terminal dc line&#39;</span><span class="p">,</span> <span class="s1">&#39;multi-terminal dc transmission line&#39;</span><span class="p">):</span>
+            <span class="n">parse_multi_terminal_dc_group</span><span class="p">(</span><span class="n">lines</span><span class="o">=</span><span class="n">lines</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">key</span> <span class="o">==</span> <span class="s1">&#39;substation&#39;</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">version</span> <span class="o">&gt;=</span> <span class="mi">34</span><span class="p">:</span>
                 <span class="n">parse_substation_data_group</span><span class="p">(</span>
                     <span class="n">lines</span><span class="o">=</span><span class="n">lines</span><span class="p">,</span>
@@ -1005,16 +1102,28 @@
                         <span class="c1"># the transformers may have 4 or 5 lines to define them</span>
                         <span class="c1"># so, to be able to know, we look at the line &quot;l&quot; and check if the first arguments</span>
                         <span class="c1"># are 2 or 3 buses</span>
-                        <span class="k">if</span> <span class="n">is_3w</span><span class="p">(</span><span class="n">lines</span><span class="p">[</span><span class="n">l_count</span><span class="p">],</span> <span class="n">bus_set</span><span class="p">):</span>
-                            <span class="c1"># 3 - windings (5 lines)</span>
-                            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+                        <span class="c1"># Alex review required: this changes static PSS/E RAW import behavior.</span>
+                        <span class="n">is_three_winding</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">is_3w</span><span class="p">(</span><span class="n">lines</span><span class="p">[</span><span class="n">l_count</span><span class="p">],</span> <span class="n">bus_set</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">is_three_winding</span><span class="p">:</span>
+                            <span class="n">transformer_line_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span>
+                            <span class="n">transformer_description</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;3W&quot;</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">transformer_line_count</span> <span class="o">=</span> <span class="mi">4</span>
+                            <span class="n">transformer_description</span> <span class="o">=</span> <span class="s2">&quot;2W&quot;</span>
+
+                        <span class="c1"># Parse a transformer only when its complete fixed-size record is available.</span>
+                        <span class="n">remaining_line_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">-</span> <span class="n">l_count</span>
+                        <span class="k">if</span> <span class="n">remaining_line_count</span> <span class="o">&gt;=</span> <span class="n">transformer_line_count</span><span class="p">:</span>
+                            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">transformer_line_count</span><span class="p">):</span>
                                 <span class="n">data</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">lines</span><span class="p">[</span><span class="n">l_count</span><span class="p">])</span>
                                 <span class="n">l_count</span> <span class="o">+=</span> <span class="mi">1</span>
                         <span class="k">else</span><span class="p">:</span>
-                            <span class="c1"># 2-windings (4 lines)</span>
-                            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
-                                <span class="n">data</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">lines</span><span class="p">[</span><span class="n">l_count</span><span class="p">])</span>
-                                <span class="n">l_count</span> <span class="o">+=</span> <span class="mi">1</span>
+                            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span>
+                                <span class="s2">&quot;Incomplete </span><span class="si">{0}</span><span class="s2"> transformer data at the raw file&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                                    <span class="n">transformer_description</span>
+                                <span class="p">)</span>
+                            <span class="p">)</span>
+                            <span class="n">l_count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
 
                     <span class="k">elif</span> <span class="n">key</span> <span class="o">==</span> <span class="s1">&#39;induction machine&#39;</span><span class="p">:</span>
                         <span class="k">if</span> <span class="n">is_one_line_for_induction_machine</span><span class="p">(</span><span class="n">lines</span><span class="p">[</span><span class="n">l_count</span><span class="p">]):</span>
@@ -1052,10 +1161,13 @@
                     <span class="c1"># data = [interpret_line(object_lines[k]) for k in range(lines_per_object)]</span>
 
                     <span class="c1"># pass the data to the according object to assign it to the matching variables</span>
-                    <span class="n">data2</span> <span class="o">=</span> <span class="n">format_lines</span><span class="p">(</span><span class="n">data1</span><span class="o">=</span><span class="n">data</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
-                    <span class="n">obj</span> <span class="o">=</span> <span class="n">ObjectT</span><span class="p">()</span>
-                    <span class="n">obj</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">data2</span><span class="p">,</span> <span class="n">version</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
-                    <span class="n">objects_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                        <span class="n">data2</span> <span class="o">=</span> <span class="n">format_lines</span><span class="p">(</span><span class="n">data1</span><span class="o">=</span><span class="n">data</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
+                        <span class="n">obj</span> <span class="o">=</span> <span class="n">ObjectT</span><span class="p">()</span>
+                        <span class="n">obj</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">data2</span><span class="p">,</span> <span class="n">version</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
+                        <span class="n">objects_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
 
                     <span class="k">if</span> <span class="n">progress_func</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                         <span class="n">progress_func</span><span class="p">((</span><span class="n">l_count</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">))</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
@@ -1071,7 +1183,85 @@
     <span class="c1"># check all primary keys</span>
     <span class="n">grid</span><span class="o">.</span><span class="n">check_primary_keys</span><span class="p">(</span><span class="n">logger</span><span class="p">)</span>
 
+    <span class="c1"># Auxiliary versions are chosen only after the RAW header establishes REV.</span>
+    <span class="k">if</span> <span class="n">auxiliary_files</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">grid</span><span class="o">.</span><span class="n">auxiliary_bus_mode</span> <span class="o">=</span> <span class="n">bus_mode</span>
+        <span class="k">for</span> <span class="n">auxiliary_file</span> <span class="ow">in</span> <span class="n">auxiliary_files</span><span class="p">:</span>
+            <span class="n">grid</span><span class="o">.</span><span class="n">read_auxiliary_file</span><span class="p">(</span><span class="n">auxiliary_file</span><span class="p">,</span> <span class="n">layout_35</span><span class="o">=</span><span class="n">layout_35</span><span class="p">)</span>
+        <span class="n">logger</span> <span class="o">+=</span> <span class="n">grid</span><span class="o">.</span><span class="n">auxiliary_logger</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
     <span class="k">return</span> <span class="n">grid</span></div>
+
+
+
+<div class="viewcode-block" id="validate_multi_terminal_dc_group">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.raw_parser_writer.validate_multi_terminal_dc_group">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_multi_terminal_dc_group</span><span class="p">(</span><span class="n">psse_model</span><span class="p">:</span> <span class="n">PsseCircuit</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check grouped record ownership and counts before writing a RAW file.</span>
+
+<span class="sd">    :param psse_model: Source PSS/E circuit.</span>
+<span class="sd">    :param logger: Receives validation diagnostics.</span>
+<span class="sd">    :return: Whether the groups can be serialized without dropping records.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">valid</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">names</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">network</span> <span class="ow">in</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">multi_terminal_dc_networks</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">network</span><span class="o">.</span><span class="n">NAME</span> <span class="ow">or</span> <span class="n">network</span><span class="o">.</span><span class="n">NAME</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s2">&quot;Missing or duplicate multi-terminal DC network name&quot;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">network</span><span class="o">.</span><span class="n">NAME</span><span class="p">)</span>
+            <span class="n">valid</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">names</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">network</span><span class="o">.</span><span class="n">NAME</span><span class="p">)</span>
+        <span class="n">counts</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="nb">sum</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">NAME</span> <span class="o">==</span> <span class="n">network</span><span class="o">.</span><span class="n">NAME</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">multi_terminal_dc_converters</span><span class="p">),</span>
+            <span class="nb">sum</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">NAME</span> <span class="o">==</span> <span class="n">network</span><span class="o">.</span><span class="n">NAME</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">multi_terminal_dc_buses</span><span class="p">),</span>
+            <span class="nb">sum</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">NAME</span> <span class="o">==</span> <span class="n">network</span><span class="o">.</span><span class="n">NAME</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">multi_terminal_dc_links</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">counts</span> <span class="o">!=</span> <span class="p">(</span><span class="n">network</span><span class="o">.</span><span class="n">NCONV</span><span class="p">,</span> <span class="n">network</span><span class="o">.</span><span class="n">NDCBS</span><span class="p">,</span> <span class="n">network</span><span class="o">.</span><span class="n">NDCLN</span><span class="p">):</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s2">&quot;Multi-terminal DC group counts do not match its records&quot;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">network</span><span class="o">.</span><span class="n">NAME</span><span class="p">,</span>
+                             <span class="n">value</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">counts</span><span class="p">),</span> <span class="n">expected_value</span><span class="o">=</span><span class="nb">str</span><span class="p">((</span><span class="n">network</span><span class="o">.</span><span class="n">NCONV</span><span class="p">,</span> <span class="n">network</span><span class="o">.</span><span class="n">NDCBS</span><span class="p">,</span> <span class="n">network</span><span class="o">.</span><span class="n">NDCLN</span><span class="p">)))</span>
+            <span class="n">valid</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">for</span> <span class="n">records</span> <span class="ow">in</span> <span class="p">(</span><span class="n">psse_model</span><span class="o">.</span><span class="n">multi_terminal_dc_converters</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">multi_terminal_dc_buses</span><span class="p">,</span>
+                    <span class="n">psse_model</span><span class="o">.</span><span class="n">multi_terminal_dc_links</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">records</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">NAME</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s2">&quot;Multi-terminal DC record has no network&quot;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">NAME</span><span class="p">)</span>
+                <span class="n">valid</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">valid</span></div>
+
+
+
+<div class="viewcode-block" id="write_multi_terminal_dc_group">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.raw_parser_writer.write_multi_terminal_dc_group">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_multi_terminal_dc_group</span><span class="p">(</span><span class="n">handle</span><span class="p">:</span> <span class="n">TextIO</span><span class="p">,</span> <span class="n">psse_model</span><span class="p">:</span> <span class="n">PsseCircuit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Write each network followed by its converter, bus and link records.</span>
+
+<span class="sd">    :param handle: Open RAW file.</span>
+<span class="sd">    :param psse_model: Validated PSS/E circuit.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">network</span> <span class="ow">in</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">multi_terminal_dc_networks</span><span class="p">:</span>
+        <span class="n">handle</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">network</span><span class="o">.</span><span class="n">format_raw_line</span><span class="p">([</span><span class="s1">&#39;NAME&#39;</span><span class="p">,</span> <span class="s1">&#39;NCONV&#39;</span><span class="p">,</span> <span class="s1">&#39;NDCBS&#39;</span><span class="p">,</span> <span class="s1">&#39;NDCLN&#39;</span><span class="p">,</span> <span class="s1">&#39;MDC&#39;</span><span class="p">,</span> <span class="s1">&#39;VCONV&#39;</span><span class="p">,</span> <span class="s1">&#39;VCMOD&#39;</span><span class="p">,</span> <span class="s1">&#39;VCONVN&#39;</span><span class="p">])</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">multi_terminal_dc_converters</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">NAME</span> <span class="o">==</span> <span class="n">network</span><span class="o">.</span><span class="n">NAME</span><span class="p">:</span>
+                <span class="n">handle</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">format_raw_line</span><span class="p">([</span><span class="s1">&#39;IB&#39;</span><span class="p">,</span> <span class="s1">&#39;N&#39;</span><span class="p">,</span> <span class="s1">&#39;ANGMX&#39;</span><span class="p">,</span> <span class="s1">&#39;ANGMN&#39;</span><span class="p">,</span> <span class="s1">&#39;RC&#39;</span><span class="p">,</span> <span class="s1">&#39;XC&#39;</span><span class="p">,</span> <span class="s1">&#39;EBAS&#39;</span><span class="p">,</span> <span class="s1">&#39;TR&#39;</span><span class="p">,</span> <span class="s1">&#39;TAP&#39;</span><span class="p">,</span>
+                                                   <span class="s1">&#39;TPMX&#39;</span><span class="p">,</span> <span class="s1">&#39;TPMN&#39;</span><span class="p">,</span> <span class="s1">&#39;TSTP&#39;</span><span class="p">,</span> <span class="s1">&#39;SETVL&#39;</span><span class="p">,</span> <span class="s1">&#39;DCPF&#39;</span><span class="p">,</span> <span class="s1">&#39;MARG&#39;</span><span class="p">,</span> <span class="s1">&#39;CNVCOD&#39;</span><span class="p">])</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">multi_terminal_dc_buses</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">NAME</span> <span class="o">==</span> <span class="n">network</span><span class="o">.</span><span class="n">NAME</span><span class="p">:</span>
+                <span class="n">handle</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">format_raw_line</span><span class="p">([</span><span class="s1">&#39;IDC&#39;</span><span class="p">,</span> <span class="s1">&#39;IB&#39;</span><span class="p">,</span> <span class="s1">&#39;AREA&#39;</span><span class="p">,</span> <span class="s1">&#39;ZONE&#39;</span><span class="p">,</span> <span class="s1">&#39;DCNAME&#39;</span><span class="p">,</span> <span class="s1">&#39;IDC2&#39;</span><span class="p">,</span> <span class="s1">&#39;RGRND&#39;</span><span class="p">,</span> <span class="s1">&#39;OWNER&#39;</span><span class="p">])</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">multi_terminal_dc_links</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">NAME</span> <span class="o">==</span> <span class="n">network</span><span class="o">.</span><span class="n">NAME</span><span class="p">:</span>
+                <span class="n">handle</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">format_raw_line</span><span class="p">([</span><span class="s1">&#39;IDC&#39;</span><span class="p">,</span> <span class="s1">&#39;JDC&#39;</span><span class="p">,</span> <span class="s1">&#39;CKT&#39;</span><span class="p">,</span> <span class="s1">&#39;MET&#39;</span><span class="p">,</span> <span class="s1">&#39;RDC&#39;</span><span class="p">,</span> <span class="s1">&#39;LDC&#39;</span><span class="p">])</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span></div>
 
 
 
@@ -1143,16 +1333,14 @@
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="n">version</span> <span class="o">=</span> <span class="n">normalize_psse_version</span><span class="p">(</span><span class="n">version</span><span class="p">)</span>
+    <span class="n">logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">version</span> <span class="o">&lt;</span> <span class="mi">33</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="s2">&quot;Version not supported&quot;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">version</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">logger</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
 
-    <span class="k">if</span> <span class="n">version</span> <span class="o">==</span> <span class="mi">29</span><span class="p">:</span>
-        <span class="n">owner_t</span> <span class="o">=</span> <span class="n">RawOwnerV29</span>
-    <span class="k">elif</span> <span class="n">version</span> <span class="o">==</span> <span class="mi">30</span><span class="p">:</span>
-        <span class="n">owner_t</span> <span class="o">=</span> <span class="n">RawOwnerV30</span>
-    <span class="k">elif</span> <span class="n">version</span> <span class="o">==</span> <span class="mi">31</span><span class="p">:</span>
-        <span class="n">owner_t</span> <span class="o">=</span> <span class="n">RawOwnerV31</span>
-    <span class="k">elif</span> <span class="n">version</span> <span class="o">==</span> <span class="mi">32</span><span class="p">:</span>
-        <span class="n">owner_t</span> <span class="o">=</span> <span class="n">RawOwnerV32</span>
-    <span class="k">elif</span> <span class="n">version</span> <span class="o">==</span> <span class="mi">33</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">version</span> <span class="o">==</span> <span class="mi">33</span><span class="p">:</span>
         <span class="n">owner_t</span> <span class="o">=</span> <span class="n">RawOwnerV33</span>
     <span class="k">elif</span> <span class="n">version</span> <span class="o">==</span> <span class="mi">34</span><span class="p">:</span>
         <span class="n">owner_t</span> <span class="o">=</span> <span class="n">RawOwnerV34</span>
@@ -1167,7 +1355,11 @@
         <span class="n">ow</span><span class="o">.</span><span class="n">OWNAME</span> <span class="o">=</span> <span class="s2">&quot;default&quot;</span>
         <span class="n">psse_model</span><span class="o">.</span><span class="n">owners</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ow</span><span class="p">)</span>
 
-    <span class="n">logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span>
+    <span class="n">psse_model</span><span class="o">.</span><span class="n">warn_auxiliary_omission</span><span class="p">(</span><span class="n">logger</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">validate_multi_terminal_dc_group</span><span class="p">(</span><span class="n">psse_model</span><span class="p">,</span> <span class="n">logger</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">logger</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">w</span><span class="p">:</span>
 
         <span class="n">comment_map</span> <span class="o">=</span> <span class="kc">None</span>
@@ -1219,7 +1411,7 @@
                 <span class="p">(</span><span class="s2">&quot;TWO-TERMINAL DC LINE&quot;</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">two_terminal_dc_lines</span><span class="p">),</span>
                 <span class="p">(</span><span class="s2">&quot;VSC DC LINE&quot;</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">vsc_dc_lines</span><span class="p">),</span>
                 <span class="p">(</span><span class="s2">&quot;IMPEDANCE CORRECTION&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-                <span class="p">(</span><span class="s2">&quot;MULTI-TERMINAL DC LINE&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+                <span class="p">(</span><span class="s2">&quot;MULTI-TERMINAL DC LINE&quot;</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">multi_terminal_dc_networks</span><span class="p">),</span>
                 <span class="p">(</span><span class="s2">&quot;MULTI-SECTION LINE GROUP&quot;</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">multi_line_sections</span><span class="p">),</span>
                 <span class="p">(</span><span class="s2">&quot;ZONE&quot;</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">zones</span><span class="p">),</span>
                 <span class="p">(</span><span class="s2">&quot;INTER-AREA TRANSFER&quot;</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">inter_areas</span><span class="p">),</span>
@@ -1242,7 +1434,7 @@
                 <span class="p">(</span><span class="s2">&quot;TWO-TERMINAL DC LINE&quot;</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">two_terminal_dc_lines</span><span class="p">),</span>
                 <span class="p">(</span><span class="s2">&quot;VSC DC LINE&quot;</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">vsc_dc_lines</span><span class="p">),</span>
                 <span class="p">(</span><span class="s2">&quot;IMPEDANCE CORRECTION&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-                <span class="p">(</span><span class="s2">&quot;MULTI-TERMINAL DC LINE&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+                <span class="p">(</span><span class="s2">&quot;MULTI-TERMINAL DC LINE&quot;</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">multi_terminal_dc_networks</span><span class="p">),</span>
                 <span class="p">(</span><span class="s2">&quot;MULTI-SECTION LINE GROUP&quot;</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">multi_line_sections</span><span class="p">),</span>
                 <span class="p">(</span><span class="s2">&quot;ZONE&quot;</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">zones</span><span class="p">),</span>
                 <span class="p">(</span><span class="s2">&quot;INTER-AREA TRANSFER&quot;</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">inter_areas</span><span class="p">),</span>
@@ -1264,7 +1456,7 @@
                 <span class="p">(</span><span class="s2">&quot;TWO-TERMINAL DC LINE&quot;</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">two_terminal_dc_lines</span><span class="p">),</span>
                 <span class="p">(</span><span class="s2">&quot;VSC DC LINE&quot;</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">vsc_dc_lines</span><span class="p">),</span>
                 <span class="p">(</span><span class="s2">&quot;IMPEDANCE CORRECTION&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>  <span class="c1"># TODO implement impedance correction data</span>
-                <span class="p">(</span><span class="s2">&quot;MULTI-TERMINAL DC LINE&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>  <span class="c1"># todo: implement multi terminal dc line data</span>
+                <span class="p">(</span><span class="s2">&quot;MULTI-TERMINAL DC LINE&quot;</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">multi_terminal_dc_networks</span><span class="p">),</span>
                 <span class="p">(</span><span class="s2">&quot;MULTI-SECTION LINE GROUP&quot;</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">multi_line_sections</span><span class="p">),</span>
                 <span class="p">(</span><span class="s2">&quot;ZONE&quot;</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">zones</span><span class="p">),</span>
                 <span class="p">(</span><span class="s2">&quot;INTER-AREA TRANSFER&quot;</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">.</span><span class="n">inter_areas</span><span class="p">),</span>
@@ -1300,6 +1492,8 @@
             <span class="k">if</span> <span class="n">objects_list</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">section_name</span> <span class="o">==</span> <span class="s2">&quot;SUBSTATION&quot;</span><span class="p">:</span>
                     <span class="n">write_substation_data_group</span><span class="p">(</span><span class="n">handle</span><span class="o">=</span><span class="n">w</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">=</span><span class="n">psse_model</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="n">version</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">section_name</span> <span class="o">==</span> <span class="s2">&quot;MULTI-TERMINAL DC LINE&quot;</span><span class="p">:</span>
+                    <span class="n">write_multi_terminal_dc_group</span><span class="p">(</span><span class="n">handle</span><span class="o">=</span><span class="n">w</span><span class="p">,</span> <span class="n">psse_model</span><span class="o">=</span><span class="n">psse_model</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="n">objects_list</span><span class="p">:</span>
                         <span class="n">w</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">get_raw_line</span><span class="p">(</span><span class="n">version</span><span class="o">=</span><span class="n">version</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>

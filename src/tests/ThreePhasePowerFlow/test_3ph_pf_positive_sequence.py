@@ -80,13 +80,13 @@ def test_3bus_ps_3ph() -> None:
     # ----------------------------------------------------------------------------------------------------------------------
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
-    res_ps = vge.power_flow(grid=grid, options=vge.PowerFlowOptions())
+    res_ps = vge.power_flow(grid=grid, options=vge.PowerFlowOptions(), scn_idx=0)
     v_ps = np.abs(res_ps.voltage)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Run three-phase power flow
     # ----------------------------------------------------------------------------------------------------------------------
-    res_3ph = vge.power_flow3ph(grid=grid, options=vge.PowerFlowOptions())
+    res_3ph = vge.power_flow3ph(grid=grid, options=vge.PowerFlowOptions(), scn_idx=0)
     v_3ph_a = np.abs(res_3ph.voltage_A)
     v_3ph_b = np.abs(res_3ph.voltage_B)
     v_3ph_c = np.abs(res_3ph.voltage_C)
@@ -136,7 +136,7 @@ def test_3bus_ps_3ph_with_q_control_enabled() -> None:
         verbose=0,
     )
 
-    res_3ph = vge.power_flow3ph(grid=grid, options=options)
+    res_3ph = vge.power_flow3ph(grid=grid, options=options, scn_idx=0)
 
     assert np.all(np.isfinite(np.abs(res_3ph.voltage_A)))
     assert np.all(np.isfinite(np.abs(res_3ph.voltage_B)))
@@ -177,11 +177,11 @@ def test_ieee_grids_3ph() -> None:
         # vge.save_file(grid=main_circuit, filename='positive_sequence_3ph_pf.veragrid')
 
         # Positive-sequence power flow
-        res_ps = vge.power_flow(grid=main_circuit, options=options)
+        res_ps = vge.power_flow(grid=main_circuit, options=options, scn_idx=0)
         v_ps = np.abs(res_ps.voltage)
 
         # Three-phase power flow
-        res_3ph = vge.power_flow3ph(grid=main_circuit, options=options)
+        res_3ph = vge.power_flow3ph(grid=main_circuit, options=options, scn_idx=0)
         v_3ph_a = np.abs(res_3ph.voltage_A)
         v_3ph_b = np.abs(res_3ph.voltage_B)
         v_3ph_c = np.abs(res_3ph.voltage_C)
